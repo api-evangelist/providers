@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-11-28'
+  score: 34.5
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Public API providing French real‑estate transaction data (DVF).
@@ -52,8 +54,13 @@ apis:
 - description: 'immoapi-app API as documented publicly: 5 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: immoapi-app API
   slug: immoapi-app-api
-artifact_total: 14
+artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/immoapi-app/capabilities/immoapi-app-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/immoapi-app-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/immoapi-app/rate-limits/immoapi-app-rate-limits.yml
   title: ''
@@ -195,7 +202,7 @@ overview: 'immoapi-app is listed with 2 APIs on the [APIs.io](https://apis.io/) 
   The immoapi-app catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  immoapi-app''s developer surface includes authentication, documentation, pricing, engineering blog, getting-started guide, API reference, and 15 more developer resources.'
+  immoapi-app''s developer surface includes authentication, documentation, pricing, engineering blog, getting-started guide, API reference, and 16 more developer resources.'
 plans:
 - name: immoapi-app Plans Pricing
   plan_count: 2
@@ -218,38 +225,33 @@ rules:
     info: 1
     warn: 1
   slug: immoapi-app-rules
-scopes:
-- name: immoapi-app Scopes
-  scope_count: 0
-  slug: immoapi-app-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 35.3
+  composite: 33.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.1
+      contribution: -0.38
       facet: regulatory
       mean: 13.3
-      score: 20.6
+      score: 10.8
       weight: 0.15
-    base: 34.21
+    base: 34.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.31
+    uncapped: 33.64
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 73.8
     catalog_earned_first_party: 16.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
     contract_quality: 27.4
-    developer_ergonomics: 42.9
+    developer_ergonomics: 41.9
     discoverability: 64.3
     operational_transparency: 19.0
   jurisdiction:
@@ -280,9 +282,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 20.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 10.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

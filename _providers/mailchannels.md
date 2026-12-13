@@ -39,11 +39,10 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 5.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 0
 artifact_total: 11
 common:
@@ -274,7 +273,7 @@ plans:
 - name: MailChannels Plans Pricing
   plan_count: 4
   slug: mailchannels-plans-pricing
-random_paper: 15
+random_paper: 3
 rate_limits:
 - limit_count: 2
   name: MailChannels Rate Limits
@@ -294,7 +293,7 @@ rules:
   slug: mailchannels-rules
 score:
   band: developing
-  composite: 45.1
+  composite: 44.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -303,9 +302,9 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 42.85
+    base: 42.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.14
+    uncapped: 44.74
   coverage:
     artifact_dirs: 30
     catalog_earned: 52.8
@@ -317,11 +316,11 @@ score:
   facets:
     access_clarity: 66.0
     contract_governance: 35.6
-    contract_quality: 9.9
+    contract_quality: 8.3
     developer_ergonomics: 64.3
     discoverability: 57.1
     operational_transparency: 33.3
-  previous_composite: 45.1
+  previous_composite: 44.7
   provenance:
     conformance: first-party
     contracts:
@@ -340,8 +339,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

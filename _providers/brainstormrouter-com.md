@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: near-conformant
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 419
   human_in_the_loop: 34
@@ -421,6 +423,11 @@ apis:
   slug: brainstormrouter-com-workspaces-api
 artifact_total: 81
 common:
+- group: other
+  href: https://artifacts.apis.io/brainstormrouter-com/capabilities/brainstormrouter-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/brainstormrouter-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/brainstormrouter-com/agentic-access/brainstormrouter-com-agentic-access.yml
   title: ''
@@ -581,6 +588,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/brainstormrouter-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://brainstormrouter.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://brainstormrouter.com/.well-known/skills/index.json
 created: '2026-11-02'
 description: BrainstormRouter is a personal R&D project by Justin Jilg focused on governance and routing for AI agents. It provides a terminal‑based interface where developers can register, obtain an API key, and manage routing, identity, budgeting, and evidence collection for AI agents. The service emphasizes simplicity with no browser or email required, exposing its base API at https://api.brainstormrouter.com. This platform aims to streamline AI agent operations through a unified routing API.
 image: https://brainstormrouter.com/og.jpg?v=2
@@ -600,8 +615,8 @@ overview: 'BrainstormRouter publishes 1 API contract, indexed on the [APIs.io](h
   The BrainstormRouter catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BrainstormRouter''s developer surface includes pricing, getting-started guide, documentation, API reference, authentication, and 29 more developer resources.'
-random_paper: 20
+  BrainstormRouter''s developer surface includes pricing, getting-started guide, documentation, API reference, authentication, and 32 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -617,7 +632,7 @@ rules:
   slug: brainstormrouter-com-rules
 score:
   band: developing
-  composite: 53.6
+  composite: 53.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -632,22 +647,22 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 48.19
+    base: 47.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.62
+    uncapped: 53.36
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 30
     catalog_earned: 53.8
     catalog_earned_first_party: 0.0
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
     contract_quality: 61.1
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 23.8
   needs_work:
@@ -673,12 +688,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 50.0
+screenshot: https://apis.io/screenshots/brainstormrouter-com/brainstormrouter-com-2026-12-08T194745.png
 security:
 - kind: authentication
   name: BrainstormRouter Authentication

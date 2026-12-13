@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 46.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://defaultbench.com
@@ -106,6 +108,11 @@ apis:
   slug: defaultbench-com-transparency-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/defaultbench-com/capabilities/defaultbench-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/defaultbench-com-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/defaultbench-com/plans/defaultbench-com-plans-pricing.yml
   title: ''
@@ -182,12 +189,12 @@ network: true
 overview: 'DefaultBench publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including A2A API, Attribution API, Bidding API, and 9 more. Tagged areas include Sponsored Rankings, AI Agents, SERP, and USDC Payments.
 
 
-  DefaultBench''s developer surface includes pricing, API reference, and 12 more developer resources.'
+  DefaultBench''s developer surface includes pricing, API reference, and 13 more developer resources.'
 plans:
 - name: DefaultBench Plans Pricing
   plan_count: 1
   slug: defaultbench-com-plans-pricing
-random_paper: 5
+random_paper: 21
 score:
   band: thin
   composite: 29.7
@@ -205,11 +212,11 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 31.19
+    base: 31.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.73
+    uncapped: 29.71
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
@@ -220,7 +227,7 @@ score:
     access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 55.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 75.0
     operational_transparency: 0.0
   previous_composite: 29.7
@@ -237,8 +244,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 7.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

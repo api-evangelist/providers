@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -40,10 +42,10 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.9
-  scored_at: '2026-11-28'
+  score: 10.3
+  scored_at: '2026-12-12'
 api_count: 0
-artifact_total: 4
+artifact_total: 3
 common:
 - group: agent
   href: https://artifacts.apis.io/oldweb-tech/mcp/oldweb-tech-hosted-mcp.yml
@@ -95,25 +97,20 @@ rate_limits:
 - limit_count: 0
   name: oldweb-tech Rate Limits
   slug: oldweb-tech-rate-limits
-scopes:
-- name: oldweb-tech Scopes
-  scope_count: 0
-  slug: oldweb-tech-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: minimal
-  composite: 8.3
+  composite: 6.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.6
+      contribution: -1.48
       facet: regulatory
       mean: 13.2
-      score: 17.2
+      score: 3.3
       weight: 0.15
     base: 7.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.33
+    uncapped: 6.25
   coverage:
     artifact_dirs: 21
     catalog_earned: 27.0
@@ -121,7 +118,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.1
   facets:
     access_clarity: 12.8
     contract_governance: 0.0
@@ -144,9 +141,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 17.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 3.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

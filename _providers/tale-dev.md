@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 78
   human_in_the_loop: 5
@@ -308,6 +310,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/tale-dev-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/tale-project/tale
 created: '2026-10-09'
 description: Tale is an open-source (MIT) AI platform from Ruler GmbH (Spiez, Switzerland) for knowledge, chat, agents, skills and automations, self-hosted or run as Tale Enterprise in CH/EU clouds. Each deployment exposes the Tale Platform API (REST under /api/v1 with Bearer organization API keys), an MCP endpoint at /api/v1/mcp with 22 documented tools, webhook triggers and OpenAI/Anthropic-compatible model endpoints.
 finops:
@@ -466,7 +472,7 @@ overview: 'Tale publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The Tale catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Tale''s developer surface includes authentication, documentation, API reference, getting-started guide, changelog, pricing, and 28 more developer resources.'
+  Tale''s developer surface includes authentication, documentation, API reference, getting-started guide, changelog, pricing, and 29 more developer resources.'
 plans:
 - name: Tale Plans Pricing
   plan_count: 2
@@ -474,7 +480,7 @@ plans:
 - name: Tale Price Estimates
   plan_count: 0
   slug: tale-dev-price-estimates
-random_paper: 6
+random_paper: 2
 rate_limits:
 - limit_count: 6
   name: Tale Rate Limits
@@ -494,7 +500,7 @@ rules:
   slug: tale-dev-rules
 score:
   band: strong
-  composite: 62.0
+  composite: 61.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -509,9 +515,9 @@ score:
       mean: 7.06
       score: 88.9
       weight: 0.1
-    base: 53.44
+    base: 53.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.96
+    uncapped: 61.76
   coverage:
     artifact_dirs: 34
     catalog_earned: 85.8
@@ -519,12 +525,12 @@ score:
     catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 64.2
-    developer_ergonomics: 42.3
+    developer_ergonomics: 41.3
     discoverability: 68.3
     operational_transparency: 54.8
   previous_composite: 62.0
@@ -544,8 +550,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

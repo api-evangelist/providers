@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 54.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -215,7 +217,7 @@ plans:
 - name: Quandl (Nasdaq Data Link) Plans Pricing
   plan_count: 1
   slug: quandl-plans-pricing
-random_paper: 21
+random_paper: 1
 rate_limits:
 - limit_count: 1
   name: Quandl (Nasdaq Data Link) Rate Limits
@@ -234,7 +236,7 @@ rules:
   slug: quandl-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 34.1
+  composite: 33.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -243,9 +245,9 @@ score:
       mean: 20.6
       score: 15.7
       weight: 0.15
-    base: 34.86
+    base: 34.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.12
+    uncapped: 33.88
   coverage:
     artifact_dirs: 15
     catalog_earned: 47.3
@@ -253,12 +255,12 @@ score:
     catalog_gap: 67.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 4.3
     contract_governance: 9.8
     contract_quality: 63.5
-    developer_ergonomics: 50.0
+    developer_ergonomics: 48.8
     discoverability: 57.1
     operational_transparency: 9.5
   previous_composite: 34.1
@@ -275,8 +277,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: The FarmReady REST API gives external systems programmatic access to your farm data.
@@ -51,7 +53,7 @@ apis:
 - description: 'FarmReady (Bolt, Cart, Shed) API as documented publicly: 23 operations. Contract generated from the documentation by API Evangelist (2026-10-28); not the provider''s own document.'
   name: FarmReady (Bolt, Cart, Shed) API
   slug: farmready-api
-artifact_total: 15
+artifact_total: 14
 common:
 - group: operate
   href: https://artifacts.apis.io/farmready/rate-limits/farmready-rate-limits.yml
@@ -211,7 +213,7 @@ plans:
 - name: FarmReady (Bolt, Cart, Shed) Plans Pricing
   plan_count: 0
   slug: farmready-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 1
   name: FarmReady (Bolt, Cart, Shed) Rate Limits
@@ -229,25 +231,20 @@ rules:
     info: 1
     warn: 1
   slug: farmready-rules
-scopes:
-- name: FarmReady (Bolt, Cart, Shed) Scopes
-  scope_count: 0
-  slug: farmready-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 33.3
+  composite: 31.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
-    base: 31.35
+    base: 31.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.34
+    uncapped: 31.73
   coverage:
     artifact_dirs: 29
     catalog_earned: 65.8
@@ -255,12 +252,12 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 38.3
     contract_governance: 22.0
     contract_quality: 26.1
-    developer_ergonomics: 28.6
+    developer_ergonomics: 27.9
     discoverability: 57.1
     operational_transparency: 23.8
   needs_work:
@@ -283,9 +280,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

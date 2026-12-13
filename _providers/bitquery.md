@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.1
-  scored_at: '2026-11-28'
+  score: 44.3
+  scored_at: '2026-12-12'
 api_count: 10
 apis:
 - description: Unified GraphQL endpoint for querying onchain data across 40+ supported blockchains - blocks, transactions, transfers, DEX trades, balances, holders, NFTs, prices, events, traces. Standard GraphQL POS
@@ -129,6 +131,14 @@ common:
   title: ''
   type: Blog
   url: https://bitquery.io/blog
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/bitquery/openclaw-skills-master
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/bitquery/hermes-plugin
 created: '2026-05-23'
 description: Bitquery is a blockchain data platform that exposes a single unified GraphQL schema across 40+ networks (Ethereum, Solana, BSC, Base, Polygon, Arbitrum, Optimism, Tron, and more) through multiple delivery modes - GraphQL over HTTP, GraphQL subscriptions over WebSocket, Kafka protobuf streams, gRPC (Solana CoreCast), an MCP server backed by ClickHouse, and parquet cloud datasets. Core data products cover token prices and OHLCV, DEX trades, transfers and wallet flows, contract calls and traces, events, NFTs and metadata, balances and holders, and mempool / pending transactions.
 finops:
@@ -159,12 +169,12 @@ overview: 'Bitquery is listed with 10 APIs on the [APIs.io](https://apis.io/) ne
   The Bitquery catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Bitquery''s developer surface includes documentation, GitHub presence, engineering blog, and 8 more developer resources.'
+  Bitquery''s developer surface includes documentation, GitHub presence, engineering blog, and 10 more developer resources.'
 plans:
 - name: Bitquery Plans Pricing
   plan_count: 1
   slug: bitquery-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 2
   name: Bitquery Rate Limits
@@ -183,8 +193,8 @@ rules:
     warn: 6
   slug: bitquery-asyncapi-spectral-rules
 score:
-  band: emerging
-  composite: 25.7
+  band: thin
+  composite: 26.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -193,9 +203,9 @@ score:
       mean: 20.6
       score: 11.1
       weight: 0.15
-    base: 27.17
+    base: 28.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.75
+    uncapped: 26.89
   coverage:
     artifact_dirs: 14
     catalog_earned: 47.8
@@ -203,12 +213,12 @@ score:
     catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 4.3
     contract_governance: 11.4
     contract_quality: 43.8
-    developer_ergonomics: 23.8
+    developer_ergonomics: 29.5
     discoverability: 80.0
     operational_transparency: 9.5
   previous_composite: 25.7
@@ -220,8 +230,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 11.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

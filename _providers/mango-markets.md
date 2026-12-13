@@ -22,7 +22,7 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: verified
+    event_surface_described: derived
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -35,11 +35,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 13.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 2
 apis:
 - baseURL: wss://fills.mngo.cloud
@@ -97,7 +96,7 @@ overview: 'Mango Markets is listed with 2 APIs on the [APIs.io](https://apis.io/
 
 
   Mango Markets'' developer surface includes documentation and 5 more developer resources.'
-random_paper: 8
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 33
@@ -141,15 +140,14 @@ score:
     discoverability: 66.1
     operational_transparency: 4.8
   previous_composite: 18.0
-  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false
@@ -168,5 +166,6 @@ tags:
 - Market Data
 - WebSocket
 - Solana
+- Mango v4
 website: https://mango.markets
 ---

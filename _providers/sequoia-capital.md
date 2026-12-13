@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-11-28'
+  generated: '2026-12-11'
   label: Freemium
   method: derived
   onboarding: unknown
@@ -22,7 +22,7 @@ modified: '2026-07-17'
 name: Sequoia Capital
 nav: Providers
 network: true
-random_paper: 4
+random_paper: 26
 slug: sequoia-capital
 tags:
 - Venture Capital

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 7
 apis:
 - description: 'NTNU runs its own Open Journal Systems installation, "NTNU Open Access Journals", on its own registrable domain at www.ntnu.no/ojs, publishing sixteen journals including Nordic Journal of Science and '
@@ -218,14 +220,14 @@ plans:
 - name: Norwegian University of Science and Technology Plans Pricing
   plan_count: 2
   slug: ntnu-plans-pricing
-random_paper: 11
+random_paper: 5
 rate_limits:
 - limit_count: 1
   name: Norwegian University of Science and Technology Rate Limits
   slug: ntnu-rate-limits
 score:
   band: emerging
-  composite: 22.0
+  composite: 21.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -234,9 +236,9 @@ score:
       mean: 18.4
       score: 30.4
       weight: 0.15
-    base: 20.2
+    base: 19.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.0
+    uncapped: 21.42
   coverage:
     artifact_dirs: 11
     catalog_earned: 44.0
@@ -244,12 +246,12 @@ score:
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.6
   facets:
     access_clarity: 6.4
     contract_governance: 18.2
     contract_quality: 5.2
-    developer_ergonomics: 23.8
+    developer_ergonomics: 20.9
     discoverability: 82.1
     operational_transparency: 19.0
   jurisdiction:
@@ -269,8 +271,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

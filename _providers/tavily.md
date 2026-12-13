@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: near-conformant
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.6
-  scored_at: '2026-11-28'
+  score: 47.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -127,6 +129,81 @@ collections:
   name: Tavily Web API
   slug: open-tavily
 common:
+- group: design
+  href: https://artifacts.apis.io/tavily/rules/tavily-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tavily-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tavily/vocabulary/tavily-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/tavily-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/tavily/conformance/tavily-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/tavily-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/tavily/overlays/tavily-crawl-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/tavily-crawl-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/tavily/llms/tavily-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/tavily-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/tavily/mcp/tavily-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/tavily-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/tavily/well-known/tavily-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/tavily-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/tavily/hosts/tavily-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tavily-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/tavily/integrations/tavily-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/tavily-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/tavily/vendors/tavily-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/tavily-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/tavily/packages/tavily-packages.yml
+  title: ''
+  type: Packages
+  url: packages/tavily-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.tavily.com/
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://app.tavily.com/playground
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.tavily.com/agents
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.tavily.com\
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.tavily.com/changelog
 - group: other
   href: https://artifacts.apis.io/tavily/capabilities/tavily-capability-edges.yml
   title: ''
@@ -254,6 +331,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/tavily-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/tavily-ai/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/tavily-ai/tavily-hermes-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/tavily-ai/nemo-helix-tavily
 created: '2026-05-23'
 description: Tavily is a web access API platform optimized for LLMs and AI agents. It exposes a unified REST surface for real-time web search, page content extraction, site crawling, sitemap mapping, and AI-driven research tasks. The platform emphasizes low-latency search with a 180ms p50 on the search endpoint, a 99.99% uptime SLA, and built-in content validation safeguards. Tavily ships Python and JavaScript SDKs and integrates cleanly with major agent frameworks and LLM providers such as OpenAI, Anthropic, and Groq. Used by more than a million developers, it is trusted by enterprise customers including Databricks, IBM, JetBrains, MongoDB, and AWS.
 finops:
@@ -280,7 +369,7 @@ overview: 'Tavily publishes 1 API contract, indexed on the [APIs.io](https://api
   The Tavily catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Tavily''s developer surface includes authentication, documentation, engineering blog, pricing, YouTube channel, support, and 22 more developer resources.'
+  Tavily''s developer surface includes sandbox, getting-started guide, API reference, authentication, documentation, engineering blog, pricing, and 40 more developer resources.'
 plans:
 - name: Tavily Plans Pricing
   plan_count: 4
@@ -288,7 +377,7 @@ plans:
 - name: Tavily Price Estimates
   plan_count: 0
   slug: tavily-price-estimates
-random_paper: 15
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: Tavily Rate Limits
@@ -307,15 +396,15 @@ rules:
     warn: 1
   slug: tavily-rules
 score:
-  band: developing
-  composite: 49.7
+  band: strong
+  composite: 57.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 1.01
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 21.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -323,27 +412,28 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.05
+    base: 57.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.68
+    uncapped: 57.56
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 58.5
+    artifact_dirs: 38
+    catalog_earned: 59.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 56.5
+    catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.9
   facets:
     access_clarity: 93.6
-    contract_governance: 13.6
+    contract_governance: 22.0
     contract_quality: 55.3
-    developer_ergonomics: 35.7
+    developer_ergonomics: 57.4
     discoverability: 75.0
-    operational_transparency: 9.5
+    operational_transparency: 23.8
   previous_composite: 49.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
@@ -355,10 +445,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 21.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

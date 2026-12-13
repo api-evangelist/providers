@@ -12,6 +12,6 @@ layout: provider
 name: cykinso
 nav: Providers
 network: true
-random_paper: 14
+random_paper: 12
 slug: cykinso
 ---

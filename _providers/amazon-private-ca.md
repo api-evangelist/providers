@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-11-28'
+  score: 37.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 4
@@ -60,41 +62,177 @@ apis:
   baseurl_source: declared
   description: The AWS Certificate Manager Private Certificate Authority API from Amazon Private CA — 23 operation(s) for aws certificate manager private certificate authority.
   name: Amazon Private CA AWS Certificate Manager Private Certificate Authority API
+  phrasing_intents:
+  - id: CreateCertificateAuthority
+    intent: Create a private CA
+    question: How do I create a root or subordinate private certificate authority?
+  - id: DeleteCertificateAuthority
+    intent: Delete a private CA
+    question: How do I delete a private certificate authority I no longer need?
+  - id: DescribeCertificateAuthority
+    intent: Describe a private CA
+    question: What is the status of my private certificate authority?
+  - id: ListCertificateAuthorities
+    intent: List private CAs
+    question: Which private certificate authorities have I created?
+  - id: RestoreCertificateAuthority
+    intent: Restore a deleted private CA
+    question: How do I bring back a private CA that I deleted by mistake?
+  - id: TagCertificateAuthority
+    intent: Tag a private CA
+    question: How do I label a private certificate authority for cost tracking?
+  - id: UntagCertificateAuthority
+    intent: Remove tags from a private CA
+    question: How do I remove a tag from a private certificate authority?
+  - id: UpdateCertificateAuthority
+    intent: Update a private CA's status or revocation config
+    question: How do I disable a private certificate authority?
+  phrasing_ops: 23
   slug: amazon-private-ca-aws-certificate-manager-private-certificate-authority-api
 - baseURL: https://pca-connector-ad.{region}.amazonaws.com
   baseurl_source: declared
   description: The Private Ca Accesscontrolentries API from Amazon Private CA — 2 operation(s) for private ca accesscontrolentries.
   name: Amazon Private CA Private Ca Accesscontrolentries API
+  phrasing_intents:
+  - id: CreateTemplateGroupAccessControlEntry
+    intent: Allow or deny a group on a template
+    question: How do I let an Active Directory group enroll with a template?
+  - id: ListTemplateGroupAccessControlEntries
+    intent: List a template's group access control entries
+    question: Which Active Directory groups are allowed or denied access to a template?
+  - id: GetTemplateGroupAccessControlEntry
+    intent: Get a template group access control entry
+    question: What access rights does a specific group have on a template?
+  - id: UpdateTemplateGroupAccessControlEntry
+    intent: Change a template group access control entry
+    question: Can I change the access rights of a group on a template?
+  - id: DeleteTemplateGroupAccessControlEntry
+    intent: Remove a group access control entry
+    question: How do I revoke a group's access to a template?
+  phrasing_ops: 5
   slug: amazon-private-ca-accesscontrolentries-api
 - baseURL: https://pca-connector-ad.{region}.amazonaws.com
   baseurl_source: declared
   description: The Private Ca Connectors API from Amazon Private CA — 2 operation(s) for private ca connectors.
   name: Amazon Private CA Private Ca Connectors API
+  phrasing_intents:
+  - id: CreateConnector
+    intent: Create an AD connector for private CA
+    question: How do I connect my private CA to an Active Directory?
+  - id: ListConnectors
+    intent: List Active Directory connectors
+    question: Which connectors have I created between my private CA and Active Directory?
+  - id: GetConnector
+    intent: Get an Active Directory connector
+    question: What directory and VPC settings does a connector use?
+  - id: DeleteConnector
+    intent: Delete an Active Directory connector
+    question: How do I remove a directory connector I created for Private CA?
+  phrasing_ops: 4
   slug: amazon-private-ca-connectors-api
 - baseURL: https://pca-connector-ad.{region}.amazonaws.com
   baseurl_source: declared
   description: The Private Ca Directoryregistrations API from Amazon Private CA — 2 operation(s) for private ca directoryregistrations.
   name: Amazon Private CA Private Ca Directoryregistrations API
+  phrasing_intents:
+  - id: CreateDirectoryRegistration
+    intent: Register an Active Directory connection
+    question: How do I connect Private CA to my Active Directory?
+  - id: ListDirectoryRegistrations
+    intent: List directory registrations
+    question: Which Active Directory connections have I registered with Private CA?
+  - id: GetDirectoryRegistration
+    intent: Get a directory registration
+    question: What state is a directory registration in?
+  - id: DeleteDirectoryRegistration
+    intent: Delete a directory registration
+    question: How do I deauthorize Private CA from an Active Directory?
+  phrasing_ops: 4
   slug: amazon-private-ca-directoryregistrations-api
 - baseURL: https://pca-connector-scep.{region}.amazonaws.com
   baseurl_source: declared
   description: The Private Ca Operations API from Amazon Private CA — 5 operation(s) for private ca operations.
   name: Amazon Private CA Private Ca Operations API
+  phrasing_intents:
+  - id: IssueCertificate
+    intent: Issue a certificate from a private CA
+    question: How do I issue a client certificate from my private certificate authority?
+  - id: GetChallengePassword
+    intent: Get a connector challenge password
+    question: What is the challenge password for a SCEP connector challenge?
+  - id: CreateChallenge
+    intent: Create a challenge password for a connector
+    question: How do I generate a challenge password for a SCEP connector?
+  - id: DeleteChallenge
+    intent: Delete a connector challenge password
+    question: How do I revoke a challenge password for a SCEP connector?
+  - id: GetChallengeMetadata
+    intent: Get a connector challenge password's metadata
+    question: When does a connector challenge password expire?
+  - id: ListChallengeMetadata
+    intent: List challenge passwords for a connector
+    question: Which challenge passwords exist for a SCEP connector?
+  phrasing_ops: 6
   slug: amazon-private-ca-operations-api
 - baseURL: https://pca-connector-ad.{region}.amazonaws.com
   baseurl_source: declared
   description: The Private Ca Serviceprincipalnames API from Amazon Private CA — 2 operation(s) for private ca serviceprincipalnames.
   name: Amazon Private CA Private Ca Serviceprincipalnames API
+  phrasing_intents:
+  - id: CreateServicePrincipalName
+    intent: Create a service principal name for a connector
+    question: How do I register a Kerberos service principal name for an AD connector?
+  - id: GetServicePrincipalName
+    intent: Get a connector's service principal name
+    question: Which service principal name does my AD connector use to authenticate?
+  - id: DeleteServicePrincipalName
+    intent: Delete a connector's service principal name
+    question: How do I remove the service principal name a connector uses to authenticate?
+  - id: ListServicePrincipalNames
+    intent: List a directory registration's service principal names
+    question: Which connectors have service principal names registered for a directory registration?
+  phrasing_ops: 4
   slug: amazon-private-ca-serviceprincipalnames-api
 - baseURL: https://pca-connector-ad.{region}.amazonaws.com
   baseurl_source: declared
   description: The Private Ca Tags API from Amazon Private CA — 1 operation(s) for private ca tags.
   name: Amazon Private CA Private Ca Tags API
+  phrasing_intents:
+  - id: ListTags
+    intent: List tags on a private CA
+    question: Which tags are attached to my private certificate authority?
+  - id: ListTagsForResource
+    intent: List tags on any resource
+    question: What tags are on a given resource?
+  - id: TagResource
+    intent: Add tags to a resource
+    question: How do I tag a private CA so I can organize it?
+  - id: UntagResource
+    intent: Remove tags from a resource
+    question: How do I remove tags from a private CA?
+  phrasing_ops: 4
   slug: amazon-private-ca-tags-api
 - baseURL: https://pca-connector-ad.{region}.amazonaws.com
   baseurl_source: declared
   description: The Private Ca Templates API from Amazon Private CA — 2 operation(s) for private ca templates.
   name: Amazon Private CA Private Ca Templates API
+  phrasing_intents:
+  - id: CreateTemplate
+    intent: Create a certificate template for a connector
+    question: How do I create a certificate template that Active Directory groups can enroll with?
+  - id: ListTemplates
+    intent: List certificate templates for a connector
+    question: Which certificate templates are configured for my private CA connector?
+  - id: GetTemplate
+    intent: Get a certificate template
+    question: What definition does a specific certificate template use?
+  - id: UpdateTemplate
+    intent: Update a certificate template
+    question: How do I change the certificate template definition after creating it?
+  - id: DeleteTemplate
+    intent: Delete a certificate template
+    question: Does deleting a certificate template revoke the certificates it issued?
+  phrasing_ops: 5
   slug: amazon-private-ca-templates-api
 artifact_total: 332
 collections:
@@ -2355,7 +2493,7 @@ plans:
 - name: Amazon Private CA Plans Pricing
   plan_count: 10
   slug: amazon-private-ca-plans-pricing
-random_paper: 5
+random_paper: 15
 rate_limits:
 - limit_count: 32
   name: Amazon Private CA Rate Limits
@@ -2398,7 +2536,7 @@ rules:
   slug: amazon-private-ca-spectral-rules
 score:
   band: exemplar
-  composite: 80.4
+  composite: 80.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2413,22 +2551,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 78.03
+    base: 78.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 80.36
+    uncapped: 80.61
   coverage:
-    artifact_dirs: 48
+    artifact_dirs: 49
     catalog_earned: 96.0
     catalog_earned_first_party: 24.0
     catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 84.9
-    developer_ergonomics: 82.3
+    contract_quality: 85.6
+    developer_ergonomics: 82.7
     discoverability: 91.1
     operational_transparency: 57.1
   jurisdiction:
@@ -2443,8 +2581,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 88.9
-      total: 9
+      marker_coverage: 100.0
+      total: 8
     mcp: derived
     skills: derived
   regulatory:
@@ -2453,8 +2591,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

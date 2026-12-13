@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.9
-  scored_at: '2026-11-28'
+  score: 41.4
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://www.avocadoai.co/api/v1
@@ -52,7 +54,7 @@ apis:
   description: 'HTTP endpoints behind the Avocado MCP server and CLI: MCP, OAuth discovery, API keys and generation. Not a public developer API.'
   name: Avocado AI API
   slug: avocado-ai-api
-artifact_total: 8
+artifact_total: 7
 common:
 - group: operate
   href: https://artifacts.apis.io/avocadoai-co/rate-limits/avocadoai-co-rate-limits.yml
@@ -230,30 +232,25 @@ plans:
 - name: Avocado AI Plans Pricing
   plan_count: 5
   slug: avocadoai-co-plans-pricing
-random_paper: 20
+random_paper: 14
 rate_limits:
 - limit_count: 1
   name: Avocado AI Rate Limits
   slug: avocadoai-co-rate-limits
-scopes:
-- name: Avocado AI Scopes
-  scope_count: 0
-  slug: avocadoai-co-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 52.7
+  composite: 51.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.28
+      contribution: -0.09
       facet: regulatory
       mean: 17.9
-      score: 26.4
+      score: 17.3
       weight: 0.15
-    base: 51.39
+    base: 51.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.67
+    uncapped: 51.5
   coverage:
     artifact_dirs: 36
     catalog_earned: 61.3
@@ -261,12 +258,12 @@ score:
     catalog_gap: 53.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -1.2
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
     contract_quality: 40.2
-    developer_ergonomics: 54.8
+    developer_ergonomics: 55.8
     discoverability: 86.7
     operational_transparency: 19.0
   needs_work:
@@ -275,7 +272,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.4
+  previous_composite: 52.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -284,9 +281,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

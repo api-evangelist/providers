@@ -12,13 +12,13 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.0
-  scored_at: '2026-11-28'
+  score: 37.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -75,6 +76,11 @@ apis:
   slug: topxea-com-typesafe-api
 artifact_total: 16
 common:
+- group: other
+  href: https://artifacts.apis.io/topxea-com/capabilities/topxea-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/topxea-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/topxea-com/mcp/topxea-com-hosted-mcp.yml
   title: ''
@@ -197,6 +203,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/topxea-com-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://ai.topxea.com/.well-known/agent-skills/index.json
 created: '2026-10-29'
 description: TopxAI (topxea.com) offers AI value-chain quotes, company research, and financial data for AI‑related public companies. The platform provides historical market data, financial ratios, cash‑flow metrics, and AI tools that let users compare valuations, explore industry trends, and access subscription‑based research. With coverage of 179 companies across materials, chips, infrastructure, and applications, TopxAI serves analysts, investors, and developers seeking AI market insights.
 image: https://wlksiulicosdnerzhkdl.supabase.co/storage/v1/object/public/eastore-assets/og/cover.png
@@ -235,8 +245,8 @@ overview: 'topxea-com publishes 1 API contract, indexed on the [APIs.io](https:/
   The topxea-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  topxea-com''s developer surface includes CLI, changelog, authentication, documentation, getting-started guide, engineering blog, and 20 more developer resources.'
-random_paper: 7
+  topxea-com''s developer surface includes CLI, changelog, authentication, documentation, getting-started guide, engineering blog, and 22 more developer resources.'
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -252,7 +262,7 @@ rules:
   slug: topxea-com-rules
 score:
   band: developing
-  composite: 49.8
+  composite: 50.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -267,22 +277,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.17
+    base: 50.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.8
+    uncapped: 50.0
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 62.0
     catalog_earned_first_party: 0.0
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 38.3
     contract_governance: 19.7
     contract_quality: 75.6
-    developer_ergonomics: 56.4
+    developer_ergonomics: 57.4
     discoverability: 75.0
     operational_transparency: 19.0
   needs_work:
@@ -308,8 +318,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

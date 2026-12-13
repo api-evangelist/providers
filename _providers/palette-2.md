@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Authenticated REST API for Palette's multimodal generation platform, accessed with API keys managed in the Studio profile. The base path /api/v1 is auth-gated (returns HTTP 401 without credentials). N
@@ -143,10 +145,10 @@ overview: 'Palette 2 is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   Palette 2''s developer surface includes signup flow, authentication, and 16 more developer resources.'
-random_paper: 14
+random_paper: 6
 score:
   band: emerging
-  composite: 22.8
+  composite: 22.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -155,9 +157,9 @@ score:
       mean: 17.9
       score: 27.3
       weight: 0.15
-    base: 21.36
+    base: 21.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.77
+    uncapped: 22.67
   coverage:
     artifact_dirs: 10
     catalog_earned: 37.0
@@ -165,12 +167,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 21.4
+    developer_ergonomics: 20.9
     discoverability: 73.2
     operational_transparency: 9.5
   previous_composite: 22.8
@@ -181,8 +183,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 27.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

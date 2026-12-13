@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 26.1
-  scored_at: '2026-11-28'
+  score: 29.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -84,6 +86,11 @@ apis:
   slug: roboto-search-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/roboto/capabilities/roboto-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/roboto-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/roboto/agentic-access/roboto-agentic-access.yml
   title: ''
@@ -222,6 +229,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/roboto-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/roboto-ai/agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.roboto.ai/.well-known/agent-skills/index.json
 created: '2026-10-29'
 description: Roboto provides an analytics engine for robotics and physical AI, enabling companies to ship reliable robots at scale. Their platform ingests robot data, surfaces insights on behavior, failure causes, and improvement opportunities, and offers AI agents that can be integrated via Slack or other tools. With industry-specific solutions for drones, medical robotics, and more, Roboto aims to accelerate robot deployment through data-driven decision making and a comprehensive developer experience.
 image: https://www.roboto.ai/assets/og-image.png
@@ -241,12 +256,12 @@ overview: 'Roboto publishes 1 API contract, indexed on the [APIs.io](https://api
   The Roboto catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Roboto''s developer surface includes API reference, documentation, getting-started guide, pricing, engineering blog, and 25 more developer resources.'
+  Roboto''s developer surface includes API reference, documentation, getting-started guide, pricing, engineering blog, and 28 more developer resources.'
 plans:
 - name: Roboto Plans Pricing
   plan_count: 3
   slug: roboto-plans-pricing
-random_paper: 11
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -262,7 +277,7 @@ rules:
   slug: roboto-rules
 score:
   band: developing
-  composite: 46.3
+  composite: 47.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -271,22 +286,22 @@ score:
       mean: 15.1
       score: 11.8
       weight: 0.15
-    base: 46.84
+    base: 47.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.34
+    uncapped: 47.42
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 65.8
     catalog_earned_first_party: 12.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 60.9
-    developer_ergonomics: 38.1
+    developer_ergonomics: 43.5
     discoverability: 83.9
     operational_transparency: 4.8
   needs_work:
@@ -311,8 +326,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

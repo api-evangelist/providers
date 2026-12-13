@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: true
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 28.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -77,6 +79,11 @@ apis:
   slug: jawnestawki-pl-zawody-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/jawnestawki-pl/capabilities/jawnestawki-pl-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/jawnestawki-pl-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/jawnestawki-pl/agentic-access/jawnestawki-pl-agentic-access.yml
   title: ''
@@ -139,6 +146,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://jawnestawki.pl/prywatnosc
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://jawnestawki.pl/.well-known/agent-skills/index.json
 created: '2026-11-12'
 description: Jawne Stawki provides a public API delivering aggregated salary data for occupations in Poland, sourced from job postings over the past 90 days and updated daily. The service offers endpoints to search occupations, retrieve salary details by occupation, city, and contract type, all without requiring authentication. Data is provided in JSON format and can be used freely with attribution to jawnestawki.pl.
 image: https://jawnestawki.pl/og.png
@@ -153,7 +164,7 @@ overview: 'Jawne Stawki publishes 1 API contract, indexed on the [APIs.io](https
   The Jawne Stawki catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Jawne Stawki''s developer surface includes API reference and 12 more developer resources.'
+  Jawne Stawki''s developer surface includes API reference and 14 more developer resources.'
 random_paper: 1
 rules:
 - authorship: generated
@@ -179,11 +190,11 @@ score:
       mean: 13.3
       score: 8.8
       weight: 0.15
-    base: 27.81
+    base: 27.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.13
+    uncapped: 27.07
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 63.5
@@ -194,7 +205,7 @@ score:
     access_clarity: 17.4
     contract_governance: 18.2
     contract_quality: 47.7
-    developer_ergonomics: 13.6
+    developer_ergonomics: 13.3
     discoverability: 75.0
     operational_transparency: 0.0
   jurisdiction:
@@ -228,13 +239,14 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 8.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/jawnestawki-pl/jawnestawki-pl-2026-12-08T221633.png
 security:
 - kind: domain-security
   name: Jawne Stawki Domain Security

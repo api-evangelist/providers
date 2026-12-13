@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.9
-  scored_at: '2026-11-28'
+  score: 54.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 326
   human_in_the_loop: 44
@@ -1581,7 +1583,7 @@ plans:
 - name: Agoragentic Plans Pricing
   plan_count: 2
   slug: agoragentic-com-plans-pricing
-random_paper: 12
+random_paper: 8
 rate_limits:
 - limit_count: 2
   name: Agoragentic Rate Limits
@@ -1616,9 +1618,9 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 68.4
+    base: 68.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.66
+    uncapped: 78.73
   coverage:
     artifact_dirs: 42
     catalog_earned: 57.5
@@ -1631,7 +1633,7 @@ score:
     access_clarity: 74.5
     contract_governance: 31.8
     contract_quality: 60.3
-    developer_ergonomics: 85.7
+    developer_ergonomics: 86.0
     discoverability: 85.0
     operational_transparency: 69.0
   jurisdiction:
@@ -1656,8 +1658,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 54.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,18 +32,19 @@ agent_readiness:
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: false
-    pagination_ratio: partial
+    oss_agent_tooling: na
+    pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-28'
+  score: 36.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 47
   human_in_the_loop: 4
@@ -50,7 +52,7 @@ agentic_access:
   operation_count: 82
   slug: symphony-agentic-access
   summary_line: 82 operations · 47 acting · 4 human-in-the-loop
-api_count: 10
+api_count: 11
 apis:
 - baseURL: https://acme.symphony.com
   baseurl_source: declared
@@ -142,17 +144,107 @@ apis:
   description: The Util API from Symphony — 1 operation(s) for util.
   name: Symphony Util API
   slug: symphony-util-api
+- baseURL: https://yourpodURL.symphony.com/pod
+  baseurl_source: declared
+  description: The Admin API from Symphony, for admin.
+  name: Symphony Admin API
+  slug: symphony-admin-api
+- baseURL: https://yourpodURL.symphony.com/pod
+  baseurl_source: declared
+  description: The Application API from Symphony, for application.
+  name: Symphony Application API
+  slug: symphony-application-api
+- baseURL: https://yourpodURL.symphony.com/pod
+  baseurl_source: declared
+  description: The Connection API from Symphony, for connection.
+  name: Symphony Connection API
+  slug: symphony-connection-api
+- baseURL: https://yourpodURL.symphony.com/pod
+  baseurl_source: declared
+  description: The Disclaimer API from Symphony, for disclaimer.
+  name: Symphony Disclaimer API
+  slug: symphony-disclaimer-api
+- baseURL: https://yourpodURL.symphony.com/pod
+  baseurl_source: declared
+  description: The File Ext API from Symphony, for file ext.
+  name: Symphony File Ext API
+  slug: symphony-file-ext-api
+- baseURL: https://yourpodURL.symphony.com/pod
+  baseurl_source: declared
+  description: The InfoBarriers API from Symphony, for infobarriers.
+  name: Symphony Info Barriers API
+  slug: symphony-infobarriers-api
+- baseURL: https://yourpodURL.symphony.com/pod
+  baseurl_source: declared
+  description: The MessageSuppression API from Symphony, for messagesuppression.
+  name: Symphony Message Suppression API
+  slug: symphony-messagesuppression-api
+- baseURL: https://yourpodURL.symphony.com/pod
+  baseurl_source: declared
+  description: The Pod API from Symphony, for pod.
+  name: Symphony Pod API
+  slug: symphony-pod-api
+- baseURL: https://yourpodURL.symphony.com/pod
+  baseurl_source: declared
+  description: The Presence API from Symphony, for presence.
+  name: Symphony Presence API
+  slug: symphony-presence-api
+- baseURL: https://yourpodURL.symphony.com/pod
+  baseurl_source: declared
+  description: The Room Membership API from Symphony, for room membership.
+  name: Symphony Room Membership API
+  slug: symphony-room-membership-api
+- baseURL: https://yourpodURL.symphony.com/pod
+  baseurl_source: declared
+  description: The Security API from Symphony, for security.
+  name: Symphony Security API
+  slug: symphony-security-api
+- baseURL: https://yourpodURL.symphony.com/pod
+  baseurl_source: declared
+  description: The Session API from Symphony, for session.
+  name: Symphony Session API
+  slug: symphony-session-api
+- baseURL: https://yourpodURL.symphony.com/pod
+  baseurl_source: declared
+  description: The SsoConfiguration API from Symphony, for ssoconfiguration.
+  name: Symphony SSO Configuration API
+  slug: symphony-ssoconfiguration-api
+- baseURL: https://yourpodURL.symphony.com/pod
+  baseurl_source: declared
+  description: The Streams API from Symphony, for streams.
+  name: Symphony Streams API
+  slug: symphony-streams-api
+- baseURL: https://yourpodURL.symphony.com/pod
+  baseurl_source: declared
+  description: The System API from Symphony, for system.
+  name: Symphony System API
+  slug: symphony-system-api
+- baseURL: https://yourpodURL.symphony.com/pod
+  baseurl_source: declared
+  description: The User API from Symphony, for user.
+  name: Symphony User API
+  slug: symphony-user-api
+- baseURL: https://yourpodURL.symphony.com/pod
+  baseurl_source: declared
+  description: The Users API from Symphony, for users.
+  name: Symphony Users API
+  slug: symphony-users-api
+- baseURL: https://yourpodURL.symphony.com/pod
+  baseurl_source: declared
+  description: The App Entitlement API from Symphony, for app entitlement.
+  name: Symphony App Entitlement API
+  slug: symphony-app-entitlement-api
 - baseURL: https://acme.symphony.com
   baseurl_source: declared
-  description: The Audit Trail API from Symphony — 1 operation(s) for audit trail.
+  description: The Audit Trail API from Symphony, for audit trail.
   name: Symphony Audit Trail API
   slug: symphony-audit-trail-api
 - baseURL: https://acme.symphony.com
   baseurl_source: declared
-  description: The Data Feeds API from Symphony — 3 operation(s) for data feeds.
+  description: The Data Feeds API from Symphony, for data feeds.
   name: Symphony Data Feeds API
   slug: symphony-data-feeds-api
-artifact_total: 83
+artifact_total: 153
 collections:
 - collection_type: open
   name: Symphony Agent Add API
@@ -302,6 +394,109 @@ collections:
   name: Symphony Agent Add Violations API
   slug: open-symphony-violations-api
 common:
+- group: design
+  href: https://artifacts.apis.io/symphony/rules/symphony-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/symphony-rules.yml
+- group: design
+  href: https://artifacts.apis.io/symphony/rules/symphony-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/symphony-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/symphony/json-ld/symphony-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/symphony-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/symphony/vocabulary/symphony-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/symphony-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/symphony/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/symphony/data-model/symphony-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/symphony-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/symphony/cli/symphony-cli.yml
+  title: ''
+  type: CLI
+  url: cli/symphony-cli.yml
+- group: design
+  href: https://artifacts.apis.io/symphony/errors/symphony-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/symphony-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/symphony/conformance/symphony-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/symphony-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/symphony/llms/symphony-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/symphony-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/symphony/well-known/symphony-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/symphony-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/symphony/hosts/symphony-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/symphony-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/symphony/integrations/symphony-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/symphony-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/symphony/vendors/symphony-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/symphony-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/symphony/packages/symphony-packages.yml
+  title: ''
+  type: Packages
+  url: packages/symphony-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://symphony.com/legal/terms-of-service/
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.symphony.com/hc/en-us
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://symphony.com/legal/privacy-policy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://symphony.com/company/news-press-events/news/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://symphony.com/company/leadership/
+- group: company
+  title: ''
+  type: Blog
+  url: https://symphony.com/insights/blog/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.developers.symphony.com/bots/getting-started
 - group: commercial
   href: https://artifacts.apis.io/symphony/plans/symphony-plans-pricing.yml
   title: ''
@@ -385,14 +580,18 @@ common:
   title: ''
   type: SDKs
   url: https://docs.developers.symphony.com/developer-tools/developer-tools/bdk-2.0
-- group: operate
-  title: ''
-  type: ChangeLog
-  url: https://docs.developers.symphony.com/admin-guide/release-notes
 - group: agent
   title: ''
   type: LlmsText
   url: https://rest-api.symphony.com/llms.txt
+coverage:
+  checked: '2026-12-11'
+  detail: Documentation pages are JavaScript-rendered and no machine‑readable OpenAPI/GraphQL specs were found.
+  evidence:
+  - status: 200
+    url: https://developers.symphony.com/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-03'
 description: Symphony is a secure collaboration platform designed for professional teams, particularly in financial services. It provides end-to-end encrypted messaging, voice, video, and workflows for regulated industries. Symphony's developer platform enables bot automation, workflow integrations, and extension apps through a suite of REST APIs including the Pod API, Agent API, Authenticator API, Login API, Profile Manager API, and Community Connect API.
 examples:
@@ -412,12 +611,156 @@ finops:
   template: false
 image: https://symphony.com/favicon.ico
 json_schemas:
+- name: AckId
+  property_count: 2
+  slug: symphony-ack-id
+- name: AgentInfo
+  property_count: 8
+  slug: symphony-agent-info
+- name: ApiInfo
+  property_count: 3
+  slug: symphony-api-info
+- name: AuthenticateExtensionAppRequest
+  property_count: 2
+  slug: symphony-authenticate-extension-app-request
+- name: AuthenticateRequest
+  property_count: 1
+  slug: symphony-authenticate-request
+- name: BaseSignal
+  property_count: 4
+  slug: symphony-base-signal
+- name: ChannelCoUserAndCompany
+  property_count: 12
+  slug: symphony-channel-co-user-and-company
+- name: ChannelCoUser
+  property_count: 10
+  slug: symphony-channel-co-user
+- name: ChannelCoUsersListRequest
+  property_count: 2
+  slug: symphony-channel-co-users-list-request
+- name: ChannelCoUsersListResponse
+  property_count: 4
+  slug: symphony-channel-co-users-list-response
+- name: ChannelSubscriberResponse
+  property_count: 4
+  slug: symphony-channel-subscriber-response
+- name: ChannelSubscriptionResponse
+  property_count: 4
+  slug: symphony-channel-subscription-response
+- name: ExtensionAppTokens
+  property_count: 4
+  slug: symphony-extension-app-tokens
+- name: GroupList
+  property_count: 2
+  slug: symphony-group-list
+- name: Jwks
+  property_count: 1
+  slug: symphony-jwks
+- name: JwtToken
+  property_count: 3
+  slug: symphony-jwt-token
 - name: Symphony Message
   property_count: 12
   slug: symphony-message
+- name: MessageSearchQuery
+  property_count: 10
+  slug: symphony-message-search-query
+- name: PodCertificate
+  property_count: 1
+  slug: symphony-pod-certificate
+- name: ReadGroup
+  property_count: 18
+  slug: symphony-read-group
 - name: Symphony Room
   property_count: 2
   slug: symphony-room
+- name: ShareContent
+  property_count: 2
+  slug: symphony-share-content
+- name: SignalList
+  property_count: 0
+  slug: symphony-signal-list
+- name: Signal
+  property_count: 6
+  slug: symphony-signal
+- name: SimpleMessage
+  property_count: 1
+  slug: symphony-simple-message
+- name: SuccessResponse
+  property_count: 1
+  slug: symphony-success-response
+- name: Token
+  property_count: 3
+  slug: symphony-token
+- name: TypeList
+  property_count: 2
+  slug: symphony-type-list
+- name: Type
+  property_count: 7
+  slug: symphony-type
+- name: UpdateChannelCoUserRequest
+  property_count: 8
+  slug: symphony-update-channel-co-user-request
+- name: UserOnboardingAvaibilityResponse
+  property_count: 4
+  slug: symphony-user-onboarding-avaibility-response
+- name: V1AuditTrailInitiatorList
+  property_count: 2
+  slug: symphony-v1-audit-trail-initiator-list
+- name: V1DLPDictionaryMetadataCreateRequest
+  property_count: 2
+  slug: symphony-v1-dlpdictionary-metadata-create-request
+- name: V1DLPPolicyRequest
+  property_count: 5
+  slug: symphony-v1-dlppolicy-request
+- name: V1DLPViolationSignalResponse
+  property_count: 2
+  slug: symphony-v1-dlpviolation-signal-response
+- name: V2Error
+  property_count: 3
+  slug: symphony-v2-error
+- name: V2Message
+  property_count: 7
+  slug: symphony-v2-message
+- name: V3DLPPoliciesCollectionResponse
+  property_count: 4
+  slug: symphony-v3-dlppolicies-collection-response
+- name: V3DLPPolicyRequest
+  property_count: 3
+  slug: symphony-v3-dlppolicy-request
+- name: V3DLPViolationSignalResponse
+  property_count: 2
+  slug: symphony-v3-dlpviolation-signal-response
+- name: V3Health
+  property_count: 4
+  slug: symphony-v3-health
+- name: V4ImportResponseList
+  property_count: 0
+  slug: symphony-v4-import-response-list
+- name: V4MessageBlastResponse
+  property_count: 2
+  slug: symphony-v4-message-blast-response
+- name: V4MessageImportList
+  property_count: 0
+  slug: symphony-v4-message-import-list
+- name: V4MessageList
+  property_count: 0
+  slug: symphony-v4-message-list
+- name: V4Message
+  property_count: 20
+  slug: symphony-v4-message
+- name: V5DatafeedCreateBody
+  property_count: 1
+  slug: symphony-v5-datafeed-create-body
+- name: V5Datafeed
+  property_count: 3
+  slug: symphony-v5-datafeed
+- name: V5EventList
+  property_count: 2
+  slug: symphony-v5-event-list
+- name: V5EventsReadBody
+  property_count: 5
+  slug: symphony-v5-events-read-body
 json_structures:
 - name: Symphony Message Structure
   property_count: 0
@@ -432,18 +775,18 @@ modified: '2026-10-06'
 name: Symphony
 nav: Providers
 network: true
-overview: 'Symphony publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including All API, App API, Authenticate API, and 17 more. Tagged areas include Collaboration, Communications, Financial Services, Messaging, and Secure Communication.
+overview: 'Symphony publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including All API, App API, Authenticate API, and 35 more. Tagged areas include Collaboration, Communications, Financial Services, Messaging, and Secure Communication.
 
 
   The Symphony catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Symphony''s developer surface includes authentication, documentation, API reference, GitHub presence, sandbox, changelog, and 15 more developer resources.'
+  Symphony''s developer surface includes CLI, support, engineering blog, getting-started guide, authentication, documentation, API reference, and 35 more developer resources.'
 plans:
 - name: Symphony Plans Pricing
   plan_count: 1
   slug: symphony-plans-pricing
-random_paper: 19
+random_paper: 7
 rate_limits:
 - limit_count: 1
   name: Symphony Rate Limits
@@ -473,60 +816,63 @@ rules:
     warn: 7
   slug: symphony-rules
 score:
-  band: thin
-  composite: 31.4
+  band: developing
+  composite: 47.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 18.6
       weight: 0.15
     - against: peer mean
-      contribution: -0.71
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 0.0
+      score: 22.2
       weight: 0.1
-    base: 32.75
+    base: 45.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.4
+    uncapped: 47.34
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 56.5
+    artifact_dirs: 33
+    catalog_earned: 70.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 58.5
+    catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 15.9
   facets:
-    access_clarity: 4.3
-    contract_governance: 13.6
-    contract_quality: 56.1
-    developer_ergonomics: 35.7
-    discoverability: 78.6
+    access_clarity: 21.3
+    contract_governance: 31.8
+    contract_quality: 59.5
+    developer_ergonomics: 64.5
+    discoverability: 82.1
     operational_transparency: 9.5
   previous_composite: 31.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 100.0
-      total: 20
+      marker_coverage: 50.0
+      total: 38
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
-    score: 0.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/symphony/symphony-2026-06-20T194823.png
 security:
 - kind: authentication
@@ -537,6 +883,16 @@ security:
   name: Symphony Domain Security
   slug: symphony-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
+skill_count: 4
+skills:
+- name: symphony-create-and-subscribe-signal
+  slug: symphony-create-and-subscribe-signal
+- name: symphony-create-user-with-role
+  slug: symphony-create-user-with-role
+- name: symphony-message-search-and-retrieve
+  slug: symphony-message-search-and-retrieve
+- name: symphony-post-and-fetch-stream-messages
+  slug: symphony-post-and-fetch-stream-messages
 slug: symphony
 tags:
 - Collaboration

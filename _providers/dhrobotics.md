@@ -12,6 +12,6 @@ layout: provider
 name: dhrobotics
 nav: Providers
 network: true
-random_paper: 7
+random_paper: 9
 slug: dhrobotics
 ---

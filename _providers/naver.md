@@ -1,48 +1,61 @@
 ---
 access_model:
-  confidence: low
-  label: Free
-  onboarding: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Free · Self-serve signup
+  onboarding: self-serve
   pricing: free
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: human-only
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: partial
+    agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: na
+    openapi_examples: partial
+    operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
-    spec_presence: false
+    reversibility_documented: documented
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-28'
-api_count: 18
+  score: 30.4
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 9
+  human_in_the_loop: 0
+  name: Naver Agentic Access
+  operation_count: 25
+  slug: naver-agentic-access
+  summary_line: 25 operations · 9 acting
+api_count: 1
 apis:
 - description: 'Naver Search API returns search results across Naver''s catalogs: blog, news, book, encyclopedia, café article, knowledge-in (Kin), web document, image, shopping product, and academic document. Each ca'
   name: Naver Search Open API
@@ -98,8 +111,102 @@ apis:
 - description: CDN+ and Global Edge are Naver Cloud Platform's Korean and global content delivery services, with cache configuration, purge, and traffic-reporting APIs.
   name: Naver Cloud CDN+ / Global Edge API
   slug: cdn-plus
-artifact_total: 22
+- baseURL: https://openapi.naver.com/
+  baseurl_source: declared
+  description: Naver A.I platform and APIs
+  name: Naver Clova API
+  slug: naver-clova-api
+- baseURL: https://openapi.naver.com/
+  baseurl_source: declared
+  description: Naver Mpas JS, geocode, static map APIs
+  name: Naver Maps API
+  slug: naver-maps-api
+- baseURL: https://openapi.naver.com/
+  baseurl_source: declared
+  description: Login with Naver Id
+  name: Naver Naver Login API
+  slug: naver-naver-login-api
+- baseURL: https://openapi.naver.com/
+  baseurl_source: declared
+  description: Naver data trend, search, shorten url, captcha APIs
+  name: Naver Naver Services API
+  slug: naver-naver-services-api
+- baseURL: https://openapi.naver.com/
+  baseurl_source: declared
+  description: Naver Machine Learning Translation APIs
+  name: Naver Papago API
+  slug: naver-papago-api
+artifact_total: 31
 common:
+- group: agent
+  href: https://artifacts.apis.io/naver/agentic-access/naver-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/naver-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/naver/rules/naver-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/naver-rules.yml
+- group: design
+  href: https://artifacts.apis.io/naver/vocabulary/naver-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/naver-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/naver/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/naver/data-model/naver-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/naver-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/naver/errors/naver-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/naver-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/naver/conformance/naver-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/naver-conformance.yml
+- group: build
+  href: https://artifacts.apis.io/naver/packages/naver-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/naver-packages.yml
+- group: build
+  href: https://artifacts.apis.io/naver/packages/naver-packages.yml
+  title: ''
+  type: Packages
+  url: packages/naver-packages.yml
+- group: auth
+  href: https://artifacts.apis.io/naver/authentication/naver-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/naver-authentication.yml
+- group: agent
+  href: https://artifacts.apis.io/naver/well-known/naver-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/naver-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/naver/hosts/naver-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/naver-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/naver/integrations/naver-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/naver-integration-edges.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.navercorp.com/policy/privacy
 - group: commercial
   href: https://artifacts.apis.io/naver/plans/naver-plans-pricing.yml
   title: ''
@@ -124,6 +231,11 @@ common:
   title: ''
   type: Website
   url: https://www.navercorp.com/
+- group: docs
+  href: https://artifacts.apis.io/naver/openapi/naver-openapi.yml
+  title: ''
+  type: OpenAPISpec
+  url: openapi/naver-openapi.yml
 - group: start
   title: ''
   type: ConsumerPortal
@@ -192,6 +304,18 @@ common:
   title: ''
   type: Blog
   url: https://d2.naver.com/d2.atom
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/naver/design-to-ui
+coverage:
+  checked: '2026-12-10'
+  detail: OpenAPI endpoint returns error JSON instead of a machine‑readable spec
+  evidence:
+  - status: 200
+    url: https://openapi.naver.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-23'
 description: 'Naver Corp. is South Korea''s largest internet company, operating the Naver search portal, Naver Webtoon, Naver Pay, Naver Maps, Naver Shopping, WORKS Mobile, and the LINE messenger platform (jointly with SoftBank via LY Corporation). Naver runs two distinct public developer surfaces: Naver Developers (developers.naver.com) which hosts Naver''s classic Open APIs — Search (blog, news, book, encyclopedia, café, knowledge, web, image, shop, doc), Papago N2MT translation, Naver Login (OAuth 2.0), Naver Maps geocoding and static map, Datalab trend, CAPTCHA, and SmartEditor; and Naver Cloud Platform (www.ncloud.com) — Naver''s IaaS / PaaS offering with Compute (Server, Container, Functions), Storage (Object, Block, File), Network (VPC, CDN+, Global Edge), AI (CLOVA Speech, CLOVA OCR, Papago, HyperCLOVA X), Maps, SENS (SMS / push messaging), Cloud Search, and Certificate Manager.'
 finops:
@@ -208,47 +332,69 @@ modified: '2026-05-23'
 name: Naver
 nav: Providers
 network: true
-overview: 'Naver is listed with 18 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Search, Translation, Maps, Cloud Platform, and Artificial Intelligence.
+overview: 'Naver publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Clova API, Maps API, Naver Login API, and 20 more. Tagged areas include Search, Translation, Maps, Cloud Platform, and Artificial Intelligence.
 
 
-  Naver''s developer surface includes GitHub presence, engineering blog, and 20 more developer resources.'
+  The Naver catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  Naver''s developer surface includes authentication, GitHub presence, engineering blog, and 35 more developer resources.'
 plans:
 - name: Naver Plans Pricing
   plan_count: 1
   slug: naver-plans-pricing
-random_paper: 20
+random_paper: 8
 rate_limits:
 - limit_count: 2
   name: Naver Rate Limits
   slug: naver-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 79
+  extends:
+  - spectral:oas
+  name: Naver API Rules
+  rule_count: 38
+  severity_counts:
+    error: 31
+    hint: 0
+    info: 1
+    warn: 6
+  slug: naver-rules
 score:
-  band: minimal
-  composite: 10.6
+  band: thin
+  composite: 31.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -3.06
+      contribution: -1.31
       facet: regulatory
       mean: 20.4
-      score: 0.0
+      score: 11.7
       weight: 0.15
-    base: 13.7
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.64
+    uncapped: 31.02
   coverage:
-    artifact_dirs: 9
-    catalog_earned: 44.0
+    artifact_dirs: 25
+    catalog_earned: 46.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 71.0
+    catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 20.4
   facets:
-    access_clarity: 4.3
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 21.4
-    discoverability: 73.2
+    access_clarity: 12.8
+    contract_governance: 22.0
+    contract_quality: 46.2
+    developer_ergonomics: 41.3
+    discoverability: 67.9
     operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -258,26 +404,42 @@ score:
     regions:
     - japan-korea
   previous_composite: 10.6
-  provenance: null
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 5
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 11.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/naver/naver-2026-06-20T190102.png
 security:
+- kind: authentication
+  name: Naver Authentication
+  slug: naver-authentication
+  summary_line: apiKey · 3 schemes
 - kind: domain-security
   name: Naver Domain Security
   slug: naver-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 1
+skills:
+- name: naver-blog-post
+  slug: naver-blog-post
 slug: naver
 tags:
 - Search

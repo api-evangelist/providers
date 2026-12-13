@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.3
-  scored_at: '2026-11-28'
+  score: 42.7
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: The Tellius backend REST and WebSocket API. Authenticate against /api/auth/login for a JWT (or a cookie session), then call the Insights APIs (list, delete, notifications), the Search APIs (a WebSocke
@@ -254,7 +256,7 @@ plans:
 - name: Tellius Plans Pricing
   plan_count: 2
   slug: tellius-plans-pricing
-random_paper: 16
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Tellius Rate Limits
@@ -266,7 +268,7 @@ scopes:
   summary_line: 1 scope
 score:
   band: developing
-  composite: 49.8
+  composite: 49.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -275,9 +277,9 @@ score:
       mean: 15.1
       score: 30.9
       weight: 0.15
-    base: 47.47
+    base: 47.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.84
+    uncapped: 49.58
   coverage:
     artifact_dirs: 30
     catalog_earned: 45.0
@@ -285,12 +287,12 @@ score:
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 72.3
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 68.3
     operational_transparency: 19.0
   previous_composite: 49.8
@@ -304,8 +306,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

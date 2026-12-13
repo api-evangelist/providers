@@ -16,12 +16,14 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -44,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-28'
+  score: 39.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Willow API allows programmatic management of MCP servers and other resources.
@@ -193,6 +196,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/webrix-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.withwillow.ai/.well-known/agent-skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -250,12 +257,12 @@ overview: 'Willow AI Governance Control Plane publishes 1 API contract, indexed 
   The Willow AI Governance Control Plane catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Willow AI Governance Control Plane''s developer surface includes changelog, authentication, getting-started guide, documentation, pricing, engineering blog, and 23 more developer resources.'
+  Willow AI Governance Control Plane''s developer surface includes changelog, authentication, getting-started guide, documentation, pricing, engineering blog, and 24 more developer resources.'
 plans:
 - name: Willow AI Governance Control Plane Plans Pricing
   plan_count: 2
   slug: webrix-plans-pricing
-random_paper: 7
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -271,7 +278,7 @@ rules:
   slug: webrix-rules
 score:
   band: strong
-  composite: 58.8
+  composite: 59.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -286,9 +293,9 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 53.81
+    base: 54.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.82
+    uncapped: 59.92
   coverage:
     artifact_dirs: 31
     catalog_earned: 73.8
@@ -296,15 +303,15 @@ score:
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 1.1
   facets:
     access_clarity: 74.5
     contract_governance: 35.6
     contract_quality: 60.3
-    developer_ergonomics: 35.7
+    developer_ergonomics: 41.2
     discoverability: 83.9
     operational_transparency: 31.0
-  previous_composite: 57.5
+  previous_composite: 58.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -320,8 +327,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

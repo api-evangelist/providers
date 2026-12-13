@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-28'
+  score: 31.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -53,7 +55,7 @@ agentic_access:
   operation_count: 32
   slug: ditto-live-agentic-access
   summary_line: 32 operations · 21 acting
-api_count: 2
+api_count: 3
 apis:
 - description: Multi-platform embeddable SDK for peer-to-peer and cloud-synced data storage. Supports Swift, Kotlin, Flutter, React Native, JavaScript, .NET/C#, C++, Rust, Go, and Java. Developers use DQL to create,
   name: Ditto SDK
@@ -88,7 +90,7 @@ apis:
   description: The Sync API from Ditto — 1 operation(s) for sync.
   name: Ditto Sync API
   slug: ditto-live-sync-api
-artifact_total: 40
+artifact_total: 60
 collections:
 - collection_type: open
   name: Ditto HTTP RPC API Keys API
@@ -109,6 +111,102 @@ collections:
   name: Ditto HTTP RPC API Keys Sync API
   slug: open-ditto-live-sync-api
 common:
+- group: design
+  href: https://artifacts.apis.io/ditto-live/rules/ditto-live-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ditto-live-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ditto-live/rules/ditto-live-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ditto-live-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ditto-live/json-ld/ditto-live-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ditto-live-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ditto-live/vocabulary/ditto-live-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ditto-live-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/ditto-live/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/ditto-live/data-model/ditto-live-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/ditto-live-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/ditto-live/cli/ditto-live-cli.yml
+  title: ''
+  type: CLI
+  url: cli/ditto-live-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/ditto-live/changelog/ditto-live-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/ditto-live-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.ditto.com/
+- group: design
+  href: https://artifacts.apis.io/ditto-live/errors/ditto-live-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ditto-live-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/ditto-live/conformance/ditto-live-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ditto-live-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/ditto-live/a2a/ditto-live-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/ditto-live-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/ditto-live/mcp/ditto-live-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/ditto-live-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/ditto-live/hosts/ditto-live-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ditto-live-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/ditto-live/vendors/ditto-live-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ditto-live-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/ditto-live/packages/ditto-live-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/ditto-live-packages.yml
+- group: build
+  href: https://artifacts.apis.io/ditto-live/packages/ditto-live-packages.yml
+  title: ''
+  type: Packages
+  url: packages/ditto-live-packages.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.ditto.com/legal/privacy-policy
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.ditto.live/home/introduction
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.ditto.live/llms.txt
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -189,6 +287,26 @@ common:
   title: ''
   type: FinOps
   url: finops/ditto-live-finops.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.ditto.com
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/getditto/agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/getditto/vsc-es
+coverage:
+  checked: '2026-12-08'
+  detail: Docs are served via Mintlify and render as HTML shells, no machine‑readable spec was found.
+  evidence:
+  - status: 404
+    url: https://docs.ditto.live/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-06-12'
 description: Ditto is a peer-to-peer data sync platform for mobile and edge devices that enables real-time synchronization without requiring a central server, using Bluetooth, WiFi Direct, and LAN transports. The platform ships an embeddable SDK for iOS, Android, Flutter, React Native, JavaScript, .NET/C#, C++, Rust, Go, Java, and Kotlin, and backs it with an optional cloud tier (the "Big Peer") that bridges device meshes to the internet. Developers query and mutate data through DQL (Ditto Query Language) on-device, or via a cloud HTTP API (v5) against per-app endpoints. Ditto targets mission-critical mobile and edge workloads — retail, manufacturing, aviation, healthcare — where connectivity is intermittent or absent.
 examples:
@@ -220,6 +338,12 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/ditto-live.png
 json_schemas:
+- name: AddProviderRequest
+  property_count: 2
+  slug: ditto-live-add-provider-request
+- name: ApiKey
+  property_count: 4
+  slug: ditto-live-api-key
 - name: ApiKey
   property_count: 4
   slug: ditto-live-apikey
@@ -228,25 +352,73 @@ json_schemas:
   slug: ditto-live-app
 - name: BigPeerReplication
   property_count: 3
+  slug: ditto-live-big-peer-replication
+- name: BigPeerReplication
+  property_count: 3
   slug: ditto-live-bigpeer-replication
+- name: CountRequest
+  property_count: 3
+  slug: ditto-live-count-request
+- name: CountResponse
+  property_count: 2
+  slug: ditto-live-count-response
+- name: DataBridgeObject
+  property_count: 0
+  slug: ditto-live-data-bridge-object
+- name: DataBridgeRequest
+  property_count: 0
+  slug: ditto-live-data-bridge-request
 - name: DataBridge
   property_count: 5
   slug: ditto-live-databridge
 - name: Document
   property_count: 2
   slug: ditto-live-document
+- name: FindByIdRequest
+  property_count: 4
+  slug: ditto-live-find-by-id-request
+- name: FindRequest
+  property_count: 9
+  slug: ditto-live-find-request
 - name: FindRequest
   property_count: 9
   slug: ditto-live-findrequest
 - name: FindResponse
   property_count: 2
   slug: ditto-live-findresponse
+- name: ListResponse_ApiKey
+  property_count: 2
+  slug: ditto-live-list-response-api-key
+- name: ListResponse_App
+  property_count: 2
+  slug: ditto-live-list-response-app
+- name: ListResponse_DataBridgeObject
+  property_count: 0
+  slug: ditto-live-list-response-data-bridge-object
+- name: QueryRequest
+  property_count: 2
+  slug: ditto-live-query-request
+- name: QueryResponse
+  property_count: 7
+  slug: ditto-live-query-response
 - name: QueryRequest
   property_count: 2
   slug: ditto-live-queryrequest
 - name: QueryResponse
   property_count: 7
   slug: ditto-live-queryresponse
+- name: RemoteExecuteRequest
+  property_count: 2
+  slug: ditto-live-remote-execute-request
+- name: RemoteExecuteResponse
+  property_count: 2
+  slug: ditto-live-remote-execute-response
+- name: UpdateAppRequest
+  property_count: 1
+  slug: ditto-live-update-app-request
+- name: UpdateBigPeerReplicationRequest
+  property_count: 2
+  slug: ditto-live-update-big-peer-replication-request
 - name: WriteRequest
   property_count: 1
   slug: ditto-live-writerequest
@@ -267,18 +439,18 @@ modified: '2026-06-12'
 name: Ditto
 nav: Providers
 network: true
-overview: 'Ditto publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including API Keys API, Apps API, BigPeerReplication API, and 4 more. Tagged areas include Developer Tools, Database, Synchronization, Peer-to-Peer, and Edge Computing.
+overview: 'Ditto publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including API Keys API, Apps API, BigPeerReplication API, and 4 more. Tagged areas include Developer Tools, Database, Synchronization, Peer-to-Peer, and Edge Computing.
 
 
-  The Ditto catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Ditto catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Ditto''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, developer portal, and 12 more developer resources.'
+  Ditto''s developer surface includes CLI, changelog, getting-started guide, API reference, authentication, documentation, engineering blog, and 34 more developer resources.'
 plans:
 - name: Ditto Plans Pricing
   plan_count: 3
   slug: ditto-live-plans-pricing
-random_paper: 11
+random_paper: 17
 rate_limits:
 - limit_count: 3
   name: Ditto Rate Limits
@@ -295,16 +467,28 @@ rules:
     info: 2
     warn: 3
   slug: ditto-live-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 99
+  extends:
+  - spectral:oas
+  name: Ditto API Rules
+  rule_count: 58
+  severity_counts:
+    error: 47
+    hint: 0
+    info: 2
+    warn: 9
+  slug: ditto-live-rules
 score:
-  band: thin
-  composite: 36.5
+  band: strong
+  composite: 54.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.09
+      contribution: 0.68
       facet: regulatory
       mean: 15.1
-      score: 15.7
+      score: 19.6
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -312,42 +496,44 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 36.02
+    base: 53.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.51
+    uncapped: 54.37
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 49.3
+    artifact_dirs: 34
+    catalog_earned: 67.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 65.8
+    catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 17.9
   facets:
-    access_clarity: 21.3
-    contract_governance: 9.8
-    contract_quality: 57.1
-    developer_ergonomics: 34.5
-    discoverability: 60.0
+    access_clarity: 36.2
+    contract_governance: 31.8
+    contract_quality: 65.7
+    developer_ergonomics: 79.5
+    discoverability: 65.0
     operational_transparency: 26.2
   previous_composite: 36.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 33.3
       total: 6
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 19.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 11.1
@@ -365,6 +551,10 @@ security:
   name: Ditto Trust Center
   slug: ditto-live-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, HIPAA, FedRAMP, GDPR
+skill_count: 1
+skills:
+- name: store-api
+  slug: ditto-live-store-skill
 slug: ditto-live
 tags:
 - Developer Tools

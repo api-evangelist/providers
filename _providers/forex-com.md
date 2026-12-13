@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-28'
+  score: 26.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 1
@@ -96,7 +98,7 @@ apis:
   description: Authenticate and manage API sessions for the FOREX.com trading platform. A POST request to the session endpoint with username, password, and AppKey returns a session ID used as a header credential for
   name: FOREX.com Session API
   slug: forex-com-session-api
-artifact_total: 41
+artifact_total: 58
 collections:
 - collection_type: open
   name: FOREX.com REST Account API
@@ -120,6 +122,71 @@ collections:
   name: FOREX.com REST Account Session API
   slug: open-forex-com-session-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/forex-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/forex-com/rules/forex-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/forex-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/forex-com/json-ld/forex-com-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/forex-com-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/forex-com/vocabulary/forex-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/forex-com-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/forex-com/data-model/forex-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/forex-com-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/forex-com/security/forex-com-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/forex-com-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/forex-com/conformance/forex-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/forex-com-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/forex-com/well-known/forex-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/forex-com-security.txt
+- group: agent
+  href: https://artifacts.apis.io/forex-com/well-known/forex-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/forex-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/forex-com/hosts/forex-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/forex-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/forex-com/vendors/forex-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/forex-com-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/forex-com/packages/forex-com-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/forex-com-packages.yml
+- group: build
+  href: https://artifacts.apis.io/forex-com/packages/forex-com-packages.yml
+  title: ''
+  type: Packages
+  url: packages/forex-com-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/forex-com/plans/forex-com-plans-pricing.yml
   title: ''
@@ -236,11 +303,61 @@ finops:
   slug: forex-com-finops
   template: false
 image: https://www.forex.com/favicon.ico
+json_schemas:
+- name: ActiveOrdersRequest
+  property_count: 2
+  slug: forex-com-active-orders-request
+- name: BarHistoryResponse
+  property_count: 1
+  slug: forex-com-bar-history-response
+- name: CancelOrderRequest
+  property_count: 2
+  slug: forex-com-cancel-order-request
+- name: CancelOrderResponse
+  property_count: 3
+  slug: forex-com-cancel-order-response
+- name: CfdMarketsResponse
+  property_count: 1
+  slug: forex-com-cfd-markets-response
+- name: ClientAndTradingAccountResponse
+  property_count: 3
+  slug: forex-com-client-and-trading-account-response
+- name: MarginResponse
+  property_count: 7
+  slug: forex-com-margin-response
+- name: MarketSearchResponse
+  property_count: 1
+  slug: forex-com-market-search-response
+- name: NewStopLimitOrderRequest
+  property_count: 8
+  slug: forex-com-new-stop-limit-order-request
+- name: NewTradeOrderRequest
+  property_count: 8
+  slug: forex-com-new-trade-order-request
+- name: OpenPositionsResponse
+  property_count: 1
+  slug: forex-com-open-positions-response
+- name: SessionRequest
+  property_count: 5
+  slug: forex-com-session-request
+- name: SessionResponse
+  property_count: 2
+  slug: forex-com-session-response
+- name: TickHistoryResponse
+  property_count: 1
+  slug: forex-com-tick-history-response
+- name: TradeOrderResponse
+  property_count: 5
+  slug: forex-com-trade-order-response
 jsonld:
 - class_count: 0
   name: Apis Context
   property_count: 0
   slug: apis
+- class_count: 24
+  name: Forex Com Context
+  property_count: 65
+  slug: forex-com-context
 layout: provider
 modified: '2026-06-13'
 name: FOREX.com
@@ -249,15 +366,15 @@ network: true
 overview: 'FOREX.com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Account API, Margin API, Market API, and 6 more. Tagged areas include Foreign Exchange, FX Trading, CFD Trading, Algorithmic Trading, and Financial Services.
 
 
-  The FOREX.com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The FOREX.com catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  FOREX.com''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, signup flow, support, and 13 more developer resources.'
+  FOREX.com''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, signup flow, support, and 26 more developer resources.'
 plans:
 - name: FOREX.com Plans Pricing
   plan_count: 3
   slug: forex-com-plans-pricing
-random_paper: 2
+random_paper: 16
 rate_limits:
 - limit_count: 4
   name: FOREX.com Rate Limits
@@ -277,7 +394,7 @@ rules:
   slug: forex-com-rules
 score:
   band: developing
-  composite: 40.1
+  composite: 46.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -292,41 +409,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 39.32
+    base: 45.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.11
+    uncapped: 46.49
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 42.5
+    artifact_dirs: 31
+    catalog_earned: 58.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 72.5
+    catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.4
   facets:
     access_clarity: 34.0
-    contract_governance: 13.6
-    contract_quality: 57.5
-    developer_ergonomics: 47.6
-    discoverability: 48.2
+    contract_governance: 22.0
+    contract_quality: 68.6
+    developer_ergonomics: 55.2
+    discoverability: 58.9
     operational_transparency: 16.7
   previous_composite: 40.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 30.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -344,6 +464,10 @@ security:
   name: FOREX.com Vulnerability Disclosure
   slug: forex-com-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: forex-com-place-and-manage-order
+  slug: forex-com-place-and-manage-order
 slug: forex-com
 tags:
 - Foreign Exchange

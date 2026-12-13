@@ -12,13 +12,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,16 +34,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.9
-  scored_at: '2026-11-28'
+  score: 31.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -73,7 +75,11 @@ apis:
   description: Submit and manage transport orders (tours) for real-time tracking.
   name: Shippeo Transport Orders API
   slug: shippeo-transport-orders-api
-artifact_total: 16
+artifact_total: 28
+asyncapis:
+- description: ''
+  name: Shippeo Webhooks
+  slug: shippeo-webhooks
 collections:
 - collection_type: open
   name: Shippeo Real-Time Transportation Visibility ETA and Status API
@@ -91,6 +97,87 @@ collections:
   name: Shippeo Real-Time Transportation Visibility API
   slug: open-shippeo
 common:
+- group: design
+  href: https://artifacts.apis.io/shippeo/rules/shippeo-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/shippeo-rules.yml
+- group: design
+  href: https://artifacts.apis.io/shippeo/json-ld/shippeo-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/shippeo-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/shippeo/vocabulary/shippeo-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/shippeo-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/shippeo/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/shippeo/asyncapi/shippeo-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/shippeo-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/shippeo/data-model/shippeo-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/shippeo-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/shippeo/errors/shippeo-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/shippeo-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/shippeo/conformance/shippeo-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/shippeo-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/shippeo/llms/shippeo-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/shippeo-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/shippeo/well-known/shippeo-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/shippeo-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/shippeo/hosts/shippeo-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/shippeo-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/shippeo/integrations/shippeo-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/shippeo-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/shippeo/vendors/shippeo-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/shippeo-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.shippeo.com/legal-documents/terms-of-use
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.shippeo.com/legal-documents/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.shippeo.com/resources/newsroom/press-releases
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/shippeo
 - group: other
   href: https://artifacts.apis.io/shippeo/capabilities/shippeo-capability-edges.yml
   title: ''
@@ -146,6 +233,14 @@ common:
   title: ''
   type: FinOps
   url: finops/shippeo-finops.yml
+coverage:
+  checked: '2026-12-11'
+  detail: Developer portal pages render only via JavaScript, preventing machine‑readable spec discovery.
+  evidence:
+  - status: 200
+    url: https://developers.shippeo.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-12'
 description: Shippeo is a real-time transportation and multimodal supply-chain visibility platform, giving shippers, carriers, and logistics teams predictive and real-time information for all their deliveries across road, rail, sea, and air. Through its developer portal (developers.shippeo.com) Shippeo exposes REST APIs and webhooks so TMS, ERP, and control-tower systems can submit transport orders (tours) for tracking, feed GPS positions, retrieve predictive ETAs, statuses, and milestone events, and subscribe to real-time "Events-out" notifications. API access is enterprise and customer-provisioned - applications and OAuth2 client IDs are created in the portal after contracting with Shippeo.
 finops:
@@ -157,6 +252,33 @@ finops:
   slug: shippeo-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/shippeo.png
+json_schemas:
+- name: Eta
+  property_count: 5
+  slug: shippeo-eta
+- name: EventSubscriptionInput
+  property_count: 2
+  slug: shippeo-event-subscription-input
+- name: EventSubscription
+  property_count: 4
+  slug: shippeo-event-subscription
+- name: PositionInput
+  property_count: 5
+  slug: shippeo-position-input
+- name: Position
+  property_count: 6
+  slug: shippeo-position
+- name: TransportOrderInput
+  property_count: 4
+  slug: shippeo-transport-order-input
+- name: TransportOrder
+  property_count: 7
+  slug: shippeo-transport-order
+jsonld:
+- class_count: 7
+  name: Shippeo Context
+  property_count: 25
+  slug: shippeo-context
 layout: provider
 modified: '2026-07-12'
 name: Shippeo
@@ -165,15 +287,15 @@ network: true
 overview: 'Shippeo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including ETA and Status API, Event Subscriptions API, Positions API, and 1 more. Tagged areas include Supply Chain, Transportation Visibility, Real-Time Visibility, Logistics, and Shipment Tracking.
 
 
-  The Shippeo catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Shippeo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Shippeo''s developer surface includes authentication, documentation, signup flow, and 9 more developer resources.'
+  Shippeo''s developer surface includes authentication, documentation, signup flow, and 26 more developer resources.'
 plans:
 - name: Shippeo Plans Pricing
   plan_count: 1
   slug: shippeo-plans-pricing
-random_paper: 6
+random_paper: 4
 rate_limits:
 - limit_count: 3
   name: Shippeo Rate Limits
@@ -192,15 +314,15 @@ rules:
     warn: 2
   slug: shippeo-rules
 score:
-  band: thin
-  composite: 26.9
+  band: developing
+  composite: 39.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -208,41 +330,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 28.96
+    base: 39.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.88
+    uncapped: 39.27
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 46.5
+    artifact_dirs: 29
+    catalog_earned: 67.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.5
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 12.4
   facets:
-    access_clarity: 4.3
-    contract_governance: 13.6
-    contract_quality: 55.0
-    developer_ergonomics: 13.1
-    discoverability: 73.2
-    operational_transparency: 21.4
+    access_clarity: 21.3
+    contract_governance: 22.0
+    contract_quality: 71.3
+    developer_ergonomics: 14.5
+    discoverability: 75.0
+    operational_transparency: 33.3
   previous_composite: 26.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -256,6 +381,14 @@ security:
   name: Shippeo Domain Security
   slug: shippeo-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 3
+skills:
+- name: shippeo-manage-event-subscriptions
+  slug: shippeo-manage-event-subscriptions
+- name: shippeo-positions-workflow
+  slug: shippeo-positions-workflow
+- name: shippeo-transport-order-workflow
+  slug: shippeo-transport-order-workflow
 slug: shippeo
 tags:
 - Supply Chain

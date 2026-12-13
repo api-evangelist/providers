@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -70,6 +72,11 @@ apis:
   slug: gammaflip-io-history-api
 artifact_total: 20
 common:
+- group: other
+  href: https://artifacts.apis.io/gammaflip-io/capabilities/gammaflip-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/gammaflip-io-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/gammaflip-io/vendors/gammaflip-io-vendors.yml
   title: ''
@@ -190,6 +197,14 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://gammaflip.io/privacy
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.gammaflip.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.gammaflip.io/.well-known/skills/index.json
 created: '2026-11-09'
 description: GammaFlip.io provides live gamma exposure (GEX) and gamma flip detection charts for cryptocurrency markets (BTC, ETH, SOL, XRP, HYPE) and US equity markets (indices, ETFs, mega‑cap stocks). It offers real‑time data, historical replay, alerts, and API access for traders, with subscription plans starting at $39 per month.
 image: https://gammaflip.io/static/assets/hero-desktop-full.webp
@@ -237,12 +252,12 @@ overview: 'GammaFlip.io publishes 1 API contract, indexed on the [APIs.io](https
   The GammaFlip.io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  GammaFlip.io''s developer surface includes authentication, support, changelog, getting-started guide, documentation, API reference, engineering blog, and 19 more developer resources.'
+  GammaFlip.io''s developer surface includes authentication, support, changelog, getting-started guide, documentation, API reference, engineering blog, and 22 more developer resources.'
 plans:
 - name: GammaFlip.io Plans Pricing
   plan_count: 3
   slug: gammaflip-io-plans-pricing
-random_paper: 7
+random_paper: 27
 rate_limits:
 - limit_count: 2
   name: GammaFlip.io Rate Limits
@@ -262,7 +277,7 @@ rules:
   slug: gammaflip-io-rules
 score:
   band: developing
-  composite: 53.9
+  composite: 53.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -271,22 +286,22 @@ score:
       mean: 20.6
       score: 23.1
       weight: 0.15
-    base: 53.49
+    base: 53.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.86
+    uncapped: 53.64
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 26
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 76.4
-    developer_ergonomics: 49.4
+    developer_ergonomics: 48.3
     discoverability: 73.2
     operational_transparency: 33.3
   needs_work:
@@ -312,13 +327,14 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/gammaflip-io/gammaflip-io-2026-12-08T211350.png
 security:
 - kind: authentication
   name: GammaFlip.io Authentication

@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-28'
+  score: 23.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 1
@@ -151,7 +153,7 @@ apis:
     question: How do I invite a new person to a team?
   phrasing_ops: 2
   slug: albato-users-api
-artifact_total: 72
+artifact_total: 77
 collections:
 - collection_type: postman
   name: Albato Automations API
@@ -190,6 +192,80 @@ collections:
   name: Albato Automations Users API
   slug: open-albato-users-api
 common:
+- group: other
+  href: https://artifacts.apis.io/albato/vendors/albato-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/albato-vendors.yml
+- group: design
+  href: https://artifacts.apis.io/albato/rules/albato-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/albato-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/albato/rules/albato-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/albato-rules.yml
+- group: design
+  href: https://artifacts.apis.io/albato/rules/albato-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/albato-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/albato/json-ld/albato-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/albato-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/albato/vocabulary/albato-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/albato-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/albato/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/albato/data-model/albato-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/albato-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://albato.com/security
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.albato.com/
+- group: agent
+  href: https://artifacts.apis.io/albato/llms/albato-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/albato-llms.txt
+- group: other
+  href: https://artifacts.apis.io/albato/hosts/albato-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/albato-hosts.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.albato.com/en/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://albato.com/app/user/signup
+- group: auth
+  title: ''
+  type: Security
+  url: https://albato.com/security
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.albato.com/reference
 - group: commercial
   href: https://artifacts.apis.io/albato/plans/albato-plans-pricing.yml
   title: ''
@@ -210,11 +286,6 @@ common:
   title: ''
   type: Overlay
   url: overlays/albato-automations-overlay.yaml
-- group: build
-  href: https://artifacts.apis.io/albato/packages/albato-packages.yml
-  title: ''
-  type: Packages
-  url: packages/albato-packages.yml
 - group: agent
   href: https://artifacts.apis.io/albato/well-known/albato-well-known.yml
   title: ''
@@ -471,6 +542,10 @@ jsonld:
   name: Albato Albato Context
   property_count: 36
   slug: albato-albato-context
+- class_count: 13
+  name: Albato Context
+  property_count: 24
+  slug: albato-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server over HTTP; 16 tools listed. A candidate, not confirmed as published by the provider.
@@ -483,10 +558,10 @@ network: true
 overview: 'Albato publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Automations API, Connectors API, Executions API, and 3 more. Tagged areas include No-Code Automation, Workflow Automation, Embedded iPaaS, App Integration, and Integration.
 
 
-  The Albato catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Albato catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Albato''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, FAQ, and 30 more developer resources.'
+  Albato''s developer surface includes support, signup flow, API reference, authentication, documentation, getting-started guide, pricing, and 44 more developer resources.'
 plans:
 - name: Albato Plans Pricing
   plan_count: 6
@@ -494,7 +569,7 @@ plans:
 - name: Albato Price Estimates
   plan_count: 0
   slug: albato-price-estimates
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: Albato Rate Limits
@@ -512,6 +587,18 @@ rules:
     warn: 4
   slug: albato-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: Albato API Rules
+  rule_count: 60
+  severity_counts:
+    error: 58
+    hint: 0
+    info: 1
+    warn: 1
+  slug: albato-rules
+- authorship: generated
   effective_rule_count: 72
   extends:
   - spectral:oas
@@ -524,15 +611,15 @@ rules:
     warn: 15
   slug: albato-spectral-rules
 score:
-  band: strong
-  composite: 54.8
+  band: exemplar
+  composite: 67.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.68
+      contribution: 1.56
       facet: regulatory
       mean: 15.1
-      score: 19.6
+      score: 25.5
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -540,43 +627,44 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 52.08
+    base: 64.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.83
+    uncapped: 67.82
   coverage:
-    artifact_dirs: 36
-    catalog_earned: 81.0
+    artifact_dirs: 42
+    catalog_earned: 84.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 34.0
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 13.0
   facets:
-    access_clarity: 70.2
-    contract_governance: 31.8
-    contract_quality: 71.9
-    developer_ergonomics: 36.9
+    access_clarity: 87.2
+    contract_governance: 45.5
+    contract_quality: 74.1
+    developer_ergonomics: 54.0
     discoverability: 73.2
-    operational_transparency: 11.9
+    operational_transparency: 35.7
   previous_composite: 54.8
   provenance:
     agentic_access: derived
-    conformance: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
     mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 25.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 27.8
@@ -589,11 +677,19 @@ security:
 - kind: domain-security
   name: Albato Domain Security
   slug: albato-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: Albato Trust Center
   slug: albato-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
+skill_count: 3
+skills:
+- name: albato-create-and-enable-automation
+  slug: albato-create-and-enable-automation
+- name: albato-manage-team-users
+  slug: albato-manage-team-users
+- name: albato-teams-manage
+  slug: albato-teams-manage
 slug: albato
 tags:
 - No-Code Automation

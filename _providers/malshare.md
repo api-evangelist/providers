@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: Malware Archive / file sourcing
@@ -82,10 +81,10 @@ overview: 'MalShare is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   MalShare''s developer surface includes engineering blog and 4 more developer resources.'
-random_paper: 13
+random_paper: 5
 score:
   band: minimal
-  composite: 7.1
+  composite: 7.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -94,9 +93,9 @@ score:
       mean: 15.1
       score: 11.8
       weight: 0.15
-    base: 7.55
+    base: 8.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.05
+    uncapped: 7.76
   coverage:
     artifact_dirs: 4
     catalog_earned: 22.0
@@ -110,18 +109,17 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
-    discoverability: 39.3
+    discoverability: 46.4
     operational_transparency: 9.5
-  previous_composite: 7.1
-  provenance: null
+  previous_composite: 7.8
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-28'
+  score: 32.3
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Ciphera provides privacy‑first tools and services; API details are documented on the developer portal.
@@ -279,7 +281,7 @@ rules:
   slug: ciphera-net-rules
 score:
   band: developing
-  composite: 50.4
+  composite: 49.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -288,22 +290,22 @@ score:
       mean: 15.1
       score: 35.3
       weight: 0.15
-    base: 47.33
+    base: 46.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.36
+    uncapped: 49.64
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 62.8
     catalog_earned_first_party: 8.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.8
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
     contract_quality: 26.7
-    developer_ergonomics: 52.4
+    developer_ergonomics: 48.8
     discoverability: 75.0
     operational_transparency: 42.9
   jurisdiction:
@@ -334,13 +336,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/ciphera-net/ciphera-net-2026-12-08T200047.png
 security:
 - kind: domain-security
   name: Ciphera Domain Security

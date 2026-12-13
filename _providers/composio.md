@@ -19,24 +19,26 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: distinct
+    operation_distinctiveness: false
+    oss_agent_tooling: true
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.7
-  scored_at: '2026-11-28'
+  score: 42.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 58
   human_in_the_loop: 3
@@ -54,13 +56,19 @@ agentic_access:
   operation_count: 107
   slug: composio-agentic-access
   summary_line: 107 operations · 58 acting · 3 human-in-the-loop
-api_count: 2
+api_count: 3
 apis:
 - baseURL: https://backend.composio.dev/api/v3
   baseurl_source: declared
   description: Authentication configuration management
   name: Composio Auth Configs API
   phrasing_intents:
+  - id: listAuthConfigs
+    intent: List auth configs (legacy endpoint)
+    question: What does the older authConfigs list endpoint return?
+  - id: createAuthConfig
+    intent: Create an auth config with credentials
+    question: How do I create an auth config with my own client ID and secret?
   - id: postAuthConfigs
     intent: Create a custom auth config for a toolkit
     question: How do I use my own OAuth client ID and secret instead of Composio's?
@@ -79,12 +87,6 @@ apis:
   - id: patchAuthConfigsByNanoidByStatus
     intent: Enable or disable an auth config
     question: How do I temporarily disable an auth config without deleting it?
-  - id: listAuthConfigs
-    intent: List auth configs (legacy endpoint)
-    question: What does the older authConfigs list endpoint return?
-  - id: createAuthConfig
-    intent: Create an auth config with credentials
-    question: How do I create an auth config with my own client ID and secret?
   phrasing_ops: 8
   slug: composio-auth-configs-api
 - baseURL: https://backend.composio.dev/api/v3
@@ -128,6 +130,18 @@ apis:
   description: Connected account management
   name: Composio Connected Accounts API
   phrasing_intents:
+  - id: listConnectedAccounts
+    intent: List authenticated connections to third-party apps
+    question: Which third-party apps have my users authenticated with?
+  - id: createConnectedAccount
+    intent: Connect a user to an app (legacy)
+    question: How do I start an OAuth flow to connect a user to a third-party app?
+  - id: getConnectedAccount
+    intent: Get a connected account
+    question: How do I see details of one connected account?
+  - id: deleteConnectedAccount
+    intent: Remove a connected account by its ID
+    question: Can I permanently remove a connection using its connectedAccountId?
   - id: getConnectedAccounts
     intent: List connected accounts
     question: Which users have connected their Gmail or Slack accounts to my project?
@@ -140,18 +154,6 @@ apis:
   - id: deleteConnectedAccountsByNanoid
     intent: Delete a connected account
     question: How do I disconnect a user's account from my app?
-  - id: patchConnectedAccountsByNanoid
-    intent: Update a connected account
-    question: Can I rename a connected account's alias?
-  - id: patchConnectedAccountsByNanoIdStatus
-    intent: Enable or disable a connected account
-    question: How do I temporarily disable a connected account without deleting it?
-  - id: postConnectedAccountsByNanoidRefresh
-    intent: Refresh a connected account's credentials
-    question: My user's connected account credentials expired, how do I get new ones?
-  - id: postConnectedAccountsLink
-    intent: Create an account connection link
-    question: How do I give a user a link to connect their own account?
   phrasing_ops: 12
   slug: composio-connected-accounts-api
 - baseURL: https://backend.composio.dev/api/v3
@@ -276,6 +278,9 @@ apis:
   description: (Labs) Tool router endpoints
   name: Composio Tool Router API
   phrasing_intents:
+  - id: createSession
+    intent: Create a tool router session (legacy)
+    question: How do I create a tool router session with a connected account?
   - id: postLabsToolRouterSession
     intent: Create a tool router session (legacy)
     question: How do I create a tool router session for testing tool routing logic?
@@ -297,9 +302,6 @@ apis:
   - id: postToolRouterSessionBySessionIdLink
     intent: Start an OAuth link for a toolkit
     question: How do I connect an account to a toolkit in a session?
-  - id: postToolRouterSessionBySessionIdProxyExecute
-    intent: Proxy an API call through a session
-    question: How do I call a third-party API with credentials from a connected account?
   phrasing_ops: 16
   slug: composio-tool-router-api
 - baseURL: https://backend.composio.dev/api/v3
@@ -307,6 +309,12 @@ apis:
   description: Toolkit and tool management
   name: Composio Toolkits API
   phrasing_intents:
+  - id: listToolkits
+    intent: List available application toolkits
+    question: Which application toolkits can I integrate with?
+  - id: getToolkit
+    intent: Get a toolkit's details
+    question: What tools and auth does a specific application toolkit include?
   - id: getToolkits
     intent: List the latest toolkits available to my project
     question: Which external service toolkits are available to my project right now?
@@ -322,12 +330,6 @@ apis:
   - id: getToolkitsChangelog
     intent: Get the last 10 toolkit version changelogs
     question: What changed in the last 10 versions of every toolkit?
-  - id: listToolkits
-    intent: List available application toolkits
-    question: Which application toolkits can I integrate with?
-  - id: getToolkit
-    intent: Get a toolkit's details
-    question: What tools and auth does a specific application toolkit include?
   phrasing_ops: 7
   slug: composio-toolkits-api
 - baseURL: https://backend.composio.dev/api/v3
@@ -335,6 +337,12 @@ apis:
   description: Tool execution endpoints
   name: Composio Tools API
   phrasing_intents:
+  - id: listTools
+    intent: List tools (legacy endpoint)
+    question: Is there an older /tools list endpoint that filters by toolkit?
+  - id: executeTool
+    intent: Execute a tool action by ID
+    question: How do I run a tool action on behalf of a connected user?
   - id: getTools
     intent: List available tools
     question: Which tools are available to connect to?
@@ -353,12 +361,6 @@ apis:
   - id: postToolsExecuteProxy
     intent: Proxy an HTTP request to a third-party API
     question: How do I call an external API using a connected account's credentials?
-  - id: listTools
-    intent: List tools (legacy endpoint)
-    question: Is there an older /tools list endpoint that filters by toolkit?
-  - id: executeTool
-    intent: Execute a tool action by ID
-    question: How do I run a tool action on behalf of a connected user?
   phrasing_ops: 8
   slug: composio-tools-api
 - baseURL: https://backend.composio.dev/api/v3
@@ -366,6 +368,12 @@ apis:
   description: Trigger management and execution
   name: Composio Triggers API
   phrasing_intents:
+  - id: listTriggers
+    intent: List webhook subscriptions
+    question: Which webhook subscriptions are set up for a connected application?
+  - id: createTrigger
+    intent: Set up a webhook subscription
+    question: How do I subscribe to event notifications from a connected application?
   - id: getCliRealtimeCredentials
     intent: Get Pusher credentials for CLI realtime events
     question: Where do I get the Pusher key and project ID the CLI needs for realtime trigger events?
@@ -384,12 +392,6 @@ apis:
   - id: patchTriggerInstancesManageByTriggerId
     intent: Enable or disable a trigger
     question: How do I temporarily pause a trigger without deleting it?
-  - id: getTriggersTypesListEnum
-    intent: List available trigger type enum values
-    question: What trigger type values can I use across the API?
-  - id: getTriggersTypesBySlug
-    intent: Get a trigger type by slug
-    question: How do I look up the details of a trigger type by its slug?
   phrasing_ops: 11
   slug: composio-triggers-api
 - baseURL: https://backend.composio.dev/api/v3
@@ -442,6 +444,16 @@ apis:
     question: Which event types can I subscribe to?
   phrasing_ops: 7
   slug: composio-webhook-subscriptions-api
+- baseURL: https://backend.composio.dev
+  baseurl_source: declared
+  description: API key management
+  name: Composio API Keys API
+  slug: composio-api-keys-api
+- baseURL: https://backend.composio.dev
+  baseurl_source: declared
+  description: Organization management
+  name: Composio Organization API
+  slug: composio-organization-api
 arazzos:
 - description: Create an auth config for a toolkit, open a connection, and poll until it becomes active.
   name: Composio Connect an Account via a New Auth Config
@@ -476,7 +488,11 @@ arazzos:
 - description: Open a tool router session, search for a tool by use case, and execute it.
   name: Composio Tool Router Session
   slug: composio-tool-router-session-workflow
-artifact_total: 118
+artifact_total: 145
+asyncapis:
+- description: ''
+  name: Composio Webhooks
+  slug: composio-webhooks
 collections:
 - collection_type: postman
   name: Composio Platform API
@@ -599,6 +615,67 @@ collections:
   name: Composio Platform Account Management x-internal API
   slug: open-composio-x-internal-api
 common:
+- group: design
+  href: https://artifacts.apis.io/composio/rules/composio-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/composio-rules.yml
+- group: design
+  href: https://artifacts.apis.io/composio/rules/composio-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/composio-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/composio/vocabulary/composio-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/composio-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/composio/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/composio/asyncapi/composio-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/composio-webhooks.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.composio.dev/docs/changelog
+- group: other
+  href: https://artifacts.apis.io/composio/hosts/composio-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/composio-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/composio/integrations/composio-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/composio-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/composio/vendors/composio-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/composio-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/composio/packages/composio-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/composio-packages.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.composio.dev/?cta_placement=home-enterprise-trust-center
+- group: operate
+  title: ''
+  type: Support
+  url: https://composio.dev/support
+- group: start
+  title: ''
+  type: SignUp
+  url: https://login.composio.dev/sign-up?state=Fe26.2%2A1%2A7e82d8e970aa3fda0eeb4242c172a4ea579037731928c16a4b0e72b892b4c369%2ADBtAWtJ5UwPqmX26VMeroQ%2AAT4Kze2Y7GKqeQprH0KvsLlY6-M5Zd6V2Tkarxj0qouBywkmhX_aI70G4Kc233MOeU4FY9MJYk9Q9745raoJz95tnONBWwx1CoA_0qm7lHFzNG_hxtxYjRvn1AEYEgRB4iaFN613ouRS-lc6wc4KPPiy9fLg_vDny_dxjhRN5zAULOAmb6Db-RZ5yURIM6RcVN5a6fYdlRYu7cHtcH302w%2A1796705363452%2A0ead58a810666759a42b6f148c37f36128cd040a292d3ce8a51894ba0641b985%2A5NKTCK2n8KS_YRFS-nBk_Ar-zanHJmXhvdNUheoB4Fk~2&redirect_uri=https%3A%2F%2Fdashboard.composio.dev%2Fauth%2Fcallback&authorization_session_id=01M99Z5ZTKRP4CPMQE0JXE427P
 - group: agent
   href: https://artifacts.apis.io/composio/mcp/composio-hosted-mcp.yml
   title: ''
@@ -825,10 +902,6 @@ common:
   title: ''
   type: OpenAPI
   url: https://backend.composio.dev/api/v3/openapi.json
-- group: auth
-  title: ''
-  type: Authentication
-  url: https://docs.composio.dev/faq/api_key/api_key
 - group: company
   title: ''
   type: Blog
@@ -930,6 +1003,26 @@ common:
   title: ''
   type: DataLicense
   url: data-license/composio-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/composiohq/awesome-claude-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/composiohq/composio
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/composiohq/composio-mcp-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/composiohq/composio-plugin-openai
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/composiohq/plugins
 created: '2026-03-03'
 description: Composio is an agent execution platform that bridges AI decision-making and real-world action across 1000+ apps through just-in-time tool calls, secure delegated auth, sandboxed environments, an MCP gateway, parallel execution, and context-aware sessions. Developers get managed OAuth, a tool router for runtime tool discovery, webhook triggers, and a CLI so agents turn intent into action without custom integration work.
 examples:
@@ -984,10 +1077,22 @@ image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/composio.p
 json_schemas:
 - name: AuthConfigListResponse
   property_count: 1
+  slug: composio-auth-config-list-response
+- name: AuthConfigResponse
+  property_count: 5
+  slug: composio-auth-config-response
+- name: AuthConfigListResponse
+  property_count: 1
   slug: composio-authconfiglistresponse
 - name: AuthConfigResponse
   property_count: 5
   slug: composio-authconfigresponse
+- name: ConnectedAccountListResponse
+  property_count: 2
+  slug: composio-connected-account-list-response
+- name: ConnectedAccountResponse
+  property_count: 4
+  slug: composio-connected-account-response
 - name: Composio Connected Account
   property_count: 6
   slug: composio-connected-account
@@ -999,6 +1104,15 @@ json_schemas:
   slug: composio-connectedaccountresponse
 - name: CreateAuthConfigRequest
   property_count: 4
+  slug: composio-create-auth-config-request
+- name: CreateConnectedAccountRequest
+  property_count: 3
+  slug: composio-create-connected-account-request
+- name: CreateTriggerRequest
+  property_count: 4
+  slug: composio-create-trigger-request
+- name: CreateAuthConfigRequest
+  property_count: 4
   slug: composio-createauthconfigrequest
 - name: CreateConnectedAccountRequest
   property_count: 3
@@ -1006,6 +1120,9 @@ json_schemas:
 - name: CreateTriggerRequest
   property_count: 4
   slug: composio-createtriggerrequest
+- name: DeprecatedToolkitInfo
+  property_count: 1
+  slug: composio-deprecated-toolkit-info
 - name: DeprecatedToolkitInfo
   property_count: 1
   slug: composio-deprecatedtoolkitinfo
@@ -1017,19 +1134,43 @@ json_schemas:
   slug: composio-errorresponse
 - name: ExecuteToolRequest
   property_count: 2
+  slug: composio-execute-tool-request
+- name: ExecuteToolResponse
+  property_count: 3
+  slug: composio-execute-tool-response
+- name: ExecuteToolRequest
+  property_count: 2
   slug: composio-executetoolrequest
 - name: ExecuteToolResponse
   property_count: 3
   slug: composio-executetoolresponse
 - name: PatchConnectedAccountBody
   property_count: 3
+  slug: composio-patch-connected-account-body
+- name: PatchConnectedAccountBody
+  property_count: 3
   slug: composio-patchconnectedaccountbody
 - name: SessionResponse
   property_count: 2
+  slug: composio-session-response
+- name: SessionResponse
+  property_count: 2
   slug: composio-sessionresponse
+- name: ToolListResponse
+  property_count: 2
+  slug: composio-tool-list-response
+- name: ToolRouterToolkitsListResponse
+  property_count: 5
+  slug: composio-tool-router-toolkits-list-response
 - name: Composio Tool
   property_count: 6
   slug: composio-tool
+- name: ToolkitListResponse
+  property_count: 2
+  slug: composio-toolkit-list-response
+- name: ToolkitResponse
+  property_count: 7
+  slug: composio-toolkit-response
 - name: Composio Toolkit
   property_count: 7
   slug: composio-toolkit
@@ -1047,7 +1188,16 @@ json_schemas:
   slug: composio-toolroutertoolkitslistresponse
 - name: ToolsPaginated
   property_count: 5
+  slug: composio-tools-paginated
+- name: ToolsPaginated
+  property_count: 5
   slug: composio-toolspaginated
+- name: TriggerListResponse
+  property_count: 1
+  slug: composio-trigger-list-response
+- name: TriggerResponse
+  property_count: 6
+  slug: composio-trigger-response
 - name: TriggerListResponse
   property_count: 1
   slug: composio-triggerlistresponse
@@ -1072,13 +1222,13 @@ modified: '2026-06-20'
 name: Composio
 nav: Providers
 network: true
-overview: 'Composio publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Auth Configs API, Authentication API, CLI API, and 14 more. Tagged areas include AI Agents, Authentication, Integration, MCP, and OAuth.
+overview: 'Composio publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Auth Configs API, Authentication API, CLI API, and 16 more. Tagged areas include AI Agents, Authentication, Integration, MCP, and OAuth.
 
 
-  The Composio catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Composio catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Composio''s developer surface includes changelog, CLI, authentication, developer portal, documentation, getting-started guide, API reference, and 65 more developer resources.'
+  Composio''s developer surface includes support, signup flow, changelog, CLI, authentication, developer portal, documentation, and 82 more developer resources.'
 plans:
 - name: Composio Plans Pricing
   plan_count: 3
@@ -1086,7 +1236,7 @@ plans:
 - name: Composio Price Estimates
   plan_count: 0
   slug: composio-price-estimates
-random_paper: 15
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: Composio Rate Limits
@@ -1116,20 +1266,20 @@ rules:
     warn: 5
   slug: composio-rules
 score:
-  band: strong
-  composite: 63.7
+  band: exemplar
+  composite: 75.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 3.03
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 35.3
       weight: 0.15
     - against: base
-      contribution: 0.56
+      contribution: 0.55
       facet: open_source
-      score: 65.0
+      score: 75.5
       weight: 0.1
     - against: peer mean
       contribution: 1.51
@@ -1137,27 +1287,27 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 59.37
+    base: 70.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.74
+    uncapped: 75.12
   coverage:
-    artifact_dirs: 46
-    catalog_earned: 64.5
+    artifact_dirs: 53
+    catalog_earned: 81.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 50.5
+    catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 11.4
   facets:
-    access_clarity: 83.0
-    contract_governance: 18.2
-    contract_quality: 62.8
-    developer_ergonomics: 56.0
-    discoverability: 75.0
-    operational_transparency: 47.6
+    access_clarity: 89.4
+    contract_governance: 31.8
+    contract_quality: 71.0
+    developer_ergonomics: 72.7
+    discoverability: 80.0
+    operational_transparency: 61.9
   open_source:
     applies: true
-    score: 65.0
+    score: 75.5
   previous_composite: 63.7
   provenance:
     agentic_access: derived
@@ -1165,18 +1315,19 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 64.7
-      total: 17
+      marker_coverage: 26.3
+      total: 19
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 22.2
@@ -1193,7 +1344,19 @@ security:
 - kind: vulnerability-disclosure
   name: Composio Vulnerability Disclosure
   slug: composio-vulnerability-disclosure
-  summary_line: no policy recorded
+  summary_line: security.txt · contact published
+skill_count: 5
+skills:
+- name: composio-create-and-execute-tool-router-session
+  slug: composio-create-and-execute-tool-router-session
+- name: composio-create-and-list-connected-accounts
+  slug: composio-create-and-list-connected-accounts
+- name: composio-create-and-list-webhook-endpoints
+  slug: composio-create-and-list-webhook-endpoints
+- name: composio-execute-tool
+  slug: composio-execute-tool
+- name: composio-manage-webhook-subscriptions
+  slug: composio-manage-webhook-subscriptions
 slug: composio
 tags:
 - AI Agents

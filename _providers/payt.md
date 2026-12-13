@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-28'
+  score: 33.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -58,103 +60,305 @@ apis:
   baseurl_source: declared
   description: Operations about administrations
   name: Payt Administrations API
+  phrasing_intents:
+  - id: getV1AdministrationsAdministrationId
+    intent: Get an administration
+    question: How do I look up one administration by id?
+  - id: postV1Administrations
+    intent: Create an administration
+    question: How do I create a new administration?
+  - id: getV1Administrations
+    intent: List administrations
+    question: Which administrations exist in my account?
+  phrasing_ops: 3
   slug: payt-administrations-api
 - baseURL: https://api.paytsoftware.com
   baseurl_source: declared
   description: Operations about companies
   name: Payt Companies API
+  phrasing_intents:
+  - id: getV1Companies
+    intent: List companies connected to my app
+    question: Which companies have an active connection to my application?
+  - id: getV1CompaniesId
+    intent: Get one company by id
+    question: How do I look up a single company's details by id?
+  phrasing_ops: 2
   slug: payt-companies-api
 - baseURL: https://api.paytsoftware.com
   baseurl_source: declared
   description: Operations about contacts
   name: Payt Contacts API
+  phrasing_intents:
+  - id: postV1Contacts
+    intent: Create or update administration contacts
+    question: How do I add or update contacts for an administration?
+  - id: getV1Contacts
+    intent: List administration contacts
+    question: Who are the debtors in my administration?
+  phrasing_ops: 2
   slug: payt-contacts-api
 - baseURL: https://api.paytsoftware.com
   baseurl_source: declared
   description: Operations about credit_cases
   name: Payt Credit Cases API
+  phrasing_intents:
+  - id: getV1CreditCasesDeleted
+    intent: List credit cases deleted in the last 90 days
+    question: Which credit cases were deleted from an administration in the last 90 days?
+  - id: getV1CreditCases
+    intent: List credit cases in an administration
+    question: What credit cases exist in an administration?
+  - id: getV1CreditCasesId
+    intent: Get one credit case
+    question: How do I look up a single credit case by its id?
+  phrasing_ops: 3
   slug: payt-credit-cases-api
 - baseURL: https://api.paytsoftware.com
   baseurl_source: declared
   description: Operations about debtors
   name: Payt Debtors API
+  phrasing_intents:
+  - id: postV1Debtors
+    intent: Create or update debtors in an administration
+    question: How do I add or update debtor records in an administration?
+  - id: getV1Debtors
+    intent: List debtors in an administration
+    question: Which debtors are registered in a given administration?
+  - id: getV1DebtorsId
+    intent: Get a debtor in an administration
+    question: What are the details of one debtor in an administration?
+  phrasing_ops: 3
   slug: payt-debtors-api
 - baseURL: https://api.paytsoftware.com
   baseurl_source: declared
   description: Operations about files
   name: Payt Files API
+  phrasing_intents:
+  - id: postV1Files
+    intent: Create files to upload
+    question: How do I start uploading files for a debt administration?
+  phrasing_ops: 1
   slug: payt-files-api
 - baseURL: https://api.paytsoftware.com
   baseurl_source: declared
   description: Operations about invoices
   name: Payt Invoices API
+  phrasing_intents:
+  - id: patchV1InvoicesBlock
+    intent: Block specific invoices
+    question: How do I stop payments on a batch of invoices?
+  - id: postV1Invoices
+    intent: Upsert invoices in bulk
+    question: How do I import a batch of invoices into an administration?
+  - id: patchV1Invoices
+    intent: Update administration invoices
+    question: How do I update existing invoices in an administration?
+  - id: getV1Invoices
+    intent: List administration invoices
+    question: Which invoices are outstanding in my administration?
+  - id: getV1InvoicesDeleted
+    intent: List invoices deleted in the last 90 days
+    question: Which invoices were deleted in my administration recently?
+  - id: patchV1InvoicesResume
+    intent: Resume blocked invoices
+    question: How do I unblock invoices that were blocked through the API?
+  - id: getV1InvoicesId
+    intent: Get an administration invoice
+    question: How do I fetch one invoice by its ID?
+  phrasing_ops: 7
   slug: payt-invoices-api
 - baseURL: https://api.paytsoftware.com
   baseurl_source: declared
   description: Operations about messages
   name: Payt Messages API
+  phrasing_intents:
+  - id: postV1Messages
+    intent: Send a message to a debtor
+    question: How do I send a reminder to a debtor?
+  - id: patchV1Messages
+    intent: Update several messages at once
+    question: Can I update many messages in one request?
+  - id: getV1Messages
+    intent: List administration messages
+    question: What messages have been sent to a debtor in an administration?
+  - id: getV1MessagesId
+    intent: Get one administration message
+    question: What does a single administration message contain?
+  phrasing_ops: 4
   slug: payt-messages-api
 - baseURL: https://api.paytsoftware.com
   baseurl_source: declared
   description: Operations about notes
   name: Payt Notes API
+  phrasing_intents:
+  - id: getV1Notes
+    intent: List administration notes
+    question: What notes have been added to a debt administration?
+  phrasing_ops: 1
   slug: payt-notes-api
 - baseURL: https://api.paytsoftware.com
   baseurl_source: declared
   description: Operations about notifications
   name: Payt Notifications API
+  phrasing_intents:
+  - id: getV1Notifications
+    intent: List administration notifications
+    question: What notifications have been sent to an administration?
+  - id: getV1NotificationsId
+    intent: Get an administration notification
+    question: Can I fetch one administration notification by id?
+  phrasing_ops: 2
   slug: payt-notifications-api
 - baseURL: https://api.paytsoftware.com
   baseurl_source: declared
   description: Operations about order_lines
   name: Payt Order Lines API
+  phrasing_intents:
+  - id: getV1OrderLines
+    intent: List administration order lines
+    question: Which order lines belong to a given administration?
+  phrasing_ops: 1
   slug: payt-order-lines-api
 - baseURL: https://api.paytsoftware.com
   baseurl_source: declared
   description: Operations about orders
   name: Payt Orders API
+  phrasing_intents:
+  - id: postV1Orders
+    intent: Create an order from a file
+    question: How do I create an order from a file of order details?
+  phrasing_ops: 1
   slug: payt-orders-api
 - baseURL: https://api.paytsoftware.com
   baseurl_source: declared
   description: Operations about payment_conditions
   name: Payt Payment Conditions API
+  phrasing_intents:
+  - id: postV1PaymentConditions
+    intent: Create payment conditions for an administration
+    question: How do I set up payment conditions for a debtor administration?
+  phrasing_ops: 1
   slug: payt-payment-conditions-api
 - baseURL: https://api.paytsoftware.com
   baseurl_source: declared
   description: Operations about payment_plans
   name: Payt Payment Plans API
+  phrasing_intents:
+  - id: patchV1PaymentPlansIdApprove
+    intent: Approve a proposed payment plan
+    question: How do I approve a proposed debt management payment plan?
+  - id: patchV1PaymentPlansIdDeactivate
+    intent: Deactivate an active payment plan
+    question: How do I stop an active payment plan from collecting?
+  - id: patchV1PaymentPlansIdReject
+    intent: Reject a proposed payment plan
+    question: How do I turn down a payment plan a debtor proposed?
+  - id: getV1PaymentPlansId
+    intent: Get a payment plan
+    question: What terms and status does a specific payment plan have?
+  - id: postV1PaymentPlans
+    intent: Create an approved payment plan
+    question: How do I create a payment plan that starts approved?
+  - id: getV1PaymentPlans
+    intent: List payment plans
+    question: Which payment plans exist for a debtor?
+  - id: getV1PaymentPlansDeleted
+    intent: List recently deleted payment plans
+    question: Which payment plans were deleted in the last 90 days?
+  phrasing_ops: 7
   slug: payt-payment-plans-api
 - baseURL: https://api.paytsoftware.com
   baseurl_source: declared
   description: Operations about payments
   name: Payt Payments API
+  phrasing_intents:
+  - id: getV1PaymentsDeleted
+    intent: List payments deleted in the last 90 days
+    question: Which payments were deleted from my administration in the last 90 days?
+  - id: getV1Payments
+    intent: List payments for an administration
+    question: What payments have been made to my administration?
+  phrasing_ops: 2
   slug: payt-payments-api
 - baseURL: https://api.paytsoftware.com
   baseurl_source: declared
   description: Operations about psp_mandates
   name: Payt Psp Mandates API
+  phrasing_intents:
+  - id: deleteV1PspMandates
+    intent: Revoke PSP mandates
+    question: How do I revoke a payment service provider mandate?
+  - id: postV1PspMandates
+    intent: Create signed PSP mandates
+    question: How do I create a signed mandate for a payment service provider?
+  - id: getV1PspMandates
+    intent: List PSP mandates
+    question: Which payment service provider mandates are set up for an administration?
+  - id: getV1PspMandatesDeleted
+    intent: List recently revoked PSP mandates
+    question: Which PSP mandates were revoked in the last 90 days?
+  phrasing_ops: 4
   slug: payt-psp-mandates-api
 - baseURL: https://api.paytsoftware.com
   baseurl_source: declared
   description: Operations about psp_transactions
   name: Payt Psp Transactions API
+  phrasing_intents:
+  - id: getV1PspTransactions
+    intent: List PSP transactions
+    question: Which payments went through the payment service provider for an administration?
+  - id: getV1PspTransactionsId
+    intent: Get one PSP transaction
+    question: How do I look up a single PSP transaction by id?
+  phrasing_ops: 2
   slug: payt-psp-transactions-api
 - baseURL: https://api.paytsoftware.com
   baseurl_source: declared
   description: Operations about tasks
   name: Payt Tasks API
+  phrasing_intents:
+  - id: postV1TasksIdComment
+    intent: Comment on an administration task
+    question: How do I leave a comment on a debt collection task?
+  - id: patchV1TasksIdMarkCompleted
+    intent: Mark an administration task as completed
+    question: How do I close a debt collection task as done?
+  - id: patchV1TasksIdUnmarkCompleted
+    intent: Unmark an administration task as completed
+    question: How do I reopen a task I already marked as completed?
+  - id: getV1TasksId
+    intent: Get an administration task
+    question: What is the status of a specific debt collection task?
+  - id: getV1Tasks
+    intent: List administration tasks
+    question: Which debt collection tasks were updated recently?
+  phrasing_ops: 5
   slug: payt-tasks-api
 - baseURL: https://api.paytsoftware.com
   baseurl_source: declared
   description: Operations about vat_rates
   name: Payt Vat Rates API
+  phrasing_intents:
+  - id: postV1VatRates
+    intent: Set or update VAT rates for an administration
+    question: How do I set the VAT rates for an administration?
+  - id: getV1VatRates
+    intent: List VAT rates for an administration
+    question: What VAT rates apply to a tax administration?
+  phrasing_ops: 2
   slug: payt-vat-rates-api
 - baseURL: https://api.paytsoftware.com
   baseurl_source: declared
   description: Operations about sign_ups
   name: Payt Signup API
+  phrasing_intents:
+  - id: postV1SignUp
+    intent: Sign up a new Payt account
+    question: How do I create a Payt account with a user, company and administration?
+  phrasing_ops: 1
   slug: payt-signup-api
-artifact_total: 50
+artifact_total: 49
 collections:
 - collection_type: open
   name: API Endpoints administrations API
@@ -410,7 +614,7 @@ plans:
 - name: Payt Price Estimates
   plan_count: 0
   slug: payt-price-estimates
-random_paper: 4
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -424,21 +628,16 @@ rules:
     info: 1
     warn: 5
   slug: payt-rules
-scopes:
-- name: Payt Scopes
-  scope_count: 0
-  slug: payt-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 55.3
+  composite: 58.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.42
+      contribution: 0.96
       facet: regulatory
       mean: 19.5
-      score: 22.3
+      score: 25.9
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -446,9 +645,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 53.4
+    base: 55.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.34
+    uncapped: 58.36
   coverage:
     artifact_dirs: 35
     catalog_earned: 56.5
@@ -456,12 +655,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.1
   facets:
-    access_clarity: 55.3
+    access_clarity: 68.1
     contract_governance: 31.8
     contract_quality: 50.6
-    developer_ergonomics: 64.9
+    developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 42.9
   jurisdiction:
@@ -488,9 +687,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 25.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

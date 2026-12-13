@@ -13,10 +13,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
+  score: 3.2
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -80,6 +82,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://linagora.com/privacy
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/linagora/mcp-twake-ai
 coverage:
   checked: '2026-11-24'
   detail: docs.linagora.com renders only a "Docs" shell with no API reference, and the LinShare repo ships only swagger generator configs (no paths), so no published contract exists for the self-hosted products.
@@ -102,11 +108,11 @@ network: true
 overview: 'Linagora is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Open Source, Collaboration, Email, and File Sharing.
 
 
-  Linagora''s developer surface includes documentation and 7 more developer resources.'
-random_paper: 13
+  Linagora''s developer surface includes documentation and 8 more developer resources.'
+random_paper: 5
 score:
   band: minimal
-  composite: 8.4
+  composite: 9.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -115,29 +121,39 @@ score:
       mean: 15.1
       score: 3.9
       weight: 0.15
-    base: 10.12
+    base: 11.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.44
+    uncapped: 9.62
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.2
   facets:
     access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 22.6
     discoverability: 44.6
     operational_transparency: 4.8
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - france
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - europe
+    - france-iberia
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 8.4
   provenance: null
   regulatory:
     applies: true
@@ -145,12 +161,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 3.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/linagora/linagora-2026-12-08T224744.png
 security:
 - kind: domain-security
   name: Linagora Domain Security

@@ -13,7 +13,7 @@ access_model:
   - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
   dimensions:
@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -30,12 +31,13 @@ agent_readiness:
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 88
   human_in_the_loop: 0
@@ -60,26 +62,6 @@ apis:
   description: The experimental API that preceded the stable REST API. This is deprecated and should not be used for new implementations.
   name: Apache Airflow Experimental API (Deprecated)
   slug: apache-airflow-experimental-api
-- baseURL: http://localhost:8080/api/v1
-  baseurl_source: declared
-  description: The Config API from Apache Airflow — 1 operation(s) for config.
-  name: Apache Airflow Config API
-  slug: apache-airflow-config-api
-- baseURL: http://localhost:8080/api/v1
-  baseurl_source: declared
-  description: The Connection API from Apache Airflow — 3 operation(s) for connection.
-  name: Apache Airflow Connection API
-  slug: apache-airflow-connection-api
-- baseURL: http://localhost:8080/api/v1
-  baseurl_source: declared
-  description: The DAG API from Apache Airflow — 8 operation(s) for dag.
-  name: Apache Airflow DAG API
-  slug: apache-airflow-dag-api
-- baseURL: http://localhost:8080/api/v1
-  baseurl_source: declared
-  description: The DagWarning API from Apache Airflow — 1 operation(s) for dagwarning.
-  name: Apache Airflow DagWarning API
-  slug: apache-airflow-dagwarning-api
 - baseURL: http://localhost:8080/api/v1
   baseurl_source: declared
   description: The Dataset API from Apache Airflow — 4 operation(s) for dataset.
@@ -97,21 +79,6 @@ apis:
   slug: apache-airflow-permission-api
 - baseURL: http://localhost:8080/api/v1
   baseurl_source: declared
-  description: The Plugin API from Apache Airflow — 1 operation(s) for plugin.
-  name: Apache Airflow Plugin API
-  slug: apache-airflow-plugin-api
-- baseURL: http://localhost:8080/api/v1
-  baseurl_source: declared
-  description: The Pool API from Apache Airflow — 2 operation(s) for pool.
-  name: Apache Airflow Pool API
-  slug: apache-airflow-pool-api
-- baseURL: http://localhost:8080/api/v1
-  baseurl_source: declared
-  description: The Provider API from Apache Airflow — 1 operation(s) for provider.
-  name: Apache Airflow Provider API
-  slug: apache-airflow-provider-api
-- baseURL: http://localhost:8080/api/v1
-  baseurl_source: declared
   description: The Role API from Apache Airflow — 2 operation(s) for role.
   name: Apache Airflow Role API
   slug: apache-airflow-role-api
@@ -120,16 +87,6 @@ apis:
   description: The User API from Apache Airflow — 2 operation(s) for user.
   name: Apache Airflow User API
   slug: apache-airflow-user-api
-- baseURL: http://localhost:8080/api/v1
-  baseurl_source: declared
-  description: The Variable API from Apache Airflow — 2 operation(s) for variable.
-  name: Apache Airflow Variable API
-  slug: apache-airflow-variable-api
-- baseURL: http://localhost:8080/api/v1
-  baseurl_source: declared
-  description: The XCom API from Apache Airflow — 2 operation(s) for xcom.
-  name: Apache Airflow XCom API
-  slug: apache-airflow-xcom-api
 - baseURL: http://localhost:8080/api/experimental
   baseurl_source: declared
   description: The Event Log API from Apache Airflow — 2 operation(s) for event log.
@@ -222,9 +179,64 @@ apis:
   slug: apache-airflow-task-state-store-api
 - baseURL: http://localhost:8080/api/experimental
   baseurl_source: declared
+  description: The Dag Bundle API from Apache Airflow, for dag bundle.
+  name: Apache Airflow Dag Bundle API
+  slug: apache-airflow-dag-bundle-api
+- baseURL: http://localhost:8080/api/experimental
+  baseurl_source: declared
+  description: The Trigger API from Apache Airflow, for trigger.
+  name: Apache Airflow Trigger API
+  slug: apache-airflow-trigger-api
+- baseURL: http://localhost:8080/api/experimental
+  baseurl_source: declared
+  description: The Config API from Apache Airflow — 3 operation(s) for config.
+  name: Apache Airflow Config API
+  slug: apache-airflow-config-api
+- baseURL: http://localhost:8080/api/experimental
+  baseurl_source: declared
+  description: The Connection API from Apache Airflow — 8 operation(s) for connection.
+  name: Apache Airflow Connection API
+  slug: apache-airflow-connection-api
+- baseURL: http://localhost:8080/api/experimental
+  baseurl_source: declared
+  description: The DAG API from Apache Airflow — 15 operation(s) for dag.
+  name: Apache Airflow DAG API
+  slug: apache-airflow-dag-api
+- baseURL: http://localhost:8080/api/experimental
+  baseurl_source: declared
   description: The DAG Run API from Apache Airflow — 14 operation(s) for dag run.
   name: Apache Airflow DAG Run API
   slug: apache-airflow-dag-run-api
+- baseURL: http://localhost:8080/api/experimental
+  baseurl_source: declared
+  description: The DagWarning API from Apache Airflow — 2 operation(s) for dagwarning.
+  name: Apache Airflow Dag Warning API
+  slug: apache-airflow-dagwarning-api
+- baseURL: http://localhost:8080/api/experimental
+  baseurl_source: declared
+  description: The Plugin API from Apache Airflow — 3 operation(s) for plugin.
+  name: Apache Airflow Plugin API
+  slug: apache-airflow-plugin-api
+- baseURL: http://localhost:8080/api/experimental
+  baseurl_source: declared
+  description: The Pool API from Apache Airflow — 4 operation(s) for pool.
+  name: Apache Airflow Pool API
+  slug: apache-airflow-pool-api
+- baseURL: http://localhost:8080/api/experimental
+  baseurl_source: declared
+  description: The Provider API from Apache Airflow — 3 operation(s) for provider.
+  name: Apache Airflow Provider API
+  slug: apache-airflow-provider-api
+- baseURL: https://apache.local
+  baseurl_source: declared
+  description: The Variable API from Apache Airflow — 4 operation(s) for variable.
+  name: Apache Airflow Variable API
+  slug: apache-airflow-variable-api
+- baseURL: https://apache.local
+  baseurl_source: declared
+  description: The XCom API from Apache Airflow — 4 operation(s) for xcom.
+  name: Apache Airflow X Com API
+  slug: apache-airflow-xcom-api
 arazzos:
 - description: Use the batch endpoints to pull failed runs and their task instances across many DAGs in a date window, then check the event log for who intervened.
   name: Apache Airflow Audit DAG Runs Across the Fleet
@@ -265,7 +277,7 @@ arazzos:
 - description: Look up an Airflow variable and update it if it exists, otherwise create it, then read the result back.
   name: Apache Airflow Upsert a Variable
   slug: apache-airflow-upsert-variable-workflow
-artifact_total: 315
+artifact_total: 418
 collections:
 - collection_type: postman
   name: Airflow API (Stable) Config API
@@ -376,6 +388,57 @@ collections:
   name: Airflow API (Stable) Config XCom API
   slug: open-apache-airflow-xcom-api
 common:
+- group: design
+  href: https://artifacts.apis.io/apache-airflow/rules/apache-airflow-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apache-airflow-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apache-airflow/rules/apache-airflow-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apache-airflow-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apache-airflow/rules/apache-airflow-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apache-airflow-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apache-airflow/json-ld/apache-airflow-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/apache-airflow-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/apache-airflow/vocabulary/apache-airflow-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/apache-airflow-vocabulary.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://airflow.apache.org/docs/apache-airflow/stable/release-process.html
+- group: other
+  href: https://artifacts.apis.io/apache-airflow/hosts/apache-airflow-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/apache-airflow-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/apache-airflow/vendors/apache-airflow-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/apache-airflow-vendors.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.apache.org/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://privacy.apache.org/policies/privacy-policy-public.html
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.docker.com/
 - group: other
   href: https://artifacts.apis.io/apache-airflow/capabilities/apache-airflow-capability-edges.yml
   title: ''
@@ -458,11 +521,6 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/apache-airflow-mcp.yml
-- group: agent
-  href: https://artifacts.apis.io/apache-airflow/llms/apache-airflow-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/apache-airflow-llms.txt
 - group: design
   href: https://artifacts.apis.io/apache-airflow/conformance/apache-airflow-conformance.yml
   title: ''
@@ -520,10 +578,6 @@ common:
   title: ''
   type: GitHubRepository
   url: https://github.com/apache/airflow
-- group: docs
-  title: ''
-  type: Documentation
-  url: https://airflow.apache.org/
 - group: start
   title: ''
   type: GettingStarted
@@ -641,6 +695,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/apache-airflow-data-license.yml
+coverage:
+  checked: '2026-12-06'
+  detail: Airflow documentation pages are JavaScript-rendered, preventing reliable discovery of a machine-readable OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://airflow.apache.org/docs/apache-airflow/stable/stable-rest-api-ref.html
+  reason: js-rendered-docs
+  state: unreadable
 created: '2024-01-15'
 description: Apache Airflow is an open-source platform to programmatically author, schedule, and monitor workflows, developed by the Apache Software Foundation. It allows you to define workflows as Directed Acyclic Graphs (DAGs) in Python code, making them maintainable, versionable, testable, and collaborative. Airflow provides a stable REST API for managing DAGs, DAG runs, tasks, connections, variables, pools, and users, along with a web-based UI for monitoring and managing pipeline execution.
 examples:
@@ -782,6 +844,303 @@ integrations:
 - description: Kafka producers and consumers as Airflow tasks via the Kafka provider.
   name: Apache Kafka
 json_schemas:
+- name: ActionCollection
+  property_count: 2
+  slug: apache-airflow-action-collection
+- name: AssetEventResponse
+  property_count: 13
+  slug: apache-airflow-asset-event-response
+- name: AssetResponse
+  property_count: 13
+  slug: apache-airflow-asset-response
+- name: AssetStateStoreBody
+  property_count: 1
+  slug: apache-airflow-asset-state-store-body
+- name: AssetStateStoreCollectionResponse
+  property_count: 2
+  slug: apache-airflow-asset-state-store-collection-response
+- name: AssetStateStoreResponse
+  property_count: 4
+  slug: apache-airflow-asset-state-store-response
+- name: AsyncConnectionTestResponse
+  property_count: 5
+  slug: apache-airflow-async-connection-test-response
+- name: BackfillCollectionResponse
+  property_count: 2
+  slug: apache-airflow-backfill-collection-response
+- name: BackfillPostBody
+  property_count: 8
+  slug: apache-airflow-backfill-post-body
+- name: BackfillResponse
+  property_count: 12
+  slug: apache-airflow-backfill-response
+- name: BulkBody[PoolBody]
+  property_count: 1
+  slug: apache-airflow-bulk-body-pool-body
+- name: BulkBody[VariableBody]
+  property_count: 1
+  slug: apache-airflow-bulk-body-variable-body
+- name: BulkDAGRunClearBody
+  property_count: 9
+  slug: apache-airflow-bulk-dagrun-clear-body
+- name: BulkResponse
+  property_count: 3
+  slug: apache-airflow-bulk-response
+- name: ClearTaskInstances
+  property_count: 14
+  slug: apache-airflow-clear-task-instances
+- name: CliLoginMetadataResponse
+  property_count: 5
+  slug: apache-airflow-cli-login-metadata-response
+- name: CollectionInfo
+  property_count: 1
+  slug: apache-airflow-collection-info
+- name: Config
+  property_count: 1
+  slug: apache-airflow-config-2
+- name: Config
+  property_count: 1
+  slug: apache-airflow-config
+- name: ConnectionBody
+  property_count: 10
+  slug: apache-airflow-connection-body
+- name: ConnectionResponse
+  property_count: 10
+  slug: apache-airflow-connection-response
+- name: Connection
+  property_count: 9
+  slug: apache-airflow-connection
+- name: ConnectionTestRequestBody
+  property_count: 13
+  slug: apache-airflow-connection-test-request-body
+- name: CreateAssetEventsBody
+  property_count: 4
+  slug: apache-airflow-create-asset-events-body
+- name: DagBundleCollectionResponse
+  property_count: 2
+  slug: apache-airflow-dag-bundle-collection-response
+- name: DagBundleDetailResponse
+  property_count: 8
+  slug: apache-airflow-dag-bundle-detail-response
+- name: DagBundleFileCollectionResponse
+  property_count: 2
+  slug: apache-airflow-dag-bundle-file-collection-response
+- name: DAG
+  property_count: 26
+  slug: apache-airflow-dag
+- name: DagStatsCollectionResponse
+  property_count: 2
+  slug: apache-airflow-dag-stats-collection-response
+- name: DagVersionDiffResponse
+  property_count: 10
+  slug: apache-airflow-dag-version-diff-response
+- name: DagVersionResponse
+  property_count: 8
+  slug: apache-airflow-dag-version-response
+- name: DagWarningCollection
+  property_count: 2
+  slug: apache-airflow-dag-warning-collection
+- name: DAGDetail
+  property_count: 39
+  slug: apache-airflow-dagdetail
+- name: DAGDetailsResponse
+  property_count: 49
+  slug: apache-airflow-dagdetails-response
+- name: DAGResponse
+  property_count: 30
+  slug: apache-airflow-dagresponse
+- name: DAGRunCollectionResponse
+  property_count: 5
+  slug: apache-airflow-dagrun-collection-response
+- name: DAGRunResponse
+  property_count: 22
+  slug: apache-airflow-dagrun-response
+- name: DAGRun
+  property_count: 14
+  slug: apache-airflow-dagrun
+- name: DAGRunsBatchBody
+  property_count: 26
+  slug: apache-airflow-dagruns-batch-body
+- name: DAGSourceResponse
+  property_count: 4
+  slug: apache-airflow-dagsource-response
+- name: DAGVersionCollectionResponse
+  property_count: 2
+  slug: apache-airflow-dagversion-collection-response
+- name: DAGWarningCollectionResponse
+  property_count: 2
+  slug: apache-airflow-dagwarning-collection-response
+- name: DatasetCollection
+  property_count: 2
+  slug: apache-airflow-dataset-collection
+- name: DatasetEventCollection
+  property_count: 2
+  slug: apache-airflow-dataset-event-collection
+- name: Dataset
+  property_count: 7
+  slug: apache-airflow-dataset
+- name: DryRunBackfillCollectionResponse
+  property_count: 2
+  slug: apache-airflow-dry-run-backfill-collection-response
+- name: EventLogCollectionResponse
+  property_count: 2
+  slug: apache-airflow-event-log-collection-response
+- name: EventLogCollection
+  property_count: 2
+  slug: apache-airflow-event-log-collection
+- name: EventLogResponse
+  property_count: 13
+  slug: apache-airflow-event-log-response
+- name: EventLog
+  property_count: 8
+  slug: apache-airflow-event-log
+- name: ExtraLinkCollectionResponse
+  property_count: 2
+  slug: apache-airflow-extra-link-collection-response
+- name: HealthInfoResponse
+  property_count: 4
+  slug: apache-airflow-health-info-response
+- name: HealthInfo
+  property_count: 2
+  slug: apache-airflow-health-info
+- name: ImportErrorCollectionResponse
+  property_count: 2
+  slug: apache-airflow-import-error-collection-response
+- name: ImportErrorCollection
+  property_count: 2
+  slug: apache-airflow-import-error-collection
+- name: ImportErrorResponse
+  property_count: 5
+  slug: apache-airflow-import-error-response
+- name: ImportError
+  property_count: 4
+  slug: apache-airflow-import-error
+- name: JobCollectionResponse
+  property_count: 2
+  slug: apache-airflow-job-collection-response
+- name: ListDagRunsForm
+  property_count: 11
+  slug: apache-airflow-list-dag-runs-form
+- name: MaterializeAssetBody
+  property_count: 8
+  slug: apache-airflow-materialize-asset-body
+- name: PluginCollectionResponse
+  property_count: 2
+  slug: apache-airflow-plugin-collection-response
+- name: PluginCollection
+  property_count: 2
+  slug: apache-airflow-plugin-collection
+- name: PluginImportErrorCollectionResponse
+  property_count: 2
+  slug: apache-airflow-plugin-import-error-collection-response
+- name: PoolBody
+  property_count: 5
+  slug: apache-airflow-pool-body
+- name: PoolPatchBody
+  property_count: 5
+  slug: apache-airflow-pool-patch-body
+- name: PoolResponse
+  property_count: 11
+  slug: apache-airflow-pool-response
+- name: Pool
+  property_count: 7
+  slug: apache-airflow-pool
+- name: ProviderCollectionResponse
+  property_count: 2
+  slug: apache-airflow-provider-collection-response
+- name: ProviderCollection
+  property_count: 1
+  slug: apache-airflow-provider-collection
+- name: QueuedEventResponse
+  property_count: 4
+  slug: apache-airflow-queued-event-response
+- name: RoleCollection
+  property_count: 2
+  slug: apache-airflow-role-collection
+- name: Role
+  property_count: 2
+  slug: apache-airflow-role
+- name: TaskCollectionResponse
+  property_count: 2
+  slug: apache-airflow-task-collection-response
+- name: TaskInstanceHistoryResponse
+  property_count: 26
+  slug: apache-airflow-task-instance-history-response
+- name: TaskInstanceResponse
+  property_count: 34
+  slug: apache-airflow-task-instance-response
+- name: TaskInstancesBatchBody
+  property_count: 30
+  slug: apache-airflow-task-instances-batch-body
+- name: TaskInstancesLogResponse
+  property_count: 2
+  slug: apache-airflow-task-instances-log-response
+- name: TaskResponse
+  property_count: 27
+  slug: apache-airflow-task-response
+- name: Task
+  property_count: 24
+  slug: apache-airflow-task
+- name: TaskStateStoreBody
+  property_count: 2
+  slug: apache-airflow-task-state-store-body
+- name: TaskStateStoreCollectionResponse
+  property_count: 2
+  slug: apache-airflow-task-state-store-collection-response
+- name: TaskStateStorePatchBody
+  property_count: 1
+  slug: apache-airflow-task-state-store-patch-body
+- name: TaskStateStoreResponse
+  property_count: 4
+  slug: apache-airflow-task-state-store-response
+- name: TriggerCollectionResponse
+  property_count: 2
+  slug: apache-airflow-trigger-collection-response
+- name: TriggerDetailResponse
+  property_count: 17
+  slug: apache-airflow-trigger-detail-response
+- name: UserCollectionItem
+  property_count: 11
+  slug: apache-airflow-user-collection-item
+- name: UserCollection
+  property_count: 2
+  slug: apache-airflow-user-collection
+- name: User
+  property_count: 12
+  slug: apache-airflow-user
+- name: VariableBody
+  property_count: 4
+  slug: apache-airflow-variable-body
+- name: VariableCollectionResponse
+  property_count: 2
+  slug: apache-airflow-variable-collection-response
+- name: VariableCollection
+  property_count: 2
+  slug: apache-airflow-variable-collection
+- name: VariableResponse
+  property_count: 5
+  slug: apache-airflow-variable-response
+- name: VersionInfo
+  property_count: 2
+  slug: apache-airflow-version-info
+- name: XComCollectionResponse
+  property_count: 2
+  slug: apache-airflow-xcom-collection-response
+- name: XComCollection
+  property_count: 2
+  slug: apache-airflow-xcom-collection
+- name: XComCreateBody
+  property_count: 3
+  slug: apache-airflow-xcom-create-body
+- name: XComResponseNative
+  property_count: 11
+  slug: apache-airflow-xcom-response-native
+- name: XComResponseString
+  property_count: 11
+  slug: apache-airflow-xcom-response-string
+- name: XComUpdateBody
+  property_count: 2
+  slug: apache-airflow-xcom-update-body
 - name: ActionCollection
   property_count: 1
   slug: openapi.yaml-action-collection
@@ -1297,18 +1656,18 @@ modified: '2026-06-20'
 name: Apache Airflow
 nav: Providers
 network: true
-overview: 'Apache Airflow publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Experimental API (Deprecated), Config API, Connection API, and 31 more. Tagged areas include Apache, DAG, Data Pipeline, ETL, and Open Source.
+overview: 'Apache Airflow publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 36 APIs, including Experimental API (Deprecated), Dataset API, Monitoring API, and 33 more. Tagged areas include Apache, DAG, Data Pipeline, ETL, and Open Source.
 
 
-  The Apache Airflow catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Apache Airflow catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Apache Airflow''s developer surface includes changelog, CLI, authentication, documentation, getting-started guide, engineering blog, support, and 50 more developer resources.'
+  Apache Airflow''s developer surface includes documentation, changelog, CLI, authentication, getting-started guide, engineering blog, support, and 59 more developer resources.'
 plans:
 - name: Apache Airflow Plans Pricing
   plan_count: 3
   slug: apache-airflow-plans-pricing
-random_paper: 7
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: Apache Airflow Rate Limits
@@ -1326,6 +1685,18 @@ rules:
     warn: 4
   slug: apache-airflow-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: Apache Airflow API Rules
+  rule_count: 60
+  severity_counts:
+    error: 42
+    hint: 0
+    info: 2
+    warn: 16
+  slug: apache-airflow-rules
+- authorship: generated
   effective_rule_count: 70
   extends:
   - spectral:oas
@@ -1337,19 +1708,24 @@ rules:
     info: 2
     warn: 19
   slug: apache-airflow-spectral-rules
+scopes:
+- name: Apache Airflow Scopes
+  scope_count: 0
+  slug: apache-airflow-scopes
+  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 48.3
+  band: strong
+  composite: 56.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 3.18
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 36.3
       weight: 0.15
     - against: base
-      contribution: 1.9
+      contribution: 1.28
       facet: open_source
       score: 65.0
       weight: 0.1
@@ -1359,24 +1735,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.05
+    base: 52.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.35
+    uncapped: 55.99
   coverage:
-    artifact_dirs: 40
-    catalog_earned: 58.0
+    artifact_dirs: 45
+    catalog_earned: 67.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.0
+    catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.7
   facets:
-    access_clarity: 12.8
+    access_clarity: 21.3
     contract_governance: 31.8
-    contract_quality: 59.2
-    developer_ergonomics: 72.6
+    contract_quality: 65.5
+    developer_ergonomics: 73.3
     discoverability: 57.1
-    operational_transparency: 35.7
+    operational_transparency: 57.1
   open_source:
     applies: true
     score: 65.0
@@ -1387,18 +1763,18 @@ score:
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 21.4
-      total: 70
+      marker_coverage: 34.3
+      total: 35
     mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 36.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

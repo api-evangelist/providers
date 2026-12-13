@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-28'
+  score: 29.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 143
   human_in_the_loop: 0
@@ -269,6 +271,10 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/vng-realisatie-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vng-realisatie/GEMMA-kenniswerkplek
 created: '2026-10-09'
 description: VNG Realisatie is the implementation organisation of the Vereniging van Nederlandse Gemeenten (VNG, the Association of Netherlands Municipalities). It supports municipal development, delivery and enforcement (merged with VNG Naleving on 1 January 2023), and publishes the municipal API standards, information models and StUF standards catalogued at standaarden.vng.nl — including Haal Centraal, ZGW (gemma-zaken) and Klantinteracties APIs built on the Dutch REST API Design Rules — with source, specifications and Spectral rulesets maintained in the VNG-Realisatie GitHub organization.
 image: https://avatars.githubusercontent.com/u/34739001?s=280&v=4
@@ -556,12 +562,12 @@ overview: 'VNG Realisatie publishes 10 API contracts, indexed on the [APIs.io](h
   The VNG Realisatie catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  VNG Realisatie''s developer surface includes changelog, sandbox, authentication, documentation, support, engineering blog, and 30 more developer resources.'
+  VNG Realisatie''s developer surface includes changelog, sandbox, authentication, documentation, support, engineering blog, and 31 more developer resources.'
 plans:
 - name: VNG Realisatie Plans Pricing
   plan_count: 0
   slug: vng-realisatie-plans-pricing
-random_paper: 5
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: VNG Realisatie Rate Limits
@@ -606,7 +612,7 @@ scopes:
   summary_line: 34 scopes
 score:
   band: developing
-  composite: 46.2
+  composite: 46.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -621,9 +627,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.88
+    base: 42.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.21
+    uncapped: 46.03
   coverage:
     artifact_dirs: 37
     catalog_earned: 58.3
@@ -631,12 +637,12 @@ score:
     catalog_gap: 56.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 12.8
     contract_governance: 28.0
     contract_quality: 70.0
-    developer_ergonomics: 37.5
+    developer_ergonomics: 36.6
     discoverability: 73.2
     operational_transparency: 35.7
   jurisdiction:
@@ -670,8 +676,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

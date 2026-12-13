@@ -36,6 +36,11 @@ apis:
   slug: cryptoexchangecomparehq-com-mcp-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/cryptoexchangecomparehq-com/capabilities/cryptoexchangecomparehq-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cryptoexchangecomparehq-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cryptoexchangecomparehq-com/agentic-access/cryptoexchangecomparehq-com-agentic-access.yml
   title: ''
@@ -158,8 +163,8 @@ overview: 'Crypto Exchange Compare HQ publishes 1 API contract, indexed on the [
   The Crypto Exchange Compare HQ catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Crypto Exchange Compare HQ''s developer surface includes authentication, documentation, support, and 19 more developer resources.'
-random_paper: 24
+  Crypto Exchange Compare HQ''s developer surface includes authentication, documentation, support, and 20 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 94

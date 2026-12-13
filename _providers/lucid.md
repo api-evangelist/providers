@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,16 +39,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
-    rate_limit_signal: documented
+    rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.1
-  scored_at: '2026-11-28'
+  score: 52.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 120
   human_in_the_loop: 1
@@ -804,7 +806,27 @@ apis:
     question: Does deleting a data set also delete the data sources inside it?
   phrasing_ops: 6
   slug: lucid-dataset-api
-artifact_total: 58
+- baseURL: https://api.lucid.co
+  baseurl_source: declared
+  description: Share bugs, feature ideas, and documentation suggestions about the Lucid REST API.
+  name: Lucid Feedback API
+  slug: lucid-feedback-api
+- baseURL: https://api.lucid.co
+  baseurl_source: declared
+  description: 'Interact with Mermaid diagrams in your Lucidchart and Lucidspark documents: create new diagrams, list and retrieve existing ones, and update their markup.'
+  name: Lucid Mermaid API
+  slug: lucid-mermaid-api
+- baseURL: https://users.lucid.app/scim/v2
+  baseurl_source: declared
+  description: Endpoints that describe the SCIM resource types Lucid supports.
+  name: Lucid Resource Types API
+  slug: lucid-resource-types-api
+- baseURL: https://api.lucid.co
+  baseurl_source: declared
+  description: The Shape Libraries API from Lucidchart, for shape libraries.
+  name: Lucid Shape Libraries API
+  slug: lucid-shape-libraries-api
+artifact_total: 65
 collections:
 - collection_type: open
   name: Lucid Data API
@@ -1043,6 +1065,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/lucid-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/lucidsoftware/lucid-mcp-server
 created: '2026-08-01'
 description: 'Lucid Software Inc. is the visual collaboration company behind the Lucid Suite — Lucidchart (intelligent diagramming), Lucidspark (virtual whiteboarding) and Lucidscale (cloud visualization) — plus the Lucid Cloud, Process and Enterprise Shield accelerators and airfocus. The Lucid Developer Platform at developer.lucid.co publishes three OpenAPI-described surfaces: the Lucid REST API on api.lucid.co for documents, folders, sharing, embeds, comments, teams, repositories, legal holds, licenses and audit logs; the Lucid Data API on data.lucid.app for the structured data sets, collections, schemas and data items that back data-linked diagrams; and a SCIM 2.0 API on users.lucid.app for enterprise user and group provisioning. Lucid also ships an in-editor Extension API (lucid-extension-sdk plus the lucid-package CLI), an Embed SDK, and an OAuth-gated remote MCP server at mcp.lucid.app that lets AI clients search, read, edit and create Lucid documents. Lucid is privately held and trades
   on secondary markets.'
@@ -1055,6 +1081,16 @@ finops:
   slug: lucid-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/lucidchart.png
+json_schemas:
+- name: Document
+  property_count: 24
+  slug: lucid-document
+- name: GetAllResourceTypes
+  property_count: 5
+  slug: lucid-get-all-resource-types
+- name: ResourceType
+  property_count: 8
+  slug: lucid-resource-type
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.lucid.app.
@@ -1064,13 +1100,13 @@ modified: '2026-10-06'
 name: Lucid
 nav: Providers
 network: true
-overview: 'Lucid publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Accounts API, Audit Logs API, Cloud API, and 34 more. Tagged areas include Visual Collaboration, Diagramming, Whiteboarding, Productivity, and Software-as-a-Service.
+overview: 'Lucid publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Accounts API, Audit Logs API, Cloud API, and 38 more. Tagged areas include Visual Collaboration, Diagramming, Whiteboarding, Productivity, and Software-as-a-Service.
 
 
   The Lucid catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Lucid''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, pricing, and 42 more developer resources.'
+  Lucid''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, pricing, and 43 more developer resources.'
 plans:
 - name: Lucid Plans Pricing
   plan_count: 4
@@ -1078,7 +1114,7 @@ plans:
 - name: Lucid Price Estimates
   plan_count: 0
   slug: lucid-price-estimates
-random_paper: 9
+random_paper: 25
 rate_limits:
 - limit_count: 5
   name: Lucid Rate Limits
@@ -1103,7 +1139,7 @@ scopes:
   summary_line: 143 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 79.5
+  composite: 81.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1118,22 +1154,22 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 70.72
+    base: 72.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 79.52
+    uncapped: 81.34
   coverage:
-    artifact_dirs: 41
-    catalog_earned: 71.5
+    artifact_dirs: 44
+    catalog_earned: 80.5
     catalog_earned_first_party: 24.0
-    catalog_gap: 43.5
+    catalog_gap: 34.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.8
   facets:
     access_clarity: 95.7
     contract_governance: 18.2
-    contract_quality: 69.9
-    developer_ergonomics: 73.2
+    contract_quality: 76.7
+    developer_ergonomics: 73.8
     discoverability: 80.0
     operational_transparency: 71.4
   needs_work:
@@ -1149,8 +1185,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 94.4
-      total: 36
+      marker_coverage: 95.0
+      total: 40
     mcp: first-party
     skills: derived
   regulatory:
@@ -1159,8 +1195,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

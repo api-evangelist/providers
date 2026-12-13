@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 13
 apis:
 - description: 'Access to Current Employment Statistics (CES), Current Population Survey (CPS), Occupational Employment Statistics Survey (OES), Quarterly Census Employment and Wage (CEW), and Consumer Price Indexes '
@@ -85,6 +87,31 @@ apis:
   slug: dol-open-data-catalog
 artifact_total: 18
 common:
+- group: design
+  href: https://artifacts.apis.io/dol/json-ld/dol-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/dol-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/dol/vocabulary/dol-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/dol-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/dol/hosts/dol-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/dol-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/dol/integrations/dol-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/dol-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/dol/vendors/dol-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/dol-vendors.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -180,19 +207,19 @@ overview: 'Department of Labor is listed with 13 APIs on the [APIs.io](https://a
   The Department of Labor catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Department of Labor''s developer surface includes documentation, engineering blog, pricing, changelog, and 12 more developer resources.'
+  Department of Labor''s developer surface includes documentation, engineering blog, pricing, changelog, and 17 more developer resources.'
 plans:
 - name: Department of Labor Plans Pricing
   plan_count: 2
   slug: dol-plans-pricing
-random_paper: 7
+random_paper: 11
 rate_limits:
-- limit_count: 0
+- limit_count: 2
   name: Department of Labor Rate Limits
   slug: dol-rate-limits
 score:
   band: emerging
-  composite: 19.7
+  composite: 21.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -201,34 +228,35 @@ score:
       mean: 13.3
       score: 10.8
       weight: 0.15
-    base: 20.07
+    base: 22.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.69
+    uncapped: 21.87
   coverage:
-    artifact_dirs: 11
-    catalog_earned: 53.0
+    artifact_dirs: 15
+    catalog_earned: 59.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 62.0
+    catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.2
   facets:
     access_clarity: 14.9
-    contract_governance: 0.0
+    contract_governance: 13.6
     contract_quality: 17.5
-    developer_ergonomics: 15.5
+    developer_ergonomics: 15.1
     discoverability: 71.4
-    operational_transparency: 19.0
+    operational_transparency: 23.8
   previous_composite: 19.7
-  provenance: null
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

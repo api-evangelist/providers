@@ -15,8 +15,9 @@ agent_readiness:
     agent_card: conformant
     agent_skills: false
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.5
-  scored_at: '2026-11-28'
+  score: 49.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -167,6 +169,11 @@ apis:
   slug: fronterasignal-com-snapshot-api
 artifact_total: 29
 common:
+- group: other
+  href: https://artifacts.apis.io/fronterasignal-com/capabilities/fronterasignal-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/fronterasignal-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/fronterasignal-com/agentic-access/fronterasignal-com-agentic-access.yml
   title: ''
@@ -286,8 +293,8 @@ overview: 'Frontera Signal publishes 1 API contract, indexed on the [APIs.io](ht
   The Frontera Signal catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Frontera Signal''s developer surface includes engineering blog and 19 more developer resources.'
-random_paper: 21
+  Frontera Signal''s developer surface includes engineering blog and 20 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -312,11 +319,11 @@ score:
       mean: 15.1
       score: 24.5
       weight: 0.15
-    base: 35.91
+    base: 35.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.32
+    uncapped: 37.29
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 56.2
     catalog_earned_first_party: 0.0
     catalog_gap: 43.9
@@ -327,7 +334,7 @@ score:
     access_clarity: 34.8
     contract_governance: 22.0
     contract_quality: 64.8
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 83.9
     operational_transparency: 9.5
   needs_work:
@@ -352,13 +359,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/fronterasignal-com/fronterasignal-com-2026-12-08T210902.png
 security:
 - kind: domain-security
   name: Frontera Signal Domain Security

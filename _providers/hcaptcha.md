@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Free · Self-serve signup
+  label: Freemium · Self-serve signup
   onboarding: self-serve
-  pricing: free
+  pricing: freemium
   public: false
   source:
   - plans
@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 17.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -80,7 +82,7 @@ apis:
     question: How do I check that a user passed the hCaptcha challenge?
   phrasing_ops: 1
   slug: hcaptcha-siteverify-api
-artifact_total: 15
+artifact_total: 18
 collections:
 - collection_type: open
   name: hCaptcha Siteverify API
@@ -89,6 +91,78 @@ collections:
   name: hCaptcha API
   slug: open-hcaptcha
 common:
+- group: start
+  title: ''
+  type: Login
+  url: https://dashboard.hcaptcha.com/login
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.hcaptcha.com/blog
+- group: design
+  href: https://artifacts.apis.io/hcaptcha/rules/hcaptcha-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hcaptcha-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hcaptcha/json-ld/hcaptcha-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/hcaptcha-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/hcaptcha/vocabulary/hcaptcha-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/hcaptcha-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/hcaptcha/data-model/hcaptcha-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/hcaptcha-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/hcaptcha/conformance/hcaptcha-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/hcaptcha-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/hcaptcha/overlays/hcaptcha-siteverify-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/hcaptcha-siteverify-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/hcaptcha/llms/hcaptcha-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/hcaptcha-llms.txt
+- group: other
+  href: https://artifacts.apis.io/hcaptcha/hosts/hcaptcha-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hcaptcha-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/hcaptcha/integrations/hcaptcha-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/hcaptcha-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/hcaptcha/vendors/hcaptcha-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/hcaptcha-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/hcaptcha/packages/hcaptcha-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/hcaptcha-packages.yml
+- group: build
+  href: https://artifacts.apis.io/hcaptcha/packages/hcaptcha-packages.yml
+  title: ''
+  type: Packages
+  url: packages/hcaptcha-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.hcaptcha.com/terms
 - group: commercial
   href: https://artifacts.apis.io/hcaptcha/plans/hcaptcha-plans-pricing.yml
   title: ''
@@ -148,10 +222,6 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/hCaptcha
-- group: company
-  title: ''
-  type: Blog
-  url: https://www.hcaptcha.com/post
 - group: commercial
   title: ''
   type: Privacy
@@ -165,6 +235,14 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/hcaptcha-privacy-policy.yml
+coverage:
+  checked: '2026-12-09'
+  detail: Documentation pages are rendered via Docusaurus JavaScript and provide no machine‑readable OpenAPI or other contract.
+  evidence:
+  - status: 200
+    url: https://docs.hcaptcha.com/api
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-23'
 description: hCaptcha, operated by Intuition Machines, is a privacy-focused CAPTCHA and bot-defense platform used as a drop-in replacement for Google reCAPTCHA. The free Publisher and Pro tiers offer a JavaScript widget and a server-side /siteverify endpoint that issue and verify single-use tokens. The Enterprise tier (hCaptcha Enterprise) adds advanced bot detection, account defense, MFA, machine-learning fraud signals, and management APIs. hCaptcha is broadly integrated into web frameworks and CMS platforms (React, Vue, Angular, Node/Express, WordPress, Magento) and ships first-party mobile SDKs for iOS and Android.
 finops:
@@ -176,6 +254,15 @@ finops:
   slug: hcaptcha-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/hcaptcha.png
+json_schemas:
+- name: SiteverifyResponse
+  property_count: 7
+  slug: hcaptcha-siteverify-response
+jsonld:
+- class_count: 1
+  name: Hcaptcha Context
+  property_count: 7
+  slug: hcaptcha-context
 layout: provider
 modified: '2026-05-23'
 name: hCaptcha
@@ -184,15 +271,18 @@ network: true
 overview: 'hCaptcha publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Siteverify API, and 5 more. Tagged areas include CAPTCHA, Bot Defense, Privacy, hCaptcha, and Intuition Machines.
 
 
-  The hCaptcha catalog on APIs.io includes 1 Spectral governance ruleset.
+  The hCaptcha catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  hCaptcha''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, privacy policy, status page, and 10 more developer resources.'
+  hCaptcha''s developer surface includes engineering blog, authentication, documentation, signup flow, pricing, privacy policy, status page, and 24 more developer resources.'
 plans:
 - name: hCaptcha Plans Pricing
   plan_count: 1
   slug: hcaptcha-plans-pricing
-random_paper: 22
+- name: hCaptcha Pricing
+  plan_count: 2
+  slug: hcaptcha-pricing
+random_paper: 16
 rate_limits:
 - limit_count: 2
   name: hCaptcha Rate Limits
@@ -211,15 +301,15 @@ rules:
     warn: 1
   slug: hcaptcha-rules
 score:
-  band: thin
-  composite: 32.6
+  band: developing
+  composite: 40.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.79
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 9.8
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -227,41 +317,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.07
+    base: 40.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.57
+    uncapped: 40.62
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 45.5
+    artifact_dirs: 31
+    catalog_earned: 57.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.5
+    catalog_gap: 57.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.0
   facets:
-    access_clarity: 31.9
-    contract_governance: 13.6
-    contract_quality: 50.0
-    developer_ergonomics: 25.0
+    access_clarity: 40.4
+    contract_governance: 22.0
+    contract_quality: 61.0
+    developer_ergonomics: 31.4
     discoverability: 73.2
     operational_transparency: 9.5
   previous_composite: 32.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

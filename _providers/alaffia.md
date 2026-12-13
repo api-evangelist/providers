@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,10 +42,28 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
-api_count: 0
-artifact_total: 2
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: Alaffia does not publish a public developer API or documentation surface.
+  name: Alaffia API
+  slug: alaffia-api
+artifact_total: 3
 common:
+- group: other
+  href: https://artifacts.apis.io/alaffia/hosts/alaffia-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/alaffia-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/alaffia/vendors/alaffia-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/alaffia-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://alaffiahealth.com/press
 - group: company
   title: ''
   type: Blog
@@ -129,6 +149,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/alaffia-data-license.yml
+coverage:
+  checked: '2026-12-07'
+  detail: No OpenAPI, AsyncAPI, GraphQL, or other machine-readable contract was found on any discovered host.
+  evidence:
+  - status: 0
+    url: https://api.alaffiahealth.com/openapi.json
+  - status: 0
+    url: https://api.alaffiahealth.com/openapi.yaml
+  - status: 0
+    url: https://api.alaffiahealth.com/v1/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: 'Alaffia (Alaffia Health) is a New York City-based healthtech company building an AI platform that helps health plans reduce improper payments and administrative waste across claims operations. The platform pairs expert clinicians with transparent, traceable AI agents to automate routine clinical case reviews, normalize and extract data from medical records, and align clinical analysis with payer policy while keeping a human validation step. Alaffia targets three operational teams inside payers: payment integrity, utilization management, and appeals, offered as AI agents plus managed services. The company reports outcomes such as 20x throughput, 97%+ accuracy, and 5x ROI, and operates under HIPAA, SOC 2 Type II, and HITRUST compliance. Founded by TJ Ademiluyi (CEO) and Adun Akanni (COO), Alaffia raised a $55M Series B in February 2026 and is backed by FirstMark, Anthemis, and Transformation Capital. Alaffia currently exposes no public developer API or documentation surface;
   this profile captures its identity, security posture, and compliance program.'
@@ -138,14 +170,14 @@ modified: '2026-10-06'
 name: Alaffia
 nav: Providers
 network: true
-overview: 'Alaffia is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Health Insurance, Payment Integrity, and Claims.
+overview: 'Alaffia is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Health Insurance, Payment Integrity, and Claims.
 
 
-  Alaffia''s developer surface includes engineering blog, signup flow, and 17 more developer resources.'
-random_paper: 6
+  Alaffia''s developer surface includes engineering blog, signup flow, and 20 more developer resources.'
+random_paper: 8
 score:
   band: emerging
-  composite: 20.7
+  composite: 21.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -154,23 +186,23 @@ score:
       mean: 16.6
       score: 19.7
       weight: 0.15
-    base: 20.2
+    base: 21.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.66
+    uncapped: 21.71
   coverage:
-    artifact_dirs: 12
-    catalog_earned: 27.0
+    artifact_dirs: 16
+    catalog_earned: 32.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 88.0
+    catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 2.4
-    discoverability: 48.2
+    developer_ergonomics: 2.3
+    discoverability: 58.9
     operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -182,6 +214,7 @@ score:
   previous_composite: 20.7
   provenance:
     conformance: first-party
+    mcp: derived
   regulatory:
     applies: true
     jurisdictions:
@@ -194,8 +227,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 19.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

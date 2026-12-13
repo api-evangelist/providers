@@ -165,7 +165,7 @@ plans:
 - name: coildesk-com Plans Pricing
   plan_count: 2
   slug: coildesk-com-plans-pricing
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: coildesk-com Rate Limits

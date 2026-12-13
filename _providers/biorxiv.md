@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -224,7 +226,7 @@ plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 17
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -252,9 +254,9 @@ score:
       mean: 12.1
       score: 7.0
       weight: 0.15
-    base: 29.09
+    base: 29.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.33
+    uncapped: 28.29
   coverage:
     artifact_dirs: 21
     catalog_earned: 53.3
@@ -267,7 +269,7 @@ score:
     access_clarity: 23.4
     contract_governance: 9.8
     contract_quality: 58.9
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 66.1
     operational_transparency: 0.0
   previous_composite: 28.3
@@ -284,8 +286,8 @@ score:
     regime: Health
     regime_id: health
     score: 7.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 155
   human_in_the_loop: 11
@@ -349,7 +351,7 @@ plans:
 - name: Vertex AI Search Plans Pricing
   plan_count: 4
   slug: vertex-ai-search-plans-pricing
-random_paper: 6
+random_paper: 24
 rate_limits:
 - limit_count: 12
   name: Vertex AI Search Rate Limits
@@ -373,8 +375,8 @@ scopes:
   slug: vertex-ai-search-scopes
   summary_line: 5 scopes · authorizationCode
 score:
-  band: strong
-  composite: 60.3
+  band: exemplar
+  composite: 72.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -389,9 +391,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.68
+    base: 69.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.31
+    uncapped: 72.09
   coverage:
     artifact_dirs: 34
     catalog_earned: 86.8
@@ -399,12 +401,12 @@ score:
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 11.8
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 30.9
-    developer_ergonomics: 71.4
+    contract_quality: 79.3
+    developer_ergonomics: 69.8
     discoverability: 75.0
     operational_transparency: 78.6
   previous_composite: 60.3
@@ -413,9 +415,9 @@ score:
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 11
+      derived: 0
       marker_coverage: 100.0
-      total: 13
+      total: 2
     mcp: first-party
   regulatory:
     applies: true
@@ -423,9 +425,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

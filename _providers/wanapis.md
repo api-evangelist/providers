@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: OpenAI-compatible REST API gateway aggregating GPT, Claude, Gemini, DeepSeek, plus image, video, and audio model providers behind a single key and routing/failover layer. Model marketplace, usage logs
@@ -114,6 +116,11 @@ collections:
   name: WanAPIs Unified AI Tasks API
   slug: open-wanapis-tasks-api
 common:
+- group: other
+  href: https://artifacts.apis.io/wanapis/capabilities/wanapis-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/wanapis-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/wanapis/plans/wanapis-plans-pricing.yml
   title: ''
@@ -207,12 +214,12 @@ overview: 'WanAPIs publishes 1 API contract, indexed on the [APIs.io](https://ap
   The WanAPIs catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  WanAPIs'' developer surface includes documentation, pricing, signup flow, and 6 more developer resources.'
+  WanAPIs'' developer surface includes documentation, pricing, signup flow, and 7 more developer resources.'
 plans:
 - name: WanAPIs Plans Pricing
   plan_count: 2
   slug: wanapis-plans-pricing
-random_paper: 1
+random_paper: 27
 rate_limits:
 - limit_count: 4
   name: WanAPIs Rate Limits
@@ -258,11 +265,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.94
+    base: 33.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.22
+    uncapped: 31.18
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 57.5
     catalog_earned_first_party: 0.0
     catalog_gap: 57.5
@@ -273,7 +280,7 @@ score:
     access_clarity: 29.8
     contract_governance: 13.6
     contract_quality: 64.8
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 73.2
     operational_transparency: 7.1
   previous_composite: 31.2
@@ -289,8 +296,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 4.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

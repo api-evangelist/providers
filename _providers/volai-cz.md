@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -29,25 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
-    mcp_server: false
+    mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: documented
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 53.7
-  scored_at: '2026-11-28'
+  score: 62.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 75
   human_in_the_loop: 7
-  name: volai-cz Agentic Access
+  name: Volai Agentic Access
   operation_count: 129
   slug: volai-cz-agentic-access
   summary_line: 129 operations · 75 acting · 7 human-in-the-loop
@@ -58,126 +60,153 @@ apis:
   slug: volai-rest-api
 - baseURL: https://volai.cz
   baseurl_source: declared
-  description: The Account API from volai-cz — 2 operation(s) for account.
-  name: volai-cz Account API
+  description: The Account API from Volai covering account.
+  name: Volai Account API
   slug: volai-cz-account-api
 - baseURL: https://volai.cz
   baseurl_source: declared
-  description: The Agents API from volai-cz — 9 operation(s) for agents.
-  name: volai-cz Agents API
+  description: The Agents API from Volai covering agents.
+  name: Volai Agents API
   slug: volai-cz-agents-api
 - baseURL: https://volai.cz
   baseurl_source: declared
-  description: The Api Keys API from volai-cz — 2 operation(s) for api keys.
-  name: volai-cz Api Keys API
+  description: The Api Keys API from Volai covering api keys.
+  name: Volai Api Keys API
   slug: volai-cz-api-keys-api
 - baseURL: https://volai.cz
   baseurl_source: declared
-  description: The Balance API from volai-cz — 1 operation(s) for balance.
-  name: volai-cz Balance API
+  description: The Balance API from Volai covering balance.
+  name: Volai Balance API
   slug: volai-cz-balance-api
 - baseURL: https://volai.cz
   baseurl_source: declared
-  description: The Billing API from volai-cz — 3 operation(s) for billing.
-  name: volai-cz Billing API
+  description: The Billing API from Volai covering billing.
+  name: Volai Billing API
   slug: volai-cz-billing-api
 - baseURL: https://volai.cz
   baseurl_source: declared
-  description: The Calls API from volai-cz — 5 operation(s) for calls.
-  name: volai-cz Calls API
+  description: The Calls API from Volai covering calls.
+  name: Volai Calls API
   slug: volai-cz-calls-api
 - baseURL: https://volai.cz
   baseurl_source: declared
   conformant_ops: 1
-  description: The Changelog API from volai-cz — 1 operation(s) for changelog.
-  name: volai-cz Changelog API
+  description: The Changelog API from Volai covering changelog.
+  name: Volai Changelog API
   slug: volai-cz-changelog-api
 - baseURL: https://volai.cz
   baseurl_source: declared
-  description: The Credit API from volai-cz — 5 operation(s) for credit.
-  name: volai-cz Credit API
+  description: The Credit API from Volai covering credit.
+  name: Volai Credit API
   slug: volai-cz-credit-api
 - baseURL: https://volai.cz
   baseurl_source: declared
-  description: The Dnc API from volai-cz — 3 operation(s) for dnc.
-  name: volai-cz Dnc API
+  description: The Dnc API from Volai covering dnc.
+  name: Volai Dnc API
   slug: volai-cz-dnc-api
 - baseURL: https://volai.cz
   baseurl_source: declared
-  description: The Integrations API from volai-cz — 9 operation(s) for integrations.
-  name: volai-cz Integrations API
+  description: The Integrations API from Volai covering integrations.
+  name: Volai Integrations API
   slug: volai-cz-integrations-api
 - baseURL: https://volai.cz
   baseurl_source: declared
-  description: The Messages API from volai-cz — 2 operation(s) for messages.
-  name: volai-cz Messages API
+  description: The Messages API from Volai covering messages.
+  name: Volai Messages API
   slug: volai-cz-messages-api
 - baseURL: https://volai.cz
   baseurl_source: declared
-  description: The Numbers API from volai-cz — 11 operation(s) for numbers.
-  name: volai-cz Numbers API
+  description: The Numbers API from Volai covering numbers.
+  name: Volai Numbers API
   slug: volai-cz-numbers-api
 - baseURL: https://volai.cz
   baseurl_source: declared
-  description: The Outbound API from volai-cz — 2 operation(s) for outbound.
-  name: volai-cz Outbound API
+  description: The Outbound API from Volai covering outbound.
+  name: Volai Outbound API
   slug: volai-cz-outbound-api
 - baseURL: https://volai.cz
   baseurl_source: declared
-  description: The Relay API from volai-cz — 2 operation(s) for relay.
-  name: volai-cz Relay API
+  description: The Relay API from Volai covering relay.
+  name: Volai Relay API
   slug: volai-cz-relay-api
 - baseURL: https://volai.cz
   baseurl_source: declared
-  description: The Rings API from volai-cz — 1 operation(s) for rings.
-  name: volai-cz Rings API
+  description: The Rings API from Volai covering rings.
+  name: Volai Rings API
   slug: volai-cz-rings-api
 - baseURL: https://volai.cz
   baseurl_source: declared
-  description: The Setup Orders API from volai-cz — 6 operation(s) for setup orders.
-  name: volai-cz Setup Orders API
+  description: The Setup Orders API from Volai covering setup orders.
+  name: Volai Setup Orders API
   slug: volai-cz-setup-orders-api
 - baseURL: https://volai.cz
   baseurl_source: declared
-  description: The Sms Numbers API from volai-cz — 2 operation(s) for sms numbers.
-  name: volai-cz Sms Numbers API
+  description: The Sms Numbers API from Volai covering sms numbers.
+  name: Volai Sms Numbers API
   slug: volai-cz-sms-numbers-api
 - baseURL: https://volai.cz
   baseurl_source: declared
-  description: The Subscription API from volai-cz — 4 operation(s) for subscription.
-  name: volai-cz Subscription API
+  description: The Subscription API from Volai covering subscription.
+  name: Volai Subscription API
   slug: volai-cz-subscription-api
 - baseURL: https://volai.cz
   baseurl_source: declared
-  description: The Tasks API from volai-cz — 9 operation(s) for tasks.
-  name: volai-cz Tasks API
+  description: The Tasks API from Volai covering tasks.
+  name: Volai Tasks API
   slug: volai-cz-tasks-api
 - baseURL: https://volai.cz
   baseurl_source: declared
-  description: The Tools API from volai-cz — 4 operation(s) for tools.
-  name: volai-cz Tools API
+  description: The Tools API from Volai covering tools.
+  name: Volai Tools API
   slug: volai-cz-tools-api
 - baseURL: https://volai.cz
   baseurl_source: declared
-  description: The Voice Sms Numbers API from volai-cz — 3 operation(s) for voice sms numbers.
-  name: volai-cz Voice Sms Numbers API
+  description: The Voice Sms Numbers API from Volai covering voice sms numbers.
+  name: Volai Voice Sms Numbers API
   slug: volai-cz-voice-sms-numbers-api
 - baseURL: https://volai.cz
   baseurl_source: declared
-  description: The Voices API from volai-cz — 1 operation(s) for voices.
-  name: volai-cz Voices API
+  description: The Voices API from Volai covering voices.
+  name: Volai Voices API
   slug: volai-cz-voices-api
 - baseURL: https://volai.cz
   baseurl_source: declared
-  description: The Webhook API from volai-cz — 3 operation(s) for webhook.
-  name: volai-cz Webhook API
+  description: The Webhook API from Volai covering webhook.
+  name: Volai Webhook API
   slug: volai-cz-webhook-api
-artifact_total: 33
+- description: Official hosted MCP server connecting MCP clients to Volai telephony and AI voice agent tools over Streamable HTTP; OAuth sign-in discovered via protected-resource metadata, or a Bearer vk_ API key.
+  name: Volai MCP server
+  slug: volai-mcp-server
+artifact_total: 35
 asyncapis:
 - description: ''
   name: Volai Cz Webhooks
   slug: volai-cz-webhooks
 common:
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://api.example.com/hooks/volai&quot;
+- group: commercial
+  href: https://artifacts.apis.io/volai-cz/finops/volai-cz-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/volai-cz-finops.yml
+- group: design
+  href: https://artifacts.apis.io/volai-cz/vocabulary/volai-cz-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/volai-cz-vocabulary.yml
+- group: auth
+  href: https://artifacts.apis.io/volai-cz/well-known/volai-cz-volai-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/volai-cz-volai-security.txt
+- group: build
+  href: https://artifacts.apis.io/volai-cz/integrations/volai-cz-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/volai-cz-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/volai-cz/capabilities/volai-cz-capability-edges.yml
   title: ''
@@ -339,63 +368,62 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/volai-cz-ai-preferences.yml
-coverage:
-  detail: the company serves an API surface but requires credentials before any description of it can be read
-  evidence:
-  - status: null
-    url: https://volai.cz/openapi.json
-  - status: 401
-    url: https://volai.cz/api/graphql
-  - status: 401
-    url: https://volai.cz/mcp
-  - status: 200
-    url: https://volai.cz/
-  reason: partner-login
-  state: gated
+- group: other
+  title: ''
+  type: APIsJSON
+  url: https://volai.cz/.well-known/apis.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://volai.cz/.well-known/agent-skills/index.json
 created: '2026-10-31'
-description: Volai provides a Czech‑based telecommunication API platform offering phone numbers, voice calls, SMS, and AI‑driven voice agents through a single RESTful interface. Developers can quickly integrate voice and messaging capabilities, access pricing, and manage accounts without contracts. The service includes a free credit upon registration and supports various industry use‑cases such as dental offices, auto‑service, and restaurants.
+description: Volai is a Czech telephony platform (operated by ANOVIA Finance s.r.o.) offering phone numbers, voice calls, SMS and AI voice agents through a single REST API and an official hosted MCP server at https://volai.cz/mcp (Streamable HTTP, OAuth or vk_ API key), listed in the MCP registry as cz.volai/volai. Developers can integrate calling, messaging, calendar-aware voice agents and billing without contracts, and the company publishes an APIs.json index at https://volai.cz/.well-known/apis.json.
 finops:
 - has_sources: true
   method: derived
-  name: volai-cz Finops
+  name: Volai Finops
   primary_unit: seat
   service_category: ''
   slug: volai-cz-finops
   template: false
 image: https://volai.cz/cs/opengraph-image/og?b998a108c0ec35c0
 layout: provider
-modified: '2026-10-31'
-name: volai-cz
+mcp_servers:
+- description: Remote MCP server at volai.cz requiring OAuth; 103 tools listed.
+  name: Volai MCP server
+  slug: volai-mcp-server
+modified: '2026-12-03'
+name: Volai
 nav: Providers
 network: true
-overview: 'volai-cz publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Account API, Agents API, Api Keys API, and 21 more. Tagged areas include Company, Telecommunication, Voice, and SMS.
+overview: 'Volai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Account API, Agents API, Api Keys API, and 22 more. Tagged areas include Company, Telecommunication, Voice, SMS, and MCP.
 
 
-  The volai-cz catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Volai catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  volai-cz''s developer surface includes CLI, changelog, authentication, pricing, documentation, engineering blog, getting-started guide, and 27 more developer resources.'
+  Volai''s developer surface includes CLI, changelog, authentication, pricing, documentation, engineering blog, getting-started guide, and 34 more developer resources.'
 plans:
-- name: volai-cz Plans Pricing
+- name: Volai Plans Pricing
   plan_count: 3
   slug: volai-cz-plans-pricing
-random_paper: 25
+random_paper: 21
 rules:
 - authorship: generated
-  effective_rule_count: 56
+  effective_rule_count: 98
   extends:
   - spectral:oas
-  name: volai-cz API Rules
-  rule_count: 15
+  name: Volai API Rules
+  rule_count: 57
   severity_counts:
-    error: 12
+    error: 46
     hint: 0
-    info: 1
-    warn: 2
+    info: 2
+    warn: 9
   slug: volai-cz-rules
 score:
   band: strong
-  composite: 56.9
+  composite: 61.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -410,31 +438,36 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 54.06
+    base: 58.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.94
+    uncapped: 61.13
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 51.5
+    artifact_dirs: 35
+    catalog_earned: 57.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 63.5
+    catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 2.1
   facets:
     access_clarity: 70.2
-    contract_governance: 18.2
+    contract_governance: 22.0
     contract_quality: 60.1
-    developer_ergonomics: 56.4
-    discoverability: 75.0
+    developer_ergonomics: 66.7
+    discoverability: 91.7
     operational_transparency: 31.0
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - czech-republic
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.7
+  previous_composite: 59.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -443,7 +476,7 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 23
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
@@ -451,23 +484,23 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 25.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 27.8
 security:
 - kind: authentication
-  name: volai-cz Authentication
+  name: Volai Authentication
   slug: volai-cz-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: volai-cz Domain Security
+  name: Volai Domain Security
   slug: volai-cz-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: volai-cz Vulnerability Disclosure
+  name: Volai Vulnerability Disclosure
   slug: volai-cz-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1
@@ -480,5 +513,7 @@ tags:
 - Telecommunication
 - Voice
 - SMS
+- MCP
+- AI Voice Agents
 website: https://volai.cz/
 ---

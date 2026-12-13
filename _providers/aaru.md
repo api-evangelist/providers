@@ -10,18 +10,19 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,11 +41,38 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
-api_count: 0
-artifact_total: 2
+  score: 14.8
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: Aaru provides a synthetic research platform but does not expose a public developer API; the docs redirect to an OAuth sign‑in page, blocking access.
+  name: Aaru API
+  slug: aaru-api
+artifact_total: 3
 common:
+- group: agent
+  href: https://artifacts.apis.io/aaru/well-known/aaru-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/aaru-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/aaru/hosts/aaru-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/aaru-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/aaru/vendors/aaru-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/aaru-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.aaru.com
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.aaru.com/
 - group: commercial
   title: ''
   type: Pricing
@@ -99,6 +128,14 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/aaru-privacy-policy.yml
+coverage:
+  checked: '2026-12-07'
+  detail: Docs at https://docs.aaru.com redirect to an OAuth sign‑in page, blocking public access to API information.
+  evidence:
+  - status: 200
+    url: https://docs.aaru.com
+  reason: auth-required
+  state: gated
 created: '2026-07-17'
 description: Aaru is an AI synthetic-research and prediction company based in New York City, founded in 2024 by Cam Fink, Ned Koh, and John Kessler. Aaru builds multi-agent simulation software that generates thousands of AI agents from public and proprietary behavioral data to model how individuals, groups, and entire populations will respond to future events, products, policies, and messaging. Its platform (marketed as Lumen) replaces traditional survey-based market research and polling with measurable-outcome simulation, covering price-sensitivity analysis, voter-behavior prediction, and disaster-communication testing. Customers include Accenture, EY, Interpublic Group, and political campaigns; the company raised a Series A at a roughly $1B headline valuation in December 2025, with backing from General Catalyst, Redpoint Ventures, Felicis, Abstract Ventures, and others. Aaru currently exposes no public developer API; this profile tracks its identity and web surface in the API Evangelist
   network.
@@ -108,43 +145,43 @@ modified: '2026-07-17'
 name: Aaru
 nav: Providers
 network: true
-overview: 'Aaru is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Predictions, Simulation, and Synthetic Research.
+overview: 'Aaru is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Predictions, Simulation, and Synthetic Research.
 
 
-  Aaru''s developer surface includes pricing, support, and 11 more developer resources.'
+  Aaru''s developer surface includes documentation, pricing, support, and 15 more developer resources.'
 plans:
 - name: Aaru Plans Pricing
   plan_count: 0
   slug: aaru-plans-pricing
-random_paper: 9
+random_paper: 5
 score:
-  band: minimal
-  composite: 10.4
+  band: emerging
+  composite: 15.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.73
+      contribution: -0.22
       facet: regulatory
       mean: 15.1
-      score: 3.6
+      score: 13.6
       weight: 0.15
-    base: 12.16
+    base: 16.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.44
+    uncapped: 15.95
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 27.0
+    artifact_dirs: 12
+    catalog_earned: 32.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 88.0
+    catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.5
   facets:
-    access_clarity: 31.9
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
-    discoverability: 48.2
+    developer_ergonomics: 14.0
+    discoverability: 57.1
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -154,16 +191,17 @@ score:
     regions:
     - north-america
   previous_composite: 10.4
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 3.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 13.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

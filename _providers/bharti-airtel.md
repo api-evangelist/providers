@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.5
-  scored_at: '2026-11-28'
+  score: 27.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 0
@@ -151,7 +153,7 @@ apis:
   description: The Whitelisting APIs API from Bharti Airtel — 1 operation(s) for whitelisting apis.
   name: Bharti Airtel Whitelisting APIs API
   slug: bharti-airtel-whitelisting-apis-api
-artifact_total: 36
+artifact_total: 83
 asyncapis:
 - description: ''
   name: Bharti Airtel Webhooks
@@ -170,6 +172,46 @@ collections:
   name: Locate API Catalog
   slug: open-bharti-airtel-locate
 common:
+- group: agent
+  href: https://artifacts.apis.io/bharti-airtel/llms/bharti-airtel-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/bharti-airtel-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/bharti-airtel/finops/bharti-airtel-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/bharti-airtel-finops.yml
+- group: design
+  href: https://artifacts.apis.io/bharti-airtel/rules/bharti-airtel-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bharti-airtel-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bharti-airtel/json-ld/bharti-airtel-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/bharti-airtel-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/bharti-airtel/vocabulary/bharti-airtel-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/bharti-airtel-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/bharti-airtel/hosts/bharti-airtel-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bharti-airtel-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/bharti-airtel/integrations/bharti-airtel-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/bharti-airtel-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/bharti-airtel/vendors/bharti-airtel-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bharti-airtel-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/bharti-airtel/plans/bharti-airtel-plans-pricing.yml
   title: ''
@@ -210,11 +252,6 @@ common:
   title: ''
   type: DomainSecurity
   url: security/bharti-airtel-domain-security.yml
-- group: auth
-  href: https://artifacts.apis.io/bharti-airtel/security/bharti-airtel-vulnerability-disclosure.yml
-  title: ''
-  type: VulnerabilityDisclosure
-  url: security/bharti-airtel-vulnerability-disclosure.yml
 - group: auth
   href: https://artifacts.apis.io/bharti-airtel/authentication/bharti-airtel-authentication.yml
   title: ''
@@ -265,21 +302,11 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/bharti-airtel-mcp.yml
-- group: build
-  href: https://artifacts.apis.io/bharti-airtel/packages/bharti-airtel-packages.yml
-  title: ''
-  type: Packages
-  url: packages/bharti-airtel-packages.yml
 - group: agent
   href: https://artifacts.apis.io/bharti-airtel/well-known/bharti-airtel-well-known.yml
   title: ''
   type: WellKnown
   url: well-known/bharti-airtel-well-known.yml
-- group: agent
-  href: https://artifacts.apis.io/bharti-airtel/llms/bharti-airtel-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/bharti-airtel-llms.txt
 - group: agent
   href: https://artifacts.apis.io/bharti-airtel/llms/bharti-airtel-apis-llms.txt
   title: ''
@@ -305,10 +332,6 @@ common:
   title: ''
   type: AgentSkill
   url: skills/bharti-airtel-manage-iot-sim-lifecycle.md
-- group: company
-  title: ''
-  type: Website
-  url: https://www.airtel.in/
 - group: docs
   title: ''
   type: Documentation
@@ -389,6 +412,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/bharti-airtel-ai-preferences.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.airtel.in/
 created: '2026-07-25'
 description: 'Bharti Airtel Limited is an Indian multinational telecommunications operator headquartered in New Delhi, and one of the two dominant mobile network operators in its home market of India alongside Reliance Jio. It runs mobile (2G/4G/5G), fixed broadband, DTH television, enterprise connectivity, data centre (Nxtra) and payments-bank businesses across India, South Asia and — through the separately listed Airtel Africa — fourteen African countries. In the telecom value chain Airtel is an access-network owner: it holds the spectrum, the SIM estate, the subscriber identity and the network signalling that the rest of the industry resells. Its API posture is split in two, and the split is the whole story. The connectivity-product side is genuinely API-native and publicly documented: Airtel IQ, the operator''s CPaaS suite, publishes open Swagger for its SMS and CDR reporting APIs and offers a self-serve trial account, while the Airtel IoT and Airtel Locate developer portals publish
   complete OpenAPI 3.0 catalogues (43 and 19 operations) as Redoc pages that need no login. The network-API side — the CAMARA and GSMA Open Gateway surface that defines this sector — is the opposite: Airtel is a GSMA Open Gateway signatory, a founding operator shareholder in Aduna (the Ericsson-led network-API joint venture), and has commercially launched a CAMARA SIM Swap API to Indian banks through a federated Jio/Vi/Airtel channel, yet it publishes no CAMARA endpoint, no CAMARA specification, no CIBA authorization surface and no network-API developer portal of its own. Developers reach Airtel''s network capabilities only through aggregators — Aduna, and Nokia''s Network as Code platform — never directly. Its own "Airtel API Marketplace" at developers.airtel.in is a login wall, and its original 2017 Smart API partner programme at openapi.airtel.in/smartapi survives as an unmaintained legacy portal.'
@@ -401,6 +428,150 @@ finops:
   slug: bharti-airtel-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: AccessTokenRequest
+  property_count: 3
+  slug: bharti-airtel-access-token-request
+- name: AddressValidationResponseDto
+  property_count: 7
+  slug: bharti-airtel-address-validation-response-dto
+- name: AsyncCorrelationId
+  property_count: 1
+  slug: bharti-airtel-async-correlation-id
+- name: BasketDO
+  property_count: 1
+  slug: bharti-airtel-basket-do
+- name: Baskets
+  property_count: 10
+  slug: bharti-airtel-baskets
+- name: BulkSms
+  property_count: 12
+  slug: bharti-airtel-bulk-sms
+- name: CMRequest
+  property_count: 7
+  slug: bharti-airtel-cmrequest
+- name: ConsentRequest
+  property_count: 3
+  slug: bharti-airtel-consent-request
+- name: ConsentResponse
+  property_count: 7
+  slug: bharti-airtel-consent-response
+- name: CustomerDetailsVO
+  property_count: 76
+  slug: bharti-airtel-customer-details-vo
+- name: CustomerPlanResponseVO
+  property_count: 2
+  slug: bharti-airtel-customer-plan-response-vo
+- name: CustomerStats
+  property_count: 11
+  slug: bharti-airtel-customer-stats
+- name: CustomerTenantResponseDto
+  property_count: 7
+  slug: bharti-airtel-customer-tenant-response-dto
+- name: DataUsageResponseVO
+  property_count: 13
+  slug: bharti-airtel-data-usage-response-vo
+- name: DeviceIMEIResponseVO
+  property_count: 12
+  slug: bharti-airtel-device-imeiresponse-vo
+- name: DeviceRadiusResponseVO
+  property_count: 4
+  slug: bharti-airtel-device-radius-response-vo
+- name: DownloadHistoriesVo
+  property_count: 2
+  slug: bharti-airtel-download-histories-vo
+- name: DownloadHistoryVO
+  property_count: 9
+  slug: bharti-airtel-download-history-vo
+- name: DownloadSmsTemplateVO
+  property_count: 9
+  slug: bharti-airtel-download-sms-template-vo
+- name: DownloadTemplate
+  property_count: 2
+  slug: bharti-airtel-download-template
+- name: GenerateOrder
+  property_count: 1
+  slug: bharti-airtel-generate-order
+- name: GenerateOrderWithPlan
+  property_count: 1
+  slug: bharti-airtel-generate-order-with-plan
+- name: GeneratedTempDisconnectOrder
+  property_count: 2
+  slug: bharti-airtel-generated-temp-disconnect-order
+- name: JobVO
+  property_count: 15
+  slug: bharti-airtel-job-vo
+- name: Jobs
+  property_count: 2
+  slug: bharti-airtel-jobs
+- name: LocationResponse
+  property_count: 4
+  slug: bharti-airtel-location-response
+- name: OauthAccessToken
+  property_count: 3
+  slug: bharti-airtel-oauth-access-token
+- name: Orders
+  property_count: 2
+  slug: bharti-airtel-orders
+- name: PlanDetailsVO
+  property_count: 4
+  slug: bharti-airtel-plan-details-vo
+- name: ResourceResponseDto
+  property_count: 7
+  slug: bharti-airtel-resource-response-dto
+- name: SampleRequest
+  property_count: 45
+  slug: bharti-airtel-sample-request
+- name: SampleResponse
+  property_count: 2
+  slug: bharti-airtel-sample-response
+- name: SendSmsResponseVO
+  property_count: 11
+  slug: bharti-airtel-send-sms-response-vo
+- name: SimKycDetailsWOPlan
+  property_count: 2
+  slug: bharti-airtel-sim-kyc-details-woplan
+- name: SimKycDo
+  property_count: 13
+  slug: bharti-airtel-sim-kyc-do
+- name: Sims
+  property_count: 2
+  slug: bharti-airtel-sims
+- name: SingleSmsRequestVO
+  property_count: 11
+  slug: bharti-airtel-single-sms-request-vo
+- name: SmsTemplateView
+  property_count: 2
+  slug: bharti-airtel-sms-template-view
+- name: SmsWhitelistBatchDO
+  property_count: 1
+  slug: bharti-airtel-sms-whitelist-batch-do
+- name: SMSQuotaVO
+  property_count: 4
+  slug: bharti-airtel-smsquota-vo
+- name: SMSWTLResponse
+  property_count: 2
+  slug: bharti-airtel-smswtlresponse
+- name: SwapSim
+  property_count: 2
+  slug: bharti-airtel-swap-sim
+- name: TenantConsentRequest
+  property_count: 4
+  slug: bharti-airtel-tenant-consent-request
+- name: UpdateSimKycResponseVo
+  property_count: 1
+  slug: bharti-airtel-update-sim-kyc-response-vo
+- name: WhitelistNumberDO
+  property_count: 9
+  slug: bharti-airtel-whitelist-number-do
+- name: WhitelistResponse
+  property_count: 2
+  slug: bharti-airtel-whitelist-response
+jsonld:
+- class_count: 91
+  name: Bharti Airtel Context
+  property_count: 483
+  slug: bharti-airtel-context
 layout: provider
 modified: '2026-09-16'
 name: Bharti Airtel
@@ -409,15 +580,15 @@ network: true
 overview: 'Bharti Airtel publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Account Authorization API, Account Details API, IQ Sample CDR(Call Data Record) API, and 17 more. Tagged areas include Telecommunications, India, Mobile Network Operator, Network APIs, and CAMARA.
 
 
-  The Bharti Airtel catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Bharti Airtel catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Bharti Airtel''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, signup flow, developer console, and 40 more developer resources.'
+  Bharti Airtel''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, signup flow, developer console, and 45 more developer resources.'
 plans:
 - name: Bharti Airtel Plans Pricing
   plan_count: 0
   slug: bharti-airtel-plans-pricing
-random_paper: 20
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -438,14 +609,14 @@ scopes:
   summary_line: 4 scopes · clientCredentials/authorizationCode/implicit
 score:
   band: developing
-  composite: 49.2
+  composite: 50.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.32
+      contribution: 2.82
       facet: regulatory
       mean: 20.4
-      score: 49.2
+      score: 39.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -453,24 +624,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.6
+    base: 48.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.21
+    uncapped: 50.93
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 39.5
+    artifact_dirs: 44
+    catalog_earned: 60.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 75.5
+    catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.7
   facets:
     access_clarity: 48.9
-    contract_governance: 18.2
-    contract_quality: 52.8
-    developer_ergonomics: 56.5
+    contract_governance: 22.0
+    contract_quality: 66.2
+    developer_ergonomics: 59.8
     discoverability: 69.6
-    operational_transparency: 16.7
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -488,15 +659,15 @@ score:
       marker_coverage: 0.0
       total: 19
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 49.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 39.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -517,11 +688,11 @@ security:
   summary_line: Hackerone · security.txt
 skill_count: 3
 skills:
-- name: Locate a device with subscriber consent using Airtel Locate
+- name: locate-a-device-with-subscriber-consent-using-airtel-locate
   slug: bharti-airtel-locate-device-with-consent
-- name: Manage the Airtel IoT SIM lifecycle
+- name: manage-the-airtel-iot-sim-lifecycle
   slug: bharti-airtel-manage-iot-sim-lifecycle
-- name: Send a DLT-compliant SMS with Airtel IQ
+- name: send-a-dlt-compliant-sms-with-airtel-iq
   slug: bharti-airtel-send-compliant-sms
 slug: bharti-airtel
 tags:

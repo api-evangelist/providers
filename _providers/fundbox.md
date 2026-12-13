@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The Fundbox Partner API provides an API stack for platforms to embed white-labeled net payment terms, credit underwriting, and working capital financing directly within their B2B applications. The API
@@ -118,7 +120,7 @@ plans:
 - name: Fundbox Plans Pricing
   plan_count: 2
   slug: fundbox-plans-pricing
-random_paper: 4
+random_paper: 2
 rate_limits:
 - limit_count: 2
   name: Fundbox Rate Limits
@@ -134,9 +136,9 @@ score:
       mean: 16.6
       score: 0.0
       weight: 0.15
-    base: 12.61
+    base: 12.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.12
+    uncapped: 10.06
   coverage:
     artifact_dirs: 10
     catalog_earned: 36.0
@@ -149,7 +151,7 @@ score:
     access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 64.3
     operational_transparency: 9.5
   previous_composite: 10.1
@@ -160,8 +162,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

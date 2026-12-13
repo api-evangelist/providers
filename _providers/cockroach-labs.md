@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 49.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 121
   human_in_the_loop: 7
@@ -1378,6 +1380,30 @@ common:
   title: ''
   type: DataLicense
   url: data-license/cockroach-labs-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cockroachdb/claude-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cockroachdb/cursor-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cockroachdb/codex-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cockroachdb/copilot-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.cockroachlabs.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.cockroachlabs.com/.well-known/skills/index.json
 created: '2024-11-24'
 description: 'Cockroach Labs is the New York-based software company that builds CockroachDB, a cloud-native, distributed, PostgreSQL-compatible SQL database. CockroachDB is offered as Cockroach Labs'' fully managed cloud service (Basic, Standard, and Advanced plans) and as self-hosted software. The company provides two primary developer APIs: the CockroachDB Cloud API for managing the lifecycle of cloud-hosted clusters, and the CockroachDB Cluster API exposed by every node for cluster health, monitoring, and operational status. CockroachDB is used in production by banking, retail, gaming, and media companies including Bose, Hard Rock Digital, DoorDash, and Netflix.'
 finops:
@@ -1767,12 +1793,12 @@ overview: 'Cockroach Labs publishes 3 API contracts, indexed on the [APIs.io](ht
   The Cockroach Labs catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Cockroach Labs'' developer surface includes CLI, signup flow, changelog, getting-started guide, API reference, authentication, documentation, and 53 more developer resources.'
+  Cockroach Labs'' developer surface includes CLI, signup flow, changelog, getting-started guide, API reference, authentication, documentation, and 59 more developer resources.'
 plans:
 - name: Cockroach Labs Plans Pricing
   plan_count: 5
   slug: cockroach-labs-plans-pricing
-random_paper: 0
+random_paper: 4
 rate_limits:
 - limit_count: 5
   name: Cockroach Labs Rate Limits
@@ -1803,7 +1829,7 @@ rules:
   slug: cockroach-labs-rules
 score:
   band: exemplar
-  composite: 79.4
+  composite: 79.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1818,9 +1844,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 70.97
+    base: 71.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 79.4
+    uncapped: 79.54
   coverage:
     artifact_dirs: 46
     catalog_earned: 80.8
@@ -1828,12 +1854,12 @@ score:
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 100.0
     contract_governance: 22.0
     contract_quality: 76.8
-    developer_ergonomics: 67.3
+    developer_ergonomics: 68.0
     discoverability: 91.7
     operational_transparency: 50.0
   jurisdiction:
@@ -1860,8 +1886,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.4
-  scored_at: '2026-11-28'
+  score: 34.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 259
   human_in_the_loop: 2
@@ -838,6 +840,34 @@ common:
   title: ''
   type: About
   url: https://www.cognite.com/en/about
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cognitedata/builder-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cognitedata/cognite-sdk-js
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cognitedata/toolkit
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cognitedata/library
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cognitedata/cognite-databricks
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cognitedata/cognite-ai-tooling-marketplace
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cognitedata/git-curate
 created: '2026-06-05'
 description: Cognite is an industrial AI and data platform provider whose core product, Cognite Data Fusion (CDF), contextualizes and integrates data from OT, IT, and ET systems across oil and gas, energy, manufacturing, and mining industries. CDF exposes a comprehensive REST API covering assets, time series, events, files, 3D models, data modeling, entity matching, transformations, functions, and workflows, with SDKs available for Python, JavaScript, Java, .NET, and Rust.
 examples:
@@ -884,7 +914,7 @@ overview: 'Cognite publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Cognite catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Cognite''s developer surface includes authentication, documentation, developer portal, engineering blog, YouTube channel, pricing, and 11 more developer resources.'
+  Cognite''s developer surface includes authentication, documentation, developer portal, engineering blog, YouTube channel, pricing, and 18 more developer resources.'
 random_paper: 17
 rules:
 - authorship: generated
@@ -917,7 +947,7 @@ scopes:
   summary_line: 3 scopes · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 45.5
+  composite: 46.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -932,9 +962,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 36.73
+    base: 37.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.47
+    uncapped: 46.53
   coverage:
     artifact_dirs: 22
     catalog_earned: 52.5
@@ -942,12 +972,12 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 6.4
     contract_governance: 13.6
     contract_quality: 69.0
-    developer_ergonomics: 40.5
+    developer_ergonomics: 45.8
     discoverability: 66.1
     operational_transparency: 14.3
   previous_composite: 45.5
@@ -964,8 +994,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

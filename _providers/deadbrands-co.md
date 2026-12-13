@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 6.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Dead Brands provides ERP consulting APIs for SAP Business One and Odoo.
@@ -150,7 +152,7 @@ overview: 'Dead Brands, LLC is listed with 1 API on the [APIs.io](https://apis.i
 
 
   Dead Brands, LLC''s developer surface includes engineering blog and 16 more developer resources.'
-random_paper: 13
+random_paper: 27
 score:
   band: emerging
   composite: 15.8
@@ -162,9 +164,9 @@ score:
       mean: 15.1
       score: 24.5
       weight: 0.15
-    base: 14.4
+    base: 14.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.81
+    uncapped: 15.79
   coverage:
     artifact_dirs: 9
     catalog_earned: 32.0
@@ -177,7 +179,7 @@ score:
     access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 80.0
     operational_transparency: 9.5
   needs_work:
@@ -195,8 +197,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

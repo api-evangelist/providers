@@ -17,8 +17,9 @@ agent_readiness:
     agent_card: false
     agent_skills: false
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.0
-  scored_at: '2026-11-28'
+  score: 42.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -197,7 +199,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 36.81
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 59.8
     catalog_earned_first_party: 12.0
     catalog_gap: 55.3
@@ -227,13 +229,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/getcims-com/getcims-com-2026-12-08T212019.png
 security:
 - kind: domain-security
   name: CIMS Domain Security

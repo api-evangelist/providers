@@ -145,7 +145,7 @@ overview: 'Forensic Accountant Cost publishes 1 API contract, indexed on the [AP
 
 
   Forensic Accountant Cost''s developer surface includes authentication, documentation, and 18 more developer resources.'
-random_paper: 8
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -159,6 +159,7 @@ rules:
     info: 4
     warn: 1
   slug: forensicaccountantcost-co-uk-rules
+screenshot: https://apis.io/screenshots/forensicaccountantcost-co-uk/forensicaccountantcost-co-uk-2026-12-08T210425.png
 security:
 - kind: authentication
   name: Forensic Accountant Cost Authentication

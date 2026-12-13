@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 1
@@ -59,126 +61,365 @@ apis:
   baseurl_source: declared
   description: User bank accounts and balances.
   name: Tink Accounts API
+  phrasing_intents:
+  - id: listAccounts
+    intent: List the user's shared bank accounts
+    question: Which bank accounts has the user consented to share with my app?
+  - id: getAccountBalances
+    intent: Get balance snapshots for an account
+    question: What is the booked and available balance of a user's account?
+  - id: listAccountParties
+    intent: List the account holders of an account
+    question: Who are the legal holders of a user's bank account?
+  - id: listCredentials
+    intent: List the user's bank consents
+    question: Which bank credentials does the user have attached to my app?
+  - id: deleteCredentials
+    intent: Revoke a bank consent
+    question: How do I revoke a user's bank consent?
+  - id: listProviderConsents
+    intent: List the user's active bank-provider consents
+    question: Which bank-provider consents are currently active for the user?
+  phrasing_ops: 6
   slug: tink-com-accounts-api
 - baseURL: https://api.tink.com
   baseurl_source: declared
   description: Account ownership verification reports.
   name: Tink AccountVerificationReports API
+  phrasing_intents:
+  - id: getAccountVerificationReport
+    intent: Get an account verification report as JSON
+    question: How do I read the verified account and identity data from an account check?
+  - id: getAccountVerificationReportPdf
+    intent: Get an account verification report as a PDF
+    question: Can I download an account check report as a PDF for KYC archives?
+  - id: createLinkSession
+    intent: Start a Tink Link session for account verification
+    question: How do I start a link session so a user can verify their bank account?
+  phrasing_ops: 3
   slug: tink-com-accountverificationreports-api
 - baseURL: https://api.tink.com
   baseurl_source: declared
   description: On-demand balance refresh.
   name: Tink BalanceRefresh API
+  phrasing_intents:
+  - id: createBalanceRefresh
+    intent: Refresh account balances on demand
+    question: How do I get fresh account balances for a connected user outside the bank's polling schedule?
+  - id: getBalanceRefresh
+    intent: Check a balance refresh's status
+    question: Has my balance refresh finished?
+  phrasing_ops: 2
   slug: tink-com-balancerefresh-api
 - baseURL: https://api.tink.com
   baseurl_source: declared
   description: Personal and business budgets.
   name: Tink Budgets API
+  phrasing_intents:
+  - id: createBusinessBudget
+    intent: Create a business budget
+    question: How do I set a monthly limit on spending for a category?
+  - id: listBusinessBudgets
+    intent: List business budgets
+    question: Which business budgets have I set up?
+  - id: getBusinessBudget
+    intent: Get a business budget with progress
+    question: How much of my budget is left?
+  - id: updateBusinessBudget
+    intent: Update a business budget
+    question: Can I change the amount or period of an existing budget?
+  - id: deleteBusinessBudget
+    intent: Delete a business budget
+    question: How do I remove a budget I no longer need?
+  - id: getBusinessBudgetHistory
+    intent: Get a budget's historical performance
+    question: How did a budget perform across its past periods?
+  phrasing_ops: 6
   slug: tink-com-budgets-api
 - baseURL: https://api.tink.com
   baseurl_source: declared
   description: Business account ownership verification reports.
   name: Tink BusinessAccountVerificationReports API
+  phrasing_intents:
+  - id: getBusinessAccountVerificationReport
+    intent: Get a business account verification report
+    question: Did the business account check pass for a company's bank account?
+  phrasing_ops: 1
   slug: tink-com-businessaccountverificationreports-api
 - baseURL: https://api.tink.com
   baseurl_source: declared
   description: Tink categorisation taxonomy.
   name: Tink Categories API
+  phrasing_intents:
+  - id: listCategories
+    intent: List the transaction category taxonomy
+    question: What categories does Tink use to classify transactions?
+  phrasing_ops: 1
   slug: tink-com-categories-api
 - baseURL: https://api.tink.com
   baseurl_source: declared
   description: Partner-ingested accounts.
   name: Tink ConnectorAccounts API
+  phrasing_intents:
+  - id: ingestConnectorAccounts
+    intent: Push partner accounts for a connector user
+    question: How do I push my own bank accounts into Tink for a user I authenticate?
+  phrasing_ops: 1
   slug: tink-com-connectoraccounts-api
 - baseURL: https://api.tink.com
   baseurl_source: declared
   description: Partner-ingested transactions.
   name: Tink ConnectorTransactions API
+  phrasing_intents:
+  - id: ingestConnectorTransactions
+    intent: Push partner transactions for a user
+    question: How do I push my own transaction data into Tink for a user?
+  phrasing_ops: 1
   slug: tink-com-connectortransactions-api
 - baseURL: https://api.tink.com
   baseurl_source: declared
   description: Categorised and merchant-enriched transactions.
   name: Tink EnrichedTransactions API
+  phrasing_intents:
+  - id: listEnrichedTransactions
+    intent: List enriched bank transactions
+    question: What categories and merchants have been assigned to my bank transactions?
+  phrasing_ops: 1
   slug: tink-com-enrichedtransactions-api
 - baseURL: https://api.tink.com
   baseurl_source: declared
   description: Expense verification reports.
   name: Tink ExpenseChecks API
+  phrasing_intents:
+  - id: getExpenseCheckReport
+    intent: Get an expense check report
+    question: How do I get the essential and discretionary spending summary from an expense check?
+  phrasing_ops: 1
   slug: tink-com-expensechecks-api
 - baseURL: https://api.tink.com
   baseurl_source: declared
   description: Financial calendar events and reconciliations.
   name: Tink FinancialCalendar API
+  phrasing_intents:
+  - id: createCalendarEvent
+    intent: Create a scheduled or recurring bill or tax payment
+    question: How do I add a recurring tax payment to the financial calendar?
+  - id: listCalendarEvents
+    intent: List financial calendar events by due date
+    question: What bills and invoices are coming due in the next month?
+  - id: getCalendarEvent
+    intent: Get a financial calendar event
+    question: What amount and due date does a specific calendar event have?
+  - id: updateCalendarEvent
+    intent: Update a financial calendar event
+    question: Can I change the due date of an existing calendar event?
+  - id: deleteCalendarEvent
+    intent: Delete a financial calendar event
+    question: How do I remove a scheduled payment from the financial calendar?
+  - id: createReconciliation
+    intent: Reconcile a calendar event with a transaction
+    question: How do I mark a scheduled payment as paid by matching it to a transaction?
+  - id: listCalendarEventSummaries
+    intent: Summarize calendar events by period
+    question: What is the total of scheduled payments for each month?
+  phrasing_ops: 7
   slug: tink-com-financialcalendar-api
 - baseURL: https://api.tink.com
   baseurl_source: declared
   description: Account holder identities returned by the bank.
   name: Tink Identities API
+  phrasing_intents:
+  - id: listIdentities
+    intent: List identities returned by banks
+    question: Which identity records did the bank return for my user?
+  phrasing_ops: 1
   slug: tink-com-identities-api
 - baseURL: https://api.tink.com
   baseurl_source: declared
   description: Income verification reports.
   name: Tink IncomeChecks API
+  phrasing_intents:
+  - id: getIncomeCheckReport
+    intent: Get a completed Income Check report
+    question: What verified income streams and employer information does an Income Check report show?
+  - id: generateIncomeCheckPdf
+    intent: Download an Income Check report as PDF
+    question: How do I get an Income Check report as a PDF for compliance archives?
+  phrasing_ops: 2
   slug: tink-com-incomechecks-api
 - baseURL: https://api.tink.com
   baseurl_source: declared
   description: Investment accounts and holdings.
   name: Tink Investments API
+  phrasing_intents:
+  - id: listInvestmentAccounts
+    intent: List investment accounts
+    question: Which investment accounts has the user consented to share?
+  - id: listInvestmentHoldings
+    intent: List holdings in an investment account
+    question: What stocks and funds are held in an investment account?
+  phrasing_ops: 2
   slug: tink-com-investments-api
 - baseURL: https://api.tink.com
   baseurl_source: declared
   description: Loan accounts.
   name: Tink Loans API
+  phrasing_intents:
+  - id: listLoanAccounts
+    intent: List a user's loan accounts
+    question: Which loans has the user consented to share?
+  - id: getLoanAccount
+    intent: Get one loan account
+    question: How do I see the details of a single loan account?
+  phrasing_ops: 2
   slug: tink-com-loans-api
 - baseURL: https://api.tink.com
   baseurl_source: declared
   description: Recurring payment mandates.
   name: Tink Mandates API
+  phrasing_intents:
+  - id: createMandate
+    intent: Create a recurring payment mandate
+    question: How do I set up a recurring payment from a user's bank account?
+  - id: getMandate
+    intent: Get a payment mandate
+    question: What are the details of a specific mandate?
+  - id: revokeMandate
+    intent: Revoke a payment mandate
+    question: How do I stop recurring payments by revoking a mandate?
+  phrasing_ops: 3
   slug: tink-com-mandates-api
 - baseURL: https://api.tink.com
   baseurl_source: declared
   description: Payment initiation, status, cancel, and refund.
   name: Tink Payments API
+  phrasing_intents:
+  - id: initiatePayment
+    intent: Pay a beneficiary from a bank account
+    question: How do I pay a beneficiary from a customer's bank account under PSD2?
+  - id: getPayment
+    intent: Check a payment's status
+    question: Has a payment been executed yet?
+  - id: cancelPayment
+    intent: Cancel a pending payment
+    question: Can I cancel a payment before the bank executes it?
+  - id: refundPayment
+    intent: Refund a payment
+    question: How do I refund a customer's payment?
+  - id: getRefund
+    intent: Check a refund's status
+    question: Has a refund been processed?
+  phrasing_ops: 5
   slug: tink-com-payments-api
 - baseURL: https://api.tink.com
   baseurl_source: declared
   description: Recurring transaction detection and prediction.
   name: Tink RecurringTransactions API
+  phrasing_intents:
+  - id: listRecurringTransactions
+    intent: List confirmed recurring transactions
+    question: Which subscriptions, salary and rent payments has Tink confirmed for me?
+  - id: listPredictedRecurringTransactions
+    intent: List predicted recurring transactions
+    question: What recurring payments does Tink predict will happen in the future?
+  - id: listRecurringTransactionsGroups
+    intent: List recurring transaction groups
+    question: Which recurring transaction groups have been clustered together?
+  - id: getRecurringTransactionsGroup
+    intent: Get a recurring transaction group
+    question: What transactions are in a particular recurring transaction group?
+  phrasing_ops: 4
   slug: tink-com-recurringtransactions-api
 - baseURL: https://api.tink.com
   baseurl_source: declared
   description: Risk categorisation reports.
   name: Tink RiskCategorisation API
+  phrasing_intents:
+  - id: getRiskCategorisationReport
+    intent: Get a transaction risk categorisation report
+    question: How do I read the risk categorisation report for a loan applicant's transactions?
+  phrasing_ops: 1
   slug: tink-com-riskcategorisation-api
 - baseURL: https://api.tink.com
   baseurl_source: declared
   description: Risk decisioning reports.
   name: Tink RiskInsights API
+  phrasing_intents:
+  - id: getRiskInsightsReport
+    intent: Get a Risk Insights report
+    question: What does a Risk Insights report contain about a user's income and expenses?
+  phrasing_ops: 1
   slug: tink-com-riskinsights-api
 - baseURL: https://api.tink.com
   baseurl_source: declared
   description: User bank transactions.
   name: Tink Transactions API
+  phrasing_intents:
+  - id: listTransactions
+    intent: List bank transactions across accounts
+    question: Can I list transactions from a specific account?
+  phrasing_ops: 1
   slug: tink-com-transactions-api
 - baseURL: https://api.tink.com
   baseurl_source: declared
   description: Permanent user lifecycle management.
   name: Tink User API
+  phrasing_intents:
+  - id: createUser
+    intent: Create a permanent user for data access
+    question: How do I create a user so I can keep pulling a customer's transactions?
+  - id: deleteUser
+    intent: Delete a user and their credentials
+    question: How do I permanently remove a user and their access tokens?
+  phrasing_ops: 2
   slug: tink-com-user-api
 - baseURL: https://api.tink.com
   baseurl_source: declared
   description: Token, authorization, and delegated grant endpoints.
   name: Tink O Auth API
+  phrasing_intents:
+  - id: createOauthToken
+    intent: Issue an OAuth access token
+    question: How do I get a server access token for Tink?
+  - id: createAuthorizationGrant
+    intent: Mint an authorization code for a connected user
+    question: How do I get a one-time code for a user who already connected?
+  - id: createDelegatedAuthorizationGrant
+    intent: Mint a delegated authorization code
+    question: How do I start a delegated authorization for a user who hasn't connected yet?
+  phrasing_ops: 3
   slug: tink-com-oauth-api
 - baseURL: https://api.tink.com
   baseurl_source: declared
   description: Cash flow summaries.
   name: Tink Cash Flow API
+  phrasing_intents:
+  - id: getCashFlowSummaries
+    intent: Get income vs expense summaries
+    question: How much did I earn versus spend each month this year?
+  phrasing_ops: 1
   slug: tink-com-cash-flow-api
 - baseURL: https://api.tink.com
   baseurl_source: declared
   description: Webhook endpoint management.
   name: Tink Webhook Endpoints API
+  phrasing_intents:
+  - id: createWebhookEndpoint
+    intent: Register a webhook endpoint
+    question: How do I start receiving event notifications by POSTing to my own URL?
+  - id: listWebhookEndpoints
+    intent: List webhook endpoints
+    question: Which webhook endpoints have I registered?
+  - id: getWebhookEndpoint
+    intent: Get a webhook endpoint
+    question: What URL and events does a particular webhook endpoint use?
+  - id: updateWebhookEndpoint
+    intent: Update a webhook endpoint
+    question: Can I change the URL or events of an existing webhook endpoint?
+  - id: deleteWebhookEndpoint
+    intent: Delete a webhook endpoint
+    question: How do I stop receiving events by removing an endpoint?
+  phrasing_ops: 5
   slug: tink-com-webhook-endpoints-api
 arazzos:
 - description: List a user's accounts, read the balances of a chosen account, then list its transactions.
@@ -727,7 +968,7 @@ plans:
 - name: Tink Plans Pricing
   plan_count: 2
   slug: tink-com-plans-pricing
-random_paper: 22
+random_paper: 18
 rate_limits:
 - limit_count: 1
   name: Tink Rate Limits
@@ -763,7 +1004,7 @@ rules:
   name: Tink — tink rules
   rule_count: 7
   severity_counts:
-    error: 3
+    error: 4
     hint: 0
     info: 1
     warn: 3
@@ -775,7 +1016,7 @@ scopes:
   summary_line: 6 scopes
 score:
   band: strong
-  composite: 63.4
+  composite: 63.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -790,22 +1031,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.5
+    base: 61.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.4
+    uncapped: 63.08
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 78.8
     catalog_earned_first_party: 16.0
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
     contract_quality: 75.6
-    developer_ergonomics: 71.4
+    developer_ergonomics: 69.8
     discoverability: 91.1
     operational_transparency: 61.9
   jurisdiction:
@@ -829,8 +1070,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 37.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

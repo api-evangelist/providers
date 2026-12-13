@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API for the MCP Telegram connector, enabling AI assistants to access Telegram via the MCP protocol.
@@ -158,7 +160,7 @@ overview: 'mcp-telegram-com is listed with 2 APIs on the [APIs.io](https://apis.
 
 
   mcp-telegram-com''s developer surface includes authentication, documentation, getting-started guide, and 10 more developer resources.'
-random_paper: 18
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 72
@@ -174,7 +176,7 @@ rules:
   slug: mcp-telegram-com-rules
 score:
   band: emerging
-  composite: 23.0
+  composite: 22.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -183,22 +185,22 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 22.46
+    base: 22.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.98
+    uncapped: 22.84
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 44.8
     catalog_earned_first_party: 0.0
     catalog_gap: 70.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 23.3
-    developer_ergonomics: 33.3
+    developer_ergonomics: 32.6
     discoverability: 39.3
     operational_transparency: 0.0
   previous_composite: 23.0
@@ -216,13 +218,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/mcp-telegram-com/mcp-telegram-com-2026-12-08T230523.png
 security:
 - kind: authentication
   name: mcp-telegram-com Authentication

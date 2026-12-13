@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -71,7 +73,7 @@ apis:
 - description: Kyoto University operates its own Shibboleth SAML 2.0 identity provider, run by the Institute for Information Management and Communication, with public machine-readable metadata at the canonical /idp/
   name: Kyoto University Shibboleth Identity Provider (GakuNin)
   slug: sso
-artifact_total: 28
+artifact_total: 27
 collections:
 - collection_type: open
   name: KURENAI Repository API (DSpace 7.6 REST + ) OAI-PMH API
@@ -310,7 +312,7 @@ plans:
 - name: Kyoto University Plans Pricing
   plan_count: 2
   slug: kyoto-plans-pricing
-random_paper: 20
+random_paper: 6
 rate_limits:
 - limit_count: 1
   name: Kyoto University Rate Limits
@@ -339,25 +341,20 @@ rules:
     info: 1
     warn: 3
   slug: kyoto-rules
-scopes:
-- name: Kyoto University Scopes
-  scope_count: 0
-  slug: kyoto-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 39.9
+  band: thin
+  composite: 38.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.5
+      contribution: 0.03
       facet: regulatory
       mean: 18.4
-      score: 28.4
+      score: 18.6
       weight: 0.15
-    base: 38.38
+    base: 38.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.88
+    uncapped: 38.29
   coverage:
     artifact_dirs: 27
     catalog_earned: 63.8
@@ -365,12 +362,12 @@ score:
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 29.8
     contract_governance: 17.4
     contract_quality: 69.0
-    developer_ergonomics: 26.2
+    developer_ergonomics: 25.6
     discoverability: 66.1
     operational_transparency: 9.5
   jurisdiction:
@@ -394,9 +391,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

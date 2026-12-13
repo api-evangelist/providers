@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,14 +42,9 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.9
-  scored_at: '2026-11-28'
-api_count: 16
+  scored_at: '2026-12-12'
+api_count: 15
 apis:
-- baseURL: https://api.billecta.com
-  baseurl_source: spec
-  description: Main API documented at Billecta Docs reference page.
-  name: Billecta API
-  slug: billecta-api
 - baseURL: https://api.billecta.com
   baseurl_source: declared
   description: The Accounting API from Billecta — 3 operation(s) for accounting.
@@ -123,7 +120,7 @@ apis:
   description: The Cost Centers API from Billecta — 2 operation(s) for cost centers.
   name: Billecta Cost Centers API
   slug: billecta-cost-centers-api
-artifact_total: 50
+artifact_total: 49
 common:
 - group: design
   href: https://artifacts.apis.io/billecta/rules/billecta-rules.yml
@@ -297,14 +294,14 @@ modified: '2026-10-15'
 name: Billecta
 nav: Providers
 network: true
-overview: 'Billecta is listed with 16 APIs on the [APIs.io](https://apis.io/) network, including Accounting API, Accountingdimensions API, and 14 more. Tagged areas include Fintech, Invoicing, Payments, Software-as-a-Service, and Sweden.
+overview: 'Billecta is listed with 15 APIs on the [APIs.io](https://apis.io/) network, including Accounting API, Accountingdimensions API, Action API, and 12 more. Tagged areas include Fintech, Invoicing, Payments, Software-as-a-Service, and Sweden.
 
 
   The Billecta catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Billecta''s developer surface includes API reference, getting-started guide, documentation, and 9 more developer resources.'
-random_paper: 0
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -320,7 +317,7 @@ rules:
   slug: billecta-rules
 score:
   band: emerging
-  composite: 20.6
+  composite: 21.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -335,23 +332,23 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 21.3
+    base: 22.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.56
+    uncapped: 21.6
   coverage:
     artifact_dirs: 16
-    catalog_earned: 58.8
+    catalog_earned: 63.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 56.3
+    catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 28.2
-    developer_ergonomics: 28.6
-    discoverability: 58.9
+    contract_quality: 29.3
+    developer_ergonomics: 27.9
+    discoverability: 67.9
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -365,7 +362,7 @@ score:
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 16
       marker_coverage: 100.0
       total: 16
@@ -376,8 +373,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 4.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

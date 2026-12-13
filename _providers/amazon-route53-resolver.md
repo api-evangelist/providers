@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.7
-  scored_at: '2026-11-28'
+  score: 27.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 43
   human_in_the_loop: 0
@@ -56,21 +58,92 @@ apis:
   baseurl_source: declared
   description: The Amazon Route 53 Resolver API from Amazon Route 53 Resolver — 63 operation(s) for amazon route 53 resolver.
   name: Amazon Route 53 Resolver Amazon Route 53 Resolver API
+  phrasing_intents:
+  - id: AssociateFirewallRuleGroup
+    intent: Associate a DNS firewall rule group with a VPC
+    question: How do I turn on DNS filtering for a VPC by associating a firewall rule group?
+  - id: CreateFirewallRuleGroup
+    intent: Create a DNS firewall rule group
+    question: How do I create an empty DNS firewall rule group for filtering DNS traffic?
+  - id: DeleteFirewallRuleGroup
+    intent: Delete a DNS firewall rule group
+    question: How do I remove a DNS firewall rule group I no longer need?
+  - id: DisassociateFirewallRuleGroup
+    intent: Remove a DNS firewall rule group from a VPC
+    question: How do I stop DNS filtering for a VPC by disassociating its firewall rule group?
+  - id: GetFirewallRuleGroup
+    intent: Get a DNS firewall rule group
+    question: What rules are in a particular DNS firewall rule group?
+  - id: ListFirewallRuleGroups
+    intent: List DNS firewall rule groups
+    question: Which DNS firewall rule groups have I created?
+  - id: AssociateResolverEndpointIpAddress
+    intent: Add an IP address to a Resolver endpoint
+    question: How do I add an IP address to an inbound or outbound Resolver endpoint?
+  - id: DisassociateResolverEndpointIpAddress
+    intent: Remove an IP address from a Resolver endpoint
+    question: How do I remove an IP address from a Resolver endpoint?
+  phrasing_ops: 63
   slug: amazon-route53-resolver-amazon-route-53-resolver-api
 - baseURL: https://route53resolver.amazonaws.com
   baseurl_source: declared
   description: The Route53 Resolver Firewall Rule API from Amazon Route 53 Resolver — 3 operation(s) for route53 resolver firewall rule.
   name: Amazon Route 53 Resolver Route53 Resolver Firewall Rule API
+  phrasing_intents:
+  - id: BatchCreateFirewallRule
+    intent: Add multiple DNS Firewall rules
+    question: Can I bulk-add firewall rules to a rule group?
+  - id: BatchDeleteFirewallRule
+    intent: Remove multiple DNS Firewall rules
+    question: Can I remove many firewall rules in one call?
+  - id: BatchUpdateFirewallRule
+    intent: Update several DNS Firewall rules
+    question: Can I change many firewall rules in a single request?
+  - id: CreateFirewallRule
+    intent: Create a DNS Firewall rule
+    question: How do I block a domain list in my DNS Firewall rule group?
+  - id: DeleteFirewallRule
+    intent: Delete a DNS Firewall rule
+    question: How do I remove a single DNS Firewall rule from a rule group?
+  - id: ListFirewallRules
+    intent: List DNS Firewall rules in a rule group
+    question: Which DNS Firewall rules are in my rule group?
+  - id: UpdateFirewallRule
+    intent: Update a DNS Firewall rule
+    question: How do I change the action on an existing DNS Firewall rule?
+  phrasing_ops: 7
   slug: amazon-route53-resolver-firewall-rule-api
 - baseURL: https://route53resolver.amazonaws.com
   baseurl_source: declared
   description: The Route53 Resolver Operations API from Amazon Route 53 Resolver — 1 operation(s) for route53 resolver operations.
   name: Amazon Route 53 Resolver Route53 Resolver Operations API
+  phrasing_intents:
+  - id: ListFirewallRuleTypes
+    intent: List DNS firewall rule types
+    question: Which firewall rule types can I use for DNS firewall rules?
+  phrasing_ops: 1
   slug: amazon-route53-resolver-operations-api
 - baseURL: https://route53resolver.amazonaws.com
   baseurl_source: declared
   description: The Route53 Resolver Outpost Resolver API from Amazon Route 53 Resolver — 5 operation(s) for route53 resolver outpost resolver.
   name: Amazon Route 53 Resolver Route53 Resolver Outpost Resolver API
+  phrasing_intents:
+  - id: CreateOutpostResolver
+    intent: Create a Resolver on an Outpost
+    question: How do I set up DNS resolution on an Outpost?
+  - id: DeleteOutpostResolver
+    intent: Delete a Resolver on an Outpost
+    question: How do I remove a Resolver from an Outpost?
+  - id: GetOutpostResolver
+    intent: Get a Resolver on an Outpost
+    question: What instance type and count does my Resolver on an Outpost use?
+  - id: ListOutpostResolvers
+    intent: List Resolvers on Outposts
+    question: Which Resolvers on Outposts exist in my account?
+  - id: UpdateOutpostResolver
+    intent: Update a Resolver on an Outpost
+    question: Can I change the instance type of a Resolver on an Outpost?
+  phrasing_ops: 5
   slug: amazon-route53-resolver-outpost-resolver-api
 artifact_total: 809
 collections:
@@ -5950,7 +6023,7 @@ plans:
 - name: Amazon Route 53 Resolver Price Estimates
   plan_count: 0
   slug: amazon-route53-resolver-price-estimates
-random_paper: 19
+random_paper: 13
 rate_limits:
 - limit_count: 5
   name: Amazon Route 53 Resolver Rate Limits
@@ -5993,7 +6066,7 @@ rules:
   slug: amazon-route53-resolver-spectral-rules
 score:
   band: exemplar
-  composite: 67.0
+  composite: 67.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -6008,22 +6081,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.69
+    base: 65.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.01
+    uncapped: 67.52
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 63.0
     catalog_earned_first_party: 12.0
     catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 77.2
-    developer_ergonomics: 63.1
+    contract_quality: 78.5
+    developer_ergonomics: 64.0
     discoverability: 64.3
     operational_transparency: 35.7
   jurisdiction:
@@ -6038,8 +6111,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 80.0
-      total: 5
+      marker_coverage: 100.0
+      total: 4
     mcp: derived
   regulatory:
     applies: true
@@ -6047,8 +6120,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

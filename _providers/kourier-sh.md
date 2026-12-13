@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.8
-  scored_at: '2026-11-28'
+  score: 51.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -64,6 +66,11 @@ apis:
   slug: kourier-sh-chat-completions-api
 artifact_total: 8
 common:
+- group: other
+  href: https://artifacts.apis.io/kourier-sh/capabilities/kourier-sh-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/kourier-sh-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/kourier-sh/vocabulary/kourier-sh-vocabulary.yml
   title: ''
@@ -186,6 +193,10 @@ common:
   title: ''
   type: TermsOfService
   url: https://kourier.sh/terms
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://kourier.sh/.well-known/agent-skills/index.json
 created: '2026-11-14'
 description: Kourier provides open-weight model inference APIs aimed at coding agents. It offers flat‑rate monthly plans with no per‑token metering, optional analytics, and a focus on reliability and speed. The service runs models like DeepSeek V4.1 Flash and plans to add Qwen 3.6 35B, delivering OpenAI‑compatible endpoints for developers and AI agents.
 image: https://kourier.sh/brand/kourier-og.png
@@ -207,12 +218,12 @@ overview: 'Kourier publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Kourier catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Kourier''s developer surface includes support, changelog, getting-started guide, documentation, pricing, engineering blog, signup flow, and 20 more developer resources.'
+  Kourier''s developer surface includes support, changelog, getting-started guide, documentation, pricing, engineering blog, signup flow, and 22 more developer resources.'
 plans:
 - name: Kourier Plans Pricing
   plan_count: 2
   slug: kourier-sh-plans-pricing
-random_paper: 19
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -228,7 +239,7 @@ rules:
   slug: kourier-sh-rules
 score:
   band: developing
-  composite: 48.4
+  composite: 48.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -243,22 +254,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.82
+    base: 48.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.45
+    uncapped: 48.29
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 59.8
     catalog_earned_first_party: 8.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
     contract_quality: 63.3
-    developer_ergonomics: 35.0
+    developer_ergonomics: 34.2
     discoverability: 83.9
     operational_transparency: 33.3
   needs_work:
@@ -284,12 +295,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/kourier-sh/kourier-sh-2026-12-08T223411.png
 security:
 - kind: domain-security
   name: Kourier Domain Security

@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.5
-  scored_at: '2026-11-28'
+  score: 50.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 98
   human_in_the_loop: 0
@@ -466,6 +468,37 @@ apis:
     question: Can I get the WebSocket connection that powers the live session experience?
   phrasing_ops: 9
   slug: browserless-websocket-apis-api
+- baseURL: https://production-sfo.browserless.io
+  baseurl_source: declared
+  description: The Browser WebSocket APIs API from Browserless, for browser websocket apis.
+  name: Browserless Browser WebSocket APIs API
+  phrasing_intents:
+  - id: getRoot
+    intent: Connect to a new Chromium browser session
+    question: How do I start a new browserless session with a fresh Chromium instance?
+  - id: getDevtoolsBrowser*
+    intent: Connect to a running Chromium process
+    question: How do I attach to a Chromium process that is already running?
+  - id: getChrome
+    intent: Connect to Chromium over DevTools Protocol
+    question: How do I connect to Chromium with a Puppeteer-style library?
+  - id: getFunctionConnect*
+    intent: Connect to a running function client
+    question: How do I connect the client-side code of a function to its server?
+  - id: getDevtoolsPage*
+    intent: Connect to a running Chromium page
+    question: How do I connect to a specific page inside a running Chromium instance?
+  - id: getChromePlaywright
+    intent: Launch Chromium for Playwright over WebSocket
+    question: Can I connect a Playwright client to Chromium via WebSocket?
+  - id: getChromium
+    intent: Launch Chromium over CDP WebSocket
+    question: Can I launch Chromium with a Puppeteer-style library over a WebSocket?
+  - id: getChromiumPlaywright
+    intent: Connect to Chromium with a Playwright-style library
+    question: How do I connect a Playwright-style client to Chromium?
+  phrasing_ops: 23
+  slug: browserless-browser-websocket-apis-api
 arazzos:
 - description: Render a URL's HTML, then feed that exact HTML into the PDF engine to produce a self-contained PDF.
   name: Browserless Content To PDF
@@ -491,7 +524,7 @@ arazzos:
 - description: Bypass bot detection on a protected URL, then re-render its HTML content and a PDF using the unblocked content.
   name: Browserless Unblock Then Render
   slug: browserless-unblock-then-render-workflow
-artifact_total: 52
+artifact_total: 53
 collections:
 - collection_type: postman
   name: Browserless
@@ -672,6 +705,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/browserless-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.browserless.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://browserless.io/.well-known/agent-skills/index.json
 created: '2026-05-25'
 description: Browserless is a cloud browser-automation platform that runs managed Chromium, Chrome, Edge, Firefox, and WebKit browsers for Puppeteer, Playwright, and Selenium clients, plus a GraphQL-based stealth automation layer (BrowserQL) and a family of REST APIs for screenshots, PDFs, content scraping, function execution, performance audits, smart scraping, search, mapping, and full-site crawling. A built-in MCP server exposes browser tooling to Claude, Cursor, VS Code, and other agentic clients. The company also maintains a popular open-source Docker image of the same name (13k+ GitHub stars), residential proxies, CAPTCHA solving, session profiles, recordings, and hybrid live-URL workflows. Target customers are AI startups, agent developers, web scrapers, RPA teams, QA / monitoring teams, and enterprises running production browser automation at scale, with free, prototyping, starter, scale, and enterprise plans (including self-hosted licensing).
 examples:
@@ -730,13 +771,13 @@ modified: '2026-05-25'
 name: Browserless
 nav: Providers
 network: true
-overview: 'Browserless publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Browser REST APIs API, Management REST APIs API, Agent API, and 15 more. Tagged areas include Browser Automation, Browser Infrastructure, AI Agents, Web Scraping, and BrowserQL.
+overview: 'Browserless publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Browser REST APIs API, Management REST APIs API, Agent API, and 16 more. Tagged areas include Browser Automation, Browser Infrastructure, AI Agents, Web Scraping, and BrowserQL.
 
 
   The Browserless catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Browserless'' developer surface includes documentation, API reference, engineering blog, pricing, changelog, signup flow, and 30 more developer resources.'
+  Browserless'' developer surface includes documentation, API reference, engineering blog, pricing, changelog, signup flow, and 32 more developer resources.'
 plans:
 - name: Browserless Plans Pricing
   plan_count: 5
@@ -744,7 +785,7 @@ plans:
 - name: Browserless Price Estimates
   plan_count: 0
   slug: browserless-price-estimates
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 10
   name: Browserless Rate Limits
@@ -775,7 +816,7 @@ rules:
   slug: browserless-rules
 score:
   band: strong
-  composite: 56.6
+  composite: 59.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -790,9 +831,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.06
+    base: 58.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.62
+    uncapped: 59.22
   coverage:
     artifact_dirs: 35
     catalog_earned: 74.4
@@ -800,12 +841,12 @@ score:
     catalog_gap: 40.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.4
   facets:
     access_clarity: 89.4
     contract_governance: 27.3
-    contract_quality: 60.3
-    developer_ergonomics: 36.9
+    contract_quality: 66.4
+    developer_ergonomics: 42.3
     discoverability: 75.0
     operational_transparency: 38.1
   needs_work:
@@ -814,14 +855,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.6
+  previous_composite: 57.8
   provenance:
     agentic_access: derived
     contracts:
-      callable: 78.3
+      callable: 94.7
       derived: 0
-      marker_coverage: 0.0
-      total: 23
+      marker_coverage: 100.0
+      total: 19
     mcp: first-party
   regulatory:
     applies: true
@@ -829,8 +870,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

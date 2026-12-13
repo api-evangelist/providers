@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.7
-  scored_at: '2026-11-28'
+  score: 15.6
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.verify.bytefederal.com
@@ -177,6 +179,14 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/bytefederal-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://bytefederal.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.bytefederal.com/.well-known/agent-skills/index.json
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -212,8 +222,8 @@ overview: 'Bytefederal is listed with 1 API on the [APIs.io](https://apis.io/) n
   The Bytefederal catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bytefederal''s developer surface includes getting-started guide, documentation, API reference, support, engineering blog, pricing, and 22 more developer resources.'
-random_paper: 15
+  Bytefederal''s developer surface includes getting-started guide, documentation, API reference, support, engineering blog, pricing, and 24 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -229,7 +239,7 @@ rules:
   slug: bytefederal-rules
 score:
   band: thin
-  composite: 35.6
+  composite: 36.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -244,9 +254,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.43
+    base: 37.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.62
+    uncapped: 36.62
   coverage:
     artifact_dirs: 20
     catalog_earned: 51.8
@@ -254,12 +264,12 @@ score:
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
     contract_quality: 23.5
-    developer_ergonomics: 52.4
+    developer_ergonomics: 57.4
     discoverability: 75.0
     operational_transparency: 14.3
   previous_composite: 35.6
@@ -277,8 +287,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 19.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

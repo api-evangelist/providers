@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.4
-  scored_at: '2026-11-28'
+  score: 36.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -60,61 +62,235 @@ apis:
   baseurl_source: declared
   description: Manage DNS changes
   name: Google Cloud DNS Changes API
+  phrasing_intents:
+  - id: dns.changes.list
+    intent: List DNS changes in a managed zone
+    question: What changes have been made to my DNS records?
+  - id: dns.changes.create
+    intent: Apply DNS record changes
+    question: How do I add or remove DNS records in a managed zone?
+  - id: dns.changes.get
+    intent: Get a DNS change
+    question: What are the details of a specific DNS change?
+  phrasing_ops: 3
   slug: google-cloud-dns-changes-api
 - baseURL: https://dns.googleapis.com
   baseurl_source: declared
   description: Manage DNS policies
   name: Google Cloud DNS Policies API
+  phrasing_intents:
+  - id: dns.policies.update
+    intent: Replace a DNS policy's configuration
+    question: How do I replace a DNS policy's full configuration?
+  - id: dns.policies.patch
+    intent: Partially update a DNS policy
+    question: Can I turn on logging for just one DNS policy?
+  - id: dns.policies.get
+    intent: Get a DNS policy
+    question: What does a given DNS policy contain?
+  - id: dns.policies.delete
+    intent: Delete a DNS policy
+    question: How do I delete a DNS policy?
+  - id: dns.policies.list
+    intent: List DNS policies in a project
+    question: Which DNS policies exist in my project?
+  - id: dns.policies.create
+    intent: Create a DNS policy
+    question: How do I create a new DNS policy?
+  phrasing_ops: 6
   slug: google-cloud-dns-policies-api
 - baseURL: https://dns.googleapis.com
   baseurl_source: declared
   description: The Cloud Dns Locations API from Google Cloud DNS — 2 operation(s) for cloud dns locations.
   name: Google Cloud DNS Cloud Dns Locations API
+  phrasing_intents:
+  - id: dns.locations.get
+    intent: Get a Cloud DNS location
+    question: What details are available for one Cloud DNS location?
+  - id: dns.locations.list
+    intent: List Cloud DNS locations
+    question: Which regions and zones support Cloud DNS?
+  phrasing_ops: 2
   slug: google-cloud-dns-locations-api
 - baseURL: https://dns.googleapis.com
   baseurl_source: declared
   description: The Cloud Dns Operations API from Google Cloud DNS — 3 operation(s) for cloud dns operations.
   name: Google Cloud DNS Cloud Dns Operations API
+  phrasing_intents:
+  - id: dns.operations.get
+    intent: Get a long-running Cloud DNS operation
+    question: How do I check the status of a long-running Cloud DNS operation?
+  - id: dns.operations.delete
+    intent: Delete a long-running Cloud DNS operation
+    question: Can I delete a Cloud DNS operation I'm no longer interested in?
+  - id: dns.operations.list
+    intent: List long-running Cloud DNS operations
+    question: Which long-running operations are in progress for my DNS project?
+  - id: dns.operations.cancel
+    intent: Cancel a long-running Cloud DNS operation
+    question: How do I cancel a DNS change that's still running?
+  phrasing_ops: 4
   slug: google-cloud-dns-operations-api
 - baseURL: https://dns.googleapis.com
   baseurl_source: declared
   description: The Cloud Dns Projects API from Google Cloud DNS — 1 operation(s) for cloud dns projects.
   name: Google Cloud DNS Cloud Dns Projects API
+  phrasing_intents:
+  - id: dns.projects.get
+    intent: Get a Cloud DNS project
+    question: What does a Cloud DNS project look like?
+  phrasing_ops: 1
   slug: google-cloud-dns-projects-api
 - baseURL: https://dns.googleapis.com
   baseurl_source: declared
   description: The DnsKeys API from Google Cloud DNS — 2 operation(s) for dnskeys.
   name: Google Cloud DNS Dns Keys API
+  phrasing_intents:
+  - id: dns.dnsKeys.list
+    intent: List DNS keys in a managed zone
+    question: What DNS keys are published for a managed zone?
+  - id: dns.dnsKeys.get
+    intent: Get one DNS key
+    question: How do I fetch a single DNS key?
+  phrasing_ops: 2
   slug: google-cloud-dns-dnskeys-api
 - baseURL: https://dns.googleapis.com
   baseurl_source: declared
   description: The ManagedZoneOperations API from Google Cloud DNS — 2 operation(s) for managedzoneoperations.
   name: Google Cloud DNS Managed Zone Operations API
+  phrasing_intents:
+  - id: dns.managedZoneOperations.get
+    intent: Get a managed zone operation
+    question: Has a change I made to a managed zone finished?
+  - id: dns.managedZoneOperations.list
+    intent: List operations on a managed zone
+    question: What DNS changes have been made to a managed zone?
+  phrasing_ops: 2
   slug: google-cloud-dns-managedzoneoperations-api
 - baseURL: https://dns.googleapis.com
   baseurl_source: declared
   description: The ManagedZones API from Google Cloud DNS — 5 operation(s) for managedzones.
   name: Google Cloud DNS Managed Zones API
+  phrasing_intents:
+  - id: dns.managedZones.patch
+    intent: Partially update a managed zone
+    question: Can I change just the description of a managed zone without resending everything?
+  - id: dns.managedZones.get
+    intent: Get a managed zone
+    question: What visibility and DNS name does a managed zone have?
+  - id: dns.managedZones.delete
+    intent: Delete a managed zone
+    question: How do I delete a managed zone I no longer use?
+  - id: dns.managedZones.update
+    intent: Replace a managed zone's configuration
+    question: How do I change the DNS name or visibility of a managed zone?
+  - id: dns.managedZones.create
+    intent: Create a managed zone
+    question: How do I create a public managed zone for my domain?
+  - id: dns.managedZones.list
+    intent: List managed zones
+    question: Which managed zones exist in my project?
+  - id: dns.managedZones.setIamPolicy
+    intent: Set a managed zone's IAM policy
+    question: How do I grant a user permission on a managed zone?
+  - id: dns.managedZones.testIamPermissions
+    intent: Check permissions on a managed zone
+    question: Does my service account have permission to update a managed zone?
+  phrasing_ops: 9
   slug: google-cloud-dns-managedzones-api
 - baseURL: https://dns.googleapis.com
   baseurl_source: declared
   description: The OutboundEndpoints API from Google Cloud DNS — 2 operation(s) for outboundendpoints.
   name: Google Cloud DNS Outbound Endpoints API
+  phrasing_intents:
+  - id: dns.outboundEndpoints.patch
+    intent: Update an outbound endpoint
+    question: Can I change the subnetwork an outbound endpoint points to?
+  - id: dns.outboundEndpoints.delete
+    intent: Delete an outbound endpoint
+    question: How do I remove an outbound endpoint I no longer forward DNS through?
+  - id: dns.outboundEndpoints.get
+    intent: Get an outbound endpoint
+    question: What subnetwork and IP does a given outbound endpoint use?
+  - id: dns.outboundEndpoints.create
+    intent: Create an outbound endpoint
+    question: How do I forward DNS queries from a VPC to a private network?
+  - id: dns.outboundEndpoints.list
+    intent: List outbound endpoints
+    question: Which outbound endpoints exist in my project?
+  phrasing_ops: 5
   slug: google-cloud-dns-outboundendpoints-api
 - baseURL: https://dns.googleapis.com
   baseurl_source: declared
   description: The ResponsePolicies API from Google Cloud DNS — 2 operation(s) for responsepolicies.
   name: Google Cloud DNS Response Policies API
+  phrasing_intents:
+  - id: dns.responsePolicies.update
+    intent: Replace a response policy
+    question: How do I change the networks a response policy applies to?
+  - id: dns.responsePolicies.get
+    intent: Get a response policy
+    question: How do I view the networks and clusters a response policy applies to?
+  - id: dns.responsePolicies.delete
+    intent: Delete a response policy
+    question: How do I delete a response policy?
+  - id: dns.responsePolicies.patch
+    intent: Change a response policy's networks or clusters
+    question: Can I add another network to an existing response policy?
+  - id: dns.responsePolicies.create
+    intent: Create a response policy
+    question: How do I create a response policy that applies to certain networks?
+  - id: dns.responsePolicies.list
+    intent: List response policies
+    question: Which response policies exist in my project?
+  phrasing_ops: 6
   slug: google-cloud-dns-responsepolicies-api
 - baseURL: https://dns.googleapis.com
   baseurl_source: declared
   description: The ResponsePolicyRules API from Google Cloud DNS — 2 operation(s) for responsepolicyrules.
   name: Google Cloud DNS Response Policy Rules API
+  phrasing_intents:
+  - id: dns.responsePolicyRules.get
+    intent: Get a response policy rule
+    question: What does a given response policy rule do for my DNS responses?
+  - id: dns.responsePolicyRules.patch
+    intent: Change part of a response policy rule
+    question: Can I change just the behavior of a response policy rule without resending the rest?
+  - id: dns.responsePolicyRules.update
+    intent: Replace a response policy rule
+    question: How do I overwrite a whole response policy rule with new behavior?
+  - id: dns.responsePolicyRules.delete
+    intent: Delete a response policy rule
+    question: How do I remove a rule from a response policy?
+  - id: dns.responsePolicyRules.list
+    intent: List rules in a response policy
+    question: What rules are configured in my response policy?
+  - id: dns.responsePolicyRules.create
+    intent: Add a rule to a response policy
+    question: How do I block queries for a domain with a response policy rule?
+  phrasing_ops: 6
   slug: google-cloud-dns-responsepolicyrules-api
 - baseURL: https://dns.googleapis.com
   baseurl_source: declared
   description: The Resource Record Sets API from Google Cloud DNS — 2 operation(s) for resource record sets.
   name: Google Cloud DNS Resource Record Sets API
+  phrasing_intents:
+  - id: dns.resourceRecordSets.create
+    intent: Create a DNS resource record
+    question: How do I add a new A or CNAME record to my managed zone?
+  - id: dns.resourceRecordSets.list
+    intent: List DNS resource record sets
+    question: Which A, MX or TXT records exist in my managed zone?
+  - id: dns.resourceRecordSets.delete
+    intent: Delete a DNS record set
+    question: How do I remove an A or MX record from a managed zone?
+  - id: dns.resourceRecordSets.patch
+    intent: Update a DNS resource record
+    question: How do I change which IP a CNAME record resolves to?
+  - id: dns.resourceRecordSets.get
+    intent: Get a DNS record set
+    question: What records are defined for a given hostname and type?
+  phrasing_ops: 5
   slug: google-cloud-dns-resource-record-sets-api
 artifact_total: 60
 collections:
@@ -474,7 +650,7 @@ plans:
 - name: Google Cloud DNS Price Estimates
   plan_count: 0
   slug: google-cloud-dns-price-estimates
-random_paper: 1
+random_paper: 19
 rate_limits:
 - limit_count: 4
   name: Google Cloud DNS Rate Limits
@@ -510,7 +686,7 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 72.7
+  composite: 73.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -525,22 +701,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 69.66
+    base: 70.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.72
+    uncapped: 73.09
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 92.8
     catalog_earned_first_party: 24.0
     catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 77.8
-    developer_ergonomics: 70.2
+    contract_quality: 78.7
+    developer_ergonomics: 70.9
     discoverability: 89.3
     operational_transparency: 71.4
   jurisdiction:
@@ -555,8 +731,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 85.7
-      total: 14
+      marker_coverage: 100.0
+      total: 12
     mcp: derived
   regulatory:
     applies: true
@@ -564,8 +740,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

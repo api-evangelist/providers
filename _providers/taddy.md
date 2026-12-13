@@ -1,18 +1,15 @@
 ---
 access_model:
   confidence: low
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Open access
-  onboarding: open
+  label: Freemium
+  onboarding: unknown
   pricing: freemium
-  public: true
+  public: false
   source:
   - plans
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-aware
   dimensions:
@@ -21,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 13.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 9
 apis:
 - description: Blazing-fast full-text `search` query across all 4M+ podcasts and 200M+ episodes, with filters for country, genre, language, publish date, and whether a transcript is available, and sortable by exactn
@@ -80,6 +79,54 @@ collections:
   name: Taddy GraphQL API
   slug: open-taddy
 common:
+- group: agent
+  href: https://artifacts.apis.io/taddy/llms/taddy-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/taddy-llms.txt
+- group: other
+  href: https://artifacts.apis.io/taddy/hosts/taddy-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/taddy-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/taddy/integrations/taddy-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/taddy-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/taddy/vendors/taddy-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/taddy-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://taddy.org/terms-of-service
+- group: operate
+  title: ''
+  type: Support
+  url: https://taddy.org/support
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://taddy.org/terms-of-service/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://taddy.org/developers/pricing
+- group: start
+  title: ''
+  type: Login
+  url: https://taddy.org/login
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://taddy.org/developers/changelog
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://api.taddy.org
 - group: auth
   href: https://artifacts.apis.io/taddy/security/taddy-domain-security.yml
   title: ''
@@ -147,56 +194,57 @@ network: true
 overview: 'Taddy is listed with 9 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Podcasts, Comics, GraphQL, Search, and Transcripts.
 
 
-  Taddy''s developer surface includes documentation, engineering blog, and 8 more developer resources.'
+  Taddy''s developer surface includes support, pricing, changelog, documentation, engineering blog, and 16 more developer resources.'
 plans:
 - name: Taddy Plans Pricing
   plan_count: 4
   slug: taddy-plans-pricing
-random_paper: 14
+random_paper: 2
 rate_limits:
 - limit_count: 5
   name: Taddy Rate Limits
   slug: taddy-rate-limits
 score:
-  band: emerging
-  composite: 22.3
+  band: thin
+  composite: 35.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.1
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 7.8
       weight: 0.15
-    base: 24.54
+    base: 36.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.27
+    uncapped: 35.26
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 17
     catalog_earned: 46.0
     catalog_earned_first_party: 0.0
     catalog_gap: 69.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 13.0
   facets:
-    access_clarity: 6.4
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 40.2
-    developer_ergonomics: 19.0
+    developer_ergonomics: 32.6
     discoverability: 78.6
-    operational_transparency: 11.9
+    operational_transparency: 26.2
   previous_composite: 22.3
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 7.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: flavored
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 16.9
-  scored_at: '2026-11-28'
+  score: 15.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -57,7 +59,7 @@ apis:
 - description: API for A2A Grocery door, providing product facts and paid receipt services.
   name: A2A Grocery API
   slug: a2a-grocery-api
-artifact_total: 7
+artifact_total: 6
 common:
 - group: agent
   href: https://artifacts.apis.io/a2a-grocery-ai/agentic-access/a2a-grocery-ai-agentic-access.yml
@@ -193,6 +195,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/a2a-grocery-ai-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://a2a-grocery.ai/.well-known/agent-skills/index.json
 created: '2026-10-31'
 description: A2A Grocery is the agentic hub for retail grocery procurement, connecting food makers directly with AI agents that handle buying for retailers. The platform maintains cleared supplier records across 20 markets, enabling trade‑only transactions. It offers tools such as Answer Engine Optimization, Listing, and others to streamline commerce between makers, distributors, and retailers. The service is built by GreenCore Solutions Corp and operates via a secure, stateless API infrastructure.
 image: https://a2a-grocery.ai/og-image-1200x630.png
@@ -207,8 +213,8 @@ overview: 'A2A Grocery is listed with 1 API on the [APIs.io](https://apis.io/) n
   The A2A Grocery catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  A2A Grocery''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 23 more developer resources.'
-random_paper: 25
+  A2A Grocery''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 24 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 47
@@ -222,38 +228,33 @@ rules:
     info: 1
     warn: 1
   slug: a2a-grocery-ai-rules
-scopes:
-- name: A2A Grocery Scopes
-  scope_count: 0
-  slug: a2a-grocery-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 36.9
+  composite: 35.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 1.97
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 28.2
       weight: 0.15
-    base: 33.57
+    base: 33.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.9
+    uncapped: 35.25
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 61.2
+    developer_ergonomics: 59.8
     discoverability: 83.9
     operational_transparency: 23.8
   needs_work:
@@ -273,14 +274,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 28.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/a2a-grocery-ai/a2a-grocery-ai-2026-12-08T090742.png
 security:
 - kind: authentication
   name: A2A Grocery Authentication

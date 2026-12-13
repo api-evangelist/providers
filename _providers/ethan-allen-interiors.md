@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The Ethan Allen Interiors API provides access to platform services and data for enterprise integration and automation.
@@ -49,6 +51,24 @@ apis:
   slug: ethan-allen-interiors-api
 artifact_total: 5
 common:
+- group: other
+  href: https://artifacts.apis.io/ethan-allen-interiors/hosts/ethan-allen-interiors-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ethan-allen-interiors-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/ethan-allen-interiors/vendors/ethan-allen-interiors-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ethan-allen-interiors-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.ethanallen.com/en_US/privacy-policy.html
+- group: start
+  title: ''
+  type: Login
+  url: https://www.ethanallen.com/en_US/login
 - group: commercial
   href: https://artifacts.apis.io/ethan-allen-interiors/plans/ethan-allen-interiors-plans-pricing.yml
   title: ''
@@ -77,8 +97,16 @@ common:
   title: ''
   type: Website
   url: https://www.ethanallen.com
+coverage:
+  checked: '2026-12-06'
+  detail: Developer portal https://developer.ethanallen.com is unreachable, providing no machine‑readable documentation.
+  evidence:
+  - status: unreachable
+    url: https://developer.ethanallen.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-04-19'
-description: Ethan Allen Interiors is a major US corporation and Fortune 1000 company. The Ethan Allen Interiors API provides programmatic access to its platform services, data, and integrations for enterprise customers and partners.
+description: Ethan Allen Interiors is a leading American furniture and interior design company, part of the Fortune 1000. It offers a wide range of custom and ready‑made home furnishings, décor, and design services through a network of retail stores and online channels. The Ethan Allen Interiors API enables partners and enterprise customers to programmatically access product catalogs, inventory data, order management, store locations, and design tools, facilitating integration with e‑commerce platforms, ERP systems, and third‑party applications. The API supports querying collections, retrieving detailed item specifications, and managing transactions securely, helping businesses streamline their workflows and enhance the customer experience.
 finops:
 - has_sources: true
   method: generated
@@ -93,55 +121,56 @@ modified: '2026-04-19'
 name: Ethan Allen Interiors
 nav: Providers
 network: true
-overview: Ethan Allen Interiors is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Furniture, Home Design, and Retail.
+overview: Ethan Allen Interiors is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Furniture, Home Design, Retail, Home Decor, and Interior Design.
 plans:
 - name: Ethan Allen Interiors Plans Pricing
   plan_count: 1
   slug: ethan-allen-interiors-plans-pricing
-random_paper: 1
+random_paper: 5
 rate_limits:
 - limit_count: 1
   name: Ethan Allen Interiors Rate Limits
   slug: ethan-allen-interiors-rate-limits
 score:
-  band: minimal
-  composite: 6.8
+  band: emerging
+  composite: 11.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -2.39
       facet: regulatory
-      mean: 15.1
-      score: 0.0
+      mean: 19.5
+      score: 3.6
       weight: 0.15
-    base: 9.09
+    base: 13.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 6.83
+    uncapped: 11.39
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 36.0
+    artifact_dirs: 15
+    catalog_earned: 41.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 79.0
+    catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.6
   facets:
-    access_clarity: 4.3
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
-    discoverability: 57.1
+    developer_ergonomics: 9.3
+    discoverability: 66.1
     operational_transparency: 4.8
   previous_composite: 6.8
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    matched_via: tags
+    regime: Payments
+    regime_id: payments
+    score: 3.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -158,5 +187,9 @@ tags:
 - Furniture
 - Home Design
 - Retail
+- Home Decor
+- Interior Design
+- Custom Furniture
+- Credit Card - Furniture - Home Design - Retail
 website: https://www.ethanallen.com
 ---

@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-28'
+  score: 22.1
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API for grovs platform providing deep linking, analytics, push and in‑app messaging.
@@ -60,6 +62,11 @@ asyncapis:
   name: Grovs Io Webhooks
   slug: grovs-io-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/grovs-io/capabilities/grovs-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/grovs-io-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/grovs-io/plans/grovs-io-plans-pricing.yml
   title: ''
@@ -181,6 +188,10 @@ common:
   title: ''
   type: Pricing
   url: https://www.grovs.io/pricing
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/grovs-io/mcp
 coverage:
   checked: '2026-11-10'
   detail: Docs provide API reference but no OpenAPI, GraphQL, AsyncAPI, gRPC or WSDL contract could be found.
@@ -227,12 +238,12 @@ overview: 'grovs is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The grovs catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  grovs'' developer surface includes authentication, signup flow, changelog, engineering blog, API reference, getting-started guide, documentation, and 20 more developer resources.'
+  grovs'' developer surface includes authentication, signup flow, changelog, engineering blog, API reference, getting-started guide, documentation, and 22 more developer resources.'
 plans:
 - name: grovs Plans Pricing
   plan_count: 4
   slug: grovs-io-plans-pricing
-random_paper: 16
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -257,11 +268,11 @@ score:
       mean: 15.1
       score: 29.4
       weight: 0.15
-    base: 47.32
+    base: 47.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.46
+    uncapped: 49.54
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
@@ -272,7 +283,7 @@ score:
     access_clarity: 74.5
     contract_governance: 22.0
     contract_quality: 32.9
-    developer_ergonomics: 52.4
+    developer_ergonomics: 52.8
     discoverability: 64.3
     operational_transparency: 35.7
   needs_work:
@@ -296,13 +307,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/grovs-io/grovs-io-2026-12-08T213428.png
 security:
 - kind: authentication
   name: grovs Authentication

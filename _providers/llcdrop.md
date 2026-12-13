@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.1
-  scored_at: '2026-11-28'
+  score: 50.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -58,39 +60,130 @@ apis:
   baseurl_source: declared
   description: The Account API from LLCDrop — 1 operation(s) for account.
   name: LLCDrop Account API
+  phrasing_intents:
+  - id: me
+    intent: Show my API key's scopes and limits
+    question: Which scopes does my API key have?
+  phrasing_ops: 1
   slug: llcdrop-account-api
 - baseURL: https://api.llcdrop.com
   baseurl_source: declared
   description: The Businesses API from LLCDrop — 4 operation(s) for businesses.
   name: LLCDrop Businesses API
+  phrasing_intents:
+  - id: businessesList
+    intent: Search Florida business filings
+    question: How do I find every business filed in Miami between two dates?
+  - id: businessByDocument
+    intent: Look up a business by state document number
+    question: How do I look up a business using its state document number?
+  - id: businessById
+    intent: Get a business by its LLCDrop id
+    question: How do I get a business's registered agent and addresses by its LLCDrop id?
+  - id: businessOfficers
+    intent: List a business's officers
+    question: Who are the officers and managers of a business?
+  phrasing_ops: 4
   slug: llcdrop-businesses-api
 - baseURL: https://api.llcdrop.com
   baseurl_source: declared
   description: The Counties and stats API from LLCDrop — 3 operation(s) for counties and stats.
   name: LLCDrop Counties and stats API
+  phrasing_intents:
+  - id: counties
+    intent: Get new-filing counts for every Florida county
+    question: How many new businesses formed in each Florida county this month?
+  - id: county
+    intent: Get new-filing counts for one Florida county
+    question: How many new businesses formed in Broward County this month?
+  - id: stats
+    intent: Get statewide new-filing totals and trends
+    question: What are the total new-filing counts for Florida this month?
+  phrasing_ops: 3
   slug: llcdrop-counties-and-stats-api
 - baseURL: https://api.llcdrop.com
   baseurl_source: declared
   description: The Datasets API from LLCDrop — 14 operation(s) for datasets.
   name: LLCDrop Datasets API
+  phrasing_intents:
+  - id: websitesSearch
+    intent: Search businesses by website status
+    question: Which Florida businesses have a live website versus a parked or no-DNS site?
+  - id: websitesByEntity
+    intent: Get a business's website rows
+    question: What websites are listed for a specific business?
+  - id: propertySalesSearch
+    intent: Search property sales
+    question: Which properties sold in Broward County in 2023?
+  - id: propertySalesByEntity
+    intent: Get a business's property sales
+    question: What property sales are recorded for one business?
+  - id: propertyTransfersSearch
+    intent: Search deeds and mortgages
+    question: Which deeds or mortgages were recorded in Broward County?
+  - id: propertyTransfersByEntity
+    intent: Get a business's deeds and mortgages
+    question: What deeds or mortgages are recorded for one business?
+  - id: workforceSearch
+    intent: Search workforce plan participants
+    question: Which businesses have the most employee-benefit plan participants?
+  - id: workforceByEntity
+    intent: Get a business's workforce plan rows
+    question: How many people does one business employ, as a proxy from plan participants?
+  phrasing_ops: 14
   slug: llcdrop-datasets-api
 - baseURL: https://api.llcdrop.com
   baseurl_source: declared
   description: The Filings API from LLCDrop — 2 operation(s) for filings.
   name: LLCDrop Filings API
+  phrasing_intents:
+  - id: dailyIndex
+    intent: Count businesses filed each day
+    question: How many businesses filed in Florida each day over the last few weeks?
+  - id: dailyFilings
+    intent: List businesses that filed on a day
+    question: Which businesses filed in Florida on a given day?
+  phrasing_ops: 2
   slug: llcdrop-filings-api
 - baseURL: https://api.llcdrop.com
   baseurl_source: declared
   description: The Parcels API from LLCDrop — 4 operation(s) for parcels.
   name: LLCDrop Parcels API
+  phrasing_intents:
+  - id: businessParcels
+    intent: List parcels owned by a business
+    question: Which parcels does a Sunbiz entity own?
+  - id: parcelsList
+    intent: Find parcels by address or owner name
+    question: Which homes are on a given street in Florida?
+  - id: parcelByKey
+    intent: Look up one parcel by key
+    question: How do I look up a single parcel by its county and parcel id?
+  - id: leadEnrich
+    intent: Enrich a lead with parcels and companies
+    question: Can I get every parcel a lead owns, plus their companies, in one call?
+  phrasing_ops: 4
   slug: llcdrop-parcels-api
 - baseURL: https://api.llcdrop.com
   baseurl_source: declared
   description: The Reference lists API from LLCDrop — 2 operation(s) for reference lists.
   name: LLCDrop Reference lists API
+  phrasing_intents:
+  - id: industries
+    intent: List Florida business industry sectors and types
+    question: Which industry sectors and types can I filter Florida businesses by?
+  - id: entityTypes
+    intent: List Florida business entity types
+    question: What entity types can I filter Florida businesses by?
+  phrasing_ops: 2
   slug: llcdrop-reference-lists-api
 artifact_total: 17
 common:
+- group: other
+  href: https://artifacts.apis.io/llcdrop/capabilities/llcdrop-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/llcdrop-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/llcdrop/agentic-access/llcdrop-agentic-access.yml
   title: ''
@@ -287,7 +380,7 @@ overview: 'LLCDrop publishes 1 API contract, indexed on the [APIs.io](https://ap
   The LLCDrop catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  LLCDrop''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 27 more developer resources.'
+  LLCDrop''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 28 more developer resources.'
 plans:
 - name: LLCDrop Plans Pricing
   plan_count: 4
@@ -317,7 +410,7 @@ scopes:
   summary_line: 1 scope
 score:
   band: strong
-  composite: 56.5
+  composite: 55.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -326,22 +419,22 @@ score:
       mean: 15.1
       score: 28.4
       weight: 0.15
-    base: 54.49
+    base: 53.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.48
+    uncapped: 55.26
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 61.8
     catalog_earned_first_party: 24.0
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.2
   facets:
     access_clarity: 66.0
     contract_governance: 35.6
     contract_quality: 55.1
-    developer_ergonomics: 61.2
+    developer_ergonomics: 55.1
     discoverability: 66.7
     operational_transparency: 33.3
   needs_work:
@@ -367,8 +460,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -17,19 +17,21 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -37,16 +39,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 34.3
-  scored_at: '2026-11-28'
+  score: 41.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 77
   human_in_the_loop: 0
@@ -202,7 +205,11 @@ apis:
   description: 'HMAC keys that sign webhook deliveries, so that a receiving endpoint can tell that a callback came from Channex and that its body was not altered on the way. A key is a shared secret: Channex holds it'
   name: Channex Webhook Signing Keys API
   slug: channex-webhook-signing-keys-api
-artifact_total: 45
+artifact_total: 148
+asyncapis:
+- description: ''
+  name: Channex Webhooks
+  slug: channex-webhooks
 collections:
 - collection_type: open
   name: Channex ARI API
@@ -229,6 +236,120 @@ collections:
   name: Channex API
   slug: open-channex
 common:
+- group: design
+  href: https://artifacts.apis.io/channex/rules/channex-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/channex-rules.yml
+- group: design
+  href: https://artifacts.apis.io/channex/json-ld/channex-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/channex-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/channex/vocabulary/channex-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/channex-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/channex/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/channex/asyncapi/channex-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/channex-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/channex/data-model/channex-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/channex-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/channex/changelog/channex-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/channex-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/channex/conventions/channex-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/channex-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/channex/errors/channex-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/channex-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/channex/conformance/channex-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/channex-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/channex/llms/channex-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/channex-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/channex/well-known/channex-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/channex-help-security.txt
+- group: agent
+  href: https://artifacts.apis.io/channex/well-known/channex-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/channex-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/channex/hosts/channex-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/channex-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/channex/integrations/channex-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/channex-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/channex/vendors/channex-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/channex-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/channex/packages/channex-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/channex-packages.yml
+- group: build
+  href: https://artifacts.apis.io/channex/packages/channex-packages.yml
+  title: ''
+  type: Packages
+  url: packages/channex-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.channex.io/en/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://channex.io/privacy
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://portal.channex.io/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.channex.io/changelog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.channex.io/en/collections/6458415-setup-and-onboarding
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.channex.io/api-v.1-documentation/api-reference
 - group: company
   title: ''
   type: Blog
@@ -299,6 +420,303 @@ finops:
   slug: channex-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/channex.png
+json_schemas:
+- name: Applications.ApplicationInstallationCreateRequest
+  property_count: 1
+  slug: channex-applications-application-installation-create-request
+- name: Applications.ApplicationInstallationResource
+  property_count: 4
+  slug: channex-applications-application-installation-resource
+- name: Applications.ApplicationResource
+  property_count: 3
+  slug: channex-applications-application-resource
+- name: Applications.InstalledApplicationResource
+  property_count: 3
+  slug: channex-applications-installed-application-resource
+- name: Authentication.CurrentUserResource
+  property_count: 3
+  slug: channex-authentication-current-user-resource
+- name: AuthorizeNet.AuthorizeNetCustomerDocument
+  property_count: 2
+  slug: channex-authorize-net-authorize-net-customer-document
+- name: AuthorizeNet.AuthorizeNetCustomerRequest
+  property_count: 1
+  slug: channex-authorize-net-authorize-net-customer-request
+- name: BookingPayments.PaymentAmountRequest
+  property_count: 3
+  slug: channex-booking-payments-payment-amount-request
+- name: BookingPayments.PaymentDocument
+  property_count: 3
+  slug: channex-booking-payments-payment-document
+- name: BookingPayments.PaymentIdRequest
+  property_count: 2
+  slug: channex-booking-payments-payment-id-request
+- name: BookingPayments.PaymentListDocument
+  property_count: 3
+  slug: channex-booking-payments-payment-list-document
+- name: BookingPayments.RefundPaymentRequest
+  property_count: 3
+  slug: channex-booking-payments-refund-payment-request
+- name: BookingRevisions.BookingRevisionRelationships
+  property_count: 1
+  slug: channex-booking-revisions-booking-revision-relationships
+- name: BookingRevisions.BookingRevision
+  property_count: 31
+  slug: channex-booking-revisions-booking-revision
+- name: Bookings.BookingComBankTransferPayout
+  property_count: 4
+  slug: channex-bookings-booking-com-bank-transfer-payout
+- name: Bookings.BookingComPayoutDetails
+  property_count: 9
+  slug: channex-bookings-booking-com-payout-details
+- name: Bookings.BookingComPriceBreakdown
+  property_count: 7
+  slug: channex-bookings-booking-com-price-breakdown
+- name: Bookings.BookingCreateRequest
+  property_count: 1
+  slug: channex-bookings-booking-create-request
+- name: Bookings.BookingResource
+  property_count: 3
+  slug: channex-bookings-booking-resource
+- name: Bookings.BookingShortResource
+  property_count: 3
+  slug: channex-bookings-booking-short-resource
+- name: Bookings.BookingUpdateRequest
+  property_count: 1
+  slug: channex-bookings-booking-update-request
+- name: Bookings.GuestMisconductRequest
+  property_count: 1
+  slug: channex-bookings-guest-misconduct-request
+- name: Bookings.MisconductCategories
+  property_count: 1
+  slug: channex-bookings-misconduct-categories
+- name: Bookings.NoShowReportRequest
+  property_count: 1
+  slug: channex-bookings-no-show-report-request
+- name: Bookings.StayChangeRequest
+  property_count: 1
+  slug: channex-bookings-stay-change-request
+- name: ChannelAvailabilityRules.ChannelAvailabilityRuleCreateRequest
+  property_count: 1
+  slug: channex-channel-availability-rules-channel-availability-rule-create-request
+- name: ChannelAvailabilityRules.ChannelAvailabilityRuleOption
+  property_count: 3
+  slug: channex-channel-availability-rules-channel-availability-rule-option
+- name: ChannelAvailabilityRules.ChannelAvailabilityRuleResource
+  property_count: 4
+  slug: channex-channel-availability-rules-channel-availability-rule-resource
+- name: ChannelAvailabilityRules.ChannelAvailabilityRuleUpdateRequest
+  property_count: 1
+  slug: channex-channel-availability-rules-channel-availability-rule-update-request
+- name: Common.JsonApi.OptionAttributes
+  property_count: 2
+  slug: channex-common-json-api-option-attributes
+- name: Common.JsonApi.SuccessMessage
+  property_count: 1
+  slug: channex-common-json-api-success-message
+- name: Common.Pagination.PaginationMeta
+  property_count: 5
+  slug: channex-common-pagination-pagination-meta
+- name: Common.Scalars.id
+  property_count: 0
+  slug: channex-common-scalars-id
+- name: Facilities.FacilityResource
+  property_count: 3
+  slug: channex-facilities-facility-resource
+- name: GroupUsers.GroupUserCreateRequest
+  property_count: 1
+  slug: channex-group-users-group-user-create-request
+- name: GroupUsers.GroupUserResource
+  property_count: 4
+  slug: channex-group-users-group-user-resource
+- name: GroupUsers.GroupUserUpdateRequest
+  property_count: 1
+  slug: channex-group-users-group-user-update-request
+- name: Groups.GroupResource
+  property_count: 4
+  slug: channex-groups-group-resource
+- name: HotelPolicies.HotelPolicyCreateRequest
+  property_count: 1
+  slug: channex-hotel-policies-hotel-policy-create-request
+- name: HotelPolicies.HotelPolicyResource
+  property_count: 3
+  slug: channex-hotel-policies-hotel-policy-resource
+- name: HotelPolicies.HotelPolicyUpdateRequest
+  property_count: 1
+  slug: channex-hotel-policies-hotel-policy-update-request
+- name: LiveFeed.LiveFeedEventResource
+  property_count: 3
+  slug: channex-live-feed-live-feed-event-resource
+- name: LiveFeed.LiveFeedResolutionRequest
+  property_count: 1
+  slug: channex-live-feed-live-feed-resolution-request
+- name: MessageThreads.MessageCreateRequest
+  property_count: 1
+  slug: channex-message-threads-message-create-request
+- name: MessageThreads.MessageResource
+  property_count: 4
+  slug: channex-message-threads-message-resource
+- name: PaymentApp.ConnectLinkDocument
+  property_count: 2
+  slug: channex-payment-app-connect-link-document
+- name: PaymentApp.ConnectRequest
+  property_count: 3
+  slug: channex-payment-app-connect-request
+- name: PaymentApp.DisconnectRequest
+  property_count: 1
+  slug: channex-payment-app-disconnect-request
+- name: PaymentApp.ExportTokenDocument
+  property_count: 2
+  slug: channex-payment-app-export-token-document
+- name: PaymentApp.TransactionListDocument
+  property_count: 3
+  slug: channex-payment-app-transaction-list-document
+- name: PaymentApp.UpdateProviderRequest
+  property_count: 2
+  slug: channex-payment-app-update-provider-request
+- name: Photos.PhotoCreateRequest
+  property_count: 1
+  slug: channex-photos-photo-create-request
+- name: Photos.PhotoResource
+  property_count: 3
+  slug: channex-photos-photo-resource
+- name: Photos.PhotoUpdateRequest
+  property_count: 1
+  slug: channex-photos-photo-update-request
+- name: Photos.UploadResponse
+  property_count: 1
+  slug: channex-photos-upload-response
+- name: Properties.PropertyCreateRequest
+  property_count: 1
+  slug: channex-properties-property-create-request
+- name: Properties.PropertyListResource
+  property_count: 4
+  slug: channex-properties-property-list-resource
+- name: Properties.PropertyOption
+  property_count: 3
+  slug: channex-properties-property-option
+- name: Properties.PropertyResource
+  property_count: 4
+  slug: channex-properties-property-resource
+- name: PropertyUsers.PropertyUserCreateRequest
+  property_count: 1
+  slug: channex-property-users-property-user-create-request
+- name: PropertyUsers.PropertyUserResource
+  property_count: 4
+  slug: channex-property-users-property-user-resource
+- name: PropertyUsers.PropertyUserUpdateRequest
+  property_count: 1
+  slug: channex-property-users-property-user-update-request
+- name: RatePlans.RatePlanCreateRequest
+  property_count: 1
+  slug: channex-rate-plans-rate-plan-create-request
+- name: RatePlans.RatePlanOptionResource
+  property_count: 3
+  slug: channex-rate-plans-rate-plan-option-resource
+- name: RatePlans.RatePlanResource
+  property_count: 4
+  slug: channex-rate-plans-rate-plan-resource
+- name: RatePlans.RatePlanUpdateRequest
+  property_count: 1
+  slug: channex-rate-plans-rate-plan-update-request
+- name: ReferenceData.Currency
+  property_count: 2
+  slug: channex-reference-data-currency
+- name: ReferenceData.Timezone
+  property_count: 3
+  slug: channex-reference-data-timezone
+- name: Restrictions.AvailabilityDocument
+  property_count: 1
+  slug: channex-restrictions-availability-document
+- name: Restrictions.AvailabilityUpdateRequest
+  property_count: 1
+  slug: channex-restrictions-availability-update-request
+- name: Restrictions.RestrictionsDocument
+  property_count: 1
+  slug: channex-restrictions-restrictions-document
+- name: Restrictions.RestrictionsUpdateRequest
+  property_count: 1
+  slug: channex-restrictions-restrictions-update-request
+- name: Restrictions.UpdateAcknowledgement
+  property_count: 2
+  slug: channex-restrictions-update-acknowledgement
+- name: RoomTypes.RoomTypeCreateRequest
+  property_count: 1
+  slug: channex-room-types-room-type-create-request
+- name: RoomTypes.RoomTypeOption
+  property_count: 3
+  slug: channex-room-types-room-type-option
+- name: RoomTypes.RoomTypeResource
+  property_count: 4
+  slug: channex-room-types-room-type-resource
+- name: RoomTypes.RoomTypeUpdateRequest
+  property_count: 1
+  slug: channex-room-types-room-type-update-request
+- name: SigningKeys.SigningKeyCreateRequest
+  property_count: 1
+  slug: channex-signing-keys-signing-key-create-request
+- name: SigningKeys.SigningKeyOption
+  property_count: 3
+  slug: channex-signing-keys-signing-key-option
+- name: SigningKeys.SigningKeyResource
+  property_count: 4
+  slug: channex-signing-keys-signing-key-resource
+- name: SigningKeys.SigningKeyWithSecretResource
+  property_count: 4
+  slug: channex-signing-keys-signing-key-with-secret-resource
+- name: StripeTokenizationApp.StripePaymentMethodDocument
+  property_count: 2
+  slug: channex-stripe-tokenization-app-stripe-payment-method-document
+- name: StripeTokenizationApp.StripeTokenDocument
+  property_count: 2
+  slug: channex-stripe-tokenization-app-stripe-token-document
+- name: StripeTokenizationApp.TokenizeCardRequest
+  property_count: 1
+  slug: channex-stripe-tokenization-app-tokenize-card-request
+- name: Tasks.TaskDetailResource
+  property_count: 3
+  slug: channex-tasks-task-detail-resource
+- name: Tasks.TaskResource
+  property_count: 3
+  slug: channex-tasks-task-resource
+- name: TaxSets.TaxSetOption
+  property_count: 3
+  slug: channex-tax-sets-tax-set-option
+- name: TaxSets.TaxSetResource
+  property_count: 4
+  slug: channex-tax-sets-tax-set-resource
+- name: TaxSets.TaxSetTestRequest
+  property_count: 1
+  slug: channex-tax-sets-tax-set-test-request
+- name: TaxSets.TaxSetTestResultsResource
+  property_count: 2
+  slug: channex-tax-sets-tax-set-test-results-resource
+- name: Taxes.TaxCreateRequest
+  property_count: 1
+  slug: channex-taxes-tax-create-request
+- name: Taxes.TaxResource
+  property_count: 4
+  slug: channex-taxes-tax-resource
+- name: Taxes.TaxUpdateRequest
+  property_count: 1
+  slug: channex-taxes-tax-update-request
+- name: Webhooks.WebhookEvents
+  property_count: 1
+  slug: channex-webhooks-webhook-events
+- name: Webhooks.WebhookResource
+  property_count: 4
+  slug: channex-webhooks-webhook-resource
+- name: Webhooks.WebhookTestResult
+  property_count: 7
+  slug: channex-webhooks-webhook-test-result
+- name: Webhooks.WebhookUpdateRequest
+  property_count: 1
+  slug: channex-webhooks-webhook-update-request
+jsonld:
+- class_count: 120
+  name: Channex Context
+  property_count: 171
+  slug: channex-context
 layout: provider
 modified: '2026-10-06'
 name: Channex
@@ -307,10 +725,10 @@ network: true
 overview: 'Channex publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including ARI API, Bookings API, Properties API, and 26 more. Tagged areas include Hospitality, Channel Manager, Hotel Distribution, OTA, and Booking.
 
 
-  The Channex catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Channex catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Channex''s developer surface includes engineering blog, pricing, authentication, documentation, and 9 more developer resources.'
+  Channex''s developer surface includes changelog, support, getting-started guide, API reference, engineering blog, pricing, authentication, and 30 more developer resources.'
 plans:
 - name: Channex Plans Pricing
   plan_count: 15
@@ -337,15 +755,15 @@ rules:
     warn: 12
   slug: channex-rules
 score:
-  band: developing
-  composite: 40.0
+  band: strong
+  composite: 62.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: 0.83
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 20.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -353,41 +771,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.11
+    base: 62.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.02
+    uncapped: 62.27
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 65.5
+    artifact_dirs: 33
+    catalog_earned: 86.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 49.5
+    catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 22.3
   facets:
-    access_clarity: 34.0
-    contract_governance: 13.6
-    contract_quality: 68.1
-    developer_ergonomics: 25.0
-    discoverability: 73.2
-    operational_transparency: 33.3
+    access_clarity: 42.6
+    contract_governance: 22.0
+    contract_quality: 84.4
+    developer_ergonomics: 65.7
+    discoverability: 83.9
+    operational_transparency: 64.3
   previous_composite: 40.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 78.4
-      total: 37
+      marker_coverage: 100.0
+      total: 29
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 20.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -401,6 +822,16 @@ security:
   name: Channex Domain Security
   slug: channex-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: channex-booking-messages-workflow
+  slug: channex-booking-messages-workflow
+- name: channex-booking-reporting-workflow
+  slug: channex-booking-reporting-workflow
+- name: channex-list-and-retrieve-bookings
+  slug: channex-list-and-retrieve-bookings
+- name: channex-process-booking-payment
+  slug: channex-process-booking-payment
 slug: channex
 tags:
 - Hospitality

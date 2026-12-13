@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -117,7 +119,7 @@ name: NYC Dept. of Information Technology & Telecommunications
 nav: Providers
 network: true
 overview: NYC Dept. of Information Technology & Telecommunications is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Government, Technology, NYC, Public Services, and Information.
-random_paper: 2
+random_paper: 6
 score:
   band: emerging
   composite: 12.6
@@ -129,9 +131,9 @@ score:
       mean: 13.3
       score: 15.7
       weight: 0.15
-    base: 12.25
+    base: 12.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.61
+    uncapped: 12.57
   coverage:
     artifact_dirs: 9
     catalog_earned: 25.0
@@ -144,7 +146,7 @@ score:
     access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 57.1
     operational_transparency: 9.5
   needs_work:
@@ -161,8 +163,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.9
-  scored_at: '2026-11-28'
+  score: 9.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Azure CLI is the official cross-platform command-line tool for managing Microsoft Azure resources and services from the terminal.
@@ -199,6 +201,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/azure-cli-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/azure/azclips
 created: '2026-03-25'
 description: Azure CLI (az) is Microsoft's official, open-source (MIT) cross-platform command-line tool for creating and managing Microsoft Azure resources from the terminal. It is a Python application published on PyPI (azure-cli, azure-cli-core) with monthly releases, a documented STS support lifecycle and an extension model; it is a client of Azure Resource Manager and publishes no HTTP API of its own.
 features:
@@ -246,19 +252,19 @@ network: true
 overview: 'Azure CLI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Cloud Provider CLI, Command Line Interface, Microsoft Azure, Microsoft, and Open Source.
 
 
-  Azure CLI''s developer surface includes CLI, support, documentation, getting-started guide, API reference, authentication, changelog, and 27 more developer resources.'
+  Azure CLI''s developer surface includes CLI, support, documentation, getting-started guide, API reference, authentication, changelog, and 28 more developer resources.'
 plans:
 - name: Azure CLI Plans Pricing
   plan_count: 0
   slug: azure-cli-plans-pricing
-random_paper: 24
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Azure CLI Rate Limits
   slug: azure-cli-rate-limits
 score:
   band: thin
-  composite: 37.4
+  composite: 38.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -268,13 +274,13 @@ score:
       score: 21.6
       weight: 0.15
     - against: base
-      contribution: 7.06
+      contribution: 6.92
       facet: open_source
       score: 100.0
       weight: 0.1
-    base: 29.4
+    base: 30.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.44
+    uncapped: 38.7
   coverage:
     artifact_dirs: 19
     catalog_earned: 32.0
@@ -282,12 +288,12 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 71.4
+    developer_ergonomics: 78.4
     discoverability: 75.0
     operational_transparency: 35.7
   open_source:
@@ -301,8 +307,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

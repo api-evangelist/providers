@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 24.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'AgentBazaar API as documented publicly: 16 operations. Contract generated from the documentation by API Evangelist (2026-10-31); not the provider''s own document.'
@@ -48,6 +50,11 @@ apis:
   slug: agentbazaar-tech-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/agentbazaar-tech/capabilities/agentbazaar-tech-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/agentbazaar-tech-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/agentbazaar-tech/rules/agentbazaar-tech-rules.yml
   title: ''
@@ -180,8 +187,8 @@ overview: 'AgentBazaar is listed with 1 API on the [APIs.io](https://apis.io/) n
   The AgentBazaar catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AgentBazaar''s developer surface includes API reference and 18 more developer resources.'
-random_paper: 5
+  AgentBazaar''s developer surface includes API reference and 19 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -206,11 +213,11 @@ score:
       mean: 15.1
       score: 13.6
       weight: 0.15
-    base: 21.97
+    base: 21.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.74
+    uncapped: 21.73
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 55.8
     catalog_earned_first_party: 0.0
     catalog_gap: 59.3
@@ -221,7 +228,7 @@ score:
     access_clarity: 19.1
     contract_governance: 22.0
     contract_quality: 26.1
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 63.3
     operational_transparency: 9.5
   previous_composite: 21.7
@@ -239,13 +246,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/agentbazaar-tech/agentbazaar-tech-2026-12-08T091558.png
 security:
 - kind: domain-security
   name: AgentBazaar Domain Security

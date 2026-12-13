@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.5
-  scored_at: '2026-11-28'
+  score: 27.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Ask verified people a short question and see what they think.
@@ -231,6 +233,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/50heads-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/50heads/mcp
 created: '2026-10-31'
 description: 50heads provides a platform where users can ask a single short question to fifty verified people on their phones and receive aggregated answers. The service emphasizes verification, fairness, and transparency, ensuring each respondent’s phone number is confirmed and the answer originates from a real person. It offers tools for AI agents, pricing plans, and documentation for developers, aiming to replace guesswork with real human insight.
 finops:
@@ -253,15 +259,15 @@ overview: '50heads is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The 50heads catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  50heads'' developer surface includes CLI, authentication, support, pricing, engineering blog, getting-started guide, API reference, and 31 more developer resources.'
+  50heads'' developer surface includes CLI, authentication, support, pricing, engineering blog, getting-started guide, API reference, and 32 more developer resources.'
 plans:
 - name: 50heads Plans Pricing
   plan_count: 6
   slug: 50heads-com-plans-pricing
-random_paper: 20
+random_paper: 2
 score:
   band: strong
-  composite: 57.7
+  composite: 58.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -270,22 +276,22 @@ score:
       mean: 15.1
       score: 32.7
       weight: 0.15
-    base: 55.06
+    base: 55.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.7
+    uncapped: 58.2
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 53.3
     catalog_earned_first_party: 12.0
     catalog_gap: 61.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.5
   facets:
     access_clarity: 93.6
     contract_governance: 8.3
     contract_quality: 39.0
-    developer_ergonomics: 61.9
+    developer_ergonomics: 64.4
     discoverability: 85.7
     operational_transparency: 35.7
   needs_work:
@@ -294,7 +300,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.4
+  previous_composite: 57.7
   provenance:
     conformance: derived
     mcp: derived
@@ -304,13 +310,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/50heads-com/50heads-com-2026-12-08T090700.png
 security:
 - kind: authentication
   name: 50heads Authentication

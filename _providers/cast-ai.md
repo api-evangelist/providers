@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,16 +33,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-11-28'
+  score: 38.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -136,7 +138,7 @@ apis:
   description: Manage workload optimization settings, view workload recommendations, and configure workload autoscaling.
   name: CAST AI Workload Optimization API
   slug: cast-ai-workload-optimization-api
-artifact_total: 103
+artifact_total: 109
 collections:
 - collection_type: postman
   name: CAST AI Kubernetes Cost Optimization AI Enabler API
@@ -244,6 +246,99 @@ collections:
   name: CAST AI Kubernetes Cost Optimization AI Enabler Workload Optimization API
   slug: open-cast-ai-workload-optimization-api
 common:
+- group: design
+  href: https://artifacts.apis.io/cast-ai/rules/cast-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cast-ai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cast-ai/rules/cast-ai-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cast-ai-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cast-ai/vocabulary/cast-ai-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/cast-ai-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/cast-ai/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/cast-ai/data-model/cast-ai-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/cast-ai-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/cast-ai/changelog/cast-ai-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/cast-ai-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.cast.ai/
+- group: design
+  href: https://artifacts.apis.io/cast-ai/errors/cast-ai-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/cast-ai-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/cast-ai/conformance/cast-ai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/cast-ai-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/cast-ai/llms/cast-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/cast-ai-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/cast-ai/mcp/cast-ai-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/cast-ai-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/cast-ai/well-known/cast-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/cast-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/cast-ai/hosts/cast-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cast-ai-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/cast-ai/integrations/cast-ai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/cast-ai-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/cast-ai/vendors/cast-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cast-ai-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/cast-ai/packages/cast-ai-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/cast-ai-packages.yml
+- group: build
+  href: https://artifacts.apis.io/cast-ai/packages/cast-ai-packages.yml
+  title: ''
+  type: Packages
+  url: packages/cast-ai-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://cast.ai/newsroom/
+- group: auth
+  href: https://artifacts.apis.io/cast-ai/security/cast-ai-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/cast-ai-trust-center.yml
 - group: commercial
   href: https://artifacts.apis.io/cast-ai/plans/cast-ai-plans-pricing.yml
   title: ''
@@ -325,16 +420,8 @@ common:
   url: https://cast.ai/partners/
 - group: operate
   title: ''
-  type: Support
-  url: https://cast.ai/support/
-- group: operate
-  title: ''
   type: StatusPage
   url: https://status.cast.ai/
-- group: auth
-  title: ''
-  type: SecurityPolicy
-  url: https://cast.ai/security/
 - group: commercial
   title: ''
   type: TermsOfService
@@ -382,6 +469,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/cast-ai-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/castai/k8s-ai-workshop
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/castai/kimchi-workshop
 created: '2024-07-02'
 description: CAST AI is an Application Performance Automation (APA) platform for Kubernetes that automates cost optimization, autoscaling, workload rightsizing, GPU/LLM workload placement, spot instance selection, and security posture analysis. The platform works across AWS, GCP, Azure, Oracle Cloud, IBM Cloud, AliCloud and on-premises distributions (EKS, GKE, AKS, OpenShift, Rancher, kOps). Everything available in the console UI is also accessible via the REST API at api.cast.ai.
 features:
@@ -456,15 +551,15 @@ network: true
 overview: 'CAST AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including AI Enabler API, Allocation Groups API, Autoscaler API, and 14 more. Tagged areas include Auto-Scaling, Cloud Infrastructure, Cost Optimization, DevOps, and FinOps.
 
 
-  The CAST AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The CAST AI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  CAST AI''s developer surface includes authentication, documentation, getting-started guide, changelog, pricing, engineering blog, support, and 25 more developer resources.'
+  CAST AI''s developer surface includes changelog, authentication, documentation, getting-started guide, pricing, engineering blog, GitHub presence, and 44 more developer resources.'
 plans:
 - name: CAST AI Plans Pricing
   plan_count: 0
   slug: cast-ai-plans-pricing
-random_paper: 24
+random_paper: 2
 rate_limits:
 - limit_count: 5
   name: CAST AI Rate Limits
@@ -481,16 +576,28 @@ rules:
     info: 2
     warn: 3
   slug: cast-ai-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: CAST AI API Rules
+  rule_count: 62
+  severity_counts:
+    error: 58
+    hint: 0
+    info: 1
+    warn: 3
+  slug: cast-ai-rules
 score:
-  band: developing
-  composite: 50.5
+  band: strong
+  composite: 54.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.26
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 23.5
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -498,41 +605,43 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 47.55
+    base: 52.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.47
+    uncapped: 54.83
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 57.3
+    artifact_dirs: 41
+    catalog_earned: 59.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.8
+    catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.3
   facets:
-    access_clarity: 36.2
-    contract_governance: 9.8
+    access_clarity: 48.9
+    contract_governance: 22.0
     contract_quality: 68.5
-    developer_ergonomics: 36.9
-    discoverability: 75.0
-    operational_transparency: 54.8
+    developer_ergonomics: 44.8
+    discoverability: 76.7
+    operational_transparency: 45.2
   previous_composite: 50.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 17
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 23.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -547,6 +656,20 @@ security:
   name: CAST AI Domain Security
   slug: cast-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: trust-center
+  name: CAST AI Trust Center
+  slug: cast-ai-trust-center
+  summary_line: SOC 2, ISO 27001, PCI DSS
+skill_count: 4
+skills:
+- name: cast-ai-drain-and-delete-node
+  slug: cast-ai-drain-and-delete-node
+- name: cast-ai-node-configuration-management
+  slug: cast-ai-node-configuration-management
+- name: cast-ai-node-templates-crud
+  slug: cast-ai-node-templates-crud
+- name: cast-ai-scheduled-rebalancing
+  slug: cast-ai-scheduled-rebalancing
 slug: cast-ai
 tags:
 - Auto-Scaling

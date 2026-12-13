@@ -35,6 +35,11 @@ apis:
   slug: enrolvo-com-mcp-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/enrolvo-com/capabilities/enrolvo-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/enrolvo-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/enrolvo-com/agentic-access/enrolvo-com-agentic-access.yml
   title: ''
@@ -167,12 +172,12 @@ overview: 'Enrolvo publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Enrolvo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Enrolvo''s developer surface includes support, pricing, authentication, and 21 more developer resources.'
+  Enrolvo''s developer surface includes support, pricing, authentication, and 22 more developer resources.'
 plans:
 - name: Enrolvo Plans Pricing
   plan_count: 2
   slug: enrolvo-com-plans-pricing
-random_paper: 19
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 90

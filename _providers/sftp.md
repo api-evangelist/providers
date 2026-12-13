@@ -18,7 +18,7 @@ name: SFTP
 nav: Providers
 network: true
 overview: SFTP is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include SFTP.
-random_paper: 3
+random_paper: 25
 slug: sftp
 tags:
 - SFTP

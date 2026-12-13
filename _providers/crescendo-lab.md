@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,14 +48,22 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.7
-  scored_at: '2026-11-28'
+  score: 43.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://sms.cresclab.com/api
   baseurl_source: declared
   description: Bulk (1-to-many) SMS. Small batches dispatch inline; >30 recipients queue asynchronously.
   name: Crescendo Lab Broadcast API
+  phrasing_intents:
+  - id: createBroadcast
+    intent: Send a 1-to-many SMS broadcast
+    question: How do I send the same text to many recipients at once?
+  - id: listBroadcasts
+    intent: List SMS broadcasts with delivery stats
+    question: Which SMS broadcasts have I sent and how many were delivered or failed?
+  phrasing_ops: 2
   slug: crescendo-lab-broadcast-api
 - baseURL: https://sms.cresclab.com/api
   baseurl_source: declared
@@ -64,11 +74,39 @@ apis:
   baseurl_source: declared
   description: Transactional (1-to-1) SMS send + status.
   name: Crescendo Lab SMS API
+  phrasing_intents:
+  - id: sendSms
+    intent: Send a transactional SMS
+    question: How do I send a one-off OTP or order reminder to a customer by SMS?
+  - id: getSms
+    intent: Check a transactional SMS status
+    question: Has a transactional SMS I sent been delivered or failed?
+  - id: listSms
+    intent: List recent transactional SMS messages
+    question: What transactional SMS messages did I send recently?
+  - id: smsByTeam
+    intent: Report SMS volume and cost per team
+    question: How much SMS volume and cost does each team in my account generate?
+  - id: getMetrics
+    intent: Get daily SMS volume and delivery metrics
+    question: What is my daily SMS volume and delivery rate?
+  phrasing_ops: 5
   slug: crescendo-lab-sms-api
 - baseURL: https://sms.cresclab.com/api
   baseurl_source: declared
   description: Cost-attribution teams. Tag sends with a team to see which team sent/spent how much (shared wallet — reporting only, not a wallet split).
   name: Crescendo Lab Teams API
+  phrasing_intents:
+  - id: listTeams
+    intent: List cost-attribution teams
+    question: Which SMS cost-attribution teams exist in my account?
+  - id: createTeam
+    intent: Create a cost-attribution team
+    question: How do I create a team for attributing SMS spend?
+  - id: deleteTeam
+    intent: Archive a cost-attribution team
+    question: How do I archive a team without losing its usage history?
+  phrasing_ops: 3
   slug: crescendo-lab-teams-api
 - baseURL: https://sms.cresclab.com/api
   baseurl_source: declared
@@ -279,7 +317,7 @@ plans:
 - name: Crescendo Lab Price Estimates
   plan_count: 0
   slug: crescendo-lab-price-estimates
-random_paper: 24
+random_paper: 10
 rate_limits:
 - limit_count: 2
   name: Crescendo Lab Rate Limits
@@ -314,9 +352,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.95
+    base: 59.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.56
+    uncapped: 57.64
   coverage:
     artifact_dirs: 39
     catalog_earned: 64.5
@@ -329,7 +367,7 @@ score:
     access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 55.0
-    developer_ergonomics: 80.4
+    developer_ergonomics: 80.8
     discoverability: 71.7
     operational_transparency: 31.0
   jurisdiction:
@@ -355,8 +393,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 15.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.8
-  scored_at: '2026-11-28'
+  score: 42.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -111,7 +113,7 @@ apis:
   description: The Parse Text API from AnyCutlist — 1 operation(s) for parse text.
   name: AnyCutlist Parse Text API
   slug: anycutlist-com-parse-text-api
-artifact_total: 21
+artifact_total: 20
 common:
 - group: other
   href: https://artifacts.apis.io/anycutlist-com/capabilities/anycutlist-com-capability-edges.yml
@@ -315,21 +317,16 @@ rules:
     info: 1
     warn: 1
   slug: anycutlist-com-rules
-scopes:
-- name: AnyCutlist Scopes
-  scope_count: 0
-  slug: anycutlist-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 57.0
+  composite: 55.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 1.97
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 28.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -337,22 +334,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.42
+    base: 54.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.04
+    uncapped: 55.38
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: -1.6
   facets:
     access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 56.6
-    developer_ergonomics: 63.6
+    developer_ergonomics: 62.1
     discoverability: 83.9
     operational_transparency: 9.5
   jurisdiction:
@@ -368,7 +365,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.8
+  previous_composite: 57.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -384,13 +381,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 28.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/anycutlist-com/anycutlist-com-2026-12-08T192339.png
 security:
 - kind: authentication
   name: AnyCutlist Authentication

@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.9
-  scored_at: '2026-11-28'
+  score: 36.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: GraphQL API for retrieving workspace and user metadata — replays/recordings, team members, and comments on a replay. POST queries to the endpoint with a Replay API key as a bearer token.
@@ -228,6 +230,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/replay-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/replayio/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/replayio/plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.replay.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://replay.io/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: Replay is an AI-native QA and time-travel debugging platform for web applications. Replay QA autonomously explores a web app, records every session in a deterministic Replay Browser, finds real bugs, and hands a coding agent the root cause and a suggested fix. The recording is a time-travel database of everything that happened in the browser — sources, console, network, DOM, React renders — inspectable after the fact without reproducing the bug locally. Replay exposes this programmatically through a GraphQL API, a WebSocket Replay Protocol, a published Model Context Protocol (MCP) server for agent debugging, a CLI (replayio), and Playwright/Cypress recording integrations. Backed by a16z and Version One Ventures.
 finops:
@@ -251,7 +269,7 @@ network: true
 overview: 'Replay is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Debugging, Testing, Quality Assurance, and Developer Tools.
 
 
-  Replay''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 31 more developer resources.'
+  Replay''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 35 more developer resources.'
 plans:
 - name: Replay Plans Pricing
   plan_count: 5
@@ -259,10 +277,10 @@ plans:
 - name: Replay Price Estimates
   plan_count: 0
   slug: replay-price-estimates
-random_paper: 3
+random_paper: 9
 score:
   band: developing
-  composite: 52.7
+  composite: 52.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -271,9 +289,9 @@ score:
       mean: 15.1
       score: 32.7
       weight: 0.15
-    base: 50.05
+    base: 50.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.69
+    uncapped: 52.79
   coverage:
     artifact_dirs: 28
     catalog_earned: 52.0
@@ -281,12 +299,12 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 100.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 78.6
+    developer_ergonomics: 79.1
     discoverability: 75.0
     operational_transparency: 35.7
   previous_composite: 52.7
@@ -300,8 +318,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

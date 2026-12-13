@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 66.3
-  scored_at: '2026-11-28'
+  score: 67.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -59,26 +61,57 @@ apis:
   baseurl_source: declared
   description: Information about your account API credits quota
   name: WebScraping.AI Account API
+  phrasing_intents:
+  - id: account
+    intent: Check my account quota and billing
+    question: How many API credits are left on my account?
+  phrasing_ops: 1
   slug: webscraping-ai-account-api
 - baseURL: https://api.webscraping.ai
   baseurl_source: declared
   description: Analyze web pages using LLMs
   name: WebScraping.AI AI API
+  phrasing_intents:
+  - id: getQuestion
+    intent: Answer a question about a web page
+    question: Can I ask an LLM to answer a question about a page's content?
+  - id: getFields
+    intent: Extract structured fields from a web page
+    question: Can I pull structured data out of a page with an LLM?
+  phrasing_ops: 2
   slug: webscraping-ai-ai-api
 - baseURL: https://api.webscraping.ai
   baseurl_source: declared
   description: Get full HTML content of pages using proxies and Chromium JS rendering
   name: WebScraping.AI HTML API
+  phrasing_intents:
+  - id: getHTML
+    intent: Get a page's raw HTML
+    question: How do I fetch the full HTML of a JavaScript-rendered page?
+  phrasing_ops: 1
   slug: webscraping-ai-html-api
 - baseURL: https://api.webscraping.ai
   baseurl_source: declared
   description: Get HTML content of selected page areas (like price, search results, page title, etc.)
   name: WebScraping.AI Selected HTML API
+  phrasing_intents:
+  - id: getSelected
+    intent: Extract HTML from one CSS selector on a page
+    question: How do I pull the HTML of a single element on a page by its CSS selector?
+  - id: getSelectedMultiple
+    intent: Extract HTML from several page areas
+    question: How do I pull the HTML of specific sections, like price and availability, from a product page?
+  phrasing_ops: 2
   slug: webscraping-ai-selected-html-api
 - baseURL: https://api.webscraping.ai
   baseurl_source: declared
   description: Get visible text of pages using proxies and Chromium JS rendering
   name: WebScraping.AI Text API
+  phrasing_intents:
+  - id: getText
+    intent: Convert a webpage to clean Markdown
+    question: How do I turn a URL into clean Markdown with headings and lists?
+  phrasing_ops: 1
   slug: webscraping-ai-text-api
 artifact_total: 21
 collections:
@@ -300,6 +333,14 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/webscraping-ai-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/webscraping-ai/webscraping-ai-cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://webscraping.ai/.well-known/agent-skills/index.json
 created: '2026-05-28'
 description: WebScraping.AI is a web scraping API that returns the rendered HTML, visible text, CSS-selected fragments, or LLM-extracted structured data of any URL, so callers do not have to operate their own scraping infrastructure. The service handles headless Chromium JavaScript rendering, rotating datacenter, residential and stealth proxies, CAPTCHA solving and geotargeting. Seven read-only GET operations on api.webscraping.ai are documented in a published OpenAPI 3.1.0 specification, authenticated with an api_key query parameter, metered in credits and bounded by a per-plan ceiling on concurrent requests. The same capabilities are reachable as a hosted OAuth-protected MCP server for AI assistants, an HTTP proxy front-end for existing scraping tools, an official CLI that ships an installable agent skill, and first-party SDKs for Python, JavaScript, PHP, Ruby, Go, Java and .NET.
 finops:
@@ -326,7 +367,7 @@ overview: 'WebScraping.AI publishes 1 API contract, indexed on the [APIs.io](htt
   The WebScraping.AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  WebScraping.AI''s developer surface includes authentication, CLI, sandbox, documentation, API reference, getting-started guide, developer console, and 37 more developer resources.'
+  WebScraping.AI''s developer surface includes authentication, CLI, sandbox, documentation, API reference, getting-started guide, developer console, and 39 more developer resources.'
 plans:
 - name: WebScraping.AI Plans
   plan_count: 5
@@ -334,7 +375,7 @@ plans:
 - name: WebScraping.AI Price Estimates
   plan_count: 0
   slug: webscraping-ai-price-estimates
-random_paper: 16
+random_paper: 20
 rate_limits:
 - limit_count: 4
   name: WebScraping.AI Rate Limits
@@ -354,7 +395,7 @@ rules:
   slug: webscraping-ai-rules
 score:
   band: strong
-  composite: 62.5
+  composite: 63.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -363,22 +404,22 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 62.16
+    base: 63.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.49
+    uncapped: 63.4
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.9
   facets:
     access_clarity: 76.6
     contract_governance: 18.2
-    contract_quality: 55.3
-    developer_ergonomics: 85.7
+    contract_quality: 58.7
+    developer_ergonomics: 86.0
     discoverability: 75.0
     operational_transparency: 47.6
   previous_composite: 62.5
@@ -386,7 +427,7 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 5
@@ -398,8 +439,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

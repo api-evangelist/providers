@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,49 +44,149 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-28'
+  score: 34.8
+  scored_at: '2026-12-12'
 api_count: 30
 apis:
 - baseURL: https://api.squared.ai/api/v1/
   baseurl_source: declared
   description: The Catalogs API from AI Squared — 2 operation(s) for catalogs.
   name: AI Squared Catalogs API
+  phrasing_intents:
+  - id: createCatalog
+    intent: Create a data catalog
+    question: How do I create a new catalog to organize my data?
+  - id: updateCatalog
+    intent: Update a data catalog
+    question: How do I rename or change an existing catalog?
+  phrasing_ops: 2
   slug: ai-squared-catalogs-api
 - baseURL: https://api.squared.ai/api/v1/
   baseurl_source: declared
   description: The Connector Definitions API from AI Squared — 3 operation(s) for connector definitions.
   name: AI Squared Connector Definitions API
+  phrasing_intents:
+  - id: postApiV1ConnectorDefinitionsCheckConnection
+    intent: Test a connector definition's connection
+    question: How do I test that a connector definition can actually connect?
+  - id: getApiV1ConnectorDefinitionsByConnectorName
+    intent: Get a connector definition by name
+    question: What does a specific connector definition contain?
+  - id: getApiV1ConnectorDefinitions
+    intent: List connector definitions in a category
+    question: Which connectors of a given category are available?
+  phrasing_ops: 3
   slug: ai-squared-connector-definitions-api
 - baseURL: https://api.squared.ai/api/v1/
   baseurl_source: declared
   description: The Connectors API from AI Squared — 4 operation(s) for connectors.
   name: AI Squared Connectors API
+  phrasing_intents:
+  - id: postApiV1Connectors
+    intent: Create a data connector
+    question: How do I add a new data connector?
+  - id: getApiV1Connectors
+    intent: List data connectors
+    question: Which data connectors exist in a given category?
+  - id: deleteApiV1ConnectorsById
+    intent: Delete a data connector
+    question: How do I remove a data connector?
+  - id: getApiV1ConnectorsById
+    intent: Get a data connector
+    question: What are the details of one connector?
+  - id: putApiV1ConnectorsById
+    intent: Update a data connector
+    question: How do I change a connector's settings?
+  - id: getApiV1ConnectorsByIdDiscover
+    intent: Refresh a connector's catalog
+    question: How do I refresh the catalog a connector discovers?
+  - id: postApiV1ConnectorsByIdQuerySource
+    intent: Query a connector's source data
+    question: How do I run a SQL query against a connector's source?
+  phrasing_ops: 7
   slug: ai-squared-connectors-api
 - baseURL: https://api.squared.ai/api/v1/
   baseurl_source: declared
   description: The Models API from AI Squared — 2 operation(s) for models.
   name: AI Squared Models API
+  phrasing_intents:
+  - id: postApiV1Models
+    intent: Create an AI model
+    question: How do I create a new AI model?
+  - id: getApiV1Models
+    intent: List AI models
+    question: Which AI models are available to me?
+  - id: deleteApiV1ModelsById
+    intent: Delete an AI model
+    question: How do I delete an AI model?
+  - id: getApiV1ModelsById
+    intent: Get an AI model
+    question: What are the details of one model?
+  - id: putApiV1ModelsById
+    intent: Update an AI model
+    question: How do I change an existing model's settings?
+  phrasing_ops: 5
   slug: ai-squared-models-api
 - baseURL: https://api.squared.ai/api/v1/
   baseurl_source: declared
   description: The SyncRecords API from AI Squared — 1 operation(s) for syncrecords.
   name: AI Squared Sync Records API
+  phrasing_intents:
+  - id: getSyncRecords
+    intent: List records of a sync run
+    question: Which records were processed in a particular sync run?
+  phrasing_ops: 1
   slug: ai-squared-syncrecords-api
 - baseURL: https://api.squared.ai/api/v1/
   baseurl_source: declared
   description: The SyncRun API from AI Squared — 1 operation(s) for syncrun.
   name: AI Squared Sync Run API
+  phrasing_intents:
+  - id: getSyncRun
+    intent: Get a sync run
+    question: How do I see the status of one sync run?
+  phrasing_ops: 1
   slug: ai-squared-syncrun-api
 - baseURL: https://api.squared.ai/api/v1/
   baseurl_source: declared
   description: The SyncRuns API from AI Squared — 1 operation(s) for syncruns.
   name: AI Squared Sync Runs API
+  phrasing_intents:
+  - id: getSyncRuns
+    intent: List runs of a sync
+    question: What runs have been run on a particular sync?
+  phrasing_ops: 1
   slug: ai-squared-syncruns-api
 - baseURL: https://api.squared.ai/api/v1/
   baseurl_source: declared
   description: The Syncs API from AI Squared — 6 operation(s) for syncs.
   name: AI Squared Syncs API
+  phrasing_intents:
+  - id: createSync
+    intent: Create a sync operation
+    question: How do I set up a new sync operation?
+  - id: listSyncs
+    intent: List sync operations
+    question: Which sync operations have been run on my account?
+  - id: deleteSync
+    intent: Delete a sync operation
+    question: How do I delete a sync operation?
+  - id: showSync
+    intent: Get a sync operation
+    question: What are the details of one sync operation?
+  - id: updateSync
+    intent: Update a sync operation
+    question: Can I change the settings of an existing sync operation?
+  - id: cancelSyncTrigger
+    intent: Cancel a manual sync trigger
+    question: How do I cancel a manual sync trigger?
+  - id: manualSyncTrigger
+    intent: Trigger a manual sync
+    question: How do I kick off a manual sync right now?
+  - id: getConfigurations
+    intent: Get sync configurations
+    question: What configurations are available for my syncs?
+  phrasing_ops: 9
   slug: ai-squared-syncs-api
 artifact_total: 20
 common:
@@ -322,7 +424,7 @@ plans:
 - name: AI Squared Plans Pricing
   plan_count: 3
   slug: ai-squared-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: AI Squared Rate Limits
@@ -342,7 +444,7 @@ rules:
   slug: ai-squared-rules
 score:
   band: strong
-  composite: 60.5
+  composite: 60.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -357,9 +459,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.55
+    base: 58.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.49
+    uncapped: 60.17
   coverage:
     artifact_dirs: 37
     catalog_earned: 64.5
@@ -367,12 +469,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 58.8
-    developer_ergonomics: 71.4
+    developer_ergonomics: 69.8
     discoverability: 80.0
     operational_transparency: 47.6
   previous_composite: 60.5
@@ -391,8 +493,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

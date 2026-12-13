@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.8
-  scored_at: '2026-11-28'
+  score: 34.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -56,111 +58,338 @@ apis:
   baseurl_source: declared
   description: The Admission Agreements (v1) API from August Health — 3 operation(s) for admission agreements (v1).
   name: August Health Admission Agreements (v1) API
+  phrasing_intents:
+  - id: getLatestAdmissionAgreementV1
+    intent: Get a resident's latest admission agreement
+    question: What admission agreement did a resident last sign?
+  - id: getAdmissionAgreementV1
+    intent: Get an admission agreement by snapshot ID
+    question: Can I fetch an admission agreement using its snapshot ID?
+  - id: getAdmissionAgreementPdfV1
+    intent: Download an admission agreement as a PDF
+    question: How do I download a resident's admission agreement as a PDF?
+  phrasing_ops: 3
   slug: august-health-admission-agreements-v1-api
 - baseURL: https://api.augusthealth.com
   baseurl_source: declared
   description: The Assessments (v1) API from August Health — 2 operation(s) for assessments (v1).
   name: August Health Assessments (v1) API
+  phrasing_intents:
+  - id: getLatestAssessmentV1
+    intent: Get the latest internal assessment
+    question: What is the most recent completed internal assessment for a person?
+  - id: getAssessmentV1
+    intent: Get an assessment by snapshot ID
+    question: How do I fetch a specific assessment snapshot?
+  phrasing_ops: 2
   slug: august-health-assessments-v1-api
 - baseURL: https://api.augusthealth.com
   baseurl_source: declared
   description: The Billing (v1) API from August Health — 7 operation(s) for billing (v1).
   name: August Health Billing (v1) API
+  phrasing_intents:
+  - id: recordChargesV1
+    intent: Record one-time charges or credits for residents
+    question: How do I add a one-time charge or credit to a resident's ledger?
+  - id: recordDepositV1
+    intent: Record a collected deposit
+    question: How do I record a deposit of collected payments from a facility?
+  - id: listFacilityBillingSummariesV1
+    intent: List billing summaries for all residents in a facility
+    question: What is each resident's current balance and latest statement at a facility?
+  - id: searchStatementsV1
+    intent: Search a resident's private pay statements
+    question: How do I find a resident's private pay statement for a billing period?
+  - id: getStatementPdfV1
+    intent: Download a resident's statement as a PDF
+    question: How do I get the PDF of an issued statement for a resident?
+  - id: getBillingSummaryV1
+    intent: Get a resident's billing summary
+    question: What is a resident's current balance and payer contacts?
+  - id: listResidentBillingTransactionsV1
+    intent: List a resident's billing transactions
+    question: What payments and charges has a resident had?
+  phrasing_ops: 7
   slug: august-health-billing-v1-api
 - baseURL: https://api.augusthealth.com
   baseurl_source: declared
   description: The Care (v1) API from August Health — 4 operation(s) for care (v1).
   name: August Health Care (v1) API
+  phrasing_intents:
+  - id: listRoutineAdministrationsV1
+    intent: List a person's routine meds for a shift
+    question: What medications were charted for a person on a shift?
+  - id: bulkChartRoutineAdministrationsV1
+    intent: Chart a batch of routine administrations for a person
+    question: How do I chart several routine medications for a person at once?
+  - id: listPrnCareCategoriesV1
+    intent: List PRN care categories at a facility
+    question: What PRN (as-needed) care categories are available at a facility?
+  - id: listFacilityRoutineAdministrationsV1
+    intent: List a facility's scheduled administrations for a shift
+    question: Which residents at a facility had scheduled medications on a shift?
+  phrasing_ops: 4
   slug: august-health-care-v1-api
 - baseURL: https://api.augusthealth.com
   baseurl_source: declared
   description: The Census (v1) API from August Health — 2 operation(s) for census (v1).
   name: August Health Census (v1) API
+  phrasing_intents:
+  - id: listCensusV1
+    intent: List census residents in a facility
+    question: Who are the residents in a care facility, by census?
+  - id: getCensusPersonV1
+    intent: Get one census resident
+    question: What demographic info is on file for a specific census resident?
+  phrasing_ops: 2
   slug: august-health-census-v1-api
 - baseURL: https://api.augusthealth.com
   baseurl_source: declared
   description: The Contacts (v1) API from August Health — 3 operation(s) for contacts (v1).
   name: August Health Contacts (v1) API
+  phrasing_intents:
+  - id: createContactV1
+    intent: Add a contact to a person
+    question: How do I add a doctor or family member as a contact for a patient?
+  - id: listContactsV1
+    intent: List a person's contacts
+    question: Who are the contacts on file for a patient?
+  - id: getContactV1
+    intent: Get a contact
+    question: What are the details of one specific contact?
+  - id: setResponsiblePersonV1
+    intent: Make a contact the responsible person
+    question: How do I designate a contact as the responsible person for a patient?
+  phrasing_ops: 4
   slug: august-health-contacts-v1-api
 - baseURL: https://api.augusthealth.com
   baseurl_source: declared
   description: The Facilities (v1) API from August Health — 2 operation(s) for facilities (v1).
   name: August Health Facilities (v1) API
+  phrasing_intents:
+  - id: listFacilitiesV1
+    intent: List facilities in an organization
+    question: Which facilities does the current user have access to in an organization?
+  - id: listRoomsV1
+    intent: List rooms and beds in a facility
+    question: What rooms and beds are configured at a facility?
+  phrasing_ops: 2
   slug: august-health-facilities-v1-api
 - baseURL: https://api.augusthealth.com
   baseurl_source: declared
   description: The Immunizations (v1) API from August Health — 2 operation(s) for immunizations (v1).
   name: August Health Immunizations (v1) API
+  phrasing_intents:
+  - id: listImmunizationsV1
+    intent: List a resident's immunizations
+    question: What vaccines has a resident received?
+  - id: getImmunizationV1
+    intent: Get one immunization
+    question: How do I look up a single vaccine on a resident's record?
+  phrasing_ops: 2
   slug: august-health-immunizations-v1-api
 - baseURL: https://api.augusthealth.com
   baseurl_source: declared
   description: The Incidents (v1) API from August Health — 3 operation(s) for incidents (v1).
   name: August Health Incidents (v1) API
+  phrasing_intents:
+  - id: listFacilityIncidentsV1
+    intent: List incidents and notes for a facility
+    question: What incidents and notes have been logged for all residents at a facility?
+  - id: createIncidentV1
+    intent: Log an incident for a resident
+    question: How do I log a new incident for a resident?
+  - id: listPersonIncidentsV1
+    intent: List incidents and notes for a person
+    question: What incidents and notes have been created for a person at a facility?
+  - id: getIncidentV1
+    intent: Get an incident
+    question: How do I read one incident for a resident?
+  - id: updateIncidentV1
+    intent: Update an incident
+    question: Can I edit an incident that was already logged?
+  phrasing_ops: 5
   slug: august-health-incidents-v1-api
 - baseURL: https://api.augusthealth.com
   baseurl_source: declared
   description: The Med Passes (v1) API from August Health — 1 operation(s) for med passes (v1).
   name: August Health Med Passes (v1) API
+  phrasing_intents:
+  - id: listMedPassesV1
+    intent: List a facility's medical passes
+    question: Which medical passes are issued to a facility?
+  phrasing_ops: 1
   slug: august-health-med-passes-v1-api
 - baseURL: https://api.augusthealth.com
   baseurl_source: declared
   description: The Medication Administrations (v1) API from August Health — 2 operation(s) for medication administrations (v1).
   name: August Health Medication Administrations (v1) API
+  phrasing_intents:
+  - id: listFacilityMedicationAdministrationsV1
+    intent: List medication administrations for a facility
+    question: How do I see all medication administrations for every resident at a facility on a med pass date?
+  - id: listPersonMedicationAdministrationsV1
+    intent: List medication administrations for a resident
+    question: What medications were given to a specific resident on a med pass date?
+  phrasing_ops: 2
   slug: august-health-medication-administrations-v1-api
 - baseURL: https://api.augusthealth.com
   baseurl_source: declared
   description: The Medication Orders (v1) API from August Health — 2 operation(s) for medication orders (v1).
   name: August Health Medication Orders (v1) API
+  phrasing_intents:
+  - id: listFacilityMedicationOrdersV1
+    intent: List medication orders for all residents
+    question: What medications have been ordered for every resident at a facility?
+  - id: listPersonMedicationOrdersV1
+    intent: List medication orders for one person
+    question: What medications has a specific resident been prescribed?
+  phrasing_ops: 2
   slug: august-health-medication-orders-v1-api
 - baseURL: https://api.augusthealth.com
   baseurl_source: declared
   description: The Occupancy (v1) API from August Health — 4 operation(s) for occupancy (v1).
   name: August Health Occupancy (v1) API
+  phrasing_intents:
+  - id: getFacilityAdmissionHistoryV1
+    intent: List admission and discharge history for a facility
+    question: What admission and discharge history exists for every resident in a facility?
+  - id: getFacilityBedAssignmentHistoryV1
+    intent: List bed assignment history for a facility
+    question: Which beds have been assigned to residents across a facility?
+  - id: getAdmissionHistoryV1
+    intent: Get one resident's admission and discharge history
+    question: When did a specific resident get admitted and discharged at a facility?
+  - id: listBedAssignmentsV1
+    intent: List one resident's bed assignment history
+    question: Which beds has a specific resident been assigned to?
+  phrasing_ops: 4
   slug: august-health-occupancy-v1-api
 - baseURL: https://api.augusthealth.com
   baseurl_source: declared
   description: The Organizations (v1) API from August Health — 1 operation(s) for organizations (v1).
   name: August Health Organizations (v1) API
+  phrasing_intents:
+  - id: listOrganizationsV1
+    intent: List organizations I can see
+    question: Which organizations are visible to my user?
+  phrasing_ops: 1
   slug: august-health-organizations-v1-api
 - baseURL: https://api.augusthealth.com
   baseurl_source: declared
   description: The Residents (v1) API from August Health — 6 operation(s) for residents (v1).
   name: August Health Residents (v1) API
+  phrasing_intents:
+  - id: createPersonV1
+    intent: Admit a resident to a facility
+    question: How do I admit a new resident to a facility?
+  - id: listPeopleV1
+    intent: List residents in a facility
+    question: Which residents are in a particular facility?
+  - id: getPersonV1
+    intent: Get a resident's profile
+    question: What are the details of one resident in a facility?
+  - id: patchPersonV1
+    intent: Update a resident's profile
+    question: How do I update a resident's address or allergies?
+  - id: getPersonProfilePhotoV1
+    intent: Get a resident's profile photo
+    question: What does a resident look like?
+  - id: createResidentBiographyV1
+    intent: Add a resident biography
+    question: How do I write a biography for a resident?
+  - id: extractResidentBiographyV1
+    intent: Extract a resident biography from text
+    question: Can I turn a free-text biography into structured resident data?
+  - id: getLatestResidentBiographyV1
+    intent: Get the latest resident biography
+    question: What is the most recent biography on file for a resident?
+  phrasing_ops: 8
   slug: august-health-residents-v1-api
 - baseURL: https://api.augusthealth.com
   baseurl_source: declared
   description: The Shifts (v1) API from August Health — 1 operation(s) for shifts (v1).
   name: August Health Shifts (v1) API
+  phrasing_intents:
+  - id: listShiftsV1
+    intent: List shifts at a facility
+    question: What shifts are scheduled at a facility?
+  phrasing_ops: 1
   slug: august-health-shifts-v1-api
 - baseURL: https://api.augusthealth.com
   baseurl_source: declared
   description: The Tasks (v1) API from August Health — 1 operation(s) for tasks (v1).
   name: August Health Tasks (v1) API
+  phrasing_intents:
+  - id: listTasksV1
+    intent: List a person's tasks
+    question: What tasks are assigned to a person at a facility?
+  phrasing_ops: 1
   slug: august-health-tasks-v1-api
 - baseURL: https://api.augusthealth.com
   baseurl_source: declared
   description: The Tokens (v1) API from August Health — 1 operation(s) for tokens (v1).
   name: August Health Tokens (v1) API
+  phrasing_intents:
+  - id: createTokenV1
+    intent: Create an API token for programmatic access
+    question: How do I get a programmatic API token for my August Health account?
+  phrasing_ops: 1
   slug: august-health-tokens-v1-api
 - baseURL: https://api.augusthealth.com
   baseurl_source: declared
   description: The Users (v1) API from August Health — 1 operation(s) for users (v1).
   name: August Health Users (v1) API
+  phrasing_intents:
+  - id: listUsersV1
+    intent: List staff users in an organization
+    question: Who are the staff members in my organization?
+  phrasing_ops: 1
   slug: august-health-users-v1-api
 - baseURL: https://api.augusthealth.com
   baseurl_source: declared
   description: The Visitor Logs (v1) API from August Health — 2 operation(s) for visitor logs (v1).
   name: August Health Visitor Logs (v1) API
+  phrasing_intents:
+  - id: listVisitorLogsV1
+    intent: List a resident's visitor log entries
+    question: Who visited a resident at a facility and when?
+  - id: createVisitorLogV1
+    intent: Record a visitor's sign-in
+    question: How do I record a visitor's visit at a senior living facility?
+  - id: deleteVisitorLogV1
+    intent: Delete a visitor log entry
+    question: Can I remove a visitor log entry without deleting the resident's record?
+  phrasing_ops: 3
   slug: august-health-visitor-logs-v1-api
 - baseURL: https://api.augusthealth.com
   baseurl_source: declared
   description: The Vitals (v1) API from August Health — 2 operation(s) for vitals (v1).
   name: August Health Vitals (v1) API
+  phrasing_intents:
+  - id: createVitalV1
+    intent: Record a resident's vital measurement
+    question: How do I record a blood pressure or temperature reading for a resident?
+  - id: listVitalsV1
+    intent: List a resident's vital measurements
+    question: What vital signs has a resident taken, newest first?
+  - id: getVitalV1
+    intent: Get one resident vital measurement
+    question: What were the values on a specific vital reading for a resident?
+  - id: updateVitalV1
+    intent: Update a resident vital measurement
+    question: Can I correct the recorded time on a vital reading?
+  phrasing_ops: 4
   slug: august-health-vitals-v1-api
 - baseURL: https://api.augusthealth.com
   baseurl_source: declared
   description: The Webhooks (v1) API from August Health — 1 operation(s) for webhooks (v1).
   name: August Health Webhooks (v1) API
+  phrasing_intents:
+  - id: createWebhooksPortalAccessUrlV1
+    intent: Get a link to the webhooks portal
+    question: How do I get a temporary link to the webhooks application portal?
+  phrasing_ops: 1
   slug: august-health-webhooks-v1-api
 artifact_total: 75
 asyncapis:
@@ -507,7 +736,7 @@ overview: 'August Health publishes 1 API contract, indexed on the [APIs.io](http
 
 
   August Health''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, and 36 more developer resources.'
-random_paper: 14
+random_paper: 24
 rate_limits:
 - limit_count: 1
   name: August Health Rate Limits
@@ -527,7 +756,7 @@ rules:
   slug: august-health-rules
 score:
   band: strong
-  composite: 62.5
+  composite: 62.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -542,22 +771,22 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 58.27
+    base: 58.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.46
+    uncapped: 62.2
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 44.7
     contract_governance: 35.6
     contract_quality: 77.1
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 75.0
     operational_transparency: 50.0
   previous_composite: 62.5
@@ -581,8 +810,8 @@ score:
     regime: Health
     regime_id: health
     score: 18.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

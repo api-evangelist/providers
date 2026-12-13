@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,10 +42,29 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
-api_count: 0
-artifact_total: 2
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: Digital Feeds Program – a closed, partner‑only API for approved feed vendors. Documentation is limited to support pages without a public spec.
+  name: Apartments.com API
+  slug: apartmentscom-api
+artifact_total: 3
 common:
+- group: other
+  href: https://artifacts.apis.io/apartments-com/hosts/apartments-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/apartments-com-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/apartments-com/integrations/apartments-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/apartments-com-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/apartments-com/vendors/apartments-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/apartments-com-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/apartments-com/security/apartments-com-domain-security.yml
   title: ''
@@ -54,16 +75,6 @@ common:
   title: ''
   type: Conformance
   url: conformance/apartments-com-conformance.yml
-- group: build
-  href: https://artifacts.apis.io/apartments-com/packages/apartments-com-packages.yml
-  title: ''
-  type: Packages
-  url: packages/apartments-com-packages.yml
-- group: agent
-  href: https://artifacts.apis.io/apartments-com/llms/apartments-com-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/apartments-com-llms.txt
 - group: company
   title: ''
   type: Website
@@ -156,6 +167,18 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/apartmentscom/
+coverage:
+  checked: '2026-12-06'
+  detail: Main site blocks bots (403) and API hosts return 403; the renterhelp support page returns HTML without a discoverable spec.
+  evidence:
+  - status: 403
+    url: https://www.apartments.com
+  - status: 403
+    url: https://api.apartments.com/openapi.json
+  - status: 200
+    url: https://renterhelp.apartments.com/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-26'
 description: 'Apartments.com is the largest United States rental-listings marketplace, owned by CoStar Group since its 2014 acquisition and operated from Arlington, Virginia as the anchor of the Apartments.com Network — a group of consumer rental sites that also includes ApartmentFinder.com, ApartmentHomeLiving.com, ForRent.com, ForRentUniversity.com, WestsideRentals.com, Apartamentos.com, After55.com and CorporateHousing.com. It sits on the demand side of the US residential value chain as an Internet Listing Service (ILS): apartment owners and property managers buy advertising, and their inventory, availability, pricing, media, concessions and fee data flows in from property management systems (Yardi, RealPage, Entrata, MRI, AppFolio, ResMan, Rent Manager, Funnel, EliseAI and others) rather than from any public API, while leads flow back out to the advertiser''s CRM. Its API posture is closed. Apartments.com publishes no developer portal, no OpenAPI or OData $metadata contract, no SDK,
   no webhooks and no Postman collection; developer.apartments.com, developers.apartments.com and docs.apartments.com do not resolve in DNS, and api.apartments.com resolves only to the same Akamai edge that returns HTTP 403 Access Denied to every non-browser request, including robots.txt. The one documented machine-to-machine seam is the Digital Feeds Program — an approval-and-contract path in which an approved third-party feed vendor syndicates a paying advertiser''s listings into Apartments.com over FTP using an XML listings feed whose specification guide is available only on request to Feeds@apartments.com. A second inbound seam lets licensed agents opt in to rental-listing syndication through their own MLS (Bright MLS, ARMLS, REcolorado, OneKey MLS, SmartMLS, NorthstarMLS, MLS PIN, Garden State MLS, New Jersey MLS and Aspen Glenwood MLS are documented), which requires MLS membership. On RESO, the honest reading is absence rather than "certified but unreachable": Apartments.com does not
@@ -166,14 +189,14 @@ modified: '2026-07-26'
 name: Apartments.com
 nav: Providers
 network: true
-overview: 'Apartments.com is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Real Estate, United States, Rentals, Property Listings, and Multifamily.
+overview: 'Apartments.com is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Real Estate, United States, Rentals, Property Listings, and Multifamily.
 
 
-  Apartments.com''s developer surface includes support, documentation, signup flow, legal docs, YouTube channel, and 22 more developer resources.'
-random_paper: 21
+  Apartments.com''s developer surface includes support, documentation, signup flow, legal docs, YouTube channel, and 23 more developer resources.'
+random_paper: 23
 score:
   band: emerging
-  composite: 15.7
+  composite: 16.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -182,23 +205,23 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 16.03
+    base: 16.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.67
+    uncapped: 16.5
   coverage:
-    artifact_dirs: 10
-    catalog_earned: 27.0
+    artifact_dirs: 14
+    catalog_earned: 32.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 88.0
+    catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.8
   facets:
     access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 14.3
-    discoverability: 48.2
+    developer_ergonomics: 14.0
+    discoverability: 57.1
     operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -210,14 +233,15 @@ score:
   previous_composite: 15.7
   provenance:
     conformance: first-party
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

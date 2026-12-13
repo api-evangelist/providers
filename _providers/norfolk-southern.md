@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 17.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -181,7 +183,7 @@ press:
 - date: ''
   title: Team NS 🤝 AI = A Safer Railroad 🚂 Working together ...
   url: https://www.facebook.com/norfolksouthern/posts/team-ns-ai-a-safer-railroad-working-together-by-combining-cutting-edge-tech-with/1156061903216994/
-random_paper: 6
+random_paper: 16
 rate_limits:
 - limit_count: 1
   name: Norfolk Southern Rate Limits
@@ -210,9 +212,9 @@ score:
       mean: 15.1
       score: 0.0
       weight: 0.15
-    base: 27.78
+    base: 27.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.52
+    uncapped: 25.46
   coverage:
     artifact_dirs: 16
     catalog_earned: 48.5
@@ -225,7 +227,7 @@ score:
     access_clarity: 10.6
     contract_governance: 13.6
     contract_quality: 53.3
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 66.1
     operational_transparency: 9.5
   previous_composite: 25.5
@@ -242,8 +244,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

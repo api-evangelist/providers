@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,12 +32,13 @@ agent_readiness:
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
-    markdown_negotiation: na
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.3
-  scored_at: '2026-11-28'
+  score: 56.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 89
   human_in_the_loop: 0
@@ -752,7 +754,7 @@ arazzos:
 - description: Create a task, place it in a section, and label it with a tag in one triage pass.
   name: Asana Triage and Tag a Task
   slug: asana-triage-and-tag-task-workflow
-artifact_total: 364
+artifact_total: 441
 asyncapis:
 - description: 'The Asana Webhooks Events API delivers real-time event notifications to your application when changes occur on Asana resources. Webhooks use HTTP POST to deliver events to a target URL you configure. '
   name: Asana Webhooks Events API
@@ -960,6 +962,127 @@ collections:
   name: Asana
   slug: open-asana
 common:
+- group: design
+  href: https://artifacts.apis.io/asana/conventions/asana-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/asana-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/asana/lifecycle/asana-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/asana-lifecycle.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.asana.com/reference/ac-api-reference
+- group: operate
+  href: https://artifacts.apis.io/asana/rate-limits/asana-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/asana-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/asana/rules/asana-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/asana-rules.yml
+- group: design
+  href: https://artifacts.apis.io/asana/rules/asana-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/asana-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/asana/rules/asana-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/asana-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/asana/vocabulary/asana-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/asana-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/asana/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/asana/asyncapi/asana-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/asana-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/asana/data-model/asana-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/asana-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/asana/changelog/asana-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/asana-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trustcenter.asana.com/
+- group: design
+  href: https://artifacts.apis.io/asana/errors/asana-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/asana-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/asana/conformance/asana-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/asana-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/asana/overlays/asana-allocations-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/asana-allocations-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/asana/llms/asana-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/asana-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/asana/mcp/asana-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/asana-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/asana/well-known/asana-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/asana-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/asana/hosts/asana-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/asana-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/asana/integrations/asana-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/asana-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/asana/vendors/asana-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/asana-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/asana/packages/asana-packages.yml
+  title: ''
+  type: Packages
+  url: packages/asana-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://asana.com/press
+- group: other
+  title: ''
+  type: Leadership
+  url: https://asana.com/leadership
 - group: commercial
   href: https://artifacts.apis.io/asana/plans/asana-plans-pricing.yml
   title: ''
@@ -1343,6 +1466,20 @@ common:
   title: ''
   type: Attestations
   url: compliance/asana-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/asana/cursor-marketplace-plugin
+coverage:
+  checked: '2026-12-07'
+  detail: OpenAPI URLs on api.asana.com return HTML error pages and the developer docs return HTTP 429, so no spec could be retrieved.
+  evidence:
+  - status: 400
+    url: https://api.asana.com/openapi.json
+  - status: 404
+    url: https://developers.asana.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2023-11-01'
 description: Asana is a web and mobile application designed to help teams organize, track, and manage their work. The Asana API allows developers to programmatically access and integrate Asana's project management capabilities into their applications.
 features:
@@ -1374,6 +1511,9 @@ image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/asana.png
 json_schemas:
 - name: AddCustomFieldSettingRequest
   property_count: 4
+  slug: asana-add-custom-field-setting-request
+- name: AddCustomFieldSettingRequest
+  property_count: 4
   slug: asana-addcustomfieldsettingrequest
 - name: AddFollowersRequest
   property_count: 1
@@ -1392,10 +1532,22 @@ json_schemas:
   slug: asana-allocationresponse
 - name: AsanaNamedResource
   property_count: 3
+  slug: asana-asana-named-resource
+- name: AsanaNamedResource
+  property_count: 3
   slug: asana-asananamedresource
 - name: AsanaResource
   property_count: 2
   slug: asana-asanaresource
+- name: AttachmentCompact
+  property_count: 4
+  slug: asana-attachment-compact
+- name: AttachmentRequest
+  property_count: 6
+  slug: asana-attachment-request
+- name: AttachmentResponse
+  property_count: 12
+  slug: asana-attachment-response
 - name: AttachmentBase
   property_count: 0
   slug: asana-attachmentbase
@@ -1408,6 +1560,9 @@ json_schemas:
 - name: AttachmentResponse
   property_count: 12
   slug: asana-attachmentresponse
+- name: AuditLogEvent
+  property_count: 8
+  slug: asana-audit-log-event
 - name: AuditLogEvent
   property_count: 8
   slug: asana-auditlogevent
@@ -1425,6 +1580,12 @@ json_schemas:
   slug: asana-auditlogeventresource
 - name: BatchRequest
   property_count: 1
+  slug: asana-batch-request
+- name: BatchResponse
+  property_count: 3
+  slug: asana-batch-response
+- name: BatchRequest
+  property_count: 1
   slug: asana-batchrequest
 - name: BatchRequestAction
   property_count: 4
@@ -1438,6 +1599,15 @@ json_schemas:
 - name: CreateTimeTrackingEntryRequest
   property_count: 2
   slug: asana-createtimetrackingentryrequest
+- name: CustomFieldRequest
+  property_count: 24
+  slug: asana-custom-field-request
+- name: CustomFieldResponse
+  property_count: 24
+  slug: asana-custom-field-response
+- name: CustomFieldSettingResponse
+  property_count: 6
+  slug: asana-custom-field-setting-response
 - name: CustomFieldBase
   property_count: 10
   slug: asana-customfieldbase
@@ -1476,7 +1646,19 @@ json_schemas:
   slug: asana-deprecatedportfoliomembershipresponse
 - name: EmptyResponse
   property_count: 0
+  slug: asana-empty-response
+- name: EmptyResponse
+  property_count: 0
   slug: asana-emptyresponse
+- name: EnumOptionInsertRequest
+  property_count: 3
+  slug: asana-enum-option-insert-request
+- name: EnumOptionRequest
+  property_count: 7
+  slug: asana-enum-option-request
+- name: EnumOption
+  property_count: 5
+  slug: asana-enum-option
 - name: EnumOption
   property_count: 5
   slug: asana-enumoption
@@ -1498,6 +1680,33 @@ json_schemas:
 - name: EventResponse
   property_count: 7
   slug: asana-eventresponse
+- name: GoalAddSupportingRelationshipRequest
+  property_count: 4
+  slug: asana-goal-add-supporting-relationship-request
+- name: GoalCompact
+  property_count: 4
+  slug: asana-goal-compact
+- name: GoalMetricCurrentValueRequest
+  property_count: 3
+  slug: asana-goal-metric-current-value-request
+- name: GoalRelationshipCompact
+  property_count: 5
+  slug: asana-goal-relationship-compact
+- name: GoalRelationshipRequest
+  property_count: 6
+  slug: asana-goal-relationship-request
+- name: GoalRelationshipResponse
+  property_count: 6
+  slug: asana-goal-relationship-response
+- name: GoalRemoveSupportingRelationshipRequest
+  property_count: 1
+  slug: asana-goal-remove-supporting-relationship-request
+- name: GoalRequest
+  property_count: 15
+  slug: asana-goal-request
+- name: GoalResponse
+  property_count: 19
+  slug: asana-goal-response
 - name: GoalAddSubgoalRequest
   property_count: 3
   slug: asana-goaladdsubgoalrequest
@@ -1561,6 +1770,9 @@ json_schemas:
 - name: GoalUpdateRequest
   property_count: 1
   slug: asana-goalupdaterequest
+- name: JobResponse
+  property_count: 7
+  slug: asana-job-response
 - name: JobBase
   property_count: 0
   slug: asana-jobbase
@@ -1597,6 +1809,12 @@ json_schemas:
 - name: NextPage
   property_count: 3
   slug: asana-nextpage
+- name: OrganizationExportRequest
+  property_count: 1
+  slug: asana-organization-export-request
+- name: OrganizationExportResponse
+  property_count: 6
+  slug: asana-organization-export-response
 - name: OrganizationExportBase
   property_count: 0
   slug: asana-organizationexportbase
@@ -1609,6 +1827,21 @@ json_schemas:
 - name: OrganizationExportResponse
   property_count: 0
   slug: asana-organizationexportresponse
+- name: PortfolioAddItemRequest
+  property_count: 3
+  slug: asana-portfolio-add-item-request
+- name: PortfolioCompact
+  property_count: 3
+  slug: asana-portfolio-compact
+- name: PortfolioMembershipCompact
+  property_count: 4
+  slug: asana-portfolio-membership-compact
+- name: PortfolioMembershipResponse
+  property_count: 4
+  slug: asana-portfolio-membership-response
+- name: PortfolioResponse
+  property_count: 16
+  slug: asana-portfolio-response
 - name: PortfolioAddItemRequest
   property_count: 3
   slug: asana-portfolioadditemrequest
@@ -1642,9 +1875,45 @@ json_schemas:
 - name: Preview
   property_count: 8
   slug: asana-preview
+- name: ProjectBriefRequest
+  property_count: 5
+  slug: asana-project-brief-request
+- name: ProjectBriefResponse
+  property_count: 7
+  slug: asana-project-brief-response
+- name: ProjectCompact
+  property_count: 3
+  slug: asana-project-compact
 - name: Asana Project
   property_count: 23
   slug: asana-project-json
+- name: ProjectMembershipCompact
+  property_count: 3
+  slug: asana-project-membership-compact
+- name: ProjectMembershipResponse
+  property_count: 5
+  slug: asana-project-membership-response
+- name: ProjectSectionInsertRequest
+  property_count: 4
+  slug: asana-project-section-insert-request
+- name: ProjectStatusCompact
+  property_count: 3
+  slug: asana-project-status-compact
+- name: ProjectStatusRequest
+  property_count: 6
+  slug: asana-project-status-request
+- name: ProjectStatusResponse
+  property_count: 10
+  slug: asana-project-status-response
+- name: ProjectTemplateCompact
+  property_count: 3
+  slug: asana-project-template-compact
+- name: ProjectTemplateInstantiateProjectRequest
+  property_count: 6
+  slug: asana-project-template-instantiate-project-request
+- name: ProjectTemplateResponse
+  property_count: 10
+  slug: asana-project-template-response
 - name: ProjectBase
   property_count: 19
   slug: asana-projectbase
@@ -1735,6 +2004,18 @@ json_schemas:
 - name: RuleTriggerResponse
   property_count: 1
   slug: asana-ruletriggerresponse
+- name: SectionCompact
+  property_count: 3
+  slug: asana-section-compact
+- name: SectionRequest
+  property_count: 3
+  slug: asana-section-request
+- name: SectionResponse
+  property_count: 6
+  slug: asana-section-response
+- name: SectionTaskInsertRequest
+  property_count: 3
+  slug: asana-section-task-insert-request
 - name: SectionBase
   property_count: 0
   slug: asana-sectionbase
@@ -1750,6 +2031,15 @@ json_schemas:
 - name: SectionTaskInsertRequest
   property_count: 3
   slug: asana-sectiontaskinsertrequest
+- name: StatusUpdateCompact
+  property_count: 4
+  slug: asana-status-update-compact
+- name: StatusUpdateRequest
+  property_count: 8
+  slug: asana-status-update-request
+- name: StatusUpdateResponse
+  property_count: 18
+  slug: asana-status-update-response
 - name: StatusUpdateBase
   property_count: 3
   slug: asana-statusupdatebase
@@ -1762,6 +2052,15 @@ json_schemas:
 - name: StatusUpdateResponse
   property_count: 11
   slug: asana-statusupdateresponse
+- name: StoryCompact
+  property_count: 6
+  slug: asana-story-compact
+- name: StoryRequest
+  property_count: 8
+  slug: asana-story-request
+- name: StoryResponse
+  property_count: 53
+  slug: asana-story-response
 - name: StoryBase
   property_count: 8
   slug: asana-storybase
@@ -1777,6 +2076,15 @@ json_schemas:
 - name: StoryResponseDates
   property_count: 3
   slug: asana-storyresponsedates
+- name: TagCompact
+  property_count: 3
+  slug: asana-tag-compact
+- name: TagRequest
+  property_count: 7
+  slug: asana-tag-request
+- name: TagResponse
+  property_count: 9
+  slug: asana-tag-response
 - name: TagBase
   property_count: 2
   slug: asana-tagbase
@@ -1792,6 +2100,9 @@ json_schemas:
 - name: TagResponse
   property_count: 4
   slug: asana-tagresponse
+- name: TaskAddFollowersRequest
+  property_count: 1
+  slug: asana-task-add-followers-request
 - name: Asana Task
   property_count: 30
   slug: asana-task-json
@@ -1854,6 +2165,27 @@ json_schemas:
   slug: asana-tasktemplateresponse
 - name: TeamAddUserRequest
   property_count: 1
+  slug: asana-team-add-user-request
+- name: TeamCompact
+  property_count: 3
+  slug: asana-team-compact
+- name: TeamMembershipCompact
+  property_count: 5
+  slug: asana-team-membership-compact
+- name: TeamMembershipResponse
+  property_count: 5
+  slug: asana-team-membership-response
+- name: TeamRemoveUserRequest
+  property_count: 1
+  slug: asana-team-remove-user-request
+- name: TeamRequest
+  property_count: 7
+  slug: asana-team-request
+- name: TeamResponse
+  property_count: 8
+  slug: asana-team-response
+- name: TeamAddUserRequest
+  property_count: 1
   slug: asana-teamadduserrequest
 - name: TeamBase
   property_count: 0
@@ -1882,6 +2214,12 @@ json_schemas:
 - name: TemplateRole
   property_count: 3
   slug: asana-templaterole
+- name: TimePeriodCompact
+  property_count: 6
+  slug: asana-time-period-compact
+- name: TimePeriodResponse
+  property_count: 7
+  slug: asana-time-period-response
 - name: TimePeriodBase
   property_count: 1
   slug: asana-timeperiodbase
@@ -1903,6 +2241,9 @@ json_schemas:
 - name: Asana User
   property_count: 6
   slug: asana-user-json
+- name: UserTaskListResponse
+  property_count: 5
+  slug: asana-user-task-list-response
 - name: UserBase
   property_count: 0
   slug: asana-userbase
@@ -1933,6 +2274,15 @@ json_schemas:
 - name: Asana Webhook Event
   property_count: 7
   slug: asana-webhook-event-json
+- name: WebhookRequest
+  property_count: 3
+  slug: asana-webhook-request
+- name: WebhookResponse
+  property_count: 10
+  slug: asana-webhook-response
+- name: WebhookUpdateRequest
+  property_count: 1
+  slug: asana-webhook-update-request
 - name: WebhookCompact
   property_count: 5
   slug: asana-webhookcompact
@@ -1951,6 +2301,12 @@ json_schemas:
 - name: Asana Workspace
   property_count: 5
   slug: asana-workspace-json
+- name: WorkspaceMembershipCompact
+  property_count: 4
+  slug: asana-workspace-membership-compact
+- name: WorkspaceMembershipResponse
+  property_count: 9
+  slug: asana-workspace-membership-response
 - name: WorkspaceAddUserRequest
   property_count: 1
   slug: asana-workspaceadduserrequest
@@ -2002,10 +2358,10 @@ network: true
 overview: 'Asana publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 40 APIs, including Attachments  API, Custom Fields  API, Events  API, and 37 more. Tagged areas include Collaboration, Productivity, Project Management, Project, and Task Management.
 
 
-  The Asana catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
+  The Asana catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Asana''s developer surface includes authentication, sandbox, getting-started guide, FAQ, documentation, code examples, changelog, and 80 more developer resources.'
+  Asana''s developer surface includes API reference, changelog, authentication, sandbox, getting-started guide, FAQ, documentation, and 106 more developer resources.'
 plans:
 - name: Asana Plans Pricing
   plan_count: 9
@@ -2013,7 +2369,7 @@ plans:
 - name: Asana Price Estimates
   plan_count: 0
   slug: asana-price-estimates
-random_paper: 22
+random_paper: 12
 rate_limits:
 - limit_count: 4
   name: Asana Rate Limits
@@ -2042,6 +2398,18 @@ rules:
     info: 1
     warn: 5
   slug: asana-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 118
+  extends:
+  - spectral:oas
+  name: Asana API Rules
+  rule_count: 77
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 17
+  slug: asana-rules
 scopes:
 - name: Asana Scopes
   scope_count: 18
@@ -2049,7 +2417,7 @@ scopes:
   summary_line: 18 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 72.5
+  composite: 79.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2064,23 +2432,23 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 67.59
+    base: 74.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.49
+    uncapped: 79.15
   coverage:
-    artifact_dirs: 36
-    catalog_earned: 67.9
+    artifact_dirs: 47
+    catalog_earned: 76.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 47.1
+    catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.6
   facets:
-    access_clarity: 78.7
-    contract_governance: 13.6
-    contract_quality: 80.6
-    developer_ergonomics: 69.0
-    discoverability: 66.7
+    access_clarity: 85.1
+    contract_governance: 31.8
+    contract_quality: 86.3
+    developer_ergonomics: 76.2
+    discoverability: 70.0
     operational_transparency: 73.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -2090,21 +2458,23 @@ score:
   previous_composite: 72.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 44.3
-      total: 70
+      marker_coverage: 96.9
+      total: 32
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 11.1
@@ -2125,7 +2495,15 @@ security:
 - kind: trust-center
   name: Asana Trust Center
   slug: asana-trust-center
-  summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, HIPAA, GDPR, CSA STAR
+  summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, HIPAA, FedRAMP, GDPR, CSA STAR
+skill_count: 3
+skills:
+- name: asana-add-user-to-team
+  slug: asana-add-user-to-team
+- name: asana-create-section
+  slug: asana-create-section
+- name: asana-create-tag-in-workspace
+  slug: asana-create-tag-in-workspace
 slug: asana
 tags:
 - Collaboration

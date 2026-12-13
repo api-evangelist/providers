@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.3
-  scored_at: '2026-11-28'
+  score: 51.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 131
   human_in_the_loop: 3
@@ -65,213 +67,975 @@ apis:
   baseurl_source: declared
   description: The account API from Fusio — 9 operation(s) for account.
   name: Fusio Account API
+  phrasing_intents:
+  - id: backend.account.changePassword
+    intent: Change the backend user's password
+    question: How do I change the password of the backend admin user?
+  - id: backend.account.get
+    intent: Get the backend user's profile
+    question: What role and plan does the backend admin user have?
+  - id: backend.account.update
+    intent: Update the backend user's profile
+    question: How do I deactivate a backend user?
+  - id: consumer.account.activate
+    intent: Activate a consumer account
+    question: How do I activate a new consumer account with the token sent by email?
+  - id: consumer.account.getApp
+    intent: Get an app for OAuth authorization
+    question: What does a consumer need to start the OAuth2 authorization code flow for an app?
+  - id: consumer.account.authorize
+    intent: Authorize an OAuth app for the consumer
+    question: How does a consumer approve access for an app to their account?
+  - id: consumer.account.changePassword
+    intent: Change the consumer's password
+    question: How do I change my own password as a consumer?
+  - id: consumer.account.executePasswordReset
+    intent: Complete a consumer password reset
+    question: How do I set a new password after clicking the reset link?
+  phrasing_ops: 14
   slug: fusio-account-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The action API from Fusio — 6 operation(s) for action.
   name: Fusio Action API
+  phrasing_intents:
+  - id: backend.action.getAll
+    intent: List backend actions
+    question: Which backend actions are defined in my Fusio installation?
+  - id: backend.action.create
+    intent: Create a backend action
+    question: How do I add a new backend action to handle custom logic?
+  - id: backend.action.get
+    intent: Get a backend action
+    question: What class and config does a specific backend action use?
+  - id: backend.action.update
+    intent: Update a backend action
+    question: How do I change the class or config of an existing backend action?
+  - id: backend.action.delete
+    intent: Delete a backend action
+    question: How do I remove a backend action I no longer need?
+  - id: backend.action.execute
+    intent: Test a backend action
+    question: How do I test a backend action's configuration before using it?
+  - id: backend.action.getClasses
+    intent: List available action classes
+    question: Which action classes can I use when creating a backend action?
+  - id: backend.action.getCommits
+    intent: List commits to a backend action
+    question: What changes have been made to a backend action over time?
+  phrasing_ops: 9
   slug: fusio-action-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The agent API from Fusio — 7 operation(s) for agent.
   name: Fusio Agent API
+  phrasing_intents:
+  - id: backend.agent.getAll
+    intent: List backend agents
+    question: Which agents are configured in the backend?
+  - id: backend.agent.create
+    intent: Create a backend agent
+    question: How do I create a backend agent that uses a specific connection?
+  - id: backend.agent.get
+    intent: Get a backend agent
+    question: What connection and tools does a particular backend agent have?
+  - id: backend.agent.update
+    intent: Update a backend agent
+    question: How do I change the introduction message of an existing backend agent?
+  - id: backend.agent.delete
+    intent: Delete a backend agent
+    question: How do I delete a backend agent?
+  - id: backend.agent.getTools
+    intent: List tools available to agents
+    question: Which tools can a backend agent use?
+  - id: backend.agent.message.getAll
+    intent: List messages of a backend agent
+    question: How do I read the conversation history of a backend agent?
+  - id: backend.agent.message.submit
+    intent: Submit a message to a backend agent
+    question: How do I send a question to a backend agent?
+  phrasing_ops: 12
   slug: fusio-agent-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The app API from Fusio — 5 operation(s) for app.
   name: Fusio App API
+  phrasing_intents:
+  - id: backend.app.getAll
+    intent: List backend apps
+    question: Which OAuth apps have been registered in the admin backend?
+  - id: backend.app.create
+    intent: Register a backend app
+    question: How do I register a new OAuth app in the admin backend?
+  - id: backend.app.get
+    intent: Get a backend app
+    question: What scopes and status does a particular backend app have?
+  - id: backend.app.update
+    intent: Update a backend app
+    question: Can I deactivate a backend app I registered?
+  - id: backend.app.delete
+    intent: Delete a backend app
+    question: How do I delete an OAuth app from the admin backend?
+  - id: backend.app.deleteToken
+    intent: Revoke a token from a backend app
+    question: Can I revoke one access token from a backend app?
+  - id: consumer.app.getAll
+    intent: List my apps
+    question: Which apps have I registered as a consumer?
+  - id: consumer.app.create
+    intent: Register an app as a consumer
+    question: How do I register a new app so I can get access tokens?
+  phrasing_ops: 11
   slug: fusio-app-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The audit API from Fusio — 2 operation(s) for audit.
   name: Fusio Audit API
+  phrasing_intents:
+  - id: backend.audit.get
+    intent: Get one backend audit log entry
+    question: What did a particular admin user do in the backend?
+  - id: backend.audit.getAll
+    intent: List backend audit log entries
+    question: Who changed settings in the admin backend, and when?
+  phrasing_ops: 2
   slug: fusio-audit-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The authorization API from Fusio — 2 operation(s) for authorization.
   name: Fusio Authorization API
+  phrasing_intents:
+  - id: authorization.getWhoami
+    intent: Get the current user's profile
+    question: Which user is my current access token authenticated as?
+  - id: authorization.revoke
+    intent: Revoke the current user's access token
+    question: How do I invalidate the access token of the user I'm currently authenticated as?
+  phrasing_ops: 2
   slug: fusio-authorization-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The backup API from Fusio — 2 operation(s) for backup.
   name: Fusio Backup API
+  phrasing_intents:
+  - id: backend.backup.export
+    intent: Export a Fusio system backup
+    question: How do I create a backup of my Fusio system?
+  - id: backend.backup.import
+    intent: Import a Fusio system backup
+    question: How do I restore my Fusio system from a backup?
+  phrasing_ops: 2
   slug: fusio-backup-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The bundle API from Fusio — 3 operation(s) for bundle.
   name: Fusio Bundle API
+  phrasing_intents:
+  - id: backend.bundle.getAll
+    intent: List backend bundles
+    question: Which backend bundles are available to install?
+  - id: backend.bundle.create
+    intent: Create a backend bundle
+    question: How do I add a new backend bundle to Fusio?
+  - id: backend.bundle.get
+    intent: Get a backend bundle
+    question: What version and cost does a specific backend bundle have?
+  - id: backend.bundle.update
+    intent: Update a backend bundle
+    question: How do I change the version of an existing backend bundle?
+  - id: backend.bundle.delete
+    intent: Delete a backend bundle
+    question: How do I remove a backend bundle I no longer need?
+  - id: backend.bundle.publish
+    intent: Publish a backend bundle to the marketplace
+    question: How do I make my backend bundle available to other users?
+  phrasing_ops: 6
   slug: fusio-bundle-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The category API from Fusio — 2 operation(s) for category.
   name: Fusio Category API
+  phrasing_intents:
+  - id: backend.category.getAll
+    intent: List categories
+    question: What categories are available for my API?
+  - id: backend.category.create
+    intent: Create a category
+    question: How do I add a new category to my API?
+  - id: backend.category.get
+    intent: Get a category
+    question: What are the details of one category?
+  - id: backend.category.update
+    intent: Update a category
+    question: How do I rename an existing category?
+  - id: backend.category.delete
+    intent: Delete a category
+    question: How do I remove a category I no longer use?
+  phrasing_ops: 5
   slug: fusio-category-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The config API from Fusio — 2 operation(s) for config.
   name: Fusio Config API
+  phrasing_intents:
+  - id: backend.config.get
+    intent: Get a backend configuration value
+    question: How do I read one backend config value by its ID?
+  - id: backend.config.update
+    intent: Update a backend configuration value
+    question: How do I change the value of an existing backend config?
+  - id: backend.config.getAll
+    intent: List backend configuration values
+    question: Which backend config values are set in Fusio?
+  phrasing_ops: 3
   slug: fusio-config-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The connection API from Fusio — 14 operation(s) for connection.
   name: Fusio Connection API
+  phrasing_intents:
+  - id: backend.connection.agent.send
+    intent: Send a message to a backend connection agent
+    question: How do I send a chat message to an agent behind a backend connection?
+  - id: backend.connection.getAll
+    intent: List backend connections
+    question: Which backend connections are configured in Fusio?
+  - id: backend.connection.create
+    intent: Create a backend connection
+    question: How do I create a new database or message-queue connection?
+  - id: backend.connection.database.getRows
+    intent: List rows from a database table
+    question: How do I read the rows of a table on a database connection?
+  - id: backend.connection.database.createRow
+    intent: Insert a row into a database table
+    question: How do I insert a new row into a database table through a connection?
+  - id: backend.connection.database.getTables
+    intent: List tables on a database connection
+    question: What tables exist on a database connection?
+  - id: backend.connection.database.createTable
+    intent: Create a table on a database connection
+    question: How do I create a new table on a database connection?
+  - id: backend.connection.database.getRow
+    intent: Get a row from a database table
+    question: How do I fetch one row from a database table through a connection?
+  phrasing_ops: 26
   slug: fusio-connection-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The cronjob API from Fusio — 2 operation(s) for cronjob.
   name: Fusio Cronjob API
+  phrasing_intents:
+  - id: backend.cronjob.getAll
+    intent: List cron jobs
+    question: Which cron jobs are scheduled in Fusio?
+  - id: backend.cronjob.create
+    intent: Create a cron job
+    question: How do I schedule a recurring task with a cron expression?
+  - id: backend.cronjob.get
+    intent: Get a cron job
+    question: When did a particular cron job last run?
+  - id: backend.cronjob.update
+    intent: Update a cron job
+    question: Can I change the cron schedule of an existing cron job?
+  - id: backend.cronjob.delete
+    intent: Delete a cron job
+    question: How do I remove a cron job I no longer need?
+  phrasing_ops: 5
   slug: fusio-cronjob-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The dashboard API from Fusio — 1 operation(s) for dashboard.
   name: Fusio Dashboard API
+  phrasing_intents:
+  - id: backend.dashboard.getAll
+    intent: List backend dashboard widgets
+    question: Which widgets are available on the backend dashboard?
+  phrasing_ops: 1
   slug: fusio-dashboard-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The event API from Fusio — 4 operation(s) for event.
   name: Fusio Event API
+  phrasing_intents:
+  - id: backend.event.getAll
+    intent: List backend events
+    question: Which events are registered in the backend?
+  - id: backend.event.create
+    intent: Create a backend event
+    question: How do I register a new event in the backend?
+  - id: backend.event.get
+    intent: Get a backend event
+    question: What schema and metadata does a particular backend event have?
+  - id: backend.event.update
+    intent: Update a backend event
+    question: Can I change the schema of an existing backend event?
+  - id: backend.event.delete
+    intent: Delete a backend event
+    question: How do I remove an event from the backend?
+  - id: consumer.event.get
+    intent: Get an event assigned to me
+    question: Which app is an event assigned to me?
+  - id: consumer.event.getAll
+    intent: List events assigned to me
+    question: What events are assigned to my consumer account?
+  phrasing_ops: 7
   slug: fusio-event-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The firewall API from Fusio — 2 operation(s) for firewall.
   name: Fusio Firewall API
+  phrasing_intents:
+  - id: backend.firewall.getAll
+    intent: List backend firewall rules
+    question: Which IP addresses are blocked or allowed by my backend firewall?
+  - id: backend.firewall.create
+    intent: Add an IP to the backend firewall
+    question: How do I block an IP address from my backend?
+  - id: backend.firewall.get
+    intent: Get a backend firewall rule
+    question: What IP and type does one firewall rule have?
+  - id: backend.firewall.update
+    intent: Update a backend firewall rule
+    question: How do I change the IP on an existing firewall rule?
+  - id: backend.firewall.delete
+    intent: Remove a backend firewall rule
+    question: How do I unblock an IP by deleting its firewall rule?
+  phrasing_ops: 5
   slug: fusio-firewall-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   conformant_ops: 1
   description: The form API from Fusio — 4 operation(s) for form.
   name: Fusio Form API
+  phrasing_intents:
+  - id: backend.form.getAll
+    intent: List backend forms
+    question: Which forms are available to the backend?
+  - id: backend.form.create
+    intent: Create a backend form
+    question: How do I create a new form in the backend?
+  - id: backend.form.get
+    intent: Get a backend form
+    question: What does a specific backend form contain?
+  - id: backend.form.update
+    intent: Update a backend form
+    question: How do I change an existing backend form?
+  - id: backend.form.delete
+    intent: Delete a backend form
+    question: How do I delete a backend form?
+  - id: consumer.form.get
+    intent: Get a form for the authenticated user
+    question: How do I view a form as a consumer?
+  - id: consumer.form.getAll
+    intent: List forms for the authenticated user
+    question: Which forms are relevant to my user?
+  phrasing_ops: 7
   slug: fusio-form-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The generator API from Fusio — 2 operation(s) for generator.
   name: Fusio Generator API
+  phrasing_intents:
+  - id: backend.generator.getForm
+    intent: Get the config form for a backend generator
+    question: What config fields does a backend generator provider expect?
+  - id: backend.generator.getChangelog
+    intent: Preview changes a backend generator would make
+    question: What would change if I ran a backend generator with my config?
+  - id: backend.generator.executeProvider
+    intent: Run a backend generator
+    question: How do I generate a backend from a config file?
+  - id: backend.generator.getClasses
+    intent: List available backend generators
+    question: Which backend generators can I use?
+  phrasing_ops: 4
   slug: fusio-generator-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The grant API from Fusio — 2 operation(s) for grant.
   name: Fusio Grant API
+  phrasing_intents:
+  - id: consumer.grant.delete
+    intent: Revoke a consumer grant
+    question: How do I revoke an app's access grant I gave a consumer?
+  - id: consumer.grant.getAll
+    intent: List consumer grants
+    question: Which apps have been granted access by the authenticated user?
+  phrasing_ops: 2
   slug: fusio-grant-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   conformant_ops: 1
   description: The identity API from Fusio — 7 operation(s) for identity.
   name: Fusio Identity API
+  phrasing_intents:
+  - id: backend.identity.getAll
+    intent: List identity providers
+    question: Which identity providers are configured in Fusio?
+  - id: backend.identity.create
+    intent: Create an identity provider
+    question: How do I add a new identity provider like Google or GitHub?
+  - id: backend.identity.get
+    intent: Get an identity provider
+    question: What type and config does a specific identity provider have?
+  - id: backend.identity.update
+    intent: Update an identity provider
+    question: How do I change the icon or config of an existing identity provider?
+  - id: backend.identity.delete
+    intent: Delete an identity provider
+    question: How do I remove an identity provider I no longer use?
+  - id: backend.identity.getClasses
+    intent: List available identity classes
+    question: What identity provider classes can I choose from when adding an identity?
+  - id: backend.identity.getForm
+    intent: Get the config form for an identity class
+    question: What fields does the configuration form show for a given identity class?
+  - id: consumer.identity.exchange
+    intent: Exchange an access token for an identity
+    question: How does a user finish signing in through an identity provider?
+  phrasing_ops: 10
   slug: fusio-identity-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The log API from Fusio — 6 operation(s) for log.
   name: Fusio Log API
+  phrasing_intents:
+  - id: backend.log.get
+    intent: Get a backend log entry
+    question: How do I read one backend log entry by its ID?
+  - id: backend.log.getAll
+    intent: List backend logs
+    question: Which backend requests were made by a given user or app?
+  - id: backend.log.getAllErrors
+    intent: List backend error logs
+    question: What errors have been logged in the backend?
+  - id: backend.log.getError
+    intent: Get a backend error log
+    question: How do I read one backend error log entry?
+  - id: consumer.log.get
+    intent: Get a consumer log entry
+    question: How do I read one log entry from my own consumer log?
+  - id: consumer.log.getAll
+    intent: List my consumer logs
+    question: Which consumer logs are assigned to my user?
+  phrasing_ops: 6
   slug: fusio-log-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The marketplace API from Fusio — 6 operation(s) for marketplace.
   name: Fusio Marketplace API
+  phrasing_intents:
+  - id: backend.marketplace.action.get
+    intent: Get a marketplace action
+    question: What does a specific marketplace action return?
+  - id: backend.marketplace.action.upgrade
+    intent: Upgrade a marketplace action
+    question: How do I upgrade an action I already installed from the marketplace?
+  - id: backend.marketplace.action.getAll
+    intent: List marketplace actions
+    question: Which actions are available in the marketplace?
+  - id: backend.marketplace.action.install
+    intent: Install a marketplace action
+    question: How do I install an action from the marketplace?
+  - id: backend.marketplace.app.get
+    intent: Get a marketplace app
+    question: What does a specific marketplace app contain?
+  - id: backend.marketplace.app.upgrade
+    intent: Upgrade a marketplace app
+    question: How do I upgrade an app I already installed from the marketplace?
+  - id: backend.marketplace.app.getAll
+    intent: List marketplace apps
+    question: Which apps are available in the marketplace?
+  - id: backend.marketplace.app.install
+    intent: Install a marketplace app
+    question: How do I install an app from the marketplace?
+  phrasing_ops: 12
   slug: fusio-marketplace-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The operation API from Fusio — 2 operation(s) for operation.
   name: Fusio Operation API
+  phrasing_intents:
+  - id: backend.operation.getAll
+    intent: List backend operations
+    question: Which backend operations are defined in my Fusio instance?
+  - id: backend.operation.create
+    intent: Create a backend operation
+    question: How do I define a new backend operation that calls an action?
+  - id: backend.operation.get
+    intent: Get a backend operation
+    question: What HTTP method and path does a specific backend operation use?
+  - id: backend.operation.update
+    intent: Update a backend operation
+    question: How do I change the HTTP path of an existing backend operation?
+  - id: backend.operation.delete
+    intent: Delete a backend operation
+    question: How do I remove a backend operation I no longer need?
+  phrasing_ops: 5
   slug: fusio-operation-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The page API from Fusio — 4 operation(s) for page.
   name: Fusio Page API
+  phrasing_intents:
+  - id: backend.page.getAll
+    intent: List backend pages
+    question: How do I list all backend pages in Fusio?
+  - id: backend.page.create
+    intent: Create a backend page
+    question: How do I add a new page to the backend?
+  - id: backend.page.get
+    intent: Get a backend page
+    question: How do I read one backend page by ID?
+  - id: backend.page.update
+    intent: Update a backend page
+    question: How do I edit an existing backend page?
+  - id: backend.page.delete
+    intent: Delete a backend page
+    question: How do I delete a backend page?
+  - id: consumer.page.get
+    intent: Get a page for the authenticated user
+    question: How do I read a page from the consumer portal?
+  - id: consumer.page.getAll
+    intent: List pages for the authenticated user
+    question: Which pages are relevant to the user I'm logged in as?
+  phrasing_ops: 7
   slug: fusio-page-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The payment API from Fusio — 2 operation(s) for payment.
   name: Fusio Payment API
+  phrasing_intents:
+  - id: consumer.payment.checkout
+    intent: Start a checkout for a plan
+    question: How do I start a checkout for a specific plan?
+  - id: consumer.payment.portal
+    intent: Generate a payment portal link
+    question: How do I get a link to the payment portal?
+  phrasing_ops: 2
   slug: fusio-payment-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The plan API from Fusio — 4 operation(s) for plan.
   name: Fusio Plan API
+  phrasing_intents:
+  - id: backend.plan.getAll
+    intent: List billing plans (admin)
+    question: Which subscription plans are available to my users?
+  - id: backend.plan.create
+    intent: Create a billing plan
+    question: How do I add a new subscription plan?
+  - id: backend.plan.get
+    intent: Get a billing plan (admin)
+    question: What price and period does a specific plan have?
+  - id: backend.plan.update
+    intent: Update a billing plan
+    question: Can I change the price of an existing plan?
+  - id: backend.plan.delete
+    intent: Delete a billing plan
+    question: How do I remove a subscription plan?
+  - id: consumer.plan.get
+    intent: Get a plan for the signed-in user
+    question: What does the plan I'm subscribed to include?
+  - id: consumer.plan.getAll
+    intent: List plans for the signed-in user
+    question: Which plans can I subscribe to as a user?
+  phrasing_ops: 7
   slug: fusio-plan-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The rate API from Fusio — 2 operation(s) for rate.
   name: Fusio Rate API
+  phrasing_intents:
+  - id: backend.rate.getAll
+    intent: List backend rate limitations
+    question: Which rate limitations are configured on my backend?
+  - id: backend.rate.create
+    intent: Create a backend rate limitation
+    question: How do I limit how many requests a user can make to my backend?
+  - id: backend.rate.get
+    intent: Get a backend rate limitation
+    question: What rate limit is set on a specific backend rule?
+  - id: backend.rate.update
+    intent: Update a backend rate limitation
+    question: Can I raise the request limit on an existing backend rate?
+  - id: backend.rate.delete
+    intent: Delete a backend rate limitation
+    question: How do I remove a backend rate rule I no longer use?
+  phrasing_ops: 5
   slug: fusio-rate-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The role API from Fusio — 2 operation(s) for role.
   name: Fusio Role API
+  phrasing_intents:
+  - id: backend.role.getAll
+    intent: List backend roles
+    question: Which roles are defined in the backend?
+  - id: backend.role.create
+    intent: Create a backend role
+    question: How do I create a new role for the backend?
+  - id: backend.role.get
+    intent: Get a backend role
+    question: What scopes does a particular backend role have?
+  - id: backend.role.update
+    intent: Update a backend role
+    question: How do I change the scopes on an existing backend role?
+  - id: backend.role.delete
+    intent: Delete a backend role
+    question: How do I remove a backend role?
+  phrasing_ops: 5
   slug: fusio-role-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The schema API from Fusio — 4 operation(s) for schema.
   name: Fusio Schema API
+  phrasing_intents:
+  - id: backend.schema.getAll
+    intent: List backend schemas
+    question: Which backend schemas are defined in my Fusio installation?
+  - id: backend.schema.create
+    intent: Create a backend schema
+    question: How do I define a new backend schema for my API?
+  - id: backend.schema.get
+    intent: Get a backend schema
+    question: What source does a particular backend schema contain?
+  - id: backend.schema.update
+    intent: Update a backend schema
+    question: How do I change the source of an existing backend schema?
+  - id: backend.schema.delete
+    intent: Delete a backend schema
+    question: How do I remove a backend schema?
+  - id: backend.schema.getCommits
+    intent: List a backend schema's commits
+    question: What changes have been made to a backend schema over time?
+  - id: backend.schema.getPreview
+    intent: Preview a backend schema
+    question: Can I see a rendered preview of a backend schema?
+  phrasing_ops: 7
   slug: fusio-schema-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The scope API from Fusio — 5 operation(s) for scope.
   name: Fusio Scope API
+  phrasing_intents:
+  - id: backend.scope.getAll
+    intent: List backend scopes
+    question: Which OAuth scopes are defined in the backend?
+  - id: backend.scope.create
+    intent: Create a backend scope
+    question: How do I define a new OAuth scope for the backend?
+  - id: backend.scope.get
+    intent: Get a backend scope
+    question: What operations does a particular backend scope allow?
+  - id: backend.scope.update
+    intent: Update a backend scope
+    question: How do I change the operations allowed by an existing backend scope?
+  - id: backend.scope.delete
+    intent: Delete a backend scope
+    question: How do I remove an OAuth scope from the backend?
+  - id: backend.scope.getCategories
+    intent: List backend scopes by category
+    question: Which backend scopes belong to each category?
+  - id: consumer.scope.getAll
+    intent: List scopes assigned to me
+    question: Which scopes have been assigned to my user account?
+  - id: consumer.scope.getCategories
+    intent: List my scopes by category
+    question: Which of my assigned scopes fall into each category?
+  phrasing_ops: 8
   slug: fusio-scope-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The sdk API from Fusio — 1 operation(s) for sdk.
   name: Fusio SDK API
+  phrasing_intents:
+  - id: backend.sdk.getAll
+    intent: List backend SDKs
+    question: Which SDKs are available for my backend?
+  - id: backend.sdk.generate
+    intent: Generate a backend SDK
+    question: How do I generate a client SDK for my backend?
+  phrasing_ops: 2
   slug: fusio-sdk-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The specification API from Fusio — 3 operation(s) for specification.
   name: Fusio Specification API
+  phrasing_intents:
+  - id: backend.specification.get
+    intent: Get the TypeHub specification
+    question: Where can I read the TypeHub specification?
+  - id: backend.specification.publish
+    intent: Publish the TypeHub specification
+    question: How do I publish my TypeHub specification?
+  - id: backend.specification.getChangelog
+    intent: Get the TypeHub specification changelog
+    question: What changed in the TypeHub specification since the last tag?
+  - id: backend.specification.tag
+    intent: Tag the TypeHub specification
+    question: How do I create a new tag on the TypeHub specification?
+  phrasing_ops: 4
   slug: fusio-specification-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The statistic API from Fusio — 17 operation(s) for statistic.
   name: Fusio Statistic API
+  phrasing_intents:
+  - id: backend.statistic.getActivitiesPerUser
+    intent: Count a user's backend activities
+    question: How many times has a given user called my backend?
+  - id: backend.statistic.getCountRequests
+    intent: Count backend requests
+    question: How many backend requests have been made overall?
+  - id: backend.statistic.getErrorsPerOperation
+    intent: Count errors per backend operation
+    question: Which backend operation had the most errors?
+  - id: backend.statistic.getIncomingRequests
+    intent: List incoming backend requests
+    question: What requests are coming into my backend?
+  - id: backend.statistic.getIncomingTransactions
+    intent: List incoming backend transactions
+    question: What transactions are coming into my backend?
+  - id: backend.statistic.getIssuedTokens
+    intent: Count issued backend tokens
+    question: How many tokens have been issued to users?
+  - id: backend.statistic.getMostUsedActivities
+    intent: Find the most used backend activities
+    question: Which backend activities are used most?
+  - id: backend.statistic.getMostUsedApps
+    intent: Find the most used backend apps
+    question: Which backend apps are used most?
+  phrasing_ops: 17
   slug: fusio-statistic-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The System API from Fusio — 7 operation(s) for system.
   name: Fusio System API
+  phrasing_intents:
+  - id: system.connection.callback
+    intent: Complete OAuth2 for a connection
+    question: How do I finish the OAuth2 flow for a connection?
+  - id: system.meta.getAbout
+    intent: Get Fusio version and links
+    question: Which Fusio version is installed?
+  - id: system.meta.getDebug
+    intent: Echo debug data
+    question: Can I echo data back for debugging?
+  - id: system.meta.getHealth
+    intent: Check Fusio health
+    question: Is the Fusio system healthy?
+  - id: system.meta.getRoutes
+    intent: List system routes
+    question: Which routes are available in the system?
+  - id: system.meta.getSchema
+    intent: Get a schema definition
+    question: What does a specific schema contain?
+  - id: system.payment.webhook
+    intent: Handle a successful plan purchase
+    question: What happens after a user buys a plan?
+  phrasing_ops: 7
   slug: fusio-system-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The taxonomy API from Fusio — 2 operation(s) for taxonomy.
   name: Fusio Taxonomy API
+  phrasing_intents:
+  - id: backend.taxonomy.getAll
+    intent: List taxonomies
+    question: What taxonomies are defined in my Fusio backend?
+  - id: backend.taxonomy.create
+    intent: Create a taxonomy
+    question: How do I define a new taxonomy for organizing my backend?
+  - id: backend.taxonomy.get
+    intent: Get a taxonomy
+    question: What are the details of one taxonomy?
+  - id: backend.taxonomy.update
+    intent: Update a taxonomy
+    question: How do I rename an existing taxonomy?
+  - id: backend.taxonomy.move
+    intent: Move items into a taxonomy
+    question: How do I move existing items into a taxonomy?
+  - id: backend.taxonomy.delete
+    intent: Delete a taxonomy
+    question: How do I delete a taxonomy?
+  phrasing_ops: 6
   slug: fusio-taxonomy-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The tenant API from Fusio — 1 operation(s) for tenant.
   name: Fusio Tenant API
+  phrasing_intents:
+  - id: backend.tenant.setup
+    intent: Set up a new tenant
+    question: How do I create a new tenant for my backend?
+  - id: backend.tenant.remove
+    intent: Remove a tenant
+    question: How do I delete a tenant I no longer need?
+  phrasing_ops: 2
   slug: fusio-tenant-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The test API from Fusio — 2 operation(s) for test.
   name: Fusio Test API
+  phrasing_intents:
+  - id: backend.test.get
+    intent: Get a backend test
+    question: How do I read the result of one backend test?
+  - id: backend.test.update
+    intent: Update a backend test
+    question: How do I change the status of a backend test?
+  - id: backend.test.getAll
+    intent: List backend tests
+    question: Which backend tests are failing?
+  - id: backend.test.refresh
+    intent: Refresh all backend tests
+    question: How do I re-run every backend test at once?
+  - id: backend.test.run
+    intent: Run all backend tests
+    question: How do I kick off a full backend test run?
+  phrasing_ops: 5
   slug: fusio-test-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The token API from Fusio — 4 operation(s) for token.
   name: Fusio Token API
+  phrasing_intents:
+  - id: backend.token.get
+    intent: Get a backend token
+    question: Can I look up a token by its ID in the backend?
+  - id: backend.token.getAll
+    intent: List backend tokens
+    question: Which backend tokens were issued to a particular app?
+  - id: consumer.token.getAll
+    intent: List my consumer tokens
+    question: What OAuth tokens have I issued as a consumer?
+  - id: consumer.token.create
+    intent: Create a consumer token
+    question: How do I generate a new OAuth token for my own app?
+  - id: consumer.token.get
+    intent: Get my consumer token
+    question: Can I fetch one of my own tokens by ID?
+  - id: consumer.token.update
+    intent: Update my consumer token
+    question: Can I rename or expire one of my own tokens?
+  - id: consumer.token.delete
+    intent: Revoke my consumer token
+    question: How do I revoke a token I issued to my own app?
+  phrasing_ops: 7
   slug: fusio-token-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The transaction API from Fusio — 4 operation(s) for transaction.
   name: Fusio Transaction API
+  phrasing_intents:
+  - id: backend.transaction.get
+    intent: Get a transaction (admin)
+    question: How do I look up one transaction by its ID in the admin backend?
+  - id: backend.transaction.getAll
+    intent: List transactions (admin)
+    question: Which transactions were processed on a given plan?
+  - id: consumer.transaction.get
+    intent: Get my transaction
+    question: How do I check one transaction I made?
+  - id: consumer.transaction.getAll
+    intent: List my transactions
+    question: What transactions have I made?
+  phrasing_ops: 4
   slug: fusio-transaction-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The trash API from Fusio — 2 operation(s) for trash.
   name: Fusio Trash API
+  phrasing_intents:
+  - id: backend.trash.getAllByType
+    intent: List deleted records of a trash type
+    question: Which records were deleted from a particular backend type?
+  - id: backend.trash.restore
+    intent: Restore a deleted record
+    question: How do I bring back a record I deleted from the trash?
+  - id: backend.trash.getTypes
+    intent: List trash types
+    question: What trash types exist for backend records?
+  phrasing_ops: 3
   slug: fusio-trash-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The trigger API from Fusio — 2 operation(s) for trigger.
   name: Fusio Trigger API
+  phrasing_intents:
+  - id: backend.trigger.getAll
+    intent: List backend triggers
+    question: Which backend triggers are configured in my Fusio instance?
+  - id: backend.trigger.create
+    intent: Create a backend trigger
+    question: How do I create a backend trigger that runs an action when an event happens?
+  - id: backend.trigger.get
+    intent: Get a backend trigger
+    question: What event and action does a specific backend trigger use?
+  - id: backend.trigger.update
+    intent: Update a backend trigger
+    question: Can I change which action a backend trigger runs?
+  - id: backend.trigger.delete
+    intent: Delete a backend trigger
+    question: How do I remove a backend trigger I no longer need?
+  phrasing_ops: 5
   slug: fusio-trigger-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The user API from Fusio — 3 operation(s) for user.
   name: Fusio User API
+  phrasing_intents:
+  - id: backend.user.getAll
+    intent: List backend users
+    question: Which backend users are registered in Fusio?
+  - id: backend.user.create
+    intent: Create a backend user
+    question: How do I create a new backend user?
+  - id: backend.user.get
+    intent: Get a backend user
+    question: What role and plan does a specific backend user have?
+  - id: backend.user.update
+    intent: Update a backend user
+    question: How do I change a backend user's email or role?
+  - id: backend.user.delete
+    intent: Delete a backend user
+    question: How do I delete a backend user?
+  - id: backend.user.resend
+    intent: Resend a backend user's activation email
+    question: How do I resend the activation email to a backend user?
+  phrasing_ops: 6
   slug: fusio-user-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
   description: The webhook API from Fusio — 4 operation(s) for webhook.
   name: Fusio Webhook API
+  phrasing_intents:
+  - id: backend.webhook.getAll
+    intent: List backend webhooks
+    question: Which webhooks have been set up in the backend?
+  - id: backend.webhook.create
+    intent: Create a backend webhook
+    question: How do I register a webhook endpoint in the backend?
+  - id: backend.webhook.get
+    intent: Get a backend webhook
+    question: What endpoint and event does a particular backend webhook use?
+  - id: backend.webhook.update
+    intent: Update a backend webhook
+    question: How do I change the endpoint of a backend webhook?
+  - id: backend.webhook.delete
+    intent: Delete a backend webhook
+    question: How do I remove a webhook from the backend?
+  - id: consumer.webhook.getAll
+    intent: List my consumer webhooks
+    question: Which webhooks have I set up as a consumer?
+  - id: consumer.webhook.create
+    intent: Create a consumer webhook
+    question: How do I register a webhook endpoint as a consumer?
+  - id: consumer.webhook.get
+    intent: Get a consumer webhook
+    question: What endpoint and event does my consumer webhook use?
+  phrasing_ops: 10
   slug: fusio-webhook-api
 artifact_total: 240
 asyncapis:
@@ -1108,7 +1872,7 @@ plans:
 - name: Fusio Plans Pricing
   plan_count: 0
   slug: fusio-plans-pricing
-random_paper: 4
+random_paper: 18
 rate_limits:
 - limit_count: 1
   name: Fusio Rate Limits
@@ -1143,7 +1907,7 @@ score:
       score: 32.4
       weight: 0.15
     - against: base
-      contribution: -0.7
+      contribution: -0.71
       facet: open_source
       score: 50.0
       weight: 0.1
@@ -1153,9 +1917,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 57.01
+    base: 57.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.98
+    uncapped: 61.05
   coverage:
     artifact_dirs: 44
     catalog_earned: 73.8
@@ -1168,7 +1932,7 @@ score:
     access_clarity: 6.4
     contract_governance: 35.6
     contract_quality: 73.5
-    developer_ergonomics: 80.4
+    developer_ergonomics: 80.8
     discoverability: 83.3
     operational_transparency: 66.7
   open_source:
@@ -1191,8 +1955,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

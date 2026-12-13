@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -158,7 +160,7 @@ press:
 - date: ''
   title: Motorola Solutions Opens New AI and Resilience Software ...
   url: https://www.businesswire.com/news/home/20260521618405/en/Motorola-Solutions-Opens-New-AI-and-Resilience-Software-Hub-in-Boston-Massachusetts
-random_paper: 6
+random_paper: 26
 rate_limits:
 - limit_count: 1
   name: Motorola Solutions Rate Limits
@@ -187,9 +189,9 @@ score:
       mean: 15.1
       score: 5.9
       weight: 0.15
-    base: 27.22
+    base: 27.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.84
+    uncapped: 25.78
   coverage:
     artifact_dirs: 18
     catalog_earned: 41.5
@@ -202,7 +204,7 @@ score:
     access_clarity: 6.4
     contract_governance: 13.6
     contract_quality: 58.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 57.1
     operational_transparency: 9.5
   previous_composite: 25.8
@@ -219,8 +221,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

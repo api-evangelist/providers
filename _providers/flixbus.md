@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 5.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: 'The partner-facing Flix API, published through the Flix Developer Portal. Documentation covers API references, getting-started guides, changelogs and example Postman collections for Flix distribution '
@@ -178,7 +180,7 @@ overview: 'FlixBus is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
 
 
   FlixBus'' developer surface includes authentication, documentation, signup flow, support, engineering blog, and 19 more developer resources.'
-random_paper: 11
+random_paper: 9
 score:
   band: emerging
   composite: 25.5
@@ -190,9 +192,9 @@ score:
       mean: 13.3
       score: 30.4
       weight: 0.15
-    base: 22.97
+    base: 22.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.54
+    uncapped: 25.46
   coverage:
     artifact_dirs: 15
     catalog_earned: 37.0
@@ -205,7 +207,7 @@ score:
     access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 66.1
     operational_transparency: 14.3
   jurisdiction:
@@ -223,8 +225,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

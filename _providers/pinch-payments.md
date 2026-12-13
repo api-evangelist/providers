@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-28'
+  score: 39.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -58,86 +60,288 @@ apis:
   baseurl_source: declared
   description: The Connect API from Pinch Payments — 1 operation(s) for connect.
   name: Pinch Payments Connect API
+  phrasing_intents:
+  - id: tokens
+    intent: Get a Connect access token
+    question: How do I get an access token for the Connect API?
+  phrasing_ops: 1
   slug: pinch-payments-connect-api
 - baseURL: https://api.getpinch.com.au
   baseurl_source: declared
   description: The Contacts API from Pinch Payments — 2 operation(s) for contacts.
   name: Pinch Payments Contacts API
+  phrasing_intents:
+  - id: delete-contact
+    intent: Delete a contact
+    question: How do I remove a contact from my merchant account?
+  - id: get-contact
+    intent: Get a contact
+    question: Can I look up one contact by ID?
+  - id: get-contacts
+    intent: List contacts
+    question: Which contacts are on file for my merchant?
+  - id: save-contact
+    intent: Create or update a contact
+    question: How do I add a new contact or update an existing one?
+  phrasing_ops: 4
   slug: pinch-payments-contacts-api
 - baseURL: https://api.getpinch.com.au
   baseurl_source: declared
   description: The Events API from Pinch Payments — 2 operation(s) for events.
   name: Pinch Payments Events API
+  phrasing_intents:
+  - id: get-event
+    intent: Get a payment event
+    question: What happened in a particular payment event?
+  - id: list-all-events
+    intent: List payment events
+    question: Which payment events happened over a date range?
+  phrasing_ops: 2
   slug: pinch-payments-events-api
 - baseURL: https://api.getpinch.com.au
   baseurl_source: declared
   description: The Fees API from Pinch Payments — 2 operation(s) for fees.
   name: Pinch Payments Fees API
+  phrasing_intents:
+  - id: calculate-fees
+    intent: Calculate fees for a transaction
+    question: How much will I pay in fees for a charge of a given amount?
+  - id: get-fees
+    intent: Get the current fee schedule
+    question: What are the current fees for my merchant?
+  phrasing_ops: 2
   slug: pinch-payments-fees-api
 - baseURL: https://api.getpinch.com.au
   baseurl_source: declared
   description: The Health API from Pinch Payments — 1 operation(s) for health.
   name: Pinch Payments Health API
+  phrasing_intents:
+  - id: health
+    intent: Check an auth token's health
+    question: Is my auth token still valid?
+  phrasing_ops: 1
   slug: pinch-payments-health-api
 - baseURL: https://api.getpinch.com.au
   baseurl_source: declared
   description: The Merchant Financial Data API from Pinch Payments — 2 operation(s) for merchant financial data.
   name: Pinch Payments Merchant Financial Data API
+  phrasing_intents:
+  - id: getCurrentMerchantFinancialData
+    intent: Get the most recent merchant financial data
+    question: What is the most recent financial data on file for my merchant account?
+  - id: saveMerchantFinancialData
+    intent: Save or update merchant financial data
+    question: How do I report my total annual turnover and card sales?
+  phrasing_ops: 2
   slug: pinch-payments-merchant-financial-data-api
 - baseURL: https://api.getpinch.com.au
   baseurl_source: declared
   description: The Merchants API from Pinch Payments — 3 operation(s) for merchants.
   name: Pinch Payments Merchants API
+  phrasing_intents:
+  - id: create-managed-merchant
+    intent: Create a managed merchant
+    question: How do I onboard a new merchant under my account?
+  - id: list-managed-merchants
+    intent: List managed merchants
+    question: Which merchants have I managed through Pinch?
+  - id: update-merchant
+    intent: Update a managed merchant
+    question: Can I change a managed merchant's bank account details?
+  - id: upload-document
+    intent: Upload a compliance document for a merchant
+    question: How do I upload a bank statement for a merchant?
+  phrasing_ops: 4
   slug: pinch-payments-merchants-api
 - baseURL: https://api.getpinch.com.au
   baseurl_source: declared
   description: The Payers API from Pinch Payments — 4 operation(s) for payers.
   name: Pinch Payments Payers API
+  phrasing_intents:
+  - id: create-payment-source
+    intent: Add a bank account or card to a payer
+    question: How do I let a payer add a bank account or credit card?
+  - id: delete-payer
+    intent: Delete a payer
+    question: How do I delete a payer?
+  - id: get-payer
+    intent: Get a payer's details
+    question: What are the details of a payer?
+  - id: delete-payment-source
+    intent: Remove a payment source from a payer
+    question: How do I remove a bank account from a payer?
+  - id: list-payers
+    intent: List payers
+    question: Who are my payers?
+  - id: save-payer
+    intent: Create or update a payer
+    question: How do I add a new payer?
+  phrasing_ops: 6
   slug: pinch-payments-payers-api
 - baseURL: https://api.getpinch.com.au
   baseurl_source: declared
   description: The Payment Links API from Pinch Payments — 3 operation(s) for payment links.
   name: Pinch Payments Payment Links API
+  phrasing_intents:
+  - id: create-payment-link
+    intent: Create a payment link
+    question: How do I send a customer a link to pay me?
+  - id: get-payment-links
+    intent: List payment links
+    question: Which payment links have I created?
+  - id: delete-payment-link
+    intent: Delete a payment link
+    question: How do I remove a payment link I no longer need?
+  - id: get-payment-link
+    intent: Get a payment link
+    question: What are the details of one payment link?
+  - id: get-payment-links-by-payer
+    intent: List a payer's payment links
+    question: Which payment links have been created for a particular payer?
+  phrasing_ops: 5
   slug: pinch-payments-payment-links-api
 - baseURL: https://api.getpinch.com.au
   baseurl_source: declared
   description: The Payments API from Pinch Payments — 7 operation(s) for payments.
   name: Pinch Payments API
+  phrasing_intents:
+  - id: check-payment-nonce
+    intent: Check a payment nonce
+    question: How do I verify a payment nonce before charging a card?
+  - id: delete-payment
+    intent: Delete a payment
+    question: Can I cancel a payment that hasn't been processed yet?
+  - id: get-payment
+    intent: Get a payment
+    question: What are the details of a specific payment?
+  - id: list-payments-for-payer
+    intent: List a payer's payments
+    question: Which payments have been made by a particular payer?
+  - id: list-processed-payments
+    intent: List processed payments
+    question: Which payments have already been processed?
+  - id: list-scheduled-payments
+    intent: List scheduled payments
+    question: Which payments are scheduled for the future?
+  - id: realtime-payment
+    intent: Charge a payer in real time
+    question: How do I charge a payer's card immediately?
+  - id: save-payment
+    intent: Schedule a payment
+    question: How do I schedule a payment for a future date?
+  phrasing_ops: 8
   slug: pinch-payments-payments-api
 - baseURL: https://api.getpinch.com.au
   baseurl_source: declared
   description: The Plans API from Pinch Payments — 3 operation(s) for plans.
   name: Pinch Payments Plans API
+  phrasing_intents:
+  - id: get_plans-planid-calculated-payments
+    intent: Calculate a plan's payments
+    question: How much will a plan charge over time?
+  - id: delete-plan
+    intent: Delete a plan
+    question: How do I delete a plan?
+  - id: get-plan
+    intent: Get a plan
+    question: What are the details of a plan?
+  - id: list-plans
+    intent: List plans
+    question: Which plans have I created?
+  - id: save-plan
+    intent: Create or update a plan
+    question: How do I create a plan with fixed payments?
+  phrasing_ops: 5
   slug: pinch-payments-plans-api
 - baseURL: https://api.getpinch.com.au
   baseurl_source: declared
   description: The Refund API from Pinch Payments — 1 operation(s) for refund.
   name: Pinch Payments Refund API
+  phrasing_intents:
+  - id: get-refund
+    intent: Get a refund
+    question: What is the status of a refund I issued?
+  phrasing_ops: 1
   slug: pinch-payments-refund-api
 - baseURL: https://api.getpinch.com.au
   baseurl_source: declared
   description: The Refunds API from Pinch Payments — 2 operation(s) for refunds.
   name: Pinch Payments Refunds API
+  phrasing_intents:
+  - id: check-refund-nonce
+    intent: Check whether a refund nonce is taken
+    question: Has this refund nonce already been used?
+  - id: create-a-refund
+    intent: Refund a payment
+    question: How do I refund a customer's payment?
+  - id: list-refunds
+    intent: List refunds
+    question: Which refunds have been issued?
+  phrasing_ops: 3
   slug: pinch-payments-refunds-api
 - baseURL: https://api.getpinch.com.au
   baseurl_source: declared
   description: The Subscriptions API from Pinch Payments — 2 operation(s) for subscriptions.
   name: Pinch Payments Subscriptions API
+  phrasing_intents:
+  - id: cancel-subscription
+    intent: Cancel a subscription
+    question: How do I cancel a subscription?
+  - id: get-subscription
+    intent: Get a subscription
+    question: How do I see the plan and status of a subscription?
+  - id: create-subscription
+    intent: Subscribe a payer to a plan
+    question: How do I subscribe a payer to a plan?
+  - id: list-subscriptions
+    intent: List subscriptions
+    question: Which subscriptions does a payer have?
+  phrasing_ops: 4
   slug: pinch-payments-subscriptions-api
 - baseURL: https://api.getpinch.com.au
   baseurl_source: declared
   description: The Tokens API from Pinch Payments — 1 operation(s) for tokens.
   name: Pinch Payments Tokens API
+  phrasing_intents:
+  - id: tokenise
+    intent: Tokenise a credit card or bank account
+    question: How do I turn a card number into a token I can charge later?
+  phrasing_ops: 1
   slug: pinch-payments-tokens-api
 - baseURL: https://api.getpinch.com.au
   baseurl_source: declared
   description: The Transfers API from Pinch Payments — 3 operation(s) for transfers.
   name: Pinch Payments Transfers API
+  phrasing_intents:
+  - id: get-transfer
+    intent: Get a transfer
+    question: What are the details of a transfer?
+  - id: list-all-transfers
+    intent: List all transfers
+    question: Which transfers have been processed?
+  - id: list-transfer-line-items
+    intent: List line items of a transfer
+    question: What line items make up a transfer?
+  phrasing_ops: 3
   slug: pinch-payments-transfers-api
 - baseURL: https://api.getpinch.com.au
   baseurl_source: declared
   description: The Webhooks API from Pinch Payments — 2 operation(s) for webhooks.
   name: Pinch Payments Webhooks API
+  phrasing_intents:
+  - id: create-or-update-webhook
+    intent: Create or update a webhook
+    question: How do I register a callback URL to receive events?
+  - id: list-webhooks
+    intent: List webhooks
+    question: Which webhooks are registered on my account?
+  - id: delete-webhook
+    intent: Delete a webhook
+    question: How do I stop a webhook from receiving events?
+  - id: get-webhook
+    intent: Get a webhook
+    question: What URI and event types does a specific webhook use?
+  phrasing_ops: 4
   slug: pinch-payments-webhooks-api
 artifact_total: 52
 asyncapis:
@@ -465,7 +669,7 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: strong
-  composite: 63.7
+  composite: 63.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -480,9 +684,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 61.18
+    base: 60.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.66
+    uncapped: 63.3
   coverage:
     artifact_dirs: 39
     catalog_earned: 59.5
@@ -490,12 +694,12 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 55.2
-    developer_ergonomics: 78.0
+    developer_ergonomics: 76.2
     discoverability: 76.7
     operational_transparency: 47.6
   jurisdiction:
@@ -523,8 +727,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 25.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

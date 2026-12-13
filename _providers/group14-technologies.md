@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-28'
+  score: 29.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -263,6 +265,10 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/group14-technologies-privacy-policy.yml
+- group: company
+  title: ''
+  type: Blog
+  url: https://group14.technology/resources/blog
 created: '2026-08-22'
 description: 'Group14 Technologies is a battery materials manufacturer headquartered in Woodinville, Washington, founded in 2015 by Rick Luebbe, Dr. Rick Costantino and Aaron Feaver as a spinout of EnerG2. It produces SCC55, a silicon-carbon composite anode material that replaces graphite in lithium-ion cells to raise energy density, shorten charge times and extend cycle life for electric mobility, grid-scale storage and consumer electronics. Manufacturing runs through its BAM (battery active materials) factory network — BAM-1 and the silane factory in Washington State, BAM-2 in Moses Lake, and BAM-3 operated by the SK materials Group14 joint venture in Sangju, South Korea — and the company reports more than 170 issued patents worldwide. Group14 is a materials manufacturer rather than a software vendor: it publishes no developer program, no API documentation, no SDKs and no pricing for machine access. The only machine-readable interfaces it exposes are the anonymously readable WordPress
   REST content API behind group14.technology, captured here for discovery purposes and read-only without credentials, and a WordPress MCP Adapter endpoint on the same host that is registered but authentication-gated.'
@@ -279,19 +285,19 @@ network: true
 overview: 'Group14 Technologies is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Materials Science, Battery Materials, Silicon Anode, and Lithium-Ion.
 
 
-  Group14 Technologies'' developer surface includes engineering blog, product news, authentication, code examples, and 40 more developer resources.'
+  Group14 Technologies'' developer surface includes engineering blog, product news, authentication, code examples, and 41 more developer resources.'
 plans:
 - name: Group14 Technologies Plans Pricing
   plan_count: 0
   slug: group14-technologies-plans-pricing
-random_paper: 11
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: Group14 Technologies Rate Limits
   slug: group14-technologies-rate-limits
 score:
   band: emerging
-  composite: 22.0
+  composite: 21.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -300,22 +306,22 @@ score:
       mean: 13.2
       score: 19.7
       weight: 0.15
-    base: 21.05
+    base: 20.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.02
+    uncapped: 21.9
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 28
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 31.9
     contract_governance: 4.5
     contract_quality: 8.7
-    developer_ergonomics: 25.6
+    developer_ergonomics: 25.0
     discoverability: 68.3
     operational_transparency: 0.0
   jurisdiction:
@@ -342,8 +348,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 19.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -379,5 +385,9 @@ tags:
 - Advanced Manufacturing
 - Clean Energy
 - Content
+- Silicon Anodes
+- Consumer Electronics
+- Data Center
+- Aviation
 website: https://group14.technology/
 ---

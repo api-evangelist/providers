@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.0
-  scored_at: '2026-11-28'
+  score: 46.7
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: The public REST API for AXL, providing JSON over HTTPS with authentication via API keys.
@@ -173,6 +175,10 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/axl-tech-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://axl.tech/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-11-02'
   detail: No OpenAPI or other machine-readable spec is published for the API.
@@ -214,12 +220,12 @@ overview: 'AXL is listed with 2 APIs on the [APIs.io](https://apis.io/) network.
   The AXL catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AXL''s developer surface includes authentication, getting-started guide, documentation, API reference, support, engineering blog, pricing, and 18 more developer resources.'
+  AXL''s developer surface includes authentication, getting-started guide, documentation, API reference, support, engineering blog, pricing, and 19 more developer resources.'
 plans:
 - name: AXL Plans Pricing
   plan_count: 5
   slug: axl-tech-plans-pricing
-random_paper: 10
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: AXL Rate Limits
@@ -239,7 +245,7 @@ rules:
   slug: axl-tech-rules
 score:
   band: developing
-  composite: 42.8
+  composite: 43.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -248,22 +254,22 @@ score:
       mean: 15.1
       score: 22.7
       weight: 0.15
-    base: 41.69
+    base: 42.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.83
+    uncapped: 43.83
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 68.8
     catalog_earned_first_party: 12.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 59.6
     contract_governance: 22.0
     contract_quality: 23.9
-    developer_ergonomics: 57.1
+    developer_ergonomics: 62.1
     discoverability: 85.0
     operational_transparency: 9.5
   needs_work:
@@ -287,13 +293,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/axl-tech/axl-tech-2026-12-08T193552.png
 security:
 - kind: authentication
   name: AXL Authentication

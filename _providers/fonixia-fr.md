@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API documentation for Fonixia virtual receptionist service, as listed in the Guides section.
@@ -101,7 +103,7 @@ overview: 'Fonixia is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
 
   Fonixia''s developer surface includes documentation and 6 more developer resources.'
-random_paper: 23
+random_paper: 3
 score:
   band: minimal
   composite: 9.0
@@ -113,11 +115,11 @@ score:
       mean: 15.1
       score: 5.5
       weight: 0.15
-    base: 10.45
+    base: 10.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.01
+    uncapped: 8.97
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -128,7 +130,7 @@ score:
     access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 64.3
     operational_transparency: 0.0
   previous_composite: 9.0
@@ -140,13 +142,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/fonixia-fr/fonixia-fr-2026-12-08T210341.png
 security:
 - kind: domain-security
   name: Fonixia Domain Security

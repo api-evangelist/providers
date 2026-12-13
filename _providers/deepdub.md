@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-28'
+  score: 32.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -294,6 +296,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/deepdub-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/deepdub-ai/deepdub-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/deepdub-ai/deepdub-agent-plugin
 created: '2026-07-17'
 description: 'Deepdub is an AI dubbing, voice-cloning, and text-to-speech company that turns content into natural, emotionally adaptive speech across 100+ languages. Its platform powers media dubbing for studios such as Paramount, Netflix, and Prime Video, real-time AI voice agents (~125ms latency), video localization, live broadcast, and voice cloning. Deepdub exposes a developer platform: a REST Text-to-Speech API (restapi.deepdub.ai) covering TTS generation, a voice bank, gender detection, usage, and issue tracking; a Managed Dubbing API (dubbing.deepdub.app) for end-to-end video dubbing jobs; and a WebSocket streaming API for real-time audio. Authentication is via an x-api-key header, with Python and Node.js SDKs, published OpenAPI specs, and agent files (AGENTS.md, Cursor skill). Deepdub is backed by Insight Partners.'
 finops:
@@ -316,7 +326,7 @@ overview: 'Deepdub publishes 2 API contracts, indexed on the [APIs.io](https://a
   The Deepdub catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Deepdub''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, signup flow, and 31 more developer resources.'
+  Deepdub''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, signup flow, and 33 more developer resources.'
 plans:
 - name: Deepdub Plans Pricing
   plan_count: 0
@@ -341,7 +351,7 @@ rules:
   slug: deepdub-rules
 score:
   band: developing
-  composite: 49.2
+  composite: 48.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -356,9 +366,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.04
+    base: 49.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.16
+    uncapped: 48.89
   coverage:
     artifact_dirs: 38
     catalog_earned: 49.5
@@ -366,12 +376,12 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 65.7
-    developer_ergonomics: 73.2
+    contract_quality: 66.0
+    developer_ergonomics: 71.5
     discoverability: 73.2
     operational_transparency: 23.8
   needs_work:
@@ -387,8 +397,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 20.0
-      total: 10
+      marker_coverage: 25.0
+      total: 8
     mcp: derived
     skills: derived
   regulatory:
@@ -397,8 +407,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

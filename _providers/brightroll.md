@@ -19,7 +19,7 @@ name: BrightRoll
 nav: Providers
 network: true
 overview: BrightRoll is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Advertising, AdTech, Video Advertising, and Programmatic Advertising.
-random_paper: 15
+random_paper: 17
 slug: brightroll
 tags:
 - Company

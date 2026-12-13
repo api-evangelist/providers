@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: Web API providing HTTP-based interfaces for accessing and manipulating SimCorp Dimension data in real time, supporting stateless RESTful operations across the investment management lifecycle. Named by
@@ -262,16 +264,12 @@ common:
   type: Eligibility
   url: eligibility/simcorp-dimension-eligibility.yml
 coverage:
-  checked: '2026-10-20'
-  detail: SimCorp's own Data Model Portal at thesim.dev carries the Web API, Data Distribution API and Streaming API reference plus the Swagger documentation, and /gettingstarted/ resolves to a sign-in wall offering corporate SSO for SimCorp employees and a SimCorp-issued username and password for clients, vendors and partners — there is no registration path at all, so the contract is unreadable without an existing SimCorp relationship.
+  checked: '2026-12-11'
+  detail: Documentation on thesim.dev requires portal login, preventing anonymous access to the API spec.
   evidence:
   - status: 200
-    url: https://thesim.dev/gettingstarted/
-  - status: 404
-    url: https://thesim.dev/llms.txt
-  - status: 404
-    url: https://thesim.dev/openapi.json
-  reason: customer-only-docs
+    url: https://thesim.dev/
+  reason: auth-required
   state: gated
 created: '2024-01-01'
 description: 'SimCorp Dimension is the investment management system at the core of SimCorp One, the front-to-back platform SimCorp A/S (Copenhagen; part of Deutsche Boerse Group) sells to asset managers, insurers, pension funds, sovereign wealth funds and central banks. Its integration surface is the SimCorp Integration Model (SIM), which SimCorp presents as three API families — Web APIs for synchronous HTTP access, Data Distribution APIs for bulk and channel-based data sharing, and Streaming APIs for real-time, event-driven delivery — spanning portfolio management, trading and compliance, risk and performance, accounting, operations, data management and regulatory reporting. The reference documentation, Swagger documentation, example code and standardized Message Format Models are published on the SimCorp Data Model Portal at thesim.dev, which is credential-gated: SimCorp employees sign in with corporate SSO, and clients, vendors and partners sign in with a portal account SimCorp issues.
@@ -322,7 +320,7 @@ plans:
 - name: SimCorp Dimension Plans Pricing
   plan_count: 0
   slug: simcorp-dimension-plans-pricing
-random_paper: 8
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: SimCorp Dimension Rate Limits
@@ -341,7 +339,7 @@ rules:
   slug: simcorp-dimension-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 31.6
+  composite: 31.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -350,9 +348,9 @@ score:
       mean: 20.6
       score: 22.2
       weight: 0.15
-    base: 31.32
+    base: 31.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.56
+    uncapped: 31.36
   coverage:
     artifact_dirs: 23
     catalog_earned: 43.3
@@ -360,12 +358,12 @@ score:
     catalog_gap: 71.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 40.4
     contract_governance: 28.0
     contract_quality: 7.9
-    developer_ergonomics: 45.2
+    developer_ergonomics: 44.2
     discoverability: 73.2
     operational_transparency: 11.9
   previous_composite: 31.6
@@ -378,8 +376,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 22.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

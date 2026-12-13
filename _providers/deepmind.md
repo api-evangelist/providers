@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-28'
+  score: 20.8
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: 'Google DeepMind''s AlphaGenome API, a gRPC service at gdmscience.googleapis.com that predicts genomic tracks from DNA sequence (DnaModelService: PredictSequence, PredictInterval, PredictVariant, ScoreI'
@@ -304,6 +306,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/deepmind-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/google-deepmind/science-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/google-deepmind/robotics-antigravity-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/google-deepmind/agentic_ecology
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/google-deepmind/amplio
 created: '2026-07-17'
 description: Google DeepMind is an artificial intelligence research laboratory and product organization behind the Gemini and Gemma foundation model families, the AlphaFold protein-structure prediction system, WeatherNext atmospheric forecasting, and Gemini Robotics. Founded in London and now part of Google, DeepMind combines frontier AI research with public and developer-facing model deployment. Its models are exposed to developers through the Google AI / Gemini API and Google AI Studio, while its research tooling ships as first-party open-source JAX libraries (Haiku, Optax, Chex, dm-control, and more) on GitHub and PyPI. Originally an independent startup backed by early investors including Founders Fund before its acquisition by Google.
 image: https://lh3.googleusercontent.com/BJIjbCcZWJxE1GFvgIXWdWFXW0ECXBzsBe-JHx95GSuDVFKdli-cocBQRXll_xaipD6bNQ0B_Wz7JI2Ken5TFjrfUuSlv0hgq2qjgirOMK2eirjLXA8=w1200-h630-n-nu-rw
@@ -315,19 +333,19 @@ network: true
 overview: 'DeepMind is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Machine Learning, Foundation Models, and LLM.
 
 
-  DeepMind''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, engineering blog, signup flow, and 45 more developer resources.'
+  DeepMind''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, engineering blog, signup flow, and 49 more developer resources.'
 plans:
 - name: DeepMind Plans Pricing
   plan_count: 21
   slug: deepmind-plans-pricing
-random_paper: 6
+random_paper: 26
 rate_limits:
 - limit_count: 1
   name: DeepMind Rate Limits
   slug: deepmind-rate-limits
 score:
   band: developing
-  composite: 44.1
+  composite: 45.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -336,9 +354,9 @@ score:
       mean: 17.9
       score: 12.7
       weight: 0.15
-    base: 44.89
+    base: 45.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.11
+    uncapped: 45.09
   coverage:
     artifact_dirs: 22
     catalog_earned: 52.0
@@ -346,12 +364,12 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 72.3
     contract_governance: 0.0
     contract_quality: 28.6
-    developer_ergonomics: 59.5
+    developer_ergonomics: 64.4
     discoverability: 64.3
     operational_transparency: 38.1
   previous_composite: 44.1
@@ -362,8 +380,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

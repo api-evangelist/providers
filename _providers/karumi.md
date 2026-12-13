@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 51.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -237,6 +239,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/karumi-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.karumi.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://karumi.ai/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: Karumi is an agentic demo platform that delivers personalized, AI-powered product demonstrations during live video calls. Its AI agent runs live, interactive demos 24/7 across landing pages, in-app surfaces, and outbound email, adapting each demonstration to the prospect and navigating the product in-browser in real time. It supports multiple languages, logs transcripts, analysis, and next steps into the CRM, and targets B2B SaaS go-to-market teams looking to engage high-intent leads at peak interest instead of waiting days for a human demo. Karumi publishes a read-only Public API over session, transcript, insight, target and analytics data (OpenAPI 3.1.0, X-Api-Key auth) and a hosted, OAuth-protected MCP server exposing 37 tools for operating the platform from an MCP client. Karumi is a Y Combinator (Fall 2025) company founded by Pablo Omenaca (CEO) and Toni Lopez (CTO), both formerly of StackAI (YC W23).
 finops:
@@ -263,7 +273,7 @@ overview: 'Karumi publishes 1 API contract, indexed on the [APIs.io](https://api
   The Karumi catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Karumi''s developer surface includes documentation, API reference, authentication, engineering blog, pricing, signup flow, and 28 more developer resources.'
+  Karumi''s developer surface includes documentation, API reference, authentication, engineering blog, pricing, signup flow, and 30 more developer resources.'
 plans:
 - name: Karumi Plans Pricing
   plan_count: 2
@@ -271,7 +281,7 @@ plans:
 - name: Karumi Price Estimates
   plan_count: 0
   slug: karumi-price-estimates
-random_paper: 25
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Karumi Rate Limits
@@ -296,7 +306,7 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: developing
-  composite: 46.1
+  composite: 45.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -311,9 +321,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 44.89
+    base: 43.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.13
+    uncapped: 45.17
   coverage:
     artifact_dirs: 36
     catalog_earned: 49.5
@@ -321,12 +331,12 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.9
   facets:
     access_clarity: 77.7
     contract_governance: 18.2
-    contract_quality: 52.5
-    developer_ergonomics: 32.7
+    contract_quality: 54.8
+    developer_ergonomics: 25.0
     discoverability: 75.0
     operational_transparency: 0.0
   previous_composite: 46.1
@@ -336,8 +346,8 @@ score:
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 57.1
-      total: 7
+      marker_coverage: 100.0
+      total: 4
     mcp: first-party
     skills: derived
   regulatory:
@@ -346,8 +356,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 30.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

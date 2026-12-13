@@ -4,7 +4,7 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Self-serve signup
+  label: Freemium (free trial) · Self-serve signup
   onboarding: self-serve
   pricing: freemium
   public: false
@@ -12,16 +12,17 @@ access_model:
   - plans
   - authentication
   - security
-  trial: false
+  trial: true
   try_now: true
 agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.6
-  scored_at: '2026-11-28'
+  score: 37.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -216,6 +218,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/bol-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://bol.ai/.well-known/agent-skills/index.json
 created: '2026-11-02'
 description: Bol.ai provides an AI‑powered Bill of Lading extraction service that transforms PDFs, scans or photos of freight documents into structured JSON or CSV data. It helps freight forwarders, customs brokers and logistics companies automate data entry, reducing manual re‑typing and errors. The platform offers API keys, free trial credits, and supports EU data residency. Documentation, pricing, and a machine‑readable llms.txt are publicly available.
 finops:
@@ -247,12 +253,12 @@ overview: 'Bol.ai publishes 1 API contract, indexed on the [APIs.io](https://api
   The Bol.ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bol.ai''s developer surface includes pricing, API reference, authentication, and 25 more developer resources.'
+  Bol.ai''s developer surface includes pricing, API reference, authentication, and 26 more developer resources.'
 plans:
 - name: Bol.ai Plans Pricing
   plan_count: 4
   slug: bol-ai-plans-pricing
-random_paper: 18
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -268,7 +274,7 @@ rules:
   slug: bol-ai-rules
 score:
   band: developing
-  composite: 49.8
+  composite: 50.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -283,9 +289,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.17
+    base: 49.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.76
+    uncapped: 50.94
   coverage:
     artifact_dirs: 32
     catalog_earned: 69.2
@@ -293,15 +299,15 @@ score:
     catalog_gap: 45.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 1.1
   facets:
     access_clarity: 72.3
     contract_governance: 35.6
     contract_quality: 67.6
-    developer_ergonomics: 19.0
+    developer_ergonomics: 24.9
     discoverability: 75.0
     operational_transparency: 9.5
-  previous_composite: 48.5
+  previous_composite: 49.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -321,8 +327,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

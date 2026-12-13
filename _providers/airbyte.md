@@ -20,17 +20,18 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: served
+    cli: half
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: na
     markdown_negotiation: na
     mcp_server: verified
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: true
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.1
-  scored_at: '2026-11-28'
+  score: 58.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -119,7 +121,11 @@ arazzos:
 - description: Create a workspace, read it back, create an organizing tag inside it, and confirm the workspace starts empty of connections.
   name: Airbyte Bootstrap a Workspace
   slug: airbyte-workspace-bootstrap-workflow
-artifact_total: 788
+artifact_total: 789
+asyncapis:
+- description: ''
+  name: Airbyte Webhooks
+  slug: airbyte-webhooks
 collections:
 - collection_type: postman
   name: airbyte-api Applications API
@@ -386,6 +392,11 @@ collections:
   name: airbyte-api
   slug: open-airbyte
 common:
+- group: design
+  href: https://artifacts.apis.io/airbyte/asyncapi/airbyte-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/airbyte-webhooks.yml
 - group: design
   href: https://artifacts.apis.io/airbyte/rules/airbyte-spectral-rules.yml
   title: ''
@@ -711,6 +722,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/airbyte-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/airbytehq/airbyte-agent-cli
+coverage:
+  checked: '2026-12-06'
+  detail: OpenAPI document at https://airbyte.com/openapi.json is public but describes only the marketing site and returns 401 for real API endpoints.
+  evidence:
+  - status: 200
+    url: https://airbyte.com/openapi.json
+  reason: auth-required
+  state: gated
 created: '2025-01-08'
 description: Airbyte is an open-source data integration platform that enables businesses to easily and efficiently move and consolidate their data from various sources into one centralized location. With Airbyte, organizations can seamlessly connect and synchronize data from sources such as databases, APIs, and other third-party applications, allowing for real-time insights and analysis. Airbyte offers both self-hosted and cloud-hosted options, with a catalog of hundreds of pre-built connectors.
 examples:
@@ -2700,10 +2723,10 @@ network: true
 overview: 'Airbyte publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Airbyte Marketing Site API, .well Known API, and X402 API. Tagged areas include Data Integration, ETL, ELT, Open Source, and Data Pipeline.
 
 
-  The Airbyte catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
+  The Airbyte catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Airbyte''s developer surface includes documentation, API reference, authentication, changelog, CLI, developer portal, developer console, and 65 more developer resources.'
+  Airbyte''s developer surface includes documentation, API reference, authentication, changelog, CLI, developer portal, developer console, and 67 more developer resources.'
 plans:
 - name: Airbyte Plans Pricing
   plan_count: 5
@@ -2759,7 +2782,7 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 78.9
+  composite: 83.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2768,33 +2791,33 @@ score:
       mean: 15.1
       score: 45.1
       weight: 0.15
-    base: 74.45
+    base: 78.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.95
+    uncapped: 83.03
   coverage:
-    artifact_dirs: 53
+    artifact_dirs: 56
     catalog_earned: 77.0
     catalog_earned_first_party: 12.0
     catalog_gap: 38.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.1
   facets:
     access_clarity: 97.9
-    contract_governance: 37.9
-    contract_quality: 56.9
-    developer_ergonomics: 95.7
+    contract_governance: 51.5
+    contract_quality: 62.9
+    developer_ergonomics: 95.8
     discoverability: 76.7
-    operational_transparency: 71.4
+    operational_transparency: 78.6
   previous_composite: 78.9
   provenance:
     agentic_access: derived
-    conformance: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 10.7
-      total: 28
+      marker_coverage: 100.0
+      total: 3
     mcp: first-party
   regulatory:
     applies: true
@@ -2802,8 +2825,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -2822,11 +2845,11 @@ security:
 - kind: vulnerability-disclosure
   name: Airbyte Vulnerability Disclosure
   slug: airbyte-vulnerability-disclosure
-  summary_line: Hackerone · contact published
+  summary_line: security.txt · contact published
 - kind: trust-center
   name: Airbyte Trust Center
   slug: airbyte-trust-center
-  summary_line: SOC 2 Type II, ISO 27001
+  summary_line: SOC 2, ISO 27001
 slug: airbyte
 tags:
 - Data Integration

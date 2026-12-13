@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-28'
+  score: 25.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 1
@@ -146,6 +148,10 @@ common:
   title: ''
   type: Blog
   url: https://depot.dev/rss.xml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/depot/skills
 created: '2026-06-20'
 description: Depot is a fast container-image build and remote cache service. It runs Docker builds and GitHub Actions jobs on managed, single-tenant cloud compute with persistent BuildKit cache, and exposes Depot Cache as a remote cache backend for tools like Bazel, Go, Turborepo, Gradle, and sccache. Depot is programmable through a public API at api.depot.dev built on Connect (multiprotocol gRPC, gRPC-Web, and HTTP/JSON) for managing projects, tokens, and builds, plus the depot CLI.
 finops:
@@ -168,12 +174,12 @@ overview: 'Depot publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Depot catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Depot''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
+  Depot''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
 - name: Depot Plans Pricing
   plan_count: 4
   slug: depot-dev-plans-pricing
-random_paper: 20
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: Depot Rate Limits
@@ -193,7 +199,7 @@ rules:
   slug: depot-dev-rules
 score:
   band: thin
-  composite: 28.3
+  composite: 29.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -208,9 +214,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.42
+    base: 31.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.34
+    uncapped: 29.46
   coverage:
     artifact_dirs: 17
     catalog_earned: 47.5
@@ -218,12 +224,12 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 6.4
     contract_governance: 13.6
     contract_quality: 48.9
-    developer_ergonomics: 32.1
+    developer_ergonomics: 37.7
     discoverability: 73.2
     operational_transparency: 11.9
   previous_composite: 28.3
@@ -240,8 +246,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

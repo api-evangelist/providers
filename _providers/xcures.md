@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,64 +45,212 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.7
-  scored_at: '2026-11-28'
+  score: 58.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://partner.xcures.com
   baseurl_source: declared
   description: Account creation (e.g., identity proofing, eConsent) that is required for a patient to progress on the xCures Platform.
   name: xCures Application API
+  phrasing_intents:
+  - id: PublicApplicationController_get
+    intent: Get a patient registry application
+    question: How do I look up an application in the patient registry?
+  - id: PublicApplicationController_create
+    intent: Create a registry application
+    question: How do I add a new patient to the registry?
+  - id: PublicApplicationController_resendVerification
+    intent: Resend an application invite
+    question: How do I resend the consent email to an applicant?
+  phrasing_ops: 3
   slug: xcures-application-api
 - baseURL: https://partner.xcures.com
   baseurl_source: declared
   description: AI-powered feature leveraging xCures’ targeted data extraction/processing to populate validated, customizable question/answer-style items. Responses can be highly flexible and every item returns a jus
   name: xCures Checklist API
+  phrasing_intents:
+  - id: PublicChecklistController_list
+    intent: List checklists for a project
+    question: Which checklists are configured for my project?
+  - id: PublicChecklistController_evaluate
+    intent: Evaluate a checklist for a subject
+    question: How do I score a patient's checklist?
+  - id: PublicChecklistController_submitItemFeedback
+    intent: Submit feedback on a checklist item
+    question: How do I flag a checklist item as harmful for a subject?
+  phrasing_ops: 3
   slug: xcures-checklist-api
 - baseURL: https://partner.xcures.com
   baseurl_source: declared
   description: Clinical concepts is a proprietary xCures higher-level, flattened, filtered, opinionated view of medical record information, structured around FHIR guidelines.
   name: xCures Clinical Concepts API
+  phrasing_intents:
+  - id: PublicClinicalConceptsController_searchConditions
+    intent: Search a subject's conditions
+    question: What conditions has a patient been diagnosed with?
+  - id: PublicClinicalConceptsController_getCondition
+    intent: Get one condition for a subject
+    question: How do I look up a single condition by its ID?
+  - id: PublicClinicalConceptsController_searchMedications
+    intent: Search a subject's medications
+    question: Which medications is a patient on?
+  - id: PublicClinicalConceptsController_getMedication
+    intent: Get one medication for a subject
+    question: How do I look up a single medication by its ID?
+  - id: PublicClinicalConceptsController_searchAllergies
+    intent: Search a subject's allergies
+    question: What allergies does a patient have?
+  - id: PublicClinicalConceptsController_getAllergy
+    intent: Get one allergy for a subject
+    question: How do I look up a single allergy by its ID?
+  - id: PublicClinicalConceptsController_searchProcedures
+    intent: Search a subject's procedures
+    question: What procedures has a patient had?
+  - id: PublicClinicalConceptsController_getProcedure
+    intent: Get one procedure for a subject
+    question: How do I look up a single procedure by its ID?
+  phrasing_ops: 30
   slug: xcures-clinical-concepts-api
 - baseURL: https://partner.xcures.com
   baseurl_source: declared
   description: Patient records retrieved by the xCures platform and/or loaded by platform users.
   name: xCures Document API
+  phrasing_intents:
+  - id: PublicDocumentController_create
+    intent: Create a document and get an upload URL
+    question: How do I upload a new document for a patient?
+  - id: PublicDocumentController_getAll
+    intent: List a subject's documents
+    question: Which documents exist for a patient subject?
+  - id: PublicDocumentController_getById
+    intent: Get a document
+    question: What are the details of a specific document?
+  - id: PublicDocumentController_update
+    intent: Update a document
+    question: Can I change the name or date on an existing document?
+  - id: PublicDocumentController_reciprocity
+    intent: Publish a document to the EHR network
+    question: How do I publish a document for reciprocity with the EHR network?
+  - id: PublicDocumentController_unpublish
+    intent: Unpublish a document from reciprocity
+    question: How do I stop a document from being shared with the EHR network?
+  - id: PublicDocumentController_getPdfById
+    intent: Get a PDF download URL for a document
+    question: Can I download a PDF of a document?
+  phrasing_ops: 7
   slug: xcures-document-api
 - baseURL: https://partner.xcures.com
   baseurl_source: declared
   description: '**F**ast **H**ealthcare **I**nteroperability **R**esource is an international data model specification developed by HL7 International to enable healthcare data exchange and interoperability between di'
   name: xCures FHIR API
+  phrasing_intents:
+  - id: PublicFhirController_allergyIntolerance
+    intent: List a patient's allergies
+    question: What allergies does a patient have?
+  - id: PublicFhirController_basic
+    intent: List a patient's basic FHIR resources
+    question: What basic FHIR resources exist for a patient?
+  - id: PublicFhirController_carePlan
+    intent: List a patient's care plans
+    question: What care plans exist for a patient?
+  - id: PublicFhirController_coverage
+    intent: List a patient's insurance coverages
+    question: What insurance coverages does a patient have?
+  - id: PublicFhirController_condition
+    intent: List a patient's conditions
+    question: What conditions are recorded for a patient?
+  - id: PublicFhirController_diagnosticReport
+    intent: List a patient's diagnostic reports
+    question: What diagnostic reports exist for a patient?
+  - id: PublicFhirController_encounter
+    intent: List a patient's encounters
+    question: What encounters has a patient had?
+  - id: PublicFhirController_medicationstatement
+    intent: List a patient's medication statements
+    question: What medications is a patient on?
+  phrasing_ops: 13
   slug: xcures-fhir-api
 - baseURL: https://partner.xcures.com
   baseurl_source: declared
   description: A configured workspace on the xCures Platform. Use this endpoint to discover the projectId value(s) required by other API calls, without needing to log into the portal.
   name: xCures Project API
+  phrasing_intents:
+  - id: PublicProjectController_getAll
+    intent: List projects I can access
+    question: Which projects can I see in the patient registry?
+  phrasing_ops: 1
   slug: xcures-project-api
 - baseURL: https://partner.xcures.com
   baseurl_source: declared
   description: A specified, approved request for patient records across the network (e.g., via Carequality/TEFCA to support treatment activities, via TEFCA for IAS queries) with an associated status (e.g., “complete
   name: xCures Query API
+  phrasing_intents:
+  - id: PublicQueryController_search
+    intent: Search queries in the patient registry
+    question: Which queries have been run on a subject in the patient registry?
+  - id: PublicQueryController_create
+    intent: Create a query for a subject
+    question: How do I start a new query for a patient?
+  - id: PublicQueryController_get
+    intent: Get a query by ID
+    question: What are the details of a specific query?
+  phrasing_ops: 3
   slug: xcures-query-api
 - baseURL: https://partner.xcures.com
   baseurl_source: declared
   description: Reciprocity or "Responder" workflows refer to the process of sharing clinical documentation housed within your system with other organizations/providers, when participating in health data exchange net
   name: xCures Reciprocity Template API
+  phrasing_intents:
+  - id: PublicReciprocityTemplateController_list
+    intent: List reciprocity document templates
+    question: Which reciprocity document templates are available for my project?
+  phrasing_ops: 1
   slug: xcures-reciprocity-template-api
 - baseURL: https://partner.xcures.com
   baseurl_source: declared
   description: An individual patient created on the xCures Platform.
   name: xCures Subject API
+  phrasing_intents:
+  - id: PublicSubjectController_search
+    intent: Search subjects in the patient registry
+    question: How do I find a patient by birth date or postal code?
+  - id: PublicSubjectController_create
+    intent: Create subjects in the patient registry
+    question: How do I add patients to an Xcures registry?
+  - id: PublicSubjectController_get
+    intent: Get a subject by ID
+    question: How do I look up one subject's details by its ID?
+  - id: PublicSubjectController_update
+    intent: Update a subject's details
+    question: How do I change a patient's email or phone number?
+  - id: PublicSubjectController_getClinicalConceptsStatus
+    intent: Check clinical concept availability for a subject
+    question: Are the clinical concepts available for a subject?
+  - id: PublicSubjectControllerV2_create
+    intent: Create a subject (v2)
+    question: How do I create a subject and return it in the same request?
+  phrasing_ops: 6
   slug: xcures-subject-api
 - baseURL: https://partner.xcures.com
   baseurl_source: declared
   description: The AI-generated summary of a patient’s overall records and condition(s).
   name: xCures Summary API
+  phrasing_intents:
+  - id: PublicSummaryController_subjectSummary
+    intent: Get a subject's summary
+    question: Can I fetch a subject's summary for a project?
+  phrasing_ops: 1
   slug: xcures-summary-api
 - baseURL: https://partner.xcures.com
   baseurl_source: declared
   description: All API requests to xCures must provide an access token, retrieved via the standard OAuth authorization flow below.
   name: xCures O Auth API
+  phrasing_intents:
+  - id: PublicOAuthController_token
+    intent: Get an access token
+    question: How do I get a bearer token to call the xCures API?
+  phrasing_ops: 1
   slug: xcures-oauth-api
 artifact_total: 27
 asyncapis:
@@ -353,7 +503,7 @@ plans:
 - name: xCures Plans Pricing
   plan_count: 0
   slug: xcures-plans-pricing
-random_paper: 16
+random_paper: 22
 rate_limits:
 - limit_count: 1
   name: xCures Rate Limits
@@ -373,7 +523,7 @@ rules:
   slug: xcures-rules
 score:
   band: strong
-  composite: 63.1
+  composite: 62.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -388,9 +538,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.66
+    base: 61.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.11
+    uncapped: 62.75
   coverage:
     artifact_dirs: 40
     catalog_earned: 49.5
@@ -398,12 +548,12 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 57.4
     contract_governance: 31.8
     contract_quality: 59.8
-    developer_ergonomics: 76.2
+    developer_ergonomics: 74.4
     discoverability: 75.0
     operational_transparency: 66.7
   jurisdiction:
@@ -429,8 +579,8 @@ score:
     regime: Health
     regime_id: health
     score: 26.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

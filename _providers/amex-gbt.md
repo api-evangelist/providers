@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.1
-  scored_at: '2026-11-28'
+  score: 41.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 0
@@ -51,7 +53,7 @@ agentic_access:
   operation_count: 84
   slug: amex-gbt-agentic-access
   summary_line: 84 operations · 37 acting
-api_count: 17
+api_count: 18
 apis:
 - baseURL: https://apis.egencia.com/openconnect/api
   baseurl_source: declared
@@ -63,11 +65,6 @@ apis:
   description: Approval interface that will get approval custom detail from external client based on the booking data passed in request
   name: American Express Global Business Travel Approval API
   slug: amex-gbt-approval-api
-- baseURL: https://apis.egencia.com/bi/api
-  baseurl_source: contract
-  description: The availability-probes-controller API from American Express Global Business Travel — 2 operation(s) for availability-probes-controller.
-  name: American Express Global Business Travel Availability Probes Controller API
-  slug: amex-gbt-availability-probes-controller-api
 - baseURL: https://apis.egencia.com/openconnect/api
   baseurl_source: declared
   description: The bookings v1 API from American Express Global Business Travel — 12 operation(s) for bookings v1.
@@ -113,11 +110,6 @@ apis:
   description: Push Expense and Subscription Operation. This is only an example. The path and the host are specific for each implementor. However, the model is fixed and versioned.
   name: American Express Global Business Travel Expense SPI API
   slug: amex-gbt-expense-spi-api
-- baseURL: https://apis.egencia.com/bi/api
-  baseurl_source: contract
-  description: The gdpr-controller API from American Express Global Business Travel — 1 operation(s) for gdpr-controller.
-  name: American Express Global Business Travel Gdpr Controller API
-  slug: amex-gbt-gdpr-controller-api
 - baseURL: https://apis.egencia.com/bi/api
   baseurl_source: contract
   description: The pos-iata-controller API from American Express Global Business Travel — 1 operation(s) for pos-iata-controller.
@@ -179,11 +171,21 @@ apis:
   name: American Express Global Business Travel Validation API
   slug: amex-gbt-validation-api
 - baseURL: https://apis.egencia.com/bi/api
-  baseurl_source: contract
+  baseurl_source: declared
+  description: The availability-probes-controller API from American Express Global Business Travel — 2 operation(s) for availability-probes-controller.
+  name: American Express Global Business Travel Availability Probes Controller API
+  slug: amex-gbt-availability-probes-controller-api
+- baseURL: https://apis.egencia.com/bi/api
+  baseurl_source: declared
+  description: The gdpr-controller API from American Express Global Business Travel — 1 operation(s) for gdpr-controller.
+  name: American Express Global Business Travel Gdpr Controller API
+  slug: amex-gbt-gdpr-controller-api
+- baseURL: https://apis.egencia.com/bi/api
+  baseurl_source: declared
   description: The version-controller API from American Express Global Business Travel — 1 operation(s) for version-controller.
   name: American Express Global Business Travel Version Controller API
   slug: amex-gbt-version-controller-api
-artifact_total: 57
+artifact_total: 102
 asyncapis:
 - description: ''
   name: Amex Gbt Webhooks
@@ -241,6 +243,44 @@ collections:
   name: Validation SPI
   slug: open-amex-gbt-validation-spi
 common:
+- group: design
+  href: https://artifacts.apis.io/amex-gbt/rules/amex-gbt-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amex-gbt-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amex-gbt/json-ld/amex-gbt-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amex-gbt-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amex-gbt/vocabulary/amex-gbt-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amex-gbt-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/amex-gbt/hosts/amex-gbt-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amex-gbt-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amex-gbt/integrations/amex-gbt-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amex-gbt-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amex-gbt/vendors/amex-gbt-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amex-gbt-vendors.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://www.amexglobalbusinesstravel.com/login/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.amexglobalbusinesstravel.com/about/leadership/
 - group: other
   href: https://artifacts.apis.io/amex-gbt/capabilities/amex-gbt-capability-edges.yml
   title: ''
@@ -317,11 +357,6 @@ common:
   type: DomainSecurity
   url: security/amex-gbt-domain-security.yml
 - group: auth
-  href: https://artifacts.apis.io/amex-gbt/scopes/amex-gbt-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/amex-gbt-scopes.yml
-- group: auth
   href: https://artifacts.apis.io/amex-gbt/authentication/amex-gbt-authentication.yml
   title: ''
   type: Authentication
@@ -380,21 +415,11 @@ common:
   title: ''
   type: Sandbox
   url: sandbox/amex-gbt-sandbox.yml
-- group: build
-  href: https://artifacts.apis.io/amex-gbt/packages/amex-gbt-packages.yml
-  title: ''
-  type: Packages
-  url: packages/amex-gbt-packages.yml
 - group: agent
   href: https://artifacts.apis.io/amex-gbt/well-known/amex-gbt-well-known.yml
   title: ''
   type: WellKnown
   url: well-known/amex-gbt-well-known.yml
-- group: agent
-  href: https://artifacts.apis.io/amex-gbt/llms/amex-gbt-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/amex-gbt-llms.txt
 - group: agent
   href: https://artifacts.apis.io/amex-gbt/skills/_index.yml
   title: ''
@@ -464,10 +489,6 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.amexglobalbusinesstravel.com/egencia/privacy/
-- group: auth
-  title: ''
-  type: Authentication
-  url: https://apis.egencia.com/auth/v1/token
 - group: docs
   href: https://artifacts.apis.io/amex-gbt/openapi/_original/amex-gbt-service-openconnect-openapi.json
   title: ''
@@ -537,6 +558,144 @@ created: '2026-07-28'
 description: American Express Global Business Travel (Amex GBT, NYSE GBTG, headquartered in New York) is the largest business-to-business travel platform in the world, operating in more than 140 countries under the Amex GBT, Egencia and Ovation brands, with CWT acquired in September 2025. Its home market is the United States. In the travel distribution chain Amex GBT is an intermediary rather than a supplier - a travel management company that aggregates air, hotel, rail, car and ground content sourced through the GDS layer, through NDC and through direct supplier connections, then resells it to corporate travel programmes with policy, approval, duty-of-care and reporting wrapped around it. It holds no inventory of its own, but it does hold the booking record, and that is where the switching cost lives. Its API posture is genuinely open at the documentation layer and firmly closed at the runtime layer. The Egencia Developer Center publishes thirteen named APIs and SPIs, and every one of them
   serves a real, anonymously retrievable OpenAPI 3.1.0 document from apis.egencia.com - no login, no key, no click-through. The identity surface is standards-based (SCIM 2.0 user provisioning over OAuth 2.0 client credentials); the booking, approval, expense, receipt, duty-of-care and reporting surfaces are proprietary Egencia shapes with no OpenTravel, HTNG or IATA NDC schema anywhere in them. Runtime access is customer-account gated - Egencia's own documentation states that "the values for client id and client secret will be provided to the Client after on-boarding to Egencia API platform", and every production endpoint returns 401 to an anonymous caller. So - public contracts, gated runtime, a real documented bulk data export in the BI Transactions API, and API terms Egencia reserves the right to change in its sole discretion.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: Agent_Assist_Notes
+  property_count: 2
+  slug: amex-gbt-agent-assist-notes
+- name: Air_transaction_response
+  property_count: 73
+  slug: amex-gbt-air-transaction-response
+- name: ApprovalRequest
+  property_count: 3
+  slug: amex-gbt-approval-request
+- name: BookingProduct
+  property_count: 7
+  slug: amex-gbt-booking-product
+- name: Car
+  property_count: 39
+  slug: amex-gbt-car
+- name: Car_transaction_response
+  property_count: 57
+  slug: amex-gbt-car-transaction-response
+- name: CDFDefinitions
+  property_count: 1
+  slug: amex-gbt-cdf-definitions
+- name: CdfValueLinks
+  property_count: 6
+  slug: amex-gbt-cdf-value-links
+- name: CDFValueResponse
+  property_count: 5
+  slug: amex-gbt-cdf-value
+- name: CDFValuesResponse
+  property_count: 2
+  slug: amex-gbt-cdf-values-response
+- name: Validation Request
+  property_count: 7
+  slug: amex-gbt-cdfvalidation-request
+- name: Validation Response
+  property_count: 2
+  slug: amex-gbt-cdfvalidation-response
+- name: Company_Display_Name
+  property_count: 20
+  slug: amex-gbt-company-display-name
+- name: Company_Search_Response
+  property_count: 4
+  slug: amex-gbt-company-search-response
+- name: Duty_of_Care_Request_Bean
+  property_count: 4
+  slug: amex-gbt-duty-of-care-request-bean
+- name: Duty_Of_Care_Response_Bean
+  property_count: 3
+  slug: amex-gbt-duty-of-care-response-bean
+- name: ECommerceAuditApiResponse
+  property_count: 2
+  slug: amex-gbt-ecommerce-audit-api-response
+- name: ECommerceSettingsApiResponse
+  property_count: 1
+  slug: amex-gbt-ecommerce-settings-api-response
+- name: ErrorNode
+  property_count: 2
+  slug: amex-gbt-error-node
+- name: Expense
+  property_count: 30
+  slug: amex-gbt-expense
+- name: ExternalApprovalDetailsResponse
+  property_count: 1
+  slug: amex-gbt-external-approval-details-response
+- name: Fee_transaction_response
+  property_count: 53
+  slug: amex-gbt-fee-transaction-response
+- name: Flight
+  property_count: 33
+  slug: amex-gbt-flight
+- name: GbtCapAckRequest
+  property_count: 6
+  slug: amex-gbt-gbt-cap-ack-request
+- name: GlobalGround
+  property_count: 36
+  slug: amex-gbt-global-ground
+- name: Ground_transaction_response
+  property_count: 62
+  slug: amex-gbt-ground-transaction-response
+- name: Health
+  property_count: 3
+  slug: amex-gbt-health
+- name: Hotel
+  property_count: 37
+  slug: amex-gbt-hotel
+- name: Hotel_transaction_response
+  property_count: 62
+  slug: amex-gbt-hotel-transaction-response
+- name: IATA_Code_response
+  property_count: 2
+  slug: amex-gbt-iata-code-response
+- name: JsonPatchRequest
+  property_count: 3
+  slug: amex-gbt-json-patch-request
+- name: User Search Response schema
+  property_count: 6
+  slug: amex-gbt-list-response
+- name: ResolveInfoResponse
+  property_count: 2
+  slug: amex-gbt-resolve-info-response
+- name: SchemaResource
+  property_count: 7
+  slug: amex-gbt-schema-resource
+- name: ScimPatchSchema
+  property_count: 3
+  slug: amex-gbt-scim-patch-schema
+- name: User Search schema
+  property_count: 3
+  slug: amex-gbt-search-request-schema
+- name: SearchRequest
+  property_count: 3
+  slug: amex-gbt-search-request
+- name: SubscriptionEvent
+  property_count: 2
+  slug: amex-gbt-subscription-event
+- name: Train
+  property_count: 32
+  slug: amex-gbt-train
+- name: Train_transaction_response
+  property_count: 74
+  slug: amex-gbt-train-transaction-response
+- name: UserGDPRValidationResponseBean
+  property_count: 3
+  slug: amex-gbt-user-gdprvalidation-response-bean
+- name: User schema
+  property_count: 6
+  slug: amex-gbt-user-schema
+- name: UserSchemaV2
+  property_count: 16
+  slug: amex-gbt-user-schema-v2
+- name: Version
+  property_count: 10
+  slug: amex-gbt-version
+jsonld:
+- class_count: 120
+  name: Amex Gbt Context
+  property_count: 336
+  slug: amex-gbt-context
 layout: provider
 mcp_servers:
 - description: ''
@@ -546,26 +705,26 @@ modified: '2026-09-16'
 name: American Express Global Business Travel
 nav: Providers
 network: true
-overview: 'American Express Global Business Travel publishes 17 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Agent Assist Notes API, Approval API, Availability Probes Controller API, and 23 more. Tagged areas include Travel, United States, Corporate Travel, Travel Management, and Business Travel.
+overview: 'American Express Global Business Travel publishes 18 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Agent Assist Notes API, Approval API, bookings v1 API, and 23 more. Tagged areas include Travel, United States, Corporate Travel, Travel Management, and Business Travel.
 
 
-  The American Express Global Business Travel catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The American Express Global Business Travel catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  American Express Global Business Travel''s developer surface includes authentication, changelog, sandbox, documentation, API reference, getting-started guide, support, and 55 more developer resources.'
-random_paper: 9
+  American Express Global Business Travel''s developer surface includes authentication, changelog, sandbox, documentation, API reference, getting-started guide, support, and 59 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
-  effective_rule_count: 87
+  effective_rule_count: 88
   extends:
   - spectral:oas
   name: American Express Global Business Travel API Rules
-  rule_count: 46
+  rule_count: 47
   severity_counts:
-    error: 33
+    error: 32
     hint: 0
-    info: 3
-    warn: 10
+    info: 4
+    warn: 11
   slug: amex-gbt-rules
 scopes:
 - name: American Express Global Business Travel Scopes
@@ -573,8 +732,8 @@ scopes:
   slug: amex-gbt-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 53.6
+  band: strong
+  composite: 59.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -589,23 +748,23 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 47.76
+    base: 53.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.6
+    uncapped: 59.44
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 44.5
+    artifact_dirs: 43
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 70.5
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.8
   facets:
-    access_clarity: 31.9
-    contract_governance: 18.2
-    contract_quality: 58.4
-    developer_ergonomics: 58.9
-    discoverability: 78.6
+    access_clarity: 42.6
+    contract_governance: 22.0
+    contract_quality: 71.7
+    developer_ergonomics: 57.6
+    discoverability: 80.4
     operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -637,9 +796,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 27.8
@@ -659,17 +818,17 @@ security:
   summary_line: Hackerone · contact published
 skill_count: 6
 skills:
-- name: Approve, deny, cancel and delete Egencia bookings
+- name: approve-deny-cancel-and-delete-egencia-bookings
   slug: amex-gbt-approve-and-service-bookings
-- name: Authenticate against the Egencia API platform
+- name: authenticate-against-the-egencia-api-platform
   slug: amex-gbt-authenticate
-- name: Export booking transaction history from the Reporting API
+- name: export-booking-transaction-history-from-the-reporting-api
   slug: amex-gbt-export-transactions
-- name: Provision travellers into Egencia over SCIM 2.0
+- name: provision-travellers-into-egencia-over-scim-2-0
   slug: amex-gbt-provision-travelers-scim
-- name: Receive the Egencia Expense and Booking SPI push, then fetch receipts
+- name: receive-the-egencia-expense-and-booking-spi-push-then-fetch-rece
   slug: amex-gbt-receive-expense-push
-- name: Locate travellers with the Duty of Care API
+- name: locate-travellers-with-the-duty-of-care-api
   slug: amex-gbt-track-travelers-duty-of-care
 slug: amex-gbt
 tags:

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -162,7 +164,7 @@ overview: 'Breakr is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   Breakr''s developer surface includes authentication, signup flow, documentation, getting-started guide, support, and 15 more developer resources.'
-random_paper: 7
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -178,7 +180,7 @@ rules:
   slug: breakr-rules
 score:
   band: emerging
-  composite: 24.7
+  composite: 22.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -187,9 +189,9 @@ score:
       mean: 19.5
       score: 17.0
       weight: 0.15
-    base: 25.12
+    base: 22.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.74
+    uncapped: 22.44
   coverage:
     artifact_dirs: 16
     catalog_earned: 41.5
@@ -197,12 +199,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.3
   facets:
-    access_clarity: 40.4
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 38.1
+    developer_ergonomics: 37.2
     discoverability: 66.1
     operational_transparency: 4.8
   previous_composite: 24.7
@@ -216,8 +218,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 17.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

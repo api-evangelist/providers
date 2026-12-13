@@ -31,6 +31,11 @@ apis:
   slug: cyberinsurancecost-co-uk-mcp-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/cyberinsurancecost-co-uk/capabilities/cyberinsurancecost-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cyberinsurancecost-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cyberinsurancecost-co-uk/agentic-access/cyberinsurancecost-co-uk-agentic-access.yml
   title: ''
@@ -153,8 +158,8 @@ overview: 'Cyber Insurance Cost publishes 1 API contract, indexed on the [APIs.i
   The Cyber Insurance Cost catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cyber Insurance Cost''s developer surface includes authentication, support, engineering blog, and 19 more developer resources.'
-random_paper: 22
+  Cyber Insurance Cost''s developer surface includes authentication, support, engineering blog, and 20 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 89

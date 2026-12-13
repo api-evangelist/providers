@@ -37,11 +37,10 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: Mask API is a powerful and flexible tool designed to help programmers and companies customize the response format of endpoint APIs, providing control over which fields are returned in API responses.
@@ -98,7 +97,7 @@ plans:
 - name: Mask API Plans Pricing
   plan_count: 3
   slug: mask-api-plans-pricing
-random_paper: 7
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: Mask API Rate Limits
@@ -133,15 +132,14 @@ score:
     discoverability: 48.2
     operational_transparency: 11.9
   previous_composite: 7.3
-  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

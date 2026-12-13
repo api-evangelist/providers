@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.4
-  scored_at: '2026-11-28'
+  score: 42.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 0
@@ -52,7 +54,7 @@ agentic_access:
   operation_count: 39
   slug: black-forest-labs-agentic-access
   summary_line: 39 operations · 34 acting
-api_count: 1
+api_count: 2
 apis:
 - description: REST API for asynchronous image generation across the Flux model family. Submit a generation request, then poll the returned polling_url for the result. Global endpoint at https://api.bfl.ai with regi
   name: Flux Image Generation API
@@ -117,7 +119,17 @@ apis:
     question: How do I generate an image with FLUX.2 [klein] 9B?
   phrasing_ops: 25
   slug: black-forest-labs-models-api
-artifact_total: 16
+- baseURL: https://api.bfl.ai
+  baseurl_source: declared
+  description: Image editing tools (fill, expand, erase).
+  name: Black Forest Labs Editing API
+  slug: black-forest-labs-editing-api
+- baseURL: https://api.bfl.ai
+  baseurl_source: declared
+  description: Image generation endpoints.
+  name: Black Forest Labs Generation API
+  slug: black-forest-labs-generation-api
+artifact_total: 18
 collections:
 - collection_type: open
   name: Black Forest Labs FLUX Editing API
@@ -187,6 +199,10 @@ common:
   title: ''
   type: Blog
   url: https://bfl.ai/blog
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/black-forest-labs/skills
 created: '2026-05-08'
 description: Black Forest Labs is the company behind the Flux family of image generation models. The Flux API exposes asynchronous image generation endpoints via global and regional base URLs with model-named paths (e.g. /v1/flux-2-pro). Models include FLUX.2 (flex/pro/max/klein), FLUX.1 Kontext, FLUX1.1 [pro] Ultra, FLUX1.1 [pro], FLUX.1 Fill, and FLUX Schnell. Auth via BFL_API_KEY bearer token.
 finops:
@@ -207,18 +223,18 @@ modified: '2026-05-08'
 name: Black Forest Labs
 nav: Providers
 network: true
-overview: 'Black Forest Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Utility API, Credits API, Models API, and 1 more. Tagged areas include Artificial Intelligence, Image Generation, Flux, Open Weights, and BFL.
+overview: 'Black Forest Labs publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Utility API, Credits API, Models API, and 3 more. Tagged areas include Artificial Intelligence, Image Generation, Flux, Open Weights, and BFL.
 
 
   The Black Forest Labs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Black Forest Labs'' developer surface includes authentication, documentation, GitHub presence, engineering blog, and 8 more developer resources.'
+  Black Forest Labs'' developer surface includes authentication, documentation, GitHub presence, engineering blog, and 9 more developer resources.'
 plans:
 - name: Black Forest Labs Plans Pricing
   plan_count: 2
   slug: black-forest-labs-plans-pricing
-random_paper: 12
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: Black Forest Labs Rate Limits
@@ -238,7 +254,7 @@ rules:
   slug: black-forest-labs-rules
 score:
   band: thin
-  composite: 31.1
+  composite: 33.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -253,9 +269,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.63
+    base: 36.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.07
+    uncapped: 33.76
   coverage:
     artifact_dirs: 21
     catalog_earned: 45.5
@@ -263,12 +279,12 @@ score:
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.1
   facets:
     access_clarity: 23.4
     contract_governance: 13.6
-    contract_quality: 55.3
-    developer_ergonomics: 23.8
+    contract_quality: 61.5
+    developer_ergonomics: 29.5
     discoverability: 75.0
     operational_transparency: 9.5
   needs_work:
@@ -277,14 +293,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 31.1
+  previous_composite: 31.7
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 7
+      marker_coverage: 100.0
+      total: 5
     mcp: first-party
   regulatory:
     applies: true
@@ -292,8 +308,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 5.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

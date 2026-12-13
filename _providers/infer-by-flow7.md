@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.0
-  scored_at: '2026-11-28'
+  score: 36.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://infer.flow7.org/v1
@@ -53,37 +55,90 @@ apis:
   conformant_ops: 0
   description: Model selectors, published prices, and route capability metadata.
   name: Infer by Flow7 Catalog API
+  phrasing_intents:
+  - id: getPublicCatalog
+    intent: Read the published model and price catalog
+    question: Which model selectors and prices are published for my API key?
+  - id: listModels
+    intent: List live inference selectors for my API key
+    question: Which model selectors can my API key actually call right now?
+  phrasing_ops: 2
   slug: infer-by-flow7-catalog-api
 - baseURL: https://infer.flow7.org/v1
   baseurl_source: declared
   description: Authenticated customer inference operations.
   name: Infer by Flow7 Inference API
+  phrasing_intents:
+  - id: createResponse
+    intent: Send a prompt to Infer for a Responses-style response
+    question: How do I send a prompt to Infer and get reasoning and text back in real time?
+  phrasing_ops: 1
   slug: infer-by-flow7-inference-api
 - baseURL: https://infer.flow7.org/v1
   baseurl_source: declared
   conformant_ops: 1
   description: Customer-facing service state without private routing topology.
   name: Infer by Flow7 Status API
+  phrasing_intents:
+  - id: getPublicStatus
+    intent: Check the status of Infer's inference routes
+    question: Are Infer's inference routes up right now?
+  phrasing_ops: 1
   slug: infer-by-flow7-status-api
 - baseURL: https://infer.flow7.org/v1
   baseurl_source: declared
   description: The Generation API from Infer by Flow7 — 6 operation(s) for generation.
   name: Infer by Flow7 Generation API
+  phrasing_intents:
+  - id: generateImage
+    intent: Generate an image from a text prompt
+    question: How do I generate a picture of a sunset over a mountain lake?
+  - id: editImage
+    intent: Edit an existing image with a prompt
+    question: How do I change the background of an existing photo?
+  - id: getImageContent
+    intent: Download a generated image
+    question: How do I download the image my generation request produced?
+  - id: createVideo
+    intent: Create a Seedance video generation task
+    question: How do I generate a short video of a character walking through a forest?
+  - id: getVideo
+    intent: Check a video generation task
+    question: Has my video generation finished yet?
+  - id: getVideoContent
+    intent: Download a completed video
+    question: How do I download the video once it's done generating?
+  phrasing_ops: 6
   slug: infer-by-flow7-generation-api
 - baseURL: https://infer.flow7.org/v1
   baseurl_source: declared
   description: The Messages API from Infer by Flow7 — 1 operation(s) for messages.
   name: Infer by Flow7 Messages API
+  phrasing_intents:
+  - id: createAnthropicMessage
+    intent: Send a message to an Anthropic-compatible model
+    question: How do I send a prompt to an Anthropic-compatible model through Infer?
+  phrasing_ops: 1
   slug: infer-by-flow7-messages-api
 - baseURL: https://infer.flow7.org/v1
   baseurl_source: declared
   description: Completed metered usage and charge receipts.
   name: Infer by Flow7 Usage API
+  phrasing_intents:
+  - id: getUsageReceipt
+    intent: Read a completed usage receipt
+    question: How do I see the details of a completed usage receipt?
+  phrasing_ops: 1
   slug: infer-by-flow7-usage-api
 - baseURL: https://infer.flow7.org/v1
   baseurl_source: declared
   description: The Chat Completions API from Infer by Flow7 — 1 operation(s) for chat completions.
   name: Infer by Flow7 Chat Completions API
+  phrasing_intents:
+  - id: createChatCompletion
+    intent: Generate a chat completion
+    question: How do I get a chat reply from an Infer model through the OpenAI-style chat endpoint?
+  phrasing_ops: 1
   slug: infer-by-flow7-chat-completions-api
 artifact_total: 20
 collections:
@@ -269,7 +324,7 @@ plans:
 - name: Infer by Flow7 Plans Pricing
   plan_count: 4
   slug: infer-by-flow7-plans-pricing
-random_paper: 10
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Infer by Flow7 Rate Limits
@@ -294,7 +349,7 @@ scopes:
   summary_line: 1 scope · bearer token (not OAuth)
 score:
   band: exemplar
-  composite: 66.8
+  composite: 67.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -309,9 +364,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.0
+    base: 63.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.8
+    uncapped: 67.03
   coverage:
     artifact_dirs: 36
     catalog_earned: 50.5
@@ -319,12 +374,12 @@ score:
     catalog_gap: 64.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 83.0
     contract_governance: 31.8
-    contract_quality: 63.9
-    developer_ergonomics: 69.0
+    contract_quality: 66.1
+    developer_ergonomics: 67.4
     discoverability: 78.6
     operational_transparency: 38.1
   previous_composite: 66.8
@@ -333,8 +388,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 66.7
-      total: 12
+      marker_coverage: 100.0
+      total: 7
     mcp: derived
     skills: first-party
   regulatory:
@@ -343,8 +398,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

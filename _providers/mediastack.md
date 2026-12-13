@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -59,11 +61,21 @@ apis:
   baseurl_source: declared
   description: Live and historical news articles from global publishers.
   name: Mediastack News API
+  phrasing_intents:
+  - id: searchNews
+    intent: Search live news articles
+    question: Can I pull today's headlines from a particular country?
+  phrasing_ops: 1
   slug: mediastack-news-api
 - baseURL: https://api.mediastack.com/v1
   baseurl_source: declared
   description: Discovery of supported news sources, publishers, and blogs.
   name: Mediastack Sources API
+  phrasing_intents:
+  - id: listSources
+    intent: List news sources
+    question: Which news sources cover a given country or language?
+  phrasing_ops: 1
   slug: mediastack-sources-api
 artifact_total: 50
 collections:
@@ -83,6 +95,63 @@ collections:
   name: Mediastack News API
   slug: open-mediastack
 common:
+- group: design
+  href: https://artifacts.apis.io/mediastack/rules/mediastack-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mediastack-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mediastack/rules/mediastack-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mediastack-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mediastack/data-model/mediastack-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/mediastack-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/mediastack/errors/mediastack-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/mediastack-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/mediastack/conformance/mediastack-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/mediastack-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/mediastack/overlays/mediastack-news-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/mediastack-news-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/mediastack/llms/mediastack-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/mediastack-llms.txt
+- group: other
+  href: https://artifacts.apis.io/mediastack/hosts/mediastack-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/mediastack-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/mediastack/vendors/mediastack-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/mediastack-vendors.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.mediastack.com/
+- group: start
+  title: ''
+  type: Login
+  url: https://mediastack.com/login
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/apilayer/
 - group: other
   href: https://artifacts.apis.io/mediastack/capabilities/mediastack-capability-edges.yml
   title: ''
@@ -286,7 +355,7 @@ overview: 'Mediastack publishes 1 API contract, indexed on the [APIs.io](https:/
   The Mediastack catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Mediastack''s developer surface includes authentication, developer portal, signup flow, pricing, support, FAQ, and 20 more developer resources.'
+  Mediastack''s developer surface includes authentication, developer portal, signup flow, pricing, support, FAQ, and 32 more developer resources.'
 plans:
 - name: Mediastack Plans Pricing
   plan_count: 5
@@ -294,7 +363,7 @@ plans:
 - name: Mediastack Price Estimates
   plan_count: 0
   slug: mediastack-price-estimates
-random_paper: 6
+random_paper: 10
 rate_limits:
 - limit_count: 8
   name: Mediastack Rate Limits
@@ -325,7 +394,7 @@ rules:
   slug: mediastack-rules
 score:
   band: strong
-  composite: 57.8
+  composite: 59.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -334,40 +403,42 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 57.25
+    base: 59.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.77
+    uncapped: 59.91
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 41
     catalog_earned: 81.0
     catalog_earned_first_party: 12.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.1
   facets:
     access_clarity: 80.9
-    contract_governance: 27.3
+    contract_governance: 31.8
     contract_quality: 70.9
-    developer_ergonomics: 56.0
+    developer_ergonomics: 54.7
     discoverability: 73.2
-    operational_transparency: 11.9
+    operational_transparency: 26.2
   previous_composite: 57.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 2
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

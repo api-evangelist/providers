@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,44 +43,85 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.8
-  scored_at: '2026-11-28'
+  score: 34.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.runinfra.ai/v1
   baseurl_source: declared
   description: The Audio API from RightNow AI — 2 operation(s) for audio.
   name: RightNow AI Audio API
+  phrasing_intents:
+  - id: createTranscription
+    intent: Transcribe speech to text
+    question: How do I turn an audio recording into text?
+  - id: createSpeech
+    intent: Generate speech from text
+    question: How do I turn text into spoken audio?
+  phrasing_ops: 2
   slug: rightnow-audio-api
 - baseURL: https://api.runinfra.ai/v1
   baseurl_source: declared
   description: The Embeddings API from RightNow AI — 1 operation(s) for embeddings.
   name: RightNow AI Embeddings API
+  phrasing_intents:
+  - id: createEmbedding
+    intent: Create vector embeddings for text
+    question: How do I turn a piece of text into a vector embedding?
+  phrasing_ops: 1
   slug: rightnow-embeddings-api
 - baseURL: https://api.runinfra.ai/v1
   baseurl_source: declared
   description: The Images API from RightNow AI — 1 operation(s) for images.
   name: RightNow AI Images API
+  phrasing_intents:
+  - id: createImage
+    intent: Generate images from a prompt
+    question: How do I generate an image from a text prompt?
+  phrasing_ops: 1
   slug: rightnow-images-api
 - baseURL: https://api.runinfra.ai/v1
   baseurl_source: declared
   description: The Models API from RightNow AI — 2 operation(s) for models.
   name: RightNow AI Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List verified deployed models
+    question: Which verified models are deployed in my workspace?
+  - id: retrieveModel
+    intent: Get a verified deployed model
+    question: How do I look up one verified model by ID?
+  phrasing_ops: 2
   slug: rightnow-models-api
 - baseURL: https://api.runinfra.ai/v1
   baseurl_source: declared
   description: The Rerank API from RightNow AI — 1 operation(s) for rerank.
   name: RightNow AI Rerank API
+  phrasing_intents:
+  - id: createRerank
+    intent: Rerank documents for a query
+    question: How do I rerank a batch of documents against a search query?
+  phrasing_ops: 1
   slug: rightnow-rerank-api
 - baseURL: https://api.runinfra.ai/v1
   baseurl_source: declared
   description: The Responses API from RightNow AI — 1 operation(s) for responses.
   name: RightNow AI Responses API
+  phrasing_intents:
+  - id: createResponse
+    intent: Send a chat completion to a compatible LLM
+    question: How do I send a prompt to a compatible LLM deployment through RunInfra?
+  phrasing_ops: 1
   slug: rightnow-responses-api
 - baseURL: https://api.runinfra.ai/v1
   baseurl_source: declared
   description: The Chat Completions API from RightNow AI — 1 operation(s) for chat completions.
   name: RightNow AI Chat Completions API
+  phrasing_intents:
+  - id: createChatCompletion
+    intent: Generate a chat completion
+    question: How do I get a chat reply from a model I deployed?
+  phrasing_ops: 1
   slug: rightnow-chat-completions-api
 artifact_total: 25
 collections:
@@ -326,7 +369,7 @@ plans:
 - name: RightNow AI Price Estimates
   plan_count: 0
   slug: rightnow-price-estimates
-random_paper: 24
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -342,7 +385,7 @@ rules:
   slug: rightnow-rules
 score:
   band: strong
-  composite: 64.8
+  composite: 64.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -357,9 +400,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.68
+    base: 63.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.8
+    uncapped: 64.48
   coverage:
     artifact_dirs: 37
     catalog_earned: 56.5
@@ -367,12 +410,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 100.0
     contract_governance: 18.2
     contract_quality: 61.5
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 42.9
   previous_composite: 64.8
@@ -397,8 +440,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

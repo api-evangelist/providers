@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 19.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Public REST API for Historis operational memory.
@@ -192,7 +194,7 @@ overview: 'Historis publishes 1 API contract, indexed on the [APIs.io](https://a
 
 
   Historis'' developer surface includes engineering blog, documentation, API reference, getting-started guide, pricing, and 17 more developer resources.'
-random_paper: 3
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -208,7 +210,7 @@ rules:
   slug: historis-app-rules
 score:
   band: developing
-  composite: 41.5
+  composite: 40.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -223,22 +225,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.78
+    base: 39.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.48
+    uncapped: 40.46
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.0
   facets:
-    access_clarity: 36.2
+    access_clarity: 31.9
     contract_governance: 22.0
     contract_quality: 60.3
-    developer_ergonomics: 31.0
+    developer_ergonomics: 30.2
     discoverability: 83.9
     operational_transparency: 9.5
   previous_composite: 41.5
@@ -251,12 +253,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/historis-app/historis-app-2026-12-08T214759.png
 security:
 - kind: domain-security
   name: Historis Domain Security

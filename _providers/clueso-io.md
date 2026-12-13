@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: near-conformant
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-28'
+  score: 34.8
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Remote Model Context Protocol server (streamable HTTP, OAuth 2.1 via auth.clueso.io) that lets AI assistants such as ChatGPT, Claude, Gemini CLI, Cursor and VS Code create and edit Clueso videos, proj
@@ -213,6 +215,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/clueso-io-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://clueso.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://help.clueso.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://help.clueso.io/.well-known/skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.clueso.io/.well-known/agent-skills/index.json
 created: '2026-11-04'
 description: 'Clueso (operated by Desklamp, Inc.) is an AI video and documentation platform: record a screen once, or start from a document, a slide deck or a prompt, and Clueso produces a polished, on-brand product video plus a matching step-by-step written help article, with AI voiceovers, avatars, auto-translation, captions, motion graphics and video hosting. It also offers Clueso Agents that script, record and edit videos and regenerate them when a connected GitHub repository changes, and a documented remote MCP server (connect.clueso.io/mcp) for using Clueso from AI assistants. No public REST API reference is published; the help-center OpenAPI link is a Mintlify sample (Plant Store).'
 examples:
@@ -236,12 +254,12 @@ network: true
 overview: 'Clueso is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, AI Video, Documentation, Screen Recording, and Video Creation.
 
 
-  Clueso''s developer surface includes changelog, authentication, API reference, documentation, getting-started guide, support, engineering blog, and 28 more developer resources.'
+  Clueso''s developer surface includes changelog, authentication, API reference, documentation, getting-started guide, support, engineering blog, and 32 more developer resources.'
 plans:
 - name: Clueso Plans Pricing
   plan_count: 4
   slug: clueso-io-plans-pricing
-random_paper: 2
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Clueso Rate Limits
@@ -252,19 +270,19 @@ scopes:
   slug: clueso-io-scopes
   summary_line: 3 scopes
 score:
-  band: developing
-  composite: 41.1
+  band: thin
+  composite: 33.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.58
+      contribution: 0.41
       facet: regulatory
       mean: 17.9
-      score: 28.4
+      score: 20.6
       weight: 0.15
-    base: 39.55
+    base: 33.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.13
+    uncapped: 33.56
   coverage:
     artifact_dirs: 25
     catalog_earned: 54.4
@@ -272,14 +290,14 @@ score:
     catalog_gap: 60.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -7.5
   facets:
-    access_clarity: 83.0
+    access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 16.3
-    developer_ergonomics: 47.6
+    developer_ergonomics: 50.5
     discoverability: 75.0
-    operational_transparency: 14.3
+    operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -294,10 +312,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 20.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

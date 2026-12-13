@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.0
-  scored_at: '2026-11-28'
+  score: 40.1
+  scored_at: '2026-12-12'
 api_count: 6
 apis:
 - baseURL: https://api.hasdata.com
@@ -75,8 +77,13 @@ apis:
   description: 'hasdata-com youtube API as documented publicly: 3 operations. Contract generated from the documentation by API Evangelist (2026-10-29); not the provider''s own document.'
   name: hasdata-com youtube API
   slug: youtube-api
-artifact_total: 14
+artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/hasdata-com/capabilities/hasdata-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/hasdata-com-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/hasdata-com/rules/hasdata-com-rules.yml
   title: ''
@@ -221,6 +228,34 @@ common:
   title: ''
   type: DataLicense
   url: data-license/hasdata-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hasdata/agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hasdata/trend-radar-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hasdata/hasdata-openclaw-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hasdata/hasdata-claude-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hasdata/hasdata-cursor-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.hasdata.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.hasdata.com/.well-known/skills/index.json
 created: '2026-10-29'
 description: HasData provides a web scraping service for data pipelines and AI, offering a suite of APIs that transform any URL into structured JSON or Markdown. The platform includes specialized APIs for Google SERP, Maps, News, Amazon, Zillow, and more, with pricing per 1k requests. It supports no‑code scrapers, MCP servers for LLM integration, and a CLI tool. Users can get started quickly via a quickstart guide, and the service handles proxies, rendering, and retries automatically.
 image: https://hasdata.com/og-home.png
@@ -239,8 +274,8 @@ overview: 'hasdata-com is listed with 6 APIs on the [APIs.io](https://apis.io/) 
   The hasdata-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  hasdata-com''s developer surface includes CLI, authentication, signup flow, documentation, API reference, getting-started guide, engineering blog, and 24 more developer resources.'
-random_paper: 24
+  hasdata-com''s developer surface includes CLI, authentication, signup flow, documentation, API reference, getting-started guide, engineering blog, and 32 more developer resources.'
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: hasdata-com Rate Limits
@@ -258,38 +293,33 @@ rules:
     info: 1
     warn: 1
   slug: hasdata-com-rules
-scopes:
-- name: hasdata-com Scopes
-  scope_count: 0
-  slug: hasdata-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 37.0
+  composite: 33.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 17.3
       weight: 0.15
-    base: 35.31
+    base: 33.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.0
+    uncapped: 33.7
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 40.8
     catalog_earned_first_party: 0.0
     catalog_gap: 74.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.3
   facets:
-    access_clarity: 51.1
+    access_clarity: 40.4
     contract_governance: 22.0
     contract_quality: 13.5
-    developer_ergonomics: 56.4
+    developer_ergonomics: 57.4
     discoverability: 71.7
     operational_transparency: 4.8
   needs_work:
@@ -313,9 +343,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

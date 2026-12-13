@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-28'
+  score: 39.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -60,41 +62,141 @@ apis:
   baseurl_source: declared
   description: Endpoints for AI agents to programmatically set up Zenzap organizations. Use `POST /v2/agentic/organization/create` to create an organization, install a bot, and invite a human user in a single reques
   name: ZenZap Agentic API
+  phrasing_intents:
+  - id: createAgenticOrganization
+    intent: Create an organization for an agent bot
+    question: How does an AI agent create a Zenzap organization and install itself as the bot?
+  phrasing_ops: 1
   slug: zenzap-agentic-api
 - baseURL: https://api.zenzap.co
   baseurl_source: declared
   description: 'Long polling allows your integration to fetch outbound events instead of receiving webhooks. Use `GET /v2/updates` with: - `offset`: value returned as `nextOffset` from the previous response - `limit`'
   name: ZenZap Long Polling API
+  phrasing_intents:
+  - id: getUpdates
+    intent: Poll for bot outbound events
+    question: How do I fetch outbound events for bots that use polling delivery?
+  phrasing_ops: 1
   slug: zenzap-long-polling-api
 - baseURL: https://api.zenzap.co
   baseurl_source: declared
   description: Operations for retrieving organization members
   name: ZenZap Members API
+  phrasing_intents:
+  - id: listMembers
+    intent: List active members of the organization
+    question: Who are the active members in my Zenzap organization?
+  - id: getCurrentMember
+    intent: Get the member behind the current API key
+    question: Which member does my current API key belong to?
+  phrasing_ops: 2
   slug: zenzap-members-api
 - baseURL: https://api.zenzap.co
   baseurl_source: declared
   description: Operations for sending messages
   name: ZenZap Messages API
+  phrasing_intents:
+  - id: createMessage
+    intent: Send a message to a topic
+    question: How do I send a text message to a Zenzap topic?
+  - id: deleteMessage
+    intent: Delete a message I sent
+    question: How do I delete a message my bot sent?
+  - id: patchMessage
+    intent: Edit a message I sent
+    question: How do I edit a message my bot already posted?
+  - id: addMessageReaction
+    intent: React to a message with an emoji
+    question: How do I add an emoji reaction to a message?
+  - id: deleteMessageReaction
+    intent: Remove a reaction from a message
+    question: How do I take back an emoji reaction I added?
+  - id: markMessageDelivered
+    intent: Mark a message as delivered
+    question: How do I mark a message as delivered?
+  - id: markMessageRead
+    intent: Mark a message as read
+    question: How does my app confirm a Zenzap message has been read by the bot?
+  phrasing_ops: 7
   slug: zenzap-messages-api
 - baseURL: https://api.zenzap.co
   baseurl_source: declared
   description: Operations for creating polls, recording votes, and retracting votes. Polls are posted as messages in a topic. When you create a poll, each option is assigned a server-generated 6-character ID — use t
   name: ZenZap Polls API
+  phrasing_intents:
+  - id: createPoll
+    intent: Create a poll in a topic
+    question: How do I post a poll in a Zenzap topic?
+  - id: createPollVote
+    intent: Vote on a poll
+    question: How do I cast a vote on a poll as the bot?
+  - id: deletePollVote
+    intent: Retract a poll vote
+    question: How do I retract a vote I cast on a poll?
+  phrasing_ops: 3
   slug: zenzap-polls-api
 - baseURL: https://api.zenzap.co
   baseurl_source: declared
   description: Operations for managing tasks
   name: ZenZap Tasks API
+  phrasing_intents:
+  - id: listTasks
+    intent: List tasks in a topic
+    question: Which tasks are open in a topic?
+  - id: createTask
+    intent: Create a task in a topic
+    question: How do I create a task in a topic?
+  - id: getTask
+    intent: Get a task
+    question: What is the status of a task?
+  - id: patchTask
+    intent: Update a task
+    question: How do I mark a task done?
+  - id: deleteTask
+    intent: Delete a task
+    question: How do I delete a task?
+  phrasing_ops: 5
   slug: zenzap-tasks-api
 - baseURL: https://api.zenzap.co
   baseurl_source: declared
   description: Operations for managing topics (group chats/channels/conversations)
   name: ZenZap Topics (group chats/channels/conversations) API
+  phrasing_intents:
+  - id: listTopics
+    intent: List topics and direct messages
+    question: Which topics and direct messages is my bot a member of?
+  - id: createTopic
+    intent: Create a topic with members
+    question: How do I create a new topic with specific members?
+  - id: getTopicByExternalId
+    intent: Get a topic by its external ID
+    question: How do I look up a topic using the external ID I set when creating it?
+  - id: getTopic
+    intent: Get a topic's details
+    question: What members are in a topic and what is its description?
+  - id: updateTopic
+    intent: Rename or redescribe a topic
+    question: Can I rename an existing topic?
+  - id: getTopicMessages
+    intent: List messages in a topic
+    question: How do I read the messages in a topic?
+  - id: addTopicMembers
+    intent: Add members to a topic
+    question: How do I add new members to an existing topic?
+  - id: removeTopicMembers
+    intent: Remove members from a topic
+    question: How do I remove members from a topic?
+  phrasing_ops: 8
   slug: zenzap-topics-group-chats-channels-conversations-api
 - baseURL: https://api.zenzap.co
   baseurl_source: declared
   description: 'OAuth 2.0 `client_credentials` grant. Used by API-key bots that were created with `credentialType: oauth` to mint short-lived bearer access tokens. **In a nutshell:** 1. Get a `clientId` and `clientSe'
   name: ZenZap O Auth API
+  phrasing_intents:
+  - id: issueOAuthToken
+    intent: Get an OAuth access token for a bot
+    question: How do I get a short-lived bearer token for my bot?
+  phrasing_ops: 1
   slug: zenzap-oauth-api
 artifact_total: 30
 asyncapis:
@@ -328,7 +430,7 @@ plans:
 - name: ZenZap Price Estimates
   plan_count: 0
   slug: zenzap-price-estimates
-random_paper: 14
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -349,7 +451,7 @@ scopes:
   summary_line: 12 scopes · clientCredentials
 score:
   band: strong
-  composite: 61.5
+  composite: 61.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -364,9 +466,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 57.05
+    base: 56.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.49
+    uncapped: 61.23
   coverage:
     artifact_dirs: 36
     catalog_earned: 56.5
@@ -374,12 +476,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 95.7
     contract_governance: 18.2
     contract_quality: 62.8
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 7.1
   previous_composite: 61.5
@@ -399,8 +501,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

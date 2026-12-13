@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.4
-  scored_at: '2026-11-28'
+  score: 58.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -58,26 +60,54 @@ apis:
   baseurl_source: declared
   description: The Purge API from Sprig — 1 operation(s) for purge.
   name: Sprig Purge API
+  phrasing_intents:
+  - id: post-v2-purge-visitors
+    intent: Purge users' data under GDPR or CCPA
+    question: How do I delete a batch of users and their data for a GDPR request?
+  phrasing_ops: 1
   slug: sprig-purge-api
 - baseURL: https://api.sprig.com
   baseurl_source: declared
   description: The Responses API from Sprig — 1 operation(s) for responses.
   name: Sprig Responses API
+  phrasing_intents:
+  - id: get-v1-responses
+    intent: List survey responses
+    question: How do I pull all the responses from a survey?
+  phrasing_ops: 1
   slug: sprig-responses-api
 - baseURL: https://api.sprig.com
   baseurl_source: declared
   description: The Surveys API from Sprig — 1 operation(s) for surveys.
   name: Sprig Surveys API
+  phrasing_intents:
+  - id: get-v1-surveys
+    intent: List surveys
+    question: Which surveys are still in progress?
+  phrasing_ops: 1
   slug: sprig-surveys-api
 - baseURL: https://api.sprig.com
   baseurl_source: declared
   description: The Themes API from Sprig — 1 operation(s) for themes.
   name: Sprig Themes API
+  phrasing_intents:
+  - id: get-v1-themes
+    intent: List themes from studies
+    question: Which themes did my studies generate?
+  phrasing_ops: 1
   slug: sprig-themes-api
 - baseURL: https://api.sprig.com
   baseurl_source: declared
   description: The Users API from Sprig — 2 operation(s) for users.
   name: Sprig Users API
+  phrasing_intents:
+  - id: post-user-v2
+    intent: Upsert a user
+    question: How do I create or update a user in Sprig?
+  - id: get-v2-users-:userId
+    intent: Retrieve a user
+    question: How do I look up a user by their user ID?
+  phrasing_ops: 2
   slug: sprig-users-api
 artifact_total: 18
 asyncapis:
@@ -290,7 +320,7 @@ plans:
 - name: Sprig Plans Pricing
   plan_count: 1
   slug: sprig-plans-pricing
-random_paper: 3
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -311,7 +341,7 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: strong
-  composite: 59.5
+  composite: 58.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -326,9 +356,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 56.26
+    base: 55.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.47
+    uncapped: 58.23
   coverage:
     artifact_dirs: 40
     catalog_earned: 49.5
@@ -336,14 +366,14 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.3
   facets:
     access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 64.0
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 75.0
-    operational_transparency: 45.2
+    operational_transparency: 38.1
   previous_composite: 59.5
   provenance:
     agentic_access: derived
@@ -361,8 +391,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

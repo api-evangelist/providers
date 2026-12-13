@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: quarter
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.7
-  scored_at: '2026-11-28'
+  score: 42.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -353,6 +355,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/sailpoint-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sailpoint-oss/ui-plugin-templates
 created: '2025-02-17'
 description: Enterprise identity security and governance platform providing identity management, access governance, and compliance solutions for workforce and non-employee identities. SailPoint delivers cloud-native IAM, certification automation, role mining, AI-driven recommendations, and developer-friendly APIs for integrating identity into any workflow.
 examples:
@@ -530,12 +536,12 @@ overview: 'SailPoint publishes 1 API contract, indexed on the [APIs.io](https://
   The SailPoint catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SailPoint''s developer surface includes authentication, getting-started guide, engineering blog, support, CLI, tooling, and 51 more developer resources.'
+  SailPoint''s developer surface includes authentication, getting-started guide, engineering blog, support, CLI, tooling, and 52 more developer resources.'
 plans:
 - name: SailPoint Plans Pricing
   plan_count: 1
   slug: sailpoint-plans-pricing
-random_paper: 17
+random_paper: 27
 rate_limits:
 - limit_count: 1
   name: SailPoint Rate Limits
@@ -571,7 +577,7 @@ scopes:
   summary_line: 11 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 57.3
+  composite: 58.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -586,9 +592,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.97
+    base: 57.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.26
+    uncapped: 58.6
   coverage:
     artifact_dirs: 31
     catalog_earned: 58.4
@@ -596,12 +602,12 @@ score:
     catalog_gap: 56.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 36.2
     contract_governance: 27.3
     contract_quality: 76.3
-    developer_ergonomics: 78.6
+    developer_ergonomics: 85.3
     discoverability: 57.1
     operational_transparency: 38.1
   jurisdiction:
@@ -623,8 +629,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

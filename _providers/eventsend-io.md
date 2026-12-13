@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.2
-  scored_at: '2026-11-28'
+  score: 39.1
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Reference for POST /api/events — fields, limits, levels, idempotency, rate limits, and every response code.
@@ -52,7 +54,7 @@ apis:
 - description: 'EventSend API as documented publicly: 9 operations. Contract generated from the documentation by API Evangelist (2026-11-07); not the provider''s own document.'
   name: EventSend API
   slug: eventsend-io-api
-artifact_total: 17
+artifact_total: 16
 common:
 - group: operate
   href: https://artifacts.apis.io/eventsend-io/rate-limits/eventsend-io-rate-limits.yml
@@ -254,7 +256,7 @@ plans:
 - name: EventSend Plans Pricing
   plan_count: 0
   slug: eventsend-io-plans-pricing
-random_paper: 11
+random_paper: 1
 rate_limits:
 - limit_count: 2
   name: EventSend Rate Limits
@@ -272,25 +274,20 @@ rules:
     info: 3
     warn: 1
   slug: eventsend-io-rules
-scopes:
-- name: EventSend Scopes
-  scope_count: 0
-  slug: eventsend-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 43.2
+  composite: 41.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 30.4
       weight: 0.15
-    base: 39.44
+    base: 39.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.2
+    uncapped: 41.49
   coverage:
     artifact_dirs: 34
     catalog_earned: 65.8
@@ -298,12 +295,12 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
     contract_quality: 27.4
-    developer_ergonomics: 52.4
+    developer_ergonomics: 51.2
     discoverability: 76.7
     operational_transparency: 28.6
   needs_work:
@@ -326,9 +323,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

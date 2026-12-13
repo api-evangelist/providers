@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.6
-  scored_at: '2026-11-28'
+  score: 16.8
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: REST API for managing Komodor clusters, services, monitors, RBAC policies, and integrations programmatically. Authentication uses an API key generated from the API Keys tab in the User Settings page a
@@ -93,6 +95,14 @@ common:
   title: ''
   type: Blog
   url: https://komodor.com/blog/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/komodorio/terraform-provider-agentops
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/komodorio/hello-world-continual-learning
 created: '2026-05-11'
 description: Komodor is an autonomous AI SRE platform for Kubernetes observability, troubleshooting, and operations across multiple clusters. The platform surfaces cluster events, deployment timelines, dependency maps, and remediation runbooks to help platform and SRE teams diagnose incidents faster. Komodor exposes a REST API plus a Terraform provider for managing clusters, services, monitors, and policies, authenticated with API keys generated from the User Settings page.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/komodor.png
@@ -108,11 +118,11 @@ network: true
 overview: 'Komodor is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Kubernetes, Observability, SRE, Troubleshooting, and DevOps.
 
 
-  Komodor''s developer surface includes documentation, pricing, signup flow, engineering blog, and 7 more developer resources.'
-random_paper: 9
+  Komodor''s developer surface includes documentation, pricing, signup flow, engineering blog, and 9 more developer resources.'
+random_paper: 7
 score:
-  band: minimal
-  composite: 9.4
+  band: emerging
+  composite: 11.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -121,9 +131,9 @@ score:
       mean: 15.1
       score: 0.0
       weight: 0.15
-    base: 11.66
+    base: 13.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.4
+    uncapped: 11.56
   coverage:
     artifact_dirs: 8
     catalog_earned: 37.0
@@ -131,12 +141,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.2
   facets:
     access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 17.9
     discoverability: 75.0
     operational_transparency: 4.8
   previous_composite: 9.4
@@ -148,8 +158,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: signal
     delegated_identity: documented
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 48.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 0
@@ -671,6 +673,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/hootsuite-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.hootsuite.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://hootsuite.com/.well-known/agent-skills/index.json
 created: '2026-05-11'
 description: Hootsuite is a social media management platform that lets organizations schedule posts, monitor conversations, run paid campaigns, and analyze performance across LinkedIn, X (Twitter), Facebook, Instagram, TikTok, YouTube, and Pinterest from a single dashboard. The platform serves marketers, agencies, and enterprises with collaboration, approval, and governance workflows. Hootsuite publishes four first-party machine-readable API contracts on platform.hootsuite.com — a 48-operation REST API for messages, media, social profiles, members, teams and SCIM 2.0 provisioning; an Analytics API for organic and paid metrics; the Inbox 2.0 (Sparkcentral) API for CRM, virtual agents, queues and proactive messaging; and the Amplify employee-advocacy API — all authenticated with OAuth 2.0. It also serves an RFC 9727 API catalog, RFC 8414 authorization server metadata and RFC 9728 protected resource metadata.
 finops:
@@ -697,7 +707,7 @@ overview: 'Hootsuite publishes 8 API contracts, indexed on the [APIs.io](https:/
   The Hootsuite catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Hootsuite''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, signup flow, pricing, and 46 more developer resources.'
+  Hootsuite''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, signup flow, pricing, and 48 more developer resources.'
 plans:
 - name: Hootsuite Plans Pricing
   plan_count: 4
@@ -705,7 +715,7 @@ plans:
 - name: Hootsuite Price Estimates
   plan_count: 0
   slug: hootsuite-price-estimates
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 2
   name: Hootsuite Rate Limits
@@ -730,7 +740,7 @@ scopes:
   summary_line: 2 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 73.0
+  composite: 72.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -745,9 +755,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 69.21
+    base: 68.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.0
+    uncapped: 72.68
   coverage:
     artifact_dirs: 41
     catalog_earned: 67.5
@@ -755,12 +765,12 @@ score:
     catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 68.3
-    developer_ergonomics: 70.8
+    developer_ergonomics: 69.2
     discoverability: 80.0
     operational_transparency: 76.2
   jurisdiction:
@@ -787,8 +797,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

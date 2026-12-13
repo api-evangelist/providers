@@ -17,7 +17,8 @@ agent_readiness:
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-28'
+  score: 28.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -49,7 +51,7 @@ agentic_access:
   operation_count: 8
   slug: university-of-lausanne-agentic-access
   summary_line: 8 operations
-api_count: 3
+api_count: 8
 apis:
 - baseURL: https://spica.unil.ch
   baseurl_source: declared
@@ -89,7 +91,7 @@ apis:
 - description: UNIL's entry in the Research Organization Registry, https://ror.org/019whta54, established 1537, domain unil.ch, cross-walked to Fundref 501100006390, GRID grid.9851.5, ISNI 0000 0001 2165 4204 and Wi
   name: ROR organisation registration
   slug: ror-registration
-artifact_total: 30
+artifact_total: 35
 collections:
 - collection_type: open
   name: IRIS Repository (DSpace REST API) Core API
@@ -104,6 +106,70 @@ collections:
   name: IRIS Repository (DSpace REST API) Core Projects.json API
   slug: open-university-of-lausanne-projects-json-api
 common:
+- group: design
+  href: https://artifacts.apis.io/university-of-lausanne/rules/university-of-lausanne-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/university-of-lausanne-rules.yml
+- group: design
+  href: https://artifacts.apis.io/university-of-lausanne/rules/university-of-lausanne-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/university-of-lausanne-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/university-of-lausanne/json-ld/university-of-lausanne-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/university-of-lausanne-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/university-of-lausanne/data-model/university-of-lausanne-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/university-of-lausanne-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/university-of-lausanne/security/university-of-lausanne-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/university-of-lausanne-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/university-of-lausanne/errors/university-of-lausanne-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/university-of-lausanne-problem-types.yml
+- group: auth
+  href: https://artifacts.apis.io/university-of-lausanne/well-known/university-of-lausanne-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/university-of-lausanne-security.txt
+- group: agent
+  href: https://artifacts.apis.io/university-of-lausanne/well-known/university-of-lausanne-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/university-of-lausanne-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-lausanne/hosts/university-of-lausanne-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/university-of-lausanne-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/university-of-lausanne/integrations/university-of-lausanne-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/university-of-lausanne-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-lausanne/vendors/university-of-lausanne-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/university-of-lausanne-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.unil.ch/news/fr/1796636446124
+- group: auth
+  href: https://artifacts.apis.io/university-of-lausanne/security/university-of-lausanne-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/university-of-lausanne-vulnerability-disclosure.yml
 - group: company
   title: ''
   type: Website
@@ -181,11 +247,6 @@ common:
   title: ''
   type: Conformance
   url: conformance/university-of-lausanne-conformance.yml
-- group: auth
-  href: https://artifacts.apis.io/university-of-lausanne/authentication/university-of-lausanne-authentication.yml
-  title: ''
-  type: Authentication
-  url: authentication/university-of-lausanne-authentication.yml
 - group: design
   href: https://artifacts.apis.io/university-of-lausanne/errors/university-of-lausanne-errors.yml
   title: ''
@@ -265,12 +326,24 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/university-of-lausanne.png
 json_schemas:
+- name: ApiRoot
+  property_count: 9
+  slug: university-of-lausanne-api-root
+- name: CollectionPage
+  property_count: 3
+  slug: university-of-lausanne-collection-page
+- name: CommunityPage
+  property_count: 3
+  slug: university-of-lausanne-community-page
 - name: DSpace Community
   property_count: 9
   slug: university-of-lausanne-community
 - name: SPICA Project
   property_count: 11
   slug: university-of-lausanne-project
+- name: SearchResult
+  property_count: 9
+  slug: university-of-lausanne-search-result
 json_structures:
 - name: University of Lausanne Community Structure
   property_count: 8
@@ -288,18 +361,18 @@ modified: '2026-09-01'
 name: University of Lausanne
 nav: Providers
 network: true
-overview: 'University of Lausanne publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including SPICA Atlas Projects.json API, SPICA Atlas Projects API, IRIS Repository Core API (DSpace REST), and 5 more. Tagged areas include Education, Higher Education, University, Switzerland, and Open Science.
+overview: 'University of Lausanne is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including SPICA Atlas Projects.json API, SPICA Atlas Projects API, IRIS Repository Core API (DSpace REST), and 5 more. Tagged areas include Education, Higher Education, University, Switzerland, and Open Science.
 
 
   The University of Lausanne catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  University of Lausanne''s developer surface includes documentation, API reference, engineering blog, support, authentication, and 25 more developer resources.'
+  University of Lausanne''s developer surface includes documentation, API reference, engineering blog, support, and 38 more developer resources.'
 plans:
 - name: University of Lausanne Plans Pricing
   plan_count: 2
   slug: university-of-lausanne-plans-pricing
-random_paper: 18
+random_paper: 12
 rate_limits:
 - limit_count: 1
   name: University of Lausanne Rate Limits
@@ -330,7 +403,7 @@ rules:
   slug: university-of-lausanne-rules
 score:
   band: developing
-  composite: 47.0
+  composite: 48.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -339,23 +412,23 @@ score:
       mean: 18.4
       score: 32.4
       weight: 0.15
-    base: 44.93
+    base: 46.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.03
+    uncapped: 48.1
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 57.8
+    artifact_dirs: 34
+    catalog_earned: 66.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.3
+    catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 36.2
     contract_governance: 35.6
-    contract_quality: 64.3
-    developer_ergonomics: 33.3
-    discoverability: 82.1
+    contract_quality: 77.8
+    developer_ergonomics: 20.9
+    discoverability: 83.9
     operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -373,15 +446,16 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
-      total: 5
+      total: 8
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
     score: 32.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -397,6 +471,10 @@ security:
   name: University of Lausanne Domain Security
   slug: university-of-lausanne-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: University of Lausanne Vulnerability Disclosure
+  slug: university-of-lausanne-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: university-of-lausanne
 tags:
 - Education

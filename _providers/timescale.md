@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.5
-  scored_at: '2026-11-28'
+  score: 40.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 53
   human_in_the_loop: 4
@@ -585,6 +587,34 @@ common:
   title: ''
   type: DataLicense
   url: data-license/timescale-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/timescale/pg-aiguide
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/timescale/sigma-rules
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/timescale/searchgres-js
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/timescale/uns_adapters_claude
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/timescale/rsigma
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/timescale/mcp-boilerplate-node
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/timescale/timecalc-mcp
 created: '2026-08-05'
 description: Timescale — rebranded as Tiger Data in 2025 — is the PostgreSQL data platform company behind TimescaleDB, the open-source PostgreSQL extension for time-series and real-time analytics, and Tiger Cloud, a fully managed PostgreSQL cloud service on AWS and Azure. The platform adds hypertables (automatic time-based partitioning), Hypercore hybrid row-columnar storage, native columnar compression, continuous aggregates, tiered storage to S3, database forks, read replica sets and connection pooling on top of standard PostgreSQL. The company also ships pg_textsearch (BM25 full-text search in Postgres), pgvectorscale and pgai for vector and AI workloads, the Tiger Cloud REST API for programmatic service management, the Tiger CLI with a built-in MCP server, and Ghost, an agent-oriented Postgres provisioning service at ghost.build.
 finops:
@@ -710,7 +740,7 @@ overview: 'Timescale publishes 2 API contracts, indexed on the [APIs.io](https:/
   The Timescale catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Timescale''s developer surface includes authentication, CLI, changelog, release notes, sandbox, developer console, documentation, and 55 more developer resources.'
+  Timescale''s developer surface includes authentication, CLI, changelog, release notes, sandbox, developer console, documentation, and 62 more developer resources.'
 plans:
 - name: Timescale Plans Pricing
   plan_count: 3
@@ -718,7 +748,7 @@ plans:
 - name: Timescale Price Estimates
   plan_count: 0
   slug: timescale-price-estimates
-random_paper: 15
+random_paper: 27
 rate_limits:
 - limit_count: 4
   name: Timescale Rate Limits
@@ -753,11 +783,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 69.73
+    base: 69.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.05
+    uncapped: 72.14
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 80.0
     catalog_earned_first_party: 12.0
     catalog_gap: 35.0
@@ -768,7 +798,7 @@ score:
     access_clarity: 89.4
     contract_governance: 19.7
     contract_quality: 65.6
-    developer_ergonomics: 82.7
+    developer_ergonomics: 83.1
     discoverability: 85.0
     operational_transparency: 61.9
   needs_work:
@@ -802,8 +832,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

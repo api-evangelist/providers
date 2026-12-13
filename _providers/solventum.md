@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Solventum's Health Information Systems (formerly 3M HIS) provides APIs for clinical documentation, coding and grouping, computer-assisted coding (CAC), revenue cycle management, and healthcare analyti
@@ -184,7 +186,7 @@ plans:
 - name: Solventum Plans Pricing
   plan_count: 3
   slug: solventum-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 5
   name: Solventum Rate Limits
@@ -212,9 +214,9 @@ score:
       mean: 12.1
       score: 3.9
       weight: 0.15
-    base: 12.5
+    base: 12.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.27
+    uncapped: 11.25
   coverage:
     artifact_dirs: 15
     catalog_earned: 46.3
@@ -227,7 +229,7 @@ score:
     access_clarity: 6.4
     contract_governance: 9.8
     contract_quality: 7.9
-    developer_ergonomics: 3.6
+    developer_ergonomics: 3.5
     discoverability: 64.3
     operational_transparency: 7.1
   previous_composite: 11.3
@@ -238,8 +240,8 @@ score:
     regime: Health
     regime_id: health
     score: 3.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Production REST API behind the Heartflow One platform, observed live at https://api.heartflow.net. Every probed route answers with the Django REST Framework challenge {"detail":"Authentication credent
@@ -173,7 +175,7 @@ plans:
 - name: HeartFlow Plans Pricing
   plan_count: 0
   slug: heartflow-plans-pricing
-random_paper: 10
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: HeartFlow Rate Limits
@@ -189,9 +191,9 @@ score:
       mean: 12.1
       score: 13.2
       weight: 0.15
-    base: 21.06
+    base: 21.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.22
+    uncapped: 21.2
   coverage:
     artifact_dirs: 17
     catalog_earned: 37.0
@@ -204,7 +206,7 @@ score:
     access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 66.1
     operational_transparency: 4.8
   jurisdiction:
@@ -234,8 +236,8 @@ score:
     regime: Health
     regime_id: health
     score: 13.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

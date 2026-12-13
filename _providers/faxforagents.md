@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,16 +35,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-28'
+  score: 34.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 89
   human_in_the_loop: 11
@@ -160,7 +162,7 @@ apis:
   description: The webhooks API from Fax for Agents — 10 operation(s) for webhooks.
   name: Fax for Agents Webhooks API
   slug: faxforagents-webhooks-api
-artifact_total: 99
+artifact_total: 98
 common:
 - group: other
   href: https://artifacts.apis.io/faxforagents/capabilities/faxforagents-capability-edges.yml
@@ -381,6 +383,30 @@ common:
   title: ''
   type: DataLicense
   url: data-license/faxforagents-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/faxforagents/claude-code-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/faxforagents/cursor-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/faxforagents/kiro-power
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/faxforagents/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/faxforagents/hermes-integration
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/faxforagents/chatgpt-plugin
 created: '2026-10-31'
 description: Fax for Agents provides a modern fax API and a hosted Multi-Channel Platform (MCP) server designed for AI agents, enabling them to send and receive faxes programmatically within defined permissions and budgets. Built by JSB Holdings LLC, the service offers SDKs, webhooks, sandbox testing, and comprehensive documentation to integrate fax capabilities into AI-driven workflows worldwide.
 finops:
@@ -607,12 +633,12 @@ overview: 'Fax for Agents publishes 2 API contracts, indexed on the [APIs.io](ht
   The Fax for Agents catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Fax for Agents'' developer surface includes CLI, changelog, sandbox, authentication, documentation, API reference, getting-started guide, and 40 more developer resources.'
+  Fax for Agents'' developer surface includes CLI, changelog, sandbox, authentication, documentation, API reference, getting-started guide, and 46 more developer resources.'
 plans:
 - name: Fax for Agents Plans Pricing
   plan_count: 1
   slug: faxforagents-plans-pricing
-random_paper: 14
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Fax for Agents Rate Limits
@@ -630,21 +656,16 @@ rules:
     info: 1
     warn: 3
   slug: faxforagents-rules
-scopes:
-- name: Fax for Agents Scopes
-  scope_count: 0
-  slug: faxforagents-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 69.4
+  composite: 67.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.0
+      contribution: 2.64
       facet: regulatory
       mean: 15.1
-      score: 41.8
+      score: 32.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -652,9 +673,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 66.06
+    base: 65.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.36
+    uncapped: 67.15
   coverage:
     artifact_dirs: 44
     catalog_earned: 70.8
@@ -662,14 +683,14 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.3
   facets:
     access_clarity: 78.7
     contract_governance: 22.0
     contract_quality: 65.2
-    developer_ergonomics: 80.4
+    developer_ergonomics: 80.8
     discoverability: 91.1
-    operational_transparency: 47.6
+    operational_transparency: 40.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -692,9 +713,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 32.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -14,10 +14,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.5
-  scored_at: '2026-11-28'
+  score: 40.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 1
@@ -103,6 +105,11 @@ apis:
   slug: ownerspec-com-sitemap-xml-api
 artifact_total: 16
 common:
+- group: other
+  href: https://artifacts.apis.io/ownerspec-com/capabilities/ownerspec-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ownerspec-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/ownerspec-com/agentic-access/ownerspec-com-agentic-access.yml
   title: ''
@@ -204,8 +211,8 @@ overview: 'OwnerSpec publishes 1 API contract, indexed on the [APIs.io](https://
   The OwnerSpec catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  OwnerSpec''s developer surface includes documentation and 16 more developer resources.'
-random_paper: 20
+  OwnerSpec''s developer surface includes documentation and 17 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -236,11 +243,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 27.24
+    base: 27.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.65
+    uncapped: 27.57
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -251,7 +258,7 @@ score:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 48.5
-    developer_ergonomics: 16.0
+    developer_ergonomics: 15.6
     discoverability: 85.0
     operational_transparency: 9.5
   needs_work:
@@ -277,8 +284,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

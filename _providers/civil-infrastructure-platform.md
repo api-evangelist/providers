@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 11.0
-  scored_at: '2026-11-28'
+  score: 10.7
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: 'The CIP Kernel is a Super Long-Term Support (SLTS) Linux kernel branch maintained for ten or more years, providing a stable base for industrial systems that must remain in service across multi-decade '
@@ -261,6 +263,14 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/cip-project
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.cip-project.org/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://cip-project.org/.well-known/agent-skills/index.json
 created: '2026-03-16'
 description: 'The Civil Infrastructure Platform (CIP) is a Linux Foundation collaborative project that builds an industrial-grade open source base layer for civil infrastructure systems such as transportation, power generation and distribution, building and city management, industrial control, and healthcare equipment. CIP curates a Super Long-Term Support (SLTS) kernel and core user-space packages that can be maintained for more than ten years, plus working groups for security (IEC 62443 alignment), software update, real-time, and testing. CIP''s primary programmable interface is source code — the kernel, CIP Core images and tooling published through GitLab and Debian-derived package archives — and it publishes machine-readable product lifecycle data for those. CIP also serves one live REST API: its own event calendar at cip-project.org/wp-json, declared in an RFC 9727 /.well-known/api-catalog and described by OpenAPI documents the site serves itself.'
 finops:
@@ -288,12 +298,12 @@ overview: 'Civil Infrastructure Platform publishes 3 API contracts, indexed on t
   The Civil Infrastructure Platform catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Civil Infrastructure Platform''s developer surface includes authentication, GitHub presence, engineering blog, documentation, support, pricing, signup flow, and 36 more developer resources.'
+  Civil Infrastructure Platform''s developer surface includes authentication, GitHub presence, engineering blog, documentation, support, pricing, signup flow, and 38 more developer resources.'
 plans:
 - name: Civil Infrastructure Platform Plans Pricing
   plan_count: 0
   slug: civil-infrastructure-platform-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Civil Infrastructure Platform Rate Limits
@@ -313,7 +323,7 @@ rules:
   slug: civil-infrastructure-platform-rules
 score:
   band: thin
-  composite: 33.8
+  composite: 32.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -328,9 +338,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.45
+    base: 29.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.78
+    uncapped: 32.22
   coverage:
     artifact_dirs: 26
     catalog_earned: 41.8
@@ -338,12 +348,12 @@ score:
     catalog_gap: 73.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 31.9
     contract_governance: 29.5
     contract_quality: 12.7
-    developer_ergonomics: 37.5
+    developer_ergonomics: 29.7
     discoverability: 71.4
     operational_transparency: 28.6
   previous_composite: 33.8
@@ -357,8 +367,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

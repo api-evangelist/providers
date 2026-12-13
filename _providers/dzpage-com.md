@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Free REST API providing DayZ item data as documented on the DZPage developer page.
@@ -51,6 +53,11 @@ apis:
   slug: dzpage-com-api
 artifact_total: 7
 common:
+- group: other
+  href: https://artifacts.apis.io/dzpage-com/capabilities/dzpage-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/dzpage-com-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/dzpage-com/rules/dzpage-com-rules.yml
   title: ''
@@ -132,7 +139,7 @@ overview: 'DZPage is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
 
 
   The DZPage catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 11
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 75
@@ -161,7 +168,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 12.25
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 46.8
     catalog_earned_first_party: 0.0
     catalog_gap: 68.3
@@ -196,8 +203,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

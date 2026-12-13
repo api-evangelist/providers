@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,104 +48,388 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.8
-  scored_at: '2026-11-28'
+  score: 37.3
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - baseURL: https://api.cmp.optimizely.com/v3
   baseurl_source: declared
   description: The Assets API from Newscred — 1 operation(s) for assets.
   name: Newscred Assets API
+  phrasing_intents:
+  - id: getAssetUrl
+    intent: Get the URL of an asset
+    question: How do I get the download URL for an asset?
+  phrasing_ops: 1
   slug: newscred-assets-api
 - baseURL: https://api.cmp.optimizely.com/v3
   baseurl_source: declared
   description: The Brand Compliance API from Newscred — 2 operation(s) for brand compliance.
   name: Newscred Brand Compliance API
+  phrasing_intents:
+  - id: listBrandComplianceCategories
+    intent: List brand compliance categories
+    question: What brand compliance categories are available?
+  - id: getTaskAssetDraftBrandCompliance
+    intent: Get a draft's brand compliance
+    question: Is a draft of an asset compliant with brand guidelines?
+  - id: updateTaskAssetDraftBrandCompliance
+    intent: Set a draft's brand compliance
+    question: How do I mark a draft as compliant or non-compliant?
+  phrasing_ops: 3
   slug: newscred-brand-compliance-api
 - baseURL: https://api.cmp.optimizely.com/v3
   baseurl_source: declared
   description: The Campaigns API from Newscred — 7 operation(s) for campaigns.
   name: Newscred Campaigns API
+  phrasing_intents:
+  - id: listCampaigns
+    intent: List campaigns
+    question: Which campaigns exist in Optimizely CMP?
+  - id: createCampaign
+    intent: Create a campaign
+    question: How do I create a new campaign?
+  - id: updateCampaignField
+    intent: Update a campaign field
+    question: Can I change a single field of a campaign without resending it?
+  - id: getCampaign
+    intent: Get a campaign
+    question: What are the details of a campaign?
+  - id: updateCampaign
+    intent: Update a campaign's dates or owner
+    question: How do I change a campaign's start or end date?
+  - id: addAttachmentToCampaign
+    intent: Add an attachment to a campaign
+    question: How do I attach a file to a campaign?
+  - id: getCampaignBrief
+    intent: Get a campaign brief
+    question: What does the brief of a campaign contain?
+  - id: addCommentToCampaign
+    intent: Comment on a campaign
+    question: How do I post a comment on a campaign?
+  phrasing_ops: 10
   slug: newscred-campaigns-api
 - baseURL: https://api.cmp.optimizely.com/v3
   baseurl_source: declared
   description: The Events API from Newscred — 3 operation(s) for events.
   name: Newscred Events API
+  phrasing_intents:
+  - id: listEvents
+    intent: List events
+    question: Which events have been created in a campaign?
+  - id: createEvent
+    intent: Create an event
+    question: How do I create a new event for a campaign?
+  - id: getEvent
+    intent: Get an event
+    question: What are the details of one event?
+  - id: updateEvent
+    intent: Update an event
+    question: Can I change the title or dates of an existing event?
+  - id: listEventFields
+    intent: List an event's fields
+    question: Which fields are attached to an event?
+  - id: updateEventFields
+    intent: Replace an event's fields
+    question: Can I overwrite all fields on an event at once?
+  phrasing_ops: 6
   slug: newscred-events-api
 - baseURL: https://api.cmp.optimizely.com/v3
   baseurl_source: declared
   description: The Fields API from Newscred — 4 operation(s) for fields.
   name: Newscred Fields API
+  phrasing_intents:
+  - id: listFields
+    intent: List an organization's custom fields
+    question: Which custom fields are defined in my organization?
+  - id: createField
+    intent: Add a custom field to an organization
+    question: How do I add a new custom field to my organization?
+  - id: deleteFieldChoice
+    intent: Delete a choice from a custom field
+    question: Can I remove an option from a custom field?
+  - id: updateFieldChoice
+    intent: Update a choice in a custom field
+    question: Can I rename an option in a custom field?
+  - id: updateField
+    intent: Update a custom field
+    question: Can I change the label or type of an existing field?
+  - id: createFieldChoices
+    intent: Add choices to a custom field
+    question: How do I add several options to a custom field at once?
+  phrasing_ops: 6
   slug: newscred-fields-api
 - baseURL: https://api.cmp.optimizely.com/v3
   baseurl_source: declared
   description: The Labels API from Newscred — 1 operation(s) for labels.
   name: Newscred Labels API
+  phrasing_intents:
+  - id: listLabelGroups
+    intent: List label groups
+    question: What label groups are available for tagging content?
+  phrasing_ops: 1
   slug: newscred-labels-api
 - baseURL: https://api.cmp.optimizely.com/v3
   baseurl_source: declared
   description: The Library API from Newscred — 24 operation(s) for library.
   name: Newscred Library API
+  phrasing_intents:
+  - id: getArticle
+    intent: Get a library article
+    question: How do I read the full text of an article in the library?
+  - id: listAssetLineages
+    intent: List where an asset has been used
+    question: Which articles and pages use a given asset?
+  - id: listAssets
+    intent: List library assets
+    question: How do I find images or videos uploaded to the library?
+  - id: createAsset
+    intent: Add an uploaded image, video or file
+    question: How do I add an image or video to the library?
+  - id: listAssetFields
+    intent: List an asset's fields
+    question: What custom fields are set on an asset?
+  - id: updateAssetFields
+    intent: Replace all fields on an asset
+    question: Can I overwrite every custom field on an asset at once?
+  - id: updateAssetField
+    intent: Update one field on an asset
+    question: Can I change a single custom field value on an asset?
+  - id: createAssetLineage
+    intent: Record where an asset is used externally
+    question: How do I track an external website that uses a library asset?
+  phrasing_ops: 41
   slug: newscred-library-api
 - baseURL: https://api.cmp.optimizely.com/v3
   baseurl_source: declared
   description: The Milestones API from Newscred — 2 operation(s) for milestones.
   name: Newscred Milestones API
+  phrasing_intents:
+  - id: listMilestones
+    intent: List campaign milestones
+    question: What milestones are set for a campaign?
+  - id: createMilestone
+    intent: Create a campaign milestone
+    question: How do I add a milestone to a campaign?
+  - id: getMilestone
+    intent: Get a milestone
+    question: What are the details of one milestone?
+  - id: updateMilestone
+    intent: Update a milestone
+    question: How do I change a milestone's due date?
+  phrasing_ops: 4
   slug: newscred-milestones-api
 - baseURL: https://api.cmp.optimizely.com/v3
   baseurl_source: declared
   description: The Publishing API from Newscred — 4 operation(s) for publishing.
   name: Newscred Publishing API
+  phrasing_intents:
+  - id: listPublishingChannels
+    intent: List publishing channels
+    question: Which publishing channels are available for my event?
+  - id: getPublishingEvent
+    intent: Get a publishing event
+    question: What is the status of a publishing event?
+  - id: getPublishingEventAssetMetadata
+    intent: Get publishing metadata for an asset
+    question: What publishing metadata was set for an asset in an event?
+  - id: listPublishingEventMetadata
+    intent: List publishing metadata for an event's assets
+    question: Which assets in a publishing event have publishing metadata?
+  - id: bulkCreatePublishingEventMetadata
+    intent: Create publishing metadata for an event's assets
+    question: How do I set publishing metadata for several assets in one event at once?
+  phrasing_ops: 5
   slug: newscred-publishing-api
 - baseURL: https://api.cmp.optimizely.com/v3
   baseurl_source: declared
   description: The Settings API from Newscred — 1 operation(s) for settings.
   name: Newscred Settings API
+  phrasing_intents:
+  - id: getSettings
+    intent: Get the CMP settings
+    question: What settings are currently configured for the CMP?
+  - id: updateSettings
+    intent: Create or update CMP settings
+    question: How do I create or update CMP settings for labels, custom fields and workflows?
+  phrasing_ops: 2
   slug: newscred-settings-api
 - baseURL: https://api.cmp.optimizely.com/v3
   baseurl_source: declared
   description: The Structured Contents API from Newscred — 11 operation(s) for structured contents.
   name: Newscred Structured Contents API
+  phrasing_intents:
+  - id: listSCContentTypes
+    intent: List structured content types
+    question: What structured content types are defined in Optimizely CMP?
+  - id: createSCContentType
+    intent: Create a structured content type
+    question: How do I define a new structured content type with its field definitions?
+  - id: getSCContentType
+    intent: Get a structured content type
+    question: What field definitions does a structured content type have?
+  - id: updateSCContentType
+    intent: Update a structured content type
+    question: How do I change the field definitions of an existing content type?
+  - id: listSCContentTypeManagedMigrations
+    intent: List managed migration jobs for a content type
+    question: Which managed migration jobs exist for a structured content type?
+  - id: createSCContentTypeManagedMigration
+    intent: Create a managed migration job
+    question: How do I start a managed migration from one content type version to another?
+  - id: validateSCContentTypeManagedMigration
+    intent: Check if a managed migration is possible
+    question: Before creating a migration, can I check whether it's possible?
+  - id: deleteSCContentTypeManagedMigration
+    intent: Delete a managed migration job
+    question: Can I delete a managed migration job that hasn't started?
+  phrasing_ops: 17
   slug: newscred-structured-contents-api
 - baseURL: https://api.cmp.optimizely.com/v3
   baseurl_source: declared
   description: The Task Step API from Newscred — 1 operation(s) for task step.
   name: Newscred Task Step API
+  phrasing_intents:
+  - id: updateTaskStep
+    intent: Update a task step's due date
+    question: How do I push back the due date of a step in a task?
+  phrasing_ops: 1
   slug: newscred-task-step-api
 - baseURL: https://api.cmp.optimizely.com/v3
   baseurl_source: declared
   description: 'Facilitates the integration of external systems with Optimizely CMP through the following use cases: 1. **External Work Management** – Use the endpoints to link Optimizely CMP with an external system '
   name: Newscred Tasks API
+  phrasing_intents:
+  - id: listTasks
+    intent: List tasks in a campaign
+    question: Which tasks are assigned to a particular campaign?
+  - id: createTask
+    intent: Create a task
+    question: How do I add a new task to a campaign?
+  - id: getTask
+    intent: Get a task
+    question: What are the details of one task?
+  - id: updateTask
+    intent: Update a task
+    question: How do I change the owner or due date of a task?
+  - id: listTaskAssets
+    intent: List the assets of a task
+    question: What assets or content are attached to a task?
+  - id: addAssetToTask
+    intent: Add an asset to a task
+    question: How do I attach an image or video to a task?
+  - id: listTaskAttachments
+    intent: List a task's attachments
+    question: Which attachments have been added to a task?
+  - id: getTaskBrief
+    intent: Get a task's brief
+    question: What is the brief or summary of a task?
+  phrasing_ops: 44
   slug: newscred-tasks-api
 - baseURL: https://api.cmp.optimizely.com/v3
   baseurl_source: declared
   description: The Teams API from Newscred — 2 operation(s) for teams.
   name: Newscred Teams API
+  phrasing_intents:
+  - id: listTeams
+    intent: List teams
+    question: Which teams exist in Optimizely CMP?
+  - id: getTeam
+    intent: Get a team
+    question: How do I look up one team by ID?
+  phrasing_ops: 2
   slug: newscred-teams-api
 - baseURL: https://api.cmp.optimizely.com/v3
   baseurl_source: declared
   description: The Templates API from Newscred — 2 operation(s) for templates.
   name: Newscred Templates API
+  phrasing_intents:
+  - id: listTemplates
+    intent: List email templates
+    question: Which email templates are available in Optimizely CMP?
+  - id: getTemplate
+    intent: Get an email template
+    question: How do I fetch one email template by ID?
+  phrasing_ops: 2
   slug: newscred-templates-api
 - baseURL: https://api.cmp.optimizely.com/v3
   baseurl_source: declared
   description: The Uploader API from Newscred — 4 operation(s) for uploader.
   name: Newscred Uploader API
+  phrasing_intents:
+  - id: createMultipartUpload
+    intent: Get pre-signed URLs for a large file upload
+    question: How do I upload a large file by parts with pre-signed URLs?
+  - id: completeMultipartUpload
+    intent: Complete a multipart upload
+    question: How do I finish a large file upload once all parts are uploaded?
+  - id: getMultipartUploadStatus
+    intent: Check the status of a multipart upload
+    question: Has my multipart upload finished yet?
+  - id: getUploadUrl
+    intent: Get a presigned URL for a file upload
+    question: How do I upload a file with a presigned URL?
+  phrasing_ops: 4
   slug: newscred-uploader-api
 - baseURL: https://api.cmp.optimizely.com/v3
   baseurl_source: declared
   description: The Users API from Newscred — 3 operation(s) for users.
   name: Newscred Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users
+    question: Who are the users in Optimizely CMP?
+  - id: findUserByEmail
+    intent: Find a user by email
+    question: How do I look up a user by their email?
+  - id: getUser
+    intent: Get a user
+    question: How do I fetch one user's details by ID?
+  phrasing_ops: 3
   slug: newscred-users-api
 - baseURL: https://api.cmp.optimizely.com/v3
   baseurl_source: declared
   description: The Work Requests API from Newscred — 13 operation(s) for work requests.
   name: Newscred Work Requests API
+  phrasing_intents:
+  - id: listWorkRequests
+    intent: List work requests
+    question: Which work requests have been created by a given user?
+  - id: createWorkRequest
+    intent: Create a work request
+    question: How do I create a new work request from a template?
+  - id: getWorkRequest
+    intent: Get a work request
+    question: What are the details of one work request?
+  - id: updateWorkRequest
+    intent: Update a work request
+    question: How do I change the status or priority of a work request?
+  - id: listWorkRequestApprovedAssets
+    intent: List approved assets of a work request
+    question: Which assets have been approved on a work request?
+  - id: addAttachmentToWorkRequest
+    intent: Attach a file to a work request
+    question: How do I attach a file to a work request?
+  - id: createCampaignFromWorkRequest
+    intent: Create a campaign from a work request
+    question: How do I turn a work request into a campaign?
+  - id: listWorkRequestComments
+    intent: List comments on a work request
+    question: What comments have been left on a work request?
+  phrasing_ops: 16
   slug: newscred-work-requests-api
 - baseURL: https://api.cmp.optimizely.com/v3
   baseurl_source: declared
   description: The Workflows API from Newscred — 2 operation(s) for workflows.
   name: Newscred Workflows API
+  phrasing_intents:
+  - id: listWorkflows
+    intent: List workflows
+    question: What workflows are available to me?
+  - id: getWorkflow
+    intent: Get a workflow
+    question: How do I look up one workflow by ID?
+  phrasing_ops: 2
   slug: newscred-workflows-api
 artifact_total: 32
 asyncapis:
@@ -350,7 +636,7 @@ plans:
 - name: Newscred Plans Pricing
   plan_count: 0
   slug: newscred-plans-pricing
-random_paper: 1
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: Newscred Rate Limits
@@ -375,7 +661,7 @@ scopes:
   summary_line: 3 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 61.9
+  composite: 61.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -390,9 +676,9 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 53.15
+    base: 52.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.94
+    uncapped: 61.76
   coverage:
     artifact_dirs: 34
     catalog_earned: 49.5
@@ -400,12 +686,12 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 48.9
     contract_governance: 31.8
     contract_quality: 59.3
-    developer_ergonomics: 37.5
+    developer_ergonomics: 36.6
     discoverability: 73.2
     operational_transparency: 76.2
   jurisdiction:
@@ -429,8 +715,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

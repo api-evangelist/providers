@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.3
-  scored_at: '2026-11-28'
+  score: 16.5
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: 'Auto-generated GraphQL API providing schema-based access to Craft CMS content including entries, assets, categories, tags, and custom fields. Access is controlled via bearer token authentication tied '
@@ -118,6 +120,10 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/craft-cms-context.jsonld
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/craftcms/skills
 created: '2026-06-12'
 description: Craft CMS is a flexible, self-hosted PHP content management system built on Yii 2, designed for creating bespoke digital experiences. It features an auto-generated GraphQL API for headless implementations, enabling queries against entries, assets, categories, and custom fields via token-based authentication. The Element API plugin extends Craft with configurable JSON REST endpoints for any element type, using URL pattern routing and the Fractal transformation library. Craft supports multi-site architecture, unlimited content types, and is deployable on-premise or via Craft Cloud, the official managed hosting platform.
 finops:
@@ -149,19 +155,19 @@ overview: 'Craft CMS is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The Craft CMS catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Craft CMS''s developer surface includes documentation, engineering blog, pricing, and 12 more developer resources.'
+  Craft CMS''s developer surface includes documentation, engineering blog, pricing, and 13 more developer resources.'
 plans:
 - name: Craft CMS Plans Pricing
   plan_count: 4
   slug: craft-cms-plans-pricing
-random_paper: 12
+random_paper: 0
 rate_limits:
 - limit_count: 2
   name: Craft CMS Rate Limits
   slug: craft-cms-rate-limits
 score:
   band: thin
-  composite: 28.4
+  composite: 29.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -170,9 +176,9 @@ score:
       mean: 15.1
       score: 16.7
       weight: 0.15
-    base: 28.2
+    base: 29.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.44
+    uncapped: 29.64
   coverage:
     artifact_dirs: 12
     catalog_earned: 50.0
@@ -180,12 +186,12 @@ score:
     catalog_gap: 65.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 48.8
-    developer_ergonomics: 11.9
+    developer_ergonomics: 17.9
     discoverability: 66.1
     operational_transparency: 31.0
   previous_composite: 28.4
@@ -196,8 +202,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

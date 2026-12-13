@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-28'
+  score: 23.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -62,6 +64,11 @@ apis:
   slug: experiencebamfield-com-public-api
 artifact_total: 8
 common:
+- group: other
+  href: https://artifacts.apis.io/experiencebamfield-com/capabilities/experiencebamfield-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/experiencebamfield-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/experiencebamfield-com/agentic-access/experiencebamfield-com-agentic-access.yml
   title: ''
@@ -152,7 +159,7 @@ overview: 'Experience Bamfield publishes 1 API contract, indexed on the [APIs.io
 
 
   The Experience Bamfield catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 12
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -183,11 +190,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 26.25
+    base: 26.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.78
+    uncapped: 25.76
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -198,7 +205,7 @@ score:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 52.2
-    developer_ergonomics: 6.4
+    developer_ergonomics: 6.3
     discoverability: 85.0
     operational_transparency: 9.5
   needs_work:
@@ -224,8 +231,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

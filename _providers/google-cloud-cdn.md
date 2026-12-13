@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-28'
+  score: 36.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -60,16 +62,46 @@ apis:
   baseurl_source: declared
   description: Manage CDN-enabled backend services
   name: Google Cloud CDN BackendServices API
+  phrasing_intents:
+  - id: listBackendServices
+    intent: List global backend services
+    question: Which backend services with CDN enabled exist in my project?
+  - id: insertBackendService
+    intent: Create a backend service with CDN
+    question: How do I create a backend service that Cloud CDN can cache?
+  - id: getBackendService
+    intent: Get a global backend service
+    question: What protocol and backends does a given backend service use?
+  - id: patchBackendService
+    intent: Update a backend service
+    question: Can I change the CDN policy on an existing backend service?
+  - id: deleteBackendService
+    intent: Delete a backend service
+    question: How do I remove a backend service I no longer use?
+  phrasing_ops: 5
   slug: google-cloud-cdn-backendservices-api
 - baseURL: https://compute.googleapis.com
   baseurl_source: declared
   description: Invalidate cached content
   name: Google Cloud CDN Cache Invalidation API
+  phrasing_intents:
+  - id: invalidateCache
+    intent: Invalidate cached content for a URL map
+    question: How do I purge cached content for a Cloud CDN URL map?
+  - id: invalidateCache
+    intent: Invalidate cached content for a backend service
+    question: How do I clear the CDN cache for a backend service?
+  phrasing_ops: 2
   slug: google-cloud-cdn-cache-invalidation-api
 - baseURL: https://compute.googleapis.com/compute/v1
   baseurl_source: declared
   description: Manage URL maps for routing
   name: Google Cloud CDN URL maps API
+  phrasing_intents:
+  - id: listUrlMaps
+    intent: List URL maps for Cloud CDN
+    question: Which URL maps are configured for Cloud CDN in my project?
+  phrasing_ops: 1
   slug: google-cloud-cdn-url-maps-api
 artifact_total: 25
 collections:
@@ -367,7 +399,7 @@ plans:
 - name: Google Cloud CDN Price Estimates
   plan_count: 0
   slug: google-cloud-cdn-price-estimates
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 3
   name: Google Cloud CDN Rate Limits
@@ -403,7 +435,7 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 70.0
+  composite: 71.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -418,22 +450,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 66.91
+    base: 67.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.97
+    uncapped: 71.03
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 86.2
     catalog_earned_first_party: 24.0
     catalog_gap: 28.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 66.6
-    developer_ergonomics: 72.6
+    developer_ergonomics: 77.9
     discoverability: 85.0
     operational_transparency: 71.4
   previous_composite: 70.0
@@ -452,8 +484,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

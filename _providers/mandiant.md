@@ -36,20 +36,19 @@ agent_readiness:
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-28'
+  score: 30.3
+  scored_at: '2026-11-21'
 agentic_access:
-- acting_count: 11
-  human_in_the_loop: 0
+- acting_count: 111
+  human_in_the_loop: 2
   name: Mandiant Agentic Access
-  operation_count: 22
+  operation_count: 256
   slug: mandiant-agentic-access
-  summary_line: 22 operations · 11 acting
+  summary_line: 256 operations · 111 acting · 2 human-in-the-loop
 api_count: 2
 apis:
 - description: The Mandiant Advantage Threat Intelligence (MATI) API v3 provides programmatic access to Mandiant's threat intelligence, including indicators of compromise, finished intelligence reports, threat actor
@@ -347,7 +346,7 @@ overview: 'Mandiant is listed with 2 APIs on the [APIs.io](https://apis.io/) net
 
 
   Mandiant''s developer surface includes changelog, getting-started guide, documentation, API reference, engineering blog, authentication, and 23 more developer resources.'
-random_paper: 12
+random_paper: 4
 rate_limits:
 - limit_count: 6
   name: Mandiant Rate Limits
@@ -372,7 +371,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 51.6
+  composite: 47.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -382,14 +381,14 @@ score:
       score: 26.5
       weight: 0.15
     - against: peer mean
-      contribution: 1.51
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 22.2
+      score: 0.0
       weight: 0.1
-    base: 48.41
+    base: 46.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.63
+    uncapped: 47.24
   coverage:
     artifact_dirs: 32
     catalog_earned: 74.8
@@ -401,11 +400,11 @@ score:
   facets:
     access_clarity: 10.6
     contract_governance: 22.0
-    contract_quality: 73.7
+    contract_quality: 65.0
     developer_ergonomics: 52.4
     discoverability: 73.2
     operational_transparency: 57.1
-  previous_composite: 51.6
+  previous_composite: 47.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -421,12 +420,12 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true
-    score: 22.2
+    score: 0.0
 screenshot: https://apis.io/screenshots/mandiant/mandiant-2026-07-25T230027.png
 security:
 - kind: authentication

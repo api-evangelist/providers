@@ -19,17 +19,18 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -37,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-28'
+  score: 34.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 71
   human_in_the_loop: 9
@@ -54,7 +56,7 @@ agentic_access:
   operation_count: 136
   slug: hookdeck-agentic-access
   summary_line: 136 operations · 71 acting · 9 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.hookdeck.com/2025-07-01
   baseurl_source: declared
@@ -347,13 +349,13 @@ apis:
   - id: toggleWebhookNotifications
     intent: Enable or disable webhook notifications
     question: How do I turn on webhook notifications for my project?
-  - id: addCustomDomain
+  - id: postTeamsCurrentCustomDomains
     intent: Add a custom domain
     question: How do I attach a custom domain to my project?
-  - id: listCustomDomains
+  - id: getTeamsCurrentCustomDomains
     intent: List custom domains and verification status
     question: Which custom domains are attached to my project and are they verified?
-  - id: deleteCustomDomain
+  - id: deleteTeamsCurrentCustomDomainsByDomainId
     intent: Remove a custom domain
     question: How do I detach a custom domain from my project?
   phrasing_ops: 4
@@ -527,6 +529,46 @@ apis:
     question: Which event topics are configured in my Outpost instance?
   phrasing_ops: 1
   slug: hookdeck-topics-api
+- baseURL: https://api.hookdeck.com/2025-07-01
+  baseurl_source: declared
+  description: 'An API key authenticates requests to Hookdeck''s APIs. An organization key (`type: organization`) belongs to the organization: it can call the Platform API, and the Event Gateway and Outpost APIs of ev'
+  name: Hookdeck API Keys API
+  slug: hookdeck-api-keys-api
+- baseURL: https://api.hookdeck.com/2025-07-01
+  baseurl_source: declared
+  description: Bulk cancel operations allow you to cancel multiple pending events at once.
+  name: Hookdeck Bulk cancel events API
+  slug: hookdeck-bulk-cancel-events-api
+- baseURL: https://api.hookdeck.com/2025-07-01
+  baseurl_source: declared
+  description: Bulk replay requests re-runs the full pipeline for many historical requests through a chosen set of target connections. Useful for backfilling new connections and for reprocessing after a transformati
+  name: Hookdeck Bulk replay requests API
+  slug: hookdeck-bulk-replay-requests-api
+- baseURL: https://api.hookdeck.com/2025-07-01
+  baseurl_source: declared
+  description: Bulk retry operations allow you to retry many events at once. A bulk retry is first estimated, then created, then processed asynchronously.
+  name: Hookdeck Bulk retry events API
+  slug: hookdeck-bulk-retry-events-api
+- baseURL: https://api.hookdeck.com/2025-07-01
+  baseurl_source: declared
+  description: Bulk retry ignored events allow you to retry many events that were previously ignored (for instance due to filter rules) at once.
+  name: Hookdeck Bulk retry ignored events API
+  slug: hookdeck-bulk-retry-ignored-events-api
+- baseURL: https://api.hookdeck.com/2025-07-01
+  baseurl_source: declared
+  description: Bulk retry requests allow you to re-ingest many previously received requests at once.
+  name: Hookdeck Bulk retry requests API
+  slug: hookdeck-bulk-retry-requests-api
+- baseURL: https://api.hookdeck.com/2025-07-01
+  baseurl_source: declared
+  description: An organization is the top-level entity that owns projects, members, and subscriptions.
+  name: Hookdeck Organizations API
+  slug: hookdeck-organizations-api
+- baseURL: https://api.hookdeck.com/2025-07-01
+  baseurl_source: declared
+  description: A project is an isolated environment that owns sources, destinations, and connections within an organization.
+  name: Hookdeck Projects API
+  slug: hookdeck-projects-api
 arazzos:
 - description: Create a source, create an authentication integration, then attach the integration to the source.
   name: Hookdeck Attach an Integration to a New Source
@@ -570,7 +612,7 @@ arazzos:
 - description: Idempotently create or update a connection by name, then confirm the result.
   name: Hookdeck Upsert a Connection by Name
   slug: hookdeck-upsert-connection-workflow
-artifact_total: 106
+artifact_total: 154
 collections:
 - collection_type: postman
   name: Hookdeck Bookmarks API
@@ -663,6 +705,85 @@ collections:
   name: Hookdeck Bookmarks Attempts Transformations API
   slug: open-hookdeck-transformations-api
 common:
+- group: design
+  href: https://artifacts.apis.io/hookdeck/rules/hookdeck-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hookdeck-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hookdeck/rules/hookdeck-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hookdeck-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hookdeck/vocabulary/hookdeck-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/hookdeck-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/hookdeck/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/hookdeck/data-model/hookdeck-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/hookdeck-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/hookdeck/cli/hookdeck-cli.yml
+  title: ''
+  type: CLI
+  url: cli/hookdeck-cli.yml
+- group: design
+  href: https://artifacts.apis.io/hookdeck/errors/hookdeck-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/hookdeck-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/hookdeck/conformance/hookdeck-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/hookdeck-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/hookdeck/overlays/hookdeck-attempts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/hookdeck-attempts-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/hookdeck/llms/hookdeck-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/hookdeck-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/hookdeck/well-known/hookdeck-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/hookdeck-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/hookdeck/hosts/hookdeck-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hookdeck-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/hookdeck/integrations/hookdeck-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/hookdeck-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/hookdeck/vendors/hookdeck-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/hookdeck-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/hookdeck/packages/hookdeck-packages.yml
+  title: ''
+  type: Packages
+  url: packages/hookdeck-packages.yml
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://hookdeck.com/webhooks
 - group: company
   title: ''
   type: Website
@@ -835,14 +956,6 @@ common:
 - group: build
   title: ''
   type: SDKs
-  url: https://github.com/hookdeck/hookdeck-python-sdk
-- group: build
-  title: ''
-  type: SDKs
-  url: https://github.com/hookdeck/hookdeck-dotnet-sdk
-- group: build
-  title: ''
-  type: SDKs
   url: https://www.npmjs.com/package/@hookdeck/sdk
 - group: other
   title: ''
@@ -969,6 +1082,34 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/hookdeck-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hookdeck/agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hookdeck/mcp-events-bridge
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hookdeck/hermes-hookdeck
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.hookdeck.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://hookdeck.com/.well-known/agent-skills/index.json
+coverage:
+  checked: '2026-12-09'
+  detail: Hookdeck provides only documented webhook infrastructure and no separate API product beyond the existing specs.
+  evidence:
+  - status: 200
+    url: https://api.hookdeck.com/openapi
+  reason: not-a-software-company
+  state: none
 created: '2025-08-19'
 description: Hookdeck is a Toronto-based webhook and event-infrastructure platform. The Hookdeck Event Gateway sits between webhook senders and your services to receive, verify, queue, retry, transform, filter, route, and observe events reliably at scale. Hookdeck exposes a fully versioned REST Admin API, a CLI for local development, language SDKs (TypeScript, Go, Python, .NET), a Terraform provider, and the open-source Outpost project for self-hostable outbound webhook delivery.
 finops:
@@ -981,30 +1122,147 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/hookdeck.png
 json_schemas:
+- name: AddCustomHostname
+  property_count: 1
+  slug: hookdeck-add-custom-hostname
+- name: APIKeyIntegrationConfigs
+  property_count: 2
+  slug: hookdeck-apikey-integration-configs
+- name: AttemptPaginatedResult
+  property_count: 2
+  slug: hookdeck-attempt-paginated-result
 - name: Hookdeck EventAttempt
   property_count: 20
   slug: hookdeck-attempt
+- name: BookmarkPaginatedResult
+  property_count: 3
+  slug: hookdeck-bookmark-paginated-result
+- name: Bookmark
+  property_count: 10
+  slug: hookdeck-bookmark
 - name: Hookdeck Connection
   property_count: 12
   slug: hookdeck-connection
+- name: DeleteCustomDomainSchema
+  property_count: 1
+  slug: hookdeck-delete-custom-domain-schema
+- name: DeletedBookmarkResponse
+  property_count: 1
+  slug: hookdeck-deleted-bookmark-response
 - name: Hookdeck Destination
   property_count: 9
   slug: hookdeck-destination
+- name: DestinationTypeSchema
+  property_count: 8
+  slug: hookdeck-destination-type-schema
+- name: EventArray
+  property_count: 0
+  slug: hookdeck-event-array
+- name: EventAttempt
+  property_count: 20
+  slug: hookdeck-event-attempt
 - name: Hookdeck Event
   property_count: 18
   slug: hookdeck-event
+- name: HMACIntegrationConfigs
+  property_count: 4
+  slug: hookdeck-hmacintegration-configs
+- name: IntegrationPaginatedResult
+  property_count: 3
+  slug: hookdeck-integration-paginated-result
+- name: IntegrationProvider
+  property_count: 0
+  slug: hookdeck-integration-provider
+- name: Integration
+  property_count: 9
+  slug: hookdeck-integration
 - name: Hookdeck Issue
   property_count: 0
   slug: hookdeck-issue
+- name: IssueTriggerBackpressureConfigs
+  property_count: 2
+  slug: hookdeck-issue-trigger-backpressure-configs
+- name: IssueTriggerChannels
+  property_count: 7
+  slug: hookdeck-issue-trigger-channels
+- name: IssueTriggerDeliveryConfigs
+  property_count: 2
+  slug: hookdeck-issue-trigger-delivery-configs
+- name: IssueTriggerRequestConfigs
+  property_count: 3
+  slug: hookdeck-issue-trigger-request-configs
+- name: IssueTrigger
+  property_count: 10
+  slug: hookdeck-issue-trigger
+- name: IssueTriggerTransformationConfigs
+  property_count: 2
+  slug: hookdeck-issue-trigger-transformation-configs
+- name: ListCustomDomainSchema
+  property_count: 0
+  slug: hookdeck-list-custom-domain-schema
+- name: ManagedConfig
+  property_count: 74
+  slug: hookdeck-managed-config
+- name: MetricsResponse_2
+  property_count: 2
+  slug: hookdeck-metrics-response-2
+- name: MetricsResponse
+  property_count: 2
+  slug: hookdeck-metrics-response
+- name: OperatorEventDestinationCreate
+  property_count: 4
+  slug: hookdeck-operator-event-destination-create
+- name: OperatorEventDestinationUpdate
+  property_count: 3
+  slug: hookdeck-operator-event-destination-update
+- name: PortalRedirect
+  property_count: 2
+  slug: hookdeck-portal-redirect
+- name: PublishRequest
+  property_count: 8
+  slug: hookdeck-publish-request
+- name: PublishResponse
+  property_count: 3
+  slug: hookdeck-publish-response
+- name: RawBody
+  property_count: 1
+  slug: hookdeck-raw-body
 - name: Hookdeck Request
   property_count: 13
   slug: hookdeck-request
+- name: RetryRequest
+  property_count: 2
+  slug: hookdeck-retry-request
 - name: Hookdeck Source
   property_count: 11
   slug: hookdeck-source
+- name: SuccessResponse
+  property_count: 1
+  slug: hookdeck-success-response
+- name: TenantPaginatedResult
+  property_count: 3
+  slug: hookdeck-tenant-paginated-result
+- name: Tenant
+  property_count: 6
+  slug: hookdeck-tenant
+- name: TenantToken
+  property_count: 2
+  slug: hookdeck-tenant-token
+- name: TenantUpsert
+  property_count: 1
+  slug: hookdeck-tenant-upsert
+- name: ToggleWebhookNotifications
+  property_count: 3
+  slug: hookdeck-toggle-webhook-notifications
+- name: TopicsValue
+  property_count: 0
+  slug: hookdeck-topics-value
 - name: Hookdeck Transformation
   property_count: 9
   slug: hookdeck-transformation
+- name: VercelLogDrainsIntegrationConfigs
+  property_count: 2
+  slug: hookdeck-vercel-log-drains-integration-configs
 jsonld:
 - class_count: 41
   name: Hookdeck Context
@@ -1015,13 +1273,13 @@ modified: '2026-05-25'
 name: Hookdeck
 nav: Providers
 network: true
-overview: 'Hookdeck publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Connections API, Sources API, Destinations API, and 18 more. Tagged areas include Webhook, Event Gateways, Gateways, Event, and Event Infrastructure.
+overview: 'Hookdeck publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Connections API, Sources API, Destinations API, and 26 more. Tagged areas include Webhook, Event Gateways, Gateways, Event, and Event Infrastructure.
 
 
-  The Hookdeck catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Hookdeck catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Hookdeck''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, CLI, and 63 more developer resources.'
+  Hookdeck''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 82 more developer resources.'
 plans:
 - name: Hookdeck Plans Pricing
   plan_count: 6
@@ -1029,7 +1287,7 @@ plans:
 - name: Hookdeck Price Estimates
   plan_count: 0
   slug: hookdeck-price-estimates
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Hookdeck Rate Limits
@@ -1046,9 +1304,21 @@ rules:
     info: 1
     warn: 5
   slug: hookdeck-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Hookdeck API Rules
+  rule_count: 64
+  severity_counts:
+    error: 41
+    hint: 0
+    info: 5
+    warn: 18
+  slug: hookdeck-rules
 score:
   band: exemplar
-  composite: 68.5
+  composite: 71.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1063,24 +1333,24 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 65.61
+    base: 68.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.53
+    uncapped: 71.17
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 83.3
+    artifact_dirs: 48
+    catalog_earned: 85.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 31.8
+    catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.7
   facets:
     access_clarity: 85.1
-    contract_governance: 9.8
-    contract_quality: 78.6
-    developer_ergonomics: 79.0
-    discoverability: 73.2
-    operational_transparency: 35.7
+    contract_governance: 22.0
+    contract_quality: 71.1
+    developer_ergonomics: 75.0
+    discoverability: 83.9
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1097,19 +1367,22 @@ score:
   previous_composite: 68.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 30.8
-      total: 26
+      marker_coverage: 27.6
+      total: 29
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

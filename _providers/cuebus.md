@@ -4,6 +4,6 @@ layout: provider
 name: cuebus
 nav: Providers
 network: true
-random_paper: 23
+random_paper: 3
 slug: cuebus
 ---

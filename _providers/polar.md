@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-28'
+  score: 33.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -384,7 +386,7 @@ apis:
     question: How do I permanently remove a webhook?
   phrasing_ops: 6
   slug: polar-webhooks-api
-artifact_total: 63
+artifact_total: 119
 collections:
 - collection_type: open
   name: Polar AccessLink API
@@ -450,6 +452,85 @@ collections:
   name: Polar AccessLink Cardio load Webhooks API
   slug: open-polar-webhooks-api
 common:
+- group: design
+  href: https://artifacts.apis.io/polar/rules/polar-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/polar-rules.yml
+- group: design
+  href: https://artifacts.apis.io/polar/json-ld/polar-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/polar-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/polar/vocabulary/polar-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/polar-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/polar/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/polar/data-model/polar-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/polar-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/polar/security/polar-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/polar-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/polar/errors/polar-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/polar-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/polar/conformance/polar-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/polar-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/polar/overlays/polar-cardio-load-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/polar-cardio-load-api-phrasing-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/polar/well-known/polar-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/polar-security.txt
+- group: auth
+  href: https://artifacts.apis.io/polar/well-known/polar-developer-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/polar-developer-security.txt
+- group: agent
+  href: https://artifacts.apis.io/polar/well-known/polar-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/polar-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/polar/hosts/polar-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/polar-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/polar/integrations/polar-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/polar-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/polar/vendors/polar-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/polar-vendors.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.polar.com/
 - group: company
   title: ''
   type: Website
@@ -630,6 +711,162 @@ features:
 - TeamPro API rate limit of 1 request/second with 100-request burst
 - Polar Flow ecosystem (web at flow.polar.com plus iOS, Android, and Huawei mobile apps)
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/polar.png
+json_schemas:
+- name: activity-day-with-samples
+  property_count: 4
+  slug: polar-activity-day-with-samples
+- name: activity-log
+  property_count: 1
+  slug: polar-activity-log
+- name: activity
+  property_count: 9
+  slug: polar-activity
+- name: activity-step-samples
+  property_count: 3
+  slug: polar-activity-step-samples
+- name: activity-summary-with-all-samples
+  property_count: 11
+  slug: polar-activity-summary-with-all-samples
+- name: activity-zone-samples
+  property_count: 3
+  slug: polar-activity-zone-samples
+- name: alertness
+  property_count: 14
+  slug: polar-alertness
+- name: array-of-activity-day-with-samples
+  property_count: 0
+  slug: polar-array-of-activity-day-with-samples
+- name: array-of-activity-summary-with-all-samples
+  property_count: 0
+  slug: polar-array-of-activity-summary-with-all-samples
+- name: available-sleeps
+  property_count: 1
+  slug: polar-available-sleeps
+- name: available-user-datas
+  property_count: 1
+  slug: polar-available-user-datas
+- name: body-temperature-period
+  property_count: 7
+  slug: polar-body-temperature-period
+- name: cardio-load-schema
+  property_count: 0
+  slug: polar-cardio-load-schema
+- name: circadian-bedtime
+  property_count: 10
+  slug: polar-circadian-bedtime
+- name: continuous-heartrate
+  property_count: 3
+  slug: polar-continuous-heartrate
+- name: createdWebhook
+  property_count: 1
+  slug: polar-created-webhook
+- name: ecg-test-result
+  property_count: 12
+  slug: polar-ecg-test-result
+- name: exerciseHashId
+  property_count: 25
+  slug: polar-exercise-hash-id
+- name: exercise
+  property_count: 23
+  slug: polar-exercise
+- name: exercisesHashId
+  property_count: 0
+  slug: polar-exercises-hash-id
+- name: exercises
+  property_count: 1
+  slug: polar-exercises
+- name: nightly-recharge
+  property_count: 11
+  slug: polar-nightly-recharge
+- name: nights
+  property_count: 1
+  slug: polar-nights
+- name: paginationResponse
+  property_count: 4
+  slug: polar-pagination-response
+- name: physical-info
+  property_count: 15
+  slug: polar-physical-info
+- name: physical-information
+  property_count: 12
+  slug: polar-physical-information
+- name: physical-informations
+  property_count: 1
+  slug: polar-physical-informations
+- name: playerTeamTrainingSessionDetails
+  property_count: 34
+  slug: polar-player-team-training-session-details
+- name: playerTeamTrainingSessionPhaseSummary
+  property_count: 34
+  slug: polar-player-team-training-session-phase-summary
+- name: playerTrainingSessionDetails
+  property_count: 34
+  slug: polar-player-training-session-details
+- name: playerTrainingSession
+  property_count: 14
+  slug: polar-player-training-session
+- name: recharges
+  property_count: 1
+  slug: polar-recharges
+- name: register
+  property_count: 1
+  slug: polar-register
+- name: sample
+  property_count: 3
+  slug: polar-sample
+- name: samples
+  property_count: 1
+  slug: polar-samples
+- name: skin-contact-period
+  property_count: 5
+  slug: polar-skin-contact-period
+- name: skin-temperature
+  property_count: 3
+  slug: polar-skin-temperature
+- name: sleep
+  property_count: 24
+  slug: polar-sleep
+- name: spo2-test-result
+  property_count: 12
+  slug: polar-spo2-test-result
+- name: teamDetails
+  property_count: 7
+  slug: polar-team-details
+- name: team
+  property_count: 5
+  slug: polar-team
+- name: teamSportProfile
+  property_count: 12
+  slug: polar-team-sport-profile
+- name: trainingSessionDetails
+  property_count: 26
+  slug: polar-training-session-details
+- name: trainingSession
+  property_count: 14
+  slug: polar-training-session
+- name: transaction-location
+  property_count: 2
+  slug: polar-transaction-location
+- name: user
+  property_count: 10
+  slug: polar-user
+- name: webhookInfo
+  property_count: 1
+  slug: polar-webhook-info
+- name: webhookPatch
+  property_count: 2
+  slug: polar-webhook-patch
+- name: webhookRequest
+  property_count: 2
+  slug: polar-webhook-request
+- name: zones
+  property_count: 1
+  slug: polar-zones
+jsonld:
+- class_count: 85
+  name: Polar Context
+  property_count: 296
+  slug: polar-context
 layout: provider
 modified: '2026-05-30'
 name: Polar
@@ -638,11 +875,11 @@ network: true
 overview: 'Polar publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Cardio load API, Continuous Heart Rate API, Daily activity API, and 16 more. Tagged areas include Fitness, Health, Wearables, Heart Rate, and Sports.
 
 
-  The Polar catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Polar catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Polar''s developer surface includes authentication, developer portal, documentation, signup flow, code examples, support, YouTube channel, and 30 more developer resources.'
-random_paper: 22
+  Polar''s developer surface includes authentication, developer portal, documentation, signup flow, code examples, support, YouTube channel, and 46 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 112
@@ -663,14 +900,14 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: developing
-  composite: 44.1
+  composite: 53.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.23
+      contribution: 3.81
       facet: regulatory
       mean: 12.1
-      score: 33.6
+      score: 37.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -678,24 +915,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.59
+    base: 50.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.11
+    uncapped: 53.78
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 36.5
+    artifact_dirs: 36
+    catalog_earned: 57.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 78.5
+    catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.7
   facets:
     access_clarity: 42.6
-    contract_governance: 13.6
-    contract_quality: 59.3
-    developer_ergonomics: 45.2
-    discoverability: 57.1
-    operational_transparency: 14.3
+    contract_governance: 35.6
+    contract_quality: 72.8
+    developer_ergonomics: 45.9
+    discoverability: 67.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -710,20 +947,27 @@ score:
   previous_composite: 44.1
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 78.9
       total: 19
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 33.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 37.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -741,6 +985,18 @@ security:
   name: Polar Vulnerability Disclosure
   slug: polar-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 5
+skills:
+- name: polar-create-exercise-transaction
+  slug: polar-create-exercise-transaction
+- name: polar-create-get-delete-user
+  slug: polar-create-get-delete-user
+- name: polar-daily-activity-transaction
+  slug: polar-daily-activity-transaction
+- name: polar-physical-info-transaction
+  slug: polar-physical-info-transaction
+- name: polar-webhook-setup
+  slug: polar-webhook-setup
 slug: polar
 tags:
 - Fitness

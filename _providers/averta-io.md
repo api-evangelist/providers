@@ -11,13 +11,13 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-28'
+  score: 37.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The Averta runtime decision API.
@@ -190,6 +191,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/averta-io-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.averta.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.averta.io/.well-known/skills/index.json
 coverage:
   checked: '2026-11-02'
   detail: The provider’s documentation does not publish any machine‑readable OpenAPI, AsyncAPI, GraphQL, or other contract.
@@ -221,8 +230,8 @@ overview: 'Averta publishes 1 API contract indexed on the [APIs.io](https://apis
   The Averta catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Averta''s developer surface includes documentation, API reference, getting-started guide, engineering blog, and 25 more developer resources.'
-random_paper: 20
+  Averta''s developer surface includes documentation, API reference, getting-started guide, engineering blog, and 27 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -238,7 +247,7 @@ rules:
   slug: averta-io-rules
 score:
   band: thin
-  composite: 37.8
+  composite: 35.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -253,22 +262,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 38.2
+    base: 36.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.82
+    uncapped: 35.74
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 47.8
     catalog_earned_first_party: 0.0
     catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.1
   facets:
     access_clarity: 31.9
     contract_governance: 22.0
     contract_quality: 45.5
-    developer_ergonomics: 46.9
+    developer_ergonomics: 36.5
     discoverability: 75.0
     operational_transparency: 7.1
   needs_work:
@@ -288,12 +297,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/averta-io/averta-io-2026-12-08T193455.png
 security:
 - kind: domain-security
   name: Averta Domain Security

@@ -4,19 +4,90 @@
  "limit": 1000,
  "bands": [
   {
+   "band": "developing",
+   "label": "Developing",
+   "range": "39.3 – 54.2",
+   "blurb": "Real signal across most facets with visible, nameable gaps.",
+   "count": 1,
+   "shown": 1,
+   "providers": [
+    {
+     "name": "Hopper",
+     "slug": "hopper-com",
+     "description": "Hopper is a Boston- and Montreal-based travel booking platform and B2B travel fintech provider serving more than 120 million travelers globally. Its consumer app aggregates flights, hotels, rental cars, and homes alongside proprietary price prediction and a family of \"for any reason\" fintech ancillaries — Price Freeze, Cancel For Any Reason (CFAR), Change For Any Reason, Leave For Any Reason, and Disruption Guarantee. Through its B2B division, Hopper Technology Solutions (HTS), the company licenses those same fintech ancillaries, agentic AI customer service (HTS Assist), white-label travel agency products (HTS Stays, HTS Cars, HTS Packages), and travel loyalty portals to airlines, banks, and travel providers. HTS exposes a documented OAuth2-secured REST API — the HTS Airline API v1.1 — for embedding CFAR and Disruption Guarantee contracts in airline booking flows, with OpenAPI-generated SDKs for Java, .NET, Angular, and iOS, plus a JavaScript SDK for hotel price-freeze integration.",
+     "screenshot": "https://artifacts.apis.io/hopper-com/screenshots/hopper-com-2026-06-20T182832.png",
+     "score": 44.5,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 66.1,
+      "contract_quality": 70.3,
+      "contract_governance": 22.0,
+      "operational_transparency": 19.0,
+      "developer_ergonomics": 45.8,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 18.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 30.2,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "tier": "OTAs & Metasearch",
+     "rank": 1
+    }
+   ],
+   "open": true
+  },
+  {
    "band": "thin",
    "label": "Thin",
    "range": "26.2 – 39.2",
    "blurb": "Limited machine-readable signal beyond documentation a human can read.",
-   "count": 3,
-   "shown": 3,
+   "count": 2,
+   "shown": 2,
    "providers": [
     {
      "name": "WestJet",
      "slug": "westjet",
      "description": "WestJet Airlines Ltd. is Canada's second-largest air carrier, headquartered in Calgary, Alberta, operating scheduled passenger service to more than 100 destinations across Canada, the United States, Mexico, Central America, the Caribbean, Europe and Asia, alongside WestJet Encore, WestJet Vacations, WestJet Cargo and the Sunwing Vacations Group. In the distribution chain WestJet sits upstream of the agency channel: its inventory reaches travel sellers today through EDIFACT in the Amadeus, Sabre and Travelport GDSs, and it is standing up an IATA NDC surface (schema 17.2 and 21.3/24.1) built and hosted on Accelya's FLX/Farelogix platform, with a stated Q4 2026 rollout. Its API posture is honest but closed: there is no public developer portal, no self-serve signup, no OpenAPI or WSDL and no consumer API. The WestJet Direct Connect API is documented only as a public capability matrix at westjetndc.com, and access requires an IATA or ARC accreditation number (TIDS is explicitly not supported), a business-type and sales-volume qualification form, and WestJet approval. Agency booking through WestJet Agent Direct likewise requires an IATA/TIDS/ARC number and a five-to-ten business day review. There is no bulk export for agency or booking data; guest data comes out only via a verbally authenticated PIPEDA-style \"Guest information report\" request.",
      "screenshot": "https://artifacts.apis.io/westjet/screenshots/westjet-2026-09-02T170639.png",
-     "score": 37.5,
+     "score": 37.3,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -24,11 +95,11 @@
       "contract_quality": 39.0,
       "contract_governance": 4.5,
       "operational_transparency": 40.5,
-      "developer_ergonomics": 38.1,
+      "developer_ergonomics": 37.2,
       "access_clarity": 40.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -64,28 +135,31 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Airlines",
-     "rank": 1
+     "rank": 2
     },
     {
      "name": "Air Canada",
      "slug": "air-canada",
      "description": "Air Canada is Canada's flag carrier and largest airline, headquartered in Montreal, operating scheduled passenger service under the AC designator along with Air Canada Rouge, Air Canada Express and the Aeroplan loyalty programme. Its home market is Canada, where it forms a duopoly with WestJet. Air Canada sits at the supply end of the travel distribution chain: it is the sole source of its own seat inventory, reached either through the legacy GDS EDIFACT channel (Amadeus, Sabre, Travelport), through certified NDC aggregators, or directly through its own NDC API. Its API posture is unusual for a carrier in that the distribution surface is genuinely well documented in public: the ndc.aircanada.com developer portal publishes complete IATA NDC 17.2 (EDIST) message documentation, request/response element tables, error catalogues, use cases and downloadable sample XML with no login. What is not public is access itself - production credentials require a commercial agreement with Air Canada's distribution team, accredited IATA/ARC codes passed on every request, and passing Air Canada display certification test cases. There is no consumer API (no public flight status, booking or Aeroplan endpoint), no OpenAPI or machine-readable contract, no bulk export operation, and Air Canada publishes that it may revoke NDC programme access at its sole discretion. Public docs, gated access, no exit path.",
-     "score": 33.4,
+     "screenshot": "https://artifacts.apis.io/air-canada/screenshots/air-canada-2026-12-08T092418.png",
+     "score": 34.4,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
-      "discoverability": 71.4,
+      "discoverability": 73.2,
       "contract_quality": 45.3,
       "contract_governance": 22.0,
-      "operational_transparency": 11.9,
-      "developer_ergonomics": 23.2,
+      "operational_transparency": 19.0,
+      "developer_ergonomics": 22.7,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -93,7 +167,7 @@
       "score": 18.6,
       "matched_via": "fallback"
      },
-     "agent_score": 26.1,
+     "agent_score": 25.5,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -106,7 +180,7 @@
       "openapi_examples": "documented",
       "rate_limit_signal": false,
       "event_surface_described": "verified",
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -121,67 +195,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Airlines",
-     "rank": 2
-    },
-    {
-     "name": "Hopper",
-     "slug": "hopper-com",
-     "description": "Hopper is a Boston- and Montreal-based travel booking platform and B2B travel fintech provider serving more than 120 million travelers globally. Its consumer app aggregates flights, hotels, rental cars, and homes alongside proprietary price prediction and a family of \"for any reason\" fintech ancillaries — Price Freeze, Cancel For Any Reason (CFAR), Change For Any Reason, Leave For Any Reason, and Disruption Guarantee. Through its B2B division, Hopper Technology Solutions (HTS), the company licenses those same fintech ancillaries, agentic AI customer service (HTS Assist), white-label travel agency products (HTS Stays, HTS Cars, HTS Packages), and travel loyalty portals to airlines, banks, and travel providers. HTS exposes a documented OAuth2-secured REST API — the HTS Airline API v1.1 — for embedding CFAR and Disruption Guarantee contracts in airline booking flows, with OpenAPI-generated SDKs for Java, .NET, Angular, and iOS, plus a JavaScript SDK for hotel price-freeze integration.",
-     "screenshot": "https://artifacts.apis.io/hopper-com/screenshots/hopper-com-2026-06-20T182832.png",
-     "score": 30.8,
-     "band": "thin",
-     "band_label": "Thin",
-     "facets": {
-      "discoverability": 58.9,
-      "contract_quality": 55.5,
-      "contract_governance": 13.6,
-      "operational_transparency": 4.8,
-      "developer_ergonomics": 40.5,
-      "access_clarity": 0.0
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 5.9,
-      "matched_via": "fallback"
-     },
-     "agent_score": 29.0,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": "verified",
-      "openapi_examples": "verified",
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "tier": "OTAs & Metasearch",
      "rank": 3
     }
    ],
@@ -200,7 +218,7 @@
      "slug": "transat",
      "description": "Transat A.T. Inc. (TSX: TRZ) is a Montreal-headquartered, vertically integrated Canadian leisure travel group. It operates Air Transat (IATA carrier code TS), a transatlantic and sun-destination leisure airline, alongside tour-operating brands (Transat / Transat Tours Canada Inc.) and one of Canada's largest retail travel agency networks (Transat Travel, Voyages Transat, Marlin Travel, Club Voyages). It sits on the supply side of the distribution chain: it owns the seat and package inventory, sells it direct through transat.com and airtransat.com, through its own retail agencies, through GDS/CRS EDIFACT channels governed by IATA Resolution 850m and BSP settlement, and — since its published NDC programme — through an Accelya Farelogix NDC gateway and a named set of NDC aggregators. Its API posture is partner-gated but not opaque: Air Transat publishes a public NDC connectivity page and a publicly downloadable 46-page \"Air Transat API specifications\" document, but that document is a proprietary Radixx ConnectPoint SOAP contract (v2.2.4, May 2023), not an IATA NDC schema. There is no self-serve developer portal, no machine-readable OpenAPI or WSDL, no published base URL, no sandbox, no bulk export operation, and no IATA NDC certification level is claimed. Credentials (a Transat-assigned IATA number, agency login and password) are issued only under a commercial agreement, and the site terms plus the CRS Booking and Ticketing Procedures Policy expressly prohibit scraping and prohibit redistributing Air Transat content to any third-party agent, GDS or metasearch engine without prior written consent.",
      "screenshot": "https://artifacts.apis.io/transat/screenshots/transat-2026-09-02T164115.png",
-     "score": 25.1,
+     "score": 25.0,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -208,11 +226,11 @@
       "contract_quality": 0.0,
       "contract_governance": 18.2,
       "operational_transparency": 19.0,
-      "developer_ergonomics": 35.7,
+      "developer_ergonomics": 34.9,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -248,7 +266,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "OTAs & Metasearch",
      "rank": 4
@@ -258,7 +278,7 @@
      "slug": "via-rail",
      "description": "VIA Rail Canada Inc. is the federal Crown corporation that operates Canada's national intercity passenger rail network, headquartered in Montreal and reporting to Parliament through the Minister of Transport. It runs the Quebec City - Windsor corridor plus long-distance and regional services including The Canadian (Toronto - Vancouver), The Ocean (Montreal - Halifax), Winnipeg - Churchill, Jasper - Prince Rupert, Sudbury - White River, and the jointly operated Toronto - New York Maple Leaf. In the distribution chain VIA Rail is a direct-only supplier: it sells through viarail.ca, its mobile app, its call centre, and its own Travel Agency and Tour Operator portals on reservia.viarail.ca. There is no GDS channel, no NDC, no OSDM, and no reseller API. VIA Rail's API posture is honestly stated as an open-standard data feed and nothing else. It publishes a real, ungated Developer Resources page offering a static GTFS schedule feed licensed under the Open Government Licence - Canada 2.0, with a dev@viarail.ca contact address - one of the very few genuinely self-serve, commercially reusable machine-readable contracts in Canadian travel. Everything transactional is unpublished: the reservation platform is Sqills S3 Passenger integrated by CGI, its API gateway at api.reservia.viarail.ca answers 403 \"Missing Authentication Token\" with no documentation, no terms and no published contract, and agency access is gated behind approval plus a registered IATA number, while tour operators must commit to a CAD $25,000 per year minimum revenue and may not sell VIA tickets outside packaged travel.",
      "screenshot": "https://artifacts.apis.io/via-rail/screenshots/via-rail-2026-09-02T165836.png",
-     "score": 23.6,
+     "score": 23.4,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -266,11 +286,11 @@
       "contract_quality": 8.6,
       "contract_governance": 4.5,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 38.1,
+      "developer_ergonomics": 37.2,
       "access_clarity": 25.5
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
@@ -278,14 +298,14 @@
       "score": 18.6,
       "matched_via": "tags"
      },
-     "agent_score": 2.5,
-     "agent_band": "human-only",
+     "agent_score": 7.0,
+     "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": false,
       "agentic_access": false,
       "reversibility_documented": false,
       "mcp_server": false,
-      "auth_clarity": "bearer",
+      "auth_clarity": "open",
       "idempotency": false,
       "error_semantics": false,
       "openapi_examples": false,
@@ -306,7 +326,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Rail & Ground",
      "rank": 5
@@ -316,7 +338,7 @@
      "slug": "transport-canada",
      "description": "Transport Canada (Transports Canada) is the federal department that regulates aviation, marine, rail and road transportation in Canada under the Aeronautics Act and the Canadian Aviation Regulations. In travel it is the safety-and-security regulator rather than a participant in distribution — it certifies air operators, registers aircraft on the Canadian Civil Aircraft Register, licenses pilots and drone operators, runs the Civil Aviation Daily Occurrence Reporting System (CADORS) and the Air Cargo Security program, and publishes the Canadian airports layer. It sits entirely outside the GDS/NDC distribution chain; airline economic licensing, all-in fare advertising and the Air Passenger Protection Regulations belong to the separate Canadian Transportation Agency. Its API posture is thin but genuinely open — no developer portal exists at tc.canada.ca, developer./developers./docs. subdomains do not resolve, and no OpenAPI is published anywhere. What does exist is real and ungated: a self-describing JSON/XML Vehicle Recalls Database API at data.tc.gc.ca, an ArcGIS REST and OGC WMS service for Canadian airports with air navigation services, and bulk CSV/XML extracts of CADORS, the Air Cargo Security members list and the vessel registers, all indexed through the Treasury-Board-operated open.canada.ca CKAN Action API under the Open Government Licence – Canada. No key, no account, no accreditation, no contract.",
      "screenshot": "https://artifacts.apis.io/transport-canada/screenshots/transport-canada-2026-09-02T164136.png",
-     "score": 22.2,
+     "score": 22.1,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -324,11 +346,11 @@
       "contract_quality": 6.3,
       "contract_governance": 4.5,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 33.3,
+      "developer_ergonomics": 32.6,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
@@ -364,7 +386,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Regulators",
      "rank": 6
@@ -382,11 +406,11 @@
       "contract_quality": 0.0,
       "contract_governance": 4.5,
       "operational_transparency": 14.3,
-      "developer_ergonomics": 14.3,
+      "developer_ergonomics": 14.0,
       "access_clarity": 38.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -422,68 +446,12 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "OTAs & Metasearch",
      "rank": 7
-    },
-    {
-     "name": "IATA",
-     "slug": "iata",
-     "description": "The International Air Transport Association (IATA) is the global trade association representing and serving the airline industry. IATA sets standards for the aviation industry, promotes cooperation among airlines, and operates an Open API Hub providing access to airline-published APIs for flight status, destinations, baggage, ticket validation, cargo, digital identity, and related aviation data services.",
-     "screenshot": "https://artifacts.apis.io/iata/screenshots/iata-2026-06-20T183109.png",
-     "score": 15.4,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 62.5,
-      "contract_quality": 7.8,
-      "contract_governance": 0.0,
-      "operational_transparency": 16.7,
-      "developer_ergonomics": 21.4,
-      "access_clarity": 6.4
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 11.8,
-      "matched_via": "fallback"
-     },
-     "agent_score": 12.4,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "served",
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": "documented",
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": "served",
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "tier": "Industry Bodies & Standards",
-     "rank": 8
     },
     {
      "name": "Porter Airlines",
@@ -498,11 +466,11 @@
       "contract_quality": 0.0,
       "contract_governance": 4.5,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 4.8,
+      "developer_ergonomics": 4.7,
       "access_clarity": 42.6
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -545,13 +513,74 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Airlines",
+     "rank": 8
+    },
+    {
+     "name": "IATA",
+     "slug": "iata",
+     "description": "The International Air Transport Association (IATA) is the global trade association representing and serving the airline industry. IATA sets standards for the aviation industry, promotes cooperation among airlines, and operates an Open API Hub providing access to airline-published APIs for flight status, destinations, baggage, ticket validation, cargo, digital identity, and related aviation data services.",
+     "screenshot": "https://artifacts.apis.io/iata/screenshots/iata-2026-06-20T183109.png",
+     "score": 15.3,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 62.5,
+      "contract_quality": 7.8,
+      "contract_governance": 0.0,
+      "operational_transparency": 16.7,
+      "developer_ergonomics": 20.9,
+      "access_clarity": 6.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 11.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 12.4,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": "documented",
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "tier": "Industry Bodies & Standards",
      "rank": 9
     }
-   ],
-   "open": true
+   ]
   }
  ]
 }

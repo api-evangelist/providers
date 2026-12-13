@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 8.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -171,7 +173,7 @@ overview: 'SPACE-CORE is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
 
   SPACE-CORE''s developer surface includes changelog, documentation, API reference, getting-started guide, support, and 16 more developer resources.'
-random_paper: 4
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -187,7 +189,7 @@ rules:
   slug: space-core-at-rules
 score:
   band: emerging
-  composite: 25.0
+  composite: 23.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -196,9 +198,9 @@ score:
       mean: 15.1
       score: 22.7
       weight: 0.15
-    base: 23.84
+    base: 22.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.98
+    uncapped: 23.9
   coverage:
     artifact_dirs: 14
     catalog_earned: 41.5
@@ -206,11 +208,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -1.1
   facets:
     access_clarity: 17.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 33.3
+    developer_ergonomics: 27.9
     discoverability: 85.0
     operational_transparency: 23.8
   needs_work:
@@ -219,6 +222,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 25.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -229,8 +233,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

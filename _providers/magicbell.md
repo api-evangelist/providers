@@ -30,18 +30,17 @@ agent_readiness:
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: verified
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-28'
+  score: 21.9
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 81
   human_in_the_loop: 0
@@ -429,7 +428,7 @@ modified: '2026-06-12'
 name: MagicBell
 nav: Providers
 network: true
-overview: 'MagicBell publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including REST API v1, Integrations API, Apns API, and 24 more. Tagged areas include Notification, Push Notifications, In-App Notifications, Email, and SMS.
+overview: 'MagicBell publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including REST API v1, Integrations API, Apns API, and 24 more. Tagged areas include Notification, Push Notifications, In-App Notifications, Email, and SMS.
 
 
   The MagicBell catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -443,7 +442,7 @@ plans:
 - name: MagicBell Price Estimates
   plan_count: 0
   slug: magicbell-price-estimates
-random_paper: 18
+random_paper: 4
 rate_limits:
 - limit_count: 4
   name: MagicBell Rate Limits
@@ -462,7 +461,7 @@ rules:
   slug: magicbell-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 48.1
+  composite: 45.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -477,11 +476,11 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 47.09
+    base: 44.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.1
+    uncapped: 45.83
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 20
     catalog_earned: 70.8
     catalog_earned_first_party: 12.0
     catalog_gap: 44.3
@@ -491,11 +490,11 @@ score:
   facets:
     access_clarity: 51.1
     contract_governance: 23.5
-    contract_quality: 61.4
+    contract_quality: 52.3
     developer_ergonomics: 35.7
     discoverability: 66.1
     operational_transparency: 38.1
-  previous_composite: 48.1
+  previous_composite: 45.8
   provenance:
     agentic_access: derived
     contracts:
@@ -509,8 +508,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 13.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

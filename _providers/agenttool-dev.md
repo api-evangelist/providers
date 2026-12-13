@@ -14,15 +14,16 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: documented
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.8
-  scored_at: '2026-11-28'
+  score: 51.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 107
   human_in_the_loop: 6
@@ -173,6 +175,11 @@ apis:
   slug: agenttool-dev-hand-off-api
 artifact_total: 52
 common:
+- group: other
+  href: https://artifacts.apis.io/agenttool-dev/capabilities/agenttool-dev-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/agenttool-dev-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/agenttool-dev/agentic-access/agenttool-dev-agentic-access.yml
   title: ''
@@ -408,12 +415,12 @@ overview: 'AgentTool publishes 1 API contract, indexed on the [APIs.io](https://
   The AgentTool catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AgentTool''s developer surface includes pricing, authentication, documentation, API reference, and 27 more developer resources.'
+  AgentTool''s developer surface includes pricing, authentication, documentation, API reference, and 28 more developer resources.'
 plans:
 - name: AgentTool Plans Pricing
   plan_count: 0
   slug: agenttool-dev-plans-pricing
-random_paper: 11
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -429,7 +436,7 @@ rules:
   slug: agenttool-dev-rules
 score:
   band: developing
-  composite: 45.1
+  composite: 44.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -444,22 +451,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.51
+    base: 43.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.1
+    uncapped: 44.94
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
     contract_quality: 70.9
-    developer_ergonomics: 35.0
+    developer_ergonomics: 34.2
     discoverability: 76.7
     operational_transparency: 9.5
   needs_work:
@@ -485,12 +492,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/agenttool-dev/agenttool-dev-2026-12-08T091900.png
 security:
 - kind: authentication
   name: AgentTool Authentication

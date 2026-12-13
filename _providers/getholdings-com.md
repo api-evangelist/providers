@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Public API not documented; no machine‑readable contract discovered.
@@ -139,7 +141,7 @@ plans:
 - name: Holdings Plans Pricing
   plan_count: 3
   slug: getholdings-com-plans-pricing
-random_paper: 6
+random_paper: 0
 score:
   band: emerging
   composite: 21.1
@@ -151,11 +153,11 @@ score:
       mean: 20.4
       score: 14.1
       weight: 0.15
-    base: 22.03
+    base: 22.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.08
+    uncapped: 21.06
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
@@ -166,7 +168,7 @@ score:
     access_clarity: 63.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 66.1
     operational_transparency: 9.5
   needs_work:
@@ -184,13 +186,14 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 14.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/getholdings-com/getholdings-com-2026-12-08T212058.png
 security:
 - kind: domain-security
   name: Holdings Domain Security

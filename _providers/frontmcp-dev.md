@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-28'
+  score: 33.6
+  scored_at: '2026-12-12'
 api_count: 4
 apis:
 - description: API for FrontMCP platform, documented at the reference site. No machine‑readable contract (OpenAPI/GraphQL/etc.) was found.
@@ -156,6 +158,10 @@ common:
   title: ''
   type: Blog
   url: https://frontmcp.dev/blog
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://frontmcp.dev/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-11-09'
   detail: Documentation is provided as markdown pages but no OpenAPI/GraphQL/AsyncAPI contract is published.
@@ -210,8 +216,8 @@ overview: 'FrontMCP is listed with 4 APIs on the [APIs.io](https://apis.io/) net
   The FrontMCP catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  FrontMCP''s developer surface includes sandbox, changelog, documentation, getting-started guide, engineering blog, and 15 more developer resources.'
-random_paper: 15
+  FrontMCP''s developer surface includes sandbox, changelog, documentation, getting-started guide, engineering blog, and 16 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -227,7 +233,7 @@ rules:
   slug: frontmcp-dev-rules
 score:
   band: thin
-  composite: 27.6
+  composite: 28.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -236,22 +242,22 @@ score:
       mean: 15.1
       score: 20.9
       weight: 0.15
-    base: 26.77
+    base: 27.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.64
+    uncapped: 28.74
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 27.2
-    developer_ergonomics: 31.0
+    developer_ergonomics: 36.5
     discoverability: 80.4
     operational_transparency: 23.8
   needs_work:
@@ -275,13 +281,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/frontmcp-dev/frontmcp-dev-2026-12-08T210918.png
 security:
 - kind: domain-security
   name: FrontMCP Domain Security

@@ -4,7 +4,7 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Freemium — free API key with 100 credits, then pay-as-you-go credit packs
   onboarding: self-serve
   pricing: freemium
   public: false
@@ -14,20 +14,21 @@ access_model:
   - rate-limits
   - security
   trial: true
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: documented
     error_semantics: verified
     event_surface_described: false
     idempotency: false
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.1
-  scored_at: '2026-11-28'
+  score: 38.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -54,62 +56,77 @@ agentic_access:
   operation_count: 24
   slug: howtoromania-io-agentic-access
   summary_line: 24 operations · 4 acting
-api_count: 2
+api_count: 3
 apis:
 - baseURL: https://api.howtoromania.io
   baseurl_source: declared
-  description: The Billing API from HowToRomania — 1 operation(s) for billing.
+  description: The Billing API from HowToRomania, covering billing operations on the HowToRomania REST API at api.howtoromania.io.
   name: HowToRomania Billing API
   slug: howtoromania-io-billing-api
 - baseURL: https://api.howtoromania.io
   baseurl_source: declared
   conformant_ops: 0
-  description: The BNR rates (free) API from HowToRomania — 6 operation(s) for bnr rates (free).
+  description: The BNR rates (free) API from HowToRomania, covering bnr rates (free) operations on the HowToRomania REST API at api.howtoromania.io.
   name: HowToRomania BNR rates (free) API
   slug: howtoromania-io-bnr-rates-free-api
 - baseURL: https://api.howtoromania.io
   baseurl_source: declared
-  description: The Companies API from HowToRomania — 4 operation(s) for companies.
+  description: The Companies API from HowToRomania, covering companies operations on the HowToRomania REST API at api.howtoromania.io.
   name: HowToRomania Companies API
   slug: howtoromania-io-companies-api
 - baseURL: https://api.howtoromania.io
   baseurl_source: declared
-  description: The Courts API from HowToRomania — 2 operation(s) for courts.
+  description: The Courts API from HowToRomania, covering courts operations on the HowToRomania REST API at api.howtoromania.io.
   name: HowToRomania Courts API
   slug: howtoromania-io-courts-api
 - baseURL: https://api.howtoromania.io
   baseurl_source: declared
-  description: The e-Factura API from HowToRomania — 4 operation(s) for e-factura.
+  description: The e-Factura API from HowToRomania, covering e-factura operations on the HowToRomania REST API at api.howtoromania.io.
   name: HowToRomania E Factura API
   slug: howtoromania-io-e-factura-api
 - baseURL: https://api.howtoromania.io
   baseurl_source: declared
-  description: The Keys API from HowToRomania — 1 operation(s) for keys.
+  description: The Keys API from HowToRomania, covering keys operations on the HowToRomania REST API at api.howtoromania.io.
   name: HowToRomania Keys API
   slug: howtoromania-io-keys-api
 - baseURL: https://api.howtoromania.io
   baseurl_source: declared
-  description: The Legislation API from HowToRomania — 5 operation(s) for legislation.
+  description: The Legislation API from HowToRomania, covering legislation operations on the HowToRomania REST API at api.howtoromania.io.
   name: HowToRomania Legislation API
   slug: howtoromania-io-legislation-api
 - baseURL: https://api.howtoromania.io
   baseurl_source: declared
-  description: The Me API from HowToRomania — 1 operation(s) for me.
+  description: The Me API from HowToRomania, covering me operations on the HowToRomania REST API at api.howtoromania.io.
   name: HowToRomania Me API
   slug: howtoromania-io-me-api
 - baseURL: https://api.howtoromania.io
   baseurl_source: declared
   conformant_ops: 0
-  description: The Pricing API from HowToRomania — 1 operation(s) for pricing.
+  description: The Pricing API from HowToRomania, covering pricing operations on the HowToRomania REST API at api.howtoromania.io.
   name: HowToRomania Pricing API
   slug: howtoromania-io-pricing-api
 - baseURL: https://api.howtoromania.io
   baseurl_source: declared
-  description: The Validation API from HowToRomania — 2 operation(s) for validation.
+  description: The Validation API from HowToRomania, covering validation operations on the HowToRomania REST API at api.howtoromania.io.
   name: HowToRomania Validation API
   slug: howtoromania-io-validation-api
+- baseURL: https://api.howtoromania.io
+  baseurl_source: declared
+  description: 'The free Base data API from HowToRomania: Romanian public holidays and SIRUTA place lookup (search, by code, and reverse lookup by coordinates).'
+  name: HowToRomania Base data (free) API
+  slug: howtoromania-io-base-data-free-api
 artifact_total: 20
 common:
+- group: other
+  href: https://artifacts.apis.io/howtoromania-io/capabilities/howtoromania-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/howtoromania-io-capability-edges.yml
+- group: build
+  href: https://artifacts.apis.io/howtoromania-io/integrations/howtoromania-io-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/howtoromania-io-integration-edges.yml
 - group: agent
   href: https://artifacts.apis.io/howtoromania-io/agentic-access/howtoromania-io-agentic-access.yml
   title: ''
@@ -254,6 +271,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/howtoromania-io-data-license.yml
+- group: docs
+  title: ''
+  type: OpenAPISource
+  url: https://api.howtoromania.io/openapi.json
 created: '2026-10-30'
 description: HowToRomania provides a comprehensive Romanian public registry data API, offering access to company information, court cases, e‑Factura processing, and legislation. It serves AI agents and developers with REST and MCP endpoints, delivering structured JSON data for corporate due‑diligence, legal compliance, and financial analysis across Romania. The service includes detailed company lookup by CUI/VAT, financial statements, representatives, risk reports, court case histories, and e‑Factura validation, generation, parsing, and PDF handling, all with transparent credit pricing.
 image: https://howtoromania.io/og-image.png
@@ -267,54 +288,49 @@ mcp_servers:
 - description: Remote MCP server at api.howtoromania.io.
   name: HowToRomania MCP Server
   slug: howtoromania-io-mcp-yml
-modified: '2026-10-30'
+modified: '2026-12-02'
 name: HowToRomania
 nav: Providers
 network: true
-overview: 'HowToRomania publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Billing API, BNR rates (free) API, Companies API, and 7 more. Tagged areas include Company, Data, Finance, Legal, and Artificial Intelligence.
+overview: 'HowToRomania publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Billing API, BNR rates (free) API, Companies API, and 8 more. Tagged areas include Company, Data, Finance, Legal, and Artificial Intelligence.
 
 
   The HowToRomania catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  HowToRomania''s developer surface includes authentication, documentation, API reference, pricing, and 26 more developer resources.'
+  HowToRomania''s developer surface includes authentication, documentation, API reference, pricing, and 29 more developer resources.'
 plans:
 - name: HowToRomania Plans Pricing
   plan_count: 4
   slug: howtoromania-io-plans-pricing
-random_paper: 5
+random_paper: 25
 rate_limits:
 - limit_count: 1
   name: HowToRomania Rate Limits
   slug: howtoromania-io-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 102
+  effective_rule_count: 104
   extends:
   - spectral:oas
   name: HowToRomania API Rules
-  rule_count: 61
+  rule_count: 63
   severity_counts:
-    error: 51
+    error: 54
     hint: 0
     info: 1
-    warn: 9
+    warn: 8
   slug: howtoromania-io-rules
-scopes:
-- name: HowToRomania Scopes
-  scope_count: 0
-  slug: howtoromania-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 49.1
+  composite: 48.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 17.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -322,33 +338,33 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.09
+    base: 48.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.07
+    uncapped: 48.22
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 67.8
+    artifact_dirs: 35
+    catalog_earned: 70.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 47.3
+    catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
     access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 61.1
-    developer_ergonomics: 35.0
-    discoverability: 75.0
+    contract_quality: 61.8
+    developer_ergonomics: 34.2
+    discoverability: 80.0
     operational_transparency: 19.0
-  previous_composite: 49.1
+  previous_composite: 49.7
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 10
+      marker_coverage: 9.1
+      total: 11
     mcp: first-party
     skills: unknown
   regulatory:
@@ -356,9 +372,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 43
   human_in_the_loop: 0
@@ -321,7 +323,7 @@ overview: 'Finmid publishes 2 API contracts, indexed on the [APIs.io](https://ap
 
 
   Finmid''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, support, authentication, and 26 more developer resources.'
-random_paper: 7
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -336,8 +338,8 @@ rules:
     warn: 3
   slug: finmid-rules
 score:
-  band: developing
-  composite: 45.1
+  band: thin
+  composite: 36.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -352,9 +354,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.66
+    base: 37.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.1
+    uncapped: 36.44
   coverage:
     artifact_dirs: 30
     catalog_earned: 42.8
@@ -362,14 +364,14 @@ score:
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -8.7
   facets:
     access_clarity: 21.3
     contract_governance: 22.0
     contract_quality: 62.6
-    developer_ergonomics: 61.9
+    developer_ergonomics: 23.3
     discoverability: 73.2
-    operational_transparency: 26.2
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -394,9 +396,9 @@ score:
     regime: Payments
     regime_id: payments
     score: 20.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 0.0

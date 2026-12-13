@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 32.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -198,14 +197,14 @@ modified: '2026-11-17'
 name: Machine Economy Observatory
 nav: Providers
 network: true
-overview: 'Machine Economy Observatory publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including A2a API, Agent Declaration API, Health API, and 6 more. Tagged areas include Company, Machine Economy, Data Platform, OpenAPI, and Research.
+overview: 'Machine Economy Observatory publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, Agent Declaration API, Health API, and 6 more. Tagged areas include Company, Machine Economy, Data Platform, OpenAPI, and Research.
 
 
   The Machine Economy Observatory catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Machine Economy Observatory''s developer surface includes API reference and 16 more developer resources.'
-random_paper: 25
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -221,7 +220,7 @@ rules:
   slug: machineeconomyobservatory-com-rules
 score:
   band: emerging
-  composite: 24.2
+  composite: 22.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -230,15 +229,9 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    - against: peer mean
-      contribution: -0.71
-      facet: upsert
-      mean: 7.06
-      score: 0.0
-      weight: 0.1
-    base: 26.46
+    base: 24.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.22
+    uncapped: 22.52
   coverage:
     artifact_dirs: 21
     catalog_earned: 57.8
@@ -246,21 +239,13 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 60.3
+    contract_quality: 53.5
     developer_ergonomics: 8.9
-    discoverability: 69.6
+    discoverability: 62.5
     operational_transparency: 0.0
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 24.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -277,12 +262,12 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 security:
 - kind: domain-security
   name: Machine Economy Observatory Domain Security

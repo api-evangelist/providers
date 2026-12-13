@@ -1,8 +1,11 @@
 ---
 access_model:
   confidence: medium
-  label: Paid
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Paid · Self-serve signup
+  onboarding: self-serve
   pricing: paid
   public: false
   source:
@@ -14,18 +17,19 @@ access_model:
 agent_readiness:
   band: agent-native
   dimensions:
-    agent_card: false
-    agent_skills: false
+    agent_card: conformant
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: half
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
     mcp_server: false
@@ -33,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.7
-  scored_at: '2026-11-28'
+  score: 64.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 1
@@ -50,7 +55,7 @@ agentic_access:
   operation_count: 40
   slug: cashfree-agentic-access
   summary_line: 40 operations · 20 acting · 1 human-in-the-loop
-api_count: 3
+api_count: 4
 apis:
 - description: API for creating and managing recurring payment mandates using UPI AutoPay and eNACH, including subscription plans, customer mandates, and automated billing cycles.
   name: Cashfree Subscriptions API
@@ -325,7 +330,61 @@ apis:
     question: How do I check the status of a batch payout?
   phrasing_ops: 4
   slug: cashfree-transfers-v2-api
-artifact_total: 61
+- baseURL: https://api.cashfree.com/pg
+  baseurl_source: declared
+  description: Collection of APIs to handle customers.
+  name: Cashfree Payments Customers API
+  slug: cashfree-customers-api
+- baseURL: https://api.cashfree.com/pg
+  baseurl_source: declared
+  description: The Downtime API from Cashfree Payments — 1 operation(s) for downtime.
+  name: Cashfree Payments Downtime API
+  slug: cashfree-downtime-api
+- baseURL: https://api.cashfree.com/pg
+  baseurl_source: declared
+  description: The Intellisense API from Cashfree Payments — 1 operation(s) for intellisense.
+  name: Cashfree Payments Intellisense API
+  slug: cashfree-intellisense-api
+- baseURL: https://api.cashfree.com/pg
+  baseurl_source: declared
+  description: Collection of APIs to handle offers.
+  name: Cashfree Payments Offers API
+  slug: cashfree-offers-api
+- baseURL: https://api.cashfree.com/pg
+  baseurl_source: declared
+  description: Collection of APIs to handle reconciliation.
+  name: Cashfree Payments PG Reconciliation API
+  slug: cashfree-pg-reconciliation-api
+- baseURL: https://api.cashfree.com/pg
+  baseurl_source: declared
+  description: The Reconciliation API from Cashfree Payments — 1 operation(s) for reconciliation.
+  name: Cashfree Payments Reconciliation API
+  slug: cashfree-reconciliation-api
+- baseURL: https://api.cashfree.com/pg
+  baseurl_source: declared
+  description: Collection of APIs to manage softPOS' agent and order.
+  name: Cashfree Payments Soft POS API
+  slug: cashfree-softpos-api
+- baseURL: https://api.cashfree.com/pg
+  baseurl_source: declared
+  description: The Subscription API from Cashfree Payments — 20 operation(s) for subscription.
+  name: Cashfree Payments Subscription API
+  slug: cashfree-subscription-api
+- baseURL: https://api.cashfree.com/pg
+  baseurl_source: declared
+  description: Collection of APIs to use Cashfree's token Vault. This helps you save cards and tokenize them in a PCI complaint manner. We support creation of network tokens which can be used across acquiring banks.
+  name: Cashfree Payments Token Vault API
+  slug: cashfree-token-vault-api
+- baseURL: https://api.cashfree.com/pg
+  baseurl_source: declared
+  description: Collection of APIs for utility requirement.
+  name: Cashfree Payments Utilities API
+  slug: cashfree-utilities-api
+artifact_total: 99
+asyncapis:
+- description: ''
+  name: Cashfree Webhooks
+  slug: cashfree-webhooks
 collections:
 - collection_type: open
   name: Cashfree Payment Gateway APIs Authorize API
@@ -391,6 +450,127 @@ collections:
   name: Cashfree Payment Gateway APIs Authorize Transfers v2 API
   slug: open-cashfree-transfers-v2-api
 common:
+- group: design
+  href: https://artifacts.apis.io/cashfree/rules/cashfree-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cashfree-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cashfree/rules/cashfree-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cashfree-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cashfree/json-ld/cashfree-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/cashfree-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/cashfree/vocabulary/cashfree-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/cashfree-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/cashfree/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/cashfree/asyncapi/cashfree-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/cashfree-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/cashfree/data-model/cashfree-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/cashfree-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/cashfree/cli/cashfree-cli.yml
+  title: ''
+  type: CLI
+  url: cli/cashfree-cli.yml
+- group: design
+  href: https://artifacts.apis.io/cashfree/conventions/cashfree-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/cashfree-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/cashfree/conventions/cashfree-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/cashfree-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/cashfree/errors/cashfree-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/cashfree-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/cashfree/conformance/cashfree-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/cashfree-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/cashfree/overlays/cashfree-authorize-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/cashfree-authorize-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/cashfree/llms/cashfree-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/cashfree-llms.txt
+- group: other
+  href: https://artifacts.apis.io/cashfree/a2a/cashfree-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/cashfree-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/cashfree/well-known/cashfree-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/cashfree-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/cashfree/hosts/cashfree-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cashfree-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/cashfree/integrations/cashfree-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/cashfree-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/cashfree/vendors/cashfree-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cashfree-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/cashfree/packages/cashfree-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/cashfree-packages.yml
+- group: build
+  href: https://artifacts.apis.io/cashfree/packages/cashfree-packages.yml
+  title: ''
+  type: Packages
+  url: packages/cashfree-packages.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.cashfree.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.cashfree.com/privacypolicy/
+- group: start
+  title: ''
+  type: Login
+  url: https://merchant.cashfree.com/auth/login
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.cashfree.com/one-click-onboarding/
 - group: other
   href: https://artifacts.apis.io/cashfree/capabilities/cashfree-capability-edges.yml
   title: ''
@@ -460,11 +640,6 @@ common:
   title: ''
   type: Plans
   url: plans/cashfree-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/cashfree/rate-limits/cashfree-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/cashfree-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/cashfree/finops/cashfree-finops.yml
   title: ''
@@ -533,16 +708,92 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cashfree.png
 json_schemas:
+- name: Create Beneficiary success response
+  property_count: 6
+  slug: cashfree-beneficiary
+- name: Batch Transfer V2
+  property_count: 2
+  slug: cashfree-create-batch-transfer-request
+- name: Batch Transfer V2 Response
+  property_count: 3
+  slug: cashfree-create-batch-transfer-response
+- name: Create Beneficiary request body
+  property_count: 4
+  slug: cashfree-create-beneficiary-request
+- name: Standard Transfer V2
+  property_count: 7
+  slug: cashfree-create-transfer-request
+- name: Standard Transfer V2 Response
+  property_count: 12
+  slug: cashfree-create-transfer-response
+- name: DisputesEntityMerchantAccepted
+  property_count: 15
+  slug: cashfree-disputes-entity-merchant-accepted
+- name: DisputesEntity
+  property_count: 16
+  slug: cashfree-disputes-entity
+- name: EligibilityPaymentMethodsEntity
+  property_count: 4
+  slug: cashfree-eligibility-payment-methods-entity
+- name: Batch Transfer Status V2 Response
+  property_count: 4
+  slug: cashfree-fetch-batch-transfer-response
+- name: inline_response_200_10
+  property_count: 3
+  slug: cashfree-inline-response-200-10
+- name: inline_response_200_11
+  property_count: 4
+  slug: cashfree-inline-response-200-11
+- name: inline_response_200_8
+  property_count: 4
+  slug: cashfree-inline-response-200-8
+- name: inline_response_200_9
+  property_count: 3
+  slug: cashfree-inline-response-200-9
+- name: LinkEntity
+  property_count: 19
+  slug: cashfree-link-entity
+- name: OrderEntity
+  property_count: 17
+  slug: cashfree-order-entity
+- name: OrderExtendedDataEntity
+  property_count: 11
+  slug: cashfree-order-extended-data-entity
+- name: PaymentEntity
+  property_count: 21
+  slug: cashfree-payment-entity
 - name: Cashfree Cashfree Payment Gateway APIs Schemas
   property_count: 0
   slug: cashfree-payment-gateway-schemas
+- name: PaymentLinkOrderEntity
+  property_count: 15
+  slug: cashfree-payment-link-order-entity
 - name: Cashfree Cashfree Payout APIs Schemas
   property_count: 0
   slug: cashfree-payouts-schemas
+- name: RefundEntity
+  property_count: 23
+  slug: cashfree-refund-entity
+- name: SettlementsEntity
+  property_count: 18
+  slug: cashfree-settlement-entity
+- name: SimulationResponse
+  property_count: 4
+  slug: cashfree-simulation-response
+- name: v1_createCashgram_body
+  property_count: 8
+  slug: cashfree-v1-create-cashgram-body
+- name: v1_deactivateCashgram_body
+  property_count: 1
+  slug: cashfree-v1-deactivate-cashgram-body
 - name: Cashfree Cashfree Verification API's. Schemas
   property_count: 0
   slug: cashfree-verification-schemas
 jsonld:
+- class_count: 120
+  name: Cashfree Context
+  property_count: 293
+  slug: cashfree-context
 - class_count: 224
   name: Cashfree Payment Gateway Context
   property_count: 0
@@ -564,18 +815,18 @@ modified: '2026-09-16'
 name: Cashfree Payments
 nav: Providers
 network: true
-overview: 'Cashfree Payments publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Authorize API, Beneficiary v2 API, CreateCashgram API, and 20 more. Tagged areas include Payments, Payouts, UPI, India, and Payment Gateway.
+overview: 'Cashfree Payments publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Authorize API, Beneficiary v2 API, CreateCashgram API, and 30 more. Tagged areas include Payments, Payouts, UPI, India, and Payment Gateway.
 
 
-  The Cashfree Payments catalog on APIs.io includes 4 JSON-LD contexts and 1 Spectral governance ruleset.
+  The Cashfree Payments catalog on APIs.io includes 1 event-driven AsyncAPI specification, 5 JSON-LD contexts, and 2 Spectral governance rulesets.
 
 
-  Cashfree Payments'' developer surface includes authentication, documentation, engineering blog, pricing, support, API reference, and 21 more developer resources.'
+  Cashfree Payments'' developer surface includes CLI, getting-started guide, authentication, documentation, engineering blog, pricing, support, and 44 more developer resources.'
 plans:
 - name: Cashfree Payments Plans Pricing
   plan_count: 3
   slug: cashfree-plans-pricing
-random_paper: 1
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: Cashfree Payments Rate Limits
@@ -592,16 +843,28 @@ rules:
     info: 1
     warn: 5
   slug: cashfree-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 119
+  extends:
+  - spectral:oas
+  name: Cashfree Payments API Rules
+  rule_count: 78
+  severity_counts:
+    error: 52
+    hint: 0
+    info: 4
+    warn: 22
+  slug: cashfree-rules
 score:
-  band: thin
-  composite: 38.1
+  band: developing
+  composite: 53.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.45
+      contribution: -0.24
       facet: regulatory
       mean: 19.5
-      score: 9.8
+      score: 17.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -609,24 +872,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.22
+    base: 54.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.06
+    uncapped: 53.46
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 58.8
+    artifact_dirs: 37
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 56.3
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 15.4
   facets:
-    access_clarity: 14.9
-    contract_governance: 23.5
-    contract_quality: 63.9
-    developer_ergonomics: 45.2
+    access_clarity: 40.4
+    contract_governance: 22.0
+    contract_quality: 74.4
+    developer_ergonomics: 73.8
     discoverability: 78.6
-    operational_transparency: 11.9
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -637,20 +900,23 @@ score:
   previous_composite: 38.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 21
+      total: 31
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 9.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 17.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -663,7 +929,11 @@ security:
 - kind: domain-security
   name: Cashfree Payments Domain Security
   slug: cashfree-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 1
+skills:
+- name: cashfree-beneficiary-v2-lifecycle
+  slug: cashfree-beneficiary-v2-lifecycle
 slug: cashfree
 tags:
 - Payments

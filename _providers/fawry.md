@@ -13,16 +13,17 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-28'
+  score: 22.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -70,7 +72,7 @@ apis:
   description: Refund settled FawryPay orders.
   name: Fawry Refunds API
   slug: fawry-refunds-api
-artifact_total: 23
+artifact_total: 31
 collections:
 - collection_type: open
   name: FawryPay Server Installments API
@@ -88,6 +90,65 @@ collections:
   name: FawryPay Server API
   slug: open-fawrypay-server-api
 common:
+- group: design
+  href: https://artifacts.apis.io/fawry/rules/fawry-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fawry-rules.yml
+- group: design
+  href: https://artifacts.apis.io/fawry/json-ld/fawry-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/fawry-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/fawry/vocabulary/fawry-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/fawry-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/fawry/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/fawry/data-model/fawry-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/fawry-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/fawry/errors/fawry-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/fawry-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/fawry/conformance/fawry-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/fawry-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/fawry/hosts/fawry-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/fawry-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/fawry/integrations/fawry-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/fawry-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/fawry/vendors/fawry-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/fawry-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/fawry/packages/fawry-packages.yml
+  title: ''
+  type: Packages
+  url: packages/fawry-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.fawry.com/about/news/
 - group: company
   title: ''
   type: Blog
@@ -259,6 +320,14 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@FawryEgypt
+coverage:
+  checked: '2026-12-08'
+  detail: Developer portal pages are unreachable or return errors, providing no machine‑readable spec.
+  evidence:
+  - status: unreachable
+    url: https://developer.fawrystaging.com/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-24'
 description: Fawry is Cairo-based Egypt's leading provider of e-payments and digital finance solutions, operating a nationwide network for card, e-wallet, and cash-based bill, merchant, government, and education payments. The FawryPay acceptance platform exposes a server-to-server REST API plus native Android, iOS, Flutter, and React Native SDKs and certified plugins for Magento, Shopify, and WooCommerce that let merchants charge cards (including 3DS), e-wallets, ValU, and bank installments, generate FawryPay reference numbers payable across more than 250,000 Fawry POS locations and partner channels, issue refunds, cancel unpaid orders, and reconcile via signed server notifications. Fawry also offers consumer products (myfawry super app, yellowcard prepaid card, FawryPlus, TicketsMall), enterprise and SME acceptance, pay-out, micro-finance, and consumer-finance services. Fawry is publicly listed on the Egyptian Exchange as FWRY.CA.
 features:
@@ -274,6 +343,30 @@ features:
 - Multi-language (Arabic and English) payment flows
 - Bank installment plan discovery API for partner banks
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/fawry.png
+json_schemas:
+- name: CancelRequest
+  property_count: 4
+  slug: fawry-cancel-request
+- name: ChargeRequest
+  property_count: 15
+  slug: fawry-charge-request
+- name: ChargeResponse
+  property_count: 15
+  slug: fawry-charge-response
+- name: InstallmentPlan
+  property_count: 5
+  slug: fawry-installment-plan
+- name: RefundRequest
+  property_count: 5
+  slug: fawry-refund-request
+- name: StatusResponse
+  property_count: 3
+  slug: fawry-status-response
+jsonld:
+- class_count: 8
+  name: Fawry Context
+  property_count: 40
+  slug: fawry-context
 layout: provider
 modified: '2026-10-06'
 name: Fawry
@@ -282,11 +375,11 @@ network: true
 overview: 'Fawry publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Installments API, Orders API, Payments API, and 1 more. Tagged areas include Payments, E-Payments, Digital Finance, Fintech, and Egypt.
 
 
-  The Fawry catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Fawry catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Fawry''s developer surface includes engineering blog, developer portal, getting-started guide, documentation, signup flow, support, code examples, and 35 more developer resources.'
-random_paper: 7
+  Fawry''s developer surface includes engineering blog, developer portal, getting-started guide, documentation, signup flow, support, code examples, and 47 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -302,14 +395,14 @@ rules:
   slug: fawry-rules
 score:
   band: thin
-  composite: 30.4
+  composite: 36.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.93
+      contribution: -2.25
       facet: regulatory
       mean: 19.5
-      score: 0.0
+      score: 4.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -317,23 +410,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.07
+    base: 39.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.44
+    uncapped: 36.1
   coverage:
-    artifact_dirs: 13
-    catalog_earned: 36.5
+    artifact_dirs: 26
+    catalog_earned: 57.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 78.5
+    catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.7
   facets:
     access_clarity: 10.6
-    contract_governance: 13.6
-    contract_quality: 54.0
-    developer_ergonomics: 52.4
-    discoverability: 57.1
+    contract_governance: 22.0
+    contract_quality: 68.8
+    developer_ergonomics: 52.9
+    discoverability: 58.9
     operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -347,20 +440,23 @@ score:
   previous_composite: 30.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 4.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -370,6 +466,10 @@ security:
   name: Fawry Domain Security
   slug: fawry-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: fawry-check-and-cancel-unpaid-order
+  slug: fawry-check-and-cancel-unpaid-order
 slug: fawry
 tags:
 - Payments

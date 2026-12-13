@@ -24,6 +24,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 40
   human_in_the_loop: 0
@@ -123,6 +125,11 @@ asyncapis:
   name: Pinlyx Com Webhooks
   slug: pinlyx-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/pinlyx-com/capabilities/pinlyx-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/pinlyx-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/pinlyx-com/agentic-access/pinlyx-com-agentic-access.yml
   title: ''
@@ -298,12 +305,12 @@ overview: 'Pinlyx publishes 1 API contract, indexed on the [APIs.io](https://api
   The Pinlyx catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Pinlyx''s developer surface includes authentication, pricing, changelog, getting-started guide, documentation, API reference, engineering blog, and 23 more developer resources.'
+  Pinlyx''s developer surface includes authentication, pricing, changelog, getting-started guide, documentation, API reference, engineering blog, and 24 more developer resources.'
 plans:
 - name: Pinlyx Plans Pricing
   plan_count: 4
   slug: pinlyx-com-plans-pricing
-random_paper: 0
+random_paper: 4
 rate_limits:
 - limit_count: 1
   name: Pinlyx Rate Limits
@@ -323,7 +330,7 @@ rules:
   slug: pinlyx-com-rules
 score:
   band: strong
-  composite: 55.8
+  composite: 55.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -338,21 +345,22 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 52.56
+    base: 52.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.78
+    uncapped: 55.58
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 74.2
     catalog_earned_first_party: 20.0
     catalog_gap: 40.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.2
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 61.8
-    developer_ergonomics: 42.9
+    developer_ergonomics: 41.9
     discoverability: 64.3
     operational_transparency: 54.8
   needs_work:
@@ -361,6 +369,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 55.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -376,8 +385,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 27.8

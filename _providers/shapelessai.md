@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
-    agentic_access: derived
+    agent_skills: documented
+    agentic_access: true
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,18 +36,19 @@ agent_readiness:
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: mostly
+    openapi_examples: partial
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: documented
+    reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 65.2
-  scored_at: '2026-11-28'
+  score: 76.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 112
   human_in_the_loop: 3
@@ -57,90 +59,87 @@ agentic_access:
 api_count: 2
 apis:
 - baseURL: https://shapelessai.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The Ads API from ShapelessAI — 1 operation(s) for ads.
   name: ShapelessAI Ads API
   slug: shapelessai-ads-api
 - baseURL: https://shapelessai.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The Brain API from ShapelessAI — 2 operation(s) for brain.
   name: ShapelessAI Brain API
   slug: shapelessai-brain-api
 - baseURL: https://shapelessai.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The Capabilities API from ShapelessAI — 1 operation(s) for capabilities.
   name: ShapelessAI Capabilities API
   slug: shapelessai-capabilities-api
 - baseURL: https://shapelessai.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The Connections API from ShapelessAI — 4 operation(s) for connections.
   name: ShapelessAI Connections API
   slug: shapelessai-connections-api
 - baseURL: https://shapelessai.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The Groups API from ShapelessAI — 1 operation(s) for groups.
   name: ShapelessAI Groups API
   slug: shapelessai-groups-api
 - baseURL: https://shapelessai.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The Jobs API from ShapelessAI — 1 operation(s) for jobs.
   name: ShapelessAI Jobs API
   slug: shapelessai-jobs-api
 - baseURL: https://shapelessai.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The Manager API from ShapelessAI — 2 operation(s) for manager.
   name: ShapelessAI Manager API
   slug: shapelessai-manager-api
 - baseURL: https://shapelessai.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The Me API from ShapelessAI — 1 operation(s) for me.
   name: ShapelessAI Me API
   slug: shapelessai-me-api
 - baseURL: https://shapelessai.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The Metrics API from ShapelessAI — 2 operation(s) for metrics.
   name: ShapelessAI Metrics API
   slug: shapelessai-metrics-api
 - baseURL: https://shapelessai.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The Posts API from ShapelessAI — 4 operation(s) for posts.
   name: ShapelessAI Posts API
   slug: shapelessai-posts-api
 - baseURL: https://shapelessai.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The Profile API from ShapelessAI — 1 operation(s) for profile.
   name: ShapelessAI Profile API
   slug: shapelessai-profile-api
-- description: The ShapelessAI API API from ShapelessAI — 1 operation(s) for shapelessai api.
-  name: ShapelessAI ShapelessAI API
-  slug: shapelessai-shapelessai-api-api
 - baseURL: https://shapelessai.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The Strategies API from ShapelessAI — 1 operation(s) for strategies.
   name: ShapelessAI Strategies API
   slug: shapelessai-strategies-api
 - baseURL: https://shapelessai.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The Studio API from ShapelessAI — 2 operation(s) for studio.
   name: ShapelessAI Studio API
   slug: shapelessai-studio-api
 - baseURL: https://shapelessai.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The Tools API from ShapelessAI — 1 operation(s) for tools.
   name: ShapelessAI Tools API
   slug: shapelessai-tools-api
 - baseURL: https://shapelessai.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The Videos API from ShapelessAI — 1 operation(s) for videos.
   name: ShapelessAI Videos API
   slug: shapelessai-videos-api
 - baseURL: https://shapelessai.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The Wiki API from ShapelessAI — 1 operation(s) for wiki.
   name: ShapelessAI Wiki API
   slug: shapelessai-wiki-api
 - baseURL: https://shapelessai.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The Workspace API from ShapelessAI — 2 operation(s) for workspace.
   name: ShapelessAI Workspace API
   slug: shapelessai-workspace-api
@@ -189,11 +188,6 @@ apis:
   description: The Identities API from ShapelessAI — 1 operation(s) for identities.
   name: ShapelessAI Identities API
   slug: shapelessai-identities-api
-- baseURL: https://shapelessai.com
-  baseurl_source: declared
-  description: The Identity API from ShapelessAI — 13 operation(s) for identity.
-  name: ShapelessAI Identity API
-  slug: shapelessai-identity-api
 - baseURL: https://shapelessai.com
   baseurl_source: declared
   description: The Images API from ShapelessAI — 1 operation(s) for images.
@@ -264,7 +258,15 @@ apis:
   description: The Webhooks API from ShapelessAI — 4 operation(s) for webhooks.
   name: ShapelessAI Webhooks API
   slug: shapelessai-webhooks-api
-artifact_total: 79
+- baseURL: https://shapelessai.com
+  baseurl_source: declared
+  description: The Identity API from ShapelessAI, for identity.
+  name: ShapelessAI Identity API
+  slug: shapelessai-identity-api
+- description: The ShapelessAI API API from ShapelessAI, for shapelessai api.
+  name: ShapelessAI ShapelessAI API
+  slug: shapelessai-shapelessai-api-api
+artifact_total: 84
 asyncapis:
 - description: ''
   name: Shapelessai Webhooks
@@ -494,14 +496,6 @@ common:
   title: ''
   type: X-LLMsFullTxt
   url: https://shapelessai.com/llms-full.txt
-coverage:
-  checked: '2026-11-26'
-  detail: The provider's docs host returns only a placeholder OpenAPI JSON without operation definitions.
-  evidence:
-  - status: 200
-    url: https://shapelessai.com/api/openapi.json
-  reason: no-machine-readable-spec
-  state: unreadable
 created: '2026-10-12'
 description: ShapelessAI provides an agentic social media automation platform that creates, designs, and publishes posts, carousels, and short videos across major social networks. Users input a brief description of their product; the AI researches current market trends, generates content, and schedules it, delivering compounded traffic growth. The service offers a free tier with limited daily posts and paid plans starting at $35/month for higher caps and credits. It supports API, CLI, and MCP integrations, enabling developers to drive the agents programmatically.
 finops:
@@ -523,6 +517,9 @@ json_schemas:
 - name: ConnectionList
   property_count: 2
   slug: shapelessai-connection-list
+- name: DailyMetrics
+  property_count: 5
+  slug: shapelessai-daily-metrics
 - name: GetApiPostsIdResponse
   property_count: 4
   slug: shapelessai-get-api-posts-id-response
@@ -571,9 +568,21 @@ json_schemas:
 - name: Queue
   property_count: 3
   slug: shapelessai-queue
+- name: SignatureInput
+  property_count: 3
+  slug: shapelessai-signature-input
+- name: TagInput
+  property_count: 2
+  slug: shapelessai-tag-input
 - name: ToolResult
   property_count: 4
   slug: shapelessai-tool-result
+- name: WebhookCreate
+  property_count: 3
+  slug: shapelessai-webhook-create
+- name: WebhookPatch
+  property_count: 5
+  slug: shapelessai-webhook-patch
 jsonld:
 - class_count: 8
   name: Shapelessai Context
@@ -584,7 +593,7 @@ mcp_servers:
 - description: ''
   name: ShapelessAI MCP Server
   slug: mcp
-modified: '2026-11-11'
+modified: '2026-12-03'
 name: ShapelessAI
 nav: Providers
 network: true
@@ -602,23 +611,23 @@ plans:
 - name: ShapelessAI Price Estimates
   plan_count: 0
   slug: shapelessai-price-estimates
-random_paper: 0
+random_paper: 22
 rate_limits:
 - limit_count: 20
   name: ShapelessAI Rate Limits
   slug: shapelessai-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 97
+  effective_rule_count: 99
   extends:
   - spectral:oas
   name: ShapelessAI API Rules
-  rule_count: 56
+  rule_count: 58
   severity_counts:
-    error: 35
+    error: 43
     hint: 0
-    info: 6
-    warn: 15
+    info: 4
+    warn: 11
   slug: shapelessai-rules
 scopes:
 - name: ShapelessAI Scopes
@@ -627,7 +636,7 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: strong
-  composite: 57.4
+  composite: 62.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -642,9 +651,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.83
+    base: 59.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.45
+    uncapped: 62.21
   coverage:
     artifact_dirs: 37
     catalog_earned: 84.8
@@ -652,22 +661,22 @@ score:
     catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.9
+  delta: 1.6
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 54.7
-    developer_ergonomics: 49.4
+    contract_quality: 72.8
+    developer_ergonomics: 50.6
     discoverability: 76.7
     operational_transparency: 50.0
-  previous_composite: 54.5
+  previous_composite: 60.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 95.3
-      derived: 19
-      marker_coverage: 44.2
+      derived: 2
+      marker_coverage: 97.7
       total: 43
     mcp: first-party
     skills: derived
@@ -677,8 +686,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

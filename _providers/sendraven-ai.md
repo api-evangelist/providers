@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 51.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 55
   human_in_the_loop: 0
@@ -59,101 +61,429 @@ apis:
   baseurl_source: declared
   description: The Approvals API from sendraven-ai — 2 operation(s) for approvals.
   name: sendraven-ai Approvals API
+  phrasing_intents:
+  - id: getV1Approvals
+    intent: List messages waiting for approval
+    question: Which emails are still held for human approval?
+  - id: postV1ApprovalsById
+    intent: Approve or reject a held message
+    question: How do I approve an email that was held for approval?
+  phrasing_ops: 2
   slug: sendraven-ai-approvals-api
 - baseURL: https://api.sendraven.ai
   baseurl_source: declared
   description: The Audiences API from sendraven-ai — 5 operation(s) for audiences.
   name: sendraven-ai Audiences API
+  phrasing_intents:
+  - id: getV1Audiences
+    intent: List contact lists
+    question: Which contact lists exist in my workspace?
+  - id: postV1Audiences
+    intent: Create a contact list
+    question: How do I create an empty list of contacts?
+  - id: getV1AudiencesById
+    intent: Get a contact list
+    question: What is the name and contact count of a list?
+  - id: deleteV1AudiencesById
+    intent: Delete a contact list
+    question: How do I delete a list without removing the people on it?
+  - id: getV1AudiencesByIdContacts
+    intent: List the contacts on a list
+    question: Who are the members of a particular contact list?
+  - id: postV1AudiencesByIdContacts
+    intent: Add or import contacts into an audience
+    question: How do I import a big batch of contacts into an audience?
+  - id: getV1AudiencesByIdContactsExport
+    intent: Export a list's contacts as CSV
+    question: How do I download all the contacts on a list as a CSV file?
+  - id: deleteV1AudiencesByIdContactsByContactId
+    intent: Remove a contact from a list
+    question: How do I take one person off a contact list?
+  phrasing_ops: 8
   slug: sendraven-ai-audiences-api
 - baseURL: https://api.sendraven.ai
   baseurl_source: declared
   description: The Automations API from sendraven-ai — 6 operation(s) for automations.
   name: sendraven-ai Automations API
+  phrasing_intents:
+  - id: getV1Automations
+    intent: List automations
+    question: Which automations are set up in my workspace?
+  - id: postV1Automations
+    intent: Create an automation
+    question: How do I create a multi-step email sequence that ends on its own?
+  - id: getV1AutomationsById
+    intent: Get an automation
+    question: What steps and enrolments does a specific automation have?
+  - id: patchV1AutomationsById
+    intent: Change an automation's steps or exits
+    question: Can I change the steps of an automation that is already running?
+  - id: deleteV1AutomationsById
+    intent: Delete an automation
+    question: How do I permanently delete an automation and all its enrolments?
+  - id: getV1AutomationsByIdMetrics
+    intent: Get per-step metrics for an automation
+    question: How many people opened or clicked each step of an automation?
+  - id: getV1AutomationsByIdEnrollments
+    intent: List enrolments in an automation
+    question: Who is enrolled in an automation right now?
+  - id: postV1AutomationsByIdStatus
+    intent: Activate or pause an automation
+    question: How do I turn an automation on so it starts sending?
+  phrasing_ops: 9
   slug: sendraven-ai-automations-api
 - baseURL: https://api.sendraven.ai
   baseurl_source: declared
   description: The Broadcasts API from sendraven-ai — 8 operation(s) for broadcasts.
   name: sendraven-ai Broadcasts API
+  phrasing_intents:
+  - id: getV1Broadcasts
+    intent: List email campaigns
+    question: Which email campaigns have I sent in my workspace?
+  - id: postV1Broadcasts
+    intent: Create an email campaign
+    question: How do I draft a new email campaign for an audience?
+  - id: getV1BroadcastsById
+    intent: Get an email campaign
+    question: What is the progress of a campaign I already sent?
+  - id: patchV1BroadcastsById
+    intent: Edit or reschedule a campaign
+    question: Can I change the subject or body of a draft campaign?
+  - id: deleteV1BroadcastsById
+    intent: Delete an email campaign
+    question: How do I delete a campaign I no longer need?
+  - id: getV1BroadcastsByIdPreview
+    intent: Preview a campaign's audience
+    question: Who would a campaign reach if I sent it now?
+  - id: getV1BroadcastsByIdRecipients
+    intent: List a campaign's recipients
+    question: Which recipients got each message in a campaign?
+  - id: getV1BroadcastsByIdLinksClicked
+    intent: List links clicked in a campaign
+    question: Which links did recipients click in a campaign?
+  phrasing_ops: 11
   slug: sendraven-ai-broadcasts-api
 - baseURL: https://api.sendraven.ai
   baseurl_source: declared
   description: The Contact Properties API from sendraven-ai — 2 operation(s) for contact properties.
   name: sendraven-ai Contact Properties API
+  phrasing_intents:
+  - id: getV1ContactProperties
+    intent: List custom contact properties
+    question: Which custom fields have I declared for contacts?
+  - id: postV1ContactProperties
+    intent: Create or update a contact property
+    question: How do I add a custom field to contacts?
+  - id: deleteV1ContactPropertiesByKey
+    intent: Delete a contact property definition
+    question: How do I remove a custom field definition?
+  phrasing_ops: 3
   slug: sendraven-ai-contact-properties-api
 - baseURL: https://api.sendraven.ai
   baseurl_source: declared
   description: The Contacts API from sendraven-ai — 4 operation(s) for contacts.
   name: sendraven-ai Contacts API
+  phrasing_intents:
+  - id: getV1Contacts
+    intent: Find a contact across all audiences
+    question: Is this email address on any of my lists, and is it subscribed?
+  - id: postV1Contacts
+    intent: Add a contact to an audience
+    question: How do I add a new person to one of my audiences?
+  - id: getV1ContactsTags
+    intent: List tags used in the workspace
+    question: Which tags are in use across my workspace?
+  - id: getV1ContactsById
+    intent: Get a contact by id
+    question: What are the details of a contact when I already have its id?
+  - id: patchV1ContactsById
+    intent: Update a contact's name, attributes or subscription
+    question: How do I unsubscribe a contact from my emails?
+  - id: deleteV1ContactsById
+    intent: Delete a contact from the workspace
+    question: How do I remove a contact from my workspace entirely?
+  - id: postV1ContactsByIdTags
+    intent: Add or remove tags on a contact
+    question: How do I tag a contact as a customer or convert?
+  phrasing_ops: 7
   slug: sendraven-ai-contacts-api
 - baseURL: https://api.sendraven.ai
   baseurl_source: declared
   description: The Conversion Goals API from sendraven-ai — 2 operation(s) for conversion goals.
   name: sendraven-ai Conversion Goals API
+  phrasing_intents:
+  - id: getV1ConversionGoals
+    intent: List conversion goals
+    question: Which events count as conversions in my workspace?
+  - id: postV1ConversionGoals
+    intent: Create a conversion goal
+    question: How do I count a new event as a conversion?
+  - id: getV1ConversionGoalsById
+    intent: Retrieve a conversion goal
+    question: What window does a specific conversion goal use?
+  - id: patchV1ConversionGoalsById
+    intent: Change a conversion goal's window
+    question: Can I extend the number of days a click has to earn credit?
+  - id: deleteV1ConversionGoalsById
+    intent: Delete a conversion goal
+    question: How do I delete a conversion goal?
+  phrasing_ops: 5
   slug: sendraven-ai-conversion-goals-api
 - baseURL: https://api.sendraven.ai
   baseurl_source: declared
   description: The Conversions API from sendraven-ai — 3 operation(s) for conversions.
   name: sendraven-ai Conversions API
+  phrasing_intents:
+  - id: getV1Conversions
+    intent: List conversions
+    question: Which messages led to conversions?
+  - id: getV1ConversionsMetrics
+    intent: Get conversion metrics
+    question: What is the conversion rate for a campaign?
+  - id: getV1ConversionsById
+    intent: Retrieve a conversion
+    question: What details are recorded for one conversion?
+  phrasing_ops: 3
   slug: sendraven-ai-conversions-api
 - baseURL: https://api.sendraven.ai
   baseurl_source: declared
   description: The Domains API from sendraven-ai — 3 operation(s) for domains.
   name: sendraven-ai Domains API
+  phrasing_intents:
+  - id: getV1Domains
+    intent: List sending domains
+    question: Which sending domains exist in my workspace?
+  - id: postV1Domains
+    intent: Add a sending domain
+    question: How do I start sending mail from a domain I own?
+  - id: getV1DomainsById
+    intent: Retrieve a sending domain
+    question: How do I check the DNS status of one sending domain?
+  - id: patchV1DomainsById
+    intent: Change a sending domain's UTM tags
+    question: How do I turn on UTM tagging for a sending domain?
+  - id: deleteV1DomainsById
+    intent: Delete a sending domain
+    question: How do I remove a sending domain from my workspace?
+  - id: postV1DomainsByIdVerify
+    intent: Re-check a sending domain's DNS now
+    question: How do I re-check a sending domain's DNS records right away?
+  phrasing_ops: 6
   slug: sendraven-ai-domains-api
 - baseURL: https://api.sendraven.ai
   baseurl_source: declared
   description: The Emails API from sendraven-ai — 4 operation(s) for emails.
   name: sendraven-ai Emails API
+  phrasing_intents:
+  - id: postV1Emails
+    intent: Send an email now, schedule or hold it
+    question: How do I send a single email right away?
+  - id: getV1Emails
+    intent: List sent, scheduled and failed emails
+    question: Which emails did I send, scheduled or failed in Sendraven?
+  - id: postV1EmailsBatch
+    intent: Send up to 100 emails in one request
+    question: Can I send a batch of emails in a single call?
+  - id: getV1EmailsMetrics
+    intent: Get delivery and engagement metrics
+    question: What are my overall email delivery and engagement rates?
+  - id: getV1EmailsById
+    intent: Get an email and its event timeline
+    question: Why didn't a specific email arrive?
+  - id: patchV1EmailsById
+    intent: Add or remove tags on an email
+    question: Can I tag an email that is already sent or scheduled?
+  - id: deleteV1EmailsById
+    intent: Cancel a scheduled email
+    question: How do I stop an email that is scheduled to go out?
+  phrasing_ops: 7
   slug: sendraven-ai-emails-api
 - baseURL: https://api.sendraven.ai
   baseurl_source: declared
   description: The Events API from sendraven-ai — 1 operation(s) for events.
   name: sendraven-ai Events API
+  phrasing_intents:
+  - id: postV1Events
+    intent: Trigger an automation by name
+    question: How do I start an automation when a customer signs up?
+  phrasing_ops: 1
   slug: sendraven-ai-events-api
 - baseURL: https://api.sendraven.ai
   baseurl_source: declared
   description: The Forwarding Addresses API from sendraven-ai — 2 operation(s) for forwarding addresses.
   name: sendraven-ai Forwarding Addresses API
+  phrasing_intents:
+  - id: getV1ForwardingAddresses
+    intent: List forwarding addresses
+    question: Which email addresses are forwarding mail in my workspace?
+  - id: postV1ForwardingAddresses
+    intent: Add a forwarding address
+    question: How do I forward mail to a new inbox?
+  - id: getV1ForwardingAddressesById
+    intent: Check a forwarding address
+    question: Has the confirmation link for a forwarding address been clicked?
+  - id: deleteV1ForwardingAddressesById
+    intent: Remove a forwarding address
+    question: How do I stop forwarding to an address?
+  phrasing_ops: 4
   slug: sendraven-ai-forwarding-addresses-api
 - baseURL: https://api.sendraven.ai
   baseurl_source: declared
   description: The Inbound API from sendraven-ai — 1 operation(s) for inbound.
   name: sendraven-ai Inbound API
+  phrasing_intents:
+  - id: getV1InboundByMessageIdAttachmentsByIndex
+    intent: Download an inbound email attachment
+    question: How do I download the first attachment from an inbound email?
+  phrasing_ops: 1
   slug: sendraven-ai-inbound-api
 - baseURL: https://api.sendraven.ai
   baseurl_source: declared
   description: The Segments API from sendraven-ai — 4 operation(s) for segments.
   name: sendraven-ai Segments API
+  phrasing_intents:
+  - id: getV1Segments
+    intent: List audience segments
+    question: Which segments have I defined over my audience?
+  - id: postV1Segments
+    intent: Create an audience segment
+    question: How do I define a segment of contacts who opened an email within the last 30 days?
+  - id: getV1SegmentsById
+    intent: Get a segment's definition
+    question: What filters make up a segment I defined?
+  - id: patchV1SegmentsById
+    intent: Update a segment
+    question: Can I change the audience a segment belongs to?
+  - id: deleteV1SegmentsById
+    intent: Delete a segment
+    question: How do I delete a segment I no longer use?
+  - id: getV1SegmentsByIdMetrics
+    intent: Count contacts matching a segment
+    question: How many contacts does a segment match right now?
+  - id: getV1SegmentsByIdContacts
+    intent: List email addresses in a segment
+    question: What email addresses are in a segment right now?
+  phrasing_ops: 7
   slug: sendraven-ai-segments-api
 - baseURL: https://api.sendraven.ai
   baseurl_source: declared
   description: The Suppressions API from sendraven-ai — 3 operation(s) for suppressions.
   name: sendraven-ai Suppressions API
+  phrasing_intents:
+  - id: getV1Suppressions
+    intent: Check whether an address is suppressed
+    question: Has a customer been suppressed from receiving mail?
+  - id: postV1Suppressions
+    intent: Suppress an address from mail
+    question: How do I stop mail going to a specific address?
+  - id: postV1SuppressionsBatch
+    intent: Suppress many email addresses at once
+    question: How do I bulk suppress a list of unsubscribe emails?
+  - id: deleteV1SuppressionsBatch
+    intent: Remove suppressions from many addresses
+    question: How do I lift suppression from a batch of addresses?
+  - id: deleteV1SuppressionsByEmail
+    intent: Remove one suppression for an address
+    question: How do I lift a single suppression for one address?
+  phrasing_ops: 5
   slug: sendraven-ai-suppressions-api
 - baseURL: https://api.sendraven.ai
   baseurl_source: declared
   description: The Templates API from sendraven-ai — 4 operation(s) for templates.
   name: sendraven-ai Templates API
+  phrasing_intents:
+  - id: getV1Templates
+    intent: List message templates and their variables
+    question: Which email templates are available and what placeholders do they need?
+  - id: postV1Templates
+    intent: Create or update a message template
+    question: How do I create a new email template with a subject and HTML body?
+  - id: getV1TemplatesBySlug
+    intent: Get a message template
+    question: What subject and HTML does a particular template use?
+  - id: deleteV1TemplatesBySlug
+    intent: Delete a message template
+    question: How do I delete a template I no longer use?
+  - id: postV1TemplatesBySlugRender
+    intent: Render a template without sending
+    question: Can I preview how a template will look before sending it to a real person?
+  - id: postV1TemplatesBySlugDuplicate
+    intent: Duplicate a message template
+    question: How do I make a copy of a template with a new slug?
+  phrasing_ops: 6
   slug: sendraven-ai-templates-api
 - baseURL: https://api.sendraven.ai
   baseurl_source: declared
   description: The Threads API from sendraven-ai — 3 operation(s) for threads.
   name: sendraven-ai Threads API
+  phrasing_intents:
+  - id: getV1Threads
+    intent: List conversations
+    question: Which conversations are waiting on my reply?
+  - id: getV1ThreadsById
+    intent: Read a conversation
+    question: What did the sender actually write in a conversation?
+  - id: postV1ThreadsByIdHandled
+    intent: Mark a conversation as handled
+    question: How do I clear the awaiting reply flag on a conversation?
+  phrasing_ops: 3
   slug: sendraven-ai-threads-api
 - baseURL: https://api.sendraven.ai
   baseurl_source: declared
   description: The Topics API from sendraven-ai — 4 operation(s) for topics.
   name: sendraven-ai Topics API
+  phrasing_intents:
+  - id: getV1Topics
+    intent: List all marketing topics
+    question: What marketing topics can people opt out of individually?
+  - id: postV1Topics
+    intent: Create or update a marketing topic
+    question: How do I create a new marketing topic people can opt out of?
+  - id: deleteV1TopicsByKey
+    intent: Delete a marketing topic
+    question: How do I delete a marketing topic?
+  - id: getV1TopicsPreferences
+    intent: Get one person's topic preferences
+    question: Has a specific person opted out of any marketing topics?
+  - id: postV1TopicsPreferences
+    intent: Set one person's topic preferences
+    question: How do I record a person's choice on which topics they want?
+  - id: postV1TopicsByKeyImport
+    intent: Bulk import topic preferences
+    question: How do I import who opted out of a topic from another provider?
+  phrasing_ops: 6
   slug: sendraven-ai-topics-api
 - baseURL: https://api.sendraven.ai
   baseurl_source: declared
   description: The Usage API from sendraven-ai — 1 operation(s) for usage.
   name: sendraven-ai Usage API
+  phrasing_intents:
+  - id: getV1Usage
+    intent: Check plan usage and sending limits
+    question: How many emails have I used this billing period?
+  phrasing_ops: 1
   slug: sendraven-ai-usage-api
 - baseURL: https://api.sendraven.ai
   baseurl_source: declared
   description: The Webhook Endpoints API from sendraven-ai — 3 operation(s) for webhook endpoints.
   name: sendraven-ai Webhook Endpoints API
+  phrasing_intents:
+  - id: getV1WebhookEndpoints
+    intent: List webhook endpoints
+    question: Which URLs am I subscribed to for events?
+  - id: postV1WebhookEndpoints
+    intent: Subscribe a URL to events
+    question: How do I start receiving delivery events at my own URL?
+  - id: patchV1WebhookEndpointsById
+    intent: Update a webhook endpoint
+    question: Can I pause deliveries to a webhook endpoint without deleting it?
+  - id: deleteV1WebhookEndpointsById
+    intent: Delete a webhook endpoint
+    question: How do I stop all deliveries to one endpoint?
+  - id: getV1WebhookEndpointsByIdEvents
+    intent: List delivery attempts for a webhook endpoint
+    question: Why didn't my webhook fire for a particular event?
+  phrasing_ops: 5
   slug: sendraven-ai-webhook-endpoints-api
 artifact_total: 67
 asyncapis:
@@ -161,6 +491,11 @@ asyncapis:
   name: Sendraven Ai Webhooks
   slug: sendraven-ai-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/sendraven-ai/capabilities/sendraven-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/sendraven-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/sendraven-ai/agentic-access/sendraven-ai-agentic-access.yml
   title: ''
@@ -468,12 +803,12 @@ overview: 'sendraven-ai publishes 1 API contract, indexed on the [APIs.io](https
   The sendraven-ai catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  sendraven-ai''s developer surface includes pricing, documentation, engineering blog, getting-started guide, API reference, authentication, and 29 more developer resources.'
+  sendraven-ai''s developer surface includes pricing, documentation, engineering blog, getting-started guide, API reference, authentication, and 30 more developer resources.'
 plans:
 - name: sendraven-ai Plans Pricing
   plan_count: 2
   slug: sendraven-ai-plans-pricing
-random_paper: 17
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -489,7 +824,7 @@ rules:
   slug: sendraven-ai-rules
 score:
   band: strong
-  composite: 59.4
+  composite: 59.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -504,22 +839,22 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 54.86
+    base: 54.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.45
+    uncapped: 59.21
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 37
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
     contract_quality: 75.7
-    developer_ergonomics: 50.0
+    developer_ergonomics: 48.8
     discoverability: 75.0
     operational_transparency: 16.7
   needs_work:
@@ -544,8 +879,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

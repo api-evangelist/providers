@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 3
 common:
@@ -135,7 +137,7 @@ plans:
 - name: getcleed-com Plans Pricing
   plan_count: 2
   slug: getcleed-com-plans-pricing
-random_paper: 23
+random_paper: 17
 score:
   band: emerging
   composite: 15.9
@@ -147,11 +149,11 @@ score:
       mean: 15.1
       score: 13.7
       weight: 0.15
-    base: 16.12
+    base: 16.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.91
+    uncapped: 15.89
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 30.0
     catalog_earned_first_party: 8.0
     catalog_gap: 85.0
@@ -162,7 +164,7 @@ score:
     access_clarity: 53.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 50.0
     operational_transparency: 0.0
   previous_composite: 15.9
@@ -174,13 +176,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/getcleed-com/getcleed-com-2026-12-08T212019.png
 security:
 - kind: domain-security
   name: getcleed-com Domain Security

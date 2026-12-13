@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 8.8
-  scored_at: '2026-11-28'
+  score: 8.3
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 4
 common:
@@ -123,7 +125,7 @@ name: Gearbox Reconditioning Cost
 nav: Providers
 network: true
 overview: Gearbox Reconditioning Cost is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Automotive, Pricing, United Kingdom, Gearbox, and Reconditioning.
-random_paper: 11
+random_paper: 17
 score:
   band: emerging
   composite: 12.5
@@ -135,11 +137,11 @@ score:
       mean: 15.1
       score: 19.6
       weight: 0.15
-    base: 11.83
+    base: 11.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.5
+    uncapped: 12.48
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -150,7 +152,7 @@ score:
     access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 1.8
+    developer_ergonomics: 1.7
     discoverability: 68.3
     operational_transparency: 9.5
   jurisdiction:
@@ -172,13 +174,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/gearboxreconditioningcost-co-uk/gearboxreconditioningcost-co-uk-2026-12-08T211509.png
 security:
 - kind: domain-security
   name: Gearbox Reconditioning Cost Domain Security

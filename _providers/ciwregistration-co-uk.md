@@ -32,6 +32,11 @@ apis:
   slug: ciwregistration-co-uk-mcp-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/ciwregistration-co-uk/capabilities/ciwregistration-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ciwregistration-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/ciwregistration-co-uk/agentic-access/ciwregistration-co-uk-agentic-access.yml
   title: ''
@@ -175,8 +180,8 @@ overview: 'CIW Registration publishes 1 API contract, indexed on the [APIs.io](h
   The CIW Registration catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CIW Registration''s developer surface includes authentication, support, and 24 more developer resources.'
-random_paper: 22
+  CIW Registration''s developer surface includes authentication, support, and 25 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 89

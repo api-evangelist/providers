@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.8
-  scored_at: '2026-11-28'
+  score: 56.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 1
@@ -377,6 +379,10 @@ common:
   title: ''
   type: GitHubRepository
   url: https://github.com/sumup/sumup-openapi
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sumup/sumup-ai
 created: '2026-06-13'
 description: European mobile payment and POS platform with REST APIs for creating checkout links, managing card readers, processing payments, tracking transactions, and accessing payout data. SumUp serves over 4 million merchants in 37 markets with built-in fraud protection, sandbox environments for testing, and SDKs for multiple programming languages.
 examples:
@@ -741,7 +747,7 @@ overview: 'SumUp publishes 1 API contract, indexed on the [APIs.io](https://apis
   The SumUp catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  SumUp''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, and 18 more developer resources.'
+  SumUp''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, and 19 more developer resources.'
 plans:
 - name: SumUp Plans Pricing
   plan_count: 7
@@ -749,7 +755,7 @@ plans:
 - name: SumUp Price Estimates
   plan_count: 0
   slug: sumup-price-estimates
-random_paper: 24
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: SumUp Rate Limits
@@ -773,7 +779,7 @@ scopes:
   summary_line: 10 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 43.9
+  composite: 46.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -783,7 +789,7 @@ score:
       score: 25.0
       weight: 0.15
     - against: base
-      contribution: 0.69
+      contribution: 0.42
       facet: open_source
       score: 50.0
       weight: 0.1
@@ -793,9 +799,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.07
+    base: 45.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.88
+    uncapped: 46.31
   coverage:
     artifact_dirs: 28
     catalog_earned: 57.3
@@ -803,24 +809,24 @@ score:
     catalog_gap: 57.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 40.4
     contract_governance: 9.8
-    contract_quality: 60.3
-    developer_ergonomics: 28.6
+    contract_quality: 66.6
+    developer_ergonomics: 34.2
     discoverability: 68.3
     operational_transparency: 47.6
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 43.9
+  previous_composite: 45.3
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 10
     mcp: first-party
   regulatory:
@@ -829,8 +835,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 25.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

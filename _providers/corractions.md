@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: CorrActions provides AI-driven driver monitoring APIs, but no public documentation or machine-readable contract was found.
@@ -99,7 +101,7 @@ overview: 'Corractions is listed with 1 API on the [APIs.io](https://apis.io/) n
 
 
   Corractions'' developer surface includes support and 6 more developer resources.'
-random_paper: 21
+random_paper: 15
 score:
   band: minimal
   composite: 7.7
@@ -111,9 +113,9 @@ score:
       mean: 15.1
       score: 3.6
       weight: 0.15
-    base: 9.41
+    base: 9.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.69
+    uncapped: 7.67
   coverage:
     artifact_dirs: 9
     catalog_earned: 32.0
@@ -126,7 +128,7 @@ score:
     access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 58.9
     operational_transparency: 0.0
   previous_composite: 7.7
@@ -138,8 +140,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 3.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

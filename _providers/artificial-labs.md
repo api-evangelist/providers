@@ -1,9 +1,7 @@
 ---
 access_model:
   confidence: low
-  gated: private
-  gated_source:
-  - x-api-posture
+  gated_conflict: 'x-api-posture: private but 1 published API entry'
   label: Unknown
   onboarding: unknown
   pricing: unknown
@@ -22,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -45,10 +45,38 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.8
-  scored_at: '2026-11-28'
-api_count: 0
-artifact_total: 6
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: Artificial Labs provides partner‑gated insurance underwriting and placement APIs, documented behind a login on docs.artificial.io. No public machine‑readable contract is available.
+  name: Artificial Labs API
+  slug: artificial-labs-api
+artifact_total: 7
 common:
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://artificial.io/privacy-policy
+- group: operate
+  href: https://artifacts.apis.io/artificial-labs/lifecycle/artificial-labs-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/artificial-labs-lifecycle.yml
+- group: agent
+  href: https://artifacts.apis.io/artificial-labs/mcp/artificial-labs-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/artificial-labs-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/artificial-labs/hosts/artificial-labs-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/artificial-labs-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/artificial-labs/vendors/artificial-labs-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/artificial-labs-vendors.yml
 - group: company
   title: ''
   type: Website
@@ -98,10 +126,6 @@ common:
   title: ''
   type: EULA
   url: https://artificial.io/eula/
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://artificial.io/privacy/
 - group: company
   title: ''
   type: Careers
@@ -153,16 +177,6 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/artificial-labs-lifecycle.yml
-- group: build
-  href: https://artifacts.apis.io/artificial-labs/packages/artificial-labs-packages.yml
-  title: ''
-  type: Packages
-  url: packages/artificial-labs-packages.yml
-- group: agent
-  href: https://artifacts.apis.io/artificial-labs/llms/artificial-labs-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/artificial-labs-llms.txt
 - group: commercial
   href: https://artifacts.apis.io/artificial-labs/terms/artificial-labs-terms-of-service.yml
   title: ''
@@ -183,6 +197,14 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/artificial-labs-ai-preferences.yml
+coverage:
+  checked: '2026-12-07'
+  detail: Documentation at https://docs.artificial.io redirects to an Auth0 login, preventing public access to any spec.
+  evidence:
+  - status: 302
+    url: https://docs.artificial.io
+  reason: auth-required
+  state: gated
 created: '2026-07-25'
 description: 'Artificial Labs is a London-based insurance technology company building algorithmic and digital underwriting software for the specialty and reinsurance market, with the Lloyd''s of London subscription market as its home ground. Founded and headquartered in the City of London at 1-3 Frederick''s Place, and led by co-founders and co-CEOs David King and Johnny Bridges under chairman Martin Reith, the company sells three products to carriers, syndicates, MGAs and wholesale brokers: Smart Underwriting (a configurable lead-and-follow digital underwriting platform with appetite modelling and accept/refer/decline submission triage), Smart Placement (a broker-side placement and distribution platform) and Contract Builder (MRCv3-compliant structured digital contract creation, which powers PPL''s integrated Digital Contract Capability). Named customers and partners include Apollo, PPL, BMS Group, Lockton and McGill and Partners, and the firm is an alumnus of the Lloyd''s Lab accelerator.
   Its API posture is partner-gated and matches the London Market pattern: Artificial talks publicly and often about APIs as the connective tissue between broker PAS, carrier systems and its own platform, and describes real quote-and-bind flows in which risk data is pushed to the Artificial platform via API and a written line and rate are returned via API, but it publishes no public self-serve developer portal, no downloadable OpenAPI or Swagger definition, no public Postman collection and no public API host. api.artificial.io and developer.artificial.io do not resolve in DNS. The product documentation site at docs.artificial.io returns HTTP 200 on its landing page only, which states plainly "To view the documentation, you must sign in"; every product and reference path 302-redirects to an Auth0 authorization-code login at auth.artificialos.com, and docs robots.txt is Disallow all. Its GitHub organization, github.com/artificial-labs, exists but has zero public repositories. Where Artificial
@@ -197,11 +219,11 @@ modified: '2026-07-25'
 name: Artificial Labs
 nav: Providers
 network: true
-overview: 'Artificial Labs is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, United Kingdom, Insurtech, Underwriting, and Reinsurance.
+overview: 'Artificial Labs is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, United Kingdom, Insurtech, Underwriting, and Reinsurance.
 
 
-  Artificial Labs'' developer surface includes documentation, engineering blog, support, authentication, and 26 more developer resources.'
-random_paper: 3
+  Artificial Labs'' developer surface includes documentation, engineering blog, support, authentication, and 28 more developer resources.'
+random_paper: 27
 scopes:
 - name: Artificial Labs Scopes
   scope_count: 14
@@ -209,33 +231,33 @@ scopes:
   summary_line: 14 scopes · authorizationCode/clientCredentials
 score:
   band: thin
-  composite: 30.7
+  composite: 28.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.48
+      contribution: 3.96
       facet: regulatory
       mean: 16.6
-      score: 46.5
+      score: 43.0
       weight: 0.15
-    base: 26.23
+    base: 24.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.72
+    uncapped: 28.26
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 27.0
+    artifact_dirs: 21
+    catalog_earned: 32.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 88.0
+    catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.4
   facets:
-    access_clarity: 53.2
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 28.6
-    discoverability: 58.3
-    operational_transparency: 14.3
+    developer_ergonomics: 18.6
+    discoverability: 66.7
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -253,9 +275,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 46.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 43.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -278,7 +300,7 @@ security:
 - kind: trust-center
   name: Artificial Labs Trust Center
   slug: artificial-labs-trust-center
-  summary_line: ISO 27001, Cyber Essentials Plus
+  summary_line: ISO 27001
 slug: artificial-labs
 tags:
 - Insurance

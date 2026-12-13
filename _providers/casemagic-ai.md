@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 36.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -58,6 +60,11 @@ apis:
   slug: casemagic-ai-cases-api
 artifact_total: 6
 common:
+- group: other
+  href: https://artifacts.apis.io/casemagic-ai/capabilities/casemagic-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/casemagic-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/casemagic-ai/agentic-access/casemagic-ai-agentic-access.yml
   title: ''
@@ -174,12 +181,12 @@ overview: 'CaseMagic publishes 1 API contract indexed on the [APIs.io](https://a
   The CaseMagic catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CaseMagic''s developer surface includes support, pricing, and 20 more developer resources.'
+  CaseMagic''s developer surface includes support, pricing, and 21 more developer resources.'
 plans:
 - name: CaseMagic Plans Pricing
   plan_count: 3
   slug: casemagic-ai-plans-pricing
-random_paper: 2
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 76
@@ -210,11 +217,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.57
+    base: 41.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.01
+    uncapped: 42.99
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 48.5
     catalog_earned_first_party: 12.0
     catalog_gap: 66.5
@@ -225,7 +232,7 @@ score:
     access_clarity: 87.2
     contract_governance: 18.2
     contract_quality: 53.3
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 64.3
     operational_transparency: 9.5
   needs_work:
@@ -250,8 +257,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

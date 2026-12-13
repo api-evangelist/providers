@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,16 +35,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-28'
+  score: 33.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -81,7 +83,7 @@ arazzos:
 - description: Confirm a FIM model then generate an inline code completion with Mercury Edit 2.
   name: Inception — fill-in-the-middle code autocomplete
   slug: inception-code-autocomplete.arazzo
-artifact_total: 20
+artifact_total: 30
 collections:
 - collection_type: open
   name: Inception Chat API
@@ -96,6 +98,54 @@ collections:
   name: Inception Chat Models API
   slug: open-inception-models-api
 common:
+- group: design
+  href: https://artifacts.apis.io/inception/rules/inception-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/inception-rules.yml
+- group: design
+  href: https://artifacts.apis.io/inception/json-ld/inception-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/inception-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/inception/vocabulary/inception-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/inception-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/inception/a2a/inception-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/inception-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/inception/well-known/inception-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/inception-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/inception/hosts/inception-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/inception-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/inception/integrations/inception-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/inception-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/inception/vendors/inception-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/inception-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.inceptionlabs.ai/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.inceptionlabs.ai/
 - group: other
   href: https://artifacts.apis.io/inception/capabilities/inception-capability-edges.yml
   title: ''
@@ -290,6 +340,39 @@ finops:
   slug: inception-finops
   template: false
 image: https://www.inceptionlabs.ai/logo.png
+json_schemas:
+- name: ChatCompletionChunk
+  property_count: 6
+  slug: inception-chat-completion-chunk
+- name: ChatCompletionRequest
+  property_count: 16
+  slug: inception-chat-completion-request
+- name: ChatCompletionResponse
+  property_count: 8
+  slug: inception-chat-completion-response
+- name: EditCompletionRequest
+  property_count: 6
+  slug: inception-edit-completion-request
+- name: EditCompletionResponse
+  property_count: 7
+  slug: inception-edit-completion-response
+- name: FIMCompletionRequest
+  property_count: 12
+  slug: inception-fimcompletion-request
+- name: FIMCompletionResponse
+  property_count: 7
+  slug: inception-fimcompletion-response
+- name: ModelsResponse
+  property_count: 1
+  slug: inception-models-response
+- name: TextCompletionChunk
+  property_count: 5
+  slug: inception-text-completion-chunk
+jsonld:
+- class_count: 39
+  name: Inception Context
+  property_count: 71
+  slug: inception-context
 layout: provider
 modified: '2026-07-19'
 name: Inception
@@ -298,17 +381,17 @@ network: true
 overview: 'Inception publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Edit API, FIM API, Models API, and 1 more. Tagged areas include Company, Artificial Intelligence, LLM, Diffusion Models, and Code Completion.
 
 
-  The Inception catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Inception catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Inception''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, pricing, and 32 more developer resources.'
+  Inception''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, pricing, and 42 more developer resources.'
 plans:
 - name: Inception Plans
   plan_count: 6
   slug: inception-plans
-random_paper: 7
+random_paper: 17
 rate_limits:
-- limit_count: 0
+- limit_count: 3
   name: Inception Rate Limits
   slug: inception-rate-limits
 rules:
@@ -325,15 +408,15 @@ rules:
     warn: 1
   slug: inception-rules
 score:
-  band: developing
-  composite: 52.8
+  band: strong
+  composite: 64.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.09
+      contribution: 0.59
       facet: regulatory
       mean: 17.9
-      score: 17.3
+      score: 21.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -341,24 +424,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.57
+    base: 64.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.77
+    uncapped: 64.19
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 53.5
-    catalog_earned_first_party: 12.0
-    catalog_gap: 61.5
+    artifact_dirs: 45
+    catalog_earned: 86.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 11.4
   facets:
-    access_clarity: 71.3
-    contract_governance: 18.2
-    contract_quality: 69.6
-    developer_ergonomics: 58.9
+    access_clarity: 77.7
+    contract_governance: 22.0
+    contract_quality: 84.4
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 4.8
+    operational_transparency: 47.6
   previous_composite: 52.8
   provenance:
     agentic_access: derived
@@ -375,10 +458,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 21.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -394,11 +477,11 @@ security:
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3
 skills:
-- name: Generate a chat completion with Mercury 2
+- name: generate-a-chat-completion-with-mercury-2
   slug: inception-chat-completion
-- name: Inline code autocomplete and next-edit with Mercury Edit 2
+- name: inline-code-autocomplete-and-next-edit-with-mercury-edit-2
   slug: inception-code-autocomplete
-- name: Run a tool-calling agent turn with Mercury 2
+- name: run-a-tool-calling-agent-turn-with-mercury-2
   slug: inception-tool-calling-agent
 slug: inception
 tags:

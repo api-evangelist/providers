@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-28'
+  score: 16.1
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: ApexCharts provides a JavaScript charting library with a client‑side API for creating interactive charts; no server‑side API is offered.
@@ -54,7 +56,7 @@ apis:
 - description: 'ApexCharts API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-11-01); not the provider''s own document.'
   name: ApexCharts API
   slug: apexcharts-com-api
-artifact_total: 8
+artifact_total: 7
 common:
 - group: commercial
   href: https://artifacts.apis.io/apexcharts-com/plans/apexcharts-com-plans-pricing.yml
@@ -174,6 +176,34 @@ common:
   title: ''
   type: DataLicense
   url: data-license/apexcharts-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apexcharts/apexcharts-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apexcharts/apexgantt-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apexcharts/apexgrid-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apexcharts/apexstock-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apexcharts/apexmaps-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apexcharts/apexsankey-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apexcharts/apextree-skill
 coverage:
   checked: '2026-11-01'
   detail: Public documentation exists but no machine‑readable OpenAPI, GraphQL, or AsyncAPI spec is published.
@@ -196,12 +226,12 @@ overview: 'ApexCharts is listed with 2 APIs on the [APIs.io](https://apis.io/) n
   The ApexCharts catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ApexCharts'' developer surface includes changelog, signup flow, getting-started guide, documentation, pricing, engineering blog, support, and 19 more developer resources.'
+  ApexCharts'' developer surface includes changelog, signup flow, getting-started guide, documentation, pricing, engineering blog, support, and 26 more developer resources.'
 plans:
 - name: ApexCharts Plans Pricing
   plan_count: 4
   slug: apexcharts-com-plans-pricing
-random_paper: 9
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: ApexCharts Rate Limits
@@ -219,38 +249,33 @@ rules:
     info: 1
     warn: 1
   slug: apexcharts-com-rules
-scopes:
-- name: ApexCharts Scopes
-  scope_count: 0
-  slug: apexcharts-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 39.0
+  composite: 38.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.5
+      contribution: 0.03
       facet: regulatory
       mean: 18.4
-      score: 28.4
+      score: 18.6
       weight: 0.15
-    base: 37.5
+    base: 38.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.0
+    uncapped: 38.63
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 49.8
     catalog_earned_first_party: 12.0
     catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
     contract_quality: 10.7
-    developer_ergonomics: 35.7
+    developer_ergonomics: 41.2
     discoverability: 64.3
     operational_transparency: 28.6
   needs_work:
@@ -273,14 +298,15 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/apexcharts-com/apexcharts-com-2026-12-08T192357.png
 security:
 - kind: authentication
   name: ApexCharts Authentication

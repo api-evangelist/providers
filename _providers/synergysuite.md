@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 3
 common:
@@ -167,7 +169,7 @@ plans:
 - name: SynergySuite Plans Pricing
   plan_count: 0
   slug: synergysuite-plans-pricing
-random_paper: 13
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: SynergySuite Rate Limits
@@ -183,9 +185,9 @@ score:
       mean: 15.1
       score: 17.6
       weight: 0.15
-    base: 18.82
+    base: 18.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.2
+    uncapped: 19.18
   coverage:
     artifact_dirs: 17
     catalog_earned: 25.0
@@ -198,7 +200,7 @@ score:
     access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 44.6
     operational_transparency: 14.3
   previous_composite: 19.2
@@ -214,8 +216,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.9
-  scored_at: '2026-11-28'
+  score: 27.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -171,6 +173,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/nuclia-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nuclia/frontend
 created: '2026-06-20'
 description: Nuclia is a RAG-as-a-Service / AI search platform (now part of Progress as Progress Agentic RAG). It ingests unstructured data - documents, files, audio, video, web pages and conversations - into Knowledge Boxes, automatically extracting, embedding and indexing it so applications can run hybrid (semantic, keyword, graph) search and get grounded generative answers through a regional REST API.
 finops:
@@ -193,12 +199,12 @@ overview: 'Nuclia publishes 1 API contract, indexed on the [APIs.io](https://api
   The Nuclia catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Nuclia''s developer surface includes engineering blog, authentication, documentation, and 11 more developer resources.'
+  Nuclia''s developer surface includes engineering blog, authentication, documentation, and 12 more developer resources.'
 plans:
 - name: Nuclia Plans Pricing
   plan_count: 3
   slug: nuclia-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 5
   name: Nuclia Rate Limits
@@ -218,7 +224,7 @@ rules:
   slug: nuclia-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 32.0
+  composite: 33.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -233,9 +239,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.47
+    base: 34.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.0
+    uncapped: 33.12
   coverage:
     artifact_dirs: 18
     catalog_earned: 46.8
@@ -243,12 +249,12 @@ score:
     catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 17.0
     contract_governance: 11.4
     contract_quality: 56.5
-    developer_ergonomics: 32.1
+    developer_ergonomics: 37.7
     discoverability: 66.1
     operational_transparency: 11.9
   previous_composite: 32.0
@@ -265,8 +271,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

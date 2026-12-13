@@ -22,10 +22,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -40,7 +41,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
-    pagination_ratio: na
+    oss_agent_tooling: na
+    pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
@@ -48,8 +50,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.8
-  scored_at: '2026-11-28'
+  score: 59.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1956
   human_in_the_loop: 18
@@ -62,2714 +64,6 @@ apis:
 - description: Business-to-consumer identity management solution.
   name: Azure AD B2C API
   slug: azure-ad-b2c-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The applications.application.Actions API from Microsoft Entra ID (formerly Azure AD) — 14 operation(s) for applications.application.actions.
-  name: Microsoft Entra ID (formerly Azure AD) Applications.application.Actions API
-  slug: azure-ad-applications-application-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The applications.application API from Microsoft Entra ID (formerly Azure AD) — 6 operation(s) for applications.application.
-  name: Microsoft Entra ID (formerly Azure AD) Applications.application API
-  phrasing_intents:
-  - id: applications.application.ListApplication
-    intent: List app registrations in the organization
-    question: Which app registrations exist in our Microsoft Entra tenant?
-  - id: applications.application.CreateApplication
-    intent: Register a new application
-    question: How do I register a new app in Microsoft Entra ID through the API?
-  - id: applications.application.GetApplication
-    intent: Get an app registration by object ID
-    question: How do I read an app registration's properties using its object ID?
-  - id: applications.application.UpdateApplication
-    intent: Update or create an app registration by object ID
-    question: How do I change the display name of an app registration using its object ID?
-  - id: applications.application.DeleteApplication
-    intent: Delete an app registration by object ID
-    question: How do I delete an app registration when I have its object ID?
-  - id: applications.application.GetLogo
-    intent: Download an application's logo
-    question: How do I download the main logo image of an app registration?
-  - id: applications.application.UpdateLogo
-    intent: Upload an application's logo
-    question: How do I upload a new logo for an app registration?
-  - id: applications.application.DeleteLogo
-    intent: Remove an application's logo
-    question: How do I remove the logo from an app registration?
-  phrasing_ops: 15
-  slug: azure-ad-applications-application-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The applications.application.Functions API from Microsoft Entra ID (formerly Azure AD) — 1 operation(s) for applications.application.functions.
-  name: Microsoft Entra ID (formerly Azure AD) Applications.application.Functions API
-  slug: azure-ad-applications-application-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The applications.appManagementPolicy API from Microsoft Entra ID (formerly Azure AD) — 4 operation(s) for applications.appmanagementpolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Applications.app Management Policy API
-  phrasing_intents:
-  - id: applications.ListAppManagementPolicies
-    intent: List app management policies applied to an app
-    question: Which app management policies are applied to one of our application registrations?
-  - id: applications.appManagementPolicies.DeleteRefAppManagementPolicy
-    intent: Unassign a specific app management policy by path
-    question: How do I detach one app management policy from an application using the policy's ID in the URL?
-  - id: applications.appManagementPolicies.GetCount-3aad
-    intent: Count app management policies on an app
-    question: How many app management policies are assigned to a given application?
-  - id: applications.ListRefAppManagementPolicies
-    intent: List references to an app's management policies
-    question: Can I get just the reference links for the app management policies on an application?
-  - id: applications.CreateRefAppManagementPolicies
-    intent: Assign an app management policy to an app
-    question: How do I apply an app management policy to an application so it overrides the tenant default?
-  - id: applications.DeleteRefAppManagementPolicies
-    intent: Unassign an app management policy by reference
-    question: Can I remove an app management policy from an app by passing the policy's @id reference as a query parameter?
-  phrasing_ops: 6
-  slug: azure-ad-applications-appmanagementpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The applications.directoryObject API from Microsoft Entra ID (formerly Azure AD) — 17 operation(s) for applications.directoryobject.
-  name: Microsoft Entra ID (formerly Azure AD) Applications.directory Object API
-  phrasing_intents:
-  - id: applications.GetCreatedOnBehalfOf
-    intent: See who an app registration was created on behalf of
-    question: Which user or object was an Entra app registration created on behalf of?
-  - id: applications.ListOwners
-    intent: List an application's owners
-    question: Who owns a particular app registration in Microsoft Entra ID?
-  - id: applications.owners.DeleteRefDirectoryObject
-    intent: Remove a specific owner from an application
-    question: Can I take a named owner off an app registration by that owner's object ID in the path?
-  - id: applications.owners.GetCount-2b88
-    intent: Count an application's owners
-    question: How many owners does an app registration have in total?
-  - id: applications.ListRefOwners
-    intent: List references to an application's owners
-    question: Can I get just the reference links to an app's owners instead of the full objects?
-  - id: applications.CreateRefOwners
-    intent: Add an owner to an application
-    question: How do I make a user an owner of an app registration?
-  - id: applications.DeleteRefOwners
-    intent: Remove an app owner by reference ID
-    question: Can I remove an application owner by passing the owner's reference as an @id query value?
-  phrasing_ops: 7
-  slug: azure-ad-applications-directoryobject-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The applications.extensionProperty API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for applications.extensionproperty.
-  name: Microsoft Entra ID (formerly Azure AD) Applications.extension Property API
-  phrasing_intents:
-  - id: applications.ListExtensionProperties
-    intent: List an app's directory extension definitions
-    question: Which directory extensions has this application defined?
-  - id: applications.CreateExtensionProperties
-    intent: Define a new directory extension on an app
-    question: How do I add a custom attribute for users through an app's directory extension?
-  - id: applications.GetExtensionProperties
-    intent: Get one directory extension definition
-    question: What data type and target objects does a specific directory extension have?
-  - id: applications.UpdateExtensionProperties
-    intent: Update a directory extension definition
-    question: How do I change the target objects of an existing directory extension?
-  - id: applications.DeleteExtensionProperties
-    intent: Delete a directory extension definition
-    question: How do I remove a directory extension that an app defined?
-  - id: applications.extensionProperties.GetCount-3535
-    intent: Count an app's directory extensions
-    question: How many directory extensions has an application defined?
-  phrasing_ops: 6
-  slug: azure-ad-applications-extensionproperty-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The applications.federatedIdentityCredential API from Microsoft Entra ID (formerly Azure AD) — 4 operation(s) for applications.federatedidentitycredential.
-  name: Microsoft Entra ID (formerly Azure AD) Applications.federated Identity Credential API
-  phrasing_intents:
-  - id: applications.ListFederatedIdentityCredentials
-    intent: List an app's federated identity credentials
-    question: Which external identity providers does my app registration trust for workload identity federation?
-  - id: applications.CreateFederatedIdentityCredentials
-    intent: Add a federated identity credential to an app
-    question: How do I let an external CI pipeline get tokens for my app without storing a secret?
-  - id: applications.GetFederatedIdentityCredentials
-    intent: Get a federated identity credential by ID
-    question: What issuer and subject are set on one federated credential of my app?
-  - id: applications.UpdateFederatedIdentityCredentials
-    intent: Upsert a federated identity credential by ID
-    question: How do I change the subject on an existing federated credential identified by its ID?
-  - id: applications.DeleteFederatedIdentityCredentials
-    intent: Delete a federated identity credential by ID
-    question: How do I stop an external workload from getting tokens for my app?
-  - id: applications.federatedIdentityCredentials.GetByName
-    intent: Get a federated identity credential by name
-    question: Can I read a federated credential using the name I gave it instead of its ID?
-  - id: applications.federatedIdentityCredentials.UpdateByName
-    intent: Upsert a federated identity credential by name
-    question: How do I create or update a federated credential addressed by its name?
-  - id: applications.federatedIdentityCredentials.DeleteByName
-    intent: Delete a federated identity credential by name
-    question: How do I delete a federated credential when I only know its name?
-  phrasing_ops: 9
-  slug: azure-ad-applications-federatedidentitycredential-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The applications.homeRealmDiscoveryPolicy API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for applications.homerealmdiscoverypolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Applications.home Realm Discovery Policy API
-  phrasing_intents:
-  - id: applications.ListHomeRealmDiscoveryPolicies
-    intent: List an application's home realm discovery policies
-    question: Which home realm discovery policies are attached to my app registration?
-  - id: applications.GetHomeRealmDiscoveryPolicies
-    intent: Get one home realm discovery policy on an app
-    question: Can I read a single home realm discovery policy assigned to an application?
-  - id: applications.homeRealmDiscoveryPolicies.GetCount-1662
-    intent: Count an application's home realm discovery policies
-    question: How many home realm discovery policies does an application have?
-  phrasing_ops: 3
-  slug: azure-ad-applications-homerealmdiscoverypolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The applications.synchronization API from Microsoft Entra ID (formerly Azure AD) — 34 operation(s) for applications.synchronization.
-  name: Microsoft Entra ID (formerly Azure AD) Applications.synchronization API
-  phrasing_intents:
-  - id: applications.GetSynchronization
-    intent: Get an application's provisioning sync setup
-    question: What does the overall provisioning synchronization configuration look like for one of my Entra app registrations?
-  - id: applications.SetSynchronization
-    intent: Replace an application's sync configuration
-    question: How do I overwrite the entire synchronization object on an application in one request?
-  - id: applications.DeleteSynchronization
-    intent: Remove an application's sync configuration
-    question: Can I tear down the whole provisioning synchronization setup on an application at once?
-  - id: applications.synchronization.ListJobs
-    intent: List an application's provisioning sync jobs
-    question: Which provisioning jobs are set up to sync users into one of my applications?
-  - id: applications.synchronization.CreateJobs
-    intent: Create a provisioning sync job for an application
-    question: How do I set up a new provisioning job for an application from one of its sync templates?
-  - id: applications.synchronization.GetJobs
-    intent: Get one provisioning sync job
-    question: What is the current status and schedule of a specific provisioning job on my app?
-  - id: applications.synchronization.UpdateJobs
-    intent: Update a provisioning sync job
-    question: Can I change the schedule of an existing provisioning job on my app?
-  - id: applications.synchronization.DeleteJobs
-    intent: Delete a provisioning sync job
-    question: How do I permanently remove one provisioning job from an application?
-  phrasing_ops: 41
-  slug: azure-ad-applications-synchronization-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The applications.tokenIssuancePolicy API from Microsoft Entra ID (formerly Azure AD) — 4 operation(s) for applications.tokenissuancepolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Applications.token Issuance Policy API
-  phrasing_intents:
-  - id: applications.ListTokenIssuancePolicies
-    intent: List token issuance policies on an app
-    question: Which token issuance policies are assigned to an application?
-  - id: applications.tokenIssuancePolicies.DeleteRefTokenIssuancePolicy
-    intent: Unassign a token issuance policy by its ID
-    question: How do I remove a specific token issuance policy from an application by the policy's ID?
-  - id: applications.tokenIssuancePolicies.GetCount-4be5
-    intent: Count token issuance policies on an app
-    question: How many token issuance policies does an application have assigned?
-  - id: applications.ListRefTokenIssuancePolicies
-    intent: List token issuance policy references on an app
-    question: Can I get only the reference links for an app's token issuance policies?
-  - id: applications.CreateRefTokenIssuancePolicies
-    intent: Assign a token issuance policy to an app
-    question: How do I apply a token issuance policy to an application?
-  - id: applications.DeleteRefTokenIssuancePolicies
-    intent: Unassign a token issuance policy by reference
-    question: Can I unassign a token issuance policy by passing its reference in the query string?
-  phrasing_ops: 6
-  slug: azure-ad-applications-tokenissuancepolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The applications.tokenLifetimePolicy API from Microsoft Entra ID (formerly Azure AD) — 4 operation(s) for applications.tokenlifetimepolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Applications.token Lifetime Policy API
-  phrasing_intents:
-  - id: applications.ListTokenLifetimePolicies
-    intent: List token lifetime policies assigned to an app
-    question: Which token lifetime policy is assigned to an application, with its full settings?
-  - id: applications.tokenLifetimePolicies.DeleteRefTokenLifetimePolicy
-    intent: Unassign a token lifetime policy from an app
-    question: How do I remove a specific token lifetime policy from an application by the policy's ID?
-  - id: applications.tokenLifetimePolicies.GetCount-5de4
-    intent: Count token lifetime policies on an app
-    question: How many token lifetime policies are assigned to an application?
-  - id: applications.ListRefTokenLifetimePolicies
-    intent: List token lifetime policy references on an app
-    question: Can I get just the reference links of the token lifetime policies assigned to an app?
-  - id: applications.CreateRefTokenLifetimePolicies
-    intent: Assign a token lifetime policy to an app
-    question: How do I apply a custom token lifetime policy to an application in Entra ID?
-  - id: applications.DeleteRefTokenLifetimePolicies
-    intent: Unassign a token lifetime policy by reference
-    question: Can I remove a token lifetime policy from an app by passing the policy reference as a query parameter?
-  phrasing_ops: 6
-  slug: azure-ad-applications-tokenlifetimepolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directory.administrativeUnit API from Microsoft Entra ID (formerly Azure AD) — 32 operation(s) for directory.administrativeunit.
-  name: Microsoft Entra ID (formerly Azure AD) Directory.administrative Unit API
-  phrasing_intents:
-  - id: directory.ListAdministrativeUnits
-    intent: List administrative units in the directory
-    question: What administrative units exist in my Microsoft Entra tenant?
-  - id: directory.CreateAdministrativeUnits
-    intent: Create an administrative unit
-    question: How do I set up a new administrative unit to scope admin rights to one region?
-  - id: directory.GetAdministrativeUnits
-    intent: Get an administrative unit's details
-    question: What are the properties of a specific administrative unit?
-  - id: directory.UpdateAdministrativeUnits
-    intent: Update an administrative unit
-    question: How do I rename an existing administrative unit?
-  - id: directory.DeleteAdministrativeUnits
-    intent: Delete an administrative unit
-    question: How do I remove an administrative unit we no longer need?
-  - id: directory.administrativeUnits.ListExtensions
-    intent: List open extensions on an administrative unit
-    question: What custom open extensions are attached to an administrative unit?
-  - id: directory.administrativeUnits.CreateExtensions
-    intent: Add an open extension to an administrative unit
-    question: How do I attach custom data to an administrative unit as an open extension?
-  - id: directory.administrativeUnits.GetExtensions
-    intent: Get one open extension on an administrative unit
-    question: What's stored in a particular open extension on an administrative unit?
-  phrasing_ops: 25
-  slug: azure-ad-directory-administrativeunit-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directory.attributeSet API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for directory.attributeset.
-  name: Microsoft Entra ID (formerly Azure AD) Directory.attribute Set API
-  phrasing_intents:
-  - id: directory.ListAttributeSets
-    intent: List custom security attribute sets
-    question: Which attribute sets are defined in my directory?
-  - id: directory.CreateAttributeSets
-    intent: Create an attribute set
-    question: Can I create a new attribute set to group custom security attributes?
-  - id: directory.GetAttributeSets
-    intent: Get one attribute set
-    question: What properties does a particular attribute set have?
-  - id: directory.UpdateAttributeSets
-    intent: Update an attribute set
-    question: How do I change the description of an existing attribute set?
-  - id: directory.DeleteAttributeSets
-    intent: Delete an attribute set
-    question: Can I remove an attribute set from the directory?
-  - id: directory.attributeSets.GetCount-147b
-    intent: Count attribute sets
-    question: How many attribute sets exist in my tenant?
-  phrasing_ops: 6
-  slug: azure-ad-directory-attributeset-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directory.companySubscription API from Microsoft Entra ID (formerly Azure AD) — 4 operation(s) for directory.companysubscription.
-  name: Microsoft Entra ID (formerly Azure AD) Directory.company Subscription API
-  phrasing_intents:
-  - id: directory.ListSubscriptions
-    intent: List the organization's commercial subscriptions
-    question: Which commercial Microsoft subscriptions has my organization acquired?
-  - id: directory.CreateSubscriptions
-    intent: Add a company subscription record
-    question: Can I create a new company subscription entry in the directory?
-  - id: directory.GetSubscriptions
-    intent: Get a company subscription by its directory ID
-    question: What's the status and license count of one specific company subscription?
-  - id: directory.UpdateSubscriptions
-    intent: Update a company subscription by its directory ID
-    question: Can I change the license total on a subscription I address by directory ID?
-  - id: directory.DeleteSubscriptions
-    intent: Delete a company subscription by its directory ID
-    question: Can I remove a company subscription record using its directory object ID?
-  - id: directory.subscriptions.GetByCommerceSubscriptionId
-    intent: Get a company subscription by commerce ID
-    question: How do I look up a subscription when all I have is its commerce subscription ID?
-  - id: directory.subscriptions.UpdateByCommerceSubscriptionId
-    intent: Update a company subscription by commerce ID
-    question: Can I patch a subscription when I only know its commerce subscription ID?
-  - id: directory.subscriptions.DeleteByCommerceSubscriptionId
-    intent: Delete a company subscription by commerce ID
-    question: Can I delete a subscription record using its commerce subscription ID?
-  phrasing_ops: 9
-  slug: azure-ad-directory-companysubscription-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directory.customSecurityAttributeDefinition API from Microsoft Entra ID (formerly Azure AD) — 6 operation(s) for directory.customsecurityattributedefinition.
-  name: Microsoft Entra ID (formerly Azure AD) Directory.custom Security Attribute Definition API
-  phrasing_intents:
-  - id: directory.ListCustomSecurityAttributeDefinitions
-    intent: List custom security attribute definitions
-    question: Which custom security attributes are defined in my Entra ID tenant?
-  - id: directory.CreateCustomSecurityAttributeDefinitions
-    intent: Define a custom security attribute
-    question: How do I add a new custom security attribute like ProjectCode to an attribute set?
-  - id: directory.GetCustomSecurityAttributeDefinitions
-    intent: Get a custom security attribute definition
-    question: What type and attribute set does a specific custom security attribute belong to?
-  - id: directory.UpdateCustomSecurityAttributeDefinitions
-    intent: Update a custom security attribute definition
-    question: How do I deprecate a custom security attribute so nobody assigns it anymore?
-  - id: directory.DeleteCustomSecurityAttributeDefinitions
-    intent: Delete a custom security attribute definition
-    question: How do I remove a custom security attribute definition from the directory?
-  - id: directory.customSecurityAttributeDefinitions.ListAllowedValues
-    intent: List an attribute's allowed values
-    question: Which predefined values can be assigned for a custom security attribute?
-  - id: directory.customSecurityAttributeDefinitions.CreateAllowedValues
-    intent: Add an allowed value to an attribute
-    question: How do I add a new predefined value to a custom security attribute?
-  - id: directory.customSecurityAttributeDefinitions.GetAllowedValues
-    intent: Get one allowed value of an attribute
-    question: Is a specific predefined value of a custom security attribute still active?
-  phrasing_ops: 12
-  slug: azure-ad-directory-customsecurityattributedefinition-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directory.deviceLocalCredentialInfo API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for directory.devicelocalcredentialinfo.
-  name: Microsoft Entra ID (formerly Azure AD) Directory.device Local Credential Info API
-  phrasing_intents:
-  - id: directory.ListDeviceLocalCredentials
-    intent: List devices with backed-up local admin passwords
-    question: Which devices have a Windows LAPS local admin password backed up to the directory?
-  - id: directory.CreateDeviceLocalCredentials
-    intent: Add a device local credential record
-    question: Can I create a new local administrator credential record for a device by name?
-  - id: directory.GetDeviceLocalCredentials
-    intent: Get a device's local admin credential info
-    question: How do I retrieve the backed-up local admin password info for one device?
-  - id: directory.UpdateDeviceLocalCredentials
-    intent: Update a device local credential record
-    question: How do I change the refresh time on an existing device's local credential record?
-  - id: directory.DeleteDeviceLocalCredentials
-    intent: Delete a device local credential record
-    question: Can I remove a stale local admin credential record for a retired device?
-  - id: directory.deviceLocalCredentials.GetCount-43fe
-    intent: Count device local credential records
-    question: How many devices have local admin credentials backed up?
-  phrasing_ops: 6
-  slug: azure-ad-directory-devicelocalcredentialinfo-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directory.directory API from Microsoft Entra ID (formerly Azure AD) — 1 operation(s) for directory.directory.
-  name: Microsoft Entra ID (formerly Azure AD) Directory.directory API
-  phrasing_intents:
-  - id: directory.directory.GetDirectory
-    intent: Get the tenant directory object
-    question: What does the Microsoft Entra directory root expose, like administrative units and deleted items?
-  - id: directory.directory.UpdateDirectory
-    intent: Update the tenant directory object
-    question: Can I change directory-level settings such as on-premises synchronization in one patch?
-  phrasing_ops: 2
-  slug: azure-ad-directory-directory-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directory.directoryObject API from Microsoft Entra ID (formerly Azure AD) — 29 operation(s) for directory.directoryobject.
-  name: Microsoft Entra ID (formerly Azure AD) Directory.directory Object API
-  phrasing_intents:
-  - id: directory.ListDeletedItems
-    intent: List recently deleted directory objects
-    question: What directory objects have been deleted recently in my Entra tenant?
-  - id: directory.GetDeletedItems
-    intent: Get a deleted directory object
-    question: What did a soft-deleted directory object look like before it was removed?
-  - id: directory.DeleteDeletedItems
-    intent: Permanently delete an object from deleted items
-    question: How do I purge something from deleted items so it can never be restored?
-  - id: directory.deletedItems.GetCount-665f
-    intent: Count all deleted directory objects
-    question: How many objects of any kind are in the deleted items bin?
-  phrasing_ops: 4
-  slug: azure-ad-directory-directoryobject-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directory.identityProviderBase API from Microsoft Entra ID (formerly Azure AD) — 4 operation(s) for directory.identityproviderbase.
-  name: Microsoft Entra ID (formerly Azure AD) Directory.identity Provider Base API
-  phrasing_intents:
-  - id: directory.ListFederationConfigurations
-    intent: List SAML/WS-Fed federation configurations
-    question: Which external organizations are federated with my tenant over SAML or WS-Fed?
-  - id: directory.CreateFederationConfigurations
-    intent: Add a federation configuration
-    question: How do I set up domain federation with a partner's SAML identity provider?
-  - id: directory.GetFederationConfigurations
-    intent: Get a federation configuration
-    question: What are the settings of a specific external domain federation?
-  - id: directory.UpdateFederationConfigurations
-    intent: Update a federation configuration
-    question: How do I rename an existing external identity provider federation?
-  - id: directory.DeleteFederationConfigurations
-    intent: Delete a SAML/WS-Fed federation
-    question: How do I remove federation with a partner organization's identity provider?
-  - id: directory.federationConfigurations.GetCount-1592
-    intent: Count federation configurations
-    question: How many SAML or WS-Fed federations does my tenant have?
-  phrasing_ops: 6
-  slug: azure-ad-directory-identityproviderbase-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directory.onPremisesDirectorySynchronization API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for directory.onpremisesdirectorysynchronization.
-  name: Microsoft Entra ID (formerly Azure AD) Directory.on Premises Directory Synchronization API
-  phrasing_intents:
-  - id: directory.ListOnPremisesSynchronization
-    intent: List on-premises directory sync configurations
-    question: How do I see the on-premises directory synchronization settings for my tenant?
-  - id: directory.CreateOnPremisesSynchronization
-    intent: Create an on-premises sync configuration
-    question: Can I create a new onPremisesDirectorySynchronization object with its configuration?
-  - id: directory.GetOnPremisesSynchronization
-    intent: Get an on-premises sync configuration
-    question: What does one specific on-premises directory synchronization object contain?
-  - id: directory.UpdateOnPremisesSynchronization
-    intent: Update on-premises sync settings
-    question: How do I turn directory sync features on or off for our hybrid tenant?
-  - id: directory.DeleteOnPremisesSynchronization
-    intent: Delete an on-premises sync configuration
-    question: Can I delete an onPremisesDirectorySynchronization object?
-  - id: directory.onPremisesSynchronization.GetCount-df9d
-    intent: Count on-premises sync configurations
-    question: How many on-premises directory synchronization objects exist in the tenant?
-  phrasing_ops: 6
-  slug: azure-ad-directory-onpremisesdirectorysynchronization-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directory.publicKeyInfrastructureRoot API from Microsoft Entra ID (formerly Azure AD) — 8 operation(s) for directory.publickeyinfrastructureroot.
-  name: Microsoft Entra ID (formerly Azure AD) Directory.public Key Infrastructure Root API
-  phrasing_intents:
-  - id: directory.GetPublicKeyInfrastructure
-    intent: Get the tenant's public key infrastructure root
-    question: Where does Entra ID keep the public key infrastructure used for certificate-based authentication?
-  - id: directory.UpdatePublicKeyInfrastructure
-    intent: Update the tenant's public key infrastructure root
-    question: Can I replace the set of certificate-based auth configurations on the PKI root in one update?
-  - id: directory.DeletePublicKeyInfrastructure
-    intent: Delete the tenant's public key infrastructure root
-    question: Can I remove the entire public key infrastructure container from the directory?
-  - id: directory.publicKeyInfrastructure.ListCertificateBasedAuthConfigurations
-    intent: List certificate-based auth PKI configurations
-    question: Which PKI configurations are set up for certificate-based authentication in my tenant?
-  - id: directory.publicKeyInfrastructure.CreateCertificateBasedAuthConfigurations
-    intent: Create a certificate-based auth PKI configuration
-    question: How do I create a new PKI object to hold certificate authorities for certificate-based sign-in?
-  - id: directory.publicKeyInfrastructure.GetCertificateBasedAuthConfigurations
-    intent: Get a certificate-based auth PKI configuration
-    question: What status and details does one certificateBasedAuthPki object report?
-  - id: directory.publicKeyInfrastructure.UpdateCertificateBasedAuthConfigurations
-    intent: Update a certificate-based auth PKI configuration
-    question: Can I rename an existing certificateBasedAuthPki object?
-  - id: directory.publicKeyInfrastructure.DeleteCertificateBasedAuthConfigurations
-    intent: Delete a certificate-based auth PKI configuration
-    question: Can I delete a PKI configuration I no longer use for certificate-based sign-in?
-  phrasing_ops: 15
-  slug: azure-ad-directory-publickeyinfrastructureroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directory.recovery API from Microsoft Entra ID (formerly Azure AD) — 14 operation(s) for directory.recovery.
-  name: Microsoft Entra ID (formerly Azure AD) Directory.recovery API
-  phrasing_intents:
-  - id: directory.GetRecovery
-    intent: Get the directory recovery settings
-    question: What does the directory recovery resource in Microsoft Entra contain?
-  - id: directory.UpdateRecovery
-    intent: Update the directory recovery resource
-    question: How do I change the directory recovery resource as a whole?
-  - id: directory.DeleteRecovery
-    intent: Delete the directory recovery resource
-    question: Is it possible to delete the whole recovery resource from the directory?
-  - id: directory.recovery.ListJobs
-    intent: List directory recovery jobs
-    question: Which recovery jobs have been run against my directory?
-  - id: directory.recovery.CreateJobs
-    intent: Start a directory recovery job
-    question: How do I start a job to restore directory objects to an earlier state?
-  - id: directory.recovery.GetJobs
-    intent: Get a directory recovery job
-    question: What's the status of a specific directory recovery job?
-  - id: directory.recovery.UpdateJobs
-    intent: Update a directory recovery job
-    question: Can I change the target restore time on an existing recovery job?
-  - id: directory.recovery.DeleteJobs
-    intent: Delete a directory recovery job
-    question: How do I delete an old directory recovery job record?
-  phrasing_ops: 22
-  slug: azure-ad-directory-recovery-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directory.remoteTenantGroup API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for directory.remotetenantgroup.
-  name: Microsoft Entra ID (formerly Azure AD) Directory.remote Tenant Group API
-  phrasing_intents:
-  - id: directory.ListRemoteTenantGroups
-    intent: List remote tenant groups
-    question: Which groups from other tenants are linked into my directory?
-  - id: directory.CreateRemoteTenantGroups
-    intent: Add a remote tenant group
-    question: How do I register a group from another tenant as a remote tenant group?
-  - id: directory.GetRemoteTenantGroups
-    intent: Get a remote tenant group
-    question: Can I look up one remote tenant group by its ID?
-  - id: directory.UpdateRemoteTenantGroups
-    intent: Update a remote tenant group
-    question: Can I rename a remote tenant group's display name?
-  - id: directory.DeleteRemoteTenantGroups
-    intent: Delete a remote tenant group
-    question: Can I remove a remote tenant group from my directory?
-  - id: directory.remoteTenantGroups.GetCount-3a55
-    intent: Count remote tenant groups
-    question: How many remote tenant groups does my directory have?
-  phrasing_ops: 6
-  slug: azure-ad-directory-remotetenantgroup-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directoryObjects.directoryObject.Actions API from Microsoft Entra ID (formerly Azure AD) — 8 operation(s) for directoryobjects.directoryobject.actions.
-  name: Microsoft Entra ID (formerly Azure AD) Directory Objects.directory Object.Actions API
-  slug: azure-ad-directoryobjects-directoryobject-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directoryObjects.directoryObject API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for directoryobjects.directoryobject.
-  name: Microsoft Entra ID (formerly Azure AD) Directory Objects.directory Object API
-  phrasing_intents:
-  - id: directoryObjects.directoryObject.ListDirectoryObject
-    intent: List directory objects
-    question: How do I list all directory objects in my Entra ID tenant?
-  - id: directoryObjects.directoryObject.CreateDirectoryObject
-    intent: Add a directory object
-    question: Can I post a new generic entity to the directoryObjects collection?
-  - id: directoryObjects.directoryObject.GetDirectoryObject
-    intent: Get a directory object
-    question: What kind of object is behind a given directory object ID?
-  - id: directoryObjects.directoryObject.UpdateDirectoryObject
-    intent: Update a directory object
-    question: Can I PATCH a directory object generically by its ID?
-  - id: directoryObjects.directoryObject.DeleteDirectoryObject
-    intent: Delete a directory object
-    question: How do I delete a group, user, application or service principal by its object ID?
-  - id: directoryObjects.GetCount-3210
-    intent: Count directory objects
-    question: How many directory objects exist in the tenant?
-  phrasing_ops: 6
-  slug: azure-ad-directoryobjects-directoryobject-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directoryObjects.directoryObject.Functions API from Microsoft Entra ID (formerly Azure AD) — 1 operation(s) for directoryobjects.directoryobject.functions.
-  name: Microsoft Entra ID (formerly Azure AD) Directory Objects.directory Object.Functions API
-  slug: azure-ad-directoryobjects-directoryobject-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directoryRoles.directoryObject API from Microsoft Entra ID (formerly Azure AD) — 22 operation(s) for directoryroles.directoryobject.
-  name: Microsoft Entra ID (formerly Azure AD) Directory Roles.directory Object API
-  phrasing_intents:
-  - id: directoryRoles.ListMembers
-    intent: List members of a directory role
-    question: Who is assigned to the Global Administrator role in my Entra tenant?
-  - id: directoryRoles.members.DeleteRefDirectoryObject
-    intent: Remove a member from a directory role by id
-    question: How do I take a user out of an admin role in Entra ID?
-  - id: directoryRoles.members.GetCount-5361
-    intent: Count all members of a directory role
-    question: How many principals of any type hold a given directory role?
-  - id: directoryRoles.ListRefMembers
-    intent: List references to a directory role's members
-    question: Can I get just the reference links for a role's members instead of the full objects?
-  - id: directoryRoles.CreateRefMembers
-    intent: Add a member to a directory role
-    question: How do I assign a user to an Entra admin role through the Graph API?
-  - id: directoryRoles.DeleteRefMembers
-    intent: Remove a role member by reference query
-    question: Can I remove a directory role member by passing its @id as a query parameter?
-  phrasing_ops: 6
-  slug: azure-ad-directoryroles-directoryobject-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directoryRoles.directoryRole.Actions API from Microsoft Entra ID (formerly Azure AD) — 8 operation(s) for directoryroles.directoryrole.actions.
-  name: Microsoft Entra ID (formerly Azure AD) Directory Roles.directory Role.Actions API
-  slug: azure-ad-directoryroles-directoryrole-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directoryRoles.directoryRole API from Microsoft Entra ID (formerly Azure AD) — 4 operation(s) for directoryroles.directoryrole.
-  name: Microsoft Entra ID (formerly Azure AD) Directory Roles.directory Role API
-  phrasing_intents:
-  - id: directoryRoles.directoryRole.ListDirectoryRole
-    intent: List activated directory roles in the tenant
-    question: Which admin roles are currently activated in my Entra tenant?
-  - id: directoryRoles.directoryRole.CreateDirectoryRole
-    intent: Activate a directory role from a template
-    question: How do I activate a built-in admin role so I can assign members to it?
-  - id: directoryRoles.directoryRole.GetDirectoryRole
-    intent: Get a directory role by object ID
-    question: What are the properties of an activated directory role, looked up by its object ID?
-  - id: directoryRoles.directoryRole.UpdateDirectoryRole
-    intent: Update a directory role by object ID
-    question: Can I change an activated directory role's display name or description using its object ID?
-  - id: directoryRoles.directoryRole.DeleteDirectoryRole
-    intent: Delete a directory role by object ID
-    question: Can I remove an activated directory role using its object ID?
-  - id: directoryRoles.directoryRole.GetDirectoryRoleByRoleTemplateId
-    intent: Get a directory role by its role template ID
-    question: Can I look up an activated role using the well-known role template ID instead of the object ID?
-  - id: directoryRoles.directoryRole.UpdateDirectoryRoleByRoleTemplateId
-    intent: Update a directory role by its role template ID
-    question: How do I patch an activated role when I only know its role template ID?
-  - id: directoryRoles.directoryRole.DeleteDirectoryRoleByRoleTemplateId
-    intent: Delete a directory role by its role template ID
-    question: Can I delete an activated role by referencing its role template ID?
-  phrasing_ops: 9
-  slug: azure-ad-directoryroles-directoryrole-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directoryRoles.directoryRole.Functions API from Microsoft Entra ID (formerly Azure AD) — 1 operation(s) for directoryroles.directoryrole.functions.
-  name: Microsoft Entra ID (formerly Azure AD) Directory Roles.directory Role.Functions API
-  slug: azure-ad-directoryroles-directoryrole-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directoryRoles.scopedRoleMembership API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for directoryroles.scopedrolemembership.
-  name: Microsoft Entra ID (formerly Azure AD) Directory Roles.scoped Role Membership API
-  phrasing_intents:
-  - id: directoryRoles.ListScopedMembers
-    intent: List scoped members of a directory role
-    question: Who holds a directory role only within an administrative unit?
-  - id: directoryRoles.CreateScopedMembers
-    intent: Add a scoped member to a directory role
-    question: How do I grant someone a directory role scoped to one administrative unit?
-  - id: directoryRoles.GetScopedMembers
-    intent: Get one scoped role membership
-    question: Which administrative unit is a specific scoped role membership limited to?
-  - id: directoryRoles.UpdateScopedMembers
-    intent: Update a scoped role membership
-    question: How do I move an existing scoped role membership to a different administrative unit?
-  - id: directoryRoles.DeleteScopedMembers
-    intent: Remove a scoped role membership
-    question: How do I revoke someone's directory role within an administrative unit?
-  - id: directoryRoles.scopedMembers.GetCount-b2b2
-    intent: Count scoped members of a directory role
-    question: How many administrative-unit-scoped members does a directory role have?
-  phrasing_ops: 6
-  slug: azure-ad-directoryroles-scopedrolemembership-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directoryRoleTemplates.directoryRoleTemplate.Actions API from Microsoft Entra ID (formerly Azure AD) — 8 operation(s) for directoryroletemplates.directoryroletemplate.actions.
-  name: Microsoft Entra ID (formerly Azure AD) Directory Role Templates.directory Role Template.Actions API
-  slug: azure-ad-directoryroletemplates-directoryroletemplate-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directoryRoleTemplates.directoryRoleTemplate API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for directoryroletemplates.directoryroletemplate.
-  name: Microsoft Entra ID (formerly Azure AD) Directory Role Templates.directory Role Template API
-  phrasing_intents:
-  - id: directoryRoleTemplates.directoryRoleTemplate.ListDirectoryRoleTemplate
-    intent: List directory role templates
-    question: Which built-in directory role templates are available in Entra ID?
-  - id: directoryRoleTemplates.directoryRoleTemplate.CreateDirectoryRoleTemplate
-    intent: Add a directory role template
-    question: Can I add a new entry to the directory role templates collection?
-  - id: directoryRoleTemplates.directoryRoleTemplate.GetDirectoryRoleTemplate
-    intent: Get a directory role template
-    question: What does a specific directory role template describe?
-  - id: directoryRoleTemplates.directoryRoleTemplate.UpdateDirectoryRoleTemplate
-    intent: Update a directory role template
-    question: Can I change the display name or description of a role template?
-  - id: directoryRoleTemplates.directoryRoleTemplate.DeleteDirectoryRoleTemplate
-    intent: Delete a directory role template
-    question: Can a directory role template be deleted from the collection?
-  - id: directoryRoleTemplates.GetCount-ed85
-    intent: Count directory role templates
-    question: How many directory role templates exist?
-  phrasing_ops: 6
-  slug: azure-ad-directoryroletemplates-directoryroletemplate-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directoryRoleTemplates.directoryRoleTemplate.Functions API from Microsoft Entra ID (formerly Azure AD) — 1 operation(s) for directoryroletemplates.directoryroletemplate.functions.
-  name: Microsoft Entra ID (formerly Azure AD) Directory Role Templates.directory Role Template.Functions API
-  slug: azure-ad-directoryroletemplates-directoryroletemplate-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groups.appRoleAssignment API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for groups.approleassignment.
-  name: Microsoft Entra ID (formerly Azure AD) Groups.app Role Assignment API
-  phrasing_intents:
-  - id: groups.ListAppRoleAssignments
-    intent: List app roles granted to a group
-    question: Which application roles has a security group been assigned?
-  - id: groups.CreateAppRoleAssignments
-    intent: Assign an app role to a group
-    question: How do I give every member of a security group an application role?
-  - id: groups.GetAppRoleAssignments
-    intent: Get one app role assignment of a group
-    question: How do I look up a specific app role a group has been granted?
-  - id: groups.UpdateAppRoleAssignments
-    intent: Update a group's app role assignment
-    question: Can I change which role an existing group app role assignment grants?
-  - id: groups.DeleteAppRoleAssignments
-    intent: Revoke an app role from a group
-    question: How do I take an application role away from a group?
-  - id: groups.appRoleAssignments.GetCount-ce16
-    intent: Count app roles assigned to a group
-    question: How many app role assignments does a group have?
-  phrasing_ops: 6
-  slug: azure-ad-groups-approleassignment-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groups.conversation API from Microsoft Entra ID (formerly Azure AD) — 29 operation(s) for groups.conversation.
-  name: Microsoft Entra ID (formerly Azure AD) Groups.conversation API
-  phrasing_intents:
-  - id: groups.ListConversations
-    intent: List a group's conversations
-    question: How do I see every conversation in a Microsoft 365 group's inbox?
-  - id: groups.CreateConversations
-    intent: Start a new conversation in a group
-    question: Can I start a brand-new discussion in a group with its own topic?
-  - id: groups.GetConversations
-    intent: Get one group conversation
-    question: Where can I read the topic, preview and senders of a single group conversation?
-  - id: groups.DeleteConversations
-    intent: Delete a group conversation
-    question: Can I remove an entire conversation from a group, threads and all?
-  - id: groups.conversations.ListThreads
-    intent: List threads in a group conversation
-    question: Which threads make up a particular group conversation?
-  - id: groups.conversations.CreateThreads
-    intent: Create a thread in a group conversation
-    question: Can I add a new thread with its first post to an existing group conversation?
-  - id: groups.conversations.GetThreads
-    intent: Get one thread from a group conversation
-    question: Can I look up a single conversation thread to see if it's locked and who it went to?
-  - id: groups.conversations.UpdateThreads
-    intent: Update a group conversation thread
-    question: Can I lock a conversation thread so nobody can reply to it?
-  phrasing_ops: 37
-  slug: azure-ad-groups-conversation-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groups.conversationThread API from Microsoft Entra ID (formerly Azure AD) — 26 operation(s) for groups.conversationthread.
-  name: Microsoft Entra ID (formerly Azure AD) Groups.conversation Thread API
-  phrasing_intents:
-  - id: groups.ListThreads
-    intent: List a group's conversation threads
-    question: How do I see all the conversation threads in a Microsoft 365 group?
-  - id: groups.CreateThreads
-    intent: Start a new group conversation thread
-    question: How do I start a brand new conversation in a group through the Graph API?
-  - id: groups.GetThreads
-    intent: Get one conversation thread in a group
-    question: How do I read the details of a single thread in a group, like its topic and senders?
-  - id: groups.UpdateThreads
-    intent: Update a group conversation thread
-    question: How do I lock an existing group thread so nobody can reply?
-  - id: groups.DeleteThreads
-    intent: Delete a group conversation thread
-    question: How do I delete an entire conversation thread from a group?
-  - id: groups.threads.ListPosts
-    intent: List the posts in a group thread
-    question: How do I read every message posted in a group conversation thread?
-  - id: groups.threads.GetPosts
-    intent: Get a single post in a group thread
-    question: How do I fetch one specific post from a group conversation thread?
-  - id: groups.threads.posts.ListAttachments
-    intent: List attachments on a group thread post
-    question: How do I see which files are attached to a post in a group conversation?
-  phrasing_ops: 32
-  slug: azure-ad-groups-conversationthread-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groups.directoryObject API from Microsoft Entra ID (formerly Azure AD) — 113 operation(s) for groups.directoryobject.
-  name: Microsoft Entra ID (formerly Azure AD) Groups.directory Object API
-  phrasing_intents:
-  - id: groups.ListAcceptedSenders
-    intent: List who may post to a group's conversations
-    question: Who is on the accepted senders list allowed to post in a group's conversations?
-  - id: groups.acceptedSenders.DeleteRefDirectoryObject
-    intent: Remove one accepted sender from a group
-    question: How do I take a specific user off a group's accepted senders list by their object id?
-  - id: groups.acceptedSenders.GetCount-576b
-    intent: Count a group's accepted senders
-    question: How many users and groups are on a group's accepted senders list?
-  - id: groups.ListRefAcceptedSenders
-    intent: List accepted sender references for a group
-    question: Can I get only the reference links of a group's accepted senders instead of full objects?
-  - id: groups.CreateRefAcceptedSenders
-    intent: Allow a user or group to post to a group
-    question: How do I add a user to a group's accepted senders so they can post to its conversations?
-  - id: groups.DeleteRefAcceptedSenders
-    intent: Remove an accepted sender by reference link
-    question: Can I remove an accepted sender from a group by passing its @id reference in the query?
-  - id: groups.GetCreatedOnBehalfOf
-    intent: See who a group was created on behalf of
-    question: Which user or application created a group on someone's behalf?
-  - id: groups.ListMemberOf
-    intent: List groups and units a group directly belongs to
-    question: Which groups, administrative units and admin roles is a group a direct member of?
-  phrasing_ops: 37
-  slug: azure-ad-groups-directoryobject-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groups.extension API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for groups.extension.
-  name: Microsoft Entra ID (formerly Azure AD) Groups.extension API
-  phrasing_intents:
-  - id: groups.ListExtensions
-    intent: List a group's open extensions
-    question: What custom open extension data is stored on a group?
-  - id: groups.CreateExtensions
-    intent: Add an open extension to a group
-    question: How do I attach my own custom data to a group?
-  - id: groups.GetExtensions
-    intent: Get one open extension on a group
-    question: What values are held in a specific open extension on a group?
-  - id: groups.UpdateExtensions
-    intent: Update an open extension on a group
-    question: How do I change the values stored in a group's open extension?
-  - id: groups.DeleteExtensions
-    intent: Delete an open extension from a group
-    question: How do I remove custom extension data from a group?
-  - id: groups.extensions.GetCount-e2e0
-    intent: Count a group's open extensions
-    question: How many open extensions are defined on a group?
-  phrasing_ops: 6
-  slug: azure-ad-groups-extension-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groups.group.Actions API from Microsoft Entra ID (formerly Azure AD) — 18 operation(s) for groups.group.actions.
-  name: Microsoft Entra ID (formerly Azure AD) Groups.group.Actions API
-  slug: azure-ad-groups-group-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groups.group API from Microsoft Entra ID (formerly Azure AD) — 4 operation(s) for groups.group.
-  name: Microsoft Entra ID (formerly Azure AD) Groups.group API
-  phrasing_intents:
-  - id: groups.group.ListGroup
-    intent: List groups in the organization
-    question: How do I list all the groups in my Entra ID tenant?
-  - id: groups.group.CreateGroup
-    intent: Create a group
-    question: How do I create a new security group in Entra ID?
-  - id: groups.group.GetGroup
-    intent: Get a group by id
-    question: How do I get the properties of a group when I know its object id?
-  - id: groups.group.UpdateGroup
-    intent: Update a group by id
-    question: How do I rename a group or change its description using its object id?
-  - id: groups.group.DeleteGroup
-    intent: Delete a group by id
-    question: Can a deleted group be restored, and for how long?
-  - id: groups.group.GetGroupByUniqueName
-    intent: Get a group by its unique name
-    question: Can I look up a group by its uniqueName instead of its object id?
-  - id: groups.group.UpdateGroupByUniqueName
-    intent: Upsert a group by its unique name
-    question: How do I create a group only if one with this unique name doesn't already exist?
-  - id: groups.group.DeleteGroupByUniqueName
-    intent: Delete a group by its unique name
-    question: Is it possible to delete a group addressing it by uniqueName rather than id?
-  phrasing_ops: 9
-  slug: azure-ad-groups-group-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groups.group.Functions API from Microsoft Entra ID (formerly Azure AD) — 4 operation(s) for groups.group.functions.
-  name: Microsoft Entra ID (formerly Azure AD) Groups.group.Functions API
-  slug: azure-ad-groups-group-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groups.groupLifecyclePolicy API from Microsoft Entra ID (formerly Azure AD) — 5 operation(s) for groups.grouplifecyclepolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Groups.group Lifecycle Policy API
-  phrasing_intents:
-  - id: groups.ListGroupLifecyclePolicies
-    intent: List lifecycle policies a group belongs to
-    question: Which expiration policies apply to a given group?
-  - id: groups.CreateGroupLifecyclePolicies
-    intent: Create a lifecycle policy under a group
-    question: Can I create an expiration policy with a set lifetime in days from a group's endpoint?
-  - id: groups.GetGroupLifecyclePolicies
-    intent: Get a group's lifecycle policy
-    question: What lifetime and notification emails does one of a group's expiration policies use?
-  - id: groups.UpdateGroupLifecyclePolicies
-    intent: Update a group's lifecycle policy
-    question: Can I extend the lifetime of an existing group expiration policy?
-  - id: groups.DeleteGroupLifecyclePolicies
-    intent: Delete a lifecycle policy via a group
-    question: Can I delete an expiration policy through a group's lifecycle policy link?
-  - id: groups.groupLifecyclePolicies.GetCount-ba70
-    intent: Count lifecycle policies on a group
-    question: How many lifecycle policies is a group part of?
-  phrasing_ops: 6
-  slug: azure-ad-groups-grouplifecyclepolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groups.groupSetting API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for groups.groupsetting.
-  name: Microsoft Entra ID (formerly Azure AD) Groups.group Setting API
-  phrasing_intents:
-  - id: groups.ListSettings
-    intent: List a group's settings
-    question: What settings objects are configured on a particular Microsoft 365 group?
-  - id: groups.CreateSettings
-    intent: Create a setting on a group from a template
-    question: How do I apply a group setting template, like guest access, to one specific group?
-  - id: groups.GetSettings
-    intent: Get one setting on a group
-    question: What values does a specific settings object on a group currently hold?
-  - id: groups.UpdateSettings
-    intent: Change values of a group's setting
-    question: How do I change a value, like allowing guests, in an existing group setting?
-  - id: groups.DeleteSettings
-    intent: Delete a setting from a group
-    question: Can I remove a group-specific setting so the group falls back to tenant defaults?
-  - id: groups.settings.GetCount-7641
-    intent: Count a group's settings
-    question: How many settings objects are applied to a particular group?
-  phrasing_ops: 6
-  slug: azure-ad-groups-groupsetting-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groups.onPremisesSyncBehavior API from Microsoft Entra ID (formerly Azure AD) — 1 operation(s) for groups.onpremisessyncbehavior.
-  name: Microsoft Entra ID (formerly Azure AD) Groups.on Premises Sync Behavior API
-  phrasing_intents:
-  - id: groups.GetOnPremisesSyncBehavior
-    intent: Check whether a group is cloud-managed or synced
-    question: How can I tell if a group's source of authority is still on-premises Active Directory?
-  - id: groups.UpdateOnPremisesSyncBehavior
-    intent: Switch a group between cloud-managed and on-prem synced
-    question: How do I move a synced group's source of authority to the cloud?
-  - id: groups.DeleteOnPremisesSyncBehavior
-    intent: Remove a group's on-premises sync behavior setting
-    question: Can I clear the on-premises sync behavior object from a group entirely?
-  phrasing_ops: 3
-  slug: azure-ad-groups-onpremisessyncbehavior-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groups.profilePhoto API from Microsoft Entra ID (formerly Azure AD) — 5 operation(s) for groups.profilephoto.
-  name: Microsoft Entra ID (formerly Azure AD) Groups.profile Photo API
-  phrasing_intents:
-  - id: groups.GetPhoto
-    intent: Get metadata for a group's main profile photo
-    question: What are the dimensions of a group's current profile picture?
-  - id: groups.UpdatePhoto
-    intent: Update a group's profile photo metadata
-    question: Can I patch the height and width recorded on a group's profile photo?
-  - id: groups.DeletePhoto
-    intent: Delete a group's profile photo object
-    question: Can I delete the photo navigation property on a group entirely?
-  - id: groups.GetPhotoContent
-    intent: Download a group's current profile picture
-    question: How do I download the actual image file of a group's profile picture?
-  - id: groups.UpdatePhotoContent
-    intent: Upload a new profile picture for a group
-    question: How do I upload or replace the profile picture on a Microsoft 365 group?
-  - id: groups.DeletePhotoContent
-    intent: Remove a group's profile picture image
-    question: How can I clear the picture on a group so it falls back to the default?
-  - id: groups.ListPhotos
-    intent: List all photo sizes a group owns
-    question: Which photo sizes are available for a group's profile picture?
-  - id: groups.GetPhotos
-    intent: Get details of one photo size for a group
-    question: What are the pixel dimensions of one particular photo size in a group's collection?
-  phrasing_ops: 11
-  slug: azure-ad-groups-profilephoto-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groups.resourceSpecificPermissionGrant API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for groups.resourcespecificpermissiongrant.
-  name: Microsoft Entra ID (formerly Azure AD) Groups.resource Specific Permission Grant API
-  phrasing_intents:
-  - id: groups.ListPermissionGrants
-    intent: List apps with resource-specific access to a group
-    question: Which Microsoft Entra apps have been granted access to this group?
-  - id: groups.CreatePermissionGrants
-    intent: Grant an app a resource-specific permission on a group
-    question: How do I give an app a resource-specific permission scoped to one group?
-  - id: groups.GetPermissionGrants
-    intent: Get one permission grant on a group
-    question: Can I look up a single resource-specific permission grant on a group?
-  - id: groups.UpdatePermissionGrants
-    intent: Change an existing permission grant on a group
-    question: How do I change the permission on an existing app grant for a group?
-  - id: groups.DeletePermissionGrants
-    intent: Revoke an app's permission grant on a group
-    question: How do I revoke an app's resource-specific access to a group?
-  - id: groups.permissionGrants.GetCount-76af
-    intent: Count permission grants on a group
-    question: How many app permission grants exist on this group?
-  phrasing_ops: 6
-  slug: azure-ad-groups-resourcespecificpermissiongrant-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identity.authenticationEventListener API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for identity.authenticationeventlistener.
-  name: Microsoft Entra ID (formerly Azure AD) Identity.authentication Event Listener API
-  phrasing_intents:
-  - id: identity.ListAuthenticationEventListeners
-    intent: List authentication event listeners
-    question: Which authentication event listeners are configured in my tenant?
-  - id: identity.CreateAuthenticationEventListeners
-    intent: Create an authentication event listener
-    question: How do I create a listener that triggers on an authentication event?
-  - id: identity.GetAuthenticationEventListeners
-    intent: Get an authentication event listener
-    question: What are the properties and conditions of one authentication event listener?
-  - id: identity.UpdateAuthenticationEventListeners
-    intent: Update an authentication event listener
-    question: Can I change the conditions or name of an existing authentication event listener?
-  - id: identity.DeleteAuthenticationEventListeners
-    intent: Delete an authentication event listener
-    question: Can I remove an authentication event listener I no longer use?
-  - id: identity.authenticationEventListeners.GetCount-3038
-    intent: Count authentication event listeners
-    question: How many authentication event listeners are set up?
-  phrasing_ops: 6
-  slug: azure-ad-identity-authenticationeventlistener-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identity.authenticationEventsFlow API from Microsoft Entra ID (formerly Azure AD) — 26 operation(s) for identity.authenticationeventsflow.
-  name: Microsoft Entra ID (formerly Azure AD) Identity.authentication Events Flow API
-  phrasing_intents:
-  - id: identity.ListAuthenticationEventsFlows
-    intent: List authentication events flows (user flows)
-    question: How do I see all the sign-up user flows configured in my Entra External ID tenant?
-  - id: identity.CreateAuthenticationEventsFlows
-    intent: Create an authentication events flow
-    question: How do I create a new self-service sign-up user flow for external users?
-  - id: identity.GetAuthenticationEventsFlows
-    intent: Get one authentication events flow
-    question: How can I look up the full settings of one specific user flow by its ID?
-  - id: identity.UpdateAuthenticationEventsFlows
-    intent: Update an authentication events flow
-    question: How do I rename an existing user flow or change its description?
-  - id: identity.DeleteAuthenticationEventsFlows
-    intent: Delete an authentication events flow
-    question: What happens to linked applications when I delete a user flow?
-  - id: identity.authenticationEventsFlows.GetConditions
-    intent: Get the conditions that trigger a user flow
-    question: What conditions decide whether a particular user flow gets invoked?
-  - id: identity.authenticationEventsFlows.ListIncludeApplications
-    intent: List applications linked to a user flow
-    question: Which apps are currently linked to my self-service sign-up user flow?
-  - id: identity.authenticationEventsFlows.CreateIncludeApplications
-    intent: Link an application to a user flow
-    question: How do I enable a sign-up user flow for one of my applications?
-  phrasing_ops: 13
-  slug: azure-ad-identity-authenticationeventsflow-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identity.b2xIdentityUserFlow API from Microsoft Entra ID (formerly Azure AD) — 34 operation(s) for identity.b2xidentityuserflow.
-  name: Microsoft Entra ID (formerly Azure AD) Identity.b2x Identity User Flow API
-  phrasing_intents:
-  - id: identity.ListB2xUserFlows
-    intent: List B2X self-service sign-up user flows
-    question: Which self-service sign-up user flows are set up for guests in my Entra tenant?
-  - id: identity.CreateB2xUserFlows
-    intent: Create a B2X self-service sign-up user flow
-    question: How do I create a new self-service sign-up flow for external guests?
-  - id: identity.GetB2xUserFlows
-    intent: Get one B2X user flow
-    question: What are the settings and relationships of one specific guest sign-up user flow?
-  - id: identity.UpdateB2xUserFlows
-    intent: Update a B2X user flow
-    question: How do I change the settings of an existing B2X sign-up user flow?
-  - id: identity.DeleteB2xUserFlows
-    intent: Delete a B2X user flow
-    question: How do I remove a guest self-service sign-up flow I no longer need?
-  - id: identity.b2xUserFlows.GetApiConnectorConfiguration
-    intent: Get the API connectors enabled for a user flow
-    question: Which API connectors are enabled in a B2X user flow?
-  - id: identity.b2xUserFlows.GetPostAttributeCollection
-    intent: Get the post-attribute-collection API connector
-    question: What API connector runs after attributes are collected in my sign-up flow?
-  - id: identity.b2xUserFlows.UpdatePostAttributeCollection
-    intent: Update the post-attribute-collection connector
-    question: How do I change the target URL of the connector called after attribute collection?
-  phrasing_ops: 59
-  slug: azure-ad-identity-b2xidentityuserflow-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identity.conditionalAccessRoot API from Microsoft Entra ID (formerly Azure AD) — 36 operation(s) for identity.conditionalaccessroot.
-  name: Microsoft Entra ID (formerly Azure AD) Identity.conditional Access Root API
-  phrasing_intents:
-  - id: identity.conditionalAccess.ListAuthenticationContextClassReferences
-    intent: List authentication contexts
-    question: Which authentication contexts are defined for Conditional Access in my tenant?
-  - id: identity.conditionalAccess.CreateAuthenticationContextClassReferences
-    intent: Add an authentication context
-    question: How do I add a new authentication context like c5 for step-up Conditional Access?
-  - id: identity.conditionalAccess.GetAuthenticationContextClassReferences
-    intent: Get one authentication context
-    question: What are the details of a specific authentication context class reference?
-  - id: identity.conditionalAccess.UpdateAuthenticationContextClassReferences
-    intent: Create or update an authentication context
-    question: Can I publish an existing authentication context so apps can start using it?
-  - id: identity.conditionalAccess.DeleteAuthenticationContextClassReferences
-    intent: Delete an authentication context
-    question: How do I remove an authentication context that no policy uses anymore?
-  - id: identity.conditionalAccess.authenticationContextClassReferences.GetCount-1d40
-    intent: Count authentication contexts
-    question: How many authentication context class references does my tenant have?
-  - id: identity.conditionalAccess.GetAuthenticationStrength
-    intent: Get the authentication strength root
-    question: What does the authentication strength container under Conditional Access hold?
-  - id: identity.conditionalAccess.UpdateAuthenticationStrength
-    intent: Update the authentication strength root
-    question: How do I change the authentication strength root object as a whole?
-  phrasing_ops: 57
-  slug: azure-ad-identity-conditionalaccessroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identity.customAuthenticationExtension API from Microsoft Entra ID (formerly Azure AD) — 5 operation(s) for identity.customauthenticationextension.
-  name: Microsoft Entra ID (formerly Azure AD) Identity.custom Authentication Extension API
-  phrasing_intents:
-  - id: identity.ListCustomAuthenticationExtensions
-    intent: List custom authentication extensions
-    question: Which custom authentication extensions are registered in my Entra tenant?
-  - id: identity.CreateCustomAuthenticationExtensions
-    intent: Create a custom authentication extension
-    question: How do I register a new custom authentication extension that calls my API?
-  - id: identity.GetCustomAuthenticationExtensions
-    intent: Get a custom authentication extension
-    question: How do I read the configuration of one custom authentication extension?
-  - id: identity.UpdateCustomAuthenticationExtensions
-    intent: Update a custom authentication extension
-    question: Can I change the on-error behavior of an existing custom authentication extension?
-  - id: identity.DeleteCustomAuthenticationExtensions
-    intent: Delete a custom authentication extension
-    question: How do I delete a custom authentication extension I'm no longer using?
-  - id: identity.customAuthenticationExtensions.GetCount-bad5
-    intent: Count custom authentication extensions
-    question: How many custom authentication extensions does my tenant have?
-  phrasing_ops: 6
-  slug: azure-ad-identity-customauthenticationextension-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identity.identityApiConnector API from Microsoft Entra ID (formerly Azure AD) — 4 operation(s) for identity.identityapiconnector.
-  name: Microsoft Entra ID (formerly Azure AD) Identity.identity API Connector API
-  phrasing_intents:
-  - id: identity.ListApiConnectors
-    intent: List API connectors for sign-up flows
-    question: Which API connectors are configured for my external identities sign-up flows?
-  - id: identity.CreateApiConnectors
-    intent: Create an API connector
-    question: How do I register an external REST endpoint to call during user sign-up?
-  - id: identity.GetApiConnectors
-    intent: Get an API connector
-    question: What URL and authentication does a specific API connector use?
-  - id: identity.UpdateApiConnectors
-    intent: Update an API connector
-    question: Can I point an existing API connector at a new endpoint URL?
-  - id: identity.DeleteApiConnectors
-    intent: Delete an API connector
-    question: Can I remove an API connector my sign-up flow no longer calls?
-  - id: identity.apiConnectors.GetCount-7133
-    intent: Count API connectors
-    question: How many API connectors are set up in my tenant?
-  phrasing_ops: 6
-  slug: azure-ad-identity-identityapiconnector-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identity.identityProviderBase API from Microsoft Entra ID (formerly Azure AD) — 4 operation(s) for identity.identityproviderbase.
-  name: Microsoft Entra ID (formerly Azure AD) Identity.identity Provider Base API
-  phrasing_intents:
-  - id: identity.ListIdentityProviders
-    intent: List configured identity providers
-    question: Which identity providers, like Google or SAML federation, are configured in my tenant?
-  - id: identity.CreateIdentityProviders
-    intent: Configure a new identity provider
-    question: How do I add a social identity provider so users can sign in with it?
-  - id: identity.GetIdentityProviders
-    intent: Get a configured identity provider
-    question: How do I look up the settings of one identity provider in my tenant?
-  - id: identity.UpdateIdentityProviders
-    intent: Update an identity provider
-    question: How do I rename or reconfigure an identity provider I already set up?
-  - id: identity.DeleteIdentityProviders
-    intent: Delete an identity provider
-    question: How do I stop users signing in with a social provider I configured?
-  - id: identity.identityProviders.GetCount-7742
-    intent: Count configured identity providers
-    question: How many identity providers are configured in my tenant?
-  phrasing_ops: 6
-  slug: azure-ad-identity-identityproviderbase-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identity.identityUserFlowAttribute API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for identity.identityuserflowattribute.
-  name: Microsoft Entra ID (formerly Azure AD) Identity.identity User Flow Attribute API
-  phrasing_intents:
-  - id: identity.ListUserFlowAttributes
-    intent: List user flow attributes
-    question: Which built-in and custom attributes can I collect in my sign-up user flows?
-  - id: identity.CreateUserFlowAttributes
-    intent: Create a custom user flow attribute
-    question: How do I add a custom attribute to collect during user sign-up?
-  - id: identity.GetUserFlowAttributes
-    intent: Get one user flow attribute
-    question: What data type and description does a specific user flow attribute have?
-  - id: identity.UpdateUserFlowAttributes
-    intent: Update a custom user flow attribute
-    question: Can I change the description of a custom user flow attribute?
-  - id: identity.DeleteUserFlowAttributes
-    intent: Delete a custom user flow attribute
-    question: Can I delete a custom attribute I no longer collect in user flows?
-  - id: identity.userFlowAttributes.GetCount-9651
-    intent: Count user flow attributes
-    question: How many user flow attributes are defined in my tenant?
-  phrasing_ops: 6
-  slug: azure-ad-identity-identityuserflowattribute-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identity.identityVerifiedIdRoot API from Microsoft Entra ID (formerly Azure AD) — 4 operation(s) for identity.identityverifiedidroot.
-  name: Microsoft Entra ID (formerly Azure AD) Identity.identity Verified ID Root API
-  phrasing_intents:
-  - id: identity.GetVerifiedId
-    intent: Get the Verified ID root configuration
-    question: How do I read the tenant's Verified ID entry point in Microsoft Entra?
-  - id: identity.UpdateVerifiedId
-    intent: Update the Verified ID root object
-    question: Can I patch the tenant-level Verified ID object and its profiles in one call?
-  - id: identity.DeleteVerifiedId
-    intent: Delete the Verified ID root object
-    question: Can I remove the whole Verified ID entry point from my tenant's identity settings?
-  - id: identity.verifiedId.ListProfiles
-    intent: List Verified ID profiles
-    question: Which Verified ID profiles are configured in my tenant?
-  - id: identity.verifiedId.CreateProfiles
-    intent: Create a Verified ID profile
-    question: How do I set up a new Verified ID profile with Face Check?
-  - id: identity.verifiedId.GetProfiles
-    intent: Get a Verified ID profile
-    question: How do I read one Verified ID profile's settings and relationships?
-  - id: identity.verifiedId.UpdateProfiles
-    intent: Update a Verified ID profile
-    question: Can I change the state or priority of an existing Verified ID profile?
-  - id: identity.verifiedId.DeleteProfiles
-    intent: Delete a Verified ID profile
-    question: How do I delete a Verified ID profile I no longer need?
-  phrasing_ops: 9
-  slug: azure-ad-identity-identityverifiedidroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identity.riskPreventionContainer API from Microsoft Entra ID (formerly Azure AD) — 12 operation(s) for identity.riskpreventioncontainer.
-  name: Microsoft Entra ID (formerly Azure AD) Identity.risk Prevention Container API
-  phrasing_intents:
-  - id: identity.GetRiskPrevention
-    intent: Get fraud and risk prevention settings
-    question: Where do I see my tenant's fraud and risk prevention configuration for External ID?
-  - id: identity.UpdateRiskPrevention
-    intent: Update the risk prevention configuration
-    question: How do I change the fraud protection and firewall providers in one update to the risk prevention container?
-  - id: identity.DeleteRiskPrevention
-    intent: Delete the risk prevention configuration
-    question: Can I wipe the whole risk prevention configuration from my tenant?
-  - id: identity.riskPrevention.ListFraudProtectionProviders
-    intent: List fraud protection providers
-    question: Which fraud protection providers are connected to my External ID tenant?
-  - id: identity.riskPrevention.CreateFraudProtectionProviders
-    intent: Add a fraud protection provider
-    question: How do I connect a new fraud protection provider to my sign-up flows?
-  - id: identity.riskPrevention.GetFraudProtectionProviders
-    intent: Get a fraud protection provider
-    question: How do I look up the settings of one fraud protection provider by ID?
-  - id: identity.riskPrevention.UpdateFraudProtectionProviders
-    intent: Update a fraud protection provider
-    question: How do I rename or reconfigure an existing fraud protection provider?
-  - id: identity.riskPrevention.DeleteFraudProtectionProviders
-    intent: Delete a fraud protection provider
-    question: How do I disconnect a fraud protection provider I no longer use?
-  phrasing_ops: 22
-  slug: azure-ad-identity-riskpreventioncontainer-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The oauth2PermissionGrants.oAuth2PermissionGrant API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for oauth2permissiongrants.oauth2permissiongrant.
-  name: Microsoft Entra ID (formerly Azure AD) Oauth2 Permission Grants.o Auth2 Permission Grant API
-  phrasing_intents:
-  - id: oauth2PermissionGrants.oAuth2PermissionGrant.ListOAuth2PermissionGrant
-    intent: List delegated permission grants
-    question: Which client apps have been granted delegated permissions to call APIs for signed-in users?
-  - id: oauth2PermissionGrants.oAuth2PermissionGrant.CreateOAuth2PermissionGrant
-    intent: Grant delegated permissions to a client app
-    question: How do I programmatically consent to delegated scopes for an app on behalf of all users?
-  - id: oauth2PermissionGrants.oAuth2PermissionGrant.GetOAuth2PermissionGrant
-    intent: Get one delegated permission grant
-    question: What scopes does a specific delegated permission grant cover?
-  - id: oauth2PermissionGrants.oAuth2PermissionGrant.UpdateOAuth2PermissionGrant
-    intent: Change the scopes on a delegated grant
-    question: Can I add or remove scopes on a consent grant that already exists?
-  - id: oauth2PermissionGrants.oAuth2PermissionGrant.DeleteOAuth2PermissionGrant
-    intent: Revoke a delegated permission grant
-    question: How do I revoke consent an app was given to act on users' behalf?
-  - id: oauth2PermissionGrants.GetCount-8287
-    intent: Count delegated permission grants
-    question: How many delegated permission grants exist across my tenant?
-  phrasing_ops: 6
-  slug: azure-ad-oauth2permissiongrants-oauth2permissiongrant-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The oauth2PermissionGrants.oAuth2PermissionGrant.Functions API from Microsoft Entra ID (formerly Azure AD) — 1 operation(s) for oauth2permissiongrants.oauth2permissiongrant.functions.
-  name: Microsoft Entra ID (formerly Azure AD) Oauth2 Permission Grants.o Auth2 Permission Grant.Functions API
-  slug: azure-ad-oauth2permissiongrants-oauth2permissiongrant-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.activityBasedTimeoutPolicy API from Microsoft Entra ID (formerly Azure AD) — 6 operation(s) for policies.activitybasedtimeoutpolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Policies.activity Based Timeout Policy API
-  phrasing_intents:
-  - id: policies.ListActivityBasedTimeoutPolicies
-    intent: List activity-based timeout policies
-    question: Which idle session timeout policies are defined in my tenant?
-  - id: policies.CreateActivityBasedTimeoutPolicies
-    intent: Create an activity-based timeout policy
-    question: How do I set up automatic sign-out after inactivity for web apps?
-  - id: policies.GetActivityBasedTimeoutPolicies
-    intent: Get an activity-based timeout policy
-    question: What are the settings of one idle session timeout policy?
-  - id: policies.UpdateActivityBasedTimeoutPolicies
-    intent: Update an activity-based timeout policy
-    question: How do I change an existing idle session timeout policy?
-  - id: policies.DeleteActivityBasedTimeoutPolicies
-    intent: Delete an activity-based timeout policy
-    question: How do I remove an idle session timeout policy?
-  - id: policies.activityBasedTimeoutPolicies.ListAppliesTo
-    intent: List objects a timeout policy applies to
-    question: Which directory objects is an idle timeout policy applied to?
-  - id: policies.activityBasedTimeoutPolicies.GetAppliesTo
-    intent: Get one object a timeout policy applies to
-    question: Is a specific directory object covered by an idle timeout policy?
-  - id: policies.activityBasedTimeoutPolicies.appliesTo.GetCount-f5ce
-    intent: Count objects a timeout policy applies to
-    question: How many objects is an idle timeout policy applied to?
-  phrasing_ops: 9
-  slug: azure-ad-policies-activitybasedtimeoutpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.adminConsentRequestPolicy API from Microsoft Entra ID (formerly Azure AD) — 1 operation(s) for policies.adminconsentrequestpolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Policies.admin Consent Request Policy API
-  phrasing_intents:
-  - id: policies.GetAdminConsentRequestPolicy
-    intent: Get the admin consent request policy
-    question: Is the admin consent request workflow turned on in my tenant?
-  - id: policies.UpdateAdminConsentRequestPolicy
-    intent: Configure admin consent requests
-    question: How do I turn on admin consent requests so users can ask for app approval?
-  - id: policies.DeleteAdminConsentRequestPolicy
-    intent: Delete the admin consent request policy
-    question: Can I delete the admin consent request policy object?
-  phrasing_ops: 3
-  slug: azure-ad-policies-adminconsentrequestpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.appManagementPolicy API from Microsoft Entra ID (formerly Azure AD) — 6 operation(s) for policies.appmanagementpolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Policies.app Management Policy API
-  phrasing_intents:
-  - id: policies.ListAppManagementPolicies
-    intent: List app management policies
-    question: Which app management policies exist in my Entra tenant?
-  - id: policies.CreateAppManagementPolicies
-    intent: Create an app management policy
-    question: How do I create a policy that limits password lifetimes on specific apps?
-  - id: policies.GetAppManagementPolicies
-    intent: Get an app management policy
-    question: What credential restrictions does a particular app management policy enforce?
-  - id: policies.UpdateAppManagementPolicies
-    intent: Update an app management policy
-    question: Can I switch off an existing app management policy without deleting it?
-  - id: policies.DeleteAppManagementPolicies
-    intent: Delete an app management policy
-    question: Can I delete an app management policy I no longer need?
-  - id: policies.appManagementPolicies.ListAppliesTo
-    intent: List apps an app management policy applies to
-    question: Which applications and service principals are assigned a given app management policy?
-  - id: policies.appManagementPolicies.GetAppliesTo
-    intent: Get one object an app management policy applies to
-    question: Can I fetch a single app or service principal from a policy's applied-to list?
-  - id: policies.appManagementPolicies.appliesTo.GetCount-b064
-    intent: Count objects an app management policy covers
-    question: How many apps and service principals is an app management policy applied to?
-  phrasing_ops: 9
-  slug: azure-ad-policies-appmanagementpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.authenticationFlowsPolicy API from Microsoft Entra ID (formerly Azure AD) — 1 operation(s) for policies.authenticationflowspolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Policies.authentication Flows Policy API
-  phrasing_intents:
-  - id: policies.GetAuthenticationFlowsPolicy
-    intent: Get the authentication flows policy
-    question: Is self-service sign-up enabled for guest users in my tenant?
-  - id: policies.UpdateAuthenticationFlowsPolicy
-    intent: Turn self-service sign-up on or off
-    question: How do I enable self-service sign-up for external users?
-  - id: policies.DeleteAuthenticationFlowsPolicy
-    intent: Delete the authentication flows policy
-    question: Can I delete the authentication flows policy navigation property?
-  phrasing_ops: 3
-  slug: azure-ad-policies-authenticationflowspolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.authenticationMethodsPolicy API from Microsoft Entra ID (formerly Azure AD) — 4 operation(s) for policies.authenticationmethodspolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Policies.authentication Methods Policy API
-  phrasing_intents:
-  - id: policies.GetAuthenticationMethodsPolicy
-    intent: Get the tenant authentication methods policy
-    question: Which authentication methods are enabled for users in my tenant?
-  - id: policies.UpdateAuthenticationMethodsPolicy
-    intent: Update the authentication methods policy
-    question: How do I change how often users must reconfirm their authentication methods?
-  - id: policies.DeleteAuthenticationMethodsPolicy
-    intent: Delete the authentication methods policy
-    question: Can I delete the authentication methods policy object entirely?
-  - id: policies.authenticationMethodsPolicy.ListAuthenticationMethodConfigurations
-    intent: List authentication method configurations
-    question: What's the configuration of each authentication method, like FIDO2 or SMS, in my tenant?
-  - id: policies.authenticationMethodsPolicy.CreateAuthenticationMethodConfigurations
-    intent: Add an authentication method configuration
-    question: How do I add a new external authentication method configuration to the policy?
-  - id: policies.authenticationMethodsPolicy.GetAuthenticationMethodConfigurations
-    intent: Get one authentication method configuration
-    question: Is a specific authentication method enabled, and who is excluded from it?
-  - id: policies.authenticationMethodsPolicy.UpdateAuthenticationMethodConfigurations
-    intent: Enable, disable or scope an authentication method
-    question: How do I disable a specific authentication method for the whole tenant?
-  - id: policies.authenticationMethodsPolicy.DeleteAuthenticationMethodConfigurations
-    intent: Delete an authentication method configuration
-    question: How do I remove an external authentication method from my tenant?
-  phrasing_ops: 9
-  slug: azure-ad-policies-authenticationmethodspolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.authenticationStrengthPolicy API from Microsoft Entra ID (formerly Azure AD) — 8 operation(s) for policies.authenticationstrengthpolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Policies.authentication Strength Policy API
-  phrasing_intents:
-  - id: policies.ListAuthenticationStrengthPolicies
-    intent: List authentication strength policies
-    question: Which authentication strengths, built-in and custom, are available in my tenant?
-  - id: policies.CreateAuthenticationStrengthPolicies
-    intent: Create a custom authentication strength
-    question: How do I define a custom authentication strength that only allows phishing-resistant methods?
-  - id: policies.GetAuthenticationStrengthPolicies
-    intent: Get an authentication strength policy
-    question: Which method combinations does a specific authentication strength allow?
-  - id: policies.UpdateAuthenticationStrengthPolicies
-    intent: Update an authentication strength's name or description
-    question: How do I rename a custom authentication strength?
-  - id: policies.DeleteAuthenticationStrengthPolicies
-    intent: Delete a custom authentication strength
-    question: How do I delete a custom authentication strength I created?
-  - id: policies.authenticationStrengthPolicies.ListCombinationConfigurations
-    intent: List combination configurations of a strength
-    question: What extra restrictions, like specific FIDO2 key models, are set on an authentication strength?
-  - id: policies.authenticationStrengthPolicies.CreateCombinationConfigurations
-    intent: Add a combination configuration to a strength
-    question: How do I require a specific kind of authenticator for one combination in an authentication strength?
-  - id: policies.authenticationStrengthPolicies.GetCombinationConfigurations
-    intent: Get one combination configuration of a strength
-    question: How do I read a single combination configuration on an authentication strength?
-  phrasing_ops: 12
-  slug: azure-ad-policies-authenticationstrengthpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.authorizationPolicy API from Microsoft Entra ID (formerly Azure AD) — 1 operation(s) for policies.authorizationpolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Policies.authorization Policy API
-  phrasing_intents:
-  - id: policies.GetAuthorizationPolicy
-    intent: Get the tenant authorization policy
-    question: Who is allowed to invite guests into my Entra tenant?
-  - id: policies.UpdateAuthorizationPolicy
-    intent: Update the tenant authorization policy
-    question: How do I restrict guest invitations to admins only?
-  - id: policies.DeleteAuthorizationPolicy
-    intent: Delete the authorization policy
-    question: Is there a way to delete the authorization policy navigation property?
-  phrasing_ops: 3
-  slug: azure-ad-policies-authorizationpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.claimsMappingPolicy API from Microsoft Entra ID (formerly Azure AD) — 6 operation(s) for policies.claimsmappingpolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Policies.claims Mapping Policy API
-  phrasing_intents:
-  - id: policies.ListClaimsMappingPolicies
-    intent: List claims-mapping policies
-    question: Which claims-mapping policies are defined in our Entra tenant?
-  - id: policies.CreateClaimsMappingPolicies
-    intent: Create a claims-mapping policy
-    question: How do I customize the claims emitted in tokens for an application?
-  - id: policies.GetClaimsMappingPolicies
-    intent: Get a claims-mapping policy
-    question: What does a specific claims-mapping policy's definition look like?
-  - id: policies.UpdateClaimsMappingPolicies
-    intent: Update a claims-mapping policy
-    question: Can I change the claims an existing claims-mapping policy emits?
-  - id: policies.DeleteClaimsMappingPolicies
-    intent: Delete a claims-mapping policy
-    question: How do I remove a claims-mapping policy I no longer use?
-  - id: policies.claimsMappingPolicies.ListAppliesTo
-    intent: List what a claims-mapping policy applies to
-    question: Which service principals is a claims-mapping policy assigned to?
-  - id: policies.claimsMappingPolicies.GetAppliesTo
-    intent: Get one object a claims-mapping policy targets
-    question: How do I check a single directory object that a claims-mapping policy is applied to?
-  - id: policies.claimsMappingPolicies.appliesTo.GetCount-46aa
-    intent: Count objects a claims-mapping policy applies to
-    question: How many apps or service principals use a given claims-mapping policy?
-  phrasing_ops: 9
-  slug: azure-ad-policies-claimsmappingpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.conditionalAccessPolicy API from Microsoft Entra ID (formerly Azure AD) — 4 operation(s) for policies.conditionalaccesspolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Policies.conditional Access Policy API
-  phrasing_intents:
-  - id: policies.ListConditionalAccessPolicies
-    intent: List conditional access policies
-    question: Which conditional access policies are configured in our Microsoft Entra tenant?
-  - id: policies.CreateConditionalAccessPolicies
-    intent: Create a conditional access policy
-    question: How do I require MFA for a set of users with a new conditional access policy?
-  - id: policies.GetConditionalAccessPolicies
-    intent: Get a conditional access policy
-    question: What conditions and grant controls does a specific conditional access policy use?
-  - id: policies.UpdateConditionalAccessPolicies
-    intent: Update a conditional access policy
-    question: Can I switch an existing conditional access policy from report-only to enabled?
-  - id: policies.DeleteConditionalAccessPolicies
-    intent: Delete a conditional access policy
-    question: How do I remove a conditional access policy from the tenant?
-  - id: policies.conditionalAccessPolicies.GetCount-2c66
-    intent: Count conditional access policies
-    question: How many conditional access policies do we have?
-  phrasing_ops: 6
-  slug: azure-ad-policies-conditionalaccesspolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.crossTenantAccessPolicy API from Microsoft Entra ID (formerly Azure AD) — 13 operation(s) for policies.crosstenantaccesspolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Policies.cross Tenant Access Policy API
-  phrasing_intents:
-  - id: policies.GetCrossTenantAccessPolicy
-    intent: View the tenant's cross-tenant access policy
-    question: How do I see my tenant's overall cross-tenant access policy in Microsoft Entra ID?
-  - id: policies.UpdateCrossTenantAccessPolicy
-    intent: Update the top-level cross-tenant access policy
-    question: Can I change which cloud endpoints are allowed for cross-tenant collaboration?
-  - id: policies.DeleteCrossTenantAccessPolicy
-    intent: Delete the cross-tenant access policy object
-    question: Can the whole cross-tenant access policy object be deleted from the policies root?
-  - id: policies.crossTenantAccessPolicy.GetDefault
-    intent: View the default cross-tenant access settings
-    question: What are the default inbound and outbound B2B settings that apply to tenants without a partner config?
-  - id: policies.crossTenantAccessPolicy.UpdateDefault
-    intent: Change default cross-tenant access settings
-    question: How can I block outbound B2B collaboration by default for every external tenant?
-  - id: policies.crossTenantAccessPolicy.DeleteDefault
-    intent: Delete the default cross-tenant configuration
-    question: Can I delete the default configuration object under the cross-tenant access policy?
-  - id: policies.crossTenantAccessPolicy.ListPartners
-    intent: List partner-specific cross-tenant configurations
-    question: Which external tenants have their own partner configuration in our cross-tenant access policy?
-  - id: policies.crossTenantAccessPolicy.CreatePartners
-    intent: Add a partner tenant to cross-tenant access
-    question: How do I set custom B2B settings for one specific external tenant?
-  phrasing_ops: 27
-  slug: azure-ad-policies-crosstenantaccesspolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.deviceRegistrationPolicy API from Microsoft Entra ID (formerly Azure AD) — 1 operation(s) for policies.deviceregistrationpolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Policies.device Registration Policy API
-  phrasing_intents:
-  - id: policies.GetDeviceRegistrationPolicy
-    intent: View the device registration policy
-    question: What is the device quota per user in our Microsoft Entra device registration policy?
-  phrasing_ops: 1
-  slug: azure-ad-policies-deviceregistrationpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.featureRolloutPolicy API from Microsoft Entra ID (formerly Azure AD) — 7 operation(s) for policies.featurerolloutpolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Policies.feature Rollout Policy API
-  phrasing_intents:
-  - id: policies.ListFeatureRolloutPolicies
-    intent: List feature rollout policies
-    question: Which staged rollout policies are set up in my Entra tenant?
-  - id: policies.CreateFeatureRolloutPolicies
-    intent: Create a feature rollout policy
-    question: How do I start a staged rollout of a feature like passthrough authentication to some users?
-  - id: policies.GetFeatureRolloutPolicies
-    intent: Get a feature rollout policy
-    question: What feature and settings does one staged rollout policy have?
-  - id: policies.UpdateFeatureRolloutPolicies
-    intent: Update a feature rollout policy
-    question: How do I turn off an existing staged rollout policy?
-  - id: policies.DeleteFeatureRolloutPolicies
-    intent: Delete a feature rollout policy
-    question: How do I delete a staged rollout policy I'm finished with?
-  - id: policies.featureRolloutPolicies.ListAppliesTo
-    intent: List who a feature rollout applies to
-    question: Which groups or objects is a staged rollout feature enabled for?
-  - id: policies.featureRolloutPolicies.CreateAppliesTo
-    intent: Add a directory object to a feature rollout
-    question: How do I add a group to a staged rollout by posting the directory object?
-  - id: policies.featureRolloutPolicies.appliesTo.DeleteRefDirectoryObject
-    intent: Remove one object from a feature rollout
-    question: How do I take a specific group out of a staged rollout by its ID?
-  phrasing_ops: 13
-  slug: azure-ad-policies-featurerolloutpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.federatedTokenValidationPolicy API from Microsoft Entra ID (formerly Azure AD) — 1 operation(s) for policies.federatedtokenvalidationpolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Policies.federated Token Validation Policy API
-  phrasing_intents:
-  - id: policies.GetFederatedTokenValidationPolicy
-    intent: Get the federated token validation policy
-    question: What is the federated token validation policy set to in my tenant?
-  - id: policies.UpdateFederatedTokenValidationPolicy
-    intent: Update the federated token validation policy
-    question: How do I change which domains are validated for federated tokens?
-  - id: policies.DeleteFederatedTokenValidationPolicy
-    intent: Delete the federated token validation policy
-    question: Can I delete the federated token validation policy altogether?
-  phrasing_ops: 3
-  slug: azure-ad-policies-federatedtokenvalidationpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.homeRealmDiscoveryPolicy API from Microsoft Entra ID (formerly Azure AD) — 6 operation(s) for policies.homerealmdiscoverypolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Policies.home Realm Discovery Policy API
-  phrasing_intents:
-  - id: policies.ListHomeRealmDiscoveryPolicies
-    intent: List home realm discovery policies
-    question: Which home realm discovery policies exist in my tenant?
-  - id: policies.CreateHomeRealmDiscoveryPolicies
-    intent: Create a home realm discovery policy
-    question: How do I create a new home realm discovery policy?
-  - id: policies.GetHomeRealmDiscoveryPolicies
-    intent: Get a home realm discovery policy
-    question: What are the properties and definition of one home realm discovery policy?
-  - id: policies.UpdateHomeRealmDiscoveryPolicies
-    intent: Update a home realm discovery policy
-    question: Can I change the settings of an existing home realm discovery policy?
-  - id: policies.DeleteHomeRealmDiscoveryPolicies
-    intent: Delete a home realm discovery policy
-    question: Can I remove a home realm discovery policy I no longer need?
-  - id: policies.homeRealmDiscoveryPolicies.ListAppliesTo
-    intent: List objects a home realm discovery policy applies to
-    question: Which applications or service principals is a home realm discovery policy assigned to?
-  - id: policies.homeRealmDiscoveryPolicies.GetAppliesTo
-    intent: Get one object a home realm discovery policy applies to
-    question: Can I check a single object that a home realm discovery policy has been applied to?
-  - id: policies.homeRealmDiscoveryPolicies.appliesTo.GetCount-6090
-    intent: Count objects a home realm discovery policy applies to
-    question: How many objects is a home realm discovery policy applied to?
-  phrasing_ops: 9
-  slug: azure-ad-policies-homerealmdiscoverypolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.identitySecurityDefaultsEnforcementPolicy API from Microsoft Entra ID (formerly Azure AD) — 1 operation(s) for policies.identitysecuritydefaultsenforcementpolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Policies.identity Security Defaults Enforcement Policy API
-  phrasing_intents:
-  - id: policies.GetIdentitySecurityDefaultsEnforcementPolicy
-    intent: Check whether security defaults are enabled
-    question: Are security defaults turned on in my Entra tenant?
-  - id: policies.UpdateIdentitySecurityDefaultsEnforcementPolicy
-    intent: Turn security defaults on or off
-    question: How do I enable security defaults for my tenant?
-  - id: policies.DeleteIdentitySecurityDefaultsEnforcementPolicy
-    intent: Delete the security defaults enforcement policy
-    question: Can I delete the security defaults enforcement policy object itself?
-  phrasing_ops: 3
-  slug: azure-ad-policies-identitysecuritydefaultsenforcementpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.ownerlessGroupPolicy API from Microsoft Entra ID (formerly Azure AD) — 1 operation(s) for policies.ownerlessgrouppolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Policies.ownerless Group Policy API
-  phrasing_intents:
-  - id: policies.GetOwnerlessGroupPolicy
-    intent: View the tenant's ownerless group policy
-    question: What is our current policy for Microsoft 365 groups that have no owner?
-  - id: policies.UpdateOwnerlessGroupPolicy
-    intent: Create or update the ownerless group policy
-    question: How do I set up notifications asking members to take ownership of groups that lost their owner?
-  phrasing_ops: 2
-  slug: azure-ad-policies-ownerlessgrouppolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.permissionGrantPolicy API from Microsoft Entra ID (formerly Azure AD) — 9 operation(s) for policies.permissiongrantpolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Policies.permission Grant Policy API
-  phrasing_intents:
-  - id: policies.ListPermissionGrantPolicies
-    intent: List permission grant policies
-    question: Which permission grant policies control app consent in my tenant?
-  - id: policies.CreatePermissionGrantPolicies
-    intent: Create a permission grant policy
-    question: How do I define a custom policy for when users may consent to apps?
-  - id: policies.GetPermissionGrantPolicies
-    intent: Get a permission grant policy
-    question: What conditions does a particular consent policy include and exclude?
-  - id: policies.UpdatePermissionGrantPolicies
-    intent: Update a permission grant policy
-    question: How do I replace the include and exclude conditions on an existing consent policy in one update?
-  - id: policies.DeletePermissionGrantPolicies
-    intent: Delete a permission grant policy
-    question: Can I remove a custom consent policy I no longer need?
-  - id: policies.permissionGrantPolicies.ListExcludes
-    intent: List a consent policy's exclude conditions
-    question: Which condition sets are excluded from a permission grant policy?
-  - id: policies.permissionGrantPolicies.CreateExcludes
-    intent: Add an exclude condition to a consent policy
-    question: How do I exclude a specific client app from a permission grant policy?
-  - id: policies.permissionGrantPolicies.GetExcludes
-    intent: Get one exclude condition set of a policy
-    question: What exactly does a single exclusion rule in a consent policy match?
-  phrasing_ops: 18
-  slug: azure-ad-policies-permissiongrantpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.policyRoot API from Microsoft Entra ID (formerly Azure AD) — 1 operation(s) for policies.policyroot.
-  name: Microsoft Entra ID (formerly Azure AD) Policies.policy Root API
-  phrasing_intents:
-  - id: policies.policyRoot.GetPolicyRoot
-    intent: Get the tenant's policy root
-    question: What policies are configured in my Microsoft Entra tenant overall?
-  - id: policies.policyRoot.UpdatePolicyRoot
-    intent: Update the tenant's policy root
-    question: How do I update the policy root to change the authorization policy?
-  phrasing_ops: 2
-  slug: azure-ad-policies-policyroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.tenantAppManagementPolicy API from Microsoft Entra ID (formerly Azure AD) — 1 operation(s) for policies.tenantappmanagementpolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Policies.tenant App Management Policy API
-  phrasing_intents:
-  - id: policies.GetDefaultAppManagementPolicy
-    intent: Get the tenant default app management policy
-    question: What credential restrictions does my tenant enforce on apps by default?
-  - id: policies.UpdateDefaultAppManagementPolicy
-    intent: Update the tenant default app management policy
-    question: How do I turn on tenant-wide restrictions for app secrets and certificates?
-  - id: policies.DeleteDefaultAppManagementPolicy
-    intent: Delete the tenant default app management policy
-    question: Can I delete the tenant-wide default app management policy?
-  phrasing_ops: 3
-  slug: azure-ad-policies-tenantappmanagementpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.tokenIssuancePolicy API from Microsoft Entra ID (formerly Azure AD) — 6 operation(s) for policies.tokenissuancepolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Policies.token Issuance Policy API
-  phrasing_intents:
-  - id: policies.ListTokenIssuancePolicies
-    intent: List token issuance policies
-    question: Which token issuance policies are defined in my tenant?
-  - id: policies.CreateTokenIssuancePolicies
-    intent: Create a token issuance policy
-    question: How do I define a new policy that controls the SAML tokens Entra ID issues?
-  - id: policies.GetTokenIssuancePolicies
-    intent: Get a token issuance policy
-    question: What SAML token characteristics does one specific token issuance policy define?
-  - id: policies.UpdateTokenIssuancePolicies
-    intent: Update a token issuance policy
-    question: How do I change the settings of an existing token issuance policy?
-  - id: policies.DeleteTokenIssuancePolicies
-    intent: Delete a token issuance policy
-    question: Can I remove a token issuance policy we no longer use?
-  - id: policies.tokenIssuancePolicies.ListAppliesTo
-    intent: List apps a token issuance policy applies to
-    question: Which applications is a given token issuance policy assigned to?
-  - id: policies.tokenIssuancePolicies.GetAppliesTo
-    intent: Get one object a token policy applies to
-    question: Is a specific application among the objects a token issuance policy is applied to?
-  - id: policies.tokenIssuancePolicies.appliesTo.GetCount-e7f9
-    intent: Count objects a token issuance policy covers
-    question: How many applications is one token issuance policy applied to?
-  phrasing_ops: 9
-  slug: azure-ad-policies-tokenissuancepolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.tokenLifetimePolicy API from Microsoft Entra ID (formerly Azure AD) — 6 operation(s) for policies.tokenlifetimepolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Policies.token Lifetime Policy API
-  phrasing_intents:
-  - id: policies.ListTokenLifetimePolicies
-    intent: List token lifetime policies
-    question: What token lifetime policies are defined in my tenant?
-  - id: policies.CreateTokenLifetimePolicies
-    intent: Create a token lifetime policy
-    question: How do I create a policy that shortens access token lifetime?
-  - id: policies.GetTokenLifetimePolicies
-    intent: Get a token lifetime policy
-    question: What token lifetime does a particular policy define?
-  - id: policies.UpdateTokenLifetimePolicies
-    intent: Update a token lifetime policy
-    question: How do I change the lifetime set in an existing token lifetime policy?
-  - id: policies.DeleteTokenLifetimePolicies
-    intent: Delete a token lifetime policy
-    question: How do I remove a token lifetime policy we no longer want?
-  - id: policies.tokenLifetimePolicies.ListAppliesTo
-    intent: List apps a token lifetime policy applies to
-    question: Which applications or service principals is a token lifetime policy applied to?
-  - id: policies.tokenLifetimePolicies.GetAppliesTo
-    intent: Get one object a token lifetime policy applies to
-    question: Is a specific application covered by a given token lifetime policy?
-  - id: policies.tokenLifetimePolicies.appliesTo.GetCount-3209
-    intent: Count objects a token lifetime policy applies to
-    question: How many apps is a token lifetime policy applied to?
-  phrasing_ops: 9
-  slug: azure-ad-policies-tokenlifetimepolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.unifiedRoleManagementPolicy API from Microsoft Entra ID (formerly Azure AD) — 9 operation(s) for policies.unifiedrolemanagementpolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Policies.unified Role Management Policy API
-  phrasing_intents:
-  - id: policies.ListRoleManagementPolicies
-    intent: List PIM role management policies
-    question: Which PIM policies apply to Microsoft Entra roles or group membership in my tenant?
-  - id: policies.CreateRoleManagementPolicies
-    intent: Create a role management policy
-    question: Is it possible to add a new role management policy for a scope?
-  - id: policies.GetRoleManagementPolicies
-    intent: Get one role management policy
-    question: What are the details of a specific PIM role management policy?
-  - id: policies.UpdateRoleManagementPolicies
-    intent: Update a role management policy
-    question: How do I rename or re-describe an existing PIM policy?
-  - id: policies.DeleteRoleManagementPolicies
-    intent: Delete a role management policy
-    question: Can I delete a role management policy I created?
-  - id: policies.roleManagementPolicies.ListEffectiveRules
-    intent: List a policy's effective rules
-    question: Which approval and expiration rules actually take effect after inherited tenant-wide rules are applied?
-  - id: policies.roleManagementPolicies.CreateEffectiveRules
-    intent: Add an effective rule to a policy
-    question: Can I create an effective rule entry on a role management policy?
-  - id: policies.roleManagementPolicies.GetEffectiveRules
-    intent: Get one effective rule of a policy
-    question: What is the effective, inheritance-evaluated value of one specific rule on a PIM policy?
-  phrasing_ops: 18
-  slug: azure-ad-policies-unifiedrolemanagementpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.unifiedRoleManagementPolicyAssignment API from Microsoft Entra ID (formerly Azure AD) — 4 operation(s) for policies.unifiedrolemanagementpolicyassignment.
-  name: Microsoft Entra ID (formerly Azure AD) Policies.unified Role Management Policy Assignment API
-  phrasing_intents:
-  - id: policies.ListRoleManagementPolicyAssignments
-    intent: List PIM role management policy assignments
-    question: Which role management policies are assigned to Entra roles and groups in PIM?
-  - id: policies.CreateRoleManagementPolicyAssignments
-    intent: Create a role management policy assignment
-    question: Can I link a role management policy to a role definition at a given scope?
-  - id: policies.GetRoleManagementPolicyAssignments
-    intent: Get a PIM role management policy assignment
-    question: What are the details of one PIM policy assignment for a role or group?
-  - id: policies.UpdateRoleManagementPolicyAssignments
-    intent: Update a role management policy assignment
-    question: Can I point an existing PIM policy assignment at a different policy?
-  - id: policies.DeleteRoleManagementPolicyAssignments
-    intent: Delete a role management policy assignment
-    question: Can I remove a PIM policy assignment from a role?
-  - id: policies.roleManagementPolicyAssignments.GetPolicy
-    intent: Get the policy behind a PIM policy assignment
-    question: Which role management policy and rules does a PIM assignment actually enforce?
-  - id: policies.roleManagementPolicyAssignments.GetCount-8d94
-    intent: Count role management policy assignments
-    question: How many role management policy assignments exist in PIM?
-  phrasing_ops: 7
-  slug: azure-ad-policies-unifiedrolemanagementpolicyassignment-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The roleManagement.rbacApplication API from Microsoft Entra ID (formerly Azure AD) — 150 operation(s) for rolemanagement.rbacapplication.
-  name: Microsoft Entra ID (formerly Azure AD) Role Management.rbac Application API
-  phrasing_intents:
-  - id: roleManagement.GetDirectory
-    intent: Get the directory role management container
-    question: What does the role management directory container expose in Entra ID?
-  - id: roleManagement.UpdateDirectory
-    intent: Update the directory role management container
-    question: Can I patch the directory RBAC provider object itself rather than one role?
-  - id: roleManagement.DeleteDirectory
-    intent: Delete the directory role management container
-    question: Is it possible to delete the whole directory RBAC provider navigation property?
-  - id: roleManagement.directory.ListResourceNamespaces
-    intent: List directory resource namespaces
-    question: Which resource namespaces exist for directory role permissions?
-  - id: roleManagement.directory.CreateResourceNamespaces
-    intent: Create a directory resource namespace
-    question: Can I add a new resource namespace to the directory RBAC provider?
-  - id: roleManagement.directory.GetResourceNamespaces
-    intent: Get a directory resource namespace
-    question: How can I look up a single directory resource namespace by its ID?
-  - id: roleManagement.directory.UpdateResourceNamespaces
-    intent: Update a directory resource namespace
-    question: Can I rename a directory resource namespace?
-  - id: roleManagement.directory.DeleteResourceNamespaces
-    intent: Delete a directory resource namespace
-    question: Can I remove a resource namespace from the directory RBAC provider?
-  phrasing_ops: 111
-  slug: azure-ad-rolemanagement-rbacapplication-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.appManagementPolicy API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for serviceprincipals.appmanagementpolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Service Principals.app Management Policy API
-  phrasing_intents:
-  - id: servicePrincipals.ListAppManagementPolicies
-    intent: List app management policies on a service principal
-    question: Which app management policies are applied to a particular service principal?
-  - id: servicePrincipals.GetAppManagementPolicies
-    intent: Get one app management policy on a service principal
-    question: Can I read a specific app management policy through the service principal it applies to?
-  - id: servicePrincipals.appManagementPolicies.GetCount-5cee
-    intent: Count app management policies on a service principal
-    question: How many app management policies apply to a service principal?
-  phrasing_ops: 3
-  slug: azure-ad-serviceprincipals-appmanagementpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.appRoleAssignment API from Microsoft Entra ID (formerly Azure AD) — 6 operation(s) for serviceprincipals.approleassignment.
-  name: Microsoft Entra ID (formerly Azure AD) Service Principals.app Role Assignment API
-  phrasing_intents:
-  - id: servicePrincipals.ListAppRoleAssignedTo
-    intent: List who has been granted an app's roles
-    question: Which users, groups and apps have been granted roles on my API's service principal?
-  - id: servicePrincipals.CreateAppRoleAssignedTo
-    intent: Grant a user, group or app a role on a resource app
-    question: How do I give a user or group an app role on an enterprise application?
-  - id: servicePrincipals.GetAppRoleAssignedTo
-    intent: Get one grant of a resource app's role
-    question: Who received a specific role assignment on my resource app, and which role was it?
-  - id: servicePrincipals.UpdateAppRoleAssignedTo
-    intent: Update a role grant on a resource app
-    question: Can I change which role a user holds on my resource app without deleting the grant?
-  - id: servicePrincipals.DeleteAppRoleAssignedTo
-    intent: Revoke a user, group or app's role on a resource app
-    question: How do I remove a user's access to an enterprise application?
-  - id: servicePrincipals.appRoleAssignedTo.GetCount-705c
-    intent: Count grants of a resource app's roles
-    question: How many users, groups and apps have been granted roles on my resource app?
-  - id: servicePrincipals.ListAppRoleAssignments
-    intent: List app roles a service principal holds
-    question: Which application permissions has a client app's service principal been granted on other APIs?
-  - id: servicePrincipals.CreateAppRoleAssignments
-    intent: Grant an application permission to a client app
-    question: How do I grant an application permission to a client app's service principal?
-  phrasing_ops: 12
-  slug: azure-ad-serviceprincipals-approleassignment-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.claimsMappingPolicy API from Microsoft Entra ID (formerly Azure AD) — 4 operation(s) for serviceprincipals.claimsmappingpolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Service Principals.claims Mapping Policy API
-  phrasing_intents:
-  - id: servicePrincipals.ListClaimsMappingPolicies
-    intent: List claims mapping policies on a service principal
-    question: Which claims mapping policies are assigned to this service principal?
-  - id: servicePrincipals.claimsMappingPolicies.DeleteRefClaimsMappingPolicy
-    intent: Unassign a claims mapping policy by id
-    question: How do I remove a specific claims mapping policy from a service principal using the policy id in the path?
-  - id: servicePrincipals.claimsMappingPolicies.GetCount-832a
-    intent: Count claims mapping policies on a service principal
-    question: How many claims mapping policies are assigned to one service principal?
-  - id: servicePrincipals.ListRefClaimsMappingPolicies
-    intent: List claims mapping policy references
-    question: Can I get just the references (@odata.id links) for claims mapping policies on a service principal?
-  - id: servicePrincipals.CreateRefClaimsMappingPolicies
-    intent: Assign a claims mapping policy to a service principal
-    question: How do I assign a claims mapping policy to an enterprise app?
-  - id: servicePrincipals.DeleteRefClaimsMappingPolicies
-    intent: Unassign a claims mapping policy by reference
-    question: Can I remove a claims mapping policy by passing its @id reference as a query parameter?
-  phrasing_ops: 6
-  slug: azure-ad-serviceprincipals-claimsmappingpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.delegatedPermissionClassification API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for serviceprincipals.delegatedpermissionclassification.
-  name: Microsoft Entra ID (formerly Azure AD) Service Principals.delegated Permission Classification API
-  phrasing_intents:
-  - id: servicePrincipals.ListDelegatedPermissionClassifications
-    intent: List delegated permission classifications
-    question: Which delegated permissions exposed by my API have been classified?
-  - id: servicePrincipals.CreateDelegatedPermissionClassifications
-    intent: Classify a delegated permission
-    question: How do I classify a delegated permission as low impact?
-  - id: servicePrincipals.GetDelegatedPermissionClassifications
-    intent: Get a delegated permission classification
-    question: Can I read a single delegated permission classification?
-  - id: servicePrincipals.UpdateDelegatedPermissionClassifications
-    intent: Update a delegated permission classification
-    question: Can I change a delegated permission's classification after setting it?
-  - id: servicePrincipals.DeleteDelegatedPermissionClassifications
-    intent: Remove a delegated permission classification
-    question: How do I remove a classification from a delegated permission?
-  - id: servicePrincipals.delegatedPermissionClassifications.GetCount-31f9
-    intent: Count delegated permission classifications
-    question: How many delegated permission classifications does a service principal have?
-  phrasing_ops: 6
-  slug: azure-ad-serviceprincipals-delegatedpermissionclassification-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.directoryObject API from Microsoft Entra ID (formerly Azure AD) — 64 operation(s) for serviceprincipals.directoryobject.
-  name: Microsoft Entra ID (formerly Azure AD) Service Principals.directory Object API
-  phrasing_intents:
-  - id: servicePrincipals.ListCreatedObjects
-    intent: List objects a service principal created
-    question: Which directory objects were created by a particular service principal?
-  - id: servicePrincipals.GetCreatedObjects
-    intent: Get one object a service principal created
-    question: What are the details of a single object that a service principal created?
-  - id: servicePrincipals.createdObjects.GetCount-0714
-    intent: Count objects a service principal created
-    question: How many directory objects has a given service principal created?
-  - id: servicePrincipals.ListMemberOf
-    intent: List a service principal's direct memberships
-    question: Which groups and directory roles is a service principal directly a member of?
-  - id: servicePrincipals.GetMemberOf
-    intent: Get one direct membership of a service principal
-    question: Can I fetch a single group or role that a service principal is directly a member of?
-  - id: servicePrincipals.memberOf.GetCount-be11
-    intent: Count a service principal's direct memberships
-    question: How many groups and roles is a service principal directly a member of?
-  - id: servicePrincipals.ListOwnedObjects
-    intent: List objects a service principal owns
-    question: Which applications, groups or other objects does a service principal own?
-  - id: servicePrincipals.GetOwnedObjects
-    intent: Get one object a service principal owns
-    question: Can I fetch a single owned object by id for a service principal?
-  phrasing_ops: 18
-  slug: azure-ad-serviceprincipals-directoryobject-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.endpoint API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for serviceprincipals.endpoint.
-  name: Microsoft Entra ID (formerly Azure AD) Service Principals.endpoint API
-  phrasing_intents:
-  - id: servicePrincipals.ListEndpoints
-    intent: List a service principal's endpoints
-    question: Which endpoints are registered on a given service principal?
-  - id: servicePrincipals.CreateEndpoints
-    intent: Add an endpoint to a service principal
-    question: How do I register a new endpoint URI on a service principal?
-  - id: servicePrincipals.GetEndpoints
-    intent: Get one service principal endpoint
-    question: What URI and capability does a specific service principal endpoint have?
-  - id: servicePrincipals.UpdateEndpoints
-    intent: Update a service principal endpoint
-    question: How do I change the URI of an existing service principal endpoint?
-  - id: servicePrincipals.DeleteEndpoints
-    intent: Remove an endpoint from a service principal
-    question: How do I delete an endpoint from a service principal?
-  - id: servicePrincipals.endpoints.GetCount-c0e0
-    intent: Count a service principal's endpoints
-    question: How many endpoints does a given service principal have?
-  phrasing_ops: 6
-  slug: azure-ad-serviceprincipals-endpoint-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.federatedIdentityCredential API from Microsoft Entra ID (formerly Azure AD) — 4 operation(s) for serviceprincipals.federatedidentitycredential.
-  name: Microsoft Entra ID (formerly Azure AD) Service Principals.federated Identity Credential API
-  phrasing_intents:
-  - id: servicePrincipals.ListFederatedIdentityCredentials
-    intent: List a service principal's federated credentials
-    question: Which federated identity credentials are configured on a managed identity's service principal?
-  - id: servicePrincipals.CreateFederatedIdentityCredentials
-    intent: Add a federated credential to a service principal
-    question: How do I let an external CI pipeline or workload sign in as a managed identity without a secret?
-  - id: servicePrincipals.GetFederatedIdentityCredentials
-    intent: Get a federated credential by ID
-    question: What issuer and subject does a specific federated credential on a service principal trust?
-  - id: servicePrincipals.UpdateFederatedIdentityCredentials
-    intent: Update a federated credential by ID
-    question: Can I change the subject on an existing federated credential using its ID?
-  - id: servicePrincipals.DeleteFederatedIdentityCredentials
-    intent: Delete a federated credential by ID
-    question: How do I revoke a workload's federated trust on a service principal using the credential ID?
-  - id: servicePrincipals.federatedIdentityCredentials.GetByName
-    intent: Get a federated credential by name
-    question: Can I look up a federated identity credential on a service principal by its name instead of its ID?
-  - id: servicePrincipals.federatedIdentityCredentials.UpdateByName
-    intent: Update a federated credential by name
-    question: Can I update a federated identity credential by addressing it with its name?
-  - id: servicePrincipals.federatedIdentityCredentials.DeleteByName
-    intent: Delete a federated credential by name
-    question: Can I delete a federated identity credential by its name rather than its ID?
-  phrasing_ops: 9
-  slug: azure-ad-serviceprincipals-federatedidentitycredential-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.homeRealmDiscoveryPolicy API from Microsoft Entra ID (formerly Azure AD) — 4 operation(s) for serviceprincipals.homerealmdiscoverypolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Service Principals.home Realm Discovery Policy API
-  phrasing_intents:
-  - id: servicePrincipals.ListHomeRealmDiscoveryPolicies
-    intent: List home realm discovery policies on an app
-    question: Which home realm discovery policies are assigned to a service principal?
-  - id: servicePrincipals.homeRealmDiscoveryPolicies.DeleteRefHomeRealmDiscoveryPolicy
-    intent: Remove an HRD policy from an app by policy ID
-    question: How do I unassign a specific home realm discovery policy from a service principal by its ID?
-  - id: servicePrincipals.homeRealmDiscoveryPolicies.GetCount-d161
-    intent: Count HRD policies on a service principal
-    question: How many home realm discovery policies are assigned to one service principal?
-  - id: servicePrincipals.ListRefHomeRealmDiscoveryPolicies
-    intent: List references to an app's HRD policies
-    question: Can I get just the $ref links of HRD policies assigned to a service principal?
-  - id: servicePrincipals.CreateRefHomeRealmDiscoveryPolicies
-    intent: Assign an HRD policy to a service principal
-    question: How do I assign a home realm discovery policy to an enterprise app?
-  - id: servicePrincipals.DeleteRefHomeRealmDiscoveryPolicies
-    intent: Remove an HRD policy from an app by reference
-    question: How do I unassign an HRD policy from a service principal using its @id reference?
-  phrasing_ops: 6
-  slug: azure-ad-serviceprincipals-homerealmdiscoverypolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.oAuth2PermissionGrant API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for serviceprincipals.oauth2permissiongrant.
-  name: Microsoft Entra ID (formerly Azure AD) Service Principals.o Auth2 Permission Grant API
-  phrasing_intents:
-  - id: servicePrincipals.ListOauth2PermissionGrants
-    intent: List delegated permission grants for an app
-    question: Which delegated permissions have users or admins consented to for a client app?
-  - id: servicePrincipals.GetOauth2PermissionGrants
-    intent: Get one delegated permission grant for an app
-    question: How do I read a single OAuth2 permission grant on a service principal?
-  - id: servicePrincipals.oauth2PermissionGrants.GetCount-f9dc
-    intent: Count delegated permission grants for an app
-    question: How many delegated permission grants does a service principal have?
-  phrasing_ops: 3
-  slug: azure-ad-serviceprincipals-oauth2permissiongrant-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.remoteDesktopSecurityConfiguration API from Microsoft Entra ID (formerly Azure AD) — 7 operation(s) for serviceprincipals.remotedesktopsecurityconfiguration.
-  name: Microsoft Entra ID (formerly Azure AD) Service Principals.remote Desktop Security Configuration API
-  phrasing_intents:
-  - id: servicePrincipals.GetRemoteDesktopSecurityConfiguration
-    intent: View an app's Remote Desktop security configuration
-    question: Is Entra ID authentication for Remote Desktop turned on for this service principal?
-  - id: servicePrincipals.UpdateRemoteDesktopSecurityConfiguration
-    intent: Enable or disable Entra RDP auth on an app
-    question: How do I turn on Microsoft Entra ID authentication for Remote Desktop Protocol?
-  - id: servicePrincipals.DeleteRemoteDesktopSecurityConfiguration
-    intent: Remove an app's Remote Desktop security configuration
-    question: What happens to RDP sign-in if I delete the remote desktop security configuration?
-  - id: servicePrincipals.remoteDesktopSecurityConfiguration.ListApprovedClientApps
-    intent: List approved Remote Desktop client apps
-    question: Which client apps are approved for Remote Desktop connections on this app?
-  - id: servicePrincipals.remoteDesktopSecurityConfiguration.CreateApprovedClientApps
-    intent: Approve a client app for Remote Desktop
-    question: How do I add a new approved client app to the RDP security configuration?
-  - id: servicePrincipals.remoteDesktopSecurityConfiguration.GetApprovedClientApps
-    intent: Get one approved Remote Desktop client app
-    question: What are the details of a specific approved RDP client app?
-  - id: servicePrincipals.remoteDesktopSecurityConfiguration.UpdateApprovedClientApps
-    intent: Rename an approved Remote Desktop client app
-    question: Can I change the display name of an approved RDP client app?
-  - id: servicePrincipals.remoteDesktopSecurityConfiguration.DeleteApprovedClientApps
-    intent: Revoke an approved Remote Desktop client app
-    question: How do I stop a client app from being approved for RDP?
-  phrasing_ops: 15
-  slug: azure-ad-serviceprincipals-remotedesktopsecurityconfiguration-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.servicePrincipal.Actions API from Microsoft Entra ID (formerly Azure AD) — 13 operation(s) for serviceprincipals.serviceprincipal.actions.
-  name: Microsoft Entra ID (formerly Azure AD) Service Principals.service Principal.Actions API
-  slug: azure-ad-serviceprincipals-serviceprincipal-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.servicePrincipal API from Microsoft Entra ID (formerly Azure AD) — 4 operation(s) for serviceprincipals.serviceprincipal.
-  name: Microsoft Entra ID (formerly Azure AD) Service Principals.service Principal API
-  phrasing_intents:
-  - id: servicePrincipals.servicePrincipal.ListServicePrincipal
-    intent: List service principals
-    question: Which enterprise apps and service principals exist in my tenant?
-  - id: servicePrincipals.servicePrincipal.CreateServicePrincipal
-    intent: Create a service principal
-    question: How do I create a service principal for an app registration?
-  - id: servicePrincipals.servicePrincipal.GetServicePrincipal
-    intent: Get a service principal by object ID
-    question: How can I read a service principal when I have its object ID?
-  - id: servicePrincipals.servicePrincipal.UpdateServicePrincipal
-    intent: Upsert a service principal by object ID
-    question: How do I update a service principal's settings given its object ID?
-  - id: servicePrincipals.servicePrincipal.DeleteServicePrincipal
-    intent: Delete a service principal by object ID
-    question: Can I delete an enterprise app's service principal using its object ID?
-  - id: servicePrincipals.servicePrincipal.GetServicePrincipalByAppId
-    intent: Get a service principal by its app ID
-    question: Can I look up a service principal using the application (client) ID instead of the object ID?
-  - id: servicePrincipals.servicePrincipal.UpdateServicePrincipalByAppId
-    intent: Upsert a service principal by its app ID
-    question: Can I create a service principal if missing, or update it, addressed by appId?
-  - id: servicePrincipals.servicePrincipal.DeleteServicePrincipalByAppId
-    intent: Delete a service principal by its app ID
-    question: Can I delete a service principal knowing only its application client ID?
-  phrasing_ops: 9
-  slug: azure-ad-serviceprincipals-serviceprincipal-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.servicePrincipal.Functions API from Microsoft Entra ID (formerly Azure AD) — 1 operation(s) for serviceprincipals.serviceprincipal.functions.
-  name: Microsoft Entra ID (formerly Azure AD) Service Principals.service Principal.Functions API
-  slug: azure-ad-serviceprincipals-serviceprincipal-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.synchronization API from Microsoft Entra ID (formerly Azure AD) — 34 operation(s) for serviceprincipals.synchronization.
-  name: Microsoft Entra ID (formerly Azure AD) Service Principals.synchronization API
-  phrasing_intents:
-  - id: servicePrincipals.GetSynchronization
-    intent: Get an app's provisioning synchronization setup
-    question: What does the overall provisioning synchronization resource look like for one enterprise app?
-  - id: servicePrincipals.SetSynchronization
-    intent: Replace an app's whole synchronization resource
-    question: Can I overwrite a service principal's entire synchronization resource in a single PUT?
-  - id: servicePrincipals.DeleteSynchronization
-    intent: Remove an app's entire synchronization resource
-    question: How do I tear down all provisioning synchronization for an enterprise app?
-  - id: servicePrincipals.synchronization.ListJobs
-    intent: List an app's provisioning sync jobs
-    question: Which provisioning synchronization jobs exist for an enterprise app?
-  - id: servicePrincipals.synchronization.CreateJobs
-    intent: Create a provisioning sync job for an app
-    question: How do I set up a new user provisioning job for an enterprise app?
-  - id: servicePrincipals.synchronization.GetJobs
-    intent: Get one provisioning sync job
-    question: What is the current status and schedule of a specific provisioning job?
-  - id: servicePrincipals.synchronization.UpdateJobs
-    intent: Update a provisioning sync job's settings
-    question: Can I change the run schedule of an existing provisioning job?
-  - id: servicePrincipals.synchronization.DeleteJobs
-    intent: Stop and delete a provisioning sync job
-    question: What happens to already-synced accounts when I delete a provisioning job?
-  phrasing_ops: 41
-  slug: azure-ad-serviceprincipals-synchronization-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.tokenIssuancePolicy API from Microsoft Entra ID (formerly Azure AD) — 4 operation(s) for serviceprincipals.tokenissuancepolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Service Principals.token Issuance Policy API
-  phrasing_intents:
-  - id: servicePrincipals.ListTokenIssuancePolicies
-    intent: List a service principal's token issuance policies
-    question: Which token issuance policies are assigned to a service principal?
-  - id: servicePrincipals.tokenIssuancePolicies.DeleteRefTokenIssuancePolicy
-    intent: Unassign a token issuance policy by its ID
-    question: Can I unassign a specific token issuance policy from a service principal using the policy ID in the path?
-  - id: servicePrincipals.tokenIssuancePolicies.GetCount-578b
-    intent: Count a service principal's token issuance policies
-    question: How many token issuance policies are assigned to a service principal?
-  - id: servicePrincipals.ListRefTokenIssuancePolicies
-    intent: List token issuance policy references
-    question: Can I get just the reference links of the token issuance policies on a service principal?
-  - id: servicePrincipals.CreateRefTokenIssuancePolicies
-    intent: Assign a token issuance policy to a service principal
-    question: How do I apply a token issuance policy to an enterprise app's service principal?
-  - id: servicePrincipals.DeleteRefTokenIssuancePolicies
-    intent: Unassign a token issuance policy by @id reference
-    question: Can I remove a token issuance policy link by passing its reference as an @id query value?
-  phrasing_ops: 6
-  slug: azure-ad-serviceprincipals-tokenissuancepolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.tokenLifetimePolicy API from Microsoft Entra ID (formerly Azure AD) — 4 operation(s) for serviceprincipals.tokenlifetimepolicy.
-  name: Microsoft Entra ID (formerly Azure AD) Service Principals.token Lifetime Policy API
-  phrasing_intents:
-  - id: servicePrincipals.ListTokenLifetimePolicies
-    intent: List token lifetime policies on a service principal
-    question: Which token lifetime policy is assigned to an enterprise app's service principal?
-  - id: servicePrincipals.tokenLifetimePolicies.DeleteRefTokenLifetimePolicy
-    intent: Unassign a token lifetime policy by id
-    question: How do I remove a specific token lifetime policy from a service principal?
-  - id: servicePrincipals.tokenLifetimePolicies.GetCount-4121
-    intent: Count token lifetime policies on a service principal
-    question: Does this service principal have a token lifetime policy, going by the count?
-  - id: servicePrincipals.ListRefTokenLifetimePolicies
-    intent: List token lifetime policy references
-    question: Can I get just the reference link of a service principal's token lifetime policy?
-  - id: servicePrincipals.CreateRefTokenLifetimePolicies
-    intent: Assign a token lifetime policy to a service principal
-    question: How do I apply a token lifetime policy to a service principal?
-  - id: servicePrincipals.DeleteRefTokenLifetimePolicies
-    intent: Unassign a token lifetime policy by reference query
-    question: Can I remove a token lifetime policy from a service principal by passing its @id as a query parameter?
-  phrasing_ops: 6
-  slug: azure-ad-serviceprincipals-tokenlifetimepolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.agreementAcceptance API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for users.agreementacceptance.
-  name: Microsoft Entra ID (formerly Azure AD) Users.agreement Acceptance API
-  phrasing_intents:
-  - id: users.ListAgreementAcceptances
-    intent: List a user's terms of use acceptances
-    question: Which terms of use agreements has a user accepted or declined?
-  - id: users.GetAgreementAcceptances
-    intent: Get one terms of use acceptance for a user
-    question: How do I read a single agreement acceptance record for a user?
-  - id: users.agreementAcceptances.GetCount-b659
-    intent: Count a user's terms of use acceptances
-    question: How many terms of use acceptances does a user have on record?
-  phrasing_ops: 3
-  slug: azure-ad-users-agreementacceptance-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.appRoleAssignment API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for users.approleassignment.
-  name: Microsoft Entra ID (formerly Azure AD) Users.app Role Assignment API
-  phrasing_intents:
-  - id: users.ListAppRoleAssignments
-    intent: List a user's app role assignments
-    question: Which application roles has a particular user been granted?
-  - id: users.CreateAppRoleAssignments
-    intent: Assign an app role to a user
-    question: How do I give a user a specific role in an enterprise application?
-  - id: users.GetAppRoleAssignments
-    intent: Get one of a user's app role assignments
-    question: How do I read the details of one specific app role assignment for a user?
-  - id: users.UpdateAppRoleAssignments
-    intent: Update a user's app role assignment
-    question: Can I change the role on an existing app role assignment for a user?
-  - id: users.DeleteAppRoleAssignments
-    intent: Remove an app role from a user
-    question: How do I revoke a user's access to an application role?
-  - id: users.appRoleAssignments.GetCount-d180
-    intent: Count a user's app role assignments
-    question: How many applications is a user assigned to?
-  phrasing_ops: 6
-  slug: azure-ad-users-approleassignment-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.authentication API from Microsoft Entra ID (formerly Azure AD) — 44 operation(s) for users.authentication.
-  name: Microsoft Entra ID (formerly Azure AD) Users.authentication API
-  phrasing_intents:
-  - id: users.GetAuthentication
-    intent: Get a user's authentication root
-    question: Where do I see the authentication object that holds all of a user's sign-in method collections?
-  - id: users.UpdateAuthentication
-    intent: Update a user's authentication root
-    question: Can I patch the authentication object on a user to replace several method collections at once?
-  - id: users.DeleteAuthentication
-    intent: Delete a user's authentication root
-    question: Is it possible to delete the whole authentication navigation property on a user?
-  - id: users.authentication.ListEmailMethods
-    intent: List a user's email authentication methods
-    question: Which email address has a user registered for self-service password reset?
-  - id: users.authentication.CreateEmailMethods
-    intent: Register an email authentication method
-    question: How do I add a password reset email address to a user in Entra ID?
-  - id: users.authentication.GetEmailMethods
-    intent: Get one email authentication method
-    question: What email address is stored on a specific email authentication method for a user?
-  - id: users.authentication.UpdateEmailMethods
-    intent: Change a user's authentication email address
-    question: Can I change the email address on an existing email authentication method for a user?
-  - id: users.authentication.DeleteEmailMethods
-    intent: Remove a user's email authentication method
-    question: How do I remove a user's password reset email address?
-  phrasing_ops: 64
-  slug: azure-ad-users-authentication-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.directoryObject API from Microsoft Entra ID (formerly Azure AD) — 84 operation(s) for users.directoryobject.
-  name: Microsoft Entra ID (formerly Azure AD) Users.directory Object API
-  phrasing_intents:
-  - id: users.ListCreatedObjects
-    intent: List directory objects a user created
-    question: Which directory objects did a particular user create?
-  - id: users.GetCreatedObjects
-    intent: Get one object a user created
-    question: How do I look up a single object from a user's created objects?
-  - id: users.createdObjects.GetCount-c0ed
-    intent: Count the objects a user created
-    question: How many directory objects has a given user created?
-  - id: users.ListDirectReports
-    intent: List a user's direct reports
-    question: Who reports directly to a given user or agent user?
-  - id: users.GetDirectReports
-    intent: Get one direct report of a user
-    question: How do I fetch a single person from someone's direct reports?
-  - id: users.directReports.GetCount-0678
-    intent: Count a user's direct reports
-    question: How many direct reports does a manager have?
-  - id: users.GetManager
-    intent: Get a user's manager
-    question: Who is a given user's or agent user's manager?
-  - id: users.GetRefManager
-    intent: Get a reference to a user's manager
-    question: How do I get just the reference link to someone's manager instead of the full object?
-  phrasing_ops: 34
-  slug: azure-ad-users-directoryobject-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.extension API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for users.extension.
-  name: Microsoft Entra ID (formerly Azure AD) Users.extension API
-  phrasing_intents:
-  - id: users.ListExtensions
-    intent: List open extensions on a user
-    question: What custom open extensions have been stored on a user's profile?
-  - id: users.CreateExtensions
-    intent: Add an open extension to a user
-    question: How do I attach custom data to a user with an open extension?
-  - id: users.GetExtensions
-    intent: Get one open extension on a user
-    question: How do I read a specific custom extension stored on a user?
-  - id: users.UpdateExtensions
-    intent: Update an open extension on a user
-    question: Can I change the custom values in a user's existing open extension?
-  - id: users.DeleteExtensions
-    intent: Delete an open extension from a user
-    question: Can I remove custom data I stored on a user as an open extension?
-  - id: users.extensions.GetCount-4b1c
-    intent: Count open extensions on a user
-    question: How many open extensions does a user have?
-  phrasing_ops: 6
-  slug: azure-ad-users-extension-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.itemInsights API from Microsoft Entra ID (formerly Azure AD) — 14 operation(s) for users.iteminsights.
-  name: Microsoft Entra ID (formerly Azure AD) Users.item Insights API
-  phrasing_intents:
-  - id: users.GetInsights
-    intent: Get a user's item insights
-    question: How do I see the document insights Microsoft Graph has calculated for a user?
-  - id: users.UpdateInsights
-    intent: Update a user's item insights container
-    question: Is there a patch call for a user's top-level insights object?
-  - id: users.DeleteInsights
-    intent: Delete a user's item insights
-    question: Can I wipe the calculated document insights for a user?
-  - id: users.insights.ListShared
-    intent: List documents shared with or by a user
-    question: Which files have been shared with or by a particular user recently?
-  - id: users.insights.CreateShared
-    intent: Add a shared-document insight for a user
-    question: Can I add a shared insight record to a user's insights?
-  - id: users.insights.GetShared
-    intent: Get one shared-document insight
-    question: What details are stored for one specific shared-document insight?
-  - id: users.insights.UpdateShared
-    intent: Update a shared-document insight
-    question: Can I change the visualization details on an existing shared insight?
-  - id: users.insights.DeleteShared
-    intent: Delete a shared-document insight
-    question: Can I remove one shared-document insight from a user's list?
-  phrasing_ops: 25
-  slug: azure-ad-users-iteminsights-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.licenseDetails API from Microsoft Entra ID (formerly Azure AD) — 4 operation(s) for users.licensedetails.
-  name: Microsoft Entra ID (formerly Azure AD) Users.license Details API
-  phrasing_intents:
-  - id: users.ListLicenseDetails
-    intent: List a user's license details
-    question: Which licenses and service plans does a user have?
-  - id: users.CreateLicenseDetails
-    intent: Add a license detail record to a user
-    question: Can I create a licenseDetails entry on a user through this endpoint?
-  - id: users.GetLicenseDetails
-    intent: Get one license detail of a user
-    question: Which service plans are included in one specific license a user holds?
-  - id: users.UpdateLicenseDetails
-    intent: Update a license detail record on a user
-    question: Can I change the service plans recorded on a user's existing license detail?
-  - id: users.DeleteLicenseDetails
-    intent: Delete a license detail record from a user
-    question: Can I delete a licenseDetails record from a user?
-  - id: users.licenseDetails.GetCount-a83d
-    intent: Count a user's licenses
-    question: How many licenses does a user have?
-  phrasing_ops: 6
-  slug: azure-ad-users-licensedetails-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.mailboxSettings API from Microsoft Entra ID (formerly Azure AD) — 1 operation(s) for users.mailboxsettings.
-  name: Microsoft Entra ID (formerly Azure AD) Users.mailbox Settings API
-  phrasing_intents:
-  - id: users.GetMailboxSettings
-    intent: Get a user's mailbox settings
-    question: What are a user's mailbox settings like time zone and language?
-  - id: users.UpdateMailboxSettings
-    intent: Update a user's mailbox settings
-    question: How do I change a user's mailbox time zone?
-  phrasing_ops: 2
-  slug: azure-ad-users-mailboxsettings-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.oAuth2PermissionGrant API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for users.oauth2permissiongrant.
-  name: Microsoft Entra ID (formerly Azure AD) Users.o Auth2 Permission Grant API
-  phrasing_intents:
-  - id: users.ListOauth2PermissionGrants
-    intent: List a user's delegated permission grants
-    question: Which apps has a user granted delegated permissions to act on their behalf?
-  - id: users.GetOauth2PermissionGrants
-    intent: Get one of a user's delegated permission grants
-    question: What scopes does a specific delegated permission grant give an app for a user?
-  - id: users.oauth2PermissionGrants.GetCount-fb7b
-    intent: Count a user's delegated permission grants
-    question: How many delegated permission grants does a given user have?
-  phrasing_ops: 3
-  slug: azure-ad-users-oauth2permissiongrant-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.onPremisesSyncBehavior API from Microsoft Entra ID (formerly Azure AD) — 1 operation(s) for users.onpremisessyncbehavior.
-  name: Microsoft Entra ID (formerly Azure AD) Users.on Premises Sync Behavior API
-  phrasing_intents:
-  - id: users.GetOnPremisesSyncBehavior
-    intent: Get a user's on-premises sync behavior
-    question: Is this user managed in the cloud or still synced from on-premises?
-  - id: users.UpdateOnPremisesSyncBehavior
-    intent: Switch a user between cloud and on-premises management
-    question: How do I make a synced user cloud managed instead of on-premises managed?
-  - id: users.DeleteOnPremisesSyncBehavior
-    intent: Remove a user's on-premises sync behavior
-    question: Can I delete the on-premises sync behavior object on a user?
-  phrasing_ops: 3
-  slug: azure-ad-users-onpremisessyncbehavior-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.outlookUser API from Microsoft Entra ID (formerly Azure AD) — 7 operation(s) for users.outlookuser.
-  name: Microsoft Entra ID (formerly Azure AD) Users.outlook User API
-  phrasing_intents:
-  - id: users.GetOutlook
-    intent: Get a user's Outlook settings container
-    question: Can I read the Outlook services object for a user in Microsoft Graph?
-  - id: users.outlook.ListMasterCategories
-    intent: List a user's Outlook categories
-    question: Which color categories has a user defined in Outlook?
-  - id: users.outlook.CreateMasterCategories
-    intent: Create an Outlook category for a user
-    question: Can I add a new color category to a user's Outlook master list?
-  - id: users.outlook.GetMasterCategories
-    intent: Get one of a user's Outlook categories
-    question: What name and color does a specific Outlook category of a user have?
-  - id: users.outlook.UpdateMasterCategories
-    intent: Change an existing Outlook category
-    question: Can I change the color of an Outlook category a user already has?
-  - id: users.outlook.DeleteMasterCategories
-    intent: Delete one of a user's Outlook categories
-    question: Can I remove a category from a user's Outlook master list?
-  - id: users.outlook.masterCategories.GetCount-8560
-    intent: Count a user's Outlook categories
-    question: How many Outlook categories has a user defined?
-  phrasing_ops: 7
-  slug: azure-ad-users-outlookuser-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.profilePhoto API from Microsoft Entra ID (formerly Azure AD) — 5 operation(s) for users.profilephoto.
-  name: Microsoft Entra ID (formerly Azure AD) Users.profile Photo API
-  phrasing_intents:
-  - id: users.GetPhoto
-    intent: Get a user's main profile photo metadata
-    question: Does this user have a profile photo set, and what size is their main one?
-  - id: users.UpdatePhoto
-    intent: Update a user's profile photo properties
-    question: Can I change the recorded height and width on a user's photo metadata?
-  - id: users.DeletePhoto
-    intent: Remove a user's profile photo record
-    question: Can I delete the profile photo object for a user altogether?
-  - id: users.GetPhotoContent
-    intent: Download a user's profile picture
-    question: How do I download the actual image bytes of a colleague's profile picture?
-  - id: users.UpdatePhotoContent
-    intent: Upload a new profile picture for a user
-    question: How do I upload a new profile picture for someone in my organization?
-  - id: users.DeletePhotoContent
-    intent: Delete a user's profile picture image
-    question: How do I clear a user's profile picture so the default initials show again?
-  - id: users.ListPhotos
-    intent: List a user's profile photo sizes
-    question: Which sizes of a user's profile photo are available?
-  - id: users.GetPhotos
-    intent: Get details of one photo size for a user
-    question: What are the height and width of one specific photo size a user has?
-  phrasing_ops: 11
-  slug: azure-ad-users-profilephoto-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.scopedRoleMembership API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for users.scopedrolemembership.
-  name: Microsoft Entra ID (formerly Azure AD) Users.scoped Role Membership API
-  phrasing_intents:
-  - id: users.ListScopedRoleMemberOf
-    intent: List a user's admin-unit scoped role assignments
-    question: Which administrative units does a user hold an admin role in?
-  - id: users.CreateScopedRoleMemberOf
-    intent: Give a user a role scoped to an admin unit
-    question: How do I make someone a helpdesk admin for just one administrative unit?
-  - id: users.GetScopedRoleMemberOf
-    intent: Get one scoped role membership of a user
-    question: What role and administrative unit does a specific scoped membership grant?
-  - id: users.UpdateScopedRoleMemberOf
-    intent: Update a user's scoped role membership
-    question: How do I move a user's scoped admin role to a different administrative unit?
-  - id: users.DeleteScopedRoleMemberOf
-    intent: Remove a user's admin-unit scoped role
-    question: How do I revoke a user's admin role over one administrative unit?
-  - id: users.scopedRoleMemberOf.GetCount-0e30
-    intent: Count a user's scoped role memberships
-    question: How many admin-unit scoped roles does a user hold?
-  phrasing_ops: 6
-  slug: azure-ad-users-scopedrolemembership-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.todo API from Microsoft Entra ID (formerly Azure AD) — 30 operation(s) for users.todo.
-  name: Microsoft Entra ID (formerly Azure AD) Users.todo API
-  phrasing_intents:
-  - id: users.GetTodo
-    intent: Get a user's To Do service
-    question: What does the To Do root object for a user contain?
-  - id: users.UpdateTodo
-    intent: Update a user's To Do service object
-    question: Can I patch the To Do root object of a user directly?
-  - id: users.DeleteTodo
-    intent: Delete a user's To Do service object
-    question: Is it possible to delete the whole To Do navigation property for a user?
-  - id: users.todo.ListLists
-    intent: List a user's To Do task lists
-    question: Which task lists does a user have in Microsoft To Do?
-  - id: users.todo.CreateLists
-    intent: Create a To Do task list
-    question: How do I create a new task list in someone's Microsoft To Do?
-  - id: users.todo.GetLists
-    intent: Get a To Do task list
-    question: What are the details of one specific To Do task list?
-  - id: users.todo.UpdateLists
-    intent: Rename or update a To Do task list
-    question: How do I rename an existing To Do task list?
-  - id: users.todo.DeleteLists
-    intent: Delete a To Do task list
-    question: Can I delete an entire To Do list along with its tasks?
-  phrasing_ops: 55
-  slug: azure-ad-users-todo-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.user API from Microsoft Entra ID (formerly Azure AD) — 4 operation(s) for users.user.
-  name: Microsoft Entra ID (formerly Azure AD) Users.user API
-  phrasing_intents:
-  - id: users.user.ListUser
-    intent: List users in the directory
-    question: How do I pull a list of every user account in my Entra ID tenant?
-  - id: users.user.CreateUser
-    intent: Create a new user account
-    question: What's the minimum I need to supply to create a new employee account?
-  - id: users.user.GetUser
-    intent: Get a user by object id
-    question: How do I look up a single user's properties from their object id?
-  - id: users.user.UpdateUser
-    intent: Update a user by object id
-    question: How do I change a user's job title or department using their object id?
-  - id: users.user.DeleteUser
-    intent: Delete a user by object id
-    question: What happens to a user's mailbox and licenses when I delete their account?
-  - id: users.user.GetUserByUserPrincipalName
-    intent: Get a user by sign-in name
-    question: Can I fetch a user directly by their userPrincipalName instead of the object id?
-  - id: users.user.UpdateUserByUserPrincipalName
-    intent: Update a user by sign-in name
-    question: Can I patch a user's profile when I only have their userPrincipalName?
-  - id: users.user.DeleteUserByUserPrincipalName
-    intent: Delete a user by sign-in name
-    question: Is it possible to delete an account addressed by userPrincipalName rather than id?
-  phrasing_ops: 9
-  slug: azure-ad-users-user-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.userSettings API from Microsoft Entra ID (formerly Azure AD) — 24 operation(s) for users.usersettings.
-  name: Microsoft Entra ID (formerly Azure AD) Users.user Settings API
-  phrasing_intents:
-  - id: users.GetSettings
-    intent: Get a user's settings
-    question: How do I see all of a user's settings, like content discovery and work hours, in one place?
-  - id: users.UpdateSettings
-    intent: Update a user's settings
-    question: Can I stop a user's activity from feeding content discovery in Microsoft 365?
-  - id: users.DeleteSettings
-    intent: Delete a user's settings object
-    question: Can I remove the whole settings object from a user account?
-  - id: users.settings.GetExchange
-    intent: List a user's Exchange mailboxes
-    question: Which Exchange mailboxes belong to a user, including shared ones?
-  - id: users.settings.GetItemInsights
-    intent: Get a user's item insights privacy setting
-    question: Is item insights turned on for this user?
-  - id: users.settings.UpdateItemInsights
-    intent: Turn a user's item insights on or off
-    question: How do I disable item and meeting hour insights for a privacy-sensitive user?
-  - id: users.settings.DeleteItemInsights
-    intent: Delete a user's item insights setting
-    question: Can I remove the item insights settings object from someone's account?
-  - id: users.settings.GetShiftPreferences
-    intent: Get a user's shift availability preferences
-    question: When is a shift worker available according to their shift preferences?
-  phrasing_ops: 48
-  slug: azure-ad-users-usersettings-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The auditLogs.directoryAudit API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for auditlogs.directoryaudit.
@@ -4901,6 +2195,2965 @@ apis:
     question: Which people report directly to a given manager?
   phrasing_ops: 7
   slug: azure-ad-users-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The applications.application.Actions API from Microsoft Entra ID (formerly Azure AD), for applications.application.actions.
+  name: Microsoft Entra ID (formerly Azure AD) Applications.application.Actions API
+  phrasing_intents:
+  - id: application_addKey
+    intent: Add a certificate key credential to an app
+    question: How do I roll an expiring certificate on an app registration automatically?
+  - id: application_addPassword
+    intent: Add a client secret to an app
+    question: How do I generate a new client secret for my app registration?
+  - id: application_checkMemberGroup
+    intent: Check an app's membership in given groups
+    question: Which of a list of groups does an application object belong to?
+  - id: application_checkMemberObject
+    intent: Check an app against directory object IDs
+    question: Is an app a member of certain groups, admin units or roles by ID?
+  - id: application_getMemberGroup
+    intent: List all groups an app belongs to
+    question: What groups is an app registration a member of?
+  - id: application_getMemberObject
+    intent: List groups, admin units and roles of an app
+    question: Which groups, administrative units and directory roles include this application?
+  - id: application_removeKey
+    intent: Remove a certificate key credential from an app
+    question: How do I retire an old certificate from an app registration after rolling it?
+  - id: application_removePassword
+    intent: Remove a client secret from an app
+    question: How do I revoke a leaked client secret on my app registration?
+  phrasing_ops: 14
+  slug: azure-ad-applications-application-actions-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The Applications application API from Microsoft Entra ID (formerly Azure AD), for applications application.
+  name: Microsoft Entra ID (formerly Azure AD) Applications application API
+  phrasing_intents:
+  - id: application_ListApplication
+    intent: List app registrations in the organization
+    question: Which app registrations exist in our Microsoft Entra tenant?
+  - id: application_CreateApplication
+    intent: Register a new application
+    question: How do I register a new app in Microsoft Entra ID through the API?
+  - id: application_GetApplication
+    intent: Get an app registration by object ID
+    question: How do I read an app registration's properties using its object ID?
+  - id: application_UpdateApplication
+    intent: Update or create an app registration by object ID
+    question: How do I change the display name of an app registration using its object ID?
+  - id: application_DeleteApplication
+    intent: Delete an app registration by object ID
+    question: How do I delete an app registration when I have its object ID?
+  - id: application_GetLogo
+    intent: Download an application's logo
+    question: How do I download the main logo image of an app registration?
+  - id: application_SetLogo
+    intent: Upload an application's logo
+    question: How do I upload a new logo for an app registration?
+  - id: application_DeleteLogo
+    intent: Remove an application's logo
+    question: How do I remove the logo from an app registration?
+  phrasing_ops: 15
+  slug: azure-ad-applications-application-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The applications.application.Functions API from Microsoft Entra ID (formerly Azure AD), for applications.application.functions.
+  name: Microsoft Entra ID (formerly Azure AD) Applications.application.Functions API
+  phrasing_intents:
+  - id: application_delta
+    intent: Track changes to app registrations
+    question: How can I sync only the applications that were created, updated or deleted since my last run?
+  phrasing_ops: 1
+  slug: azure-ad-applications-application-functions-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The applications.appManagementPolicy API from Microsoft Entra ID (formerly Azure AD), for applications.appmanagementpolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Applications.app Management Policy API
+  phrasing_intents:
+  - id: application_ListAppManagementPolicy
+    intent: List app management policies applied to an app
+    question: Which app management policies are applied to one of our application registrations?
+  - id: application.appManagementPolicy_DeleteAppManagementPolicyGraphBPreRef
+    intent: Unassign a specific app management policy by path
+    question: How do I detach one app management policy from an application using the policy's ID in the URL?
+  - id: application.appManagementPolicy_GetCount
+    intent: Count app management policies on an app
+    question: How many app management policies are assigned to a given application?
+  - id: application_ListAppManagementPolicyGraphBPreRef
+    intent: List references to an app's management policies
+    question: Can I get just the reference links for the app management policies on an application?
+  - id: application_CreateAppManagementPolicyGraphBPreRef
+    intent: Assign an app management policy to an app
+    question: How do I apply an app management policy to an application so it overrides the tenant default?
+  - id: application_DeleteAppManagementPolicyGraphBPreRef
+    intent: Unassign an app management policy by reference
+    question: Can I remove an app management policy from an app by passing the policy's @id reference as a query parameter?
+  phrasing_ops: 6
+  slug: azure-ad-applications-appmanagementpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The applications.directoryObject API from Microsoft Entra ID (formerly Azure AD), for applications.directoryobject.
+  name: Microsoft Entra ID (formerly Azure AD) Applications.directory Object API
+  phrasing_intents:
+  - id: application_GetCreatedOnBehalfGraphOPre
+    intent: See who an app registration was created on behalf of
+    question: Which user or object was an Entra app registration created on behalf of?
+  - id: application_ListOwner
+    intent: List an application's owners
+    question: Who owns a particular app registration in Microsoft Entra ID?
+  - id: application.owner_DeleteDirectoryObjectGraphBPreRef
+    intent: Remove a specific owner from an application
+    question: Can I take a named owner off an app registration by that owner's object ID in the path?
+  - id: application_GetOwnerAsAppRoleAssignment
+    intent: Get an app owner cast as an app role assignment
+    question: Can I read one application owner specifically as an app role assignment object?
+  - id: application_GetOwnerAsEndpoint
+    intent: Get an app owner cast as an endpoint
+    question: Can I fetch a single application owner typed as an endpoint object?
+  - id: application_GetOwnerAsServicePrincipal
+    intent: Get an app owner that is a service principal
+    question: Can I read one of my app's owners as a service principal rather than a generic object?
+  - id: application_GetOwnerAsUser
+    intent: Get an app owner that is a user
+    question: Can I read one of my app's owners as a full user profile?
+  - id: application.owner_GetCount
+    intent: Count an application's owners
+    question: How many owners does an app registration have in total?
+  phrasing_ops: 19
+  slug: azure-ad-applications-directoryobject-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The applications.extensionProperty API from Microsoft Entra ID (formerly Azure AD), for applications.extensionproperty.
+  name: Microsoft Entra ID (formerly Azure AD) Applications.extension Property API
+  phrasing_intents:
+  - id: application_ListExtensionProperty
+    intent: List an app's directory extension definitions
+    question: Which directory extensions has this application defined?
+  - id: application_CreateExtensionProperty
+    intent: Define a new directory extension on an app
+    question: How do I add a custom attribute for users through an app's directory extension?
+  - id: application_GetExtensionProperty
+    intent: Get one directory extension definition
+    question: What data type and target objects does a specific directory extension have?
+  - id: application_UpdateExtensionProperty
+    intent: Update a directory extension definition
+    question: How do I change the target objects of an existing directory extension?
+  - id: application_DeleteExtensionProperty
+    intent: Delete a directory extension definition
+    question: How do I remove a directory extension that an app defined?
+  - id: application.extensionProperty_GetCount
+    intent: Count an app's directory extensions
+    question: How many directory extensions has an application defined?
+  phrasing_ops: 6
+  slug: azure-ad-applications-extensionproperty-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The applications.federatedIdentityCredential API from Microsoft Entra ID (formerly Azure AD), for applications.federatedidentitycredential.
+  name: Microsoft Entra ID (formerly Azure AD) Applications.federated Identity Credential API
+  phrasing_intents:
+  - id: application_ListFederatedIdentityCredential
+    intent: List an app's federated identity credentials
+    question: Which external identity providers does my app registration trust for workload identity federation?
+  - id: application_CreateFederatedIdentityCredential
+    intent: Add a federated identity credential to an app
+    question: How do I let an external CI pipeline get tokens for my app without storing a secret?
+  - id: application_GetFederatedIdentityCredential
+    intent: Get a federated identity credential by ID
+    question: What issuer and subject are set on one federated credential of my app?
+  - id: application_UpdateFederatedIdentityCredential
+    intent: Upsert a federated identity credential by ID
+    question: How do I change the subject on an existing federated credential identified by its ID?
+  - id: application_DeleteFederatedIdentityCredential
+    intent: Delete a federated identity credential by ID
+    question: How do I stop an external workload from getting tokens for my app?
+  - id: application.federatedIdentityCredential_GetGraphBPreName
+    intent: Get a federated identity credential by name
+    question: Can I read a federated credential using the name I gave it instead of its ID?
+  - id: application.federatedIdentityCredential_UpdateGraphBPreName
+    intent: Upsert a federated identity credential by name
+    question: How do I create or update a federated credential addressed by its name?
+  - id: application.federatedIdentityCredential_DeleteGraphBPreName
+    intent: Delete a federated identity credential by name
+    question: How do I delete a federated credential when I only know its name?
+  phrasing_ops: 9
+  slug: azure-ad-applications-federatedidentitycredential-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The applications.homeRealmDiscoveryPolicy API from Microsoft Entra ID (formerly Azure AD), for applications.homerealmdiscoverypolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Applications.home Realm Discovery Policy API
+  phrasing_intents:
+  - id: application_ListHomeRealmDiscoveryPolicy
+    intent: List an application's home realm discovery policies
+    question: Which home realm discovery policies are attached to my app registration?
+  - id: application_GetHomeRealmDiscoveryPolicy
+    intent: Get one home realm discovery policy on an app
+    question: Can I read a single home realm discovery policy assigned to an application?
+  - id: application.homeRealmDiscoveryPolicy_GetCount
+    intent: Count an application's home realm discovery policies
+    question: How many home realm discovery policies does an application have?
+  phrasing_ops: 3
+  slug: azure-ad-applications-homerealmdiscoverypolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The Applications synchronization API from Microsoft Entra ID (formerly Azure AD), for applications synchronization.
+  name: Microsoft Entra ID (formerly Azure AD) Applications synchronization API
+  phrasing_intents:
+  - id: application_GetSynchronization
+    intent: Get an application's provisioning sync setup
+    question: What does the overall provisioning synchronization configuration look like for one of my Entra app registrations?
+  - id: application_SetSynchronization
+    intent: Replace an application's sync configuration
+    question: How do I overwrite the entire synchronization object on an application in one request?
+  - id: application_DeleteSynchronization
+    intent: Remove an application's sync configuration
+    question: Can I tear down the whole provisioning synchronization setup on an application at once?
+  - id: application.synchronization_ListJob
+    intent: List an application's provisioning sync jobs
+    question: Which provisioning jobs are set up to sync users into one of my applications?
+  - id: application.synchronization_CreateJob
+    intent: Create a provisioning sync job for an application
+    question: How do I set up a new provisioning job for an application from one of its sync templates?
+  - id: application.synchronization_GetJob
+    intent: Get one provisioning sync job
+    question: What is the current status and schedule of a specific provisioning job on my app?
+  - id: application.synchronization_UpdateJob
+    intent: Update a provisioning sync job
+    question: Can I change the schedule of an existing provisioning job on my app?
+  - id: application.synchronization_DeleteJob
+    intent: Delete a provisioning sync job
+    question: How do I permanently remove one provisioning job from an application?
+  phrasing_ops: 56
+  slug: azure-ad-applications-synchronization-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The applications.tokenIssuancePolicy API from Microsoft Entra ID (formerly Azure AD), for applications.tokenissuancepolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Applications.token Issuance Policy API
+  phrasing_intents:
+  - id: application_ListTokenIssuancePolicy
+    intent: List token issuance policies on an app
+    question: Which token issuance policies are assigned to an application?
+  - id: application.tokenIssuancePolicy_DeleteTokenIssuancePolicyGraphBPreRef
+    intent: Unassign a token issuance policy by its ID
+    question: How do I remove a specific token issuance policy from an application by the policy's ID?
+  - id: application.tokenIssuancePolicy_GetCount
+    intent: Count token issuance policies on an app
+    question: How many token issuance policies does an application have assigned?
+  - id: application_ListTokenIssuancePolicyGraphBPreRef
+    intent: List token issuance policy references on an app
+    question: Can I get only the reference links for an app's token issuance policies?
+  - id: application_CreateTokenIssuancePolicyGraphBPreRef
+    intent: Assign a token issuance policy to an app
+    question: How do I apply a token issuance policy to an application?
+  - id: application_DeleteTokenIssuancePolicyGraphBPreRef
+    intent: Unassign a token issuance policy by reference
+    question: Can I unassign a token issuance policy by passing its reference in the query string?
+  phrasing_ops: 6
+  slug: azure-ad-applications-tokenissuancepolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The applications.tokenLifetimePolicy API from Microsoft Entra ID (formerly Azure AD), for applications.tokenlifetimepolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Applications.token Lifetime Policy API
+  phrasing_intents:
+  - id: application_ListTokenLifetimePolicy
+    intent: List token lifetime policies assigned to an app
+    question: Which token lifetime policy is assigned to an application, with its full settings?
+  - id: application.tokenLifetimePolicy_DeleteTokenLifetimePolicyGraphBPreRef
+    intent: Unassign a token lifetime policy from an app
+    question: How do I remove a specific token lifetime policy from an application by the policy's ID?
+  - id: application.tokenLifetimePolicy_GetCount
+    intent: Count token lifetime policies on an app
+    question: How many token lifetime policies are assigned to an application?
+  - id: application_ListTokenLifetimePolicyGraphBPreRef
+    intent: List token lifetime policy references on an app
+    question: Can I get just the reference links of the token lifetime policies assigned to an app?
+  - id: application_CreateTokenLifetimePolicyGraphBPreRef
+    intent: Assign a token lifetime policy to an app
+    question: How do I apply a custom token lifetime policy to an application in Entra ID?
+  - id: application_DeleteTokenLifetimePolicyGraphBPreRef
+    intent: Unassign a token lifetime policy by reference
+    question: Can I remove a token lifetime policy from an app by passing the policy reference as a query parameter?
+  phrasing_ops: 6
+  slug: azure-ad-applications-tokenlifetimepolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The directory.administrativeUnit API from Microsoft Entra ID (formerly Azure AD), for directory.administrativeunit.
+  name: Microsoft Entra ID (formerly Azure AD) Directory.administrative Unit API
+  phrasing_intents:
+  - id: directory_ListAdministrativeUnit
+    intent: List administrative units in the directory
+    question: What administrative units exist in my Microsoft Entra tenant?
+  - id: directory_CreateAdministrativeUnit
+    intent: Create an administrative unit
+    question: How do I set up a new administrative unit to scope admin rights to one region?
+  - id: directory_GetAdministrativeUnit
+    intent: Get an administrative unit's details
+    question: What are the properties of a specific administrative unit?
+  - id: directory_UpdateAdministrativeUnit
+    intent: Update an administrative unit
+    question: How do I rename an existing administrative unit?
+  - id: directory_DeleteAdministrativeUnit
+    intent: Delete an administrative unit
+    question: How do I remove an administrative unit we no longer need?
+  - id: directory.administrativeUnit_ListExtension
+    intent: List open extensions on an administrative unit
+    question: What custom open extensions are attached to an administrative unit?
+  - id: directory.administrativeUnit_CreateExtension
+    intent: Add an open extension to an administrative unit
+    question: How do I attach custom data to an administrative unit as an open extension?
+  - id: directory.administrativeUnit_GetExtension
+    intent: Get one open extension on an administrative unit
+    question: What's stored in a particular open extension on an administrative unit?
+  phrasing_ops: 44
+  slug: azure-ad-directory-administrativeunit-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The directory.attributeSet API from Microsoft Entra ID (formerly Azure AD), for directory.attributeset.
+  name: Microsoft Entra ID (formerly Azure AD) Directory.attribute Set API
+  phrasing_intents:
+  - id: directory_ListAttributeSet
+    intent: List custom security attribute sets
+    question: Which attribute sets are defined in my directory?
+  - id: directory_CreateAttributeSet
+    intent: Create an attribute set
+    question: Can I create a new attribute set to group custom security attributes?
+  - id: directory_GetAttributeSet
+    intent: Get one attribute set
+    question: What properties does a particular attribute set have?
+  - id: directory_UpdateAttributeSet
+    intent: Update an attribute set
+    question: How do I change the description of an existing attribute set?
+  - id: directory_DeleteAttributeSet
+    intent: Delete an attribute set
+    question: Can I remove an attribute set from the directory?
+  - id: directory.attributeSet_GetCount
+    intent: Count attribute sets
+    question: How many attribute sets exist in my tenant?
+  phrasing_ops: 6
+  slug: azure-ad-directory-attributeset-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The directory.companySubscription API from Microsoft Entra ID (formerly Azure AD), for directory.companysubscription.
+  name: Microsoft Entra ID (formerly Azure AD) Directory.company Subscription API
+  phrasing_intents:
+  - id: directory_ListSubscription
+    intent: List the organization's commercial subscriptions
+    question: Which commercial Microsoft subscriptions has my organization acquired?
+  - id: directory_CreateSubscription
+    intent: Add a company subscription record
+    question: Can I create a new company subscription entry in the directory?
+  - id: directory_GetSubscription
+    intent: Get a company subscription by its directory ID
+    question: What's the status and license count of one specific company subscription?
+  - id: directory_UpdateSubscription
+    intent: Update a company subscription by its directory ID
+    question: Can I change the license total on a subscription I address by directory ID?
+  - id: directory_DeleteSubscription
+    intent: Delete a company subscription by its directory ID
+    question: Can I remove a company subscription record using its directory object ID?
+  - id: directory.subscription_GetGraphBPreCommerceSubscriptionId
+    intent: Get a company subscription by commerce ID
+    question: How do I look up a subscription when all I have is its commerce subscription ID?
+  - id: directory.subscription_UpdateGraphBPreCommerceSubscriptionId
+    intent: Update a company subscription by commerce ID
+    question: Can I patch a subscription when I only know its commerce subscription ID?
+  - id: directory.subscription_DeleteGraphBPreCommerceSubscriptionId
+    intent: Delete a company subscription by commerce ID
+    question: Can I delete a subscription record using its commerce subscription ID?
+  phrasing_ops: 9
+  slug: azure-ad-directory-companysubscription-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The directory.customSecurityAttributeDefinition API from Microsoft Entra ID (formerly Azure AD), for directory.customsecurityattributedefinition.
+  name: Microsoft Entra ID (formerly Azure AD) Directory.custom Security Attribute Definition API
+  phrasing_intents:
+  - id: directory_ListCustomSecurityAttributeDefinition
+    intent: List custom security attribute definitions
+    question: Which custom security attributes are defined in my Entra ID tenant?
+  - id: directory_CreateCustomSecurityAttributeDefinition
+    intent: Define a custom security attribute
+    question: How do I add a new custom security attribute like ProjectCode to an attribute set?
+  - id: directory_GetCustomSecurityAttributeDefinition
+    intent: Get a custom security attribute definition
+    question: What type and attribute set does a specific custom security attribute belong to?
+  - id: directory_UpdateCustomSecurityAttributeDefinition
+    intent: Update a custom security attribute definition
+    question: How do I deprecate a custom security attribute so nobody assigns it anymore?
+  - id: directory_DeleteCustomSecurityAttributeDefinition
+    intent: Delete a custom security attribute definition
+    question: How do I remove a custom security attribute definition from the directory?
+  - id: directory.customSecurityAttributeDefinition_ListAllowedValue
+    intent: List an attribute's allowed values
+    question: Which predefined values can be assigned for a custom security attribute?
+  - id: directory.customSecurityAttributeDefinition_CreateAllowedValue
+    intent: Add an allowed value to an attribute
+    question: How do I add a new predefined value to a custom security attribute?
+  - id: directory.customSecurityAttributeDefinition_GetAllowedValue
+    intent: Get one allowed value of an attribute
+    question: Is a specific predefined value of a custom security attribute still active?
+  phrasing_ops: 12
+  slug: azure-ad-directory-customsecurityattributedefinition-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The directory.deviceLocalCredentialInfo API from Microsoft Entra ID (formerly Azure AD), for directory.devicelocalcredentialinfo.
+  name: Microsoft Entra ID (formerly Azure AD) Directory.device Local Credential Info API
+  phrasing_intents:
+  - id: directory_ListDeviceLocalCredential
+    intent: List devices with backed-up local admin passwords
+    question: Which devices have a Windows LAPS local admin password backed up to the directory?
+  - id: directory_CreateDeviceLocalCredential
+    intent: Add a device local credential record
+    question: Can I create a new local administrator credential record for a device by name?
+  - id: directory_GetDeviceLocalCredential
+    intent: Get a device's local admin credential info
+    question: How do I retrieve the backed-up local admin password info for one device?
+  - id: directory_UpdateDeviceLocalCredential
+    intent: Update a device local credential record
+    question: How do I change the refresh time on an existing device's local credential record?
+  - id: directory_DeleteDeviceLocalCredential
+    intent: Delete a device local credential record
+    question: Can I remove a stale local admin credential record for a retired device?
+  - id: directory.deviceLocalCredential_GetCount
+    intent: Count device local credential records
+    question: How many devices have local admin credentials backed up?
+  phrasing_ops: 6
+  slug: azure-ad-directory-devicelocalcredentialinfo-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The Directory directory API from Microsoft Entra ID (formerly Azure AD), for directory directory.
+  name: Microsoft Entra ID (formerly Azure AD) Directory directory API
+  phrasing_intents:
+  - id: directory_GetDirectory
+    intent: Get the tenant directory object
+    question: What does the Microsoft Entra directory root expose, like administrative units and deleted items?
+  - id: directory_UpdateDirectory
+    intent: Update the tenant directory object
+    question: Can I change directory-level settings such as on-premises synchronization in one patch?
+  phrasing_ops: 2
+  slug: azure-ad-directory-directory-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The directory.directoryObject API from Microsoft Entra ID (formerly Azure AD), for directory.directoryobject.
+  name: Microsoft Entra ID (formerly Azure AD) Directory.directory Object API
+  phrasing_intents:
+  - id: directory_ListDeletedItem
+    intent: List recently deleted directory objects
+    question: What directory objects have been deleted recently in my Entra tenant?
+  - id: directory_GetDeletedItem
+    intent: Get a deleted directory object
+    question: What did a soft-deleted directory object look like before it was removed?
+  - id: directory_DeleteDeletedItem
+    intent: Permanently delete an object from deleted items
+    question: How do I purge something from deleted items so it can never be restored?
+  - id: directory_GetDeletedItemAsAdministrativeUnit
+    intent: Get a deleted administrative unit
+    question: What were the settings of an administrative unit someone removed?
+  - id: directory_GetDeletedItemAsApplication
+    intent: Get a deleted app registration
+    question: What was configured on an app registration that got deleted?
+  - id: directory.deletedItem_checkMemberGroup
+    intent: Check a deleted object's membership in given groups
+    question: Which of a handful of groups was a deleted object a member of?
+  - id: directory.deletedItem_checkMemberObject
+    intent: Check a deleted object against directory object IDs
+    question: Was a deleted object a member of certain groups, admin units or directory roles?
+  - id: directory_GetDeletedItemAsDevice
+    intent: Get a deleted device
+    question: What do I know about a device record that was removed from the directory?
+  phrasing_ops: 30
+  slug: azure-ad-directory-directoryobject-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The directory.identityProviderBase API from Microsoft Entra ID (formerly Azure AD), for directory.identityproviderbase.
+  name: Microsoft Entra ID (formerly Azure AD) Directory.identity Provider Base API
+  phrasing_intents:
+  - id: directory_ListFederationConfiguration
+    intent: List SAML/WS-Fed federation configurations
+    question: Which external organizations are federated with my tenant over SAML or WS-Fed?
+  - id: directory_CreateFederationConfiguration
+    intent: Add a federation configuration
+    question: How do I set up domain federation with a partner's SAML identity provider?
+  - id: directory_GetFederationConfiguration
+    intent: Get a federation configuration
+    question: What are the settings of a specific external domain federation?
+  - id: directory_UpdateFederationConfiguration
+    intent: Update a federation configuration
+    question: How do I rename an existing external identity provider federation?
+  - id: directory_DeleteFederationConfiguration
+    intent: Delete a SAML/WS-Fed federation
+    question: How do I remove federation with a partner organization's identity provider?
+  - id: directory.federationConfiguration_GetCount
+    intent: Count federation configurations
+    question: How many SAML or WS-Fed federations does my tenant have?
+  - id: directory.federationConfiguration_availableProviderType
+    intent: List supported identity provider types
+    question: What identity provider types can my directory federate with?
+  phrasing_ops: 7
+  slug: azure-ad-directory-identityproviderbase-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The directory.onPremisesDirectorySynchronization API from Microsoft Entra ID (formerly Azure AD), for directory.onpremisesdirectorysynchronization.
+  name: Microsoft Entra ID (formerly Azure AD) Directory.on Premises Directory Synchronization API
+  phrasing_intents:
+  - id: directory_ListOnPremisesSynchronization
+    intent: List on-premises directory sync configurations
+    question: How do I see the on-premises directory synchronization settings for my tenant?
+  - id: directory_CreateOnPremisesSynchronization
+    intent: Create an on-premises sync configuration
+    question: Can I create a new onPremisesDirectorySynchronization object with its configuration?
+  - id: directory_GetOnPremisesSynchronization
+    intent: Get an on-premises sync configuration
+    question: What does one specific on-premises directory synchronization object contain?
+  - id: directory_UpdateOnPremisesSynchronization
+    intent: Update on-premises sync settings
+    question: How do I turn directory sync features on or off for our hybrid tenant?
+  - id: directory_DeleteOnPremisesSynchronization
+    intent: Delete an on-premises sync configuration
+    question: Can I delete an onPremisesDirectorySynchronization object?
+  - id: directory.onPremisesSynchronization_GetCount
+    intent: Count on-premises sync configurations
+    question: How many on-premises directory synchronization objects exist in the tenant?
+  phrasing_ops: 6
+  slug: azure-ad-directory-onpremisesdirectorysynchronization-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The directory.publicKeyInfrastructureRoot API from Microsoft Entra ID (formerly Azure AD), for directory.publickeyinfrastructureroot.
+  name: Microsoft Entra ID (formerly Azure AD) Directory.public Key Infrastructure Root API
+  phrasing_intents:
+  - id: directory_GetPublicKeyInfrastructure
+    intent: Get the tenant's public key infrastructure root
+    question: Where does Entra ID keep the public key infrastructure used for certificate-based authentication?
+  - id: directory_UpdatePublicKeyInfrastructure
+    intent: Update the tenant's public key infrastructure root
+    question: Can I replace the set of certificate-based auth configurations on the PKI root in one update?
+  - id: directory_DeletePublicKeyInfrastructure
+    intent: Delete the tenant's public key infrastructure root
+    question: Can I remove the entire public key infrastructure container from the directory?
+  - id: directory.publicKeyInfrastructure_ListCertificateBasedAuthConfiguration
+    intent: List certificate-based auth PKI configurations
+    question: Which PKI configurations are set up for certificate-based authentication in my tenant?
+  - id: directory.publicKeyInfrastructure_CreateCertificateBasedAuthConfiguration
+    intent: Create a certificate-based auth PKI configuration
+    question: How do I create a new PKI object to hold certificate authorities for certificate-based sign-in?
+  - id: directory.publicKeyInfrastructure_GetCertificateBasedAuthConfiguration
+    intent: Get a certificate-based auth PKI configuration
+    question: What status and details does one certificateBasedAuthPki object report?
+  - id: directory.publicKeyInfrastructure_UpdateCertificateBasedAuthConfiguration
+    intent: Update a certificate-based auth PKI configuration
+    question: Can I rename an existing certificateBasedAuthPki object?
+  - id: directory.publicKeyInfrastructure_DeleteCertificateBasedAuthConfiguration
+    intent: Delete a certificate-based auth PKI configuration
+    question: Can I delete a PKI configuration I no longer use for certificate-based sign-in?
+  phrasing_ops: 16
+  slug: azure-ad-directory-publickeyinfrastructureroot-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The directory.recovery API from Microsoft Entra ID (formerly Azure AD), for directory.recovery.
+  name: Microsoft Entra ID (formerly Azure AD) Directory.recovery API
+  phrasing_intents:
+  - id: directory_GetRecovery
+    intent: Get the directory recovery settings
+    question: What does the directory recovery resource in Microsoft Entra contain?
+  - id: directory_UpdateRecovery
+    intent: Update the directory recovery resource
+    question: How do I change the directory recovery resource as a whole?
+  - id: directory_DeleteRecovery
+    intent: Delete the directory recovery resource
+    question: Is it possible to delete the whole recovery resource from the directory?
+  - id: directory.recovery_ListJob
+    intent: List directory recovery jobs
+    question: Which recovery jobs have been run against my directory?
+  - id: directory.recovery_CreateJob
+    intent: Start a directory recovery job
+    question: How do I start a job to restore directory objects to an earlier state?
+  - id: directory.recovery_GetJob
+    intent: Get a directory recovery job
+    question: What's the status of a specific directory recovery job?
+  - id: directory.recovery_UpdateJob
+    intent: Update a directory recovery job
+    question: Can I change the target restore time on an existing recovery job?
+  - id: directory.recovery_DeleteJob
+    intent: Delete a directory recovery job
+    question: How do I delete an old directory recovery job record?
+  phrasing_ops: 22
+  slug: azure-ad-directory-recovery-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The directory.remoteTenantGroup API from Microsoft Entra ID (formerly Azure AD), for directory.remotetenantgroup.
+  name: Microsoft Entra ID (formerly Azure AD) Directory.remote Tenant Group API
+  phrasing_intents:
+  - id: directory_ListRemoteTenantGroup
+    intent: List remote tenant groups
+    question: Which groups from other tenants are linked into my directory?
+  - id: directory_CreateRemoteTenantGroup
+    intent: Add a remote tenant group
+    question: How do I register a group from another tenant as a remote tenant group?
+  - id: directory_GetRemoteTenantGroup
+    intent: Get a remote tenant group
+    question: Can I look up one remote tenant group by its ID?
+  - id: directory_UpdateRemoteTenantGroup
+    intent: Update a remote tenant group
+    question: Can I rename a remote tenant group's display name?
+  - id: directory_DeleteRemoteTenantGroup
+    intent: Delete a remote tenant group
+    question: Can I remove a remote tenant group from my directory?
+  - id: directory.remoteTenantGroup_GetCount
+    intent: Count remote tenant groups
+    question: How many remote tenant groups does my directory have?
+  phrasing_ops: 6
+  slug: azure-ad-directory-remotetenantgroup-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The directoryObjects.directoryObject.Actions API from Microsoft Entra ID (formerly Azure AD), for directoryobjects.directoryobject.actions.
+  name: Microsoft Entra ID (formerly Azure AD) Directory Objects.directory Object.Actions API
+  phrasing_intents:
+  - id: directoryObject_checkMemberGroup
+    intent: Check which of given groups an object belongs to
+    question: How do I check if a user or device is a member of any groups in a list I have?
+  - id: directoryObject_checkMemberObject
+    intent: Check membership in groups, roles or admin units
+    question: Can I check an object's membership against a mixed list of groups, directory roles and administrative units?
+  - id: directoryObject_getMemberGroup
+    intent: Get all group IDs an object is a member of
+    question: What are all the group IDs a user, device or service principal belongs to?
+  - id: directoryObject_getMemberObject
+    intent: Get IDs of groups, roles and admin units an object is in
+    question: Which groups, administrative units and directory roles does this object belong to?
+  - id: directoryObject_restore
+    intent: Restore a recently deleted directory object
+    question: How do I bring back an app, group or user that was deleted recently?
+  - id: directoryObject_getAvailableExtensionProperty
+    intent: List all directory extension definitions in the tenant
+    question: Which directory extensions are registered in our tenant, including from multitenant apps?
+  - id: directoryObject_getGraphBPreId
+    intent: Get multiple directory objects by their IDs
+    question: How do I resolve a batch of object IDs to users, groups and devices in one request?
+  - id: directoryObject_validateProperty
+    intent: Validate a group name against naming policy
+    question: Will a Microsoft 365 group display name pass our naming policy before I create it?
+  phrasing_ops: 8
+  slug: azure-ad-directoryobjects-directoryobject-actions-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The directoryObjects.directoryObject API from Microsoft Entra ID (formerly Azure AD), for directoryobjects.directoryobject.
+  name: Microsoft Entra ID (formerly Azure AD) Directory Objects.directory Object API
+  phrasing_intents:
+  - id: directoryObject_ListDirectoryObject
+    intent: List directory objects
+    question: How do I list all directory objects in my Entra ID tenant?
+  - id: directoryObject_CreateDirectoryObject
+    intent: Add a directory object
+    question: Can I post a new generic entity to the directoryObjects collection?
+  - id: directoryObject_GetDirectoryObject
+    intent: Get a directory object
+    question: What kind of object is behind a given directory object ID?
+  - id: directoryObject_UpdateDirectoryObject
+    intent: Update a directory object
+    question: Can I PATCH a directory object generically by its ID?
+  - id: directoryObject_DeleteDirectoryObject
+    intent: Delete a directory object
+    question: How do I delete a group, user, application or service principal by its object ID?
+  - id: directoryObject_GetCount
+    intent: Count directory objects
+    question: How many directory objects exist in the tenant?
+  phrasing_ops: 6
+  slug: azure-ad-directoryobjects-directoryobject-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The directoryObjects.directoryObject.Functions API from Microsoft Entra ID (formerly Azure AD), for directoryobjects.directoryobject.functions.
+  name: Microsoft Entra ID (formerly Azure AD) Directory Objects.directory Object.Functions API
+  phrasing_intents:
+  - id: directoryObject_delta
+    intent: Track changes to directory objects
+    question: How can I get directory objects created, updated or deleted since my last sync without a full read?
+  phrasing_ops: 1
+  slug: azure-ad-directoryobjects-directoryobject-functions-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The directoryRoles.directoryObject API from Microsoft Entra ID (formerly Azure AD), for directoryroles.directoryobject.
+  name: Microsoft Entra ID (formerly Azure AD) Directory Roles.directory Object API
+  phrasing_intents:
+  - id: directoryRole_ListMember
+    intent: List members of a directory role
+    question: Who is assigned to the Global Administrator role in my Entra tenant?
+  - id: directoryRole.member_DeleteDirectoryObjectGraphBPreRef
+    intent: Remove a member from a directory role by id
+    question: How do I take a user out of an admin role in Entra ID?
+  - id: directoryRole_GetMemberAsApplication
+    intent: Get a directory role member as an application
+    question: How do I read a role member cast as an application object?
+  - id: directoryRole_GetMemberAsDevice
+    intent: Get a directory role member as a device
+    question: How do I read a directory role member cast as a device?
+  - id: directoryRole_GetMemberAsGroup
+    intent: Get a directory role member as a group
+    question: How do I read a role member cast as a group, for a role-assignable group?
+  - id: directoryRole_GetMemberAsOrgContact
+    intent: Get a directory role member as an org contact
+    question: How do I read a role member cast as an organizational contact?
+  - id: directoryRole_GetMemberAsServicePrincipal
+    intent: Get a directory role member as a service principal
+    question: How do I read a role member cast as a service principal?
+  - id: directoryRole_GetMemberAsUser
+    intent: Get a directory role member as a user
+    question: How do I read one role member's user profile directly?
+  phrasing_ops: 24
+  slug: azure-ad-directoryroles-directoryobject-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The directoryRoles.directoryRole.Actions API from Microsoft Entra ID (formerly Azure AD), for directoryroles.directoryrole.actions.
+  name: Microsoft Entra ID (formerly Azure AD) Directory Roles.directory Role.Actions API
+  phrasing_intents:
+  - id: directoryRole_checkMemberGroup
+    intent: Check a directory role's membership in given groups
+    question: Which of a list of groups is this directory role a member of?
+  - id: directoryRole_checkMemberObject
+    intent: Check a directory role's membership in given objects
+    question: Is this directory role a member of any of these groups, administrative units or roles?
+  - id: directoryRole_getMemberGroup
+    intent: Get all groups a directory role belongs to
+    question: What are all the group IDs a directory role is a member of?
+  - id: directoryRole_getMemberObject
+    intent: Get all groups, units and roles a directory role belongs to
+    question: Which groups, administrative units and directory roles is a given directory role a member of?
+  - id: directoryRole_restore
+    intent: Restore a recently deleted directory object
+    question: How do I bring back a directory object that was recently deleted?
+  - id: directoryRole_getAvailableExtensionProperty
+    intent: List registered directory extension properties
+    question: Which directory extension definitions are registered in my tenant, including from multitenant apps?
+  - id: directoryRole_getGraphBPreId
+    intent: Fetch directory objects by a list of IDs
+    question: How do I resolve a batch of object IDs to the directory objects they belong to?
+  - id: directoryRole_validateProperty
+    intent: Check a group name against naming policy
+    question: Will a Microsoft 365 group display name comply with our naming policy before I create it?
+  phrasing_ops: 8
+  slug: azure-ad-directoryroles-directoryrole-actions-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The directoryRoles.directoryRole API from Microsoft Entra ID (formerly Azure AD), for directoryroles.directoryrole.
+  name: Microsoft Entra ID (formerly Azure AD) Directory Roles.directory Role API
+  phrasing_intents:
+  - id: directoryRole_ListDirectoryRole
+    intent: List activated directory roles in the tenant
+    question: Which admin roles are currently activated in my Entra tenant?
+  - id: directoryRole_CreateDirectoryRole
+    intent: Activate a directory role from a template
+    question: How do I activate a built-in admin role so I can assign members to it?
+  - id: directoryRole_GetDirectoryRole
+    intent: Get a directory role by object ID
+    question: What are the properties of an activated directory role, looked up by its object ID?
+  - id: directoryRole_UpdateDirectoryRole
+    intent: Update a directory role by object ID
+    question: Can I change an activated directory role's display name or description using its object ID?
+  - id: directoryRole_DeleteDirectoryRole
+    intent: Delete a directory role by object ID
+    question: Can I remove an activated directory role using its object ID?
+  - id: directoryRole_GetDirectoryRoleGraphBPreRoleTemplateId
+    intent: Get a directory role by its role template ID
+    question: Can I look up an activated role using the well-known role template ID instead of the object ID?
+  - id: directoryRole_UpdateDirectoryRoleGraphBPreRoleTemplateId
+    intent: Update a directory role by its role template ID
+    question: How do I patch an activated role when I only know its role template ID?
+  - id: directoryRole_DeleteDirectoryRoleGraphBPreRoleTemplateId
+    intent: Delete a directory role by its role template ID
+    question: Can I delete an activated role by referencing its role template ID?
+  phrasing_ops: 9
+  slug: azure-ad-directoryroles-directoryrole-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The directoryRoles.directoryRole.Functions API from Microsoft Entra ID (formerly Azure AD), for directoryroles.directoryrole.functions.
+  name: Microsoft Entra ID (formerly Azure AD) Directory Roles.directory Role.Functions API
+  phrasing_intents:
+  - id: directoryRole_delta
+    intent: Track directory role changes with delta
+    question: Is there a way to get only the directory roles that were created, updated or deleted since my last sync?
+  phrasing_ops: 1
+  slug: azure-ad-directoryroles-directoryrole-functions-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The directoryRoles.scopedRoleMembership API from Microsoft Entra ID (formerly Azure AD), for directoryroles.scopedrolemembership.
+  name: Microsoft Entra ID (formerly Azure AD) Directory Roles.scoped Role Membership API
+  phrasing_intents:
+  - id: directoryRole_ListScopedMember
+    intent: List scoped members of a directory role
+    question: Who holds a directory role only within an administrative unit?
+  - id: directoryRole_CreateScopedMember
+    intent: Add a scoped member to a directory role
+    question: How do I grant someone a directory role scoped to one administrative unit?
+  - id: directoryRole_GetScopedMember
+    intent: Get one scoped role membership
+    question: Which administrative unit is a specific scoped role membership limited to?
+  - id: directoryRole_UpdateScopedMember
+    intent: Update a scoped role membership
+    question: How do I move an existing scoped role membership to a different administrative unit?
+  - id: directoryRole_DeleteScopedMember
+    intent: Remove a scoped role membership
+    question: How do I revoke someone's directory role within an administrative unit?
+  - id: directoryRole.scopedMember_GetCount
+    intent: Count scoped members of a directory role
+    question: How many administrative-unit-scoped members does a directory role have?
+  phrasing_ops: 6
+  slug: azure-ad-directoryroles-scopedrolemembership-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The directoryRoleTemplates.directoryRoleTemplate.Actions API from Microsoft Entra ID (formerly Azure AD), for directoryroletemplates.directoryroletemplate.actions.
+  name: Microsoft Entra ID (formerly Azure AD) Directory Role Templates.directory Role Template.Actions API
+  phrasing_intents:
+  - id: directoryRoleTemplate_checkMemberGroup
+    intent: Check a role template's membership in given groups
+    question: Which of a list of group IDs is a directory role template a member of?
+  - id: directoryRoleTemplate_checkMemberObject
+    intent: Check a role template's membership in given objects
+    question: Is a directory role template a member of any of these groups, roles or administrative units?
+  - id: directoryRoleTemplate_getMemberGroup
+    intent: Get all groups a role template belongs to
+    question: What groups is a directory role template a member of?
+  - id: directoryRoleTemplate_getMemberObject
+    intent: Get all groups, units and roles a template is in
+    question: Which groups, administrative units and directory roles include a given role template?
+  - id: directoryRoleTemplate_restore
+    intent: Restore a deleted directory object
+    question: How do I bring back a recently deleted directory object from deleted items?
+  - id: directoryRoleTemplate_getAvailableExtensionProperty
+    intent: List registered directory extension properties
+    question: What directory extension attributes are registered in my tenant, including from multitenant apps?
+  - id: directoryRoleTemplate_getGraphBPreId
+    intent: Fetch directory objects by a list of IDs
+    question: Can I resolve a batch of directory object IDs to their objects in one call?
+  - id: directoryRoleTemplate_validateProperty
+    intent: Validate a group name against naming policy
+    question: Does a proposed Microsoft 365 group name comply with my tenant's naming policy?
+  phrasing_ops: 8
+  slug: azure-ad-directoryroletemplates-directoryroletemplate-actions-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The directoryRoleTemplates.directoryRoleTemplate API from Microsoft Entra ID (formerly Azure AD), for directoryroletemplates.directoryroletemplate.
+  name: Microsoft Entra ID (formerly Azure AD) Directory Role Templates.directory Role Template API
+  phrasing_intents:
+  - id: directoryRoleTemplate_ListDirectoryRoleTemplate
+    intent: List directory role templates
+    question: Which built-in directory role templates are available in Entra ID?
+  - id: directoryRoleTemplate_CreateDirectoryRoleTemplate
+    intent: Add a directory role template
+    question: Can I add a new entry to the directory role templates collection?
+  - id: directoryRoleTemplate_GetDirectoryRoleTemplate
+    intent: Get a directory role template
+    question: What does a specific directory role template describe?
+  - id: directoryRoleTemplate_UpdateDirectoryRoleTemplate
+    intent: Update a directory role template
+    question: Can I change the display name or description of a role template?
+  - id: directoryRoleTemplate_DeleteDirectoryRoleTemplate
+    intent: Delete a directory role template
+    question: Can a directory role template be deleted from the collection?
+  - id: directoryRoleTemplate_GetCount
+    intent: Count directory role templates
+    question: How many directory role templates exist?
+  phrasing_ops: 6
+  slug: azure-ad-directoryroletemplates-directoryroletemplate-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The directoryRoleTemplates.directoryRoleTemplate.Functions API from Microsoft Entra ID (formerly Azure AD), for directoryroletemplates.directoryroletemplate.functions.
+  name: Microsoft Entra ID (formerly Azure AD) Directory Role Templates.directory Role Template.Functions API
+  phrasing_intents:
+  - id: directoryRoleTemplate_delta
+    intent: Track changes to directory role templates
+    question: How do I get only the directory role templates that changed since my last sync?
+  phrasing_ops: 1
+  slug: azure-ad-directoryroletemplates-directoryroletemplate-functions-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The groups.appRoleAssignment API from Microsoft Entra ID (formerly Azure AD), for groups.approleassignment.
+  name: Microsoft Entra ID (formerly Azure AD) Groups.app Role Assignment API
+  phrasing_intents:
+  - id: group_ListAppRoleAssignment
+    intent: List app roles granted to a group
+    question: Which application roles has a security group been assigned?
+  - id: group_CreateAppRoleAssignment
+    intent: Assign an app role to a group
+    question: How do I give every member of a security group an application role?
+  - id: group_GetAppRoleAssignment
+    intent: Get one app role assignment of a group
+    question: How do I look up a specific app role a group has been granted?
+  - id: group_UpdateAppRoleAssignment
+    intent: Update a group's app role assignment
+    question: Can I change which role an existing group app role assignment grants?
+  - id: group_DeleteAppRoleAssignment
+    intent: Revoke an app role from a group
+    question: How do I take an application role away from a group?
+  - id: group.appRoleAssignment_GetCount
+    intent: Count app roles assigned to a group
+    question: How many app role assignments does a group have?
+  phrasing_ops: 6
+  slug: azure-ad-groups-approleassignment-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The Groups conversation API from Microsoft Entra ID (formerly Azure AD), for groups conversation.
+  name: Microsoft Entra ID (formerly Azure AD) Groups conversation API
+  phrasing_intents:
+  - id: group_ListConversation
+    intent: List a group's conversations
+    question: How do I see every conversation in a Microsoft 365 group's inbox?
+  - id: group_CreateConversation
+    intent: Start a new conversation in a group
+    question: Can I start a brand-new discussion in a group with its own topic?
+  - id: group_GetConversation
+    intent: Get one group conversation
+    question: Where can I read the topic, preview and senders of a single group conversation?
+  - id: group_DeleteConversation
+    intent: Delete a group conversation
+    question: Can I remove an entire conversation from a group, threads and all?
+  - id: group.conversation_ListThread
+    intent: List threads in a group conversation
+    question: Which threads make up a particular group conversation?
+  - id: group.conversation_CreateThread
+    intent: Create a thread in a group conversation
+    question: Can I add a new thread with its first post to an existing group conversation?
+  - id: group.conversation_GetThread
+    intent: Get one thread from a group conversation
+    question: Can I look up a single conversation thread to see if it's locked and who it went to?
+  - id: group.conversation_UpdateThread
+    intent: Update a group conversation thread
+    question: Can I lock a conversation thread so nobody can reply to it?
+  phrasing_ops: 44
+  slug: azure-ad-groups-conversation-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The groups.conversationThread API from Microsoft Entra ID (formerly Azure AD), for groups.conversationthread.
+  name: Microsoft Entra ID (formerly Azure AD) Groups.conversation Thread API
+  phrasing_intents:
+  - id: group_ListThread
+    intent: List a group's conversation threads
+    question: How do I see all the conversation threads in a Microsoft 365 group?
+  - id: group_CreateThread
+    intent: Start a new group conversation thread
+    question: How do I start a brand new conversation in a group through the Graph API?
+  - id: group_GetThread
+    intent: Get one conversation thread in a group
+    question: How do I read the details of a single thread in a group, like its topic and senders?
+  - id: group_UpdateThread
+    intent: Update a group conversation thread
+    question: How do I lock an existing group thread so nobody can reply?
+  - id: group_DeleteThread
+    intent: Delete a group conversation thread
+    question: How do I delete an entire conversation thread from a group?
+  - id: group.thread_reply
+    intent: Reply to a group conversation thread
+    question: How do I reply to a whole group thread rather than to one specific post?
+  - id: group.thread_ListPost
+    intent: List the posts in a group thread
+    question: How do I read every message posted in a group conversation thread?
+  - id: group.thread_GetPost
+    intent: Get a single post in a group thread
+    question: How do I fetch one specific post from a group conversation thread?
+  phrasing_ops: 39
+  slug: azure-ad-groups-conversationthread-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The groups.directoryObject API from Microsoft Entra ID (formerly Azure AD), for groups.directoryobject.
+  name: Microsoft Entra ID (formerly Azure AD) Groups.directory Object API
+  phrasing_intents:
+  - id: group_ListAcceptedSender
+    intent: List who may post to a group's conversations
+    question: Who is on the accepted senders list allowed to post in a group's conversations?
+  - id: group.acceptedSender_DeleteDirectoryObjectGraphBPreRef
+    intent: Remove one accepted sender from a group
+    question: How do I take a specific user off a group's accepted senders list by their object id?
+  - id: group.acceptedSender_GetCount
+    intent: Count a group's accepted senders
+    question: How many users and groups are on a group's accepted senders list?
+  - id: group_ListAcceptedSenderGraphBPreRef
+    intent: List accepted sender references for a group
+    question: Can I get only the reference links of a group's accepted senders instead of full objects?
+  - id: group_CreateAcceptedSenderGraphBPreRef
+    intent: Allow a user or group to post to a group
+    question: How do I add a user to a group's accepted senders so they can post to its conversations?
+  - id: group_DeleteAcceptedSenderGraphBPreRef
+    intent: Remove an accepted sender by reference link
+    question: Can I remove an accepted sender from a group by passing its @id reference in the query?
+  - id: group_GetCreatedOnBehalfGraphOPre
+    intent: See who a group was created on behalf of
+    question: Which user or application created a group on someone's behalf?
+  - id: group_ListMemberGraphOPre
+    intent: List groups and units a group directly belongs to
+    question: Which groups, administrative units and admin roles is a group a direct member of?
+  phrasing_ops: 121
+  slug: azure-ad-groups-directoryobject-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The Groups extension API from Microsoft Entra ID (formerly Azure AD), for groups extension.
+  name: Microsoft Entra ID (formerly Azure AD) Groups extension API
+  phrasing_intents:
+  - id: group_ListExtension
+    intent: List a group's open extensions
+    question: What custom open extension data is stored on a group?
+  - id: group_CreateExtension
+    intent: Add an open extension to a group
+    question: How do I attach my own custom data to a group?
+  - id: group_GetExtension
+    intent: Get one open extension on a group
+    question: What values are held in a specific open extension on a group?
+  - id: group_UpdateExtension
+    intent: Update an open extension on a group
+    question: How do I change the values stored in a group's open extension?
+  - id: group_DeleteExtension
+    intent: Delete an open extension from a group
+    question: How do I remove custom extension data from a group?
+  - id: group.extension_GetCount
+    intent: Count a group's open extensions
+    question: How many open extensions are defined on a group?
+  phrasing_ops: 6
+  slug: azure-ad-groups-extension-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The groups.group.Actions API from Microsoft Entra ID (formerly Azure AD), for groups.group.actions.
+  name: Microsoft Entra ID (formerly Azure AD) Groups.group.Actions API
+  phrasing_intents:
+  - id: group_addFavorite
+    intent: Add a group to my favorites
+    question: How do I pin a Microsoft 365 group to my favorites so it shows up in Outlook and Teams?
+  - id: group_assignLicense
+    intent: Add or remove licenses on a group
+    question: How do I give every member of a group a license using group-based licensing?
+  - id: group_checkGrantedPermissionsGraphFPreApp
+    intent: Check app permissions granted on a group
+    question: Which resource-specific permissions have apps been granted on this group?
+  - id: group_checkMemberGroup
+    intent: Check a group's membership in listed groups
+    question: Is this group a member of any of the groups on my shortlist, including nested membership?
+  - id: group_checkMemberObject
+    intent: Check a group's membership in listed objects
+    question: Can I test whether a group belongs to specific groups, administrative units or directory roles by ID?
+  - id: group_getMemberGroup
+    intent: List every group a group belongs to
+    question: What are all the groups this group is nested inside, directly or transitively?
+  - id: group_getMemberObject
+    intent: List groups, units and roles a group belongs to
+    question: Which groups, administrative units and directory roles is this group a member of?
+  - id: group_removeFavorite
+    intent: Remove a group from my favorites
+    question: How do I unpin a Microsoft 365 group from my favorites?
+  phrasing_ops: 18
+  slug: azure-ad-groups-group-actions-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The Groups group API from Microsoft Entra ID (formerly Azure AD), for groups group.
+  name: Microsoft Entra ID (formerly Azure AD) Groups group API
+  phrasing_intents:
+  - id: group_ListGroup
+    intent: List groups in the organization
+    question: How do I list all the groups in my Entra ID tenant?
+  - id: group_CreateGroup
+    intent: Create a group
+    question: How do I create a new security group in Entra ID?
+  - id: group_GetGroup
+    intent: Get a group by id
+    question: How do I get the properties of a group when I know its object id?
+  - id: group_UpdateGroup
+    intent: Update a group by id
+    question: How do I rename a group or change its description using its object id?
+  - id: group_DeleteGroup
+    intent: Delete a group by id
+    question: Can a deleted group be restored, and for how long?
+  - id: group_GetGroupGraphBPreUniqueName
+    intent: Get a group by its unique name
+    question: Can I look up a group by its uniqueName instead of its object id?
+  - id: group_UpdateGroupGraphBPreUniqueName
+    intent: Upsert a group by its unique name
+    question: How do I create a group only if one with this unique name doesn't already exist?
+  - id: group_DeleteGroupGraphBPreUniqueName
+    intent: Delete a group by its unique name
+    question: Is it possible to delete a group addressing it by uniqueName rather than id?
+  phrasing_ops: 9
+  slug: azure-ad-groups-group-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The groups.group.Functions API from Microsoft Entra ID (formerly Azure AD), for groups.group.functions.
+  name: Microsoft Entra ID (formerly Azure AD) Groups.group.Functions API
+  phrasing_intents:
+  - id: group.site.getGraphBPrePath_getActivitiesGraphBPreInterval
+    intent: Get default activity stats for a group site path
+    question: What activity has a site path in a group's site seen, without picking dates or an interval?
+  - id: getGroupsByGroupIdSitesBySiteIdMicrosoftGraphGetByPath(path='{path}')MicrosoftGraphGetActivitiesByInterval(startDateTime='{startDateTime}',endDateTime='{endDateTime}',interval='{interval}')
+    intent: Get activity for a group site path over a date range
+    question: How much activity did a group site path see between two dates, broken down by day or week?
+  - id: group.site.getGraphBPrePath_getApplicableContentTypesGraphFPreList
+    intent: List content types addable to a group site list
+    question: Which site content types can I add to a particular list on a group's SharePoint site?
+  - id: group_delta
+    intent: Track changes to groups and memberships
+    question: How can I get only the groups that were created, updated or deleted since my last sync?
+  phrasing_ops: 4
+  slug: azure-ad-groups-group-functions-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The groups.groupLifecyclePolicy API from Microsoft Entra ID (formerly Azure AD), for groups.grouplifecyclepolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Groups.group Lifecycle Policy API
+  phrasing_intents:
+  - id: group_ListGroupLifecyclePolicy
+    intent: List lifecycle policies a group belongs to
+    question: Which expiration policies apply to a given group?
+  - id: group_CreateGroupLifecyclePolicy
+    intent: Create a lifecycle policy under a group
+    question: Can I create an expiration policy with a set lifetime in days from a group's endpoint?
+  - id: group_GetGroupLifecyclePolicy
+    intent: Get a group's lifecycle policy
+    question: What lifetime and notification emails does one of a group's expiration policies use?
+  - id: group_UpdateGroupLifecyclePolicy
+    intent: Update a group's lifecycle policy
+    question: Can I extend the lifetime of an existing group expiration policy?
+  - id: group_DeleteGroupLifecyclePolicy
+    intent: Delete a lifecycle policy via a group
+    question: Can I delete an expiration policy through a group's lifecycle policy link?
+  - id: group.groupLifecyclePolicy_addGroup
+    intent: Add a group to a lifecycle policy
+    question: How do I put a specific group under an expiration policy?
+  - id: group.groupLifecyclePolicy_removeGroup
+    intent: Remove a group from a lifecycle policy
+    question: Can I stop a group from expiring by taking it out of a lifecycle policy?
+  - id: group.groupLifecyclePolicy_GetCount
+    intent: Count lifecycle policies on a group
+    question: How many lifecycle policies is a group part of?
+  phrasing_ops: 8
+  slug: azure-ad-groups-grouplifecyclepolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The groups.groupSetting API from Microsoft Entra ID (formerly Azure AD), for groups.groupsetting.
+  name: Microsoft Entra ID (formerly Azure AD) Groups.group Setting API
+  phrasing_intents:
+  - id: group_ListSetting
+    intent: List a group's settings
+    question: What settings objects are configured on a particular Microsoft 365 group?
+  - id: group_CreateSetting
+    intent: Create a setting on a group from a template
+    question: How do I apply a group setting template, like guest access, to one specific group?
+  - id: group_GetSetting
+    intent: Get one setting on a group
+    question: What values does a specific settings object on a group currently hold?
+  - id: group_UpdateSetting
+    intent: Change values of a group's setting
+    question: How do I change a value, like allowing guests, in an existing group setting?
+  - id: group_DeleteSetting
+    intent: Delete a setting from a group
+    question: Can I remove a group-specific setting so the group falls back to tenant defaults?
+  - id: group.setting_GetCount
+    intent: Count a group's settings
+    question: How many settings objects are applied to a particular group?
+  phrasing_ops: 6
+  slug: azure-ad-groups-groupsetting-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The groups.onPremisesSyncBehavior API from Microsoft Entra ID (formerly Azure AD), for groups.onpremisessyncbehavior.
+  name: Microsoft Entra ID (formerly Azure AD) Groups.on Premises Sync Behavior API
+  phrasing_intents:
+  - id: group_GetOnPremisesSyncBehavior
+    intent: Check whether a group is cloud-managed or synced
+    question: How can I tell if a group's source of authority is still on-premises Active Directory?
+  - id: group_UpdateOnPremisesSyncBehavior
+    intent: Switch a group between cloud-managed and on-prem synced
+    question: How do I move a synced group's source of authority to the cloud?
+  - id: group_DeleteOnPremisesSyncBehavior
+    intent: Remove a group's on-premises sync behavior setting
+    question: Can I clear the on-premises sync behavior object from a group entirely?
+  phrasing_ops: 3
+  slug: azure-ad-groups-onpremisessyncbehavior-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The groups.profilePhoto API from Microsoft Entra ID (formerly Azure AD), for groups.profilephoto.
+  name: Microsoft Entra ID (formerly Azure AD) Groups.profile Photo API
+  phrasing_intents:
+  - id: group_GetPhoto
+    intent: Get metadata for a group's main profile photo
+    question: What are the dimensions of a group's current profile picture?
+  - id: group_UpdatePhoto
+    intent: Update a group's profile photo metadata
+    question: Can I patch the height and width recorded on a group's profile photo?
+  - id: group_DeletePhoto
+    intent: Delete a group's profile photo object
+    question: Can I delete the photo navigation property on a group entirely?
+  - id: group_GetPhotoContent
+    intent: Download a group's current profile picture
+    question: How do I download the actual image file of a group's profile picture?
+  - id: group_SetPhotoContent
+    intent: Upload a new profile picture for a group
+    question: How do I upload or replace the profile picture on a Microsoft 365 group?
+  - id: group_DeletePhotoContent
+    intent: Remove a group's profile picture image
+    question: How can I clear the picture on a group so it falls back to the default?
+  - id: group_ListPhoto
+    intent: List all photo sizes a group owns
+    question: Which photo sizes are available for a group's profile picture?
+  - id: getGroupsByGroupIdPhotosByProfilePhotoId
+    intent: Get details of one photo size for a group
+    question: What are the pixel dimensions of one particular photo size in a group's collection?
+  phrasing_ops: 11
+  slug: azure-ad-groups-profilephoto-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The groups.resourceSpecificPermissionGrant API from Microsoft Entra ID (formerly Azure AD), for groups.resourcespecificpermissiongrant.
+  name: Microsoft Entra ID (formerly Azure AD) Groups.resource Specific Permission Grant API
+  phrasing_intents:
+  - id: group_ListPermissionGrant
+    intent: List apps with resource-specific access to a group
+    question: Which Microsoft Entra apps have been granted access to this group?
+  - id: group_CreatePermissionGrant
+    intent: Grant an app a resource-specific permission on a group
+    question: How do I give an app a resource-specific permission scoped to one group?
+  - id: group_GetPermissionGrant
+    intent: Get one permission grant on a group
+    question: Can I look up a single resource-specific permission grant on a group?
+  - id: group_UpdatePermissionGrant
+    intent: Change an existing permission grant on a group
+    question: How do I change the permission on an existing app grant for a group?
+  - id: group_DeletePermissionGrant
+    intent: Revoke an app's permission grant on a group
+    question: How do I revoke an app's resource-specific access to a group?
+  - id: group.permissionGrant_GetCount
+    intent: Count permission grants on a group
+    question: How many app permission grants exist on this group?
+  phrasing_ops: 6
+  slug: azure-ad-groups-resourcespecificpermissiongrant-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The identity.authenticationEventListener API from Microsoft Entra ID (formerly Azure AD), for identity.authenticationeventlistener.
+  name: Microsoft Entra ID (formerly Azure AD) Identity.authentication Event Listener API
+  phrasing_intents:
+  - id: identity_ListAuthenticationEventListener
+    intent: List authentication event listeners
+    question: Which authentication event listeners are configured in my tenant?
+  - id: identity_CreateAuthenticationEventListener
+    intent: Create an authentication event listener
+    question: How do I create a listener that triggers on an authentication event?
+  - id: identity_GetAuthenticationEventListener
+    intent: Get an authentication event listener
+    question: What are the properties and conditions of one authentication event listener?
+  - id: identity_UpdateAuthenticationEventListener
+    intent: Update an authentication event listener
+    question: Can I change the conditions or name of an existing authentication event listener?
+  - id: identity_DeleteAuthenticationEventListener
+    intent: Delete an authentication event listener
+    question: Can I remove an authentication event listener I no longer use?
+  - id: identity.authenticationEventListener_GetCount
+    intent: Count authentication event listeners
+    question: How many authentication event listeners are set up?
+  phrasing_ops: 6
+  slug: azure-ad-identity-authenticationeventlistener-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The identity.authenticationEventsFlow API from Microsoft Entra ID (formerly Azure AD), for identity.authenticationeventsflow.
+  name: Microsoft Entra ID (formerly Azure AD) Identity.authentication Events Flow API
+  phrasing_intents:
+  - id: identity_ListAuthenticationEventsFlow
+    intent: List authentication events flows (user flows)
+    question: How do I see all the sign-up user flows configured in my Entra External ID tenant?
+  - id: identity_CreateAuthenticationEventsFlow
+    intent: Create an authentication events flow
+    question: How do I create a new self-service sign-up user flow for external users?
+  - id: identity_GetAuthenticationEventsFlow
+    intent: Get one authentication events flow
+    question: How can I look up the full settings of one specific user flow by its ID?
+  - id: identity_UpdateAuthenticationEventsFlow
+    intent: Update an authentication events flow
+    question: How do I rename an existing user flow or change its description?
+  - id: identity_DeleteAuthenticationEventsFlow
+    intent: Delete an authentication events flow
+    question: What happens to linked applications when I delete a user flow?
+  - id: identity.authenticationEventsFlow_GetCondition
+    intent: Get the conditions that trigger a user flow
+    question: What conditions decide whether a particular user flow gets invoked?
+  - id: identity.authenticationEventsFlow_ListIncludeApplication
+    intent: List applications linked to a user flow
+    question: Which apps are currently linked to my self-service sign-up user flow?
+  - id: identity.authenticationEventsFlow_CreateIncludeApplication
+    intent: Link an application to a user flow
+    question: How do I enable a sign-up user flow for one of my applications?
+  phrasing_ops: 39
+  slug: azure-ad-identity-authenticationeventsflow-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The identity.b2xIdentityUserFlow API from Microsoft Entra ID (formerly Azure AD), for identity.b2xidentityuserflow.
+  name: Microsoft Entra ID (formerly Azure AD) Identity.b2x Identity User Flow API
+  phrasing_intents:
+  - id: identity_ListB2xUserFlow
+    intent: List B2X self-service sign-up user flows
+    question: Which self-service sign-up user flows are set up for guests in my Entra tenant?
+  - id: identity_CreateB2xUserFlow
+    intent: Create a B2X self-service sign-up user flow
+    question: How do I create a new self-service sign-up flow for external guests?
+  - id: identity_GetB2xUserFlow
+    intent: Get one B2X user flow
+    question: What are the settings and relationships of one specific guest sign-up user flow?
+  - id: identity_UpdateB2xUserFlow
+    intent: Update a B2X user flow
+    question: How do I change the settings of an existing B2X sign-up user flow?
+  - id: identity_DeleteB2xUserFlow
+    intent: Delete a B2X user flow
+    question: How do I remove a guest self-service sign-up flow I no longer need?
+  - id: identity.b2xUserFlow_GetApiConnectorConfiguration
+    intent: Get the API connectors enabled for a user flow
+    question: Which API connectors are enabled in a B2X user flow?
+  - id: identity.b2xUserFlow_GetPostAttributeCollection
+    intent: Get the post-attribute-collection API connector
+    question: What API connector runs after attributes are collected in my sign-up flow?
+  - id: identity.b2xUserFlow_UpdatePostAttributeCollection
+    intent: Update the post-attribute-collection connector
+    question: How do I change the target URL of the connector called after attribute collection?
+  phrasing_ops: 63
+  slug: azure-ad-identity-b2xidentityuserflow-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The identity.conditionalAccessRoot API from Microsoft Entra ID (formerly Azure AD), for identity.conditionalaccessroot.
+  name: Microsoft Entra ID (formerly Azure AD) Identity.conditional Access Root API
+  phrasing_intents:
+  - id: identity.conditionalAccess_ListAuthenticationContextClassReference
+    intent: List authentication contexts
+    question: Which authentication contexts are defined for Conditional Access in my tenant?
+  - id: identity.conditionalAccess_CreateAuthenticationContextClassReference
+    intent: Add an authentication context
+    question: How do I add a new authentication context like c5 for step-up Conditional Access?
+  - id: identity.conditionalAccess_GetAuthenticationContextClassReference
+    intent: Get one authentication context
+    question: What are the details of a specific authentication context class reference?
+  - id: identity.conditionalAccess_UpdateAuthenticationContextClassReference
+    intent: Create or update an authentication context
+    question: Can I publish an existing authentication context so apps can start using it?
+  - id: identity.conditionalAccess_DeleteAuthenticationContextClassReference
+    intent: Delete an authentication context
+    question: How do I remove an authentication context that no policy uses anymore?
+  - id: identity.conditionalAccess.authenticationContextClassReference_GetCount
+    intent: Count authentication contexts
+    question: How many authentication context class references does my tenant have?
+  - id: identity.conditionalAccess_GetAuthenticationStrength
+    intent: Get the authentication strength root
+    question: What does the authentication strength container under Conditional Access hold?
+  - id: identity.conditionalAccess_UpdateAuthenticationStrength
+    intent: Update the authentication strength root
+    question: How do I change the authentication strength root object as a whole?
+  phrasing_ops: 64
+  slug: azure-ad-identity-conditionalaccessroot-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The identity.customAuthenticationExtension API from Microsoft Entra ID (formerly Azure AD), for identity.customauthenticationextension.
+  name: Microsoft Entra ID (formerly Azure AD) Identity.custom Authentication Extension API
+  phrasing_intents:
+  - id: identity_ListCustomAuthenticationExtension
+    intent: List custom authentication extensions
+    question: Which custom authentication extensions are registered in my Entra tenant?
+  - id: identity_CreateCustomAuthenticationExtension
+    intent: Create a custom authentication extension
+    question: How do I register a new custom authentication extension that calls my API?
+  - id: identity_GetCustomAuthenticationExtension
+    intent: Get a custom authentication extension
+    question: How do I read the configuration of one custom authentication extension?
+  - id: identity_UpdateCustomAuthenticationExtension
+    intent: Update a custom authentication extension
+    question: Can I change the on-error behavior of an existing custom authentication extension?
+  - id: identity_DeleteCustomAuthenticationExtension
+    intent: Delete a custom authentication extension
+    question: How do I delete a custom authentication extension I'm no longer using?
+  - id: identity.customAuthenticationExtension_validateAuthenticationConfiguration
+    intent: Validate a saved extension's endpoint and auth setup
+    question: Is the endpoint and authentication configuration on my existing custom authentication extension valid?
+  - id: identity.customAuthenticationExtension_GetCount
+    intent: Count custom authentication extensions
+    question: How many custom authentication extensions does my tenant have?
+  - id: postIdentityCustomAuthenticationExtensionsMicrosoftGraphValidateAuthenticationConfiguration
+    intent: Validate an endpoint and auth setup before saving
+    question: Can I test an endpoint URL and its authentication settings before creating a custom authentication extension?
+  phrasing_ops: 8
+  slug: azure-ad-identity-customauthenticationextension-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The identity.identityApiConnector API from Microsoft Entra ID (formerly Azure AD), for identity.identityapiconnector.
+  name: Microsoft Entra ID (formerly Azure AD) Identity.identity API Connector API
+  phrasing_intents:
+  - id: identity_ListApiConnector
+    intent: List API connectors for sign-up flows
+    question: Which API connectors are configured for my external identities sign-up flows?
+  - id: identity_CreateApiConnector
+    intent: Create an API connector
+    question: How do I register an external REST endpoint to call during user sign-up?
+  - id: identity_GetApiConnector
+    intent: Get an API connector
+    question: What URL and authentication does a specific API connector use?
+  - id: identity_UpdateApiConnector
+    intent: Update an API connector
+    question: Can I point an existing API connector at a new endpoint URL?
+  - id: identity_DeleteApiConnector
+    intent: Delete an API connector
+    question: Can I remove an API connector my sign-up flow no longer calls?
+  - id: identity.apiConnector_uploadClientCertificate
+    intent: Upload a client certificate to an API connector
+    question: How do I set up certificate authentication on an API connector with a .pfx file?
+  - id: identity.apiConnector_GetCount
+    intent: Count API connectors
+    question: How many API connectors are set up in my tenant?
+  phrasing_ops: 7
+  slug: azure-ad-identity-identityapiconnector-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The identity.identityProviderBase API from Microsoft Entra ID (formerly Azure AD), for identity.identityproviderbase.
+  name: Microsoft Entra ID (formerly Azure AD) Identity.identity Provider Base API
+  phrasing_intents:
+  - id: identity_ListIdentityProvider
+    intent: List configured identity providers
+    question: Which identity providers, like Google or SAML federation, are configured in my tenant?
+  - id: identity_CreateIdentityProvider
+    intent: Configure a new identity provider
+    question: How do I add a social identity provider so users can sign in with it?
+  - id: identity_GetIdentityProvider
+    intent: Get a configured identity provider
+    question: How do I look up the settings of one identity provider in my tenant?
+  - id: identity_UpdateIdentityProvider
+    intent: Update an identity provider
+    question: How do I rename or reconfigure an identity provider I already set up?
+  - id: identity_DeleteIdentityProvider
+    intent: Delete an identity provider
+    question: How do I stop users signing in with a social provider I configured?
+  - id: identity.identityProvider_GetCount
+    intent: Count configured identity providers
+    question: How many identity providers are configured in my tenant?
+  - id: identity.identityProvider_availableProviderType
+    intent: List identity provider types the directory supports
+    question: Which kinds of identity providers can I add to my directory?
+  phrasing_ops: 7
+  slug: azure-ad-identity-identityproviderbase-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The identity.identityUserFlowAttribute API from Microsoft Entra ID (formerly Azure AD), for identity.identityuserflowattribute.
+  name: Microsoft Entra ID (formerly Azure AD) Identity.identity User Flow Attribute API
+  phrasing_intents:
+  - id: identity_ListUserFlowAttribute
+    intent: List user flow attributes
+    question: Which built-in and custom attributes can I collect in my sign-up user flows?
+  - id: identity_CreateUserFlowAttribute
+    intent: Create a custom user flow attribute
+    question: How do I add a custom attribute to collect during user sign-up?
+  - id: identity_GetUserFlowAttribute
+    intent: Get one user flow attribute
+    question: What data type and description does a specific user flow attribute have?
+  - id: identity_UpdateUserFlowAttribute
+    intent: Update a custom user flow attribute
+    question: Can I change the description of a custom user flow attribute?
+  - id: identity_DeleteUserFlowAttribute
+    intent: Delete a custom user flow attribute
+    question: Can I delete a custom attribute I no longer collect in user flows?
+  - id: identity.userFlowAttribute_GetCount
+    intent: Count user flow attributes
+    question: How many user flow attributes are defined in my tenant?
+  phrasing_ops: 6
+  slug: azure-ad-identity-identityuserflowattribute-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The identity.identityVerifiedIdRoot API from Microsoft Entra ID (formerly Azure AD), for identity.identityverifiedidroot.
+  name: Microsoft Entra ID (formerly Azure AD) Identity.identity Verified ID Root API
+  phrasing_intents:
+  - id: identity_GetVerifiedId
+    intent: Get the Verified ID root configuration
+    question: How do I read the tenant's Verified ID entry point in Microsoft Entra?
+  - id: identity_UpdateVerifiedId
+    intent: Update the Verified ID root object
+    question: Can I patch the tenant-level Verified ID object and its profiles in one call?
+  - id: identity_DeleteVerifiedId
+    intent: Delete the Verified ID root object
+    question: Can I remove the whole Verified ID entry point from my tenant's identity settings?
+  - id: identity.verifiedId_ListProfile
+    intent: List Verified ID profiles
+    question: Which Verified ID profiles are configured in my tenant?
+  - id: identity.verifiedId_CreateProfile
+    intent: Create a Verified ID profile
+    question: How do I set up a new Verified ID profile with Face Check?
+  - id: identity.verifiedId_GetProfile
+    intent: Get a Verified ID profile
+    question: How do I read one Verified ID profile's settings and relationships?
+  - id: identity.verifiedId_UpdateProfile
+    intent: Update a Verified ID profile
+    question: Can I change the state or priority of an existing Verified ID profile?
+  - id: identity.verifiedId_DeleteProfile
+    intent: Delete a Verified ID profile
+    question: How do I delete a Verified ID profile I no longer need?
+  phrasing_ops: 9
+  slug: azure-ad-identity-identityverifiedidroot-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The identity.riskPreventionContainer API from Microsoft Entra ID (formerly Azure AD), for identity.riskpreventioncontainer.
+  name: Microsoft Entra ID (formerly Azure AD) Identity.risk Prevention Container API
+  phrasing_intents:
+  - id: identity_GetRiskPrevention
+    intent: Get fraud and risk prevention settings
+    question: Where do I see my tenant's fraud and risk prevention configuration for External ID?
+  - id: identity_UpdateRiskPrevention
+    intent: Update the risk prevention configuration
+    question: How do I change the fraud protection and firewall providers in one update to the risk prevention container?
+  - id: identity_DeleteRiskPrevention
+    intent: Delete the risk prevention configuration
+    question: Can I wipe the whole risk prevention configuration from my tenant?
+  - id: identity.riskPrevention_ListFraudProtectionProvider
+    intent: List fraud protection providers
+    question: Which fraud protection providers are connected to my External ID tenant?
+  - id: identity.riskPrevention_CreateFraudProtectionProvider
+    intent: Add a fraud protection provider
+    question: How do I connect a new fraud protection provider to my sign-up flows?
+  - id: identity.riskPrevention_GetFraudProtectionProvider
+    intent: Get a fraud protection provider
+    question: How do I look up the settings of one fraud protection provider by ID?
+  - id: identity.riskPrevention_UpdateFraudProtectionProvider
+    intent: Update a fraud protection provider
+    question: How do I rename or reconfigure an existing fraud protection provider?
+  - id: identity.riskPrevention_DeleteFraudProtectionProvider
+    intent: Delete a fraud protection provider
+    question: How do I disconnect a fraud protection provider I no longer use?
+  phrasing_ops: 23
+  slug: azure-ad-identity-riskpreventioncontainer-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The oauth2PermissionGrants.oAuth2PermissionGrant API from Microsoft Entra ID (formerly Azure AD), for oauth2permissiongrants.oauth2permissiongrant.
+  name: Microsoft Entra ID (formerly Azure AD) Oauth2 Permission Grants.o Auth2 Permission Grant API
+  phrasing_intents:
+  - id: oauth2PermissionGrant_ListOAuth2PermissionGrant
+    intent: List delegated permission grants
+    question: Which client apps have been granted delegated permissions to call APIs for signed-in users?
+  - id: oauth2PermissionGrant_CreateOAuth2PermissionGrant
+    intent: Grant delegated permissions to a client app
+    question: How do I programmatically consent to delegated scopes for an app on behalf of all users?
+  - id: oauth2PermissionGrant_GetOAuth2PermissionGrant
+    intent: Get one delegated permission grant
+    question: What scopes does a specific delegated permission grant cover?
+  - id: oauth2PermissionGrant_UpdateOAuth2PermissionGrant
+    intent: Change the scopes on a delegated grant
+    question: Can I add or remove scopes on a consent grant that already exists?
+  - id: oauth2PermissionGrant_DeleteOAuth2PermissionGrant
+    intent: Revoke a delegated permission grant
+    question: How do I revoke consent an app was given to act on users' behalf?
+  - id: oauth2PermissionGrant_GetCount
+    intent: Count delegated permission grants
+    question: How many delegated permission grants exist across my tenant?
+  phrasing_ops: 6
+  slug: azure-ad-oauth2permissiongrants-oauth2permissiongrant-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The oauth2PermissionGrants.oAuth2PermissionGrant.Functions API from Microsoft Entra ID (formerly Azure AD), for oauth2permissiongrants.oauth2permissiongrant.functions.
+  name: Microsoft Entra ID (formerly Azure AD) Oauth2 Permission Grants.o Auth2 Permission Grant.Functions API
+  phrasing_intents:
+  - id: oauth2PermissionGrant_delta
+    intent: Track changes to delegated permission grants
+    question: Which delegated permission grants were added, changed or removed since my last sync?
+  phrasing_ops: 1
+  slug: azure-ad-oauth2permissiongrants-oauth2permissiongrant-functions-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The policies.activityBasedTimeoutPolicy API from Microsoft Entra ID (formerly Azure AD), for policies.activitybasedtimeoutpolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Policies.activity Based Timeout Policy API
+  phrasing_intents:
+  - id: policy_ListActivityBasedTimeoutPolicy
+    intent: List activity-based timeout policies
+    question: Which idle session timeout policies are defined in my tenant?
+  - id: policy_CreateActivityBasedTimeoutPolicy
+    intent: Create an activity-based timeout policy
+    question: How do I set up automatic sign-out after inactivity for web apps?
+  - id: policy_GetActivityBasedTimeoutPolicy
+    intent: Get an activity-based timeout policy
+    question: What are the settings of one idle session timeout policy?
+  - id: policy_UpdateActivityBasedTimeoutPolicy
+    intent: Update an activity-based timeout policy
+    question: How do I change an existing idle session timeout policy?
+  - id: policy_DeleteActivityBasedTimeoutPolicy
+    intent: Delete an activity-based timeout policy
+    question: How do I remove an idle session timeout policy?
+  - id: policy.activityBasedTimeoutPolicy_ListAppliesTo
+    intent: List objects a timeout policy applies to
+    question: Which directory objects is an idle timeout policy applied to?
+  - id: policy.activityBasedTimeoutPolicy_GetAppliesTo
+    intent: Get one object a timeout policy applies to
+    question: Is a specific directory object covered by an idle timeout policy?
+  - id: policy.activityBasedTimeoutPolicy.appliesTo_GetCount
+    intent: Count objects a timeout policy applies to
+    question: How many objects is an idle timeout policy applied to?
+  phrasing_ops: 9
+  slug: azure-ad-policies-activitybasedtimeoutpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The policies.adminConsentRequestPolicy API from Microsoft Entra ID (formerly Azure AD), for policies.adminconsentrequestpolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Policies.admin Consent Request Policy API
+  phrasing_intents:
+  - id: policy_GetAdminConsentRequestPolicy
+    intent: Get the admin consent request policy
+    question: Is the admin consent request workflow turned on in my tenant?
+  - id: policy_UpdateAdminConsentRequestPolicy
+    intent: Configure admin consent requests
+    question: How do I turn on admin consent requests so users can ask for app approval?
+  - id: policy_DeleteAdminConsentRequestPolicy
+    intent: Delete the admin consent request policy
+    question: Can I delete the admin consent request policy object?
+  phrasing_ops: 3
+  slug: azure-ad-policies-adminconsentrequestpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The policies.appManagementPolicy API from Microsoft Entra ID (formerly Azure AD), for policies.appmanagementpolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Policies.app Management Policy API
+  phrasing_intents:
+  - id: policy_ListAppManagementPolicy
+    intent: List app management policies
+    question: Which app management policies exist in my Entra tenant?
+  - id: policy_CreateAppManagementPolicy
+    intent: Create an app management policy
+    question: How do I create a policy that limits password lifetimes on specific apps?
+  - id: policy_GetAppManagementPolicy
+    intent: Get an app management policy
+    question: What credential restrictions does a particular app management policy enforce?
+  - id: policy_UpdateAppManagementPolicy
+    intent: Update an app management policy
+    question: Can I switch off an existing app management policy without deleting it?
+  - id: policy_DeleteAppManagementPolicy
+    intent: Delete an app management policy
+    question: Can I delete an app management policy I no longer need?
+  - id: policy.appManagementPolicy_ListAppliesTo
+    intent: List apps an app management policy applies to
+    question: Which applications and service principals are assigned a given app management policy?
+  - id: policy.appManagementPolicy_GetAppliesTo
+    intent: Get one object an app management policy applies to
+    question: Can I fetch a single app or service principal from a policy's applied-to list?
+  - id: policy.appManagementPolicy.appliesTo_GetCount
+    intent: Count objects an app management policy covers
+    question: How many apps and service principals is an app management policy applied to?
+  phrasing_ops: 9
+  slug: azure-ad-policies-appmanagementpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The policies.authenticationFlowsPolicy API from Microsoft Entra ID (formerly Azure AD), for policies.authenticationflowspolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Policies.authentication Flows Policy API
+  phrasing_intents:
+  - id: policy_GetAuthenticationFlowsPolicy
+    intent: Get the authentication flows policy
+    question: Is self-service sign-up enabled for guest users in my tenant?
+  - id: policy_UpdateAuthenticationFlowsPolicy
+    intent: Turn self-service sign-up on or off
+    question: How do I enable self-service sign-up for external users?
+  - id: policy_DeleteAuthenticationFlowsPolicy
+    intent: Delete the authentication flows policy
+    question: Can I delete the authentication flows policy navigation property?
+  phrasing_ops: 3
+  slug: azure-ad-policies-authenticationflowspolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The policies.authenticationMethodsPolicy API from Microsoft Entra ID (formerly Azure AD), for policies.authenticationmethodspolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Policies.authentication Methods Policy API
+  phrasing_intents:
+  - id: policy_GetAuthenticationMethodsPolicy
+    intent: Get the tenant authentication methods policy
+    question: Which authentication methods are enabled for users in my tenant?
+  - id: policy_UpdateAuthenticationMethodsPolicy
+    intent: Update the authentication methods policy
+    question: How do I change how often users must reconfirm their authentication methods?
+  - id: policy_DeleteAuthenticationMethodsPolicy
+    intent: Delete the authentication methods policy
+    question: Can I delete the authentication methods policy object entirely?
+  - id: policy.authenticationMethodsPolicy_ListAuthenticationMethodConfiguration
+    intent: List authentication method configurations
+    question: What's the configuration of each authentication method, like FIDO2 or SMS, in my tenant?
+  - id: policy.authenticationMethodsPolicy_CreateAuthenticationMethodConfiguration
+    intent: Add an authentication method configuration
+    question: How do I add a new external authentication method configuration to the policy?
+  - id: policy.authenticationMethodsPolicy_GetAuthenticationMethodConfiguration
+    intent: Get one authentication method configuration
+    question: Is a specific authentication method enabled, and who is excluded from it?
+  - id: policy.authenticationMethodsPolicy_UpdateAuthenticationMethodConfiguration
+    intent: Enable, disable or scope an authentication method
+    question: How do I disable a specific authentication method for the whole tenant?
+  - id: policy.authenticationMethodsPolicy_DeleteAuthenticationMethodConfiguration
+    intent: Delete an authentication method configuration
+    question: How do I remove an external authentication method from my tenant?
+  phrasing_ops: 9
+  slug: azure-ad-policies-authenticationmethodspolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The policies.authenticationStrengthPolicy API from Microsoft Entra ID (formerly Azure AD), for policies.authenticationstrengthpolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Policies.authentication Strength Policy API
+  phrasing_intents:
+  - id: policy_ListAuthenticationStrengthPolicy
+    intent: List authentication strength policies
+    question: Which authentication strengths, built-in and custom, are available in my tenant?
+  - id: policy_CreateAuthenticationStrengthPolicy
+    intent: Create a custom authentication strength
+    question: How do I define a custom authentication strength that only allows phishing-resistant methods?
+  - id: policy_GetAuthenticationStrengthPolicy
+    intent: Get an authentication strength policy
+    question: Which method combinations does a specific authentication strength allow?
+  - id: policy_UpdateAuthenticationStrengthPolicy
+    intent: Update an authentication strength's name or description
+    question: How do I rename a custom authentication strength?
+  - id: policy_DeleteAuthenticationStrengthPolicy
+    intent: Delete a custom authentication strength
+    question: How do I delete a custom authentication strength I created?
+  - id: policy.authenticationStrengthPolicy_ListCombinationConfiguration
+    intent: List combination configurations of a strength
+    question: What extra restrictions, like specific FIDO2 key models, are set on an authentication strength?
+  - id: policy.authenticationStrengthPolicy_CreateCombinationConfiguration
+    intent: Add a combination configuration to a strength
+    question: How do I require a specific kind of authenticator for one combination in an authentication strength?
+  - id: policy.authenticationStrengthPolicy_GetCombinationConfiguration
+    intent: Get one combination configuration of a strength
+    question: How do I read a single combination configuration on an authentication strength?
+  phrasing_ops: 14
+  slug: azure-ad-policies-authenticationstrengthpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The policies.authorizationPolicy API from Microsoft Entra ID (formerly Azure AD), for policies.authorizationpolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Policies.authorization Policy API
+  phrasing_intents:
+  - id: policy_GetAuthorizationPolicy
+    intent: Get the tenant authorization policy
+    question: Who is allowed to invite guests into my Entra tenant?
+  - id: policy_UpdateAuthorizationPolicy
+    intent: Update the tenant authorization policy
+    question: How do I restrict guest invitations to admins only?
+  - id: policy_DeleteAuthorizationPolicy
+    intent: Delete the authorization policy
+    question: Is there a way to delete the authorization policy navigation property?
+  phrasing_ops: 3
+  slug: azure-ad-policies-authorizationpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The policies.claimsMappingPolicy API from Microsoft Entra ID (formerly Azure AD), for policies.claimsmappingpolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Policies.claims Mapping Policy API
+  phrasing_intents:
+  - id: policy_ListClaimsMappingPolicy
+    intent: List claims-mapping policies
+    question: Which claims-mapping policies are defined in our Entra tenant?
+  - id: policy_CreateClaimsMappingPolicy
+    intent: Create a claims-mapping policy
+    question: How do I customize the claims emitted in tokens for an application?
+  - id: policy_GetClaimsMappingPolicy
+    intent: Get a claims-mapping policy
+    question: What does a specific claims-mapping policy's definition look like?
+  - id: policy_UpdateClaimsMappingPolicy
+    intent: Update a claims-mapping policy
+    question: Can I change the claims an existing claims-mapping policy emits?
+  - id: policy_DeleteClaimsMappingPolicy
+    intent: Delete a claims-mapping policy
+    question: How do I remove a claims-mapping policy I no longer use?
+  - id: policy.claimsMappingPolicy_ListAppliesTo
+    intent: List what a claims-mapping policy applies to
+    question: Which service principals is a claims-mapping policy assigned to?
+  - id: policy.claimsMappingPolicy_GetAppliesTo
+    intent: Get one object a claims-mapping policy targets
+    question: How do I check a single directory object that a claims-mapping policy is applied to?
+  - id: policy.claimsMappingPolicy.appliesTo_GetCount
+    intent: Count objects a claims-mapping policy applies to
+    question: How many apps or service principals use a given claims-mapping policy?
+  phrasing_ops: 9
+  slug: azure-ad-policies-claimsmappingpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The policies.conditionalAccessPolicy API from Microsoft Entra ID (formerly Azure AD), for policies.conditionalaccesspolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Policies.conditional Access Policy API
+  phrasing_intents:
+  - id: policy_ListConditionalAccessPolicy
+    intent: List conditional access policies
+    question: Which conditional access policies are configured in our Microsoft Entra tenant?
+  - id: policy_CreateConditionalAccessPolicy
+    intent: Create a conditional access policy
+    question: How do I require MFA for a set of users with a new conditional access policy?
+  - id: policy_GetConditionalAccessPolicy
+    intent: Get a conditional access policy
+    question: What conditions and grant controls does a specific conditional access policy use?
+  - id: policy_UpdateConditionalAccessPolicy
+    intent: Update a conditional access policy
+    question: Can I switch an existing conditional access policy from report-only to enabled?
+  - id: policy_DeleteConditionalAccessPolicy
+    intent: Delete a conditional access policy
+    question: How do I remove a conditional access policy from the tenant?
+  - id: policy.conditionalAccessPolicy_restore
+    intent: Restore a deleted conditional access policy
+    question: Can I bring back a conditional access policy that was deleted?
+  - id: policy.conditionalAccessPolicy_GetCount
+    intent: Count conditional access policies
+    question: How many conditional access policies do we have?
+  phrasing_ops: 7
+  slug: azure-ad-policies-conditionalaccesspolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The policies.crossTenantAccessPolicy API from Microsoft Entra ID (formerly Azure AD), for policies.crosstenantaccesspolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Policies.cross Tenant Access Policy API
+  phrasing_intents:
+  - id: policy_GetCrossTenantAccessPolicy
+    intent: View the tenant's cross-tenant access policy
+    question: How do I see my tenant's overall cross-tenant access policy in Microsoft Entra ID?
+  - id: policy_UpdateCrossTenantAccessPolicy
+    intent: Update the top-level cross-tenant access policy
+    question: Can I change which cloud endpoints are allowed for cross-tenant collaboration?
+  - id: policy_DeleteCrossTenantAccessPolicy
+    intent: Delete the cross-tenant access policy object
+    question: Can the whole cross-tenant access policy object be deleted from the policies root?
+  - id: policy.crossTenantAccessPolicy_GetDefault
+    intent: View the default cross-tenant access settings
+    question: What are the default inbound and outbound B2B settings that apply to tenants without a partner config?
+  - id: policy.crossTenantAccessPolicy_UpdateDefault
+    intent: Change default cross-tenant access settings
+    question: How can I block outbound B2B collaboration by default for every external tenant?
+  - id: policy.crossTenantAccessPolicy_DeleteDefault
+    intent: Delete the default cross-tenant configuration
+    question: Can I delete the default configuration object under the cross-tenant access policy?
+  - id: policy.crossTenantAccessPolicy.default_resetToSystemDefault
+    intent: Reset default cross-tenant settings to system default
+    question: How do I undo all my customizations to the default cross-tenant access settings?
+  - id: policy.crossTenantAccessPolicy_ListPartner
+    intent: List partner-specific cross-tenant configurations
+    question: Which external tenants have their own partner configuration in our cross-tenant access policy?
+  phrasing_ops: 30
+  slug: azure-ad-policies-crosstenantaccesspolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The policies.deviceRegistrationPolicy API from Microsoft Entra ID (formerly Azure AD), for policies.deviceregistrationpolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Policies.device Registration Policy API
+  phrasing_intents:
+  - id: policy_GetDeviceRegistrationPolicy
+    intent: View the device registration policy
+    question: What is the device quota per user in our Microsoft Entra device registration policy?
+  phrasing_ops: 1
+  slug: azure-ad-policies-deviceregistrationpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The policies.featureRolloutPolicy API from Microsoft Entra ID (formerly Azure AD), for policies.featurerolloutpolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Policies.feature Rollout Policy API
+  phrasing_intents:
+  - id: policy_ListFeatureRolloutPolicy
+    intent: List feature rollout policies
+    question: Which staged rollout policies are set up in my Entra tenant?
+  - id: policy_CreateFeatureRolloutPolicy
+    intent: Create a feature rollout policy
+    question: How do I start a staged rollout of a feature like passthrough authentication to some users?
+  - id: policy_GetFeatureRolloutPolicy
+    intent: Get a feature rollout policy
+    question: What feature and settings does one staged rollout policy have?
+  - id: policy_UpdateFeatureRolloutPolicy
+    intent: Update a feature rollout policy
+    question: How do I turn off an existing staged rollout policy?
+  - id: policy_DeleteFeatureRolloutPolicy
+    intent: Delete a feature rollout policy
+    question: How do I delete a staged rollout policy I'm finished with?
+  - id: policy.featureRolloutPolicy_ListAppliesTo
+    intent: List who a feature rollout applies to
+    question: Which groups or objects is a staged rollout feature enabled for?
+  - id: policy.featureRolloutPolicy_CreateAppliesTo
+    intent: Add a directory object to a feature rollout
+    question: How do I add a group to a staged rollout by posting the directory object?
+  - id: policy.featureRolloutPolicy.appliesTo_DeleteDirectoryObjectGraphBPreRef
+    intent: Remove one object from a feature rollout
+    question: How do I take a specific group out of a staged rollout by its ID?
+  phrasing_ops: 13
+  slug: azure-ad-policies-featurerolloutpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The policies.federatedTokenValidationPolicy API from Microsoft Entra ID (formerly Azure AD), for policies.federatedtokenvalidationpolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Policies.federated Token Validation Policy API
+  phrasing_intents:
+  - id: policy_GetFederatedTokenValidationPolicy
+    intent: Get the federated token validation policy
+    question: What is the federated token validation policy set to in my tenant?
+  - id: policy_UpdateFederatedTokenValidationPolicy
+    intent: Update the federated token validation policy
+    question: How do I change which domains are validated for federated tokens?
+  - id: policy_DeleteFederatedTokenValidationPolicy
+    intent: Delete the federated token validation policy
+    question: Can I delete the federated token validation policy altogether?
+  phrasing_ops: 3
+  slug: azure-ad-policies-federatedtokenvalidationpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The policies.homeRealmDiscoveryPolicy API from Microsoft Entra ID (formerly Azure AD), for policies.homerealmdiscoverypolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Policies.home Realm Discovery Policy API
+  phrasing_intents:
+  - id: policy_ListHomeRealmDiscoveryPolicy
+    intent: List home realm discovery policies
+    question: Which home realm discovery policies exist in my tenant?
+  - id: policy_CreateHomeRealmDiscoveryPolicy
+    intent: Create a home realm discovery policy
+    question: How do I create a new home realm discovery policy?
+  - id: policy_GetHomeRealmDiscoveryPolicy
+    intent: Get a home realm discovery policy
+    question: What are the properties and definition of one home realm discovery policy?
+  - id: policy_UpdateHomeRealmDiscoveryPolicy
+    intent: Update a home realm discovery policy
+    question: Can I change the settings of an existing home realm discovery policy?
+  - id: policy_DeleteHomeRealmDiscoveryPolicy
+    intent: Delete a home realm discovery policy
+    question: Can I remove a home realm discovery policy I no longer need?
+  - id: policy.homeRealmDiscoveryPolicy_ListAppliesTo
+    intent: List objects a home realm discovery policy applies to
+    question: Which applications or service principals is a home realm discovery policy assigned to?
+  - id: policy.homeRealmDiscoveryPolicy_GetAppliesTo
+    intent: Get one object a home realm discovery policy applies to
+    question: Can I check a single object that a home realm discovery policy has been applied to?
+  - id: policy.homeRealmDiscoveryPolicy.appliesTo_GetCount
+    intent: Count objects a home realm discovery policy applies to
+    question: How many objects is a home realm discovery policy applied to?
+  phrasing_ops: 9
+  slug: azure-ad-policies-homerealmdiscoverypolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The policies.identitySecurityDefaultsEnforcementPolicy API from Microsoft Entra ID (formerly Azure AD), for policies.identitysecuritydefaultsenforcementpolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Policies.identity Security Defaults Enforcement Policy API
+  phrasing_intents:
+  - id: policy_GetIdentitySecurityDefaultsEnforcementPolicy
+    intent: Check whether security defaults are enabled
+    question: Are security defaults turned on in my Entra tenant?
+  - id: policy_UpdateIdentitySecurityDefaultsEnforcementPolicy
+    intent: Turn security defaults on or off
+    question: How do I enable security defaults for my tenant?
+  - id: policy_DeleteIdentitySecurityDefaultsEnforcementPolicy
+    intent: Delete the security defaults enforcement policy
+    question: Can I delete the security defaults enforcement policy object itself?
+  phrasing_ops: 3
+  slug: azure-ad-policies-identitysecuritydefaultsenforcementpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The policies.ownerlessGroupPolicy API from Microsoft Entra ID (formerly Azure AD), for policies.ownerlessgrouppolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Policies.ownerless Group Policy API
+  phrasing_intents:
+  - id: policy_GetOwnerlessGroupPolicy
+    intent: View the tenant's ownerless group policy
+    question: What is our current policy for Microsoft 365 groups that have no owner?
+  - id: policy_UpdateOwnerlessGroupPolicy
+    intent: Create or update the ownerless group policy
+    question: How do I set up notifications asking members to take ownership of groups that lost their owner?
+  phrasing_ops: 2
+  slug: azure-ad-policies-ownerlessgrouppolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The policies.permissionGrantPolicy API from Microsoft Entra ID (formerly Azure AD), for policies.permissiongrantpolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Policies.permission Grant Policy API
+  phrasing_intents:
+  - id: policy_ListPermissionGrantPolicy
+    intent: List permission grant policies
+    question: Which permission grant policies control app consent in my tenant?
+  - id: policy_CreatePermissionGrantPolicy
+    intent: Create a permission grant policy
+    question: How do I define a custom policy for when users may consent to apps?
+  - id: policy_GetPermissionGrantPolicy
+    intent: Get a permission grant policy
+    question: What conditions does a particular consent policy include and exclude?
+  - id: policy_UpdatePermissionGrantPolicy
+    intent: Update a permission grant policy
+    question: How do I replace the include and exclude conditions on an existing consent policy in one update?
+  - id: policy_DeletePermissionGrantPolicy
+    intent: Delete a permission grant policy
+    question: Can I remove a custom consent policy I no longer need?
+  - id: policy.permissionGrantPolicy_ListExclude
+    intent: List a consent policy's exclude conditions
+    question: Which condition sets are excluded from a permission grant policy?
+  - id: policy.permissionGrantPolicy_CreateExclude
+    intent: Add an exclude condition to a consent policy
+    question: How do I exclude a specific client app from a permission grant policy?
+  - id: policy.permissionGrantPolicy_GetExclude
+    intent: Get one exclude condition set of a policy
+    question: What exactly does a single exclusion rule in a consent policy match?
+  phrasing_ops: 18
+  slug: azure-ad-policies-permissiongrantpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The policies.policyRoot API from Microsoft Entra ID (formerly Azure AD), for policies.policyroot.
+  name: Microsoft Entra ID (formerly Azure AD) Policies.policy Root API
+  phrasing_intents:
+  - id: policy.policyRoot_GetPolicyRoot
+    intent: Get the tenant's policy root
+    question: What policies are configured in my Microsoft Entra tenant overall?
+  - id: policy.policyRoot_UpdatePolicyRoot
+    intent: Update the tenant's policy root
+    question: How do I update the policy root to change the authorization policy?
+  phrasing_ops: 2
+  slug: azure-ad-policies-policyroot-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The policies.tenantAppManagementPolicy API from Microsoft Entra ID (formerly Azure AD), for policies.tenantappmanagementpolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Policies.tenant App Management Policy API
+  phrasing_intents:
+  - id: policy_GetDefaultAppManagementPolicy
+    intent: Get the tenant default app management policy
+    question: What credential restrictions does my tenant enforce on apps by default?
+  - id: policy_UpdateDefaultAppManagementPolicy
+    intent: Update the tenant default app management policy
+    question: How do I turn on tenant-wide restrictions for app secrets and certificates?
+  - id: policy_DeleteDefaultAppManagementPolicy
+    intent: Delete the tenant default app management policy
+    question: Can I delete the tenant-wide default app management policy?
+  phrasing_ops: 3
+  slug: azure-ad-policies-tenantappmanagementpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The policies.tokenIssuancePolicy API from Microsoft Entra ID (formerly Azure AD), for policies.tokenissuancepolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Policies.token Issuance Policy API
+  phrasing_intents:
+  - id: policy_ListTokenIssuancePolicy
+    intent: List token issuance policies
+    question: Which token issuance policies are defined in my tenant?
+  - id: policy_CreateTokenIssuancePolicy
+    intent: Create a token issuance policy
+    question: How do I define a new policy that controls the SAML tokens Entra ID issues?
+  - id: policy_GetTokenIssuancePolicy
+    intent: Get a token issuance policy
+    question: What SAML token characteristics does one specific token issuance policy define?
+  - id: policy_UpdateTokenIssuancePolicy
+    intent: Update a token issuance policy
+    question: How do I change the settings of an existing token issuance policy?
+  - id: policy_DeleteTokenIssuancePolicy
+    intent: Delete a token issuance policy
+    question: Can I remove a token issuance policy we no longer use?
+  - id: policy.tokenIssuancePolicy_ListAppliesTo
+    intent: List apps a token issuance policy applies to
+    question: Which applications is a given token issuance policy assigned to?
+  - id: policy.tokenIssuancePolicy_GetAppliesTo
+    intent: Get one object a token policy applies to
+    question: Is a specific application among the objects a token issuance policy is applied to?
+  - id: policy.tokenIssuancePolicy.appliesTo_GetCount
+    intent: Count objects a token issuance policy covers
+    question: How many applications is one token issuance policy applied to?
+  phrasing_ops: 9
+  slug: azure-ad-policies-tokenissuancepolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The policies.tokenLifetimePolicy API from Microsoft Entra ID (formerly Azure AD), for policies.tokenlifetimepolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Policies.token Lifetime Policy API
+  phrasing_intents:
+  - id: policy_ListTokenLifetimePolicy
+    intent: List token lifetime policies
+    question: What token lifetime policies are defined in my tenant?
+  - id: policy_CreateTokenLifetimePolicy
+    intent: Create a token lifetime policy
+    question: How do I create a policy that shortens access token lifetime?
+  - id: policy_GetTokenLifetimePolicy
+    intent: Get a token lifetime policy
+    question: What token lifetime does a particular policy define?
+  - id: policy_UpdateTokenLifetimePolicy
+    intent: Update a token lifetime policy
+    question: How do I change the lifetime set in an existing token lifetime policy?
+  - id: policy_DeleteTokenLifetimePolicy
+    intent: Delete a token lifetime policy
+    question: How do I remove a token lifetime policy we no longer want?
+  - id: policy.tokenLifetimePolicy_ListAppliesTo
+    intent: List apps a token lifetime policy applies to
+    question: Which applications or service principals is a token lifetime policy applied to?
+  - id: policy.tokenLifetimePolicy_GetAppliesTo
+    intent: Get one object a token lifetime policy applies to
+    question: Is a specific application covered by a given token lifetime policy?
+  - id: policy.tokenLifetimePolicy.appliesTo_GetCount
+    intent: Count objects a token lifetime policy applies to
+    question: How many apps is a token lifetime policy applied to?
+  phrasing_ops: 9
+  slug: azure-ad-policies-tokenlifetimepolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The policies.unifiedRoleManagementPolicy API from Microsoft Entra ID (formerly Azure AD), for policies.unifiedrolemanagementpolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Policies.unified Role Management Policy API
+  phrasing_intents:
+  - id: policy_ListRoleManagementPolicy
+    intent: List PIM role management policies
+    question: Which PIM policies apply to Microsoft Entra roles or group membership in my tenant?
+  - id: policy_CreateRoleManagementPolicy
+    intent: Create a role management policy
+    question: Is it possible to add a new role management policy for a scope?
+  - id: policy_GetRoleManagementPolicy
+    intent: Get one role management policy
+    question: What are the details of a specific PIM role management policy?
+  - id: policy_UpdateRoleManagementPolicy
+    intent: Update a role management policy
+    question: How do I rename or re-describe an existing PIM policy?
+  - id: policy_DeleteRoleManagementPolicy
+    intent: Delete a role management policy
+    question: Can I delete a role management policy I created?
+  - id: policy.roleManagementPolicy_ListEffectiveRule
+    intent: List a policy's effective rules
+    question: Which approval and expiration rules actually take effect after inherited tenant-wide rules are applied?
+  - id: policy.roleManagementPolicy_CreateEffectiveRule
+    intent: Add an effective rule to a policy
+    question: Can I create an effective rule entry on a role management policy?
+  - id: policy.roleManagementPolicy_GetEffectiveRule
+    intent: Get one effective rule of a policy
+    question: What is the effective, inheritance-evaluated value of one specific rule on a PIM policy?
+  phrasing_ops: 18
+  slug: azure-ad-policies-unifiedrolemanagementpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The policies.unifiedRoleManagementPolicyAssignment API from Microsoft Entra ID (formerly Azure AD), for policies.unifiedrolemanagementpolicyassignment.
+  name: Microsoft Entra ID (formerly Azure AD) Policies.unified Role Management Policy Assignment API
+  phrasing_intents:
+  - id: policy_ListRoleManagementPolicyAssignment
+    intent: List PIM role management policy assignments
+    question: Which role management policies are assigned to Entra roles and groups in PIM?
+  - id: policy_CreateRoleManagementPolicyAssignment
+    intent: Create a role management policy assignment
+    question: Can I link a role management policy to a role definition at a given scope?
+  - id: policy_GetRoleManagementPolicyAssignment
+    intent: Get a PIM role management policy assignment
+    question: What are the details of one PIM policy assignment for a role or group?
+  - id: policy_UpdateRoleManagementPolicyAssignment
+    intent: Update a role management policy assignment
+    question: Can I point an existing PIM policy assignment at a different policy?
+  - id: policy_DeleteRoleManagementPolicyAssignment
+    intent: Delete a role management policy assignment
+    question: Can I remove a PIM policy assignment from a role?
+  - id: policy.roleManagementPolicyAssignment_GetPolicy
+    intent: Get the policy behind a PIM policy assignment
+    question: Which role management policy and rules does a PIM assignment actually enforce?
+  - id: policy.roleManagementPolicyAssignment_GetCount
+    intent: Count role management policy assignments
+    question: How many role management policy assignments exist in PIM?
+  phrasing_ops: 7
+  slug: azure-ad-policies-unifiedrolemanagementpolicyassignment-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The roleManagement.rbacApplication API from Microsoft Entra ID (formerly Azure AD), for rolemanagement.rbacapplication.
+  name: Microsoft Entra ID (formerly Azure AD) Role Management.rbac Application API
+  phrasing_intents:
+  - id: roleManagement_GetDirectory
+    intent: Get the directory role management container
+    question: What does the role management directory container expose in Entra ID?
+  - id: roleManagement_UpdateDirectory
+    intent: Update the directory role management container
+    question: Can I patch the directory RBAC provider object itself rather than one role?
+  - id: roleManagement_DeleteDirectory
+    intent: Delete the directory role management container
+    question: Is it possible to delete the whole directory RBAC provider navigation property?
+  - id: roleManagement.directory_ListResourceNamespace
+    intent: List directory resource namespaces
+    question: Which resource namespaces exist for directory role permissions?
+  - id: roleManagement.directory_CreateResourceNamespace
+    intent: Create a directory resource namespace
+    question: Can I add a new resource namespace to the directory RBAC provider?
+  - id: roleManagement.directory_GetResourceNamespace
+    intent: Get a directory resource namespace
+    question: How can I look up a single directory resource namespace by its ID?
+  - id: roleManagement.directory_UpdateResourceNamespace
+    intent: Update a directory resource namespace
+    question: Can I rename a directory resource namespace?
+  - id: roleManagement.directory_DeleteResourceNamespace
+    intent: Delete a directory resource namespace
+    question: Can I remove a resource namespace from the directory RBAC provider?
+  phrasing_ops: 224
+  slug: azure-ad-rolemanagement-rbacapplication-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The servicePrincipals.appManagementPolicy API from Microsoft Entra ID (formerly Azure AD), for serviceprincipals.appmanagementpolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Service Principals.app Management Policy API
+  phrasing_intents:
+  - id: servicePrincipal_ListAppManagementPolicy
+    intent: List app management policies on a service principal
+    question: Which app management policies are applied to a particular service principal?
+  - id: servicePrincipal_GetAppManagementPolicy
+    intent: Get one app management policy on a service principal
+    question: Can I read a specific app management policy through the service principal it applies to?
+  - id: servicePrincipal.appManagementPolicy_GetCount
+    intent: Count app management policies on a service principal
+    question: How many app management policies apply to a service principal?
+  phrasing_ops: 3
+  slug: azure-ad-serviceprincipals-appmanagementpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The servicePrincipals.appRoleAssignment API from Microsoft Entra ID (formerly Azure AD), for serviceprincipals.approleassignment.
+  name: Microsoft Entra ID (formerly Azure AD) Service Principals.app Role Assignment API
+  phrasing_intents:
+  - id: servicePrincipal_ListAppRoleAssignedTo
+    intent: List who has been granted an app's roles
+    question: Which users, groups and apps have been granted roles on my API's service principal?
+  - id: servicePrincipal_CreateAppRoleAssignedTo
+    intent: Grant a user, group or app a role on a resource app
+    question: How do I give a user or group an app role on an enterprise application?
+  - id: servicePrincipal_GetAppRoleAssignedTo
+    intent: Get one grant of a resource app's role
+    question: Who received a specific role assignment on my resource app, and which role was it?
+  - id: servicePrincipal_UpdateAppRoleAssignedTo
+    intent: Update a role grant on a resource app
+    question: Can I change which role a user holds on my resource app without deleting the grant?
+  - id: servicePrincipal_DeleteAppRoleAssignedTo
+    intent: Revoke a user, group or app's role on a resource app
+    question: How do I remove a user's access to an enterprise application?
+  - id: servicePrincipal.appRoleAssignedTo_GetCount
+    intent: Count grants of a resource app's roles
+    question: How many users, groups and apps have been granted roles on my resource app?
+  - id: servicePrincipal_ListAppRoleAssignment
+    intent: List app roles a service principal holds
+    question: Which application permissions has a client app's service principal been granted on other APIs?
+  - id: servicePrincipal_CreateAppRoleAssignment
+    intent: Grant an application permission to a client app
+    question: How do I grant an application permission to a client app's service principal?
+  phrasing_ops: 12
+  slug: azure-ad-serviceprincipals-approleassignment-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The servicePrincipals.claimsMappingPolicy API from Microsoft Entra ID (formerly Azure AD), for serviceprincipals.claimsmappingpolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Service Principals.claims Mapping Policy API
+  phrasing_intents:
+  - id: servicePrincipal_ListClaimsMappingPolicy
+    intent: List claims mapping policies on a service principal
+    question: Which claims mapping policies are assigned to this service principal?
+  - id: servicePrincipal.claimsMappingPolicy_DeleteClaimsMappingPolicyGraphBPreRef
+    intent: Unassign a claims mapping policy by id
+    question: How do I remove a specific claims mapping policy from a service principal using the policy id in the path?
+  - id: servicePrincipal.claimsMappingPolicy_GetCount
+    intent: Count claims mapping policies on a service principal
+    question: How many claims mapping policies are assigned to one service principal?
+  - id: servicePrincipal_ListClaimsMappingPolicyGraphBPreRef
+    intent: List claims mapping policy references
+    question: Can I get just the references (@odata.id links) for claims mapping policies on a service principal?
+  - id: servicePrincipal_CreateClaimsMappingPolicyGraphBPreRef
+    intent: Assign a claims mapping policy to a service principal
+    question: How do I assign a claims mapping policy to an enterprise app?
+  - id: servicePrincipal_DeleteClaimsMappingPolicyGraphBPreRef
+    intent: Unassign a claims mapping policy by reference
+    question: Can I remove a claims mapping policy by passing its @id reference as a query parameter?
+  phrasing_ops: 6
+  slug: azure-ad-serviceprincipals-claimsmappingpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The servicePrincipals.delegatedPermissionClassification API from Microsoft Entra ID (formerly Azure AD), for serviceprincipals.delegatedpermissionclassification.
+  name: Microsoft Entra ID (formerly Azure AD) Service Principals.delegated Permission Classification API
+  phrasing_intents:
+  - id: servicePrincipal_ListDelegatedPermissionClassification
+    intent: List delegated permission classifications
+    question: Which delegated permissions exposed by my API have been classified?
+  - id: servicePrincipal_CreateDelegatedPermissionClassification
+    intent: Classify a delegated permission
+    question: How do I classify a delegated permission as low impact?
+  - id: servicePrincipal_GetDelegatedPermissionClassification
+    intent: Get a delegated permission classification
+    question: Can I read a single delegated permission classification?
+  - id: servicePrincipal_UpdateDelegatedPermissionClassification
+    intent: Update a delegated permission classification
+    question: Can I change a delegated permission's classification after setting it?
+  - id: servicePrincipal_DeleteDelegatedPermissionClassification
+    intent: Remove a delegated permission classification
+    question: How do I remove a classification from a delegated permission?
+  - id: servicePrincipal.delegatedPermissionClassification_GetCount
+    intent: Count delegated permission classifications
+    question: How many delegated permission classifications does a service principal have?
+  phrasing_ops: 6
+  slug: azure-ad-serviceprincipals-delegatedpermissionclassification-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The servicePrincipals.directoryObject API from Microsoft Entra ID (formerly Azure AD), for serviceprincipals.directoryobject.
+  name: Microsoft Entra ID (formerly Azure AD) Service Principals.directory Object API
+  phrasing_intents:
+  - id: servicePrincipal_ListCreatedObject
+    intent: List objects a service principal created
+    question: Which directory objects were created by a particular service principal?
+  - id: servicePrincipal_GetCreatedObject
+    intent: Get one object a service principal created
+    question: What are the details of a single object that a service principal created?
+  - id: servicePrincipal_GetCreatedObjectAsServicePrincipal
+    intent: Get a created object typed as a service principal
+    question: Can I read a created object with its service principal properties rather than generic directory fields?
+  - id: servicePrincipal.createdObject_GetCount
+    intent: Count objects a service principal created
+    question: How many directory objects has a given service principal created?
+  - id: servicePrincipal_ListCreatedObjectAsServicePrincipal
+    intent: List service principals a service principal created
+    question: Which service principals were created by another service principal?
+  - id: servicePrincipal.CreatedObject_GetCountAsServicePrincipal
+    intent: Count service principals a service principal created
+    question: How many service principals has one service principal created?
+  - id: servicePrincipal_ListMemberGraphOPre
+    intent: List a service principal's direct memberships
+    question: Which groups and directory roles is a service principal directly a member of?
+  - id: servicePrincipal_GetMemberGraphOPre
+    intent: Get one direct membership of a service principal
+    question: Can I fetch a single group or role that a service principal is directly a member of?
+  phrasing_ops: 66
+  slug: azure-ad-serviceprincipals-directoryobject-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The servicePrincipals.endpoint API from Microsoft Entra ID (formerly Azure AD), for serviceprincipals.endpoint.
+  name: Microsoft Entra ID (formerly Azure AD) Service Principals.endpoint API
+  phrasing_intents:
+  - id: servicePrincipal_ListEndpoint
+    intent: List a service principal's endpoints
+    question: Which endpoints are registered on a given service principal?
+  - id: servicePrincipal_CreateEndpoint
+    intent: Add an endpoint to a service principal
+    question: How do I register a new endpoint URI on a service principal?
+  - id: servicePrincipal_GetEndpoint
+    intent: Get one service principal endpoint
+    question: What URI and capability does a specific service principal endpoint have?
+  - id: servicePrincipal_UpdateEndpoint
+    intent: Update a service principal endpoint
+    question: How do I change the URI of an existing service principal endpoint?
+  - id: servicePrincipal_DeleteEndpoint
+    intent: Remove an endpoint from a service principal
+    question: How do I delete an endpoint from a service principal?
+  - id: servicePrincipal.endpoint_GetCount
+    intent: Count a service principal's endpoints
+    question: How many endpoints does a given service principal have?
+  phrasing_ops: 6
+  slug: azure-ad-serviceprincipals-endpoint-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The servicePrincipals.federatedIdentityCredential API from Microsoft Entra ID (formerly Azure AD), for serviceprincipals.federatedidentitycredential.
+  name: Microsoft Entra ID (formerly Azure AD) Service Principals.federated Identity Credential API
+  phrasing_intents:
+  - id: servicePrincipal_ListFederatedIdentityCredential
+    intent: List a service principal's federated credentials
+    question: Which federated identity credentials are configured on a managed identity's service principal?
+  - id: servicePrincipal_CreateFederatedIdentityCredential
+    intent: Add a federated credential to a service principal
+    question: How do I let an external CI pipeline or workload sign in as a managed identity without a secret?
+  - id: servicePrincipal_GetFederatedIdentityCredential
+    intent: Get a federated credential by ID
+    question: What issuer and subject does a specific federated credential on a service principal trust?
+  - id: servicePrincipal_UpdateFederatedIdentityCredential
+    intent: Update a federated credential by ID
+    question: Can I change the subject on an existing federated credential using its ID?
+  - id: servicePrincipal_DeleteFederatedIdentityCredential
+    intent: Delete a federated credential by ID
+    question: How do I revoke a workload's federated trust on a service principal using the credential ID?
+  - id: servicePrincipal.federatedIdentityCredential_GetGraphBPreName
+    intent: Get a federated credential by name
+    question: Can I look up a federated identity credential on a service principal by its name instead of its ID?
+  - id: servicePrincipal.federatedIdentityCredential_UpdateGraphBPreName
+    intent: Update a federated credential by name
+    question: Can I update a federated identity credential by addressing it with its name?
+  - id: servicePrincipal.federatedIdentityCredential_DeleteGraphBPreName
+    intent: Delete a federated credential by name
+    question: Can I delete a federated identity credential by its name rather than its ID?
+  phrasing_ops: 9
+  slug: azure-ad-serviceprincipals-federatedidentitycredential-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The servicePrincipals.homeRealmDiscoveryPolicy API from Microsoft Entra ID (formerly Azure AD), for serviceprincipals.homerealmdiscoverypolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Service Principals.home Realm Discovery Policy API
+  phrasing_intents:
+  - id: servicePrincipal_ListHomeRealmDiscoveryPolicy
+    intent: List home realm discovery policies on an app
+    question: Which home realm discovery policies are assigned to a service principal?
+  - id: servicePrincipal.homeRealmDiscoveryPolicy_DeleteHomeRealmDiscoveryPolicyGraphBPreRef
+    intent: Remove an HRD policy from an app by policy ID
+    question: How do I unassign a specific home realm discovery policy from a service principal by its ID?
+  - id: servicePrincipal.homeRealmDiscoveryPolicy_GetCount
+    intent: Count HRD policies on a service principal
+    question: How many home realm discovery policies are assigned to one service principal?
+  - id: servicePrincipal_ListHomeRealmDiscoveryPolicyGraphBPreRef
+    intent: List references to an app's HRD policies
+    question: Can I get just the $ref links of HRD policies assigned to a service principal?
+  - id: servicePrincipal_CreateHomeRealmDiscoveryPolicyGraphBPreRef
+    intent: Assign an HRD policy to a service principal
+    question: How do I assign a home realm discovery policy to an enterprise app?
+  - id: servicePrincipal_DeleteHomeRealmDiscoveryPolicyGraphBPreRef
+    intent: Remove an HRD policy from an app by reference
+    question: How do I unassign an HRD policy from a service principal using its @id reference?
+  phrasing_ops: 6
+  slug: azure-ad-serviceprincipals-homerealmdiscoverypolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The servicePrincipals.oAuth2PermissionGrant API from Microsoft Entra ID (formerly Azure AD), for serviceprincipals.oauth2permissiongrant.
+  name: Microsoft Entra ID (formerly Azure AD) Service Principals.o Auth2 Permission Grant API
+  phrasing_intents:
+  - id: servicePrincipal_ListOauth2PermissionGrant
+    intent: List delegated permission grants for an app
+    question: Which delegated permissions have users or admins consented to for a client app?
+  - id: servicePrincipal_GetOauth2PermissionGrant
+    intent: Get one delegated permission grant for an app
+    question: How do I read a single OAuth2 permission grant on a service principal?
+  - id: servicePrincipal.oauth2PermissionGrant_GetCount
+    intent: Count delegated permission grants for an app
+    question: How many delegated permission grants does a service principal have?
+  phrasing_ops: 3
+  slug: azure-ad-serviceprincipals-oauth2permissiongrant-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The servicePrincipals.remoteDesktopSecurityConfiguration API from Microsoft Entra ID (formerly Azure AD), for serviceprincipals.remotedesktopsecurityconfiguration.
+  name: Microsoft Entra ID (formerly Azure AD) Service Principals.remote Desktop Security Configuration API
+  phrasing_intents:
+  - id: servicePrincipal_GetRemoteDesktopSecurityConfiguration
+    intent: View an app's Remote Desktop security configuration
+    question: Is Entra ID authentication for Remote Desktop turned on for this service principal?
+  - id: servicePrincipal_UpdateRemoteDesktopSecurityConfiguration
+    intent: Enable or disable Entra RDP auth on an app
+    question: How do I turn on Microsoft Entra ID authentication for Remote Desktop Protocol?
+  - id: servicePrincipal_DeleteRemoteDesktopSecurityConfiguration
+    intent: Remove an app's Remote Desktop security configuration
+    question: What happens to RDP sign-in if I delete the remote desktop security configuration?
+  - id: servicePrincipal.remoteDesktopSecurityConfiguration_ListApprovedClientApp
+    intent: List approved Remote Desktop client apps
+    question: Which client apps are approved for Remote Desktop connections on this app?
+  - id: servicePrincipal.remoteDesktopSecurityConfiguration_CreateApprovedClientApp
+    intent: Approve a client app for Remote Desktop
+    question: How do I add a new approved client app to the RDP security configuration?
+  - id: servicePrincipal.remoteDesktopSecurityConfiguration_GetApprovedClientApp
+    intent: Get one approved Remote Desktop client app
+    question: What are the details of a specific approved RDP client app?
+  - id: servicePrincipal.remoteDesktopSecurityConfiguration_UpdateApprovedClientApp
+    intent: Rename an approved Remote Desktop client app
+    question: Can I change the display name of an approved RDP client app?
+  - id: servicePrincipal.remoteDesktopSecurityConfiguration_DeleteApprovedClientApp
+    intent: Revoke an approved Remote Desktop client app
+    question: How do I stop a client app from being approved for RDP?
+  phrasing_ops: 15
+  slug: azure-ad-serviceprincipals-remotedesktopsecurityconfiguration-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The servicePrincipals.servicePrincipal.Actions API from Microsoft Entra ID (formerly Azure AD), for serviceprincipals.serviceprincipal.actions.
+  name: Microsoft Entra ID (formerly Azure AD) Service Principals.service Principal.Actions API
+  phrasing_intents:
+  - id: servicePrincipal_addKey
+    intent: Add a key credential to a service principal
+    question: How do I roll an expiring certificate key on a service principal?
+  - id: servicePrincipal_addPassword
+    intent: Add a client secret to a service principal
+    question: Can I generate a new client secret for a service principal?
+  - id: servicePrincipal_addTokenSigningCertificate
+    intent: Create a token signing certificate for a service principal
+    question: How do I create a self-signed SAML token signing certificate for an enterprise app?
+  - id: servicePrincipal_checkMemberGroup
+    intent: Check a service principal's membership in given groups
+    question: Is a service principal a member of any of these specific groups?
+  - id: servicePrincipal_checkMemberObject
+    intent: Check a service principal's membership in given objects
+    question: Can I test whether a service principal is a member of specific groups, roles or administrative units?
+  - id: servicePrincipal_getMemberGroup
+    intent: Get all groups a service principal belongs to
+    question: Which groups is a service principal a member of, including nested ones?
+  - id: servicePrincipal_getMemberObject
+    intent: Get all groups, roles and units a service principal is in
+    question: What groups, administrative units and directory roles does a service principal belong to?
+  - id: servicePrincipal_removeKey
+    intent: Remove a key credential from a service principal
+    question: How do I retire an old certificate key from a service principal?
+  phrasing_ops: 13
+  slug: azure-ad-serviceprincipals-serviceprincipal-actions-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The servicePrincipals.servicePrincipal API from Microsoft Entra ID (formerly Azure AD), for serviceprincipals.serviceprincipal.
+  name: Microsoft Entra ID (formerly Azure AD) Service Principals.service Principal API
+  phrasing_intents:
+  - id: servicePrincipal_ListServicePrincipal
+    intent: List service principals
+    question: Which enterprise apps and service principals exist in my tenant?
+  - id: servicePrincipal_CreateServicePrincipal
+    intent: Create a service principal
+    question: How do I create a service principal for an app registration?
+  - id: servicePrincipal_GetServicePrincipal
+    intent: Get a service principal by object ID
+    question: How can I read a service principal when I have its object ID?
+  - id: servicePrincipal_UpdateServicePrincipal
+    intent: Upsert a service principal by object ID
+    question: How do I update a service principal's settings given its object ID?
+  - id: servicePrincipal_DeleteServicePrincipal
+    intent: Delete a service principal by object ID
+    question: Can I delete an enterprise app's service principal using its object ID?
+  - id: servicePrincipal_GetServicePrincipalGraphBPreAppId
+    intent: Get a service principal by its app ID
+    question: Can I look up a service principal using the application (client) ID instead of the object ID?
+  - id: servicePrincipal_UpdateServicePrincipalGraphBPreAppId
+    intent: Upsert a service principal by its app ID
+    question: Can I create a service principal if missing, or update it, addressed by appId?
+  - id: servicePrincipal_DeleteServicePrincipalGraphBPreAppId
+    intent: Delete a service principal by its app ID
+    question: Can I delete a service principal knowing only its application client ID?
+  phrasing_ops: 9
+  slug: azure-ad-serviceprincipals-serviceprincipal-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The servicePrincipals.servicePrincipal.Functions API from Microsoft Entra ID (formerly Azure AD), for serviceprincipals.serviceprincipal.functions.
+  name: Microsoft Entra ID (formerly Azure AD) Service Principals.service Principal.Functions API
+  phrasing_intents:
+  - id: servicePrincipal_delta
+    intent: Track changes to service principals
+    question: How do I get only the service principals that were created, updated or deleted since my last sync?
+  phrasing_ops: 1
+  slug: azure-ad-serviceprincipals-serviceprincipal-functions-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The servicePrincipals.synchronization API from Microsoft Entra ID (formerly Azure AD), for serviceprincipals.synchronization.
+  name: Microsoft Entra ID (formerly Azure AD) Service Principals.synchronization API
+  phrasing_intents:
+  - id: servicePrincipal_GetSynchronization
+    intent: Get an app's provisioning synchronization setup
+    question: What does the overall provisioning synchronization resource look like for one enterprise app?
+  - id: servicePrincipal_SetSynchronization
+    intent: Replace an app's whole synchronization resource
+    question: Can I overwrite a service principal's entire synchronization resource in a single PUT?
+  - id: servicePrincipal_DeleteSynchronization
+    intent: Remove an app's entire synchronization resource
+    question: How do I tear down all provisioning synchronization for an enterprise app?
+  - id: servicePrincipal.synchronization_ListJob
+    intent: List an app's provisioning sync jobs
+    question: Which provisioning synchronization jobs exist for an enterprise app?
+  - id: servicePrincipal.synchronization_CreateJob
+    intent: Create a provisioning sync job for an app
+    question: How do I set up a new user provisioning job for an enterprise app?
+  - id: servicePrincipal.synchronization_GetJob
+    intent: Get one provisioning sync job
+    question: What is the current status and schedule of a specific provisioning job?
+  - id: servicePrincipal.synchronization_UpdateJob
+    intent: Update a provisioning sync job's settings
+    question: Can I change the run schedule of an existing provisioning job?
+  - id: servicePrincipal.synchronization_DeleteJob
+    intent: Stop and delete a provisioning sync job
+    question: What happens to already-synced accounts when I delete a provisioning job?
+  phrasing_ops: 56
+  slug: azure-ad-serviceprincipals-synchronization-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The servicePrincipals.tokenIssuancePolicy API from Microsoft Entra ID (formerly Azure AD), for serviceprincipals.tokenissuancepolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Service Principals.token Issuance Policy API
+  phrasing_intents:
+  - id: servicePrincipal_ListTokenIssuancePolicy
+    intent: List a service principal's token issuance policies
+    question: Which token issuance policies are assigned to a service principal?
+  - id: servicePrincipal.tokenIssuancePolicy_DeleteTokenIssuancePolicyGraphBPreRef
+    intent: Unassign a token issuance policy by its ID
+    question: Can I unassign a specific token issuance policy from a service principal using the policy ID in the path?
+  - id: servicePrincipal.tokenIssuancePolicy_GetCount
+    intent: Count a service principal's token issuance policies
+    question: How many token issuance policies are assigned to a service principal?
+  - id: servicePrincipal_ListTokenIssuancePolicyGraphBPreRef
+    intent: List token issuance policy references
+    question: Can I get just the reference links of the token issuance policies on a service principal?
+  - id: servicePrincipal_CreateTokenIssuancePolicyGraphBPreRef
+    intent: Assign a token issuance policy to a service principal
+    question: How do I apply a token issuance policy to an enterprise app's service principal?
+  - id: servicePrincipal_DeleteTokenIssuancePolicyGraphBPreRef
+    intent: Unassign a token issuance policy by @id reference
+    question: Can I remove a token issuance policy link by passing its reference as an @id query value?
+  phrasing_ops: 6
+  slug: azure-ad-serviceprincipals-tokenissuancepolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The servicePrincipals.tokenLifetimePolicy API from Microsoft Entra ID (formerly Azure AD), for serviceprincipals.tokenlifetimepolicy.
+  name: Microsoft Entra ID (formerly Azure AD) Service Principals.token Lifetime Policy API
+  phrasing_intents:
+  - id: servicePrincipal_ListTokenLifetimePolicy
+    intent: List token lifetime policies on a service principal
+    question: Which token lifetime policy is assigned to an enterprise app's service principal?
+  - id: servicePrincipal.tokenLifetimePolicy_DeleteTokenLifetimePolicyGraphBPreRef
+    intent: Unassign a token lifetime policy by id
+    question: How do I remove a specific token lifetime policy from a service principal?
+  - id: servicePrincipal.tokenLifetimePolicy_GetCount
+    intent: Count token lifetime policies on a service principal
+    question: Does this service principal have a token lifetime policy, going by the count?
+  - id: servicePrincipal_ListTokenLifetimePolicyGraphBPreRef
+    intent: List token lifetime policy references
+    question: Can I get just the reference link of a service principal's token lifetime policy?
+  - id: servicePrincipal_CreateTokenLifetimePolicyGraphBPreRef
+    intent: Assign a token lifetime policy to a service principal
+    question: How do I apply a token lifetime policy to a service principal?
+  - id: servicePrincipal_DeleteTokenLifetimePolicyGraphBPreRef
+    intent: Unassign a token lifetime policy by reference query
+    question: Can I remove a token lifetime policy from a service principal by passing its @id as a query parameter?
+  phrasing_ops: 6
+  slug: azure-ad-serviceprincipals-tokenlifetimepolicy-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The users.agreementAcceptance API from Microsoft Entra ID (formerly Azure AD), for users.agreementacceptance.
+  name: Microsoft Entra ID (formerly Azure AD) Users.agreement Acceptance API
+  phrasing_intents:
+  - id: user_ListAgreementAcceptance
+    intent: List a user's terms of use acceptances
+    question: Which terms of use agreements has a user accepted or declined?
+  - id: user_GetAgreementAcceptance
+    intent: Get one terms of use acceptance for a user
+    question: How do I read a single agreement acceptance record for a user?
+  - id: user.agreementAcceptance_GetCount
+    intent: Count a user's terms of use acceptances
+    question: How many terms of use acceptances does a user have on record?
+  phrasing_ops: 3
+  slug: azure-ad-users-agreementacceptance-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The users.appRoleAssignment API from Microsoft Entra ID (formerly Azure AD), for users.approleassignment.
+  name: Microsoft Entra ID (formerly Azure AD) Users.app Role Assignment API
+  phrasing_intents:
+  - id: user_ListAppRoleAssignment
+    intent: List a user's app role assignments
+    question: Which application roles has a particular user been granted?
+  - id: user_CreateAppRoleAssignment
+    intent: Assign an app role to a user
+    question: How do I give a user a specific role in an enterprise application?
+  - id: user_GetAppRoleAssignment
+    intent: Get one of a user's app role assignments
+    question: How do I read the details of one specific app role assignment for a user?
+  - id: user_UpdateAppRoleAssignment
+    intent: Update a user's app role assignment
+    question: Can I change the role on an existing app role assignment for a user?
+  - id: user_DeleteAppRoleAssignment
+    intent: Remove an app role from a user
+    question: How do I revoke a user's access to an application role?
+  - id: user.appRoleAssignment_GetCount
+    intent: Count a user's app role assignments
+    question: How many applications is a user assigned to?
+  phrasing_ops: 6
+  slug: azure-ad-users-approleassignment-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The Users authentication API from Microsoft Entra ID (formerly Azure AD), for users authentication.
+  name: Microsoft Entra ID (formerly Azure AD) Users authentication API
+  phrasing_intents:
+  - id: user_GetAuthentication
+    intent: Get a user's authentication root
+    question: Where do I see the authentication object that holds all of a user's sign-in method collections?
+  - id: user_UpdateAuthentication
+    intent: Update a user's authentication root
+    question: Can I patch the authentication object on a user to replace several method collections at once?
+  - id: user_DeleteAuthentication
+    intent: Delete a user's authentication root
+    question: Is it possible to delete the whole authentication navigation property on a user?
+  - id: user.authentication_ListEmailMethod
+    intent: List a user's email authentication methods
+    question: Which email address has a user registered for self-service password reset?
+  - id: user.authentication_CreateEmailMethod
+    intent: Register an email authentication method
+    question: How do I add a password reset email address to a user in Entra ID?
+  - id: user.authentication_GetEmailMethod
+    intent: Get one email authentication method
+    question: What email address is stored on a specific email authentication method for a user?
+  - id: user.authentication_UpdateEmailMethod
+    intent: Change a user's authentication email address
+    question: Can I change the email address on an existing email authentication method for a user?
+  - id: user.authentication_DeleteEmailMethod
+    intent: Remove a user's email authentication method
+    question: How do I remove a user's password reset email address?
+  phrasing_ops: 68
+  slug: azure-ad-users-authentication-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.directoryObject API from Microsoft Entra ID (formerly Azure AD), for users.directoryobject.
+  name: Microsoft Entra ID (formerly Azure AD) Users.directory Object API
+  phrasing_intents:
+  - id: users.ListCreatedObjects
+    intent: List directory objects a user created
+    question: Which directory objects did a particular user create?
+  - id: users.GetCreatedObjects
+    intent: Get one object a user created
+    question: How do I look up a single object from a user's created objects?
+  - id: users.createdObjects.GetCount-c0ed
+    intent: Count the objects a user created
+    question: How many directory objects has a given user created?
+  - id: users.ListDirectReports
+    intent: List a user's direct reports
+    question: Who reports directly to a given user or agent user?
+  - id: users.GetDirectReports
+    intent: Get one direct report of a user
+    question: How do I fetch a single person from someone's direct reports?
+  - id: users.directReports.GetCount-0678
+    intent: Count a user's direct reports
+    question: How many direct reports does a manager have?
+  - id: users.GetManager
+    intent: Get a user's manager
+    question: Who is a given user's or agent user's manager?
+  - id: users.GetRefManager
+    intent: Get a reference to a user's manager
+    question: How do I get just the reference link to someone's manager instead of the full object?
+  phrasing_ops: 88
+  slug: azure-ad-users-directoryobject-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Users extension API from Microsoft Entra ID (formerly Azure AD), for users extension.
+  name: Microsoft Entra ID (formerly Azure AD) Users extension API
+  phrasing_intents:
+  - id: users.ListExtensions
+    intent: List open extensions on a user
+    question: What custom open extensions have been stored on a user's profile?
+  - id: users.CreateExtensions
+    intent: Add an open extension to a user
+    question: How do I attach custom data to a user with an open extension?
+  - id: users.GetExtensions
+    intent: Get one open extension on a user
+    question: How do I read a specific custom extension stored on a user?
+  - id: users.UpdateExtensions
+    intent: Update an open extension on a user
+    question: Can I change the custom values in a user's existing open extension?
+  - id: users.DeleteExtensions
+    intent: Delete an open extension from a user
+    question: Can I remove custom data I stored on a user as an open extension?
+  - id: users.extensions.GetCount-4b1c
+    intent: Count open extensions on a user
+    question: How many open extensions does a user have?
+  phrasing_ops: 6
+  slug: azure-ad-users-extension-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.itemInsights API from Microsoft Entra ID (formerly Azure AD), for users.iteminsights.
+  name: Microsoft Entra ID (formerly Azure AD) Users.item Insights API
+  phrasing_intents:
+  - id: users.GetInsights
+    intent: Get a user's item insights
+    question: How do I see the document insights Microsoft Graph has calculated for a user?
+  - id: users.UpdateInsights
+    intent: Update a user's item insights container
+    question: Is there a patch call for a user's top-level insights object?
+  - id: users.DeleteInsights
+    intent: Delete a user's item insights
+    question: Can I wipe the calculated document insights for a user?
+  - id: users.insights.ListShared
+    intent: List documents shared with or by a user
+    question: Which files have been shared with or by a particular user recently?
+  - id: users.insights.CreateShared
+    intent: Add a shared-document insight for a user
+    question: Can I add a shared insight record to a user's insights?
+  - id: users.insights.GetShared
+    intent: Get one shared-document insight
+    question: What details are stored for one specific shared-document insight?
+  - id: users.insights.UpdateShared
+    intent: Update a shared-document insight
+    question: Can I change the visualization details on an existing shared insight?
+  - id: users.insights.DeleteShared
+    intent: Delete a shared-document insight
+    question: Can I remove one shared-document insight from a user's list?
+  phrasing_ops: 25
+  slug: azure-ad-users-iteminsights-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.licenseDetails API from Microsoft Entra ID (formerly Azure AD), for users.licensedetails.
+  name: Microsoft Entra ID (formerly Azure AD) Users.license Details API
+  phrasing_intents:
+  - id: users.ListLicenseDetails
+    intent: List a user's license details
+    question: Which licenses and service plans does a user have?
+  - id: users.CreateLicenseDetails
+    intent: Add a license detail record to a user
+    question: Can I create a licenseDetails entry on a user through this endpoint?
+  - id: users.GetLicenseDetails
+    intent: Get one license detail of a user
+    question: Which service plans are included in one specific license a user holds?
+  - id: users.UpdateLicenseDetails
+    intent: Update a license detail record on a user
+    question: Can I change the service plans recorded on a user's existing license detail?
+  - id: users.DeleteLicenseDetails
+    intent: Delete a license detail record from a user
+    question: Can I delete a licenseDetails record from a user?
+  - id: users.licenseDetails.GetCount-a83d
+    intent: Count a user's licenses
+    question: How many licenses does a user have?
+  - id: user.licenseDetail_getTeamsLicensingDetail
+    intent: Check a user's Microsoft Teams license status
+    question: Does a user have a Teams license?
+  phrasing_ops: 7
+  slug: azure-ad-users-licensedetails-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.mailboxSettings API from Microsoft Entra ID (formerly Azure AD), for users.mailboxsettings.
+  name: Microsoft Entra ID (formerly Azure AD) Users.mailbox Settings API
+  phrasing_intents:
+  - id: users.GetMailboxSettings
+    intent: Get a user's mailbox settings
+    question: What are a user's mailbox settings like time zone and language?
+  - id: users.UpdateMailboxSettings
+    intent: Update a user's mailbox settings
+    question: How do I change a user's mailbox time zone?
+  phrasing_ops: 2
+  slug: azure-ad-users-mailboxsettings-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.oAuth2PermissionGrant API from Microsoft Entra ID (formerly Azure AD), for users.oauth2permissiongrant.
+  name: Microsoft Entra ID (formerly Azure AD) Users.o Auth2 Permission Grant API
+  phrasing_intents:
+  - id: users.ListOauth2PermissionGrants
+    intent: List a user's delegated permission grants
+    question: Which apps has a user granted delegated permissions to act on their behalf?
+  - id: users.GetOauth2PermissionGrants
+    intent: Get one of a user's delegated permission grants
+    question: What scopes does a specific delegated permission grant give an app for a user?
+  - id: users.oauth2PermissionGrants.GetCount-fb7b
+    intent: Count a user's delegated permission grants
+    question: How many delegated permission grants does a given user have?
+  phrasing_ops: 3
+  slug: azure-ad-users-oauth2permissiongrant-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.onPremisesSyncBehavior API from Microsoft Entra ID (formerly Azure AD), for users.onpremisessyncbehavior.
+  name: Microsoft Entra ID (formerly Azure AD) Users.on Premises Sync Behavior API
+  phrasing_intents:
+  - id: users.GetOnPremisesSyncBehavior
+    intent: Get a user's on-premises sync behavior
+    question: Is this user managed in the cloud or still synced from on-premises?
+  - id: users.UpdateOnPremisesSyncBehavior
+    intent: Switch a user between cloud and on-premises management
+    question: How do I make a synced user cloud managed instead of on-premises managed?
+  - id: users.DeleteOnPremisesSyncBehavior
+    intent: Remove a user's on-premises sync behavior
+    question: Can I delete the on-premises sync behavior object on a user?
+  phrasing_ops: 3
+  slug: azure-ad-users-onpremisessyncbehavior-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.outlookUser API from Microsoft Entra ID (formerly Azure AD), for users.outlookuser.
+  name: Microsoft Entra ID (formerly Azure AD) Users.outlook User API
+  phrasing_intents:
+  - id: users.GetOutlook
+    intent: Get a user's Outlook settings container
+    question: Can I read the Outlook services object for a user in Microsoft Graph?
+  - id: users.outlook.ListMasterCategories
+    intent: List a user's Outlook categories
+    question: Which color categories has a user defined in Outlook?
+  - id: users.outlook.CreateMasterCategories
+    intent: Create an Outlook category for a user
+    question: Can I add a new color category to a user's Outlook master list?
+  - id: users.outlook.GetMasterCategories
+    intent: Get one of a user's Outlook categories
+    question: What name and color does a specific Outlook category of a user have?
+  - id: users.outlook.UpdateMasterCategories
+    intent: Change an existing Outlook category
+    question: Can I change the color of an Outlook category a user already has?
+  - id: users.outlook.DeleteMasterCategories
+    intent: Delete one of a user's Outlook categories
+    question: Can I remove a category from a user's Outlook master list?
+  - id: users.outlook.masterCategories.GetCount-8560
+    intent: Count a user's Outlook categories
+    question: How many Outlook categories has a user defined?
+  - id: user.outlook_supportedLanguage
+    intent: List languages supported for a user's mailbox
+    question: Which locales and languages does a user's mailbox server support?
+  phrasing_ops: 10
+  slug: azure-ad-users-outlookuser-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.profilePhoto API from Microsoft Entra ID (formerly Azure AD), for users.profilephoto.
+  name: Microsoft Entra ID (formerly Azure AD) Users.profile Photo API
+  phrasing_intents:
+  - id: users.GetPhoto
+    intent: Get a user's main profile photo metadata
+    question: Does this user have a profile photo set, and what size is their main one?
+  - id: users.UpdatePhoto
+    intent: Update a user's profile photo properties
+    question: Can I change the recorded height and width on a user's photo metadata?
+  - id: users.DeletePhoto
+    intent: Remove a user's profile photo record
+    question: Can I delete the profile photo object for a user altogether?
+  - id: users.GetPhotoContent
+    intent: Download a user's profile picture
+    question: How do I download the actual image bytes of a colleague's profile picture?
+  - id: users.UpdatePhotoContent
+    intent: Upload a new profile picture for a user
+    question: How do I upload a new profile picture for someone in my organization?
+  - id: users.DeletePhotoContent
+    intent: Delete a user's profile picture image
+    question: How do I clear a user's profile picture so the default initials show again?
+  - id: users.ListPhotos
+    intent: List a user's profile photo sizes
+    question: Which sizes of a user's profile photo are available?
+  - id: users.GetPhotos
+    intent: Get details of one photo size for a user
+    question: What are the height and width of one specific photo size a user has?
+  phrasing_ops: 11
+  slug: azure-ad-users-profilephoto-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The users.scopedRoleMembership API from Microsoft Entra ID (formerly Azure AD), for users.scopedrolemembership.
+  name: Microsoft Entra ID (formerly Azure AD) Users.scoped Role Membership API
+  phrasing_intents:
+  - id: user_ListScopedRoleMemberGraphOPre
+    intent: List a user's admin-unit scoped role assignments
+    question: Which administrative units does a user hold an admin role in?
+  - id: user_CreateScopedRoleMemberGraphOPre
+    intent: Give a user a role scoped to an admin unit
+    question: How do I make someone a helpdesk admin for just one administrative unit?
+  - id: user_GetScopedRoleMemberGraphOPre
+    intent: Get one scoped role membership of a user
+    question: What role and administrative unit does a specific scoped membership grant?
+  - id: user_UpdateScopedRoleMemberGraphOPre
+    intent: Update a user's scoped role membership
+    question: How do I move a user's scoped admin role to a different administrative unit?
+  - id: user_DeleteScopedRoleMemberGraphOPre
+    intent: Remove a user's admin-unit scoped role
+    question: How do I revoke a user's admin role over one administrative unit?
+  - id: user.scopedRoleMemberOf_GetCount
+    intent: Count a user's scoped role memberships
+    question: How many admin-unit scoped roles does a user hold?
+  phrasing_ops: 6
+  slug: azure-ad-users-scopedrolemembership-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Users todo API from Microsoft Entra ID (formerly Azure AD), for users todo.
+  name: Microsoft Entra ID (formerly Azure AD) Users todo API
+  phrasing_intents:
+  - id: users.GetTodo
+    intent: Get a user's To Do service
+    question: What does the To Do root object for a user contain?
+  - id: users.UpdateTodo
+    intent: Update a user's To Do service object
+    question: Can I patch the To Do root object of a user directly?
+  - id: users.DeleteTodo
+    intent: Delete a user's To Do service object
+    question: Is it possible to delete the whole To Do navigation property for a user?
+  - id: users.todo.ListLists
+    intent: List a user's To Do task lists
+    question: Which task lists does a user have in Microsoft To Do?
+  - id: users.todo.CreateLists
+    intent: Create a To Do task list
+    question: How do I create a new task list in someone's Microsoft To Do?
+  - id: users.todo.GetLists
+    intent: Get a To Do task list
+    question: What are the details of one specific To Do task list?
+  - id: users.todo.UpdateLists
+    intent: Rename or update a To Do task list
+    question: How do I rename an existing To Do task list?
+  - id: users.todo.DeleteLists
+    intent: Delete a To Do task list
+    question: Can I delete an entire To Do list along with its tasks?
+  phrasing_ops: 58
+  slug: azure-ad-users-todo-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Users user API from Microsoft Entra ID (formerly Azure AD), for users user.
+  name: Microsoft Entra ID (formerly Azure AD) Users user API
+  phrasing_intents:
+  - id: users.user.ListUser
+    intent: List users in the directory
+    question: How do I pull a list of every user account in my Entra ID tenant?
+  - id: users.user.CreateUser
+    intent: Create a new user account
+    question: What's the minimum I need to supply to create a new employee account?
+  - id: users.user.GetUser
+    intent: Get a user by object id
+    question: How do I look up a single user's properties from their object id?
+  - id: users.user.UpdateUser
+    intent: Update a user by object id
+    question: How do I change a user's job title or department using their object id?
+  - id: users.user.DeleteUser
+    intent: Delete a user by object id
+    question: What happens to a user's mailbox and licenses when I delete their account?
+  - id: users.user.GetUserByUserPrincipalName
+    intent: Get a user by sign-in name
+    question: Can I fetch a user directly by their userPrincipalName instead of the object id?
+  - id: users.user.UpdateUserByUserPrincipalName
+    intent: Update a user by sign-in name
+    question: Can I patch a user's profile when I only have their userPrincipalName?
+  - id: users.user.DeleteUserByUserPrincipalName
+    intent: Delete a user by sign-in name
+    question: Is it possible to delete an account addressed by userPrincipalName rather than id?
+  phrasing_ops: 9
+  slug: azure-ad-users-user-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.userSettings API from Microsoft Entra ID (formerly Azure AD), for users.usersettings.
+  name: Microsoft Entra ID (formerly Azure AD) Users.user Settings API
+  phrasing_intents:
+  - id: users.GetSettings
+    intent: Get a user's settings
+    question: How do I see all of a user's settings, like content discovery and work hours, in one place?
+  - id: users.UpdateSettings
+    intent: Update a user's settings
+    question: Can I stop a user's activity from feeding content discovery in Microsoft 365?
+  - id: users.DeleteSettings
+    intent: Delete a user's settings object
+    question: Can I remove the whole settings object from a user account?
+  - id: users.settings.GetExchange
+    intent: List a user's Exchange mailboxes
+    question: Which Exchange mailboxes belong to a user, including shared ones?
+  - id: users.settings.GetItemInsights
+    intent: Get a user's item insights privacy setting
+    question: Is item insights turned on for this user?
+  - id: users.settings.UpdateItemInsights
+    intent: Turn a user's item insights on or off
+    question: How do I disable item and meeting hour insights for a privacy-sensitive user?
+  - id: users.settings.DeleteItemInsights
+    intent: Delete a user's item insights setting
+    question: Can I remove the item insights settings object from someone's account?
+  - id: users.settings.GetShiftPreferences
+    intent: Get a user's shift availability preferences
+    question: When is a shift worker available according to their shift preferences?
+  phrasing_ops: 50
+  slug: azure-ad-users-usersettings-api
 artifact_total: 574
 asyncapis:
 - description: ''
@@ -5237,6 +5490,10 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/azure-ad-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/azuread/ms-eeid-agent-toolkit
 created: '2024-01-01'
 description: Microsoft's cloud-based identity and access management service that helps employees sign in and access resources. Azure AD provides OAuth, OpenID Connect, SAML, and other identity protocols for securing applications and managing user identities.
 features:
@@ -6166,13 +6423,13 @@ modified: '2026-09-16'
 name: Microsoft Entra ID (formerly Azure AD)
 nav: Providers
 network: true
-overview: 'Microsoft Entra ID (formerly Azure AD) publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 240 APIs, including Applications.application.Actions API, Applications.application API, Applications.application.Functions API, and 237 more. Tagged areas include Authentication, Authorization, Identity, OAuth, and OpenID Connect.
+overview: 'Microsoft Entra ID (formerly Azure AD) publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 240 APIs, including Audit Logs.directory Audit API, Connections.external Group API, Copilot.ai User API, and 237 more. Tagged areas include Authentication, Authorization, Identity, OAuth, and OpenID Connect.
 
 
   The Microsoft Entra ID (formerly Azure AD) catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Microsoft Entra ID (formerly Azure AD)''s developer surface includes API reference, developer console, signup flow, support, sandbox, CLI, changelog, and 59 more developer resources.'
+  Microsoft Entra ID (formerly Azure AD)''s developer surface includes API reference, developer console, signup flow, support, sandbox, CLI, changelog, and 60 more developer resources.'
 plans:
 - name: Microsoft Entra ID (formerly Azure AD) Plans Pricing
   plan_count: 13
@@ -6180,7 +6437,7 @@ plans:
 - name: Microsoft Entra ID (formerly Azure AD) Price Estimates
   plan_count: 0
   slug: azure-ad-price-estimates
-random_paper: 13
+random_paper: 9
 rate_limits:
 - limit_count: 8
   name: Microsoft Entra ID (formerly Azure AD) Rate Limits
@@ -6205,7 +6462,7 @@ scopes:
   summary_line: 39 scopes · authorizationCode/clientCredentials/deviceCode
 score:
   band: exemplar
-  composite: 85.2
+  composite: 85.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -6220,9 +6477,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 75.34
+    base: 75.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 85.25
+    uncapped: 85.3
   coverage:
     artifact_dirs: 43
     catalog_earned: 92.8
@@ -6230,12 +6487,12 @@ score:
     catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 85.1
     contract_governance: 35.6
-    contract_quality: 70.3
-    developer_ergonomics: 82.7
+    contract_quality: 70.2
+    developer_ergonomics: 83.1
     discoverability: 81.7
     operational_transparency: 90.5
   previous_composite: 85.2
@@ -6246,7 +6503,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 487
+      total: 239
     mcp: first-party
     skills: derived
   regulatory:
@@ -6255,8 +6512,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

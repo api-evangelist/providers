@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 36.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.credal.ai
@@ -55,6 +57,11 @@ apis:
   slug: credal-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/credal/capabilities/credal-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/credal-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/credal/plans/credal-plans-pricing.yml
   title: ''
@@ -229,12 +236,12 @@ overview: 'Credal is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Credal catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Credal''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, getting-started guide, and 21 more developer resources.'
+  Credal''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, getting-started guide, and 22 more developer resources.'
 plans:
 - name: Credal Plans Pricing
   plan_count: 1
   slug: credal-plans-pricing
-random_paper: 21
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -259,11 +266,11 @@ score:
       mean: 15.1
       score: 27.3
       weight: 0.15
-    base: 39.19
+    base: 39.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.02
+    uncapped: 41.04
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
@@ -273,15 +280,15 @@ score:
   facets:
     access_clarity: 55.3
     contract_governance: 22.0
-    contract_quality: 28.0
-    developer_ergonomics: 42.9
+    contract_quality: 28.9
+    developer_ergonomics: 41.9
     discoverability: 86.7
     operational_transparency: 9.5
   previous_composite: 41.0
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 1
       marker_coverage: 100.0
       total: 1
@@ -292,8 +299,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

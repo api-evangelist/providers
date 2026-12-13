@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 12.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Buggazi API as documented publicly: 56 operations. Contract generated from the documentation by API Evangelist (2026-11-03); not the provider''s own document.'
@@ -48,6 +50,11 @@ apis:
   slug: buggazi-com-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/buggazi-com/capabilities/buggazi-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/buggazi-com-capability-edges.yml
 - group: docs
   title: ''
   type: Documentation
@@ -191,7 +198,7 @@ overview: 'Buggazi is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Buggazi catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Buggazi''s developer surface includes documentation, support, engineering blog, getting-started guide, pricing, and 16 more developer resources.'
+  Buggazi''s developer surface includes documentation, support, engineering blog, getting-started guide, pricing, and 17 more developer resources.'
 random_paper: 17
 rules:
 - authorship: generated
@@ -208,7 +215,7 @@ rules:
   slug: buggazi-com-rules
 score:
   band: thin
-  composite: 28.2
+  composite: 28.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -217,22 +224,22 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 28.56
+    base: 28.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.2
+    uncapped: 28.06
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
     contract_quality: 26.1
-    developer_ergonomics: 28.6
+    developer_ergonomics: 27.9
     discoverability: 64.3
     operational_transparency: 0.0
   previous_composite: 28.2
@@ -250,8 +257,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

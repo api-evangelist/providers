@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.0
-  scored_at: '2026-11-28'
+  score: 12.1
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: Configure and manage a Hydrolix cluster — orgs, projects, tables, transforms, functions, jobs, and service accounts.
@@ -134,6 +136,14 @@ common:
   title: ''
   type: DomainSecurity
   url: security/hydrolix-domain-security.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hydrolix/grafana-datasource-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hydrolix/hydrolix-ai-toolkit
 created: '2026-07-17'
 description: 'Hydrolix is a real-time log analytics and observability platform built as a streaming data lake: it decouples ingest, storage, and compute so teams can retain full-fidelity log and event data cost-effectively for 15+ months while still serving low-latency queries and dashboards. Data is ingested through an HTTP Streaming API, Amazon Kinesis / Data Firehose, S3 autoingest, and OpenTelemetry, then queried with the ClickHouse SQL dialect via a Query API, MCP server, and connectors for Grafana, Trino, Spark/Databricks, and Splunk. Hydrolix deploys in the customer''s own cloud (BYOC on AWS/GCP/Kubernetes) and exposes a Config API, Stream API, and Query API, a hdxcli command-line tool, and an official Model Context Protocol server.'
 image: https://avatars.githubusercontent.com/u/50281978?v=4
@@ -149,11 +159,11 @@ network: true
 overview: 'Hydrolix is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Observability, Log Analytics, Data Lake, and Streaming.
 
 
-  Hydrolix''s developer surface includes documentation, API reference, signup flow, CLI, authentication, and 12 more developer resources.'
-random_paper: 25
+  Hydrolix''s developer surface includes documentation, API reference, signup flow, CLI, authentication, and 14 more developer resources.'
+random_paper: 15
 score:
   band: emerging
-  composite: 19.1
+  composite: 19.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -162,9 +172,9 @@ score:
       mean: 15.1
       score: 10.8
       weight: 0.15
-    base: 19.76
+    base: 20.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.11
+    uncapped: 19.35
   coverage:
     artifact_dirs: 14
     catalog_earned: 40.0
@@ -172,12 +182,12 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 50.0
+    developer_ergonomics: 51.2
     discoverability: 76.7
     operational_transparency: 11.9
   previous_composite: 19.1
@@ -191,8 +201,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

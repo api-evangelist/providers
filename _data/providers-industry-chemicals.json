@@ -1,6 +1,6 @@
 {
- "total": 115,
- "shown": 115,
+ "total": 123,
+ "shown": 123,
  "limit": 1000,
  "bands": [
   {
@@ -16,19 +16,19 @@
      "slug": "safetydatasheetapi",
      "description": "A REST API by SafetyDataSheetAPI (a product of DscvryAI) that converts Safety Data Sheet PDFs into normalized 16-section structured records (product identity, GHS/H&P statements, composition, exposure controls/PPE, tox/eco data, disposal, transport, regulatory, revision metadata) output as JSON, XML, and CSV with confidence scores and warnings. Supports OCR for scanned PDFs, multilingual input, custom schema mapping, and bulk/webhook async flows.",
      "screenshot": "https://artifacts.apis.io/safetydatasheetapi/screenshots/safetydatasheetapi-2026-10-11T125502.png",
-     "score": 55.2,
+     "score": 58.9,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
       "discoverability": 71.7,
-      "contract_quality": 76.2,
+      "contract_quality": 77.7,
       "contract_governance": 35.6,
       "operational_transparency": 54.8,
-      "developer_ergonomics": 37.4,
-      "access_clarity": 42.6
+      "developer_ergonomics": 43.5,
+      "access_clarity": 53.2
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -47,11 +47,11 @@
        }
       ]
      },
-     "agent_score": 55.3,
+     "agent_score": 60.3,
      "agent_band": "agent-native",
      "agent_dims": {
       "spec_presence": true,
-      "agentic_access": "derived",
+      "agentic_access": true,
       "reversibility_documented": false,
       "mcp_server": "verified",
       "auth_clarity": "bearer",
@@ -60,7 +60,7 @@
       "openapi_examples": "verified",
       "rate_limit_signal": "verified",
       "event_surface_described": "verified",
-      "agent_skills": "unknown",
+      "agent_skills": "verified",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -75,7 +75,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 1
     }
@@ -95,7 +97,7 @@
      "slug": "knowde",
      "description": "Knowde is an AI platform for industrial operations, built for the chemicals and ingredients industry. Knowde AI extracts, structures, harmonizes and enriches product data out of legacy systems and offline documents; Knowde MDM is the master data repository that data lands in; Knowde CXP launches supplier storefronts natively integrated with MDM; and the Knowde Marketplace is a network of 8,000+ chemical company storefronts. The Knowde API gives customers programmatic access to that platform through a GraphQL API (the recommended primary interface) and a RESTful JSON API, both served from developer-api.knowde.com behind OAuth 2.0 client credentials, with API Clients provisioned in the Developer Portal and a documented PIMS filter grammar for querying product, category and attribute data.",
      "screenshot": "https://artifacts.apis.io/knowde/screenshots/knowde-2026-08-07T171300.png",
-     "score": 40.1,
+     "score": 39.8,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -103,11 +105,11 @@
       "contract_quality": 0.0,
       "contract_governance": 18.2,
       "operational_transparency": 59.5,
-      "developer_ergonomics": 59.5,
+      "developer_ergonomics": 58.1,
       "access_clarity": 53.2
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -143,7 +145,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 2
     },
@@ -151,7 +155,8 @@
      "name": "4chems",
      "slug": "4chems-com",
      "description": "4chems provides EU‑hosted AI‑enhanced services for chemical regulatory software such as IUCLID, CHESAR and QSAR Toolbox. They offer managed hosting, migration, and AI connectors that enable model‑based assessments and compliance workflows. The company serves consultants and firms handling REACH registration, biocides, plant protection and other chemical safety regulations, delivering cloud‑based instances of these specialist tools with expert support and integration options.",
-     "score": 39.6,
+     "screenshot": "https://artifacts.apis.io/4chems-com/screenshots/4chems-com-2026-12-08T090642.png",
+     "score": 39.5,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -159,11 +164,11 @@
       "contract_quality": 65.8,
       "contract_governance": 22.0,
       "operational_transparency": 9.5,
-      "developer_ergonomics": 18.5,
+      "developer_ergonomics": 18.0,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -171,7 +176,7 @@
       "score": 28.2,
       "matched_via": "fallback"
      },
-     "agent_score": 31.8,
+     "agent_score": 33.3,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -184,14 +189,14 @@
       "openapi_examples": false,
       "rate_limit_signal": false,
       "event_surface_described": false,
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
       "dry_run_mode": false,
       "delegated_identity": false,
       "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
+      "dynamic_client_registration": "documented",
       "agentic_commerce": false,
       "pagination_ratio": false,
       "operation_distinctiveness": "distinct",
@@ -199,7 +204,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 3
     }
@@ -211,15 +218,15 @@
    "label": "Thin",
    "range": "26.2 – 39.2",
    "blurb": "Limited machine-readable signal beyond documentation a human can read.",
-   "count": 5,
-   "shown": 5,
+   "count": 4,
+   "shown": 4,
    "providers": [
     {
      "name": "Uncountable",
      "slug": "uncountable",
      "description": "Uncountable is a unified laboratory informatics and R&D data platform for enterprise research organizations, replacing disconnected LIMS, ELN, QMS and PLM tools with a single cloud system that centralizes experimental data, accelerates formulation work, and supports AI-driven discovery across chemicals, advanced materials, batteries, plastics, coatings, food and life sciences. The platform is delivered as a multi-region SaaS application (US and EU deployments) and exposes an authenticated External API plus a hosted, OAuth-protected Model Context Protocol (MCP) server so agents and integration tooling can read platform data, alongside SFTP and instrument/ERP connectors.",
      "screenshot": "https://artifacts.apis.io/uncountable/screenshots/uncountable-2026-09-02T164847.png",
-     "score": 38.9,
+     "score": 38.7,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -227,11 +234,11 @@
       "contract_quality": 6.3,
       "contract_governance": 18.2,
       "operational_transparency": 23.8,
-      "developer_ergonomics": 47.6,
+      "developer_ergonomics": 46.5,
       "access_clarity": 55.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -239,7 +246,7 @@
       "score": 41.8,
       "matched_via": "fallback"
      },
-     "agent_score": 35.6,
+     "agent_score": 33.5,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": false,
@@ -252,7 +259,7 @@
       "openapi_examples": false,
       "rate_limit_signal": "documented",
       "event_surface_described": false,
-      "agent_skills": true,
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -267,7 +274,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 4
     },
@@ -275,7 +284,8 @@
      "name": "KORKİMYA",
      "slug": "korkimya-com",
      "description": "KORKİMYA is an Istanbul‑based chemical raw material producer and supplier serving petrochemical, lubricant, rubber, plastics, paint, textile, construction and energy industries. The company focuses on sustainable, bio‑based products and reliable supply, offering a broad portfolio of chemicals and construction chemicals to international customers.",
-     "score": 34.7,
+     "screenshot": "https://artifacts.apis.io/korkimya-com/screenshots/korkimya-com-2026-12-08T223359.png",
+     "score": 34.6,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -283,11 +293,11 @@
       "contract_quality": 58.4,
       "contract_governance": 22.0,
       "operational_transparency": 14.3,
-      "developer_ergonomics": 18.5,
+      "developer_ergonomics": 18.0,
       "access_clarity": 17.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -295,7 +305,7 @@
       "score": 14.7,
       "matched_via": "fallback"
      },
-     "agent_score": 38.7,
+     "agent_score": 38.3,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -308,7 +318,7 @@
       "openapi_examples": false,
       "rate_limit_signal": false,
       "event_surface_described": false,
-      "agent_skills": "derived",
+      "agent_skills": "partial",
       "well_known_catalog": true,
       "consent_identity": "deployed",
       "agent_card": false,
@@ -323,7 +333,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 5
     },
@@ -332,7 +344,7 @@
      "slug": "aspentech",
      "description": "AspenTech (Aspen Technology, Inc.) is a global leader in industrial software for asset optimization across the energy, chemicals, and manufacturing industries. AspenTech provides process simulation, optimization, and industrial IoT platforms including the aspenONE suite and Inmation industrial data platform. The Inmation platform provides Web API and Simple Call Interface (SCI) APIs for external applications to interact with industrial IoT and time-series process data via HTTP and WebSocket interfaces. AspenTech serves refineries, petrochemical plants, power generation facilities, and other industrial operations worldwide.",
      "screenshot": "https://artifacts.apis.io/aspentech/screenshots/aspentech-2026-06-20T172502.png",
-     "score": 32.1,
+     "score": 31.9,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -340,11 +352,11 @@
       "contract_quality": 60.6,
       "contract_governance": 9.8,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 45.2,
+      "developer_ergonomics": 44.2,
       "access_clarity": 4.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -380,7 +392,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 6
     },
@@ -389,7 +403,7 @@
      "slug": "chemius",
      "description": "Chemius is a cloud-based chemical compliance platform that automates Safety Data Sheet (SDS), Technical Data Sheet (TDS), and regulatory label creation in 38+ languages for organizations handling chemical products. The platform exposes an API suite covering SDS, TDS, ADR transport documentation, ERP integration, labels, web shop product data, and PDF generation, and offers AI-assisted authoring through the Chemius AI SDS assistant. Chemius is hosted in a data center the company describes as DIN ISO/IEC 27001-certified, and ships the EU CLP 1272/2008 regulatory region alongside REACH 1907/2006, detergents, aerosols, ADR and UFI/PCN support. US OSHA and a general GHS region are announced on the site as \"Coming Soon\" rather than shipped. Chemius sells seven named APIs as separately priced monthly add-ons but publishes no reference for any of them: every API page ends at \"Book a call & ask for the API documentation\".",
      "screenshot": "https://artifacts.apis.io/chemius/screenshots/chemius-2026-06-20T174256.png",
-     "score": 31.1,
+     "score": 30.9,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -397,11 +411,11 @@
       "contract_quality": 7.9,
       "contract_governance": 18.2,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 28.6,
+      "developer_ergonomics": 27.9,
       "access_clarity": 70.2
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -437,28 +451,40 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 7
-    },
+    }
+   ]
+  },
+  {
+   "band": "emerging",
+   "label": "Emerging",
+   "range": "11 – 26.1",
+   "blurb": "More than an index entry but still mostly links rather than artifacts.",
+   "count": 30,
+   "shown": 30,
+   "providers": [
     {
      "name": "Air Products and Chemicals",
      "slug": "air-products-and-chemicals",
      "description": "Air Products and Chemicals, Inc. is a global industrial gases company founded in 1940 and headquartered in Allentown, Pennsylvania. It is one of the largest producers of hydrogen and helium worldwide, supplying atmospheric, process, and specialty gases including nitrogen, oxygen, argon, hydrogen, helium, and carbon dioxide, as well as related equipment and engineering services to customers in manufacturing, healthcare, technology, energy, and other industries. Air Products does not currently provide a public developer API, developer portal, or machine-readable contract. A live Axway (Vordel) API gateway operates at api.airproducts.com but blocks every anonymous path with a SOAP MessageBlocked fault, and customer ordering and tank telemetry sit behind the MyAirProducts login; integration is provisioned bilaterally under a gas supply agreement.",
      "screenshot": "https://artifacts.apis.io/air-products-and-chemicals/screenshots/air-products-and-chemicals-2026-10-11T140413.png",
-     "score": 26.2,
-     "band": "thin",
-     "band_label": "Thin",
+     "score": 26.1,
+     "band": "emerging",
+     "band_label": "Emerging",
      "facets": {
       "discoverability": 64.3,
       "contract_quality": 12.7,
       "contract_governance": 9.8,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 26.2,
+      "developer_ergonomics": 25.6,
       "access_clarity": 46.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -494,26 +520,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 8
-    }
-   ]
-  },
-  {
-   "band": "emerging",
-   "label": "Emerging",
-   "range": "11 – 26.1",
-   "blurb": "More than an index entry but still mostly links rather than artifacts.",
-   "count": 28,
-   "shown": 28,
-   "providers": [
+    },
     {
      "name": "Evolved By Nature",
      "slug": "evolved-by-nature",
      "description": "Evolved By Nature is a Needham, Massachusetts biotechnology company — formerly Silk Therapeutics — that develops Activated Silk, a platform of liquid silk-derived molecules used as renewable bioactive ingredients and performance chemistries across personal care, skincare, leather finishing and textiles. The company sells physical product rather than software: there is no developer program, no OpenAPI and no API key issuance. Its only live machine-readable API surface is the agentic-commerce layer on its two Shopify storefronts, where UCP (Universal Commerce Protocol) and Shopify storefront MCP endpoints, a storefront GraphQL API, llms.txt and agents.md are served anonymously from evolvedbynature.com hosts.",
      "screenshot": "https://artifacts.apis.io/evolved-by-nature/screenshots/evolved-by-nature-2026-09-02T145440.png",
-     "score": 25.8,
+     "score": 25.7,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -521,11 +539,11 @@
       "contract_quality": 0.0,
       "contract_governance": 18.2,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 35.7,
+      "developer_ergonomics": 34.9,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -533,8 +551,8 @@
       "score": 28.4,
       "matched_via": "fallback"
      },
-     "agent_score": 30.1,
-     "agent_band": "agent-ready",
+     "agent_score": 28.0,
+     "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": false,
       "agentic_access": false,
@@ -546,7 +564,7 @@
       "openapi_examples": false,
       "rate_limit_signal": "documented",
       "event_surface_described": false,
-      "agent_skills": true,
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -561,7 +579,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 9
     },
@@ -570,7 +590,7 @@
      "slug": "tronox-holdings",
      "description": "Tronox Holdings plc is a vertically integrated producer of titanium dioxide (TiO2) pigment, mineral sands (titanium feedstock and zircon) and titanium chemicals, a Fortune 1000 chemicals and mining company operating mines and plants on three continents. It runs no developer program and publishes no product API, SDK or machine-readable contract; supplier transactions run on the third-party Coupa Supplier Portal and customer supply is contracted directly. The one protocol surface on a Tronox host is an OAuth-gated MCP endpoint served by the WordPress MCP Adapter on the corporate site, recorded here as a probed platform surface rather than a Tronox business API.",
      "screenshot": "https://artifacts.apis.io/tronox-holdings/screenshots/tronox-holdings-2026-06-20T195742.png",
-     "score": 25.7,
+     "score": 25.6,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -578,11 +598,11 @@
       "contract_quality": 0.0,
       "contract_governance": 18.2,
       "operational_transparency": 19.0,
-      "developer_ergonomics": 14.3,
+      "developer_ergonomics": 14.0,
       "access_clarity": 46.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -618,16 +638,77 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 10
+    },
+    {
+     "name": "LanzaTech",
+     "slug": "lanzatech",
+     "description": "LanzaTech is a carbon‑recycling company that transforms waste carbon streams from heavy‑industry sites into fuels, chemicals and sustainable aviation fuel using proprietary gas‑fermentation bacteria. The technology retrofits steel mills, ferro‑alloy plants, landfills and other facilities with bioreactors that convert off‑gases into ethanol and other intermediates, marketed under the CarbonSmart brand. Operating commercial plants in China, India and Belgium, LanzaTech is expanding with the Porsgrunn CCUS project in Norway alongside Eramet and collaborates with LanzaJet on SAF production. While no public developer program exists, the company’s website lanzatech.com runs on WordPress and offers a fully public, unauthenticated WordPress REST API exposing custom content types such as news, employees, board members, downloads and testimonials.",
+     "screenshot": "https://artifacts.apis.io/lanzatech/screenshots/lanzatech-2026-07-25T224527.png",
+     "score": 23.7,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 9.9,
+      "contract_governance": 22.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 29.7,
+      "access_clarity": 29.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 15.6,
+      "matched_via": "tags"
+     },
+     "agent_score": 5.3,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 11
     },
     {
      "name": "Sherwin-Williams",
      "slug": "sherwin-williams",
      "description": "The Sherwin-Williams Company is a global leader in the paint and coatings industry, offering products for consumers, contractors, industrial clients, and commercial builders. Sherwin-Williams provides B2B API and EDI integration capabilities for suppliers and trading partners to connect with their enterprise supply chain and retail operations.",
      "screenshot": "https://artifacts.apis.io/sherwin-williams/screenshots/sherwin-williams-2026-06-20T193801.png",
-     "score": 22.8,
+     "score": 22.7,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -635,11 +716,11 @@
       "contract_quality": 27.0,
       "contract_governance": 27.3,
       "operational_transparency": 9.5,
-      "developer_ergonomics": 9.5,
+      "developer_ergonomics": 9.3,
       "access_clarity": 21.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -675,64 +756,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 11
-    },
-    {
-     "name": "LanzaTech",
-     "slug": "lanzatech",
-     "description": "LanzaTech is a carbon recycling company (Nasdaq LNZA) that uses gas fermentation to convert waste carbon into fuels and chemicals. Its technology retrofits an industrial site such as a steel mill, a ferroalloy plant or a landfill with a bioreactor in which proprietary bacteria consume carbon-rich off-gases and produce ethanol and other intermediates, marketed as CarbonSmart products and used by brands including Unilever, Coty and Zara. The company operates commercial plants in China, India and Belgium, is building the LanzaTech Porsgrunn CCUS project in Norway with Eramet, and works with LanzaJet on sustainable aviation fuel. LanzaTech publishes no developer program, but lanzatech.com runs on WordPress and exposes a fully public, unauthenticated WordPress REST API whose custom content types (news, employee, board-member, download, testimonial) model the company itself.",
-     "screenshot": "https://artifacts.apis.io/lanzatech/screenshots/lanzatech-2026-07-25T224527.png",
-     "score": 19.8,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 57.1,
-      "contract_quality": 2.0,
-      "contract_governance": 4.5,
-      "operational_transparency": 4.8,
-      "developer_ergonomics": 30.4,
-      "access_clarity": 29.8
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Energy & Utilities",
-      "regime_id": "energy_utilities",
-      "score": 15.6,
-      "matched_via": "tags"
-     },
-     "agent_score": 5.8,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": "derived",
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": "derived",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 12
     },
@@ -741,7 +767,7 @@
      "slug": "citrine-informatics",
      "description": "Citrine Informatics is an enterprise AI software company for materials and chemicals product development, positioning itself as the world leader in generative AI for the space. The Citrine Platform pairs Citrine DataManager (capturing and organizing organizational materials knowledge on the open-source GEMD data model) with Citrine VirtualLab (running thousands of virtual experiments via Sequential Learning to identify promising formulations), supported by Citrine Catalyst and professional services. Developers integrate through the first-party Python SDK (the \"citrine\" and \"gemd\" PyPI libraries) to upload and manage data, build tables, and configure predictors and design spaces. Citrine serves 15+ industries including specialty chemicals, coatings/adhesives/sealants, plastics, personal care, food & beverage, batteries, and metals & alloys, with customers such as LyondellBasell, Eastman, Grace, Stepan, and Collano, plus a DARPA INTACT ceramics program.",
      "screenshot": "https://artifacts.apis.io/citrine-informatics/screenshots/citrine-informatics-2026-07-25T205431.png",
-     "score": 19.2,
+     "score": 18.9,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -749,11 +775,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 52.4,
+      "developer_ergonomics": 51.2,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "AI & Biometrics",
@@ -789,7 +815,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 13
     },
@@ -798,7 +826,7 @@
      "slug": "quaker-houghton",
      "description": "Quaker Houghton (NYSE: KWR) is a global industrial process fluids company headquartered in Conshohocken, Pennsylvania, formed by the 2019 combination of Quaker Chemical and Houghton International. It makes metalworking, metal rolling, casting, forging and hydraulic fluids for the steel, aluminum, automotive, aerospace and machinery industries, and sells fluid management services under the QH Fluid Intelligence brand. It publishes no public API, developer portal or machine-readable contract.",
      "screenshot": "https://artifacts.apis.io/quaker-houghton/screenshots/quaker-houghton-2026-06-20T192359.png",
-     "score": 18.8,
+     "score": 18.7,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -806,11 +834,11 @@
       "contract_quality": 0.0,
       "contract_governance": 4.5,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 28.0,
+      "developer_ergonomics": 27.3,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -818,7 +846,7 @@
       "score": 24.5,
       "matched_via": "fallback"
      },
-     "agent_score": 24.5,
+     "agent_score": 23.9,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": false,
@@ -831,7 +859,7 @@
       "openapi_examples": false,
       "rate_limit_signal": "documented",
       "event_surface_described": false,
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -846,7 +874,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 14
     },
@@ -863,11 +893,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 28.6,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 40.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -903,7 +933,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 15
     },
@@ -920,11 +952,11 @@
       "contract_quality": 0.0,
       "contract_governance": 18.2,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 42.6
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -967,7 +999,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 16
     },
@@ -976,7 +1010,7 @@
      "slug": "ingredion",
      "description": "Ingredion Incorporated is a Fortune 500 global ingredient solutions provider headquartered in Westchester, Illinois, that turns grains, fruits, vegetables and other plant materials into starches, sweeteners, plant-based proteins, texturizers, and clean-label and sugar-reduction systems for food, beverage, brewing, animal nutrition, pharmaceutical and industrial manufacturers across more than 120 countries. Ingredion publishes no developer program and no machine-readable API contract; its customer-facing ordering, document and support surface is the login-only MyIngredion portal, which runs on Salesforce Experience Cloud under Ingredion's own domain and is the only host serving an anonymously readable discovery document.",
      "screenshot": "https://artifacts.apis.io/ingredion/screenshots/ingredion-2026-06-20T183350.png",
-     "score": 18.4,
+     "score": 18.3,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -984,11 +1018,11 @@
       "contract_quality": 0.0,
       "contract_governance": 18.2,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 19.0,
+      "developer_ergonomics": 18.6,
       "access_clarity": 21.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1024,7 +1058,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 17
     },
@@ -1033,7 +1069,7 @@
      "slug": "standard-industries",
      "description": "Standard Industries is a privately-held global industrial company headquartered in New York City and tracing its origins to 1886. The company operates a portfolio of building solutions, performance materials, logistics, real estate, and investment businesses, with more than 20,000 employees and approximately $11 billion in annual revenues. Standard Building Solutions includes GAF (North America's largest roofing manufacturer), GAF Energy (Timberline Solar nailable solar shingles), BMI Group (Europe's largest pitched and flat roofing manufacturer, with brands including Braas, Monier, Icopal, Wolfin, and Redland), Siplast (specialty roofing and waterproofing for iconic structures), SGI (mining and mineral processing), Schiedel (flue, stove, and ventilation systems), and Standard Logistics. Performance Materials is anchored by W. R. Grace & Co., which produces catalysts, engineered materials, process technologies, and fine chemicals. Standard Investments deploys capital across public equities and early-to-growth venture investments. Winter Properties is a vertically integrated real estate firm with more than 100 years of history in New York City. Standard Industries does not publish a public developer API or developer portal at the corporate level; technology integration with customers and partners is handled inside the individual operating companies (most notably GAF and Grace).",
      "screenshot": "https://artifacts.apis.io/standard-industries/screenshots/standard-industries-2026-06-20T194500.png",
-     "score": 18.1,
+     "score": 18.0,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1041,11 +1077,11 @@
       "contract_quality": 12.7,
       "contract_governance": 0.0,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 21.4,
+      "developer_ergonomics": 20.9,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1081,7 +1117,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 18
     },
@@ -1090,7 +1128,7 @@
      "slug": "dow-chemical",
      "description": "Dow Chemical, now operating as Dow Inc., is a global materials science company headquartered in Midland, Michigan. Dow develops innovative products and solutions across three segments - Packaging and Specialty Plastics, Industrial Intermediates and Infrastructure, and Performance Materials and Coatings - serving packaging, infrastructure, mobility, and consumer applications.",
      "screenshot": "https://artifacts.apis.io/dow-chemical/screenshots/dow-chemical-2026-06-20T180207.png",
-     "score": 17.8,
+     "score": 17.7,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1098,11 +1136,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 14.3,
-      "developer_ergonomics": 4.8,
+      "developer_ergonomics": 4.7,
       "access_clarity": 38.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1138,73 +1176,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 19
-    },
-    {
-     "name": "EnergyX",
-     "slug": "energyx",
-     "description": "EnergyX (Energy Exploration Technologies, Inc.) is a critical-materials technology company founded in 2018 by Teague Egan and headquartered in Austin, Texas, with operations in Texarkana, Antofagasta in Chile, and San Juan, Puerto Rico. It develops direct lithium extraction (DLE) technology — a modular, brine-agnostic flow sheet combining adsorbents, solvent extraction and its own selective membranes under the GET-Lit platform — together with SoLiS lithium-metal battery technology and NUKE-it membranes for lithium-6/7 isotope separation and nuclear fuel-cycle applications. The company produces lithium hydroxide, lithium carbonate and lithium dihydrogen phosphate, holds a large patent portfolio, and controls lithium resources in Chile and the United States including the Black Giant project. EnergyX is a materials and process-technology company rather than a software vendor: it publishes no developer program, no API documentation, no SDKs and no developer portal. The only machine-readable interface it exposes is the WordPress REST content API behind its corporate website at energyx.com, which is captured here for discovery purposes and is anonymously readable but read-only.",
-     "screenshot": "https://artifacts.apis.io/energyx/screenshots/energyx-2026-09-02T145402.png",
-     "score": 16.9,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 66.1,
-      "contract_quality": 8.7,
-      "contract_governance": 4.5,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 25.6,
-      "access_clarity": 12.8
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Energy & Utilities",
-      "regime_id": "energy_utilities",
-      "score": 12.3,
-      "matched_via": "tags"
-     },
-     "agent_score": 28.5,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "served",
-      "idempotency": false,
-      "error_semantics": "documented",
-      "openapi_examples": "documented",
-      "rate_limit_signal": "documented",
-      "event_surface_described": false,
-      "agent_skills": "derived",
-      "well_known_catalog": false,
-      "consent_identity": "signal",
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": "served",
-      "protected_resource_metadata": "verified",
-      "dynamic_client_registration": true,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 20
     },
     {
      "name": "Ferro Corporation",
      "slug": "ferro",
      "description": "Ferro Corporation was a Cleveland-area, NYSE-listed (FOE) Fortune 1000 producer of functional coatings, color solutions, glass enamels, pigments and electronic materials. In April 2022 it was acquired by Prince International (American Securities) and merged with Prince and Chromaflo to form Vibrantz Technologies (vibrantz.com); Ferro filed a Form 15 with the SEC on 2022-05-02 and ferro.com now 301-redirects to vibrantz.com. Neither the legacy Ferro brand nor Vibrantz publishes a developer program, an API reference or a machine-readable contract: api.ferro.com and developer.ferro.com do not resolve, vibrantz.com answers 404 on every developer, OpenAPI and /.well-known/ path probed on 2026-09-17, and its only machine-readable surfaces are a Yoast-generated llms.txt, an RSS feed and the default WordPress /wp-json/ index. Machine-readable company data exists only through third-party channels — Ferro's historical SEC filings (CIK 0000035214) remain on the SEC's own EDGAR APIs.",
      "screenshot": "https://artifacts.apis.io/ferro/screenshots/ferro-2026-06-20T181142.png",
-     "score": 16.4,
+     "score": 16.3,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1212,11 +1195,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 19.0,
+      "developer_ergonomics": 18.6,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1252,7 +1235,68 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 20
+    },
+    {
+     "name": "EnergyX",
+     "slug": "energyx",
+     "description": "EnergyX (Energy Exploration Technologies, Inc.) is a critical-materials technology company founded in 2018 by Teague Egan and headquartered in Austin, Texas, with operations in Texarkana, Antofagasta in Chile, and San Juan, Puerto Rico. It develops direct lithium extraction (DLE) technology — a modular, brine-agnostic flow sheet combining adsorbents, solvent extraction and its own selective membranes under the GET-Lit platform — together with SoLiS lithium-metal battery technology and NUKE-it membranes for lithium-6/7 isotope separation and nuclear fuel-cycle applications. The company produces lithium hydroxide, lithium carbonate and lithium dihydrogen phosphate, holds a large patent portfolio, and controls lithium resources in Chile and the United States including the Black Giant project. EnergyX is a materials and process-technology company rather than a software vendor: it publishes no developer program, no API documentation, no SDKs and no developer portal. The only machine-readable interface it exposes is the WordPress REST content API behind its corporate website at energyx.com, which is captured here for discovery purposes and is anonymously readable but read-only.",
+     "screenshot": "https://artifacts.apis.io/energyx/screenshots/energyx-2026-09-02T145402.png",
+     "score": 14.9,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 66.1,
+      "contract_quality": 8.7,
+      "contract_governance": 4.5,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 15.7,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 12.3,
+      "matched_via": "tags"
+     },
+     "agent_score": 28.0,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "documented",
+      "openapi_examples": "documented",
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 21
     },
@@ -1269,11 +1313,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1309,66 +1353,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 22
-    },
-    {
-     "name": "Wesfarmers",
-     "slug": "wesfarmers",
-     "description": "Wesfarmers is an Australian diversified conglomerate. Its businesses include Bunnings (home improvement and outdoor living), Kmart Group (general merchandise and apparel), Officeworks (office and technology products), Wesfarmers Health (health, beauty and wellbeing products and wholesale pharmacy distribution), Wesfarmers Chemicals, Energy and Fertilisers, and industrial and safety product distribution, along with a data and digital ecosystem. It has not published a public developer portal or public API documentation on wesfarmers.com.au. (Surfaced via the API Evangelist harvest backlog, source: australia-apidays-2026.)",
-     "screenshot": "https://artifacts.apis.io/wesfarmers/screenshots/wesfarmers-2026-11-03T150128.png",
-     "score": 13.5,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 48.2,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 16.7,
-      "access_clarity": 27.7
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Health",
-      "regime_id": "health",
-      "score": 10.9,
-      "matched_via": "tags"
-     },
-     "agent_score": 10.6,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "served",
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": "served",
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 23
     },
     {
      "name": "Worldover",
@@ -1383,11 +1372,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 42.6
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1423,7 +1412,68 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 23
+    },
+    {
+     "name": "Wesfarmers",
+     "slug": "wesfarmers",
+     "description": "Wesfarmers is an Australian diversified conglomerate. Its businesses include Bunnings (home improvement and outdoor living), Kmart Group (general merchandise and apparel), Officeworks (office and technology products), Wesfarmers Health (health, beauty and wellbeing products and wholesale pharmacy distribution), Wesfarmers Chemicals, Energy and Fertilisers, and industrial and safety product distribution, along with a data and digital ecosystem. It has not published a public developer portal or public API documentation on wesfarmers.com.au. (Surfaced via the API Evangelist harvest backlog, source: australia-apidays-2026.)",
+     "screenshot": "https://artifacts.apis.io/wesfarmers/screenshots/wesfarmers-2026-11-03T150128.png",
+     "score": 13.4,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 16.3,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 10.9,
+      "matched_via": "tags"
+     },
+     "agent_score": 10.6,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 24
     },
@@ -1443,8 +1493,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 42.6
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1480,7 +1530,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 25
     },
@@ -1497,11 +1549,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -1537,7 +1589,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 26
     },
@@ -1554,11 +1608,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 36.2
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1594,7 +1648,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 27
     },
@@ -1611,11 +1667,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1651,7 +1707,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 28
     },
@@ -1668,11 +1726,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Health",
@@ -1708,7 +1766,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 29
     },
@@ -1717,7 +1777,7 @@
      "slug": "arkema",
      "description": "Arkema S.A. is a French specialty materials company headquartered in La Defense, Paris and listed on Euronext Paris under ticker AKE. The group is organized around three Specialty Materials segments — Adhesive Solutions (anchored by the Bostik brand), Advanced Materials (high-performance polymers including Kynar PVDF, Rilsan polyamides, Pebax elastomers, Sartomer photocurable resins) and Coating Solutions (acrylic monomers, waterborne and solvent-borne resins, additives) — plus a smaller Intermediates business. Arkema employs roughly 21,000 people across 55 countries with about 154 production plants and 17 R&D centers, generating around EUR 9.1 billion in 2025 revenue. Strategy is anchored in materials science, decarbonization and a validated 1.5 degree SBTi pathway toward Net-Zero by 2050. Arkema does not publish a public developer portal or REST API; customer integrations and product data are exchanged through commercial sales channels, the Product Finder web UI and Safety Data Sheet downloads.",
      "screenshot": "https://artifacts.apis.io/arkema/screenshots/arkema-2026-06-20T172433.png",
-     "score": 11.9,
+     "score": 11.8,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1725,11 +1785,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 9.5,
-      "developer_ergonomics": 21.4,
+      "developer_ergonomics": 20.9,
       "access_clarity": 14.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1765,7 +1825,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 30
     },
@@ -1782,11 +1844,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1822,7 +1884,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 31
     },
@@ -1839,11 +1903,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -1879,7 +1943,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 32
     },
@@ -1896,11 +1962,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 25.5
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1936,7 +2002,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 33
     },
@@ -1953,11 +2021,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Health",
@@ -1993,7 +2061,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 34
     },
@@ -2010,11 +2080,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -2050,7 +2120,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 35
     },
@@ -2067,11 +2139,11 @@
       "contract_quality": 17.5,
       "contract_governance": 9.8,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 11.9,
+      "developer_ergonomics": 11.6,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2107,9 +2179,70 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 36
+    },
+    {
+     "name": "Bayer",
+     "slug": "bayer",
+     "description": "Bayer is a German multinational pharmaceutical and life sciences company operating across pharmaceuticals, consumer health, and crop science. Bayer does not publish a single corporate-level public developer portal; integration is delivered through enterprise partner programs, the Bayer Crop Science Climate FieldView ecosystem (partner-gated APIs and certified-partner integrations), pharmacovigilance and clinical-trial data exchange, and EDI / x12 channels with distributors and pharmacy benefit managers.",
+     "screenshot": "https://artifacts.apis.io/bayer/screenshots/bayer-2026-06-20T173052.png",
+     "score": 11.1,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 6.3,
+      "access_clarity": 23.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 10.2,
+      "matched_via": "tags"
+     },
+     "agent_score": 3.2,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "verified",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 37
     }
    ]
   },
@@ -2118,8 +2251,8 @@
    "label": "Minimal",
    "range": "0 – 10.9",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 79,
-   "shown": 79,
+   "count": 86,
+   "shown": 86,
    "providers": [
     {
      "name": "Minerals Technologies",
@@ -2134,11 +2267,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 4.8,
+      "developer_ergonomics": 4.7,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2174,9 +2307,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 37
+     "rank": 38
     },
     {
      "name": "Monolith Materials",
@@ -2191,11 +2326,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 4.8,
+      "developer_ergonomics": 4.7,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -2231,9 +2366,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 38
+     "rank": 39
     },
     {
      "name": "LanzaJet",
@@ -2251,8 +2388,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -2288,16 +2425,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 39
+     "rank": 40
     },
     {
      "name": "OCSiAl",
      "slug": "ocsial",
      "description": "OCSiAl is a Luxembourg-headquartered advanced-materials manufacturer and the world's largest industrial producer of single wall carbon nanotubes (graphene nanotubes), sold under the TUBALL brand. Founded in 2010, the company industrialised nanotube synthesis with its Graphetron reactors and now supplies TUBALL nanotubes, TUBALL MATRIX concentrates and TUBALL BATT dispersions as conductive and reinforcing additives to lithium-ion battery electrode, elastomer, thermoplastic, coating, composite and ESD-flooring producers. TUBALL was the first single wall carbon nanotube registered under EU REACH and covered by a US EPA consent order. OCSiAl operates production and dispersion facilities in Luxembourg and Serbia plus laboratories and TUBALL CENTERs in Europe and Asia, with commercial representation in more than 20 countries. It is a materials producer, not a software vendor, and publishes no public API, developer portal or SDK.",
      "screenshot": "https://artifacts.apis.io/ocsial/screenshots/ocsial-2026-09-02T150835.png",
-     "score": 10.2,
+     "score": 10.1,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2305,11 +2444,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2345,9 +2484,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 40
+     "rank": 41
     },
     {
      "name": "Polymateria",
@@ -2362,11 +2503,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 21.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2402,9 +2543,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 41
+     "rank": 42
     },
     {
      "name": "Syzygy Plasmonics",
@@ -2419,11 +2562,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 25.5
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -2459,9 +2602,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 42
+     "rank": 43
     },
     {
      "name": "W. R. Grace",
@@ -2476,11 +2621,11 @@
       "contract_quality": 17.5,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 11.9,
+      "developer_ergonomics": 11.6,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2516,123 +2661,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 43
-    },
-    {
-     "name": "Bayer",
-     "slug": "bayer",
-     "description": "Bayer is a German multinational pharmaceutical and life sciences company operating across pharmaceuticals, consumer health, and crop science. Bayer does not publish a single corporate-level public developer portal; integration is delivered through enterprise partner programs, the Bayer Crop Science Climate FieldView ecosystem (partner-gated APIs and certified-partner integrations), pharmacovigilance and clinical-trial data exchange, and EDI / x12 channels with distributors and pharmacy benefit managers.",
-     "screenshot": "https://artifacts.apis.io/bayer/screenshots/bayer-2026-06-20T173052.png",
-     "score": 9.8,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 48.2,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 4.8,
-      "developer_ergonomics": 0.0,
-      "access_clarity": 23.4
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Health",
-      "regime_id": "health",
-      "score": 10.2,
-      "matched_via": "tags"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 44
-    },
-    {
-     "name": "RPM International",
-     "slug": "rpm-international",
-     "description": "RPM International Inc. is a multinational specialty coatings and sealants company headquartered in Medina, Ohio, with annual revenues of approximately $7.4 billion. RPM operates a portfolio of over 100 leading brands across three segments: Consumer (Rust-Oleum, DAP, Zinsser), Construction (Tremco, Dryvit, Flowcrete), and Performance Coatings (Carboline, Stonhard, Plasite). RPM International does not currently offer a public developer API, but its subsidiaries and brands serve the construction, maintenance, and protective coatings markets globally.",
-     "screenshot": "https://artifacts.apis.io/rpm-international/screenshots/rpm-international-2026-06-20T193235.png",
-     "score": 9.8,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 48.2,
-      "contract_quality": 12.7,
-      "contract_governance": 23.5,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 2.4,
-      "access_clarity": 0.0
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 4.9,
-      "matched_via": "fallback"
-     },
-     "agent_score": 10.6,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "served",
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": "served",
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 45
     },
     {
      "name": "Calumet Specialty Products Partners",
@@ -2647,11 +2680,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 21.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -2687,16 +2720,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 46
+     "rank": 45
     },
     {
      "name": "H.B. Fuller Company",
      "slug": "h-b-fuller",
      "description": "H.B. Fuller Company is a major US corporation and Fortune 1000 company. The H.B. Fuller Company API provides programmatic access to its platform services, data, and integrations for enterprise customers and partners.",
      "screenshot": "https://artifacts.apis.io/h-b-fuller/screenshots/h-b-fuller-2026-06-20T182448.png",
-     "score": 9.5,
+     "score": 9.4,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2704,11 +2739,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 11.9,
+      "developer_ergonomics": 11.6,
       "access_clarity": 10.6
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2744,9 +2779,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 47
+     "rank": 46
     },
     {
      "name": "Linde",
@@ -2761,11 +2798,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 14.3,
-      "developer_ergonomics": 11.9,
+      "developer_ergonomics": 11.6,
       "access_clarity": 4.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2801,9 +2838,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 48
+     "rank": 47
     },
     {
      "name": "Redox",
@@ -2821,8 +2860,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 21.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2858,9 +2897,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 49
+     "rank": 48
     },
     {
      "name": "Worley",
@@ -2875,11 +2916,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -2915,16 +2956,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 50
+     "rank": 49
     },
     {
      "name": "Ashland",
      "slug": "ashland",
      "description": "Ashland is a global specialty chemicals company headquartered in Wilmington, Delaware, that provides high-performance ingredients and additives for the pharmaceutical, personal care, food and beverage, coatings, adhesives, and industrial markets. The company's product portfolio includes cellulose ethers, vinyl pyrrolidone polymers, acrylates, and specialty polymers sold under brands such as Benecel, Klucel, Natrosol, Plasdone, and Povidone. Ashland serves over 10,000 customers in more than 100 countries. Ashland does not offer a public developer API but provides digital product selection tools, safety data sheets, and technical documentation through its website.",
      "screenshot": "https://artifacts.apis.io/ashland/screenshots/ashland-2026-10-11T180507.png",
-     "score": 9.0,
+     "score": 8.9,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2932,11 +2975,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 7.1,
-      "developer_ergonomics": 16.7,
+      "developer_ergonomics": 16.3,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2972,9 +3015,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 51
+     "rank": 50
     },
     {
      "name": "CF Industries Holdings",
@@ -2992,8 +3037,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 17.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -3029,9 +3074,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 52
+     "rank": 51
     },
     {
      "name": "Clariter",
@@ -3049,8 +3096,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 21.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -3086,9 +3133,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 53
+     "rank": 52
     },
     {
      "name": "Cabot",
@@ -3106,8 +3155,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 19.1
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -3143,7 +3192,68 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 53
+    },
+    {
+     "name": "RPM International",
+     "slug": "rpm-international",
+     "description": "RPM International Inc. is a multinational specialty coatings and sealants company headquartered in Medina, Ohio, with annual revenues of approximately $7.4 billion. RPM operates a portfolio of over 100 leading brands across three segments: Consumer (Rust-Oleum, DAP, Zinsser), Construction (Tremco, Dryvit, Flowcrete), and Performance Coatings (Carboline, Stonhard, Plasite). RPM International does not currently offer a public developer API, but its subsidiaries and brands serve the construction, maintenance, and protective coatings markets globally.",
+     "screenshot": "https://artifacts.apis.io/rpm-international/screenshots/rpm-international-2026-06-20T193235.png",
+     "score": 8.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 12.7,
+      "contract_governance": 9.8,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 4.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 10.6,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 54
     },
@@ -3152,7 +3262,7 @@
      "slug": "westlake-chemical",
      "description": "Westlake Chemical (now Westlake Corporation) is a global manufacturer and supplier of petrochemicals, polymers, building products, and specialty chemicals. The company produces ethylene, polyethylene, PVC, chlor-alkali, epoxy resins, and fabricated building products serving packaging, healthcare, automotive, consumer goods, and construction markets worldwide.",
      "screenshot": "https://artifacts.apis.io/westlake-chemical/screenshots/westlake-chemical-2026-06-20T201407.png",
-     "score": 8.1,
+     "score": 8.0,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -3160,11 +3270,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 11.9,
+      "developer_ergonomics": 11.6,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -3200,7 +3310,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 55
     },
@@ -3217,11 +3329,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Health",
@@ -3257,7 +3369,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 56
     },
@@ -3266,7 +3380,7 @@
      "slug": "innospec",
      "description": "Innospec is a major US corporation and Fortune 1000 company. The Innospec API provides programmatic access to its platform services, data, and integrations for enterprise customers and partners.",
      "screenshot": "https://artifacts.apis.io/innospec/screenshots/innospec-2026-06-20T183357.png",
-     "score": 7.7,
+     "score": 7.6,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -3274,11 +3388,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 11.9,
+      "developer_ergonomics": 11.6,
       "access_clarity": 10.6
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -3314,7 +3428,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 57
     },
@@ -3331,11 +3447,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -3371,7 +3487,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 58
     },
@@ -3388,11 +3506,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -3428,7 +3546,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 59
     },
@@ -3437,7 +3557,7 @@
      "slug": "activeon8016",
      "description": "ACTIVON Co., Ltd. (엑티브온) is a South Korean green-biotechnology materials company founded in 2009 and headquartered in Suwon, Gyeonggi-do, that develops and manufactures cosmetic ingredients and micro-encapsulation technology — skin-safe preservative alternatives, multifunctional actives, emollients, humectants and bio-converted ingredients — alongside functional pigment lines (EnergiON heat-storage, Thermon thermochromic, Photon, Fragron, Memorion, MultiON) sold into textiles, coatings, plastics and cosmetics. It is a specialty-materials manufacturer, not a software vendor: it publishes no developer portal, no API reference and no machine-readable API contract. Its only machine-readable agent surface is the Wix-platform site MCP endpoint and llms.txt served on its corporate site, both probed live by API Evangelist.",
      "screenshot": "https://artifacts.apis.io/activeon8016/screenshots/activeon8016-2026-10-11T092720.png",
-     "score": 7.0,
+     "score": 6.9,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -3445,11 +3565,11 @@
       "contract_quality": 0.0,
       "contract_governance": 18.2,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -3485,7 +3605,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 60
     },
@@ -3502,11 +3624,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 9.5,
+      "developer_ergonomics": 9.3,
       "access_clarity": 4.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -3542,66 +3664,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 61
-    },
-    {
-     "name": "Genomatica",
-     "slug": "genomatica",
-     "description": "Genomatica (which markets itself as Geno) is a San Diego, California biotechnology and sustainable materials company founded in 1998 that engineers microbes and fermentation processes to make widely used chemical building blocks from plants instead of fossil fuels. Its commercialized process technology covers Geno BDO (bio-based 1,4-butanediol, licensed to partners including BASF and Novamont), Brontide butylene glycol for personal care, Avela (R)-1,3-butanediol, plant-based nylon-6 intermediates developed with lululemon and manufacturing partners such as Hyosung and Sojitz, plus palm-oil alternatives and fragrance building blocks. Genomatica licenses its process technology to chemical producers rather than operating a software platform; as of this profile it publishes no public developer portal, API documentation, machine-readable specification, or agent-facing discovery surface.",
-     "screenshot": "https://artifacts.apis.io/genomatica/screenshots/genomatica-2026-08-07T165616.png",
-     "score": 6.5,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 57.1,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 4.8,
-      "developer_ergonomics": 0.0,
-      "access_clarity": 8.5
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Energy & Utilities",
-      "regime_id": "energy_utilities",
-      "score": 3.3,
-      "matched_via": "tags"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 62
     },
     {
      "name": "LiquidLight",
@@ -3644,7 +3711,7 @@
       "dynamic_client_registration": false,
       "agentic_commerce": false
      },
-     "rank": 63
+     "rank": 62
     },
     {
      "name": "Mitra Chem",
@@ -3659,11 +3726,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -3699,9 +3766,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 64
+     "rank": 63
     },
     {
      "name": "AAK",
@@ -3716,11 +3785,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -3756,9 +3825,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 65
+     "rank": 64
     },
     {
      "name": "Archimetis",
@@ -3776,8 +3847,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -3813,15 +3884,17 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 66
+     "rank": 65
     },
     {
      "name": "CMC Materials",
      "slug": "cmc-materials",
      "description": "CMC Materials is a global supplier of consumable materials primarily to the semiconductor industry, including chemical mechanical planarization (CMP) slurries and polishing pads. Acquired by Entegris in 2022, CMC's materials portfolio is now part of the Entegris specialty chemicals and CMP solutions business, serving semiconductor manufacturers through advanced materials and process technologies.",
-     "score": 5.9,
+     "score": 5.8,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -3829,11 +3902,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 9.5,
+      "developer_ergonomics": 9.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -3869,9 +3942,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 67
+     "rank": 66
     },
     {
      "name": "Eastman Chemical",
@@ -3886,11 +3961,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 14.3,
+      "developer_ergonomics": 14.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -3926,16 +4001,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 68
+     "rank": 67
     },
     {
      "name": "Aether Fuels",
      "slug": "aether-fuels",
      "description": "Aether Fuels is a sustainable-fuels technology company founded in April 2022 by Conor Madigan with Xora Innovation, headquartered at Republic Plaza in Singapore with a U.S. R&D center on the GTI Energy campus in the Chicago area. Its Aether Aurora process is a radically simplified gas-to-liquid route that converts waste carbon — CO2, CO, methane and other hydrocarbons from gasified biomass, municipal solid waste, biogas and industrial off-gases — into drop-in sustainable liquid fuels for aviation and ocean shipping, combining an electrified thermochemical syngas reactor, three proprietary catalysts and by-product recycling to cut capital cost and raise carbon conversion efficiency at medium plant scale. The company runs a 1.5 gallon-per-day integrated pilot line with strategic partner GTI Energy, whose technology it licenses, and is building a 1+ barrel-per-day demonstration plant; it has signed MOUs with JetBlue and FlyORO and is partnered with Aster on a first commercial SAF plant in Singapore. Aether Fuels sells fuel and process technology, not software: it publishes no developer program, no public API, and no machine-readable API contract of any kind.",
      "screenshot": "https://artifacts.apis.io/aether-fuels/screenshots/aether-fuels-2026-10-11T093000.png",
-     "score": 5.2,
+     "score": 5.1,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -3943,11 +4020,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -3983,9 +4060,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 69
+     "rank": 68
     },
     {
      "name": "ADChem Semi-Tech",
@@ -4000,11 +4079,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -4040,9 +4119,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 70
+     "rank": 69
     },
     {
      "name": "RecommerceX",
@@ -4057,11 +4138,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -4097,7 +4178,68 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 70
+    },
+    {
+     "name": "Genomatica",
+     "slug": "genomatica",
+     "description": "Genomatica (which markets itself as Geno) is a San Diego, California biotechnology and sustainable materials company founded in 1998 that engineers microbes and fermentation processes to make widely used chemical building blocks from plants instead of fossil fuels. Its commercialized process technology covers Geno BDO (bio-based 1,4-butanediol, licensed to partners including BASF and Novamont), Brontide butylene glycol for personal care, Avela (R)-1,3-butanediol, plant-based nylon-6 intermediates developed with lululemon and manufacturing partners such as Hyosung and Sojitz, plus palm-oil alternatives and fragrance building blocks. Genomatica licenses its process technology to chemical producers rather than operating a software platform; as of this profile it publishes no public developer portal, API documentation, machine-readable specification, or agent-facing discovery surface.",
+     "screenshot": "https://artifacts.apis.io/genomatica/screenshots/genomatica-2026-08-07T165616.png",
+     "score": 4.4,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 71
     },
@@ -4114,11 +4256,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Health",
@@ -4154,7 +4296,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 72
     },
@@ -4171,11 +4315,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -4211,7 +4355,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 73
     },
@@ -4228,11 +4374,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -4268,7 +4414,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 74
     },
@@ -4285,11 +4433,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -4325,7 +4473,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 75
     },
@@ -4345,8 +4495,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -4382,7 +4532,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 76
     },
@@ -4402,8 +4554,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 4.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -4439,7 +4591,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 77
     },
@@ -4456,11 +4610,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Health",
@@ -4496,7 +4650,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 78
     },
@@ -4516,8 +4672,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -4553,7 +4709,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 79
     },
@@ -4573,8 +4731,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -4610,7 +4768,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 80
     },
@@ -4627,11 +4787,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -4667,7 +4827,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 81
     },
@@ -4687,8 +4849,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -4724,7 +4886,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 82
     },
@@ -4744,8 +4908,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -4781,7 +4945,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 83
     },
@@ -4801,8 +4967,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Health",
@@ -4838,7 +5004,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 84
     },
@@ -4858,8 +5026,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -4895,7 +5063,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 85
     },
@@ -4915,8 +5085,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -4952,7 +5122,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 86
     },
@@ -4969,11 +5141,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -5009,7 +5181,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 87
     },
@@ -5026,11 +5200,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -5066,7 +5240,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 88
     },
@@ -5083,11 +5259,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -5123,7 +5299,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 89
     },
@@ -5143,8 +5321,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Health",
@@ -5180,9 +5358,70 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 90
+    },
+    {
+     "name": "Aernata",
+     "slug": "aernata",
+     "description": "Aernata is an American chemicals company that produces clean fuel from industrial emissions. Leveraging proprietary technology, it captures carbon-rich gases from manufacturing processes and converts them into methanol‑based fuels, aiming to reduce reliance on fossil fuels and lower greenhouse‑gas emissions. The company targets industrial partners seeking sustainable energy solutions and offers detailed modeling of energy outputs, as highlighted on its website.",
+     "screenshot": "https://artifacts.apis.io/aernata/screenshots/aernata-2026-12-08T091333.png",
+     "score": 2.8,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 91
     },
     {
      "name": "CDI",
@@ -5200,8 +5439,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -5237,9 +5476,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 91
+     "rank": 92
     },
     {
      "name": "Downstream Energy",
@@ -5256,8 +5497,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -5293,9 +5534,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 92
+     "rank": 93
     },
     {
      "name": "HollyFrontier",
@@ -5313,8 +5556,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -5350,9 +5593,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 93
+     "rank": 94
     },
     {
      "name": "Praxair",
@@ -5370,8 +5615,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -5407,9 +5652,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 94
+     "rank": 95
     },
     {
      "name": "Chemtura",
@@ -5427,8 +5674,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -5464,9 +5711,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 95
+     "rank": 96
     },
     {
      "name": "Ecolab",
@@ -5484,8 +5733,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -5521,9 +5770,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 96
+     "rank": 97
     },
     {
      "name": "AheadGene",
@@ -5541,8 +5792,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Health",
@@ -5578,9 +5829,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 97
+     "rank": 98
     },
     {
      "name": "Entegris",
@@ -5598,8 +5851,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -5635,9 +5888,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 98
+     "rank": 99
     },
     {
      "name": "Hanqi Group",
@@ -5655,8 +5910,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -5692,9 +5947,70 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 99
+     "rank": 100
+    },
+    {
+     "name": "iBeam Materials",
+     "slug": "ibeam-materials",
+     "description": "iBeam Materials, Inc. (iBeam) is a new company focusing on technologies for crystal‑aligned coatings utilizing ion‑beam‑assisted deposition (IBAD). The company develops advanced material coating processes that enhance durability and performance for aerospace, automotive, and industrial applications. Their platform offers APIs for coating specifications, process monitoring, and data analytics, enabling manufacturers to integrate cutting‑edge surface engineering into their production lines.",
+     "screenshot": "https://artifacts.apis.io/ibeam-materials/screenshots/ibeam-materials-2026-12-08T215736.png",
+     "score": 2.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 101
     },
     {
      "name": "PPG Industries",
@@ -5712,8 +6028,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -5749,9 +6065,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 100
+     "rank": 102
     },
     {
      "name": "Solugen",
@@ -5769,8 +6087,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -5806,28 +6124,29 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 101
+     "rank": 103
     },
     {
-     "name": "Vertex Energy",
-     "slug": "vertex-energy",
-     "description": "Vertex Energy is an energy transition company specializing in producing and marketing high-purity refined products including conventional fuels, renewable diesel, and other specialty products. The company operates refining and processing facilities and is engaged in the recycling and recovery of used motor oil and other petroleum byproducts. No public developer API or technical documentation portal is currently available.",
-     "screenshot": "https://artifacts.apis.io/vertex-energy/screenshots/vertex-energy-2026-06-20T200959.png",
-     "score": 2.3,
+     "name": "Elevance Renewable Sciences",
+     "slug": "elevance-renewable-sciences",
+     "description": "Elevance Renewable Sciences develops specialty chemicals from renewable feedstocks using a proprietary olefin metathesis technology. The company operates in the industrial materials sector and supplies high‑performing chemicals to customers requiring renewable‑based solutions.",
+     "score": 2.5,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
-      "discoverability": 42.9,
+      "discoverability": 44.6,
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -5863,9 +6182,187 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 102
+     "rank": 104
+    },
+    {
+     "name": "Reliance Industries Limited",
+     "slug": "ril",
+     "description": "Reliance Industries Limited (RIL) is a Fortune‑500 Indian conglomerate with businesses spanning energy, petrochemicals, retail, telecommunications, digital services and new energy. It operates the world’s largest refining complex, manufactures a broad range of chemicals and polymers, runs a nationwide retail network, and invests heavily in telecom infrastructure and emerging technologies. RIL is publicly listed and drives significant economic activity across India and globally.",
+     "score": 2.3,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 53.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Telecommunications",
+      "regime_id": "telecommunications",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 105
+    },
+    {
+     "name": "Vertex Energy",
+     "slug": "vertex-energy",
+     "description": "Vertex Energy is an energy transition company specializing in producing and marketing high-purity refined products including conventional fuels, renewable diesel, and other specialty products. The company operates refining and processing facilities and is engaged in the recycling and recovery of used motor oil and other petroleum byproducts. No public developer API or technical documentation portal is currently available.",
+     "screenshot": "https://artifacts.apis.io/vertex-energy/screenshots/vertex-energy-2026-06-20T200959.png",
+     "score": 2.3,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 42.9,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 106
+    },
+    {
+     "name": "Altana Technologies",
+     "slug": "altana-technologies",
+     "description": "Altana Technologies is a global leader in true specialty chemicals, offering innovative solutions across multiple sectors including automotive, construction, and consumer goods. The company focuses on sustainable development, advanced research, and a broad portfolio of products through its divisions BYK, ECKART, ELANTAS, and ACTEGA. With a strong commitment to environmental responsibility and a worldwide presence, Altana delivers high-performance chemicals and applications that meet stringent industry standards and drive future growth.",
+     "screenshot": "https://artifacts.apis.io/altana-technologies/screenshots/altana-technologies-2026-12-08T192028.png",
+     "score": 2.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 44.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 107
     },
     {
      "name": "Aricen",
@@ -5883,8 +6380,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -5920,9 +6417,127 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 103
+     "rank": 108
+    },
+    {
+     "name": "Asahi Kasei Europe",
+     "slug": "asahi-kasei-europe",
+     "description": "Asahi Kasei Europe is the European arm of Asahi Kasei Corporation, a global diversified company founded in 1922 that creates innovations across chemicals, materials, and life‑science solutions. The group operates production, sales and R&D sites in around 40 countries, including a strong presence in Europe, delivering products ranging from advanced polymers to healthcare technologies.",
+     "score": 2.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 44.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 109
+    },
+    {
+     "name": "BASF",
+     "slug": "basf",
+     "description": "BASF is a leading chemical company headquartered in Ludwigshafen, Germany, operating worldwide across multiple sectors including chemicals, plastics, performance products, agricultural solutions, and oil & gas. The company focuses on sustainability, innovation, and creating chemistry for a sustainable future, serving customers in nearly every industry with a broad portfolio of products and technologies. BASF invests heavily in research and development to address global challenges such as climate change, resource efficiency, and digital transformation, aiming to combine economic success with environmental protection and social responsibility.",
+     "score": 2.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 44.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 110
     },
     {
      "name": "Boulder",
@@ -5940,8 +6555,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -5977,9 +6592,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 104
+     "rank": 111
     },
     {
      "name": "Chemsqure",
@@ -5997,8 +6614,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -6034,9 +6651,69 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 105
+     "rank": 112
+    },
+    {
+     "name": "Polygran",
+     "slug": "polygran",
+     "description": "Polygran is a Russian chemical additives company specializing in products for concrete mixtures. It provides various chemical additives that improve the performance, durability, and workability of concrete in construction projects across Moscow and the broader Russian market. The company focuses on high-quality formulations and supports large-scale infrastructure developments.",
+     "score": 2.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 44.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 113
     },
     {
      "name": "NewMarket",
@@ -6051,11 +6728,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -6091,9 +6768,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 106
+     "rank": 114
     },
     {
      "name": "Chemours",
@@ -6111,8 +6790,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -6148,9 +6827,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 107
+     "rank": 115
     },
     {
      "name": "Momentive Performance Materials",
@@ -6168,8 +6849,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -6205,9 +6886,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 108
+     "rank": 116
     },
     {
      "name": "Nexeo Solutions Holdings",
@@ -6224,8 +6907,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -6261,9 +6944,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 109
+     "rank": 117
     },
     {
      "name": "大易有塑 (dayi35.com)",
@@ -6280,8 +6965,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Securities & Market Data",
@@ -6317,9 +7002,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 110
+     "rank": 118
     },
     {
      "name": "A. Schulman",
@@ -6337,8 +7024,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -6374,9 +7061,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 111
+     "rank": 119
     },
     {
      "name": "Axiall",
@@ -6394,8 +7083,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -6431,9 +7120,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 112
+     "rank": 120
     },
     {
      "name": "ChemConnect",
@@ -6450,8 +7141,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -6487,9 +7178,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 113
+     "rank": 121
     },
     {
      "name": "MicroByre",
@@ -6506,8 +7199,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -6543,9 +7236,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 114
+     "rank": 122
     },
     {
      "name": "Rohm and Haas",
@@ -6563,8 +7258,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -6600,9 +7295,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 115
+     "rank": 123
     }
    ]
   }

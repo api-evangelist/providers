@@ -4,31 +4,33 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Self-serve signup
+  label: Paid · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
   - authentication
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: false
+    event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -36,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-11-28'
+  score: 41.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -123,7 +126,7 @@ apis:
   description: Sub-units associated with a reservation
   name: Hostaway Reservation Units API
   slug: hostaway-reservation-units-api
-artifact_total: 61
+artifact_total: 72
 collections:
 - collection_type: open
   name: Hostaway Calendar API
@@ -156,6 +159,93 @@ collections:
   name: Hostaway Calendar Webhooks API
   slug: open-hostaway-webhooks-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/hostaway/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/hostaway/finops/hostaway-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/hostaway-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/hostaway/rate-limits/hostaway-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/hostaway-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/hostaway/plans/hostaway-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/hostaway-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/hostaway/rules/hostaway-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hostaway-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hostaway/rules/hostaway-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hostaway-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hostaway/vocabulary/hostaway-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/hostaway-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/hostaway/data-model/hostaway-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/hostaway-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/hostaway/changelog/hostaway-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/hostaway-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/hostaway/conformance/hostaway-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/hostaway-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/hostaway/llms/hostaway-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/hostaway-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/hostaway/well-known/hostaway-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/hostaway-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/hostaway/hosts/hostaway-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hostaway-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/hostaway/integrations/hostaway-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/hostaway-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/hostaway/vendors/hostaway-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/hostaway-vendors.yml
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://www.hostaway.com/glossary/webhook/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://changelog.hostaway.com/register
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.hostaway.com/press/
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -336,12 +426,30 @@ integrations:
 - Slack, WhatsApp, Zapier — communication
 - Lula Cleaning, Keepers, Tidy, Pacho — cleaning and maintenance
 json_schemas:
+- name: CalendarDayInput
+  property_count: 8
+  slug: hostaway-calendar-day-input
+- name: CalendarResponse
+  property_count: 2
+  slug: hostaway-calendar-response
 - name: Hostaway Listing
   property_count: 23
   slug: hostaway-listing
 - name: Hostaway Reservation
   property_count: 20
   slug: hostaway-reservation
+- name: StandardResponse
+  property_count: 2
+  slug: hostaway-standard-response
+- name: WebhookInput
+  property_count: 5
+  slug: hostaway-webhook-input
+- name: WebhookListResponse
+  property_count: 2
+  slug: hostaway-webhook-list-response
+- name: WebhookResponse
+  property_count: 2
+  slug: hostaway-webhook-response
 jsonld:
 - class_count: 0
   name: Hostaway Context
@@ -355,15 +463,15 @@ network: true
 overview: 'Hostaway is listed with 16 APIs on the [APIs.io](https://apis.io/) network, including Listings API, Reservations API, Calendar API, and 13 more. Tagged areas include Vacation Rentals, Short-Term Rental, Property Management, Channel Manager, and Airbnb.
 
 
-  The Hostaway catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Hostaway catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Hostaway''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, getting-started guide, engineering blog, and 24 more developer resources.'
+  Hostaway''s developer surface includes changelog, signup flow, authentication, developer portal, documentation, pricing, getting-started guide, and 42 more developer resources.'
 plans:
 - name: Hostaway Plans Pricing
   plan_count: 2
   slug: hostaway-plans-pricing
-random_paper: 22
+random_paper: 12
 rate_limits:
 - limit_count: 2
   name: Hostaway Rate Limits
@@ -380,6 +488,18 @@ rules:
     info: 2
     warn: 3
   slug: hostaway-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Hostaway API Rules
+  rule_count: 59
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 2
+    warn: 2
+  slug: hostaway-rules
 scopes:
 - name: Hostaway Scopes
   scope_count: 1
@@ -387,7 +507,7 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: developing
-  composite: 47.7
+  composite: 52.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -402,40 +522,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.43
+    base: 50.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.72
+    uncapped: 52.23
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 55.7
+    artifact_dirs: 35
+    catalog_earned: 61.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 59.4
+    catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.5
   facets:
     access_clarity: 51.1
-    contract_governance: 9.8
-    contract_quality: 66.4
-    developer_ergonomics: 51.2
-    discoverability: 69.6
-    operational_transparency: 9.5
+    contract_governance: 22.0
+    contract_quality: 62.6
+    developer_ergonomics: 56.3
+    discoverability: 71.4
+    operational_transparency: 31.0
   previous_composite: 47.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 10
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -450,6 +573,16 @@ security:
   name: Hostaway Domain Security
   slug: hostaway-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: hostaway-calendar-sync
+  slug: hostaway-calendar-sync
+- name: hostaway-create-and-retrieve-listing
+  slug: hostaway-create-and-retrieve-listing
+- name: hostaway-listing-images-add
+  slug: hostaway-listing-images-add
+- name: hostaway-webhook-crud
+  slug: hostaway-webhook-crud
 slug: hostaway
 tags:
 - Vacation Rentals

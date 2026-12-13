@@ -16,13 +16,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-28'
+  score: 28.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -71,8 +73,13 @@ apis:
   description: The pro API from ashareapi-com — 84 operation(s) for pro.
   name: ashareapi-com Pro API
   slug: ashareapi-com-pro-api
-artifact_total: 14
+artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/ashareapi-com/capabilities/ashareapi-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ashareapi-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/ashareapi-com/agentic-access/ashareapi-com-agentic-access.yml
   title: ''
@@ -215,6 +222,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/ashareapi-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://ashareapi.com/.well-known/agent-skills/index.json
 created: '2026-10-30'
 description: AshareAPI provides free and paid endpoints for Chinese stock market data, covering real-time quotes, K-line charts, market overviews, financial statements, and more. Users can access a set of free endpoints without registration, while full access requires an API key obtainable via the pricing page. The service offers MCP integration for AI agents, detailed documentation, and a status page showing data source health. It targets developers building financial analysis, trading bots, and data-driven applications in China.
 finops:
@@ -246,12 +257,12 @@ overview: 'ashareapi-com publishes 1 API contract, indexed on the [APIs.io](http
   The ashareapi-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ashareapi-com''s developer surface includes authentication, documentation, pricing, support, API reference, getting-started guide, and 24 more developer resources.'
+  ashareapi-com''s developer surface includes authentication, documentation, pricing, support, API reference, getting-started guide, and 26 more developer resources.'
 plans:
 - name: ashareapi-com Plans Pricing
   plan_count: 4
   slug: ashareapi-com-plans-pricing
-random_paper: 6
+random_paper: 18
 rate_limits:
 - limit_count: 1
   name: ashareapi-com Rate Limits
@@ -269,21 +280,16 @@ rules:
     info: 1
     warn: 2
   slug: ashareapi-com-rules
-scopes:
-- name: ashareapi-com Scopes
-  scope_count: 0
-  slug: ashareapi-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 49.4
+  composite: 47.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: -0.06
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 14.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -291,22 +297,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.74
+    base: 48.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.44
+    uncapped: 47.65
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 40
     catalog_earned: 67.8
     catalog_earned_first_party: 20.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 49.0
-    developer_ergonomics: 68.3
+    developer_ergonomics: 66.7
     discoverability: 75.0
     operational_transparency: 19.0
   jurisdiction:
@@ -338,9 +344,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 14.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

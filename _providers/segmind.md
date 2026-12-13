@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -128,7 +130,7 @@ apis:
     question: How do I download the weights of a model I fine-tuned?
   phrasing_ops: 6
   slug: segmind-fine-tuning-api
-artifact_total: 23
+artifact_total: 22
 asyncapis:
 - description: ''
   name: Segmind Webhooks
@@ -345,6 +347,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/segmind-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/segmind/segmind-media-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/segmind/antigravity-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/segmind/segmind-grok-plugin
 created: '2025-03-01'
 description: Segmind is a serverless GPU inference platform that puts 200+ generative AI models — image, video, audio, 3D and LLM — behind one REST gateway with a single API key. Calls are metered per GPU-second or per generation against a prepaid credit balance, with the cost of every request reported inline on the response. The v2 asynchronous API is a submit-poll-fetch job contract built for long-running video and upscaling work, while the v1 synchronous route remains for fast models. Alongside the gateway, PixelFlow is a visual workflow builder that chains models on a canvas and publishes any workflow as its own production REST API, and dedicated endpoints run a chosen model on reserved GPUs with autoscaling. A first-party Python SDK, a browser playground, media-editing endpoints and a weekly dated changelog round out the developer surface.
 finops:
@@ -367,7 +381,7 @@ overview: 'Segmind publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Segmind catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Segmind''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, pricing, changelog, and 35 more developer resources.'
+  Segmind''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, pricing, changelog, and 38 more developer resources.'
 plans:
 - name: Segmind Plans Pricing
   plan_count: 15
@@ -393,14 +407,9 @@ rules:
     info: 1
     warn: 1
   slug: segmind-rules
-scopes:
-- name: Segmind Scopes
-  scope_count: 0
-  slug: segmind-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 69.2
+  composite: 68.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -415,9 +424,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 67.98
+    base: 67.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.22
+    uncapped: 68.84
   coverage:
     artifact_dirs: 42
     catalog_earned: 68.5
@@ -425,12 +434,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
     contract_quality: 54.6
-    developer_ergonomics: 78.6
+    developer_ergonomics: 76.7
     discoverability: 73.2
     operational_transparency: 73.8
   previous_composite: 69.2
@@ -450,8 +459,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 30.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

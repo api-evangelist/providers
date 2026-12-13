@@ -19,17 +19,18 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
     mcp_server: verified
@@ -37,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 38.8
-  scored_at: '2026-11-28'
+  score: 45.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 123
   human_in_the_loop: 4
@@ -54,7 +56,7 @@ agentic_access:
   operation_count: 279
   slug: nuclei-agentic-access
   summary_line: 279 operations · 123 acting · 4 human-in-the-loop
-api_count: 1
+api_count: 7
 apis:
 - description: Nuclei is an open source vulnerability scanner from ProjectDiscovery that uses YAML-based templates to find security issues in APIs, web apps, and infrastructure.
   name: Nuclei
@@ -212,11 +214,6 @@ apis:
   slug: nuclei-user-api
 - baseURL: https://api.projectdiscovery.io
   baseurl_source: declared
-  description: The users API from Nuclei — 12 operation(s) for users.
-  name: Nuclei Users API
-  slug: nuclei-users-api
-- baseURL: https://api.projectdiscovery.io
-  baseurl_source: declared
   description: The vuln API from Nuclei — 1 operation(s) for vuln.
   name: Nuclei Vuln API
   slug: nuclei-vuln-api
@@ -235,7 +232,21 @@ apis:
   description: The oauth API from Nuclei — 5 operation(s) for oauth.
   name: Nuclei OAUTH API
   slug: nuclei-oauth-api
-artifact_total: 82
+- baseURL: https://api.projectdiscovery.io
+  baseurl_source: declared
+  description: The signin API from Nuclei, for signin.
+  name: Nuclei Signin API
+  slug: nuclei-signin-api
+- baseURL: https://api.projectdiscovery.io
+  baseurl_source: declared
+  description: The Users API from Nuclei, for users.
+  name: Nuclei Users API
+  slug: nuclei-users-api
+artifact_total: 140
+asyncapis:
+- description: ''
+  name: Nuclei Webhooks
+  slug: nuclei-webhooks
 collections:
 - collection_type: open
   name: PDCP agents API
@@ -346,6 +357,106 @@ collections:
   name: PDCP API
   slug: open-nuclei
 common:
+- group: design
+  href: https://artifacts.apis.io/nuclei/rules/nuclei-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/nuclei-rules.yml
+- group: design
+  href: https://artifacts.apis.io/nuclei/json-ld/nuclei-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/nuclei-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/nuclei/vocabulary/nuclei-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/nuclei-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/nuclei/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/nuclei/asyncapi/nuclei-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/nuclei-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/nuclei/data-model/nuclei-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/nuclei-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://security.projectdiscovery.io/
+- group: auth
+  href: https://artifacts.apis.io/nuclei/security/nuclei-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/nuclei-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/nuclei/errors/nuclei-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/nuclei-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/nuclei/conformance/nuclei-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/nuclei-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/nuclei/overlays/nuclei-internal-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/nuclei-internal-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/nuclei/llms/nuclei-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/nuclei-llms.txt
+- group: other
+  href: https://artifacts.apis.io/nuclei/a2a/nuclei-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/nuclei-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/nuclei/mcp/nuclei-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/nuclei-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/nuclei/well-known/nuclei-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/nuclei-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/nuclei/hosts/nuclei-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/nuclei-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/nuclei/vendors/nuclei-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/nuclei-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://projectdiscovery.io/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://projectdiscovery.io/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://projectdiscovery.io/pricing
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.projectdiscovery.io/quickstart/index
 - group: commercial
   href: https://artifacts.apis.io/nuclei/plans/nuclei-plans-pricing.yml
   title: ''
@@ -446,6 +557,165 @@ finops:
   slug: nuclei-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/nuclei.png
+json_schemas:
+- name: ActivityEvent
+  property_count: 15
+  slug: nuclei-activity-event
+- name: AgentItem
+  property_count: 15
+  slug: nuclei-agent-item
+- name: Agents
+  property_count: 0
+  slug: nuclei-agents
+- name: AssetCategory
+  property_count: 3
+  slug: nuclei-asset-category
+- name: AssetFilters
+  property_count: 22
+  slug: nuclei-asset-filters
+- name: AssetPolicy
+  property_count: 12
+  slug: nuclei-asset-policy
+- name: AssetPolicySuggestionsResponse
+  property_count: 3
+  slug: nuclei-asset-policy-suggestions-response
+- name: AutomationScanData
+  property_count: 21
+  slug: nuclei-automation-scan-data
+- name: CombolistExposureCount
+  property_count: 1
+  slug: nuclei-combolist-exposure-count
+- name: ConfigResponse
+  property_count: 9
+  slug: nuclei-config-response
+- name: ConfigTypeEnum
+  property_count: 0
+  slug: nuclei-config-type-enum
+- name: ContributorSummary
+  property_count: 5
+  slug: nuclei-contributor-summary
+- name: CoverageStats
+  property_count: 4
+  slug: nuclei-coverage-stats
+- name: CustomersCount
+  property_count: 1
+  slug: nuclei-customers-count
+- name: DomainVerificationRequest
+  property_count: 7
+  slug: nuclei-domain-verification-request
+- name: DomainVerificationType
+  property_count: 0
+  slug: nuclei-domain-verification-type
+- name: EnumerationConfig
+  property_count: 10
+  slug: nuclei-enumeration-config
+- name: EnumerationHistoryDataResponse
+  property_count: 10
+  slug: nuclei-enumeration-history-data-response
+- name: EnumerationIDTypes
+  property_count: 1
+  slug: nuclei-enumeration-idtypes
+- name: ExportListItem
+  property_count: 6
+  slug: nuclei-export-list-item
+- name: Facets
+  property_count: 4
+  slug: nuclei-facets
+- name: FailedTemplateFileMetadataUpdate
+  property_count: 4
+  slug: nuclei-failed-template-file-metadata-update
+- name: GithubTemplateListItem
+  property_count: 7
+  slug: nuclei-integration-list-items
+- name: InvoiceItem
+  property_count: 5
+  slug: nuclei-invoice-item
+- name: LeakCountryStats
+  property_count: 2
+  slug: nuclei-leak-country-stats
+- name: LeaksEntity
+  property_count: 15
+  slug: nuclei-leaks-entity
+- name: LeaksTimeline
+  property_count: 3
+  slug: nuclei-leaks-timeline
+- name: LeaksUsersSampleData
+  property_count: 5
+  slug: nuclei-leaks-users-sample-data
+- name: MisconfigurationResponse
+  property_count: 9
+  slug: nuclei-misconfiguration-response
+- name: OAuthMetadata
+  property_count: 1
+  slug: nuclei-oauth-metadata
+- name: OAuthStatus
+  property_count: 0
+  slug: nuclei-oauth-status
+- name: PlanDefaultLimit
+  property_count: 5
+  slug: nuclei-plan-default-limit
+- name: Product
+  property_count: 27
+  slug: nuclei-product
+- name: ScanAssetListItem
+  property_count: 3
+  slug: nuclei-scan-asset-list-item-optional
+- name: ScanAssetListItem
+  property_count: 3
+  slug: nuclei-scan-asset-list-item
+- name: ScanConfig
+  property_count: 17
+  slug: nuclei-scan-config
+- name: ScanConfigUpdateItem
+  property_count: 15
+  slug: nuclei-scan-config-update-item
+- name: ScanLogResp
+  property_count: 8
+  slug: nuclei-scan-log-resp
+- name: StatisticsResponse
+  property_count: 3
+  slug: nuclei-statistics-response
+- name: StripePriceItem
+  property_count: 6
+  slug: nuclei-stripe-price-item
+- name: TemplateData
+  property_count: 31
+  slug: nuclei-template-data
+- name: TemplateFileMetadata
+  property_count: 4
+  slug: nuclei-template-file-metadata
+- name: TemplateStats
+  property_count: 10
+  slug: nuclei-template-stats
+- name: TemplateValidationError
+  property_count: 6
+  slug: nuclei-template-validation-error
+- name: TemplateWorkflowRejection
+  property_count: 3
+  slug: nuclei-template-workflow-rejection
+- name: TimeRangeQueryParameter
+  property_count: 0
+  slug: nuclei-time-range-query-parameter
+- name: UsedUrlsCount
+  property_count: 2
+  slug: nuclei-used-urls-count
+- name: UserAuditLogItems
+  property_count: 8
+  slug: nuclei-user-audit-log-items
+- name: VulnTimelineResponse
+  property_count: 7
+  slug: nuclei-vuln-timeline-response
+- name: VulnerabilityHistoryDetail
+  property_count: 0
+  slug: nuclei-vulnerability-history-detail
+- name: Vulnerability
+  property_count: 80
+  slug: nuclei-vulnerability
+jsonld:
+- class_count: 120
+  name: Nuclei Context
+  property_count: 456
+  slug: nuclei-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.projectdiscovery.io over HTTP; 32 tools listed.
@@ -455,48 +725,48 @@ modified: '2026-05-19'
 name: Nuclei
 nav: Providers
 network: true
-overview: 'Nuclei publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 36 APIs, including Agents API, Asset API, Assets API, and 33 more. Tagged areas include Security Testing, Testing, Vulnerability Scanning, DAST, and Open Source.
+overview: 'Nuclei publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Agents API, Asset API, Assets API, and 34 more. Tagged areas include Security Testing, Testing, Vulnerability Scanning, DAST, and Open Source.
 
 
-  The Nuclei catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Nuclei catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Nuclei''s developer surface includes authentication, documentation, engineering blog, and 17 more developer resources.'
+  Nuclei''s developer surface includes pricing, getting-started guide, authentication, documentation, engineering blog, and 36 more developer resources.'
 plans:
 - name: Nuclei Plans Pricing
   plan_count: 3
   slug: nuclei-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 5
   name: Nuclei Rate Limits
   slug: nuclei-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 97
+  effective_rule_count: 98
   extends:
   - spectral:oas
   name: Nuclei API Rules
-  rule_count: 56
+  rule_count: 57
   severity_counts:
-    error: 36
+    error: 37
     hint: 0
     info: 10
     warn: 10
   slug: nuclei-rules
 score:
-  band: developing
-  composite: 44.1
+  band: strong
+  composite: 60.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 3.03
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 35.3
       weight: 0.15
     - against: base
-      contribution: 3.05
+      contribution: 1.45
       facet: open_source
       score: 65.0
       weight: 0.1
@@ -506,45 +776,47 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 34.52
+    base: 50.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.09
+    uncapped: 60.43
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 42.5
+    artifact_dirs: 37
+    catalog_earned: 66.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 72.5
+    catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 16.3
   facets:
-    access_clarity: 12.8
-    contract_governance: 13.6
-    contract_quality: 53.8
-    developer_ergonomics: 40.5
-    discoverability: 60.0
-    operational_transparency: 21.4
+    access_clarity: 44.7
+    contract_governance: 22.0
+    contract_quality: 70.0
+    developer_ergonomics: 52.9
+    discoverability: 71.7
+    operational_transparency: 28.6
   open_source:
     applies: true
     score: 65.0
   previous_composite: 44.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 100.0
+      callable: 97.2
       derived: 0
-      marker_coverage: 0.0
-      total: 35
+      marker_coverage: 2.8
+      total: 36
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 61.1
@@ -557,7 +829,7 @@ security:
 - kind: domain-security
   name: Nuclei Domain Security
   slug: nuclei-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Nuclei Vulnerability Disclosure
   slug: nuclei-vulnerability-disclosure
@@ -566,6 +838,16 @@ security:
   name: Nuclei Trust Center
   slug: nuclei-trust-center
   summary_line: SOC 2
+skill_count: 4
+skills:
+- name: nuclei-create-and-share-template
+  slug: nuclei-create-and-share-template
+- name: nuclei-create-and-stop-scan
+  slug: nuclei-create-and-stop-scan
+- name: nuclei-update-task-chunk-status
+  slug: nuclei-update-task-chunk-status
+- name: nuclei-upload-asset
+  slug: nuclei-upload-asset
 slug: nuclei
 tags:
 - Security Testing

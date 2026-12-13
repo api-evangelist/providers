@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Public sector software APIs (none publicly documented)
@@ -125,7 +127,7 @@ overview: 'Tyler Technologies is listed with 1 API on the [APIs.io](https://apis
 
 
   Tyler Technologies'' developer surface includes signup flow, documentation, and 11 more developer resources.'
-random_paper: 17
+random_paper: 13
 score:
   band: emerging
   composite: 15.1
@@ -137,9 +139,9 @@ score:
       mean: 13.3
       score: 7.8
       weight: 0.15
-    base: 15.96
+    base: 15.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.14
+    uncapped: 15.1
   coverage:
     artifact_dirs: 13
     catalog_earned: 30.0
@@ -152,7 +154,7 @@ score:
     access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 55.4
     operational_transparency: 0.0
   previous_composite: 15.1
@@ -164,8 +166,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

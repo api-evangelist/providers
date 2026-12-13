@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: near-conformant
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: served
+    cli: na
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 69.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -244,6 +246,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/signalaf-com-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://signalaf.com/.well-known/agent-skills/index.json
 created: '2026-10-30'
 description: SignalAF (legal name Ello Cello LLC) provides the SigRank AI leaderboard platform that ranks AI operators by Yield, a metric combining cache reads, output and input efficiency. The service offers a public REST API with OpenAPI 3.0 specification, authentication via Supabase OAuth and API keys, rate‑limit policies, error handling with RFC 9457 problem details, versioned endpoints under /api/v1, and extensive developer documentation hosted at https://signalaf.com/developers. The organization is based in Buffalo, NY, and maintains open‑source SDKs and tools.
 image: https://signalaf.com/logo.png
@@ -277,12 +283,12 @@ overview: 'signalaf-com publishes 1 API contract, indexed on the [APIs.io](https
   The signalaf-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  signalaf-com''s developer surface includes authentication, pricing, documentation, API reference, getting-started guide, support, engineering blog, and 28 more developer resources.'
+  signalaf-com''s developer surface includes authentication, pricing, documentation, API reference, getting-started guide, support, engineering blog, and 29 more developer resources.'
 plans:
 - name: signalaf-com Plans Pricing
   plan_count: 0
   slug: signalaf-com-plans-pricing
-random_paper: 5
+random_paper: 25
 rate_limits:
 - limit_count: 1
   name: signalaf-com Rate Limits
@@ -306,8 +312,8 @@ scopes:
   slug: signalaf-com-scopes
   summary_line: 4 scopes
 score:
-  band: strong
-  composite: 54.5
+  band: developing
+  composite: 54.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -316,9 +322,9 @@ score:
       mean: 15.1
       score: 26.4
       weight: 0.15
-    base: 52.84
+    base: 52.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.54
+    uncapped: 54.22
   coverage:
     artifact_dirs: 40
     catalog_earned: 64.8
@@ -326,12 +332,12 @@ score:
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 46.8
     contract_governance: 35.6
     contract_quality: 60.4
-    developer_ergonomics: 70.7
+    developer_ergonomics: 69.1
     discoverability: 75.0
     operational_transparency: 19.0
   needs_work:
@@ -357,8 +363,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

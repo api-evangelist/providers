@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 46.5
-  scored_at: '2026-11-28'
+  score: 48.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -244,6 +246,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/automq-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.automq.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.automq.com/.well-known/skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://automq.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.automq.com/.well-known/agent-skills/index.json
 created: '2026-10-13'
 description: AutoMQ is a cloud-native, Kafka-compatible streaming platform that replaces Kafka broker local disks with shared S3-compatible object storage, offered as open source and as AutoMQ Cloud (BYOC). Developers use the Kafka protocol directly; AutoMQ Cloud resources are managed through an official Terraform provider, and the company publishes a public discovery OpenAPI, llms.txt and a documentation MCP server.
 finops:
@@ -282,12 +300,12 @@ overview: 'AutoMQ publishes 1 API contract, indexed on the [APIs.io](https://api
   The AutoMQ catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AutoMQ''s developer surface includes support, changelog, getting-started guide, documentation, engineering blog, pricing, and 29 more developer resources.'
+  AutoMQ''s developer surface includes support, changelog, getting-started guide, documentation, engineering blog, pricing, and 33 more developer resources.'
 plans:
 - name: AutoMQ Plans Pricing
   plan_count: 5
   slug: automq-plans-pricing
-random_paper: 13
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 73
@@ -303,7 +321,7 @@ rules:
   slug: automq-rules
 score:
   band: developing
-  composite: 50.1
+  composite: 52.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -312,9 +330,9 @@ score:
       mean: 15.1
       score: 17.6
       weight: 0.15
-    base: 49.7
+    base: 52.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.08
+    uncapped: 52.4
   coverage:
     artifact_dirs: 34
     catalog_earned: 66.8
@@ -322,22 +340,22 @@ score:
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 54.4
-    developer_ergonomics: 35.7
+    contract_quality: 59.3
+    developer_ergonomics: 41.2
     discoverability: 76.7
     operational_transparency: 19.0
-  previous_composite: 50.1
+  previous_composite: 51.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 5
     mcp: first-party
   regulatory:
@@ -346,8 +364,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

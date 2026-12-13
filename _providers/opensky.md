@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -74,7 +76,7 @@ apis:
   description: Endpoints for retrieving aircraft trajectory tracks with detailed waypoint data.
   name: OpenSky Network Tracks API
   slug: opensky-tracks-api
-artifact_total: 22
+artifact_total: 26
 collections:
 - collection_type: open
   name: OpenSky Network REST Flights API
@@ -86,6 +88,63 @@ collections:
   name: OpenSky Network REST Flights Tracks API
   slug: open-opensky-tracks-api
 common:
+- group: design
+  href: https://artifacts.apis.io/opensky/rules/opensky-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/opensky-rules.yml
+- group: design
+  href: https://artifacts.apis.io/opensky/rules/opensky-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/opensky-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/opensky/json-ld/opensky-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/opensky-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/opensky/vocabulary/opensky-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/opensky-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/opensky/data-model/opensky-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/opensky-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/opensky/errors/opensky-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/opensky-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/opensky/conformance/opensky-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/opensky-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/opensky/hosts/opensky-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/opensky-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/opensky/vendors/opensky-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/opensky-vendors.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.opensky-network.org/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://opensky-network.org/about/privacy-policy
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://dev.opensky-network.org/
 - group: commercial
   href: https://artifacts.apis.io/opensky/plans/opensky-rest-api.yml
   title: ''
@@ -144,26 +203,10 @@ common:
   title: ''
   type: TermsOfService
   url: https://opensky-network.org/about/terms-of-use
-- group: operate
-  title: ''
-  type: Status
-  url: https://opensky-network.org/network/status
 - group: start
   title: ''
   type: Login
   url: https://opensky-network.org/login
-- group: start
-  title: ''
-  type: Register
-  url: https://opensky-network.org/register
-- group: commercial
-  title: ''
-  type: FinOps
-  url: https://raw.githubusercontent.com/api-evangelist/opensky/refs/heads/main/finops/opensky.yml
-- group: operate
-  title: ''
-  type: Contact
-  url: https://opensky-network.org/about/contact
 - group: operate
   title: ''
   type: Forums
@@ -192,6 +235,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/opensky-data-license.yml
+coverage:
+  checked: '2026-12-11'
+  detail: Documentation pages are static HTML without a machine‑readable OpenAPI or other contract.
+  evidence:
+  - status: 404
+    url: https://opensky-network.org/api/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-06-13'
 description: Open-source flight tracking network with a REST API for accessing real-time and historical ADS-B aircraft state vectors, flight tracks, and airport arrivals and departures. The network is powered by a community of volunteer ADS-B receiver operators and is intended for non-commercial research and educational use.
 examples:
@@ -214,6 +265,15 @@ json_schemas:
 - name: FlightObject
   property_count: 12
   slug: flight-object
+- name: FlightObject
+  property_count: 12
+  slug: opensky-flight-object
+- name: StateVectorResponse
+  property_count: 2
+  slug: opensky-state-vector-response
+- name: TrackResponse
+  property_count: 5
+  slug: opensky-track-response
 - name: StateVectorResponse
   property_count: 2
   slug: state-vector-response
@@ -233,10 +293,10 @@ network: true
 overview: 'OpenSky Network publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Flights API, State Vectors API, Tracks API, and 1 more. Tagged areas include Aviation, Flight Tracking, ADS-B, Aircraft, and Airport.
 
 
-  The OpenSky Network catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The OpenSky Network catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  OpenSky Network''s developer surface includes authentication, GitHub presence, documentation, status page, and 20 more developer resources.'
+  OpenSky Network''s developer surface includes authentication, GitHub presence, documentation, and 29 more developer resources.'
 plans:
 - name: OpenSky Network Rest Api
   plan_count: 4
@@ -244,7 +304,7 @@ plans:
 - name: OpenSky Network Trino Api
   plan_count: 2
   slug: opensky-trino-api
-random_paper: 23
+random_paper: 21
 rate_limits:
 - limit_count: 4
   name: OpenSky Network Rest Api
@@ -264,60 +324,78 @@ rules:
     info: 2
     warn: 3
   slug: opensky-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 109
+  extends:
+  - spectral:oas
+  name: OpenSky Network API Rules
+  rule_count: 68
+  severity_counts:
+    error: 65
+    hint: 0
+    info: 2
+    warn: 1
+  slug: opensky-rules
 score:
-  band: thin
-  composite: 34.4
+  band: developing
+  composite: 43.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 18.6
       weight: 0.15
     - against: base
-      contribution: -3.82
+      contribution: -4.76
       facet: open_source
       score: 0.0
       weight: 0.1
-    base: 38.24
+    base: 47.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.35
+    uncapped: 43.39
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 54.3
+    artifact_dirs: 33
+    catalog_earned: 62.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.8
+    catalog_gap: 52.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.0
   facets:
-    access_clarity: 36.2
-    contract_governance: 9.8
-    contract_quality: 65.7
-    developer_ergonomics: 26.2
+    access_clarity: 44.7
+    contract_governance: 35.6
+    contract_quality: 69.7
+    developer_ergonomics: 34.9
     discoverability: 66.1
-    operational_transparency: 11.9
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 0.0
   previous_composite: 34.4
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

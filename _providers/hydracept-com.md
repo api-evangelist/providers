@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.3
-  scored_at: '2026-11-28'
+  score: 44.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 69
   human_in_the_loop: 6
@@ -61,8 +63,13 @@ apis:
   description: The public_api API from hydracept-com — 115 operation(s) for public_api.
   name: hydracept-com Public API
   slug: hydracept-com-public-api-api
-artifact_total: 20
+artifact_total: 19
 common:
+- group: other
+  href: https://artifacts.apis.io/hydracept-com/capabilities/hydracept-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/hydracept-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/hydracept-com/agentic-access/hydracept-com-agentic-access.yml
   title: ''
@@ -321,12 +328,12 @@ overview: 'hydracept-com publishes 1 API contract indexed on the [APIs.io](https
   The hydracept-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  hydracept-com''s developer surface includes CLI, changelog, authentication, documentation, getting-started guide, pricing, signup flow, and 37 more developer resources.'
+  hydracept-com''s developer surface includes CLI, changelog, authentication, documentation, getting-started guide, pricing, signup flow, and 38 more developer resources.'
 plans:
 - name: hydracept-com Plans Pricing
   plan_count: 4
   slug: hydracept-com-plans-pricing
-random_paper: 2
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: hydracept-com Rate Limits
@@ -344,21 +351,16 @@ rules:
     info: 1
     warn: 4
   slug: hydracept-com-rules
-scopes:
-- name: hydracept-com Scopes
-  scope_count: 0
-  slug: hydracept-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 68.5
+  composite: 67.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.0
+      contribution: 2.64
       facet: regulatory
       mean: 15.1
-      score: 41.8
+      score: 32.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -366,22 +368,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.16
+    base: 65.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.46
+    uncapped: 67.32
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.2
   facets:
     access_clarity: 89.4
     contract_governance: 35.6
     contract_quality: 68.1
-    developer_ergonomics: 56.5
+    developer_ergonomics: 57.6
     discoverability: 85.0
     operational_transparency: 47.6
   needs_work:
@@ -406,9 +408,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 32.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -16,12 +16,14 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -44,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-28'
+  score: 39.8
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - baseURL: https://faktry.ai
@@ -75,6 +78,11 @@ apis:
   slug: faktry-ai-3-d-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/faktry-ai/capabilities/faktry-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/faktry-ai-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/faktry-ai/plans/faktry-ai-plans-pricing.yml
   title: ''
@@ -171,6 +179,10 @@ common:
   title: ''
   type: GettingStarted
   url: https://faktry.ai/features
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/faktry/faktry-skill
 created: '2026-11-07'
 description: Faktry provides an all‑in‑one AI platform for image, video, audio, PDF and 3D media. It offers 180+ AI models and 60+ media operations in a single workspace, with a pay‑as‑you‑go credit balance and no subscription. Users can generate, edit, convert and enhance content across formats, leveraging tools like Flux, Gemini, Veo, Kling and Seedance, plus a node‑workflow engine and AI Creative Agent to automate complex media pipelines.
 image: https://faktry.ai/og-image.png
@@ -182,15 +194,15 @@ network: true
 overview: 'faktry publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Audio API, Image API, PDF API, and 2 more. Tagged areas include Artificial Intelligence, Media, Platform, Software-as-a-Service, and Image.
 
 
-  faktry''s developer surface includes authentication, documentation, pricing, signup flow, getting-started guide, and 16 more developer resources.'
+  faktry''s developer surface includes authentication, documentation, pricing, signup flow, getting-started guide, and 18 more developer resources.'
 plans:
 - name: faktry Plans Pricing
   plan_count: 7
   slug: faktry-ai-plans-pricing
-random_paper: 20
+random_paper: 8
 score:
-  band: developing
-  composite: 43.5
+  band: thin
+  composite: 38.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -205,22 +217,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.92
+    base: 37.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.49
+    uncapped: 38.45
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -5.0
   facets:
-    access_clarity: 61.7
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 54.7
-    developer_ergonomics: 33.3
+    developer_ergonomics: 27.2
     discoverability: 83.9
     operational_transparency: 14.3
   needs_work:
@@ -243,9 +255,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 0.0

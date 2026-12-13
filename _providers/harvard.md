@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: high
+  confidence: medium
   gated: none
   gated_source:
   - onboarding
@@ -11,24 +11,24 @@ access_model:
   source:
   - plans
   - authentication
-  - scopes
   - security
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: verified
+    agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -37,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,8 +46,15 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-28'
+  score: 33.9
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 276
+  human_in_the_loop: 7
+  name: Harvard University Agentic Access
+  operation_count: 578
+  slug: harvard-agentic-access
+  summary_line: 578 operations · 276 acting · 7 human-in-the-loop
 api_count: 4
 apis:
 - description: OAI-PMH 2.0 metadata harvesting endpoint for Harvard Dataverse. Identify returns repositoryName "Harvard Dataverse Dataverse OAI Archive" with adminEmail support@dataverse.harvard.edu, earliest datest
@@ -268,16 +276,88 @@ apis:
   slug: harvard-workflows-api
 - baseURL: https://dataverse.harvard.edu/oai
   baseurl_source: declared
-  description: The External Tools API from Harvard University — 2 operation(s) for external tools.
+  description: The External Tools API from Harvard University, for external tools.
   name: Harvard University External Tools API
   slug: harvard-external-tools-api
 - baseURL: https://dataverse.harvard.edu/oai
   baseurl_source: declared
-  description: The Send Feedback API from Harvard University — 1 operation(s) for send feedback.
+  description: The Send Feedback API from Harvard University, for send feedback.
   name: Harvard University Send Feedback API
   slug: harvard-send-feedback-api
-artifact_total: 66
+artifact_total: 71
 common:
+- group: agent
+  href: https://artifacts.apis.io/harvard/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: agent
+  href: https://artifacts.apis.io/harvard/agentic-access/harvard-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/harvard-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/harvard/rules/harvard-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/harvard-rules.yml
+- group: design
+  href: https://artifacts.apis.io/harvard/rules/harvard-governance-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/harvard-governance-rules.yml
+- group: design
+  href: https://artifacts.apis.io/harvard/data-model/harvard-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/harvard-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/harvard/security/harvard-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/harvard-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/harvard/errors/harvard-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/harvard-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/harvard/conformance/harvard-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/harvard-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/harvard/well-known/harvard-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/harvard-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/harvard/hosts/harvard-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/harvard-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/harvard/integrations/harvard-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/harvard-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/harvard/vendors/harvard-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/harvard-vendors.yml
+- group: build
+  title: ''
+  type: SDKs
+  url: https://library.harvard.edu/libraries/fung
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://countway.harvard.edu/news/dr-fe-del-mundo
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.harvard.edu/programs/management/
 - group: other
   href: https://artifacts.apis.io/harvard/capabilities/harvard-capability-edges.yml
   title: ''
@@ -363,10 +443,6 @@ common:
   title: ''
   type: AITooling
   url: https://www.harvard.edu/ai/
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.harvard.edu/privacy-statement/
 - group: operate
   title: ''
   type: Support
@@ -436,11 +512,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/harvard-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/harvard/scopes/harvard-scopes.yml
-  title: ''
-  type: Scopes
-  url: scopes/harvard-scopes.yml
 - group: design
   href: https://artifacts.apis.io/harvard/errors/harvard-errors.yml
   title: ''
@@ -486,6 +557,22 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/harvard-lil/skills-syllabus-traditional
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/harvard-lil/skills-hub
+coverage:
+  checked: '2026-12-09'
+  detail: Harvard University website provides no developer portal or API documentation.
+  evidence:
+  - status: 200
+    url: https://www.harvard.edu
+  reason: no-developer-program
+  state: none
 created: '2026-06-03'
 description: 'Harvard University (Cambridge, Massachusetts; founded 1636; private, Ivy League) is one of the few institutions in this cohort with a genuinely institution-operated programmable footprint rather than a borrowed one. Five surfaces are Harvard''s own: the Harvard Dataverse research data repository, which runs on Harvard''s own infrastructure and whose Dataverse software is written by Harvard''s Institute for Quantitative Social Science and serves a live 450-path OpenAPI; the Harvard Library LibraryCloud open metadata API, unauthenticated over 12M+ bibliographic records; the Harvard Art Museums collections API; a Shibboleth identity provider registered in the InCommon federation with REFEDS SIRTFI assurance; and two Harvard Law School Library Innovation Lab surfaces, the Caselaw Access Project static bulk data and a 2026 OpenAPI 3.1 agent-skills hub. Alongside them sit five vendor tenancies that are just as real and are recorded as such rather than credited to Harvard: DASH runs
   on 4Science''s managed DSpace behind a harvard.edu hostname, the HOLLIS catalog is an Ex Libris Primo VE instance, harvard.figshare.com is a Figshare tenancy, canvas.harvard.edu is an Instructure tenancy, and harvard.zoom.us is a Zoom tenancy. There is no unified developer program: the central HUIT API Portal exists but its catalog, its base URLs and its credentials all sit behind HarvardKey, and the whole harvard.edu Drupal estate answers automated clients with an Akamai 403.'
@@ -534,10 +621,10 @@ network: true
 overview: 'Harvard University publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 50 APIs, including Access API, Actions API, Add Files To Dataset API, and 47 more. Tagged areas include University, Higher Education, Education, United States, and Ivy League.
 
 
-  The Harvard University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Harvard University catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Harvard University''s developer surface includes documentation, API reference, GitHub presence, support, status page, engineering blog, code examples, and 40 more developer resources.'
+  Harvard University''s developer surface includes documentation, API reference, GitHub presence, support, status page, engineering blog, code examples, and 55 more developer resources.'
 plans:
 - name: Harvard University Plans Pricing
   plan_count: 2
@@ -559,21 +646,28 @@ rules:
     info: 0
     warn: 4
   slug: harvard-governance-rules
-scopes:
-- name: Harvard University Scopes
-  scope_count: 0
-  slug: harvard-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+- authorship: generated
+  effective_rule_count: 81
+  extends:
+  - spectral:oas
+  name: Harvard University API Rules
+  rule_count: 40
+  severity_counts:
+    error: 31
+    hint: 0
+    info: 2
+    warn: 7
+  slug: harvard-rules
 score:
   band: thin
-  composite: 35.4
+  composite: 34.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.68
+      contribution: 0.62
       facet: regulatory
       mean: 18.4
-      score: 36.3
+      score: 22.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -581,23 +675,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.41
+    base: 35.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.39
+    uncapped: 34.93
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 52.3
+    artifact_dirs: 31
+    catalog_earned: 54.3
     catalog_earned_first_party: 0.0
-    catalog_gap: 62.8
+    catalog_gap: 60.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.5
   facets:
-    access_clarity: 23.4
-    contract_governance: 11.4
-    contract_quality: 51.7
-    developer_ergonomics: 28.6
-    discoverability: 62.5
+    access_clarity: 14.9
+    contract_governance: 22.0
+    contract_quality: 52.0
+    developer_ergonomics: 36.6
+    discoverability: 66.1
     operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -608,20 +702,23 @@ score:
     - north-america
   previous_composite: 35.4
   provenance:
-    conformance: first-party
+    agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 2.6
+      callable: 7.5
       derived: 0
-      marker_coverage: 0.0
-      total: 38
+      marker_coverage: 5.0
+      total: 40
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 36.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 22.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -635,11 +732,21 @@ security:
 - kind: domain-security
   name: Harvard University Domain Security
   slug: harvard-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Harvard University Vulnerability Disclosure
   slug: harvard-vulnerability-disclosure
   summary_line: no policy recorded
+skill_count: 4
+skills:
+- name: harvard-batch-import-workflow
+  slug: harvard-batch-import-workflow
+- name: harvard-create-and-start-harvest
+  slug: harvard-create-and-start-harvest
+- name: harvard-datasets-manage-assignments
+  slug: harvard-datasets-manage-assignments
+- name: harvard-download-datafile
+  slug: harvard-download-datafile
 slug: harvard
 tags:
 - University

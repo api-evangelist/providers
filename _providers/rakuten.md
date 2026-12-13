@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.3
-  scored_at: '2026-11-28'
+  score: 25.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -160,7 +162,7 @@ apis:
   description: The Ichibaranking API from Rakuten — 1 operation(s) for ichibaranking.
   name: Rakuten Ichibaranking API
   slug: rakuten-ichibaranking-api
-artifact_total: 44
+artifact_total: 48
 collections:
 - collection_type: open
   name: Rakuten Web Services Ichibagt API
@@ -175,6 +177,85 @@ collections:
   name: Rakuten Web Services API
   slug: open-rakuten
 common:
+- group: design
+  href: https://artifacts.apis.io/rakuten/rules/rakuten-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/rakuten-rules.yml
+- group: design
+  href: https://artifacts.apis.io/rakuten/json-ld/rakuten-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/rakuten-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/rakuten/vocabulary/rakuten-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/rakuten-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/rakuten/data-model/rakuten-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/rakuten-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/rakuten/conformance/rakuten-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/rakuten-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/rakuten/llms/rakuten-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/rakuten-llms.txt
+- group: other
+  href: https://artifacts.apis.io/rakuten/hosts/rakuten-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/rakuten-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/rakuten/integrations/rakuten-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/rakuten-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/rakuten/vendors/rakuten-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/rakuten-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/rakuten/packages/rakuten-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/rakuten-packages.yml
+- group: build
+  href: https://artifacts.apis.io/rakuten/packages/rakuten-packages.yml
+  title: ''
+  type: Packages
+  url: packages/rakuten-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://api.rakuten.com/terms_and_conditions
+- group: operate
+  title: ''
+  type: Support
+  url: https://api.rakuten.com/help
+- group: auth
+  title: ''
+  type: Security
+  url: https://global.rakuten.com/corp/security/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://api.rakuten.com/privacy_policy
+- group: other
+  title: ''
+  type: Leadership
+  url: https://global.rakuten.com/corp/about/team/01.html
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://api.rakuten.com/welcome.htm
 - group: other
   href: https://artifacts.apis.io/rakuten/capabilities/rakuten-capability-edges.yml
   title: ''
@@ -270,6 +351,18 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/rakuten/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/rakutentech/sorify
+coverage:
+  checked: '2026-12-10'
+  detail: Developer portal provides HTML documentation but no ...
+  evidence:
+  - status: 200
+    url: https://developers.rakuten.com/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-23'
 description: Rakuten Group is a Japan-headquartered internet conglomerate spanning e-commerce (Rakuten Ichiba), fintech (Rakuten Bank, Rakuten Card, Rakuten Securities), digital content (Rakuten Books, Kobo, Viki), travel (Rakuten Travel), telecom (Rakuten Mobile, Rakuten Symphony), and advertising (Rakuten Advertising). Rakuten exposes a long-standing public developer platform — Rakuten Web Services (webservice.rakuten.co.jp) — that offers REST/JSON APIs for searching Ichiba items and genres, books, CDs, DVDs, games, software, magazines, Kobo eBooks, Rakuten Travel hotels (simple, detail, vacant, keyword), Rakuten Recipe, and Rakuten GORA golf courses. All RWS APIs use a Rakuten application ID for authentication and are read-only. Rakuten separately operates merchant-facing RMS (Rakuten Merchant Server) APIs and Rakuten Pay merchant APIs, which are partner-gated.
 finops:
@@ -281,6 +374,21 @@ finops:
   slug: rakuten-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/rakuten.png
+json_schemas:
+- name: IchibaGenreSearchResponse
+  property_count: 4
+  slug: rakuten-ichiba-genre-search-response
+- name: IchibaItemRankingResponse
+  property_count: 3
+  slug: rakuten-ichiba-item-ranking-response
+- name: IchibaItemSearchResponse
+  property_count: 7
+  slug: rakuten-ichiba-item-search-response
+jsonld:
+- class_count: 6
+  name: Rakuten Context
+  property_count: 33
+  slug: rakuten-context
 layout: provider
 modified: '2026-05-23'
 name: Rakuten
@@ -289,15 +397,15 @@ network: true
 overview: 'Rakuten publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Ichibagt API, Ichibams API, Ichibaranking API, and 30 more. Tagged areas include E-Commerce, Travel, Books, Recipes, and Golf.
 
 
-  The Rakuten catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Rakuten catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Rakuten''s developer surface includes authentication, documentation, signup flow, product news, GitHub presence, and 17 more developer resources.'
+  Rakuten''s developer surface includes support, getting-started guide, authentication, documentation, signup flow, product news, GitHub presence, and 33 more developer resources.'
 plans:
 - name: Rakuten Plans Pricing
   plan_count: 1
   slug: rakuten-plans-pricing
-random_paper: 8
+random_paper: 6
 rate_limits:
 - limit_count: 2
   name: Rakuten Rate Limits
@@ -316,34 +424,34 @@ rules:
     warn: 1
   slug: rakuten-rules
 score:
-  band: thin
-  composite: 29.9
+  band: developing
+  composite: 47.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.31
+      contribution: 0.06
       facet: regulatory
       mean: 20.4
-      score: 5.0
+      score: 20.8
       weight: 0.15
-    base: 32.16
+    base: 47.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.85
+    uncapped: 47.57
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 45.5
+    artifact_dirs: 28
+    catalog_earned: 63.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.5
+    catalog_gap: 51.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 17.7
   facets:
-    access_clarity: 14.9
-    contract_governance: 13.6
-    contract_quality: 53.3
-    developer_ergonomics: 31.0
-    discoverability: 67.9
-    operational_transparency: 9.5
+    access_clarity: 31.9
+    contract_governance: 22.0
+    contract_quality: 65.5
+    developer_ergonomics: 59.8
+    discoverability: 76.8
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -354,20 +462,22 @@ score:
   previous_composite: 29.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 5.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 20.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

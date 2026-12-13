@@ -13,10 +13,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
+  score: 3.2
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -111,6 +113,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/straiker-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/straiker-ai/ascend-cli
 created: '2026-07-17'
 description: Straiker is an AI-native security company for agentic AI, founded by security veterans from Palo Alto Networks. It protects every layer of AI agent deployments from prompts to infrastructure with a closed-loop system that pairs autonomous adversarial testing with sub-second runtime defense. Its products are Ascend AI (autonomous AI threat detection that integrates into CI/CD to test agents for prompt injection, tool manipulation, goal hijacking and data leakage), Defend AI (agentic runtime security that blocks identity abuse, memory poisoning, data exfiltration and malicious MCP connections in real time using proprietary LLM judges), and Discover AI (agent/MCP discovery and posture management). Straiker is backed by Bain Capital Ventures and Lightspeed Venture Partners. Its developer documentation and API/SDK integration surface are gated behind an enterprise access code; there is no public API reference.
 image: https://cdn.prod.website-files.com/67e35850d44d18d58bb2404c/69b22a5b4b64761f460b73fa_str-og-home-2-v1.png
@@ -122,11 +128,11 @@ network: true
 overview: 'Straiker is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Artificial Intelligence, AI Security, and AI Agents.
 
 
-  Straiker''s developer surface includes documentation, engineering blog, support, and 12 more developer resources.'
-random_paper: 11
+  Straiker''s developer surface includes documentation, engineering blog, support, and 13 more developer resources.'
+random_paper: 1
 score:
   band: emerging
-  composite: 12.8
+  composite: 14.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -135,9 +141,9 @@ score:
       mean: 15.1
       score: 7.3
       weight: 0.15
-    base: 13.96
+    base: 15.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.79
+    uncapped: 14.03
   coverage:
     artifact_dirs: 12
     catalog_earned: 27.0
@@ -145,12 +151,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 13.3
     discoverability: 55.4
     operational_transparency: 4.8
   previous_composite: 12.8
@@ -161,8 +167,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

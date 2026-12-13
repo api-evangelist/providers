@@ -12,6 +12,6 @@ layout: provider
 name: cognitivescale
 nav: Providers
 network: true
-random_paper: 6
+random_paper: 4
 slug: cognitivescale
 ---

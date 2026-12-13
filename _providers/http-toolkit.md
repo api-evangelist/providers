@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 1
@@ -223,7 +225,7 @@ plans:
 - name: HTTP Toolkit Plans Pricing
   plan_count: 3
   slug: http-toolkit-plans-pricing
-random_paper: 19
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: HTTP Toolkit Rate Limits
@@ -252,7 +254,7 @@ score:
       score: 10.8
       weight: 0.15
     - against: base
-      contribution: -0.89
+      contribution: -0.88
       facet: open_source
       score: 25.0
       weight: 0.1
@@ -262,9 +264,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.89
+    base: 33.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.65
+    uncapped: 31.56
   coverage:
     artifact_dirs: 18
     catalog_earned: 52.3
@@ -277,7 +279,7 @@ score:
     access_clarity: 14.9
     contract_governance: 9.8
     contract_quality: 65.0
-    developer_ergonomics: 23.8
+    developer_ergonomics: 23.3
     discoverability: 62.5
     operational_transparency: 19.0
   open_source:
@@ -297,8 +299,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: The Rome2Rio Search API returns multi-modal door-to-door travel routes between any origin and destination worldwide. Given origin and destination as place names or coordinates, it returns a ranked lis
@@ -55,6 +57,31 @@ apis:
   slug: geocode
 artifact_total: 8
 common:
+- group: agent
+  href: https://artifacts.apis.io/rome2rio/llms/rome2rio-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/rome2rio-llms.txt
+- group: other
+  href: https://artifacts.apis.io/rome2rio/hosts/rome2rio-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/rome2rio-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/rome2rio/vendors/rome2rio-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/rome2rio-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/rome2rio/packages/rome2rio-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/rome2rio-packages.yml
+- group: build
+  href: https://artifacts.apis.io/rome2rio/packages/rome2rio-packages.yml
+  title: ''
+  type: Packages
+  url: packages/rome2rio-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/rome2rio/plans/rome2rio-plans-pricing.yml
   title: ''
@@ -111,10 +138,6 @@ common:
   title: ''
   type: GitHub
   url: https://github.com/rome2rio
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/rome2rio
 - group: other
   title: ''
   type: Advertise
@@ -150,19 +173,19 @@ overview: 'Rome2Rio is listed with 3 APIs on the [APIs.io](https://apis.io/) net
   The Rome2Rio catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Rome2Rio''s developer surface includes documentation, engineering blog, support, GitHub presence, and 12 more developer resources.'
+  Rome2Rio''s developer surface includes documentation, engineering blog, support, GitHub presence, and 16 more developer resources.'
 plans:
 - name: Rome2Rio Plans Pricing
   plan_count: 2
   slug: rome2rio-plans-pricing
-random_paper: 9
+random_paper: 3
 rate_limits:
 - limit_count: 4
   name: Rome2Rio Rate Limits
   slug: rome2rio-rate-limits
 score:
   band: emerging
-  composite: 11.7
+  composite: 13.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -171,34 +194,35 @@ score:
       mean: 17.9
       score: 4.9
       weight: 0.15
-    base: 13.66
+    base: 15.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.71
+    uncapped: 13.09
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 17
     catalog_earned: 50.0
     catalog_earned_first_party: 0.0
     catalog_gap: 65.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.4
   facets:
     access_clarity: 4.3
     contract_governance: 0.0
     contract_quality: 7.9
-    developer_ergonomics: 7.1
+    developer_ergonomics: 14.0
     discoverability: 78.6
     operational_transparency: 11.9
   previous_composite: 11.7
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

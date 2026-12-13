@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -99,10 +101,53 @@ collections:
   name: Taylor's Library Koha REST checkouts patrons API
   slug: open-taylors-patrons-api
 common:
+- group: design
+  href: https://artifacts.apis.io/taylors/rules/taylors-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/taylors-rules.yml
+- group: design
+  href: https://artifacts.apis.io/taylors/rules/taylors-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/taylors-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/taylors/data-model/taylors-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/taylors-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/taylors/errors/taylors-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/taylors-problem-types.yml
+- group: agent
+  href: https://artifacts.apis.io/taylors/llms/taylors-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/taylors-llms.txt
+- group: other
+  href: https://artifacts.apis.io/taylors/hosts/taylors-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/taylors-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/taylors/vendors/taylors-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/taylors-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.taylors.edu.my/terms-conditions/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.taylors.edu.my/leadership/
 - group: company
   title: ''
   type: Website
-  url: https://university.taylors.edu.my/en.html
+  url: https://www.taylors.edu.my
 - group: docs
   title: ''
   type: APIReference
@@ -160,11 +205,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/taylors-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/taylors/scopes/taylors-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/taylors-scopes.yml
 - group: commercial
   href: https://artifacts.apis.io/taylors/plans/taylors-plans-pricing.yml
   title: ''
@@ -248,12 +288,12 @@ overview: 'Taylor''s University publishes 1 API contract, indexed on the [APIs.i
   The Taylor''s University catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Taylor''s University''s developer surface includes API reference, support, GitHub presence, authentication, and 16 more developer resources.'
+  Taylor''s University''s developer surface includes API reference, support, GitHub presence, authentication, and 24 more developer resources.'
 plans:
 - name: Taylor's University Plans Pricing
   plan_count: 2
   slug: taylors-plans-pricing
-random_paper: 2
+random_paper: 26
 rate_limits:
 - limit_count: 1
   name: Taylor's University Rate Limits
@@ -288,32 +328,32 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 40.2
+  composite: 45.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.92
+      contribution: 1.5
       facet: regulatory
       mean: 18.4
-      score: 24.5
+      score: 28.4
       weight: 0.15
-    base: 39.29
+    base: 43.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.21
+    uncapped: 45.42
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 35
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.2
   facets:
-    access_clarity: 27.7
-    contract_governance: 23.5
+    access_clarity: 36.2
+    contract_governance: 41.7
     contract_quality: 65.7
-    developer_ergonomics: 33.3
-    discoverability: 66.1
+    developer_ergonomics: 32.6
+    discoverability: 75.0
     operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -331,15 +371,16 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 28.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -370,5 +411,5 @@ tags:
 - Identity Federation
 - Koha
 - DSpace
-website: https://university.taylors.edu.my/en.html
+website: https://www.taylors.edu.my
 ---

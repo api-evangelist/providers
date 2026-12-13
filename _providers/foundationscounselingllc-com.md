@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 30.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -209,7 +211,7 @@ overview: 'Foundations Counseling LLC publishes 1 API contract, indexed on the [
 
 
   The Foundations Counseling LLC catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 14
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -238,7 +240,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 32.34
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 37.3
@@ -274,13 +276,14 @@ score:
     regime: Health
     regime_id: health
     score: 10.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/foundationscounselingllc-com/foundationscounselingllc-com-2026-12-08T210556.png
 security:
 - kind: domain-security
   name: Foundations Counseling LLC Domain Security

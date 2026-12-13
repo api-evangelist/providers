@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 2
@@ -56,61 +58,226 @@ apis:
   baseurl_source: spec
   description: List, retrieve, and regenerate API keys for applications under your Raygun organization. Applications are the root resource — each owns its own error groups, deployments, source maps, sessions, pages,
   name: Raygun Applications API
+  phrasing_intents:
+  - id: list-applications
+    intent: List my applications
+    question: Which applications can my API token access?
+  - id: get-application-by-identifier
+    intent: Get an application by identifier
+    question: How do I look up an application using its identifier?
+  - id: get-application-by-apikey
+    intent: Find the application for an API key
+    question: Which application is tied to a given API key?
+  - id: regenerate-application-api-key
+    intent: Regenerate an application's API key
+    question: How do I rotate the API key for an application?
+  phrasing_ops: 4
   slug: raygun-applications-api
 - baseURL: https://api.raygun.com/v3
   baseurl_source: spec
   description: Triage error groups and instances — list, get, resolve, activate, ignore, permanently ignore, and comment on grouped errors. Drill into individual error instances with full stack-trace, environment, r
   name: Raygun Errors API
+  phrasing_intents:
+  - id: list-error-groups
+    intent: List error groups for an application
+    question: Which error groups have been reported in my application?
+  - id: list-error-groups-from-latest-deployment
+    intent: List error groups from the latest deployment
+    question: What errors were introduced in my application's most recent deployment?
+  - id: list-error-groups-from-deployment
+    intent: List error groups from a specific deployment
+    question: Which errors were reported during a particular deployment of my application?
+  - id: get-error-group
+    intent: Get an error group
+    question: What details are stored for one error group?
+  - id: error-group-resolve
+    intent: Mark an error group as resolved
+    question: How do I mark an error group as resolved after fixing it?
+  - id: error-group-activate
+    intent: Reactivate an ignored error group
+    question: Can I bring back an error group I previously ignored?
+  - id: error-group-ignore
+    intent: Ignore an error group temporarily
+    question: Can I temporarily ignore an error group without permanently hiding it?
+  - id: error-group-permanently-ignore
+    intent: Permanently ignore an error group
+    question: How do I permanently hide an error group so it stops counting toward my quota?
+  phrasing_ops: 12
   slug: raygun-errors-api
 - baseURL: https://api.raygun.com/v3
   baseurl_source: spec
   description: Record release markers and correlate them with error groups. Supports SCM integration (GitHub, GitLab, Bitbucket, Azure DevOps), commit reprocessing, latest-deploy lookup, and the api-key shortcut var
   name: Raygun Deployments API
+  phrasing_intents:
+  - id: list-deployments
+    intent: List deployments for an application
+    question: What deployments have been made to my application?
+  - id: create-deployment
+    intent: Deploy a new version to an application
+    question: How do I record a new deployment for an application?
+  - id: get-latest-deployment
+    intent: Get the latest deployment of an application
+    question: What was the most recent deployment of my application?
+  - id: get-deployment
+    intent: Get a deployment by identifier
+    question: How do I look up one deployment by its identifier?
+  - id: delete-deployment
+    intent: Delete a deployment
+    question: How do I delete a deployment?
+  - id: update-deployment
+    intent: Update a deployment's details
+    question: Can I change the comment on a deployment?
+  - id: list-error-groups-from-latest-deployment
+    intent: List error groups from the latest deployment
+    question: Which errors were introduced by the latest deployment?
+  - id: list-error-groups-from-deployment
+    intent: List error groups from a deployment
+    question: What errors were introduced by a specific deployment?
+  phrasing_ops: 10
   slug: raygun-deployments-api
 - baseURL: https://api.raygun.com/v3
   baseurl_source: spec
   description: Upload, list, retrieve, update, and delete JavaScript source maps for symbolicating minified front-end stack traces in Crash Reporting and RUM error data.
   name: Raygun Source Maps API
+  phrasing_intents:
+  - id: source-map-uri
+    intent: Change a source map's URI
+    question: How do I point an existing source map at a different JavaScript file URI?
+  - id: delete-source-map
+    intent: Delete one source map
+    question: How do I remove a single source map from an application?
+  - id: source-map
+    intent: Get one source map
+    question: How do I look up a single uploaded source map by its identifier?
+  - id: list-source-maps
+    intent: List an application's source maps
+    question: Which source maps have I uploaded for an application?
+  - id: upload-source-map
+    intent: Upload a source map
+    question: How do I upload a JavaScript source map so Raygun can de-minify errors?
+  - id: delete-all-source-maps
+    intent: Delete all source maps for an app
+    question: How do I clear every source map from an application?
+  phrasing_ops: 6
   slug: raygun-source-maps-api
 - baseURL: https://api.raygun.com/v3
   baseurl_source: spec
   description: List and retrieve Real User Monitoring sessions captured for an application. Each session contains page views, custom timings, and the errors a user experienced during that browsing period.
   name: Raygun Sessions API
+  phrasing_intents:
+  - id: list-sessions
+    intent: List sessions for an application
+    question: How do I see all the sessions recorded for my application?
+  - id: get-session-by-identifier
+    intent: Get a session by identifier
+    question: Can I fetch one session by its identifier?
+  phrasing_ops: 2
   slug: raygun-sessions-api
 - baseURL: https://api.raygun.com/v3
   baseurl_source: spec
   description: List and retrieve monitored pages for an application — the per-URL aggregation surface for RUM timing, Core Web Vitals, and page-level error rates.
   name: Raygun Pages API
+  phrasing_intents:
+  - id: list-pages
+    intent: List pages in an application
+    question: Which pages are published in my application?
+  - id: get-page
+    intent: Get one page in an application
+    question: How do I fetch a single page by its identifier?
+  phrasing_ops: 2
   slug: raygun-pages-api
 - baseURL: https://api.raygun.com/v3
   baseurl_source: spec
   description: List and retrieve customer (end-user) records associated with sessions and error instances. Supports both identified and anonymous user records.
   name: Raygun Customers API
+  phrasing_intents:
+  - id: list-customers
+    intent: List customers of an application
+    question: Which users have been recorded as customers in my application?
+  - id: get-customer-by-identifier
+    intent: Get a customer by identifier
+    question: How do I look up one customer's details by their identifier?
+  phrasing_ops: 2
   slug: raygun-customers-api
 - baseURL: https://api.raygun.com/v3
   baseurl_source: spec
   description: Query time-series and histogram metrics for page performance and error rates with flexible bucket, range, and filter parameters. Powers custom dashboards and external observability exports.
   name: Raygun Metrics API
+  phrasing_intents:
+  - id: metrics-pages-time-series
+    intent: Get time-series metrics for pages
+    question: How has my page load time changed over a date range?
+  - id: metrics-pages-histogram
+    intent: Get histogram metrics for pages
+    question: Can I see how page metrics are distributed across buckets?
+  - id: metrics-errors-time-series
+    intent: Get time-series metrics for errors
+    question: How do error counts trend over time for my app?
+  phrasing_ops: 3
   slug: raygun-metrics-api
 - baseURL: https://api.raygun.com/v3
   baseurl_source: spec
   description: Upload and manage Flutter debug-symbol artifacts so Raygun can symbolicate native crashes from Flutter mobile applications across iOS and Android builds.
   name: Raygun Flutter Symbols API
+  phrasing_intents:
+  - id: list-flutter-symbols
+    intent: List Flutter symbols for an app
+    question: Which Flutter symbols are uploaded to my application?
+  - id: upload-flutter-symbol
+    intent: Upload a Flutter symbol file
+    question: How do I upload a Flutter .dSYM file for symbolication?
+  - id: get-flutter-symbol
+    intent: Get a Flutter symbol by identifier
+    question: What version and upload date does a particular Flutter symbol have?
+  - id: delete-flutter-symbol
+    intent: Delete a Flutter symbol
+    question: Can I remove a Flutter symbol I uploaded by mistake?
+  - id: get-flutter-symbol-content
+    intent: Download a Flutter symbol file
+    question: How do I download the actual .dSYM file of a Flutter symbol?
+  phrasing_ops: 5
   slug: raygun-flutter-symbols-api
 - baseURL: https://api.raygun.com/v3
   baseurl_source: spec
   description: List and retrieve teams in your Raygun organization. Teams group members and grant shared access to a curated set of applications.
   name: Raygun Teams API
+  phrasing_intents:
+  - id: list-teams
+    intent: List teams in a plan
+    question: Which teams exist in my Raygun plan?
+  - id: get-team-by-identifier
+    intent: Get a team by identifier
+    question: How do I look up one team's details from its identifier?
+  phrasing_ops: 2
   slug: raygun-teams-api
 - baseURL: https://api.raygun.com/v3
   baseurl_source: spec
   description: Send, list, retrieve, and revoke organization-member invitations. Used to programmatically onboard and offboard users from your Raygun account.
   name: Raygun Invitations API
+  phrasing_intents:
+  - id: list-invitations
+    intent: List user invitations
+    question: Which invitations have been sent to users?
+  - id: send-invitation
+    intent: Invite a user to the product
+    question: How do I invite a teammate to our product?
+  - id: get-invitation-by-identifier
+    intent: Get an invitation
+    question: What are the details of a specific invitation?
+  - id: revoke-invitation
+    intent: Revoke an invitation
+    question: How do I cancel an invitation that was sent by mistake?
+  phrasing_ops: 4
   slug: raygun-invitations-api
 - baseURL: https://api.raygun.com/v3
   baseurl_source: spec
   description: List the available Raygun subscription plans so dashboards and automations can inspect entitlement levels and current allotments per product.
   name: Raygun Plans API
+  phrasing_intents:
+  - id: list-plans
+    intent: List billing plans
+    question: Which billing plans can I subscribe to?
+  phrasing_ops: 1
   slug: raygun-plans-api
 - description: POST /entries ingestion endpoint at api.raygun.com used by all language SDKs and providers to submit crash payloads. X-ApiKey authenticated; 128 KB payload ceiling; 202 on accept, 400/403/413/429 on e
   name: Raygun Crash Reporting Ingestion API
@@ -600,7 +767,7 @@ plans:
 - name: Raygun Price Estimates
   plan_count: 0
   slug: raygun-price-estimates
-random_paper: 12
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Raygun Rate Limits
@@ -631,7 +798,7 @@ rules:
   slug: raygun-rules
 score:
   band: strong
-  composite: 64.2
+  composite: 63.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -646,22 +813,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.76
+    base: 62.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.19
+    uncapped: 63.89
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 34
     catalog_earned: 73.0
     catalog_earned_first_party: 12.0
     catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 93.6
     contract_governance: 27.3
     contract_quality: 72.4
-    developer_ergonomics: 63.1
+    developer_ergonomics: 61.6
     discoverability: 57.1
     operational_transparency: 33.3
   previous_composite: 64.2
@@ -678,8 +845,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

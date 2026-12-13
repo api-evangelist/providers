@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.2
-  scored_at: '2026-11-28'
+  score: 41.7
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: The surface integrators use to place overdue invoices, track outreach, reconcile payments, and act on collections programmatically.
@@ -59,6 +61,11 @@ asyncapis:
   name: Moderncollections Io Webhooks
   slug: moderncollections-io-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/moderncollections-io/capabilities/moderncollections-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/moderncollections-io-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/moderncollections-io/rules/moderncollections-io-rules.yml
   title: ''
@@ -256,8 +263,8 @@ overview: 'Modern Collections is listed with 2 APIs on the [APIs.io](https://api
   The Modern Collections catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Modern Collections'' developer surface includes CLI, authentication, support, documentation, API reference, getting-started guide, pricing, and 23 more developer resources.'
-random_paper: 9
+  Modern Collections'' developer surface includes CLI, authentication, support, documentation, API reference, getting-started guide, pricing, and 24 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -273,7 +280,7 @@ rules:
   slug: moderncollections-io-rules
 score:
   band: developing
-  composite: 44.3
+  composite: 43.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -282,22 +289,22 @@ score:
       mean: 19.5
       score: 32.1
       weight: 0.15
-    base: 42.41
+    base: 41.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.3
+    uncapped: 43.54
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.8
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
     contract_quality: 36.8
-    developer_ergonomics: 61.9
+    developer_ergonomics: 58.1
     discoverability: 75.0
     operational_transparency: 16.7
   previous_composite: 44.3
@@ -315,8 +322,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 32.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

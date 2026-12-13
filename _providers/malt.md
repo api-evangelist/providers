@@ -39,11 +39,10 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -278,7 +277,7 @@ modified: '2026-09-16'
 name: Malt
 nav: Providers
 network: true
-overview: 'Malt publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Fee Invoices API, Invoices API, Payments API, and 1 more. Tagged areas include Company, Marketplace, Freelance Marketplace, Freelance Management System, and Talent Marketplace.
+overview: 'Malt publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Fee Invoices API, Invoices API, Payments API, and 1 more. Tagged areas include Company, Marketplace, Freelance Marketplace, Freelance Management System, and Talent Marketplace.
 
 
   The Malt catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -289,7 +288,7 @@ plans:
 - name: Malt Plans Pricing
   plan_count: 3
   slug: malt-plans-pricing
-random_paper: 14
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Malt Rate Limits
@@ -308,8 +307,8 @@ rules:
     warn: 8
   slug: malt-rules
 score:
-  band: strong
-  composite: 55.4
+  band: developing
+  composite: 54.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -324,11 +323,11 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 52.06
+    base: 50.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.37
+    uncapped: 54.07
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 28
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -338,7 +337,7 @@ score:
   facets:
     access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 61.0
+    contract_quality: 55.8
     developer_ergonomics: 58.9
     discoverability: 67.9
     operational_transparency: 28.6
@@ -350,7 +349,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 55.4
+  previous_composite: 54.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -367,8 +366,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

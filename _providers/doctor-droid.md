@@ -12,13 +12,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-28'
+  score: 29.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The DrDroid platform surface — the hosted Model Context Protocol (MCP) server and DroidAgent investigation API at aiops.drdroid.io, authenticated with a Bearer API key generated from the dashboard (Se
@@ -193,6 +195,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/doctor-droid-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/drdroidlab/open-index
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/drdroidlab/hindsight
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/drdroidlab/TestTrout
 created: '2026-07-17'
 description: Doctor Droid (DrDroid), built by Deep Sea Tech Inc., is an AI-powered SRE and on-call agent that builds a knowledge graph of your technology stack — cloud, code, and telemetry — to accelerate incident response and root-cause analysis. DroidAgent runs automated investigations from the dashboard, from Slack, or through a hosted Model Context Protocol (MCP) server in tools like Cursor and Claude Desktop, correlating alerts across observability sources (Datadog, Grafana, Prometheus, CloudWatch, Sentry, New Relic, SigNoz and dozens more) and suggesting or executing remediation. The platform ships open-source tooling including the PlayBooks runbook-automation engine and the droidctx infrastructure-context CLI, and is SOC 2 Type II and ISO 27001 certified.
 finops:
@@ -219,7 +233,7 @@ network: true
 overview: 'Doctor Droid is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AIOps, SRE, and Incident Response.
 
 
-  Doctor Droid''s developer surface includes documentation, getting-started guide, engineering blog, pricing, signup flow, support, changelog, and 25 more developer resources.'
+  Doctor Droid''s developer surface includes documentation, getting-started guide, engineering blog, pricing, signup flow, support, changelog, and 28 more developer resources.'
 plans:
 - name: Doctor Droid Plans Pricing
   plan_count: 4
@@ -227,10 +241,10 @@ plans:
 - name: Doctor Droid Price Estimates
   plan_count: 0
   slug: doctor-droid-price-estimates
-random_paper: 4
+random_paper: 22
 score:
   band: developing
-  composite: 44.2
+  composite: 45.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -239,9 +253,9 @@ score:
       mean: 15.1
       score: 27.3
       weight: 0.15
-    base: 42.35
+    base: 43.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.18
+    uncapped: 45.64
   coverage:
     artifact_dirs: 23
     catalog_earned: 52.0
@@ -249,12 +263,12 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.4
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 57.1
+    developer_ergonomics: 64.4
     discoverability: 75.0
     operational_transparency: 35.7
   previous_composite: 44.2
@@ -267,8 +281,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

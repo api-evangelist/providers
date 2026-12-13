@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 61.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -510,6 +512,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/thanks-io-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.thanks.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.thanks.io/.well-known/skills/index.json
 created: '2026-10-28'
 description: Thanks.io provides AI‑powered direct‑mail automation, letting businesses send handwritten‑style postcards, letters and gift cards via an API. Users can design mail with AI, add QR tracking, and integrate with e‑commerce platforms. Free samples and a $10 credit are offered for new accounts.
 finops:
@@ -592,12 +602,12 @@ overview: 'Thanks.io publishes 1 API contract, indexed on the [APIs.io](https://
   The Thanks.io catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Thanks.io''s developer surface includes authentication, getting-started guide, documentation, API reference, pricing, support, and 35 more developer resources.'
+  Thanks.io''s developer surface includes authentication, getting-started guide, documentation, API reference, pricing, support, and 37 more developer resources.'
 plans:
 - name: Thanks.io Plans Pricing
   plan_count: 3
   slug: thanks-io-plans-pricing
-random_paper: 0
+random_paper: 14
 rate_limits:
 - limit_count: 3
   name: Thanks.io Rate Limits
@@ -617,7 +627,7 @@ rules:
   slug: thanks-io-rules
 score:
   band: exemplar
-  composite: 67.4
+  composite: 67.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -632,9 +642,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 66.25
+    base: 65.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.37
+    uncapped: 67.11
   coverage:
     artifact_dirs: 40
     catalog_earned: 84.8
@@ -642,15 +652,15 @@ score:
     catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -0.3
   facets:
     access_clarity: 100.0
     contract_governance: 22.0
     contract_quality: 78.4
-    developer_ergonomics: 54.2
+    developer_ergonomics: 52.9
     discoverability: 66.7
     operational_transparency: 50.0
-  previous_composite: 66.1
+  previous_composite: 67.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -667,8 +677,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

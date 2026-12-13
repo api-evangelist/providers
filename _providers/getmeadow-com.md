@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.6
-  scored_at: '2026-11-28'
+  score: 8.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API to connect to the Meadow platform
@@ -160,6 +162,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/getmeadow-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://api-docs.getmeadow.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://api-docs.getmeadow.com/.well-known/skills/index.json
 created: '2026-10-29'
 description: Meadow provides a comprehensive cannabis point‑of‑sale (POS) and e‑commerce platform for dispensaries across the United States. Founded in 2014, Meadow offers integrated inventory management, compliance reporting, delivery logistics, and retail analytics, helping cannabis retailers streamline operations and scale across multiple states. The platform supports integrations with major partners and delivers a unified dashboard for sales, compliance, and customer engagement.
 image: https://images.ctfassets.net/6kwu1u6s8j23/KQ4SXA1l85wsCNt4aA1Pp/328c29905e8489630079ab5ad8db6555/index.png?fm=jpg
@@ -171,15 +181,15 @@ network: true
 overview: 'Meadow is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cannabis, Point-of-Sale, E-Commerce, and Software-as-a-Service.
 
 
-  Meadow''s developer surface includes changelog, authentication, documentation, API reference, pricing, engineering blog, and 18 more developer resources.'
-random_paper: 21
+  Meadow''s developer surface includes changelog, authentication, documentation, API reference, pricing, engineering blog, and 20 more developer resources.'
+random_paper: 5
 rate_limits:
 - limit_count: 2
   name: Meadow Rate Limits
   slug: getmeadow-com-rate-limits
 score:
   band: thin
-  composite: 27.2
+  composite: 28.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -188,9 +198,9 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 26.67
+    base: 27.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.2
+    uncapped: 28.3
   coverage:
     artifact_dirs: 21
     catalog_earned: 45.0
@@ -198,12 +208,12 @@ score:
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 38.3
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 31.0
+    developer_ergonomics: 36.5
     discoverability: 73.2
     operational_transparency: 38.1
   needs_work:
@@ -222,8 +232,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

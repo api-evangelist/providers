@@ -36,6 +36,11 @@ apis:
   slug: dataroompicker-com-mcp-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/dataroompicker-com/capabilities/dataroompicker-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/dataroompicker-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/dataroompicker-com/agentic-access/dataroompicker-com-agentic-access.yml
   title: ''
@@ -150,8 +155,8 @@ overview: 'Data Room Picker publishes 1 API contract, indexed on the [APIs.io](h
   The Data Room Picker catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Data Room Picker''s developer surface includes authentication and 19 more developer resources.'
-random_paper: 11
+  Data Room Picker''s developer surface includes authentication and 20 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 90

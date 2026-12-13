@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 62
   human_in_the_loop: 0
@@ -57,121 +59,478 @@ apis:
   baseurl_source: declared
   description: The Analytics API from Switch Labs — 1 operation(s) for analytics.
   name: Switch Labs Analytics API
+  phrasing_intents:
+  - id: getAnalytics
+    intent: Get analytics for a date range
+    question: What analytics are available for a given date range?
+  phrasing_ops: 1
   slug: switchlabs-analytics-api
 - baseURL: https://crm.switchlabs.dev
   baseurl_source: declared
   description: The Articles API from Switch Labs — 2 operation(s) for articles.
   name: Switch Labs Articles API
+  phrasing_intents:
+  - id: getArticles
+    intent: List knowledge base articles
+    question: Which articles are published in my knowledge base?
+  - id: postArticles
+    intent: Create a knowledge base article
+    question: How do I add a new article to the knowledge base?
+  - id: getArticlesById
+    intent: Get a knowledge base article
+    question: How do I read one article by its ID?
+  - id: patchArticlesById
+    intent: Update a knowledge base article
+    question: How do I edit an existing article?
+  - id: deleteArticlesById
+    intent: Delete a knowledge base article
+    question: How do I remove an article from the knowledge base?
+  phrasing_ops: 5
   slug: switchlabs-articles-api
 - baseURL: https://crm.switchlabs.dev
   baseurl_source: declared
   description: The Attachments API from Switch Labs — 2 operation(s) for attachments.
   name: Switch Labs Attachments API
+  phrasing_intents:
+  - id: getAttachments
+    intent: List attachments (deprecated)
+    question: Can I list attachments through the API?
+  - id: postAttachments
+    intent: Create attachment metadata (deprecated)
+    question: Can I create attachment metadata through the API?
+  - id: getAttachmentsById
+    intent: Get an attachment (deprecated)
+    question: Can I fetch one attachment by ID?
+  - id: deleteAttachmentsById
+    intent: Delete an attachment (deprecated)
+    question: Can I delete an attachment through the API?
+  phrasing_ops: 4
   slug: switchlabs-attachments-api
 - baseURL: https://crm.switchlabs.dev
   baseurl_source: declared
   description: The Automations API from Switch Labs — 2 operation(s) for automations.
   name: Switch Labs Automations API
+  phrasing_intents:
+  - id: getAutomations
+    intent: List automations
+    question: Which automations are set up in my Relay account?
+  - id: postAutomations
+    intent: Create an automation
+    question: How do I create a new automation?
+  - id: getAutomationsById
+    intent: Get an automation
+    question: What steps does a specific automation contain?
+  - id: patchAutomationsById
+    intent: Update an automation
+    question: How do I change the steps of an existing automation?
+  - id: deleteAutomationsById
+    intent: Delete an automation
+    question: How do I delete an automation?
+  phrasing_ops: 5
   slug: switchlabs-automations-api
 - baseURL: https://crm.switchlabs.dev
   baseurl_source: declared
   description: The Business Hours API from Switch Labs — 1 operation(s) for business hours.
   name: Switch Labs Business Hours API
+  phrasing_intents:
+  - id: getBusinessHours
+    intent: Get business hours
+    question: What are my business hours?
+  - id: patchBusinessHours
+    intent: Update business hours
+    question: How do I change my business hours?
+  phrasing_ops: 2
   slug: switchlabs-business-hours-api
 - baseURL: https://crm.switchlabs.dev
   baseurl_source: declared
   description: The Campaigns API from Switch Labs — 7 operation(s) for campaigns.
   name: Switch Labs Campaigns API
+  phrasing_intents:
+  - id: getCampaigns
+    intent: List email campaigns
+    question: Which email campaigns are in progress or scheduled?
+  - id: postCampaigns
+    intent: Create an email campaign
+    question: How do I create a new email campaign?
+  - id: getCampaignsById
+    intent: Get an email campaign
+    question: What are the details of one email campaign?
+  - id: patchCampaignsById
+    intent: Update a draft or scheduled campaign
+    question: Can I edit a campaign that is still a draft or scheduled?
+  - id: deleteCampaignsById
+    intent: Delete a draft campaign
+    question: Can I delete a campaign draft before it's sent?
+  - id: postCampaignsByIdSchedule
+    intent: Schedule a campaign
+    question: How do I schedule an email campaign for a future date?
+  - id: postCampaignsByIdSend
+    intent: Send a campaign now
+    question: Can I send an email campaign immediately instead of scheduling it?
+  - id: postCampaignsByIdCancel
+    intent: Cancel a campaign
+    question: Can I cancel a campaign before it goes out?
+  phrasing_ops: 10
   slug: switchlabs-campaigns-api
 - baseURL: https://crm.switchlabs.dev
   baseurl_source: declared
   description: The Collections API from Switch Labs — 2 operation(s) for collections.
   name: Switch Labs Collections API
+  phrasing_intents:
+  - id: getCollections
+    intent: List saved search collections
+    question: Which saved collections exist in my Relay account?
+  - id: postCollections
+    intent: Create a saved collection
+    question: How do I save a search as a collection?
+  - id: getCollectionsById
+    intent: Get a saved collection
+    question: What are the details of one saved collection?
+  - id: patchCollectionsById
+    intent: Update a saved collection
+    question: Can I rename or edit a saved collection?
+  - id: deleteCollectionsById
+    intent: Delete a saved collection
+    question: How do I remove a saved collection?
+  phrasing_ops: 5
   slug: switchlabs-collections-api
 - baseURL: https://crm.switchlabs.dev
   baseurl_source: declared
   description: The Conversations API from Switch Labs — 2 operation(s) for conversations.
   name: Switch Labs Conversations API
+  phrasing_intents:
+  - id: getConversations
+    intent: List conversations
+    question: How do I list all conversations in Relay?
+  - id: postConversations
+    intent: Create a conversation
+    question: How do I create a new conversation?
+  - id: getConversationsById
+    intent: Get a conversation
+    question: How do I look up one conversation by ID?
+  phrasing_ops: 3
   slug: switchlabs-conversations-api
 - baseURL: https://crm.switchlabs.dev
   baseurl_source: declared
   description: The Customers API from Switch Labs — 2 operation(s) for customers.
   name: Switch Labs Customers API
+  phrasing_intents:
+  - id: getCustomers
+    intent: List customers
+    question: How do I find a customer by email or phone number?
+  - id: postCustomers
+    intent: Create a customer
+    question: How do I add a new customer to Relay?
+  - id: getCustomersById
+    intent: Get a customer
+    question: How do I look up one customer by ID?
+  - id: patchCustomersById
+    intent: Update a customer
+    question: How do I change a customer's email or phone?
+  - id: deleteCustomersById
+    intent: Delete a customer
+    question: How do I remove a customer who left?
+  phrasing_ops: 5
   slug: switchlabs-customers-api
 - baseURL: https://crm.switchlabs.dev
   baseurl_source: declared
   description: The Deals API from Switch Labs — 2 operation(s) for deals.
   name: Switch Labs Deals API
+  phrasing_intents:
+  - id: getDeals
+    intent: List deals
+    question: Which deals are still in progress?
+  - id: postDeals
+    intent: Create a deal
+    question: How do I create a new deal in Relay?
+  - id: getDealsById
+    intent: Get a deal
+    question: What are the details of one deal?
+  - id: patchDealsById
+    intent: Update a deal
+    question: How do I change the stage or amount of an existing deal?
+  - id: deleteDealsById
+    intent: Delete a deal (soft)
+    question: Can I delete a deal without removing it permanently?
+  phrasing_ops: 5
   slug: switchlabs-deals-api
 - baseURL: https://crm.switchlabs.dev
   baseurl_source: declared
   description: The Events API from Switch Labs — 1 operation(s) for events.
   name: Switch Labs Events API
+  phrasing_intents:
+  - id: getEvents
+    intent: List external events
+    question: What external events have been relayed to Switch?
+  phrasing_ops: 1
   slug: switchlabs-events-api
 - baseURL: https://crm.switchlabs.dev
   baseurl_source: declared
   description: The Help Center API from Switch Labs — 1 operation(s) for help center.
   name: Switch Labs Help Center API
+  phrasing_intents:
+  - id: getHelpCenter
+    intent: Get help center settings
+    question: What are the current help center settings?
+  - id: patchHelpCenter
+    intent: Update help center settings
+    question: How do I change the help center settings?
+  phrasing_ops: 2
   slug: switchlabs-help-center-api
 - baseURL: https://crm.switchlabs.dev
   baseurl_source: declared
   description: The Integrations API from Switch Labs — 2 operation(s) for integrations.
   name: Switch Labs Integrations API
+  phrasing_intents:
+  - id: getIntegrations
+    intent: List external integrations
+    question: Which external integrations are connected to my Relay account?
+  - id: postIntegrations
+    intent: Connect an external integration
+    question: How do I connect a new external integration to Relay?
+  - id: getIntegrationsById
+    intent: Get an external integration
+    question: What are the details of one external integration?
+  - id: patchIntegrationsById
+    intent: Update an external integration
+    question: Can I change the settings of an existing integration?
+  - id: deleteIntegrationsById
+    intent: Disconnect an external integration
+    question: How do I disconnect an external integration?
+  phrasing_ops: 5
   slug: switchlabs-integrations-api
 - baseURL: https://crm.switchlabs.dev
   baseurl_source: declared
   description: The Macros API from Switch Labs — 2 operation(s) for macros.
   name: Switch Labs Macros API
+  phrasing_intents:
+  - id: getMacros
+    intent: List saved macros
+    question: Which saved macros are available to use in my account?
+  - id: postMacros
+    intent: Create a saved macro
+    question: How do I save a reusable message as a macro?
+  - id: getMacrosById
+    intent: Get a saved macro
+    question: What does a particular saved macro contain?
+  - id: patchMacrosById
+    intent: Update a saved macro
+    question: Can I edit the text of a macro I already saved?
+  - id: deleteMacrosById
+    intent: Delete a saved macro
+    question: How do I remove a macro I no longer use?
+  phrasing_ops: 5
   slug: switchlabs-macros-api
 - baseURL: https://crm.switchlabs.dev
   baseurl_source: declared
   description: The Marketing Lists API from Switch Labs — 3 operation(s) for marketing lists.
   name: Switch Labs Marketing Lists API
+  phrasing_intents:
+  - id: getMarketingLists
+    intent: List marketing lists
+    question: Which email lists exist in my marketing system?
+  - id: postMarketingLists
+    intent: Create a marketing list
+    question: How do I create a new email list for segmenting contacts?
+  - id: getMarketingListsById
+    intent: Get a marketing list
+    question: What are the details of one marketing list?
+  - id: patchMarketingListsById
+    intent: Update a marketing list
+    question: Can I rename or change an existing marketing list?
+  - id: deleteMarketingListsById
+    intent: Delete a marketing list
+    question: How do I delete an email list I no longer use?
+  - id: getMarketingListsByIdMembers
+    intent: List members of a marketing list
+    question: Who is on a particular email list?
+  - id: postMarketingListsByIdMembers
+    intent: Add members to a marketing list
+    question: How do I add contacts to an email list?
+  - id: deleteMarketingListsByIdMembers
+    intent: Remove or unsubscribe members from a list
+    question: How do I unsubscribe someone from an email list?
+  phrasing_ops: 8
   slug: switchlabs-marketing-lists-api
 - baseURL: https://crm.switchlabs.dev
   baseurl_source: declared
   description: The Notifications API from Switch Labs — 2 operation(s) for notifications.
   name: Switch Labs Notifications API
+  phrasing_intents:
+  - id: getNotifications
+    intent: List notifications
+    question: Which notifications have I not read yet?
+  - id: postNotificationsByIdRead
+    intent: Mark a notification read
+    question: How do I mark a notification as read?
+  phrasing_ops: 2
   slug: switchlabs-notifications-api
 - baseURL: https://crm.switchlabs.dev
   baseurl_source: declared
   description: The Saved Views API from Switch Labs — 2 operation(s) for saved views.
   name: Switch Labs Saved Views API
+  phrasing_intents:
+  - id: getSavedViews
+    intent: List saved views
+    question: Which saved views do I have in Relay?
+  - id: postSavedViews
+    intent: Create a saved view
+    question: How do I save a custom view of my records?
+  - id: getSavedViewsById
+    intent: Get a saved view
+    question: How do I fetch one saved view by ID?
+  - id: patchSavedViewsById
+    intent: Update a saved view
+    question: How do I rename or edit an existing saved view?
+  - id: deleteSavedViewsById
+    intent: Delete a saved view
+    question: How do I delete a saved view?
+  phrasing_ops: 5
   slug: switchlabs-saved-views-api
 - baseURL: https://crm.switchlabs.dev
   baseurl_source: declared
   description: The Search API from Switch Labs — 1 operation(s) for search.
   name: Switch Labs Search API
+  phrasing_intents:
+  - id: getSearch
+    intent: Search Relay CRM resources
+    question: Can I search tickets, customers and articles in one query?
+  phrasing_ops: 1
   slug: switchlabs-search-api
 - baseURL: https://crm.switchlabs.dev
   baseurl_source: declared
   description: The Sequences API from Switch Labs — 6 operation(s) for sequences.
   name: Switch Labs Sequences API
+  phrasing_intents:
+  - id: getSequences
+    intent: List sequences
+    question: Which sequences are active in my CRM?
+  - id: postSequences
+    intent: Create a sequence
+    question: How do I create a new sequence?
+  - id: getSequencesById
+    intent: Get a sequence with its steps
+    question: What steps are in a particular sequence?
+  - id: patchSequencesById
+    intent: Update a sequence
+    question: Can I rename or edit an existing sequence?
+  - id: deleteSequencesById
+    intent: Delete a sequence
+    question: How do I delete a sequence?
+  - id: postSequencesByIdEnroll
+    intent: Enroll a contact in a sequence
+    question: How do I enroll a contact in a sequence?
+  - id: postSequencesByIdEnrollBulk
+    intent: Bulk-enroll contacts in a sequence
+    question: Can I enroll many contacts in a sequence at once?
+  - id: getSequencesByIdEnrollments
+    intent: List a sequence's enrollments
+    question: Who is enrolled in a sequence?
+  phrasing_ops: 10
   slug: switchlabs-sequences-api
 - baseURL: https://crm.switchlabs.dev
   baseurl_source: declared
   description: The SLA API from Switch Labs — 2 operation(s) for sla.
   name: Switch Labs SLA API
+  phrasing_intents:
+  - id: getSla
+    intent: List SLA policies
+    question: What SLA policies are configured for my account?
+  - id: postSla
+    intent: Create an SLA policy
+    question: How do I create a new service-level agreement policy?
+  - id: getSlaById
+    intent: Get an SLA policy
+    question: What are the details of one SLA policy?
+  - id: patchSlaById
+    intent: Update an SLA policy
+    question: Can I change the hours or escalation steps of an existing SLA?
+  - id: deleteSlaById
+    intent: Delete an SLA policy
+    question: How do I remove an SLA policy?
+  phrasing_ops: 5
   slug: switchlabs-sla-api
 - baseURL: https://crm.switchlabs.dev
   baseurl_source: declared
   description: The Tags API from Switch Labs — 2 operation(s) for tags.
   name: Switch Labs Tags API
+  phrasing_intents:
+  - id: getTags
+    intent: List tags
+    question: What tags exist in my Relay account?
+  - id: postTags
+    intent: Create a tag
+    question: How do I create a new tag?
+  - id: getTagsById
+    intent: Get a tag
+    question: How do I look up one tag by id?
+  - id: patchTagsById
+    intent: Update a tag
+    question: How do I rename a tag?
+  - id: deleteTagsById
+    intent: Delete a tag
+    question: How do I delete a tag?
+  phrasing_ops: 5
   slug: switchlabs-tags-api
 - baseURL: https://crm.switchlabs.dev
   baseurl_source: declared
   description: The Tickets API from Switch Labs — 2 operation(s) for tickets.
   name: Switch Labs Tickets API
+  phrasing_intents:
+  - id: getTickets
+    intent: List support tickets
+    question: How do I list support tickets in a customer's account?
+  - id: postTickets
+    intent: Create a ticket
+    question: How do I open a support ticket programmatically?
+  - id: getTicketsById
+    intent: Get a support ticket
+    question: How do I look up one support ticket by ID?
+  - id: patchTicketsById
+    intent: Update a support ticket
+    question: How do I change the status or assignee of an existing ticket?
+  - id: deleteTicketsById
+    intent: Delete a support ticket
+    question: How do I delete a support ticket?
+  phrasing_ops: 5
   slug: switchlabs-tickets-api
 - baseURL: https://crm.switchlabs.dev
   baseurl_source: declared
   description: The Users API from Switch Labs — 2 operation(s) for users.
   name: Switch Labs Users API
+  phrasing_intents:
+  - id: getUsers
+    intent: List users
+    question: Who are the users in my Relay account?
+  - id: getUsersById
+    intent: Get a user
+    question: How do I look up one user by ID?
+  - id: patchUsersById
+    intent: Update a user's profile
+    question: How do I change a user's name or avatar?
+  phrasing_ops: 3
   slug: switchlabs-users-api
 - baseURL: https://crm.switchlabs.dev
   baseurl_source: declared
   description: The Webhooks API from Switch Labs — 2 operation(s) for webhooks.
   name: Switch Labs Webhooks API
+  phrasing_intents:
+  - id: getWebhooks
+    intent: List webhooks
+    question: Which webhooks are configured on my account?
+  - id: postWebhooks
+    intent: Create a webhook
+    question: How do I subscribe to events with a webhook?
+  - id: getWebhooksById
+    intent: Get a webhook
+    question: What URL and events does a specific webhook listen for?
+  - id: patchWebhooksById
+    intent: Update a webhook
+    question: Can I change the URL a webhook posts to?
+  - id: deleteWebhooksById
+    intent: Delete a webhook
+    question: How do I stop a webhook from receiving events?
+  phrasing_ops: 5
   slug: switchlabs-webhooks-api
 artifact_total: 59
 asyncapis:
@@ -179,6 +538,11 @@ asyncapis:
   name: Switchlabs Webhooks
   slug: switchlabs-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/switchlabs/capabilities/switchlabs-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/switchlabs-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/switchlabs/agentic-access/switchlabs-agentic-access.yml
   title: ''
@@ -464,12 +828,12 @@ overview: 'Switch Labs publishes 1 API contract, indexed on the [APIs.io](https:
   The Switch Labs catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Switch Labs'' developer surface includes changelog, authentication, sandbox, API reference, getting-started guide, documentation, pricing, and 32 more developer resources.'
+  Switch Labs'' developer surface includes changelog, authentication, sandbox, API reference, getting-started guide, documentation, pricing, and 33 more developer resources.'
 plans:
 - name: Switch Labs Plans Pricing
   plan_count: 7
   slug: switchlabs-plans-pricing
-random_paper: 10
+random_paper: 12
 rate_limits:
 - limit_count: 1
   name: Switch Labs Rate Limits
@@ -489,7 +853,7 @@ rules:
   slug: switchlabs-rules
 score:
   band: strong
-  composite: 65.1
+  composite: 64.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -504,22 +868,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.7
+    base: 64.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.13
+    uncapped: 64.81
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 66.4
-    developer_ergonomics: 71.4
+    developer_ergonomics: 69.8
     discoverability: 75.0
     operational_transparency: 64.3
   previous_composite: 65.1
@@ -538,8 +902,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

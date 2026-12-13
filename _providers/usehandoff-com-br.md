@@ -1,0 +1,187 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: API for managing equipment handoffs, tracking device issuance and returns.
+  name: Handoff API
+  slug: handoff-api
+artifact_total: 2
+common:
+- group: agent
+  href: https://artifacts.apis.io/usehandoff-com-br/llms/usehandoff-com-br-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/usehandoff-com-br-llms.txt
+- group: other
+  href: https://artifacts.apis.io/usehandoff-com-br/hosts/usehandoff-com-br-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/usehandoff-com-br-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/usehandoff-com-br/vendors/usehandoff-com-br-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/usehandoff-com-br-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/usehandoff-com-br/security/usehandoff-com-br-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/usehandoff-com-br-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://usehandoff.com.br/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://app.usehandoff.com.br/en
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://app.usehandoff.com.br/en
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://app.usehandoff.com.br/en/privacidade
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://app.usehandoff.com.br/en/termos-uso
+coverage:
+  checked: '2026-11-27'
+  detail: Documentation pages return HTML without any OpenAPI, AsyncAPI, GraphQL or other machine‑readable contract.
+  evidence:
+  - status: 307
+    url: https://app.usehandoff.com.br/openapi.json
+  - status: 307
+    url: https://app.usehandoff.com.br/openapi.yaml
+  - status: 307
+    url: https://app.usehandoff.com.br/swagger.json
+  - status: 307
+    url: https://app.usehandoff.com.br/v1/openapi.json
+  - status: 307
+    url: https://app.usehandoff.com.br/api-docs
+  - status: 307
+    url: https://app.usehandoff.com.br/docs
+  - status: 307
+    url: https://app.usehandoff.com.br/redoc
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-27'
+description: Handoff provides a platform for managing equipment handoffs within organizations, allowing companies to track device issuance, returns, and responsibility through digital terms and QR‑based verification. The service offers free onboarding, customizable workflows, and detailed asset histories without relying on spreadsheets or paper records, aiming to streamline off‑boarding and asset management for enterprises.
+image: https://usehandoff.com.br/og-image.png
+layout: provider
+modified: '2026-11-27'
+name: Handoff
+nav: Providers
+network: true
+overview: 'Handoff is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Offboarding and Compliance.
+
+
+  Handoff''s developer surface includes documentation, pricing, and 7 more developer resources.'
+random_paper: 0
+score:
+  band: emerging
+  composite: 11.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 12.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.41
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 25.5
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 9.3
+    discoverability: 55.4
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 11.4
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 7.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Handoff Domain Security
+  slug: usehandoff-com-br-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+slug: usehandoff-com-br
+tags:
+- Offboarding
+- Compliance
+website: https://usehandoff.com.br/
+---

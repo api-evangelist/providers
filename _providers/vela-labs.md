@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,10 +43,25 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
+- group: other
+  href: https://artifacts.apis.io/vela-labs/hosts/vela-labs-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/vela-labs-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/vela-labs/integrations/vela-labs-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/vela-labs-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/vela-labs/vendors/vela-labs-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/vela-labs-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/vela-labs/plans/vela-labs-plans-pricing.yml
   title: ''
@@ -63,10 +80,6 @@ common:
   title: ''
   type: Pricing
   url: https://welcome.getvela.com/pricing/
-- group: start
-  title: ''
-  type: SignUp
-  url: https://app.getvela.com/auth/sign-up
 - group: operate
   title: ''
   type: Support
@@ -88,6 +101,21 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/vela-labs-privacy-policy.yml
+coverage:
+  detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
+  evidence:
+  - status: 403
+    url: https://api.getvela.com/mcp
+  - status: 403
+    url: https://welcome.getvela.com/mcp
+  - status: 403
+    url: https://app.getvela.com/mcp
+  - status: 403
+    url: https://getvela.ai/mcp
+  - status: 200
+    url: https://welcome.getvela.com
+  reason: no-developer-program
+  state: none
 created: '2026-07-17'
 description: Vela Labs, Inc. (Vela, formerly Hive) is a San Francisco company founded in 2018 by Justin Killian and Jason Abaluck that provides an AI-driven platform helping eCommerce sellers manage, optimize, and grow their businesses across multiple channels from a single account. Vela supports Etsy, Shopify, eBay, and Faire, offering bulk listing editing, AI-assisted listing creation and optimization, photo editing, and multi-channel publishing for tens of thousands of sellers. A 500 Global portfolio company that has raised $5.5M. Vela consumes the official APIs of the marketplaces it supports but publishes no public API, developer portal, or machine-readable surface of its own.
 image: https://welcome.getvela.com/apple-icon.png
@@ -99,12 +127,12 @@ network: true
 overview: 'Vela Labs is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Commerce, Sellers, Listings, and Bulk Editing.
 
 
-  Vela Labs'' developer surface includes pricing, signup flow, support, FAQ, and 6 more developer resources.'
+  Vela Labs'' developer surface includes pricing, support, FAQ, and 9 more developer resources.'
 plans:
 - name: Vela Labs Plans Pricing
-  plan_count: 8
+  plan_count: 6
   slug: vela-labs-plans-pricing
-random_paper: 3
+random_paper: 19
 score:
   band: emerging
   composite: 14.0
@@ -116,11 +144,11 @@ score:
       mean: 15.1
       score: 3.6
       weight: 0.15
-    base: 15.76
+    base: 15.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.04
+    uncapped: 14.02
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -131,19 +159,20 @@ score:
     access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 48.2
     operational_transparency: 4.8
   previous_composite: 14.0
-  provenance: null
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 3.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -85,7 +87,7 @@ apis:
   description: Account lookup data - branches, users, service types, referral sources.
   name: SmartMoving Reference Data API
   slug: smartmoving-reference-data-api
-artifact_total: 20
+artifact_total: 31
 collections:
 - collection_type: open
   name: SmartMoving Open Customers API
@@ -109,6 +111,77 @@ collections:
   name: SmartMoving Open API
   slug: open-smartmoving
 common:
+- group: design
+  href: https://artifacts.apis.io/smartmoving/rules/smartmoving-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/smartmoving-rules.yml
+- group: design
+  href: https://artifacts.apis.io/smartmoving/json-ld/smartmoving-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/smartmoving-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/smartmoving/vocabulary/smartmoving-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/smartmoving-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/smartmoving/data-model/smartmoving-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/smartmoving-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/smartmoving/errors/smartmoving-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/smartmoving-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/smartmoving/conformance/smartmoving-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/smartmoving-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/smartmoving/llms/smartmoving-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/smartmoving-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/smartmoving/well-known/smartmoving-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/smartmoving-help-security.txt
+- group: agent
+  href: https://artifacts.apis.io/smartmoving/well-known/smartmoving-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/smartmoving-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/smartmoving/hosts/smartmoving-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/smartmoving-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/smartmoving/vendors/smartmoving-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/smartmoving-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.smartmoving.com/en/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.smartmoving.com/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.smartmoving.com/pricing
+- group: start
+  title: ''
+  type: GettingStarted
+  url: http://help.smartmoving.com/en/articles/13553177-how-to-prepare-for-smartmoving-onboarding-and-kickoff
 - group: other
   href: https://artifacts.apis.io/smartmoving/capabilities/smartmoving-capability-edges.yml
   title: ''
@@ -175,6 +248,42 @@ finops:
   slug: smartmoving-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/smartmoving.png
+json_schemas:
+- name: Branch
+  property_count: 4
+  slug: smartmoving-branch
+- name: CustomerList
+  property_count: 4
+  slug: smartmoving-customer-list
+- name: Customer
+  property_count: 6
+  slug: smartmoving-customer
+- name: Job
+  property_count: 6
+  slug: smartmoving-job
+- name: LeadList
+  property_count: 4
+  slug: smartmoving-lead-list
+- name: Lead
+  property_count: 9
+  slug: smartmoving-lead
+- name: Opportunity
+  property_count: 8
+  slug: smartmoving-opportunity
+- name: Payment
+  property_count: 5
+  slug: smartmoving-payment
+- name: ProviderLead
+  property_count: 26
+  slug: smartmoving-provider-lead
+- name: User
+  property_count: 4
+  slug: smartmoving-user
+jsonld:
+- class_count: 11
+  name: Smartmoving Context
+  property_count: 57
+  slug: smartmoving-context
 layout: provider
 modified: '2026-07-04'
 name: SmartMoving
@@ -183,42 +292,42 @@ network: true
 overview: 'SmartMoving publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Customers API, Jobs API, Lead Provider API, and 3 more. Tagged areas include Moving Software, CRM, Field Service Management, Moving Company, and Lead Management.
 
 
-  The SmartMoving catalog on APIs.io includes 1 Spectral governance ruleset.
+  The SmartMoving catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SmartMoving''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
+  SmartMoving''s developer surface includes support, pricing, getting-started guide, authentication, documentation, engineering blog, and 21 more developer resources.'
 plans:
 - name: SmartMoving Plans Pricing
   plan_count: 3
   slug: smartmoving-plans-pricing
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: SmartMoving Rate Limits
   slug: smartmoving-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 109
+  effective_rule_count: 110
   extends:
   - spectral:oas
   name: SmartMoving API Rules
-  rule_count: 68
+  rule_count: 69
   severity_counts:
-    error: 64
+    error: 65
     hint: 0
     info: 1
     warn: 3
   slug: smartmoving-rules
 score:
   band: thin
-  composite: 28.1
+  composite: 33.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: 0.83
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 20.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -226,41 +335,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.19
+    base: 32.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.1
+    uncapped: 33.1
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 47.5
+    artifact_dirs: 28
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.0
   facets:
-    access_clarity: 6.4
-    contract_governance: 13.6
-    contract_quality: 45.6
-    developer_ergonomics: 41.7
-    discoverability: 66.1
-    operational_transparency: 7.1
+    access_clarity: 23.4
+    contract_governance: 22.0
+    contract_quality: 14.8
+    developer_ergonomics: 57.0
+    discoverability: 83.9
+    operational_transparency: 16.7
   previous_composite: 28.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 20.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,14 +45,14 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.1
-  scored_at: '2026-11-28'
+  score: 17.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Aapl.se är Sveriges ledande Apple-nyhetssajt sedan 2008. Vi aggregerar ~40 källor och sammanfattar på svenska med AI.
   name: Aapl.se API
   slug: aapl-se-api
-artifact_total: 7
+artifact_total: 6
 common:
 - group: design
   href: https://artifacts.apis.io/aapl-se/conventions/aapl-se-conventions.yml
@@ -127,43 +129,38 @@ plans:
 - name: Apple Nyheter Sverige Plans Pricing
   plan_count: 0
   slug: aapl-se-plans-pricing
-random_paper: 25
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Apple Nyheter Sverige Rate Limits
   slug: aapl-se-rate-limits
-scopes:
-- name: Apple Nyheter Sverige Scopes
-  scope_count: 0
-  slug: aapl-se-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 17.5
+  composite: 16.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: -0.94
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 8.8
       weight: 0.15
-    base: 17.0
+    base: 16.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.53
+    uncapped: 15.96
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
     access_clarity: 12.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 23.8
+    developer_ergonomics: 23.3
     discoverability: 75.0
     operational_transparency: 0.0
   jurisdiction:
@@ -189,14 +186,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 8.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/aapl-se/aapl-se-2026-12-08T090757.png
 security:
 - kind: authentication
   name: Apple Nyheter Sverige Authentication

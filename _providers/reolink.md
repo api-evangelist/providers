@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.4
-  scored_at: '2026-11-28'
+  score: 20.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 2
@@ -318,7 +320,7 @@ apis:
     question: How do I capture a JPEG snapshot from my camera?
   phrasing_ops: 8
   slug: reolink-video-api
-artifact_total: 43
+artifact_total: 46
 collections:
 - collection_type: open
   name: Reolink Camera HTTP AI API
@@ -357,6 +359,51 @@ collections:
   name: Reolink Camera HTTP AI Video API
   slug: open-reolink-video-api
 common:
+- group: design
+  href: https://artifacts.apis.io/reolink/rules/reolink-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/reolink-rules.yml
+- group: design
+  href: https://artifacts.apis.io/reolink/rules/reolink-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/reolink-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/reolink/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/reolink/data-model/reolink-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/reolink-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/reolink/conformance/reolink-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/reolink-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/reolink/overlays/reolink-ai-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/reolink-ai-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/reolink/hosts/reolink-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/reolink-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/reolink/integrations/reolink-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/reolink-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/reolink/vendors/reolink-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/reolink-vendors.yml
 - group: other
   href: https://artifacts.apis.io/reolink/capabilities/reolink-capability-edges.yml
   title: ''
@@ -416,6 +463,14 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/ReolinkCameraAPI
+coverage:
+  checked: '2026-12-11'
+  detail: No public API documentation or machine‑readable contract found on provider domains; attempts to fetch OpenAPI files from apis.reolink.com returned 404.
+  evidence:
+  - status: 404
+    url: https://apis.reolink.com/openapi.json
+  reason: no-developer-program
+  state: none
 created: '2025-01-01'
 description: Reolink is a provider of security cameras and smart home surveillance technology. Their cameras offer an HTTP API that enables direct device control and configuration through JSON-based POST requests. The API supports comprehensive camera management including PTZ control, video encoding settings, recording search and playback, motion and AI-powered object detection, network configuration, LED control, and user authentication. The API is accessible on the local network via the device IP address.
 examples:
@@ -479,12 +534,12 @@ overview: 'Reolink publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Reolink catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Reolink''s developer surface includes authentication, support, engineering blog, and 10 more developer resources.'
+  Reolink''s developer surface includes authentication, support, engineering blog, and 19 more developer resources.'
 plans:
 - name: Reolink Plans Pricing
   plan_count: 3
   slug: reolink-plans-pricing
-random_paper: 2
+random_paper: 0
 rate_limits:
 - limit_count: 5
   name: Reolink Rate Limits
@@ -515,7 +570,7 @@ rules:
   slug: reolink-rules
 score:
   band: thin
-  composite: 32.0
+  composite: 32.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -530,40 +585,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.31
+    base: 34.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.96
+    uncapped: 32.72
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 64.0
     catalog_earned_first_party: 0.0
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
     access_clarity: 6.4
-    contract_governance: 27.3
+    contract_governance: 31.8
     contract_quality: 63.1
-    developer_ergonomics: 28.6
+    developer_ergonomics: 29.7
     discoverability: 57.1
     operational_transparency: 11.9
   previous_composite: 32.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 11
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -578,6 +636,14 @@ security:
   name: Reolink Domain Security
   slug: reolink-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 3
+skills:
+- name: reolink-authentication
+  slug: reolink-authentication
+- name: reolink-configure-motion-alarm
+  slug: reolink-configure-motion-alarm
+- name: reolink-recording-setup-and-search
+  slug: reolink-recording-setup-and-search
 slug: reolink
 tags:
 - IoT

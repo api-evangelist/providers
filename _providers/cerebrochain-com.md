@@ -1,13 +1,10 @@
 ---
 access_model:
   confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Paid · Open access
-  onboarding: open
+  label: Paid
+  onboarding: unknown
   pricing: paid
-  public: true
+  public: false
   source:
   - plans
   - authentication
@@ -18,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -45,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 1
@@ -198,6 +197,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/cerebrochain-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cerebrochain/cerebrochain-plugin
 created: '2026-11-03'
 description: CerebroChain provides an operator‑grade Warehouse Management System (WMS) and logistics platform built on eight operational hubs, Cerebrix AI, and a Claude connector. It offers features like inventory, inbound/outbound, fleet routing, reporting, and integrates AI assistance for warehouse operators. Pricing starts at $299 per workspace per month, with a 7‑day free trial and no credit card required.
 image: https://cerebrochain.com/og-default.png
@@ -212,12 +215,12 @@ overview: 'CerebroChain is listed with 1 API on the [APIs.io](https://apis.io/) 
   The CerebroChain catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CerebroChain''s developer surface includes getting-started guide, API reference, authentication, documentation, support, pricing, and 24 more developer resources.'
+  CerebroChain''s developer surface includes getting-started guide, API reference, authentication, documentation, support, pricing, and 25 more developer resources.'
 plans:
 - name: CerebroChain Plans Pricing
   plan_count: 3
   slug: cerebrochain-com-plans-pricing
-random_paper: 5
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -233,7 +236,7 @@ rules:
   slug: cerebrochain-com-rules
 score:
   band: developing
-  composite: 40.8
+  composite: 40.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -242,22 +245,22 @@ score:
       mean: 15.1
       score: 22.7
       weight: 0.15
-    base: 39.62
+    base: 39.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.76
+    uncapped: 40.5
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 76.6
     contract_governance: 31.8
     contract_quality: 0.0
-    developer_ergonomics: 56.5
+    developer_ergonomics: 55.2
     discoverability: 73.2
     operational_transparency: 14.3
   needs_work:
@@ -284,13 +287,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/cerebrochain-com/cerebrochain-com-2026-12-08T195729.png
 security:
 - kind: authentication
   name: CerebroChain Authentication

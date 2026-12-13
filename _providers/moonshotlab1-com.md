@@ -13,16 +13,17 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -30,17 +31,18 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 9.4
-  scored_at: '2026-11-28'
+  score: 26.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -53,7 +55,37 @@ apis:
 - description: Synthetic vehicle inventory demo API.
   name: Moonshot Lab Demo API
   slug: moonshot-lab-demo-api
-artifact_total: 6
+- baseURL: https://moonshotlab1.com
+  baseurl_source: declared
+  description: The dealers API from Moonshot Lab, for dealers.
+  name: Moonshot Lab Dealers API
+  slug: moonshotlab1-com-dealers-api
+- baseURL: https://moonshotlab1.com
+  baseurl_source: declared
+  description: The Estimates API from Moonshot Lab, for estimates.
+  name: Moonshot Lab Estimates API
+  slug: moonshotlab1-com-estimates-api
+- baseURL: https://moonshotlab1.com
+  baseurl_source: declared
+  description: The Inventory API from Moonshot Lab, for inventory.
+  name: Moonshot Lab Inventory API
+  slug: moonshotlab1-com-inventory-api
+- baseURL: https://moonshotlab1.com
+  baseurl_source: declared
+  description: The Meta API from Moonshot Lab, for meta.
+  name: Moonshot Lab Meta API
+  slug: moonshotlab1-com-meta-api
+- baseURL: https://moonshotlab1.com
+  baseurl_source: declared
+  description: The Rules API from Moonshot Lab, for rules.
+  name: Moonshot Lab Rules API
+  slug: moonshotlab1-com-rules-api
+- baseURL: https://moonshotlab1.com
+  baseurl_source: declared
+  description: The saved searches API from Moonshot Lab, for saved searches.
+  name: Moonshot Lab saved searches API
+  slug: moonshotlab1-com-saved-searches-api
+artifact_total: 12
 common:
 - group: agent
   href: https://artifacts.apis.io/moonshotlab1-com/agentic-access/moonshotlab1-com-agentic-access.yml
@@ -111,11 +143,11 @@ modified: '2026-11-19'
 name: Moonshot Lab
 nav: Providers
 network: true
-overview: 'Moonshot Lab publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Vehicles, Demo, Artificial Intelligence, Synthetic, and Inventory.
+overview: 'Moonshot Lab publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Dealers API, Estimates API, Inventory API, and 4 more. Tagged areas include Vehicles, Demo, Artificial Intelligence, Synthetic, and Inventory.
 
 
   The Moonshot Lab catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 17
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 69
@@ -131,7 +163,7 @@ rules:
   slug: moonshotlab1-com-rules
 score:
   band: emerging
-  composite: 16.6
+  composite: 24.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -146,9 +178,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 18.07
+    base: 26.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.59
+    uncapped: 24.92
   coverage:
     artifact_dirs: 19
     catalog_earned: 51.8
@@ -156,11 +188,11 @@ score:
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.3
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 24.6
+    contract_quality: 57.9
     developer_ergonomics: 0.0
     discoverability: 80.4
     operational_transparency: 9.5
@@ -181,9 +213,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

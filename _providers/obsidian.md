@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-28'
+  score: 31.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -208,7 +210,7 @@ apis:
     question: How do I create a new note in my vault or overwrite an existing one?
   phrasing_ops: 5
   slug: obsidian-vault-files-api
-artifact_total: 27
+artifact_total: 29
 collections:
 - collection_type: open
   name: Local REST API for Obsidian Active File API
@@ -238,6 +240,94 @@ collections:
   name: Local REST API for Obsidian Active File Vault Files API
   slug: open-obsidian-vault-files-api
 common:
+- group: design
+  href: https://artifacts.apis.io/obsidian/rules/obsidian-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/obsidian-rules.yml
+- group: design
+  href: https://artifacts.apis.io/obsidian/json-ld/obsidian-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/obsidian-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/obsidian/vocabulary/obsidian-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/obsidian-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/obsidian/data-model/obsidian-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/obsidian-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/obsidian/errors/obsidian-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/obsidian-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/obsidian/conformance/obsidian-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/obsidian-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/obsidian/overlays/obsidian-active-file-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/obsidian-active-file-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/obsidian/llms/obsidian-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/obsidian-llms.txt
+- group: other
+  href: https://artifacts.apis.io/obsidian/hosts/obsidian-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/obsidian-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/obsidian/integrations/obsidian-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/obsidian-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/obsidian/vendors/obsidian-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/obsidian-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/obsidian/packages/obsidian-packages.yml
+  title: ''
+  type: Packages
+  url: packages/obsidian-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://obsidian.md/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://obsidian.md/help/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.obsidian.md
+- group: auth
+  title: ''
+  type: Security
+  url: https://obsidian.md/security
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://obsidian.md/roadmap
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://obsidian.md/privacy
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://obsidian.md/changelog
 - group: other
   href: https://artifacts.apis.io/obsidian/capabilities/obsidian-capability-edges.yml
   title: ''
@@ -314,6 +404,18 @@ common:
   title: ''
   type: ProductPage
   url: https://obsidian.md/publish
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/obsidianmd/obsidian-skills
+coverage:
+  checked: '2026-12-10'
+  detail: Docs site returns HTML shell for openapi.json, no machine-readable spec.
+  evidence:
+  - status: 200
+    url: https://docs.obsidian.md/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-08'
 description: Obsidian is a local-first knowledge base and note-taking app built on plain Markdown files. Obsidian itself does not publish a hosted SaaS API; programmatic access is provided through (1) the in-app Plugin API for community plugins, (2) the community-built Local REST API plugin that exposes vault operations over localhost HTTPS, and (3) optional paid add-on services Obsidian Sync and Obsidian Publish.
 finops:
@@ -325,6 +427,15 @@ finops:
   slug: obsidian-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/obsidian.png
+json_schemas:
+- name: NoteJson
+  property_count: 5
+  slug: obsidian-note-json
+jsonld:
+- class_count: 2
+  name: Obsidian Context
+  property_count: 7
+  slug: obsidian-context
 layout: provider
 modified: '2026-07-25'
 name: Obsidian
@@ -333,15 +444,15 @@ network: true
 overview: 'Obsidian publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Active File API, Commands API, Open API, and 7 more. Tagged areas include Productivity, Knowledge Management, Markdown, Notes, and Local-First.
 
 
-  The Obsidian catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Obsidian catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Obsidian''s developer surface includes authentication, documentation, pricing, GitHub presence, engineering blog, and 12 more developer resources.'
+  Obsidian''s developer surface includes support, changelog, authentication, documentation, pricing, GitHub presence, engineering blog, and 30 more developer resources.'
 plans:
 - name: Obsidian Plans Pricing
   plan_count: 5
   slug: obsidian-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 4
   name: Obsidian Rate Limits
@@ -360,15 +471,15 @@ rules:
     warn: 5
   slug: obsidian-rules
 score:
-  band: thin
-  composite: 36.0
+  band: developing
+  composite: 50.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 17.6
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -376,41 +487,43 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 35.23
+    base: 47.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.01
+    uncapped: 50.61
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 47.5
+    artifact_dirs: 31
+    catalog_earned: 59.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 14.6
   facets:
-    access_clarity: 14.9
-    contract_governance: 13.6
-    contract_quality: 51.6
-    developer_ergonomics: 38.1
+    access_clarity: 31.9
+    contract_governance: 22.0
+    contract_quality: 59.3
+    developer_ergonomics: 48.1
     discoverability: 73.2
-    operational_transparency: 21.4
+    operational_transparency: 54.8
   previous_composite: 36.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 9
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 11.1

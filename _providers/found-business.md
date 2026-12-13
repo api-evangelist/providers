@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Free business checking with a Mastercard business debit card, team cards with spend controls, check and cash deposits, wires, check payments, contractor payments, and sub-accounts. App feature only; n
@@ -117,6 +119,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/found-business-compliance.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://found.com/help/getting-started/who-is-found-for
 created: '2026-06-20'
 description: Found is a fintech business-banking app for the self-employed, freelancers, and sole proprietors that combines a free business checking account (banking services provided by Lead Bank, Member FDIC) with built-in bookkeeping, real-time tax estimates and payments, invoicing, and contractor management. As of the 2026-06-20 review Found exposes no public or partner developer API; the surfaces below are documented as in-app product features, not programmatic APIs.
 finops:
@@ -140,7 +146,7 @@ network: true
 overview: 'Found publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Banking, Bookkeeping, Taxes, and 2 more. Tagged areas include Fintech, Business Banking, Bookkeeping, Tax, and Self-Employed.
 
 
-  Found''s developer surface includes documentation, engineering blog, and 9 more developer resources.'
+  Found''s developer surface includes documentation, engineering blog, and 10 more developer resources.'
 plans:
 - name: Found Plans Pricing
   plan_count: 3
@@ -161,11 +167,11 @@ score:
       mean: 20.4
       score: 13.4
       weight: 0.15
-    base: 21.99
+    base: 21.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.94
+    uncapped: 20.88
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -176,7 +182,7 @@ score:
     access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 33.2
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 66.7
     operational_transparency: 9.5
   previous_composite: 20.9
@@ -188,8 +194,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 13.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -216,5 +222,8 @@ tags:
 - Bookkeeping
 - Tax
 - Self-Employed
+- Banking
+- Payments
+- Small Business
 website: https://found.com/
 ---

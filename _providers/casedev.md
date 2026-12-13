@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-28'
+  score: 43.1
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: AI-native platform for legal technology offering various services.
@@ -230,6 +232,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/casedev-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.case.dev/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.case.dev/.well-known/skills/index.json
 created: '2026-10-29'
 description: Case.dev is a legal operating system for the agent era, providing a platform for AI‑driven legal workflows, compliance, jurisdiction, audit, and playbooks. It powers agents that automate case management, document summarization, and structured legal research, serving firms like Curi, Ogletree Deakins, and Nelson Mullins.
 image: https://case.dev/og/home
@@ -249,7 +259,7 @@ overview: 'Case.dev publishes 1 API contract, indexed on the [APIs.io](https://a
   The Case.dev catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Case.dev''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, engineering blog, support, and 29 more developer resources.'
+  Case.dev''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, engineering blog, support, and 31 more developer resources.'
 random_paper: 3
 rate_limits:
 - limit_count: 0
@@ -270,7 +280,7 @@ rules:
   slug: casedev-rules
 score:
   band: developing
-  composite: 48.7
+  composite: 50.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -285,9 +295,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 45.04
+    base: 46.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.67
+    uncapped: 50.11
   coverage:
     artifact_dirs: 35
     catalog_earned: 47.8
@@ -295,12 +305,12 @@ score:
     catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.4
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
     contract_quality: 45.5
-    developer_ergonomics: 61.9
+    developer_ergonomics: 69.1
     discoverability: 73.2
     operational_transparency: 11.9
   needs_work:
@@ -319,8 +329,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

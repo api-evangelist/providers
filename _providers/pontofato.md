@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -32,12 +33,13 @@ agent_readiness:
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: na
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 63.0
-  scored_at: '2026-11-28'
+  score: 62.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 3
@@ -245,8 +247,13 @@ apis:
   description: The X402 API from PontoFato — 1 operation(s) for x402.
   name: PontoFato X402 API
   slug: pontofato-x402-api
-artifact_total: 60
+artifact_total: 73
 common:
+- group: design
+  href: https://artifacts.apis.io/pontofato/lifecycle/pontofato-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/pontofato-lifecycle.yml
 - group: commercial
   href: https://artifacts.apis.io/pontofato/finops/pontofato-finops.yml
   title: ''
@@ -442,6 +449,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/pontofato-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://pontofato.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://pontofato.com/.well-known/skills/index.json
 created: '2026-09-05'
 description: PontoFato provides a comprehensive Brazilian address and location intelligence platform that maps postal codes (CEP) and full addresses to official IBGE CNEFE census points, delivering precise latitude and longitude coordinates. It enriches data with Receita Federal business establishment information, enabling proximity and radius searches, full‑text street queries, and detailed company‑at‑location lookups. The service is agent‑first, offering a hosted MCP server and publishes its API catalog via llms.txt, supporting developers in building location‑aware applications across public and private sectors.
 finops:
@@ -454,9 +469,27 @@ finops:
   template: true
 image: https://pontofato.com/icon.svg
 json_schemas:
+- name: ApiAccess
+  property_count: 9
+  slug: pontofato-api-access
 - name: Cep
   property_count: 6
   slug: pontofato-cep
+- name: ConsultaCadastro
+  property_count: 4
+  slug: pontofato-consulta-cadastro
+- name: ConsultaCnpj
+  property_count: 27
+  slug: pontofato-consulta-cnpj
+- name: ConsultaCompra
+  property_count: 10
+  slug: pontofato-consulta-compra
+- name: ConsultaEndereco
+  property_count: 8
+  slug: pontofato-consulta-endereco
+- name: ConsultaServico
+  property_count: 9
+  slug: pontofato-consulta-servico
 - name: Empresas
   property_count: 4
   slug: pontofato-empresas
@@ -469,15 +502,36 @@ json_schemas:
 - name: PaginaPonto
   property_count: 2
   slug: pontofato-pagina-ponto
+- name: PaymentCredit
+  property_count: 2
+  slug: pontofato-payment-credit
+- name: PaymentQuota
+  property_count: 7
+  slug: pontofato-payment-quota
+- name: PaymentX402
+  property_count: 16
+  slug: pontofato-payment-x402
+- name: PontosDaArea
+  property_count: 4
+  slug: pontofato-pontos-da-area
 - name: Proximo
   property_count: 18
   slug: pontofato-proximo
 - name: Raio
   property_count: 7
   slug: pontofato-raio
+- name: RelatorioPonto
+  property_count: 7
+  slug: pontofato-relatorio-ponto
+- name: RelatorioPreco
+  property_count: 4
+  slug: pontofato-relatorio-preco
 - name: Saude
   property_count: 5
   slug: pontofato-saude
+- name: SugestoesDeLugares
+  property_count: 2
+  slug: pontofato-sugestoes-de-lugares
 - name: Unidades
   property_count: 8
   slug: pontofato-unidades
@@ -504,32 +558,32 @@ overview: 'PontoFato publishes 2 API contracts, indexed on the [APIs.io](https:/
   The PontoFato catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  PontoFato''s developer surface includes changelog, API reference, authentication, getting-started guide, pricing, support, and 35 more developer resources.'
+  PontoFato''s developer surface includes changelog, API reference, authentication, getting-started guide, pricing, support, and 38 more developer resources.'
 plans:
 - name: PontoFato Plans Pricing
   plan_count: 3
   slug: pontofato-plans-pricing
-random_paper: 24
+random_paper: 6
 rate_limits:
 - limit_count: 1
   name: PontoFato Rate Limits
   slug: pontofato-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 95
+  effective_rule_count: 98
   extends:
   - spectral:oas
   name: PontoFato API Rules
-  rule_count: 54
+  rule_count: 57
   severity_counts:
-    error: 41
+    error: 42
     hint: 0
     info: 3
-    warn: 10
+    warn: 12
   slug: pontofato-rules
 score:
   band: strong
-  composite: 57.7
+  composite: 57.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -544,25 +598,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.79
+    base: 55.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.65
+    uncapped: 57.47
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 77.8
     catalog_earned_first_party: 20.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.1
+  delta: -0.2
   facets:
     access_clarity: 61.7
     contract_governance: 35.6
     contract_quality: 69.2
-    developer_ergonomics: 38.7
+    developer_ergonomics: 37.8
     discoverability: 73.3
     operational_transparency: 52.4
-  previous_composite: 49.6
+  previous_composite: 57.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -579,9 +633,9 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: rising
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

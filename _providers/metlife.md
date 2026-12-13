@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,10 +42,34 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
-api_count: 0
-artifact_total: 1
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: MetLife does not publicly expose a machine‑readable API specification. Attempts to locate OpenAPI, AsyncAPI, GraphQL or MCP contracts returned 403 or 404 responses.
+  name: MetLife API
+  slug: metlife-api
+artifact_total: 2
 common:
+- group: agent
+  href: https://artifacts.apis.io/metlife/llms/metlife-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/metlife-llms.txt
+- group: other
+  href: https://artifacts.apis.io/metlife/hosts/metlife-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/metlife-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/metlife/integrations/metlife-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/metlife-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/metlife/vendors/metlife-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/metlife-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/metlife/security/metlife-domain-security.yml
   title: ''
@@ -66,14 +92,14 @@ common:
   type: LlmsText
   url: https://www.metlife.com/llms.txt
 created: '2026-03-21'
-description: MetLife is a Fortune 500 insurance and financial services company offering life, auto, home, dental, vision, and other employee benefits. This entry captures publicly available APIs, developer tools, and machine-readable artifacts for MetLife.
+description: MetLife is a global Fortune 500 insurance and financial services company that provides life, auto, home, dental, vision, and a wide range of employee benefit solutions. It serves individuals and businesses worldwide, offering insurance, retirement, and health‑wellness products.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/metlife.png
 layout: provider
 modified: '2026-04-28'
 name: MetLife
 nav: Providers
 network: true
-overview: MetLife is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Financial Services, Fortune 500, and Insurance.
+overview: MetLife is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Financial Services, Fortune 500, Insurance, Insurance Technology, and Employee Benefits.
 press:
 - date: ''
   title: News
@@ -93,7 +119,7 @@ press:
 random_paper: 14
 score:
   band: minimal
-  composite: 2.8
+  composite: 4.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -102,34 +128,35 @@ score:
       mean: 16.6
       score: 0.0
       weight: 0.15
-    base: 5.26
+    base: 7.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 2.77
+    uncapped: 4.56
   coverage:
-    artifact_dirs: 9
-    catalog_earned: 22.0
+    artifact_dirs: 14
+    catalog_earned: 32.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 93.0
+    catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.8
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 46.4
+    discoverability: 64.3
     operational_transparency: 4.8
   previous_composite: 2.8
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -140,11 +167,13 @@ security:
 - kind: domain-security
   name: MetLife Domain Security
   slug: metlife-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: metlife
 tags:
 - Financial Services
 - Fortune 500
 - Insurance
+- Insurance Technology
+- Employee Benefits
 website: https://www.metlife.com
 ---

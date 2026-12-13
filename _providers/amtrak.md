@@ -14,13 +14,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: open
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.3
-  scored_at: '2026-11-28'
+  score: 7.4
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Amtrak''s complete national timetable published as a static General Transit Feed Specification archive, served from content.amtrak.com with no registration, no API key, no click-through licence and no '
@@ -52,6 +54,31 @@ apis:
   slug: amtrak-gtfs-schedule-feed
 artifact_total: 5
 common:
+- group: build
+  href: https://artifacts.apis.io/amtrak/packages/amtrak-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amtrak-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amtrak/packages/amtrak-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amtrak-packages.yml
+- group: other
+  href: https://artifacts.apis.io/amtrak/hosts/amtrak-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amtrak-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amtrak/integrations/amtrak-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amtrak-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amtrak/vendors/amtrak-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amtrak-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/amtrak/authentication/amtrak-authentication.yml
   title: ''
@@ -72,16 +99,6 @@ common:
   title: ''
   type: Conformance
   url: conformance/amtrak-conformance.yml
-- group: build
-  href: https://artifacts.apis.io/amtrak/packages/amtrak-packages.yml
-  title: ''
-  type: Packages
-  url: packages/amtrak-packages.yml
-- group: agent
-  href: https://artifacts.apis.io/amtrak/llms/amtrak-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/amtrak-llms.txt
 - group: agent
   href: https://artifacts.apis.io/amtrak/skills/_index.yml
   title: ''
@@ -149,6 +166,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/amtrak-data-license.yml
+coverage:
+  checked: '2026-12-07'
+  detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found on Amtrak's public website.
+  evidence:
+  - status: 200
+    url: https://www.amtrak.com
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-28'
 description: 'Amtrak (the National Railroad Passenger Corporation) is the federally chartered operator of the United States national intercity passenger rail network, headquartered in Washington, D.C. It runs the Northeast Corridor including Acela, the state-supported corridors, the long-distance network, and the Amtrak Thruway Connecting Service bus network, and its published GTFS feed covers 61 routes, 646 stops, 2,948 trips and 20 operating agencies across the United States and into Canada. In the distribution chain Amtrak sits as a GDS-intermediated supplier of its own inventory: its content reaches third-party booking tools through Travelport Universal API, through Sabre, Apollo and Worldspan on the RailAgent channel, and through rail aggregators including SilverRail, Travelfusion and RailKey Technologies, alongside its own amtrak.com, mobile app and call centre. Its API posture is honestly stated as one open-standard data feed and nothing else. The only machine-readable contract Amtrak
   publishes is a static GTFS schedule archive at content.amtrak.com, which is completely ungated - no key, no registration, no click-through - but which Amtrak advertises nowhere: there is no developer portal, no documentation page, no OpenAPI, no AsyncAPI, no GraphQL, and no published terms of use for the feed. Everything transactional is closed. The developer., docs., data. and partners. subdomains of amtrak.com do not resolve, developers.amtrak.com resolves only to a Microsoft Entra application proxy, api.amtrak.com answers 401 on every path from Akamai NetStorage, and www.amtrak.com returns 403 to every non-browser client, so no first-party terms of service could be retrieved programmatically. A developer who wants shopping, booking, payment, ticketing or servicing does not sign up; they are accredited through Travelport or an aggregator, complete an Amtrak test-case worksheet, pass a three-week UAT, and commit to supporting Amtrak refund fees and eVoucher issuance before production
@@ -166,11 +191,11 @@ network: true
 overview: 'Amtrak is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Travel, United States, Rail, Passenger Rail, and Transit.
 
 
-  Amtrak''s developer surface includes authentication and 20 more developer resources.'
-random_paper: 16
+  Amtrak''s developer surface includes authentication and 23 more developer resources.'
+random_paper: 24
 score:
   band: emerging
-  composite: 20.7
+  composite: 22.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -179,22 +204,22 @@ score:
       mean: 13.3
       score: 18.6
       weight: 0.15
-    base: 19.93
+    base: 21.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.73
+    uncapped: 22.05
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 42.4
     catalog_earned_first_party: 0.0
     catalog_gap: 72.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 31.9
     contract_governance: 4.5
     contract_quality: 8.6
-    developer_ergonomics: 13.7
+    developer_ergonomics: 20.3
     discoverability: 75.0
     operational_transparency: 4.8
   jurisdiction:
@@ -207,6 +232,7 @@ score:
   previous_composite: 20.7
   provenance:
     conformance: derived
+    mcp: derived
     skills: derived
   regulatory:
     applies: true
@@ -214,8 +240,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

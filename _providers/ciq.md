@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,14 +44,9 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.6
-  scored_at: '2026-11-28'
-api_count: 8
+  scored_at: '2026-12-12'
+api_count: 7
 apis:
-- baseURL: https://depot.ciq.com
-  baseurl_source: spec
-  description: API documentation is hosted at docs.ciq.com, but no machine‑readable contract was discovered.
-  name: CIQ API
-  slug: ciq-api
 - baseURL: https://depot.ciq.com
   baseurl_source: declared
   description: The Agent API from CIQ — 1 operation(s) for agent.
@@ -85,7 +82,7 @@ apis:
   description: The Sources API from CIQ — 1 operation(s) for sources.
   name: CIQ Sources API
   slug: ciq-sources-api
-artifact_total: 16
+artifact_total: 15
 common:
 - group: commercial
   title: ''
@@ -269,7 +266,7 @@ modified: '2026-10-08'
 name: CIQ
 nav: Providers
 network: true
-overview: 'CIQ is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including Agent API, CIQ API, and 6 more. Tagged areas include Artificial Intelligence, Infrastructure, Open Source, Enterprise, and Cloud.
+overview: 'CIQ is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Agent API, CIQ API, Data API, and 4 more. Tagged areas include Artificial Intelligence, Infrastructure, Open Source, Enterprise, and Cloud.
 
 
   The CIQ catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -280,7 +277,7 @@ plans:
 - name: CIQ Plans Pricing
   plan_count: 18
   slug: ciq-plans-pricing
-random_paper: 5
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -296,7 +293,7 @@ rules:
   slug: ciq-rules
 score:
   band: developing
-  composite: 46.9
+  composite: 47.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -305,23 +302,23 @@ score:
       mean: 15.1
       score: 28.2
       weight: 0.15
-    base: 44.94
+    base: 45.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.9
+    uncapped: 47.65
   coverage:
     artifact_dirs: 27
-    catalog_earned: 66.2
+    catalog_earned: 71.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 48.9
+    catalog_gap: 43.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.8
   facets:
     access_clarity: 70.2
     contract_governance: 35.6
-    contract_quality: 21.9
-    developer_ergonomics: 45.2
-    discoverability: 83.9
+    contract_quality: 22.1
+    developer_ergonomics: 44.2
+    discoverability: 92.9
     operational_transparency: 28.6
   previous_composite: 46.9
   provenance:
@@ -338,8 +335,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -6,6 +6,7 @@ access_model:
   pricing: unknown
   public: false
   source:
+  - authentication
   - security
   trial: false
   try_now: false
@@ -13,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-28'
+  score: 26.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -350,7 +353,7 @@ apis:
     question: How would Prometheus relabel a set of labels for a scrape pool?
   phrasing_ops: 4
   slug: prometheus-io-targets-api
-artifact_total: 51
+artifact_total: 54
 collections:
 - collection_type: open
   name: Alertmanager API
@@ -413,6 +416,79 @@ collections:
   name: Prometheus API
   slug: open-prometheus-server-api
 common:
+- group: design
+  href: https://artifacts.apis.io/prometheus-io/rules/prometheus-io-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/prometheus-io-rules.yml
+- group: design
+  href: https://artifacts.apis.io/prometheus-io/rules/prometheus-io-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/prometheus-io-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/prometheus-io/vocabulary/prometheus-io-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/prometheus-io-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/prometheus-io/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/prometheus-io/data-model/prometheus-io-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/prometheus-io-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/prometheus-io/authentication/prometheus-io-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/prometheus-io-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/prometheus-io/errors/prometheus-io-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/prometheus-io-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/prometheus-io/conformance/prometheus-io-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/prometheus-io-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/prometheus-io/overlays/prometheus-io-admin-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/prometheus-io-admin-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/prometheus-io/hosts/prometheus-io-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/prometheus-io-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/prometheus-io/integrations/prometheus-io-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/prometheus-io-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/prometheus-io/vendors/prometheus-io-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/prometheus-io-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/prometheus-io/packages/prometheus-io-packages.yml
+  title: ''
+  type: Packages
+  url: packages/prometheus-io-packages.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/prometheus
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://prometheus.io/docs/prometheus/latest/getting_started
 - group: other
   href: https://artifacts.apis.io/prometheus-io/capabilities/prometheus-io-capability-edges.yml
   title: ''
@@ -638,8 +714,8 @@ overview: 'Prometheus publishes 2 API contracts, indexed on the [APIs.io](https:
   The Prometheus catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Prometheus'' developer surface includes developer portal, documentation, changelog, engineering blog, tooling, and 41 more developer resources.'
-random_paper: 9
+  Prometheus'' developer surface includes authentication, getting-started guide, developer portal, documentation, changelog, engineering blog, tooling, and 54 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 6
@@ -665,15 +741,15 @@ rules:
     warn: 5
   slug: prometheus-io-rules
 score:
-  band: thin
-  composite: 37.8
+  band: developing
+  composite: 45.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.83
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 20.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -681,50 +757,63 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 38.52
+    base: 45.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.75
+    uncapped: 45.62
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 53.5
+    artifact_dirs: 30
+    catalog_earned: 58.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 61.5
+    catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.8
   facets:
     access_clarity: 14.9
-    contract_governance: 13.6
+    contract_governance: 31.8
     contract_quality: 63.6
-    developer_ergonomics: 42.9
+    developer_ergonomics: 66.9
     discoverability: 57.1
     operational_transparency: 28.6
   previous_composite: 37.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 18
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 20.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/prometheus-io/prometheus-io-2026-06-20T192153.png
 security:
+- kind: authentication
+  name: Prometheus Authentication
+  slug: prometheus-io-authentication
+  summary_line: 2 schemes
 - kind: domain-security
   name: Prometheus Domain Security
   slug: prometheus-io-domain-security
   summary_line: TLSv1.3 · HSTS
+skill_count: 2
+skills:
+- name: prometheus-io-labels-fetch-values
+  slug: prometheus-io-labels-fetch-values
+- name: prometheus-io-silence-create-and-retrieve
+  slug: prometheus-io-silence-create-and-retrieve
 slug: prometheus-io
 tags:
 - Prometheus

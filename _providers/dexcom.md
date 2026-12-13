@@ -15,18 +15,19 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.9
-  scored_at: '2026-11-28'
+  score: 38.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -128,7 +130,7 @@ apis:
     question: How do I pull a patient's carb, insulin and exercise entries?
   phrasing_ops: 1
   slug: dexcom-events-api
-artifact_total: 123
+artifact_total: 124
 collections:
 - collection_type: postman
   name: Dexcom Developer Alerts API
@@ -176,6 +178,82 @@ collections:
   name: Dexcom Developer Alerts Events API
   slug: open-dexcom-events-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/dexcom/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/dexcom/rules/dexcom-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/dexcom-rules.yml
+- group: design
+  href: https://artifacts.apis.io/dexcom/rules/dexcom-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/dexcom-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/dexcom/json-ld/dexcom-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/dexcom-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/dexcom/vocabulary/dexcom-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/dexcom-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/dexcom/data-model/dexcom-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/dexcom-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/dexcom/conformance/dexcom-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/dexcom-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/dexcom/overlays/dexcom-alerts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/dexcom-alerts-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/dexcom/well-known/dexcom-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/dexcom-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/dexcom/hosts/dexcom-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/dexcom-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/dexcom/integrations/dexcom-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/dexcom-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/dexcom/vendors/dexcom-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/dexcom-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://www.dexcom.com/en-us/trust-center
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.dexcom.com/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.dexcom.com/en-us/faqs/create-account-using-email-address
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://investors.dexcom.com/news/default.aspx
 - group: other
   href: https://artifacts.apis.io/dexcom/capabilities/dexcom-capability-edges.yml
   title: ''
@@ -244,10 +322,6 @@ common:
   title: ''
   type: Authentication
   url: https://developer.dexcom.com/docs/dexcom/authentication/
-- group: start
-  title: ''
-  type: Sandbox
-  url: https://sandbox-api.dexcom.com
 - group: commercial
   title: ''
   type: TermsOfService
@@ -264,18 +338,6 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/dexcom
-- group: design
-  title: ''
-  type: SpectralRules
-  url: https://raw.githubusercontent.com/api-evangelist/dexcom/refs/heads/main/rules/dexcom-rules.yml
-- group: design
-  title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/dexcom/refs/heads/main/vocabulary/dexcom-vocabulary.yml
-- group: design
-  title: Dexcom JSON-LD Context
-  type: JSONLD
-  url: https://raw.githubusercontent.com/api-evangelist/dexcom/refs/heads/main/json-ld/dexcom-context.jsonld
 - group: agent
   title: ''
   type: LlmsText
@@ -305,6 +367,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/dexcom-data-license.yml
+coverage:
+  checked: '2026-12-08'
+  detail: Developer documentation is served as a JavaScript‑rendered site, preventing machine‑readable contract discovery.
+  evidence:
+  - status: 200
+    url: https://developer.dexcom.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-04'
 description: Dexcom is a leading medical device company that develops, manufactures, and distributes continuous glucose monitoring (CGM) systems for people with diabetes. The company's wearable sensors stream real-time glucose data to mobile apps, dedicated receivers, and connected health platforms. Dexcom exposes a public developer program that lets approved third parties retrieve CGM data (estimated glucose values, events, calibrations, alerts, devices, and data range) through an OAuth 2.0 secured REST API, with a sandbox for development and a production environment for live patient data.
 examples:
@@ -567,12 +637,12 @@ overview: 'Dexcom is listed with 7 APIs on the [APIs.io](https://apis.io/) netwo
   The Dexcom catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Dexcom''s developer surface includes authentication, documentation, getting-started guide, sandbox, support, and 24 more developer resources.'
+  Dexcom''s developer surface includes signup flow, authentication, documentation, getting-started guide, support, and 36 more developer resources.'
 plans:
 - name: Dexcom Plans Pricing
   plan_count: 1
   slug: dexcom-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: Dexcom Rate Limits
@@ -606,15 +676,15 @@ scopes:
   slug: dexcom-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: thin
-  composite: 34.5
+  band: developing
+  composite: 39.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.4
+      contribution: 2.99
       facet: regulatory
       mean: 12.1
-      score: 28.1
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -622,41 +692,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.82
+    base: 37.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.52
+    uncapped: 39.69
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 70.0
+    artifact_dirs: 38
+    catalog_earned: 65.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 45.0
+    catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.2
   facets:
-    access_clarity: 36.2
-    contract_governance: 27.3
+    access_clarity: 53.2
+    contract_governance: 18.2
     contract_quality: 35.0
-    developer_ergonomics: 25.0
-    discoverability: 73.2
-    operational_transparency: 9.5
+    developer_ergonomics: 26.2
+    discoverability: 75.0
+    operational_transparency: 23.8
   previous_composite: 34.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 8
       marker_coverage: 100.0
       total: 8
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 32.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -670,6 +743,10 @@ security:
   name: Dexcom Domain Security
   slug: dexcom-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 1
+skills:
+- name: dexcom-authentication
+  slug: dexcom-authentication
 slug: dexcom
 solutions:
 - description: Latest-generation 10-day all-in-one disposable CGM with the smallest, thinnest sensor and direct-to-watch streaming.

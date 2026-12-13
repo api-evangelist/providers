@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-11-28'
+  generated: '2026-07-22'
   label: Unknown
   method: derived
   onboarding: unknown
@@ -17,11 +17,11 @@ description: Sapphire Ventures is a global software venture capital firm that pa
   introductions. The portfolio spans 30+ IPOs and 80+ exits including DocuSign, Square, Wise, monday.com, JFrog, Auth0, MuleSoft, and LinkedIn.
 image: https://sapphireventures.com/wp-content/uploads/2021/06/sapphire-logo.png
 layout: provider
-modified: '2026-07-17'
+modified: '2026-12-06'
 name: Sapphire Ventures
 nav: Providers
 network: true
-random_paper: 3
+random_paper: 5
 slug: sapphire-ventures
 tags:
 - Venture Capital

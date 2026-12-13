@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.2
-  scored_at: '2026-11-28'
+  score: 44.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 0
@@ -59,96 +61,323 @@ apis:
   baseurl_source: declared
   description: The Account API from Pennylane — 1 operation(s) for account.
   name: Pennylane Account API
+  phrasing_intents:
+  - id: getMe
+    intent: Get my company and user profile
+    question: Which company and user does my token belong to?
+  phrasing_ops: 1
   slug: pennylane-account-api
 - baseURL: https://app.pennylane.com/api/external/v2
   baseurl_source: declared
   description: The Accounting Exports API from Pennylane — 2 operation(s) for accounting exports.
   name: Pennylane Accounting Exports API
+  phrasing_intents:
+  - id: exportGeneralLedger
+    intent: Export the general ledger as Excel
+    question: Can I download the company's general ledger as an Excel file?
+  - id: exportFec
+    intent: Export FEC accounting files
+    question: Can I create a FEC export for French accounting compliance?
+  phrasing_ops: 2
   slug: pennylane-accounting-exports-api
 - baseURL: https://app.pennylane.com/api/external/v2
   baseurl_source: declared
   description: The Bank Accounts API from Pennylane — 2 operation(s) for bank accounts.
   name: Pennylane Bank Accounts API
+  phrasing_intents:
+  - id: getBankAccounts
+    intent: List bank accounts
+    question: Which bank accounts are connected to my Pennylane company?
+  - id: postBankAccount
+    intent: Create a bank account
+    question: How do I add a new bank account to Pennylane?
+  - id: getBankAccount
+    intent: Retrieve a bank account
+    question: How do I look up one bank account by id?
+  phrasing_ops: 3
   slug: pennylane-bank-accounts-api
 - baseURL: https://app.pennylane.com/api/external/v2
   baseurl_source: declared
   description: The Billing Subscriptions API from Pennylane — 1 operation(s) for billing subscriptions.
   name: Pennylane Billing Subscriptions API
+  phrasing_intents:
+  - id: getBillingSubscriptions
+    intent: List billing subscriptions
+    question: Which billing subscriptions are set up for my company?
+  - id: postBillingSubscriptions
+    intent: Create a billing subscription
+    question: How do I set up a new billing subscription?
+  phrasing_ops: 2
   slug: pennylane-billing-subscriptions-api
 - baseURL: https://app.pennylane.com/api/external/v2
   baseurl_source: declared
   description: The Categories API from Pennylane — 2 operation(s) for categories.
   name: Pennylane Categories API
+  phrasing_intents:
+  - id: getCategories
+    intent: List chart of accounts categories
+    question: What expense and income categories are set up in Pennylane?
+  - id: postCategories
+    intent: Create a category
+    question: How do I add a new expense category?
+  - id: getCategoryGroups
+    intent: List category groups
+    question: What category groups exist?
+  phrasing_ops: 3
   slug: pennylane-categories-api
 - baseURL: https://app.pennylane.com/api/external/v2
   baseurl_source: declared
   description: The Change Events API from Pennylane — 2 operation(s) for change events.
   name: Pennylane Change Events API
+  phrasing_intents:
+  - id: getCustomerInvoicesChanges
+    intent: List customer invoice change events
+    question: Which customer invoices changed since a given date?
+  - id: getSupplierInvoicesChanges
+    intent: List supplier invoice change events
+    question: Which supplier invoices changed since a given date?
+  phrasing_ops: 2
   slug: pennylane-change-events-api
 - baseURL: https://app.pennylane.com/api/external/v2
   baseurl_source: declared
   description: The Customer Invoices API from Pennylane — 7 operation(s) for customer invoices.
   name: Pennylane Customer Invoices API
+  phrasing_intents:
+  - id: getCustomerInvoices
+    intent: List customer invoices and credit notes
+    question: Which invoices and credit notes have I sent to my customers?
+  - id: postCustomerInvoices
+    intent: Create a customer invoice or credit note
+    question: How do I create a draft invoice for a customer?
+  - id: importCustomerInvoices
+    intent: Import an invoice with a file attached
+    question: Can I import an invoice from a scanned PDF?
+  - id: getCustomerInvoice
+    intent: Retrieve a customer invoice
+    question: What are the line items and totals on a specific invoice?
+  - id: updateCustomerInvoice
+    intent: Update a customer invoice
+    question: Can I edit an invoice after it's been created?
+  - id: finalizeCustomerInvoice
+    intent: Finalize a draft invoice
+    question: How do I turn a draft invoice into a finalized one?
+  - id: markAsPaidCustomerInvoice
+    intent: Mark an invoice as paid
+    question: How do I record that a customer has paid an invoice?
+  - id: sendByEmailCustomerInvoice
+    intent: Email a customer invoice
+    question: Can I email a finalized invoice to a customer?
+  phrasing_ops: 9
   slug: pennylane-customer-invoices-api
 - baseURL: https://app.pennylane.com/api/external/v2
   baseurl_source: declared
   description: The Customers API from Pennylane — 4 operation(s) for customers.
   name: Pennylane Customers API
+  phrasing_intents:
+  - id: getCustomers
+    intent: List customers
+    question: Which customers are set up in Pennylane?
+  - id: getCustomer
+    intent: Retrieve a customer
+    question: How do I look up one customer by id?
+  - id: postCompanyCustomer
+    intent: Create a company customer
+    question: How do I add a company as a customer?
+  - id: postIndividualCustomer
+    intent: Create an individual customer
+    question: How do I add a person as a customer?
+  phrasing_ops: 4
   slug: pennylane-customers-api
 - baseURL: https://app.pennylane.com/api/external/v2
   baseurl_source: declared
   description: The E-Invoicing API from Pennylane — 1 operation(s) for e-invoicing.
   name: Pennylane E-Invoicing API
+  phrasing_intents:
+  - id: getPaRegistrations
+    intent: List PA registrations for e-invoicing
+    question: Which French e-invoicing PA registrations does my company have?
+  phrasing_ops: 1
   slug: pennylane-e-invoicing-api
 - baseURL: https://app.pennylane.com/api/external/v2
   baseurl_source: declared
   description: The File Attachments API from Pennylane — 1 operation(s) for file attachments.
   name: Pennylane File Attachments API
+  phrasing_intents:
+  - id: postFileAttachments
+    intent: Upload a file to attach to a resource
+    question: How do I attach a scanned receipt to an invoice?
+  phrasing_ops: 1
   slug: pennylane-file-attachments-api
 - baseURL: https://app.pennylane.com/api/external/v2
   baseurl_source: declared
   description: The Journals API from Pennylane — 2 operation(s) for journals.
   name: Pennylane Journals API
+  phrasing_intents:
+  - id: getJournals
+    intent: List journals
+    question: Which journals have I posted?
+  - id: postJournals
+    intent: Create a journal
+    question: How do I post a new journal entry?
+  - id: getJournal
+    intent: Retrieve a journal
+    question: Can I fetch one journal by id?
+  phrasing_ops: 3
   slug: pennylane-journals-api
 - baseURL: https://app.pennylane.com/api/external/v2
   baseurl_source: declared
   description: The Ledger Accounts API from Pennylane — 2 operation(s) for ledger accounts.
   name: Pennylane Ledger Accounts API
+  phrasing_intents:
+  - id: getLedgerAccounts
+    intent: List ledger accounts
+    question: Which ledger accounts exist in my Pennylane company?
+  - id: postLedgerAccounts
+    intent: Create a ledger account
+    question: How do I add a new ledger account for chart-of-accounts entries?
+  - id: getLedgerAccount
+    intent: Get a ledger account
+    question: What are the details of one ledger account?
+  - id: updateLedgerAccount
+    intent: Update a ledger account
+    question: Can I edit an existing ledger account's details?
+  phrasing_ops: 4
   slug: pennylane-ledger-accounts-api
 - baseURL: https://app.pennylane.com/api/external/v2
   baseurl_source: declared
   description: The Ledger Entries API from Pennylane — 4 operation(s) for ledger entries.
   name: Pennylane Ledger Entries API
+  phrasing_intents:
+  - id: getLedgerEntries
+    intent: List ledger entries
+    question: How do I pull the ledger entries for a customer?
+  - id: postLedgerEntries
+    intent: Create a ledger entry
+    question: How do I post a new ledger entry?
+  - id: getLedgerEntry
+    intent: Retrieve a ledger entry
+    question: How do I look up one ledger entry by id?
+  - id: putLedgerEntries
+    intent: Update a ledger entry
+    question: How do I correct an existing ledger entry?
+  - id: getTrialBalance
+    intent: Get the trial balance
+    question: What are the trial balance totals for a period?
+  - id: getFiscalYears
+    intent: List fiscal years
+    question: Which fiscal years does the company have?
+  phrasing_ops: 6
   slug: pennylane-ledger-entries-api
 - baseURL: https://app.pennylane.com/api/external/v2
   baseurl_source: declared
   description: The Mandates API from Pennylane — 2 operation(s) for mandates.
   name: Pennylane Mandates API
+  phrasing_intents:
+  - id: getSepaMandates
+    intent: List SEPA direct debit mandates
+    question: Which SEPA mandates exist for my customers?
+  - id: postSepaMandates
+    intent: Create a SEPA direct debit mandate
+    question: How do I set up a SEPA direct debit for a customer?
+  - id: getGocardlessMandates
+    intent: List GoCardless mandates
+    question: Which GoCardless mandates are set up for my customers?
+  phrasing_ops: 3
   slug: pennylane-mandates-api
 - baseURL: https://app.pennylane.com/api/external/v2
   baseurl_source: declared
   description: The Products API from Pennylane — 2 operation(s) for products.
   name: Pennylane Products API
+  phrasing_intents:
+  - id: getProducts
+    intent: List products
+    question: What products are available in Pennylane?
+  - id: postProducts
+    intent: Create a product
+    question: How do I add a new product to Pennylane?
+  - id: getProduct
+    intent: Retrieve a product
+    question: How do I look up one product by id?
+  - id: putProduct
+    intent: Update a product
+    question: How do I update an existing product?
+  phrasing_ops: 4
   slug: pennylane-products-api
 - baseURL: https://app.pennylane.com/api/external/v2
   baseurl_source: declared
   description: The Quotes API from Pennylane — 2 operation(s) for quotes.
   name: Pennylane Quotes API
+  phrasing_intents:
+  - id: listQuotes
+    intent: List quotes
+    question: What quotes have I sent to customers?
+  - id: postQuotes
+    intent: Create a quote
+    question: How do I create a quote for a customer?
+  - id: getQuote
+    intent: Retrieve a quote
+    question: How do I look up one quote by id?
+  phrasing_ops: 3
   slug: pennylane-quotes-api
 - baseURL: https://app.pennylane.com/api/external/v2
   baseurl_source: declared
   description: The Supplier Invoices API from Pennylane — 4 operation(s) for supplier invoices.
   name: Pennylane Supplier Invoices API
+  phrasing_intents:
+  - id: getSupplierInvoices
+    intent: List supplier invoices
+    question: Which supplier invoices have I received from vendors?
+  - id: importSupplierInvoice
+    intent: Import a supplier invoice from a file
+    question: How do I upload a scanned supplier invoice?
+  - id: getSupplierInvoice
+    intent: Retrieve a supplier invoice
+    question: What are the details of one supplier invoice?
+  - id: putSupplierInvoice
+    intent: Update a supplier invoice
+    question: Can I edit a supplier invoice after it is imported?
+  - id: validateAccountingSupplierInvoice
+    intent: Validate a supplier invoice
+    question: How do I mark a supplier invoice as accounted for?
+  phrasing_ops: 5
   slug: pennylane-supplier-invoices-api
 - baseURL: https://app.pennylane.com/api/external/v2
   baseurl_source: declared
   description: The Suppliers API from Pennylane — 2 operation(s) for suppliers.
   name: Pennylane Suppliers API
+  phrasing_intents:
+  - id: getSuppliers
+    intent: List suppliers
+    question: Which suppliers are set up in Pennylane?
+  - id: postSupplier
+    intent: Create a supplier
+    question: How do I add a new supplier?
+  - id: getSupplier
+    intent: Retrieve a supplier
+    question: How do I look up one supplier by id?
+  - id: putSupplier
+    intent: Update a supplier
+    question: Can I edit an existing supplier's details?
+  phrasing_ops: 4
   slug: pennylane-suppliers-api
 - baseURL: https://app.pennylane.com/api/external/v2
   baseurl_source: declared
   description: The Transactions API from Pennylane — 2 operation(s) for transactions.
   name: Pennylane Transactions API
+  phrasing_intents:
+  - id: getTransactions
+    intent: List bank transactions
+    question: What transactions have been posted to my bank account?
+  - id: createTransaction
+    intent: Record a bank transaction
+    question: How do I post a new transaction to my bank account?
+  - id: getTransaction
+    intent: Retrieve a bank transaction
+    question: How do I look up one transaction by its id?
+  - id: updateTransaction
+    intent: Update a bank transaction
+    question: Can I edit an existing transaction I posted?
+  phrasing_ops: 4
   slug: pennylane-transactions-api
 - description: Pennylane's hosted remote MCP server at mcp.pennylane.com, OAuth-protected (RFC 9728 protected-resource metadata advertises read scopes such as mcp:customer_invoice:read and mcp:ledger_entry:read).
   name: Pennylane MCP Server
@@ -526,7 +755,7 @@ plans:
 - name: Pennylane Plans Pricing
   plan_count: 3
   slug: pennylane-plans-pricing
-random_paper: 8
+random_paper: 18
 rate_limits:
 - limit_count: 1
   name: Pennylane Rate Limits
@@ -551,7 +780,7 @@ scopes:
   summary_line: 23 scopes
 score:
   band: strong
-  composite: 56.1
+  composite: 55.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -566,9 +795,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.06
+    base: 53.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.08
+    uncapped: 55.76
   coverage:
     artifact_dirs: 40
     catalog_earned: 52.8
@@ -576,12 +805,12 @@ score:
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 46.8
     contract_governance: 35.6
     contract_quality: 53.1
-    developer_ergonomics: 67.3
+    developer_ergonomics: 65.7
     discoverability: 75.0
     operational_transparency: 47.6
   jurisdiction:
@@ -613,8 +842,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 38.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

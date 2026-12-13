@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-28'
+  score: 33.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -156,7 +158,7 @@ apis:
     question: How do I get a rated premium for a policy submission?
   phrasing_ops: 3
   slug: guidewire-quotes-api
-artifact_total: 34
+artifact_total: 33
 asyncapis:
 - description: Guidewire Integration Gateway AsyncAPI specification for event-driven integrations. The gateway publishes webhook events when key policy, claim, and billing lifecycle events occur in Guidewire Cloud a
   name: Guidewire Integration Gateway Events
@@ -454,7 +456,7 @@ plans:
 - name: Guidewire Plans Pricing
   plan_count: 1
   slug: guidewire-plans-pricing
-random_paper: 3
+random_paper: 13
 rate_limits:
 - limit_count: 1
   name: Guidewire Rate Limits
@@ -483,14 +485,9 @@ rules:
     info: 2
     warn: 4
   slug: guidewire-jsonschema-spectral-rules
-scopes:
-- name: Guidewire Scopes
-  scope_count: 0
-  slug: guidewire-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 64.2
+  composite: 64.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -505,9 +502,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.41
+    base: 60.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.19
+    uncapped: 63.97
   coverage:
     artifact_dirs: 40
     catalog_earned: 68.5
@@ -515,12 +512,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 74.5
     contract_governance: 31.8
     contract_quality: 65.8
-    developer_ergonomics: 49.4
+    developer_ergonomics: 48.3
     discoverability: 73.2
     operational_transparency: 61.9
   jurisdiction:
@@ -545,8 +542,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 46.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

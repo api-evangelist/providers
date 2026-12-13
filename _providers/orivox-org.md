@@ -1,15 +1,15 @@
 ---
 access_model:
   confidence: low
-  label: Freemium · Open access
-  onboarding: open
+  label: Freemium
+  onboarding: unknown
   pricing: freemium
-  public: true
+  public: false
   source:
   - plans
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-aware
   dimensions:
@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -110,7 +112,7 @@ modified: '2026-11-20'
 name: Orivox
 nav: Providers
 network: true
-overview: 'Orivox is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include AI website builder, No-Code, Managed Hosting, Domain connection, and SEO Optimization.
+overview: 'Orivox is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include AI Website Builder, No-Code, Managed Hosting, Domain connection, and SEO Optimization.
 
 
   Orivox''s developer surface includes pricing and 10 more developer resources.'
@@ -118,7 +120,7 @@ plans:
 - name: Orivox Plans Pricing
   plan_count: 3
   slug: orivox-org-plans-pricing
-random_paper: 12
+random_paper: 16
 score:
   band: emerging
   composite: 17.7
@@ -157,8 +159,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -171,7 +173,7 @@ security:
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: orivox-org
 tags:
-- AI website builder
+- AI Website Builder
 - No-Code
 - Managed Hosting
 - Domain connection

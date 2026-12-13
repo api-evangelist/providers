@@ -26,7 +26,7 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: verified
+    event_surface_described: true
     idempotency: documented
     markdown_negotiation: na
     mcp_server: documented
@@ -39,11 +39,10 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: REST + GraphQL API for TokenBot copy-trading — manage exchange accounts, strategies, copiers, trades, notifications, rewards, withdrawals, API keys, and webhooks. API-key or secp256k1 signed-request a
@@ -212,7 +211,7 @@ overview: 'Mammoth Media is listed with 1 API on the [APIs.io](https://apis.io/)
 
 
   Mammoth Media''s developer surface includes documentation, API reference, getting-started guide, authentication, signup flow, support, CLI, and 23 more developer resources.'
-random_paper: 12
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: Mammoth Media Rate Limits
@@ -232,7 +231,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 42.95
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 19
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -257,8 +256,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

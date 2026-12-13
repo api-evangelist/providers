@@ -15,15 +15,16 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-28'
+  score: 40.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -88,7 +90,7 @@ apis:
   description: Vital signs records
   name: PointClickCare Vitals API
   slug: pointclickcare-vitals-api
-artifact_total: 31
+artifact_total: 32
 collections:
 - collection_type: postman
   name: PointClickCare Long-Term Care EHR Assessments API
@@ -130,6 +132,74 @@ collections:
   name: PointClickCare Long-Term Care EHR Assessments Vitals API
   slug: open-pointclickcare-vitals-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/pointclickcare/llms/pointclickcare-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/pointclickcare-llms.txt
+- group: design
+  href: https://artifacts.apis.io/pointclickcare/rules/pointclickcare-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/pointclickcare-rules.yml
+- group: design
+  href: https://artifacts.apis.io/pointclickcare/rules/pointclickcare-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/pointclickcare-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/pointclickcare/json-ld/pointclickcare-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/pointclickcare-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/pointclickcare/vocabulary/pointclickcare-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/pointclickcare-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/pointclickcare/data-model/pointclickcare-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/pointclickcare-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/pointclickcare/errors/pointclickcare-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/pointclickcare-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/pointclickcare/conformance/pointclickcare-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/pointclickcare-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/pointclickcare/well-known/pointclickcare-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/pointclickcare-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/pointclickcare/hosts/pointclickcare-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/pointclickcare-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/pointclickcare/integrations/pointclickcare-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/pointclickcare-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/pointclickcare/vendors/pointclickcare-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/pointclickcare-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://pointclickcare.com/newsroom/
+- group: start
+  title: ''
+  type: Login
+  url: https://pointclickcare.com/login/
 - group: commercial
   href: https://artifacts.apis.io/pointclickcare/plans/pointclickcare-plans-pricing.yml
   title: ''
@@ -267,15 +337,15 @@ network: true
 overview: 'PointClickCare publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Assessments API, Diagnoses API, Facilities API, and 4 more. Tagged areas include Healthcare, Long-Term Care, Post-Acute Care, Electronic Health Records, and FHIR.
 
 
-  The PointClickCare catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The PointClickCare catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  PointClickCare''s developer surface includes authentication, developer portal, documentation, support, engineering blog, and 19 more developer resources.'
+  PointClickCare''s developer surface includes authentication, developer portal, documentation, support, engineering blog, and 33 more developer resources.'
 plans:
 - name: PointClickCare Plans Pricing
   plan_count: 3
   slug: pointclickcare-plans-pricing
-random_paper: 1
+random_paper: 27
 rate_limits:
 - limit_count: 5
   name: PointClickCare Rate Limits
@@ -292,6 +362,18 @@ rules:
     info: 2
     warn: 3
   slug: pointclickcare-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 110
+  extends:
+  - spectral:oas
+  name: PointClickCare API Rules
+  rule_count: 69
+  severity_counts:
+    error: 66
+    hint: 0
+    info: 1
+    warn: 2
+  slug: pointclickcare-rules
 scopes:
 - name: PointClickCare Scopes
   scope_count: 3
@@ -299,7 +381,7 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: developing
-  composite: 46.9
+  composite: 51.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -308,40 +390,42 @@ score:
       mean: 12.1
       score: 32.0
       weight: 0.15
-    base: 43.87
+    base: 48.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.85
+    uncapped: 51.16
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 54.7
+    artifact_dirs: 40
+    catalog_earned: 57.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.4
+    catalog_gap: 57.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.3
   facets:
-    access_clarity: 44.7
-    contract_governance: 9.8
+    access_clarity: 55.3
+    contract_governance: 22.0
     contract_quality: 64.6
-    developer_ergonomics: 39.3
-    discoverability: 57.1
+    developer_ergonomics: 38.4
+    discoverability: 66.1
     operational_transparency: 31.0
   previous_composite: 46.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 32.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -360,7 +444,7 @@ security:
 - kind: trust-center
   name: PointClickCare Trust Center
   slug: pointclickcare-trust-center
-  summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, FedRAMP, GDPR, CSA STAR
+  summary_line: trust center published
 slug: pointclickcare
 tags:
 - Healthcare

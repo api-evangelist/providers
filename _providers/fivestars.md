@@ -11,41 +11,24 @@ access_model:
   - '{''url'': ''https://fivestars.com'', ''status'': 301, ''note'': ''declared website redirects to https://www.sumup.com/en-us/loyalty-program/ — a different registrable domain (fivestars.com -> sumup.com), possible rename or acquisition (probed 2026-09-03, roadmap#169)''}'
   trial: false
   try_now: false
-agent_readiness:
-  band: human-only
-  dimensions:
-    agent_card: false
-    agent_skills: false
-    agentic_access: false
-    agentic_commerce: false
-    auth_clarity: false
-    consent_identity: false
-    delegated_identity: false
-    dns_aid_index: na
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: false
-    idempotency: false
-    markdown_negotiation: na
-    mcp_server: false
-    mcp_tool_quality: na
-    onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: documented
-    reversibility_documented: false
-    spec_presence: false
-    unattended_agent_grants: na
-    well_known_catalog: false
-  schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
+- group: other
+  href: https://artifacts.apis.io/fivestars/hosts/fivestars-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/fivestars-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/fivestars/integrations/fivestars-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/fivestars-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/fivestars/vendors/fivestars-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/fivestars-vendors.yml
 - group: other
   title: ''
   type: ParentCompany
@@ -55,10 +38,6 @@ common:
   title: ''
   type: DomainSecurity
   url: security/fivestars-domain-security.yml
-- group: company
-  title: ''
-  type: Website
-  url: https://fivestars.com
 - group: build
   href: https://artifacts.apis.io/fivestars/packages/fivestars-packages.yml
   title: ''
@@ -78,11 +57,6 @@ common:
   title: ''
   type: StatusPage
   url: https://status.fivestars.com
-- group: agent
-  href: https://artifacts.apis.io/fivestars/llms/fivestars-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/fivestars-llms.txt
 - group: commercial
   href: https://artifacts.apis.io/fivestars/plans/fivestars-plans-pricing.yml
   title: ''
@@ -139,65 +113,16 @@ network: true
 overview: 'Fivestars is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Loyalty, Rewards, Payments, and Point-of-Sale.
 
 
-  Fivestars'' developer surface includes support and 14 more developer resources.'
+  Fivestars'' developer surface includes support and 15 more developer resources.'
 plans:
 - name: Fivestars Plans Pricing
   plan_count: 0
   slug: fivestars-plans-pricing
-random_paper: 21
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Fivestars Rate Limits
   slug: fivestars-rate-limits
-score:
-  band: emerging
-  composite: 13.4
-  composite_breakdown:
-    adjustments:
-    - against: peer mean
-      contribution: -1.86
-      facet: regulatory
-      mean: 19.5
-      score: 7.1
-      weight: 0.15
-    base: 15.21
-    formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.35
-  coverage:
-    artifact_dirs: 11
-    catalog_earned: 27.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 88.0
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
-  facets:
-    access_clarity: 27.7
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 11.9
-    discoverability: 48.2
-    operational_transparency: 19.0
-  jurisdiction:
-    basis: provider tags (build_countries.py / build_regions.py)
-    countries:
-    - united-states
-    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 13.4
-  provenance: null
-  regulatory:
-    applies: true
-    matched_via: tags
-    regime: Payments
-    regime_id: payments
-    score: 7.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
-  upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
 screenshot: https://apis.io/screenshots/fivestars/fivestars-2026-07-25T214648.png
 security:
 - kind: domain-security
@@ -215,5 +140,4 @@ tags:
 - Marketing
 - Small Business
 - Loyalty & Incentives
-website: https://fivestars.com
 ---

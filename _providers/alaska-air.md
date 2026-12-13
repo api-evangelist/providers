@@ -19,12 +19,13 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-28'
+  score: 24.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -92,7 +94,7 @@ apis:
   description: Mile earn and redemption transaction history
   name: Alaska Airlines Transactions API
   slug: alaska-air-transactions-api
-artifact_total: 111
+artifact_total: 126
 collections:
 - collection_type: open
   name: Alaska Air Cargo Airports API
@@ -119,6 +121,72 @@ collections:
   name: Alaska Air Cargo Airports Transactions API
   slug: open-alaska-air-transactions-api
 common:
+- group: design
+  href: https://artifacts.apis.io/alaska-air/rules/alaska-air-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/alaska-air-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/alaska-air/rules/alaska-air-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/alaska-air-rules.yml
+- group: design
+  href: https://artifacts.apis.io/alaska-air/rules/alaska-air-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/alaska-air-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/alaska-air/vocabulary/alaska-air-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/alaska-air-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/alaska-air/data-model/alaska-air-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/alaska-air-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/alaska-air/errors/alaska-air-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/alaska-air-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/alaska-air/conformance/alaska-air-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/alaska-air-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/alaska-air/hosts/alaska-air-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/alaska-air-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/alaska-air/integrations/alaska-air-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/alaska-air-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/alaska-air/vendors/alaska-air-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/alaska-air-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.alaskaair.com/content/easybiz/help/terms
+- group: start
+  title: ''
+  type: SignUp
+  url: https://news.alaskaair.com/signup/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.alaskaair.com/content/legal/privacy-policy
+- group: other
+  title: ''
+  type: Leadership
+  url: https://news.alaskaair.com/press-center/leadership/
 - group: commercial
   href: https://artifacts.apis.io/alaska-air/plans/alaska-air-plans-pricing.yml
   title: ''
@@ -197,6 +265,14 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/alaska-air-context.jsonld
+coverage:
+  checked: '2026-12-07'
+  detail: Developer portal redirects to a sign‑in page, blocking access to any public API specification.
+  evidence:
+  - status: 302
+    url: https://developers.alaskaair.com/apis
+  reason: auth-required
+  state: gated
 created: '2024-01-01'
 description: Alaska Air Group is the parent company of Alaska Airlines and Horizon Air, providing passenger and cargo air transportation throughout the United States, Mexico, Canada, Costa Rica, and Belize. Alaska Airlines offers a developer portal at developers.alaskaair.com for accessing flight status, schedules, and other APIs, and operates Alaska Air Cargo serving 115+ destinations worldwide with dedicated cargo aircraft.
 examples:
@@ -304,6 +380,9 @@ integrations:
 - description: Customer service platform integration for Alaska Air Cargo live chat and support operations.
   name: Five9
 json_schemas:
+- name: AirportList
+  property_count: 2
+  slug: alaska-air-airport-list
 - name: Dimensions
   property_count: 4
   slug: alaska-air-cargo-dimensions
@@ -328,6 +407,9 @@ json_schemas:
 - name: TrackingEvent
   property_count: 4
   slug: alaska-air-cargo-tracking-event
+- name: FlightList
+  property_count: 4
+  slug: alaska-air-flight-list
 - name: AirportInfo
   property_count: 8
   slug: alaska-air-flight-schedules-airport-info
@@ -355,6 +437,12 @@ json_schemas:
 - name: FlightSummary
   property_count: 6
   slug: alaska-air-flight-status-flight-summary
+- name: FlightStatus
+  property_count: 9
+  slug: alaska-air-flight-status
+- name: Member
+  property_count: 8
+  slug: alaska-air-member
 - name: Member
   property_count: 8
   slug: alaska-air-mileage-plan-member
@@ -370,6 +458,36 @@ json_schemas:
 - name: Transaction
   property_count: 6
   slug: alaska-air-mileage-plan-transaction
+- name: PartnerMilesRequest
+  property_count: 8
+  slug: alaska-air-partner-miles-request
+- name: PartnerMilesResponse
+  property_count: 5
+  slug: alaska-air-partner-miles-response
+- name: RateRequest
+  property_count: 6
+  slug: alaska-air-rate-request
+- name: RateResponse
+  property_count: 8
+  slug: alaska-air-rate-response
+- name: ScheduleResponse
+  property_count: 4
+  slug: alaska-air-schedule-response
+- name: ShipmentList
+  property_count: 2
+  slug: alaska-air-shipment-list
+- name: ShipmentRequest
+  property_count: 9
+  slug: alaska-air-shipment-request
+- name: Shipment
+  property_count: 8
+  slug: alaska-air-shipment
+- name: ShipmentTracking
+  property_count: 7
+  slug: alaska-air-shipment-tracking
+- name: TransactionList
+  property_count: 3
+  slug: alaska-air-transaction-list
 json_structures:
 - name: Alaska Airlines Cargo Dimensions Structure
   property_count: 4
@@ -450,10 +568,10 @@ network: true
 overview: 'Alaska Airlines is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including Airports API, Flight Status API, Members API, and 5 more. Tagged areas include Airlines, Aviation, Travel, Cargo, and Loyalty.
 
 
-  The Alaska Airlines catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Alaska Airlines catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Alaska Airlines'' developer surface includes authentication, developer portal, engineering blog, support, documentation, and 12 more developer resources.'
+  Alaska Airlines'' developer surface includes signup flow, authentication, developer portal, engineering blog, support, documentation, and 25 more developer resources.'
 plans:
 - name: Alaska Airlines Plans Pricing
   plan_count: 1
@@ -474,7 +592,7 @@ press:
 - date: ''
   title: Alaska Airlines and Tailsight launch AI-powered ...
   url: https://www.prnewswire.com/news-releases/alaska-airlines-and-tailsight-launch-ai-powered-maintenance-planning-solution-302744315.html
-random_paper: 20
+random_paper: 2
 rate_limits:
 - limit_count: 1
   name: Alaska Airlines Rate Limits
@@ -491,6 +609,18 @@ rules:
     info: 2
     warn: 3
   slug: alaska-air-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 113
+  extends:
+  - spectral:oas
+  name: Alaska Airlines API Rules
+  rule_count: 72
+  severity_counts:
+    error: 70
+    hint: 0
+    info: 1
+    warn: 1
+  slug: alaska-air-rules
 - authorship: generated
   effective_rule_count: 77
   extends:
@@ -510,14 +640,14 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: thin
-  composite: 26.5
+  composite: 35.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.83
+      contribution: 1.99
       facet: regulatory
       mean: 15.1
-      score: 20.6
+      score: 28.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -525,41 +655,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 26.41
+    base: 34.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.53
+    uncapped: 35.43
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 64.0
+    artifact_dirs: 32
+    catalog_earned: 73.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 51.0
+    catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.9
   facets:
-    access_clarity: 4.3
-    contract_governance: 27.3
-    contract_quality: 25.1
-    developer_ergonomics: 38.1
-    discoverability: 71.4
+    access_clarity: 31.9
+    contract_governance: 31.8
+    contract_quality: 31.8
+    developer_ergonomics: 37.2
+    discoverability: 73.2
     operational_transparency: 9.5
   previous_composite: 26.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 12
       marker_coverage: 100.0
       total: 12
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 28.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

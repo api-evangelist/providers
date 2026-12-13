@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.5
-  scored_at: '2026-11-28'
+  score: 19.6
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -111,7 +113,7 @@ name: Aevia
 nav: Providers
 network: true
 overview: Aevia is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Life Cycle Assessment, Sustainability, and Environmental.
-random_paper: 1
+random_paper: 25
 score:
   band: emerging
   composite: 11.3
@@ -123,11 +125,11 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 11.7
+    base: 11.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.34
+    uncapped: 11.32
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
@@ -138,7 +140,7 @@ score:
     access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 6.4
+    developer_ergonomics: 6.3
     discoverability: 44.6
     operational_transparency: 0.0
   needs_work:
@@ -157,13 +159,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/aeviamodeler-ai/aeviamodeler-ai-2026-12-08T091409.png
 security:
 - kind: domain-security
   name: Aevia Domain Security

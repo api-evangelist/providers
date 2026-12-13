@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.0
-  scored_at: '2026-11-28'
+  score: 37.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -57,106 +59,244 @@ apis:
   baseurl_source: contract
   description: The Catalog Entry Updates API from Optoro — 1 operation(s) for catalog entry updates.
   name: Optoro Catalog Entry Updates API
+  phrasing_intents:
+  - id: catalogEntryUpdate
+    intent: Create or update a catalog entry
+    question: How do I add a new product to the catalog by SKU?
+  phrasing_ops: 1
   slug: optoro-catalog-entry-updates-api
 - baseURL: https://auth.optiturn.com
   baseurl_source: declared
   description: The Dispositions API from Optoro — 1 operation(s) for dispositions.
   name: Optoro Dispositions API
+  phrasing_intents:
+  - id: dispositions
+    intent: Post a unit's disposition update
+    question: How do I record that a returned unit moved from one disposition to another?
+  phrasing_ops: 1
   slug: optoro-dispositions-api
 - baseURL: https://auth.optiturn.com
   baseurl_source: declared
   description: The Drop Shipment Cancellation API from Optoro — 1 operation(s) for drop shipment cancellation.
   name: Optoro Drop Shipment Cancellation API
+  phrasing_intents:
+  - id: drop_shipment_cancellation
+    intent: Post a drop shipment cancellation
+    question: How does a client tell OptiTurn an order was cancelled after drop shipment?
+  phrasing_ops: 1
   slug: optoro-drop-shipment-cancellation-api
 - baseURL: https://auth.optiturn.com
   baseurl_source: declared
   description: The Drop Shipment Confirmation API from Optoro — 1 operation(s) for drop shipment confirmation.
   name: Optoro Drop Shipment Confirmation API
+  phrasing_intents:
+  - id: drop_shipment_confirmation
+    intent: Confirm a drop-ship shipment
+    question: How does a client confirm a drop-ship order was shipped?
+  phrasing_ops: 1
   slug: optoro-drop-shipment-confirmation-api
 - baseURL: https://auth.optiturn.com
   baseurl_source: declared
   description: The Drop Shipment Partial Cancellation API from Optoro — 1 operation(s) for drop shipment partial cancellation.
   name: Optoro Drop Shipment Partial Cancellation API
+  phrasing_intents:
+  - id: drop_shipment_partial_cancellation
+    intent: Cancel part of a drop-shipment order
+    question: Can I cancel only part of a drop-shipment order?
+  phrasing_ops: 1
   slug: optoro-drop-shipment-partial-cancellation-api
 - baseURL: https://auth.optiturn.com
   baseurl_source: declared
   description: The Exchange Orders API from Optoro — 1 operation(s) for exchange orders.
   name: Optoro Exchange Orders API
+  phrasing_intents:
+  - id: exchange_orders
+    intent: Create an exchange order
+    question: How do I create an exchange order for a returned item?
+  phrasing_ops: 1
   slug: optoro-exchange-orders-api
 - baseURL: https://auth.optiturn.com
   baseurl_source: declared
   description: The External Bin Changes API from Optoro — 2 operation(s) for external bin changes.
   name: Optoro External Bin Changes API
+  phrasing_intents:
+  - id: createExternalBinChange
+    intent: Perform a bin change for a unit or location
+    question: How do I move a unit into a different location using its LP?
+  - id: showExternalBinChange
+    intent: Get bin-change details for a unit or location
+    question: What sorting zone and slot does a unit need for bin change?
+  phrasing_ops: 2
   slug: optoro-external-bin-changes-api
 - baseURL: https://facilities.optiturn.com
   baseurl_source: contract
   description: The Facilities API from Optoro — 1 operation(s) for facilities.
   name: Optoro Facilities API
+  phrasing_intents:
+  - id: upsertFacility
+    intent: Create or update a facility
+    question: How do I add a new facility to Optoro?
+  phrasing_ops: 1
   slug: optoro-facilities-api
 - baseURL: https://auth.optiturn.com
   baseurl_source: declared
   description: The Final Dispositions API from Optoro — 1 operation(s) for final dispositions.
   name: Optoro Final Dispositions API
+  phrasing_intents:
+  - id: final_dispositions
+    intent: Record a unit's final disposition
+    question: How do I tell Optoro where a returned unit ended up?
+  phrasing_ops: 1
   slug: optoro-final-dispositions-api
 - baseURL: https://orders.optiturn.com
   baseurl_source: contract
   description: The Forward Orders API from Optoro — 1 operation(s) for forward orders.
   name: Optoro Forward Orders API
+  phrasing_intents:
+  - id: postForwardOrders
+    intent: Create or update forward orders
+    question: How do I send new orders from my system to Optoro?
+  phrasing_ops: 1
   slug: optoro-forward-orders-api
 - baseURL: https://auth.optiturn.com
   baseurl_source: declared
   description: The Inventory Receipt API from Optoro — 1 operation(s) for inventory receipt.
   name: Optoro Inventory Receipt API
+  phrasing_intents:
+  - id: postInventoryReceipt
+    intent: Record a unit received against an ASN
+    question: How do I tell Optiturn a unit was received against an ASN?
+  phrasing_ops: 1
   slug: optoro-inventory-receipt-api
 - baseURL: https://drop-ship.optiturn.com
   baseurl_source: contract
   description: The Listings API from Optoro — 2 operation(s) for listings.
   name: Optoro Listings API
+  phrasing_intents:
+  - id: listingsIndex
+    intent: List drop ship listings
+    question: Which products are available to ship on a given channel?
+  - id: listingsShow
+    intent: Get a drop ship listing
+    question: What are the details of one listing?
+  - id: listingsUpdate
+    intent: Reduce a listing's quantity
+    question: How do I take some units off a channel listing?
+  phrasing_ops: 3
   slug: optoro-listings-api
 - baseURL: https://drop-ship.optiturn.com
   baseurl_source: contract
   description: The Orders API from Optoro — 3 operation(s) for orders.
   name: Optoro Orders API
+  phrasing_intents:
+  - id: OrdersIndex
+    intent: List pending payment orders
+    question: Which of my pending payment orders were updated recently?
+  - id: ordersCreate
+    intent: Notify Optoro of a unit or lot purchase
+    question: How do I tell Optoro that a customer bought a unit or lot?
+  - id: batchOrdersCreate
+    intent: Create orders in batches
+    question: Can I create many orders in one request?
+  - id: ordersShow
+    intent: Get an order's details
+    question: What are the details of a specific order?
+  - id: ordersUpdate
+    intent: Accept a pending payment order
+    question: How do I accept a pending payment order?
+  - id: ordersCancel
+    intent: Cancel a pending payment order
+    question: How do I cancel a pending payment order?
+  phrasing_ops: 6
   slug: optoro-orders-api
 - baseURL: https://auth.optiturn.com
   baseurl_source: declared
   description: The Outbound Asn API from Optoro — 1 operation(s) for outbound asn.
   name: Optoro Outbound Asn API
+  phrasing_intents:
+  - id: outbound_asns
+    intent: Post an outbound ASN
+    question: How do I tell Optoro a shipment is leaving the warehouse?
+  phrasing_ops: 1
   slug: optoro-outbound-asn-api
 - baseURL: https://auth.optiturn.com
   baseurl_source: declared
   description: The Returns Portal Orders API from Optoro — 1 operation(s) for returns portal orders.
   name: Optoro Returns Portal Orders API
+  phrasing_intents:
+  - id: returns_portal_orders
+    intent: Create a returns portal order
+    question: Can I create a returns portal order for a customer returning an item?
+  phrasing_ops: 1
   slug: optoro-returns-portal-orders-api
 - baseURL: https://auth.optiturn.com
   baseurl_source: declared
   description: The Rmas API from Optoro — 1 operation(s) for rmas.
   name: Optoro Rmas API
+  phrasing_intents:
+  - id: rmas
+    intent: Report an RMA event
+    question: How do I send an RMA event from the returns portal?
+  phrasing_ops: 1
   slug: optoro-rmas-api
 - baseURL: https://drop-ship.optiturn.com
   baseurl_source: contract
   description: The Shipments API from Optoro — 3 operation(s) for shipments.
   name: Optoro Shipments API
+  phrasing_intents:
+  - id: shipmentsIndex
+    intent: List shipments updated since a time
+    question: Which shipments were updated since a given time?
+  - id: shipmentsShow
+    intent: Get a shipment by tracking number
+    question: What carrier shipped a package with a given tracking number?
+  - id: shipmentsShowByIdentifier
+    intent: List shipments for an order
+    question: Which packages were shipped for a given order?
+  phrasing_ops: 3
   slug: optoro-shipments-api
 - baseURL: https://auth.optiturn.com
   baseurl_source: declared
   description: The Sku API from Optoro — 1 operation(s) for sku.
   name: Optoro Sku API
+  phrasing_intents:
+  - id: variants
+    intent: List variants for an exchange
+    question: What variants are available to exchange a returned item for?
+  phrasing_ops: 1
   slug: optoro-sku-api
 - baseURL: https://rtv.optiturn.com
   baseurl_source: contract
   description: The Vendor Updates API from Optoro — 1 operation(s) for vendor updates.
   name: Optoro Vendor Updates API
+  phrasing_intents:
+  - id: vendorUpdate
+    intent: Create or update a vendor
+    question: How do I add a new vendor to my RTV agreements?
+  phrasing_ops: 1
   slug: optoro-vendor-updates-api
 - baseURL: https://asn.optiturn.com
   baseurl_source: contract
   description: The Asns API from Optoro — 2 operation(s) for asns.
   name: Optoro Asns API
+  phrasing_intents:
+  - id: postAsns
+    intent: Create an inbound advance shipping notice
+    question: How do I tell Optoro an inbound shipment is on its way?
+  - id: putAsnsByAsnNumber
+    intent: Update an inbound advance shipping notice
+    question: Can I change the status of an ASN after it's created?
+  phrasing_ops: 2
   slug: optoro-asns-api
 - baseURL: https://auth.optiturn.com
   baseurl_source: declared
   description: The Oauth API from Optoro — 1 operation(s) for oauth.
   name: Optoro OAUTH API
+  phrasing_intents:
+  - id: oauthTokenFetch
+    intent: Get an access token for Optoro APIs
+    question: How do I get an access token to call Optoro's other APIs?
+  phrasing_ops: 1
   slug: optoro-oauth-api
 artifact_total: 36
 asyncapis:
@@ -407,7 +547,7 @@ plans:
 - name: Optoro Plans Pricing
   plan_count: 0
   slug: optoro-plans-pricing
-random_paper: 25
+random_paper: 3
 rate_limits:
 - limit_count: 2
   name: Optoro Rate Limits
@@ -431,15 +571,15 @@ scopes:
   slug: optoro-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 62.4
+  band: developing
+  composite: 52.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 2.59
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 32.4
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -447,9 +587,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 55.31
+    base: 47.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.43
+    uncapped: 52.6
   coverage:
     artifact_dirs: 35
     catalog_earned: 52.5
@@ -457,14 +597,14 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -9.8
   facets:
-    access_clarity: 40.4
+    access_clarity: 10.6
     contract_governance: 31.8
     contract_quality: 57.3
-    developer_ergonomics: 61.3
+    developer_ergonomics: 57.6
     discoverability: 78.6
-    operational_transparency: 69.0
+    operational_transparency: 59.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -492,10 +632,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 32.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 33.3

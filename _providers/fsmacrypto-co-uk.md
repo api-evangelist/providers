@@ -36,6 +36,11 @@ apis:
   slug: fsmacrypto-co-uk-mcp-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/fsmacrypto-co-uk/capabilities/fsmacrypto-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/fsmacrypto-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/fsmacrypto-co-uk/agentic-access/fsmacrypto-co-uk-agentic-access.yml
   title: ''
@@ -145,8 +150,8 @@ overview: 'FSMA Crypto Promotions Checker publishes 1 API contract, indexed on t
   The FSMA Crypto Promotions Checker catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  FSMA Crypto Promotions Checker''s developer surface includes authentication and 18 more developer resources.'
-random_paper: 8
+  FSMA Crypto Promotions Checker''s developer surface includes authentication and 19 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -160,6 +165,7 @@ rules:
     info: 5
     warn: 1
   slug: fsmacrypto-co-uk-rules
+screenshot: https://apis.io/screenshots/fsmacrypto-co-uk/fsmacrypto-co-uk-2026-12-08T210934.png
 security:
 - kind: authentication
   name: FSMA Crypto Promotions Checker Authentication

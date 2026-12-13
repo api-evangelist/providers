@@ -4,7 +4,7 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Self-serve signup
+  label: Freemium (free trial) · Self-serve signup
   onboarding: self-serve
   pricing: freemium
   public: false
@@ -14,17 +14,18 @@ access_model:
   - scopes
   - rate-limits
   - security
-  trial: false
+  trial: true
   try_now: true
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 63.3
-  scored_at: '2026-11-28'
+  score: 63.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 182
   human_in_the_loop: 2
@@ -56,8 +58,13 @@ agentic_access:
   operation_count: 302
   slug: getmattered-agentic-access
   summary_line: 302 operations · 182 acting · 2 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
+- baseURL: https://api.getmattered.com/api/v1
+  baseurl_source: declared
+  description: 'The public developer API: run a job search end to end for the account that owns the key -- profile, job preferences and resume, job search and matches, applying with the employer''s confirmation, appro'
+  name: GetMattered Developer API
+  slug: getmattered-developer-api
 - description: Hosted remote MCP server (streamable HTTP, with a legacy SSE endpoint; OAuth 2.1 with PKCE, dynamic client registration and Client ID Metadata Documents), version 1.8.0, exposing 17 tools, 4 prompts a
   name: GetMattered MCP Server
   slug: getmattered-mcp-server
@@ -925,12 +932,22 @@ apis:
     question: How does the Chrome extension import my LinkedIn profile page?
   phrasing_ops: 3
   slug: getmattered-linked-in-api
-artifact_total: 233
+artifact_total: 241
 asyncapis:
 - description: ''
   name: Getmattered Webhooks
   slug: getmattered-webhooks
 common:
+- group: operate
+  href: https://artifacts.apis.io/getmattered/rate-limits/getmattered-developer-api-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/getmattered-developer-api-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/getmattered/plans/getmattered-api-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/getmattered-api-plans-pricing.yml
 - group: design
   href: https://artifacts.apis.io/getmattered/asyncapi/getmattered-webhooks.yml
   title: ''
@@ -1198,20 +1215,12 @@ common:
   title: ''
   type: SecurityPolicy
   url: https://getmattered.com/legal/security
-coverage:
-  checked: '2026-11-25'
-  detail: Standard OpenAPI endpoints (openapi.json, openapi.yaml, swagger.json) on api.getmattered.com all returned 404, and no other contract formats were found.
-  evidence:
-  - status: 404
-    url: https://api.getmattered.com/openapi.json
-  - status: 404
-    url: https://api.getmattered.com/openapi.yaml
-  - status: 404
-    url: https://api.getmattered.com/swagger.json
-  reason: no-machine-readable-spec
-  state: unreadable
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/getmattered/getmattered-skills
 created: '2026-09-23'
-description: 'GetMattered is a job-application automation platform for candidates: it scores a resume against a posting for ATS compatibility, rewrites the resume and writes a cover letter per role, prepares interview material, matches new postings to a profile, and fills and submits applications on the employer''s own hiring system across 15 ATS platforms (Workday, Greenhouse, Lever, Ashby, Workable, iCIMS, SmartRecruiters and more), counting an application as sent only when the employer''s system confirms it. It publishes a hosted remote MCP server at mcp.getmattered.com/mcp (OAuth 2.1, 17 tools, listed in the official MCP Registry as com.getmattered/getmattered) with an MIT-licensed stdio bridge on GitHub, and serves the OpenAPI 3.0 description of its application backend at api.getmattered.com/api/v1/openapi.json.'
+description: 'GetMattered is a job-application automation platform for candidates: it scores a resume against a posting for ATS compatibility, rewrites the resume and writes a cover letter per role, prepares interview material, matches new postings to a profile, and fills and submits applications on the employer''s own hiring system across 30+ hiring systems (Greenhouse, Lever, Ashby, Workday, Personio and more), counting an application as sent only when the employer''s system confirms it. Developers use its public Developer API (OpenAPI 3.1 at getmattered.com/docs/openapi.json, Bearer gm_live_ keys, paid from prepaid API token packs starting at $100 with free tokens on the first key) to run profiles, resumes, job matches, applications and signed webhooks, and agents reach it through a hosted remote MCP server at mcp.getmattered.com/mcp (OAuth 2.1).'
 finops:
 - has_sources: true
   method: derived
@@ -1384,6 +1393,21 @@ json_schemas:
 - name: DeriveCustomToneResponse
   property_count: 3
   slug: getmattered-derive-custom-tone-response
+- name: DeveloperApplicationListResponse
+  property_count: 3
+  slug: getmattered-developer-application-list-response
+- name: DeveloperApplicationResponse
+  property_count: 3
+  slug: getmattered-developer-application-response
+- name: DeveloperApplyResponse
+  property_count: 3
+  slug: getmattered-developer-apply-response
+- name: DeveloperParseResponse
+  property_count: 3
+  slug: getmattered-developer-parse-response
+- name: DeveloperProfileUpdate
+  property_count: 14
+  slug: getmattered-developer-profile-update
 - name: DraftStarStoryRequest
   property_count: 2
   slug: getmattered-draft-star-story-request
@@ -1736,41 +1760,47 @@ mcp_servers:
 - description: Remote MCP server at mcp.getmattered.com over streamable HTTP requiring OAuth; 17 tools listed.
   name: GetMattered
   slug: getmattered
-modified: '2026-09-25'
+modified: '2026-12-02'
 name: GetMattered
 nav: Providers
 network: true
-overview: 'GetMattered publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 47 APIs, including Achievements API, AI API, AI Persona API, and 44 more. Tagged areas include Job Search, Recruiting, Resume, Applicant Tracking Systems, and Careers.
+overview: 'GetMattered publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 48 APIs, including Developer API, Achievements API, AI API, and 45 more. Tagged areas include Job Search, Recruiting, Resume, Applicant Tracking Systems, and Careers.
 
 
   The GetMattered catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  GetMattered''s developer surface includes developer console, documentation, changelog, authentication, API reference, getting-started guide, pricing, and 51 more developer resources.'
+  GetMattered''s developer surface includes developer console, documentation, changelog, authentication, API reference, getting-started guide, pricing, and 54 more developer resources.'
 plans:
+- name: GetMattered Api Plans Pricing
+  plan_count: 5
+  slug: getmattered-api-plans-pricing
 - name: GetMattered Plans Pricing
   plan_count: 3
   slug: getmattered-plans-pricing
 - name: GetMattered Price Estimates
   plan_count: 1
   slug: getmattered-price-estimates
-random_paper: 4
+random_paper: 26
 rate_limits:
-- limit_count: 6
+- limit_count: 7
+  name: GetMattered Developer Api Rate Limits
+  slug: getmattered-developer-api-rate-limits
+- limit_count: 2
   name: GetMattered Rate Limits
   slug: getmattered-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 111
+  effective_rule_count: 112
   extends:
   - spectral:oas
   name: GetMattered API Rules
-  rule_count: 70
+  rule_count: 71
   severity_counts:
-    error: 49
+    error: 48
     hint: 0
     info: 3
-    warn: 18
+    warn: 20
   slug: getmattered-rules
 scopes:
 - name: GetMattered Scopes
@@ -1779,7 +1809,7 @@ scopes:
   summary_line: 4 scopes
 score:
   band: exemplar
-  composite: 79.4
+  composite: 78.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1794,31 +1824,31 @@ score:
       mean: 7.06
       score: 72.2
       weight: 0.1
-    base: 69.51
+    base: 68.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 79.36
+    uncapped: 78.35
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 46
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.6
+  delta: -1.0
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 77.7
-    developer_ergonomics: 78.6
+    developer_ergonomics: 76.7
     discoverability: 91.7
-    operational_transparency: 78.6
+    operational_transparency: 73.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 75.8
+  previous_composite: 79.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1826,7 +1856,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 46
+      total: 47
     mcp: first-party
     skills: first-party
   regulatory:
@@ -1835,12 +1865,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 72.2
+screenshot: https://apis.io/screenshots/getmattered/getmattered-2026-12-08T212126.png
 security:
 - kind: authentication
   name: GetMattered Authentication

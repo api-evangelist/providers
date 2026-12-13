@@ -18,13 +18,14 @@ agent_readiness:
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.3
-  scored_at: '2026-11-28'
+  score: 24.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -221,6 +223,66 @@ collections:
   name: Signal Server Accounts Stickers API
   slug: open-signal-stickers-api
 common:
+- group: design
+  href: https://artifacts.apis.io/signal/rules/signal-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/signal-rules.yml
+- group: design
+  href: https://artifacts.apis.io/signal/rules/signal-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/signal-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/signal/rules/signal-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/signal-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/signal/data-model/signal-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/signal-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/signal/security/signal-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/signal-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/signal/errors/signal-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/signal-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/signal/conformance/signal-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/signal-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/signal/overlays/signal-accounts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/signal-accounts-api-phrasing-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/signal/well-known/signal-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/signal-security.txt
+- group: agent
+  href: https://artifacts.apis.io/signal/well-known/signal-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/signal-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/signal/hosts/signal-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/signal-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/signal/vendors/signal-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/signal-vendors.yml
 - group: other
   href: https://artifacts.apis.io/signal/capabilities/signal-capability-edges.yml
   title: ''
@@ -318,6 +380,16 @@ common:
   title: ''
   type: DataLicense
   url: data-license/signal-data-license.yml
+coverage:
+  checked: '2026-12-11'
+  detail: Signal's documentation at https://signal.org/docs/ provides only HTML pages and no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL files.
+  evidence:
+  - status: 0
+    url: https://api.signal.org/openapi.json
+  - status: 200
+    url: https://signal.org/docs/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-03-20'
 description: Signal is a privacy-focused messaging platform that provides end-to-end encrypted communication through open-source applications on mobile and desktop. Their developer ecosystem centers around the open-source Signal Protocol, client SDKs, and server infrastructure, enabling developers to study, audit, and integrate secure messaging capabilities. The Signal Protocol is the most widely deployed end-to-end encryption protocol in the world, used by Signal, WhatsApp, Google Messages, and other platforms.
 examples:
@@ -360,12 +432,12 @@ overview: 'Signal publishes 1 API contract, indexed on the [APIs.io](https://api
   The Signal catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Signal''s developer surface includes authentication, documentation, engineering blog, support, GitHub presence, and 16 more developer resources.'
+  Signal''s developer surface includes authentication, documentation, engineering blog, support, GitHub presence, and 28 more developer resources.'
 plans:
 - name: Signal Plans Pricing
   plan_count: 1
   slug: signal-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 1
   name: Signal Rate Limits
@@ -408,7 +480,7 @@ rules:
   slug: signal-rules
 score:
   band: developing
-  composite: 43.6
+  composite: 45.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -423,40 +495,42 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.02
+    base: 43.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.61
+    uncapped: 45.09
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 41
     catalog_earned: 58.4
     catalog_earned_first_party: 0.0
     catalog_gap: 56.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.5
   facets:
     access_clarity: 36.2
-    contract_governance: 27.3
+    contract_governance: 31.8
     contract_quality: 70.4
-    developer_ergonomics: 28.6
-    discoverability: 57.1
+    developer_ergonomics: 27.9
+    discoverability: 67.9
     operational_transparency: 19.0
   previous_composite: 43.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 9
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 47.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
@@ -60,51 +62,194 @@ apis:
   baseurl_source: declared
   description: Account balance inquiries and adjustments
   name: SAP BRIM (Billing and Revenue Innovation Management) Balances API
+  phrasing_intents:
+  - id: getAccountBalance
+    intent: Get a subscriber's account balance
+    question: What is the current balance of a prepaid subscriber account?
+  - id: topUpBalance
+    intent: Top up a prepaid account balance
+    question: How do I add funds to a prepaid subscriber account?
+  phrasing_ops: 2
   slug: sap-brim-billing-and-revenue-innovation-management-balances-api
 - baseURL: https://api.sap.com/convergent-charging
   baseurl_source: declared
   description: Billing cycle and invoice generation operations
   name: SAP BRIM (Billing and Revenue Innovation Management) Billing API
+  phrasing_intents:
+  - id: getSubscriptionBillingHistory
+    intent: Get a subscription's billing history
+    question: What invoices and payments have been recorded for a subscription?
+  - id: generateInvoice
+    intent: Generate an invoice for a subscription
+    question: Can I generate an invoice for a subscription outside the normal billing cycle?
+  phrasing_ops: 2
   slug: sap-brim-billing-and-revenue-innovation-management-billing-api
 - baseURL: https://api.sap.com/convergent-charging
   baseurl_source: declared
   description: Real-time charging operations for prepaid and postpaid accounts
   name: SAP BRIM (Billing and Revenue Innovation Management) Charging API
+  phrasing_intents:
+  - id: chargeAccount
+    intent: Charge a subscriber account in real time
+    question: How do I deduct a charge from a prepaid account right now?
+  - id: refundCharge
+    intent: Refund a previous charge
+    question: Can I refund a charge that was already deducted from a prepaid account?
+  - id: authorizeCharge
+    intent: Reserve an amount on a prepaid account
+    question: How do I reserve funds on a prepaid account without charging yet?
+  - id: confirmAuthorization
+    intent: Confirm a pending charge authorization
+    question: How do I turn a reserved authorization into a final charge?
+  - id: releaseAuthorization
+    intent: Release a pending charge authorization
+    question: How do I release a reserved authorization so the funds are returned?
+  phrasing_ops: 5
   slug: sap-brim-billing-and-revenue-innovation-management-charging-api
 - baseURL: https://api.sap.com/convergent-charging
   baseurl_source: declared
   description: Customer account management for subscriptions
   name: SAP BRIM (Billing and Revenue Innovation Management) Customers API
+  phrasing_intents:
+  - id: listCustomerSubscriptions
+    intent: List a customer's subscriptions
+    question: Which subscriptions does a customer have?
+  - id: getCustomerBillingSummary
+    intent: Get a customer's billing summary
+    question: How much does a customer owe across all subscriptions?
+  phrasing_ops: 2
   slug: sap-brim-billing-and-revenue-innovation-management-customers-api
 - baseURL: https://api.sap.com/convergent-charging
   baseurl_source: declared
   description: Subscription plan and offer catalog management
   name: SAP BRIM (Billing and Revenue Innovation Management) Plans API
+  phrasing_intents:
+  - id: listPlans
+    intent: List subscription plans
+    question: Which subscription plans are available in my product catalog?
+  - id: createPlan
+    intent: Create a subscription plan
+    question: How do I add a new monthly or annual plan with a setup fee?
+  - id: getPlan
+    intent: Get a subscription plan
+    question: What price and billing frequency does a particular plan have?
+  - id: updatePlan
+    intent: Update a subscription plan
+    question: Can I change the price or billing frequency of an existing plan?
+  - id: deletePlan
+    intent: Delete a subscription plan
+    question: Can I delete a plan that is still in use by active subscriptions?
+  phrasing_ops: 5
   slug: sap-brim-billing-and-revenue-innovation-management-plans-api
 - baseURL: https://api.sap.com/convergent-charging
   baseurl_source: declared
   description: Management of pricing plans, rate cards, and pricing structures
   name: SAP BRIM (Billing and Revenue Innovation Management) Pricing API
+  phrasing_intents:
+  - id: listPricingPlans
+    intent: List pricing plans
+    question: Which pricing plans are available for a service type?
+  - id: createPricingPlan
+    intent: Create a pricing plan
+    question: How do I set up a new pricing plan for a service?
+  - id: getPricingPlan
+    intent: Get a pricing plan
+    question: What are the details of one pricing plan?
+  - id: updatePricingPlan
+    intent: Update a pricing plan
+    question: Can I change the effective date of an existing pricing plan?
+  - id: deletePricingPlan
+    intent: Delete a pricing plan
+    question: How do I delete a pricing plan?
+  - id: listRateCards
+    intent: List rate cards on a pricing plan
+    question: What rate cards belong to a pricing plan?
+  - id: createRateCard
+    intent: Add a rate card to a pricing plan
+    question: How do I define unit prices and tiers for a pricing plan?
+  phrasing_ops: 7
   slug: sap-brim-billing-and-revenue-innovation-management-pricing-api
 - baseURL: https://api.sap.com/convergent-charging
   baseurl_source: declared
   description: Operations for rating usage events against pricing plans
   name: SAP BRIM (Billing and Revenue Innovation Management) Rating API
+  phrasing_intents:
+  - id: rateUsageEvent
+    intent: Rate a single usage event
+    question: How much will a customer be charged for a single usage event?
+  - id: rateUsageEventBatch
+    intent: Rate a batch of usage events
+    question: Can I rate several usage events at once?
+  - id: simulateRating
+    intent: Simulate a usage event rating
+    question: Can I estimate a usage event charge without saving it?
+  phrasing_ops: 3
   slug: sap-brim-billing-and-revenue-innovation-management-rating-api
 - baseURL: https://api.sap.com/convergent-charging
   baseurl_source: declared
   description: Management of individual items within a subscription
   name: SAP BRIM (Billing and Revenue Innovation Management) Subscription Items API
+  phrasing_intents:
+  - id: listSubscriptionItems
+    intent: List items in a subscription
+    question: What line items are included in a subscription?
+  - id: addSubscriptionItem
+    intent: Add a line item to a subscription
+    question: How do I add a new product to an existing subscription?
+  - id: getSubscriptionItem
+    intent: Get a subscription item
+    question: How do I look up one item inside a subscription?
+  - id: updateSubscriptionItem
+    intent: Change a subscription item's quantity
+    question: Can I change the quantity of an item in a subscription?
+  - id: removeSubscriptionItem
+    intent: Remove a line item from a subscription
+    question: How do I remove an item from a subscription?
+  phrasing_ops: 5
   slug: sap-brim-billing-and-revenue-innovation-management-subscription-items-api
 - baseURL: https://api.sap.com/convergent-charging
   baseurl_source: declared
   description: Subscription lifecycle management operations
   name: SAP BRIM (Billing and Revenue Innovation Management) Subscriptions API
+  phrasing_intents:
+  - id: listSubscriptions
+    intent: List subscriptions
+    question: Which subscriptions does a customer have?
+  - id: createSubscription
+    intent: Create a subscription
+    question: How do I sign a customer up for a plan?
+  - id: getSubscription
+    intent: Get a subscription
+    question: What items and billing history does a subscription have?
+  - id: updateSubscription
+    intent: Update a subscription's billing details
+    question: Can I change the payment method on an existing subscription?
+  - id: deleteSubscription
+    intent: Delete a pending or cancelled subscription
+    question: Can I permanently remove a subscription that was never activated?
+  - id: activateSubscription
+    intent: Activate a pending or suspended subscription
+    question: How do I start billing on a subscription that is still pending?
+  - id: suspendSubscription
+    intent: Suspend a subscription
+    question: How do I pause billing on a subscription temporarily?
+  - id: cancelSubscription
+    intent: Cancel a subscription
+    question: How do I cancel a customer's subscription?
+  phrasing_ops: 10
   slug: sap-brim-billing-and-revenue-innovation-management-subscriptions-api
 - baseURL: https://api.sap.com/convergent-charging
   baseurl_source: declared
   description: Submission and management of usage event records
   name: SAP BRIM (Billing and Revenue Innovation Management) Usage Events API
+  phrasing_intents:
+  - id: submitUsageEvent
+    intent: Submit a usage event for rating and charging
+    question: How do I bill a customer for actual usage of a service?
+  - id: getUsageEvent
+    intent: Check a submitted usage event's status
+    question: Has my submitted usage event been processed?
+  phrasing_ops: 2
   slug: sap-brim-billing-and-revenue-innovation-management-usage-events-api
 arazzos:
 - description: Add a line item to a subscription, read it back, and generate an on-demand invoice.
@@ -730,7 +875,7 @@ plans:
 - name: SAP BRIM (Billing and Revenue Innovation Management) Plans Pricing
   plan_count: 1
   slug: sap-brim-billing-and-revenue-innovation-management-plans-pricing
-random_paper: 6
+random_paper: 16
 rate_limits:
 - limit_count: 1
   name: SAP BRIM (Billing and Revenue Innovation Management) Rate Limits
@@ -778,7 +923,7 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: strong
-  composite: 57.2
+  composite: 57.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -793,25 +938,25 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 51.32
+    base: 51.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.16
+    uncapped: 56.96
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 63.2
     catalog_earned_first_party: 0.0
     catalog_gap: 51.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: -0.2
   facets:
     access_clarity: 46.8
     contract_governance: 22.0
     contract_quality: 71.2
-    developer_ergonomics: 44.0
+    developer_ergonomics: 43.0
     discoverability: 83.9
     operational_transparency: 33.3
-  previous_composite: 56.6
+  previous_composite: 57.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -827,8 +972,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

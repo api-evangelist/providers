@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-28'
+  score: 29.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -63,31 +65,76 @@ apis:
   baseurl_source: declared
   description: The Account API from Epignosis (TalentLMS, eFront, TalentCards) — 1 operation(s) for account.
   name: Epignosis (TalentLMS, eFront, TalentCards) Account API
+  phrasing_intents:
+  - id: postAccountStatus
+    intent: Check whether a user account exists
+    question: How do I verify a user login exists before sending them a password reset?
+  phrasing_ops: 1
   slug: epignosis-talentlms-efront-talentcards-account-api
 - baseURL: https://samples.talentlms.com/api/v1/
   baseurl_source: declared
   description: The Autologin API from Epignosis (TalentLMS, eFront, TalentCards) — 1 operation(s) for autologin.
   name: Epignosis (TalentLMS, eFront, TalentCards) Autologin API
+  phrasing_intents:
+  - id: getAutologinByLoginName
+    intent: Get a user's auto-login URL
+    question: How do I get a direct login link for a user?
+  phrasing_ops: 1
   slug: epignosis-talentlms-efront-talentcards-autologin-api
 - baseURL: https://samples.talentlms.com/api/v1/
   baseurl_source: declared
   description: The Branch API from Epignosis (TalentLMS, eFront, TalentCards) — 5 operation(s) for branch.
   name: Epignosis (TalentLMS, eFront, TalentCards) Branch API
+  phrasing_intents:
+  - id: getBranchById
+    intent: Get a branch by ID
+    question: What details are stored for a single branch?
+  - id: getBranches
+    intent: List branches
+    question: Which branches exist in the system?
+  - id: postBranch
+    intent: Create a branch
+    question: How do I create a new branch?
+  - id: postBranchAddUser
+    intent: Add a user to a branch (POST)
+    question: How do I add a user to a branch with the POST endpoint?
+  - id: putBranchByIdAddUser
+    intent: Add a user to a branch (PUT)
+    question: How do I add a user to a branch with the PUT endpoint?
+  phrasing_ops: 5
   slug: epignosis-talentlms-efront-talentcards-branch-api
 - baseURL: https://samples.talentlms.com/api/v1/
   baseurl_source: declared
   description: The Catalog API from Epignosis (TalentLMS, eFront, TalentCards) — 1 operation(s) for catalog.
   name: Epignosis (TalentLMS, eFront, TalentCards) Catalog API
+  phrasing_intents:
+  - id: getUserByIdCatalog
+    intent: Get a user's course catalog
+    question: Which courses are available to a particular learner?
+  phrasing_ops: 1
   slug: epignosis-talentlms-efront-talentcards-catalog-api
 - baseURL: https://samples.talentlms.com/api/v1/
   baseurl_source: declared
   description: The Category API from Epignosis (TalentLMS, eFront, TalentCards) — 2 operation(s) for category.
   name: Epignosis (TalentLMS, eFront, TalentCards) Category API
+  phrasing_intents:
+  - id: getCategoryById
+    intent: Get one course category
+    question: What are the details of a single course category?
+  - id: getCategories
+    intent: List course categories as a tree
+    question: How are the course categories structured in a tree?
+  phrasing_ops: 2
   slug: epignosis-talentlms-efront-talentcards-category-api
 - baseURL: https://samples.talentlms.com/api/v1/
   baseurl_source: declared
   description: The Content API from Epignosis (TalentLMS, eFront, TalentCards) — 1 operation(s) for content.
   name: Epignosis (TalentLMS, eFront, TalentCards) Content API
+  phrasing_intents:
+  - id: getContentById
+    intent: Get a content item by ID
+    question: Can I fetch a single course or lesson by its ID?
+  phrasing_ops: 1
   slug: epignosis-talentlms-efront-talentcards-content-api
 - baseURL: https://samples.talentlms.com/api/v1/
   baseurl_source: declared
@@ -98,46 +145,169 @@ apis:
   baseurl_source: declared
   description: The Curriculum API from Epignosis (TalentLMS, eFront, TalentCards) — 3 operation(s) for curriculum.
   name: Epignosis (TalentLMS, eFront, TalentCards) Curriculum API
+  phrasing_intents:
+  - id: getCurriculums
+    intent: List available curriculums
+    question: What curriculums are available to assign?
+  - id: putCurriculumByIdAddUser
+    intent: Add a user to a curriculum
+    question: How do I assign a student to a curriculum?
+  - id: putCurriculumByIdRemoveUser
+    intent: Remove a user from a curriculum
+    question: How do I unassign a student from a curriculum?
+  phrasing_ops: 3
   slug: epignosis-talentlms-efront-talentcards-curriculum-api
 - baseURL: https://samples.talentlms.com/api/v1/
   baseurl_source: declared
   description: The Extended Field API from Epignosis (TalentLMS, eFront, TalentCards) — 1 operation(s) for extended field.
   name: Epignosis (TalentLMS, eFront, TalentCards) Extended Field API
+  phrasing_intents:
+  - id: getExtendedFieldsUsers
+    intent: List user extended fields
+    question: What extra user fields can I read in eFront?
+  phrasing_ops: 1
   slug: epignosis-talentlms-efront-talentcards-extended-field-api
 - baseURL: https://samples.talentlms.com/api/v1/
   baseurl_source: declared
   description: The Group API from Epignosis (TalentLMS, eFront, TalentCards) — 6 operation(s) for group.
   name: Epignosis (TalentLMS, eFront, TalentCards) Group API
+  phrasing_intents:
+  - id: getGroupById
+    intent: Get a group by ID
+    question: What details are stored for one group in efront?
+  - id: getGroups
+    intent: List all groups
+    question: Which groups exist in my efront instance?
+  - id: postGroupAddUser
+    intent: Add a user to a group (POST)
+    question: How do I add a user to a group with a POST request?
+  - id: putGroupByIdAddUser
+    intent: Add a user to a group via PUT
+    question: How do I enroll a user in a group by PUTting their id to the group's AddUser URL?
+  - id: putGroupByIdRemoveUser
+    intent: Remove a user from a group (PUT)
+    question: How do I remove a user from a group with a PUT request?
+  - id: putJobByIdRemoveUser
+    intent: Remove a user from a job
+    question: How do I take a user off a job?
+  phrasing_ops: 6
   slug: epignosis-talentlms-efront-talentcards-group-api
 - baseURL: https://samples.talentlms.com/api/v1/
   baseurl_source: declared
   description: The Job API from Epignosis (TalentLMS, eFront, TalentCards) — 6 operation(s) for job.
   name: Epignosis (TalentLMS, eFront, TalentCards) Job API
+  phrasing_intents:
+  - id: getJobById
+    intent: Get a job by ID
+    question: How do I look up one job by its ID?
+  - id: putJobById
+    intent: Edit a job
+    question: How do I rename or re-describe an existing job?
+  - id: getJobs
+    intent: List all jobs
+    question: What jobs are currently listed?
+  - id: getUserByIdJobs
+    intent: List a user's jobs
+    question: Which jobs is a particular user assigned to?
+  - id: postJobAddUser
+    intent: Add a user to a job (legacy)
+    question: How do I assign a user to a job using the older AddUser endpoint?
+  - id: postJob
+    intent: Create a job
+    question: How do I create a new job?
+  - id: putJobByIdAddUser
+    intent: Add a user to a job
+    question: How do I add a user to a job by job ID?
+  phrasing_ops: 7
   slug: epignosis-talentlms-efront-talentcards-job-api
 - baseURL: https://samples.talentlms.com/api/v1/
   baseurl_source: declared
   description: The Plugin API from Epignosis (TalentLMS, eFront, TalentCards) — 2 operation(s) for plugin.
   name: Epignosis (TalentLMS, eFront, TalentCards) Plugin API
+  phrasing_intents:
+  - id: getPlugins
+    intent: List available plugins
+    question: Which plugins are available in eFront?
+  - id: getPluginByPluginName
+    intent: Get a plugin by name
+    question: What information does a specific plugin report?
+  - id: postPluginByPluginName
+    intent: Call a plugin's callback method
+    question: Can I trigger a callback method on a plugin?
+  phrasing_ops: 3
   slug: epignosis-talentlms-efront-talentcards-plugin-api
 - baseURL: https://samples.talentlms.com/api/v1/
   baseurl_source: declared
   description: The System API from Epignosis (TalentLMS, eFront, TalentCards) — 1 operation(s) for system.
   name: Epignosis (TalentLMS, eFront, TalentCards) System API
+  phrasing_intents:
+  - id: getSystemInfo
+    intent: Get system information
+    question: What version and build is the efront system running?
+  phrasing_ops: 1
   slug: epignosis-talentlms-efront-talentcards-system-api
 - baseURL: https://samples.talentlms.com/api/v1/
   baseurl_source: declared
   description: The Training Session API from Epignosis (TalentLMS, eFront, TalentCards) — 4 operation(s) for training session.
   name: Epignosis (TalentLMS, eFront, TalentCards) Training Session API
+  phrasing_intents:
+  - id: getTrainingSessions
+    intent: List training sessions
+    question: What training sessions are scheduled?
+  - id: getTrainingSessionById
+    intent: Get a training session
+    question: How do I look up one training session by id?
+  - id: getCourseByIdTrainingSessions
+    intent: List a course's training sessions
+    question: Which training sessions belong to a course?
+  - id: getTrainingSessionByIdUsers
+    intent: List users in a training session
+    question: Who is enrolled in a training session?
+  phrasing_ops: 4
   slug: epignosis-talentlms-efront-talentcards-training-session-api
 - baseURL: https://samples.talentlms.com/api/v1/
   baseurl_source: declared
   description: The User API from Epignosis (TalentLMS, eFront, TalentCards) — 10 operation(s) for user.
   name: Epignosis (TalentLMS, eFront, TalentCards) User API
+  phrasing_intents:
+  - id: getUsers
+    intent: List all users
+    question: Who are all the users in the system?
+  - id: getLogoutByLoginName
+    intent: Log out a user by login
+    question: How do I log out a user by their login name?
+  - id: getCourseUserStatusByCourseId},{UserId
+    intent: Get a user's status in a course
+    question: What is a particular user's status in a course?
+  - id: postCourseUserStatusByCourseId},{UserId
+    intent: Set a user's score or status in a course
+    question: How do I record a learner's score in a course?
+  - id: getUserById
+    intent: Get a user
+    question: What are the details of one user?
+  - id: putUserById
+    intent: Update a user's profile
+    question: How do I change a user's email or password?
+  - id: getUsersByEMailAddress
+    intent: Find users by email
+    question: Which users have a given email address?
+  - id: postCourseUserStatus
+    intent: Record a user's score or status in a course
+    question: How do I record a student's final score in a course?
+  phrasing_ops: 12
   slug: epignosis-talentlms-efront-talentcards-user-api
 - baseURL: https://samples.talentlms.com/api/v1/
   baseurl_source: declared
   description: The User Type API from Epignosis (TalentLMS, eFront, TalentCards) — 2 operation(s) for user type.
   name: Epignosis (TalentLMS, eFront, TalentCards) User Type API
+  phrasing_intents:
+  - id: getUserTypes
+    intent: List user types
+    question: What user types are available for roles and permissions?
+  - id: getUserTypeById
+    intent: Get a user type
+    question: What are the details of a specific user type?
+  phrasing_ops: 2
   slug: epignosis-talentlms-efront-talentcards-user-type-api
 artifact_total: 45
 collections:
@@ -398,7 +568,7 @@ plans:
 - name: Epignosis (TalentLMS, eFront, TalentCards) Price Estimates
   plan_count: 0
   slug: epignosis-talentlms-efront-talentcards-price-estimates
-random_paper: 19
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: Epignosis (TalentLMS, eFront, TalentCards) Talentlms Rate Limits
@@ -418,7 +588,7 @@ rules:
   slug: epignosis-talentlms-efront-talentcards-rules
 score:
   band: strong
-  composite: 58.4
+  composite: 57.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -433,9 +603,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.57
+    base: 55.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.4
+    uncapped: 57.5
   coverage:
     artifact_dirs: 38
     catalog_earned: 56.5
@@ -443,12 +613,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.9
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
     contract_quality: 54.0
-    developer_ergonomics: 41.1
+    developer_ergonomics: 36.6
     discoverability: 73.2
     operational_transparency: 28.6
   previous_composite: 58.4
@@ -468,8 +638,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

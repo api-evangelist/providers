@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.6
-  scored_at: '2026-11-28'
+  score: 49.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Bankstatemently API for converting bank statement PDFs to structured data.
@@ -205,6 +207,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/bankstatemently-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/bankstatemently/plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://bankstatemently.com/.well-known/agent-skills/index.json
 created: '2026-11-02'
 description: Bank statement converter with 99.9% accuracy, backed by an open-source benchmark. Convert PDFs to CSV, Excel, QuickBooks, or Xero. JSON via a REST API. Bankstatemently offers a dual‑engine processing system (deterministic rules + AI validation) delivering near‑perfect extraction for accountants, bookkeepers, and financial professionals.
 image: https://bankstatemently.com/favicons/favicon_256x256.png
@@ -220,19 +230,19 @@ network: true
 overview: 'Bankstatemently publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including API V1 API, and 1 more. Tagged areas include Finance, Banking, Data Conversion, and Software-as-a-Service.
 
 
-  Bankstatemently''s developer surface includes authentication, support, API reference, pricing, documentation, engineering blog, and 25 more developer resources.'
+  Bankstatemently''s developer surface includes authentication, support, API reference, pricing, documentation, engineering blog, and 27 more developer resources.'
 plans:
 - name: Bankstatemently Plans Pricing
   plan_count: 4
   slug: bankstatemently-com-plans-pricing
-random_paper: 10
+random_paper: 26
 rate_limits:
 - limit_count: 3
   name: Bankstatemently Rate Limits
   slug: bankstatemently-com-rate-limits
 score:
   band: developing
-  composite: 41.8
+  composite: 41.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -247,9 +257,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.54
+    base: 42.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.85
+    uncapped: 41.63
   coverage:
     artifact_dirs: 24
     catalog_earned: 56.0
@@ -257,12 +267,12 @@ score:
     catalog_gap: 59.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 63.8
     contract_governance: 0.0
     contract_quality: 28.6
-    developer_ergonomics: 46.9
+    developer_ergonomics: 45.8
     discoverability: 76.7
     operational_transparency: 42.9
   previous_composite: 41.8
@@ -275,8 +285,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 20.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

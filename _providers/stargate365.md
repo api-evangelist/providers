@@ -11,6 +11,6 @@ layout: provider
 name: stargate365
 nav: Providers
 network: true
-random_paper: 3
+random_paper: 9
 slug: stargate365
 ---

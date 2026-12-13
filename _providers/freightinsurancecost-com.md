@@ -31,6 +31,11 @@ apis:
   slug: freightinsurancecost-com-mcp-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/freightinsurancecost-com/capabilities/freightinsurancecost-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/freightinsurancecost-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/freightinsurancecost-com/agentic-access/freightinsurancecost-com-agentic-access.yml
   title: ''
@@ -140,8 +145,8 @@ overview: 'freightinsurancecost-com publishes 1 API contract, indexed on the [AP
   The freightinsurancecost-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  freightinsurancecost-com''s developer surface includes authentication and 18 more developer resources.'
-random_paper: 22
+  freightinsurancecost-com''s developer surface includes authentication and 19 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -155,6 +160,7 @@ rules:
     info: 4
     warn: 1
   slug: freightinsurancecost-com-rules
+screenshot: https://apis.io/screenshots/freightinsurancecost-com/freightinsurancecost-com-2026-12-08T210823.png
 security:
 - kind: authentication
   name: freightinsurancecost-com Authentication

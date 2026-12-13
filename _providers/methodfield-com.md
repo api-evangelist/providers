@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.6
-  scored_at: '2026-11-28'
+  score: 38.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 1
@@ -88,6 +90,11 @@ apis:
   slug: methodfield-com-requests-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/methodfield-com/capabilities/methodfield-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/methodfield-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/methodfield-com/agentic-access/methodfield-com-agentic-access.yml
   title: ''
@@ -214,8 +221,8 @@ overview: 'Methodfield publishes 1 API contract, indexed on the [APIs.io](https:
   The Methodfield catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Methodfield''s developer surface includes support, documentation, authentication, API reference, and 20 more developer resources.'
-random_paper: 13
+  Methodfield''s developer surface includes support, documentation, authentication, API reference, and 21 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -231,7 +238,7 @@ rules:
   slug: methodfield-com-rules
 score:
   band: thin
-  composite: 36.1
+  composite: 35.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -246,22 +253,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.17
+    base: 36.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.1
+    uncapped: 35.94
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
     contract_quality: 48.2
-    developer_ergonomics: 35.1
+    developer_ergonomics: 34.3
     discoverability: 76.8
     operational_transparency: 9.5
   needs_work:
@@ -287,12 +294,13 @@ score:
     regime: Education & Research
     regime_id: education
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/methodfield-com/methodfield-com-2026-12-08T230943.png
 security:
 - kind: authentication
   name: Methodfield Authentication

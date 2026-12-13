@@ -31,7 +31,7 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: verified
+    event_surface_described: true
     idempotency: false
     markdown_negotiation: true
     mcp_server: verified
@@ -44,11 +44,10 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 56.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -65,98 +64,36 @@ apis:
   baseurl_source: declared
   description: The Bulk Email API from MailerSend — 2 operation(s) for bulk email.
   name: MailerSend Bulk Email API
-  phrasing_intents:
-  - id: sendBulkEmail
-    intent: Send a bulk email
-    question: How do I send a batch of up to 500 emails in one request?
-  - id: getBulkEmailStatus
-    intent: Check a bulk email send status
-    question: Has my bulk email send finished?
-  phrasing_ops: 2
   slug: mailersend-bulk-email-api
 - baseURL: https://api.mailersend.com/v1
   baseurl_source: declared
   description: The Domains API from MailerSend — 2 operation(s) for domains.
   name: MailerSend Domains API
-  phrasing_intents:
-  - id: listDomains
-    intent: List sending domains
-    question: Which domains have I added for sending emails?
-  - id: addDomain
-    intent: Add a sending domain
-    question: How do I add a new domain for sending emails?
-  - id: getDomain
-    intent: Get a sending domain
-    question: What are the settings of one domain?
-  phrasing_ops: 3
   slug: mailersend-domains-api
 - baseURL: https://api.mailersend.com/v1
   baseurl_source: declared
   description: The Email API from MailerSend — 1 operation(s) for email.
   name: MailerSend Email API
-  phrasing_intents:
-  - id: sendEmail
-    intent: Send a transactional email
-    question: How do I send a single transactional email to a recipient?
-  phrasing_ops: 1
   slug: mailersend-email-api
 - baseURL: https://api.mailersend.com/v1
   baseurl_source: declared
   description: The Messages API from MailerSend — 2 operation(s) for messages.
   name: MailerSend Messages API
-  phrasing_intents:
-  - id: listMessages
-    intent: List sent messages
-    question: Which messages have I sent through MailerSend?
-  - id: getMessage
-    intent: Get a sent message
-    question: How do I look up one sent message by its ID?
-  phrasing_ops: 2
   slug: mailersend-messages-api
 - baseURL: https://api.mailersend.com/v1
   baseurl_source: declared
   description: The Sender Identities API from MailerSend — 1 operation(s) for sender identities.
   name: MailerSend Sender Identities API
-  phrasing_intents:
-  - id: listIdentities
-    intent: List sender identities
-    question: Which sender identities have I set up for sending emails?
-  - id: createIdentity
-    intent: Create a sender identity
-    question: How do I add a new sender identity for sending emails?
-  phrasing_ops: 2
   slug: mailersend-sender-identities-api
 - baseURL: https://api.mailersend.com/v1
   baseurl_source: declared
   description: The Templates API from MailerSend — 2 operation(s) for templates.
   name: MailerSend Templates API
-  phrasing_intents:
-  - id: listTemplates
-    intent: List email templates
-    question: What email templates do I have in MailerSend?
-  - id: getTemplate
-    intent: Get an email template
-    question: How do I fetch one email template by its ID?
-  - id: deleteTemplate
-    intent: Delete an email template
-    question: How do I delete an email template?
-  phrasing_ops: 3
   slug: mailersend-templates-api
 - baseURL: https://api.mailersend.com/v1
   baseurl_source: declared
   description: The Webhooks API from MailerSend — 2 operation(s) for webhooks.
   name: MailerSend Webhooks API
-  phrasing_intents:
-  - id: listWebhooks
-    intent: List webhooks
-    question: Which webhooks are set up on my MailerSend account?
-  - id: createWebhook
-    intent: Create a webhook
-    question: How do I send MailerSend events to my own URL?
-  - id: deleteWebhook
-    intent: Delete a webhook
-    question: How do I remove a webhook I no longer need?
-  phrasing_ops: 3
   slug: mailersend-webhooks-api
 artifact_total: 28
 asyncapis:
@@ -189,11 +126,6 @@ collections:
   name: MailerSend API
   slug: open-mailersend
 common:
-- group: other
-  href: https://artifacts.apis.io/mailersend/capabilities/mailersend-capability-edges.yml
-  title: ''
-  type: CapabilityMap
-  url: capabilities/mailersend-capability-edges.yml
 - group: company
   title: ''
   type: Blog
@@ -377,13 +309,13 @@ modified: '2026-10-06'
 name: MailerSend
 nav: Providers
 network: true
-overview: 'MailerSend publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Bulk Email API, Domains API, Email API, and 5 more. Tagged areas include Email, Transactional Email, SMTP, Marketing, and Communications.
+overview: 'MailerSend publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bulk Email API, Domains API, Email API, and 5 more. Tagged areas include Email, Transactional Email, SMTP, Marketing, and Communications.
 
 
   The MailerSend catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  MailerSend''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, pricing, and 29 more developer resources.'
+  MailerSend''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, pricing, and 28 more developer resources.'
 plans:
 - name: MailerSend Plans Pricing
   plan_count: 9
@@ -391,7 +323,7 @@ plans:
 - name: MailerSend Price Estimates
   plan_count: 0
   slug: mailersend-price-estimates
-random_paper: 20
+random_paper: 24
 rate_limits:
 - limit_count: 5
   name: MailerSend Rate Limits
@@ -416,7 +348,7 @@ scopes:
   summary_line: 30 scopes
 score:
   band: strong
-  composite: 58.0
+  composite: 57.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -431,11 +363,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.73
+    base: 57.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.97
+    uncapped: 57.52
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 32
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -445,11 +377,11 @@ score:
   facets:
     access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 55.8
+    contract_quality: 54.0
     developer_ergonomics: 78.6
     discoverability: 75.0
     operational_transparency: 59.5
-  previous_composite: 58.0
+  previous_composite: 57.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -466,8 +398,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 26.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

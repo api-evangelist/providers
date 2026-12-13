@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -82,7 +84,7 @@ apis:
   description: Track metadata, streaming, and download URL generation
   name: Qobuz Tracks API
   slug: qobuz-tracks-api
-artifact_total: 34
+artifact_total: 47
 collections:
 - collection_type: postman
   name: Qobuz Music Albums API
@@ -121,6 +123,66 @@ collections:
   name: Qobuz Music Albums Tracks API
   slug: open-qobuz-tracks-api
 common:
+- group: design
+  href: https://artifacts.apis.io/qobuz/rules/qobuz-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/qobuz-rules.yml
+- group: design
+  href: https://artifacts.apis.io/qobuz/rules/qobuz-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/qobuz-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/qobuz/json-ld/qobuz-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/qobuz-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/qobuz/vocabulary/qobuz-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/qobuz-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/qobuz/data-model/qobuz-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/qobuz-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/qobuz/errors/qobuz-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/qobuz-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/qobuz/conformance/qobuz-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/qobuz-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/qobuz/hosts/qobuz-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/qobuz-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/qobuz/integrations/qobuz-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/qobuz-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/qobuz/vendors/qobuz-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/qobuz-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/qobuz/packages/qobuz-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/qobuz-packages.yml
+- group: build
+  href: https://artifacts.apis.io/qobuz/packages/qobuz-packages.yml
+  title: ''
+  type: Packages
+  url: packages/qobuz-packages.yml
 - group: company
   title: ''
   type: Website
@@ -265,6 +327,42 @@ json_schemas:
 - name: FileUrl
   property_count: 8
   slug: file-url
+- name: AlbumList
+  property_count: 4
+  slug: qobuz-album-list
+- name: Album
+  property_count: 38
+  slug: qobuz-album
+- name: ArtistList
+  property_count: 4
+  slug: qobuz-artist-list
+- name: Artist
+  property_count: 12
+  slug: qobuz-artist
+- name: FileUrl
+  property_count: 8
+  slug: qobuz-file-url
+- name: LoginResponse
+  property_count: 2
+  slug: qobuz-login-response
+- name: PlaylistList
+  property_count: 4
+  slug: qobuz-playlist-list
+- name: Playlist
+  property_count: 22
+  slug: qobuz-playlist
+- name: SearchResults
+  property_count: 5
+  slug: qobuz-search-results
+- name: TrackList
+  property_count: 4
+  slug: qobuz-track-list
+- name: Track
+  property_count: 28
+  slug: qobuz-track
+- name: UserFavorites
+  property_count: 3
+  slug: qobuz-user-favorites
 - name: Track
   property_count: 27
   slug: track
@@ -281,15 +379,15 @@ network: true
 overview: 'Qobuz publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Albums API, Artists API, Authentication API, and 3 more. Tagged areas include Music Streaming, Hi-Res Audio, FLAC, Lossless Audio, and Music Downloads.
 
 
-  The Qobuz catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Qobuz catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Qobuz''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, GitHub presence, and 18 more developer resources.'
+  Qobuz''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, GitHub presence, and 30 more developer resources.'
 plans:
 - name: Qobuz Plans Pricing
   plan_count: 6
   slug: qobuz-plans-pricing
-random_paper: 15
+random_paper: 1
 rate_limits:
 - limit_count: 4
   name: Qobuz Rate Limits
@@ -306,9 +404,21 @@ rules:
     info: 1
     warn: 4
   slug: qobuz-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 115
+  extends:
+  - spectral:oas
+  name: Qobuz API Rules
+  rule_count: 74
+  severity_counts:
+    error: 71
+    hint: 0
+    info: 1
+    warn: 2
+  slug: qobuz-rules
 score:
   band: developing
-  composite: 42.9
+  composite: 48.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -317,22 +427,22 @@ score:
       mean: 15.1
       score: 14.7
       weight: 0.15
-    base: 42.99
+    base: 48.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.93
+    uncapped: 48.46
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 57.3
+    artifact_dirs: 36
+    catalog_earned: 72.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.8
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.6
   facets:
     access_clarity: 42.6
-    contract_governance: 9.8
-    contract_quality: 65.5
-    developer_ergonomics: 34.5
+    contract_governance: 31.8
+    contract_quality: 72.1
+    developer_ergonomics: 40.7
     discoverability: 66.1
     operational_transparency: 26.2
   jurisdiction:
@@ -346,20 +456,22 @@ score:
   previous_composite: 42.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

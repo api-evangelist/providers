@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: OAuth-protected Model Context Protocol server exposing Numeric's close-automation toolkit to AI agents. Streamable-HTTP MCP endpoint at api.numeric.io/mcp, guarded by OAuth 2.0 / OIDC (auth.numeric.io
@@ -146,6 +148,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/numeric-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/numeric-io/mcp-community
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/numeric-io/the-data-relay
 created: '2026-07-17'
 description: Numeric is an AI close-automation platform that unifies close management, financial reporting, and cash operations for complex, high-volume accounting teams (customers include Brex, Plaid, and Stash). Its products span close checklists and account reconciliation, cash matching and journal-entry automation with bank integrations, and an analytics suite for flux/variance analysis and CFO-ready reporting. Numeric's programmable surface is an OAuth 2.0 / OIDC-protected Model Context Protocol (MCP) server at api.numeric.io/mcp, paired with a published library of Claude Agent Skills ("Numeric Toolkit") that automate month-end close, accruals, reconciliation, audit evidence export, and board-ready reporting. Backed by IVP and Menlo Ventures.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/numeric.png
@@ -161,8 +171,8 @@ network: true
 overview: 'Numeric is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Accounting, Financial Close, and Reconciliation.
 
 
-  Numeric''s developer surface includes documentation, engineering blog, pricing, authentication, and 17 more developer resources.'
-random_paper: 1
+  Numeric''s developer surface includes documentation, engineering blog, pricing, authentication, and 19 more developer resources.'
+random_paper: 27
 scopes:
 - name: Numeric Scopes
   scope_count: 4
@@ -170,7 +180,7 @@ scopes:
   summary_line: 4 scopes · authorizationCode/deviceCode
 score:
   band: thin
-  composite: 28.3
+  composite: 28.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -179,9 +189,9 @@ score:
       mean: 15.1
       score: 28.4
       weight: 0.15
-    base: 26.29
+    base: 26.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.28
+    uncapped: 28.12
   coverage:
     artifact_dirs: 17
     catalog_earned: 37.0
@@ -189,12 +199,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 31.0
+    developer_ergonomics: 30.2
     discoverability: 75.0
     operational_transparency: 4.8
   previous_composite: 28.3
@@ -208,8 +218,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

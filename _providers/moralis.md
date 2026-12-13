@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,23 +11,25 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
@@ -36,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-28'
+  score: 30.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -55,6 +58,9 @@ agentic_access:
   summary_line: 154 operations · 9 acting
 api_count: 1
 apis:
+- description: REST API for EVM blockchain data (accounts, NFTs, tokens, transactions, etc.).
+  name: Moralis EVM Data API
+  slug: data-api
 - description: REST API for Solana on-chain data (accounts, NFTs, tokens, transactions).
   name: Moralis Solana API
   slug: solana-api
@@ -530,7 +536,7 @@ apis:
     question: On which blockchains has a wallet been active?
   phrasing_ops: 13
   slug: moralis-wallets-api
-artifact_total: 63
+artifact_total: 130
 collections:
 - collection_type: open
   name: EVM Balance API
@@ -611,6 +617,131 @@ collections:
   name: EVM Balance Wallets API
   slug: open-moralis-wallets-api
 common:
+- group: start
+  title: ''
+  type: SignUp
+  url: https://admin.moralis.com/register
+- group: design
+  href: https://artifacts.apis.io/moralis/rules/moralis-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/moralis-rules.yml
+- group: design
+  href: https://artifacts.apis.io/moralis/json-ld/moralis-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/moralis-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/moralis/vocabulary/moralis-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/moralis-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/moralis/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/moralis/data-model/moralis-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/moralis-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/moralis/conventions/moralis-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/moralis-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://moralis.com/security/
+- group: design
+  href: https://artifacts.apis.io/moralis/errors/moralis-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/moralis-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/moralis/conformance/moralis-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/moralis-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/moralis/overlays/moralis-balance-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/moralis-balance-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/moralis/llms/moralis-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/moralis-llms.txt
+- group: other
+  href: https://artifacts.apis.io/moralis/a2a/moralis-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/moralis-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/moralis/well-known/moralis-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/moralis-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/moralis/hosts/moralis-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/moralis-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/moralis/integrations/moralis-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/moralis-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/moralis/vendors/moralis-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/moralis-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/moralis/packages/moralis-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/moralis-packages.yml
+- group: build
+  href: https://artifacts.apis.io/moralis/packages/moralis-packages.yml
+  title: ''
+  type: Packages
+  url: packages/moralis-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://moralis.com/terms/
+- group: operate
+  title: ''
+  type: Support
+  url: https://moralis.com/contact-support/
+- group: auth
+  title: ''
+  type: Security
+  url: https://moralis.com/security/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://moralis.com/privacy-policy/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://moralis.com/pricing/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.moralis.com/changelog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.moralis.com/get-started/quickstart-guides
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.moralis.com/
 - group: other
   href: https://artifacts.apis.io/moralis/capabilities/moralis-capability-edges.yml
   title: ''
@@ -636,10 +767,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/moralis-authentication.yml
-- group: build
-  title: ''
-  type: GitHubOrganization
-  url: https://github.com/MoralisWeb3
 - group: company
   title: ''
   type: Blog
@@ -676,6 +803,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/moralis-compliance.yml
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.moralis.com/
 created: '2026-05-08'
 description: Moralis is a Web3 data platform offering REST-based Data APIs for EVM and Solana chains, real-time Streams (webhooks), Datashare exports, and an enterprise Data Indexer. Supports 30+ chains for wallets, analytics, automation, and data pipelines.
 finops:
@@ -687,23 +818,209 @@ finops:
   slug: moralis-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/moralis.png
+json_schemas:
+- name: blockDate
+  property_count: 6
+  slug: moralis-block-date
+- name: block
+  property_count: 19
+  slug: moralis-block
+- name: blockTransaction
+  property_count: 25
+  slug: moralis-block-transaction
+- name: blockTransactionVerbose
+  property_count: 26
+  slug: moralis-block-transaction-verbose
+- name: bondingTokensByExchangeResponse
+  property_count: 5
+  slug: moralis-bonding-tokens-by-exchange-response
+- name: categoryCollection
+  property_count: 3
+  slug: moralis-category-collection
+- name: chainListWithSolana
+  property_count: 0
+  slug: moralis-chain-list-with-solana
+- name: contractFloorPrice
+  property_count: 6
+  slug: moralis-contract-floor-price
+- name: ContractsReviewDto
+  property_count: 1
+  slug: moralis-contracts-review-dto
+- name: discoveryTokenLinks
+  property_count: 13
+  slug: moralis-discovery-token-links
+- name: discoveryToken
+  property_count: 25
+  slug: moralis-discovery-token
+- name: discoveryTokens
+  property_count: 0
+  slug: moralis-discovery-tokens
+- name: endpointWeights
+  property_count: 4
+  slug: moralis-endpoint-weights
+- name: ens
+  property_count: 1
+  slug: moralis-ens
+- name: entitiesWithTotalAddressCollection
+  property_count: 3
+  slug: moralis-entities-with-total-address-collection
+- name: entityModelWithAddress
+  property_count: 9
+  slug: moralis-entity-model-with-address
+- name: erc20Categories
+  property_count: 1
+  slug: moralis-erc20-categories
+- name: erc20Metadata
+  property_count: 21
+  slug: moralis-erc20-metadata
+- name: erc20Price
+  property_count: 20
+  slug: moralis-erc20-price
+- name: erc20TokenBalance
+  property_count: 9
+  slug: moralis-erc20-token-balance
+- name: erc20TokenOwnerCollection
+  property_count: 5
+  slug: moralis-erc20-token-owner-collection
+- name: erc20TransactionCollection
+  property_count: 4
+  slug: moralis-erc20-transaction-collection
+- name: GetMultipleNftsDto
+  property_count: 3
+  slug: moralis-get-multiple-nfts-dto
+- name: GetMultipleTokenPricesDto
+  property_count: 1
+  slug: moralis-get-multiple-token-prices-dto
+- name: graduatedTokensByExchangeResponse
+  property_count: 5
+  slug: moralis-graduated-tokens-by-exchange-response
+- name: historicalContractFloorResponse
+  property_count: 4
+  slug: moralis-historical-contract-floor-response
+- name: marketDataERC20Token
+  property_count: 0
+  slug: moralis-market-data-erc20-token
+- name: marketDataERC20TokensByPriceMovers
+  property_count: 2
+  slug: moralis-market-data-erc20-tokens-by-price-movers
+- name: marketDataHottestNFTCollectionByTradingVolume
+  property_count: 0
+  slug: moralis-market-data-hottest-nftcollection-by-trading-volume
+- name: marketDataTopCryptoCurrenciesByMarketCap
+  property_count: 0
+  slug: moralis-market-data-top-crypto-currencies-by-market-cap
+- name: marketDataTopNFTCollectionByMarketCap
+  property_count: 0
+  slug: moralis-market-data-top-nftcollection-by-market-cap
+- name: metadataResync
+  property_count: 1
+  slug: moralis-metadata-resync
+- name: nativeBalance
+  property_count: 1
+  slug: moralis-native-balance
+- name: nativeBalances
+  property_count: 0
+  slug: moralis-native-balances
+- name: newTokensByExchangeResponse
+  property_count: 5
+  slug: moralis-new-tokens-by-exchange-response
+- name: nftCollection
+  property_count: 4
+  slug: moralis-nft-collection
+- name: nftCollectionStat
+  property_count: 3
+  slug: moralis-nft-collection-stat
+- name: nftContractMetadata
+  property_count: 20
+  slug: moralis-nft-contract-metadata
+- name: nftOwnerCollection
+  property_count: 5
+  slug: moralis-nft-owner-collection
+- name: nftOwner
+  property_count: 25
+  slug: moralis-nft-owner
+- name: nft
+  property_count: 27
+  slug: moralis-nft
+- name: nftTransferCollection
+  property_count: 6
+  slug: moralis-nft-transfer-collection
+- name: nftWalletCollections
+  property_count: 5
+  slug: moralis-nft-wallet-collections
+- name: pairStatsResponse
+  property_count: 23
+  slug: moralis-pair-stats-response
+- name: reservesCollection
+  property_count: 3
+  slug: moralis-reserves-collection
+- name: resolve
+  property_count: 1
+  slug: moralis-resolve
+- name: RunContractDto
+  property_count: 2
+  slug: moralis-run-contract-dto
+- name: searchEntitiesResponseCollection
+  property_count: 3
+  slug: moralis-search-entities-response-collection
+- name: soldPrice
+  property_count: 6
+  slug: moralis-sold-price
+- name: tokenExplorerMetrics
+  property_count: 0
+  slug: moralis-token-explorer-metrics
+- name: tokenExplorerTimeFrames
+  property_count: 0
+  slug: moralis-token-explorer-time-frames
+- name: tokenFloorPrice
+  property_count: 7
+  slug: moralis-token-floor-price
+- name: tradeCollection
+  property_count: 4
+  slug: moralis-trade-collection
+- name: traitCollection
+  property_count: 4
+  slug: moralis-trait-collection
+- name: transactionCollection
+  property_count: 4
+  slug: moralis-transaction-collection
+- name: transactionCollectionVerbose
+  property_count: 4
+  slug: moralis-transaction-collection-verbose
+- name: uniqueOwnersByCollection
+  property_count: 4
+  slug: moralis-unique-owners-by-collection
+- name: unstoppableDomain
+  property_count: 1
+  slug: moralis-unstoppable-domain
+- name: WalletInsightResponse
+  property_count: 27
+  slug: moralis-wallet-insight-response
+- name: web3version
+  property_count: 1
+  slug: moralis-web3version
+jsonld:
+- class_count: 120
+  name: Moralis Context
+  property_count: 361
+  slug: moralis-context
 layout: provider
 modified: '2026-05-08'
 name: Moralis
 nav: Providers
 network: true
-overview: 'Moralis publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Balance API, Block API, Categories API, and 26 more. Tagged areas include Web3, Blockchain, Data API, Streams, and Indexing.
+overview: 'Moralis publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Balance API, Block API, Categories API, and 27 more. Tagged areas include Web3, Blockchain, Data API, Streams, and Indexing.
 
 
-  The Moralis catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Moralis catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Moralis'' developer surface includes authentication, engineering blog, and 12 more developer resources.'
+  Moralis'' developer surface includes signup flow, support, pricing, changelog, getting-started guide, documentation, authentication, and 34 more developer resources.'
 plans:
 - name: Moralis Plans Pricing
   plan_count: 5
   slug: moralis-plans-pricing
-random_paper: 5
+random_paper: 3
 rate_limits:
 - limit_count: 4
   name: Moralis Rate Limits
@@ -722,15 +1039,15 @@ rules:
     warn: 12
   slug: moralis-rules
 score:
-  band: thin
-  composite: 30.5
+  band: strong
+  composite: 58.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: 2.14
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 29.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -738,41 +1055,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.88
+    base: 57.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.53
+    uncapped: 58.58
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 47.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    artifact_dirs: 35
+    catalog_earned: 77.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 28.1
   facets:
-    access_clarity: 17.0
-    contract_governance: 13.6
-    contract_quality: 52.9
-    developer_ergonomics: 23.8
+    access_clarity: 59.6
+    contract_governance: 22.0
+    contract_quality: 67.7
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 11.9
+    operational_transparency: 52.4
   previous_composite: 30.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 25
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 29.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -790,6 +1110,18 @@ security:
   name: Moralis Trust Center
   slug: moralis-trust-center
   summary_line: SOC 2, ISO 27001
+skill_count: 5
+skills:
+- name: moralis-discovery-top-gainers-details
+  slug: moralis-discovery-top-gainers-details
+- name: moralis-get-collections
+  slug: moralis-get-collections
+- name: moralis-get-market-data
+  slug: moralis-get-market-data
+- name: moralis-nft-wallet-collection
+  slug: moralis-nft-wallet-collection
+- name: moralis-token-price-and-metadata
+  slug: moralis-token-price-and-metadata
 slug: moralis
 tags:
 - Web3

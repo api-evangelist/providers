@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Remote Model Context Protocol endpoint on Ivalua's portal host, advertised by an OAuth 2.0 Protected Resource Metadata document; requires OAuth 2.0 authorization against portal.ivalua.com/oauth2 and r
@@ -284,7 +286,7 @@ plans:
 - name: Ivalua Plans Pricing
   plan_count: 1
   slug: ivalua-plans-pricing
-random_paper: 18
+random_paper: 26
 rate_limits:
 - limit_count: 3
   name: Ivalua Rate Limits
@@ -296,18 +298,18 @@ scopes:
   summary_line: 1 scope
 score:
   band: thin
-  composite: 38.3
+  composite: 34.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 3.77
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 40.2
       weight: 0.15
-    base: 33.79
+    base: 31.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.29
+    uncapped: 34.85
   coverage:
     artifact_dirs: 23
     catalog_earned: 50.0
@@ -315,12 +317,12 @@ score:
     catalog_gap: 65.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.4
   facets:
-    access_clarity: 61.7
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 12.7
-    developer_ergonomics: 33.3
+    developer_ergonomics: 32.6
     discoverability: 88.3
     operational_transparency: 21.4
   previous_composite: 38.3
@@ -331,9 +333,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 40.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

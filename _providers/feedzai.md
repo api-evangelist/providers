@@ -13,10 +13,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
+  score: 1.9
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 3
 common:
@@ -154,6 +156,10 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/feedzai-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/feedzai/building-agents-with-crewai-and-mcp
 created: '2026-07-17'
 description: Feedzai is an AI-native, end-to-end financial crime prevention platform — the self-described "world's first RiskOps platform" — used by leading financial institutions to stop fraud, scams, and money laundering across the customer lifecycle. Its RiskOps platform unifies data, machine-learning models, real-time decisioning, case management, and reporting to cover account opening, transaction fraud, account takeover, scam prevention, KYC/CDD, AML transaction monitoring, and watchlist/sanctions screening. Feedzai protects over 900 million consumers and scores trillions of dollars of transactions, covering roughly 45% of US debit card activity. Its product APIs are delivered to enterprise customers through a contract/NDA-gated documentation portal; publicly it ships open-source model integration (OpenML) and developer tooling libraries, an RFC 9116 security.txt, an llms.txt, and a public status page.
 image: https://logo.clearbit.com/feedzai.com
@@ -165,11 +171,11 @@ network: true
 overview: 'Feedzai is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fraud Prevention, Financial Crime, Risk Management, and AML.
 
 
-  Feedzai''s developer surface includes documentation, support, engineering blog, and 21 more developer resources.'
+  Feedzai''s developer surface includes documentation, support, engineering blog, and 22 more developer resources.'
 random_paper: 0
 score:
-  band: emerging
-  composite: 26.0
+  band: thin
+  composite: 27.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -178,9 +184,9 @@ score:
       mean: 20.4
       score: 22.2
       weight: 0.15
-    base: 25.76
+    base: 26.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.03
+    uncapped: 27.13
   coverage:
     artifact_dirs: 13
     catalog_earned: 27.0
@@ -188,12 +194,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 33.3
+    developer_ergonomics: 38.8
     discoverability: 55.4
     operational_transparency: 28.6
   previous_composite: 26.0
@@ -209,8 +215,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 22.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -13,10 +13,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
+  score: 3.2
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 12
 common:
@@ -93,6 +95,14 @@ common:
   title: ''
   type: Blog
   url: https://bootc.dev/rss.xml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/bootc-dev/agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/bootc-dev/gh-agentic-workflows
 created: '2024-01-01'
 description: Bootc is an open source tool that enables transactional, in-place operating system updates using OCI/Docker container images as the source for OS updates. It applies the container layering model to bootable host systems, using standard OCI containers as a transport and delivery format for base operating system updates. The container image includes a Linux kernel, and when deployed the base userspace runs normally with systemd as PID 1. Bootc is a CNCF Sandbox project with a stable CLI and API.
 features:
@@ -155,11 +165,11 @@ network: true
 overview: 'Bootc is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include CNCF, Container Images, Infrastructure, OCI, and Open Source.
 
 
-  Bootc''s developer surface includes documentation, release notes, engineering blog, and 9 more developer resources.'
-random_paper: 15
+  Bootc''s developer surface includes documentation, release notes, engineering blog, and 11 more developer resources.'
+random_paper: 3
 score:
-  band: minimal
-  composite: 10.5
+  band: emerging
+  composite: 11.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -168,9 +178,9 @@ score:
       mean: 15.1
       score: 5.9
       weight: 0.15
-    base: 11.88
+    base: 13.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.5
+    uncapped: 11.68
   coverage:
     artifact_dirs: 6
     catalog_earned: 27.0
@@ -178,12 +188,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 22.6
     discoverability: 48.2
     operational_transparency: 28.6
   previous_composite: 10.5
@@ -194,8 +204,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

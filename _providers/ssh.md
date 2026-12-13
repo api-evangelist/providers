@@ -194,7 +194,7 @@ plans:
 - name: SSH Plans Pricing
   plan_count: 3
   slug: ssh-plans-pricing
-random_paper: 22
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: SSH Rate Limits

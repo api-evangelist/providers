@@ -29,7 +29,7 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: documented
+    event_surface_described: unknown
     idempotency: derived
     markdown_negotiation: na
     mcp_server: verified
@@ -42,11 +42,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.2
-  scored_at: '2026-11-28'
+  score: 45.1
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - baseURL: https://api.mailkite.dev
@@ -55,7 +54,7 @@ apis:
   description: 'mailkite-dev API as documented publicly: 38 operations. Contract generated from the documentation by API Evangelist (2026-10-29); not the provider''s own document.'
   name: mailkite-dev API
   slug: mailkite-dev-api
-artifact_total: 15
+artifact_total: 14
 common:
 - group: agent
   href: https://artifacts.apis.io/mailkite-dev/mcp/mailkite-dev-hosted-mcp.yml
@@ -261,14 +260,6 @@ coverage:
   state: unreadable
 created: '2026-10-29'
 description: MailKite provides an email API platform for developers and teams, offering shared inboxes, agent inboxes, and deliverability tools. It supports integration with various frameworks and languages, includes a self‑hosted open‑source mail server, and offers pricing plans for startups to enterprises. The service emphasizes easy setup, robust deliverability, and a playground for testing email flows.
-finops:
-- has_sources: true
-  method: derived
-  name: mailkite-dev Finops
-  primary_unit: seat
-  service_category: ''
-  slug: mailkite-dev-finops
-  template: false
 image: https://mailkite.dev/og-default.png
 json_schemas:
 - name: GetApiAppPasswordsResponse
@@ -310,7 +301,7 @@ plans:
 - name: mailkite-dev Plans Pricing
   plan_count: 4
   slug: mailkite-dev-plans-pricing
-random_paper: 16
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -326,7 +317,7 @@ rules:
   slug: mailkite-dev-rules
 score:
   band: strong
-  composite: 57.7
+  composite: 56.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -335,21 +326,21 @@ score:
       mean: 15.1
       score: 35.3
       weight: 0.15
-    base: 54.66
+    base: 53.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.69
+    uncapped: 56.88
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 72.8
+    artifact_dirs: 30
+    catalog_earned: 69.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 42.3
+    catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 89.4
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 26.5
+    contract_quality: 28.4
     developer_ergonomics: 66.7
     discoverability: 76.7
     operational_transparency: 50.0
@@ -359,7 +350,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.4
+  previous_composite: 56.9
   provenance:
     conformance: derived
     contracts:
@@ -374,8 +365,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

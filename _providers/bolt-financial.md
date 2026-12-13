@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.9
-  scored_at: '2026-11-28'
+  score: 49.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 41
   human_in_the_loop: 0
@@ -60,36 +62,134 @@ apis:
   baseurl_source: declared
   description: Use the Account endpoint to view and manage customer accounts. Perform actions such as creating an account, updating an address, or adding a payment method. This endpoint is for merchants using the Ac
   name: Bolt Financial Account API
+  phrasing_intents:
+  - id: getAccount
+    intent: Get a shopper's account details
+    question: How do I pre-fill checkout fields with a shopper's saved addresses and payment methods?
+  - id: createAccount
+    intent: Create a Bolt shopping account
+    question: How do I create a Bolt account for a shopper from my backend?
+  - id: updateAccountProfile
+    intent: Update a shopper's profile
+    question: How do I change a shopper's first or last name in their account?
+  - id: addAddress
+    intent: Add an address to a shopper's account
+    question: How do I add a new shipping address to a shopper's account?
+  - id: deleteAddress
+    intent: Delete an address from a shopper's account
+    question: How do I remove an address from a shopper's account?
+  - id: replaceAddress
+    intent: Replace an address in a shopper's account
+    question: How do I replace an address in a shopper's account with a new one?
+  - id: editAddress
+    intent: Edit an existing address in a shopper's account
+    question: How do I change the city or postal code on an address already in a shopper's account?
+  - id: detectAccount
+    intent: Check whether a shopper has a Bolt account
+    question: How do I check if a shopper already has a Bolt account before creating one?
+  phrasing_ops: 16
   slug: bolt-financial-account-api
 - baseURL: https://api.boltapp.com
   baseurl_source: declared
   description: Implement Callback endpoints on your servers to power Bolt experiences. Different Bolt packages require different callbacks to be implemented. Consult your relevant product documentation for a list of
   name: Bolt Financial Callbacks API
+  phrasing_intents:
+  - id: callbackAccountUpsert
+    intent: Create or update a shopper account
+    question: How do I create a shopper account from a callback?
+  phrasing_ops: 1
   slug: bolt-financial-callbacks-api
 - baseURL: https://api.boltapp.com
   baseurl_source: declared
   description: Use this resource to retrieve and set Merchant Callback URLs. Bolt uses these URLs to exchange information with your commerce server. See our related guide [About the Merchant Callback API](https://he
   name: Bolt Financial Configuration API
+  phrasing_intents:
+  - id: getMerchantCallbacks
+    intent: Get a merchant division's callback URLs
+    question: Which URLs does Bolt send payment events to for a division?
+  - id: setMerchantCallbacks
+    intent: Set a merchant division's callback URLs
+    question: How do I tell Bolt where to send payment events for a division?
+  - id: getMerchantIdentifiers
+    intent: Get a merchant division's public ID and publishable key
+    question: What is my Bolt merchant division's public ID and publishable key?
+  phrasing_ops: 3
   slug: bolt-financial-configuration-api
 - baseURL: https://api.boltapp.com
   baseurl_source: declared
   description: Use the Orders API to interact with the customer's cart throughout the checkout process. Pre-checkout, perform actions such as validating inventory, verifying discounts, and calculating taxes. Post-ch
   name: Bolt Financial Orders API
+  phrasing_intents:
+  - id: createOrderToken
+    intent: Create a Bolt order token for checkout
+    question: How do I start a Bolt checkout by creating an order token?
+  - id: trackOrder
+    intent: Send tracking details for a shipment
+    question: How do I tell Bolt the carrier and tracking number for a shipment?
+  - id: ordersCreate
+    intent: Create an order prepared outside Bolt
+    question: Can I create an order that was prepared outside the Bolt checkout?
+  phrasing_ops: 3
   slug: bolt-financial-orders-api
 - baseURL: https://api.boltapp.com
   baseurl_source: declared
   description: Use the Payments API to process credit card and alternative payment methods with Bolt.
   name: Bolt Financial Payments API
+  phrasing_intents:
+  - id: paymentsInitialize
+    intent: Initialize a logged-in shopper's payment
+    question: How do I start a payment for a logged-in shopper?
+  - id: paymentsAction
+    intent: Finalize a logged-in shopper's pending payment
+    question: How does a logged-in shopper confirm a pending payment?
+  - id: guestPaymentsInitialize
+    intent: Initialize a guest shopper's payment
+    question: How do I start a payment for a guest shopper?
+  - id: guestPaymentsAction
+    intent: Finalize a guest shopper's pending payment
+    question: How does a Bolt guest checkout payment get finalized once it's pending?
+  phrasing_ops: 4
   slug: bolt-financial-payments-api
 - baseURL: https://api.boltapp.com
   baseurl_source: declared
   description: '[Statements](/merchants/references/financials/statements/) are available in the Merchant Dashboard for merchants who use Bolt Payments as their processor. Merchants using other processors do not recei'
   name: Bolt Financial Statements API
+  phrasing_intents:
+  - id: getStatements
+    intent: Get a pre-signed URL for a statement file
+    question: How do I download my funding statement for a date?
+  phrasing_ops: 1
   slug: bolt-financial-statements-api
 - baseURL: https://api.boltapp.com
   baseurl_source: declared
   description: 'Use the Subscriptions endpoint to manage merchant-side recurring subscriptions created through Bolt Charge: list and retrieve subscriptions, cancel or pause/unpause them, view generated orders, and co'
   name: Bolt Financial Subscriptions API
+  phrasing_intents:
+  - id: getSubscriptions
+    intent: List a merchant's subscriptions
+    question: Which subscriptions belong to my merchant division?
+  - id: getSubscription
+    intent: Get one subscription
+    question: What are the details of a single subscription?
+  - id: cancelSubscription
+    intent: Cancel a subscription
+    question: How do I cancel a subscription so no further orders are placed?
+  - id: pauseSubscription
+    intent: Pause a subscription
+    question: Can I skip a subscription's next billing cycle?
+  - id: unpauseSubscription
+    intent: Unpause a paused subscription
+    question: How do I resume a subscription after pausing it?
+  - id: getSubscriptionOrders
+    intent: List subscription billing cycles
+    question: Which billing cycles have been placed for my subscriptions?
+  - id: getDunningSettings
+    intent: View a merchant division's dunning settings
+    question: What dunning settings does my merchant division use to recover failed payments?
+  - id: updateDunningSettings
+    intent: Update dunning settings
+    question: How do I change the retry schedule for failed payments?
+  phrasing_ops: 8
   slug: bolt-financial-subscriptions-api
 - baseURL: https://api.boltapp.com
   baseurl_source: declared
@@ -100,21 +200,77 @@ apis:
   baseurl_source: declared
   description: The Tokenizer API from Bolt Financial — 2 operation(s) for tokenizer.
   name: Bolt Financial Tokenizer API
+  phrasing_intents:
+  - id: tokenizerPublicKey
+    intent: Get the public key for tokenizing cards
+    question: Where do I get the public key needed to tokenize a card?
+  - id: tokenizerToken
+    intent: Tokenize a card with the public key
+    question: How do I tokenize a card using the public key?
+  phrasing_ops: 2
   slug: bolt-financial-tokenizer-api
 - baseURL: https://api.boltapp.com
   baseurl_source: declared
   description: Use the Transactions endpoint to authorize payments when the shopper checks out and handle post authorization actions such as captures and refunds. You can use a shopper's existing saved payment infor
   name: Bolt Financial Transactions API
+  phrasing_intents:
+  - id: authorizeTransaction
+    intent: Authorize a card payment
+    question: How do I charge a guest shopper's card without saving it?
+  - id: captureTransaction
+    intent: Capture funds from an authorized transaction
+    question: How do I pull funds from a transaction I authorized earlier?
+  - id: refundTransaction
+    intent: Refund a captured transaction
+    question: How do I issue a refund to a customer?
+  - id: reviewTransaction
+    intent: Approve or reject a transaction manually
+    question: How do I manually approve a transaction that was held for review?
+  - id: voidTransaction
+    intent: Cancel an authorization before capture
+    question: How do I cancel a card authorization that hasn't been captured yet?
+  - id: getTransactionDetails
+    intent: Get full details of a transaction
+    question: What are the full details of a given transaction?
+  - id: updateTransaction
+    intent: Update a transaction after authorization
+    question: How do I update a transaction's metadata after authorization?
+  - id: proxyTransaction
+    intent: Authorize a card through a PSP using TaaS
+    question: Can I pass raw card data through a proxy to my payment processor without touching it?
+  phrasing_ops: 8
   slug: bolt-financial-transactions-api
 - baseURL: https://api.boltapp.com
   baseurl_source: declared
   description: Set up webhooks to notify your backend of events within Bolt. These webhooks can communicate with your OMS or other systems to keep them up to date with Bolt. See our related guide on [Webhooks](https
   name: Bolt Financial Webhooks API
+  phrasing_intents:
+  - id: queryWebhooks
+    intent: List a merchant division's webhooks
+    question: Which Bolt webhooks are configured for my merchant division?
+  - id: createWebhook
+    intent: Create a webhook to receive payment events
+    question: How do I get notified when a payment fails or is captured?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I stop a webhook from sending notifications?
+  - id: getWebhook
+    intent: Get a webhook's configuration
+    question: What URL and events does a specific webhook send to?
+  phrasing_ops: 4
   slug: bolt-financial-webhooks-api
 - baseURL: https://help.boltapp.com/mcp
   baseurl_source: declared
   description: Use this endpoint to retrieve an OAuth token. Use the token to allow your ecommerce server to make calls to the Account endpoint and create a one-click checkout experience for shoppers. See related gu
   name: Bolt Financial O Auth API
+  phrasing_intents:
+  - id: OAuthToken
+    intent: Get an OAuth access token
+    question: How do I exchange an authorization code for an access token?
+  - id: oauthGetToken
+    intent: Get or refresh an OAuth token
+    question: Can I get a new OAuth token or refresh an existing one in one call?
+  phrasing_ops: 2
   slug: bolt-financial-oauth-api
 artifact_total: 33
 asyncapis:
@@ -408,7 +564,7 @@ plans:
 - name: Bolt Financial Plans Pricing
   plan_count: 0
   slug: bolt-financial-plans-pricing
-random_paper: 7
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Bolt Financial Rate Limits
@@ -433,7 +589,7 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: strong
-  composite: 61.7
+  composite: 61.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -448,9 +604,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 56.15
+    base: 55.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.74
+    uncapped: 61.36
   coverage:
     artifact_dirs: 41
     catalog_earned: 44.5
@@ -458,12 +614,12 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 42.6
     contract_governance: 31.8
     contract_quality: 58.9
-    developer_ergonomics: 79.8
+    developer_ergonomics: 77.9
     discoverability: 78.6
     operational_transparency: 40.5
   jurisdiction:
@@ -488,8 +644,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 39.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

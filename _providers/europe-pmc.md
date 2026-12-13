@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -48,19 +50,14 @@ agentic_access:
   operation_count: 2
   slug: europe-pmc-agentic-access
   summary_line: 2 operations
-api_count: 2
+api_count: 1
 apis:
-- baseURL: https://dev.europepmc.org
-  baseurl_source: declared
-  description: Provides RESTful access to articles and grants.
-  name: Europe PMC API
-  slug: europe-pmc-api
 - baseURL: https://dev.europepmc.org
   baseurl_source: declared
   description: The Europepmc API from Europe PMC — 2 operation(s) for europepmc.
   name: Europe PMC Europepmc API
   slug: europe-pmc-europepmc-api
-artifact_total: 5
+artifact_total: 4
 common:
 - group: agent
   href: https://artifacts.apis.io/europe-pmc/agentic-access/europe-pmc-agentic-access.yml
@@ -152,14 +149,14 @@ modified: '2026-10-13'
 name: Europe PMC
 nav: Providers
 network: true
-overview: 'Europe PMC is listed with 2 APIs on the [APIs.io](https://apis.io/) network, including Europepmc API, and 1 more. Tagged areas include Company.
+overview: 'Europe PMC is listed with 1 API on the [APIs.io](https://apis.io/) network: Europepmc API. Tagged areas include Company.
 
 
   The Europe PMC catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Europe PMC''s developer surface includes documentation and 17 more developer resources.'
-random_paper: 7
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 66
@@ -175,7 +172,7 @@ rules:
   slug: europe-pmc-rules
 score:
   band: emerging
-  composite: 22.5
+  composite: 21.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -184,9 +181,9 @@ score:
       mean: 15.1
       score: 8.8
       weight: 0.15
-    base: 23.48
+    base: 22.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.54
+    uncapped: 21.6
   coverage:
     artifact_dirs: 18
     catalog_earned: 30.8
@@ -194,12 +191,12 @@ score:
     catalog_gap: 69.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.9
   facets:
     access_clarity: 26.1
     contract_governance: 22.0
-    contract_quality: 13.8
-    developer_ergonomics: 26.2
+    contract_quality: 14.3
+    developer_ergonomics: 20.9
     discoverability: 44.6
     operational_transparency: 19.0
   jurisdiction:
@@ -223,8 +220,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 8.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -14,6 +14,6 @@ layout: provider
 name: collectable
 nav: Providers
 network: true
-random_paper: 2
+random_paper: 26
 slug: collectable
 ---

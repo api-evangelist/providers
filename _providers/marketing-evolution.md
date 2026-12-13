@@ -38,11 +38,10 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 0
 artifact_total: 4
 common:
@@ -152,7 +151,7 @@ plans:
 - name: Marketing Evolution Plans Pricing
   plan_count: 0
   slug: marketing-evolution-plans-pricing
-random_paper: 2
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Marketing Evolution Rate Limits
@@ -187,15 +186,14 @@ score:
     discoverability: 55.4
     operational_transparency: 14.3
   previous_composite: 17.3
-  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.5
-  scored_at: '2026-11-28'
+  score: 44.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 98
   human_in_the_loop: 0
@@ -1195,6 +1197,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/syllable-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/asksyllable/syllable-cli
 created: '2026-08-05'
 description: Syllable is a Mountain View, California company (founded 2017) that operates an agentic platform for building, deploying and optimizing AI voice, SMS, email, web-chat and WhatsApp agents, with a strong focus on healthcare patient experience and contact-center automation. The Syllable Platform SDK exposes a REST API at api.syllable.cloud covering agents, prompts, tools, services, data sources, channels and channel targets, sessions and transcripts, outbound campaigns and batches, insights workflows, directory, dashboards, incidents, organizations, roles, permissions and users. First-party TypeScript and Python SDKs, a Go CLI, a documentation MCP server and a published A2A agent card make it an unusually agent-forward developer surface.
 finops:
@@ -1221,7 +1227,7 @@ overview: 'Syllable publishes 1 API contract, indexed on the [APIs.io](https://a
   The Syllable catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Syllable''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 38 more developer resources.'
+  Syllable''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 39 more developer resources.'
 plans:
 - name: Syllable Plans Pricing
   plan_count: 12
@@ -1229,7 +1235,7 @@ plans:
 - name: Syllable Price Estimates
   plan_count: 0
   slug: syllable-price-estimates
-random_paper: 24
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -1260,9 +1266,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 67.91
+    base: 67.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.97
+    uncapped: 67.03
   coverage:
     artifact_dirs: 41
     catalog_earned: 56.5
@@ -1275,7 +1281,7 @@ score:
     access_clarity: 93.6
     contract_governance: 31.8
     contract_quality: 63.2
-    developer_ergonomics: 85.7
+    developer_ergonomics: 86.0
     discoverability: 71.7
     operational_transparency: 40.5
   previous_composite: 67.0
@@ -1295,8 +1301,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 18.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

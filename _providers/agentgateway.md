@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-28'
+  score: 26.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 1
@@ -347,6 +349,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/agentgateway-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/agentgateway/website
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://agentgateway.dev/.well-known/agent-skills/index.json
 created: '2026-03-27'
 description: AgentGateway is an open-source, AI-native proxy and gateway for routing, observing, and governing traffic to and from AI agents, LLM providers, and MCP servers. Built on the A2A and MCP protocols, it provides a unified gateway for LLM consumption, MCP tool federation, agent-to-agent communication, security, and observability. AgentGateway supports multi-provider LLM routing across OpenAI, Anthropic, Google Gemini, AWS Bedrock, and Azure OpenAI with built-in RBAC, JWT authentication, rate limiting, and OpenTelemetry integration.
 examples:
@@ -447,12 +457,12 @@ overview: 'AgentGateway publishes 1 API contract, indexed on the [APIs.io](https
   The AgentGateway catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AgentGateway''s developer surface includes API reference, code examples, CLI, authentication, changelog, sandbox, developer portal, and 45 more developer resources.'
+  AgentGateway''s developer surface includes API reference, code examples, CLI, authentication, changelog, sandbox, developer portal, and 47 more developer resources.'
 plans:
 - name: AgentGateway Plans Pricing
   plan_count: 0
   slug: agentgateway-plans-pricing
-random_paper: 7
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: AgentGateway Rate Limits
@@ -471,7 +481,7 @@ rules:
   slug: agentgateway-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 53.5
+  composite: 50.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -481,7 +491,7 @@ score:
       score: 28.2
       weight: 0.15
     - against: base
-      contribution: 2.53
+      contribution: 2.91
       facet: open_source
       score: 75.0
       weight: 0.1
@@ -491,22 +501,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.73
+    base: 45.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.52
+    uncapped: 50.06
   coverage:
     artifact_dirs: 41
-    catalog_earned: 56.2
+    catalog_earned: 51.7
     catalog_earned_first_party: 0.0
-    catalog_gap: 58.9
+    catalog_gap: 63.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.4
   facets:
     access_clarity: 23.4
-    contract_governance: 41.7
+    contract_governance: 28.0
     contract_quality: 53.6
-    developer_ergonomics: 73.2
+    developer_ergonomics: 62.2
     discoverability: 64.3
     operational_transparency: 42.9
   open_source:
@@ -529,8 +539,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

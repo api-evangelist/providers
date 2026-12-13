@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Free · Open access
-  onboarding: open
+  label: Free · Self-serve signup
+  onboarding: self-serve
   pricing: free
-  public: true
+  public: false
   source:
   - plans
   - authentication
@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -63,31 +65,76 @@ apis:
   baseurl_source: declared
   description: The brand catalog — the names foods are sold under, and the `/v1/brands/{id}` handle each `brand_id` points at.
   name: Noms Brands API
+  phrasing_intents:
+  - id: brandsListBrands
+    intent: List food brands
+    question: Which food brands are in the Noms database?
+  - id: brandsGetBrand
+    intent: Get a food brand
+    question: What does a single food brand record contain?
+  phrasing_ops: 2
   slug: noms-brands-api
 - baseURL: https://api.noms.sh/v1
   baseurl_source: declared
   description: The canonical food-group catalog.
   name: Noms Food Groups API
+  phrasing_intents:
+  - id: foodGroupsListFoodGroups
+    intent: List food groups
+    question: What food groups are in the Noms catalog?
+  - id: foodGroupsGetFoodGroup
+    intent: Get a food group
+    question: What does a particular food group code mean?
+  phrasing_ops: 2
   slug: noms-foodgroups-api
 - baseURL: https://api.noms.sh/v1
   baseurl_source: declared
   description: The food catalog. Search, filter, sort, and embed related brand / food-group / nutrient detail via `include=`.
   name: Noms Foods API
+  phrasing_intents:
+  - id: foodsListFoods
+    intent: Browse the food catalog
+    question: What foods are in the Noms catalog?
+  - id: foodsGetFood
+    intent: Get a food by id
+    question: How do I look up one food by its short-id?
+  phrasing_ops: 2
   slug: noms-foods-api
 - baseURL: https://api.noms.sh/v1
   baseurl_source: declared
   description: Read and set your account's market. Free-tier accounts serve one chosen market, shared by every key they own; set it before querying foods (paid plans serve all markets).
   name: Noms Market API
+  phrasing_intents:
+  - id: marketGetMarket
+    intent: Get the account's market selection
+    question: Which market is my account currently set to?
+  - id: marketSetMarket
+    intent: Set the account's market
+    question: How do I change my account's market?
+  phrasing_ops: 2
   slug: noms-market-api
 - baseURL: https://api.noms.sh/v1
   baseurl_source: declared
   description: The canonical nutrient catalog (codes, units, hierarchy).
   name: Noms Nutrients API
+  phrasing_intents:
+  - id: nutrientsListNutrients
+    intent: List nutrients
+    question: Which nutrients are in the food database?
+  - id: nutrientsGetNutrient
+    intent: Get a nutrient
+    question: How do I look up one nutrient by code?
+  phrasing_ops: 2
   slug: noms-nutrients-api
 - baseURL: https://api.noms.sh/v1
   baseurl_source: declared
   description: Your **account's** usage against its quota for the current window — the total across every key you hold, which is what enforcement compares against. Poll it to see where you stand before hitting the l
   name: Noms Usage API
+  phrasing_intents:
+  - id: usageUsage
+    intent: Check current API usage and quota
+    question: How many API requests have I used this window against my quota?
+  phrasing_ops: 1
   slug: noms-usage-api
 artifact_total: 16
 common:
@@ -271,7 +318,7 @@ plans:
 - name: Noms Plans Pricing
   plan_count: 4
   slug: noms-plans-pricing
-random_paper: 3
+random_paper: 25
 rate_limits:
 - limit_count: 5
   name: Noms Rate Limits
@@ -290,15 +337,15 @@ rules:
     warn: 0
   slug: noms-rules
 score:
-  band: strong
-  composite: 58.5
+  band: developing
+  composite: 50.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.82
+      contribution: 1.35
       facet: regulatory
       mean: 12.1
-      score: 24.2
+      score: 21.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -306,22 +353,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.4
+    base: 50.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.51
+    uncapped: 50.82
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 77.0
     catalog_earned_first_party: 24.0
     catalog_gap: 38.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -7.7
   facets:
-    access_clarity: 61.7
+    access_clarity: 48.9
     contract_governance: 19.7
     contract_quality: 77.4
-    developer_ergonomics: 50.0
+    developer_ergonomics: 26.7
     discoverability: 83.9
     operational_transparency: 38.1
   previous_composite: 58.5
@@ -339,10 +386,10 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 24.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 21.1
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 0.0

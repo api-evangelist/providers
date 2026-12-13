@@ -17,13 +17,14 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,7 +39,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
-    pagination_ratio: na
+    oss_agent_tooling: na
+    pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-28'
+  score: 28.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 919
   human_in_the_loop: 0
@@ -78,6 +80,51 @@ apis:
   description: The drives.driveItem API from Microsoft Excel — 711 operation(s) for drives.driveitem.
   name: Microsoft Excel Drives.drive Item API
   slug: microsoft-excel-drives-driveitem-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Operations for managing charts within worksheets.
+  name: Microsoft Excel Charts API
+  slug: microsoft-excel-charts-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Workbook function operations.
+  name: Microsoft Excel Functions API
+  slug: microsoft-excel-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Operations for managing named ranges and values.
+  name: Microsoft Excel Named Items API
+  slug: microsoft-excel-named-items-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Operations for reading and writing cell ranges.
+  name: Microsoft Excel Ranges API
+  slug: microsoft-excel-ranges-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Workbook session management operations.
+  name: Microsoft Excel Sessions API
+  slug: microsoft-excel-sessions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Operations for managing table columns.
+  name: Microsoft Excel Table Columns API
+  slug: microsoft-excel-table-columns-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Operations for managing table row data.
+  name: Microsoft Excel Table Rows API
+  slug: microsoft-excel-table-rows-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Operations for managing tables within worksheets.
+  name: Microsoft Excel Tables API
+  slug: microsoft-excel-tables-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Operations for managing worksheets within a workbook.
+  name: Microsoft Excel Worksheets API
+  slug: microsoft-excel-worksheets-api
 arazzos:
 - description: Resolve a table on a worksheet, confirm its column shape, append a row, and read it back.
   name: Microsoft Excel Append a Row to a Table
@@ -115,7 +162,7 @@ arazzos:
 - description: Create a temporary worksheet, read it, rename and reposition it, then delete it.
   name: Microsoft Excel Scratch Worksheet Lifecycle
   slug: microsoft-excel-worksheet-lifecycle-workflow
-artifact_total: 91
+artifact_total: 100
 collections:
 - collection_type: postman
   name: Microsoft Graph Excel Charts API
@@ -634,7 +681,7 @@ modified: '2026-06-20'
 name: Microsoft Excel
 nav: Providers
 network: true
-overview: 'Microsoft Excel publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Drives.drive.Actions API, Drives.drive.Functions API, Drives.drive Item API, and 2 more. Tagged areas include Automation, Data Analysis, Microsoft, Microsoft 365, and Office.
+overview: 'Microsoft Excel publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Drives.drive.Actions API, Drives.drive.Functions API, Drives.drive Item API, and 11 more. Tagged areas include Automation, Data Analysis, Microsoft, Microsoft 365, and Office.
 
 
   The Microsoft Excel catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
@@ -645,7 +692,7 @@ plans:
 - name: Microsoft Excel Plans Pricing
   plan_count: 5
   slug: microsoft-excel-plans-pricing
-random_paper: 22
+random_paper: 16
 rate_limits:
 - limit_count: 3
   name: Microsoft Excel Rate Limits
@@ -693,7 +740,7 @@ scopes:
   summary_line: 6 scopes · authorizationCode
 score:
   band: strong
-  composite: 56.6
+  composite: 54.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -708,9 +755,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.77
+    base: 50.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.56
+    uncapped: 54.33
   coverage:
     artifact_dirs: 47
     catalog_earned: 67.0
@@ -718,12 +765,12 @@ score:
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.3
   facets:
     access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 40.0
-    developer_ergonomics: 74.4
+    contract_quality: 30.6
+    developer_ergonomics: 75.0
     discoverability: 58.9
     operational_transparency: 54.8
   previous_composite: 56.6
@@ -732,9 +779,9 @@ score:
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 20
-      marker_coverage: 71.4
-      total: 28
+      derived: 10
+      marker_coverage: 76.9
+      total: 13
     mcp: derived
     skills: derived
   regulatory:
@@ -743,8 +790,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

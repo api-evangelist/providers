@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-28'
+  score: 32.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'The Kive MCP server is Kive''s programmable interface: an OAuth 2.1 protected Model Context Protocol endpoint that lets an authorized agent browse Kive workspaces, saved products, trained models, studi'
@@ -229,6 +231,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/kive-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.kive.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://kive.ai/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: Kive is an AI product photography and campaign content platform for e-commerce brands, built by TO LABS AB and used by more than 10,000 brands. It generates accurate product shots, lifestyle scenes, campaign imagery and product videos from a brand's own assets, using a large catalogue of professionally curated visual presets ("studios") tuned to categories such as fashion, cosmetics, skincare, jewellery and footwear. The platform pairs generation with a creative asset library, AI-powered search, boards, custom-trained subject models, bulk catalogue generation and editing tools (background removal and replacement, canvas extension, upscaling). Kive publishes no public REST API; its programmable surface is an OAuth-protected Model Context Protocol server at mcp.kive.ai that lets agents browse workspaces and products and create images and videos on the user's credits.
 finops:
@@ -252,7 +262,7 @@ network: true
 overview: 'Kive is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Software-as-a-Service, Artificial Intelligence, Generative AI, and Creative.
 
 
-  Kive''s developer surface includes documentation, getting-started guide, support, engineering blog, changelog, pricing, signup flow, and 32 more developer resources.'
+  Kive''s developer surface includes documentation, getting-started guide, support, engineering blog, changelog, pricing, signup flow, and 34 more developer resources.'
 plans:
 - name: Kive Plans
   plan_count: 14
@@ -260,7 +270,7 @@ plans:
 - name: Kive Price Estimates
   plan_count: 0
   slug: kive-price-estimates
-random_paper: 15
+random_paper: 11
 rate_limits:
 - limit_count: 3
   name: Kive Rate Limits
@@ -272,7 +282,7 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: developing
-  composite: 47.5
+  composite: 48.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -281,9 +291,9 @@ score:
       mean: 17.9
       score: 41.8
       weight: 0.15
-    base: 43.94
+    base: 44.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.52
+    uncapped: 48.54
   coverage:
     artifact_dirs: 25
     catalog_earned: 64.0
@@ -291,12 +301,12 @@ score:
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 87.2
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 50.0
+    developer_ergonomics: 55.1
     discoverability: 75.0
     operational_transparency: 52.4
   previous_composite: 47.5
@@ -309,8 +319,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 41.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

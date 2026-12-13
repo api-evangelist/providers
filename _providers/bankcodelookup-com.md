@@ -37,6 +37,11 @@ apis:
   slug: bankcodelookup-com-mcp-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/bankcodelookup-com/capabilities/bankcodelookup-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/bankcodelookup-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/bankcodelookup-com/agentic-access/bankcodelookup-com-agentic-access.yml
   title: ''
@@ -174,8 +179,8 @@ overview: 'Bank Code Lookup publishes 1 API contract, indexed on the [APIs.io](h
   The Bank Code Lookup catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bank Code Lookup''s developer surface includes authentication, getting-started guide, support, and 22 more developer resources.'
-random_paper: 7
+  Bank Code Lookup''s developer surface includes authentication, getting-started guide, support, and 23 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 94

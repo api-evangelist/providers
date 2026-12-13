@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-28'
+  score: 26.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 2
@@ -201,7 +203,7 @@ apis:
     question: How do I see all the transactions on a Chase account?
   phrasing_ops: 1
   slug: chase-transactions-api
-artifact_total: 39
+artifact_total: 44
 collections:
 - collection_type: open
   name: Chase Account Aggregation User Consent API
@@ -252,6 +254,67 @@ collections:
   name: Chase Account Aggregation User Consent Accounts Transactions API
   slug: open-chase-transactions-api
 common:
+- group: design
+  href: https://artifacts.apis.io/chase/rules/chase-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/chase-rules.yml
+- group: design
+  href: https://artifacts.apis.io/chase/rules/chase-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/chase-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/chase/vocabulary/chase-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/chase-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/chase/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/chase/conformance/chase-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/chase-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/chase/overlays/chase-accounts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/chase-accounts-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/chase/hosts/chase-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/chase-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/chase/integrations/chase-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/chase-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/chase/vendors/chase-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/chase-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.chase.com/digital/resources/privacy-security/security/report-fraud
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.chase.com/business/education/pricing-calculator
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.chase.com/personal/checking/private-client/team
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.chase.com/business/payments/get-started
 - group: commercial
   href: https://artifacts.apis.io/chase/plans/chase-plans-pricing.yml
   title: ''
@@ -416,15 +479,15 @@ network: true
 overview: 'Chase publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Rewards Balance API, Accounts API, Consents API, and 8 more. Tagged areas include Account Aggregation, Banking, Consent, Credit Cards, and FDX.
 
 
-  The Chase catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Chase catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Chase''s developer surface includes authentication, developer portal, FAQ, support, and 24 more developer resources.'
+  Chase''s developer surface includes pricing, getting-started guide, authentication, developer portal, FAQ, support, and 35 more developer resources.'
 plans:
 - name: Chase Plans Pricing
   plan_count: 2
   slug: chase-plans-pricing
-random_paper: 22
+random_paper: 12
 rate_limits:
 - limit_count: 2
   name: Chase Rate Limits
@@ -441,21 +504,33 @@ rules:
     info: 2
     warn: 3
   slug: chase-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 94
+  extends:
+  - spectral:oas
+  name: Chase API Rules
+  rule_count: 53
+  severity_counts:
+    error: 49
+    hint: 0
+    info: 2
+    warn: 2
+  slug: chase-rules
 scopes:
 - name: Chase Scopes
   scope_count: 11
   slug: chase-scopes
   summary_line: 11 scopes · authorizationCode/clientCredentials
 score:
-  band: thin
-  composite: 36.4
+  band: developing
+  composite: 45.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.19
+      contribution: 1.91
       facet: regulatory
       mean: 20.4
-      score: 28.3
+      score: 33.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -463,24 +538,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.92
+    base: 44.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.39
+    uncapped: 45.39
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 52.3
+    artifact_dirs: 34
+    catalog_earned: 58.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 62.8
+    catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.0
   facets:
-    access_clarity: 36.2
-    contract_governance: 9.8
+    access_clarity: 44.7
+    contract_governance: 31.8
     contract_quality: 51.7
-    developer_ergonomics: 31.0
-    discoverability: 71.4
-    operational_transparency: 9.5
+    developer_ergonomics: 43.6
+    discoverability: 73.2
+    operational_transparency: 19.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -490,20 +565,23 @@ score:
   previous_composite: 36.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 11
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 28.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 33.1
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -517,6 +595,16 @@ security:
   name: Chase Domain Security
   slug: chase-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: chase-consent-management
+  slug: chase-consent-management
+- name: chase-enroll-card
+  slug: chase-enroll-card
+- name: chase-onboard-merchant
+  slug: chase-onboard-merchant
+- name: chase-orders-create-capture-get
+  slug: chase-orders-create-capture-get
 slug: chase
 tags:
 - Account Aggregation

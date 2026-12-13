@@ -7,7 +7,6 @@ access_model:
   public: false
   source:
   - authentication
-  - rate-limits
   - security
   trial: false
   try_now: false
@@ -15,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-28'
+  score: 29.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -182,7 +183,7 @@ arazzos:
 - description: Mint an XApp token, search for an artist, then list that artist's artworks.
   name: Find an artist and list their artworks
   slug: art-find-artist-artworks
-artifact_total: 58
+artifact_total: 61
 collections:
 - collection_type: open
   name: Artsy Public Applications API
@@ -260,6 +261,45 @@ collections:
   name: Artsy Public Applications Users API
   slug: open-art-users-api
 common:
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://developers.artsy.net/v2/docs
+- group: design
+  href: https://artifacts.apis.io/art/rules/art-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/art-rules.yml
+- group: design
+  href: https://artifacts.apis.io/art/json-ld/art-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/art-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/art/vocabulary/art-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/art-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/art/hosts/art-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/art-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/art/vendors/art-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/art-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/art/packages/art-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/art-packages.yml
+- group: build
+  href: https://artifacts.apis.io/art/packages/art-packages.yml
+  title: ''
+  type: Packages
+  url: packages/art-packages.yml
 - group: company
   title: ''
   type: Blog
@@ -277,10 +317,6 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://developers.artsy.net/
-- group: docs
-  title: ''
-  type: Documentation
-  url: https://developers.artsy.net/v2/docs
 - group: docs
   title: ''
   type: APIReference
@@ -314,15 +350,6 @@ common:
   title: ''
   type: StatusPage
   url: https://api.artsy.net/api/status/
-- group: operate
-  title: ''
-  type: Deprecation
-  url: https://developers.artsy.net/v2/docs
-- group: operate
-  href: https://artifacts.apis.io/art/rate-limits/art-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/art-rate-limits.yml
 - group: design
   href: https://artifacts.apis.io/art/conformance/art-conformance.yml
   title: ''
@@ -412,9 +439,29 @@ common:
   title: ''
   type: DataLicense
   url: data-license/art-data-license.yml
+coverage:
+  checked: '2026-12-08'
+  detail: The Artsy developer site serves HTML pages rendered via JavaScript and provides no machine‑readable OpenAPI, GraphQL SDL, or other contract.
+  evidence:
+  - status: 200
+    url: https://developers.artsy.net
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-17'
 description: 'Artsy (art.sy) is the online marketplace and platform for discovering, buying, and selling fine art, connecting collectors with galleries, museums, art fairs, and auction houses worldwide. Artsy operates a public developer program: the Artsy Public API (v2) is a HAL hypermedia REST API exposing Artsy''s database of artists, artworks, genes (the Art Genome Project''s classification of artistic characteristics), gallery and museum shows, partners, art fairs, and auction sales. Authentication uses an application-level X-Xapp-Token minted by exchanging a client_id and client_secret. Artsy also runs the Metaphysics GraphQL API that powers its own web and mobile apps. Artsy has announced that the public REST API is being retired and may be taken down without notice; the Partner API remains available to approved partners. Surfaced as a slow-ventures portfolio company and enriched by the API Evangelist pipeline from Artsy''s live API and docs.'
 image: https://github.com/artsy.png
+json_schemas:
+- name: HALCollection
+  property_count: 3
+  slug: art-halcollection
+- name: HALResource
+  property_count: 3
+  slug: art-halresource
+jsonld:
+- class_count: 3
+  name: Art Context
+  property_count: 7
+  slug: art-context
 layout: provider
 modified: '2026-10-06'
 name: Artsy
@@ -423,11 +470,11 @@ network: true
 overview: 'Artsy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Applications API, Artists API, Artworks API, and 22 more. Tagged areas include Art, Marketplace, Culture, Museums, and Galleries.
 
 
-  The Artsy catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Artsy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Artsy''s developer surface includes engineering blog, documentation, API reference, authentication, and 29 more developer resources.'
-random_paper: 15
+  Artsy''s developer surface includes engineering blog, API reference, authentication, and 35 more developer resources.'
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: Artsy Rate Limits
@@ -447,7 +494,7 @@ rules:
   slug: art-rules
 score:
   band: thin
-  composite: 30.0
+  composite: 34.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -462,24 +509,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.23
+    base: 34.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.05
+    uncapped: 34.1
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 49.5
-    catalog_earned_first_party: 8.0
-    catalog_gap: 65.5
+    artifact_dirs: 38
+    catalog_earned: 64.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 51.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.1
   facets:
     access_clarity: 31.9
-    contract_governance: 18.2
-    contract_quality: 15.1
-    developer_ergonomics: 32.7
+    contract_governance: 22.0
+    contract_quality: 25.5
+    developer_ergonomics: 39.0
     discoverability: 73.2
-    operational_transparency: 31.0
+    operational_transparency: 29.0
   previous_composite: 30.0
   provenance:
     agentic_access: derived
@@ -497,8 +544,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -515,9 +562,9 @@ security:
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2
 skills:
-- name: Browse Artsy genes and current shows
+- name: browse-artsy-genes-and-current-shows
   slug: art-browse-genes-and-shows
-- name: Find an artist and browse their artworks on Artsy
+- name: find-an-artist-and-browse-their-artworks-on-artsy
   slug: art-find-artist-artworks
 slug: art
 tags:

@@ -16,12 +16,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -44,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.4
-  scored_at: '2026-11-28'
+  score: 40.5
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API for DataGrout platform, documented at the developer portal.
@@ -168,6 +171,18 @@ common:
   title: ''
   type: Website
   url: https://datagrout.ai/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/datagrout/datagrout-claude-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/datagrout/datagrout-copilot-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/datagrout/datagrout-cursor-plugin
 coverage:
   checked: '2026-11-05'
   detail: Docs site renders HTML shells and hides the OpenAPI spec behind a JavaScript UI.
@@ -214,8 +229,8 @@ overview: 'DataGrout is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The DataGrout catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  DataGrout''s developer surface includes authentication, sandbox, pricing, getting-started guide, documentation, and 18 more developer resources.'
-random_paper: 22
+  DataGrout''s developer surface includes authentication, sandbox, pricing, getting-started guide, documentation, and 21 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -231,18 +246,18 @@ rules:
   slug: datagrout-ai-rules
 score:
   band: thin
-  composite: 35.6
+  composite: 32.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.09
+      contribution: -0.42
       facet: regulatory
       mean: 15.1
-      score: 14.5
+      score: 12.3
       weight: 0.15
-    base: 35.69
+    base: 32.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.6
+    uncapped: 32.07
   coverage:
     artifact_dirs: 20
     catalog_earned: 57.8
@@ -250,12 +265,12 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.5
   facets:
-    access_clarity: 25.5
+    access_clarity: 13.8
     contract_governance: 22.0
     contract_quality: 34.2
-    developer_ergonomics: 57.1
+    developer_ergonomics: 52.8
     discoverability: 64.3
     operational_transparency: 11.9
   needs_work:
@@ -278,9 +293,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 12.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

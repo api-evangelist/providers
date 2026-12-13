@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 12.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Galxe's public GraphQL API for building web3 experiences — query credentials and eligibility, quests, spaces, loyalty-points leaderboards, and Starboard social/onchain influence metrics, and push cred
@@ -217,6 +219,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/galxe-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/galxe/gravity-skills
 created: '2026-07-17'
 description: Galxe is a decentralized super app and one of web3's largest onchain distribution platforms, serving 14M+ Galxe ID users across a product suite of Quest, Passport, Score, Compass, and the Galxe Identity Protocol. For developers, Galxe exposes a public Integration GraphQL API (https://graphigo-business.prd.galaxy.eco/query) to query credentials, quests, spaces, loyalty-points leaderboards, and Starboard social metrics, plus a Credential API for pushing eligibility data, "Sign in with Galxe" OAuth 2.0 for identity, and a TypeScript SDK for the zero-knowledge Galxe Identity Protocol. API access uses a dashboard-issued access-token header with per-second rate limits and monthly quotas. Originally surfaced as a portfolio company of Multicoin Capital and enriched from Galxe's public developer documentation.
 finops:
@@ -236,12 +242,12 @@ network: true
 overview: 'Galxe is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Web3, Digital Identity, Credentials, and Quests.
 
 
-  Galxe''s developer surface includes pricing, engineering blog, documentation, API reference, getting-started guide, support, signup flow, and 28 more developer resources.'
+  Galxe''s developer surface includes pricing, engineering blog, documentation, API reference, getting-started guide, support, signup flow, and 29 more developer resources.'
 plans:
 - name: Galxe Plans
   plan_count: 2
   slug: galxe-plans
-random_paper: 9
+random_paper: 25
 rate_limits:
 - limit_count: 2
   name: Galxe Rate Limits
@@ -253,7 +259,7 @@ scopes:
   summary_line: 12 scopes · authorizationCode
 score:
   band: developing
-  composite: 41.2
+  composite: 40.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -262,9 +268,9 @@ score:
       mean: 15.1
       score: 28.4
       weight: 0.15
-    base: 39.16
+    base: 38.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.15
+    uncapped: 40.83
   coverage:
     artifact_dirs: 28
     catalog_earned: 53.0
@@ -272,12 +278,12 @@ score:
     catalog_gap: 62.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 38.1
   previous_composite: 41.2
@@ -291,8 +297,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

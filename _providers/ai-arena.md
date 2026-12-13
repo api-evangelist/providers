@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,11 +42,26 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-28'
+  score: 31.0
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 4
 common:
+- group: agent
+  href: https://artifacts.apis.io/ai-arena/mcp/ai-arena-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/ai-arena-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/ai-arena/hosts/ai-arena-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ai-arena-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/ai-arena/vendors/ai-arena-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ai-arena-vendors.yml
 - group: company
   title: ''
   type: Website
@@ -83,16 +100,6 @@ common:
   type: Protobuf
   url: grpc/ai-arena-grpc.yml
 - group: build
-  href: https://artifacts.apis.io/ai-arena/packages/ai-arena-packages.yml
-  title: ''
-  type: Packages
-  url: packages/ai-arena-packages.yml
-- group: build
-  href: https://artifacts.apis.io/ai-arena/packages/ai-arena-packages.yml
-  title: ''
-  type: SDKs
-  url: packages/ai-arena-packages.yml
-- group: build
   href: https://artifacts.apis.io/ai-arena/cli/ai-arena-cli.yml
   title: ''
   type: CLI
@@ -116,11 +123,6 @@ common:
   title: ''
   type: Conformance
   url: conformance/ai-arena-conformance.yml
-- group: design
-  href: https://artifacts.apis.io/ai-arena/conventions/ai-arena-conventions.yml
-  title: ''
-  type: Conventions
-  url: conventions/ai-arena-conventions.yml
 - group: auth
   href: https://artifacts.apis.io/ai-arena/authentication/ai-arena-authentication.yml
   title: ''
@@ -140,11 +142,17 @@ common:
   title: ''
   type: DomainSecurity
   url: security/ai-arena-domain-security.yml
-- group: agent
-  href: https://artifacts.apis.io/ai-arena/llms/ai-arena-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/ai-arena-llms.txt
+coverage:
+  detail: the company serves an API surface but requires credentials before any description of it can be read
+  evidence:
+  - status: null
+    url: https://api.rlmesh.dev/openapi.yaml
+  - status: 401
+    url: https://api.rlmesh.dev/mcp
+  - status: 200
+    url: https://aiarena.io
+  reason: partner-login
+  state: gated
 created: '2026-07-17'
 description: 'AI Arena is a web3/AI gaming company built by ArenaX Labs, backed by Paradigm and Framework Ventures. Its flagship title, AI Arena, is an Ethereum/Arbitrum-native PvP fighting game where players purchase, train through imitation learning, and battle characters powered by real artificial intelligence, with a native $NRN (Neuron) token and an on-chain marketplace for AI models. Beyond the game, ArenaX Labs ships developer infrastructure for reinforcement learning: RLMesh, an open-source, Gymnasium-compatible framework that connects RL models to environments across process, dependency, and machine boundaries over a gRPC wire protocol (rlmesh-wire-v1), with Python and Rust SDKs; and SAI (competesai.com), a gamified RL research and competition platform with its own CLI. This profile was enriched by the API Evangelist pipeline from public sources — GitHub, package registries, and the RLMesh documentation.'
 image: https://raw.githubusercontent.com/api-evangelist/ai-arena/refs/heads/main/images/ai-arena.jpg
@@ -160,11 +168,11 @@ network: true
 overview: 'AI Arena is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Gaming, Web3, Artificial Intelligence, and Reinforcement Learning.
 
 
-  AI Arena''s developer surface includes documentation, API reference, getting-started guide, engineering blog, CLI, changelog, authentication, and 15 more developer resources.'
-random_paper: 12
+  AI Arena''s developer surface includes documentation, API reference, getting-started guide, engineering blog, CLI, changelog, authentication, and 14 more developer resources.'
+random_paper: 10
 score:
   band: thin
-  composite: 34.6
+  composite: 33.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -173,22 +181,22 @@ score:
       mean: 15.1
       score: 20.9
       weight: 0.15
-    base: 33.77
+    base: 32.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.64
+    uncapped: 33.4
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.2
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 28.6
-    developer_ergonomics: 66.7
+    developer_ergonomics: 60.5
     discoverability: 58.3
     operational_transparency: 40.5
   previous_composite: 34.6
@@ -201,8 +209,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -13,12 +13,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: true
@@ -33,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.5
-  scored_at: '2026-11-28'
+  score: 40.8
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API documentation for HostTracker monitoring service
@@ -161,6 +164,14 @@ common:
   title: ''
   type: Website
   url: https://host-tracker.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://host-tracker.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.host-tracker.com/.well-known/agent-skills/index.json
 created: '2026-11-11'
 description: HostTracker provides website and uptime monitoring services from over 300 locations worldwide. It checks HTTP, API, SSL, port and ping endpoints, and offers alerts via phone call, SMS, and Slack. Users can start with a 30‑day free trial without needing a credit card, making it suitable for developers and businesses seeking reliable uptime insights.
 image: https://www.host-tracker.com/img/social-card.png
@@ -199,12 +210,12 @@ overview: 'HostTracker is listed with 2 APIs on the [APIs.io](https://apis.io/) 
   The HostTracker catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  HostTracker''s developer surface includes CLI, authentication, engineering blog, getting-started guide, documentation, API reference, and 17 more developer resources.'
+  HostTracker''s developer surface includes CLI, authentication, engineering blog, getting-started guide, documentation, API reference, and 19 more developer resources.'
 plans:
 - name: HostTracker Plans Pricing
   plan_count: 9
   slug: host-tracker-com-plans-pricing
-random_paper: 17
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -220,7 +231,7 @@ rules:
   slug: host-tracker-com-rules
 score:
   band: developing
-  composite: 39.5
+  composite: 41.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -229,22 +240,22 @@ score:
       mean: 15.1
       score: 14.7
       weight: 0.15
-    base: 39.58
+    base: 41.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.52
+    uncapped: 40.98
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.5
   facets:
     access_clarity: 44.7
     contract_governance: 22.0
     contract_quality: 28.9
-    developer_ergonomics: 57.1
+    developer_ergonomics: 64.4
     discoverability: 75.0
     operational_transparency: 14.3
   needs_work:
@@ -268,13 +279,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/host-tracker-com/host-tracker-com-2026-12-08T215105.png
 security:
 - kind: authentication
   name: HostTracker Authentication

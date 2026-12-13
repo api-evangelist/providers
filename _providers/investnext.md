@@ -1,0 +1,214 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: partial
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 1.9
+  scored_at: '2026-12-12'
+api_count: 0
+artifact_total: 2
+common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.investnext.com/legal/terms-conditions/
+- group: commercial
+  href: https://artifacts.apis.io/investnext/plans/investnext-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/investnext-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/investnext/llms/investnext-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/investnext-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/investnext/well-known/investnext-support-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/investnext-support-security.txt
+- group: agent
+  href: https://artifacts.apis.io/investnext/well-known/investnext-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/investnext-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/investnext/hosts/investnext-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/investnext-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/investnext/vendors/investnext-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/investnext-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.investnext.com/platform/security/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/investnext
+- group: auth
+  href: https://artifacts.apis.io/investnext/security/investnext-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/investnext-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.investnext.com/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.investnext.com/pricing/
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.investnext.com/blog/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.investnext.com/legal/privacy-policy/
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.investnext.com/support/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/investnext/investnext-claude-plugin
+coverage:
+  checked: '2026-12-04'
+  detail: No OpenAPI, AsyncAPI, GraphQL, or MCP spec found at known endpoints (e.g., https://api.investnext.com/openapi.json returned 404).
+  evidence:
+  - status: 404
+    url: https://api.investnext.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-12-04'
+description: Investnext provides a people‑centered real‑estate investment management platform that helps general partners and limited partners raise capital, manage investor portals, automate distributions, and ensure compliance. The solution offers tools for capital access, nurturing relationships, capital calls, fund administration, KYC/AML verification, and secure payments, all delivered through a white‑label, cloud‑based portal.
+image: https://www.investnext.com/wp-content/uploads/2024/04/investnext-dashboard-2.jpg
+layout: provider
+modified: '2026-12-04'
+name: Investnext
+nav: Providers
+network: true
+overview: 'Investnext is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Real Estate Investment, Capital Raising, Investor Portal, Compliance, and KYC/AML.
+
+
+  Investnext''s developer surface includes pricing, engineering blog, support, and 13 more developer resources.'
+plans:
+- name: Investnext Plans Pricing
+  plan_count: 2
+  slug: investnext-plans-pricing
+random_paper: 20
+score:
+  band: emerging
+  composite: 18.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.05
+      facet: regulatory
+      mean: 19.5
+      score: 12.5
+      weight: 0.15
+    base: 19.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.6
+  coverage:
+    artifact_dirs: 10
+    catalog_earned: 35.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 80.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.2
+  facets:
+    access_clarity: 42.6
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 13.3
+    discoverability: 66.1
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 17.4
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Payments
+    regime_id: payments
+    score: 12.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+screenshot: https://apis.io/screenshots/investnext/investnext-2026-12-08T221055.png
+security:
+- kind: domain-security
+  name: Investnext Domain Security
+  slug: investnext-domain-security
+  summary_line: TLSv1.3 · DNSSEC · DMARC
+slug: investnext
+tags:
+- Real Estate Investment
+- Capital Raising
+- Investor Portal
+- Compliance
+- KYC/AML
+- Payments
+- Cap Table Management
+- Document Management
+website: https://www.investnext.com/
+---

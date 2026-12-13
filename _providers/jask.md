@@ -24,7 +24,7 @@ name: Jask
 nav: Providers
 network: true
 overview: Jask is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company and Security.
-random_paper: 9
+random_paper: 5
 slug: jask
 tags:
 - Company

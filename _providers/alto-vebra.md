@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,12 +45,12 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.8
-  scored_at: '2026-11-28'
+  score: 43.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 0
-  name: Alto (Vebra / Zoopla) Agentic Access
+  name: Alto Agentic Access
   operation_count: 121
   slug: alto-vebra-agentic-access
   summary_line: 121 operations · 48 acting
@@ -151,11 +153,6 @@ apis:
   slug: alto-vebra-partners-api
 - baseURL: https://api.alto.zoopla.co.uk
   baseurl_source: declared
-  description: The Products API from Alto (Vebra / Zoopla) — 4 operation(s) for products.
-  name: Alto (Vebra / Zoopla) Products API
-  slug: alto-vebra-products-api
-- baseURL: https://api.alto.zoopla.co.uk
-  baseurl_source: declared
   description: The ReferenceChecks API from Alto (Vebra / Zoopla) — 2 operation(s) for referencechecks.
   name: Alto (Vebra / Zoopla) Reference Checks API
   slug: alto-vebra-referencechecks-api
@@ -189,21 +186,29 @@ apis:
   description: The Tenancies API from Alto (Vebra / Zoopla) — 6 operation(s) for tenancies.
   name: Alto (Vebra / Zoopla) Tenancies API
   slug: alto-vebra-tenancies-api
-- baseURL: https://api.alto.zoopla.co.uk
+- baseURL: https://api.alto.zoopladev.co.uk
   baseurl_source: declared
-  description: The File Notes API from Alto (Vebra / Zoopla) — 4 operation(s) for file notes.
-  name: Alto (Vebra / Zoopla) File Notes API
+  description: The File Notes API from Alto, for file notes.
+  name: Alto File Notes API
   slug: alto-vebra-file-notes-api
-- baseURL: https://api.alto.zoopla.co.uk
+- baseURL: https://services.zoopla.co.uk
   baseurl_source: declared
-  description: The Work Orders API from Alto (Vebra / Zoopla) — 3 operation(s) for work orders.
-  name: Alto (Vebra / Zoopla) Work Orders API
+  description: The Products API from Alto, for products.
+  name: Alto Products API
+  slug: alto-vebra-products-api
+- baseURL: https://api.alto.zoopladev.co.uk
+  baseurl_source: declared
+  description: The Work Orders API from Alto, for work orders.
+  name: Alto Work Orders API
   slug: alto-vebra-work-orders-api
-artifact_total: 108
+artifact_total: 132
 asyncapis:
 - description: 'Event notifications Alto delivers to a partner-hosted HTTPS endpoint when data changes in an Alto agency tenancy. Faithfully transcribed by API Evangelist from the webhook catalogue Alto publishes at '
   name: Alto Webhooks
   slug: alto-vebra-alto-webhooks-asyncapi
+- description: ''
+  name: Alto Vebra Webhooks
+  slug: alto-vebra-webhooks
 - description: Real-time delivery of Zoopla portal leads to a partner-hosted endpoint. Faithfully transcribed by API Evangelist from the push-service documentation Zoopla publishes at https://developers.zoopla.co.uk
   name: Zoopla Lead Push Service
   slug: alto-vebra-zoopla-leads-push-asyncapi
@@ -221,6 +226,16 @@ collections:
   name: Weekly Featured Property (WFP) Activations
   slug: open-zoopla-weekly-featured-property
 common:
+- group: design
+  href: https://artifacts.apis.io/alto-vebra/asyncapi/alto-vebra-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/alto-vebra-webhooks.yml
+- group: auth
+  href: https://artifacts.apis.io/alto-vebra/well-known/alto-vebra-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/alto-vebra-security.txt
 - group: design
   href: https://artifacts.apis.io/alto-vebra/rules/alto-vebra-rules.yml
   title: ''
@@ -351,11 +366,6 @@ common:
   title: ''
   type: Security
   url: https://www.zoopla.co.uk/vulnerability-disclosure/
-- group: build
-  href: https://artifacts.apis.io/alto-vebra/packages/alto-vebra-packages.yml
-  title: ''
-  type: Packages
-  url: packages/alto-vebra-packages.yml
 - group: agent
   href: https://artifacts.apis.io/alto-vebra/mcp/alto-vebra-mcp.yml
   title: ''
@@ -481,10 +491,23 @@ common:
   title: ''
   type: DataLicense
   url: data-license/alto-vebra-data-license.yml
+coverage:
+  detail: OpenAPI spec at api-docs.vebraalto.com/openapi.yaml returns 403 Access Denied, indicating authentication required.
+  evidence:
+  - status: 403
+    url: https://api-docs.vebraalto.com/openapi.yaml
+  reason: auth-required
+  state: gated
 created: '2026-07-26'
 description: 'Alto — formerly Vebra Alto, and still trading through vebra.com — is the United Kingdom''s most widely deployed estate agency CRM, used by more than 6,000 sales and lettings agency branches to run valuations, listings, applicant matching, offers, sales and lettings progression, tenancies, property management, work orders and client accounting. It is owned by Houseful Limited, the parent of the Zoopla portal, which places Alto at the exact chokepoint of the UK residential market — the country has no MLS, so listings reach Rightmove and Zoopla through agency CRM software rather than a shared cooperative database, and Alto is the largest of those pipes. Its API posture is genuinely strong on the contract side and closed on the access side: Alto publishes an open, unauthenticated developer portal at developers.vebraalto.com carrying a complete OpenAPI 3.0.4 document (95 paths, 112 operations across 27 resource families) served verbatim from api-docs.vebraalto.com, alongside 26
   documented CloudEvents 1.0 webhook event types and 101 published OAuth scope strings. But credentials are partner-only — a developer must register an integration in Alto Connect, be bound by an existing contract with Vebra Solutions, and then wait for an individual agency to activate the integration and issue an AgencyRef before a single call can be made. Sibling Zoopla portal product APIs (Leads, Premium Listing Activations, Weekly Featured Property) are documented publicly at developers.zoopla.co.uk with downloadable specs but are likewise restricted to contracted Zoopla agency customers. There is no SDK, CLI, Postman collection, MCP server or status page anywhere in the estate, and no RESO Web API or Data Dictionary certification exists — RESO is a North American NAR-driven standard with no UK counterpart. Alto publishes no open data; the UK''s open property layer sits with HM Land Registry and Ordnance Survey, not with the private CRM duopoly feeders.'
 json_schemas:
+- name: AgreedOfferPagedResults
+  property_count: 2
+  slug: alto-vebra-agreed-offer-paged-results
+- name: AgreedOfferWithMilestones
+  property_count: 15
+  slug: alto-vebra-agreed-offer-with-milestones
 - name: Alto.Appraisal.Api.Models.Requests.CreateAppraisalRequest
   property_count: 9
   slug: alto-vebra-alto-appraisal-api-models-requests-create-appraisal-request
@@ -533,6 +556,15 @@ json_schemas:
 - name: Alto.PropertyManagement.Api.Models.Requests.CreateManagementEventRequest
   property_count: 6
   slug: alto-vebra-alto-property-management-api-models-requests-create-management-event-request
+- name: Alto.PropertyManagement.Api.Models.Requests.CreateProposedTenancyRequest
+  property_count: 6
+  slug: alto-vebra-alto-property-management-api-models-requests-create-proposed-tenancy-request
+- name: Alto.PropertyManagement.Api.Models.Requests.CreateWorkOrderRequest
+  property_count: 13
+  slug: alto-vebra-alto-property-management-api-models-requests-create-work-order-request
+- name: Alto.PropertyManagement.Api.Models.Requests.PostTenancyMeterReadingRequest
+  property_count: 8
+  slug: alto-vebra-alto-property-management-api-models-requests-post-tenancy-meter-reading-request
 - name: Alto.PropertyManagement.Api.Models.Responses.ManagementEvent
   property_count: 16
   slug: alto-vebra-alto-property-management-api-models-responses-management-event
@@ -542,15 +574,42 @@ json_schemas:
 - name: Alto.PropertyManagement.Api.Models.Responses.PagedResults1_Alto.PropertyManagement.Api.Models.Responses.ManagementEvent
   property_count: 2
   slug: alto-vebra-alto-property-management-api-models-responses-paged-results1-alto-property-management-api-models-responses-management-event
+- name: Alto.PropertyManagement.Api.Models.Responses.PagedResults1_Alto.PropertyManagement.Api.Models.Responses.Supplier
+  property_count: 2
+  slug: alto-vebra-alto-property-management-api-models-responses-paged-results1-alto-property-management-api-models-responses-supplier
+- name: Alto.PropertyManagement.Api.Models.Responses.PagedResults1_Alto.PropertyManagement.Api.Models.Responses.TenancyListItem
+  property_count: 2
+  slug: alto-vebra-alto-property-management-api-models-responses-paged-results1-alto-property-management-api-models-responses-tenancy-list-item
+- name: Alto.PropertyManagement.Api.Models.Responses.PagedResults1_Alto.PropertyManagement.Api.Models.Responses.Tenancy
+  property_count: 2
+  slug: alto-vebra-alto-property-management-api-models-responses-paged-results1-alto-property-management-api-models-responses-tenancy
 - name: Alto.PropertyManagement.Api.Models.Responses.PropertyCharge
   property_count: 12
   slug: alto-vebra-alto-property-management-api-models-responses-property-charge
+- name: Alto.PropertyManagement.Api.Models.Responses.Supplier
+  property_count: 7
+  slug: alto-vebra-alto-property-management-api-models-responses-supplier
 - name: Alto.PropertyManagement.Api.Models.Responses.TenancyCharge
   property_count: 21
   slug: alto-vebra-alto-property-management-api-models-responses-tenancy-charge
+- name: Alto.PropertyManagement.Api.Models.Responses.TenancyLight
+  property_count: 20
+  slug: alto-vebra-alto-property-management-api-models-responses-tenancy-light
+- name: Alto.PropertyManagement.Api.Models.Responses.TenancyUtilityReading
+  property_count: 8
+  slug: alto-vebra-alto-property-management-api-models-responses-tenancy-utility-reading
+- name: Alto.PropertyManagement.Api.Models.Responses.WorkOrder
+  property_count: 16
+  slug: alto-vebra-alto-property-management-api-models-responses-work-order
 - name: Alto.Services.SDK.Pagination.PagedResponse1_Alto.Contacts.Api.Models.Responses.Owner
   property_count: 2
   slug: alto-vebra-alto-services-sdk-pagination-paged-response1-alto-contacts-api-models-responses-owner
+- name: ApplicantList
+  property_count: 1
+  slug: alto-vebra-applicant-list
+- name: AppraisalList
+  property_count: 1
+  slug: alto-vebra-appraisal-list
 - name: BranchPagedResponse
   property_count: 2
   slug: alto-vebra-branch-paged-response
@@ -566,6 +625,9 @@ json_schemas:
 - name: CreateDocumentResponse
   property_count: 1
   slug: alto-vebra-create-document-response
+- name: CreateFileNoteRequest
+  property_count: 9
+  slug: alto-vebra-create-file-note-request
 - name: DiaryEventSubType
   property_count: 2
   slug: alto-vebra-diary-event-sub-type
@@ -581,12 +643,21 @@ json_schemas:
 - name: ExternalPartnerUserAppointmentsPagedResponse
   property_count: 2
   slug: alto-vebra-external-partner-user-appointments-paged-response
+- name: FileNotePatchJsonPatchDocument
+  property_count: 0
+  slug: alto-vebra-file-note-patch-json-patch-document
 - name: FilterListingResponsePagedResponse
   property_count: 2
   slug: alto-vebra-filter-listing-response-paged-response
 - name: GeneralAppointmentRequest
   property_count: 10
   slug: alto-vebra-general-appointment-request
+- name: GetFileNoteResponse
+  property_count: 9
+  slug: alto-vebra-get-file-note-response
+- name: GetReferralResponse
+  property_count: 6
+  slug: alto-vebra-get-referral-response
 - name: IntegrationStateResponse
   property_count: 6
   slug: alto-vebra-integration-state-response
@@ -623,6 +694,12 @@ json_schemas:
 - name: PatchListingRoomsRequestJsonPatchDocument
   property_count: 1
   slug: alto-vebra-patch-listing-rooms-request-json-patch-document
+- name: PatchReferenceCheckRequest
+  property_count: 1
+  slug: alto-vebra-patch-reference-check-request
+- name: PatchReferralRequest
+  property_count: 2
+  slug: alto-vebra-patch-referral-request
 - name: PostLeadRequest
   property_count: 9
   slug: alto-vebra-post-lead-request
@@ -644,12 +721,21 @@ json_schemas:
 - name: PutListingSummaryJsonPatchDocument
   property_count: 1
   slug: alto-vebra-put-listing-summary-json-patch-document
+- name: ReferenceCheckPagedResultsDto
+  property_count: 2
+  slug: alto-vebra-reference-check-paged-results-dto
+- name: ReferralPatchJsonPatchDocument
+  property_count: 0
+  slug: alto-vebra-referral-patch-json-patch-document
 - name: SystemTextJsonPatch.JsonPatchDocument1_Alto.Appraisal.Api.Models.Requests.PatchAppraisalRequest
   property_count: 0
   slug: alto-vebra-system-text-json-patch-json-patch-document1-alto-appraisal-api-models-requests-patch-appraisal-request
 - name: SystemTextJsonPatch.JsonPatchDocument1_Alto.PropertyManagement.Api.Models.ManagementEventPatch
   property_count: 0
   slug: alto-vebra-system-text-json-patch-json-patch-document1-alto-property-management-api-models-management-event-patch
+- name: SystemTextJsonPatch.JsonPatchDocument1_Alto.PropertyManagement.Api.Models.WorkOrderPatch
+  property_count: 0
+  slug: alto-vebra-system-text-json-patch-json-patch-document1-alto-property-management-api-models-work-order-patch
 - name: TenantGuarantorDataItemCollection
   property_count: 1
   slug: alto-vebra-tenant-guarantor-data-item-collection
@@ -672,23 +758,23 @@ jsonld:
   slug: alto-vebra-context
 layout: provider
 modified: '2026-07-26'
-name: Alto (Vebra / Zoopla)
+name: Alto
 nav: Providers
 network: true
-overview: 'Alto (Vebra / Zoopla) publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Appointments API, Appraisals API, Branches API, and 26 more. Tagged areas include Real Estate, United Kingdom, PropTech, Property Listings, and CRM.
+overview: 'Alto publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including (Vebra / Zoopla) Appointments API, (Vebra / Zoopla) Appraisals API, (Vebra / Zoopla) Branches API, and 26 more. Tagged areas include Real Estate, United Kingdom, PropTech, Property Listings, and CRM.
 
 
-  The Alto (Vebra / Zoopla) catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
+  The Alto catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Alto (Vebra / Zoopla)''s developer surface includes authentication, documentation, developer portal, engineering blog, support, changelog, sandbox, and 49 more developer resources.'
-random_paper: 17
+  Alto''s developer surface includes authentication, documentation, developer portal, engineering blog, support, changelog, sandbox, and 50 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 100
   extends:
   - spectral:oas
-  name: Alto (Vebra / Zoopla) API Rules
+  name: Alto API Rules
   rule_count: 59
   severity_counts:
     error: 43
@@ -697,13 +783,13 @@ rules:
     warn: 14
   slug: alto-vebra-rules
 scopes:
-- name: Alto (Vebra / Zoopla) Scopes
+- name: Alto Scopes
   scope_count: 104
   slug: alto-vebra-scopes
   summary_line: 104 scopes · clientCredentials
 score:
   band: strong
-  composite: 58.2
+  composite: 57.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -718,22 +804,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.17
+    base: 54.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.23
+    uncapped: 57.91
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 63.8
     catalog_earned_first_party: 0.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
     contract_quality: 72.6
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 75.0
     operational_transparency: 42.9
   jurisdiction:
@@ -761,8 +847,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -770,30 +856,30 @@ score:
 screenshot: https://apis.io/screenshots/alto-vebra/alto-vebra-2026-08-07T161256.png
 security:
 - kind: authentication
-  name: Alto (Vebra / Zoopla) Authentication
+  name: Alto Authentication
   slug: alto-vebra-authentication
   summary_line: apiKey/oauth2 · 5 schemes
 - kind: domain-security
-  name: Alto (Vebra / Zoopla) Domain Security
+  name: Alto Domain Security
   slug: alto-vebra-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Alto (Vebra / Zoopla) Vulnerability Disclosure
+  name: Alto Vulnerability Disclosure
   slug: alto-vebra-vulnerability-disclosure
-  summary_line: Hackerone · security.txt · contact published
+  summary_line: security.txt · contact published
 skill_count: 6
 skills:
-- name: Authenticate to Alto and scope a call to one agency
+- name: authenticate-to-alto-and-scope-a-call-to-one-agency
   slug: alto-vebra-authenticate-and-scope
-- name: Register a contact and record what they are looking for
+- name: register-a-contact-and-record-what-they-are-looking-for
   slug: alto-vebra-contact-and-applicant-intake
-- name: Turn a lead into a booked viewing or valuation
+- name: turn-a-lead-into-a-booked-viewing-or-valuation
   slug: alto-vebra-lead-to-viewing
-- name: Take a property from inventory record to marketed listing
+- name: take-a-property-from-inventory-record-to-marketed-listing
   slug: alto-vebra-property-to-listing
-- name: Run a tenancy and raise property management work orders
+- name: run-a-tenancy-and-raise-property-management-work-orders
   slug: alto-vebra-tenancy-and-work-orders
-- name: Activate a Zoopla Premium Listing or Weekly Featured Property
+- name: activate-a-zoopla-premium-listing-or-weekly-featured-property
   slug: alto-vebra-zoopla-product-activation
 slug: alto-vebra
 tags:

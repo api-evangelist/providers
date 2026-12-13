@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Verification API records outcomes and evidence for your product.
@@ -134,7 +136,7 @@ plans:
 - name: Trust Me Bro Plans Pricing
   plan_count: 3
   slug: trustmebro-to-plans-pricing
-random_paper: 5
+random_paper: 11
 score:
   band: emerging
   composite: 23.7
@@ -146,11 +148,11 @@ score:
       mean: 15.1
       score: 23.6
       weight: 0.15
-    base: 22.45
+    base: 22.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.72
+    uncapped: 23.7
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -161,7 +163,7 @@ score:
     access_clarity: 61.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 83.9
     operational_transparency: 9.5
   previous_composite: 23.7
@@ -173,8 +175,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-28'
+  score: 28.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -53,7 +55,7 @@ agentic_access:
   operation_count: 26
   slug: sec-agentic-access
   summary_line: 26 operations · 12 acting
-api_count: 3
+api_count: 4
 apis:
 - baseURL: https://data.sec.gov
   baseurl_source: declared
@@ -113,7 +115,7 @@ apis:
   description: Structured XBRL financial data
   name: SEC EDGAR XBRL API
   slug: sec-xbrl-api
-artifact_total: 34
+artifact_total: 39
 collections:
 - collection_type: open
   name: SEC EDGAR Data Company Concept API
@@ -143,6 +145,56 @@ collections:
   name: SEC EDGAR Data Company Concept Submissions API
   slug: open-sec-submissions-api
 common:
+- group: design
+  href: https://artifacts.apis.io/sec/rules/sec-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sec-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sec/rules/sec-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sec-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sec/json-ld/sec-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/sec-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/sec/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/sec/data-model/sec-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/sec-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/sec/errors/sec-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/sec-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/sec/conformance/sec-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/sec-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/sec/overlays/sec-search-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/sec-search-api-certification-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/sec/hosts/sec-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/sec-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/sec/vendors/sec-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/sec-vendors.yml
 - group: other
   href: https://artifacts.apis.io/sec/capabilities/sec-capability-edges.yml
   title: ''
@@ -242,12 +294,21 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/sec.png
 json_schemas:
+- name: CompanyConcept
+  property_count: 7
+  slug: sec-company-concept
 - name: SEC EDGAR Company Submissions
   property_count: 24
   slug: sec-company-submissions
+- name: SearchResults
+  property_count: 1
+  slug: sec-search-results
 - name: SEC EDGAR XBRL Fact Value
   property_count: 9
   slug: sec-xbrl-fact-value
+- name: XBRLFrames
+  property_count: 8
+  slug: sec-xbrlframes
 jsonld:
 - class_count: 5
   name: Sec Context
@@ -258,20 +319,20 @@ modified: '2026-09-16'
 name: SEC EDGAR
 nav: Providers
 network: true
-overview: 'SEC EDGAR publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Company Concept API, Company Facts API, Operational Status API, and 9 more. Tagged areas include Financial Data, SEC, EDGAR, Public Company Filings, and XBRL.
+overview: 'SEC EDGAR publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Company Concept API, Company Facts API, Operational Status API, and 9 more. Tagged areas include Financial Data, SEC, EDGAR, Public Company Filings, and XBRL.
 
 
-  The SEC EDGAR catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The SEC EDGAR catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SEC EDGAR''s developer surface includes authentication, documentation, engineering blog, pricing, and 13 more developer resources.'
+  SEC EDGAR''s developer surface includes authentication, documentation, engineering blog, pricing, and 23 more developer resources.'
 plans:
 - name: SEC EDGAR Plans Pricing
   plan_count: 1
   slug: sec-plans-pricing
-random_paper: 3
+random_paper: 7
 rate_limits:
-- limit_count: 1
+- limit_count: 2
   name: SEC EDGAR Rate Limits
   slug: sec-rate-limits
 rules:
@@ -286,9 +347,21 @@ rules:
     info: 2
     warn: 3
   slug: sec-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 111
+  extends:
+  - spectral:oas
+  name: SEC EDGAR API Rules
+  rule_count: 70
+  severity_counts:
+    error: 52
+    hint: 0
+    info: 4
+    warn: 14
+  slug: sec-rules
 score:
   band: thin
-  composite: 36.5
+  composite: 38.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -303,22 +376,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.93
+    base: 39.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.49
+    uncapped: 38.29
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 71.8
+    artifact_dirs: 31
+    catalog_earned: 73.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 43.3
+    catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.8
   facets:
     access_clarity: 12.8
-    contract_governance: 23.5
-    contract_quality: 71.9
-    developer_ergonomics: 31.0
+    contract_governance: 31.8
+    contract_quality: 74.3
+    developer_ergonomics: 32.0
     discoverability: 71.4
     operational_transparency: 9.5
   needs_work:
@@ -330,19 +403,22 @@ score:
   previous_composite: 36.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 36.4
       total: 11
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -356,7 +432,11 @@ security:
 - kind: domain-security
   name: SEC EDGAR Domain Security
   slug: sec-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 1
+skills:
+- name: sec-manage-filer-account
+  slug: sec-manage-filer-account
 slug: sec
 tags:
 - Financial Data

@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -71,7 +73,7 @@ apis:
 - description: The Livestock Mandatory Price Reporting System (LMPRS) API provides programmatic access to federally mandated livestock price report data. The API requires no authentication for public access and retu
   name: USDA AMS LMPRS API (Livestock Mandatory Price Reporting)
   slug: usda-ams-lmprs-api-livestock-mandatory-price-reporting
-artifact_total: 54
+artifact_total: 56
 collections:
 - collection_type: postman
   name: USDA AMS MARS API (MyMarketNews) Offices API
@@ -86,6 +88,70 @@ collections:
   name: USDA AMS MARS API (MyMarketNews) Offices Reports API
   slug: open-agricultural-marketing-service-reports-api
 common:
+- group: design
+  href: https://artifacts.apis.io/agricultural-marketing-service/rules/agricultural-marketing-service-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/agricultural-marketing-service-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/agricultural-marketing-service/rules/agricultural-marketing-service-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/agricultural-marketing-service-rules.yml
+- group: design
+  href: https://artifacts.apis.io/agricultural-marketing-service/rules/agricultural-marketing-service-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/agricultural-marketing-service-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/agricultural-marketing-service/json-ld/agricultural-marketing-service-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/agricultural-marketing-service-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/agricultural-marketing-service/vocabulary/agricultural-marketing-service-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/agricultural-marketing-service-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/agricultural-marketing-service/data-model/agricultural-marketing-service-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/agricultural-marketing-service-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/agricultural-marketing-service/errors/agricultural-marketing-service-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/agricultural-marketing-service-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/agricultural-marketing-service/conformance/agricultural-marketing-service-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/agricultural-marketing-service-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/agricultural-marketing-service/overlays/agricultural-marketing-service-mars-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/agricultural-marketing-service-mars-api-certification-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/agricultural-marketing-service/hosts/agricultural-marketing-service-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/agricultural-marketing-service-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/agricultural-marketing-service/integrations/agricultural-marketing-service-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/agricultural-marketing-service-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/agricultural-marketing-service/vendors/agricultural-marketing-service-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/agricultural-marketing-service-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.ams.usda.gov/news
 - group: commercial
   href: https://artifacts.apis.io/agricultural-marketing-service/plans/agricultural-marketing-service-plans-pricing.yml
   title: ''
@@ -263,6 +329,10 @@ json_structures:
   property_count: 2
   slug: mars-api-reports-list-response-structure
 jsonld:
+- class_count: 8
+  name: Agricultural Marketing Service Context
+  property_count: 26
+  slug: agricultural-marketing-service-context
 - class_count: 9
   name: Agricultural Marketing Service Mars Api Context
   property_count: 25
@@ -275,15 +345,15 @@ network: true
 overview: 'Agricultural Marketing Service is listed with 4 APIs on the [APIs.io](https://apis.io/) network, including Offices API, Reports API, and 2 more. Tagged areas include Agriculture, Federal Government, Market News, Livestock, and Dairy.
 
 
-  The Agricultural Marketing Service catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Agricultural Marketing Service catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Agricultural Marketing Service''s developer surface includes authentication, engineering blog, developer portal, and 13 more developer resources.'
+  Agricultural Marketing Service''s developer surface includes authentication, engineering blog, developer portal, and 26 more developer resources.'
 plans:
 - name: Agricultural Marketing Service Plans Pricing
   plan_count: 3
   slug: agricultural-marketing-service-plans-pricing
-random_paper: 6
+random_paper: 20
 rate_limits:
 - limit_count: 5
   name: Agricultural Marketing Service Rate Limits
@@ -301,6 +371,18 @@ rules:
     warn: 4
   slug: agricultural-marketing-service-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 96
+  extends:
+  - spectral:oas
+  name: Agricultural Marketing Service API Rules
+  rule_count: 55
+  severity_counts:
+    error: 53
+    hint: 0
+    info: 1
+    warn: 1
+  slug: agricultural-marketing-service-rules
+- authorship: generated
   effective_rule_count: 70
   extends:
   - spectral:oas
@@ -314,7 +396,7 @@ rules:
   slug: agricultural-marketing-service-spectral-rules
 score:
   band: thin
-  composite: 32.3
+  composite: 32.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -323,23 +405,23 @@ score:
       mean: 13.3
       score: 18.6
       weight: 0.15
-    base: 31.52
+    base: 32.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.31
+    uncapped: 32.87
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 30
     catalog_earned: 75.0
     catalog_earned_first_party: 0.0
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
     access_clarity: 23.4
-    contract_governance: 27.3
+    contract_governance: 31.8
     contract_quality: 31.9
-    developer_ergonomics: 34.5
-    discoverability: 71.4
+    developer_ergonomics: 33.7
+    discoverability: 73.2
     operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -349,19 +431,21 @@ score:
   previous_composite: 32.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 3
       marker_coverage: 100.0
       total: 3
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,14 +47,14 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 15.6
-  scored_at: '2026-11-28'
+  score: 16.6
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Image hosting API for uploading and managing images.
   name: BeeIMG API
   slug: beeimg-api
-artifact_total: 7
+artifact_total: 6
 common:
 - group: operate
   href: https://artifacts.apis.io/beeimg-com/rate-limits/beeimg-com-rate-limits.yml
@@ -141,6 +143,14 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/beeimg-com-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://beeimg.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://beeimg.com/.well-known/skills/index.json
 coverage:
   checked: '2026-11-02'
   detail: API documentation page is a JavaScript‑rendered single‑page app with no machine‑readable spec.
@@ -164,35 +174,30 @@ network: true
 overview: 'BeeIMG is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Image Hosting, Free, Unlimited, Sharing, and Sri Lanka.
 
 
-  BeeIMG''s developer surface includes authentication, engineering blog, documentation, API reference, and 15 more developer resources.'
+  BeeIMG''s developer surface includes authentication, engineering blog, documentation, API reference, and 17 more developer resources.'
 plans:
 - name: BeeIMG Plans Pricing
   plan_count: 3
   slug: beeimg-com-plans-pricing
-random_paper: 19
+random_paper: 1
 rate_limits:
 - limit_count: 1
   name: BeeIMG Rate Limits
   slug: beeimg-com-rate-limits
-scopes:
-- name: BeeIMG Scopes
-  scope_count: 0
-  slug: beeimg-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 29.9
+  composite: 29.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: -0.21
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 13.7
       weight: 0.15
-    base: 28.63
+    base: 29.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.89
+    uncapped: 29.52
   coverage:
     artifact_dirs: 24
     catalog_earned: 52.0
@@ -200,12 +205,12 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 61.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 31.0
+    developer_ergonomics: 36.5
     discoverability: 70.0
     operational_transparency: 23.8
   jurisdiction:
@@ -230,9 +235,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 13.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -37,6 +37,11 @@ apis:
   slug: clubgrants-co-uk-mcp-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/clubgrants-co-uk/capabilities/clubgrants-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/clubgrants-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/clubgrants-co-uk/agentic-access/clubgrants-co-uk-agentic-access.yml
   title: ''
@@ -194,12 +199,12 @@ overview: 'Club Grants publishes 1 API contract, indexed on the [APIs.io](https:
   The Club Grants catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Club Grants'' developer surface includes authentication, support, and 27 more developer resources.'
+  Club Grants'' developer surface includes authentication, support, and 28 more developer resources.'
 plans:
 - name: Club Grants Plans Pricing
   plan_count: 0
   slug: clubgrants-co-uk-plans-pricing
-random_paper: 15
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Club Grants Rate Limits

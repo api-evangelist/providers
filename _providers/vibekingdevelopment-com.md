@@ -1,0 +1,217 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: deployed
+    delegated_identity: false
+    dns_aid_index: true
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: true
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 10.3
+  scored_at: '2026-12-12'
+api_count: 0
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/vibekingdevelopment-com/plans/vibekingdevelopment-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/vibekingdevelopment-com-plans-pricing.yml
+- group: auth
+  href: https://artifacts.apis.io/vibekingdevelopment-com/security/vibekingdevelopment-com-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/vibekingdevelopment-com-vulnerability-disclosure.yml
+- group: agent
+  href: https://artifacts.apis.io/vibekingdevelopment-com/llms/vibekingdevelopment-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/vibekingdevelopment-com-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/vibekingdevelopment-com/well-known/vibekingdevelopment-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/vibekingdevelopment-com-security.txt
+- group: agent
+  href: https://artifacts.apis.io/vibekingdevelopment-com/well-known/vibekingdevelopment-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/vibekingdevelopment-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/vibekingdevelopment-com/hosts/vibekingdevelopment-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/vibekingdevelopment-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/vibekingdevelopment-com/vendors/vibekingdevelopment-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/vibekingdevelopment-com-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/vibekingdevelopment-com/security/vibekingdevelopment-com-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/vibekingdevelopment-com-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/vibekingdevelopment-com/security/vibekingdevelopment-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/vibekingdevelopment-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://vibekingdevelopment.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://vibekingdevelopment.com/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://vibekingdevelopment.com/voorwaarden
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://vibekingdevelopment.com/prijzen
+- group: operate
+  title: ''
+  type: Support
+  url: https://vibekingdevelopment.com/contact
+coverage:
+  checked: '2026-11-28'
+  detail: No public API documentation or machine‑readable contract was found; openapi.json returned 404.
+  evidence:
+  - status: 404
+    url: https://api.vibekingdevelopment.com/openapi.json
+  reason: no-developer-program
+  state: none
+created: '2026-11-28'
+description: Vibeking is a Dutch online service founded in 2026 that monitors website health, SEO performance, AI visibility, analytics and advertising. It provides monthly reports and concrete fix tasks, offering free health checks and paid plans for businesses. Vibeking is a service of Romet Trade, located in Loosdrecht, Netherlands, registered with KVK 42158919.
+image: https://vibekingdevelopment.com/og-image.png
+layout: provider
+modified: '2026-11-28'
+name: Vibeking
+nav: Providers
+network: true
+overview: 'Vibeking is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, SEO, Monitoring, Artificial Intelligence, and Analytics.
+
+
+  Vibeking''s developer surface includes pricing, support, and 12 more developer resources.'
+plans:
+- name: Vibeking Plans Pricing
+  plan_count: 4
+  slug: vibekingdevelopment-com-plans-pricing
+random_paper: 18
+score:
+  band: emerging
+  composite: 19.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 15.1
+      score: 18.2
+      weight: 0.15
+    base: 19.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.47
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 39.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 76.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 51.1
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 4.7
+    discoverability: 66.1
+    operational_transparency: 9.5
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - netherlands
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - benelux
+    - europe
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 19.5
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 18.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Vibeking Domain Security
+  slug: vibekingdevelopment-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: Vibeking Vulnerability Disclosure
+  slug: vibekingdevelopment-com-vulnerability-disclosure
+  summary_line: security.txt · contact published
+slug: vibekingdevelopment-com
+tags:
+- Company
+- SEO
+- Monitoring
+- Artificial Intelligence
+- Analytics
+- Netherlands
+website: https://vibekingdevelopment.com/
+---

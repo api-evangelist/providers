@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 59.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 0
@@ -60,131 +62,366 @@ apis:
   baseurl_source: declared
   description: The Advocate Offers API from Talkable — 4 operation(s) for advocate offers.
   name: Talkable Advocate Offers API
+  phrasing_intents:
+  - id: findAdvocateOffer
+    intent: Get an advocate offer by short code
+    question: How do I look up the offer behind a short URL?
+  - id: checkOfferClaimLinkStatus
+    intent: Check a claim link for an advocate offer
+    question: Is a claim link for an advocate offer still valid?
+  - id: shareViaEmail
+    intent: Email an advocate offer to recipients
+    question: How do I email an advocate offer to a list of people?
+  - id: shareViaSocialChannel
+    intent: Share an advocate offer on a social channel
+    question: How do I post an advocate offer on Facebook or LinkedIn?
+  phrasing_ops: 4
   slug: talkable-advocate-offers-api
 - baseURL: https://www.talkable.com/api/v2
   baseurl_source: declared
   description: The Advocate Signup API from Talkable — 1 operation(s) for advocate signup.
   name: Talkable Advocate Signup API
+  phrasing_intents:
+  - id: advocate_signup
+    intent: Receive an advocate signup webhook
+    question: How does Talkable notify me when a new advocate signs up?
+  phrasing_ops: 1
   slug: talkable-advocate-signup-api
 - baseURL: https://www.talkable.com/api/v2
   baseurl_source: declared
   description: The Assets API from Talkable — 2 operation(s) for assets.
   name: Talkable Assets API
+  phrasing_intents:
+  - id: listAssets
+    intent: List uploaded assets
+    question: Which images and files have I uploaded to my site?
+  - id: uploadAsset
+    intent: Upload an image or file
+    question: How do I upload a logo or image to my site?
+  - id: findAsset
+    intent: Get an uploaded asset
+    question: How do I retrieve one uploaded asset by its ID?
+  phrasing_ops: 3
   slug: talkable-assets-api
 - baseURL: https://www.talkable.com/api/v2
   baseurl_source: declared
   description: The Campaigns API from Talkable — 1 operation(s) for campaigns.
   name: Talkable Campaigns API
+  phrasing_intents:
+  - id: listCampaigns
+    intent: List campaigns
+    question: Which campaigns are running on my site?
+  phrasing_ops: 1
   slug: talkable-campaigns-api
 - baseURL: https://www.talkable.com/api/v2
   baseurl_source: declared
   description: The Check Unsubscribe API from Talkable — 1 operation(s) for check unsubscribe.
   name: Talkable Check Unsubscribe API
+  phrasing_intents:
+  - id: check_unsubscribe
+    intent: Check whether a webhook unsubscribe is valid
+    question: Is this webhook unsubscribe request signed with my security key?
+  phrasing_ops: 1
   slug: talkable-check-unsubscribe-api
 - baseURL: https://www.talkable.com/api/v2
   baseurl_source: declared
   description: The Claim Links API from Talkable — 1 operation(s) for claim links.
   name: Talkable Claim Links API
+  phrasing_intents:
+  - id: checkOfferClaimLinkStatus
+    intent: Check whether a claim link is active
+    question: Is a particular referral claim link still active?
+  phrasing_ops: 1
   slug: talkable-claim-links-api
 - baseURL: https://www.talkable.com/api/v2
   baseurl_source: declared
   description: The Coupons API from Talkable — 2 operation(s) for coupons.
   name: Talkable Coupons API
+  phrasing_intents:
+  - id: findCoupon
+    intent: Look up a coupon by code
+    question: What does a specific coupon code offer?
+  - id: checkIfGivenCouponCodeBelongsToGivenPerson
+    intent: Check a coupon belongs to a person
+    question: Does a given coupon code belong to a particular customer?
+  phrasing_ops: 2
   slug: talkable-coupons-api
 - baseURL: https://www.talkable.com/api/v2
   baseurl_source: declared
   description: The Create Coupon API from Talkable — 1 operation(s) for create coupon.
   name: Talkable Create Coupon API
+  phrasing_intents:
+  - id: create_coupon
+    intent: Create a coupon
+    question: How do I create a coupon through the create-coupon webhook?
+  phrasing_ops: 1
   slug: talkable-create-coupon-api
 - baseURL: https://www.talkable.com/api/v2
   baseurl_source: declared
   description: The Event API from Talkable — 1 operation(s) for event.
   name: Talkable Event API
+  phrasing_intents:
+  - id: event
+    intent: Receive a Talkable event webhook
+    question: How does Talkable send events to my webhook?
+  phrasing_ops: 1
   slug: talkable-event-api
 - baseURL: https://www.talkable.com/api/v2
   baseurl_source: declared
   description: The Friend Email Gating API from Talkable — 1 operation(s) for friend email gating.
   name: Talkable Friend Email Gating API
+  phrasing_intents:
+  - id: friend_email_gating
+    intent: Gating for friend email signups
+    question: How do I gate signups so only friends of a referrer can register?
+  phrasing_ops: 1
   slug: talkable-friend-email-gating-api
 - baseURL: https://www.talkable.com/api/v2
   baseurl_source: declared
   description: The Friend Offers API from Talkable — 1 operation(s) for friend offers.
   name: Talkable Friend Offers API
+  phrasing_intents:
+  - id: markVisitorOfferAsVisited
+    intent: Record a visitor clicking a friend offer
+    question: How do I track when a visitor clicks a friend offer link?
+  phrasing_ops: 1
   slug: talkable-friend-offers-api
 - baseURL: https://www.talkable.com/api/v2
   baseurl_source: declared
   description: The Loyalty API from Talkable — 5 operation(s) for loyalty.
   name: Talkable Loyalty API
+  phrasing_intents:
+  - id: listCollectActions
+    intent: List a member's loyalty collect actions
+    question: What loyalty points has a member collected so far?
+  - id: createCollectAction
+    intent: Record a loyalty collect action
+    question: How do I add a loyalty point collect action for a member?
+  - id: listManualAdjustmentActions
+    intent: List a member's manual adjustment actions
+    question: What manual points adjustments have been made to a member?
+  - id: adjustLoyaltyMembersPointsBalance
+    intent: Adjust a member's loyalty points balance
+    question: How do I give or take loyalty points from a member?
+  - id: findLoyaltyMember
+    intent: Find a loyalty member
+    question: How do I look up a loyalty member by email?
+  - id: updateLoyaltyMember
+    intent: Update a loyalty member's data
+    question: How do I change a loyalty member's custom properties or dates?
+  - id: listRedeemActions
+    intent: List a member's loyalty redemption actions
+    question: What has a member redeemed so far?
+  - id: createRedeemAction
+    intent: Record a loyalty redemption action
+    question: How do I record a member redeeming points for a reward?
+  phrasing_ops: 9
   slug: talkable-loyalty-api
 - baseURL: https://www.talkable.com/api/v2
   baseurl_source: declared
   description: The Metrics API from Talkable — 2 operation(s) for metrics.
   name: Talkable Metrics API
+  phrasing_intents:
+  - id: calculateMetric
+    intent: Calculate a metric over a date range
+    question: How do I get a metric like referrals or conversions for a site over a period?
+  - id: calculateMetricWithAllSegmentedInformation
+    intent: Get a segmented metric value
+    question: How do I break a metric down by campaign tags over a date range?
+  phrasing_ops: 2
   slug: talkable-metrics-api
 - baseURL: https://www.talkable.com/api/v2
   baseurl_source: declared
   description: The Offer Claims API from Talkable — 1 operation(s) for offer claims.
   name: Talkable Offer Claims API
+  phrasing_intents:
+  - id: shareAndClaimOffer
+    intent: Share and claim an offer
+    question: How do I send a friend an offer link and claim it for the advocate?
+  phrasing_ops: 1
   slug: talkable-offer-claims-api
 - baseURL: https://www.talkable.com/api/v2
   baseurl_source: declared
   description: The Origins API from Talkable — 8 operation(s) for origins.
   name: Talkable Origins API
+  phrasing_intents:
+  - id: createOrigin
+    intent: Create an origin for a site
+    question: How do I register a new origin for a site slug?
+  - id: createAffiliateMember
+    intent: Create an affiliate member origin
+    question: How do I add an affiliate member as an origin?
+  - id: createEvent
+    intent: Create an event origin
+    question: How do I record an event as an origin?
+  - id: createPurchase
+    intent: Create a purchase origin
+    question: How do I record a purchase origin for an affiliate or partner?
+  - id: createBatchOfAffiliateMembers
+    intent: Create affiliate members in bulk
+    question: Can I import many affiliate members at once?
+  - id: createBatchOfEvents
+    intent: Create events in bulk
+    question: Can I import many events at once?
+  - id: createBatchOfPurchases
+    intent: Create purchases in bulk
+    question: Can I import many purchases at once?
+  - id: markOriginAsRefunded
+    intent: Mark an origin as refunded
+    question: How do I mark an origin as refunded?
+  phrasing_ops: 8
   slug: talkable-origins-api
 - baseURL: https://www.talkable.com/api/v2
   baseurl_source: declared
   description: The People API from Talkable — 9 operation(s) for people.
   name: Talkable People API
+  phrasing_intents:
+  - id: checkIfGivenCouponCodeBelongsToGivenPerson
+    intent: Check whether a coupon code belongs to a person
+    question: Does a particular coupon code belong to a given advocate?
+  - id: findPerson
+    intent: Look up a person
+    question: How do I find a person by their email or customer ID?
+  - id: updatePerson
+    intent: Update or create a person
+    question: How do I create a new person or update an existing one?
+  - id: getFriendsReferredByAdvocate
+    intent: List people an advocate referred
+    question: Who has an advocate referred?
+  - id: getAdvocatesWhoReferredFriend
+    intent: List advocates who referred a person
+    question: Who referred a particular friend?
+  - id: getRewardsReceivedByPerson
+    intent: List rewards a person earned
+    question: What rewards has a person earned in the referral program?
+  - id: getSharesMadeByPerson
+    intent: List shares a person made
+    question: Which shares has a person made?
+  - id: anonymizePerson
+    intent: Anonymize a person's personal data
+    question: How do I remove a person's personal data?
+  phrasing_ops: 10
   slug: talkable-people-api
 - baseURL: https://www.talkable.com/api/v2
   baseurl_source: declared
   description: The Post Share API from Talkable — 1 operation(s) for post share.
   name: Talkable Post Share API
+  phrasing_intents:
+  - id: post_share
+    intent: Send a post share webhook
+    question: How do I send a post share webhook to Talkable?
+  phrasing_ops: 1
   slug: talkable-post-share-api
 - baseURL: https://www.talkable.com/api/v2
   baseurl_source: declared
   description: The Referral API from Talkable — 1 operation(s) for referral.
   name: Talkable Referral API
+  phrasing_intents:
+  - id: referral
+    intent: Receive a referral webhook
+    question: How does Talkable send a referral webhook?
+  phrasing_ops: 1
   slug: talkable-referral-api
 - baseURL: https://www.talkable.com/api/v2
   baseurl_source: declared
   description: The Referrals API from Talkable — 3 operation(s) for referrals.
   name: Talkable Referrals API
+  phrasing_intents:
+  - id: getFriendsReferredByAdvocate
+    intent: List people an advocate referred
+    question: Who has my advocate referred?
+  - id: getAdvocatesWhoReferredFriend
+    intent: List advocates who referred a friend
+    question: Which advocates referred a particular friend?
+  - id: updateReferralStatus
+    intent: Approve or void a referral
+    question: Can I approve a referral that's still pending?
+  phrasing_ops: 3
   slug: talkable-referrals-api
 - baseURL: https://www.talkable.com/api/v2
   baseurl_source: declared
   description: The Refunds API from Talkable — 1 operation(s) for refunds.
   name: Talkable Refunds API
+  phrasing_intents:
+  - id: markOriginAsRefunded
+    intent: Mark an origin as refunded
+    question: How do I mark a referral origin as refunded?
+  phrasing_ops: 1
   slug: talkable-refunds-api
 - baseURL: https://www.talkable.com/api/v2
   baseurl_source: declared
   description: The Reward API from Talkable — 1 operation(s) for reward.
   name: Talkable Reward API
+  phrasing_intents:
+  - id: reward
+    intent: Reward a referral
+    question: How do I reward a customer for a successful referral?
+  phrasing_ops: 1
   slug: talkable-reward-api
 - baseURL: https://www.talkable.com/api/v2
   baseurl_source: declared
   description: The Rewards API from Talkable — 3 operation(s) for rewards.
   name: Talkable Rewards API
+  phrasing_intents:
+  - id: shareAndClaimOffer
+    intent: Share an offer with a friend
+    question: How do I send a referral offer to a friend's email?
+  - id: getRewardsReceivedByPerson
+    intent: List rewards a person earned
+    question: Which rewards has a referred person earned in the program?
+  - id: listRewards
+    intent: List rewards for a visitor
+    question: What rewards are available to a visitor?
+  phrasing_ops: 3
   slug: talkable-rewards-api
 - baseURL: https://www.talkable.com/api/v2
   baseurl_source: declared
   description: The Shares API from Talkable — 4 operation(s) for shares.
   name: Talkable Shares API
+  phrasing_intents:
+  - id: shareAndClaimOffer
+    intent: Share an offer and claim it for a friend
+    question: How do I send a referral offer to a friend's email?
+  - id: getSharesMadeByPerson
+    intent: List shares made by a person
+    question: Which offers has a particular advocate shared?
+  - id: shareViaEmail
+    intent: Email an offer to recipients
+    question: How do I email a referral offer to a list of friends?
+  - id: shareViaSocialChannel
+    intent: Share an offer on a social channel
+    question: How do I post a referral offer on Facebook or Twitter?
+  phrasing_ops: 4
   slug: talkable-shares-api
 - baseURL: https://www.talkable.com/api/v2
   baseurl_source: declared
   description: The Traffic Sources API from Talkable — 1 operation(s) for traffic sources.
   name: Talkable Traffic Sources API
+  phrasing_intents:
+  - id: listTrafficSources
+    intent: List traffic sources
+    question: Which traffic sources are sending visitors to my site?
+  phrasing_ops: 1
   slug: talkable-traffic-sources-api
 - baseURL: https://www.talkable.com/api/v2
   baseurl_source: declared
   description: The Unsubscribe API from Talkable — 1 operation(s) for unsubscribe.
   name: Talkable Unsubscribe API
+  phrasing_intents:
+  - id: unsubscribe
+    intent: Unsubscribe a webhook
+    question: How do I stop a Talkable webhook from firing?
+  phrasing_ops: 1
   slug: talkable-unsubscribe-api
 - baseURL: https://www.talkable.com/api/v2
   baseurl_source: declared
   description: The Visitors API from Talkable — 1 operation(s) for visitors.
   name: Talkable Visitors API
+  phrasing_intents:
+  - id: createVisitor
+    intent: Create a visitor for a site
+    question: How do I add a new visitor to a Talkable site?
+  phrasing_ops: 1
   slug: talkable-visitors-api
 artifact_total: 66
 asyncapis:
@@ -477,6 +714,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/talkable-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://talkable.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://talkable.com/.well-known/skills/index.json
 created: '2026-07-17'
 description: Talkable is a referral marketing and loyalty platform that helps e-commerce and subscription brands acquire and retain customers through referral programs, loyalty campaigns, and advocacy incentives. It provides a RESTful JSON API (v2) for origins (off-site purchase and event ingestion), offers and shares, referrals, people, coupons, loyalty members, metrics, assets, and traffic sources; native iOS and Android SDKs plus an official Ruby gem; a nine-event webhook surface; and a customer-facing hosted MCP server that lets AI agents operate a Talkable program over the Model Context Protocol using OAuth 2.1 or API keys. Talkable is backed by 500 Global.
 finops:
@@ -503,12 +748,12 @@ overview: 'Talkable publishes 2 API contracts, indexed on the [APIs.io](https://
   The Talkable catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Talkable''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, authentication, changelog, and 37 more developer resources.'
+  Talkable''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, authentication, changelog, and 39 more developer resources.'
 plans:
 - name: Talkable Plans Pricing
   plan_count: 4
   slug: talkable-plans-pricing
-random_paper: 0
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Talkable Rate Limits
@@ -533,7 +778,7 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: strong
-  composite: 65.7
+  composite: 64.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -548,9 +793,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 62.52
+    base: 61.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.66
+    uncapped: 64.4
   coverage:
     artifact_dirs: 44
     catalog_earned: 53.5
@@ -558,12 +803,12 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.3
   facets:
     access_clarity: 87.2
     contract_governance: 31.8
     contract_quality: 56.7
-    developer_ergonomics: 73.2
+    developer_ergonomics: 66.9
     discoverability: 75.0
     operational_transparency: 38.1
   previous_composite: 65.7
@@ -583,8 +828,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.3
-  scored_at: '2026-11-28'
+  score: 15.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://nitric.io/docs/apis
@@ -141,6 +143,14 @@ common:
   title: ''
   type: FinOps
   url: finops/nitric-finops.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nitrictech/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nitrictech/sugabots
 created: '2026-06-20'
 description: Nitric is an open-source cloud framework and infrastructure-from-code SDK plus CLI for building cloud applications in TypeScript, Python, Go, or Dart. You declare resources - APIs, schedules, queues, topics, buckets, key-value stores, secrets, and websockets - directly in your application code, and Nitric provisions them across AWS, Google Cloud, or Azure via pluggable Pulumi or Terraform providers. Nitric is a framework / IaC tool, not a hosted REST API - the APIs you build are deployed to your own cloud.
 finops:
@@ -160,19 +170,19 @@ network: true
 overview: 'Nitric publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including API Resource, Schedule Resource, Queue Resource, and 8 more. Tagged areas include Infrastructure from Code, Cloud Framework, SDK, CLI, and Serverless.
 
 
-  Nitric''s developer surface includes documentation and 7 more developer resources.'
+  Nitric''s developer surface includes documentation and 9 more developer resources.'
 plans:
 - name: Nitric Plans Pricing
   plan_count: 2
   slug: nitric-plans-pricing
-random_paper: 25
+random_paper: 5
 rate_limits:
 - limit_count: 2
   name: Nitric Rate Limits
   slug: nitric-rate-limits
 score:
   band: emerging
-  composite: 18.7
+  composite: 19.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -181,9 +191,9 @@ score:
       mean: 15.1
       score: 0.0
       weight: 0.15
-    base: 20.99
+    base: 22.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.73
+    uncapped: 19.91
   coverage:
     artifact_dirs: 12
     catalog_earned: 41.0
@@ -191,12 +201,12 @@ score:
     catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 4.3
     contract_governance: 0.0
     contract_quality: 35.8
-    developer_ergonomics: 16.7
+    developer_ergonomics: 22.6
     discoverability: 66.1
     operational_transparency: 9.5
   previous_composite: 18.7
@@ -207,8 +217,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

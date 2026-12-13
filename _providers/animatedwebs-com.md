@@ -15,13 +15,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,14 +46,14 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-28'
+  score: 27.4
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Anonymous, read‑only template metadata API.
   name: AnimatedWebs Catalog API
   slug: animatedwebs-catalog-api
-artifact_total: 12
+artifact_total: 11
 common:
 - group: design
   href: https://artifacts.apis.io/animatedwebs-com/rules/animatedwebs-com-rules.yml
@@ -247,7 +249,7 @@ plans:
 - name: AnimatedWebs Plans Pricing
   plan_count: 4
   slug: animatedwebs-com-plans-pricing
-random_paper: 20
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: AnimatedWebs Rate Limits
@@ -265,21 +267,16 @@ rules:
     info: 1
     warn: 1
   slug: animatedwebs-com-rules
-scopes:
-- name: AnimatedWebs Scopes
-  scope_count: 0
-  slug: animatedwebs-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 48.7
+  composite: 47.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 1.97
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 28.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -287,22 +284,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.11
+    base: 45.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.74
+    uncapped: 47.19
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 65.8
     catalog_earned_first_party: 12.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 17.5
-    developer_ergonomics: 42.1
+    developer_ergonomics: 41.2
     discoverability: 91.7
     operational_transparency: 47.6
   needs_work:
@@ -321,13 +318,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 28.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/animatedwebs-com/animatedwebs-com-2026-12-08T192258.png
 security:
 - kind: authentication
   name: AnimatedWebs Authentication

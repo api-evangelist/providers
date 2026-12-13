@@ -1,27 +1,26 @@
 ---
 access_model:
-  confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Enterprise · Open access
-  onboarding: open
+  confidence: high
+  label: Enterprise
+  onboarding: unknown
   pricing: enterprise
-  public: true
+  public: false
   source:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,9 +44,16 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.6
-  scored_at: '2026-11-28'
-api_count: 21
+  score: 43.6
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 87
+  human_in_the_loop: 1
+  name: JPMorgan Chase Agentic Access
+  operation_count: 185
+  slug: jp-morgan-chase-agentic-access
+  summary_line: 185 operations · 87 acting · 1 human-in-the-loop
+api_count: 22
 apis:
 - baseURL: https://api.payments.jpmorgan.com/trust-safety/v1
   baseurl_source: contract
@@ -535,35 +542,6 @@ apis:
     question: How do I confirm an individual's or business's identity before onboarding them?
   phrasing_ops: 1
   slug: jp-morgan-chase-entity-validation-api
-- baseURL: https://api.payments.jpmorgan.com/trust-safety/v1
-  baseurl_source: contract
-  description: Service Health Checks
-  name: JPMorgan Chase Health API
-  phrasing_intents:
-  - id: getHealth
-    intent: Check the API service is up
-    question: Is the JPMorgan Chase API service up and running?
-  phrasing_ops: 1
-  slug: jp-morgan-chase-health-api
-- baseURL: https://api-ms.payments.jpmorgan.com/api/v1
-  baseurl_source: contract
-  description: Validate the health of the service.
-  name: JPMorgan Chase Health Check API
-  phrasing_intents:
-  - id: getHealthcheck
-    intent: Check the Account Updater service health
-    question: Is the Account Updater service up?
-  - id: getCheckoutHealthcheck
-    intent: Check the checkout service health
-    question: Is the checkout service healthy?
-  - id: getHealthCheck
-    intent: Check the dispute service health
-    question: Is the dispute management service up?
-  - id: v1GetSubscriptionsHealth
-    intent: Check the notification subscription service health
-    question: Is the notification subscription service up?
-  phrasing_ops: 4
-  slug: jp-morgan-chase-health-check-api
 - baseURL: https://api.payments.jpmorgan.com/commerce/configuration/v1
   baseurl_source: contract
   description: Merchant entity information
@@ -801,28 +779,6 @@ apis:
     question: What is the status of a payment return I initiated?
   phrasing_ops: 2
   slug: jp-morgan-chase-payment-returns-api
-- baseURL: https://api.payments.jpmorgan.com/payment/v2
-  baseurl_source: contract
-  description: API to initiate payments
-  name: JPMorgan Chase Payments API
-  phrasing_intents:
-  - id: createPayment
-    intent: Initiate a payment
-    question: How do I send a customer's money to a beneficiary?
-  - id: getPayments
-    intent: Query payments by end-to-end ID
-    question: Can I look up a payment by the end-to-end ID my customer gave me?
-  - id: getPayment
-    intent: Get a payment by payment ID
-    question: What is the status of a payment I already sent?
-  - id: acknowledgePayments
-    intent: Acknowledge a payment request
-    question: How do I confirm a payment request I set up earlier?
-  - id: retrievePaymentsDetails
-    intent: Retrieve a payment request by ID
-    question: Can I fetch the details of a payment request by its ID?
-  phrasing_ops: 5
-  slug: jp-morgan-chase-payments-api
 - baseURL: https://apigateway.jpmorgan.com/tsapi/paybybank/v2
   baseurl_source: contract
   description: Pay By Bank - PayoutsPayments
@@ -1058,7 +1014,58 @@ apis:
     question: Is the API up and responding?
   phrasing_ops: 1
   slug: jp-morgan-chase-banking-api
-artifact_total: 99
+- baseURL: https://api.payments.jpmorgan.com/trust-safety/v1
+  baseurl_source: declared
+  description: Service Health Checks
+  name: JPMorgan Chase Health API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check the API service is up
+    question: Is the JPMorgan Chase API service up and running?
+  phrasing_ops: 1
+  slug: jp-morgan-chase-health-api
+- baseURL: https://api-ms.payments.jpmorgan.com/api/v1
+  baseurl_source: declared
+  description: Validate the health of the service.
+  name: JPMorgan Chase Health Check API
+  phrasing_intents:
+  - id: getHealthcheck
+    intent: Check the Account Updater service health
+    question: Is the Account Updater service up?
+  - id: getCheckoutHealthcheck
+    intent: Check the checkout service health
+    question: Is the checkout service healthy?
+  - id: v1GetSubscriptionsHealth
+    intent: Check the notification subscription service health
+    question: Is the notification subscription service up?
+  - id: getHealthCheck
+    intent: Check the dispute service health
+    question: Is the dispute management service up?
+  phrasing_ops: 4
+  slug: jp-morgan-chase-health-check-api
+- baseURL: https://api.payments.jpmorgan.com/payment/v2
+  baseurl_source: declared
+  description: API to initiate payments
+  name: JPMorgan Chase Payments API
+  phrasing_intents:
+  - id: createPayment
+    intent: Initiate a payment
+    question: How do I send a customer's money to a beneficiary?
+  - id: getPayments
+    intent: Query payments by end-to-end ID
+    question: Can I look up a payment by the end-to-end ID my customer gave me?
+  - id: getPayment
+    intent: Get a payment by payment ID
+    question: What is the status of a payment I already sent?
+  - id: acknowledgePayments
+    intent: Acknowledge a payment request
+    question: How do I confirm a payment request I set up earlier?
+  - id: retrievePaymentsDetails
+    intent: Retrieve a payment request by ID
+    question: Can I fetch the details of a payment request by its ID?
+  phrasing_ops: 5
+  slug: jp-morgan-chase-payments-api
+artifact_total: 269
 asyncapis:
 - description: ''
   name: Jp Morgan Chase Webhooks
@@ -1143,6 +1150,89 @@ collections:
   name: Webhooks API
   slug: open-jp-morgan-chase-webhooks-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/jp-morgan-chase/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.jpmorganchase.com/legal/privacy
+- group: agent
+  href: https://artifacts.apis.io/jp-morgan-chase/agentic-access/jp-morgan-chase-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/jp-morgan-chase-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/jp-morgan-chase/rules/jp-morgan-chase-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/jp-morgan-chase-rules.yml
+- group: design
+  href: https://artifacts.apis.io/jp-morgan-chase/json-ld/jp-morgan-chase-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/jp-morgan-chase-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/jp-morgan-chase/vocabulary/jp-morgan-chase-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/jp-morgan-chase-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/jp-morgan-chase/data-model/jp-morgan-chase-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/jp-morgan-chase-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/jp-morgan-chase/changelog/jp-morgan-chase-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/jp-morgan-chase-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/jp-morgan-chase/conventions/jp-morgan-chase-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/jp-morgan-chase-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/jp-morgan-chase/sandbox/jp-morgan-chase-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/jp-morgan-chase-sandbox.yml
+- group: design
+  href: https://artifacts.apis.io/jp-morgan-chase/errors/jp-morgan-chase-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/jp-morgan-chase-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/jp-morgan-chase/conformance/jp-morgan-chase-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/jp-morgan-chase-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/jp-morgan-chase/overlays/jp-morgan-chase-account-information-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/jp-morgan-chase-account-information-api-certification-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/jp-morgan-chase/hosts/jp-morgan-chase-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/jp-morgan-chase-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/jp-morgan-chase/integrations/jp-morgan-chase-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/jp-morgan-chase-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/jp-morgan-chase/vendors/jp-morgan-chase-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/jp-morgan-chase-vendors.yml
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.jpmorganchase.com/about/leadership
 - group: other
   href: https://artifacts.apis.io/jp-morgan-chase/capabilities/jp-morgan-chase-capability-edges.yml
   title: ''
@@ -1244,10 +1334,6 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.jpmorgan.com/terms
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.jpmorganchase.com/privacy
 - group: build
   href: https://artifacts.apis.io/jp-morgan-chase/examples/jp-morgan-chase-examples.yml
   title: ''
@@ -1314,18 +1400,516 @@ graphqls:
   name: JPMorgan Chase GraphQL Schema
   slug: jpmorgan-chase-graphql
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/jp-morgan-chase.png
+json_schemas:
+- name: acceptDisputeResponse
+  property_count: 6
+  slug: jp-morgan-chase-accept-dispute-response
+- name: acceptRequest
+  property_count: 1
+  slug: jp-morgan-chase-accept-request
+- name: AccountBalanceResponseV2
+  property_count: 2
+  slug: jp-morgan-chase-account-balance-response-v2
+- name: AccountBalances
+  property_count: 2
+  slug: jp-morgan-chase-account-balances
+- name: Account Contact entity
+  property_count: 1
+  slug: jp-morgan-chase-account-contact
+- name: AccountDetails
+  property_count: 6
+  slug: jp-morgan-chase-account-details
+- name: accountGetUpdateResponse
+  property_count: 11
+  slug: jp-morgan-chase-account-get-update-response
+- name: Account Payment Networks
+  property_count: 3
+  slug: jp-morgan-chase-account-payment-networks
+- name: accountUpdateRequest
+  property_count: 5
+  slug: jp-morgan-chase-account-update-request
+- name: accountUpdateResponse
+  property_count: 10
+  slug: jp-morgan-chase-account-update-response
+- name: Account With Details entity
+  property_count: 0
+  slug: jp-morgan-chase-account-with-details
+- name: Accounts entity
+  property_count: 3
+  slug: jp-morgan-chase-accounts
+- name: ackMessagesRequest
+  property_count: 1
+  slug: jp-morgan-chase-ack-messages-request
+- name: ackMessagesResponse
+  property_count: 1
+  slug: jp-morgan-chase-ack-messages-response
+- name: acquirerTokenProvisionRequest
+  property_count: 6
+  slug: jp-morgan-chase-acquirer-token-provision-request
+- name: acquirerTokenProvisionResponse
+  property_count: 8
+  slug: jp-morgan-chase-acquirer-token-provision-response
+- name: AddAccountRestrictionRequestV2
+  property_count: 1
+  slug: jp-morgan-chase-add-account-restriction-request-v2
+- name: AddAccountRestrictionResponseV2
+  property_count: 2
+  slug: jp-morgan-chase-add-account-restriction-response-v2
+- name: authenticationByIdRequest
+  property_count: 14
+  slug: jp-morgan-chase-authentication-by-id-request
+- name: authenticationByIdResponse
+  property_count: 12
+  slug: jp-morgan-chase-authentication-by-id-response
+- name: authenticationRequest
+  property_count: 9
+  slug: jp-morgan-chase-authentication-request
+- name: authenticationResponse
+  property_count: 13
+  slug: jp-morgan-chase-authentication-response
+- name: AuthorizeRequest
+  property_count: 3
+  slug: jp-morgan-chase-authorize-request
+- name: BalanceInquiry
+  property_count: 4
+  slug: jp-morgan-chase-balance-inquiry
+- name: bulkImportFileStatusResponse
+  property_count: 19
+  slug: jp-morgan-chase-bulk-import-file-status-response
+- name: catalogProduct
+  property_count: 4
+  slug: jp-morgan-chase-catalog-product
+- name: challengeDisputeResponse
+  property_count: 6
+  slug: jp-morgan-chase-challenge-dispute-response
+- name: challengeRequest
+  property_count: 2
+  slug: jp-morgan-chase-challenge-request
+- name: checkoutIntentRequest
+  property_count: 6
+  slug: jp-morgan-chase-checkout-intent-request
+- name: checkoutIntentResponse
+  property_count: 2
+  slug: jp-morgan-chase-checkout-intent-response
+- name: ClientListResponse
+  property_count: 2
+  slug: jp-morgan-chase-client-list-response
+- name: ClientResponse
+  property_count: 11
+  slug: jp-morgan-chase-client-response
+- name: ClientUpdatedResponse
+  property_count: 11
+  slug: jp-morgan-chase-client-updated-response
+- name: ClientVerificationRequest
+  property_count: 1
+  slug: jp-morgan-chase-client-verification-request
+- name: communication
+  property_count: 4
+  slug: jp-morgan-chase-communication
+- name: communicationUpdate
+  property_count: 2
+  slug: jp-morgan-chase-communication-update
+- name: ConsentRequest
+  property_count: 6
+  slug: jp-morgan-chase-consent-request
+- name: ConsentResponse
+  property_count: 1
+  slug: jp-morgan-chase-consent-response
+- name: consumerProfileIdResponse
+  property_count: 4
+  slug: jp-morgan-chase-consumer-profile-id-response
+- name: consumerProfileResponse
+  property_count: 18
+  slug: jp-morgan-chase-consumer-profile-response
+- name: consumerProfile
+  property_count: 13
+  slug: jp-morgan-chase-consumer-profile
+- name: consumerUpdatedProfileResponse
+  property_count: 18
+  slug: jp-morgan-chase-consumer-updated-profile-response
+- name: CreateAccountRequestV2
+  property_count: 7
+  slug: jp-morgan-chase-create-account-request-v2
+- name: CreateAccountResponseV2
+  property_count: 8
+  slug: jp-morgan-chase-create-account-response-v2
+- name: createAddress
+  property_count: 12
+  slug: jp-morgan-chase-create-address
+- name: CreateClientRequestSmbdo
+  property_count: 5
+  slug: jp-morgan-chase-create-client-request-smbdo
+- name: CreatePartyRequest
+  property_count: 11
+  slug: jp-morgan-chase-create-party-request
+- name: createPaymentMethod
+  property_count: 12
+  slug: jp-morgan-chase-create-payment-method
+- name: CreateSessionRequest
+  property_count: 2
+  slug: jp-morgan-chase-create-session-request
+- name: DecisionActionRequest
+  property_count: 3
+  slug: jp-morgan-chase-decision-action-request
+- name: DecisionBulkRequest
+  property_count: 1
+  slug: jp-morgan-chase-decision-bulk-request
+- name: DecisionBulkResponse
+  property_count: 1
+  slug: jp-morgan-chase-decision-bulk-response
+- name: DecisionResponse
+  property_count: 5
+  slug: jp-morgan-chase-decision-response
+- name: disputeDetailsResponse
+  property_count: 3
+  slug: jp-morgan-chase-dispute-details-response
+- name: disputeDocumentsResponse
+  property_count: 4
+  slug: jp-morgan-chase-dispute-documents-response
+- name: disputesRequest
+  property_count: 11
+  slug: jp-morgan-chase-disputes-request
+- name: disputesResponse
+  property_count: 4
+  slug: jp-morgan-chase-disputes-response
+- name: disputesStatusRequest
+  property_count: 2
+  slug: jp-morgan-chase-disputes-status-request
+- name: disputesStatusResponse
+  property_count: 4
+  slug: jp-morgan-chase-disputes-status-response
+- name: DocumentRequestListResponse
+  property_count: 2
+  slug: jp-morgan-chase-document-request-list-response
+- name: DocumentRequestResponse
+  property_count: 12
+  slug: jp-morgan-chase-document-request-response
+- name: DocumentResponse
+  property_count: 3
+  slug: jp-morgan-chase-document-response
+- name: downloadResponse
+  property_count: 6
+  slug: jp-morgan-chase-download-response
+- name: EntityDetails
+  property_count: 4
+  slug: jp-morgan-chase-entity-details
+- name: fileContent
+  property_count: 0
+  slug: jp-morgan-chase-file-content
+- name: fulfillDisputeResponse
+  property_count: 6
+  slug: jp-morgan-chase-fulfill-dispute-response
+- name: fulfillRequest
+  property_count: 2
+  slug: jp-morgan-chase-fulfill-request
+- name: GetAccountResponseV2
+  property_count: 12
+  slug: jp-morgan-chase-get-account-response-v2
+- name: healthCheckResource_2
+  property_count: 1
+  slug: jp-morgan-chase-health-check-resource-2
+- name: healthCheckResource_4
+  property_count: 1
+  slug: jp-morgan-chase-health-check-resource-4
+- name: healthCheckResource_5_2
+  property_count: 1
+  slug: jp-morgan-chase-health-check-resource-5-2
+- name: healthCheckResource
+  property_count: 1
+  slug: jp-morgan-chase-health-check-resource
+- name: HealthStatus
+  property_count: 5
+  slug: jp-morgan-chase-health-status
+- name: HolderInfoRequest
+  property_count: 2
+  slug: jp-morgan-chase-holder-info-request
+- name: HolderInfoResponse
+  property_count: 4
+  slug: jp-morgan-chase-holder-info-response
+- name: keyManagementRequest
+  property_count: 3
+  slug: jp-morgan-chase-key-management-request
+- name: keyManagementResponse
+  property_count: 1
+  slug: jp-morgan-chase-key-management-response
+- name: ListDocumentsResponse
+  property_count: 2
+  slug: jp-morgan-chase-list-documents-response
+- name: listLinkResponse
+  property_count: 2
+  slug: jp-morgan-chase-list-link-response
+- name: listMessagesResponse
+  property_count: 2
+  slug: jp-morgan-chase-list-messages-response
+- name: ListPartyResponse
+  property_count: 2
+  slug: jp-morgan-chase-list-party-response
+- name: ListRecipientsResponse
+  property_count: 5
+  slug: jp-morgan-chase-list-recipients-response
+- name: ListSessionResponse
+  property_count: 2
+  slug: jp-morgan-chase-list-session-response
+- name: ListWebhookResponse
+  property_count: 2
+  slug: jp-morgan-chase-list-webhook-response
+- name: ManageAccountRequestV2
+  property_count: 4
+  slug: jp-morgan-chase-manage-account-request-v2
+- name: ManageAccountResponseV2
+  property_count: 5
+  slug: jp-morgan-chase-manage-account-response-v2
+- name: MerchantOnboardingUpdate
+  property_count: 14
+  slug: jp-morgan-chase-merchant-onboarding-patch-request
+- name: MerchantOnboardingRequest
+  property_count: 14
+  slug: jp-morgan-chase-merchant-onboarding-request
+- name: MerchantOnboardingResponse
+  property_count: 16
+  slug: jp-morgan-chase-merchant-onboarding-response
+- name: MerchantResponse
+  property_count: 17
+  slug: jp-morgan-chase-merchant-response
+- name: messages
+  property_count: 4
+  slug: jp-morgan-chase-messages
+- name: MicrodepositAmounts
+  property_count: 1
+  slug: jp-morgan-chase-microdeposit-amounts
+- name: MicrodepositVerificationResponse
+  property_count: 1
+  slug: jp-morgan-chase-microdeposit-verification-response
+- name: notificationResponse
+  property_count: 47
+  slug: jp-morgan-chase-notification-response
+- name: notificationSearchResponse
+  property_count: 4
+  slug: jp-morgan-chase-notification-search-response
+- name: notificationTypeResponse
+  property_count: 1
+  slug: jp-morgan-chase-notification-type-response
+- name: PartyResponse
+  property_count: 17
+  slug: jp-morgan-chase-party-response
+- name: PaymentAuthStatusResponse
+  property_count: 13
+  slug: jp-morgan-chase-payment-auth-status-response
+- name: PaymentAuthorizationRequest
+  property_count: 2
+  slug: jp-morgan-chase-payment-authorization-request
+- name: PaymentHold
+  property_count: 11
+  slug: jp-morgan-chase-payment-hold
+- name: PaymentHolds
+  property_count: 2
+  slug: jp-morgan-chase-payment-holds
+- name: PaymentInitationDetails
+  property_count: 1
+  slug: jp-morgan-chase-payment-initation-details
+- name: paymentLink
+  property_count: 13
+  slug: jp-morgan-chase-payment-link
+- name: PaymentResponse
+  property_count: 1
+  slug: jp-morgan-chase-payment-response
+- name: Payment
+  property_count: 0
+  slug: jp-morgan-chase-payment
+- name: PaymentStatusRequest
+  property_count: 2
+  slug: jp-morgan-chase-payment-status-request
+- name: Payout
+  property_count: 6
+  slug: jp-morgan-chase-payout
+- name: PispProvidersRequest
+  property_count: 1
+  slug: jp-morgan-chase-pisp-providers-request
+- name: PostTransactionRequestV2
+  property_count: 13
+  slug: jp-morgan-chase-post-transaction-request-v2
+- name: publicKey
+  property_count: 3
+  slug: jp-morgan-chase-public-key
+- name: publicKeys
+  property_count: 1
+  slug: jp-morgan-chase-public-keys
+- name: QuestionListResponse
+  property_count: 2
+  slug: jp-morgan-chase-question-list-response
+- name: QuestionResponse
+  property_count: 7
+  slug: jp-morgan-chase-question-response
+- name: receiveMessagesResponse
+  property_count: 2
+  slug: jp-morgan-chase-receive-messages-response
+- name: RecipientRequest
+  property_count: 6
+  slug: jp-morgan-chase-recipient-request
+- name: Recipient
+  property_count: 12
+  slug: jp-morgan-chase-recipient
+- name: RecommendationsRequest
+  property_count: 2
+  slug: jp-morgan-chase-recommendations-request
+- name: RecommendationsResponse
+  property_count: 3
+  slug: jp-morgan-chase-recommendations-response
+- name: RefundsRequest
+  property_count: 4
+  slug: jp-morgan-chase-refunds-request
+- name: RefundsResponse
+  property_count: 1
+  slug: jp-morgan-chase-refunds-response
+- name: RemoveAccountRestrictionResponseV2
+  property_count: 1
+  slug: jp-morgan-chase-remove-account-restriction-response-v2
+- name: reportConfigPutRequest
+  property_count: 16
+  slug: jp-morgan-chase-report-config-put-request
+- name: reportConfigRequest
+  property_count: 0
+  slug: jp-morgan-chase-report-config-request
+- name: reportConfigResponse
+  property_count: 17
+  slug: jp-morgan-chase-report-config-response
+- name: reportConfigurationList
+  property_count: 3
+  slug: jp-morgan-chase-report-configuration-list
+- name: reportList
+  property_count: 3
+  slug: jp-morgan-chase-report-list
+- name: reportPostResponse
+  property_count: 4
+  slug: jp-morgan-chase-report-post-response
+- name: report
+  property_count: 9
+  slug: jp-morgan-chase-report
+- name: reportTypeFields
+  property_count: 1
+  slug: jp-morgan-chase-report-type-fields
+- name: reportTypes
+  property_count: 1
+  slug: jp-morgan-chase-report-types
+- name: reportingGroupResponse
+  property_count: 3
+  slug: jp-morgan-chase-reporting-group-response
+- name: reportingGroup
+  property_count: 6
+  slug: jp-morgan-chase-reporting-group
+- name: Validation Response Collection
+  property_count: 4
+  slug: jp-morgan-chase-response-collection
+- name: SessionResponse
+  property_count: 5
+  slug: jp-morgan-chase-session-response
+- name: An array of statements
+  property_count: 3
+  slug: jp-morgan-chase-statements
+- name: subscriptionResponseList
+  property_count: 2
+  slug: jp-morgan-chase-subscription-response-list
+- name: subscriptionResponse
+  property_count: 13
+  slug: jp-morgan-chase-subscription-response
+- name: subscription
+  property_count: 16
+  slug: jp-morgan-chase-subscription
+- name: subscriptionsResponse
+  property_count: 14
+  slug: jp-morgan-chase-subscriptions-response
+- name: tokenAssetResponse
+  property_count: 7
+  slug: jp-morgan-chase-token-asset-response
+- name: tokenBulkRequest
+  property_count: 5
+  slug: jp-morgan-chase-token-bulk-request
+- name: tokenCryptogramRequest
+  property_count: 5
+  slug: jp-morgan-chase-token-cryptogram-request
+- name: tokenCryptogramResponse
+  property_count: 9
+  slug: jp-morgan-chase-token-cryptogram-response
+- name: tokenInformationResponse
+  property_count: 8
+  slug: jp-morgan-chase-token-information-response
+- name: tokenLifecycleRequest
+  property_count: 2
+  slug: jp-morgan-chase-token-lifecycle-request
+- name: tokenLifecycleResponse
+  property_count: 11
+  slug: jp-morgan-chase-token-lifecycle-response
+- name: tokenProvisionRequest
+  property_count: 6
+  slug: jp-morgan-chase-token-provision-request
+- name: tokenProvisionResponse
+  property_count: 9
+  slug: jp-morgan-chase-token-provision-response
+- name: TransactionGetResponseV2
+  property_count: 29
+  slug: jp-morgan-chase-transaction-get-response-v2
+- name: TransactionResponseV2
+  property_count: 20
+  slug: jp-morgan-chase-transaction-response-v2
+- name: TransactionsRequest
+  property_count: 3
+  slug: jp-morgan-chase-transactions-request
+- name: Transactions entity
+  property_count: 3
+  slug: jp-morgan-chase-transactions
+- name: updateAddress
+  property_count: 11
+  slug: jp-morgan-chase-update-address
+- name: UpdateClientRequestSmbdo
+  property_count: 6
+  slug: jp-morgan-chase-update-client-request-smbdo
+- name: updateConsumerProfile
+  property_count: 7
+  slug: jp-morgan-chase-update-consumer-profile
+- name: UpdatePartyRequest
+  property_count: 9
+  slug: jp-morgan-chase-update-party-request
+- name: updatePaymentMethod
+  property_count: 5
+  slug: jp-morgan-chase-update-payment-method
+- name: UpdateRecipientRequest
+  property_count: 4
+  slug: jp-morgan-chase-update-recipient-request
+- name: updateReportingGroup
+  property_count: 5
+  slug: jp-morgan-chase-update-reporting-group
+- name: walletRequest
+  property_count: 9
+  slug: jp-morgan-chase-wallet-request
+- name: walletResponse
+  property_count: 6
+  slug: jp-morgan-chase-wallet-response
+- name: WebhookRequest
+  property_count: 3
+  slug: jp-morgan-chase-webhook-request
+- name: WebhookResponse
+  property_count: 7
+  slug: jp-morgan-chase-webhook-response
+- name: WebhookUpdateRequest
+  property_count: 4
+  slug: jp-morgan-chase-webhook-update-request
+jsonld:
+- class_count: 120
+  name: Jp Morgan Chase Context
+  property_count: 255
+  slug: jp-morgan-chase-context
 layout: provider
 modified: '2026-07-28'
 name: JPMorgan Chase
 nav: Providers
 network: true
-overview: 'JPMorgan Chase publishes 21 API contracts, indexed on the [APIs.io](https://apis.io/) network as 65 APIs, including Notifications API, Accounts API, Recipients API, and 62 more. Tagged areas include Banking, Financial Services, Payments, Treasury, and Fortune 100.
+overview: 'JPMorgan Chase publishes 22 API contracts, indexed on the [APIs.io](https://apis.io/) network as 65 APIs, including Notifications API, Accounts API, Recipients API, and 62 more. Tagged areas include Banking, Financial Services, Payments, Treasury, and Fortune 100.
 
 
-  The JPMorgan Chase catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The JPMorgan Chase catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  JPMorgan Chase''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, engineering blog, signup flow, and 28 more developer resources.'
+  JPMorgan Chase''s developer surface includes changelog, sandbox, documentation, API reference, getting-started guide, authentication, engineering blog, and 44 more developer resources.'
 plans:
 - name: JPMorgan Chase Plans Pricing
   plan_count: 1
@@ -1362,27 +1946,27 @@ rate_limits:
   slug: jp-morgan-chase-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 112
+  effective_rule_count: 114
   extends:
   - spectral:oas
   name: JPMorgan Chase API Rules
-  rule_count: 71
+  rule_count: 73
   severity_counts:
     error: 42
     hint: 0
-    info: 8
-    warn: 21
+    info: 6
+    warn: 25
   slug: jp-morgan-chase-rules
 score:
-  band: developing
-  composite: 53.3
+  band: strong
+  composite: 58.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.7
+      contribution: -0.1
       facet: regulatory
       mean: 20.4
-      score: 15.7
+      score: 19.7
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -1390,23 +1974,23 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 50.84
+    base: 55.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.32
+    uncapped: 58.5
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 48.5
+    artifact_dirs: 45
+    catalog_earned: 69.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 66.5
+    catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.2
   facets:
     access_clarity: 34.0
-    contract_governance: 13.6
-    contract_quality: 68.8
-    developer_ergonomics: 59.5
-    discoverability: 80.4
+    contract_governance: 22.0
+    contract_quality: 82.1
+    developer_ergonomics: 59.9
+    discoverability: 82.1
     operational_transparency: 40.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -1416,20 +2000,24 @@ score:
       reason: not_a_repo
   previous_composite: 53.3
   provenance:
+    agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 65
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 19.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 38.9
@@ -1438,11 +2026,21 @@ security:
 - kind: authentication
   name: JPMorgan Chase Authentication
   slug: jp-morgan-chase-authentication
-  summary_line: 0 schemes
+  summary_line: 3 schemes
 - kind: domain-security
   name: JPMorgan Chase Domain Security
   slug: jp-morgan-chase-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: jp-morgan-chase-create-and-retrieve-payout
+  slug: jp-morgan-chase-create-and-retrieve-payout
+- name: jp-morgan-chase-create-manage-account
+  slug: jp-morgan-chase-create-manage-account
+- name: jp-morgan-chase-payments-create-and-retrieve
+  slug: jp-morgan-chase-payments-create-and-retrieve
+- name: jp-morgan-chase-webhook-management
+  slug: jp-morgan-chase-webhook-management
 slug: jp-morgan-chase
 tags:
 - Banking

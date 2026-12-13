@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-11-28'
+  score: 27.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -56,68 +58,209 @@ apis:
   baseurl_source: declared
   description: The actions API from The Companies API — 2 operation(s) for actions.
   name: The Companies API Actions API
+  phrasing_intents:
+  - id: fetchActions
+    intent: List my actions
+    question: Which actions have I requested?
+  - id: requestAction
+    intent: Request a new action
+    question: How do I request a new action for a list of domains?
+  - id: retryAction
+    intent: Retry a failed action
+    question: How do I retry an action that failed?
+  phrasing_ops: 3
   slug: thecompaniesapi-actions-api
 - baseURL: https://api.thecompaniesapi.com/v2
   baseurl_source: declared
   conformant_ops: 1
   description: The analytics API from The Companies API — 2 operation(s) for analytics.
   name: The Companies API Analytics API
+  phrasing_intents:
+  - id: fetchCompaniesAnalytics
+    intent: Get analytics for a company list
+    question: How do I get analytics for a company list?
+  - id: exportCompaniesAnalytics
+    intent: Export analytics for a company list
+    question: How do I export analytics for a company list?
+  phrasing_ops: 2
   slug: thecompaniesapi-analytics-api
 - baseURL: https://api.thecompaniesapi.com/v2
   baseurl_source: declared
   conformant_ops: 2
   description: The companies API from The Companies API — 13 operation(s) for companies.
   name: The Companies API Companies API
+  phrasing_intents:
+  - id: searchCompanies
+    intent: Search companies by domain or name
+    question: How do I find companies matching a domain or name?
+  - id: searchCompaniesPost
+    intent: Search companies with a POST body
+    question: Is there a POST version of the company search that takes a body?
+  - id: fetchCompany
+    intent: Get a company by its domain
+    question: How do I look up a company's data from its website domain?
+  - id: searchCompaniesByName
+    intent: Search companies by company name
+    question: How do I find a company when I only know its name?
+  - id: searchCompaniesByPrompt
+    intent: Search companies with a prompt
+    question: Can I describe a company in plain language and find similar ones?
+  - id: searchSimilarCompanies
+    intent: Find companies similar to a domain
+    question: How do I find companies that are similar to a given company's domain?
+  - id: countCompanies
+    intent: Count companies matching a query
+    question: How many companies match a given segmentation query?
+  - id: countCompaniesPost
+    intent: Count companies with a POST body
+    question: Is there a POST endpoint for counting companies with a body?
+  phrasing_ops: 15
   slug: thecompaniesapi-companies-api
 - baseURL: https://api.thecompaniesapi.com/v2
   baseurl_source: declared
   conformant_ops: 1
   description: The industries API from The Companies API — 2 operation(s) for industries.
   name: The Companies API Industries API
+  phrasing_intents:
+  - id: searchIndustries
+    intent: Search the industry classification system
+    question: What industry classifications are available for company enrichment?
+  - id: searchIndustriesSimilar
+    intent: Find industries similar to a given one
+    question: Which industries are similar to a company's industry classification?
+  phrasing_ops: 2
   slug: thecompaniesapi-industries-api
 - baseURL: https://api.thecompaniesapi.com/v2
   baseurl_source: declared
   conformant_ops: 1
   description: The job-titles API from The Companies API — 1 operation(s) for job-titles.
   name: The Companies API Job Titles API
+  phrasing_intents:
+  - id: enrichJobTitles
+    intent: Enrich a job title
+    question: How do I get the standard job title for a role like software engineer?
+  phrasing_ops: 1
   slug: thecompaniesapi-job-titles-api
 - baseURL: https://api.thecompaniesapi.com/v2
   baseurl_source: declared
   description: The lists API from The Companies API — 5 operation(s) for lists.
   name: The Companies API Lists API
+  phrasing_intents:
+  - id: fetchLists
+    intent: List my company lists
+    question: Which company lists have I saved?
+  - id: createList
+    intent: Create a company list
+    question: How do I save a list of companies?
+  - id: updateList
+    intent: Update a company list
+    question: Can I change the name of a company list?
+  - id: deleteList
+    intent: Delete a company list
+    question: How do I delete a company list?
+  - id: fetchCompaniesInList
+    intent: List companies in a company list
+    question: What companies are in a saved company list?
+  - id: fetchCompaniesInListPost
+    intent: Segment companies in a list with a body query
+    question: Can I segment a company list using a body query?
+  - id: fetchCompanyInList
+    intent: Get one company in a company list
+    question: Is a specific company in a saved company list?
+  - id: toggleCompaniesInList
+    intent: Add or remove companies from a company list
+    question: How do I add a company to a saved company list?
+  phrasing_ops: 8
   slug: thecompaniesapi-lists-api
 - baseURL: https://api.thecompaniesapi.com/v2
   baseurl_source: declared
   conformant_ops: 0
   description: The locations API from The Companies API — 5 operation(s) for locations.
   name: The Companies API Locations API
+  phrasing_intents:
+  - id: searchCities
+    intent: Search cities
+    question: Which cities match a name or postcode?
+  - id: searchCounties
+    intent: Search counties
+    question: Which counties match a keyword such as UK?
+  - id: searchCountries
+    intent: Search countries
+    question: Which countries are in the database?
+  - id: searchStates
+    intent: Search states
+    question: Can I find states by name?
+  - id: searchContinents
+    intent: Search continents
+    question: How do I find a continent by name?
+  phrasing_ops: 5
   slug: thecompaniesapi-locations-api
 - baseURL: https://api.thecompaniesapi.com/v2
   baseurl_source: declared
   description: The prompts API from The Companies API — 4 operation(s) for prompts.
   name: The Companies API Prompts API
+  phrasing_intents:
+  - id: fetchPrompts
+    intent: List saved prompts
+    question: Which saved prompts have I used?
+  - id: deletePrompt
+    intent: Delete a saved prompt
+    question: How do I remove a prompt I saved?
+  - id: productPrompt
+    intent: Query a product prompt
+    question: How do I ask a product prompt about a company?
+  - id: promptToSegmentation
+    intent: Convert a prompt into a segmentation
+    question: Can I turn a prompt into a company segmentation?
+  phrasing_ops: 4
   slug: thecompaniesapi-prompts-api
 - baseURL: https://api.thecompaniesapi.com/v2
   baseurl_source: declared
   description: The teams API from The Companies API — 1 operation(s) for teams.
   name: The Companies API Teams API
+  phrasing_intents:
+  - id: fetchTeam
+    intent: Get a team's information
+    question: What details are stored for a team?
+  - id: updateTeam
+    intent: Update a team's details
+    question: How do I change a team's name or website?
+  phrasing_ops: 2
   slug: thecompaniesapi-teams-api
 - baseURL: https://api.thecompaniesapi.com/v2
   baseurl_source: declared
   conformant_ops: 0
   description: The technologies API from The Companies API — 1 operation(s) for technologies.
   name: The Companies API Technologies API
+  phrasing_intents:
+  - id: searchTechnologies
+    intent: Search technologies
+    question: What technologies are used by a company?
+  phrasing_ops: 1
   slug: thecompaniesapi-technologies-api
 - baseURL: https://api.thecompaniesapi.com/v2
   baseurl_source: declared
   description: The users API from The Companies API — 1 operation(s) for users.
   name: The Companies API Users API
+  phrasing_intents:
+  - id: fetchUser
+    intent: Get my own user profile
+    question: What user profile is my API key signed in as?
+  phrasing_ops: 1
   slug: thecompaniesapi-users-api
 - baseURL: https://api.thecompaniesapi.com/v2
   baseurl_source: declared
   conformant_ops: 1
   description: The utilities API from The Companies API — 2 operation(s) for utilities.
   name: The Companies API Utilities API
+  phrasing_intents:
+  - id: fetchApiHealth
+    intent: Check the API's health status
+    question: Is the Companies Utilities API up and responding?
+  - id: fetchOpenApi
+    intent: Download the OpenAPI specification
+    question: Where can I get the OpenAPI spec for the utilities API?
+  phrasing_ops: 2
   slug: thecompaniesapi-utilities-api
 artifact_total: 38
 asyncapis:
@@ -375,7 +518,7 @@ plans:
 - name: The Companies API Price Estimates
   plan_count: 0
   slug: thecompaniesapi-price-estimates
-random_paper: 8
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: The Companies API Rate Limits
@@ -395,7 +538,7 @@ rules:
   slug: thecompaniesapi-rules
 score:
   band: exemplar
-  composite: 67.7
+  composite: 67.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -410,9 +553,9 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 64.01
+    base: 63.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.72
+    uncapped: 67.42
   coverage:
     artifact_dirs: 38
     catalog_earned: 68.5
@@ -420,12 +563,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 62.3
-    developer_ergonomics: 63.7
+    developer_ergonomics: 62.2
     discoverability: 73.2
     operational_transparency: 73.8
   previous_composite: 67.7
@@ -445,8 +588,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

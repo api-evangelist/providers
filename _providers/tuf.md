@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 7
 apis:
 - description: The TUF specification defines the structure of update repositories including the root, targets, snapshot, and timestamp metadata files. Each metadata file has a defined schema with signatures, expirat
@@ -223,7 +225,7 @@ plans:
 - name: The Update Framework (TUF) Plans Pricing
   plan_count: 3
   slug: tuf-plans-pricing
-random_paper: 23
+random_paper: 27
 rate_limits:
 - limit_count: 5
   name: The Update Framework (TUF) Rate Limits
@@ -242,7 +244,7 @@ rules:
   slug: tuf-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 24.7
+  composite: 24.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -251,9 +253,9 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    base: 26.23
+    base: 26.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.7
+    uncapped: 24.56
   coverage:
     artifact_dirs: 15
     catalog_earned: 65.8
@@ -261,12 +263,12 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 6.4
     contract_governance: 23.5
     contract_quality: 27.0
-    developer_ergonomics: 28.6
+    developer_ergonomics: 27.9
     discoverability: 62.5
     operational_transparency: 26.2
   previous_composite: 24.7
@@ -277,8 +279,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

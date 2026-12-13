@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.0
-  scored_at: '2026-11-28'
+  score: 44.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 58
   human_in_the_loop: 0
@@ -65,55 +67,191 @@ apis:
   baseurl_source: declared
   description: The Create API from invoicexml-com — 12 operation(s) for create.
   name: invoicexml-com Create API
+  phrasing_intents:
+  - id: postV1CreateUbl
+    intent: Create a UBL e-invoice
+    question: How do I create a UBL e-invoice from structured JSON?
+  - id: postV1CreateCii
+    intent: Create a CII e-invoice
+    question: How do I create a CII e-invoice from structured JSON?
+  - id: postV1CreateXrechnung
+    intent: Create an XRechnung invoice
+    question: How do I create an XRechnung invoice from structured JSON?
+  - id: postV1CreateCio
+    intent: Create a Cross-Industry Order XML
+    question: How do I create a Cross-Industry Order XML from a purchase order?
+  - id: postV1CreateOrderX
+    intent: Create a hybrid Order-X PDF
+    question: How do I create a hybrid Order-X PDF from a purchase order?
+  - id: postV1CreateFacturx
+    intent: Create a Factur-X hybrid PDF
+    question: How do I create a Factur-X hybrid PDF/A-3 from structured JSON?
+  - id: postV1CreateZugferd
+    intent: Create a ZUGFeRD hybrid PDF
+    question: How do I create a ZUGFeRD 2.x hybrid PDF/A-3 from structured JSON?
+  - id: postV1CreateZugferdEmail
+    intent: Create and email a ZUGFeRD hybrid PDF
+    question: How do I create a ZUGFeRD invoice and email it to a recipient?
+  phrasing_ops: 12
   slug: invoicexml-com-create-api
 - baseURL: https://api.invoicexml.com
   baseurl_source: declared
   description: The Embed API from invoicexml-com — 5 operation(s) for embed.
   name: invoicexml-com Embed API
+  phrasing_intents:
+  - id: postV1EmbedFacturx
+    intent: Embed a CII XML into a PDF as Factur-X
+    question: How do I turn a CII XML and a PDF into a Factur-X compliant PDF/A-3?
+  - id: postV1EmbedZugferd
+    intent: Embed a CII XML into a PDF as ZUGFeRD
+    question: How do I embed a CII XML into a PDF so it's ZUGFeRD 2.x compliant?
+  - id: postV1EmbedXml
+    intent: Embed a CII XML into a PDF (legacy)
+    question: Is there still a legacy endpoint that embeds a CII XML into a PDF without a standard format?
+  - id: postV1EmbedFacturxEmail
+    intent: Embed a CII XML into a PDF and email it as Factur-X
+    question: Can I embed a CII XML into a PDF and email the Factur-X result to a customer?
+  - id: postV1EmbedZugferdEmail
+    intent: Email a ZUGFeRD invoice as PDF
+    question: How do I email a ZUGFeRD invoice as a PDF with my own subject and message?
+  phrasing_ops: 5
   slug: invoicexml-com-embed-api
 - baseURL: https://api.invoicexml.com
   baseurl_source: declared
   description: The Extract API from invoicexml-com — 3 operation(s) for extract.
   name: invoicexml-com Extract API
+  phrasing_intents:
+  - id: postV1ExtractXml
+    intent: Extract XML from an invoice file
+    question: How do I pull the XML of an invoice out of a scanned file?
+  - id: postV1ExtractJson
+    intent: Extract JSON from an invoice file
+    question: Can I get an invoice's data as JSON instead of XML?
+  - id: postV1ExtractAttachments
+    intent: Extract attachments from an invoice file
+    question: How do I pull the attachments attached to an invoice?
+  phrasing_ops: 3
   slug: invoicexml-com-extract-api
 - baseURL: https://api.invoicexml.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Home API from invoicexml-com — 1 operation(s) for home.
   name: invoicexml-com Home API
+  phrasing_intents:
+  - id: getRoot
+    intent: Get the root document
+    question: What does the root document of the InvoiceXML API return?
+  phrasing_ops: 1
   slug: invoicexml-com-home-api
 - baseURL: https://api.invoicexml.com
   baseurl_source: declared
   description: The InvoiceXml.Api API from invoicexml-com — 1 operation(s) for invoicexml.api.
   name: invoicexml-com Invoice Xml.Api API
+  phrasing_intents:
+  - id: getRobotsTxt
+    intent: Get the site's robots.txt
+    question: Which URLs does the invoicing service allow crawlers to access?
+  phrasing_ops: 1
   slug: invoicexml-com-invoicexml-api-api
 - baseURL: https://api.invoicexml.com
   baseurl_source: declared
   description: The Me API from invoicexml-com — 1 operation(s) for me.
   name: invoicexml-com Me API
+  phrasing_intents:
+  - id: getV1Me
+    intent: Get my own user details
+    question: How do I check which user account I am signed in as?
+  phrasing_ops: 1
   slug: invoicexml-com-me-api
 - baseURL: https://api.invoicexml.com
   baseurl_source: declared
   description: The Parse API from invoicexml-com — 1 operation(s) for parse.
   name: invoicexml-com Parse API
+  phrasing_intents:
+  - id: postV1ParseJson
+    intent: Extract text and data from a scanned invoice PDF
+    question: How do I turn a photographed invoice into machine-readable text?
+  phrasing_ops: 1
   slug: invoicexml-com-parse-api
 - baseURL: https://api.invoicexml.com
   baseurl_source: declared
   description: The Render API from invoicexml-com — 4 operation(s) for render.
   name: invoicexml-com Render API
+  phrasing_intents:
+  - id: postV1RenderXmlToPdf
+    intent: Render an invoice XML as a PDF
+    question: How do I turn an invoice XML file into a PDF preview?
+  - id: postV1RenderXrechnungToPdf
+    intent: Render an xRechnung XML as a PDF
+    question: Can I render a German xRechnung XML as a PDF?
+  - id: postV1RenderCiiToPdf
+    intent: Render a Cross-Industry Invoice as a PDF
+    question: How do I preview a Cross-Industry Invoice XML as a PDF?
+  - id: postV1RenderUblToPdf
+    intent: Render an invoice XML as a PDF preview
+    question: Can I turn an invoice XML into a printable PDF preview?
+  phrasing_ops: 4
   slug: invoicexml-com-render-api
 - baseURL: https://api.invoicexml.com
   baseurl_source: declared
   description: The Transform API from invoicexml-com — 5 operation(s) for transform.
   name: invoicexml-com Transform API
+  phrasing_intents:
+  - id: postV1TransformToUbl
+    intent: Convert an invoice to UBL
+    question: How do I turn an invoice file into UBL XML?
+  - id: postV1TransformToCii
+    intent: Convert an invoice to CII
+    question: Can I convert an invoice to CII format?
+  - id: postV1TransformToXrechnung
+    intent: Convert an invoice to xRechnung
+    question: How do I convert an invoice to xRechnung?
+  - id: postV1TransformToZugferd
+    intent: Read a PDF invoice and return ZUGFeRD
+    question: Can I read a scanned PDF invoice and return a ZUGFeRD PDF/A-3?
+  - id: postV1TransformToFacturx
+    intent: Read a PDF invoice and return Factur-X
+    question: Can I read a PDF invoice and return Factur-X?
+  phrasing_ops: 5
   slug: invoicexml-com-transform-api
 - baseURL: https://api.invoicexml.com
   baseurl_source: declared
   description: The Validate API from invoicexml-com — 12 operation(s) for validate.
   name: invoicexml-com Validate API
+  phrasing_intents:
+  - id: postV1ValidateUbl
+    intent: Validate an UBL invoice
+    question: Is this UBL invoice valid against the EN 16931 rules?
+  - id: postV1ValidateCii
+    intent: Validate a Cross-Industry Invoice
+    question: Can I validate a Cross-Industry Invoice against the EN 16931 standard?
+  - id: postV1ValidateXrechnung
+    intent: Validate a xRechnung invoice
+    question: Is this xRechnung invoice valid?
+  - id: postV1ValidateOrderX
+    intent: Validate an Order-X file
+    question: Can I validate an Order-X file?
+  - id: postV1ValidateFacturx
+    intent: Validate a Factur-X invoice
+    question: Is this Factur-X invoice valid?
+  - id: postV1ValidateZugferd
+    intent: Validate a ZUGFeRD e-invoice
+    question: How do I check if a ZUGFeRD invoice is valid?
+  - id: postV1ValidateUblReport
+    intent: Validate UBL and return a PDF report
+    question: Can I get a printable PDF report for a UBL validation?
+  - id: postV1ValidateCiiReport
+    intent: Validate CII and return a PDF report
+    question: Can I get a printable PDF report for a CII validation?
+  phrasing_ops: 12
   slug: invoicexml-com-validate-api
-artifact_total: 28
+artifact_total: 27
 common:
+- group: other
+  href: https://artifacts.apis.io/invoicexml-com/capabilities/invoicexml-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/invoicexml-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/invoicexml-com/agentic-access/invoicexml-com-agentic-access.yml
   title: ''
@@ -336,12 +474,12 @@ overview: 'invoicexml-com publishes 1 API contract, indexed on the [APIs.io](htt
   The invoicexml-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  invoicexml-com''s developer surface includes changelog, documentation, API reference, pricing, engineering blog, and 32 more developer resources.'
+  invoicexml-com''s developer surface includes changelog, documentation, API reference, pricing, engineering blog, and 33 more developer resources.'
 plans:
 - name: invoicexml-com Plans Pricing
   plan_count: 4
   slug: invoicexml-com-plans-pricing
-random_paper: 20
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: invoicexml-com Rate Limits
@@ -359,21 +497,16 @@ rules:
     info: 1
     warn: 5
   slug: invoicexml-com-rules
-scopes:
-- name: invoicexml-com Scopes
-  scope_count: 0
-  slug: invoicexml-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 58.9
+  composite: 56.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.73
+      contribution: 1.26
       facet: regulatory
       mean: 15.1
-      score: 33.3
+      score: 23.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -381,22 +514,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.9
+    base: 55.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.93
+    uncapped: 56.34
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.6
   facets:
     access_clarity: 93.6
     contract_governance: 35.6
     contract_quality: 62.8
-    developer_ergonomics: 42.1
+    developer_ergonomics: 36.5
     discoverability: 73.2
     operational_transparency: 19.0
   needs_work:
@@ -421,9 +554,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 23.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

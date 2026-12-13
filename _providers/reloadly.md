@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
-    protected_resource_metadata: false
+    protected_resource_metadata: documented
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-28'
+  score: 31.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -55,16 +57,6 @@ agentic_access:
   summary_line: 17 operations · 4 acting
 api_count: 2
 apis:
-- baseURL: https://topups.reloadly.com
-  baseurl_source: contract
-  description: Obtain OAuth 2.0 access tokens for API authorization.
-  name: Reloadly Authentication API
-  slug: reloadly-authentication-api
-- baseURL: https://topups.reloadly.com
-  baseurl_source: contract
-  description: Check your Reloadly account balance.
-  name: Reloadly Balance API
-  slug: reloadly-balance-api
 - baseURL: https://giftcards.reloadly.com
   baseurl_source: declared
   description: Retrieve discount rates available on gift card products.
@@ -91,11 +83,21 @@ apis:
   name: Reloadly Top-Ups API
   slug: reloadly-top-ups-api
 - baseURL: https://topups.reloadly.com
-  baseurl_source: contract
+  baseurl_source: declared
+  description: Obtain OAuth 2.0 access tokens for API authorization.
+  name: Reloadly Authentication API
+  slug: reloadly-authentication-api
+- baseURL: https://topups.reloadly.com
+  baseurl_source: declared
+  description: Check your Reloadly account balance.
+  name: Reloadly Balance API
+  slug: reloadly-balance-api
+- baseURL: https://topups.reloadly.com
+  baseurl_source: declared
   description: List and retrieve top-up transaction history.
   name: Reloadly Transactions API
   slug: reloadly-transactions-api
-artifact_total: 33
+artifact_total: 47
 collections:
 - collection_type: open
   name: Reloadly Airtime API
@@ -128,6 +130,83 @@ collections:
   name: Reloadly Airtime Authentication Transactions API
   slug: open-reloadly-transactions-api
 common:
+- group: design
+  href: https://artifacts.apis.io/reloadly/rules/reloadly-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/reloadly-rules.yml
+- group: design
+  href: https://artifacts.apis.io/reloadly/rules/reloadly-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/reloadly-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/reloadly/json-ld/reloadly-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/reloadly-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/reloadly/vocabulary/reloadly-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/reloadly-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/reloadly/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/reloadly/data-model/reloadly-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/reloadly-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/reloadly/errors/reloadly-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/reloadly-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/reloadly/conformance/reloadly-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/reloadly-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/reloadly/llms/reloadly-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/reloadly-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/reloadly/well-known/reloadly-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/reloadly-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/reloadly/hosts/reloadly-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/reloadly-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/reloadly/integrations/reloadly-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/reloadly-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/reloadly/vendors/reloadly-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/reloadly-vendors.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.reloadly.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.reloadly.com/privacy-policy
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developers.reloadly.com/
 - group: commercial
   href: https://artifacts.apis.io/reloadly/plans/reloadly-plans-pricing.yml
   title: ''
@@ -186,10 +265,6 @@ common:
   title: ''
   type: Pricing
   url: https://www.reloadly.com/pricing
-- group: start
-  title: ''
-  type: Signup
-  url: https://www.reloadly.com/register
 - group: company
   title: ''
   type: LinkedIn
@@ -228,12 +303,51 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/reloadly.png
 json_schemas:
+- name: Balance
+  property_count: 3
+  slug: reloadly-balance
+- name: Discount
+  property_count: 2
+  slug: reloadly-discount
+- name: DiscountsPage
+  property_count: 6
+  slug: reloadly-discounts-page
+- name: Operator
+  property_count: 15
+  slug: reloadly-operator
+- name: OperatorsPage
+  property_count: 6
+  slug: reloadly-operators-page
+- name: OrderRequest
+  property_count: 7
+  slug: reloadly-order-request
 - name: Reloadly Gift Card Order
   property_count: 11
   slug: reloadly-order
 - name: Reloadly Gift Card Product
   property_count: 18
   slug: reloadly-product
+- name: ProductsPage
+  property_count: 6
+  slug: reloadly-products-page
+- name: TokenRequest
+  property_count: 4
+  slug: reloadly-token-request
+- name: TokenResponse
+  property_count: 4
+  slug: reloadly-token-response
+- name: TopUpRequest
+  property_count: 6
+  slug: reloadly-top-up-request
+- name: TopUpTransaction
+  property_count: 17
+  slug: reloadly-top-up-transaction
+- name: TransactionsPage_2
+  property_count: 6
+  slug: reloadly-transactions-page-2
+- name: TransactionsPage
+  property_count: 6
+  slug: reloadly-transactions-page
 json_structures:
 - name: Reloadly Product Structure
   property_count: 0
@@ -248,18 +362,18 @@ modified: '2026-05-19'
 name: Reloadly
 nav: Providers
 network: true
-overview: 'Reloadly publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Authentication API, Balance API, Discounts API, and 5 more. Tagged areas include Gift Cards, Payments, Airtime, Mobile Top-Up, and Rewards.
+overview: 'Reloadly publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Discounts API, Operators API, Orders API, and 5 more. Tagged areas include Gift Cards, Payments, Airtime, Mobile Top-Up, and Rewards.
 
 
   The Reloadly catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Reloadly''s developer surface includes authentication, documentation, support, pricing, signup flow, engineering blog, and 12 more developer resources.'
+  Reloadly''s developer surface includes authentication, documentation, support, pricing, engineering blog, and 28 more developer resources.'
 plans:
 - name: Reloadly Plans Pricing
   plan_count: 3
   slug: reloadly-plans-pricing
-random_paper: 2
+random_paper: 20
 rate_limits:
 - limit_count: 5
   name: Reloadly Rate Limits
@@ -288,15 +402,15 @@ rules:
     warn: 4
   slug: reloadly-rules
 score:
-  band: thin
-  composite: 32.6
+  band: developing
+  composite: 40.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.45
+      contribution: -0.91
       facet: regulatory
       mean: 19.5
-      score: 9.8
+      score: 13.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -304,24 +418,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.79
+    base: 42.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.63
+    uncapped: 40.61
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 57.3
+    artifact_dirs: 31
+    catalog_earned: 70.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.8
+    catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.0
   facets:
-    access_clarity: 25.5
-    contract_governance: 9.8
-    contract_quality: 68.1
-    developer_ergonomics: 13.1
+    access_clarity: 23.4
+    contract_governance: 28.0
+    contract_quality: 74.8
+    developer_ergonomics: 23.8
     discoverability: 73.2
-    operational_transparency: 11.9
+    operational_transparency: 26.2
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -331,20 +445,23 @@ score:
   previous_composite: 32.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 8
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 9.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 13.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -357,7 +474,11 @@ security:
 - kind: domain-security
   name: Reloadly Domain Security
   slug: reloadly-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: reloadly-place-and-get-order
+  slug: reloadly-place-and-get-order
 slug: reloadly
 tags:
 - Gift Cards

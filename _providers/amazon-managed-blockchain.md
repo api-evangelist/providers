@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-28'
+  score: 32.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -57,26 +59,111 @@ apis:
   baseurl_source: declared
   description: The Accessors API from Amazon Managed Blockchain — 2 operation(s) for accessors.
   name: Amazon Managed Blockchain Accessors API
+  phrasing_intents:
+  - id: CreateAccessor
+    intent: Create a billing token accessor
+    question: How do I create a billing token for an Ethereum node?
+  - id: ListAccessors
+    intent: List Ethereum node accessors
+    question: Which accessors have I created for token-based access to Ethereum nodes?
+  - id: DeleteAccessor
+    intent: Delete an accessor
+    question: How do I delete an accessor so its billing token stops working?
+  - id: GetAccessor
+    intent: Get an accessor
+    question: What information is stored in a specific accessor?
+  phrasing_ops: 4
   slug: amazon-managed-blockchain-accessors-api
 - baseURL: https://managedblockchain.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Invitations API from Amazon Managed Blockchain — 2 operation(s) for invitations.
   name: Amazon Managed Blockchain Invitations API
+  phrasing_intents:
+  - id: ListInvitations
+    intent: List invitations to join a network
+    question: Which invitations to join a Hyperledger Fabric network have I received?
+  - id: RejectInvitation
+    intent: Reject an invitation to join a network
+    question: How do I decline an invitation to join a Hyperledger Fabric network?
+  phrasing_ops: 2
   slug: amazon-managed-blockchain-invitations-api
 - baseURL: https://managedblockchain.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Networks API from Amazon Managed Blockchain — 9 operation(s) for networks.
   name: Amazon Managed Blockchain Networks API
+  phrasing_intents:
+  - id: CreateNetwork
+    intent: Create a blockchain network
+    question: How do I create a new Hyperledger Fabric network?
+  - id: ListNetworks
+    intent: List blockchain networks
+    question: Which blockchain networks does my AWS account participate in?
+  - id: GetNetwork
+    intent: Get a blockchain network
+    question: What are the details of one blockchain network?
+  - id: CreateMember
+    intent: Invite a member to a network
+    question: How do I invite a new member to a Hyperledger Fabric network?
+  - id: ListMembers
+    intent: List members of a network
+    question: Who are the members of a Hyperledger Fabric network?
+  - id: DeleteMember
+    intent: Remove a member from a network
+    question: How do I remove a member from a Hyperledger Fabric network?
+  - id: GetMember
+    intent: Get a network member
+    question: What are the details of one member in a network?
+  - id: UpdateMember
+    intent: Update a member's configuration
+    question: How do I change the log publishing settings of a network member?
+  phrasing_ops: 18
   slug: amazon-managed-blockchain-networks-api
 - baseURL: https://managedblockchain.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon Managed Blockchain — 2 operation(s) for tags.
   name: Amazon Managed Blockchain Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a resource
+    question: What tags are applied to a managed blockchain resource?
+  - id: TagResource
+    intent: Tag a resource with keys and values
+    question: How do I tag a managed blockchain resource with a key and value?
+  - id: UntagResource
+    intent: Remove tags from a resource
+    question: How do I remove tags from a managed blockchain resource?
+  phrasing_ops: 3
   slug: amazon-managed-blockchain-tags-api
 - baseURL: https://managedblockchain-query.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Managed Blockchain Operations API from Amazon Managed Blockchain — 9 operation(s) for managed blockchain operations.
   name: Amazon Managed Blockchain Managed Blockchain Operations API
+  phrasing_intents:
+  - id: BatchGetTokenBalance
+    intent: Get balances for several tokens at once
+    question: Can I check the balances of many tokens in one call?
+  - id: GetAssetContract
+    intent: Get details of a deployed contract
+    question: What information is stored for a contract deployed on my blockchain network?
+  - id: GetTokenBalance
+    intent: Get a token balance for an address
+    question: How much of a native or ERC token does a wallet or contract hold?
+  - id: GetTransaction
+    intent: Get details of a confirmed transaction
+    question: What happened in a transaction that is confirmed but not yet final?
+  - id: ListAssetContracts
+    intent: List contracts deployed by an address
+    question: Which contracts has a given address deployed?
+  - id: ListFilteredTransactionEvents
+    intent: List transaction events for an address on Bitcoin
+    question: Can I see only the transaction events for an address on Bitcoin?
+  - id: ListTokenBalances
+    intent: List token balances for an address or contract
+    question: What tokens does a wallet or contract own?
+  - id: ListTransactionEvents
+    intent: List events for a transaction
+    question: What events happened on a transaction, even if it's not final?
+  phrasing_ops: 9
   slug: amazon-managed-blockchain-operations-api
 artifact_total: 501
 collections:
@@ -1798,7 +1885,7 @@ plans:
 - name: Amazon Managed Blockchain Plans Pricing
   plan_count: 5
   slug: amazon-managed-blockchain-plans-pricing
-random_paper: 21
+random_paper: 27
 rate_limits:
 - limit_count: 14
   name: Amazon Managed Blockchain Rate Limits
@@ -1841,7 +1928,7 @@ rules:
   slug: amazon-managed-blockchain-spectral-rules
 score:
   band: exemplar
-  composite: 79.8
+  composite: 80.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1856,22 +1943,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 76.36
+    base: 76.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 79.8
+    uncapped: 80.21
   coverage:
-    artifact_dirs: 47
+    artifact_dirs: 48
     catalog_earned: 96.0
     catalog_earned_first_party: 24.0
     catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 80.4
-    developer_ergonomics: 72.0
+    contract_quality: 81.5
+    developer_ergonomics: 72.7
     discoverability: 91.1
     operational_transparency: 78.6
   previous_composite: 79.8
@@ -1881,8 +1968,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 83.3
-      total: 6
+      marker_coverage: 100.0
+      total: 5
     mcp: derived
     skills: derived
   regulatory:
@@ -1891,8 +1978,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

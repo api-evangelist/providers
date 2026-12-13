@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.5
-  scored_at: '2026-11-28'
+  score: 53.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 99
   human_in_the_loop: 3
@@ -54,7 +56,7 @@ agentic_access:
   operation_count: 196
   slug: render-agentic-access
   summary_line: 196 operations · 99 acting · 3 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.render.com/v1
   baseurl_source: declared
@@ -186,7 +188,52 @@ apis:
   description: The `Workspaces` endpoints supply more information about the workspaces that your API key has access to. This category was previously called `Owners`, as reflected by endpoint paths.
   name: Render Workspaces API
   slug: render-workspaces-api
-artifact_total: 281
+- baseURL: https://render.com
+  baseurl_source: declared
+  description: The Agent API from Render, for agent.
+  name: Render Agent API
+  slug: render-agent-api
+- baseURL: https://render.com
+  baseurl_source: declared
+  description: The Articles.md API from Render, for articles.md.
+  name: Render Articles.md API
+  slug: render-articles-md-api
+- baseURL: https://render.com
+  baseurl_source: declared
+  description: The Blog.md API from Render, for blog.md.
+  name: Render Blog.md API
+  slug: render-blog-md-api
+- baseURL: https://render.com
+  baseurl_source: declared
+  description: The Docs API from Render, for docs.
+  name: Render Docs API
+  slug: render-docs-api
+- baseURL: https://render.com
+  baseurl_source: declared
+  description: The Llms Full.txt API from Render, for llms full.txt.
+  name: Render Llms Full.txt API
+  slug: render-llms-full-txt-api
+- baseURL: https://render.com
+  baseurl_source: declared
+  description: The Llms.txt API from Render, for llms.txt.
+  name: Render Llms.txt API
+  slug: render-llms-txt-api
+- baseURL: https://render.com
+  baseurl_source: declared
+  description: The Openapi.json API from Render, for openapi.json.
+  name: Render Openapi.json API
+  slug: render-openapi-json-api
+- baseURL: https://render.com
+  baseurl_source: declared
+  description: The Status API from Render, for status.
+  name: Render Status API
+  slug: render-status-api
+- baseURL: https://render.com
+  baseurl_source: declared
+  description: The .well Known API from Render, for .well known.
+  name: Render .well Known API
+  slug: render-well-known-api
+artifact_total: 294
 asyncapis:
 - description: AsyncAPI 2.6 description of Render's outbound webhook surface. Render delivers event notifications by issuing HTTP POST requests with a JSON body to a subscriber URL configured in the Render dashboard
   name: Render Webhooks
@@ -352,6 +399,114 @@ collections:
   name: Render Public API
   slug: open-render
 common:
+- group: design
+  href: https://artifacts.apis.io/render/rules/render-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/render-rules.yml
+- group: design
+  href: https://artifacts.apis.io/render/rules/render-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/render-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/render/rules/render-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/render-asyncapi-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/render/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/render/asyncapi/render-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/render-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/render/data-model/render-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/render-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/render/changelog/render-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/render-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://render.com/security
+- group: design
+  href: https://artifacts.apis.io/render/errors/render-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/render-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/render/conformance/render-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/render-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/render/llms/render-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/render-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/render/well-known/render-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/render-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/render/hosts/render-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/render-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/render/integrations/render-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/render-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/render/vendors/render-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/render-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/render/packages/render-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/render-packages.yml
+- group: build
+  href: https://artifacts.apis.io/render/packages/render-packages.yml
+  title: ''
+  type: Packages
+  url: packages/render-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://render.com/terms
+- group: auth
+  title: ''
+  type: Security
+  url: https://render.com/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://render.com/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://render.com/newsroom
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://render.com/changelog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://render.com/docs/metrics-streams
 - group: commercial
   href: https://artifacts.apis.io/render/plans/render-plans-pricing.yml
   title: ''
@@ -1012,13 +1167,13 @@ modified: '2026-05-30'
 name: Render
 nav: Providers
 network: true
-overview: 'Render publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Audit Logs API, Blueprints API, Custom Domains API, and 23 more. Tagged areas include Cloud, Platform, Deployment, Infrastructure, and DevOps.
+overview: 'Render publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Audit Logs API, Blueprints API, Custom Domains API, and 32 more. Tagged areas include Cloud, Platform, Deployment, Infrastructure, and DevOps.
 
 
   The Render catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Render''s developer surface includes authentication, documentation, developer portal, pricing, engineering blog, and 18 more developer resources.'
+  Render''s developer surface includes changelog, getting-started guide, authentication, documentation, developer portal, pricing, engineering blog, and 39 more developer resources.'
 plans:
 - name: Render Plans Pricing
   plan_count: 13
@@ -1026,7 +1181,7 @@ plans:
 - name: Render Price Estimates
   plan_count: 0
   slug: render-price-estimates
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 3
   name: Render Rate Limits
@@ -1068,15 +1223,15 @@ rules:
     warn: 3
   slug: render-rules
 score:
-  band: strong
-  composite: 54.6
+  band: exemplar
+  composite: 70.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.86
+      contribution: 3.03
       facet: regulatory
       mean: 15.1
-      score: 27.5
+      score: 35.3
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -1084,42 +1239,50 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 51.22
+    base: 65.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.6
+    uncapped: 70.34
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 81.0
     catalog_earned_first_party: 12.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 15.7
   facets:
-    access_clarity: 51.1
-    contract_governance: 27.3
-    contract_quality: 70.9
-    developer_ergonomics: 39.3
-    discoverability: 75.0
-    operational_transparency: 35.7
+    access_clarity: 74.5
+    contract_governance: 45.5
+    contract_quality: 74.4
+    developer_ergonomics: 58.7
+    discoverability: 76.7
+    operational_transparency: 57.1
   previous_composite: 54.6
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 26
+      total: 35
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 22.2
@@ -1141,6 +1304,16 @@ security:
   name: Render Trust Center
   slug: render-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
+skill_count: 4
+skills:
+- name: render-create-and-configure-service
+  slug: render-create-and-configure-service
+- name: render-run-and-monitor-task
+  slug: render-run-and-monitor-task
+- name: render-trigger-and-cancel-cron-job
+  slug: render-trigger-and-cancel-cron-job
+- name: render-webhook-management
+  slug: render-webhook-management
 slug: render
 tags:
 - Cloud

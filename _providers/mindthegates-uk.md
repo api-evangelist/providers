@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 34.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -184,7 +186,7 @@ overview: 'Mind the Gates publishes 1 API contract indexed on the [APIs.io](http
 
 
   Mind the Gates'' developer surface includes documentation, API reference, and 19 more developer resources.'
-random_paper: 12
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -200,7 +202,7 @@ rules:
   slug: mindthegates-uk-rules
 score:
   band: thin
-  composite: 34.8
+  composite: 34.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -209,9 +211,9 @@ score:
       mean: 13.3
       score: 20.6
       weight: 0.15
-    base: 33.68
+    base: 33.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.77
+    uncapped: 34.69
   coverage:
     artifact_dirs: 18
     catalog_earned: 56.2
@@ -219,12 +221,12 @@ score:
     catalog_gap: 43.9
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 17.4
     contract_governance: 22.0
     contract_quality: 60.6
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 78.3
     operational_transparency: 9.5
   jurisdiction:
@@ -257,8 +259,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 20.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

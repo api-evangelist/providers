@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 46.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 4
@@ -381,6 +383,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/helena-bio-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://helena.bio/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.helena.bio/.well-known/agent-skills/index.json
 created: '2026-10-29'
 description: Helena Bioinformatics provides a clinical genomics infrastructure, offering products such as Folklore for variant interpretation, Undertone for GWAS analysis, Noodle for biomedical discovery, and Evidence synthesis. The platform enables scalable genomic science from raw VCF files to clinical reports, supporting research, diagnostics, and precision medicine initiatives.
 image: https://www.helena.bio/images/company/helena-bioinformatics-social-card.png
@@ -599,8 +609,8 @@ overview: 'Helena Bioinformatics publishes 1 API contract, indexed on the [APIs.
   The Helena Bioinformatics catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Helena Bioinformatics'' developer surface includes signup flow, authentication, support, engineering blog, and 31 more developer resources.'
-random_paper: 18
+  Helena Bioinformatics'' developer surface includes signup flow, authentication, support, engineering blog, and 33 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -616,7 +626,7 @@ rules:
   slug: helena-bio-rules
 score:
   band: developing
-  composite: 44.0
+  composite: 43.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -631,9 +641,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 41.8
+    base: 41.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.02
+    uncapped: 43.92
   coverage:
     artifact_dirs: 29
     catalog_earned: 62.8
@@ -641,12 +651,12 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
     contract_quality: 63.8
-    developer_ergonomics: 20.8
+    developer_ergonomics: 20.3
     discoverability: 86.7
     operational_transparency: 14.3
   needs_work:
@@ -672,8 +682,8 @@ score:
     regime: Health
     regime_id: health
     score: 24.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

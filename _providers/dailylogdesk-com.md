@@ -36,6 +36,11 @@ apis:
   slug: dailylogdesk-com-mcp-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/dailylogdesk-com/capabilities/dailylogdesk-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/dailylogdesk-com-capability-edges.yml
 - group: agent
   title: ''
   type: MCPServer
@@ -221,12 +226,12 @@ overview: 'DailyLogDesk publishes 1 API contract, indexed on the [APIs.io](https
   The DailyLogDesk catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  DailyLogDesk''s developer surface includes authentication, pricing, support, and 31 more developer resources.'
+  DailyLogDesk''s developer surface includes authentication, pricing, support, and 32 more developer resources.'
 plans:
 - name: DailyLogDesk Plans Pricing
   plan_count: 3
   slug: dailylogdesk-com-plans-pricing
-random_paper: 2
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: DailyLogDesk Rate Limits

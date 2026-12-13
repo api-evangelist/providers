@@ -12,6 +12,6 @@ layout: provider
 name: couchsurfinginternational
 nav: Providers
 network: true
-random_paper: 18
+random_paper: 8
 slug: couchsurfinginternational
 ---

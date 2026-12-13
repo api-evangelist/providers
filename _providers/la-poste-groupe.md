@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.4
-  scored_at: '2026-11-28'
+  score: 36.3
+  scored_at: '2026-12-12'
 api_count: 4
 apis:
 - description: Address validation and normalisation against the French Service National de l'Adresse reference base. Autocompletes and corrects addresses as they are typed in signup forms, checkout flows and CRM rec
@@ -70,63 +72,240 @@ apis:
   conformant_ops: 1
   description: The Administration API from La Poste Groupe — 3 operation(s) for administration.
   name: La Poste Groupe Administration API
+  phrasing_intents:
+  - id: ping
+    intent: Check the service health
+    question: Is the service up and running?
+  - id: getApiDoc
+    intent: Get the OpenAPI documentation
+    question: Where can I download the OpenAPI v3 document for this service?
+  - id: getVocabulary
+    intent: List the data concepts
+    question: Which concepts can I use to annotate data on this service?
+  phrasing_ops: 3
   slug: la-poste-groupe-administration-api
 - baseURL: https://data.laposte.fr/data-fair/api/v1
   baseurl_source: contract
   conformant_ops: 0
   description: The Applications API from La Poste Groupe — 2 operation(s) for applications.
   name: La Poste Groupe Applications API
+  phrasing_intents:
+  - id: listApplications
+    intent: Lister les applications publiées
+    question: Quelles applications ont été publiées sur le data fair ?
+  - id: postApplication
+    intent: Créer une application
+    question: Comment créer une nouvelle application pour publier un jeu de données ?
+  - id: getApplication
+    intent: Lire une application
+    question: Quelles informations sont stockées pour une application, comme sa description et ses publications ?
+  - id: putApplication
+    intent: Créer ou remplacer une application
+    question: Comment remplacer une application entière en spécifiant son identifiant ?
+  - id: patchApplication
+    intent: Modifier une application
+    question: Comment changer seulement le titre ou la description d'une application ?
+  - id: deleteApplication
+    intent: Supprimer une application
+    question: Comment supprimer une application publiée ?
+  phrasing_ops: 6
   slug: la-poste-groupe-applications-api
 - baseURL: https://api.laposte.fr/suivi/v2
   baseurl_source: declared
   description: The Digiposte API from La Poste Groupe — 5 operation(s) for digiposte.
   name: La Poste Groupe Digiposte API
+  phrasing_intents:
+  - id: DéposerUnDocumentCertifié
+    intent: Certify and deposit a document
+    question: How do I deposit a certified document into Digiposte +?
+  - id: CréerUneAdhésion
+    intent: Créer une adhésion à un flux documentaire
+    question: Comment inscrire un abonné à un nouveau flux documentaire Digiposte ?
+  - id: RésilierUneAdhésion
+    intent: Rescind a document subscription
+    question: How do I end an abonné's subscription to a document flow?
+  - id: RécupérerLaListeDesAdhésionsExistantes
+    intent: Lister les adhésions en cours
+    question: Quelles adhésions à des flux documentaires sont en cours ?
+  - id: ObtenirUnToken«Client_credentials»
+    intent: Obtenir un token d'accès client Digiposte
+    question: Comment obtenir un token d'accès client pour déposer des documents sans abonné connecté ?
+  phrasing_ops: 5
   slug: la-poste-groupe-digiposte-api
 - baseURL: https://data.laposte.fr/data-fair/api/v1
   baseurl_source: contract
   description: The JDD / Éditable API from La Poste Groupe — 10 operation(s) for jdd / éditable.
   name: La Poste Groupe JDD / Éditable API
+  phrasing_intents:
+  - id: createLine
+    intent: Add a row to an editable dataset
+    question: How do I add a new row to an editable dataset?
+  - id: deleteAllLines
+    intent: Delete all lines from a dataset
+    question: How do I clear every row out of an editable dataset?
+  - id: readRevisions
+    intent: List a dataset's line revisions
+    question: What changes have been made to the lines of a dataset over time?
+  - id: readLineRevisions
+    intent: List a row's revisions
+    question: Which changes were made to a specific row over time?
+  - id: readLine
+    intent: Get a line from a dataset
+    question: What does a specific row in an editable dataset contain?
+  - id: updateLine
+    intent: Replace a line in a dataset
+    question: How do I overwrite a row's content entirely in an editable dataset?
+  - id: patchLine
+    intent: Edit a line in a dataset
+    question: How do I change just the name of a row in an editable dataset?
+  - id: deleteLine
+    intent: Delete a line from a dataset
+    question: How do I remove a single row from an editable dataset?
+  phrasing_ops: 18
   slug: la-poste-groupe-jdd-ditable-api
 - baseURL: https://data.laposte.fr/data-fair/api/v1
   baseurl_source: contract
   description: The JDD / Données API from La Poste Groupe — 18 operation(s) for jdd / données.
   name: La Poste Groupe JDD / Données API
+  phrasing_intents:
+  - id: writeData
+    intent: Update a dataset's data
+    question: How do I upload a new version of a dataset's file?
+  - id: readLines
+    intent: Read a dataset's rows
+    question: How do I fetch the rows of a dataset?
+  - id: getValues
+    intent: List distinct values of a column
+    question: What are the unique values in a dataset column?
+  - id: getValuesLabels
+    intent: List column values with labels
+    question: How do I get the labels for each value in a select column?
+  - id: getValuesAgg
+    intent: Aggregate values by column
+    question: How do I count how many rows fall into each value of a column?
+  - id: getMetricAgg
+    intent: Calculate a metric on a column
+    question: What is the average of a column in a dataset?
+  - id: getSimpleMetricsAgg
+    intent: Calculate standard metrics on columns
+    question: What are the standard statistics for a dataset's columns?
+  - id: getWordsAgg
+    intent: List significant words in a column
+    question: Which words are most significant in a text column?
+  phrasing_ops: 19
   slug: la-poste-groupe-jdd-donn-es-api
 - baseURL: https://data.laposte.fr/data-fair/api/v1
   baseurl_source: contract
   description: The JDD / Métadonnées API from La Poste Groupe — 12 operation(s) for jdd / métadonnées.
   name: La Poste Groupe JDD / Métadonnées API
+  phrasing_intents:
+  - id: putDataset
+    intent: Create or replace a dataset
+    question: How do I create a new dataset with its own slug and title?
+  - id: readDescription
+    intent: Get a dataset's metadata
+    question: What title, summary and license does a dataset have?
+  - id: writeDescription
+    intent: Update a dataset's metadata
+    question: How do I change a dataset's summary or license?
+  - id: delete
+    intent: Delete a dataset
+    question: How do I delete a dataset I no longer publish?
+  - id: readSchema
+    intent: Get a dataset's column schema
+    question: What columns does a dataset have and what are their types?
+  - id: readSafeSchema
+    intent: Read a dataset's reduced column schema
+    question: Which column names and types does a dataset have, without its enum values?
+  - id: readApiDoc
+    intent: Get a dataset's public OpenAPI doc
+    question: Where is the public OpenAPI documentation for a dataset?
+  - id: readPrivateApiDoc
+    intent: Get a dataset's private OpenAPI doc
+    question: Can I access the private OpenAPI documentation of a dataset?
+  phrasing_ops: 17
   slug: la-poste-groupe-jdd-m-tadonn-es-api
 - baseURL: https://data.laposte.fr/data-fair/api/v1
   baseurl_source: contract
   conformant_ops: 0
   description: The Jeux de données (JDD) API from La Poste Groupe — 1 operation(s) for jeux de données (jdd).
   name: La Poste Groupe Jeux de données (JDD) API
+  phrasing_intents:
+  - id: listDatasets
+    intent: List jeux de données
+    question: Quels jeux de données ai-je accès ?
+  - id: postDataset
+    intent: Créer un jeu de données
+    question: Comment créer un jeu de données avec un schéma de colonnes ?
+  phrasing_ops: 2
   slug: la-poste-groupe-jeux-de-donn-es-jdd-api
 - baseURL: https://api-order-lh-pro-ct-sacc.paas-01.build.net.intra.laposte.fr
   baseurl_source: contract
   description: The LH PRO resources API from La Poste Groupe — 2 operation(s) for lh pro resources.
   name: La Poste Groupe LH PRO resources API
+  phrasing_intents:
+  - id: postOrder
+    intent: Create a LH PRO mailing order
+    question: How do I submit a batch of registered mail items as one LH PRO order?
+  - id: postPDDNGGenerationRequest
+    intent: Request proof of deposit for LH PRO orders
+    question: How do I get proof of deposit for a batch of LH PRO orders?
+  phrasing_ops: 2
   slug: la-poste-groupe-lh-pro-resources-api
 - baseURL: https://api.laposte.fr/suivi/v2
   baseurl_source: declared
   description: The Partner API from La Poste Groupe — 4 operation(s) for partner.
   name: La Poste Groupe Partner API
+  phrasing_intents:
+  - id: QualifierUneDémarche
+    intent: Qualify a partner procedure
+    question: How do I approve a partner's digital procedure?
+  - id: RécupérerUnDocumentD'uneDémarche
+    intent: Get one document from a partner procedure
+    question: How do I download a single document from a partner's procedure?
+  - id: RécupérerTousLesDocumentsD'uneDémarcheDansUnFichierZip
+    intent: Download all documents of a partner procedure as ZIP
+    question: Can I download every document in a partner procedure as one ZIP file?
+  - id: RécupérerLesDémarchesD'unPartenaire
+    intent: List a partner's procedures
+    question: Which procedures has a partner submitted?
+  phrasing_ops: 4
   slug: la-poste-groupe-partner-api
 - baseURL: https://api.laposte.fr/suivi/v2
   baseurl_source: declared
   description: The Resend Purl API from La Poste Groupe — 1 operation(s) for resend purl.
   name: La Poste Groupe Resend Purl API
+  phrasing_intents:
+  - id: RenvoyerLeLienDePersonnalisationÀUnUtilisateur
+    intent: Resend the personalization link to a user
+    question: How do I resend the Digiposte personalization link to a user who lost it?
+  phrasing_ops: 1
   slug: la-poste-groupe-resend-purl-api
 - baseURL: https://api.laposte.fr/suivi/v2
   baseurl_source: declared
   description: Everything about one to 10 trackings with or without account's link
   name: La Poste Groupe Suivi API
+  phrasing_intents:
+  - id: '1.0'
+    intent: Get tracking information for a shipment
+    question: How do I track a package by its tracking number?
+  - id: '1.1'
+    intent: Check CORS preflight for tracking
+    question: What does a browser preflight request for tracking look like?
+  phrasing_ops: 2
   slug: la-poste-groupe-suivi-api
 - baseURL: https://api.laposte.fr/suivi/v2
   baseurl_source: declared
   description: The User API from La Poste Groupe — 2 operation(s) for user.
   name: La Poste Groupe User API
+  phrasing_intents:
+  - id: CréerOuRenouvelerL'urlDePersonnalisationD'unComptePartiel
+    intent: Renew a partial account customization URL
+    question: How can I get a new customization link for a partial account whose link has expired?
+  - id: CréerUnNouveauComptePartiel
+    intent: Create a new partial Digiposte + account
+    question: How do I create a partial Digiposte + account for a user?
+  phrasing_ops: 2
   slug: la-poste-groupe-user-api
 artifact_total: 28
 common:
@@ -364,7 +543,7 @@ plans:
 - name: La Poste Groupe Plans Pricing
   plan_count: 10
   slug: la-poste-groupe-plans-pricing
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 5
   name: La Poste Groupe Rate Limits
@@ -389,7 +568,7 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 63.7
+  composite: 63.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -404,9 +583,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.38
+    base: 60.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.7
+    uncapped: 63.78
   coverage:
     artifact_dirs: 37
     catalog_earned: 68.5
@@ -414,12 +593,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 66.0
     contract_governance: 13.6
     contract_quality: 56.0
-    developer_ergonomics: 80.4
+    developer_ergonomics: 80.8
     discoverability: 80.4
     operational_transparency: 57.1
   jurisdiction:
@@ -452,8 +631,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

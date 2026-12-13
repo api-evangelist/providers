@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,8 +37,9 @@ agent_readiness:
     mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: na
+    openapi_examples: partial
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.0
-  scored_at: '2026-11-28'
+  score: 46.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -55,14 +57,19 @@ agentic_access:
   operation_count: 12
   slug: lawdiver-com-agentic-access
   summary_line: 12 operations · 6 acting
-api_count: 2
+api_count: 1
 apis:
-- description: LawDiver API v1 provides case search, citation resolution, and other legal research endpoints.
+- baseURL: https://lawdiver.com/api/v1
+  baseurl_source: declared
+  description: LawDiver REST API v1 (published OpenAPI 3.1 at lawdiver.com/openapi.json) for searching, retrieving and cite-checking U.S. case law and statutes, plus product-scoped tax, trademark and immigration end
   name: LawDiver API
   slug: lawdiver-api
-- description: 'LawDiver API as documented publicly: 25 operations. Contract generated from the documentation by API Evangelist (2026-11-18); not the provider''s own document.'
+- description: LawDiver API as documented publicly. Contract generated from the documentation by API Evangelist (2026-11-18); not the provider's own document.
   name: LawDiver API
   slug: lawdiver-com-api
+- description: Hosted remote MCP servers (Streamable HTTP) giving AI assistants search, opinion retrieval and cite-check over the LawDiver caselaw corpus at /mcp, with separate tax, trademark and immigration servers
+  name: LawDiver MCP Server
+  slug: lawdiver-mcp
 artifact_total: 17
 common:
 - group: operate
@@ -218,25 +225,8 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/lawdiver-com-ai-preferences.yml
-coverage:
-  detail: the company serves an API surface but requires credentials before any description of it can be read
-  evidence:
-  - status: null
-    url: https://lawdiver.com/v1/openapi.json
-  - status: null
-    url: https://bazaar.lawdiver.com/v1/openapi.json
-  - status: null
-    url: https://enterprise.lawdiver.com/v1/openapi.json
-  - status: 401
-    url: https://lawdiver.com/mcp
-  - status: 401
-    url: https://bazaar.lawdiver.com/mcp
-  - status: 401
-    url: https://enterprise.lawdiver.com/mcp
-  reason: partner-login
-  state: gated
 created: '2026-10-29'
-description: LawDiver is a free legal research platform offering a Westlaw and Lexis alternative. It provides access to over 10 million U.S. court opinions, more than 1,300 United States treaties, and over 8,000 pattern jury instructions. Users can search cases, check citations, and retrieve full-text PDFs without login. The service includes a public API (v1) for programmatic access to case search and citation resolution, licensed for any commercial purpose.
+description: LawDiver is a free legal research platform offering a Westlaw and Lexis alternative, with search, retrieval and cite-check over U.S. court opinions, statutes, regulations, court rules, treaties and specialty tax, trademark and immigration corpora. It offers a REST API under /api/v1 with product-scoped keys (ld_live_, ld_tax_, ld_tm_, ld_imm_) licensed for commercial use, and hosts remote MCP servers over Streamable HTTP at lawdiver.com/mcp (plus /tax, /trademark and /immigration). The caselaw connector is listed in the Claude directory and is an approved ChatGPT app, connected via OAuth sign-in.
 image: https://lawdiver.com/logo.png
 json_schemas:
 - name: GetApiV1CasesIdGoodlawCheckResponse
@@ -264,14 +254,14 @@ jsonld:
   slug: lawdiver-com-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at lawdiver.com requiring an API key.
-  name: LawDiver MCP Server
-  slug: lawdiver-com-mcp-yml
-modified: '2026-10-29'
+- description: Remote MCP server at lawdiver.com requiring OAuth.
+  name: LawDiver MCP servers
+  slug: lawdiver-mcp-servers
+modified: '2026-12-06'
 name: LawDiver
 nav: Providers
 network: true
-overview: 'LawDiver is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Legal Tech, Legal Research, and Free.
+overview: 'LawDiver publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs. Tagged areas include Company, Legal Tech, Legal Research, Free, and Case Law.
 
 
   The LawDiver catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -282,57 +272,58 @@ plans:
 - name: LawDiver Plans Pricing
   plan_count: 1
   slug: lawdiver-com-plans-pricing
-random_paper: 4
+random_paper: 22
 rate_limits:
 - limit_count: 5
   name: LawDiver Rate Limits
   slug: lawdiver-com-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 86
+  effective_rule_count: 99
   extends:
   - spectral:oas
   name: LawDiver API Rules
-  rule_count: 45
+  rule_count: 58
   severity_counts:
-    error: 41
+    error: 55
     hint: 0
     info: 1
-    warn: 3
+    warn: 2
   slug: lawdiver-com-rules
-scopes:
-- name: LawDiver Scopes
-  scope_count: 0
-  slug: lawdiver-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 49.4
+  composite: 53.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.88
+      contribution: 1.41
       facet: regulatory
       mean: 15.1
-      score: 34.3
+      score: 24.5
       weight: 0.15
-    base: 46.57
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.45
+    uncapped: 53.14
   coverage:
     artifact_dirs: 36
-    catalog_earned: 72.8
+    catalog_earned: 77.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 42.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.3
   facets:
     access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 28.9
-    developer_ergonomics: 63.6
-    discoverability: 58.3
+    contract_quality: 50.2
+    developer_ergonomics: 62.1
+    discoverability: 66.7
     operational_transparency: 38.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -340,15 +331,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.4
+  previous_composite: 50.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 50.0
       derived: 1
       marker_coverage: 100.0
-      total: 1
+      total: 2
     mcp: first-party
     skills: unknown
   regulatory:
@@ -356,14 +347,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 24.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/lawdiver-com/lawdiver-com-2026-11-03T134717.png
 security:
 - kind: authentication
@@ -380,5 +370,8 @@ tags:
 - Legal Tech
 - Legal Research
 - Free
+- Case Law
+- Citations
+- MCP
 website: https://lawdiver.com
 ---

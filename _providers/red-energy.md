@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-28'
+  score: 32.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -57,46 +59,145 @@ apis:
   baseurl_source: spec
   description: Data Holder Customer endpoints. Contract is the Consumer Data Standards (Data Standards Body, dsb.gov.au) specification that Red Energy implements as a CDR energy data holder (CDR Register brand 39230
   name: Red Energy Data Holder Customers API
+  phrasing_intents:
+  - id: getCustomer
+    intent: Get basic customer information
+    question: What basic information is available about the customer who authorised my session?
+  - id: getCustomerDetail
+    intent: Get detailed customer information
+    question: Can I get the full personal details of the customer who authorised my session?
+  phrasing_ops: 2
   slug: red-energy-data-holder-customers-api
 - baseURL: https://public.cdr.redenergy.com.au/cds-au/v1
   baseurl_source: declared
   description: Data Holder Operations endpoints. Contract is the Consumer Data Standards (Data Standards Body, dsb.gov.au) specification that Red Energy implements as a CDR energy data holder (CDR Register brand 392
   name: Red Energy Data Holder Operations API
+  phrasing_intents:
+  - id: getOutages
+    intent: List scheduled outages
+    question: When are the scheduled outages for the data holder?
+  - id: getStatus
+    intent: Check the data holder's health status
+    question: Is the data holder up and running?
+  phrasing_ops: 2
   slug: red-energy-data-holder-operations-api
 - baseURL: https://mtls.dh.example.com/cds-au/v1
   baseurl_source: spec
   description: Distributed Energy Resource endpoints. Contract is the Consumer Data Standards (Data Standards Body, dsb.gov.au) specification that Red Energy implements as a CDR energy data holder (CDR Register bran
   name: Red Energy Distributed Energy Resources API
+  phrasing_intents:
+  - id: listElectricityDERBulk
+    intent: Get DER data for all my service points
+    question: How do I pull distributed energy resource data for every service point I own?
+  - id: listElectricityDERForSpecificServicePoints
+    intent: Get DER data for selected service points
+    question: Can I request DER data for a specific set of service points by ID?
+  - id: getElectricityDERForServicePoint
+    intent: Get DER data for one service point
+    question: How do I get distributed energy data for a single service point?
+  phrasing_ops: 3
   slug: red-energy-distributed-energy-resources-api
 - baseURL: https://mtls.dh.example.com/cds-au/v1
   baseurl_source: spec
   description: 'Electricity Service Point endpoints. Contract is the Consumer Data Standards (Data Standards Body, dsb.gov.au) specification that Red Energy implements as a CDR energy data holder (CDR Register brand '
   name: Red Energy Electricity Service Points API
+  phrasing_intents:
+  - id: listElectricityServicePoints
+    intent: List electricity service points
+    question: Which electricity service points does the logged-in customer own?
+  - id: getElectricityServicePointDetail
+    intent: Get an electricity service point's details
+    question: What standing information is held for one electricity service point?
+  phrasing_ops: 2
   slug: red-energy-electricity-service-points-api
 - baseURL: https://mtls.dh.example.com/cds-au/v1
   baseurl_source: spec
   description: Electricity Usage endpoints. Contract is the Consumer Data Standards (Data Standards Body, dsb.gov.au) specification that Red Energy implements as a CDR energy data holder (CDR Register brand 39230258
   name: Red Energy Electricity Usage API
+  phrasing_intents:
+  - id: listElectricityUsageBulk
+    intent: Get electricity usage for all service points
+    question: How do I pull electricity usage data for every service point on my account?
+  - id: listElectricityUsageForServicePoints
+    intent: Get electricity usage for specific service points
+    question: How do I request usage for a list of service points I name?
+  - id: getElectricityServicePointUsage
+    intent: Get electricity usage for one service point
+    question: How do I get electricity usage for a single service point?
+  phrasing_ops: 3
   slug: red-energy-electricity-usage-api
 - baseURL: https://mtls.dh.example.com/cds-au/v1
   baseurl_source: spec
   description: Energy Account Balance endpoints. Contract is the Consumer Data Standards (Data Standards Body, dsb.gov.au) specification that Red Energy implements as a CDR energy data holder (CDR Register brand 392
   name: Red Energy Account Balances API
+  phrasing_intents:
+  - id: listEnergyAccountBalancesBulk
+    intent: Get balances for all energy accounts
+    question: What is the current balance across every energy account?
+  - id: listEnergyAccountBalancesSpecificAccounts
+    intent: Get balances for selected energy accounts
+    question: How do I get the current balance for a specific set of energy accounts?
+  - id: getEnergyAccountBalance
+    intent: Get the balance of one energy account
+    question: What is the current balance of a single energy account?
+  phrasing_ops: 3
   slug: red-energy-energy-account-balances-api
 - baseURL: https://mtls.dh.example.com/cds-au/v1
   baseurl_source: spec
   description: Energy Account Billing endpoints. Contract is the Consumer Data Standards (Data Standards Body, dsb.gov.au) specification that Red Energy implements as a CDR energy data holder (CDR Register brand 392
   name: Red Energy Account Billing API
+  phrasing_intents:
+  - id: listEnergyAccountBillingBulk
+    intent: Get billing transactions for all energy accounts
+    question: How do I pull billing transactions for every energy account at once?
+  - id: listEnergyAccountBillingForSpecificAccounts
+    intent: Get billing for a list of energy accounts
+    question: How do I fetch billing transactions for just a few energy accounts?
+  - id: listEnergyAccountInvoicesBulk
+    intent: Get invoices for all energy accounts
+    question: How do I get the invoices for every energy account?
+  - id: listEnergyInvoicesForSpecificAccounts
+    intent: Get invoices for a list of energy accounts
+    question: How do I fetch invoices for a specific set of energy accounts?
+  - id: getBillingForEnergyAccount
+    intent: Get billing transactions for one energy account
+    question: How do I see the billing history for a single energy account?
+  - id: getEnergyAccountInvoices
+    intent: Get invoices for one energy account
+    question: How do I see the invoices for a single energy account?
+  phrasing_ops: 6
   slug: red-energy-energy-account-billing-api
 - baseURL: https://mtls.dh.example.com/cds-au/v1
   baseurl_source: spec
   description: Energy Account endpoints. Contract is the Consumer Data Standards (Data Standards Body, dsb.gov.au) specification that Red Energy implements as a CDR energy data holder (CDR Register brand 39230258-a5
   name: Red Energy Accounts API
+  phrasing_intents:
+  - id: listEnergyAccounts
+    intent: List energy accounts
+    question: Which energy accounts does the customer hold?
+  - id: getEnergyAccountDetail
+    intent: Get an energy account's details
+    question: What are the details of a specific energy account?
+  - id: getEnergyAccountConcessions
+    intent: Get concessions on an energy account
+    question: What concessions or arrangements apply to an energy account?
+  - id: getEnergyAccountPaymentSchedule
+    intent: Get an energy account's payment schedule
+    question: What is the agreed payment schedule for an energy account?
+  phrasing_ops: 4
   slug: red-energy-energy-accounts-api
 - baseURL: https://cdr.energymadeeasy.gov.au/red-energy/cds-au/v1
   baseurl_source: declared
   description: Energy Plan endpoints. Contract is the Consumer Data Standards (Data Standards Body, dsb.gov.au) specification that Red Energy implements as a CDR energy data holder (CDR Register brand 39230258-a56c-
   name: Red Energy Plans API
+  phrasing_intents:
+  - id: listEnergyPlans
+    intent: List energy plans on offer
+    question: What energy plans are currently available to customers?
+  - id: getEnergyPlanDetail
+    intent: Get details of one energy plan
+    question: What does a specific energy plan include?
+  phrasing_ops: 2
   slug: red-energy-energy-plans-api
 arazzos:
 - description: Check that Red Energy's CDR implementation is available, then list its published electricity plans and pull the full tariff detail for one of them. Every step is unauthenticated — no API key, no signu
@@ -433,7 +534,7 @@ plans:
 - name: Red Energy Plans Pricing
   plan_count: 0
   slug: red-energy-plans-pricing
-random_paper: 22
+random_paper: 2
 rate_limits:
 - limit_count: 15
   name: Red Energy Rate Limits
@@ -458,7 +559,7 @@ scopes:
   summary_line: 11 scopes · authorizationCode
 score:
   band: strong
-  composite: 54.8
+  composite: 54.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -467,9 +568,9 @@ score:
       mean: 13.2
       score: 33.6
       weight: 0.15
-    base: 51.74
+    base: 51.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.8
+    uncapped: 54.64
   coverage:
     artifact_dirs: 37
     catalog_earned: 69.0
@@ -477,12 +578,12 @@ score:
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 42.6
     contract_governance: 33.3
     contract_quality: 73.8
-    developer_ergonomics: 35.1
+    developer_ergonomics: 34.3
     discoverability: 57.1
     operational_transparency: 61.9
   jurisdiction:
@@ -509,8 +610,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 33.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

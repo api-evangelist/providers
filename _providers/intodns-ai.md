@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.4
-  scored_at: '2026-11-28'
+  score: 42.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -92,6 +94,11 @@ asyncapis:
   name: Intodns Ai Webhooks
   slug: intodns-ai-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/intodns-ai/capabilities/intodns-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/intodns-ai-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/intodns-ai/well-known/intodns-ai-cobytes-security.txt
   title: ''
@@ -278,12 +285,12 @@ overview: 'IntoDNS.ai publishes 1 API contract, indexed on the [APIs.io](https:/
   The IntoDNS.ai catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  IntoDNS.ai''s developer surface includes pricing, changelog, engineering blog, getting-started guide, API reference, authentication, and 25 more developer resources.'
+  IntoDNS.ai''s developer surface includes pricing, changelog, engineering blog, getting-started guide, API reference, authentication, and 26 more developer resources.'
 plans:
 - name: IntoDNS.ai Plans Pricing
   plan_count: 2
   slug: intodns-ai-plans-pricing
-random_paper: 0
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 108
@@ -299,7 +306,7 @@ rules:
   slug: intodns-ai-rules
 score:
   band: developing
-  composite: 53.2
+  composite: 52.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -314,22 +321,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.98
+    base: 50.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.23
+    uncapped: 52.11
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.1
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
     contract_quality: 72.3
-    developer_ergonomics: 44.6
+    developer_ergonomics: 39.0
     discoverability: 76.7
     operational_transparency: 31.0
   needs_work:
@@ -355,12 +362,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/intodns-ai/intodns-ai-2026-12-08T221018.png
 security:
 - kind: authentication
   name: IntoDNS.ai Authentication

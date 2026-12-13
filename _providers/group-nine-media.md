@@ -19,7 +19,7 @@ name: Group Nine Media
 nav: Providers
 network: true
 overview: Group Nine Media is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Media, Digital Media, Publishing, and Video.
-random_paper: 25
+random_paper: 17
 slug: group-nine-media
 tags:
 - Company

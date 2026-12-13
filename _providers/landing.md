@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: true
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.2
-  scored_at: '2026-11-28'
+  score: 49.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -219,6 +221,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/landing-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.hellolanding.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://hellolanding.com/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: 'Landing rents fully-furnished apartments for flexible monthly, short-term, and open-ended (LandingFlex) stays across 250+ US markets, booked entirely online with no security deposit and 24/7 local support. Landing operates one of the more complete agent-native API surfaces in proptech: a public, unauthenticated, read-only REST API and a public MCP server that expose the same nine capabilities — market discovery, filter vocabularies, apartment search, home detail with full availability calendars, LandingFlex commitment tiers, real anonymous quotes from the pricing engine that powers checkout, market statistics, and grounded policy answers. Discovery is wired end to end: an RFC 9727 api-catalog, an llms.txt agent guide, an OpenAPI 3.1 document and tool catalog generated from the live tool set, an agentskills.io index, schema.org JSON-LD, and a robots.txt that steers agents to the API instead of scraping. Reservations are not exposed — read tools return checkout links and a person
   completes payment on the website.'
@@ -238,7 +248,7 @@ overview: 'Landing publishes 1 API contract indexed on the [APIs.io](https://api
   The Landing catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Landing''s developer surface includes documentation, API reference, getting-started guide, authentication, code examples, support, engineering blog, and 27 more developer resources.'
+  Landing''s developer surface includes documentation, API reference, getting-started guide, authentication, code examples, support, engineering blog, and 29 more developer resources.'
 random_paper: 5
 rules:
 - authorship: generated
@@ -255,7 +265,7 @@ rules:
   slug: landing-rules
 score:
   band: developing
-  composite: 46.6
+  composite: 46.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -264,9 +274,9 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 46.06
+    base: 45.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.58
+    uncapped: 46.32
   coverage:
     artifact_dirs: 32
     catalog_earned: 41.5
@@ -274,12 +284,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 57.8
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 85.0
     operational_transparency: 4.8
   previous_composite: 46.6
@@ -299,8 +309,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

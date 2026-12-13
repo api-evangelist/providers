@@ -38,11 +38,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 35.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -186,7 +185,7 @@ modified: '2026-11-17'
 name: MagicScreenshots
 nav: Providers
 network: true
-overview: 'MagicScreenshots publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Functions API and MCP API. Tagged areas include Company, App Store, Screenshots, Localization, and Artificial Intelligence.
+overview: 'MagicScreenshots publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Functions API and MCP API. Tagged areas include Company, App Store, Screenshots, Localization, and Artificial Intelligence.
 
 
   The MagicScreenshots catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -197,7 +196,7 @@ plans:
 - name: MagicScreenshots Plans Pricing
   plan_count: 6
   slug: magicscreenshots-com-plans-pricing
-random_paper: 24
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -213,7 +212,7 @@ rules:
   slug: magicscreenshots-com-rules
 score:
   band: developing
-  composite: 47.1
+  composite: 45.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -222,15 +221,9 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    - against: peer mean
-      contribution: -0.71
-      facet: upsert
-      mean: 7.06
-      score: 0.0
-      weight: 0.1
-    base: 47.49
+    base: 44.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.11
+    uncapped: 45.19
   coverage:
     artifact_dirs: 16
     catalog_earned: 53.5
@@ -238,21 +231,13 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 56.7
+    contract_quality: 50.2
     developer_ergonomics: 61.2
-    discoverability: 86.7
+    discoverability: 76.7
     operational_transparency: 0.0
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 47.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -269,12 +254,12 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 security:
 - kind: authentication
   name: MagicScreenshots Authentication

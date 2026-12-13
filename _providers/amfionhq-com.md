@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 1
@@ -56,24 +58,79 @@ apis:
   baseurl_source: declared
   description: The Fleet API from amfionhq-com — 3 operation(s) for fleet.
   name: amfionhq-com Fleet API
+  phrasing_intents:
+  - id: getFleetTenants
+    intent: List active tenants in the fleet
+    question: Which tenants in my fleet are active?
+  - id: getFleetServices
+    intent: Search the fleet for policy-visible services
+    question: Which fleet services match a keyword and stay under a price?
+  - id: postFleetRouteLead
+    intent: Route a lead to a fleet tenant
+    question: How do I send a new lead to the right fleet tenant?
+  phrasing_ops: 3
   slug: amfionhq-com-fleet-api
 - baseURL: https://api.amfionhq.com/v1/partner
   baseurl_source: declared
   description: The Tenants API from amfionhq-com — 30 operation(s) for tenants.
   name: amfionhq-com Tenants API
+  phrasing_intents:
+  - id: postTenants
+    intent: Provision a partner tenant
+    question: How do I provision a new tenant for my partner business?
+  - id: getTenants
+    intent: List my partner tenants
+    question: Which tenants have I provisioned as a partner?
+  - id: getTenantsById
+    intent: Get a partner tenant's full detail
+    question: What is the full profile and catalog version of one of my tenants?
+  - id: postTenantsByIdTermsAcceptance
+    intent: Accept the Terms for a tenant
+    question: How do I accept the Terms for a tenant so it becomes live?
+  - id: postTenantsByIdPause
+    intent: Pause a tenant's public chat
+    question: How do I pause public chat for a tenant without touching its catalog?
+  - id: postTenantsByIdResume
+    intent: Resume a tenant's public chat
+    question: How do I restore public chat on a tenant exactly as it was?
+  - id: patchTenantsByIdProfile
+    intent: Update a tenant's business profile
+    question: How do I update a tenant's business hours and contact info?
+  - id: putTenantsByIdServices
+    intent: Replace a tenant's partner-synced services
+    question: How do I replace a tenant's services with my own synced list?
+  phrasing_ops: 36
   slug: amfionhq-com-tenants-api
 - baseURL: https://api.amfionhq.com/v1/partner
   baseurl_source: declared
   description: The Tools API from amfionhq-com — 1 operation(s) for tools.
   name: amfionhq-com Tools API
+  phrasing_intents:
+  - id: getTools
+    intent: List custom tool definitions
+    question: What custom tools have I defined for my fleet?
+  - id: putTools
+    intent: Sync custom tool definitions
+    question: How do I push my custom tool definitions to the fleet?
+  phrasing_ops: 2
   slug: amfionhq-com-tools-api
 - baseURL: https://api.amfionhq.com/v1/partner
   baseurl_source: declared
   description: The Usage API from amfionhq-com — 1 operation(s) for usage.
   name: amfionhq-com Usage API
+  phrasing_intents:
+  - id: getUsage
+    intent: Get fleet usage for invoicing
+    question: How much has my fleet used this month for billing?
+  phrasing_ops: 1
   slug: amfionhq-com-usage-api
 artifact_total: 16
 common:
+- group: other
+  href: https://artifacts.apis.io/amfionhq-com/capabilities/amfionhq-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/amfionhq-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/amfionhq-com/mcp/amfionhq-com-hosted-mcp.yml
   title: ''
@@ -279,12 +336,12 @@ overview: 'amfionhq-com publishes 1 API contract, indexed on the [APIs.io](https
   The amfionhq-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  amfionhq-com''s developer surface includes changelog, API reference, authentication, documentation, getting-started guide, pricing, support, and 29 more developer resources.'
+  amfionhq-com''s developer surface includes changelog, API reference, authentication, documentation, getting-started guide, pricing, support, and 30 more developer resources.'
 plans:
 - name: amfionhq-com Plans Pricing
   plan_count: 5
   slug: amfionhq-com-plans-pricing
-random_paper: 19
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -300,7 +357,7 @@ rules:
   slug: amfionhq-com-rules
 score:
   band: strong
-  composite: 62.6
+  composite: 62.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -315,22 +372,22 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 57.29
+    base: 57.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.55
+    uncapped: 62.35
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 34
     catalog_earned: 74.0
     catalog_earned_first_party: 12.0
     catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -0.2
   facets:
     access_clarity: 95.7
     contract_governance: 19.7
     contract_quality: 64.6
-    developer_ergonomics: 45.2
+    developer_ergonomics: 44.2
     discoverability: 75.0
     operational_transparency: 23.8
   needs_work:
@@ -339,7 +396,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 61.3
+  previous_composite: 62.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -355,8 +412,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

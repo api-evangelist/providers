@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: self
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 66.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: 'The hosted MCP mesh: ninety-two endpoints under tooloracle.io (plus five on feedoracle.io / mcp.feedoracle.io) answered an anonymous tools/list on 2026-09-19/20 with 1,178 tool entries and 919 unique '
@@ -2039,6 +2041,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/tooloracle-io-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/tooloracle/oraclenet-mesh-skill
 created: '2026-09-19'
 description: FeedOracle Technologies (Herford, Germany) operates two agent-facing brands on one shared OAuth 2.1 identity layer. ToolOracle / OracleNet at tooloracle.io is a capability router and hosted mesh of about ninety Model Context Protocol servers for autonomous agents (1,178 tool entries across blockchain intelligence, EU regulatory compliance, finance, business intelligence, travel and agent trust), reachable over MCP Streamable HTTP, an A2A 0.3 agent with a published Agent Card, a free ANP soft-handshake router, and x402 v2 pay-per-call settlement in USDC on Base for eighteen priced /v2 compliance and agent-safety REST routes. FeedOracle at feedoracle.io is the sibling compliance-evidence API (227-path OpenAPI 3.1 at api.feedoracle.io, ES256K-signed responses) and hosts the RFC 8414 / RFC 7591 authorization server both brands use.
 finops:
@@ -2068,12 +2074,12 @@ overview: 'FeedOracle Technologies publishes 3 API contracts, indexed on the [AP
   The FeedOracle Technologies catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  FeedOracle Technologies'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 49 more developer resources.'
+  FeedOracle Technologies'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 50 more developer resources.'
 plans:
 - name: FeedOracle Technologies Plans Pricing
   plan_count: 17
   slug: tooloracle-io-plans-pricing
-random_paper: 11
+random_paper: 21
 rate_limits:
 - limit_count: 8
   name: FeedOracle Technologies Rate Limits
@@ -2098,7 +2104,7 @@ scopes:
   summary_line: 8 scopes · authorizationCode/clientCredentials/refreshToken
 score:
   band: exemplar
-  composite: 74.3
+  composite: 74.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2113,9 +2119,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 68.86
+    base: 68.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.28
+    uncapped: 73.96
   coverage:
     artifact_dirs: 41
     catalog_earned: 71.5
@@ -2123,12 +2129,12 @@ score:
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 83.0
     contract_governance: 31.8
     contract_quality: 59.8
-    developer_ergonomics: 71.4
+    developer_ergonomics: 69.8
     discoverability: 90.0
     operational_transparency: 78.6
   jurisdiction:
@@ -2155,8 +2161,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 55.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

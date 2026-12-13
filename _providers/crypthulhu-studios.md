@@ -12,6 +12,6 @@ layout: provider
 name: crypthulhu-studios
 nav: Providers
 network: true
-random_paper: 12
+random_paper: 4
 slug: crypthulhu-studios
 ---

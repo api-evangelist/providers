@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-28'
+  score: 27.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -170,7 +172,7 @@ apis:
   description: Teacher wage tiers used to calculate pay.
   name: Teachworks Wage Tiers API
   slug: teachworks-wage-tiers-api
-artifact_total: 55
+artifact_total: 61
 collections:
 - collection_type: open
   name: Teachworks Availabilities API
@@ -245,6 +247,81 @@ collections:
   name: Teachworks API
   slug: open-teachworks
 common:
+- group: design
+  href: https://artifacts.apis.io/teachworks/rules/teachworks-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/teachworks-rules.yml
+- group: design
+  href: https://artifacts.apis.io/teachworks/json-ld/teachworks-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/teachworks-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/teachworks/vocabulary/teachworks-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/teachworks-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/teachworks/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/teachworks/data-model/teachworks-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/teachworks-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/teachworks/security/teachworks-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/teachworks-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/teachworks/errors/teachworks-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/teachworks-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/teachworks/conformance/teachworks-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/teachworks-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/teachworks/hosts/teachworks-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/teachworks-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/teachworks/integrations/teachworks-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/teachworks-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/teachworks/vendors/teachworks-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/teachworks-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.teachworks.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.teachworks.com/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.teachworks.com/pricing
+- group: start
+  title: ''
+  type: Login
+  url: https://www.teachworks.com/login
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.teachworks.com/getting-started/automate
 - group: other
   href: https://artifacts.apis.io/teachworks/capabilities/teachworks-capability-edges.yml
   title: ''
@@ -312,6 +389,11 @@ finops:
   slug: teachworks-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/teachworks.png
+jsonld:
+- class_count: 1
+  name: Teachworks Context
+  property_count: 2
+  slug: teachworks-context
 layout: provider
 modified: '2026-07-03'
 name: Teachworks
@@ -320,15 +402,15 @@ network: true
 overview: 'Teachworks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Availabilities API, Cost Premiums API, Credit Note Allocations API, and 20 more. Tagged areas include Education, Tutoring, EdTech, Scheduling, and Business Management.
 
 
-  The Teachworks catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Teachworks catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Teachworks'' developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
+  Teachworks'' developer surface includes pricing, getting-started guide, authentication, documentation, engineering blog, and 23 more developer resources.'
 plans:
 - name: Teachworks Plans Pricing
   plan_count: 4
   slug: teachworks-plans-pricing
-random_paper: 17
+random_paper: 19
 rate_limits:
 - limit_count: 3
   name: Teachworks Rate Limits
@@ -347,15 +429,15 @@ rules:
     warn: 1
   slug: teachworks-rules
 score:
-  band: thin
-  composite: 29.7
+  band: developing
+  composite: 43.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.12
+      contribution: 1.8
       facet: regulatory
       mean: 18.4
-      score: 17.6
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -363,41 +445,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.57
+    base: 42.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.74
+    uncapped: 43.36
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 47.5
+    artifact_dirs: 27
+    catalog_earned: 53.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 13.7
   facets:
-    access_clarity: 6.4
-    contract_governance: 13.6
-    contract_quality: 50.7
-    developer_ergonomics: 31.0
+    access_clarity: 42.6
+    contract_governance: 22.0
+    contract_quality: 54.4
+    developer_ergonomics: 43.6
     discoverability: 66.1
     operational_transparency: 16.7
   previous_composite: 29.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 23
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -415,6 +500,18 @@ security:
   name: Teachworks Vulnerability Disclosure
   slug: teachworks-vulnerability-disclosure
   summary_line: no policy recorded
+skill_count: 5
+skills:
+- name: teachworks-create-and-retrieve-employee
+  slug: teachworks-create-and-retrieve-employee
+- name: teachworks-create-and-retrieve-payment-allocation
+  slug: teachworks-create-and-retrieve-payment-allocation
+- name: teachworks-create-and-retrieve-payment
+  slug: teachworks-create-and-retrieve-payment
+- name: teachworks-create-family-and-list-customers
+  slug: teachworks-create-family-and-list-customers
+- name: teachworks-wage-payment-create-and-retrieve
+  slug: teachworks-wage-payment-create-and-retrieve
 slug: teachworks
 tags:
 - Education

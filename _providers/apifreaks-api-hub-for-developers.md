@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-11-28'
+  score: 36.2
+  scored_at: '2026-12-12'
 api_count: 104
 apis:
 - description: Official first-party Model Context Protocol server (Apache-2.0) exposing 59 read-only tools across 13 categories — IP intelligence, WHOIS, DNS, SSL, domain, weather, currency, commodity, ZIP code, scr
@@ -855,6 +857,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/apifreaks-api-hub-for-developers-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/api-freaks/af-agent-skills
 created: '2026-07-29'
 description: APIFreaks is a first-party REST API hub built by JFreaks Software Solutions (Lahore, Pakistan) that ships more than 100 production endpoints behind a single API key and a single shared credit pool. The catalog spans IP geolocation and threat intelligence, WHOIS (live, historical, reverse, ASN), DNS (live, history, reverse), SSL certificate inspection, domain availability and subdomain discovery, forward and reverse geocoding, email and phone validation, VAT/IBAN/SWIFT financial validation, web scraping, website screenshots, an asynchronous PDF processing pipeline, browser-designed PDF template rendering, currency and commodity market data, ZIP code and GeoDB reference data, weather (current, forecast, historical, marine, air quality, flood), timezones, user-agent parsing and astronomy. Credits are charged only on successful 2xx responses and refunded on errors, new accounts get 10,000 free credits with no card, and the whole surface is published as 104 OpenAPI 3.1 specifications,
   68 markdown reference twins served at text/markdown for agents, and an official Apache-2.0 MCP server exposing 109 tools across 19 opt-in modules.
@@ -882,7 +888,7 @@ overview: 'APIFreaks - API Hub for Developers publishes 104 API contracts, index
   The APIFreaks - API Hub for Developers catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  APIFreaks - API Hub for Developers'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 39 more developer resources.'
+  APIFreaks - API Hub for Developers'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 40 more developer resources.'
 plans:
 - name: APIFreaks - API Hub for Developers Plans
   plan_count: 6
@@ -890,7 +896,7 @@ plans:
 - name: APIFreaks - API Hub for Developers Price Estimates
   plan_count: 0
   slug: apifreaks-api-hub-for-developers-price-estimates
-random_paper: 25
+random_paper: 7
 rate_limits:
 - limit_count: 2
   name: APIFreaks - API Hub for Developers Rate Limits
@@ -910,7 +916,7 @@ rules:
   slug: apifreaks-api-hub-for-developers-rules
 score:
   band: strong
-  composite: 62.0
+  composite: 64.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -920,9 +926,9 @@ score:
       score: 18.6
       weight: 0.15
     - against: base
-      contribution: -4.13
+      contribution: -1.67
       facet: open_source
-      score: 25.0
+      score: 49.2
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -930,22 +936,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 66.27
+    base: 65.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.96
+    uncapped: 64.06
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 67.5
     catalog_earned_first_party: 20.0
     catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.1
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 62.9
-    developer_ergonomics: 75.6
+    developer_ergonomics: 73.8
     discoverability: 76.7
     operational_transparency: 69.0
   needs_work:
@@ -956,7 +962,7 @@ score:
       reason: not_a_repo
   open_source:
     applies: true
-    score: 25.0
+    score: 49.2
   previous_composite: 62.0
   provenance:
     conformance: derived
@@ -973,8 +979,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

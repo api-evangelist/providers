@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,10 +43,29 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 3
 common:
+- group: other
+  href: https://artifacts.apis.io/profitero/hosts/profitero-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/profitero-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/profitero/integrations/profitero-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/profitero-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/profitero/vendors/profitero-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/profitero-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.profitero.com/press
 - group: company
   title: ''
   type: Website
@@ -74,26 +95,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/profitero-domain-security.yml
-- group: commercial
-  href: https://artifacts.apis.io/profitero/plans/profitero-plans-pricing.yml
-  title: ''
-  type: Plans
-  url: plans/profitero-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/profitero/rate-limits/profitero-rate-limits.yml
   title: ''
   type: RateLimits
   url: rate-limits/profitero-rate-limits.yml
-- group: build
-  href: https://artifacts.apis.io/profitero/packages/profitero-packages.yml
-  title: ''
-  type: Packages
-  url: packages/profitero-packages.yml
-- group: agent
-  href: https://artifacts.apis.io/profitero/llms/profitero-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/profitero-llms.txt
 coverage:
   checked: '2026-08-12'
   detail: 'Profitero''s CEO states on the company blog that technology partners "integrate directly with Profitero via API", but no reference for it exists on any public host — every surface that could carry it is a login: app.profitero.com 301s every path to /login.html, docs.profitero.com 302s to an internal Google Drive workspace, and help.profitero.com is a private Zendesk whose article API returns 401.'
@@ -122,19 +128,19 @@ network: true
 overview: 'Profitero is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Commerce, Digital Shelf, Retail Analytics, and Retail Media.
 
 
-  Profitero''s developer surface includes engineering blog, support, and 9 more developer resources.'
+  Profitero''s developer surface includes engineering blog, support, and 10 more developer resources.'
 plans:
 - name: Profitero Plans Pricing
   plan_count: 0
   slug: profitero-plans-pricing
-random_paper: 24
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Profitero Rate Limits
   slug: profitero-rate-limits
 score:
   band: minimal
-  composite: 9.0
+  composite: 9.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -143,34 +149,35 @@ score:
       mean: 15.1
       score: 3.9
       weight: 0.15
-    base: 10.68
+    base: 10.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.0
+    uncapped: 9.16
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 19.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
-    discoverability: 48.2
+    developer_ergonomics: 7.0
+    discoverability: 50.0
     operational_transparency: 4.8
   previous_composite: 9.0
-  provenance: null
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 3.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

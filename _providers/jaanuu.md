@@ -1,0 +1,175 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: platform
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 4.4
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: GraphQL endpoint providing access to Jaanuu data as documented.
+  name: Jaanuu GraphQL API
+  slug: jaanuu-graphql-api
+artifact_total: 2
+common:
+- group: agent
+  href: https://artifacts.apis.io/jaanuu/llms/jaanuu-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/jaanuu-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/jaanuu/well-known/jaanuu-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/jaanuu-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/jaanuu/hosts/jaanuu-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/jaanuu-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/jaanuu/vendors/jaanuu-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/jaanuu-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.jaanuu.com/pages/terms-conditions
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.jaanuu.com/pages/privacy-policy
+- group: start
+  title: ''
+  type: Login
+  url: https://www.jaanuu.com/apps/redo/returns-portal/login
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://help.jaanuu.com/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/forgeglobal
+- group: auth
+  href: https://artifacts.apis.io/jaanuu/security/jaanuu-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/jaanuu-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.jaanuu.com/
+created: '2026-12-04'
+description: Jaanuu sells modern uniforms and performance scrubs for women and men, offering a range of fabrics such as NeoSHIELD®, ROC® Cotton, UltraLAST®, UltraLITE™ and UltraSOFT®. The company provides scrub tops, pants, sets, dresses, jackets, coats and accessories, targeting healthcare professionals and other workers who need functional workwear.
+image: http://www.jaanuu.com/cdn/shop/files/jaanuu-logo-1200x680.jpg?v=1730142197
+layout: provider
+modified: '2026-12-04'
+name: Jaanuu
+nav: Providers
+network: true
+overview: 'Jaanuu is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Uniforms, Scrubs, and Fabric Technology.
+
+
+  Jaanuu''s developer surface includes documentation and 10 more developer resources.'
+random_paper: 0
+score:
+  band: emerging
+  composite: 13.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 14.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.36
+  coverage:
+    artifact_dirs: 10
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 27.7
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 9.3
+    discoverability: 64.3
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 7.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+screenshot: https://apis.io/screenshots/jaanuu/jaanuu-2026-12-08T221519.png
+security:
+- kind: domain-security
+  name: Jaanuu Domain Security
+  slug: jaanuu-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: jaanuu
+tags:
+- Uniforms
+- Scrubs
+- Fabric Technology
+website: https://www.jaanuu.com/
+---

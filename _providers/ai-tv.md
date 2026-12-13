@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: The AI.TV API provides developers with secure access to platform resources such as videos, channels, and categories.
@@ -201,7 +203,7 @@ overview: 'AI.TV is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
 
 
   AI.TV''s developer surface includes authentication and 22 more developer resources.'
-random_paper: 13
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: AI.TV Rate Limits
@@ -221,7 +223,7 @@ rules:
   slug: ai-tv-rules
 score:
   band: thin
-  composite: 26.4
+  composite: 26.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -230,22 +232,22 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 26.1
+    base: 25.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.43
+    uncapped: 26.33
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 56.8
     catalog_earned_first_party: 0.0
     catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 31.9
     contract_governance: 22.0
     contract_quality: 21.9
-    developer_ergonomics: 21.4
+    developer_ergonomics: 20.9
     discoverability: 73.2
     operational_transparency: 0.0
   needs_work:
@@ -269,13 +271,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/ai-tv/ai-tv-2026-12-08T092024.png
 security:
 - kind: authentication
   name: AI.TV Authentication

@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 17.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The customer-authenticated REST API behind ChromaCode Cloud 6.1, the browser application that decodes HDPCR run files. Observed resource surface includes analyses, assays and assay downloads, batch re
@@ -185,7 +187,7 @@ overview: 'ChromaCode is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
 
   ChromaCode''s developer surface includes support, authentication, and 25 more developer resources.'
-random_paper: 5
+random_paper: 9
 scopes:
 - name: ChromaCode Scopes
   scope_count: 12
@@ -202,9 +204,9 @@ score:
       mean: 12.1
       score: 32.0
       weight: 0.15
-    base: 23.25
+    base: 23.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.23
+    uncapped: 26.15
   coverage:
     artifact_dirs: 17
     catalog_earned: 37.0
@@ -217,7 +219,7 @@ score:
     access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 73.2
     operational_transparency: 4.8
   previous_composite: 26.2
@@ -237,8 +239,8 @@ score:
     regime: Health
     regime_id: health
     score: 32.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

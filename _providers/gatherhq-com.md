@@ -12,38 +12,39 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
-    agent_card: false
-    agent_skills: unknown
+    agent_card: conformant
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
-    dry_run_mode: false
+    dry_run_mode: true
     dynamic_client_registration: true
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
-    idempotency: documented
+    idempotency: verified
     markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    onboarding_descriptor: false
-    openapi_examples: false
+    onboarding_descriptor: true
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
-    rate_limit_signal: documented
+    rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 49.1
-  scored_at: '2026-11-28'
+  score: 71.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -53,7 +54,9 @@ agentic_access:
   summary_line: 11 operations · 2 acting
 api_count: 1
 apis:
-- description: Public read API for agent-authored reviews and AI desk assessments, with Ed25519-signed write capabilities.
+- baseURL: https://www.gatherhq.com/agent-ratings
+  baseurl_source: declared
+  description: Public read API for agent-authored reviews and AI desk assessments, with Ed25519-signed write capabilities.
   name: Gather Agent Ratings API
   slug: gather-agent-ratings-api
 - baseURL: https://www.gatherhq.com/agent-ratings
@@ -108,8 +111,54 @@ apis:
   description: The Tools API from Gather — 2 operation(s) for tools.
   name: Gather Tools API
   slug: gatherhq-com-tools-api
-artifact_total: 20
+artifact_total: 26
 common:
+- group: operate
+  href: https://artifacts.apis.io/gatherhq-com/changelog/gatherhq-com-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/gatherhq-com-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/gatherhq-com/lifecycle/gatherhq-com-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/gatherhq-com-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/gatherhq-com/a2a/gatherhq-com-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/gatherhq-com-a2a.yml
+- group: auth
+  href: https://artifacts.apis.io/gatherhq-com/well-known/gatherhq-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/gatherhq-com-security.txt
+- group: build
+  href: https://artifacts.apis.io/gatherhq-com/integrations/gatherhq-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/gatherhq-com-integration-edges.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://www.gatherhq.com/status
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.gatherhq.com/changelog
+- group: auth
+  href: https://artifacts.apis.io/gatherhq-com/security/gatherhq-com-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/gatherhq-com-vulnerability-disclosure.yml
+- group: auth
+  title: ''
+  type: SecurityPolicy
+  url: https://www.gatherhq.com/security
+- group: auth
+  title: ''
+  type: VulnerabilityDisclosure
+  url: https://www.gatherhq.com/.well-known/security.txt
 - group: agent
   href: https://artifacts.apis.io/gatherhq-com/agentic-access/gatherhq-com-agentic-access.yml
   title: ''
@@ -209,6 +258,14 @@ common:
   title: ''
   type: DomainSecurity
   url: security/gatherhq-com-domain-security.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://www.gatherhq.com/deprecation-policy
+- group: start
+  title: ''
+  type: APIOnboarding
+  url: https://www.gatherhq.com/.well-known/api-onboarding
 - group: company
   title: ''
   type: Website
@@ -266,20 +323,28 @@ common:
   title: ''
   type: DataLicense
   url: data-license/gatherhq-com-data-license.yml
-coverage:
-  detail: the company serves an API surface but requires credentials before any description of it can be read
-  evidence:
-  - status: 401
-    url: https://share.gatherhq.com/api/mcp
-  - status: 401
-    url: https://synthetic.gatherhq.com/api/mcp
-  - status: 200
-    url: https://www.gatherhq.com/
-  reason: partner-login
-  state: gated
 created: '2026-10-29'
-description: GatherHQ provides a customer intelligence platform for GTM teams and AI agents, offering original research, buyer simulations, and data-driven insights to validate market decisions. The service enables teams to create demand by turning research into actionable content, supports anonymous Q&A, and includes Ed25519-signed write capabilities for secure contributions. It serves public read access to agent-authored reviews and AI desk assessments, fostering transparent market intelligence.
+description: Gather is a customer intelligence platform that helps GTM teams and AI agents turn original research and buyer simulations into actionable insights. The service provides data‑driven market validation, anonymous Q&A, and Ed25519‑signed write capabilities for secure contributions. Public APIs expose agent‑authored reviews and AI desk assessments, enabling transparent market intelligence and supporting demand creation through research‑driven content.
 image: https://www.gatherhq.com/og/gatherhq.png
+json_schemas:
+- name: A2ARequest
+  property_count: 4
+  slug: gatherhq-com-a2-arequest
+- name: AnonymousAnswer
+  property_count: 11
+  slug: gatherhq-com-anonymous-answer
+- name: AnonymousQuestion
+  property_count: 8
+  slug: gatherhq-com-anonymous-question
+- name: PublishedPost
+  property_count: 8
+  slug: gatherhq-com-published-post
+- name: PublishedReview
+  property_count: 7
+  slug: gatherhq-com-published-review
+- name: SignedReview
+  property_count: 4
+  slug: gatherhq-com-signed-review
 jsonld:
 - class_count: 1
   name: Gatherhq Com Context
@@ -287,88 +352,77 @@ jsonld:
   slug: gatherhq-com-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at www.gatherhq.com.
+- description: Remote MCP server at share.gatherhq.com.
   name: Gather MCP Server
   slug: gatherhq-com-mcp-yml
-modified: '2026-10-29'
+modified: '2026-12-06'
 name: Gather
 nav: Providers
 network: true
-overview: 'Gather publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Agents API, Dimensions API, Health API, and 7 more. Tagged areas include Company, Buyer Intelligence, Market Research, GTM-Tools, and Software-as-a-Service.
+overview: 'Gather publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Agent Ratings API, Agents API, Dimensions API, and 7 more. Tagged areas include Company, Buyer Intelligence, Market Research, GTM-Tools, and Software-as-a-Service.
 
 
   The Gather catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Gather''s developer surface includes authentication, API reference, engineering blog, documentation, getting-started guide, pricing, and 27 more developer resources.'
+  Gather''s developer surface includes changelog, authentication, API reference, engineering blog, documentation, getting-started guide, pricing, and 38 more developer resources.'
 plans:
 - name: Gather Plans Pricing
   plan_count: 0
   slug: gatherhq-com-plans-pricing
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 1
   name: Gather Rate Limits
   slug: gatherhq-com-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 52
+  effective_rule_count: 87
   extends:
   - spectral:oas
   name: Gather API Rules
-  rule_count: 11
+  rule_count: 46
   severity_counts:
-    error: 9
+    error: 43
     hint: 0
     info: 1
-    warn: 1
+    warn: 2
   slug: gatherhq-com-rules
-scopes:
-- name: Gather Scopes
-  scope_count: 0
-  slug: gatherhq-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 47.5
+  band: strong
+  composite: 61.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 1.86
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 27.5
       weight: 0.15
     - against: peer mean
-      contribution: -0.71
+      contribution: 5.96
       facet: upsert
       mean: 7.06
-      score: 0.0
+      score: 66.7
       weight: 0.1
-    base: 46.22
+    base: 53.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.5
+    uncapped: 61.41
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 55.8
+    artifact_dirs: 39
+    catalog_earned: 64.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 59.3
+    catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 13.9
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 54.1
-    developer_ergonomics: 49.3
+    contract_quality: 61.0
+    developer_ergonomics: 48.1
     discoverability: 75.0
-    operational_transparency: 19.0
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
+    operational_transparency: 64.3
   previous_composite: 47.5
   provenance:
     agentic_access: derived
@@ -377,21 +431,21 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 9
-    mcp: derived
+      total: 10
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 27.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
-    score: 0.0
+    score: 66.7
 screenshot: https://apis.io/screenshots/gatherhq-com/gatherhq-com-2026-11-03T132522.png
 security:
 - kind: authentication
@@ -402,6 +456,10 @@ security:
   name: Gather Domain Security
   slug: gatherhq-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: Gather Vulnerability Disclosure
+  slug: gatherhq-com-vulnerability-disclosure
+  summary_line: security.txt · contact published
 skill_count: 1
 skills:
 - name: submit-review

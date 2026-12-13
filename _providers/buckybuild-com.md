@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 67.5
-  scored_at: '2026-11-28'
+  score: 70.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -286,6 +288,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/buckybuild-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://buckybuild.com/.well-known/agent-skills/index.json
 created: '2026-11-03'
 description: Bucky provides a platform to visualize what can be built on any address, offering zoning, height, setbacks, and buildable area data sourced from official bylaws. Users can enter an address to see detailed building potential without needing an account, enabling developers and planners to integrate this data into applications.
 finops:
@@ -366,12 +372,12 @@ overview: 'Bucky publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Bucky catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bucky''s developer surface includes support, pricing, engineering blog, getting-started guide, documentation, API reference, authentication, and 33 more developer resources.'
+  Bucky''s developer surface includes support, pricing, engineering blog, getting-started guide, documentation, API reference, authentication, and 34 more developer resources.'
 plans:
 - name: Bucky Plans Pricing
   plan_count: 4
   slug: buckybuild-com-plans-pricing
-random_paper: 4
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -387,7 +393,7 @@ rules:
   slug: buckybuild-com-rules
 score:
   band: strong
-  composite: 62.8
+  composite: 63.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -402,9 +408,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 58.47
+    base: 59.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.83
+    uncapped: 63.83
   coverage:
     artifact_dirs: 37
     catalog_earned: 77.8
@@ -412,15 +418,15 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 1.0
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
     contract_quality: 71.6
-    developer_ergonomics: 57.1
+    developer_ergonomics: 62.1
     discoverability: 86.7
     operational_transparency: 9.5
-  previous_composite: 61.6
+  previous_composite: 62.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -436,8 +442,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

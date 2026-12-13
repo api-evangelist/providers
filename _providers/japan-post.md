@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -55,6 +57,7 @@ common:
   type: Hosts
   url: hosts/japan-post-hosts.yml
 - group: commercial
+  href: https://mypage.jpid.pf.japanpost.jp/register/terms
   title: ''
   type: TermsOfService
   url: https://mypage.jpid.pf.japanpost.jp/register/terms?_gl=1*1m33ffs*_ga*NDEwODQwNTg3LjE3NDg0OTQxMzM.*_ga_SHH42S0D3Z*czE3Njg0MDI3NTIkbzE2JGcxJHQxNzY4NDAyNzk0JGoxOCRsMCRoMA..
@@ -108,7 +111,7 @@ name: Japan Post
 nav: Providers
 network: true
 overview: Japan Post is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Postal, Logistics, Finance, and e-Services.
-random_paper: 7
+random_paper: 13
 score:
   band: minimal
   composite: 10.4
@@ -152,8 +155,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

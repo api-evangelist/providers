@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Free · Self-serve signup
-  onboarding: self-serve
+  label: Free · Open access
+  onboarding: open
   pricing: free
-  public: false
+  public: true
   source:
   - plans
   - authentication
@@ -18,24 +18,26 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: partial
-    operation_distinctiveness: distinct
+    operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.1
-  scored_at: '2026-11-28'
+  score: 35.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 3
@@ -53,7 +55,7 @@ agentic_access:
   operation_count: 138
   slug: euler-agentic-access
   summary_line: 138 operations · 31 acting · 3 human-in-the-loop
-api_count: 1
+api_count: 3
 apis:
 - description: An unofficial REST endpoint for fetching USD-denominated asset prices for ERC-20 tokens across supported networks. Accepts chainId and comma-separated asset addresses. Returns prices with 18-decimal p
   name: Euler Off-Chain Prices API
@@ -64,11 +66,6 @@ apis:
 - description: The recommended TypeScript entry point for applications, bots, scripts, and operational tooling built on Euler V2. Provides protocol data fetching, EVC batch composition, transaction simulation, appro
   name: Euler V2 TypeScript SDK
   slug: euler-v2-typescript-sdk
-- baseURL: https://v3.euler.finance/v3
-  baseurl_source: declared
-  description: Account activity, discovered positions, and sub-account relationships. Legacy nested account payloads are flattened into account-vault rows in v3.
-  name: Euler Finance Accounts API
-  slug: euler-accounts-api
 - baseURL: https://v3.euler.finance/v3
   baseurl_source: declared
   description: Base and intrinsic APY surfaces. In v3, APY families are split into dedicated endpoints instead of being embedded inconsistently across larger payloads.
@@ -186,10 +183,34 @@ apis:
   slug: euler-securitize-api
 - baseURL: https://app.euler.finance/api/v1
   baseurl_source: declared
+  description: Account activity, discovered positions, and sub-account relationships. Legacy nested account payloads are flattened into account-vault rows in v3.
+  name: Euler Finance Accounts API
+  slug: euler-accounts-api
+- baseURL: https://app.euler.finance/api/v1
+  baseurl_source: declared
+  description: Governor suites, their timelocks and cap risk stewards, current role holders, timelock operations, and role change history.
+  name: Euler Finance Governance API
+  slug: euler-governance-api
+- baseURL: https://app.euler.finance/api/v1
+  baseurl_source: declared
+  description: Authentication and authorization conventions used across the API, including API keys, admin secrets, and rate-limit behavior.
+  name: Euler Finance Auth API
+  slug: euler-auth-api
+- baseURL: https://app.euler.finance/api/v1
+  baseurl_source: declared
+  description: Curator-managed metadata such as labels, descriptions, and visibility controls. This is the operator-owned customization surface in v3.
+  name: Euler Finance Curator API
+  slug: euler-curator-api
+- baseURL: https://app.euler.finance/api/v1
+  baseurl_source: declared
   description: Controlled GraphQL passthrough endpoints for indexer-backed data exploration and compatibility workflows.
   name: Euler Finance Graph QL API
   slug: euler-graph-ql-api
-artifact_total: 258
+artifact_total: 339
+asyncapis:
+- description: ''
+  name: Euler Webhooks
+  slug: euler-webhooks
 collections:
 - collection_type: open
   name: Euler Data API (V3) Accounts API
@@ -256,6 +277,97 @@ collections:
   slug: open-euler-vaults-api
 common:
 - group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.euler.finance/terms
+- group: design
+  href: https://artifacts.apis.io/euler/rules/euler-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/euler-rules.yml
+- group: design
+  href: https://artifacts.apis.io/euler/rules/euler-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/euler-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/euler/json-ld/euler-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/euler-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/euler/vocabulary/euler-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/euler-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/euler/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/euler/asyncapi/euler-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/euler-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/euler/data-model/euler-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/euler-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/euler/errors/euler-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/euler-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/euler/conformance/euler-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/euler-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/euler/llms/euler-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/euler-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/euler/well-known/euler-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/euler-security.txt
+- group: auth
+  href: https://artifacts.apis.io/euler/well-known/euler-euler-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/euler-euler-security.txt
+- group: agent
+  href: https://artifacts.apis.io/euler/well-known/euler-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/euler-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/euler/hosts/euler-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/euler-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/euler/vendors/euler-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/euler-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.euler.finance/security
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.euler.finance/use/getting-started
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.euler.finance/reference/
+- group: commercial
   href: https://artifacts.apis.io/euler/plans/plans.yml
   title: ''
   type: Plans
@@ -311,10 +423,6 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.euler.finance/privacy-policy
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.euler.finance/terms-of-service
 - group: operate
   title: ''
   type: StatusPage
@@ -356,8 +464,12 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/euler-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/euler-xyz/agent-skills
 created: '2026-06-14'
-description: Euler is a permissionless modular lending protocol that enables users to lend, borrow, and build custom lending markets without limits. The platform provides REST APIs for querying vaults, account positions, interest rates, liquidation thresholds, token prices, APYs, reward campaigns, and lending market analytics across multiple EVM-compatible networks.
+description: Euler is a permissionless modular lending protocol that enables users to lend, borrow, and launch custom lending markets without limits. It provides REST APIs for querying vaults, account positions, interest rates, liquidation thresholds, token prices, APYs, reward campaigns, and lending market analytics across multiple EVM-compatible networks. Euler aims to democratize access to lending infrastructure, allowing developers to integrate lending functionality into DeFi applications, wallets, and other financial services. The platform supports multiple EVM-compatible networks, offering flexible, composable financial primitives for a wide range of use cases.
 examples:
 - key_count: 8
   name: Completeplatformauthcallback
@@ -769,6 +881,219 @@ json_schemas:
 - name: ErrorResponse
   property_count: 1
   slug: error-response
+- name: AccountActivity
+  property_count: 8
+  slug: euler-account-activity
+- name: AccountPortfolioResponse
+  property_count: 6
+  slug: euler-account-portfolio-response
+- name: AccountPosition
+  property_count: 16
+  slug: euler-account-position
+- name: ActivityResponse
+  property_count: 2
+  slug: euler-activity-response
+- name: AddressScreeningActivity
+  property_count: 2
+  slug: euler-address-screening-activity
+- name: AddressScreeningEvaluationRecord
+  property_count: 12
+  slug: euler-address-screening-evaluation-record
+- name: AddressScreeningRequestRecord
+  property_count: 13
+  slug: euler-address-screening-request-record
+- name: AddressScreeningRequest
+  property_count: 3
+  slug: euler-address-screening-request
+- name: AddressScreeningResponse
+  property_count: 11
+  slug: euler-address-screening-response
+- name: CapHistoryWithBaseline
+  property_count: 5
+  slug: euler-cap-history-with-baseline
+- name: Chain
+  property_count: 6
+  slug: euler-chain
+- name: ChainStats
+  property_count: 7
+  slug: euler-chain-stats
+- name: ChangeDomainDescriptor
+  property_count: 11
+  slug: euler-change-domain-descriptor
+- name: ChangeSubmitRequest
+  property_count: 8
+  slug: euler-change-submit-request
+- name: ChangeTarget
+  property_count: 6
+  slug: euler-change-target
+- name: CollateralConfig
+  property_count: 12
+  slug: euler-collateral-config
+- name: ConfigHistoryItem
+  property_count: 6
+  slug: euler-config-history-item
+- name: DetailedHealthResponse
+  property_count: 5
+  slug: euler-detailed-health-response
+- name: EarnTotalsHistoryMeta
+  property_count: 12
+  slug: euler-earn-totals-history-meta
+- name: EarnVaultBatchRequest
+  property_count: 3
+  slug: euler-earn-vault-batch-request
+- name: EarnVaultDetailsWithIncludes
+  property_count: 30
+  slug: euler-earn-vault-details-with-includes
+- name: EarnVaultSummary
+  property_count: 24
+  slug: euler-earn-vault-summary
+- name: EntityAddress
+  property_count: 3
+  slug: euler-entity-address
+- name: Entity
+  property_count: 25
+  slug: euler-entity
+- name: EVaultFactoryGovernance
+  property_count: 4
+  slug: euler-evault-factory-governance
+- name: FlowsHistoryMeta
+  property_count: 9
+  slug: euler-flows-history-meta
+- name: FlowsHistoryPoint
+  property_count: 9
+  slug: euler-flows-history-point
+- name: GeoExposureWorkItemList
+  property_count: 2
+  slug: euler-geo-exposure-work-item-list
+- name: GeoPolicy
+  property_count: 19
+  slug: euler-geo-policy
+- name: GovernanceRoleChange
+  property_count: 10
+  slug: euler-governance-role-change
+- name: GovernanceRoleMember
+  property_count: 6
+  slug: euler-governance-role-member
+- name: GovernorSuite
+  property_count: 8
+  slug: euler-governor-suite
+- name: HealthResponse
+  property_count: 4
+  slug: euler-health-response
+- name: IntrinsicApyHistoryMeta
+  property_count: 7
+  slug: euler-intrinsic-apy-history-meta
+- name: IntrinsicApyHistoryPoint
+  property_count: 5
+  slug: euler-intrinsic-apy-history-point
+- name: IntrinsicApy
+  property_count: 8
+  slug: euler-intrinsic-apy
+- name: LabelPublicationState
+  property_count: 14
+  slug: euler-label-publication-state
+- name: LiquidationEvent
+  property_count: 22
+  slug: euler-liquidation-event
+- name: LtvHistoryItem
+  property_count: 13
+  slug: euler-ltv-history-item
+- name: OracleAdapterAssessment
+  property_count: 21
+  slug: euler-oracle-adapter-assessment
+- name: OracleAdapterEvaluationRequest
+  property_count: 2
+  slug: euler-oracle-adapter-evaluation-request
+- name: OracleAdapterEvaluation
+  property_count: 25
+  slug: euler-oracle-adapter-evaluation
+- name: OracleRouterState
+  property_count: 6
+  slug: euler-oracle-router-state
+- name: PaginationMeta
+  property_count: 10
+  slug: euler-pagination-meta
+- name: PriceCoverageWorkItemList
+  property_count: 2
+  slug: euler-price-coverage-work-item-list
+- name: Price
+  property_count: 8
+  slug: euler-price
+- name: PriceSourceTarget
+  property_count: 5
+  slug: euler-price-source-target
+- name: ProductLabels
+  property_count: 20
+  slug: euler-product-labels
+- name: ProtocolStatsHistoryPoint
+  property_count: 8
+  slug: euler-protocol-stats-history-point
+- name: ProtocolStatsMeta
+  property_count: 16
+  slug: euler-protocol-stats-meta
+- name: ProtocolStats
+  property_count: 6
+  slug: euler-protocol-stats
+- name: ResolvedVaultLabelsView
+  property_count: 21
+  slug: euler-resolved-vault-labels-view
+- name: RewardBreakdown
+  property_count: 9
+  slug: euler-reward-breakdown
+- name: RewardsApyHistoryPoint
+  property_count: 4
+  slug: euler-rewards-apy-history-point
+- name: RewardsApy
+  property_count: 4
+  slug: euler-rewards-apy
+- name: SecuritizeVaultBatchRequest
+  property_count: 2
+  slug: euler-securitize-vault-batch-request
+- name: SecuritizeVaultBatchResponse
+  property_count: 2
+  slug: euler-securitize-vault-batch-response
+- name: SecuritizeVaultSummary
+  property_count: 17
+  slug: euler-securitize-vault-summary
+- name: SubAccount
+  property_count: 5
+  slug: euler-sub-account
+- name: TimelockOperation
+  property_count: 14
+  slug: euler-timelock-operation
+- name: TokenImageTarget
+  property_count: 8
+  slug: euler-token-image-target
+- name: TokenLogoWorkItemList
+  property_count: 2
+  slug: euler-token-logo-work-item-list
+- name: Token
+  property_count: 12
+  slug: euler-token
+- name: UsageStatsResponse
+  property_count: 4
+  slug: euler-usage-stats-response
+- name: VaultApyMeta
+  property_count: 7
+  slug: euler-vault-apy-meta
+- name: VaultApy
+  property_count: 3
+  slug: euler-vault-apy
+- name: VaultAssessment
+  property_count: 29
+  slug: euler-vault-assessment
+- name: VaultLabels
+  property_count: 22
+  slug: euler-vault-labels
+- name: Vault
+  property_count: 18
+  slug: euler-vault
+- name: VaultVisibility
+  property_count: 6
+  slug: euler-vault-visibility
+- name: WorkItemDismissRequest
+  property_count: 3
+  slug: euler-work-item-dismiss-request
 - name: EvkVaultBatchMeta
   property_count: 5
   slug: evk-vault-batch-meta
@@ -980,18 +1305,18 @@ modified: '2026-06-14'
 name: Euler Finance
 nav: Providers
 network: true
-overview: 'Euler Finance publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Accounts API, APYs API, Chains API, and 25 more. Tagged areas include DeFi, Lending, Borrowing, Finance, and Ethereum.
+overview: 'Euler Finance publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including APYs API, Chains API, Earn API, and 28 more. Tagged areas include DeFi, Lending, Borrowing, Finance, and Ethereum.
 
 
-  The Euler Finance catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Euler Finance catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Euler Finance''s developer surface includes authentication, documentation, engineering blog, and 20 more developer resources.'
+  Euler Finance''s developer surface includes getting-started guide, API reference, authentication, documentation, engineering blog, and 37 more developer resources.'
 plans:
 - name: Plans
   plan_count: 2
   slug: plans
-random_paper: 21
+random_paper: 9
 rate_limits:
 - limit_count: 2
   name: Euler Finance V3 Api
@@ -1008,9 +1333,21 @@ rules:
     info: 2
     warn: 3
   slug: euler-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Euler Finance API Rules
+  rule_count: 61
+  severity_counts:
+    error: 39
+    hint: 0
+    info: 5
+    warn: 17
+  slug: euler-rules
 score:
-  band: thin
-  composite: 35.7
+  band: developing
+  composite: 45.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1025,47 +1362,50 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.67
+    base: 44.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.68
+    uncapped: 45.71
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 49.3
+    artifact_dirs: 35
+    catalog_earned: 63.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 65.8
+    catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.1
   facets:
     access_clarity: 17.0
-    contract_governance: 9.8
-    contract_quality: 54.6
-    developer_ergonomics: 28.6
-    discoverability: 73.2
-    operational_transparency: 26.2
+    contract_governance: 22.0
+    contract_quality: 63.0
+    developer_ergonomics: 48.3
+    discoverability: 89.3
+    operational_transparency: 33.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 35.7
+  previous_composite: 36.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 1
-      marker_coverage: 2.2
-      total: 46
+      marker_coverage: 3.6
+      total: 28
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -1083,6 +1423,18 @@ security:
   name: Euler Finance Vulnerability Disclosure
   slug: euler-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 5
+skills:
+- name: euler-get-earn-vault-details
+  slug: euler-get-earn-vault-details
+- name: euler-get-vault-details
+  slug: euler-get-vault-details
+- name: euler-oracle-adapter-evaluation
+  slug: euler-oracle-adapter-evaluation
+- name: euler-securitize-create-and-retrieve-vault
+  slug: euler-securitize-create-and-retrieve-vault
+- name: euler-submit-change
+  slug: euler-submit-change
 slug: euler
 tags:
 - DeFi

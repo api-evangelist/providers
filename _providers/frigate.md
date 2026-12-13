@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Frigate provides a RESTful API for managing cameras, recordings, and detections as documented in the configuration reference.
@@ -52,6 +54,11 @@ apis:
   slug: frigate-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/frigate/capabilities/frigate-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/frigate-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/frigate/rules/frigate-rules.yml
   title: ''
@@ -171,7 +178,7 @@ overview: 'Frigate NVR is listed with 2 APIs on the [APIs.io](https://apis.io/) 
   The Frigate NVR catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Frigate NVR''s developer surface includes authentication, changelog, API reference, documentation, and 13 more developer resources.'
+  Frigate NVR''s developer surface includes authentication, changelog, API reference, documentation, and 14 more developer resources.'
 random_paper: 10
 rules:
 - authorship: generated
@@ -188,7 +195,7 @@ rules:
   slug: frigate-rules
 score:
   band: emerging
-  composite: 24.7
+  composite: 24.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -197,22 +204,22 @@ score:
       mean: 15.1
       score: 10.0
       weight: 0.15
-    base: 25.46
+    base: 25.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.7
+    uncapped: 24.49
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 51.8
     catalog_earned_first_party: 0.0
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 22.4
-    developer_ergonomics: 45.2
+    developer_ergonomics: 44.2
     discoverability: 57.1
     operational_transparency: 19.0
   previous_composite: 24.7
@@ -230,8 +237,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

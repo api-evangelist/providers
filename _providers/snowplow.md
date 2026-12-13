@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Free · Self-serve signup
+  label: Free trial · Self-serve signup
   onboarding: self-serve
-  pricing: free
+  pricing: free-trial
   public: false
   source:
   - plans
@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.1
-  scored_at: '2026-11-28'
+  score: 23.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -246,6 +248,14 @@ common:
   title: ''
   type: Attestations
   url: compliance/snowplow-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/snowplow/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://snowplow.io/.well-known/agent-skills/index.json
 created: '2026-03-26'
 description: Snowplow is a behavioral data platform that enables organizations to collect, process, and model granular event-level data from web, mobile, and server-side sources, providing a data pipeline for analytics and AI use cases. The platform uses a schema-first approach with self-describing JSON events validated against the Iglu schema registry. The Snowplow Console API provides programmatic governance of data structures (schemas), data products (tracking plans), and event specifications.
 examples:
@@ -291,12 +301,12 @@ overview: 'Snowplow publishes 1 API contract, indexed on the [APIs.io](https://a
   The Snowplow catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Snowplow''s developer surface includes authentication, documentation, engineering blog, pricing, GitHub presence, signup flow, support, and 17 more developer resources.'
+  Snowplow''s developer surface includes authentication, documentation, engineering blog, pricing, GitHub presence, signup flow, support, and 19 more developer resources.'
 plans:
 - name: Snowplow Plans Pricing
   plan_count: 3
   slug: snowplow-plans-pricing
-random_paper: 21
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Snowplow Rate Limits
@@ -327,7 +337,7 @@ rules:
   slug: snowplow-rules
 score:
   band: developing
-  composite: 44.1
+  composite: 46.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -342,9 +352,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 44.75
+    base: 46.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.13
+    uncapped: 46.15
   coverage:
     artifact_dirs: 28
     catalog_earned: 62.5
@@ -352,12 +362,12 @@ score:
     catalog_gap: 52.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.1
   facets:
     access_clarity: 55.3
     contract_governance: 13.6
     contract_quality: 66.8
-    developer_ergonomics: 36.9
+    developer_ergonomics: 47.0
     discoverability: 64.3
     operational_transparency: 11.9
   previous_composite: 44.1
@@ -374,8 +384,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

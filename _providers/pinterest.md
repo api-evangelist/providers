@@ -1,30 +1,36 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
-  pricing: freemium
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Enterprise · Self-serve signup
+  onboarding: self-serve
+  pricing: enterprise
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -32,7 +38,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: false
+    oss_agent_tooling: na
+    pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
@@ -40,41 +47,17 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-11-28'
-api_count: 1
+  score: 41.9
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 228
+  human_in_the_loop: 5
+  name: Pinterest Agentic Access
+  operation_count: 512
+  slug: pinterest-agentic-access
+  summary_line: 512 operations · 228 acting · 5 human-in-the-loop
+api_count: 2
 apis:
-- baseURL: https://api.pinterest.com/v5
-  baseurl_source: declared
-  description: The Ad API from Pinterest — 63 operation(s) for ad.
-  name: Pinterest Ad API
-  phrasing_intents:
-  - id: ad_accounts/list
-    intent: List ad accounts
-    question: Which ad accounts can my user account access?
-  - id: ad_accounts/create
-    intent: Create an ad account
-    question: How do I create a new ad account?
-  - id: ad_accounts/get
-    intent: Get an ad account
-    question: What are the details of one ad account?
-  - id: ad_groups/list
-    intent: List ad groups
-    question: Which ad groups are in an ad account?
-  - id: ad_groups/create
-    intent: Create ad groups
-    question: How do I create new ad groups?
-  - id: ad_groups/update
-    intent: Update ad groups
-    question: Can I edit several ad groups at once?
-  - id: ad_groups/analytics
-    intent: Get ad group analytics
-    question: How are my ad groups performing?
-  - id: ad_groups_targeting_analytics/get
-    intent: Get ad group targeting analytics
-    question: Which audiences are my ad groups reaching?
-  phrasing_ops: 85
-  slug: pinterest-ad-api
 - baseURL: https://api.pinterest.com/v5
   baseurl_source: declared
   description: The Board API from Pinterest — 5 operation(s) for board.
@@ -484,7 +467,307 @@ apis:
     question: Which interests is a Pinterest user following?
   phrasing_ops: 1
   slug: pinterest-users-api
-artifact_total: 152
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: The ab_tests API from Pinterest, for ab_tests.
+  name: Pinterest Ab Tests API
+  slug: pinterest-ab-tests-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: 'View analytical information about advertising. Note: If the current operation_user_account (defined by the access token) has access to another user''s Ad Accounts via <a href=''/docs/getting-started/usi'
+  name: Pinterest Ad Accounts API
+  slug: pinterest-ad-accounts-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: The Ad API from Pinterest, for ad.
+  name: Pinterest Ad API
+  phrasing_intents:
+  - id: ad_accounts/list
+    intent: List ad accounts
+    question: Which ad accounts can my user account access?
+  - id: ad_accounts/create
+    intent: Create an ad account
+    question: How do I create a new ad account?
+  - id: ad_accounts/get
+    intent: Get an ad account
+    question: What are the details of one ad account?
+  - id: ad_groups/list
+    intent: List ad groups
+    question: Which ad groups are in an ad account?
+  - id: ad_groups/create
+    intent: Create ad groups
+    question: How do I create new ad groups?
+  - id: ad_groups/update
+    intent: Update ad groups
+    question: Can I edit several ad groups at once?
+  - id: ad_groups/analytics
+    intent: Get ad group analytics
+    question: How are my ad groups performing?
+  - id: ad_groups_targeting_analytics/get
+    intent: Get ad group targeting analytics
+    question: Which audiences are my ad groups reaching?
+  phrasing_ops: 85
+  slug: pinterest-ad-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View, create or update ad groups.
+  name: Pinterest Ad Groups API
+  slug: pinterest-ad-groups-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View, create or update ads.
+  name: Pinterest Ads API
+  slug: pinterest-ads-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View, create, or update advanced auction item bid options.
+  name: Pinterest Advanced Auction API
+  slug: pinterest-advanced-auction-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View audience insights.
+  name: Pinterest Audience Insights API
+  slug: pinterest-audience-insights-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View, share, or revoke shared audiences.<br> Audience Sharing endpoints are not available to all apps, if you are interested in using them, reach out to us on our help center page. <a href='/docs/gett
+  name: Pinterest Audience Sharing API
+  slug: pinterest-audience-sharing-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View, create, or update audiences.
+  name: Pinterest Audiences API
+  slug: pinterest-audiences-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View, create, or update information related to billing.
+  name: Pinterest Billing API
+  slug: pinterest-billing-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: Create, update, or download ads-related entities in bulk.
+  name: Pinterest Bulk API
+  slug: pinterest-bulk-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: The business_access_analytics API from Pinterest, for business_access_analytics.
+  name: Pinterest Business Access Analytics API
+  slug: pinterest-business-access-analytics-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: The business_access_assets API from Pinterest, for business_access_assets.
+  name: Pinterest Business Access Assets API
+  slug: pinterest-business-access-assets-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: The business_access_invite API from Pinterest, for business_access_invite.
+  name: Pinterest Business Access Invite API
+  slug: pinterest-business-access-invite-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: The business_access_misc API from Pinterest, for business_access_misc.
+  name: Pinterest Business Access Misc API
+  slug: pinterest-business-access-misc-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: The business_access_relationships API from Pinterest, for business_access_relationships.
+  name: Pinterest Business Access Relationships API
+  slug: pinterest-business-access-relationships-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View, create or update campaigns.
+  name: Pinterest Campaigns API
+  slug: pinterest-campaigns-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View and manage catalog feeds.
+  name: Pinterest Catalog Feeds API
+  slug: pinterest-catalog-feeds-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View and manage catalog items directly without a feed.
+  name: Pinterest Catalog Items API
+  slug: pinterest-catalog-items-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View and manage catalog product groups using filters.
+  name: Pinterest Catalog Product Groups API
+  slug: pinterest-catalog-product-groups-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View and manage reports about catalogs.
+  name: Pinterest Catalog Reports API
+  slug: pinterest-catalog-reports-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View and manage catalog supplemental items.
+  name: Pinterest Catalog Supplemental API
+  slug: pinterest-catalog-supplemental-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View, create, or delete conversion data deletion requests.
+  name: Pinterest Conversion Deletion Requests API
+  slug: pinterest-conversion-deletion-requests-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: Get the Event Quality Score (EQS) of your conversion signals.
+  name: Pinterest Conversion Eqs API
+  slug: pinterest-conversion-eqs-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: Submit conversion events via the Pinterest API.
+  name: Pinterest Conversion Events API
+  slug: pinterest-conversion-events-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: The conversion_segments API from Pinterest, for conversion_segments.
+  name: Pinterest Conversion Segments API
+  slug: pinterest-conversion-segments-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View, create, or update conversion tags.
+  name: Pinterest Conversion Tags API
+  slug: pinterest-conversion-tags-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: The conversions API from Pinterest, for conversions.
+  name: Pinterest Conversions API
+  slug: pinterest-conversions-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View, create, or manage customer list uploads.
+  name: Pinterest Customer List Uploads API
+  slug: pinterest-customer-list-uploads-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View, create, or update customer lists.
+  name: Pinterest Customer Lists API
+  slug: pinterest-customer-lists-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View, create, or update customer segments.
+  name: Pinterest Customer Segment API
+  slug: pinterest-customer-segment-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: The entity_history API from Pinterest, for entity_history.
+  name: Pinterest Entity History API
+  slug: pinterest-entity-history-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View, create, or update ad account labels.
+  name: Pinterest Labels API
+  slug: pinterest-labels-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View, create, or update lead ads.
+  name: Pinterest Lead Ads API
+  slug: pinterest-lead-ads-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View lead forms.
+  name: Pinterest Lead Forms API
+  slug: pinterest-lead-forms-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: Create and export leads information from lead ads.
+  name: Pinterest Leads Export API
+  slug: pinterest-leads-export-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View and manage media library assets.
+  name: Pinterest Media Library API
+  slug: pinterest-media-library-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: The merchant_status API from Pinterest, for merchant_status.
+  name: Pinterest Merchant Status API
+  slug: pinterest-merchant-status-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: Submit Measurement Source of Truth attributed conversion events via the Pinterest API.
+  name: Pinterest Msot Events API
+  slug: pinterest-msot-events-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: Send notifications.
+  name: Pinterest Notification API
+  slug: pinterest-notification-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: Generate and refresh OAuth access tokens.
+  name: Pinterest OAuth API
+  slug: pinterest-oauth-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View order lines.
+  name: Pinterest Order Lines API
+  slug: pinterest-order-lines-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View, create, update, or delete overlay assignment rules. A rule applies one creative overlay to the catalog products that match its filters, in ad groups whose `overlay_application_level` is `ITEM`.
+  name: Pinterest Overlay Assignment Rules API
+  slug: pinterest-overlay-assignment-rules-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View, create, update, or delete creative overlays. Creative overlays are transparent PNG images, such as a sale badge, that Pinterest draws on product images in shopping ads during a time window you s
+  name: Pinterest Overlays API
+  slug: pinterest-overlays-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View, create, update, or delete information about promoted product groups.
+  name: Pinterest Product Group Promotions API
+  slug: pinterest-product-group-promotions-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: Tag products to hero pins.
+  name: Pinterest Product Tags API
+  slug: pinterest-product-tags-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View, create, update, or delete promotions.
+  name: Pinterest Promotions API
+  slug: pinterest-promotions-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: The publisher_blocklists API from Pinterest, for publisher_blocklists.
+  name: Pinterest Publisher Blocklists API
+  slug: pinterest-publisher-blocklists-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: The rmn_billing_contract API from Pinterest, for rmn_billing_contract.
+  name: Pinterest Rmn Billing Contract API
+  slug: pinterest-rmn-billing-contract-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View, create, or update ad schedules.
+  name: Pinterest Schedules API
+  slug: pinterest-schedules-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View, create or update targeting templates.
+  name: Pinterest Targeting Template API
+  slug: pinterest-targeting-template-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View Advertising Terms Of Service.
+  name: Pinterest Terms Of Service API
+  slug: pinterest-terms-of-service-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View trending terms, topics, and product categories.
+  name: Pinterest Trends API
+  slug: pinterest-trends-api
+- baseURL: https://api.pinterest.com/v5
+  baseurl_source: declared
+  description: View user accounts associated with a given access token.
+  name: Pinterest User Account API
+  slug: pinterest-user-account-api
+artifact_total: 281
+asyncapis:
+- description: ''
+  name: Pinterest Webhooks
+  slug: pinterest-webhooks
 collections:
 - collection_type: open
   name: Pinterest Access API
@@ -838,6 +1121,100 @@ collections:
   name: Pinterest Visit API
   slug: open-pinterest-visit-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/pinterest/agentic-access/pinterest-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/pinterest-agentic-access.yml
+- group: operate
+  href: https://artifacts.apis.io/pinterest/rate-limits/pinterest-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/pinterest-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/pinterest/plans/pinterest-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/pinterest-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/pinterest/rules/pinterest-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/pinterest-rules.yml
+- group: design
+  href: https://artifacts.apis.io/pinterest/json-ld/pinterest-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/pinterest-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/pinterest/vocabulary/pinterest-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/pinterest-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/pinterest/asyncapi/pinterest-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/pinterest-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/pinterest/data-model/pinterest-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/pinterest-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/pinterest/errors/pinterest-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/pinterest-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/pinterest/conformance/pinterest-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/pinterest-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/pinterest/overlays/pinterest-ad-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/pinterest-ad-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/pinterest/llms/pinterest-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/pinterest-llms.txt
+- group: other
+  href: https://artifacts.apis.io/pinterest/hosts/pinterest-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/pinterest-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/pinterest/integrations/pinterest-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/pinterest-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/pinterest/vendors/pinterest-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/pinterest-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/pinterest/packages/pinterest-packages.yml
+  title: ''
+  type: Packages
+  url: packages/pinterest-packages.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.pinterest.com/llms.txt
+- group: auth
+  href: https://artifacts.apis.io/pinterest/scopes/pinterest-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/pinterest-scopes.yml
+- group: auth
+  href: https://artifacts.apis.io/pinterest/authentication/pinterest-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/pinterest-authentication.yml
 - group: commercial
   href: https://artifacts.apis.io/pinterest/finops/pinterest-finops.yml
   title: ''
@@ -993,50 +1370,274 @@ finops:
   slug: pinterest-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/pinterest.png
+json_schemas:
+- name: Account
+  property_count: 12
+  slug: pinterest-account
+- name: AdGroupBatchResponseData
+  property_count: 46
+  slug: pinterest-ad-group-batch-response-data
+- name: Ad
+  property_count: 42
+  slug: pinterest-ad
+- name: AdsAnalyticsCreateAsyncRequest
+  property_count: 31
+  slug: pinterest-ads-analytics-create-async-request
+- name: AuthRespondInvitesBody
+  property_count: 1
+  slug: pinterest-auth-respond-invites-body
+- name: Board
+  property_count: 11
+  slug: pinterest-board
+- name: Board section
+  property_count: 2
+  slug: pinterest-board-section
+- name: BoardUpdate
+  property_count: 3
+  slug: pinterest-board-update
+- name: BookClosed
+  property_count: 2
+  slug: pinterest-book-closed-response
+- name: BulkPinAnalyticsResponse
+  property_count: 0
+  slug: pinterest-bulk-pin-analytics-response
+- name: Campaign
+  property_count: 29
+  slug: pinterest-campaign
+- name: catalog
+  property_count: 5
+  slug: pinterest-catalog
+- name: CatalogsCreateReportResponse
+  property_count: 1
+  slug: pinterest-catalogs-create-report-response
+- name: CatalogsFeedProcessingResult
+  property_count: 7
+  slug: pinterest-catalogs-feed-processing-result
+- name: catalogs_feed
+  property_count: 0
+  slug: pinterest-catalogs-feed
+- name: legacy_retail_only
+  property_count: 9
+  slug: pinterest-catalogs-feeds-create-request
+- name: legacy_retail_only
+  property_count: 8
+  slug: pinterest-catalogs-feeds-update-request
+- name: CatalogsItemValidationIssues
+  property_count: 4
+  slug: pinterest-catalogs-item-validation-issues
+- name: legacy_retail_only
+  property_count: 0
+  slug: pinterest-catalogs-items-batch-request
+- name: CatalogsItemsBatch
+  property_count: 1
+  slug: pinterest-catalogs-items-batch
+- name: CatalogsItemsRequest
+  property_count: 3
+  slug: pinterest-catalogs-items-request
+- name: CatalogsItems
+  property_count: 1
+  slug: pinterest-catalogs-items
+- name: CatalogsListProductsByFilterRequest
+  property_count: 0
+  slug: pinterest-catalogs-list-products-by-filter-request
+- name: retail feed based
+  property_count: 5
+  slug: pinterest-catalogs-product-group-create-request
+- name: catalogs_product_group_product_counts
+  property_count: 4
+  slug: pinterest-catalogs-product-group-product-counts
+- name: retail feed based
+  property_count: 4
+  slug: pinterest-catalogs-product-group-update-request
+- name: CatalogsProduct
+  property_count: 2
+  slug: pinterest-catalogs-product
+- name: CatalogsReportParameters
+  property_count: 1
+  slug: pinterest-catalogs-report-parameters
+- name: CatalogsReport
+  property_count: 3
+  slug: pinterest-catalogs-report
+- name: CatalogsReportStats
+  property_count: 1
+  slug: pinterest-catalogs-report-stats
+- name: operate on item batch
+  property_count: 0
+  slug: pinterest-catalogs-vertical-batch-request
+- name: feeds_create_request
+  property_count: 0
+  slug: pinterest-catalogs-vertical-feeds-create-request
+- name: feeds_update_request
+  property_count: 0
+  slug: pinterest-catalogs-vertical-feeds-update-request
+- name: catalog based
+  property_count: 0
+  slug: pinterest-catalogs-vertical-product-group-create-request
+- name: product_group
+  property_count: 0
+  slug: pinterest-catalogs-vertical-product-group
+- name: catalog based
+  property_count: 0
+  slug: pinterest-catalogs-vertical-product-group-update-request
+- name: ConversionEventsCreate
+  property_count: 1
+  slug: pinterest-conversion-events-create
+- name: CreateInvitesResultsResponseArray
+  property_count: 1
+  slug: pinterest-create-invites-results-response-array
+- name: CreateMembershipOrPartnershipInvitesBody
+  property_count: 4
+  slug: pinterest-create-membership-or-partnership-invites-body
+- name: DeleteInvitesResultsResponseArray
+  property_count: 1
+  slug: pinterest-delete-invites-results-response-array
+- name: DeletePartnerAssetAccessBody
+  property_count: 1
+  slug: pinterest-delete-partner-asset-access-body
+- name: DeliveryMetricsResponse
+  property_count: 1
+  slug: pinterest-delivery-metrics-response
+- name: IntegrationLogsRequest
+  property_count: 1
+  slug: pinterest-integration-logs-request
+- name: integration
+  property_count: 14
+  slug: pinterest-integration-metadata
+- name: Integration record
+  property_count: 17
+  slug: pinterest-integration-record
+- name: IntegrationRequestPatch
+  property_count: 12
+  slug: pinterest-integration-request-patch
+- name: IntegrationRequest
+  property_count: 13
+  slug: pinterest-integration-request
+- name: Interest
+  property_count: 4
+  slug: pinterest-interest
+- name: InviteResponse
+  property_count: 9
+  slug: pinterest-invite-response
+- name: LinkedBusiness
+  property_count: 5
+  slug: pinterest-linked-business
+- name: Media upload details
+  property_count: 3
+  slug: pinterest-media-upload-details
+- name: Media upload request
+  property_count: 1
+  slug: pinterest-media-upload-request
+- name: Media upload
+  property_count: 4
+  slug: pinterest-media-upload
+- name: OAuth access token request
+  property_count: 1
+  slug: pinterest-oauth-access-token-request
+- name: OAuth access token response
+  property_count: 5
+  slug: pinterest-oauth-access-token-response
+- name: Paginated
+  property_count: 2
+  slug: pinterest-paginated
+- name: PinAnalyticsResponse
+  property_count: 0
+  slug: pinterest-pin-analytics-response
+- name: PinCreate
+  property_count: 14
+  slug: pinterest-pin-create
+- name: Pin
+  property_count: 19
+  slug: pinterest-pin
+- name: PinUpdate
+  property_count: 8
+  slug: pinterest-pin-update
+- name: ProductGroupPromotion
+  property_count: 31
+  slug: pinterest-product-group-promotion
+- name: RelatedTerms
+  property_count: 3
+  slug: pinterest-related-terms
+- name: RespondToInvitesResponseArray
+  property_count: 1
+  slug: pinterest-respond-to-invites-response-array
+- name: SingleInterestTargetingOptionData
+  property_count: 4
+  slug: pinterest-single-interest-targeting-option-response
+- name: SummaryPin
+  property_count: 5
+  slug: pinterest-summary-pin
+- name: TermsSuggestedResponse
+  property_count: 0
+  slug: pinterest-terms-suggested-response
+- name: TopPinsAnalyticsResponse
+  property_count: 3
+  slug: pinterest-top-pins-analytics-response
+- name: TopVideoPinsAnalyticsResponse
+  property_count: 3
+  slug: pinterest-top-video-pins-analytics-response
+- name: TrendingKeywordsResponse
+  property_count: 1
+  slug: pinterest-trending-keywords-response
+- name: UserBusinessRoleBinding
+  property_count: 8
+  slug: pinterest-user-business-role-binding
+- name: UserWebsiteVerificationCode
+  property_count: 5
+  slug: pinterest-user-website-verification-code
+jsonld:
+- class_count: 120
+  name: Pinterest Context
+  property_count: 238
+  slug: pinterest-context
 layout: provider
 modified: '2026-05-30'
 name: Pinterest
 nav: Providers
 network: true
-overview: 'Pinterest publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Ad API, Board API, Boards API, and 20 more. Tagged areas include Image, Social Media, Video, and Social.
+overview: 'Pinterest publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 76 APIs, including Board API, Boards API, Business API, and 73 more. Tagged areas include Image, Social Media, Video, and Social.
 
 
-  The Pinterest catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Pinterest catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Pinterest''s developer surface includes product news, engineering blog, support, developer portal, documentation, changelog, getting-started guide, and 26 more developer resources.'
+  Pinterest''s developer surface includes API reference, authentication, product news, engineering blog, support, developer portal, documentation, and 45 more developer resources.'
 plans:
 - name: Pinterest Plans Pricing
   plan_count: 3
   slug: pinterest-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 2
   name: Pinterest Rate Limits
   slug: pinterest-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 110
+  effective_rule_count: 113
   extends:
   - spectral:oas
   name: Pinterest API Rules
-  rule_count: 69
+  rule_count: 72
   severity_counts:
-    error: 53
+    error: 52
     hint: 0
     info: 2
-    warn: 14
+    warn: 18
   slug: pinterest-rules
+scopes:
+- name: Pinterest Scopes
+  scope_count: 19
+  slug: pinterest-scopes
+  summary_line: 19 scopes · authorizationCode/clientCredentials
 score:
-  band: developing
-  composite: 47.8
+  band: strong
+  composite: 61.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: 1.99
       facet: regulatory
       mean: 15.1
-      score: 17.6
+      score: 28.4
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -1044,24 +1645,24 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 42.04
+    base: 53.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.82
+    uncapped: 61.28
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 41.5
+    artifact_dirs: 37
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 13.5
   facets:
     access_clarity: 27.7
-    contract_governance: 13.6
-    contract_quality: 51.3
-    developer_ergonomics: 52.4
+    contract_governance: 22.0
+    contract_quality: 77.0
+    developer_ergonomics: 69.8
     discoverability: 66.1
-    operational_transparency: 38.1
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1069,25 +1670,32 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
   previous_composite: 47.8
   provenance:
+    agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 24
+      total: 77
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 28.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 61.1
 screenshot: https://apis.io/screenshots/pinterest/pinterest-2026-06-20T191721.png
 security:
+- kind: authentication
+  name: Pinterest Authentication
+  slug: pinterest-authentication
+  summary_line: http/oauth2 · 5 schemes
 - kind: domain-security
   name: Pinterest Domain Security
   slug: pinterest-domain-security

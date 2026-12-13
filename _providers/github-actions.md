@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.0
-  scored_at: '2026-11-28'
+  score: 50.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 137
   human_in_the_loop: 6
@@ -107,6 +109,259 @@ apis:
   description: The merge-queue API from GitHub Actions — 0 operation(s) for merge-queue.
   name: GitHub Actions Merge Queue API
   slug: github-actions-merge-queue-api
+- baseURL: https://api.github.com
+  baseurl_source: declared
+  description: Download and manage workflow run artifacts
+  name: GitHub Actions Artifacts API
+  phrasing_intents:
+  - id: listArtifactsForRepo
+    intent: List build artifacts across a repository
+    question: What build artifacts are stored across all the workflow runs in my repository?
+  - id: getArtifact
+    intent: Look up one workflow artifact
+    question: How big is a specific artifact and when does it expire?
+  - id: deleteArtifact
+    intent: Delete a workflow artifact
+    question: How do I remove an old build artifact to free up Actions storage?
+  - id: downloadArtifact
+    intent: Download an artifact as a zip archive
+    question: How do I download the files a workflow uploaded as an artifact?
+  - id: listWorkflowRunArtifacts
+    intent: List the artifacts produced by one workflow run
+    question: What artifacts did a particular workflow run upload?
+  phrasing_ops: 5
+  slug: github-actions-artifacts-api
+- baseURL: https://api.github.com
+  baseurl_source: declared
+  description: Manage workflow dependency caches
+  name: GitHub Actions Cache API
+  phrasing_intents:
+  - id: listActionsCaches
+    intent: List a repository's Actions caches
+    question: What dependency caches are my GitHub Actions workflows keeping for this repo?
+  - id: deleteActionsCacheByKey
+    intent: Delete caches matching a full cache key
+    question: How do I clear every cache entry that has a specific key?
+  - id: deleteActionsCacheById
+    intent: Delete one Actions cache by its ID
+    question: Can I delete a single cache entry when I know its cache ID?
+  - id: getActionsCacheUsage
+    intent: Check a repository's Actions cache usage
+    question: How much cache storage is my repository using in GitHub Actions?
+  phrasing_ops: 4
+  slug: github-actions-cache-api
+- baseURL: https://api.github.com
+  baseurl_source: declared
+  description: Access information about workflow jobs
+  name: GitHub Actions Jobs API
+  phrasing_intents:
+  - id: listJobsForWorkflowRun
+    intent: List the jobs in a workflow run
+    question: Which jobs ran in a workflow run and which of them failed?
+  - id: listJobsForWorkflowRunAttempt
+    intent: List jobs for a specific run attempt
+    question: What jobs ran during the second attempt of a re-run workflow?
+  - id: getJobForWorkflowRun
+    intent: Get the status and steps of one job
+    question: Which step of a job failed and on what runner did it run?
+  - id: downloadJobLogsForWorkflowRun
+    intent: Download the log of a single job
+    question: How do I download the plain text log for one job instead of the whole run?
+  - id: rerunJobForWorkflowRun
+    intent: Re-run a single job and its dependents
+    question: Can I retry just one job instead of the whole workflow run?
+  phrasing_ops: 5
+  slug: github-actions-jobs-api
+- baseURL: https://api.github.com
+  baseurl_source: declared
+  description: Control Actions enablement and permissions
+  name: GitHub Actions Permissions API
+  phrasing_intents:
+  - id: getGithubActionsPermissionsRepo
+    intent: Check whether Actions is enabled on a repository
+    question: Is GitHub Actions turned on for this repository, and which actions is it allowed to use?
+  - id: setGithubActionsPermissionsRepo
+    intent: Enable Actions and set allowed actions for a repo
+    question: How do I turn off GitHub Actions for a single repository?
+  - id: getGithubActionsDefaultWorkflowPermissionsRepo
+    intent: View default GITHUB_TOKEN permissions for a repo
+    question: Does the GITHUB_TOKEN in my repository's workflows get read-only or read-write access by default?
+  - id: setGithubActionsDefaultWorkflowPermissionsRepo
+    intent: Set default GITHUB_TOKEN permissions for a repo
+    question: How do I make the GITHUB_TOKEN read-only by default in a repository?
+  - id: getGithubActionsPermissionsOrg
+    intent: View an organization's Actions permissions policy
+    question: Which repositories in my organization are allowed to use GitHub Actions?
+  - id: setGithubActionsPermissionsOrg
+    intent: Set an organization's Actions permissions policy
+    question: How do I limit GitHub Actions to only selected repositories across my organization?
+  phrasing_ops: 6
+  slug: github-actions-permissions-api
+- baseURL: https://api.github.com
+  baseurl_source: declared
+  description: Manage encrypted secrets for Actions
+  name: GitHub Actions Secrets API
+  phrasing_intents:
+  - id: listRepoSecrets
+    intent: List a repository's own Actions secrets
+    question: What secrets are defined directly on my repository for workflows to use?
+  - id: getRepoPublicKey
+    intent: Get the key for encrypting a repository secret
+    question: Which public key do I encrypt a new repository secret with before uploading it?
+  - id: getRepoSecret
+    intent: Look up one repository secret's metadata
+    question: When was a particular repository secret last updated?
+  - id: createOrUpdateRepoSecret
+    intent: Create or update a repository secret
+    question: How do I add a new secret to my repository for workflows to read?
+  - id: deleteRepoSecret
+    intent: Delete a repository secret
+    question: How do I remove a secret from a single repository?
+  - id: listRepoOrgSecrets
+    intent: List organization secrets shared with a repository
+    question: Which organization-level secrets can my repository's workflows access?
+  - id: listOrgSecrets
+    intent: List all of an organization's Actions secrets
+    question: What Actions secrets are defined at the organization level?
+  - id: getOrgPublicKey
+    intent: Get the key for encrypting an organization secret
+    question: Which public key do I use to encrypt an organization-level secret?
+  phrasing_ops: 13
+  slug: github-actions-secrets-api
+- baseURL: https://api.github.com
+  baseurl_source: declared
+  description: Manage runner groups for organizations
+  name: GitHub Actions Self-Hosted Runner Groups API
+  phrasing_intents:
+  - id: listSelfHostedRunnerGroupsForOrg
+    intent: List an organization's self-hosted runner groups
+    question: What self-hosted runner groups has my organization set up?
+  - id: createSelfHostedRunnerGroupForOrg
+    intent: Create a self-hosted runner group
+    question: How do I create a new group to organize my organization's self-hosted runners?
+  - id: getSelfHostedRunnerGroupForOrg
+    intent: Get the settings of one runner group
+    question: What visibility does a particular self-hosted runner group have?
+  - id: updateSelfHostedRunnerGroupForOrg
+    intent: Rename or change visibility of a runner group
+    question: How do I rename an existing self-hosted runner group?
+  - id: deleteSelfHostedRunnerGroupFromOrg
+    intent: Delete a self-hosted runner group
+    question: How do I delete a runner group my organization no longer uses?
+  phrasing_ops: 5
+  slug: github-actions-self-hosted-runner-groups-api
+- baseURL: https://api.github.com
+  baseurl_source: declared
+  description: Manage self-hosted runners for workflows
+  name: GitHub Actions Self-Hosted Runners API
+  phrasing_intents:
+  - id: listSelfHostedRunnersForRepo
+    intent: List a repository's self-hosted runners
+    question: Which self-hosted runners are registered to my repository and are they online?
+  - id: getSelfHostedRunnerForRepo
+    intent: Get details of one self-hosted runner
+    question: Is a specific self-hosted runner online and busy right now?
+  - id: deleteSelfHostedRunnerFromRepo
+    intent: Force-remove a self-hosted runner from a repo
+    question: How do I force the removal of a dead runner that no longer exists on the machine?
+  - id: listRunnerApplicationsForRepo
+    intent: List runner application downloads
+    question: Where do I download the runner application binary for Linux, macOS or Windows?
+  - id: createRegistrationTokenForRepo
+    intent: Get a token to register a new runner
+    question: How do I get the token the config script needs to register a self-hosted runner?
+  - id: createRemoveTokenForRepo
+    intent: Get a token to unregister a runner
+    question: Which token does the config script need to cleanly remove a runner from my repository?
+  - id: listLabelsForSelfHostedRunnerForRepo
+    intent: List the labels on a self-hosted runner
+    question: What labels does a self-hosted runner have that jobs can target with runs-on?
+  - id: addCustomLabelsToSelfHostedRunnerForRepo
+    intent: Add custom labels to a runner
+    question: How do I tag a self-hosted runner with an extra label like gpu without losing its existing ones?
+  phrasing_ops: 11
+  slug: github-actions-self-hosted-runners-api
+- baseURL: https://api.github.com
+  baseurl_source: declared
+  description: Create and manage workflow variables
+  name: GitHub Actions Variables API
+  phrasing_intents:
+  - id: listRepoVariables
+    intent: List a repository's Actions variables
+    question: What configuration variables are defined for my repository's workflows?
+  - id: createRepoVariable
+    intent: Create a repository variable
+    question: How do I add a new non-secret variable that my workflows can reference with vars?
+  - id: getRepoVariable
+    intent: Read one repository variable
+    question: What is the current value of a specific repository variable?
+  - id: updateRepoVariable
+    intent: Change an existing repository variable
+    question: How do I change the value of a variable that already exists in my repo?
+  - id: deleteRepoVariable
+    intent: Delete a repository variable
+    question: How do I remove a variable my workflows no longer use?
+  phrasing_ops: 5
+  slug: github-actions-variables-api
+- baseURL: https://api.github.com
+  baseurl_source: declared
+  description: Manage and monitor workflow run executions
+  name: GitHub Actions Workflow Runs API
+  phrasing_intents:
+  - id: listWorkflowRunsForRepo
+    intent: List workflow runs across a whole repository
+    question: What workflow runs have happened in my repository recently, across all workflows?
+  - id: getWorkflowRun
+    intent: Get the status of one workflow run
+    question: Did a particular workflow run succeed or fail?
+  - id: deleteWorkflowRun
+    intent: Delete a workflow run
+    question: How do I remove an old workflow run from my repository's history?
+  - id: approveWorkflowRun
+    intent: Approve a first-time contributor's fork run
+    question: How do I let a workflow run from a first-time contributor's fork pull request go ahead?
+  - id: getWorkflowRunApprovals
+    intent: See the deployment review history for a run
+    question: Who approved or rejected the deployments in a workflow run, and with what comment?
+  - id: getWorkflowRunAttempt
+    intent: Get one attempt of a re-run workflow
+    question: What was the outcome of the first attempt before I re-ran a workflow?
+  - id: downloadWorkflowRunAttemptLogs
+    intent: Download logs for one attempt of a run
+    question: How do I download the logs from an earlier attempt of a run I have since re-run?
+  - id: cancelWorkflowRun
+    intent: Cancel a workflow run
+    question: How do I stop a workflow run that is in progress?
+  phrasing_ops: 17
+  slug: github-actions-workflow-runs-api
+- baseURL: https://api.github.com
+  baseurl_source: declared
+  description: Manage workflow files and workflow runs
+  name: GitHub Actions Workflows API
+  phrasing_intents:
+  - id: listRepoWorkflows
+    intent: List the workflows defined in a repository
+    question: What GitHub Actions workflows exist in my repository?
+  - id: getWorkflow
+    intent: Get one workflow's definition details
+    question: Can I look up a workflow by its file name, like ci.yml, instead of its numeric ID?
+  - id: disableWorkflow
+    intent: Disable a workflow
+    question: How do I stop a workflow from running without deleting its file?
+  - id: enableWorkflow
+    intent: Re-enable a disabled workflow
+    question: How do I turn a manually disabled workflow back on?
+  - id: createWorkflowDispatch
+    intent: Manually trigger a workflow run
+    question: How do I kick off a workflow on demand through the API?
+  - id: listWorkflowRuns
+    intent: List the runs of one specific workflow
+    question: What is the run history of just my deploy workflow?
+  - id: getWorkflowUsage
+    intent: Check billable minutes used by a workflow
+    question: How many billable minutes has one workflow used this billing cycle?
+  phrasing_ops: 7
+  slug: github-actions-workflows-api
 arazzos:
 - description: Get a run, find its pending deployment environments, approve them, then poll the run to completion.
   name: GitHub Actions Approve a Pending Deployment
@@ -141,7 +396,7 @@ arazzos:
 - description: Look up a repository variable by name and either create it or update it, then read it back.
   name: GitHub Actions Upsert a Repository Variable
   slug: github-actions-upsert-repo-variable-workflow
-artifact_total: 167
+artifact_total: 177
 asyncapis:
 - description: ''
   name: Github Actions Webhooks
@@ -1044,7 +1299,7 @@ modified: '2026-09-17'
 name: GitHub Actions
 nav: Providers
 network: true
-overview: 'GitHub Actions publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: OIDC API, Actions API, and Merge Queue API. Tagged areas include CI/CD, Continuous Integration, Continuous Deployment, DevOps, and Pipelines.
+overview: 'GitHub Actions publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including OIDC API, Actions API, Merge Queue API, and 10 more. Tagged areas include CI/CD, Continuous Integration, Continuous Deployment, DevOps, and Pipelines.
 
 
   The GitHub Actions catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
@@ -1058,7 +1313,7 @@ plans:
 - name: GitHub Actions Price Estimates
   plan_count: 0
   slug: github-actions-price-estimates
-random_paper: 11
+random_paper: 13
 rate_limits:
 - limit_count: 9
   name: GitHub Actions Rate Limits
@@ -1121,9 +1376,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 76.54
+    base: 76.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 82.56
+    uncapped: 82.64
   coverage:
     artifact_dirs: 50
     catalog_earned: 87.0
@@ -1136,7 +1391,7 @@ score:
     access_clarity: 95.7
     contract_governance: 31.8
     contract_quality: 68.2
-    developer_ergonomics: 83.3
+    developer_ergonomics: 83.7
     discoverability: 75.0
     operational_transparency: 95.2
   previous_composite: 82.6
@@ -1147,7 +1402,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 27
+      total: 13
     mcp: first-party
     skills: derived
   regulatory:
@@ -1156,8 +1411,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

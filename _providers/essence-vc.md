@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-11-28'
+  generated: '2026-12-11'
   label: Unknown
   method: derived
   onboarding: unknown
@@ -20,7 +20,7 @@ modified: '2026-10-18'
 name: Essence VC
 nav: Providers
 network: true
-random_paper: 16
+random_paper: 24
 slug: essence-vc
 tags:
 - Venture Capital

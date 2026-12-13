@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-28'
+  score: 36.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -57,216 +59,584 @@ apis:
   baseurl_source: declared
   description: Activity endpoints for this API.
   name: Street.co.uk Activity API
+  phrasing_intents:
+  - id: post-activity
+    intent: Log an activity against an entity
+    question: How do I record a note against a property or contact?
+  phrasing_ops: 1
   slug: street-co-activity-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Applicants endpoints for this API.
   name: Street.co.uk Applicants API
+  phrasing_intents:
+  - id: get-lettings-applicants
+    intent: List lettings applicants
+    question: Which lettings applicants are looking for a property in a given area?
+  - id: get-lettings-applicants-applicantId
+    intent: Get a lettings applicant
+    question: What details are held on one lettings applicant?
+  - id: get-sales-applicants
+    intent: List property applicants
+    question: Which applicants are looking to buy a house in Bristol?
+  - id: get-sales-applicants-applicantId
+    intent: Get a sales applicant
+    question: What is a buyer's financial position and lead rating?
+  phrasing_ops: 4
   slug: street-co-applicants-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Area endpoints for this API.
   name: Street.co.uk Areas API
+  phrasing_intents:
+  - id: get-areas
+    intent: List areas
+    question: Which areas are set up in Street?
+  phrasing_ops: 1
   slug: street-co-areas-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Branches endpoints for this API.
   name: Street.co.uk Branches API
+  phrasing_intents:
+  - id: get-branches
+    intent: List estate agency branches
+    question: Which estate agency branches are open?
+  - id: get-branch
+    intent: Get one estate agency branch
+    question: What are the details of a single estate agency branch?
+  phrasing_ops: 2
   slug: street-co-branches-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Brands endpoints for this API.
   name: Street.co.uk Brands API
+  phrasing_intents:
+  - id: get-brands
+    intent: List estate brands
+    question: Which estate agencies are set up in Street?
+  - id: get-brand
+    intent: Get an estate brand
+    question: How do I look up one estate agency by ID?
+  phrasing_ops: 2
   slug: street-co-brands-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Companies endpoints for this API.
   name: Street.co.uk Companies API
+  phrasing_intents:
+  - id: get-companies
+    intent: List companies
+    question: Which letting and estate agencies are in my account?
+  - id: get-companies-companyId
+    intent: Get a company
+    question: How do I look up one letting agency by UUID?
+  phrasing_ops: 2
   slug: street-co-companies-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Documents endpoints for this API.
   name: Street.co.uk Documents API
+  phrasing_intents:
+  - id: post-documents
+    intent: Attach a document to an entity
+    question: How do I attach a PDF to a property listing?
+  phrasing_ops: 1
   slug: street-co-documents-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: E-Sign Documents endpoints for this API.
   name: Street.co.uk E-Sign Documents API
+  phrasing_intents:
+  - id: get-esign-documents-esign-document-id
+    intent: Get an e-sign document
+    question: Can I fetch an e-signature document by its UUID?
+  phrasing_ops: 1
   slug: street-co-e-sign-documents-api
 - baseURL: https://api.spectre.uk.com/v1
   baseurl_source: contract
   description: The Email API from Street.co.uk — 2 operation(s) for email.
   name: Street.co.uk Email API
+  phrasing_intents:
+  - id: post-email-contacts
+    intent: Create an email contact
+    question: How do I add a new subscriber to my email list?
+  - id: get-email-segments
+    intent: List email segments
+    question: Which segments exist in my email list?
+  - id: post-email-segments
+    intent: Create an uploaded segment
+    question: How do I create a segment for a list of contacts I upload?
+  phrasing_ops: 3
   slug: street-co-email-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Enquiries endpoints for this API.
   name: Street.co.uk Enquiries API
+  phrasing_intents:
+  - id: get-enquiries
+    intent: List property enquiries
+    question: How do I see all enquiries received for a branch?
+  - id: post-enquiries
+    intent: Create a property enquiry
+    question: How do I record a new enquiry from a prospective buyer?
+  - id: get-enquiries-enquiryId
+    intent: Get a single property enquiry
+    question: How do I look up one enquiry by its ID?
+  phrasing_ops: 3
   slug: street-co-enquiries-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Follow Ups endpoints for this API.
   name: Street.co.uk Follow Ups API
+  phrasing_intents:
+  - id: get-follow-ups
+    intent: List follow-up tasks
+    question: What follow-up tasks are waiting on a property or client?
+  - id: post-follow-ups
+    intent: Log a follow-up task
+    question: How do I log a follow-up for a property or client?
+  phrasing_ops: 2
   slug: street-co-follow-ups-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Image endpoints for this API.
   name: Street.co.uk Images API
+  phrasing_intents:
+  - id: patch-photos-propertyId-imageId
+    intent: Update a photo's details
+    question: How do I change the details of a photo on a property?
+  - id: delete-photos-propertyId-imageId
+    intent: Delete a photo from a property
+    question: How do I remove a photo from a property?
+  - id: delete-floorplans-propertyId-imageId
+    intent: Delete a floorplan from a property
+    question: How do I remove a floorplan from a property?
+  phrasing_ops: 3
   slug: street-co-images-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Inspections endpoints for this API.
   name: Street.co.uk Inspections API
+  phrasing_intents:
+  - id: get-inspections
+    intent: List property inspections
+    question: Which property inspections are due this week?
+  - id: get-inspections-inspection_id
+    intent: Get a property inspection
+    question: What are the details of one inspection?
+  phrasing_ops: 2
   slug: street-co-inspections-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Interested Applicants endpoints for this API.
   name: Street.co.uk Interested Applicants API
+  phrasing_intents:
+  - id: get-interested-applicants
+    intent: List interested applicants
+    question: Which applicants have shown interest in a property?
+  - id: get-interested-applicants-interested_applicant_id
+    intent: Get an interested applicant
+    question: What details are on file for one interested applicant?
+  phrasing_ops: 2
   slug: street-co-interested-applicants-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Invoices endpoints for this API.
   name: Street.co.uk Invoices API
+  phrasing_intents:
+  - id: get-invoices
+    intent: List invoices
+    question: Which invoices are still unpaid?
+  - id: get-invoices-invoice_id
+    intent: Get an invoice
+    question: What are the details of one invoice?
+  - id: patch-invoices-invoiceId
+    intent: Mark an invoice as paid
+    question: How do I mark an invoice as paid?
+  phrasing_ops: 3
   slug: street-co-invoices-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Landlords endpoints for this API.
   name: Street.co.uk Landlords API
+  phrasing_intents:
+  - id: get-landlords
+    intent: List landlords
+    question: Which landlords have properties that are currently let?
+  - id: get-landlords-landlordId
+    intent: Get a landlord
+    question: How do I look up one landlord by ID?
+  phrasing_ops: 2
   slug: street-co-landlords-api
 - baseURL: https://street.co.uk/api/property-feed/v1
   baseurl_source: contract
   description: These are the lettings specific API Endpoints.
   name: Street.co.uk Lettings API
+  phrasing_intents:
+  - id: get-lettings-search
+    intent: Search lettings properties
+    question: How do I find lettings properties in a postcode area?
+  phrasing_ops: 1
   slug: street-co-lettings-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Lettings Application endpoints for this API.
   name: Street.co.uk Lettings Applications API
+  phrasing_intents:
+  - id: get-lettings-applications-application_id
+    intent: Get a lettings application
+    question: How do I look up one lettings application by its ID?
+  phrasing_ops: 1
   slug: street-co-lettings-applications-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Lettings Instruction endpoints for this API.
   name: Street.co.uk Lettings Instructions API
+  phrasing_intents:
+  - id: get-lettings-instructions
+    intent: List lettings instructions
+    question: Which lettings instructions have been created in the last month?
+  - id: get-lettings-instructions-lettingsInstructionId
+    intent: Get a lettings instruction
+    question: What are the details of one lettings instruction?
+  phrasing_ops: 2
   slug: street-co-lettings-instructions-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Lettings Offers endpoints for this API.
   name: Street.co.uk Lettings Offers API
+  phrasing_intents:
+  - id: get-lettings-offers
+    intent: List lettings offers
+    question: Which lettings offers are on the books for a branch?
+  - id: get-lettings-offers-lettingsOfferId
+    intent: Get a lettings offer
+    question: What are the details of one lettings offer?
+  phrasing_ops: 2
   slug: street-co-lettings-offers-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Maintenance Jobs endpoints for this API.
   name: Street.co.uk Maintenance Jobs API
+  phrasing_intents:
+  - id: get-maintenance-jobs
+    intent: List maintenance jobs
+    question: What maintenance jobs are awaiting instruction or quote?
+  - id: get-maintenance-job
+    intent: Get a maintenance job
+    question: How do I look up one maintenance job by its UUID?
+  phrasing_ops: 2
   slug: street-co-maintenance-jobs-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Maintenance Request endpoints for this API.
   name: Street.co.uk Maintenance Requests API
+  phrasing_intents:
+  - id: post-maintenance-requests
+    intent: Submit a new maintenance request
+    question: How do I report a leaking pipe or broken heater to the estate?
+  phrasing_ops: 1
   slug: street-co-maintenance-requests-api
 - baseURL: https://street.co.uk/api/property-feed/v1
   baseurl_source: contract
   description: These are specific API Endpoints for retrieving meta information such as Areas or Features.
   name: Street.co.uk Meta API
+  phrasing_intents:
+  - id: get-areas
+    intent: List areas available for property search
+    question: Which areas can I search properties in?
+  - id: get-features
+    intent: List property features for search filters
+    question: What property features can I filter by on my website?
+  phrasing_ops: 2
   slug: street-co-meta-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Move Outs endpoints for this API.
   name: Street.co.uk Move Outs API
+  phrasing_intents:
+  - id: get-move-outs
+    intent: List move-out requests
+    question: Which move-out requests have been submitted?
+  - id: get-moveOuts-MoveOutId
+    intent: Get a move-out request
+    question: How do I look up one move-out request by its UUID?
+  phrasing_ops: 2
   slug: street-co-move-outs-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Notes endpoints for this API.
   name: Street.co.uk Notes API
+  phrasing_intents:
+  - id: post-notes
+    intent: Create a note on an entity
+    question: How do I add a note to a property or contact?
+  phrasing_ops: 1
   slug: street-co-notes-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: People endpoints for this API.
   name: Street.co.uk People API
+  phrasing_intents:
+  - id: get-people
+    intent: List people
+    question: How do I find people who live at a certain address?
+  - id: get-people-personId
+    intent: Get a person
+    question: How do I look up one person by ID?
+  - id: patch-people-personId
+    intent: Update a person
+    question: How do I change a person's name or address?
+  phrasing_ops: 3
   slug: street-co-people-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Photo and Measure endpoints for this API.
   name: Street.co.uk Photos and Measures API
+  phrasing_intents:
+  - id: get-photo-and-measures
+    intent: List photo and measure bookings
+    question: Which photo and measure bookings have been taken for a property?
+  - id: get-photo-and-measures-photoAndMeasureId
+    intent: Get a photo and measure booking
+    question: What details are stored for one photo and measure booking?
+  phrasing_ops: 2
   slug: street-co-photos-and-measures-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Portal Listings endpoints for this API.
   name: Street.co.uk Portal Listings API
+  phrasing_intents:
+  - id: get-portal-listings-listing-id
+    intent: Get a portal listing by ID
+    question: How do I look up a listing on the estate portal by its external ID?
+  phrasing_ops: 1
   slug: street-co-portal-listings-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Properties endpoints for this API.
   name: Street.co.uk Properties API
+  phrasing_intents:
+  - id: get-properties
+    intent: List properties
+    question: Which lettings properties are priced under £200,000 in Manchester?
+  - id: get-properties-propertyId
+    intent: Get a property
+    question: What details are stored for a single property?
+  - id: patch-properties-propertyId
+    intent: Update a property's description
+    question: How do I correct the description of a property record?
+  - id: post-key-features-property-id
+    intent: Set a property's key features
+    question: How do I add or update the key features of a property?
+  - id: delete-key-features-property-features
+    intent: Delete a property key feature
+    question: How do I remove a single key feature from a property?
+  - id: get-propertyId
+    intent: Retrieve a property by UUID
+    question: What does the legacy property lookup by UUID return?
+  phrasing_ops: 6
   slug: street-co-properties-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Property Key endpoints for this API.
   name: Street.co.uk Property Keys API
+  phrasing_intents:
+  - id: get-property-keys
+    intent: List property keys
+    question: Which property keys have been deleted?
+  - id: get-single-property-key
+    intent: Get a property key
+    question: How do I look up one property key by UUID?
+  phrasing_ops: 2
   slug: street-co-property-keys-api
 - baseURL: https://api.spectre.uk.com/v1
   baseurl_source: contract
   description: All endpoints for Spectre Property Reports
   name: Street.co.uk Property Reports API
+  phrasing_intents:
+  - id: get-property-reports-user
+    intent: Get the current user
+    question: Which user is my API token authenticated as?
+  - id: get-property-reports-reports
+    intent: List my property reports
+    question: What property reports have I created?
+  - id: post-property-reports-reports
+    intent: Create a property report
+    question: How do I generate a new property report from a template?
+  - id: get-property-reports-report
+    intent: Get one property report
+    question: How do I fetch a single property report by its ID?
+  - id: get-property-reports-leads
+    intent: List my leads
+    question: Which leads have I collected?
+  - id: post-property-reports-leads
+    intent: Add a lead to a report
+    question: How do I add a new lead to a property report?
+  phrasing_ops: 6
   slug: street-co-property-reports-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Questionnaire Response endpoints for this API.
   name: Street.co.uk Questionnaire Responses API
+  phrasing_intents:
+  - id: get-questionnaire-responses-questionnaireResponseId
+    intent: Get a questionnaire response
+    question: How do I see the answers a buyer gave on a questionnaire?
+  phrasing_ops: 1
   slug: street-co-questionnaire-responses-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Sales endpoints for this API.
   name: Street.co.uk Sales API
+  phrasing_intents:
+  - id: get-sales
+    intent: List sales across branches
+    question: How do I list all sales across every branch in my account?
+  - id: get-sales-saleId
+    intent: Get one sale
+    question: How do I look up a single sale by its ID?
+  - id: get-sales-search
+    intent: Search sales properties
+    question: How do I find properties for sale in a given postcode area?
+  phrasing_ops: 3
   slug: street-co-sales-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Sales Instructions endpoints for this API.
   name: Street.co.uk Sales Instructions API
+  phrasing_intents:
+  - id: get-sales-instructions
+    intent: List sales instructions
+    question: Which sales instructions have been created or updated recently?
+  - id: get-sales-instructions-salesInstructionId
+    intent: Get a sales instruction
+    question: What details are on one sales instruction?
+  phrasing_ops: 2
   slug: street-co-sales-instructions-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Sales Offers endpoints for this API.
   name: Street.co.uk Sales Offers API
+  phrasing_intents:
+  - id: get-sales-offers
+    intent: List sales offers
+    question: What sales offers are on the market right now?
+  - id: get-sales-offers-salesOfferId
+    intent: Get a sales offer
+    question: What are the details of one sales offer?
+  phrasing_ops: 2
   slug: street-co-sales-offers-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Solicitors endpoints for this API.
   name: Street.co.uk Solicitors API
+  phrasing_intents:
+  - id: get-solicitors
+    intent: List solicitors
+    question: Which solicitors are on the platform?
+  - id: get-solicitors-solicitorID
+    intent: Get a solicitor
+    question: How do I look up one solicitor by UUID?
+  phrasing_ops: 2
   slug: street-co-solicitors-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Tasks endpoints for this API.
   name: Street.co.uk Tasks API
+  phrasing_intents:
+  - id: get-todos
+    intent: List follow-up tasks
+    question: What follow-up tasks are waiting on a property or branch?
+  - id: post-todos
+    intent: Create a todo task
+    question: How do I create a new todo task, like a follow-up or check?
+  - id: get-todo-types
+    intent: List task types
+    question: What todo task types exist, network and global?
+  - id: get-todo-types-todoTypeID
+    intent: Get a task type
+    question: What does a specific task type cover?
+  phrasing_ops: 4
   slug: street-co-tasks-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Tenancies endpoints for this API.
   name: Street.co.uk Tenancies API
+  phrasing_intents:
+  - id: get-tenancies
+    intent: List tenancies
+    question: Which tenancies are currently active?
+  - id: get-tenancies-tenancy_id
+    intent: Get a tenancy
+    question: What are the details of one tenancy?
+  phrasing_ops: 2
   slug: street-co-tenancies-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Tenants endpoints for this API.
   name: Street.co.uk Tenants API
+  phrasing_intents:
+  - id: get-tenants
+    intent: List tenants
+    question: Which tenants are on a given property?
+  - id: get-tenants-tenantId
+    intent: Get a tenant
+    question: How do I look up one tenant by UUID?
+  phrasing_ops: 2
   slug: street-co-tenants-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Users endpoints for this API.
   name: Street.co.uk Users API
+  phrasing_intents:
+  - id: get-users
+    intent: List users
+    question: How do I list all users in a branch?
+  - id: get-users-userId
+    intent: Get a user
+    question: How do I look up one user by UUID?
+  phrasing_ops: 2
   slug: street-co-users-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Valuations endpoints for this API.
   name: Street.co.uk Valuations API
+  phrasing_intents:
+  - id: get-valuations
+    intent: List property valuations
+    question: Which property valuations have been booked in a branch?
+  - id: get-valuations-valuationId
+    intent: Get one property valuation
+    question: How do I look up a single property valuation by its ID?
+  phrasing_ops: 2
   slug: street-co-valuations-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Vendors endpoints for this API.
   name: Street.co.uk Vendors API
+  phrasing_intents:
+  - id: get-vendors
+    intent: List estate agents
+    question: Which estate agents have properties that are still for sale?
+  - id: get-vendors-vendorId
+    intent: Get one estate agent
+    question: How do I look up a single estate agent by UUID?
+  phrasing_ops: 2
   slug: street-co-vendors-api
 - baseURL: https://street.co.uk/open-api/v1
   baseurl_source: declared
   description: Viewings endpoints for this API.
   name: Street.co.uk Viewings API
+  phrasing_intents:
+  - id: get-viewings
+    intent: List viewings
+    question: Which viewings have been booked at a branch?
+  - id: get-viewings-viewingId
+    intent: Get a viewing
+    question: What are the details of one viewing?
+  phrasing_ops: 2
   slug: street-co-viewings-api
 artifact_total: 60
 asyncapis:
@@ -538,7 +908,7 @@ plans:
 - name: Street.co.uk Plans Pricing
   plan_count: 0
   slug: street-co-plans-pricing
-random_paper: 8
+random_paper: 22
 rate_limits:
 - limit_count: 3
   name: Street.co.uk Rate Limits
@@ -558,7 +928,7 @@ rules:
   slug: street-co-rules
 score:
   band: strong
-  composite: 57.2
+  composite: 56.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -573,9 +943,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.41
+    base: 57.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.23
+    uncapped: 56.93
   coverage:
     artifact_dirs: 39
     catalog_earned: 56.5
@@ -583,12 +953,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 46.8
     contract_governance: 31.8
     contract_quality: 63.3
-    developer_ergonomics: 62.5
+    developer_ergonomics: 61.0
     discoverability: 78.6
     operational_transparency: 61.9
   jurisdiction:
@@ -622,8 +992,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bound
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.8
-  scored_at: '2026-11-28'
+  score: 38.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 1
@@ -57,31 +59,145 @@ apis:
   baseurl_source: declared
   description: Create API tokens
   name: SmallStep Authentication API
+  phrasing_intents:
+  - id: PostAuth
+    intent: Get an API token with a client certificate
+    question: How do I get an API token using client certificate authentication?
+  phrasing_ops: 1
   slug: smallstep-authentication-api
 - baseURL: https://gateway.smallstep.com/api
   baseurl_source: declared
   description: Query certificates and their statuses issued by authorities
   name: SmallStep Certificates API
+  phrasing_intents:
+  - id: ListCertificates
+    intent: List certificates a page at a time
+    question: How do I list all the certificates in my Smallstep account?
+  - id: SearchCertificates
+    intent: Search certificates
+    question: Which certificates are about to expire?
+  - id: GetCertificate
+    intent: Get a certificate by serial number
+    question: How do I look up a certificate when I only have its serial number?
+  - id: RevokeCertificate
+    intent: Revoke a certificate
+    question: How do I revoke a certificate I issued?
+  phrasing_ops: 4
   slug: smallstep-certificates-api
 - baseURL: https://gateway.smallstep.com/api
   baseurl_source: declared
   description: Manage credentials
   name: SmallStep Credentials API
+  phrasing_intents:
+  - id: DeleteCredential
+    intent: Delete a managed credential
+    question: How do I remove a managed credential?
+  - id: GetCredential
+    intent: Read a managed credential
+    question: How do I read the certificate and key of a managed credential?
+  - id: PutCredential
+    intent: Update a managed credential
+    question: How do I rotate the certificate on a managed credential?
+  - id: ListCredentials
+    intent: List managed credentials
+    question: Which managed credentials exist in my team?
+  - id: PostCredentials
+    intent: Create a managed credential
+    question: How do I create a managed credential with a certificate and key?
+  phrasing_ops: 5
   slug: smallstep-credentials-api
 - baseURL: https://gateway.smallstep.com/api
   baseurl_source: declared
   description: Manage your device inventory
   name: SmallStep Device Inventory API
+  phrasing_intents:
+  - id: ListDevices
+    intent: List devices in the inventory
+    question: Which devices are in my device inventory?
+  - id: PostDevices
+    intent: Add a device to the inventory
+    question: How do I add a new device to the inventory?
+  - id: DeleteDevice
+    intent: Delete a device
+    question: How do I remove a device from the inventory?
+  - id: GetDevice
+    intent: Get a device by ID
+    question: What are the details of one device?
+  - id: PatchDevice
+    intent: Update device fields
+    question: How do I change a device's tags or serial number?
+  - id: PatchDeviceLifecycle
+    intent: Change a device's lifecycle status
+    question: How do I mark a device as decommissioned?
+  - id: GetPlatforms
+    intent: List supported device platforms
+    question: Which platforms are supported for device inventory?
+  - id: PutPlatform
+    intent: Create or update a device platform
+    question: How do I add a new device platform?
+  phrasing_ops: 8
   slug: smallstep-device-inventory-api
 - baseURL: https://gateway.smallstep.com/api
   baseurl_source: declared
   description: Manage certificate authorities and provisioners
   name: SmallStep PKI Architecture API
+  phrasing_intents:
+  - id: GetAuthorities
+    intent: List the team's certificate authorities
+    question: Which certificate authorities does my team have in Smallstep?
+  - id: PostAuthorities
+    intent: Create a devops or advanced authority
+    question: How do I create a new devops authority?
+  - id: PostAuthoritiesCsr
+    intent: Create an authority CSR for an external root
+    question: How do I get a CSR for an advanced authority with an external root?
+  - id: DeleteAuthority
+    intent: Delete a certificate authority
+    question: How do I delete a devops authority?
+  - id: GetAuthority
+    intent: Get a certificate authority
+    question: What type and status is a specific authority?
+  - id: ListAuthorityProvisioners
+    intent: List provisioners on an authority
+    question: Which provisioners are attached to an authority?
+  - id: PostAuthorityProvisioners
+    intent: Create a provisioner on an authority
+    question: How do I add a new provisioner to an authority?
+  - id: DeleteProvisioner
+    intent: Delete a provisioner from an authority
+    question: How do I remove a provisioner from an authority?
+  phrasing_ops: 13
   slug: smallstep-pki-architecture-api
 - baseURL: https://gateway.smallstep.com/api
   baseurl_source: declared
   description: Manage access to protected resources
   name: SmallStep Protect API
+  phrasing_intents:
+  - id: ListAccounts
+    intent: List accounts
+    question: Which accounts exist in my Smallstep Protect team?
+  - id: PostAccounts
+    intent: Create an account
+    question: How do I create a new account for a user?
+  - id: DeleteAccount
+    intent: Delete an account
+    question: How do I delete an account?
+  - id: GetAccount
+    intent: Get an account
+    question: What are the details of a specific account?
+  - id: PutAccount
+    intent: Update an account
+    question: How do I rename an existing account?
+  - id: ListEndpointConfigurations
+    intent: List endpoint configurations
+    question: Which endpoint configurations are set up for my devices?
+  - id: PostEndpointConfigurations
+    intent: Create an endpoint configuration
+    question: How do I create an endpoint configuration for a service?
+  - id: DeleteEndpointConfiguration
+    intent: Delete an endpoint configuration
+    question: How do I delete an endpoint configuration?
+  phrasing_ops: 43
   slug: smallstep-protect-api
 artifact_total: 23
 asyncapis:
@@ -325,7 +441,7 @@ plans:
 - name: SmallStep Plans Pricing
   plan_count: 1
   slug: smallstep-plans-pricing
-random_paper: 19
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -341,7 +457,7 @@ rules:
   slug: smallstep-rules
 score:
   band: strong
-  composite: 60.8
+  composite: 60.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -356,9 +472,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.17
+    base: 59.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.76
+    uncapped: 60.88
   coverage:
     artifact_dirs: 38
     catalog_earned: 49.5
@@ -366,12 +482,12 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 70.9
-    developer_ergonomics: 74.4
+    developer_ergonomics: 75.0
     discoverability: 73.2
     operational_transparency: 42.9
   previous_composite: 60.8
@@ -391,8 +507,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

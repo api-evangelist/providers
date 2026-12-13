@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-11-28'
+  score: 30.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -67,6 +69,11 @@ apis:
   slug: fundamentwebb-se-free-api
 artifact_total: 8
 common:
+- group: other
+  href: https://artifacts.apis.io/fundamentwebb-se/capabilities/fundamentwebb-se-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/fundamentwebb-se-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/fundamentwebb-se/agentic-access/fundamentwebb-se-agentic-access.yml
   title: ''
@@ -141,7 +148,7 @@ overview: 'Fundament publishes 1 API contract, indexed on the [APIs.io](https://
 
 
   The Fundament catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 1
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -166,11 +173,11 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    base: 24.54
+    base: 24.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.01
+    uncapped: 22.99
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 40.8
     catalog_earned_first_party: 0.0
     catalog_gap: 59.3
@@ -181,7 +188,7 @@ score:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 53.8
-    developer_ergonomics: 6.4
+    developer_ergonomics: 6.3
     discoverability: 71.7
     operational_transparency: 0.0
   jurisdiction:
@@ -215,13 +222,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/fundamentwebb-se/fundamentwebb-se-2026-12-08T211026.png
 security:
 - kind: domain-security
   name: Fundament Domain Security

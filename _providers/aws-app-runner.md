@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-28'
+  score: 24.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
@@ -56,116 +58,282 @@ apis:
   baseurl_source: declared
   description: The AWS App Runner API API from AWS App Runner — 1 operation(s) for aws app runner api.
   name: AWS App Runner AWS App Runner API
+  phrasing_intents:
+  - id: CreateService
+    intent: Create an App Runner service
+    question: How do I create a new App Runner service from a source?
+  - id: DeleteService
+    intent: Delete an App Runner service
+    question: How do I delete an App Runner service?
+  - id: DescribeService
+    intent: Describe an App Runner service
+    question: What are the current settings of my App Runner service?
+  - id: ListServices
+    intent: List running App Runner services
+    question: Which App Runner services are running in my account?
+  - id: UpdateService
+    intent: Update an App Runner service
+    question: How do I change the source code or instance size of a running service?
+  - id: PauseService
+    intent: Pause an App Runner service
+    question: How do I pause a running App Runner service?
+  - id: ResumeService
+    intent: Resume a paused App Runner service
+    question: How do I restart a paused App Runner service?
+  phrasing_ops: 7
   slug: aws-app-runner-aws-app-runner-api-api
 - baseURL: https://apprunner.{region}.amazonaws.com
   baseurl_source: declared
   description: Manage source code provider connections
   name: AWS App Runner Connections API
+  phrasing_intents:
+  - id: CreateConnection
+    intent: Create an App Runner connection
+    question: How do I connect App Runner to my GitHub or Bitbucket repository?
+  - id: DeleteConnection
+    intent: Delete an App Runner connection
+    question: How do I remove a connection I no longer use?
+  - id: ListConnections
+    intent: List App Runner connections
+    question: Which connections exist in my App Runner account?
+  phrasing_ops: 3
   slug: aws-app-runner-connections-api
 - baseURL: https://apprunner.{region}.amazonaws.com
   baseurl_source: declared
   description: Manage custom domain associations
   name: AWS App Runner Custom Domains API
+  phrasing_intents:
+  - id: AssociateCustomDomain
+    intent: Associate a custom domain with an App Runner service
+    question: How do I point my own domain name at my App Runner service?
+  - id: DescribeCustomDomains
+    intent: Describe custom domains associated with a service
+    question: Which custom domains are mapped to my App Runner service?
+  - id: DisassociateCustomDomain
+    intent: Remove a custom domain from an App Runner service
+    question: How do I stop using a custom domain on my App Runner service?
+  phrasing_ops: 3
   slug: aws-app-runner-custom-domains-api
 - baseURL: https://apprunner.{region}.amazonaws.com
   baseurl_source: declared
   description: Manage deployments and operations
   name: AWS App Runner Deployments API
+  phrasing_intents:
+  - id: StartDeployment
+    intent: Deploy the latest source to a service
+    question: How do I kick off a manual deployment of my App Runner service?
+  - id: ListOperations
+    intent: List operations on a service
+    question: What deployments and operations have happened on my service?
+  phrasing_ops: 2
   slug: aws-app-runner-deployments-api
 - baseURL: https://apprunner.{region}.amazonaws.com
   baseurl_source: declared
   description: Manage observability configurations
   name: AWS App Runner Observability API
+  phrasing_intents:
+  - id: CreateObservabilityConfiguration
+    intent: Create an observability configuration
+    question: How do I enable tracing for my App Runner services?
+  phrasing_ops: 1
   slug: aws-app-runner-observability-api
 - baseURL: https://apprunner.{region}.amazonaws.com
   baseurl_source: declared
   description: Manage VPC connectors
   name: AWS App Runner VPC API
+  phrasing_intents:
+  - id: CreateVpcConnector
+    intent: Create a VPC connector for App Runner
+    question: How do I let App Runner connect to my own VPC with a VPC connector?
+  - id: ListVpcConnectors
+    intent: List App Runner VPC connectors
+    question: Which VPC connectors exist in my App Runner account?
+  phrasing_ops: 2
   slug: aws-app-runner-vpc-api
 - baseURL: https://apprunner.{region}.amazonaws.com
   baseurl_source: declared
   description: 'The AWS App Runner #X Amz Target=AppRunner.CreateVpcIngressConne… API from AWS App Runner — 1 operation(s) for aws app runner #x amz target=apprunner.createvpcingressconne….'
   name: 'AWS App Runner AWS App Runner #X Amz Target=AppRunner.CreateVpcIngressConne… API'
+  phrasing_intents:
+  - id: CreateVpcIngressConnection
+    intent: Connect an App Runner service to a VPC endpoint
+    question: How do I let my App Runner service reach a private VPC endpoint?
+  phrasing_ops: 1
   slug: aws-app-runner-aws-app-runner-x-amz-target-apprunner-createvpcingressconne-api
 - baseURL: https://apprunner.{region}.amazonaws.com
   baseurl_source: declared
   description: 'The AWS App Runner #X Amz Target=AppRunner.DeleteAutoScalingConf… API from AWS App Runner — 1 operation(s) for aws app runner #x amz target=apprunner.deleteautoscalingconf….'
   name: 'AWS App Runner AWS App Runner #X Amz Target=AppRunner.DeleteAutoScalingConf… API'
+  phrasing_intents:
+  - id: DeleteAutoScalingConfiguration
+    intent: Delete an auto scaling configuration
+    question: How do I delete an App Runner auto scaling configuration?
+  phrasing_ops: 1
   slug: aws-app-runner-aws-app-runner-x-amz-target-apprunner-deleteautoscalingconf-api
 - baseURL: https://apprunner.{region}.amazonaws.com
   baseurl_source: declared
   description: 'The AWS App Runner #X Amz Target=AppRunner.DeleteObservabilityCo… API from AWS App Runner — 1 operation(s) for aws app runner #x amz target=apprunner.deleteobservabilityco….'
   name: 'AWS App Runner AWS App Runner #X Amz Target=AppRunner.DeleteObservabilityCo… API'
+  phrasing_intents:
+  - id: DeleteObservabilityConfiguration
+    intent: Delete an observability configuration
+    question: Can I delete an App Runner observability configuration?
+  phrasing_ops: 1
   slug: aws-app-runner-aws-app-runner-x-amz-target-apprunner-deleteobservabilityco-api
 - baseURL: https://apprunner.{region}.amazonaws.com
   baseurl_source: declared
   description: 'The AWS App Runner #X Amz Target=AppRunner.DeleteVpcConnector… API from AWS App Runner — 1 operation(s) for aws app runner #x amz target=apprunner.deletevpcconnector….'
   name: 'AWS App Runner AWS App Runner #X Amz Target=AppRunner.DeleteVpcConnector… API'
+  phrasing_intents:
+  - id: DeleteVpcConnector
+    intent: Delete an App Runner VPC connector
+    question: Can I delete a VPC connector that one of my services still uses?
+  phrasing_ops: 1
   slug: aws-app-runner-aws-app-runner-x-amz-target-apprunner-deletevpcconnector-api
 - baseURL: https://apprunner.{region}.amazonaws.com
   baseurl_source: declared
   description: 'The AWS App Runner #X Amz Target=AppRunner.DeleteVpcIngressConne… API from AWS App Runner — 1 operation(s) for aws app runner #x amz target=apprunner.deletevpcingressconne….'
   name: 'AWS App Runner AWS App Runner #X Amz Target=AppRunner.DeleteVpcIngressConne… API'
+  phrasing_intents:
+  - id: DeleteVpcIngressConnection
+    intent: Delete a VPC ingress connection
+    question: How do I remove a VPC ingress connection from my App Runner service?
+  phrasing_ops: 1
   slug: aws-app-runner-aws-app-runner-x-amz-target-apprunner-deletevpcingressconne-api
 - baseURL: https://apprunner.{region}.amazonaws.com
   baseurl_source: declared
   description: 'The AWS App Runner #X Amz Target=AppRunner.DescribeAutoScalingCo… API from AWS App Runner — 1 operation(s) for aws app runner #x amz target=apprunner.describeautoscalingco….'
   name: 'AWS App Runner AWS App Runner #X Amz Target=AppRunner.DescribeAutoScalingCo… API'
+  phrasing_intents:
+  - id: DescribeAutoScalingConfiguration
+    intent: Describe an auto scaling configuration
+    question: What is the current configuration of an App Runner auto scaling configuration?
+  phrasing_ops: 1
   slug: aws-app-runner-aws-app-runner-x-amz-target-apprunner-describeautoscalingco-api
 - baseURL: https://apprunner.{region}.amazonaws.com
   baseurl_source: declared
   description: 'The AWS App Runner #X Amz Target=AppRunner.DescribeObservability… API from AWS App Runner — 1 operation(s) for aws app runner #x amz target=apprunner.describeobservability….'
   name: 'AWS App Runner AWS App Runner #X Amz Target=AppRunner.DescribeObservability… API'
+  phrasing_intents:
+  - id: DescribeObservabilityConfiguration
+    intent: Describe an observability configuration
+    question: What does a given App Runner observability configuration contain?
+  phrasing_ops: 1
   slug: aws-app-runner-aws-app-runner-x-amz-target-apprunner-describeobservability-api
 - baseURL: https://apprunner.{region}.amazonaws.com
   baseurl_source: declared
   description: 'The AWS App Runner #X Amz Target=AppRunner.DescribeVpcConnector… API from AWS App Runner — 1 operation(s) for aws app runner #x amz target=apprunner.describevpcconnector….'
   name: 'AWS App Runner AWS App Runner #X Amz Target=AppRunner.DescribeVpcConnector… API'
+  phrasing_intents:
+  - id: DescribeVpcConnector
+    intent: Describe an App Runner VPC connector
+    question: What VPC connector is an App Runner service connected to?
+  phrasing_ops: 1
   slug: aws-app-runner-aws-app-runner-x-amz-target-apprunner-describevpcconnector-api
 - baseURL: https://apprunner.{region}.amazonaws.com
   baseurl_source: declared
   description: 'The AWS App Runner #X Amz Target=AppRunner.DescribeVpcIngressCon… API from AWS App Runner — 1 operation(s) for aws app runner #x amz target=apprunner.describevpcingresscon….'
   name: 'AWS App Runner AWS App Runner #X Amz Target=AppRunner.DescribeVpcIngressCon… API'
+  phrasing_intents:
+  - id: DescribeVpcIngressConnection
+    intent: Describe a VPC ingress connection
+    question: How do I look up the settings of a VPC ingress connection?
+  phrasing_ops: 1
   slug: aws-app-runner-aws-app-runner-x-amz-target-apprunner-describevpcingresscon-api
 - baseURL: https://apprunner.{region}.amazonaws.com
   baseurl_source: declared
   description: 'The AWS App Runner #X Amz Target=AppRunner.ListObservabilityConf… API from AWS App Runner — 1 operation(s) for aws app runner #x amz target=apprunner.listobservabilityconf….'
   name: 'AWS App Runner AWS App Runner #X Amz Target=AppRunner.ListObservabilityConf… API'
+  phrasing_intents:
+  - id: ListObservabilityConfigurations
+    intent: List observability configurations
+    question: Which observability configurations are active in my App Runner account?
+  phrasing_ops: 1
   slug: aws-app-runner-aws-app-runner-x-amz-target-apprunner-listobservabilityconf-api
 - baseURL: https://apprunner.{region}.amazonaws.com
   baseurl_source: declared
   description: 'The AWS App Runner #X Amz Target=AppRunner.ListTagsForResource… API from AWS App Runner — 1 operation(s) for aws app runner #x amz target=apprunner.listtagsforresource….'
   name: 'AWS App Runner AWS App Runner #X Amz Target=AppRunner.ListTagsForResource… API'
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on an App Runner resource
+    question: Which tags are attached to my App Runner service?
+  phrasing_ops: 1
   slug: aws-app-runner-aws-app-runner-x-amz-target-apprunner-listtagsforresource-api
 - baseURL: https://apprunner.{region}.amazonaws.com
   baseurl_source: declared
   description: 'The AWS App Runner #X Amz Target=AppRunner.ListVpcIngressConnect… API from AWS App Runner — 1 operation(s) for aws app runner #x amz target=apprunner.listvpcingressconnect….'
   name: 'AWS App Runner AWS App Runner #X Amz Target=AppRunner.ListVpcIngressConnect… API'
+  phrasing_intents:
+  - id: ListVpcIngressConnections
+    intent: List VPC ingress connections
+    question: Which VPC ingress connections are set up in my App Runner account?
+  phrasing_ops: 1
   slug: aws-app-runner-aws-app-runner-x-amz-target-apprunner-listvpcingressconnect-api
 - baseURL: https://apprunner.{region}.amazonaws.com
   baseurl_source: declared
   description: 'The AWS App Runner #X Amz Target=AppRunner.TagResource API API from AWS App Runner — 1 operation(s) for aws app runner #x amz target=apprunner.tagresource api.'
   name: 'AWS App Runner AWS App Runner #X Amz Target=AppRunner.TagResource API'
+  phrasing_intents:
+  - id: TagResource
+    intent: Tag an App Runner resource
+    question: How do I add tags to an App Runner service?
+  phrasing_ops: 1
   slug: aws-app-runner-aws-app-runner-x-amz-target-apprunner-tagresource-api-api
 - baseURL: https://apprunner.{region}.amazonaws.com
   baseurl_source: declared
   description: 'The AWS App Runner #X Amz Target=AppRunner.UntagResource API API from AWS App Runner — 1 operation(s) for aws app runner #x amz target=apprunner.untagresource api.'
   name: 'AWS App Runner AWS App Runner #X Amz Target=AppRunner.UntagResource API'
+  phrasing_intents:
+  - id: UntagResource
+    intent: Remove tags from an App Runner resource
+    question: How do I remove tags from an App Runner service?
+  phrasing_ops: 1
   slug: aws-app-runner-aws-app-runner-x-amz-target-apprunner-untagresource-api-api
 - baseURL: https://apprunner.{region}.amazonaws.com
   baseurl_source: declared
   description: 'The AWS App Runner #X Amz Target=AppRunner.UpdateVpcIngressConne… API from AWS App Runner — 1 operation(s) for aws app runner #x amz target=apprunner.updatevpcingressconne….'
   name: 'AWS App Runner AWS App Runner #X Amz Target=AppRunner.UpdateVpcIngressConne… API'
+  phrasing_intents:
+  - id: UpdateVpcIngressConnection
+    intent: Update a VPC ingress connection
+    question: How do I change the VPC settings of an ingress connection?
+  phrasing_ops: 1
   slug: aws-app-runner-aws-app-runner-x-amz-target-apprunner-updatevpcingressconne-api
 - baseURL: https://apprunner.{region}.amazonaws.com
   baseurl_source: declared
   description: The App Runner Operations API from AWS App Runner — 3 operation(s) for app runner operations.
   name: AWS App Runner App Runner Operations API
+  phrasing_intents:
+  - id: ListOperations
+    intent: List operations on an App Runner service
+    question: What operations have been run on my App Runner service?
+  - id: PauseService
+    intent: Pause an App Runner service
+    question: How do I pause an App Runner service to save cost?
+  - id: ResumeService
+    intent: Resume a paused App Runner service
+    question: How do I bring a paused App Runner service back online?
+  - id: ListServicesForAutoScalingConfiguration
+    intent: List services using an auto scaling config
+    question: Which App Runner services use a given auto scaling configuration?
+  - id: UpdateDefaultAutoScalingConfiguration
+    intent: Make an auto scaling config the default
+    question: How do I set a default auto scaling configuration for App Runner?
+  phrasing_ops: 5
   slug: aws-app-runner-operations-api
 - baseURL: https://apprunner.{region}.amazonaws.com
   baseurl_source: declared
   description: Manage auto scaling configurations
   name: AWS App Runner Autoscaling API
+  phrasing_intents:
+  - id: CreateAutoScalingConfiguration
+    intent: Create an auto scaling configuration
+    question: How do I define how many instances my App Runner service scales to?
+  - id: ListAutoScalingConfigurations
+    intent: List auto scaling configurations
+    question: Which auto scaling configurations exist in my account?
+  phrasing_ops: 2
   slug: aws-app-runner-autoscaling-api
 artifact_total: 170
 collections:
@@ -828,7 +996,7 @@ plans:
 - name: AWS App Runner Plans Pricing
   plan_count: 4
   slug: aws-app-runner-plans-pricing
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: AWS App Runner Rate Limits
@@ -871,7 +1039,7 @@ rules:
   slug: aws-app-runner-spectral-rules
 score:
   band: exemplar
-  composite: 74.7
+  composite: 75.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -886,22 +1054,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 72.38
+    base: 73.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.7
+    uncapped: 75.48
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 87.0
     catalog_earned_first_party: 12.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.8
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 78.7
-    developer_ergonomics: 77.4
+    contract_quality: 81.4
+    developer_ergonomics: 77.9
     discoverability: 91.1
     operational_transparency: 42.9
   jurisdiction:
@@ -916,8 +1084,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 59.0
-      total: 39
+      marker_coverage: 100.0
+      total: 23
     mcp: derived
   regulatory:
     applies: true
@@ -925,8 +1093,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

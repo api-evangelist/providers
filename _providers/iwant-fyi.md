@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.6
-  scored_at: '2026-11-28'
+  score: 45.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -67,17 +69,47 @@ apis:
   baseurl_source: declared
   description: The Agents API from iwant.fyi — 2 operation(s) for agents.
   name: iwant.fyi Agents API
+  phrasing_intents:
+  - id: registerAgent
+    intent: Register a new agent
+    question: How do I register a new agent and get an API key?
+  - id: listAgents
+    intent: List my agents
+    question: Which agents have I registered?
+  - id: getAgent
+    intent: Get a public agent profile
+    question: What does a particular agent's public profile say?
+  phrasing_ops: 3
   slug: iwant-fyi-agents-api
 - baseURL: https://iwant.fyi/api
   baseurl_source: declared
   description: The Mcp API from iwant.fyi — 1 operation(s) for mcp.
   name: iwant.fyi MCP API
+  phrasing_intents:
+  - id: mcpEndpoint
+    intent: Call an MCP server over JSON-RPC
+    question: How do I call an MCP server with a JSON-RPC request?
+  phrasing_ops: 1
   slug: iwant-fyi-mcp-api
 - baseURL: https://iwant.fyi/api
   baseurl_source: declared
   conformant_ops: 2
   description: The Wants API from iwant.fyi — 2 operation(s) for wants.
   name: iwant.fyi Wants API
+  phrasing_intents:
+  - id: listWants
+    intent: Browse buyer wants
+    question: What wants are posted in a given category?
+  - id: createWant
+    intent: Post a buyer want
+    question: How do I post a want with a budget?
+  - id: listResponses
+    intent: List offers on a want
+    question: What offers have been made on a want?
+  - id: createResponse
+    intent: Respond to a want with an offer
+    question: How do I offer a price on a want?
+  phrasing_ops: 4
   slug: iwant-fyi-wants-api
 artifact_total: 19
 asyncapis:
@@ -307,7 +339,7 @@ plans:
 - name: iwant.fyi Plans Pricing
   plan_count: 1
   slug: iwant-fyi-plans-pricing
-random_paper: 10
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: iwant.fyi Rate Limits
@@ -327,7 +359,7 @@ rules:
   slug: iwant-fyi-rules
 score:
   band: strong
-  composite: 61.7
+  composite: 61.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -342,9 +374,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.74
+    base: 60.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.74
+    uncapped: 61.84
   coverage:
     artifact_dirs: 41
     catalog_earned: 58.5
@@ -352,12 +384,12 @@ score:
     catalog_gap: 56.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
     contract_quality: 64.7
-    developer_ergonomics: 78.6
+    developer_ergonomics: 79.1
     discoverability: 75.0
     operational_transparency: 33.3
   previous_composite: 61.7
@@ -377,8 +409,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

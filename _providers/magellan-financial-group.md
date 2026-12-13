@@ -17,7 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: signal
+    consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.1
-  scored_at: '2026-11-28'
+  score: 0.0
+  scored_at: '2026-11-21'
 api_count: 0
 artifact_total: 1
 common:
@@ -98,7 +97,7 @@ overview: 'Magellan Financial Group is profiled on the [APIs.io](https://apis.io
 
 
   Magellan Financial Group''s developer surface includes support and 9 more developer resources.'
-random_paper: 21
+random_paper: 5
 score:
   band: minimal
   composite: 8.1
@@ -150,8 +149,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

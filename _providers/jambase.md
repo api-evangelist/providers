@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Open access
-  onboarding: open
+  label: Freemium (free trial) · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
-  public: true
+  public: false
   source:
   - plans
   - authentication
@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 66.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -320,7 +322,7 @@ plans:
 - name: JamBase Plans Pricing
   plan_count: 5
   slug: jambase-plans-pricing
-random_paper: 21
+random_paper: 23
 rate_limits:
 - limit_count: 9
   name: JamBase Rate Limits
@@ -339,7 +341,7 @@ rules:
   slug: jambase-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 42.1
+  composite: 42.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -348,9 +350,9 @@ score:
       mean: 15.1
       score: 22.5
       weight: 0.15
-    base: 41.04
+    base: 41.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.15
+    uncapped: 42.73
   coverage:
     artifact_dirs: 23
     catalog_earned: 59.7
@@ -358,12 +360,12 @@ score:
     catalog_gap: 55.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
     access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 74.4
-    developer_ergonomics: 46.4
+    contract_quality: 77.6
+    developer_ergonomics: 45.3
     discoverability: 68.3
     operational_transparency: 16.7
   previous_composite: 42.1
@@ -372,8 +374,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 52.9
-      total: 17
+      marker_coverage: 100.0
+      total: 9
     mcp: first-party
   regulatory:
     applies: true
@@ -381,8 +383,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

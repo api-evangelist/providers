@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.7
-  scored_at: '2026-11-28'
+  score: 59.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 134
   human_in_the_loop: 1
@@ -1273,6 +1275,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/svix-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/svix/ai
 created: '2026-05-22'
 description: Svix is an enterprise webhooks-as-a-service platform on the sending side of the webhook market. It provides a single API for delivering reliable, secure, low-latency webhooks at scale, with hosted UIs (Consumer App Portal), a polyglot SDK pipeline, an open source server, and adjacent products for streaming (Stream) and webhook ingestion (Ingest). Hosted offering is multi-region (US, EU, CA, AU, IN) with SOC 2 Type II, HIPAA, PCI-DSS attestations.
 examples:
@@ -1358,7 +1364,7 @@ overview: 'Svix publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The Svix catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Svix''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, signup flow, pricing, and 90 more developer resources.'
+  Svix''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, signup flow, pricing, and 91 more developer resources.'
 plans:
 - name: Svix Plans Pricing
   plan_count: 3
@@ -1366,7 +1372,7 @@ plans:
 - name: Svix Price Estimates
   plan_count: 0
   slug: svix-price-estimates
-random_paper: 16
+random_paper: 10
 rate_limits:
 - limit_count: 4
   name: Svix Rate Limits
@@ -1397,7 +1403,7 @@ rules:
   slug: svix-rules
 score:
   band: exemplar
-  composite: 75.6
+  composite: 75.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1407,9 +1413,9 @@ score:
       score: 28.6
       weight: 0.15
     - against: base
-      contribution: 3.16
+      contribution: 2.92
       facet: open_source
-      score: 100.0
+      score: 97.7
       weight: 0.1
     - against: peer mean
       contribution: 2.62
@@ -1417,22 +1423,22 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 68.42
+    base: 68.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.57
+    uncapped: 75.41
   coverage:
-    artifact_dirs: 47
+    artifact_dirs: 48
     catalog_earned: 67.0
     catalog_earned_first_party: 12.0
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 74.5
     contract_governance: 45.5
     contract_quality: 70.7
-    developer_ergonomics: 79.8
+    developer_ergonomics: 80.2
     discoverability: 70.0
     operational_transparency: 57.1
   jurisdiction:
@@ -1442,7 +1448,7 @@ score:
     - global
   open_source:
     applies: true
-    score: 100.0
+    score: 97.7
   previous_composite: 75.6
   provenance:
     agentic_access: derived
@@ -1460,8 +1466,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 28.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

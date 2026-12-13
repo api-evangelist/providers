@@ -38,11 +38,10 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 7.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 2
 apis:
 - description: The first-party Mantra Health API. The host api.mantrahealth.com answers 200 with the plain-text banner "Mantra Health API" and exposes a GraphQL endpoint at /graphql that is served by Apollo Server (
@@ -198,7 +197,7 @@ plans:
 - name: Mantra Health Plans Pricing
   plan_count: 0
   slug: mantra-health-plans-pricing
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 1
   name: Mantra Health Rate Limits
@@ -248,8 +247,8 @@ score:
     regime: Health
     regime_id: health
     score: 17.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

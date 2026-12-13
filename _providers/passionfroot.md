@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.4
-  scored_at: '2026-11-28'
+  score: 7.3
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 5
 common:
@@ -209,7 +211,7 @@ plans:
 - name: Passionfroot Plans Pricing
   plan_count: 1
   slug: passionfroot-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Passionfroot Rate Limits
@@ -225,9 +227,9 @@ score:
       mean: 19.5
       score: 16.1
       weight: 0.15
-    base: 31.24
+    base: 31.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.73
+    uncapped: 30.67
   coverage:
     artifact_dirs: 23
     catalog_earned: 35.0
@@ -240,7 +242,7 @@ score:
     access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 55.0
     operational_transparency: 38.1
   jurisdiction:
@@ -266,8 +268,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 16.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -1,15 +1,18 @@
 ---
 access_model:
   confidence: low
-  label: Free
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Free · Open access
+  onboarding: open
   pricing: free
-  public: false
+  public: true
   source:
   - plans
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
@@ -18,6 +21,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +46,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -302,7 +307,7 @@ plans:
 - name: The Philadelphia Inquirer Plans Pricing
   plan_count: 1
   slug: philadelphia-inquirer-plans-pricing
-random_paper: 19
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: The Philadelphia Inquirer Rate Limits
@@ -348,9 +353,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 26.76
+    base: 26.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.53
+    uncapped: 24.47
   coverage:
     artifact_dirs: 18
     catalog_earned: 51.5
@@ -363,7 +368,7 @@ score:
     access_clarity: 4.3
     contract_governance: 13.6
     contract_quality: 56.5
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 71.4
     operational_transparency: 4.8
   previous_composite: 24.5
@@ -380,8 +385,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

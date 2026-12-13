@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.5
-  scored_at: '2026-11-28'
+  score: 18.0
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: REST APIs for the Carbon Black Cloud platform — Endpoint Standard, Enterprise EDR, Audit and Remediation (live query), and Workload/Container protection. Authentication uses an API Id/Secret pair in a
@@ -55,6 +57,11 @@ apis:
   slug: carbon-black-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/carbon-black/capabilities/carbon-black-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/carbon-black-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/carbon-black/skills/_index.yml
   title: ''
@@ -230,8 +237,8 @@ overview: 'Carbon Black is listed with 2 APIs on the [APIs.io](https://apis.io/)
   The Carbon Black catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Carbon Black''s developer surface includes documentation, API reference, getting-started guide, support, authentication, and 23 more developer resources.'
-random_paper: 13
+  Carbon Black''s developer surface includes documentation, API reference, getting-started guide, support, authentication, and 24 more developer resources.'
+random_paper: 7
 rate_limits:
 - limit_count: 1
   name: Carbon Black Rate Limits
@@ -251,7 +258,7 @@ rules:
   slug: carbon-black-rules
 score:
   band: thin
-  composite: 33.5
+  composite: 33.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -260,25 +267,25 @@ score:
       mean: 15.1
       score: 14.7
       weight: 0.15
-    base: 33.58
+    base: 33.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.52
+    uncapped: 33.28
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 14.0
+  delta: -0.2
   facets:
     access_clarity: 8.5
     contract_governance: 22.0
     contract_quality: 30.1
-    developer_ergonomics: 51.8
+    developer_ergonomics: 50.6
     discoverability: 73.2
     operational_transparency: 31.0
-  previous_composite: 19.5
+  previous_composite: 33.5
   provenance:
     conformance: derived
     contracts:
@@ -294,9 +301,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: rising
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: served
+    cli: full
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 82.3
-  scored_at: '2026-11-28'
+  score: 82.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 793
   human_in_the_loop: 69
@@ -3576,10 +3578,10 @@ apis:
   - id: createX402Quote
     intent: Create an x402 payment quote (legacy path)
     question: How do I get a quote to fund a USD amount over x402?
-  - id: settleX402Payment
+  - id: postV2X402CreditAccount
     intent: Settle an x402 payment (v2 path)
     question: How do I settle an x402 payment with the v2 API?
-  - id: createX402Quote
+  - id: postV2X402CreditAccountQuote
     intent: Create an x402 payment quote (v2 path)
     question: How do I create an x402 payment quote with the v2 API?
   phrasing_ops: 6
@@ -5852,6 +5854,62 @@ common:
   title: ''
   type: DataLicense
   url: data-license/telnyx-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/team-telnyx/ai
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/team-telnyx/skill-mac-remote-access
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/team-telnyx/openclaw-skill-video-creator
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/team-telnyx/clawtalk-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/team-telnyx/clawtalk-plugin-hermes
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/team-telnyx/telnyx-hermes-intelligence
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/team-telnyx/telnyx-openclaw-voice-call
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/team-telnyx/telnyx-hermes-sms
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/team-telnyx/telnyx-hermes-stt
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/team-telnyx/telnyx-hermes-tts
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/team-telnyx/telnyx-openclaw-intelligence
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/team-telnyx/adgen
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://developers.telnyx.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://developers.telnyx.com/.well-known/skills/index.json
 created: '2026-05-08'
 description: Telnyx is a carrier-owned, private-IP cloud communications and AI infrastructure platform. Its REST API (api.telnyx.com/v2, ~1,400 operations) covers programmable voice and SIP trunking, SMS/MMS/RCS/WhatsApp messaging, email, fax, phone numbers and porting, IoT SIM and private wireless, networking, storage, AI inference, embeddings, voice AI assistants and agent memory, plus a hosted MCP server, OAuth 2.0 and x402 pay-per-call access for agents.
 finops:
@@ -7078,7 +7136,7 @@ overview: 'Telnyx publishes 3 API contracts, indexed on the [APIs.io](https://ap
   The Telnyx catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Telnyx''s developer surface includes authentication, CLI, changelog, pricing, engineering blog, documentation, API reference, and 91 more developer resources.'
+  Telnyx''s developer surface includes authentication, CLI, changelog, pricing, engineering blog, documentation, API reference, and 105 more developer resources.'
 plans:
 - name: Telnyx Plans Pricing
   plan_count: 19
@@ -7086,7 +7144,7 @@ plans:
 - name: Telnyx Price Estimates
   plan_count: 0
   slug: telnyx-price-estimates
-random_paper: 0
+random_paper: 4
 rate_limits:
 - limit_count: 7
   name: Telnyx Rate Limits
@@ -7111,7 +7169,7 @@ scopes:
   summary_line: 33 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 92.2
+  composite: 93.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -7126,22 +7184,22 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 82.84
+    base: 84.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 92.16
+    uncapped: 93.53
   coverage:
-    artifact_dirs: 48
+    artifact_dirs: 49
     catalog_earned: 92.8
     catalog_earned_first_party: 24.0
     catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 91.5
     contract_governance: 35.6
-    contract_quality: 81.0
-    developer_ergonomics: 92.9
+    contract_quality: 86.4
+    developer_ergonomics: 93.0
     discoverability: 96.7
     operational_transparency: 90.5
   jurisdiction:
@@ -7155,8 +7213,8 @@ score:
     conformance: first-party
     contracts:
       callable: 100.0
-      derived: 0
-      marker_coverage: 0.0
+      derived: 1
+      marker_coverage: 89.0
       total: 237
     mcp: first-party
     skills: first-party
@@ -7166,8 +7224,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 53.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

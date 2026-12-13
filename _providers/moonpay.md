@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-28'
+  score: 32.0
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Server and client API for on-ramp, off-ramp, swaps, quotes, sessions, customers (KYC), payment methods, transactions, and virtual accounts.
@@ -244,6 +246,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/moonpay-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/moonpay/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/moonpay/paybox-plugin
 created: '2026-07-17'
 description: MoonPay is a crypto payments infrastructure company that lets businesses and their users buy, sell, and swap digital assets. Its developer platform exposes a Platform API and a Widget API over https://api.moonpay.com covering fiat-to-crypto on-ramp, crypto-to-fiat off-ramp, token swaps and cross-chain bridging, virtual bank accounts for programmatic banking, DeFi token data, KYC/customer management, and a rich webhook event surface. MoonPay ships first-party JavaScript SDKs (the moonpay-js widget SDK and login SDK), web and React Native inline components, a CLI (@moonpay/cli), a published MCP server, and an official Agent Skills library ("skills for AI agents to move money"). Surfaced as a portfolio company of Paradigm and Speedinvest and enriched from its public developer surface.
 image: https://github.com/moonpay.png
@@ -262,8 +272,8 @@ overview: 'MoonPay is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The MoonPay catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  MoonPay''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 33 more developer resources.'
-random_paper: 17
+  MoonPay''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 35 more developer resources.'
+random_paper: 15
 score:
   band: strong
   composite: 55.8
@@ -275,9 +285,9 @@ score:
       mean: 19.5
       score: 39.3
       weight: 0.15
-    base: 52.81
+    base: 52.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.78
+    uncapped: 55.84
   coverage:
     artifact_dirs: 29
     catalog_earned: 37.0
@@ -290,7 +300,7 @@ score:
     access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 85.7
+    developer_ergonomics: 86.0
     discoverability: 71.7
     operational_transparency: 35.7
   previous_composite: 55.8
@@ -308,8 +318,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 39.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

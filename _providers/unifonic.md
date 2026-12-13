@@ -13,13 +13,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-11-28'
+  score: 28.5
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: 'The Unifonic Conversations API sends WhatsApp template and session messages and manages the WhatsApp service: template management and Meta catalog retrieval endpoints, incoming-message and delivery-st'
@@ -53,36 +55,107 @@ apis:
   baseurl_source: contract
   description: The Call Management and Status API from Unifonic — 2 operation(s) for call management and status.
   name: Unifonic Call Management and Status API
+  phrasing_intents:
+  - id: CreateCall
+    intent: Place an outbound voice call
+    question: How do I make an outbound phone call to a number?
+  - id: retrieveStatusOfCall
+    intent: Check the status of an outbound call
+    question: Did the outbound call to a number go through?
+  phrasing_ops: 2
   slug: unifonic-call-management-and-status-api
 - baseURL: https://voice.unifonic.com/v1
   baseurl_source: contract
   description: The Call Queue Management API from Unifonic — 2 operation(s) for call queue management.
   name: Unifonic Call Queue Management API
+  phrasing_intents:
+  - id: getSpecificQueue
+    intent: Get a call queue's details
+    question: What are the settings of a specific call queue?
+  - id: dequeueFIFO
+    intent: Dequeue the next caller to an agent
+    question: How do I take the next caller out of a queue and send them to an agent?
+  phrasing_ops: 2
   slug: unifonic-call-queue-management-api
 - baseURL: https://voice.unifonic.com/v1
   baseurl_source: contract
   description: The Number Masking API from Unifonic — 3 operation(s) for number masking.
   name: Unifonic Number Masking API
+  phrasing_intents:
+  - id: retrieveAllMaskingSessions
+    intent: List number masking sessions
+    question: Which masked calls have been set up between two parties?
+  - id: createTwoWayNumberMaskingSession
+    intent: Create a two-party number mask
+    question: How do I hide both callers' numbers in a call?
+  - id: createOneWayNumberMaskingSession
+    intent: Create a one-party number mask
+    question: Can I hide only one caller's number?
+  - id: retrieveSpecificMaskingSession
+    intent: Get a masking session
+    question: What are the details of one masking session?
+  - id: deactivatesNumberMaskingSession
+    intent: Deactivate a masking session
+    question: How do I stop masked calling between two parties?
+  phrasing_ops: 5
   slug: unifonic-number-masking-api
 - baseURL: https://el.cloud.unifonic.com
   baseurl_source: declared
   description: The Rest API from Unifonic — 3 operation(s) for rest.
   name: Unifonic Rest API
+  phrasing_intents:
+  - id: StopScheduledMessages
+    intent: Cancel a scheduled SMS
+    question: How do I stop a scheduled SMS before it goes out?
+  - id: SendScheduledMessages
+    intent: Schedule an SMS for later
+    question: How do I schedule an SMS to go out at a specific time?
+  - id: ScheduledMessageDetails
+    intent: List scheduled SMS messages
+    question: Which SMS messages have I scheduled to send?
+  - id: GetMessageDetails
+    intent: Get details of sent SMS messages
+    question: What is the status of a particular SMS I sent?
+  - id: Sendmessage
+    intent: Send an SMS now
+    question: How do I send a text message to a mobile number right away?
+  phrasing_ops: 5
   slug: unifonic-rest-api
 - baseURL: https://authenticate.cloud.api.unifonic.com
   baseurl_source: contract
   description: The Verifications API from Unifonic — 2 operation(s) for verifications.
   name: Unifonic Verifications API
+  phrasing_intents:
+  - id: CheckVerification
+    intent: Verify an OTP code
+    question: How do I check whether a user's entered code is correct?
+  - id: CreateVerification
+    intent: Send a verification code
+    question: How do I send a one-time code to a user's phone?
+  phrasing_ops: 2
   slug: unifonic-verifications-api
 - baseURL: https://voice.unifonic.com/v1
   baseurl_source: contract
   description: The Webhooks API from Unifonic — 1 operation(s) for webhooks.
   name: Unifonic Webhooks API
+  phrasing_intents:
+  - id: createsWebhook
+    intent: Create a webhook for a voice app
+    question: How do I get voice call events pushed to my server?
+  phrasing_ops: 1
   slug: unifonic-webhooks-api
 - baseURL: https://el.cloud.unifonic.com
   baseurl_source: declared
   description: The Wrapper API from Unifonic — 2 operation(s) for wrapper.
   name: Unifonic Wrapper API
+  phrasing_intents:
+  - id: GetmsgQuery
+    intent: Get a sent message's details
+    question: How do I check the status of a message I sent?
+  - id: PostSendmessage
+    intent: Send an SMS to a number
+    question: How do I send a text message to a mobile number?
+  phrasing_ops: 2
   slug: unifonic-wrapper-api
 artifact_total: 34
 asyncapis:
@@ -361,7 +434,7 @@ plans:
 - name: Unifonic Price Estimates
   plan_count: 0
   slug: unifonic-price-estimates
-random_paper: 1
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -377,7 +450,7 @@ rules:
   slug: unifonic-rules
 score:
   band: strong
-  composite: 60.6
+  composite: 60.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -392,9 +465,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.35
+    base: 61.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.58
+    uncapped: 60.24
   coverage:
     artifact_dirs: 40
     catalog_earned: 59.5
@@ -402,12 +475,12 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 97.9
     contract_governance: 13.6
     contract_quality: 53.9
-    developer_ergonomics: 74.4
+    developer_ergonomics: 72.7
     discoverability: 71.4
     operational_transparency: 35.7
   jurisdiction:
@@ -440,8 +513,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 20.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

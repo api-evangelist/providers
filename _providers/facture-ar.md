@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.6
-  scored_at: '2026-11-28'
+  score: 57.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
@@ -103,6 +105,11 @@ asyncapis:
   name: Facture Ar Webhooks
   slug: facture-ar-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/facture-ar/capabilities/facture-ar-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/facture-ar-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/facture-ar/agentic-access/facture-ar-agentic-access.yml
   title: ''
@@ -252,6 +259,14 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.facture.ar/privacy-policy
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.facture.ar/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.facture.ar/.well-known/skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -316,12 +331,12 @@ overview: 'Facturear publishes 1 API contract, indexed on the [APIs.io](https://
   The Facturear catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Facturear''s developer surface includes authentication, sandbox, getting-started guide, API reference, documentation, pricing, and 26 more developer resources.'
+  Facturear''s developer surface includes authentication, sandbox, getting-started guide, API reference, documentation, pricing, and 29 more developer resources.'
 plans:
 - name: Facturear Plans Pricing
   plan_count: 2
   slug: facture-ar-plans-pricing
-random_paper: 14
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -352,11 +367,11 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 51.7
+    base: 51.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.48
+    uncapped: 55.54
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
@@ -367,7 +382,7 @@ score:
     access_clarity: 44.7
     contract_governance: 22.0
     contract_quality: 76.1
-    developer_ergonomics: 57.1
+    developer_ergonomics: 57.4
     discoverability: 75.0
     operational_transparency: 16.7
   jurisdiction:
@@ -399,8 +414,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

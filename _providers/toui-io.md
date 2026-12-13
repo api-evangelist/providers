@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: REST API for creating, retrieving and analyzing short links, documented at https://toui.io/docs. Base URL https://toui.io/api/v1/.
@@ -211,7 +213,7 @@ plans:
 - name: toui Plans Pricing
   plan_count: 3
   slug: toui-io-plans-pricing
-random_paper: 8
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -227,7 +229,7 @@ rules:
   slug: toui-io-rules
 score:
   band: developing
-  composite: 39.5
+  composite: 39.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -236,29 +238,38 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 37.19
+    base: 37.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.48
+    uncapped: 39.32
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 66.8
     catalog_earned_first_party: 12.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.2
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 24.6
-    developer_ergonomics: 35.7
+    developer_ergonomics: 34.9
     discoverability: 76.8
     operational_transparency: 9.5
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - taiwan
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - greater-china
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 39.5
   provenance:
     conformance: derived
     contracts:
@@ -273,8 +284,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

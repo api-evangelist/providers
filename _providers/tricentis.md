@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.3
-  scored_at: '2026-11-28'
+  score: 42.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 261
   human_in_the_loop: 4
@@ -2562,6 +2564,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/tricentis-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/tricentis/mcp-skills
 created: '2026-08-02'
 description: Tricentis is an enterprise continuous testing and quality engineering company, founded in Austria in 2007 and headquartered in Vienna with US operations in Austin, Texas. Its platform spans model-based UI and API test automation (Tosca, Tosca Cloud), AI-driven test management (qTest), performance testing (NeoLoad), Jira-native test management (Tricentis Test Management for Jira), SAP change impact analysis (LiveCompare), data and ETL validation (Data Integrity), regulated-industry validation (Vera), and quality analytics. Tricentis exposes machine-readable REST contracts for qTest Manager, Parameters, Pulse, Scenario, Sessions, Data Export and Analytics, for NeoLoad Web, and for Tricentis Test Management for Jira, and it was among the first enterprise quality-engineering vendors to ship remote Model Context Protocol (MCP) servers plus an open-source, Apache-2.0 catalog of agent skills for driving Tosca and qTest from AI coding assistants.
 finops:
@@ -2588,12 +2594,12 @@ overview: 'Tricentis publishes 8 API contracts, indexed on the [APIs.io](https:/
   The Tricentis catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Tricentis'' developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, support, pricing, and 39 more developer resources.'
+  Tricentis'' developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, support, pricing, and 40 more developer resources.'
 plans:
 - name: Tricentis Plans Pricing
   plan_count: 0
   slug: tricentis-plans-pricing
-random_paper: 19
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -2629,9 +2635,9 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 60.06
+    base: 60.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.86
+    uncapped: 68.92
   coverage:
     artifact_dirs: 37
     catalog_earned: 44.5
@@ -2644,7 +2650,7 @@ score:
     access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 58.7
-    developer_ergonomics: 85.7
+    developer_ergonomics: 86.0
     discoverability: 80.0
     operational_transparency: 57.1
   jurisdiction:
@@ -2678,8 +2684,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

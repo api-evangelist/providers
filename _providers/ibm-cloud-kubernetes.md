@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.6
-  scored_at: '2026-11-28'
+  score: 40.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 156
   human_in_the_loop: 15
@@ -438,6 +440,11 @@ apis:
   slug: ibm-cloud-kubernetes-vpc-api
 artifact_total: 84
 common:
+- group: other
+  href: https://artifacts.apis.io/ibm-cloud-kubernetes/capabilities/ibm-cloud-kubernetes-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ibm-cloud-kubernetes-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/ibm-cloud-kubernetes/agentic-access/ibm-cloud-kubernetes-agentic-access.yml
   title: ''
@@ -631,12 +638,12 @@ overview: 'IBM Cloud Kubernetes publishes 2 API contracts, indexed on the [APIs.
   The IBM Cloud Kubernetes catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  IBM Cloud Kubernetes'' developer surface includes CLI, authentication, signup flow, documentation, getting-started guide, pricing, engineering blog, and 30 more developer resources.'
+  IBM Cloud Kubernetes'' developer surface includes CLI, authentication, signup flow, documentation, getting-started guide, pricing, engineering blog, and 31 more developer resources.'
 plans:
 - name: IBM Cloud Kubernetes Plans Pricing
   plan_count: 3
   slug: ibm-cloud-kubernetes-plans-pricing
-random_paper: 15
+random_paper: 1
 rate_limits:
 - limit_count: 5
   name: IBM Cloud Kubernetes Rate Limits
@@ -655,7 +662,7 @@ rules:
   slug: ibm-cloud-kubernetes-rules
 score:
   band: developing
-  composite: 53.2
+  composite: 53.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -670,25 +677,25 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 48.33
+    base: 48.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.25
+    uncapped: 53.39
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 44.3
     catalog_earned_first_party: 0.0
     catalog_gap: 70.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 25.8
+  delta: 0.2
   facets:
     access_clarity: 42.6
     contract_governance: 8.3
     contract_quality: 46.0
-    developer_ergonomics: 71.4
+    developer_ergonomics: 72.1
     discoverability: 83.9
     operational_transparency: 35.7
-  previous_composite: 27.4
+  previous_composite: 53.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -704,9 +711,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: rising
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 33.3

@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Public bounty board API covering board and ledger operations.
@@ -175,7 +177,7 @@ overview: 'Frantic publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   Frantic''s developer surface includes support, API reference, and 15 more developer resources.'
-random_paper: 21
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -206,11 +208,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.85
+    base: 32.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.84
+    uncapped: 30.78
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
@@ -221,7 +223,7 @@ score:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 60.3
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 75.0
     operational_transparency: 14.3
   needs_work:
@@ -240,12 +242,13 @@ score:
     regime: Payments
     regime_id: payments
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/gofrantic-com/gofrantic-com-2026-12-08T212716.png
 security:
 - kind: domain-security
   name: Frantic Domain Security

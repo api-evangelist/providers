@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-28'
+  score: 31.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 76
   human_in_the_loop: 5
@@ -232,7 +234,12 @@ apis:
   description: The Private Endpoint Connections API from Microsoft Cognitive Services — 2 operation(s) for private endpoint connections.
   name: Microsoft Cognitive Services Private Endpoint Connections API
   slug: microsoft-cognitive-services-private-endpoint-connections-api
-artifact_total: 122
+- baseURL: https://westus.api.cognitive.microsoft.com/
+  baseurl_source: declared
+  description: Analyze images for visual features
+  name: Microsoft Cognitive Services Image Analysis API
+  slug: microsoft-cognitive-services-image-analysis-api
+artifact_total: 123
 collections:
 - collection_type: open
   name: Azure AI Vision - Image Analysis REST ImageAnalysis API
@@ -241,6 +248,11 @@ collections:
   name: Azure AI Vision - Image Analysis REST API
   slug: open-microsoft-cognitive-services
 common:
+- group: other
+  href: https://artifacts.apis.io/microsoft-cognitive-services/capabilities/microsoft-cognitive-services-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/microsoft-cognitive-services-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/microsoft-cognitive-services/mcp/microsoft-cognitive-services-mcp.yml
   title: ''
@@ -712,18 +724,18 @@ modified: '2026-04-28'
 name: Microsoft Cognitive Services
 nav: Providers
 network: true
-overview: 'Microsoft Cognitive Services publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Account Capability Host API, Account Connection Resource API, Agent Application API, and 34 more. Tagged areas include Azure AI, Computer Vision, Speech, Natural Language Processing, and OpenAI.
+overview: 'Microsoft Cognitive Services publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including Account Capability Host API, Account Connection Resource API, Agent Application API, and 35 more. Tagged areas include Azure AI, Computer Vision, Speech, Natural Language Processing, and OpenAI.
 
 
   The Microsoft Cognitive Services catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Microsoft Cognitive Services'' developer surface includes CLI, changelog, getting-started guide, documentation, authentication, developer portal, pricing, and 44 more developer resources.'
+  Microsoft Cognitive Services'' developer surface includes CLI, changelog, getting-started guide, documentation, authentication, developer portal, pricing, and 45 more developer resources.'
 plans:
 - name: Microsoft Cognitive Services Plans Pricing
   plan_count: 3
   slug: microsoft-cognitive-services-plans-pricing
-random_paper: 22
+random_paper: 24
 rate_limits:
 - limit_count: 5
   name: Microsoft Cognitive Services Rate Limits
@@ -748,7 +760,7 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: exemplar
-  composite: 67.4
+  composite: 67.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -763,22 +775,22 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 61.92
+    base: 62.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.44
+    uncapped: 67.63
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 40
     catalog_earned: 63.8
     catalog_earned_first_party: 0.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 66.5
-    developer_ergonomics: 73.2
+    contract_quality: 66.8
+    developer_ergonomics: 73.8
     discoverability: 78.3
     operational_transparency: 57.1
   previous_composite: 67.4
@@ -786,10 +798,10 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 92.6
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 84
+      total: 34
     mcp: first-party
     skills: derived
   regulatory:
@@ -798,8 +810,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

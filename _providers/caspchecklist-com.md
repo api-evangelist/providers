@@ -37,6 +37,11 @@ apis:
   slug: caspchecklist-com-mcp-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/caspchecklist-com/capabilities/caspchecklist-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/caspchecklist-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/caspchecklist-com/agentic-access/caspchecklist-com-agentic-access.yml
   title: ''
@@ -151,8 +156,8 @@ overview: 'CASP Checklist publishes 1 API contract, indexed on the [APIs.io](htt
   The CASP Checklist catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CASP Checklist''s developer surface includes authentication and 19 more developer resources.'
-random_paper: 25
+  CASP Checklist''s developer surface includes authentication and 20 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 90

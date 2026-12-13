@@ -42,6 +42,11 @@ apis:
   slug: difcvsadgm-com-mcp-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/difcvsadgm-com/capabilities/difcvsadgm-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/difcvsadgm-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/difcvsadgm-com/agentic-access/difcvsadgm-com-agentic-access.yml
   title: ''
@@ -213,12 +218,12 @@ overview: 'DIFC vs ADGM publishes 1 API contract, indexed on the [APIs.io](https
   The DIFC vs ADGM catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  DIFC vs ADGM''s developer surface includes authentication, support, and 28 more developer resources.'
+  DIFC vs ADGM''s developer surface includes authentication, support, and 29 more developer resources.'
 plans:
 - name: DIFC vs ADGM Plans Pricing
   plan_count: 1
   slug: difcvsadgm-com-plans-pricing
-random_paper: 8
+random_paper: 12
 rate_limits:
 - limit_count: 1
   name: DIFC vs ADGM Rate Limits

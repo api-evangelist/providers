@@ -4,6 +4,6 @@ layout: provider
 name: developchinatech
 nav: Providers
 network: true
-random_paper: 22
+random_paper: 6
 slug: developchinatech
 ---

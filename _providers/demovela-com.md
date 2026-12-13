@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-11-28'
+  score: 33.3
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: 'OAuth-protected Demovela REST API at https://demovela.com/v1, documented on the n8n integration page: six operations (GET /v1/account, GET /v1/templates, GET /v1/videos, GET /v1/videos/:videoId, GET /'
@@ -173,6 +175,14 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/demovela-com-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/demovela/agent-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/demovela/plugin
 created: '2026-11-05'
 description: 'Demovela is an AI product demo and marketing video maker: from a public HTTPS website URL it generates a launch film, product overview and vertical ad, with optional product recordings or uploads and edits refined through chat. Pricing is credit-based (one credit per finished second; Starter $19, Studio $49, Agency $99 one-time packs, first watermarked film free). It offers an n8n integration node using OAuth sign-in and an OAuth-gated MCP endpoint at demovela.com/mcp for connected MCP apps.'
 image: https://demovela.com/media/social-card.png
@@ -188,12 +198,12 @@ network: true
 overview: 'Demovela is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, AI Video, Product Demos, Marketing Video, and Video Generation.
 
 
-  Demovela''s developer surface includes authentication, documentation, pricing, engineering blog, and 21 more developer resources.'
+  Demovela''s developer surface includes authentication, documentation, pricing, engineering blog, and 23 more developer resources.'
 plans:
 - name: Demovela Plans Pricing
   plan_count: 4
   slug: demovela-com-plans-pricing
-random_paper: 13
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Demovela Rate Limits
@@ -205,7 +215,7 @@ scopes:
   summary_line: 3 scopes
 score:
   band: thin
-  composite: 30.4
+  composite: 31.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -214,9 +224,9 @@ score:
       mean: 17.9
       score: 28.4
       weight: 0.15
-    base: 28.85
+    base: 29.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.42
+    uncapped: 31.52
   coverage:
     artifact_dirs: 19
     catalog_earned: 49.0
@@ -224,12 +234,12 @@ score:
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 31.0
+    developer_ergonomics: 36.5
     discoverability: 75.0
     operational_transparency: 4.8
   needs_work:
@@ -248,8 +258,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

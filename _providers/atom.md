@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: 'REST service for managing the customer (cliente) records behind Atom''s WhatsApp conversations. The provider knowledge base documents three operations: create or update a customer, retrieve the list of'
@@ -188,7 +190,7 @@ plans:
 - name: ATOM Plans Pricing
   plan_count: 4
   slug: atom-plans-pricing
-random_paper: 17
+random_paper: 13
 rate_limits:
 - limit_count: 0
   name: ATOM Rate Limits
@@ -204,9 +206,9 @@ score:
       mean: 17.9
       score: 17.3
       weight: 0.15
-    base: 37.23
+    base: 37.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.14
+    uncapped: 37.06
   coverage:
     artifact_dirs: 22
     catalog_earned: 49.0
@@ -219,7 +221,7 @@ score:
     access_clarity: 74.5
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 73.2
     operational_transparency: 7.1
   jurisdiction:
@@ -239,8 +241,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 49.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -57,51 +59,131 @@ apis:
   baseurl_source: spec
   description: List external integrations connected to a Nanonets account (Postgres, MySQL, MSSQL, MongoDB, and other databases) and execute generic SQL queries against them in the context of a Nanonets workflow. Us
   name: Nanonets External Integrations API
+  phrasing_intents:
+  - id: getExternalIntegrations
+    intent: List external database integrations
+    question: Which external databases are connected to my Nanonets account?
+  - id: executeQuery
+    intent: Run a SQL-style query against an external integration
+    question: Can I run a SQL-style query against a connected database integration?
+  phrasing_ops: 2
   slug: nanonets-external-integrations-api
 - baseURL: https://app.nanonets.com
   baseurl_source: spec
   description: Assign files to reviewers.
   name: Nanonets File Assignment API
+  phrasing_intents:
+  - id: assignFiles
+    intent: Assign files to a reviewer
+    question: How do I send several files in a model to a teammate for review?
+  phrasing_ops: 1
   slug: nanonets-file-assignment-api
 - baseURL: https://app.nanonets.com
   baseurl_source: spec
   description: Delete a processed file.
   name: Nanonets File Delete API
+  phrasing_intents:
+  - id: deleteFile
+    intent: Permanently delete a processed file from a model
+    question: How do I permanently remove a processed file from a model?
+  phrasing_ops: 1
   slug: nanonets-file-delete-api
 - baseURL: https://app.nanonets.com
   baseurl_source: spec
   description: Retry exports to configured downstream destinations.
   name: Nanonets File Export API
+  phrasing_intents:
+  - id: retryAllExports
+    intent: Retry failed exports for files
+    question: How do I re-export files whose initial export failed?
+  phrasing_ops: 1
   slug: nanonets-file-export-api
 - baseURL: https://app.nanonets.com
   baseurl_source: spec
   description: Approve and unapprove files post-extraction.
   name: Nanonets File Review API
+  phrasing_intents:
+  - id: verifyFile
+    intent: Approve a processed file
+    question: How do I mark a processed image as approved?
+  - id: unverifyFile
+    intent: Unapprove an approved file
+    question: How do I undo an approval on a file?
+  phrasing_ops: 2
   slug: nanonets-file-review-api
 - baseURL: https://app.nanonets.com
   baseurl_source: spec
   description: Update or add extracted field values on a file.
   name: Nanonets File Update API
+  phrasing_intents:
+  - id: updateFileFields
+    intent: Update fields on an image-level inference
+    question: How do I add or change fields on a file's image-level inference?
+  phrasing_ops: 1
   slug: nanonets-file-update-api
 - baseURL: https://app.nanonets.com/api/v2
   baseurl_source: spec
   description: Predict on uploaded images or image URLs against a classification model.
   name: Nanonets Image Classification Predict API
+  phrasing_intents:
+  - id: imageCategorizationLabelFilePost
+    intent: Classify an image file
+    question: How do I classify a photo with my image classification model?
+  - id: imageCategorizationLabelUrlsPost
+    intent: Classify images from URLs
+    question: Can I classify images by their public URLs instead of uploading files?
+  phrasing_ops: 2
   slug: nanonets-image-classification-predict-api
 - baseURL: https://app.nanonets.com/api/v2
   baseurl_source: spec
   description: Predict on uploaded files or file URLs against a Nanonets OCR model.
   name: Nanonets OCR Predict API
+  phrasing_intents:
+  - id: ocrModelLabelFileByModelIdPost
+    intent: Label an uploaded image file with OCR
+    question: How do I send a local PDF or image to my OCR model for prediction?
+  - id: ocrModelLabelFileAsyncByModelIdPost
+    intent: Label an uploaded image file with OCR asynchronously
+    question: Can I send a large local file to my OCR model and get results later?
+  - id: ocrModelLabelUrlsByModelIdPost
+    intent: Label images from public URLs with OCR
+    question: How do I send a public URL of an image to my OCR model?
+  - id: ocrModelLabelUrlsAsyncByModelIdPost
+    intent: Label image URLs with an OCR model
+    question: How do I send a batch of public image URLs to an OCR model?
+  phrasing_ops: 4
   slug: nanonets-ocr-predict-api
 - baseURL: https://app.nanonets.com/api/v2
   baseurl_source: spec
   description: Retrieve prediction results for a file, page, or batch.
   name: Nanonets OCR Retrieve API
+  phrasing_intents:
+  - id: ocrModelGetPredictionFileByFileId
+    intent: Get OCR predictions for a file
+    question: How do I get the OCR results for one uploaded file?
+  - id: ocrModelGetPredictionFileByPageId
+    intent: Get OCR predictions for one page
+    question: Can I get the OCR result for just a single page of a document?
+  - id: ocrModelListPredictionFiles
+    intent: List OCR predictions for a date range
+    question: Which documents did my OCR model process in a given timeframe?
+  phrasing_ops: 3
   slug: nanonets-ocr-retrieve-api
 - baseURL: https://app.nanonets.com/api/v2
   baseurl_source: spec
   description: Upload training images and train or retrain an OCR model.
   name: Nanonets OCR Train API
+  phrasing_intents:
+  - id: ocrModelUploadFileByModelIdPost
+    intent: Upload training images to a model
+    question: How do I upload local training images to a custom OCR model?
+  - id: ocrModelUploadUrlsByModelIdPost
+    intent: Upload training images by URL
+    question: Can I upload training images for a model using public URLs?
+  - id: ocrModelTrainByModelIdPost
+    intent: Train or retrain an OCR model
+    question: How do I train a custom OCR model after uploading training images?
+  phrasing_ops: 3
   slug: nanonets-ocr-train-api
 arazzos:
 - description: Submit a large document for async OCR, then poll until the file-level prediction is ready.
@@ -627,7 +709,7 @@ plans:
 - name: Nanonets Price Estimates
   plan_count: 0
   slug: nanonets-price-estimates
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 3
   name: Nanonets Rate Limits
@@ -658,7 +740,7 @@ rules:
   slug: nanonets-rules
 score:
   band: strong
-  composite: 55.7
+  composite: 55.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -673,22 +755,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.09
+    base: 55.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.71
+    uncapped: 55.39
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 75.4
     catalog_earned_first_party: 12.0
     catalog_gap: 39.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 74.5
     contract_governance: 27.3
     contract_quality: 59.6
-    developer_ergonomics: 70.2
+    developer_ergonomics: 68.6
     discoverability: 65.0
     operational_transparency: 19.0
   previous_composite: 55.7
@@ -706,8 +788,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

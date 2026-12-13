@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: self
     auth_clarity: bearer
+    cli: na
     consent_identity: deployed
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 47.2
-  scored_at: '2026-11-28'
+  score: 50.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Purchase a written legal consultation or a 45‑minute consultation via the Legal Fournier API.
@@ -147,6 +149,10 @@ common:
   title: ''
   type: Services
   url: https://legalfournier.com/en/services/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://legalfournier.com/.well-known/agent-skills/index.json
 created: '2026-11-15'
 description: Legal Fournier is a Spanish law firm offering immigration, tax, property and business advisory services to international clients. They assist with visas, residency permits, citizenship, company formation, tax planning and real‑estate transactions, providing coordinated legal support across multiple jurisdictions.
 json_schemas:
@@ -184,8 +190,8 @@ overview: 'Legal Fournier publishes 1 API contract, indexed on the [APIs.io](htt
   The Legal Fournier catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Legal Fournier''s developer surface includes engineering blog and 19 more developer resources.'
-random_paper: 13
+  Legal Fournier''s developer surface includes engineering blog and 20 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -201,7 +207,7 @@ rules:
   slug: legalfournier-com-rules
 score:
   band: thin
-  composite: 30.7
+  composite: 31.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -216,9 +222,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.76
+    base: 33.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.69
+    uncapped: 31.93
   coverage:
     artifact_dirs: 20
     catalog_earned: 60.8
@@ -226,12 +232,12 @@ score:
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 68.8
-    developer_ergonomics: 2.4
+    developer_ergonomics: 8.6
     discoverability: 80.4
     operational_transparency: 0.0
   jurisdiction:
@@ -258,8 +264,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

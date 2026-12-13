@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: true
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 25.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Query ecommerce product data by natural language buyer intent.
@@ -53,8 +55,13 @@ apis:
 - description: 'Agenticfeed API as documented publicly: 6 operations. Contract generated from the documentation by API Evangelist (2026-11-01); not the provider''s own document.'
   name: Agenticfeed API
   slug: agenticfeed-ai-api
-artifact_total: 14
+artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/agenticfeed-ai/capabilities/agenticfeed-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/agenticfeed-ai-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/agenticfeed-ai/rules/agenticfeed-ai-rules.yml
   title: ''
@@ -212,8 +219,8 @@ overview: 'Agenticfeed is listed with 2 APIs on the [APIs.io](https://apis.io/) 
   The Agenticfeed catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Agenticfeed''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, and 19 more developer resources.'
-random_paper: 4
+  Agenticfeed''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, and 20 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -227,38 +234,33 @@ rules:
     info: 1
     warn: 1
   slug: agenticfeed-ai-rules
-scopes:
-- name: Agenticfeed Scopes
-  scope_count: 0
-  slug: agenticfeed-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 32.2
+  band: emerging
+  composite: 18.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.87
+      contribution: -1.59
       facet: regulatory
       mean: 15.1
-      score: 20.9
+      score: 4.5
       weight: 0.15
-    base: 31.34
+    base: 20.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.21
+    uncapped: 18.59
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 33
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -13.6
   facets:
-    access_clarity: 42.6
+    access_clarity: 10.6
     contract_governance: 22.0
     contract_quality: 28.5
-    developer_ergonomics: 23.8
+    developer_ergonomics: 0.0
     discoverability: 76.7
     operational_transparency: 4.8
   needs_work:
@@ -281,14 +283,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 4.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/agenticfeed-ai/agenticfeed-ai-2026-12-08T091707.png
 security:
 - kind: authentication
   name: Agenticfeed Authentication

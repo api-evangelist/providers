@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -87,6 +89,11 @@ apis:
   slug: giornatamondiale-it-sitemap-xml-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/giornatamondiale-it/capabilities/giornatamondiale-it-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/giornatamondiale-it-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/giornatamondiale-it/agentic-access/giornatamondiale-it-agentic-access.yml
   title: ''
@@ -161,8 +168,8 @@ overview: 'Giornata Mondiale publishes 1 API contract, indexed on the [APIs.io](
   The Giornata Mondiale catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Giornata Mondiale''s developer surface includes engineering blog and 11 more developer resources.'
-random_paper: 10
+  Giornata Mondiale''s developer surface includes engineering blog and 12 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 65
@@ -187,11 +194,11 @@ score:
       mean: 18.4
       score: 8.8
       weight: 0.15
-    base: 24.64
+    base: 24.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.2
+    uncapped: 23.18
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
@@ -202,7 +209,7 @@ score:
     access_clarity: 17.4
     contract_governance: 18.2
     contract_quality: 44.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 75.0
     operational_transparency: 0.0
   jurisdiction:
@@ -232,13 +239,14 @@ score:
     regime: Education & Research
     regime_id: education
     score: 8.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/giornatamondiale-it/giornatamondiale-it-2026-12-08T212408.png
 security:
 - kind: domain-security
   name: Giornata Mondiale Domain Security

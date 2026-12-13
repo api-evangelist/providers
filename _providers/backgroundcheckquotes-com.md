@@ -18,7 +18,7 @@ apis:
 - description: Background Check Quotes API provides dataset and enquiry tools for US background screening pricing.
   name: Background Check Quotes API
   slug: background-check-quotes-api
-artifact_total: 9
+artifact_total: 8
 common:
 - group: design
   href: https://artifacts.apis.io/backgroundcheckquotes-com/vocabulary/backgroundcheckquotes-com-vocabulary.yml
@@ -118,16 +118,11 @@ plans:
 - name: Background Check Quotes Plans Pricing
   plan_count: 0
   slug: backgroundcheckquotes-com-plans-pricing
-random_paper: 3
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: Background Check Quotes Rate Limits
   slug: backgroundcheckquotes-com-rate-limits
-scopes:
-- name: Background Check Quotes Scopes
-  scope_count: 0
-  slug: backgroundcheckquotes-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 security:
 - kind: authentication
   name: Background Check Quotes Authentication

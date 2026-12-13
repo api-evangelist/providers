@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-28'
+  score: 34.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -469,7 +471,7 @@ plans:
 - name: Stoplight Price Estimates
   plan_count: 0
   slug: stoplight-price-estimates
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Stoplight Rate Limits
@@ -546,7 +548,7 @@ score:
       score: 35.3
       weight: 0.15
     - against: base
-      contribution: -0.76
+      contribution: -0.77
       facet: open_source
       score: 65.0
       weight: 0.1
@@ -556,9 +558,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 72.59
+    base: 72.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.26
+    uncapped: 75.34
   coverage:
     artifact_dirs: 43
     catalog_earned: 77.5
@@ -571,7 +573,7 @@ score:
     access_clarity: 89.4
     contract_governance: 86.4
     contract_quality: 60.6
-    developer_ergonomics: 80.4
+    developer_ergonomics: 80.8
     discoverability: 66.1
     operational_transparency: 50.0
   open_source:
@@ -598,8 +600,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

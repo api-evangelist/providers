@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-28'
+  score: 33.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 2
@@ -57,41 +59,135 @@ apis:
   baseurl_source: declared
   description: Discover available FIS fault injection actions
   name: Amazon Fault Injection Simulator Actions API
+  phrasing_intents:
+  - id: GetAction
+    intent: Get a fault injection action
+    question: What does a specific FIS action do?
+  - id: ListActions
+    intent: List fault injection actions
+    question: Which actions can I use in fault injection experiments?
+  phrasing_ops: 2
   slug: amazon-fault-injection-simulator-actions-api
 - baseURL: https://fis.amazonaws.com
   baseurl_source: declared
   description: Create and manage fault injection experiment templates
   name: Amazon Fault Injection Simulator Experiment Templates API
+  phrasing_intents:
+  - id: CreateExperimentTemplate
+    intent: Create an experiment template
+    question: How do I create a reusable experiment template with targets and actions?
+  - id: ListExperimentTemplates
+    intent: List experiment templates
+    question: Which experiment templates have I saved in Fault Injection Simulator?
+  - id: DeleteExperimentTemplate
+    intent: Delete an experiment template
+    question: How do I delete an experiment template I no longer use?
+  - id: GetExperimentTemplate
+    intent: Get an experiment template
+    question: What targets and actions does a particular experiment template define?
+  - id: UpdateExperimentTemplate
+    intent: Update an experiment template
+    question: Can I change the stop conditions on an existing experiment template?
+  phrasing_ops: 5
   slug: amazon-fault-injection-simulator-experiment-templates-api
 - baseURL: https://fis.amazonaws.com
   baseurl_source: declared
   description: Start, stop, and monitor fault injection experiments
   name: Amazon Fault Injection Simulator Experiments API
+  phrasing_intents:
+  - id: GetExperiment
+    intent: Get an experiment
+    question: How do I see the details of a running experiment?
+  - id: StopExperiment
+    intent: Stop an experiment
+    question: How do I stop an experiment that is running?
+  - id: ListExperiments
+    intent: List experiments
+    question: Which experiments have I run?
+  - id: StartExperiment
+    intent: Start an experiment from a template
+    question: How do I run a chaos experiment from a template?
+  phrasing_ops: 4
   slug: amazon-fault-injection-simulator-experiments-api
 - baseURL: https://fis.amazonaws.com
   baseurl_source: declared
   description: Manage safety levers for experiment control
   name: Amazon Fault Injection Simulator Safety Levers API
+  phrasing_intents:
+  - id: GetSafetyLever
+    intent: Get a safety lever's state
+    question: Is a particular safety lever currently enabled or disabled?
+  - id: UpdateSafetyLeverState
+    intent: Enable or disable a safety lever
+    question: How do I turn a safety lever on or off?
+  phrasing_ops: 2
   slug: amazon-fault-injection-simulator-safety-levers-api
 - baseURL: https://fis.amazonaws.com
   baseurl_source: declared
   description: Manage tags on FIS resources
   name: Amazon Fault Injection Simulator Tagging API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a resource
+    question: Which tags are applied to a Fault Injection Simulator experiment?
+  - id: TagResource
+    intent: Tag a resource with tags
+    question: How do I tag an experiment or workload with custom metadata?
+  - id: UntagResource
+    intent: Remove tags from a resource
+    question: How do I remove a tag from an experiment?
+  phrasing_ops: 3
   slug: amazon-fault-injection-simulator-tagging-api
 - baseURL: https://fis.amazonaws.com
   baseurl_source: declared
   description: Discover available target resource types
   name: Amazon Fault Injection Simulator Target Resource Types API
+  phrasing_intents:
+  - id: GetTargetResourceType
+    intent: Look up a target resource type
+    question: What does a given target resource type cover in Fault Injection Simulator?
+  - id: ListTargetResourceTypes
+    intent: List target resource types
+    question: Which resource types can I target in a fault injection experiment?
+  phrasing_ops: 2
   slug: amazon-fault-injection-simulator-target-resource-types-api
 - baseURL: https://fis.amazonaws.com
   baseurl_source: declared
   description: The Fault Injection Simulator Operations API from Amazon Fault Injection Simulator — 1 operation(s) for fault injection simulator operations.
   name: Amazon Fault Injection Simulator Fault Injection Simulator Operations API
+  phrasing_intents:
+  - id: ListExperimentResolvedTargets
+    intent: List resolved targets of an experiment
+    question: Which targets did my experiment actually resolve to?
+  phrasing_ops: 1
   slug: amazon-fault-injection-simulator-operations-api
 - baseURL: https://fis.amazonaws.com
   baseurl_source: declared
   description: The Fault Injection Simulator Targetaccountconfigurations API from Amazon Fault Injection Simulator — 4 operation(s) for fault injection simulator targetaccountconfigurations.
   name: Amazon Fault Injection Simulator Fault Injection Simulator Targetaccountconfigurations API
+  phrasing_intents:
+  - id: CreateTargetAccountConfiguration
+    intent: Add a target account to a template
+    question: How do I add a target account to an experiment template?
+  - id: DeleteTargetAccountConfiguration
+    intent: Remove a target account from a template
+    question: How do I remove a target account from an experiment template?
+  - id: GetTargetAccountConfiguration
+    intent: Get a target account configuration for a template
+    question: Which IAM role is configured for a target account in an experiment template?
+  - id: UpdateTargetAccountConfiguration
+    intent: Update a target account configuration
+    question: Can I change the role ARN of an existing target account?
+  - id: GetExperimentTargetAccountConfiguration
+    intent: Get a target account config of an experiment
+    question: Which account has target account configurations set for my experiment?
+  - id: ListExperimentTargetAccountConfigurations
+    intent: List target accounts of an experiment
+    question: Which target accounts are configured for a running experiment?
+  - id: ListTargetAccountConfigurations
+    intent: List target accounts of an experiment template
+    question: Which AWS accounts are set up as targets in my experiment template?
+  phrasing_ops: 7
   slug: amazon-fault-injection-simulator-targetaccountconfigurations-api
 arazzos:
 - description: List the available FIS actions and fetch the full detail of the first action returned.
@@ -677,7 +773,7 @@ rules:
   slug: amazon-fis-spectral-rules
 score:
   band: exemplar
-  composite: 74.3
+  composite: 78.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -692,22 +788,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 72.01
+    base: 75.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.34
+    uncapped: 78.26
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 87.8
     catalog_earned_first_party: 24.0
     catalog_gap: 27.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.0
   facets:
     access_clarity: 95.7
     contract_governance: 22.0
-    contract_quality: 82.4
-    developer_ergonomics: 60.7
+    contract_quality: 88.0
+    developer_ergonomics: 73.3
     discoverability: 82.1
     operational_transparency: 71.4
   previous_composite: 74.3
@@ -716,9 +812,9 @@ score:
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 1
+      derived: 0
       marker_coverage: 100.0
-      total: 9
+      total: 8
     mcp: derived
   regulatory:
     applies: true
@@ -726,8 +822,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

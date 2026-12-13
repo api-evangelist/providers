@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 57.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1053
   human_in_the_loop: 9
@@ -652,6 +654,11 @@ asyncapis:
   name: Akeda Ru Webhooks
   slug: akeda-ru-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/akeda-ru/capabilities/akeda-ru-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/akeda-ru-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/akeda-ru/agentic-access/akeda-ru-agentic-access.yml
   title: ''
@@ -1006,8 +1013,8 @@ overview: 'Akeda publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Akeda catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Akeda''s developer surface includes authentication, documentation, pricing, engineering blog, and 25 more developer resources.'
-random_paper: 24
+  Akeda''s developer surface includes authentication, documentation, pricing, engineering blog, and 26 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -1028,7 +1035,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 58.1
+  composite: 57.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1043,22 +1050,22 @@ score:
       mean: 7.06
       score: 77.8
       weight: 0.1
-    base: 48.49
+    base: 47.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.07
+    uncapped: 56.99
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 32
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.1
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
     contract_quality: 75.4
-    developer_ergonomics: 33.3
+    developer_ergonomics: 27.9
     discoverability: 83.9
     operational_transparency: 16.7
   jurisdiction:
@@ -1091,12 +1098,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 77.8
+screenshot: https://apis.io/screenshots/akeda-ru/akeda-ru-2026-12-08T191938.png
 security:
 - kind: authentication
   name: Akeda Authentication

@@ -16,16 +16,17 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.2
-  scored_at: '2026-11-28'
+  score: 26.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 129
   human_in_the_loop: 7
@@ -1443,7 +1445,7 @@ arazzos:
 - description: Read a domain, then check its DNS configuration and branch on the result.
   name: Fastly Verify Domain DNS
   slug: fastly-verify-domain-dns-workflow
-artifact_total: 338
+artifact_total: 375
 asyncapis:
 - description: 'AsyncAPI 2.6 description of the asynchronous and streaming surfaces exposed by Fastly across three documented capabilities: 1. Real-Time Analytics (rt.fastly.com) - long-polling stream of one-second a'
   name: Fastly Streaming, Logging, and Event Surfaces
@@ -1822,6 +1824,88 @@ collections:
   name: Fastly Account ACL Websites API
   slug: open-fastly-websites-api
 common:
+- group: design
+  href: https://artifacts.apis.io/fastly/rules/fastly-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fastly-rules.yml
+- group: design
+  href: https://artifacts.apis.io/fastly/rules/fastly-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fastly-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/fastly/rules/fastly-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fastly-asyncapi-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/fastly/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/fastly/data-model/fastly-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/fastly-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/fastly/changelog/fastly-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/fastly-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/fastly/errors/fastly-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/fastly-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/fastly/conformance/fastly-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/fastly-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/fastly/overlays/fastly-acl-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/fastly-acl-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/fastly/llms/fastly-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/fastly-llms.txt
+- group: other
+  href: https://artifacts.apis.io/fastly/hosts/fastly-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/fastly-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/fastly/integrations/fastly-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/fastly-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/fastly/vendors/fastly-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/fastly-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/fastly/packages/fastly-packages.yml
+  title: ''
+  type: Packages
+  url: packages/fastly-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.fastly.com/solutions/security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.fastly.com/press
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.fastly.com/documentation/guides/getting-started/domains/securing-domains
 - group: other
   href: https://artifacts.apis.io/fastly/vendor-facets/fastly-vendor-facets.yml
   title: ''
@@ -2264,7 +2348,13 @@ json_schemas:
   slug: fastly-ai-accelerator-request
 - name: AlertDefinition
   property_count: 9
+  slug: fastly-alert-definition
+- name: AlertDefinition
+  property_count: 9
   slug: fastly-alertdefinition
+- name: AutomationToken
+  property_count: 11
+  slug: fastly-automation-token
 - name: AutomationToken
   property_count: 11
   slug: fastly-automationtoken
@@ -2273,10 +2363,22 @@ json_schemas:
   slug: fastly-backend
 - name: BulkTlsCertificate
   property_count: 3
+  slug: fastly-bulk-tls-certificate
+- name: BulkTlsCertificate
+  property_count: 3
   slug: fastly-bulktlscertificate
 - name: CacheSettings
   property_count: 5
+  slug: fastly-cache-settings
+- name: CacheSettings
+  property_count: 5
   slug: fastly-cachesettings
+- name: ChatCompletionRequest
+  property_count: 5
+  slug: fastly-chat-completion-request
+- name: ChatCompletionResponse
+  property_count: 7
+  slug: fastly-chat-completion-response
 - name: ChatCompletionRequest
   property_count: 5
   slug: fastly-chatcompletionrequest
@@ -2288,10 +2390,16 @@ json_schemas:
   slug: fastly-condition
 - name: ConfigStore
   property_count: 4
+  slug: fastly-config-store
+- name: ConfigStore
+  property_count: 4
   slug: fastly-configstore
 - name: CspPolicy
   property_count: 3
   slug: fastly-csppolicy
+- name: CustomVcl
+  property_count: 3
+  slug: fastly-custom-vcl
 - name: Customer
   property_count: 10
   slug: fastly-customer
@@ -2301,6 +2409,12 @@ json_schemas:
 - name: Fastly DDoS Protection Event
   property_count: 7
   slug: fastly-ddos-event
+- name: DdosProtectionConfiguration
+  property_count: 2
+  slug: fastly-ddos-protection-configuration
+- name: DdosRuleUpdate
+  property_count: 2
+  slug: fastly-ddos-rule-update
 - name: DdosEvent
   property_count: 6
   slug: fastly-ddosevent
@@ -2330,13 +2444,37 @@ json_schemas:
   slug: fastly-header
 - name: HistoricalStatsResponse
   property_count: 3
+  slug: fastly-historical-stats-response
+- name: HistoricalStatsResponse
+  property_count: 3
   slug: fastly-historicalstatsresponse
 - name: Invitation
   property_count: 3
   slug: fastly-invitation
 - name: KvStore
   property_count: 4
+  slug: fastly-kv-store
+- name: KvStore
+  property_count: 4
   slug: fastly-kvstore
+- name: LoggingBigQuery
+  property_count: 12
+  slug: fastly-logging-big-query
+- name: LoggingDatadog
+  property_count: 7
+  slug: fastly-logging-datadog
+- name: LoggingHttps
+  property_count: 15
+  slug: fastly-logging-https
+- name: LoggingS3
+  property_count: 14
+  slug: fastly-logging-s3
+- name: LoggingSplunk
+  property_count: 10
+  slug: fastly-logging-splunk
+- name: LoggingSyslog
+  property_count: 14
+  slug: fastly-logging-syslog
 - name: LoggingBigQuery
   property_count: 7
   slug: fastly-loggingbigquery
@@ -2366,7 +2504,13 @@ json_schemas:
   slug: fastly-package
 - name: ProductStatus
   property_count: 3
+  slug: fastly-product-status
+- name: ProductStatus
+  property_count: 3
   slug: fastly-productstatus
+- name: PublishRequest
+  property_count: 1
+  slug: fastly-publish-request
 - name: PublishItem
   property_count: 4
   slug: fastly-publishitem
@@ -2375,7 +2519,13 @@ json_schemas:
   slug: fastly-publishrequest
 - name: PurgeResponse
   property_count: 2
+  slug: fastly-purge-response
+- name: PurgeResponse
+  property_count: 2
   slug: fastly-purgeresponse
+- name: RealtimeResponse
+  property_count: 3
+  slug: fastly-realtime-response
 - name: RealtimeMeasurements
   property_count: 14
   slug: fastly-realtimemeasurements
@@ -2387,7 +2537,13 @@ json_schemas:
   slug: fastly-realtimeresponse
 - name: RequestSettings
   property_count: 12
+  slug: fastly-request-settings
+- name: RequestSettings
+  property_count: 12
   slug: fastly-requestsettings
+- name: ResponseObject
+  property_count: 7
+  slug: fastly-response-object
 - name: ResponseObject
   property_count: 7
   slug: fastly-responseobject
@@ -2399,10 +2555,22 @@ json_schemas:
   slug: fastly-script
 - name: SecretStore
   property_count: 3
+  slug: fastly-secret-store
+- name: SecretStore
+  property_count: 3
   slug: fastly-secretstore
+- name: ServiceDetail
+  property_count: 10
+  slug: fastly-service-detail
+- name: ServiceGroup
+  property_count: 6
+  slug: fastly-service-group
 - name: Fastly Service
   property_count: 10
   slug: fastly-service
+- name: ServiceVersion
+  property_count: 11
+  slug: fastly-service-version
 - name: ServiceDetail
   property_count: 1
   slug: fastly-servicedetail
@@ -2415,9 +2583,15 @@ json_schemas:
 - name: Snippet
   property_count: 5
   slug: fastly-snippet
+- name: TlsActivation
+  property_count: 4
+  slug: fastly-tls-activation
 - name: Fastly TLS Certificate
   property_count: 4
   slug: fastly-tls-certificate
+- name: TlsPrivateKey
+  property_count: 3
+  slug: fastly-tls-private-key
 - name: TlsActivation
   property_count: 4
   slug: fastly-tlsactivation
@@ -2430,12 +2604,27 @@ json_schemas:
 - name: Token
   property_count: 11
   slug: fastly-token
+- name: UserGroup
+  property_count: 8
+  slug: fastly-user-group
 - name: User
   property_count: 13
   slug: fastly-user
 - name: UserGroup
   property_count: 8
   slug: fastly-usergroup
+- name: WafActiveRule
+  property_count: 3
+  slug: fastly-waf-active-rule
+- name: WafExclusion
+  property_count: 3
+  slug: fastly-waf-exclusion
+- name: WafFirewall
+  property_count: 3
+  slug: fastly-waf-firewall
+- name: WafRule
+  property_count: 3
+  slug: fastly-waf-rule
 - name: WafActiveRule
   property_count: 3
   slug: fastly-wafactiverule
@@ -2468,7 +2657,7 @@ overview: 'Fastly publishes 22 API contracts, indexed on the [APIs.io](https://a
   The Fastly catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Fastly''s developer surface includes authentication, API reference, documentation, pricing, engineering blog, support, signup flow, and 74 more developer resources.'
+  Fastly''s developer surface includes changelog, getting-started guide, authentication, API reference, documentation, pricing, engineering blog, and 91 more developer resources.'
 plans:
 - name: Fastly Plans Pricing
   plan_count: 20
@@ -2476,7 +2665,7 @@ plans:
 - name: Fastly Price Estimates
   plan_count: 0
   slug: fastly-price-estimates
-random_paper: 9
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Fastly Rate Limits
@@ -2518,15 +2707,15 @@ rules:
     warn: 2
   slug: fastly-rules
 score:
-  band: strong
-  composite: 66.0
+  band: exemplar
+  composite: 75.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.01
+      contribution: 1.83
       facet: regulatory
       mean: 15.1
-      score: 21.8
+      score: 27.3
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -2534,24 +2723,24 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 62.41
+    base: 70.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.04
+    uncapped: 75.14
   coverage:
-    artifact_dirs: 36
-    catalog_earned: 69.0
+    artifact_dirs: 50
+    catalog_earned: 74.4
     catalog_earned_first_party: 12.0
-    catalog_gap: 46.0
+    catalog_gap: 40.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.1
   facets:
     access_clarity: 89.4
-    contract_governance: 27.3
-    contract_quality: 69.7
-    developer_ergonomics: 70.2
-    discoverability: 73.2
-    operational_transparency: 19.0
+    contract_governance: 45.5
+    contract_quality: 73.3
+    developer_ergonomics: 79.7
+    discoverability: 75.0
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -2566,20 +2755,27 @@ score:
   previous_composite: 66.0
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 97.5
       derived: 0
       marker_coverage: 0.0
       total: 81
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 27.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 33.3
@@ -2596,7 +2792,13 @@ security:
 - kind: trust-center
   name: Fastly Trust Center
   slug: fastly-trust-center
-  summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR
+  summary_line: trust center published
+skill_count: 2
+skills:
+- name: fastly-alerts-manage-definitions
+  slug: fastly-alerts-manage-definitions
+- name: fastly-service-create-and-retrieve
+  slug: fastly-service-create-and-retrieve
 slug: fastly
 tags:
 - CDN

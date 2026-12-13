@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -37,7 +38,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 56.2
-  scored_at: '2026-11-28'
+  score: 54.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 2
@@ -96,12 +98,21 @@ apis:
   description: Signed push alerts on the same events, paid plans only; on Fleet also the takeoffs and landings of the watched aircraft. https://flyitalyadsb.com/data/api/docs/alerts/
   name: FlyItalyADSB Webhooks API
   slug: flyitalyadsb-webhooks-api
-artifact_total: 28
+artifact_total: 43
 asyncapis:
 - description: ''
   name: Flyitalyadsb Webhooks
   slug: flyitalyadsb-webhooks
 common:
+- group: build
+  href: https://artifacts.apis.io/flyitalyadsb/integrations/flyitalyadsb-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/flyitalyadsb-integration-edges.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://flyitalyadsb.com/news/
 - group: other
   href: https://artifacts.apis.io/flyitalyadsb/capabilities/flyitalyadsb-capability-edges.yml
   title: ''
@@ -293,16 +304,65 @@ common:
   title: ''
   type: DataLicense
   url: data-license/flyitalyadsb-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://flyitalyadsb.com/.well-known/agent-skills/index.json
 created: '2026-11-02'
 description: FlyItalyADSB operates a global community network that collects unfiltered ADS‑B and MLAT data from around 3,200 volunteer receivers worldwide. Founded in Italy in 2020, the service provides live aircraft positions as well as historical tracks, accessible via a public API with generous free limits and paid plans for higher usage. The API returns data in the same format as readsb and tar1090, and also offers an ADS‑B Exchange‑compatible endpoint. Users can obtain free self‑serve API keys, view aircraft on the live map at map.flyitalyadsb.com, and contribute data through feeder scripts. The API is operated by Nesso Labs S.r.l. (Brescia, Italy). The platform supports commercial use under its licensing terms and is documented in an OpenAPI 3.1 specification published at flyitalyadsb.com/openapi.json and mirrored on GitHub.
 image: https://avatars.githubusercontent.com/u/77549844?v=4
 json_schemas:
+- name: AircraftFlights
+  property_count: 7
+  slug: flyitalyadsb-aircraft-flights
 - name: AircraftList
   property_count: 0
   slug: flyitalyadsb-aircraft-list
 - name: Aircraft
   property_count: 0
   slug: flyitalyadsb-aircraft
+- name: AirportFlights
+  property_count: 5
+  slug: flyitalyadsb-airport-flights
+- name: CallsignFlights
+  property_count: 9
+  slug: flyitalyadsb-callsign-flights
+- name: DeliveryList
+  property_count: 1
+  slug: flyitalyadsb-delivery-list
+- name: EventList
+  property_count: 9
+  slug: flyitalyadsb-event-list
+- name: HistoryDates
+  property_count: 4
+  slug: flyitalyadsb-history-dates
+- name: LocationResult
+  property_count: 1
+  slug: flyitalyadsb-location-result
+- name: Overflights
+  property_count: 12
+  slug: flyitalyadsb-overflights
+- name: Profile
+  property_count: 6
+  slug: flyitalyadsb-profile
+- name: RouteFlights
+  property_count: 7
+  slug: flyitalyadsb-route-flights
+- name: Trace
+  property_count: 3
+  slug: flyitalyadsb-trace
+- name: WatchList
+  property_count: 7
+  slug: flyitalyadsb-watch-list
+- name: WebhookCreated
+  property_count: 3
+  slug: flyitalyadsb-webhook-created
+- name: WebhookList
+  property_count: 2
+  slug: flyitalyadsb-webhook-list
+- name: WebhookResult
+  property_count: 1
+  slug: flyitalyadsb-webhook-result
 jsonld:
 - class_count: 40
   name: Flyitalyadsb Context
@@ -323,28 +383,28 @@ overview: 'FlyItalyADSB publishes 1 API contract, indexed on the [APIs.io](https
   The FlyItalyADSB catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  FlyItalyADSB''s developer surface includes authentication, changelog, getting-started guide, documentation, API reference, pricing, and 35 more developer resources.'
+  FlyItalyADSB''s developer surface includes authentication, changelog, getting-started guide, documentation, API reference, pricing, and 38 more developer resources.'
 plans:
 - name: FlyItalyADSB Plans Pricing
   plan_count: 4
   slug: flyitalyadsb-plans-pricing
-random_paper: 14
+random_paper: 0
 rules:
 - authorship: generated
-  effective_rule_count: 109
+  effective_rule_count: 111
   extends:
   - spectral:oas
   name: FlyItalyADSB API Rules
-  rule_count: 68
+  rule_count: 70
   severity_counts:
-    error: 57
+    error: 59
     hint: 0
     info: 1
     warn: 10
   slug: flyitalyadsb-rules
 score:
   band: strong
-  composite: 64.0
+  composite: 63.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -359,25 +419,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.39
+    base: 61.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.98
+    uncapped: 63.62
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 32
     catalog_earned: 73.6
     catalog_earned_first_party: 0.0
     catalog_gap: 41.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 74.0
     contract_governance: 22.0
-    contract_quality: 73.6
-    developer_ergonomics: 49.4
-    discoverability: 91.7
+    contract_quality: 72.4
+    developer_ergonomics: 48.3
+    discoverability: 93.3
     operational_transparency: 50.0
-  previous_composite: 64.0
+  previous_composite: 63.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -394,12 +454,13 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/flyitalyadsb/flyitalyadsb-2026-12-08T210231.png
 security:
 - kind: authentication
   name: FlyItalyADSB Authentication
@@ -408,7 +469,7 @@ security:
 - kind: domain-security
   name: FlyItalyADSB Domain Security
   slug: flyitalyadsb-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: FlyItalyADSB Vulnerability Disclosure
   slug: flyitalyadsb-vulnerability-disclosure

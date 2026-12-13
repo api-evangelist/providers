@@ -142,7 +142,7 @@ overview: 'Development Exit Finance is listed with 1 API on the [APIs.io](https:
 
 
   Development Exit Finance''s developer surface includes authentication and 20 more developer resources.'
-random_paper: 7
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 91

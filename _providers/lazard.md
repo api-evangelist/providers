@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 11.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The Lazard API provides access to platform services and data for enterprise integration and automation.
@@ -98,7 +100,7 @@ plans:
 - name: Lazard Plans Pricing
   plan_count: 1
   slug: lazard-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 1
   name: Lazard Rate Limits
@@ -114,9 +116,9 @@ score:
       mean: 20.4
       score: 0.0
       weight: 0.15
-    base: 8.2
+    base: 8.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 5.14
+    uncapped: 5.1
   coverage:
     artifact_dirs: 7
     catalog_earned: 31.0
@@ -129,7 +131,7 @@ score:
     access_clarity: 4.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 48.2
     operational_transparency: 4.8
   previous_composite: 5.1
@@ -140,8 +142,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

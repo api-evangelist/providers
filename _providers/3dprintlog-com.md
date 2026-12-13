@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 8.8
-  scored_at: '2026-11-28'
+  score: 12.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: REST API for managing prints, printers, and filaments.
@@ -149,6 +151,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/3dprintlog-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://3dprintlog.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.3dprintlog.com/.well-known/agent-skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -175,8 +185,8 @@ network: true
 overview: '3D Print Log is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include 3D Printing, Software-as-a-Service, Analytics, Inventory, and Community.
 
 
-  3D Print Log''s developer surface includes authentication, changelog, documentation, getting-started guide, API reference, pricing, support, and 15 more developer resources.'
-random_paper: 16
+  3D Print Log''s developer surface includes authentication, changelog, documentation, getting-started guide, API reference, pricing, support, and 17 more developer resources.'
+random_paper: 22
 score:
   band: thin
   composite: 29.3
@@ -188,11 +198,11 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 28.76
+    base: 28.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.28
+    uncapped: 29.34
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -203,7 +213,7 @@ score:
     access_clarity: 40.4
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 54.8
+    developer_ergonomics: 55.1
     discoverability: 73.2
     operational_transparency: 14.3
   needs_work:
@@ -222,13 +232,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/3dprintlog-com/3dprintlog-com-2026-12-08T090526.png
 security:
 - kind: authentication
   name: 3D Print Log Authentication

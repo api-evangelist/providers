@@ -1,25 +1,29 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Free trial · Self-serve signup
+  onboarding: self-serve
+  pricing: free-trial
   public: false
   source:
   - plans
   - authentication
   - rate-limits
   - security
-  trial: false
-  try_now: false
+  trial: true
+  try_now: true
 agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.1
-  scored_at: '2026-11-28'
+  score: 40.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 72
   human_in_the_loop: 11
@@ -901,7 +906,7 @@ plans:
 - name: AWS Security Hub Plans Pricing
   plan_count: 3
   slug: aws-security-hub-plans-pricing
-random_paper: 16
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: AWS Security Hub Rate Limits
@@ -921,7 +926,7 @@ rules:
   slug: aws-security-hub-rules
 score:
   band: exemplar
-  composite: 69.4
+  composite: 69.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -936,9 +941,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 67.06
+    base: 67.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.39
+    uncapped: 69.7
   coverage:
     artifact_dirs: 35
     catalog_earned: 77.8
@@ -946,12 +951,12 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 78.7
     contract_governance: 22.0
-    contract_quality: 83.1
-    developer_ergonomics: 66.1
+    contract_quality: 83.7
+    developer_ergonomics: 66.9
     discoverability: 91.1
     operational_transparency: 42.9
   previous_composite: 69.4
@@ -959,10 +964,10 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 96.6
+      callable: 100.0
       derived: 0
-      marker_coverage: 93.1
-      total: 29
+      marker_coverage: 100.0
+      total: 27
     mcp: derived
     skills: derived
   regulatory:
@@ -971,8 +976,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

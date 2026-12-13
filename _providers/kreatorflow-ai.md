@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 63.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
@@ -56,42 +58,124 @@ apis:
   baseurl_source: declared
   description: The Audio API from kreatorflow-ai — 2 operation(s) for audio.
   name: kreatorflow-ai Audio API
+  phrasing_intents:
+  - id: postAudio
+    intent: Generate speech or sound from text
+    question: How do I turn a script into spoken audio with a chosen voice?
+  - id: getVoices
+    intent: List available text-to-speech voices
+    question: Which voices can I use for text-to-speech generation?
+  phrasing_ops: 2
   slug: kreatorflow-ai-audio-api
 - baseURL: https://kreatorflow.ai
   baseurl_source: declared
   description: The Images API from kreatorflow-ai — 3 operation(s) for images.
   name: kreatorflow-ai Images API
+  phrasing_intents:
+  - id: postImages
+    intent: Generate an image from a prompt
+    question: How do I generate an image from a text prompt?
+  - id: postCharacters
+    intent: Register a reusable character or generate a character image
+    question: How do I register a reusable character so I can reference it later?
+  - id: getCharacters
+    intent: List reusable characters
+    question: Which reusable characters have I registered for image generation?
+  - id: getCharactersByCharacterId
+    intent: Get a reusable character
+    question: What does a particular reusable character look like?
+  - id: deleteCharactersByCharacterId
+    intent: Delete a reusable character
+    question: How do I remove a reusable character I no longer use?
+  phrasing_ops: 5
   slug: kreatorflow-ai-images-api
 - baseURL: https://kreatorflow.ai
   baseurl_source: declared
   description: The Jobs API from kreatorflow-ai — 2 operation(s) for jobs.
   name: kreatorflow-ai Jobs API
+  phrasing_intents:
+  - id: getJobsByJobId
+    intent: Check a job's status
+    question: Has my job finished yet?
+  - id: getJobsByJobIdOutput
+    intent: Download a completed job's output
+    question: Where do I download the output of a finished job?
+  - id: headJobsByJobIdOutputHead
+    intent: Check a job's output size
+    question: How big is the output of a completed job?
+  phrasing_ops: 3
   slug: kreatorflow-ai-jobs-api
 - baseURL: https://kreatorflow.ai
   baseurl_source: declared
   description: The Lip Sync API from kreatorflow-ai — 1 operation(s) for lip sync.
   name: kreatorflow-ai Lip Sync API
+  phrasing_intents:
+  - id: postLipSync
+    intent: Make a photo lip-sync to a voice
+    question: How do I turn a photo and voice into a talking video?
+  phrasing_ops: 1
   slug: kreatorflow-ai-lip-sync-api
 - baseURL: https://kreatorflow.ai
   baseurl_source: declared
   description: The MCP API from kreatorflow-ai — 1 operation(s) for mcp.
   name: kreatorflow-ai MCP API
+  phrasing_intents:
+  - id: postMcp
+    intent: Send JSON-RPC messages to the MCP server
+    question: How do I initialize an agent session over MCP?
+  phrasing_ops: 1
   slug: kreatorflow-ai-mcp-api
 - baseURL: https://kreatorflow.ai
   baseurl_source: declared
   conformant_ops: 0
   description: The Models API from kreatorflow-ai — 1 operation(s) for models.
   name: kreatorflow-ai Models API
+  phrasing_intents:
+  - id: getModels
+    intent: Discover model aliases and limits
+    question: What model aliases and limits does the API support?
+  phrasing_ops: 1
   slug: kreatorflow-ai-models-api
 - baseURL: https://kreatorflow.ai
   baseurl_source: declared
   description: The Uploads API from kreatorflow-ai — 4 operation(s) for uploads.
   name: kreatorflow-ai Uploads API
+  phrasing_intents:
+  - id: postUploads
+    intent: Create an upload_id for an image, video or audio file
+    question: How do I get an upload_id to upload an image, video or audio file?
+  - id: putUploads
+    intent: Upload small reference bytes through the legacy proxy
+    question: How do I upload small reference bytes under 4.5MB through the legacy proxy?
+  - id: postUploadsComplete
+    intent: Finalize an upload after PUTting its bytes
+    question: How do I activate an upload after I PUT its bytes to the direct URL?
+  - id: deleteUploadsByUploadId
+    intent: Delete an owned upload and free its bytes
+    question: How do I delete an upload I own and free its storage bytes?
+  - id: getStorage
+    intent: Read developer-API storage usage
+    question: How much developer-API storage have I used?
+  phrasing_ops: 5
   slug: kreatorflow-ai-uploads-api
 - baseURL: https://kreatorflow.ai
   baseurl_source: declared
   description: The Video API from kreatorflow-ai — 4 operation(s) for video.
   name: kreatorflow-ai Video API
+  phrasing_intents:
+  - id: postVideos
+    intent: Generate a video from a prompt
+    question: How do I generate a video from a text prompt?
+  - id: postVideoEdits
+    intent: Edit a video with transform, restyle or extend
+    question: How do I transform an uploaded video with a prompt?
+  - id: postVideosEdit
+    intent: Edit a clip by instruction on Wan 3.0
+    question: How do I change a single clip by telling it what to do?
+  - id: postVideosExtend
+    intent: Extend a clip on Wan 3.0
+    question: How do I add new footage before or after a clip?
+  phrasing_ops: 4
   slug: kreatorflow-ai-video-api
 artifact_total: 29
 asyncapis:
@@ -99,6 +183,11 @@ asyncapis:
   name: Kreatorflow Ai Webhooks
   slug: kreatorflow-ai-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/kreatorflow-ai/capabilities/kreatorflow-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/kreatorflow-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/kreatorflow-ai/mcp/kreatorflow-ai-hosted-mcp.yml
   title: ''
@@ -351,8 +440,8 @@ overview: 'kreatorflow-ai publishes 1 API contract, indexed on the [APIs.io](htt
   The kreatorflow-ai catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  kreatorflow-ai''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 31 more developer resources.'
-random_paper: 17
+  kreatorflow-ai''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 32 more developer resources.'
+random_paper: 19
 rate_limits:
 - limit_count: 21
   name: kreatorflow-ai Rate Limits
@@ -372,7 +461,7 @@ rules:
   slug: kreatorflow-ai-rules
 score:
   band: strong
-  composite: 58.6
+  composite: 57.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -387,22 +476,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.31
+    base: 56.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.57
+    uncapped: 57.39
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.2
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 74.6
-    developer_ergonomics: 57.1
+    developer_ergonomics: 51.2
     discoverability: 85.0
     operational_transparency: 45.2
   needs_work:
@@ -427,8 +516,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

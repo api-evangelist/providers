@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.2
-  scored_at: '2026-11-28'
+  score: 37.7
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - baseURL: https://api.validere.io/app
@@ -645,7 +647,7 @@ overview: 'Validere publishes 2 API contracts, indexed on the [APIs.io](https://
 
 
   Validere''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, and 26 more developer resources.'
-random_paper: 12
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -661,7 +663,7 @@ rules:
   slug: validere-rules
 score:
   band: developing
-  composite: 49.2
+  composite: 49.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -676,9 +678,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 46.74
+    base: 46.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.22
+    uncapped: 49.0
   coverage:
     artifact_dirs: 31
     catalog_earned: 41.5
@@ -686,12 +688,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
     contract_quality: 52.7
-    developer_ergonomics: 49.4
+    developer_ergonomics: 48.3
     discoverability: 73.2
     operational_transparency: 4.8
   previous_composite: 49.2
@@ -710,8 +712,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 19.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

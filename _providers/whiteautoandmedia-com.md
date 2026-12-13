@@ -1,0 +1,247 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: self
+    auth_clarity: false
+    cli: na
+    consent_identity: signal
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: true
+    mcp_server: platform
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 22.7
+  scored_at: '2026-12-12'
+api_count: 2
+apis:
+- description: API documentation for White Automotive & Media Services, providing guides and resources for GM vehicle electronics upgrades.
+  name: White Automotive & Media Services API
+  slug: white-automotive-media-services-api
+- description: White Automotive & Media Services API as documented publicly. Contract generated from the documentation by API Evangelist (2026-11-28); not the provider's own document.
+  name: White Automotive & Media Services API
+  slug: whiteautoandmedia-com-api
+artifact_total: 7
+common:
+- group: design
+  href: https://artifacts.apis.io/whiteautoandmedia-com/rules/whiteautoandmedia-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/whiteautoandmedia-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/whiteautoandmedia-com/json-ld/whiteautoandmedia-com-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/whiteautoandmedia-com-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/whiteautoandmedia-com/vocabulary/whiteautoandmedia-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/whiteautoandmedia-com-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/whiteautoandmedia-com/data-model/whiteautoandmedia-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/whiteautoandmedia-com-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/whiteautoandmedia-com/conformance/whiteautoandmedia-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/whiteautoandmedia-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/whiteautoandmedia-com/llms/whiteautoandmedia-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/whiteautoandmedia-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/whiteautoandmedia-com/mcp/whiteautoandmedia-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/whiteautoandmedia-com-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/whiteautoandmedia-com/well-known/whiteautoandmedia-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/whiteautoandmedia-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/whiteautoandmedia-com/hosts/whiteautoandmedia-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/whiteautoandmedia-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/whiteautoandmedia-com/vendors/whiteautoandmedia-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/whiteautoandmedia-com-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.whiteautoandmedia.com/privacy-policy/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.whiteautoandmedia.com/guides/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.whiteautoandmedia.com/plug-and-play-vs-outside-setup/
+- group: auth
+  href: https://artifacts.apis.io/whiteautoandmedia-com/security/whiteautoandmedia-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/whiteautoandmedia-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://whiteautoandmedia.com/
+coverage:
+  checked: '2026-11-28'
+  detail: Guides page is a JavaScript‑rendered site with no machine‑readable API spec discovered.
+  evidence:
+  - status: 200
+    url: https://www.whiteautoandmedia.com/guides/
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-11-28'
+description: White Automotive & Media Services provides genuine GM electronics programming and module configuration services. Since 2003, they specialize in in-house bench-validated GM modules, shipping worldwide. Their offerings include VIN-specific programming, OEM upgrades, and support for automotive infotainment and telematics solutions.
+image: https://www.whiteautoandmedia.com/wp-content/uploads/2026/09/white_auto_media_logo_39CE7D-scaled.png
+json_schemas:
+- name: GetWpJsonUcpV1McpResponse
+  property_count: 2
+  slug: whiteautoandmedia-com-get-wp-json-ucp-v1-mcp-response
+jsonld:
+- class_count: 1
+  name: Whiteautoandmedia Com Context
+  property_count: 2
+  slug: whiteautoandmedia-com-context
+layout: provider
+mcp_servers:
+- description: Remote MCP server at www.whiteautoandmedia.com.
+  name: White Automotive & Media Services MCP Server
+  slug: whiteautoandmedia-com-mcp-yml
+modified: '2026-11-28'
+name: White Automotive & Media Services
+nav: Providers
+network: true
+overview: 'White Automotive & Media Services is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Automotive Electronics, GM Parts, Vehicle Upgrades, Fleet Services, and Repair Shop Supplies.
+
+
+  The White Automotive & Media Services catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  White Automotive & Media Services'' developer surface includes documentation, getting-started guide, and 13 more developer resources.'
+random_paper: 13
+rules:
+- authorship: generated
+  effective_rule_count: 69
+  extends:
+  - spectral:oas
+  name: White Automotive & Media Services API Rules
+  rule_count: 28
+  severity_counts:
+    error: 26
+    hint: 0
+    info: 1
+    warn: 1
+  slug: whiteautoandmedia-com-rules
+score:
+  band: emerging
+  composite: 20.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    base: 21.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.15
+  coverage:
+    artifact_dirs: 16
+    catalog_earned: 48.2
+    catalog_earned_first_party: 0.0
+    catalog_gap: 66.9
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.2
+  facets:
+    access_clarity: 8.5
+    contract_governance: 22.0
+    contract_quality: 19.6
+    developer_ergonomics: 20.9
+    discoverability: 76.7
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 19.9
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: platform-generated
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 8.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: White Automotive & Media Services Domain Security
+  slug: whiteautoandmedia-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+slug: whiteautoandmedia-com
+tags:
+- Automotive Electronics
+- GM Parts
+- Vehicle Upgrades
+- Fleet Services
+- Repair Shop Supplies
+website: https://whiteautoandmedia.com/
+---

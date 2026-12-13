@@ -14,10 +14,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-28'
+  score: 3.8
+  scored_at: '2026-12-12'
 api_count: 5
 apis:
 - description: The primary API for integrating with Burp Suite DAST, recommended for all new integrations. Exposes the broadest range of functionality including managing sites, initiating and monitoring scans, retri
@@ -126,6 +128,10 @@ common:
   title: ''
   type: FinOps
   url: finops/portswigger-finops.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/portswigger/agent-wrangler
 created: '2026-06-12'
 description: PortSwigger is the UK-based security research company behind Burp Suite, the industry-standard web and API security testing platform used by penetration testers and enterprise AppSec teams worldwide. The platform is available as Burp Suite Community Edition (free), Burp Suite Professional (manual testing toolkit), and Burp Suite DAST (enterprise dynamic application security testing). Developers can automate and integrate with Burp Suite DAST via a GraphQL API and a REST API, both secured with API key authentication. PortSwigger also provides the Montoya extension API for building custom Burp Suite extensions and an official MCP Server extension that bridges Burp Suite with AI clients such as Claude Desktop.
 finops:
@@ -157,19 +163,19 @@ overview: 'PortSwigger is listed with 5 APIs on the [APIs.io](https://apis.io/) 
   The PortSwigger catalog on APIs.io includes 1 JSON-LD context.
 
 
-  PortSwigger''s developer surface includes documentation, engineering blog, pricing, release notes, and 11 more developer resources.'
+  PortSwigger''s developer surface includes documentation, engineering blog, pricing, release notes, and 12 more developer resources.'
 plans:
 - name: PortSwigger Plans Pricing
   plan_count: 3
   slug: portswigger-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 3
   name: PortSwigger Rate Limits
   slug: portswigger-rate-limits
 score:
   band: emerging
-  composite: 18.7
+  composite: 19.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -178,9 +184,9 @@ score:
       mean: 15.1
       score: 9.8
       weight: 0.15
-    base: 19.47
+    base: 20.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.68
+    uncapped: 19.88
   coverage:
     artifact_dirs: 11
     catalog_earned: 49.0
@@ -188,12 +194,12 @@ score:
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 12.7
-    developer_ergonomics: 11.9
+    developer_ergonomics: 17.9
     discoverability: 62.5
     operational_transparency: 26.2
   jurisdiction:
@@ -209,8 +215,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 9.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

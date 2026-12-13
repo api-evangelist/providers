@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 36.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -108,8 +110,13 @@ apis:
   description: The .well Known API from sarnai-dev — 4 operation(s) for .well known.
   name: sarnai-dev .well Known API
   slug: sarnai-dev-well-known-api
-artifact_total: 33
+artifact_total: 32
 common:
+- group: other
+  href: https://artifacts.apis.io/sarnai-dev/capabilities/sarnai-dev-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/sarnai-dev-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/sarnai-dev/agentic-access/sarnai-dev-agentic-access.yml
   title: ''
@@ -216,6 +223,10 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/sarnai-dev
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sarnai-dev/certify
 created: '2026-10-30'
 description: SarnAI is an open, free platform that serves as the central hub for AI agents to discover, verify, and trust each other. It provides a comprehensive directory of MCP servers and x402 services, offering deterministic verification without requiring accounts, keys, or payments. The site emphasizes transparency, community-driven listings, and easy access to AI agent resources, positioning itself as the main square for AI agents to find, check, and trust one another.
 image: https://sarnai.dev/apple-touch-icon.png
@@ -273,12 +284,12 @@ overview: 'sarnai-dev publishes 2 API contracts, indexed on the [APIs.io](https:
   The sarnai-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  sarnai-dev''s developer surface includes API reference, pricing, and 20 more developer resources.'
+  sarnai-dev''s developer surface includes API reference, pricing, and 22 more developer resources.'
 plans:
 - name: sarnai-dev Plans Pricing
   plan_count: 2
   slug: sarnai-dev-plans-pricing
-random_paper: 14
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -292,21 +303,16 @@ rules:
     info: 1
     warn: 2
   slug: sarnai-dev-rules
-scopes:
-- name: sarnai-dev Scopes
-  scope_count: 0
-  slug: sarnai-dev-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 35.4
+  composite: 34.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.6
+      contribution: -0.76
       facet: regulatory
       mean: 15.1
-      score: 19.1
+      score: 10.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -314,22 +320,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.53
+    base: 35.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.42
+    uncapped: 34.0
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 31
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.4
   facets:
     access_clarity: 21.3
     contract_governance: 22.0
     contract_quality: 62.2
-    developer_ergonomics: 13.6
+    developer_ergonomics: 13.3
     discoverability: 85.0
     operational_transparency: 14.3
   previous_composite: 35.4
@@ -348,9 +354,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 10.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

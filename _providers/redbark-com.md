@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -94,6 +96,11 @@ apis:
   slug: redbark-com-transactions-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/redbark-com/capabilities/redbark-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/redbark-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/redbark-com/agentic-access/redbark-com-agentic-access.yml
   title: ''
@@ -221,7 +228,7 @@ overview: 'Redbark publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Redbark catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Redbark''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, and 20 more developer resources.'
+  Redbark''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, and 21 more developer resources.'
 random_paper: 3
 rules:
 - authorship: generated
@@ -238,7 +245,7 @@ rules:
   slug: redbark-com-rules
 score:
   band: developing
-  composite: 41.0
+  composite: 40.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -247,23 +254,25 @@ score:
       mean: 20.4
       score: 28.3
       weight: 0.15
-    base: 39.78
+    base: 39.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.96
+    uncapped: 40.76
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.2
   facets:
     access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 45.7
-    developer_ergonomics: 40.5
+    developer_ergonomics: 39.5
     discoverability: 64.3
     operational_transparency: 14.3
+  previous_composite: 41.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -279,8 +288,9 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 28.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

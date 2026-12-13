@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,10 +43,15 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 3
 common:
+- group: other
+  href: https://artifacts.apis.io/aante/hosts/aante-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/aante-hosts.yml
 - group: auth
   href: https://artifacts.apis.io/aante/security/aante-domain-security.yml
   title: ''
@@ -70,11 +77,6 @@ common:
   title: ''
   type: SignUp
   url: https://ant-fa.com/login
-- group: agent
-  href: https://artifacts.apis.io/aante/llms/aante-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/aante-llms.txt
 - group: commercial
   href: https://artifacts.apis.io/aante/plans/aante-plans-pricing.yml
   title: ''
@@ -106,8 +108,8 @@ common:
   type: DataLicense
   url: data-license/aante-data-license.yml
 coverage:
-  checked: '2026-09-05'
-  detail: Aante sells factory-automation components through a Chinese-language Nuxt storefront at ant-fa.com and ships no developer surface at all — /openapi.json, /swagger.json and /llms.txt return 404, /graphql, /api-docs, /docs and every /.well-known/ path return the site's 31KB single-page-application HTML shell with HTTP 200, and api./open./developer./ docs./gateway.ant-fa.com are all NXDOMAIN.
+  checked: '2026-12-06'
+  detail: Aante provides only a storefront with no public API documentation or contracts.
   evidence:
   - status: 404
     url: https://ant-fa.com/openapi.json
@@ -140,14 +142,14 @@ plans:
 - name: Aante Plans Pricing
   plan_count: 0
   slug: aante-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Aante Rate Limits
   slug: aante-rate-limits
 score:
   band: emerging
-  composite: 11.2
+  composite: 11.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -156,22 +158,22 @@ score:
       mean: 15.1
       score: 5.9
       weight: 0.15
-    base: 12.54
+    base: 12.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.16
+    uncapped: 11.14
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 18
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 48.2
     operational_transparency: 0.0
   jurisdiction:
@@ -182,25 +184,27 @@ score:
     regions:
     - greater-china
   previous_composite: 11.2
-  provenance: null
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/aante/aante-2026-12-08T090808.png
 security:
 - kind: domain-security
   name: Aante Domain Security
   slug: aante-domain-security
-  summary_line: TLSv1.2 · DMARC
+  summary_line: DMARC
 slug: aante
 tags:
 - Company

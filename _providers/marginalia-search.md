@@ -41,11 +41,10 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -119,6 +118,14 @@ common:
   title: ''
   type: Contact
   url: mailto:contact@marginalia-search.com
+coverage:
+  checked: '2026-12-10'
+  detail: OpenAPI spec at https://api.polar.sh/openapi.json returned 405 Method Not Allowed, and ownership could not be verified.
+  evidence:
+  - status: 405
+    url: https://api.polar.sh/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2025-02-06'
 description: Marginalia Search is an independent search engine focused on non-commercial content. Its API is accessible through api2.marginalia-search.com (current) and the legacy api.marginalia.nu / api.marginalia-search.com endpoints, and allows developers to perform web searches against the Marginalia index.
 finops:
@@ -135,7 +142,7 @@ modified: '2026-09-16'
 name: Marginalia Search
 nav: Providers
 network: true
-overview: 'Marginalia Search publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Filters API, and 1 more. Tagged areas include Open Source, Search, and Web Search.
+overview: 'Marginalia Search publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Filters API, and 1 more. Tagged areas include Open Source, Search, and Web Search.
 
 
   The Marginalia Search catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -146,7 +153,7 @@ plans:
 - name: Marginalia Search Plans Pricing
   plan_count: 3
   slug: marginalia-search-plans-pricing
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: Marginalia Search Rate Limits
@@ -165,8 +172,8 @@ rules:
     warn: 1
   slug: marginalia-search-rules
 score:
-  band: thin
-  composite: 26.4
+  band: emerging
+  composite: 24.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -181,9 +188,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 28.45
+    base: 26.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.36
+    uncapped: 24.76
   coverage:
     artifact_dirs: 14
     catalog_earned: 42.5
@@ -195,11 +202,11 @@ score:
   facets:
     access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 56.0
+    contract_quality: 49.6
     developer_ergonomics: 21.4
     discoverability: 57.1
     operational_transparency: 11.9
-  previous_composite: 26.4
+  previous_composite: 24.8
   provenance:
     agentic_access: derived
     contracts:
@@ -213,8 +220,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

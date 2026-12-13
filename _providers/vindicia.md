@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: REST API for subscription management and recurring billing — accounts, subscriptions, campaigns, tokens/virtual currency, and payment operations.
@@ -157,10 +159,10 @@ overview: 'Vindicia is listed with 2 APIs on the [APIs.io](https://apis.io/) net
 
 
   Vindicia''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, signup flow, authentication, and 12 more developer resources.'
-random_paper: 7
+random_paper: 27
 score:
-  band: thin
-  composite: 32.5
+  band: emerging
+  composite: 25.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -169,9 +171,9 @@ score:
       mean: 19.5
       score: 5.4
       weight: 0.15
-    base: 34.57
+    base: 27.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.46
+    uncapped: 25.64
   coverage:
     artifact_dirs: 13
     catalog_earned: 37.0
@@ -179,12 +181,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -6.9
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 39.0
-    developer_ergonomics: 64.3
+    developer_ergonomics: 30.2
     discoverability: 73.2
     operational_transparency: 35.7
   previous_composite: 32.5
@@ -195,9 +197,9 @@ score:
     regime: Payments
     regime_id: payments
     score: 5.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

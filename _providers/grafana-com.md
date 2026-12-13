@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 218
   human_in_the_loop: 37
@@ -1525,6 +1527,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/grafana-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/grafana/xk6-subcommand-agent
 created: '2026-05-25T00:00:00.000Z'
 description: Grafana Labs builds the open and composable observability stack used by millions of engineers to visualize, query, alert on, and explore their metrics, logs, traces, and profiles. The flagship Grafana OSS dashboarding platform is paired with Grafana Loki (logs), Grafana Mimir (Prometheus-compatible metrics), Grafana Tempo (distributed traces), and Grafana Pyroscope (continuous profiling) — all under the LGTM stack. Grafana Cloud delivers the entire portfolio as a managed SaaS with a generous free tier, while Grafana Enterprise extends self-managed deployments with premium plugins, reporting, RBAC, LBAC, and caching. The ecosystem extends to Grafana k6 (load testing), Grafana Alloy (OpenTelemetry-native collector), Grafana Beyla (eBPF auto-instrumentation), Grafana Faro (frontend observability), Grafana OnCall (incident response), and Synthetic Monitoring. A canonical OpenAPI specification at public/api-merged.json powers the official Go client, the Terraform provider, the Grafana
   Operator, and a deep dashboards-as-code toolchain (Foundation SDK, Grafonnet, Grizzly, Scenes).
@@ -1588,12 +1594,12 @@ overview: 'Grafana publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Grafana catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Grafana''s developer surface includes changelog, authentication, getting-started guide, developer portal, documentation, tooling, pricing, and 91 more developer resources.'
+  Grafana''s developer surface includes changelog, authentication, getting-started guide, developer portal, documentation, tooling, pricing, and 92 more developer resources.'
 plans:
 - name: Grafana Plans Pricing
   plan_count: 5
   slug: grafana-com-plans-pricing
-random_paper: 18
+random_paper: 20
 rate_limits:
 - limit_count: 7
   name: Grafana Rate Limits
@@ -1613,7 +1619,7 @@ rules:
   slug: grafana-com-rules
 score:
   band: strong
-  composite: 65.8
+  composite: 64.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1628,9 +1634,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 60.19
+    base: 58.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.84
+    uncapped: 64.48
   coverage:
     artifact_dirs: 35
     catalog_earned: 46.8
@@ -1638,22 +1644,22 @@ score:
     catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.7
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 51.7
-    developer_ergonomics: 75.6
+    contract_quality: 57.0
+    developer_ergonomics: 62.2
     discoverability: 76.8
     operational_transparency: 50.0
-  previous_composite: 65.8
+  previous_composite: 67.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 41
     mcp: derived
     skills: derived
@@ -1663,8 +1669,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

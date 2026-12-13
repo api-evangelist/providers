@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Capital Company API as documented publicly: 4 operations. Contract generated from the documentation by API Evangelist (2026-11-04); not the provider''s own document.'
@@ -49,6 +51,11 @@ apis:
   slug: capitalcompany-ai-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/capitalcompany-ai/capabilities/capitalcompany-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/capitalcompany-ai-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/capitalcompany-ai/plans/capitalcompany-ai-plans-pricing.yml
   title: ''
@@ -207,12 +214,12 @@ overview: 'Capital Company is listed with 1 API on the [APIs.io](https://apis.io
   The Capital Company catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Capital Company''s developer surface includes documentation, pricing, engineering blog, and 22 more developer resources.'
+  Capital Company''s developer surface includes documentation, pricing, engineering blog, and 23 more developer resources.'
 plans:
 - name: Capital Company Plans Pricing
   plan_count: 4
   slug: capitalcompany-ai-plans-pricing
-random_paper: 24
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 71
@@ -237,11 +244,11 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 33.93
+    base: 33.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.23
+    uncapped: 36.17
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 63.8
     catalog_earned_first_party: 12.0
     catalog_gap: 51.3
@@ -252,7 +259,7 @@ score:
     access_clarity: 74.5
     contract_governance: 22.0
     contract_quality: 21.1
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 75.0
     operational_transparency: 9.5
   previous_composite: 36.2
@@ -269,13 +276,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/capitalcompany-ai/capitalcompany-ai-2026-12-08T195339.png
 security:
 - kind: domain-security
   name: Capital Company Domain Security

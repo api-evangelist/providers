@@ -86,7 +86,7 @@ name: Drain Prices
 nav: Providers
 network: true
 overview: Drain Prices is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Plumbing, Home Services, United Kingdom, Pricing, and Drainage.
-random_paper: 6
+random_paper: 16
 security:
 - kind: domain-security
   name: Drain Prices Domain Security

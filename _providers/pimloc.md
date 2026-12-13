@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-28'
+  score: 28.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -60,21 +62,89 @@ apis:
   baseurl_source: declared
   description: Account information
   name: Pimloc Account API
+  phrasing_intents:
+  - id: fetchAccount
+    intent: Get my account and remaining minutes
+    question: How many processing minutes are left on my account?
+  phrasing_ops: 1
   slug: pimloc-account-api
 - baseURL: https://app.secureredact.co.uk
   baseurl_source: declared
   description: Token exchange and user session
   name: Pimloc Authentication API
+  phrasing_intents:
+  - id: fetchToken
+    intent: Exchange credentials for an access token
+    question: How do I get a short-lived JWT to call the rest of the API?
+  - id: createUser
+    intent: Add a user to the platform
+    question: How do I add a new user to Secure Redact?
+  - id: loginUser
+    intent: Log a user into the platform
+    question: How do I log a user into Secure Redact?
+  phrasing_ops: 3
   slug: pimloc-authentication-api
 - baseURL: https://app.secureredact.co.uk
   baseurl_source: declared
   description: Upload, redact, download and manage media
   name: Pimloc Media API
+  phrasing_intents:
+  - id: listMedia
+    intent: List uploaded media
+    question: Which videos and images have I uploaded to Secure Redact?
+  - id: uploadMedia
+    intent: Upload media for redaction
+    question: How do I upload a video so Secure Redact can redact faces and license plates?
+  - id: fetchMediaInfo
+    intent: Check a media item's status
+    question: Is my uploaded video still being detected or has it completed?
+  - id: deleteMedia
+    intent: Delete uploaded media
+    question: How do I permanently remove a video from Secure Redact servers?
+  - id: redactMedia
+    intent: Trigger redaction of a media item
+    question: How do I start redacting a video that's already been detected?
+  - id: downloadMedia
+    intent: Download completed redacted media
+    question: Where do I download the redacted video once it's finished?
+  - id: fetchMediaAudit
+    intent: Get the audit log for media
+    question: Who changed a media item and when?
+  - id: downloadMediaTranscript
+    intent: Download a media transcript
+    question: Can I download the transcript of a video I uploaded?
+  phrasing_ops: 9
   slug: pimloc-media-api
 - baseURL: https://app.secureredact.co.uk
   baseurl_source: declared
   description: Enterprise project and user management
   name: Pimloc Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List redaction projects
+    question: Which redaction projects do I have access to?
+  - id: createProject
+    intent: Create a redaction project
+    question: How do I start a new redaction project?
+  - id: deleteProject
+    intent: Delete a redaction project
+    question: Can I delete a redaction project?
+  - id: listProjectMedia
+    intent: List media in a redaction project
+    question: Which videos and images are in a redaction project?
+  - id: fetchProjectAudit
+    intent: Get a redaction project's audit log
+    question: Who changed a redaction project and when?
+  - id: listProjectUsers
+    intent: List users of a redaction project
+    question: Which users have access to a redaction project?
+  - id: addUserToProject
+    intent: Add a user to a redaction project
+    question: How do I invite someone to a redaction project?
+  - id: removeUserFromProject
+    intent: Remove a user from a redaction project
+    question: Can I take away a user's access to a redaction project?
+  phrasing_ops: 9
   slug: pimloc-projects-api
 - baseURL: https://app.secureredact.co.uk
   baseurl_source: declared
@@ -306,7 +376,7 @@ plans:
 - name: Pimloc Price Estimates
   plan_count: 0
   slug: pimloc-price-estimates
-random_paper: 20
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -322,7 +392,7 @@ rules:
   slug: pimloc-rules
 score:
   band: strong
-  composite: 59.8
+  composite: 59.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -337,9 +407,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.5
+    base: 59.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.8
+    uncapped: 59.46
   coverage:
     artifact_dirs: 37
     catalog_earned: 56.5
@@ -347,12 +417,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
     contract_quality: 64.0
-    developer_ergonomics: 73.2
+    developer_ergonomics: 71.5
     discoverability: 73.2
     operational_transparency: 11.9
   jurisdiction:
@@ -377,8 +447,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

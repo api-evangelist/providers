@@ -18,16 +18,17 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-28'
+  score: 28.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 64
   human_in_the_loop: 2
@@ -53,11 +55,8 @@ agentic_access:
   operation_count: 111
   slug: openprovider-agentic-access
   summary_line: 111 operations · 64 acting · 2 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
-- description: The Openprovider Reseller API provides programmatic access to domain registration and management, DNS, SSL certificate provisioning, hosting products, and customer/billing operations across the Openpr
-  name: Openprovider API
-  slug: openprovider-api
 - baseURL: https://api.openprovider.eu/v1beta
   baseurl_source: declared
   description: The ApproverEmail API from Openprovider — 1 operation(s) for approveremail.
@@ -218,17 +217,42 @@ apis:
   description: The ZoneService API from Openprovider — 2 operation(s) for zoneservice.
   name: Openprovider ZoneService API
   slug: openprovider-zoneservice-api
-- baseURL: https://api.openprovider.eu/v1beta
+- baseURL: https://api.openprovider.eu
   baseurl_source: declared
-  description: The Additional Data API from Openprovider — 1 operation(s) for additional data.
+  description: The MailcowAlias API from Openprovider, for mailcowalias.
+  name: Openprovider Mailcow Alias API
+  slug: openprovider-mailcowalias-api
+- baseURL: https://api.openprovider.eu
+  baseurl_source: declared
+  description: The MailcowDkim API from Openprovider, for mailcowdkim.
+  name: Openprovider Mailcow Dkim API
+  slug: openprovider-mailcowdkim-api
+- baseURL: https://api.openprovider.eu
+  baseurl_source: declared
+  description: The MailcowDomain API from Openprovider, for mailcowdomain.
+  name: Openprovider Mailcow Domain API
+  slug: openprovider-mailcowdomain-api
+- baseURL: https://api.openprovider.eu
+  baseurl_source: declared
+  description: The MailcowMailbox API from Openprovider, for mailcowmailbox.
+  name: Openprovider Mailcow Mailbox API
+  slug: openprovider-mailcowmailbox-api
+- baseURL: https://api.openprovider.eu
+  baseurl_source: declared
+  description: The MailcowOrder API from Openprovider, for mailcoworder.
+  name: Openprovider Mailcow Order API
+  slug: openprovider-mailcoworder-api
+- baseURL: https://api.openprovider.eu
+  baseurl_source: declared
+  description: The Additional Data API from Openprovider, for additional data.
   name: Openprovider Additional Data API
   slug: openprovider-additional-data-api
-- baseURL: https://api.openprovider.eu/v1beta
+- baseURL: https://api.openprovider.eu
   baseurl_source: declared
-  description: The Email Verification API from Openprovider — 3 operation(s) for email verification.
+  description: The Email Verification API from Openprovider, for email verification.
   name: Openprovider Email Verification API
   slug: openprovider-email-verification-api
-artifact_total: 79
+artifact_total: 223
 collections:
 - collection_type: open
   name: REST AdditionalData API
@@ -336,6 +360,104 @@ collections:
   name: REST API
   slug: open-openprovider
 common:
+- group: agent
+  href: https://artifacts.apis.io/openprovider/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/openprovider/rules/openprovider-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/openprovider-rules.yml
+- group: design
+  href: https://artifacts.apis.io/openprovider/json-ld/openprovider-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/openprovider-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/openprovider/vocabulary/openprovider-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/openprovider-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/openprovider/data-model/openprovider-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/openprovider-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/openprovider/errors/openprovider-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/openprovider-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/openprovider/conformance/openprovider-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/openprovider-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/openprovider/llms/openprovider-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/openprovider-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/openprovider/well-known/openprovider-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/openprovider-security.txt
+- group: auth
+  href: https://artifacts.apis.io/openprovider/well-known/openprovider-cp-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/openprovider-cp-security.txt
+- group: agent
+  href: https://artifacts.apis.io/openprovider/well-known/openprovider-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/openprovider-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/openprovider/hosts/openprovider-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/openprovider-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/openprovider/integrations/openprovider-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/openprovider-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/openprovider/vendors/openprovider-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/openprovider-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.openprovider.com/legal/terms-conditions
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.openprovider.com/products/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.openprovider.com/legal/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.openprovider.com/media
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.openprovider.com/domains/tlds/team
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://api.openprovider.eu/v1/auth/login
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.openprovider.com/get-started.html
 - group: operate
   href: https://artifacts.apis.io/openprovider/rate-limits/openprovider-rate-limits.yml
   title: ''
@@ -413,7 +535,7 @@ common:
   type: Blog
   url: https://www.openprovider.com/blog
 created: '2025-02-09'
-description: 'Openprovider is a wholesaler of Internet services and products with a unique platform from which you can find and manage all the products you need: domains, new gTLDs, SSL certificates, licenses for Plesk and Virtuozzo, spam filters, and more.'
+description: Openprovider is an ICANN‑accredited domain registrar and reseller platform offering a comprehensive suite of internet services. Through its cloud‑based portal, businesses can register and manage domain names, access new generic top‑level domains, obtain SSL certificates, and integrate licensing for platforms such as Plesk and Virtuozzo. The company also provides spam‑filtering solutions and other digital identity tools, positioning itself as a trusted partner for domain‑related infrastructure and online brand protection.
 finops:
 - has_sources: true
   method: derived
@@ -423,18 +545,429 @@ finops:
   slug: openprovider-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/openprovider.png
+json_schemas:
+- name: GetAdditionalDataResponse
+  property_count: 5
+  slug: openprovider-additional-data-get-additional-data-response
+- name: AddTimeLimitedAliasResponse
+  property_count: 4
+  slug: openprovider-alias-add-time-limited-alias-response
+- name: DeleteAliasResponse
+  property_count: 5
+  slug: openprovider-alias-delete-alias-response
+- name: EditAliasResponse
+  property_count: 5
+  slug: openprovider-alias-edit-alias-response
+- name: GetAliasResponse
+  property_count: 5
+  slug: openprovider-alias-get-alias-response
+- name: GetTimeLimitedAliasResponse
+  property_count: 5
+  slug: openprovider-alias-get-time-limited-alias-response
+- name: ListAliasResponse
+  property_count: 5
+  slug: openprovider-alias-list-alias-response
+- name: ListApproverEmailsResponse
+  property_count: 5
+  slug: openprovider-approveremail-list-approver-emails-response
+- name: ResendApproverEmailRequest
+  property_count: 1
+  slug: openprovider-approveremail-resend-approver-email-request
+- name: ResendApproverEmailResponse
+  property_count: 5
+  slug: openprovider-approveremail-resend-approver-email-response
+- name: UpdateApproverEmailAddressRequest
+  property_count: 2
+  slug: openprovider-approveremail-update-approver-email-address-request
+- name: UpdateApproverEmailAddressResponse
+  property_count: 5
+  slug: openprovider-approveremail-update-approver-email-address-response
+- name: LoginRequest
+  property_count: 3
+  slug: openprovider-auth-login-request
+- name: LoginResponse
+  property_count: 5
+  slug: openprovider-auth-login-response
+- name: GetAuthCodeResponse
+  property_count: 5
+  slug: openprovider-authcode-get-auth-code-response
+- name: ResetAuthCodeRequest
+  property_count: 4
+  slug: openprovider-authcode-reset-auth-code-request
+- name: ResetAuthCodeResponse
+  property_count: 5
+  slug: openprovider-authcode-reset-auth-code-response
+- name: CreateContactRequest
+  property_count: 16
+  slug: openprovider-contact-create-contact-request
+- name: CreateContactResponse
+  property_count: 5
+  slug: openprovider-contact-create-contact-response
+- name: DeleteContactResponse
+  property_count: 5
+  slug: openprovider-contact-delete-contact-response
+- name: GetContactResponse
+  property_count: 5
+  slug: openprovider-contact-get-contact-response
+- name: ListContactsResponse
+  property_count: 5
+  slug: openprovider-contact-list-contacts-response
+- name: UpdateContactRequest
+  property_count: 20
+  slug: openprovider-contact-update-contact-request
+- name: CreateCsrRequest
+  property_count: 11
+  slug: openprovider-csr-create-csr-request
+- name: CreateCsrResponse
+  property_count: 5
+  slug: openprovider-csr-create-csr-response
+- name: DecodeCsrRequest
+  property_count: 1
+  slug: openprovider-csr-decode-csr-request
+- name: DecodeCsrResponse
+  property_count: 5
+  slug: openprovider-csr-decode-csr-response
+- name: CreateCustomerRequest
+  property_count: 12
+  slug: openprovider-customer-create-customer-request
+- name: CreateCustomerResponse
+  property_count: 5
+  slug: openprovider-customer-create-customer-response
+- name: DeleteCustomerResponse
+  property_count: 5
+  slug: openprovider-customer-delete-customer-response
+- name: GetCustomerResponse
+  property_count: 5
+  slug: openprovider-customer-get-customer-response
+- name: GetDataResponse
+  property_count: 5
+  slug: openprovider-customer-get-data-response
+- name: ListCustomersResponse
+  property_count: 5
+  slug: openprovider-customer-list-customers-response
+- name: UpdateCustomerRequest
+  property_count: 11
+  slug: openprovider-customer-update-customer-request
+- name: CreateMailCowDkimRequest
+  property_count: 3
+  slug: openprovider-dkim-create-mail-cow-dkim-request
+- name: CreateMailCowDkimResponse
+  property_count: 5
+  slug: openprovider-dkim-create-mail-cow-dkim-response
+- name: DeleteMailCowDkimResponse
+  property_count: 5
+  slug: openprovider-dkim-delete-mail-cow-dkim-response
+- name: GetMailCowDkimResponse
+  property_count: 5
+  slug: openprovider-dkim-get-mail-cow-dkim-response
+- name: AddDomainRequest
+  property_count: 3
+  slug: openprovider-domain-add-domain-request
+- name: AddDomainResponse
+  property_count: 4
+  slug: openprovider-domain-add-domain-response
+- name: CreateDomainRequest
+  property_count: 30
+  slug: openprovider-domain-create-domain-request
+- name: DeleteDomainResponse
+  property_count: 5
+  slug: openprovider-domain-delete-domain-response
+- name: GetDomainResponse
+  property_count: 5
+  slug: openprovider-domain-get-domain-response
+- name: ListDomainResponse
+  property_count: 5
+  slug: openprovider-domain-list-domain-response
+- name: ListDomainsResponse
+  property_count: 5
+  slug: openprovider-domain-list-domains-response
+- name: CreateTokenRequest
+  property_count: 2
+  slug: openprovider-domain-token-create-token-request
+- name: CreateTokenResponse
+  property_count: 5
+  slug: openprovider-domain-token-create-token-response
+- name: TradeDomainRequest
+  property_count: 17
+  slug: openprovider-domain-trade-domain-request
+- name: TransferDomainRequest
+  property_count: 25
+  slug: openprovider-domain-transfer-domain-request
+- name: UpdateDomainRequest
+  property_count: 27
+  slug: openprovider-domain-update-domain-request
+- name: CreateEmailRequest
+  property_count: 7
+  slug: openprovider-email-create-email-request
+- name: CreateEmailResponse
+  property_count: 5
+  slug: openprovider-email-create-email-response
+- name: DeleteEmailResponse
+  property_count: 5
+  slug: openprovider-email-delete-email-response
+- name: ListDomainVerificationsResponse
+  property_count: 5
+  slug: openprovider-email-list-domain-verifications-response
+- name: ListEmailsResponse
+  property_count: 5
+  slug: openprovider-email-list-emails-response
+- name: RestartEmailVerificationRequest
+  property_count: 3
+  slug: openprovider-email-restart-email-verification-request
+- name: RestartEmailVerificationResponse
+  property_count: 5
+  slug: openprovider-email-restart-email-verification-response
+- name: StartEmailVerificationRequest
+  property_count: 4
+  slug: openprovider-email-start-email-verification-request
+- name: StartEmailVerificationResponse
+  property_count: 5
+  slug: openprovider-email-start-email-verification-response
+- name: UpdateEmailRequest
+  property_count: 8
+  slug: openprovider-email-update-email-request
+- name: UpdateEmailResponse
+  property_count: 5
+  slug: openprovider-email-update-email-response
+- name: Tag
+  property_count: 2
+  slug: openprovider-helperstag-tag
+- name: ListInvoicesResponse
+  property_count: 5
+  slug: openprovider-invoice-list-invoices-response
+- name: CreatePleskLicenseRequest
+  property_count: 8
+  slug: openprovider-license-create-plesk-license-request
+- name: CreateVirtuozzoLicenseRequest
+  property_count: 9
+  slug: openprovider-license-create-virtuozzo-license-request
+- name: CreateVirtuozzoLicenseResponse
+  property_count: 5
+  slug: openprovider-license-create-virtuozzo-license-response
+- name: ListItemsResponse
+  property_count: 5
+  slug: openprovider-license-list-items-response
+- name: UpdatePleskLicenseRequest
+  property_count: 10
+  slug: openprovider-license-update-plesk-license-request
+- name: UpdateVirtuozzoLicenseRequest
+  property_count: 11
+  slug: openprovider-license-update-virtuozzo-license-request
+- name: EditMailboxRequest
+  property_count: 6
+  slug: openprovider-mailbox-edit-mailbox-request
+- name: EditMailboxResponse
+  property_count: 5
+  slug: openprovider-mailbox-edit-mailbox-response
+- name: IncreaseMailboxQuotaRequest
+  property_count: 3
+  slug: openprovider-mailbox-increase-mailbox-quota-request
+- name: IncreaseMailboxQuotaResponse
+  property_count: 5
+  slug: openprovider-mailbox-increase-mailbox-quota-response
+- name: ModifyMailboxNameRequest
+  property_count: 3
+  slug: openprovider-mailbox-modify-mailbox-name-request
+- name: ModifyMailboxNameResponse
+  property_count: 5
+  slug: openprovider-mailbox-modify-mailbox-name-response
+- name: CreateNameserverResponse
+  property_count: 5
+  slug: openprovider-nameserver-create-nameserver-response
+- name: GetNameserverResponse
+  property_count: 5
+  slug: openprovider-nameserver-get-nameserver-response
+- name: ListNameserversResponse
+  property_count: 5
+  slug: openprovider-nameserver-list-nameservers-response
+- name: NameserverBoolResponse
+  property_count: 5
+  slug: openprovider-nameserver-nameserver-bool-response
+- name: Nameserver
+  property_count: 3
+  slug: openprovider-nameserver-nameserver
+- name: CreateGroupRequest
+  property_count: 2
+  slug: openprovider-ns-group-create-group-request
+- name: GetGroupResponse
+  property_count: 5
+  slug: openprovider-ns-group-get-group-response
+- name: ListGroupsResponse
+  property_count: 5
+  slug: openprovider-ns-group-list-groups-response
+- name: UpdateGroupRequest
+  property_count: 2
+  slug: openprovider-ns-group-update-group-request
+- name: AssignMailboxRequest
+  property_count: 6
+  slug: openprovider-order-assign-mailbox-request
+- name: AssignMailboxResponse
+  property_count: 5
+  slug: openprovider-order-assign-mailbox-response
+- name: CreateEasyDmarcResponse
+  property_count: 4
+  slug: openprovider-order-create-easy-dmarc-response
+- name: CreateOrderRequest
+  property_count: 15
+  slug: openprovider-order-create-order-request
+- name: DeleteEasyDmarcResponse
+  property_count: 5
+  slug: openprovider-order-delete-easy-dmarc-response
+- name: GetEasyDmarcResponse
+  property_count: 5
+  slug: openprovider-order-get-easy-dmarc-response
+- name: GetEasyDmarcSsoResponse
+  property_count: 5
+  slug: openprovider-order-get-easy-dmarc-sso-response
+- name: GetMailcowStatisticsResponse
+  property_count: 5
+  slug: openprovider-order-get-mailcow-statistics-response
+- name: GetOrderResponse
+  property_count: 5
+  slug: openprovider-order-get-order-response
+- name: ListEasyDmarcResponse
+  property_count: 5
+  slug: openprovider-order-list-easy-dmarc-response
+- name: ListOrderResponse
+  property_count: 5
+  slug: openprovider-order-list-order-response
+- name: ListOrdersResponse
+  property_count: 5
+  slug: openprovider-order-list-orders-response
+- name: ReissueOrderRequest
+  property_count: 9
+  slug: openprovider-order-reissue-order-request
+- name: ReissueOrderResponse
+  property_count: 5
+  slug: openprovider-order-reissue-order-response
+- name: RetainMailboxResponse
+  property_count: 5
+  slug: openprovider-order-retain-mailbox-response
+- name: RetryEasyDmarcResponse
+  property_count: 4
+  slug: openprovider-order-retry-easy-dmarc-response
+- name: UpdateOrderRequest
+  property_count: 12
+  slug: openprovider-order-update-order-request
+- name: CreateOtpTokenRequest
+  property_count: 1
+  slug: openprovider-otptoken-create-otp-token-request
+- name: CreateOtpTokenResponse
+  property_count: 5
+  slug: openprovider-otptoken-create-otp-token-response
+- name: ListPaymentsResponse
+  property_count: 5
+  slug: openprovider-payment-list-payments-response
+- name: GetPriceResponse
+  property_count: 5
+  slug: openprovider-price-get-price-response
+- name: GetProductResponse
+  property_count: 5
+  slug: openprovider-product-get-product-response
+- name: ListProductsResponse
+  property_count: 5
+  slug: openprovider-product-list-products-response
+- name: ListZoneRecordsResponse
+  property_count: 5
+  slug: openprovider-record-list-zone-records-response
+- name: GetResellerResponse
+  property_count: 5
+  slug: openprovider-reseller-get-reseller-response
+- name: UpdateResellerRequest
+  property_count: 16
+  slug: openprovider-reseller-update-reseller-request
+- name: UpdateResellerResponse
+  property_count: 5
+  slug: openprovider-reseller-update-reseller-response
+- name: BoolResponse
+  property_count: 5
+  slug: openprovider-response-bool-response
+- name: CreateDomainRequest
+  property_count: 5
+  slug: openprovider-se-domain-create-domain-request
+- name: GetDomainResponse
+  property_count: 5
+  slug: openprovider-se-domain-get-domain-response
+- name: UpdateDomainRequest
+  property_count: 5
+  slug: openprovider-se-domain-update-domain-request
+- name: GetSettingsResponse
+  property_count: 5
+  slug: openprovider-settings-get-settings-response
+- name: GenerateLoginURLRequest
+  property_count: 2
+  slug: openprovider-spam-expert-generate-login-urlrequest
+- name: GenerateLoginURLResponse
+  property_count: 5
+  slug: openprovider-spam-expert-generate-login-urlresponse
+- name: GetStatisticsResponse
+  property_count: 5
+  slug: openprovider-statistics-get-statistics-response
+- name: CreateTagResponse
+  property_count: 5
+  slug: openprovider-tag-create-tag-response
+- name: DeleteTagResponse
+  property_count: 5
+  slug: openprovider-tag-delete-tag-response
+- name: ListTagsResponse
+  property_count: 5
+  slug: openprovider-tag-list-tags-response
+- name: CreateTemplateRequest
+  property_count: 3
+  slug: openprovider-template-create-template-request
+- name: CreateTemplateResponse
+  property_count: 5
+  slug: openprovider-template-create-template-response
+- name: GetTemplateResponse
+  property_count: 5
+  slug: openprovider-template-get-template-response
+- name: ListTemplatesResponse
+  property_count: 5
+  slug: openprovider-template-list-templates-response
+- name: TemplateBoolResponse
+  property_count: 5
+  slug: openprovider-template-template-bool-response
+- name: GetTldResponse
+  property_count: 5
+  slug: openprovider-tld-get-tld-response
+- name: ListTldsResponse
+  property_count: 5
+  slug: openprovider-tld-list-tlds-response
+- name: ListTransactionsResponse
+  property_count: 5
+  slug: openprovider-transaction-list-transactions-response
+- name: CreateZoneRequest
+  property_count: 8
+  slug: openprovider-zone-create-zone-request
+- name: GetZoneResponse
+  property_count: 5
+  slug: openprovider-zone-get-zone-response
+- name: ListZonesResponse
+  property_count: 5
+  slug: openprovider-zone-list-zones-response
+- name: UpdateZoneRequest
+  property_count: 9
+  slug: openprovider-zone-update-zone-request
+- name: ZoneBoolResponse
+  property_count: 5
+  slug: openprovider-zone-zone-bool-response
+jsonld:
+- class_count: 120
+  name: Openprovider Context
+  property_count: 306
+  slug: openprovider-context
 layout: provider
 modified: '2026-04-28'
 name: Openprovider
 nav: Providers
 network: true
-overview: 'Openprovider publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including ApproverEmail API, Auth API, AuthCode API, and 32 more. Tagged areas include Domains, DNS, Hosting, Reseller, and SSL Certificates.
+overview: 'Openprovider publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 39 APIs, including ApproverEmail API, Auth API, AuthCode API, and 36 more. Tagged areas include Domains, DNS, Hosting, Reseller, and SSL Certificates.
 
 
-  The Openprovider catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Openprovider catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Openprovider''s developer surface includes pricing, authentication, documentation, support, engineering blog, and 12 more developer resources.'
+  Openprovider''s developer surface includes API reference, pricing, authentication, documentation, support, engineering blog, and 32 more developer resources.'
 plans:
 - name: Openprovider Plans Pricing
   plan_count: 6
@@ -442,34 +975,34 @@ plans:
 - name: Openprovider Price Estimates
   plan_count: 0
   slug: openprovider-price-estimates
-random_paper: 9
+random_paper: 21
 rate_limits:
 - limit_count: 5
   name: Openprovider Rate Limits
   slug: openprovider-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 94
+  effective_rule_count: 99
   extends:
   - spectral:oas
   name: Openprovider API Rules
-  rule_count: 53
+  rule_count: 58
   severity_counts:
-    error: 44
+    error: 45
     hint: 0
-    info: 1
-    warn: 8
+    info: 4
+    warn: 9
   slug: openprovider-rules
 score:
-  band: developing
-  composite: 44.9
+  band: strong
+  composite: 59.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 17.6
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -477,41 +1010,44 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 42.47
+    base: 54.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.92
+    uncapped: 58.97
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 59.5
+    artifact_dirs: 35
+    catalog_earned: 80.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 55.5
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 14.1
   facets:
-    access_clarity: 51.1
-    contract_governance: 13.6
-    contract_quality: 51.6
-    developer_ergonomics: 38.1
-    discoverability: 73.2
+    access_clarity: 68.1
+    contract_governance: 22.0
+    contract_quality: 74.2
+    developer_ergonomics: 41.3
+    discoverability: 87.5
     operational_transparency: 21.4
   previous_composite: 44.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 34
+      marker_coverage: 100.0
+      total: 39
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 27.8
@@ -529,6 +1065,16 @@ security:
   name: Openprovider Vulnerability Disclosure
   slug: openprovider-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 4
+skills:
+- name: openprovider-create-order
+  slug: openprovider-create-order
+- name: openprovider-create-plesk-license
+  slug: openprovider-create-plesk-license
+- name: openprovider-mailcoworder-create-and-assign
+  slug: openprovider-mailcoworder-create-and-assign
+- name: openprovider-register-domain
+  slug: openprovider-register-domain
 slug: openprovider
 tags:
 - Domains

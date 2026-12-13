@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.7
-  scored_at: '2026-11-28'
+  score: 37.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -95,7 +97,7 @@ apis:
   description: General data upload endpoints.
   name: Climate FieldView Uploads API
   slug: climate-fieldview-uploads-api
-artifact_total: 30
+artifact_total: 36
 collections:
 - collection_type: postman
   name: Climate FieldView Platform Application API
@@ -131,6 +133,73 @@ collections:
   name: Climate FieldView Platform Application Soil Sampling API
   slug: open-climate-fieldview-soil-sampling-api
 common:
+- group: design
+  href: https://artifacts.apis.io/climate-fieldview/rules/climate-fieldview-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/climate-fieldview-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/climate-fieldview/json-ld/climate-fieldview-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/climate-fieldview-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/climate-fieldview/vocabulary/climate-fieldview-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/climate-fieldview-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/climate-fieldview/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/climate-fieldview/data-model/climate-fieldview-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/climate-fieldview-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/climate-fieldview/changelog/climate-fieldview-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/climate-fieldview-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/climate-fieldview/errors/climate-fieldview-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/climate-fieldview-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/climate-fieldview/conformance/climate-fieldview-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/climate-fieldview-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/climate-fieldview/hosts/climate-fieldview-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/climate-fieldview-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/climate-fieldview/integrations/climate-fieldview-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/climate-fieldview-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/climate-fieldview/vendors/climate-fieldview-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/climate-fieldview-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.climate.com/kt
+- group: start
+  title: ''
+  type: SignUp
+  url: https://climate.com/en-ca/create-account.html
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://climate.com/en-us/pricing.html
 - group: commercial
   href: https://artifacts.apis.io/climate-fieldview/plans/climate-fieldview-plans-pricing.yml
   title: ''
@@ -216,11 +285,6 @@ common:
   type: Partners
   url: https://climate.com/partners
 - group: docs
-  href: https://artifacts.apis.io/climate-fieldview/openapi/_original/climate-fieldview-platform-openapi.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/climate-fieldview-platform-openapi.yml
-- group: docs
   href: https://artifacts.apis.io/climate-fieldview/json-schema/climate-fieldview-field-schema.json
   title: ''
   type: JSONSchema
@@ -254,6 +318,14 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/climate-fieldview-ai-preferences.yml
+coverage:
+  checked: '2026-12-08'
+  detail: Provider documentation is public HTML but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found.
+  evidence:
+  - status: 200
+    url: https://dev.fieldview.com/technical-documentation/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2025-03-05'
 description: Climate FieldView is a digital agriculture platform from Bayer (originally developed by The Climate Corporation) that gives growers, agronomists, and agribusiness partners a single view of field-level operations. The platform ingests as-planted, as-applied, and as-harvested data from field equipment, combines it with imagery, weather, and soil layers, and exposes those agronomic datasets through a REST API at api.climate.com. Authentication is via OAuth 2.0 authorization-code grant, and resources include fields, planting and harvest activities, application records, and soil samples.
 finops:
@@ -266,9 +338,24 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/climate-fieldview.png
 json_schemas:
+- name: BoundariesQuery
+  property_count: 1
+  slug: climate-fieldview-boundaries-query
+- name: BoundaryUpload
+  property_count: 1
+  slug: climate-fieldview-boundary-upload
+- name: Export
+  property_count: 2
+  slug: climate-fieldview-export
 - name: Climate FieldView Field
   property_count: 11
   slug: climate-fieldview-field
+- name: Upload
+  property_count: 4
+  slug: climate-fieldview-upload
+- name: UploadStatusQuery
+  property_count: 1
+  slug: climate-fieldview-upload-status-query
 jsonld:
 - class_count: 2
   name: Climate Fieldview Context
@@ -285,12 +372,12 @@ overview: 'Climate FieldView publishes 1 API contract, indexed on the [APIs.io](
   The Climate FieldView catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Climate FieldView''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, and 22 more developer resources.'
+  Climate FieldView''s developer surface includes changelog, support, signup flow, pricing, authentication, developer portal, documentation, and 33 more developer resources.'
 plans:
 - name: Climate FieldView Plans Pricing
   plan_count: 3
   slug: climate-fieldview-plans-pricing
-random_paper: 23
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: Climate FieldView Rate Limits
@@ -325,8 +412,8 @@ scopes:
   slug: climate-fieldview-scopes
   summary_line: 5 scopes · authorizationCode
 score:
-  band: developing
-  composite: 46.6
+  band: strong
+  composite: 54.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -341,41 +428,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.3
+    base: 53.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.59
+    uncapped: 54.81
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 55.5
+    artifact_dirs: 36
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 59.5
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.2
   facets:
-    access_clarity: 31.9
-    contract_governance: 13.6
-    contract_quality: 66.2
-    developer_ergonomics: 53.6
+    access_clarity: 51.1
+    contract_governance: 22.0
+    contract_quality: 75.6
+    developer_ergonomics: 58.7
     discoverability: 66.1
     operational_transparency: 26.2
   previous_composite: 46.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 57.1
-      total: 14
+      marker_coverage: 100.0
+      total: 8
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -388,7 +478,11 @@ security:
 - kind: domain-security
   name: Climate FieldView Domain Security
   slug: climate-fieldview-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: climate-fieldview-upload-file
+  slug: climate-fieldview-upload-file
 slug: climate-fieldview
 tags:
 - Agriculture

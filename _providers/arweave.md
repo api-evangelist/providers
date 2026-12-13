@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: GraphQL API for querying Arweave transaction and block metadata by tags, owner addresses, recipients, block height ranges, and transaction IDs. Supports cursor-based pagination and sorting. Primary en
@@ -108,6 +110,11 @@ collections:
   name: Arweave HTTP Node Wallets API
   slug: open-arweave-wallets-api
 common:
+- group: other
+  href: https://artifacts.apis.io/arweave/capabilities/arweave-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/arweave-capability-edges.yml
 - group: company
   title: ''
   type: Blog
@@ -242,7 +249,7 @@ overview: 'Arweave publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Arweave catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Arweave''s developer surface includes engineering blog, documentation, getting-started guide, and 17 more developer resources.'
+  Arweave''s developer surface includes engineering blog, documentation, getting-started guide, and 18 more developer resources.'
 plans:
 - name: Plans
   plan_count: 3
@@ -266,7 +273,7 @@ rules:
   slug: arweave-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 33.6
+  composite: 31.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -281,39 +288,39 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.84
+    base: 33.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.6
+    uncapped: 31.6
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 70.8
+    artifact_dirs: 20
+    catalog_earned: 66.3
     catalog_earned_first_party: 0.0
-    catalog_gap: 44.3
+    catalog_gap: 48.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.0
   facets:
     access_clarity: 6.4
-    contract_governance: 23.5
-    contract_quality: 68.0
-    developer_ergonomics: 32.9
+    contract_governance: 9.8
+    contract_quality: 67.2
+    developer_ergonomics: 32.1
     discoverability: 66.1
     operational_transparency: 11.9
   previous_composite: 33.6
   provenance:
     contracts:
-      callable: 100.0
+      callable: 0.0
       derived: 0
-      marker_coverage: 45.5
-      total: 11
+      marker_coverage: 100.0
+      total: 5
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.8
-  scored_at: '2026-11-28'
+  score: 61.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 586
   human_in_the_loop: 16
@@ -1141,6 +1143,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/infobip-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/infobip/agentic-development-workflow
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/infobip-community/demystifying-evals-talk
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://infobip.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.infobip.com/.well-known/agent-skills/index.json
 created: '2026-07-25'
 description: 'Infobip is a global communications platform as a service (CPaaS) provider headquartered in Vodnjan, Croatia, and is Croatia''s largest technology company. It sells programmable messaging, voice, video, email and customer engagement APIs on top of direct connections into mobile network operators worldwide, sitting in the aggregator layer of the telecom value chain: it buys and resells carrier connectivity, and it is the developer-facing surface that most businesses actually integrate with rather than the carriers themselves. Its API posture is openly self-serve — a free-trial account, a documentation hub at infobip.com/docs/api, first-party SDKs in six languages, a public Postman workspace, remote MCP servers, and an unauthenticated OpenAPI 3.1 endpoint at https://api.infobip.com/platform/1/openapi that returns the complete specification for all public endpoints and webhooks, plus per-product specifications for 46 products. On the network-API side Infobip is a GSMA Open Gateway
   participant certified for SIM Swap and Number Verification (September 2025) and an Aduna channel partner, and it publishes callable CAMARA endpoints — Number Verification, SIM Swap, Device Location Verification and KYC Match — though CAMARA access itself is sales-gated behind a contact form even while the specification is public.'
@@ -1268,7 +1286,7 @@ overview: 'Infobip publishes 50 API contracts, indexed on the [APIs.io](https://
   The Infobip catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Infobip''s developer surface includes authentication, documentation, API reference, SDKs, signup flow, pricing, changelog, and 129 more developer resources.'
+  Infobip''s developer surface includes authentication, documentation, API reference, SDKs, signup flow, pricing, changelog, and 133 more developer resources.'
 plans:
 - name: Infobip Plans Pricing
   plan_count: 4
@@ -1298,7 +1316,7 @@ scopes:
   summary_line: 159 scopes · clientCredentials/authorizationCode
 score:
   band: exemplar
-  composite: 87.4
+  composite: 87.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1313,9 +1331,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 74.17
+    base: 73.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 87.39
+    uncapped: 87.07
   coverage:
     artifact_dirs: 48
     catalog_earned: 83.8
@@ -1323,12 +1341,12 @@ score:
     catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 97.9
     contract_governance: 35.6
     contract_quality: 79.7
-    developer_ergonomics: 68.5
+    developer_ergonomics: 66.9
     discoverability: 83.3
     operational_transparency: 64.3
   jurisdiction:
@@ -1360,8 +1378,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 72.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

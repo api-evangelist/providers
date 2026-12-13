@@ -4,6 +4,6 @@ layout: provider
 name: bowery-capital
 nav: Providers
 network: true
-random_paper: 13
+random_paper: 15
 slug: bowery-capital
 ---

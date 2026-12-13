@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 9
 apis:
 - description: Aderant provides comprehensive business management software for law firms and professional services organizations. Its API surfaces support matter management, time and billing, financial reporting, bu
@@ -178,7 +180,7 @@ press:
 - date: ''
   title: Roper Technologies strengthens AI leadership with key ...
   url: https://www.ropertech.com/news-releases/news-release-details/roper-technologies-strengthens-ai-leadership-key-executive/
-random_paper: 9
+random_paper: 5
 rate_limits:
 - limit_count: 1
   name: Roper Technologies Rate Limits
@@ -206,9 +208,9 @@ score:
       mean: 16.6
       score: 4.4
       weight: 0.15
-    base: 14.43
+    base: 14.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.6
+    uncapped: 12.56
   coverage:
     artifact_dirs: 15
     catalog_earned: 51.8
@@ -221,7 +223,7 @@ score:
     access_clarity: 4.3
     contract_governance: 23.5
     contract_quality: 7.9
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 62.5
     operational_transparency: 4.8
   previous_composite: 12.6
@@ -232,8 +234,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 4.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

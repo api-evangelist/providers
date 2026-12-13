@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: flavored
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-28'
+  score: 33.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -97,7 +99,10 @@ apis:
   description: Voice catalog and custom voice management
   name: Inworld AI Voices API
   slug: inworld-voices-api
-artifact_total: 25
+- description: Primary public API surface covering Text-to-Speech, Speech-to-Text, Realtime speech-to-speech, and LLM routing.
+  name: Inworld Public API
+  slug: public-openapi
+artifact_total: 35
 collections:
 - collection_type: open
   name: Inworld AI Models API
@@ -121,6 +126,105 @@ collections:
   name: Inworld AI API
   slug: open-inworld
 common:
+- group: start
+  title: ''
+  type: SignUp
+  url: https://platform.inworld.ai/signup
+- group: other
+  href: https://artifacts.apis.io/inworld/vendors/inworld-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/inworld-vendors.yml
+- group: design
+  href: https://artifacts.apis.io/inworld/rules/inworld-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/inworld-rules.yml
+- group: design
+  href: https://artifacts.apis.io/inworld/json-ld/inworld-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/inworld-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/inworld/vocabulary/inworld-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/inworld-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/inworld/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/inworld/data-model/inworld-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/inworld-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/inworld/cli/inworld-cli.yml
+  title: ''
+  type: CLI
+  url: cli/inworld-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/inworld/changelog/inworld-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/inworld-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://inworld.ai/security
+- group: design
+  href: https://artifacts.apis.io/inworld/errors/inworld-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/inworld-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/inworld/conformance/inworld-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/inworld-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/inworld/llms/inworld-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/inworld-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/inworld/well-known/inworld-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/inworld-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/inworld/hosts/inworld-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/inworld-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/inworld/integrations/inworld-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/inworld-integration-edges.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.inworld.ai/
+- group: auth
+  title: ''
+  type: Security
+  url: https://inworld.ai/security
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.inworld.ai/api-reference/introduction
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.inworld.ai/quickstart-tts
+- group: auth
+  href: https://artifacts.apis.io/inworld/security/inworld-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/inworld-vulnerability-disclosure.yml
 - group: company
   title: ''
   type: Blog
@@ -194,8 +298,28 @@ common:
   title: ''
   type: Attestations
   url: compliance/inworld-compliance.yml
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://inworld.ai/pricing
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://inworld.ai/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://inworld.ai/privacy
+- group: operate
+  title: ''
+  type: Support
+  url: https://docs.inworld.ai/portal/support
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://inworld.ai/.well-known/agent-skills/index.json
 created: '2026-05-08'
-description: Inworld AI provides voice and conversational AI building blocks for games and interactive media. Public APIs cover Text-to-Speech, Speech-to-Text, a Realtime speech-to-speech API, and an LLM Router that fronts 220+ third-party models with unified billing.
+description: Inworld AI delivers advanced voice and conversational AI building blocks designed for games, interactive media, and consumer applications. Their platform offers a suite of public APIs including Text-to-Speech, Speech-to-Text, a low‑latency Realtime speech‑to‑speech API, and an LLM Router that provides unified access to over 220 third‑party large language models. Inworld focuses on expressive, real‑time voice generation and transcription, enabling developers to create immersive, AI‑driven characters and experiences across a variety of domains.
 finops:
 - has_sources: true
   method: generated
@@ -205,23 +329,41 @@ finops:
   slug: inworld-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: Router
+  property_count: 3
+  slug: inworld-router
+- name: SynthesizeRequest
+  property_count: 8
+  slug: inworld-synthesize-request
+- name: SynthesizeResponse
+  property_count: 3
+  slug: inworld-synthesize-response
+- name: Voice
+  property_count: 6
+  slug: inworld-voice
+jsonld:
+- class_count: 6
+  name: Inworld Context
+  property_count: 24
+  slug: inworld-context
 layout: provider
 modified: '2026-10-06'
 name: Inworld AI
 nav: Providers
 network: true
-overview: 'Inworld AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Models API, Realtime API, Router API, and 7 more. Tagged areas include Artificial Intelligence, Voice, Characters, Games, and Conversational AI.
+overview: 'Inworld AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Models API, Realtime API, Router API, and 8 more. Tagged areas include Artificial Intelligence, Voice, Characters, Games, and Conversational AI.
 
 
-  The Inworld AI catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Inworld AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Inworld AI''s developer surface includes engineering blog, authentication, documentation, and 13 more developer resources.'
+  Inworld AI''s developer surface includes signup flow, CLI, changelog, API reference, getting-started guide, engineering blog, authentication, and 35 more developer resources.'
 plans:
 - name: Inworld AI Plans Pricing
   plan_count: 5
   slug: inworld-plans-pricing
-random_paper: 13
+random_paper: 11
 rate_limits:
 - limit_count: 4
   name: Inworld AI Rate Limits
@@ -240,15 +382,15 @@ rules:
     warn: 4
   slug: inworld-rules
 score:
-  band: thin
-  composite: 32.2
+  band: strong
+  composite: 59.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.18
+      contribution: 2.22
       facet: regulatory
       mean: 17.9
-      score: 10.0
+      score: 32.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -256,41 +398,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.11
+    base: 58.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.22
+    uncapped: 59.93
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 47.5
+    artifact_dirs: 34
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 27.7
   facets:
-    access_clarity: 25.5
-    contract_governance: 13.6
-    contract_quality: 55.0
-    developer_ergonomics: 23.8
-    discoverability: 73.2
-    operational_transparency: 11.9
+    access_clarity: 59.6
+    contract_governance: 22.0
+    contract_quality: 69.8
+    developer_ergonomics: 57.6
+    discoverability: 83.9
+    operational_transparency: 50.0
   previous_composite: 32.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 32.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -304,10 +449,22 @@ security:
   name: Inworld AI Domain Security
   slug: inworld-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Inworld AI Vulnerability Disclosure
+  slug: inworld-vulnerability-disclosure
+  summary_line: no policy recorded
 - kind: trust-center
   name: Inworld AI Trust Center
   slug: inworld-trust-center
   summary_line: SOC 2, HIPAA, GDPR
+skill_count: 3
+skills:
+- name: inworld-design-and-publish-voice
+  slug: inworld-design-and-publish-voice
+- name: inworld-router-crud
+  slug: inworld-router-crud
+- name: inworld-tts-synthesis
+  slug: inworld-tts-synthesis
 slug: inworld
 tags:
 - Artificial Intelligence

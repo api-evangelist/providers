@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The Wonolo API V2 is a RESTful, JSON-only integration API for the Wonolo on-demand staffing platform. It performs CRUD operations against platform resources — Users (both Workers/Wonoloers and Employe
@@ -137,7 +139,7 @@ overview: 'Wonolo is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   Wonolo''s developer surface includes engineering blog, support, and 12 more developer resources.'
-random_paper: 20
+random_paper: 26
 score:
   band: emerging
   composite: 20.8
@@ -149,9 +151,9 @@ score:
       mean: 18.8
       score: 18.6
       weight: 0.15
-    base: 20.88
+    base: 20.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.85
+    uncapped: 20.77
   coverage:
     artifact_dirs: 14
     catalog_earned: 37.0
@@ -164,7 +166,7 @@ score:
     access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 66.1
     operational_transparency: 4.8
   jurisdiction:
@@ -183,8 +185,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

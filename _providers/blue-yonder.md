@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-28'
+  score: 26.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -81,7 +83,7 @@ apis:
   description: Warehouse task management
   name: blue-yonder Tasks API
   slug: blue-yonder-tasks-api
-artifact_total: 22
+artifact_total: 33
 collections:
 - collection_type: open
   name: Blue Yonder Warehouse Management Inventory API
@@ -99,6 +101,95 @@ collections:
   name: Blue Yonder Warehouse Management API
   slug: open-blue-yonder-warehouse-management
 common:
+- group: agent
+  href: https://artifacts.apis.io/blue-yonder/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: agent
+  href: https://artifacts.apis.io/blue-yonder/well-known/blue-yonder-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/blue-yonder-well-known.yml
+- group: design
+  href: https://artifacts.apis.io/blue-yonder/rules/blue-yonder-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/blue-yonder-rules.yml
+- group: design
+  href: https://artifacts.apis.io/blue-yonder/rules/blue-yonder-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/blue-yonder-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/blue-yonder/json-ld/blue-yonder-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/blue-yonder-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/blue-yonder/vocabulary/blue-yonder-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/blue-yonder-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/blue-yonder/data-model/blue-yonder-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/blue-yonder-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/blue-yonder/errors/blue-yonder-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/blue-yonder-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/blue-yonder/conformance/blue-yonder-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/blue-yonder-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/blue-yonder/llms/blue-yonder-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/blue-yonder-llms.txt
+- group: other
+  href: https://artifacts.apis.io/blue-yonder/hosts/blue-yonder-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/blue-yonder-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/blue-yonder/integrations/blue-yonder-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/blue-yonder-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/blue-yonder/vendors/blue-yonder-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/blue-yonder-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://blueyonder.com/terms-of-use
+- group: auth
+  title: ''
+  type: Security
+  url: https://blueyonder.com/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://blueyonder.com/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://blueyonder.com/media
+- group: start
+  title: ''
+  type: Login
+  url: https://success.blueyonder.com/s/login/?language=en_US&startURL=%2Fs%2F
+- group: other
+  title: ''
+  type: Leadership
+  url: https://blueyonder.com/about/leadership
 - group: commercial
   href: https://artifacts.apis.io/blue-yonder/plans/blue-yonder-plans-pricing.yml
   title: ''
@@ -183,7 +274,15 @@ common:
   title: ''
   type: JSONLDContext
   url: https://raw.githubusercontent.com/api-evangelist/blue-yonder/refs/heads/main/json-ld/blue-yonder-context.jsonld
-description: Transforming supply chains through an end-to-end platform for planning, execution, commerce and returns.
+coverage:
+  checked: '2026-12-07'
+  detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract could be found despite probing API hosts and documentation pages.
+  evidence:
+  - status: 0
+    url: https://api.blueyonder.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+description: Blue Yonder provides a comprehensive, AI‑driven supply chain platform that enables end‑to‑end planning, execution, commerce and returns management. Its solutions integrate demand forecasting, inventory optimization, transportation management, order fulfillment and warehouse operations across retail and manufacturing sectors, helping enterprises improve efficiency, reduce costs and accelerate digital transformation.
 finops:
 - has_sources: true
   method: generated
@@ -194,9 +293,36 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/blue-yonder.png
 json_schemas:
+- name: InventoryList
+  property_count: 2
+  slug: blue-yonder-inventory-list
 - name: Blue Yonder Inventory Position
   property_count: 15
   slug: blue-yonder-inventory
+- name: ItemInventory
+  property_count: 6
+  slug: blue-yonder-item-inventory
+- name: OrderList
+  property_count: 2
+  slug: blue-yonder-order-list
+- name: OrderRequest
+  property_count: 5
+  slug: blue-yonder-order-request
+- name: Order
+  property_count: 8
+  slug: blue-yonder-order
+- name: ReceiptList
+  property_count: 2
+  slug: blue-yonder-receipt-list
+- name: ReceiptRequest
+  property_count: 4
+  slug: blue-yonder-receipt-request
+- name: Receipt
+  property_count: 8
+  slug: blue-yonder-receipt
+- name: TaskList
+  property_count: 2
+  slug: blue-yonder-task-list
 jsonld:
 - class_count: 0
   name: Blue Yonder Context
@@ -210,15 +336,15 @@ network: true
 overview: 'Blue Yonder publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including blue-yonder Inventory API, blue-yonder Orders API, blue-yonder Receipts API, and 4 more. Tagged areas include Supply Chain, Forecasting, Retail, Logistics, and API Management.
 
 
-  The Blue Yonder catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Blue Yonder catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Blue Yonder''s developer surface includes engineering blog, authentication, developer portal, documentation, getting-started guide, and 14 more developer resources.'
+  Blue Yonder''s developer surface includes engineering blog, authentication, developer portal, documentation, getting-started guide, and 33 more developer resources.'
 plans:
 - name: Blue Yonder Plans Pricing
   plan_count: 1
   slug: blue-yonder-plans-pricing
-random_paper: 8
+random_paper: 6
 rate_limits:
 - limit_count: 1
   name: Blue Yonder Rate Limits
@@ -235,21 +361,33 @@ rules:
     info: 2
     warn: 3
   slug: blue-yonder-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 98
+  extends:
+  - spectral:oas
+  name: Blue Yonder API Rules
+  rule_count: 57
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 1
+    warn: 1
+  slug: blue-yonder-rules
 scopes:
 - name: Blue Yonder Scopes
   scope_count: 2
   slug: blue-yonder-scopes
   summary_line: 2 scopes · clientCredentials
 score:
-  band: thin
-  composite: 33.3
+  band: developing
+  composite: 46.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.83
+      contribution: 2.88
       facet: regulatory
       mean: 15.1
-      score: 20.6
+      score: 34.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -257,41 +395,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.22
+    base: 44.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.34
+    uncapped: 46.65
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 44.3
+    artifact_dirs: 31
+    catalog_earned: 60.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 70.8
+    catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 13.3
   facets:
-    access_clarity: 4.3
-    contract_governance: 9.8
-    contract_quality: 57.9
-    developer_ergonomics: 45.2
-    discoverability: 64.3
-    operational_transparency: 9.5
+    access_clarity: 31.9
+    contract_governance: 22.0
+    contract_quality: 64.5
+    developer_ergonomics: 45.9
+    discoverability: 76.8
+    operational_transparency: 19.0
   previous_composite: 33.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 34.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -305,6 +446,10 @@ security:
   name: Blue Yonder Domain Security
   slug: blue-yonder-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: blue-yonder-receipts-create-and-list
+  slug: blue-yonder-receipts-create-and-list
 slug: blue-yonder
 tags:
 - Supply Chain

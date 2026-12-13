@@ -12,12 +12,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-28'
+  score: 39.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://swap.stablecoin.xyz
@@ -52,6 +55,11 @@ apis:
   slug: sbc-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/sbc/capabilities/sbc-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/sbc-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/sbc/rules/sbc-rules.yml
   title: ''
@@ -152,6 +160,10 @@ common:
   title: ''
   type: Pricing
   url: https://stablecoin.xyz/get-stablecoin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://stablecoin.xyz/.well-known/agent-skills/index.json
 created: '2026-10-26'
 description: SBC (Stable Coin Company) provides fiat‑backed stablecoin infrastructure for global payments, agents, and developers. It offers tools to issue, manage, and move stablecoins, with APIs for payments, agent operations, and integration into financial applications. The company focuses on secure, scalable, and compliant solutions for businesses and AI agents, delivering documentation, SDKs, and support for building stablecoin‑based services.
 image: https://stablecoin.xyz/og/index.png
@@ -190,8 +202,8 @@ overview: 'SBC is listed with 1 API on the [APIs.io](https://apis.io/) network. 
   The SBC catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SBC''s developer surface includes CLI, authentication, documentation, engineering blog, pricing, and 16 more developer resources.'
-random_paper: 0
+  SBC''s developer surface includes CLI, authentication, documentation, engineering blog, pricing, and 18 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -207,7 +219,7 @@ rules:
   slug: sbc-rules
 score:
   band: thin
-  composite: 28.5
+  composite: 30.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -216,22 +228,22 @@ score:
       mean: 19.5
       score: 20.5
       weight: 0.15
-    base: 28.4
+    base: 29.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.55
+    uncapped: 30.07
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.6
   facets:
     access_clarity: 8.5
     contract_governance: 22.0
     contract_quality: 28.9
-    developer_ergonomics: 40.5
+    developer_ergonomics: 48.1
     discoverability: 75.0
     operational_transparency: 9.5
   needs_work:
@@ -255,8 +267,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 20.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -16,12 +16,14 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: near-conformant
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-28'
+  score: 42.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -53,7 +56,7 @@ agentic_access:
   operation_count: 33
   slug: helius-agentic-access
   summary_line: 33 operations · 16 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://mainnet.helius-rpc.com/?api-key={apiKey}
   baseurl_source: declared
@@ -268,11 +271,14 @@ apis:
     question: Can I fetch metadata for mint accounts through the v0 endpoint?
   phrasing_ops: 8
   slug: helius-nfts-api
-artifact_total: 43
+artifact_total: 78
 asyncapis:
 - description: 'AsyncAPI 2.6 description of Helius''s real-time WebSocket interfaces for Solana. Coverage: * Standard Solana JSON-RPC PubSub subscriptions exposed by Helius RPC. * Helius enhanced subscriptions (transa'
   name: Helius WebSocket APIs
   slug: helius-asyncapi
+- description: ''
+  name: Helius Webhooks
+  slug: helius-webhooks
 collections:
 - collection_type: open
   name: Helius API Catalog Addresses API
@@ -317,6 +323,151 @@ collections:
   name: Helius API Catalog
   slug: open-helius
 common:
+- group: design
+  href: https://artifacts.apis.io/helius/rules/helius-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/helius-rules.yml
+- group: design
+  href: https://artifacts.apis.io/helius/rules/helius-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/helius-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/helius/json-ld/helius-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/helius-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/helius/vocabulary/helius-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/helius-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/helius/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/helius/asyncapi/helius-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/helius-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/helius/data-model/helius-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/helius-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/helius/cli/helius-cli.yml
+  title: ''
+  type: CLI
+  url: cli/helius-cli.yml
+- group: design
+  href: https://artifacts.apis.io/helius/conventions/helius-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/helius-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/helius/security/helius-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/helius-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/helius/errors/helius-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/helius-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/helius/conformance/helius-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/helius-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/helius/overlays/helius-addresses-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/helius-addresses-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/helius/llms/helius-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/helius-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/helius/well-known/helius-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/helius-security.txt
+- group: agent
+  href: https://artifacts.apis.io/helius/well-known/helius-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/helius-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/helius/hosts/helius-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/helius-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/helius/integrations/helius-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/helius-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/helius/vendors/helius-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/helius-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/helius/packages/helius-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/helius-packages.yml
+- group: build
+  href: https://artifacts.apis.io/helius/packages/helius-packages.yml
+  title: ''
+  type: Packages
+  url: packages/helius-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.helius.dev/terms
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.helius.dev/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://dashboard.helius.dev/signup
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.helius.dev/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.helius.dev/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.helius.dev/media
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.helius.dev/docs
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.helius.dev/docs/quickstart
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://api.helius.xyz/v1/wallet`
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.helius.dev/api/llms.txt
 - group: company
   title: ''
   type: Blog
@@ -382,8 +533,20 @@ common:
   title: ''
   type: Support
   url: https://www.helius.dev/contact
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/helius-labs/core-ai
+coverage:
+  checked: '2026-12-09'
+  detail: Helius documentation pages are served as HTML shells requiring JavaScript rendering to access API specs.
+  evidence:
+  - status: '200'
+    url: https://www.helius.dev/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-08'
-description: Helius is a Solana developer platform offering Solana JSON-RPC, the Digital Asset Standard (DAS) API for NFTs/tokens, Enhanced Transactions, Webhooks, LaserStream gRPC streaming, Sender (transaction routing), Photon RPC, and Dedicated Nodes.
+description: Helius is a Solana developer platform offering Solana JSON-RPC, the Digital Asset Standard (DAS) API for NFTs/tokens, Enhanced Transactions, Webhooks, LaserStream gRPC streaming, Sender (transaction routing), Photon RPC, and Dedicated Nodes. Helius provides a leading developer platform for Solana, delivering high‑performance RPC nodes, real‑time streaming, and tools for building on‑chain applications, as described on its About page.
 finops:
 - has_sources: true
   method: generated
@@ -393,23 +556,116 @@ finops:
   slug: helius-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: AdminApi_ProjectUsageResponse
+  property_count: 6
+  slug: helius-admin-api-project-usage-response
+- name: EnhancedApi_ActiveListingsRequest
+  property_count: 2
+  slug: helius-enhanced-api-active-listings-request
+- name: EnhancedApi_ActiveListingsResponse
+  property_count: 2
+  slug: helius-enhanced-api-active-listings-response
+- name: EnhancedApi_BalancesResponse
+  property_count: 2
+  slug: helius-enhanced-api-balances-response
+- name: EnhancedApi_DescribeNftsResponse
+  property_count: 0
+  slug: helius-enhanced-api-describe-nfts-response
+- name: EnhancedApi_EnhancedTransaction
+  property_count: 14
+  slug: helius-enhanced-api-enhanced-transaction
+- name: EnhancedApi_MintlistRequest
+  property_count: 2
+  slug: helius-enhanced-api-mintlist-request
+- name: EnhancedApi_NamesResponse
+  property_count: 1
+  slug: helius-enhanced-api-names-response
+- name: EnhancedApi_NFTEvent
+  property_count: 14
+  slug: helius-enhanced-api-nftevent
+- name: EnhancedApi_ParseTransactionsRequest
+  property_count: 1
+  slug: helius-enhanced-api-parse-transactions-request
+- name: EnhancedApi_QueryNftEventsRequest
+  property_count: 2
+  slug: helius-enhanced-api-query-nft-events-request
+- name: EnhancedApi_RawTransaction
+  property_count: 4
+  slug: helius-enhanced-api-raw-transaction
+- name: EnhancedApi_RawTransactionsV1Request
+  property_count: 2
+  slug: helius-enhanced-api-raw-transactions-v1-request
+- name: EnhancedApi_RawTransactionsV1Response
+  property_count: 2
+  slug: helius-enhanced-api-raw-transactions-v1-response
+- name: EnhancedApi_TokenMetadataResponse
+  property_count: 3
+  slug: helius-enhanced-api-token-metadata-response
+- name: EnhancedApi_TokensMetadataRequest
+  property_count: 1
+  slug: helius-enhanced-api-tokens-metadata-request
+- name: EnhancedApi_TokensMetadataRequestV1
+  property_count: 3
+  slug: helius-enhanced-api-tokens-metadata-request-v1
+- name: EnhancedApi_TokensMetadataResponseV1
+  property_count: 0
+  slug: helius-enhanced-api-tokens-metadata-response-v1
+- name: PriorityFeeApi_PriorityFeeEstimateRequest
+  property_count: 4
+  slug: helius-priority-fee-api-priority-fee-estimate-request
+- name: PriorityFeeApi_PriorityFeeEstimateResponse
+  property_count: 3
+  slug: helius-priority-fee-api-priority-fee-estimate-response
+- name: WalletApi_BalancesResponse
+  property_count: 4
+  slug: helius-wallet-api-balances-response
+- name: WalletApi_BatchIdentityEntry
+  property_count: 0
+  slug: helius-wallet-api-batch-identity-entry
+- name: WalletApi_FundingSource
+  property_count: 13
+  slug: helius-wallet-api-funding-source
+- name: WalletApi_HistoryResponse
+  property_count: 2
+  slug: helius-wallet-api-history-response
+- name: WalletApi_Identity
+  property_count: 6
+  slug: helius-wallet-api-identity
+- name: WalletApi_TransfersResponse
+  property_count: 2
+  slug: helius-wallet-api-transfers-response
+- name: Webhooks_CreateWebhookRequest
+  property_count: 7
+  slug: helius-webhooks-create-webhook-request
+- name: Webhooks_ToggleWebhookRequest
+  property_count: 1
+  slug: helius-webhooks-toggle-webhook-request
+- name: Webhooks_Webhook
+  property_count: 8
+  slug: helius-webhooks-webhook
+jsonld:
+- class_count: 120
+  name: Helius Context
+  property_count: 176
+  slug: helius-context
 layout: provider
 modified: '2026-10-06'
 name: Helius
 nav: Providers
 network: true
-overview: 'Helius publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Solana RPC, Addresses API, Admin API, and 17 more. Tagged areas include Web3, Blockchain, Solana, RPC, and DAS.
+overview: 'Helius publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Solana RPC, Addresses API, Admin API, and 17 more. Tagged areas include Web3, Blockchain, Solana, RPC, and DAS.
 
 
-  The Helius catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Helius catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Helius'' developer surface includes engineering blog, authentication, support, and 11 more developer resources.'
+  Helius'' developer surface includes CLI, signup flow, pricing, documentation, getting-started guide, API reference, engineering blog, and 39 more developer resources.'
 plans:
 - name: Helius Plans Pricing
   plan_count: 5
   slug: helius-plans-pricing
-random_paper: 0
+random_paper: 6
 rate_limits:
 - limit_count: 5
   name: Helius Rate Limits
@@ -427,16 +683,28 @@ rules:
     info: 1
     warn: 6
   slug: helius-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 108
+  extends:
+  - spectral:oas
+  name: Helius API Rules
+  rule_count: 67
+  severity_counts:
+    error: 51
+    hint: 0
+    info: 2
+    warn: 14
+  slug: helius-rules
 score:
-  band: thin
-  composite: 34.8
+  band: strong
+  composite: 61.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 17.6
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -444,41 +712,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.11
+    base: 59.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.78
+    uncapped: 61.01
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 47.5
+    artifact_dirs: 37
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 26.2
   facets:
-    access_clarity: 6.4
-    contract_governance: 13.6
-    contract_quality: 65.5
-    developer_ergonomics: 28.6
-    discoverability: 73.2
-    operational_transparency: 21.4
+    access_clarity: 42.6
+    contract_governance: 22.0
+    contract_quality: 77.4
+    developer_ergonomics: 73.8
+    discoverability: 85.7
+    operational_transparency: 42.9
   previous_composite: 34.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 13
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -496,6 +767,14 @@ security:
   name: Helius Vulnerability Disclosure
   slug: helius-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 3
+skills:
+- name: helius-get-token-metadata
+  slug: helius-get-token-metadata
+- name: helius-get-wallet-identity
+  slug: helius-get-wallet-identity
+- name: helius-send-transaction
+  slug: helius-send-transaction
 slug: helius
 tags:
 - Web3

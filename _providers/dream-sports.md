@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.1
-  scored_at: '2026-11-28'
+  score: 42.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 141
   human_in_the_loop: 4
@@ -787,6 +789,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/dream-sports-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/dream-horizon-org/pulse-for-ai
 created: '2026-08-04'
 description: 'Dream Sports is India''s largest sports technology company, founded by Harsh Jain and Bhavit Sheth, whose consumer brands include Dream11 (fantasy sports), FanCode (sports content, streaming and commerce), DreamSetGo (sports travel and experiences), Dream Cricket, Dream Money and DreamStreet, alongside the Dream Sports Foundation. Its public machine-readable API surface is not a consumer product API but two engineering surfaces: the "Login with Dream11" OpenID Connect identity service at auth.dream11.com, which publishes an OIDC discovery document, and Dream Horizon (also branded HorizonOS) — the company''s open-source initiative that releases the platform engineering stack built to run Dream11 at 250M+ users. Dream Horizon publishes real OpenAPI 3.x specifications for Guardian (authentication and authorization), Checkmate (test management), Raven and Raven Thunder (in-app messaging and journeys), Delivr and DOTA (over-the-air mobile updates), protobuf service definitions for
   Odin (its internal developer platform), a first-party stdio MCP server for Odin, an llms.txt, and client SDKs published to npm under the @d11 scope and to LuaRocks under the dream11 namespace.'
@@ -992,8 +998,8 @@ overview: 'Dream Sports publishes 8 API contracts, indexed on the [APIs.io](http
   The Dream Sports catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Dream Sports'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, CLI, authentication, and 45 more developer resources.'
-random_paper: 1
+  Dream Sports'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, CLI, authentication, and 46 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -1013,8 +1019,8 @@ scopes:
   slug: dream-sports-scopes
   summary_line: 7 scopes · authorizationCode
 score:
-  band: strong
-  composite: 57.9
+  band: developing
+  composite: 52.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1029,9 +1035,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 52.61
+    base: 47.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.88
+    uncapped: 52.42
   coverage:
     artifact_dirs: 43
     catalog_earned: 60.8
@@ -1039,12 +1045,12 @@ score:
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -5.5
   facets:
     access_clarity: 31.9
     contract_governance: 22.0
     contract_quality: 67.4
-    developer_ergonomics: 73.2
+    developer_ergonomics: 45.9
     discoverability: 68.3
     operational_transparency: 40.5
   jurisdiction:
@@ -1071,9 +1077,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 22.2

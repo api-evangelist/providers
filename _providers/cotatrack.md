@@ -4,6 +4,6 @@ layout: provider
 name: cotatrack
 nav: Providers
 network: true
-random_paper: 20
+random_paper: 4
 slug: cotatrack
 ---

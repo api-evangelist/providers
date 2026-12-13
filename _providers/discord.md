@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.7
-  scored_at: '2026-11-28'
+  score: 39.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 146
   human_in_the_loop: 2
@@ -54,7 +56,7 @@ agentic_access:
   operation_count: 250
   slug: discord-agentic-access
   summary_line: 250 operations · 146 acting · 2 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://discord.com/api/v10
   baseurl_source: spec
@@ -440,7 +442,7 @@ apis:
     question: What default sounds come with Discord soundboards?
   phrasing_ops: 1
   slug: discord-soundboard-default-sounds-api
-artifact_total: 539
+artifact_total: 606
 asyncapis:
 - description: The Discord Gateway API provides persistent, stateful WebSocket connections between your client and Discord servers. These connections are used for sending and receiving real-time events your client c
   name: Discord Gateway API
@@ -606,6 +608,75 @@ collections:
   name: Discord Interactions Application Commands Webhooks API
   slug: open-discord-webhooks-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/discord/rate-limits/discord-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/discord-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/discord/rules/discord-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/discord-rules.yml
+- group: design
+  href: https://artifacts.apis.io/discord/rules/discord-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/discord-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/discord/rules/discord-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/discord-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/discord/vocabulary/discord-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/discord-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/discord/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/discord/data-model/discord-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/discord-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://discord.com/security
+- group: design
+  href: https://artifacts.apis.io/discord/errors/discord-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/discord-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/discord/conformance/discord-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/discord-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/discord/overlays/discord-applications-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/discord-applications-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/discord/hosts/discord-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/discord-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/discord/integrations/discord-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/discord-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/discord/vendors/discord-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/discord-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/discord/plans/discord-plans-pricing.yml
   title: ''
@@ -888,6 +959,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/discord-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/discord/claude-code-tutorial
 created: '2024-04-14'
 description: Discord is a voice, video and text communication service used by hundreds of millions of people to hang out and talk with their communities and friends.
 features:
@@ -919,6 +994,9 @@ image: https://discord.com/assets/fc0b01fe10a0b8c602fb0106d8189d9b.png
 json_schemas:
 - name: AccessTokenResponse
   property_count: 7
+  slug: discord-access-token-response
+- name: AccessTokenResponse
+  property_count: 7
   slug: discord-accesstokenresponse
 - name: AccountResponse
   property_count: 2
@@ -932,6 +1010,27 @@ json_schemas:
 - name: AllowedMentionTypes
   property_count: 0
   slug: discord-allowedmentiontypes
+- name: ApplicationCommandAutocompleteCallbackRequest
+  property_count: 2
+  slug: discord-application-command-autocomplete-callback-request
+- name: ApplicationCommandCreateRequest
+  property_count: 11
+  slug: discord-application-command-create-request
+- name: ApplicationCommandPatchRequestPartial
+  property_count: 10
+  slug: discord-application-command-patch-request-partial
+- name: ApplicationCommandResponse
+  property_count: 18
+  slug: discord-application-command-response
+- name: ApplicationCommandUpdateRequest
+  property_count: 12
+  slug: discord-application-command-update-request
+- name: ApplicationFormPartial
+  property_count: 17
+  slug: discord-application-form-partial
+- name: ApplicationIdentityProviderAuthType
+  property_count: 0
+  slug: discord-application-identity-provider-auth-type
 - name: Application
   property_count: 8
   slug: discord-application
@@ -1154,6 +1253,9 @@ json_schemas:
 - name: BotAccountPatchRequest
   property_count: 3
   slug: discord-botaccountpatchrequest
+- name: BulkLobbyMemberRequest
+  property_count: 5
+  slug: discord-bulk-lobby-member-request
 - name: BulkBanUsersResponse
   property_count: 2
   slug: discord-bulkbanusersresponse
@@ -1163,6 +1265,9 @@ json_schemas:
 - name: ButtonStyleTypes
   property_count: 0
   slug: discord-buttonstyletypes
+- name: ChannelFollowerWebhookResponse
+  property_count: 10
+  slug: discord-channel-follower-webhook-response
 - name: Discord Channel
   property_count: 28
   slug: discord-channel
@@ -1199,6 +1304,9 @@ json_schemas:
 - name: Component
   property_count: 12
   slug: discord-component
+- name: ConnectedAccountResponse
+  property_count: 10
+  slug: discord-connected-account-response
 - name: ConnectedAccountGuildResponse
   property_count: 3
   slug: discord-connectedaccountguildresponse
@@ -1217,6 +1325,9 @@ json_schemas:
 - name: Connection
   property_count: 9
   slug: discord-connection
+- name: CreateMessageInteractionCallbackRequest
+  property_count: 2
+  slug: discord-create-message-interaction-callback-request
 - name: CreateApplicationCommandRequest
   property_count: 9
   slug: discord-createapplicationcommandrequest
@@ -1316,6 +1427,9 @@ json_schemas:
 - name: EmojiResponse
   property_count: 8
   slug: discord-emojiresponse
+- name: EntitlementResponse
+  property_count: 14
+  slug: discord-entitlement-response
 - name: Entitlement
   property_count: 9
   slug: discord-entitlement
@@ -1364,6 +1478,9 @@ json_schemas:
 - name: ExecuteWebhookRequest
   property_count: 9
   slug: discord-executewebhookrequest
+- name: ExternalScheduledEventResponse
+  property_count: 19
+  slug: discord-external-scheduled-event-response
 - name: ExternalConnectionIntegrationResponse
   property_count: 14
   slug: discord-externalconnectionintegrationresponse
@@ -1396,7 +1513,16 @@ json_schemas:
   slug: discord-forumtagresponse
 - name: FriendInviteResponse
   property_count: 12
+  slug: discord-friend-invite-response
+- name: FriendInviteResponse
+  property_count: 12
   slug: discord-friendinviteresponse
+- name: GatewayBotResponse
+  property_count: 3
+  slug: discord-gateway-bot-response
+- name: GatewayResponse
+  property_count: 1
+  slug: discord-gateway-response
 - name: GatewayBotResponse
   property_count: 3
   slug: discord-gatewaybotresponse
@@ -1406,6 +1532,9 @@ json_schemas:
 - name: GatewayResponse
   property_count: 1
   slug: discord-gatewayresponse
+- name: GithubWebhook
+  property_count: 20
+  slug: discord-github-webhook
 - name: GithubAuthor
   property_count: 2
   slug: discord-githubauthor
@@ -1453,10 +1582,31 @@ json_schemas:
   slug: discord-githubwebhook
 - name: GroupDMInviteResponse
   property_count: 8
+  slug: discord-group-dminvite-response
+- name: GroupDMInviteResponse
+  property_count: 8
   slug: discord-groupdminviteresponse
+- name: GuildChannelResponse
+  property_count: 25
+  slug: discord-guild-channel-response
+- name: GuildIncomingWebhookResponse
+  property_count: 10
+  slug: discord-guild-incoming-webhook-response
+- name: GuildInviteResponse
+  property_count: 24
+  slug: discord-guild-invite-response
+- name: GuildResponse
+  property_count: 41
+  slug: discord-guild-response
 - name: Discord Guild
   property_count: 39
   slug: discord-guild
+- name: GuildStickerResponse
+  property_count: 9
+  slug: discord-guild-sticker-response
+- name: GuildWithCountsResponse
+  property_count: 43
+  slug: discord-guild-with-counts-response
 - name: GuildApplicationCommandPermissions
   property_count: 4
   slug: discord-guildapplicationcommandpermissions
@@ -1580,6 +1730,12 @@ json_schemas:
 - name: IconEmojiResponse
   property_count: 0
   slug: discord-iconemojiresponse
+- name: IncomingWebhookRequestPartial
+  property_count: 12
+  slug: discord-incoming-webhook-request-partial
+- name: IncomingWebhookUpdateRequestPartial
+  property_count: 7
+  slug: discord-incoming-webhook-update-request-partial
 - name: IncomingWebhookInteractionRequest
   property_count: 7
   slug: discord-incomingwebhookinteractionrequest
@@ -1613,6 +1769,9 @@ json_schemas:
 - name: IntegrationTypes
   property_count: 0
   slug: discord-integrationtypes
+- name: InteractionCallbackResponse
+  property_count: 2
+  slug: discord-interaction-callback-response
 - name: InteractionApplicationCommandAutocompleteCallbackIntegerData
   property_count: 1
   slug: discord-interactionapplicationcommandautocompletecallbackintegerdata
@@ -1676,6 +1835,18 @@ json_schemas:
 - name: KeywordUpsertRequestPartial
   property_count: 8
   slug: discord-keywordupsertrequestpartial
+- name: LobbyMemberRequest
+  property_count: 4
+  slug: discord-lobby-member-request
+- name: LobbyMemberResponse
+  property_count: 4
+  slug: discord-lobby-member-response
+- name: LobbyMessageResponse
+  property_count: 11
+  slug: discord-lobby-message-response
+- name: LobbyResponse
+  property_count: 7
+  slug: discord-lobby-response
 - name: MentionableSelect
   property_count: 7
   slug: discord-mentionableselect
@@ -1694,6 +1865,12 @@ json_schemas:
 - name: MentionSpamUpsertRequestPartial
   property_count: 8
   slug: discord-mentionspamupsertrequestpartial
+- name: MessageCreateRequest
+  property_count: 13
+  slug: discord-message-create-request
+- name: MessageResponse
+  property_count: 40
+  slug: discord-message-response
 - name: Discord Message
   property_count: 24
   slug: discord-message
@@ -1823,6 +2000,9 @@ json_schemas:
 - name: MLSpamUpsertRequestPartial
   property_count: 8
   slug: discord-mlspamupsertrequestpartial
+- name: ModalInteractionCallbackRequest
+  property_count: 2
+  slug: discord-modal-interaction-callback-request
 - name: ModalInteractionCallbackData
   property_count: 3
   slug: discord-modalinteractioncallbackdata
@@ -1844,6 +2024,15 @@ json_schemas:
 - name: NewMemberActionType
   property_count: 0
   slug: discord-newmemberactiontype
+- name: OAuth2GetAuthorizationResponse
+  property_count: 4
+  slug: discord-oauth2-get-authorization-response
+- name: OAuth2GetKeys
+  property_count: 1
+  slug: discord-oauth2-get-keys
+- name: OAuth2GetOpenIDConnectUserInfoResponse
+  property_count: 7
+  slug: discord-oauth2-get-open-idconnect-user-info-response
 - name: OAuth2GetAuthorizationResponse
   property_count: 4
   slug: discord-oauth2getauthorizationresponse
@@ -1893,6 +2082,15 @@ json_schemas:
   property_count: 0
   slug: discord-premiumtypes
 - name: PrivateApplicationResponse
+  property_count: 38
+  slug: discord-private-application-response
+- name: PrivateGroupChannelResponse
+  property_count: 11
+  slug: discord-private-group-channel-response
+- name: PrivateGuildMemberResponse
+  property_count: 15
+  slug: discord-private-guild-member-response
+- name: PrivateApplicationResponse
   property_count: 27
   slug: discord-privateapplicationresponse
 - name: PrivateChannelRequestPartial
@@ -1907,6 +2105,9 @@ json_schemas:
 - name: PrivateGuildMemberResponse
   property_count: 13
   slug: discord-privateguildmemberresponse
+- name: ProvisionalTokenResponse
+  property_count: 8
+  slug: discord-provisional-token-response
 - name: PurchaseNotificationResponse
   property_count: 2
   slug: discord-purchasenotificationresponse
@@ -1979,6 +2180,9 @@ json_schemas:
 - name: ScheduledEventUserResponse
   property_count: 4
   slug: discord-scheduledeventuserresponse
+- name: SDKMessageRequest
+  property_count: 13
+  slug: discord-sdkmessage-request
 - name: SelectOption
   property_count: 5
   slug: discord-selectoption
@@ -1994,18 +2198,36 @@ json_schemas:
 - name: Snowflake
   property_count: 0
   slug: discord-snowflake
+- name: SnowflakeType
+  property_count: 0
+  slug: discord-snowflake-type
 - name: SnowflakeSelectDefaultValueTypes
   property_count: 0
   slug: discord-snowflakeselectdefaultvaluetypes
 - name: SnowflakeType
   property_count: 0
   slug: discord-snowflaketype
+- name: SocialLayerSKUPurchaseEligibilityInteractionCallbackRequest
+  property_count: 2
+  slug: discord-social-layer-skupurchase-eligibility-interaction-callback-request
+- name: SoundboardSoundResponse
+  property_count: 8
+  slug: discord-soundboard-sound-response
 - name: SpamLinkRuleResponse
   property_count: 11
   slug: discord-spamlinkruleresponse
 - name: SpamLinkTriggerMetadataResponse
   property_count: 0
   slug: discord-spamlinktriggermetadataresponse
+- name: StageInstanceResponse
+  property_count: 7
+  slug: discord-stage-instance-response
+- name: StageInstancesPrivacyLevels
+  property_count: 0
+  slug: discord-stage-instances-privacy-levels
+- name: StageScheduledEventResponse
+  property_count: 19
+  slug: discord-stage-scheduled-event-response
 - name: StageInstance
   property_count: 7
   slug: discord-stageinstance
@@ -2026,10 +2248,19 @@ json_schemas:
   slug: discord-stagescheduledeventresponse
 - name: StandardStickerResponse
   property_count: 8
+  slug: discord-standard-sticker-response
+- name: StandardStickerResponse
+  property_count: 8
   slug: discord-standardstickerresponse
 - name: StartThreadRequest
   property_count: 5
   slug: discord-startthreadrequest
+- name: StickerPackCollectionResponse
+  property_count: 1
+  slug: discord-sticker-pack-collection-response
+- name: StickerPackResponse
+  property_count: 7
+  slug: discord-sticker-pack-response
 - name: Sticker
   property_count: 11
   slug: discord-sticker
@@ -2051,6 +2282,12 @@ json_schemas:
 - name: StringSelect
   property_count: 7
   slug: discord-stringselect
+- name: SubscriptionResponse
+  property_count: 10
+  slug: discord-subscription-response
+- name: TargetUsersJobStatusResponse
+  property_count: 6
+  slug: discord-target-users-job-status-response
 - name: TeamMemberResponse
   property_count: 3
   slug: discord-teammemberresponse
@@ -2090,6 +2327,12 @@ json_schemas:
 - name: UInt32Type
   property_count: 0
   slug: discord-uint32type
+- name: UpdateGuildChannelRequestPartial
+  property_count: 20
+  slug: discord-update-guild-channel-request-partial
+- name: UpdateMessageInteractionCallbackRequest
+  property_count: 2
+  slug: discord-update-message-interaction-callback-request
 - name: UpdateApplicationRoleConnectionRequest
   property_count: 3
   slug: discord-updateapplicationroleconnectionrequest
@@ -2114,6 +2357,12 @@ json_schemas:
 - name: UpdateThreadTagRequest
   property_count: 5
   slug: discord-updatethreadtagrequest
+- name: UserPIIResponse
+  property_count: 18
+  slug: discord-user-piiresponse
+- name: UserResponse
+  property_count: 13
+  slug: discord-user-response
 - name: Discord User
   property_count: 17
   slug: discord-user
@@ -2162,6 +2411,12 @@ json_schemas:
 - name: VideoQualityModes
   property_count: 0
   slug: discord-videoqualitymodes
+- name: VoiceRegionResponse
+  property_count: 5
+  slug: discord-voice-region-response
+- name: VoiceScheduledEventResponse
+  property_count: 19
+  slug: discord-voice-scheduled-event-response
 - name: VoiceRegion
   property_count: 5
   slug: discord-voiceregion
@@ -2177,6 +2432,9 @@ json_schemas:
 - name: VoiceScheduledEventResponse
   property_count: 17
   slug: discord-voicescheduledeventresponse
+- name: WebhookEvent
+  property_count: 4
+  slug: discord-webhook-event
 - name: Discord Webhook
   property_count: 12
   slug: discord-webhook
@@ -2242,13 +2500,13 @@ modified: '2026-05-19'
 name: Discord
 nav: Providers
 network: true
-overview: 'Discord publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Interactions API, Webhook Events API, Applications API, and 17 more. Tagged areas include Discord, Chat, Communications, Gaming, and Messaging.
+overview: 'Discord publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Interactions API, Webhook Events API, Applications API, and 17 more. Tagged areas include Discord, Chat, Communications, Gaming, and Messaging.
 
 
-  The Discord catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 2 Spectral governance rulesets.
+  The Discord catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Discord''s developer surface includes authentication, developer portal, engineering blog, documentation, getting-started guide, changelog, support, and 58 more developer resources.'
+  Discord''s developer surface includes authentication, developer portal, engineering blog, documentation, getting-started guide, changelog, support, and 73 more developer resources.'
 plans:
 - name: Discord Plans Pricing
   plan_count: 3
@@ -2282,6 +2540,18 @@ rules:
     info: 1
     warn: 4
   slug: discord-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 106
+  extends:
+  - spectral:oas
+  name: Discord API Rules
+  rule_count: 65
+  severity_counts:
+    error: 46
+    hint: 0
+    info: 2
+    warn: 17
+  slug: discord-rules
 scopes:
 - name: Discord Scopes
   scope_count: 33
@@ -2289,7 +2559,7 @@ scopes:
   summary_line: 33 scopes · implicit/clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 48.4
+  composite: 52.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2299,7 +2569,7 @@ score:
       score: 40.2
       weight: 0.15
     - against: base
-      contribution: -2.26
+      contribution: -2.7
       facet: open_source
       score: 25.0
       weight: 0.1
@@ -2309,22 +2579,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.65
+    base: 51.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.44
+    uncapped: 52.32
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 45.5
+    artifact_dirs: 45
+    catalog_earned: 59.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.5
+    catalog_gap: 56.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.9
   facets:
     access_clarity: 38.3
-    contract_governance: 13.6
-    contract_quality: 64.3
-    developer_ergonomics: 54.8
+    contract_governance: 31.8
+    contract_quality: 72.5
+    developer_ergonomics: 55.2
     discoverability: 48.2
     operational_transparency: 50.0
   open_source:
@@ -2333,19 +2603,22 @@ score:
   previous_composite: 48.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 47.1
-      total: 34
+      marker_coverage: 88.9
+      total: 18
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -2364,6 +2637,18 @@ security:
   name: Discord Vulnerability Disclosure
   slug: discord-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 5
+skills:
+- name: discord-get-my-user-and-list-my-guilds
+  slug: discord-get-my-user-and-list-my-guilds
+- name: discord-guild-ban-management
+  slug: discord-guild-ban-management
+- name: discord-invite-revoke
+  slug: discord-invite-revoke
+- name: discord-send-and-pin-message
+  slug: discord-send-and-pin-message
+- name: discord-webhooks-send-message
+  slug: discord-webhooks-send-message
 slug: discord
 tags:
 - Discord

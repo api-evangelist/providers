@@ -1,0 +1,149 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: Energy billing and EDI platform API (documentation page)
+  name: Enersoft API
+  slug: enersoft-api
+artifact_total: 2
+common:
+- group: other
+  href: https://artifacts.apis.io/enersoft/hosts/enersoft-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/enersoft-hosts.yml
+- group: commercial
+  title: ''
+  type: Pricing
+  url: http://enersoft.biz/pricing.html
+- group: auth
+  href: https://artifacts.apis.io/enersoft/security/enersoft-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/enersoft-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: http://enersoft.biz
+coverage:
+  checked: '2026-12-01'
+  detail: The provider's documentation page (pricing.html) is plain HTML with no machine‑readable OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL contracts.
+  evidence:
+  - status: 200
+    url: http://enersoft.biz/pricing.html
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-12-01'
+description: Enersoft is a cloud‑based software platform for deregulated energy suppliers (ESCOs). It provides end‑to‑end EDI communication with utilities, automated billing and rating, comprehensive customer and broker management, and robust reporting. Built by former ESCO operators, the solution streamlines enrollment, invoicing, rate‑plan changes, and audit processes, enabling utilities to focus on growth while reducing manual back‑office effort.
+layout: provider
+modified: '2026-12-01'
+name: Enersoft
+nav: Providers
+network: true
+overview: 'Enersoft is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Energy, Software, Billing, EDI, and Cloud.
+
+
+  Enersoft''s developer surface includes pricing and 3 more developer resources.'
+random_paper: 2
+score:
+  band: minimal
+  composite: 5.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.98
+      facet: regulatory
+      mean: 13.2
+      score: 0.0
+      weight: 0.15
+    base: 7.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.08
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 30.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 85.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 8.5
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 53.6
+    operational_transparency: 0.0
+  previous_composite: 5.1
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Energy & Utilities
+    regime_id: energy_utilities
+    score: 0.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Enersoft Domain Security
+  slug: enersoft-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: enersoft
+tags:
+- Energy
+- Software
+- Billing
+- EDI
+- Cloud
+website: http://enersoft.biz
+---

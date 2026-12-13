@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 44.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -84,6 +86,11 @@ apis:
   slug: ishlabs-io-usage-api
 artifact_total: 24
 common:
+- group: other
+  href: https://artifacts.apis.io/ishlabs-io/capabilities/ishlabs-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ishlabs-io-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/ishlabs-io/vendors/ishlabs-io-vendors.yml
   title: ''
@@ -242,6 +249,18 @@ common:
   title: ''
   type: Website
   url: https://ishlabs.io/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/ishlabs/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.ishlabs.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.ishlabs.io/.well-known/skills/index.json
 created: '2026-11-12'
 description: ish provides an AI‑generated people simulation platform that lets teams put their work in front of simulated users. It offers tools to capture reactions, emotions and feedback across studies, iterations and modalities, helping product, research and design teams understand how real people might experience their products. The service includes workspaces, studies, iterations, prompts, and analytics, with a CLI and MCP server for integration.
 image: https://ishlabs.io/og/landing.png
@@ -280,12 +299,12 @@ overview: 'ish publishes 1 API contract, indexed on the [APIs.io](https://apis.i
   The ish catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ish''s developer surface includes changelog, authentication, pricing, engineering blog, getting-started guide, documentation, and 28 more developer resources.'
+  ish''s developer surface includes changelog, authentication, pricing, engineering blog, getting-started guide, documentation, and 32 more developer resources.'
 plans:
 - name: ish Plans Pricing
   plan_count: 17
   slug: ishlabs-io-plans-pricing
-random_paper: 15
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 113
@@ -301,7 +320,7 @@ rules:
   slug: ishlabs-io-rules
 score:
   band: strong
-  composite: 62.7
+  composite: 62.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -316,22 +335,22 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 58.02
+    base: 57.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.73
+    uncapped: 62.51
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 28
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 63.8
     contract_governance: 35.6
     contract_quality: 78.5
-    developer_ergonomics: 47.0
+    developer_ergonomics: 45.9
     discoverability: 73.2
     operational_transparency: 35.7
   previous_composite: 62.7
@@ -355,12 +374,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 27.8
+screenshot: https://apis.io/screenshots/ishlabs-io/ishlabs-io-2026-12-08T221340.png
 security:
 - kind: authentication
   name: ish Authentication

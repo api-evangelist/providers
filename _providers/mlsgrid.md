@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-28'
+  score: 39.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -57,36 +59,74 @@ apis:
   baseurl_source: declared
   description: Enumerated lookup values per originating MLS.
   name: mlsgrid Lookup API
+  phrasing_intents:
+  - id: listLookups
+    intent: List lookup values for an MLS system
+    question: What enumerated values does a particular MLS use for a field like property type?
+  phrasing_ops: 1
   slug: mlsgrid-lookup-api
 - baseURL: https://api.mlsgrid.com/v2/
   baseurl_source: declared
   description: Listing media (photos, virtual tours) expanded from Property.
   name: mlsgrid Media API
+  phrasing_intents:
+  - id: listMedia
+    intent: List media records
+    question: How do I replicate media records from an MLS?
+  phrasing_ops: 1
   slug: mlsgrid-media-api
 - baseURL: https://api.mlsgrid.com/v2/
   baseurl_source: declared
   description: Real estate agents (RESO Data Dictionary Member resource).
   name: mlsgrid Member API
+  phrasing_intents:
+  - id: listMembers
+    intent: List member (agent) records
+    question: How do I pull agent records from the MLS Grid member feed?
+  phrasing_ops: 1
   slug: mlsgrid-member-api
 - baseURL: https://api.mlsgrid.com/v2/
   baseurl_source: declared
   description: OData service and EDMX metadata.
   name: mlsgrid Metadata API
+  phrasing_intents:
+  - id: getMetadata
+    intent: Get the API metadata document
+    question: What entity types and properties does the MLS Grid API expose?
+  phrasing_ops: 1
   slug: mlsgrid-metadata-api
 - baseURL: https://api.mlsgrid.com/v2/
   baseurl_source: declared
   description: Brokerage offices (RESO Data Dictionary Office resource).
   name: mlsgrid Office API
+  phrasing_intents:
+  - id: listOffices
+    intent: List brokerage offices
+    question: How do I get the brokerage offices from an originating system?
+  phrasing_ops: 1
   slug: mlsgrid-office-api
 - baseURL: https://api.mlsgrid.com/v2/
   baseurl_source: declared
   description: Open house events (RESO Data Dictionary OpenHouse resource).
   name: mlsgrid OpenHouse API
+  phrasing_intents:
+  - id: listOpenHouses
+    intent: List open house events
+    question: How do I pull open house events from the MLS Grid?
+  phrasing_ops: 1
   slug: mlsgrid-openhouse-api
 - baseURL: https://api.mlsgrid.com/v2/
   baseurl_source: declared
   description: Property listings (RESO Data Dictionary Property resource).
   name: mlsgrid Property API
+  phrasing_intents:
+  - id: listProperties
+    intent: Replicate property listings from an MLS
+    question: How do I pull property listings from an MLS board into my app?
+  - id: getProperty
+    intent: Get a single property record
+    question: How do I look up one property by its listing key?
+  phrasing_ops: 2
   slug: mlsgrid-property-api
 artifact_total: 45
 collections:
@@ -424,7 +464,7 @@ plans:
 - name: Mlsgrid Plans Pricing
   plan_count: 2
   slug: mlsgrid-plans-pricing
-random_paper: 0
+random_paper: 26
 rate_limits:
 - limit_count: 4
   name: Mlsgrid Rate Limits
@@ -455,7 +495,7 @@ rules:
   slug: mlsgrid-rules
 score:
   band: strong
-  composite: 63.8
+  composite: 63.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -464,9 +504,9 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 63.32
+    base: 63.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.84
+    uncapped: 63.58
   coverage:
     artifact_dirs: 41
     catalog_earned: 83.0
@@ -474,12 +514,12 @@ score:
     catalog_gap: 32.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 68.1
     contract_governance: 45.5
     contract_quality: 75.8
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 47.6
   previous_composite: 63.8
@@ -499,8 +539,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

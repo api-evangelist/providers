@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.9
-  scored_at: '2026-11-28'
+  score: 49.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -327,6 +329,18 @@ common:
   title: ''
   type: DeprecationSchedule
   url: deprecation/dealroom-deprecation-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/dealroom/agent-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://developers.dealroom.co/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://developers.dealroom.co/.well-known/skills/index.json
 created: '2026-10-14'
 description: 'Dealroom is a company surfaced via the API Evangelist harvest backlog (source: tag-qc) and added to the network as a stub for full-pipeline profiling.'
 json_schemas:
@@ -494,8 +508,8 @@ overview: 'Dealroom publishes 1 API contract, indexed on the [APIs.io](https://a
   The Dealroom catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Dealroom''s developer surface includes changelog, authentication, getting-started guide, documentation, API reference, and 29 more developer resources.'
-random_paper: 19
+  Dealroom''s developer surface includes changelog, authentication, getting-started guide, documentation, API reference, and 32 more developer resources.'
+random_paper: 11
 rate_limits:
 - limit_count: 1
   name: Dealroom Rate Limits
@@ -520,7 +534,7 @@ scopes:
   summary_line: 12 scopes · clientCredentials
 score:
   band: developing
-  composite: 48.6
+  composite: 49.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -529,9 +543,9 @@ score:
       mean: 15.1
       score: 32.4
       weight: 0.15
-    base: 46.03
+    base: 47.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.62
+    uncapped: 49.64
   coverage:
     artifact_dirs: 33
     catalog_earned: 58.8
@@ -539,12 +553,12 @@ score:
     catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 76.6
-    developer_ergonomics: 50.0
+    developer_ergonomics: 55.1
     discoverability: 65.0
     operational_transparency: 59.5
   previous_composite: 48.6
@@ -563,8 +577,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

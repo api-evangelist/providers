@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 465
   human_in_the_loop: 9
@@ -237,7 +239,237 @@ apis:
   description: Endpoints for managing VPNs.
   name: Telenor Sverige VPN API
   slug: telenor-sverige-vpn-api
-artifact_total: 132
+- baseURL: https://api.opper.ai
+  baseurl_source: declared
+  description: Caller identity, credits, and usage
+  name: Telenor Sverige Account API
+  slug: telenor-sverige-account-api
+- baseURL: https://app.metricool.com/api
+  baseurl_source: declared
+  description: The Admin API from Telenor Sverige, for admin.
+  name: Telenor Sverige Admin API
+  slug: telenor-sverige-admin-api
+- baseURL: https://apis.telenor.se/
+  baseurl_source: declared
+  description: The Agent Context Files API from Telenor Sverige, for agent context files.
+  name: Telenor Sverige Agent Context Files API
+  slug: telenor-sverige-agent-context-files-api
+- baseURL: https://apis.telenor.se/
+  baseurl_source: declared
+  description: The Agent Graph API from Telenor Sverige, for agent graph.
+  name: Telenor Sverige Agent Graph API
+  slug: telenor-sverige-agent-graph-api
+- baseURL: https://apis.telenor.se/
+  baseurl_source: declared
+  description: The Agent Setup API from Telenor Sverige, for agent setup.
+  name: Telenor Sverige Agent Setup API
+  slug: telenor-sverige-agent-setup-api
+- baseURL: https://apis.telenor.se/
+  baseurl_source: declared
+  description: The Agent Skills API from Telenor Sverige, for agent skills.
+  name: Telenor Sverige Agent Skills API
+  slug: telenor-sverige-agent-skills-api
+- baseURL: https://apis.telenor.se/
+  baseurl_source: declared
+  description: The Agent Task API from Telenor Sverige, for agent task.
+  name: Telenor Sverige Agent Task API
+  slug: telenor-sverige-agent-task-api
+- baseURL: https://apis.telenor.se/
+  baseurl_source: declared
+  description: The Agent Views API from Telenor Sverige, for agent views.
+  name: Telenor Sverige Agent Views API
+  slug: telenor-sverige-agent-views-api
+- baseURL: https://api.swaggerhub.com
+  baseurl_source: declared
+  description: The APIs API from Telenor Sverige, for apis.
+  name: Telenor Sverige APIs API
+  slug: telenor-sverige-apis-api
+- baseURL: https://api.engrate.io
+  baseurl_source: declared
+  description: The Audit Logs API from Telenor Sverige, for audit logs.
+  name: Telenor Sverige Audit Logs API
+  slug: telenor-sverige-audit-logs-api
+- baseURL: https://tickerinside.com/api/v1
+  baseurl_source: declared
+  description: The Batch API from Telenor Sverige, for batch.
+  name: Telenor Sverige Batch API
+  slug: telenor-sverige-batch-api
+- baseURL: https://api.petrasecurity.com
+  baseurl_source: declared
+  description: The Billable Users API from Telenor Sverige, for billable users.
+  name: Telenor Sverige Billable Users API
+  slug: telenor-sverige-billable-users-api
+- baseURL: https://apis.telenor.se/
+  baseurl_source: declared
+  description: The Bulk API API from Telenor Sverige, for bulk api.
+  name: Telenor Sverige Bulk API
+  slug: telenor-sverige-bulk-api-api
+- baseURL: https://api.zelto.ai
+  baseurl_source: declared
+  description: The Companies API from Telenor Sverige, for companies.
+  name: Telenor Sverige Companies API
+  slug: telenor-sverige-companies-api
+- baseURL: https://apis.telenor.se/
+  baseurl_source: declared
+  description: The Complete Agent Graph API from Telenor Sverige, for complete agent graph.
+  name: Telenor Sverige Complete Agent Graph API
+  slug: telenor-sverige-complete-agent-graph-api
+- baseURL: https://apis.telenor.se/
+  baseurl_source: declared
+  description: The CRUD Applications API from Telenor Sverige, for crud applications.
+  name: Telenor Sverige CRUD Applications API
+  slug: telenor-sverige-crud-applications-api
+- baseURL: https://apis.telenor.se/
+  baseurl_source: declared
+  description: The CRUD Articles API from Telenor Sverige, for crud articles.
+  name: Telenor Sverige CRUD Articles API
+  slug: telenor-sverige-crud-articles-api
+- baseURL: https://apis.telenor.se/
+  baseurl_source: declared
+  description: The CRUD Journals API from Telenor Sverige, for crud journals.
+  name: Telenor Sverige CRUD Journals API
+  slug: telenor-sverige-crud-journals-api
+- baseURL: https://apis.telenor.se/
+  baseurl_source: declared
+  description: The Custom Tool API from Telenor Sverige, for custom tool.
+  name: Telenor Sverige Custom Tool API
+  slug: telenor-sverige-custom-tool-api
+- baseURL: https://api.swaggerhub.com
+  baseurl_source: declared
+  description: The Domains API from Telenor Sverige, for domains.
+  name: Telenor Sverige Domains API
+  slug: telenor-sverige-domains-api
+- baseURL: https://app.metricool.com/api
+  baseurl_source: declared
+  description: The Explore API from Telenor Sverige, for explore.
+  name: Telenor Sverige Explore API
+  slug: telenor-sverige-explore-api
+- baseURL: https://api.petrasecurity.com
+  baseurl_source: declared
+  description: The Failed Attacks API from Telenor Sverige, for failed attacks.
+  name: Telenor Sverige Failed Attacks API
+  slug: telenor-sverige-failed-attacks-api
+- baseURL: https://api.opper.ai
+  baseurl_source: declared
+  description: Reusable file storage for media inputs and generated outputs
+  name: Telenor Sverige Files API
+  slug: telenor-sverige-files-api
+- baseURL: https://api.opper.ai
+  baseurl_source: declared
+  description: Synchronous image generation
+  name: Telenor Sverige Images API
+  slug: telenor-sverige-images-api
+- baseURL: https://api.petrasecurity.com
+  baseurl_source: declared
+  description: The Incidents API from Telenor Sverige, for incidents.
+  name: Telenor Sverige Incidents API
+  slug: telenor-sverige-incidents-api
+- baseURL: https://api.test.osf.io/v2
+  baseurl_source: declared
+  description: The Licenses API from Telenor Sverige, for licenses.
+  name: Telenor Sverige Licenses API
+  slug: telenor-sverige-licenses-api
+- baseURL: https://api.opper.ai
+  baseurl_source: declared
+  description: Model registry and capabilities
+  name: Telenor Sverige Models API
+  slug: telenor-sverige-models-api
+- baseURL: https://api.swaggerhub.com
+  baseurl_source: declared
+  description: The Notifications API from Telenor Sverige, for notifications.
+  name: Telenor Sverige Notifications API
+  slug: telenor-sverige-notifications-api
+- baseURL: https://pago.qit.nu/checkout/merchantapi
+  baseurl_source: declared
+  description: The Orders API from Telenor Sverige, for orders.
+  name: Telenor Sverige Orders API
+  slug: telenor-sverige-orders-api
+- baseURL: https://apis.telenor.se/
+  baseurl_source: declared
+  description: A patient's measurement sessions, grouped and filterable the way the clinic works.
+  name: Telenor Sverige Patient Sessions API
+  slug: telenor-sverige-patientsessions-api
+- baseURL: https://apis.telenor.se/
+  baseurl_source: declared
+  description: The Platform.Api API from Telenor Sverige, for platform.api.
+  name: Telenor Sverige Platform.Api API
+  slug: telenor-sverige-platform-api-api
+- baseURL: https://api.petrasecurity.com
+  baseurl_source: declared
+  description: The Posture Reports API from Telenor Sverige, for posture reports.
+  name: Telenor Sverige Posture Reports API
+  slug: telenor-sverige-posture-reports-api
+- baseURL: https://api.cosuno.com/v1
+  baseurl_source: declared
+  description: The Projects API from Telenor Sverige, for projects.
+  name: Telenor Sverige Projects API
+  slug: telenor-sverige-projects-api
+- baseURL: https://api.runn.io
+  baseurl_source: declared
+  description: The Reports API from Telenor Sverige, for reports.
+  name: Telenor Sverige Reports API
+  slug: telenor-sverige-reports-api
+- baseURL: https://api.runn.io
+  baseurl_source: declared
+  description: The Roles API from Telenor Sverige, for roles.
+  name: Telenor Sverige Roles API
+  slug: telenor-sverige-roles-api
+- baseURL: https://apis.telenor.se/
+  baseurl_source: declared
+  description: The Schedule API from Telenor Sverige, for schedule.
+  name: Telenor Sverige Schedule API
+  slug: telenor-sverige-schedule-api
+- baseURL: https://apis.telenor.se/
+  baseurl_source: declared
+  description: The Search API from Telenor Sverige, for search.
+  name: Telenor Sverige Search API
+  slug: telenor-sverige-search-api
+- baseURL: https://apis.telenor.se/
+  baseurl_source: declared
+  description: One measurement session, and the clinician's tags on it (the first capability that lives only in the new model).
+  name: Telenor Sverige Sessions API
+  slug: telenor-sverige-sessions-api
+- baseURL: https://api.runn.io
+  baseurl_source: declared
+  description: The Skills API from Telenor Sverige, for skills.
+  name: Telenor Sverige Skills API
+  slug: telenor-sverige-skills-api
+- baseURL: https://api.petrasecurity.com
+  baseurl_source: declared
+  description: The Tenants API from Telenor Sverige, for tenants.
+  name: Telenor Sverige Tenants API
+  slug: telenor-sverige-tenants-api
+- baseURL: https://apis.telenor.se/
+  baseurl_source: declared
+  description: The Tool API from Telenor Sverige, for tool.
+  name: Telenor Sverige Tool API
+  slug: telenor-sverige-tool-api
+- baseURL: https://api.petrasecurity.com
+  baseurl_source: declared
+  description: The Usage API from Telenor Sverige, for usage.
+  name: Telenor Sverige Usage API
+  slug: telenor-sverige-usage-api
+- baseURL: https://api.petrasecurity.com
+  baseurl_source: declared
+  description: The Usage Xlsx API from Telenor Sverige, for usage xlsx.
+  name: Telenor Sverige Usage Xlsx API
+  slug: telenor-sverige-usage-xlsx-api
+- baseURL: https://apis.telenor.se/
+  baseurl_source: declared
+  description: The User API from Telenor Sverige, for user.
+  name: Telenor Sverige User API
+  slug: telenor-sverige-user-api
+- baseURL: https://api.cosuno.com/v1
+  baseurl_source: declared
+  description: The Users API from Telenor Sverige, for users.
+  name: Telenor Sverige Users API
+  slug: telenor-sverige-users-api
+- baseURL: https://api.cosuno.com/v1
+  baseurl_source: declared
+  description: The Webhooks API from Telenor Sverige, for webhooks.
+  name: Telenor Sverige Webhooks API
+  slug: telenor-sverige-webhooks-api
+artifact_total: 178
 common:
 - group: other
   href: https://artifacts.apis.io/telenor-sverige/capabilities/telenor-sverige-capability-edges.yml
@@ -638,7 +870,7 @@ modified: '2026-10-28'
 name: Telenor Sverige
 nav: Providers
 network: true
-overview: 'Telenor Sverige publishes 70 API contracts, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Account Management API, Agreement Management API, Customer Log API, and 34 more. Tagged areas include Company, Fixed Network, Mobile, Ordering, and Product Catalog.
+overview: 'Telenor Sverige publishes 70 API contracts, indexed on the [APIs.io](https://apis.io/) network as 83 APIs, including Account Management API, Agreement Management API, Customer Log API, and 80 more. Tagged areas include Company, Fixed Network, Mobile, Ordering, and Product Catalog.
 
 
   The Telenor Sverige catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -649,7 +881,7 @@ plans:
 - name: Telenor Sverige Plans Pricing
   plan_count: 0
   slug: telenor-sverige-plans-pricing
-random_paper: 3
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Telenor Sverige Rate Limits
@@ -669,7 +901,7 @@ rules:
   slug: telenor-sverige-rules
 score:
   band: developing
-  composite: 41.2
+  composite: 44.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -684,9 +916,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 35.94
+    base: 38.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.16
+    uncapped: 44.16
   coverage:
     artifact_dirs: 31
     catalog_earned: 63.8
@@ -694,12 +926,12 @@ score:
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.2
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 63.7
-    developer_ergonomics: 40.5
+    contract_quality: 76.5
+    developer_ergonomics: 39.5
     discoverability: 80.4
     operational_transparency: 9.5
   jurisdiction:
@@ -710,14 +942,14 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 41.2
+  previous_composite: 42.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 80.9
-      derived: 22
-      marker_coverage: 23.4
+      callable: 79.8
+      derived: 0
+      marker_coverage: 51.1
       total: 94
     mcp: derived
   regulatory:
@@ -726,8 +958,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 19.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

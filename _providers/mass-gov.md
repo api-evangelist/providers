@@ -26,7 +26,7 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
+  score: 3.0
+  scored_at: '2026-11-21'
 api_count: 0
 artifact_total: 1
 common:
@@ -80,7 +79,7 @@ name: Commonwealth of Massachusetts
 nav: Providers
 network: true
 overview: Commonwealth of Massachusetts is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Government, Massachusetts, Public Data, and Open Data.
-random_paper: 7
+random_paper: 1
 score:
   band: minimal
   composite: 1.6
@@ -110,12 +109,6 @@ score:
     developer_ergonomics: 0.0
     discoverability: 35.7
     operational_transparency: 0.0
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
   previous_composite: 1.6
   provenance:
     mcp: unknown
@@ -125,8 +118,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

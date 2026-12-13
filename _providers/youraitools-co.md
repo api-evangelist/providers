@@ -16,13 +16,14 @@ agent_readiness:
     agent_card: false
     agent_skills: false
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: documented
     error_semantics: derived
     event_surface_described: false
     idempotency: false
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-28'
+  score: 33.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 79
   human_in_the_loop: 3
@@ -193,8 +195,13 @@ apis:
   description: The YourAITools Listings API from YourAITools — 5 operation(s) for youraitools listings.
   name: YourAITools YourAITools Listings API
   slug: youraitools-co-youraitools-listings-api
-artifact_total: 33
+artifact_total: 32
 common:
+- group: other
+  href: https://artifacts.apis.io/youraitools-co/capabilities/youraitools-co-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/youraitools-co-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/youraitools-co/agentic-access/youraitools-co-agentic-access.yml
   title: ''
@@ -339,7 +346,7 @@ overview: 'YourAITools publishes 1 API contract, indexed on the [APIs.io](https:
   The YourAITools catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  YourAITools'' developer surface includes authentication, documentation, API reference, getting-started guide, support, and 22 more developer resources.'
+  YourAITools'' developer surface includes authentication, documentation, API reference, getting-started guide, support, and 23 more developer resources.'
 random_paper: 25
 rules:
 - authorship: generated
@@ -354,21 +361,16 @@ rules:
     info: 2
     warn: 11
   slug: youraitools-co-rules
-scopes:
-- name: YourAITools Scopes
-  scope_count: 0
-  slug: youraitools-co-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 43.8
+  composite: 42.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 17.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -376,22 +378,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.77
+    base: 42.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.76
+    uncapped: 42.11
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 30
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
     contract_quality: 51.4
-    developer_ergonomics: 61.9
+    developer_ergonomics: 60.5
     discoverability: 75.0
     operational_transparency: 14.3
   needs_work:
@@ -415,9 +417,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

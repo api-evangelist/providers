@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,11 +41,61 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-28'
+  score: 7.4
+  scored_at: '2026-12-12'
 api_count: 0
-artifact_total: 1
+artifact_total: 2
 common:
+- group: auth
+  href: https://artifacts.apis.io/beatport/security/beatport-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/beatport-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/beatport/well-known/beatport-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/beatport-security.txt
+- group: auth
+  href: https://artifacts.apis.io/beatport/well-known/beatport-api-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/beatport-api-security.txt
+- group: auth
+  href: https://artifacts.apis.io/beatport/well-known/beatport-account-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/beatport-account-security.txt
+- group: agent
+  href: https://artifacts.apis.io/beatport/well-known/beatport-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/beatport-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/beatport/hosts/beatport-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/beatport-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/beatport/vendors/beatport-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/beatport-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/beatport/packages/beatport-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/beatport-packages.yml
+- group: build
+  href: https://artifacts.apis.io/beatport/packages/beatport-packages.yml
+  title: ''
+  type: Packages
+  url: packages/beatport-packages.yml
+- group: auth
+  href: https://artifacts.apis.io/beatport/security/beatport-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/beatport-vulnerability-disclosure.yml
 - group: auth
   href: https://artifacts.apis.io/beatport/security/beatport-domain-security.yml
   title: ''
@@ -69,10 +121,6 @@ common:
   title: ''
   type: Authentication
   url: https://account.beatport.com
-- group: auth
-  title: ''
-  type: OAuth
-  url: https://api.beatport.com/v4/auth/o/
 - group: other
   title: ''
   type: Streaming
@@ -129,22 +177,6 @@ common:
   title: ''
   type: Careers
   url: https://about.beatport.com/careers
-- group: company
-  title: ''
-  type: Press
-  url: https://about.beatport.com/press
-- group: operate
-  title: ''
-  type: Contact
-  url: https://about.beatport.com/contact
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://support.beatport.com/hc/en-us/articles/4413335205268-Terms-and-Conditions
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://support.beatport.com/hc/en-us/articles/4413334796436-Privacy-Policy
 - group: build
   title: ''
   type: GitHub
@@ -173,6 +205,14 @@ common:
   title: ''
   type: TikTok
   url: https://www.tiktok.com/@beatport
+coverage:
+  checked: '2026-12-07'
+  detail: Beatport Developer portal requires partner login, blocking public access to the API documentation.
+  evidence:
+  - status: 200
+    url: https://api.beatport.com/v4/docs/
+  reason: auth-required
+  state: gated
 created: '2026-05-25'
 description: Beatport is the leading online music store and streaming platform for electronic dance music DJs and producers, founded in 2004 and headquartered in Denver, Colorado. Beatport sells high-quality downloads (lossless WAV, AIFF, and FLAC, plus AAC) of tracks, releases, and DJ tools across more than 150 electronic genres, and operates a subscription streaming tier — Beatport Streaming — that delivers catalog tracks directly into supported DJ applications and hardware including Pioneer DJ rekordbox, Serato DJ Pro, Denon DJ Engine DJ, Algoriddim djay, Virtual DJ, Traktor, and others through integration partners. The Beatport Group also operates Beatsource (open- format DJ streaming and download store), DJCity (open-format record pool), Beatport LINK and Beatsource LINK (in-app streaming for DJ software), BeatportAmp (distribution and rights management for labels, formerly Ampsuite), Plugin Boutique (audio software and plugin marketplace), Loopcloud (sample subscription for producers),
   Label Radar (demo submission), Beatport Live (live events and streaming), Beatportal (editorial and media), and the International Music Summit (IMS) industry conference. The company reports ten million registered users, eighty thousand labels, four hundred thousand artists, and four hundred million USD paid out to rights holders since launch. Beatport operates a v4 REST API at api.beatport.com governed by OAuth 2.0 (authorization-code grant) with an interactive Swagger-UI developer portal at /v4/docs/; access is gated to approved partners through the Beatport Partner Portal, and there is no public client-credentials tier for general developers. The API exposes the Beatport catalog (tracks, releases, artists, labels, genres, sub-genres, charts, playlists, my-beatport collections, holds, and DJ-oriented search filters such as BPM, key, and released-date) and is the same surface that powers the public beatport.com applications and third-party DJ-software integrations. Beatport does not publish
@@ -186,37 +226,37 @@ network: true
 overview: 'Beatport is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Music, Electronic Music, Dance Music, DJ, and Music Store.
 
 
-  Beatport''s developer surface includes authentication, pricing, GitHub presence, YouTube channel, and 28 more developer resources.'
-random_paper: 7
+  Beatport''s developer surface includes authentication, pricing, GitHub presence, YouTube channel, and 33 more developer resources.'
+random_paper: 25
 score:
-  band: minimal
-  composite: 8.5
+  band: emerging
+  composite: 15.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: 0.38
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 17.6
       weight: 0.15
-    base: 9.9
+    base: 15.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.52
+    uncapped: 15.4
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.9
   facets:
-    access_clarity: 0.0
+    access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 21.4
-    discoverability: 50.0
-    operational_transparency: 4.8
+    developer_ergonomics: 27.9
+    discoverability: 58.9
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -225,16 +265,18 @@ score:
     regions:
     - north-america
   previous_composite: 8.5
-  provenance: null
+  provenance:
+    conformance: unknown
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 17.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -245,6 +287,10 @@ security:
   name: Beatport Domain Security
   slug: beatport-domain-security
   summary_line: TLSv1.3 · DMARC
+- kind: vulnerability-disclosure
+  name: Beatport Vulnerability Disclosure
+  slug: beatport-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: beatport
 tags:
 - Music

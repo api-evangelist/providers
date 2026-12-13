@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 19.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.getdevboard.app
@@ -161,7 +163,7 @@ overview: 'App Tube d.o.o. is listed with 1 API on the [APIs.io](https://apis.io
 
 
   App Tube d.o.o.''s developer surface includes changelog, documentation, engineering blog, and 14 more developer resources.'
-random_paper: 17
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 73
@@ -186,11 +188,11 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 22.9
+    base: 22.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.54
+    uncapped: 22.48
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 53.2
     catalog_earned_first_party: 0.0
     catalog_gap: 61.9
@@ -201,7 +203,7 @@ score:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 21.2
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 73.2
     operational_transparency: 14.3
   needs_work:
@@ -225,13 +227,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/getdevboard-app/getdevboard-app-2026-12-08T212034.png
 security:
 - kind: domain-security
   name: App Tube d.o.o. Domain Security

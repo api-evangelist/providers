@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-28'
+  score: 32.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 1
@@ -57,31 +59,106 @@ apis:
   baseurl_source: declared
   description: Operations for managing account-level settings
   name: Amazon Fargate Account Settings API
+  phrasing_intents:
+  - id: putAccountSetting
+    intent: Change an account setting
+    question: How do I change an account setting for Fargate?
+  - id: listAccountSettings
+    intent: List account settings
+    question: What account settings are configured for my Fargate account?
+  phrasing_ops: 2
   slug: amazon-fargate-account-settings-api
 - baseURL: https://ecs.amazonaws.com
   baseurl_source: declared
   description: Operations for creating and managing ECS clusters
   name: Amazon Fargate Clusters API
+  phrasing_intents:
+  - id: createCluster
+    intent: Create an Fargate cluster
+    question: How do I create a new Fargate cluster for my containerized apps?
+  - id: describeClusters
+    intent: Describe Fargate clusters
+    question: How do I look up the settings of one or more Fargate clusters?
+  - id: listClusters
+    intent: List Fargate clusters
+    question: Which Fargate clusters exist in my account?
+  - id: deleteCluster
+    intent: Delete a Fargate cluster
+    question: How do I delete a Fargate cluster I no longer use?
+  phrasing_ops: 4
   slug: amazon-fargate-clusters-api
 - baseURL: https://ecs.amazonaws.com
   baseurl_source: declared
   description: Operations for deploying and managing long-running services
   name: Amazon Fargate Services API
+  phrasing_intents:
+  - id: createService
+    intent: Run a Fargate service
+    question: How do I run a task definition on Fargate without managing servers?
+  - id: describeServices
+    intent: Describe Fargate services
+    question: What is the status of my Fargate services?
+  - id: listServices
+    intent: List Fargate services in a cluster
+    question: Which Fargate services are running in my cluster?
+  - id: updateService
+    intent: Update a Fargate service
+    question: How do I scale a Fargate service up or down?
+  - id: deleteService
+    intent: Delete a Fargate service
+    question: How do I delete a Fargate service that still has tasks running?
+  phrasing_ops: 5
   slug: amazon-fargate-services-api
 - baseURL: https://ecs.amazonaws.com
   baseurl_source: declared
   description: Operations for tagging ECS resources
   name: Amazon Fargate Tagging API
+  phrasing_intents:
+  - id: tagResource
+    intent: Tag an Fargate resource
+    question: How do I tag an ECS task or service with custom metadata?
+  - id: listTagsForResource
+    intent: List tags on an Fargate resource
+    question: What tags are attached to an ECS task or service?
+  phrasing_ops: 2
   slug: amazon-fargate-tagging-api
 - baseURL: https://ecs.amazonaws.com
   baseurl_source: declared
   description: Operations for registering and managing task definitions
   name: Amazon Fargate Task Definitions API
+  phrasing_intents:
+  - id: registerTaskDefinition
+    intent: Register a Fargate task definition
+    question: How do I register a new Fargate task definition with container definitions?
+  - id: describeTaskDefinition
+    intent: Describe a Fargate task definition
+    question: What container definitions and CPU/memory does a Fargate task definition have?
+  - id: listTaskDefinitions
+    intent: List Fargate task definitions
+    question: Which Fargate task definitions have I registered?
+  - id: deregisterTaskDefinition
+    intent: Deregister a Fargate task definition
+    question: How do I deregister a Fargate task definition revision?
+  phrasing_ops: 4
   slug: amazon-fargate-task-definitions-api
 - baseURL: https://ecs.amazonaws.com
   baseurl_source: declared
   description: Operations for running and managing Fargate tasks
   name: Amazon Fargate Tasks API
+  phrasing_intents:
+  - id: runTask
+    intent: Run a Fargate task
+    question: How do I start a container task on Fargate without managing servers?
+  - id: stopTask
+    intent: Stop a Fargate task
+    question: How do I stop a running Fargate task?
+  - id: describeTasks
+    intent: Describe Fargate tasks
+    question: What is the status and network config of my Fargate tasks?
+  - id: listTasks
+    intent: List Fargate tasks
+    question: Which Fargate tasks are running in my cluster?
+  phrasing_ops: 4
   slug: amazon-fargate-tasks-api
 arazzos:
 - description: Enumerate clusters, describe one, then list its services and running tasks.
@@ -636,7 +713,7 @@ plans:
 - name: Amazon Fargate Plans Pricing
   plan_count: 5
   slug: amazon-fargate-plans-pricing
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 40
   name: Amazon Fargate Rate Limits
@@ -679,7 +756,7 @@ rules:
   slug: amazon-fargate-spectral-rules
 score:
   band: strong
-  composite: 64.5
+  composite: 64.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -694,22 +771,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.16
+    base: 62.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.49
+    uncapped: 64.57
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 96.0
     catalog_earned_first_party: 24.0
     catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 87.2
     contract_governance: 31.8
     contract_quality: 36.1
-    developer_ergonomics: 79.8
+    developer_ergonomics: 80.2
     discoverability: 85.0
     operational_transparency: 57.1
   previous_composite: 64.5
@@ -728,8 +805,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -14,10 +14,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.5
-  scored_at: '2026-11-28'
+  score: 47.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -189,6 +191,22 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/agentlinkops-com-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://agentlinkops.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://agentlinkops.com/.well-known/skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.agentlinkops.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.agentlinkops.com/.well-known/skills/index.json
 created: '2026-11-01'
 description: AgentLinkOps provides a platform for backlink monitoring, discovery, and analysis, enabling agents to track competitor backlinks, manage link-building campaigns, and ensure internal link health. The service offers email alerts for broken or changed links, detailed reporting, and integrates with MCP for scoped REST API access. Backed by Amenti Labs LLC, it aims to improve SEO and link strategy for businesses and developers.
 image: https://agentlinkops.com/images/og-default.png
@@ -210,8 +228,8 @@ overview: 'AgentLinkOps publishes 1 API contract indexed on the [APIs.io](https:
   The AgentLinkOps catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AgentLinkOps'' developer surface includes CLI, changelog, signup flow, engineering blog, getting-started guide, documentation, API reference, and 21 more developer resources.'
-random_paper: 21
+  AgentLinkOps'' developer surface includes CLI, changelog, signup flow, engineering blog, getting-started guide, documentation, API reference, and 25 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -227,7 +245,7 @@ rules:
   slug: agentlinkops-com-rules
 score:
   band: developing
-  composite: 41.7
+  composite: 43.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -242,22 +260,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.92
+    base: 43.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.74
+    uncapped: 43.28
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 51.8
     catalog_earned_first_party: 0.0
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.6
   facets:
     access_clarity: 38.3
     contract_governance: 22.0
     contract_quality: 59.3
-    developer_ergonomics: 38.1
+    developer_ergonomics: 45.8
     discoverability: 73.2
     operational_transparency: 14.3
   needs_work:
@@ -282,12 +300,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/agentlinkops-com/agentlinkops-com-2026-12-08T091729.png
 security:
 - kind: domain-security
   name: AgentLinkOps Domain Security

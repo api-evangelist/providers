@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-11-28'
+  generated: '2026-07-22'
   label: Unknown
   method: derived
   onboarding: unknown
@@ -17,11 +17,11 @@ description: Threshold Ventures is an early-stage venture capital firm based in 
   fund following the rebrand.
 image: https://threshold.vc/favicon.ico
 layout: provider
-modified: '2026-07-17'
+modified: '2026-12-06'
 name: Threshold Ventures
 nav: Providers
 network: true
-random_paper: 12
+random_paper: 6
 slug: threshold-ventures
 tags:
 - Venture Capital

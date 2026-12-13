@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.3
-  scored_at: '2026-11-28'
+  score: 48.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -60,6 +62,11 @@ apis:
   slug: accountexecutivejobs-com-jobs-api
 artifact_total: 6
 common:
+- group: other
+  href: https://artifacts.apis.io/accountexecutivejobs-com/capabilities/accountexecutivejobs-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/accountexecutivejobs-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/accountexecutivejobs-com/agentic-access/accountexecutivejobs-com-agentic-access.yml
   title: ''
@@ -186,6 +193,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/accountexecutivejobs-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://accountexecutivejobs.com/.well-known/agent-skills/index.json
 created: '2026-10-31'
 description: AccountExecutiveJobs.com is a niche job board focused on connecting sales professionals, especially account executives, with employers. It offers specialized listings that highlight compensation, territory, and sales motion, helping candidates quickly assess fit. Employers can post reusable job slots, access templates, and tools for hiring sales talent. The platform emphasizes transparency of pay and role specifics, catering to SaaS, B2B, and revenue teams.
 image: https://accountexecutivejobs.com/static-images/og/aejobs-og-default.png
@@ -200,12 +211,12 @@ overview: 'AccountExecutiveJobs.com publishes 1 API contract indexed on the [API
   The AccountExecutiveJobs.com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AccountExecutiveJobs.com''s developer surface includes documentation, pricing, engineering blog, and 24 more developer resources.'
+  AccountExecutiveJobs.com''s developer surface includes documentation, pricing, engineering blog, and 26 more developer resources.'
 plans:
 - name: AccountExecutiveJobs.com Plans Pricing
   plan_count: 3
   slug: accountexecutivejobs-com-plans-pricing
-random_paper: 25
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -221,7 +232,7 @@ rules:
   slug: accountexecutivejobs-com-rules
 score:
   band: developing
-  composite: 43.2
+  composite: 44.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -230,22 +241,22 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 40.87
+    base: 42.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.16
+    uncapped: 44.36
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 76.6
     contract_governance: 18.2
     contract_quality: 44.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 17.9
     discoverability: 87.5
     operational_transparency: 9.5
   needs_work:
@@ -270,8 +281,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

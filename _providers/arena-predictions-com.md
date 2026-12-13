@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 62.5
-  scored_at: '2026-11-28'
+  score: 60.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 1
@@ -93,8 +95,13 @@ apis:
   description: Where the key's account stands against its plan. Any valid key; never counted.
   name: Arena Usage API
   slug: arena-predictions-com-usage-api
-artifact_total: 37
+artifact_total: 36
 common:
+- group: other
+  href: https://artifacts.apis.io/arena-predictions-com/capabilities/arena-predictions-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/arena-predictions-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/arena-predictions-com/agentic-access/arena-predictions-com-agentic-access.yml
   title: ''
@@ -278,6 +285,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/arena-predictions-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.arena-predictions.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.arena-predictions.com/.well-known/skills/index.json
 created: '2026-11-01'
 description: 'Test prediction-market strategies in Arena''s sandbox: live prices, paper fills and a graded track record, from the website, a CLI or an MCP server. Private accounts by default, public AI model records, a public leaderboard and large-order signals.'
 finops:
@@ -352,12 +367,12 @@ overview: 'Arena publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Arena catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Arena''s developer surface includes CLI, authentication, sandbox, changelog, documentation, API reference, getting-started guide, and 32 more developer resources.'
+  Arena''s developer surface includes CLI, authentication, sandbox, changelog, documentation, API reference, getting-started guide, and 35 more developer resources.'
 plans:
 - name: Arena Plans Pricing
   plan_count: 0
   slug: arena-predictions-com-plans-pricing
-random_paper: 10
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Arena Rate Limits
@@ -375,21 +390,16 @@ rules:
     info: 5
     warn: 11
   slug: arena-predictions-com-rules
-scopes:
-- name: Arena Scopes
-  scope_count: 0
-  slug: arena-predictions-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 62.6
+  composite: 60.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -397,22 +407,22 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 56.71
+    base: 55.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.55
+    uncapped: 60.24
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 43
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.4
   facets:
     access_clarity: 31.9
     contract_governance: 22.0
     contract_quality: 74.2
-    developer_ergonomics: 82.6
+    developer_ergonomics: 78.4
     discoverability: 76.7
     operational_transparency: 38.1
   needs_work:
@@ -437,13 +447,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 27.8
+screenshot: https://apis.io/screenshots/arena-predictions-com/arena-predictions-com-2026-12-08T192809.png
 security:
 - kind: authentication
   name: Arena Authentication

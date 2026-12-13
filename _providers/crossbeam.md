@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Read (and timeline-write) access to Crossbeam Ecosystem Intelligence — partners, populations, reports/overlaps, and real-time signals — via a versioned REST API secured with OAuth 2.0. Requires an Aut
@@ -250,6 +252,14 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/crossbeam-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/getcrossbeam/crossbeam-claude-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/getcrossbeam/crossbeam-plugin
 created: '2026-07-17'
 description: 'Crossbeam is the leading Ecosystem-Led Growth (ELG) platform: a secure data-collaboration network that lets companies compare CRM data with their partners to uncover shared customers, overlapping prospects, and co-selling opportunities without exposing sensitive records. It turns partner-sourced overlaps, populations, and real-time signals into "Ecosystem Intelligence" that flows into GTM tools and AI agents. Crossbeam exposes this data through a REST Partner API (OAuth 2.0), real-time Signals webhooks, a remote MCP server, and in-app AI Chat, backed by SOC 2 Type II, GDPR, CCPA, and PCI DSS compliance.'
 finops:
@@ -276,7 +286,7 @@ overview: 'Crossbeam is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Crossbeam catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Crossbeam''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, pricing, and 34 more developer resources.'
+  Crossbeam''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, pricing, and 36 more developer resources.'
 plans:
 - name: Crossbeam Plans Pricing
   plan_count: 8
@@ -284,7 +294,7 @@ plans:
 - name: Crossbeam Price Estimates
   plan_count: 0
   slug: crossbeam-price-estimates
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Crossbeam Rate Limits
@@ -296,7 +306,7 @@ scopes:
   summary_line: 6 scopes
 score:
   band: strong
-  composite: 60.2
+  composite: 59.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -305,9 +315,9 @@ score:
       mean: 15.1
       score: 45.1
       weight: 0.15
-    base: 55.74
+    base: 55.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.24
+    uncapped: 59.88
   coverage:
     artifact_dirs: 28
     catalog_earned: 52.0
@@ -315,12 +325,12 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 74.5
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 76.2
+    developer_ergonomics: 74.4
     discoverability: 71.7
     operational_transparency: 50.0
   previous_composite: 60.2
@@ -340,8 +350,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

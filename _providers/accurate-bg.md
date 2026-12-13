@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.0
-  scored_at: '2026-11-28'
+  score: 22.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -104,7 +106,7 @@ apis:
   description: Employment and education verification attempts.
   name: Accurate Background Verifications API
   slug: accurate-bg-verifications-api
-artifact_total: 27
+artifact_total: 29
 collections:
 - collection_type: open
   name: Accurate Background Adjudication API
@@ -134,6 +136,66 @@ collections:
   name: Accurate Background Adjudication Verifications API
   slug: open-accurate-bg-verifications-api
 common:
+- group: design
+  href: https://artifacts.apis.io/accurate-bg/rules/accurate-bg-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/accurate-bg-rules.yml
+- group: design
+  href: https://artifacts.apis.io/accurate-bg/vocabulary/accurate-bg-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/accurate-bg-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/accurate-bg/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/accurate-bg/conformance/accurate-bg-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/accurate-bg-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/accurate-bg/llms/accurate-bg-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/accurate-bg-llms.txt
+- group: other
+  href: https://artifacts.apis.io/accurate-bg/hosts/accurate-bg-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/accurate-bg-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/accurate-bg/integrations/accurate-bg-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/accurate-bg-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/accurate-bg/vendors/accurate-bg-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/accurate-bg-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.accurate.com/support/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.accurate.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.accurate.com/privacy-policy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.accurate.com/about-us/news/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.accurate.com/about-us/leadership/
 - group: company
   title: ''
   type: Blog
@@ -162,11 +224,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/accurate-bg-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/accurate-bg/scopes/accurate-bg-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/accurate-bg-scopes.yml
 - group: company
   title: ''
   type: LinkedIn
@@ -202,8 +259,26 @@ common:
   title: ''
   type: FinOps
   url: finops/accurate-bg-finops.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.accurate.com
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.accuratebackground.com/
+coverage:
+  checked: '2026-12-06'
+  detail: API endpoints require authentication and return 401 for OpenAPI fetches.
+  evidence:
+  - status: 400
+    url: https://api.accuratebackground.com/openapi.json
+  - status: 401
+    url: https://api.accuratebackground.com/v3/openapi.json
+  reason: auth-required
+  state: gated
 created: '2026-07-03'
-description: Accurate Background is an employment background screening and workforce compliance company. Its Accurate API (v3) lets HR platforms, ATS/HRIS vendors, and staffing tools embed background checks - criminal searches, SSN trace, employment and education verification, drug and health screening, driving records, identity/work authorization (Form I-9, E-Verify), and international screening - directly into their own applications. Integrators create candidates, order preset or custom screening packages, track order status and ETA, retrieve completed reports, adjudicate results, and receive status updates via webhooks. A free developer account and sandbox environment are available for testing; production access is provisioned under a screening services agreement.
+description: Accurate Background provides comprehensive employment background screening and workforce compliance solutions for businesses of all sizes. Their Accurate API (v3) enables HR platforms, ATS/HRIS vendors, and staffing tools to embed a wide range of background checks—including criminal searches, SSN trace, employment and education verification, drug and health screening, driving records, identity/work authorization (Form I‑9, E‑Verify), and international screening—directly into applications. Clients can create candidate profiles, order preset or custom screening packages, monitor order status and ETA, retrieve completed reports, and receive real‑time status updates via webhooks. The platform offers a free developer account and sandbox environment for testing, with production access granted under a formal screening services agreement that ensures data security and regulatory compliance.
 finops:
 - has_sources: true
   method: generated
@@ -224,12 +299,12 @@ overview: 'Accurate Background publishes 1 API contract, indexed on the [APIs.io
   The Accurate Background catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Accurate Background''s developer surface includes engineering blog, authentication, documentation, API reference, signup flow, and 10 more developer resources.'
+  Accurate Background''s developer surface includes support, engineering blog, authentication, documentation, API reference, signup flow, and 23 more developer resources.'
 plans:
 - name: Accurate Background Plans Pricing
   plan_count: 3
   slug: accurate-bg-plans-pricing
-random_paper: 20
+random_paper: 22
 rate_limits:
 - limit_count: 3
   name: Accurate Background Rate Limits
@@ -253,15 +328,15 @@ scopes:
   slug: accurate-bg-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 30.3
+  band: developing
+  composite: 39.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.47
+      contribution: 0.85
       facet: regulatory
       mean: 18.8
-      score: 15.7
+      score: 24.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -269,41 +344,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.48
+    base: 39.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.3
+    uncapped: 39.53
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 47.5
+    artifact_dirs: 27
+    catalog_earned: 48.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 66.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.2
   facets:
-    access_clarity: 17.0
-    contract_governance: 13.6
+    access_clarity: 25.5
+    contract_governance: 22.0
     contract_quality: 48.0
-    developer_ergonomics: 31.0
-    discoverability: 73.2
-    operational_transparency: 7.1
+    developer_ergonomics: 45.9
+    discoverability: 76.8
+    operational_transparency: 21.4
   previous_composite: 30.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 9
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 24.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -317,6 +395,12 @@ security:
   name: Accurate Background Domain Security
   slug: accurate-bg-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: accurate-bg-create-and-track-order
+  slug: accurate-bg-create-and-track-order
+- name: accurate-bg-create-or-update-candidate
+  slug: accurate-bg-create-or-update-candidate
 slug: accurate-bg
 tags:
 - Background Checks

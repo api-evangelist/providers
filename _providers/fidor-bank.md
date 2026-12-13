@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Fidor''s REST API for Customers, Accounts, Transfers, Transactions and Account Information, secured with OAuth2 (authorization-code flow). Now retired: the sandbox (*.sandbox.fidor.com) and production '
@@ -99,7 +101,7 @@ overview: 'Fidor Bank is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
 
   Fidor Bank''s developer surface includes authentication and 7 more developer resources.'
-random_paper: 1
+random_paper: 9
 score:
   band: minimal
   composite: 0.0
@@ -133,6 +135,9 @@ score:
     reasons:
     - owner: catalog
       reason: never_enriched
+  open_source:
+    applies: true
+    score: 0.0
   previous_composite: 0.0
   provenance: null
   regulatory:
@@ -141,8 +146,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 4.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

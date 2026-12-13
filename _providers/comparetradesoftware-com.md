@@ -37,6 +37,11 @@ apis:
   slug: comparetradesoftware-com-mcp-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/comparetradesoftware-com/capabilities/comparetradesoftware-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/comparetradesoftware-com-capability-edges.yml
 - group: agent
   title: ''
   type: MCPServer
@@ -203,12 +208,12 @@ overview: 'Compare Trade Software publishes 1 API contract, indexed on the [APIs
   The Compare Trade Software catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Compare Trade Software''s developer surface includes authentication and 30 more developer resources.'
+  Compare Trade Software''s developer surface includes authentication and 31 more developer resources.'
 plans:
 - name: Compare Trade Software Plans Pricing
   plan_count: 0
   slug: comparetradesoftware-com-plans-pricing
-random_paper: 14
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Compare Trade Software Rate Limits

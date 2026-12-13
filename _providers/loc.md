@@ -22,12 +22,13 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-28'
+  score: 24.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -53,7 +55,7 @@ agentic_access:
   operation_count: 127
   slug: loc-agentic-access
   summary_line: 127 operations
-api_count: 11
+api_count: 12
 apis:
 - description: The Chronicling America API provides access to the historic American newspapers collection digitized by the Library of Congress and its partners. Endpoints allow searching and retrieving pages, titles
   name: Chronicling America API
@@ -199,7 +201,7 @@ apis:
   description: The Titles API from Library of Congress — 3 operation(s) for titles.
   name: Library of Congress Titles API
   slug: loc-titles-api
-artifact_total: 64
+artifact_total: 131
 collections:
 - collection_type: open
   name: Congress.gov amendments API
@@ -274,6 +276,83 @@ collections:
   name: Congress.gov amendments treaty API
   slug: open-loc-treaty-api
 common:
+- group: design
+  href: https://artifacts.apis.io/loc/rules/loc-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/loc-rules.yml
+- group: design
+  href: https://artifacts.apis.io/loc/rules/loc-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/loc-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/loc/json-ld/loc-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/loc-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/loc/vocabulary/loc-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/loc-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/loc/data-model/loc-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/loc-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.loc.gov/legal/vulnerability-disclosure-program/
+- group: design
+  href: https://artifacts.apis.io/loc/errors/loc-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/loc-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/loc/conformance/loc-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/loc-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/loc/overlays/loc-collections-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/loc-collections-api-certification-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/loc/well-known/loc-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/loc-security.txt
+- group: auth
+  href: https://artifacts.apis.io/loc/well-known/loc-loc-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/loc-loc-security.txt
+- group: agent
+  href: https://artifacts.apis.io/loc/well-known/loc-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/loc-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/loc/hosts/loc-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/loc-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/loc/vendors/loc-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/loc-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.loc.gov/help/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.loc.gov/legal/privacy-policy/
 - group: other
   href: https://artifacts.apis.io/loc/capabilities/loc-capability-edges.yml
   title: ''
@@ -327,10 +406,6 @@ common:
   title: ''
   type: Pricing
   url: https://www.loc.gov/apis/
-- group: operate
-  title: ''
-  type: StatusPage
-  url: https://uptime.com/upstatus/loc.gov
 - group: other
   title: ''
   type: X
@@ -366,9 +441,207 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/loc.png
 json_schemas:
+- name: AmendmentActions
+  property_count: 0
+  slug: loc-amendment-actions
+- name: AmendmentAmendments
+  property_count: 0
+  slug: loc-amendment-amendments
+- name: AmendmentCosponsors
+  property_count: 0
+  slug: loc-amendment-cosponsors
+- name: AmendmentNumber
+  property_count: 10
+  slug: loc-amendment-number
+- name: Amendment
+  property_count: 8
+  slug: loc-amendment
+- name: AmendmentText
+  property_count: 0
+  slug: loc-amendment-text
+- name: Amendments
+  property_count: 7
+  slug: loc-amendments
+- name: BillDetail
+  property_count: 12
+  slug: loc-bill-detail
+- name: Bill
+  property_count: 10
+  slug: loc-bill
+- name: BoundCongressionalRecord
+  property_count: 1
+  slug: loc-bound-congressional-record
+- name: CoSponsor
+  property_count: 10
+  slug: loc-co-sponsor
+- name: CommitteeBills
+  property_count: 3
+  slug: loc-committee-bills
+- name: CommitteeDetail
+  property_count: 9
+  slug: loc-committee-detail
+- name: CommitteeHouseCommunication
+  property_count: 7
+  slug: loc-committee-house-communication
+- name: CommitteeMeetingDetail
+  property_count: 16
+  slug: loc-committee-meeting-detail
+- name: CommitteeMeeting
+  property_count: 0
+  slug: loc-committee-meeting
+- name: CommitteeNominations
+  property_count: 0
+  slug: loc-committee-nominations
+- name: CommitteePrintDetail
+  property_count: 10
+  slug: loc-committee-print-detail
+- name: CommitteePrintDetailText
+  property_count: 0
+  slug: loc-committee-print-detail-text
+- name: CommitteePrint
+  property_count: 0
+  slug: loc-committee-print
+- name: CommitteeReportsNumber
+  property_count: 0
+  slug: loc-committee-reports-number
+- name: CommitteeReports
+  property_count: 0
+  slug: loc-committee-reports
+- name: CommitteeReportsText
+  property_count: 0
+  slug: loc-committee-reports-text
+- name: CommitteeSenateCommunication
+  property_count: 7
+  slug: loc-committee-senate-communication
+- name: Committees
+  property_count: 8
+  slug: loc-committees
 - name: Congress.gov API Schemas
   property_count: 0
   slug: loc-congress-gov
+- name: Congresses
+  property_count: 0
+  slug: loc-congresses
+- name: CongressionalRecord
+  property_count: 2
+  slug: loc-congressional-record
+- name: CrsReportDetail
+  property_count: 13
+  slug: loc-crs-report-detail
+- name: CrsReport
+  property_count: 1
+  slug: loc-crs-report
+- name: DailyCongressionalRecordArticles
+  property_count: 1
+  slug: loc-daily-congressional-record-articles
+- name: DailyCongressionalRecordIssue
+  property_count: 1
+  slug: loc-daily-congressional-record-issue
+- name: DailyCongressionalRecord
+  property_count: 0
+  slug: loc-daily-congressional-record
+- name: HearingDetail
+  property_count: 11
+  slug: loc-hearing-detail
+- name: Hearings
+  property_count: 0
+  slug: loc-hearings
+- name: HouseCommunicationTypeNumber
+  property_count: 15
+  slug: loc-house-communication-type-number
+- name: HouseCommunications
+  property_count: 1
+  slug: loc-house-communications
+- name: HouseRequirement
+  property_count: 1
+  slug: loc-house-requirement
+- name: HouseRequirements
+  property_count: 1
+  slug: loc-house-requirements
+- name: HouseVoteMembers
+  property_count: 14
+  slug: loc-house-vote-members
+- name: HouseVoteNumber
+  property_count: 14
+  slug: loc-house-vote-number
+- name: HouseVote
+  property_count: 13
+  slug: loc-house-vote
+- name: Issue
+  property_count: 4
+  slug: loc-issue
+- name: ItemResponse
+  property_count: 3
+  slug: loc-item-response
+- name: LawNumber
+  property_count: 23
+  slug: loc-law-number
+- name: Law
+  property_count: 11
+  slug: loc-law
+- name: MatchCommunications
+  property_count: 1
+  slug: loc-match-communications
+- name: Member
+  property_count: 15
+  slug: loc-member
+- name: MemberSponsoredLegislation
+  property_count: 0
+  slug: loc-member-sponsored-legislation
+- name: Members
+  property_count: 8
+  slug: loc-members
+- name: NewspaperList
+  property_count: 1
+  slug: loc-newspaper-list
+- name: NominationActions
+  property_count: 1
+  slug: loc-nomination-actions
+- name: NominationCommittees
+  property_count: 1
+  slug: loc-nomination-committees
+- name: NominationHearing
+  property_count: 1
+  slug: loc-nomination-hearing
+- name: NominationNominee
+  property_count: 1
+  slug: loc-nomination-nominee
+- name: Nomination
+  property_count: 1
+  slug: loc-nomination
+- name: Nominations
+  property_count: 1
+  slug: loc-nominations
+- name: PageResults
+  property_count: 4
+  slug: loc-page-results
+- name: Resource
+  property_count: 3
+  slug: loc-resource
+- name: SearchResponse
+  property_count: 3
+  slug: loc-search-response
+- name: SenateCommunicationTypeNumber
+  property_count: 8
+  slug: loc-senate-communication-type-number
+- name: SenateCommunications
+  property_count: 1
+  slug: loc-senate-communications
+- name: Summaries
+  property_count: 0
+  slug: loc-summaries
+- name: TitleResults
+  property_count: 2
+  slug: loc-title-results
+- name: Title
+  property_count: 6
+  slug: loc-title
+- name: TreatyCommittees
+  property_count: 1
+  slug: loc-treaty-committees
+- name: TreatyDetail
+  property_count: 1
+  slug: loc-treaty-detail
 jsonld:
 - class_count: 11
   name: Loc Context
@@ -379,20 +652,20 @@ modified: '2026-09-16'
 name: Library of Congress
 nav: Providers
 network: true
-overview: 'Library of Congress publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Amendments API, Bill API, Bound Congressional Record API, and 26 more. Tagged areas include Library, Government, Congress, Legislative, and Digital Collections.
+overview: 'Library of Congress publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Amendments API, Bill API, Bound Congressional Record API, and 26 more. Tagged areas include Library, Government, Congress, Legislative, and Digital Collections.
 
 
-  The Library of Congress catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Library of Congress catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Library of Congress'' developer surface includes authentication, documentation, engineering blog, pricing, and 13 more developer resources.'
+  Library of Congress'' developer surface includes support, authentication, documentation, engineering blog, pricing, and 27 more developer resources.'
 plans:
 - name: Library of Congress Plans Pricing
   plan_count: 3
   slug: loc-plans-pricing
-random_paper: 6
+random_paper: 10
 rate_limits:
-- limit_count: 0
+- limit_count: 6
   name: Library of Congress Rate Limits
   slug: loc-rate-limits
 rules:
@@ -407,35 +680,47 @@ rules:
     info: 3
     warn: 3
   slug: loc-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Library of Congress API Rules
+  rule_count: 59
+  severity_counts:
+    error: 41
+    hint: 0
+    info: 6
+    warn: 12
+  slug: loc-rules
 score:
-  band: thin
-  composite: 37.1
+  band: developing
+  composite: 46.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.62
+      contribution: 1.22
       facet: regulatory
       mean: 18.4
-      score: 22.5
+      score: 26.5
       weight: 0.15
-    base: 36.51
+    base: 45.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.13
+    uncapped: 46.51
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 52.3
+    artifact_dirs: 31
+    catalog_earned: 70.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 62.8
+    catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.4
   facets:
-    access_clarity: 25.5
-    contract_governance: 9.8
-    contract_quality: 63.7
-    developer_ergonomics: 31.0
-    discoverability: 62.5
-    operational_transparency: 14.3
+    access_clarity: 34.0
+    contract_governance: 31.8
+    contract_quality: 70.4
+    developer_ergonomics: 34.9
+    discoverability: 73.2
+    operational_transparency: 21.4
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -445,20 +730,22 @@ score:
   previous_composite: 37.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 28.6
       derived: 0
       marker_coverage: 0.0
       total: 28
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 26.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

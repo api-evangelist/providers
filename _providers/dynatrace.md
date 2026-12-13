@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.5
-  scored_at: '2026-11-28'
+  score: 47.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 60
   human_in_the_loop: 0
@@ -548,6 +550,70 @@ apis:
     question: How do I map claims from an external token to a service user and scopes?
   phrasing_ops: 12
   slug: dynatrace-workload-identity-federation-api
+- baseURL: https://api.dynatrace.com
+  baseurl_source: declared
+  description: Operations for listing environments in the account
+  name: Dynatrace Environments API
+  phrasing_intents:
+  - id: listEnvironments
+    intent: List environments with their names and URLs
+    question: What are the names and URLs of all environments in my account?
+  phrasing_ops: 1
+  slug: dynatrace-environments-api
+- baseURL: https://api.dynatrace.com
+  baseurl_source: declared
+  description: Operations for managing user groups and group membership
+  name: Dynatrace Groups API
+  phrasing_intents:
+  - id: listGroups
+    intent: List user groups in an account
+    question: Which groups control access and permissions in my account?
+  - id: createGroup
+    intent: Create a user group
+    question: How do I create a new group so I can grant a team access?
+  - id: getGroup
+    intent: Get a group's details and permissions
+    question: What permissions has a specific group been assigned?
+  - id: updateGroup
+    intent: Update a group's name and description
+    question: Can I change a group's description without touching its permissions?
+  - id: deleteGroup
+    intent: Permanently delete a group
+    question: Do users lose access when their group is permanently deleted?
+  phrasing_ops: 5
+  slug: dynatrace-groups-api
+- baseURL: https://api.dynatrace.com
+  baseurl_source: declared
+  description: Operations for querying account-level permissions
+  name: Dynatrace Permissions API
+  phrasing_intents:
+  - id: listPermissions
+    intent: List permissions defined for an account
+    question: Which permissions can groups be granted in my account?
+  phrasing_ops: 1
+  slug: dynatrace-permissions-api
+- baseURL: https://api.dynatrace.com
+  baseurl_source: declared
+  description: Operations for managing account users
+  name: Dynatrace Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users with profiles and memberships
+    question: Which people are in my account and what groups are they in?
+  - id: createUser
+    intent: Create a user and send an invitation
+    question: How do I invite a new user with their first and last name?
+  - id: getUser
+    intent: Get a user's profile
+    question: What profile information do we hold for a particular user?
+  - id: updateUser
+    intent: Replace a user's profile and groups
+    question: Can I correct a user's name and reset their groups in one update?
+  - id: deleteUser
+    intent: Permanently delete a user
+    question: Does deleting a user cut off their access to every environment immediately?
+  phrasing_ops: 5
+  slug: dynatrace-users-api
 arazzos:
 - description: Enumerate users, groups, and permissions across a Dynatrace account for an access review.
   name: Dynatrace Audit Account Access
@@ -594,7 +660,7 @@ arazzos:
 - description: Resolve a service by name, read its details, and list problems impacting it.
   name: Dynatrace Find Problems Affecting a Named Service
   slug: dynatrace-service-problem-lookup-workflow
-artifact_total: 597
+artifact_total: 601
 asyncapis:
 - description: Dynatrace delivers problem lifecycle notifications to client-provided webhook endpoints via HTTP POST. When a problem is opened, updated, merged, or resolved, Dynatrace sends a notification payload to
   name: Dynatrace Problem Notifications API
@@ -1337,6 +1403,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/dynatrace-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/dynatrace/backstage-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/dynatrace/dtctl
 created: '2025-01-08'
 description: Dynatrace is a software intelligence platform that provides application performance monitoring, artificial intelligence for operations, cloud infrastructure monitoring, and digital experience management.
 examples:
@@ -2771,13 +2845,13 @@ modified: '2026-08-29'
 name: Dynatrace
 nav: Providers
 network: true
-overview: 'Dynatrace publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 44 APIs, including Entities API, Events API, Logs API, and 41 more. Tagged areas include AI Operations, Analytics, APM, Application Performance Monitoring, and Application Security.
+overview: 'Dynatrace publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 48 APIs, including Entities API, Events API, Logs API, and 45 more. Tagged areas include AI Operations, Analytics, APM, Application Performance Monitoring, and Application Security.
 
 
   The Dynatrace catalog on APIs.io includes 1 event-driven AsyncAPI specification, 21 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Dynatrace''s developer surface includes sandbox, authentication, developer portal, documentation, getting-started guide, API reference, changelog, and 137 more developer resources.'
+  Dynatrace''s developer surface includes sandbox, authentication, developer portal, documentation, getting-started guide, API reference, changelog, and 139 more developer resources.'
 plans:
 - name: Dynatrace Plans Pricing
   plan_count: 19
@@ -2785,7 +2859,7 @@ plans:
 - name: Dynatrace Price Estimates
   plan_count: 0
   slug: dynatrace-price-estimates
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 8
   name: Dynatrace Rate Limits
@@ -2845,7 +2919,7 @@ scopes:
   summary_line: 3 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 84.9
+  composite: 87.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2860,23 +2934,23 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 78.9
+    base: 81.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 84.92
+    uncapped: 87.31
   coverage:
     artifact_dirs: 55
-    catalog_earned: 77.0
+    catalog_earned: 87.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 38.0
+    catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.7
   facets:
     access_clarity: 100.0
     contract_governance: 45.5
-    contract_quality: 64.3
-    developer_ergonomics: 95.8
-    discoverability: 58.3
+    contract_quality: 67.1
+    developer_ergonomics: 95.9
+    discoverability: 75.0
     operational_transparency: 95.2
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -2884,15 +2958,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 84.9
+  previous_composite: 85.6
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 50.0
+      callable: 39.1
       derived: 0
-      marker_coverage: 0.0
-      total: 28
+      marker_coverage: 60.9
+      total: 23
     mcp: first-party
     skills: first-party
   regulatory:
@@ -2901,8 +2975,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -14,13 +14,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-28'
+  score: 28.9
+  scored_at: '2026-12-12'
 api_count: 4
 apis:
 - description: 'Per-project JSON-RPC 2.0 API at POST /api/mcp that follows the Model Context Protocol (tools/call) and returns real-user Core Web Vitals data through the get_metrics, get_timeseries and get_histogram '
@@ -210,6 +212,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/coredash-app-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://coredash.app/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.coredash.app/.well-known/agent-skills/index.json
 created: '2026-11-04'
 description: CoreDash (Core/Dash) is a real-user monitoring (RUM) platform for Google's Core Web Vitals, built by performance consultant Arjen Karel and operated from Bergen op Zoom, Netherlands (KvK 27307732). It collects LCP, INP, CLS and other field metrics from real visitors with real-time attribution and segmentation across 25 filter dimensions, and exposes that data through a JSON-RPC API that follows the Model Context Protocol, a hosted MCP server for AI agents such as Claude, Cursor and Windsurf, the CWV Superpowers AI diagnosis agent, and a WordPress plugin, with standard and agency pricing plans.
 image: https://www.coredash.app/static/img/cd/coredashlogo.svg
@@ -225,12 +235,12 @@ network: true
 overview: 'CoreDash is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Core Web Vitals, Real User Monitoring, Web Performance, and Observability.
 
 
-  CoreDash''s developer surface includes authentication, API reference, documentation, pricing, signup flow, support, and 26 more developer resources.'
+  CoreDash''s developer surface includes authentication, API reference, documentation, pricing, signup flow, support, and 28 more developer resources.'
 plans:
 - name: CoreDash Plans Pricing
   plan_count: 4
   slug: coredash-app-plans-pricing
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: CoreDash Rate Limits
@@ -241,8 +251,8 @@ scopes:
   slug: coredash-app-scopes
   summary_line: 1 scope
 score:
-  band: thin
-  composite: 38.2
+  band: developing
+  composite: 39.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -251,9 +261,9 @@ score:
       mean: 15.1
       score: 28.4
       weight: 0.15
-    base: 36.23
+    base: 37.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.23
+    uncapped: 39.29
   coverage:
     artifact_dirs: 21
     catalog_earned: 64.0
@@ -261,12 +271,12 @@ score:
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 74.5
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 40.5
+    developer_ergonomics: 45.8
     discoverability: 73.3
     operational_transparency: 28.6
   needs_work:
@@ -285,8 +295,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

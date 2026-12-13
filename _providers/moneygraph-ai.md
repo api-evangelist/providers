@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'MoneyGraph.AI API as documented publicly: 40 operations. Contract generated from the documentation by API Evangelist (2026-11-17); not the provider''s own document.'
@@ -216,7 +218,7 @@ overview: 'MoneyGraph.AI is listed with 1 API on the [APIs.io](https://apis.io/)
 
 
   MoneyGraph.AI''s developer surface includes sandbox, authentication, signup flow, pricing, documentation, engineering blog, API reference, and 18 more developer resources.'
-random_paper: 3
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -232,7 +234,7 @@ rules:
   slug: moneygraph-ai-rules
 score:
   band: thin
-  composite: 34.4
+  composite: 34.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -241,9 +243,9 @@ score:
       mean: 19.5
       score: 9.2
       weight: 0.15
-    base: 35.98
+    base: 35.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.44
+    uncapped: 34.12
   coverage:
     artifact_dirs: 22
     catalog_earned: 57.8
@@ -251,12 +253,12 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 19.1
     contract_governance: 22.0
     contract_quality: 35.7
-    developer_ergonomics: 66.7
+    developer_ergonomics: 65.1
     discoverability: 57.1
     operational_transparency: 11.9
   jurisdiction:
@@ -285,8 +287,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 9.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

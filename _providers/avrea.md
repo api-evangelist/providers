@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-28'
+  score: 11.7
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 3
 common:
@@ -183,6 +185,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/avrea-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/avrea-com/cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://avrea.com/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: 'Avrea is CI/CD infrastructure for GitHub Actions: high-performance managed runners (AMD EPYC and Apple M-series), smart multi-system caching, and full build observability with flaky-test detection and live SSH debugging into running jobs. A one-line change to a GitHub Actions workflow migrates jobs onto Avrea''s runners across Linux, macOS, and Windows, with isolated per-job VMs, encrypted caching, and SOC 2 Type II, ISO 27001, and GDPR compliance. The platform is operated through the web console at console.avrea.com and the avr command-line client, and is backed by earlybird.'
 image: https://cdn.prod.website-files.com/69a56a230e454c0d5521fb42/6a06fe2a6b17351ed77a83f6_8f394a43deca8d5b2b86e31d993164bd_Avrea_OpenGraph.jpg
@@ -194,11 +204,11 @@ network: true
 overview: 'Avrea is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, CI/CD, Continuous Integration, GitHub Actions, and Build Infrastructure.
 
 
-  Avrea''s developer surface includes documentation, getting-started guide, developer console, pricing, engineering blog, signup flow, support, and 24 more developer resources.'
-random_paper: 7
+  Avrea''s developer surface includes documentation, getting-started guide, developer console, pricing, engineering blog, signup flow, support, and 26 more developer resources.'
+random_paper: 23
 score:
   band: thin
-  composite: 33.7
+  composite: 35.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -207,9 +217,9 @@ score:
       mean: 15.1
       score: 23.5
       weight: 0.15
-    base: 32.42
+    base: 33.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.68
+    uncapped: 35.18
   coverage:
     artifact_dirs: 21
     catalog_earned: 27.0
@@ -217,12 +227,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.5
   facets:
     access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 47.6
+    developer_ergonomics: 55.1
     discoverability: 55.4
     operational_transparency: 38.1
   previous_composite: 33.7
@@ -238,8 +248,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-11-28'
+  score: 31.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 56
   human_in_the_loop: 0
@@ -156,7 +158,32 @@ apis:
   description: The Operations API from Azure AI Speech — 1 operation(s) for operations.
   name: Azure AI Speech Operations API
   slug: azure-ai-speech-operations-api
-artifact_total: 36
+- baseURL: https://{region}.api.cognitive.microsoft.com/speechtotext
+  baseurl_source: declared
+  description: The Azure AI Speech API API from Azure AI Speech, for azure ai speech api.
+  name: Azure AI Speech Azure AI Speech API
+  slug: azure-ai-speech-azure-ai-speech-api-api
+- baseURL: https://{region}.api.cognitive.microsoft.com/speechtotext
+  baseurl_source: declared
+  description: The Swagger API from Azure AI Speech, for swagger.
+  name: Azure AI Speech Swagger API
+  slug: azure-ai-speech-swagger-api
+- baseURL: https://{region}.api.cognitive.microsoft.com/speechtotext
+  baseurl_source: declared
+  description: The To Dos API from Azure AI Speech, for to dos.
+  name: Azure AI Speech To Dos API
+  slug: azure-ai-speech-to-dos-api
+- baseURL: https://{region}.api.cognitive.microsoft.com/speechtotext
+  baseurl_source: declared
+  description: The Todoitems API from Azure AI Speech, for todoitems.
+  name: Azure AI Speech Todoitems API
+  slug: azure-ai-speech-todoitems-api
+- baseURL: https://{region}.api.cognitive.microsoft.com/speechtotext
+  baseurl_source: declared
+  description: The Weatherforecast API from Azure AI Speech, for weatherforecast.
+  name: Azure AI Speech Weatherforecast API
+  slug: azure-ai-speech-weatherforecast-api
+artifact_total: 41
 common:
 - group: agent
   href: https://artifacts.apis.io/azure-ai-speech/agentic-access/azure-ai-speech-agentic-access.yml
@@ -348,6 +375,10 @@ common:
   title: ''
   type: Login
   url: https://ai.azure.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/azure-samples/Cognitive-Speech-TTS
 created: '2026-10-13'
 description: Azure AI Speech is a Microsoft cloud service that provides speech recognition, text‑to‑speech, speech translation, and custom voice models. It enables developers to integrate real‑time speech capabilities into applications, supporting dozens of languages and offering SDKs, REST APIs, and container deployments for scalable, secure, and compliant solutions.
 image: https://azure.microsoft.com/svgs/logo.svg
@@ -384,13 +415,13 @@ modified: '2026-11-12'
 name: Azure AI Speech
 nav: Providers
 network: true
-overview: 'Azure AI Speech publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Basemodels API, Batch Synthesis API, Consents API, and 17 more. Tagged areas include Cloud, Artificial Intelligence, Speech, Microsoft, and Services.
+overview: 'Azure AI Speech publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Basemodels API, Batch Synthesis API, Consents API, and 22 more. Tagged areas include Cloud, Artificial Intelligence, Speech, Microsoft, and Services.
 
 
   The Azure AI Speech catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Azure AI Speech''s developer surface includes CLI, changelog, authentication, support, pricing, engineering blog, documentation, and 34 more developer resources.'
+  Azure AI Speech''s developer surface includes CLI, changelog, authentication, support, pricing, engineering blog, documentation, and 35 more developer resources.'
 plans:
 - name: Azure AI Speech Plans Pricing
   plan_count: 3
@@ -420,7 +451,7 @@ scopes:
   summary_line: 1 scope · implicit/authorizationCode
 score:
   band: strong
-  composite: 59.2
+  composite: 57.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -435,9 +466,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 54.93
+    base: 53.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.22
+    uncapped: 57.64
   coverage:
     artifact_dirs: 31
     catalog_earned: 77.8
@@ -445,12 +476,12 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
-    access_clarity: 53.2
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 36.6
-    developer_ergonomics: 71.4
+    contract_quality: 40.6
+    developer_ergonomics: 69.1
     discoverability: 80.0
     operational_transparency: 78.6
   previous_composite: 59.2
@@ -459,9 +490,9 @@ score:
     conformance: derived
     contracts:
       callable: 0.0
-      derived: 12
-      marker_coverage: 37.5
-      total: 32
+      derived: 6
+      marker_coverage: 23.1
+      total: 26
     mcp: first-party
   regulatory:
     applies: true
@@ -469,8 +500,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

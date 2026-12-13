@@ -140,7 +140,7 @@ plans:
 - name: Defectbird Plans Pricing
   plan_count: 2
   slug: defectbird-com-plans-pricing
-random_paper: 22
+random_paper: 0
 security:
 - kind: authentication
   name: Defectbird Authentication

@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 49.7
-  scored_at: '2026-11-28'
+  score: 47.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -56,32 +58,65 @@ apis:
   baseurl_source: declared
   description: Side-by-side comparison of models across cost, performance, and lifecycle.
   name: llmintel-ai Compare API
+  phrasing_intents:
+  - id: compareModels
+    intent: Compare models side by side
+    question: How do I compare the lifecycle, cost and performance of several models?
+  phrasing_ops: 1
   slug: llmintel-ai-compare-api
 - baseURL: https://llmintel.ai
   baseurl_source: declared
   conformant_ops: 1
   description: Lifecycle change events for incremental polling.
   name: llmintel-ai Events API
+  phrasing_intents:
+  - id: listEvents
+    intent: List lifecycle change events
+    question: What lifecycle events have happened to my resources?
+  phrasing_ops: 1
   slug: llmintel-ai-events-api
 - baseURL: https://llmintel.ai
   baseurl_source: declared
   conformant_ops: 1
   description: Tracked models and their current canonical lifecycle state.
   name: llmintel-ai Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List tracked models
+    question: Which models are tracked and what state are they in?
+  - id: getModel
+    intent: Get a model's record
+    question: What is the migration payload for a model?
+  phrasing_ops: 2
   slug: llmintel-ai-models-api
 - baseURL: https://llmintel.ai
   baseurl_source: declared
   conformant_ops: 1
   description: Public freshness / SLA transparency signal.
   name: llmintel-ai Status API
+  phrasing_intents:
+  - id: getStatus
+    intent: Check freshness and SLA status
+    question: Is the Llmintel service fresh or stale right now?
+  phrasing_ops: 1
   slug: llmintel-ai-status-api
 - baseURL: https://llmintel.ai
   baseurl_source: declared
   description: Ingest runtime model usage for cost analysis and model discovery.
   name: llmintel-ai Telemetry API
+  phrasing_intents:
+  - id: ingestTelemetry
+    intent: Send model usage telemetry
+    question: How do I send model usage telemetry without sending prompts or responses?
+  phrasing_ops: 1
   slug: llmintel-ai-telemetry-api
-artifact_total: 25
+artifact_total: 24
 common:
+- group: other
+  href: https://artifacts.apis.io/llmintel-ai/capabilities/llmintel-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/llmintel-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/llmintel-ai/mcp/llmintel-ai-hosted-mcp.yml
   title: ''
@@ -289,7 +324,7 @@ overview: 'llmintel-ai publishes 1 API contract, indexed on the [APIs.io](https:
   The llmintel-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  llmintel-ai''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, pricing, and 29 more developer resources.'
+  llmintel-ai''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, pricing, and 30 more developer resources.'
 random_paper: 20
 rules:
 - authorship: generated
@@ -304,21 +339,16 @@ rules:
     info: 2
     warn: 1
   slug: llmintel-ai-rules
-scopes:
-- name: llmintel-ai Scopes
-  scope_count: 0
-  slug: llmintel-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 60.0
+  composite: 58.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.58
+      contribution: 2.22
       facet: regulatory
       mean: 17.9
-      score: 41.8
+      score: 32.7
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -326,22 +356,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 55.98
+    base: 55.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.97
+    uncapped: 58.29
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 36
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 55.3
     contract_governance: 22.0
     contract_quality: 74.8
-    developer_ergonomics: 68.3
+    developer_ergonomics: 66.7
     discoverability: 68.3
     operational_transparency: 23.8
   needs_work:
@@ -366,9 +396,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 41.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 32.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

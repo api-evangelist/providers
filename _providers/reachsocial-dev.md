@@ -1,24 +1,29 @@
 ---
 access_model:
-  confidence: medium
-  label: Paid
-  onboarding: unknown
-  pricing: paid
-  public: false
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Free trial · Open access
+  onboarding: open
+  pricing: freemium
+  public: true
   source:
   - plans
   - authentication
+  - rate-limits
   - security
-  trial: false
-  try_now: false
+  trial: true
+  try_now: true
 agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -33,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    pagination_ratio: paginated
     protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
+    rate_limit_signal: verified
+    reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.3
-  scored_at: '2026-11-28'
+  score: 60.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -54,44 +60,38 @@ api_count: 1
 apis:
 - baseURL: https://reachsocial.dev
   baseurl_source: declared
-  conformant_ops: 0
-  description: The Catalog API from ReachSocial — 1 operation(s) for catalog.
-  name: ReachSocial Catalog API
-  slug: reachsocial-dev-catalog-api
-- baseURL: https://reachsocial.dev
-  baseurl_source: declared
-  description: The Jobs API from ReachSocial — 2 operation(s) for jobs.
-  name: ReachSocial Jobs API
-  slug: reachsocial-dev-jobs-api
-- baseURL: https://reachsocial.dev
-  baseurl_source: declared
-  conformant_ops: 0
-  description: The Operations API from ReachSocial — 2 operation(s) for operations.
-  name: ReachSocial Operations API
-  slug: reachsocial-dev-operations-api
-- baseURL: https://reachsocial.dev
-  baseurl_source: declared
-  description: The Owner API from ReachSocial — 1 operation(s) for owner.
-  name: ReachSocial Owner API
-  slug: reachsocial-dev-owner-api
-- baseURL: https://reachsocial.dev
-  baseurl_source: declared
-  description: The Payments API from ReachSocial — 1 operation(s) for payments.
-  name: ReachSocial Payments API
-  slug: reachsocial-dev-payments-api
-- baseURL: https://reachsocial.dev
-  baseurl_source: declared
-  description: The Resolve API from ReachSocial — 1 operation(s) for resolve.
-  name: ReachSocial Resolve API
-  slug: reachsocial-dev-resolve-api
-- baseURL: https://reachsocial.dev
-  baseurl_source: declared
-  conformant_ops: 0
-  description: The Services API from ReachSocial — 19 operation(s) for services.
-  name: ReachSocial Services API
-  slug: reachsocial-dev-services-api
-artifact_total: 24
+  description: 'Public social data API: discover services, execute profile/post/feed/highlight/video lookups across six platforms with an account key or keyless x402, run batches and asynchronous jobs, recover result'
+  name: ReachSocial API
+  slug: reachsocial-dev-api
+- description: Remote Streamable HTTP MCP server for ReachSocial public social data, protected by OAuth (scope reachsocial:requests) per its RFC 9728 resource metadata.
+  name: ReachSocial MCP Server
+  slug: reachsocial-dev-mcp
+artifact_total: 26
 common:
+- group: other
+  href: https://artifacts.apis.io/reachsocial-dev/capabilities/reachsocial-dev-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/reachsocial-dev-capability-edges.yml
+- group: operate
+  href: https://artifacts.apis.io/reachsocial-dev/rate-limits/reachsocial-dev-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/reachsocial-dev-rate-limits.yml
+- group: auth
+  href: https://artifacts.apis.io/reachsocial-dev/well-known/reachsocial-dev-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/reachsocial-dev-security.txt
+- group: auth
+  title: ''
+  type: Security
+  url: https://reachsocial.dev/security
+- group: auth
+  href: https://artifacts.apis.io/reachsocial-dev/security/reachsocial-dev-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/reachsocial-dev-vulnerability-disclosure.yml
 - group: agent
   href: https://artifacts.apis.io/reachsocial-dev/agentic-access/reachsocial-dev-agentic-access.yml
   title: ''
@@ -214,7 +214,7 @@ common:
 - group: operate
   title: ''
   type: StatusPage
-  url: https://reachsocial.dev/status.json
+  url: https://reachsocial.dev/status
 - group: commercial
   href: https://artifacts.apis.io/reachsocial-dev/terms/reachsocial-dev-terms-of-service.yml
   title: ''
@@ -235,9 +235,51 @@ common:
   title: ''
   type: DataLicense
   url: data-license/reachsocial-dev-data-license.yml
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://reachsocial.dev/app
+- group: start
+  title: ''
+  type: SignUp
+  url: https://reachsocial.dev/app
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://reachsocial.dev/docs/api#quickstart
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://reachsocial.dev/changelog
+- group: build
+  title: ''
+  type: Postman
+  url: https://reachsocial.dev/docs/examples/reachsocial.postman_collection.json
+- group: other
+  title: ''
+  type: APIsJSON
+  url: https://reachsocial.dev/.well-known/apis.json
 created: '2026-11-06'
-description: ReachSocial provides a provider‑neutral public social data API that aggregates profiles, posts, feeds, and media from major platforms such as Instagram, X (formerly Twitter), and TikTok. Users can query normalized metadata and source media URLs via a paid, pay‑per‑request model using USDC on the Base mainnet. The service offers a catalog of executable endpoints, a detailed OpenAPI specification, and status information, enabling developers to integrate social content without handling individual platform APIs.
+description: ReachSocial is a provider-neutral public social data API returning normalized profiles, posts, feeds, highlights and media from Instagram, X, TikTok, YouTube, Facebook and Reddit. Developers sign up publicly with an email code (no card or wallet) and get 100 free successful calls once; prepaid credit packs (Starter, Growth, Scale) are bought by card or native USDC on Base, and keyless x402 pay-per-call costs 0.01 USDC per successful call. Access is via scoped API keys, OAuth, or a remote Streamable HTTP MCP server.
 json_schemas:
+- name: BatchQuoteResult
+  property_count: 10
+  slug: reachsocial-dev-batch-quote-result
+- name: BatchStatusResult
+  property_count: 9
+  slug: reachsocial-dev-batch-status-result
+- name: Consent
+  property_count: 7
+  slug: reachsocial-dev-consent
+- name: CustomerAccountResult
+  property_count: 13
+  slug: reachsocial-dev-customer-account-result
+- name: CustomerBalanceResult
+  property_count: 12
+  slug: reachsocial-dev-customer-balance-result
+- name: EmbeddedCheckoutResult
+  property_count: 8
+  slug: reachsocial-dev-embedded-checkout-result
 - name: ExecuteRequest
   property_count: 1
   slug: reachsocial-dev-execute-request
@@ -266,53 +308,52 @@ jsonld:
   slug: reachsocial-dev-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at reachsocial.dev.
+- description: Remote MCP server at reachsocial.dev over streamable HTTP requiring OAuth.
   name: ReachSocial MCP Server
   slug: reachsocial-dev-mcp-yml
-modified: '2026-11-06'
+modified: '2026-12-05'
 name: ReachSocial
 nav: Providers
 network: true
-overview: 'ReachSocial publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Catalog API, Jobs API, Operations API, and 4 more. Tagged areas include Social, Data, Public, and Payments.
+overview: 'ReachSocial publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs. Tagged areas include Social, Data, Public, Payments, and MCP.
 
 
   The ReachSocial catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ReachSocial''s developer surface includes authentication, documentation, API reference, pricing, and 26 more developer resources.'
+  ReachSocial''s developer surface includes authentication, documentation, API reference, pricing, signup flow, getting-started guide, changelog, and 34 more developer resources.'
 plans:
 - name: ReachSocial Plans Pricing
-  plan_count: 1
+  plan_count: 5
   slug: reachsocial-dev-plans-pricing
-random_paper: 6
+random_paper: 2
+rate_limits:
+- limit_count: 9
+  name: ReachSocial Rate Limits
+  slug: reachsocial-dev-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 97
+  effective_rule_count: 107
   extends:
   - spectral:oas
   name: ReachSocial API Rules
-  rule_count: 56
+  rule_count: 66
   severity_counts:
-    error: 48
+    error: 51
     hint: 0
-    info: 3
-    warn: 5
+    info: 7
+    warn: 8
   slug: reachsocial-dev-rules
-scopes:
-- name: ReachSocial Scopes
-  scope_count: 0
-  slug: reachsocial-dev-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 46.8
+  band: exemplar
+  composite: 67.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.96
+      contribution: 1.23
       facet: regulatory
       mean: 19.5
-      score: 25.9
+      score: 27.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -320,49 +361,49 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.57
+    base: 66.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.82
+    uncapped: 67.16
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 63.8
-    catalog_earned_first_party: 8.0
-    catalog_gap: 51.3
+    artifact_dirs: 34
+    catalog_earned: 84.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
-    access_clarity: 55.3
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 70.4
-    developer_ergonomics: 30.4
-    discoverability: 73.3
-    operational_transparency: 14.3
+    contract_quality: 82.2
+    developer_ergonomics: 55.2
+    discoverability: 88.3
+    operational_transparency: 66.7
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.8
+  previous_composite: 68.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 7
-    mcp: derived
+      marker_coverage: 100.0
+      total: 8
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 27.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -371,11 +412,15 @@ security:
 - kind: authentication
   name: ReachSocial Authentication
   slug: reachsocial-dev-authentication
-  summary_line: 4 schemes
+  summary_line: apiKey/http · 7 schemes
 - kind: domain-security
   name: ReachSocial Domain Security
   slug: reachsocial-dev-domain-security
   summary_line: TLSv1.3
+- kind: vulnerability-disclosure
+  name: ReachSocial Vulnerability Disclosure
+  slug: reachsocial-dev-vulnerability-disclosure
+  summary_line: security.txt · contact published
 skill_count: 2
 skills:
 - name: list-services
@@ -388,5 +433,8 @@ tags:
 - Data
 - Public
 - Payments
+- MCP
+- Agents
+- x402
 website: https://reachsocial.dev
 ---

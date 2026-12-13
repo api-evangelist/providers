@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 17.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API for 765T Flow AI tools for Autodesk Revit as described in the documentation.
@@ -145,7 +147,7 @@ overview: '765T Flow is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   765T Flow''s developer surface includes changelog, documentation, support, and 14 more developer resources.'
-random_paper: 16
+random_paper: 18
 score:
   band: emerging
   composite: 17.5
@@ -157,11 +159,11 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 17.9
+    base: 17.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.54
+    uncapped: 17.48
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -172,7 +174,7 @@ score:
     access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 66.1
     operational_transparency: 19.0
   needs_work:
@@ -190,13 +192,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/765tflow-com/765tflow-com-2026-12-08T090717.png
 security:
 - kind: domain-security
   name: 765T Flow Domain Security

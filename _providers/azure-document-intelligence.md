@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.8
-  scored_at: '2026-11-28'
+  score: 20.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -70,7 +72,52 @@ apis:
   description: The Prebuilt API from Azure AI Document Intelligence — 8 operation(s) for prebuilt.
   name: Azure AI Document Intelligence Prebuilt API
   slug: azure-document-intelligence-prebuilt-api
-artifact_total: 47
+- baseURL: https://<your-resource>.cognitiveservices.azure.com
+  baseurl_source: declared
+  description: The Document Classifiers API from Azure AI Document Intelligence, for document classifiers.
+  name: Azure AI Document Intelligence Document Classifiers API
+  slug: azure-document-intelligence-document-classifiers-api
+- baseURL: https://<your-resource>.cognitiveservices.azure.com
+  baseurl_source: declared
+  description: The Document Classifiers:build API from Azure AI Document Intelligence, for document classifiers:build.
+  name: Azure AI Document Intelligence Document Classifiers:build API
+  slug: azure-document-intelligence-document-classifiers-build-api
+- baseURL: https://<your-resource>.cognitiveservices.azure.com
+  baseurl_source: declared
+  description: The Document Models API from Azure AI Document Intelligence, for document models.
+  name: Azure AI Document Intelligence Document Models API
+  slug: azure-document-intelligence-document-models-api
+- baseURL: https://<your-resource>.cognitiveservices.azure.com
+  baseurl_source: declared
+  description: The Document Models:authorize Copy API from Azure AI Document Intelligence, for document models:authorize copy.
+  name: Azure AI Document Intelligence Document Models:authorize Copy API
+  slug: azure-document-intelligence-document-models-authorize-copy-api
+- baseURL: https://<your-resource>.cognitiveservices.azure.com
+  baseurl_source: declared
+  description: The Document Models:build API from Azure AI Document Intelligence, for document models:build.
+  name: Azure AI Document Intelligence Document Models:build API
+  slug: azure-document-intelligence-document-models-build-api
+- baseURL: https://<your-resource>.cognitiveservices.azure.com
+  baseurl_source: declared
+  description: The Document Models:compose API from Azure AI Document Intelligence, for document models:compose.
+  name: Azure AI Document Intelligence Document Models:compose API
+  slug: azure-document-intelligence-document-models-compose-api
+- baseURL: https://<your-resource>.cognitiveservices.azure.com
+  baseurl_source: declared
+  description: The DocumentClassifiers:authorizeCopy API from Azure AI Document Intelligence, for documentclassifiers:authorizecopy.
+  name: Azure AI Document Intelligence Document Classifiers:authorize Copy API
+  slug: azure-document-intelligence-documentclassifiers-authorizecopy-api
+- baseURL: https://<your-resource>.cognitiveservices.azure.com
+  baseurl_source: declared
+  description: The Info API from Azure AI Document Intelligence, for info.
+  name: Azure AI Document Intelligence Info API
+  slug: azure-document-intelligence-info-api
+- baseURL: https://<your-resource>.cognitiveservices.azure.com
+  baseurl_source: declared
+  description: The Operations API from Azure AI Document Intelligence, for operations.
+  name: Azure AI Document Intelligence Operations API
+  slug: azure-document-intelligence-operations-api
+artifact_total: 56
 collections:
 - collection_type: open
   name: Document Intelligence (formerly Form Recognizer) DocumentClassifiers API
@@ -384,7 +431,7 @@ modified: '2026-05-19'
 name: Azure AI Document Intelligence
 nav: Providers
 network: true
-overview: 'Azure AI Document Intelligence publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Custom API, Layout API, and Prebuilt API. Tagged areas include Artificial Intelligence, Document AI, Microsoft Azure, Intelligent Document Processing, and OCR.
+overview: 'Azure AI Document Intelligence publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Custom API, Layout API, Prebuilt API, and 9 more. Tagged areas include Artificial Intelligence, Document AI, Microsoft Azure, Intelligent Document Processing, and OCR.
 
 
   The Azure AI Document Intelligence catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -395,7 +442,7 @@ plans:
 - name: Azure AI Document Intelligence Plans Pricing
   plan_count: 5
   slug: azure-document-intelligence-plans-pricing
-random_paper: 15
+random_paper: 27
 rate_limits:
 - limit_count: 4
   name: Azure AI Document Intelligence Rate Limits
@@ -420,7 +467,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 55.0
+  composite: 54.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -435,9 +482,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.96
+    base: 52.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.03
+    uncapped: 54.71
   coverage:
     artifact_dirs: 34
     catalog_earned: 71.8
@@ -445,12 +492,12 @@ score:
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 29.8
     contract_governance: 22.0
     contract_quality: 58.8
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 83.9
     operational_transparency: 61.9
   previous_composite: 55.0
@@ -461,7 +508,7 @@ score:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
-      total: 25
+      total: 12
     mcp: derived
     skills: derived
   regulatory:
@@ -470,8 +517,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

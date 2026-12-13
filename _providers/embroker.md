@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -231,7 +233,7 @@ overview: 'Embroker is profiled on the [APIs.io](https://apis.io/) network. Tagg
 
 
   Embroker''s developer surface includes signup flow, engineering blog, tooling, privacy policy, terms of service, GitHub presence, and 36 more developer resources.'
-random_paper: 23
+random_paper: 15
 score:
   band: emerging
   composite: 11.7
@@ -243,9 +245,9 @@ score:
       mean: 16.6
       score: 8.8
       weight: 0.15
-    base: 12.9
+    base: 12.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.73
+    uncapped: 11.71
   coverage:
     artifact_dirs: 11
     catalog_earned: 27.0
@@ -258,7 +260,7 @@ score:
     access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 50.0
     operational_transparency: 4.8
   jurisdiction:
@@ -276,8 +278,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 8.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

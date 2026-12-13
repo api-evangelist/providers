@@ -18,16 +18,17 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-28'
+  score: 24.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 1
@@ -110,7 +112,7 @@ apis:
   description: OpenID AuthZEN standards-compliant evaluation endpoints.
   name: Cerbos Auth ZEN API
   slug: cerbos-auth-zen-api
-artifact_total: 60
+artifact_total: 70
 collections:
 - collection_type: open
   name: Cerbos PDP REST Admin Audit API
@@ -140,6 +142,108 @@ collections:
   name: Cerbos PDP REST API
   slug: open-cerbos
 common:
+- group: design
+  href: https://artifacts.apis.io/cerbos/rules/cerbos-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cerbos-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cerbos/json-ld/cerbos-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/cerbos-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/cerbos/vocabulary/cerbos-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/cerbos-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/cerbos/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/cerbos/data-model/cerbos-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/cerbos-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/cerbos/cli/cerbos-cli.yml
+  title: ''
+  type: CLI
+  url: cli/cerbos-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.cerbos.dev/legal
+- group: design
+  href: https://artifacts.apis.io/cerbos/errors/cerbos-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/cerbos-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/cerbos/conformance/cerbos-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/cerbos-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/cerbos/llms/cerbos-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/cerbos-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/cerbos/well-known/cerbos-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/cerbos-security.txt
+- group: auth
+  href: https://artifacts.apis.io/cerbos/well-known/cerbos-cerbos-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/cerbos-cerbos-security.txt
+- group: agent
+  href: https://artifacts.apis.io/cerbos/well-known/cerbos-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/cerbos-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/cerbos/hosts/cerbos-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cerbos-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/cerbos/integrations/cerbos-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/cerbos-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/cerbos/vendors/cerbos-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cerbos-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/cerbos/packages/cerbos-packages.yml
+  title: ''
+  type: Packages
+  url: packages/cerbos-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.cerbos.dev/news
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.cerbos.dev\
+- group: auth
+  href: https://artifacts.apis.io/cerbos/security/cerbos-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/cerbos-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/cerbos/security/cerbos-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/cerbos-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/cerbos/plans/cerbos-plans-pricing.yml
   title: ''
@@ -199,10 +303,6 @@ common:
   title: ''
   type: API
   url: https://docs.cerbos.dev/cerbos/latest/api/index
-- group: docs
-  title: ''
-  type: OpenAPI
-  url: https://docs.cerbos.dev/cerbos/latest/api/swagger.json
 - group: other
   title: ''
   type: Hub
@@ -237,10 +337,6 @@ common:
   url: https://www.cerbos.dev/pricing
 - group: other
   title: ''
-  type: CaseStudies
-  url: https://www.cerbos.dev/case-studies
-- group: other
-  title: ''
   type: Customers
   url: https://www.cerbos.dev/customers
 - group: operate
@@ -255,10 +351,6 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/cerbos
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/@cerbos
 - group: commercial
   title: ''
   type: License
@@ -320,6 +412,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/cerbos-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.cerbos.dev/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.cerbos.dev/.well-known/skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://cerbos.dev/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://cerbos.dev/.well-known/skills/index.json
 created: '2026-03-25'
 description: Cerbos is an open-core, language-agnostic, scalable authorization platform that decouples access control from application code by externalizing fine-grained, context-aware permission decisions into policy-as-code. Authorization is expressed in YAML policies supporting RBAC, ABAC, PBAC, and ReBAC, evaluated by a stateless Policy Decision Point (PDP) that delivers sub-millisecond decisions at scale. The platform consists of the open-source Cerbos PDP (Apache 2.0), Cerbos Hub control plane (PAP), Cerbos Synapse enrichment layer, and PEP SDKs for Go, Java, JavaScript / TypeScript, .NET, PHP, Python, Ruby, and Rust. The PDP exposes both REST (port 3592) and gRPC (port 3593) interfaces, an Admin API, and standards- compliant OpenID AuthZEN endpoints, with query-plan adapters for Prisma and SQLAlchemy.
 features:
@@ -351,6 +459,33 @@ finops:
   slug: cerbos-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cerbos.png
+json_schemas:
+- name: AuthZenEvaluationRequest
+  property_count: 4
+  slug: cerbos-auth-zen-evaluation-request
+- name: AuthZenEvaluationResponse
+  property_count: 2
+  slug: cerbos-auth-zen-evaluation-response
+- name: CheckResourcesRequest
+  property_count: 5
+  slug: cerbos-check-resources-request
+- name: CheckResourcesResponse
+  property_count: 3
+  slug: cerbos-check-resources-response
+- name: PlanResourcesRequest
+  property_count: 6
+  slug: cerbos-plan-resources-request
+- name: PlanResourcesResponse
+  property_count: 6
+  slug: cerbos-plan-resources-response
+- name: ServerInfo
+  property_count: 3
+  slug: cerbos-server-info
+jsonld:
+- class_count: 11
+  name: Cerbos Context
+  property_count: 27
+  slug: cerbos-context
 layout: provider
 modified: '2026-05-19'
 name: Cerbos
@@ -359,10 +494,10 @@ network: true
 overview: 'Cerbos publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Admin Audit API, Admin Policies API, Admin Schemas API, and 10 more. Tagged areas include ABAC, Access Control, Authorization, AuthZEN, and Open Source.
 
 
-  The Cerbos catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Cerbos catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cerbos'' developer surface includes authentication, documentation, getting-started guide, GitHub presence, release notes, engineering blog, pricing, and 34 more developer resources.'
+  Cerbos'' developer surface includes CLI, authentication, documentation, getting-started guide, GitHub presence, release notes, engineering blog, and 56 more developer resources.'
 plans:
 - name: Cerbos Plans Pricing
   plan_count: 5
@@ -370,7 +505,7 @@ plans:
 - name: Cerbos Price Estimates
   plan_count: 0
   slug: cerbos-price-estimates
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 5
   name: Cerbos Rate Limits
@@ -389,20 +524,20 @@ rules:
     warn: 2
   slug: cerbos-rules
 score:
-  band: developing
-  composite: 52.0
+  band: exemplar
+  composite: 71.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.49
+      contribution: 3.03
       facet: regulatory
       mean: 15.1
-      score: 11.8
+      score: 35.3
       weight: 0.15
     - against: base
-      contribution: 1.56
+      contribution: 3.69
       facet: open_source
-      score: 65.0
+      score: 100.0
       weight: 0.1
     - against: peer mean
       contribution: 1.51
@@ -410,44 +545,47 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 49.4
+    base: 63.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.98
+    uncapped: 71.35
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 54.5
+    artifact_dirs: 41
+    catalog_earned: 75.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 60.5
+    catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 19.3
   facets:
-    access_clarity: 55.3
-    contract_governance: 13.6
-    contract_quality: 47.9
-    developer_ergonomics: 68.3
-    discoverability: 64.3
+    access_clarity: 85.1
+    contract_governance: 22.0
+    contract_quality: 62.7
+    developer_ergonomics: 77.3
+    discoverability: 76.8
     operational_transparency: 35.7
   open_source:
     applies: true
-    score: 65.0
+    score: 100.0
   previous_composite: 52.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 8
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 22.2
@@ -461,6 +599,14 @@ security:
   name: Cerbos Domain Security
   slug: cerbos-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: Cerbos Vulnerability Disclosure
+  slug: cerbos-vulnerability-disclosure
+  summary_line: security.txt · contact published
+- kind: trust-center
+  name: Cerbos Trust Center
+  slug: cerbos-trust-center
+  summary_line: SOC 2
 skill_count: 1
 skills:
 - name: cerbos-policy

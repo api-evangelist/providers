@@ -35,6 +35,11 @@ apis:
   slug: excurvo-com-mcp-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/excurvo-com/capabilities/excurvo-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/excurvo-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/excurvo-com/agentic-access/excurvo-com-agentic-access.yml
   title: ''
@@ -167,12 +172,12 @@ overview: 'Excurvo publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Excurvo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Excurvo''s developer surface includes support, pricing, authentication, and 21 more developer resources.'
+  Excurvo''s developer surface includes support, pricing, authentication, and 22 more developer resources.'
 plans:
 - name: Excurvo Plans Pricing
   plan_count: 2
   slug: excurvo-com-plans-pricing
-random_paper: 0
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 90

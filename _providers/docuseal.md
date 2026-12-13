@@ -16,12 +16,14 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.5
-  scored_at: '2026-11-28'
+  score: 40.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -225,6 +228,14 @@ common:
   title: ''
   type: Attestations
   url: compliance/docuseal-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/docusealco/docuseal-agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/docusealco/docuseal-cli
 created: 2026-06-12
 description: DocuSeal is an open-source document signing platform that provides a REST API for building electronic signature workflows into applications. The API supports creating and managing templates, sending signature requests via submissions, and tracking signing status through submitter endpoints. DocuSeal supports embedding signing forms directly into web applications using JavaScript SDKs for React, Vue, and Angular. Webhooks deliver real-time events when documents are viewed, started, or completed by signers. The platform is available as a cloud-hosted service with US and EU data residency options, or as a self-hosted on-premises deployment under an AGPL-3.0 open-source license.
 examples:
@@ -270,7 +281,7 @@ overview: 'DocuSeal publishes 1 API contract, indexed on the [APIs.io](https://a
   The DocuSeal catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  DocuSeal''s developer surface includes authentication, documentation, getting-started guide, API reference, engineering blog, changelog, pricing, and 25 more developer resources.'
+  DocuSeal''s developer surface includes authentication, documentation, getting-started guide, API reference, engineering blog, changelog, pricing, and 27 more developer resources.'
 plans:
 - name: DocuSeal Plans Pricing
   plan_count: 8
@@ -278,7 +289,7 @@ plans:
 - name: DocuSeal Price Estimates
   plan_count: 0
   slug: docuseal-price-estimates
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: DocuSeal Rate Limits
@@ -297,7 +308,7 @@ rules:
   slug: docuseal-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 53.7
+  composite: 53.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -312,22 +323,22 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 50.05
+    base: 49.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.68
+    uncapped: 53.08
   coverage:
     artifact_dirs: 27
-    catalog_earned: 67.8
+    catalog_earned: 63.3
     catalog_earned_first_party: 12.0
-    catalog_gap: 47.3
+    catalog_gap: 51.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.6
   facets:
     access_clarity: 51.1
-    contract_governance: 23.5
+    contract_governance: 9.8
     contract_quality: 55.2
-    developer_ergonomics: 47.6
+    developer_ergonomics: 52.8
     discoverability: 75.0
     operational_transparency: 47.6
   previous_composite: 53.7
@@ -345,8 +356,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -14,10 +14,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-28'
+  score: 3.8
+  scored_at: '2026-12-12'
 api_count: 6
 apis:
 - description: TLC is the primary model checker for specifications written in TLA+. It can be run from the command line using tla2tools.jar or consumed as a Java dependency via Maven from central.sonatype.org. Requi
@@ -130,6 +132,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/tla-plus-foundation-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/tlaplus/AgentSkills
 created: '2026-03-16'
 description: The TLA+ Foundation is an independent nonprofit hosted by the Linux Foundation, dedicated to fostering the adoption of the TLA+ specification language in industry, academia, and education. Created by Leslie Lamport, TLA+ is a high-level formal specification language based on set theory and temporal logic for modeling concurrent and distributed systems. Inaugural members include Amazon Web Services (AWS) and Oracle. The Foundation funds research and development, maintains the TLC model checker, TLAPS proof system, and TLA+ Toolbox IDE, and coordinates community resources including the VS Code extension, CommunityModules, and formal verification examples. The current stable release is v1.7.4 (The Xenophanes release).
 features:
@@ -179,19 +185,19 @@ network: true
 overview: 'TLA Plus Foundation is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Formal Methods, Linux Foundation, Specification, Verification, and Distributed Systems.
 
 
-  TLA Plus Foundation''s developer surface includes documentation, support, and 13 more developer resources.'
+  TLA Plus Foundation''s developer surface includes documentation, support, and 14 more developer resources.'
 plans:
 - name: TLA Plus Foundation Plans Pricing
   plan_count: 3
   slug: tla-plus-foundation-plans-pricing
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 5
   name: TLA Plus Foundation Rate Limits
   slug: tla-plus-foundation-rate-limits
 score:
   band: emerging
-  composite: 17.8
+  composite: 18.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -201,13 +207,13 @@ score:
       score: 0.0
       weight: 0.15
     - against: base
-      contribution: 4.99
+      contribution: 4.87
       facet: open_source
       score: 65.0
       weight: 0.1
-    base: 15.08
+    base: 16.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.8
+    uncapped: 18.87
   coverage:
     artifact_dirs: 10
     catalog_earned: 41.0
@@ -215,12 +221,12 @@ score:
     catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 20.2
     discoverability: 62.5
     operational_transparency: 26.2
   open_source:
@@ -234,8 +240,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

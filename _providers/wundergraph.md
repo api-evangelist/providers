@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-11-28'
+  score: 29.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -59,51 +61,182 @@ apis:
   baseurl_source: spec
   description: Access graph analytics, metrics, and performance data.
   name: WunderGraph Analytics API
+  phrasing_intents:
+  - id: getAnalytics
+    intent: Get analytics for a federated graph
+    question: How many requests and errors does my federated graph get?
+  phrasing_ops: 1
   slug: wundergraph-analytics-api
 - baseURL: https://cosmo-cp.wundergraph.com
   baseurl_source: spec
   description: Manage API keys for platform authentication.
   name: WunderGraph API Keys API
+  phrasing_intents:
+  - id: listAPIKeys
+    intent: List API keys
+    question: Which API keys exist for my organization?
+  - id: createAPIKey
+    intent: Create an API key
+    question: How do I create an API key for the Cosmo Platform API?
+  - id: deleteAPIKey
+    intent: Delete an API key
+    question: How do I revoke an API key by name?
+  phrasing_ops: 3
   slug: wundergraph-api-keys-api
 - baseURL: https://cosmo-cp.wundergraph.com
   baseurl_source: spec
   description: Manage feature flags for gradual rollout of graph changes.
   name: WunderGraph Feature Flags API
+  phrasing_intents:
+  - id: listFeatureFlags
+    intent: List feature flags
+    question: Which feature flags are enabled in my organization?
+  - id: createFeatureFlag
+    intent: Create a feature flag
+    question: How do I enable a new subgraph for gradual rollout with a feature flag?
+  phrasing_ops: 2
   slug: wundergraph-feature-flags-api
 - baseURL: https://cosmo-cp.wundergraph.com
   baseurl_source: spec
   description: Manage feature subgraphs for experimental feature development.
   name: WunderGraph Feature Subgraphs API
+  phrasing_intents:
+  - id: createFeatureSubgraph
+    intent: Create a feature subgraph for gradual rollout
+    question: How do I create a feature subgraph based on an existing subgraph?
+  phrasing_ops: 1
   slug: wundergraph-feature-subgraphs-api
 - baseURL: https://cosmo-cp.wundergraph.com
   baseurl_source: spec
   description: Manage federated graphs composed from multiple subgraphs using label matchers.
   name: WunderGraph Federated Graphs API
+  phrasing_intents:
+  - id: listFederatedGraphs
+    intent: List federated graphs
+    question: Which federated graphs exist in my organization?
+  - id: createFederatedGraph
+    intent: Create a federated graph
+    question: How do I compose a supergraph from labeled subgraphs?
+  - id: getFederatedGraph
+    intent: Get a federated graph
+    question: What label matchers and routing URL does a federated graph use?
+  - id: updateFederatedGraph
+    intent: Update a federated graph
+    question: Can I change the routing URL of an existing federated graph?
+  - id: deleteFederatedGraph
+    intent: Delete a federated graph
+    question: How do I remove a federated graph from the control plane?
+  - id: fetchFederatedGraphSDL
+    intent: Download a federated graph's SDL
+    question: Can I download the composed schema of a federated graph?
+  - id: getFederatedGraphChangelog
+    intent: View a federated graph's composition changelog
+    question: What schema changes has a federated graph had over time?
+  - id: moveFederatedGraph
+    intent: Move a federated graph to another namespace
+    question: How do I move a federated graph to a different namespace?
+  phrasing_ops: 8
   slug: wundergraph-federated-graphs-api
 - baseURL: https://cosmo-cp.wundergraph.com
   baseurl_source: spec
   description: Manage monographs - non-federated graphs limited to a single subgraph.
   name: WunderGraph Monographs API
+  phrasing_intents:
+  - id: listMonographs
+    intent: List monographs in a namespace
+    question: Which monographs exist in my organization?
+  - id: createMonograph
+    intent: Create a monograph
+    question: How do I add a new non-federated graph to Cosmo?
+  - id: updateMonograph
+    intent: Update a monograph
+    question: How do I change the schema URL of an existing monograph?
+  - id: deleteMonograph
+    intent: Delete a monograph
+    question: How do I remove a monograph from the platform?
+  - id: publishMonograph
+    intent: Publish a schema to a monograph
+    question: How do I publish a new schema for a monograph?
+  phrasing_ops: 5
   slug: wundergraph-monographs-api
 - baseURL: https://cosmo-cp.wundergraph.com
   baseurl_source: spec
   description: Manage namespaces for organizing graphs and subgraphs.
   name: WunderGraph Namespaces API
+  phrasing_intents:
+  - id: listNamespaces
+    intent: List organization namespaces
+    question: Which namespaces exist in my WunderGraph organization?
+  - id: createNamespace
+    intent: Create a namespace
+    question: How do I create a new namespace to organize federated graphs?
+  - id: deleteNamespace
+    intent: Delete a namespace and its resources
+    question: How do I delete a namespace and everything in it?
+  - id: renameNamespace
+    intent: Rename a namespace
+    question: Can I rename an existing namespace?
+  phrasing_ops: 4
   slug: wundergraph-namespaces-api
 - baseURL: https://cosmo-cp.wundergraph.com
   baseurl_source: spec
   description: Manage router configuration and authentication tokens.
   name: WunderGraph Router API
+  phrasing_intents:
+  - id: composeRouterConfig
+    intent: Generate a router config for a federated graph
+    question: How do I get the execution configuration a Cosmo Router needs for my federated graph?
+  - id: listRouterTokens
+    intent: List router tokens for a federated graph
+    question: Which router tokens exist for my federated graph?
+  - id: createRouterToken
+    intent: Create a router token for a federated graph
+    question: How do I authenticate a new Cosmo Router instance with the control plane?
+  phrasing_ops: 3
   slug: wundergraph-router-api
 - baseURL: https://cosmo-cp.wundergraph.com
   baseurl_source: spec
   description: Manage schema contracts for providing filtered graph views to different consumers.
   name: WunderGraph Schema Contracts API
+  phrasing_intents:
+  - id: listSchemaContracts
+    intent: List schema contracts
+    question: Which schema contracts exist for my federated graph?
+  - id: createSchemaContract
+    intent: Create a schema contract
+    question: How do I give a consumer a filtered view of my federated graph?
+  phrasing_ops: 2
   slug: wundergraph-schema-contracts-api
 - baseURL: https://cosmo-cp.wundergraph.com
   baseurl_source: spec
   description: Manage subgraphs - isolated GraphQL schemas that compose into federated graphs.
   name: WunderGraph Subgraphs API
+  phrasing_intents:
+  - id: listSubgraphs
+    intent: List subgraphs in a namespace
+    question: Which subgraphs exist in my organization?
+  - id: createSubgraph
+    intent: Create a subgraph
+    question: How do I add a new subgraph to my federated graph?
+  - id: getSubgraph
+    intent: Get a subgraph
+    question: What routing URL and labels does a subgraph have?
+  - id: updateSubgraph
+    intent: Update a subgraph's configuration
+    question: How do I change a subgraph's routing URL?
+  - id: deleteSubgraph
+    intent: Delete a subgraph
+    question: What happens to federated graphs when I delete a subgraph?
+  - id: publishSubgraph
+    intent: Publish a subgraph schema
+    question: How do I publish a new subgraph schema so federated graphs pick it up?
+  - id: checkSubgraph
+    intent: Check a subgraph schema for breaking changes
+    question: Can I validate a subgraph schema against federated graphs without publishing it?
+  - id: fetchSubgraphSDL
+    intent: Download a subgraph's latest SDL
+    question: Where do I get the latest Schema Definition Language of a subgraph?
+  phrasing_ops: 9
   slug: wundergraph-subgraphs-api
 - description: The WunderGraph Cosmo GraphQL API provides full lifecycle management of federated GraphQL APIs, including schema registry operations, composition checks, analytics queries, subgraph management, and ro
   name: WunderGraph Cloud GraphQL API
@@ -370,6 +503,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/wundergraph-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/wundergraph/cosmo-connect-skill
 created: '2025-06-05T00:00:00.000Z'
 description: Full Lifecycle API Management for (Federated) GraphQL. Schema Registry, composition checks, analytics, metrics, tracing and routing. Deploy 100% on-prem or use our Managed Service. Apache 2.0 licensed, no vendor-lock.
 features:
@@ -464,7 +601,7 @@ overview: 'WunderGraph is listed with 11 APIs on the [APIs.io](https://apis.io/)
   The WunderGraph catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  WunderGraph''s developer surface includes changelog, authentication, pricing, engineering blog, CLI, support, documentation, and 38 more developer resources.'
+  WunderGraph''s developer surface includes changelog, authentication, pricing, engineering blog, CLI, support, documentation, and 39 more developer resources.'
 plans:
 - name: WunderGraph Plans Pricing
   plan_count: 4
@@ -472,7 +609,7 @@ plans:
 - name: WunderGraph Price Estimates
   plan_count: 0
   slug: wundergraph-price-estimates
-random_paper: 21
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: WunderGraph Rate Limits
@@ -491,7 +628,7 @@ rules:
   slug: wundergraph-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 57.6
+  composite: 57.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -506,22 +643,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.14
+    base: 56.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.58
+    uncapped: 57.76
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 73.3
     catalog_earned_first_party: 12.0
     catalog_gap: 41.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 97.9
     contract_governance: 9.8
     contract_quality: 32.1
-    developer_ergonomics: 62.4
+    developer_ergonomics: 63.3
     discoverability: 68.3
     operational_transparency: 61.9
   previous_composite: 57.6
@@ -539,8 +676,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

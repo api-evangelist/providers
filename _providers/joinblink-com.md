@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: platform
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-28'
+  score: 33.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 4
@@ -57,59 +59,230 @@ apis:
   baseurl_source: declared
   description: Grant and revoke access to a chat. Access is permission to be in a chat, distinct from membership of it.
   name: Blink Access API
+  phrasing_intents:
+  - id: listGrants
+    intent: List who has been granted access to a chat
+    question: Which users and apps have been explicitly granted access to a chat?
+  - id: grantAccess
+    intent: Grant a user or app access to a chat
+    question: How do I add a user to a chat?
+  - id: revokeAppAccess
+    intent: Revoke an app's access to a chat
+    question: How do I stop an app from being in a chat?
+  - id: revokeUserAccess
+    intent: Revoke a user's access to a chat
+    question: How do I remove a user from a chat?
+  phrasing_ops: 4
   slug: joinblink-com-access-api
 - baseURL: https://api.joinblink.com/api/platform
   baseurl_source: declared
   description: Create, read, update and delete chats.
   name: Blink Chats API
+  phrasing_intents:
+  - id: createChat
+    intent: Create a private chat
+    question: How do I create a private chat between a set of members?
+  - id: listChatInbox
+    intent: List my chats and previews
+    question: What chats do I have in my inbox?
+  - id: getChat
+    intent: Look up a chat
+    question: How do I see the full details of one chat?
+  - id: updateChat
+    intent: Rename or re-describe a chat
+    question: How do I rename a chat?
+  - id: deleteChat
+    intent: Delete a chat
+    question: How do I delete a chat and its messages?
+  phrasing_ops: 5
   slug: joinblink-com-chats-api
 - baseURL: https://api.joinblink.com/v2
   baseurl_source: declared
   description: The Feed API from Blink — 6 operation(s) for feed.
   name: Blink Feed API
+  phrasing_intents:
+  - id: get-feed-event-categories
+    intent: List feed event categories
+    question: What categories can I post feed events into?
+  - id: get-feed-event-id-by-external-id
+    intent: Look up a feed event's id by external id
+    question: How do I find the feed event id for an event I sent with a given external id?
+  - id: send-feed-event
+    intent: Post a feed event to users
+    question: How do I post a card to people's feeds?
+  - id: update-feed-event
+    intent: Edit a feed event
+    question: How do I edit a feed event I already posted?
+  - id: archive-feed-event
+    intent: Dismiss a feed event for everyone
+    question: How do I dismiss a feed event for all recipients?
+  - id: archive-feed-event-for-user
+    intent: Dismiss a feed event for one user
+    question: How do I hide a feed event from one recipient?
+  phrasing_ops: 6
   slug: joinblink-com-feed-api
 - baseURL: https://api.joinblink.com/v2
   baseurl_source: declared
   description: The Forms API from Blink — 2 operation(s) for forms.
   name: Blink Forms API
+  phrasing_intents:
+  - id: get-forms
+    intent: List forms
+    question: What forms have I created in blink?
+  - id: form-submissions
+    intent: List a form's submissions
+    question: Which users submitted to a particular form?
+  phrasing_ops: 2
   slug: joinblink-com-forms-api
 - baseURL: https://api.joinblink.com/scim
   baseurl_source: declared
   description: The Group API from Blink — 2 operation(s) for group.
   name: Blink Group API
+  phrasing_intents:
+  - id: searchGroupViaGet
+    intent: List groups
+    question: Which groups exist in Blink?
+  - id: createGroup
+    intent: Create a group
+    question: How do I create a new group?
+  - id: getGroupById
+    intent: Get a group
+    question: What are the details of a group?
+  - id: replaceGroup
+    intent: Replace a group
+    question: How do I fully replace a group's details?
+  - id: groupUser
+    intent: Patch a group
+    question: How do I add a single member to a group?
+  - id: deleteGroup
+    intent: Disable a group
+    question: How do I disable a group?
+  phrasing_ops: 6
   slug: joinblink-com-group-api
 - baseURL: https://api.joinblink.com/v2
   baseurl_source: declared
   description: The Linked Account API from Blink — 1 operation(s) for linked account.
   name: Blink Linked Account API
+  phrasing_intents:
+  - id: get-linked-account
+    intent: Get a linked account
+    question: How do I look up a linked account by its ID?
+  phrasing_ops: 1
   slug: joinblink-com-linked-account-api
 - baseURL: https://api.joinblink.com/v2
   baseurl_source: declared
   description: The Linked Accounts API from Blink — 1 operation(s) for linked accounts.
   name: Blink Linked Accounts API
+  phrasing_intents:
+  - id: get-linked-accounts
+    intent: List linked accounts
+    question: Which linked accounts have I added for this integration?
+  phrasing_ops: 1
   slug: joinblink-com-linked-accounts-api
 - baseURL: https://api.joinblink.com/api/platform
   baseurl_source: declared
   description: Manage the users and apps that are in a chat — joining, leaving, removing and roles.
   name: Blink Members API
+  phrasing_intents:
+  - id: listMembers
+    intent: List the members of a chat
+    question: Who is in a chat right now, and how do they have access?
+  - id: updateAppMemberRole
+    intent: Make an app an admin of a chat
+    question: Can I promote an app to administrator of a chat?
+  - id: removeAppMember
+    intent: Remove an app from a chat
+    question: How do I stop an app from being in a chat without revoking its access?
+  - id: getMyMembership
+    intent: Get my own membership of a chat
+    question: What role do I have in a chat, and have I joined it?
+  - id: updateUserMemberRole
+    intent: Make a user an admin of a chat
+    question: Can I make a user an administrator of a chat?
+  - id: removeUserMember
+    intent: Remove a user from a chat
+    question: How do I take a user out of a chat without revoking their access?
+  - id: joinChat
+    intent: Join a chat I have access to
+    question: How do I rejoin a chat I left?
+  - id: leaveChat
+    intent: Leave a chat while keeping access
+    question: How do I leave a chat but still keep access to it?
+  phrasing_ops: 8
   slug: joinblink-com-members-api
 - baseURL: https://api.joinblink.com/api/platform
   baseurl_source: declared
   description: Send, read, edit and delete messages within a chat.
   name: Blink Messages API
+  phrasing_intents:
+  - id: listMessages
+    intent: List messages in a chat
+    question: How do I read the messages in a chat from newest to oldest?
+  - id: sendMessage
+    intent: Send a message into a chat
+    question: How do I post a message into a chat on behalf of my app?
+  - id: getMessage
+    intent: Look up a chat message
+    question: How do I fetch one message from a chat by its ID?
+  - id: updateMessage
+    intent: Edit a chat message
+    question: How do I edit the text of a message I already sent in a chat?
+  - id: deleteMessage
+    intent: Delete a chat message
+    question: How do I clear a message from a chat without deleting the chat itself?
+  - id: getMessagePermalink
+    intent: Get a durable link to a chat message
+    question: How do I get a shareable link to a message in a chat?
+  phrasing_ops: 6
   slug: joinblink-com-messages-api
 - baseURL: https://api.joinblink.com/v2
   baseurl_source: declared
   description: The User API from Blink — 6 operation(s) for user.
   name: Blink User API
+  phrasing_intents:
+  - id: get-users
+    intent: List users in the organisation
+    question: Which employees are set up in the organisation?
+  - id: delete-user-linked-account
+    intent: Remove a linked account from a user
+    question: How do I unlink a connected account from a user?
+  - id: add-user-linked-account
+    intent: Link an account to a user
+    question: How do I connect a user's account to an external service?
+  - id: get-user-linked-accounts
+    intent: List a user's linked accounts
+    question: Which connected accounts does a user have?
+  - id: update-user-linked-account
+    intent: Update a user's linked account
+    question: Can I rotate the access token on a user's linked account?
+  - id: searchViaGet
+    intent: Search users by filter
+    question: Can I find a user by their employee number?
+  - id: createUser
+    intent: Create a user
+    question: How do I provision a new employee as a user?
+  - id: getUserById
+    intent: Get a user by ID
+    question: What are the details of a user with a given ID?
+  phrasing_ops: 11
   slug: joinblink-com-user-api
 - baseURL: https://api.joinblink.com/scim
   baseurl_source: declared
   description: The Service Provider Config API from Blink — 1 operation(s) for service provider config.
   name: Blink Service Provider Config API
+  phrasing_intents:
+  - id: getServiceProviderConfig
+    intent: Get the SCIM service provider config
+    question: What SCIM capabilities does the service provider advertise?
+  phrasing_ops: 1
   slug: joinblink-com-service-provider-config-api
 artifact_total: 24
 common:
+- group: other
+  href: https://artifacts.apis.io/joinblink-com/capabilities/joinblink-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/joinblink-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/joinblink-com/agentic-access/joinblink-com-agentic-access.yml
   title: ''
@@ -290,12 +463,12 @@ overview: 'Blink publishes 3 API contracts, indexed on the [APIs.io](https://api
   The Blink catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Blink''s developer surface includes authentication, support, pricing, API reference, getting-started guide, documentation, and 27 more developer resources.'
+  Blink''s developer surface includes authentication, support, pricing, API reference, getting-started guide, documentation, and 28 more developer resources.'
 plans:
 - name: Blink Plans Pricing
   plan_count: 3
   slug: joinblink-com-plans-pricing
-random_paper: 24
+random_paper: 8
 rate_limits:
 - limit_count: 1
   name: Blink Rate Limits
@@ -315,7 +488,7 @@ rules:
   slug: joinblink-com-rules
 score:
   band: strong
-  composite: 64.5
+  composite: 61.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -330,22 +503,22 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 60.97
+    base: 57.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.45
+    uncapped: 61.45
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 32
     catalog_earned: 79.8
     catalog_earned_first_party: 20.0
     catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -3.0
   facets:
     access_clarity: 78.7
     contract_governance: 22.0
     contract_quality: 74.0
-    developer_ergonomics: 47.0
+    developer_ergonomics: 32.0
     discoverability: 91.1
     operational_transparency: 42.9
   needs_work:
@@ -354,7 +527,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 63.2
+  previous_composite: 64.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -371,8 +544,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -15,12 +15,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -43,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.7
-  scored_at: '2026-11-28'
+  score: 39.1
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: The HTTP API for Scrapy Cloud, Zyte's hosted platform for running Scrapy spiders. Schedule, stop, update and delete jobs; list and count queued work; read job metadata, logs, requests and scraped item
@@ -281,6 +284,26 @@ common:
   title: ''
   type: DataLicense
   url: data-license/zyte-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zytedata/claude-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zytedata/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zytedata/copilot-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zytedata/codex-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zytedata/claude-measure-usage
 created: '2026-03-29'
 description: 'Zyte (formerly Scrapinghub, the company behind the Scrapy framework) is a web data extraction platform. Its flagship Zyte API is a single POST endpoint that fetches any URL through an automatic anti-ban network, optionally rendering it in a browser, running interaction actions, capturing network traffic and screenshots, and returning AI-extracted structured data for products, articles, job postings, forum threads and search results. Alongside it Zyte runs Scrapy Cloud, a hosted platform for deploying and scheduling Scrapy spiders, a Stats API for usage and spend reporting, and the sunsetting Smart Proxy Manager. Zyte''s agent strategy is Agent Skills rather than MCP: it publishes an official 15-skill "Agentic Web Data" plugin for Claude Code, Codex CLI and GitHub Copilot CLI.'
 finops:
@@ -303,7 +326,7 @@ overview: 'Zyte publishes 2 API contracts, indexed on the [APIs.io](https://apis
   The Zyte catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Zyte''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 38 more developer resources.'
+  Zyte''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 43 more developer resources.'
 plans:
 - name: Zyte Plans Pricing
   plan_count: 5
@@ -311,7 +334,7 @@ plans:
 - name: Zyte Price Estimates
   plan_count: 0
   slug: zyte-price-estimates
-random_paper: 18
+random_paper: 12
 rate_limits:
 - limit_count: 4
   name: Zyte Rate Limits
@@ -331,7 +354,7 @@ rules:
   slug: zyte-rules
 score:
   band: exemplar
-  composite: 68.0
+  composite: 68.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -346,22 +369,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.71
+    base: 65.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.04
+    uncapped: 68.14
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 40
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 53.3
-    developer_ergonomics: 78.6
+    developer_ergonomics: 79.1
     discoverability: 73.2
     operational_transparency: 71.4
   needs_work:
@@ -386,8 +409,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

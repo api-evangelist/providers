@@ -15,15 +15,16 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: documented
     error_semantics: derived
     event_surface_described: false
     idempotency: false
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.0
-  scored_at: '2026-11-28'
+  score: 46.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 102
   human_in_the_loop: 1
@@ -84,6 +86,11 @@ apis:
   slug: loyalspark-online-recipient-rest-api
 artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/loyalspark-online/capabilities/loyalspark-online-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/loyalspark-online-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/loyalspark-online/agentic-access/loyalspark-online-agentic-access.yml
   title: ''
@@ -174,6 +181,14 @@ common:
   title: ''
   type: TermsOfService
   url: https://loyalspark.online/legal/terms
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://loyalspark.online/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://loyalspark.online/.well-known/skills/index.json
 created: '2026-11-17'
 description: Loyal Spark is an on‑chain loyalty rewards platform built on Base L2. It enables merchants to launch branded reward programs quickly, allowing customers to earn, redeem, and trade tokens. AI agents can automate loyalty workflows via a REST API and MCP server. The service offers transparent USDC pricing, free trials for merchants, and a free plan for agents, with paid tiers starting at $39 per month.
 image: https://storage.googleapis.com/gpt-engineer-file-uploads/QcP56gm92zRuxHY4Fh0ykLpJbVb2/social-images/social-1769011574026-new-favicon.png
@@ -192,8 +207,8 @@ overview: 'Loyal Spark publishes 1 API contract, indexed on the [APIs.io](https:
   The Loyal Spark catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Loyal Spark''s developer surface includes authentication, documentation, pricing, and 16 more developer resources.'
-random_paper: 12
+  Loyal Spark''s developer surface includes authentication, documentation, pricing, and 19 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -209,14 +224,14 @@ rules:
   slug: loyalspark-online-rules
 score:
   band: thin
-  composite: 35.8
+  composite: 27.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.55
+      contribution: -1.55
       facet: regulatory
       mean: 19.5
-      score: 15.8
+      score: 9.2
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -224,22 +239,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 35.91
+    base: 28.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.75
+    uncapped: 27.7
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -8.1
   facets:
-    access_clarity: 25.5
+    access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 60.1
-    developer_ergonomics: 23.2
+    developer_ergonomics: 13.4
     discoverability: 85.0
     operational_transparency: 0.0
   needs_work:
@@ -264,13 +279,14 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 9.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 11.1
+screenshot: https://apis.io/screenshots/loyalspark-online/loyalspark-online-2026-12-08T225431.png
 security:
 - kind: authentication
   name: Loyal Spark Authentication

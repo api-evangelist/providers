@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-11-28'
+  generated: '2026-07-22'
   label: Unknown
   method: derived
   onboarding: unknown
@@ -17,11 +17,11 @@ description: 'Sierra Ventures is an early-stage venture capital firm founded by 
   Chronosphere, CourseHero, Q-CTRL, Spectro Cloud, Endor Labs, and Reflection AI. The firm is notable for its CXO Advisory Board of Fortune 1000 enterprise leaders who help portfolio companies land early customers. This profile tracks Sierra Ventures'' identity and its portfolio graph across the API Evangelist network.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/sierra-ventures.png
 layout: provider
-modified: '2026-07-17'
+modified: '2026-12-06'
 name: Sierra Ventures
 nav: Providers
 network: true
-random_paper: 23
+random_paper: 15
 slug: sierra-ventures
 tags:
 - Venture Capital

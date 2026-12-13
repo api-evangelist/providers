@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 51.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -195,6 +197,10 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://e-vignettes.eu/developers
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://e-vignettes.eu/.well-known/agent-skills/index.json
 created: '2026-11-06'
 description: Vignette ID provides a convenient platform for purchasing official digital road vignettes across nine European countries. Users can buy vignettes for multiple vehicles and countries in a single transaction, simplifying toll payments and compliance. The service aims to streamline cross‑border travel by offering a unified, online solution for road usage fees, backed by secure payment processing and multilingual support.
 finops:
@@ -232,12 +238,12 @@ overview: 'Vignette ID publishes 1 API contract, indexed on the [APIs.io](https:
   The Vignette ID catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Vignette ID''s developer surface includes authentication, pricing, engineering blog, documentation, API reference, getting-started guide, and 22 more developer resources.'
+  Vignette ID''s developer surface includes authentication, pricing, engineering blog, documentation, API reference, getting-started guide, and 23 more developer resources.'
 plans:
 - name: Vignette ID Plans Pricing
   plan_count: 9
   slug: e-vignettes-eu-plans-pricing
-random_paper: 16
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -253,7 +259,7 @@ rules:
   slug: e-vignettes-eu-rules
 score:
   band: developing
-  composite: 52.7
+  composite: 52.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -262,9 +268,9 @@ score:
       mean: 19.5
       score: 17.0
       weight: 0.15
-    base: 53.03
+    base: 52.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.65
+    uncapped: 52.33
   coverage:
     artifact_dirs: 29
     catalog_earned: 74.8
@@ -272,12 +278,12 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 71.1
-    developer_ergonomics: 66.0
+    developer_ergonomics: 64.4
     discoverability: 85.7
     operational_transparency: 4.8
   jurisdiction:
@@ -308,8 +314,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 17.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

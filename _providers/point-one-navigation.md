@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-28'
+  score: 24.8
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: Standards-based NTRIP interface to the Point One Polaris RTK corrections network. Clients connect over NTRIP 1.0 or 2.0 to a regional caster, authenticate with Basic auth using a unique per-connection
@@ -249,10 +251,10 @@ overview: 'Point One Navigation is listed with 3 APIs on the [APIs.io](https://a
 
 
   Point One Navigation''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 33 more developer resources.'
-random_paper: 10
+random_paper: 22
 score:
   band: thin
-  composite: 36.3
+  composite: 36.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -262,13 +264,13 @@ score:
       score: 18.6
       weight: 0.15
     - against: base
-      contribution: -1.19
+      contribution: -1.21
       facet: open_source
       score: 25.0
       weight: 0.1
-    base: 36.92
+    base: 37.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.26
+    uncapped: 36.4
   coverage:
     artifact_dirs: 23
     catalog_earned: 40.0
@@ -276,12 +278,12 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 7.8
-    developer_ergonomics: 66.1
+    developer_ergonomics: 66.9
     discoverability: 80.0
     operational_transparency: 33.3
   open_source:
@@ -298,8 +300,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

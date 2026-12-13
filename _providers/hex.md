@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.2
-  scored_at: '2026-11-28'
+  score: 59.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -290,7 +292,7 @@ apis:
     question: How do I kick off a background review for a suggestion?
   phrasing_ops: 5
   slug: hex-suggestions-api
-artifact_total: 36
+artifact_total: 68
 collections:
 - collection_type: open
   name: Hex Cells API
@@ -326,6 +328,51 @@ collections:
   name: Hex Cells Users API
   slug: open-hex-users-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/hex/finops/hex-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/hex-finops.yml
+- group: design
+  href: https://artifacts.apis.io/hex/rules/hex-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hex-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hex/json-ld/hex-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/hex-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/hex/vocabulary/hex-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/hex-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/hex/llms/hex-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/hex-llms.txt
+- group: build
+  href: https://artifacts.apis.io/hex/mcp/hex-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/hex-tool-crosswalk.yml
+- group: other
+  href: https://artifacts.apis.io/hex/hosts/hex-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hex-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/hex/integrations/hex-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/hex-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/hex/vendors/hex-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/hex-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/hex/plans/hex-plans-pricing.yml
   title: ''
@@ -514,6 +561,105 @@ finops:
   slug: hex-finops
   template: false
 image: https://cdn.sanity.io/images/e92memrj/production/57eeccd836f0d6188862a55186ab48521fe1034b-1200x630.png
+json_schemas:
+- name: AccessLevelEnum
+  property_count: 0
+  slug: hex-access-level-enum
+- name: CollectionApiResource
+  property_count: 5
+  slug: hex-collection-api-resource
+- name: CollectionApiResourceSharing
+  property_count: 3
+  slug: hex-collection-api-resource-sharing
+- name: CreateConnectionDetails
+  property_count: 0
+  slug: hex-create-connection-details
+- name: CreateGroupResponse
+  property_count: 3
+  slug: hex-create-group-response
+- name: DataConnectionBasic
+  property_count: 5
+  slug: hex-data-connection-basic
+- name: DataConnection
+  property_count: 13
+  slug: hex-data-connection
+- name: DataConnectionWithSensitiveFieldsApiResource
+  property_count: 13
+  slug: hex-data-connection-with-sensitive-fields-api-resource
+- name: EditConnectionDetails
+  property_count: 0
+  slug: hex-edit-connection-details
+- name: EmbeddingRequest
+  property_count: 6
+  slug: hex-embedding-request
+- name: EmbeddingResponse
+  property_count: 1
+  slug: hex-embedding-response
+- name: GroupApiResource
+  property_count: 3
+  slug: hex-group-api-resource
+- name: GroupMembers
+  property_count: 1
+  slug: hex-group-members
+- name: ListCollectionsResponse
+  property_count: 2
+  slug: hex-list-collections-response
+- name: ListGroupsResponse
+  property_count: 2
+  slug: hex-list-groups-response
+- name: Name
+  property_count: 0
+  slug: hex-name
+- name: Pagination
+  property_count: 2
+  slug: hex-pagination
+- name: ProjectQueriedTablesApiResource
+  property_count: 3
+  slug: hex-project-queried-tables-api-resource
+- name: ProjectRunNotificationRecipient
+  property_count: 7
+  slug: hex-project-run-notification-recipient
+- name: ProjectRun
+  property_count: 13
+  slug: hex-project-run
+- name: Project
+  property_count: 17
+  slug: hex-project
+- name: PublishGuidesRequestBody
+  property_count: 2
+  slug: hex-publish-guides-request-body
+- name: PublishGuidesResponsePayload
+  property_count: 3
+  slug: hex-publish-guides-response-payload
+- name: ReviewAgentStatus
+  property_count: 0
+  slug: hex-review-agent-status
+- name: RunProjectRequestBody
+  property_count: 7
+  slug: hex-run-project-request-body
+- name: SchemaRefreshScheduleApiResource
+  property_count: 6
+  slug: hex-schema-refresh-schedule-api-resource
+- name: SemanticProjectsSyncResponsePayload
+  property_count: 6
+  slug: hex-semantic-projects-sync-response-payload
+- name: UpdateSemanticProjectRequest
+  property_count: 1
+  slug: hex-update-semantic-project-request
+- name: UpdateSemanticProjectResponse
+  property_count: 1
+  slug: hex-update-semantic-project-response
+- name: UpsertGuideDraftRequestBody
+  property_count: 2
+  slug: hex-upsert-guide-draft-request-body
+- name: UpsertGuideDraftResponsePayload
+  property_count: 3
+  slug: hex-upsert-guide-draft-response-payload
+jsonld:
+- class_count: 75
+  name: Hex Context
+  property_count: 119
+  slug: hex-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at app.hex.tech over HTTP requiring OAuth; 4 tools listed.
@@ -526,10 +672,10 @@ network: true
 overview: 'Hex publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Cells API, Collections API, Context API, and 9 more. Tagged areas include Company, Analytics, Data Science, Notebooks, and Business Intelligence.
 
 
-  The Hex catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Hex catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Hex''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 31 more developer resources.'
+  Hex''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 40 more developer resources.'
 plans:
 - name: Hex Plans Pricing
   plan_count: 10
@@ -537,7 +683,7 @@ plans:
 - name: Hex Price Estimates
   plan_count: 0
   slug: hex-price-estimates
-random_paper: 13
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -552,8 +698,8 @@ rules:
     warn: 10
   slug: hex-rules
 score:
-  band: strong
-  composite: 64.9
+  band: exemplar
+  composite: 71.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -568,22 +714,22 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 59.65
+    base: 66.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.92
+    uncapped: 71.62
   coverage:
-    artifact_dirs: 36
-    catalog_earned: 56.5
+    artifact_dirs: 43
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.7
   facets:
     access_clarity: 78.7
-    contract_governance: 18.2
-    contract_quality: 59.8
-    developer_ergonomics: 68.5
+    contract_governance: 35.6
+    contract_quality: 77.7
+    developer_ergonomics: 69.2
     discoverability: 75.0
     operational_transparency: 42.9
   jurisdiction:
@@ -594,12 +740,12 @@ score:
   previous_composite: 64.9
   provenance:
     agentic_access: derived
-    conformance: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 50.0
-      total: 24
+      marker_coverage: 100.0
+      total: 12
     mcp: first-party
     skills: derived
   regulatory:
@@ -608,15 +754,17 @@ score:
     - jurisdiction: EU
       standard: gdpr
     - jurisdiction: US
+      standard: ccpa
+    - jurisdiction: US
       standard: hipaa
     jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 33.3
@@ -637,14 +785,14 @@ security:
 - kind: trust-center
   name: Hex Trust Center
   slug: hex-trust-center
-  summary_line: SOC 2 Type II, HIPAA, PCI, GDPR, CCPA, EU-US Data Privacy Framework, Swiss-US Data Privacy Framework, UK-US Data Privacy Framework
+  summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, FedRAMP, GDPR, CSA STAR
 skill_count: 3
 skills:
-- name: Ask the Hex agent via a Thread
+- name: ask-the-hex-agent-via-a-thread
   slug: hex-ask-agent-thread
-- name: Manage Hex project sharing
+- name: manage-hex-project-sharing
   slug: hex-manage-project-sharing
-- name: Run a Hex project and collect results
+- name: run-a-hex-project-and-collect-results
   slug: hex-run-project
 slug: hex
 tags:

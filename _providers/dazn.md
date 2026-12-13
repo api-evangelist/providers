@@ -14,10 +14,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -40,11 +42,36 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-28'
+  score: 3.7
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 4
 common:
+- group: agent
+  href: https://artifacts.apis.io/dazn/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/dazn/hosts/dazn-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/dazn-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/dazn/integrations/dazn-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/dazn-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/dazn/vendors/dazn-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/dazn-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/dazn/packages/dazn-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/dazn-packages.yml
 - group: company
   title: ''
   type: Website
@@ -122,11 +149,6 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/dazn-rate-limits.yml
-- group: agent
-  href: https://artifacts.apis.io/dazn/llms/dazn-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/dazn-llms.txt
 - group: build
   title: ''
   type: SourceCode
@@ -158,19 +180,19 @@ network: true
 overview: 'DAZN is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Streaming, Sports, Media, Entertainment, and Video.
 
 
-  DAZN''s developer surface includes engineering blog, support, and 17 more developer resources.'
+  DAZN''s developer surface includes engineering blog, support, and 21 more developer resources.'
 plans:
 - name: DAZN Plans Pricing
   plan_count: 0
   slug: dazn-plans-pricing
-random_paper: 13
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: DAZN Rate Limits
   slug: dazn-rate-limits
 score:
-  band: minimal
-  composite: 9.3
+  band: emerging
+  composite: 11.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -179,22 +201,22 @@ score:
       mean: 15.1
       score: 16.7
       weight: 0.15
-    base: 9.03
+    base: 11.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.27
+    uncapped: 11.91
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.6
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 15.6
     discoverability: 48.2
     operational_transparency: 11.9
   jurisdiction:
@@ -208,14 +230,16 @@ score:
   previous_composite: 9.3
   provenance:
     conformance: first-party
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -230,7 +254,7 @@ security:
 - kind: vulnerability-disclosure
   name: DAZN Vulnerability Disclosure
   slug: dazn-vulnerability-disclosure
-  summary_line: Hackerone · security.txt · contact published
+  summary_line: security.txt · contact published
 slug: dazn
 tags:
 - Streaming

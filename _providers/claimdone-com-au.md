@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-28'
+  score: 10.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API for Claim Done legal document services
@@ -168,7 +170,7 @@ plans:
 - name: Claim Done Plans Pricing
   plan_count: 8
   slug: claimdone-com-au-plans-pricing
-random_paper: 3
+random_paper: 23
 score:
   band: thin
   composite: 26.2
@@ -180,9 +182,9 @@ score:
       mean: 15.1
       score: 19.6
       weight: 0.15
-    base: 25.57
+    base: 25.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.24
+    uncapped: 26.2
   coverage:
     artifact_dirs: 17
     catalog_earned: 44.0
@@ -195,7 +197,7 @@ score:
     access_clarity: 74.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 8.8
+    developer_ergonomics: 8.6
     discoverability: 76.7
     operational_transparency: 9.5
   jurisdiction:
@@ -215,8 +217,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

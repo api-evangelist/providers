@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 5.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -132,7 +134,7 @@ overview: 'Kurashigram is listed with 1 API on the [APIs.io](https://apis.io/) n
 
 
   The Kurashigram catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 12
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 68
@@ -161,7 +163,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 10.44
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -199,13 +201,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 8.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/kurashigram-com/kurashigram-com-2026-12-08T223620.png
 security:
 - kind: domain-security
   name: Kurashigram Domain Security

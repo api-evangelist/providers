@@ -12,6 +12,6 @@ layout: provider
 name: collabcare
 nav: Providers
 network: true
-random_paper: 18
+random_paper: 24
 slug: collabcare
 ---

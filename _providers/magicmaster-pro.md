@@ -37,11 +37,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 51.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -236,7 +235,7 @@ modified: '2026-11-17'
 name: Magic Master
 nav: Providers
 network: true
-overview: 'Magic Master publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Agents API, Auth API, Health API, and 4 more. Tagged areas include Audio, Artificial Intelligence, Mastering, Online Service, and Free.
+overview: 'Magic Master publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Auth API, Health API, and 4 more. Tagged areas include Audio, Artificial Intelligence, Mastering, OnlineService, and Free.
 
 
   The Magic Master catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -247,7 +246,7 @@ plans:
 - name: Magic Master Plans Pricing
   plan_count: 8
   slug: magicmaster-pro-plans-pricing
-random_paper: 13
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -263,7 +262,7 @@ rules:
   slug: magicmaster-pro-rules
 score:
   band: developing
-  composite: 43.9
+  composite: 41.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -272,37 +271,23 @@ score:
       mean: 15.1
       score: 28.2
       weight: 0.15
-    - against: peer mean
-      contribution: -0.71
-      facet: upsert
-      mean: 7.06
-      score: 0.0
-      weight: 0.1
-    base: 42.65
+    base: 39.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.9
+    uncapped: 41.94
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 20
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 59.2
+    contract_quality: 52.5
     developer_ergonomics: 19.0
-    discoverability: 78.3
+    discoverability: 68.3
     operational_transparency: 9.5
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 43.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -318,12 +303,12 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 security:
 - kind: domain-security
   name: Magic Master Domain Security
@@ -338,7 +323,7 @@ tags:
 - Audio
 - Artificial Intelligence
 - Mastering
-- Online Service
+- OnlineService
 - Free
 website: https://magicmaster.pro/
 ---

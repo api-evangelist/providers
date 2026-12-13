@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 28.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Hosted Model Context Protocol server (Streamable-HTTP) that lets Ultra-tier users invoke the Council AI multi-model council from Claude Desktop, Claude Code, Cursor, Windsurf and other MCP clients. A '
@@ -238,14 +240,14 @@ plans:
 - name: Council AI Plans Pricing
   plan_count: 5
   slug: council-ai-app-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 3
   name: Council AI Rate Limits
   slug: council-ai-app-rate-limits
 score:
   band: thin
-  composite: 28.5
+  composite: 26.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -254,9 +256,9 @@ score:
       mean: 15.1
       score: 5.5
       weight: 0.15
-    base: 29.95
+    base: 27.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.51
+    uncapped: 26.23
   coverage:
     artifact_dirs: 16
     catalog_earned: 66.4
@@ -264,12 +266,12 @@ score:
     catalog_gap: 48.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.3
   facets:
-    access_clarity: 44.7
+    access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 16.3
-    developer_ergonomics: 28.6
+    developer_ergonomics: 27.9
     discoverability: 75.0
     operational_transparency: 28.6
   previous_composite: 28.5
@@ -281,8 +283,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

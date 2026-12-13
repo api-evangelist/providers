@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.4
-  scored_at: '2026-11-28'
+  score: 49.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -206,6 +208,10 @@ common:
   title: ''
   type: FinOps
   url: finops/currencyapi-finops.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://currencyapi.com/.well-known/agent-skills/index.json
 created: '2026-07-11'
 description: CurrencyAPI (currencyapi.com, an Everapi product) is a foreign exchange rate and currency conversion REST API delivering real-time and historical exchange rates for 150+ fiat currencies, precious metals, and cryptocurrencies. A single versioned API (base https://api.currencyapi.com/v3) covers latest rates, historical rates back to 1999, time-series ranges down to minute accuracy, value conversion, currency metadata, and account quota status - authenticated with a simple apikey header and backed by published monthly plans that start with a free tier.
 finops:
@@ -228,12 +234,12 @@ overview: 'CurrencyAPI publishes 1 API contract, indexed on the [APIs.io](https:
   The CurrencyAPI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CurrencyAPI''s developer surface includes authentication, documentation, API reference, pricing, and 11 more developer resources.'
+  CurrencyAPI''s developer surface includes authentication, documentation, API reference, pricing, and 12 more developer resources.'
 plans:
 - name: CurrencyAPI Plans Pricing
   plan_count: 5
   slug: currencyapi-plans-pricing
-random_paper: 19
+random_paper: 13
 rate_limits:
 - limit_count: 6
   name: CurrencyAPI Rate Limits
@@ -253,7 +259,7 @@ rules:
   slug: currencyapi-rules
 score:
   band: thin
-  composite: 31.6
+  composite: 32.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -262,9 +268,9 @@ score:
       mean: 15.1
       score: 5.9
       weight: 0.15
-    base: 33.02
+    base: 34.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.64
+    uncapped: 32.76
   coverage:
     artifact_dirs: 16
     catalog_earned: 47.5
@@ -272,12 +278,12 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 14.9
     contract_governance: 13.6
     contract_quality: 55.3
-    developer_ergonomics: 28.6
+    developer_ergonomics: 34.2
     discoverability: 73.2
     operational_transparency: 11.9
   previous_composite: 31.6
@@ -294,8 +300,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,10 +45,28 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/spenmo/hosts/spenmo-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/spenmo-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/spenmo/vendors/spenmo-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/spenmo-vendors.yml
+- group: company
+  title: ''
+  type: Blog
+  url: https://spenmo.com/blog
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/spenmo
 - group: auth
   href: https://artifacts.apis.io/spenmo/security/spenmo-domain-security.yml
   title: ''
@@ -56,6 +76,14 @@ common:
   title: ''
   type: Website
   url: https://spenmo.com/
+coverage:
+  checked: '2026-12-10'
+  detail: No public API or developer program was ever published.
+  evidence:
+  - status: 200
+    url: https://spenmo.com/
+  reason: no-developer-program
+  state: none
 created: '2026-07-17'
 description: Spenmo was a Singapore-based spend management platform for businesses, offering corporate Visa debit cards (physical and virtual), bill and invoice management with smart scanning, employee reimbursements and claims, and accounting integrations with Xero, NetSuite, QuickBooks and Jurnal. Operated by Digital Services SG Five Pte Ltd, it worked with MAS-licensed payment partners rather than providing regulated payment services directly. The company ceased operations on 14 August 2025 and permanently disabled customer access. No public API or developer program was ever published.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/spenmo.png
@@ -64,13 +92,16 @@ modified: '2026-07-21'
 name: Spenmo
 nav: Providers
 network: true
-overview: Spenmo is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Spend Management, Expense Management, Corporate Cards, and Fintech.
-random_paper: 8
+overview: 'Spenmo is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Spend Management, Expense Management, Corporate Cards, and Fintech.
+
+
+  Spenmo''s developer surface includes engineering blog and 5 more developer resources.'
+random_paper: 14
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -93,15 +124,16 @@ score:
     - southeast-asia
   lifecycle: defunct
   previous_composite: 0.0
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

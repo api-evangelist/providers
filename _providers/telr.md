@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-28'
+  score: 34.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -69,21 +71,44 @@ apis:
   baseurl_source: declared
   description: Repeat billing / recurring agreement management.
   name: Telr Agreements API
+  phrasing_intents:
+  - id: manageAgreement
+    intent: Create, amend or charge a repeat-billing agreement
+    question: How do I set up a recurring charge against a stored card?
+  phrasing_ops: 1
   slug: telr-agreements-api
 - baseURL: https://secure.telr.com/gateway
   baseurl_source: declared
   description: Redirect-based hosted checkout (order.json).
   name: Telr Hosted Payment Page API
+  phrasing_intents:
+  - id: createHostedOrder
+    intent: Create or check a hosted payment order
+    question: How do I send a customer to a hosted payment page?
+  phrasing_ops: 1
   slug: telr-hosted-payment-page-api
 - baseURL: https://secure.telr.com/gateway
   baseurl_source: declared
   description: Newer REST order API with HTTP Basic auth.
   name: Telr Payments API
+  phrasing_intents:
+  - id: createOrder
+    intent: Create a payment order
+    question: How do I create a new payment order through the REST API?
+  - id: getOrder
+    intent: Get a payment order's status
+    question: What is the current status of a payment order?
+  phrasing_ops: 2
   slug: telr-payments-api-api
 - baseURL: https://secure.telr.com/gateway
   baseurl_source: declared
   description: Direct server-to-server card and wallet transactions (remote.json).
   name: Telr Remote API
+  phrasing_intents:
+  - id: createRemoteTransaction
+    intent: Process a remote card or wallet sale
+    question: How do I take a card payment server to server without a checkout page?
+  phrasing_ops: 1
   slug: telr-remote-api
 artifact_total: 28
 asyncapis:
@@ -343,7 +368,7 @@ plans:
 - name: Telr Plans Pricing
   plan_count: 8
   slug: telr-plans-pricing
-random_paper: 23
+random_paper: 19
 rate_limits:
 - limit_count: 4
   name: Telr Rate Limits
@@ -363,14 +388,14 @@ rules:
   slug: telr-rules
 score:
   band: strong
-  composite: 64.9
+  composite: 62.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.7
+      contribution: 2.16
       facet: regulatory
       mean: 19.5
-      score: 37.5
+      score: 33.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -378,9 +403,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.9
+    base: 60.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.89
+    uncapped: 62.31
   coverage:
     artifact_dirs: 40
     catalog_earned: 59.5
@@ -388,12 +413,12 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.6
   facets:
-    access_clarity: 95.7
+    access_clarity: 87.2
     contract_governance: 31.8
     contract_quality: 56.1
-    developer_ergonomics: 74.4
+    developer_ergonomics: 72.7
     discoverability: 73.2
     operational_transparency: 28.6
   jurisdiction:
@@ -424,9 +449,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 37.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 33.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

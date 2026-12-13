@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.6
-  scored_at: '2026-11-28'
+  score: 47.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -250,6 +252,21 @@ collections:
   name: Financial Modeling Prep API
   slug: open-financialmodelingprep
 common:
+- group: build
+  href: https://artifacts.apis.io/financial-modeling-prep/packages/financial-modeling-prep-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/financial-modeling-prep-packages.yml
+- group: build
+  href: https://artifacts.apis.io/financial-modeling-prep/packages/financial-modeling-prep-packages.yml
+  title: ''
+  type: Packages
+  url: packages/financial-modeling-prep-packages.yml
+- group: auth
+  href: https://artifacts.apis.io/financial-modeling-prep/security/financial-modeling-prep-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/financial-modeling-prep-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/financial-modeling-prep/capabilities/financial-modeling-prep-capability-edges.yml
   title: ''
@@ -335,9 +352,10 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/financial-modeling-prep
 - group: company
+  href: https://site.financialmodelingprep.com/
   title: ''
   type: Website
-  url: https://site.financialmodelingprep.com/
+  url: https://site.financialmodelingprep.com/?utm_source=publicapis&utm_medium=referral&utm_campaign=new-campaign&utm_content=apis-io
 - group: docs
   title: ''
   type: Documentation
@@ -503,6 +521,11 @@ common:
   title: ''
   type: DataLicense
   url: data-license/financial-modeling-prep-data-license.yml
+- group: build
+  href: https://artifacts.apis.io/financial-modeling-prep/mcp/financial-modeling-prep-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/financial-modeling-prep-tool-crosswalk.yml
 coverage:
   checked: '2026-11-04'
   detail: API spec endpoints require authentication, returning 401/403 for OpenAPI files.
@@ -555,7 +578,7 @@ overview: 'Financial Modeling Prep publishes 1 API contract, indexed on the [API
   The Financial Modeling Prep catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Financial Modeling Prep''s developer surface includes sandbox, authentication, documentation, support, getting-started guide, signup flow, pricing, and 48 more developer resources.'
+  Financial Modeling Prep''s developer surface includes sandbox, authentication, documentation, support, getting-started guide, signup flow, pricing, and 52 more developer resources.'
 plans:
 - name: Financial Modeling Prep Plans Pricing
   plan_count: 4
@@ -563,7 +586,7 @@ plans:
 - name: Financial Modeling Prep Price Estimates
   plan_count: 0
   slug: financial-modeling-prep-price-estimates
-random_paper: 21
+random_paper: 13
 rate_limits:
 - limit_count: 4
   name: Financial Modeling Prep Rate Limits
@@ -595,7 +618,7 @@ rules:
   slug: financial-modeling-prep-rules
 score:
   band: exemplar
-  composite: 69.4
+  composite: 70.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -604,22 +627,22 @@ score:
       mean: 20.6
       score: 27.8
       weight: 0.15
-    base: 68.34
+    base: 69.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.42
+    uncapped: 70.48
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 47
     catalog_earned: 86.2
     catalog_earned_first_party: 24.0
     catalog_gap: 28.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 93.6
     contract_governance: 22.0
     contract_quality: 64.5
-    developer_ergonomics: 71.9
+    developer_ergonomics: 77.2
     discoverability: 75.0
     operational_transparency: 69.0
   previous_composite: 69.4
@@ -630,7 +653,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 16
+      total: 10
     mcp: first-party
     skills: unknown
   regulatory:
@@ -639,8 +662,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 27.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -668,7 +691,7 @@ skills:
   slug: financial-modeling-prep-get-quote
 - name: screen-insider-trading
   slug: financial-modeling-prep-insider-trading-screen
-- name: Look up a quote and price history
+- name: look-up-a-quote-and-price-history
   slug: financial-modeling-prep-quote-and-history
 slug: financial-modeling-prep
 tags:

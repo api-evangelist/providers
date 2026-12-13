@@ -15,37 +15,39 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
-    dry_run_mode: false
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
-    spec_presence: false
+    reversibility_documented: na
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.9
-  scored_at: '2026-11-28'
+  score: 22.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -55,7 +57,9 @@ agentic_access:
   summary_line: 2 operations
 api_count: 1
 apis:
-- description: Automated decision-making notice kit API.
+- baseURL: https://admt.getingeniousai.com
+  baseurl_source: declared
+  description: Automated decision-making notice kit API.
   name: ADMT API
   slug: admt-api
 artifact_total: 6
@@ -165,11 +169,11 @@ created: '2026-11-17'
 description: Ingenious AI provides the ADMT Notice Kit, a web‑based tool that helps small businesses comply with emerging automated‑decision‑making regulations such as Colorado’s AI Act, California CCPA ADMT rules, and Connecticut public‑act requirements. The service offers templates for pre‑use notices, 30‑day adverse decision explanations, human‑review queue management, and secure record‑keeping for three years, with free and paid plans.
 image: https://admt.getingeniousai.com/static/og-image.png
 layout: provider
-modified: '2026-11-17'
+modified: '2026-12-06'
 name: Ingenious AI
 nav: Providers
 network: true
-overview: 'Ingenious AI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Compliance, Automation, and Small Business.
+overview: 'Ingenious AI publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: ADMT API. Tagged areas include Company, Artificial Intelligence, Compliance, Automation, and Small Business.
 
 
   The Ingenious AI catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -180,7 +184,7 @@ plans:
 - name: Ingenious AI Plans Pricing
   plan_count: 3
   slug: admt-getingeniousai-com-plans-pricing
-random_paper: 16
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -195,8 +199,8 @@ rules:
     warn: 1
   slug: admt-getingeniousai-com-rules
 score:
-  band: thin
-  composite: 31.9
+  band: developing
+  composite: 44.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -205,22 +209,22 @@ score:
       mean: 15.1
       score: 22.7
       weight: 0.15
-    base: 30.81
+    base: 43.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.95
+    uncapped: 44.41
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 12.5
   facets:
     access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 0.0
-    developer_ergonomics: 33.3
+    contract_quality: 50.4
+    developer_ergonomics: 32.6
     discoverability: 83.9
     operational_transparency: 9.5
   needs_work:
@@ -233,6 +237,11 @@ score:
   provenance:
     agentic_access: derived
     conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 100.0
+      total: 1
     mcp: derived
   regulatory:
     applies: true
@@ -240,13 +249,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
+screenshot: https://apis.io/screenshots/admt-getingeniousai-com/admt-getingeniousai-com-2026-12-08T091212.png
 security:
 - kind: authentication
   name: Ingenious AI Authentication

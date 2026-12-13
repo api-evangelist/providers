@@ -6,22 +6,25 @@ access_model:
   pricing: enterprise
   public: false
   source:
+  - authentication
   - security
   trial: false
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
@@ -31,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -39,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-28'
+  score: 45.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -50,22 +54,6 @@ agentic_access:
   summary_line: 56 operations · 10 acting
 api_count: 40
 apis:
-- baseURL: https://test.api.amadeus.com/v2
-  baseurl_source: declared
-  description: The air-traffic API from Amadeus — 3 operation(s) for air-traffic.
-  name: Amadeus Air Traffic API
-  phrasing_intents:
-  - id: getAirTraffic
-    intent: Get a city's busiest travel periods
-    question: When is the busiest travel period for a city?
-  - id: getTravelAnalyticsAirTrafficBooked
-    intent: Get most booked destinations from a city
-    question: Which destinations are most booked from a city?
-  - id: getTravelAnalyticsAirTrafficTraveled
-    intent: Get most traveled destinations from a city
-    question: Which destinations do travelers from a city visit most?
-  phrasing_ops: 3
-  slug: amadeus-air-traffic-api
 - baseURL: https://test.api.amadeus.com/v2
   baseurl_source: declared
   description: The airlines API from Amadeus — 1 operation(s) for airlines.
@@ -96,34 +84,6 @@ apis:
     question: What seats are still available on a flight between two cities?
   phrasing_ops: 1
   slug: amadeus-availibility-api
-- baseURL: https://test.api.amadeus.com/v2
-  baseurl_source: declared
-  description: The Booking API from Amadeus — 6 operation(s) for booking.
-  name: Amadeus Booking API
-  phrasing_intents:
-  - id: createFligtOrders
-    intent: Create a flight booking from offers
-    question: How do I book a flight from the offers I received?
-  - id: getFlightOrder
-    intent: Retrieve a flight booking
-    question: What are the details of a flight order I created?
-  - id: cancelFlightOrder
-    intent: Cancel a flight booking
-    question: How do I cancel a flight order I made?
-  - id: createHotelOrder
-    intent: Create a hotel booking from offers
-    question: How do I book a hotel room from the offers I received?
-  - id: createBooking
-    intent: Create a hotel booking from an offer
-    question: How do I book a hotel room from a hotel offer?
-  - id: createTransferOrder
-    intent: Reserve a transfer
-    question: How do I reserve a transfer from a transfer offer?
-  - id: cancelTransfer
-    intent: Cancel a transfer ride
-    question: How do I cancel a transfer ride I booked?
-  phrasing_ops: 7
-  slug: amadeus-booking-api
 - baseURL: https://test.api.amadeus.com/v2
   baseurl_source: declared
   description: The category-rated-areas API from Amadeus — 1 operation(s) for category-rated-areas.
@@ -265,22 +225,6 @@ apis:
   slug: amadeus-hotels-api
 - baseURL: https://test.api.amadeus.com/v2
   baseurl_source: declared
-  description: The location API from Amadeus — 3 operation(s) for location.
-  name: Amadeus Location API
-  phrasing_intents:
-  - id: getAirportCitySearch
-    intent: Search airports and cities by keyword
-    question: Which airports and cities match a keyword like Paris?
-  - id: getAirportCity
-    intent: Get an airport or city by ID
-    question: What are the details of a single airport or city?
-  - id: getNearestRelevantAirports
-    intent: Find airports near a point
-    question: Which airports are nearest to a given latitude and longitude?
-  phrasing_ops: 3
-  slug: amadeus-location-api
-- baseURL: https://test.api.amadeus.com/v2
-  baseurl_source: declared
   description: The OAuth2 Access Token API from Amadeus — 2 operation(s) for oauth2 access token.
   name: Amadeus OAuth2 Access Token API
   phrasing_intents:
@@ -314,78 +258,6 @@ apis:
   slug: amadeus-recommended-locations-api
 - baseURL: https://test.api.amadeus.com/v2
   baseurl_source: declared
-  description: The Retrieve API from Amadeus — 3 operation(s) for retrieve.
-  name: Amadeus Retrieve API
-  phrasing_intents:
-  - id: getPointOfInterest
-    intent: Get one point of interest by ID
-    question: How do I look up a single point of interest by its ID?
-  - id: getLocationSafetyRanking
-    intent: Get safety information for a location
-    question: What is the safety ranking for a city or neighborhood?
-  - id: GETActivity
-    intent: Get one activity by ID
-    question: How do I fetch a single activity record by its ID?
-  phrasing_ops: 3
-  slug: amadeus-retrieve-api
-- baseURL: https://test.api.amadeus.com/v2
-  baseurl_source: declared
-  description: The Search API from Amadeus — 7 operation(s) for search.
-  name: Amadeus Search API
-  phrasing_intents:
-  - id: gethotels
-    intent: Find hotels matching a keyword
-    question: Which hotels are available near a keyword I enter?
-  - id: getPointsOfInterest
-    intent: Find points of interest around a location
-    question: What points of interest are near a given latitude and longitude?
-  - id: getPointsOfInterestBySquare
-    intent: Find points of interest in a bounding box
-    question: Can I get points of interest for an area defined by north, west, south and east?
-  - id: getSafetyRanking
-    intent: Get safety ratings for a location
-    question: How safe is a given city or neighborhood according to Amadeus?
-  - id: getSafetyRankBySquare
-    intent: Get safety ratings for an area
-    question: Can I get safety ratings for a whole area rather than a point?
-  - id: ListActivities
-    intent: Find tours and activities near a location
-    question: What tours and activities are available near a given latitude and longitude?
-  - id: ListActivitiesBySquare
-    intent: Find tours and activities in an area
-    question: Can I get tours and activities for an area defined by north, west, south and east?
-  phrasing_ops: 7
-  slug: amadeus-search-api
-- baseURL: https://test.api.amadeus.com/v2
-  baseurl_source: declared
-  description: The Shopping API from Amadeus — 6 operation(s) for shopping.
-  name: Amadeus Shopping API
-  phrasing_intents:
-  - id: upsellAirOffers
-    intent: Upsell flight offers from existing offers
-    question: Can I get upgraded flight offers for a booking I already found?
-  - id: quoteAirOffers
-    intent: Confirm pricing for flight offers
-    question: How do I get the final price for a list of flight offers?
-  - id: searchFlightOffers
-    intent: Search return flight offers
-    question: Which return flights are available from London to Paris next week?
-  - id: getFlightOffers
-    intent: Search one-way and return flight offers
-    question: What flights are available from Boston to Paris on a given date?
-  - id: getMultiHotelOffers
-    intent: Get hotel offers for a list of properties
-    question: What room and price options are available at a set of hotels?
-  - id: getOfferPricing
-    intent: Get the price of one hotel offer
-    question: How much does a specific hotel offer cost?
-  - id: getTransferOffers
-    intent: Get transfer offers between locations
-    question: What airport transfers are available from a pickup location?
-  phrasing_ops: 7
-  slug: amadeus-shopping-api
-- baseURL: https://test.api.amadeus.com/v2
-  baseurl_source: declared
   description: The trip-purpose-prediction API from Amadeus — 1 operation(s) for trip-purpose-prediction.
   name: Amadeus Trip Purpose Prediction API
   phrasing_intents:
@@ -414,6 +286,138 @@ apis:
     question: How do I get photos of a hotel's rooms, lobby and pool?
   phrasing_ops: 1
   slug: amadeus-hotel-media-api
+- baseURL: https://test.api.amadeus.com/v2
+  baseurl_source: declared
+  description: The air-traffic API from Amadeus, for air-traffic.
+  name: Amadeus Air Traffic API
+  phrasing_intents:
+  - id: getAirTraffic
+    intent: Get a city's busiest travel periods
+    question: When is the busiest travel period for a city?
+  - id: getAirTraffic
+    intent: Get most booked destinations from a city
+    question: Which destinations are most booked from a city?
+  - id: getAirTraffic
+    intent: Get most traveled destinations from a city
+    question: Which destinations do travelers from a city visit most?
+  phrasing_ops: 3
+  slug: amadeus-air-traffic-api
+- baseURL: https://test.api.amadeus.com/v2
+  baseurl_source: declared
+  description: The Booking API from Amadeus, for booking.
+  name: Amadeus Booking API
+  phrasing_intents:
+  - id: createFligtOrders
+    intent: Create a flight booking from offers
+    question: How do I book a flight from the offers I received?
+  - id: getFlightOrder
+    intent: Retrieve a flight booking
+    question: What are the details of a flight order I created?
+  - id: cancelFlightOrder
+    intent: Cancel a flight booking
+    question: How do I cancel a flight order I made?
+  - id: createHotelOrder
+    intent: Create a hotel booking from offers
+    question: How do I book a hotel room from the offers I received?
+  - id: createBooking
+    intent: Create a hotel booking from an offer
+    question: How do I book a hotel room from a hotel offer?
+  - id: createTransferOrder
+    intent: Reserve a transfer
+    question: How do I reserve a transfer from a transfer offer?
+  - id: cancelTransfer
+    intent: Cancel a transfer ride
+    question: How do I cancel a transfer ride I booked?
+  phrasing_ops: 7
+  slug: amadeus-booking-api
+- baseURL: https://test.api.amadeus.com/v2
+  baseurl_source: declared
+  description: The Location API from Amadeus, for location.
+  name: Amadeus Location API
+  phrasing_intents:
+  - id: getAirportCitySearch
+    intent: Search airports and cities by keyword
+    question: Which airports and cities match a keyword like Paris?
+  - id: getAirportCity
+    intent: Get an airport or city by ID
+    question: What are the details of a single airport or city?
+  - id: getNearestRelevantAirports
+    intent: Find airports near a point
+    question: Which airports are nearest to a given latitude and longitude?
+  phrasing_ops: 3
+  slug: amadeus-location-api
+- baseURL: https://test.api.amadeus.com/v2
+  baseurl_source: declared
+  description: The Retrieve API from Amadeus, for retrieve.
+  name: Amadeus Retrieve API
+  phrasing_intents:
+  - id: getPointOfInterest
+    intent: Get one point of interest by ID
+    question: How do I look up a single point of interest by its ID?
+  - id: getLocationSafetyRanking
+    intent: Get safety information for a location
+    question: What is the safety ranking for a city or neighborhood?
+  - id: GETActivity
+    intent: Get one activity by ID
+    question: How do I fetch a single activity record by its ID?
+  phrasing_ops: 3
+  slug: amadeus-retrieve-api
+- baseURL: https://test.api.amadeus.com/v2
+  baseurl_source: declared
+  description: The Search API from Amadeus, for search.
+  name: Amadeus Search API
+  phrasing_intents:
+  - id: gethotels
+    intent: Find hotels matching a keyword
+    question: Which hotels are available near a keyword I enter?
+  - id: getPointsOfInterest
+    intent: Find points of interest around a location
+    question: What points of interest are near a given latitude and longitude?
+  - id: getPointsOfInterestBySquare
+    intent: Find points of interest in a bounding box
+    question: Can I get points of interest for an area defined by north, west, south and east?
+  - id: getSafetyRanking
+    intent: Get safety ratings for a location
+    question: How safe is a given city or neighborhood according to Amadeus?
+  - id: getSafetyRankBySquare
+    intent: Get safety ratings for an area
+    question: Can I get safety ratings for a whole area rather than a point?
+  - id: ListActivities
+    intent: Find tours and activities near a location
+    question: What tours and activities are available near a given latitude and longitude?
+  - id: ListActivitiesBySquare
+    intent: Find tours and activities in an area
+    question: Can I get tours and activities for an area defined by north, west, south and east?
+  phrasing_ops: 7
+  slug: amadeus-search-api
+- baseURL: https://test.api.amadeus.com/v2
+  baseurl_source: declared
+  description: The Shopping API from Amadeus, for shopping.
+  name: Amadeus Shopping API
+  phrasing_intents:
+  - id: upsellAirOffers
+    intent: Upsell flight offers from existing offers
+    question: Can I get upgraded flight offers for a booking I already found?
+  - id: quoteAirOffers
+    intent: Confirm pricing for flight offers
+    question: How do I get the final price for a list of flight offers?
+  - id: searchFlightOffers
+    intent: Search return flight offers
+    question: Which return flights are available from London to Paris next week?
+  - id: getFlightOffers
+    intent: Search one-way and return flight offers
+    question: What flights are available from Boston to Paris on a given date?
+  - id: getMultiHotelOffers
+    intent: Get hotel offers for a list of properties
+    question: What room and price options are available at a set of hotels?
+  - id: getOfferPricing
+    intent: Get the price of one hotel offer
+    question: How much does a specific hotel offer cost?
+  - id: getTransferOffers
+    intent: Get transfer offers between locations
+    question: What airport transfers are available from a pickup location?
+  phrasing_ops: 7
+  slug: amadeus-shopping-api
 arazzos:
 - description: Validate an airline code, get on-demand flight status for a flight, then fetch its check-in links.
   name: Amadeus Airline Flight Status and Check-in
@@ -469,7 +473,7 @@ arazzos:
 - description: Resolve origin and destination IATA codes from keywords, then search flight offers between them.
   name: Amadeus Resolve Locations and Search Flights
   slug: amadeus-resolve-locations-and-search-flights-workflow
-artifact_total: 2372
+artifact_total: 2377
 asyncapis:
 - description: ''
   name: Review
@@ -794,6 +798,85 @@ collections:
   name: Trip Purpose Prediction
   slug: open-amadeus-trip-purpose-prediction
 common:
+- group: design
+  href: https://artifacts.apis.io/amadeus/rules/amadeus-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amadeus-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amadeus/rules/amadeus-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amadeus-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/amadeus/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amadeus/data-model/amadeus-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amadeus-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://amadeus.com/en/policies/security-policy
+- group: design
+  href: https://artifacts.apis.io/amadeus/errors/amadeus-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amadeus-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amadeus/conformance/amadeus-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amadeus-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/amadeus/overlays/amadeus-air-traffic-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/amadeus-air-traffic-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/amadeus/llms/amadeus-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amadeus-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amadeus/well-known/amadeus-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amadeus-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amadeus/well-known/amadeus-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amadeus-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amadeus/hosts/amadeus-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amadeus-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amadeus/integrations/amadeus-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amadeus-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amadeus/vendors/amadeus-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amadeus-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amadeus/packages/amadeus-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amadeus-packages.yml
+- group: auth
+  href: https://artifacts.apis.io/amadeus/authentication/amadeus-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/amadeus-authentication.yml
 - group: other
   href: https://artifacts.apis.io/amadeus/capabilities/amadeus-capability-edges.yml
   title: ''
@@ -1083,6 +1166,32 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/amadeus-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/amadeusitgroup/ai-primitives-hub
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/amadeusitgroup/amadeus-travel-toolkit
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/amadeusitgroup/PentestAssistant
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/amadeusitgroup/aidlc-studio
+coverage:
+  checked: '2026-12-07'
+  detail: Developers portal pages return errors or require JavaScript rendering, preventing retrieval of OpenAPI specs.
+  evidence:
+  - status: error
+    url: https://api.amadeus.com/openapi.json
+  - status: error
+    url: https://developers.amadeus.com/self-service/apis-docs
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-05'
 description: Amadeus for Developers was the self-service developer program from Amadeus IT Group, a technology provider for the global travel and tourism industry. Amadeus states on developers.amadeus.com that the self-service portal was decommissioned on July 17th and that the site now serves its Enterprise API Portal only, with over 100 Enterprise APIs, including SOAP services, available by request. The REST APIs listed here were published for the self-service program. Their test host, test.api.amadeus.com, no longer resolves and the OpenAPI repository is archived (both checked 2026-11-05).
 examples:
@@ -7684,13 +7793,13 @@ modified: '2026-05-30'
 name: Amadeus
 nav: Providers
 network: true
-overview: 'Amadeus publishes 40 API contracts, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Air Traffic API, Airlines API, Airport Ontime Prediction API, and 25 more. Tagged areas include Travel, Travel Technology, Reservations, Flights, and Hotels.
+overview: 'Amadeus publishes 40 API contracts, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Airlines API, Airport Ontime Prediction API, Availibility API, and 25 more. Tagged areas include Travel, Travel Technology, Reservations, Flights, and Hotels.
 
 
   The Amadeus catalog on APIs.io includes 1 event-driven AsyncAPI specification, 3 JSON-LD contexts, and 2 Spectral governance rulesets.
 
 
-  Amadeus'' developer surface includes signup flow, developer console, pricing, documentation, getting-started guide, authentication, engineering blog, and 58 more developer resources.'
+  Amadeus'' developer surface includes authentication, signup flow, developer console, pricing, documentation, getting-started guide, engineering blog, and 78 more developer resources.'
 plans:
 - name: Amadeus Plans Pricing
   plan_count: 0
@@ -7726,7 +7835,7 @@ rules:
   slug: amadeus-rules
 score:
   band: developing
-  composite: 42.6
+  composite: 43.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -7741,23 +7850,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.39
+    base: 43.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.55
+    uncapped: 43.68
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 72.0
+    artifact_dirs: 42
+    catalog_earned: 68.4
     catalog_earned_first_party: 0.0
-    catalog_gap: 43.0
+    catalog_gap: 46.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 14.9
-    contract_governance: 27.3
-    contract_quality: 65.8
-    developer_ergonomics: 45.2
-    discoverability: 78.6
+    contract_governance: 31.8
+    contract_quality: 63.3
+    developer_ergonomics: 45.9
+    discoverability: 89.3
     operational_transparency: 21.4
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -7768,25 +7877,32 @@ score:
   previous_composite: 42.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 7.1
       derived: 2
       marker_coverage: 60.7
       total: 28
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/amadeus/amadeus-2026-06-20T171604.png
 security:
+- kind: authentication
+  name: Amadeus Authentication
+  slug: amadeus-authentication
+  summary_line: http · 1 scheme
 - kind: domain-security
   name: Amadeus Domain Security
   slug: amadeus-domain-security
@@ -7795,6 +7911,16 @@ security:
   name: Amadeus Vulnerability Disclosure
   slug: amadeus-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 4
+skills:
+- name: amadeus-book-flight-order
+  slug: amadeus-book-flight-order
+- name: amadeus-display-seatmaps
+  slug: amadeus-display-seatmaps
+- name: amadeus-oauth2-token-info
+  slug: amadeus-oauth2-token-info
+- name: amadeus-shopping-flight-offer-flow
+  slug: amadeus-shopping-flight-offer-flow
 slug: amadeus
 solutions:
 - description: 'Self-service catalog of 40+ REST APIs with free Test environment and pay-as-you-go Production environment. NOTE: scheduled for decommissioning 17 July 2026.'

@@ -1,0 +1,254 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: signal
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: verified
+    idempotency: false
+    markdown_negotiation: true
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 24.8
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: YAPL provides a project management platform with APIs documented at https://yapl.app/en/docs. The docs describe features but no machine‑readable contract was found.
+  name: YAPL API
+  slug: yapl-api
+artifact_total: 5
+asyncapis:
+- description: ''
+  name: Yapl App Webhooks
+  slug: yapl-app-webhooks
+common:
+- group: commercial
+  href: https://artifacts.apis.io/yapl-app/plans/yapl-app-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/yapl-app-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/yapl-app/asyncapi/yapl-app-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/yapl-app-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/yapl-app/conformance/yapl-app-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/yapl-app-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/yapl-app/llms/yapl-app-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/yapl-app-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/yapl-app/well-known/yapl-app-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/yapl-app-security.txt
+- group: auth
+  href: https://artifacts.apis.io/yapl-app/well-known/yapl-app-data-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/yapl-app-data-security.txt
+- group: agent
+  href: https://artifacts.apis.io/yapl-app/well-known/yapl-app-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/yapl-app-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/yapl-app/hosts/yapl-app-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/yapl-app-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/yapl-app/vendors/yapl-app-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/yapl-app-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://yapl.app/en/legal/terms
+- group: auth
+  title: ''
+  type: Security
+  url: https://yapl.app/en/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://yapl.app/en/legal/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://yapl.app/en/pricing
+- group: start
+  title: ''
+  type: Login
+  url: https://yapl.app/en/login
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://yapl.app/en/changelog
+- group: company
+  title: ''
+  type: Blog
+  url: https://yapl.app/en/blog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://yapl.app/en/docs/getting-started
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://dev.yapl.app/
+- group: auth
+  href: https://artifacts.apis.io/yapl-app/security/yapl-app-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/yapl-app-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/yapl-app/security/yapl-app-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/yapl-app-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://yapl.app/
+coverage:
+  detail: Documentation pages are rendered HTML with no machine‑readable spec discovered.
+  evidence:
+  - status: 200
+    url: https://yapl.app/en/docs
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-11-28'
+description: 'yapl-app is a company surfaced via the API Evangelist harvest backlog (source: mcp-registry) and added to the network as a stub for full-pipeline profiling.'
+image: https://yapl.app/images/og/og-image-en.jpg
+layout: provider
+modified: '2026-11-28'
+name: YAPL
+nav: Providers
+network: true
+overview: 'YAPL is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Project Planning, Resource Management, AI Agents, Offline-First, and Slack Integration.
+
+
+  The YAPL catalog on APIs.io includes 1 event-driven AsyncAPI specification.
+
+
+  YAPL''s developer surface includes pricing, changelog, engineering blog, getting-started guide, documentation, and 16 more developer resources.'
+plans:
+- name: YAPL Plans Pricing
+  plan_count: 2
+  slug: yapl-app-plans-pricing
+random_paper: 20
+score:
+  band: thin
+  composite: 38.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 36.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.34
+  coverage:
+    artifact_dirs: 13
+    catalog_earned: 35.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 80.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -1.1
+  facets:
+    access_clarity: 53.2
+    contract_governance: 18.2
+    contract_quality: 39.0
+    developer_ergonomics: 18.6
+    discoverability: 66.1
+    operational_transparency: 31.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 39.4
+  provenance:
+    conformance: first-party
+    mcp: unknown
+  regulatory:
+    applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 24.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: YAPL Domain Security
+  slug: yapl-app-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: YAPL Vulnerability Disclosure
+  slug: yapl-app-vulnerability-disclosure
+  summary_line: security.txt · contact published
+slug: yapl-app
+tags:
+- Project Planning
+- Resource Management
+- AI Agents
+- Offline-First
+- Slack Integration
+- Team Collaboration
+website: https://yapl.app/
+---

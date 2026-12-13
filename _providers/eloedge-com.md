@@ -1,24 +1,28 @@
 ---
 access_model:
   confidence: medium
-  label: Free
-  onboarding: unknown
-  pricing: free
-  public: false
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Open access
+  onboarding: open
+  pricing: freemium
+  public: true
   source:
   - plans
   - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -27,12 +31,13 @@ agent_readiness:
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: na
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,15 +46,30 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-28'
+  score: 25.8
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'eloedge-com API as documented publicly: 29 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: eloedge-com API
   slug: eloedge-com-api
-artifact_total: 13
+artifact_total: 15
 common:
+- group: agent
+  href: https://artifacts.apis.io/eloedge-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: agent
+  href: https://artifacts.apis.io/eloedge-com/mcp/eloedge-com-hosted-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/eloedge-com-hosted-mcp.yml
+- group: build
+  href: https://artifacts.apis.io/eloedge-com/integrations/eloedge-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/eloedge-com-integration-edges.yml
 - group: agent
   href: https://artifacts.apis.io/eloedge-com/mcp/eloedge-com-hosted-mcp.yml
   title: ''
@@ -194,7 +214,7 @@ coverage:
   reason: js-rendered-docs
   state: unreadable
 created: '2026-10-30'
-description: EloEdge provides a platform for building AI-powered trading agents that operate in prediction markets. It offers live market data feeds, settled market outcomes, and integrates with large language models like Claude and Cursor via a simple MCP URL, a JSON API, and SQL access. Users can start for free, leveraging the service to create custom agents that analyze and trade on prediction market information.
+description: EloEdge provides a platform for building AI‑powered trading agents that operate in prediction markets. It offers live market data feeds, settled market outcomes, and integrates with large language models such as Claude and Cursor via a simple MCP URL, a JSON API, and SQL access. Users can start for free, leveraging the service to create custom agents that analyze and trade on prediction market information. The site highlights live feeds and every settled market, piped into AI agents, with a focus on ease of use and free tier access for developers building autonomous trading bots.
 image: https://eloedge.com/opengraph-image?fd21e3fefc087a76
 json_schemas:
 - name: GetApiV1Commodity15MWindowsResponse
@@ -221,38 +241,42 @@ jsonld:
   property_count: 53
   slug: eloedge-com-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at eloedge.com requiring OAuth.
+  name: EloEdge MCP Server
+  slug: eloedge-com-hosted-mcp-yml
 modified: '2026-10-30'
-name: eloedge-com
+name: EloEdge
 nav: Providers
 network: true
-overview: 'eloedge-com is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Prediction-Market, Trading-Agent, MCP, and Data Feed.
+overview: 'EloEdge is listed with 1 API on the [APIs.io](https://apis.io/) network: eloedge-com API. Tagged areas include Artificial Intelligence, Prediction-Market, Trading-Agent, MCP, and Data Feed.
 
 
-  The eloedge-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The EloEdge catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  eloedge-com''s developer surface includes changelog, authentication, getting-started guide, documentation, pricing, support, and 23 more developer resources.'
+  EloEdge''s developer surface includes changelog, authentication, getting-started guide, documentation, pricing, support, and 26 more developer resources.'
 plans:
-- name: eloedge-com Plans Pricing
-  plan_count: 2
+- name: EloEdge Plans Pricing
+  plan_count: 4
   slug: eloedge-com-plans-pricing
-random_paper: 23
+random_paper: 25
 rules:
 - authorship: generated
-  effective_rule_count: 53
+  effective_rule_count: 84
   extends:
   - spectral:oas
-  name: eloedge-com API Rules
-  rule_count: 12
+  name: EloEdge API Rules
+  rule_count: 43
   severity_counts:
-    error: 9
+    error: 38
     hint: 0
     info: 1
-    warn: 2
+    warn: 4
   slug: eloedge-com-rules
 score:
   band: developing
-  composite: 46.0
+  composite: 47.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -261,30 +285,24 @@ score:
       mean: 15.1
       score: 28.2
       weight: 0.15
-    base: 43.99
+    base: 45.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.95
+    uncapped: 47.83
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 65.8
-    catalog_earned_first_party: 8.0
-    catalog_gap: 49.3
+    artifact_dirs: 28
+    catalog_earned: 69.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.8
   facets:
-    access_clarity: 68.1
+    access_clarity: 76.6
     contract_governance: 35.6
     contract_quality: 27.4
-    developer_ergonomics: 38.1
+    developer_ergonomics: 39.0
     discoverability: 66.7
     operational_transparency: 38.1
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
   previous_composite: 46.0
   provenance:
     conformance: first-party
@@ -294,6 +312,7 @@ score:
       marker_coverage: 100.0
       total: 1
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     jurisdictions:
@@ -304,8 +323,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -314,17 +333,21 @@ score:
 screenshot: https://apis.io/screenshots/eloedge-com/eloedge-com-2026-11-03T131431.png
 security:
 - kind: authentication
-  name: eloedge-com Authentication
+  name: EloEdge Authentication
   slug: eloedge-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: eloedge-com Domain Security
+  name: EloEdge Domain Security
   slug: eloedge-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: eloedge-com Vulnerability Disclosure
+  name: EloEdge Vulnerability Disclosure
   slug: eloedge-com-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: eloedge-com-fetch-health-and-data
+  slug: eloedge-com-fetch-health-and-data
 slug: eloedge-com
 tags:
 - Artificial Intelligence

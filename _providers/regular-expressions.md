@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 6
 common:
@@ -133,7 +135,7 @@ overview: 'Regular Expressions is profiled on the [APIs.io](https://apis.io/) ne
 
 
   Regular Expressions'' developer surface includes documentation, code examples, and 12 more developer resources.'
-random_paper: 16
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -148,7 +150,7 @@ rules:
   slug: regular-expressions-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 13.8
+  composite: 12.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -157,22 +159,22 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    base: 15.29
+    base: 13.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.76
+    uncapped: 12.08
   coverage:
     artifact_dirs: 10
-    catalog_earned: 42.8
+    catalog_earned: 38.3
     catalog_earned_first_party: 0.0
-    catalog_gap: 72.3
+    catalog_gap: 76.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 0.0
-    contract_governance: 23.5
+    contract_governance: 9.8
     contract_quality: 20.5
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 48.2
     operational_transparency: 4.8
   previous_composite: 13.8
@@ -183,8 +185,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

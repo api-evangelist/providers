@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: deployed
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.0
-  scored_at: '2026-11-28'
+  score: 58.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -200,6 +202,14 @@ common:
   title: ''
   type: APIReference
   url: https://aislesinventory.com/api/v1/docs
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/aislesinventory/aisles
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://aislesinventory.com/.well-known/agent-skills/index.json
 created: '2026-11-10'
 description: Aisles Inc. operates Aisles, a service that aggregates local store inventory across the United States. It collects product availability and pricing data from 66 retailers for 1,365 physical stores in 192 cities, updating each listing daily. Users can query the API to determine if items are in stock, their price, and the time each store was checked, enabling real‑time shopping decisions and inventory visibility for developers building retail applications.
 image: https://aislesinventory.com/og-image.png
@@ -229,8 +239,8 @@ overview: 'Aisles Inc. publishes 2 API contracts, indexed on the [APIs.io](https
   The Aisles Inc. catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Aisles Inc.''s developer surface includes support, sandbox, pricing, authentication, documentation, API reference, and 21 more developer resources.'
-random_paper: 9
+  Aisles Inc.''s developer surface includes support, sandbox, pricing, authentication, documentation, API reference, and 23 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -251,7 +261,7 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: developing
-  composite: 44.3
+  composite: 45.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -266,22 +276,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.01
+    base: 44.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.3
+    uncapped: 45.3
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 54.8
     catalog_earned_first_party: 0.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 25.5
     contract_governance: 22.0
     contract_quality: 62.9
-    developer_ergonomics: 57.1
+    developer_ergonomics: 62.1
     discoverability: 75.0
     operational_transparency: 4.8
   jurisdiction:
@@ -311,12 +321,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/aislesinventory-com/aislesinventory-com-2026-12-08T092425.png
 security:
 - kind: authentication
   name: Aisles Inc. Authentication

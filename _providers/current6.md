@@ -4,6 +4,6 @@ layout: provider
 name: current6
 nav: Providers
 network: true
-random_paper: 19
+random_paper: 13
 slug: current6
 ---

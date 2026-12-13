@@ -11,18 +11,18 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
@@ -33,15 +33,14 @@ agent_readiness:
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.6
-  scored_at: '2026-11-28'
+  score: 19.2
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -184,11 +183,6 @@ collections:
   name: Mailgun API
   slug: open-mailgun
 common:
-- group: other
-  href: https://artifacts.apis.io/mailgun/capabilities/mailgun-capability-edges.yml
-  title: ''
-  type: CapabilityMap
-  url: capabilities/mailgun-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/mailgun/agentic-access/mailgun-agentic-access.yml
   title: ''
@@ -254,13 +248,13 @@ modified: '2026-05-30'
 name: Mailgun
 nav: Providers
 network: true
-overview: 'Mailgun publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Domains API, Events API, Mailing Lists API, and 5 more. Tagged areas include Email, Transactional Email, SMTP, Email Verification, and Email Delivery.
+overview: 'Mailgun publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Domains API, Events API, Mailing Lists API, and 5 more. Tagged areas include Email, Transactional Email, SMTP, Email Verification, and Email Delivery.
 
 
   The Mailgun catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Mailgun''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, and 9 more developer resources.'
+  Mailgun''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, and 8 more developer resources.'
 random_paper: 21
 rules:
 - authorship: generated
@@ -277,7 +271,7 @@ rules:
   slug: mailgun-rules
 score:
   band: thin
-  composite: 32.1
+  composite: 31.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -292,11 +286,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.41
+    base: 32.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.06
+    uncapped: 31.61
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 15
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -306,11 +300,11 @@ score:
   facets:
     access_clarity: 29.8
     contract_governance: 13.6
-    contract_quality: 47.7
+    contract_quality: 45.9
     developer_ergonomics: 33.3
     discoverability: 66.1
     operational_transparency: 4.8
-  previous_composite: 32.1
+  previous_composite: 31.6
   provenance:
     agentic_access: derived
     contracts:
@@ -324,8 +318,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

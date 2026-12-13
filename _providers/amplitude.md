@@ -18,11 +18,12 @@ agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
-    agent_card: false
-    agent_skills: unknown
+    agent_card: conformant
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -31,12 +32,13 @@ agent_readiness:
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
-    markdown_negotiation: true
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.4
-  scored_at: '2026-11-28'
+  score: 60.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 40
   human_in_the_loop: 0
@@ -539,10 +541,10 @@ apis:
   - id: uploadCohort
     intent: Upload a cohort from user IDs
     question: How do I import a list of user IDs into a cohort?
-  - id: requestCohortExport
+  - id: getApi5CohortsRequestByCohortId
     intent: Start an asynchronous cohort export
     question: How do I kick off an export of everyone in an Amplitude cohort so I can sync it to my CRM?
-  - id: getCohortExportStatus
+  - id: getApi5CohortsRequestStatusByRequestId
     intent: Check if a cohort export job is done
     question: Is my cohort export job still running or ready to download?
   - id: downloadCohort
@@ -572,6 +574,16 @@ apis:
     question: Can I turn a flag on or off?
   phrasing_ops: 5
   slug: amplitude-flags-api
+- baseURL: https://api2.amplitude.com
+  baseurl_source: declared
+  description: Event ingestion operations
+  name: Amplitude Events API
+  phrasing_intents:
+  - id: uploadEvents
+    intent: Send server-side events to Amplitude
+    question: How do I send server-side events to Amplitude from my own server?
+  phrasing_ops: 1
+  slug: amplitude-events-api
 arazzos:
 - description: Create a chart annotation, read it back, update its details, and confirm it in the annotation list.
   name: Amplitude Chart Annotation Lifecycle
@@ -612,7 +624,7 @@ arazzos:
 - description: Download flag configurations for local evaluation, then remotely evaluate variant assignments for a user.
   name: Amplitude Variant Evaluation
   slug: amplitude-variant-evaluation-workflow
-artifact_total: 540
+artifact_total: 595
 asyncapis:
 - description: 'AsyncAPI description of two outbound, push-style surfaces offered by Amplitude''s Data destination catalog: 1. Webhooks Streaming destination - a generic event/user forwarding destination that delivers'
   name: Amplitude Webhooks and Cohort Sync
@@ -772,6 +784,205 @@ collections:
   name: Amplitude Attribution Annotations Versions API
   slug: open-amplitude-versions-api
 common:
+- group: start
+  title: ''
+  type: SignUp
+  url: https://app.amplitude.com/signup
+- group: design
+  href: https://artifacts.apis.io/amplitude/rules/amplitude-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amplitude-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amplitude/rules/amplitude-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amplitude-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amplitude/rules/amplitude-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amplitude-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amplitude/rules/amplitude-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amplitude-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amplitude/json-ld/amplitude-user-profile-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amplitude-user-profile-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amplitude/json-ld/amplitude-user-mapping-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amplitude-user-mapping-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amplitude/json-ld/amplitude-taxonomy-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amplitude-taxonomy-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amplitude/json-ld/amplitude-scim-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amplitude-scim-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amplitude/json-ld/amplitude-identify-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amplitude-identify-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amplitude/json-ld/amplitude-http-v2-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amplitude-http-v2-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amplitude/json-ld/amplitude-experiment-management-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amplitude-experiment-management-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amplitude/json-ld/amplitude-experiment-evaluation-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amplitude-experiment-evaluation-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amplitude/json-ld/amplitude-dsar-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amplitude-dsar-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amplitude/json-ld/amplitude-dashboard-rest-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amplitude-dashboard-rest-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amplitude/json-ld/amplitude-chart-annotations-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amplitude-chart-annotations-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amplitude/json-ld/amplitude-behavioral-cohorts-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amplitude-behavioral-cohorts-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amplitude/json-ld/amplitude-attribution-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amplitude-attribution-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amplitude/json-ld/amplitude-amplitude-experiment-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amplitude-amplitude-experiment-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amplitude/json-ld/amplitude-amplitude-event-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amplitude-amplitude-event-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amplitude/json-ld/amplitude-amplitude-cohort-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amplitude-amplitude-cohort-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amplitude/vocabulary/amplitude-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amplitude-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amplitude/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amplitude/asyncapi/amplitude-webhooks-cohort-sync-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/amplitude-webhooks-cohort-sync-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/amplitude/data-model/amplitude-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amplitude-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.amplitude.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://amplitude.com/docs/faq/security-and-privacy
+- group: design
+  href: https://artifacts.apis.io/amplitude/errors/amplitude-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amplitude-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amplitude/conformance/amplitude-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amplitude-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/amplitude/overlays/amplitude-analytics-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/amplitude-analytics-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/amplitude/llms/amplitude-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amplitude-llms.txt
+- group: other
+  href: https://artifacts.apis.io/amplitude/a2a/amplitude-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/amplitude-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/amplitude/well-known/amplitude-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amplitude-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amplitude/hosts/amplitude-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amplitude-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amplitude/integrations/amplitude-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amplitude-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amplitude/vendors/amplitude-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amplitude-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amplitude/packages/amplitude-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amplitude-packages.yml
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://www.amplitude.com/integrations/webhook
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://amplitude.com/newsroom
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://amplitude.com/llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amplitude/scopes/amplitude-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/amplitude-scopes.yml
 - group: commercial
   href: https://artifacts.apis.io/amplitude/plans/amplitude-plans-pricing.yml
   title: ''
@@ -1039,6 +1250,26 @@ common:
   title: ''
   type: DataLicense
   url: data-license/amplitude-data-license.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.amplitude.com/activation
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/amplitude/github-agent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/amplitude/amplitude-copilot-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/amplitude/Amplitude-AI-Node
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/amplitude/kiro-power
 description: Amplitude is a digital analytics platform that helps product teams understand user behavior, run experiments, and drive growth. It provides a suite of APIs for event ingestion, user management, cohort syncing, taxonomy governance, A/B testing, and data export. Amplitude is widely used by product, data, and engineering teams to build better digital experiences through data-driven insights.
 examples:
 - key_count: 9
@@ -1476,6 +1707,9 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amplitude.png
 json_schemas:
+- name: AnnotationListResponse
+  property_count: 1
+  slug: amplitude-annotation-list-response
 - name: Annotation
   property_count: 9
   slug: amplitude-annotation
@@ -1491,15 +1725,36 @@ json_schemas:
 - name: AttributionResponse
   property_count: 3
   slug: amplitude-attributionresponse
+- name: CategoryListResponse
+  property_count: 1
+  slug: amplitude-category-list-response
 - name: Category
   property_count: 2
   slug: amplitude-category
 - name: CategoryListResponse
   property_count: 1
   slug: amplitude-categorylistresponse
+- name: CohortExportRequest
+  property_count: 2
+  slug: amplitude-cohort-export-request
+- name: CohortExportStatus
+  property_count: 3
+  slug: amplitude-cohort-export-status
+- name: CohortListResponse
+  property_count: 1
+  slug: amplitude-cohort-list-response
+- name: CohortRequestResponse
+  property_count: 2
+  slug: amplitude-cohort-request-response
 - name: Amplitude Cohort
   property_count: 9
   slug: amplitude-cohort
+- name: CohortStatusResponse
+  property_count: 2
+  slug: amplitude-cohort-status-response
+- name: CohortUploadRequest
+  property_count: 4
+  slug: amplitude-cohort-upload-request
 - name: CohortListResponse
   property_count: 1
   slug: amplitude-cohortlistresponse
@@ -1517,6 +1772,15 @@ json_schemas:
   slug: amplitude-cohortuploadresponse
 - name: CreateAnnotationRequest
   property_count: 6
+  slug: amplitude-create-annotation-request
+- name: CreateExperimentRequest
+  property_count: 5
+  slug: amplitude-create-experiment-request
+- name: CreateFlagRequest
+  property_count: 5
+  slug: amplitude-create-flag-request
+- name: CreateAnnotationRequest
+  property_count: 6
   slug: amplitude-createannotationrequest
 - name: CreateExperimentRequest
   property_count: 5
@@ -1526,6 +1790,15 @@ json_schemas:
   slug: amplitude-createflagrequest
 - name: DeletionListResponse
   property_count: 1
+  slug: amplitude-deletion-list-response
+- name: DeletionRequest
+  property_count: 3
+  slug: amplitude-deletion-request
+- name: DeletionResponse
+  property_count: 2
+  slug: amplitude-deletion-response
+- name: DeletionListResponse
+  property_count: 1
   slug: amplitude-deletionlistresponse
 - name: DeletionRequest
   property_count: 3
@@ -1533,12 +1806,30 @@ json_schemas:
 - name: DeletionResponse
   property_count: 2
   slug: amplitude-deletionresponse
+- name: DeploymentListResponse
+  property_count: 1
+  slug: amplitude-deployment-list-response
 - name: Deployment
   property_count: 5
   slug: amplitude-deployment
 - name: DeploymentListResponse
   property_count: 1
   slug: amplitude-deploymentlistresponse
+- name: DsarAccepted
+  property_count: 1
+  slug: amplitude-dsar-accepted
+- name: DsarRequest
+  property_count: 1
+  slug: amplitude-dsar-request
+- name: DsarResponse
+  property_count: 2
+  slug: amplitude-dsar-response
+- name: DsarStatusResponse
+  property_count: 3
+  slug: amplitude-dsar-status-response
+- name: DsarStatus
+  property_count: 9
+  slug: amplitude-dsar-status
 - name: DsarRequest
   property_count: 1
   slug: amplitude-dsarrequest
@@ -1553,13 +1844,34 @@ json_schemas:
   slug: amplitude-errorresponse
 - name: EvaluationRequest
   property_count: 5
+  slug: amplitude-evaluation-request
+- name: EvaluationResponse
+  property_count: 0
+  slug: amplitude-evaluation-response
+- name: EvaluationRequest
+  property_count: 5
   slug: amplitude-evaluationrequest
 - name: EvaluationResponse
   property_count: 0
   slug: amplitude-evaluationresponse
+- name: EventListResult
+  property_count: 1
+  slug: amplitude-event-list-result
+- name: EventPropertyListResponse
+  property_count: 1
+  slug: amplitude-event-property-list-response
+- name: EventProperty
+  property_count: 5
+  slug: amplitude-event-property
 - name: Amplitude Event
   property_count: 36
   slug: amplitude-event
+- name: EventTypeListResponse
+  property_count: 1
+  slug: amplitude-event-type-list-response
+- name: EventType
+  property_count: 3
+  slug: amplitude-event-type
 - name: EventListResult
   property_count: 1
   slug: amplitude-eventlistresult
@@ -1575,12 +1887,21 @@ json_schemas:
 - name: EventTypeListResponse
   property_count: 1
   slug: amplitude-eventtypelistresponse
+- name: ExperimentListResponse
+  property_count: 2
+  slug: amplitude-experiment-list-response
 - name: Amplitude Experiment
   property_count: 17
   slug: amplitude-experiment
 - name: ExperimentListResponse
   property_count: 2
   slug: amplitude-experimentlistresponse
+- name: FlagConfiguration
+  property_count: 4
+  slug: amplitude-flag-configuration
+- name: FlagListResponse
+  property_count: 2
+  slug: amplitude-flag-list-response
 - name: Flag
   property_count: 13
   slug: amplitude-flag
@@ -1590,6 +1911,9 @@ json_schemas:
 - name: FlagListResponse
   property_count: 2
   slug: amplitude-flaglistresponse
+- name: FunnelResult
+  property_count: 1
+  slug: amplitude-funnel-result
 - name: FunnelResult
   property_count: 1
   slug: amplitude-funnelresult
@@ -1610,7 +1934,31 @@ json_schemas:
   slug: amplitude-recommendation
 - name: RetentionResult
   property_count: 1
+  slug: amplitude-retention-result
+- name: RetentionResult
+  property_count: 1
   slug: amplitude-retentionresult
+- name: ScimGroupListResponse
+  property_count: 3
+  slug: amplitude-scim-group-list-response
+- name: ScimGroupRequest
+  property_count: 3
+  slug: amplitude-scim-group-request
+- name: ScimGroup
+  property_count: 5
+  slug: amplitude-scim-group
+- name: ScimPatchRequest
+  property_count: 2
+  slug: amplitude-scim-patch-request
+- name: ScimUserListResponse
+  property_count: 5
+  slug: amplitude-scim-user-list-response
+- name: ScimUserRequest
+  property_count: 5
+  slug: amplitude-scim-user-request
+- name: ScimUser
+  property_count: 8
+  slug: amplitude-scim-user
 - name: ScimGroup
   property_count: 5
   slug: amplitude-scimgroup
@@ -1637,10 +1985,25 @@ json_schemas:
   slug: amplitude-segment
 - name: SegmentationResult
   property_count: 1
+  slug: amplitude-segmentation-result
+- name: SegmentationResult
+  property_count: 1
   slug: amplitude-segmentationresult
 - name: SuccessResponse
   property_count: 1
+  slug: amplitude-success-response
+- name: SuccessResponse
+  property_count: 1
   slug: amplitude-successresponse
+- name: UpdateAnnotationRequest
+  property_count: 6
+  slug: amplitude-update-annotation-request
+- name: UpdateExperimentRequest
+  property_count: 5
+  slug: amplitude-update-experiment-request
+- name: UpdateFlagRequest
+  property_count: 5
+  slug: amplitude-update-flag-request
 - name: UpdateAnnotationRequest
   property_count: 6
   slug: amplitude-updateannotationrequest
@@ -1650,6 +2013,12 @@ json_schemas:
 - name: UpdateFlagRequest
   property_count: 5
   slug: amplitude-updateflagrequest
+- name: UploadRequestBody
+  property_count: 3
+  slug: amplitude-upload-request-body
+- name: UploadSuccess
+  property_count: 4
+  slug: amplitude-upload-success
 - name: UploadOptions
   property_count: 1
   slug: amplitude-uploadoptions
@@ -1659,6 +2028,21 @@ json_schemas:
 - name: UploadResponse
   property_count: 4
   slug: amplitude-uploadresponse
+- name: UserActivityResult
+  property_count: 2
+  slug: amplitude-user-activity-result
+- name: UserProfileResponse
+  property_count: 1
+  slug: amplitude-user-profile-response
+- name: UserPropertyListResponse
+  property_count: 1
+  slug: amplitude-user-property-list-response
+- name: UserProperty
+  property_count: 3
+  slug: amplitude-user-property
+- name: UserSearchResult
+  property_count: 1
+  slug: amplitude-user-search-result
 - name: UserActivityResult
   property_count: 2
   slug: amplitude-useractivityresult
@@ -1698,6 +2082,9 @@ json_schemas:
 - name: VariantConfig
   property_count: 5
   slug: amplitude-variantconfig
+- name: VersionListResponse
+  property_count: 2
+  slug: amplitude-version-list-response
 - name: VersionListResponse
   property_count: 2
   slug: amplitude-versionlistresponse
@@ -2239,18 +2626,18 @@ modified: '2026-05-30'
 name: Amplitude
 nav: Providers
 network: true
-overview: 'Amplitude publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Webhooks and Cohort Sync, Annotations API, Data Access API, and 32 more. Tagged areas include A/B Testing, Analytics, Experimentation, Feature Flags, and Product Analytics.
+overview: 'Amplitude publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 36 APIs, including Webhooks and Cohort Sync, Annotations API, Data Access API, and 33 more. Tagged areas include A/B Testing, Analytics, Experimentation, Feature Flags, and Product Analytics.
 
 
-  The Amplitude catalog on APIs.io includes 1 event-driven AsyncAPI specification, 17 JSON-LD contexts, and 3 Spectral governance rulesets.
+  The Amplitude catalog on APIs.io includes 1 event-driven AsyncAPI specification, 17 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Amplitude''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, academy / training, support, and 50 more developer resources.'
+  Amplitude''s developer surface includes signup flow, API reference, authentication, developer portal, documentation, getting-started guide, engineering blog, and 96 more developer resources.'
 plans:
 - name: Amplitude Plans Pricing
   plan_count: 4
   slug: amplitude-plans-pricing
-random_paper: 3
+random_paper: 13
 rate_limits:
 - limit_count: 5
   name: Amplitude Rate Limits
@@ -2280,6 +2667,18 @@ rules:
     warn: 4
   slug: amplitude-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 115
+  extends:
+  - spectral:oas
+  name: Amplitude API Rules
+  rule_count: 74
+  severity_counts:
+    error: 62
+    hint: 0
+    info: 5
+    warn: 7
+  slug: amplitude-rules
+- authorship: generated
   effective_rule_count: 71
   extends:
   - spectral:oas
@@ -2291,16 +2690,21 @@ rules:
     info: 3
     warn: 15
   slug: amplitude-spectral-rules
+scopes:
+- name: Amplitude Scopes
+  scope_count: 3
+  slug: amplitude-scopes
+  summary_line: 3 scopes · authorizationCode
 score:
-  band: strong
-  composite: 65.5
+  band: exemplar
+  composite: 73.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 4.5
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 45.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -2308,23 +2712,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.15
+    base: 69.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.47
+    uncapped: 73.1
   coverage:
-    artifact_dirs: 39
-    catalog_earned: 73.0
+    artifact_dirs: 51
+    catalog_earned: 82.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 42.0
+    catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.3
   facets:
-    access_clarity: 83.0
-    contract_governance: 27.3
-    contract_quality: 74.0
-    developer_ergonomics: 64.8
-    discoverability: 71.7
+    access_clarity: 100.0
+    contract_governance: 31.8
+    contract_quality: 81.5
+    developer_ergonomics: 65.7
+    discoverability: 73.3
     operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -2337,24 +2741,26 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 65.5
+  previous_composite: 65.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 1.9
-      total: 53
+      marker_coverage: 43.3
+      total: 30
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 45.1
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -2375,7 +2781,7 @@ security:
 - kind: trust-center
   name: Amplitude Trust Center
   slug: amplitude-trust-center
-  summary_line: trust center published
+  summary_line: SOC 2
 skill_count: 57
 skills:
 - name: 7-powers-analysis
@@ -2434,6 +2840,8 @@ tags:
 - Feature Flags
 - Product Analytics
 - User Behavior
+- Technology
+- Data
 use_cases:
 - description: Understand how users interact with your product to prioritize features and reduce churn.
   name: Product Analytics

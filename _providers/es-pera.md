@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 41.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://es-pera.org/api/v1
@@ -159,6 +161,10 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/es-pera-mcp.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://es-pera.org/.well-known/agent-skills/index.json
 created: '2026-09-13'
 description: ES·pera is an independent Spanish-language observatory that gathers scattered official Spanish National Health System (SNS) and autonomous-community publications on healthcare waiting lists and hospital activity, and republishes them as comparable, provenance-preserving open data. It exposes a free, open, unauthenticated read-only REST API (OpenAPI 3.1 at /api/v1) covering hospital entities, national activity metrics and autonomous waiting-list observations, served from immutable content-addressed data releases. Discovery is via an RFC 9727 API catalog, an llms.txt, and a provider-published Agent Skill; there is no MCP server, no A2A agent card, and no client SDK.
 image: https://es-pera.org/favicon-espera.svg
@@ -173,12 +179,12 @@ overview: 'ES·pera API publishes 1 API contract, indexed on the [APIs.io](https
   The ES·pera API catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ES·pera API''s developer surface includes documentation, authentication, changelog, and 16 more developer resources.'
+  ES·pera API''s developer surface includes documentation, authentication, changelog, and 17 more developer resources.'
 plans:
 - name: ES·pera API Plans Pricing
   plan_count: 0
   slug: es-pera-plans-pricing
-random_paper: 9
+random_paper: 13
 rate_limits:
 - limit_count: 2
   name: ES·pera API Rate Limits
@@ -198,7 +204,7 @@ rules:
   slug: es-pera-rules
 score:
   band: thin
-  composite: 34.9
+  composite: 34.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -207,9 +213,9 @@ score:
       mean: 13.3
       score: 10.8
       weight: 0.15
-    base: 35.24
+    base: 35.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.87
+    uncapped: 34.67
   coverage:
     artifact_dirs: 23
     catalog_earned: 46.5
@@ -217,12 +223,12 @@ score:
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
     contract_quality: 53.8
-    developer_ergonomics: 45.2
+    developer_ergonomics: 44.2
     discoverability: 67.9
     operational_transparency: 33.3
   jurisdiction:
@@ -249,8 +255,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

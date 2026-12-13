@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 31.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'YouLearn API as documented publicly: 20 operations. Contract generated from the documentation by API Evangelist (2026-10-24); not the provider''s own document.'
@@ -184,7 +186,7 @@ overview: 'YouLearn is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   YouLearn''s developer surface includes getting-started guide, documentation, API reference, and 19 more developer resources.'
-random_paper: 21
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -200,7 +202,7 @@ rules:
   slug: youlearn-rules
 score:
   band: thin
-  composite: 30.3
+  composite: 29.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -209,9 +211,9 @@ score:
       mean: 18.4
       score: 22.7
       weight: 0.15
-    base: 29.61
+    base: 28.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.25
+    uncapped: 29.19
   coverage:
     artifact_dirs: 21
     catalog_earned: 46.8
@@ -219,12 +221,12 @@ score:
     catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.1
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
     contract_quality: 22.4
-    developer_ergonomics: 28.6
+    developer_ergonomics: 23.3
     discoverability: 58.9
     operational_transparency: 9.5
   needs_work:
@@ -248,8 +250,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

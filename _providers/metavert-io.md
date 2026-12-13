@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 21.1
-  scored_at: '2026-11-28'
+  score: 23.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Metavert provides AI-native product and research APIs, documented at the resources page.
@@ -100,6 +102,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/metavert-io
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/metavert-io/metacomputer
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/metavert-io/multi-review
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/metavert-io/aitiome
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/metavert-io/markupmarkdown
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/metavert-io/metarush
 coverage:
   checked: '2026-11-18'
   detail: Documentation pages are SPA JavaScript shells, preventing machine-readable spec discovery.
@@ -118,11 +140,11 @@ network: true
 overview: 'Metavert is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Venture Studio, Research, Agentic Economy, and Technology.
 
 
-  Metavert''s developer surface includes engineering blog, documentation, support, and 9 more developer resources.'
-random_paper: 15
+  Metavert''s developer surface includes engineering blog, documentation, support, and 14 more developer resources.'
+random_paper: 13
 score:
   band: emerging
-  composite: 13.3
+  composite: 14.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -131,9 +153,9 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 13.61
+    base: 14.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.25
+    uncapped: 14.43
   coverage:
     artifact_dirs: 9
     catalog_earned: 30.0
@@ -141,12 +163,12 @@ score:
     catalog_gap: 85.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 22.6
     discoverability: 62.5
     operational_transparency: 4.8
   needs_work:
@@ -164,8 +186,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

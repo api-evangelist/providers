@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: GetBody API providing robot body rental operations.
@@ -168,7 +170,7 @@ overview: 'GetBody publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   The GetBody catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 16
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -203,7 +205,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 26.85
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
@@ -227,12 +229,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/getbody-md/getbody-md-2026-12-08T212002.png
 security:
 - kind: domain-security
   name: GetBody Domain Security

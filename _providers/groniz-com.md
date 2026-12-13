@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-28'
+  score: 32.9
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Public API for posting and scheduling content across social platforms. Base URL https://api.groniz.com/public/v1.
@@ -55,6 +57,11 @@ apis:
   slug: groniz-com-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/groniz-com/capabilities/groniz-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/groniz-com-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/groniz-com/plans/groniz-com-plans-pricing.yml
   title: ''
@@ -169,6 +176,18 @@ common:
   title: ''
   type: Blog
   url: https://groniz.com/blog/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/groniz/groniz-cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.groniz.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.groniz.com/.well-known/skills/index.json
 created: '2026-11-10'
 description: Groniz provides an AI‑driven social‑media connector core that lets local agents or MCP/CLI clients post and schedule content across 32+ networks such as Facebook, Instagram, Threads, LinkedIn, X, TikTok, YouTube, Bluesky, Mastodon, Reddit, Telegram, Discord, Pinterest and more. It offers a REST API, MCP server, CLI, and Web Console with OAuth handling, pricing plans from $19/mo, and an optional AI content assistant.
 image: https://groniz.com/og-home.png
@@ -207,12 +226,12 @@ overview: 'Groniz is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Groniz catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Groniz''s developer surface includes CLI, authentication, sandbox, getting-started guide, documentation, API reference, pricing, and 18 more developer resources.'
+  Groniz''s developer surface includes CLI, authentication, sandbox, getting-started guide, documentation, API reference, pricing, and 22 more developer resources.'
 plans:
 - name: Groniz Plans Pricing
   plan_count: 3
   slug: groniz-com-plans-pricing
-random_paper: 15
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -228,7 +247,7 @@ rules:
   slug: groniz-com-rules
 score:
   band: developing
-  composite: 41.0
+  composite: 42.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -237,22 +256,22 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 40.71
+    base: 42.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.04
+    uncapped: 42.48
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.5
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 30.1
-    developer_ergonomics: 61.9
+    developer_ergonomics: 69.1
     discoverability: 73.2
     operational_transparency: 4.8
   needs_work:
@@ -276,13 +295,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/groniz-com/groniz-com-2026-12-08T213348.png
 security:
 - kind: authentication
   name: Groniz Authentication

@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.0
-  scored_at: '2026-11-28'
+  score: 59.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -57,51 +59,149 @@ apis:
   baseurl_source: declared
   description: The contact-lists API from Sumble — 3 operation(s) for contact-lists.
   name: Sumble Contact Lists API
+  phrasing_intents:
+  - id: list_contact_lists__api_version__contact_lists_get
+    intent: List contact lists
+    question: Which contact lists have I created?
+  - id: create_contact_list__api_version__contact_lists_post
+    intent: Create a contact list
+    question: How do I create a new contact list?
+  - id: add_contacts_to_list__api_version__contact_lists__list_id__people_post
+    intent: Add people to a contact list
+    question: How do I add people to an existing contact list?
+  - id: get_contact_list__api_version__contact_lists__list_id__get
+    intent: Get a contact list
+    question: What people are in a particular contact list?
+  phrasing_ops: 4
   slug: sumble-contact-lists-api
 - baseURL: https://api.sumble.com
   baseurl_source: declared
   description: The jobs API from Sumble — 2 operation(s) for jobs.
   name: Sumble Jobs API
+  phrasing_intents:
+  - id: lookup_job_titles__api_version__jobs_title_lookup_post
+    intent: Look up job titles to function and level
+    question: What function and level does a given job title map to?
+  - id: enrich_jobs_unified__api_version__jobs_post
+    intent: Enrich job records
+    question: How do I get enriched details for jobs I already have IDs for?
+  phrasing_ops: 2
   slug: sumble-jobs-api
 - baseURL: https://api.sumble.com
   baseurl_source: declared
   description: The organization-lists API from Sumble — 5 operation(s) for organization-lists.
   name: Sumble Organization Lists API
+  phrasing_intents:
+  - id: list_organization_lists__api_version__organization_lists_get
+    intent: List organization lists
+    question: Which organization lists do I have?
+  - id: create_organization_list__api_version__organization_lists_post
+    intent: Create an organization list
+    question: How do I create a new list of organizations?
+  - id: get_organization_list__api_version__organization_lists__list_id__get
+    intent: Get an organization list
+    question: What are the details of one organization list?
+  - id: set_organization_list_deleted__api_version__organization_lists__list_id__deleted_post
+    intent: Soft-delete or restore an organization list
+    question: How do I soft-delete an organization list?
+  - id: add_organizations_to_list__api_version__organization_lists__list_id__organizations_post
+    intent: Add organizations to a list
+    question: How do I put more companies into one of my organization lists?
+  - id: set_organization_list_signals__api_version__organization_lists__list_id__signals_post
+    intent: Include or exclude an organization list from signals
+    question: How do I stop my signals feed from including a list's accounts?
+  phrasing_ops: 6
   slug: sumble-organization-lists-api
 - baseURL: https://api.sumble.com
   baseurl_source: declared
   description: The organizations API from Sumble — 3 operation(s) for organizations.
   name: Sumble Organizations API
+  phrasing_intents:
+  - id: enrich_organizations_unified__api_version__organizations_post
+    intent: Resolve and enrich organizations
+    question: How do I enrich a list of company profiles with people and revenue data?
+  - id: get_intelligence_brief__api_version__organizations__organization_id__intelligence_brief_get
+    intent: Get an organization's intelligence brief
+    question: What does the intelligence brief say about a company?
+  - id: get_organization_signals__api_version__organizations__organization_id__signals_get
+    intent: Get an organization's signals
+    question: What signals are showing up for a company?
+  phrasing_ops: 3
   slug: sumble-organizations-api
 - baseURL: https://api.sumble.com
   baseurl_source: declared
   description: The people API from Sumble — 1 operation(s) for people.
   name: Sumble People API
+  phrasing_intents:
+  - id: enrich_people_unified__api_version__people_post
+    intent: Find and enrich people
+    question: How do I enrich a list of people by email or name?
+  phrasing_ops: 1
   slug: sumble-people-api
 - baseURL: https://api.sumble.com
   baseurl_source: declared
   description: The projects API from Sumble — 1 operation(s) for projects.
   name: Sumble Projects API
+  phrasing_intents:
+  - id: lookup_projects__api_version__projects_lookup_post
+    intent: Look up projects by name
+    question: How do I find the project IDs for a list of project names?
+  phrasing_ops: 1
   slug: sumble-projects-api
 - baseURL: https://api.sumble.com
   baseurl_source: declared
   description: The signals API from Sumble — 3 operation(s) for signals.
   name: Sumble Signals API
+  phrasing_intents:
+  - id: search_signals__api_version__signals_post
+    intent: Search sales-relevant signals
+    question: What has changed at a company that might make it a better sales prospect?
+  - id: search_priority_signals__api_version__signals_priority_post
+    intent: Search priority signals
+    question: What are the most important signals in my account feed right now?
+  - id: update_priority_signal_relevance__api_version__signals_priority__item_id__relevance_put
+    intent: Mark a priority signal as relevant
+    question: How do I tell Sumble which priority signals are relevant to me?
+  phrasing_ops: 3
   slug: sumble-signals-api
 - baseURL: https://api.sumble.com
   baseurl_source: declared
   description: The support API from Sumble — 2 operation(s) for support.
   name: Sumble Support API
+  phrasing_intents:
+  - id: create_data_quality_report__api_version__support_data_quality_post
+    intent: Report a data quality issue
+    question: How do I report a bad data quality issue on Sumble?
+  - id: create_support_request__api_version__support_post
+    intent: Submit a general support request
+    question: How do I open a general support request?
+  phrasing_ops: 2
   slug: sumble-support-api
 - baseURL: https://api.sumble.com
   baseurl_source: declared
   description: The teams API from Sumble — 1 operation(s) for teams.
   name: Sumble Teams API
+  phrasing_intents:
+  - id: find_teams__api_version__teams_post
+    intent: Get enriched team records
+    question: How do I look up several teams by id and enrich each with its job count?
+  phrasing_ops: 1
   slug: sumble-teams-api
 - baseURL: https://api.sumble.com
   baseurl_source: declared
   description: The technologies API from Sumble — 3 operation(s) for technologies.
   name: Sumble Technologies API
+  phrasing_intents:
+  - id: get_technologies__api_version__technologies_find_post
+    intent: Find technologies by name
+    question: How do I find a technology by its name?
+  - id: lookup_technologies__api_version__technologies_lookup_post
+    intent: Look up technologies by name, slug or alias
+    question: Can I look up a technology by its slug or alias?
+  - id: lookup_technology_categories__api_version__technologies_categories_lookup_post
+    intent: Look up technology categories by slug or name
+    question: How do I find a technology category by its slug?
+  phrasing_ops: 3
   slug: sumble-technologies-api
 artifact_total: 91
 collections:
@@ -343,6 +443,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/sumble-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sumbledata/agents
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sumbledata/sumble-mcp
 created: '2026-07-17'
 description: Sumble provides account intelligence data that powers go-to-market work across the revenue org — sales, RevOps, marketing, and customer success. Its data captures the most detailed view of what companies use (technologies and projects), who works there (people, teams, job posts), and when they are ready to buy (signals). Sumble exposes this as a RESTful enrichment API (OpenAPI 3.1, bearer-token auth) plus a hosted MCP server, letting teams enrich CRM data, build lead-generation tools, and run market research programmatically. Surfaced as a portfolio company of Bloomberg Beta and enriched into the API Evangelist network from its public developer surface.
 examples:
@@ -526,7 +634,7 @@ overview: 'Sumble publishes 1 API contract, indexed on the [APIs.io](https://api
   The Sumble catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Sumble''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 38 more developer resources.'
+  Sumble''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 40 more developer resources.'
 plans:
 - name: Sumble Plans Pricing
   plan_count: 3
@@ -534,7 +642,7 @@ plans:
 - name: Sumble Price Estimates
   plan_count: 0
   slug: sumble-price-estimates
-random_paper: 24
+random_paper: 4
 rate_limits:
 - limit_count: 1
   name: Sumble Rate Limits
@@ -554,7 +662,7 @@ rules:
   slug: sumble-rules
 score:
   band: strong
-  composite: 61.5
+  composite: 61.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -569,9 +677,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.99
+    base: 60.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.55
+    uncapped: 61.25
   coverage:
     artifact_dirs: 40
     catalog_earned: 64.5
@@ -579,12 +687,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 83.0
     contract_governance: 31.8
     contract_quality: 62.3
-    developer_ergonomics: 64.3
+    developer_ergonomics: 62.8
     discoverability: 75.0
     operational_transparency: 35.7
   previous_composite: 61.5
@@ -608,8 +716,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

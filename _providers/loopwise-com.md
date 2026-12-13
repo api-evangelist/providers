@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Paid · Open access
-  onboarding: open
+  label: Paid · Self-serve signup
+  onboarding: self-serve
   pricing: paid
-  public: true
+  public: false
   source:
   - plans
   - authentication
@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.0
-  scored_at: '2026-11-28'
+  score: 47.1
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: GraphQL API for third‑party applications to access school data (currently preview, not publicly available)
@@ -62,6 +64,11 @@ asyncapis:
   name: Loopwise Com Webhooks
   slug: loopwise-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/loopwise-com/capabilities/loopwise-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/loopwise-com-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/loopwise-com/rate-limits/loopwise-com-rate-limits.yml
   title: ''
@@ -210,6 +217,10 @@ common:
   title: ''
   type: TermsOfService
   url: https://loopwise.com/terms
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/loopwise/skills
 created: '2026-11-17'
 description: Loopwise provides an online course platform that enables creators to launch courses, run memberships, and integrate AI agents via MCP and OAuth. The platform offers a free starter plan with no credit card required, and paid tiers with advanced features such as custom domains, analytics, and white‑label branding. Loopwise emphasizes agent‑native learning experiences, allowing AI to act on behalf of learners, and includes built‑in payment processing and certification tools.
 json_schemas:
@@ -251,12 +262,12 @@ overview: 'Loopwise is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The Loopwise catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Loopwise''s developer surface includes changelog, authentication, support, API reference, getting-started guide, documentation, pricing, and 25 more developer resources.'
+  Loopwise''s developer surface includes changelog, authentication, support, API reference, getting-started guide, documentation, pricing, and 27 more developer resources.'
 plans:
 - name: Loopwise Plans Pricing
   plan_count: 3
   slug: loopwise-com-plans-pricing
-random_paper: 24
+random_paper: 14
 rate_limits:
 - limit_count: 2
   name: Loopwise Rate Limits
@@ -276,7 +287,7 @@ rules:
   slug: loopwise-com-rules
 score:
   band: developing
-  composite: 47.9
+  composite: 48.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -285,22 +296,22 @@ score:
       mean: 18.4
       score: 18.6
       weight: 0.15
-    base: 47.83
+    base: 48.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.86
+    uncapped: 48.86
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 26
     catalog_earned: 75.8
     catalog_earned_first_party: 20.0
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 32.9
-    developer_ergonomics: 52.4
+    developer_ergonomics: 57.4
     discoverability: 73.3
     operational_transparency: 52.4
   needs_work:
@@ -324,13 +335,14 @@ score:
     regime: Education & Research
     regime_id: education
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/loopwise-com/loopwise-com-2026-12-08T225316.png
 security:
 - kind: authentication
   name: Loopwise Authentication

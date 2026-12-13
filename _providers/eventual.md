@@ -13,10 +13,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -148,6 +150,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/eventual-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/eventual-inc/Daft
 created: '2026-07-17'
 description: Eventual is a data infrastructure company building Daft, an open-source, high-performance data engine for AI and multimodal workloads. Written in Rust with Python and SQL interfaces, Daft lets teams query and process images, audio, video, documents, embeddings, and structured data from a local laptop to petabyte-scale distributed clusters on Ray or Kubernetes. Eventual also builds MultiBase, a semantic data platform for Physical AI teams. Daft runs in production at exabyte scale at organizations including Amazon, Mobileye, and Together AI, and Eventual is backed by CRV and Felicis.
 image: https://github.com/Eventual-Inc.png
@@ -159,11 +165,11 @@ network: true
 overview: 'Eventual is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data, Data Engine, Artificial Intelligence, and Multi-Modal.
 
 
-  Eventual''s developer surface includes documentation, API reference, getting-started guide, quickstart, engineering blog, support, changelog, and 16 more developer resources.'
-random_paper: 10
+  Eventual''s developer surface includes documentation, API reference, getting-started guide, quickstart, engineering blog, support, changelog, and 17 more developer resources.'
+random_paper: 0
 score:
   band: emerging
-  composite: 24.7
+  composite: 24.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -172,9 +178,9 @@ score:
       mean: 17.9
       score: 7.3
       weight: 0.15
-    base: 26.29
+    base: 26.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.7
+    uncapped: 24.42
   coverage:
     artifact_dirs: 16
     catalog_earned: 27.0
@@ -182,12 +188,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 59.5
+    developer_ergonomics: 58.1
     discoverability: 55.4
     operational_transparency: 19.0
   previous_composite: 24.7
@@ -199,8 +205,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 7.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-11-28'
+  generated: '2026-08-17'
   label: Unknown
   method: derived
   onboarding: unknown
@@ -21,7 +21,7 @@ modified: '2026-08-17'
 name: Serena
 nav: Providers
 network: true
-random_paper: 14
+random_paper: 22
 slug: serena
 tags:
 - Venture Capital

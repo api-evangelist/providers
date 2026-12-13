@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -139,7 +141,7 @@ overview: '787daily is profiled on the [APIs.io](https://apis.io/) network. Tagg
 
 
   787daily''s developer surface includes support and 15 more developer resources.'
-random_paper: 21
+random_paper: 25
 score:
   band: emerging
   composite: 15.2
@@ -151,11 +153,11 @@ score:
       mean: 15.1
       score: 19.6
       weight: 0.15
-    base: 14.52
+    base: 14.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.2
+    uncapped: 15.18
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -166,7 +168,7 @@ score:
     access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 67.9
     operational_transparency: 9.5
   needs_work:
@@ -184,13 +186,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/787daily-com/787daily-com-2026-12-08T090720.png
 security:
 - kind: domain-security
   name: 787daily Domain Security

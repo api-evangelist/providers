@@ -17,24 +17,26 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.4
-  scored_at: '2026-11-28'
+  score: 28.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -52,11 +54,8 @@ agentic_access:
   operation_count: 9
   slug: open-meteo-agentic-access
   summary_line: 9 operations
-api_count: 9
+api_count: 11
 apis:
-- description: Converts place names and city searches into geographic coordinates and returns metadata such as country, timezone, population, and elevation to facilitate location lookup within weather application wo
-  name: Geocoding API
-  slug: geocoding-api
 - baseURL: https://api.open-meteo.com
   baseurl_source: declared
   description: The Air Quality APIs API from Open-Meteo — 1 operation(s) for air quality apis.
@@ -147,7 +146,17 @@ apis:
     question: What will the weather be like in Paris over the next week?
   phrasing_ops: 1
   slug: open-meteo-weather-forecast-apis-api
-artifact_total: 33
+- baseURL: https://geocoding-api.open-meteo.com
+  baseurl_source: declared
+  description: The Search API from Open-Meteo, for search.
+  name: Open-Meteo Search API
+  slug: open-meteo-search-api
+- baseURL: https://geocoding-api.open-meteo.com
+  baseurl_source: declared
+  description: The Get API from Open-Meteo, for get.
+  name: Open-Meteo Get API
+  slug: open-meteo-get-api
+artifact_total: 37
 collections:
 - collection_type: open
   name: Open-Meteo Air Quality Air Quality APIs API
@@ -177,6 +186,84 @@ collections:
   name: Open-Meteo Air Quality Air Quality APIs Weather Forecast APIs API
   slug: open-open-meteo-weather-forecast-apis-api
 common:
+- group: design
+  href: https://artifacts.apis.io/open-meteo/data-model/open-meteo-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/open-meteo-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/open-meteo/rules/open-meteo-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/open-meteo-rules.yml
+- group: design
+  href: https://artifacts.apis.io/open-meteo/rules/open-meteo-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/open-meteo-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/open-meteo/json-ld/open-meteo-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/open-meteo-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/open-meteo/vocabulary/open-meteo-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/open-meteo-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/open-meteo/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/open-meteo/errors/open-meteo-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/open-meteo-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/open-meteo/conformance/open-meteo-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/open-meteo-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/open-meteo/overlays/open-meteo-air-quality-apis-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/open-meteo-air-quality-apis-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/open-meteo/hosts/open-meteo-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/open-meteo-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/open-meteo/integrations/open-meteo-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/open-meteo-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/open-meteo/vendors/open-meteo-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/open-meteo-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/open-meteo/packages/open-meteo-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/open-meteo-packages.yml
+- group: build
+  href: https://artifacts.apis.io/open-meteo/packages/open-meteo-packages.yml
+  title: ''
+  type: Packages
+  url: packages/open-meteo-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://open-meteo.com/en/terms
+- group: start
+  title: ''
+  type: Login
+  url: https://dashboard.open-meteo.com/login
 - group: other
   href: https://artifacts.apis.io/open-meteo/capabilities/open-meteo-capability-edges.yml
   title: ''
@@ -235,6 +322,14 @@ common:
   title: ''
   type: FinOps
   url: finops/open-meteo-finops.yml
+coverage:
+  checked: '2026-12-10'
+  detail: Provider documentation pages are HTML without a published OpenAPI or other machine‑readable contract.
+  evidence:
+  - status: 200
+    url: https://open-meteo.com/en/docs
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-06-13'
 description: Open-Meteo is an open-source weather API that provides free global weather forecasts, historical reanalysis data, marine conditions, air quality indexes, and long-range climate projections through a simple REST interface requiring no API key for non-commercial use. The service aggregates data from over 30 weather models provided by 15+ national meteorological services including ECMWF, NOAA GFS, DWD ICON, Météo-France, and JMA, delivering resolutions from 1 km to 11 km updated every 1 to 6 hours. Historical data extends back to 1940 via ERA5 reanalysis, giving developers and researchers access to consistent long-term climate records alongside real-time forecasts. Commercial users who need dedicated server capacity, higher throughput, and access to extended APIs such as ensemble forecasts, seasonal outlooks, satellite radiation, and climate change projections can subscribe to paid plans priced at a flat monthly rate with no per-call overage charges. The entire server infrastructure
   is open-source under the AGPLv3 license and can be self-hosted, while the underlying weather data is released under CC BY 4.0.
@@ -267,6 +362,12 @@ json_schemas:
 - name: Open-Meteo Error Response
   property_count: 2
   slug: open-meteo-error-response
+- name: Location
+  property_count: 20
+  slug: open-meteo-location
+- name: SearchResults
+  property_count: 2
+  slug: open-meteo-search-results
 - name: Open-Meteo Weather Response
   property_count: 11
   slug: open-meteo-weather-response
@@ -280,18 +381,18 @@ modified: '2026-09-16'
 name: Open-Meteo
 nav: Providers
 network: true
-overview: 'Open-Meteo publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Air Quality APIs API, Climate Change APIs API, Elevation API, and 7 more. Tagged areas include Weather, Forecast, Historical Weather, Air Quality, and Marine.
+overview: 'Open-Meteo publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Air Quality APIs API, Climate Change APIs API, Elevation API, and 8 more. Tagged areas include Weather, Forecast, Historical Weather, Air Quality, and Marine.
 
 
-  The Open-Meteo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Open-Meteo catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Open-Meteo''s developer surface includes documentation, engineering blog, pricing, and 10 more developer resources.'
+  Open-Meteo''s developer surface includes documentation, engineering blog, pricing, and 26 more developer resources.'
 plans:
 - name: Open-Meteo Plans Pricing
   plan_count: 4
   slug: open-meteo-plans-pricing
-random_paper: 3
+random_paper: 9
 rate_limits:
 - limit_count: 4
   name: Open-Meteo Rate Limits
@@ -308,52 +409,71 @@ rules:
     info: 1
     warn: 4
   slug: open-meteo-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 97
+  extends:
+  - spectral:oas
+  name: Open-Meteo API Rules
+  rule_count: 56
+  severity_counts:
+    error: 44
+    hint: 0
+    info: 8
+    warn: 4
+  slug: open-meteo-rules
 score:
-  band: thin
-  composite: 29.4
+  band: developing
+  composite: 41.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -0.94
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 8.8
       weight: 0.15
-    base: 30.91
+    base: 42.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.38
+    uncapped: 41.62
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 60.3
+    artifact_dirs: 32
+    catalog_earned: 71.4
     catalog_earned_first_party: 0.0
-    catalog_gap: 54.8
+    catalog_gap: 43.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 12.2
   facets:
-    access_clarity: 14.9
-    contract_governance: 9.8
-    contract_quality: 52.8
-    developer_ergonomics: 11.9
+    access_clarity: 34.0
+    contract_governance: 45.5
+    contract_quality: 56.6
+    developer_ergonomics: 24.9
     discoverability: 71.4
     operational_transparency: 31.0
   previous_composite: 29.4
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 18.2
       derived: 0
       marker_coverage: 0.0
-      total: 9
+      total: 11
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 8.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

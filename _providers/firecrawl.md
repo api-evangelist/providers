@@ -19,34 +19,36 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: platform
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: true
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
     onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: distinct
-    pagination_ratio: paginated
+    operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 55.6
-  scored_at: '2026-11-28'
+  score: 62.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 1
@@ -54,7 +56,7 @@ agentic_access:
   operation_count: 31
   slug: firecrawl-agentic-access
   summary_line: 31 operations · 16 acting · 1 human-in-the-loop
-api_count: 1
+api_count: 3
 apis:
 - baseURL: https://api.firecrawl.dev/v2
   baseurl_source: declared
@@ -219,7 +221,52 @@ apis:
     question: How do I search the web and scrape the top results?
   phrasing_ops: 1
   slug: firecrawl-search-api
-artifact_total: 31
+- baseURL: https://api.firecrawl.dev/v2
+  baseurl_source: declared
+  description: The Developer API from Firecrawl — 1 operation(s) for developer.
+  name: Firecrawl Developer API
+  slug: firecrawl-developer-api
+- baseURL: https://api.firecrawl.dev/v2
+  baseurl_source: declared
+  description: The Feedback API from Firecrawl — 2 operation(s) for feedback.
+  name: Firecrawl Feedback API
+  slug: firecrawl-feedback-api
+- baseURL: https://api.firecrawl.dev/v2
+  baseurl_source: declared
+  description: The Government API from Firecrawl — 1 operation(s) for government.
+  name: Firecrawl Government API
+  slug: firecrawl-government-api
+- baseURL: https://api.firecrawl.dev/v2
+  baseurl_source: declared
+  description: The Interact API from Firecrawl — 3 operation(s) for interact.
+  name: Firecrawl Interact API
+  slug: firecrawl-interact-api
+- baseURL: https://api.firecrawl.dev/v1
+  baseurl_source: declared
+  description: The LLMs.txt API from Firecrawl — 2 operation(s) for llms.txt.
+  name: Firecrawl LLMs.txt API
+  slug: firecrawl-llms-txt-api
+- baseURL: https://api.firecrawl.dev/v2
+  baseurl_source: declared
+  description: The Monitoring API from Firecrawl — 5 operation(s) for monitoring.
+  name: Firecrawl Monitoring API
+  slug: firecrawl-monitoring-api
+- baseURL: https://api.firecrawl.dev/v2
+  baseurl_source: declared
+  description: The Research API from Firecrawl — 6 operation(s) for research.
+  name: Firecrawl Research API
+  slug: firecrawl-research-api
+- baseURL: https://api.firecrawl.dev/v2
+  baseurl_source: declared
+  description: The Support API from Firecrawl — 1 operation(s) for support.
+  name: Firecrawl Support API
+  slug: firecrawl-support-api
+- baseURL: https://api.firecrawl.dev/v2
+  baseurl_source: declared
+  description: The Threat Protection API from Firecrawl — 1 operation(s) for threat protection.
+  name: Firecrawl Threat Protection API
+  slug: firecrawl-threat-protection-api
+artifact_total: 52
 collections:
 - collection_type: open
   name: Firecrawl Account API
@@ -255,6 +302,128 @@ collections:
   name: Firecrawl Account Search API
   slug: open-firecrawl-search-api
 common:
+- group: design
+  href: https://artifacts.apis.io/firecrawl/json-ld/firecrawl-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/firecrawl-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/firecrawl/vocabulary/firecrawl-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/firecrawl-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/firecrawl/conformance/firecrawl-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/firecrawl-conformance.yml
+- group: operate
+  href: https://artifacts.apis.io/firecrawl/rate-limits/firecrawl-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/firecrawl-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/firecrawl/rules/firecrawl-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/firecrawl-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/firecrawl/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/firecrawl/data-model/firecrawl-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/firecrawl-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/firecrawl/changelog/firecrawl-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/firecrawl-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.firecrawl.dev/security
+- group: design
+  href: https://artifacts.apis.io/firecrawl/errors/firecrawl-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/firecrawl-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/firecrawl/overlays/firecrawl-account-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/firecrawl-account-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/firecrawl/llms/firecrawl-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/firecrawl-llms.txt
+- group: other
+  href: https://artifacts.apis.io/firecrawl/a2a/firecrawl-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/firecrawl-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/firecrawl/mcp/firecrawl-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/firecrawl-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/firecrawl/well-known/firecrawl-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/firecrawl-security.txt
+- group: auth
+  href: https://artifacts.apis.io/firecrawl/well-known/firecrawl-firecrawl-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/firecrawl-firecrawl-security.txt
+- group: auth
+  href: https://artifacts.apis.io/firecrawl/well-known/firecrawl-alexandria-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/firecrawl-alexandria-security.txt
+- group: agent
+  href: https://artifacts.apis.io/firecrawl/well-known/firecrawl-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/firecrawl-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/firecrawl/hosts/firecrawl-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/firecrawl-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/firecrawl/integrations/firecrawl-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/firecrawl-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/firecrawl/vendors/firecrawl-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/firecrawl-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/firecrawl/packages/firecrawl-packages.yml
+  title: ''
+  type: Packages
+  url: packages/firecrawl-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.firecrawl.dev/security
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.firecrawl.dev\
+- group: auth
+  href: https://artifacts.apis.io/firecrawl/security/firecrawl-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/firecrawl-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/firecrawl/capabilities/firecrawl-capability-edges.yml
   title: ''
@@ -305,6 +474,22 @@ common:
 - group: docs
   title: ''
   type: Documentation
+  url: https://docs.firecrawl.dev
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.firecrawl.dev/pricing
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.firecrawl.dev/blog
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.firecrawl.dev
+- group: docs
+  title: ''
+  type: Documentation
   url: https://docs.firecrawl.dev/introduction
 - group: docs
   title: ''
@@ -334,10 +519,6 @@ common:
   title: ''
   type: Blog
   url: https://www.firecrawl.dev/blog
-- group: other
-  title: ''
-  type: Affiliate
-  url: https://www.firecrawl.dev/affiliate-program
 - group: build
   title: ''
   type: SDKs
@@ -374,8 +555,52 @@ common:
   title: ''
   type: DataLicense
   url: data-license/firecrawl-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/firecrawl/cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/firecrawl/firecrawl-claude-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/firecrawl/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/firecrawl/firecrawl-codex-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/firecrawl/firecrawl
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/firecrawl/web-agent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/firecrawl/firecrawl-cursor-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/firecrawl/firecrawl-grok-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/firecrawl/firecrawl-hermes-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/firecrawl/firecrawl-antigravity-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/firecrawl/last30flames
 created: '2025-02-12'
-description: Empower your AI apps with clean data from any website. Featuring advanced scraping, crawling, and data extraction capabilities. Firecrawl is an API service that takes a URL, crawls it, and converts it into clean markdown or structured data. We crawl all accessible subpages and give you clean data for each. No sitemap required.
+description: Firecrawl provides a powerful web crawling and data extraction API designed for developers building AI-driven applications. It fetches any public webpage, follows internal links, and returns the content in clean, structured formats such as markdown, HTML, or JSON. The service supports advanced features like JavaScript rendering, pagination handling, and custom extraction rules, enabling seamless integration of up-to-date web data into language models, knowledge bases, or analytics pipelines. With a simple REST interface, developers can retrieve full site maps, extract specific elements, and automate data collection without managing their own crawling infrastructure. Firecrawl aims to simplify the process of turning the web into reliable, machine‑readable data for a wide range of use cases.
 finops:
 - has_sources: true
   method: derived
@@ -385,6 +610,30 @@ finops:
   slug: firecrawl-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/firecrawl.png
+json_schemas:
+- name: BatchScrapeResponseObj
+  property_count: 4
+  slug: firecrawl-batch-scrape-response-obj
+- name: BatchScrapeStatusResponseObj
+  property_count: 7
+  slug: firecrawl-batch-scrape-status-response-obj
+- name: CrawlErrorsResponseObj
+  property_count: 2
+  slug: firecrawl-crawl-errors-response-obj
+- name: CrawlStatusResponseObj
+  property_count: 7
+  slug: firecrawl-crawl-status-response-obj
+- name: ScrapeOptions
+  property_count: 17
+  slug: firecrawl-scrape-options
+- name: ScrapeResponse
+  property_count: 2
+  slug: firecrawl-scrape-response
+jsonld:
+- class_count: 71
+  name: Firecrawl Context
+  property_count: 242
+  slug: firecrawl-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.firecrawl.dev over HTTP; 3 tools listed.
@@ -394,13 +643,13 @@ modified: '2026-05-19'
 name: Firecrawl
 nav: Providers
 network: true
-overview: 'Firecrawl publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Account API, Agent API, Billing API, and 7 more. Tagged areas include Crawling, Data Extraction, Web Scraping, URLs, and Artificial Intelligence.
+overview: 'Firecrawl publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Account API, Agent API, Billing API, and 16 more. Tagged areas include Crawling, Data Extraction, Web Scraping, URLs, and Artificial Intelligence.
 
 
-  The Firecrawl catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Firecrawl catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Firecrawl''s developer surface includes authentication, documentation, API reference, pricing, changelog, engineering blog, support, and 20 more developer resources.'
+  Firecrawl''s developer surface includes changelog, authentication, documentation, pricing, engineering blog, API reference, support, and 59 more developer resources.'
 plans:
 - name: Firecrawl Plans Pricing
   plan_count: 6
@@ -408,34 +657,34 @@ plans:
 - name: Firecrawl Price Estimates
   plan_count: 0
   slug: firecrawl-price-estimates
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 5
   name: Firecrawl Rate Limits
   slug: firecrawl-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 100
+  effective_rule_count: 101
   extends:
   - spectral:oas
   name: Firecrawl API Rules
-  rule_count: 59
+  rule_count: 60
   severity_counts:
-    error: 57
+    error: 46
     hint: 0
-    info: 1
-    warn: 1
+    info: 2
+    warn: 12
   slug: firecrawl-rules
 score:
-  band: developing
-  composite: 51.6
+  band: strong
+  composite: 64.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.28
+      contribution: 2.64
       facet: regulatory
       mean: 15.1
-      score: 23.6
+      score: 32.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -443,42 +692,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.06
+    base: 62.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.63
+    uncapped: 64.12
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 59.5
+    artifact_dirs: 42
+    catalog_earned: 83.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 55.5
+    catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 12.5
   facets:
-    access_clarity: 70.2
-    contract_governance: 13.6
-    contract_quality: 53.0
-    developer_ergonomics: 50.0
-    discoverability: 75.0
+    access_clarity: 83.0
+    contract_governance: 22.0
+    contract_quality: 69.3
+    developer_ergonomics: 59.9
+    discoverability: 90.0
     operational_transparency: 35.7
   previous_composite: 51.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 10
+      total: 19
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 32.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -496,6 +747,20 @@ security:
   name: Firecrawl Vulnerability Disclosure
   slug: firecrawl-vulnerability-disclosure
   summary_line: Bugcrowd · security.txt · contact published
+- kind: trust-center
+  name: Firecrawl Trust Center
+  slug: firecrawl-trust-center
+  summary_line: SOC 2
+skill_count: 4
+skills:
+- name: firecrawl-browser-run-code
+  slug: firecrawl-browser-run-code
+- name: firecrawl-crawl-website
+  slug: firecrawl-crawl-website
+- name: firecrawl-extract-data
+  slug: firecrawl-extract-data
+- name: firecrawl-start-agent-task
+  slug: firecrawl-start-agent-task
 slug: firecrawl
 tags:
 - Crawling

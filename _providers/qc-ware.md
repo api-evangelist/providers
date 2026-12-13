@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,19 +47,62 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.3
-  scored_at: '2026-11-28'
+  score: 31.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.promethium.qcware.com
   baseurl_source: declared
   description: The Files API from QC Ware — 4 operation(s) for files.
   name: QC Ware Files API
+  phrasing_intents:
+  - id: get_file
+    intent: Get a file or folder
+    question: How do I fetch the data for a file or folder by its ID?
+  - id: delete_file
+    intent: Delete a file or folder
+    question: How do I delete a file or directory and everything in it?
+  - id: update_file
+    intent: Move a file or folder to another parent
+    question: How do I move a file or folder under a different parent?
+  - id: list_files
+    intent: List files in a folder
+    question: Which files are in a particular folder?
+  - id: create_file
+    intent: Create a file or folder
+    question: How do I create a new file or folder?
+  - id: download_file
+    intent: Download a file or zip a folder
+    question: How do I download a file?
+  - id: create_file_batch
+    intent: Create many files or folders at once
+    question: Can I create a batch of files and folders in one request?
+  phrasing_ops: 7
   slug: qc-ware-files-api
 - baseURL: https://api.promethium.qcware.com
   baseurl_source: declared
   description: The Workflows API from QC Ware — 5 operation(s) for workflows.
   name: QC Ware Workflows API
+  phrasing_intents:
+  - id: list_workflows
+    intent: List quantum workflows
+    question: Which torsion scans or conformer searches have I submitted?
+  - id: create_workflow
+    intent: Create a quantum workflow
+    question: How do I submit a geometry optimization workflow?
+  - id: get_workflow
+    intent: Get a quantum workflow
+    question: What is the status of one workflow?
+  - id: stop_workflow
+    intent: Stop a quantum workflow
+    question: How do I cancel a workflow that is still running?
+  - id: get_workflow_results_numeric
+    intent: Get numeric results of a workflow
+    question: Where do I get the numeric results of a finished workflow?
+  - id: download_results
+    intent: Download a workflow's results as a zip
+    question: How do I download all the results of a workflow as a zip file?
+  phrasing_ops: 6
   slug: qc-ware-workflows-api
 artifact_total: 13
 common:
@@ -231,7 +276,7 @@ plans:
 - name: QC Ware Plans Pricing
   plan_count: 3
   slug: qc-ware-plans-pricing
-random_paper: 12
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: QC Ware Rate Limits
@@ -251,7 +296,7 @@ rules:
   slug: qc-ware-rules
 score:
   band: strong
-  composite: 54.8
+  composite: 55.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -266,9 +311,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.44
+    base: 54.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.84
+    uncapped: 54.96
   coverage:
     artifact_dirs: 32
     catalog_earned: 56.5
@@ -276,12 +321,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 58.5
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 73.2
     operational_transparency: 19.0
   jurisdiction:
@@ -307,8 +352,8 @@ score:
     regime: Health
     regime_id: health
     score: 19.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.y.uno
@@ -246,6 +248,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/yuno-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/yuno-payments/yuno-ai
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://y.uno/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: Yuno is a global payment orchestration platform that lets merchants connect to 1,000+ payment methods, PSPs, anti-fraud, and payout providers through a single API and SDK. Its unified checkout, smart routing, and no-code workflows consolidate a company's payment stack, reduce processing fees, and improve approval rates across markets. Yuno exposes payments, checkout sessions, customers, subscriptions, payouts, disputes, reports, banking connectivity, and a PCI Proxy, plus Web/iOS/Android/React Native/Flutter checkout SDKs, an official MCP server, and an agent toolkit for building agentic payment flows. Yuno is certified to PCI DSS v4.0, SOC 2 Type 2, ISO/IEC 27001, ISO/IEC 27701, GDPR, and is a recognized Visa Service Provider.
 image: https://y.uno/favicon.ico
@@ -264,11 +274,11 @@ overview: 'Yuno publishes 1 API contract indexed on the [APIs.io](https://apis.i
   The Yuno catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Yuno''s developer surface includes documentation, API reference, getting-started guide, signup flow, engineering blog, changelog, authentication, and 34 more developer resources.'
-random_paper: 17
+  Yuno''s developer surface includes documentation, API reference, getting-started guide, signup flow, engineering blog, changelog, authentication, and 36 more developer resources.'
+random_paper: 11
 score:
   band: developing
-  composite: 50.9
+  composite: 50.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -277,9 +287,9 @@ score:
       mean: 19.5
       score: 37.5
       weight: 0.15
-    base: 48.24
+    base: 47.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.94
+    uncapped: 50.62
   coverage:
     artifact_dirs: 33
     catalog_earned: 37.0
@@ -287,12 +297,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 68.5
+    developer_ergonomics: 66.9
     discoverability: 71.7
     operational_transparency: 50.0
   previous_composite: 50.9
@@ -306,8 +316,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 37.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

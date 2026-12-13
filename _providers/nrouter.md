@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-28'
+  score: 25.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.nrouter.ai
@@ -55,6 +57,11 @@ asyncapis:
   name: Nrouter Webhooks
   slug: nrouter-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/nrouter/capabilities/nrouter-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/nrouter-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/nrouter/rules/nrouter-rules.yml
   title: ''
@@ -247,6 +254,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/nrouter-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nroutergateway/nrouter-sdk
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nroutergateway/nbot
 created: '2026-10-18'
 description: Managed LLM gateway for teams. One API key for AI models from Alibaba US (Qwen, DeepSeek — our largest catalog), OpenAI (GPT, o-series), Azure Foundry, Google Vertex AI (Gemini), and Anthropic (Claude) live today. Built-in guardrails, cost tracking, team management, and agentic AI infrastructure. Enterprise solution for deterministic smart routing and token budget enforcement across multiple AI providers.
 image: https://nrouter.ai/og/home?cat=Enterprise%20AI%20Infrastructure&title=LLM%20Gateway%20%26%20AI%20Guardrails%20for%20Teams%20%7C%20nRouter&desc=Enterprise%20LLM%20gateway%2C%20AI%20guardrails%2C%20smart%20routing%2C%20and%20agentic%20SDKs
@@ -285,8 +300,8 @@ overview: 'CloudAct is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The CloudAct catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  CloudAct''s developer surface includes authentication, support, sandbox, pricing, documentation, changelog, engineering blog, and 35 more developer resources.'
-random_paper: 3
+  CloudAct''s developer surface includes authentication, support, sandbox, pricing, documentation, changelog, engineering blog, and 38 more developer resources.'
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: CloudAct Rate Limits
@@ -319,7 +334,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 57.61
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
@@ -354,8 +369,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 25.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -92,6 +94,11 @@ apis:
   slug: glowjakt-se-themes-api
 artifact_total: 20
 common:
+- group: other
+  href: https://artifacts.apis.io/glowjakt-se/capabilities/glowjakt-se-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/glowjakt-se-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/glowjakt-se/agentic-access/glowjakt-se-agentic-access.yml
   title: ''
@@ -204,8 +211,8 @@ overview: 'Glowjakt publishes 1 API contract, indexed on the [APIs.io](https://a
   The Glowjakt catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Glowjakt''s developer surface includes API reference and 13 more developer resources.'
-random_paper: 10
+  Glowjakt''s developer surface includes API reference and 14 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -221,7 +228,7 @@ rules:
   slug: glowjakt-se-rules
 score:
   band: thin
-  composite: 26.3
+  composite: 26.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -230,22 +237,22 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    base: 27.79
+    base: 27.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.26
+    uncapped: 26.24
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 42.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 64.9
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 75.0
     operational_transparency: 0.0
   jurisdiction:
@@ -275,13 +282,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/glowjakt-se/glowjakt-se-2026-12-08T212546.png
 security:
 - kind: domain-security
   name: Glowjakt Domain Security

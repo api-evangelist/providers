@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.1
-  scored_at: '2026-11-28'
+  score: 49.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 156
   human_in_the_loop: 7
@@ -203,6 +205,11 @@ asyncapis:
   name: Nudgelink Co Webhooks
   slug: nudgelink-co-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/nudgelink-co/capabilities/nudgelink-co-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/nudgelink-co-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/nudgelink-co/agentic-access/nudgelink-co-agentic-access.yml
   title: ''
@@ -363,12 +370,12 @@ overview: 'NudgeLink publishes 1 API contract, indexed on the [APIs.io](https://
   The NudgeLink catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  NudgeLink''s developer surface includes pricing, documentation, engineering blog, getting-started guide, authentication, and 21 more developer resources.'
+  NudgeLink''s developer surface includes pricing, documentation, engineering blog, getting-started guide, authentication, and 22 more developer resources.'
 plans:
 - name: NudgeLink Plans Pricing
   plan_count: 5
   slug: nudgelink-co-plans-pricing
-random_paper: 20
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -384,7 +391,7 @@ rules:
   slug: nudgelink-co-rules
 score:
   band: developing
-  composite: 48.5
+  composite: 48.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -399,22 +406,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.83
+    base: 48.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.45
+    uncapped: 48.27
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 61.7
     contract_governance: 35.6
     contract_quality: 65.9
-    developer_ergonomics: 37.5
+    developer_ergonomics: 36.6
     discoverability: 73.2
     operational_transparency: 7.1
   needs_work:
@@ -444,8 +451,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

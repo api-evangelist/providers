@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: true
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 23.3
-  scored_at: '2026-11-28'
+  score: 25.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Free, CORS‑open API providing source‑backed hardware end‑of‑sale and end‑of‑service‑life dates.
@@ -114,6 +116,10 @@ common:
   title: ''
   type: Website
   url: https://eosl.ai/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://eosl.ai/.well-known/agent-skills/index.json
 created: '2026-11-06'
 description: EOSL.ai provides a comprehensive, source‑backed database of end‑of‑sale and end‑of‑service‑life (EOSL) dates for enterprise datacenter and network hardware. Users can look up hardware models, part numbers, and vendor information to determine support timelines, warranty expirations, and replacement planning. The platform aggregates data from manufacturers, resellers, and public records to help IT managers, procurement teams, and service providers make informed decisions about hardware lifecycle management and avoid unexpected downtime.
 image: https://eosl.ai/og/site.png
@@ -132,8 +138,8 @@ overview: 'EOSL.ai publishes 1 API contract, indexed on the [APIs.io](https://ap
   The EOSL.ai catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  EOSL.ai''s developer surface includes documentation and 12 more developer resources.'
-random_paper: 6
+  EOSL.ai''s developer surface includes documentation and 13 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -148,8 +154,8 @@ rules:
     warn: 1
   slug: eosl-ai-rules
 score:
-  band: emerging
-  composite: 25.3
+  band: thin
+  composite: 26.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -164,9 +170,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 26.33
+    base: 27.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.26
+    uncapped: 26.48
   coverage:
     artifact_dirs: 12
     catalog_earned: 36.5
@@ -174,12 +180,12 @@ score:
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 17.0
     contract_governance: 18.2
     contract_quality: 44.7
-    developer_ergonomics: 9.5
+    developer_ergonomics: 15.6
     discoverability: 76.7
     operational_transparency: 0.0
   needs_work:
@@ -198,8 +204,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

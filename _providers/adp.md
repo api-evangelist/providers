@@ -18,11 +18,12 @@ agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
-    agent_card: false
-    agent_skills: derived
+    agent_card: conformant
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.8
-  scored_at: '2026-11-28'
+  score: 43.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 170
   human_in_the_loop: 3
@@ -2557,6 +2559,51 @@ collections:
   name: ADP Workers API
   slug: open-adp-workers
 common:
+- group: design
+  href: https://artifacts.apis.io/adp/rules/adp-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/adp-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/adp/rules/adp-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/adp-rules.yml
+- group: design
+  href: https://artifacts.apis.io/adp/rules/adp-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/adp-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/adp/vocabulary/adp-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/adp-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/adp/lifecycle/adp-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/adp-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/adp/a2a/adp-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/adp-a2a.yml
+- group: other
+  href: https://artifacts.apis.io/adp/hosts/adp-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/adp-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/adp/integrations/adp-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/adp-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/adp/vendors/adp-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/adp-vendors.yml
 - group: other
   href: https://artifacts.apis.io/adp/overlays/adp-payroll-deduction-configurations-v3-overlay.yaml
   title: ''
@@ -3112,8 +3159,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/adp-data-license.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.adp.com/what-we-offer/products/adp-workforce-now.aspx
+coverage:
+  checked: '2026-12-07'
+  detail: API discovery endpoints return 401, indicating authentication is required for OpenAPI and GraphQL.
+  evidence:
+  - status: 401
+    url: https://api.adp.com/openapi.json
+  - status: 401
+    url: https://api.adp.com/graphql
+  reason: auth-required
+  state: gated
 created: '2026-03-18'
-description: ADP (Automatic Data Processing) is a global provider of cloud-based human capital management solutions including payroll, benefits, talent, time, tax, and HR services for businesses of all sizes.
+description: ADP provides payroll, tax, human resources and workforce management solutions. It offers small‑business payroll and HR tools for 1‑49 employees, midsized payroll and HR platforms for 50‑1,000+ employees, and enterprise HCM suites for large organizations. Its services include payroll processing, benefits administration, time and attendance, compliance, and PEO outsourcing.
 examples:
 - key_count: 2
   name: ADP Payroll Amount Value Example
@@ -3401,12 +3462,12 @@ overview: 'ADP publishes 61 API contracts, indexed on the [APIs.io](https://apis
   The ADP catalog on APIs.io includes 1 event-driven AsyncAPI specification, 3 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  ADP''s developer surface includes signup flow, API reference, quickstart, pricing, changelog, sandbox, support, and 108 more developer resources.'
+  ADP''s developer surface includes signup flow, API reference, quickstart, pricing, changelog, sandbox, support, and 118 more developer resources.'
 plans:
 - name: ADP Plans Pricing
   plan_count: 0
   slug: adp-plans-pricing
-random_paper: 23
+random_paper: 1
 rate_limits:
 - limit_count: 1
   name: ADP Rate Limits
@@ -3424,13 +3485,13 @@ rules:
     warn: 3
   slug: adp-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 113
+  effective_rule_count: 115
   extends:
   - spectral:oas
   name: ADP API Rules
-  rule_count: 72
+  rule_count: 74
   severity_counts:
-    error: 47
+    error: 49
     hint: 0
     info: 2
     warn: 23
@@ -3454,7 +3515,7 @@ scopes:
   summary_line: 3 scopes · clientCredentials
 score:
   band: developing
-  composite: 44.5
+  composite: 48.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -3469,24 +3530,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.11
+    base: 44.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.52
+    uncapped: 48.74
   coverage:
-    artifact_dirs: 53
-    catalog_earned: 49.9
+    artifact_dirs: 54
+    catalog_earned: 59.4
     catalog_earned_first_party: 0.0
-    catalog_gap: 65.1
+    catalog_gap: 55.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.2
   facets:
     access_clarity: 57.4
-    contract_governance: 31.8
+    contract_governance: 45.5
     contract_quality: 28.4
-    developer_ergonomics: 29.2
-    discoverability: 66.1
-    operational_transparency: 40.5
+    developer_ergonomics: 33.0
+    discoverability: 75.0
+    operational_transparency: 47.6
   previous_composite: 44.5
   provenance:
     agentic_access: derived
@@ -3497,7 +3558,7 @@ score:
       marker_coverage: 98.4
       total: 193
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     jurisdictions:
@@ -3508,8 +3569,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 52.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -3554,6 +3615,9 @@ tags:
 - Payroll
 - Workforce
 - Employee Benefits
+- Workforce Management
+- Time and Attendance
+- Talent Management
 use_cases:
 - description: Synchronize worker data between ADP and third-party HRIS, ERP, and workforce management systems.
   name: HCM Integration

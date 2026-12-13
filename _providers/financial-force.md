@@ -1,0 +1,192 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-12'
+api_count: 0
+artifact_total: 1
+common:
+- group: agent
+  href: https://artifacts.apis.io/financial-force/llms/financial-force-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/financial-force-llms.txt
+- group: other
+  href: https://artifacts.apis.io/financial-force/hosts/financial-force-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/financial-force-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/financial-force/vendors/financial-force-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/financial-force-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/financial-force/packages/financial-force-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/financial-force-packages.yml
+- group: build
+  href: https://artifacts.apis.io/financial-force/packages/financial-force-packages.yml
+  title: ''
+  type: Packages
+  url: packages/financial-force-packages.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.certinia.com/
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.certinia.com/support-services/support/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.certinia.com/about-us/privacy/
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.certinia.com/blog/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.certinia.com/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/certinia
+- group: auth
+  href: https://artifacts.apis.io/financial-force/security/financial-force-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/financial-force-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.certinia.com/
+coverage:
+  checked: '2026-12-01'
+  detail: Developer documentation is served as a JavaScript‑rendered site with no machine‑readable OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://www.certinia.com/
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-12-01'
+description: Certinia, formerly FinancialForce, provides cloud-based professional services automation (PSA) and financial management software built on Salesforce. The platform helps consulting, IT services, and software firms unify project delivery, staffing, billing, and financials in a single system of record, enabling real‑time visibility, improved profitability, and scalable growth for enterprises worldwide.
+image: https://www.certinia.com/contentassets/9081c86f50d547a08afce649880d9d7a/opengraph_certinia.jpg
+layout: provider
+modified: '2026-12-01'
+name: Certinia
+nav: Providers
+network: true
+overview: 'Certinia is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cloud Software, PSA, Financial Management, and Salesforce.
+
+
+  Certinia''s developer surface includes support, engineering blog, documentation, and 10 more developer resources.'
+random_paper: 21
+score:
+  band: emerging
+  composite: 12.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    base: 13.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.86
+  coverage:
+    artifact_dirs: 10
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.1
+  facets:
+    access_clarity: 14.9
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 23.3
+    discoverability: 55.4
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 13.0
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 8.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Certinia Domain Security
+  slug: financial-force-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+slug: financial-force
+tags:
+- Company
+- Cloud Software
+- PSA
+- Financial Management
+- Salesforce
+website: https://www.certinia.com/
+---

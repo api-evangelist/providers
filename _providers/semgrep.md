@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-28'
+  score: 35.5
+  scored_at: '2026-12-12'
 api_count: 6
 apis:
 - description: OpenAPI-described REST API for the Semgrep AppSec Platform. Lists deployments, projects, findings, scans, secrets, and supply chain data, and supports CI/CD and triage automation. Requires a Team or E
@@ -156,6 +158,26 @@ common:
   title: ''
   type: DataLicense
   url: data-license/semgrep-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/semgrep/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/semgrep/cursor-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/semgrep/guardian
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.semgrep.dev/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.semgrep.dev/.well-known/skills/index.json
 created: '2026-05-23'
 description: Semgrep is a fast, open-source static analysis engine and an associated AppSec Platform (Semgrep Code, Semgrep Supply Chain, and Semgrep Secrets) that finds bugs, security issues, and policy violations across source code, dependencies, and credentials. The open-source CLI runs pattern-based rules locally or in CI; the AppSec Platform layers a managed control plane on top with organization-wide policy, triage workflows, findings management, and an OpenAPI-described REST API for deployments, projects, findings, scans, secrets, and supply chain data. Editor, CI, and SCM integrations (VS Code, JetBrains, GitHub, GitLab, Bitbucket, Azure DevOps) round out the developer surface.
 finops:
@@ -179,19 +201,19 @@ network: true
 overview: 'Semgrep is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Static Analysis, SAST, Application Security, Supply Chain, and Secrets Detection.
 
 
-  Semgrep''s developer surface includes engineering blog, documentation, GitHub presence, and 17 more developer resources.'
+  Semgrep''s developer surface includes engineering blog, documentation, GitHub presence, and 22 more developer resources.'
 plans:
 - name: Semgrep Plans Pricing
   plan_count: 1
   slug: semgrep-plans-pricing
-random_paper: 1
+random_paper: 27
 rate_limits:
 - limit_count: 2
   name: Semgrep Rate Limits
   slug: semgrep-rate-limits
 score:
   band: thin
-  composite: 27.4
+  composite: 30.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -201,13 +223,13 @@ score:
       score: 16.7
       weight: 0.15
     - against: base
-      contribution: 8.09
+      contribution: 7.78
       facet: open_source
       score: 100.0
       weight: 0.1
-    base: 19.11
+    base: 22.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.44
+    uncapped: 30.19
   coverage:
     artifact_dirs: 23
     catalog_earned: 44.0
@@ -215,12 +237,12 @@ score:
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.8
   facets:
     access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 27.2
     discoverability: 90.0
     operational_transparency: 33.3
   open_source:
@@ -236,8 +258,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

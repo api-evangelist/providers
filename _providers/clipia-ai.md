@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 66.0
-  scored_at: '2026-11-28'
+  score: 66.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -84,6 +86,11 @@ asyncapis:
   name: Clipia Ai Webhooks
   slug: clipia-ai-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/clipia-ai/capabilities/clipia-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/clipia-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/clipia-ai/agentic-access/clipia-ai-agentic-access.yml
   title: ''
@@ -317,6 +324,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/clipia-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://clipia.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://clipia.ai/.well-known/skills/index.json
 created: '2026-11-04'
 description: Clipia.ai is an AI video and image generation platform that gives access to 60+ generative models (including Kling, Seedance, Gemini, Midjourney and FLUX) for text-to-video, text-to-image, image-to-video, speech, music and presentation generation. Beyond its browser studios and assistant, Clipia offers developers a REST API at api.clipia.ai, an MCP server for AI agents (mcp.clipia.ai), and SDKs, documented at clipia.ai/en/docs.
 image: https://media.clipia.ai/seo/og/og-home-v2.jpg
@@ -362,12 +377,12 @@ overview: 'Clipia.ai publishes 1 API contract, indexed on the [APIs.io](https://
   The Clipia.ai catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Clipia.ai''s developer surface includes CLI, changelog, sandbox, authentication, documentation, API reference, getting-started guide, and 42 more developer resources.'
+  Clipia.ai''s developer surface includes CLI, changelog, sandbox, authentication, documentation, API reference, getting-started guide, and 45 more developer resources.'
 plans:
 - name: Clipia.ai Plans Pricing
   plan_count: 5
   slug: clipia-ai-plans-pricing
-random_paper: 15
+random_paper: 5
 rate_limits:
 - limit_count: 3
   name: Clipia.ai Rate Limits
@@ -392,7 +407,7 @@ scopes:
   summary_line: 2 scopes
 score:
   band: exemplar
-  composite: 73.2
+  composite: 73.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -407,22 +422,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 71.01
+    base: 71.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.22
+    uncapped: 73.3
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 74.5
     contract_governance: 35.6
     contract_quality: 78.1
-    developer_ergonomics: 80.4
+    developer_ergonomics: 80.8
     discoverability: 85.0
     operational_transparency: 59.5
   needs_work:
@@ -448,8 +463,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

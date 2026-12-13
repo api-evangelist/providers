@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,74 +45,193 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.4
-  scored_at: '2026-11-28'
+  score: 45.9
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - baseURL: https://api.zenledger.io
   baseurl_source: declared
   description: OAuth 2.0 client_credentials token issuance.
   name: ZenLedger Authentication API
+  phrasing_intents:
+  - id: jwtRequest
+    intent: Request an access token
+    question: How do I get an access token to call the ZenLedger API?
+  phrasing_ops: 1
   slug: zenledger-authentication-api
 - baseURL: https://api.zenledger.io
   baseurl_source: declared
   description: Enterprise tenants registered under the Compliance Suite account.
   name: ZenLedger Companies API
+  phrasing_intents:
+  - id: getCompanies
+    intent: List active companies
+    question: Which active companies exist in the compliance system?
+  - id: createCompany
+    intent: Create a company
+    question: How do I register a new company with the compliance system?
+  - id: getCompany
+    intent: Get a company's details
+    question: What are the details of a specific company?
+  - id: deleteCompany
+    intent: Delete a company
+    question: How do I remove a company from the compliance system?
+  - id: updateCompanyDetails
+    intent: Update a company's details
+    question: Can I change the details of an existing company?
+  phrasing_ops: 5
   slug: zenledger-companies-api
 - baseURL: https://api.zenledger.io
   baseurl_source: declared
   description: Per-source balances and import state for a user or company.
   name: ZenLedger Holdings API
+  phrasing_intents:
+  - id: getHoldingsForUser
+    intent: List one user's holdings
+    question: What does a specific user hold across all sources?
+  - id: getHoldingsForUserBySource
+    intent: Get one user's holdings for a source
+    question: What does a user hold in one specific source?
+  - id: deleteUserSource
+    intent: Delete a user's holdings source
+    question: How do I remove a user's source and its transactions?
+  - id: getHoldingsForAllUsersOfACompany
+    intent: Get holdings for a company's users
+    question: How do I see the crypto holdings of everyone at one company?
+  - id: getResyncSource
+    intent: Start a source re-sync
+    question: How do I re-sync a source's transactions?
+  - id: getResumeSource
+    intent: Resume a paused source import
+    question: How do I resume a source import that was paused?
+  phrasing_ops: 6
   slug: zenledger-holdings-api
 - baseURL: https://api.zenledger.io
   baseurl_source: declared
   description: Wallet and exchange-account import (signed and encrypted).
   name: ZenLedger Imports API
+  phrasing_intents:
+  - id: postWallet
+    intent: Import a wallet for a user
+    question: How do I import a user's wallet into a company?
+  - id: postExchange
+    intent: Import an exchange account for a user
+    question: How do I import a user's exchange account?
+  phrasing_ops: 2
   slug: zenledger-imports-api
 - baseURL: https://api.zenledger.io
   baseurl_source: declared
   description: Polymarket prediction-market positions.
   name: ZenLedger Polymarkets API
+  phrasing_intents:
+  - id: getPolymarketsForUser
+    intent: List prediction markets a user participated in
+    question: Which prediction markets has a particular user interacted with?
+  - id: getPolymarketsForAllUsersOfACompany
+    intent: List prediction markets across all users of a company
+    question: What prediction markets have users at my company participated in?
+  phrasing_ops: 2
   slug: zenledger-polymarkets-api
 - baseURL: https://api.zenledger.io
   baseurl_source: declared
   description: Create an aggregated portfolio from a set of accounts.
   name: ZenLedger Portfolios API
+  phrasing_intents:
+  - id: createPortfolio
+    intent: Create a portfolio for a new user
+    question: How do I create a portfolio for a new user?
+  phrasing_ops: 1
   slug: zenledger-portfolios-api
 - baseURL: https://api.zenledger.io
   baseurl_source: declared
   description: Supported blockchain reference data.
   name: ZenLedger Supported Chains API
+  phrasing_intents:
+  - id: getChains
+    intent: List supported blockchains
+    question: Which blockchains does ZenLedger support for compliance?
+  phrasing_ops: 1
   slug: zenledger-supported-chains-api
 - baseURL: https://api.zenledger.io
   baseurl_source: declared
   description: Currency reference data.
   name: ZenLedger Supported Currencies API
+  phrasing_intents:
+  - id: getCurrencies
+    intent: List supported cryptocurrencies (aggregator)
+    question: Which cryptocurrencies does the aggregator support?
+  - id: getComplianceApiV3Currencies
+    intent: List supported cryptocurrencies (compliance)
+    question: Which coins are supported for compliance checks?
+  phrasing_ops: 2
   slug: zenledger-supported-currencies-api
 - baseURL: https://api.zenledger.io
   baseurl_source: declared
   description: Supported exchange/wallet source reference data.
   name: ZenLedger Supported Exchanges and Wallets API
+  phrasing_intents:
+  - id: getSources
+    intent: List supported wallets (aggregator API)
+    question: Which wallets can I connect through the aggregator API?
+  - id: getComplianceApiV3Sources
+    intent: List supported exchanges and wallets (compliance API)
+    question: What exchanges and wallets does the compliance API support?
+  phrasing_ops: 2
   slug: zenledger-supported-exchanges-and-wallets-api
 - baseURL: https://api.zenledger.io
   baseurl_source: declared
   description: Retrieve the tax calculation for an aggregated portfolio.
   name: ZenLedger Taxes API
+  phrasing_intents:
+  - id: taxes
+    intent: Get tax calculations for an aggregator
+    question: How do I get tax calculations for an aggregator?
+  phrasing_ops: 1
   slug: zenledger-taxes-api
 - baseURL: https://api.zenledger.io
   baseurl_source: declared
   description: Normalized crypto transactions for a user or across a company.
   name: ZenLedger Transactions API
+  phrasing_intents:
+  - id: getTransactionsForUser
+    intent: List one user's transactions
+    question: How do I see a single user's transactions in a company?
+  - id: getTransactionsForAllUserOfACompany
+    intent: List all users' transactions
+    question: How do I get every user's transactions in a company?
+  phrasing_ops: 2
   slug: zenledger-transactions-api
 - baseURL: https://api.zenledger.io
   baseurl_source: declared
   description: End users tracked under a company.
   name: ZenLedger Users API
+  phrasing_intents:
+  - id: getCompanyUsers
+    intent: List a company's users
+    question: Which users are registered under my company?
+  - id: createCompanyUser
+    intent: Add a user to a company
+    question: How do I add a new user to my company?
+  - id: getCompanyUser
+    intent: Get a company user
+    question: What details are stored for one company user?
+  - id: updateUserDetails
+    intent: Update a company user
+    question: How do I deactivate a company user?
+  - id: deleteCompanyUser
+    intent: Delete a company user
+    question: How do I remove a user from my company?
+  phrasing_ops: 5
   slug: zenledger-users-api
 - baseURL: https://api.zenledger.io
   baseurl_source: declared
   description: Sanctions and risk screening for a blockchain address.
   name: ZenLedger Wallet Screening API
+  phrasing_intents:
+  - id: getWalletScreeningReport
+    intent: Screen a wallet address against sanctions
+    question: Is this wallet address on any sanctions list?
+  phrasing_ops: 1
   slug: zenledger-wallet-screening-api
 artifact_total: 29
 asyncapis:
@@ -338,7 +459,7 @@ plans:
 - name: ZenLedger Price Estimates
   plan_count: 0
   slug: zenledger-price-estimates
-random_paper: 24
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: ZenLedger Rate Limits
@@ -358,7 +479,7 @@ rules:
   slug: zenledger-rules
 score:
   band: strong
-  composite: 60.8
+  composite: 60.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -373,9 +494,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.47
+    base: 58.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.79
+    uncapped: 60.59
   coverage:
     artifact_dirs: 37
     catalog_earned: 56.5
@@ -383,12 +504,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
     contract_quality: 65.8
-    developer_ergonomics: 41.8
+    developer_ergonomics: 40.8
     discoverability: 73.2
     operational_transparency: 35.7
   previous_composite: 60.8
@@ -407,8 +528,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

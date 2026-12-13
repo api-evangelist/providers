@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: DKAN API for Opolskie Open Data.
@@ -110,7 +109,7 @@ plans:
 - name: Opolskie Open Data Plans Pricing
   plan_count: 0
   slug: maps-opolskie-pl-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Opolskie Open Data Rate Limits
@@ -153,15 +152,14 @@ score:
     - cee
     - europe
   previous_composite: 8.6
-  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

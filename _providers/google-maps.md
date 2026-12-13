@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.6
-  scored_at: '2026-11-28'
+  score: 33.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -1211,6 +1213,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/google-maps-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/googlemaps/agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/googlemaps/a2ui
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/googlemaps/android-maps-testing
 created: '2024-01-01'
 description: Google Maps Platform is Google's developer platform for maps, routes, places and environment data, offering REST web service APIs (Places, Routes, Geocoding, Address Validation, Air Quality, Pollen, Solar, Weather), mobile and web SDKs, and a remote MCP server (Grounding Lite) for AI agents, billed pay-as-you-go through Google Cloud.
 examples:
@@ -2028,7 +2042,7 @@ overview: 'Google Maps Platform publishes 14 API contracts, indexed on the [APIs
   The Google Maps Platform catalog on APIs.io includes 4 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Google Maps Platform''s developer surface includes signup flow, authentication, YouTube channel, developer console, pricing, engineering blog, support, and 158 more developer resources.'
+  Google Maps Platform''s developer surface includes signup flow, authentication, YouTube channel, developer console, pricing, engineering blog, support, and 161 more developer resources.'
 plans:
 - name: Google Maps Platform Plans Pricing
   plan_count: 4
@@ -2081,7 +2095,7 @@ scopes:
   summary_line: 1 scope
 score:
   band: exemplar
-  composite: 75.9
+  composite: 74.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2096,9 +2110,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 72.13
+    base: 70.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.92
+    uncapped: 74.58
   coverage:
     artifact_dirs: 55
     catalog_earned: 78.0
@@ -2106,23 +2120,23 @@ score:
     catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -1.9
   facets:
-    access_clarity: 100.0
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 70.8
-    developer_ergonomics: 72.6
+    contract_quality: 72.8
+    developer_ergonomics: 74.0
     discoverability: 65.0
     operational_transparency: 73.8
-  previous_composite: 74.6
+  previous_composite: 76.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 68.8
-      total: 64
+      marker_coverage: 100.0
+      total: 15
     mcp: first-party
     skills: first-party
   regulatory:
@@ -2135,8 +2149,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -4,6 +4,6 @@ layout: provider
 name: croptimistictechnology
 nav: Providers
 network: true
-random_paper: 24
+random_paper: 10
 slug: croptimistictechnology
 ---

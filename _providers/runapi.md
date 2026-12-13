@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.9
-  scored_at: '2026-11-28'
+  score: 44.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 133
   human_in_the_loop: 1
@@ -292,6 +294,11 @@ apis:
   slug: runapi-z-image-api
 artifact_total: 56
 common:
+- group: other
+  href: https://artifacts.apis.io/runapi/capabilities/runapi-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/runapi-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/runapi/agentic-access/runapi-agentic-access.yml
   title: ''
@@ -442,6 +449,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/runapi-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://runapi.ai/.well-known/agent-skills/index.json
 created: '2026-10-18'
 description: RunAPI provides a unified AI API platform offering video, image, music, audio, and large language model generation. Users can access a wide range of generative AI models through a single API key, with detailed documentation, pricing, and SDKs. The service targets developers building multimedia and AI applications, emphasizing ease of integration and multi‑model support.
 image: https://runapi.ai/assets/opengraph-bfaaa0f0.png
@@ -460,8 +471,8 @@ overview: 'RunAPI publishes 1 API contract, indexed on the [APIs.io](https://api
   The RunAPI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  RunAPI''s developer surface includes CLI, authentication, sandbox, documentation, pricing, getting-started guide, API reference, and 25 more developer resources.'
-random_paper: 5
+  RunAPI''s developer surface includes CLI, authentication, sandbox, documentation, pricing, getting-started guide, API reference, and 27 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -477,7 +488,7 @@ rules:
   slug: runapi-rules
 score:
   band: developing
-  composite: 45.8
+  composite: 46.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -492,22 +503,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.21
+    base: 46.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.83
+    uncapped: 45.99
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 32.8
     catalog_earned_first_party: 0.0
     catalog_gap: 82.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 55.1
-    developer_ergonomics: 63.7
+    developer_ergonomics: 64.5
     discoverability: 68.3
     operational_transparency: 0.0
   previous_composite: 45.8
@@ -527,8 +538,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

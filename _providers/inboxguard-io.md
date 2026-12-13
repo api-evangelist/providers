@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 63.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 3
@@ -102,6 +104,11 @@ asyncapis:
   name: Inboxguard Io Webhooks
   slug: inboxguard-io-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/inboxguard-io/capabilities/inboxguard-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/inboxguard-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/inboxguard-io/agentic-access/inboxguard-io-agentic-access.yml
   title: ''
@@ -201,6 +208,10 @@ common:
   title: ''
   type: Website
   url: https://inboxguard.io/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://inboxguard.io/.well-known/agent-skills/index.json
 created: '2026-11-12'
 description: InboxGuard provides continuous monitoring of email authentication and deliverability mechanisms, including SPF, DKIM, DMARC, MTA‑STS, TLS‑RPT, BIMI, and DNS blocklists, for engineering teams that send transactional and lifecycle email. It offers daily scans, instant alerts, hosted DMARC aggregate‑report ingestion, and one‑click DNS remediation, with a free trial and tiered pricing for multiple domains. The service is operated by movaMedia, Inc. and includes API access for developers and AI agents.
 image: https://inboxguard.io/og-image.png
@@ -239,8 +250,8 @@ overview: 'InboxGuard publishes 1 API contract, indexed on the [APIs.io](https:/
   The InboxGuard catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  InboxGuard''s developer surface includes authentication and 19 more developer resources.'
-random_paper: 10
+  InboxGuard''s developer surface includes authentication and 21 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 117
@@ -276,11 +287,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.72
+    base: 32.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.84
+    uncapped: 32.78
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
@@ -291,7 +302,7 @@ score:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 76.4
-    developer_ergonomics: 13.7
+    developer_ergonomics: 13.4
     discoverability: 73.2
     operational_transparency: 7.1
   previous_composite: 32.8
@@ -311,12 +322,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/inboxguard-io/inboxguard-io-2026-12-08T220248.png
 security:
 - kind: authentication
   name: InboxGuard Authentication

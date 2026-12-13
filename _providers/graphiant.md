@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.8
-  scored_at: '2026-11-28'
+  score: 37.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 308
   human_in_the_loop: 8
@@ -55,332 +57,1301 @@ apis:
   baseurl_source: declared
   description: The Account API from Graphiant — 5 operation(s) for account.
   name: Graphiant Account API
+  phrasing_intents:
+  - id: postV1AccountMfaConfirmation
+    intent: Confirm a pending MFA type change
+    question: How do I confirm a change to my MFA type with a verification code?
+  - id: deleteV1AccountMfa
+    intent: Remove my MFA enrollment
+    question: How do I remove multi-factor authentication from my account?
+  - id: getV1AccountMfa
+    intent: Get my MFA type and enrollment status
+    question: Which MFA type is enrolled on my account?
+  - id: putV1AccountMfa
+    intent: Change my MFA type
+    question: How do I change my MFA type to SMS or Google Authenticator?
+  - id: patchV1AccountEmail
+    intent: Change my account email
+    question: How do I change the email address on my account?
+  - id: patchV1AccountInfo
+    intent: Update my profile information
+    question: How do I change my time zone or name on my account?
+  - id: patchV1AccountPassword
+    intent: Change my account password
+    question: How do I change my password with the old one?
+  phrasing_ops: 7
   slug: graphiant-account-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Ack API from Graphiant — 1 operation(s) for ack.
   name: Graphiant Ack API
+  phrasing_intents:
+  - id: postV2AckCreateupdate
+    intent: Acknowledge alerts
+    question: How do I acknowledge a list of alerts?
+  phrasing_ops: 1
   slug: graphiant-ack-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Activity API from Graphiant — 1 operation(s) for activity.
   name: Graphiant Activity API
+  phrasing_intents:
+  - id: postV1ActivityLogs
+    intent: Create activity log entries
+    question: How do I send a batch of activity log entries to Graphiant?
+  phrasing_ops: 1
   slug: graphiant-activity-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Aggregated Notification API from Graphiant — 2 operation(s) for aggregated notification.
   name: Graphiant Aggregated Notification API
+  phrasing_intents:
+  - id: postV2AggregatedNotificationEnableDisable
+    intent: Enable or disable aggregated notifications
+    question: How do I turn aggregated notifications on or off for my account?
+  - id: getV2AggregatedNotificationGetState
+    intent: Check the aggregated notification state
+    question: Is aggregated notification enabled on my account?
+  phrasing_ops: 2
   slug: graphiant-aggregated-notification-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Allowlist API from Graphiant — 4 operation(s) for allowlist.
   name: Graphiant Allowlist API
+  phrasing_intents:
+  - id: postV2AllowlistCreate
+    intent: Allowlist an alert
+    question: How do I add an alert to the allowlist so it stops alerting?
+  - id: deleteV2AllowlistDeletebyalertidByAlertId
+    intent: Remove an alert from the allowlist
+    question: How do I stop allowing an alert that's on the allowlist?
+  - id: deleteV2AllowlistDeletebyentityidByEntityId
+    intent: Remove an entity from the allowlist
+    question: How do I remove an entity from the allowlist?
+  - id: getV2AllowlistByRuleId
+    intent: Get an allowlist rule
+    question: What are the details of a specific allowlist rule?
+  phrasing_ops: 4
   slug: graphiant-allowlist-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Allowlist By Enterprise API from Graphiant — 1 operation(s) for allowlist by enterprise.
   name: Graphiant Allowlist By Enterprise API
+  phrasing_intents:
+  - id: getV2AllowlistByEnterprise
+    intent: Get the allowlist for an enterprise
+    question: Which domains are on the allowlist for my enterprise?
+  phrasing_ops: 1
   slug: graphiant-allowlist-by-enterprise-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Apps API from Graphiant — 5 operation(s) for apps.
   name: Graphiant Apps API
+  phrasing_intents:
+  - id: postV1AppsBandwidth
+    intent: Create an application bandwidth circuit
+    question: How do I create a new application bandwidth circuit for a device?
+  - id: postV1AppsAppSummary
+    intent: Summarize application state for a device
+    question: How many apps are in each state on a device?
+  - id: postV1AppsVisualization
+    intent: Get app and circuit visualization for a device
+    question: Can I see the application and circuit utilization visualization for a device?
+  - id: postV1AppsDeviceByDeviceIdTop
+    intent: List top applications on a device
+    question: Which applications use the most bandwidth on a device?
+  - id: postV1AppsSiteBySiteIdTop
+    intent: List top applications at a site
+    question: Which applications are most used across a site?
+  phrasing_ops: 5
   slug: graphiant-apps-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Assistant API from Graphiant — 9 operation(s) for assistant.
   name: Graphiant Assistant API
+  phrasing_intents:
+  - id: postV2AssistantAddToConversation
+    intent: Ask a question in an assistant conversation
+    question: How do I ask the assistant a question in a conversation?
+  - id: deleteV2AssistantDeleteConversationChatByConversationId
+    intent: Delete a conversation chat
+    question: How do I delete a conversation chat?
+  - id: postV2AssistantConversationInterfaceEnableDisable
+    intent: Enable or disable the assistant conversation interface
+    question: How do I turn the assistant conversation interface on or off?
+  - id: postV2AssistantConversationContextHistory
+    intent: Enable or disable conversation context history
+    question: How do I keep or drop the context history of assistant conversations?
+  - id: postV2AssistantVersion
+    intent: Create a new assistant version
+    question: How do I create a new version of the assistant?
+  - id: getV2AssistantConversationInterfaceState
+    intent: Get the assistant conversation interface state
+    question: Is the assistant conversation interface enabled?
+  - id: postV2AssistantGetConversationDetails
+    intent: Get details of an assistant conversation
+    question: How do I see the details of one assistant conversation?
+  - id: postV2AssistantGetConversations
+    intent: List assistant conversations
+    question: Which conversations has the assistant had?
+  phrasing_ops: 9
   slug: graphiant-assistant-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Assurance API from Graphiant — 35 operation(s) for assurance.
   name: Graphiant Assurance API
+  phrasing_intents:
+  - id: postV2AssuranceCreateAiAdoptionApproveEntry
+    intent: Approve an AI adoption entry
+    question: How do I approve an application's AI adoption in assurance?
+  - id: postV2AssuranceCreateclassifiedapplication
+    intent: Classify an application for assurance
+    question: How do I classify an application by IP, port and protocol for assurance?
+  - id: postV2AssuranceCreateDnsproxyEntry
+    intent: Create a DNS proxy entry
+    question: How do I add a DNS proxy entry for assurance?
+  - id: postV2AssuranceCreateUserReport
+    intent: Create a user report
+    question: How do I generate a user report with a name and time period?
+  - id: deleteV2AssuranceDeleteAiAdoptionApproveEntry
+    intent: Delete AI adoption approval entries
+    question: How do I remove approved AI adoption entries?
+  - id: deleteV2AssuranceDeleteclassifiedapplication
+    intent: Delete classified application entries
+    question: How do I remove classified application entries?
+  - id: deleteV2AssuranceDeleteDnsproxyEntry
+    intent: Delete DNS proxy entries
+    question: How do I remove DNS proxy entries?
+  - id: deleteV2AssuranceDeleteUserReport
+    intent: Delete a user report
+    question: How do I delete a user report?
+  phrasing_ops: 35
   slug: graphiant-assurance-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Audit API from Graphiant — 2 operation(s) for audit.
   name: Graphiant Audit API
+  phrasing_intents:
+  - id: postV1AuditLogs
+    intent: Create audit logs (v1)
+    question: How do I write audit log entries with the v1 audit API?
+  - id: postV2AuditLogs
+    intent: Request audit logs for a time range
+    question: Can I pull audit logs for a specific time window?
+  phrasing_ops: 2
   slug: graphiant-audit-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   conformant_ops: 1
   description: The Auth API from Graphiant — 13 operation(s) for auth.
   name: Graphiant Auth API
+  phrasing_intents:
+  - id: putV1Auth
+    intent: Configure the enterprise SAML identity provider
+    question: How do I set up SAML single sign-on for my enterprise?
+  - id: deleteV1Auth
+    intent: Remove the enterprise SAML configuration
+    question: How do I turn off SAML single sign-on for my enterprise?
+  - id: getV1Auth
+    intent: Get the enterprise SAML configuration
+    question: What SAML identity provider is configured for my enterprise?
+  - id: patchV1Auth
+    intent: Rotate the enterprise SAML certificates
+    question: How do I rotate the SAML certificate used by my enterprise?
+  - id: patchV1AuthMfa
+    intent: Enroll the tenant in multi-factor authentication
+    question: How do I enroll my enterprise tenant in SMS or Google Authenticator MFA?
+  - id: deleteV1AuthMfa
+    intent: Remove MFA enrollment for the tenant
+    question: How do I remove MFA enrollment for my entire tenant?
+  - id: postV1AuthMfa
+    intent: Enroll a user in multi-factor authentication
+    question: How do I enroll a user in multi-factor authentication with a code?
+  - id: getV1AuthMfaTypes
+    intent: List allowed MFA types for the enterprise
+    question: Which multi-factor authentication types does my enterprise policy allow?
+  phrasing_ops: 19
   slug: graphiant-auth-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Backbone Health API from Graphiant — 6 operation(s) for backbone health.
   name: Graphiant Backbone Health API
+  phrasing_intents:
+  - id: postV1BackboneHealthDeviceByDeviceId
+    intent: Get a device's backbone health
+    question: How do I see backbone health for one device?
+  - id: getV1BackboneHealthEtWanMatrix
+    intent: Get the ET WAN matrix
+    question: What does the ET WAN matrix show?
+  - id: getV1BackboneHealthEtetSlaMatrix
+    intent: Get the ET-ET SLA matrix
+    question: What is the ET-ET SLA matrix?
+  - id: getV1BackboneHealthFilter
+    intent: Get the backbone health filter
+    question: What filter does backbone health use?
+  - id: postV1BackboneHealthOverview
+    intent: Get a backbone health overview
+    question: How do I get an overview of backbone health?
+  - id: postV1BackboneHealthTopDevicesByAlerts
+    intent: List devices with most alerts
+    question: Which devices have the most alerts?
+  phrasing_ops: 6
   slug: graphiant-backbone-health-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Bwtracker API from Graphiant — 19 operation(s) for bwtracker.
   name: Graphiant Bwtracker API
+  phrasing_intents:
+  - id: postV1BwtrackerEnterpriseCsv
+    intent: Download enterprise bandwidth tracker CSV
+    question: Can I export enterprise bandwidth usage as a CSV file?
+  - id: postV1BwtrackerEnterpriseDetails
+    intent: Get enterprise bandwidth tracker details
+    question: Where can I see detailed enterprise bandwidth usage?
+  - id: postV1BwtrackerEnterpriseSummary
+    intent: Summarize enterprise bandwidth tracker
+    question: Can I get a summary of enterprise bandwidth usage?
+  - id: postV1BwtrackerRegionEdgeChart
+    intent: Create a region edge bandwidth chart
+    question: Can I chart bandwidth usage across edges in a region?
+  - id: postV1BwtrackerRegionEdgeCsv
+    intent: Download region edge bandwidth CSV
+    question: Can I export bandwidth usage per edge in a region as CSV?
+  - id: postV1BwtrackerRegionEdgeDetails
+    intent: Get region edge bandwidth details
+    question: Where can I see per-edge bandwidth usage in a region?
+  - id: postV1BwtrackerRegionEdgeSummary
+    intent: Summarize region edge bandwidth
+    question: Can I get a summary of bandwidth usage across edges in a region?
+  - id: postV1BwtrackerRegionGatewayChart
+    intent: Create a region gateway bandwidth chart
+    question: Can I chart bandwidth usage across gateways in a region?
+  phrasing_ops: 19
   slug: graphiant-bwtracker-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Childalertlist API from Graphiant — 1 operation(s) for childalertlist.
   name: Graphiant Childalertlist API
+  phrasing_intents:
+  - id: postV2Childalertlist
+    intent: Add a child alert to an alert list
+    question: How do I add a child alert to an existing alert list?
+  phrasing_ops: 1
   slug: graphiant-childalertlist-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Data Assurance API from Graphiant — 4 operation(s) for data assurance.
   name: Graphiant Data Assurance API
+  phrasing_intents:
+  - id: postV1DataAssuranceAssurancesGlobal
+    intent: Create a data assurance assurance
+    question: How do I configure a new data assurance assurance for my enterprise?
+  - id: getV1DataAssuranceAssurancesGlobal
+    intent: List data assurance assurances
+    question: Which data assurance assurances are configured under my enterprise?
+  - id: deleteV1DataAssuranceAssurancesGlobalById
+    intent: Delete a data assurance assurance
+    question: How do I remove a data assurance assurance from my enterprise?
+  - id: getV1DataAssuranceAssurancesGlobalById
+    intent: Get a data assurance assurance
+    question: What config does a specific data assurance assurance have?
+  - id: putV1DataAssuranceAssurancesGlobalById
+    intent: Replace a data assurance assurance
+    question: How do I overwrite an existing data assurance assurance?
+  - id: getV1DataAssuranceAssurancesApplicationsByBucketAppName
+    intent: Get data assurance assurances for an app
+    question: Which data assurance assurances apply to a particular app?
+  - id: getV1DataAssuranceFlexAlgos
+    intent: List data assurance flex algos
+    question: What configurable flex algorithms exist for data assurance?
+  phrasing_ops: 7
   slug: graphiant-data-assurance-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Device API from Graphiant — 28 operation(s) for device.
   name: Graphiant Device API
+  phrasing_intents:
+  - id: postV1DeviceSnapshot
+    intent: Create a device snapshot
+    question: How do I take a snapshot of a device's state?
+  - id: getV1DeviceSnapshot
+    intent: Get a device snapshot by ID
+    question: How do I fetch a device snapshot when I know its snapshot ID?
+  - id: putV1DeviceSnapshot
+    intent: Replace a device snapshot
+    question: How do I overwrite an existing device snapshot with a new one?
+  - id: deleteV1DeviceSnapshotBySnapshotId
+    intent: Delete a device snapshot
+    question: How do I delete a device snapshot I no longer need?
+  - id: getV1DeviceSnapshotByDeviceId
+    intent: List a device's snapshots
+    question: What snapshots exist for a given device?
+  - id: getV1DeviceRoutingBgpNbrsCounters
+    intent: Get BGP neighbor counters for an address
+    question: How many BGP neighbor counters are received and sent for a peer?
+  - id: getV1DeviceRoutingBgpNbrsDetails
+    intent: Get BGP neighbor details for an address
+    question: What are the details of a BGP neighbor for a given address?
+  - id: getV1DeviceRoutingBgpNbrid
+    intent: Get BGP neighbor IDs for a VRF
+    question: Which BGP neighbor IDs exist for a VRF on a device?
+  phrasing_ops: 30
   slug: graphiant-device-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Device Status API from Graphiant — 2 operation(s) for device status.
   name: Graphiant Device Status API
+  phrasing_intents:
+  - id: postV1DeviceStatusHistory
+    intent: Record device status history
+    question: How do I log a device's status history for later reporting?
+  - id: postV1DeviceStatus
+    intent: Report a device's current status
+    question: How do I report a device's current status to Graphiant?
+  phrasing_ops: 2
   slug: graphiant-device-status-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Devices API from Graphiant — 40 operation(s) for devices.
   name: Graphiant Devices API
+  phrasing_intents:
+  - id: getV1DevicesByDeviceIdJobsByJobId
+    intent: Check a device job's status
+    question: Has the job I queued on a device finished?
+  - id: deleteV1DevicesByDeviceIdDraft
+    intent: Delete a device's draft configuration
+    question: How do I discard the draft configuration on a device?
+  - id: getV1DevicesByDeviceIdDraft
+    intent: Get a device's draft configuration
+    question: What draft configuration is saved on a device?
+  - id: postV1DevicesByDeviceIdDraft
+    intent: Save a draft configuration on a device
+    question: How do I save a draft configuration on a device?
+  - id: postV1DevicesSessionStatus
+    intent: Get BGP session states for devices
+    question: Are BGP sessions up on my devices?
+  - id: getV1DevicesByDeviceIdCandidateCircuits
+    intent: List candidate circuits for a device
+    question: Which circuits are candidates for a device?
+  - id: getV1DevicesByDeviceIdVrfProtocols
+    intent: Get VRF routing protocols
+    question: Which routing protocols are configured on a VRF?
+  - id: getV1DevicesByDeviceIdConnectivity
+    intent: Get a device's connectivity graph
+    question: What does the connectivity graph look like for a device?
+  phrasing_ops: 45
   slug: graphiant-devices-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Devices Summary API from Graphiant — 1 operation(s) for devices summary.
   name: Graphiant Devices Summary API
+  phrasing_intents:
+  - id: getV1DevicesSummary
+    intent: Get a summary of devices in an enterprise
+    question: How many devices does my enterprise have, and what state are they in?
+  phrasing_ops: 1
   slug: graphiant-devices-summary-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Diagnostic API from Graphiant — 21 operation(s) for diagnostic.
   name: Graphiant Diagnostic API
+  phrasing_intents:
+  - id: putV1DiagnosticClearArpByDeviceId
+    intent: Clear ARP entries on a device
+    question: How do I clear the ARP table on a device?
+  - id: postV1DiagnosticArchiveCreateByDeviceId
+    intent: Create a device debug archive
+    question: How do I generate a debug archive for a device?
+  - id: deleteV1DiagnosticArchiveDeleteByArchiveId
+    intent: Delete a device debug archive
+    question: How do I delete a device debug archive?
+  - id: putV1DiagnosticArchiveEditByArchiveId
+    intent: Edit a device debug archive
+    question: How do I change the description of an existing device archive?
+  - id: getV1DiagnosticGnmiPing
+    intent: Ping a device over gNMI
+    question: How do I ping a device using gNMI?
+  - id: getV1DiagnosticArchivesByDeviceId
+    intent: List a device's debug archives
+    question: What debug archives exist for a device?
+  - id: getV1DiagnosticOtpByDeviceId
+    intent: Get a one-time passcode for a device
+    question: How do I get a one-time passcode to access a device?
+  - id: getV1DiagnosticPacketcaptureByPcapId
+    intent: Get a packet capture
+    question: How do I download a packet capture?
+  phrasing_ops: 21
   slug: graphiant-diagnostic-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Edges Hardware API from Graphiant — 2 operation(s) for edges hardware.
   name: Graphiant Edges Hardware API
+  phrasing_intents:
+  - id: getV1EdgesHardwareAssigned
+    intent: List assigned edge hardware
+    question: Which edge hardware devices are assigned to my enterprise?
+  - id: getV1EdgesHardwareUnassigned
+    intent: List unassigned edge hardware
+    question: What edge hardware devices are still unassigned?
+  phrasing_ops: 2
   slug: graphiant-edges-hardware-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Edges Summary API from Graphiant — 1 operation(s) for edges summary.
   name: Graphiant Edges Summary API
+  phrasing_intents:
+  - id: getV1EdgesSummary
+    intent: Get a summary of edges
+    question: Can I get a summary of edges for an enterprise?
+  - id: postV1EdgesSummary
+    intent: Create an edges summary
+    question: How do I create an edges summary?
+  phrasing_ops: 2
   slug: graphiant-edges-summary-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Enterprise API from Graphiant — 4 operation(s) for enterprise.
   name: Graphiant Enterprise API
+  phrasing_intents:
+  - id: getV1EnterpriseSnapshot
+    intent: Get every device snapshot in the enterprise
+    question: How do I see the latest snapshot of every device in my enterprise?
+  - id: getV1EnterpriseAllocation
+    intent: Get the enterprise's monthly allocation
+    question: How many credits are allocated to my enterprise for a given month?
+  - id: getV1EnterpriseConfiguration
+    intent: Get enterprise device configuration
+    question: What enterprise-level device configuration is in place?
+  - id: putV1EnterpriseConfiguration
+    intent: Replace the enterprise device configuration
+    question: How do I change the enterprise device configuration?
+  - id: putV1EnterpriseContract
+    intent: Replace the enterprise contract
+    question: How do I change my enterprise to a new monthly or term contract?
+  phrasing_ops: 5
   slug: graphiant-enterprise-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Enterprises API from Graphiant — 6 operation(s) for enterprises.
   name: Graphiant Enterprises API
+  phrasing_intents:
+  - id: postV1EnterprisesEula
+    intent: Accept the enterprise EULA
+    question: How do I accept the end user license agreement for my enterprise?
+  - id: putV1Enterprises
+    intent: Create an enterprise
+    question: How do I create a new enterprise with a company name and contract?
+  - id: getV1Enterprises
+    intent: Get enterprise details
+    question: What are the details of my enterprise?
+  - id: patchV1Enterprises
+    intent: Update an enterprise
+    question: How do I change the credit limit or contract on an existing enterprise?
+  - id: deleteV1EnterprisesByEnterpriseId
+    intent: Delete an enterprise
+    question: How do I delete an enterprise I manage?
+  - id: getV1EnterprisesByEnterpriseIdAdmin
+    intent: Get an enterprise's admin account
+    question: Who is the admin user for my enterprise?
+  - id: getV1EnterprisesManaged
+    intent: List managed enterprises
+    question: Which enterprises are managed by my tenant?
+  - id: getV1EnterprisesByEnterpriseIdDeviceStatus
+    intent: Check an enterprise's device status
+    question: Are the devices in my enterprise enrolled and compliant?
+  phrasing_ops: 8
   slug: graphiant-enterprises-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Extranet API from Graphiant — 33 operation(s) for extranet.
   name: Graphiant Extranet API
+  phrasing_intents:
+  - id: postV2ExtranetSitesConsumptionOverview
+    intent: Get extranet sites consumption overview
+    question: How much extranet bandwidth did each site consume over a time window?
+  - id: postV2ExtranetServiceOvertimeConsumption
+    intent: Get extranet service cumulative consumption
+    question: What is the cumulative extranet usage of a service over a time window?
+  - id: postV2ExtranetSitesUsage
+    intent: Get extranet sites usage stats
+    question: How much extranet usage did each site report?
+  - id: postV2ExtranetConsumersUsageTop
+    intent: Get top consumers of an extranet service
+    question: Which consumers used the most extranet bandwidth?
+  - id: postV2ExtranetLanSegmentsUsageTop
+    intent: Get top LAN segment usage
+    question: Which LAN segments used the most extranet bandwidth?
+  - id: postV1ExtranetSitesUsageTop
+    intent: Get top sites usage for an extranet service
+    question: Which sites used the most extranet bandwidth?
+  - id: postV2ExtranetTotalUsage
+    intent: Get extranet service total usage
+    question: What is the total extranet usage of a service?
+  - id: postV1ExtranetB2bMatchesByMatchIdConsumerCheck
+    intent: Check a consumer's extranet configuration
+    question: Is a consumer's extranet configuration valid?
+  phrasing_ops: 39
   slug: graphiant-extranet-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Extranet B2b Monitoring API from Graphiant — 6 operation(s) for extranet b2b monitoring.
   name: Graphiant Extranet B2b Monitoring API
+  phrasing_intents:
+  - id: postV1ExtranetB2bMonitoringPeeringServiceConsumptionOverview
+    intent: Get peering service consumption overview
+    question: How much peering service has a B2B customer consumed over a time window?
+  - id: postV1ExtranetB2bMonitoringPeeringServiceBandwidthUsage
+    intent: Get peering service bandwidth usage
+    question: How much bandwidth has a B2B peering service used?
+  - id: postV1ExtranetB2bMonitoringPeeringServiceServiceOvertimeConsumption
+    intent: Get peering service overtime consumption
+    question: How much peering service did a customer use beyond their subscription?
+  - id: postV1ExtranetB2bMonitoringPeeringServiceConsumersUsageTop
+    intent: List top peering consumers
+    question: Which B2B customers use the most peering service?
+  - id: postV1ExtranetB2bMonitoringPeeringServiceServiceCustomerList
+    intent: List customers of a peering service
+    question: Which customers are using a B2B peering service?
+  - id: postV1ExtranetB2bMonitoringPeeringServiceServiceHealth
+    intent: Check peering service health
+    question: Is a B2B peering service up and reachable?
+  phrasing_ops: 6
   slug: graphiant-extranet-b2b-monitoring-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Extranets API from Graphiant — 6 operation(s) for extranets.
   name: Graphiant Extranets API
+  phrasing_intents:
+  - id: postV1ExtranetsByIdApply
+    intent: Apply a policy to an extranet
+    question: How do I apply a policy to an existing extranet?
+  - id: postV1Extranets
+    intent: Create an extranet
+    question: How do I create a new extranet?
+  - id: getV1Extranets
+    intent: List extranets
+    question: Which extranets exist in my account?
+  - id: deleteV1ExtranetsById
+    intent: Delete an extranet
+    question: How do I delete an extranet?
+  - id: getV1ExtranetsById
+    intent: Get an extranet
+    question: What policy does a particular extranet have?
+  - id: putV1ExtranetsById
+    intent: Replace an extranet's policy
+    question: How do I replace the policy on an existing extranet?
+  - id: postV1ExtranetsSourceSegments
+    intent: Create extranet source segments
+    question: How do I create source segments for an extranet?
+  - id: getV1ExtranetsByIdStatus
+    intent: Get an extranet's status
+    question: Is an extranet active?
+  phrasing_ops: 9
   slug: graphiant-extranets-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Extranets B2b API from Graphiant — 13 operation(s) for extranets b2b.
   name: Graphiant Extranets B2b API
+  phrasing_intents:
+  - id: postV1ExtranetsB2bByIdCustomer
+    intent: Invite a customer to an extranet application
+    question: How do I invite a customer to an extranet application I manage?
+  - id: postV1ExtranetsB2bConsumer
+    intent: Create a B2B extranet consumer
+    question: How do I create a new B2B extranet consumer?
+  - id: postV1ExtranetsB2b
+    intent: Create a B2B extranet producer
+    question: How do I create a new B2B extranet producer?
+  - id: deleteV1ExtranetsB2bConsumerById
+    intent: Delete a B2B extranet consumer
+    question: How do I remove a B2B extranet consumer?
+  - id: getV1ExtranetsB2bConsumerById
+    intent: Get a B2B extranet consumer
+    question: What details are stored for a B2B extranet consumer?
+  - id: deleteV1ExtranetsB2bCustomerById
+    intent: Delete a B2B extranet customer
+    question: How do I remove a customer from an extranet application?
+  - id: deleteV1ExtranetsB2bById
+    intent: Delete a B2B extranet producer
+    question: How do I delete a B2B extranet producer?
+  - id: putV1ExtranetsB2bById
+    intent: Update a B2B extranet producer
+    question: How do I change the policy of an existing extranet producer?
+  phrasing_ops: 15
   slug: graphiant-extranets-b2b-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Extranets B2b General API from Graphiant — 2 operation(s) for extranets b2b general.
   name: Graphiant Extranets B2b General API
+  phrasing_intents:
+  - id: getV1ExtranetsB2bGeneralCustomersSummary
+    intent: Summarize B2B extranet customers
+    question: How many B2B extranet customers do we have?
+  - id: getV1ExtranetsB2bGeneralServicesSummary
+    intent: Summarize B2B extranet services
+    question: Which B2B extranet services are available?
+  phrasing_ops: 2
   slug: graphiant-extranets-b2b-general-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Extranets B2b Peering API from Graphiant — 13 operation(s) for extranets b2b peering.
   name: Graphiant Extranets B2b Peering API
+  phrasing_intents:
+  - id: postV1ExtranetsB2bPeeringMatchServiceToCustomer
+    intent: Match a B2B extranet service to a customer
+    question: How do I connect a B2B extranet service to a customer?
+  - id: postV1ExtranetsB2bPeeringConsumerByMatchId
+    intent: Create a B2B extranet peering consumer
+    question: How do I set up a customer as a peering consumer of a service?
+  - id: postV1ExtranetsB2bPeeringCustomer
+    intent: Create a B2B extranet peering service customer
+    question: How do I add a new customer to B2B extranet peering?
+  - id: postV1ExtranetsB2bPeeringProducer
+    intent: Create a B2B extranet peering service producer
+    question: How do I publish a B2B extranet service for peering?
+  - id: deleteV1ExtranetsB2bPeeringMatchServiceToCustomerById
+    intent: Unsubscribe a customer from a B2B extranet service
+    question: How do I disconnect a customer from a B2B extranet service?
+  - id: getV1ExtranetsB2bPeeringMatchServiceToCustomerById
+    intent: Get a service-to-customer B2B extranet match
+    question: What does a customer's service-to-customer match look like?
+  - id: deleteV1ExtranetsB2bPeeringCustomerById
+    intent: Delete a B2B extranet peering service customer
+    question: How do I remove a customer from B2B extranet peering?
+  - id: getV1ExtranetsB2bPeeringCustomerById
+    intent: Get a B2B extranet peering service customer
+    question: What details are stored for a B2B extranet customer?
+  phrasing_ops: 15
   slug: graphiant-extranets-b2b-peering-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Extranets Monitoring API from Graphiant — 4 operation(s) for extranets monitoring.
   name: Graphiant Extranets Monitoring API
+  phrasing_intents:
+  - id: postV2ExtranetsMonitoringConsumers
+    intent: List extranets monitoring consumers
+    question: Which consumers are set up to monitor extranets for my B2B service?
+  - id: getV1ExtranetsMonitoringLanSegments
+    intent: List LAN segments of an extranet
+    question: Which LAN segments are part of an extranet?
+  - id: getV1ExtranetsMonitoringNatUsage
+    intent: Get NAT usage for an extranet
+    question: How much NAT address usage does an extranet have?
+  - id: postV1ExtranetsMonitoringTrafficSecurityPolicy
+    intent: Get traffic and security policy lists
+    question: Where do I find the traffic and security policy lists for an extranet?
+  phrasing_ops: 4
   slug: graphiant-extranets-monitoring-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Flows API from Graphiant — 2 operation(s) for flows.
   name: Graphiant Flows API
+  phrasing_intents:
+  - id: postV1FlowsFlowTable
+    intent: Get the flow table for an app on a device
+    question: How do I see the flow table for an app on a device?
+  - id: postV1FlowsTopology
+    intent: Get the flow topology for a device
+    question: How do I see the node and circuit topology for a device?
+  phrasing_ops: 2
   slug: graphiant-flows-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Gateways API from Graphiant — 8 operation(s) for gateways.
   name: Graphiant Gateways API
+  phrasing_intents:
+  - id: postV1Gateways
+    intent: Create gateways
+    question: How do I add new gateways to my account?
+  - id: deleteV1Gateways
+    intent: Delete gateways
+    question: How do I remove gateways from my account?
+  - id: putV1Gateways
+    intent: Replace the gateways configuration
+    question: How do I overwrite the entire gateways configuration?
+  - id: getV1GatewaysByIdDetails
+    intent: Get a gateway's details
+    question: What details are stored for one gateway?
+  - id: getV1GatewaysRegions
+    intent: List gateway regions
+    question: Which regions support gateways?
+  - id: getV1GatewaysSummary
+    intent: Summarize gateways
+    question: How many gateways do I have, and what state are they in?
+  - id: getV1GatewaysGuestConsumerByMatchId
+    intent: Get a guest consumer's VPN info
+    question: How do I find the Site to Site VPN details for a guest consumer?
+  - id: getV1GatewaysIpsecRegionsByRegionIdVrfsByVrfIdInsideSubnet
+    intent: Get an IPSec gateway's overlay subnet
+    question: What IPv4 or IPv6 overlay subnet does an IPSec gateway use?
+  phrasing_ops: 10
   slug: graphiant-gateways-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Global API from Graphiant — 43 operation(s) for global.
   name: Graphiant Global API
+  phrasing_intents:
+  - id: patchV1GlobalConfig
+    intent: Update enterprise global configuration
+    question: How do I change the enterprise-wide IPFIX exporters or NTP servers?
+  - id: postV1GlobalAppsAppLists
+    intent: Create an enterprise app list
+    question: How do I create a new app list for my enterprise?
+  - id: getV1GlobalAppsAppLists
+    intent: List global app lists for the enterprise
+    question: Which global app lists are configured for my enterprise?
+  - id: postV1GlobalAppsCustom
+    intent: Create an enterprise custom app
+    question: How do I add a custom app to my enterprise?
+  - id: getV1GlobalAppsCustom
+    intent: List enterprise custom apps
+    question: Which custom apps are mapped for my enterprise?
+  - id: postV1GlobalContentFilters
+    intent: Create an enterprise content filter
+    question: How do I configure a new content filter for my enterprise?
+  - id: getV1GlobalContentFilters
+    intent: List enterprise content filters
+    question: What content filters are configured for my enterprise?
+  - id: postV1GlobalLanSegments
+    intent: Create an enterprise LAN segment
+    question: How do I create a new LAN segment for my enterprise?
+  phrasing_ops: 56
   slug: graphiant-global-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Groups API from Graphiant — 9 operation(s) for groups.
   name: Graphiant Groups API
+  phrasing_intents:
+  - id: postV1GroupsByIdEnterprises
+    intent: Add enterprises to a group
+    question: How do I let a group access members of other enterprises?
+  - id: postV1GroupsByIdMembers
+    intent: Add users to a group
+    question: How do I add several users to a group at once?
+  - id: getV1GroupsByIdMembers
+    intent: List a group's members
+    question: Who are the members of a particular group?
+  - id: putV1Groups
+    intent: Create a group with permissions
+    question: How do I create a new group and set its permissions?
+  - id: getV1Groups
+    intent: List all groups
+    question: What groups exist in my enterprise?
+  - id: deleteV1GroupsById
+    intent: Delete a group and its associations
+    question: How do I delete a group and remove all its member associations?
+  - id: patchV1GroupsById
+    intent: Update a group's details
+    question: How do I change a group's name or description?
+  - id: deleteV1GroupsByIdEnterprisesByEnterpriseId
+    intent: Remove a group's enterprise association
+    question: How do I revoke a group's access to one enterprise?
+  phrasing_ops: 12
   slug: graphiant-groups-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Integration API from Graphiant — 4 operation(s) for integration.
   name: Graphiant Integration API
+  phrasing_intents:
+  - id: postV2Integration
+    intent: Create an integration
+    question: How do I set up a new integration for my enterprise?
+  - id: deleteV2IntegrationByIntegrationId
+    intent: Delete an integration
+    question: How do I remove an integration?
+  - id: putV2IntegrationByIntegrationId
+    intent: Replace an integration
+    question: How do I update an existing integration?
+  - id: getV2IntegrationGetallByEnterpriseId
+    intent: List an enterprise's integrations
+    question: Which integrations are set up for my enterprise?
+  - id: getV2IntegrationTestByEnterpriseIdByIntegrationId
+    intent: Test an integration
+    question: How do I test a specific integration?
+  phrasing_ops: 5
   slug: graphiant-integration-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Invitation API from Graphiant — 1 operation(s) for invitation.
   name: Graphiant Invitation API
+  phrasing_intents:
+  - id: postV1InvitationEmail
+    intent: Send an invitation email for a B2B connection
+    question: How do I invite a customer to connect to my B2B data exchange service?
+  phrasing_ops: 1
   slug: graphiant-invitation-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Lan Segments API from Graphiant — 2 operation(s) for lan segments.
   name: Graphiant Lan Segments API
+  phrasing_intents:
+  - id: getV1LanSegmentsInterfacesPublic
+    intent: List public-facing LAN segment interfaces
+    question: Which interfaces on a device have globally routable IPv4 addresses?
+  - id: getV1LanSegments
+    intent: List LAN segments for an enterprise
+    question: What LAN segments exist in my enterprise?
+  phrasing_ops: 2
   slug: graphiant-lan-segments-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Lldp API from Graphiant — 3 operation(s) for lldp.
   name: Graphiant Lldp API
+  phrasing_intents:
+  - id: getV1LldpByInterfaceIdNeighbors
+    intent: List LLDP neighbors on an interface
+    question: Which neighboring devices are reporting LLDP on a given interface?
+  - id: getV1LldpByInterfaceIdSummary
+    intent: Summarize LLDP neighbors on an interface
+    question: How many LLDP neighbors does an interface have?
+  - id: getV1LldpByInterfaceIdVendors
+    intent: List LLDP vendors seen on an interface
+    question: Which vendor types have LLDP packets been seen from on an interface?
+  phrasing_ops: 3
   slug: graphiant-lldp-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Logs API from Graphiant — 1 operation(s) for logs.
   name: Graphiant Logs API
+  phrasing_intents:
+  - id: postV1Logs
+    intent: Create log entries
+    question: How do I send log entries to Graphiant?
+  phrasing_ops: 1
   slug: graphiant-logs-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Monitoring API from Graphiant — 23 operation(s) for monitoring.
   name: Graphiant Monitoring API
+  phrasing_intents:
+  - id: postV2MonitoringBfd
+    intent: Monitor BFD sessions on a device
+    question: How do I monitor BFD sessions on a device?
+  - id: postV2MonitoringBgp
+    intent: Monitor BGP sessions on a device
+    question: How do I monitor BGP sessions on a device?
+  - id: postV2MonitoringCircuitsBandwidth
+    intent: Monitor circuit bandwidth utilization
+    question: How do I monitor bandwidth utilization on a circuit?
+  - id: postV2MonitoringCircuitsSummary
+    intent: Summarize circuit utilization for a device
+    question: How do I get a summary of circuit utilization for a device?
+  - id: postV2MonitoringCircuitsUtilization
+    intent: Monitor circuit utilization on a device
+    question: How do I monitor utilization of circuits on a device?
+  - id: getV2MonitoringExtranetServiceStatusDetails
+    intent: Get per-site reachability for an extranet service
+    question: Which sites can reach the server IPs of an extranet service?
+  - id: getV2MonitoringExtranetServiceStatus
+    intent: Get reachability of an extranet service's server IPs
+    question: Is the extranet service reachable from all provider sites?
+  - id: postV2MonitoringExtranetLogDetails
+    intent: Get connectivity logs for an extranet service
+    question: How do I get connectivity logs showing when an extranet service was lost or regained?
+  phrasing_ops: 23
   slug: graphiant-monitoring-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Msp API from Graphiant — 1 operation(s) for msp.
   name: Graphiant Msp API
+  phrasing_intents:
+  - id: getV1MspManagedEnterpriseContractInfo
+    intent: Get MSP managed enterprise contract info
+    question: What contract and credit allocation does my managed enterprise have for a given month?
+  phrasing_ops: 1
   slug: graphiant-msp-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Nat API from Graphiant — 2 operation(s) for nat.
   name: Graphiant Nat API
+  phrasing_intents:
+  - id: getV1NatEntriesByDeviceId
+    intent: List a device's NAT entries
+    question: Which NAT port mappings does a device have?
+  - id: getV1NatUtilizationByDeviceId
+    intent: Get a device's NAT usage
+    question: How much NAT capacity is a device using?
+  phrasing_ops: 2
   slug: graphiant-nat-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Notification API from Graphiant — 4 operation(s) for notification.
   name: Graphiant Notification API
+  phrasing_intents:
+  - id: postV2NotificationCreate
+    intent: Create a notification
+    question: How do I create a new notification for a rule?
+  - id: postV2NotificationDelete
+    intent: Delete notifications
+    question: How do I delete notifications by ID?
+  - id: postV2NotificationEnabledisable
+    intent: Enable or disable notifications
+    question: How do I turn notifications on or off?
+  - id: postV2NotificationUpdate
+    intent: Update notifications
+    question: How do I update an existing notification?
+  phrasing_ops: 4
   slug: graphiant-notification-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Notificationmutelist API from Graphiant — 4 operation(s) for notificationmutelist.
   name: Graphiant Notificationmutelist API
+  phrasing_intents:
+  - id: postV2NotificationmutelistCreate
+    intent: Mute notifications for an alert
+    question: How do I stop notifications for a specific alert?
+  - id: deleteV2NotificationmutelistDeletebyalertidByAlertId
+    intent: Unmute notifications for an alert
+    question: How do I turn notifications back on for an alert?
+  - id: deleteV2NotificationmutelistDeletebyentityidByEntityId
+    intent: Unmute notifications for all alerts of an entity
+    question: How do I unmute every alert for a single entity?
+  - id: getV2NotificationmutelistByRuleId
+    intent: Get a notification mute rule
+    question: What alert and entity does a mute rule cover?
+  phrasing_ops: 4
   slug: graphiant-notificationmutelist-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Onboarding API from Graphiant — 1 operation(s) for onboarding.
   name: Graphiant Onboarding API
+  phrasing_intents:
+  - id: postV1OnboardingCloudinit
+    intent: Create an onboarding cloudinit token
+    question: How do I generate a new onboarding cloudinit token?
+  - id: deleteV1OnboardingCloudinit
+    intent: Delete the onboarding cloudinit token
+    question: How do I remove my onboarding cloudinit token?
+  - id: getV1OnboardingCloudinit
+    intent: List onboarding cloudinit tokens
+    question: Which onboarding cloudinit tokens exist for my account?
+  phrasing_ops: 3
   slug: graphiant-onboarding-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Parentalertlist API from Graphiant — 1 operation(s) for parentalertlist.
   name: Graphiant Parentalertlist API
+  phrasing_intents:
+  - id: postV2Parentalertlist
+    intent: Create a parent alert list
+    question: How do I create a parent alert list for a child?
+  phrasing_ops: 1
   slug: graphiant-parentalertlist-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Policy API from Graphiant — 6 operation(s) for policy.
   name: Graphiant Policy API
+  phrasing_intents:
+  - id: postV1PolicyRouteTagSets
+    intent: Create a route tag set
+    question: How do I create a new route tag set scoped to my enterprise?
+  - id: deleteV1PolicyRouteTagSetsById
+    intent: Delete a route tag set
+    question: How do I delete a route tag set?
+  - id: getV1PolicyApplications
+    intent: List built-in DPI applications
+    question: Which built-in DPI applications are available for policy?
+  - id: getV1PolicyRouteTagSetsTagDetail
+    intent: Get route tag summary for the enterprise
+    question: What route tags exist across the enterprise?
+  - id: getV1PolicyRouteTagSetsTags
+    intent: List route tags for the enterprise
+    question: Which route tags are defined for my enterprise?
+  - id: getV1PolicyRouteTagSetsTagsSummary
+    intent: Summarize route tags for the enterprise
+    question: How many route tags does the enterprise have?
+  phrasing_ops: 6
   slug: graphiant-policy-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Presharedkey API from Graphiant — 1 operation(s) for presharedkey.
   name: Graphiant Presharedkey API
+  phrasing_intents:
+  - id: getV1Presharedkey
+    intent: Get the preshared key
+    question: What preshared key does Graphiant use for TLS?
+  phrasing_ops: 1
   slug: graphiant-presharedkey-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Pvif API from Graphiant — 4 operation(s) for pvif.
   name: Graphiant Pvif API
+  phrasing_intents:
+  - id: postV1Pvif
+    intent: Create a Public VIF service
+    question: How do I create a Public VIF service for my gateway appliances?
+  - id: deleteV1PvifById
+    intent: Delete a Public VIF service
+    question: How do I delete a Public VIF service?
+  - id: putV1PvifById
+    intent: Replace a Public VIF service
+    question: Can I replace the configuration of an existing Public VIF service?
+  - id: getV1PvifByIdDetails
+    intent: Get a Public VIF service
+    question: What LAN segments and BGP neighbors does a Public VIF service have?
+  - id: getV1PvifSummary
+    intent: List Public VIF services
+    question: Which Public VIF services exist in my account?
+  phrasing_ops: 5
   slug: graphiant-pvif-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Qos API from Graphiant — 1 operation(s) for qos.
   name: Graphiant Qos API
+  phrasing_intents:
+  - id: getV1QosCircuitProfiles
+    intent: List QoS circuit profiles
+    question: Which QoS profiles exist for my circuits?
+  phrasing_ops: 1
   slug: graphiant-qos-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Regions API from Graphiant — 2 operation(s) for regions.
   name: Graphiant Regions API
+  phrasing_intents:
+  - id: getV1RegionsByRegionIdGateways
+    intent: List gateways in a region for a storage provider
+    question: Which gateway appliances in a region have a LAN interface for a given storage provider?
+  - id: getV1Regions
+    intent: List regions used by the enterprise
+    question: What regions is my enterprise using?
+  phrasing_ops: 2
   slug: graphiant-regions-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Rule API from Graphiant — 1 operation(s) for rule.
   name: Graphiant Rule API
+  phrasing_intents:
+  - id: postV2RuleEnabledisable
+    intent: Enable or disable rules
+    question: How do I turn a set of rules on or off?
+  phrasing_ops: 1
   slug: graphiant-rule-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Rulelist API from Graphiant — 1 operation(s) for rulelist.
   name: Graphiant Rulelist API
+  phrasing_intents:
+  - id: postV2Rulelist
+    intent: Create a rulelist
+    question: How do I create a rulelist for my agent?
+  phrasing_ops: 1
   slug: graphiant-rulelist-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Search API from Graphiant — 1 operation(s) for search.
   name: Graphiant Search API
+  phrasing_intents:
+  - id: getV1Search
+    intent: Search the knowledge graph
+    question: How do I search the knowledge graph for a term?
+  phrasing_ops: 1
   slug: graphiant-search-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Site API from Graphiant — 4 operation(s) for site.
   name: Graphiant Site API
+  phrasing_intents:
+  - id: getV1SiteByIdDetailsInterfaces
+    intent: List a site's interfaces
+    question: Which interfaces does a site have, with loopback first?
+  - id: postV1SiteDetailsSitelists
+    intent: Get site list references for a site
+    question: What site list references exist for a site?
+  - id: postV2SiteBySiteIdTopology
+    intent: Get a site's topology
+    question: What is the topology of a site?
+  - id: postV2SiteBySiteIdLanSegments
+    intent: Count LAN segments in a site
+    question: How many LAN segments does a site have?
+  phrasing_ops: 4
   slug: graphiant-site-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Sites API from Graphiant — 6 operation(s) for sites.
   name: Graphiant Sites API
+  phrasing_intents:
+  - id: postV1Sites
+    intent: Create an enterprise site
+    question: How do I add a new enterprise site?
+  - id: getV1Sites
+    intent: List enterprise sites
+    question: Which enterprise sites do I have?
+  - id: deleteV1SitesBySiteId
+    intent: Delete an enterprise site
+    question: How do I delete an enterprise site?
+  - id: postV1SitesBySiteId
+    intent: Update a site
+    question: How do I update an existing enterprise site?
+  - id: getV1SitesBySiteIdCircuits
+    intent: List circuits at a site
+    question: What circuits are attached to a site?
+  - id: getV1SitesBySiteIdDevices
+    intent: List devices at a site
+    question: Which devices are at a site?
+  - id: getV1SitesDetails
+    intent: Get sites with aggregated values
+    question: Can I get each site's aggregated values and status?
+  - id: getV1SitesMapDetails
+    intent: Map sites to LAN segments
+    question: Which sites are touched by a LAN segment?
+  phrasing_ops: 8
   slug: graphiant-sites-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Software API from Graphiant — 9 operation(s) for software.
   name: Graphiant Software API
+  phrasing_intents:
+  - id: postV1SoftwareRollouts
+    intent: Create a software upgrade rollout
+    question: How do I create a new software rollout?
+  - id: getV1SoftwareRollouts
+    intent: List software upgrade rollouts
+    question: Which software upgrade rollouts are configured?
+  - id: putV1SoftwareRollouts
+    intent: Replace the software rollout configuration
+    question: How do I change the rollout config for an existing rollout?
+  - id: deleteV1SoftwareRolloutsById
+    intent: Delete a software rollout
+    question: How do I delete a software rollout?
+  - id: getV1SoftwareRolloutsById
+    intent: Get a software rollout
+    question: What are the details of one software rollout?
+  - id: getV1SoftwareAutoUpgradeDefault
+    intent: Get the default auto-upgrade profile
+    question: Which auto-upgrade profile is set as the default?
+  - id: putV1SoftwareAutoUpgradeDefault
+    intent: Set the default auto-upgrade profile
+    question: How do I change the default auto-upgrade profile?
+  - id: getV1SoftwareReleasesDownload
+    intent: Download a software release image
+    question: How do I download a GNOS image for a software version?
+  phrasing_ops: 13
   slug: graphiant-software-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Talkers API from Graphiant — 2 operation(s) for talkers.
   name: Graphiant Talkers API
+  phrasing_intents:
+  - id: postV1TalkersDeviceByDeviceIdTop
+    intent: Get top talkers for a device
+    question: Who are the most active talkers on a device?
+  - id: postV1TalkersSiteBySiteIdTop
+    intent: Get top talkers for a site
+    question: Which users talk the most on a site?
+  phrasing_ops: 2
   slug: graphiant-talkers-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Temp API from Graphiant — 1 operation(s) for temp.
   name: Graphiant Temp API
+  phrasing_intents:
+  - id: putV1TempPassword
+    intent: Generate temporary passwords for B2B access
+    question: How do I send temporary passwords to several customers at once?
+  phrasing_ops: 1
   slug: graphiant-temp-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Troubleshooting API from Graphiant — 6 operation(s) for troubleshooting.
   name: Graphiant Troubleshooting API
+  phrasing_intents:
+  - id: getV1TroubleshootingSiteConnectivityStatus
+    intent: Check site connectivity status
+    question: Is my site currently connected and responsive?
+  - id: postV1TroubleshootingDeviceByDeviceId
+    intent: Troubleshoot a device
+    question: How do I start troubleshooting a specific device?
+  - id: postV1TroubleshootingEnterprise
+    intent: Troubleshoot an enterprise
+    question: Can I troubleshoot an entire enterprise with a filter?
+  - id: getV1TroubleshootingFilter
+    intent: Get the troubleshooting filter
+    question: What filter is currently set for troubleshooting?
+  - id: getV1TroubleshootingSiteBySiteId
+    intent: Get a troubleshooting site
+    question: How do I look up troubleshooting details for one site?
+  - id: postV1TroubleshootingTopSitesByAlerts
+    intent: List top sites by alert count
+    question: Which sites have the most alerts right now?
+  phrasing_ops: 6
   slug: graphiant-troubleshooting-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Users API from Graphiant — 11 operation(s) for users.
   name: Graphiant Users API
+  phrasing_intents:
+  - id: patchV1UsersByEmailPassword
+    intent: Reset a user's password with a token
+    question: How do I set a new password for a user after they've requested a password reset?
+  - id: getV1UsersByEmailRecovery
+    intent: Send a password recovery email
+    question: How do I trigger a password reset email for a user?
+  - id: patchV1UsersByEmailVerified
+    intent: Verify a user's email with a token
+    question: How do I confirm a user's email address with the verification token?
+  - id: putV1Users
+    intent: Create a new user account
+    question: How do I create a new user account with a first and last name?
+  - id: getV1Users
+    intent: Get user profile data by ID
+    question: What profile information is stored for a user?
+  - id: deleteV1UsersById
+    intent: Delete a user account
+    question: How do I remove a user account entirely?
+  - id: postV1UsersPasswordsExpire
+    intent: Expire passwords for several users
+    question: How do I force multiple users to reset their passwords?
+  - id: getV1UsersByIdGroupsEnterprises
+    intent: List a user's enterprise groups
+    question: Which enterprise-specific groups does a user belong to?
+  phrasing_ops: 12
   slug: graphiant-users-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Version API from Graphiant — 1 operation(s) for version.
   name: Graphiant Version API
+  phrasing_intents:
+  - id: postV1Version
+    intent: Update a device's configuration version
+    question: How do I roll out a new config version to a device?
+  phrasing_ops: 1
   slug: graphiant-version-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Zones API from Graphiant — 1 operation(s) for zones.
   name: Graphiant Zones API
+  phrasing_intents:
+  - id: getV1Zones
+    intent: List zones for my enterprise
+    question: Which zones are available to my enterprise?
+  phrasing_ops: 1
   slug: graphiant-zones-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Ztagent API from Graphiant — 2 operation(s) for ztagent.
   name: Graphiant Ztagent API
+  phrasing_intents:
+  - id: getV1ZtagentAgents
+    intent: List Conceal ztagent devices
+    question: Which Conceal ztagent devices are registered for my tenant?
+  - id: getV1ZtagentBindings
+    intent: Get the ztagent binding for an enterprise
+    question: What site and customer identifiers does ztagent use for my enterprise?
+  - id: putV1ZtagentBindings
+    intent: Create or replace the ztagent binding
+    question: How do I bind a site and customer to ztagent for my enterprise?
+  phrasing_ops: 3
   slug: graphiant-ztagent-api
 - baseURL: https://api.graphiant.com
   baseurl_source: declared
   description: The Notification List API from Graphiant — 1 operation(s) for notification list.
   name: Graphiant Notification List API
+  phrasing_intents:
+  - id: postV2Notificationlist
+    intent: Create a notification list
+    question: How do I create a list of notifications to send?
+  phrasing_ops: 1
   slug: graphiant-notification-list-api
 artifact_total: 345
 asyncapis:
@@ -1504,7 +2475,7 @@ plans:
 - name: Graphiant Plans Pricing
   plan_count: 0
   slug: graphiant-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Graphiant Rate Limits
@@ -1524,7 +2495,7 @@ rules:
   slug: graphiant-rules
 score:
   band: strong
-  composite: 66.3
+  composite: 66.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1534,7 +2505,7 @@ score:
       score: 25.5
       weight: 0.15
     - against: base
-      contribution: 4.27
+      contribution: 4.26
       facet: open_source
       score: 100.0
       weight: 0.1
@@ -1544,9 +2515,9 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 57.28
+    base: 57.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.29
+    uncapped: 66.42
   coverage:
     artifact_dirs: 43
     catalog_earned: 62.8
@@ -1554,12 +2525,12 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
     contract_quality: 68.2
-    developer_ergonomics: 68.5
+    developer_ergonomics: 69.2
     discoverability: 73.2
     operational_transparency: 61.9
   open_source:
@@ -1582,8 +2553,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

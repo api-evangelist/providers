@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Public records intelligence API providing access to bills, executive orders, contracts, lobbying, PAC money and trades.
@@ -51,6 +53,11 @@ apis:
   slug: hillsignal-com-api
 artifact_total: 7
 common:
+- group: other
+  href: https://artifacts.apis.io/hillsignal-com/capabilities/hillsignal-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/hillsignal-com-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/hillsignal-com/rules/hillsignal-com-rules.yml
   title: ''
@@ -158,8 +165,8 @@ overview: 'HillSignal is listed with 2 APIs on the [APIs.io](https://apis.io/) n
   The HillSignal catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  HillSignal''s developer surface includes engineering blog and 15 more developer resources.'
-random_paper: 23
+  HillSignal''s developer surface includes engineering blog and 16 more developer resources.'
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -184,11 +191,11 @@ score:
       mean: 13.3
       score: 12.7
       weight: 0.15
-    base: 23.5
+    base: 23.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.41
+    uncapped: 23.35
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 46.8
     catalog_earned_first_party: 0.0
     catalog_gap: 68.3
@@ -199,7 +206,7 @@ score:
     access_clarity: 27.7
     contract_governance: 35.6
     contract_quality: 22.4
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 57.1
     operational_transparency: 0.0
   previous_composite: 23.4
@@ -216,13 +223,14 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/hillsignal-com/hillsignal-com-2026-12-08T214656.png
 security:
 - kind: domain-security
   name: HillSignal Domain Security

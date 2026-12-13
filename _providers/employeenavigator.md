@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: The Employee Navigator OpenID Connect / OAuth 2.0 authorization server that fronts every Employee Navigator API service. Its discovery document is served anonymously and advertises authorization code,
@@ -176,9 +178,9 @@ score:
       mean: 16.6
       score: 32.5
       weight: 0.15
-    base: 24.36
+    base: 24.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.75
+    uncapped: 26.67
   coverage:
     artifact_dirs: 17
     catalog_earned: 37.0
@@ -191,7 +193,7 @@ score:
     access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 73.2
     operational_transparency: 0.0
   previous_composite: 26.7
@@ -213,8 +215,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 32.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

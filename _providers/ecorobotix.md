@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'The authenticated REST API behind the Ecorobotix cloud portal at portal.ecorobotix.cloud, which customers use to manage ARA sprayer fleets, treatment jobs and field data. The service is a Django REST '
@@ -50,6 +52,37 @@ apis:
   slug: ecorobotix-portal-api
 artifact_total: 6
 common:
+- group: agent
+  href: https://artifacts.apis.io/ecorobotix/mcp/ecorobotix-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/ecorobotix-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/ecorobotix/hosts/ecorobotix-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ecorobotix-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/ecorobotix/vendors/ecorobotix-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ecorobotix-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://ecorobotix.com/news/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://ecorobotix.com/company/team/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.ecorobotix.com/en/ara/user-manual/595_s-ts4-2/getting-started-with-the-tablet
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://help.ecorobotix.com/
 - group: auth
   href: https://artifacts.apis.io/ecorobotix/security/ecorobotix-domain-security.yml
   title: ''
@@ -83,21 +116,11 @@ common:
   title: ''
   type: Login
   url: https://portal.ecorobotix.cloud/auth/login/
-- group: auth
-  href: https://artifacts.apis.io/ecorobotix/authentication/ecorobotix-authentication.yml
-  title: ''
-  type: Authentication
-  url: authentication/ecorobotix-authentication.yml
 - group: agent
   href: https://artifacts.apis.io/ecorobotix/llms/ecorobotix-llms.txt
   title: ''
   type: LLMsTxt
   url: llms/ecorobotix-llms.txt
-- group: build
-  href: https://artifacts.apis.io/ecorobotix/packages/ecorobotix-packages.yml
-  title: ''
-  type: Packages
-  url: packages/ecorobotix-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/ecorobotix/plans/ecorobotix-plans-pricing.yml
   title: ''
@@ -124,8 +147,8 @@ common:
   type: DataLicense
   url: data-license/ecorobotix-data-license.yml
 coverage:
-  checked: '2026-08-12'
-  detail: Ecorobotix runs a real Django REST Framework API with a live drf-spectacular OpenAPI endpoint at portal.ecorobotix.cloud/api/schema/, but it returns HTTP 401 "Authentication credentials were not provided." to anonymous clients and every other /api/ path 302-redirects to the customer portal login, so the specification exists and is simply never published outside a machine-owner account.
+  checked: '2026-12-08'
+  detail: Ecorobotix's API requires authentication and redirects unauthenticated requests, so no public spec is available.
   evidence:
   - status: 401
     url: https://portal.ecorobotix.cloud/api/schema/
@@ -133,10 +156,6 @@ coverage:
     url: https://portal.ecorobotix.cloud/api/schema/swagger-ui/
   - status: 302
     url: https://portal.ecorobotix.cloud/api/
-  - status: 503
-    url: https://api.ecorobotix.cloud/openapi.json
-  - status: 404
-    url: https://ecorobotix.com/.well-known/agent-card.json
   reason: customer-only-docs
   state: gated
 created: '2026-08-12'
@@ -155,44 +174,44 @@ network: true
 overview: 'Ecorobotix is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Agriculture, AgTech, Precision Agriculture, and Robotics.
 
 
-  Ecorobotix''s developer surface includes engineering blog, support, authentication, and 13 more developer resources.'
+  Ecorobotix''s developer surface includes getting-started guide, documentation, engineering blog, support, and 17 more developer resources.'
 plans:
 - name: Ecorobotix Plans Pricing
   plan_count: 0
   slug: ecorobotix-plans-pricing
-random_paper: 20
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Ecorobotix Rate Limits
   slug: ecorobotix-rate-limits
 score:
   band: emerging
-  composite: 18.6
+  composite: 19.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -1.17
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 7.3
       weight: 0.15
-    base: 18.96
+    base: 21.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.6
+    uncapped: 19.9
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
-    discoverability: 75.0
+    developer_ergonomics: 27.9
+    discoverability: 78.3
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -210,9 +229,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 7.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

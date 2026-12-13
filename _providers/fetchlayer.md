@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -32,7 +33,8 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,15 +43,10 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.5
-  scored_at: '2026-11-28'
-api_count: 8
+  score: 45.2
+  scored_at: '2026-12-12'
+api_count: 7
 apis:
-- baseURL: https://api.fetchlayer.dev
-  baseurl_source: spec
-  description: Social media scraping API suite providing programmatic access to content, profiles, comments, and analytics across multiple platforms.
-  name: FetchLayer API
-  slug: fetchlayer-api
 - baseURL: https://api.fetchlayer.dev
   baseurl_source: declared
   description: The Airbnb API from HootCodes — 1 operation(s) for airbnb.
@@ -85,7 +82,7 @@ apis:
   description: The Weibo API from HootCodes — 1 operation(s) for weibo.
   name: HootCodes Weibo API
   slug: fetchlayer-weibo-api
-artifact_total: 24
+artifact_total: 23
 common:
 - group: agent
   href: https://artifacts.apis.io/fetchlayer/mcp/fetchlayer-hosted-mcp.yml
@@ -254,6 +251,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/fetchlayer-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://fetchlayer.dev/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-10-16'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL spec found on API host or docs.
@@ -313,13 +314,13 @@ modified: '2026-10-16'
 name: HootCodes
 nav: Providers
 network: true
-overview: 'HootCodes is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including FetchLayer API, Airbnb API, Bing API, and 5 more. Tagged areas include Company, Social Media, Data Extraction, and Software-as-a-Service.
+overview: 'HootCodes is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Airbnb API, Bing API, Douyin API, and 4 more. Tagged areas include Company, Social Media, Data Extraction, and Software-as-a-Service.
 
 
   The HootCodes catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  HootCodes'' developer surface includes sandbox, getting-started guide, API reference, documentation, pricing, engineering blog, support, and 29 more developer resources.'
+  HootCodes'' developer surface includes sandbox, getting-started guide, API reference, documentation, pricing, engineering blog, support, and 30 more developer resources.'
 plans:
 - name: HootCodes Plans Pricing
   plan_count: 4
@@ -327,7 +328,7 @@ plans:
 - name: HootCodes Price Estimates
   plan_count: 0
   slug: fetchlayer-price-estimates
-random_paper: 23
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -343,7 +344,7 @@ rules:
   slug: fetchlayer-rules
 score:
   band: developing
-  composite: 48.6
+  composite: 50.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -358,23 +359,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.99
+    base: 48.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.58
+    uncapped: 50.47
   coverage:
     artifact_dirs: 27
-    catalog_earned: 67.8
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 47.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.9
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 29.5
-    developer_ergonomics: 50.0
-    discoverability: 73.3
+    contract_quality: 29.6
+    developer_ergonomics: 55.1
+    discoverability: 81.7
     operational_transparency: 33.3
   previous_composite: 48.6
   provenance:
@@ -391,8 +392,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

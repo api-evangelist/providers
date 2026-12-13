@@ -32,6 +32,11 @@ apis:
   slug: basementexcavationcost-co-uk-mcp-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/basementexcavationcost-co-uk/capabilities/basementexcavationcost-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/basementexcavationcost-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/basementexcavationcost-co-uk/agentic-access/basementexcavationcost-co-uk-agentic-access.yml
   title: ''
@@ -165,8 +170,8 @@ overview: 'Basement Excavation Cost publishes 1 API contract, indexed on the [AP
   The Basement Excavation Cost catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Basement Excavation Cost''s developer surface includes authentication, pricing, and 22 more developer resources.'
-random_paper: 0
+  Basement Excavation Cost''s developer surface includes authentication, pricing, and 23 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 90

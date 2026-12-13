@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -66,7 +68,7 @@ apis:
   description: Anonymous user creation, email-code login, token refresh, and avatar access tokens used by the Ready Player Me Avatar Creator and SDKs. Authentication runs through each application's per-studio subdom
   name: Ready Player Me Auth API
   slug: ready-player-me-auth-api
-artifact_total: 19
+artifact_total: 26
 collections:
 - collection_type: open
   name: Ready Player Me Assets API
@@ -78,10 +80,31 @@ collections:
   name: Ready Player Me Assets Avatars API
   slug: open-ready-player-me-avatars-api
 common:
-- group: company
+- group: design
+  href: https://artifacts.apis.io/ready-player-me/rules/ready-player-me-rules.yml
   title: ''
-  type: Website
-  url: https://readyplayer.me
+  type: Spectral
+  url: rules/ready-player-me-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ready-player-me/rules/ready-player-me-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ready-player-me-jsonschema-spectral-rules.yml
+- group: operate
+  href: https://artifacts.apis.io/ready-player-me/lifecycle/ready-player-me-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/ready-player-me-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/ready-player-me/hosts/ready-player-me-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ready-player-me-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/ready-player-me/integrations/ready-player-me-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/ready-player-me-integration-edges.yml
 - group: agent
   href: https://artifacts.apis.io/ready-player-me/agentic-access/ready-player-me-agentic-access.yml
   title: ''
@@ -212,27 +235,14 @@ common:
   title: ''
   type: Conformance
   url: conformance/ready-player-me-conformance.yml
-- group: agent
-  href: https://artifacts.apis.io/ready-player-me/llms/ready-player-me-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/ready-player-me-llms.txt
 coverage:
-  checked: '2026-08-26'
-  detail: Netflix acquired Ready Player Me in December 2025 and shut the public platform down on 2026-01-31; the retirement is now complete at the DNS layer, so readyplayer.me, api.readyplayer.me, docs.readyplayer.me and studio.readyplayer.me all fail to resolve and there is no first-party surface left to read.
+  checked: '2026-12-10'
+  detail: api.readyplayer.me host does not serve an OpenAPI spec and is unreachable
   evidence:
-  - status: 0
+  - status: unreachable
     url: https://api.readyplayer.me/openapi.json
-  - status: 0
-    url: https://docs.readyplayer.me/
-  - status: 0
-    url: https://readyplayer.me/developers
-  - status: 0
-    url: https://api.readyplayer.me/.well-known/agent-card.json
-  - status: 200
-    url: https://api.github.com/orgs/readyplayerme
-  reason: defunct
-  state: none
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-25'
 description: 'Ready Player Me was a cross-game avatar platform: a hosted Avatar Creator plus REST APIs that produced interoperable 3D character avatars as binary glTF (.glb) and 2D PNG renders for Unity, Unreal, web, iOS and Android. The Avatars, Assets and Auth APIs covered draft/save avatar creation, template-based creation, wearable-asset equipping and discovery, colour palettes, render precompilation and anonymous/email-code user authentication, all scoped to a studio application via an X-APP-ID header. Netflix acquired the company in December 2025 and the public platform - Avatar Creator, PlayerZero and the developer APIs at api.readyplayer.me - was shut down on 31 January 2026. As of 26 August 2026 readyplayer.me publishes MX and TXT records but no A record, and api.readyplayer.me, docs.readyplayer.me and studio.readyplayer.me are NXDOMAIN, so every first-party developer surface is gone. Avatars already exported as .glb files still load in any glTF 2.0 engine; the readyplayerme GitHub
   organization and two npm packages remain public.'
@@ -253,12 +263,33 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/ready-player-me.png
 json_schemas:
+- name: AssetList
+  property_count: 2
+  slug: ready-player-me-asset-list
 - name: Ready Player Me Asset
   property_count: 8
   slug: ready-player-me-asset
+- name: AuthTokens
+  property_count: 2
+  slug: ready-player-me-auth-tokens
+- name: AvatarCreateRequest
+  property_count: 1
+  slug: ready-player-me-avatar-create-request
 - name: Ready Player Me Avatar
   property_count: 8
   slug: ready-player-me-avatar
+- name: AvatarTemplate
+  property_count: 3
+  slug: ready-player-me-avatar-template
+- name: AvatarUpdateRequest
+  property_count: 1
+  slug: ready-player-me-avatar-update-request
+- name: ColorPalette
+  property_count: 1
+  slug: ready-player-me-color-palette
+- name: User
+  property_count: 4
+  slug: ready-player-me-user
 json_structures:
 - name: Ready Player Me Avatar Structure
   property_count: 0
@@ -279,12 +310,12 @@ overview: 'Ready Player Me is listed with 3 APIs on the [APIs.io](https://apis.i
   The Ready Player Me catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Ready Player Me''s developer surface includes authentication, YouTube channel, support, tooling, and 27 more developer resources.'
+  Ready Player Me''s developer surface includes authentication, YouTube channel, support, tooling, and 30 more developer resources.'
 plans:
 - name: Ready Player Me Plans Pricing
   plan_count: 3
   slug: ready-player-me-plans-pricing
-random_paper: 4
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Ready Player Me Rate Limits
@@ -317,10 +348,10 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 60.0
+    artifact_dirs: 32
+    catalog_earned: 69.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.0
+    catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
@@ -341,14 +372,15 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -373,5 +405,4 @@ tags:
 - Web
 - Mobile
 - Defunct
-website: https://readyplayer.me
 ---

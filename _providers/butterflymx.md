@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,79 +45,278 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-11-28'
+  score: 34.8
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.butterflymx.com
   baseurl_source: declared
   description: The Access groups API from ButterflyMX — 6 operation(s) for access groups.
   name: ButterflyMX Access groups API
+  phrasing_intents:
+  - id: postV4AccessGroupsByIdTenants
+    intent: Add tenants to an access group
+    question: How do I give tenants access to an access group?
+  - id: deleteV4AccessGroupsByIdTenantsBulkDestroy
+    intent: Remove tenants from an access group
+    question: How do I revoke tenants' access to an access group?
+  - id: postV4AccessGroupsByIdUnits
+    intent: Add units to an access group
+    question: How do I grant access to specific units in an access group?
+  - id: deleteV4AccessGroupsByIdUnitsBulkDestroy
+    intent: Remove units from an access group
+    question: How do I revoke unit access to an access group?
+  - id: getV4AccessGroups
+    intent: List access groups
+    question: Which access groups exist for a building?
+  - id: getV4AccessGroupsById
+    intent: Show an access group
+    question: What tenants and units are in a given access group?
+  phrasing_ops: 6
   slug: butterflymx-access-groups-api
 - baseURL: https://api.butterflymx.com
   baseurl_source: declared
   description: The Access Logs API from ButterflyMX — 2 operation(s) for access logs.
   name: ButterflyMX Access Logs API
+  phrasing_intents:
+  - id: getV4BuildingsByBuildingIdAccessLogs
+    intent: List a building's access logs
+    question: Who entered or exited a building recently?
+  - id: getV4BuildingsByBuildingIdAccessLogsById
+    intent: Get one access log
+    question: What happened in a specific access log entry?
+  phrasing_ops: 2
   slug: butterflymx-access-logs-api
 - baseURL: https://api.butterflymx.com
   baseurl_source: declared
   description: The Access Points API from ButterflyMX — 3 operation(s) for access points.
   name: ButterflyMX Access Points API
+  phrasing_intents:
+  - id: getV4AccessPoints
+    intent: List access points
+    question: Which doors, gates or entrances are set up as access points?
+  - id: getV4AccessPointsById
+    intent: Get an access point
+    question: What are the details of one access point?
+  - id: getV4AccessPointsByIdSchedules
+    intent: List an access point's schedules
+    question: When can the current user use a given access point?
+  phrasing_ops: 3
   slug: butterflymx-access-points-api
 - baseURL: https://api.butterflymx.com
   baseurl_source: declared
   description: The Access Tools API from ButterflyMX — 5 operation(s) for access tools.
   name: ButterflyMX Access Tools API
+  phrasing_intents:
+  - id: postV4AccessToolsPins
+    intent: Create a PIN access tool
+    question: How do I let a resident use a PIN to open the door?
+  - id: putV4AccessToolsPinsById
+    intent: Change a PIN access tool
+    question: Can I change the PIN on an access tool?
+  - id: postV4AccessToolsRfidTags
+    intent: Create an RFID tag access tool
+    question: How do I issue an RFID keycard or keyfob?
+  - id: getV4AccessTools
+    intent: List access tools
+    question: Which PINs and RFID tags give permanent access to the building?
+  - id: getV4AccessToolsById
+    intent: Show an access tool
+    question: What type and code does a specific access tool have?
+  - id: deleteV4AccessToolsById
+    intent: Delete an access tool
+    question: How do I revoke someone's PIN or RFID tag?
+  phrasing_ops: 6
   slug: butterflymx-access-tools-api
 - baseURL: https://api.butterflymx.com
   baseurl_source: declared
   description: The Building Integrations API from ButterflyMX — 2 operation(s) for building integrations.
   name: ButterflyMX Building Integrations API
+  phrasing_intents:
+  - id: getV4BuildingsByBuildingIdIntegrations
+    intent: List integrations for a building
+    question: Which integrations are connected to a building?
+  - id: postV4BuildingsByBuildingIdIntegrations
+    intent: Connect an integration to a building
+    question: How do I connect a new integration to a building?
+  - id: getV4BuildingsByBuildingIdIntegrationsById
+    intent: Get one integration on a building
+    question: What are the details of a single integration on a building?
+  - id: putV4BuildingsByBuildingIdIntegrationsById
+    intent: Update an integration on a building
+    question: How do I change an existing integration on a building?
+  - id: deleteV4BuildingsByBuildingIdIntegrationsById
+    intent: Disconnect an integration from a building
+    question: How do I disconnect an integration from a building?
+  phrasing_ops: 5
   slug: butterflymx-building-integrations-api
 - baseURL: https://api.butterflymx.com
   baseurl_source: declared
   description: The Buildings API from ButterflyMX — 3 operation(s) for buildings.
   name: ButterflyMX Buildings API
+  phrasing_intents:
+  - id: getV4Buildings
+    intent: List buildings
+    question: Which buildings exist in ButterflyMX?
+  - id: getV4BuildingsById
+    intent: Get a building
+    question: What are the details of one building?
+  - id: getV4BuildingsByIdCapabilities
+    intent: List a building's capabilities
+    question: What does a building support, like video or intercom?
+  phrasing_ops: 3
   slug: butterflymx-buildings-api
 - baseURL: https://api.butterflymx.com
   baseurl_source: declared
   description: The Calls API from ButterflyMX — 2 operation(s) for calls.
   name: ButterflyMX Calls API
+  phrasing_intents:
+  - id: getV4BuildingsByBuildingIdCalls
+    intent: List a building's call logs
+    question: How do I see who has been calling into a building?
+  - id: getV4BuildingsByBuildingIdCallsById
+    intent: Get one call log entry
+    question: How do I look up a single call log entry?
+  phrasing_ops: 2
   slug: butterflymx-calls-api
 - baseURL: https://api.butterflymx.com
   baseurl_source: declared
   description: The Devices API from ButterflyMX — 2 operation(s) for devices.
   name: ButterflyMX Devices API
+  phrasing_intents:
+  - id: getV4Devices
+    intent: List access control devices
+    question: Which door controllers are installed in a building?
+  - id: getV4DevicesById
+    intent: Get an access control device
+    question: What type and status does one device have?
+  phrasing_ops: 2
   slug: butterflymx-devices-api
 - baseURL: https://api.butterflymx.com
   baseurl_source: declared
   description: The Door Release Requests API from ButterflyMX — 1 operation(s) for door release requests.
   name: ButterflyMX Door Release Requests API
+  phrasing_intents:
+  - id: postV4DoorReleaseRequests
+    intent: Request a door to open
+    question: How do I open a door or access point with a request?
+  phrasing_ops: 1
   slug: butterflymx-door-release-requests-api
 - baseURL: https://api.butterflymx.com
   baseurl_source: declared
   description: The Keychains API from ButterflyMX — 6 operation(s) for keychains.
   name: ButterflyMX Keychains API
+  phrasing_intents:
+  - id: postV4KeychainsCustom
+    intent: Create a custom keychain
+    question: How do I create a custom keychain that grants access for a set start and end date?
+  - id: postV4KeychainsDeliveryPass
+    intent: Create a delivery pass keychain
+    question: How do I create a keychain that issues a delivery pass?
+  - id: postV4KeychainsOneTime
+    intent: Create a one-time keychain
+    question: How do I create a keychain that grants access for just one visit?
+  - id: postV4KeychainsRecurring
+    intent: Create a recurring keychain
+    question: How do I create a keychain that grants access on a recurring schedule?
+  - id: getV4Keychains
+    intent: List virtual keychains
+    question: Which virtual keychains are granted access to my buildings?
+  - id: getV4KeychainsById
+    intent: Show a keychain
+    question: What are the settings of a specific keychain?
+  - id: deleteV4KeychainsById
+    intent: Delete a keychain
+    question: How do I revoke a keychain permanently?
+  phrasing_ops: 7
   slug: butterflymx-keychains-api
 - baseURL: https://api.butterflymx.com
   baseurl_source: declared
   description: The Tenant Integrations API from ButterflyMX — 2 operation(s) for tenant integrations.
   name: ButterflyMX Tenant Integrations API
+  phrasing_intents:
+  - id: getV4TenantsByTenantIdIntegrations
+    intent: List a tenant's integrations
+    question: Which integrations are connected to my tenant?
+  - id: postV4TenantsByTenantIdIntegrations
+    intent: Create an integration for a tenant
+    question: How do I connect a new integration to my tenant?
+  - id: getV4TenantsByTenantIdIntegrationsById
+    intent: Get one integration on a tenant
+    question: What are the details of a specific integration on my tenant?
+  - id: putV4TenantsByTenantIdIntegrationsById
+    intent: Update an integration on a tenant
+    question: How do I change the settings of an existing integration on my tenant?
+  - id: deleteV4TenantsByTenantIdIntegrationsById
+    intent: Delete an integration from a tenant
+    question: How do I disconnect an integration from my tenant?
+  phrasing_ops: 5
   slug: butterflymx-tenant-integrations-api
 - baseURL: https://api.butterflymx.com
   baseurl_source: declared
   description: The Tenants API from ButterflyMX — 3 operation(s) for tenants.
   name: ButterflyMX Tenants API
+  phrasing_intents:
+  - id: postV4TenantsByTenantIdResendConfirmation
+    intent: Resend a tenant's invitation email
+    question: How do I send a new invite email to a tenant who never opened the first one?
+  - id: getV4Tenants
+    intent: List residents in a building
+    question: Who are the residents living in a building?
+  - id: postV4Tenants
+    intent: Create a tenant
+    question: How do I add a new resident to a building?
+  - id: getV4TenantsById
+    intent: Get a tenant
+    question: What access tools and virtual keys does a specific tenant have?
+  - id: putV4TenantsById
+    intent: Update a tenant
+    question: How do I change a tenant's name or unit?
+  - id: deleteV4TenantsById
+    intent: Delete a tenant
+    question: How do I remove a resident from a building?
+  phrasing_ops: 6
   slug: butterflymx-tenants-api
 - baseURL: https://api.butterflymx.com
   baseurl_source: declared
   description: The Units API from ButterflyMX — 4 operation(s) for units.
   name: ButterflyMX Units API
+  phrasing_intents:
+  - id: postV4BuildingsByBuildingIdUnits
+    intent: Create a unit in a building
+    question: How do I add a new unit to a building?
+  - id: putV4BuildingsByBuildingIdUnitsById
+    intent: Update an existing unit
+    question: How do I change the details of a unit I already created?
+  - id: deleteV4BuildingsByBuildingIdUnitsById
+    intent: Delete a unit
+    question: How do I remove a unit from a building?
+  - id: getV4Units
+    intent: List units in buildings
+    question: Which units are in a particular building?
+  - id: getV4UnitsById
+    intent: Get a unit
+    question: What are the details of one unit?
+  phrasing_ops: 5
   slug: butterflymx-units-api
 - baseURL: https://api.butterflymx.com
   baseurl_source: declared
   description: The Virtual Keys API from ButterflyMX — 2 operation(s) for virtual keys.
   name: ButterflyMX Virtual Keys API
+  phrasing_intents:
+  - id: getV4VirtualKeys
+    intent: List virtual keys
+    question: Which guest virtual keys have been issued?
+  - id: postV4VirtualKeys
+    intent: Issue a guest virtual key
+    question: How do I give a guest temporary access to a building?
+  - id: getV4VirtualKeysById
+    intent: Get a virtual key
+    question: What are the details of one virtual key?
+  - id: deleteV4VirtualKeysById
+    intent: Revoke a virtual key
+    question: How do I revoke a guest's temporary access?
+  phrasing_ops: 4
   slug: butterflymx-virtual-keys-api
 artifact_total: 40
 asyncapis:
@@ -389,7 +590,7 @@ plans:
 - name: ButterflyMX Plans Pricing
   plan_count: 5
   slug: butterflymx-plans-pricing
-random_paper: 0
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -410,7 +611,7 @@ scopes:
   summary_line: 6 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 59.0
+  composite: 58.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -425,9 +626,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 55.39
+    base: 55.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.02
+    uncapped: 58.7
   coverage:
     artifact_dirs: 39
     catalog_earned: 56.5
@@ -435,12 +636,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 55.1
-    developer_ergonomics: 70.8
+    developer_ergonomics: 69.2
     discoverability: 73.2
     operational_transparency: 33.3
   previous_composite: 59.0
@@ -459,8 +660,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

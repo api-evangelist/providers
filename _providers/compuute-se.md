@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: near-conformant
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.7
-  scored_at: '2026-11-28'
+  score: 41.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 1
@@ -104,8 +106,13 @@ apis:
   description: The x402 API from compuute-se — 1 operation(s) for x402.
   name: compuute-se X402 API
   slug: compuute-se-x402-api
-artifact_total: 29
+artifact_total: 28
 common:
+- group: other
+  href: https://artifacts.apis.io/compuute-se/capabilities/compuute-se-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/compuute-se-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/compuute-se/agentic-access/compuute-se-agentic-access.yml
   title: ''
@@ -210,6 +217,10 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/Compuute
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/compuute/compuute-scan-api
 created: '2026-10-29'
 description: 'Compuute AB provides agentic AI security services, focusing on MCP server audits, vulnerability assessments, and compliance mapping for organizations deploying AI agents in regulated industries. Their offerings include static and manual code review of MCP server implementations, AI procurement risk audits, NIS2 & DORA compliance gap analysis, and an open‑source security scanner compuute‑scan. Based in Stockholm, Sweden, they target enterprise AI deployments with services such as prompt injection testing, tool poisoning analysis, and supply‑chain review. Contact: daniel@compuute.se.'
 json_schemas:
@@ -263,12 +274,12 @@ overview: 'compuute-se publishes 2 API contracts, indexed on the [APIs.io](https
   The compuute-se catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  compuute-se''s developer surface includes documentation, getting-started guide, pricing, and 19 more developer resources.'
+  compuute-se''s developer surface includes documentation, getting-started guide, pricing, and 21 more developer resources.'
 plans:
 - name: compuute-se Plans Pricing
   plan_count: 0
   slug: compuute-se-plans-pricing
-random_paper: 25
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -282,21 +293,16 @@ rules:
     info: 1
     warn: 1
   slug: compuute-se-rules
-scopes:
-- name: compuute-se Scopes
-  scope_count: 0
-  slug: compuute-se-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 34.2
+  composite: 32.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.22
+      contribution: -1.59
       facet: regulatory
       mean: 15.1
-      score: 13.6
+      score: 4.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -304,22 +310,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.16
+    base: 34.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.23
+    uncapped: 32.69
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
     access_clarity: 8.5
     contract_governance: 22.0
     contract_quality: 62.2
-    developer_ergonomics: 37.4
+    developer_ergonomics: 36.5
     discoverability: 71.7
     operational_transparency: 4.8
   jurisdiction:
@@ -352,9 +358,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 4.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

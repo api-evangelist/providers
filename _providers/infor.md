@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-28'
+  score: 32.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -314,6 +316,11 @@ collections:
   slug: open-infor-m3-api-api
 common:
 - group: other
+  href: https://artifacts.apis.io/infor/capabilities/infor-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/infor-capability-edges.yml
+- group: other
   href: https://artifacts.apis.io/infor/overlays/infor-ion-documents-api-overlay.yaml
   title: ''
   type: Overlay
@@ -583,6 +590,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/infor-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/infor-cloud/infor-industry-ai-for-claude
 created: '2026-04-28'
 description: Infor provides industry-specific cloud ERP platforms including CloudSuite Industrial (M3), CloudSuite Financials, and Infor LN. The Infor ION API Gateway enables OAuth 2.0-based integration across Infor applications and third-party systems. SDKs are available via the infor-cloud GitHub organization for Java, .NET, Go, and HTML5 development.
 finops:
@@ -614,12 +625,12 @@ overview: 'Infor publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Infor catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Infor''s developer surface includes pricing, authentication, developer portal, documentation, engineering blog, CLI, changelog, and 51 more developer resources.'
+  Infor''s developer surface includes pricing, authentication, developer portal, documentation, engineering blog, CLI, changelog, and 53 more developer resources.'
 plans:
 - name: Infor Plans Pricing
   plan_count: 1
   slug: infor-plans-pricing
-random_paper: 22
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: Infor Rate Limits
@@ -655,7 +666,7 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 71.0
+  composite: 71.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -670,22 +681,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 67.91
+    base: 68.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.04
+    uncapped: 71.37
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 65.5
     catalog_earned_first_party: 16.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 61.9
-    developer_ergonomics: 82.7
+    contract_quality: 62.9
+    developer_ergonomics: 83.1
     discoverability: 73.2
     operational_transparency: 59.5
   previous_composite: 71.0
@@ -695,8 +706,8 @@ score:
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 78.6
-      total: 14
+      marker_coverage: 100.0
+      total: 11
     mcp: derived
     skills: derived
   regulatory:
@@ -705,8 +716,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

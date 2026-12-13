@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -18,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,21 +33,22 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.4
-  scored_at: '2026-11-28'
+  score: 54.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 237
   human_in_the_loop: 0
@@ -57,96 +60,166 @@ api_count: 1
 apis:
 - baseURL: https://api.kvickd.com
   baseurl_source: declared
-  description: The Anläggningstillgångar API from Kvickd — 4 operation(s) for anläggningstillgångar.
-  name: Kvickd Anläggningstillgångar API
-  slug: kvickd-com-anl-ggningstillg-ngar-api
-- baseURL: https://api.kvickd.com
-  baseurl_source: declared
-  description: The Avstämning API from Kvickd — 10 operation(s) for avstämning.
-  name: Kvickd Avstämning API
-  slug: kvickd-com-avst-mning-api
-- baseURL: https://api.kvickd.com
-  baseurl_source: declared
-  description: The Bokföring och huvudbok API from Kvickd — 14 operation(s) for bokföring och huvudbok.
-  name: Kvickd Bokföring och huvudbok API
-  slug: kvickd-com-bokf-ring-och-huvudbok-api
-- baseURL: https://api.kvickd.com
-  baseurl_source: declared
-  description: The Bokslut och räkenskapsår API from Kvickd — 11 operation(s) for bokslut och räkenskapsår.
-  name: Kvickd Bokslut och räkenskapsår API
-  slug: kvickd-com-bokslut-och-r-kenskaps-r-api
-- baseURL: https://api.kvickd.com
-  baseurl_source: declared
-  description: The Bolag och översikt API from Kvickd — 5 operation(s) for bolag och översikt.
-  name: Kvickd Bolag och översikt API
-  slug: kvickd-com-bolag-och-versikt-api
-- baseURL: https://api.kvickd.com
-  baseurl_source: declared
-  description: The Instruktioner och policyer API from Kvickd — 4 operation(s) for instruktioner och policyer.
+  description: The Instruktioner och policyer API from Kvickd, for instruktioner och policyer.
   name: Kvickd Instruktioner och policyer API
   slug: kvickd-com-instruktioner-och-policyer-api
 - baseURL: https://api.kvickd.com
   baseurl_source: declared
-  description: The Kopplingar (Shopify, Stripe m.fl.) API from Kvickd — 3 operation(s) for kopplingar (shopify, stripe m.fl.).
+  description: The Kopplingar (Shopify, Stripe m.fl.) API from Kvickd, for kopplingar (shopify, stripe m.fl.).
   name: Kvickd Kopplingar (Shopify, Stripe m.fl.) API
   slug: kvickd-com-kopplingar-shopify-stripe-m-fl-api
 - baseURL: https://api.kvickd.com
   baseurl_source: declared
-  description: The Kundfakturor API from Kvickd — 11 operation(s) for kundfakturor.
+  description: The Kundfakturor API from Kvickd, for kundfakturor.
   name: Kvickd Kundfakturor API
   slug: kvickd-com-kundfakturor-api
 - baseURL: https://api.kvickd.com
   baseurl_source: declared
-  description: The Kundportal API from Kvickd — 1 operation(s) for kundportal.
+  description: The Kundportal API from Kvickd, for kundportal.
   name: Kvickd Kundportal API
   slug: kvickd-com-kundportal-api
 - baseURL: https://api.kvickd.com
   baseurl_source: declared
-  description: The Lön API from Kvickd — 8 operation(s) for lön.
-  name: Kvickd Lön API
-  slug: kvickd-com-l-n-api
-- baseURL: https://api.kvickd.com
-  baseurl_source: declared
-  description: The Leverantörsfakturor API from Kvickd — 8 operation(s) for leverantörsfakturor.
-  name: Kvickd Leverantörsfakturor API
-  slug: kvickd-com-leverant-rsfakturor-api
-- baseURL: https://api.kvickd.com
-  baseurl_source: declared
-  description: The Moms API from Kvickd — 3 operation(s) for moms.
+  description: The Moms API from Kvickd, for moms.
   name: Kvickd Moms API
   slug: kvickd-com-moms-api
 - baseURL: https://api.kvickd.com
   baseurl_source: declared
-  description: The Rapporter API from Kvickd — 3 operation(s) for rapporter.
+  description: The Rapporter API from Kvickd, for rapporter.
   name: Kvickd Rapporter API
   slug: kvickd-com-rapporter-api
 - baseURL: https://api.kvickd.com
   baseurl_source: declared
-  description: The ROT och RUT API from Kvickd — 6 operation(s) for rot och rut.
+  description: The ROT och RUT API from Kvickd, for rot och rut.
   name: Kvickd ROT och RUT API
   slug: kvickd-com-rot-och-rut-api
 - baseURL: https://api.kvickd.com
   baseurl_source: declared
-  description: The Skatt, INK2 och årsredovisning API from Kvickd — 15 operation(s) for skatt, ink2 och årsredovisning.
-  name: Kvickd Skatt, INK2 och årsredovisning API
-  slug: kvickd-com-skatt-ink2-och-rsredovisning-api
-- baseURL: https://api.kvickd.com
-  baseurl_source: declared
-  description: The Tidrapportering API from Kvickd — 5 operation(s) for tidrapportering.
+  description: The Tidrapportering API from Kvickd, for tidrapportering.
   name: Kvickd Tidrapportering API
   slug: kvickd-com-tidrapportering-api
 - baseURL: https://api.kvickd.com
   baseurl_source: declared
-  description: The Underlag, inkorg och dokument API from Kvickd — 9 operation(s) for underlag, inkorg och dokument.
+  description: The Underlag, inkorg och dokument API from Kvickd, for underlag, inkorg och dokument.
   name: Kvickd Underlag, inkorg och dokument API
   slug: kvickd-com-underlag-inkorg-och-dokument-api
 - baseURL: https://api.kvickd.com
   baseurl_source: declared
-  description: The Verktyg (som MCP) API from Kvickd — 149 operation(s) for verktyg (som mcp).
+  description: The Verktyg (som MCP) API from Kvickd, for verktyg (som mcp).
   name: Kvickd Verktyg (som MCP) API
   slug: kvickd-com-verktyg-som-mcp-api
-artifact_total: 30
+- baseURL: https://api.kvickd.com
+  baseurl_source: declared
+  description: The Anläggningstillgångar API from Kvickd, for anläggningstillgångar.
+  name: Kvickd Anläggningstillgångar API
+  slug: kvickd-com-anlaggningstillgangar-api
+- baseURL: https://api.kvickd.com
+  baseurl_source: declared
+  description: The Avstämning API from Kvickd, for avstämning.
+  name: Kvickd Avstämning API
+  slug: kvickd-com-avstamning-api
+- baseURL: https://api.kvickd.com
+  baseurl_source: declared
+  description: The Bokföring och huvudbok API from Kvickd, for bokföring och huvudbok.
+  name: Kvickd Bokföring och huvudbok API
+  slug: kvickd-com-bokforing-och-huvudbok-api
+- baseURL: https://api.kvickd.com
+  baseurl_source: declared
+  description: The Bokslut och räkenskapsår API from Kvickd, for bokslut och räkenskapsår.
+  name: Kvickd Bokslut och räkenskapsår API
+  slug: kvickd-com-bokslut-och-rakenskapsar-api
+- baseURL: https://api.kvickd.com
+  baseurl_source: declared
+  description: The Bolag och översikt API from Kvickd, for bolag och översikt.
+  name: Kvickd Bolag och översikt API
+  slug: kvickd-com-bolag-och-oversikt-api
+- baseURL: https://api.kvickd.com
+  baseurl_source: declared
+  description: The Leverantörsfakturor API from Kvickd, for leverantörsfakturor.
+  name: Kvickd Leverantörsfakturor API
+  slug: kvickd-com-leverantorsfakturor-api
+- baseURL: https://api.kvickd.com
+  baseurl_source: declared
+  description: The Lön API from Kvickd, for lön.
+  name: Kvickd Lön API
+  slug: kvickd-com-lon-api
+- baseURL: https://api.kvickd.com
+  baseurl_source: declared
+  description: The Skatt, INK2 och årsredovisning API from Kvickd, for skatt, ink2 och årsredovisning.
+  name: Kvickd Skatt, INK2 och årsredovisning API
+  slug: kvickd-com-skatt-ink2-och-arsredovisning-api
+- baseURL: https://api.kvickd.com
+  baseurl_source: declared
+  description: The Anläggningstillgångar API from Kvickd, for anläggningstillgångar.
+  name: Kvickd Anläggningstillgångar API
+  slug: kvickd-com-anl-ggningstillg-ngar-api
+- baseURL: https://api.kvickd.com
+  baseurl_source: declared
+  description: The Avstämning API from Kvickd, for avstämning.
+  name: Kvickd Avstämning API
+  slug: kvickd-com-avst-mning-api
+- baseURL: https://api.kvickd.com
+  baseurl_source: declared
+  description: The Bokföring och huvudbok API from Kvickd, for bokföring och huvudbok.
+  name: Kvickd Bokföring och huvudbok API
+  slug: kvickd-com-bokf-ring-och-huvudbok-api
+- baseURL: https://api.kvickd.com
+  baseurl_source: declared
+  description: The Bokslut och räkenskapsår API from Kvickd, for bokslut och räkenskapsår.
+  name: Kvickd Bokslut och räkenskapsår API
+  slug: kvickd-com-bokslut-och-r-kenskaps-r-api
+- baseURL: https://api.kvickd.com
+  baseurl_source: declared
+  description: The Bolag och översikt API from Kvickd, for bolag och översikt.
+  name: Kvickd Bolag och översikt API
+  slug: kvickd-com-bolag-och-versikt-api
+- baseURL: https://api.kvickd.com
+  baseurl_source: declared
+  description: The Lön API from Kvickd, for lön.
+  name: Kvickd Lön API
+  slug: kvickd-com-l-n-api
+- baseURL: https://api.kvickd.com
+  baseurl_source: declared
+  description: The Leverantörsfakturor API from Kvickd, for leverantörsfakturor.
+  name: Kvickd Leverantörsfakturor API
+  slug: kvickd-com-leverant-rsfakturor-api
+- baseURL: https://api.kvickd.com
+  baseurl_source: declared
+  description: The Skatt, INK2 och årsredovisning API from Kvickd, for skatt, ink2 och årsredovisning.
+  name: Kvickd Skatt, INK2 och årsredovisning API
+  slug: kvickd-com-skatt-ink2-och-rsredovisning-api
+artifact_total: 40
 common:
+- group: operate
+  href: https://artifacts.apis.io/kvickd-com/rate-limits/kvickd-com-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/kvickd-com-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/kvickd-com/errors/kvickd-com-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/kvickd-com-error-codes.yml
+- group: build
+  href: https://artifacts.apis.io/kvickd-com/mcp/kvickd-com-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/kvickd-com-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/kvickd-com/mcp/kvickd-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/kvickd-com-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/kvickd-com/capabilities/kvickd-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/kvickd-com-capability-edges.yml
+- group: build
+  href: https://artifacts.apis.io/kvickd-com/integrations/kvickd-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/kvickd-com-integration-edges.yml
 - group: agent
   href: https://artifacts.apis.io/kvickd-com/agentic-access/kvickd-com-agentic-access.yml
   title: ''
@@ -240,12 +313,44 @@ common:
   title: ''
   type: DomainSecurity
   url: security/kvickd-com-domain-security.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.kvickd.com/api
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.kvickd.com/api/referens
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/kvickd
+- group: build
+  title: ''
+  type: SourceCode
+  url: https://github.com/kvickd/kvickd-api
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.kvickd.com/priser
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.kvickd.com/villkor
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.kvickd.com/integritet
 - group: company
   title: ''
   type: Website
   url: https://kvickd.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kvickd/kvickd-plugin
 created: '2026-11-14'
-description: Kvickd provides AI‑enhanced bookkeeping software for Swedish limited companies and sole proprietorships. The platform offers automated accounting, integration with AI assistants like Claude and ChatGPT, and connections to services such as Stripe and Shopify. It targets small businesses and accounting firms, delivering features like invoicing, tax reporting, and real‑time financial insights through a modern web interface.
+description: Kvickd is bookkeeping software for small Swedish companies (aktiebolag, enskild firma, handelsbolag), operated by LTRHDN AB. Its REST API covers vouchers and the ledger, customer and supplier invoices, VAT, payroll, reconciliation, reports and year-end closing and annual reports, authenticated with an API key (X-API-Key or Bearer). The same operations are available to AI assistants through Kvickd's hosted MCP server at api.kvickd.com/mcp (OAuth 2.1), and there is a free tier.
 image: https://www.kvickd.com/kvickd-og.png
 json_schemas:
 - name: Result
@@ -257,45 +362,53 @@ jsonld:
   property_count: 2
   slug: kvickd-com-context
 layout: provider
-modified: '2026-11-14'
+mcp_servers:
+- description: Kvickd's own hosted MCP server exposing the same bookkeeping, invoicing, VAT, payroll, reconciliation, year-end and annual-report operations as the REST API, with the same permissions and credits.
+  name: Kvickd MCP server
+  slug: kvickd-mcp-server
+modified: '2026-12-06'
 name: Kvickd
 nav: Providers
 network: true
-overview: 'Kvickd publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Anläggningstillgångar API, Avstämning API, Bokföring och huvudbok API, and 15 more. Tagged areas include Accounting, Artificial Intelligence, Bookkeeping, Software-as-a-Service, and Sweden.
+overview: 'Kvickd publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Instruktioner och policyer API, Kopplingar (Shopify, Stripe m.fl.) API, Kundfakturor API, and 23 more. Tagged areas include Accounting, Artificial Intelligence, Bookkeeping, Software-as-a-Service, and Sweden.
 
 
   The Kvickd catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Kvickd''s developer surface includes authentication and 19 more developer resources.'
+  Kvickd''s developer surface includes authentication, documentation, API reference, pricing, and 30 more developer resources.'
 plans:
 - name: Kvickd Plans Pricing
   plan_count: 3
   slug: kvickd-com-plans-pricing
-random_paper: 12
+random_paper: 20
+rate_limits:
+- limit_count: 3
+  name: Kvickd Rate Limits
+  slug: kvickd-com-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 102
+  effective_rule_count: 104
   extends:
   - spectral:oas
   name: Kvickd API Rules
-  rule_count: 61
+  rule_count: 63
   severity_counts:
-    error: 56
+    error: 58
     hint: 0
     info: 1
     warn: 4
   slug: kvickd-com-rules
 score:
-  band: thin
-  composite: 35.1
+  band: developing
+  composite: 50.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.76
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 10.0
+      score: 17.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -303,24 +416,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.57
+    base: 50.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.1
+    uncapped: 50.59
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 65.2
-    catalog_earned_first_party: 12.0
-    catalog_gap: 49.9
+    artifact_dirs: 25
+    catalog_earned: 77.2
+    catalog_earned_first_party: 24.0
+    catalog_gap: 37.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 15.5
   facets:
-    access_clarity: 36.2
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 65.8
-    developer_ergonomics: 13.7
-    discoverability: 75.0
-    operational_transparency: 0.0
+    contract_quality: 72.2
+    developer_ergonomics: 29.7
+    discoverability: 76.7
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -336,22 +449,23 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 18
-    mcp: derived
+      marker_coverage: 100.0
+      total: 26
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/kvickd-com/kvickd-com-2026-12-08T223640.png
 security:
 - kind: authentication
   name: Kvickd Authentication

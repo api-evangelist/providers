@@ -1,0 +1,180 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: API for Faireez platform, referenced from the pricing and documentation pages.
+  name: Faireez API
+  slug: faireez-api
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/faireez/plans/faireez-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/faireez-plans-pricing.yml
+- group: other
+  href: https://artifacts.apis.io/faireez/hosts/faireez-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/faireez-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/faireez/vendors/faireez-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/faireez-vendors.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://register.faireez.com/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://faireez.com/plans-pricing/
+- group: auth
+  href: https://artifacts.apis.io/faireez/security/faireez-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/faireez-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://faireez.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://faireez.com/about-us/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://faireez.com/terms-and-conditions/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://faireez.com/privacy-policy/
+coverage:
+  checked: '2026-12-01'
+  detail: Provider documentation pages exist but no machine‑readable OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL contracts were found.
+  evidence:
+  - status: 200
+    url: https://faireez.com/plans-pricing/
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-12-01'
+description: Faireez provides a tech‑enabled, subscription‑based housekeeping service for multifamily residential buildings. Founded in 2023, it digitizes daily chores by assigning dedicated “fairies” to each building, offering hotel‑level cleaning on a per‑task pricing model. The platform combines AI, data‑science and a modular service architecture to deliver transparent, affordable, on‑demand cleaning for residents while giving property managers a revenue‑share and higher tenant retention. Operating in major US and European cities, Faireez aims to redefine urban housekeeping with a chores‑free lifestyle.
+layout: provider
+modified: '2026-12-01'
+name: Faireez
+nav: Providers
+network: true
+overview: 'Faireez is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Housekeeping, Subscription, Real Estate, and Artificial Intelligence.
+
+
+  Faireez''s developer surface includes signup flow, pricing, documentation, and 7 more developer resources.'
+plans:
+- name: Faireez Plans Pricing
+  plan_count: 2
+  slug: faireez-plans-pricing
+random_paper: 14
+score:
+  band: emerging
+  composite: 16.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 17.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.69
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 38.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 77.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 53.2
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 9.3
+    discoverability: 53.6
+    operational_transparency: 0.0
+  previous_composite: 16.7
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 7.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Faireez Domain Security
+  slug: faireez-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: faireez
+tags:
+- Company
+- Housekeeping
+- Subscription
+- Real Estate
+- Artificial Intelligence
+website: https://faireez.com/
+---

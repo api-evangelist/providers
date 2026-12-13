@@ -13,12 +13,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -41,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.0
-  scored_at: '2026-11-28'
+  score: 41.8
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Web analytics platform with an HTTP API that AI agents can query.
@@ -215,6 +218,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/agentanalytics-sh-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/agent-analytics/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/agent-analytics/agent-analytics-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://agentanalytics.sh/.well-known/agent-skills/index.json
 created: '2026-10-31'
 description: Agent Analytics provides AI‑agent‑ready web analytics, offering real‑time product evidence such as traffic, events, funnels, retention, and experiment results. Their platform includes a hosted MCP, a CLI, and a skill that lets agents like Claude, Cursor, and ChatGPT query analytics data. Users can start for free, integrate via SDKs, and view dashboards. The service emphasizes open‑source MIT licensing and supports multiple languages and frameworks.
 image: https://agentanalytics.sh/assets/og-logo.png
@@ -253,8 +268,8 @@ overview: 'Agent Analytics publishes 1 API contract, indexed on the [APIs.io](ht
   The Agent Analytics catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Agent Analytics'' developer surface includes CLI, authentication, getting-started guide, API reference, documentation, pricing, engineering blog, and 27 more developer resources.'
-random_paper: 17
+  Agent Analytics'' developer surface includes CLI, authentication, getting-started guide, API reference, documentation, pricing, engineering blog, and 30 more developer resources.'
+random_paper: 23
 rate_limits:
 - limit_count: 5
   name: Agent Analytics Rate Limits
@@ -274,7 +289,7 @@ rules:
   slug: agentanalytics-sh-rules
 score:
   band: developing
-  composite: 53.6
+  composite: 54.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -289,22 +304,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.38
+    base: 52.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.64
+    uncapped: 54.1
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 38.3
     contract_governance: 22.0
     contract_quality: 59.6
-    developer_ergonomics: 71.4
+    developer_ergonomics: 73.7
     discoverability: 73.2
     operational_transparency: 42.9
   previous_composite: 53.6
@@ -317,12 +332,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/agentanalytics-sh/agentanalytics-sh-2026-12-08T091549.png
 security:
 - kind: authentication
   name: Agent Analytics Authentication

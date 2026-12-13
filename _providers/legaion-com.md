@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API for LEGAION AI-powered contract review platform
@@ -196,11 +198,11 @@ score:
       mean: 15.1
       score: 21.8
       weight: 0.15
-    base: 34.4
+    base: 34.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.4
+    uncapped: 35.36
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 60.2
     catalog_earned_first_party: 12.0
     catalog_gap: 54.9
@@ -211,7 +213,7 @@ score:
     access_clarity: 68.1
     contract_governance: 35.6
     contract_quality: 19.6
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 66.1
     operational_transparency: 23.8
   needs_work:
@@ -239,13 +241,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/legaion-com/legaion-com-2026-12-08T224257.png
 security:
 - kind: domain-security
   name: LEGAION Domain Security

@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,10 +42,20 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 24
 common:
+- group: other
+  href: https://artifacts.apis.io/bharatpe/hosts/bharatpe-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bharatpe-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bharatpe/vendors/bharatpe-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bharatpe-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/bharatpe/security/bharatpe-domain-security.yml
   title: ''
@@ -189,6 +201,14 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/bharatpe/
+coverage:
+  checked: '2026-12-08'
+  detail: Public site https://bharatpe.com returns HTML with no API docs or spec links, implying the API requires authentication.
+  evidence:
+  - status: 200
+    url: https://bharatpe.com
+  reason: auth-required
+  state: gated
 created: '2026-05-24'
 description: BharatPe is a New Delhi-based fintech company founded in 2018 by Ashneer Grover and Shashvat Nakrani that provides digital payments and financial services to Indian small and medium businesses. Its merchant stack centers on a single interoperable UPI QR for payment acceptance across all UPI apps, augmented by BharatPe Speaker for voice transaction confirmations, BharatSwipe POS card machines for offline acceptance, BharatPe One (all-in-one POS), bill payments, and a co-branded credit card. On the financing side, BharatPe originates business loans for merchants through partner NBFCs, runs the InvestBharatPe / 12% Club investment platform, operates the PostPe buy-now-pay-later product, and is a co-promoter of Unity Small Finance Bank. The company reports more than ten million merchant partners across 450+ Indian cities and turned profitable in FY24 with roughly INR 1,700 crore in revenue. BharatPe is owned by Resilient Innovations Private Limited; it does not publish a public
   developer API, SDK, sandbox, or OpenAPI surface — its merchant and consumer products are delivered through native Android/iOS apps and an enterprise sales channel for partners.
@@ -231,8 +251,8 @@ network: true
 overview: 'BharatPe is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Payments, UPI, QR Payments, Merchant Payments, and Point-of-Sale.
 
 
-  BharatPe''s developer surface includes engineering blog and 35 more developer resources.'
-random_paper: 7
+  BharatPe''s developer surface includes engineering blog and 37 more developer resources.'
+random_paper: 27
 score:
   band: minimal
   composite: 2.7
@@ -248,7 +268,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 2.7
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -270,15 +290,16 @@ score:
     regions:
     - india-south-asia
   previous_composite: 2.7
-  provenance: null
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

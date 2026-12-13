@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.5
-  scored_at: '2026-11-28'
+  score: 40.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.abnormalplatform.com/v1
@@ -131,7 +133,10 @@ apis:
   description: API to manage Vendorbase and threats from Vendors
   name: Abnormal AI Vendors API
   slug: abnormal-vendors-api
-artifact_total: 45
+- description: The Abnormal Security Platform REST API at api.abnormalplatform.com gives customers and integration partners programmatic access to detected threats, attack cases, abuse mailbox submissions, account t
+  name: Abnormal Security Platform API
+  slug: abnormal-security-api
+artifact_total: 46
 asyncapis:
 - description: ''
   name: Abnormal Webhooks
@@ -377,6 +382,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/abnormal-data-license.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://abnormal.ai/products
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/abnormal-ai/claude-plugins
 created: '2026-08-02'
 description: 'Abnormal AI (formerly Abnormal Security) is a San Francisco based cloud email and human-behavior security company whose behavioral AI platform protects Microsoft 365 and Google Workspace against phishing, business email compromise, vendor fraud, account takeover and misdirected email. The platform is API-first: it integrates with Microsoft and Google over their APIs rather than by rewriting MX records, and every capability in the Abnormal Portal — threats, cases, AI Security Mailbox, employee and vendor insights, audit logs, RBAC roles and users, security posture management and dashboard aggregations — is also reachable through the Abnormal Security Client API, a bearer-token REST API published as OpenAPI 3.0.3 on SwaggerHub with separate US and EU production hosts. Abnormal also streams the same event data to SIEM and SOAR platforms over near-real-time webhooks.'
 image: https://www.abnormal.ai/og/home.png
@@ -385,14 +398,14 @@ modified: '2026-08-02'
 name: Abnormal AI
 nav: Providers
 network: true
-overview: 'Abnormal AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including AI Security Mailbox (formerly known as Abuse Mailbox) API, Audit Logs API, Cases API, and 14 more. Tagged areas include Company, Security, Email Security, Cybersecurity, and Threat Intelligence.
+overview: 'Abnormal AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including AI Security Mailbox (formerly known as Abuse Mailbox) API, Audit Logs API, Cases API, and 15 more. Tagged areas include Company, Security, Email Security, Cybersecurity, and Threat Intelligence.
 
 
   The Abnormal AI catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Abnormal AI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 34 more developer resources.'
-random_paper: 12
+  Abnormal AI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 36 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -407,8 +420,8 @@ rules:
     warn: 8
   slug: abnormal-rules
 score:
-  band: strong
-  composite: 55.7
+  band: developing
+  composite: 53.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -423,9 +436,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.18
+    base: 51.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.67
+    uncapped: 53.79
   coverage:
     artifact_dirs: 35
     catalog_earned: 41.5
@@ -433,12 +446,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.9
   facets:
     access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 58.3
-    developer_ergonomics: 57.7
+    developer_ergonomics: 48.3
     discoverability: 73.2
     operational_transparency: 50.0
   previous_composite: 55.7
@@ -457,8 +470,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -504,5 +517,10 @@ tags:
 - SOAR
 - Identity
 - Compliance
+- Account Takeover
+- Behavioral AI
+- SaaS Security
+- Phishing
+- BEC
 website: https://abnormal.ai/
 ---

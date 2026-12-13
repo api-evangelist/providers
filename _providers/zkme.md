@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-28'
+  score: 25.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -205,7 +207,7 @@ overview: 'zkMe publishes 1 API contract, indexed on the [APIs.io](https://apis.
 
 
   zkMe''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, and 16 more developer resources.'
-random_paper: 23
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: zkMe Rate Limits
@@ -225,7 +227,7 @@ rules:
   slug: zkme-rules
 score:
   band: thin
-  composite: 33.0
+  composite: 32.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -240,9 +242,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 29.8
+    base: 29.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.98
+    uncapped: 32.68
   coverage:
     artifact_dirs: 26
     catalog_earned: 49.5
@@ -250,12 +252,12 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 12.9
-    developer_ergonomics: 63.7
+    developer_ergonomics: 62.2
     discoverability: 73.2
     operational_transparency: 33.3
   previous_composite: 33.0
@@ -275,8 +277,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -16,37 +16,39 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: distinct
+    openapi_examples: verified
+    operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
-    rate_limit_signal: documented
+    rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-28'
+  score: 36.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -54,7 +56,7 @@ agentic_access:
   operation_count: 33
   slug: printify-agentic-access
   summary_line: 33 operations · 17 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.printify.com/v1
   baseurl_source: declared
@@ -87,7 +89,22 @@ apis:
   description: Event notifications delivered to merchant endpoints.
   name: Printify Webhooks API
   slug: printify-webhooks-api
-artifact_total: 22
+- baseURL: https://api.printify.com
+  baseurl_source: declared
+  description: Configure custom per-buyer personalization options for a product variant, generate mockup previews, and attach a personalization to an order line item.
+  name: Printify Personalization API
+  slug: printify-personalization-api
+- baseURL: https://api.printify.com
+  baseurl_source: declared
+  description: Retrieve order-scoped support requests (refunds, reprints, address changes, and other order support cases) and their current status and outcome.
+  name: Printify Support Requests API
+  slug: printify-support-requests-api
+- baseURL: https://api.printify.com
+  baseurl_source: declared
+  description: V2 API endpoints for catalog and shipping information. Retrieve shipping methods and variant-specific shipping details using JSON API format.
+  name: Printify V2 Catalog Blueprints API
+  slug: printify-v2-catalog-blueprints-api
+artifact_total: 44
 collections:
 - collection_type: open
   name: Printify Catalog API
@@ -111,6 +128,88 @@ collections:
   name: Printify API
   slug: open-printify
 common:
+- group: company
+  title: ''
+  type: Blog
+  url: https://printify.com/blog/
+- group: design
+  href: https://artifacts.apis.io/printify/rules/printify-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/printify-rules.yml
+- group: design
+  href: https://artifacts.apis.io/printify/json-ld/printify-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/printify-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/printify/vocabulary/printify-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/printify-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/printify/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/printify/data-model/printify-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/printify-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/printify/errors/printify-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/printify-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/printify/conformance/printify-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/printify-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/printify/overlays/printify-catalog-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/printify-catalog-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/printify/llms/printify-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/printify-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/printify/well-known/printify-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/printify-security.txt
+- group: agent
+  href: https://artifacts.apis.io/printify/well-known/printify-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/printify-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/printify/hosts/printify-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/printify-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/printify/integrations/printify-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/printify-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/printify/vendors/printify-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/printify-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://printify.com/security/
+- group: start
+  title: ''
+  type: Login
+  url: https://printify.com/app/auth/login
 - group: commercial
   title: ''
   type: Pricing
@@ -140,10 +239,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/printify-authentication.yml
-- group: company
-  title: ''
-  type: Blog
-  url: https://printify.com/feed/
 - group: build
   title: ''
   type: GitHubOrganization
@@ -159,7 +254,7 @@ common:
 - group: docs
   title: ''
   type: Documentation
-  url: https://developers.printify.com/
+  url: https://developers.printify.com/developers.printify.com/
 - group: commercial
   href: https://artifacts.apis.io/printify/plans/printify-plans-pricing.yml
   title: ''
@@ -186,18 +281,66 @@ finops:
   slug: printify-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/printify.png
+json_schemas:
+- name: Blueprint
+  property_count: 6
+  slug: printify-blueprint
+- name: OrderCreate
+  property_count: 6
+  slug: printify-order-create
+- name: OrderList
+  property_count: 4
+  slug: printify-order-list
+- name: Order
+  property_count: 8
+  slug: printify-order
+- name: PrintProvider
+  property_count: 3
+  slug: printify-print-provider
+- name: ProductCreate
+  property_count: 6
+  slug: printify-product-create
+- name: ProductList
+  property_count: 4
+  slug: printify-product-list
+- name: Product
+  property_count: 10
+  slug: printify-product
+- name: PublishRequest
+  property_count: 7
+  slug: printify-publish-request
+- name: ShippingInfo
+  property_count: 2
+  slug: printify-shipping-info
+- name: Shop
+  property_count: 3
+  slug: printify-shop
+- name: Upload
+  property_count: 8
+  slug: printify-upload
+- name: Variant
+  property_count: 4
+  slug: printify-variant
+- name: Webhook
+  property_count: 5
+  slug: printify-webhook
+jsonld:
+- class_count: 120
+  name: Printify Context
+  property_count: 214
+  slug: printify-context
 layout: provider
 modified: '2026-06-25'
 name: Printify
 nav: Providers
 network: true
-overview: 'Printify publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Catalog API, Orders API, Products API, and 3 more. Tagged areas include Print on Demand, E-Commerce, Marketplace, Fulfillment, and Merchandise.
+overview: 'Printify publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Catalog API, Orders API, Products API, and 6 more. Tagged areas include Print on Demand, E-Commerce, Marketplace, Fulfillment, and Merchandise.
 
 
-  The Printify catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Printify catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Printify''s developer surface includes pricing, authentication, engineering blog, documentation, and 10 more developer resources.'
+  Printify''s developer surface includes engineering blog, pricing, authentication, documentation, and 26 more developer resources.'
 plans:
 - name: Printify Plans Pricing
   plan_count: 3
@@ -205,34 +348,34 @@ plans:
 - name: Printify Price Estimates
   plan_count: 0
   slug: printify-price-estimates
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 4
   name: Printify Rate Limits
   slug: printify-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 97
+  effective_rule_count: 102
   extends:
   - spectral:oas
   name: Printify API Rules
-  rule_count: 56
+  rule_count: 61
   severity_counts:
-    error: 53
+    error: 48
     hint: 0
-    info: 1
-    warn: 2
+    info: 8
+    warn: 5
   slug: printify-rules
 score:
-  band: thin
-  composite: 38.4
+  band: developing
+  composite: 48.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: 1.11
       facet: regulatory
       mean: 15.1
-      score: 17.6
+      score: 22.5
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -240,41 +383,44 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 35.95
+    base: 45.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.4
+    uncapped: 48.38
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 65.5
+    artifact_dirs: 31
+    catalog_earned: 86.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 49.5
+    catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.0
   facets:
-    access_clarity: 34.0
-    contract_governance: 13.6
-    contract_quality: 48.0
-    developer_ergonomics: 13.1
-    discoverability: 73.2
+    access_clarity: 44.7
+    contract_governance: 22.0
+    contract_quality: 67.0
+    developer_ergonomics: 14.5
+    discoverability: 83.9
     operational_transparency: 42.9
   previous_composite: 38.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 6
+      total: 9
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 22.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 27.8
@@ -292,6 +438,16 @@ security:
   name: Printify Vulnerability Disclosure
   slug: printify-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 4
+skills:
+- name: printify-create-and-publish-product
+  slug: printify-create-and-publish-product
+- name: printify-create-and-test-webhook
+  slug: printify-create-and-test-webhook
+- name: printify-submit-and-send-order
+  slug: printify-submit-and-send-order
+- name: printify-upload-image-workflow
+  slug: printify-upload-image-workflow
 slug: printify
 tags:
 - Print on Demand

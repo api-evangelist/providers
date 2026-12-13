@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 18.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Open GROW discovery, deterministic Arabic/English resolution, provider-aligned accountless non-effect invocation across Legal, Workforce, Business and Government services.
@@ -69,6 +71,11 @@ apis:
   slug: saash-gateway-invoke-api
 artifact_total: 7
 common:
+- group: other
+  href: https://artifacts.apis.io/saash-gateway/capabilities/saash-gateway-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/saash-gateway-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/saash-gateway/hosts/saash-gateway-hosts.yml
   title: ''
@@ -126,8 +133,8 @@ network: true
 overview: 'SAASH publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Connector API, Discovery API, Grow API, and 2 more. Tagged areas include Company.
 
 
-  SAASH''s developer surface includes API reference and 9 more developer resources.'
-random_paper: 1
+  SAASH''s developer surface includes API reference and 10 more developer resources.'
+random_paper: 11
 score:
   band: emerging
   composite: 17.6
@@ -145,11 +152,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 20.58
+    base: 20.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.61
+    uncapped: 17.59
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 30.0
     catalog_earned_first_party: 0.0
     catalog_gap: 85.0
@@ -160,7 +167,7 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 45.2
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 78.6
     operational_transparency: 0.0
   previous_composite: 17.6
@@ -177,8 +184,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

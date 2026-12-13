@@ -38,11 +38,10 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 32.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 2
 apis:
 - baseURL: https://madapi.madkudu.com
@@ -288,7 +287,7 @@ modified: '2026-08-14'
 name: MadKudu
 nav: Providers
 network: true
-overview: 'MadKudu publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Accounts API, AI API, Companies API, and 9 more. Tagged areas include Company, Applicative Saas, Sales Intelligence, Lead Scoring, and Predictive Analytics.
+overview: 'MadKudu publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, AI API, Companies API, and 9 more. Tagged areas include Company, Applicative Saas, Sales Intelligence, Lead Scoring, and Predictive Analytics.
 
 
   The MadKudu catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -319,7 +318,7 @@ rules:
   slug: madkudu-rules
 score:
   band: developing
-  composite: 52.4
+  composite: 50.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -334,11 +333,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.83
+    base: 50.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.39
+    uncapped: 50.79
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 27
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -348,17 +347,11 @@ score:
   facets:
     access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 55.7
+    contract_quality: 49.3
     developer_ergonomics: 70.8
     discoverability: 68.3
     operational_transparency: 38.1
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 52.4
+  previous_composite: 50.8
   provenance:
     conformance: derived
     contracts:
@@ -374,8 +367,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

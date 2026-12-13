@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,19 +33,57 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-28'
-api_count: 0
-artifact_total: 15
+  score: 27.8
+  scored_at: '2026-12-12'
+api_count: 12
+apis:
+- description: The Analytics API from Software, for analytics.
+  name: Software Analytics API
+  slug: software-com-analytics-api
+- description: The CascadeAnalytics API from Software, for cascadeanalytics.
+  name: Software Cascade Analytics API
+  slug: software-com-cascadeanalytics-api
+- description: The Enterprise API from Software, for enterprise.
+  name: Software Enterprise API
+  slug: software-com-enterprise-api
+- description: The Enterprises API from Software, for enterprises.
+  name: Software Enterprises API
+  slug: software-com-enterprises-api
+- description: The GetUsageConfig API from Software, for getusageconfig.
+  name: Software Get Usage Config API
+  slug: software-com-getusageconfig-api
+- description: The Keys API from Software, for keys.
+  name: Software Keys API
+  slug: software-com-keys-api
+- description: The Manage API from Software, for manage.
+  name: Software Manage API
+  slug: software-com-manage-api
+- description: The Organization API from Software, for organization.
+  name: Software Organization API
+  slug: software-com-organization-api
+- description: The Organizations API from Software, for organizations.
+  name: Software Organizations API
+  slug: software-com-organizations-api
+- description: The Orgs API from Software, for orgs.
+  name: Software Orgs API
+  slug: software-com-orgs-api
+- description: The Teams API from Software, for teams.
+  name: Software Teams API
+  slug: software-com-teams-api
+- description: The V2alpha API from Software, for v2alpha.
+  name: Software V2alpha API
+  slug: software-com-v2alpha-api
+artifact_total: 26
 common:
 - group: auth
   href: https://artifacts.apis.io/software-com/security/software-com-domain-security.yml
@@ -86,7 +125,7 @@ modified: '2026-10-21'
 name: Software
 nav: Providers
 network: true
-overview: 'Software is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Software, Integration, and Enterprise.
+overview: 'Software is listed with 12 APIs on the [APIs.io](https://apis.io/) network, including Analytics API, Cascade Analytics API, Enterprise API, and 9 more. Tagged areas include Company, Software, Integration, and Enterprise.
 
 
   The Software catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
@@ -94,7 +133,7 @@ plans:
 - name: Software Plans Pricing
   plan_count: 4
   slug: software-com-plans-pricing
-random_paper: 17
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Software Rate Limits
@@ -112,21 +151,16 @@ rules:
     info: 1
     warn: 1
   slug: software-com-rules
-scopes:
-- name: Software Scopes
-  scope_count: 0
-  slug: software-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 15.3
+  composite: 15.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.83
+      contribution: -0.64
       facet: regulatory
       mean: 15.1
-      score: 20.6
+      score: 10.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -134,23 +168,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 15.23
+    base: 16.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.35
+    uncapped: 15.04
   coverage:
     artifact_dirs: 29
-    catalog_earned: 47.5
+    catalog_earned: 50.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 67.5
+    catalog_gap: 64.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 17.5
+    contract_quality: 20.0
     developer_ergonomics: 0.0
-    discoverability: 35.7
+    discoverability: 41.1
     operational_transparency: 0.0
   previous_composite: 15.3
   provenance:
@@ -166,9 +200,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 10.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

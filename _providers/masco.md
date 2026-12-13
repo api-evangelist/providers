@@ -10,18 +10,18 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: false
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
@@ -32,15 +32,14 @@ agent_readiness:
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.3
-  scored_at: '2026-11-28'
+  score: 0.0
+  scored_at: '2026-11-21'
 api_count: 0
 artifact_total: 1
 common:
@@ -110,7 +109,7 @@ press:
 - date: ''
   title: Mattoboard Announces Backing from Masco, Home Depot ...
   url: https://www.prnewswire.com/news-releases/mattoboard-announces-backing-from-masco-home-depot-ventures-and-top-vcs-around-the-globe-to-digitize-the-interior-design-studio-302373674.html
-random_paper: 11
+random_paper: 27
 score:
   band: minimal
   composite: 2.6
@@ -141,15 +140,14 @@ score:
     discoverability: 48.2
     operational_transparency: 0.0
   previous_composite: 2.6
-  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

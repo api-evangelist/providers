@@ -1,8 +1,11 @@
 ---
 access_model:
   confidence: high
-  label: Paid
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Paid (free trial) · Self-serve signup
+  onboarding: self-serve
   pricing: paid
   public: false
   source:
@@ -11,17 +14,18 @@ access_model:
   - rate-limits
   - security
   - sandbox
-  trial: false
-  try_now: false
+  trial: true
+  try_now: true
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 60.9
-  scored_at: '2026-11-28'
+  score: 57.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 41
   human_in_the_loop: 1
@@ -506,7 +511,7 @@ apis:
     question: How do I stop a webhook from receiving notifications?
   phrasing_ops: 5
   slug: pluggy-webhook-api
-artifact_total: 88
+artifact_total: 87
 asyncapis:
 - description: ''
   name: Pluggy Webhooks
@@ -759,6 +764,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/pluggy-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/pluggyai/agent-skills
 created: '2026-10-18'
 description: Pluggy is a Brazilian Open Finance infrastructure company (pluggy.ai) offering APIs to connect bank data, collect payments and move money across Brazilian financial institutions. Its platform aggregates accounts, transactions, investments, credit card bills and identity data through direct and regulated Open Finance connectors, with the Pluggy Connect drop-in widget, a sandbox environment, a developer dashboard and an MCP server for developer tooling.
 finops:
@@ -935,12 +944,12 @@ overview: 'Pluggy publishes 5 API contracts, indexed on the [APIs.io](https://ap
   The Pluggy catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Pluggy''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, support, and 46 more developer resources.'
+  Pluggy''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, support, and 47 more developer resources.'
 plans:
 - name: Pluggy Plans Pricing
   plan_count: 2
   slug: pluggy-plans-pricing
-random_paper: 14
+random_paper: 20
 rate_limits:
 - limit_count: 24
   name: Pluggy Rate Limits
@@ -958,21 +967,16 @@ rules:
     info: 3
     warn: 5
   slug: pluggy-rules
-scopes:
-- name: Pluggy Scopes
-  scope_count: 0
-  slug: pluggy-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 76.5
+  composite: 74.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.49
+      contribution: 0.48
       facet: regulatory
       mean: 20.4
-      score: 37.0
+      score: 23.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -980,9 +984,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 74.76
+    base: 74.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.54
+    uncapped: 74.24
   coverage:
     artifact_dirs: 46
     catalog_earned: 88.8
@@ -990,12 +994,12 @@ score:
     catalog_gap: 26.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: -2.3
   facets:
     access_clarity: 87.2
     contract_governance: 22.0
-    contract_quality: 84.6
-    developer_ergonomics: 68.5
+    contract_quality: 84.7
+    developer_ergonomics: 66.9
     discoverability: 90.0
     operational_transparency: 83.3
   jurisdiction:
@@ -1011,12 +1015,12 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 75.3
+  previous_composite: 76.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 95.8
+      callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 24
@@ -1027,9 +1031,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 37.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 23.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

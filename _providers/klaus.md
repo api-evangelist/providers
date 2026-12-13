@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,19 +45,59 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-28'
+  score: 24.3
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - baseURL: https://yoursubdomain.zendesk.com/qa
   baseurl_source: declared
   description: The PubImportApi API from Klaus — 3 operation(s) for pubimportapi.
   name: Klaus PubImportApi API
+  phrasing_intents:
+  - id: PubImportApi_DeleteImportedTicket
+    intent: Delete imported tickets from pub import
+    question: Can I remove tickets that were imported through pub import?
+  - id: PubImportApi_ImportTickets
+    intent: Import tickets into Zendesk via pub import
+    question: How do I bulk import tickets into Zendesk using the pub import API?
+  - id: PubImportApi_GetImportedTicket
+    intent: Get an imported ticket
+    question: What does pub import return for a single imported ticket?
+  - id: PubImportApi_ImportUsers
+    intent: Import users into Zendesk via pub import
+    question: How do I import users into Zendesk with pub import?
+  phrasing_ops: 4
   slug: klaus-pubimportapi-api
 - baseURL: https://yoursubdomain.zendesk.com/qa
   baseurl_source: declared
   description: The PublicExportApi API from Klaus — 18 operation(s) for publicexportapi.
   name: Klaus PublicExportApi API
+  phrasing_intents:
+  - id: PublicExportApi_AutoQARatings
+    intent: Export AutoQA ratings for a date range
+    question: Can I export AutoQA ratings for a single agent?
+  - id: PublicExportApi_AutoQAReviews
+    intent: Export AutoQA review responses
+    question: Can I pull the AutoQA review responses for a date range?
+  - id: PublicExportApi_ConversationSearch
+    intent: Search conversations for an end user
+    question: Can I search conversations by end user email?
+  - id: PublicExportApi_CSATByAccount
+    intent: Export CSAT scores for a date range
+    question: Can I export CSAT scores for a date range?
+  - id: PublicExportApi_Quizzes
+    intent: List all quizzes
+    question: What quizzes are available to export?
+  - id: PublicExportApi_QuizzesLeaderboard
+    intent: Export the quiz leaderboard
+    question: Can I export the leaderboard of quiz scores?
+  - id: PublicExportApi_QuizOverview
+    intent: Get the overview of a quiz
+    question: Can I see the overview of a specific quiz?
+  - id: PublicExportApi_QuizResponses
+    intent: Export all responses to a quiz
+    question: Can I export every response to a quiz?
+  phrasing_ops: 18
   slug: klaus-publicexportapi-api
 artifact_total: 18
 collections:
@@ -266,7 +308,7 @@ plans:
 - name: Klaus Price Estimates
   plan_count: 0
   slug: klaus-price-estimates
-random_paper: 24
+random_paper: 12
 rate_limits:
 - limit_count: 4
   name: Klaus Rate Limits
@@ -286,7 +328,7 @@ rules:
   slug: klaus-rules
 score:
   band: strong
-  composite: 61.3
+  composite: 59.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -301,9 +343,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.35
+    base: 57.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.28
+    uncapped: 59.62
   coverage:
     artifact_dirs: 30
     catalog_earned: 68.5
@@ -311,12 +353,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 50.4
-    developer_ergonomics: 58.9
+    developer_ergonomics: 50.6
     discoverability: 73.2
     operational_transparency: 71.4
   previous_composite: 61.3
@@ -335,8 +377,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

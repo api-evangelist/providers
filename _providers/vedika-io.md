@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1065
   human_in_the_loop: 3
@@ -225,6 +227,11 @@ asyncapis:
   name: Vedika Io Webhooks
   slug: vedika-io-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/vedika-io/capabilities/vedika-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/vedika-io-capability-edges.yml
 - group: commercial
   title: ''
   type: TermsOfService
@@ -463,12 +470,12 @@ overview: 'Vedika publishes 1 API contract, indexed on the [APIs.io](https://api
   The Vedika catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Vedika''s developer surface includes sandbox, authentication, signup flow, changelog, documentation, API reference, getting-started guide, and 37 more developer resources.'
+  Vedika''s developer surface includes sandbox, authentication, signup flow, changelog, documentation, API reference, getting-started guide, and 38 more developer resources.'
 plans:
 - name: Vedika Plans Pricing
   plan_count: 5
   slug: vedika-io-plans-pricing
-random_paper: 5
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: Vedika Rate Limits
@@ -488,7 +495,7 @@ rules:
   slug: vedika-io-rules
 score:
   band: exemplar
-  composite: 73.8
+  composite: 72.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -503,21 +510,22 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 66.94
+    base: 65.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.85
+    uncapped: 72.59
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -1.2
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
     contract_quality: 67.3
-    developer_ergonomics: 71.4
+    developer_ergonomics: 65.1
     discoverability: 83.9
     operational_transparency: 76.2
   needs_work:
@@ -526,6 +534,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 73.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -541,8 +550,9 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 50.0

@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: near-conformant
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 51.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 188
   human_in_the_loop: 3
@@ -1883,6 +1885,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/activecampaign-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/activecampaign/activecampaign-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://activecampaign.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.activecampaign.com/.well-known/agent-skills/index.json
 created: '2025-02-17'
 description: 'ActiveCampaign is a marketing automation and customer experience platform used by more than 180,000 businesses for email marketing, marketing automation, CRM and sales automation. Its developer surface is unusually broad: nine published OpenAPI documents discoverable through a real RFC 9727 /.well-known/api-catalog, covering the v3 REST API, SMS Broadcast, WhatsApp messaging, Segments V2 and asynchronous segment matching, a reseller Partners API, trackcmp event ingest and a surviving v2 operation. It also ships an Ecommerce GraphQL API, an outbound webhook surface, a first-party remote MCP server with a published tool index, an A2A agent card, and an MIT-licensed Claude plugin of first-party Agent Skills. Authentication is a single unscoped Api-Token header; the base URL is per account.'
 examples:
@@ -2287,7 +2301,7 @@ overview: 'ActiveCampaign publishes 7 API contracts, indexed on the [APIs.io](ht
   The ActiveCampaign catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  ActiveCampaign''s developer surface includes documentation, support, signup flow, authentication, developer portal, getting-started guide, pricing, and 97 more developer resources.'
+  ActiveCampaign''s developer surface includes documentation, support, signup flow, authentication, developer portal, getting-started guide, pricing, and 100 more developer resources.'
 plans:
 - name: ActiveCampaign Plans Pricing
   plan_count: 4
@@ -2349,7 +2363,7 @@ rules:
   slug: activecampaign-spectral-rules
 score:
   band: exemplar
-  composite: 81.1
+  composite: 80.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2364,9 +2378,9 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 73.81
+    base: 73.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 81.14
+    uncapped: 80.72
   coverage:
     artifact_dirs: 50
     catalog_earned: 92.0
@@ -2374,12 +2388,12 @@ score:
     catalog_gap: 23.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
     contract_quality: 57.7
-    developer_ergonomics: 90.5
+    developer_ergonomics: 88.4
     discoverability: 85.0
     operational_transparency: 69.0
   jurisdiction:
@@ -2410,8 +2424,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

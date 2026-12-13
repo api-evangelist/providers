@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,10 +43,25 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 4
 common:
+- group: auth
+  href: https://artifacts.apis.io/aidora/security/aidora-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/aidora-trust-center.yml
+- group: other
+  href: https://artifacts.apis.io/aidora/hosts/aidora-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/aidora-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/aidora/vendors/aidora-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/aidora-vendors.yml
 - group: company
   title: ''
   type: Website
@@ -72,16 +89,6 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/aidora-lifecycle.yml
-- group: agent
-  href: https://artifacts.apis.io/aidora/llms/aidora-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/aidora-llms.txt
-- group: commercial
-  href: https://artifacts.apis.io/aidora/plans/aidora-plans-pricing.yml
-  title: ''
-  type: Plans
-  url: plans/aidora-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/aidora/rate-limits/aidora-rate-limits.yml
   title: ''
@@ -116,7 +123,7 @@ plans:
 - name: Aidora Plans Pricing
   plan_count: 0
   slug: aidora-plans-pricing
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Aidora Rate Limits
@@ -136,7 +143,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 8.08
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -151,15 +158,16 @@ score:
     discoverability: 55.4
     operational_transparency: 0.0
   previous_composite: 8.1
-  provenance: null
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 4.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

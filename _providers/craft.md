@@ -1,11 +1,12 @@
 ---
 access_model:
   confidence: low
-  label: Unknown
+  label: Freemium
   onboarding: unknown
-  pricing: unknown
+  pricing: freemium
   public: false
   source:
+  - plans
   - security
   trial: false
   try_now: false
@@ -17,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Craft Connect exposes a user's Craft Space, Daily Notes, tasks, and selected documents over REST as part of the Imagine platform, so tools like Apple Shortcuts, n8n, Zapier, Replit, and custom code ca
@@ -49,8 +52,36 @@ apis:
 - description: The Craft eXtension API is an official TypeScript/JavaScript SDK (@craftdocs/craft-extension-api) for building extensions that run inside the Craft app to read and modify document content, blocks, and
   name: Craft eXtension API
   slug: craft-extension-api
-artifact_total: 6
+artifact_total: 7
 common:
+- group: commercial
+  href: https://artifacts.apis.io/craft/plans/craft-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/craft-plans-pricing.yml
+- group: other
+  href: https://artifacts.apis.io/craft/hosts/craft-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/craft-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/craft/integrations/craft-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/craft-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/craft/vendors/craft-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/craft-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.craft.do/media
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.craft.do/getting-started
 - group: company
   title: ''
   type: BlogRSS
@@ -194,26 +225,38 @@ common:
   title: ''
   type: DataLicense
   url: data-license/craft-data-license.yml
+coverage:
+  checked: '2026-12-08'
+  detail: API documentation at https://connect.craft.do/api-docs is a JavaScript‑rendered page with no machine‑readable OpenAPI spec.
+  evidence:
+  - status: 403
+    url: https://connect.craft.do/api-docs
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-17'
 description: 'Craft (Craft Docs Ltd.) is a consumer and team productivity app that combines notes, documents, tasks, and daily planning in a single cross-platform workspace for macOS, iOS, iPadOS, Windows, and web. Beyond the end-user app, Craft exposes a developer surface through its "Imagine" platform: an official eXtension API (a TypeScript/JavaScript SDK, @craftdocs/craft-extension-api, for building extensions that run inside Craft), a Craft Connect REST API that exposes a user''s Space, Daily Notes, tasks, and selected documents, and an official remote MCP server that connects Craft to Claude, ChatGPT, Cursor, and other MCP clients. Documentation is published on a Mintlify help center with a machine-readable llms.txt, and the company states SOC 2, ISO 27001, and GDPR compliance.'
 image: https://github.com/craftdocs.png
 layout: provider
 mcp_servers:
 - description: Craft ships an official remote MCP server as part of its "Imagine" platform, letting MCP clients (Claude, ChatGPT, Claude Code, Cursor, VS Code, Windsurf, Raycast, Codex, Manus, Mistral Le Chat, Zapie
-  name: craft MCP Server
+  name: Craft MCP Server
   slug: craft
 modified: '2026-10-06'
-name: craft
+name: Craft
 nav: Providers
 network: true
-overview: 'craft is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Productivity, Notes, and Documents.
+overview: 'Craft is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Productivity, Notes, and Documents.
 
 
-  craft''s developer surface includes documentation, API reference, support, engineering blog, pricing, changelog, and 26 more developer resources.'
-random_paper: 8
+  Craft''s developer surface includes getting-started guide, documentation, API reference, support, engineering blog, pricing, changelog, and 31 more developer resources.'
+plans:
+- name: Craft Plans Pricing
+  plan_count: 5
+  slug: craft-plans-pricing
+random_paper: 24
 score:
-  band: thin
-  composite: 36.3
+  band: developing
+  composite: 39.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -222,24 +265,32 @@ score:
       mean: 15.1
       score: 27.3
       weight: 0.15
-    base: 34.51
+    - against: base
+      contribution: -4.19
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    base: 41.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.34
+    uncapped: 39.57
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 37.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 78.0
+    artifact_dirs: 21
+    catalog_earned: 49.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.3
   facets:
-    access_clarity: 57.4
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 40.5
-    discoverability: 71.7
+    developer_ergonomics: 51.2
+    discoverability: 73.3
     operational_transparency: 42.9
+  open_source:
+    applies: true
+    score: 0.0
   previous_composite: 36.3
   provenance:
     conformance: first-party
@@ -254,8 +305,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -264,17 +315,17 @@ score:
 screenshot: https://apis.io/screenshots/craft/craft-2026-07-25T210634.png
 security:
 - kind: domain-security
-  name: craft Domain Security
+  name: Craft Domain Security
   slug: craft-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: craft Vulnerability Disclosure
+  name: Craft Vulnerability Disclosure
   slug: craft-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: craft Trust Center
+  name: Craft Trust Center
   slug: craft-trust-center
-  summary_line: SOC 2, ISO 27001, GDPR
+  summary_line: SOC 2, GDPR
 slug: craft
 tags:
 - Company

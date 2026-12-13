@@ -17,6 +17,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -29,24 +30,23 @@ agent_readiness:
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: documented
+    event_surface_described: unknown
     idempotency: false
     markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-11-28'
+  score: 40.3
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 130
   human_in_the_loop: 0
@@ -551,15 +551,15 @@ common:
 - group: commercial
   title: ''
   type: Plans
-  url: https://raw.githubusercontent.com/api-evangelist/mangopay/refs/heads/main/plans/plans.yml
+  url: https://artifacts.apis.io/mangopay/plans/plans.yml
 - group: operate
   title: ''
   type: RateLimits
-  url: https://raw.githubusercontent.com/api-evangelist/mangopay/refs/heads/main/rate-limits/rate-limits.yml
+  url: https://artifacts.apis.io/mangopay/rate-limits/rate-limits.yml
 - group: commercial
   title: ''
   type: FinOps
-  url: https://raw.githubusercontent.com/api-evangelist/mangopay/refs/heads/main/finops/finops.yml
+  url: https://artifacts.apis.io/mangopay/finops/finops.yml
 created: '2026-06-13'
 description: European payment infrastructure platform providing REST APIs for marketplace payments, digital wallet management, user KYC/KYB verification, fund transfers, currency conversion, and payment card processing. Serves multi-party payment flows across product marketplaces, financial platforms, on-demand services, and SaaS companies.
 examples:
@@ -589,7 +589,7 @@ modified: '2026-06-13'
 name: Mangopay
 nav: Providers
 network: true
-overview: 'Mangopay publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 68 APIs, including Disputes API, Payouts API, Recipients API, and 65 more. Tagged areas include Payments, Marketplace Payments, Digital Wallet, KYC, and KYB.
+overview: 'Mangopay publishes 68 API contracts indexed on the [APIs.io](https://apis.io/) network, including Disputes API, Payouts API, Recipients API, and 65 more. Tagged areas include Payments, Marketplace Payments, Digital Wallet, KYC, and KYB.
 
 
   The Mangopay catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -600,7 +600,7 @@ plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 2
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -624,7 +624,7 @@ scopes:
   summary_line: 20 scopes · clientCredentials
 score:
   band: thin
-  composite: 37.8
+  composite: 37.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -639,9 +639,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 38.57
+    base: 38.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.76
+    uncapped: 37.28
   coverage:
     artifact_dirs: 20
     catalog_earned: 49.5
@@ -653,7 +653,7 @@ score:
   facets:
     access_clarity: 12.8
     contract_governance: 7.6
-    contract_quality: 58.4
+    contract_quality: 56.5
     developer_ergonomics: 52.4
     discoverability: 66.1
     operational_transparency: 26.2
@@ -662,7 +662,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 37.8
+  previous_composite: 37.3
   provenance:
     agentic_access: derived
     contracts:
@@ -676,8 +676,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 18.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-28'
+  score: 25.7
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - baseURL: https://app.strongdm.com
@@ -175,6 +177,10 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/strongdm-llms.txt
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/strongdm/agentic-auth
 created: '2026-07-17'
 description: StrongDM is a Zero Trust Privileged Access Management (PAM) platform that brokers and governs access to infrastructure — databases, servers, Kubernetes clusters, cloud resources, network devices, and internal web apps — through a central control plane. It enforces policy and authorization continuously with adaptive action controls, full session recording and audit, and no standing privileges. Automation is exposed through the StrongDM Admin API, a gRPC-based control-plane API that first-party SDKs (Go, Java, Python, Ruby, C#) wrap with REST-like ergonomics and request signing, plus a Terraform provider and the sdm command-line client. This profile was enriched by the API Evangelist pipeline from StrongDM's public developer surface.
 finops:
@@ -206,12 +212,12 @@ overview: 'StrongDM is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The StrongDM catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  StrongDM''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, support, signup flow, and 19 more developer resources.'
+  StrongDM''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, support, signup flow, and 20 more developer resources.'
 plans:
 - name: StrongDM Plans Pricing
   plan_count: 3
   slug: strongdm-plans-pricing
-random_paper: 20
+random_paper: 10
 rate_limits:
 - limit_count: 4
   name: StrongDM Rate Limits
@@ -231,7 +237,7 @@ rules:
   slug: strongdm-rules
 score:
   band: developing
-  composite: 47.1
+  composite: 45.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -240,9 +246,9 @@ score:
       mean: 15.1
       score: 15.7
       weight: 0.15
-    base: 47.0
+    base: 45.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.09
+    uncapped: 45.39
   coverage:
     artifact_dirs: 33
     catalog_earned: 70.5
@@ -250,9 +256,9 @@ score:
     catalog_gap: 44.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
-    access_clarity: 46.8
+    access_clarity: 38.3
     contract_governance: 31.8
     contract_quality: 16.7
     developer_ergonomics: 71.4
@@ -277,8 +283,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

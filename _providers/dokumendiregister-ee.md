@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 3.9
-  scored_at: '2026-11-28'
+  score: 5.8
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -88,6 +90,10 @@ common:
   title: ''
   type: Website
   url: https://dokumendiregister.ee/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://dokumendiregister.ee/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-11-05'
   detail: No public API contract was found; attempts to fetch common OpenAPI URLs returned HTML pages.
@@ -105,10 +111,10 @@ name: Dokumendi Register
 nav: Providers
 network: true
 overview: Dokumendi Register is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Government, Estonia, Public Data, Search, and Free.
-random_paper: 22
+random_paper: 4
 score:
   band: minimal
-  composite: 7.6
+  composite: 8.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -117,9 +123,9 @@ score:
       mean: 13.3
       score: 11.8
       weight: 0.15
-    base: 7.85
+    base: 9.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.62
+    uncapped: 8.88
   coverage:
     artifact_dirs: 8
     catalog_earned: 27.0
@@ -127,12 +133,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
+    developer_ergonomics: 6.3
     discoverability: 66.1
     operational_transparency: 9.5
   jurisdiction:
@@ -149,8 +155,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

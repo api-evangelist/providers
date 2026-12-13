@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: REST API to manage payment workflows end to end — create projects, manage payers and payees, run KYC verification, and authorise payments to disburse funds securely. Secured with mTLS + API key + RSA-
@@ -226,10 +228,10 @@ overview: 'Shieldpay is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   Shieldpay''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, sandbox, and 27 more developer resources.'
-random_paper: 1
+random_paper: 11
 score:
   band: developing
-  composite: 50.1
+  composite: 49.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -238,9 +240,9 @@ score:
       mean: 20.4
       score: 33.1
       weight: 0.15
-    base: 48.24
+    base: 47.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.14
+    uncapped: 49.84
   coverage:
     artifact_dirs: 22
     catalog_earned: 37.0
@@ -248,12 +250,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 64.3
+    developer_ergonomics: 62.8
     discoverability: 73.2
     operational_transparency: 35.7
   previous_composite: 50.1
@@ -265,8 +267,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 33.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 30.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -92,6 +94,11 @@ apis:
   slug: companyfinders-com-types-api
 artifact_total: 19
 common:
+- group: other
+  href: https://artifacts.apis.io/companyfinders-com/capabilities/companyfinders-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/companyfinders-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/companyfinders-com/agentic-access/companyfinders-com-agentic-access.yml
   title: ''
@@ -212,6 +219,10 @@ common:
   title: ''
   type: llms.txt
   url: https://companyfinders.com/llms.txt
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://companyfinders.com/.well-known/agent-skills/index.json
 created: '2026-11-22'
 description: Company Finders provides a data service that identifies local businesses lacking a website or having a broken site. By scanning Google Maps listings across the United States, United Kingdom, Canada, Australia, New Zealand and Ireland, it counts businesses with no online presence and offers paid lists for lead generation. Users can purchase lists at $3 per 1,000 entries, with a minimum $1 charge, and also run SEO checks on existing sites. The platform offers an API and MCP server for programmatic access, enabling integration into custom tools and AI assistants. No account creation is required; an API key is provided upon purchase.
 image: https://companyfinders.com/opengraph-image
@@ -248,12 +259,12 @@ overview: 'Company Finders publishes 1 API contract, indexed on the [APIs.io](ht
   The Company Finders catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Company Finders'' developer surface includes getting-started guide, authentication, documentation, API reference, pricing, engineering blog, and 20 more developer resources.'
+  Company Finders'' developer surface includes getting-started guide, authentication, documentation, API reference, pricing, engineering blog, and 22 more developer resources.'
 plans:
 - name: Company Finders Plans Pricing
   plan_count: 4
   slug: companyfinders-com-plans-pricing
-random_paper: 24
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -269,7 +280,7 @@ rules:
   slug: companyfinders-com-rules
 score:
   band: developing
-  composite: 47.7
+  composite: 47.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -284,21 +295,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.85
+    base: 47.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.67
+    uncapped: 47.47
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.2
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 71.1
-    developer_ergonomics: 44.6
+    developer_ergonomics: 43.6
     discoverability: 76.7
     operational_transparency: 4.8
   needs_work:
@@ -307,6 +319,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 47.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -323,8 +336,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

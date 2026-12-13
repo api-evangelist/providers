@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-28'
+  score: 22.8
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.reactor.inc
@@ -208,6 +210,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/reactor-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/reactor-team/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://reactor.inc/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: Reactor is a real-time video AI platform that streams generative video from GPU-hosted models to web and mobile applications over WebRTC, with sub-second round-trip latency and no infrastructure to manage. Developers connect through a JavaScript/React SDK or an async Python SDK, mint short-lived session tokens from a long-lived account API key, and control generation with a command/event channel (set_prompt, start, pause, reset). Its model catalog includes Helios (interactive real-time generation), SANA-Streaming (video-to-video editing), LingBot and LingBot World 2 (navigable worlds), X2, LongLive-2.0 and HappyOyster. Reactor is backed by Amplify Partners and Lightspeed Venture Partners and is currently in public beta.
 image: https://www.reactor.inc/icon.png
@@ -222,11 +232,11 @@ overview: 'Reactor is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Reactor catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Reactor''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 26 more developer resources.'
+  Reactor''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 28 more developer resources.'
 random_paper: 24
 score:
   band: developing
-  composite: 48.6
+  composite: 48.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -235,9 +245,9 @@ score:
       mean: 17.9
       score: 17.3
       weight: 0.15
-    base: 48.73
+    base: 48.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.64
+    uncapped: 48.72
   coverage:
     artifact_dirs: 29
     catalog_earned: 37.0
@@ -245,12 +255,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 42.6
     contract_governance: 4.5
     contract_quality: 44.8
-    developer_ergonomics: 81.0
+    developer_ergonomics: 81.4
     discoverability: 73.2
     operational_transparency: 38.1
   previous_composite: 48.6
@@ -264,8 +274,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

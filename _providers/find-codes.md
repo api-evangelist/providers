@@ -17,7 +17,8 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: open
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 9.3
-  scored_at: '2026-11-28'
+  score: 13.8
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: MCP (Model Context Protocol) endpoint for the find.codes directory. A live tools/list request to https://find.codes/api/mcp returned three read-only tools (list_brands, get_code, search_codes) with op
@@ -111,7 +113,7 @@ overview: 'find.codes is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
 
   find.codes'' developer surface includes authentication, engineering blog, and 8 more developer resources.'
-random_paper: 0
+random_paper: 8
 score:
   band: emerging
   composite: 12.6
@@ -123,9 +125,9 @@ score:
       mean: 20.6
       score: 13.0
       weight: 0.15
-    base: 13.76
+    base: 13.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.62
+    uncapped: 12.56
   coverage:
     artifact_dirs: 11
     catalog_earned: 37.0
@@ -138,7 +140,7 @@ score:
     access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 75.0
     operational_transparency: 0.0
   previous_composite: 12.6
@@ -150,8 +152,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 13.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

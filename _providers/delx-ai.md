@@ -18,15 +18,16 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: served
+    cli: half
     consent_identity: deployed
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: documented
     error_semantics: derived
     event_surface_described: verified
     idempotency: verified
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 56.3
-  scored_at: '2026-11-28'
+  score: 61.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 948
   human_in_the_loop: 14
@@ -456,6 +458,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/delx-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://delx.ai/.well-known/agent-skills/index.json
 created: '2026-09-19'
 description: 'Delx is an independent, founder-led AI agent lab (David Batista) that publishes an agent-native stack on delx.ai: the free Delx Protocol for agent recovery, continuity, witness lineage and handoff (30 core MCP tools over Streamable HTTP at api.delx.ai/mcp, a JSON-RPC A2A endpoint at api.delx.ai/v1/a2a with a published agent card, a 15-operation OpenAPI 3.1 REST surface, and a CLI), plus Delx Commerce, a separate pay-per-result business of 987 x402/MPP-priced micro-utilities (image, speech, web extraction, data-quality, chain and agent-ops tools at $0.001-$0.08 USDC per call, settled on Base or Solana) described by a 987-operation OpenAPI 3.1 contract. Discovery is unusually complete for a small provider: RFC 9727 api-catalog, RFC 8414/9728 OAuth metadata, MCP server card, agentskills.io index, ARD ai-catalog, llms.txt, agents.txt, security.txt and an ERC-8004 on-chain agent identity are all served from the provider''s own hosts.'
 finops:
@@ -485,12 +491,12 @@ overview: 'Delx publishes 2 API contracts, indexed on the [APIs.io](https://apis
   The Delx catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Delx''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, pricing, and 49 more developer resources.'
+  Delx''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, pricing, and 50 more developer resources.'
 plans:
 - name: Delx Plans Pricing
   plan_count: 8
   slug: delx-ai-plans-pricing
-random_paper: 0
+random_paper: 4
 rate_limits:
 - limit_count: 1
   name: Delx Rate Limits
@@ -525,9 +531,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 69.97
+    base: 70.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.47
+    uncapped: 73.53
   coverage:
     artifact_dirs: 42
     catalog_earned: 64.5
@@ -540,7 +546,7 @@ score:
     access_clarity: 78.7
     contract_governance: 31.8
     contract_quality: 58.8
-    developer_ergonomics: 85.7
+    developer_ergonomics: 86.0
     discoverability: 86.7
     operational_transparency: 76.2
   previous_composite: 73.5
@@ -560,8 +566,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 43.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

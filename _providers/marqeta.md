@@ -28,7 +28,7 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: verified
+    event_surface_described: derived
     idempotency: verified
     markdown_negotiation: na
     mcp_server: false
@@ -41,11 +41,10 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 207
   human_in_the_loop: 12
@@ -833,7 +832,7 @@ modified: '2026-05-08'
 name: Marqeta
 nav: Providers
 network: true
-overview: 'Marqeta publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 81 APIs, including accepted countries API, Account API, Account Bundle Transitions API, and 78 more. Tagged areas include Fintech, Banking as a Service, Card Issuing, Payments, and Embedded Finance.
+overview: 'Marqeta publishes 81 API contracts indexed on the [APIs.io](https://apis.io/) network, including accepted countries API, Account API, Account Bundle Transitions API, and 78 more. Tagged areas include Fintech, Banking as a Service, Card Issuing, Payments, and Embedded Finance.
 
 
   The Marqeta catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
@@ -894,7 +893,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 50.33
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 21
     catalog_earned: 53.5
     catalog_earned_first_party: 0.0
     catalog_gap: 61.5
@@ -922,8 +921,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 32.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

@@ -4,6 +4,6 @@ layout: provider
 name: convention-over-configuration
 nav: Providers
 network: true
-random_paper: 9
+random_paper: 1
 slug: convention-over-configuration
 ---

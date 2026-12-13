@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-28'
+  score: 31.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -66,7 +68,7 @@ apis:
   description: The Ticket API from Arctic Wolf — 3 operation(s) for ticket.
   name: Arctic Wolf Ticket API
   slug: arctic-wolf-ticket-api
-artifact_total: 13
+artifact_total: 14
 collections:
 - collection_type: open
   name: Ticket Attachment API
@@ -78,6 +80,44 @@ collections:
   name: Attachment Ticket API
   slug: open-arctic-wolf-ticket-api
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://community.arcticwolf.com/site/terms
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.arcticwolf.com/en/onboarding-portal
+- group: design
+  href: https://artifacts.apis.io/arctic-wolf/rules/arctic-wolf-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/arctic-wolf-rules.yml
+- group: design
+  href: https://artifacts.apis.io/arctic-wolf/json-ld/arctic-wolf-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/arctic-wolf-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/arctic-wolf/vocabulary/arctic-wolf-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/arctic-wolf-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/arctic-wolf/hosts/arctic-wolf-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/arctic-wolf-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/arctic-wolf/integrations/arctic-wolf-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/arctic-wolf-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/arctic-wolf/vendors/arctic-wolf-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/arctic-wolf-vendors.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -164,22 +204,10 @@ common:
   title: ''
   type: Documentation
   url: https://docs.arcticwolf.com/en/developer-and-oem
-- group: docs
-  title: ''
-  type: APIReference
-  url: https://docs.arcticwolf.com/en/developer-and-oem/ticket-api/arctic-wolf-ticket-api/api-specifications/ticket-api
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://docs.arcticwolf.com/en/developer-and-oem/ticket-api/ticket-api-quick-start-guide/use-the-ticket-api
 - group: start
   title: ''
   type: Portal
   url: https://portal.arcticwolf.com/
-- group: operate
-  title: ''
-  type: Support
-  url: https://docs.arcticwolf.com/en/arctic-wolf-unified-portal
 - group: company
   title: ''
   type: Blog
@@ -196,10 +224,6 @@ common:
   title: ''
   type: SignUp
   url: https://portal.arcticwolf.com/
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://arcticwolf.com/terms-conditions/
 - group: commercial
   title: ''
   type: PrivacyPolicy
@@ -231,9 +255,22 @@ common:
   title: ''
   type: Attestations
   url: compliance/arctic-wolf-compliance.yml
+coverage:
+  checked: '2026-12-08'
+  detail: Docs at https://docs.arcticwolf.com/ return HTTP 403, blocking access to API specifications.
+  evidence:
+  - status: 403
+    url: https://docs.arcticwolf.com/
+  reason: auth-required
+  state: gated
 created: '2026-07-17'
 description: 'Arctic Wolf is a security operations company delivering 24x7 AI-driven managed detection and response (MDR), managed risk, incident response, and endpoint security through its cloud-native Aurora Platform and Concierge Security Team. For developers and OEM partners, Arctic Wolf exposes a set of REST and standards-based APIs via docs.arcticwolf.com and the Unified Portal: a Ticket API for programmatically listing, commenting on, and closing security tickets; a User API and Aurora Endpoint Defense API for user and endpoint management; and Threat Intelligence feed APIs (TAXII 1.1, TAXII 2.1, and a Blocklist API) for consuming indicators into your own security tooling. Authentication uses bearer JWT tokens generated from Personal API Keys in the Unified Portal, with regional service endpoints (US, EU, AU, CA pods).'
 image: https://arcticwolf.com/wp-content/uploads/2021/11/AW_LOGO_REVERSE-334.png
+jsonld:
+- class_count: 14
+  name: Arctic Wolf Context
+  property_count: 31
+  slug: arctic-wolf-context
 layout: provider
 modified: '2026-10-06'
 name: Arctic Wolf
@@ -242,10 +279,10 @@ network: true
 overview: 'Arctic Wolf publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Attachment API, Comment API, and Ticket API. Tagged areas include Company, Security, Cybersecurity, Managed Detection and Response, and Security Operations.
 
 
-  The Arctic Wolf catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Arctic Wolf catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Arctic Wolf''s developer surface includes authentication, documentation, API reference, getting-started guide, developer portal, support, engineering blog, and 27 more developer resources.'
+  Arctic Wolf''s developer surface includes getting-started guide, authentication, documentation, developer portal, engineering blog, pricing, signup flow, and 31 more developer resources.'
 random_paper: 23
 rules:
 - authorship: generated
@@ -277,22 +314,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.55
+    base: 42.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.29
+    uncapped: 44.25
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 41.5
+    artifact_dirs: 33
+    catalog_earned: 53.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
     access_clarity: 25.5
-    contract_governance: 18.2
-    contract_quality: 59.3
-    developer_ergonomics: 47.0
+    contract_governance: 22.0
+    contract_quality: 67.5
+    developer_ergonomics: 34.3
     discoverability: 73.2
     operational_transparency: 28.6
   previous_composite: 44.3
@@ -312,8 +349,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -327,7 +364,7 @@ security:
 - kind: domain-security
   name: Arctic Wolf Domain Security
   slug: arctic-wolf-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Arctic Wolf Vulnerability Disclosure
   slug: arctic-wolf-vulnerability-disclosure
@@ -335,10 +372,10 @@ security:
 - kind: trust-center
   name: Arctic Wolf Trust Center
   slug: arctic-wolf-trust-center
-  summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, FedRAMP, GDPR, CSA STAR
+  summary_line: SOC 2, ISO 27001
 skill_count: 1
 skills:
-- name: Triage Arctic Wolf security tickets
+- name: triage-arctic-wolf-security-tickets
   slug: arctic-wolf-triage-tickets
 slug: arctic-wolf
 tags:

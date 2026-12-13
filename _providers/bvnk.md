@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.4
-  scored_at: '2026-11-28'
+  score: 51.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -60,82 +62,276 @@ apis:
   baseurl_source: declared
   description: Create and manage addresses
   name: BVNK Address API
+  phrasing_intents:
+  - id: listAddresses
+    intent: List addresses in an asset pool
+    question: Which addresses exist in a given asset pool?
+  - id: createAddress
+    intent: Create a new address
+    question: How do I generate a new deposit address for a customer?
+  - id: validateAddress
+    intent: Validate a blockchain address
+    question: Is this blockchain address valid?
+  - id: getAddress
+    intent: Get an address
+    question: What are the details of one address?
+  - id: listTags
+    intent: List tags on an address
+    question: Which tags are set on an address?
+  phrasing_ops: 5
   slug: bvnk-address-api
 - baseURL: https://api.bvnk.com
   baseurl_source: declared
   description: Create and manage asset pools
   name: BVNK Asset Pool API
+  phrasing_intents:
+  - id: listAssetPools
+    intent: List digital asset pools
+    question: Which digital asset pools exist?
+  - id: createAssetPool
+    intent: Create a digital asset pool
+    question: How do I create a pool to hold digital assets?
+  - id: deleteAssetPool
+    intent: Delete an unused asset pool
+    question: Can I delete an asset pool that has no addresses or transactions?
+  - id: getAssetPool
+    intent: Get a digital asset pool
+    question: What are the details of one asset pool?
+  - id: updateAssetPool
+    intent: Update an asset pool
+    question: How do I rename an existing asset pool?
+  - id: getAssetPoolMaxWithdrawableAmount
+    intent: Get the max withdrawable amount from a pool
+    question: What is the largest amount I can withdraw from an asset pool?
+  - id: getAssetPoolBalance
+    intent: Get an asset pool's balance
+    question: How much of a given asset is in an asset pool?
+  - id: getAssetPoolSummary
+    intent: Summarize all asset pools
+    question: What is the overall summary across all my asset pools?
+  phrasing_ops: 8
   slug: bvnk-asset-pool-api
 - baseURL: https://api.bvnk.com
   baseurl_source: declared
   description: The Channels API from BVNK — 4 operation(s) for channels.
   name: BVNK Channels API
+  phrasing_intents:
+  - id: getApiV2Channel
+    intent: List a merchant's payment channels
+    question: Which payment channels does a merchant have set up?
+  - id: postApiV2Channel
+    intent: Create a payment channel
+    question: How do I create a channel so customers can pay me?
+  - id: getApiV2ChannelByUuid
+    intent: Get a payment channel
+    question: What are the details of one payment channel?
+  - id: getApiV2ChannelPaymentByUuid
+    intent: Get a payment made to a channel
+    question: How do I see a single payment that came in to a channel?
+  - id: getApiV2ChannelPayment
+    intent: List payments to a merchant's channels
+    question: Which payments have come in to a merchant's channels?
+  phrasing_ops: 5
   slug: bvnk-channels-api
 - baseURL: https://api.bvnk.com
   baseurl_source: declared
   conformant_ops: 3
   description: The Currencies API from BVNK — 3 operation(s) for currencies.
   name: BVNK Currencies API
+  phrasing_intents:
+  - id: listCurrenciesCrypto
+    intent: List cryptocurrencies available for payments
+    question: Which cryptocurrencies can end users choose when paying?
+  - id: listCurrenciesFiat
+    intent: List fiat currencies for payment pages
+    question: Which fiat currencies can I display on a payment page?
+  - id: listCurrenciesDeposit
+    intent: List currencies for new wallets
+    question: Which currencies can I use to create a new wallet?
+  phrasing_ops: 3
   slug: bvnk-currencies-api
 - baseURL: https://api.bvnk.com
   baseurl_source: declared
   description: Create and manage data exports
   name: BVNK Export API
+  phrasing_intents:
+  - id: getExports
+    intent: List balance exports
+    question: Which balance exports have been run and when?
+  - id: createBalanceExport
+    intent: Export balances to CSV
+    question: How do I export balances for an asset pool as CSV?
+  - id: getExport
+    intent: Download a balance export
+    question: Where do I download the CSV of a balance export?
+  phrasing_ops: 3
   slug: bvnk-export-api
 - baseURL: https://api.bvnk.com
   baseurl_source: declared
   description: Network fee estimation
   name: BVNK Fee API
+  phrasing_intents:
+  - id: estimateTransactionFee
+    intent: Estimate a blockchain transaction fee
+    question: How much will it cost to send a transaction on a given network?
+  phrasing_ops: 1
   slug: bvnk-fee-api
 - baseURL: https://api.bvnk.com
   baseurl_source: declared
   description: Create and manage key-pairs
   name: BVNK Key Pair API
+  phrasing_intents:
+  - id: listKeyPairs
+    intent: List key pairs in an asset pool
+    question: Which key pairs exist in my asset pool?
+  - id: createKeyPair
+    intent: Create a key pair for an asset pool
+    question: How do I generate a new key pair for a pool?
+  - id: getKeyPair
+    intent: Get a key pair
+    question: What are the details of a key pair?
+  phrasing_ops: 3
   slug: bvnk-key-pair-api
 - baseURL: https://api.bvnk.com
   baseurl_source: declared
   description: The Merchant IDs API from BVNK — 1 operation(s) for merchant ids.
   name: BVNK Merchant IDs API
+  phrasing_intents:
+  - id: merchantIdList
+    intent: List my merchant IDs
+    question: Which merchant IDs have I set up on my account?
+  - id: merchantIdCreate
+    intent: Create a merchant ID
+    question: How do I create a merchant ID to receive pay-ins and pay-outs?
+  phrasing_ops: 2
   slug: bvnk-merchant-ids-api
 - baseURL: https://api.bvnk.com
   baseurl_source: declared
   description: The Network API from BVNK — 1 operation(s) for network.
   name: BVNK Network API
+  phrasing_intents:
+  - id: getNetworks
+    intent: List supported blockchains and assets
+    question: Which blockchains and their native assets does the network support?
+  phrasing_ops: 1
   slug: bvnk-network-api
 - baseURL: https://api.bvnk.com
   baseurl_source: declared
   description: The Payments API from BVNK — 3 operation(s) for payments.
   name: BVNK Payments API
+  phrasing_intents:
+  - id: getApiV1PaySummary
+    intent: List a merchant's payments
+    question: How do I see all payments made by a merchant?
+  - id: postApiV1PaySummary
+    intent: Create a payment
+    question: How do I create a payment to collect money from a customer?
+  - id: getApiV1PayByUuidSummary
+    intent: Get a payment by UUID
+    question: How do I look up a payment when I only have its UUID?
+  - id: putApiV1PayValidate
+    intent: Validate a crypto payout address
+    question: How do I check that a crypto address is valid before sending a payout?
+  phrasing_ops: 4
   slug: bvnk-payments-api
 - baseURL: https://api.bvnk.com
   baseurl_source: declared
   description: The Return API from BVNK — 1 operation(s) for return.
   name: BVNK Return API
+  phrasing_intents:
+  - id: createReturnTransactionRequest
+    intent: Return funds deposited to a digital wallet
+    question: How do I return funds that were deposited to a digital wallet?
+  phrasing_ops: 1
   slug: bvnk-return-api
 - baseURL: https://api.bvnk.com
   baseurl_source: declared
   description: Manage screening requests
   name: BVNK Screening API
+  phrasing_intents:
+  - id: manuallyActionHeldTransfer
+    intent: Approve or reject a held transfer
+    question: Can I approve a transfer that is currently held?
+  - id: listScreenings
+    intent: List screening results for transfers
+    question: Which transfers were flagged by screening?
+  phrasing_ops: 2
   slug: bvnk-screening-api
 - baseURL: https://api.bvnk.com
   baseurl_source: declared
   description: The Trading and Conversions API from BVNK — 4 operation(s) for trading and conversions.
   name: BVNK Trading and Conversions API
+  phrasing_intents:
+  - id: quoteCreate
+    intent: Get a quote to convert between wallets
+    question: How do I get an estimate of how much I'll receive when converting between wallets?
+  - id: quoteAccept
+    intent: Execute a quote
+    question: How do I turn a quote into a conversion between wallets?
+  - id: quoteRead
+    intent: Get a quote
+    question: What are the details of a specific quote?
+  - id: quoteList
+    intent: List quotes for a merchant
+    question: Which conversion quotes have been created for a merchant?
+  phrasing_ops: 4
   slug: bvnk-trading-and-conversions-api
 - baseURL: https://api.bvnk.com
   baseurl_source: declared
   description: Create and manage transactions
   name: BVNK Transaction API
+  phrasing_intents:
+  - id: claimTransaction
+    intent: Claim a blockchain transaction
+    question: How do I claim a transaction that already exists on the blockchain?
+  - id: listTransactions
+    intent: List transactions in an asset pool
+    question: Which transactions have happened in an asset pool?
+  - id: getTransactionById
+    intent: Get a transaction
+    question: What are the details of one transaction?
+  phrasing_ops: 3
   slug: bvnk-transaction-api
 - baseURL: https://api.bvnk.com
   baseurl_source: declared
   description: The Transaction Request API from BVNK — 3 operation(s) for transaction request.
   name: BVNK Transaction Request API
+  phrasing_intents:
+  - id: listTransactionRequests
+    intent: List transaction requests
+    question: Which blockchain transactions are waiting for approval?
+  - id: createTransaction
+    intent: Create a digital asset transaction
+    question: How do I move crypto assets from one address to another on Layer1?
+  - id: createStakingTransaction
+    intent: Stake crypto on a network
+    question: How do I stake crypto on a blockchain network?
+  - id: getTransactionRequestById
+    intent: Get a transaction request
+    question: What are the details of one transaction request?
+  phrasing_ops: 4
   slug: bvnk-transaction-request-api
 - baseURL: https://api.bvnk.com
   baseurl_source: declared
   description: The Wallets API from BVNK — 4 operation(s) for wallets.
   name: BVNK Wallets API
+  phrasing_intents:
+  - id: walletList
+    intent: List my wallets
+    question: Which wallets exist on my account?
+  - id: walletCreate
+    intent: Create a wallet
+    question: How do I open a new wallet in a given currency?
+  - id: walletRGet
+    intent: Get a wallet
+    question: What are the details of one wallet?
+  - id: walletBalanceList
+    intent: List wallet balances
+    question: What are the current balances of my wallets?
+  - id: transactionReport
+    intent: Export wallet transaction history
+    question: How do I download my wallet transaction history as CSV or JSON?
+  phrasing_ops: 5
   slug: bvnk-wallets-api
 artifact_total: 47
 asyncapis:
@@ -407,6 +603,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/bvnk-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/bvnk/agent-wallet-cli
 created: '2026-08-08'
 description: BVNK is a stablecoin payments infrastructure company that lets businesses move money between fiat and stablecoins over a single API. The platform covers merchant crypto payment collection through payment links and blockchain channels, embedded stablecoin wallets and named virtual accounts (vIBAN) in EUR, GBP and USD, fiat pay-ins and payouts over SWIFT, ACH, Fedwire and local rails, on-ramp and off-ramp conversion, card issuing, treasury and trading, plus customer onboarding, compliance and Travel Rule workflows. Developers integrate over a REST API authenticated with Hawk HMAC-SHA256 request signing, with webhooks for every payment, wallet, card and onboarding lifecycle event, a full sandbox with a payment simulator, and a Postman collection generated from the OpenAPI. BVNK operates as a regulated EMI in the UK (FCA) and Malta (MFSA), is ISO 27001:2022 and SOC 2 Type II certified, and also runs the Layer1 institutional digital-asset platform.
 image: https://cdn.prod.website-files.com/66dacc76fb28939d860bf57c/66fc3ae406ca2e2c41d2ccff_og-image.png
@@ -425,8 +625,8 @@ overview: 'BVNK publishes 2 API contracts, indexed on the [APIs.io](https://apis
   The BVNK catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  BVNK''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 39 more developer resources.'
-random_paper: 17
+  BVNK''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 40 more developer resources.'
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -447,7 +647,7 @@ scopes:
   summary_line: 156 scopes · clientCredentials
 score:
   band: strong
-  composite: 56.6
+  composite: 56.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -462,9 +662,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.64
+    base: 55.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.57
+    uncapped: 56.69
   coverage:
     artifact_dirs: 38
     catalog_earned: 41.5
@@ -472,12 +672,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 42.6
     contract_governance: 31.8
     contract_quality: 59.3
-    developer_ergonomics: 75.6
+    developer_ergonomics: 76.2
     discoverability: 71.7
     operational_transparency: 47.6
   previous_composite: 56.6
@@ -503,8 +703,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

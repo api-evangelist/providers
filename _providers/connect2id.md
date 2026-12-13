@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 14
 apis:
 - description: OAuth 2.0 / OpenID Connect authorization endpoint.
@@ -190,10 +192,10 @@ overview: 'Connect2id is listed with 14 APIs on the [APIs.io](https://apis.io/) 
 
 
   Connect2id''s developer surface includes documentation, API reference, getting-started guide, changelog, engineering blog, support, authentication, and 12 more developer resources.'
-random_paper: 13
+random_paper: 21
 score:
   band: emerging
-  composite: 25.2
+  composite: 24.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -202,9 +204,9 @@ score:
       mean: 15.1
       score: 13.7
       weight: 0.15
-    base: 25.36
+    base: 25.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.15
+    uncapped: 24.87
   coverage:
     artifact_dirs: 10
     catalog_earned: 35.0
@@ -212,12 +214,12 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 61.9
+    developer_ergonomics: 60.5
     discoverability: 62.5
     operational_transparency: 19.0
   previous_composite: 25.2
@@ -228,8 +230,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

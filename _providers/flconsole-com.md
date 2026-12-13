@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Free MCP server for Upwork job alerts, providing streaming HTTP endpoints for job search and filters.
@@ -100,7 +102,7 @@ overview: 'flconsole is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   flconsole''s developer surface includes documentation, engineering blog, and 7 more developer resources.'
-random_paper: 3
+random_paper: 13
 score:
   band: emerging
   composite: 12.7
@@ -112,11 +114,11 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 13.1
+    base: 13.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.74
+    uncapped: 12.68
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -127,7 +129,7 @@ score:
     access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 73.2
     operational_transparency: 0.0
   needs_work:
@@ -145,13 +147,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/flconsole-com/flconsole-com-2026-12-08T205828.png
 security:
 - kind: domain-security
   name: flconsole Domain Security

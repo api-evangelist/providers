@@ -1,6 +1,6 @@
 {
- "total": 40,
- "shown": 40,
+ "total": 41,
+ "shown": 41,
  "limit": 1000,
  "bands": [
   {
@@ -16,7 +16,7 @@
      "slug": "stotles",
      "description": "Stotles is a B2G (business-to-government) public sector procurement and sales intelligence platform for the UK and Ireland. It aggregates procurement notices, contract awards, framework agreements, buyer spend history, and verified decision-maker contacts from public sources such as Find a Tender, Contracts Finder, Digital Marketplace, TED, and Public Contracts Scotland, then layers tender discovery, market intelligence, AI-assisted bid qualification (Bid Studio), account targeting (Sales Studio), and pipeline management on top so suppliers can find, qualify, and win government contracts. Delivered as a SaaS web application at app.stotles.com, and — since 2026 — as a programmable surface: the Stotles Public API is a documented OpenAPI 3.1.0 REST service at api.stotles.com/v1 covering notices, buyers, suppliers and framework agreements, alongside a hosted Model Context Protocol server at api.stotles.com/mcp that brings the same market data into AI chat tools and agents. Both authenticate with a static x-api-key header; keys are issued by a Customer Success Manager rather than self-serve, and MCP access is in beta behind a waitlist.",
      "screenshot": "https://artifacts.apis.io/stotles/screenshots/stotles-2026-08-17T082131.png",
-     "score": 58.2,
+     "score": 58.0,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -24,11 +24,11 @@
       "contract_quality": 60.7,
       "contract_governance": 31.8,
       "operational_transparency": 31.0,
-      "developer_ergonomics": 49.4,
+      "developer_ergonomics": 48.3,
       "access_clarity": 85.1
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
@@ -43,7 +43,7 @@
        }
       ]
      },
-     "agent_score": 66.9,
+     "agent_score": 66.3,
      "agent_band": "agent-native",
      "agent_dims": {
       "spec_presence": true,
@@ -56,7 +56,7 @@
       "openapi_examples": "verified",
       "rate_limit_signal": "verified",
       "event_surface_described": false,
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -71,73 +71,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 1
-    },
-    {
-     "name": "TransCAPI",
-     "slug": "transcapi",
-     "description": "TransCAPI provides a public transport API covering the United Kingdom and Ireland, with extensions to the Netherlands and Belgium. It offers live bus and train timetables, journey planning, rail fare data, disruption alerts, bus punctuality metrics, reachability maps, and webhook notifications. The service includes a free tier of 100 requests per day and paid plans for higher volume.",
-     "screenshot": "https://artifacts.apis.io/transcapi/screenshots/transcapi-2026-11-03T145020.png",
-     "score": 57.4,
-     "band": "strong",
-     "band_label": "Strong",
-     "facets": {
-      "discoverability": 64.3,
-      "contract_quality": 49.3,
-      "contract_governance": 22.0,
-      "operational_transparency": 47.6,
-      "developer_ergonomics": 68.3,
-      "access_clarity": 74.5
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 28.4,
-      "matched_via": "fallback"
-     },
-     "agent_score": 26.9,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": "documented",
-      "openapi_examples": false,
-      "rate_limit_signal": "documented",
-      "event_surface_described": false,
-      "agent_skills": "unknown",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 2
     },
     {
      "name": "AccountsIQ",
      "slug": "accountsiq",
      "description": "AccountsIQ is a cloud accounting and financial management platform for mid-sized businesses and multi-entity group structures, headquartered in Dublin, Ireland. The platform covers the general ledger, accounts receivable and payable, banking and bank-feed reconciliation, budgeting, cashflow forecasting, fixed assets, stock, sales and purchase order processing, multi-currency consolidation and business intelligence. Its public integration surface is the AIQ SOAP API, published as two WSDL contracts — Integration 1.1 (session-token Login authentication) and Integration 2.0 (OAuth 2.0 client-credentials via TokenGet/TokenRefresh) — served from four regional deployments (eu1, eu2, uk1, us1) and documented in the openly published AccountsIQ API Wiki, with first-party Postman collections for every region and version.",
      "screenshot": "https://artifacts.apis.io/accountsiq/screenshots/accountsiq-2026-10-11T092528.png",
-     "score": 55.6,
+     "score": 55.3,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -145,11 +90,11 @@
       "contract_quality": 36.3,
       "contract_governance": 18.2,
       "operational_transparency": 19.0,
-      "developer_ergonomics": 70.8,
+      "developer_ergonomics": 69.2,
       "access_clarity": 95.7
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -157,7 +102,7 @@
       "score": 23.5,
       "matched_via": "fallback"
      },
-     "agent_score": 20.4,
+     "agent_score": 19.9,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -170,7 +115,7 @@
       "openapi_examples": "documented",
       "rate_limit_signal": "documented",
       "event_surface_described": false,
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -185,7 +130,68 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 2
+    },
+    {
+     "name": "TransCAPI",
+     "slug": "transcapi",
+     "description": "TransCAPI provides a public transport API covering the United Kingdom and Ireland, with extensions to the Netherlands and Belgium. It offers live bus and train timetables, journey planning, rail fare data, disruption alerts, bus punctuality metrics, reachability maps, and webhook notifications. The service includes a free tier of 100 requests per day and paid plans for higher volume.",
+     "screenshot": "https://artifacts.apis.io/transcapi/screenshots/transcapi-2026-11-03T145020.png",
+     "score": 54.7,
+     "band": "strong",
+     "band_label": "Strong",
+     "facets": {
+      "discoverability": 64.3,
+      "contract_quality": 49.3,
+      "contract_governance": 22.0,
+      "operational_transparency": 47.6,
+      "developer_ergonomics": 62.1,
+      "access_clarity": 74.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 18.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 25.0,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "documented",
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 3
     }
@@ -201,80 +207,23 @@
    "shown": 3,
    "providers": [
     {
-     "name": "Centrica",
-     "slug": "centrica",
-     "description": "Centrica plc is the FTSE-listed British energy and services group behind British Gas, the United Kingdom's largest household energy supplier, along with Bord Gais Energy in Ireland, Centrica Business Solutions, Centrica Energy (its wholesale power, gas and LNG trading arm) and the Hive connected-home brand. It sits across the whole value chain — upstream gas and storage at Rough, generation and battery flexibility, wholesale trading and route-to-market, retail supply to roughly ten million UK homes, and a field-service engineering business — after exiting North America with the sale of Direct Energy to NRG in January 2021 to refocus on the UK and Ireland. Its API posture is honestly closed: Britain mandated the smart-metering INFRASTRUCTURE (the licensed Smart DCC monopoly and the SMETS2 rollout) rather than a consumer data right, so Centrica has no Consumer Data Right, no Green Button and no standards-conformant consumer usage endpoint. The DESNZ non-domestic smart meter data access requirement that does bind it is discharged by a written request answered within ten working days, not by an API. Household consumers reach their own data only through the British Gas app and account login; business customers through the Energy360 DataView portal. The single publicly reachable developer surface found is the Centrica FieldOps Azure API Management developer portal — a partner field-operations platform in its development environment — and Centrica publishes no open grid or market data of its own, leaving that to NESO, Elexon and the DNOs.",
-     "screenshot": "https://artifacts.apis.io/centrica/screenshots/centrica-2026-08-07T163224.png",
-     "score": 52.3,
-     "band": "developing",
-     "band_label": "Developing",
-     "facets": {
-      "discoverability": 73.2,
-      "contract_quality": 50.0,
-      "contract_governance": 18.2,
-      "operational_transparency": 42.9,
-      "developer_ergonomics": 49.4,
-      "access_clarity": 63.8
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Energy & Utilities",
-      "regime_id": "energy_utilities",
-      "score": 32.0,
-      "matched_via": "tags"
-     },
-     "agent_score": 31.5,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "served",
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": "verified",
-      "rate_limit_signal": "documented",
-      "event_surface_described": false,
-      "agent_skills": "derived",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": "served",
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 4
-    },
-    {
      "name": "AMCS Group",
      "slug": "amcs-group",
      "description": "AMCS Group is an enterprise cloud software provider for the waste, recycling, resource and transport industries, headquartered in Ireland and backed by Insight Partners. Its flagship AMCS Platform exposes a REST API spanning Core, ERP Platform, Pay, Scale, TLV and Vision AI services, covering directory, accounting, transport, fleet, municipal and weighbridge operations. The API authenticates with a Personal Access Token exchanged for a session cookie, ships Swagger documentation, a hosted sandbox, a Node.js reference client, a Terraform provider, and an API Accelerator Program with pre-coded, MIT-licensed integration templates covering most of a typical integration project.",
      "screenshot": "https://artifacts.apis.io/amcs-group/screenshots/amcs-group-2026-07-25T200033.png",
-     "score": 48.4,
+     "score": 53.1,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
-      "discoverability": 78.6,
-      "contract_quality": 44.1,
-      "contract_governance": 18.2,
-      "operational_transparency": 19.0,
-      "developer_ergonomics": 78.0,
+      "discoverability": 80.4,
+      "contract_quality": 58.0,
+      "contract_governance": 22.0,
+      "operational_transparency": 26.2,
+      "developer_ergonomics": 76.2,
       "access_clarity": 36.2
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -282,7 +231,7 @@
       "score": 15.8,
       "matched_via": "tags"
      },
-     "agent_score": 33.6,
+     "agent_score": 33.1,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -295,7 +244,7 @@
       "openapi_examples": "partial",
       "rate_limit_signal": false,
       "event_surface_described": false,
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -310,7 +259,68 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 4
+    },
+    {
+     "name": "Centrica",
+     "slug": "centrica",
+     "description": "Centrica plc is the FTSE-listed British energy and services group behind British Gas, the United Kingdom's largest household energy supplier, along with Bord Gais Energy in Ireland, Centrica Business Solutions, Centrica Energy (its wholesale power, gas and LNG trading arm) and the Hive connected-home brand. It sits across the whole value chain — upstream gas and storage at Rough, generation and battery flexibility, wholesale trading and route-to-market, retail supply to roughly ten million UK homes, and a field-service engineering business — after exiting North America with the sale of Direct Energy to NRG in January 2021 to refocus on the UK and Ireland. Its API posture is honestly closed: Britain mandated the smart-metering INFRASTRUCTURE (the licensed Smart DCC monopoly and the SMETS2 rollout) rather than a consumer data right, so Centrica has no Consumer Data Right, no Green Button and no standards-conformant consumer usage endpoint. The DESNZ non-domestic smart meter data access requirement that does bind it is discharged by a written request answered within ten working days, not by an API. Household consumers reach their own data only through the British Gas app and account login; business customers through the Energy360 DataView portal. The single publicly reachable developer surface found is the Centrica FieldOps Azure API Management developer portal — a partner field-operations platform in its development environment — and Centrica publishes no open grid or market data of its own, leaving that to NESO, Elexon and the DNOs.",
+     "screenshot": "https://artifacts.apis.io/centrica/screenshots/centrica-2026-08-07T163224.png",
+     "score": 52.1,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 73.2,
+      "contract_quality": 50.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 42.9,
+      "developer_ergonomics": 48.3,
+      "access_clarity": 63.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 32.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 31.0,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": "verified",
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 5
     },
@@ -318,6 +328,7 @@
      "name": "CalvingWatch",
      "slug": "calvingwatch-com",
      "description": "CalvingWatch provides AI-powered calving alerts using existing shed cameras. Farmers receive notifications when cows show calving signs, helping monitor livestock without new hardware. The Irish company Maranox Technologies Limited develops the service, offering mobile apps for iOS and Android, and operates a testing program with farms. Their platform processes camera images to detect repeated calving evidence, aiming to improve farm management and animal welfare.",
+     "screenshot": "https://artifacts.apis.io/calvingwatch-com/screenshots/calvingwatch-com-2026-12-08T195239.png",
      "score": 39.7,
      "band": "developing",
      "band_label": "Developing",
@@ -326,11 +337,11 @@
       "contract_quality": 57.0,
       "contract_governance": 22.0,
       "operational_transparency": 9.5,
-      "developer_ergonomics": 4.8,
+      "developer_ergonomics": 4.7,
       "access_clarity": 60.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -366,7 +377,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 6
     }
@@ -378,15 +391,15 @@
    "label": "Thin",
    "range": "26.2 – 39.2",
    "blurb": "Limited machine-readable signal beyond documentation a human can read.",
-   "count": 2,
-   "shown": 2,
+   "count": 3,
+   "shown": 3,
    "providers": [
     {
      "name": "Abi Global Health",
      "slug": "abiglobalhealth",
      "description": "Abi Global Health is an AI-native healthcare navigation, virtual care orchestration and clinical cost management platform founded in Dublin, Ireland in 2016. Abi sells to health insurers, employee benefits providers, TPAs, assistance companies, digital health organisations, pharmaceutical companies and public health programmes rather than direct to consumers, and delivers text, voice and video consultations, mental-health screening, form-based prescriptions and the Abi Navigator AI triage assistant through chat apps, an embeddable widget, a web app and a partner REST API. The Abi API (documented at docs.abi.ai, base https://client-api.abi.ai with Hong Kong and mainland-China regional bases) covers users, subscriptions, consultations, prescriptions, Health Navigator conversations and outbound webhooks, and is gated behind a partner account and an issued API key.",
      "screenshot": "https://artifacts.apis.io/abiglobalhealth/screenshots/abiglobalhealth-2026-10-11T092413.png",
-     "score": 36.3,
+     "score": 36.1,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -394,11 +407,11 @@
       "contract_quality": 39.0,
       "contract_governance": 33.3,
       "operational_transparency": 11.9,
-      "developer_ergonomics": 33.3,
+      "developer_ergonomics": 32.6,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Health",
@@ -434,16 +447,77 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 7
+    },
+    {
+     "name": "AI Visibility Census",
+     "slug": "aivisibilitycensus-com",
+     "description": "AI Visibility Census provides a searchable index of AI‑related companies, tools, and services. Each month it surveys the web to capture which AI products are mentioned, compiling the data into a public, CC‑BY‑4.0 licensed dataset. The site offers a searchable API for querying these census results, a blog of findings, and a collection of free tools and experiments for AI practitioners. Based in Dublin, Ireland, the service aims to increase transparency in the AI ecosystem by making visibility data openly available.",
+     "screenshot": "https://artifacts.apis.io/aivisibilitycensus-com/screenshots/aivisibilitycensus-com-2026-12-08T191827.png",
+     "score": 34.7,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 73.2,
+      "contract_quality": 44.4,
+      "contract_governance": 22.0,
+      "operational_transparency": 19.0,
+      "developer_ergonomics": 17.9,
+      "access_clarity": 34.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Government & Public Sector",
+      "regime_id": "government",
+      "score": 17.3,
+      "matched_via": "tags"
+     },
+     "agent_score": 43.7,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "na",
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": "na",
+      "error_semantics": "derived",
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "verified",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": "na",
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 8
     },
     {
      "name": "University College Dublin",
      "slug": "ucd",
      "description": "University College Dublin is Ireland's largest university, a public research institution in Belfield, Dublin. It operates no API programme: there is no developer portal, no API key issuance, no OAuth authorization server and no first-party OpenAPI anywhere on a ucd.ie host. What it does operate, verified live on 2026-08-30, is three real machine-readable surfaces — an OAI-PMH 2.0 harvesting endpoint for Research Repository UCD (17,167 records, fourteen metadata formats, plus an OpenAIRE CRIS base URL), a SAML 2.0 Shibboleth Identity Provider registered in Edugate/eduGAIN as https://sso.ucd.ie/idp/shibboleth with scope ucd.ie, and static Dublin Core collection data exports from the UCD Digital Library. Everything else is somebody else's engineering under UCD's name: the repository platform is DSpace-CRIS hosted by 4Science, library discovery is Serials Solutions, and the Dúchas API for the National Folklore Collection — the collection is UCD's, the platform is DCU's — was withdrawn by its operator and now returns HTTP 500 on every path. This profile was re-run under the university pipeline on 2026-08-30 and the previously catalogued Dúchas contracts were removed.",
      "screenshot": "https://artifacts.apis.io/ucd/screenshots/ucd-2026-08-17T130228.png",
-     "score": 34.5,
+     "score": 34.3,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -451,11 +525,11 @@
       "contract_quality": 53.6,
       "contract_governance": 27.3,
       "operational_transparency": 9.5,
-      "developer_ergonomics": 28.6,
+      "developer_ergonomics": 27.9,
       "access_clarity": 25.5
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Education & Research",
@@ -491,9 +565,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 8
+     "rank": 9
     }
    ]
   },
@@ -502,8 +578,8 @@
    "label": "Emerging",
    "range": "11 – 26.1",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
-   "count": 12,
-   "shown": 12,
+   "count": 11,
+   "shown": 11,
    "providers": [
     {
      "name": "Ceartas",
@@ -518,11 +594,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 23.8,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 76.6
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -558,16 +634,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 9
+     "rank": 10
     },
     {
      "name": "basketwatchireland-com",
      "slug": "basketwatchireland-com",
      "description": "BasketWatch provides independent Irish grocery price intelligence, tracking daily shelf prices, promotions and loyalty offers across major supermarkets such as Aldi, Tesco, SuperValu, Dunnes Stores and Lidl. It offers a public API, dashboards, data stories and a free price comparison tool, delivering over 50,000 product price points each day.",
      "screenshot": "https://artifacts.apis.io/basketwatchireland-com/screenshots/basketwatchireland-com-2026-11-03T121604.png",
-     "score": 25.7,
+     "score": 25.6,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -575,11 +653,11 @@
       "contract_quality": 27.4,
       "contract_governance": 22.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 14.3,
+      "developer_ergonomics": 14.0,
       "access_clarity": 36.2
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -615,16 +693,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 10
+     "rank": 11
     },
     {
      "name": "Trinity College Dublin",
      "slug": "trinity-college-dublin",
      "description": "Trinity College Dublin, the University of Dublin, founded in 1592, is Ireland's oldest university and a legal deposit library for Ireland and the United Kingdom since 1801. Trinity operates no public developer portal, publishes no OpenAPI, issues no API keys and runs no documented open-API programme — and this profile says so rather than padding the gap. What Trinity does operate, and what is recorded here, is standards-based scholarly and identity infrastructure: a self-hosted Shibboleth Identity Provider on its own domain (idp.tcd.ie, scope tcd.ie) registered in HEAnet's Edugate federation and exported to eduGAIN; a Microsoft Entra ID tenant with live OIDC discovery; an OpenSearch 1.1 description document authored by Trinity's own Digital and Web team; DataCite consortium membership with five prefixes and 16,031 DOIs across five registered repositories; and Crossref membership. Its two flagship repositories — TARA (DSpace) and Digital Collections (Hyrax/Samvera, home of the Book of Kells) — sit on Trinity's own hosts but are fronted by Cloudflare and F5 bot-mitigation that returns a challenge to every unattended client, so they are live but not machine-callable. eDeposit Ireland, the national legal-deposit repository Trinity Library administers, is the one repository that answers a harvester, and it does so as a tenant on Atmire's Open Repository platform rather than as Trinity's own engineering.",
      "screenshot": "https://artifacts.apis.io/trinity-college-dublin/screenshots/trinity-college-dublin-2026-06-20T195720.png",
-     "score": 23.8,
+     "score": 23.7,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -632,11 +712,11 @@
       "contract_quality": 16.8,
       "contract_governance": 0.0,
       "operational_transparency": 9.5,
-      "developer_ergonomics": 26.2,
+      "developer_ergonomics": 25.6,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Education & Research",
@@ -672,16 +752,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 11
+     "rank": 12
     },
     {
      "name": "LegitFit",
      "slug": "legitfit",
      "description": "LegitFit is an Irish gym, studio and fitness-business management platform based in Cork, serving gyms, yoga and pilates studios, CrossFit boxes, leisure centres, personal trainers and multi-location operators. The product covers class and appointment scheduling with drag-and-drop timetables and waiting lists, membership and package management with auto-renewals, integrated online and offline payments built on Stripe, client and staff management, payroll and performance tracking, exercise programming, automated communications and lead nurture, a branded member app, and an AI assistant (\"Lia\") for revenue forecasting and programming. LegitFit publishes no public developer portal or OpenAPI description, but it does operate an OAuth 2.1-protected Model Context Protocol (MCP) server at https://legitfit.com/api/mcp, discoverable through RFC 8414 authorization-server and RFC 9728 protected-resource metadata, with mcp:read and mcp:write scopes.",
      "screenshot": "https://artifacts.apis.io/legitfit/screenshots/legitfit-2026-07-25T224838.png",
-     "score": 23.2,
+     "score": 23.1,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -689,11 +771,11 @@
       "contract_quality": 0.0,
       "contract_governance": 18.2,
       "operational_transparency": 19.0,
-      "developer_ergonomics": 19.0,
+      "developer_ergonomics": 18.6,
       "access_clarity": 34.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -729,64 +811,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 12
-    },
-    {
-     "name": "Open GI",
-     "slug": "open-gi",
-     "description": "Open GI is a Worcester-headquartered insurance software house that has supplied the UK and Ireland general insurance market for more than 45 years, serving over 600 broker, MGA and insurer customers across personal and commercial lines. Its product estate spans the legacy Core policy administration system and the newer cloud Mobius platform — policy administration and client management, product management, Insurer Hosted Pricing (IHP and IHP+), Ratings, the Dynamic Pricing Tool, quote-and-buy websites, customer portals and a Partner Network of 150-plus insurers, aggregators, premium finance, payment and data-enrichment providers. Its API posture is honestly partner-gated. Mobius genuinely ships APIs — Open GI's own public release notes describe Client Checks / sanctions-check endpoints and an API-triggered custom-event call — but the Mobius Developer Portal is a customer-only surface whose URL Open GI does not publish, no developer, docs, api or partners subdomain resolves on opengi.co.uk, every /developers, /developer, /api and /partners path on the marketing site returns 404, and even the company's own API Terms of Use page is password-protected. There is no public self-serve developer portal, no downloadable OpenAPI or Swagger, no public sandbox, no published auth model and no ACORD reference anywhere on the public site; insurer connectivity is delivered through UK-market EDI messaging inside the platform and through pre-agreed Partner Network integrations rather than through an open API programme.",
-     "screenshot": "https://artifacts.apis.io/open-gi/screenshots/open-gi-2026-08-07T190454.png",
-     "score": 20.2,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 57.1,
-      "contract_quality": 0.0,
-      "contract_governance": 18.2,
-      "operational_transparency": 14.3,
-      "developer_ergonomics": 16.7,
-      "access_clarity": 36.2
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Insurance",
-      "regime_id": "insurance",
-      "score": 15.8,
-      "matched_via": "tags"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 13
     },
@@ -803,11 +830,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 61.7
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -843,15 +870,76 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 14
+    },
+    {
+     "name": "Open GI",
+     "slug": "open-gi",
+     "description": "Open GI is a Worcester-headquartered insurance software house that has supplied the UK and Ireland general insurance market for more than 45 years, serving over 600 broker, MGA and insurer customers across personal and commercial lines. Its product estate spans the legacy Core policy administration system and the newer cloud Mobius platform — policy administration and client management, product management, Insurer Hosted Pricing (IHP and IHP+), Ratings, the Dynamic Pricing Tool, quote-and-buy websites, customer portals and a Partner Network of 150-plus insurers, aggregators, premium finance, payment and data-enrichment providers. Its API posture is honestly partner-gated. Mobius genuinely ships APIs — Open GI's own public release notes describe Client Checks / sanctions-check endpoints and an API-triggered custom-event call — but the Mobius Developer Portal is a customer-only surface whose URL Open GI does not publish, no developer, docs, api or partners subdomain resolves on opengi.co.uk, every /developers, /developer, /api and /partners path on the marketing site returns 404, and even the company's own API Terms of Use page is password-protected. There is no public self-serve developer portal, no downloadable OpenAPI or Swagger, no public sandbox, no published auth model and no ACORD reference anywhere on the public site; insurer connectivity is delivered through UK-market EDI messaging inside the platform and through pre-agreed Partner Network integrations rather than through an open API programme.",
+     "screenshot": "https://artifacts.apis.io/open-gi/screenshots/open-gi-2026-08-07T190454.png",
+     "score": 17.3,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 11.6,
+      "access_clarity": 36.2
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Insurance",
+      "regime_id": "insurance",
+      "score": 15.8,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 15
     },
     {
      "name": "BOI Payment Acceptance",
      "slug": "boipa",
      "description": "BOI Payment Acceptance (BOIPA) is a strategic marketing alliance between Global Payments and the Bank of Ireland, delivering tailored payment solutions across Ireland. They offer card acceptance for physical POS, e‑commerce, unattended and in‑app payments, serving businesses of all sizes with next‑day settlement, 24/7 support, and a range of portable and in‑store terminals.",
-     "score": 13.7,
+     "score": 13.6,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -859,11 +947,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 31.0,
+      "developer_ergonomics": 30.2,
       "access_clarity": 17.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -899,9 +987,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 15
+     "rank": 16
     },
     {
      "name": "BloodPanel",
@@ -915,11 +1005,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 14.3,
+      "developer_ergonomics": 14.0,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Health",
@@ -955,9 +1045,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 16
+     "rank": 17
     },
     {
      "name": "Carzone",
@@ -975,8 +1067,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1012,16 +1104,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 17
+     "rank": 18
     },
     {
      "name": "Findmypast WebHints",
      "slug": "findmypast",
      "description": "Findmypast WebHints provides access to the largest online collection of UK and Irish genealogy records, newspaper archives, and historical documents. Users can search census data, birth, marriage, death records, military registers, and build family trees, helping them uncover their ancestors and family history across Britain and Ireland.",
      "screenshot": "https://artifacts.apis.io/findmypast/screenshots/findmypast-2026-11-03T132024.png",
-     "score": 12.6,
+     "score": 12.5,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1029,11 +1123,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 16.7,
+      "developer_ergonomics": 16.3,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1069,63 +1163,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 18
-    },
-    {
-     "name": "Ireland MCP",
-     "slug": "irishopendata-com",
-     "description": "Ireland MCP provides a free, read‑only, open‑source public data API for Ireland. It lets AI models like ChatGPT, Claude or Copilot answer questions about census, transport, weather, housing and the Dáil, citing official sources. No account or API key is required, and the service is fully transparent with source links and licences.",
-     "score": 11.8,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 57.1,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 4.8,
-      "developer_ergonomics": 26.2,
-      "access_clarity": 8.5
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Government & Public Sector",
-      "regime_id": "government",
-      "score": 3.6,
-      "matched_via": "tags"
-     },
-     "agent_score": 2.8,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": true,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 19
     },
@@ -1134,7 +1174,7 @@
      "slug": "xocean",
      "description": "XOCEAN is an Irish ocean-data company, founded in 2017 and headquartered at the Rathcor Technical Centre in Co. Louth, Ireland, with offices in the UK, US, Canada, Norway and Australia and over 240 staff. It collects turnkey marine data using a fleet of low-carbon Uncrewed Surface Vessels (USVs) piloted over satellite from onshore operations centres, carrying multibeam echosounder, sub-bottom profiler, side-scan sonar, magnetometer and USBL payloads for seabed mapping, geophysical survey and environmental monitoring. Its customers are offshore wind developers, subsea cable operators, national hydrographic offices, oil and gas operators and carbon capture and storage projects, and its proprietary CyberDeck cloud environment monitors and controls the fleet in real time. XOCEAN sells survey data as a service — project deliverables, not a programmable product — and publishes no public API, developer portal, SDK or machine-readable contract of any kind.",
      "screenshot": "https://artifacts.apis.io/xocean/screenshots/xocean-2026-10-11T195811.png",
-     "score": 11.1,
+     "score": 11.0,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1142,11 +1182,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 4.8,
+      "developer_ergonomics": 4.7,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1182,7 +1222,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 20
     }
@@ -1193,311 +1235,27 @@
    "label": "Minimal",
    "range": "0 – 10.9",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 19,
-   "shown": 19,
+   "count": 20,
+   "shown": 20,
    "providers": [
     {
-     "name": "data.gov.ie",
-     "slug": "data-gov-ie",
-     "description": "data.gov.ie is a open data portal open-data portal for Ireland running CKAN. It exposes the CKAN catalog API, a standardized machine-readable interface over approximately 22,200 datasets, supporting programmatic dataset search, metadata retrieval, and resource access. Because it runs CKAN, it shares a consistent API surface with every other CKAN portal, making it uniformly harvestable and integrable.",
-     "screenshot": "https://artifacts.apis.io/data-gov-ie/screenshots/data-gov-ie-2026-06-20T175536.png",
-     "score": 10.3,
+     "name": "Ireland MCP",
+     "slug": "irishopendata-com",
+     "description": "Ireland MCP provides a free, read‑only, open‑source public data API for Ireland. It lets AI models like ChatGPT, Claude or Copilot answer questions about census, transport, weather, housing and the Dáil, citing official sources. No account or API key is required, and the service is fully transparent with source links and licences.",
+     "screenshot": "https://artifacts.apis.io/irishopendata-com/screenshots/irishopendata-com-2026-12-08T221301.png",
+     "score": 10.1,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
-      "discoverability": 66.1,
+      "discoverability": 57.1,
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 9.5,
-      "access_clarity": 12.8
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Government & Public Sector",
-      "regime_id": "government",
-      "score": 3.9,
-      "matched_via": "tags"
-     },
-     "agent_score": 1.3,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
-     },
-     "rank": 21
-    },
-    {
-     "name": "Met Eireann",
-     "slug": "met-eireann",
-     "description": "Met Éireann is the Irish National Meteorological Service, providing weather forecasts, warnings and climate data for Ireland. It offers public APIs for weather observations, forecasts, maps and climate information, supporting developers, researchers and businesses with reliable meteorological data.",
-     "screenshot": "https://artifacts.apis.io/met-eireann/screenshots/met-eireann-2026-11-03T135519.png",
-     "score": 9.5,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 58.9,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 16.7,
+      "developer_ergonomics": 17.4,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Government & Public Sector",
-      "regime_id": "government",
-      "score": 3.9,
-      "matched_via": "tags"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 22
-    },
-    {
-     "name": "OneBill Utilities",
-     "slug": "alacartesaas",
-     "description": "A La Carte SaaS provides a secure, AI‑powered financial comparison platform for utilities, mortgage, insurance and other financial products in Ireland. It offers real‑time data, consumer apps and broker tools to help advisors sell and retain customers, with a focus on transparency and streamlined decision‑making.",
-     "screenshot": "https://artifacts.apis.io/alacartesaas/screenshots/alacartesaas-2026-11-03T120605.png",
-     "score": 9.0,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 48.2,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 21.4,
-      "access_clarity": 10.6
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 0.0,
-      "matched_via": "fallback"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 23
-    },
-    {
-     "name": "Ireland Open Data Catalogue",
-     "slug": "datacatalogue-gov-ie",
-     "description": "Ireland Open Data Catalogue is a national government open-data portal for Ireland running CKAN. It exposes the CKAN catalog API over approximately 1,467 datasets.",
-     "screenshot": "https://artifacts.apis.io/datacatalogue-gov-ie/screenshots/datacatalogue-gov-ie-2026-06-20T175635.png",
-     "score": 8.4,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 57.1,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 11.9,
-      "access_clarity": 8.5
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Government & Public Sector",
-      "regime_id": "government",
-      "score": 3.9,
-      "matched_via": "tags"
-     },
-     "agent_score": 1.3,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
-     },
-     "rank": 24
-    },
-    {
-     "name": "SmartDublin Open Data",
-     "slug": "data-smartdublin-ie",
-     "description": "SmartDublin Open Data is a municipal government open-data portal for Ireland running CKAN. It exposes the CKAN catalog API over approximately 929 datasets.",
-     "screenshot": "https://artifacts.apis.io/data-smartdublin-ie/screenshots/data-smartdublin-ie-2026-06-20T175616.png",
-     "score": 8.1,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 58.9,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 9.5,
-      "access_clarity": 8.5
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Government & Public Sector",
-      "regime_id": "government",
-      "score": 3.9,
-      "matched_via": "tags"
-     },
-     "agent_score": 0.6,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 25
-    },
-    {
-     "name": "Ireland MCP",
-     "slug": "irishopendata-ie",
-     "description": "Ireland MCP provides an AI-powered interface to query official Irish public data sources. It aggregates data from agencies such as CSO, integrates with large language models like ChatGPT, Claude, and Copilot, and returns answers with cited sources. The service is open source, free, and requires no sign‑up or API key, offering a read‑only, privacy‑focused experience for developers and citizens alike.",
-     "score": 7.9,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 57.1,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 9.5,
-      "access_clarity": 8.5
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
@@ -1533,7 +1291,304 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 21
+    },
+    {
+     "name": "data.gov.ie",
+     "slug": "data-gov-ie",
+     "description": "data.gov.ie is a open data portal open-data portal for Ireland running CKAN. It exposes the CKAN catalog API, a standardized machine-readable interface over approximately 22,200 datasets, supporting programmatic dataset search, metadata retrieval, and resource access. Because it runs CKAN, it shares a consistent API surface with every other CKAN portal, making it uniformly harvestable and integrable.",
+     "screenshot": "https://artifacts.apis.io/data-gov-ie/screenshots/data-gov-ie-2026-06-20T175536.png",
+     "score": 9.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 66.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 9.3,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Government & Public Sector",
+      "regime_id": "government",
+      "score": 2.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 1.3,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 22
+    },
+    {
+     "name": "Ireland Open Data Catalogue",
+     "slug": "datacatalogue-gov-ie",
+     "description": "Ireland Open Data Catalogue is a national government open-data portal for Ireland running CKAN. It exposes the CKAN catalog API over approximately 1,467 datasets.",
+     "screenshot": "https://artifacts.apis.io/datacatalogue-gov-ie/screenshots/datacatalogue-gov-ie-2026-06-20T175635.png",
+     "score": 8.3,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 11.6,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Government & Public Sector",
+      "regime_id": "government",
+      "score": 3.9,
+      "matched_via": "tags"
+     },
+     "agent_score": 1.3,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 23
+    },
+    {
+     "name": "SmartDublin Open Data",
+     "slug": "data-smartdublin-ie",
+     "description": "SmartDublin Open Data is a municipal government open-data portal for Ireland running CKAN. It exposes the CKAN catalog API over approximately 929 datasets.",
+     "screenshot": "https://artifacts.apis.io/data-smartdublin-ie/screenshots/data-smartdublin-ie-2026-06-20T175616.png",
+     "score": 8.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 58.9,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 9.3,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Government & Public Sector",
+      "regime_id": "government",
+      "score": 3.9,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.6,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 24
+    },
+    {
+     "name": "Ireland MCP",
+     "slug": "irishopendata-ie",
+     "description": "Ireland MCP provides an AI-powered interface to query official Irish public data sources. It aggregates data from agencies such as CSO, integrates with large language models like ChatGPT, Claude, and Copilot, and returns answers with cited sources. The service is open source, free, and requires no sign‑up or API key, offering a read‑only, privacy‑focused experience for developers and citizens alike.",
+     "screenshot": "https://artifacts.apis.io/irishopendata-ie/screenshots/irishopendata-ie-2026-12-08T221302.png",
+     "score": 7.8,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 9.3,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Government & Public Sector",
+      "regime_id": "government",
+      "score": 3.6,
+      "matched_via": "tags"
+     },
+     "agent_score": 2.8,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 25
+    },
+    {
+     "name": "Met Eireann",
+     "slug": "met-eireann",
+     "description": "Met Éireann is the Irish National Meteorological Service, providing weather forecasts, warnings and climate data for Ireland. It offers public APIs for weather observations, forecasts, maps and climate information, supporting developers, researchers and businesses with reliable meteorological data.",
+     "screenshot": "https://artifacts.apis.io/met-eireann/screenshots/met-eireann-2026-11-03T135519.png",
+     "score": 7.8,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 58.9,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 8.1,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Government & Public Sector",
+      "regime_id": "government",
+      "score": 3.9,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 26
     },
@@ -1542,7 +1597,7 @@
      "slug": "datacatalog-tusla-ie",
      "description": "Tusla Child & Family Agency Open Data is a government agency open-data portal for Ireland running CKAN. It exposes the CKAN catalog API over approximately 1,492 datasets.",
      "screenshot": "https://artifacts.apis.io/datacatalog-tusla-ie/screenshots/datacatalog-tusla-ie-2026-06-20T175633.png",
-     "score": 7.5,
+     "score": 7.4,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -1550,11 +1605,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 19.0,
+      "developer_ergonomics": 18.6,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
@@ -1590,7 +1645,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 27
     },
@@ -1598,7 +1655,7 @@
      "name": "CroíValve",
      "slug": "croivalve",
      "description": "CroíValve is a Dublin, Ireland-based clinical-stage medical device company developing the DUO Adapt™ System, a minimally invasive transcatheter device designed to treat patients suffering from tricuspid regurgitation (TR) by assisting the native tricuspid valve rather than replacing it. The company's stated mission is to shorten the learning curve for practitioners, preserve native anatomy and extend lives. The DUO Adapt™ System is under clinical investigation and not commercially available in any geography.",
-     "score": 7.4,
+     "score": 7.3,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -1606,11 +1663,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 4.8,
+      "developer_ergonomics": 4.7,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Health",
@@ -1646,7 +1703,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 28
     },
@@ -1655,7 +1714,7 @@
      "slug": "esb",
      "description": "ESB ecars is an Irish energy company focused on delivering sustainable electricity and smart energy solutions. It operates a diversified portfolio including renewable generation, telecoms infrastructure, and smart‑energy services for residential and commercial customers. The company emphasizes innovation, community engagement, and a transition to low‑carbon energy sources, supporting Ireland’s climate goals while providing reliable power and digital services.",
      "screenshot": "https://artifacts.apis.io/esb/screenshots/esb-2026-11-03T131614.png",
-     "score": 7.1,
+     "score": 7.0,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -1663,11 +1722,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 11.9,
+      "developer_ergonomics": 11.6,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -1703,7 +1762,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 29
     },
@@ -1720,11 +1781,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 9.5,
+      "developer_ergonomics": 9.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
@@ -1760,7 +1821,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 30
     },
@@ -1777,11 +1840,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 9.5,
+      "developer_ergonomics": 9.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
@@ -1817,7 +1880,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 31
     },
@@ -1834,11 +1899,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 9.5,
+      "developer_ergonomics": 9.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
@@ -1874,7 +1939,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 32
     },
@@ -1891,11 +1958,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 9.5,
+      "developer_ergonomics": 9.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
@@ -1931,7 +1998,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 33
     },
@@ -1948,11 +2017,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 9.5,
+      "developer_ergonomics": 9.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
@@ -1988,7 +2057,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 34
     },
@@ -2005,11 +2076,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 9.5,
+      "developer_ergonomics": 9.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
@@ -2045,7 +2116,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 35
     },
@@ -2062,11 +2135,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 9.5,
+      "developer_ergonomics": 9.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
@@ -2102,7 +2175,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 36
     },
@@ -2119,11 +2194,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 9.5,
+      "developer_ergonomics": 9.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
@@ -2159,7 +2234,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 37
     },
@@ -2176,11 +2253,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 9.5,
+      "developer_ergonomics": 9.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
@@ -2216,7 +2293,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 38
     },
@@ -2236,8 +2315,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Health",
@@ -2273,9 +2352,70 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 39
+    },
+    {
+     "name": "OneBill Utilities",
+     "slug": "alacartesaas",
+     "description": "A La Carte SaaS provides a secure, AI‑powered financial comparison platform for utilities, mortgage, insurance and other financial products in Ireland. It offers real‑time data, consumer apps and broker tools to help advisors sell and retain customers, with a focus on transparency and streamlined decision‑making.",
+     "screenshot": "https://artifacts.apis.io/alacartesaas/screenshots/alacartesaas-2026-11-03T120605.png",
+     "score": 2.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 40
     }
    ]
   },
@@ -2291,7 +2431,7 @@
      "name": "Conveyancing Fees Ireland",
      "slug": "conveyancingfeesireland-com",
      "description": "Conveyancing Fees Ireland (conveyancingfeesireland.com) is an Irish consumer information and lead-generation site explaining what conveyancing costs when buying or selling property in the Republic of Ireland: solicitor fees and the Costs Notice under the Legal Services Regulation Act 2015, stamp duty rates, Land Registry (Tailte Eireann) outlays and the Help to Buy scheme. It offers a quote form that sends a buyer's request to up to three Irish conveyancing solicitors, and publishes citable datasets such as the IE Conveyancing Fee Index, IE property market benchmarks and transaction taxes and registry fees, plus an llms.txt index. It was surfaced via the MCP registry harvest.",
-     "rank": 40
+     "rank": 41
     }
    ]
   }

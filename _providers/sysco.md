@@ -15,16 +15,17 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.2
-  scored_at: '2026-11-28'
+  score: 21.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -120,7 +122,7 @@ apis:
     question: What are the allergens and nutrition facts for a specific product?
   phrasing_ops: 2
   slug: sysco-products-api
-artifact_total: 25
+artifact_total: 34
 collections:
 - collection_type: open
   name: Sysco Food Distribution Accounts API
@@ -141,6 +143,96 @@ collections:
   name: Sysco Food Distribution Accounts Products API
   slug: open-sysco-products-api
 common:
+- group: design
+  href: https://artifacts.apis.io/sysco/rules/sysco-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sysco-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sysco/rules/sysco-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sysco-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sysco/json-ld/sysco-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/sysco-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/sysco/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/sysco/data-model/sysco-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/sysco-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/sysco/cli/sysco-cli.yml
+  title: ''
+  type: CLI
+  url: cli/sysco-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/sysco/changelog/sysco-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/sysco-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/sysco/security/sysco-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/sysco-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/sysco/errors/sysco-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/sysco-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/sysco/conformance/sysco-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/sysco-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/sysco/overlays/sysco-accounts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/sysco-accounts-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/sysco/hosts/sysco-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/sysco-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/sysco/integrations/sysco-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/sysco-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/sysco/vendors/sysco-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/sysco-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.sysco.com/Terms.html
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.sysco.com/Privacy-Policy.html
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.sysco.com/about/news/sysco-food
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.apollographql.com/docs/graphos/platform/quickstart
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.apollographql.com/
 - group: commercial
   href: https://artifacts.apis.io/sysco/plans/sysco-plans-pricing.yml
   title: ''
@@ -215,6 +307,14 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/sysco-vocabulary.yml
+coverage:
+  checked: '2026-12-11'
+  detail: Provider's documentation is gated behind a login‑only developer portal with no public OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://apic-devportal.sysco.com/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-03'
 description: Sysco is the global leader in selling, marketing, and distributing food products to restaurants, healthcare and educational facilities, lodging establishments, and other foodservice customers. Sysco operates the Sysco Shop ecommerce platform (US, Canada, Bahamas) backed by an Apollo GraphQL supergraph composed of domain subgraphs for ordering, product, pricing, delivery, and accounts. Programmatic access is partner/customer-gated through the login-only APIC Developer Portal and through traditional EDI (X12) trading-partner integration; Sysco does not publish a self-serve public developer API, OpenAPI specification, or open GitHub presence.
 examples:
@@ -234,6 +334,30 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/sysco.png
 json_schemas:
+- name: Account
+  property_count: 5
+  slug: sysco-account
+- name: DeliveryList
+  property_count: 1
+  slug: sysco-delivery-list
+- name: Delivery
+  property_count: 7
+  slug: sysco-delivery
+- name: OrderList
+  property_count: 2
+  slug: sysco-order-list
+- name: OrderRequest
+  property_count: 3
+  slug: sysco-order-request
+- name: Order
+  property_count: 6
+  slug: sysco-order
+- name: PricingList
+  property_count: 1
+  slug: sysco-pricing-list
+- name: ProductList
+  property_count: 3
+  slug: sysco-product-list
 - name: Product
   property_count: 12
   slug: sysco-product
@@ -257,7 +381,7 @@ overview: 'Sysco publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Sysco catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Sysco''s developer surface includes engineering blog, authentication, and 14 more developer resources.'
+  Sysco''s developer surface includes CLI, changelog, getting-started guide, documentation, engineering blog, authentication, and 29 more developer resources.'
 plans:
 - name: Sysco Plans Pricing
   plan_count: 1
@@ -278,7 +402,7 @@ press:
 - date: ''
   title: 2023 ANNUAL REPORT
   url: https://investors.sysco.com/~/media/Files/S/Sysco-IR/documents/annual-reports/Sysco_2023-Annual-Report_Web.pdf
-random_paper: 15
+random_paper: 1
 rate_limits:
 - limit_count: 1
   name: Sysco Rate Limits
@@ -308,15 +432,15 @@ rules:
     warn: 6
   slug: sysco-rules
 score:
-  band: thin
-  composite: 35.7
+  band: developing
+  composite: 48.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -324,41 +448,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.32
+    base: 47.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.72
+    uncapped: 48.94
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 50.0
+    artifact_dirs: 35
+    catalog_earned: 59.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 65.0
+    catalog_gap: 56.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 13.2
   facets:
-    access_clarity: 14.9
-    contract_governance: 27.3
-    contract_quality: 59.0
-    developer_ergonomics: 33.3
-    discoverability: 51.8
-    operational_transparency: 19.0
+    access_clarity: 31.9
+    contract_governance: 31.8
+    contract_quality: 65.7
+    developer_ergonomics: 55.2
+    discoverability: 53.6
+    operational_transparency: 33.3
   previous_composite: 35.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -376,6 +503,10 @@ security:
   name: Sysco Vulnerability Disclosure
   slug: sysco-vulnerability-disclosure
   summary_line: no policy recorded
+skill_count: 1
+skills:
+- name: sysco-create-order
+  slug: sysco-create-order
 slug: sysco
 tags:
 - Fortune 100

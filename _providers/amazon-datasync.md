@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-28'
+  score: 29.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 0
@@ -57,71 +59,261 @@ apis:
   baseurl_source: declared
   description: The Amazon DataSync REST API API from Amazon DataSync — 1 operation(s) for amazon datasync rest api.
   name: Amazon DataSync Amazon DataSync REST API
+  phrasing_intents:
+  - id: StartTaskExecution
+    intent: Start a DataSync transfer task
+    question: How do I kick off a DataSync transfer task?
+  - id: CreateAgent
+    intent: Activate a DataSync agent
+    question: How do I activate a DataSync agent I deployed in my storage environment?
+  - id: CreateLocationS3
+    intent: Create an S3 transfer location
+    question: How do I create a location for transferring data to or from an S3 bucket?
+  - id: CreateTask
+    intent: Configure a DataSync transfer task
+    question: How do I define a transfer task that copies data from a source to a destination?
+  - id: DescribeTask
+    intent: Get details about a transfer task
+    question: What source, destination and options does a particular task use?
+  - id: ListTasks
+    intent: List my DataSync tasks
+    question: Which transfer tasks have I created?
+  phrasing_ops: 6
   slug: amazon-datasync-amazon-datasync-rest-api-api
 - baseURL: https://datasync.amazonaws.com
   baseurl_source: declared
   description: The Datasync Agent API from Amazon DataSync — 4 operation(s) for datasync agent.
   name: Amazon DataSync Datasync Agent API
+  phrasing_intents:
+  - id: CreateAgent
+    intent: Activate a DataSync agent
+    question: How do I activate a DataSync agent I deployed in my storage environment?
+  - id: DeleteAgent
+    intent: Remove a DataSync agent
+    question: How do I remove a DataSync agent from my account?
+  - id: DescribeAgent
+    intent: Get information about a DataSync agent
+    question: What is the status and service endpoint type of a DataSync agent?
+  - id: ListAgents
+    intent: List DataSync agents
+    question: Which DataSync agents are in my account?
+  - id: UpdateAgent
+    intent: Rename a DataSync agent
+    question: How do I rename a DataSync agent?
+  phrasing_ops: 5
   slug: amazon-datasync-agent-api
 - baseURL: https://datasync.amazonaws.com
   baseurl_source: declared
   description: The Datasync Location Azure Blob API from Amazon DataSync — 3 operation(s) for datasync location azure blob.
   name: Amazon DataSync Datasync Location Azure Blob API
+  phrasing_intents:
+  - id: CreateLocationAzureBlob
+    intent: Create an Azure Blob Storage location
+    question: How do I create a DataSync location for an Azure Blob Storage container?
+  - id: DescribeLocationAzureBlob
+    intent: Describe an Azure Blob Storage location
+    question: What are the settings of my Azure Blob Storage transfer location?
+  - id: UpdateLocationAzureBlob
+    intent: Update an Azure Blob Storage location
+    question: How do I change the access tier of an existing Azure Blob location?
+  phrasing_ops: 3
   slug: amazon-datasync-location-azure-blob-api
 - baseURL: https://datasync.amazonaws.com
   baseurl_source: declared
   description: The Datasync Location Ef API from Amazon DataSync — 3 operation(s) for datasync location ef.
   name: Amazon DataSync Datasync Location Ef API
+  phrasing_intents:
+  - id: CreateLocationEfs
+    intent: Create an EFS file system transfer location
+    question: How do I set up DataSync to transfer data to or from an Amazon EFS file system?
+  - id: DescribeLocationEfs
+    intent: Describe an EFS transfer location
+    question: What mount path and encryption settings does an EFS transfer location use?
+  - id: UpdateLocationEfs
+    intent: Update an EFS transfer location
+    question: Can I change the mount path of an existing EFS transfer location?
+  phrasing_ops: 3
   slug: amazon-datasync-location-ef-api
 - baseURL: https://datasync.amazonaws.com
   baseurl_source: declared
   description: The Datasync Location Fsx Lustre API from Amazon DataSync — 3 operation(s) for datasync location fsx lustre.
   name: Amazon DataSync Datasync Location Fsx Lustre API
+  phrasing_intents:
+  - id: CreateLocationFsxLustre
+    intent: Create a DataSync location for FSx for Lustre
+    question: How do I make an Amazon FSx for Lustre file system a DataSync source or destination?
+  - id: DescribeLocationFsxLustre
+    intent: Describe an FSx for Lustre transfer location
+    question: What subdirectory and security groups are configured on my FSx for Lustre location?
+  - id: UpdateLocationFsxLustre
+    intent: Change an FSx for Lustre transfer location
+    question: How do I change the subdirectory path of an FSx for Lustre location?
+  phrasing_ops: 3
   slug: amazon-datasync-location-fsx-lustre-api
 - baseURL: https://datasync.amazonaws.com
   baseurl_source: declared
   description: The Datasync Location Fsx Ontap API from Amazon DataSync — 3 operation(s) for datasync location fsx ontap.
   name: Amazon DataSync Datasync Location Fsx Ontap API
+  phrasing_intents:
+  - id: CreateLocationFsxOntap
+    intent: Create an FSx for ONTAP location
+    question: How do I create a DataSync location for an FSx for ONTAP file system?
+  - id: DescribeLocationFsxOntap
+    intent: Describe an FSx for ONTAP location
+    question: What protocol and subdirectory does my ONTAP location use?
+  - id: UpdateLocationFsxOntap
+    intent: Update an FSx for ONTAP location
+    question: How do I change the subdirectory of an existing ONTAP location?
+  phrasing_ops: 3
   slug: amazon-datasync-location-fsx-ontap-api
 - baseURL: https://datasync.amazonaws.com
   baseurl_source: declared
   description: The Datasync Location Fsx Open Zf API from Amazon DataSync — 3 operation(s) for datasync location fsx open zf.
   name: Amazon DataSync Datasync Location Fsx Open Zf API
+  phrasing_intents:
+  - id: CreateLocationFsxOpenZfs
+    intent: Create a location for an FSx for OpenZFS file system
+    question: How do I create a DataSync location for an FSx for OpenZFS file system?
+  - id: DescribeLocationFsxOpenZfs
+    intent: Describe an FSx for OpenZFS location
+    question: What protocol and subdirectory is an FSx for OpenZFS location configured with?
+  - id: UpdateLocationFsxOpenZfs
+    intent: Update an FSx for OpenZFS location
+    question: How do I change the protocol of an existing FSx for OpenZFS location?
+  phrasing_ops: 3
   slug: amazon-datasync-location-fsx-open-zf-api
 - baseURL: https://datasync.amazonaws.com
   baseurl_source: declared
   description: The Datasync Location Fsx Window API from Amazon DataSync — 3 operation(s) for datasync location fsx window.
   name: Amazon DataSync Datasync Location Fsx Window API
+  phrasing_intents:
+  - id: CreateLocationFsxWindows
+    intent: Create an FSx for Windows File Server location
+    question: How do I create a DataSync location for an FSx for Windows File Server file system?
+  - id: DescribeLocationFsxWindows
+    intent: Describe an FSx for Windows File Server location
+    question: How is my FSx for Windows File Server location configured?
+  - id: UpdateLocationFsxWindows
+    intent: Update an FSx for Windows File Server location
+    question: How do I change the user or password of an existing Windows file server location?
+  phrasing_ops: 3
   slug: amazon-datasync-location-fsx-window-api
 - baseURL: https://datasync.amazonaws.com
   baseurl_source: declared
   description: The Datasync Location Hdf API from Amazon DataSync — 3 operation(s) for datasync location hdf.
   name: Amazon DataSync Datasync Location Hdf API
+  phrasing_intents:
+  - id: CreateLocationHdfs
+    intent: Create an HDFS transfer location
+    question: How do I transfer data to or from a Hadoop Distributed File System cluster?
+  - id: DescribeLocationHdfs
+    intent: Describe an HDFS transfer location
+    question: What configuration does an HDFS location have?
+  - id: UpdateLocationHdfs
+    intent: Update an HDFS transfer location
+    question: Can I change the subdirectory or replication factor of an existing HDFS location?
+  phrasing_ops: 3
   slug: amazon-datasync-location-hdf-api
 - baseURL: https://datasync.amazonaws.com
   baseurl_source: declared
   description: The Datasync Location Nf API from Amazon DataSync — 3 operation(s) for datasync location nf.
   name: Amazon DataSync Datasync Location Nf API
+  phrasing_intents:
+  - id: CreateLocationNfs
+    intent: Create an NFS file server location
+    question: How do I add an NFS file server as a source or destination for DataSync?
+  - id: DescribeLocationNfs
+    intent: Describe an NFS file server location
+    question: What server and export path does a given NFS location use?
+  - id: UpdateLocationNfs
+    intent: Update an NFS file server location
+    question: How do I change the export path of an existing NFS location?
+  phrasing_ops: 3
   slug: amazon-datasync-location-nf-api
 - baseURL: https://datasync.amazonaws.com
   baseurl_source: declared
   description: The Datasync Location Object Storage API from Amazon DataSync — 3 operation(s) for datasync location object storage.
   name: Amazon DataSync Datasync Location Object Storage API
+  phrasing_intents:
+  - id: CreateLocationObjectStorage
+    intent: Create an object storage location
+    question: How do I set up an object storage bucket as a source or destination for DataSync?
+  - id: DescribeLocationObjectStorage
+    intent: Describe an object storage location
+    question: What host, port and protocol is an object storage location configured with?
+  - id: UpdateLocationObjectStorage
+    intent: Update an object storage location
+    question: How do I change the host or port of an existing object storage location?
+  phrasing_ops: 3
   slug: amazon-datasync-location-object-storage-api
 - baseURL: https://datasync.amazonaws.com
   baseurl_source: declared
   description: The Datasync Location Smb API from Amazon DataSync — 3 operation(s) for datasync location smb.
   name: Amazon DataSync Datasync Location Smb API
+  phrasing_intents:
+  - id: CreateLocationSmb
+    intent: Create an SMB file server location
+    question: How do I create a location for an SMB file server so DataSync can transfer files to it?
+  - id: DescribeLocationSmb
+    intent: Describe an SMB file server location
+    question: What share and agents are configured on an SMB location?
+  - id: UpdateLocationSmb
+    intent: Update an SMB file server location
+    question: Can I change the share or agents on an existing SMB location?
+  phrasing_ops: 3
   slug: amazon-datasync-location-smb-api
 - baseURL: https://datasync.amazonaws.com
   baseurl_source: declared
   description: The Datasync Operations API from Amazon DataSync — 9 operation(s) for datasync operations.
   name: Amazon DataSync Datasync Operations API
+  phrasing_intents:
+  - id: DescribeLocationS3
+    intent: Describe an S3 transfer location
+    question: How is a DataSync location for an S3 bucket configured?
+  - id: UpdateLocationS3
+    intent: Update an S3 transfer location
+    question: Can I change the storage class of an S3 location?
+  - id: DeleteTask
+    intent: Delete a transfer task
+    question: How do I remove a DataSync task?
+  - id: UpdateTask
+    intent: Update a transfer task's configuration
+    question: Can I change the schedule of an existing task?
+  - id: DeleteLocation
+    intent: Delete a transfer location
+    question: How do I remove an S3 location from DataSync?
+  - id: ListLocations
+    intent: List transfer locations
+    question: Which source and destination locations exist in my account?
+  - id: ListTagsForResource
+    intent: List tags on a resource
+    question: What tags are applied to a DataSync location or task?
+  - id: TagResource
+    intent: Tag a DataSync resource
+    question: How do I tag a location or task for cost allocation?
+  phrasing_ops: 9
   slug: amazon-datasync-operations-api
 - baseURL: https://datasync.amazonaws.com
   baseurl_source: declared
   description: The Datasync Task Execution API from Amazon DataSync — 4 operation(s) for datasync task execution.
   name: Amazon DataSync Datasync Task Execution API
+  phrasing_intents:
+  - id: CancelTaskExecution
+    intent: Cancel a running DataSync task execution
+    question: How do I stop a DataSync task execution that's in progress?
+  - id: DescribeTaskExecution
+    intent: Describe a DataSync task execution
+    question: What's the progress of a DataSync task execution I started?
+  - id: ListTaskExecutions
+    intent: List executions of a DataSync task
+    question: Which task executions have run for a given DataSync task?
+  - id: StartTaskExecution
+    intent: Start a transfer task execution
+    question: How do I kick off a DataSync transfer for a task?
+  - id: UpdateTaskExecution
+    intent: Throttle a running DataSync task execution
+    question: Can I throttle the bandwidth of a DataSync task that's already running?
+  phrasing_ops: 5
   slug: amazon-datasync-task-execution-api
 artifact_total: 162
 collections:
@@ -811,7 +1003,7 @@ plans:
 - name: Amazon DataSync Plans Pricing
   plan_count: 3
   slug: amazon-datasync-plans-pricing
-random_paper: 12
+random_paper: 6
 rate_limits:
 - limit_count: 5
   name: Amazon DataSync Rate Limits
@@ -854,7 +1046,7 @@ rules:
   slug: amazon-datasync-spectral-rules
 score:
   band: exemplar
-  composite: 80.5
+  composite: 80.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -869,22 +1061,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 78.17
+    base: 78.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 80.5
+    uncapped: 80.7
   coverage:
-    artifact_dirs: 47
+    artifact_dirs: 48
     catalog_earned: 90.0
     catalog_earned_first_party: 24.0
     catalog_gap: 25.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
-    contract_quality: 76.6
-    developer_ergonomics: 81.5
+    contract_quality: 77.0
+    developer_ergonomics: 82.0
     discoverability: 91.1
     operational_transparency: 78.6
   jurisdiction:
@@ -899,8 +1091,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 93.3
-      total: 15
+      marker_coverage: 100.0
+      total: 14
     mcp: derived
     skills: derived
   regulatory:
@@ -909,8 +1101,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

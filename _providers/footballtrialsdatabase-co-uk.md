@@ -151,7 +151,7 @@ overview: 'Football Trials Database publishes 1 API contract, indexed on the [AP
 
 
   Football Trials Database''s developer surface includes authentication and 19 more developer resources.'
-random_paper: 17
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -165,6 +165,7 @@ rules:
     info: 9
     warn: 1
   slug: footballtrialsdatabase-co-uk-rules
+screenshot: https://apis.io/screenshots/footballtrialsdatabase-co-uk/footballtrialsdatabase-co-uk-2026-12-08T210403.png
 security:
 - kind: authentication
   name: Football Trials Database Authentication

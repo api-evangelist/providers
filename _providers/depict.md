@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-28'
+  score: 29.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 56
   human_in_the_loop: 0
@@ -72,11 +74,6 @@ apis:
   description: The Brand Features API from Depict — 3 operation(s) for brand features.
   name: Depict Brand Features API
   slug: depict-brand-features-api
-- baseURL: https://api.depict.ai
-  baseurl_source: declared
-  description: The Collections API from Depict — 25 operation(s) for collections.
-  name: Depict Collections API
-  slug: depict-collections-api
 - baseURL: https://api.depict.ai
   baseurl_source: declared
   description: The Dashboard API from Depict — 2 operation(s) for dashboard.
@@ -154,11 +151,6 @@ apis:
   slug: depict-search-metrics-api
 - baseURL: https://api.depict.ai
   baseurl_source: declared
-  description: The Settings API from Depict — 12 operation(s) for settings.
-  name: Depict Settings API
-  slug: depict-settings-api
-- baseURL: https://api.depict.ai
-  baseurl_source: declared
   description: The Shopify API from Depict — 3 operation(s) for shopify.
   name: Depict Shopify API
   slug: depict-shopify-api
@@ -212,7 +204,17 @@ apis:
   description: The Search API from Depict — 7 operation(s) for search.
   name: Depict Search API
   slug: depict-search-api
-artifact_total: 78
+- baseURL: https://api.depict.ai
+  baseurl_source: declared
+  description: The Collections API from Depict, for collections.
+  name: Depict Collections API
+  slug: depict-collections-api
+- baseURL: https://api.depict.ai
+  baseurl_source: declared
+  description: The Settings API from Depict, for settings.
+  name: Depict Settings API
+  slug: depict-settings-api
+artifact_total: 164
 collections:
 - collection_type: open
   name: Depict Lite Ab Test API
@@ -320,6 +322,36 @@ collections:
   name: Depict Lite Ab Test Vitals API
   slug: open-depict-vitals-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/depict/finops/depict-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/depict-finops.yml
+- group: design
+  href: https://artifacts.apis.io/depict/rules/depict-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/depict-rules.yml
+- group: design
+  href: https://artifacts.apis.io/depict/json-ld/depict-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/depict-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/depict/vocabulary/depict-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/depict-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/depict/hosts/depict-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/depict-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/depict/vendors/depict-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/depict-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/depict/plans/depict-plans-pricing.yml
   title: ''
@@ -492,7 +524,7 @@ common:
   type: DataLicense
   url: data-license/depict-data-license.yml
 created: '2026-07-17'
-description: Depict is an AI-assisted merchandising platform for e-commerce brands, headquartered in Stockholm, Sweden and backed by Slow Ventures and Y Combinator. Depict helps fashion and lifestyle retailers curate visual merchandising, hybrid AI-plus-keyword site search, and personalized product recommendations across their storefronts, automating routine merchandising and optimization while keeping brand rules intact. For developers, Depict exposes a public Storefront API (served from api.depict.ai) that returns search results, query suggestions, product listings, and recommendations and accepts tracking events, plus an Auth0-protected Portal API and a Lite API that power the merchant portal and the Depict Lite Shopify app. The platform integrates with Shopify, Centra, WooCommerce, and headless/composable storefronts through JavaScript and React UI libraries as well as direct REST API access.
+description: Depict provides AI‑driven visual merchandising, site search and product recommendation services for e‑commerce brands. Based in Stockholm, Sweden, the platform helps fashion and lifestyle retailers curate visual merchandising, automate routine optimization, and deliver personalized search results across Shopify, Centra, WooCommerce and headless storefronts. Its public Storefront API (api.depict.ai) offers search, query suggestions, product listings and tracking events, while additional APIs power merchant portals and the Depict Lite Shopify app. Depict integrates via Java‑Script, React UI libraries and direct REST endpoints, enabling brands to maintain brand rules while scaling their online merchandising experience.
 finops:
 - has_sources: true
   method: derived
@@ -502,6 +534,267 @@ finops:
   slug: depict-finops
   template: false
 image: https://depict.ai/favicon.ico
+json_schemas:
+- name: AbTestMetrics
+  property_count: 10
+  slug: depict-ab-test-metrics
+- name: BaseSearchRequestV2
+  property_count: 10
+  slug: depict-base-search-request-v2
+- name: BaseSearchRequestV3
+  property_count: 8
+  slug: depict-base-search-request-v3
+- name: Body_upload_media__merchant_id__upload_post
+  property_count: 1
+  slug: depict-body-upload-media-merchant-id-upload-post
+- name: BoostBuryRuleWithId
+  property_count: 3
+  slug: depict-boost-bury-rule-with-id
+- name: BrandFeatureUpdateRequest
+  property_count: 3
+  slug: depict-brand-feature-update-request
+- name: CategoryRecommendRequest
+  property_count: 11
+  slug: depict-category-recommend-request
+- name: CollectionAnalyticsDetail
+  property_count: 12
+  slug: depict-collection-analytics-detail
+- name: CollectionDetail
+  property_count: 21
+  slug: depict-collection-detail
+- name: CollectionMappingUpdateRequest
+  property_count: 2
+  slug: depict-collection-mapping-update-request
+- name: CollectionSaveRequest
+  property_count: 17
+  slug: depict-collection-save-request
+- name: CollectionTemplate
+  property_count: 2
+  slug: depict-collection-template
+- name: ColumnSettings
+  property_count: 2
+  slug: depict-column-settings
+- name: CreatePublishedCollectionRequest
+  property_count: 2
+  slug: depict-create-published-collection-request
+- name: DynamicListProductsResult
+  property_count: 5
+  slug: depict-dynamic-list-products-result
+- name: DynamicStatusConfig
+  property_count: 6
+  slug: depict-dynamic-status-config
+- name: Event
+  property_count: 28
+  slug: depict-event
+- name: GeneralRecommendRequest
+  property_count: 10
+  slug: depict-general-recommend-request
+- name: GenerateConclusionRequest
+  property_count: 2
+  slug: depict-generate-conclusion-request
+- name: GetAutoHideSettingsResult
+  property_count: 2
+  slug: depict-get-auto-hide-settings-result
+- name: GetCollectionTemplatesResponse
+  property_count: 3
+  slug: depict-get-collection-templates-response
+- name: GetDashboardStatsRequest
+  property_count: 2
+  slug: depict-get-dashboard-stats-request
+- name: GetDashboardStatsResponse
+  property_count: 3
+  slug: depict-get-dashboard-stats-response
+- name: GetDisplaysRequestV3
+  property_count: 4
+  slug: depict-get-displays-request-v3
+- name: GetMediaInfoNodeMediaImage
+  property_count: 7
+  slug: depict-get-media-info-node-media-image
+- name: GetMediaInfoNodeVideo
+  property_count: 8
+  slug: depict-get-media-info-node-video
+- name: GetMerchantResult
+  property_count: 10
+  slug: depict-get-merchant-result
+- name: GetProductResult
+  property_count: 14
+  slug: depict-get-product-result
+- name: IngestionStatusDTO
+  property_count: 2
+  slug: depict-ingestion-status-dto
+- name: InstagramAccount
+  property_count: 3
+  slug: depict-instagram-account
+- name: LikedCollectionRequest
+  property_count: 3
+  slug: depict-liked-collection-request
+- name: ListMerchantsResult
+  property_count: 1
+  slug: depict-list-merchants-result
+- name: ListProductsRequest
+  property_count: 10
+  slug: depict-list-products-request
+- name: LiteCollectionContentBlockClicksRow
+  property_count: 3
+  slug: depict-lite-collection-content-block-clicks-row
+- name: LiteCollectionDto
+  property_count: 17
+  slug: depict-lite-collection-dto
+- name: LiteCollectionListDto
+  property_count: 17
+  slug: depict-lite-collection-list-dto
+- name: LiteCollectionProductDto
+  property_count: 18
+  slug: depict-lite-collection-product-dto
+- name: LiteColumnSettings
+  property_count: 2
+  slug: depict-lite-column-settings
+- name: LiteMerchant
+  property_count: 14
+  slug: depict-lite-merchant
+- name: LiteMultiStoreCollectionResponse
+  property_count: 2
+  slug: depict-lite-multi-store-collection-response
+- name: LiteMultiStoreDataNotFound
+  property_count: 4
+  slug: depict-lite-multi-store-data-not-found
+- name: LiteMultiStoreGroupMerchant
+  property_count: 4
+  slug: depict-lite-multi-store-group-merchant
+- name: LiteMultiStoreMerchantCollectionReplication
+  property_count: 3
+  slug: depict-lite-multi-store-merchant-collection-replication
+- name: LitePublishedCollectionDto
+  property_count: 10
+  slug: depict-lite-published-collection-dto
+- name: LiteUser
+  property_count: 5
+  slug: depict-lite-user
+- name: Media
+  property_count: 2
+  slug: depict-media
+- name: MerchantAnalyticsOverview
+  property_count: 5
+  slug: depict-merchant-analytics-overview
+- name: ProAbTest
+  property_count: 7
+  slug: depict-pro-ab-test
+- name: ProductBasicMetricsResponse
+  property_count: 18
+  slug: depict-product-basic-metrics-response
+- name: ProductFiltersRequest
+  property_count: 5
+  slug: depict-product-filters-request
+- name: ProductFunnelMetricsResponse
+  property_count: 17
+  slug: depict-product-funnel-metrics-response
+- name: ProductListingRequestV2
+  property_count: 17
+  slug: depict-product-listing-request-v2
+- name: ProductListingRequestV3
+  property_count: 12
+  slug: depict-product-listing-request-v3
+- name: ProductListingResponseV2
+  property_count: 11
+  slug: depict-product-listing-response-v2
+- name: ProductListingResponseV3
+  property_count: 7
+  slug: depict-product-listing-response-v3
+- name: ProductMetricsRequest
+  property_count: 3
+  slug: depict-product-metrics-request
+- name: ProductOverviewChartResponse
+  property_count: 2
+  slug: depict-product-overview-chart-response
+- name: ProductToplistResponse
+  property_count: 1
+  slug: depict-product-toplist-response
+- name: ProductVisibilityPatchRequest
+  property_count: 4
+  slug: depict-product-visibility-patch-request
+- name: ProductWeeklyStatsResponse
+  property_count: 2
+  slug: depict-product-weekly-stats-response
+- name: RecommendForManyRequest
+  property_count: 11
+  slug: depict-recommend-for-many-request
+- name: RecommendRequest
+  property_count: 11
+  slug: depict-recommend-request
+- name: RecommendRequestV3
+  property_count: 7
+  slug: depict-recommend-request-v3
+- name: SearchQueryStatsResponse
+  property_count: 2
+  slug: depict-search-query-stats-response
+- name: SearchRequestV2
+  property_count: 12
+  slug: depict-search-request-v2
+- name: SearchRequestV3
+  property_count: 12
+  slug: depict-search-request-v3
+- name: SearchResponse
+  property_count: 8
+  slug: depict-search-response
+- name: SearchResponseV3
+  property_count: 11
+  slug: depict-search-response-v3
+- name: ShopifyStorefrontApiCredentials
+  property_count: 2
+  slug: depict-shopify-storefront-api-credentials
+- name: ShopifyThemeWithDepictInfo
+  property_count: 5
+  slug: depict-shopify-theme-with-depict-info
+- name: SubscriptionDiscount
+  property_count: 2
+  slug: depict-subscription-discount
+- name: SubscriptionStatus
+  property_count: 12
+  slug: depict-subscription-status
+- name: ThemeOnboardingResult
+  property_count: 4
+  slug: depict-theme-onboarding-result
+- name: TrackV2Request
+  property_count: 3
+  slug: depict-track-v2-request
+- name: TrackingRequest
+  property_count: 2
+  slug: depict-tracking-request
+- name: UpdateAutoHideSettingsResult
+  property_count: 2
+  slug: depict-update-auto-hide-settings-result
+- name: UpdateCollectionProductImagesRequest
+  property_count: 3
+  slug: depict-update-collection-product-images-request
+- name: UpdateCollectionProductImagesResult
+  property_count: 3
+  slug: depict-update-collection-product-images-result
+- name: UpdateExcludeProductsRequest
+  property_count: 2
+  slug: depict-update-exclude-products-request
+- name: UpdateProductMediaRequest
+  property_count: 2
+  slug: depict-update-product-media-request
+- name: UpdateProductMediaResult
+  property_count: 2
+  slug: depict-update-product-media-result
+- name: UpdateRulesRequest
+  property_count: 1
+  slug: depict-update-rules-request
+- name: V3GetCollectionListingResult
+  property_count: 13
+  slug: depict-v3-get-collection-listing-result
+- name: V3ListListingsResponseItem
+  property_count: 10
+  slug: depict-v3-list-listings-response-item
+- name: Vitals
+  property_count: 7
+  slug: depict-vitals
+jsonld:
+- class_count: 120
+  name: Depict Context
+  property_count: 312
+  slug: depict-context
 layout: provider
 modified: '2026-07-18'
 name: Depict
@@ -510,10 +803,10 @@ network: true
 overview: 'Depict publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Ab Test API, Analytics API, Boost Bury API, and 29 more. Tagged areas include Company, E-Commerce, Merchandising, Product Recommendations, and Search.
 
 
-  The Depict catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Depict catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Depict''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 30 more developer resources.'
+  Depict''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 36 more developer resources.'
 plans:
 - name: Depict Plans Pricing
   plan_count: 6
@@ -521,7 +814,7 @@ plans:
 - name: Depict Price Estimates
   plan_count: 0
   slug: depict-price-estimates
-random_paper: 9
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -542,7 +835,7 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: strong
-  composite: 56.6
+  composite: 60.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -557,22 +850,22 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 52.87
+    base: 56.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.64
+    uncapped: 60.37
   coverage:
-    artifact_dirs: 39
-    catalog_earned: 59.5
+    artifact_dirs: 45
+    catalog_earned: 80.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 55.5
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.8
   facets:
     access_clarity: 70.2
-    contract_governance: 18.2
-    contract_quality: 50.0
-    developer_ergonomics: 61.3
+    contract_governance: 22.0
+    contract_quality: 64.2
+    developer_ergonomics: 59.9
     discoverability: 78.6
     operational_transparency: 31.0
   jurisdiction:
@@ -588,10 +881,10 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 23.8
+      callable: 0.0
       derived: 0
-      marker_coverage: 14.3
-      total: 42
+      marker_coverage: 18.8
+      total: 32
     mcp: derived
     skills: derived
   regulatory:
@@ -600,8 +893,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -618,11 +911,11 @@ security:
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
-- name: Browse a product listing page
+- name: browse-a-product-listing-page
   slug: depict-browse-listing
-- name: Get personalized product recommendations
+- name: get-personalized-product-recommendations
   slug: depict-recommend-products
-- name: Search a storefront catalog
+- name: search-a-storefront-catalog
   slug: depict-search-products
 slug: depict
 tags:

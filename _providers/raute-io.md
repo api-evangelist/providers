@@ -1,8 +1,11 @@
 ---
 access_model:
   confidence: medium
-  label: Paid
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Paid · Self-serve signup
+  onboarding: self-serve
   pricing: paid
   public: false
   source:
@@ -16,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.9
-  scored_at: '2026-11-28'
+  score: 50.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -57,16 +62,49 @@ apis:
   baseurl_source: declared
   description: Read drivers and link them to ids in your own system.
   name: raute-io Drivers API
+  phrasing_intents:
+  - id: getDrivers
+    intent: List drivers
+    question: Which drivers are linked to my own system?
+  - id: patchDriversById
+    intent: Link a driver to an external id
+    question: How do I link a driver to an id in my own system?
+  phrasing_ops: 2
   slug: raute-io-drivers-api
 - baseURL: https://www.raute.io/api/v1
   baseurl_source: declared
   description: Create, read, update and cancel delivery orders.
   name: raute-io Orders API
+  phrasing_intents:
+  - id: getOrders
+    intent: List orders
+    question: Which orders have I created?
+  - id: postOrders
+    intent: Create an order
+    question: How do I add a stop to a delivery route?
+  - id: getOrdersById
+    intent: Read one order
+    question: What are the details of a single order?
+  - id: patchOrdersById
+    intent: Update an order
+    question: Can I change the delivery date of an order?
+  - id: deleteOrdersById
+    intent: Cancel an order
+    question: How do I cancel an order I no longer need delivered?
+  phrasing_ops: 5
   slug: raute-io-orders-api
 - baseURL: https://www.raute.io/api/v1
   baseurl_source: declared
   description: Where an order is, its ETA and its driver.
   name: raute-io Tracking API
+  phrasing_intents:
+  - id: getOrdersByIdTracking
+    intent: Track one order by Raute id
+    question: Where is a specific order on its delivery route?
+  - id: getOrdersTracking
+    intent: Look up order tracking by external id
+    question: Can I find an order's tracking using my own external id?
+  phrasing_ops: 2
   slug: raute-io-tracking-api
 artifact_total: 19
 common:
@@ -298,7 +336,7 @@ plans:
 - name: raute-io Plans Pricing
   plan_count: 3
   slug: raute-io-plans-pricing
-random_paper: 0
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: raute-io Rate Limits
@@ -318,12 +356,12 @@ rules:
   slug: raute-io-rules
 scopes:
 - name: raute-io Scopes
-  scope_count: 0
+  scope_count: 3
   slug: raute-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+  summary_line: 3 scopes
 score:
-  band: exemplar
-  composite: 71.0
+  band: strong
+  composite: 62.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -338,25 +376,25 @@ score:
       mean: 7.06
       score: 66.7
       weight: 0.1
-    base: 61.75
+    base: 52.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.04
+    uncapped: 62.21
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: -8.8
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
     contract_quality: 77.2
-    developer_ergonomics: 68.3
+    developer_ergonomics: 27.2
     discoverability: 75.0
-    operational_transparency: 19.0
-  previous_composite: 69.8
+    operational_transparency: 14.3
+  previous_composite: 71.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -373,9 +411,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 66.7

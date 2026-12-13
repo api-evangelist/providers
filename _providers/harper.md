@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,10 +42,30 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
+- group: agent
+  href: https://artifacts.apis.io/harper/llms/harper-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/harper-llms.txt
+- group: other
+  href: https://artifacts.apis.io/harper/hosts/harper-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/harper-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/harper/integrations/harper-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/harper-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/harper/vendors/harper-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/harper-vendors.yml
 - group: company
   title: ''
   type: Website
@@ -74,6 +96,13 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/harper-privacy-policy.yml
+coverage:
+  detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
+  evidence:
+  - status: 200
+    url: https://www.harperinsure.com
+  reason: no-developer-program
+  state: none
 created: '2026-07-17'
 description: Harper is an AI-native commercial insurance brokerage founded in 2024 and headquartered in San Francisco. Harper pairs licensed insurance experts with a proprietary AI tech stack that automates core brokerage workflows — reading applications, routing submissions, following up with underwriters, and managing client communications — to place excess & surplus (E&S) and specialty commercial coverage across industries from trucking and construction to technology, CPG, and professional services. Businesses can get bound coverage in 24-48 hours rather than weeks. The company is backed by Emergence Capital and Y Combinator and raised a $47M Series A and seed round in early 2026. Harper does not currently publish a public developer API; this profile tracks the company's identity and public web surface for the API Evangelist network.
 image: https://www.harperinsure.com/favicon.svg
@@ -85,8 +114,8 @@ network: true
 overview: 'Harper is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Insurance Tech, Insurance, Insurtech, and Commercial Insurance.
 
 
-  Harper''s developer surface includes engineering blog and 6 more developer resources.'
-random_paper: 18
+  Harper''s developer surface includes engineering blog and 10 more developer resources.'
+random_paper: 26
 score:
   band: minimal
   composite: 8.7
@@ -98,11 +127,11 @@ score:
       mean: 16.6
       score: 3.3
       weight: 0.15
-    base: 10.7
+    base: 10.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.7
+    uncapped: 8.68
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -113,7 +142,7 @@ score:
     access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
@@ -122,15 +151,16 @@ score:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
   previous_composite: 8.7
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
     score: 3.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

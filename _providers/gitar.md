@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.0
-  scored_at: '2026-11-28'
+  score: 23.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -59,21 +61,41 @@ apis:
   baseurl_source: declared
   description: The GitLab MR Status API from Gitar — 1 operation(s) for gitlab mr status.
   name: Gitar GitLab MR Status API
+  phrasing_intents:
+  - id: getGitlabMrStatus
+    intent: Check whether a GitLab MR is blocked
+    question: Is this GitLab merge request blocked by Gitar?
+  phrasing_ops: 1
   slug: gitar-gitlab-mr-status-api
 - baseURL: https://api.gitar.ai/v1
   baseurl_source: declared
   description: The GitLab Projects API from Gitar — 1 operation(s) for gitlab projects.
   name: Gitar GitLab Projects API
+  phrasing_intents:
+  - id: onboardGitlabProject
+    intent: Connect a GitLab project to Gitar
+    question: How do I connect a GitLab project so Gitar can read its code review data?
+  phrasing_ops: 1
   slug: gitar-gitlab-projects-api
 - baseURL: https://api.gitar.ai/v1
   baseurl_source: declared
   description: The Installation Health API from Gitar — 1 operation(s) for installation health.
   name: Gitar Installation Health API
+  phrasing_intents:
+  - id: getInstallationHealth
+    intent: Check the health of my installation
+    question: Is my installation healthy right now?
+  phrasing_ops: 1
   slug: gitar-installation-health-api
 - baseURL: https://api.gitar.ai/v1
   baseurl_source: declared
   description: The Organizations API from Gitar — 1 operation(s) for organizations.
   name: Gitar Organizations API
+  phrasing_intents:
+  - id: createOrganization
+    intent: Create a partner organization
+    question: How do I create a new partner organization for a customer?
+  phrasing_ops: 1
   slug: gitar-organizations-api
 artifact_total: 17
 collections:
@@ -257,7 +279,7 @@ plans:
 - name: Gitar Price Estimates
   plan_count: 0
   slug: gitar-price-estimates
-random_paper: 15
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -272,15 +294,15 @@ rules:
     warn: 2
   slug: gitar-rules
 score:
-  band: strong
-  composite: 57.9
+  band: developing
+  composite: 51.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.01
+      contribution: -0.09
       facet: regulatory
       mean: 15.1
-      score: 21.8
+      score: 14.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -288,9 +310,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.58
+    base: 52.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.88
+    uncapped: 51.75
   coverage:
     artifact_dirs: 29
     catalog_earned: 56.5
@@ -298,12 +320,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -6.2
   facets:
-    access_clarity: 85.1
+    access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 60.7
-    developer_ergonomics: 58.9
+    contract_quality: 63.9
+    developer_ergonomics: 55.2
     discoverability: 73.2
     operational_transparency: 19.0
   previous_composite: 57.9
@@ -313,8 +335,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 50.0
-      total: 8
+      marker_coverage: 100.0
+      total: 4
     mcp: derived
     skills: derived
   regulatory:
@@ -326,10 +348,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 14.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 0.0

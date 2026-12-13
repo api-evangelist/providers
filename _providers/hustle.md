@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.2
-  scored_at: '2026-11-28'
+  score: 38.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -60,51 +62,140 @@ apis:
   baseurl_source: declared
   description: The Access Token API from Hustle — 1 operation(s) for access token.
   name: Hustle Access Token API
+  phrasing_intents:
+  - id: postOauthToken
+    intent: Get an access token for the API
+    question: How does my backend get an access token to read and write Hustle resources?
+  phrasing_ops: 1
   slug: hustle-access-token-api
 - baseURL: https://api.hustle.com/v3
   baseurl_source: declared
   description: The Agents API from Hustle — 2 operation(s) for agents.
   name: Hustle Agents API
+  phrasing_intents:
+  - id: getAgents
+    intent: List agents
+    question: Which agents are in my Hustle account?
+  - id: postAgents
+    intent: Invite an agent
+    question: How do I invite a new agent to Hustle?
+  - id: putAgentsById
+    intent: Update an agent
+    question: Can I change an existing agent's name?
+  phrasing_ops: 3
   slug: hustle-agents-api
 - baseURL: https://api.hustle.com/v3
   baseurl_source: declared
   description: The Custom Fields API from Hustle — 1 operation(s) for custom fields.
   name: Hustle Custom Fields API
+  phrasing_intents:
+  - id: getCustomFields
+    intent: List custom fields
+    question: What custom fields exist in my account?
+  - id: postCustomFields
+    intent: Create a custom field
+    question: How do I add a custom field to an organization?
+  phrasing_ops: 2
   slug: hustle-custom-fields-api
 - baseURL: https://api.hustle.com/v3
   baseurl_source: declared
   description: The Groups API from Hustle — 1 operation(s) for groups.
   name: Hustle Groups API
+  phrasing_intents:
+  - id: getGroups
+    intent: List groups
+    question: Which groups exist in my organization?
+  - id: postGroups
+    intent: Create a group
+    question: How do I create a new group for my organization?
+  phrasing_ops: 2
   slug: hustle-groups-api
 - baseURL: https://api.hustle.com/v3
   baseurl_source: declared
   description: The Integrations API from Hustle — 1 operation(s) for integrations.
   name: Hustle Integrations API
+  phrasing_intents:
+  - id: patchIntegrations
+    intent: Update an integration
+    question: Can I change the settings of an existing integration?
+  - id: postIntegrations
+    intent: Create an integration
+    question: How do I connect a new integration to Hustle?
+  - id: getIntegrations
+    intent: List integrations
+    question: Which integrations are connected to my organization?
+  phrasing_ops: 3
   slug: hustle-integrations-api
 - baseURL: https://api.hustle.com/v3
   baseurl_source: declared
   description: The Leads API from Hustle — 1 operation(s) for leads.
   name: Hustle Leads API
+  phrasing_intents:
+  - id: getLeads
+    intent: Find a lead by phone number
+    question: How do I look up a lead by phone number?
+  - id: patchLeads
+    intent: Update leads with a JSON patch
+    question: How do I apply a JSON patch to a lead?
+  - id: postLeads
+    intent: Create or update a lead
+    question: How do I add a new lead to my organization?
+  phrasing_ops: 3
   slug: hustle-leads-api
 - baseURL: https://api.hustle.com/v3
   baseurl_source: declared
   description: The Messages API from Hustle — 1 operation(s) for message delivery status.
   name: Hustle Messages API
+  phrasing_intents:
+  - id: getMessagesById
+    intent: Check a message's delivery status
+    question: Has my message been delivered yet?
+  phrasing_ops: 1
   slug: hustle-messages-api
 - baseURL: https://api.hustle.com/v3
   baseurl_source: declared
   description: The Organizations API from Hustle — 1 operation(s) for organizations.
   name: Hustle Organizations API
+  phrasing_intents:
+  - id: getOrganizations
+    intent: List organizations in my Hustle account
+    question: Which organizations are in my Hustle account?
+  phrasing_ops: 1
   slug: hustle-organizations-api
 - baseURL: https://api.hustle.com/v3
   baseurl_source: declared
   description: The Tags API from Hustle — 1 operation(s) for tags.
   name: Hustle Tags API
+  phrasing_intents:
+  - id: getTags
+    intent: List tags
+    question: What tags exist in my Hustle account?
+  - id: postTags
+    intent: Create a tag
+    question: How do I create a new tag for my organization?
+  phrasing_ops: 2
   slug: hustle-tags-api
 - baseURL: https://api.hustle.com/v3
   baseurl_source: declared
   description: The Webhooks API from Hustle — 3 operation(s) for webhooks.
   name: Hustle Webhooks API
+  phrasing_intents:
+  - id: getWebhookRegistrations
+    intent: List webhook registrations
+    question: Which webhooks are set up to receive events?
+  - id: postWebhookRegistrations
+    intent: Create a webhook registration
+    question: How do I start receiving webhook events for my account?
+  - id: putWebhookRegistrationsById
+    intent: Update a webhook registration
+    question: Can I change the URL a webhook sends to?
+  - id: deleteWebhookRegistrationsById
+    intent: Delete a webhook registration
+    question: How do I stop a webhook from receiving events?
+  - id: postWebhookRegistrationsMockEvent
+    intent: Send a mock webhook event
+    question: Can I test my webhook URL without waiting for a real event?
+  phrasing_ops: 5
   slug: hustle-webhooks-api
 artifact_total: 34
 asyncapis:
@@ -341,7 +432,7 @@ plans:
 - name: Hustle Price Estimates
   plan_count: 0
   slug: hustle-price-estimates
-random_paper: 11
+random_paper: 17
 rate_limits:
 - limit_count: 3
   name: Hustle Rate Limits
@@ -365,8 +456,8 @@ scopes:
   slug: hustle-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: exemplar
-  composite: 66.6
+  band: strong
+  composite: 66.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -381,9 +472,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 63.0
+    base: 62.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.58
+    uncapped: 66.26
   coverage:
     artifact_dirs: 40
     catalog_earned: 64.5
@@ -391,12 +482,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 76.6
     contract_governance: 31.8
     contract_quality: 58.6
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 66.7
   previous_composite: 66.6
@@ -416,8 +507,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 34.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 49.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -83,6 +85,11 @@ apis:
   slug: taktovka-com-schedules-api
 artifact_total: 18
 common:
+- group: other
+  href: https://artifacts.apis.io/taktovka-com/capabilities/taktovka-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/taktovka-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/taktovka-com/agentic-access/taktovka-com-agentic-access.yml
   title: ''
@@ -212,8 +219,8 @@ overview: 'Taktovka publishes 1 API contract, indexed on the [APIs.io](https://a
   The Taktovka catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Taktovka''s developer surface includes authentication and 18 more developer resources.'
-random_paper: 11
+  Taktovka''s developer surface includes authentication and 19 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -238,11 +245,11 @@ score:
       mean: 15.1
       score: 22.5
       weight: 0.15
-    base: 35.93
+    base: 35.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.04
+    uncapped: 36.98
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
@@ -253,7 +260,7 @@ score:
     access_clarity: 10.6
     contract_governance: 22.0
     contract_quality: 72.8
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 75.0
     operational_transparency: 23.8
   previous_composite: 37.0
@@ -272,8 +279,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

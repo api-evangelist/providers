@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-28'
+  score: 23.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 2
@@ -134,7 +136,7 @@ apis:
   description: The Workspace API from Abacore — 1 operation(s) for workspace.
   name: Abacore Workspace API
   slug: abacore-net-workspace-api
-artifact_total: 23
+artifact_total: 22
 common:
 - group: agent
   href: https://artifacts.apis.io/abacore-net/agentic-access/abacore-net-agentic-access.yml
@@ -236,7 +238,7 @@ overview: 'Abacore publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   Abacore''s developer surface includes pricing and 16 more developer resources.'
-random_paper: 23
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 49
@@ -250,21 +252,16 @@ rules:
     info: 1
     warn: 0
   slug: abacore-net-rules
-scopes:
-- name: Abacore Scopes
-  scope_count: 0
-  slug: abacore-net-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 28.4
+  composite: 27.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.87
+      contribution: -0.49
       facet: regulatory
       mean: 15.1
-      score: 20.9
+      score: 11.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -272,22 +269,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 28.27
+    base: 28.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.44
+    uncapped: 27.05
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 47.0
     catalog_earned_first_party: 0.0
     catalog_gap: 68.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.3
   facets:
     access_clarity: 29.8
     contract_governance: 19.7
     contract_quality: 42.9
-    developer_ergonomics: 6.4
+    developer_ergonomics: 6.3
     discoverability: 73.2
     operational_transparency: 4.8
   jurisdiction:
@@ -320,13 +317,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 11.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/abacore-net/abacore-net-2026-12-08T090813.png
 security:
 - kind: authentication
   name: Abacore Authentication

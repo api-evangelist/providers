@@ -12,13 +12,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-28'
+  score: 5.6
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 3
 common:
@@ -156,6 +158,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/worldviz-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/worldviz/sightlab-ai-kit
 coverage:
   checked: '2026-09-04'
   detail: WorldViz publishes a complete, crawlable Vizard command reference — 1,182 individual command pages across 36 Python modules, sitemapped and readable by a human — but no OpenAPI, AsyncAPI, GraphQL SDL, JSON Schema, Postman collection or .well-known document exists on any of its eight hosts, because the toolkit is an installed Windows product rather than a hosted API.
@@ -185,19 +191,19 @@ network: true
 overview: 'WorldViz is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Virtual Reality, Augmented Reality, Simulation, Research, and Training.
 
 
-  WorldViz''s developer surface includes pricing, documentation, API reference, getting-started guide, tooling, support, FAQ, and 18 more developer resources.'
+  WorldViz''s developer surface includes pricing, documentation, API reference, getting-started guide, tooling, support, FAQ, and 19 more developer resources.'
 plans:
 - name: WorldViz Plans Pricing
   plan_count: 4
   slug: worldviz-plans-pricing
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: WorldViz Rate Limits
   slug: worldviz-rate-limits
 score:
   band: emerging
-  composite: 23.7
+  composite: 24.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -206,9 +212,9 @@ score:
       mean: 15.1
       score: 3.9
       weight: 0.15
-    base: 25.37
+    base: 26.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.69
+    uncapped: 24.79
   coverage:
     artifact_dirs: 16
     catalog_earned: 39.0
@@ -216,12 +222,12 @@ score:
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 35.7
+    developer_ergonomics: 41.2
     discoverability: 55.4
     operational_transparency: 19.0
   previous_composite: 23.7
@@ -233,8 +239,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 3.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

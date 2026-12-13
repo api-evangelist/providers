@@ -1,23 +1,24 @@
 ---
 access_model:
   confidence: low
-  label: Freemium
+  label: Freemium (free trial)
   onboarding: unknown
   pricing: freemium
   public: false
   source:
   - plans
   - security
-  trial: false
+  trial: true
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-28'
+  score: 30.0
+  scored_at: '2026-12-12'
 api_count: 7
 apis:
 - description: REST and WebSocket endpoints for order book trading, algo orders, block trading, spread trading, and copy trading across spot, futures, options, and perpetual swap instruments.
@@ -67,6 +69,62 @@ apis:
   slug: okx-wallet-api-onchain-os
 artifact_total: 12
 common:
+- group: design
+  href: https://artifacts.apis.io/okx/json-ld/okx-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/okx-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/okx/llms/okx-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/okx-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/okx/well-known/okx-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/okx-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/okx/hosts/okx-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/okx-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/okx/integrations/okx-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/okx-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/okx/vendors/okx-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/okx-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/okx/packages/okx-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/okx-packages.yml
+- group: build
+  href: https://artifacts.apis.io/okx/packages/okx-packages.yml
+  title: ''
+  type: Packages
+  url: packages/okx-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.okx.com/en-us/help/terms-of-service-us
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.okx.com/en-us/help
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.okx.com/en-us/help/privacy-policy-statement
+- group: start
+  title: ''
+  type: Login
+  url: https://app.okx.com/en-us/account/login
 - group: auth
   href: https://artifacts.apis.io/okx/security/okx-domain-security.yml
   title: ''
@@ -127,6 +185,38 @@ common:
   title: ''
   type: Authentication
   url: https://www.okx.com/docs-v5/en/#overview-api-key-creation
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/okx/onchainos-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/okx/agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/okx/agent-trade-kit
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/okx/plugin-store
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/okx/dapp-connect-agenticwallet
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/okx/ai-builder-openapi-md
+coverage:
+  checked: '2026-12-10'
+  detail: Documentation pages provide API URLs but no OpenAPI/AsyncAPI/GraphQL spec is publicly available.
+  evidence:
+  - status: 200
+    url: https://www.okx.com/docs-v5/en/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-06-13'
 description: Global cryptocurrency exchange providing a comprehensive REST and WebSocket API for spot and derivatives trading, account management, market data, funding, sub-account operations, block trading, and on-chain wallet services.
 finops:
@@ -154,56 +244,57 @@ overview: 'OKX is listed with 7 APIs on the [APIs.io](https://apis.io/) network,
   The OKX catalog on APIs.io includes 1 JSON-LD context.
 
 
-  OKX''s developer surface includes documentation, engineering blog, pricing, changelog, authentication, and 9 more developer resources.'
+  OKX''s developer surface includes support, documentation, engineering blog, pricing, changelog, authentication, and 26 more developer resources.'
 plans:
 - name: OKX Plans Pricing
   plan_count: 6
   slug: okx-plans-pricing
-random_paper: 0
+random_paper: 2
 rate_limits:
-- limit_count: 10
+- limit_count: 11
   name: OKX Rate Limits
   slug: okx-rate-limits
 score:
-  band: thin
-  composite: 30.7
+  band: developing
+  composite: 40.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.74
+      contribution: 0.38
       facet: regulatory
       mean: 20.6
-      score: 15.7
+      score: 23.1
       weight: 0.15
-    base: 31.47
+    base: 40.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.73
+    uncapped: 40.86
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 17
     catalog_earned: 52.0
     catalog_earned_first_party: 0.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.2
   facets:
-    access_clarity: 14.9
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 46.0
-    developer_ergonomics: 23.8
+    developer_ergonomics: 41.2
     discoverability: 69.6
     operational_transparency: 40.5
   previous_composite: 30.7
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 23.1
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.9
-  scored_at: '2026-11-28'
+  score: 20.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.bindry.ai
@@ -156,6 +158,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/bindry-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/bindryai/Plugins
 coverage:
   checked: '2026-11-02'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL contracts were discoverable despite accessible documentation.
@@ -178,8 +184,8 @@ overview: 'Bindry is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Bindry catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bindry''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 16 more developer resources.'
-random_paper: 11
+  Bindry''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 17 more developer resources.'
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 72
@@ -194,19 +200,19 @@ rules:
     warn: 1
   slug: bindry-ai-rules
 score:
-  band: thin
-  composite: 34.9
+  band: emerging
+  composite: 23.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: -0.76
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 10.0
       weight: 0.15
-    base: 34.57
+    base: 24.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.9
+    uncapped: 23.93
   coverage:
     artifact_dirs: 22
     catalog_earned: 42.8
@@ -214,12 +220,12 @@ score:
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -11.0
   facets:
-    access_clarity: 40.4
+    access_clarity: 23.4
     contract_governance: 22.0
     contract_quality: 12.2
-    developer_ergonomics: 64.3
+    developer_ergonomics: 31.9
     discoverability: 73.2
     operational_transparency: 4.8
   previous_composite: 34.9
@@ -236,10 +242,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 10.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: documented
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 48.9
-  scored_at: '2026-11-28'
+  score: 47.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -78,7 +80,7 @@ apis:
   description: The current release and how to install it.
   name: agent-manager-dev Releases API
   slug: agent-manager-dev-releases-api
-artifact_total: 18
+artifact_total: 17
 common:
 - group: agent
   href: https://artifacts.apis.io/agent-manager-dev/llms/agent-manager-dev-llms.txt
@@ -195,6 +197,10 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/agent-manager-dev-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://agent-manager.dev/.well-known/agent-skills/index.json
 created: '2026-10-30'
 description: agent-manager-dev appears to be an open-source Go terminal UI project for managing AI coding agents within tmux, rather than a traditional company. The project provides a TUI that integrates multiple AI agents, offering features like side‑by‑side sessions, quick prompts, and diff reviewing. It is hosted at agent-manager.dev and its source code is available on GitHub. No verified corporate website or official company information could be confirmed, and the listed website points to the project’s documentation site rather than a business entity.
 image: https://via.placeholder.com/150
@@ -231,12 +237,12 @@ overview: 'agent-manager-dev publishes 1 API contract, indexed on the [APIs.io](
   The agent-manager-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  agent-manager-dev''s developer surface includes CLI, changelog, documentation, API reference, and 20 more developer resources.'
+  agent-manager-dev''s developer surface includes CLI, changelog, documentation, API reference, and 21 more developer resources.'
 plans:
 - name: agent-manager-dev Plans Pricing
   plan_count: 0
   slug: agent-manager-dev-plans-pricing
-random_paper: 3
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: agent-manager-dev Rate Limits
@@ -254,21 +260,16 @@ rules:
     info: 1
     warn: 1
   slug: agent-manager-dev-rules
-scopes:
-- name: agent-manager-dev Scopes
-  scope_count: 0
-  slug: agent-manager-dev-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 38.2
+  composite: 37.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: -1.04
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 8.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -276,9 +277,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 38.62
+    base: 38.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.25
+    uncapped: 37.22
   coverage:
     artifact_dirs: 33
     catalog_earned: 62.8
@@ -286,12 +287,12 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.0
   facets:
     access_clarity: 12.8
     contract_governance: 22.0
     contract_quality: 68.1
-    developer_ergonomics: 30.2
+    developer_ergonomics: 31.9
     discoverability: 85.0
     operational_transparency: 14.3
   needs_work:
@@ -316,9 +317,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 8.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

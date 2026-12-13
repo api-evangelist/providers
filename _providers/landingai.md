@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-11-28'
+  score: 33.0
+  scored_at: '2026-12-12'
 api_count: 4
 apis:
 - baseURL: https://api.landing.ai
@@ -572,6 +574,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/landingai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/landing-ai/ade-document-processing-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/landing-ai/ade-cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/landing-ai/ade-sample-projects
 created: '2026-07-17'
 description: 'LandingAI, founded by Andrew Ng, builds production AI for visual and document understanding. Its flagship product is Agentic Document Extraction (ADE), which converts real-world documents — PDFs, images, Office files and spreadsheets — into structured, auditable data. ADE exposes a family of REST APIs: Parse (document to reading-order Markdown plus hierarchical blocks with per-block visual grounding), Extract (schema-driven field extraction with character-span grounding back into the source), Build Extract Schema, and the preview Classify, Section and Split APIs, each available synchronously or as asynchronous Jobs for large files. The current generation runs on the DPT-3 document pre-trained transformer. LandingAI also operates LandingLens, a computer-vision platform API for creating projects, uploading images, defining classes, training models and deploying them to LandingAI-hosted cloud endpoints, plus a Vision Tools API surfacing OWLv2, Florence-2, SAM2, CountGD, Depth
   Anything, PaddleOCR and other vision models as HTTP tools. The company ships official Python and TypeScript ADE libraries, a hosted remote MCP server, published Agent Skills, an llms.txt agent surface, US and EU data residency, and SOC 2 Type II, HIPAA and GDPR compliance with a zero data retention option.'
@@ -599,7 +613,7 @@ overview: 'Landing.ai publishes 4 API contracts, indexed on the [APIs.io](https:
   The Landing.ai catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Landing.ai''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 36 more developer resources.'
+  Landing.ai''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 39 more developer resources.'
 plans:
 - name: Landing.ai Plans
   plan_count: 3
@@ -607,7 +621,7 @@ plans:
 - name: Landing.ai Price Estimates
   plan_count: 0
   slug: landingai-price-estimates
-random_paper: 25
+random_paper: 11
 rate_limits:
 - limit_count: 4
   name: Landing.ai Rate Limits
@@ -627,7 +641,7 @@ rules:
   slug: landingai-rules
 score:
   band: exemplar
-  composite: 67.5
+  composite: 67.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -642,22 +656,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 66.35
+    base: 66.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.47
+    uncapped: 67.72
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 71.5
     catalog_earned_first_party: 24.0
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 89.4
     contract_governance: 18.2
-    contract_quality: 51.0
-    developer_ergonomics: 79.8
+    contract_quality: 53.5
+    developer_ergonomics: 77.9
     discoverability: 76.7
     operational_transparency: 76.2
   needs_work:
@@ -670,7 +684,7 @@ score:
   provenance:
     conformance: derived
     contracts:
-      callable: 30.8
+      callable: 100.0
       derived: 0
       marker_coverage: 69.2
       total: 13
@@ -688,8 +702,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

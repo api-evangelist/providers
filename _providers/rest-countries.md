@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Free · Self-serve signup
-  onboarding: self-serve
+  label: Free · Open access
+  onboarding: open
   pricing: free
-  public: false
+  public: true
   source:
   - plans
   - authentication
@@ -22,13 +22,14 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: na
     markdown_negotiation: na
     mcp_server: false
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-28'
+  score: 37.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -53,7 +55,7 @@ agentic_access:
   operation_count: 16
   slug: rest-countries-agentic-access
   summary_line: 16 operations
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://restcountries.com/v3.1
   baseurl_source: declared
@@ -117,7 +119,36 @@ apis:
   description: Country lookup and search endpoints
   name: REST Countries API
   slug: rest-countries-countries-api
-artifact_total: 45
+- baseURL: https://api.restcountries.com
+  baseurl_source: declared
+  description: Aggregate searches across code and name field families.
+  name: REST Countries Aggregates API
+  slug: rest-countries-aggregates-api
+- baseURL: https://api.restcountries.com
+  baseurl_source: declared
+  description: Currency conversion and exchange-rate endpoints.
+  name: REST Countries Currencies API
+  slug: rest-countries-currencies-api
+- baseURL: https://api.restcountries.com
+  baseurl_source: declared
+  description: Email address analysis endpoints.
+  name: REST Countries Email Intelligence API
+  slug: rest-countries-email-intelligence-api
+- baseURL: https://api.restcountries.com
+  baseurl_source: declared
+  description: IP geolocation endpoints.
+  name: REST Countries IP API
+  slug: rest-countries-ip-api
+- baseURL: https://api.restcountries.com
+  baseurl_source: declared
+  description: User-agent parsing endpoints.
+  name: REST Countries User Agent API
+  slug: rest-countries-user-agent-api
+artifact_total: 51
+asyncapis:
+- description: ''
+  name: Rest Countries Webhooks
+  slug: rest-countries-webhooks
 collections:
 - collection_type: open
   name: REST Countries All API
@@ -159,6 +190,94 @@ collections:
   name: REST Countries
   slug: open-rest-countries
 common:
+- group: design
+  href: https://artifacts.apis.io/rest-countries/rules/rest-countries-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/rest-countries-rules.yml
+- group: design
+  href: https://artifacts.apis.io/rest-countries/rules/rest-countries-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/rest-countries-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/rest-countries/asyncapi/rest-countries-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/rest-countries-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/rest-countries/data-model/rest-countries-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/rest-countries-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/rest-countries/errors/rest-countries-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/rest-countries-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/rest-countries/conformance/rest-countries-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/rest-countries-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/rest-countries/llms/rest-countries-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/rest-countries-llms.txt
+- group: other
+  href: https://artifacts.apis.io/rest-countries/hosts/rest-countries-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/rest-countries-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/rest-countries/integrations/rest-countries-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/rest-countries-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/rest-countries/vendors/rest-countries-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/rest-countries-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/rest-countries/packages/rest-countries-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/rest-countries-packages.yml
+- group: build
+  href: https://artifacts.apis.io/rest-countries/packages/rest-countries-packages.yml
+  title: ''
+  type: Packages
+  url: packages/rest-countries-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://restcountries.com/legal/terms-of-service
+- group: operate
+  title: ''
+  type: Support
+  url: https://restcountries.com/support
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://restcountries.com/roadmap
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://restcountries.com/legal/privacy-policy
+- group: start
+  title: ''
+  type: Login
+  url: https://restcountries.com/log-in
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.mozilla.org/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://restcountries.com/changelog
 - group: operate
   title: ''
   type: IssueTracker
@@ -180,10 +299,6 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://restcountries.com
-- group: docs
-  title: ''
-  type: Documentation
   url: https://restcountries.com
 - group: build
   title: ''
@@ -301,13 +416,13 @@ modified: '2026-09-16'
 name: REST Countries
 nav: Providers
 network: true
-overview: 'REST Countries publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including All API, Alpha API, Capital API, and 9 more. Tagged areas include Countries, Geocoding, Geography, ISO 3166, and Open Source.
+overview: 'REST Countries publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including All API, Alpha API, Capital API, and 14 more. Tagged areas include Countries, Geocoding, Geography, ISO 3166, and Open Source.
 
 
-  The REST Countries catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
+  The REST Countries catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 2 Spectral governance rulesets.
 
 
-  REST Countries'' developer surface includes documentation, authentication, pricing, and 16 more developer resources.'
+  REST Countries'' developer surface includes support, documentation, API reference, authentication, pricing, and 32 more developer resources.'
 plans:
 - name: REST Countries Plans Pricing
   plan_count: 2
@@ -343,33 +458,33 @@ rules:
   slug: rest-countries-rules
 score:
   band: developing
-  composite: 40.4
+  composite: 53.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 18.6
       weight: 0.15
-    base: 41.09
+    base: 52.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.44
+    uncapped: 53.26
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 32
     catalog_earned: 64.4
     catalog_earned_first_party: 0.0
     catalog_gap: 50.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 12.9
   facets:
-    access_clarity: 12.8
-    contract_governance: 27.3
-    contract_quality: 71.1
-    developer_ergonomics: 21.4
+    access_clarity: 40.4
+    contract_governance: 31.8
+    contract_quality: 72.8
+    developer_ergonomics: 39.5
     discoverability: 73.2
-    operational_transparency: 45.2
+    operational_transparency: 57.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -379,20 +494,22 @@ score:
   previous_composite: 40.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 12
+      total: 17
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

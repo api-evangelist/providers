@@ -14,16 +14,17 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-28'
+  score: 21.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -110,6 +112,59 @@ collections:
   name: Jito Block Engine JSON-RPC Bundles Transactions API
   slug: open-jito-transactions-api
 common:
+- group: design
+  href: https://artifacts.apis.io/jito/rules/jito-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/jito-rules.yml
+- group: design
+  href: https://artifacts.apis.io/jito/rules/jito-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/jito-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/jito/rules/jito-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/jito-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/jito/data-model/jito-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/jito-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/jito/errors/jito-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/jito-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/jito/conformance/jito-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/jito-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/jito/llms/jito-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/jito-llms.txt
+- group: other
+  href: https://artifacts.apis.io/jito/hosts/jito-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/jito-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/jito/vendors/jito-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/jito-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.jito.wtf/terms-of-use/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.jito.wtf/privacy-policy/
 - group: company
   title: ''
   type: Blog
@@ -286,6 +341,10 @@ common:
   title: ''
   type: About
   url: https://gov.jito.network
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/jito-foundation/geyser-grpc-plugin
 created: '2026-05-24T00:00:00.000Z'
 description: Jito Labs is the Solana MEV infrastructure company behind Jito-Solana, the MEV-enabled validator client that runs on the majority of Solana mainnet stake, and the Jito Block Engine, an off-chain auction service that accepts bundles and transactions from searchers and forwards them to the next leader. Together with the Jito Foundation it stewards JitoSOL — Solana's largest MEV-aware liquid staking token — the StakeNet validator scoring system, the Jito Restaking and Vault programs that power Node Consensus Networks, the merkle-based token distributor used for airdrops, and the JTO governance token. Developer surfaces include a JSON-RPC API for bundle and transaction submission, a public REST tip floor and WebSocket tip stream for pricing, the ShredStream gRPC service for sub-slot Solana shreds, and the open mev-protos repository that defines the canonical Auth, Block Engine, Bundle, Packet, Relayer, Searcher, Shared, and ShredStream gRPC interfaces — with official SDKs in TypeScript,
   Python, Rust, and Go.
@@ -391,14 +450,14 @@ overview: 'Jito Labs publishes 2 API contracts, indexed on the [APIs.io](https:/
   The Jito Labs catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Jito Labs'' developer surface includes engineering blog, developer portal, documentation, developer console, code examples, tooling, and 36 more developer resources.'
+  Jito Labs'' developer surface includes engineering blog, developer portal, documentation, developer console, code examples, tooling, and 48 more developer resources.'
 plans:
 - name: Jito Labs Plans Pricing
   plan_count: 3
   slug: jito-plans-pricing
-random_paper: 22
+random_paper: 18
 rate_limits:
-- limit_count: 0
+- limit_count: 4
   name: Jito Labs Rate Limits
   slug: jito-rate-limits
 rules:
@@ -438,15 +497,15 @@ rules:
     warn: 3
   slug: jito-rules
 score:
-  band: thin
-  composite: 37.7
+  band: developing
+  composite: 44.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -0.36
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 12.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -454,41 +513,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 39.96
+    base: 45.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.72
+    uncapped: 44.76
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 61.0
+    artifact_dirs: 31
+    catalog_earned: 64.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 54.0
+    catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.1
   facets:
-    access_clarity: 6.4
-    contract_governance: 27.3
+    access_clarity: 23.4
+    contract_governance: 31.8
     contract_quality: 70.6
-    developer_ergonomics: 57.1
+    developer_ergonomics: 62.1
     discoverability: 57.1
-    operational_transparency: 4.8
+    operational_transparency: 11.9
   previous_composite: 37.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 12.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

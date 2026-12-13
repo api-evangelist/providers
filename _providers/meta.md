@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Self-serve signup
+  label: Enterprise · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: enterprise
   public: false
   source:
   - plans
@@ -15,16 +15,17 @@ access_model:
   - security
   - sandbox
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.9
-  scored_at: '2026-11-28'
+  score: 42.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -110,16 +112,46 @@ apis:
   baseurl_source: spec
   description: Manage user membership in custom audiences
   name: Meta Custom Audiences API
+  phrasing_intents:
+  - id: addUsersToCustomAudience
+    intent: Add users to a custom audience
+    question: How do I upload email hashes to a custom audience?
+  - id: removeUsersFromCustomAudience
+    intent: Remove users from a custom audience
+    question: How do I take users out of a custom audience?
+  phrasing_ops: 2
   slug: meta-custom-audiences-api
 - baseURL: https://graph.facebook.com/v22.0
   baseurl_source: spec
   description: Page-related user operations
   name: Meta Pages API
+  phrasing_intents:
+  - id: unblockPageUser
+    intent: Unblock a user from a page
+    question: How do I let a user post on my page again after blocking them?
+  phrasing_ops: 1
   slug: meta-pages-api
 - baseURL: https://graph.facebook.com/v22.0
   baseurl_source: spec
   description: Operations on the User node
   name: Meta Users API
+  phrasing_intents:
+  - id: getMe
+    intent: Get the user behind the access token
+    question: Which user does my current access token belong to?
+  - id: getUser
+    intent: Read another user's profile
+    question: How do I read someone else's profile fields?
+  - id: updateUser
+    intent: Update a user's profile
+    question: How do I change a user's name or settings?
+  - id: deleteUser
+    intent: Delete a test user account
+    question: How do I remove a test user account?
+  - id: getUserFeed
+    intent: Get a user's timeline feed
+    question: What posts has a user published on their timeline?
+  phrasing_ops: 5
   slug: meta-users-api
 arazzos:
 - description: Resolve the authenticated user and add them to a custom audience.
@@ -161,7 +193,7 @@ arazzos:
 - description: Read a user, branch on whether it exists, and apply an update when found.
   name: Meta Verify And Update User
   slug: meta-verify-and-update-user-workflow
-artifact_total: 65
+artifact_total: 70
 collections:
 - collection_type: postman
   name: Meta Graph API - User
@@ -179,6 +211,54 @@ collections:
   name: Meta Graph API - User
   slug: open-meta
 common:
+- group: company
+  title: ''
+  type: Website
+  url: https://www.meta.com
+- group: operate
+  href: https://artifacts.apis.io/meta/rate-limits/meta-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/meta-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/meta/plans/meta-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/meta-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/meta/rules/meta-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/meta-rules.yml
+- group: design
+  href: https://artifacts.apis.io/meta/rules/meta-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/meta-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/meta/vocabulary/meta-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/meta-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/meta/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://developers.facebook.com/docs/graph-api/guides/versioning
+- group: other
+  href: https://artifacts.apis.io/meta/hosts/meta-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/meta-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/meta/integrations/meta-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/meta-integration-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/meta/finops/meta-finops.yml
   title: ''
@@ -214,11 +294,6 @@ common:
   title: ''
   type: OAuthScopes
   url: scopes/meta-scopes.yml
-- group: build
-  href: https://artifacts.apis.io/meta/packages/meta-packages.yml
-  title: ''
-  type: Packages
-  url: packages/meta-packages.yml
 - group: agent
   href: https://artifacts.apis.io/meta/well-known/meta-well-known.yml
   title: ''
@@ -234,11 +309,6 @@ common:
   title: ''
   type: MCPServer
   url: mcp/meta-mcp.yml
-- group: agent
-  href: https://artifacts.apis.io/meta/llms/meta-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/meta-llms.txt
 - group: other
   href: https://artifacts.apis.io/meta/overlays/meta-openapi-overlay.yaml
   title: ''
@@ -269,11 +339,6 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/meta-changelog.yml
-- group: build
-  href: https://artifacts.apis.io/meta/cli/meta-cli.yml
-  title: ''
-  type: CLI
-  url: cli/meta-cli.yml
 - group: design
   href: https://artifacts.apis.io/meta/components/meta-components.yml
   title: ''
@@ -606,6 +671,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/meta-data-license.yml
+coverage:
+  checked: '2026-12-10'
+  detail: Documentation pages are HTML and no OpenAPI/GraphQL spec could be retrieved.
+  evidence:
+  - status: 200
+    url: https://developers.facebook.com/docs/graph-api/reference/page/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2024-04-14T00:00:00.000Z'
 description: Collection of Meta (Facebook) platform APIs for social networking, messaging, advertising, content publishing, AI, and developer tools across Facebook, Instagram, WhatsApp, Threads, and Messenger.
 features:
@@ -639,6 +712,15 @@ json_schemas:
 - name: Meta Messaging API Message
   property_count: 17
   slug: message
+- name: PagedList
+  property_count: 2
+  slug: meta-paged-list
+- name: SuccessResponse
+  property_count: 1
+  slug: meta-success-response
+- name: User
+  property_count: 6
+  slug: meta-user
 - name: Meta Graph API Page
   property_count: 32
   slug: page
@@ -665,15 +747,15 @@ network: true
 overview: 'Meta is listed with 19 APIs on the [APIs.io](https://apis.io/) network, including Custom Audiences API, Pages API, Users API, and 16 more. Tagged areas include Meta, Advertising, Analytics, Artificial Intelligence, and Messaging.
 
 
-  The Meta catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Meta catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Meta''s developer surface includes authentication, changelog, CLI, sandbox, developer portal, documentation, getting-started guide, and 84 more developer resources.'
+  Meta''s developer surface includes authentication, changelog, sandbox, developer portal, documentation, getting-started guide, engineering blog, and 91 more developer resources.'
 plans:
 - name: Meta Plans Pricing
   plan_count: 3
   slug: meta-plans-pricing
-random_paper: 7
+random_paper: 3
 rate_limits:
 - limit_count: 2
   name: Meta Rate Limits
@@ -690,6 +772,18 @@ rules:
     info: 1
     warn: 4
   slug: meta-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 91
+  extends:
+  - spectral:oas
+  name: Meta API Rules
+  rule_count: 50
+  severity_counts:
+    error: 48
+    hint: 0
+    info: 1
+    warn: 1
+  slug: meta-rules
 scopes:
 - name: Meta Scopes
   scope_count: 15
@@ -697,7 +791,7 @@ scopes:
   summary_line: 15 scopes · implicit
 score:
   band: strong
-  composite: 58.0
+  composite: 59.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -712,24 +806,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.33
+    base: 57.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.95
+    uncapped: 59.83
   coverage:
-    artifact_dirs: 40
-    catalog_earned: 43.3
+    artifact_dirs: 46
+    catalog_earned: 54.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 71.8
+    catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.8
   facets:
     access_clarity: 46.8
-    contract_governance: 14.4
-    contract_quality: 51.7
-    developer_ergonomics: 89.3
+    contract_governance: 22.0
+    contract_quality: 57.7
+    developer_ergonomics: 82.0
     discoverability: 63.3
-    operational_transparency: 54.8
+    operational_transparency: 61.9
   previous_composite: 58.0
   provenance:
     agentic_access: derived
@@ -740,14 +834,15 @@ score:
       marker_coverage: 0.0
       total: 4
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -766,6 +861,10 @@ security:
   name: Meta Vulnerability Disclosure
   slug: meta-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: meta-user-profile-management
+  slug: meta-user-profile-management
 slug: meta
 tags:
 - Meta
@@ -776,5 +875,5 @@ tags:
 - Social
 - Social Media
 - Virtual Reality
-website: https://developers.facebook.com/?no_redirect=1
+website: https://www.meta.com
 ---

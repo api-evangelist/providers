@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-28'
+  score: 33.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -57,31 +59,109 @@ apis:
   baseurl_source: declared
   description: The Index API from Amazon Resource Explorer — 4 operation(s) for index.
   name: Amazon Resource Explorer Index API
+  phrasing_intents:
+  - id: GetIndex
+    intent: Get the Resource Explorer index in a region
+    question: Is Resource Explorer turned on in this region, and when was its index created?
+  - id: CreateIndex
+    intent: Turn on Resource Explorer in a region
+    question: How do I turn on Resource Explorer in a region so it starts discovering resources?
+  - id: DeleteIndex
+    intent: Delete a Resource Explorer index
+    question: How do I turn off Resource Explorer in a region by deleting its index?
+  - id: ListIndexes
+    intent: List Resource Explorer indexes across regions
+    question: Which regions have Resource Explorer indexes collecting resource data?
+  phrasing_ops: 4
   slug: amazon-resource-explorer-index-api
 - baseURL: https://resource-explorer-2.amazonaws.com
   baseurl_source: declared
   description: The Resources API from Amazon Resource Explorer — 1 operation(s) for resources.
   name: Amazon Resource Explorer Resources API
+  phrasing_intents:
+  - id: ListSupportedResourceTypes
+    intent: List resource types Resource Explorer supports
+    question: Which AWS resource types does Resource Explorer support?
+  phrasing_ops: 1
   slug: amazon-resource-explorer-resources-api
 - baseURL: https://resource-explorer-2.amazonaws.com
   baseurl_source: declared
   description: The Search API from Amazon Resource Explorer — 1 operation(s) for search.
   name: Amazon Resource Explorer Search API
+  phrasing_intents:
+  - id: Search
+    intent: Search resources across views
+    question: How do I find resources matching a keyword across my views?
+  phrasing_ops: 1
   slug: amazon-resource-explorer-search-api
 - baseURL: https://resource-explorer-2.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon Resource Explorer — 3 operation(s) for tags.
   name: Amazon Resource Explorer Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a Resource Explorer resource
+    question: What tags are attached to a Resource Explorer view or index?
+  - id: TagResource
+    intent: Tag a Resource Explorer resource
+    question: How do I add tags to a Resource Explorer view or index?
+  - id: UntagResource
+    intent: Remove tags from a Resource Explorer resource
+    question: How do I remove tags from a Resource Explorer view or index?
+  phrasing_ops: 3
   slug: amazon-resource-explorer-tags-api
 - baseURL: https://resource-explorer-2.amazonaws.com
   baseurl_source: declared
   description: The Views API from Amazon Resource Explorer — 5 operation(s) for views.
   name: Amazon Resource Explorer Views API
+  phrasing_intents:
+  - id: BatchGetView
+    intent: Get several views at once
+    question: How do I fetch details for a batch of views by their ARNs?
+  - id: CreateView
+    intent: Create a search view
+    question: How do I create a view that filters resources for searching?
+  - id: GetView
+    intent: Get a view's details
+    question: What filters and scope does a particular view have?
+  - id: DeleteView
+    intent: Delete a view
+    question: How do I delete a view I no longer use?
+  - id: ListViews
+    intent: List views in the region
+    question: Which views exist in my current region?
+  phrasing_ops: 5
   slug: amazon-resource-explorer-views-api
 - baseURL: https://resource-explorer-2.amazonaws.com
   baseurl_source: declared
   description: The Resource Explorer Operations API from Amazon Resource Explorer — 18 operation(s) for resource explorer operations.
   name: Amazon Resource Explorer Resource Explorer Operations API
+  phrasing_intents:
+  - id: CreateResourceExplorerSetup
+    intent: Set up Resource Explorer across Regions
+    question: How do I set up Resource Explorer indexes and views in several Regions at once?
+  - id: DeleteResourceExplorerSetup
+    intent: Delete Resource Explorer setup
+    question: How do I remove Resource Explorer indexes and views from some Regions?
+  - id: DisassociateDefaultView
+    intent: Remove the default view in a Region
+    question: What happens to searches in a Region if it has no default view?
+  - id: GetAccountLevelServiceConfiguration
+    intent: Check Resource Explorer access and role
+    question: Is my account's Resource Explorer service access enabled?
+  - id: GetDefaultView
+    intent: Get the default view in a Region
+    question: Which view is the default in the Region I'm calling Resource Explorer from?
+  - id: GetManagedView
+    intent: Get a managed view's details
+    question: What are the properties of a managed Resource Explorer view?
+  - id: GetResourceExplorerSetup
+    intent: Get the progress of a Resource Explorer setup task
+    question: How do I check whether my Resource Explorer configuration was created or deleted across Regions?
+  - id: GetServiceIndex
+    intent: Get the index in the current Region
+    question: Which Resource Explorer index exists in the Region I'm calling from?
+  phrasing_ops: 18
   slug: amazon-resource-explorer-operations-api
 artifact_total: 77
 collections:
@@ -119,6 +199,11 @@ collections:
   name: Amazon Resource Explorer API
   slug: open-amazon-resource-explorer
 common:
+- group: other
+  href: https://artifacts.apis.io/amazon-resource-explorer/capabilities/amazon-resource-explorer-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/amazon-resource-explorer-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/amazon-resource-explorer/rules/amazon-resource-explorer-spectral-rules.yml
   title: ''
@@ -654,12 +739,12 @@ overview: 'Amazon Resource Explorer is listed with 6 APIs on the [APIs.io](https
   The Amazon Resource Explorer catalog on APIs.io includes 6 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon Resource Explorer''s developer surface includes CLI, changelog, sandbox, authentication, developer portal, documentation, support, and 68 more developer resources.'
+  Amazon Resource Explorer''s developer surface includes CLI, changelog, sandbox, authentication, developer portal, documentation, support, and 69 more developer resources.'
 plans:
 - name: Amazon Resource Explorer Plans Pricing
   plan_count: 1
   slug: amazon-resource-explorer-plans-pricing
-random_paper: 19
+random_paper: 25
 rate_limits:
 - limit_count: 3
   name: Amazon Resource Explorer Rate Limits
@@ -702,7 +787,7 @@ rules:
   slug: amazon-resource-explorer-spectral-rules
 score:
   band: exemplar
-  composite: 74.4
+  composite: 77.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -717,22 +802,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 72.06
+    base: 74.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.38
+    uncapped: 77.11
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 47
     catalog_earned: 84.0
     catalog_earned_first_party: 20.0
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.7
   facets:
     access_clarity: 83.0
     contract_governance: 31.8
-    contract_quality: 84.2
-    developer_ergonomics: 65.5
+    contract_quality: 85.2
+    developer_ergonomics: 77.9
     discoverability: 82.1
     operational_transparency: 71.4
   previous_composite: 74.4
@@ -742,8 +827,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 85.7
-      total: 7
+      marker_coverage: 100.0
+      total: 6
     mcp: derived
   regulatory:
     applies: true
@@ -751,8 +836,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

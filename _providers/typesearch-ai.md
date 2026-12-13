@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -58,44 +60,122 @@ apis:
   baseurl_source: declared
   description: The Charts API from typesearch-ai — 2 operation(s) for charts.
   name: typesearch-ai Charts API
+  phrasing_intents:
+  - id: postV1Charts
+    intent: Create a chart from a query or data
+    question: How do I turn a plain-English question into a chart?
+  - id: getV1Charts
+    intent: List my charts
+    question: What charts have I saved in Typesearch AI?
+  - id: getV1ChartsById
+    intent: Get a chart
+    question: How do I fetch a chart I already created?
+  - id: patchV1ChartsById
+    intent: Change a chart's type, theme or title
+    question: Can I change a chart's theme without re-searching?
+  - id: deleteV1ChartsById
+    intent: Delete a chart
+    question: How do I delete a chart I no longer need?
+  phrasing_ops: 5
   slug: typesearch-ai-charts-api
 - baseURL: https://api.typesearch.ai
   baseurl_source: declared
   description: The Contents API from typesearch-ai — 1 operation(s) for contents.
   name: typesearch-ai Contents API
+  phrasing_intents:
+  - id: postV1Contents
+    intent: Get metadata and excerpts for URLs
+    question: Can I get short excerpts and metadata for up to ten URLs at once?
+  phrasing_ops: 1
   slug: typesearch-ai-contents-api
 - baseURL: https://api.typesearch.ai
   baseurl_source: declared
   description: The Embed API from typesearch-ai — 1 operation(s) for embed.
   name: typesearch-ai Embed API
+  phrasing_intents:
+  - id: getEmbedByFile
+    intent: Get a chart's embed
+    question: How do I get the embed code for a chart?
+  phrasing_ops: 1
   slug: typesearch-ai-embed-api
 - baseURL: https://api.typesearch.ai
   baseurl_source: declared
   description: The Indexes API from typesearch-ai — 3 operation(s) for indexes.
   name: typesearch-ai Indexes API
+  phrasing_intents:
+  - id: postV1Indexes
+    intent: Create a custom index
+    question: How do I create a custom index of URLs to search?
+  - id: getV1Indexes
+    intent: List my custom indexes
+    question: Which custom indexes have I created?
+  - id: getV1IndexesById
+    intent: Get a custom index
+    question: What URLs are in one of my indexes?
+  - id: deleteV1IndexesById
+    intent: Delete a custom index and its URLs
+    question: How do I delete a custom index and all its URLs?
+  - id: postV1IndexesByIdUrls
+    intent: Add URLs, a sitemap or a feed to an index
+    question: How do I add URLs to a custom index?
+  - id: getV1IndexesByIdUrls
+    intent: List the URLs in an index
+    question: Which URLs are in a custom index?
+  - id: deleteV1IndexesByIdUrls
+    intent: Remove URLs or sources from an index
+    question: How do I remove URLs from a custom index?
+  phrasing_ops: 7
   slug: typesearch-ai-indexes-api
 - baseURL: https://api.typesearch.ai
   baseurl_source: declared
   description: The Jobs API from typesearch-ai — 1 operation(s) for jobs.
   name: typesearch-ai Jobs API
+  phrasing_intents:
+  - id: getV1JobsById
+    intent: Check a site search job's status and result
+    question: Has my site search job finished and what did it return?
+  phrasing_ops: 1
   slug: typesearch-ai-jobs-api
 - baseURL: https://api.typesearch.ai
   baseurl_source: declared
   description: The Search API from typesearch-ai — 2 operation(s) for search.
   name: typesearch-ai Search API
+  phrasing_intents:
+  - id: postV1Search
+    intent: Search the news index for a topic
+    question: How do I find news articles about a topic across the news index?
+  - id: postV1SearchSite
+    intent: Search a live website for a topic
+    question: How do I search a live news site for a topic?
+  phrasing_ops: 2
   slug: typesearch-ai-search-api
 - baseURL: https://api.typesearch.ai
   baseurl_source: declared
   description: The Similar API from typesearch-ai — 1 operation(s) for similar.
   name: typesearch-ai Similar API
+  phrasing_intents:
+  - id: postV1Similar
+    intent: Find articles covering the same story as a URL
+    question: Which news articles cover the same story as a given URL?
+  phrasing_ops: 1
   slug: typesearch-ai-similar-api
 - baseURL: https://api.typesearch.ai
   baseurl_source: declared
   description: The Usage API from typesearch-ai — 1 operation(s) for usage.
   name: typesearch-ai Usage API
+  phrasing_intents:
+  - id: getV1Usage
+    intent: Get API key usage and limits
+    question: How many requests has my API key made this month?
+  phrasing_ops: 1
   slug: typesearch-ai-usage-api
-artifact_total: 33
+artifact_total: 32
 common:
+- group: other
+  href: https://artifacts.apis.io/typesearch-ai/capabilities/typesearch-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/typesearch-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/typesearch-ai/agentic-access/typesearch-ai-agentic-access.yml
   title: ''
@@ -260,6 +340,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/typesearch-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://typesearch.ai/.well-known/skills/index.json
 created: '2026-10-31'
 description: typesearch.ai provides a fast, cost‑effective Search API for AI agents. It runs its own indexed news corpus, offering calibrated relevance and drop‑in compatibility with Exa, Tako, and Perplexity SDKs. Pricing starts at $1 per 1,000 searches, delivering up to 7× cheaper results than competitors while supporting rich result filters and content extraction. The service targets developers building AI‑powered applications that need real‑time, searchable news and web content.
 finops:
@@ -337,12 +421,12 @@ overview: 'typesearch-ai publishes 2 API contracts, indexed on the [APIs.io](htt
   The typesearch-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  typesearch-ai''s developer surface includes changelog, authentication, sandbox, documentation, API reference, getting-started guide, pricing, and 28 more developer resources.'
+  typesearch-ai''s developer surface includes changelog, authentication, sandbox, documentation, API reference, getting-started guide, pricing, and 30 more developer resources.'
 plans:
 - name: typesearch-ai Plans Pricing
   plan_count: 5
   slug: typesearch-ai-plans-pricing
-random_paper: 1
+random_paper: 11
 rate_limits:
 - limit_count: 2
   name: typesearch-ai Rate Limits
@@ -360,21 +444,16 @@ rules:
     info: 1
     warn: 0
   slug: typesearch-ai-rules
-scopes:
-- name: typesearch-ai Scopes
-  scope_count: 0
-  slug: typesearch-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 62.4
+  composite: 61.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 17.3
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -382,22 +461,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 60.25
+    base: 60.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.35
+    uncapped: 61.52
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 82.0
     catalog_earned_first_party: 20.0
     catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.9
   facets:
     access_clarity: 76.6
     contract_governance: 19.7
-    contract_quality: 66.4
-    developer_ergonomics: 70.7
+    contract_quality: 69.8
+    developer_ergonomics: 69.1
     discoverability: 75.0
     operational_transparency: 33.3
   needs_work:
@@ -411,7 +490,7 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 8
@@ -422,9 +501,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

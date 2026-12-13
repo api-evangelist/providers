@@ -12,6 +12,6 @@ layout: provider
 name: doodlesnft
 nav: Providers
 network: true
-random_paper: 8
+random_paper: 10
 slug: doodlesnft
 ---

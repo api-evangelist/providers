@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: self
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.1
-  scored_at: '2026-11-28'
+  score: 36.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Prepare UK CT600 corporation tax returns and FRS 105 micro-entity accounts: company lookup, eligibility, live tax computation, draft filings and document generation. Money in POUNDS throughout. Submis'
@@ -191,6 +193,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/axel-trade-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://axel.trade/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://ct600.axel.trade/.well-known/agent-skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -215,15 +225,15 @@ network: true
 overview: 'axel-trade is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Finance, Tax, Accounting, and Software.
 
 
-  axel-trade''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, and 25 more developer resources.'
+  axel-trade''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, and 27 more developer resources.'
 plans:
 - name: axel-trade Plans Pricing
   plan_count: 5
   slug: axel-trade-plans-pricing
-random_paper: 11
+random_paper: 19
 score:
-  band: thin
-  composite: 38.7
+  band: developing
+  composite: 39.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -232,9 +242,9 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 36.37
+    base: 37.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.67
+    uncapped: 39.73
   coverage:
     artifact_dirs: 17
     catalog_earned: 49.0
@@ -242,12 +252,12 @@ score:
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 78.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 45.2
+    developer_ergonomics: 50.5
     discoverability: 85.0
     operational_transparency: 23.8
   jurisdiction:
@@ -273,8 +283,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

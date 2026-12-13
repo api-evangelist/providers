@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -59,26 +61,54 @@ apis:
   baseurl_source: declared
   description: On-demand currency amount conversion.
   name: Fixer Conversion API
+  phrasing_intents:
+  - id: convertCurrency
+    intent: Convert an amount between currencies
+    question: How do I convert 100 US dollars into euros?
+  phrasing_ops: 1
   slug: fixer-conversion-api
 - baseURL: https://api.apilayer.com/fixer
   baseurl_source: declared
   description: Currency fluctuation analysis between two dates.
   name: Fixer Fluctuation API
+  phrasing_intents:
+  - id: getFluctuation
+    intent: Get currency rate fluctuation between dates
+    question: How much has the euro changed against the dollar between two dates?
+  phrasing_ops: 1
   slug: fixer-fluctuation-api
 - baseURL: https://api.apilayer.com/fixer
   baseurl_source: declared
   description: Real-time and historical foreign exchange rate operations.
   name: Fixer Rates API
+  phrasing_intents:
+  - id: getLatest
+    intent: Get the latest exchange rates
+    question: What is the exchange rate from USD to EUR right now?
+  - id: getHistorical
+    intent: Get exchange rates for a past date
+    question: What were the exchange rates on a specific day in the past?
+  phrasing_ops: 2
   slug: fixer-rates-api
 - baseURL: https://api.apilayer.com/fixer
   baseurl_source: declared
   description: Discovery of supported currency symbols.
   name: Fixer Symbols API
+  phrasing_intents:
+  - id: getSymbols
+    intent: List supported currency symbols
+    question: Which currencies does Fixer support for exchange rates?
+  phrasing_ops: 1
   slug: fixer-symbols-api
 - baseURL: https://api.apilayer.com/fixer
   baseurl_source: declared
   description: Daily historical rates between two dates.
   name: Fixer Time Series API
+  phrasing_intents:
+  - id: getTimeSeries
+    intent: Get daily exchange rates between two dates
+    question: Can I get daily exchange rates between two dates?
+  phrasing_ops: 1
   slug: fixer-time-series-api
 artifact_total: 69
 collections:
@@ -347,7 +377,7 @@ plans:
 - name: Fixer Price Estimates
   plan_count: 0
   slug: fixer-price-estimates
-random_paper: 22
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Fixer Rate Limits
@@ -387,11 +417,11 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 53.98
+    base: 54.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.5
+    uncapped: 54.52
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 81.0
     catalog_earned_first_party: 12.0
     catalog_gap: 34.0
@@ -402,7 +432,7 @@ score:
     access_clarity: 72.3
     contract_governance: 27.3
     contract_quality: 75.1
-    developer_ergonomics: 47.6
+    developer_ergonomics: 47.7
     discoverability: 73.2
     operational_transparency: 4.8
   previous_composite: 54.5
@@ -419,8 +449,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

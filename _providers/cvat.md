@@ -15,13 +15,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-28'
+  score: 31.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 107
   human_in_the_loop: 3
@@ -225,6 +227,11 @@ collections:
   name: CVAT REST API
   slug: open-cvat
 common:
+- group: other
+  href: https://artifacts.apis.io/cvat/capabilities/cvat-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cvat-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cvat/agentic-access/cvat-agentic-access.yml
   title: ''
@@ -297,12 +304,12 @@ overview: 'CVAT publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The CVAT catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CVAT''s developer surface includes authentication, documentation, engineering blog, and 8 more developer resources.'
+  CVAT''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
 plans:
 - name: CVAT Plans Pricing
   plan_count: 5
   slug: cvat-plans-pricing
-random_paper: 14
+random_paper: 10
 rate_limits:
 - limit_count: 6
   name: CVAT Rate Limits
@@ -337,11 +344,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 29.86
+    base: 29.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.72
+    uncapped: 27.65
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -351,26 +358,26 @@ score:
   facets:
     access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 49.5
-    developer_ergonomics: 32.1
+    contract_quality: 49.8
+    developer_ergonomics: 31.4
     discoverability: 66.1
     operational_transparency: 11.9
   previous_composite: 27.7
   provenance:
     agentic_access: derived
     contracts:
-      callable: 25.0
+      callable: 0.0
       derived: 0
-      marker_coverage: 75.7
-      total: 37
+      marker_coverage: 100.0
+      total: 28
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

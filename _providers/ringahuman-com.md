@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.3
-  scored_at: '2026-11-28'
+  score: 39.3
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: 'Reference for create_call_task / POST /api/tasks: every field, validation and response.'
@@ -59,6 +61,11 @@ apis:
   slug: ringahuman-com-api
 artifact_total: 18
 common:
+- group: other
+  href: https://artifacts.apis.io/ringahuman-com/capabilities/ringahuman-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ringahuman-com-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/ringahuman-com/rate-limits/ringahuman-com-rate-limits.yml
   title: ''
@@ -246,12 +253,12 @@ overview: 'ringahuman-com is listed with 2 APIs on the [APIs.io](https://apis.io
   The ringahuman-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ringahuman-com''s developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 22 more developer resources.'
+  ringahuman-com''s developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 23 more developer resources.'
 plans:
 - name: ringahuman-com Plans Pricing
   plan_count: 1
   slug: ringahuman-com-plans-pricing
-random_paper: 0
+random_paper: 2
 rate_limits:
 - limit_count: 1
   name: ringahuman-com Rate Limits
@@ -276,7 +283,7 @@ scopes:
   summary_line: 1 scope
 score:
   band: developing
-  composite: 46.7
+  composite: 46.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -285,22 +292,22 @@ score:
       mean: 15.1
       score: 26.4
       weight: 0.15
-    base: 45.03
+    base: 44.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.72
+    uncapped: 46.48
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 78.8
     catalog_earned_first_party: 16.0
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 63.8
     contract_governance: 35.6
     contract_quality: 28.9
-    developer_ergonomics: 54.0
+    developer_ergonomics: 52.8
     discoverability: 75.0
     operational_transparency: 19.0
   needs_work:
@@ -325,8 +332,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

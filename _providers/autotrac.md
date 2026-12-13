@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 4
 apis:
 - description: 'The AutoTrac Supervisor Web platform provides fleet management capabilities for monitoring vehicle locations, managing fleet operations, generating reports, and coordinating driver assignments across '
@@ -60,6 +62,11 @@ apis:
   slug: integration-api
 artifact_total: 21
 common:
+- group: other
+  href: https://artifacts.apis.io/autotrac/hosts/autotrac-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/autotrac-hosts.yml
 - group: commercial
   href: https://artifacts.apis.io/autotrac/finops/autotrac-finops.yml
   title: ''
@@ -118,21 +125,11 @@ common:
   type: DataProcessing
   url: privacy/autotrac-privacy-policy.yml
 coverage:
-  checked: '2026-09-18'
-  detail: AutoTrac markets a "Serviço API de integração" on its shipper and insurer product pages but publishes no developer page, reference, spec or pricing anywhere in its 745-URL sitemap — every developer path on www.autotrac.com.br 404s, the application host www.autotrac-online.com.br redirects every path to the Supervisor customer login, and third-party integrators describe credentials and IP allow-listing issued by AutoTrac per contract.
+  checked: '2026-12-07'
+  detail: AutoTrac markets an integration API but provides no public spec; access requires contacting sales.
   evidence:
   - status: 200
     url: https://www.autotrac.com.br/produtos-para-voce/embarcadores/
-  - status: 404
-    url: https://www.autotrac.com.br/developers
-  - status: 404
-    url: https://www.autotrac.com.br/api
-  - status: 302
-    url: https://www.autotrac-online.com.br/api
-  - status: 404
-    url: https://www.autotrac.com.br/openapi.json
-  - status: 404
-    url: https://www.autotrac.com.br/.well-known/agent-card.json
   reason: sales-gate
   state: gated
 created: '2024-01-01'
@@ -172,12 +169,12 @@ network: true
 overview: 'AutoTrac is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Fleet Management, GPS Tracking, Telematics, Vehicle Tracking, and Logistics.
 
 
-  AutoTrac''s developer surface includes support, engineering blog, and 11 more developer resources.'
+  AutoTrac''s developer surface includes support, engineering blog, and 12 more developer resources.'
 plans:
 - name: AutoTrac Plans Pricing
   plan_count: 0
   slug: autotrac-plans-pricing
-random_paper: 9
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: AutoTrac Rate Limits
@@ -193,11 +190,11 @@ score:
       mean: 16.6
       score: 3.5
       weight: 0.15
-    base: 12.35
+    base: 12.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.39
+    uncapped: 10.37
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -208,7 +205,7 @@ score:
     access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 62.5
     operational_transparency: 0.0
   jurisdiction:
@@ -219,15 +216,16 @@ score:
     regions:
     - latin-america
   previous_composite: 10.4
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
     score: 3.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

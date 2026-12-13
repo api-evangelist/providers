@@ -15,8 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -26,11 +25,11 @@ agent_readiness:
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
-    dry_run_mode: false
+    dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: verified
-    idempotency: false
+    event_surface_described: true
+    idempotency: na
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
@@ -40,20 +39,19 @@ agent_readiness:
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.5
-  scored_at: '2026-11-28'
+  score: 57.8
+  scored_at: '2026-11-21'
 agentic_access:
-- acting_count: 6
+- acting_count: 0
   human_in_the_loop: 0
   name: MarketCheck Agentic Access
-  operation_count: 102
+  operation_count: 27
   slug: marketcheck-agentic-access
-  summary_line: 102 operations · 6 acting
+  summary_line: 27 operations
 api_count: 2
 apis:
 - description: Decode 17-digit VINs to extract year, make, model, trim, installed equipment, and full vehicle specifications. Available in Basic and NeoVIN Enhanced tiers for comprehensive build-level data.
@@ -471,14 +469,6 @@ common:
   title: ''
   type: FinOps
   url: finops/marketcheck-finops.yml
-coverage:
-  checked: '2026-11-09'
-  detail: Documentation pages are rendered via JavaScript and no machine‑readable OpenAPI spec was found.
-  evidence:
-  - status: 200
-    url: https://docs.marketcheck.com/docs/api/cars
-  reason: js-rendered-docs
-  state: unreadable
 created: '2026-06-13'
 description: MarketCheck is an automotive market data platform providing REST APIs for accessing new and used vehicle listings, VIN decoding, market valuations, dealer inventory, and vehicle history data. The platform aggregates billions of data points from over 44,000 US and 3,500 Canadian dealerships, offering daily-updated inventory search, price prediction, market days supply, OEM incentives, auction listings, and third-party integrations for recalls, title checks, and plate-to-VIN lookups.
 examples:
@@ -589,7 +579,7 @@ modified: '2026-10-06'
 name: MarketCheck
 nav: Providers
 network: true
-overview: 'MarketCheck publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 40 APIs, including Dealer API, Facets API, Graphs API, and 37 more. Tagged areas include Automotive, Vehicle Data, VIN Decoding, Car Inventory, and Market Data.
+overview: 'MarketCheck publishes 40 API contracts indexed on the [APIs.io](https://apis.io/) network, including Dealer API, Facets API, Graphs API, and 37 more. Tagged areas include Automotive, Vehicle Data, VIN Decoding, Car Inventory, and Market Data.
 
 
   The MarketCheck catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
@@ -600,7 +590,7 @@ plans:
 - name: MarketCheck Plans Pricing
   plan_count: 4
   slug: marketcheck-plans-pricing
-random_paper: 10
+random_paper: 6
 rate_limits:
 - limit_count: 4
   name: MarketCheck Rate Limits
@@ -631,7 +621,7 @@ rules:
   slug: marketcheck-rules
 score:
   band: strong
-  composite: 55.0
+  composite: 55.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -640,15 +630,9 @@ score:
       mean: 20.6
       score: 23.1
       weight: 0.15
-    - against: peer mean
-      contribution: -0.71
-      facet: upsert
-      mean: 7.06
-      score: 0.0
-      weight: 0.1
     base: 55.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.98
+    uncapped: 55.69
   coverage:
     artifact_dirs: 36
     catalog_earned: 72.0
@@ -656,7 +640,7 @@ score:
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.3
   facets:
     access_clarity: 31.9
     contract_governance: 45.5
@@ -664,7 +648,7 @@ score:
     developer_ergonomics: 56.5
     discoverability: 75.0
     operational_transparency: 54.8
-  previous_composite: 55.0
+  previous_composite: 53.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -685,12 +669,13 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/marketcheck/marketcheck-2026-06-20T184954.png
 security:
 - kind: authentication

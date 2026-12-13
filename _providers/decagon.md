@@ -1,54 +1,171 @@
 ---
 access_model:
-  confidence: low
-  label: Free
-  onboarding: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Free · Self-serve signup
+  onboarding: self-serve
   pricing: free
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: human-only
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: verified
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: derived
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    pagination_ratio: paginated
+    protected_resource_metadata: verified
+    rate_limit_signal: verified
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-28'
+  score: 52.7
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 5
+  human_in_the_loop: 0
+  name: Decagon Agentic Access
+  operation_count: 9
+  slug: decagon-agentic-access
+  summary_line: 9 operations · 5 acting
 api_count: 1
 apis:
 - description: Decagon AI Agents Studio is the enterprise platform for authoring, deploying, testing, and operating AI agents using Agent Operating Procedures (AOPs) - natural-language workflows that drive agent beh
   name: Decagon AI Agents Studio
   slug: ai-agents-studio
-artifact_total: 16
+- baseURL: https://api.decagon.ai
+  baseurl_source: declared
+  description: The Agent Versioning API from Decagon — 4 operation(s) for agent versioning.
+  name: Decagon Agent Versioning API
+  slug: decagon-agent-versioning-api
+- baseURL: https://api.decagon.ai
+  baseurl_source: declared
+  description: The Simulation API from Decagon — 2 operation(s) for simulation.
+  name: Decagon Simulation API
+  slug: decagon-simulation-api
+- baseURL: https://api.decagon.ai
+  baseurl_source: declared
+  description: The Simulations API from Decagon — 1 operation(s) for simulations.
+  name: Decagon Simulations API
+  slug: decagon-simulations-api
+artifact_total: 34
 common:
+- group: agent
+  href: https://artifacts.apis.io/decagon/agentic-access/decagon-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/decagon-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/decagon/rules/decagon-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/decagon-rules.yml
+- group: design
+  href: https://artifacts.apis.io/decagon/json-ld/decagon-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/decagon-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/decagon/vocabulary/decagon-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/decagon-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/decagon/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/decagon/data-model/decagon-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/decagon-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/decagon/conventions/decagon-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/decagon-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/decagon/conventions/decagon-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/decagon-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/decagon/errors/decagon-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/decagon-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/decagon/conformance/decagon-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/decagon-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/decagon/llms/decagon-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/decagon-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/decagon/well-known/decagon-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/decagon-security.txt
+- group: agent
+  href: https://artifacts.apis.io/decagon/well-known/decagon-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/decagon-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/decagon/hosts/decagon-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/decagon-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/decagon/integrations/decagon-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/decagon-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/decagon/vendors/decagon-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/decagon-vendors.yml
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://decagon.ai/blog/pricing-ai-agents
+- group: auth
+  href: https://artifacts.apis.io/decagon/authentication/decagon-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/decagon-authentication.yml
 - group: commercial
   href: https://artifacts.apis.io/decagon/plans/decagon-plans-pricing.yml
   title: ''
@@ -86,22 +203,6 @@ common:
   title: ''
   type: Blog
   url: https://decagon.ai/blog
-- group: other
-  title: ''
-  type: Customers
-  url: https://decagon.ai/customers
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://decagon.ai/legal/terms-of-service
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://decagon.ai/legal/privacy-policy
-- group: operate
-  title: ''
-  type: Support
-  url: https://decagon.ai/contact
 - group: company
   title: ''
   type: LinkedIn
@@ -244,6 +345,14 @@ common:
   title: ''
   type: Attestations
   url: compliance/decagon-compliance.yml
+coverage:
+  checked: '2026-12-08'
+  detail: Fetched https://api.decagon.ai/v1/openapi.json returned an empty OpenAPI document without paths, so no usable spec is available.
+  evidence:
+  - status: 200
+    url: https://api.decagon.ai/v1/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-23'
 description: Decagon is an enterprise AI customer service platform that builds and operates voice, chat, and email AI agents on top of natural-language Agent Operating Procedures (AOPs). The platform includes the AI Agents Studio for authoring agents, Watchtower for continuous quality assurance, Voice of the Customer analytics, A/B testing and simulations, and tool connectors for back-office integrations. Decagon is enterprise sales-led; its developer documentation is gated behind an access code and no self-serve public API is published.
 features:
@@ -270,70 +379,140 @@ finops:
   slug: decagon-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/decagon.png
+json_schemas:
+- name: AgentVersionListResponse
+  property_count: 2
+  slug: decagon-agent-version-list-response
+- name: AgentVersionPublishRequest
+  property_count: 2
+  slug: decagon-agent-version-publish-request
+- name: AgentVersionPublishResponse
+  property_count: 7
+  slug: decagon-agent-version-publish-response
+- name: EnvironmentAgentVersionListResponse
+  property_count: 2
+  slug: decagon-environment-agent-version-list-response
+- name: EnvironmentAgentVersionPromoteRequest
+  property_count: 1
+  slug: decagon-environment-agent-version-promote-request
+- name: EnvironmentAgentVersion
+  property_count: 5
+  slug: decagon-environment-agent-version
+- name: SimulationListResponse
+  property_count: 2
+  slug: decagon-simulation-list-response
+- name: SimulationRunBatchObject
+  property_count: 2
+  slug: decagon-simulation-run-batch-object
+- name: SimulationRunCreateRequest
+  property_count: 5
+  slug: decagon-simulation-run-create-request
+- name: SimulationRunCreateResponse
+  property_count: 2
+  slug: decagon-simulation-run-create-response
+jsonld:
+- class_count: 25
+  name: Decagon Context
+  property_count: 33
+  slug: decagon-context
 layout: provider
 modified: '2026-08-08'
 name: Decagon
 nav: Providers
 network: true
-overview: 'Decagon is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Agents, Artificial Intelligence, Chat, Conversational AI, and Customer Experience.
+overview: 'Decagon publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Agent Versioning API, Simulation API, Simulations API, and 1 more. Tagged areas include Agents, Artificial Intelligence, Chat, Conversational AI, and Customer Experience.
 
 
-  Decagon''s developer surface includes documentation, engineering blog, support, training material, privacy policy, and 41 more developer resources.'
+  The Decagon catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Decagon''s developer surface includes pricing, authentication, documentation, engineering blog, training material, privacy policy, and 54 more developer resources.'
 plans:
 - name: Decagon Plans Pricing
   plan_count: 1
   slug: decagon-plans-pricing
-random_paper: 19
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: Decagon Rate Limits
   slug: decagon-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 90
+  extends:
+  - spectral:oas
+  name: Decagon API Rules
+  rule_count: 49
+  severity_counts:
+    error: 47
+    hint: 0
+    info: 1
+    warn: 1
+  slug: decagon-rules
 score:
-  band: emerging
-  composite: 15.7
+  band: developing
+  composite: 43.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.05
+      contribution: 0.45
       facet: regulatory
       mean: 17.9
-      score: 10.9
+      score: 20.9
       weight: 0.15
-    base: 16.77
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.72
+    uncapped: 43.6
   coverage:
-    artifact_dirs: 12
-    catalog_earned: 36.0
+    artifact_dirs: 30
+    catalog_earned: 61.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 79.0
+    catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 27.9
   facets:
-    access_clarity: 23.4
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 19.0
-    discoverability: 64.3
+    access_clarity: 31.9
+    contract_governance: 22.0
+    contract_quality: 76.3
+    developer_ergonomics: 32.0
+    discoverability: 75.0
     operational_transparency: 14.3
   previous_composite: 15.7
-  provenance: null
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 100.0
+      total: 3
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 10.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 20.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/decagon/decagon-2026-06-20T175849.png
 security:
+- kind: authentication
+  name: Decagon Authentication
+  slug: decagon-authentication
+  summary_line: http · 1 scheme
 - kind: domain-security
   name: Decagon Domain Security
   slug: decagon-domain-security
@@ -342,6 +521,10 @@ security:
   name: Decagon Vulnerability Disclosure
   slug: decagon-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: decagon-publish-and-promote-agent-version
+  slug: decagon-publish-and-promote-agent-version
 slug: decagon
 tags:
 - Agents

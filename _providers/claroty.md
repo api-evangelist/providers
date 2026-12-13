@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -295,7 +297,7 @@ overview: 'Claroty publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   Claroty''s developer surface includes engineering blog, support, and 31 more developer resources.'
-random_paper: 12
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 48
@@ -326,9 +328,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.34
+    base: 40.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.64
+    uncapped: 40.56
   coverage:
     artifact_dirs: 26
     catalog_earned: 62.8
@@ -341,7 +343,7 @@ score:
     access_clarity: 57.4
     contract_governance: 22.0
     contract_quality: 57.7
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 78.3
     operational_transparency: 4.8
   previous_composite: 40.6
@@ -360,8 +362,8 @@ score:
     regime: Health
     regime_id: health
     score: 18.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

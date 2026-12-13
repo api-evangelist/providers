@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: HTTPX is a fully featured HTTP client library for Python 3 with sync and async APIs, HTTP/1.1 and HTTP/2 support. It is consumed as a Python package rather than as a hosted API service.
@@ -124,7 +126,7 @@ plans:
 - name: HTTPX Plans Pricing
   plan_count: 3
   slug: httpx-plans-pricing
-random_paper: 22
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: HTTPX Rate Limits
@@ -153,13 +155,13 @@ score:
       score: 0.0
       weight: 0.15
     - against: base
-      contribution: 5.03
+      contribution: 5.04
       facet: open_source
       score: 65.0
       weight: 0.1
-    base: 14.68
+    base: 14.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.95
+    uncapped: 16.86
   coverage:
     artifact_dirs: 8
     catalog_earned: 38.0
@@ -172,7 +174,7 @@ score:
     access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 21.4
+    developer_ergonomics: 20.9
     discoverability: 57.1
     operational_transparency: 26.2
   open_source:
@@ -186,8 +188,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

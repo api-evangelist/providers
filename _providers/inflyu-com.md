@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 42.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -157,7 +159,7 @@ overview: 'Inflyu publishes 1 API contract indexed on the [APIs.io](https://apis
 
 
   Inflyu''s developer surface includes support, pricing, changelog, engineering blog, getting-started guide, API reference, and 13 more developer resources.'
-random_paper: 13
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 64
@@ -173,7 +175,7 @@ rules:
   slug: inflyu-com-rules
 score:
   band: thin
-  composite: 36.4
+  composite: 36.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -182,22 +184,22 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 35.85
+    base: 35.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.38
+    uncapped: 36.22
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 44.0
-    developer_ergonomics: 35.7
+    developer_ergonomics: 34.9
     discoverability: 64.3
     operational_transparency: 14.3
   needs_work:
@@ -222,13 +224,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/inflyu-com/inflyu-com-2026-12-08T220512.png
 security:
 - kind: domain-security
   name: Inflyu Domain Security

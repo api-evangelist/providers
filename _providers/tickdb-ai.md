@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.3
-  scored_at: '2026-11-28'
+  score: 50.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -59,49 +61,189 @@ apis:
   baseurl_source: declared
   description: The account API from tickdb-ai — 1 operation(s) for account.
   name: tickdb-ai Account API
+  phrasing_intents:
+  - id: getAPIKeyStatus
+    intent: Check my API key's expiry
+    question: When does my API key expire?
+  phrasing_ops: 1
   slug: tickdb-ai-account-api
 - baseURL: https://api.tickdb.ai
   baseurl_source: declared
   description: The fundamentals-capital-actions API from tickdb-ai — 4 operation(s) for fundamentals-capital-actions.
   name: tickdb-ai Fundamentals Capital Actions API
+  phrasing_intents:
+  - id: getFundamentalsDividends
+    intent: List a stock's dividend history
+    question: What dividends has a company paid over the past year?
+  - id: getFundamentalsDividendsTTM
+    intent: Get a stock's trailing twelve-month dividends
+    question: What is the total cash dividend per share over the last 12 months?
+  - id: getFundamentalsBuyback
+    intent: Get a company's stock buyback plans
+    question: Has the company announced a stock buyback program?
+  - id: getFundamentalsCorporateActions
+    intent: List a stock's corporate actions
+    question: What stock splits, reverse splits or rights issues has a company done?
+  phrasing_ops: 4
   slug: tickdb-ai-fundamentals-capital-actions-api
 - baseURL: https://api.tickdb.ai
   baseurl_source: declared
   description: The fundamentals-company API from tickdb-ai — 2 operation(s) for fundamentals-company.
   name: tickdb-ai Fundamentals Company API
+  phrasing_intents:
+  - id: getFundamentalsProfile
+    intent: Get a company's basic profile
+    question: What is the industry and market of a listed company?
+  - id: getFundamentalsExecutives
+    intent: List a company's executives and directors
+    question: Who are the current executives and board members of a company?
+  phrasing_ops: 2
   slug: tickdb-ai-fundamentals-company-api
 - baseURL: https://api.tickdb.ai
   baseurl_source: declared
   description: The fundamentals-events API from tickdb-ai — 8 operation(s) for fundamentals-events.
   name: tickdb-ai Fundamentals Events API
+  phrasing_intents:
+  - id: getFundamentalsNews
+    intent: List news for a stock
+    question: What news has been published about a particular stock?
+  - id: getFundamentalsNewsDetail
+    intent: Get a news article's full text
+    question: How do I read the full text of a news article?
+  - id: getFundamentalsCalendarReport
+    intent: List earnings and results events
+    question: When are the next earnings announcements for a stock?
+  - id: getFundamentalsCalendarDividend
+    intent: List dividend events
+    question: What dividends are scheduled for a stock?
+  - id: getFundamentalsCalendarSplit
+    intent: List stock splits and reverse splits
+    question: When are stocks scheduled to split or reverse split?
+  - id: getFundamentalsCalendarIPO
+    intent: List new listings and IPOs
+    question: Which new stocks are scheduled to list?
+  - id: getFundamentalsCalendarOther
+    intent: List macro, holidays and meetings
+    question: What macro data, holidays or board meetings are scheduled?
+  - id: getFundamentalsMarketStatus
+    intent: Check market trading status
+    question: Is the market open right now?
+  phrasing_ops: 8
   slug: tickdb-ai-fundamentals-events-api
 - baseURL: https://api.tickdb.ai
   baseurl_source: declared
   description: The fundamentals-financials API from tickdb-ai — 5 operation(s) for fundamentals-financials.
   name: tickdb-ai Fundamentals Financials API
+  phrasing_intents:
+  - id: getFundamentalsFinancialsLatest
+    intent: Get the latest financial statements
+    question: What were the most recent profit, balance sheet and cash flow figures for a stock?
+  - id: getFundamentalsFinancialsAnnual
+    intent: Get annual financial statements
+    question: What are the annual profit, balance sheet and cash flow figures for a stock?
+  - id: getFundamentalsFinancialsTTM
+    intent: Get trailing twelve months financials
+    question: What are the trailing twelve months profit and cash flow figures for a stock?
+  - id: getFundamentalsSegmentsLatest
+    intent: Get the latest revenue breakdown
+    question: How are a company's revenues broken down by business or region in the latest report?
+  - id: getFundamentalsSegmentsHistory
+    intent: Get historical revenue breakdown
+    question: What has been a company's revenue breakdown over past reports?
+  phrasing_ops: 5
   slug: tickdb-ai-fundamentals-financials-api
 - baseURL: https://api.tickdb.ai
   baseurl_source: declared
   description: The fundamentals-holders API from tickdb-ai — 4 operation(s) for fundamentals-holders.
   name: tickdb-ai Fundamentals Holders API
+  phrasing_intents:
+  - id: getFundamentalsShareholdersLatest
+    intent: Get the latest shareholder snapshot
+    question: Who are the current shareholders of a stock right now?
+  - id: getFundamentalsShareholdersTop
+    intent: List top shareholders and their holdings
+    question: Which major shareholders hold a stock and how has their stake changed?
+  - id: getFundamentalsShareholderDetail
+    intent: Get one shareholder's holdings and trades
+    question: What are the holdings and trades of a specific shareholder?
+  - id: getFundamentalsFundHoldingsLatest
+    intent: List funds holding a stock and their weights
+    question: Which funds hold a particular stock and what percentage do they allocate?
+  phrasing_ops: 4
   slug: tickdb-ai-fundamentals-holders-api
 - baseURL: https://api.tickdb.ai
   baseurl_source: declared
   description: The fundamentals-valuation-industry API from tickdb-ai — 6 operation(s) for fundamentals-valuation-industry.
   name: tickdb-ai Fundamentals Valuation Industry API
+  phrasing_intents:
+  - id: getFundamentalsValuationLatest
+    intent: Get a stock's latest valuation
+    question: What is a stock's current P/E ratio and its range over the last year?
+  - id: getFundamentalsValuationTimeSeries
+    intent: Get a stock's historical P/E
+    question: How has a company's P/E changed day by day over time?
+  - id: getFundamentalsIndustryPeers
+    intent: Compare a stock to its peers
+    question: Which companies are peers of a given stock, and how do their valuations compare?
+  - id: getFundamentalsIndustryDistribution
+    intent: Get valuation distribution in a stock's industry
+    question: How is valuation distributed across a company's industry?
+  - id: getFundamentalsIndustriesRank
+    intent: Rank industries by an indicator
+    question: Which industries rank highest on a given indicator in a market?
+  - id: getFundamentalsIndustriesTree
+    intent: Get the industry classification hierarchy
+    question: What top-level industry does a given industry belong to?
+  phrasing_ops: 6
   slug: tickdb-ai-fundamentals-valuation-industry-api
 - baseURL: https://api.tickdb.ai
   baseurl_source: declared
   description: The Market API from tickdb-ai — 15 operation(s) for market.
   name: tickdb-ai Market API
+  phrasing_intents:
+  - id: getV1MarketTicker
+    intent: Get real-time market snapshots for symbols
+    question: How do I get the latest price and volume for a stock or crypto?
+  - id: getV1MarketTickerCnStock
+    intent: Get full A-share market snapshot
+    question: Can I get every A-share stock's current price and volume in one request?
+  - id: getV1MarketTickerHkStock
+    intent: Get full HK market snapshot
+    question: Is there a full snapshot of all Hong Kong stocks right now?
+  - id: getV1MarketTickerUsStock
+    intent: Get full US market snapshot
+    question: Can I get a full snapshot of all US stocks?
+  - id: getV1MarketKline
+    intent: Get K-line data for a symbol
+    question: How do I get daily or hourly candles for a stock?
+  - id: getV1MarketDepth
+    intent: Get the order book depth
+    question: What are the best bid and ask prices for a stock right now?
+  - id: getV1MarketTrades
+    intent: Get trade-by-trade executions
+    question: What were the most recent trades for a stock?
+  - id: getV1MarketKlineLatest
+    intent: Get the K-line forming in the current period
+    question: How do I see the K-line that is still forming in the current period?
+  phrasing_ops: 15
   slug: tickdb-ai-market-api
 - baseURL: https://api.tickdb.ai
   baseurl_source: declared
   description: The Symbols API from tickdb-ai — 1 operation(s) for symbols.
   name: tickdb-ai Symbols API
+  phrasing_intents:
+  - id: getV1SymbolsAvailable
+    intent: List products TickDB supports
+    question: Which forex, stock, index and crypto products does TickDB support?
+  phrasing_ops: 1
   slug: tickdb-ai-symbols-api
-artifact_total: 22
+artifact_total: 21
 common:
+- group: other
+  href: https://artifacts.apis.io/tickdb-ai/capabilities/tickdb-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/tickdb-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/tickdb-ai/agentic-access/tickdb-ai-agentic-access.yml
   title: ''
@@ -293,6 +435,18 @@ common:
   title: ''
   type: Attestations
   url: compliance/tickdb-ai-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/tickdb/tickdb-unified-realtime-marketdata-api
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.tickdb.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.tickdb.ai/.well-known/skills/index.json
 created: '2026-10-31'
 description: TickDB provides real-time market data via REST and WebSocket APIs for stocks, forex, metals, indices, China and Hong Kong futures, and crypto. The platform offers comprehensive documentation, pricing plans, and developer resources, including a quick‑start guide, API reference, changelog, and support channels. Users can access data through the production API at https://api.tickdb.ai and explore detailed specs in OpenAPI and AsyncAPI formats. TickDB emphasizes security with a dedicated security page and privacy policy, and maintains an active blog and GitHub repository for community engagement.
 image: https://tickdb.ai/logo.svg
@@ -323,8 +477,8 @@ overview: 'tickdb-ai publishes 1 API contract, indexed on the [APIs.io](https://
   The tickdb-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  tickdb-ai''s developer surface includes CLI, changelog, authentication, API reference, documentation, getting-started guide, engineering blog, and 34 more developer resources.'
-random_paper: 14
+  tickdb-ai''s developer surface includes CLI, changelog, authentication, API reference, documentation, getting-started guide, engineering blog, and 38 more developer resources.'
+random_paper: 4
 rate_limits:
 - limit_count: 4
   name: tickdb-ai Rate Limits
@@ -342,38 +496,33 @@ rules:
     info: 1
     warn: 3
   slug: tickdb-ai-rules
-scopes:
-- name: tickdb-ai Scopes
-  scope_count: 0
-  slug: tickdb-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 60.8
+  composite: 59.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.46
+      contribution: 1.08
       facet: regulatory
       mean: 20.6
-      score: 37.0
+      score: 27.8
       weight: 0.15
-    base: 58.36
+    base: 58.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.82
+    uncapped: 59.6
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 43
     catalog_earned: 66.2
     catalog_earned_first_party: 12.0
     catalog_gap: 48.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.2
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 62.5
-    developer_ergonomics: 68.3
+    developer_ergonomics: 69.1
     discoverability: 66.7
     operational_transparency: 57.1
   needs_work:
@@ -398,9 +547,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 37.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 27.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

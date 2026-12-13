@@ -12,46 +12,113 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: false
-    idempotency: false
+    error_semantics: derived
+    event_surface_described: verified
+    idempotency: verified
     markdown_negotiation: true
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: false
-    pagination_ratio: na
+    openapi_examples: partial
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 15.4
-  scored_at: '2026-11-28'
+  score: 39.2
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 19
+  human_in_the_loop: 2
+  name: FxSocket Agentic Access
+  operation_count: 31
+  slug: fxsocket-com-agentic-access
+  summary_line: 31 operations · 19 acting · 2 human-in-the-loop
 api_count: 1
 apis:
-- baseURL: https://api.fxsocket.com
+- description: Read-only remote Model Context Protocol server giving AI agents access to MetaTrader 4, MetaTrader 5 and cTrader account data, open positions, trade history, quotes, symbol specifications and price hi
+  name: FxSocket MCP Server
+  slug: fxsocket-com-mcp
+- baseURL: https://api.fxsocket.com/v1
   baseurl_source: declared
-  description: 'FxSocket API as documented publicly: 25 operations. Contract generated from the documentation by API Evangelist (2026-10-29); not the provider''s own document.'
-  name: FxSocket API
-  slug: fxsocket-com-api
-artifact_total: 12
+  description: 'REST API for MetaTrader 4, MetaTrader 5 and cTrader accounts: link and manage accounts, account info and summaries, quotes, symbols and price history, open orders, order send/modify/close with an Idem'
+  name: FxSocket Platform API
+  slug: fxsocket-com-platform-api
+artifact_total: 23
+asyncapis:
+- description: ''
+  name: Fxsocket Com Webhooks
+  slug: fxsocket-com-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/fxsocket-com/mcp/fxsocket-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/fxsocket-com-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/fxsocket-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/fxsocket-com/asyncapi/fxsocket-com-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/fxsocket-com-webhooks.yml
+- group: agent
+  href: https://artifacts.apis.io/fxsocket-com/agentic-access/fxsocket-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/fxsocket-com-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/fxsocket-com/conventions/fxsocket-com-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/fxsocket-com-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/fxsocket-com/conventions/fxsocket-com-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/fxsocket-com-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/fxsocket-com/errors/fxsocket-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/fxsocket-com-problem-types.yml
+- group: build
+  href: https://artifacts.apis.io/fxsocket-com/mcp/fxsocket-com-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/fxsocket-com-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/fxsocket-com/well-known/fxsocket-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/fxsocket-com-well-known.yml
+- group: build
+  href: https://artifacts.apis.io/fxsocket-com/integrations/fxsocket-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/fxsocket-com-integration-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/fxsocket-com/plans/fxsocket-com-plans-pricing.yml
   title: ''
@@ -144,6 +211,18 @@ common:
   title: ''
   type: Blog
   url: https://fxsocket.com/blog
+- group: company
+  title: ''
+  type: BlogFeed
+  url: https://fxsocket.com/blog/rss.xml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://fxsocket.com/docs/api
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/fxsocket-com
 - group: operate
   title: ''
   type: Support
@@ -182,7 +261,7 @@ common:
   type: DataLicense
   url: data-license/fxsocket-com-data-license.yml
 created: '2026-10-29'
-description: FxSocket provides cloud‑hosted MetaTrader (MT4/MT5) REST and WebSocket APIs enabling developers to programmatically trade forex, CFDs and other assets without managing local terminals. The platform offers trade execution, account management, and market data via simple HTTP endpoints and real‑time sockets, supporting multiple languages and SDKs. It targets prop firms, algo traders, and developers seeking automated trading infrastructure.
+description: FxSocket provides cloud-hosted REST and WebSocket APIs for MetaTrader 4, MetaTrader 5 and cTrader, so developers can trade forex, CFDs and other assets programmatically without managing local terminals or a VPS. MetaTrader accounts run on a dedicated MT4 or MT5 terminal in FxSocket's cloud and cTrader accounts connect through FxSocket's cTrader bridge on Spotware's Open API. The platform offers trade execution, account management and market data over HTTP and real-time sockets, official Python and Node.js SDKs, and a read-only remote MCP server. It targets prop firms, algo traders and developers seeking automated trading infrastructure.
 image: https://fxsocket.com/opengraph-image?ebabf6aae38a5262
 json_schemas:
 - name: GetV1SubscriptionResponse
@@ -203,44 +282,66 @@ json_schemas:
 - name: PostV1WalletTopupResponse
   property_count: 10
   slug: fxsocket-com-post-v1-wallet-topup-response
+- name: V1Account
+  property_count: 16
+  slug: fxsocket-com-v1-account
+- name: V1CreateAccount
+  property_count: 10
+  slug: fxsocket-com-v1-create-account
+- name: V1CtraderSignIn
+  property_count: 6
+  slug: fxsocket-com-v1-ctrader-sign-in
+- name: V1PrivateServer
+  property_count: 10
+  slug: fxsocket-com-v1-private-server
+- name: V1Subscription
+  property_count: 10
+  slug: fxsocket-com-v1-subscription
+- name: V1TopUp
+  property_count: 10
+  slug: fxsocket-com-v1-top-up
 jsonld:
 - class_count: 10
   name: Fxsocket Com Context
   property_count: 39
   slug: fxsocket-com-context
 layout: provider
-modified: '2026-10-29'
+mcp_servers:
+- description: Remote MCP server at mcp.fxsocket.com requiring an API key.
+  name: FxSocket MCP Server
+  slug: fxsocket-com-mcp-yml
+modified: '2026-12-05'
 name: FxSocket
 nav: Providers
 network: true
-overview: 'FxSocket is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Trading, and Cloud.
+overview: 'FxSocket publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Platform API, and 1 more. Tagged areas include Company, Fintech, Trading, Cloud, and Meta Trader.
 
 
-  The FxSocket catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The FxSocket catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  FxSocket''s developer surface includes authentication, getting-started guide, documentation, pricing, engineering blog, support, and 22 more developer resources.'
+  FxSocket''s developer surface includes authentication, getting-started guide, documentation, pricing, engineering blog, API reference, support, and 34 more developer resources.'
 plans:
 - name: FxSocket Plans Pricing
   plan_count: 3
   slug: fxsocket-com-plans-pricing
-random_paper: 13
+random_paper: 3
 rules:
 - authorship: generated
-  effective_rule_count: 50
+  effective_rule_count: 96
   extends:
   - spectral:oas
   name: FxSocket API Rules
-  rule_count: 9
+  rule_count: 55
   severity_counts:
-    error: 7
+    error: 45
     hint: 0
-    info: 1
-    warn: 1
+    info: 4
+    warn: 6
   slug: fxsocket-com-rules
 score:
   band: developing
-  composite: 45.0
+  composite: 50.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -249,33 +350,41 @@ score:
       mean: 20.6
       score: 23.1
       weight: 0.15
-    base: 44.63
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.0
+    uncapped: 50.83
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 69.8
+    artifact_dirs: 34
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 76.6
     contract_governance: 35.6
-    contract_quality: 28.9
-    developer_ergonomics: 47.6
-    discoverability: 64.3
-    operational_transparency: 14.3
-  previous_composite: 45.0
+    contract_quality: 38.5
+    developer_ergonomics: 55.2
+    discoverability: 75.0
+    operational_transparency: 26.2
+  previous_composite: 50.3
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
-      derived: 1
+      derived: 2
       marker_coverage: 100.0
-      total: 1
-    mcp: derived
+      total: 2
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     jurisdictions:
@@ -286,13 +395,12 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/fxsocket-com/fxsocket-com-2026-11-03T132425.png
 security:
 - kind: authentication
@@ -303,11 +411,18 @@ security:
   name: FxSocket Domain Security
   slug: fxsocket-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: list-accounts
+  slug: fxsocket-com-list-accounts
 slug: fxsocket-com
 tags:
 - Company
 - Fintech
 - Trading
 - Cloud
+- Meta Trader
+- C Trader
+- MCP
 website: https://fxsocket.com
 ---

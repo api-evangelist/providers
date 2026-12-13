@@ -4,6 +4,6 @@ layout: provider
 name: coreraintechnologies
 nav: Providers
 network: true
-random_paper: 3
+random_paper: 7
 slug: coreraintechnologies
 ---

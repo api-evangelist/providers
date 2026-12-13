@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.9
-  scored_at: '2026-11-28'
+  score: 32.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 55
   human_in_the_loop: 0
@@ -64,72 +66,322 @@ apis:
   baseurl_source: declared
   description: Operations for listing available Event Hub REST API operations.
   name: Azure Event Hubs Operations API
+  phrasing_intents:
+  - id: Operations_List
+    intent: List Event Hubs REST API operations
+    question: Which operations does the Event Hubs REST API support?
+  phrasing_ops: 1
   slug: microsoft-azure-event-hubs-operations-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The ArmDisasterRecoveries API from Azure Event Hubs — 4 operation(s) for armdisasterrecoveries.
   name: Azure Event Hubs Arm Disaster Recoveries API
+  phrasing_intents:
+  - id: DisasterRecoveryConfigs_List
+    intent: List disaster recovery configurations
+    question: Which disaster recovery aliases are set up for my Event Hubs namespace?
+  - id: DisasterRecoveryConfigs_Get
+    intent: Get a disaster recovery configuration
+    question: What are the details of one disaster recovery alias?
+  - id: DisasterRecoveryConfigs_CreateOrUpdate
+    intent: Create or update a disaster recovery alias
+    question: How do I set up a disaster recovery alias between two namespaces?
+  - id: DisasterRecoveryConfigs_Delete
+    intent: Delete a disaster recovery alias
+    question: Can I remove a disaster recovery alias?
+  - id: DisasterRecoveryConfigs_BreakPairing
+    intent: Break a disaster recovery pairing
+    question: How do I stop replication between a primary and secondary namespace?
+  - id: DisasterRecoveryConfigs_FailOver
+    intent: Fail over to the secondary namespace
+    question: How do I switch to the secondary namespace after a disaster?
+  phrasing_ops: 6
   slug: microsoft-azure-event-hubs-armdisasterrecoveries-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The AuthorizationRules API from Azure Event Hubs — 4 operation(s) for authorizationrules.
   name: Azure Event Hubs Authorization Rules API
+  phrasing_intents:
+  - id: Namespaces_ListAuthorizationRules
+    intent: List authorization rules on an Event Hubs namespace
+    question: Which authorization rules exist on my Event Hubs namespace?
+  - id: Namespaces_GetAuthorizationRule
+    intent: Get one authorization rule on a namespace
+    question: What permissions does a specific authorization rule on my namespace grant?
+  - id: Namespaces_CreateOrUpdateAuthorizationRule
+    intent: Create or update an authorization rule on a namespace
+    question: How do I create a new shared access policy on an Event Hubs namespace?
+  - id: Namespaces_DeleteAuthorizationRule
+    intent: Delete an authorization rule from a namespace
+    question: How do I remove a shared access policy from an Event Hubs namespace?
+  - id: Namespaces_ListKeys
+    intent: Get connection strings for a namespace authorization rule
+    question: Where do I get the primary and secondary connection strings for a namespace rule?
+  - id: Namespaces_RegenerateKeys
+    intent: Regenerate an Event Hubs namespace connection string key
+    question: How do I rotate the primary or secondary connection string of an Event Hubs namespace?
+  phrasing_ops: 6
   slug: microsoft-azure-event-hubs-authorizationrules-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Clusters API from Azure Event Hubs — 5 operation(s) for clusters.
   name: Azure Event Hubs Clusters API
+  phrasing_intents:
+  - id: Clusters_ListBySubscription
+    intent: List Event Hubs clusters in a subscription
+    question: Which Event Hubs dedicated clusters exist across my subscription?
+  - id: Clusters_ListByResourceGroup
+    intent: List Event Hubs clusters in a resource group
+    question: What Event Hubs clusters are in one resource group?
+  - id: Clusters_Get
+    intent: Get an Event Hubs cluster
+    question: How do I look up the details of a single Event Hubs cluster?
+  - id: Clusters_CreateOrUpdate
+    intent: Create or replace an Event Hubs cluster
+    question: How do I create a dedicated Event Hubs cluster?
+  - id: Clusters_Update
+    intent: Update an Event Hubs cluster
+    question: Can I change the SKU of an existing Event Hubs cluster?
+  - id: Clusters_Delete
+    intent: Delete an Event Hubs cluster
+    question: How do I delete a dedicated Event Hubs cluster?
+  - id: Clusters_ListNamespaces
+    intent: List namespaces in an Event Hubs cluster
+    question: Which Event Hubs namespaces live inside a dedicated cluster?
+  - id: Configuration_Get
+    intent: Get an Event Hubs cluster's quota settings
+    question: What quotas and settings apply to my Event Hubs cluster?
+  phrasing_ops: 9
   slug: microsoft-azure-event-hubs-clusters-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The DisasterRecoveryConfigs API from Azure Event Hubs — 3 operation(s) for disasterrecoveryconfigs.
   name: Azure Event Hubs Disaster Recovery Configs API
+  phrasing_intents:
+  - id: DisasterRecoveryConfigs_ListAuthorizationRules
+    intent: List authorization rules for a DR config
+    question: Which authorization rules exist on my Event Hubs disaster recovery alias?
+  - id: DisasterRecoveryConfigs_GetAuthorizationRule
+    intent: Get one authorization rule on a DR config
+    question: What permissions does a specific SAS rule on my DR alias grant?
+  - id: DisasterRecoveryConfigs_ListKeys
+    intent: Get connection strings for a DR config
+    question: How do I get the primary and secondary connection strings for a DR alias?
+  phrasing_ops: 3
   slug: microsoft-azure-event-hubs-disasterrecoveryconfigs-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The EHNamespaces API from Azure Event Hubs — 6 operation(s) for ehnamespaces.
   name: Azure Event Hubs EH Namespaces API
+  phrasing_intents:
+  - id: Namespaces_List
+    intent: List all Event Hubs namespaces
+    question: Which Event Hubs namespaces exist in my subscription?
+  - id: Namespaces_ListByResourceGroup
+    intent: List Event Hubs namespaces in a resource group
+    question: What Event Hubs namespaces are in one resource group?
+  - id: Namespaces_Get
+    intent: Get an Event Hubs namespace
+    question: What are the details of one Event Hubs namespace?
+  - id: Namespaces_CreateOrUpdate
+    intent: Create or update an Event Hubs namespace
+    question: How do I create an Event Hubs namespace?
+  - id: Namespaces_Update
+    intent: Update an Event Hubs namespace
+    question: Can I change the tags on an existing namespace?
+  - id: Namespaces_Delete
+    intent: Delete an Event Hubs namespace
+    question: How do I delete an Event Hubs namespace?
+  - id: DisasterRecoveryConfigs_CheckNameAvailability
+    intent: Check a GeoDR alias name
+    question: Is a GeoDR alias name already taken?
+  - id: Namespaces_Failover
+    intent: Fail over a GeoDR namespace
+    question: How do I fail over a GeoDR namespace?
+  phrasing_ops: 9
   slug: microsoft-azure-event-hubs-ehnamespaces-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The EventHubs API from Azure Event Hubs — 6 operation(s) for eventhubs.
   name: Azure Event Hubs Event Hubs API
+  phrasing_intents:
+  - id: EventHubs_ListAuthorizationRules
+    intent: List authorization rules on an Event Hub
+    question: Which shared access policies are defined on my Event Hub?
+  - id: EventHubs_GetAuthorizationRule
+    intent: Get an Event Hub authorization rule
+    question: What permissions does a specific Event Hub policy grant?
+  - id: EventHubs_CreateOrUpdateAuthorizationRule
+    intent: Create or update an Event Hub authorization rule
+    question: How do I add a new SAS policy to an Event Hub?
+  - id: EventHubs_DeleteAuthorizationRule
+    intent: Delete an Event Hub authorization rule
+    question: Can I remove a shared access policy from an Event Hub?
+  - id: EventHubs_ListKeys
+    intent: Get connection strings for an Event Hub authorization rule
+    question: Where do I find the SAS connection string for my Event Hub?
+  - id: EventHubs_RegenerateKeys
+    intent: Regenerate an Event Hub authorization rule's keys
+    question: How do I rotate the SAS key on an Event Hub?
+  - id: EventHubs_ListByNamespace
+    intent: List Event Hubs in a namespace
+    question: Which Event Hubs exist in my Event Hubs namespace?
+  - id: EventHubs_Get
+    intent: Get an Event Hub's description
+    question: What are the settings of a specific Event Hub?
+  phrasing_ops: 10
   slug: microsoft-azure-event-hubs-eventhubs-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The NetworkRuleSets API from Azure Event Hubs — 2 operation(s) for networkrulesets.
   name: Azure Event Hubs Network Rule Sets API
+  phrasing_intents:
+  - id: Namespaces_ListNetworkRuleSet
+    intent: List a namespace's network rule set
+    question: What IP and virtual network rules are configured on my Event Hubs namespace?
+  - id: Namespaces_GetNetworkRuleSet
+    intent: Get a namespace's network rule set
+    question: Which IP and virtual network rules apply to my Event Hubs namespace?
+  - id: Namespaces_CreateOrUpdateNetworkRuleSet
+    intent: Set a namespace's network rule set
+    question: How do I allow only certain IPs to reach my Event Hubs namespace?
+  phrasing_ops: 3
   slug: microsoft-azure-event-hubs-networkrulesets-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The NetworkSecurityPerimeterConfigurations API from Azure Event Hubs — 3 operation(s) for networksecurityperimeterconfigurations.
   name: Azure Event Hubs Network Security Perimeter Configurations API
+  phrasing_intents:
+  - id: NetworkSecurityPerimeterConfiguration_List
+    intent: List network security perimeter configurations
+    question: Which network security perimeter configurations exist for my Event Hubs namespace?
+  - id: NetworkSecurityPerimeterConfigurations_GetResourceAssociationName
+    intent: Get a network security perimeter configuration
+    question: What does one network security perimeter configuration on my namespace contain?
+  - id: NetworkSecurityPerimeterConfigurations_CreateOrUpdate
+    intent: Refresh a network security perimeter configuration
+    question: How do I reconcile a network security perimeter configuration with its target?
+  phrasing_ops: 3
   slug: microsoft-azure-event-hubs-networksecurityperimeterconfigurations-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SchemaGroups API from Azure Event Hubs — 2 operation(s) for schemagroups.
   name: Azure Event Hubs Schema Groups API
+  phrasing_intents:
+  - id: SchemaRegistry_ListByNamespace
+    intent: List schema groups in an Event Hubs namespace
+    question: Which schema groups are defined in my Event Hubs namespace?
+  - id: SchemaRegistry_Get
+    intent: Get an Event Hubs schema group
+    question: What properties does a particular schema group have?
+  - id: SchemaRegistry_CreateOrUpdate
+    intent: Create or update an Event Hubs schema group
+    question: How do I create a new schema group for my Event Hubs namespace?
+  - id: SchemaRegistry_Delete
+    intent: Delete an Event Hubs schema group
+    question: Can I delete a schema group I no longer use?
+  phrasing_ops: 4
   slug: microsoft-azure-event-hubs-schemagroups-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Subscriptions API from Azure Event Hubs — 2 operation(s) for subscriptions.
   name: Azure Event Hubs Subscriptions API
+  phrasing_intents:
+  - id: Clusters_ListAvailableClusterRegion
+    intent: List regions with pre-provisioned Event Hubs clusters
+    question: In which Azure regions can I pre-provision an Event Hubs cluster?
+  - id: Namespaces_CheckNameAvailability
+    intent: Check if an Event Hubs namespace name is available
+    question: Is an Event Hubs namespace name already taken?
+  phrasing_ops: 2
   slug: microsoft-azure-event-hubs-subscriptions-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Application Groups API from Azure Event Hubs — 2 operation(s) for application groups.
   name: Azure Event Hubs Application Groups API
+  phrasing_intents:
+  - id: ApplicationGroup_ListByNamespace
+    intent: List application groups in an Event Hubs namespace
+    question: Which application groups are defined in my Event Hubs namespace?
+  - id: ApplicationGroup_Get
+    intent: Get an application group
+    question: What are the details of one application group?
+  - id: ApplicationGroup_CreateOrUpdateApplicationGroup
+    intent: Create or update an application group
+    question: How do I create an application group for my Event Hubs namespace?
+  - id: ApplicationGroup_Delete
+    intent: Delete an application group
+    question: How do I delete an application group from a namespace?
+  phrasing_ops: 4
   slug: microsoft-azure-event-hubs-application-groups-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Consumer Groups API from Azure Event Hubs — 2 operation(s) for consumer groups.
   name: Azure Event Hubs Consumer Groups API
+  phrasing_intents:
+  - id: ConsumerGroups_ListByEventHub
+    intent: List consumer groups on an event hub
+    question: Which consumer groups exist on my Event Hubs event hub?
+  - id: ConsumerGroups_Get
+    intent: Get a consumer group on an event hub
+    question: What are the settings of one consumer group on my event hub?
+  - id: ConsumerGroups_CreateOrUpdate
+    intent: Create or update a consumer group
+    question: How do I create a consumer group on an event hub?
+  - id: ConsumerGroups_Delete
+    intent: Delete a consumer group
+    question: How do I remove a consumer group from an event hub?
+  phrasing_ops: 4
   slug: microsoft-azure-event-hubs-consumer-groups-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Private Endpoint Connections API from Azure Event Hubs — 2 operation(s) for private endpoint connections.
   name: Azure Event Hubs Private Endpoint Connections API
+  phrasing_intents:
+  - id: PrivateEndpointConnections_List
+    intent: List private endpoint connections on an Event Hubs namespace
+    question: Which private endpoint connections are attached to my Event Hubs namespace?
+  - id: PrivateEndpointConnections_Get
+    intent: Get a private endpoint connection on an Event Hubs namespace
+    question: What is the approval state of one private endpoint connection on my namespace?
+  - id: PrivateEndpointConnections_CreateOrUpdate
+    intent: Create or accept a private endpoint connection
+    question: How do I approve a private endpoint connection to an Event Hubs namespace?
+  - id: PrivateEndpointConnections_Delete
+    intent: Delete a private endpoint connection
+    question: How do I revoke a private endpoint connection to my namespace?
+  phrasing_ops: 4
   slug: microsoft-azure-event-hubs-private-endpoint-connections-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Operations for managing authorization rules and access keys.
+  name: Azure Event Hubs Authorization Rules API
+  slug: microsoft-azure-event-hubs-authorization-rules-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Operations for managing disaster recovery (Geo-DR) configurations.
+  name: Azure Event Hubs Disaster Recovery Configs API
+  slug: microsoft-azure-event-hubs-disaster-recovery-configs-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Operations for managing event hubs within a namespace.
+  name: Azure Event Hubs Event Hubs API
+  slug: microsoft-azure-event-hubs-event-hubs-api
+- baseURL: https://{namespace}.servicebus.windows.net
+  baseurl_source: declared
+  description: Operations for sending events to Azure Event Hubs, including single events, batch events, partition-specific events, and events with publisher identity.
+  name: Azure Event Hubs Events API
+  slug: microsoft-azure-event-hubs-events-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Operations for managing Event Hubs namespaces.
+  name: Azure Event Hubs Namespaces API
+  slug: microsoft-azure-event-hubs-namespaces-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Operations for managing schema groups in the Schema Registry.
+  name: Azure Event Hubs Schema Registry API
+  slug: microsoft-azure-event-hubs-schema-registry-api
 arazzos:
 - description: Create a Geo-DR alias pairing a primary namespace to a secondary, then poll the configuration until replication provisioning succeeds.
   name: Microsoft Azure Event Hubs Configure Geo-Disaster Recovery Pairing
@@ -155,7 +407,7 @@ arazzos:
 - description: Capture the current connection strings for an authorization rule, regenerate one of the keys, and read back the new credentials.
   name: Microsoft Azure Event Hubs Rotate Namespace Keys
   slug: microsoft-azure-event-hubs-rotate-namespace-keys-workflow
-artifact_total: 94
+artifact_total: 100
 asyncapis:
 - description: Azure Event Hubs is a big data streaming platform and event ingestion service that can receive and process millions of events per second. This AsyncAPI specification describes the event-driven messagi
   name: Azure Event Hubs Messaging API
@@ -648,7 +900,7 @@ modified: '2026-05-19'
 name: Azure Event Hubs
 nav: Providers
 network: true
-overview: 'Azure Event Hubs publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Messaging API, Operations API, Arm Disaster Recoveries API, and 13 more. Tagged areas include Big Data, Event Streaming, IoT, Message Ingestion, and Real-Time Processing.
+overview: 'Azure Event Hubs publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Messaging API, Operations API, Arm Disaster Recoveries API, and 19 more. Tagged areas include Big Data, Event Streaming, IoT, Message Ingestion, and Real-Time Processing.
 
 
   The Azure Event Hubs catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
@@ -659,7 +911,7 @@ plans:
 - name: Azure Event Hubs Plans Pricing
   plan_count: 7
   slug: microsoft-azure-event-hubs-plans-pricing
-random_paper: 22
+random_paper: 16
 rate_limits:
 - limit_count: 7
   name: Azure Event Hubs Rate Limits
@@ -707,7 +959,7 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 68.8
+  composite: 68.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -722,22 +974,22 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 64.44
+    base: 64.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.83
+    uncapped: 68.93
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 83.8
     catalog_earned_first_party: 12.0
     catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
     contract_quality: 70.9
-    developer_ergonomics: 76.8
+    developer_ergonomics: 77.3
     discoverability: 76.7
     operational_transparency: 57.1
   previous_composite: 68.8
@@ -748,7 +1000,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 42
+      total: 20
     mcp: first-party
     skills: derived
   regulatory:
@@ -757,8 +1009,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.5
-  scored_at: '2026-11-28'
+  score: 54.7
+  scored_at: '2026-12-12'
 api_count: 8
 apis:
 - description: The Content API is Prismic's primary read surface. It queries published documents from a repository with a bracketed filter language (`q`), orderings, locale selection, link expansion (`fetchLinks`) a
@@ -282,6 +284,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/prismic-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/prismicio/skills
 created: 2026-06-14
 description: 'Prismic is a headless CMS and page builder that lets marketing teams create and manage website content independently while developers work in their preferred stack. Content is modelled as custom types and reusable "slices", authored in a visual Page Builder or locally in Slice Machine, and delivered over a CDN-backed API. Prismic runs seven public HTTP APIs across four hosts: a Content API and Repository API for reads, a beta Tags API, a Types API for content models, an Asset API for the media library, a Migration API for bulk content creation, and a read-only GraphQL endpoint whose schema is generated per repository from the customer''s own content model. Every read is addressed to a content "ref" naming a specific published version. Prismic also ships a first-party CLI, a published Agent Skill, and a remote OAuth-protected MCP server with sixteen tools, and supports Next.js, Nuxt and SvelteKit with first-party rendering components.'
 finops:
@@ -312,7 +318,7 @@ overview: 'Prismic is listed with 8 APIs on the [APIs.io](https://apis.io/) netw
   The Prismic catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Prismic''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 38 more developer resources.'
+  Prismic''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 39 more developer resources.'
 plans:
 - name: Prismic Plans Pricing
   plan_count: 7
@@ -320,7 +326,7 @@ plans:
 - name: Prismic Price Estimates
   plan_count: 0
   slug: prismic-price-estimates
-random_paper: 5
+random_paper: 3
 rate_limits:
 - limit_count: 4
   name: Prismic Rate Limits
@@ -336,9 +342,9 @@ score:
       mean: 15.1
       score: 35.3
       weight: 0.15
-    base: 68.86
+    base: 68.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.89
+    uncapped: 71.93
   coverage:
     artifact_dirs: 35
     catalog_earned: 67.0
@@ -351,7 +357,7 @@ score:
     access_clarity: 91.5
     contract_governance: 18.2
     contract_quality: 45.8
-    developer_ergonomics: 90.5
+    developer_ergonomics: 90.7
     discoverability: 80.0
     operational_transparency: 83.3
   previous_composite: 71.9
@@ -365,8 +371,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

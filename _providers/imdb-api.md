@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -109,6 +111,44 @@ collections:
   name: IMDb-API (TV-API)
   slug: open-imdb-api
 common:
+- group: design
+  href: https://artifacts.apis.io/imdb-api/rules/imdb-api-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/imdb-api-rules.yml
+- group: design
+  href: https://artifacts.apis.io/imdb-api/rules/imdb-api-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/imdb-api-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/imdb-api/data-model/imdb-api-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/imdb-api-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/imdb-api/conformance/imdb-api-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/imdb-api-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/imdb-api/hosts/imdb-api-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/imdb-api-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/imdb-api/vendors/imdb-api-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/imdb-api-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://tv-api.com/terms
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://tv-api.com/Status
 - group: company
   title: ''
   type: Blog
@@ -144,10 +184,6 @@ common:
   title: ''
   type: Pricing
   url: https://tv-api.com/pricing
-- group: start
-  title: ''
-  type: Signup
-  url: https://tv-api.com/Identity/Account/Register
 - group: build
   title: ''
   type: GitHubOrganization
@@ -201,6 +237,14 @@ common:
   title: ''
   type: Tools
   url: ''
+coverage:
+  checked: '2026-12-09'
+  detail: The API reference page requires a JavaScript‑rendered interface to display the contract and provides no machine‑readable OpenAPI/Swagger document.
+  evidence:
+  - status: 200
+    url: https://tv-api.com/api
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-28'
 description: Community web service (operated under the IMDb-API / TV-API brand) providing movie, TV series and cast information in JSON. Aggregates data from IMDb, TheMovieDb, Wikipedia, Rotten Tomatoes, Metacritic, TheTVDB, FilmAffinity and YouTube. Originally hosted at imdb-api.com and migrated to tv-api.com. Operated by the IMDb-API GitHub user (open source C# client library and Windows client app). NOT an official IMDb / Amazon product — IMDb itself does not expose a public API; community scrapers such as this one (alongside OMDb, TMDB and Apify's IMDb scraper) fill the gap.
 examples:
@@ -315,15 +359,15 @@ overview: 'IMDb-API publishes 1 API contract, indexed on the [APIs.io](https://a
   The IMDb-API catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  IMDb-API''s developer surface includes engineering blog, authentication, pricing, signup flow, tooling, and 15 more developer resources.'
+  IMDb-API''s developer surface includes engineering blog, authentication, pricing, tooling, and 23 more developer resources.'
 plans:
 - name: IMDb-API Plans Pricing
-  plan_count: 4
+  plan_count: 2
   slug: imdb-api-plans-pricing
 - name: IMDb-API Price Estimates
   plan_count: 0
   slug: imdb-api-price-estimates
-random_paper: 17
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: IMDb-API Rate Limits
@@ -354,49 +398,51 @@ rules:
   slug: imdb-api-rules
 score:
   band: developing
-  composite: 45.4
+  composite: 48.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.06
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 14.7
       weight: 0.15
-    base: 46.0
+    base: 48.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.36
+    uncapped: 48.15
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 78.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 37.0
+    artifact_dirs: 32
+    catalog_earned: 74.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.7
   facets:
     access_clarity: 51.1
-    contract_governance: 27.3
+    contract_governance: 31.8
     contract_quality: 70.6
-    developer_ergonomics: 38.1
+    developer_ergonomics: 37.2
     discoverability: 66.1
-    operational_transparency: 4.8
+    operational_transparency: 19.0
   previous_composite: 45.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 14.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

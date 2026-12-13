@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.6
-  scored_at: '2026-11-28'
+  score: 47.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 53
   human_in_the_loop: 1
@@ -1325,7 +1327,7 @@ plans:
 - name: AWS Lambda Price Estimates
   plan_count: 0
   slug: aws-lambda-price-estimates
-random_paper: 23
+random_paper: 5
 rate_limits:
 - limit_count: 25
   name: AWS Lambda Rate Limits
@@ -1380,7 +1382,7 @@ rules:
   slug: aws-lambda-spectral-rules
 score:
   band: exemplar
-  composite: 75.9
+  composite: 76.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1390,7 +1392,7 @@ score:
       score: 35.3
       weight: 0.15
     - against: base
-      contribution: -3.61
+      contribution: -3.64
       facet: open_source
       score: 40.0
       weight: 0.1
@@ -1400,9 +1402,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 76.11
+    base: 76.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.93
+    uncapped: 76.24
   coverage:
     artifact_dirs: 49
     catalog_earned: 90.0
@@ -1410,12 +1412,12 @@ score:
     catalog_gap: 25.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 84.5
-    developer_ergonomics: 72.0
+    contract_quality: 85.3
+    developer_ergonomics: 72.7
     discoverability: 78.3
     operational_transparency: 78.6
   jurisdiction:
@@ -1433,8 +1435,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 88.2
-      total: 17
+      marker_coverage: 100.0
+      total: 15
     mcp: first-party
     skills: derived
   regulatory:
@@ -1443,8 +1445,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

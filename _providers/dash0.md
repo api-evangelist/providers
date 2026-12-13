@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.8
-  scored_at: '2026-11-28'
+  score: 58.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 80
   human_in_the_loop: 3
@@ -818,6 +820,26 @@ common:
   title: ''
   type: DataLicense
   url: data-license/dash0-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/dash0hq/agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/dash0hq/dash0-agent-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/dash0hq/ditt0-cli-design-system
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.dash0.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://dash0.com/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: Dash0 is an OpenTelemetry-native observability platform for engineering teams who want full visibility into logs, metrics, traces, profiles and events without operating complex pipelines or proprietary agents. Founded in 2023 (Series B, $110M, 2026), Dash0 ingests OTLP natively, correlates signals automatically, and offers dashboards, PromQL-based alerting, SLOs, synthetic and website monitoring, a service map, transparent cost controls, and Agent0 AI SRE agents. Its public API is a 108-operation OpenAPI 3.1 surface (regional AWS/GCP hosts) covering Observability-as-Code (dashboards, check/recording/ sampling rules, views, spam filters, notification channels, synthetic checks, automations), telemetry query (spans/logs/traces/SQL), and a Prometheus HTTP API, plus an OAuth-protected MCP server, a Go CLI and a Terraform provider.
 finops:
@@ -844,7 +866,7 @@ overview: 'Dash0 publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Dash0 catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Dash0''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 42 more developer resources.'
+  Dash0''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 47 more developer resources.'
 plans:
 - name: Dash0 Plans Pricing
   plan_count: 11
@@ -852,7 +874,7 @@ plans:
 - name: Dash0 Price Estimates
   plan_count: 0
   slug: dash0-price-estimates
-random_paper: 22
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -873,7 +895,7 @@ scopes:
   summary_line: 1 scope · authorizationCode/refreshToken
 score:
   band: exemplar
-  composite: 72.9
+  composite: 73.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -888,22 +910,22 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 65.74
+    base: 66.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.86
+    uncapped: 73.6
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
     access_clarity: 95.7
     contract_governance: 31.8
-    contract_quality: 58.8
-    developer_ergonomics: 67.3
+    contract_quality: 61.2
+    developer_ergonomics: 68.0
     discoverability: 75.0
     operational_transparency: 54.8
   previous_composite: 72.9
@@ -913,8 +935,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 51.3
-      total: 39
+      marker_coverage: 100.0
+      total: 20
     mcp: first-party
     skills: derived
   regulatory:
@@ -927,8 +949,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

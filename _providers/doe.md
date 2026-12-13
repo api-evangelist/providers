@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
+  label: Freemium · Open access
+  onboarding: open
   pricing: freemium
-  public: false
+  public: true
   source:
   - plans
   - authentication
@@ -18,16 +18,17 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.2
-  scored_at: '2026-11-28'
+  score: 27.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 53
   human_in_the_loop: 0
@@ -596,7 +598,7 @@ apis:
     question: What does the total energy dataset include?
   phrasing_ops: 1
   slug: doe-total-energy-api
-artifact_total: 81
+artifact_total: 86
 collections:
 - collection_type: open
   name: EIA APIv2 AEO API
@@ -647,6 +649,79 @@ collections:
   name: EIA APIv2 AEO TOTAL API
   slug: open-doe-total-api
 common:
+- group: design
+  href: https://artifacts.apis.io/doe/rules/doe-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/doe-rules.yml
+- group: design
+  href: https://artifacts.apis.io/doe/rules/doe-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/doe-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/doe/json-ld/doe-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/doe-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/doe/vocabulary/doe-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/doe-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/doe/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/doe/data-model/doe-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/doe-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/doe/errors/doe-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/doe-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/doe/conformance/doe-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/doe-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/doe/overlays/doe-aeo-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/doe-aeo-api-phrasing-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/doe/well-known/doe-developer-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/doe-developer-security.txt
+- group: agent
+  href: https://artifacts.apis.io/doe/well-known/doe-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/doe-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/doe/hosts/doe-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/doe-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/doe/vendors/doe-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/doe-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.energy.gov/about-us/web-policies/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.energy.gov/newsroom
 - group: other
   href: https://artifacts.apis.io/doe/capabilities/doe-capability-edges.yml
   title: ''
@@ -760,6 +835,12 @@ json_schemas:
 - name: DataResponseContainer
   property_count: 3
   slug: dataresponsecontainer
+- name: DataResponse
+  property_count: 3
+  slug: doe-data-response
+- name: RouteResponse
+  property_count: 3
+  slug: doe-route-response
 - name: Facet
   property_count: 3
   slug: facet
@@ -818,15 +899,15 @@ network: true
 overview: 'Department of Energy publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 36 APIs, including AEO API, COAL API, CRUD_IMPORTS API, and 33 more. Tagged areas include Energy, Government, Renewable Energy, Electricity, and Natural Gas.
 
 
-  The Department of Energy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Department of Energy catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Department of Energy''s developer surface includes authentication, documentation, engineering blog, pricing, and 14 more developer resources.'
+  Department of Energy''s developer surface includes authentication, documentation, engineering blog, pricing, and 29 more developer resources.'
 plans:
 - name: Department of Energy Plans Pricing
   plan_count: 5
   slug: doe-plans-pricing
-random_paper: 0
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Department of Energy Rate Limits
@@ -843,16 +924,28 @@ rules:
     info: 2
     warn: 3
   slug: doe-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 92
+  extends:
+  - spectral:oas
+  name: Department of Energy API Rules
+  rule_count: 51
+  severity_counts:
+    error: 43
+    hint: 0
+    info: 2
+    warn: 6
+  slug: doe-rules
 score:
   band: developing
-  composite: 39.7
+  composite: 48.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.13
+      contribution: 1.1
       facet: regulatory
       mean: 13.2
-      score: 12.3
+      score: 20.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -860,24 +953,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.56
+    base: 48.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.72
+    uncapped: 48.46
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 54.3
+    artifact_dirs: 33
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.8
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.8
   facets:
-    access_clarity: 42.6
-    contract_governance: 9.8
-    contract_quality: 60.2
-    developer_ergonomics: 31.0
-    discoverability: 71.4
-    operational_transparency: 19.0
+    access_clarity: 51.1
+    contract_governance: 22.0
+    contract_quality: 66.8
+    developer_ergonomics: 32.0
+    discoverability: 83.9
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -887,20 +980,23 @@ score:
   previous_composite: 39.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 25
+      total: 34
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 12.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 20.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -914,6 +1010,12 @@ security:
   name: Department of Energy Domain Security
   slug: doe-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 2
+skills:
+- name: doe-fetch-rto-daily-interchange-data
+  slug: doe-fetch-rto-daily-interchange-data
+- name: doe-total-energy-retrieval
+  slug: doe-total-energy-retrieval
 slug: doe
 tags:
 - Energy

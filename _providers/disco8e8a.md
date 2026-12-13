@@ -4,6 +4,6 @@ layout: provider
 name: disco8e8a
 nav: Providers
 network: true
-random_paper: 8
+random_paper: 0
 slug: disco8e8a
 ---

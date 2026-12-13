@@ -4,6 +4,6 @@ layout: provider
 name: colorful-guizhou-airlines
 nav: Providers
 network: true
-random_paper: 20
+random_paper: 18
 slug: colorful-guizhou-airlines
 ---

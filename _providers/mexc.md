@@ -15,18 +15,19 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-28'
+  score: 36.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 4
@@ -311,7 +313,7 @@ apis:
     question: How do I check whether a transfer went through?
   phrasing_ops: 13
   slug: mexc-wallet-api
-artifact_total: 46
+artifact_total: 51
 collections:
 - collection_type: open
   name: MEXC Futures REST API v1 Accounts and Transactions API
@@ -341,6 +343,82 @@ collections:
   name: MEXC Futures REST API v1 Accounts and Transactions Wallet API
   slug: open-mexc-wallet-api
 common:
+- group: design
+  href: https://artifacts.apis.io/mexc/rules/mexc-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mexc-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mexc/rules/mexc-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mexc-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mexc/vocabulary/mexc-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/mexc-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/mexc/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/mexc/conformance/mexc-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/mexc-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/mexc/overlays/mexc-accounts-and-transactions-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/mexc-accounts-and-transactions-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/mexc/llms/mexc-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/mexc-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/mexc/well-known/mexc-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/mexc-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/mexc/hosts/mexc-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/mexc-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/mexc/integrations/mexc-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/mexc-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/mexc/vendors/mexc-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/mexc-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/mexc/packages/mexc-packages.yml
+  title: ''
+  type: Packages
+  url: packages/mexc-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.mexc.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.mexc.com/privacypolicy
+- group: start
+  title: ''
+  type: Login
+  url: https://www.mexc.com/login
+- group: company
+  title: ''
+  type: Blog
+  url: https://blog.mexc.com/
 - group: other
   href: https://artifacts.apis.io/mexc/capabilities/mexc-capability-edges.yml
   title: ''
@@ -404,10 +482,6 @@ common:
   title: ''
   type: Announcements
   url: https://www.mexc.com/announcements/api-updates
-- group: operate
-  title: ''
-  type: Status
-  url: https://www.mexc.com/support/articles/17827791520875
 - group: operate
   title: ''
   type: Support
@@ -479,15 +553,15 @@ network: true
 overview: 'MEXC publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Accounts and Transactions API, EFT API, Margin API, and 9 more. Tagged areas include Cryptocurrency, Exchange, Trading, Futures, and Market Data.
 
 
-  The MEXC catalog on APIs.io includes 1 Spectral governance ruleset.
+  The MEXC catalog on APIs.io includes 2 Spectral governance rulesets.
 
 
-  MEXC''s developer surface includes authentication, developer portal, documentation, getting-started guide, status page, support, and 13 more developer resources.'
+  MEXC''s developer surface includes engineering blog, authentication, developer portal, documentation, getting-started guide, support, and 28 more developer resources.'
 plans:
 - name: MEXC Plans Pricing
   plan_count: 5
   slug: mexc-plans-pricing
-random_paper: 13
+random_paper: 9
 rate_limits:
 - limit_count: 12
   name: MEXC Rate Limits
@@ -504,16 +578,28 @@ rules:
     info: 2
     warn: 3
   slug: mexc-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 86
+  extends:
+  - spectral:oas
+  name: MEXC API Rules
+  rule_count: 45
+  severity_counts:
+    error: 39
+    hint: 0
+    info: 1
+    warn: 5
+  slug: mexc-rules
 score:
-  band: thin
-  composite: 33.6
+  band: developing
+  composite: 40.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.74
+      contribution: 0.38
       facet: regulatory
       mean: 20.6
-      score: 15.7
+      score: 23.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -521,22 +607,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.08
+    base: 41.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.64
+    uncapped: 40.82
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 50.8
+    artifact_dirs: 31
+    catalog_earned: 48.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 64.3
+    catalog_gap: 66.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.2
   facets:
-    access_clarity: 6.4
-    contract_governance: 23.5
-    contract_quality: 44.6
-    developer_ergonomics: 54.8
+    access_clarity: 34.0
+    contract_governance: 22.0
+    contract_quality: 45.3
+    developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 11.9
   needs_work:
@@ -548,20 +634,23 @@ score:
   previous_composite: 33.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 77.8
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 9
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 23.1
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -575,6 +664,16 @@ security:
   name: MEXC Domain Security
   slug: mexc-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: mexc-create-virtual-subaccount-and-enable-futures
+  slug: mexc-create-virtual-subaccount-and-enable-futures
+- name: mexc-get-account-summary
+  slug: mexc-get-account-summary
+- name: mexc-margin-place-and-monitor-order
+  slug: mexc-margin-place-and-monitor-order
+- name: mexc-place-and-manage-spot-order
+  slug: mexc-place-and-manage-spot-order
 slug: mexc
 tags:
 - Cryptocurrency

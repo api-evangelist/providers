@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-28'
+  score: 31.8
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The Insights (Insights Pro) Metrics API returns aggregated analytics for a Tapcart app from a single POST endpoint whose response shape varies by the requested metricType — push explorer, sessions, re
@@ -355,6 +357,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/tapcart-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/tapcartinc/tapcart-agent-skills
 created: '2026-08-05'
 description: 'Tapcart is a mobile commerce platform for Shopify merchants, turning a Shopify storefront into a native iOS and Android shopping app. Beyond the no-code app builder, Tapcart ships a developer platform: App Studio, a React-based custom block and component framework; a public Development API at api.tapcart.com for creating, versioning and publishing App Studio components, block templates, dependencies and layouts; an Insights (metrics) API for app analytics; a clickstream webhook that streams shopper behavioral events to merchant endpoints; a first-party CLI (@tapcart/tapcart-cli) with a bundled MCP server; and published AI agent skills for driving that CLI from Claude Code, Cursor or Windsurf.'
 finops:
@@ -381,7 +387,7 @@ overview: 'Tapcart publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Tapcart catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Tapcart''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 37 more developer resources.'
+  Tapcart''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 38 more developer resources.'
 plans:
 - name: Tapcart Plans Pricing
   plan_count: 4
@@ -420,9 +426,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.27
+    base: 62.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.86
+    uncapped: 63.92
   coverage:
     artifact_dirs: 38
     catalog_earned: 56.5
@@ -435,7 +441,7 @@ score:
     access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 54.4
-    developer_ergonomics: 85.7
+    developer_ergonomics: 86.0
     discoverability: 71.7
     operational_transparency: 42.9
   previous_composite: 63.9
@@ -454,8 +460,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

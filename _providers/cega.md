@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -114,10 +116,10 @@ overview: 'Cega is profiled on the [APIs.io](https://apis.io/) network. Tagged a
 
 
   Cega''s developer surface includes documentation and 12 more developer resources.'
-random_paper: 10
+random_paper: 8
 score:
   band: minimal
-  composite: 9.5
+  composite: 8.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -126,9 +128,14 @@ score:
       mean: 20.6
       score: 5.6
       weight: 0.15
-    base: 11.72
+    - against: base
+      contribution: -1.16
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    base: 11.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.47
+    uncapped: 8.21
   coverage:
     artifact_dirs: 8
     catalog_earned: 27.0
@@ -136,14 +143,17 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.3
   facets:
     access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 21.4
+    developer_ergonomics: 20.9
     discoverability: 55.4
     operational_transparency: 4.8
+  open_source:
+    applies: true
+    score: 0.0
   previous_composite: 9.5
   provenance: null
   regulatory:
@@ -152,8 +162,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 5.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 21.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: NetFiscus provides financial management tools; API details are described on their website but no machine‑readable contract was found.
@@ -147,7 +149,7 @@ plans:
 - name: NetFiscus Plans Pricing
   plan_count: 5
   slug: netfiscus-com-plans-pricing
-random_paper: 18
+random_paper: 0
 score:
   band: emerging
   composite: 26.0
@@ -159,9 +161,9 @@ score:
       mean: 17.9
       score: 30.4
       weight: 0.15
-    base: 24.16
+    base: 24.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.03
+    uncapped: 25.97
   coverage:
     artifact_dirs: 11
     catalog_earned: 39.0
@@ -174,7 +176,7 @@ score:
     access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 55.4
     operational_transparency: 9.5
   previous_composite: 26.0
@@ -187,8 +189,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

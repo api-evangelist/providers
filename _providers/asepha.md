@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,10 +42,30 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
+- group: agent
+  href: https://artifacts.apis.io/asepha/llms/asepha-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/asepha-llms.txt
+- group: other
+  href: https://artifacts.apis.io/asepha/hosts/asepha-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/asepha-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/asepha/integrations/asepha-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/asepha-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/asepha/vendors/asepha-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/asepha-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/asepha/security/asepha-domain-security.yml
   title: ''
@@ -119,6 +141,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/asepha-data-license.yml
+coverage:
+  checked: '2026-12-08'
+  detail: Asepha provides no public API, developer portal, or specifications.
+  evidence:
+  - status: 200
+    url: https://asepha.ai/
+  reason: no-developer-program
+  state: none
 created: '2026-07-17'
 description: Asepha is an AI workflow automation platform built specifically for pharmacies, positioning itself as "the context graph for the therapy-start journey" with a stated vision to make medication delays impossible. Its AI agents automate repetitive pharmacy operations across automated prescription data entry, back-office work, 340B management (TPA matching, accruals, purchase-order automation), medication reconciliation (Best Possible Medication History), a conversational voice call assistant, benefits verification and prior-authorization (BV/PA) automation, REMS compliance reporting, and medication therapy review. The company reports outcomes such as a 32% reduction in manual labour cost within one month and tasks completed 4x faster than baseline. Asepha is SOC 2 Type 2 certified and HIPAA compliant, with AES-256 encryption at rest. Founded by CEO Eunice Wu, PharmD and CTO Can Uncu, the company operates from New York, NY and Toronto, ON, and is a Techstars portfolio company. This
   profile is maintained in the API Evangelist network; Asepha publishes no public API, developer portal, or specifications at this time.
@@ -131,8 +161,8 @@ network: true
 overview: 'Asepha is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Pharmacy, Artificial Intelligence, and Workflow Automation.
 
 
-  Asepha''s developer surface includes engineering blog, support, and 15 more developer resources.'
-random_paper: 2
+  Asepha''s developer surface includes engineering blog, support, and 19 more developer resources.'
+random_paper: 10
 score:
   band: emerging
   composite: 15.1
@@ -144,11 +174,11 @@ score:
       mean: 12.1
       score: 9.6
       weight: 0.15
-    base: 15.48
+    base: 15.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.11
+    uncapped: 15.09
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 18
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -159,19 +189,20 @@ score:
     access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 55.4
     operational_transparency: 0.0
   previous_composite: 15.1
-  provenance: null
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 9.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Gated partner API library for integrating the Woebot Health Platform into a partner's digital front door, EMR, or care pathway. Supports transmission of aggregated data including patient-reported outc
@@ -197,7 +199,7 @@ plans:
 - name: Woebot Health Plans Pricing
   plan_count: 1
   slug: woebot-plans-pricing
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 2
   name: Woebot Health Rate Limits
@@ -213,9 +215,9 @@ score:
       mean: 12.1
       score: 15.6
       weight: 0.15
-    base: 19.11
+    base: 19.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.63
+    uncapped: 19.57
   coverage:
     artifact_dirs: 15
     catalog_earned: 41.0
@@ -228,7 +230,7 @@ score:
     access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 67.9
     operational_transparency: 14.3
   previous_composite: 19.6
@@ -239,8 +241,8 @@ score:
     regime: Health
     regime_id: health
     score: 15.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

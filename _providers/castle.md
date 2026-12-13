@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.0
-  scored_at: '2026-11-28'
+  score: 20.4
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Castle's REST API for real-time fraud and abuse detection. The Risk API scores authenticated user events (login, transaction, profile update), the Filter API scores anonymous/pre-authentication events
@@ -248,10 +250,10 @@ plans:
 - name: Castle Price Estimates
   plan_count: 0
   slug: castle-price-estimates
-random_paper: 12
+random_paper: 20
 score:
   band: developing
-  composite: 51.8
+  composite: 50.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -260,9 +262,9 @@ score:
       mean: 15.1
       score: 15.7
       weight: 0.15
-    base: 51.72
+    base: 49.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.81
+    uncapped: 50.07
   coverage:
     artifact_dirs: 27
     catalog_earned: 52.0
@@ -270,12 +272,12 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 62.8
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 73.2
+    developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 40.5
   previous_composite: 51.8
@@ -293,8 +295,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

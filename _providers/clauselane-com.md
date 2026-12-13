@@ -34,8 +34,13 @@ apis:
   description: The mcp API from clauselane-com — 1 operation(s) for mcp.
   name: clauselane-com MCP API
   slug: clauselane-com-mcp-api
-artifact_total: 12
+artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/clauselane-com/capabilities/clauselane-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/clauselane-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/clauselane-com/agentic-access/clauselane-com-agentic-access.yml
   title: ''
@@ -183,12 +188,12 @@ overview: 'clauselane-com publishes 1 API contract, indexed on the [APIs.io](htt
   The clauselane-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  clauselane-com''s developer surface includes pricing, support, and 25 more developer resources.'
+  clauselane-com''s developer surface includes pricing, support, and 26 more developer resources.'
 plans:
 - name: clauselane-com Plans Pricing
   plan_count: 2
   slug: clauselane-com-plans-pricing
-random_paper: 13
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: clauselane-com Rate Limits
@@ -206,11 +211,6 @@ rules:
     info: 1
     warn: 1
   slug: clauselane-com-rules
-scopes:
-- name: clauselane-com Scopes
-  scope_count: 0
-  slug: clauselane-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 screenshot: https://apis.io/screenshots/clauselane-com/clauselane-com-2026-11-03T124321.png
 security:
 - kind: authentication

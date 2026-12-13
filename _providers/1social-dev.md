@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.2
-  scored_at: '2026-11-28'
+  score: 26.1
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 1Social provides an API to publish posts to multiple social networks via AI chat interfaces.
@@ -131,6 +133,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/1social-dev-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://1social.dev/.well-known/skills/index.json
 coverage:
   checked: '2026-10-31'
   detail: The provider's website is publicly accessible but no machine‑readable API specification (OpenAPI, AsyncAPI, GraphQL, etc.) was found.
@@ -154,19 +160,19 @@ network: true
 overview: '1Social is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Social Media, AI Integration, Automation, Content Publishing, and ChatGPT.
 
 
-  1Social''s developer surface includes authentication, engineering blog, pricing, support, and 13 more developer resources.'
+  1Social''s developer surface includes authentication, engineering blog, pricing, support, and 14 more developer resources.'
 plans:
 - name: 1Social Plans Pricing
   plan_count: 2
   slug: 1social-dev-plans-pricing
-random_paper: 8
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: 1Social Rate Limits
   slug: 1social-dev-rate-limits
 score:
   band: emerging
-  composite: 23.0
+  composite: 24.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -175,22 +181,22 @@ score:
       mean: 15.1
       score: 13.7
       weight: 0.15
-    base: 23.23
+    base: 24.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.02
+    uncapped: 24.2
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 63.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 24.9
     discoverability: 66.7
     operational_transparency: 0.0
   needs_work:
@@ -208,13 +214,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/1social-dev/1social-dev-2026-12-08T090427.png
 security:
 - kind: authentication
   name: 1Social Authentication

@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.3
-  scored_at: '2026-11-28'
+  score: 41.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -163,8 +165,13 @@ apis:
   description: The Chat Completions API from EU Compliance Toolkit — 1 operation(s) for chat completions.
   name: EU Compliance Toolkit Chat Completions API
   slug: eucompliance-tools-chat-completions-api
-artifact_total: 37
+artifact_total: 36
 common:
+- group: other
+  href: https://artifacts.apis.io/eucompliance-tools/capabilities/eucompliance-tools-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/eucompliance-tools-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/eucompliance-tools/agentic-access/eucompliance-tools-agentic-access.yml
   title: ''
@@ -342,12 +349,12 @@ overview: 'EU Compliance Toolkit publishes 1 API contract, indexed on the [APIs.
   The EU Compliance Toolkit catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  EU Compliance Toolkit''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 23 more developer resources.'
+  EU Compliance Toolkit''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 24 more developer resources.'
 plans:
 - name: EU Compliance Toolkit Plans Pricing
   plan_count: 3
   slug: eucompliance-tools-plans-pricing
-random_paper: 3
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: EU Compliance Toolkit Rate Limits
@@ -365,21 +372,16 @@ rules:
     info: 2
     warn: 8
   slug: eucompliance-tools-rules
-scopes:
-- name: EU Compliance Toolkit Scopes
-  scope_count: 0
-  slug: eucompliance-tools-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 50.9
+  composite: 49.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -387,22 +389,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.59
+    base: 49.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.88
+    uncapped: 49.13
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.8
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 63.2
-    developer_ergonomics: 58.8
+    developer_ergonomics: 57.4
     discoverability: 64.3
     operational_transparency: 4.8
   jurisdiction:
@@ -432,9 +434,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

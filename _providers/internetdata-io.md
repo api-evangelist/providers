@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 60.9
-  scored_at: '2026-11-28'
+  score: 61.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 2
@@ -56,7 +58,7 @@ api_count: 1
 apis:
 - baseURL: https://api.internetdata.io
   baseurl_source: declared
-  description: Look up what every InternetData database says about one IPv4 or IPv6 address, an AS number or a domain, or a batch of them. Free lookups need no key on Unlimited, the free plan; a paid key returns eve
+  description: Look up what every InternetData database says about one IPv4 or IPv6 address, an AS number or a domain, or a batch of them. A free API key answers core fields on its monthly quota; a paid Data key ret
   name: InternetData Lookup API
   slug: internetdata-io-lookup-api
 - baseURL: https://api.internetdata.io
@@ -104,6 +106,21 @@ common:
   title: ''
   type: Leadership
   url: https://internetdata.io/carriers/am/team
+- group: other
+  href: https://artifacts.apis.io/internetdata-io/capabilities/internetdata-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/internetdata-io-capability-edges.yml
+- group: auth
+  href: https://artifacts.apis.io/internetdata-io/well-known/internetdata-io-s3-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/internetdata-io-s3-security.txt
+- group: build
+  href: https://artifacts.apis.io/internetdata-io/integrations/internetdata-io-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/internetdata-io-integration-edges.yml
 - group: operate
   href: https://artifacts.apis.io/internetdata-io/rate-limits/internetdata-io-rate-limits.yml
   title: ''
@@ -327,6 +344,18 @@ common:
   title: ''
   type: Website
   url: https://internetdata.io/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/internetdata/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/internetdata/openai-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/internetdata/claude-plugin
 created: '2026-11-12'
 description: InternetData provides IP intelligence databases covering geolocation, anonymity, ownership, network and service data for IP addresses, AS numbers, and domain names. Their licensed datasets include VPN, proxy, CDN, and carrier IP information, serving large vendors and security teams. The platform offers daily updates, multiple data formats, and a developer portal with API documentation.
 image: https://internetdata.io/opengraph-image.jpg
@@ -377,7 +406,7 @@ mcp_servers:
 - description: Remote MCP server at mcp.internetdata.io requiring OAuth; 9 tools listed.
   name: InternetData MCP Server
   slug: internetdata-mcp-server
-modified: '2026-11-19'
+modified: '2026-12-06'
 name: InternetData
 nav: Providers
 network: true
@@ -387,14 +416,14 @@ overview: 'InternetData publishes 1 API contract, indexed on the [APIs.io](https
   The InternetData catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  InternetData''s developer surface includes changelog, CLI, authentication, pricing, engineering blog, documentation, API reference, and 43 more developer resources.'
+  InternetData''s developer surface includes changelog, CLI, authentication, pricing, engineering blog, documentation, API reference, and 49 more developer resources.'
 plans:
 - name: InternetData Plans Pricing
-  plan_count: 5
+  plan_count: 3
   slug: internetdata-io-plans-pricing
-random_paper: 10
+random_paper: 4
 rate_limits:
-- limit_count: 3
+- limit_count: 6
   name: InternetData Rate Limits
   slug: internetdata-io-rate-limits
 rules:
@@ -412,7 +441,7 @@ rules:
   slug: internetdata-io-rules
 score:
   band: exemplar
-  composite: 69.0
+  composite: 70.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -427,22 +456,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 67.44
+    base: 68.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.03
+    uncapped: 70.48
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 29
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 71.0
-    developer_ergonomics: 85.1
+    contract_quality: 76.5
+    developer_ergonomics: 85.5
     discoverability: 93.3
     operational_transparency: 64.3
   needs_work:
@@ -451,14 +480,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 69.0
+  previous_composite: 70.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 8
     mcp: first-party
     skills: derived
@@ -468,12 +497,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/internetdata-io/internetdata-io-2026-12-08T220952.png
 security:
 - kind: authentication
   name: InternetData Authentication

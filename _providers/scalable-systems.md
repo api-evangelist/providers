@@ -4,6 +4,6 @@ layout: provider
 name: scalable-systems
 nav: Providers
 network: true
-random_paper: 22
+random_paper: 8
 slug: scalable-systems
 ---

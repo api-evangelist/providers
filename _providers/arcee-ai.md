@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,16 +34,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-28'
+  score: 34.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 135
   human_in_the_loop: 4
@@ -50,18 +52,13 @@ agentic_access:
   operation_count: 253
   slug: arcee-ai-agentic-access
   summary_line: 253 operations · 135 acting · 4 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.arcee.ai
   baseurl_source: declared
   description: The Access Profiles API from Arcee AI — 3 operation(s) for access profiles.
   name: Arcee AI Access Profiles API
   slug: arcee-ai-access-profiles-api
-- baseURL: https://api.arcee.ai
-  baseurl_source: declared
-  description: The AFM API API from Arcee AI — 1 operation(s) for afm api.
-  name: Arcee AI AFM API
-  slug: arcee-ai-afm-api-api
 - baseURL: https://api.arcee.ai
   baseurl_source: declared
   description: The Analytics API from Arcee AI — 29 operation(s) for analytics.
@@ -217,7 +214,22 @@ apis:
   description: The Signup Campaigns API from Arcee AI — 4 operation(s) for signup campaigns.
   name: Arcee AI Signup Campaigns API
   slug: arcee-ai-signup-campaigns-api
-artifact_total: 70
+- baseURL: https://api.arcee.ai
+  baseurl_source: declared
+  description: The AFM API API from Arcee AI, for afm api.
+  name: Arcee AI AFM API
+  slug: arcee-ai-afm-api-api
+- baseURL: https://api.arcee.ai
+  baseurl_source: declared
+  description: The Maintenance API from Arcee AI, for maintenance.
+  name: Arcee AI Maintenance API
+  slug: arcee-ai-maintenance-api
+- baseURL: https://api.arcee.ai
+  baseurl_source: declared
+  description: The Managed NAC API from Arcee AI, for managed nac.
+  name: Arcee AI Managed NAC API
+  slug: arcee-ai-managed-nac-api
+artifact_total: 191
 collections:
 - collection_type: open
   name: AFM Access Profiles API
@@ -307,6 +319,83 @@ collections:
   name: AFM Access Profiles Webhooks API
   slug: open-arcee-ai-webhooks-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/arcee-ai/finops/arcee-ai-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/arcee-ai-finops.yml
+- group: design
+  href: https://artifacts.apis.io/arcee-ai/rules/arcee-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/arcee-ai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/arcee-ai/json-ld/arcee-ai-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/arcee-ai-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/arcee-ai/vocabulary/arcee-ai-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/arcee-ai-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/arcee-ai/conventions/arcee-ai-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/arcee-ai-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/arcee-ai/security/arcee-ai-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/arcee-ai-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/arcee-ai/well-known/arcee-ai-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/arcee-ai-security.txt
+- group: auth
+  href: https://artifacts.apis.io/arcee-ai/well-known/arcee-ai-arcee-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/arcee-ai-arcee-security.txt
+- group: agent
+  href: https://artifacts.apis.io/arcee-ai/well-known/arcee-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/arcee-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/arcee-ai/hosts/arcee-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/arcee-ai-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/arcee-ai/integrations/arcee-ai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/arcee-ai-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/arcee-ai/vendors/arcee-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/arcee-ai-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.arcee.ai/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.arcee.ai/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.arcee.ai/press
+- group: auth
+  href: https://artifacts.apis.io/arcee-ai/security/arcee-ai-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/arcee-ai-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/arcee-ai/plans/arcee-ai-plans-pricing.yml
   title: ''
@@ -439,6 +528,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/arcee-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/arcee-ai/nac
 created: '2026-07-17'
 description: Arcee AI is an American open-intelligence research lab that builds and releases small, efficient open-weight language models (the Trinity family, AFM-4.5B, and Virtuoso/Maestro derivatives) along with a developer platform for running them. The Arcee Platform exposes an OpenAI-compatible inference API at api.arcee.ai (chat completions, model listing, and usage/credits endpoints) secured with bearer API keys, plus Arcee Conductor (model routing), Arcee Orchestra (agentic workflows with their own invocation API), and AnyMCP for hosting Model Context Protocol servers. Arcee also maintains widely used open-source model tooling including mergekit, DistillKit, and DALM. Models can be consumed through the hosted API or self-deployed on vLLM, SGLang, llama.cpp, and Ollama.
 finops:
@@ -450,46 +543,403 @@ finops:
   slug: arcee-ai-finops
   template: false
 image: https://avatars.githubusercontent.com/u/126496414?v=4
+json_schemas:
+- name: AccessProfileResponse
+  property_count: 9
+  slug: arcee-ai-access-profile-response
+- name: AddUsersToGroupRequest
+  property_count: 2
+  slug: arcee-ai-add-users-to-group-request
+- name: AdminOrganizationCreditGrantRequest
+  property_count: 2
+  slug: arcee-ai-admin-organization-credit-grant-request
+- name: AdminUserDetailsResponse
+  property_count: 7
+  slug: arcee-ai-admin-user-details-response
+- name: AISearchResponse
+  property_count: 4
+  slug: arcee-ai-aisearch-response
+- name: ApiCallVolumeListResponse
+  property_count: 4
+  slug: arcee-ai-api-call-volume-list-response
+- name: ApiCallVolumeStatsResponse
+  property_count: 3
+  slug: arcee-ai-api-call-volume-stats-response
+- name: UsageSummaryResponse
+  property_count: 10
+  slug: arcee-ai-api-external-usage-models-usage-summary-response
+- name: ApiKeyForDateItem
+  property_count: 10
+  slug: arcee-ai-api-key-for-date-item
+- name: ApiKeyModelUsageItem
+  property_count: 10
+  slug: arcee-ai-api-key-model-usage-item
+- name: ApiKeyPickerItem
+  property_count: 6
+  slug: arcee-ai-api-key-picker-item
+- name: APIKeyResponse
+  property_count: 18
+  slug: arcee-ai-apikey-response
+- name: AppUserForDateItem
+  property_count: 10
+  slug: arcee-ai-app-user-for-date-item
+- name: AutomatedReportRunResponse
+  property_count: 12
+  slug: arcee-ai-automated-report-run-response
+- name: AWSMarketplaceLinkPreviewRequest
+  property_count: 1
+  slug: arcee-ai-awsmarketplace-link-preview-request
+- name: AWSMarketplaceLinkPreviewResponse
+  property_count: 5
+  slug: arcee-ai-awsmarketplace-link-preview-response
+- name: AWSMarketplaceLinkRequest
+  property_count: 2
+  slug: arcee-ai-awsmarketplace-link-request
+- name: AWSMarketplaceLinkResponse
+  property_count: 11
+  slug: arcee-ai-awsmarketplace-link-response
+- name: AWSMarketplaceStatusResponse
+  property_count: 10
+  slug: arcee-ai-awsmarketplace-status-response
+- name: Body_create_organization_app_v1_orgs_post
+  property_count: 5
+  slug: arcee-ai-body-create-organization-app-v1-orgs-post
+- name: Body_upload_avatar_app_v1_s3_avatar_upload_post
+  property_count: 1
+  slug: arcee-ai-body-upload-avatar-app-v1-s3-avatar-upload-post
+- name: Body_upload_chat_files_app_v1_chat_files__chat_id__post
+  property_count: 1
+  slug: arcee-ai-body-upload-chat-files-app-v1-chat-files-chat-id-post
+- name: Body_upload_files_app_v1_files__data_group_id__post
+  property_count: 1
+  slug: arcee-ai-body-upload-files-app-v1-files-data-group-id-post
+- name: Body_upload_model_logo_app_v1_s3_model__base_model_name__logo_upload_post
+  property_count: 1
+  slug: arcee-ai-body-upload-model-logo-app-v1-s3-model-base-model-name-logo-upload-post
+- name: Body_upload_org_logo_app_v1_s3_organization__org_id__logo_upload_post
+  property_count: 1
+  slug: arcee-ai-body-upload-org-logo-app-v1-s3-organization-org-id-logo-upload-post
+- name: Body_upload_signup_campaign_asset_app_v1_s3_signup_campaign__kind__upload_post
+  property_count: 1
+  slug: arcee-ai-body-upload-signup-campaign-asset-app-v1-s3-signup-campaign-kind-upload-post
+- name: ChatCompletionRequest
+  property_count: 37
+  slug: arcee-ai-chat-completion-request
+- name: ChatCreate
+  property_count: 5
+  slug: arcee-ai-chat-create
+- name: ChatInput
+  property_count: 7
+  slug: arcee-ai-chat-input
+- name: ChatListResponse
+  property_count: 4
+  slug: arcee-ai-chat-list-response
+- name: ChatMessageResponse
+  property_count: 8
+  slug: arcee-ai-chat-message-response
+- name: ChatModelsResponse
+  property_count: 2
+  slug: arcee-ai-chat-models-response
+- name: ChatResponse
+  property_count: 6
+  slug: arcee-ai-chat-response
+- name: CompactResponseRequest
+  property_count: 5
+  slug: arcee-ai-compact-response-request
+- name: ConnectedAppGrant
+  property_count: 11
+  slug: arcee-ai-connected-app-grant
+- name: ContactSupportSubmissionRequest
+  property_count: 2
+  slug: arcee-ai-contact-support-submission-request
+- name: ContactSupportSubmissionResponse
+  property_count: 3
+  slug: arcee-ai-contact-support-submission-response
+- name: CreateAccessProfileRequest
+  property_count: 4
+  slug: arcee-ai-create-access-profile-request
+- name: CreateAPIKeyRequest
+  property_count: 6
+  slug: arcee-ai-create-apikey-request
+- name: CreateChatWithMessageRequest
+  property_count: 14
+  slug: arcee-ai-create-chat-with-message-request
+- name: CreateDataGroupRequest
+  property_count: 3
+  slug: arcee-ai-create-data-group-request
+- name: CreateRateLimitProfileRequest
+  property_count: 12
+  slug: arcee-ai-create-rate-limit-profile-request
+- name: CreateSignupCampaignRequest
+  property_count: 19
+  slug: arcee-ai-create-signup-campaign-request
+- name: CreditsResponse
+  property_count: 1
+  slug: arcee-ai-credits-response
+- name: DailyUsageStatsResponse
+  property_count: 13
+  slug: arcee-ai-daily-usage-stats-response
+- name: DecisionsRequest
+  property_count: 7
+  slug: arcee-ai-decisions-request
+- name: DemoCreateChatRequest
+  property_count: 2
+  slug: arcee-ai-demo-create-chat-request
+- name: DemoStreamMessageRequest
+  property_count: 2
+  slug: arcee-ai-demo-stream-message-request
+- name: DevModeSummary
+  property_count: 9
+  slug: arcee-ai-dev-mode-summary
+- name: DevModeUserForDateItem
+  property_count: 10
+  slug: arcee-ai-dev-mode-user-for-date-item
+- name: DevSessionUpdateTitle
+  property_count: 1
+  slug: arcee-ai-dev-session-update-title
+- name: DeviceApproveResponse
+  property_count: 3
+  slug: arcee-ai-device-approve-response
+- name: DeviceCodeResponse
+  property_count: 6
+  slug: arcee-ai-device-code-response
+- name: DeviceInfoResponse
+  property_count: 4
+  slug: arcee-ai-device-info-response
+- name: DeviceRefreshResponse
+  property_count: 4
+  slug: arcee-ai-device-refresh-response
+- name: DeviceTokenSuccess
+  property_count: 7
+  slug: arcee-ai-device-token-success
+- name: FeatureRequestSubmissionRequest
+  property_count: 4
+  slug: arcee-ai-feature-request-submission-request
+- name: FeatureRequestSubmissionResponse
+  property_count: 3
+  slug: arcee-ai-feature-request-submission-response
+- name: FeedbackSubmissionRequest
+  property_count: 5
+  slug: arcee-ai-feedback-submission-request
+- name: FeedbackSubmissionResponse
+  property_count: 3
+  slug: arcee-ai-feedback-submission-response
+- name: FlagResponseRequest
+  property_count: 5
+  slug: arcee-ai-flag-response-request
+- name: FlaggedResponseEntry
+  property_count: 9
+  slug: arcee-ai-flagged-response-entry
+- name: GenerateTitleRequest
+  property_count: 2
+  slug: arcee-ai-generate-title-request
+- name: GenerateTitleResponse
+  property_count: 2
+  slug: arcee-ai-generate-title-response
+- name: GitHubEmailMismatchBannerHomeRequest
+  property_count: 1
+  slug: arcee-ai-git-hub-email-mismatch-banner-home-request
+- name: GitHubOAuthRequest
+  property_count: 5
+  slug: arcee-ai-git-hub-oauth-request
+- name: GoogleOAuthRequest
+  property_count: 5
+  slug: arcee-ai-google-oauth-request
+- name: LoginRequest
+  property_count: 3
+  slug: arcee-ai-login-request
+- name: ModelCreateRequest
+  property_count: 38
+  slug: arcee-ai-model-create-request
+- name: ModelProviderResponse
+  property_count: 10
+  slug: arcee-ai-model-provider-response
+- name: ModelResponse
+  property_count: 42
+  slug: arcee-ai-model-response
+- name: ModelUpdateRequest
+  property_count: 36
+  slug: arcee-ai-model-update-request
+- name: ModelsListResponse
+  property_count: 1
+  slug: arcee-ai-models-list-response
+- name: PaginatedAppRoleResponse
+  property_count: 7
+  slug: arcee-ai-paginated-app-role-response
+- name: PaginatedAWSMarketplaceBillingReviewsResponse
+  property_count: 7
+  slug: arcee-ai-paginated-awsmarketplace-billing-reviews-response
+- name: PaginatedAWSMarketplaceSubscriptionsResponse
+  property_count: 7
+  slug: arcee-ai-paginated-awsmarketplace-subscriptions-response
+- name: PaginatedFlaggedResponsesResponse
+  property_count: 7
+  slug: arcee-ai-paginated-flagged-responses-response
+- name: PaginatedOrgProfilesResponse
+  property_count: 7
+  slug: arcee-ai-paginated-org-profiles-response
+- name: PaginatedPartnersResponse
+  property_count: 7
+  slug: arcee-ai-paginated-partners-response
+- name: PaginatedWaitlistResponse
+  property_count: 7
+  slug: arcee-ai-paginated-waitlist-response
+- name: PartnerDetailResponse
+  property_count: 11
+  slug: arcee-ai-partner-detail-response
+- name: PasswordResetRequestModel
+  property_count: 3
+  slug: arcee-ai-password-reset-request-model
+- name: PromptResponse
+  property_count: 6
+  slug: arcee-ai-prompt-response
+- name: ProviderModelSyncResponse
+  property_count: 5
+  slug: arcee-ai-provider-model-sync-response
+- name: ProvisionRequest
+  property_count: 1
+  slug: arcee-ai-provision-request
+- name: RateLimitProfileResponse
+  property_count: 15
+  slug: arcee-ai-rate-limit-profile-response
+- name: ResponseCreateRequest
+  property_count: 26
+  slug: arcee-ai-response-create-request
+- name: ScheduleCreate
+  property_count: 6
+  slug: arcee-ai-schedule-create
+- name: ScheduleItem
+  property_count: 8
+  slug: arcee-ai-schedule-item
+- name: ScheduleUpdate
+  property_count: 6
+  slug: arcee-ai-schedule-update
+- name: SearchRequest
+  property_count: 2
+  slug: arcee-ai-search-request
+- name: SetOrgBillingDiscountRequest
+  property_count: 3
+  slug: arcee-ai-set-org-billing-discount-request
+- name: SignupCampaignAdmin
+  property_count: 23
+  slug: arcee-ai-signup-campaign-admin
+- name: SignupCampaignPublic
+  property_count: 10
+  slug: arcee-ai-signup-campaign-public
+- name: SignupRequest
+  property_count: 7
+  slug: arcee-ai-signup-request
+- name: SystemPromptCreate
+  property_count: 3
+  slug: arcee-ai-system-prompt-create
+- name: SystemPromptListResponse
+  property_count: 4
+  slug: arcee-ai-system-prompt-list-response
+- name: SystemPromptResponse
+  property_count: 6
+  slug: arcee-ai-system-prompt-response
+- name: SystemPromptUpdate
+  property_count: 3
+  slug: arcee-ai-system-prompt-update
+- name: TokenizerArtifactResponse
+  property_count: 8
+  slug: arcee-ai-tokenizer-artifact-response
+- name: TopUpRequest
+  property_count: 2
+  slug: arcee-ai-top-up-request
+- name: UsageSummaryResponse
+  property_count: 10
+  slug: arcee-ai-transactions-models-usage-summary-response
+- name: TriggerRunRequest
+  property_count: 7
+  slug: arcee-ai-trigger-run-request
+- name: UIRetentionAcknowledgementResponse
+  property_count: 3
+  slug: arcee-ai-uiretention-acknowledgement-response
+- name: UpdateAccessProfileRequest
+  property_count: 3
+  slug: arcee-ai-update-access-profile-request
+- name: UpdateAPIKeyRequest
+  property_count: 7
+  slug: arcee-ai-update-apikey-request
+- name: UpdateInvitedUserRequest
+  property_count: 5
+  slug: arcee-ai-update-invited-user-request
+- name: UpdateOrgProfilesRequest
+  property_count: 3
+  slug: arcee-ai-update-org-profiles-request
+- name: UpdateOrgRequest
+  property_count: 5
+  slug: arcee-ai-update-org-request
+- name: UpdateRateLimitProfileRequest
+  property_count: 12
+  slug: arcee-ai-update-rate-limit-profile-request
+- name: UpdateSignupCampaignRequest
+  property_count: 19
+  slug: arcee-ai-update-signup-campaign-request
+- name: UpdateTopUpRequest
+  property_count: 3
+  slug: arcee-ai-update-top-up-request
+- name: UsageStatsResponse
+  property_count: 12
+  slug: arcee-ai-usage-stats-response
+- name: UsageTimelineItem
+  property_count: 11
+  slug: arcee-ai-usage-timeline-item
+- name: UserAppRoleUpdateRequest
+  property_count: 2
+  slug: arcee-ai-user-app-role-update-request
+- name: UserUpdateRequest
+  property_count: 4
+  slug: arcee-ai-user-update-request
+- name: WaitlistEntryResponse
+  property_count: 6
+  slug: arcee-ai-waitlist-entry-response
+jsonld:
+- class_count: 120
+  name: Arcee Ai Context
+  property_count: 288
+  slug: arcee-ai-context
 layout: provider
 modified: '2026-09-16'
 name: Arcee AI
 nav: Providers
 network: true
-overview: 'Arcee AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Access Profiles API, AFM API, Analytics API, and 30 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, LLM, and Small Language Models.
+overview: 'Arcee AI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Access Profiles API, Analytics API, Arcee-Admin API, and 32 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, LLM, and Small Language Models.
 
 
-  The Arcee AI catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Arcee AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Arcee AI''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, support, and 22 more developer resources.'
+  Arcee AI''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, support, and 39 more developer resources.'
 plans:
 - name: Arcee AI Plans Pricing
   plan_count: 8
   slug: arcee-ai-plans-pricing
-random_paper: 5
+random_paper: 3
 rules:
 - authorship: generated
-  effective_rule_count: 89
+  effective_rule_count: 91
   extends:
   - spectral:oas
   name: Arcee AI API Rules
-  rule_count: 48
+  rule_count: 50
   severity_counts:
-    error: 30
+    error: 27
     hint: 0
-    info: 5
-    warn: 13
+    info: 4
+    warn: 19
   slug: arcee-ai-rules
 score:
-  band: developing
-  composite: 49.1
+  band: strong
+  composite: 62.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: 2.22
       facet: regulatory
       mean: 17.9
-      score: 13.6
+      score: 32.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -497,24 +947,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.5
+    base: 60.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.15
+    uncapped: 61.96
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 56.5
+    artifact_dirs: 43
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 12.2
   facets:
-    access_clarity: 59.6
-    contract_governance: 18.2
-    contract_quality: 47.3
-    developer_ergonomics: 66.1
-    discoverability: 73.2
-    operational_transparency: 31.0
+    access_clarity: 74.5
+    contract_governance: 22.0
+    contract_quality: 64.7
+    developer_ergonomics: 64.5
+    discoverability: 85.7
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -526,15 +976,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.1
+  previous_composite: 49.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 0.0
-      total: 62
+      marker_coverage: 91.4
+      total: 35
     mcp: first-party
     skills: derived
   regulatory:
@@ -542,10 +992,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 13.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 32.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -559,11 +1009,15 @@ security:
   name: Arcee AI Domain Security
   slug: arcee-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Arcee AI Vulnerability Disclosure
+  slug: arcee-ai-vulnerability-disclosure
+  summary_line: security.txt · contact published
 skill_count: 2
 skills:
-- name: Run a chat completion with an Arcee model
+- name: run-a-chat-completion-with-an-arcee-model
   slug: arcee-ai-chat-completion
-- name: Retrieval-augmented answering over an uploaded data group
+- name: retrieval-augmented-answering-over-an-uploaded-data-group
   slug: arcee-ai-rag-over-data-group
 slug: arcee-ai
 tags:

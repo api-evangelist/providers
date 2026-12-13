@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.1
-  scored_at: '2026-11-28'
+  score: 19.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://croviatrust.com
@@ -121,6 +123,10 @@ common:
   title: ''
   type: Website
   url: https://croviatrust.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/croviatrust/causari
 created: '2026-11-04'
 description: 'Crovia runs TACET: every hour, a public randomness beacon opens an epoch, Crovia fetches AI model cards, runs a published predicate, commits the results to a sparse Merkle map, signs the sheet and anchors it in Bitcoin. When a lab stays silent about training data, the silence becomes a proof anyone can verify offline. LACUNA certificates. EU AI Act Article 53 observatory. The platform provides transparent AI training-data disclosure through cryptographic verification.'
 image: https://croviatrust.com/og-card.png?v=20260919
@@ -134,10 +140,10 @@ name: Crovia
 nav: Providers
 network: true
 overview: 'Crovia is listed with 1 API on the [APIs.io](https://apis.io/) network: Trust Public API. Tagged areas include Artificial Intelligence, Transparency, Blockchain, Bitcoin, and Privacy.'
-random_paper: 0
+random_paper: 18
 score:
   band: emerging
-  composite: 19.8
+  composite: 21.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -146,9 +152,9 @@ score:
       mean: 15.1
       score: 10.9
       weight: 0.15
-    base: 20.47
+    base: 21.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.84
+    uncapped: 21.08
   coverage:
     artifact_dirs: 10
     catalog_earned: 37.0
@@ -156,12 +162,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 34.1
-    developer_ergonomics: 7.1
+    developer_ergonomics: 13.3
     discoverability: 86.7
     operational_transparency: 14.3
   needs_work:
@@ -184,8 +190,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

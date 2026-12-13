@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.2
-  scored_at: '2026-11-28'
+  score: 52.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -51,7 +53,7 @@ agentic_access:
   operation_count: 47
   slug: epidemic-sound-agentic-access
   summary_line: 47 operations · 14 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://partner-content-api.epidemicsound.com
   baseurl_source: declared
@@ -98,7 +100,7 @@ apis:
   description: These endpoints allows your application to get user specific information such as liked sounds.
   name: Epidemic Sound Users API
   slug: epidemic-sound-users-api
-artifact_total: 49
+artifact_total: 88
 collections:
 - collection_type: open
   name: Partner Content Assets API
@@ -131,6 +133,88 @@ collections:
   name: Partner Content Assets Users API
   slug: open-epidemic-sound-users-api
 common:
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.epidemicsound.com/policy/v2/privacy-policy/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.epidemicsound.com/docs/getting-started/
+- group: design
+  href: https://artifacts.apis.io/epidemic-sound/rules/epidemic-sound-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/epidemic-sound-rules.yml
+- group: design
+  href: https://artifacts.apis.io/epidemic-sound/json-ld/epidemic-sound-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/epidemic-sound-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/epidemic-sound/vocabulary/epidemic-sound-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/epidemic-sound-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/epidemic-sound/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/epidemic-sound/data-model/epidemic-sound-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/epidemic-sound-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/epidemic-sound/conventions/epidemic-sound-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/epidemic-sound-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/epidemic-sound/errors/epidemic-sound-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/epidemic-sound-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/epidemic-sound/conformance/epidemic-sound-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/epidemic-sound-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/epidemic-sound/llms/epidemic-sound-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/epidemic-sound-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/epidemic-sound/mcp/epidemic-sound-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/epidemic-sound-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/epidemic-sound/well-known/epidemic-sound-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/epidemic-sound-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/epidemic-sound/hosts/epidemic-sound-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/epidemic-sound-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/epidemic-sound/integrations/epidemic-sound-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/epidemic-sound-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/epidemic-sound/vendors/epidemic-sound-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/epidemic-sound-vendors.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://www.epidemicsound.com/login/?referrer=https%3A%2F%2Fwww.epidemicsound.com%2F
 - group: other
   href: https://artifacts.apis.io/epidemic-sound/capabilities/epidemic-sound-capability-edges.yml
   title: ''
@@ -151,11 +235,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/epidemic-sound-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/epidemic-sound/scopes/epidemic-sound-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/epidemic-sound-scopes.yml
 - group: company
   title: ''
   type: Website
@@ -180,14 +259,6 @@ common:
   title: ''
   type: Documentation
   url: https://developers.epidemicsound.com/docs/guides
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://developers.epidemicsound.com/docs/get-started
-- group: auth
-  title: ''
-  type: Authentication
-  url: https://developers.epidemicsound.com/docs/authentication
 - group: docs
   title: ''
   type: SwaggerUI
@@ -239,14 +310,6 @@ common:
   title: ''
   type: Contact
   url: https://www.epidemicsound.com/contact/
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.epidemicsound.com/terms/
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.epidemicsound.com/privacy-notice/
 - group: build
   title: ''
   type: GitHubOrganization
@@ -283,14 +346,14 @@ common:
   title: ''
   type: TikTok
   url: https://www.tiktok.com/@epidemicsound
-- group: other
-  title: ''
-  type: Apps
-  url: https://www.epidemicsound.com/apps/
-- group: company
-  title: ''
-  type: Partners
-  url: https://www.epidemicsound.com/business/partners/
+coverage:
+  checked: '2026-12-08'
+  detail: GraphQL endpoint https://api.epidemicsound.com/v1/graphql returns 401 Unauthorized, blocking contract discovery.
+  evidence:
+  - status: 401
+    url: https://api.epidemicsound.com/v1/graphql
+  reason: auth-required
+  state: gated
 created: '2026-05-25'
 description: Epidemic Sound is a Stockholm-based royalty-free music and sound effects licensing platform for video creators, businesses, and platforms. The catalog includes 55,000+ tracks across 390 genres, 250,000+ sound effects, stems and instrumental versions, all under an all-inclusive license that covers mechanical, sync, and public performance rights globally. The Partner Content API ("Epidemic Sound Connect") exposes the full catalog and Epidemic Sound's AI-powered soundtracking tools — Soundmatch (video-to-music recommendation), semantic search, similar-track and similar-section lookup, image-based matching, beat detection, HLS streaming previews, AI voiceover generation, and the new track-versions endpoint that adapts a recording to a target duration while preserving musical structure. An official Model Context Protocol (MCP) server (beta) makes the same catalog and tools available to AI agents at https://www.epidemicsound.com/a/mcp-service/mcp. Access to the Partner API is gated
   behind a partnership agreement; once signed, partner engineers receive credentials via the Developer Portal and authenticate using API Key, Partner Token, or Epidemic Sound Connect (OAuth 2.0).
@@ -325,6 +388,117 @@ finops:
   slug: epidemic-sound-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/epidemic-sound.png
+json_schemas:
+- name: AccessTokenResponse
+  property_count: 1
+  slug: epidemic-sound-access-token-response
+- name: AnalyticsReportRequest
+  property_count: 1
+  slug: epidemic-sound-analytics-report-request
+- name: AnalyticsReportResponse
+  property_count: 2
+  slug: epidemic-sound-analytics-report-response
+- name: CollectionPaginatedResponse
+  property_count: 7
+  slug: epidemic-sound-collection-paginated-response
+- name: CollectionsPaginatedResponse
+  property_count: 3
+  slug: epidemic-sound-collections-paginated-response
+- name: CreateSafelistingLicenseRequest
+  property_count: 2
+  slug: epidemic-sound-create-safelisting-license-request
+- name: DownloadResponse
+  property_count: 2
+  slug: epidemic-sound-download-response
+- name: GenreResponseWithChildren
+  property_count: 6
+  slug: epidemic-sound-genre-response-with-children
+- name: GenresWithImagesPaginatedResponse
+  property_count: 3
+  slug: epidemic-sound-genres-with-images-paginated-response
+- name: HighlightsResponse
+  property_count: 1
+  slug: epidemic-sound-highlights-response
+- name: HLSDownloadResponse
+  property_count: 2
+  slug: epidemic-sound-hlsdownload-response
+- name: MessageResponse
+  property_count: 2
+  slug: epidemic-sound-message-response
+- name: MoodsPaginatedResponseWithImages
+  property_count: 3
+  slug: epidemic-sound-moods-paginated-response-with-images
+- name: PaginatedSoundEffectsResponse
+  property_count: 3
+  slug: epidemic-sound-paginated-sound-effects-response
+- name: PartnerAudioDeleteResponse
+  property_count: 1
+  slug: epidemic-sound-partner-audio-delete-response
+- name: PartnerAudioResponse
+  property_count: 3
+  slug: epidemic-sound-partner-audio-response
+- name: PartnerTokenRequest
+  property_count: 2
+  slug: epidemic-sound-partner-token-request
+- name: SafelistingLicenseListResponse
+  property_count: 4
+  slug: epidemic-sound-safelisting-license-list-response
+- name: SafelistingLicenseResponse
+  property_count: 4
+  slug: epidemic-sound-safelisting-license-response
+- name: SoundEffectCategoriesResponse
+  property_count: 3
+  slug: epidemic-sound-sound-effect-categories-response
+- name: SoundEffectCategoryWithRelativesResponse
+  property_count: 5
+  slug: epidemic-sound-sound-effect-category-with-relatives-response
+- name: SoundEffectCollectionPaginatedResponse
+  property_count: 6
+  slug: epidemic-sound-sound-effect-collection-paginated-response
+- name: SoundEffectCollectionsPaginatedResponse
+  property_count: 3
+  slug: epidemic-sound-sound-effect-collections-paginated-response
+- name: TrackBeatsResponse
+  property_count: 1
+  slug: epidemic-sound-track-beats-response
+- name: TrackEditsJobRequest
+  property_count: 2
+  slug: epidemic-sound-track-edits-job-request
+- name: TrackEditsResponse
+  property_count: 4
+  slug: epidemic-sound-track-edits-response
+- name: TrackParametersResponse
+  property_count: 2
+  slug: epidemic-sound-track-parameters-response
+- name: TrackResponse
+  property_count: 15
+  slug: epidemic-sound-track-response
+- name: TrackSectionPaginatedResponse
+  property_count: 3
+  slug: epidemic-sound-track-section-paginated-response
+- name: TrackUsageRequest
+  property_count: 4
+  slug: epidemic-sound-track-usage-request
+- name: TracksResponse
+  property_count: 4
+  slug: epidemic-sound-tracks-response
+- name: UpdateSafelistingLicenseRequest
+  property_count: 1
+  slug: epidemic-sound-update-safelisting-license-request
+- name: UploadUserImageResponse
+  property_count: 2
+  slug: epidemic-sound-upload-user-image-response
+- name: UserInfo
+  property_count: 4
+  slug: epidemic-sound-user-info
+- name: UserTokenRequest
+  property_count: 1
+  slug: epidemic-sound-user-token-request
+jsonld:
+- class_count: 69
+  name: Epidemic Sound Context
+  property_count: 102
+  slug: epidemic-sound-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at www.epidemicsound.com over HTTP.
@@ -334,34 +508,34 @@ modified: '2026-09-16'
 name: Epidemic Sound
 nav: Providers
 network: true
-overview: 'Epidemic Sound publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Assets API, Authentication API, Beta API, and 6 more. Tagged areas include Music, Sound Effects, Royalty-Free Music, Audio, and Audio Licensing.
+overview: 'Epidemic Sound publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Assets API, Authentication API, Beta API, and 6 more. Tagged areas include Music, Sound Effects, Royalty-Free Music, Audio, and Audio Licensing.
 
 
-  The Epidemic Sound catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Epidemic Sound catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Epidemic Sound''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, engineering blog, YouTube channel, and 31 more developer resources.'
+  Epidemic Sound''s developer surface includes getting-started guide, authentication, developer portal, documentation, pricing, engineering blog, YouTube channel, and 41 more developer resources.'
 plans:
 - name: Epidemic Sound Plans Pricing
   plan_count: 5
   slug: epidemic-sound-plans-pricing
-random_paper: 0
+random_paper: 2
 rate_limits:
 - limit_count: 2
   name: Epidemic Sound Rate Limits
   slug: epidemic-sound-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 104
+  effective_rule_count: 106
   extends:
   - spectral:oas
   name: Epidemic Sound API Rules
-  rule_count: 63
+  rule_count: 65
   severity_counts:
-    error: 53
+    error: 50
     hint: 0
-    info: 1
-    warn: 9
+    info: 5
+    warn: 10
   slug: epidemic-sound-rules
 scopes:
 - name: Epidemic Sound Scopes
@@ -370,14 +544,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 39.8
+  composite: 42.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.09
+      contribution: 0.83
       facet: regulatory
       mean: 15.1
-      score: 15.7
+      score: 20.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -385,22 +559,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.46
+    base: 42.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.84
+    uncapped: 42.54
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 49.5
+    artifact_dirs: 36
+    catalog_earned: 70.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 65.5
+    catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.7
   facets:
-    access_clarity: 21.3
-    contract_governance: 13.6
-    contract_quality: 61.4
-    developer_ergonomics: 52.4
+    access_clarity: 31.9
+    contract_governance: 22.0
+    contract_quality: 74.9
+    developer_ergonomics: 29.7
     discoverability: 75.0
     operational_transparency: 9.5
   jurisdiction:
@@ -414,20 +588,22 @@ score:
   previous_composite: 39.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 77.8
       total: 9
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 20.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -442,6 +618,14 @@ security:
   name: Epidemic Sound Domain Security
   slug: epidemic-sound-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 3
+skills:
+- name: epidemic-sound-beta-track-version-workflow
+  slug: epidemic-sound-beta-track-version-workflow
+- name: epidemic-sound-report-usage
+  slug: epidemic-sound-report-usage
+- name: epidemic-sound-safelisting-manage-license
+  slug: epidemic-sound-safelisting-manage-license
 slug: epidemic-sound
 tags:
 - Music

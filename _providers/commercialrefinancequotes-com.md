@@ -37,6 +37,11 @@ apis:
   slug: commercialrefinancequotes-com-mcp-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/commercialrefinancequotes-com/capabilities/commercialrefinancequotes-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/commercialrefinancequotes-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/commercialrefinancequotes-com/agentic-access/commercialrefinancequotes-com-agentic-access.yml
   title: ''
@@ -192,12 +197,12 @@ overview: 'Commercial Refinance Quotes publishes 1 API contract, indexed on the 
   The Commercial Refinance Quotes catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Commercial Refinance Quotes'' developer surface includes authentication, support, and 27 more developer resources.'
+  Commercial Refinance Quotes'' developer surface includes authentication, support, and 28 more developer resources.'
 plans:
 - name: Commercial Refinance Quotes Plans Pricing
   plan_count: 0
   slug: commercialrefinancequotes-com-plans-pricing
-random_paper: 12
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Commercial Refinance Quotes Rate Limits

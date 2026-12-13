@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -325,7 +327,7 @@ plans:
 - name: Penn Medicine Plans Pricing
   plan_count: 3
   slug: penn-medicine-plans-pricing
-random_paper: 8
+random_paper: 20
 rate_limits:
 - limit_count: 3
   name: Penn Medicine Rate Limits
@@ -361,18 +363,18 @@ scopes:
   summary_line: 6 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 50.0
+  composite: 42.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.69
+      contribution: 2.18
       facet: regulatory
       mean: 12.1
-      score: 36.7
+      score: 26.6
       weight: 0.15
-    base: 46.35
+    base: 40.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.04
+    uncapped: 42.24
   coverage:
     artifact_dirs: 27
     catalog_earned: 64.0
@@ -380,12 +382,12 @@ score:
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -7.8
   facets:
-    access_clarity: 38.3
+    access_clarity: 14.9
     contract_governance: 27.3
     contract_quality: 69.6
-    developer_ergonomics: 44.0
+    developer_ergonomics: 36.0
     discoverability: 64.3
     operational_transparency: 21.4
   previous_composite: 50.0
@@ -401,10 +403,10 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 36.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 26.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

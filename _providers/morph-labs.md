@@ -12,13 +12,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.8
-  scored_at: '2026-11-28'
+  score: 28.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -144,6 +146,14 @@ common:
   title: ''
   type: FinOps
   url: finops/morph-labs-finops.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/morphllm/morph-claude-code-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://morphllm.com/.well-known/agent-skills/index.json
 created: '2026-06-20'
 description: Morph builds fast models that improve AI coding agents. Its OpenAI-compatible API serves the Apply (Fast Apply) model that deterministically merges LLM-generated code edits into source files at 10,500+ tokens/second, plus code embeddings and reranking. Morph Cloud adds Infinibranch microVM sandboxes that snapshot, branch, and restore entire VM states in under 250ms for agent workloads.
 finops:
@@ -166,12 +176,12 @@ overview: 'Morph publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Morph catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Morph''s developer surface includes pricing, authentication, documentation, and 10 more developer resources.'
+  Morph''s developer surface includes pricing, authentication, documentation, and 12 more developer resources.'
 plans:
 - name: Morph Plans Pricing
   plan_count: 21
   slug: morph-labs-plans-pricing
-random_paper: 25
+random_paper: 5
 rate_limits:
 - limit_count: 4
   name: Morph Rate Limits
@@ -191,7 +201,7 @@ rules:
   slug: morph-labs-rules
 score:
   band: thin
-  composite: 34.8
+  composite: 35.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -206,9 +216,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.93
+    base: 37.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.79
+    uncapped: 35.05
   coverage:
     artifact_dirs: 16
     catalog_earned: 56.5
@@ -216,12 +226,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 34.0
+    access_clarity: 29.8
     contract_governance: 13.6
     contract_quality: 54.7
-    developer_ergonomics: 29.8
+    developer_ergonomics: 35.3
     discoverability: 73.2
     operational_transparency: 11.9
   previous_composite: 34.8
@@ -238,8 +248,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

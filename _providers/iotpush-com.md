@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 17.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://iotpush.com
@@ -51,6 +53,11 @@ apis:
   slug: iotpush-com-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/iotpush-com/capabilities/iotpush-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/iotpush-com-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/iotpush-com/plans/iotpush-com-plans-pricing.yml
   title: ''
@@ -181,12 +188,12 @@ overview: 'iotPush is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The iotPush catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  iotPush''s developer surface includes pricing, documentation, and 16 more developer resources.'
+  iotPush''s developer surface includes pricing, documentation, and 17 more developer resources.'
 plans:
 - name: iotPush Plans Pricing
   plan_count: 3
   slug: iotpush-com-plans-pricing
-random_paper: 0
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -211,11 +218,11 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 33.06
+    base: 33.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.7
+    uncapped: 32.66
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
@@ -226,7 +233,7 @@ score:
     access_clarity: 61.7
     contract_governance: 35.6
     contract_quality: 28.9
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 73.2
     operational_transparency: 0.0
   previous_composite: 32.7
@@ -250,13 +257,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/iotpush-com/iotpush-com-2026-12-08T221201.png
 security:
 - kind: domain-security
   name: iotPush Domain Security

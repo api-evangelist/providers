@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-28'
+  score: 32.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 99
   human_in_the_loop: 5
@@ -815,7 +817,7 @@ apis:
     question: How do I add a user to a team with a role?
   phrasing_ops: 9
   slug: outsystems-teams-api
-artifact_total: 202
+artifact_total: 201
 asyncapis:
 - description: ''
   name: Outsystems Webhooks
@@ -1163,6 +1165,14 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/outsystems-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/outsystems/outsystems-mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/outsystems/outsystems11-mcp
 created: '2026-08-02'
 description: OutSystems is an enterprise low-code and AI-assisted application development platform company, founded in 2001 and headquartered in Boston, Massachusetts with engineering in Lisbon, Portugal. Its two product lines are OutSystems 11 (O11), the self-managed/PaaS platform, and OutSystems Developer Cloud (ODC), the cloud-native successor. ODC publishes a documented set of public REST APIs covering user and access management, portfolio, asset repository, asset and environment configurations, build operations, deployments, dependency and impact analysis, code quality, native mobile builds, external library generation, and subscription/entitlement usage. All ODC REST APIs authenticate with OAuth 2.0 client-credentials via a per-tenant OIDC discovery document, use offset/limit pagination, and are rate limited per API domain. OutSystems also ships a remote MCP server (early alpha) that exposes app inspection, the Mentor OML editing session, publishing, deployments, external libraries
   and environments to AI coding agents.
@@ -1508,12 +1518,12 @@ overview: 'OutSystems publishes 14 API contracts, indexed on the [APIs.io](https
   The OutSystems catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  OutSystems'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 43 more developer resources.'
+  OutSystems'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 45 more developer resources.'
 plans:
 - name: OutSystems Plans Pricing
   plan_count: 2
   slug: outsystems-plans-pricing
-random_paper: 18
+random_paper: 16
 rate_limits:
 - limit_count: 12
   name: OutSystems Rate Limits
@@ -1531,21 +1541,16 @@ rules:
     info: 1
     warn: 1
   slug: outsystems-rules
-scopes:
-- name: OutSystems Scopes
-  scope_count: 0
-  slug: outsystems-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 73.6
+  composite: 71.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.0
+      contribution: 3.33
       facet: regulatory
       mean: 15.1
-      score: 41.8
+      score: 37.3
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1553,9 +1558,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 69.17
+    base: 68.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.57
+    uncapped: 71.74
   coverage:
     artifact_dirs: 44
     catalog_earned: 85.8
@@ -1563,12 +1568,12 @@ score:
     catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.9
   facets:
-    access_clarity: 74.5
+    access_clarity: 68.1
     contract_governance: 22.0
     contract_quality: 69.3
-    developer_ergonomics: 75.6
+    developer_ergonomics: 76.2
     discoverability: 80.4
     operational_transparency: 85.7
   jurisdiction:
@@ -1594,9 +1599,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 37.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: served
+    cli: na
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.9
-  scored_at: '2026-11-28'
+  score: 59.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 55
   human_in_the_loop: 0
@@ -105,6 +107,11 @@ apis:
   slug: craigmbrown-com-verify-us-api
 artifact_total: 21
 common:
+- group: other
+  href: https://artifacts.apis.io/craigmbrown-com/capabilities/craigmbrown-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/craigmbrown-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/craigmbrown-com/agentic-access/craigmbrown-com-agentic-access.yml
   title: ''
@@ -315,6 +322,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/craigmbrown-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/craigmbrown/blindoracle-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/craigmbrown/blindoracle-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/craigmbrown/blindoracle-sdk
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://craigmbrown.com/.well-known/agent-skills/index.json
 created: '2026-11-04'
 description: Craig M. Brown is an independent AI systems architect and multi-agent platform developer who operates BlindOracle (craigmbrown.com), a security-audited AI agent marketplace and trust infrastructure for the agent economy. BlindOracle offers pay-per-call agent services settled over x402 in USDC on Base, ERC-8004 agent passports, fixed-price agent security audits with on-chain ProofOfAuditReport anchoring, HMAC-signed delegation proofs, a Python SDK, and machine-readable agent discovery manifests (agent card, MCP server card, llms.txt, OpenAPI).
 image: https://craigmbrown.com/images/og-craigmbrown.png
@@ -333,12 +356,12 @@ overview: 'Craig Brown (BlindOracle) publishes 1 API contract, indexed on the [A
   The Craig Brown (BlindOracle) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Craig Brown (BlindOracle)''s developer surface includes authentication, getting-started guide, pricing, engineering blog, and 41 more developer resources.'
+  Craig Brown (BlindOracle)''s developer surface includes authentication, getting-started guide, pricing, engineering blog, and 46 more developer resources.'
 plans:
 - name: Craig Brown (BlindOracle) Plans Pricing
   plan_count: 7
   slug: craigmbrown-com-plans-pricing
-random_paper: 9
+random_paper: 3
 rate_limits:
 - limit_count: 3
   name: Craig Brown (BlindOracle) Rate Limits
@@ -358,7 +381,7 @@ rules:
   slug: craigmbrown-com-rules
 score:
   band: strong
-  composite: 56.3
+  composite: 56.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -373,22 +396,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.78
+    base: 55.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.31
+    uncapped: 56.03
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 66.8
     catalog_earned_first_party: 24.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 66.0
     contract_governance: 22.0
     contract_quality: 53.1
-    developer_ergonomics: 61.3
+    developer_ergonomics: 59.9
     discoverability: 88.3
     operational_transparency: 42.9
   needs_work:
@@ -414,8 +437,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

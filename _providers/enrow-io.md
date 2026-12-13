@@ -14,12 +14,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.4
-  scored_at: '2026-11-28'
+  score: 40.4
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Enrow API provides endpoints for contact data lookup, email verification, and phone number retrieval. Documentation is at the Enrow docs site.
@@ -60,6 +63,11 @@ asyncapis:
   name: Enrow Io Webhooks
   slug: enrow-io-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/enrow-io/capabilities/enrow-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/enrow-io-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/enrow-io/rate-limits/enrow-io-rate-limits.yml
   title: ''
@@ -202,6 +210,14 @@ common:
   title: ''
   type: Website
   url: https://enrow.io/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.enrow.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.enrow.io/.well-known/skills/index.json
 coverage:
   checked: '2026-11-07'
   detail: Docs are rendered via JavaScript, preventing machine‑readable spec discovery.
@@ -248,12 +264,12 @@ overview: 'Enrow is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The Enrow catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Enrow''s developer surface includes authentication, support, changelog, engineering blog, API reference, pricing, getting-started guide, and 24 more developer resources.'
+  Enrow''s developer surface includes authentication, support, changelog, engineering blog, API reference, pricing, getting-started guide, and 27 more developer resources.'
 plans:
 - name: Enrow Plans Pricing
   plan_count: 3
   slug: enrow-io-plans-pricing
-random_paper: 10
+random_paper: 4
 rate_limits:
 - limit_count: 1
   name: Enrow Rate Limits
@@ -282,11 +298,11 @@ score:
       mean: 15.1
       score: 29.4
       weight: 0.15
-    base: 51.51
+    base: 51.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.66
+    uncapped: 53.72
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 77.8
     catalog_earned_first_party: 20.0
     catalog_gap: 37.3
@@ -297,7 +313,7 @@ score:
     access_clarity: 74.5
     contract_governance: 22.0
     contract_quality: 34.2
-    developer_ergonomics: 57.1
+    developer_ergonomics: 57.4
     discoverability: 75.0
     operational_transparency: 50.0
   needs_work:
@@ -321,8 +337,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

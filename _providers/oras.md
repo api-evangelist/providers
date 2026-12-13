@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Generic command-line registry client used to push and pull OCI artifacts to and from any OCI-compliant container registry.
@@ -128,7 +130,7 @@ plans:
 - name: ORAS Plans Pricing
   plan_count: 3
   slug: oras-plans-pricing
-random_paper: 21
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: ORAS Rate Limits
@@ -144,9 +146,9 @@ score:
       mean: 15.1
       score: 0.0
       weight: 0.15
-    base: 11.0
+    base: 10.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.73
+    uncapped: 8.65
   coverage:
     artifact_dirs: 9
     catalog_earned: 33.0
@@ -159,7 +161,7 @@ score:
     access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 48.3
     operational_transparency: 11.9
   previous_composite: 8.7
@@ -170,8 +172,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

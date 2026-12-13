@@ -26,7 +26,7 @@ name: TrialPay
 nav: Providers
 network: true
 overview: TrialPay is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Payments, Advertising, Monetization, and Offerwall.
-random_paper: 12
+random_paper: 2
 security:
 - kind: domain-security
   name: TrialPay Domain Security

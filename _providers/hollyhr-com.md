@@ -1,27 +1,25 @@
 ---
 access_model:
   confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
-  pricing: freemium
+  label: Enterprise
+  onboarding: unknown
+  pricing: enterprise
   public: false
   source:
   - plans
   - authentication
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.9
-  scored_at: '2026-11-28'
+  score: 54.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 1
@@ -125,12 +124,75 @@ apis:
   description: Read-only low-PII lookup catalogues.
   name: HollyHR Reference Data API
   slug: hollyhr-com-reference-data-api
-artifact_total: 29
+artifact_total: 35
 asyncapis:
 - description: ''
   name: Hollyhr Com Webhooks
   slug: hollyhr-com-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/hollyhr-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  href: https://artifacts.apis.io/hollyhr-com/well-known/hollyhr-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/hollyhr-com-security.txt
+- group: auth
+  href: https://artifacts.apis.io/hollyhr-com/well-known/hollyhr-com-sandbox-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/hollyhr-com-sandbox-security.txt
+- group: auth
+  href: https://artifacts.apis.io/hollyhr-com/well-known/hollyhr-com-developers-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/hollyhr-com-developers-security.txt
+- group: auth
+  href: https://artifacts.apis.io/hollyhr-com/well-known/hollyhr-com-app-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/hollyhr-com-app-security.txt
+- group: auth
+  href: https://artifacts.apis.io/hollyhr-com/well-known/hollyhr-com-api-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/hollyhr-com-api-security.txt
+- group: build
+  href: https://artifacts.apis.io/hollyhr-com/integrations/hollyhr-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/hollyhr-com-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/hollyhr-com/packages/hollyhr-com-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/hollyhr-com-packages.yml
+- group: build
+  href: https://artifacts.apis.io/hollyhr-com/packages/hollyhr-com-packages.yml
+  title: ''
+  type: Packages
+  url: packages/hollyhr-com-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://app.hollyhr.com/signup
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://www.hollyhr.com/roadmap
+- group: auth
+  href: https://artifacts.apis.io/hollyhr-com/security/hollyhr-com-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/hollyhr-com-vulnerability-disclosure.yml
+- group: other
+  href: https://artifacts.apis.io/hollyhr-com/capabilities/hollyhr-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/hollyhr-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/hollyhr-com/agentic-access/hollyhr-com-agentic-access.yml
   title: ''
@@ -279,7 +341,7 @@ common:
   type: Website
   url: https://www.hollyhr.com/
 created: '2026-11-11'
-description: HollyHR provides simple HR software for small UK teams, offering people records, holiday, sickness, document management and onboarding in one place. It is free for up to 10 active employees and targets small businesses seeking an easy-to-use HR solution.
+description: HollyHR provides simple HR software for small UK teams, offering people records, holiday, sickness, document management and onboarding in one place. It is free for up to 10 active employees and targets small businesses seeking an easy-to-use HR solution. The platform streamlines HR processes, supports compliance with UK employment regulations, and integrates with popular payroll and collaboration tools, delivering a unified experience for managing staff, time off, and HR documentation.
 image: https://www.hollyhr.com/opengraph-image-pwu6ef?81c03fdda780f781
 json_schemas:
 - name: GetWebhooksWebhookidHealthResponse
@@ -316,12 +378,12 @@ overview: 'HollyHR publishes 1 API contract, indexed on the [APIs.io](https://ap
   The HollyHR catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  HollyHR''s developer surface includes changelog, authentication, support, pricing, getting-started guide, documentation, API reference, and 25 more developer resources.'
+  HollyHR''s developer surface includes signup flow, changelog, authentication, support, pricing, getting-started guide, documentation, and 38 more developer resources.'
 plans:
 - name: HollyHR Plans Pricing
-  plan_count: 3
+  plan_count: 1
   slug: hollyhr-com-plans-pricing
-random_paper: 16
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: HollyHR Rate Limits
@@ -341,14 +403,14 @@ rules:
   slug: hollyhr-com-rules
 score:
   band: strong
-  composite: 60.8
+  composite: 65.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.59
+      contribution: 2.47
       facet: regulatory
       mean: 18.8
-      score: 29.4
+      score: 35.3
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -356,24 +418,24 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 57.17
+    base: 60.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.84
+    uncapped: 65.01
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 74.8
-    catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    artifact_dirs: 28
+    catalog_earned: 70.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.8
   facets:
-    access_clarity: 63.8
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 75.4
-    developer_ergonomics: 54.8
-    discoverability: 73.2
-    operational_transparency: 35.7
+    contract_quality: 81.0
+    developer_ergonomics: 62.2
+    discoverability: 83.9
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -388,28 +450,30 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 60.8
+  previous_composite: 62.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 14
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 27.8
+screenshot: https://apis.io/screenshots/hollyhr-com/hollyhr-com-2026-12-08T214847.png
 security:
 - kind: authentication
   name: HollyHR Authentication
@@ -419,10 +483,26 @@ security:
   name: HollyHR Domain Security
   slug: hollyhr-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: HollyHR Vulnerability Disclosure
+  slug: hollyhr-com-vulnerability-disclosure
+  summary_line: security.txt · contact published
 - kind: trust-center
   name: HollyHR Trust Center
   slug: hollyhr-com-trust-center
   summary_line: GDPR
+skill_count: 5
+skills:
+- name: hollyhr-com-create-and-fetch-person
+  slug: hollyhr-com-create-and-fetch-person
+- name: hollyhr-com-create-and-test-webhook
+  slug: hollyhr-com-create-and-test-webhook
+- name: hollyhr-com-create-employer
+  slug: hollyhr-com-create-employer
+- name: hollyhr-com-create-org-unit
+  slug: hollyhr-com-create-org-unit
+- name: hollyhr-com-working-patterns-create-and-retrieve
+  slug: hollyhr-com-working-patterns-create-and-retrieve
 slug: hollyhr-com
 tags:
 - Human Resources

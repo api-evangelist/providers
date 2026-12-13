@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 65.6
-  scored_at: '2026-11-28'
+  score: 68.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 43
   human_in_the_loop: 2
@@ -232,6 +234,11 @@ asyncapis:
   name: Laso Finance Webhooks
   slug: laso-finance-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/laso-finance/capabilities/laso-finance-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/laso-finance-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/laso-finance/agentic-access/laso-finance-agentic-access.yml
   title: ''
@@ -395,6 +402,22 @@ common:
   title: ''
   type: GettingStarted
   url: https://laso.finance/agent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://laso.finance/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://laso.finance/.well-known/skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.laso.finance/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.laso.finance/.well-known/skills/index.json
 created: '2026-11-14'
 description: Laso Finance provides crypto‑backed prepaid cards, gift cards, and direct‑debit transfers, allowing users to spend stablecoins like USDC, USDT, and DAI instantly. The platform supports card issuance in the US and internationally, offers a wide range of brand gift cards, and integrates with payment networks such as Visa and Mastercard. It also enables AI agents to manage payments via its x402 API, supporting push‑to‑card, Venmo, PayPal, and bank payouts. Laso Finance emphasizes privacy, requiring no bank account or credit check, and is FinCEN‑registered.
 image: https://laso.finance/laso-unfurl.png
@@ -433,8 +456,8 @@ overview: 'Laso Finance publishes 1 API contract, indexed on the [APIs.io](https
   The Laso Finance catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Laso Finance''s developer surface includes changelog, authentication, support, documentation, API reference, pricing, getting-started guide, and 28 more developer resources.'
-random_paper: 4
+  Laso Finance''s developer surface includes changelog, authentication, support, documentation, API reference, pricing, getting-started guide, and 33 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -450,7 +473,7 @@ rules:
   slug: laso-finance-rules
 score:
   band: developing
-  composite: 51.1
+  composite: 49.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -465,22 +488,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.53
+    base: 49.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.06
+    uncapped: 49.88
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 28
     catalog_earned: 59.2
     catalog_earned_first_party: 0.0
     catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.2
   facets:
     access_clarity: 25.5
     contract_governance: 22.0
     contract_quality: 72.6
-    developer_ergonomics: 56.5
+    developer_ergonomics: 50.6
     discoverability: 83.9
     operational_transparency: 38.1
   needs_work:
@@ -506,12 +529,13 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/laso-finance/laso-finance-2026-12-08T223946.png
 security:
 - kind: authentication
   name: Laso Finance Authentication

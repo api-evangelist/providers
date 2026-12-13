@@ -19,15 +19,16 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: documented
     error_semantics: verified
     event_surface_described: false
     idempotency: false
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.5
-  scored_at: '2026-11-28'
+  score: 46.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 192
   human_in_the_loop: 9
@@ -652,6 +654,30 @@ common:
   title: ''
   type: Attestations
   url: compliance/keboola-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/keboola/crm-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/keboola/ai-kit
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/keboola/agnes-infra-template
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/keboola/agnes-demo-marketplace
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.keboola.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://keboola.com/.well-known/agent-skills/index.json
 created: '2026-06-13'
 description: Keboola is a data operations platform providing a comprehensive REST API for managing data pipelines, storage buckets, transformations, configurations, orchestrations, and component jobs. The platform enables teams to build, automate, and scale data workflows across multiple cloud backends including Snowflake, BigQuery, and DuckDB, with support for 700+ data connectors.
 examples:
@@ -1849,7 +1875,7 @@ overview: 'Keboola publishes 14 API contracts, indexed on the [APIs.io](https://
   The Keboola catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Keboola''s developer surface includes authentication, documentation, engineering blog, pricing, CLI, and 19 more developer resources.'
+  Keboola''s developer surface includes authentication, documentation, engineering blog, pricing, CLI, and 25 more developer resources.'
 plans:
 - name: Keboola Plans Pricing
   plan_count: 2
@@ -1873,7 +1899,7 @@ rules:
   slug: keboola-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 45.3
+  composite: 45.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1888,9 +1914,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 43.03
+    base: 43.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.29
+    uncapped: 45.88
   coverage:
     artifact_dirs: 27
     catalog_earned: 62.3
@@ -1898,22 +1924,22 @@ score:
     catalog_gap: 52.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
     access_clarity: 42.6
     contract_governance: 9.8
-    contract_quality: 59.2
-    developer_ergonomics: 31.0
+    contract_quality: 59.0
+    developer_ergonomics: 38.8
     discoverability: 80.0
-    operational_transparency: 33.3
+    operational_transparency: 26.2
   previous_composite: 45.3
   provenance:
     agentic_access: derived
     contracts:
-      callable: 92.1
+      callable: 87.8
       derived: 0
       marker_coverage: 0.0
-      total: 79
+      total: 49
     mcp: first-party
   regulatory:
     applies: true
@@ -1921,8 +1947,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

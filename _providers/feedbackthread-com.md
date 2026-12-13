@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.feedbackthread.com
@@ -55,6 +57,11 @@ asyncapis:
   name: Feedbackthread Com Webhooks
   slug: feedbackthread-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/feedbackthread-com/capabilities/feedbackthread-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/feedbackthread-com-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/feedbackthread-com/rules/feedbackthread-com-rules.yml
   title: ''
@@ -190,8 +197,8 @@ overview: 'FeedbackThread is listed with 1 API on the [APIs.io](https://apis.io/
   The FeedbackThread catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  FeedbackThread''s developer surface includes authentication, documentation, and 15 more developer resources.'
-random_paper: 7
+  FeedbackThread''s developer surface includes authentication, documentation, and 16 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -207,7 +214,7 @@ rules:
   slug: feedbackthread-com-rules
 score:
   band: thin
-  composite: 26.4
+  composite: 26.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -216,22 +223,22 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 25.9
+    base: 25.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.43
+    uncapped: 26.33
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 32.2
-    developer_ergonomics: 21.4
+    developer_ergonomics: 20.9
     discoverability: 66.1
     operational_transparency: 7.1
   needs_work:
@@ -255,8 +262,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

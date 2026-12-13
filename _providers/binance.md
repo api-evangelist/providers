@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,18 +35,19 @@ agent_readiness:
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: documented
+    reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-28'
+  score: 32.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 63
   human_in_the_loop: 0
@@ -53,7 +55,7 @@ agentic_access:
   operation_count: 180
   slug: binance-agentic-access
   summary_line: 180 operations · 63 acting
-api_count: 19
+api_count: 20
 apis:
 - baseURL: wss://ws-api.binance.com
   baseurl_source: declared
@@ -65,37 +67,6 @@ apis:
   description: 'Binance Spot WebSocket Streams deliver real-time market data updates via persistent WebSocket connections. Developers can subscribe to individual symbol ticker streams, aggregate trade streams, kline '
   name: Binance Spot WebSocket Streams
   slug: spot-websocket-streams
-- baseURL: https://dapi.binance.com
-  baseurl_source: contract
-  description: Account endpoints for COIN-M futures positions and balances.
-  name: Binance Account API
-  phrasing_intents:
-  - id: getAccountInfo
-    intent: Get COIN-M futures account info
-    question: What are my current COIN-M futures account balances and margin level?
-  - id: getBalance
-    intent: Get COIN-M futures account balance
-    question: How much money is in my COIN-M futures account?
-  - id: getPositionRisk
-    intent: Get COIN-M futures position risk
-    question: What is my unrealized PnL and margin used on COIN-M futures positions?
-  - id: changeLeverage
-    intent: Change COIN-M futures leverage
-    question: How do I increase my leverage on a COIN-M futures contract?
-  - id: getPosition
-    intent: Get options position information
-    question: What are my current options positions and PnL?
-  - id: getEapiV1Account
-    intent: Get options account information
-    question: What is my current options account balance and margin level?
-  - id: getMarginAccountInfo
-    intent: Get cross margin account details
-    question: What are the balances and margin level of my cross margin account?
-  - id: marginTransfer
-    intent: Transfer between spot and cross margin
-    question: How do I move funds from my spot account into cross margin?
-  phrasing_ops: 24
-  slug: binance-account-api
 - baseURL: https://api.binance.com
   baseurl_source: declared
   description: Asset balance and information endpoints.
@@ -319,37 +290,6 @@ apis:
     question: How do I invest in a locked Simple Earn product?
   phrasing_ops: 2
   slug: binance-locked-products-api
-- baseURL: https://dapi.binance.com
-  baseurl_source: contract
-  description: Public market data endpoints for COIN-M futures.
-  name: Binance Market Data API
-  phrasing_intents:
-  - id: testConnectivity
-    intent: Test COIN-M futures API connectivity
-    question: Is the COIN-M futures API up and responding?
-  - id: getServerTime
-    intent: Get the COIN-M futures server time
-    question: What is the current server time on the COIN-M futures API?
-  - id: getExchangeInfo
-    intent: Get COIN-M futures trading rules and symbols
-    question: What trading rules apply to COIN-M futures?
-  - id: getOrderBook
-    intent: Get the COIN-M futures order book
-    question: What are the current bids and asks for a COIN-M futures contract?
-  - id: getRecentTrades
-    intent: Get recent COIN-M futures trades
-    question: What trades have happened on a COIN-M futures contract recently?
-  - id: getKlines
-    intent: Get COIN-M futures candlestick data
-    question: Can I get candlestick data for a COIN-M futures contract?
-  - id: getMarkPrice
-    intent: Get COIN-M futures mark price and funding rate
-    question: What is the mark price and funding rate for a COIN-M futures contract?
-  - id: getFundingRateHistory
-    intent: Get COIN-M futures funding rate history
-    question: What has the funding rate been for a COIN-M futures contract over time?
-  phrasing_ops: 41
-  slug: binance-market-data-api
 - baseURL: https://api.binance.com
   baseurl_source: declared
   description: Mining algorithms, coin info, worker stats, and earnings endpoints.
@@ -481,8 +421,183 @@ apis:
     question: Is margin trading enabled on a particular sub-account?
   phrasing_ops: 3
   slug: binance-sub-account-management-api
+- baseURL: https://api.binance.com
+  baseurl_source: declared
+  description: Withdrawal endpoints for initiating and tracking withdrawals.
+  name: Binance Withdrawals API
+  phrasing_intents:
+  - id: withdraw
+    intent: Withdraw cryptocurrency
+    question: How do I withdraw crypto from my Binance wallet?
+  - id: getWithdrawHistory
+    intent: Check withdrawal history
+    question: Has my withdrawal been approved yet?
+  phrasing_ops: 2
+  slug: binance-withdrawals-api
+- baseURL: https://api.binance.com
+  baseurl_source: declared
+  description: Binance Leveraged Tokens Endpoints
+  name: Binance BLVT API
+  slug: binance-blvt-api
+- baseURL: https://api.binance.com
+  baseurl_source: declared
+  description: Consumer-To-Consumer Endpoints
+  name: Binance C2C API
+  slug: binance-c2c-api
+- baseURL: https://api.binance.com
+  baseurl_source: declared
+  description: Crypto Loans Endpoints
+  name: Binance Crypto Loans API
+  slug: binance-crypto-loans-api
+- baseURL: https://api.binance.com
+  baseurl_source: declared
+  description: The Dual Investment API from Binance, for dual investment.
+  name: Binance Dual Investment API
+  slug: binance-dual-investment-api
+- baseURL: https://api.binance.com
+  baseurl_source: declared
+  description: Futures Endpoints
+  name: Binance Futures API
+  slug: binance-futures-api
+- baseURL: https://api.binance.com
+  baseurl_source: declared
+  description: Isolated User Data Stream
+  name: Binance Isolated Margin Stream API
+  slug: binance-isolated-margin-stream-api
+- baseURL: https://api.binance.com
+  baseurl_source: declared
+  description: Margin Account/Trade
+  name: Binance Margin API
+  slug: binance-margin-api
+- baseURL: https://api.binance.com
+  baseurl_source: declared
+  description: Margin User Data Stream
+  name: Binance Margin Stream API
+  slug: binance-margin-stream-api
+- baseURL: https://api.binance.com
+  baseurl_source: declared
+  description: Market Data
+  name: Binance Market API
+  slug: binance-market-api
+- baseURL: https://api.binance.com
+  baseurl_source: declared
+  description: Pay Endpoints
+  name: Binance Pay API
+  slug: binance-pay-api
+- baseURL: https://api.binance.com
+  baseurl_source: declared
+  description: Portfolio Margin Endpoints
+  name: Binance Portfolio Margin API
+  slug: binance-portfolio-margin-api
+- baseURL: https://api.binance.com
+  baseurl_source: declared
+  description: Rebate Endpoints
+  name: Binance Rebate API
+  slug: binance-rebate-api
+- baseURL: https://api.binance.com
+  baseurl_source: declared
+  description: Savings Endpoints
+  name: Binance Savings API
+  slug: binance-savings-api
+- baseURL: https://api.binance.com
+  baseurl_source: declared
+  description: Simple Earn Endpoints
+  name: Binance Simple Earn API
+  slug: binance-simple-earn-api
+- baseURL: https://api.binance.com
+  baseurl_source: declared
+  description: The Staking API from Binance, for staking.
+  name: Binance Staking API
+  slug: binance-staking-api
+- baseURL: https://api.binance.com
+  baseurl_source: declared
+  description: User Data Stream
+  name: Binance Stream API
+  slug: binance-stream-api
+- baseURL: https://api.binance.com
+  baseurl_source: declared
+  description: Sub-account Endpoints
+  name: Binance Sub Account API
+  slug: binance-sub-account-api
+- baseURL: https://api.binance.com
+  baseurl_source: declared
+  description: Account/Trade
+  name: Binance Trade API
+  slug: binance-trade-api
+- baseURL: https://api.binance.com
+  baseurl_source: declared
+  description: VIP Loans Endpoints
+  name: Binance VIP Loans API
+  slug: binance-vip-loans-api
+- baseURL: https://api.binance.com
+  baseurl_source: declared
+  description: Wallet Endpoints
+  name: Binance Wallet API
+  slug: binance-wallet-api
 - baseURL: https://dapi.binance.com
-  baseurl_source: contract
+  baseurl_source: declared
+  description: Account endpoints for COIN-M futures positions and balances.
+  name: Binance Account API
+  phrasing_intents:
+  - id: getAccountInfo
+    intent: Get COIN-M futures account info
+    question: What are my current COIN-M futures account balances and margin level?
+  - id: getBalance
+    intent: Get COIN-M futures account balance
+    question: How much money is in my COIN-M futures account?
+  - id: getPositionRisk
+    intent: Get COIN-M futures position risk
+    question: What is my unrealized PnL and margin used on COIN-M futures positions?
+  - id: changeLeverage
+    intent: Change COIN-M futures leverage
+    question: How do I increase my leverage on a COIN-M futures contract?
+  - id: getPosition
+    intent: Get options position information
+    question: What are my current options positions and PnL?
+  - id: getAccountInfo
+    intent: Get options account information
+    question: What is my current options account balance and margin level?
+  - id: getMarginAccountInfo
+    intent: Get cross margin account details
+    question: What are the balances and margin level of my cross margin account?
+  - id: marginTransfer
+    intent: Transfer between spot and cross margin
+    question: How do I move funds from my spot account into cross margin?
+  phrasing_ops: 24
+  slug: binance-account-api
+- baseURL: https://dapi.binance.com
+  baseurl_source: declared
+  description: Public market data endpoints for COIN-M futures.
+  name: Binance Market Data API
+  phrasing_intents:
+  - id: testConnectivity
+    intent: Test COIN-M futures API connectivity
+    question: Is the COIN-M futures API up and responding?
+  - id: getServerTime
+    intent: Get the COIN-M futures server time
+    question: What is the current server time on the COIN-M futures API?
+  - id: getExchangeInfo
+    intent: Get COIN-M futures trading rules and symbols
+    question: What trading rules apply to COIN-M futures?
+  - id: getOrderBook
+    intent: Get the COIN-M futures order book
+    question: What are the current bids and asks for a COIN-M futures contract?
+  - id: getRecentTrades
+    intent: Get recent COIN-M futures trades
+    question: What trades have happened on a COIN-M futures contract recently?
+  - id: getKlines
+    intent: Get COIN-M futures candlestick data
+    question: Can I get candlestick data for a COIN-M futures contract?
+  - id: getMarkPrice
+    intent: Get COIN-M futures mark price and funding rate
+    question: What is the mark price and funding rate for a COIN-M futures contract?
+  - id: getFundingRateHistory
+    intent: Get COIN-M futures funding rate history
+    question: What has the funding rate been for a COIN-M futures contract over time?
+  phrasing_ops: 41
+  slug: binance-market-data-api
+- baseURL: https://dapi.binance.com
+  baseurl_source: declared
   description: Trading endpoints for COIN-M futures orders.
   name: Binance Trading API
   phrasing_intents:
@@ -498,22 +613,22 @@ apis:
   - id: getOpenOrders
     intent: List open COIN-M futures orders
     question: Which futures positions am I still open on?
-  - id: postEapiV1Order
+  - id: createOrder
     intent: Place an options order
     question: How do I buy or sell an option contract?
-  - id: getEapiV1Order
+  - id: getOrder
     intent: Check an options order
     question: Has my options order been filled?
-  - id: deleteEapiV1Order
+  - id: cancelOrder
     intent: Cancel an options order
     question: Can I cancel an options order before it fills?
-  - id: getEapiV1OpenOrders
+  - id: getOpenOrders
     intent: List open options orders
     question: Which options positions am I still open on?
   phrasing_ops: 29
   slug: binance-trading-api
 - baseURL: https://dapi.binance.com
-  baseurl_source: contract
+  baseurl_source: declared
   description: User data stream listen key management for COIN-M futures.
   name: Binance User Data Stream API
   phrasing_intents:
@@ -526,37 +641,24 @@ apis:
   - id: closeListenKey
     intent: Close a COIN-M futures user data stream
     question: How do I close my COIN-M futures user data stream?
-  - id: postEapiV1ListenKey
+  - id: createListenKey
     intent: Start an options user data stream
     question: How do I start a user data stream for options?
-  - id: putEapiV1ListenKey
+  - id: keepAliveListenKey
     intent: Keep an options user data stream alive
     question: How do I keep my options user data stream alive?
-  - id: deleteEapiV1ListenKey
+  - id: closeListenKey
     intent: Close an options user data stream
     question: How do I close my options user data stream?
-  - id: postPapiV1ListenKey
+  - id: createListenKey
     intent: Start a portfolio margin user data stream
     question: How do I start a user data stream for portfolio margin?
-  - id: putPapiV1ListenKey
+  - id: keepAliveListenKey
     intent: Keep a portfolio margin user data stream alive
     question: How do I keep my portfolio margin user data stream alive?
   phrasing_ops: 15
   slug: binance-user-data-stream-api
-- baseURL: https://api.binance.com
-  baseurl_source: declared
-  description: Withdrawal endpoints for initiating and tracking withdrawals.
-  name: Binance Withdrawals API
-  phrasing_intents:
-  - id: withdraw
-    intent: Withdraw cryptocurrency
-    question: How do I withdraw crypto from my Binance wallet?
-  - id: getWithdrawHistory
-    intent: Check withdrawal history
-    question: Has my withdrawal been approved yet?
-  phrasing_ops: 2
-  slug: binance-withdrawals-api
-artifact_total: 146
+artifact_total: 181
 asyncapis:
 - description: 'Binance Pay sends webhook notifications to merchants for real-time payment status updates. When a customer completes a payment or a refund is processed, Binance Pay sends an HTTPS POST request to the '
   name: Binance Pay Webhooks
@@ -701,6 +803,106 @@ collections:
   name: Binance Algo Trading Account Withdrawals API
   slug: open-binance-withdrawals-api
 common:
+- group: design
+  href: https://artifacts.apis.io/binance/rules/binance-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/binance-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/binance/rules/binance-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/binance-rules.yml
+- group: design
+  href: https://artifacts.apis.io/binance/rules/binance-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/binance-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/binance/rules/binance-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/binance-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/binance/json-ld/binance-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/binance-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/binance/vocabulary/binance-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/binance-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/binance/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/binance/asyncapi/binance-pay-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/binance-pay-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/binance/data-model/binance-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/binance-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/binance/security/binance-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/binance-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/binance/errors/binance-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/binance-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/binance/conformance/binance-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/binance-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/binance/overlays/binance-account-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/binance-account-api-phrasing-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/binance/well-known/binance-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/binance-security.txt
+- group: agent
+  href: https://artifacts.apis.io/binance/well-known/binance-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/binance-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/binance/hosts/binance-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/binance-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/binance/integrations/binance-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/binance-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/binance/vendors/binance-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/binance-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/binance/packages/binance-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/binance-packages.yml
+- group: build
+  href: https://artifacts.apis.io/binance/packages/binance-packages.yml
+  title: ''
+  type: Packages
+  url: packages/binance-packages.yml
 - group: other
   href: https://artifacts.apis.io/binance/capabilities/binance-capability-edges.yml
   title: ''
@@ -765,14 +967,6 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/binance
-- group: design
-  title: ''
-  type: SpectralRules
-  url: https://raw.githubusercontent.com/api-evangelist/binance/refs/heads/main/rules/binance-spectral-rules.yml
-- group: design
-  title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/binance/refs/heads/main/vocabulary/binance-vocabulary.yaml
 - group: agent
   title: ''
   type: AgentSkills
@@ -822,7 +1016,13 @@ json_schemas:
   slug: binance-account
 - name: AccountTrade
   property_count: 13
+  slug: binance-account-trade
+- name: AccountTrade
+  property_count: 13
   slug: binance-accounttrade
+- name: AggTrade
+  property_count: 8
+  slug: binance-agg-trade
 - name: AggTrade
   property_count: 8
   slug: binance-aggtrade
@@ -834,16 +1034,40 @@ json_schemas:
   slug: binance-bookticker
 - name: CancelOrderResponse
   property_count: 15
+  slug: binance-cancel-order-response
+- name: CancelOrderResponse
+  property_count: 15
   slug: binance-cancelorderresponse
 - name: Error
   property_count: 2
   slug: binance-error
 - name: ExchangeInfo
   property_count: 5
+  slug: binance-exchange-info
+- name: ExchangeInfo
+  property_count: 5
   slug: binance-exchangeinfo
 - name: Fill
   property_count: 5
   slug: binance-fill
+- name: FuturesAccount
+  property_count: 19
+  slug: binance-futures-account
+- name: FuturesBalance
+  property_count: 9
+  slug: binance-futures-balance
+- name: FuturesOrderResponse
+  property_count: 23
+  slug: binance-futures-order-response
+- name: FuturesOrder
+  property_count: 23
+  slug: binance-futures-order
+- name: FuturesSymbol
+  property_count: 17
+  slug: binance-futures-symbol
+- name: FuturesTicker24hr
+  property_count: 16
+  slug: binance-futures-ticker24hr
 - name: FuturesAccount
   property_count: 19
   slug: binance-futuresaccount
@@ -867,10 +1091,19 @@ json_schemas:
   slug: binance-futurestrade
 - name: MarkPrice
   property_count: 8
+  slug: binance-mark-price
+- name: MarkPrice
+  property_count: 8
   slug: binance-markprice
 - name: OcoOrderResponse
   property_count: 9
+  slug: binance-oco-order-response
+- name: OcoOrderResponse
+  property_count: 9
   slug: binance-ocoorderresponse
+- name: OrderResponse
+  property_count: 16
+  slug: binance-order-response
 - name: Binance Order
   property_count: 27
   slug: binance-order
@@ -880,6 +1113,9 @@ json_schemas:
 - name: OrderResponse
   property_count: 16
   slug: binance-orderresponse
+- name: PositionRisk
+  property_count: 16
+  slug: binance-position-risk
 - name: PositionRisk
   property_count: 16
   slug: binance-positionrisk
@@ -912,18 +1148,18 @@ modified: '2026-09-16'
 name: Binance
 nav: Providers
 network: true
-overview: 'Binance publishes 19 API contracts, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Spot WebSocket API, Spot WebSocket Streams, Account API, and 25 more. Tagged areas include Cryptocurrency, Exchange, Trading, Blockchain, and Finance.
+overview: 'Binance publishes 20 API contracts, indexed on the [APIs.io](https://apis.io/) network as 48 APIs, including Spot WebSocket API, Spot WebSocket Streams, Assets API, and 45 more. Tagged areas include Cryptocurrency, Exchange, Trading, Blockchain, and Finance.
 
 
-  The Binance catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Binance catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  Binance''s developer surface includes authentication, developer portal, documentation, getting-started guide, and 13 more developer resources.'
+  Binance''s developer surface includes authentication, developer portal, documentation, getting-started guide, and 31 more developer resources.'
 plans:
 - name: Binance Plans Pricing
   plan_count: 4
   slug: binance-plans-pricing
-random_paper: 18
+random_paper: 20
 rate_limits:
 - limit_count: 4
   name: Binance Rate Limits
@@ -953,6 +1189,18 @@ rules:
     warn: 3
   slug: binance-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Binance API Rules
+  rule_count: 63
+  severity_counts:
+    error: 47
+    hint: 0
+    info: 1
+    warn: 15
+  slug: binance-rules
+- authorship: generated
   effective_rule_count: 71
   extends:
   - spectral:oas
@@ -966,7 +1214,7 @@ rules:
   slug: binance-spectral-rules
 score:
   band: developing
-  composite: 39.3
+  composite: 41.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -981,24 +1229,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 39.04
+    base: 41.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.28
+    uncapped: 41.55
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 60.0
+    artifact_dirs: 31
+    catalog_earned: 60.9
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.0
+    catalog_gap: 54.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.3
   facets:
     access_clarity: 6.4
-    contract_governance: 27.3
-    contract_quality: 58.8
-    developer_ergonomics: 49.3
-    discoverability: 71.4
-    operational_transparency: 21.4
+    contract_governance: 18.2
+    contract_quality: 63.2
+    developer_ergonomics: 50.6
+    discoverability: 82.1
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -1008,19 +1256,22 @@ score:
   previous_composite: 39.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 26
+      total: 46
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 26.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

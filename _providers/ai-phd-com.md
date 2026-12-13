@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API documentation is not publicly machine‑readable; the provider offers courses via website.
@@ -149,7 +151,7 @@ overview: 'AI PhD is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   AI PhD''s developer surface includes changelog and 16 more developer resources.'
-random_paper: 17
+random_paper: 3
 score:
   band: emerging
   composite: 17.3
@@ -165,7 +167,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 17.33
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -194,13 +196,14 @@ score:
     regime: Education & Research
     regime_id: education
     score: 23.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/ai-phd-com/ai-phd-com-2026-12-08T092014.png
 security:
 - kind: domain-security
   name: AI PhD Domain Security

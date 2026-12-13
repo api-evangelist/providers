@@ -12,19 +12,20 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.3
-  scored_at: '2026-11-28'
+  score: 28.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -77,7 +79,7 @@ apis:
   description: Store location and search operations
   name: Starbucks Stores API
   slug: starbucks-stores-api
-artifact_total: 29
+artifact_total: 37
 collections:
 - collection_type: open
   name: Starbucks Loyalty API
@@ -98,6 +100,75 @@ collections:
   name: Starbucks Loyalty Stores API
   slug: open-starbucks-stores-api
 common:
+- group: design
+  href: https://artifacts.apis.io/starbucks/rules/starbucks-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/starbucks-rules.yml
+- group: design
+  href: https://artifacts.apis.io/starbucks/rules/starbucks-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/starbucks-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/starbucks/json-ld/starbucks-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/starbucks-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/starbucks/vocabulary/starbucks-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/starbucks-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/starbucks/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/starbucks/data-model/starbucks-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/starbucks-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/starbucks/errors/starbucks-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/starbucks-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/starbucks/conformance/starbucks-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/starbucks-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/starbucks/llms/starbucks-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/starbucks-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/starbucks/well-known/starbucks-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/starbucks-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/starbucks/hosts/starbucks-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/starbucks-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/starbucks/integrations/starbucks-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/starbucks-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/starbucks/vendors/starbucks-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/starbucks-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.starbucks.com/
 - group: commercial
   href: https://artifacts.apis.io/starbucks/plans/starbucks-plans-pricing.yml
   title: ''
@@ -201,8 +272,16 @@ common:
   title: ''
   type: DataLicense
   url: data-license/starbucks-data-license.yml
+coverage:
+  checked: '2026-12-11'
+  detail: Documentation pages are rendered via JavaScript and return errors when fetched directly, preventing machine‑readable contract discovery.
+  evidence:
+  - status: error
+    url: https://help.starbucks.com/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2024-01-01'
-description: Starbucks provides partner APIs for ordering, loyalty program integration, store locations, and menu data through their developer portal. These APIs enable authorized partners to integrate Starbucks ordering, rewards, and store discovery into their applications.
+description: Starbucks is a global coffeehouse chain that offers a suite of partner APIs enabling authorized developers to integrate Starbucks ordering, loyalty rewards, store location search, and menu data into their applications. Through the Starbucks developer portal, partners can embed the Starbucks experience, allowing customers to place orders, earn and redeem rewards, locate nearby stores, and view up‑to‑date menu offerings, thereby extending the Starbucks brand across third‑party platforms and services.
 examples:
 - key_count: 2
   name: Starbucks Create Order Example
@@ -226,12 +305,33 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/starbucks.png
 json_schemas:
+- name: ApiStatus
+  property_count: 3
+  slug: starbucks-api-status
+- name: CreateOrderRequest
+  property_count: 4
+  slug: starbucks-create-order-request
 - name: Starbucks Loyalty Account
   property_count: 7
   slug: starbucks-loyalty-account
+- name: LoyaltyTransaction
+  property_count: 7
+  slug: starbucks-loyalty-transaction
+- name: MenuCategory
+  property_count: 5
+  slug: starbucks-menu-category
+- name: MenuItemDetail
+  property_count: 11
+  slug: starbucks-menu-item-detail
 - name: Menu Item
   property_count: 11
   slug: starbucks-menu-item
+- name: Order
+  property_count: 10
+  slug: starbucks-order
+- name: StoreDetail
+  property_count: 11
+  slug: starbucks-store-detail
 - name: Starbucks Store
   property_count: 11
   slug: starbucks-store
@@ -258,7 +358,7 @@ overview: 'Starbucks publishes 1 API contract, indexed on the [APIs.io](https://
   The Starbucks catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Starbucks'' developer surface includes authentication, developer portal, documentation, and 20 more developer resources.'
+  Starbucks'' developer surface includes support, authentication, developer portal, documentation, and 33 more developer resources.'
 plans:
 - name: Starbucks Plans Pricing
   plan_count: 1
@@ -279,7 +379,7 @@ press:
 - date: ''
   title: News Blog
   url: https://about.starbucks.com/press/news-blog/
-random_paper: 16
+random_paper: 26
 rate_limits:
 - limit_count: 1
   name: Starbucks Rate Limits
@@ -309,8 +409,8 @@ rules:
     warn: 12
   slug: starbucks-rules
 score:
-  band: thin
-  composite: 33.7
+  band: developing
+  composite: 39.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -325,41 +425,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.93
+    base: 39.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.75
+    uncapped: 39.48
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 40.5
+    artifact_dirs: 36
+    catalog_earned: 54.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 74.5
+    catalog_gap: 61.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.8
   facets:
     access_clarity: 31.9
-    contract_governance: 13.6
-    contract_quality: 60.6
-    developer_ergonomics: 26.2
-    discoverability: 42.9
+    contract_governance: 31.8
+    contract_quality: 67.3
+    developer_ergonomics: 32.0
+    discoverability: 50.0
     operational_transparency: 9.5
   previous_composite: 33.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -373,6 +476,10 @@ security:
   name: Starbucks Domain Security
   slug: starbucks-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: starbucks-create-and-get-order
+  slug: starbucks-create-and-get-order
 slug: starbucks
 tags:
 - Coffee

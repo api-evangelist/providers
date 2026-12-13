@@ -118,7 +118,7 @@ overview: 'Florida Water Damage Cost publishes 1 API contract, indexed on the [A
 
 
   The Florida Water Damage Cost catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 18
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -132,6 +132,7 @@ rules:
     info: 4
     warn: 1
   slug: floridawaterdamagecost-com-rules
+screenshot: https://apis.io/screenshots/floridawaterdamagecost-com/floridawaterdamagecost-com-2026-12-08T210024.png
 security:
 - kind: domain-security
   name: Florida Water Damage Cost Domain Security

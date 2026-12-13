@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-28'
+  score: 25.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -405,6 +407,14 @@ common:
   title: ''
   type: Customers
   url: ''
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/formantio/formant-institutional-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/formantio/formant-agent-plugins
 created: '2026-05-25'
 description: Formant is a San Francisco–based robotics and physical-operations cloud platform that lets companies operate fleets of robots and advanced connected devices. The Formant software platform implements workflows for remote monitoring, intervention requests, data management, teleoperation, tech-support investigations, and business analysis, and exposes an extensible cloud infrastructure that can be built upon to create custom robot management experiences. The product surface spans an on-robot Formant Agent (ingesting telemetry from ROS / ROS2 / non-ROS sources via configurable adapters), a REST Admin API at `api.formant.io/v1/admin`, a Python package (`pip install formant`) that bundles both a Cloud SDK (query and ingest data programmatically) and an Agent SDK (post telemetry, handle commands, drive teleoperation from robot-side Python), a Data SDK for JavaScript/TypeScript that powers custom views, modules, and embedded experiences, the `fctl` command-line tool for SSH / SCP /
   port-forwarding over Formant's peer-to-peer connection, and Formant Metaphysics — an AI-powered incident-management layer that automates alarm triage, predictive maintenance, and SOP-driven investigations across SCADA, Snowflake, Slack, and Teams. The API is organized around devices, fleets, streams, views, commands, events, annotations, intervention requests, files, key-value storage, roles, users, schedules, analytics, and presence/online monitoring. Formant's GitHub organization (FormantIO) publishes the ROS / ROS2 adapter, a Boston Dynamics Spot adapter, an ONVIF camera adapter, a P2P adapter, Cradlepoint adapter, the Toolkit meta-repo for building on Formant APIs, the 3D viewer module, custom module boilerplate, Data SDK examples for Node.js and React Native, a Homebrew tap for `fctl`, and a public JSON-schema repo for module configuration.
@@ -515,8 +525,8 @@ overview: 'Formant publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Formant catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Formant''s developer surface includes authentication, developer portal, documentation, getting-started guide, changelog, signup flow, tooling, and 70 more developer resources.'
-random_paper: 5
+  Formant''s developer surface includes authentication, developer portal, documentation, getting-started guide, changelog, signup flow, tooling, and 72 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -542,7 +552,7 @@ rules:
   slug: formant-rules
 score:
   band: thin
-  composite: 32.8
+  composite: 30.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -551,15 +561,20 @@ score:
       mean: 15.1
       score: 10.8
       weight: 0.15
+    - against: base
+      contribution: -3.52
+      facet: open_source
+      score: 0.0
+      weight: 0.1
     - against: peer mean
       contribution: -0.71
       facet: upsert
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.13
+    base: 35.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.78
+    uncapped: 30.32
   coverage:
     artifact_dirs: 17
     catalog_earned: 46.3
@@ -567,14 +582,17 @@ score:
     catalog_gap: 68.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.5
   facets:
     access_clarity: 10.6
     contract_governance: 9.8
     contract_quality: 64.4
-    developer_ergonomics: 40.5
+    developer_ergonomics: 45.8
     discoverability: 57.1
     operational_transparency: 7.1
+  open_source:
+    applies: true
+    score: 0.0
   previous_composite: 32.8
   provenance:
     agentic_access: derived
@@ -589,8 +607,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

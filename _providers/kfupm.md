@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,15 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-28'
+  score: 29.3
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 231
+  human_in_the_loop: 1
+  name: King Fahd University of Petroleum & Minerals Agentic Access
+  operation_count: 980
+  slug: kfupm-agentic-access
+  summary_line: 980 operations · 231 acting · 1 human-in-the-loop
 api_count: 4
 apis:
 - description: KFUPM runs an Elsevier Pure research information system at pure.kfupm.edu.sa and its Pure Web Services REST API is reachable at /ws/api, authenticated with a Pure api-key header. The deployment, the t
@@ -258,8 +267,75 @@ apis:
   description: The user API from King Fahd University of Petroleum & Minerals — 7 operation(s) for user.
   name: King Fahd University of Petroleum & Minerals User API
   slug: kfupm-user-api
-artifact_total: 52
+artifact_total: 166
 common:
+- group: agent
+  href: https://artifacts.apis.io/kfupm/agentic-access/kfupm-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/kfupm-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/kfupm/rules/kfupm-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kfupm-rules.yml
+- group: design
+  href: https://artifacts.apis.io/kfupm/json-ld/kfupm-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/kfupm-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/kfupm/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/kfupm/data-model/kfupm-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/kfupm-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/kfupm/scopes/kfupm-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/kfupm-scopes.yml
+- group: design
+  href: https://artifacts.apis.io/kfupm/errors/kfupm-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/kfupm-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/kfupm/overlays/kfupm-oauth2-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/kfupm-oauth2-api-certification-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/kfupm/hosts/kfupm-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/kfupm-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/kfupm/integrations/kfupm-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/kfupm-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/kfupm/vendors/kfupm-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/kfupm-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.kfupm.edu.sa/about-us/discover/news
+- group: start
+  title: ''
+  type: Login
+  url: https://community.kfupm.edu.sa/Account/Login
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.kfupm.edu.sa/about-us/our-story/leadership
 - group: other
   href: https://artifacts.apis.io/kfupm/capabilities/kfupm-capability-edges.yml
   title: ''
@@ -393,6 +469,20 @@ common:
   title: ''
   type: DataLicense
   url: data-license/kfupm-data-license.yml
+coverage:
+  checked: '2026-12-09'
+  detail: All probed spec URLs returned HTML 404 pages, no OpenAPI/AsyncAPI/GraphQL documents were available.
+  evidence:
+  - status: 404
+    url: https://www.kfupm.edu.sa/openapi.json
+  - status: 404
+    url: https://pure.kfupm.edu.sa/openapi.json
+  - status: 404
+    url: https://sts.kfupm.edu.sa/openapi.json
+  - status: 404
+    url: https://eprints.kfupm.edu.sa/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-06-03'
 description: 'King Fahd University of Petroleum & Minerals (KFUPM) is a public research university in Dhahran, Saudi Arabia. Its programmable footprint is small, and most of what previously appeared in this profile was not its own: 37 OpenAPI definitions attributed to KFUPM here were the Elsevier Pure Web Services contract (info.title "Pure API", contact pure-support@elsevier.com, version 5.35.3-4) served from the university''s Pure tenant at pure.kfupm.edu.sa. That contract is Elsevier''s and has been removed; the tenant relationship is recorded instead. What KFUPM genuinely operates is three surfaces on its own infrastructure. Its identity provider at sts.kfupm.edu.sa publishes signed SAML 2.0 federation metadata and an OpenID Connect discovery document, and is registered in eduGAIN through MAEEN, the Saudi identity federation, with scope kfupm.edu.sa — an institution-operated machine-readable surface by definition. The KFUPM ePrints repository (EPrints 3.4.1) serves a live, unauthenticated
   OAI-PMH 2.0 harvesting interface with six working verbs and six metadata formats, plus record-level and search-level JSON export whose record model carries a KFUPM-local `arabic_abstract` field. The registrar publishes a live course offering system, but it answers only an HTML form POST and returns no machine-readable format. There is no central developer portal, no API documentation, no changelog, no status page, no robots.txt, no sitemap and no llms.txt on the university''s own domain. The library discovery surface sits behind a Cloudflare bot challenge. KFUPM does not publish an OpenAPI for anything it operates; the three descriptions in this repo were derived by probing the live endpoints.'
@@ -410,9 +500,335 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/kfupm.png
 json_schemas:
+- name: ActivitiesQuery
+  property_count: 6
+  slug: kfupm-activities-query
+- name: Activity
+  property_count: 39
+  slug: kfupm-activity
+- name: APIStringListResult
+  property_count: 2
+  slug: kfupm-apistring-list-result
+- name: APIStringToStringListMapResult
+  property_count: 2
+  slug: kfupm-apistring-to-string-list-map-result
+- name: ApplicationBudget
+  property_count: 3
+  slug: kfupm-application-budget
+- name: ApplicationCluster
+  property_count: 16
+  slug: kfupm-application-cluster
+- name: Application
+  property_count: 40
+  slug: kfupm-application
+- name: AssignableRole
+  property_count: 3
+  slug: kfupm-assignable-role
+- name: AuthorCollaborationListResult
+  property_count: 3
+  slug: kfupm-author-collaboration-list-result
+- name: AuthorCollaborationQuery
+  property_count: 6
+  slug: kfupm-author-collaboration-query
+- name: AuthorCollaboration
+  property_count: 16
+  slug: kfupm-author-collaboration
+- name: AwardBudget
+  property_count: 3
+  slug: kfupm-award-budget
+- name: AwardCluster
+  property_count: 14
+  slug: kfupm-award-cluster
+- name: Award
+  property_count: 43
+  slug: kfupm-award
+- name: ClassificationRefList
+  property_count: 1
+  slug: kfupm-classification-ref-list
+- name: ClassificationSchemeList
+  property_count: 3
+  slug: kfupm-classification-scheme-list
+- name: ClassificationScheme
+  property_count: 17
+  slug: kfupm-classification-scheme
+- name: ConceptListResult
+  property_count: 3
+  slug: kfupm-concept-list-result
+- name: ConceptQuery
+  property_count: 6
+  slug: kfupm-concept-query
+- name: Concept
+  property_count: 18
+  slug: kfupm-concept
+- name: ConferenceSeriesListResult
+  property_count: 3
+  slug: kfupm-conference-series-list-result
+- name: ConferenceSeriesQuery
+  property_count: 6
+  slug: kfupm-conference-series-query
+- name: Conference_series
+  property_count: 18
+  slug: kfupm-conference-series
+- name: ContentRefListResult
+  property_count: 1
+  slug: kfupm-content-ref-list-result
+- name: ContractListResult
+  property_count: 3
+  slug: kfupm-contract-list-result
+- name: ContractQuery
+  property_count: 6
+  slug: kfupm-contract-query
+- name: Contract
+  property_count: 36
+  slug: kfupm-contract
+- name: CourseListResult
+  property_count: 3
+  slug: kfupm-course-list-result
+- name: Course
+  property_count: 35
+  slug: kfupm-course
+- name: CoursesQuery
+  property_count: 6
+  slug: kfupm-courses-query
+- name: DataSetListResult
+  property_count: 3
+  slug: kfupm-data-set-list-result
+- name: DataSet
+  property_count: 52
+  slug: kfupm-data-set
+- name: DataSetsQuery
+  property_count: 6
+  slug: kfupm-data-sets-query
+- name: DisciplinesAssociationListResult
+  property_count: 3
+  slug: kfupm-disciplines-association-list-result
+- name: DisciplinesAssociation
+  property_count: 3
+  slug: kfupm-disciplines-association
+- name: EducationListResult
+  property_count: 3
+  slug: kfupm-education-list-result
+- name: EducationQuery
+  property_count: 6
+  slug: kfupm-education-query
+- name: Education
+  property_count: 27
+  slug: kfupm-education
 - name: KFUPM ePrints Record
   property_count: 0
   slug: kfupm-eprints-record
+- name: EquipmentListResult
+  property_count: 3
+  slug: kfupm-equipment-list-result
+- name: EquipmentQuery
+  property_count: 6
+  slug: kfupm-equipment-query
+- name: Equipment
+  property_count: 42
+  slug: kfupm-equipment
+- name: EthicalReviewListResult
+  property_count: 3
+  slug: kfupm-ethical-review-list-result
+- name: EthicalReviewQuery
+  property_count: 6
+  slug: kfupm-ethical-review-query
+- name: EthicalReview
+  property_count: 28
+  slug: kfupm-ethical-review
+- name: Event
+  property_count: 31
+  slug: kfupm-event
+- name: EventsQuery
+  property_count: 6
+  slug: kfupm-events-query
+- name: ExternalOrganizationListResult
+  property_count: 3
+  slug: kfupm-external-organization-list-result
+- name: ExternalOrganization
+  property_count: 34
+  slug: kfupm-external-organization
+- name: ExternalOrganizationsQuery
+  property_count: 6
+  slug: kfupm-external-organizations-query
+- name: ExternalPerson
+  property_count: 22
+  slug: kfupm-external-person
+- name: ExternalPersonsQuery
+  property_count: 6
+  slug: kfupm-external-persons-query
+- name: FingerprintListResult
+  property_count: 3
+  slug: kfupm-fingerprint-list-result
+- name: FingerprintQuery
+  property_count: 6
+  slug: kfupm-fingerprint-query
+- name: Fingerprint
+  property_count: 13
+  slug: kfupm-fingerprint
+- name: FundingOpportunitiesQuery
+  property_count: 6
+  slug: kfupm-funding-opportunities-query
+- name: FundingOpportunityListResult
+  property_count: 3
+  slug: kfupm-funding-opportunity-list-result
+- name: FundingOpportunity
+  property_count: 47
+  slug: kfupm-funding-opportunity
+- name: HighlightedContent
+  property_count: 13
+  slug: kfupm-highlighted-content
+- name: ImpactQuery
+  property_count: 6
+  slug: kfupm-impact-query
+- name: Impact
+  property_count: 41
+  slug: kfupm-impact
+- name: Journal
+  property_count: 25
+  slug: kfupm-journal
+- name: KeywordGroupConfigurationList
+  property_count: 3
+  slug: kfupm-keyword-group-configuration-list
+- name: KeywordGroupConfiguration
+  property_count: 28
+  slug: kfupm-keyword-group-configuration
+- name: LocalesList
+  property_count: 1
+  slug: kfupm-locales-list
+- name: MetricCollection
+  property_count: 3
+  slug: kfupm-metric-collection
+- name: MilestoneListResult
+  property_count: 3
+  slug: kfupm-milestone-list-result
+- name: MilestoneQuery
+  property_count: 8
+  slug: kfupm-milestone-query
+- name: Milestone
+  property_count: 31
+  slug: kfupm-milestone
+- name: NoteListResult
+  property_count: 3
+  slug: kfupm-note-list-result
+- name: Note
+  property_count: 3
+  slug: kfupm-note
+- name: OrderingsList
+  property_count: 1
+  slug: kfupm-orderings-list
+- name: Organization
+  property_count: 31
+  slug: kfupm-organization
+- name: OrganizationsQuery
+  property_count: 6
+  slug: kfupm-organizations-query
+- name: PersonExpertiseListResult
+  property_count: 3
+  slug: kfupm-person-expertise-list-result
+- name: PersonExpertiseQuery
+  property_count: 6
+  slug: kfupm-person-expertise-query
+- name: PersonExpertise
+  property_count: 18
+  slug: kfupm-person-expertise
+- name: Person
+  property_count: 51
+  slug: kfupm-person
+- name: PressMediaListResult
+  property_count: 3
+  slug: kfupm-press-media-list-result
+- name: PressMediaQuery
+  property_count: 6
+  slug: kfupm-press-media-query
+- name: PressMedia
+  property_count: 33
+  slug: kfupm-press-media
+- name: Prize
+  property_count: 40
+  slug: kfupm-prize
+- name: PrizesQuery
+  property_count: 6
+  slug: kfupm-prizes-query
+- name: Project
+  property_count: 47
+  slug: kfupm-project
+- name: ProjectsQuery
+  property_count: 6
+  slug: kfupm-projects-query
+- name: Publisher
+  property_count: 18
+  slug: kfupm-publisher
+- name: PublishersQuery
+  property_count: 6
+  slug: kfupm-publishers-query
+- name: ResearchOutput
+  property_count: 53
+  slug: kfupm-research-output
+- name: ResearchOutputsQuery
+  property_count: 6
+  slug: kfupm-research-outputs-query
+- name: SemesterListResult
+  property_count: 3
+  slug: kfupm-semester-list-result
+- name: SemesterQuery
+  property_count: 6
+  slug: kfupm-semester-query
+- name: Semester
+  property_count: 16
+  slug: kfupm-semester
+- name: SpecializationListResult
+  property_count: 3
+  slug: kfupm-specialization-list-result
+- name: SpecializationQuery
+  property_count: 6
+  slug: kfupm-specialization-query
+- name: Specialization
+  property_count: 15
+  slug: kfupm-specialization
+- name: StudentProjectListResult
+  property_count: 3
+  slug: kfupm-student-project-list-result
+- name: StudentProjectQuery
+  property_count: 6
+  slug: kfupm-student-project-query
+- name: StudentProject
+  property_count: 44
+  slug: kfupm-student-project
+- name: StudentThesesQuery
+  property_count: 6
+  slug: kfupm-student-theses-query
+- name: StudentThesisListResult
+  property_count: 3
+  slug: kfupm-student-thesis-list-result
+- name: StudentThesis
+  property_count: 45
+  slug: kfupm-student-thesis
+- name: ThesaurusListResult
+  property_count: 3
+  slug: kfupm-thesaurus-list-result
+- name: ThesaurusQuery
+  property_count: 6
+  slug: kfupm-thesaurus-query
+- name: Thesaurus
+  property_count: 17
+  slug: kfupm-thesaurus
+- name: UserListResult
+  property_count: 3
+  slug: kfupm-user-list-result
+- name: UserRoles
+  property_count: 3
+  slug: kfupm-user-roles
+- name: User
+  property_count: 18
+  slug: kfupm-user
+- name: WorkflowListResult
+  property_count: 1
+  slug: kfupm-workflow-list-result
+jsonld:
+- class_count: 120
+  name: Kfupm Context
+  property_count: 247
+  slug: kfupm-context
 layout: provider
 modified: '2026-08-30'
 name: King Fahd University of Petroleum & Minerals
@@ -421,15 +837,15 @@ network: true
 overview: 'King Fahd University of Petroleum & Minerals publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 43 APIs, including Discovery API, Export API, Oai Pmh API, and 40 more. Tagged areas include University, Higher Education, Education, Research, and Saudi Arabia.
 
 
-  The King Fahd University of Petroleum & Minerals catalog on APIs.io includes 1 Spectral governance ruleset.
+  The King Fahd University of Petroleum & Minerals catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  King Fahd University of Petroleum & Minerals'' developer surface includes engineering blog, authentication, and 27 more developer resources.'
+  King Fahd University of Petroleum & Minerals'' developer surface includes engineering blog, authentication, and 41 more developer resources.'
 plans:
 - name: King Fahd University of Petroleum & Minerals Plans Pricing
   plan_count: 2
   slug: kfupm-plans-pricing
-random_paper: 1
+random_paper: 15
 rate_limits:
 - limit_count: 1
   name: King Fahd University of Petroleum & Minerals Rate Limits
@@ -453,8 +869,8 @@ scopes:
   slug: kfupm-scopes
   summary_line: 9 scopes
 score:
-  band: thin
-  composite: 38.5
+  band: developing
+  composite: 46.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -469,23 +885,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.74
+    base: 45.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.53
+    uncapped: 46.71
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 51.3
+    artifact_dirs: 37
+    catalog_earned: 69.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 63.8
+    catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.2
   facets:
-    access_clarity: 36.2
-    contract_governance: 17.4
-    contract_quality: 61.1
-    developer_ergonomics: 23.8
-    discoverability: 71.4
+    access_clarity: 46.8
+    contract_governance: 35.6
+    contract_quality: 74.2
+    developer_ergonomics: 25.0
+    discoverability: 75.0
     operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -503,21 +919,24 @@ score:
       reason: not_a_repo
   previous_composite: 38.5
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 11.9
       derived: 0
       marker_coverage: 88.1
       total: 42
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -531,6 +950,18 @@ security:
   name: King Fahd University of Petroleum & Minerals Domain Security
   slug: kfupm-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 5
+skills:
+- name: kfupm-create-activity
+  slug: kfupm-create-activity
+- name: kfupm-create-and-list-persons
+  slug: kfupm-create-and-list-persons
+- name: kfupm-create-and-retrieve-contract
+  slug: kfupm-create-and-retrieve-contract
+- name: kfupm-create-application
+  slug: kfupm-create-application
+- name: kfupm-organization-create-with-types
+  slug: kfupm-organization-create-with-types
 slug: kfupm
 tags:
 - University

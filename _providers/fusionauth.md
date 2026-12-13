@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 217
   human_in_the_loop: 9
@@ -1205,6 +1207,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/fusionauth-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/fusionauth/fusionauth-skills
 created: '2024-09-26'
 description: FusionAuth is a developer-focused customer identity and access management (CIAM) platform that delivers authentication, authorization, registration, multi-factor authentication, single sign-on, OAuth2 and OpenID Connect, and user management capabilities through a comprehensive REST API and self-hostable identity service.
 finops:
@@ -1231,7 +1237,7 @@ overview: 'FusionAuth publishes 1 API contract, indexed on the [APIs.io](https:/
   The FusionAuth catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  FusionAuth''s developer surface includes authentication, getting-started guide, changelog, engineering blog, signup flow, pricing, and 20 more developer resources.'
+  FusionAuth''s developer surface includes authentication, getting-started guide, changelog, engineering blog, signup flow, pricing, and 21 more developer resources.'
 plans:
 - name: FusionAuth Plans Pricing
   plan_count: 4
@@ -1259,7 +1265,7 @@ rules:
   slug: fusionauth-rules
 score:
   band: strong
-  composite: 57.4
+  composite: 57.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1274,9 +1280,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 54.2
+    base: 53.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.42
+    uncapped: 57.18
   coverage:
     artifact_dirs: 27
     catalog_earned: 64.5
@@ -1284,12 +1290,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 74.5
     contract_governance: 13.6
     contract_quality: 57.8
-    developer_ergonomics: 49.3
+    developer_ergonomics: 48.1
     discoverability: 71.7
     operational_transparency: 47.6
   previous_composite: 57.4
@@ -1306,8 +1312,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

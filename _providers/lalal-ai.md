@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.1
-  scored_at: '2026-11-28'
+  score: 39.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -61,21 +63,74 @@ apis:
   baseurl_source: spec
   description: The Batch Stem Separation API from LALAL.AI — 3 operation(s) for batch stem separation.
   name: LALAL.AI Batch Stem Separation API
+  phrasing_intents:
+  - id: batch_split_split_batch_enhanced
+    intent: Split many songs into stems
+    question: How do I split a batch of songs into stems with a preset?
+  - id: batch_split_split_batch_demuser
+    intent: Remove vocals from a batch of songs
+    question: How do I clean vocals out of background music for many songs at once?
+  - id: batch_split_split_batch_voice_clean
+    intent: Clean vocals from background noise in a batch
+    question: How do I remove background noise from vocals in a batch of songs?
+  phrasing_ops: 3
   slug: lalal-ai-batch-stem-separation-api
 - baseURL: https://www.lalal.ai
   baseurl_source: spec
   description: The Common API from LALAL.AI — 6 operation(s) for common.
   name: LALAL.AI Common API
+  phrasing_intents:
+  - id: upload_upload
+    intent: Upload an audio or video file for processing
+    question: How do I upload a file so I can create split tasks from it?
+  - id: check_check
+    intent: Check the status of a processing task
+    question: Has my processing task finished yet?
+  - id: cancel_cancel
+    intent: Cancel specific processing tasks
+    question: Can I stop processing tasks that are still running?
+  - id: cancel_cancel_all
+    intent: Cancel all tasks in progress
+    question: Is there a way to cancel every running task at once?
+  - id: delete_delete
+    intent: Delete a source file and its tracks
+    question: What happens to running tasks when I delete a source file?
+  - id: limits_get_minutes_left
+    intent: Check how many processing minutes remain
+    question: How many processing minutes do I have left?
+  phrasing_ops: 6
   slug: lalal-ai-common-api
 - baseURL: https://www.lalal.ai
   baseurl_source: spec
   description: The Stem Separation API from LALAL.AI — 4 operation(s) for stem separation.
   name: LALAL.AI Stem Separation API
+  phrasing_intents:
+  - id: split_split_enhanced
+    intent: Separate vocals and instruments with stem presets
+    question: How do I split a song into stems using the stem separator presets?
+  - id: split_split_demuser
+    intent: Separate voice from background music
+    question: How do I isolate the voice from the background music in a recording?
+  - id: split_split_voice_clean
+    intent: Clean a voice recording by removing background noise
+    question: How do I clean up a noisy voice recording?
+  - id: split_split_multistem
+    intent: Separate an audio file into several stems at once
+    question: Can I extract vocals, drums and other stems from a song in one request?
+  phrasing_ops: 4
   slug: lalal-ai-stem-separation-api
 - baseURL: https://www.lalal.ai
   baseurl_source: spec
   description: The Voice Change API from LALAL.AI — 2 operation(s) for voice change.
   name: LALAL.AI Voice Change API
+  phrasing_intents:
+  - id: change_voice_change_voice
+    intent: Change a voice in an audio file
+    question: How do I change a singer's voice in a song?
+  - id: voice_packs_list_packs
+    intent: List available voice packs
+    question: Which voice packs can I use to change a voice?
+  phrasing_ops: 2
   slug: lalal-ai-voice-change-api
 artifact_total: 54
 collections:
@@ -382,7 +437,7 @@ plans:
 - name: LALAL.AI Plans Pricing
   plan_count: 9
   slug: lalal-ai-plans-pricing
-random_paper: 11
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: LALAL.AI Rate Limits
@@ -413,7 +468,7 @@ rules:
   slug: lalal-ai-rules
 score:
   band: strong
-  composite: 61.3
+  composite: 61.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -428,9 +483,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.19
+    base: 61.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.3
+    uncapped: 60.96
   coverage:
     artifact_dirs: 42
     catalog_earned: 70.0
@@ -438,12 +493,12 @@ score:
     catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 63.8
     contract_governance: 31.8
     contract_quality: 81.1
-    developer_ergonomics: 74.4
+    developer_ergonomics: 72.7
     discoverability: 64.3
     operational_transparency: 31.0
   previous_composite: 61.3
@@ -463,8 +518,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

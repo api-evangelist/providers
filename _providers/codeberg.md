@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-28'
+  score: 36.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 246
   human_in_the_loop: 5
@@ -53,7 +55,7 @@ agentic_access:
   operation_count: 507
   slug: codeberg-agentic-access
   summary_line: 507 operations · 246 acting · 5 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://codeberg.org/api/v1
   baseurl_source: declared
@@ -318,7 +320,7 @@ apis:
     question: How do I store a secret value for my user account?
   phrasing_ops: 80
   slug: codeberg-user-api
-artifact_total: 26
+artifact_total: 59
 collections:
 - collection_type: open
   name: Codeberg API (Forgejo) Git Content API
@@ -348,6 +350,92 @@ collections:
   name: Codeberg API (Forgejo)
   slug: open-codeberg
 common:
+- group: design
+  href: https://artifacts.apis.io/codeberg/rules/codeberg-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/codeberg-rules.yml
+- group: design
+  href: https://artifacts.apis.io/codeberg/json-ld/codeberg-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/codeberg-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/codeberg/vocabulary/codeberg-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/codeberg-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/codeberg/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/codeberg/data-model/codeberg-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/codeberg-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://codeberg.org/forgejo/governance/src/branch/main/SECURITY-POLICY.md
+- group: design
+  href: https://artifacts.apis.io/codeberg/errors/codeberg-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/codeberg-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/codeberg/conformance/codeberg-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/codeberg-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/codeberg/overlays/codeberg-activitypub-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/codeberg-activitypub-api-phrasing-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/codeberg/well-known/codeberg-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/codeberg-security.txt
+- group: agent
+  href: https://artifacts.apis.io/codeberg/well-known/codeberg-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/codeberg-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/codeberg/hosts/codeberg-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/codeberg-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/codeberg/packages/codeberg-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/codeberg-packages.yml
+- group: build
+  href: https://artifacts.apis.io/codeberg/packages/codeberg-packages.yml
+  title: ''
+  type: Packages
+  url: packages/codeberg-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.codeberg.org/status/codeberg
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://codeberg.org/codeberg/org/src/PrivacyPolicy.md
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.codeberg.org/getting-started/
+- group: auth
+  href: https://artifacts.apis.io/codeberg/security/codeberg-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/codeberg-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/codeberg/capabilities/codeberg-capability-edges.yml
   title: ''
@@ -368,10 +456,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/codeberg-authentication.yml
-- group: build
-  title: ''
-  type: GitHubOrganization
-  url: https://github.com/forgejo/forgejo
 - group: other
   title: ''
   type: Fediverse
@@ -403,6 +487,14 @@ common:
   title: ''
   type: Blog
   url: https://blog.codeberg.org/
+coverage:
+  checked: '2026-12-08'
+  detail: Codeberg provides a Forgejo API documented via OpenAPI at https://codeberg.org/swagger.v1.json.
+  evidence:
+  - status: 200
+    url: https://codeberg.org/swagger.v1.json
+  reason: not-a-software-company
+  state: none
 created: '2026-07-12'
 description: Codeberg is a community-run, non-profit platform for hosting Git repositories and collaborating on free and open source software, operated by the Codeberg e.V. association in Germany. It runs on Forgejo (a community fork of Gitea) and exposes the Forgejo/Gitea-compatible REST API at https://codeberg.org/api/v1 for repositories, issues, pull requests, releases, Git content, users, and organizations. Access is free and donation-funded; requests authenticate with a personal access token or OAuth2.
 finops:
@@ -414,23 +506,107 @@ finops:
   slug: codeberg-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/codeberg.png
+json_schemas:
+- name: AddTimeOption
+  property_count: 3
+  slug: codeberg-add-time-option
+- name: CreateAccessTokenOption
+  property_count: 3
+  slug: codeberg-create-access-token-option
+- name: CreateBranchProtectionOption
+  property_count: 25
+  slug: codeberg-create-branch-protection-option
+- name: CreateHookOption
+  property_count: 6
+  slug: codeberg-create-hook-option
+- name: CreateIssueCommentOption
+  property_count: 2
+  slug: codeberg-create-issue-comment-option
+- name: CreateIssueOption
+  property_count: 9
+  slug: codeberg-create-issue-option
+- name: CreateLabelOption
+  property_count: 5
+  slug: codeberg-create-label-option
+- name: CreateOrgOption
+  property_count: 8
+  slug: codeberg-create-org-option
+- name: CreateRepoOption
+  property_count: 12
+  slug: codeberg-create-repo-option
+- name: CreateTeamOption
+  property_count: 7
+  slug: codeberg-create-team-option
+- name: CreateUserOption
+  property_count: 11
+  slug: codeberg-create-user-option
+- name: EditBranchProtectionOption
+  property_count: 23
+  slug: codeberg-edit-branch-protection-option
+- name: EditIssueOption
+  property_count: 10
+  slug: codeberg-edit-issue-option
+- name: EditLabelOption
+  property_count: 5
+  slug: codeberg-edit-label-option
+- name: EditRepoOption
+  property_count: 34
+  slug: codeberg-edit-repo-option
+- name: EditTeamOption
+  property_count: 7
+  slug: codeberg-edit-team-option
+- name: EditUserOption
+  property_count: 20
+  slug: codeberg-edit-user-option
+- name: ForgeLike
+  property_count: 0
+  slug: codeberg-forge-like
+- name: MarkdownOption
+  property_count: 4
+  slug: codeberg-markdown-option
+- name: MarkupOption
+  property_count: 6
+  slug: codeberg-markup-option
+- name: MigrateRepoOptions
+  property_count: 20
+  slug: codeberg-migrate-repo-options
+- name: Team
+  property_count: 9
+  slug: codeberg-team
+- name: UpdateFileOptions
+  property_count: 11
+  slug: codeberg-update-file-options
+- name: UpdateVariableOption defines the properties of the variable to update.
+  property_count: 2
+  slug: codeberg-update-variable-option
+- name: User
+  property_count: 23
+  slug: codeberg-user
+- name: UserSettingsOptions
+  property_count: 12
+  slug: codeberg-user-settings-options
+jsonld:
+- class_count: 120
+  name: Codeberg Context
+  property_count: 316
+  slug: codeberg-context
 layout: provider
 modified: '2026-07-12'
 name: Codeberg
 nav: Providers
 network: true
-overview: 'Codeberg publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Miscellaneous API, Activitypub API, Admin API, and 7 more. Tagged areas include Code Hosting, Version Control, Git Hosting, Repositories, and Pull Requests.
+overview: 'Codeberg publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Miscellaneous API, Activitypub API, Admin API, and 7 more. Tagged areas include Code Hosting, Version Control, Git Hosting, Repositories, and Pull Requests.
 
 
-  The Codeberg catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Codeberg catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Codeberg''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
+  Codeberg''s developer surface includes getting-started guide, authentication, documentation, engineering blog, and 25 more developer resources.'
 plans:
 - name: Codeberg Plans Pricing
   plan_count: 2
   slug: codeberg-plans-pricing
-random_paper: 21
+random_paper: 15
 rate_limits:
 - limit_count: 3
   name: Codeberg Rate Limits
@@ -449,15 +625,15 @@ rules:
     warn: 15
   slug: codeberg-rules
 score:
-  band: thin
-  composite: 29.4
+  band: developing
+  composite: 46.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: 1.71
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 26.5
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -465,41 +641,44 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 29.24
+    base: 42.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.38
+    uncapped: 46.02
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 46.5
+    artifact_dirs: 31
+    catalog_earned: 67.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.5
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 16.6
   facets:
-    access_clarity: 4.3
-    contract_governance: 13.6
-    contract_quality: 48.7
-    developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 11.9
+    access_clarity: 12.8
+    contract_governance: 22.0
+    contract_quality: 62.2
+    developer_ergonomics: 51.7
+    discoverability: 76.8
+    operational_transparency: 31.0
   previous_composite: 29.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 47.4
+      callable: 0.0
       derived: 0
-      marker_coverage: 52.6
-      total: 19
+      marker_coverage: 60.0
+      total: 10
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 26.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 22.2
@@ -513,6 +692,22 @@ security:
   name: Codeberg Domain Security
   slug: codeberg-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: Codeberg Vulnerability Disclosure
+  slug: codeberg-vulnerability-disclosure
+  summary_line: security.txt · contact published
+skill_count: 5
+skills:
+- name: codeberg-create-issue-with-attachment
+  slug: codeberg-create-issue-with-attachment
+- name: codeberg-create-org-and-repo
+  slug: codeberg-create-org-and-repo
+- name: codeberg-list-and-inspect-packages
+  slug: codeberg-list-and-inspect-packages
+- name: codeberg-manage-user-secrets
+  slug: codeberg-manage-user-secrets
+- name: codeberg-repo-delete
+  slug: codeberg-repo-delete
 slug: codeberg
 tags:
 - Code Hosting

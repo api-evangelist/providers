@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.2
-  scored_at: '2026-11-28'
+  score: 53.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -55,21 +57,34 @@ api_count: 1
 apis:
 - baseURL: https://proxmint.com
   baseurl_source: declared
-  description: The Customer API API from Proxmint — 5 operation(s) for customer api.
+  description: Proxmint customer API for reading account balance and product status, usage, pricing, and generating HTTP or SOCKS5 proxy lines, authenticated with a read-only API key.
   name: Proxmint Customer API
   slug: proxmint-customer-api-api
 - baseURL: https://proxmint.com
   baseurl_source: declared
-  description: The Free proxies API from Proxmint — 1 operation(s) for free proxies.
+  description: Proxmint free proxies endpoint returning the public free proxy list.
   name: Proxmint Free proxies API
   slug: proxmint-free-proxies-api
 - baseURL: https://proxmint.com
   baseurl_source: declared
-  description: The Geolocation API from Proxmint — 1 operation(s) for geolocation.
+  description: Proxmint geolocation endpoint returning IP geolocation details.
   name: Proxmint Geolocation API
   slug: proxmint-geolocation-api
-artifact_total: 17
+- description: Hosted remote MCP server (Streamable HTTP) letting AI assistants read pricing without sign-in and, with a Bearer API key or sign-in, read account and usage, generate proxy lines, check connections and
+  name: Proxmint MCP Server
+  slug: proxmint-mcp-server
+artifact_total: 19
 common:
+- group: other
+  href: https://artifacts.apis.io/proxmint/capabilities/proxmint-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/proxmint-capability-edges.yml
+- group: build
+  href: https://artifacts.apis.io/proxmint/integrations/proxmint-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/proxmint-integration-edges.yml
 - group: agent
   href: https://artifacts.apis.io/proxmint/agentic-access/proxmint-agentic-access.yml
   title: ''
@@ -217,7 +232,7 @@ common:
   type: PrivacyPolicy
   url: https://proxmint.com/privacy
 created: '2026-11-11'
-description: Proxmint provides residential, datacenter, and mobile HTTP proxies with a global network spanning over 90 million IPs in more than 195 countries. Their pay‑as‑you‑go pricing model eliminates subscriptions, offering unlimited traffic that never expires. The service is tailored for web scraping, automation, and geo‑targeted requests, delivering reliable, high‑performance proxy solutions for developers and businesses alike.
+description: Proxmint sells residential, premium residential, datacenter and mobile HTTP and SOCKS5 proxies, billed per GB of traffic through prepaid packs that never expire, with no subscription. It targets by country, state, city, ZIP and ASN with rotating or sticky sessions, and exposes a customer API for account, usage and proxy-line generation plus a hosted remote MCP server at proxmint.com/api/mcp for AI assistants, where pricing is open and account tools need a Bearer API key or sign-in.
 image: https://proxmint.com/opengraph-image?bef0a749c7214fc4
 json_schemas:
 - name: Account
@@ -238,6 +253,9 @@ json_schemas:
 - name: Proxies
   property_count: 5
   slug: proxmint-proxies
+- name: ProxyPage
+  property_count: 4
+  slug: proxmint-proxy-page
 jsonld:
 - class_count: 13
   name: Proxmint Context
@@ -245,41 +263,41 @@ jsonld:
   slug: proxmint-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at proxmint.com.
-  name: Proxmint MCP Server
-  slug: proxmint-mcp-yml
-modified: '2026-11-11'
+- description: Remote MCP server at proxmint.com requiring an API key; 6 tools listed.
+  name: Proxmint MCP server
+  slug: proxmint-mcp-server
+modified: '2026-12-03'
 name: Proxmint
 nav: Providers
 network: true
-overview: 'Proxmint publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Customer API, Free proxies API, and Geolocation API. Tagged areas include Company, Proxy, Web Scraping, Billing, and Geo-Targeting.
+overview: 'Proxmint publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Customer API, Free proxies API, Geolocation API, and 1 more. Tagged areas include Company, Proxy, Web Scraping, Billing, and Geo-Targeting.
 
 
   The Proxmint catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Proxmint''s developer surface includes authentication, support, documentation, getting-started guide, pricing, and 26 more developer resources.'
+  Proxmint''s developer surface includes authentication, support, documentation, getting-started guide, pricing, and 28 more developer resources.'
 plans:
 - name: Proxmint Plans Pricing
   plan_count: 9
   slug: proxmint-plans-pricing
-random_paper: 13
+random_paper: 1
 rules:
 - authorship: generated
-  effective_rule_count: 103
+  effective_rule_count: 104
   extends:
   - spectral:oas
   name: Proxmint API Rules
-  rule_count: 62
+  rule_count: 63
   severity_counts:
-    error: 58
+    error: 59
     hint: 0
     info: 1
     warn: 3
   slug: proxmint-rules
 score:
   band: strong
-  composite: 57.1
+  composite: 58.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -294,22 +312,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.49
+    base: 56.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.08
+    uncapped: 58.49
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 18.9
+  delta: -0.2
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 74.3
-    developer_ergonomics: 51.7
+    contract_quality: 80.9
+    developer_ergonomics: 50.5
     discoverability: 85.0
     operational_transparency: 23.8
   needs_work:
@@ -318,14 +336,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 38.2
+  previous_composite: 58.7
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 3
     mcp: first-party
     skills: unknown
@@ -335,9 +353,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: rising
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-28'
+  score: 34.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -89,11 +91,6 @@ apis:
   slug: amberdata-addresses-api
 - baseURL: https://api.amberdata.com/blockchains
   baseurl_source: declared
-  description: The Analytics API from Amberdata — 73 operation(s) for analytics.
-  name: Amberdata Analytics API
-  slug: amberdata-analytics-api
-- baseURL: https://api.amberdata.com/blockchains
-  baseurl_source: declared
   description: The Blocks API from Amberdata — 1 operation(s) for blocks.
   name: Amberdata Blocks API
   slug: amberdata-blocks-api
@@ -112,16 +109,6 @@ apis:
   description: The Depth API from Amberdata — 7 operation(s) for depth.
   name: Amberdata Depth API
   slug: amberdata-depth-api
-- baseURL: https://api.amberdata.com/market/defi
-  baseurl_source: declared
-  description: The Dex API from Amberdata — 6 operation(s) for dex.
-  name: Amberdata Dex API
-  slug: amberdata-dex-api
-- baseURL: https://api.amberdata.com/arc
-  baseurl_source: declared
-  description: The Exchanges API from Amberdata — 5 operation(s) for exchanges.
-  name: Amberdata Exchanges API
-  slug: amberdata-exchanges-api
 - baseURL: https://api.amberdata.com/defi
   baseurl_source: declared
   description: The Lending API from Amberdata — 10 operation(s) for lending.
@@ -132,11 +119,6 @@ apis:
   description: The Liquidity API from Amberdata — 1 operation(s) for liquidity.
   name: Amberdata Liquidity API
   slug: amberdata-liquidity-api
-- baseURL: https://api.amberdata.com/blockchains
-  baseurl_source: declared
-  description: The Metrics API from Amberdata — 7 operation(s) for metrics.
-  name: Amberdata Metrics API
-  slug: amberdata-metrics-api
 - baseURL: https://api.amberdata.com/market/defi
   baseurl_source: declared
   description: The Ohlcv API from Amberdata — 2 operation(s) for ohlcv.
@@ -187,12 +169,32 @@ apis:
   description: The Volumes API from Amberdata — 2 operation(s) for volumes.
   name: Amberdata Volumes API
   slug: amberdata-volumes-api
-- baseURL: wss://ws.web3api.io
+- baseURL: https://api.amberdata.com/blockchains
   baseurl_source: declared
-  description: The Market Cap API from Amberdata — 1 operation(s) for market cap.
+  description: The Analytics API from Amberdata, for analytics.
+  name: Amberdata Analytics API
+  slug: amberdata-analytics-api
+- baseURL: https://api.amberdata.com/defi
+  baseurl_source: declared
+  description: The DEX API from Amberdata, for dex.
+  name: Amberdata DEX API
+  slug: amberdata-dex-api
+- baseURL: https://api.amberdata.com/arc
+  baseurl_source: declared
+  description: The Exchanges API from Amberdata, for exchanges.
+  name: Amberdata Exchanges API
+  slug: amberdata-exchanges-api
+- baseURL: https://api.amberdata.com/blockchains
+  baseurl_source: declared
+  description: The Market Cap API from Amberdata, for market cap.
   name: Amberdata Market Cap API
   slug: amberdata-market-cap-api
-artifact_total: 61
+- baseURL: https://api.amberdata.com/blockchains
+  baseurl_source: declared
+  description: The Metrics API from Amberdata, for metrics.
+  name: Amberdata Metrics API
+  slug: amberdata-metrics-api
+artifact_total: 64
 asyncapis:
 - description: AsyncAPI 2.6 description of Amberdata's **real-time WebSocket streaming** surface. Unlike the Groq reference (which exposes no WebSocket), Amberdata DOES publish a documented public WebSocket API. Cli
   name: Amberdata WebSocket Streaming API
@@ -259,6 +261,58 @@ collections:
   name: Amberdata API
   slug: open-amberdata
 common:
+- group: agent
+  href: https://artifacts.apis.io/amberdata/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amberdata/rules/amberdata-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amberdata-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amberdata/rules/amberdata-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amberdata-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amberdata/json-ld/amberdata-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amberdata-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amberdata/vocabulary/amberdata-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amberdata-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/amberdata/a2a/amberdata-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/amberdata-a2a.yml
+- group: other
+  href: https://artifacts.apis.io/amberdata/hosts/amberdata-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amberdata-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amberdata/vendors/amberdata-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amberdata-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.kaiko.com/news
+- group: start
+  title: ''
+  type: Login
+  url: https://app.kaiko.com/login
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://api.amberdata.com/markets/spot/trades/eth_usd
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -293,7 +347,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.amberdata.io
+  url: https://www.kaiko.com
 - group: docs
   title: ''
   type: Documentation
@@ -355,16 +409,6 @@ common:
   title: ''
   type: Postman
   url: collections/amberdata.postman_collection.json
-- group: build
-  href: https://artifacts.apis.io/amberdata/packages/amberdata-packages.yml
-  title: ''
-  type: Packages
-  url: packages/amberdata-packages.yml
-- group: build
-  href: https://artifacts.apis.io/amberdata/packages/amberdata-packages.yml
-  title: ''
-  type: SDKs
-  url: packages/amberdata-packages.yml
 - group: agent
   href: https://artifacts.apis.io/amberdata/llms/amberdata-llms.txt
   title: ''
@@ -380,11 +424,6 @@ common:
   title: ''
   type: MCPServer
   url: mcp/amberdata-mcp.yml
-- group: build
-  href: https://artifacts.apis.io/amberdata/mcp/amberdata-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/amberdata-tool-crosswalk.yml
 - group: design
   href: https://artifacts.apis.io/amberdata/conformance/amberdata-conformance.yml
   title: ''
@@ -410,11 +449,6 @@ common:
   title: ''
   type: DataModel
   url: data-model/amberdata-data-model.yml
-- group: agent
-  href: https://artifacts.apis.io/amberdata/skills/_index.yml
-  title: ''
-  type: AgentSkill
-  url: skills/_index.yml
 created: '2026-06-21'
 description: Amberdata delivers institutional-grade digital asset and blockchain data through its REST API at https://api.amberdata.com. Coverage spans spot market data (prices, OHLCV, tickers, trades, order books), derivatives across futures and options (funding rates, open interest, liquidations, implied volatility, Greeks), DeFi (DEX trades and lending), and on-chain blockchain data (blocks, transactions, addresses, tokens, transfers), plus low-latency WebSocket streaming.
 finops:
@@ -426,6 +460,15 @@ finops:
   slug: amberdata-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amberdata.png
+json_schemas:
+- name: ApiResponse
+  property_count: 4
+  slug: amberdata-api-response
+jsonld:
+- class_count: 1
+  name: Amberdata Context
+  property_count: 4
+  slug: amberdata-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at docs.amberdata.io over HTTP; 3 tools listed.
@@ -438,15 +481,15 @@ network: true
 overview: 'Amberdata publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including WebSocket Streaming API, DeFi API, Futures API, and 25 more. Tagged areas include Cryptocurrency, Blockchain, Market Data, Digital Assets, and Derivatives.
 
 
-  The Amberdata catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Amberdata catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Amberdata''s developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, pricing, and 27 more developer resources.'
+  Amberdata''s developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, pricing, and 34 more developer resources.'
 plans:
 - name: Amberdata Plans Pricing
   plan_count: 2
   slug: amberdata-plans-pricing
-random_paper: 19
+random_paper: 5
 rate_limits:
 - limit_count: 3
   name: Amberdata Rate Limits
@@ -464,35 +507,47 @@ rules:
     info: 0
     warn: 8
   slug: amberdata-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Amberdata API Rules
+  rule_count: 59
+  severity_counts:
+    error: 39
+    hint: 0
+    info: 4
+    warn: 16
+  slug: amberdata-rules
 score:
   band: developing
-  composite: 49.3
+  composite: 46.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: -0.74
       facet: regulatory
       mean: 20.6
-      score: 23.1
+      score: 15.7
       weight: 0.15
-    base: 48.94
+    base: 47.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.32
+    uncapped: 46.94
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 48.8
+    artifact_dirs: 41
+    catalog_earned: 61.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 66.3
+    catalog_gap: 53.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.4
   facets:
-    access_clarity: 29.8
-    contract_governance: 15.9
-    contract_quality: 60.2
-    developer_ergonomics: 57.7
-    discoverability: 76.7
-    operational_transparency: 52.4
+    access_clarity: 14.9
+    contract_governance: 22.0
+    contract_quality: 63.3
+    developer_ergonomics: 60.9
+    discoverability: 81.7
+    operational_transparency: 45.2
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -506,18 +561,18 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 66.7
+      marker_coverage: 0.0
       total: 27
     mcp: first-party
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 23.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 15.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -535,13 +590,13 @@ security:
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4
 skills:
-- name: Get asset prices and VWAP
+- name: get-asset-prices-and-vwap
   slug: amberdata-asset-prices-vwap
-- name: Profile an on-chain address
+- name: profile-an-on-chain-address
   slug: amberdata-onchain-address-portfolio
-- name: Analyze options volatility
+- name: analyze-options-volatility
   slug: amberdata-options-volatility-surface
-- name: Get a spot market snapshot
+- name: get-a-spot-market-snapshot
   slug: amberdata-spot-market-snapshot
 slug: amberdata
 tags:
@@ -553,5 +608,5 @@ tags:
 - DeFi
 - Onchain
 - Real-Time
-website: https://www.amberdata.io
+website: https://www.kaiko.com
 ---

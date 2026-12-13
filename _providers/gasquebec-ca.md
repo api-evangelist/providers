@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 36.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -77,6 +79,11 @@ apis:
   slug: gasquebec-ca-stations-api
 artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/gasquebec-ca/capabilities/gasquebec-ca-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/gasquebec-ca-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/gasquebec-ca/agentic-access/gasquebec-ca-agentic-access.yml
   title: ''
@@ -162,6 +169,14 @@ common:
   title: ''
   type: Website
   url: https://www.gasquebec.ca/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://gasquebec.ca/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.gasquebec.ca/.well-known/agent-skills/index.json
 created: '2026-11-09'
 description: 'gasquebec-ca is a company surfaced via the API Evangelist harvest backlog (source: mcp-registry) and added to the network as a stub for full-pipeline profiling.'
 image: https://www.gasquebec.ca/og-image.jpg
@@ -197,8 +212,8 @@ overview: 'Gas Québec publishes 1 API contract, indexed on the [APIs.io](https:
   The Gas Québec catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Gas Québec''s developer surface includes documentation, API reference, and 16 more developer resources.'
-random_paper: 15
+  Gas Québec''s developer surface includes documentation, API reference, and 19 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -223,11 +238,11 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 36.71
+    base: 36.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.35
+    uncapped: 36.25
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 52.8
     catalog_earned_first_party: 0.0
     catalog_gap: 47.3
@@ -238,7 +253,7 @@ score:
     access_clarity: 34.8
     contract_governance: 22.0
     contract_quality: 67.2
-    developer_ergonomics: 18.5
+    developer_ergonomics: 18.0
     discoverability: 66.1
     operational_transparency: 0.0
   previous_composite: 36.3
@@ -258,13 +273,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/gasquebec-ca/gasquebec-ca-2026-12-08T211427.png
 security:
 - kind: domain-security
   name: Gas Québec Domain Security

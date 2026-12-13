@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.5
-  scored_at: '2026-11-28'
+  score: 44.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 2
@@ -60,24 +62,88 @@ apis:
   baseurl_source: declared
   description: The emails API from sendar-app — 4 operation(s) for emails.
   name: sendar-app Emails API
+  phrasing_intents:
+  - id: listEmails
+    intent: List sent transactional emails
+    question: Which transactional emails have I sent recently?
+  - id: sendEmail
+    intent: Send a transactional email
+    question: How do I send a one-off transactional email from my server?
+  - id: getEmail
+    intent: Get a sent email's log
+    question: What's the status of a specific email I sent?
+  - id: listEmailEvents
+    intent: List open and click events for an email
+    question: Did the recipients open or click links in an email I sent?
+  - id: sendBatchEmails
+    intent: Send up to 100 transactional emails in one request
+    question: Can I send a batch of transactional emails in a single request?
+  phrasing_ops: 5
   slug: sendar-app-emails-api
 - baseURL: https://sendar.app/api
   baseurl_source: declared
   description: The Headless API from sendar-app — 1 operation(s) for headless.
   name: sendar-app Headless API
+  phrasing_intents:
+  - id: getHeadlessCapabilities
+    intent: Discover what I can manage
+    question: Which management capabilities does the headless API support?
+  phrasing_ops: 1
   slug: sendar-app-headless-api
 - baseURL: https://sendar.app/api
   baseurl_source: declared
   description: The Inboxes API from sendar-app — 8 operation(s) for inboxes.
   name: sendar-app Inboxes API
+  phrasing_intents:
+  - id: getInboxesStatus
+    intent: Check inbox receiving limits and availability
+    question: What are my inbox receiving limits and availability?
+  - id: getInboxes
+    intent: List receiving inboxes
+    question: Which inboxes are receiving emails?
+  - id: postInboxes
+    intent: Provision a new hosted inbox
+    question: How do I get a new email address to receive mail on?
+  - id: patchInboxesByInboxId
+    intent: Disable an inbox's receiving permanently
+    question: How do I stop an inbox from receiving emails for good?
+  - id: getInboxesByInboxIdMessages
+    intent: List received message summaries
+    question: What emails have been received on an inbox?
+  - id: getInboxesByInboxIdMessagesByMessageId
+    intent: Read an untrusted received email as text
+    question: How do I read the body of an email received on an inbox?
+  - id: deleteInboxesByInboxIdMessagesByMessageId
+    intent: Permanently delete a received email
+    question: How do I permanently delete an email from an inbox?
+  - id: getInboxesByInboxIdMessagesByMessageIdRaw
+    intent: Download the original MIME email
+    question: How do I download the original MIME of a received email?
+  phrasing_ops: 10
   slug: sendar-app-inboxes-api
 - baseURL: https://sendar.app/api
   baseurl_source: declared
   description: The Link Checks API from sendar-app — 3 operation(s) for link checks.
   name: sendar-app Link Checks API
+  phrasing_intents:
+  - id: postLinkChecks
+    intent: Queue a link check
+    question: How do I check a link for dead links before sending an email?
+  - id: getLinkChecksById
+    intent: Retrieve a link check
+    question: Has my queued link check finished?
+  - id: postLinkChecksByIdOverride
+    intent: Record an exact-content override
+    question: How do I override a link check result with my own content hash?
+  phrasing_ops: 3
   slug: sendar-app-link-checks-api
 artifact_total: 18
 common:
+- group: other
+  href: https://artifacts.apis.io/sendar-app/capabilities/sendar-app-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/sendar-app-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/sendar-app/agentic-access/sendar-app-agentic-access.yml
   title: ''
@@ -270,12 +336,12 @@ overview: 'sendar-app publishes 2 API contracts, indexed on the [APIs.io](https:
   The sendar-app catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  sendar-app''s developer surface includes signup flow, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 22 more developer resources.'
+  sendar-app''s developer surface includes signup flow, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 23 more developer resources.'
 plans:
 - name: sendar-app Plans Pricing
   plan_count: 5
   slug: sendar-app-plans-pricing
-random_paper: 15
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -291,7 +357,7 @@ rules:
   slug: sendar-app-rules
 score:
   band: developing
-  composite: 51.1
+  composite: 50.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -306,22 +372,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.26
+    base: 51.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.08
+    uncapped: 50.88
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 35
     catalog_earned: 70.8
     catalog_earned_first_party: 12.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -0.2
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
     contract_quality: 69.8
-    developer_ergonomics: 44.6
+    developer_ergonomics: 43.6
     discoverability: 60.7
     operational_transparency: 0.0
   needs_work:
@@ -330,7 +396,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.8
+  previous_composite: 51.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -347,8 +413,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

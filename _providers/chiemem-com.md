@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Remote MCP server (streamable HTTP) that lets AI apps such as Claude and Claude Code connect to a seller's Chiemem account to create and edit drafts (title, description, body, type, category, price, t
@@ -199,7 +201,7 @@ scopes:
   summary_line: 1 scope
 score:
   band: thin
-  composite: 29.0
+  composite: 28.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -208,22 +210,22 @@ score:
       mean: 17.9
       score: 26.4
       weight: 0.15
-    base: 27.76
+    base: 27.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.04
+    uncapped: 28.92
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 26.2
+    developer_ergonomics: 25.6
     discoverability: 70.0
     operational_transparency: 14.3
   jurisdiction:
@@ -249,13 +251,14 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/chiemem-com/chiemem-com-2026-12-08T195928.png
 security:
 - kind: authentication
   name: Chiemem Authentication

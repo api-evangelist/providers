@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-28'
+  score: 34.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 197
   human_in_the_loop: 29
@@ -103,6 +105,11 @@ apis:
   slug: kaeso-app-stored-responses-api
 artifact_total: 22
 common:
+- group: other
+  href: https://artifacts.apis.io/kaeso-app/capabilities/kaeso-app-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/kaeso-app-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/kaeso-app/well-known/kaeso-app-kaeso-security.txt
   title: ''
@@ -197,6 +204,10 @@ common:
   title: ''
   type: Documentation
   url: https://docs.kaeso.app
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://kaeso.app/.well-known/agent-skills/index.json
 created: '2026-11-16'
 description: Kaeso is an open-source, self‑hosted AI gateway written in Rust. It implements APIs compatible with OpenAI and Anthropic, offering features such as single sign‑on, usage budgeting, and request logging. Designed for on‑premises deployment, it enables organizations to run large language model interfaces behind their own infrastructure while maintaining control over data and access.
 image: https://kaeso.app/social/home.jpg
@@ -235,8 +246,8 @@ overview: 'Kaeso publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Kaeso catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Kaeso''s developer surface includes changelog, authentication, documentation, and 17 more developer resources.'
-random_paper: 13
+  Kaeso''s developer surface includes changelog, authentication, documentation, and 19 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -252,7 +263,7 @@ rules:
   slug: kaeso-app-rules
 score:
   band: thin
-  composite: 37.4
+  composite: 38.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -267,22 +278,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.69
+    base: 37.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.4
+    uncapped: 38.56
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 8.5
     contract_governance: 22.0
     contract_quality: 69.2
-    developer_ergonomics: 21.4
+    developer_ergonomics: 27.2
     discoverability: 76.8
     operational_transparency: 23.8
   needs_work:
@@ -307,12 +318,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/kaeso-app/kaeso-app-2026-12-08T222313.png
 security:
 - kind: authentication
   name: Kaeso Authentication

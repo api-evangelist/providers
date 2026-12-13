@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-28'
+  score: 42.0
+  scored_at: '2026-12-12'
 api_count: 4
 apis:
 - description: GetIntel API provides access to brand visibility, AI answers, competitor data, and other marketing insights. Documentation at https://getintel.ai/docs/api/reference/.
@@ -60,6 +62,11 @@ apis:
   slug: v1-api
 artifact_total: 21
 common:
+- group: other
+  href: https://artifacts.apis.io/getintel-ai/capabilities/getintel-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/getintel-ai-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/getintel-ai/plans/getintel-ai-plans-pricing.yml
   title: ''
@@ -170,9 +177,14 @@ common:
   type: Blog
   url: https://getintel.ai/blog/
 - group: start
+  href: https://app.getintel.ai/signup?ref=navbar_cta
   title: ''
   type: SignUp
   url: https://app.getintel.ai/signup?ref=navbar_cta&utm_source=landing&utm_medium=navbar&utm_campaign=founding
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://getintel.ai/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-11-10'
   detail: Documentation provides OpenAPI version info but no downloadable spec file.
@@ -237,7 +249,7 @@ overview: 'GetIntel is listed with 4 APIs on the [APIs.io](https://apis.io/) net
   The GetIntel catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  GetIntel''s developer surface includes authentication, changelog, getting-started guide, API reference, documentation, pricing, engineering blog, and 18 more developer resources.'
+  GetIntel''s developer surface includes authentication, changelog, getting-started guide, API reference, documentation, pricing, engineering blog, and 20 more developer resources.'
 plans:
 - name: GetIntel Plans Pricing
   plan_count: 7
@@ -258,7 +270,7 @@ rules:
   slug: getintel-ai-rules
 score:
   band: developing
-  composite: 42.6
+  composite: 41.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -267,22 +279,22 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 42.28
+    base: 41.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.61
+    uncapped: 41.49
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.1
   facets:
-    access_clarity: 61.7
+    access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 27.0
-    developer_ergonomics: 52.4
+    developer_ergonomics: 57.4
     discoverability: 82.1
     operational_transparency: 14.3
   needs_work:
@@ -306,13 +318,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/getintel-ai/getintel-ai-2026-12-08T212106.png
 security:
 - kind: authentication
   name: GetIntel Authentication

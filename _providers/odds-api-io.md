@@ -14,12 +14,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,16 +36,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
-    rate_limit_signal: documented
+    rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-28'
+  score: 38.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -51,7 +54,7 @@ agentic_access:
   operation_count: 33
   slug: odds-api-io-agentic-access
   summary_line: 33 operations · 3 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.odds-api.io/v3
   baseurl_source: declared
@@ -126,8 +129,28 @@ apis:
   description: The Value Bets API from Odds-API.io — 1 operation(s) for value bets.
   name: Odds-API.io Value Bets API
   slug: odds-api-io-value-bets-api
-artifact_total: 37
+- baseURL: https://api.odds-api.io/v3
+  baseurl_source: declared
+  description: The Same Game Parlays API from Odds-API.io, for same game parlays.
+  name: Odds-API.io Same Game Parlays API
+  slug: odds-api-io-same-game-parlays-api
+artifact_total: 44
 common:
+- group: agent
+  href: https://artifacts.apis.io/odds-api-io/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: build
+  href: https://artifacts.apis.io/odds-api-io/cli/odds-api-io-cli.yml
+  title: ''
+  type: CLI
+  url: cli/odds-api-io-cli.yml
+- group: other
+  href: https://artifacts.apis.io/odds-api-io/capabilities/odds-api-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/odds-api-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/odds-api-io/agentic-access/odds-api-io-agentic-access.yml
   title: ''
@@ -264,6 +287,10 @@ common:
   title: ''
   type: Pricing
   url: https://odds-api.io/pricing
+- group: other
+  title: ''
+  type: APIsJSON
+  url: https://odds-api.io/apis.json
 - group: commercial
   title: ''
   type: TermsOfService
@@ -301,17 +328,20 @@ common:
   title: ''
   type: DataLicense
   url: data-license/odds-api-io-data-license.yml
-coverage:
-  detail: the company publishes developer documentation but serves no machine-readable contract from it
-  evidence:
-  - status: null
-    url: https://docs.odds-api.io/mcp
-  - status: 200
-    url: https://odds-api.io
-  reason: no-machine-readable-spec
-  state: unreadable
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/odds-api-io/odds-api-mcp-server
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.odds-api.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.odds-api.io/.well-known/skills/index.json
 created: '2026-11-06'
-description: Odds-API.io provides real-time sports betting odds data from over 450 bookmakers across 34 sports via REST, WebSocket, and MCP interfaces. Used by more than 20,000 developers, it offers live and pre‑match odds, historical data, arbitrage and value‑bet detection, and supports betting markets such as moneyline, spreads, totals, and player props.
+description: Odds-API.io provides real-time and historical sports betting odds from 500+ bookmakers across 37 sports, including betting exchanges (Betfair Exchange, Sharp Exchange) and prediction markets (Polymarket, Kalshi), over REST, WebSocket and an MCP server. It delivers pre-match and live odds, player props, outrights, scores and bet settlement, odds movement history, value-bet, arbitrage and dropping-odds detection, and native ID mappings to bookmaker and prediction-market identifiers, with published pricing plans, rate limits and SDKs for Node.js, Python, PHP, Go and R.
 image: https://odds-api.io/og-image-v2.png
 json_schemas:
 - name: controllers.EventResponse
@@ -335,6 +365,18 @@ json_schemas:
 - name: controllers.SettlementsResponse
   property_count: 2
   slug: odds-api-io-controllers-settlements-response
+- name: controllers.SgpBookmaker
+  property_count: 4
+  slug: odds-api-io-controllers-sgp-bookmaker
+- name: controllers.SgpLegsResponse
+  property_count: 6
+  slug: odds-api-io-controllers-sgp-legs-response
+- name: controllers.SgpQuoteRequest
+  property_count: 3
+  slug: odds-api-io-controllers-sgp-quote-request
+- name: controllers.SgpQuoteResponse
+  property_count: 2
+  slug: odds-api-io-controllers-sgp-quote-response
 - name: controllers.SportResponse
   property_count: 2
   slug: odds-api-io-controllers-sport-response
@@ -373,38 +415,38 @@ modified: '2026-11-06'
 name: Odds-API.io
 nav: Providers
 network: true
-overview: 'Odds-API.io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Arbitrage Bets API, Bookmakers API, Dropping Odds API, and 11 more. Tagged areas include Sports, Odds, Betting, Real-Time, and Data.
+overview: 'Odds-API.io publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Arbitrage Bets API, Bookmakers API, Dropping Odds API, and 12 more. Tagged areas include Sports, Odds, Betting, Real-Time, and Data.
 
 
   The Odds-API.io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Odds-API.io''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 30 more developer resources.'
+  Odds-API.io''s developer surface includes CLI, authentication, changelog, documentation, API reference, getting-started guide, support, and 37 more developer resources.'
 plans:
 - name: Odds-API.io Plans Pricing
   plan_count: 5
   slug: odds-api-io-plans-pricing
-random_paper: 6
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: Odds-API.io Rate Limits
   slug: odds-api-io-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 97
+  effective_rule_count: 104
   extends:
   - spectral:oas
   name: Odds-API.io API Rules
-  rule_count: 56
+  rule_count: 63
   severity_counts:
-    error: 48
+    error: 54
     hint: 0
     info: 1
-    warn: 7
+    warn: 8
   slug: odds-api-io-rules
 score:
   band: strong
-  composite: 58.3
+  composite: 61.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -419,30 +461,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.5
+    base: 61.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.32
+    uncapped: 61.7
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 33
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.4
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 68.5
-    developer_ergonomics: 54.8
-    discoverability: 75.0
+    developer_ergonomics: 66.7
+    discoverability: 85.0
     operational_transparency: 38.1
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
   previous_composite: 58.3
   provenance:
     agentic_access: derived
@@ -451,16 +487,17 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 14
+      total: 15
     mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -474,6 +511,12 @@ security:
   name: Odds-API.io Domain Security
   slug: odds-api-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: get-odds
+  slug: odds-api-io-get-odds
+- name: odds-api-io-settlement-grade
+  slug: odds-api-io-settlement-grade
 slug: odds-api-io
 tags:
 - Sports

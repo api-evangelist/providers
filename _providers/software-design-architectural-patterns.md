@@ -18,6 +18,6 @@ layout: provider
 name: software-design-architectural-patterns
 nav: Providers
 network: true
-random_paper: 12
+random_paper: 20
 slug: software-design-architectural-patterns
 ---

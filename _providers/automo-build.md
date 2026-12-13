@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,7 +37,8 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 60.1
-  scored_at: '2026-11-28'
+  score: 57.3
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - baseURL: https://mcp.automo.build
@@ -76,7 +78,52 @@ apis:
   description: The .well Known API from Automo — 4 operation(s) for .well known.
   name: Automo .well Known API
   slug: automo-build-well-known-api
-artifact_total: 29
+- baseURL: https://autonet.work
+  baseurl_source: declared
+  description: The Agent Access pilot API from Automo, for agent access pilot.
+  name: Automo Agent Access pilot API
+  slug: automo-build-agent-access-pilot-api
+- baseURL: https://autonet.work
+  baseurl_source: declared
+  description: The Agent health (free) API from Automo, for agent health (free).
+  name: Automo Agent health (free) API
+  slug: automo-build-agent-health-free-api
+- baseURL: https://autonet.work
+  baseurl_source: declared
+  description: The Health API from Automo, for health.
+  name: Automo Health API
+  slug: automo-build-health-api
+- baseURL: https://autonet.work
+  baseurl_source: declared
+  description: The Ip API from Automo, for ip.
+  name: Automo Ip API
+  slug: automo-build-ip-api
+- baseURL: https://autonet.work
+  baseurl_source: declared
+  description: The Keys API from Automo, for keys.
+  name: Automo Keys API
+  slug: automo-build-keys-api
+- baseURL: https://autonet.work
+  baseurl_source: declared
+  description: The Probe Me API from Automo, for probe me.
+  name: Automo Probe Me API
+  slug: automo-build-probe-me-api
+- baseURL: https://autonet.work
+  baseurl_source: declared
+  description: The Trace API from Automo, for trace.
+  name: Automo Trace API
+  slug: automo-build-trace-api
+- baseURL: https://autonet.work
+  baseurl_source: declared
+  description: The Usage API from Automo, for usage.
+  name: Automo Usage API
+  slug: automo-build-usage-api
+- baseURL: https://autonet.work
+  baseurl_source: declared
+  description: The Utils API from Automo, for utils.
+  name: Automo Utils API
+  slug: automo-build-utils-api
+artifact_total: 38
 common:
 - group: operate
   href: https://artifacts.apis.io/automo-build/rate-limits/automo-build-rate-limits.yml
@@ -261,6 +308,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/automo-build-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://automo.build/.well-known/agent-skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -286,27 +337,27 @@ modified: '2026-11-02'
 name: Automo
 nav: Providers
 network: true
-overview: 'Automo publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Agent API, MCP API, OAuth API, and 2 more. Tagged areas include Artificial Intelligence, Platform, Low-Code, Automation, and Software Development.
+overview: 'Automo publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Agent API, MCP API, OAuth API, and 11 more. Tagged areas include Artificial Intelligence, Platform, Low-Code, Automation, and Software Development.
 
 
-  Automo''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, pricing, and 32 more developer resources.'
+  Automo''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, pricing, and 33 more developer resources.'
 plans:
 - name: Automo Plans Pricing
   plan_count: 0
   slug: automo-build-plans-pricing
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 1
   name: Automo Rate Limits
   slug: automo-build-rate-limits
 scopes:
 - name: Automo Scopes
-  scope_count: 0
+  scope_count: 15
   slug: automo-build-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+  summary_line: 15 scopes
 score:
-  band: developing
-  composite: 51.8
+  band: strong
+  composite: 57.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -321,22 +372,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.22
+    base: 55.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.85
+    uncapped: 57.62
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.8
   facets:
     access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 30.5
-    developer_ergonomics: 75.5
+    contract_quality: 53.2
+    developer_ergonomics: 76.0
     discoverability: 85.0
     operational_transparency: 59.5
   jurisdiction:
@@ -349,8 +400,8 @@ score:
     conformance: first-party
     contracts:
       callable: 100.0
-      derived: 9
-      marker_coverage: 64.3
+      derived: 0
+      marker_coverage: 0.0
       total: 14
     mcp: first-party
     skills: unknown
@@ -360,12 +411,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/automo-build/automo-build-2026-12-08T193411.png
 security:
 - kind: authentication
   name: Automo Authentication

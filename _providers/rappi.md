@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,23 +32,83 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.4
-  scored_at: '2026-11-28'
-api_count: 1
+  score: 28.1
+  scored_at: '2026-12-12'
+api_count: 2
 apis:
 - description: The Rappi Partners REST API is the integration surface used by approved restaurants, grocery and retail merchants, and middleware/POS providers to operate on the Rappi marketplace. Authentication is O
   name: Rappi Partners REST API
   slug: partners-api
-artifact_total: 22
+- baseURL: https://api.dev.rappi.com
+  baseurl_source: declared
+  description: Rappi API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-10); not the provider's own document.
+  name: Rappi API
+  slug: rappi-api
+artifact_total: 31
 common:
+- group: design
+  href: https://artifacts.apis.io/rappi/rules/rappi-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/rappi-rules.yml
+- group: design
+  href: https://artifacts.apis.io/rappi/json-ld/rappi-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/rappi-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/rappi/vocabulary/rappi-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/rappi-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/rappi/data-model/rappi-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/rappi-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/rappi/conformance/rappi-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/rappi-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/rappi/mcp/rappi-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/rappi-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/rappi/well-known/rappi-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/rappi-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/rappi/hosts/rappi-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/rappi-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/rappi/integrations/rappi-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/rappi-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/rappi/vendors/rappi-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/rappi-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://dev-portal.rappi.com/en/getting-started/
 - group: auth
   href: https://artifacts.apis.io/rappi/security/rappi-domain-security.yml
   title: ''
@@ -152,6 +213,30 @@ integrations:
   name: Payment Networks
 - description: RappiTravel aggregates flight and hotel inventory from third-party GDS and travel partners.
   name: Travel Suppliers
+json_schemas:
+- name: GetApiV2RestaurantsIntegrationsPublicApiMenuResponse
+  property_count: 12
+  slug: rappi-get-api-v2-restaurants-integrations-public-api-menu-response
+- name: GetApiV2RestaurantsIntegrationsPublicApiOrdersOrderidEventsR
+  property_count: 4
+  slug: rappi-get-api-v2-restaurants-integrations-public-api-orders-orderid-events-r
+- name: GetApiV2RestaurantsIntegrationsPublicApiWebhookResponse
+  property_count: 5
+  slug: rappi-get-api-v2-restaurants-integrations-public-api-webhook-response
+- name: PostApiV2RestaurantsIntegrationsPublicApiWebhookResponse
+  property_count: 5
+  slug: rappi-post-api-v2-restaurants-integrations-public-api-webhook-response
+- name: PutApiV2RestaurantsIntegrationsPublicApiAvailabilityStoresEn2
+  property_count: 6
+  slug: rappi-put-api-v2-restaurants-integrations-public-api-availability-stores-en2
+- name: PutApiV2RestaurantsIntegrationsPublicApiAvailabilityStoresEn4
+  property_count: 6
+  slug: rappi-put-api-v2-restaurants-integrations-public-api-availability-stores-en4
+jsonld:
+- class_count: 41
+  name: Rappi Context
+  property_count: 66
+  slug: rappi-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.rappi.com over HTTP.
@@ -161,37 +246,53 @@ modified: '2026-05-24'
 name: Rappi
 nav: Providers
 network: true
-overview: 'Rappi is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Delivery, Food Delivery, Grocery Delivery, On-Demand, and Last Mile Delivery.
+overview: 'Rappi is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Delivery, Food Delivery, Grocery Delivery, On-Demand, and Last Mile Delivery.
 
 
-  Rappi''s developer surface includes API reference, authentication, FAQ, engineering blog, and 15 more developer resources.'
-random_paper: 20
+  The Rappi catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Rappi''s developer surface includes getting-started guide, API reference, authentication, FAQ, engineering blog, and 25 more developer resources.'
+random_paper: 8
+rules:
+- authorship: generated
+  effective_rule_count: 79
+  extends:
+  - spectral:oas
+  name: Rappi API Rules
+  rule_count: 38
+  severity_counts:
+    error: 34
+    hint: 0
+    info: 1
+    warn: 3
+  slug: rappi-rules
 score:
-  band: minimal
-  composite: 6.3
+  band: emerging
+  composite: 16.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.11
+      contribution: -1.45
       facet: regulatory
       mean: 19.5
-      score: 5.4
+      score: 9.8
       weight: 0.15
-    base: 8.41
+    base: 17.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 6.3
+    uncapped: 16.22
   coverage:
-    artifact_dirs: 8
-    catalog_earned: 32.0
+    artifact_dirs: 20
+    catalog_earned: 57.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 83.0
+    catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.9
   facets:
     access_clarity: 0.0
-    contract_governance: 0.0
-    contract_quality: 0.0
+    contract_governance: 22.0
+    contract_quality: 26.5
     developer_ergonomics: 1.2
     discoverability: 60.0
     operational_transparency: 16.7
@@ -204,16 +305,22 @@ score:
     - latin-america
   previous_composite: 6.3
   provenance:
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
     mcp: first-party
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 5.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 9.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

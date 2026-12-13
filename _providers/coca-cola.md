@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: 'Internal API platform built on MuleSoft Anypoint that exposes reusable experience, process, and system APIs across The Coca-Cola Company''s bottling, marketing, ecommerce, and supply-chain operations. '
@@ -209,7 +211,7 @@ press:
 - date: ''
   title: Coca-Cola Refreshes Givers of the Season, Embraces AI- ...
   url: https://www.coca-colacompany.com/media-center/coca-cola-refreshes-givers-of-the-season-embraces-ai-powered-storytelling-in-global-holiday-campaign
-random_paper: 8
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: The Coca-Cola Company Rate Limits
@@ -225,9 +227,9 @@ score:
       mean: 15.1
       score: 7.8
       weight: 0.15
-    base: 14.91
+    base: 14.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.82
+    uncapped: 13.76
   coverage:
     artifact_dirs: 20
     catalog_earned: 32.0
@@ -240,7 +242,7 @@ score:
     access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 58.9
     operational_transparency: 4.8
   previous_composite: 13.8
@@ -252,8 +254,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

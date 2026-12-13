@@ -16,16 +16,17 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: half
     consent_identity: signal
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-28'
+  score: 51.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 1
@@ -57,11 +59,27 @@ apis:
   baseurl_source: spec
   description: Authentication endpoints for obtaining, refreshing, and revoking JWT tokens used to access the Prismatic API
   name: Prismatic Authentication API
+  phrasing_intents:
+  - id: refreshAuthToken
+    intent: Get a new access token with a refresh token
+    question: How do I get a fresh access token once my current one expired?
+  - id: revokeAuthToken
+    intent: Revoke a refresh token
+    question: How do I invalidate a refresh token I think was stolen?
+  - id: getAuthToken
+    intent: Get a short-lived browser auth token
+    question: How do I get a short-lived JWT to run GraphQL queries from the browser?
+  phrasing_ops: 3
   slug: prismatic-authentication-api
 - baseURL: https://app.prismatic.io
   baseurl_source: spec
   description: GraphQL API endpoint for querying and mutating Prismatic resources including customers, integrations, instances, and components
   name: Prismatic Graph QL API
+  phrasing_intents:
+  - id: executeGraphQLQuery
+    intent: Run a GraphQL query or mutation
+    question: How do I fetch a customer's integrations and instances with a GraphQL query?
+  phrasing_ops: 1
   slug: prismatic-graph-ql-api
 arazzos:
 - description: Get a short-lived token from an active web session, then list components.
@@ -85,7 +103,7 @@ arazzos:
 - description: Capture a full snapshot of customers, integrations, and instances in one pass.
   name: Prismatic Tenant Inventory Snapshot
   slug: prismatic-tenant-inventory-snapshot-workflow
-artifact_total: 256
+artifact_total: 259
 collections:
 - collection_type: postman
   name: Prismatic GraphQL API
@@ -97,6 +115,108 @@ collections:
   name: Prismatic Authentication GraphQL API
   slug: open-prismatic-graphql-api
 common:
+- group: design
+  href: https://artifacts.apis.io/prismatic/rules/prismatic-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/prismatic-rules.yml
+- group: design
+  href: https://artifacts.apis.io/prismatic/rules/prismatic-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/prismatic-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/prismatic/rules/prismatic-graphql-api-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/prismatic-graphql-api-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/prismatic/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/prismatic/data-model/prismatic-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/prismatic-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/prismatic/cli/prismatic-cli.yml
+  title: ''
+  type: CLI
+  url: cli/prismatic-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/prismatic/changelog/prismatic-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/prismatic-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/prismatic/conventions/prismatic-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/prismatic-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/prismatic/errors/prismatic-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/prismatic-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/prismatic/conformance/prismatic-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/prismatic-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/prismatic/overlays/prismatic-authentication-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/prismatic-authentication-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/prismatic/llms/prismatic-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/prismatic-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/prismatic/mcp/prismatic-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/prismatic-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/prismatic/well-known/prismatic-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/prismatic-security.txt
+- group: agent
+  href: https://artifacts.apis.io/prismatic/well-known/prismatic-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/prismatic-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/prismatic/hosts/prismatic-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/prismatic-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/prismatic/integrations/prismatic-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/prismatic-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/prismatic/vendors/prismatic-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/prismatic-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://prismatic.io/press/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://prismatic.io/solutions/leadership/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://prismatic.io/solutions/developer/
 - group: agent
   href: https://artifacts.apis.io/prismatic/agentic-access/prismatic-agentic-access.yml
   title: ''
@@ -314,6 +434,20 @@ common:
   title: ''
   type: DataLicense
   url: data-license/prismatic-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/prismatic-io/agent-skills
+coverage:
+  checked: '2026-12-10'
+  detail: Prismatic's documentation site returns HTML shells and requires JavaScript rendering, preventing retrieval of a machine-readable API contract.
+  evidence:
+  - status: 404
+    url: https://prismatic.io/openapi.json
+  - status: 404
+    url: https://prismatic.io/docs/api/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2025-06-05'
 description: The integration platform for B2B SaaS teams. Prismatic empowers everyone on your team with integration tools for devs and non-devs alike, combining a code-native TypeScript SDK with a low-code designer and an embedded marketplace for shipping customer-facing integrations.
 examples:
@@ -770,6 +904,12 @@ json_schemas:
 - name: Prismatic Integration
   property_count: 14
   slug: integration
+- name: RefreshTokenRequest
+  property_count: 1
+  slug: prismatic-refresh-token-request
+- name: TokenResponse
+  property_count: 4
+  slug: prismatic-token-response
 - name: Prismatic User
   property_count: 9
   slug: user
@@ -806,15 +946,15 @@ network: true
 overview: 'Prismatic is listed with 2 APIs on the [APIs.io](https://apis.io/) network: Authentication API and Graph QL API. Tagged areas include Embedded iPaaS, Integration, Workflows, Connectors, and AI Agents.
 
 
-  The Prismatic catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Prismatic catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Prismatic''s developer surface includes authentication, documentation, getting-started guide, CLI, changelog, engineering blog, pricing, and 41 more developer resources.'
+  Prismatic''s developer surface includes CLI, changelog, authentication, documentation, getting-started guide, engineering blog, pricing, and 63 more developer resources.'
 plans:
 - name: Prismatic Plans Pricing
   plan_count: 3
   slug: prismatic-plans-pricing
-random_paper: 10
+random_paper: 20
 rate_limits:
 - limit_count: 5
   name: Prismatic Rate Limits
@@ -843,9 +983,21 @@ rules:
     info: 2
     warn: 3
   slug: prismatic-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 94
+  extends:
+  - spectral:oas
+  name: Prismatic API Rules
+  rule_count: 53
+  severity_counts:
+    error: 51
+    hint: 0
+    info: 1
+    warn: 1
+  slug: prismatic-rules
 score:
-  band: strong
-  composite: 63.3
+  band: exemplar
+  composite: 68.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -860,23 +1012,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.76
+    base: 66.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.35
+    uncapped: 67.98
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 46
     catalog_earned: 73.0
     catalog_earned_first_party: 12.0
     catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.7
   facets:
     access_clarity: 61.7
-    contract_governance: 27.3
+    contract_governance: 45.5
     contract_quality: 78.2
-    developer_ergonomics: 67.1
-    discoverability: 66.7
+    developer_ergonomics: 72.7
+    discoverability: 80.0
     operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -886,20 +1038,22 @@ score:
   previous_composite: 63.3
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 2
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-28'
+  score: 26.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The REST-compliant, microservices-based API of ModelOp Center. It exposes the governance inventory (StoredModel entities — Use Cases and Model Implementations), snapshots (immutable model versions), a
@@ -147,6 +149,10 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/modelop-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/modelop/LLMSupportChatbot
 created: '2026-08-25'
 description: ModelOp is enterprise software for governing and operationalizing artificial intelligence at scale. Founded as Open Data Group and headquartered in Chicago, Illinois, it sells an "AI system of record" — the Enterprise AI Command Center, powered by the ModelOp AI Delivery Engine (MADE) and delivered as ModelOp Center — that lets large regulated organizations inventory every AI asset, automate the model lifecycle from intake through retirement, enforce governance and regulatory policy, and report on cost, risk and ROI across traditional machine learning, generative AI and agentic AI. The platform is customer-deployed (Helm chart on Kubernetes) with a REST-compliant microservices architecture, a `moc` CLI, OAuth 2.0/OIDC authentication against the enterprise's own identity provider, and 50+ integrations spanning cloud, AI/ML platforms, data, BI, GRC, ITSM and security systems. Because ModelOp Center runs inside the customer's own infrastructure, its Swagger UI and OpenAPI document
   are served only from a customer instance and are not published at any public URL.
@@ -162,7 +168,7 @@ overview: 'ModelOp is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The ModelOp catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  ModelOp''s developer surface includes documentation, getting-started guide, support, engineering blog, CLI, authentication, changelog, and 13 more developer resources.'
+  ModelOp''s developer surface includes documentation, getting-started guide, support, engineering blog, CLI, authentication, changelog, and 14 more developer resources.'
 plans:
 - name: ModelOp Plans Pricing
   plan_count: 0
@@ -174,7 +180,7 @@ rate_limits:
   slug: modelop-rate-limits
 score:
   band: thin
-  composite: 33.6
+  composite: 35.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -183,9 +189,9 @@ score:
       mean: 15.1
       score: 13.6
       weight: 0.15
-    base: 33.8
+    base: 35.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.58
+    uncapped: 35.08
   coverage:
     artifact_dirs: 20
     catalog_earned: 37.0
@@ -193,12 +199,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.5
   facets:
     access_clarity: 12.8
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 47.6
+    developer_ergonomics: 55.1
     discoverability: 73.2
     operational_transparency: 19.0
   jurisdiction:
@@ -218,8 +224,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

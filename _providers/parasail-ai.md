@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 24.9
-  scored_at: '2026-11-28'
+  score: 27.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -90,7 +92,7 @@ apis:
   description: Chat completions for conversational LLM workloads.
   name: Parasail Chat Completions API
   slug: parasail-ai-chat-completions-api
-artifact_total: 48
+artifact_total: 54
 collections:
 - collection_type: open
   name: Parasail Batch API
@@ -123,6 +125,96 @@ collections:
   name: Parasail Inference API
   slug: open-parasail-inference-api
 common:
+- group: start
+  title: ''
+  type: Login
+  url: https://platform.parasail.io/login
+- group: design
+  href: https://artifacts.apis.io/parasail-ai/rules/parasail-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/parasail-rules.yml
+- group: design
+  href: https://artifacts.apis.io/parasail-ai/rules/parasail-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/parasail-ai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/parasail-ai/rules/parasail-ai-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/parasail-ai-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/parasail-ai/json-ld/parasail-ai-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/parasail-ai-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/parasail-ai/vocabulary/parasail-ai-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/parasail-ai-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/parasail-ai/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/parasail-ai/data-model/parasail-ai-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/parasail-ai-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/parasail-ai/conformance/parasail-ai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/parasail-ai-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/parasail-ai/llms/parasail-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/parasail-ai-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/parasail-ai/well-known/parasail-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/parasail-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/parasail-ai/hosts/parasail-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/parasail-ai-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/parasail-ai/integrations/parasail-ai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/parasail-ai-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/parasail-ai/vendors/parasail-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/parasail-ai-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/parasail-ai/packages/parasail-ai-packages.yml
+  title: ''
+  type: Packages
+  url: packages/parasail-ai-packages.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://www.parasail.io/trust
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.parasail.io/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.parasail.io/parasail-docs/api-reference/authentication
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.parasail.io/parasail-docs/quickstart/llms.txt
 - group: company
   title: ''
   type: Website
@@ -191,10 +283,6 @@ common:
   title: ''
   type: Forums
   url: https://discord.gg/parasail
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/parasail-ai
 - group: other
   title: ''
   type: X
@@ -267,6 +355,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/parasail-ai-data-license.yml
+coverage:
+  checked: '2026-12-10'
+  detail: OpenAPI spec endpoints returned 401 unauthorized, and no machine‑readable contract was found.
+  evidence:
+  - status: 401
+    url: https://api.parasail.io/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-25T00:00:00.000Z'
 description: Parasail is an AI Supercloud — a pay-per-token GPU inference platform aimed at AI startups and developers. Parasail orchestrates rented GPU capacity across 40+ data centers in 15+ countries to serve open-weight LLMs, vision/multimodal models, embedding models, and TTS/STT models on a serverless, dedicated, or batch basis. The platform exposes OpenAI-compatible /v1 endpoints for chat completions, completions, embeddings, batch, and models, plus a control-plane /api/v1 for managing dedicated GPU deployments of any Hugging Face or custom model. Parasail serves 500B+ tokens per day and is positioned as up to 30x cheaper than legacy cloud providers, with no quotas, no rate-limit penalties, and no long-term contracts. Co-founded by Mike Henry (ex-Mythic) and Tim Harris (ex-Swift Navigation); raised a $32M Series A in April 2026 (Touring Capital and Kindred Ventures) bringing total funding to $42M.
 examples:
@@ -308,6 +404,12 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/parasail-ai.png
 json_schemas:
+- name: ChatCompletionRequest
+  property_count: 9
+  slug: parasail-ai-chat-completion-request
+- name: ChatCompletionResponse
+  property_count: 6
+  slug: parasail-ai-chat-completion-response
 - name: Parasail Batch
   property_count: 12
   slug: parasail-batch
@@ -318,6 +420,10 @@ json_schemas:
   property_count: 10
   slug: parasail-deployment
 jsonld:
+- class_count: 18
+  name: Parasail Ai Context
+  property_count: 49
+  slug: parasail-ai-context
 - class_count: 7
   name: Parasail Context
   property_count: 12
@@ -330,10 +436,10 @@ network: true
 overview: 'Parasail publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Batch API, Completions API, Deployments API, and 4 more. Tagged areas include Artificial Intelligence, GPU, Inference, LLM, and Open Source Models.
 
 
-  The Parasail catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Parasail catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Parasail''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, code examples, and 26 more developer resources.'
+  Parasail''s developer surface includes API reference, getting-started guide, authentication, developer portal, documentation, signup flow, pricing, and 44 more developer resources.'
 plans:
 - name: Parasail Plans Pricing
   plan_count: 7
@@ -355,6 +461,18 @@ rules:
     info: 1
     warn: 4
   slug: parasail-ai-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: Parasail API Rules
+  rule_count: 60
+  severity_counts:
+    error: 52
+    hint: 0
+    info: 2
+    warn: 6
+  slug: parasail-ai-rules
 - authorship: unmarked
   effective_rule_count: 46
   extends:
@@ -368,15 +486,15 @@ rules:
     warn: 2
   slug: parasail-rules
 score:
-  band: developing
-  composite: 47.1
+  band: strong
+  composite: 57.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 1.01
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 21.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -384,24 +502,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.49
+    base: 57.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.12
+    uncapped: 57.68
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 67.5
+    artifact_dirs: 39
+    catalog_earned: 72.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 47.5
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.6
   facets:
-    access_clarity: 48.9
-    contract_governance: 13.6
+    access_clarity: 55.3
+    contract_governance: 31.8
     contract_quality: 77.1
-    developer_ergonomics: 45.2
-    discoverability: 71.4
-    operational_transparency: 4.8
+    developer_ergonomics: 64.5
+    discoverability: 78.6
+    operational_transparency: 19.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -411,20 +529,23 @@ score:
   previous_composite: 47.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 21.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -438,6 +559,12 @@ security:
   name: Parasail Domain Security
   slug: parasail-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: parasail-ai-create-and-retrieve-batch
+  slug: parasail-ai-create-and-retrieve-batch
+- name: parasail-ai-files-workflow
+  slug: parasail-ai-files-workflow
 slug: parasail-ai
 tags:
 - Artificial Intelligence

@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Open access
+  label: Paid (free trial) · Open access
   onboarding: open
-  pricing: freemium
+  pricing: paid
   public: true
   source:
   - plans
@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.4
-  scored_at: '2026-11-28'
+  score: 48.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -103,6 +105,11 @@ apis:
   slug: agentic-endpoints-com-x402-api
 artifact_total: 20
 common:
+- group: other
+  href: https://artifacts.apis.io/agentic-endpoints-com/capabilities/agentic-endpoints-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/agentic-endpoints-com-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/agentic-endpoints-com/overlays/agentic-endpoints-com-openapi-overlay.yaml
   title: ''
@@ -310,12 +317,12 @@ overview: 'Agentic Endpoints publishes 1 API contract, indexed on the [APIs.io](
   The Agentic Endpoints catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Agentic Endpoints'' developer surface includes authentication, documentation, API reference, getting-started guide, support, and 32 more developer resources.'
+  Agentic Endpoints'' developer surface includes authentication, documentation, API reference, getting-started guide, support, and 33 more developer resources.'
 plans:
 - name: Agentic Endpoints Plans Pricing
   plan_count: 2
   slug: agentic-endpoints-com-plans-pricing
-random_paper: 14
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Agentic Endpoints Rate Limits
@@ -335,7 +342,7 @@ rules:
   slug: agentic-endpoints-com-rules
 score:
   band: developing
-  composite: 51.2
+  composite: 50.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -350,22 +357,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.93
+    base: 50.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.17
+    uncapped: 50.89
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 35
     catalog_earned: 55.8
     catalog_earned_first_party: 8.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 44.7
     contract_governance: 22.0
     contract_quality: 61.5
-    developer_ergonomics: 58.8
+    developer_ergonomics: 57.4
     discoverability: 85.0
     operational_transparency: 28.6
   needs_work:
@@ -391,12 +398,13 @@ score:
     regime: Payments
     regime_id: payments
     score: 25.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/agentic-endpoints-com/agentic-endpoints-com-2026-12-08T091648.png
 security:
 - kind: authentication
   name: Agentic Endpoints Authentication

@@ -18,17 +18,18 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-28'
+  score: 35.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -120,7 +122,11 @@ apis:
   description: Payouts from your balance to a recipient bank account.
   name: Omise Transfers API
   slug: omise-transfers-api
-artifact_total: 34
+artifact_total: 64
+asyncapis:
+- description: ''
+  name: Omise Webhooks
+  slug: omise-webhooks
 collections:
 - collection_type: open
   name: Omise (Opn Payments) Account API
@@ -165,6 +171,138 @@ collections:
   name: Omise (Opn Payments) API
   slug: open-omise
 common:
+- group: agent
+  href: https://artifacts.apis.io/omise/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/omise/rules/omise-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/omise-rules.yml
+- group: design
+  href: https://artifacts.apis.io/omise/json-ld/omise-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/omise-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/omise/vocabulary/omise-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/omise-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/omise/asyncapi/omise-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/omise-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/omise/data-model/omise-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/omise-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/omise/changelog/omise-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/omise-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/omise/conventions/omise-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/omise-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://docs.omise.co/security-overview
+- group: auth
+  href: https://artifacts.apis.io/omise/security/omise-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/omise-vulnerability-disclosure.yml
+- group: operate
+  href: https://artifacts.apis.io/omise/lifecycle/omise-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/omise-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/omise/lifecycle/omise-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/omise-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/omise/errors/omise-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/omise-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/omise/conformance/omise-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/omise-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/omise/hosts/omise-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/omise-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/omise/integrations/omise-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/omise-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/omise/vendors/omise-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/omise-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/omise/packages/omise-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/omise-packages.yml
+- group: build
+  href: https://artifacts.apis.io/omise/packages/omise-packages.yml
+  title: ''
+  type: Packages
+  url: packages/omise-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://docs.omise.co/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://omise.co/th/contact-support
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.omise.co
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.omise.co/en/newsroom
+- group: start
+  title: ''
+  type: Login
+  url: https://dashboard.omise.co/signin
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.omise.co/en/release-notes/international
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.omise.co/en/docs/international
+- group: auth
+  href: https://artifacts.apis.io/omise/security/omise-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/omise-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/omise/security/omise-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/omise-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/omise/capabilities/omise-capability-edges.yml
   title: ''
@@ -189,10 +327,6 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/omise
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/opn-payments
 - group: company
   title: ''
   type: Website
@@ -228,6 +362,16 @@ common:
   title: ''
   type: Website
   url: https://omise.co
+coverage:
+  checked: '2026-12-10'
+  detail: Docs are publicly available but no OpenAPI/AsyncAPI/GraphQL/WSDL spec could be retrieved.
+  evidence:
+  - status: 404
+    url: https://api.omise.co/openapi.json
+  - status: 404
+    url: https://api.omise.co/openapi.yaml
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-12'
 description: Omise (now Opn Payments, part of Opn) is a Southeast Asian online payment gateway serving Thailand, Japan, and Singapore. Its REST API lets developers accept card payments and local methods - PromptPay, TrueMoney, internet and mobile banking, installments, and QR wallets - through Charges, Tokens, Sources, and Customers, plus Refunds, Disputes, Transfers, Recipients, Schedules, Links, and Events/webhooks. Card data is tokenized on a separate PCI-scoped vault host. The company rebranded from Omise to Opn in 2022; the API keeps the api.omise.co and vault.omise.co hosts.
 finops:
@@ -239,6 +383,78 @@ finops:
   slug: omise-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/omise.png
+json_schemas:
+- name: Account
+  property_count: 10
+  slug: omise-account
+- name: Balance
+  property_count: 7
+  slug: omise-balance
+- name: CardInput
+  property_count: 7
+  slug: omise-card-input
+- name: Card
+  property_count: 13
+  slug: omise-card
+- name: ChargeCreate
+  property_count: 9
+  slug: omise-charge-create
+- name: Charge
+  property_count: 19
+  slug: omise-charge
+- name: CustomerInput
+  property_count: 4
+  slug: omise-customer-input
+- name: Customer
+  property_count: 9
+  slug: omise-customer
+- name: Deleted
+  property_count: 3
+  slug: omise-deleted
+- name: Dispute
+  property_count: 12
+  slug: omise-dispute
+- name: Event
+  property_count: 6
+  slug: omise-event
+- name: Link
+  property_count: 12
+  slug: omise-link
+- name: List
+  property_count: 7
+  slug: omise-list
+- name: RecipientInput
+  property_count: 5
+  slug: omise-recipient-input
+- name: Recipient
+  property_count: 11
+  slug: omise-recipient
+- name: Refund
+  property_count: 12
+  slug: omise-refund
+- name: ScheduleInput
+  property_count: 7
+  slug: omise-schedule-input
+- name: Schedule
+  property_count: 10
+  slug: omise-schedule
+- name: SourceCreate
+  property_count: 5
+  slug: omise-source-create
+- name: Source
+  property_count: 9
+  slug: omise-source
+- name: Token
+  property_count: 6
+  slug: omise-token
+- name: Transfer
+  property_count: 14
+  slug: omise-transfer
+jsonld:
+- class_count: 24
+  name: Omise Context
+  property_count: 88
+  slug: omise-context
 layout: provider
 modified: '2026-07-12'
 name: Omise
@@ -247,15 +463,15 @@ network: true
 overview: 'Omise publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Account API, Cards API, Charges API, and 10 more. Tagged areas include Payments, Payment Gateway, Thailand, Southeast Asia, and Charges.
 
 
-  The Omise catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Omise catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Omise''s developer surface includes authentication, documentation, engineering blog, and 11 more developer resources.'
+  Omise''s developer surface includes changelog, support, getting-started guide, authentication, documentation, engineering blog, and 35 more developer resources.'
 plans:
 - name: Omise Plans Pricing
   plan_count: 3
   slug: omise-plans-pricing
-random_paper: 21
+random_paper: 9
 rate_limits:
 - limit_count: 2
   name: Omise Rate Limits
@@ -274,15 +490,15 @@ rules:
     warn: 1
   slug: omise-rules
 score:
-  band: thin
-  composite: 28.8
+  band: strong
+  composite: 59.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.11
+      contribution: 2.43
       facet: regulatory
       mean: 19.5
-      score: 5.4
+      score: 35.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -290,24 +506,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.6
+    base: 57.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.78
+    uncapped: 59.1
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 46.5
+    artifact_dirs: 33
+    catalog_earned: 67.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.5
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 30.3
   facets:
-    access_clarity: 6.4
-    contract_governance: 13.6
-    contract_quality: 57.7
-    developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 9.5
+    access_clarity: 38.3
+    contract_governance: 35.6
+    contract_quality: 73.7
+    developer_ergonomics: 60.9
+    discoverability: 67.9
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -318,20 +534,27 @@ score:
   previous_composite: 28.8
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 13
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 5.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 35.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -345,6 +568,24 @@ security:
   name: Omise Domain Security
   slug: omise-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Omise Vulnerability Disclosure
+  slug: omise-vulnerability-disclosure
+  summary_line: Hackerone
+- kind: trust-center
+  name: Omise Trust Center
+  slug: omise-trust-center
+  summary_line: PCI DSS, GDPR
+skill_count: 4
+skills:
+- name: omise-create-token
+  slug: omise-create-token
+- name: omise-manage-customer
+  slug: omise-manage-customer
+- name: omise-refund-create-and-retrieve
+  slug: omise-refund-create-and-retrieve
+- name: omise-transfer-create-and-retrieve
+  slug: omise-transfer-create-and-retrieve
 slug: omise
 tags:
 - Payments

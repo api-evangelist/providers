@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.4
-  scored_at: '2026-11-28'
+  score: 45.5
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Programmatic API for Squaredup observability platform.
@@ -55,7 +57,7 @@ apis:
 - description: 'squaredup-com API as documented publicly: 20 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: squaredup-com API
   slug: squaredup-com-api
-artifact_total: 14
+artifact_total: 13
 common:
 - group: agent
   href: https://artifacts.apis.io/squaredup-com/mcp/squaredup-com-hosted-mcp.yml
@@ -333,6 +335,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/squaredup-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/squaredup/mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/squaredup/plugins
 created: '2026-10-30'
 description: SquaredUp provides a total observability platform delivering unified dashboards, monitoring and analytics across 100+ tools without data migration. It helps modern enterprises build, run, and optimize complex digital services by surfacing data for faster, better decisions. Features include AI‑driven SmartViz assistant, extensive plugins, API & automation capabilities, and a SaaS offering for IT, DevOps, SRE, MSPs and platform engineering teams.
 finops:
@@ -373,12 +383,12 @@ overview: 'squaredup-com is listed with 2 APIs on the [APIs.io](https://apis.io/
   The squaredup-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  squaredup-com''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 51 more developer resources.'
+  squaredup-com''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 53 more developer resources.'
 plans:
 - name: squaredup-com Plans Pricing
   plan_count: 4
   slug: squaredup-com-plans-pricing
-random_paper: 24
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: squaredup-com Rate Limits
@@ -396,25 +406,20 @@ rules:
     info: 1
     warn: 1
   slug: squaredup-com-rules
-scopes:
-- name: squaredup-com Scopes
-  scope_count: 0
-  slug: squaredup-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 52.7
+  band: thin
+  composite: 36.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.88
+      contribution: 0.24
       facet: regulatory
       mean: 15.1
-      score: 34.3
+      score: 16.7
       weight: 0.15
-    base: 49.86
+    base: 35.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.74
+    uncapped: 36.23
   coverage:
     artifact_dirs: 40
     catalog_earned: 63.8
@@ -422,14 +427,14 @@ score:
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -16.5
   facets:
-    access_clarity: 74.5
+    access_clarity: 38.3
     contract_governance: 22.0
     contract_quality: 22.4
-    developer_ergonomics: 64.3
+    developer_ergonomics: 34.2
     discoverability: 76.7
-    operational_transparency: 47.6
+    operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -450,10 +455,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 16.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

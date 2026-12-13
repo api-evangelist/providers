@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.3
-  scored_at: '2026-11-28'
+  score: 52.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -62,31 +64,109 @@ apis:
   baseurl_source: declared
   description: Contact groups you own or that are shared with you — deprecated
   name: Mixmax Contact Groups API
+  phrasing_intents:
+  - id: listContactGroups
+    intent: List my contact groups
+    question: Which contact groups have I created or been shared?
+  - id: createContactGroup
+    intent: Create a contact group
+    question: How do I create a new contact group?
+  - id: getContactGroup
+    intent: Get a contact group
+    question: What are the details of one contact group?
+  - id: updateContactGroup
+    intent: Edit a contact group
+    question: How do I rename or edit a contact group?
+  - id: deleteContactGroup
+    intent: Delete a contact group
+    question: How do I delete a contact group I no longer need?
+  - id: listContactGroupMembers
+    intent: List a contact group's members
+    question: Who is in a particular contact group?
+  - id: addContactGroupMember
+    intent: Add a contact to a group
+    question: How do I add a contact to an existing contact group?
+  - id: removeContactGroupMember
+    intent: Remove a contact from a group
+    question: How do I take a contact out of a group?
+  phrasing_ops: 8
   slug: mixmax-contact-groups-api
 - baseURL: https://api.mixmax.com/v1
   baseurl_source: declared
   description: Mixmax Contacts (people you've emailed) — deprecated resource group
   name: Mixmax Contacts API
+  phrasing_intents:
+  - id: listContacts
+    intent: List my Mixmax contacts
+    question: Who have I emailed through Mixmax?
+  - id: createContacts
+    intent: Add a new contact to Mixmax
+    question: How do I add an email contact to Mixmax?
+  - id: queryContacts
+    intent: Search for contacts across Mixmax, Google and Salesforce
+    question: Can I search contacts in Mixmax and Google at the same time?
+  - id: getContact
+    intent: Get a contact
+    question: What details are stored for one contact?
+  - id: updateContact
+    intent: Update a contact
+    question: How do I correct a person's email in my contacts?
+  - id: deleteContact
+    intent: Delete a contact
+    question: How do I remove someone from my contacts?
+  - id: listContactNotes
+    intent: List notes on a contact
+    question: What notes have I written about a particular contact?
+  - id: createContactNote
+    intent: Add a note to a contact
+    question: How do I jot down a note about a contact?
+  phrasing_ops: 10
   slug: mixmax-contacts-api
 - baseURL: https://api.mixmax.com/v1
   baseurl_source: declared
   description: File requests you've sent out
   name: Mixmax File Requests API
+  phrasing_intents:
+  - id: listFileRequests
+    intent: List file requests I've sent
+    question: Which file requests have I sent out?
+  phrasing_ops: 1
   slug: mixmax-file-requests-api
 - baseURL: https://api.mixmax.com/v1
   baseurl_source: declared
   description: Meeting Copilot summaries and transcripts (requires mixmaxApi feature)
   name: Mixmax Meetings API
+  phrasing_intents:
+  - id: searchMeetingSummaries
+    intent: Search meeting summaries
+    question: Can I find meeting summaries where the authenticated user was the owner?
+  - id: getMeetingTranscript
+    intent: Get a meeting transcript
+    question: How do I get the full transcript with speaker names and timestamps for a meeting?
+  phrasing_ops: 2
   slug: mixmax-meetings-api
 - baseURL: https://api.mixmax.com/v1
   baseurl_source: declared
   description: Sequences you have access to, and their recipients
   name: Mixmax Sequences API
+  phrasing_intents:
+  - id: listSequences
+    intent: List email sequences
+    question: Which email sequences do I have access to?
+  - id: listSequenceRecipients
+    intent: List activated recipients of a sequence
+    question: Who has been activated on a sequence?
+  phrasing_ops: 2
   slug: mixmax-sequences-api
 - baseURL: https://api.mixmax.com/v1
   baseurl_source: declared
   description: Snippet tag management
   name: Mixmax Snippet Tags API
+  phrasing_intents:
+  - id: deleteSnippetTag
+    intent: Delete a snippet tag
+    question: How do I remove a snippet tag I no longer use?
+  phrasing_ops: 1
   slug: mixmax-snippet-tags-api
 artifact_total: 27
 asyncapis:
@@ -308,7 +388,7 @@ plans:
 - name: Mixmax Price Estimates
   plan_count: 0
   slug: mixmax-price-estimates
-random_paper: 10
+random_paper: 16
 rate_limits:
 - limit_count: 1
   name: Mixmax Rate Limits
@@ -333,7 +413,7 @@ scopes:
   summary_line: 3 scopes
 score:
   band: strong
-  composite: 58.9
+  composite: 58.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -348,9 +428,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.89
+    base: 56.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.92
+    uncapped: 58.64
   coverage:
     artifact_dirs: 40
     catalog_earned: 64.5
@@ -358,12 +438,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
     contract_quality: 25.5
-    developer_ergonomics: 61.9
+    developer_ergonomics: 60.5
     discoverability: 73.2
     operational_transparency: 57.1
   previous_composite: 58.9
@@ -389,8 +469,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

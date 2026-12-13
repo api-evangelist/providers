@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: true
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 46.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'SetLuca API as documented publicly: 86 operations. Contract generated from the documentation by API Evangelist (2026-11-24); not the provider''s own document.'
@@ -277,7 +279,7 @@ rules:
   slug: setluca-com-rules
 score:
   band: strong
-  composite: 57.5
+  composite: 57.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -292,21 +294,22 @@ score:
       mean: 7.06
       score: 100.0
       weight: 0.1
-    base: 46.95
+    base: 46.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.5
+    uncapped: 57.26
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 81.8
     catalog_earned_first_party: 24.0
     catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.2
   facets:
     access_clarity: 68.1
     contract_governance: 35.6
     contract_quality: 28.9
-    developer_ergonomics: 50.0
+    developer_ergonomics: 48.8
     discoverability: 75.0
     operational_transparency: 33.3
   needs_work:
@@ -315,6 +318,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 57.5
   provenance:
     conformance: first-party
     contracts:
@@ -333,8 +337,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 100.0

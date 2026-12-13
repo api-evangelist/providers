@@ -17,35 +17,37 @@ access_model:
 agent_readiness:
   band: agent-ready
   dimensions:
-    agent_card: false
+    agent_card: flavored
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: deployed
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-28'
+  score: 34.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -161,6 +163,28 @@ apis:
     question: What are the latest exchange rates against the US dollar?
   phrasing_ops: 1
   slug: exchangerate-api-latest-api
+- baseURL: https://v6.exchangerate-api.com/v6
+  baseurl_source: declared
+  description: Real-time and historical currency exchange rate endpoints
+  name: ExchangeRate-API Exchange Rates API
+  phrasing_intents:
+  - id: getLatestRates
+    intent: Get latest exchange rates for a base currency
+    question: What are today's exchange rates for USD against every other currency?
+  - id: getLatestRatesBearer
+    intent: Get latest exchange rates with Bearer token
+    question: Can I fetch today's exchange rates using a Bearer token instead of an API key in the path?
+  - id: getPairRate
+    intent: Get the conversion rate between two currencies
+    question: How many Japanese yen is one US dollar right now?
+  - id: getPairConversion
+    intent: Convert an amount between two currencies
+    question: How much is 100 US dollars in Japanese yen?
+  - id: getHistoricalRates
+    intent: Get past exchange rates for a specific day
+    question: What were the exchange rates on January 1, 2020?
+  phrasing_ops: 5
+  slug: exchangerate-api-exchange-rates-api
 arazzos:
 - description: Discover supported currencies, pull latest rates, then convert a specific pair.
   name: ExchangeRate-API Codes to Conversion
@@ -180,7 +204,7 @@ arazzos:
 - description: Check remaining quota, then use the keyed endpoint or fall back to open access.
   name: ExchangeRate-API Quota Guarded Rates
   slug: exchangerate-api-quota-guarded-rates-workflow
-artifact_total: 91
+artifact_total: 96
 collections:
 - collection_type: postman
   name: ExchangeRate-API
@@ -210,6 +234,71 @@ collections:
   name: ExchangeRate-API
   slug: open-exchangerate-api
 common:
+- group: design
+  href: https://artifacts.apis.io/exchangerate-api/rules/exchangerate-api-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/exchangerate-api-rules.yml
+- group: design
+  href: https://artifacts.apis.io/exchangerate-api/rules/exchangerate-api-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/exchangerate-api-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/exchangerate-api/json-ld/exchangerate-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/exchangerate-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/exchangerate-api/data-model/exchangerate-api-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/exchangerate-api-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/exchangerate-api/errors/exchangerate-api-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/exchangerate-api-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/exchangerate-api/conformance/exchangerate-api-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/exchangerate-api-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/exchangerate-api/overlays/exchangerate-api-account-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/exchangerate-api-account-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/exchangerate-api/a2a/exchangerate-api-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/exchangerate-api-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/exchangerate-api/well-known/exchangerate-api-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/exchangerate-api-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/exchangerate-api/hosts/exchangerate-api-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/exchangerate-api-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/exchangerate-api/integrations/exchangerate-api-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/exchangerate-api-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/exchangerate-api/vendors/exchangerate-api-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/exchangerate-api-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/exchangerate-api/packages/exchangerate-api-packages.yml
+  title: ''
+  type: Packages
+  url: packages/exchangerate-api-packages.yml
 - group: other
   href: https://artifacts.apis.io/exchangerate-api/capabilities/exchangerate-api-capability-edges.yml
   title: ''
@@ -346,10 +435,6 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.exchangerate-api.com/terms
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.exchangerate-api.com/privacy-policy
 - group: operate
   title: ''
   type: Support
@@ -470,14 +555,26 @@ json_schemas:
   property_count: 4
   slug: exchangerate-api-error
 - name: HistoricalRatesResponse
+  property_count: 9
+  slug: exchangerate-api-historical-rates-response
+- name: HistoricalRatesResponse
   property_count: 10
   slug: exchangerate-api-historical
+- name: LatestRatesResponse
+  property_count: 9
+  slug: exchangerate-api-latest-rates-response
 - name: LatestRatesResponse
   property_count: 9
   slug: exchangerate-api-latest-rates
 - name: OpenAccessResponse
   property_count: 11
   slug: exchangerate-api-open-access
+- name: PairConversionResponse
+  property_count: 11
+  slug: exchangerate-api-pair-conversion-response
+- name: PairRateResponse
+  property_count: 10
+  slug: exchangerate-api-pair-rate-response
 - name: PairResponse
   property_count: 11
   slug: exchangerate-api-pair
@@ -533,13 +630,13 @@ modified: '2026-05-29'
 name: ExchangeRate-API
 nav: Providers
 network: true
-overview: 'ExchangeRate-API publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Enriched Data API, Historical Rates API, Latest Rates API, and 7 more. Tagged areas include Foreign Exchange, Financial Data, Currency Conversion, and Public APIs.
+overview: 'ExchangeRate-API publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Enriched Data API, Historical Rates API, Latest Rates API, and 8 more. Tagged areas include Foreign Exchange, Financial Data, Currency Conversion, Public APIs, and Forex Data.
 
 
   The ExchangeRate-API catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  ExchangeRate-API''s developer surface includes authentication, documentation, API reference, code examples, pricing, signup flow, support, and 31 more developer resources.'
+  ExchangeRate-API''s developer surface includes authentication, documentation, API reference, code examples, pricing, signup flow, support, and 43 more developer resources.'
 plans:
 - name: ExchangeRate-API Plans Pricing
   plan_count: 6
@@ -550,12 +647,12 @@ plans:
 - name: Exchangerate Plans Pricing
   plan_count: 4
   slug: exchangerate-plans-pricing
-random_paper: 10
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: ExchangeRate-API Rate Limits
   slug: exchangerate-api-rate-limits
-- limit_count: 0
+- limit_count: 4
   name: Exchangerate Rate Limits
   slug: exchangerate-rate-limits
 rules:
@@ -582,8 +679,8 @@ rules:
     warn: 1
   slug: exchangerate-api-rules
 score:
-  band: developing
-  composite: 53.3
+  band: strong
+  composite: 56.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -592,23 +689,23 @@ score:
       mean: 15.1
       score: 14.7
       weight: 0.15
-    base: 53.32
+    base: 56.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.26
+    uncapped: 56.74
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 80.8
+    artifact_dirs: 41
+    catalog_earned: 85.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 34.3
+    catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.9
   facets:
     access_clarity: 63.8
-    contract_governance: 23.5
-    contract_quality: 79.3
-    developer_ergonomics: 41.7
-    discoverability: 61.7
+    contract_governance: 28.0
+    contract_quality: 83.7
+    developer_ergonomics: 40.7
+    discoverability: 82.1
     operational_transparency: 26.2
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -616,22 +713,24 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.3
+  previous_composite: 53.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 23
+      marker_coverage: 63.6
+      total: 11
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -662,6 +761,10 @@ tags:
 - Financial Data
 - Currency Conversion
 - Public APIs
+- Forex Data
+- E-Commerce
+- Dashboards
+- Spreadsheets
 use_cases:
 - description: Show product prices in the visitor's local currency on storefronts and checkout pages.
   name: E-commerce Multi-currency Display

@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-28'
+  score: 25.0
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: Versioned /v1 REST API for the Zenoss (Virtana Service Observability) platform. Covers the data receiver (metrics, events, entity models), event query and event management, model context (entity searc
@@ -248,14 +250,14 @@ plans:
 - name: Zenoss Plans Pricing
   plan_count: 0
   slug: zenoss-plans-pricing
-random_paper: 24
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Zenoss Rate Limits
   slug: zenoss-rate-limits
 score:
   band: developing
-  composite: 48.9
+  composite: 48.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -264,9 +266,9 @@ score:
       mean: 15.1
       score: 23.5
       weight: 0.15
-    base: 47.62
+    base: 47.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.88
+    uncapped: 48.62
   coverage:
     artifact_dirs: 27
     catalog_earned: 44.5
@@ -274,12 +276,12 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 40.4
     contract_governance: 31.8
     contract_quality: 39.0
-    developer_ergonomics: 56.5
+    developer_ergonomics: 55.2
     discoverability: 78.6
     operational_transparency: 52.4
   previous_composite: 48.9
@@ -293,8 +295,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

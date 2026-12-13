@@ -10,13 +10,13 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: true
@@ -31,6 +31,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +40,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-28'
+  score: 37.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Hosted MCP server over Streamable HTTP exposing nine tools — get_config, list_jurisdictions, verify_business, search_entities, check_job_status, get_entity, get_entity_history, get_account and purchas
@@ -194,6 +195,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/bizverify-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://bizverify.co/.well-known/agent-skills/index.json
 created: '2026-08-02'
 description: 'BizVerify is a business entity verification (KYB) API built for AI agents as much as for developers. It confirms business registrations, status, good standing and available public company details across supported US and international jurisdictions, through a REST API and a hosted MCP server that exposes the same capability as nine tools. The agent surface is the unusual part for a provider this size: alongside the OpenAPI it publishes an llms.txt, a proper RFC 9727 API catalog served as application/linkset+json, per-vendor tool manifests at /tools/openai.json and /tools/anthropic.json, and an open-source MCP client repository. Access is credit-based with a free-tier allowance, and the MCP server answers tools/list without credentials.'
 layout: provider
@@ -211,8 +216,8 @@ overview: 'BizVerify publishes 1 API contract, indexed on the [APIs.io](https://
   The BizVerify catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  BizVerify''s developer surface includes documentation and 15 more developer resources.'
-random_paper: 24
+  BizVerify''s developer surface includes documentation and 16 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -228,7 +233,7 @@ rules:
   slug: bizverify-rules
 score:
   band: thin
-  composite: 31.5
+  composite: 28.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -237,15 +242,20 @@ score:
       mean: 15.1
       score: 7.8
       weight: 0.15
+    - against: base
+      contribution: -3.32
+      facet: open_source
+      score: 0.0
+      weight: 0.1
     - against: peer mean
       contribution: -0.71
       facet: upsert
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.29
+    base: 33.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.49
+    uncapped: 28.08
   coverage:
     artifact_dirs: 15
     catalog_earned: 36.5
@@ -253,14 +263,17 @@ score:
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.4
   facets:
     access_clarity: 38.3
     contract_governance: 13.6
     contract_quality: 50.0
-    developer_ergonomics: 16.0
+    developer_ergonomics: 15.6
     discoverability: 76.7
     operational_transparency: 4.8
+  open_source:
+    applies: true
+    score: 0.0
   previous_composite: 31.5
   provenance:
     contracts:
@@ -275,8 +288,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

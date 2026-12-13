@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.1
-  scored_at: '2026-11-28'
+  score: 44.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 40
   human_in_the_loop: 0
@@ -58,114 +60,385 @@ apis:
   baseurl_source: declared
   description: Access to authentication endpoints
   name: Namirial Auth API
+  phrasing_intents:
+  - id: getAuthAuthorize
+    intent: Start the authorization code flow
+    question: How do I begin the OAuth2 authorization code flow for eSAW?
+  - id: postAuthToken
+    intent: Exchange an authorization code for tokens
+    question: How do I get access and refresh tokens from an authorization code?
+  - id: postAuthInstancesFind
+    intent: Find authentication instances for a client
+    question: Which authentication instances exist for my client?
+  - id: getAuthUserinfo
+    intent: Get the authenticated user's information
+    question: What user information is available after I authenticate?
+  phrasing_ops: 4
   slug: namirial-auth-api
 - baseURL: https://saas.esignanywhere.net/api
   baseurl_source: declared
   description: The Authorization API from Namirial — 2 operation(s) for authorization.
   name: Namirial Authorization API
+  phrasing_intents:
+  - id: Authorization_WhoAmI
+    intent: Get the authenticated user's details
+    question: Which Namirial user am I authenticated as?
+  - id: Authorization_Validate
+    intent: Check my API authorization
+    question: Is my current token authorized to use the API?
+  phrasing_ops: 2
   slug: namirial-authorization-api
 - baseURL: https://saas.esignanywhere.net/api
   baseurl_source: declared
   description: The AutomaticProfile API from Namirial — 1 operation(s) for automaticprofile.
   name: Namirial Automatic Profile API
+  phrasing_intents:
+  - id: AutomaticProfile_GetAll
+    intent: List automatic signing profiles
+    question: Which automatic signing profiles are available for my organization?
+  phrasing_ops: 1
   slug: namirial-automaticprofile-api
 - baseURL: https://saas.esignanywhere.net/api
   baseurl_source: declared
   description: Manage clients
   name: Namirial Clients API
+  phrasing_intents:
+  - id: getClients
+    intent: List clients
+    question: Which clients are registered in Namirial Connectors?
+  - id: postClients
+    intent: Create a client
+    question: How do I add a new client to Connectors?
+  - id: getClientsByClientId
+    intent: Get a client's details
+    question: What details are stored for a specific client?
+  - id: putClientsByClientId
+    intent: Change a client's password
+    question: How do I reset the password of a client?
+  - id: deleteClientsByClientId
+    intent: Delete a client
+    question: How do I remove a client from Connectors?
+  phrasing_ops: 5
   slug: namirial-clients-api
 - baseURL: https://saas.esignanywhere.net/api
   baseurl_source: declared
   description: Manage association between clients and instances
   name: Namirial Clients Instances API
+  phrasing_intents:
+  - id: postClientsInstances
+    intent: Assign an instance to a client
+    question: How do I attach an instance to a client?
+  - id: deleteClientsInstancesByClientIdByInstanceId
+    intent: Remove an instance from a client
+    question: How do I take an instance away from a client?
+  phrasing_ops: 2
   slug: namirial-clientsinstances-api
 - baseURL: https://saas.esignanywhere.net/api
   baseurl_source: declared
   description: Manage documents
   name: Namirial Documents API
+  phrasing_intents:
+  - id: getDocumentsByDocumentId
+    intent: Download a document from eSAW
+    question: How do I download a signed document from eSAW by its ID?
+  - id: getDocumentsUrls
+    intent: Get presigned URLs for document downloads
+    question: How do I get presigned URLs to download documents?
+  phrasing_ops: 2
   slug: namirial-documents-api
 - baseURL: https://saas.esignanywhere.net/api
   baseurl_source: declared
   description: The Draft API from Namirial — 10 operation(s) for draft.
   name: Namirial Draft API
+  phrasing_intents:
+  - id: Draft_Get
+    intent: Get an overview of a draft
+    question: What is the status and signer order of a draft?
+  - id: Draft_GetFiles
+    intent: Get the documents in a draft
+    question: Which documents are attached to a draft?
+  - id: Draft_GetElements
+    intent: Get the form fields in a draft's documents
+    question: What form fields are in the documents of a draft?
+  - id: Draft_GetConfiguration
+    intent: Get a draft's signing configuration
+    question: What signing configuration does a draft use?
+  - id: Draft_Find
+    intent: Find drafts by date or text
+    question: Which drafts were created between two dates?
+  - id: Draft_SendDraft
+    intent: Send a draft to its signers
+    question: How do I send a draft so signers can sign it?
+  - id: Draft_Create
+    intent: Create a new signing draft
+    question: How do I create a draft with documents and signing steps?
+  - id: Draft_Delete
+    intent: Delete a draft
+    question: How do I delete a draft I no longer need?
+  phrasing_ops: 10
   slug: namirial-draft-api
 - baseURL: https://saas.esignanywhere.net/api
   baseurl_source: declared
   description: The DraftActivity API from Namirial — 1 operation(s) for draftactivity.
   name: Namirial Draft Activity API
+  phrasing_intents:
+  - id: DraftActivity_Replace
+    intent: Replace an activity on a draft
+    question: How do I swap out an existing activity on a draft for a new one?
+  phrasing_ops: 1
   slug: namirial-draftactivity-api
 - baseURL: https://saas.esignanywhere.net/api
   baseurl_source: declared
   description: The Envelope API from Namirial — 13 operation(s) for envelope.
   name: Namirial Envelope API
+  phrasing_intents:
+  - id: Envelope_Get
+    intent: Get an envelope overview
+    question: What is the status of a specific envelope?
+  - id: Envelope_GetFiles
+    intent: Get an envelope's documents and files
+    question: Where can I download the documents in an envelope?
+  - id: Envelope_GetHistory
+    intent: Get an envelope's event history
+    question: What actions have been recorded on an envelope?
+  - id: Envelope_GetElements
+    intent: Get the form elements in an envelope
+    question: Which form fields are in the documents of an envelope?
+  - id: Envelope_GetViewerLinks
+    intent: Get links to the SignAnyWhere Viewer
+    question: Where can recipients open an envelope in the viewer?
+  - id: Envelope_GetConfiguration
+    intent: Get an envelope's configuration
+    question: What are the settings of an envelope?
+  - id: Envelope_Find
+    intent: Find envelopes by filter
+    question: Which envelopes were sent by a particular sender?
+  - id: Envelope_Send
+    intent: Create and send an envelope
+    question: How do I send a new envelope with documents and signers?
+  phrasing_ops: 13
   slug: namirial-envelope-api
 - baseURL: https://saas.esignanywhere.net/api
   baseurl_source: declared
   description: The EnvelopeActivity API from Namirial — 2 operation(s) for envelopeactivity.
   name: Namirial Envelope Activity API
+  phrasing_intents:
+  - id: EnvelopeActivity_Delete
+    intent: Delete an unfinished activity
+    question: How do I remove an unfinished step from an active envelope?
+  - id: EnvelopeActivity_Replace
+    intent: Replace an unfinished activity
+    question: Can I swap an unfinished envelope activity for a new one?
+  phrasing_ops: 2
   slug: namirial-envelopeactivity-api
 - baseURL: https://saas.esignanywhere.net/api
   baseurl_source: declared
   description: The EnvelopeBulk API from Namirial — 7 operation(s) for envelopebulk.
   name: Namirial Envelope Bulk API
+  phrasing_intents:
+  - id: EnvelopeBulk_Get
+    intent: Get an envelope bulk and its children
+    question: How do I see the status of every envelope in a bulk?
+  - id: EnvelopeBulk_Find
+    intent: Find envelope bulks by criteria
+    question: Which envelope bulks were sent to a particular recipient?
+  - id: EnvelopeBulk_Send
+    intent: Create and send an envelope bulk
+    question: How do I send a batch of envelopes to several recipients?
+  - id: EnvelopeBulk_Cancel
+    intent: Cancel all envelopes in a bulk
+    question: How do I cancel every active envelope in a bulk?
+  - id: EnvelopeBulk_Delete
+    intent: Delete an envelope bulk and its children
+    question: How do I permanently delete a bulk envelope and its envelopes?
+  - id: EnvelopeBulk_Remind
+    intent: Remind recipients of a bulk
+    question: How do I nudge recipients who haven't signed a bulk envelope?
+  - id: EnvelopeBulk_RestartExpired
+    intent: Restart expired envelopes in a bulk
+    question: How do I restart envelopes in a bulk that expired?
+  phrasing_ops: 7
   slug: namirial-envelopebulk-api
 - baseURL: https://saas.esignanywhere.net/api
   baseurl_source: declared
   description: Manage eSignAnyWhere envelope
   name: Namirial Envelopes API
+  phrasing_intents:
+  - id: postEnvelopes
+    intent: List envelopes
+    question: Which envelopes are still waiting for signature?
+  - id: getEnvelopesByEnvelopeId
+    intent: Get an envelope
+    question: What is the status of a specific envelope?
+  phrasing_ops: 2
   slug: namirial-envelopes-api
 - baseURL: https://saas.esignanywhere.net/api
   baseurl_source: declared
   description: The File API from Namirial — 4 operation(s) for file.
   name: Namirial File API
+  phrasing_intents:
+  - id: File_DownloadCompleted
+    intent: Download a file from a completed envelope
+    question: How do I download a file that belongs to an envelope I already completed?
+  - id: File_Delete
+    intent: Delete an uploaded file
+    question: How do I remove an uploaded file I no longer need?
+  - id: File_Upload
+    intent: Upload a file for temporary use
+    question: How do I upload a PDF to use in envelopes later?
+  - id: File_Prepare
+    intent: Prepare uploaded files for envelopes
+    question: How do I extract elements and tags from files I've uploaded?
+  phrasing_ops: 4
   slug: namirial-file-api
 - baseURL: https://saas.esignanywhere.net/api
   baseurl_source: declared
   description: Manage instances
   name: Namirial Instances API
+  phrasing_intents:
+  - id: getInstances
+    intent: List eSaw instances
+    question: Which eSaw instances are configured in my Namirial account?
+  - id: postInstances
+    intent: Create an eSaw instance
+    question: How do I add a new eSaw instance to my account?
+  - id: getInstancesByInstanceId
+    intent: Get an eSaw instance
+    question: What domain URI and version does a specific eSaw instance use?
+  - id: putInstancesByInstanceId
+    intent: Edit an eSaw instance
+    question: How do I change the eSaw domain URI of an existing instance?
+  - id: deleteInstancesByInstanceId
+    intent: Delete an eSaw instance
+    question: How do I remove an eSaw instance from my account?
+  phrasing_ops: 5
   slug: namirial-instances-api
 - baseURL: https://saas.esignanywhere.net/api
   baseurl_source: declared
   description: The License API from Namirial — 1 operation(s) for license.
   name: Namirial License API
+  phrasing_intents:
+  - id: License_Get
+    intent: Check the current license status
+    question: Is my organization's license still valid?
+  phrasing_ops: 1
   slug: namirial-license-api
 - baseURL: https://saas.esignanywhere.net/api
   baseurl_source: declared
   description: Manage connector organizations
   name: Namirial Organizations API
+  phrasing_intents:
+  - id: getOrganizations
+    intent: Find an organization by email
+    question: How do I look up an organization using its email address?
+  - id: getAuthOrganizations
+    intent: List organizations
+    question: Which organizations are available to my account?
+  - id: postAuthOrganizations
+    intent: Create an organization
+    question: How do I create a new organization?
+  - id: getAuthOrganizationsByOrganizationId
+    intent: Get an organization
+    question: What are the details of a specific organization?
+  - id: putAuthOrganizationsByOrganizationId
+    intent: Edit an organization
+    question: How do I rename an organization?
+  - id: deleteAuthOrganizationsByOrganizationId
+    intent: Delete an organization
+    question: How do I delete an organization?
+  phrasing_ops: 6
   slug: namirial-organizations-api
 - baseURL: https://saas.esignanywhere.net/api
   baseurl_source: declared
   description: Manage association between organizations and instances
   name: Namirial Organizations Instances API
+  phrasing_intents:
+  - id: postAuthOrganizationsInstances
+    intent: Assign an instance to an organization
+    question: How do I assign a signing instance to an organization?
+  - id: deleteAuthOrganizationsInstancesByOrganizationIdByInstanceId
+    intent: Remove an instance from an organization
+    question: How do I detach a signing instance from an organization?
+  phrasing_ops: 2
   slug: namirial-organizationsinstances-api
 - baseURL: https://saas.esignanywhere.net/api
   baseurl_source: declared
   description: Manage process signature
   name: Namirial Processes API
+  phrasing_intents:
+  - id: postProcessesCreateDraft
+    intent: Create a draft signing process
+    question: How do I start a new signing process from a template?
+  - id: getProcessesByProcessId
+    intent: Get a signing process
+    question: What are the details of a signing process?
+  phrasing_ops: 2
   slug: namirial-processes-api
 - baseURL: https://saas.esignanywhere.net/api
   baseurl_source: declared
   description: The SealingCertificate API from Namirial — 1 operation(s) for sealingcertificate.
   name: Namirial Sealing Certificate API
+  phrasing_intents:
+  - id: SealingCertificate_GetAll
+    intent: List sealing certificates
+    question: Which sealing certificates are available to my organization?
+  phrasing_ops: 1
   slug: namirial-sealingcertificate-api
 - baseURL: https://saas.esignanywhere.net/api
   baseurl_source: declared
   description: The System API from Namirial — 1 operation(s) for system.
   name: Namirial System API
+  phrasing_intents:
+  - id: System_Version
+    intent: Get the eSignAnyWhere system version
+    question: Which version of eSignAnyWhere is the system running?
+  phrasing_ops: 1
   slug: namirial-system-api
 - baseURL: https://saas.esignanywhere.net/api
   baseurl_source: declared
   description: The Team API from Namirial — 2 operation(s) for team.
   name: Namirial Team API
+  phrasing_intents:
+  - id: Team_Get
+    intent: List the organization's teams
+    question: Which teams exist in our organization?
+  - id: Team_Replace
+    intent: Replace the organization's teams
+    question: How do I overwrite all existing teams with a new team list?
+  phrasing_ops: 2
   slug: namirial-team-api
 - baseURL: https://saas.esignanywhere.net/api
   baseurl_source: declared
   description: The Template API from Namirial — 6 operation(s) for template.
   name: Namirial Template API
+  phrasing_intents:
+  - id: Template_GetTemplateById
+    intent: Get an overview of a template
+    question: What is the name and description of a template?
+  - id: Template_GetFiles
+    intent: List the documents in a template
+    question: Which documents are part of a template?
+  - id: Template_GetElements
+    intent: List the elements in a template's documents
+    question: What fields and signatures are in a template's documents?
+  - id: Template_GetConfiguration
+    intent: Get a template's configuration and activities
+    question: What activities and configuration does a template have?
+  - id: Template_Find
+    intent: Find templates by text or recipient
+    question: Which templates have a given text in their name or description?
+  - id: Template_CreateDraft
+    intent: Create a draft from a template
+    question: How do I start a new envelope from a template?
+  phrasing_ops: 6
   slug: namirial-template-api
 artifact_total: 86
 common:
+- group: other
+  href: https://artifacts.apis.io/namirial/capabilities/namirial-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/namirial-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/namirial/agentic-access/namirial-agentic-access.yml
   title: ''
@@ -521,12 +794,12 @@ overview: 'Namirial publishes 3 API contracts, indexed on the [APIs.io](https://
   The Namirial catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Namirial''s developer surface includes changelog, sandbox, getting-started guide, authentication, documentation, API reference, support, and 34 more developer resources.'
+  Namirial''s developer surface includes changelog, sandbox, getting-started guide, authentication, documentation, API reference, support, and 35 more developer resources.'
 plans:
 - name: Namirial Plans Pricing
   plan_count: 3
   slug: namirial-plans-pricing
-random_paper: 13
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Namirial Rate Limits
@@ -551,7 +824,7 @@ scopes:
   summary_line: 5 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 61.2
+  composite: 59.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -566,36 +839,36 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.89
+    base: 57.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.21
+    uncapped: 59.6
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 80.8
     catalog_earned_first_party: 12.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -1.6
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 65.6
-    developer_ergonomics: 73.2
+    contract_quality: 64.2
+    developer_ergonomics: 71.5
     discoverability: 91.1
-    operational_transparency: 45.2
+    operational_transparency: 38.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 59.9
+  previous_composite: 61.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 100.0
+      callable: 59.1
       derived: 0
       marker_coverage: 0.0
       total: 22
@@ -607,8 +880,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-28'
+  score: 32.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -56,71 +58,288 @@ apis:
   baseurl_source: declared
   description: The Activity-Logs API from Picus Security — 1 operation(s) for activity-logs.
   name: Picus Security Activity Logs API
+  phrasing_intents:
+  - id: activityLogsFilterParams
+    intent: Get activity logs
+    question: What actions have been logged in my Picus environment recently?
+  phrasing_ops: 1
   slug: picus-security-activity-logs-api
 - baseURL: https://api.picussecurity.com/
   baseurl_source: declared
   description: The Agents API from Picus Security — 6 operation(s) for agents.
   name: Picus Security Agents API
+  phrasing_intents:
+  - id: Result
+    intent: List all agents
+    question: Which agents are installed on my network?
+  - id: downloadLinkParams
+    intent: Get an agent download link
+    question: Where do I download the agent for my OS?
+  - id: installTokenParams
+    intent: Get an agent install token
+    question: How do I install an agent on a new machine?
+  - id: downloadK8sAgentYamlParams
+    intent: Download a Kubernetes agent YAML
+    question: How do I deploy an agent to Kubernetes?
+  - id: reinstallTokenParams
+    intent: Get an agent reinstall token
+    question: How do I reinstall an agent that was uninstalled?
+  - id: agentParams
+    intent: Get an agent's details
+    question: What modules and devices does a specific agent have?
+  phrasing_ops: 6
   slug: picus-security-agents-api
 - baseURL: https://api.picussecurity.com/
   baseurl_source: declared
   description: The Authentication API from Picus Security — 2 operation(s) for authentication.
   name: Picus Security Authentication API
+  phrasing_intents:
+  - id: RegenerateRefreshTokenParam
+    intent: Regenerate a refresh token
+    question: How do I get a new refresh token when the old one is expired?
+  - id: AuthTokenParam
+    intent: Get an access token from a refresh token
+    question: How long does an access token stay valid after I request it?
+  phrasing_ops: 2
   slug: picus-security-authentication-api
 - baseURL: https://api.picussecurity.com/
   baseurl_source: declared
   description: The Instances API from Picus Security — 1 operation(s) for instances.
   name: Picus Security Instances API
+  phrasing_intents:
+  - id: listInstanceScoresParams
+    intent: Score host-exposure pairs for exposure instances
+    question: What exposure scores do my hosts have for each exposure?
+  phrasing_ops: 1
   slug: picus-security-instances-api
 - baseURL: https://api.picussecurity.com/
   baseurl_source: declared
   description: The Integrations API from Picus Security — 2 operation(s) for integrations.
   name: Picus Security Integrations API
+  phrasing_intents:
+  - id: integrationList
+    intent: List integrations
+    question: Which integrations are connected to my Picus account?
+  - id: integrationAgent
+    intent: List integration agents
+    question: Which integration agents are installed and alive?
+  phrasing_ops: 2
   slug: picus-security-integrations-api
 - baseURL: https://api.picussecurity.com/
   baseurl_source: declared
   description: The Mitigation API from Picus Security — 15 operation(s) for mitigation.
   name: Picus Security Mitigation API
+  phrasing_intents:
+  - id: getCustomDetectionContentParams
+    intent: List custom detection content
+    question: What custom detection content items exist in my account?
+  - id: createCustomDetectionContentParams
+    intent: Create custom detection content
+    question: How do I add my own detection content to Picus?
+  - id: getCustomDetectionContentByIdParams
+    intent: Get a custom detection content item
+    question: How do I look up one custom detection content item by its ID?
+  - id: updateCustomDetectionContentParams
+    intent: Update custom detection content
+    question: Can I change the description or techniques of existing custom detection content?
+  - id: deleteCustomDetectionContentParams
+    intent: Delete custom detection content
+    question: How do I remove custom detection content I no longer use?
+  - id: getDetectionDevicesParams
+    intent: List detection content devices
+    question: Which devices like Splunk or QRadar can I create detection content for?
+  - id: getMitreSubTechniquesParams
+    intent: List MITRE ATT&CK sub-techniques
+    question: What sub-techniques belong to each MITRE ATT&CK technique?
+  - id: getMitreTacticsParams
+    intent: List MITRE ATT&CK tactics
+    question: Which MITRE ATT&CK tactics can I attach to custom detection content?
+  phrasing_ops: 18
   slug: picus-security-mitigation-api
 - baseURL: https://api.picussecurity.com/
   baseurl_source: declared
   description: The Simulation-Latest-Result API from Picus Security — 7 operation(s) for simulation-latest-result.
   name: Picus Security Simulation Latest Result API
+  phrasing_intents:
+  - id: latestRunParams
+    intent: Get the latest result of a simulation
+    question: What did my latest simulation run achieve and fail?
+  - id: latestRunDetailParams
+    intent: Get a simulation's latest result by framework
+    question: How does my latest simulation run score against MITRE ATT&CK or the Unified Kill Chain?
+  - id: latestRunThreatParams
+    intent: List a simulation's latest threats and objectives
+    question: Which threats did my latest simulation run include, and which objectives did they achieve?
+  - id: latestActionDetailsListParams
+    intent: List action results for a threat in a simulation
+    question: What did each action of a threat achieve in my latest simulation run?
+  - id: latestActionDetailsParams
+    intent: Get one action result in a simulation
+    question: What exactly did one specific action of a threat achieve in my latest run?
+  - id: latestActionAlertsParams
+    intent: Get alerts from an integration for an action
+    question: Did an action trigger an alert in a specific integration?
+  - id: latestActionLogsParams
+    intent: Get logs from an integration for an action
+    question: What logs did an action produce in a specific integration?
+  phrasing_ops: 7
   slug: picus-security-simulation-latest-result-api
 - baseURL: https://api.picussecurity.com/
   baseurl_source: declared
   description: The Simulation-Result API from Picus Security — 8 operation(s) for simulation-result.
   name: Picus Security Simulation Result API
+  phrasing_intents:
+  - id: simulationRunParams
+    intent: Get a simulation run's prevention and detection results
+    question: How many threats were blocked versus not blocked in a simulation run?
+  - id: runDetailParams
+    intent: Get a run's results mapped to ATT&CK and kill chain
+    question: Which MITRE ATT&CK techniques and kill chain stages did a simulation run cover?
+  - id: runThreatParams
+    intent: List the threats and objectives of a run
+    question: Which threats did a simulation run include, and what objectives did the attacker pursue?
+  - id: actionDetailsListParams
+    intent: List the actions of a threat in a run
+    question: What actions did a threat take in a simulation run, and were they logged or alerted?
+  - id: actionDetailsParams
+    intent: Get one action's details in a run
+    question: What start and end times did a single action take in a simulation run?
+  - id: actionAlertsParams
+    intent: Get alerts generated by an action
+    question: Which SIEM integrations raised alerts for a threat's action?
+  - id: actionLogsParams
+    intent: Get logs generated by an action
+    question: Which log sources recorded a threat's action?
+  - id: rawLogsParams
+    intent: Get raw log file download links for a peer
+    question: Where do I download the raw logs for a threat on a specific peer and integration?
+  phrasing_ops: 8
   slug: picus-security-simulation-result-api
 - baseURL: https://api.picussecurity.com/
   baseurl_source: declared
   description: The Simulation-Result-Reports API from Picus Security — 4 operation(s) for simulation-result-reports.
   name: Picus Security Simulation Result Reports API
+  phrasing_intents:
+  - id: generateSimulationReportParams
+    intent: Generate a simulation result report
+    question: How do I get a summary report of a simulation's results?
+  - id: reportParams
+    intent: Get a simulation result report
+    question: What does a specific simulation result report contain?
+  - id: reportDownloadParams
+    intent: Download a simulation result report
+    question: How do I download a simulation result report file?
+  - id: reportDownloadUrlParams
+    intent: Get a download URL for a simulation result report
+    question: Can I get a download link for a simulation result report?
+  phrasing_ops: 4
   slug: picus-security-simulation-result-reports-api
 - baseURL: https://api.picussecurity.com/
   baseurl_source: declared
   description: The Simulations API from Picus Security — 4 operation(s) for simulations.
   name: Picus Security Simulations API
+  phrasing_intents:
+  - id: simulationListParams
+    intent: List security simulations
+    question: Which security simulations are running or stopped?
+  - id: createSimulationParams
+    intent: Create a security simulation
+    question: How do I start a new security simulation?
+  - id: simulationParams
+    intent: Get a security simulation
+    question: What is the status of one simulation?
+  - id: updateSimulationParams
+    intent: Update a security simulation
+    question: Can I change the schedule of an existing simulation?
+  - id: simulationDeleteParams
+    intent: Delete a security simulation
+    question: How do I delete a simulation?
+  - id: simulationCancelParams
+    intent: Cancel a running simulation
+    question: How do I stop a simulation that is still running?
+  - id: simulateNowParams
+    intent: Re-run a simulation
+    question: How do I re-run a simulation that already ran?
+  phrasing_ops: 7
   slug: picus-security-simulations-api
 - baseURL: https://api.picussecurity.com/
   baseurl_source: declared
   description: The Summary API from Picus Security — 1 operation(s) for summary.
   name: Picus Security Summary API
+  phrasing_intents:
+  - id: summaryOverallParams
+    intent: Get an overall account summary
+    question: What is the overall summary of my account?
+  phrasing_ops: 1
   slug: picus-security-summary-api
 - baseURL: https://api.picussecurity.com/
   baseurl_source: declared
   description: The Templates API from Picus Security — 2 operation(s) for templates.
   name: Picus Security Templates API
+  phrasing_intents:
+  - id: templateListParams
+    intent: List simulation templates
+    question: Which simulation templates are available in Picus?
+  - id: createTemplateParams
+    intent: Create a simulation template
+    question: How do I create a new simulation template with my own threats?
+  - id: templateParams
+    intent: Get a simulation template
+    question: What rules and threats does a specific template contain?
+  phrasing_ops: 3
   slug: picus-security-templates-api
 - baseURL: https://api.picussecurity.com/
   baseurl_source: declared
   description: The Threats API from Picus Security — 13 operation(s) for threats.
   name: Picus Security Threats API
+  phrasing_intents:
+  - id: actionParametersParams
+    intent: List parameters for creating a custom action
+    question: What parameters does a custom action need?
+  - id: actionDetailsList
+    intent: List custom actions by ID
+    question: Can I look up several custom actions by their IDs at once?
+  - id: createActionParams
+    intent: Create a custom action
+    question: How do I create a custom action for a file or URL?
+  - id: customActionKeywordParams
+    intent: Generate a detection keyword for a custom action
+    question: Can I generate the detection keyword for a custom action from a file hash?
+  - id: actionDetails
+    intent: Get a custom action's details
+    question: What does one custom action include, like its description and affected OS?
+  - id: filesListParams
+    intent: List threat library files
+    question: Which files are stored in the threat library?
+  - id: fileUploadParams
+    intent: Upload a file for custom actions
+    question: How do I upload a file to use in custom actions?
+  - id: processListParams
+    intent: List custom processes
+    question: What custom processes have I defined?
+  phrasing_ops: 19
   slug: picus-security-threats-api
 - baseURL: https://api.picussecurity.com/
   baseurl_source: declared
   description: The Users API from Picus Security — 5 operation(s) for users.
   name: Picus Security Users API
+  phrasing_intents:
+  - id: usersFilterParams
+    intent: List users
+    question: Which users are in our Picus tenant?
+  - id: InviteUserParams
+    intent: Invite a user
+    question: How do I invite a new user to our Picus tenant?
+  - id: RolesFilterParams
+    intent: List user roles
+    question: What roles can users be assigned?
+  - id: deleteUserFilterParams
+    intent: Delete a user
+    question: How do I remove a user from our tenant?
+  - id: assignRoleParams
+    intent: Assign a role to a user
+    question: How do I change a user's role?
+  phrasing_ops: 5
   slug: picus-security-users-api
 artifact_total: 42
 collections:
@@ -403,7 +622,7 @@ rules:
   slug: picus-security-rules
 score:
   band: strong
-  composite: 59.2
+  composite: 58.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -418,9 +637,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.86
+    base: 56.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.18
+    uncapped: 58.92
   coverage:
     artifact_dirs: 37
     catalog_earned: 52.5
@@ -428,12 +647,12 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
     contract_quality: 61.2
-    developer_ergonomics: 54.2
+    developer_ergonomics: 52.9
     discoverability: 78.6
     operational_transparency: 54.8
   previous_composite: 59.2
@@ -453,8 +672,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

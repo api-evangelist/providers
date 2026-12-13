@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 144
   human_in_the_loop: 3
@@ -771,7 +773,7 @@ plans:
 - name: Plans
   plan_count: 2
   slug: plans
-random_paper: 1
+random_paper: 23
 rate_limits:
 - limit_count: 3
   name: Rate Limits
@@ -811,9 +813,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 27.98
+    base: 27.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.93
+    uncapped: 27.87
   coverage:
     artifact_dirs: 18
     catalog_earned: 54.5
@@ -826,7 +828,7 @@ score:
     access_clarity: 4.3
     contract_governance: 13.6
     contract_quality: 57.3
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 78.6
     operational_transparency: 7.1
   previous_composite: 27.9
@@ -843,8 +845,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 25.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

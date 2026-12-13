@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,64 +45,122 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-28'
+  score: 31.5
+  scored_at: '2026-12-12'
 api_count: 11
 apis:
 - baseURL: https://platform.modulate.ai
   baseurl_source: declared
   description: The Velma 2 Accent Batch API from Modulate — 1 operation(s) for velma 2 accent batch.
   name: Modulate Velma 2 Accent Batch API
+  phrasing_intents:
+  - id: detectAccentBatch
+    intent: Detect accent in an audio file
+    question: How do I get a per-window accent time series from an audio file?
+  phrasing_ops: 1
   slug: modulate-velma-2-accent-batch-api
 - baseURL: https://platform.modulate.ai
   baseurl_source: declared
   description: The Velma 2 Ai Music Detection Batch API from Modulate — 1 operation(s) for velma 2 ai music detection batch.
   name: Modulate Velma 2 Ai Music Detection Batch API
+  phrasing_intents:
+  - id: detectAIMusic
+    intent: Detect AI-generated music in an audio file
+    question: Does Velma 2 detect AI music in an audio file I upload?
+  phrasing_ops: 1
   slug: modulate-velma-2-ai-music-detection-batch-api
 - baseURL: https://platform.modulate.ai
   baseurl_source: declared
   description: The Velma 2 Batch API from Modulate — 2 operation(s) for velma 2 batch.
   name: Modulate Velma 2 Batch API
+  phrasing_intents:
+  - id: velma2Batch
+    intent: Analyze a batch audio recording
+    question: How do I get a full conversation transcript with participant roles and topics from a recording?
+  - id: velma2BatchListPresets
+    intent: List behavior presets for batch analysis
+    question: Which behavior presets can I use in a batch config?
+  phrasing_ops: 2
   slug: modulate-velma-2-batch-api
 - baseURL: https://platform.modulate.ai
   baseurl_source: declared
   description: The Velma 2 Emotion Batch API from Modulate — 1 operation(s) for velma 2 emotion batch.
   name: Modulate Velma 2 Emotion Batch API
+  phrasing_intents:
+  - id: detectEmotionBatch
+    intent: Detect emotion in an audio file
+    question: Can I get a whole-file emotion label plus per-second emotion time series for an audio file?
+  phrasing_ops: 1
   slug: modulate-velma-2-emotion-batch-api
 - baseURL: https://platform.modulate.ai
   baseurl_source: declared
   description: The Velma 2 Language Detection Batch API from Modulate — 1 operation(s) for velma 2 language detection batch.
   name: Modulate Velma 2 Language Detection Batch API
+  phrasing_intents:
+  - id: detectLanguageBatch
+    intent: Detect the language of an audio file
+    question: How do I find out what language someone spoke in an audio clip?
+  phrasing_ops: 1
   slug: modulate-velma-2-language-detection-batch-api
 - baseURL: https://platform.modulate.ai
   baseurl_source: declared
   description: The Velma 2 Music Detection Batch API from Modulate — 1 operation(s) for velma 2 music detection batch.
   name: Modulate Velma 2 Music Detection Batch API
+  phrasing_intents:
+  - id: detectMusic
+    intent: Detect music and speech in an audio file
+    question: How much of my audio clip is music versus speech?
+  phrasing_ops: 1
   slug: modulate-velma-2-music-detection-batch-api
 - baseURL: https://platform.modulate.ai
   baseurl_source: declared
   description: The Velma 2 Pii Phi Redaction Batch API from Modulate — 1 operation(s) for velma 2 pii phi redaction batch.
   name: Modulate Velma 2 Pii Phi Redaction Batch API
+  phrasing_intents:
+  - id: redactPiiPhiBatch
+    intent: Transcribe and redact PII/PHI from audio
+    question: How do I redact personal and sensitive information from a call recording?
+  phrasing_ops: 1
   slug: modulate-velma-2-pii-phi-redaction-batch-api
 - baseURL: https://platform.modulate.ai
   baseurl_source: declared
   description: The Velma 2 Stt Batch API from Modulate — 1 operation(s) for velma 2 stt batch.
   name: Modulate Velma 2 Stt Batch API
+  phrasing_intents:
+  - id: transcribeMultilingualBatch
+    intent: Transcribe an audio file with automatic language detection
+    question: How do I transcribe a long audio file with mixed languages?
+  phrasing_ops: 1
   slug: modulate-velma-2-stt-batch-api
 - baseURL: https://platform.modulate.ai
   baseurl_source: declared
   description: The Velma 2 Stt Batch English Vfast API from Modulate — 1 operation(s) for velma 2 stt batch english vfast.
   name: Modulate Velma 2 Stt Batch English Vfast API
+  phrasing_intents:
+  - id: transcribeEnglishVfast2
+    intent: Transcribe an English audio file fast
+    question: How do I get a fast, punctuated transcript of an English audio file?
+  phrasing_ops: 1
   slug: modulate-velma-2-stt-batch-english-vfast-api
 - baseURL: https://platform.modulate.ai
   baseurl_source: declared
   description: The Velma 2 Stt Batch Multilingual Vfast API from Modulate — 1 operation(s) for velma 2 stt batch multilingual vfast.
   name: Modulate Velma 2 Stt Batch Multilingual Vfast API
+  phrasing_intents:
+  - id: transcribeMultilingual
+    intent: Transcribe a multilingual audio file
+    question: Can I transcribe an audio file in several languages at once?
+  phrasing_ops: 1
   slug: modulate-velma-2-stt-batch-multilingual-vfast-api
 - baseURL: https://platform.modulate.ai
   baseurl_source: declared
   description: The Velma 2 Synthetic Voice Detection Batch API from Modulate — 1 operation(s) for velma 2 synthetic voice detection batch.
   name: Modulate Velma 2 Synthetic Voice Detection Batch API
+  phrasing_intents:
+  - id: detectSyntheticVoice
+    intent: Detect synthetic voice in an audio file
+    question: Can I get per-frame synthetic voice scores for a single-speaker audio clip?
+  phrasing_ops: 1
   slug: modulate-velma-2-synthetic-voice-detection-batch-api
 artifact_total: 40
 asyncapis:
@@ -341,7 +401,7 @@ plans:
 - name: Modulate Price Estimates
   plan_count: 0
   slug: modulate-price-estimates
-random_paper: 1
+random_paper: 19
 rate_limits:
 - limit_count: 3
   name: Modulate Rate Limits
@@ -361,7 +421,7 @@ rules:
   slug: modulate-rules
 score:
   band: strong
-  composite: 62.2
+  composite: 61.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -376,9 +436,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.43
+    base: 62.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.2
+    uncapped: 61.88
   coverage:
     artifact_dirs: 33
     catalog_earned: 71.5
@@ -386,12 +446,12 @@ score:
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
     contract_quality: 61.3
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 78.6
     operational_transparency: 33.3
   jurisdiction:
@@ -421,8 +481,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 21.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

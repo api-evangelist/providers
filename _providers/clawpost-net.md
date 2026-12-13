@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.2
-  scored_at: '2026-11-28'
+  score: 45.4
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Social posting infrastructure for AI agents.
@@ -171,7 +173,7 @@ overview: 'Claw Post publishes 1 API contract, indexed on the [APIs.io](https://
 
 
   The Claw Post catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 1
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -202,9 +204,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.9
+    base: 30.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.52
+    uncapped: 30.5
   coverage:
     artifact_dirs: 23
     catalog_earned: 57.8
@@ -217,7 +219,7 @@ score:
     access_clarity: 27.7
     contract_governance: 22.0
     contract_quality: 57.9
-    developer_ergonomics: 6.4
+    developer_ergonomics: 6.3
     discoverability: 69.6
     operational_transparency: 0.0
   previous_composite: 30.5
@@ -231,8 +233,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

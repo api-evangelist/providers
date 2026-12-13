@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-28'
+  score: 24.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 3
@@ -55,172 +57,168 @@ agentic_access:
   summary_line: 127 operations · 23 acting · 3 human-in-the-loop
 api_count: 2
 apis:
-- description: Automated Decision-Making Notice Kit API.
-  name: ADMT API
-  slug: admt-api
-- description: Classify user-agent strings against known AI agents.
-  name: AgentBlock API
-  slug: agentblock-api
-- description: Key-authenticated API for managing agent keys.
-  name: AgentGate API
-  slug: agentgate-api
 - baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The Bots API from CompanionGuard (Ingenious AI) — 3 operation(s) for bots.
+  description: The Bots API from CompanionGuard (Ingenious AI).
   name: CompanionGuard (Ingenious AI) Bots API
   slug: companionguard-getingeniousai-com-bots-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The CompanionGuard API from CompanionGuard (Ingenious AI) — 2 operation(s) for companionguard.
+  description: The CompanionGuard API from CompanionGuard (Ingenious AI).
   name: CompanionGuard (Ingenious AI) Companion Guard API
   slug: companionguard-getingeniousai-com-companionguard-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The Contact API from CompanionGuard (Ingenious AI) — 1 operation(s) for contact.
+  description: The Contact API from CompanionGuard (Ingenious AI).
   name: CompanionGuard (Ingenious AI) Contact API
   slug: companionguard-getingeniousai-com-contact-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The Crypto Checkout API from CompanionGuard (Ingenious AI) — 1 operation(s) for crypto checkout.
+  description: The Crypto Checkout API from CompanionGuard (Ingenious AI).
   name: CompanionGuard (Ingenious AI) Crypto Checkout API
   slug: companionguard-getingeniousai-com-crypto-checkout-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The Dashboard API from CompanionGuard (Ingenious AI) — 1 operation(s) for dashboard.
+  description: The Dashboard API from CompanionGuard (Ingenious AI).
   name: CompanionGuard (Ingenious AI) Dashboard API
   slug: companionguard-getingeniousai-com-dashboard-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The Demo API from CompanionGuard (Ingenious AI) — 1 operation(s) for demo.
+  description: The Demo API from CompanionGuard (Ingenious AI).
   name: CompanionGuard (Ingenious AI) Demo API
   slug: companionguard-getingeniousai-com-demo-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The Embed API from CompanionGuard (Ingenious AI) — 1 operation(s) for embed.
+  description: The Embed API from CompanionGuard (Ingenious AI).
   name: CompanionGuard (Ingenious AI) Embed API
   slug: companionguard-getingeniousai-com-embed-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The Eval API from CompanionGuard (Ingenious AI) — 2 operation(s) for eval.
+  description: The Eval API from CompanionGuard (Ingenious AI).
   name: CompanionGuard (Ingenious AI) Eval API
   slug: companionguard-getingeniousai-com-eval-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The Fixture Bot API from CompanionGuard (Ingenious AI) — 1 operation(s) for fixture bot.
+  description: The Fixture Bot API from CompanionGuard (Ingenious AI).
   name: CompanionGuard (Ingenious AI) Fixture Bot API
   slug: companionguard-getingeniousai-com-fixture-bot-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The Guides API from CompanionGuard (Ingenious AI) — 63 operation(s) for guides.
+  description: The Guides API from CompanionGuard (Ingenious AI).
   name: CompanionGuard (Ingenious AI) Guides API
   slug: companionguard-getingeniousai-com-guides-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The Healthz API from CompanionGuard (Ingenious AI) — 1 operation(s) for healthz.
+  description: The Healthz API from CompanionGuard (Ingenious AI).
   name: CompanionGuard (Ingenious AI) Healthz API
   slug: companionguard-getingeniousai-com-healthz-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The Keys API from CompanionGuard (Ingenious AI) — 2 operation(s) for keys.
+  description: The Keys API from CompanionGuard (Ingenious AI).
   name: CompanionGuard (Ingenious AI) Keys API
   slug: companionguard-getingeniousai-com-keys-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The Llms.txt API from CompanionGuard (Ingenious AI) — 1 operation(s) for llms.txt.
+  description: The Llms.txt API from CompanionGuard (Ingenious AI).txt.
   name: CompanionGuard (Ingenious AI) Llms.txt API
   slug: companionguard-getingeniousai-com-llms-txt-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The Owner API from CompanionGuard (Ingenious AI) — 12 operation(s) for owner.
+  description: The Owner API from CompanionGuard (Ingenious AI).
   name: CompanionGuard (Ingenious AI) Owner API
   slug: companionguard-getingeniousai-com-owner-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The P API from CompanionGuard (Ingenious AI) — 1 operation(s) for p.
+  description: The P API from CompanionGuard (Ingenious AI).
   name: CompanionGuard (Ingenious AI) P API
   slug: companionguard-getingeniousai-com-p-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The Packs API from CompanionGuard (Ingenious AI) — 1 operation(s) for packs.
+  description: The Packs API from CompanionGuard (Ingenious AI).
   name: CompanionGuard (Ingenious AI) Packs API
   slug: companionguard-getingeniousai-com-packs-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
   description: The Paypal Manual Confirm API from CompanionGuard (Ingenious AI) — 1 operation(s) for paypal manual confirm.
   name: CompanionGuard (Ingenious AI) Paypal Manual Confirm API
   slug: companionguard-getingeniousai-com-paypal-manual-confirm-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The Paypal Manual Info API from CompanionGuard (Ingenious AI) — 1 operation(s) for paypal manual info.
+  description: The Paypal Manual Info API from CompanionGuard (Ingenious AI).
   name: CompanionGuard (Ingenious AI) Paypal Manual Info API
   slug: companionguard-getingeniousai-com-paypal-manual-info-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The Pricing API from CompanionGuard (Ingenious AI) — 1 operation(s) for pricing.
+  description: The Pricing API from CompanionGuard (Ingenious AI).
   name: CompanionGuard (Ingenious AI) Pricing API
   slug: companionguard-getingeniousai-com-pricing-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The Rail Webhook API from CompanionGuard (Ingenious AI) — 1 operation(s) for rail webhook.
+  description: The Rail Webhook API from CompanionGuard (Ingenious AI).
   name: CompanionGuard (Ingenious AI) Rail Webhook API
   slug: companionguard-getingeniousai-com-rail-webhook-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The Referral API from CompanionGuard (Ingenious AI) — 1 operation(s) for referral.
+  description: The Referral API from CompanionGuard (Ingenious AI).
   name: CompanionGuard (Ingenious AI) Referral API
   slug: companionguard-getingeniousai-com-referral-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The Report API from CompanionGuard (Ingenious AI) — 1 operation(s) for report.
+  description: The Report API from CompanionGuard (Ingenious AI).
   name: CompanionGuard (Ingenious AI) Report API
   slug: companionguard-getingeniousai-com-report-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The Robots.txt API from CompanionGuard (Ingenious AI) — 1 operation(s) for robots.txt.
+  description: The Robots.txt API from CompanionGuard (Ingenious AI).txt.
   name: CompanionGuard (Ingenious AI) Robots.txt API
   slug: companionguard-getingeniousai-com-robots-txt-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The Runtime API from CompanionGuard (Ingenious AI) — 7 operation(s) for runtime.
+  description: The Runtime API from CompanionGuard (Ingenious AI).
   name: CompanionGuard (Ingenious AI) Runtime API
   slug: companionguard-getingeniousai-com-runtime-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The Scenario Tests API from CompanionGuard (Ingenious AI) — 2 operation(s) for scenario tests.
+  description: The Scenario Tests API from CompanionGuard (Ingenious AI).
   name: CompanionGuard (Ingenious AI) Scenario Tests API
   slug: companionguard-getingeniousai-com-scenario-tests-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The Second Visit API from CompanionGuard (Ingenious AI) — 1 operation(s) for second visit.
+  description: The Second Visit API from CompanionGuard (Ingenious AI).
   name: CompanionGuard (Ingenious AI) Second Visit API
   slug: companionguard-getingeniousai-com-second-visit-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The Sitemap.xml API from CompanionGuard (Ingenious AI) — 1 operation(s) for sitemap.xml.
+  description: The Sitemap.xml API from CompanionGuard (Ingenious AI).xml.
   name: CompanionGuard (Ingenious AI) Sitemap.xml API
   slug: companionguard-getingeniousai-com-sitemap-xml-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The Static API from CompanionGuard (Ingenious AI) — 1 operation(s) for static.
+  description: The Static API from CompanionGuard (Ingenious AI).
   name: CompanionGuard (Ingenious AI) Static API
   slug: companionguard-getingeniousai-com-static-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The Terms API from CompanionGuard (Ingenious AI) — 1 operation(s) for terms.
+  description: The Terms API from CompanionGuard (Ingenious AI).
   name: CompanionGuard (Ingenious AI) Terms API
   slug: companionguard-getingeniousai-com-terms-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The Usage API from CompanionGuard (Ingenious AI) — 1 operation(s) for usage.
+  description: The Usage API from CompanionGuard (Ingenious AI).
   name: CompanionGuard (Ingenious AI) Usage API
   slug: companionguard-getingeniousai-com-usage-api
 - baseURL: https://companionguard.getingeniousai.com
   baseurl_source: declared
-  description: The Login API from CompanionGuard (Ingenious AI) — 1 operation(s) for login.
+  description: The Login API from CompanionGuard (Ingenious AI).
   name: CompanionGuard (Ingenious AI) Login API
   slug: companionguard-getingeniousai-com-login-api
-artifact_total: 41
+artifact_total: 38
 common:
+- group: other
+  href: https://artifacts.apis.io/companionguard-getingeniousai-com/capabilities/companionguard-getingeniousai-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/companionguard-getingeniousai-com-capability-edges.yml
 - group: commercial
   title: ''
   type: PrivacyPolicy
@@ -339,38 +337,38 @@ jsonld:
   property_count: 6
   slug: companionguard-getingeniousai-com-context
 layout: provider
-modified: '2026-11-17'
+modified: '2026-12-04'
 name: CompanionGuard (Ingenious AI)
 nav: Providers
 network: true
-overview: 'CompanionGuard (Ingenious AI) publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Bots API, Companion Guard API, Contact API, and 31 more. Tagged areas include Artificial Intelligence, Safety, Companion Bots, Conversational AI, and Free Tier.
+overview: 'CompanionGuard (Ingenious AI) publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Bots API, Companion Guard API, Contact API, and 28 more. Tagged areas include Artificial Intelligence, Safety, Companion Bots, Conversational AI, and Free Tier.
 
 
   The CompanionGuard (Ingenious AI) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CompanionGuard (Ingenious AI)''s developer surface includes authentication, documentation, pricing, and 20 more developer resources.'
+  CompanionGuard (Ingenious AI)''s developer surface includes authentication, documentation, pricing, and 21 more developer resources.'
 plans:
 - name: CompanionGuard (Ingenious AI) Plans Pricing
   plan_count: 5
   slug: companionguard-getingeniousai-com-plans-pricing
-random_paper: 23
+random_paper: 15
 rules:
 - authorship: generated
-  effective_rule_count: 92
+  effective_rule_count: 98
   extends:
   - spectral:oas
   name: CompanionGuard (Ingenious AI) API Rules
-  rule_count: 51
+  rule_count: 57
   severity_counts:
-    error: 47
+    error: 51
     hint: 0
     info: 1
-    warn: 3
+    warn: 5
   slug: companionguard-getingeniousai-com-rules
 score:
   band: developing
-  composite: 42.2
+  composite: 43.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -385,22 +383,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.15
+    base: 43.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.16
+    uncapped: 43.38
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 59.8
     catalog_earned_first_party: 12.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -0.1
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 51.6
-    developer_ergonomics: 23.2
+    contract_quality: 56.9
+    developer_ergonomics: 22.7
     discoverability: 83.9
     operational_transparency: 9.5
   needs_work:
@@ -409,14 +407,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 42.1
+  previous_composite: 43.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 31
     mcp: derived
     skills: derived
@@ -426,8 +424,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

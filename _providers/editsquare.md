@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API for creating video renders, managing projects, templates, and teams.
@@ -274,7 +276,7 @@ plans:
 - name: Edit Square Price Estimates
   plan_count: 0
   slug: editsquare-price-estimates
-random_paper: 13
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -290,7 +292,7 @@ rules:
   slug: editsquare-rules
 score:
   band: developing
-  composite: 53.0
+  composite: 49.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -305,22 +307,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.13
+    base: 49.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.95
+    uncapped: 49.49
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 70.8
     catalog_earned_first_party: 12.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.5
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
     contract_quality: 80.0
-    developer_ergonomics: 45.2
+    developer_ergonomics: 27.9
     discoverability: 60.7
     operational_transparency: 7.1
   previous_composite: 53.0
@@ -338,8 +340,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

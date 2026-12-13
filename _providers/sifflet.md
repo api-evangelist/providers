@@ -13,12 +13,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.2
-  scored_at: '2026-11-28'
+  score: 42.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 39
   human_in_the_loop: 1
@@ -569,6 +572,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/sifflet-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/siffletdata/cursor-plugin
 created: '2026-07-17'
 description: Sifflet is a data observability platform positioned as the control plane for Data and AI. It catches data issues before they reach the business, traces them to their root cause, and helps teams fix them fast. The platform unifies a data catalog, data quality monitoring, end-to-end data lineage (including field-level lineage), built-in security and access control, and AI-powered agents (Sentinel auto-monitoring, Sage root-cause analysis, and an AI chat/assistant) into one product. It integrates with major data platforms and tools including Snowflake, Databricks, BigQuery, Amazon Redshift, dbt, Apache Airflow, Fivetran, Tableau, Looker, and Power BI. Developers automate Sifflet through a public REST API (Bearer Access Token auth), a Python CLI, a Terraform provider, Airflow operators, outbound webhooks, and an official MCP server. Sifflet is a portfolio company of EQT Ventures.
 finops:
@@ -733,7 +740,7 @@ overview: 'Sifflet publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Sifflet catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Sifflet''s developer surface includes support, signup flow, documentation, API reference, getting-started guide, engineering blog, pricing, and 40 more developer resources.'
+  Sifflet''s developer surface includes support, signup flow, documentation, API reference, getting-started guide, engineering blog, pricing, and 41 more developer resources.'
 plans:
 - name: Sifflet Plans Pricing
   plan_count: 3
@@ -754,7 +761,7 @@ rules:
   slug: sifflet-rules
 score:
   band: exemplar
-  composite: 71.6
+  composite: 73.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -769,22 +776,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 69.24
+    base: 70.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.57
+    uncapped: 72.97
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.4
   facets:
     access_clarity: 87.2
     contract_governance: 35.6
     contract_quality: 74.5
-    developer_ergonomics: 71.4
+    developer_ergonomics: 78.4
     discoverability: 75.0
     operational_transparency: 54.8
   previous_composite: 71.6
@@ -809,8 +816,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

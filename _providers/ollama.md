@@ -15,15 +15,17 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: quarter
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
@@ -34,18 +36,19 @@ agent_readiness:
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
-    well_known_catalog: false
+    unattended_agent_grants: served
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 24.4
-  scored_at: '2026-11-28'
+  score: 41.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -53,13 +56,8 @@ agentic_access:
   operation_count: 21
   slug: ollama-agentic-access
   summary_line: 21 operations · 15 acting
-api_count: 2
+api_count: 3
 apis:
-- baseURL: http://localhost:11434
-  baseurl_source: declared
-  description: Ollama's /v1/systemone endpoint (v0.35.0+) for decision models such as Nimble, Tev1, Clef and Clef Flash, returning choices, probabilities and scores instead of text.
-  name: Ollama System One Decision API
-  slug: ollama-systemone-decision-api
 - description: Ollama provides compatibility with parts of the OpenAI API, allowing existing applications built for OpenAI to connect to locally-running models through Ollama. Supported endpoints include chat comple
   name: Ollama OpenAI Compatibility API
   slug: ollama-openai-compatibility-api
@@ -164,7 +162,7 @@ apis:
   - id: deleteModel
     intent: Delete a model from the local server
     question: How do I permanently remove a model and its data from my Ollama server?
-  - id: getModels
+  - id: listModels
     intent: List models via the OpenAI-style models endpoint
     question: Which models are available through the OpenAI-style models list?
   phrasing_ops: 9
@@ -199,7 +197,72 @@ apis:
     question: Which version of the Ollama server am I running?
   phrasing_ops: 1
   slug: ollama-version-api
-artifact_total: 34
+- baseURL: http://localhost:11434
+  baseurl_source: declared
+  description: The Decision Models API from Ollama, for decision models.
+  name: Ollama Decision Models API
+  slug: ollama-decision-models-api
+- baseURL: http://localhost:11434/v1
+  baseurl_source: declared
+  description: The Balance API from Ollama, for balance.
+  name: Ollama Balance API
+  slug: ollama-balance-api
+- baseURL: http://localhost:11434/v1
+  baseurl_source: declared
+  description: The Copy API from Ollama, for copy.
+  name: Ollama Copy API
+  slug: ollama-copy-api
+- baseURL: http://localhost:11434/v1
+  baseurl_source: declared
+  description: The Create API from Ollama, for create.
+  name: Ollama Create API
+  slug: ollama-create-api
+- baseURL: http://localhost:11434/v1
+  baseurl_source: declared
+  description: The Delete API from Ollama, for delete.
+  name: Ollama Delete API
+  slug: ollama-delete-api
+- baseURL: http://localhost:11434/v1
+  baseurl_source: declared
+  description: The Embed API from Ollama, for embed.
+  name: Ollama Embed API
+  slug: ollama-embed-api
+- baseURL: http://localhost:11434/v1
+  baseurl_source: declared
+  description: The Ps API from Ollama, for ps.
+  name: Ollama Ps API
+  slug: ollama-ps-api
+- baseURL: http://localhost:11434/v1
+  baseurl_source: declared
+  description: The Pull API from Ollama, for pull.
+  name: Ollama Pull API
+  slug: ollama-pull-api
+- baseURL: http://localhost:11434/v1
+  baseurl_source: declared
+  description: The Push API from Ollama, for push.
+  name: Ollama Push API
+  slug: ollama-push-api
+- baseURL: http://localhost:11434/v1
+  baseurl_source: declared
+  description: The Show API from Ollama, for show.
+  name: Ollama Show API
+  slug: ollama-show-api
+- baseURL: http://localhost:11434/v1
+  baseurl_source: declared
+  description: The Systemone API from Ollama, for systemone.
+  name: Ollama Systemone API
+  slug: ollama-systemone-api
+- baseURL: http://localhost:11434/v1
+  baseurl_source: declared
+  description: The Tags API from Ollama, for tags.
+  name: Ollama Tags API
+  slug: ollama-tags-api
+- baseURL: http://localhost:11434/v1
+  baseurl_source: declared
+  description: The Usage API from Ollama, for usage.
+  name: Ollama Usage API
+  slug: ollama-usage-api
+artifact_total: 77
 collections:
 - collection_type: open
   name: Ollama API
@@ -241,6 +304,98 @@ collections:
   name: Ollama Blobs Version API
   slug: open-ollama-version-api
 common:
+- group: design
+  href: https://artifacts.apis.io/ollama/rules/ollama-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ollama-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ollama/json-ld/ollama-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ollama-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ollama/vocabulary/ollama-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ollama-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/ollama/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/ollama/data-model/ollama-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/ollama-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/ollama/errors/ollama-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ollama-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/ollama/conformance/ollama-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ollama-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/ollama/overlays/ollama-blobs-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/ollama-blobs-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/ollama/llms/ollama-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/ollama-llms.txt
+- group: other
+  href: https://artifacts.apis.io/ollama/a2a/ollama-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/ollama-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/ollama/well-known/ollama-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ollama-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ollama/hosts/ollama-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ollama-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/ollama/integrations/ollama-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/ollama-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/ollama/vendors/ollama-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ollama-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/ollama/packages/ollama-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/ollama-packages.yml
+- group: build
+  href: https://artifacts.apis.io/ollama/packages/ollama-packages.yml
+  title: ''
+  type: Packages
+  url: packages/ollama-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://ollama.com/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://ollama.com/support
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://ollama.com/privacy
 - group: commercial
   href: https://artifacts.apis.io/ollama/plans/ollama-plans-pricing.yml
   title: ''
@@ -487,50 +642,143 @@ finops:
   slug: ollama-finops
   template: false
 image: https://ollama.ai/public/ollama.png
+json_schemas:
+- name: ChatCompletionRequest
+  property_count: 13
+  slug: ollama-chat-completion-request
+- name: ChatCompletionResponse
+  property_count: 6
+  slug: ollama-chat-completion-response
+- name: ChatCompletionStreamResponse
+  property_count: 5
+  slug: ollama-chat-completion-stream-response
+- name: ChatRequest
+  property_count: 10
+  slug: ollama-chat-request
+- name: ChatResponse
+  property_count: 12
+  slug: ollama-chat-response
+- name: CompletionRequest
+  property_count: 12
+  slug: ollama-completion-request
+- name: CompletionResponse
+  property_count: 6
+  slug: ollama-completion-response
+- name: CompletionStreamResponse
+  property_count: 5
+  slug: ollama-completion-stream-response
+- name: CreateRequest
+  property_count: 9
+  slug: ollama-create-request
+- name: EmbedRequest
+  property_count: 6
+  slug: ollama-embed-request
+- name: EmbedResponse
+  property_count: 5
+  slug: ollama-embed-response
+- name: EmbeddingRequest
+  property_count: 4
+  slug: ollama-embedding-request
+- name: EmbeddingResponse
+  property_count: 4
+  slug: ollama-embedding-response
+- name: GenerateRequest
+  property_count: 13
+  slug: ollama-generate-request
+- name: GenerateResponse
+  property_count: 13
+  slug: ollama-generate-response
+- name: ImageGenerationRequest
+  property_count: 4
+  slug: ollama-image-generation-request
+- name: ImageGenerationResponse
+  property_count: 2
+  slug: ollama-image-generation-response
+- name: ModelObject
+  property_count: 4
+  slug: ollama-model-object
+- name: PsResponse
+  property_count: 1
+  slug: ollama-ps-response
+- name: PullRequest
+  property_count: 3
+  slug: ollama-pull-request
+- name: PushRequest
+  property_count: 3
+  slug: ollama-push-request
+- name: ResponseObject
+  property_count: 6
+  slug: ollama-response-object
+- name: ResponseRequest
+  property_count: 8
+  slug: ollama-response-request
+- name: ResponseStreamEvent
+  property_count: 2
+  slug: ollama-response-stream-event
+- name: ShowResponse
+  property_count: 8
+  slug: ollama-show-response
+- name: StatusEvent
+  property_count: 4
+  slug: ollama-status-event
+- name: SystemOneRequest
+  property_count: 6
+  slug: ollama-system-one-request
+- name: SystemOneResponse
+  property_count: 4
+  slug: ollama-system-one-response
+- name: VersionResponse
+  property_count: 1
+  slug: ollama-version-response
+jsonld:
+- class_count: 48
+  name: Ollama Context
+  property_count: 109
+  slug: ollama-context
 layout: provider
 modified: '2026-05-19'
 name: Ollama
 nav: Providers
 network: true
-overview: 'Ollama publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including System One Decision API, Blobs API, Chat Completions API, and 11 more. Tagged areas include LLM, Ollama, Artificial Intelligence, and Models.
+overview: 'Ollama publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Blobs API, Chat Completions API, Completions API, and 23 more. Tagged areas include LLM, Ollama, Artificial Intelligence, Models, and AI Models.
 
 
-  The Ollama catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Ollama catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Ollama''s developer surface includes authentication, documentation, FAQ, signup flow, pricing, GitHub presence, engineering blog, and 50 more developer resources.'
+  Ollama''s developer surface includes support, authentication, documentation, FAQ, signup flow, pricing, GitHub presence, and 69 more developer resources.'
 plans:
 - name: Ollama Plans Pricing
   plan_count: 4
   slug: ollama-plans-pricing
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 5
   name: Ollama Rate Limits
   slug: ollama-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 107
+  effective_rule_count: 102
   extends:
   - spectral:oas
   name: Ollama API Rules
-  rule_count: 66
+  rule_count: 61
   severity_counts:
-    error: 62
+    error: 49
     hint: 0
-    info: 2
-    warn: 2
+    info: 3
+    warn: 9
   slug: ollama-rules
 score:
-  band: thin
-  composite: 39.1
+  band: developing
+  composite: 50.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.63
+      contribution: 0.72
       facet: regulatory
-      mean: 15.1
-      score: 10.9
+      mean: 17.9
+      score: 22.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -538,41 +786,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.48
+    base: 50.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.14
+    uncapped: 50.49
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 35.5
+    artifact_dirs: 34
+    catalog_earned: 64.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 79.5
+    catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 11.4
   facets:
-    access_clarity: 31.9
-    contract_governance: 13.6
-    contract_quality: 48.9
-    developer_ergonomics: 54.8
-    discoverability: 46.4
+    access_clarity: 48.9
+    contract_governance: 22.0
+    contract_quality: 63.3
+    developer_ergonomics: 57.6
+    discoverability: 60.7
     operational_transparency: 35.7
   previous_composite: 39.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
-      derived: 1
-      marker_coverage: 45.5
-      total: 11
+      derived: 2
+      marker_coverage: 62.5
+      total: 24
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 10.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    matched_via: residual_tags
+    regime: AI & Biometrics
+    regime_id: ai_biometrics
+    score: 22.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -586,11 +837,17 @@ security:
   name: Ollama Domain Security
   slug: ollama-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 1
+skills:
+- name: ollama-list-and-retrieve-model
+  slug: ollama-list-and-retrieve-model
 slug: ollama
 tags:
 - LLM
 - Ollama
 - Artificial Intelligence
 - Models
+- AI Models
+- Open Models
 website: https://ollama.com/
 ---

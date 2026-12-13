@@ -17,13 +17,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,11 +34,12 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.2
-  scored_at: '2026-11-28'
+  score: 29.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Chief's remote MCP server lets assistants such as Claude, ChatGPT, Cursor, Codex and Claude Code talk to Chief directly after OAuth sign-in, with access limited to the projects the user picks. Documen
@@ -242,7 +244,7 @@ plans:
 - name: Chief Plans Pricing
   plan_count: 4
   slug: chiefisnext-com-plans-pricing
-random_paper: 8
+random_paper: 2
 rate_limits:
 - limit_count: 1
   name: Chief Rate Limits
@@ -254,7 +256,7 @@ scopes:
   summary_line: 6 scopes
 score:
   band: developing
-  composite: 45.0
+  composite: 45.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -263,22 +265,22 @@ score:
       mean: 15.1
       score: 34.3
       weight: 0.15
-    base: 42.15
+    base: 42.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.03
+    uncapped: 45.23
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 57.0
     catalog_earned_first_party: 20.0
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 76.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 54.8
+    developer_ergonomics: 55.8
     discoverability: 75.0
     operational_transparency: 47.6
   needs_work:
@@ -297,13 +299,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/chiefisnext-com/chiefisnext-com-2026-12-08T195921.png
 security:
 - kind: authentication
   name: Chief Authentication

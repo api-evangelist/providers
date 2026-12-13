@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.5
-  scored_at: '2026-11-28'
+  score: 44.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -636,6 +638,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/diffbot-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/diffbot/diffbot-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/diffbot/diffbot-pi
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/diffbot/diffbot-openclaw
 created: '2024-11-13'
 description: Diffbot is a company that provides AI-powered web scraping and data extraction services. Their technology allows businesses to automatically extract and organize data from any website, turning unstructured web content into structured data that can be easily analyzed and used for various purposes. Diffbot's solution is used by companies across industries to gather competitive intelligence, monitor market trends, track online mentions, and more.
 finops:
@@ -662,7 +676,7 @@ overview: 'Diffbot publishes 9 API contracts, indexed on the [APIs.io](https://a
   The Diffbot catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Diffbot''s developer surface includes changelog, CLI, sandbox, developer console, API reference, getting-started guide, authentication, and 56 more developer resources.'
+  Diffbot''s developer surface includes changelog, CLI, sandbox, developer console, API reference, getting-started guide, authentication, and 59 more developer resources.'
 plans:
 - name: Diffbot Plans Pricing
   plan_count: 4
@@ -705,9 +719,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 73.87
+    base: 73.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.39
+    uncapped: 76.43
   coverage:
     artifact_dirs: 42
     catalog_earned: 71.5
@@ -720,7 +734,7 @@ score:
     access_clarity: 89.4
     contract_governance: 31.8
     contract_quality: 61.5
-    developer_ergonomics: 90.5
+    developer_ergonomics: 90.7
     discoverability: 81.7
     operational_transparency: 81.0
   jurisdiction:
@@ -751,8 +765,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

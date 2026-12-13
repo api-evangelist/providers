@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -190,7 +192,7 @@ plans:
 - name: Deepchecks Plans Pricing
   plan_count: 4
   slug: deepchecks-plans-pricing
-random_paper: 25
+random_paper: 3
 rate_limits:
 - limit_count: 4
   name: Deepchecks Rate Limits
@@ -225,9 +227,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 27.39
+    base: 27.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.25
+    uncapped: 25.17
   coverage:
     artifact_dirs: 16
     catalog_earned: 47.5
@@ -240,7 +242,7 @@ score:
     access_clarity: 6.4
     contract_governance: 13.6
     contract_quality: 46.3
-    developer_ergonomics: 20.2
+    developer_ergonomics: 19.8
     discoverability: 73.2
     operational_transparency: 11.9
   previous_composite: 25.2
@@ -257,8 +259,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

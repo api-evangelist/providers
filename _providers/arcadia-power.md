@@ -1,51 +1,52 @@
 ---
 access_model:
-  confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
-  pricing: freemium
+  confidence: high
+  label: Paid
+  onboarding: unknown
+  pricing: paid
   public: false
   source:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    pagination_ratio: partial
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 32.3
-  scored_at: '2026-11-28'
+  score: 47.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 47
   human_in_the_loop: 0
@@ -157,7 +158,66 @@ apis:
   description: The Sandbox Statements API from Arcadia — 1 operation(s) for sandbox statements.
   name: Arcadia Sandbox Statements API
   slug: arcadia-power-sandbox-statements-api
-artifact_total: 75
+- baseURL: https://api.arcadia.com
+  baseurl_source: declared
+  description: The Auth API from Arcadia — 4 operation(s) for auth.
+  name: Arcadia Auth API
+  slug: arcadia-power-auth-api
+- baseURL: https://api.arcadia.com
+  baseurl_source: declared
+  description: The Bundle (Beta) API from Arcadia — 8 operation(s) for bundle (beta).
+  name: Arcadia Bundle (Beta) API
+  slug: arcadia-power-bundle-beta-api
+- baseURL: https://api.arcadia.com
+  baseurl_source: declared
+  description: The Bundle Webhook Events API from Arcadia — 0 operation(s) for bundle webhook events.
+  name: Arcadia Bundle Webhook Events API
+  slug: arcadia-power-bundle-webhook-events-api
+- baseURL: https://api.arcadia.com
+  baseurl_source: declared
+  description: The Plug API from Arcadia — 2 operation(s) for plug.
+  name: Arcadia Plug API
+  slug: arcadia-power-plug-api
+- baseURL: https://api.arcadia.com
+  baseurl_source: declared
+  description: The Spark API from Arcadia — 8 operation(s) for spark.
+  name: Arcadia Spark API
+  slug: arcadia-power-spark-api
+- baseURL: https://api.arcadia.com
+  baseurl_source: declared
+  description: The Users API from Arcadia — 2 operation(s) for users.
+  name: Arcadia Users API
+  slug: arcadia-power-users-api
+- baseURL: https://api.arcadia.com
+  baseurl_source: declared
+  description: The Utility Accounts API from Arcadia — 2 operation(s) for utility accounts.
+  name: Arcadia Utility Accounts API
+  slug: arcadia-power-utility-accounts-api
+- baseURL: https://api.arcadia.com
+  baseurl_source: declared
+  description: The Utility Credentials API from Arcadia — 3 operation(s) for utility credentials.
+  name: Arcadia Utility Credentials API
+  slug: arcadia-power-utility-credentials-api
+- baseURL: https://api.arcadia.com
+  baseurl_source: declared
+  description: The Utility Meters (Beta) API from Arcadia — 2 operation(s) for utility meters (beta).
+  name: Arcadia Utility Meters (Beta) API
+  slug: arcadia-power-utility-meters-beta-api
+- baseURL: https://api.arcadia.com
+  baseurl_source: declared
+  description: The Webhook Events API from Arcadia — 0 operation(s) for webhook events.
+  name: Arcadia Webhook Events API
+  slug: arcadia-power-webhook-events-api
+- baseURL: https://api.arcadia.com
+  baseurl_source: declared
+  description: The Webhooks API from Arcadia — 7 operation(s) for webhooks.
+  name: Arcadia Webhook Endpoints API
+  slug: arcadia-power-webhook-endpoints-api
+artifact_total: 94
+asyncapis:
+- description: ''
+  name: Arcadia Power Webhooks
+  slug: arcadia-power-webhooks
 collections:
 - collection_type: postman
   name: Arcadia Plug Accounts API
@@ -229,6 +289,103 @@ collections:
   name: Arcadia Plug Accounts Webhooks API
   slug: open-arcadia-power-webhooks-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/arcadia-power/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/arcadia-power/asyncapi/arcadia-power-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/arcadia-power-webhooks.yml
+- group: operate
+  href: https://artifacts.apis.io/arcadia-power/changelog/arcadia-power-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/arcadia-power-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/arcadia-power/conventions/arcadia-power-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/arcadia-power-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/arcadia-power/sandbox/arcadia-power-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/arcadia-power-sandbox.yml
+- group: design
+  href: https://artifacts.apis.io/arcadia-power/rules/arcadia-power-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/arcadia-power-rules.yml
+- group: design
+  href: https://artifacts.apis.io/arcadia-power/rules/arcadia-power-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/arcadia-power-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/arcadia-power/vocabulary/arcadia-power-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/arcadia-power-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/arcadia-power/data-model/arcadia-power-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/arcadia-power-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.arcadia.com/security
+- group: design
+  href: https://artifacts.apis.io/arcadia-power/errors/arcadia-power-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/arcadia-power-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/arcadia-power/conformance/arcadia-power-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/arcadia-power-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/arcadia-power/llms/arcadia-power-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/arcadia-power-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/arcadia-power/mcp/arcadia-power-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/arcadia-power-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/arcadia-power/well-known/arcadia-power-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/arcadia-power-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/arcadia-power/hosts/arcadia-power-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/arcadia-power-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/arcadia-power/integrations/arcadia-power-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/arcadia-power-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/arcadia-power/vendors/arcadia-power-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/arcadia-power-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.arcadia.com/security
+- group: start
+  title: ''
+  type: Login
+  url: https://www.arcadia.com/login
 - group: other
   href: https://artifacts.apis.io/arcadia-power/capabilities/arcadia-power-capability-edges.yml
   title: ''
@@ -303,18 +460,6 @@ common:
   title: ''
   type: ChangeLog
   url: https://docs.arcadia.com/changelog
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.arcadia.com/privacy-policy
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.arcadia.com/terms-of-service
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/arcadiapower
 - group: company
   title: ''
   type: Press
@@ -404,22 +549,26 @@ jsonld:
   property_count: 8
   slug: arcadia-power-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at docs.arcadia.com.
+  name: Arcadia MCP Server
+  slug: arcadia-power-mcp-yml
 modified: '2026-05-25'
 name: Arcadia
 nav: Providers
 network: true
-overview: 'Arcadia publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Accounts API, Credentials API, Files API, and 19 more. Tagged areas include Energy, Clean Energy, Utility Data, Climate, and Sustainability.
+overview: 'Arcadia publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Accounts API, Credentials API, Files API, and 30 more. Tagged areas include Energy, Clean Energy, Utility Data, Climate, and Sustainability.
 
 
-  The Arcadia catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Arcadia catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Arcadia''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, engineering blog, changelog, and 23 more developer resources.'
+  Arcadia''s developer surface includes changelog, sandbox, authentication, developer portal, documentation, getting-started guide, signup flow, and 40 more developer resources.'
 plans:
 - name: Arcadia Plans Pricing
   plan_count: 4
   slug: arcadia-power-plans-pricing
-random_paper: 11
+random_paper: 23
 rate_limits:
 - limit_count: 5
   name: Arcadia Rate Limits
@@ -436,16 +585,33 @@ rules:
     info: 2
     warn: 3
   slug: arcadia-power-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 97
+  extends:
+  - spectral:oas
+  name: Arcadia API Rules
+  rule_count: 56
+  severity_counts:
+    error: 45
+    hint: 0
+    info: 1
+    warn: 10
+  slug: arcadia-power-rules
+scopes:
+- name: Arcadia Scopes
+  scope_count: 0
+  slug: arcadia-power-scopes
+  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 44.6
+  band: strong
+  composite: 54.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.47
+      contribution: 3.56
       facet: regulatory
       mean: 13.2
-      score: 23.0
+      score: 36.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -453,41 +619,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.8
+    base: 51.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.57
+    uncapped: 54.44
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 58.3
+    artifact_dirs: 41
+    catalog_earned: 60.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 56.8
+    catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.8
   facets:
-    access_clarity: 27.7
-    contract_governance: 9.8
-    contract_quality: 69.1
-    developer_ergonomics: 46.4
-    discoverability: 58.9
-    operational_transparency: 35.7
+    access_clarity: 34.0
+    contract_governance: 22.0
+    contract_quality: 71.7
+    developer_ergonomics: 54.1
+    discoverability: 78.3
+    operational_transparency: 42.9
   previous_composite: 44.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 60.0
-      total: 30
+      marker_coverage: 62.1
+      total: 29
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 23.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 36.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -509,6 +678,16 @@ security:
   name: Arcadia Trust Center
   slug: arcadia-power-trust-center
   summary_line: SOC 2, ISO 27001
+skill_count: 4
+skills:
+- name: arcadia-power-add-and-download-file
+  slug: arcadia-power-add-and-download-file
+- name: arcadia-power-create-site-and-add-meters
+  slug: arcadia-power-create-site-and-add-meters
+- name: arcadia-power-download-statements
+  slug: arcadia-power-download-statements
+- name: arcadia-power-webhook-management
+  slug: arcadia-power-webhook-management
 slug: arcadia-power
 tags:
 - Energy
@@ -523,5 +702,8 @@ tags:
 - Decarbonization
 - Energy Intelligence
 - Utilities
+- Software-as-a-Service
+- Enterprise
+- Data
 website: https://www.arcadia.com/
 ---

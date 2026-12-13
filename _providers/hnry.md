@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The REST API behind the Hnry app. It backs the Hnry iOS/Android clients and the published Hnry Zapier integration, which exposes create/find operations over clients, invoices, invoice line items and e
@@ -192,7 +194,7 @@ plans:
 - name: Hnry Plans Pricing
   plan_count: 3
   slug: hnry-plans-pricing
-random_paper: 7
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Hnry Rate Limits
@@ -208,9 +210,9 @@ score:
       mean: 19.5
       score: 32.1
       weight: 0.15
-    base: 33.04
+    base: 32.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.93
+    uncapped: 34.85
   coverage:
     artifact_dirs: 18
     catalog_earned: 49.0
@@ -223,7 +225,7 @@ score:
     access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 73.2
     operational_transparency: 14.3
   jurisdiction:
@@ -246,8 +248,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 32.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -137,7 +139,7 @@ overview: 'CarServ is profiled on the [APIs.io](https://apis.io/) network. Tagge
 
 
   CarServ''s developer surface includes authentication and 16 more developer resources.'
-random_paper: 4
+random_paper: 2
 score:
   band: minimal
   composite: 0.0
@@ -157,6 +159,9 @@ score:
     discoverability: 0.0
     operational_transparency: 0.0
   lifecycle: defunct
+  open_source:
+    applies: true
+    score: 0.0
   previous_composite: 0.0
   provenance:
     conformance: derived
@@ -166,8 +171,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

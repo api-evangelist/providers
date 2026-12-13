@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-28'
+  score: 19.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://v2-api.mav.xyz
@@ -133,7 +135,7 @@ overview: 'Maverick Protocol publishes 1 API contract indexed on the [APIs.io](h
 
 
   Maverick Protocol''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, and 9 more developer resources.'
-random_paper: 9
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -149,7 +151,7 @@ rules:
   slug: maverick-protocol-rules
 score:
   band: thin
-  composite: 29.3
+  composite: 29.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -158,9 +160,9 @@ score:
       mean: 20.6
       score: 11.1
       weight: 0.15
-    base: 30.68
+    base: 30.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.25
+    uncapped: 29.11
   coverage:
     artifact_dirs: 15
     catalog_earned: 41.5
@@ -168,12 +170,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
     contract_quality: 53.3
-    developer_ergonomics: 32.7
+    developer_ergonomics: 32.0
     discoverability: 73.2
     operational_transparency: 14.3
   previous_composite: 29.3
@@ -191,8 +193,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 11.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -15,16 +15,17 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: documented
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
@@ -33,7 +34,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
-    pagination_ratio: false
+    oss_agent_tooling: na
+    pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-28'
+  score: 28.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 53
   human_in_the_loop: 0
@@ -550,7 +552,7 @@ apis:
     question: How do I remove a saved card from a constituent's wallet?
   phrasing_ops: 4
   slug: bloomerang-wallet-items-api
-artifact_total: 43
+artifact_total: 48
 collections:
 - collection_type: open
   name: Bloomerang REST API v2 Constituents API
@@ -583,6 +585,106 @@ collections:
   name: Bloomerang REST API v2
   slug: open-bloomerang
 common:
+- group: design
+  href: https://artifacts.apis.io/bloomerang/rules/bloomerang-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bloomerang-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bloomerang/vocabulary/bloomerang-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/bloomerang-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/bloomerang/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.bloomerang.com/
+- group: design
+  href: https://artifacts.apis.io/bloomerang/errors/bloomerang-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/bloomerang-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/bloomerang/conformance/bloomerang-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/bloomerang-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/bloomerang/overlays/bloomerang-addresses-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/bloomerang-addresses-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/bloomerang/llms/bloomerang-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/bloomerang-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/bloomerang/well-known/bloomerang-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomerang-help-security.txt
+- group: agent
+  href: https://artifacts.apis.io/bloomerang/well-known/bloomerang-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bloomerang-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bloomerang/hosts/bloomerang-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bloomerang-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/bloomerang/integrations/bloomerang-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/bloomerang-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/bloomerang/vendors/bloomerang-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bloomerang-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.bloomerang.com/en/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://bloomerang.statuspage.io/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://bloomerang.com/givecon/register
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://bloomerang.com/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://bloomerang.com/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://bloomerang.com/news
+- group: other
+  title: ''
+  type: Leadership
+  url: https://bloomerang.com/company/leadership
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://bloomerang.com/company/reference
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.bloomerang.com/en/articles/13382230-text-fundraising-quick-start-guide
 - group: other
   href: https://artifacts.apis.io/bloomerang/capabilities/bloomerang-capability-edges.yml
   title: ''
@@ -619,10 +721,6 @@ common:
   url: https://github.com/Bloomerang
 - group: company
   title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/bloomerang-donor-management-software
-- group: company
-  title: ''
   type: Website
   url: https://bloomerang.com
 - group: docs
@@ -649,7 +747,7 @@ common:
   type: Blog
   url: https://bloomerang.com/blog
 created: '2026-07-03'
-description: Bloomerang is a cloud-based donor management and fundraising CRM built for small and mid-size nonprofits, covering constituent records, donations and pledges, communications, and reporting. Bloomerang acquired fellow nonprofit platform Kindful in January 2021, but Kindful continues to run its own separate API and product line; this entry documents Bloomerang's own REST API v2 (base https://api.bloomerang.co/v2), authenticated with a private API key or OAuth 2.0, for managing constituents, transactions, interactions, and related donor data.
+description: Bloomerang provides a cloud‑based donor management and fundraising CRM designed for small and mid‑size nonprofit organizations. The platform helps nonprofits track constituent records, manage donations and pledges, engage supporters through communications, and generate detailed reporting and analytics. Bloomerang’s suite includes tools for volunteer coordination, event management, and AI‑driven insights to improve donor retention. The company acquired Kindful in 2021, but continues to operate its own REST API v2 (base https://api.bloomerang.co/v2) for programmatic access to constituent, transaction, interaction, and related donor data, secured via API keys or OAuth 2.0.
 finops:
 - has_sources: true
   method: generated
@@ -670,12 +768,12 @@ overview: 'Bloomerang publishes 1 API contract, indexed on the [APIs.io](https:/
   The Bloomerang catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bloomerang''s developer surface includes authentication, documentation, engineering blog, and 11 more developer resources.'
+  Bloomerang''s developer surface includes support, signup flow, pricing, API reference, getting-started guide, authentication, documentation, and 28 more developer resources.'
 plans:
 - name: Bloomerang Plans Pricing
   plan_count: 4
   slug: bloomerang-plans-pricing
-random_paper: 22
+random_paper: 26
 rate_limits:
 - limit_count: 3
   name: Bloomerang Rate Limits
@@ -699,15 +797,15 @@ scopes:
   slug: bloomerang-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: thin
-  composite: 31.1
+  band: developing
+  composite: 53.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.83
+      contribution: 3.03
       facet: regulatory
       mean: 15.1
-      score: 20.6
+      score: 35.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -715,41 +813,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.97
+    base: 51.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.09
+    uncapped: 53.43
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 47.5
+    artifact_dirs: 30
+    catalog_earned: 48.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 66.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 22.3
   facets:
-    access_clarity: 12.8
-    contract_governance: 13.6
-    contract_quality: 52.6
-    developer_ergonomics: 23.8
-    discoverability: 73.2
-    operational_transparency: 11.9
+    access_clarity: 46.8
+    contract_governance: 35.6
+    contract_quality: 54.1
+    developer_ergonomics: 52.8
+    discoverability: 87.5
+    operational_transparency: 35.7
   previous_composite: 31.1
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 70.6
-      total: 34
+      marker_coverage: 100.0
+      total: 24
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -766,7 +867,19 @@ security:
 - kind: trust-center
   name: Bloomerang Trust Center
   slug: bloomerang-trust-center
-  summary_line: SOC 2, ISO 27001
+  summary_line: SOC 2, PCI DSS
+skill_count: 5
+skills:
+- name: bloomerang-create-and-retrieve-constituent
+  slug: bloomerang-create-and-retrieve-constituent
+- name: bloomerang-create-and-retrieve-transaction
+  slug: bloomerang-create-and-retrieve-transaction
+- name: bloomerang-create-and-retrieve-wallet-item
+  slug: bloomerang-create-and-retrieve-wallet-item
+- name: bloomerang-get-users-and-search
+  slug: bloomerang-get-users-and-search
+- name: bloomerang-refund-create-and-retrieve
+  slug: bloomerang-refund-create-and-retrieve
 slug: bloomerang
 tags:
 - Non-Profit

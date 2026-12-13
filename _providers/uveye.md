@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.7
-  scored_at: '2026-11-28'
+  score: 36.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -57,26 +59,60 @@ apis:
   baseurl_source: declared
   description: Appraisal / quote data derived from an inspection.
   name: UVeye Appraisal API
+  phrasing_intents:
+  - id: getQuoteByInspection
+    intent: Get an appraisal quote for an inspection
+    question: What is the offer price and reconditioning cost for a vehicle inspection?
+  phrasing_ops: 1
   slug: uveye-appraisal-api
 - baseURL: https://api.uveye.dev/v1
   baseurl_source: declared
   description: Retrieve vehicle inspection data and the most recent inspections for a site or site group.
   name: UVeye Inspections API
+  phrasing_intents:
+  - id: getInspectionDetails
+    intent: Get a vehicle inspection record
+    question: How do I pull the full inspection record for a vehicle by VIN?
+  - id: listLatestInspections
+    intent: List recent inspections at a site
+    question: What were the most recent inspections at a GM dealer site?
+  phrasing_ops: 2
   slug: uveye-inspections-api
 - baseURL: https://api.uveye.dev/v1
   baseurl_source: declared
   description: Inspection imagery.
   name: UVeye Media API
+  phrasing_intents:
+  - id: getInspectionImage
+    intent: Get an inspection image by key
+    question: How do I download an inspection image using its key?
+  phrasing_ops: 1
   slug: uveye-media-api
 - baseURL: https://api.uveye.dev/v1
   baseurl_source: declared
   description: Submit dealer inventory for merchandising and mark vehicles sold.
   name: UVeye Merchandise API
+  phrasing_intents:
+  - id: submitMerchandiseInventory
+    intent: Submit vehicle inventory for merchandising
+    question: How do I push VINs and vehicle data so UVeye can scan and render them?
+  - id: markMerchandiseVehiclesSold
+    intent: Mark vehicles sold
+    question: How do I stop UVeye from merchandising a vehicle after it sells?
+  phrasing_ops: 2
   slug: uveye-merchandise-api
 - baseURL: https://api.uveye.dev/v1
   baseurl_source: declared
   description: Generate and record customer-facing public inspection links.
   name: UVeye Public Links API
+  phrasing_intents:
+  - id: createInspectionPublicLink
+    intent: Create a shareable link to an inspection
+    question: How do I give a customer a link to view an inspection?
+  - id: recordInspectionShared
+    intent: Record that an inspection was shared
+    question: How do I log that I sent a customer an inspection link?
+  phrasing_ops: 2
   slug: uveye-public-links-api
 artifact_total: 21
 asyncapis:
@@ -280,7 +316,7 @@ overview: 'UVeye publishes 1 API contract, indexed on the [APIs.io](https://apis
 
 
   UVeye''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 29 more developer resources.'
-random_paper: 12
+random_paper: 26
 rate_limits:
 - limit_count: 3
   name: UVeye Rate Limits
@@ -300,7 +336,7 @@ rules:
   slug: uveye-rules
 score:
   band: strong
-  composite: 58.1
+  composite: 57.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -315,9 +351,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.16
+    base: 55.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.09
+    uncapped: 57.77
   coverage:
     artifact_dirs: 32
     catalog_earned: 53.5
@@ -325,12 +361,12 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 34.0
     contract_governance: 31.8
     contract_quality: 62.8
-    developer_ergonomics: 70.8
+    developer_ergonomics: 69.2
     discoverability: 73.2
     operational_transparency: 64.3
   jurisdiction:
@@ -357,8 +393,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

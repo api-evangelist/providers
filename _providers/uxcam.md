@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.uxcam.com/v2
@@ -246,6 +248,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/uxcam-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://uxcam.com/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: UXCam is a mobile-first product analytics and session replay platform that helps product, UX, and engineering teams understand how people actually use their apps. SDKs for Android, iOS, React Native, Flutter, Cordova, Xamarin/MAUI, NativeScript, and the web capture session recordings, heatmaps, gestures, crashes, and custom events with built-in PII occlusion, while the Data Access API exposes session, user, and event analytics programmatically and an official MCP server guides agent-driven SDK integration.
 image: https://github.com/uxcam.png
@@ -264,8 +270,8 @@ overview: 'UXCam publishes 1 API contract, indexed on the [APIs.io](https://apis
   The UXCam catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  UXCam''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
-random_paper: 22
+  UXCam''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -281,7 +287,7 @@ rules:
   slug: uxcam-rules
 score:
   band: developing
-  composite: 46.0
+  composite: 45.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -290,9 +296,9 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 43.67
+    base: 43.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.96
+    uncapped: 45.64
   coverage:
     artifact_dirs: 33
     catalog_earned: 41.5
@@ -300,12 +306,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 16.1
-    developer_ergonomics: 70.8
+    developer_ergonomics: 69.2
     discoverability: 75.0
     operational_transparency: 42.9
   previous_composite: 46.0
@@ -328,8 +334,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

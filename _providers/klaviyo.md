@@ -21,10 +21,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: true
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.0
-  scored_at: '2026-11-28'
+  score: 61.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 120
   human_in_the_loop: 0
@@ -1072,6 +1074,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/klaviyo-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/klaviyo/agent-skills
 created: '2024-11-07T00:00:00.000Z'
 description: Klaviyo is a marketing automation and customer data platform built for ecommerce. Build custom integrations to bring data into Klaviyo to create personalized experiences across email, SMS, mobile push, and more. The Klaviyo API exposes profiles, events, lists, segments, campaigns, flows, catalogs, coupons, metrics, reviews, templates, webhooks, and reporting endpoints for building rich integrations and data pipelines.
 features:
@@ -4702,7 +4708,7 @@ overview: 'Klaviyo publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Klaviyo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 2 Spectral governance rulesets.
 
 
-  Klaviyo''s developer surface includes authentication, developer portal, documentation, changelog, engineering blog, signup flow, pricing, and 54 more developer resources.'
+  Klaviyo''s developer surface includes authentication, developer portal, documentation, changelog, engineering blog, signup flow, pricing, and 55 more developer resources.'
 plans:
 - name: Klaviyo Plans Pricing
   plan_count: 2
@@ -4710,7 +4716,7 @@ plans:
 - name: Klaviyo Price Estimates
   plan_count: 0
   slug: klaviyo-price-estimates
-random_paper: 13
+random_paper: 11
 rate_limits:
 - limit_count: 11
   name: Klaviyo Rate Limits
@@ -4746,7 +4752,7 @@ scopes:
   summary_line: 46 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 78.4
+  composite: 79.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -4761,22 +4767,22 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 69.38
+    base: 70.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.36
+    uncapped: 79.2
   coverage:
-    artifact_dirs: 48
+    artifact_dirs: 49
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.8
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
     contract_quality: 62.8
-    developer_ergonomics: 67.9
+    developer_ergonomics: 72.1
     discoverability: 75.0
     operational_transparency: 90.5
   jurisdiction:
@@ -4807,8 +4813,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 44.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

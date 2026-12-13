@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Askli provides AI‑powered user research APIs accessible via their platform. Documentation is available at the website but no machine‑readable contract was found.
@@ -145,7 +147,7 @@ plans:
 - name: Askli Plans Pricing
   plan_count: 1
   slug: askli-chat-plans-pricing
-random_paper: 5
+random_paper: 13
 score:
   band: emerging
   composite: 18.1
@@ -157,11 +159,11 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 18.45
+    base: 18.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.09
+    uncapped: 18.07
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
@@ -172,7 +174,7 @@ score:
     access_clarity: 55.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 64.3
     operational_transparency: 0.0
   needs_work:
@@ -190,13 +192,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/askli-chat/askli-chat-2026-12-08T192954.png
 security:
 - kind: domain-security
   name: Askli Domain Security

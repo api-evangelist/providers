@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 28.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Aamio API provides unauthenticated messaging endpoints as described in the API reference.
@@ -216,7 +218,7 @@ overview: 'aamio is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
 
 
   aamio''s developer surface includes documentation and 22 more developer resources.'
-random_paper: 23
+random_paper: 21
 rate_limits:
 - limit_count: 5
   name: aamio Rate Limits
@@ -245,11 +247,11 @@ score:
       mean: 15.1
       score: 10.8
       weight: 0.15
-    base: 24.29
+    base: 24.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.64
+    uncapped: 23.56
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 64.8
     catalog_earned_first_party: 12.0
     catalog_gap: 50.3
@@ -260,7 +262,7 @@ score:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 26.1
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 68.3
     operational_transparency: 38.1
   needs_work:
@@ -284,13 +286,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/aamio-at/aamio-at-2026-12-08T090754.png
 security:
 - kind: authentication
   name: aamio Authentication

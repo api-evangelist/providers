@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -54,54 +56,142 @@ agentic_access:
   operation_count: 19
   slug: oruk-ai-agentic-access
   summary_line: 19 operations · 12 acting
-api_count: 3
+api_count: 4
 apis:
 - baseURL: https://speech-api.oruk.ai
   baseurl_source: declared
   conformant_ops: 0
-  description: The Affect API from oruk-ai — 2 operation(s) for affect.
-  name: oruk-ai Affect API
+  description: 'Resonance 2 preview (oruk-resonance-2): continuous vocal expression scores and signed delivery axes for a recording, without transcription. New organizations need separate preview approval before call'
+  name: Oruk Affect API
+  phrasing_intents:
+  - id: health_v1_audio_resonance_2_health_get
+    intent: Check Resonance 2 emotion sidecar health
+    question: Is the Resonance 2 emotion sidecar up?
+  - id: classify_v1_audio_resonance_2_post
+    intent: Classify emotion and delivery with Resonance-2
+    question: Can I send audio to Resonance-2 for emotion and delivery classification?
+  phrasing_ops: 2
   slug: oruk-ai-affect-api
 - baseURL: https://speech-api.oruk.ai
   baseurl_source: declared
-  description: The Audio API from oruk-ai — 8 operation(s) for audio.
-  name: oruk-ai Audio API
+  description: 'Recorded-audio speech understanding on speech-api.oruk.ai. Spectra-2 (oruk-spectra-2) is the file API for short multilingual recordings: it transcribes 25 languages and returns emotion and speaking-st'
+  name: Oruk Audio API
+  phrasing_intents:
+  - id: createTranscription
+    intent: Transcribe an audio file to text
+    question: How do I get a plain transcript of an audio file?
+  - id: createEmotionAnalysis
+    intent: Classify emotions in audio
+    question: Can I tell whether a speaker is angry, happy or sad from their voice alone?
+  - id: createStyleAnalysis
+    intent: Classify speaking style
+    question: How do I analyze vocal delivery, like speaking rate or pitch, without a transcript?
+  - id: createAffectAnalysis
+    intent: Analyze emotion and speaking style together
+    question: Can I get both emotion and speaking style labels in one audio analysis?
+  - id: createSpeechAnalysis
+    intent: Analyze speech in an audio file
+    question: Can I get a transcript, emotion and style from an audio file?
+  - id: createSpeechProficiency
+    intent: Score pronunciation proficiency
+    question: How do I score a speaker's pronunciation on a scale of 0 to 1?
+  - id: prepareSpectra2Session
+    intent: Prepare a Spectra-2 session
+    question: How do I set up a session before streaming audio to Spectra-2?
+  - id: prepareSpectra2DirectStream
+    intent: Set up a direct Spectra-2 stream
+    question: How do I stream audio directly into a prepared Spectra-2 session?
+  phrasing_ops: 8
   slug: oruk-ai-audio-api
 - baseURL: https://speech-api.oruk.ai
   baseurl_source: declared
-  description: The Client Token API from oruk-ai — 1 operation(s) for client token.
-  name: oruk-ai Client Token API
+  description: Mints single-use Orukeet streaming tokens on a server so browser or device clients can stream audio without holding the API key.
+  name: Oruk Client Token API
+  phrasing_intents:
+  - id: createOrukeetClientToken
+    intent: Create a single-use Orukeet streaming token
+    question: How do I get a short-lived token for Orukeet browser streaming?
+  phrasing_ops: 1
   slug: oruk-ai-client-token-api
 - baseURL: https://speech-api.oruk.ai
   baseurl_source: declared
   conformant_ops: 0
-  description: The Livez API from oruk-ai — 1 operation(s) for livez.
-  name: oruk-ai Livez API
+  description: Liveness probe for the Oruk Speech API.
+  name: Oruk Livez API
+  phrasing_intents:
+  - id: getLiveness
+    intent: Check service liveness
+    question: Is the service up and running?
+  phrasing_ops: 1
   slug: oruk-ai-livez-api
 - baseURL: https://speech-api.oruk.ai
   baseurl_source: declared
-  description: The Models API from oruk-ai — 2 operation(s) for models.
-  name: oruk-ai Models API
+  description: Lists the public speech models and the tasks each supports, and reads or requests an organization's Resonance 2 preview access.
+  name: Oruk Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List public models and tasks
+    question: Which public models does Oruk support and what tasks do they handle?
+  - id: getResonance2Access
+    intent: Check my organization's Resonance-2 access
+    question: Has my organization been approved for Resonance-2 access?
+  - id: requestResonance2Access
+    intent: Request Resonance-2 access for my org
+    question: How do I apply for Resonance-2 access for my organization?
+  phrasing_ops: 3
   slug: oruk-ai-models-api
 - baseURL: https://speech-api.oruk.ai
   baseurl_source: declared
-  description: The OrukZero API from oruk-ai — 2 operation(s) for orukzero.
-  name: oruk-ai Oruk Zero API
+  description: 'OrukZero synthetic-speech detection: classifies a recording as human or AI-generated speech, plus an account access check.'
+  name: Oruk OrukZero API
+  phrasing_intents:
+  - id: detect_v1_audio_synthetic_speech_post
+    intent: Detect synthetic speech in audio
+    question: Can OrukZero tell whether a short English audio clip is AI-generated?
+  - id: get_orukzero_account_access
+    intent: Check OrukZero access
+    question: Do I have account-level access to OrukZero?
+  phrasing_ops: 2
   slug: oruk-ai-orukzero-api
 - baseURL: https://speech-api.oruk.ai
   baseurl_source: declared
   conformant_ops: 0
-  description: The Pricing API from oruk-ai — 1 operation(s) for pricing.
-  name: oruk-ai Pricing API
+  description: Returns reference cost metadata for the speech understanding models.
+  name: Oruk Pricing API
+  phrasing_intents:
+  - id: getPricing
+    intent: Get reference cost metadata
+    question: What does each plan's reference cost field mean?
+  phrasing_ops: 1
   slug: oruk-ai-pricing-api
 - baseURL: https://speech-api.oruk.ai
   baseurl_source: declared
   conformant_ops: 0
-  description: The Readyz API from oruk-ai — 1 operation(s) for readyz.
-  name: oruk-ai Readyz API
+  description: Inference readiness probe for the Oruk Speech API.
+  name: Oruk Readyz API
+  phrasing_intents:
+  - id: getReadiness
+    intent: Check inference readiness
+    question: Is the inference service up?
+  phrasing_ops: 1
   slug: oruk-ai-readyz-api
 artifact_total: 27
 common:
+- group: other
+  href: https://artifacts.apis.io/oruk-ai/capabilities/oruk-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/oruk-ai-capability-edges.yml
+- group: other
+  href: https://artifacts.apis.io/oruk-ai/overlays/oruk-ai-affect-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/oruk-ai-affect-api-phrasing-overlay.yaml
+- group: build
+  href: https://artifacts.apis.io/oruk-ai/integrations/oruk-ai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/oruk-ai-integration-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/oruk-ai/finops/oruk-ai-finops.yml
   title: ''
@@ -266,7 +356,7 @@ common:
 - group: start
   title: ''
   type: GettingStarted
-  url: https://oruk.ai/docs#quickstart
+  url: https://oruk.ai/docs/quickstart
 - group: operate
   title: ''
   type: Support
@@ -312,8 +402,12 @@ common:
   title: ''
   type: DataLicense
   url: data-license/oruk-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/oruk-ai/oruk-connectors
 created: '2026-10-30'
-description: Oruk AI provides speech understanding APIs that enable transcription and vocal delivery analysis for both recorded audio and live speech. Their platform supports multiple languages and offers various output formats tailored to developers integrating speech AI into applications such as voice assistants, call analytics, and content creation tools. The service emphasizes low latency, high accuracy models, and flexible pricing options for different usage scales.
+description: Oruk, Inc. (oruk.ai) is a San Francisco speech AI company whose Speech API understands both recorded and live speech. Spectra-2 transcribes short recordings in 25 languages and returns emotion and speaking-style scores; Resonance 1 is the default English file model; hosted Orukeet transcribes short English recordings; the Realtime WebSocket serves 32 locales; Resonance 2 is an approval-gated preview that scores vocal expression without transcribing; and OrukZero detects synthetic speech. The canonical contract is an OpenAPI 3.1 document published at oruk.ai/openapi.json.
 finops:
 - has_sources: true
   method: derived
@@ -358,38 +452,38 @@ mcp_servers:
 - description: Remote MCP server at oruk.ai.
   name: Oruk MCP Server
   slug: oruk-ai-mcp-yml
-modified: '2026-10-30'
+modified: '2026-12-03'
 name: Oruk
 nav: Providers
 network: true
-overview: 'Oruk publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including oruk-ai Affect API, oruk-ai Audio API, oruk-ai Client Token API, and 5 more. Tagged areas include Company, Speech, Artificial Intelligence, Transcription, and Voice.
+overview: 'Oruk publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Affect API, Audio API, Client Token API, and 5 more. Tagged areas include Company, Speech, Artificial Intelligence, Transcription, and Voice.
 
 
   The Oruk catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Oruk''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, pricing, and 38 more developer resources.'
+  Oruk''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, pricing, and 42 more developer resources.'
 plans:
 - name: Oruk Plans Pricing
   plan_count: 4
   slug: oruk-ai-plans-pricing
-random_paper: 20
+random_paper: 24
 rules:
 - authorship: generated
-  effective_rule_count: 98
+  effective_rule_count: 97
   extends:
   - spectral:oas
   name: Oruk API Rules
-  rule_count: 57
+  rule_count: 56
   severity_counts:
     error: 49
     hint: 0
     info: 2
-    warn: 6
+    warn: 5
   slug: oruk-ai-rules
 score:
   band: exemplar
-  composite: 67.6
+  composite: 68.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -404,22 +498,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.66
+    base: 66.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.6
+    uncapped: 68.36
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 40
     catalog_earned: 80.8
     catalog_earned_first_party: 12.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.8
+  delta: -0.2
   facets:
     access_clarity: 95.7
     contract_governance: 22.0
-    contract_quality: 72.1
-    developer_ergonomics: 56.4
+    contract_quality: 76.2
+    developer_ergonomics: 55.1
     discoverability: 90.0
     operational_transparency: 42.9
   needs_work:
@@ -428,14 +522,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 65.8
+  previous_composite: 68.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 8
     mcp: unknown
     skills: unknown
@@ -445,8 +539,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

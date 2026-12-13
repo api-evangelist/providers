@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -131,7 +133,37 @@ apis:
 - description: DPD Poland SOAP web service (package-obj-services) for DPD shipping, tracking and parcel shop data.
   name: DPD Poland package-obj-services SOAP Service
   slug: dpd-pl-package-obj-services
-artifact_total: 52
+- baseURL: https://dpdservices.dpd.com.pl
+  baseurl_source: declared
+  description: The courierOrderTag API from DPD Group, for courierordertag.
+  name: DPD Group Courier Order Tag API
+  slug: dpd-group-courierordertag-api
+- baseURL: https://dpdservices.dpd.com.pl
+  baseurl_source: declared
+  description: The dropOffPinTag API from DPD Group, for dropoffpintag.
+  name: DPD Group Drop Off Pin Tag API
+  slug: dpd-group-dropoffpintag-api
+- baseURL: https://dpdservices.dpd.com.pl
+  baseurl_source: declared
+  description: The labelsProtocolsTag API from DPD Group, for labelsprotocolstag.
+  name: DPD Group Labels Protocols Tag API
+  slug: dpd-group-labelsprotocolstag-api
+- baseURL: https://dpdservices.dpd.com.pl
+  baseurl_source: declared
+  description: The packagesParcelsTag API from DPD Group, for packagesparcelstag.
+  name: DPD Group Packages Parcels Tag API
+  slug: dpd-group-packagesparcelstag-api
+- baseURL: https://dpdservices.dpd.com.pl
+  baseurl_source: declared
+  description: The postalCodeTag API from DPD Group, for postalcodetag.
+  name: DPD Group Postal Code Tag API
+  slug: dpd-group-postalcodetag-api
+- baseURL: https://dpdservices.dpd.com.pl
+  baseurl_source: declared
+  description: The returnParcelTag API from DPD Group, for returnparceltag.
+  name: DPD Group Return Parcel Tag API
+  slug: dpd-group-returnparceltag-api
+artifact_total: 58
 collections:
 - collection_type: open
   name: DPD GeoAPI
@@ -320,14 +352,14 @@ modified: '2026-10-13'
 name: DPD Group
 nav: Providers
 network: true
-overview: 'DPD Group publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including DPD Geo Countries API, DPD Geo Customers API, DPD Geo Me API, and 18 more. Tagged areas include Logistics, Parcel, Shipping, Tracking, and Carrier.
+overview: 'DPD Group publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including DPD Geo Countries API, DPD Geo Customers API, DPD Geo Me API, and 24 more. Tagged areas include Logistics, Parcel, Shipping, Tracking, and Carrier.
 
 
   The DPD Group catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   DPD Group''s developer surface includes authentication, developer portal, documentation, and 17 more developer resources.'
-random_paper: 4
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -343,14 +375,14 @@ rules:
   slug: dpd-group-rules
 score:
   band: thin
-  composite: 38.7
+  composite: 37.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.69
+      contribution: -1.18
       facet: regulatory
       mean: 20.4
-      score: 15.8
+      score: 12.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -358,9 +390,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.11
+    base: 39.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.71
+    uncapped: 37.29
   coverage:
     artifact_dirs: 25
     catalog_earned: 63.8
@@ -368,22 +400,22 @@ score:
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.1
   facets:
-    access_clarity: 27.7
+    access_clarity: 19.1
     contract_governance: 22.0
-    contract_quality: 72.4
-    developer_ergonomics: 35.2
+    contract_quality: 76.2
+    developer_ergonomics: 34.4
     discoverability: 67.9
     operational_transparency: 0.0
-  previous_composite: 38.7
+  previous_composite: 39.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 42.9
       total: 14
     mcp: derived
   regulatory:
@@ -391,9 +423,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 15.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 12.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

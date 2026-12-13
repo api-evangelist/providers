@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 118
   human_in_the_loop: 3
@@ -215,7 +217,47 @@ apis:
   description: A webhook endpoint is an HTTPS URL that Orb sends [webhook events](/integrations-and-exports/webhooks) to.
   name: Orb Webhook endpoint API
   slug: orb-billing-webhook-endpoint-api
-artifact_total: 60
+- baseURL: https://api.withorb.com/v1
+  baseurl_source: declared
+  description: The Coupons API from Orb, for coupons.
+  name: Orb Coupons API
+  slug: orb-billing-coupons-api
+- baseURL: https://api.withorb.com/v1
+  baseurl_source: declared
+  description: The Customers API from Orb, for customers.
+  name: Orb Customers API
+  slug: orb-billing-customers-api
+- baseURL: https://api.withorb.com/v1
+  baseurl_source: declared
+  description: The Invoices API from Orb, for invoices.
+  name: Orb Invoices API
+  slug: orb-billing-invoices-api
+- baseURL: https://api.withorb.com/v1
+  baseurl_source: declared
+  description: The Items API from Orb, for items.
+  name: Orb Items API
+  slug: orb-billing-items-api
+- baseURL: https://api.withorb.com/v1
+  baseurl_source: declared
+  description: The Metrics API from Orb, for metrics.
+  name: Orb Metrics API
+  slug: orb-billing-metrics-api
+- baseURL: https://api.withorb.com/v1
+  baseurl_source: declared
+  description: The Plans API from Orb, for plans.
+  name: Orb Plans API
+  slug: orb-billing-plans-api
+- baseURL: https://api.withorb.com/v1
+  baseurl_source: declared
+  description: The Prices API from Orb, for prices.
+  name: Orb Prices API
+  slug: orb-billing-prices-api
+- baseURL: https://api.withorb.com/v1
+  baseurl_source: declared
+  description: The Subscriptions API from Orb, for subscriptions.
+  name: Orb Subscriptions API
+  slug: orb-billing-subscriptions-api
+artifact_total: 68
 collections:
 - collection_type: open
   name: Orb Alerts API
@@ -482,6 +524,14 @@ common:
   title: ''
   type: Postman
   url: https://docs.withorb.com/essentials/postman
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.withorb.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.withorb.com/.well-known/skills/index.json
 created: '2026-06-20'
 description: 'Orb (Orb, Inc., withorb.com) calls itself "the revenue design company": a usage-based billing and metering platform that helps modern software companies design, execute, and operate revenue and adapt pricing as products, usage, and costs evolve. The Orb REST API at api.withorb.com ingests metered events, models customers, plans, prices, and items, runs subscriptions, and automates invoicing, prepaid credit ledgers, coupons, alerts, and webhooks for revenue teams.'
 finops:
@@ -502,13 +552,13 @@ modified: '2026-11-11'
 name: Orb
 nav: Providers
 network: true
-overview: 'Orb publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Alerts API, Credits API, Events API, and 29 more. Tagged areas include Billing, Usage-Based Billing, Metering, Subscription, and Invoicing.
+overview: 'Orb publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 40 APIs, including Alerts API, Credits API, Events API, and 37 more. Tagged areas include Billing, Usage-Based Billing, Metering, Subscription, and Invoicing.
 
 
   The Orb catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Orb''s developer surface includes changelog, sandbox, engineering blog, authentication, documentation, API reference, getting-started guide, and 42 more developer resources.'
+  Orb''s developer surface includes changelog, sandbox, engineering blog, authentication, documentation, API reference, getting-started guide, and 44 more developer resources.'
 plans:
 - name: Orb Plans Pricing
   plan_count: 3
@@ -533,7 +583,7 @@ rules:
   slug: orb-billing-rules
 score:
   band: exemplar
-  composite: 72.0
+  composite: 68.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -548,9 +598,9 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 65.75
+    base: 62.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.97
+    uncapped: 68.77
   coverage:
     artifact_dirs: 35
     catalog_earned: 65.5
@@ -558,23 +608,23 @@ score:
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -4.2
   facets:
-    access_clarity: 74.5
+    access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 61.8
-    developer_ergonomics: 68.5
+    contract_quality: 66.3
+    developer_ergonomics: 66.9
     discoverability: 76.7
-    operational_transparency: 78.6
-  previous_composite: 72.0
+    operational_transparency: 64.3
+  previous_composite: 73.0
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 41
+      marker_coverage: 67.5
+      total: 40
     mcp: first-party
     skills: derived
   regulatory:
@@ -583,8 +633,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

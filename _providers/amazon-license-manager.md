@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -56,61 +58,262 @@ apis:
   baseurl_source: declared
   description: License configuration management
   name: Amazon License Manager License Configurations API
+  phrasing_intents:
+  - id: CreateLicenseConfiguration
+    intent: Create a license configuration
+    question: How do I create a license configuration for my software licenses?
+  - id: DeleteLicenseConfiguration
+    intent: Delete a license configuration
+    question: Can I delete a license configuration that is still in use?
+  - id: GetLicenseConfiguration
+    intent: Get a license configuration
+    question: What are the details of one license configuration?
+  - id: ListLicenseConfigurations
+    intent: List license configurations
+    question: Which license configurations exist in my account?
+  - id: ListLicenseConfigurationsForOrganization
+    intent: List license configurations across an organization
+    question: How do I see license configurations shared across my organization?
+  - id: UpdateLicenseConfiguration
+    intent: Update a license configuration
+    question: Can I change the number of licenses in an existing configuration?
+  phrasing_ops: 6
   slug: amazon-license-manager-license-configurations-api
 - baseURL: https://license-manager.amazonaws.com
   baseurl_source: declared
   description: The License Manager Grant API from Amazon License Manager — 5 operation(s) for license manager grant.
   name: Amazon License Manager License Manager Grant API
+  phrasing_intents:
+  - id: AcceptGrant
+    intent: Accept a grant
+    question: How do I accept a license grant I was offered?
+  - id: CreateGrant
+    intent: Create a license grant
+    question: How do I share license entitlements with another account?
+  - id: DeleteGrant
+    intent: Delete a license grant
+    question: How do I revoke a license grant?
+  - id: GetGrant
+    intent: Get a license grant
+    question: What are the details of a license grant?
+  - id: RejectGrant
+    intent: Reject a license grant
+    question: How do I decline a license grant?
+  phrasing_ops: 5
   slug: amazon-license-manager-grant-api
 - baseURL: https://license-manager.amazonaws.com
   baseurl_source: declared
   description: The License Manager License API from Amazon License Manager — 4 operation(s) for license manager license.
   name: Amazon License Manager License Manager License API
+  phrasing_intents:
+  - id: CreateLicense
+    intent: Create a license
+    question: How do I create a license for a product I'm selling?
+  - id: DeleteLicense
+    intent: Delete a license
+    question: How do I delete a license I no longer need?
+  - id: GetLicense
+    intent: Get a license's details
+    question: What entitlements and status does a license have?
+  - id: ListLicenses
+    intent: List licenses in my account
+    question: Which licenses have I created in License Manager?
+  phrasing_ops: 4
   slug: amazon-license-manager-license-api
 - baseURL: https://license-manager.amazonaws.com
   baseurl_source: declared
   description: The License Manager License Asset Group API from Amazon License Manager — 5 operation(s) for license manager license asset group.
   name: Amazon License Manager License Manager License Asset Group API
+  phrasing_intents:
+  - id: CreateLicenseAssetGroup
+    intent: Create a license asset group
+    question: How do I group license assets so they can be managed together?
+  - id: DeleteLicenseAssetGroup
+    intent: Delete a license asset group
+    question: How do I remove a license asset group?
+  - id: GetLicenseAssetGroup
+    intent: Get a license asset group
+    question: What configurations and rulesets does a license asset group have?
+  - id: ListLicenseAssetGroups
+    intent: List license asset groups
+    question: Which license asset groups exist in my account?
+  - id: UpdateLicenseAssetGroup
+    intent: Update a license asset group
+    question: How do I change the rulesets on an existing asset group?
+  phrasing_ops: 5
   slug: amazon-license-manager-license-asset-group-api
 - baseURL: https://license-manager.amazonaws.com
   baseurl_source: declared
   description: The License Manager License Asset Ruleset API from Amazon License Manager — 5 operation(s) for license manager license asset ruleset.
   name: Amazon License Manager License Manager License Asset Ruleset API
+  phrasing_intents:
+  - id: CreateLicenseAssetRuleset
+    intent: Create a license asset ruleset
+    question: How do I define which assets a license can be attached to?
+  - id: DeleteLicenseAssetRuleset
+    intent: Delete a license asset ruleset
+    question: How do I remove a license asset ruleset I no longer use?
+  - id: GetLicenseAssetRuleset
+    intent: Get a license asset ruleset
+    question: What rules does a license asset ruleset contain?
+  - id: ListLicenseAssetRulesets
+    intent: List license asset rulesets
+    question: Which license asset rulesets exist?
+  - id: UpdateLicenseAssetRuleset
+    intent: Update a license asset ruleset
+    question: How do I change the rules of an existing license asset ruleset?
+  phrasing_ops: 5
   slug: amazon-license-manager-license-asset-ruleset-api
 - baseURL: https://license-manager.amazonaws.com
   baseurl_source: declared
   description: The License Manager License Conversion Task API from Amazon License Manager — 3 operation(s) for license manager license conversion task.
   name: Amazon License Manager License Manager License Conversion Task API
+  phrasing_intents:
+  - id: CreateLicenseConversionTaskForResource
+    intent: Convert a license type for a resource
+    question: How do I convert a license type for a Windows Server instance?
+  - id: GetLicenseConversionTask
+    intent: Get a license conversion task
+    question: Has my license conversion task finished?
+  - id: ListLicenseConversionTasks
+    intent: List license conversion tasks
+    question: Which license type conversion tasks have I run?
+  phrasing_ops: 3
   slug: amazon-license-manager-license-conversion-task-api
 - baseURL: https://license-manager.amazonaws.com
   baseurl_source: declared
   description: The License Manager License Manager Report Generator API from Amazon License Manager — 5 operation(s) for license manager license manager report generator.
   name: Amazon License Manager License Manager License Manager Report Generator API
+  phrasing_intents:
+  - id: CreateLicenseManagerReportGenerator
+    intent: Create a report generator
+    question: How do I schedule regular license usage reports?
+  - id: DeleteLicenseManagerReportGenerator
+    intent: Delete a report generator
+    question: Can I stop a report generator from running without deleting its reports?
+  - id: GetLicenseManagerReportGenerator
+    intent: Get a report generator
+    question: What type and frequency does a report generator use?
+  - id: ListLicenseManagerReportGenerators
+    intent: List report generators
+    question: Which report generators exist in my account?
+  - id: UpdateLicenseManagerReportGenerator
+    intent: Update a report generator
+    question: How do I change the frequency of an existing report generator?
+  phrasing_ops: 5
   slug: amazon-license-manager-license-manager-report-generator-api
 - baseURL: https://license-manager.amazonaws.com
   baseurl_source: declared
   description: The License Manager Operations API from Amazon License Manager — 26 operation(s) for license manager operations.
   name: Amazon License Manager License Manager Operations API
+  phrasing_intents:
+  - id: CheckInLicense
+    intent: Check in a license when it's no longer used
+    question: How do I return a license back to the pool when a user stops using it?
+  - id: CheckoutBorrowLicense
+    intent: Check out a license for offline use
+    question: How do I check out a license so a user can use it offline?
+  - id: CheckoutLicense
+    intent: Check out a license for a user or node
+    question: How do I check out a license for a specific user or node?
+  - id: ExtendLicenseConsumption
+    intent: Extend a license's expiration date
+    question: How do I extend the expiration of a license I'm still using?
+  - id: CreateGrantVersion
+    intent: Create a new version of a grant
+    question: How do I create a new version of a grant?
+  - id: CreateLicenseVersion
+    intent: Create a new version of a license
+    question: How do I create a new version of a license with a different validity period?
+  - id: ListLicenseVersions
+    intent: List all versions of a license
+    question: What versions exist for a given license?
+  - id: GetAccessToken
+    intent: Get a temporary access token for AssumeRoleWithWebIdentity
+    question: How do I get a temporary access token for assume-role-with-web-identity?
+  phrasing_ops: 35
   slug: amazon-license-manager-operations-api
 - baseURL: https://license-manager.amazonaws.com
   baseurl_source: declared
   description: The License Manager Token API from Amazon License Manager — 3 operation(s) for license manager token.
   name: Amazon License Manager License Manager Token API
+  phrasing_intents:
+  - id: CreateToken
+    intent: Create a long-lived token for a license
+    question: How do I get a long-lived JWT token for a license to call AssumeRoleWithWebIdentity?
+  - id: DeleteToken
+    intent: Delete a long-lived token
+    question: How do I revoke a long-lived token I no longer need?
+  - id: ListTokens
+    intent: List my long-lived tokens
+    question: Which long-lived tokens have I created for my licenses?
+  phrasing_ops: 3
   slug: amazon-license-manager-token-api
 - baseURL: https://license-manager.amazonaws.com
   baseurl_source: declared
   description: The License Manager Identity Provider API from Amazon License Manager — 4 operation(s) for license manager identity provider.
   name: Amazon License Manager License Manager Identity Provider API
+  phrasing_intents:
+  - id: DeregisterIdentityProvider
+    intent: Deregister an identity provider
+    question: How do I remove an Active Directory identity provider from user-based subscriptions?
+  - id: ListIdentityProviders
+    intent: List identity providers for user subscriptions
+    question: Which Active Directory identity providers are configured for my user-based subscriptions?
+  - id: RegisterIdentityProvider
+    intent: Register an identity provider
+    question: How do I register an Active Directory identity provider for user-based subscriptions?
+  - id: UpdateIdentityProviderSettings
+    intent: Update an identity provider's settings
+    question: How do I change the configuration of a registered identity provider?
+  phrasing_ops: 4
   slug: amazon-license-manager-identity-provider-api
 - baseURL: https://license-manager.amazonaws.com
   baseurl_source: declared
   description: The License Manager License Server API from Amazon License Manager — 3 operation(s) for license manager license server.
   name: Amazon License Manager License Manager License Server API
+  phrasing_intents:
+  - id: CreateLicenseServerEndpoint
+    intent: Create an RDS license server endpoint
+    question: How do I create a network endpoint for a Remote Desktop Services license server?
+  - id: DeleteLicenseServerEndpoint
+    intent: Delete an RDS license server endpoint
+    question: How do I remove a Remote Desktop Services license server endpoint?
+  - id: ListLicenseServerEndpoints
+    intent: List RDS license server endpoints
+    question: Which Remote Desktop Services license server endpoints exist?
+  phrasing_ops: 3
   slug: amazon-license-manager-license-server-api
 - baseURL: https://license-manager.amazonaws.com
   baseurl_source: declared
   description: The License Manager Subscription API from Amazon License Manager — 6 operation(s) for license manager subscription.
   name: Amazon License Manager License Manager Subscription API
+  phrasing_intents:
+  - id: DeregisterSubscriptionProvider
+    intent: Deregister a Bring Your License subscription provider
+    question: How do I stop using a third-party subscription provider for my Bring Your Own License subscriptions?
+  - id: GetRegisteredSubscriptionProvider
+    intent: Get a registered Bring Your License subscription provider
+    question: What details are stored for a Bring Your Own License subscription provider I registered?
+  - id: GetServiceSettings
+    intent: Get Linux subscriptions service settings
+    question: Is Linux subscriptions discovery turned on for my account?
+  - id: ListLinuxSubscriptionInstances
+    intent: List EC2 instances with Linux subscriptions
+    question: Which running EC2 instances have commercial Linux subscriptions?
+  - id: ListLinuxSubscriptions
+    intent: List discovered Linux subscriptions
+    question: What Linux subscriptions have been discovered across my account?
+  - id: ListRegisteredSubscriptionProviders
+    intent: List registered Bring Your License providers
+    question: Which third-party subscription providers are registered for BYOL?
+  - id: RegisterSubscriptionProvider
+    intent: Register a Bring Your License subscription provider
+    question: How do I register a third-party subscription provider for Bring Your Own License?
+  - id: UpdateServiceSettings
+    intent: Update Linux subscriptions service settings
+    question: How do I turn on Linux subscriptions discovery for my account?
+  phrasing_ops: 8
   slug: amazon-license-manager-subscription-api
 - baseURL: https://license-manager.amazonaws.com
   baseurl_source: declared
@@ -129,6 +332,11 @@ collections:
   name: Amazon License Manager API
   slug: open-amazon-license-manager
 common:
+- group: other
+  href: https://artifacts.apis.io/amazon-license-manager/capabilities/amazon-license-manager-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/amazon-license-manager-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/amazon-license-manager/rules/amazon-license-manager-spectral-rules.yml
   title: ''
@@ -625,7 +833,7 @@ overview: 'Amazon License Manager is listed with 13 APIs on the [APIs.io](https:
   The Amazon License Manager catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon License Manager''s developer surface includes changelog, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 42 more developer resources.'
+  Amazon License Manager''s developer surface includes changelog, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 43 more developer resources.'
 plans:
 - name: Amazon License Manager Plans Pricing
   plan_count: 1
@@ -673,7 +881,7 @@ rules:
   slug: amazon-license-manager-spectral-rules
 score:
   band: exemplar
-  composite: 67.0
+  composite: 69.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -688,22 +896,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.68
+    base: 66.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.01
+    uncapped: 69.21
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 43
     catalog_earned: 74.0
     catalog_earned_first_party: 8.0
     catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.2
   facets:
     access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 76.3
-    developer_ergonomics: 53.6
+    contract_quality: 76.8
+    developer_ergonomics: 64.0
     discoverability: 88.3
     operational_transparency: 50.0
   previous_composite: 67.0
@@ -713,8 +921,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 92.9
-      total: 14
+      marker_coverage: 100.0
+      total: 13
     mcp: first-party
   regulatory:
     applies: true
@@ -722,8 +930,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

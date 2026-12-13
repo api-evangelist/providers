@@ -36,6 +36,11 @@ apis:
   slug: floridasolarcostcalculator-com-mcp-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/floridasolarcostcalculator-com/capabilities/floridasolarcostcalculator-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/floridasolarcostcalculator-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/floridasolarcostcalculator-com/agentic-access/floridasolarcostcalculator-com-agentic-access.yml
   title: ''
@@ -162,8 +167,8 @@ overview: 'Florida Solar Cost Calculator publishes 1 API contract, indexed on th
   The Florida Solar Cost Calculator catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Florida Solar Cost Calculator''s developer surface includes authentication and 22 more developer resources.'
-random_paper: 7
+  Florida Solar Cost Calculator''s developer surface includes authentication and 23 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -177,6 +182,7 @@ rules:
     info: 5
     warn: 1
   slug: floridasolarcostcalculator-com-rules
+screenshot: https://apis.io/screenshots/floridasolarcostcalculator-com/floridasolarcostcalculator-com-2026-12-08T210022.png
 security:
 - kind: authentication
   name: Florida Solar Cost Calculator Authentication

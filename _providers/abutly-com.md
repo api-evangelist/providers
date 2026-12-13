@@ -35,6 +35,11 @@ apis:
   slug: abutly-com-mcp-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/abutly-com/capabilities/abutly-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/abutly-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/abutly-com/agentic-access/abutly-com-agentic-access.yml
   title: ''
@@ -177,8 +182,8 @@ overview: 'abutly-com publishes 1 API contract, indexed on the [APIs.io](https:/
   The abutly-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  abutly-com''s developer surface includes authentication, support, pricing, and 23 more developer resources.'
-random_paper: 7
+  abutly-com''s developer surface includes authentication, support, pricing, and 24 more developer resources.'
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 53

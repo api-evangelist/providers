@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.8
-  scored_at: '2026-11-28'
+  score: 16.7
+  scored_at: '2026-12-12'
 api_count: 7
 apis:
 - baseURL: https://gh.io
@@ -168,6 +170,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://bitbank.cc/privacy-policy
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/bitbankinc/bitbank-lab-mcp
 coverage:
   checked: '2026-09-28'
   detail: Docs endpoint https://docs.bitbank.cc/openapi.json returns HTML instead of a machine‑readable spec.
@@ -199,7 +205,7 @@ overview: 'bitbank is listed with 7 APIs on the [APIs.io](https://apis.io/) netw
   The bitbank catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  bitbank''s developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, and 13 more developer resources.'
+  bitbank''s developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, and 14 more developer resources.'
 random_paper: 3
 rules:
 - authorship: generated
@@ -215,15 +221,15 @@ rules:
     warn: 1
   slug: bitbank-rules
 score:
-  band: thin
-  composite: 26.2
+  band: emerging
+  composite: 23.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.18
+      contribution: -0.74
       facet: regulatory
       mean: 20.6
-      score: 19.4
+      score: 15.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -231,9 +237,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 27.05
+    base: 24.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.16
+    uncapped: 23.09
   coverage:
     artifact_dirs: 22
     catalog_earned: 51.2
@@ -241,12 +247,12 @@ score:
     catalog_gap: 63.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.1
   facets:
-    access_clarity: 8.5
+    access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 22.1
-    developer_ergonomics: 47.6
+    developer_ergonomics: 43.5
     discoverability: 64.3
     operational_transparency: 9.5
   jurisdiction:
@@ -270,9 +276,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 19.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 15.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

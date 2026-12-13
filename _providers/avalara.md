@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: served
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.4
-  scored_at: '2026-11-28'
+  score: 45.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 208
   human_in_the_loop: 8
@@ -94,37 +96,6 @@ apis:
   slug: avalara-1099-forms-api
 - baseURL: https://rest.avatax.com
   baseurl_source: spec
-  description: Manage AvaTax accounts and license keys
-  name: Avalara Accounts API
-  phrasing_intents:
-  - id: getAccount
-    intent: Retrieve an AvaTax account by ID
-    question: Can I look up an AvaTax account by its numeric account ID?
-  - id: queryAccounts
-    intent: List all AvaTax accounts
-    question: Which AvaTax accounts can my credentials see?
-  - id: createAccount
-    intent: Register a new customer account via a partner
-    question: How do I sign up a new customer for Avalara through my partner integration?
-  - id: getAccountsByAccountId
-    intent: Get partner account details
-    question: Can I check the details of a customer account I registered through the partner program?
-  - id: postApiV2AccountsByIdResetlicensekey
-    intent: Reset an account's license key
-    question: How do I generate a fresh license key if my old one leaked?
-  - id: postApiV2AccountsByIdActivate
-    intent: Activate an account
-    question: How do I activate a new AvaTax account after signing up?
-  - id: getApiV2AccountsByIdAudit
-    intent: Review an account's error audit trail
-    question: Can I see which API calls against my account returned errors?
-  - id: postApiV2AccountsByIdLicensekey
-    intent: Create a named license key
-    question: Can I create a separate license key for each of my integrations?
-  phrasing_ops: 13
-  slug: avalara-accounts-api
-- baseURL: https://rest.avatax.com
-  baseurl_source: spec
   description: Validate and resolve addresses for tax jurisdiction determination
   name: Avalara Addresses API
   phrasing_intents:
@@ -168,25 +139,6 @@ apis:
     question: Which attributes can I tag an exemption certificate with?
   phrasing_ops: 1
   slug: avalara-attributes-api
-- baseURL: https://api.certcapture.com/v2
-  baseurl_source: spec
-  description: Token management and authentication
-  name: Avalara Authentication API
-  phrasing_intents:
-  - id: getAuthToken
-    intent: Get an API token with username and password
-    question: Can I get an API token using just my username and password?
-  - id: getToken
-    intent: Obtain an OAuth 2.0 access token
-    question: How do I get an OAuth access token with client credentials?
-  - id: authorize
-    intent: Start the OAuth authorization code login
-    question: What URL do I send users to so they can log in and authorize my app?
-  - id: revokeToken
-    intent: Revoke an access or refresh token
-    question: Can I invalidate a refresh token that may have leaked?
-  phrasing_ops: 4
-  slug: avalara-authentication-api
 - baseURL_template: http://{{baseurl}}
   baseurl_source: spec_template
   description: The AvaFileForms API from Avalara — 2 operation(s) for avafileforms.
@@ -278,37 +230,6 @@ apis:
     question: Which certificate invitations has my company sent to customers?
   phrasing_ops: 3
   slug: avalara-certexpressinvites-api
-- baseURL: https://rest.avatax.com
-  baseurl_source: spec
-  description: Manage exemption certificates and CertExpress invitations
-  name: Avalara Certificates API
-  phrasing_intents:
-  - id: queryCertificates
-    intent: List a company's exemption certificates
-    question: Which exemption certificates are stored under my AvaTax company?
-  - id: createCertificate
-    intent: Create a certificate under an AvaTax company
-    question: Can I add an exemption certificate directly to a specific AvaTax company?
-  - id: listCertificates
-    intent: Search exemption certificates by status or customer
-    question: Which exemption certificates are expired across my account?
-  - id: postCertificates
-    intent: Record an exemption certificate
-    question: How do I record a customer's resale exemption certificate?
-  - id: getCertificate
-    intent: Get an exemption certificate
-    question: Can I view the details of one exemption certificate by ID?
-  - id: updateCertificate
-    intent: Update an exemption certificate
-    question: Can I extend the expiration date on an existing certificate?
-  - id: deleteCertificate
-    intent: Delete an exemption certificate
-    question: Can I delete an exemption certificate that was entered in error?
-  - id: getCertificateAttachment
-    intent: Download a certificate attachment
-    question: Can I download the signed PDF of an exemption certificate?
-  phrasing_ops: 22
-  slug: avalara-certificates-api
 - baseURL: https://api.avalara.com/classification/v1
   baseurl_source: spec
   description: Classify products into HS Codes and tax codes
@@ -344,99 +265,6 @@ apis:
     question: Has my classification request finished yet?
   phrasing_ops: 3
   slug: avalara-classification-requests-api
-- baseURL: https://api.avalara.com/1099/v1
-  baseurl_source: spec
-  description: Manage payer company records
-  name: Avalara Companies API
-  phrasing_intents:
-  - id: listPayerCompanies
-    intent: List 1099 payer companies
-    question: Which payer companies have I set up for issuing 1099s?
-  - id: createPayerCompany
-    intent: Create a 1099 payer company
-    question: Can I add a new payer company with its EIN for 1099 filing?
-  - id: queryCompanies
-    intent: List AvaTax companies in my account
-    question: Which AvaTax companies exist under my account?
-  - id: createCompany
-    intent: Create an AvaTax company
-    question: Can I create a new legal entity in AvaTax to calculate tax for?
-  - id: getCompany
-    intent: Retrieve an AvaTax company by ID
-    question: Can I fetch an AvaTax company by its numeric ID along with its settings?
-  - id: updateCompany
-    intent: Update an AvaTax company
-    question: Can I change the taxpayer ID on an AvaTax company?
-  - id: deleteCompany
-    intent: Delete an AvaTax company
-    question: Can I delete an AvaTax company I set up for testing?
-  - id: initializeCompany
-    intent: Set up a company with recommended defaults
-    question: How do I quickly set up a new company with default nexus and tax settings?
-  phrasing_ops: 27
-  slug: avalara-companies-api
-- baseURL: https://api.avalara.com/shared/v1
-  baseurl_source: spec
-  description: Manage company contacts
-  name: Avalara Contacts API
-  phrasing_intents:
-  - id: listContacts
-    intent: List a company's contacts
-    question: Who are the contacts on file for my company?
-  - id: createContact
-    intent: Add a contact to a company
-    question: Can I add a new person as a contact for my company?
-  - id: postApiV2CompaniesByCompanyIdContacts
-    intent: Create one or more AvaTax v2 contacts
-    question: Can I add several tax filing contacts to a company in a single AvaTax call?
-  - id: getApiV2CompaniesByCompanyIdContacts
-    intent: List a company's AvaTax v2 contacts
-    question: Which tax filing contacts are assigned to a company in the AvaTax v2 API?
-  - id: deleteApiV2CompaniesByCompanyIdContactsById
-    intent: Delete a contact
-    question: How do I remove a person who no longer handles our tax filings?
-  - id: getApiV2CompaniesByCompanyIdContactsById
-    intent: Retrieve a single contact
-    question: Can I look up one company contact by ID?
-  - id: putApiV2CompaniesByCompanyIdContactsById
-    intent: Update a contact
-    question: How do I change a contact's email or phone number?
-  - id: getApiV2Contacts
-    intent: Search contacts across all companies
-    question: Which contacts exist across every company in my account?
-  phrasing_ops: 8
-  slug: avalara-contacts-api
-- baseURL: https://rest.avatax.com
-  baseurl_source: spec
-  description: Manage customer records and their certificate associations
-  name: Avalara Customers API
-  phrasing_intents:
-  - id: queryCustomers
-    intent: List an AvaTax company's customers
-    question: Which customers are recorded under my AvaTax company?
-  - id: createCustomer
-    intent: Create a customer under an AvaTax company
-    question: Can I add a customer record directly under a specific AvaTax company?
-  - id: listCustomers
-    intent: List all customers
-    question: What customers do I have in my exemption certificate account?
-  - id: postCustomers
-    intent: Create a customer
-    question: How do I add a new customer with a customer code and address?
-  - id: getCustomer
-    intent: Get a customer by ID
-    question: Can I pull up a single customer's details by ID?
-  - id: updateCustomer
-    intent: Update a customer
-    question: Can I change a customer's address after they move?
-  - id: getCustomerCertificates
-    intent: List a customer's certificates
-    question: Which exemption certificates does a specific customer have on file?
-  - id: deleteApiV2CompaniesByCompanyIdCustomersByCustomerCode
-    intent: Delete a company customer by customer code
-    question: How do I remove a customer from my AvaTax company?
-  phrasing_ops: 18
-  slug: avalara-customers-api
 - baseURL: https://communicationsua.avalara.net
   baseurl_source: spec
   description: Manage tax profiles, exemptions, and overrides
@@ -755,37 +583,6 @@ apis:
     question: Which excise licenses do I hold on file?
   phrasing_ops: 1
   slug: avalara-licenses-api
-- baseURL: https://rest.avatax.com
-  baseurl_source: spec
-  description: Manage company locations and jurisdictions
-  name: Avalara Locations API
-  phrasing_intents:
-  - id: queryLocations
-    intent: List an AvaTax company's locations
-    question: Which business locations are set up under my AvaTax company?
-  - id: createLocations
-    intent: Add locations to an AvaTax company
-    question: Can I add a new store location to my AvaTax company?
-  - id: listLocations
-    intent: List excise locations and terminals
-    question: Which excise locations and terminals are on file?
-  - id: createLocation
-    intent: Create an excise location
-    question: Can I add a terminal location with its IRS terminal code?
-  - id: postApiV2CompaniesByCompanyIdLocationsByLocationIdParameters
-    intent: Add parameters to a location
-    question: How do I add a property that changes how a location is taxed?
-  - id: getApiV2CompaniesByCompanyIdLocationsByLocationIdParameters
-    intent: List the parameters set on a location
-    question: Which tax-affecting parameters are attached to one of my locations?
-  - id: deleteApiV2CompaniesByCompanyIdLocationsById
-    intent: Delete a company location
-    question: How do I remove a store location I no longer operate?
-  - id: getApiV2CompaniesByCompanyIdLocationsById
-    intent: Retrieve a single company location
-    question: What address and settings are stored for one of my company's locations?
-  phrasing_ops: 14
-  slug: avalara-locations-api
 - baseURL: https://communicationsua.avalara.net
   baseurl_source: spec
   description: Look up service and transaction type information
@@ -1107,25 +904,6 @@ apis:
     question: Can I search subscriptions across every account I can see?
   phrasing_ops: 4
   slug: avalara-subscriptions-api
-- baseURL: https://avataxbr-sandbox.avalarabrasil.com.br/v3
-  baseurl_source: spec
-  description: Calculate Brazilian taxes on transactions
-  name: Avalara Tax Calculation API
-  phrasing_intents:
-  - id: calculateTax
-    intent: Calculate Brazilian taxes on a transaction
-    question: How much ICMS, IPI, PIS and COFINS applies to a sale in Brazil?
-  - id: calcTaxes
-    intent: Calculate communications taxes
-    question: What telecom taxes apply to a VoIP invoice?
-  - id: commitTransaction
-    intent: Commit a communications tax transaction
-    question: How do I finalize a communications tax calculation for reporting?
-  - id: calcAdjustment
-    intent: Calculate taxes on a credit or refund
-    question: How much communications tax do I reverse on a customer credit?
-  phrasing_ops: 4
-  slug: avalara-tax-calculation-api
 - baseURL: https://exciseapi.avalara.com/api/v1
   baseurl_source: spec
   description: Calculate excise taxes on transactions
@@ -1168,37 +946,6 @@ apis:
     question: What is the estimated sales tax rate for a ZIP code?
   phrasing_ops: 5
   slug: avalara-taxcontent-api
-- baseURL: https://avataxbr-sandbox.avalarabrasil.com.br/v3
-  baseurl_source: spec
-  description: Manage tax transactions
-  name: Avalara Transactions API
-  phrasing_intents:
-  - id: listTransactions
-    intent: List VAT reporting transactions
-    question: Which VAT transactions have I submitted for reporting?
-  - id: submitTransactions
-    intent: Submit transactions for VAT reporting
-    question: How do I send a batch of sales to be included in my VAT returns?
-  - id: createTransaction
-    intent: Calculate tax by creating a sales transaction
-    question: How do I calculate sales tax on an order in AvaTax?
-  - id: getTransactionByCode
-    intent: Retrieve a sales transaction by code
-    question: Can I look up a sales transaction by its document code?
-  - id: adjustTransaction
-    intent: Adjust a committed transaction
-    question: Can I change a transaction that has already been committed?
-  - id: commitTransaction
-    intent: Commit a sales transaction for reporting
-    question: How do I finalize a sales invoice so it is reported to tax authorities?
-  - id: voidTransaction
-    intent: Void a sales transaction
-    question: Can I void a transaction so it drops out of tax reporting?
-  - id: refundTransaction
-    intent: Refund a committed transaction
-    question: How do I issue a partial refund on a committed sale?
-  phrasing_ops: 30
-  slug: avalara-transactions-api
 - baseURL_template: http://{{baseurl}}
   baseurl_source: spec_template
   description: The Upcs API from Avalara — 3 operation(s) for upcs.
@@ -1332,9 +1079,183 @@ apis:
     question: Can I ship this wine order direct to the consumer in their state?
   phrasing_ops: 4
   slug: avalara-shipping-verification-api
-- baseURL_template: http://{{baseurl}}
-  baseurl_source: spec_template
-  description: The Data Sources API from Avalara — 3 operation(s) for data sources.
+- baseURL: https://rest.avatax.com
+  baseurl_source: declared
+  description: Manage AvaTax accounts and license keys
+  name: Avalara Accounts API
+  phrasing_intents:
+  - id: getAccount
+    intent: Retrieve an AvaTax account by ID
+    question: Can I look up an AvaTax account by its numeric account ID?
+  - id: queryAccounts
+    intent: List all AvaTax accounts
+    question: Which AvaTax accounts can my credentials see?
+  - id: postApiV2AccountsByIdResetlicensekey
+    intent: Reset an account's license key
+    question: How do I generate a fresh license key if my old one leaked?
+  - id: postApiV2AccountsByIdActivate
+    intent: Activate an account
+    question: How do I activate a new AvaTax account after signing up?
+  - id: getApiV2AccountsByIdAudit
+    intent: Review an account's error audit trail
+    question: Can I see which API calls against my account returned errors?
+  - id: postApiV2AccountsByIdLicensekey
+    intent: Create a named license key
+    question: Can I create a separate license key for each of my integrations?
+  - id: deleteApiV2AccountsByIdLicensekeyByLicensekeyname
+    intent: Delete a named license key
+    question: How do I revoke a license key an old integration was using?
+  - id: getApiV2AccountsByIdLicensekeyByLicensekeyname
+    intent: Retrieve a license key by name
+    question: Can I look up the details of one license key by its name?
+  phrasing_ops: 13
+  slug: avalara-accounts-api
+- baseURL: https://api.certcapture.com/v2
+  baseurl_source: declared
+  description: Token management and authentication
+  name: Avalara Authentication API
+  phrasing_intents:
+  - id: getAuthToken
+    intent: Get an API token with username and password
+    question: Can I get an API token using just my username and password?
+  - id: getToken
+    intent: Obtain an OAuth 2.0 access token
+    question: How do I get an OAuth access token with client credentials?
+  - id: authorize
+    intent: Start the OAuth authorization code login
+    question: What URL do I send users to so they can log in and authorize my app?
+  - id: revokeToken
+    intent: Revoke an access or refresh token
+    question: Can I invalidate a refresh token that may have leaked?
+  phrasing_ops: 4
+  slug: avalara-authentication-api
+- baseURL: https://rest.avatax.com
+  baseurl_source: declared
+  description: Manage exemption certificates and CertExpress invitations
+  name: Avalara Certificates API
+  phrasing_intents:
+  - id: queryCertificates
+    intent: List a company's exemption certificates
+    question: Which exemption certificates are stored under my AvaTax company?
+  - id: createCertificate
+    intent: Create a certificate under an AvaTax company
+    question: Can I add an exemption certificate directly to a specific AvaTax company?
+  - id: deleteApiV2CompaniesByCompanyIdCertificatesById
+    intent: Revoke and delete a company's certificate
+    question: Can I revoke an exemption certificate in an AvaTax company and delete it?
+  - id: getApiV2CompaniesByCompanyIdCertificatesById
+    intent: Get a certificate stored under an AvaTax company
+    question: Can I retrieve one exemption certificate by ID within a specific AvaTax company?
+  - id: putApiV2CompaniesByCompanyIdCertificatesById
+    intent: Replace a certificate in an AvaTax company
+    question: How do I replace a company-scoped exemption certificate with a corrected version?
+  - id: getApiV2CompaniesByCompanyIdCertificatesByIdAttachment
+    intent: Download a company certificate image or PDF
+    question: Can I get a one-page JPEG preview of a certificate stored in my AvaTax company?
+  - id: postApiV2CompaniesByCompanyIdCertificatesByIdAttachment
+    intent: Upload an image to a company's certificate
+    question: Which file formats can I upload as a certificate image in an AvaTax company?
+  - id: getApiV2CompaniesByCompanyIdCertificatesSetup
+    intent: Check if certificate storage is set up
+    question: Is my company configured to use the exemption certificate store?
+  phrasing_ops: 22
+  slug: avalara-certificates-api
+- baseURL: https://rest.avatax.com
+  baseurl_source: declared
+  description: Manage payer company records
+  name: Avalara Companies API
+  phrasing_intents:
+  - id: listCompanies
+    intent: List 1099 payer companies
+    question: Which payer companies have I set up for issuing 1099s?
+  - id: createCompany
+    intent: Create a 1099 payer company
+    question: Can I add a new payer company with its EIN for 1099 filing?
+  - id: queryCompanies
+    intent: List AvaTax companies in my account
+    question: Which AvaTax companies exist under my account?
+  - id: createCompany
+    intent: Create an AvaTax company
+    question: Can I create a new legal entity in AvaTax to calculate tax for?
+  - id: getCompany
+    intent: Retrieve an AvaTax company by ID
+    question: Can I fetch an AvaTax company by its numeric ID along with its settings?
+  - id: updateCompany
+    intent: Update an AvaTax company
+    question: Can I change the taxpayer ID on an AvaTax company?
+  - id: deleteCompany
+    intent: Delete an AvaTax company
+    question: Can I delete an AvaTax company I set up for testing?
+  - id: initializeCompany
+    intent: Set up a company with recommended defaults
+    question: How do I quickly set up a new company with default nexus and tax settings?
+  phrasing_ops: 27
+  slug: avalara-companies-api
+- baseURL: https://rest.avatax.com
+  baseurl_source: declared
+  description: Manage company contacts
+  name: Avalara Contacts API
+  phrasing_intents:
+  - id: postApiV2CompaniesByCompanyIdContacts
+    intent: Create one or more AvaTax v2 contacts
+    question: Can I add several tax filing contacts to a company in a single AvaTax call?
+  - id: getApiV2CompaniesByCompanyIdContacts
+    intent: List a company's AvaTax v2 contacts
+    question: Which tax filing contacts are assigned to a company in the AvaTax v2 API?
+  - id: deleteApiV2CompaniesByCompanyIdContactsById
+    intent: Delete a contact
+    question: How do I remove a person who no longer handles our tax filings?
+  - id: getApiV2CompaniesByCompanyIdContactsById
+    intent: Retrieve a single contact
+    question: Can I look up one company contact by ID?
+  - id: putApiV2CompaniesByCompanyIdContactsById
+    intent: Update a contact
+    question: How do I change a contact's email or phone number?
+  - id: getApiV2Contacts
+    intent: Search contacts across all companies
+    question: Which contacts exist across every company in my account?
+  - id: listContacts
+    intent: List a company's contacts
+    question: Who are the contacts on file for my company?
+  - id: createContact
+    intent: Add a contact to a company
+    question: Can I add a new person as a contact for my company?
+  phrasing_ops: 8
+  slug: avalara-contacts-api
+- baseURL: https://rest.avatax.com
+  baseurl_source: declared
+  description: Manage customer records and their certificate associations
+  name: Avalara Customers API
+  phrasing_intents:
+  - id: queryCustomers
+    intent: List an AvaTax company's customers
+    question: Which customers are recorded under my AvaTax company?
+  - id: createCustomer
+    intent: Create a customer under an AvaTax company
+    question: Can I add a customer record directly under a specific AvaTax company?
+  - id: deleteApiV2CompaniesByCompanyIdCustomersByCustomerCode
+    intent: Delete a company customer by customer code
+    question: How do I remove a customer from my AvaTax company?
+  - id: getApiV2CompaniesByCompanyIdCustomersByCustomerCode
+    intent: Retrieve a company customer by customer code
+    question: Can I look up a customer in an AvaTax company by their customer code?
+  - id: putApiV2CompaniesByCompanyIdCustomersByCustomerCode
+    intent: Replace a company customer by customer code
+    question: How do I update a customer record I reference by customer code on transactions?
+  - id: putApiV2CompaniesByCompanyIdCustomersByCustomerCodeAttributesLink
+    intent: Link attributes to a customer
+    question: How do I attach behavior-controlling attributes to a customer?
+  - id: postApiV2CompaniesByCompanyIdCustomersByCustomerCodeCertificatesLink
+    intent: Link exemption certificates to a customer
+    question: How do I associate an existing exemption certificate with a customer?
+  - id: postApiV2CompaniesByCompanyIdCustomersBilltoByCodeShiptoLink
+    intent: Link ship-to customers to a bill-to customer
+    question: How do I group ship-to customer records under one billing customer?
+  phrasing_ops: 18
+  slug: avalara-customers-api
+- baseURL: https://rest.avatax.com
+  baseurl_source: declared
+  description: The Data Sources API from Avalara, for data sources.
   name: Avalara Data Sources API
   phrasing_intents:
   - id: postApiV2CompaniesByCompanyIdDatasources
@@ -1357,9 +1278,59 @@ apis:
     question: Can I search data sources across every company in my account?
   phrasing_ops: 6
   slug: avalara-data-sources-api
-- baseURL_template: http://{{baseurl}}
-  baseurl_source: spec_template
-  description: The Tax Codes API from Avalara — 3 operation(s) for tax codes.
+- baseURL: https://rest.avatax.com
+  baseurl_source: declared
+  description: Manage company locations and jurisdictions
+  name: Avalara Locations API
+  phrasing_intents:
+  - id: queryLocations
+    intent: List an AvaTax company's locations
+    question: Which business locations are set up under my AvaTax company?
+  - id: createLocations
+    intent: Add locations to an AvaTax company
+    question: Can I add a new store location to my AvaTax company?
+  - id: postApiV2CompaniesByCompanyIdLocationsByLocationIdParameters
+    intent: Add parameters to a location
+    question: How do I add a property that changes how a location is taxed?
+  - id: getApiV2CompaniesByCompanyIdLocationsByLocationIdParameters
+    intent: List the parameters set on a location
+    question: Which tax-affecting parameters are attached to one of my locations?
+  - id: deleteApiV2CompaniesByCompanyIdLocationsById
+    intent: Delete a company location
+    question: How do I remove a store location I no longer operate?
+  - id: getApiV2CompaniesByCompanyIdLocationsById
+    intent: Retrieve a single company location
+    question: What address and settings are stored for one of my company's locations?
+  - id: putApiV2CompaniesByCompanyIdLocationsById
+    intent: Update a company location
+    question: How do I change the address of a business location I set up?
+  - id: deleteApiV2CompaniesByCompanyIdLocationsByLocationIdParametersById
+    intent: Delete one location parameter
+    question: How do I remove a single parameter from a location?
+  phrasing_ops: 14
+  slug: avalara-locations-api
+- baseURL: https://rest.avatax.com
+  baseurl_source: declared
+  description: Calculate Brazilian taxes on transactions
+  name: Avalara Tax Calculation API
+  phrasing_intents:
+  - id: calculateTax
+    intent: Calculate Brazilian taxes on a transaction
+    question: How much ICMS, IPI, PIS and COFINS applies to a sale in Brazil?
+  - id: calcTaxes
+    intent: Calculate communications taxes
+    question: What telecom taxes apply to a VoIP invoice?
+  - id: commitTransaction
+    intent: Commit a communications tax transaction
+    question: How do I finalize a communications tax calculation for reporting?
+  - id: calcAdjustment
+    intent: Calculate taxes on a credit or refund
+    question: How much communications tax do I reverse on a customer credit?
+  phrasing_ops: 4
+  slug: avalara-tax-calculation-api
+- baseURL: https://rest.avatax.com
+  baseurl_source: declared
+  description: The Tax Codes API from Avalara, for tax codes.
   name: Avalara Tax Codes API
   phrasing_intents:
   - id: postApiV2CompaniesByCompanyIdTaxcodes
@@ -1383,7 +1354,7 @@ apis:
   phrasing_ops: 6
   slug: avalara-tax-codes-api
 - baseURL: https://rest.avatax.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: Manage tax rules and overrides for companies
   name: Avalara Tax Rules API
   phrasing_intents:
@@ -1413,6 +1384,37 @@ apis:
     question: Which custom tax rules exist across every company in my account?
   phrasing_ops: 8
   slug: avalara-tax-rules-api
+- baseURL: https://rest.avatax.com
+  baseurl_source: declared
+  description: Manage tax transactions
+  name: Avalara Transactions API
+  phrasing_intents:
+  - id: listTransactions
+    intent: List VAT reporting transactions
+    question: Which VAT transactions have I submitted for reporting?
+  - id: submitTransactions
+    intent: Submit transactions for VAT reporting
+    question: How do I send a batch of sales to be included in my VAT returns?
+  - id: createTransaction
+    intent: Calculate tax by creating a sales transaction
+    question: How do I calculate sales tax on an order in AvaTax?
+  - id: getTransactionByCode
+    intent: Retrieve a sales transaction by code
+    question: Can I look up a sales transaction by its document code?
+  - id: adjustTransaction
+    intent: Adjust a committed transaction
+    question: Can I change a transaction that has already been committed?
+  - id: commitTransaction
+    intent: Commit a sales transaction for reporting
+    question: How do I finalize a sales invoice so it is reported to tax authorities?
+  - id: voidTransaction
+    intent: Void a sales transaction
+    question: Can I void a transaction so it drops out of tax reporting?
+  - id: refundTransaction
+    intent: Refund a committed transaction
+    question: How do I issue a partial refund on a committed sale?
+  phrasing_ops: 30
+  slug: avalara-transactions-api
 arazzos:
 - description: Retrieve a committed transaction and adjust it with a corrected, documented replacement.
   name: Avalara Adjust a Committed Transaction
@@ -1450,7 +1452,7 @@ arazzos:
 - description: Look up an existing transaction, void it, then recreate a corrected version.
   name: Avalara Void and Recreate a Transaction
   slug: avalara-void-and-recreate-transaction-workflow
-artifact_total: 766
+artifact_total: 863
 asyncapis:
 - description: AsyncAPI description of the Avalara CertCapture event surface. CertCapture does not publish HTTP webhooks; instead, Avalara provisions a unique per-client AWS SQS queue and publishes change-notificati
   name: Avalara CertCapture AWS SQS Notifications
@@ -1754,6 +1756,70 @@ collections:
   name: Avalara AvaTax APIs
   slug: open-avatax-apis
 common:
+- group: design
+  href: https://artifacts.apis.io/avalara/rules/avalara-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/avalara-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/avalara/rules/avalara-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/avalara-rules.yml
+- group: design
+  href: https://artifacts.apis.io/avalara/rules/avalara-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/avalara-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/avalara/rules/avalara-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/avalara-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/avalara/vocabulary/avalara-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/avalara-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/avalara/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/avalara/lifecycle/avalara-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/avalara-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/avalara/errors/avalara-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/avalara-problem-types.yml
+- group: agent
+  href: https://artifacts.apis.io/avalara/mcp/avalara-mcp.yml
+  title: ''
+  type: X-MCPServerCandidate
+  url: mcp/avalara-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/avalara/hosts/avalara-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/avalara-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/avalara/integrations/avalara-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/avalara-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/avalara/vendors/avalara-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/avalara-vendors.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.avalara.com/api-reference/
 - group: operate
   href: https://artifacts.apis.io/avalara/rate-limits/avalara-rate-limits.yml
   title: ''
@@ -2193,14 +2259,6 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/avalara-company-schema.json
-- group: design
-  title: ''
-  type: SpectralRules
-  url: https://raw.githubusercontent.com/api-evangelist/avalara/refs/heads/main/rules/avalara-spectral-rules.yml
-- group: design
-  title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/avalara/refs/heads/main/vocabulary/avalara-vocabulary.yaml
 - group: agent
   title: ''
   type: LlmsText
@@ -2225,6 +2283,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/avalara-eligibility.yml
+coverage:
+  checked: '2026-12-08'
+  detail: API spec endpoints require authentication and return 401
+  evidence:
+  - status: 401
+    url: https://api.avalara.com/openapi.json
+  reason: auth-required
+  state: gated
 created: '2025-11-19'
 description: Avalara helps businesses of all sizes get tax compliance right. We deliver cloud-based solutions that work with existing business applications to calculate tax accurately and file returns automatically.
 examples:
@@ -2715,6 +2781,15 @@ json_schemas:
   slug: activation-service-registration
 - name: AccountModel
   property_count: 7
+  slug: avalara-account-model
+- name: AccountRegistration
+  property_count: 7
+  slug: avalara-account-registration
+- name: AccountResponse
+  property_count: 5
+  slug: avalara-account-response
+- name: AccountModel
+  property_count: 7
   slug: avalara-accountmodel
 - name: AccountRegistration
   property_count: 7
@@ -2722,6 +2797,12 @@ json_schemas:
 - name: AccountResponse
   property_count: 5
   slug: avalara-accountresponse
+- name: AddressResolutionModel
+  property_count: 5
+  slug: avalara-address-resolution-model
+- name: AddressValidationInfo
+  property_count: 8
+  slug: avalara-address-validation-info
 - name: AddressInfo
   property_count: 9
   slug: avalara-addressinfo
@@ -2733,7 +2814,19 @@ json_schemas:
   slug: avalara-addressvalidationinfo
 - name: AdjustTransactionModel
   property_count: 3
+  slug: avalara-adjust-transaction-model
+- name: AdjustTransactionModel
+  property_count: 3
   slug: avalara-adjusttransactionmodel
+- name: AgeVerifyRequest
+  property_count: 4
+  slug: avalara-age-verify-request
+- name: AgeVerifyResult
+  property_count: 2
+  slug: avalara-age-verify-result
+- name: BatchModel
+  property_count: 8
+  slug: avalara-batch-model
 - name: BatchModel
   property_count: 8
   slug: avalara-batchmodel
@@ -2748,7 +2841,19 @@ json_schemas:
   slug: avalara-braziltaxdetail
 - name: BusinessEntity
   property_count: 6
+  slug: avalara-business-entity
+- name: BusinessEntity
+  property_count: 6
   slug: avalara-businessentity
+- name: CalcAdjRequest
+  property_count: 3
+  slug: avalara-calc-adj-request
+- name: CalcTaxesRequest
+  property_count: 2
+  slug: avalara-calc-taxes-request
+- name: CalcTaxesResponse
+  property_count: 1
+  slug: avalara-calc-taxes-response
 - name: CalcAdjRequest
   property_count: 3
   slug: avalara-calcadjrequest
@@ -2758,6 +2863,12 @@ json_schemas:
 - name: CalcTaxesResponse
   property_count: 1
   slug: avalara-calctaxesresponse
+- name: CalculationRequest
+  property_count: 2
+  slug: avalara-calculation-request
+- name: CalculationResponse
+  property_count: 2
+  slug: avalara-calculation-response
 - name: CalculationLine
   property_count: 10
   slug: avalara-calculationline
@@ -2772,10 +2883,25 @@ json_schemas:
   slug: avalara-calculationresultline
 - name: CertAttribute
   property_count: 4
+  slug: avalara-cert-attribute
+- name: CertCaptureCustomer
+  property_count: 10
+  slug: avalara-cert-capture-customer
+- name: CertAttribute
+  property_count: 4
   slug: avalara-certattribute
 - name: CertCaptureCustomer
   property_count: 10
   slug: avalara-certcapturecustomer
+- name: CertificateCreateRequest
+  property_count: 8
+  slug: avalara-certificate-create-request
+- name: CertificateListResponse
+  property_count: 2
+  slug: avalara-certificate-list-response
+- name: CertificateModel
+  property_count: 10
+  slug: avalara-certificate-model
 - name: Certificate
   property_count: 12
   slug: avalara-certificate
@@ -2788,6 +2914,21 @@ json_schemas:
 - name: CertificateModel
   property_count: 10
   slug: avalara-certificatemodel
+- name: ClassificationRequestDetail
+  property_count: 6
+  slug: avalara-classification-request-detail
+- name: ClassificationRequestList
+  property_count: 2
+  slug: avalara-classification-request-list
+- name: ClassificationRequestResponse
+  property_count: 4
+  slug: avalara-classification-request-response
+- name: ClassificationRequest
+  property_count: 2
+  slug: avalara-classification-request
+- name: ClassificationResultList
+  property_count: 1
+  slug: avalara-classification-result-list
 - name: ClassificationItem
   property_count: 4
   slug: avalara-classificationitem
@@ -2817,10 +2958,19 @@ json_schemas:
   slug: avalara-classificationresultlist
 - name: ClassifyRequest
   property_count: 5
+  slug: avalara-classify-request
+- name: ClassifyResponse
+  property_count: 4
+  slug: avalara-classify-response
+- name: ClassifyRequest
+  property_count: 5
   slug: avalara-classifyrequest
 - name: ClassifyResponse
   property_count: 4
   slug: avalara-classifyresponse
+- name: CommitRequest
+  property_count: 2
+  slug: avalara-commit-request
 - name: CommitRequest
   property_count: 2
   slug: avalara-commitrequest
@@ -2830,6 +2980,12 @@ json_schemas:
 - name: CommitTransactionModel
   property_count: 1
   slug: avalara-committransactionmodel
+- name: CompanyInitializationModel
+  property_count: 16
+  slug: avalara-company-initialization-model
+- name: CompanyModel
+  property_count: 15
+  slug: avalara-company-model
 - name: Avalara Company
   property_count: 18
   slug: avalara-company
@@ -2847,16 +3003,40 @@ json_schemas:
   slug: avalara-companymodel
 - name: CreateMultiDocumentModel
   property_count: 2
+  slug: avalara-create-multi-document-model
+- name: CreateTransactionModel
+  property_count: 8
+  slug: avalara-create-transaction-model
+- name: CreateMultiDocumentModel
+  property_count: 2
   slug: avalara-createmultidocumentmodel
 - name: CreateTransactionModel
   property_count: 8
   slug: avalara-createtransactionmodel
 - name: CustomerListResponse
   property_count: 2
+  slug: avalara-customer-list-response
+- name: CustomerModel
+  property_count: 11
+  slug: avalara-customer-model
+- name: CustomerListResponse
+  property_count: 2
   slug: avalara-customerlistresponse
 - name: CustomerModel
   property_count: 11
   slug: avalara-customermodel
+- name: DocumentDetail
+  property_count: 13
+  slug: avalara-document-detail
+- name: DocumentList
+  property_count: 2
+  slug: avalara-document-list
+- name: DocumentStatus
+  property_count: 4
+  slug: avalara-document-status
+- name: DocumentSubmissionResponse
+  property_count: 3
+  slug: avalara-document-submission-response
 - name: DocumentDetail
   property_count: 13
   slug: avalara-documentdetail
@@ -2881,6 +3061,18 @@ json_schemas:
 - name: ErrorResult
   property_count: 1
   slug: avalara-errorresult
+- name: ExciseLicense
+  property_count: 7
+  slug: avalara-excise-license
+- name: ExciseLocation
+  property_count: 5
+  slug: avalara-excise-location
+- name: ExciseProduct
+  property_count: 4
+  slug: avalara-excise-product
+- name: ExciseTransaction
+  property_count: 7
+  slug: avalara-excise-transaction
 - name: ExciseAddress
   property_count: 6
   slug: avalara-exciseaddress
@@ -2904,6 +3096,27 @@ json_schemas:
   slug: avalara-exclusion
 - name: FetchResult_CertificateModel
   property_count: 2
+  slug: avalara-fetch-result-certificate-model
+- name: FetchResult_CompanyModel
+  property_count: 2
+  slug: avalara-fetch-result-company-model
+- name: FetchResult_CustomerModel
+  property_count: 2
+  slug: avalara-fetch-result-customer-model
+- name: FetchResult_ItemModel
+  property_count: 2
+  slug: avalara-fetch-result-item-model
+- name: FetchResult_LocationModel
+  property_count: 2
+  slug: avalara-fetch-result-location-model
+- name: FetchResult_NexusModel
+  property_count: 2
+  slug: avalara-fetch-result-nexus-model
+- name: FetchResult_TaxCodeModel
+  property_count: 2
+  slug: avalara-fetch-result-tax-code-model
+- name: FetchResult_CertificateModel
+  property_count: 2
   slug: avalara-fetchresult-certificatemodel
 - name: FetchResult_CompanyModel
   property_count: 2
@@ -2925,6 +3138,21 @@ json_schemas:
   slug: avalara-fetchresult-taxcodemodel
 - name: FilingCalendarEntry
   property_count: 7
+  slug: avalara-filing-calendar-entry
+- name: FilingObligation
+  property_count: 6
+  slug: avalara-filing-obligation
+- name: FilingResponse
+  property_count: 4
+  slug: avalara-filing-response
+- name: FilingStatus
+  property_count: 5
+  slug: avalara-filing-status
+- name: FilingSubmission
+  property_count: 3
+  slug: avalara-filing-submission
+- name: FilingCalendarEntry
+  property_count: 7
   slug: avalara-filingcalendarentry
 - name: FilingObligation
   property_count: 6
@@ -2943,10 +3171,22 @@ json_schemas:
   slug: avalara-form1099
 - name: GeocodeRequest
   property_count: 6
+  slug: avalara-geocode-request
+- name: GeocodeResult
+  property_count: 10
+  slug: avalara-geocode-result
+- name: GeocodeRequest
+  property_count: 6
   slug: avalara-geocoderequest
 - name: GeocodeResult
   property_count: 10
   slug: avalara-geocoderesult
+- name: HSCodeDetail
+  property_count: 7
+  slug: avalara-hscode-detail
+- name: HSCodeInfo
+  property_count: 6
+  slug: avalara-hscode-info
 - name: HSCodeDetail
   property_count: 7
   slug: avalara-hscodedetail
@@ -2955,7 +3195,16 @@ json_schemas:
   slug: avalara-hscodeinfo
 - name: InteropDocumentRequest
   property_count: 4
+  slug: avalara-interop-document-request
+- name: InteropDocumentRequest
+  property_count: 4
   slug: avalara-interopdocumentrequest
+- name: InvoiceRequest
+  property_count: 5
+  slug: avalara-invoice-request
+- name: InvoiceResponse
+  property_count: 7
+  slug: avalara-invoice-response
 - name: Invoice
   property_count: 6
   slug: avalara-invoice
@@ -2973,6 +3222,9 @@ json_schemas:
   slug: avalara-invoiceresult
 - name: ItemModel
   property_count: 6
+  slug: avalara-item-model
+- name: ItemModel
+  property_count: 6
   slug: avalara-itemmodel
 - name: LineItem
   property_count: 10
@@ -2983,6 +3235,9 @@ json_schemas:
 - name: LineItemResult
   property_count: 2
   slug: avalara-lineitemresult
+- name: LocationModel
+  property_count: 11
+  slug: avalara-location-model
 - name: Location
   property_count: 7
   slug: avalara-location
@@ -2991,7 +3246,13 @@ json_schemas:
   slug: avalara-locationmodel
 - name: LodgingTaxRateResponse
   property_count: 2
+  slug: avalara-lodging-tax-rate-response
+- name: LodgingTaxRateResponse
+  property_count: 2
   slug: avalara-lodgingtaxrateresponse
+- name: MandateList
+  property_count: 2
+  slug: avalara-mandate-list
 - name: Mandate
   property_count: 7
   slug: avalara-mandate
@@ -3003,13 +3264,22 @@ json_schemas:
   slug: avalara-multidocumentlineitemmodel
 - name: NexusModel
   property_count: 12
+  slug: avalara-nexus-model
+- name: NexusModel
+  property_count: 12
   slug: avalara-nexusmodel
 - name: OAuthError
   property_count: 2
   slug: avalara-oautherror
 - name: OnboardingRequest
   property_count: 3
+  slug: avalara-onboarding-request
+- name: OnboardingRequest
+  property_count: 3
   slug: avalara-onboardingrequest
+- name: OrderResponse
+  property_count: 4
+  slug: avalara-order-response
 - name: OrderResponse
   property_count: 4
   slug: avalara-orderresponse
@@ -3018,13 +3288,25 @@ json_schemas:
   slug: avalara-party
 - name: PayerCompany
   property_count: 7
+  slug: avalara-payer-company
+- name: PayerCompany
+  property_count: 7
   slug: avalara-payercompany
+- name: PingResultModel
+  property_count: 7
+  slug: avalara-ping-result-model
 - name: PingResultModel
   property_count: 7
   slug: avalara-pingresultmodel
 - name: RefundTransactionModel
   property_count: 5
+  slug: avalara-refund-transaction-model
+- name: RefundTransactionModel
+  property_count: 5
   slug: avalara-refundtransactionmodel
+- name: RegistrationList
+  property_count: 2
+  slug: avalara-registration-list
 - name: Registration
   property_count: 9
   slug: avalara-registration
@@ -3033,25 +3315,64 @@ json_schemas:
   slug: avalara-registrationlist
 - name: RentalProperty
   property_count: 5
+  slug: avalara-rental-property
+- name: RentalProperty
+  property_count: 5
   slug: avalara-rentalproperty
+- name: ReturnList
+  property_count: 2
+  slug: avalara-return-list
 - name: ReturnList
   property_count: 2
   slug: avalara-returnlist
 - name: SalesOrder
   property_count: 3
+  slug: avalara-sales-order
+- name: SalesOrder
+  property_count: 3
   slug: avalara-salesorder
 - name: ServiceInfo
   property_count: 2
+  slug: avalara-service-info
+- name: ServiceInfo
+  property_count: 2
   slug: avalara-serviceinfo
+- name: SharedCompany
+  property_count: 10
+  slug: avalara-shared-company
+- name: SharedContact
+  property_count: 7
+  slug: avalara-shared-contact
 - name: SharedCompany
   property_count: 10
   slug: avalara-sharedcompany
 - name: SharedContact
   property_count: 7
   slug: avalara-sharedcontact
+- name: ShippingVerifyResult
+  property_count: 7
+  slug: avalara-shipping-verify-result
+- name: SubmitDocumentRequest
+  property_count: 4
+  slug: avalara-submit-document-request
 - name: SubmitDocumentRequest
   property_count: 4
   slug: avalara-submitdocumentrequest
+- name: TaxDeterminationRequest
+  property_count: 8
+  slug: avalara-tax-determination-request
+- name: TaxDeterminationResponse
+  property_count: 3
+  slug: avalara-tax-determination-response
+- name: TaxProfile
+  property_count: 4
+  slug: avalara-tax-profile
+- name: TaxRateModel
+  property_count: 2
+  slug: avalara-tax-rate-model
+- name: TaxRuleModel
+  property_count: 11
+  slug: avalara-tax-rule-model
 - name: TaxAuthorityInfo
   property_count: 4
   slug: avalara-taxauthorityinfo
@@ -3081,7 +3402,13 @@ json_schemas:
   slug: avalara-taxrulemodel
 - name: TokenResponse
   property_count: 5
+  slug: avalara-token-response
+- name: TokenResponse
+  property_count: 5
   slug: avalara-tokenresponse
+- name: TransactionModel
+  property_count: 13
+  slug: avalara-transaction-model
 - name: Avalara Tax Transaction
   property_count: 20
   slug: avalara-transaction
@@ -3108,6 +3435,9 @@ json_schemas:
   slug: avalara-transactionsummary
 - name: TSPairModel
   property_count: 4
+  slug: avalara-tspair-model
+- name: TSPairModel
+  property_count: 4
   slug: avalara-tspairmodel
 - name: VATReturn
   property_count: 13
@@ -3117,7 +3447,19 @@ json_schemas:
   slug: avalara-vattransaction
 - name: VoidTransactionModel
   property_count: 1
+  slug: avalara-void-transaction-model
+- name: VoidTransactionModel
+  property_count: 1
   slug: avalara-voidtransactionmodel
+- name: W9Form
+  property_count: 9
+  slug: avalara-w9-form
+- name: W9RequestResponse
+  property_count: 5
+  slug: avalara-w9-request-response
+- name: W9Request
+  property_count: 5
+  slug: avalara-w9-request
 - name: W9Form
   property_count: 9
   slug: avalara-w9form
@@ -3908,21 +4250,17 @@ jsonld:
   property_count: 11
   slug: avalara-context
 layout: provider
-mcp_servers:
-- description: ''
-  name: Avalara MCP Server
-  slug: avalara-mcp-yml
 modified: '2026-06-20'
 name: Avalara
 nav: Providers
 network: true
-overview: 'Avalara publishes 17 API contracts, indexed on the [APIs.io](https://apis.io/) network as 73 APIs, including 1099 Forms API, Accounts API, Addresses API, and 70 more. Tagged areas include Tax, Avalara, and Accounting.
+overview: 'Avalara publishes 17 API contracts, indexed on the [APIs.io](https://apis.io/) network as 73 APIs, including 1099 Forms API, Addresses API, AdvancedRules API, and 70 more. Tagged areas include Tax, Avalara, Accounting, Tax Compliance, and Sales Tax.
 
 
-  The Avalara catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Avalara catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  Avalara''s developer surface includes pricing, authentication, sandbox, changelog, engineering blog, support, developer portal, and 97 more developer resources.'
+  Avalara''s developer surface includes API reference, pricing, authentication, sandbox, changelog, engineering blog, support, and 108 more developer resources.'
 plans:
 - name: Avalara Plans Pricing
   plan_count: 4
@@ -3960,6 +4298,18 @@ rules:
     warn: 4
   slug: avalara-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Avalara API Rules
+  rule_count: 59
+  severity_counts:
+    error: 40
+    hint: 0
+    info: 4
+    warn: 15
+  slug: avalara-rules
+- authorship: generated
   effective_rule_count: 67
   extends:
   - spectral:oas
@@ -3978,7 +4328,7 @@ scopes:
   summary_line: 24 scopes
 score:
   band: exemplar
-  composite: 69.3
+  composite: 73.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -3993,42 +4343,43 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 66.12
+    base: 70.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.26
+    uncapped: 73.49
   coverage:
-    artifact_dirs: 45
-    catalog_earned: 64.0
+    artifact_dirs: 50
+    catalog_earned: 73.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 51.0
+    catalog_gap: 41.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.2
   facets:
     access_clarity: 95.7
-    contract_governance: 45.5
-    contract_quality: 66.4
-    developer_ergonomics: 69.0
-    discoverability: 61.7
-    operational_transparency: 38.1
+    contract_governance: 31.8
+    contract_quality: 72.2
+    developer_ergonomics: 80.7
+    discoverability: 73.3
+    operational_transparency: 45.2
   previous_composite: 69.3
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 86.0
+      callable: 79.6
       derived: 0
       marker_coverage: 2.9
       total: 68
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -4046,12 +4397,31 @@ security:
 - kind: trust-center
   name: Avalara Trust Center
   slug: avalara-trust-center
-  summary_line: SOC 2 Type 2
+  summary_line: trust center published
+skill_count: 5
+skills:
+- name: avalara-create-and-commit-transaction
+  slug: avalara-create-and-commit-transaction
+- name: avalara-create-and-get-order
+  slug: avalara-create-and-get-order
+- name: avalara-create-and-retrieve-account
+  slug: avalara-create-and-retrieve-account
+- name: avalara-create-and-retrieve-customer
+  slug: avalara-create-and-retrieve-customer
+- name: avalara-process-batch
+  slug: avalara-process-batch
 slug: avalara
 tags:
 - Tax
 - Avalara
 - Accounting
+- Tax Compliance
+- Sales Tax
+- VAT
+- E-Invoicing
+- Accounting Software
+- Enterprise Software
+- Business Licensing
 use_cases:
 - description: Automatically calculate and collect sales tax on every transaction across all US jurisdictions.
   name: E-Commerce Tax Compliance

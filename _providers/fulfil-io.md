@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.3
-  scored_at: '2026-11-28'
+  score: 32.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -214,6 +216,14 @@ common:
   title: ''
   type: Attestations
   url: compliance/fulfil-io-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/fulfilio/dtc-claude-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/fulfilio/agent-plugins
 created: '2026-07-04'
 description: Fulfil is a cloud ERP and operations platform for e-commerce, DTC, and wholesale merchants - unifying order management, inventory, warehouse operations (WMS), manufacturing and production (MRP), purchasing, and accounting in one system, purpose-built for Shopify Plus and high-volume DTC brands. The Fulfil REST API (v2) exposes every ERP model through a single uniform model interface at https://{merchant_id}.fulfil.io/api/v2, advertising 6,000+ endpoints with full create/read/update/delete access, action calls, reports, and wizards across all models. Authentication is via OAuth 2.0 for public apps or personal access tokens (X-API-KEY / HTTP Basic) for private integrations, and outbound webhooks (with a Google Pub/Sub option) deliver real-time ERP events such as order and shipment changes.
 finops:
@@ -236,12 +246,12 @@ overview: 'Fulfil publishes 1 API contract, indexed on the [APIs.io](https://api
   The Fulfil catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Fulfil''s developer surface includes authentication, documentation, and 14 more developer resources.'
+  Fulfil''s developer surface includes authentication, documentation, and 16 more developer resources.'
 plans:
 - name: Fulfil Plans Pricing
   plan_count: 4
   slug: fulfil-io-plans-pricing
-random_paper: 19
+random_paper: 7
 rate_limits:
 - limit_count: 3
   name: Fulfil Rate Limits
@@ -266,7 +276,7 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: thin
-  composite: 35.3
+  composite: 36.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -281,9 +291,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.37
+    base: 34.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.26
+    uncapped: 36.4
   coverage:
     artifact_dirs: 19
     catalog_earned: 47.5
@@ -291,12 +301,12 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 17.0
     contract_governance: 13.6
     contract_quality: 52.0
-    developer_ergonomics: 26.2
+    developer_ergonomics: 31.9
     discoverability: 73.2
     operational_transparency: 21.4
   previous_composite: 35.3
@@ -313,8 +323,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

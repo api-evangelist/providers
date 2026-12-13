@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.2
-  scored_at: '2026-11-28'
+  score: 6.6
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 3
 common:
@@ -134,6 +136,26 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/simular-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/simular-ai/Agent-S
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/simular-ai/box-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/simular-ai/simulang-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/simular-ai/sai-claude-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/simular-ai/sai-sdk
 created: '2026-07-17'
 description: Simular is the autonomous computer company. It builds AI agents that operate computers the way people do — clicking, typing, scrolling, and navigating GUIs, APIs, terminals, and code. Its flagship product Sai is a 24/7 AI co-worker that runs on private cloud desktops, and it maintains the open-source Agent-S agentic framework, the OpenACI agent-computer interface, and Simulang, a desktop-automation scripting language with Python (pysimular), Node.js (@simular-ai/simulang-js), and CLI (@simular-ai/simulang) surfaces. Developers integrate Simular through these SDKs and a Claude Code /simulang skill rather than a hosted HTTP API. Simular is backed by Felicis.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/simular.png
@@ -145,15 +167,15 @@ network: true
 overview: 'Simular is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AI Agents, Computer Use, and Browser Automation.
 
 
-  Simular''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 13 more developer resources.'
+  Simular''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 18 more developer resources.'
 plans:
 - name: Simular Plans Pricing
   plan_count: 4
   slug: simular-plans-pricing
-random_paper: 11
+random_paper: 9
 score:
-  band: thin
-  composite: 27.1
+  band: emerging
+  composite: 25.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -162,9 +184,9 @@ score:
       mean: 15.1
       score: 3.6
       weight: 0.15
-    base: 28.86
+    base: 27.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.14
+    uncapped: 25.9
   coverage:
     artifact_dirs: 13
     catalog_earned: 39.0
@@ -172,12 +194,12 @@ score:
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.2
   facets:
     access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 66.7
+    developer_ergonomics: 60.5
     discoverability: 55.4
     operational_transparency: 4.8
   previous_composite: 27.1
@@ -189,8 +211,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 3.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

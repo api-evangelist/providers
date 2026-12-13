@@ -1,0 +1,202 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: signal
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: true
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 1.7
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: API for ZeroCMS content management platform
+  name: ZeroCMS API
+  slug: zerocms-api
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/zerocms-io/plans/zerocms-io-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/zerocms-io-plans-pricing.yml
+- group: operate
+  href: https://artifacts.apis.io/zerocms-io/changelog/zerocms-io-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/zerocms-io-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/zerocms-io/hosts/zerocms-io-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/zerocms-io-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/zerocms-io/vendors/zerocms-io-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/zerocms-io-vendors.yml
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://github.com/withastro/roadmap/discussions/449
+- group: start
+  title: ''
+  type: Login
+  url: https://www.zerocms.io/login
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.zerocms.io/changelog
+- group: auth
+  href: https://artifacts.apis.io/zerocms-io/security/zerocms-io-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/zerocms-io-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://zerocms.io/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://www.zerocms.io/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.zerocms.io/features
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.zerocms.io/pricing
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.zerocms.io/privacy
+coverage:
+  checked: '2026-11-29'
+  detail: No machine‑readable API contract (OpenAPI, GraphQL, AsyncAPI, gRPC, or WSDL) was found despite public documentation.
+  evidence:
+  - status: 401
+    url: https://api.zerocms.io/openapi.json
+  - status: 401
+    url: https://api.zerocms.io/graphql
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-29'
+description: ZeroCMS provides an AI‑native, Git‑based content management system built for Astro sites. It lets teams edit, preview and publish content directly from their Git repository, with AI assistance for writing and workflow automation. ZeroCMS stores content as Markdown, MDX, YAML or JSON in the repo, supports live preview links, collaboration features, audits, and integrates with Claude and ChatGPT models. The platform requires no code changes or plugins, offering a seamless experience for developers and marketers alike.
+image: https://www.zerocms.io/og.png
+layout: provider
+modified: '2026-11-29'
+name: ZeroCMS
+nav: Providers
+network: true
+overview: 'ZeroCMS is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, AI-native, CMS, Astro, and Git-based.
+
+
+  ZeroCMS''s developer surface includes changelog, documentation, pricing, and 10 more developer resources.'
+plans:
+- name: ZeroCMS Plans Pricing
+  plan_count: 1
+  slug: zerocms-io-plans-pricing
+random_paper: 24
+score:
+  band: emerging
+  composite: 19.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 20.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.16
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 40.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 75.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 44.7
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 18.6
+    discoverability: 57.1
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 19.2
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 3.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: ZeroCMS Domain Security
+  slug: zerocms-io-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: zerocms-io
+tags:
+- Company
+- AI-native
+- CMS
+- Astro
+- Git-based
+website: https://zerocms.io/
+---

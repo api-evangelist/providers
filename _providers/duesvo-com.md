@@ -35,6 +35,11 @@ apis:
   slug: duesvo-com-mcp-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/duesvo-com/capabilities/duesvo-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/duesvo-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/duesvo-com/agentic-access/duesvo-com-agentic-access.yml
   title: ''
@@ -167,12 +172,12 @@ overview: 'Duesvo publishes 1 API contract, indexed on the [APIs.io](https://api
   The Duesvo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Duesvo''s developer surface includes support, pricing, authentication, and 21 more developer resources.'
+  Duesvo''s developer surface includes support, pricing, authentication, and 22 more developer resources.'
 plans:
 - name: Duesvo Plans Pricing
   plan_count: 2
   slug: duesvo-com-plans-pricing
-random_paper: 12
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -186,6 +191,7 @@ rules:
     info: 5
     warn: 1
   slug: duesvo-com-rules
+screenshot: https://apis.io/screenshots/duesvo-com/duesvo-com-2026-12-08T202943.png
 security:
 - kind: authentication
   name: Duesvo Authentication

@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 251
   human_in_the_loop: 10
@@ -69,26 +71,84 @@ apis:
   baseurl_source: declared
   description: Operations related to using advanced token authentication, known in Wowza Video as a default playback token behavior option, with videos. Use token authentication when distributing valuable or sensiti
   name: Wowza Advanced Token Authentication API
+  phrasing_intents:
+  - id: createKey
+    intent: Create a playback token key
+    question: How do I generate a key to sign playback tokens for a video?
+  - id: listPlaybackTokenKeys
+    intent: List playback token keys
+    question: Which playback token keys have I created for advanced token authentication?
+  - id: deletePublicTokenKey
+    intent: Delete a playback token key
+    question: Can I revoke a playback token key I no longer use?
+  - id: CreatePlaybackToken
+    intent: Create a playback token for a video
+    question: How do I generate a signed playback token for a video?
+  phrasing_ops: 4
   slug: wowza-advanced-token-authentication-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: Operations related to engagement analytics for a VOD stream.
   name: Wowza Analytics Engagement API
+  phrasing_intents:
+  - id: analyticsVodStreamEngagement
+    intent: Get engagement for a VOD stream
+    question: How many plays did a VOD stream get and for how long?
+  phrasing_ops: 1
   slug: wowza-analytics-engagement-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: Operations related to ingest analytics for a live stream.
   name: Wowza Analytics Ingest API
+  phrasing_intents:
+  - id: analyticLivestreamIngest
+    intent: Get ingest analytics for a live stream
+    question: How much ingest bandwidth did a live stream use?
+  phrasing_ops: 1
   slug: wowza-analytics-ingest-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: Operations related to popularity analytics.
   name: Wowza Analytics Popularity API
+  phrasing_intents:
+  - id: analyticsLivestreamPopularity
+    intent: Get popularity for a live stream
+    question: How many times has my live stream been displayed versus played?
+  - id: analyticsVodStreamPopularity
+    intent: Get popularity for a VOD stream
+    question: How popular is my on-demand video stream?
+  phrasing_ops: 2
   slug: wowza-analytics-popularity-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: Operations related to viewer analytics.
   name: Wowza Analytics Viewers API
+  phrasing_intents:
+  - id: analyticsAccountViewers
+    intent: Get account-wide viewer analytics
+    question: How many viewers does my account have right now?
+  - id: analyticLivestreamViewers
+    intent: Get viewer analytics for a live stream
+    question: How many viewers are watching a particular live stream right now?
+  - id: analyticsVodStreamViewers
+    intent: Get viewer analytics for a VOD stream
+    question: How many viewers watched a specific VOD stream?
+  - id: analyticsStreamTargetViewers
+    intent: Get viewer analytics for a stream target
+    question: How many viewers are watching a specific stream target?
+  - id: analyticsLiveStreamsViewers
+    intent: Get viewer analytics for top live streams
+    question: Which live streams in my account had the most viewers?
+  - id: analyticsVodStreamsViewers
+    intent: Get top VOD streams by viewers
+    question: Which VOD streams have the most viewers?
+  - id: analyticsAccountTotalViewers
+    intent: Get total viewers for an account
+    question: What is my account's total viewer count?
+  - id: analyticsLivestreamTotalViewers
+    intent: Get total viewers for a live stream
+    question: What is the total number of viewers a live stream had?
+  phrasing_ops: 10
   slug: wowza-analytics-viewers-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
@@ -99,171 +159,692 @@ apis:
   baseurl_source: declared
   description: <blockquote>The <strong>assets</strong> operations are deprecated in 2.0. Use the <strong>/videos</strong> endpoints instead.</blockquote> Operations related to assets, which are created through the `
   name: Wowza Assets API
+  phrasing_intents:
+  - id: createAsset
+    intent: Create a deprecated asset
+    question: How do I create an asset with the deprecated assets endpoint?
+  - id: listAssets
+    intent: List deprecated assets
+    question: Which deprecated assets do I have in Wowza Streaming Cloud?
+  - id: showAsset
+    intent: Fetch a deprecated asset
+    question: What are the details of one deprecated asset?
+  - id: updateAsset
+    intent: Update a deprecated asset
+    question: Can I update an asset after it has been uploaded and processed?
+  - id: deleteAsset
+    intent: Delete a deprecated asset
+    question: How do I delete an asset through the deprecated assets endpoint?
+  - id: restreamAsset
+    intent: Restream a deprecated asset
+    question: How do I re-stream an uploaded asset over a live stream?
+  - id: asset_tags
+    intent: List deprecated asset tags
+    question: What tags have been used on my deprecated assets?
+  - id: reportUploadedAsset
+    intent: Report an asset upload as complete
+    question: How do I tell the deprecated assets endpoint an upload finished?
+  phrasing_ops: 9
   slug: wowza-assets-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: Operations related to categorizing videos.
   name: Wowza Categories API
+  phrasing_intents:
+  - id: listCategories
+    intent: List video categories
+    question: What categories of video content exist in Wowza Video?
+  - id: getCategory
+    intent: Get a video category
+    question: How do I see the details of one category?
+  - id: updateCategory
+    intent: Update a video category
+    question: How do I rename a category?
+  - id: deleteCategory
+    intent: Delete a video category
+    question: How do I remove a category?
+  phrasing_ops: 4
   slug: wowza-categories-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: Operations related to clipping and stitching videos and live streams.
   name: Wowza Clipping API
+  phrasing_intents:
+  - id: createClipStitch
+    intent: Clip a video or live stream
+    question: How do I extract a clip from a live stream?
+  phrasing_ops: 1
   slug: wowza-clipping-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: Operations related to live streams. A live stream is a single, linear video broadcast. You broadcast a live stream by receiving encoded source video into the Wowza Video service and letting Wowza Vide
   name: Wowza Live Streams API
+  phrasing_intents:
+  - id: createLiveStream
+    intent: Create a live stream
+    question: How do I create a new live stream for a broadcast?
+  - id: listLiveStreams
+    intent: List live streams
+    question: Which live streams are running on my Wowza Streaming Cloud account?
+  - id: showLiveStream
+    intent: Get a live stream's details
+    question: What are the details of a specific live stream?
+  - id: updateLiveStream
+    intent: Update a live stream
+    question: Can I change the settings of an existing live stream?
+  - id: deleteLiveStream
+    intent: Delete a live stream
+    question: How do I delete a live stream I no longer need?
+  - id: startLiveStream
+    intent: Start a live stream
+    question: How do I start broadcasting a live stream?
+  - id: stopLiveStream
+    intent: Stop a live stream
+    question: How do I stop a live stream that's currently broadcasting?
+  - id: resetLiveStream
+    intent: Reset a live stream
+    question: How do I reset a live stream back to its initial state?
+  phrasing_ops: 11
   slug: wowza-live-streams-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: The Machine Stats API from Wowza — 2 operation(s) for machine stats.
   name: Wowza Machine Stats API
+  phrasing_intents:
+  - id: getCurrentMachineStatistics
+    intent: Get current machine statistics
+    question: What are the current CPU, memory and network usage numbers for the streaming machine?
+  - id: getHistoricMachineStatistics
+    intent: Get historic machine statistics
+    question: Can I pull historic usage statistics for the machine?
+  phrasing_ops: 2
   slug: wowza-machine-stats-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: <blockquote>The <strong>player</strong> operations are deprecated in 2.0. Create and update player configurations in the user interface. Any values you send using the <strong>player</strong> operation
   name: Wowza Players API
+  phrasing_intents:
+  - id: listPlayers
+    intent: List all players
+    question: What player configurations exist in my account?
+  - id: showPlayer
+    intent: Get a player's details
+    question: What are the details of one player?
+  - id: updatePlayer
+    intent: Update a player's configuration
+    question: Can I change a player's configuration through the API?
+  - id: requestPlayerRebuild
+    intent: Rebuild a player's code
+    question: How do I rebuild a player with its current configuration?
+  - id: showPlayerState
+    intent: Check a player's state
+    question: Is my player ready to serve?
+  - id: createPlayerUrl
+    intent: Add a URL to a player
+    question: How do I add a new URL to a player?
+  - id: listPlayerUrls
+    intent: List a player's URLs
+    question: Which URLs are configured for a player?
+  - id: showPlayerUrl
+    intent: Get a player URL's details
+    question: What type and security settings does one of my player URLs have?
+  phrasing_ops: 10
   slug: wowza-players-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: Operations related to quality of experience metrics.
   name: Wowza Quality Of Experience API
+  phrasing_intents:
+  - id: analyticsQoeErrorDensityAccount
+    intent: Get error density for all streams
+    question: What is the error density across every stream in my account?
+  - id: analyticsQoeErrorDensityMedia
+    intent: Get error density for a stream
+    question: How many playback errors happened per minute on a specific live stream?
+  - id: analyticsQoeErrorFreeSessions
+    intent: Get % of error-free sessions
+    question: What percentage of viewing sessions were error free across my account?
+  - id: analyticsQoeErrorFreeSessionsMedia
+    intent: Get error-free session rate for specific streams
+    question: What share of sessions for a specific stream were error-free?
+  - id: analyticsQoeErrorsDetailMedia
+    intent: List media assets hit by an error code
+    question: Which media assets were affected by a given playback error?
+  - id: analyticsQoeErrorsDetailMessage
+    intent: List top error messages for an error code
+    question: What are the most common error messages for a playback error?
+  - id: analyticsQoeErrorsDetailResource
+    intent: List resource URLs hit by an error code
+    question: Which resource URLs were hit by a specific playback error?
+  - id: analyticsQoeErrorRateDrilldown
+    intent: Drill down error counts by device
+    question: How many playback errors did each device type report?
+  phrasing_ops: 21
   slug: wowza-quality-of-experience-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: <blockquote>The <strong>recordings</strong> operations are deprecated in 2.0. Use the <strong>/videos</strong> endpoints instead.</blockquote> Operations related to recordings, which are created throu
   name: Wowza Recordings API
+  phrasing_intents:
+  - id: listRecordings
+    intent: List recordings
+    question: Which recordings do I have stored?
+  - id: showRecording
+    intent: Get a recording
+    question: What are the details of one recording?
+  - id: deleteRecording
+    intent: Delete a recording
+    question: How do I delete a recording?
+  - id: showRecordingState
+    intent: Check a recording's state
+    question: Is my recording finished recording?
+  phrasing_ops: 4
   slug: wowza-recordings-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: The REST information API from Wowza — 1 operation(s) for rest information.
   name: Wowza REST information API
+  phrasing_intents:
+  - id: getRESTInfoConfig
+    intent: Get the REST API configuration
+    question: What REST configuration information is available for the streaming engine?
+  phrasing_ops: 1
   slug: wowza-rest-information-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: Operations related to schedules. Schedules allow you to automatically start or stop a live stream or transcoder at a predetermined date and time. You can configure a schedule to start and/or stop a li
   name: Wowza Schedules API
+  phrasing_intents:
+  - id: createSchedule
+    intent: Create a schedule
+    question: How do I create a new schedule for a live event?
+  - id: listSchedules
+    intent: List schedules
+    question: Which schedules are configured in my Wowza Streaming Cloud account?
+  - id: showSchedule
+    intent: Fetch a schedule
+    question: What are the details of one schedule?
+  - id: updateSchedule
+    intent: Update a schedule
+    question: Can I change the start time of an existing schedule?
+  - id: deleteSchedule
+    intent: Delete a schedule
+    question: How do I delete a schedule I no longer need?
+  - id: enableSchedule
+    intent: Enable a schedule
+    question: How do I turn on a schedule so it starts running?
+  - id: disableSchedule
+    intent: Disable a schedule
+    question: How do I pause a schedule without deleting it?
+  - id: showScheduleState
+    intent: Check a schedule's state
+    question: Is a schedule currently enabled or disabled?
+  phrasing_ops: 8
   slug: wowza-schedules-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: The Server Licenses API from Wowza — 1 operation(s) for server licenses.
   name: Wowza Server Licenses API
+  phrasing_intents:
+  - id: getServerLicensesConfig
+    intent: List server licenses
+    question: Which licenses are installed on a server?
+  - id: putServerLicensesConfig
+    intent: Update a server's license list
+    question: How do I install new licenses on a server?
+  phrasing_ops: 2
   slug: wowza-server-licenses-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: The Server Listeners API from Wowza — 1 operation(s) for server listeners.
   name: Wowza Server Listeners API
+  phrasing_intents:
+  - id: getServerListenersConfig
+    intent: List a server's listeners
+    question: Which listeners are configured on a Wowza server?
+  - id: putServerListenersConfig
+    intent: Update a server's listeners
+    question: How do I change the listeners on a server?
+  phrasing_ops: 2
   slug: wowza-server-listeners-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: The Server log4j system API from Wowza — 3 operation(s) for server log4j system.
   name: Wowza Server log4j system API
+  phrasing_intents:
+  - id: getLog4js
+    intent: Get a server's log4j configuration
+    question: How do I see the log4j configuration of a Wowza server?
+  - id: putLog4jsAction
+    intent: Tell the log4j system to perform an action
+    question: How do I trigger a log4j action on a server?
+  - id: putLog4jAction
+    intent: Tell a logger to perform an action
+    question: How do I tell one specific logger to perform an action?
+  phrasing_ops: 3
   slug: wowza-server-log4j-system-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: The Server MediaCache API from Wowza — 8 operation(s) for server mediacache.
   name: Wowza Server MediaCache API
+  phrasing_intents:
+  - id: getMediaCacheConfig
+    intent: Get the server MediaCache config
+    question: What MediaCache settings does my Wowza server use for caching?
+  - id: putMediaCacheConfig
+    intent: Update the server MediaCache config
+    question: How do I change the server MediaCache settings?
+  - id: getMediaCacheConfigAdv
+    intent: Get advanced MediaCache settings
+    question: What advanced MediaCache settings are configured on my server?
+  - id: putMediaCacheConfigAdv
+    intent: Update advanced MediaCache settings
+    question: How do I change advanced MediaCache settings?
+  - id: postMediaCacheConfigAdv
+    intent: Create an advanced MediaCache config
+    question: How do I add a new advanced MediaCache configuration?
+  - id: getMediaCacheSourcesConfig
+    intent: List MediaCache sources
+    question: Which MediaCache sources are configured on my server?
+  - id: postMediaCacheSourcesConfig
+    intent: Add a MediaCache source
+    question: How do I add a new source for MediaCache?
+  - id: getMediaCacheSourceConfig
+    intent: Get a MediaCache source
+    question: What are the settings of one MediaCache source?
+  phrasing_ops: 23
   slug: wowza-server-mediacache-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: The Server MediaCache Version 3 API from Wowza — 6 operation(s) for server mediacache version 3.
   name: Wowza Server MediaCache Version 3 API
+  phrasing_intents:
+  - id: getMediaCacheConfig3
+    intent: Get the server MediaCache config
+    question: What is the current MediaCache configuration on my server?
+  - id: putMediaCacheConfig3
+    intent: Update the server MediaCache config
+    question: How do I change the server-wide MediaCache settings?
+  - id: getMediaCacheSourcesConfig3
+    intent: List MediaCache sources
+    question: Which sources are configured for MediaCache on my server?
+  - id: postMediaCacheSourcesConfig3
+    intent: Add a MediaCache source
+    question: How do I add a new source to MediaCache?
+  - id: getMediaCacheSourceConfig3
+    intent: Get a MediaCache source
+    question: What are the settings of one MediaCache source?
+  - id: postMediaCacheSourceConfig3
+    intent: Create a MediaCache source
+    question: How do I create a MediaCache source for a cloud bucket?
+  - id: putMediaCacheSourceConfig3
+    intent: Update a MediaCache source
+    question: How do I change an existing MediaCache source?
+  - id: deleteMediaCacheSourceConfig3
+    intent: Delete a MediaCache source
+    question: How do I remove a MediaCache source?
+  phrasing_ops: 17
   slug: wowza-server-mediacache-version-3-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: The Server MediaCasters API from Wowza — 2 operation(s) for server mediacasters.
   name: Wowza Server MediaCasters API
+  phrasing_intents:
+  - id: getMediaCastersConfig
+    intent: List media casters on a server
+    question: Which media casters are configured on a server?
+  - id: getMediaCasterConfig
+    intent: Get a media caster's configuration
+    question: What are the settings of one media caster?
+  phrasing_ops: 2
   slug: wowza-server-mediacasters-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: The Server Monitoring API from Wowza — 2 operation(s) for server monitoring.
   name: Wowza Server Monitoring API
+  phrasing_intents:
+  - id: getMonitoringConfig
+    intent: Get the server monitoring configuration
+    question: Is server monitoring enabled on my Wowza server?
+  - id: putMonitoringConfig
+    intent: Update the server monitoring configuration
+    question: How do I turn on server monitoring for a server?
+  - id: getHistoricServerStatistics
+    intent: Get historical server statistics
+    question: What were my server's historical statistics over the last day?
+  phrasing_ops: 3
   slug: wowza-server-monitoring-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: The Server Publishers API from Wowza — 2 operation(s) for server publishers.
   name: Wowza Server Publishers API
+  phrasing_intents:
+  - id: getPublishersConfig
+    intent: List publishers on a server
+    question: Which publishers are configured on my Wowza server?
+  - id: postPublishersConfig
+    intent: Add a publisher to a server
+    question: How do I add a new publisher account to a server?
+  - id: getPublisherConfig
+    intent: Get a publisher's configuration
+    question: What password and description does a publisher have?
+  - id: postPublisherConfig
+    intent: Create a server publisher
+    question: How do I add a new publisher on a Wowza server?
+  - id: deletePublisherConfig
+    intent: Delete a publisher configuration
+    question: How do I remove a publisher from a server?
+  phrasing_ops: 5
   slug: wowza-server-publishers-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: The Server Publishers Version 3 API from Wowza — 2 operation(s) for server publishers version 3.
   name: Wowza Server Publishers Version 3 API
+  phrasing_intents:
+  - id: getPublishersConfig3
+    intent: List publishers on a server
+    question: Which publishers are configured on a server?
+  - id: postPublishersConfig3
+    intent: Add a publisher to a server
+    question: How do I add a new publisher to a server?
+  - id: putPublisherConfig3
+    intent: Update a publisher's configuration
+    question: How do I change an existing publisher's password?
+  - id: getPublisherConfig3
+    intent: Get a publisher's configuration
+    question: What password and description does a publisher have?
+  - id: postPublisherConfig3
+    intent: Create a publisher configuration
+    question: How do I create a new publisher config on a server?
+  - id: deletePublisherConfig3
+    intent: Delete a publisher
+    question: How do I remove a publisher from a server?
+  phrasing_ops: 6
   slug: wowza-server-publishers-version-3-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: The Server Status API from Wowza — 1 operation(s) for server status.
   name: Wowza Server Status API
+  phrasing_intents:
+  - id: getServerStatusConfig
+    intent: Get the status of a server
+    question: Is my Wowza server up and running?
+  phrasing_ops: 1
   slug: wowza-server-status-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: The Server Transcoder API from Wowza — 1 operation(s) for server transcoder.
   name: Wowza Server Transcoder API
+  phrasing_intents:
+  - id: getTranscoderConfig
+    intent: Get the server transcoder configuration
+    question: What transcoder settings are configured on my server?
+  phrasing_ops: 1
   slug: wowza-server-transcoder-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: The Server Tuning API from Wowza — 1 operation(s) for server tuning.
   name: Wowza Server Tuning API
+  phrasing_intents:
+  - id: getServerTuneConfig
+    intent: Get a server's tuning configuration
+    question: What tuning settings are currently applied to a server?
+  - id: putServerTuneConfig
+    intent: Tune a server's JVM settings
+    question: How do I change the heap size and garbage collector settings on a Wowza Streaming Engine server?
+  phrasing_ops: 2
   slug: wowza-server-tuning-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: The Server Users API from Wowza — 2 operation(s) for server users.
   name: Wowza Server Users API
+  phrasing_intents:
+  - id: getUsersConfig
+    intent: List server users
+    question: Who are the users configured on my Wowza server?
+  - id: postUsersConfig
+    intent: Create a server user
+    question: How do I add a new login for people who manage my streaming server?
+  - id: getUserConfig
+    intent: Get a server user
+    question: What groups and realm does a particular server user have?
+  - id: putUserConfig
+    intent: Update a server user
+    question: How do I change an existing server user's password?
+  - id: postUserConfig
+    intent: Create a server user
+    question: How do I create a new user account on a Wowza server?
+  - id: deleteUserConfig
+    intent: Delete a server user
+    question: How do I remove a user from a Wowza server?
+  phrasing_ops: 6
   slug: wowza-server-users-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: The Servers Configuration API from Wowza — 12 operation(s) for servers configuration.
   name: Wowza Servers Configuration API
+  phrasing_intents:
+  - id: getServersConfig
+    intent: List streaming servers
+    question: Which Wowza Streaming Engine servers are configured?
+  - id: getServerConfig
+    intent: Get a server's configuration
+    question: How do I read the configuration of one Wowza server?
+  - id: putServerConfig
+    intent: Update a server's configuration
+    question: How do I change a Wowza server's port or IP address?
+  - id: putServerAction
+    intent: Perform an action on a server
+    question: How do I restart a Wowza server?
+  - id: getServerConfigAdv
+    intent: Get a server's advanced config
+    question: How do I read the advanced settings of a Wowza server?
+  - id: putServerConfigAdv
+    intent: Update a server's advanced config
+    question: How do I change the advanced settings of a Wowza server?
+  - id: getServerLogFilesConfig
+    intent: List a server's log files
+    question: Which log files does a Wowza server produce?
+  - id: getServerLogFileConfig
+    intent: Read a server log file
+    question: How do I read the last 100 lines of a Wowza server log?
+  phrasing_ops: 15
   slug: wowza-servers-configuration-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: <blockquote>The <strong>storage</strong> operations are deprecated in 2.0. Operations related to peak and current storage for an account.
   name: Wowza Storage API
+  phrasing_intents:
+  - id: usageStoragePeakRecordingIndex
+    intent: Get peak recording storage usage
+    question: What was the highest amount of recording and VOD storage my account used in a billing period?
+  - id: usageStorageCurrentRecordingIndex
+    intent: Get current recording storage usage
+    question: How much recording and VOD storage is my account using right now?
+  phrasing_ops: 2
   slug: wowza-storage-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: 'Operations related to stream sources. You can create a Wowza stream source and associate it to a live stream or transcoder. ### Wowza Stream Sources When you set up a Wowza stream source with a live s'
   name: Wowza Stream Sources API
+  phrasing_intents:
+  - id: listStreamSources
+    intent: List Wowza stream sources
+    question: Which Wowza stream sources do I have set up for automatic transcoder control?
+  - id: createWowzaStreamSource
+    intent: Create a Wowza stream source
+    question: How do I set up a Wowza stream source so the transcoder starts and stops automatically?
+  - id: showWowzaStreamSource
+    intent: Get a Wowza stream source
+    question: What details are stored on one Wowza stream source?
+  - id: updateWowzaStreamSource
+    intent: Update a Wowza stream source
+    question: Can I change the settings of an existing Wowza stream source?
+  - id: deleteWowzaStreamSource
+    intent: Delete a Wowza stream source
+    question: How do I remove a Wowza stream source I no longer need?
+  phrasing_ops: 5
   slug: wowza-stream-sources-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: 'Operations related to stream targets. A stream target is a destination for a stream. Stream targets can be Wowza Video edge resources; custom, external destinations, target destinations. ### Wowza CDN'
   name: Wowza Stream Targets API
+  phrasing_intents:
+  - id: listStreamTargets
+    intent: List all stream targets
+    question: Which Wowza CDN and custom stream targets do I have?
+  - id: showStreamTarget
+    intent: Get a stream target
+    question: What are the details of a specific stream target?
+  - id: createCustomStreamTarget
+    intent: Create a custom stream target
+    question: How do I send my stream to an external third-party destination?
+  - id: listCustomStreamTargets
+    intent: List custom stream targets
+    question: What custom stream targets have I set up for third-party destinations?
+  - id: showCustomStreamTarget
+    intent: Get a custom stream target
+    question: What are the settings of one custom stream target?
+  - id: updateCustomStreamTarget
+    intent: Update a custom stream target
+    question: Can I change the settings of an existing custom stream target?
+  - id: deleteCustomStreamTarget
+    intent: Delete a custom stream target
+    question: How do I remove a custom stream target I no longer use?
+  - id: createFastlyStreamTarget
+    intent: Create a Wowza CDN stream target
+    question: How do I deliver my stream over the Wowza CDN?
+  phrasing_ops: 17
   slug: wowza-stream-targets-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: 'Operations related to transcoders, output renditions, and output stream targets. ### Transcoders Wowza Video transcoders allow you to customize transcoding processes by creating transcoders that are o'
   name: Wowza Transcoders API
+  phrasing_intents:
+  - id: createTranscoder
+    intent: Create a transcoding transcoder
+    question: How do I create a transcoder for live streaming?
+  - id: listTranscoders
+    intent: List transcoding transcoders
+    question: Which transcoding transcoders do I have?
+  - id: showTranscoder
+    intent: Get a transcoding transcoder
+    question: What are the details of one transcoder?
+  - id: updateTranscoder
+    intent: Update a transcoding transcoder
+    question: How do I change a transcoder's settings?
+  - id: deleteTranscoder
+    intent: Delete a transcoding transcoder
+    question: How do I delete a transcoder?
+  - id: enableAllStreamTargetsTranscoder
+    intent: Enable all stream targets of a transcoder
+    question: How do I turn on every stream target on a transcoder?
+  - id: disableAllStreamTargetsTranscoder
+    intent: Disable all stream targets on a transcoder
+    question: How do I stop a transcoder from publishing its streams to all its stream targets at once?
+  - id: startTranscoder
+    intent: Start a transcoding transcoder
+    question: How do I start a transcoder?
+  phrasing_ops: 36
   slug: wowza-transcoders-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: Operations related to stream analytics for an account.
   name: Wowza Usage Account API
+  phrasing_intents:
+  - id: showUsageAccountIndex
+    intent: Get CDN usage for my account
+    question: How much CDN bandwidth has my account used?
+  phrasing_ops: 1
   slug: wowza-usage-account-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: Operations related to stream target analytics, including CDN usage and viewer data.
   name: Wowza Usage API
+  phrasing_intents:
+  - id: usageStreamTargetsIndex
+    intent: Get CDN usage for all stream targets
+    question: How much CDN bandwidth did each of my stream targets use?
+  - id: showUsageStreamTarget
+    intent: Get CDN usage for one stream target
+    question: How much bandwidth did a specific stream target use?
+  - id: summmaryUsageStreamTarget
+    intent: Summarize stream target usage
+    question: What is the total CDN usage across all stream targets?
+  phrasing_ops: 3
   slug: wowza-usage-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: Operations related to real-time streams analytics.
   name: Wowza Usage Real Time Streams API
+  phrasing_intents:
+  - id: usageRealTimeStreamsIndex
+    intent: Get CDN usage for all real-time streams
+    question: How much CDN bandwidth did all my live streams use today?
+  - id: showUsageRealTimeStream
+    intent: Get CDN usage for one real-time stream
+    question: How much bandwidth did a specific live stream use?
+  - id: summmaryUsageRealtimeStream
+    intent: Summarize real-time stream usage
+    question: What is the total CDN usage across all my live streams?
+  phrasing_ops: 3
   slug: wowza-usage-real-time-streams-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: Operations related to transcoder analytics.
   name: Wowza Usage Transcoders API
+  phrasing_intents:
+  - id: usageTranscodersIndex
+    intent: Show transcoder egress usage for all transcoders
+    question: How much egress has each transcoder used across the account?
+  - id: showUsageTranscoder
+    intent: Show transcoder egress usage for one transcoder
+    question: How much egress has a single transcoder used?
+  - id: summaryUsageTranscoder
+    intent: Summarize transcoder egress usage
+    question: What is the total transcoder egress usage for the account?
+  phrasing_ops: 3
   slug: wowza-usage-transcoders-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: <blockquote>The <strong>VOD stream</strong> operations are deprecated in 2.0. Operations related to video on demand (VOD) stream analytics.
   name: Wowza Usage Vod Streams API
+  phrasing_intents:
+  - id: usageVODStreamsIndex
+    intent: List CDN usage for all VOD streams
+    question: How much data did every VOD stream in my account use on the CDN?
+  - id: showUsageVODStream
+    intent: Get CDN usage for one VOD stream
+    question: How many unique viewers did one VOD stream have?
+  - id: summmaryUsageVODStream
+    intent: Summarize VOD stream CDN usage
+    question: What is the total CDN usage across all VOD streams?
+  phrasing_ops: 3
   slug: wowza-usage-vod-streams-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: Operations related to uploading and categorizing videos.
   name: Wowza Videos API
+  phrasing_intents:
+  - id: createVideo
+    intent: Upload a video
+    question: How do I upload a video from my computer?
+  - id: listVideos
+    intent: List videos
+    question: Which videos have I uploaded?
+  - id: getSingleVideo
+    intent: Get a video
+    question: What are the details of one video?
+  - id: patchVideo
+    intent: Update a video's metadata
+    question: Can I change a video's title or description?
+  - id: reuploadVideo
+    intent: Re-upload a video
+    question: How do I re-upload a video file?
+  - id: deleteVideo
+    intent: Delete a video
+    question: How do I delete a video and its files?
+  phrasing_ops: 6
   slug: wowza-videos-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
@@ -274,16 +855,79 @@ apis:
   baseurl_source: declared
   description: <blockquote>The <strong>VOD stream</strong> operations are deprecated in 2.0. Use the <strong>/videos</strong> endpoints instead.</blockquote> Operations related to video on demand (VOD) streams, whic
   name: Wowza Vod Streams API
+  phrasing_intents:
+  - id: listVODStreams
+    intent: List VOD streams (deprecated)
+    question: Which VOD streams do I have in Wowza Streaming Cloud?
+  - id: showVODStream
+    intent: Get a VOD stream (deprecated)
+    question: What are the details of one VOD stream?
+  - id: updateVODStream
+    intent: Update a VOD stream (deprecated)
+    question: Can I rename or relabel a VOD stream?
+  - id: deleteVODStream
+    intent: Delete a VOD stream (deprecated)
+    question: How do I delete a VOD stream?
+  phrasing_ops: 4
   slug: wowza-vod-streams-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
   description: The Webhooks API from Wowza — 6 operation(s) for webhooks.
   name: Wowza Webhooks API
+  phrasing_intents:
+  - id: getWebhooksConfig
+    intent: Get the webhook configuration
+    question: What webhooks are configured on my Wowza server?
+  - id: putWebhooksConfig
+    intent: Replace the webhook configuration
+    question: How do I replace the entire webhook configuration on a server?
+  - id: getFiltersList
+    intent: List webhook filters
+    question: Which filters are configured for webhooks on my server?
+  - id: postFiltersList
+    intent: Create a webhook filter list
+    question: How do I create a new list of webhook filters?
+  - id: getFilterItem
+    intent: Get a webhook filter
+    question: What criteria does one webhook filter use?
+  - id: putFilterItem
+    intent: Create or replace a webhook filter
+    question: How do I create a webhook filter that retries a failed target?
+  - id: deleteFilterItem
+    intent: Delete a webhook filter
+    question: How do I remove a webhook filter?
+  - id: getSourceItem
+    intent: Get the webhook source
+    question: Where are webhooks coming from on my server?
+  phrasing_ops: 14
   slug: wowza-webhooks-api
 - baseURL: https://www.wowza.com/video/player
   baseurl_source: declared
   description: Operations related to Real-Time Streaming at Scale. If your audience is fewer than 300 viewers or you want to deliver a stream in near real time alongside other delivery protocols, use our WebRTC solu
   name: Wowza Realtime API
+  phrasing_intents:
+  - id: createRealTimeStream
+    intent: Create a real-time stream
+    question: How do I start a new live stream?
+  - id: listRealTimeStreams
+    intent: List real-time streams
+    question: Which live streams are running on my Wowza Streaming Cloud account?
+  - id: showRealTimeStream
+    intent: Get a real-time stream's details
+    question: What are the details of one live stream?
+  - id: updateRealTimeStream
+    intent: Update a real-time stream
+    question: Can I change the settings of an existing live stream?
+  - id: deleteRealTimeStream
+    intent: Delete a real-time stream
+    question: How do I delete a live stream I no longer need?
+  - id: showRealTimeStreamState
+    intent: Get a real-time stream's state
+    question: Is my live stream currently running or stopped?
+  - id: stopRealTimeStream
+    intent: Stop a real-time stream
+    question: How do I stop a live stream that is still running?
+  phrasing_ops: 7
   slug: wowza-realtime-api
 artifact_total: 145
 collections:
@@ -691,7 +1335,7 @@ plans:
 - name: Wowza Price Estimates
   plan_count: 0
   slug: wowza-price-estimates
-random_paper: 22
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Wowza Rate Limits
@@ -711,7 +1355,7 @@ rules:
   slug: wowza-rules
 score:
   band: strong
-  composite: 58.0
+  composite: 57.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -726,9 +1370,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.95
+    base: 58.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.03
+    uncapped: 57.65
   coverage:
     artifact_dirs: 26
     catalog_earned: 51.5
@@ -736,12 +1380,12 @@ score:
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 80.9
     contract_governance: 13.6
     contract_quality: 56.7
-    developer_ergonomics: 81.0
+    developer_ergonomics: 79.1
     discoverability: 64.3
     operational_transparency: 33.3
   jurisdiction:
@@ -765,8 +1409,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

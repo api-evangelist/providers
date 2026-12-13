@@ -19,34 +19,36 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
-    dry_run_mode: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: verified
-    idempotency: na
+    idempotency: false
     markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.2
-  scored_at: '2026-11-28'
+  score: 24.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -54,14 +56,44 @@ agentic_access:
   operation_count: 1
   slug: camb-ai-agentic-access
   summary_line: 1 operation
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://client.camb.ai/apis
   baseurl_source: declared
   description: The FastAPI API from Camb.AI — 1 operation(s) for fastapi.
   name: Camb.AI Fast API
   slug: camb-ai-fastapi-api
-artifact_total: 16
+- baseURL: https://client.camb.ai/apis
+  baseurl_source: declared
+  description: End-to-end video and audio dubbing across languages.
+  name: Camb.AI Dubbing API
+  slug: camb-ai-dubbing-api
+- baseURL: https://client.camb.ai/apis
+  baseurl_source: declared
+  description: Supported source and target languages.
+  name: Camb.AI Languages API
+  slug: camb-ai-languages-api
+- baseURL: https://client.camb.ai/apis
+  baseurl_source: declared
+  description: Convert text to speech with the MARS voice models.
+  name: Camb.AI Text To Speech API
+  slug: camb-ai-text-to-speech-api
+- baseURL: https://client.camb.ai/apis
+  baseurl_source: declared
+  description: Speech-to-text transcription with timestamps.
+  name: Camb.AI Transcription API
+  slug: camb-ai-transcription-api
+- baseURL: https://client.camb.ai/apis
+  baseurl_source: declared
+  description: Neural text translation via the BOLI model.
+  name: Camb.AI Translation API
+  slug: camb-ai-translation-api
+- baseURL: https://client.camb.ai/apis
+  baseurl_source: declared
+  description: Discover, clone, design, and manage voices.
+  name: Camb.AI Voices API
+  slug: camb-ai-voices-api
+artifact_total: 22
 asyncapis:
 - description: 'Camb.AI exposes public WebSocket channels for real-time voice AI in addition to its REST API. Three streaming surfaces are documented: live text-to-speech (stream text in, receive synthesized audio an'
   name: Camb.AI Realtime WebSocket API
@@ -143,6 +175,10 @@ common:
   title: ''
   type: Blog
   url: https://www.camb.ai/blog
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/camb-ai/agent-skill
 created: '2026-07-11'
 description: Camb.AI is a generative voice AI platform for translation, dubbing, and speech. Its research models - MARS (text-to-speech and voice cloning) and BOLI (neural translation) - power an API covering text-to-speech, end-to-end video and audio dubbing, text translation across 140+ languages, voice discovery and custom voice cloning, and speech-to-text transcription. The REST API lives at https://client.camb.ai/apis, is authenticated with an x-api-key header, and follows an asynchronous create-and-poll pattern (POST to start a task, GET the task by id until it succeeds, then fetch the result). Camb.AI also exposes public WebSocket surfaces for real-time streaming TTS, live transcription, and realtime speech-to-speech translation.
 finops:
@@ -159,18 +195,18 @@ modified: '2026-07-11'
 name: Camb.AI
 nav: Providers
 network: true
-overview: 'Camb.AI publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Fast API. Tagged areas include Artificial Intelligence, Text-to-Speech, Dubbing, Translation, and Transcription.
+overview: 'Camb.AI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Fast API, Dubbing API, Languages API, and 4 more. Tagged areas include Artificial Intelligence, Text-to-Speech, Dubbing, Translation, and Transcription.
 
 
   The Camb.AI catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Camb.AI''s developer surface includes pricing, authentication, documentation, engineering blog, and 8 more developer resources.'
+  Camb.AI''s developer surface includes pricing, authentication, documentation, engineering blog, and 9 more developer resources.'
 plans:
 - name: Camb.AI Plans Pricing
   plan_count: 7
   slug: camb-ai-plans-pricing
-random_paper: 0
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Camb.AI Rate Limits
@@ -190,7 +226,7 @@ rules:
   slug: camb-ai-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 30.9
+  composite: 32.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -199,9 +235,15 @@ score:
       mean: 17.9
       score: 5.3
       weight: 0.15
-    base: 32.78
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.89
+    uncapped: 32.63
   coverage:
     artifact_dirs: 16
     catalog_earned: 52.8
@@ -209,12 +251,12 @@ score:
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.6
   facets:
     access_clarity: 34.0
     contract_governance: 11.4
-    contract_quality: 41.0
-    developer_ergonomics: 32.1
+    contract_quality: 46.3
+    developer_ergonomics: 37.7
     discoverability: 73.2
     operational_transparency: 4.8
   needs_work:
@@ -223,27 +265,26 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 30.9
+  previous_composite: 31.0
   provenance:
     agentic_access: derived
     contracts:
-      callable: 87.5
+      callable: 85.7
       derived: 0
-      marker_coverage: 0.0
-      total: 8
+      marker_coverage: 14.3
+      total: 7
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 5.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/camb-ai/camb-ai-2026-07-25T204253.png
 security:
 - kind: authentication

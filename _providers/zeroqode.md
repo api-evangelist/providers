@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Air Native is a conversion service that transforms Bubble web applications into native iOS and Android mobile apps. It delivers ready-made app builds within 24 hours (business days) at a one-time pric
@@ -120,7 +122,7 @@ plans:
 - name: Zeroqode Plans Pricing
   plan_count: 3
   slug: zeroqode-plans-pricing
-random_paper: 15
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: Zeroqode Rate Limits
@@ -136,9 +138,9 @@ score:
       mean: 15.1
       score: 0.0
       weight: 0.15
-    base: 11.4
+    base: 11.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.13
+    uncapped: 9.07
   coverage:
     artifact_dirs: 7
     catalog_earned: 38.0
@@ -151,7 +153,7 @@ score:
     access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 57.1
     operational_transparency: 11.9
   previous_composite: 9.1
@@ -162,8 +164,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

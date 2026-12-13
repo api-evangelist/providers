@@ -1,85 +1,60 @@
 ---
 access_model:
   confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
-  pricing: freemium
+  label: Enterprise
+  onboarding: unknown
+  pricing: enterprise
   public: false
   source:
   - plans
   - authentication
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
-    mcp_server: false
+    mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: distinct
+    operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
-    protected_resource_metadata: false
-    rate_limit_signal: derived
+    protected_resource_metadata: verified
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-28'
+  score: 55.1
+  scored_at: '2026-12-12'
 agentic_access:
-- acting_count: 65
+- acting_count: 124
   human_in_the_loop: 0
   name: Scispot Agentic Access
-  operation_count: 110
+  operation_count: 192
   slug: scispot-agentic-access
-  summary_line: 110 operations · 65 acting
+  summary_line: 192 operations · 124 acting
 api_count: 3
 apis:
-- baseURL: https://api.scispot.com/v1
-  baseurl_source: declared
-  description: LIMS-style structured data tables for registries, sample tracking, and assay data
-  name: Scispot Labsheets API
-  slug: scispot-labsheets-api
-- baseURL: https://api.scispot.com/v1
-  baseurl_source: declared
-  description: Physical container management including plates, boxes, and racks
-  name: Scispot Manifests API
-  slug: scispot-manifests-api
-- baseURL: https://api.scispot.com/v1
-  baseurl_source: declared
-  description: Sample lifecycle management including barcoding and metadata
-  name: Scispot Samples API
-  slug: scispot-samples-api
-- baseURL: https://api.scispot.com/v1
-  baseurl_source: declared
-  description: Biological sequence management for DNA, RNA, and protein sequences
-  name: Scispot Sequences API
-  slug: scispot-sequences-api
-- baseURL: https://api.scispot.com/v1
-  baseurl_source: declared
-  description: Electronic Lab Notebook protocols and experimental records
-  name: Scispot ELN API
-  slug: scispot-eln-api
 - baseURL: https://cloudlab.scispot.io
   baseurl_source: declared
   description: The Scispot API - ELN API - Create API from Scispot — 5 operation(s) for scispot api - eln api - create.
@@ -150,7 +125,35 @@ apis:
   description: The Scispot API API from Scispot — 89 operation(s) for scispot api.
   name: Scispot Scispot API
   slug: scispot-scispot-api-api
-artifact_total: 44
+- description: Hosted remote Model Context Protocol server that lets an AI assistant work with a Scispot workspace conversationally across Labsheets, ELN, inventory, Labflows and media, with per-user OAuth sign-in a
+  name: Scispot MCP Server
+  slug: scispot-mcp-server
+- baseURL: https://api.scispot.com/v1
+  baseurl_source: declared
+  description: Electronic Lab Notebook protocols and experimental records
+  name: Scispot ELN API
+  slug: scispot-eln-api
+- baseURL: https://api.scispot.com/v1
+  baseurl_source: declared
+  description: LIMS-style structured data tables for registries, sample tracking, and assay data
+  name: Scispot Labsheets API
+  slug: scispot-labsheets-api
+- baseURL: https://api.scispot.com/v1
+  baseurl_source: declared
+  description: Physical container management including plates, boxes, and racks
+  name: Scispot Manifests API
+  slug: scispot-manifests-api
+- baseURL: https://api.scispot.com/v1
+  baseurl_source: declared
+  description: Sample lifecycle management including barcoding and metadata
+  name: Scispot Samples API
+  slug: scispot-samples-api
+- baseURL: https://api.scispot.com/v1
+  baseurl_source: declared
+  description: Biological sequence management for DNA, RNA, and protein sequences
+  name: Scispot Sequences API
+  slug: scispot-sequences-api
+artifact_total: 46
 collections:
 - collection_type: open
   name: Scispot ELN API
@@ -171,6 +174,25 @@ collections:
   name: Scispot API
   slug: open-scispot
 common:
+- group: other
+  href: https://artifacts.apis.io/scispot/capabilities/scispot-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/scispot-capability-edges.yml
+- group: design
+  href: https://artifacts.apis.io/scispot/vocabulary/scispot-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/scispot-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/scispot/agentic-access/scispot-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/scispot-agentic-access.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.scispot.com/legal/privacy-policy
 - group: design
   href: https://artifacts.apis.io/scispot/rules/scispot-rules.yml
   title: ''
@@ -181,26 +203,6 @@ common:
   title: ''
   type: Spectral
   url: rules/scispot-jsonschema-spectral-rules.yml
-- group: design
-  href: https://artifacts.apis.io/scispot/json-ld/scispot-context.jsonld
-  title: ''
-  type: JSONLD
-  url: json-ld/scispot-context.jsonld
-- group: design
-  href: https://artifacts.apis.io/scispot/vocabulary/scispot-vocabulary.yml
-  title: ''
-  type: Vocabulary
-  url: vocabulary/scispot-vocabulary.yml
-- group: agent
-  href: https://artifacts.apis.io/scispot/skills/_index.yml
-  title: ''
-  type: AgentSkill
-  url: skills/_index.yml
-- group: design
-  href: https://artifacts.apis.io/scispot/data-model/scispot-data-model.yml
-  title: ''
-  type: DataModel
-  url: data-model/scispot-data-model.yml
 - group: design
   href: https://artifacts.apis.io/scispot/conventions/scispot-conventions.yml
   title: ''
@@ -276,21 +278,11 @@ common:
   title: ''
   type: Plans
   url: plans/scispot-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/scispot/rate-limits/scispot-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/scispot-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/scispot/finops/scispot-finops.yml
   title: ''
   type: FinOps
   url: finops/scispot-finops.yml
-- group: agent
-  href: https://artifacts.apis.io/scispot/agentic-access/scispot-agentic-access.yml
-  title: ''
-  type: AgenticAccess
-  url: agentic-access/scispot-agentic-access.yml
 - group: auth
   href: https://artifacts.apis.io/scispot/security/scispot-domain-security.yml
   title: ''
@@ -325,6 +317,14 @@ common:
   title: ''
   type: Blog
   url: https://www.scispot.com/blog
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.scispot.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.scispot.com/.well-known/skills/index.json
 created: '2026-05-02'
 description: Scispot is a cloud-native laboratory data platform and operating system for modern life science labs. It provides an API-first architecture combining Electronic Lab Notebook (ELN) and Laboratory Information Management System (LIMS) capabilities with over 250 pre-built instrument connectors and 7,000+ application integrations via its GLUE layer. Labs use Scispot to centralize and activate their data, automate experiment workflows, manage samples, sequences, and chemical structures programmatically, and integrate with clinical data standards including HL7 FHIR, HL7 v2, and ASTM protocols.
 examples:
@@ -360,11 +360,15 @@ jsonld:
   property_count: 2
   slug: scispot-context
 layout: provider
+mcp_servers:
+- description: Scispot's hosted remote MCP server connects an AI assistant to a Scispot workspace. The docs describe tools across Labsheets, ELN, Inventory (manifests, locations), Labflows and Media; tools that chan
+  name: Scispot MCP Server
+  slug: scispot-mcp-server
 modified: '2026-05-19'
 name: Scispot
 nav: Providers
 network: true
-overview: 'Scispot publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Labsheets API, Manifests API, Samples API, and 16 more. Tagged areas include Laboratory, Life Sciences, LIMS, ELN, and Biotechnology.
+overview: 'Scispot publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Scispot API - ELN API - Create API, Scispot API - ELN API - Delete API, Scispot API - ELN API - Find API, and 17 more. Tagged areas include Laboratory, Life Sciences, LIMS, ELN, and Biotechnology.
 
 
   The Scispot catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -373,11 +377,11 @@ overview: 'Scispot publishes 3 API contracts, indexed on the [APIs.io](https://a
   Scispot''s developer surface includes changelog, getting-started guide, API reference, authentication, pricing, documentation, engineering blog, and 26 more developer resources.'
 plans:
 - name: Scispot Plans Pricing
-  plan_count: 3
+  plan_count: 4
   slug: scispot-plans-pricing
-random_paper: 19
+random_paper: 17
 rate_limits:
-- limit_count: 5
+- limit_count: 0
   name: Scispot Rate Limits
   slug: scispot-rate-limits
 rules:
@@ -405,15 +409,15 @@ rules:
     warn: 9
   slug: scispot-rules
 score:
-  band: developing
-  composite: 53.3
+  band: strong
+  composite: 54.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.76
+      contribution: 1.23
       facet: regulatory
       mean: 12.1
-      score: 17.2
+      score: 20.3
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -421,25 +425,25 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 50.44
+    base: 50.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.28
+    uncapped: 54.28
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 68.4
-    catalog_earned_first_party: 0.0
-    catalog_gap: 46.6
+    artifact_dirs: 34
+    catalog_earned: 65.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 27.7
-    contract_governance: 31.8
-    contract_quality: 66.7
-    developer_ergonomics: 54.2
-    discoverability: 89.3
-    operational_transparency: 35.7
-  previous_composite: 53.3
+    access_clarity: 46.8
+    contract_governance: 22.0
+    contract_quality: 62.7
+    developer_ergonomics: 52.9
+    discoverability: 90.0
+    operational_transparency: 28.6
+  previous_composite: 54.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -448,16 +452,16 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 19
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 17.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 20.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

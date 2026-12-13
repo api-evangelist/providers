@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,10 +42,25 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/atrisa/hosts/atrisa-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/atrisa-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/atrisa/integrations/atrisa-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/atrisa-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/atrisa/vendors/atrisa-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/atrisa-vendors.yml
 - group: company
   title: ''
   type: Website
@@ -65,6 +82,14 @@ common:
   title: ''
   type: DomainSecurity
   url: security/atrisa-domain-security.yml
+coverage:
+  checked: '2026-12-08'
+  detail: No OpenAPI, AsyncAPI, GraphQL, or other machine-readable contract found at known hosts.
+  evidence:
+  - status: no-response
+    url: https://api.atrisa.ai/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: 'Atrisa (formerly Refortifai) is a Y Combinator (P26) startup building AI agents for analog circuit design. The product is a chat-based assistant engineer that lets hardware and analog design teams ask it, in natural language, to create a design, debug a circuit, or run simulations. Atrisa is designed to fit into existing workflows: teams bring their own toolkit, PDKs (process design kits), and design documents, which Atrisa reads, understands, and adopts to produce schematic-level outputs and iterate on analog designs. As an early-stage company it currently ships a hosted web application rather than a public developer API, so this profile captures its identity, domain-security posture, and public surface pending any future API release.'
 image: https://atrisa.ai/assets/atrisa-logo-mark.png
@@ -76,8 +101,8 @@ network: true
 overview: 'Atrisa is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Analog Circuit Design, EDA, Semiconductors, and AI Agents.
 
 
-  Atrisa''s developer surface includes YouTube channel and 4 more developer resources.'
-random_paper: 20
+  Atrisa''s developer surface includes YouTube channel and 7 more developer resources.'
+random_paper: 0
 score:
   band: minimal
   composite: 2.6
@@ -93,7 +118,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 2.56
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -108,15 +133,16 @@ score:
     discoverability: 48.2
     operational_transparency: 0.0
   previous_composite: 2.6
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -127,7 +153,7 @@ security:
 - kind: domain-security
   name: Atrisa Domain Security
   slug: atrisa-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · DMARC
 slug: atrisa
 tags:
 - Company

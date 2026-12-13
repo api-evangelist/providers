@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -27,12 +28,13 @@ agent_readiness:
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: na
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-28'
+  score: 26.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1233
   human_in_the_loop: 29
@@ -140,31 +142,6 @@ apis:
     question: Can I mark an announcement as sent or paused?
   phrasing_ops: 6
   slug: kaltura-announcement-api
-- baseURL: https://www.kaltura.com/api_v3
-  baseurl_source: declared
-  description: The appToken API from Kaltura — 6 operation(s) for apptoken.
-  name: Kaltura App Token API
-  phrasing_intents:
-  - id: appToken.add
-    intent: Create an application authentication token
-    question: How do I generate a new app token for my Kaltura partner?
-  - id: appToken.delete
-    intent: Delete an application authentication token
-    question: How do I revoke an app token I no longer use?
-  - id: appToken.get
-    intent: Get an application authentication token
-    question: What are the details of one app token?
-  - id: appToken.startSession
-    intent: Start a session from an app token
-    question: How do I start a session using an app token?
-  - id: appToken.list
-    intent: List application authentication tokens
-    question: Which app tokens exist in my partner account?
-  - id: appToken.update
-    intent: Update an application authentication token
-    question: How do I change the settings of an existing app token?
-  phrasing_ops: 6
-  slug: kaltura-apptoken-api
 - baseURL: https://www.kaltura.com/api_v3
   baseurl_source: declared
   description: Aspera service
@@ -1268,34 +1245,6 @@ apis:
     question: How do I change an existing DRM policy?
   phrasing_ops: 5
   slug: kaltura-drmpolicy-api
-- baseURL: https://www.kaltura.com/api_v3
-  baseurl_source: declared
-  description: The drmProfile API from Kaltura — 7 operation(s) for drmprofile.
-  name: Kaltura Drm Profile API
-  phrasing_intents:
-  - id: drmProfile.list
-    intent: List DRM profiles
-    question: Which DRM adapters are configured for my partner?
-  - id: drmProfile.add
-    intent: Add a DRM profile
-    question: How do I add a new DRM profile for a video platform?
-  - id: drmProfile.delete
-    intent: Delete a DRM profile
-    question: How do I remove a DRM profile?
-  - id: drmProfile.get
-    intent: Get a DRM profile
-    question: What settings does a specific DRM profile have?
-  - id: drmProfile.getByProvider
-    intent: Get a DRM profile by provider
-    question: Which DRM profile does a given provider use?
-  - id: postServiceDrmDrmprofileActionList
-    intent: List DRM profiles with a filter
-    question: Can I list DRM profiles matching a filter?
-  - id: drmProfile.update
-    intent: Update a DRM profile
-    question: How do I change an existing DRM profile?
-  phrasing_ops: 7
-  slug: kaltura-drmprofile-api
 - baseURL: https://www.kaltura.com/api_v3
   baseurl_source: declared
   description: DropFolder service lets you create and manage drop folders
@@ -2444,28 +2393,6 @@ apis:
   slug: kaltura-ndn-api
 - baseURL: https://www.kaltura.com/api_v3
   baseurl_source: declared
-  description: The notification API from Kaltura — 5 operation(s) for notification.
-  name: Kaltura Notification API
-  phrasing_intents:
-  - id: notification.register
-    intent: Register a notification listener
-    question: How do I register a callback for notifications?
-  - id: notification.sendPush
-    intent: Send a push notification to a user
-    question: How do I push a message to a user's devices?
-  - id: notification.sendSms
-    intent: Send an SMS notification
-    question: How do I text a user a notification?
-  - id: notification.setDevicePushToken
-    intent: Register a device's push token
-    question: How do I register a device so push notifications go to it?
-  - id: notification.getClientNotification
-    intent: Get a client notification for an entry
-    question: What notifications are waiting for a specific entry?
-  phrasing_ops: 5
-  slug: kaltura-notification-api
-- baseURL: https://www.kaltura.com/api_v3
-  baseurl_source: declared
   description: The notificationsPartnerSettings API from Kaltura — 2 operation(s) for notificationspartnersettings.
   name: Kaltura Notifications Partner Settings API
   phrasing_intents:
@@ -3046,37 +2973,6 @@ apis:
   slug: kaltura-reminder-api
 - baseURL: https://www.kaltura.com/api_v3
   baseurl_source: declared
-  description: The report API from Kaltura — 12 operation(s) for report.
-  name: Kaltura Report API
-  phrasing_intents:
-  - id: report.get
-    intent: Get a device configuration retrieval log
-    question: How do I pull the retrieval log for a single device?
-  - id: report.list
-    intent: List device configuration retrieval logs
-    question: Which devices have retrieval logs in the config log?
-  - id: report.execute
-    intent: Run a report and return its result
-    question: How do I run a report and get its result back?
-  - id: report.exportToCsv
-    intent: Export a report to a CSV file
-    question: How do I export a Kaltura report to CSV by passing report parameters?
-  - id: report.getBaseTotal
-    intent: Get the base total for a storage report
-    question: What is the base total for a storage report?
-  - id: report.getCsv
-    intent: Get a report's CSV data
-    question: Can I fetch the CSV data for a report by its ID?
-  - id: report.getCsvFromStringParams
-    intent: Get a report's CSV from string parameters
-    question: Can I pass report parameters as a string like param1=value1;param2=value2?
-  - id: report.getGraphs
-    intent: Get graph data for a report
-    question: Can I get the graph data for a report?
-  phrasing_ops: 12
-  slug: kaltura-report-api
-- baseURL: https://www.kaltura.com/api_v3
-  baseurl_source: declared
   description: Manage response profiles
   name: Kaltura Response Profile API
   phrasing_intents:
@@ -3227,28 +3123,6 @@ apis:
   slug: kaltura-schema-api
 - baseURL: https://www.kaltura.com/api_v3
   baseurl_source: declared
-  description: The searchHistory API from Kaltura — 5 operation(s) for searchhistory.
-  name: Kaltura Search History API
-  phrasing_intents:
-  - id: searchHistory.clean
-    intent: Clear a user's search history
-    question: How do I wipe a user's search history clean?
-  - id: searchHistory.delete
-    intent: Delete one search history item
-    question: Can I remove a single search term from a user's history?
-  - id: searchHistory.list
-    intent: List a user's recent search history
-    question: What has a user searched for most recently?
-  - id: postServiceSearchhistorySearchhistoryActionDelete
-    intent: Delete a search history item by search term
-    question: How do I remove a search history item using the search term itself?
-  - id: postServiceSearchhistorySearchhistoryActionList
-    intent: List search history by search term
-    question: Can I find search history entries by their text?
-  phrasing_ops: 5
-  slug: kaltura-searchhistory-api
-- baseURL: https://www.kaltura.com/api_v3
-  baseurl_source: declared
   description: The seriesRecording API from Kaltura — 7 operation(s) for seriesrecording.
   name: Kaltura Series Recording API
   phrasing_intents:
@@ -3275,37 +3149,6 @@ apis:
     question: Which series recordings are set up for my household?
   phrasing_ops: 7
   slug: kaltura-seriesrecording-api
-- baseURL: https://www.kaltura.com/api_v3
-  baseurl_source: declared
-  description: The session API from Kaltura — 8 operation(s) for session.
-  name: Kaltura Session API
-  phrasing_intents:
-  - id: session.get
-    intent: Parse a session key
-    question: How do I parse a session key to see which user it belongs to?
-  - id: session.revoke
-    intent: Revoke a user's session keys
-    question: How do I invalidate all of a user's session keys at once?
-  - id: session.switchUser
-    intent: Switch a session to another user
-    question: How do I switch a session to another user within the same household?
-  - id: session.end
-    intent: End a session on the server
-    question: How do I end my session on the Kaltura server and invalidate the session key?
-  - id: session.impersonate
-    intent: Impersonate a partner user
-    question: How do I impersonate a partner user with a secret key?
-  - id: session.impersonateByKs
-    intent: Impersonate a user from an existing session
-    question: How do I impersonate a user using an existing session key?
-  - id: session.start
-    intent: Start a session with a secret key
-    question: How do I start a session with my partner secret key?
-  - id: session.startWidgetSession
-    intent: Start a session for flash widgets
-    question: How do I start a session for Kaltura's flash widgets?
-  phrasing_ops: 8
-  slug: kaltura-session-api
 - baseURL: https://www.kaltura.com/api_v3
   baseurl_source: declared
   description: Kaltura Sharepoint Extension Service
@@ -3533,28 +3376,6 @@ apis:
   slug: kaltura-syndicationfeed-api
 - baseURL: https://www.kaltura.com/api_v3
   baseurl_source: declared
-  description: The system API from Kaltura — 5 operation(s) for system.
-  name: Kaltura System API
-  phrasing_intents:
-  - id: system.getTime
-    intent: Get the server's current time
-    question: What is the current server time?
-  - id: system.getVersion
-    intent: Get the server version
-    question: Which version of the server is running?
-  - id: system.ping
-    intent: Ping the server to confirm it's up
-    question: Is the server up and responding?
-  - id: system.getHealthCheck
-    intent: Get a health check of the server
-    question: Is the server healthy?
-  - id: system.pingDatabase
-    intent: Ping the database
-    question: Is the database responding?
-  phrasing_ops: 5
-  slug: kaltura-system-api
-- baseURL: https://www.kaltura.com/api_v3
-  baseurl_source: declared
   description: System partner service
   name: Kaltura System Partner API
   phrasing_intents:
@@ -3584,34 +3405,6 @@ apis:
     question: What embed code types can a player use?
   phrasing_ops: 14
   slug: kaltura-systempartner-api
-- baseURL: https://www.kaltura.com/api_v3
-  baseurl_source: declared
-  description: The tag API from Kaltura — 7 operation(s) for tag.
-  name: Kaltura Tag API
-  phrasing_intents:
-  - id: tag.add
-    intent: Add a new tag
-    question: How do I add a new tag to my Kaltura partner?
-  - id: tag.delete
-    intent: Delete an existing tag
-    question: How do I remove a tag I no longer use?
-  - id: tag.list
-    intent: List my partner's tags
-    question: What tags exist in my Kaltura partner account?
-  - id: tag.update
-    intent: Update an existing tag
-    question: How do I rename an existing tag?
-  - id: tag.deletePending
-    intent: Remove unused tags with zero instances
-    question: How do I clean up tags that no entry references?
-  - id: tag.indexCategoryEntryTags
-    intent: Reindex entry tags for a category
-    question: How do I reindex the tags on entries in a category?
-  - id: tag.search
-    intent: Search tags across the partner
-    question: How do I find tags that match a name?
-  phrasing_ops: 7
-  slug: kaltura-tag-api
 - baseURL: https://www.kaltura.com/api_v3
   baseurl_source: declared
   description: Retrieve information and invoke actions on Thumb Asset
@@ -3835,28 +3628,6 @@ apis:
     question: How do I upload a video file to Kaltura for processing?
   phrasing_ops: 2
   slug: kaltura-upload-api
-- baseURL: https://www.kaltura.com/api_v3
-  baseurl_source: declared
-  description: The uploadToken API from Kaltura — 5 operation(s) for uploadtoken.
-  name: Kaltura Upload Token API
-  phrasing_intents:
-  - id: uploadToken.add
-    intent: Create an upload token for file upload
-    question: How do I get a token to upload a file to Kaltura?
-  - id: uploadToken.upload
-    intent: Upload a file using an upload token
-    question: How do I upload a file once I have an upload token?
-  - id: uploadToken.delete
-    intent: Delete an upload token
-    question: How do I revoke an upload token I no longer need?
-  - id: uploadToken.get
-    intent: Get an upload token
-    question: What are the details of a specific upload token?
-  - id: uploadToken.list
-    intent: List upload tokens
-    question: Which upload tokens have I created?
-  phrasing_ops: 5
-  slug: kaltura-uploadtoken-api
 - baseURL: https://www.kaltura.com/api_v3
   baseurl_source: declared
   description: Manage partner users on Kaltura's side The userId in kaltura is the unique ID in the partner's system, and the [partnerId,Id] couple are unique key in kaltura's DB
@@ -4258,6 +4029,31 @@ apis:
     question: How do I change an admin user's password?
   phrasing_ops: 4
   slug: kaltura-admin-user-api
+- baseURL: https://tvpapi-us-preprod.ott.kaltura.com/api_v3
+  baseurl_source: declared
+  description: The appToken API from Kaltura, for apptoken.
+  name: Kaltura App Token API
+  phrasing_intents:
+  - id: appToken.add
+    intent: Create an application authentication token
+    question: How do I generate a new app token for my Kaltura partner?
+  - id: appToken.delete
+    intent: Delete an application authentication token
+    question: How do I revoke an app token I no longer use?
+  - id: appToken.get
+    intent: Get an application authentication token
+    question: What are the details of one app token?
+  - id: appToken.startSession
+    intent: Start a session from an app token
+    question: How do I start a session using an app token?
+  - id: appToken.list
+    intent: List application authentication tokens
+    question: Which app tokens exist in my partner account?
+  - id: appToken.update
+    intent: Update an application authentication token
+    question: How do I change the settings of an existing app token?
+  phrasing_ops: 6
+  slug: kaltura-apptoken-api
 - baseURL: https://www.kaltura.com/api_v3
   baseurl_source: declared
   description: The Audit Trail service allows you to keep track of changes made to various Kaltura objects. This service is disabled by default.
@@ -4274,6 +4070,34 @@ apis:
     question: Which audit trail entries were created for a given object?
   phrasing_ops: 3
   slug: kaltura-audit-trail-api
+- baseURL: https://tvpapi-us-preprod.ott.kaltura.com/api_v3
+  baseurl_source: declared
+  description: The drmProfile API from Kaltura, for drmprofile.
+  name: Kaltura Drm Profile API
+  phrasing_intents:
+  - id: drmProfile.list
+    intent: List DRM profiles
+    question: Which DRM adapters are configured for my partner?
+  - id: drmProfile.add
+    intent: Add a DRM profile
+    question: How do I add a new DRM profile for a video platform?
+  - id: drmProfile.delete
+    intent: Delete a DRM profile
+    question: How do I remove a DRM profile?
+  - id: drmProfile.get
+    intent: Get a DRM profile
+    question: What settings does a specific DRM profile have?
+  - id: drmProfile.getByProvider
+    intent: Get a DRM profile by provider
+    question: Which DRM profile does a given provider use?
+  - id: drmProfile.list
+    intent: List DRM profiles with a filter
+    question: Can I list DRM profiles matching a filter?
+  - id: drmProfile.update
+    intent: Update a DRM profile
+    question: How do I change an existing DRM profile?
+  phrasing_ops: 7
+  slug: kaltura-drmprofile-api
 - baseURL: https://www.kaltura.com/api_v3
   baseurl_source: declared
   description: Export CSV service is used to manage CSV exports of objects
@@ -4331,9 +4155,9 @@ apis:
     question: How do I change a group user's role?
   phrasing_ops: 5
   slug: kaltura-group-user-api
-- baseURL: https://www.kaltura.com/api_v3
+- baseURL: https://tvpapi-us-preprod.ott.kaltura.com/api_v3
   baseurl_source: declared
-  description: The media File API from Kaltura — 4 operation(s) for media file.
+  description: The media File API from Kaltura, for media file.
   name: Kaltura media File API
   phrasing_intents:
   - id: mediaFile.add
@@ -4360,9 +4184,9 @@ apis:
     question: Can I get the media info for all my videos?
   phrasing_ops: 1
   slug: kaltura-media-info-api
-- baseURL: https://www.kaltura.com/api_v3
+- baseURL: https://tvpapi-us-preprod.ott.kaltura.com/api_v3
   baseurl_source: declared
-  description: The Message Template API from Kaltura — 2 operation(s) for message template.
+  description: The Message Template API from Kaltura, for message template.
   name: Kaltura Message Template API
   phrasing_intents:
   - id: messageTemplate.get
@@ -4373,9 +4197,31 @@ apis:
     question: How do I change the text of my push notifications?
   phrasing_ops: 2
   slug: kaltura-message-template-api
-- baseURL: https://www.kaltura.com/api_v3
+- baseURL: https://tvpapi-us-preprod.ott.kaltura.com/api_v3
   baseurl_source: declared
-  description: The Partner Configuration API from Kaltura — 1 operation(s) for partner configuration.
+  description: The Notification API from Kaltura, for notification.
+  name: Kaltura Notification API
+  phrasing_intents:
+  - id: notification.register
+    intent: Register a notification listener
+    question: How do I register a callback for notifications?
+  - id: notification.sendPush
+    intent: Send a push notification to a user
+    question: How do I push a message to a user's devices?
+  - id: notification.sendSms
+    intent: Send an SMS notification
+    question: How do I text a user a notification?
+  - id: notification.setDevicePushToken
+    intent: Register a device's push token
+    question: How do I register a device so push notifications go to it?
+  - id: notification.getClientNotification
+    intent: Get a client notification for an entry
+    question: What notifications are waiting for a specific entry?
+  phrasing_ops: 5
+  slug: kaltura-notification-api
+- baseURL: https://tvpapi-us-preprod.ott.kaltura.com/api_v3
+  baseurl_source: declared
+  description: The Partner Configuration API from Kaltura, for partner configuration.
   name: Kaltura Partner Configuration API
   phrasing_intents:
   - id: partnerConfiguration.update
@@ -4383,9 +4229,9 @@ apis:
     question: How do I change the configuration of my Kaltura partner account?
   phrasing_ops: 1
   slug: kaltura-partner-configuration-api
-- baseURL: https://www.kaltura.com/api_v3
+- baseURL: https://tvpapi-us-preprod.ott.kaltura.com/api_v3
   baseurl_source: declared
-  description: The Product Price API from Kaltura — 1 operation(s) for product price.
+  description: The Product Price API from Kaltura, for product price.
   name: Kaltura Product Price API
   phrasing_intents:
   - id: productPrice.list
@@ -4393,6 +4239,59 @@ apis:
     question: What does a user need to pay for each subscription or media file?
   phrasing_ops: 1
   slug: kaltura-product-price-api
+- baseURL: https://tvpapi-us-preprod.ott.kaltura.com/api_v3
+  baseurl_source: declared
+  description: The Report API from Kaltura, for report.
+  name: Kaltura Report API
+  phrasing_intents:
+  - id: report.get
+    intent: Get a device configuration retrieval log
+    question: How do I pull the retrieval log for a single device?
+  - id: report.list
+    intent: List device configuration retrieval logs
+    question: Which devices have retrieval logs in the config log?
+  - id: report.execute
+    intent: Run a report and return its result
+    question: How do I run a report and get its result back?
+  - id: report.exportToCsv
+    intent: Export a report to a CSV file
+    question: How do I export a Kaltura report to CSV by passing report parameters?
+  - id: report.getBaseTotal
+    intent: Get the base total for a storage report
+    question: What is the base total for a storage report?
+  - id: report.getCsv
+    intent: Get a report's CSV data
+    question: Can I fetch the CSV data for a report by its ID?
+  - id: report.getCsvFromStringParams
+    intent: Get a report's CSV from string parameters
+    question: Can I pass report parameters as a string like param1=value1;param2=value2?
+  - id: report.getGraphs
+    intent: Get graph data for a report
+    question: Can I get the graph data for a report?
+  phrasing_ops: 12
+  slug: kaltura-report-api
+- baseURL: https://tvpapi-us-preprod.ott.kaltura.com/api_v3
+  baseurl_source: declared
+  description: The searchHistory API from Kaltura, for searchhistory.
+  name: Kaltura Search History API
+  phrasing_intents:
+  - id: searchHistory.clean
+    intent: Clear a user's search history
+    question: How do I wipe a user's search history clean?
+  - id: searchHistory.delete
+    intent: Delete one search history item
+    question: Can I remove a single search term from a user's history?
+  - id: searchHistory.list
+    intent: List a user's recent search history
+    question: What has a user searched for most recently?
+  - id: searchHistory.delete
+    intent: Delete a search history item by search term
+    question: How do I remove a search history item using the search term itself?
+  - id: searchHistory.list
+    intent: List search history by search term
+    question: Can I find search history entries by their text?
+  phrasing_ops: 5
+  slug: kaltura-searchhistory-api
 - baseURL: https://www.kaltura.com/api_v3
   baseurl_source: declared
   description: Server Node service
@@ -4424,6 +4323,37 @@ apis:
     question: How do I mark a server node as offline?
   phrasing_ops: 10
   slug: kaltura-server-node-api
+- baseURL: https://tvpapi-us-preprod.ott.kaltura.com/api_v3
+  baseurl_source: declared
+  description: The Session API from Kaltura, for session.
+  name: Kaltura Session API
+  phrasing_intents:
+  - id: session.get
+    intent: Parse a session key
+    question: How do I parse a session key to see which user it belongs to?
+  - id: session.revoke
+    intent: Revoke a user's session keys
+    question: How do I invalidate all of a user's session keys at once?
+  - id: session.switchUser
+    intent: Switch a session to another user
+    question: How do I switch a session to another user within the same household?
+  - id: session.end
+    intent: End a session on the server
+    question: How do I end my session on the Kaltura server and invalidate the session key?
+  - id: session.impersonate
+    intent: Impersonate a partner user
+    question: How do I impersonate a partner user with a secret key?
+  - id: session.impersonateByKs
+    intent: Impersonate a user from an existing session
+    question: How do I impersonate a user using an existing session key?
+  - id: session.start
+    intent: Start a session with a secret key
+    question: How do I start a session with my partner secret key?
+  - id: session.startWidgetSession
+    intent: Start a session for flash widgets
+    question: How do I start a session for Kaltura's flash widgets?
+  phrasing_ops: 8
+  slug: kaltura-session-api
 - baseURL: https://www.kaltura.com/api_v3
   baseurl_source: declared
   description: Short link service
@@ -4449,9 +4379,59 @@ apis:
     question: How do I change the expiry of an existing short link?
   phrasing_ops: 6
   slug: kaltura-short-link-api
-- baseURL: https://www.kaltura.com/api_v3
+- baseURL: https://tvpapi-us-preprod.ott.kaltura.com/api_v3
   baseurl_source: declared
-  description: The Transaction History API from Kaltura — 1 operation(s) for transaction history.
+  description: The System API from Kaltura, for system.
+  name: Kaltura System API
+  phrasing_intents:
+  - id: system.getTime
+    intent: Get the server's current time
+    question: What is the current server time?
+  - id: system.getVersion
+    intent: Get the server version
+    question: Which version of the server is running?
+  - id: system.ping
+    intent: Ping the server to confirm it's up
+    question: Is the server up and responding?
+  - id: system.getHealthCheck
+    intent: Get a health check of the server
+    question: Is the server healthy?
+  - id: system.pingDatabase
+    intent: Ping the database
+    question: Is the database responding?
+  phrasing_ops: 5
+  slug: kaltura-system-api
+- baseURL: https://tvpapi-us-preprod.ott.kaltura.com/api_v3
+  baseurl_source: declared
+  description: The Tag API from Kaltura, for tag.
+  name: Kaltura Tag API
+  phrasing_intents:
+  - id: tag.add
+    intent: Add a new tag
+    question: How do I add a new tag to my Kaltura partner?
+  - id: tag.delete
+    intent: Delete an existing tag
+    question: How do I remove a tag I no longer use?
+  - id: tag.list
+    intent: List my partner's tags
+    question: What tags exist in my Kaltura partner account?
+  - id: tag.update
+    intent: Update an existing tag
+    question: How do I rename an existing tag?
+  - id: tag.deletePending
+    intent: Remove unused tags with zero instances
+    question: How do I clean up tags that no entry references?
+  - id: tag.indexCategoryEntryTags
+    intent: Reindex entry tags for a category
+    question: How do I reindex the tags on entries in a category?
+  - id: tag.search
+    intent: Search tags across the partner
+    question: How do I find tags that match a name?
+  phrasing_ops: 7
+  slug: kaltura-tag-api
+- baseURL: https://tvpapi-us-preprod.ott.kaltura.com/api_v3
+  baseurl_source: declared
+  description: The Transaction History API from Kaltura, for transaction history.
   name: Kaltura Transaction History API
   phrasing_intents:
   - id: transactionHistory.list
@@ -4459,9 +4439,31 @@ apis:
     question: How do I see a user's transaction history?
   phrasing_ops: 1
   slug: kaltura-transaction-history-api
-- baseURL: https://www.kaltura.com/api_v3
+- baseURL: https://tvpapi-us-preprod.ott.kaltura.com/api_v3
   baseurl_source: declared
-  description: The User Role API from Kaltura — 6 operation(s) for user role.
+  description: The uploadToken API from Kaltura, for uploadtoken.
+  name: Kaltura Upload Token API
+  phrasing_intents:
+  - id: uploadToken.add
+    intent: Create an upload token for file upload
+    question: How do I get a token to upload a file to Kaltura?
+  - id: uploadToken.upload
+    intent: Upload a file using an upload token
+    question: How do I upload a file once I have an upload token?
+  - id: uploadToken.delete
+    intent: Delete an upload token
+    question: How do I revoke an upload token I no longer need?
+  - id: uploadToken.get
+    intent: Get an upload token
+    question: What are the details of a specific upload token?
+  - id: uploadToken.list
+    intent: List upload tokens
+    question: Which upload tokens have I created?
+  phrasing_ops: 5
+  slug: kaltura-uploadtoken-api
+- baseURL: https://tvpapi-us-preprod.ott.kaltura.com/api_v3
+  baseurl_source: declared
+  description: The User Role API from Kaltura, for user role.
   name: Kaltura User Role API
   phrasing_intents:
   - id: userRole.add
@@ -4486,7 +4488,7 @@ apis:
   slug: kaltura-user-role-api
 - baseURL: https://www.kaltura.com/api_v3
   baseurl_source: declared
-  description: The User Score API from Kaltura — 3 operation(s) for user score.
+  description: The User Score API from Kaltura, for user score.
   name: Kaltura User Score API
   phrasing_intents:
   - id: userScore.delete
@@ -4510,7 +4512,7 @@ apis:
     question: How do I download several media entries as one zip file?
   phrasing_ops: 1
   slug: kaltura-x-internal-api
-artifact_total: 489
+artifact_total: 764
 collections:
 - collection_type: open
   name: Kaltura OTT accessControl API
@@ -5179,6 +5181,105 @@ collections:
   name: Kaltura OTT accessControl zoomVendor API
   slug: open-kaltura-zoomvendor-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/kaltura/mcp/kaltura-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/kaltura-mcp.yml
+- group: design
+  href: https://artifacts.apis.io/kaltura/rules/kaltura-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kaltura-rules.yml
+- group: design
+  href: https://artifacts.apis.io/kaltura/rules/kaltura-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kaltura-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/kaltura/json-ld/kaltura-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/kaltura-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/kaltura/vocabulary/kaltura-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/kaltura-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/kaltura/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/kaltura/data-model/kaltura-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/kaltura-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/kaltura/conformance/kaltura-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/kaltura-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/kaltura/overlays/kaltura-access-control-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/kaltura-access-control-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/kaltura/llms/kaltura-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/kaltura-llms.txt
+- group: other
+  href: https://artifacts.apis.io/kaltura/hosts/kaltura-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/kaltura-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/kaltura/integrations/kaltura-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/kaltura-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/kaltura/vendors/kaltura-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/kaltura-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/kaltura/packages/kaltura-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/kaltura-packages.yml
+- group: build
+  href: https://artifacts.apis.io/kaltura/packages/kaltura-packages.yml
+  title: ''
+  type: Packages
+  url: packages/kaltura-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://knowledge.kaltura.com/help/content-hubs
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://corp.kaltura.com/legal/privacy/privacy-policy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://corp.kaltura.com/press/
+- group: start
+  title: ''
+  type: Login
+  url: https://videos.kaltura.com/user/login
+- group: other
+  title: ''
+  type: Leadership
+  url: https://corp.kaltura.com/company/team/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.kaltura.com/docs/getting-started/authentication/ks-overview
 - group: other
   href: https://artifacts.apis.io/kaltura/capabilities/kaltura-capability-edges.yml
   title: ''
@@ -5207,6 +5308,10 @@ common:
   title: ''
   type: Documentation
   url: https://developer.kaltura.com/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.kaltura.com/api-docs/
 - group: build
   title: ''
   type: GitHubOrg
@@ -5246,8 +5351,20 @@ common:
   title: ''
   type: FinOps
   url: finops/kaltura-finops.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kaltura/kaltura-agents-api-guides
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kaltura/deck-presenter-agent-builder
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kaltura/intelligent-agents-sdk
 created: '2026-06-13'
-description: Kaltura is an open-source video platform providing REST APIs for video management, live streaming, transcoding, player customization, analytics, and virtual classroom integrations. Developers can ingest, process, deliver, and monetize video content at scale across web, mobile, and OTT environments.
+description: Kaltura is an enterprise‑grade video platform that offers a comprehensive suite of REST APIs for video management, live streaming, transcoding, player customization, analytics, virtual classrooms, and AI‑driven avatar experiences. It enables developers to ingest, process, deliver, and monetize video content at scale across web, mobile, and OTT environments, while providing tools for interactive digital experiences, AI avatars, and adaptive learning journeys for enterprises.
 examples:
 - key_count: 8
   name: Ottservice_Announcement_Action_Add_Post
@@ -5343,6 +5460,819 @@ json_schemas:
 - name: KalturaUser
   property_count: 21
   slug: KalturaUser
+- name: KalturaAccessControlProfileFilter
+  property_count: 11
+  slug: kaltura-kaltura-access-control-profile-filter
+- name: KalturaAccessControlProfileListResponse
+  property_count: 3
+  slug: kaltura-kaltura-access-control-profile-list-response
+- name: KalturaAccessControlProfile
+  property_count: 9
+  slug: kaltura-kaltura-access-control-profile
+- name: KalturaAnalyticsFilter
+  property_count: 7
+  slug: kaltura-kaltura-analytics-filter
+- name: KalturaAnnotationListResponse
+  property_count: 3
+  slug: kaltura-kaltura-annotation-list-response
+- name: KalturaAnnotation
+  property_count: 29
+  slug: kaltura-kaltura-annotation
+- name: KalturaAnnouncementFilter
+  property_count: 2
+  slug: kaltura-kaltura-announcement-filter
+- name: KalturaAnnouncementListResponse
+  property_count: 2
+  slug: kaltura-kaltura-announcement-list-response
+- name: KalturaAnnouncement
+  property_count: 13
+  slug: kaltura-kaltura-announcement
+- name: KalturaAppToken
+  property_count: 13
+  slug: kaltura-kaltura-app-token-2
+- name: KalturaAppTokenFilter
+  property_count: 12
+  slug: kaltura-kaltura-app-token-filter
+- name: KalturaAppTokenListResponse
+  property_count: 3
+  slug: kaltura-kaltura-app-token-list-response
+- name: KalturaAppToken
+  property_count: 8
+  slug: kaltura-kaltura-app-token
+- name: KalturaAssetCommentFilter
+  property_count: 4
+  slug: kaltura-kaltura-asset-comment-filter
+- name: KalturaAssetCommentListResponse
+  property_count: 2
+  slug: kaltura-kaltura-asset-comment-list-response
+- name: KalturaAssetComment
+  property_count: 8
+  slug: kaltura-kaltura-asset-comment
+- name: KalturaAssetCount
+  property_count: 3
+  slug: kaltura-kaltura-asset-count
+- name: KalturaAssetFileContext
+  property_count: 3
+  slug: kaltura-kaltura-asset-file-context
+- name: KalturaAssetFilter
+  property_count: 4
+  slug: kaltura-kaltura-asset-filter
+- name: KalturaAssetHistoryFilter
+  property_count: 6
+  slug: kaltura-kaltura-asset-history-filter
+- name: KalturaAssetHistoryListResponse
+  property_count: 2
+  slug: kaltura-kaltura-asset-history-list-response
+- name: KalturaAsset
+  property_count: 16
+  slug: kaltura-kaltura-asset
+- name: KalturaAssetStatisticsListResponse
+  property_count: 2
+  slug: kaltura-kaltura-asset-statistics-list-response
+- name: KalturaAssetStatisticsQuery
+  property_count: 4
+  slug: kaltura-kaltura-asset-statistics-query
+- name: KalturaAssetStructFilter
+  property_count: 5
+  slug: kaltura-kaltura-asset-struct-filter
+- name: KalturaAssetStructListResponse
+  property_count: 2
+  slug: kaltura-kaltura-asset-struct-list-response
+- name: KalturaAssetStruct
+  property_count: 8
+  slug: kaltura-kaltura-asset-struct
+- name: KalturaAttachmentAssetListResponse
+  property_count: 3
+  slug: kaltura-kaltura-attachment-asset-list-response
+- name: KalturaAttachmentAsset
+  property_count: 20
+  slug: kaltura-kaltura-attachment-asset
+- name: KalturaBaseEntryFilter
+  property_count: 93
+  slug: kaltura-kaltura-base-entry-filter
+- name: KalturaBaseEntryListResponse
+  property_count: 3
+  slug: kaltura-kaltura-base-entry-list-response
+- name: KalturaBaseEntry
+  property_count: 52
+  slug: kaltura-kaltura-base-entry
+- name: KalturaBasicFieldsDropFolder
+  property_count: 1
+  slug: kaltura-kaltura-basic-fields-drop-folder
+- name: KalturaBatchJobFilter
+  property_count: 48
+  slug: kaltura-kaltura-batch-job-filter
+- name: KalturaBatchJobListResponse
+  property_count: 3
+  slug: kaltura-kaltura-batch-job-list-response
+- name: KalturaBatchJobResponse
+  property_count: 2
+  slug: kaltura-kaltura-batch-job-response
+- name: KalturaBatchJob
+  property_count: 38
+  slug: kaltura-kaltura-batch-job
+- name: KalturaBeaconFilter
+  property_count: 10
+  slug: kaltura-kaltura-beacon-filter
+- name: KalturaBeacon
+  property_count: 8
+  slug: kaltura-kaltura-beacon
+- name: KalturaBookmarkFilter
+  property_count: 4
+  slug: kaltura-kaltura-bookmark-filter
+- name: KalturaBookmarkListResponse
+  property_count: 2
+  slug: kaltura-kaltura-bookmark-list-response
+- name: KalturaBookmark
+  property_count: 7
+  slug: kaltura-kaltura-bookmark
+- name: KalturaBulkServiceData
+  property_count: 1
+  slug: kaltura-kaltura-bulk-service-data
+- name: KalturaBulkUploadCategoryEntryData
+  property_count: 1
+  slug: kaltura-kaltura-bulk-upload-category-entry-data
+- name: KalturaBulkUploadFilter
+  property_count: 10
+  slug: kaltura-kaltura-bulk-upload-filter
+- name: KalturaBulkUploadListResponse
+  property_count: 3
+  slug: kaltura-kaltura-bulk-upload-list-response
+- name: KalturaBulkUploadResult
+  property_count: 17
+  slug: kaltura-kaltura-bulk-upload-result
+- name: KalturaBulkUpload
+  property_count: 18
+  slug: kaltura-kaltura-bulk-upload
+- name: KalturaBumper
+  property_count: 3
+  slug: kaltura-kaltura-bumper
+- name: KalturaBusinessProcessCase
+  property_count: 5
+  slug: kaltura-kaltura-business-process-case
+- name: KalturaBusinessProcessServerFilter
+  property_count: 22
+  slug: kaltura-kaltura-business-process-server-filter
+- name: KalturaBusinessProcessServerListResponse
+  property_count: 3
+  slug: kaltura-kaltura-business-process-server-list-response
+- name: KalturaBusinessProcessServer
+  property_count: 11
+  slug: kaltura-kaltura-business-process-server
+- name: KalturaCaptionAssetItemFilter
+  property_count: 42
+  slug: kaltura-kaltura-caption-asset-item-filter
+- name: KalturaCaptionAssetItemListResponse
+  property_count: 3
+  slug: kaltura-kaltura-caption-asset-item-list-response
+- name: KalturaCaptionAssetListResponse
+  property_count: 3
+  slug: kaltura-kaltura-caption-asset-list-response
+- name: KalturaCaptionAsset
+  property_count: 28
+  slug: kaltura-kaltura-caption-asset
+- name: KalturaCaptionParamsFilter
+  property_count: 11
+  slug: kaltura-kaltura-caption-params-filter
+- name: KalturaCaptionParamsListResponse
+  property_count: 3
+  slug: kaltura-kaltura-caption-params-list-response
+- name: KalturaCaptionParams
+  property_count: 19
+  slug: kaltura-kaltura-caption-params
+- name: KalturaCaptureSpaceUpdateResponse
+  property_count: 1
+  slug: kaltura-kaltura-capture-space-update-response
+- name: KalturaCategoryEntryFilter
+  property_count: 14
+  slug: kaltura-kaltura-category-entry-filter
+- name: KalturaCategoryEntry
+  property_count: 6
+  slug: kaltura-kaltura-category-entry
+- name: KalturaCategoryFilter
+  property_count: 51
+  slug: kaltura-kaltura-category-filter
+- name: KalturaCategory
+  property_count: 36
+  slug: kaltura-kaltura-category
+- name: KalturaCategoryUserFilter
+  property_count: 25
+  slug: kaltura-kaltura-category-user-filter
+- name: KalturaCategoryUserListResponse
+  property_count: 3
+  slug: kaltura-kaltura-category-user-list-response
+- name: KalturaCategoryUser
+  property_count: 10
+  slug: kaltura-kaltura-category-user
+- name: KalturaCDNAdapterProfileListResponse
+  property_count: 2
+  slug: kaltura-kaltura-cdnadapter-profile-list-response
+- name: KalturaCDNAdapterProfile
+  property_count: 8
+  slug: kaltura-kaltura-cdnadapter-profile
+- name: KalturaCDNPartnerSettings
+  property_count: 2
+  slug: kaltura-kaltura-cdnpartner-settings
+- name: KalturaCDVRAdapterProfileListResponse
+  property_count: 2
+  slug: kaltura-kaltura-cdvradapter-profile-list-response
+- name: KalturaCDVRAdapterProfile
+  property_count: 8
+  slug: kaltura-kaltura-cdvradapter-profile
+- name: KalturaChannelListResponse
+  property_count: 2
+  slug: kaltura-kaltura-channel-list-response
+- name: KalturaChannel
+  property_count: 10
+  slug: kaltura-kaltura-channel
+- name: KalturaChannelsFilter
+  property_count: 5
+  slug: kaltura-kaltura-channels-filter
+- name: KalturaCollectionFilter
+  property_count: 4
+  slug: kaltura-kaltura-collection-filter
+- name: KalturaCollectionListResponse
+  property_count: 2
+  slug: kaltura-kaltura-collection-list-response
+- name: KalturaCompensation
+  property_count: 7
+  slug: kaltura-kaltura-compensation
+- name: KalturaConfMaps
+  property_count: 12
+  slug: kaltura-kaltura-conf-maps
+- name: KalturaConfigurationGroupDeviceFilter
+  property_count: 3
+  slug: kaltura-kaltura-configuration-group-device-filter
+- name: KalturaConfigurationGroupDeviceListResponse
+  property_count: 2
+  slug: kaltura-kaltura-configuration-group-device-list-response
+- name: KalturaConfigurationGroupDevice
+  property_count: 3
+  slug: kaltura-kaltura-configuration-group-device
+- name: KalturaConfigurationGroupListResponse
+  property_count: 2
+  slug: kaltura-kaltura-configuration-group-list-response
+- name: KalturaConfigurationGroup
+  property_count: 7
+  slug: kaltura-kaltura-configuration-group
+- name: KalturaConfigurationGroupTagFilter
+  property_count: 3
+  slug: kaltura-kaltura-configuration-group-tag-filter
+- name: KalturaConfigurationGroupTagListResponse
+  property_count: 2
+  slug: kaltura-kaltura-configuration-group-tag-list-response
+- name: KalturaConfigurationGroupTag
+  property_count: 3
+  slug: kaltura-kaltura-configuration-group-tag
+- name: KalturaConfigurationsFilter
+  property_count: 3
+  slug: kaltura-kaltura-configurations-filter
+- name: KalturaConfigurationsListResponse
+  property_count: 2
+  slug: kaltura-kaltura-configurations-list-response
+- name: KalturaConfigurations
+  property_count: 9
+  slug: kaltura-kaltura-configurations
+- name: KalturaContentResource
+  property_count: 1
+  slug: kaltura-kaltura-content-resource
+- name: KalturaControlPanelCommandFilter
+  property_count: 14
+  slug: kaltura-kaltura-control-panel-command-filter
+- name: KalturaControlPanelCommand
+  property_count: 17
+  slug: kaltura-kaltura-control-panel-command
+- name: KalturaConversionAttribute
+  property_count: 3
+  slug: kaltura-kaltura-conversion-attribute
+- name: KalturaConversionProfileAssetParamsFilter
+  property_count: 15
+  slug: kaltura-kaltura-conversion-profile-asset-params-filter
+- name: KalturaConversionProfileAssetParamsListResponse
+  property_count: 3
+  slug: kaltura-kaltura-conversion-profile-asset-params-list-response
+- name: KalturaConversionProfileAssetParams
+  property_count: 13
+  slug: kaltura-kaltura-conversion-profile-asset-params
+- name: KalturaConversionProfileFilter
+  property_count: 16
+  slug: kaltura-kaltura-conversion-profile-filter
+- name: KalturaConversionProfileListResponse
+  property_count: 3
+  slug: kaltura-kaltura-conversion-profile-list-response
+- name: KalturaConversionProfile
+  property_count: 26
+  slug: kaltura-kaltura-conversion-profile
+- name: KalturaCountryFilter
+  property_count: 5
+  slug: kaltura-kaltura-country-filter
+- name: KalturaCountryListResponse
+  property_count: 2
+  slug: kaltura-kaltura-country-list-response
+- name: KalturaCoupon
+  property_count: 2
+  slug: kaltura-kaltura-coupon
+- name: KalturaCuePointFilter
+  property_count: 34
+  slug: kaltura-kaltura-cue-point-filter
+- name: KalturaCuePointListResponse
+  property_count: 3
+  slug: kaltura-kaltura-cue-point-list-response
+- name: KalturaCuePoint
+  property_count: 20
+  slug: kaltura-kaltura-cue-point
+- name: KalturaCurrencyFilter
+  property_count: 3
+  slug: kaltura-kaltura-currency-filter
+- name: KalturaCurrencyListResponse
+  property_count: 2
+  slug: kaltura-kaltura-currency-list-response
+- name: KalturaDataCenterContentResource
+  property_count: 1
+  slug: kaltura-kaltura-data-center-content-resource
+- name: KalturaDataEntryFilter
+  property_count: 93
+  slug: kaltura-kaltura-data-entry-filter
+- name: KalturaDataEntry
+  property_count: 54
+  slug: kaltura-kaltura-data-entry
+- name: KalturaDataListResponse
+  property_count: 3
+  slug: kaltura-kaltura-data-list-response
+- name: KalturaDeliveryProfileFilter
+  property_count: 17
+  slug: kaltura-kaltura-delivery-profile-filter
+- name: KalturaDeliveryProfileListResponse
+  property_count: 3
+  slug: kaltura-kaltura-delivery-profile-list-response
+- name: KalturaDeliveryProfile
+  property_count: 21
+  slug: kaltura-kaltura-delivery-profile
+- name: KalturaDeviceBrandListResponse
+  property_count: 2
+  slug: kaltura-kaltura-device-brand-list-response
+- name: KalturaDeviceFamilyListResponse
+  property_count: 2
+  slug: kaltura-kaltura-device-family-list-response
+- name: KalturaDevicePin
+  property_count: 1
+  slug: kaltura-kaltura-device-pin
+- name: KalturaDistributionProfileFilter
+  property_count: 11
+  slug: kaltura-kaltura-distribution-profile-filter
+- name: KalturaDistributionProfileListResponse
+  property_count: 3
+  slug: kaltura-kaltura-distribution-profile-list-response
+- name: KalturaDistributionProfile
+  property_count: 27
+  slug: kaltura-kaltura-distribution-profile
+- name: KalturaDistributionProviderFilter
+  property_count: 5
+  slug: kaltura-kaltura-distribution-provider-filter
+- name: KalturaDistributionProviderListResponse
+  property_count: 3
+  slug: kaltura-kaltura-distribution-provider-list-response
+- name: KalturaDocumentEntryFilter
+  property_count: 97
+  slug: kaltura-kaltura-document-entry-filter
+- name: KalturaDocumentEntry
+  property_count: 54
+  slug: kaltura-kaltura-document-entry
+- name: KalturaDocumentListResponse
+  property_count: 3
+  slug: kaltura-kaltura-document-list-response
+- name: KalturaDrmLicenseAccessDetails
+  property_count: 4
+  slug: kaltura-kaltura-drm-license-access-details
+- name: KalturaDrmPolicyFilter
+  property_count: 13
+  slug: kaltura-kaltura-drm-policy-filter
+- name: KalturaDrmPolicyListResponse
+  property_count: 3
+  slug: kaltura-kaltura-drm-policy-list-response
+- name: KalturaDrmPolicy
+  property_count: 15
+  slug: kaltura-kaltura-drm-policy
+- name: KalturaDropFolderFileFilter
+  property_count: 30
+  slug: kaltura-kaltura-drop-folder-file-filter
+- name: KalturaDropFolderFileListResponse
+  property_count: 3
+  slug: kaltura-kaltura-drop-folder-file-list-response
+- name: KalturaDropFolderFile
+  property_count: 25
+  slug: kaltura-kaltura-drop-folder-file
+- name: KalturaDropFolderFilter
+  property_count: 33
+  slug: kaltura-kaltura-drop-folder-filter
+- name: KalturaDropFolderListResponse
+  property_count: 3
+  slug: kaltura-kaltura-drop-folder-list-response
+- name: KalturaDropFolder
+  property_count: 30
+  slug: kaltura-kaltura-drop-folder
+- name: KalturaEmailIngestionProfile
+  property_count: 16
+  slug: kaltura-kaltura-email-ingestion-profile
+- name: KalturaEmailMessage
+  property_count: 9
+  slug: kaltura-kaltura-email-message
+- name: KalturaEngagementAdapterListResponse
+  property_count: 2
+  slug: kaltura-kaltura-engagement-adapter-list-response
+- name: KalturaEngagementAdapter
+  property_count: 7
+  slug: kaltura-kaltura-engagement-adapter
+- name: KalturaEngagementFilter
+  property_count: 4
+  slug: kaltura-kaltura-engagement-filter
+- name: KalturaEngagementListResponse
+  property_count: 2
+  slug: kaltura-kaltura-engagement-list-response
+- name: KalturaEngagement
+  property_count: 9
+  slug: kaltura-kaltura-engagement
+- name: KalturaEntitlementFilter
+  property_count: 5
+  slug: kaltura-kaltura-entitlement-filter
+- name: KalturaEntitlementListResponse
+  property_count: 2
+  slug: kaltura-kaltura-entitlement-list-response
+- name: KalturaEntitlementRenewal
+  property_count: 4
+  slug: kaltura-kaltura-entitlement-renewal
+- name: KalturaEntitlement
+  property_count: 14
+  slug: kaltura-kaltura-entitlement
+- name: KalturaEntryContextDataResult
+  property_count: 19
+  slug: kaltura-kaltura-entry-context-data-result
+- name: KalturaEntryDistribution
+  property_count: 28
+  slug: kaltura-kaltura-entry-distribution
+- name: KalturaEntryServerNodeFilter
+  property_count: 17
+  slug: kaltura-kaltura-entry-server-node-filter
+- name: KalturaEntryServerNodeListResponse
+  property_count: 3
+  slug: kaltura-kaltura-entry-server-node-list-response
+- name: KalturaEntryServerNode
+  property_count: 9
+  slug: kaltura-kaltura-entry-server-node
+- name: KalturaEntryVendorTaskFilter
+  property_count: 28
+  slug: kaltura-kaltura-entry-vendor-task-filter
+- name: KalturaEntryVendorTaskListResponse
+  property_count: 3
+  slug: kaltura-kaltura-entry-vendor-task-list-response
+- name: KalturaEntryVendorTask
+  property_count: 30
+  slug: kaltura-kaltura-entry-vendor-task
+- name: KalturaESearchCategoryResponse
+  property_count: 3
+  slug: kaltura-kaltura-esearch-category-response
+- name: KalturaESearchEntryParams
+  property_count: 6
+  slug: kaltura-kaltura-esearch-entry-params
+- name: KalturaESearchEntryResponse
+  property_count: 4
+  slug: kaltura-kaltura-esearch-entry-response
+- name: KalturaESearchGroupResponse
+  property_count: 3
+  slug: kaltura-kaltura-esearch-group-response
+- name: KalturaESearchUserResponse
+  property_count: 3
+  slug: kaltura-kaltura-esearch-user-response
+- name: KalturaEventNotificationScope
+  property_count: 3
+  slug: kaltura-kaltura-event-notification-scope
+- name: KalturaEventNotificationTemplateFilter
+  property_count: 17
+  slug: kaltura-kaltura-event-notification-template-filter
+- name: KalturaEventNotificationTemplateListResponse
+  property_count: 3
+  slug: kaltura-kaltura-event-notification-template-list-response
+- name: KalturaEventNotificationTemplate
+  property_count: 17
+  slug: kaltura-kaltura-event-notification-template
+- name: KalturaExportTaskFilter
+  property_count: 3
+  slug: kaltura-kaltura-export-task-filter
+- name: KalturaExportTaskListResponse
+  property_count: 2
+  slug: kaltura-kaltura-export-task-list-response
+- name: KalturaExportTask
+  property_count: 10
+  slug: kaltura-kaltura-export-task
+- name: KalturaExportToCsvOptions
+  property_count: 3
+  slug: kaltura-kaltura-export-to-csv-options
+- name: KalturaExternalChannelProfileListResponse
+  property_count: 2
+  slug: kaltura-kaltura-external-channel-profile-list-response
+- name: KalturaExternalChannelProfile
+  property_count: 7
+  slug: kaltura-kaltura-external-channel-profile
+- name: KalturaFavoriteFilter
+  property_count: 5
+  slug: kaltura-kaltura-favorite-filter
+- name: KalturaFavoriteListResponse
+  property_count: 2
+  slug: kaltura-kaltura-favorite-list-response
+- name: KalturaFavorite
+  property_count: 3
+  slug: kaltura-kaltura-favorite
+- name: KalturaFileAssetFilter
+  property_count: 15
+  slug: kaltura-kaltura-file-asset-filter
+- name: KalturaFileAssetListResponse
+  property_count: 3
+  slug: kaltura-kaltura-file-asset-list-response
+- name: KalturaFileAsset
+  property_count: 11
+  slug: kaltura-kaltura-file-asset
+- name: KalturaFileSyncFilter
+  property_count: 33
+  slug: kaltura-kaltura-file-sync-filter
+- name: KalturaFileSyncListResponse
+  property_count: 3
+  slug: kaltura-kaltura-file-sync-list-response
+- name: KalturaFileSync
+  property_count: 28
+  slug: kaltura-kaltura-file-sync
+- name: KalturaFilterPager
+  property_count: 3
+  slug: kaltura-kaltura-filter-pager
+- name: KalturaFlavorAssetListResponse
+  property_count: 3
+  slug: kaltura-kaltura-flavor-asset-list-response
+- name: KalturaFlavorAsset
+  property_count: 29
+  slug: kaltura-kaltura-flavor-asset
+- name: KalturaFlavorAssetWithParams
+  property_count: 3
+  slug: kaltura-kaltura-flavor-asset-with-params
+- name: KalturaFlavorParamsFilter
+  property_count: 10
+  slug: kaltura-kaltura-flavor-params-filter
+- name: KalturaFlavorParamsListResponse
+  property_count: 3
+  slug: kaltura-kaltura-flavor-params-list-response
+- name: KalturaFlavorParamsOutputFilter
+  property_count: 14
+  slug: kaltura-kaltura-flavor-params-output-filter
+- name: KalturaFlavorParamsOutputListResponse
+  property_count: 3
+  slug: kaltura-kaltura-flavor-params-output-list-response
+- name: KalturaFlavorParamsOutput
+  property_count: 60
+  slug: kaltura-kaltura-flavor-params-output
+- name: KalturaFlavorParams
+  property_count: 54
+  slug: kaltura-kaltura-flavor-params
+- name: KalturaFollowTvSeriesFilter
+  property_count: 2
+  slug: kaltura-kaltura-follow-tv-series-filter
+- name: KalturaFollowTvSeriesListResponse
+  property_count: 2
+  slug: kaltura-kaltura-follow-tv-series-list-response
+- name: KalturaFollowTvSeries
+  property_count: 6
+  slug: kaltura-kaltura-follow-tv-series
+- name: KalturaFreeJobResponse
+  property_count: 3
+  slug: kaltura-kaltura-free-job-response
+- name: KalturaGenericDataCenterContentResource
+  property_count: 1
+  slug: kaltura-kaltura-generic-data-center-content-resource
+- name: KalturaGenericDistributionProviderActionFilter
+  property_count: 13
+  slug: kaltura-kaltura-generic-distribution-provider-action-filter
+- name: KalturaGenericDistributionProviderActionListResponse
+  property_count: 3
+  slug: kaltura-kaltura-generic-distribution-provider-action-list-response
+- name: KalturaGenericDistributionProviderAction
+  property_count: 17
+  slug: kaltura-kaltura-generic-distribution-provider-action
+- name: KalturaGenericDistributionProviderFilter
+  property_count: 17
+  slug: kaltura-kaltura-generic-distribution-provider-filter
+- name: KalturaGenericDistributionProviderListResponse
+  property_count: 3
+  slug: kaltura-kaltura-generic-distribution-provider-list-response
+- name: KalturaGenericDistributionProvider
+  property_count: 22
+  slug: kaltura-kaltura-generic-distribution-provider
+- name: KalturaGroupFilter
+  property_count: 31
+  slug: kaltura-kaltura-group-filter
+- name: KalturaGroupListResponse
+  property_count: 3
+  slug: kaltura-kaltura-group-list-response
+- name: KalturaGroup
+  property_count: 30
+  slug: kaltura-kaltura-group
+- name: KalturaHomeNetworkListResponse
+  property_count: 2
+  slug: kaltura-kaltura-home-network-list-response
+- name: KalturaHomeNetwork
+  property_count: 4
+  slug: kaltura-kaltura-home-network
+- name: KalturaHouseholdDeviceFilter
+  property_count: 4
+  slug: kaltura-kaltura-household-device-filter
+- name: KalturaHouseholdDeviceListResponse
+  property_count: 2
+  slug: kaltura-kaltura-household-device-list-response
+- name: KalturaHouseholdDevice
+  property_count: 8
+  slug: kaltura-kaltura-household-device
+- name: KalturaHouseholdLimitations
+  property_count: 11
+  slug: kaltura-kaltura-household-limitations
+- name: KalturaHouseholdPaymentGatewayListResponse
+  property_count: 2
+  slug: kaltura-kaltura-household-payment-gateway-list-response
+- name: KalturaHouseholdPaymentMethodListResponse
+  property_count: 2
+  slug: kaltura-kaltura-household-payment-method-list-response
+- name: KalturaHouseholdPaymentMethod
+  property_count: 6
+  slug: kaltura-kaltura-household-payment-method
+- name: KalturaHouseholdPremiumServiceListResponse
+  property_count: 2
+  slug: kaltura-kaltura-household-premium-service-list-response
+- name: KalturaHouseholdQuota
+  property_count: 3
+  slug: kaltura-kaltura-household-quota
+- name: KalturaHousehold
+  property_count: 15
+  slug: kaltura-kaltura-household
+- name: KalturaHouseholdUserFilter
+  property_count: 3
+  slug: kaltura-kaltura-household-user-filter
+- name: KalturaHouseholdUserListResponse
+  property_count: 2
+  slug: kaltura-kaltura-household-user-list-response
+- name: KalturaHouseholdUser
+  property_count: 6
+  slug: kaltura-kaltura-household-user
+- name: KalturaImageFilter
+  property_count: 6
+  slug: kaltura-kaltura-image-filter
+- name: KalturaImageListResponse
+  property_count: 2
+  slug: kaltura-kaltura-image-list-response
+- name: KalturaImage
+  property_count: 9
+  slug: kaltura-kaltura-image
+- name: KalturaImageTypeFilter
+  property_count: 4
+  slug: kaltura-kaltura-image-type-filter
+- name: KalturaImageTypeListResponse
+  property_count: 2
+  slug: kaltura-kaltura-image-type-list-response
+- name: KalturaImageType
+  property_count: 6
+  slug: kaltura-kaltura-image-type
+- name: KalturaInboxMessageFilter
+  property_count: 5
+  slug: kaltura-kaltura-inbox-message-filter
+- name: KalturaInboxMessageListResponse
+  property_count: 2
+  slug: kaltura-kaltura-inbox-message-list-response
+- name: KalturaInboxMessage
+  property_count: 6
+  slug: kaltura-kaltura-inbox-message
+- name: KalturaIntegrationJobData
+  property_count: 6
+  slug: kaltura-kaltura-integration-job-data
+- name: KalturaInteractivityDataFilter
+  property_count: 3
+  slug: kaltura-kaltura-interactivity-data-filter
+- name: KalturaInteractivity
+  property_count: 5
+  slug: kaltura-kaltura-interactivity
+- name: KalturaKeyValue
+  property_count: 3
+  slug: kaltura-kaltura-key-value
+- name: KalturaLanguageFilter
+  property_count: 3
+  slug: kaltura-kaltura-language-filter
+- name: KalturaLanguageListResponse
+  property_count: 2
+  slug: kaltura-kaltura-language-list-response
+- name: KalturaLicensedUrlBaseRequest
+  property_count: 1
+  slug: kaltura-kaltura-licensed-url-base-request
+- name: KalturaLicensedUrl
+  property_count: 2
+  slug: kaltura-kaltura-licensed-url
+- name: KalturaLikeFilter
+  property_count: 8
+  slug: kaltura-kaltura-like-filter
+- name: KalturaLikeListResponse
+  property_count: 3
+  slug: kaltura-kaltura-like-list-response
+- name: KalturaLiveEntry
+  property_count: 93
+  slug: kaltura-kaltura-live-entry
+- name: KalturaLiveReportExportParams
+  property_count: 4
+  slug: kaltura-kaltura-live-report-export-params
+- name: KalturaLiveReportExportResponse
+  property_count: 2
+  slug: kaltura-kaltura-live-report-export-response
+- name: KalturaLiveReportInputFilter
+  property_count: 5
+  slug: kaltura-kaltura-live-report-input-filter
+- name: KalturaLiveStatsEvent
+  property_count: 11
+  slug: kaltura-kaltura-live-stats-event
+- name: KalturaLiveStatsListResponse
+  property_count: 3
+  slug: kaltura-kaltura-live-stats-list-response
+- name: KalturaLiveStreamConfiguration
+  property_count: 5
+  slug: kaltura-kaltura-live-stream-configuration
+- name: KalturaLiveStreamDetails
+  property_count: 5
+  slug: kaltura-kaltura-live-stream-details
+- name: KalturaLiveStreamEntryFilter
+  property_count: 114
+  slug: kaltura-kaltura-live-stream-entry-filter
+- name: KalturaLiveStreamEntry
+  property_count: 118
+  slug: kaltura-kaltura-live-stream-entry
+- name: KalturaLockFileSyncsResponse
+  property_count: 4
+  slug: kaltura-kaltura-lock-file-syncs-response
+- name: KalturaLoginResponse
+  property_count: 2
+  slug: kaltura-kaltura-login-response
+- name: KalturaMailJobData
+  property_count: 18
+  slug: kaltura-kaltura-mail-job-data
+- name: KalturaMediaEntryFilter
+  property_count: 111
+  slug: kaltura-kaltura-media-entry-filter
+- name: KalturaMediaEntry
+  property_count: 73
+  slug: kaltura-kaltura-media-entry
+- name: KalturaMediaInfo
+  property_count: 42
+  slug: kaltura-kaltura-media-info
+- name: KalturaModerationFlag
+  property_count: 11
+  slug: kaltura-kaltura-moderation-flag
+- name: KalturaPager
+  property_count: 3
+  slug: kaltura-kaltura-pager
+- name: KalturaPartnerFilter
+  property_count: 21
+  slug: kaltura-kaltura-partner-filter
+- name: KalturaPaymentGatewayConfiguration
+  property_count: 1
+  slug: kaltura-kaltura-payment-gateway-configuration
+- name: KalturaPlaybackContextOptions
+  property_count: 4
+  slug: kaltura-kaltura-playback-context-options
+- name: KalturaPushNotificationData
+  property_count: 3
+  slug: kaltura-kaltura-push-notification-data
+- name: KalturaRemotePathListResponse
+  property_count: 3
+  slug: kaltura-kaltura-remote-path-list-response
+- name: KalturaReportGraph
+  property_count: 2
+  slug: kaltura-kaltura-report-graph
+- name: KalturaReportResponse
+  property_count: 2
+  slug: kaltura-kaltura-report-response
+- name: KalturaResource
+  property_count: 1
+  slug: kaltura-kaltura-resource
+- name: KalturaSchedulerConfig
+  property_count: 14
+  slug: kaltura-kaltura-scheduler-config
+- name: KalturaScheduler
+  property_count: 10
+  slug: kaltura-kaltura-scheduler
+- name: KalturaSchedulerStatus
+  property_count: 8
+  slug: kaltura-kaltura-scheduler-status
+- name: KalturaSearchAssetFilter
+  property_count: 8
+  slug: kaltura-kaltura-search-asset-filter
+- name: KalturaSessionInfo
+  property_count: 7
+  slug: kaltura-kaltura-session-info
+- name: KalturaWorkerQueueFilter
+  property_count: 4
+  slug: kaltura-kaltura-worker-queue-filter
+- name: OTTRequest
+  property_count: 2
+  slug: kaltura-ottrequest
 - name: KalturaAnnouncement
   property_count: 13
   slug: ott-KalturaAnnouncement
@@ -5376,6 +6306,10 @@ jsonld:
   property_count: 13
   slug: kaltura-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at genie.nvp1.ovp.kaltura.com.
+  name: Kaltura MCP Server
+  slug: kaltura-mcp-yml
 modified: '2026-06-13'
 name: Kaltura
 nav: Providers
@@ -5383,15 +6317,15 @@ network: true
 overview: 'Kaltura publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 222 APIs, including Access Control Profile API, Analytics API, Annotation API, and 219 more. Tagged areas include Video, Live Streaming, Transcoding, Media Management, and Player.
 
 
-  The Kaltura catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Kaltura catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Kaltura''s developer surface includes authentication, documentation, engineering blog, pricing, and 11 more developer resources.'
+  Kaltura''s developer surface includes support, getting-started guide, authentication, documentation, API reference, engineering blog, pricing, and 33 more developer resources.'
 plans:
 - name: Kaltura Plans Pricing
   plan_count: 8
   slug: kaltura-plans-pricing
-random_paper: 2
+random_paper: 0
 rate_limits:
 - limit_count: 5
   name: Kaltura Rate Limits
@@ -5408,16 +6342,28 @@ rules:
     info: 2
     warn: 3
   slug: kaltura-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 95
+  extends:
+  - spectral:oas
+  name: Kaltura API Rules
+  rule_count: 54
+  severity_counts:
+    error: 40
+    hint: 0
+    info: 1
+    warn: 13
+  slug: kaltura-rules
 score:
-  band: developing
-  composite: 44.1
+  band: strong
+  composite: 54.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.06
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 14.7
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -5425,41 +6371,44 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 41.54
+    base: 51.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.08
+    uncapped: 54.81
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 66.3
+    artifact_dirs: 36
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 48.8
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.7
   facets:
-    access_clarity: 34.0
-    contract_governance: 9.8
-    contract_quality: 62.8
-    developer_ergonomics: 35.7
-    discoverability: 73.2
+    access_clarity: 42.6
+    contract_governance: 22.0
+    contract_quality: 69.3
+    developer_ergonomics: 59.8
+    discoverability: 78.3
     operational_transparency: 26.2
   previous_composite: 44.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 60.8
+      callable: 56.3
       derived: 0
       marker_coverage: 0.0
       total: 222
+    mcp: unknown
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 14.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 38.9
@@ -5473,6 +6422,12 @@ security:
   name: Kaltura Domain Security
   slug: kaltura-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: kaltura-event-notification-template-create
+  slug: kaltura-event-notification-template-create
+- name: kaltura-systempartner-configure
+  slug: kaltura-systempartner-configure
 slug: kaltura
 tags:
 - Video

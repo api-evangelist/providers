@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 5.3
-  scored_at: '2026-11-28'
+  score: 7.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -108,6 +110,10 @@ common:
   title: ''
   type: Website
   url: https://lampions.org/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://lampions.org/.well-known/agent-skills/index.json
 created: '2026-11-14'
 description: Lampions is a citizen-driven platform that gamifies French democratic processes. It aggregates official open data from sources like INSEE, geo.api.gouv.fr, and the French government to let users simulate votes in the Assembly, Senate, and European Parliament. The site is non‑commercial, hosted on Vercel, and emphasizes transparency and independent civic engagement.
 image: https://lampions.org/og.png
@@ -120,7 +126,7 @@ overview: 'Lampions is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   The Lampions catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 18
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -135,8 +141,8 @@ rules:
     warn: 1
   slug: lampions-org-rules
 score:
-  band: minimal
-  composite: 10.4
+  band: emerging
+  composite: 11.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -145,22 +151,22 @@ score:
       mean: 15.1
       score: 8.8
       weight: 0.15
-    base: 11.38
+    base: 12.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.44
+    uncapped: 11.7
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 8.5
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 0.0
+    developer_ergonomics: 6.3
     discoverability: 75.0
     operational_transparency: 0.0
   previous_composite: 10.4
@@ -174,13 +180,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 8.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/lampions-org/lampions-org-2026-12-08T223857.png
 security:
 - kind: domain-security
   name: Lampions Domain Security

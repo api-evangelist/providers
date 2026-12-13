@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-28'
+  score: 25.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Solana DeFi intelligence API providing account, watches, tools and other data.
@@ -172,6 +174,18 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://dexra.dev/privacy
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/dexra-dev/mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/dexra-dev/template-hermes
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://dexra.dev/.well-known/skills/index.json
 created: '2026-11-05'
 description: Dexra provides deep Solana due diligence for AI agents and trading bots, offering comprehensive checks on token launches, holders, wallets, pools, and swaps. The platform aggregates on-chain data into a single MCP or REST call, enabling automated risk assessment and integration for developers building trading bots or AI-driven finance tools.
 image: https://dexra.dev/favicon.svg
@@ -195,8 +209,8 @@ overview: 'Dexra publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Dexra catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Dexra''s developer surface includes signup flow, getting-started guide, API reference, documentation, pricing, and 20 more developer resources.'
-random_paper: 12
+  Dexra''s developer surface includes signup flow, getting-started guide, API reference, documentation, pricing, and 23 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -212,7 +226,7 @@ rules:
   slug: dexra-dev-rules
 score:
   band: thin
-  composite: 37.2
+  composite: 33.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -227,22 +241,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 38.44
+    base: 35.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.24
+    uncapped: 33.88
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 47.8
     catalog_earned_first_party: 0.0
     catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.3
   facets:
-    access_clarity: 31.9
+    access_clarity: 21.3
     contract_governance: 22.0
     contract_quality: 45.5
-    developer_ergonomics: 35.7
+    developer_ergonomics: 29.5
     discoverability: 75.0
     operational_transparency: 26.2
   needs_work:
@@ -261,12 +275,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/dexra-dev/dexra-dev-2026-12-08T202218.png
 security:
 - kind: domain-security
   name: Dexra Domain Security

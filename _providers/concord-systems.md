@@ -53,7 +53,7 @@ overview: 'Concord Systems is profiled on the [APIs.io](https://apis.io/) networ
 
 
   Concord Systems'' developer surface includes CLI and 5 more developer resources.'
-random_paper: 21
+random_paper: 13
 screenshot: https://apis.io/screenshots/concord-systems/concord-systems-2026-07-25T210233.png
 slug: concord-systems
 tags:

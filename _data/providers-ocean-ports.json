@@ -12,61 +12,63 @@
    "shown": 1,
    "providers": [
     {
-     "name": "Portbase",
-     "slug": "portbase",
-     "description": "Portbase is the Port Community System (PCS) organisation of the Port of Rotterdam Authority and the Port of Amsterdam, digitally connecting the Dutch port community - terminals, shipping companies, transporters, forwarders and government - so that goods and data flows through the Dutch ports and connected chains run efficiently, sustainably and securely. It offers web services and system interfaces (APIs, AS2, sFTP, SMTP and webhooks) for services such as Cargo Controller Import/Export, notifications and cargo declarations, documented in its support centre.",
-     "screenshot": "https://artifacts.apis.io/portbase/screenshots/portbase-2026-11-03T141413.png",
-     "score": 56.3,
+     "name": "Terminal49",
+     "slug": "terminal49",
+     "description": "Terminal49 provides a cloud‑based platform that automates container and shipment tracking with real‑time visibility across ocean, rail, and inland moves. The v2 REST JSON:API enables shippers, freight forwarders, and logistics software to track bills of lading, bookings, container numbers, and transport events, delivering normalized milestones, ETAs, terminal availability, holds, demurrage fees, and last free day. It also offers webhooks for instant updates, risk management tools, a dashboard for analytics, and integrations with AI and custom fields to streamline supply‑chain operations for over 10,000 operators worldwide.",
+     "screenshot": "https://artifacts.apis.io/terminal49/screenshots/terminal49-2026-09-02T163138.png",
+     "score": 54.7,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
-      "discoverability": 83.9,
-      "contract_quality": 71.6,
-      "contract_governance": 22.0,
-      "operational_transparency": 45.2,
-      "developer_ergonomics": 51.8,
-      "access_clarity": 40.4
+      "discoverability": 80.0,
+      "contract_quality": 77.2,
+      "contract_governance": 35.6,
+      "operational_transparency": 33.3,
+      "developer_ergonomics": 52.9,
+      "access_clarity": 38.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 40.2,
+      "score": 23.5,
       "matched_via": "fallback"
      },
-     "agent_score": 50.8,
+     "agent_score": 64.5,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
       "agentic_access": "derived",
       "reversibility_documented": "documented",
-      "mcp_server": false,
+      "mcp_server": "verified",
       "auth_clarity": "served",
       "idempotency": false,
       "error_semantics": "verified",
-      "openapi_examples": "partial",
+      "openapi_examples": "verified",
       "rate_limit_signal": "verified",
       "event_surface_described": "verified",
-      "agent_skills": "derived",
+      "agent_skills": "verified",
       "well_known_catalog": false,
-      "consent_identity": false,
+      "consent_identity": "signal",
       "agent_card": false,
       "dry_run_mode": false,
       "delegated_identity": "served",
       "protected_resource_metadata": "verified",
       "dynamic_client_registration": true,
       "agentic_commerce": false,
-      "pagination_ratio": false,
+      "pagination_ratio": "partial",
       "operation_distinctiveness": "mostly",
       "mcp_tool_quality": "na",
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "served",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "tier": "Port Community Systems",
+     "tier": "Ocean Visibility",
      "rank": 1
     }
    ],
@@ -85,7 +87,7 @@
      "slug": "xeneta",
      "description": "Xeneta is an ocean and air freight rate benchmarking and market analytics platform headquartered in Oslo, Norway. It crowdsources contracted freight rates from shippers and forwarders into the world's largest rate database, and its REST API (v3.0) exposes ocean and air market rates, your own contracted prices, carrier spread, estimated rates, capacity, carbon emissions, and schedule reliability data, plus a separate airline reports API for airlines, shippers, and freight forwarders.",
      "screenshot": "https://artifacts.apis.io/xeneta/screenshots/xeneta-2026-08-17T083005.png",
-     "score": 53.8,
+     "score": 53.5,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -93,11 +95,11 @@
       "contract_quality": 55.3,
       "contract_governance": 31.8,
       "operational_transparency": 31.0,
-      "developer_ergonomics": 58.9,
+      "developer_ergonomics": 57.6,
       "access_clarity": 59.6
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Securities & Market Data",
@@ -105,7 +107,7 @@
       "score": 27.8,
       "matched_via": "tags"
      },
-     "agent_score": 26.8,
+     "agent_score": 26.2,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -118,7 +120,7 @@
       "openapi_examples": "verified",
       "rate_limit_signal": false,
       "event_surface_described": false,
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -133,67 +135,71 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Ocean Visibility",
      "rank": 2
     },
     {
-     "name": "Terminal49",
-     "slug": "terminal49",
-     "description": "Terminal49 provides a cloud‑based platform that automates container and shipment tracking with real‑time visibility across ocean, rail, and inland moves. The v2 REST JSON:API enables shippers, freight forwarders, and logistics software to track bills of lading, bookings, container numbers, and transport events, delivering normalized milestones, ETAs, terminal availability, holds, demurrage fees, and last free day. It also offers webhooks for instant updates, risk management tools, a dashboard for analytics, and integrations with AI and custom fields to streamline supply‑chain operations for over 10,000 operators worldwide.",
-     "screenshot": "https://artifacts.apis.io/terminal49/screenshots/terminal49-2026-09-02T163138.png",
-     "score": 51.2,
+     "name": "Portbase",
+     "slug": "portbase",
+     "description": "Portbase is the Port Community System (PCS) organisation of the Port of Rotterdam Authority and the Port of Amsterdam, digitally connecting the Dutch port community - terminals, shipping companies, transporters, forwarders and government - so that goods and data flows through the Dutch ports and connected chains run efficiently, sustainably and securely. It offers web services and system interfaces (APIs, AS2, sFTP, SMTP and webhooks) for services such as Cargo Controller Import/Export, notifications and cargo declarations, documented in its support centre.",
+     "screenshot": "https://artifacts.apis.io/portbase/screenshots/portbase-2026-11-03T141413.png",
+     "score": 52.7,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
-      "discoverability": 75.0,
-      "contract_quality": 72.4,
-      "contract_governance": 35.6,
-      "operational_transparency": 33.3,
-      "developer_ergonomics": 54.2,
-      "access_clarity": 31.9
+      "discoverability": 83.9,
+      "contract_quality": 71.6,
+      "contract_governance": 22.0,
+      "operational_transparency": 45.2,
+      "developer_ergonomics": 41.3,
+      "access_clarity": 40.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 18.6,
+      "score": 30.4,
       "matched_via": "fallback"
      },
-     "agent_score": 56.0,
+     "agent_score": 47.7,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
       "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": "verified",
+      "reversibility_documented": "documented",
+      "mcp_server": false,
       "auth_clarity": "served",
       "idempotency": false,
-      "error_semantics": "derived",
+      "error_semantics": "verified",
       "openapi_examples": "partial",
       "rate_limit_signal": "verified",
       "event_surface_described": "verified",
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
-      "consent_identity": "signal",
+      "consent_identity": false,
       "agent_card": false,
       "dry_run_mode": false,
       "delegated_identity": "served",
       "protected_resource_metadata": "verified",
       "dynamic_client_registration": true,
       "agentic_commerce": false,
-      "pagination_ratio": "partial",
+      "pagination_ratio": false,
       "operation_distinctiveness": "mostly",
       "mcp_tool_quality": "na",
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
-      "markdown_negotiation": true,
-      "unattended_agent_grants": "served"
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": false
      },
-     "tier": "Ocean Visibility",
+     "tier": "Port Community Systems",
      "rank": 3
     },
     {
@@ -201,7 +207,7 @@
      "slug": "vesselfinder",
      "description": "VesselFinder is a maritime intelligence company operating a global AIS vessel-tracking network (terrestrial AIS plus satellite AIS) and offering ship positions, voyage history, vessel particulars, port-call events, sea-distance routing, and ocean-container track-and-trace through its developer APIs. The platform pairs a credit-metered AIS REST API (Vessels, PortCalls, ExpectedArrivals, MasterData, Distance, plus subscription feeds VesselsList and LiveData) with a separate Container Tracking API that returns shipment schedules and real-time vessel positions by container number. VesselFinder also runs a public web map, iOS/Android apps, an embeddable map widget, a fleet explorer, and a route planner.",
      "screenshot": "https://artifacts.apis.io/vesselfinder/screenshots/vesselfinder-2026-06-20T201006.png",
-     "score": 47.3,
+     "score": 47.1,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -209,11 +215,11 @@
       "contract_quality": 71.9,
       "contract_governance": 27.3,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 46.4,
+      "developer_ergonomics": 45.3,
       "access_clarity": 53.2
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -249,7 +255,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Ocean Visibility",
      "rank": 4
@@ -259,7 +267,7 @@
      "slug": "evergreen-marine",
      "description": "Evergreen Marine Corp. (Taiwan) Ltd. (TWSE: 2603) is a worldwide container shipping company founded by Dr. Yung-Fa Chang in 1968; since 2007 its group carriers have operated under the Evergreen Line brand. Through its ShipmentLink e-commerce platform it offers online cargo tracking, vessel schedules, booking, e-B/L, VGM submission, EDI services and an API Developer Portal with a catalogue of APIs such as shipment Track & Trace, available to customers after an application and registration process.",
      "screenshot": "https://artifacts.apis.io/evergreen-marine/screenshots/evergreen-marine-2026-11-03T131658.png",
-     "score": 45.6,
+     "score": 39.3,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -267,19 +275,19 @@
       "contract_quality": 59.3,
       "contract_governance": 35.6,
       "operational_transparency": 7.1,
-      "developer_ergonomics": 44.6,
-      "access_clarity": 44.7
+      "developer_ergonomics": 32.0,
+      "access_clarity": 36.2
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 28.4,
+      "score": 14.7,
       "matched_via": "fallback"
      },
-     "agent_score": 34.4,
+     "agent_score": 32.2,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -292,7 +300,7 @@
       "openapi_examples": "verified",
       "rate_limit_signal": "documented",
       "event_surface_described": false,
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -307,7 +315,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": false
      },
      "tier": "Ocean Carriers",
      "rank": 5
@@ -328,7 +338,7 @@
      "slug": "vizion",
      "description": "Vizion provides a container tracking API that delivers clean, standardized, and detailed shipment tracking events from ocean carriers, terminals, rail, and customs data sources. The REST API returns JSON-encoded responses and supports webhooks for real-time shipment data. Vizion sources data from all major global ocean carriers and standardizes it into a consistent schema regardless of carrier or data source.",
      "screenshot": "https://artifacts.apis.io/vizion/screenshots/vizion-2026-06-20T201119.png",
-     "score": 37.5,
+     "score": 37.2,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -336,11 +346,11 @@
       "contract_quality": 69.8,
       "contract_governance": 13.6,
       "operational_transparency": 11.9,
-      "developer_ergonomics": 52.4,
+      "developer_ergonomics": 51.2,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -376,7 +386,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Ocean Visibility",
      "rank": 6
@@ -386,7 +398,7 @@
      "slug": "portcast",
      "description": "Portcast is a predictive supply-chain visibility platform whose Container Tracking API delivers the full journey of an ocean container - milestones, vessel schedules, port codes, and machine-learning predicted ETAs and ETDs - in a single JSON response, tracked by container number, bill of lading, or booking number plus carrier SCAC, with push (webhook) callbacks on every update.",
      "screenshot": "https://artifacts.apis.io/portcast/screenshots/portcast-2026-09-02T151804.png",
-     "score": 28.9,
+     "score": 28.8,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -394,11 +406,11 @@
       "contract_quality": 55.1,
       "contract_governance": 13.6,
       "operational_transparency": 9.5,
-      "developer_ergonomics": 31.0,
+      "developer_ergonomics": 30.2,
       "access_clarity": 4.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -434,7 +446,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Ocean Visibility",
      "rank": 7
@@ -454,19 +468,89 @@
      "slug": "cma-cgm",
      "description": "CMA CGM is a Marseille-headquartered French container shipping, logistics, and port operator and the third-largest ocean carrier in the world. Founded in 1978 by Jacques Saadé and led today by Chairman & CEO Rodolphe Saadé, the CMA CGM Group operates a fleet of 593 vessels with 4.5 million TEU of capacity calling 420 ports across 160 countries on 257 maritime services. The group includes maritime brands ANL, APL, CNC Line, Containerships, Comanav, and Mercosul Line; terminal operator CMA Terminals and Terminal Link; the CEVA Logistics contract logistics and freight forwarding business (acquired 2019); CMA CGM Air Cargo; Brittany Ferries and La Méridionale passenger ferries; and the CMA Média portfolio (La Provence, La Tribune, BFM-RMC, Brut). Through api-portal.cma-cgm.com the group exposes a DCSA-aligned REST API surface — Track and Trace v1 (DCSA v2.2.0), Schedules, Booking Request, Quotation, and Invoice — plus a parallel EDI catalog (EDIFACT IFTSAI, IFTMBF, IFTSTA, INVOIC) and group-level digital initiatives including ZEBOX (startup accelerator), Traxens-based IoT smart containers, and a strategic AI partnership with Mistral.",
      "screenshot": "https://artifacts.apis.io/cma-cgm/screenshots/cma-cgm-2026-06-20T174627.png",
-     "score": 13.0,
+     "score": 19.0,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
       "discoverability": 64.3,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
+      "contract_quality": 10.7,
+      "contract_governance": 22.0,
       "operational_transparency": 19.0,
-      "developer_ergonomics": 21.4,
+      "developer_ergonomics": 20.9,
       "access_clarity": 10.6
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 4.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 12.7,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "tier": "Ocean Carriers",
+     "rank": 8
+    }
+   ]
+  },
+  {
+   "band": "minimal",
+   "label": "Minimal",
+   "range": "0 – 10.9",
+   "blurb": "Index entry only; little beyond a description and a link.",
+   "count": 6,
+   "shown": 6,
+   "providers": [
+    {
+     "name": "MSC Mediterranean Shipping Company",
+     "slug": "msc-cargo",
+     "description": "MSC (Mediterranean Shipping Company) is a privately-held, family-owned global container shipping and logistics group headquartered in Geneva, Switzerland, founded in 1970 by Gianluigi Aponte and now led by CEO Soren Toft under the Aponte-Diamant family. MSC is the world's largest container shipping line by fleet size and capacity, operating roughly 900 cargo vessels with a combined intake of about 7 million TEU and controlling more than a fifth of global container capacity as of late 2025. The carrier offers a portfolio of digital shipment-management products through its myMSC e-business platform — including Instant Quote for online rate generation, online booking, electronic Bill of Lading and Sea Waybill issuance via eDocs, container Track & Trace, and the myMSC mobile app — and exposes a Direct Integrations program for shippers, freight forwarders, and NVOCCs that combines REST APIs and EDI message exchange. The MSC Developer Portal (developerportal.msc.com), hosted on Microsoft Azure API Management, publishes documentation and EDI message implementation guides for products such as the DCSA-aligned Track & Trace API (v1.2 and v2.2), Booking, Booking Confirmation (X12 301 / EDIFACT IFTMIN), and Shipping Instructions, alongside ANSI X12 and EDIFACT IFTMIN / IFTMBC / COPRAR reference documents. MSC also runs direct-integration partnerships with INTTRA, Infor Nexus, and CargoSmart. API and EDI access is not self-service: prospective integrators must submit a Direct Integration request, and fees may apply.",
+     "screenshot": "https://artifacts.apis.io/msc-cargo/screenshots/msc-cargo-2026-08-07T184417.png",
+     "score": 7.3,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 58.9,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 18.6,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -502,27 +586,19 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Ocean Carriers",
-     "rank": 8
-    }
-   ]
-  },
-  {
-   "band": "minimal",
-   "label": "Minimal",
-   "range": "0 – 10.9",
-   "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 6,
-   "shown": 6,
-   "providers": [
+     "rank": 9
+    },
     {
      "name": "DP World",
      "slug": "dp-world",
      "description": "DP World is an Emirati global logistics company that specializes in port operations, maritime services, and supply chain solutions. It manages and operates marine and inland terminals across more than 40 countries and operates a portfolio of digital platforms - including the CARGOES suite (Flow, Runner, TOS+, PCS, Customs), Searates, and the Digital Freight Alliance - that expose APIs and integrations for shipment visibility, freight pricing, terminal operations, and trade workflows.",
      "screenshot": "https://artifacts.apis.io/dp-world/screenshots/dp-world-2026-06-20T180227.png",
-     "score": 6.0,
+     "score": 5.9,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -530,11 +606,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 7.1,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -570,10 +646,12 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Ports & Terminal Operators",
-     "rank": 9
+     "rank": 10
     },
     {
      "name": "Hapag-Lloyd",
@@ -588,11 +666,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 9.5,
+      "developer_ergonomics": 9.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -628,65 +706,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "tier": "Ocean Carriers",
-     "rank": 10
-    },
-    {
-     "name": "MSC Mediterranean Shipping Company",
-     "slug": "msc-cargo",
-     "description": "MSC (Mediterranean Shipping Company) is a privately-held, family-owned global container shipping and logistics group headquartered in Geneva, Switzerland, founded in 1970 by Gianluigi Aponte and now led by CEO Soren Toft under the Aponte-Diamant family. MSC is the world's largest container shipping line by fleet size and capacity, operating roughly 900 cargo vessels with a combined intake of about 7 million TEU and controlling more than a fifth of global container capacity as of late 2025. The carrier offers a portfolio of digital shipment-management products through its myMSC e-business platform — including Instant Quote for online rate generation, online booking, electronic Bill of Lading and Sea Waybill issuance via eDocs, container Track & Trace, and the myMSC mobile app — and exposes a Direct Integrations program for shippers, freight forwarders, and NVOCCs that combines REST APIs and EDI message exchange. The MSC Developer Portal (developerportal.msc.com), hosted on Microsoft Azure API Management, publishes documentation and EDI message implementation guides for products such as the DCSA-aligned Track & Trace API (v1.2 and v2.2), Booking, Booking Confirmation (X12 301 / EDIFACT IFTMIN), and Shipping Instructions, alongside ANSI X12 and EDIFACT IFTMIN / IFTMBC / COPRAR reference documents. MSC also runs direct-integration partnerships with INTTRA, Infor Nexus, and CargoSmart. API and EDI access is not self-service: prospective integrators must submit a Direct Integration request, and fees may apply.",
-     "screenshot": "https://artifacts.apis.io/msc-cargo/screenshots/msc-cargo-2026-08-07T184417.png",
-     "score": 4.6,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 50.0,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 9.5,
-      "access_clarity": 0.0
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 0.0,
-      "matched_via": "fallback"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Ocean Carriers",
      "rank": 11
@@ -704,11 +726,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 9.5,
+      "developer_ergonomics": 9.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -744,7 +766,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Ocean Carriers",
      "rank": 12
@@ -762,11 +786,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -802,7 +826,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Ocean Carriers",
      "rank": 13
@@ -823,8 +849,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -860,7 +886,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Ocean Carriers",
      "rank": 14

@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 4
 common:
@@ -199,7 +201,7 @@ overview: 'Voyager Technologies is profiled on the [APIs.io](https://apis.io/) n
 
 
   Voyager Technologies'' developer surface includes engineering blog, authentication, and 25 more developer resources.'
-random_paper: 25
+random_paper: 23
 scopes:
 - name: Voyager Technologies Scopes
   scope_count: 1
@@ -216,9 +218,9 @@ score:
       mean: 15.1
       score: 28.4
       weight: 0.15
-    base: 16.75
+    base: 16.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.75
+    uncapped: 18.69
   coverage:
     artifact_dirs: 16
     catalog_earned: 27.0
@@ -231,7 +233,7 @@ score:
     access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 53.3
     operational_transparency: 0.0
   jurisdiction:
@@ -251,8 +253,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

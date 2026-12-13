@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-28'
+  score: 19.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Open Science Framework API v2 provides programmatic access to projects, registrations, files, and other research resources.
@@ -384,7 +386,7 @@ overview: 'OSF publishes 1 API contract, indexed on the [APIs.io](https://apis.i
 
 
   OSF''s developer surface includes getting-started guide, documentation, API reference, support, engineering blog, pricing, signup flow, and 20 more developer resources.'
-random_paper: 16
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -399,15 +401,15 @@ rules:
     warn: 2
   slug: osf-rules
 score:
-  band: developing
-  composite: 43.3
+  band: thin
+  composite: 34.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -0.94
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 8.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -415,9 +417,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 44.41
+    base: 36.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.34
+    uncapped: 34.77
   coverage:
     artifact_dirs: 22
     catalog_earned: 40.8
@@ -425,19 +427,19 @@ score:
     catalog_gap: 74.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -8.5
   facets:
-    access_clarity: 51.1
+    access_clarity: 23.4
     contract_governance: 35.6
-    contract_quality: 52.2
-    developer_ergonomics: 46.9
+    contract_quality: 48.9
+    developer_ergonomics: 38.8
     discoverability: 62.5
     operational_transparency: 9.5
   previous_composite: 43.3
   provenance:
     conformance: first-party
     contracts:
-      callable: 100.0
+      callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 40
@@ -452,10 +454,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 8.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 0.0

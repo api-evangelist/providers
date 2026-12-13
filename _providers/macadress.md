@@ -42,11 +42,10 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -276,7 +275,7 @@ modified: '2026-08-28'
 name: 'MAC Address Lookup: Find Vendor, OUI & Device Type'
 nav: Providers
 network: true
-overview: 'MAC Address Lookup: Find Vendor, OUI & Device Type publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Healthz API, Mac API, Vendors API, and 1 more. Tagged areas include Networking, Network Access Control, Security, SecOps, and IoT.
+overview: 'MAC Address Lookup: Find Vendor, OUI & Device Type publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Healthz API, Mac API, Vendors API, and 1 more. Tagged areas include Networking, Network Access Control, Security, SecOps, and IoT.
 
 
   The MAC Address Lookup: Find Vendor, OUI & Device Type catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -290,7 +289,7 @@ plans:
 - name: 'MAC Address Lookup: Find Vendor, OUI & Device Type Price Estimates'
   plan_count: 0
   slug: macadress-price-estimates
-random_paper: 11
+random_paper: 23
 rate_limits:
 - limit_count: 3
   name: 'MAC Address Lookup: Find Vendor, OUI & Device Type Rate Limits'
@@ -310,7 +309,7 @@ rules:
   slug: macadress-rules
 score:
   band: strong
-  composite: 57.5
+  composite: 55.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -325,11 +324,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.91
+    base: 54.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.5
+    uncapped: 55.8
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 31
     catalog_earned: 69.8
     catalog_earned_first_party: 24.0
     catalog_gap: 45.3
@@ -339,11 +338,11 @@ score:
   facets:
     access_clarity: 83.0
     contract_governance: 17.4
-    contract_quality: 59.7
+    contract_quality: 52.9
     developer_ergonomics: 44.6
     discoverability: 75.0
     operational_transparency: 45.2
-  previous_composite: 57.5
+  previous_composite: 55.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -360,8 +359,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

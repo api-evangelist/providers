@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 59.7
-  scored_at: '2026-11-28'
+  score: 61.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -61,26 +63,117 @@ apis:
   baseurl_source: declared
   description: The collections API from Airweave — 2 operation(s) for collections.
   name: Airweave Collections API
+  phrasing_intents:
+  - id: list-collections-get
+    intent: List my organization's collections
+    question: Which collections exist in my organization?
+  - id: create-collections-post
+    intent: Create a collection
+    question: How do I group data from several sources into one searchable collection?
+  - id: get-collections-readable-id-get
+    intent: Get a collection's details
+    question: What sync settings and status does a collection have?
+  - id: update-collections-readable-id-patch
+    intent: Update a collection's name or sync settings
+    question: Can I rename an existing collection?
+  - id: delete-collections-readable-id-delete
+    intent: Delete a collection and its data
+    question: How do I permanently delete a collection and all its synced data?
+  phrasing_ops: 5
   slug: airweave-collections-api
 - baseURL: https://api.airweave.ai
   baseurl_source: declared
   description: The collections > search API from Airweave — 4 operation(s) for collections > search.
   name: Airweave collections > search API
+  phrasing_intents:
+  - id: instant
+    intent: Instant vector search of a collection
+    question: Can I search a collection's vector embeddings directly with a query?
+  - id: classic
+    intent: Classic AI-optimized search of a collection
+    question: Is there a search mode that uses AI to optimize results for a collection?
+  - id: agentic
+    intent: Agentic search with reasoning over a collection
+    question: Can an agent search a collection by thinking through its hierarchy and reading documents?
+  - id: stream-agentic
+    intent: Stream agentic search events in real time
+    question: Can I stream agentic search events as they happen?
+  phrasing_ops: 4
   slug: airweave-collections-search-api
 - baseURL: https://api.airweave.ai
   baseurl_source: declared
   description: The source-connections API from Airweave — 5 operation(s) for source-connections.
   name: Airweave Source Connections API
+  phrasing_intents:
+  - id: list-source-connections-get
+    intent: List source connections
+    question: Which data sources have I connected for syncing?
+  - id: create-source-connections-post
+    intent: Create a source connection
+    question: How do I sync data from a new source like GitHub or Slack?
+  - id: get-source-connections-source-connection-id-get
+    intent: Get a source connection
+    question: What config and sync history does a source connection have?
+  - id: update-source-connections-source-connection-id-patch
+    intent: Update a source connection
+    question: Can I change the schedule of an existing source connection?
+  - id: delete-source-connections-source-connection-id-delete
+    intent: Delete a source connection
+    question: How do I remove a source connection and its synced data?
+  - id: get-source-connection-jobs-source-connections-source-connection-id-jobs-get
+    intent: List a source connection's sync jobs
+    question: What sync jobs has a source connection run?
+  - id: run-source-connections-source-connection-id-run-post
+    intent: Run a sync on a source connection
+    question: How do I pull the latest data from a source connection?
+  - id: cancel-job-source-connections-source-connection-id-jobs-job-id-cancel-post
+    intent: Cancel a sync job
+    question: How do I stop a sync job that is running?
+  phrasing_ops: 8
   slug: airweave-source-connections-api
 - baseURL: https://api.airweave.ai
   baseurl_source: declared
   description: The sources API from Airweave — 2 operation(s) for sources.
   name: Airweave Sources API
+  phrasing_intents:
+  - id: list-sources-get
+    intent: List data source connectors
+    question: Which data source connectors can I use to bring data into Airweave?
+  - id: get-sources-short-name-get
+    intent: Get a data source connector's configuration
+    question: What credentials and settings does a specific source type require?
+  phrasing_ops: 2
   slug: airweave-sources-api
 - baseURL: https://api.airweave.ai
   baseurl_source: declared
   description: The webhooks API from Airweave — 5 operation(s) for webhooks.
   name: Airweave Webhooks API
+  phrasing_intents:
+  - id: get-messages-webhooks-messages-get
+    intent: List webhook messages
+    question: Which webhook payloads has Airweave tried to send to my endpoints?
+  - id: get-message-webhooks-messages-message-id-get
+    intent: Get a webhook message
+    question: What payload was sent for one webhook message?
+  - id: get-subscriptions-webhooks-subscriptions-get
+    intent: List webhook subscriptions
+    question: Which webhook endpoints are configured for my organization?
+  - id: create-subscription-webhooks-subscriptions-post
+    intent: Subscribe to webhook events
+    question: How do I start receiving sync events in real time?
+  - id: get-subscription-webhooks-subscriptions-subscription-id-get
+    intent: Get a webhook subscription
+    question: What URL and event types does a specific webhook subscription use?
+  - id: patch-subscription-webhooks-subscriptions-subscription-id-patch
+    intent: Update a webhook subscription
+    question: Can I change the URL a webhook subscription delivers to?
+  - id: delete-subscription-webhooks-subscriptions-subscription-id-delete
+    intent: Delete a webhook subscription
+    question: How do I stop webhook events from being sent to an endpoint?
+  - id: recover-failed-messages-webhooks-subscriptions-subscription-id-recover-post
+    intent: Retry failed webhook deliveries
+    question: How do I replay webhook messages that failed to deliver?
+  phrasing_ops: 8
   slug: airweave-webhooks-api
 artifact_total: 22
 asyncapis:
@@ -306,7 +399,7 @@ plans:
 - name: Airweave Price Estimates
   plan_count: 0
   slug: airweave-price-estimates
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 3
   name: Airweave Rate Limits
@@ -326,7 +419,7 @@ rules:
   slug: airweave-rules
 score:
   band: strong
-  composite: 58.2
+  composite: 58.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -341,9 +434,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.62
+    base: 58.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.25
+    uncapped: 58.37
   coverage:
     artifact_dirs: 40
     catalog_earned: 68.5
@@ -351,12 +444,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 63.8
     contract_governance: 18.2
     contract_quality: 65.1
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 75.0
     operational_transparency: 40.5
   previous_composite: 58.2
@@ -376,8 +469,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

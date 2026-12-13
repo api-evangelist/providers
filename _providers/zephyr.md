@@ -14,10 +14,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.7
-  scored_at: '2026-11-28'
+  score: 4.7
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: The Zephyr kernel C API exposes scheduling, threading, synchronization, memory management, and timer services for real-time embedded applications. It is the foundation that device drivers and applicat
@@ -183,6 +185,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/zephyr-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.zephyrproject.org/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://zephyrproject.org/.well-known/agent-skills/index.json
 created: '2026-03-16'
 description: The Zephyr Project is a Linux Foundation project that delivers a small, scalable, secure, and open-source real-time operating system (RTOS) for resource-constrained embedded devices. Zephyr supports 1000+ boards across ARM Cortex, RISC-V, ARC, x86, Xtensa, and other architectures, ships with a C kernel, device drivers, networking stacks (BLE, Wi-Fi, Thread, Matter), security subsystems, and is supported by a meta-tool (west), an SDK (sdk-ng), and a broad ecosystem of training partners and commercial silicon and module vendors.
 finops:
@@ -210,19 +220,19 @@ overview: 'Zephyr Project is listed with 3 APIs on the [APIs.io](https://apis.io
   The Zephyr Project catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Zephyr Project''s developer surface includes developer portal, documentation, API reference, getting-started guide, CLI, engineering blog, release notes, and 23 more developer resources.'
+  Zephyr Project''s developer surface includes developer portal, documentation, API reference, getting-started guide, CLI, engineering blog, release notes, and 25 more developer resources.'
 plans:
 - name: Zephyr Project Plans Pricing
   plan_count: 3
   slug: zephyr-plans-pricing
-random_paper: 24
+random_paper: 2
 rate_limits:
 - limit_count: 5
   name: Zephyr Project Rate Limits
   slug: zephyr-rate-limits
 score:
   band: thin
-  composite: 35.4
+  composite: 36.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -232,13 +242,13 @@ score:
       score: 17.6
       weight: 0.15
     - against: base
-      contribution: 3.33
+      contribution: 3.18
       facet: open_source
       score: 65.0
       weight: 0.1
-    base: 31.74
+    base: 33.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.44
+    uncapped: 36.76
   coverage:
     artifact_dirs: 14
     catalog_earned: 49.0
@@ -246,12 +256,12 @@ score:
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.4
   facets:
     access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 12.7
-    developer_ergonomics: 54.8
+    developer_ergonomics: 62.1
     discoverability: 69.6
     operational_transparency: 26.2
   open_source:
@@ -265,8 +275,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: REST API for retrieving service level objective status, error budget consumption, and reliability metrics programmatically. Authentication uses a Nobl9 access token.
@@ -116,10 +118,10 @@ overview: 'Nobl9 is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
 
 
   Nobl9''s developer surface includes engineering blog, documentation, pricing, signup flow, and 8 more developer resources.'
-random_paper: 16
+random_paper: 8
 score:
   band: emerging
-  composite: 16.8
+  composite: 16.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -128,9 +130,9 @@ score:
       mean: 15.1
       score: 5.9
       weight: 0.15
-    base: 18.14
+    base: 17.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.76
+    uncapped: 16.6
   coverage:
     artifact_dirs: 8
     catalog_earned: 37.0
@@ -138,12 +140,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 19.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 31.0
+    developer_ergonomics: 30.2
     discoverability: 75.0
     operational_transparency: 4.8
   previous_composite: 16.8
@@ -155,8 +157,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

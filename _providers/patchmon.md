@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.5
-  scored_at: '2026-11-28'
+  score: 48.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -60,8 +62,13 @@ apis:
   baseurl_source: declared
   description: Endpoints using scoped credentials (Basic Auth, integration_type api)
   name: PatchMon Scoped API - Hosts API
+  phrasing_intents:
+  - id: getApiHosts
+    intent: List hosts with IP and groups
+    question: Which hosts are missing security updates?
+  phrasing_ops: 1
   slug: patchmon-scoped-api-hosts-api
-artifact_total: 11
+artifact_total: 10
 common:
 - group: agent
   href: https://artifacts.apis.io/patchmon/agentic-access/patchmon-agentic-access.yml
@@ -260,7 +267,7 @@ plans:
 - name: PatchMon Plans Pricing
   plan_count: 3
   slug: patchmon-plans-pricing
-random_paper: 0
+random_paper: 18
 rate_limits:
 - limit_count: 1
   name: PatchMon Rate Limits
@@ -278,25 +285,20 @@ rules:
     info: 1
     warn: 1
   slug: patchmon-rules
-scopes:
-- name: PatchMon Scopes
-  scope_count: 0
-  slug: patchmon-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 61.2
+  composite: 59.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 3.03
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 35.3
       weight: 0.15
-    base: 56.68
+    base: 55.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.18
+    uncapped: 58.99
   coverage:
     artifact_dirs: 36
     catalog_earned: 62.8
@@ -304,12 +306,12 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.2
   facets:
     access_clarity: 87.2
     contract_governance: 22.0
     contract_quality: 46.5
-    developer_ergonomics: 57.1
+    developer_ergonomics: 53.5
     discoverability: 76.8
     operational_transparency: 45.2
   needs_work:
@@ -333,9 +335,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

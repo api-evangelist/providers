@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: Open-source metadata service API
@@ -110,11 +109,11 @@ modified: '2026-10-13'
 name: Marquez
 nav: Providers
 network: true
-overview: 'Marquez is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Open Source, Data Lineage, Metadata, and Open Lineage.
+overview: 'Marquez is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Open Source, Data Lineage, Metadata, and OpenLineage.
 
 
   Marquez''s developer surface includes documentation, changelog, getting-started guide, API reference, engineering blog, and 6 more developer resources.'
-random_paper: 19
+random_paper: 17
 score:
   band: emerging
   composite: 13.1
@@ -153,8 +152,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false
@@ -172,6 +171,6 @@ tags:
 - Open Source
 - Data Lineage
 - Metadata
-- Open Lineage
+- OpenLineage
 website: https://marquezproject.ai
 ---

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 20.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'GaiaNet API as documented publicly: 18 operations. Contract generated from the documentation by API Evangelist (2026-10-20); not the provider''s own document.'
@@ -49,6 +51,11 @@ apis:
   slug: gaianet-ai-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/gaianet-ai/capabilities/gaianet-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/gaianet-ai-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/gaianet-ai/rules/gaianet-ai-rules.yml
   title: ''
@@ -193,8 +200,8 @@ overview: 'GaiaNet is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The GaiaNet catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  GaiaNet''s developer surface includes authentication, engineering blog, getting-started guide, documentation, and 17 more developer resources.'
-random_paper: 14
+  GaiaNet''s developer surface includes authentication, engineering blog, getting-started guide, documentation, and 18 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -210,7 +217,7 @@ rules:
   slug: gaianet-ai-rules
 score:
   band: thin
-  composite: 27.7
+  composite: 27.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -219,22 +226,22 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 27.35
+    base: 27.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.68
+    uncapped: 27.52
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 50.8
     catalog_earned_first_party: 0.0
     catalog_gap: 64.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
     contract_quality: 27.4
-    developer_ergonomics: 35.7
+    developer_ergonomics: 34.9
     discoverability: 51.8
     operational_transparency: 0.0
   previous_composite: 27.7
@@ -252,8 +259,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

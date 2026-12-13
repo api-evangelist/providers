@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-11-28'
+  score: 29.2
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Work with statistics through the Appodeal Reporting API, returning JSON data about ad performance.
@@ -184,6 +186,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/appodeal-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/appodeal/appodeal-unity-plugin-upm
 coverage:
   checked: '2026-11-01'
   detail: Documentation describes a Reporting API but no machine‑readable OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL spec is published.
@@ -234,8 +240,8 @@ overview: 'Appodeal is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The Appodeal catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Appodeal''s developer surface includes changelog, documentation, support, engineering blog, and 24 more developer resources.'
-random_paper: 6
+  Appodeal''s developer surface includes changelog, documentation, support, engineering blog, and 25 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -251,7 +257,7 @@ rules:
   slug: appodeal-rules
 score:
   band: thin
-  composite: 35.7
+  composite: 36.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -260,22 +266,22 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 35.16
+    base: 36.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.69
+    uncapped: 36.83
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
     contract_quality: 28.1
-    developer_ergonomics: 23.8
+    developer_ergonomics: 29.5
     discoverability: 85.0
     operational_transparency: 28.6
   needs_work:
@@ -299,13 +305,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/appodeal/appodeal-2026-12-08T192559.png
 security:
 - kind: domain-security
   name: Appodeal Domain Security

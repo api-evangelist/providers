@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Domo API allows users to integrate and interact with data from various sources within the Domo platform. With Domo API, users can access real-time data, automate data processes, and create custom data
@@ -113,14 +115,14 @@ plans:
 - name: Domo Plans Pricing
   plan_count: 3
   slug: domo-plans-pricing
-random_paper: 15
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: Domo Rate Limits
   slug: domo-rate-limits
 score:
   band: emerging
-  composite: 11.6
+  composite: 11.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -129,9 +131,9 @@ score:
       mean: 15.1
       score: 5.9
       weight: 0.15
-    base: 13.02
+    base: 12.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.64
+    uncapped: 11.54
   coverage:
     artifact_dirs: 9
     catalog_earned: 43.0
@@ -139,12 +141,12 @@ score:
     catalog_gap: 72.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 17.9
+    developer_ergonomics: 17.4
     discoverability: 66.1
     operational_transparency: 11.9
   previous_composite: 11.6
@@ -155,8 +157,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

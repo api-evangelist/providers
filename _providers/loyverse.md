@@ -11,16 +11,18 @@ access_model:
   source:
   - plans
   - authentication
+  - security
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -35,7 +37,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
@@ -43,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-28'
+  score: 33.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -255,7 +258,7 @@ apis:
     question: What tax rates are set up in my Loyverse account?
   phrasing_ops: 1
   slug: loyverse-taxes-api
-artifact_total: 37
+artifact_total: 56
 collections:
 - collection_type: open
   name: Loyverse Categories API
@@ -306,6 +309,120 @@ collections:
   name: Loyverse API
   slug: open-loyverse
 common:
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.loyverse.com/
+- group: design
+  href: https://artifacts.apis.io/loyverse/rules/loyverse-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/loyverse-rules.yml
+- group: design
+  href: https://artifacts.apis.io/loyverse/json-ld/loyverse-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/loyverse-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/loyverse/vocabulary/loyverse-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/loyverse-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/loyverse/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/loyverse/data-model/loyverse-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/loyverse-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/loyverse/errors/loyverse-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/loyverse-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/loyverse/conformance/loyverse-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/loyverse-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/loyverse/overlays/loyverse-categories-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/loyverse-categories-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/loyverse/llms/loyverse-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/loyverse-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/loyverse/well-known/loyverse-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/loyverse-help-security.txt
+- group: agent
+  href: https://artifacts.apis.io/loyverse/well-known/loyverse-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/loyverse-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/loyverse/hosts/loyverse-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/loyverse-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/loyverse/integrations/loyverse-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/loyverse-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/loyverse/vendors/loyverse-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/loyverse-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/loyverse/packages/loyverse-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/loyverse-packages.yml
+- group: build
+  href: https://artifacts.apis.io/loyverse/packages/loyverse-packages.yml
+  title: ''
+  type: Packages
+  url: packages/loyverse-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://loyverse.com/terms-use
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://loyverse.statuspage.io
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://loyverse.com/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://loyverse.com/pricing
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.loyverse.com/help/start
+- group: auth
+  href: https://artifacts.apis.io/loyverse/scopes/loyverse-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/loyverse-scopes.yml
+- group: auth
+  href: https://artifacts.apis.io/loyverse/security/loyverse-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/loyverse-domain-security.yml
 - group: other
   href: https://artifacts.apis.io/loyverse/capabilities/loyverse-capability-edges.yml
   title: ''
@@ -321,10 +438,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/loyverse-authentication.yml
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/loyverse
 - group: company
   title: ''
   type: Website
@@ -375,6 +488,48 @@ finops:
   slug: loyverse-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/loyverse.png
+json_schemas:
+- name: Category
+  property_count: 5
+  slug: loyverse-category
+- name: Customer
+  property_count: 16
+  slug: loyverse-customer
+- name: CustomersPage
+  property_count: 2
+  slug: loyverse-customers-page
+- name: Employee
+  property_count: 8
+  slug: loyverse-employee
+- name: InventoryLevel
+  property_count: 4
+  slug: loyverse-inventory-level
+- name: InventoryPage
+  property_count: 2
+  slug: loyverse-inventory-page
+- name: Item
+  property_count: 14
+  slug: loyverse-item
+- name: ItemsPage
+  property_count: 2
+  slug: loyverse-items-page
+- name: Receipt
+  property_count: 16
+  slug: loyverse-receipt
+- name: ReceiptsPage
+  property_count: 2
+  slug: loyverse-receipts-page
+- name: Store
+  property_count: 11
+  slug: loyverse-store
+- name: StoresPage
+  property_count: 2
+  slug: loyverse-stores-page
+jsonld:
+- class_count: 10
+  name: Loyverse Context
+  property_count: 62
+  slug: loyverse-context
 layout: provider
 modified: '2026-07-11'
 name: Loyverse
@@ -383,15 +538,15 @@ network: true
 overview: 'Loyverse publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Categories API, Customers API, Discounts API, and 12 more. Tagged areas include Point-of-Sale, Retail, Inventory, Cafe and Restaurant, and Loyalty.
 
 
-  The Loyverse catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Loyverse catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Loyverse''s developer surface includes authentication, documentation, signup flow, support, engineering blog, and 8 more developer resources.'
+  Loyverse''s developer surface includes pricing, getting-started guide, authentication, documentation, signup flow, support, engineering blog, and 29 more developer resources.'
 plans:
 - name: Loyverse Plans Pricing
   plan_count: 4
   slug: loyverse-plans-pricing
-random_paper: 5
+random_paper: 21
 rate_limits:
 - limit_count: 3
   name: Loyverse Rate Limits
@@ -409,16 +564,21 @@ rules:
     info: 1
     warn: 2
   slug: loyverse-rules
+scopes:
+- name: Loyverse Scopes
+  scope_count: 12
+  slug: loyverse-scopes
+  summary_line: 12 scopes · authorizationCode
 score:
-  band: thin
-  composite: 30.7
+  band: developing
+  composite: 41.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.11
+      contribution: 1.77
       facet: regulatory
       mean: 19.5
-      score: 5.4
+      score: 31.3
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -426,41 +586,44 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 31.26
+    base: 38.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.66
+    uncapped: 41.56
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 47.5
+    artifact_dirs: 33
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.9
   facets:
-    access_clarity: 6.4
-    contract_governance: 13.6
-    contract_quality: 50.9
-    developer_ergonomics: 36.9
-    discoverability: 73.2
-    operational_transparency: 7.1
+    access_clarity: 31.9
+    contract_governance: 22.0
+    contract_quality: 14.8
+    developer_ergonomics: 65.7
+    discoverability: 83.9
+    operational_transparency: 31.0
   previous_composite: 30.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 15
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 5.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 31.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 22.2
@@ -470,6 +633,20 @@ security:
   name: Loyverse Authentication
   slug: loyverse-authentication
   summary_line: http/oauth2 · 2 schemes
+- kind: domain-security
+  name: Loyverse Domain Security
+  slug: loyverse-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: loyverse-create-employee
+  slug: loyverse-create-employee
+- name: loyverse-create-or-update-item
+  slug: loyverse-create-or-update-item
+- name: loyverse-inventory-update
+  slug: loyverse-inventory-update
+- name: loyverse-receipts-create-and-retrieve
+  slug: loyverse-receipts-create-and-retrieve
 slug: loyverse
 tags:
 - Point-of-Sale

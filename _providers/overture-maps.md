@@ -14,10 +14,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.7
-  scored_at: '2026-11-28'
+  score: 3.6
+  scored_at: '2026-12-12'
 api_count: 11
 apis:
 - description: Open dataset of global address points and ranges, released as cloud-native GeoParquet alongside the other Overture themes.
@@ -143,6 +145,10 @@ common:
   title: ''
   type: Blog
   url: https://overturemaps.org/blog/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://overturemaps.org/.well-known/agent-skills/index.json
 created: '2026-05-23'
 description: Overture Maps Foundation is a Linux Foundation collaborative project that produces free, open, and interoperable map data. Overture publishes cloud-native GeoParquet datasets, on a regular release cadence, across six themes - Addresses, Base, Buildings, Divisions, Places, and Transportation - governed by a common conflation pipeline and an open schema. Rather than a hosted REST API, Overture distributes data through Amazon S3 and Microsoft Azure (and via partner mirrors on BigQuery, Snowflake, Databricks, Fused, Wherobots), and provides an open Python CLI, a tile generator, and an Explorer site for developers. Founding members include Amazon, Meta, Microsoft, and TomTom.
 finops:
@@ -162,19 +168,19 @@ network: true
 overview: 'Overture Maps Foundation is listed with 11 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Maps, Geospatial, Open Data, GeoParquet, and Open Source.
 
 
-  Overture Maps Foundation''s developer surface includes documentation, GitHub presence, engineering blog, and 12 more developer resources.'
+  Overture Maps Foundation''s developer surface includes documentation, GitHub presence, engineering blog, and 13 more developer resources.'
 plans:
 - name: Overture Maps Foundation Plans Pricing
   plan_count: 1
   slug: overture-maps-plans-pricing
-random_paper: 18
+random_paper: 26
 rate_limits:
 - limit_count: 2
   name: Overture Maps Foundation Rate Limits
   slug: overture-maps-rate-limits
 score:
   band: emerging
-  composite: 12.2
+  composite: 13.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -183,9 +189,9 @@ score:
       mean: 13.3
       score: 0.0
       weight: 0.15
-    base: 14.19
+    base: 15.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.2
+    uncapped: 13.4
   coverage:
     artifact_dirs: 9
     catalog_earned: 44.0
@@ -193,12 +199,12 @@ score:
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 4.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 17.9
     discoverability: 78.6
     operational_transparency: 23.8
   previous_composite: 12.2
@@ -209,8 +215,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-11-28'
+  generated: '2026-07-22'
   label: Unknown
   method: derived
   onboarding: unknown
@@ -17,11 +17,11 @@ description: True Ventures is an early-stage venture capital firm founded in 200
   founder camps, and long-term conviction-led early ownership.
 image: https://www.trueventures.com/favicon.ico
 layout: provider
-modified: '2026-07-17'
+modified: '2026-12-06'
 name: True Ventures
 nav: Providers
 network: true
-random_paper: 7
+random_paper: 13
 slug: true-ventures
 tags:
 - Venture Capital

@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,14 +45,14 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-28'
+  score: 31.8
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Firstwork API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-10-29); not the provider''s own document.'
   name: Firstwork API
   slug: firstwork-api
-artifact_total: 10
+artifact_total: 9
 common:
 - group: auth
   href: https://artifacts.apis.io/firstwork/well-known/firstwork-api-security.txt
@@ -181,6 +183,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/firstwork-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.firstwork.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.firstwork.com/.well-known/skills/index.json
 created: '2026-10-29'
 description: Firstwork provides AI‑powered agents that automate frontline workforce operations, including document verification, browser automation, workflow orchestration, continuous compliance, and right‑to‑work screening, enabling enterprises to streamline hiring, onboarding, and ongoing employee management within existing systems. Their platform leverages applied artificial intelligence to reduce manual effort, improve accuracy, and ensure regulatory compliance, serving institutions with over 300+ deployments worldwide.
 image: https://cdn.prod.website-files.com/6796783f35faa4c61a224a54/6a62271953b0458d9c1d9725_ChatGPT%20Image%20Jul%2023%2C%202026%2C%2008_06_57%20PM.png
@@ -199,12 +209,12 @@ overview: 'Firstwork publishes 1 API contract indexed on the [APIs.io](https://a
   The Firstwork catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Firstwork''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 22 more developer resources.'
+  Firstwork''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 24 more developer resources.'
 plans:
 - name: Firstwork Plans Pricing
   plan_count: 0
   slug: firstwork-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Firstwork Rate Limits
@@ -222,25 +232,20 @@ rules:
     info: 1
     warn: 1
   slug: firstwork-rules
-scopes:
-- name: Firstwork Scopes
-  scope_count: 0
-  slug: firstwork-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 36.4
+  composite: 34.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 1.28
       facet: regulatory
       mean: 18.8
-      score: 36.4
+      score: 27.3
       weight: 0.15
-    base: 33.71
+    base: 33.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.35
+    uncapped: 34.81
   coverage:
     artifact_dirs: 34
     catalog_earned: 37.8
@@ -248,12 +253,12 @@ score:
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 55.3
     contract_governance: 22.0
     contract_quality: 10.7
-    developer_ergonomics: 42.1
+    developer_ergonomics: 41.2
     discoverability: 76.8
     operational_transparency: 9.5
   needs_work:
@@ -277,9 +282,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 36.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 27.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

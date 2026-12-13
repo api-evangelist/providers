@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.9
-  scored_at: '2026-11-28'
+  score: 44.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -61,38 +63,133 @@ apis:
   baseurl_source: declared
   description: 'Coverage, full country profiles, your account and your Pro country pack. All plans (tax sections of the profile: Compliance, and Pro for the countries of its pack).'
   name: africacompliancedata-com Countries API
+  phrasing_intents:
+  - id: getAccount
+    intent: Check my key's plan and quota
+    question: What plan is my API key on and how many countries can I read?
+  - id: getCountryPack
+    intent: List the countries in my Pro pack
+    question: Which countries are in my Pro country pack?
+  - id: setCountryPack
+    intent: Set the countries in my Pro pack
+    question: How do I change which countries my Pro key reads tax data for?
+  - id: listCountries
+    intent: List all countries with coverage
+    question: Which countries have tax coverage and what does each feature cover?
+  - id: getCountryProfile
+    intent: Get a country's full compliance profile
+    question: What does the full compliance profile of one country include?
+  phrasing_ops: 5
   slug: africacompliancedata-com-countries-api
 - baseURL: https://api.africacompliancedata.com
   baseurl_source: declared
   description: All plans, including calendar feeds; the holiday watch from Developer up.
   name: africacompliancedata-com Holidays and business days API
+  phrasing_intents:
+  - id: getHolidayWatch
+    intent: Watch announced and moon-sighted holidays
+    question: Which moon-sighted holidays are announced or estimated for the next week?
+  - id: getPublicHolidays
+    intent: List a country's public holidays
+    question: What are the national holidays in Kenya for 2025?
+  - id: getHolidayCalendarFeed
+    intent: Get a country's holidays as an iCalendar feed
+    question: Can I subscribe to a national holiday calendar as an iCalendar feed?
+  - id: isBusinessDay
+    intent: Check if a date is a working day
+    question: Is a given date a working day in Nigeria?
+  - id: countBusinessDays
+    intent: Count working days between two dates
+    question: How many working days are there between two dates in South Africa?
+  - id: addBusinessDays
+    intent: Add working days to a date
+    question: What date is 10 working days after a given day in Kenya?
+  phrasing_ops: 6
   slug: africacompliancedata-com-holidays-and-business-days-api
 - baseURL: https://api.africacompliancedata.com
   baseurl_source: declared
   description: Signed country-year bundles for computing on your own machine (the SDKs' private mode). Holiday parts on all plans; tax parts on Pro (countries of its pack) and Compliance.
   name: africacompliancedata-com Private mode API
+  phrasing_intents:
+  - id: getCountryBundle
+    intent: Get a country's holidays and tax bundle
+    question: What holidays and business days does a country have for a given year?
+  phrasing_ops: 1
   slug: africacompliancedata-com-private-mode-api
 - baseURL: https://api.africacompliancedata.com
   baseurl_source: declared
   description: No key needed.
   name: africacompliancedata-com Public API
+  phrasing_intents:
+  - id: getPublicHolidayFeed
+    intent: Get a country's national holidays as an iCalendar feed
+    question: Can I subscribe to a country's national holidays as an iCalendar feed?
+  phrasing_ops: 1
   slug: africacompliancedata-com-public-api
 - baseURL: https://api.africacompliancedata.com
   baseurl_source: declared
   description: Pro (countries of its pack) and Compliance plans; the finance-law digest is Compliance only.
   name: africacompliancedata-com Tax data API
+  phrasing_intents:
+  - id: getVat
+    intent: Get VAT rates and thresholds for a country
+    question: What is the standard VAT rate in Nigeria?
+  - id: getVatHistory
+    intent: Get a country's VAT rate history
+    question: How has the VAT rate in South Africa changed over time?
+  - id: getWithholdingTax
+    intent: Get withholding tax rates for a country
+    question: What withholding tax applies to royalty payments in Kenya?
+  - id: getTaxTreaties
+    intent: Get a country's tax treaty withholding rates
+    question: What is the treaty withholding rate from Kenya to the Netherlands?
+  - id: getFinanceLaw
+    intent: Read the latest finance law digest for a country
+    question: What business tax changes were in the latest finance law for Nigeria?
+  - id: getPayrollTax
+    intent: Get PAYE income tax bands for a country
+    question: What are the PAYE tax bands for employees in Kenya?
+  - id: getSocialSecurity
+    intent: Get social security contribution rates for a country
+    question: What social security contributions do employers pay in Kenya?
+  - id: validateTaxIdFormatPost
+    intent: Check a tax ID format in the request body
+    question: How do I check a tax ID format without exposing it in the URL?
+  phrasing_ops: 11
   slug: africacompliancedata-com-tax-data-api
 - baseURL: https://api.africacompliancedata.com
   baseurl_source: declared
   description: 'Signed notifications when a country''s data changes, and the change log (every changed value with its reason): Developer and Pro for holiday changes, Compliance for every change.'
   name: africacompliancedata-com Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhooks and their last delivery result
+    question: Which webhooks are set up on my key and did they deliver?
+  - id: createWebhook
+    intent: Add a webhook for VAT or withholding tax events
+    question: How do I get VAT rate history delivered to a URL?
+  - id: deleteWebhook
+    intent: Delete a webhook and its queued events
+    question: How do I stop a webhook from receiving events?
+  - id: testWebhook
+    intent: Send a test event to a webhook
+    question: Can I send a test event to a webhook right now?
+  - id: getChanges
+    intent: Read the change log of VAT and withholding tax values
+    question: What changed in VAT rates and withholding tax treaties recently?
+  phrasing_ops: 5
   slug: africacompliancedata-com-webhooks-api
-artifact_total: 32
+artifact_total: 31
 asyncapis:
 - description: ''
   name: Africacompliancedata Com Webhooks
   slug: africacompliancedata-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/africacompliancedata-com/capabilities/africacompliancedata-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/africacompliancedata-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/africacompliancedata-com/agentic-access/africacompliancedata-com-agentic-access.yml
   title: ''
@@ -347,12 +444,12 @@ overview: 'africacompliancedata-com publishes 1 API contract, indexed on the [AP
   The africacompliancedata-com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  africacompliancedata-com''s developer surface includes authentication, API reference, and 32 more developer resources.'
+  africacompliancedata-com''s developer surface includes authentication, API reference, and 33 more developer resources.'
 plans:
 - name: africacompliancedata-com Plans Pricing
   plan_count: 4
   slug: africacompliancedata-com-plans-pricing
-random_paper: 21
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: africacompliancedata-com Rate Limits
@@ -370,21 +467,16 @@ rules:
     info: 2
     warn: 3
   slug: africacompliancedata-com-rules
-scopes:
-- name: africacompliancedata-com Scopes
-  scope_count: 0
-  slug: africacompliancedata-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 59.3
+  composite: 57.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -392,22 +484,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.26
+    base: 56.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.32
+    uncapped: 57.71
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 42
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -1.6
   facets:
     access_clarity: 63.8
     contract_governance: 35.6
     contract_quality: 77.0
-    developer_ergonomics: 28.0
+    developer_ergonomics: 27.3
     discoverability: 85.0
     operational_transparency: 45.2
   jurisdiction:
@@ -421,7 +513,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 58.0
+  previous_composite: 59.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -437,9 +529,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

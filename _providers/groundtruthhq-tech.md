@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Groundtruth API as documented publicly: 7 operations. Contract generated from the documentation by API Evangelist (2026-11-10); not the provider''s own document.'
@@ -49,6 +51,11 @@ apis:
   slug: groundtruthhq-tech-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/groundtruthhq-tech/capabilities/groundtruthhq-tech-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/groundtruthhq-tech-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/groundtruthhq-tech/plans/groundtruthhq-tech-plans-pricing.yml
   title: ''
@@ -180,12 +187,12 @@ overview: 'Groundtruth is listed with 1 API on the [APIs.io](https://apis.io/) n
   The Groundtruth catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Groundtruth''s developer surface includes changelog, documentation, pricing, engineering blog, and 16 more developer resources.'
+  Groundtruth''s developer surface includes changelog, documentation, pricing, engineering blog, and 17 more developer resources.'
 plans:
 - name: Groundtruth Plans Pricing
   plan_count: 4
   slug: groundtruthhq-tech-plans-pricing
-random_paper: 6
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -210,11 +217,11 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 30.89
+    base: 30.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.22
+    uncapped: 31.16
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 61.8
     catalog_earned_first_party: 12.0
     catalog_gap: 53.3
@@ -225,7 +232,7 @@ score:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 22.4
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 60.7
     operational_transparency: 14.3
   needs_work:
@@ -249,13 +256,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/groundtruthhq-tech/groundtruthhq-tech-2026-12-08T213411.png
 security:
 - kind: domain-security
   name: Groundtruth Domain Security

@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: served
+    cli: na
     consent_identity: deployed
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 26.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -141,7 +143,7 @@ overview: 'Trust Boundary Systems is listed with 1 API on the [APIs.io](https://
 
 
   The Trust Boundary Systems catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 2
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 60
@@ -195,8 +197,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

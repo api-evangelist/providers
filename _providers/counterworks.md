@@ -4,6 +4,6 @@ layout: provider
 name: counterworks
 nav: Providers
 network: true
-random_paper: 8
+random_paper: 18
 slug: counterworks
 ---

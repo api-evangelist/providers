@@ -165,7 +165,7 @@ overview: 'Delfina is profiled on the [APIs.io](https://apis.io/) network. Tagge
 
 
   Delfina''s developer surface includes engineering blog and 26 more developer resources.'
-random_paper: 21
+random_paper: 23
 screenshot: https://apis.io/screenshots/delfina/delfina-2026-11-03T130458.png
 security:
 - kind: domain-security

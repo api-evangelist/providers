@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -131,7 +133,7 @@ plans:
 - name: Interpol Plans Pricing
   plan_count: 3
   slug: interpol-plans-pricing
-random_paper: 19
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Interpol Rate Limits
@@ -159,9 +161,9 @@ score:
       mean: 13.3
       score: 0.0
       weight: 0.15
-    base: 23.31
+    base: 23.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.32
+    uncapped: 21.28
   coverage:
     artifact_dirs: 13
     catalog_earned: 43.0
@@ -174,7 +176,7 @@ score:
     access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 50.4
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 66.1
     operational_transparency: 7.1
   jurisdiction:
@@ -197,8 +199,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

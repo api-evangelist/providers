@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,12 +44,12 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.9
-  scored_at: '2026-11-28'
+  score: 33.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: ACMA Agentic Access
+  name: Australian Communications and Media Authority Agentic Access
   operation_count: 22
   slug: acma-agentic-access
   summary_line: 22 operations
@@ -60,36 +62,116 @@ apis:
   baseurl_source: declared
   description: Spectrum licence access areas.
   name: ACMA Access areas API
+  phrasing_intents:
+  - id: showAccessAreaSearchXML
+    intent: Look up an access area by code (XML)
+    question: What does the Australian Capital Territory access area cover?
+  - id: showAccessAreaSearchJSON
+    intent: Look up an access area by code (JSON)
+    question: What is the JSON record for a given access area code?
+  phrasing_ops: 2
   slug: acma-access-areas-api
 - baseURL: https://api.acma.gov.au/SpectrumLicensingAPIOuterService/OuterService.svc
   baseurl_source: declared
   description: The ACMA antenna register.
   name: ACMA Antennas API
+  phrasing_intents:
+  - id: antennaSearchXML
+    intent: Search the antenna register (XML)
+    question: Which antennas are licensed for a given call sign?
+  - id: antennaSearchJSON
+    intent: Search the antenna register (JSON)
+    question: Can I get the antenna register search as JSON?
+  phrasing_ops: 2
   slug: acma-antennas-api
 - baseURL: https://api.acma.gov.au/SpectrumLicensingAPIOuterService/OuterService.svc
   baseurl_source: declared
   description: Licensees - the people and organisations that hold licences.
   name: ACMA Clients API
+  phrasing_intents:
+  - id: clientSearchXML
+    intent: Search licensees by text (XML)
+    question: How do I find radio licensees whose name contains a word?
+  - id: clientSearchJSON
+    intent: Search licensees by text (JSON)
+    question: Can I get licensee search results as JSON?
+  phrasing_ops: 2
   slug: acma-clients-api
 - baseURL: https://api.acma.gov.au/SpectrumLicensingAPIOuterService/OuterService.svc
   baseurl_source: declared
   description: Licence types and the categories beneath them.
   name: ACMA Licence categories API
+  phrasing_intents:
+  - id: spectrumLicencesCategoryListXML
+    intent: List licence categories as XML
+    question: What licence categories exist for a given licence type?
+  - id: spectrumLicencesCategoryListJSON
+    intent: List licence categories as JSON
+    question: Which licence categories are available for a licence type?
+  - id: spectrumLicenceListXML
+    intent: List licences in a category as XML
+    question: Which licences are in a given category?
+  - id: spectrumLicenceListJSON
+    intent: List licences in a category as JSON
+    question: What licences belong to a category?
+  phrasing_ops: 4
   slug: acma-licence-categories-api
 - baseURL: https://api.acma.gov.au/SpectrumLicensingAPIOuterService/OuterService.svc
   baseurl_source: declared
   description: Radiocommunications and 400 MHz band spectrum licence records.
   name: ACMA Licences API
+  phrasing_intents:
+  - id: licenceSearchXML
+    intent: Search radiocommunications licences (XML)
+    question: How do I search the radiocommunications licences register by licence number?
+  - id: licenceSearchJSON
+    intent: Search radiocommunications licences (JSON)
+    question: Can I get licence search results as JSON?
+  - id: spectrumLicence400MHzRegisterSearchXML
+    intent: Search the 400 MHz spectrum licence register (XML)
+    question: How do I look up a 400 MHz spectrum licence by licence number?
+  - id: spectrumLicence400MHzRegisterSearchJSON
+    intent: Search the 400 MHz spectrum licence register (JSON)
+    question: Can I get the 400 MHz spectrum licence details as JSON?
+  phrasing_ops: 4
   slug: acma-licences-api
 - baseURL: https://api.acma.gov.au/SpectrumLicensingAPIOuterService/OuterService.svc
   baseurl_source: declared
   description: Device registrations and frequency assignments.
   name: ACMA Registrations API
+  phrasing_intents:
+  - id: registrationSearchXML
+    intent: Search device registrations and assignments
+    question: Which radio licences and device registrations have been issued in Australia?
+  - id: registrationSearchJSON
+    intent: Search device registrations and assignments (JSON)
+    question: Can I get device registrations as JSON instead of XML?
+  - id: assignmentRangeXML
+    intent: Search assignments by postcode and frequency (XML)
+    question: How do I find all spectrum assignments in a postcode range as XML?
+  - id: assignmentRangeJSON
+    intent: Search assignments by postcode and frequency (JSON)
+    question: Can I get assignments in a postcode and frequency range as JSON?
+  phrasing_ops: 4
   slug: acma-registrations-api
 - baseURL: https://api.acma.gov.au/SpectrumLicensingAPIOuterService/OuterService.svc
   baseurl_source: declared
   description: Transmitter sites, including proximity search by latitude/longitude.
   name: ACMA Sites API
+  phrasing_intents:
+  - id: siteSearchXML
+    intent: Search transmitter sites as XML
+    question: Which radio transmitter sites are licensed for a given call sign?
+  - id: siteSearchJSON
+    intent: Search transmitter sites as JSON
+    question: Can I get transmitter site results back as JSON?
+  - id: spectrumLicenceSiteSearchByLocationXML
+    intent: Find sites near a latitude and longitude (XML)
+    question: Which transmitter sites are closest to a given latitude and longitude?
+  - id: spectrumLicenceSiteSearchByLocationJSON
+    intent: Find sites near a latitude and longitude (JSON)
+    question: Can I get the sites closest to a GPS coordinate as JSON?
+  phrasing_ops: 4
   slug: acma-sites-api
 arazzos:
 - description: Resolve an Australian organisation to its ACMA client number, list every radiocommunications licence it holds, pull the registered devices on a licence and resolve the transmitter site those devices s
@@ -98,12 +180,46 @@ arazzos:
 - description: From a latitude/longitude, find the nearest licensed transmitter sites, pull the frequency assignments in a band and postcode range around them, and attribute an assignment back to its licensee.
   name: ACMA — spectrum survey by location
   slug: acma-spectrum-survey-by-location
-artifact_total: 35
+artifact_total: 47
 collections:
 - collection_type: open
   name: ACMA Spectrum Licensing API
   slug: open-acma-spectrum-licensing
 common:
+- group: commercial
+  href: https://artifacts.apis.io/acma/finops/acma-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/acma-finops.yml
+- group: design
+  href: https://artifacts.apis.io/acma/rules/acma-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/acma-rules.yml
+- group: design
+  href: https://artifacts.apis.io/acma/json-ld/acma-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/acma-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/acma/vocabulary/acma-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/acma-vocabulary.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://www.acma.gov.au/radiocomms-licence-data
+- group: other
+  href: https://artifacts.apis.io/acma/hosts/acma-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/acma-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/acma/vendors/acma-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/acma-vendors.yml
 - group: other
   href: https://artifacts.apis.io/acma/capabilities/acma-capability-edges.yml
   title: ''
@@ -212,16 +328,6 @@ common:
   title: ''
   type: Plans
   url: plans/acma-plans.yml
-- group: build
-  href: https://artifacts.apis.io/acma/packages/acma-packages.yml
-  title: ''
-  type: Packages
-  url: packages/acma-packages.yml
-- group: agent
-  href: https://artifacts.apis.io/acma/llms/acma-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/acma-llms.txt
 - group: company
   title: ''
   type: Website
@@ -242,82 +348,131 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/australian-communications-and-media-authority
+coverage:
+  checked: '2026-12-07'
+  detail: All attempted OpenAPI spec URLs on api.acma.gov.au returned 404 and the developer portal at developer.acma.gov.au was unavailable (502), so no spec could be retrieved.
+  evidence:
+  - status: 404
+    url: https://api.acma.gov.au/openapi.json
+  - status: 502
+    url: https://developer.acma.gov.au/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-25'
 description: 'The Australian Communications and Media Authority (ACMA) is the Commonwealth regulator for telecommunications, radiocommunications, broadcasting and online content in Australia. It issues carrier licences and apparatus and spectrum licences, maintains the Register of Radiocommunications Licences, administers the Australian telephone numbering plan through the Numbering System, operates the Do Not Call Register, and polices the Telecommunications Consumer Protections and scam-call rules that bind Telstra, Optus, TPG and every other Australian carrier. Its API posture is that of a regulator: two real programmatic surfaces, both attached to a statutory register rather than to a platform. The ACMA Spectrum Licensing API is fully public and anonymous — a WCF service at api.acma.gov.au exposing 22 REST operations (XML and JSON projections of eleven web methods) plus a SOAP endpoint and a live WSDL, letting anyone query licences, licensees, transmitter sites, device registrations,
   antennas, access areas and the 400 MHz band register, capped at 2,000 records per query. The Do Not Call Register''s Real Time Access washing service is a live, publicly-retrievable ColdFusion SOAP WSDL whose three operations require a paid industry subscription, alongside an SFTP automated washing channel at sftp.donotcall.gov.au. ACMA also runs an Azure API Management developer portal at developer.acma.gov.au that is entirely behind a sign-in wall. Public register and licence bulk data is published as daily file downloads and on data.gov.au rather than as a queryable API. ACMA is a regulator, not an operator, so it sits outside the CAMARA and GSMA Open Gateway commitment layer entirely; no CAMARA reference was found anywhere in its public surface.'
 examples:
 - key_count: 1
-  name: ACMA 400Mhz Register Search
+  name: Australian Communications and Media Authority 400Mhz Register Search
   slug: acma-400mhz-register-search
 - key_count: 1
-  name: ACMA Access Area
+  name: Australian Communications and Media Authority Access Area
   slug: acma-access-area
 - key_count: 1
-  name: ACMA Antenna Search
+  name: Australian Communications and Media Authority Antenna Search
   slug: acma-antenna-search
 - key_count: 1
-  name: ACMA Assignment Range
+  name: Australian Communications and Media Authority Assignment Range
   slug: acma-assignment-range
 - key_count: 1
-  name: ACMA Category List
+  name: Australian Communications and Media Authority Category List
   slug: acma-category-list
 - key_count: 1
-  name: ACMA Client Search
+  name: Australian Communications and Media Authority Client Search
   slug: acma-client-search
 - key_count: 1
-  name: ACMA Licence List
+  name: Australian Communications and Media Authority Licence List
   slug: acma-licence-list
 - key_count: 1
-  name: ACMA Licence Search
+  name: Australian Communications and Media Authority Licence Search
   slug: acma-licence-search
 - key_count: 1
-  name: ACMA Registration Search
+  name: Australian Communications and Media Authority Registration Search
   slug: acma-registration-search
 - key_count: 1
-  name: ACMA Site By Location
+  name: Australian Communications and Media Authority Site By Location
   slug: acma-site-by-location
 - key_count: 1
-  name: ACMA Site Search
+  name: Australian Communications and Media Authority Site Search
   slug: acma-site-search
 finops:
 - has_sources: true
   method: derived
-  name: ACMA Finops
+  name: Australian Communications and Media Authority Finops
   primary_unit: wash credits
   service_category: ''
   slug: acma-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: AccessAreaResponse
+  property_count: 1
+  slug: acma-access-area-response
+- name: AntennaSearchResponse
+  property_count: 1
+  slug: acma-antenna-search-response
+- name: AssignmentRangeResponse
+  property_count: 1
+  slug: acma-assignment-range-response
+- name: CategoryListResponse
+  property_count: 1
+  slug: acma-category-list-response
+- name: ClientSearchResponse
+  property_count: 1
+  slug: acma-client-search-response
+- name: FourHundredMHzSearchResponse
+  property_count: 1
+  slug: acma-four-hundred-mhz-search-response
+- name: LicenceListResponse
+  property_count: 1
+  slug: acma-licence-list-response
+- name: LicenceSearchResponse
+  property_count: 1
+  slug: acma-licence-search-response
+- name: RegistrationSearchResponse
+  property_count: 1
+  slug: acma-registration-search-response
+- name: SiteByLocationResponse
+  property_count: 1
+  slug: acma-site-by-location-response
+- name: SiteSearchResponse
+  property_count: 1
+  slug: acma-site-search-response
+jsonld:
+- class_count: 19
+  name: Acma Context
+  property_count: 96
+  slug: acma-context
 layout: provider
 modified: '2026-07-25'
-name: ACMA
+name: Australian Communications and Media Authority
 nav: Providers
 network: true
-overview: 'ACMA publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Access areas API, Antennas API, Clients API, and 5 more. Tagged areas include Telecommunications, Australia, Regulator, Spectrum, and Broadcasting.
+overview: 'Australian Communications and Media Authority publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including ACMA Access areas API, ACMA Antennas API, ACMA Clients API, and 5 more. Tagged areas include Telecommunications, Australia, Regulator, Spectrum, and Broadcasting.
 
 
-  The ACMA catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Australian Communications and Media Authority catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ACMA''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, pricing, signup flow, and 24 more developer resources.'
+  Australian Communications and Media Authority''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, pricing, signup flow, and 29 more developer resources.'
 plans:
-- name: ACMA Plans
+- name: Australian Communications and Media Authority Plans
   plan_count: 8
   slug: acma-plans
-- name: ACMA Price Estimates
+- name: Australian Communications and Media Authority Price Estimates
   plan_count: 0
   slug: acma-price-estimates
-random_paper: 12
+random_paper: 10
 rate_limits:
 - limit_count: 6
-  name: ACMA Rate Limits
+  name: Australian Communications and Media Authority Rate Limits
   slug: acma-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 106
   extends:
   - spectral:oas
-  name: ACMA API Rules
+  name: Australian Communications and Media Authority API Rules
   rule_count: 65
   severity_counts:
     error: 62
@@ -327,7 +482,7 @@ rules:
   slug: acma-rules
 score:
   band: developing
-  composite: 49.2
+  composite: 54.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -336,24 +491,24 @@ score:
       mean: 13.3
       score: 26.5
       weight: 0.15
-    base: 47.2
+    base: 52.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.18
+    uncapped: 54.11
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 68.5
+    artifact_dirs: 39
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 46.5
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.9
   facets:
     access_clarity: 59.6
-    contract_governance: 18.2
-    contract_quality: 57.7
-    developer_ergonomics: 35.1
+    contract_governance: 22.0
+    contract_quality: 72.5
+    developer_ergonomics: 34.3
     discoverability: 73.2
-    operational_transparency: 33.3
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -378,8 +533,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 26.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -388,26 +543,26 @@ score:
 screenshot: https://apis.io/screenshots/acma/acma-2026-08-17T082235.png
 security:
 - kind: authentication
-  name: ACMA Authentication
+  name: Australian Communications and Media Authority Authentication
   slug: acma-authentication
   summary_line: none/soap-body-credentials/ssh-key/session · 5 schemes
 - kind: domain-security
-  name: ACMA Domain Security
+  name: Australian Communications and Media Authority Domain Security
   slug: acma-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: ACMA Vulnerability Disclosure
+  name: Australian Communications and Media Authority Vulnerability Disclosure
   slug: acma-vulnerability-disclosure
   summary_line: Hackerone · contact published
 skill_count: 4
 skills:
-- name: Browse the spectrum licence register by category
+- name: browse-the-spectrum-licence-register-by-category
   slug: acma-browse-the-spectrum-licence-register
-- name: Find every radiocommunications licence held by an organisation
+- name: find-every-radiocommunications-licence-held-by-an-organisation
   slug: acma-find-licences-for-an-organisation
-- name: Survey licensed spectrum near a location
+- name: survey-licensed-spectrum-near-a-location
   slug: acma-survey-spectrum-near-a-location
-- name: Wash a contact list against the Do Not Call Register
+- name: wash-a-contact-list-against-the-do-not-call-register
   slug: acma-wash-numbers-do-not-call-register
 slug: acma
 tags:

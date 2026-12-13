@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
+  score: 5.7
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -153,6 +155,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/meltano-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/meltano/agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/meltano/hub
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/meltano/files-melty-ai
 created: '2026-07-17'
 description: Meltano is an open-source, declarative, code-first data integration engine (ELT+) built on the open Singer standard. It lets data teams extract, load, transform, and test data across 600+ pre-built connectors sourced from Meltano Hub, managing entire pipelines as version-controlled code through the meltano CLI and a declarative meltano.yml project file. Meltano integrates with dbt for transformation and Elementary for data validation, and offers the Meltano Singer SDK for building custom taps and targets. It originated as a GitLab project and is backed by GV. Meltano exposes no public REST/HTTP API; it is a CLI-first DataOps platform.
 image: https://meltano.com/meltano-logo.svg
@@ -164,11 +178,11 @@ network: true
 overview: 'Meltano is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise, Data Integration, ELT, and Data Pipeline.
 
 
-  Meltano''s developer surface includes documentation, getting-started guide, engineering blog, pricing, support, CLI, changelog, and 17 more developer resources.'
+  Meltano''s developer surface includes documentation, getting-started guide, engineering blog, pricing, support, CLI, changelog, and 20 more developer resources.'
 random_paper: 24
 score:
   band: thin
-  composite: 26.7
+  composite: 28.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -177,9 +191,9 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 27.11
+    base: 28.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.75
+    uncapped: 28.23
   coverage:
     artifact_dirs: 17
     catalog_earned: 27.0
@@ -187,12 +201,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.5
   facets:
     access_clarity: 40.4
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 52.4
+    developer_ergonomics: 59.8
     discoverability: 55.4
     operational_transparency: 19.0
   previous_composite: 26.7
@@ -204,8 +218,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

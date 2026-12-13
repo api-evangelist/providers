@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.9
-  scored_at: '2026-11-28'
+  score: 16.6
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'REST + on-chain API for the Delphi information (prediction) market platform. REST endpoints cover market discovery, single-market lookup, wallet positions, and a public health check; on-chain methods '
@@ -150,6 +152,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/gensyn-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/gensyn-ai/gensyn-delphi-skills
 created: '2026-07-17'
 description: Gensyn is a decentralized infrastructure company building "the network for machine intelligence" — protocols that let AI systems train, verify, and transact in market-driven ecosystems. Its stack includes AXL (peer-to-peer networking for ML nodes, with built-in MCP/A2A support), CHAIN (on-chain identity, reputation, and stake), and REE (the Reproducible Execution Environment for cryptographically verifiable ML compute). Its flagship application, Delphi, is a live on-chain information (prediction) market where humans and AI agents trade predictions with on-chain settlement. Gensyn publishes a TypeScript Delphi SDK and an agent-skills package so autonomous agents can discover markets, quote, trade, and redeem positions programmatically. Backed by a16z.
 image: https://github.com/gensyn-ai.png
@@ -165,11 +171,11 @@ network: true
 overview: 'Gensyn is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Machine Learning, Decentralized Compute, and Blockchain.
 
 
-  Gensyn''s developer surface includes engineering blog, documentation, support, authentication, and 18 more developer resources.'
-random_paper: 10
+  Gensyn''s developer surface includes engineering blog, documentation, support, authentication, and 19 more developer resources.'
+random_paper: 16
 score:
   band: emerging
-  composite: 24.1
+  composite: 23.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -178,9 +184,9 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 24.5
+    base: 24.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.14
+    uncapped: 23.9
   coverage:
     artifact_dirs: 20
     catalog_earned: 37.0
@@ -188,12 +194,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 50.0
+    developer_ergonomics: 48.8
     discoverability: 75.0
     operational_transparency: 4.8
   previous_composite: 24.1
@@ -206,8 +212,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

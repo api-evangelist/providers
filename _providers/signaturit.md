@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.3
-  scored_at: '2026-11-28'
+  score: 21.5
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -152,6 +154,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/signaturit-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/signaturit/signaturit-integration
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -169,7 +175,7 @@ network: true
 overview: 'Signaturit Group, a Namirial Company is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Digital Transactions, E-Signature, Identity Verification, and E-Government.
 
 
-  Signaturit Group, a Namirial Company''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, and 18 more developer resources.'
+  Signaturit Group, a Namirial Company''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, and 19 more developer resources.'
 plans:
 - name: Signaturit Group, a Namirial Company Plans Pricing
   plan_count: 4
@@ -177,7 +183,7 @@ plans:
 random_paper: 6
 score:
   band: thin
-  composite: 30.5
+  composite: 31.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -186,9 +192,9 @@ score:
       mean: 13.3
       score: 13.7
       weight: 0.15
-    base: 30.45
+    base: 31.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.51
+    uncapped: 31.55
   coverage:
     artifact_dirs: 15
     catalog_earned: 37.0
@@ -196,12 +202,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 70.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 42.9
+    developer_ergonomics: 48.1
     discoverability: 53.6
     operational_transparency: 19.0
   needs_work:
@@ -219,8 +225,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 13.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

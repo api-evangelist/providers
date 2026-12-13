@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.0
-  scored_at: '2026-11-28'
+  score: 55.5
+  scored_at: '2026-12-12'
 api_count: 4
 apis:
 - description: First-party hosted Model Context Protocol server exposing AstrologyAPI's calculation engine to LLM agents and IDEs. The provider advertises 109 tools spanning Vedic and Western astrology, configured w
@@ -56,36 +58,158 @@ apis:
   baseurl_source: declared
   description: The Astrocartography API from Astrology API — 3 operation(s) for astrocartography.
   name: Astrology API Astrocartography API
+  phrasing_intents:
+  - id: acg_location_category
+    intent: Map a life theme to its planets
+    question: Which places on Earth amplify my career or money themes?
+  - id: acg_planetary_line_category_planet
+    intent: Get one planet's angle line
+    question: Where on Earth is a specific planet on its Midheaven line?
+  - id: acg_travel
+    intent: Get all astrocartography lines for a map
+    question: How do I draw a full astrocartography map with every planet's lines?
+  phrasing_ops: 3
   slug: astrology-api-astrocartography-api
 - baseURL: https://vision.astrologyapi.com/face-reading
   baseurl_source: contract
   description: The Face Reading API from Astrology API — 24 operation(s) for face reading.
   name: Astrology API Face Reading API
+  phrasing_intents:
+  - id: career
+    intent: Read the career aspect of a face
+    question: What does face reading say about a person's career path?
+  - id: challenges
+    intent: Read the challenges aspect of a face
+    question: What challenges does face reading reveal about a person?
+  - id: cheeks_and_cheekbones
+    intent: Read the cheeks and cheekbones aspect of a face
+    question: What do the cheeks and cheekbones say about a person's face?
+  - id: chin_and_jaw
+    intent: Read the chin and jaw aspect of a face
+    question: What does the chin and jaw shape reveal about a person?
+  - id: ears
+    intent: Read the ears aspect of a face
+    question: What does face reading say about a person's ears?
+  - id: eyes
+    intent: Read the eyes aspect of a face
+    question: What do the eyes reveal about a person's face?
+  - id: face_outline
+    intent: Read the face outline aspect of a face
+    question: What does the face outline shape say about a person?
+  - id: facial_hair
+    intent: Read the facial hair aspect of a face
+    question: What does facial hair shape reveal about a person?
+  phrasing_ops: 24
   slug: astrology-api-face-reading-api
 - baseURL: https://json.astrologyapi.com/v1
   baseurl_source: declared
   description: The Human Design API from Astrology API — 5 operation(s) for human design.
   name: Astrology API Human Design API
+  phrasing_intents:
+  - id: human_design
+    intent: Build a Human Design bodygraph from birth data
+    question: How do I generate a full Human Design bodygraph from a birth date and time?
+  - id: human_design_analysis
+    intent: Summarize a Human Design chart in plain blocks
+    question: Can I get a concise summary of a Human Design chart in plain blocks?
+  - id: human_design_chart_data
+    intent: Get detailed Human Design chart data
+    question: Can I get the computed chart data behind a Human Design chart?
+  - id: human_design_chart_interpretation
+    intent: Interpret a Human Design chart
+    question: What does a Human Design chart interpretation say about a person?
+  - id: human_design_traits_interpretation
+    intent: Interpret Human Design traits
+    question: What do the individual traits in a Human Design chart mean?
+  phrasing_ops: 5
   slug: astrology-api-human-design-api
 - baseURL: https://json.astrologyapi.com/v1
   baseurl_source: declared
   description: The Palm Reading API from Astrology API — 18 operation(s) for palm reading.
   name: Astrology API Palm Reading API
+  phrasing_intents:
+  - id: palm_scanner_basic_palmistry_basic_post
+    intent: Get a basic palm reading from an image
+    question: How do I get a quick palm reading from a photo URL?
+  - id: palm_scanner_palmistry_get_palm_id_post
+    intent: Save a professional palm reading
+    question: How do I save a palm reading so I can analyze its lines later?
+  - id: get_hand_type_palmistry_hand_type_post
+    intent: Get the hand type for a palm reading
+    question: What hand type does a palm reading have?
+  - id: get_fingers_palmistry_fingers_post
+    intent: Analyze the fingers of a palm reading
+    question: What do the finger lines on a palm say about a person?
+  - id: get_major_lines_palmistry_major_lines_post
+    intent: Analyze the major lines of a palm reading
+    question: What do the major lines on a palm reveal?
+  - id: get_mounts_palmistry_mounts_post
+    intent: Analyze the mounts of a palm reading
+    question: Which mounts are strong or weak on a palm?
+  - id: get_special_features_palmistry_special_features_post
+    intent: Analyze special features of a palm reading
+    question: What special features like birthmarks or lines does a palm have?
+  - id: get_minor_lines_palmistry_minor_lines_post
+    intent: Analyze the minor lines of a palm reading
+    question: What do the minor lines on a palm say?
+  phrasing_ops: 19
   slug: astrology-api-palm-reading-api
 - baseURL: https://json.astrologyapi.com/v1
   baseurl_source: declared
   description: The Palmistry Service API API from Astrology API — 1 operation(s) for palmistry service api.
   name: Astrology API Palmistry Service API
+  phrasing_intents:
+  - id: read_root__get
+    intent: Read the palmistry service root
+    question: What does the palmistry service return at its root?
+  phrasing_ops: 1
   slug: astrology-api-palmistry-service-api-api
 - baseURL: https://pdf.astrologyapi.com/v1
   baseurl_source: contract
   description: The PDF Reports API from Astrology API — 12 operation(s) for pdf reports.
   name: Astrology API PDF Reports API
+  phrasing_intents:
+  - id: basic_gemstone_report_pdf
+    intent: Generate a gemstone report PDF
+    question: How do I generate a gemstone compatibility report as a white-labeled PDF?
+  - id: basic_horoscope_pdf
+    intent: Generate a basic horoscope PDF
+    question: How do I turn my horoscope into a white-labeled PDF for a client?
+  - id: life_forecast_report_tropical
+    intent: Generate a life forecast report PDF
+    question: How do I generate a life forecast report for a client?
+  - id: match_making_pdf
+    intent: Generate a match-making PDF report
+    question: How do I generate a match-making compatibility PDF from two birth charts?
+  - id: mini_horoscope_pdf
+    intent: Generate a mini Kundli PDF
+    question: Can I generate a compact astrology summary PDF for a short reading?
+  - id: natal_horoscope_report_tropical
+    intent: Generate a natal chart PDF report
+    question: How do I generate a natal chart report for a client?
+  - id: pro_horoscope_pdf
+    intent: Generate a professional horoscope PDF
+    question: Can I generate a professional horoscope PDF without the client's name?
+  - id: pro_numerology_report
+    intent: Generate a pro numerology report PDF
+    question: How do I generate a professional numerology report as a white-labeled PDF?
+  phrasing_ops: 12
   slug: astrology-api-pdf-reports-api
 - baseURL: https://json.astrologyapi.com/v1
   baseurl_source: declared
   description: The Prediction API from Astrology API — 3 operation(s) for prediction.
   name: Astrology API Prediction API
+  phrasing_intents:
+  - id: predict_base64_predict_post
+    intent: Predict a palm reading from a base64 image
+    question: Can I send a palm image as base64 and get a palm reading?
+  - id: api_predict_url_api_predict_post
+    intent: Get a palm reading for an image URL
+    question: Can I send a palm photo link and get a reading?
+  - id: api_processed_palm_palmistry_get_palm_image_post
+    intent: Get a processed palm image
+    question: Can I retrieve a palm image I already processed?
+  phrasing_ops: 3
   slug: astrology-api-prediction-api
 - baseURL: https://json.astrologyapi.com/v1
   baseurl_source: declared
@@ -101,26 +225,60 @@ apis:
   baseurl_source: declared
   description: The Compatibility API from Astrology API — 4 operation(s) for compatibility.
   name: Astrology API Compatibility API
+  phrasing_intents:
+  - id: get_compatibility_id_palmistry_get_compatibility_id_post
+    intent: Get a compatibility id from two palms
+    question: How do I get a compatibility id from two people's palm images?
+  - id: get_compatibility_connection_palmistry_compatibility_connection_post
+    intent: Get connection scores for a compatibility id
+    question: How well do two people connect emotionally and communicate?
+  - id: get_compatibility_life_palmistry_compatibility_life_post
+    intent: Get life compatibility and marriage potential
+    question: Will two people stay together long-term and share life goals?
+  - id: get_compatibility_guidance_palmistry_compatibility_guidance_post
+    intent: Get compatibility advice and strengths
+    question: What are the strengths and growth areas of a relationship?
+  phrasing_ops: 4
   slug: astrology-api-compatibility-api
 - baseURL: https://mcp.astrologyapi.com/mcp
   baseurl_source: declared
   description: The Compatibility Report API from Astrology API — 1 operation(s) for compatibility report.
   name: Astrology API Compatibility Report API
+  phrasing_intents:
+  - id: get_compatibility_report_endpoint_palmistry_compatibility_report_post
+    intent: Get a couple's compatibility report
+    question: How do I get a compatibility report for two people from their palm readings?
+  phrasing_ops: 1
   slug: astrology-api-compatibility-report-api
 - baseURL: https://mcp.astrologyapi.com/mcp
   baseurl_source: declared
   description: The Palm Query API from Astrology API — 1 operation(s) for palm query.
   name: Astrology API Palm Query API
+  phrasing_intents:
+  - id: palm_query_palmistry_palm_query_post
+    intent: Answer a life question from a palm
+    question: Can my palm tell me whether I'll get a promotion this year?
+  phrasing_ops: 1
   slug: astrology-api-palm-query-api
 - baseURL: https://mcp.astrologyapi.com/mcp
   baseurl_source: declared
   description: The Palm Report API from Astrology API — 1 operation(s) for palm report.
   name: Astrology API Palm Report API
+  phrasing_intents:
+  - id: get_palm_report_endpoint_palmistry_palm_report_post
+    intent: Request a palm reading report
+    question: How do I get a full palm reading report as a PDF?
+  phrasing_ops: 1
   slug: astrology-api-palm-report-api
 - baseURL: https://mcp.astrologyapi.com/mcp
   baseurl_source: declared
   description: The Report Status API from Astrology API — 1 operation(s) for report status.
   name: Astrology API Report Status API
+  phrasing_intents:
+  - id: get_report_status_endpoint_palmistry_report_status_post
+    intent: Check a palmistry report's status
+    question: Has my palmistry report been generated yet?
+  phrasing_ops: 1
   slug: astrology-api-report-status-api
 artifact_total: 43
 asyncapis:
@@ -407,7 +565,7 @@ plans:
 - name: Astrology API Plans Pricing
   plan_count: 11
   slug: astrology-api-plans-pricing
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Astrology API Rate Limits
@@ -432,7 +590,7 @@ scopes:
   summary_line: 1 scope
 score:
   band: strong
-  composite: 66.1
+  composite: 66.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -447,9 +605,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.02
+    base: 62.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.08
+    uncapped: 65.97
   coverage:
     artifact_dirs: 40
     catalog_earned: 59.5
@@ -457,12 +615,12 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 55.4
-    developer_ergonomics: 78.0
+    contract_quality: 56.4
+    developer_ergonomics: 76.2
     discoverability: 80.0
     operational_transparency: 42.9
   needs_work:
@@ -475,10 +633,10 @@ score:
   provenance:
     conformance: first-party
     contracts:
-      callable: 33.3
+      callable: 42.9
       derived: 0
-      marker_coverage: 44.4
-      total: 18
+      marker_coverage: 57.1
+      total: 14
     mcp: first-party
     skills: derived
   regulatory:
@@ -487,8 +645,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

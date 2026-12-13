@@ -36,6 +36,11 @@ apis:
   slug: exitvaluecalculator-com-mcp-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/exitvaluecalculator-com/capabilities/exitvaluecalculator-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/exitvaluecalculator-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/exitvaluecalculator-com/agentic-access/exitvaluecalculator-com-agentic-access.yml
   title: ''
@@ -145,8 +150,8 @@ overview: 'Exit Value Calculator publishes 1 API contract, indexed on the [APIs.
   The Exit Value Calculator catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Exit Value Calculator''s developer surface includes authentication and 18 more developer resources.'
-random_paper: 21
+  Exit Value Calculator''s developer surface includes authentication and 19 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 90

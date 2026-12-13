@@ -16,6 +16,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -30,6 +31,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,7 +41,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - baseURL: https://customer-api.debitura.com
@@ -109,7 +111,7 @@ overview: 'Debitura publishes 3 API contracts indexed on the [APIs.io](https://a
 
 
   Debitura''s developer surface includes pricing, documentation, engineering blog, and 2 more developer resources.'
-random_paper: 16
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -124,8 +126,8 @@ rules:
     warn: 17
   slug: debitura-rules
 score:
-  band: emerging
-  composite: 25.8
+  band: thin
+  composite: 26.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -140,9 +142,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 28.34
+    base: 29.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.82
+    uncapped: 26.76
   coverage:
     artifact_dirs: 11
     catalog_earned: 42.5
@@ -154,8 +156,8 @@ score:
   facets:
     access_clarity: 8.5
     contract_governance: 13.6
-    contract_quality: 57.2
-    developer_ergonomics: 11.9
+    contract_quality: 61.2
+    developer_ergonomics: 11.6
     discoverability: 83.3
     operational_transparency: 0.0
   needs_work:
@@ -164,12 +166,12 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 25.8
+  previous_composite: 26.8
   provenance:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 66.7
       total: 3
     mcp: first-party
   regulatory:
@@ -178,8 +180,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

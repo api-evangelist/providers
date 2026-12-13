@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 64.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -72,6 +74,11 @@ apis:
   slug: annsa-ai-service-api
 artifact_total: 26
 common:
+- group: other
+  href: https://artifacts.apis.io/annsa-ai/capabilities/annsa-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/annsa-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/annsa-ai/agentic-access/annsa-ai-agentic-access.yml
   title: ''
@@ -282,6 +289,18 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/annsa-ai-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/annsa-ai/business-of-agents
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/annsa-ai/annsa-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://annsa.ai/.well-known/agent-skills/index.json
 created: '2026-11-01'
 description: Annsa is project and customer management for agent teams. Choose what to build from your customers, direct every agent from one plan and learn as you go. Based in Sydney, Australia, Annsa provides a source of direction for agent teams, offering features such as roadmaps, feedback integration, and AI-powered decision tools. It enables teams to prioritize work, share insights, and automate workflows across multiple platforms.
 finops:
@@ -338,12 +357,12 @@ overview: 'Annsa publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Annsa catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Annsa''s developer surface includes changelog, authentication, signup flow, documentation, API reference, getting-started guide, support, and 38 more developer resources.'
+  Annsa''s developer surface includes changelog, authentication, signup flow, documentation, API reference, getting-started guide, support, and 42 more developer resources.'
 plans:
 - name: Annsa Plans Pricing
   plan_count: 3
   slug: annsa-ai-plans-pricing
-random_paper: 22
+random_paper: 20
 rate_limits:
 - limit_count: 2
   name: Annsa Rate Limits
@@ -368,7 +387,7 @@ scopes:
   summary_line: 2 scopes
 score:
   band: exemplar
-  composite: 73.7
+  composite: 71.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -383,22 +402,22 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 68.29
+    base: 65.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.69
+    uncapped: 71.25
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 40
     catalog_earned: 85.8
     catalog_earned_first_party: 20.0
     catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -2.4
   facets:
-    access_clarity: 78.7
+    access_clarity: 68.1
     contract_governance: 35.6
     contract_quality: 75.3
-    developer_ergonomics: 70.7
+    developer_ergonomics: 69.1
     discoverability: 85.0
     operational_transparency: 52.4
   jurisdiction:
@@ -414,7 +433,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 72.4
+  previous_composite: 73.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -431,12 +450,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 27.8
+screenshot: https://apis.io/screenshots/annsa-ai/annsa-ai-2026-12-08T192302.png
 security:
 - kind: authentication
   name: Annsa Authentication

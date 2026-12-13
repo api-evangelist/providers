@@ -20,15 +20,16 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: near-conformant
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
@@ -38,16 +39,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
-    unattended_agent_grants: na
-    well_known_catalog: false
+    unattended_agent_grants: served
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 48.2
-  scored_at: '2026-11-28'
+  score: 63.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 0
@@ -314,9 +316,6 @@ apis:
   description: The Returns API from Sendcloud — 6 operation(s) for returns.
   name: Sendcloud Returns API
   phrasing_intents:
-  - id: sc-public-v3-scp-post-validate_address
-    intent: Validate a shipping address
-    question: Can I check that a shipping address is valid before I create a label?
   - id: sc-public-v3-scp-post-returns_create_new_return
     intent: Create a return
     question: How do I create a standalone return for a customer?
@@ -335,6 +334,9 @@ apis:
   - id: sc-public-v3-scp-post-returns_create_new_return_synchronously
     intent: Create a return and wait for the carrier
     question: How do I create a return and get the carrier's response immediately?
+  - id: sc-public-v3-scp-post-validate_address
+    intent: Validate a shipping address
+    question: Can I check that a shipping address is valid before I create a label?
   phrasing_ops: 7
   slug: sendcloud-returns-api
 - baseURL: https://panel.sendcloud.sc/api/v3
@@ -371,6 +373,15 @@ apis:
   description: Shipments API
   name: Sendcloud Shipments API
   phrasing_intents:
+  - id: sc-public-v2-orders-get-retrieve_a_list_of_shipments
+    intent: List orders imported from a shop integration
+    question: Which orders were imported from one of my webshop integrations?
+  - id: sc-public-v2-orders-post-create_a_list_of_shipments
+    intent: Push orders into a shop integration
+    question: How do I insert orders from my shop system into an API integration?
+  - id: sc-public-v2-orders-post-delete_a_shipment
+    intent: Delete an order from a shop integration
+    question: How do I remove an order from Sendcloud after it was cancelled in my shop?
   - id: sc-public-v3-scp-post-announce_shipment
     intent: Create and announce a shipment synchronously
     question: How do I create a shipment and get the label in the same response?
@@ -386,15 +397,6 @@ apis:
   - id: sc-public-v3-scp-post-create_shipment_with_rules
     intent: Announce a shipment with shipping rules, asynchronously
     question: Can shipping rules and defaults be applied to a shipment announced in the background?
-  - id: sc-public-v3-scp-post-validate_address
-    intent: Validate a shipping address
-    question: Can I check that a shipping address is valid before I create a label?
-  - id: sc-public-v3-scp-get-shipment_by_id
-    intent: Get a shipment
-    question: How do I look up one shipment by its ID?
-  - id: sc-public-v3-scp-post-cancel_shipment
-    intent: Cancel an announced shipment
-    question: Can I cancel a shipment that's already been announced to the carrier?
   phrasing_ops: 12
   slug: sendcloud-shipments-api
 - baseURL: https://panel.sendcloud.sc/api/v3
@@ -512,7 +514,11 @@ arazzos:
 - description: Validate a return payload, create the return, then retrieve its full detail.
   name: Sendcloud Validate and Create a Return
   slug: sendcloud-validate-create-return-workflow
-artifact_total: 155
+artifact_total: 160
+asyncapis:
+- description: ''
+  name: Sendcloud Webhooks
+  slug: sendcloud-webhooks
 collections:
 - collection_type: postman
   name: Shipments
@@ -707,6 +713,114 @@ collections:
   name: Webhooks
   slug: open-sendcloud-v3-webhooks
 common:
+- group: design
+  href: https://artifacts.apis.io/sendcloud/rules/sendcloud-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sendcloud-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sendcloud/rules/sendcloud-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sendcloud-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/sendcloud/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/sendcloud/asyncapi/sendcloud-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/sendcloud-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/sendcloud/data-model/sendcloud-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/sendcloud-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/sendcloud/conventions/sendcloud-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/sendcloud-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.sendcloud.com/
+- group: design
+  href: https://artifacts.apis.io/sendcloud/errors/sendcloud-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/sendcloud-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/sendcloud/conformance/sendcloud-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/sendcloud-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/sendcloud/overlays/sendcloud-address-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/sendcloud-address-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/sendcloud/llms/sendcloud-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/sendcloud-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/sendcloud/mcp/sendcloud-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/sendcloud-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/sendcloud/well-known/sendcloud-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/sendcloud-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/sendcloud/hosts/sendcloud-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/sendcloud-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/sendcloud/integrations/sendcloud-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/sendcloud-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/sendcloud/vendors/sendcloud-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/sendcloud-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/sendcloud/packages/sendcloud-packages.yml
+  title: ''
+  type: Packages
+  url: packages/sendcloud-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.sendcloud.com/terms-conditions/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.sendcloud.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.sendcloud.com/security/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.sendcloud.com/privacy-policy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.sendcloud.com/press/
+- group: start
+  title: ''
+  type: Login
+  url: https://account.sendcloud.com/login/
 - group: other
   href: https://artifacts.apis.io/sendcloud/capabilities/sendcloud-capability-edges.yml
   title: ''
@@ -1036,10 +1150,10 @@ network: true
 overview: 'Sendcloud publishes 20 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Address API, Analytics API, Broadcast API, and 23 more. Tagged areas include Shipping, Logistics, E-Commerce, Carrier, and Labels.
 
 
-  The Sendcloud catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Sendcloud catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Sendcloud''s developer surface includes authentication, documentation, API reference, getting-started guide, changelog, pricing, engineering blog, and 43 more developer resources.'
+  Sendcloud''s developer surface includes authentication, documentation, API reference, getting-started guide, changelog, pricing, engineering blog, and 66 more developer resources.'
 plans:
 - name: Sendcloud Plans Pricing
   plan_count: 6
@@ -1047,7 +1161,7 @@ plans:
 - name: Sendcloud Price Estimates
   plan_count: 0
   slug: sendcloud-price-estimates
-random_paper: 25
+random_paper: 9
 rate_limits:
 - limit_count: 3
   name: Sendcloud Rate Limits
@@ -1083,14 +1197,14 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: exemplar
-  composite: 67.9
+  composite: 82.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.07
+      contribution: 2.82
       facet: regulatory
       mean: 20.4
-      score: 27.5
+      score: 39.2
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -1098,24 +1212,24 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 61.4
+    base: 74.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.87
+    uncapped: 82.32
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 44
     catalog_earned: 96.0
     catalog_earned_first_party: 24.0
     catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 14.4
   facets:
-    access_clarity: 46.8
-    contract_governance: 27.3
-    contract_quality: 83.1
-    developer_ergonomics: 69.0
-    discoverability: 80.0
-    operational_transparency: 47.6
+    access_clarity: 80.9
+    contract_governance: 31.8
+    contract_quality: 83.5
+    developer_ergonomics: 69.2
+    discoverability: 91.7
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1133,21 +1247,23 @@ score:
   previous_composite: 67.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 96.2
       derived: 0
       marker_coverage: 38.5
       total: 26
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 27.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 39.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 61.1
@@ -1165,6 +1281,16 @@ security:
   name: Sendcloud Trust Center
   slug: sendcloud-trust-center
   summary_line: ISO 27001, GDPR
+skill_count: 4
+skills:
+- name: sendcloud-create-and-announce-shipment
+  slug: sendcloud-create-and-announce-shipment
+- name: sendcloud-create-and-retrieve-parcel
+  slug: sendcloud-create-and-retrieve-parcel
+- name: sendcloud-create-return
+  slug: sendcloud-create-return
+- name: sendcloud-orders-batch-create-and-retrieve
+  slug: sendcloud-orders-batch-create-and-retrieve
 slug: sendcloud
 solutions:
 - description: EUR 33/month - 400 labels/month, 3 integrations, branded tracking.

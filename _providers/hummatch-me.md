@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Partner-facing API over HumMatch's vocal-range and song-matching logic.
@@ -213,11 +215,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.16
+    base: 40.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.09
+    uncapped: 39.07
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
@@ -228,7 +230,7 @@ score:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 68.8
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 75.0
     operational_transparency: 0.0
   previous_composite: 39.1
@@ -241,12 +243,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/hummatch-me/hummatch-me-2026-12-08T215435.png
 security:
 - kind: domain-security
   name: HumMatch Domain Security

@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 64.4
-  scored_at: '2026-11-28'
+  score: 62.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 118
   human_in_the_loop: 6
@@ -56,106 +58,412 @@ apis:
   baseurl_source: declared
   description: Two-step sign-in policy, resets and recovery decisions (enrolment itself is session-bound at /mfa), and the accountant's client list (D122)
   name: LuckPanda Access API
+  phrasing_intents:
+  - id: listAccountantClients
+    intent: List the businesses I belong to as an accountant
+    question: Which businesses is this accountant a member of?
+  - id: pushAccountantTemplates
+    intent: Push bank rules and chart of accounts to client businesses
+    question: How do I push bank rules and dimension sets to my client businesses?
+  - id: listAccountantExports
+    intent: List statutory exports available to my client businesses
+    question: Which statutory exports can each of my client businesses have?
+  - id: createAccountantExport
+    intent: Create a statutory export for a client business
+    question: How do I create a statutory export for a client business?
+  - id: listScreenPreferences
+    intent: List redesigned screens with classic versions
+    question: Which redesigned screens still have a classic version?
+  - id: setScreenPreference
+    intent: Choose the classic or new version of a redesigned screen
+    question: How do I switch a redesigned screen back to its classic version?
+  - id: getSandbox
+    intent: Check whether this business is a sandbox
+    question: Is this business a sandbox?
+  - id: createSandbox
+    intent: Create a sandbox for this business
+    question: How do I create a sandbox for my business?
+  phrasing_ops: 8
   slug: luckpanda-app-access-api
 - baseURL: https://luckpanda.app/api/v1
   baseurl_source: declared
   description: People only (a signed-in session); a key cannot manage keys
   name: LuckPanda API keys API
+  phrasing_intents:
+  - id: listApiKeys
+    intent: List API keys
+    question: Which API keys have I created?
+  - id: createApiKey
+    intent: Create an API key
+    question: How do I generate a new API key for my agent?
+  - id: revokeApiKey
+    intent: Revoke an API key
+    question: How do I immediately disable an API key?
+  phrasing_ops: 3
   slug: luckpanda-app-api-keys-api
 - baseURL: https://luckpanda.app/api/v1
   baseurl_source: declared
   description: The Approvals API from LuckPanda — 1 operation(s) for approvals.
   name: LuckPanda Approvals API
+  phrasing_intents:
+  - id: listApprovals
+    intent: List approvals
+    question: Which proposals are waiting for approval?
+  phrasing_ops: 1
   slug: luckpanda-app-approvals-api
 - baseURL: https://luckpanda.app/api/v1
   baseurl_source: declared
   description: Statement import, the review queue, bank rules, reconciliation, deposits, transfers and registers (Books phase 2)
   name: LuckPanda Banking API
+  phrasing_intents:
+  - id: importBankStatement
+    intent: Import a bank statement for matching
+    question: How do I load a CSV bank statement so it can be matched to transactions?
+  - id: listBankStatements
+    intent: List imported bank statements
+    question: Which bank statements have been imported?
+  - id: listBankLines
+    intent: List unmatched bank lines for review
+    question: What bank lines are waiting in the review queue?
+  - id: reviewBankLines
+    intent: Exclude, restore or unmatch bank lines
+    question: How do I exclude a bank line from matching?
+  - id: createFromBankLine
+    intent: Propose an expense or transfer from a bank line
+    question: Can I turn a bank line into an expense or a receipt?
+  - id: proposeBankMatches
+    intent: Run matching rules on unmatched lines
+    question: How do I run the matcher and rules over unmatched bank lines?
+  - id: acceptBankMatches
+    intent: Accept proposed bank matches
+    question: How do I accept the proposed matches for my bank lines?
+  - id: rejectBankMatches
+    intent: Reject proposed bank matches
+    question: How do I reject a proposed match for a bank line?
+  phrasing_ops: 22
   slug: luckpanda-app-banking-api
 - baseURL: https://luckpanda.app/api/v1
   baseurl_source: declared
   description: Periods, year-end close, tie-outs, exceptions and the audit trail (Books phase 1)
   name: LuckPanda Books API
+  phrasing_intents:
+  - id: listAccounts
+    intent: List the chart of accounts
+    question: What ledger accounts exist in my accounting system?
+  - id: manageAccount
+    intent: Create, rename or archive a ledger account
+    question: How do I create a new ledger account?
+  - id: listJournals
+    intent: List accounting journals
+    question: Which journals have been posted, proposed or reversed?
+  - id: createJournal
+    intent: Post a manual journal
+    question: How do I post a balanced manual journal in one currency?
+  - id: getJournal
+    intent: Get one journal with its lines
+    question: What lines make up a specific journal?
+  - id: reverseJournal
+    intent: Reverse a posted journal
+    question: How do I reverse a journal without deleting the original?
+  - id: decideJournalProposal
+    intent: Accept or reject a proposed journal
+    question: How do I post a journal that is still proposed?
+  - id: getLedgerStatement
+    intent: Get a ledger account's statement
+    question: What is the opening balance, lines and closing balance for an account?
+  phrasing_ops: 76
   slug: luckpanda-app-books-api
 - baseURL: https://luckpanda.app/api/v1
   baseurl_source: declared
   description: Support tickets (D147). The rest of the chatbot module has REST routes whose bodies are its tool inputs in architecture/mcp/chatbot.json.
   name: LuckPanda Chatbot API
+  phrasing_intents:
+  - id: listChatbotTickets
+    intent: List chatbot support tickets
+    question: Which chatbot conversations have been escalated to support tickets?
+  - id: openChatbotTicket
+    intent: Open a support ticket for a chatbot conversation
+    question: How do I escalate a chatbot conversation to a support ticket?
+  - id: updateChatbotTicket
+    intent: Update a chatbot support ticket
+    question: Can I change the category or subject of an existing chatbot ticket?
+  phrasing_ops: 3
   slug: luckpanda-app-chatbot-api
 - baseURL: https://luckpanda.app/api/v1
   baseurl_source: declared
   description: The Connectors API from LuckPanda — 1 operation(s) for connectors.
   name: LuckPanda Connectors API
+  phrasing_intents:
+  - id: beginConnector
+    intent: Start a new connector
+    question: How do I begin a new connector?
+  phrasing_ops: 1
   slug: luckpanda-app-connectors-api
 - baseURL: https://luckpanda.app/api/v1
   baseurl_source: declared
   description: The Context API from LuckPanda — 2 operation(s) for context.
   name: LuckPanda Context API
+  phrasing_intents:
+  - id: getCompanyContext
+    intent: Get the company's business context
+    question: What legal entities does my company have?
+  - id: search
+    intent: Search the company context
+    question: Can I search the company context for a term?
+  phrasing_ops: 2
   slug: luckpanda-app-context-api
 - baseURL: https://luckpanda.app/api/v1
   baseurl_source: declared
   description: The Documents API from LuckPanda — 14 operation(s) for documents.
   name: LuckPanda Documents API
+  phrasing_intents:
+  - id: listDocuments
+    intent: List documents
+    question: Which invoices, quotes or credit notes have been issued to a customer?
+  - id: createDocumentDraft
+    intent: Create a draft document
+    question: How do I start a quote or invoice as a draft?
+  - id: getDocument
+    intent: Get a document
+    question: What lines and totals are on a document?
+  - id: reviseDocument
+    intent: Revise a document
+    question: How do I revise an existing document?
+  - id: listDocumentAttachments
+    intent: List a document's attachments
+    question: Which files are attached to a document?
+  - id: attachDocumentFile
+    intent: Attach a file to a document
+    question: How do I attach a file to a document?
+  - id: downloadDocumentAttachment
+    intent: Download a document attachment
+    question: How do I download an attachment from a document?
+  - id: removeDocumentAttachment
+    intent: Remove an attachment from a document
+    question: How do I remove a file from a document?
+  phrasing_ops: 17
   slug: luckpanda-app-documents-api
 - baseURL: https://luckpanda.app/api/v1
   baseurl_source: declared
   description: The Guest Access Grants API from LuckPanda — 1 operation(s) for guest access grants.
   name: LuckPanda Guest Access Grants API
+  phrasing_intents:
+  - id: grantGuestAccess
+    intent: Grant a guest user access to a room
+    question: How do I let a guest join a room without a full account?
+  phrasing_ops: 1
   slug: luckpanda-app-guest-access-grants-api
 - baseURL: https://luckpanda.app/api/v1
   baseurl_source: declared
   description: One call from your billing code
   name: LuckPanda Invoices API
+  phrasing_intents:
+  - id: createInvoice
+    intent: Create, issue and email an invoice
+    question: How do I send an invoice to a customer and record their payment in one call?
+  phrasing_ops: 1
   slug: luckpanda-app-invoices-api
 - baseURL: https://luckpanda.app/api/v1
   baseurl_source: declared
   description: The Members API from LuckPanda — 1 operation(s) for members.
   name: LuckPanda Members API
+  phrasing_intents:
+  - id: inviteMember
+    intent: Invite a member to the workspace
+    question: How do I invite a new member to the workspace?
+  phrasing_ops: 1
   slug: luckpanda-app-members-api
 - baseURL: https://luckpanda.app/api/v1
   baseurl_source: declared
   description: The Parties API from LuckPanda — 4 operation(s) for parties.
   name: LuckPanda Parties API
+  phrasing_intents:
+  - id: listParties
+    intent: List customers and vendors
+    question: Which customers and vendors are in my account?
+  - id: createParty
+    intent: Create a customer or vendor
+    question: How do I add a new customer to my account?
+  - id: getParty
+    intent: Get a party
+    question: What are the details of one customer or vendor?
+  - id: updateParty
+    intent: Update a party's details
+    question: How do I change a customer's payment terms?
+  - id: upsertPartyByRef
+    intent: Create or update a party by external reference
+    question: How do I create a party if I already have my own customer ID?
+  - id: createEngagement
+    intent: Create an engagement
+    question: How do I create a new engagement?
+  phrasing_ops: 6
   slug: luckpanda-app-parties-api
 - baseURL: https://luckpanda.app/api/v1
   baseurl_source: declared
   description: The Payments API from LuckPanda — 6 operation(s) for payments.
   name: LuckPanda Payments API
+  phrasing_intents:
+  - id: listPaymentReceipts
+    intent: List money received receipts
+    question: Which payments have I recorded as received?
+  - id: recordPaymentReceipt
+    intent: Record a received payment and allocate it to invoices
+    question: How do I record a customer's payment and allocate it to specific invoices?
+  - id: getPaymentReceipt
+    intent: Get a payment receipt
+    question: How do I look up one payment receipt by its ID?
+  - id: reversePaymentReceipt
+    intent: Reverse a payment receipt
+    question: How do I correct a payment receipt I recorded by mistake?
+  - id: recordPayment
+    intent: Record a single-invoice payment (legacy)
+    question: Is there still an older single-invoice payment endpoint?
+  - id: allocatePayment
+    intent: Allocate a payment to invoices
+    question: How do I split a payment across several invoices?
+  - id: listPaymentAccounts
+    intent: List payment accounts
+    question: Which payment accounts do I have?
+  phrasing_ops: 7
   slug: luckpanda-app-payments-api
 - baseURL: https://luckpanda.app/api/v1
   baseurl_source: declared
   description: UK, US federal and Canada (outside Québec) payroll; journal import elsewhere. Never holds or moves money (D109).
   name: LuckPanda Payroll API
+  phrasing_intents:
+  - id: getPayrollSettings
+    intent: Get payroll setup and rule version
+    question: What payroll rules and setup issues does my legal entity have?
+  - id: setPayrollSettings
+    intent: Set payroll rules and setup
+    question: How do I change the rules my payroll uses?
+  - id: getPayrollBilling
+    intent: See employees billed this period
+    question: How many employees am I being billed for this payroll period?
+  - id: listPayrollRules
+    intent: List payroll rule versions and test results
+    question: Which rule versions are available for payroll, and which passed their tests?
+  - id: listPayrollEmployees
+    intent: List employees with masked bank details
+    question: Who are the employees on my payroll?
+  - id: createPayrollEmployee
+    intent: Add an employee to payroll
+    question: How do I add a new employee to payroll?
+  - id: getPayrollEmployee
+    intent: Get one employee's payslips and year-to-date
+    question: What payslips and year-to-date totals does one employee have?
+  - id: managePayrollEmployee
+    intent: Update, terminate or rehire an employee
+    question: How do I terminate an employee from payroll?
+  phrasing_ops: 29
   slug: luckpanda-app-payroll-api
 - baseURL: https://luckpanda.app/api/v1
   baseurl_source: declared
   description: Free allowance and trial, connected apps (OAuth for /mcp), AI policy and kill switch, proposals, change feed, personal keys
   name: LuckPanda Platform API
+  phrasing_intents:
+  - id: getBillingUsage
+    intent: See this month's free allowance usage
+    question: How many sales documents and purchase orders have I used this month?
+  - id: listConnectedApps
+    intent: List apps connected over OAuth
+    question: Which apps have my agent access through OAuth?
+  - id: revokeConnectedApp
+    intent: Disconnect an app by its grant
+    question: How do I revoke an app's access to my agent?
+  - id: getAiPolicy
+    intent: View the AI policy for agents and apps
+    question: Which agents and connected apps are allowed to read or propose?
+  - id: setAgentControl
+    intent: Turn off agent control
+    question: How do I make agents read-only for my business?
+  - id: listProposals
+    intent: List proposals with confidence and source
+    question: What proposals have been made, and how confident are they?
+  - id: submitProposalBatch
+    intent: Propose a batch of tool calls
+    question: How do I send a batch of proposed tool calls at once?
+  - id: getProposalBatch
+    intent: Get a proposal batch by ID
+    question: What did each item in a proposal batch run make?
+  phrasing_ops: 15
   slug: luckpanda-app-platform-api
 - baseURL: https://luckpanda.app/api/v1
   baseurl_source: declared
   description: The Security API from LuckPanda — 1 operation(s) for security.
   name: LuckPanda Security API
+  phrasing_intents:
+  - id: getFieldEncryptionStatus
+    intent: Check field encryption status
+    question: Are identifiers and bank details encrypted at rest?
+  phrasing_ops: 1
   slug: luckpanda-app-security-api
 - baseURL: https://luckpanda.app/api/v1
   baseurl_source: declared
   description: The Tasks API from LuckPanda — 1 operation(s) for tasks.
   name: LuckPanda Tasks API
+  phrasing_intents:
+  - id: createTask
+    intent: Create a task
+    question: How do I add a new task to my to-do list?
+  phrasing_ops: 1
   slug: luckpanda-app-tasks-api
 - baseURL: https://luckpanda.app/api/v1
   baseurl_source: declared
   description: The Teams API from LuckPanda — 1 operation(s) for teams.
   name: LuckPanda Teams API
+  phrasing_intents:
+  - id: createTeam
+    intent: Create a team
+    question: How do I create a new team in Luckpanda Workspace?
+  phrasing_ops: 1
   slug: luckpanda-app-teams-api
 - baseURL: https://luckpanda.app/api/v1
   baseurl_source: declared
   description: The Webhooks API from LuckPanda — 8 operation(s) for webhooks.
   name: LuckPanda Webhooks API
+  phrasing_intents:
+  - id: listWebhookEndpoints
+    intent: List webhook endpoints
+    question: Which webhook endpoints have I set up?
+  - id: createWebhookEndpoint
+    intent: Add a webhook endpoint
+    question: How do I send webhooks to my own URL?
+  - id: getWebhookEndpoint
+    intent: Get a webhook endpoint
+    question: What events and URL does a particular webhook endpoint have?
+  - id: updateWebhookEndpoint
+    intent: Update a webhook endpoint
+    question: Can I change the URL of an existing webhook endpoint?
+  - id: deleteWebhookEndpoint
+    intent: Delete a webhook endpoint
+    question: How do I stop webhooks being sent to a URL?
+  - id: rollWebhookSecret
+    intent: Rotate a webhook endpoint's signing secret
+    question: How do I rotate the signing secret of a webhook endpoint?
+  - id: testWebhookEndpoint
+    intent: Send a test event to a webhook endpoint
+    question: Can I check that my webhook endpoint is receiving events?
+  - id: listWebhookDeliveries
+    intent: List deliveries to a webhook endpoint
+    question: Which events has a webhook endpoint received?
+  phrasing_ops: 11
   slug: luckpanda-app-webhooks-api
 - baseURL: https://luckpanda.app/api/v1
   baseurl_source: declared
   description: The Workspace API from LuckPanda — 2 operation(s) for workspace.
   name: LuckPanda Workspace API
+  phrasing_intents:
+  - id: listLegalEntities
+    intent: List the business's legal entities
+    question: Which legal entities does my business have?
+  - id: createLegalEntity
+    intent: Create a legal entity
+    question: How do I add a new legal entity for my business?
+  - id: updateLegalEntity
+    intent: Update a legal entity
+    question: How do I change the address of an existing legal entity?
+  phrasing_ops: 3
   slug: luckpanda-app-workspace-api
 artifact_total: 45
 common:
@@ -424,7 +732,7 @@ plans:
 - name: LuckPanda Plans Pricing
   plan_count: 10
   slug: luckpanda-app-plans-pricing
-random_paper: 13
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: LuckPanda Rate Limits
@@ -444,7 +752,7 @@ rules:
   slug: luckpanda-app-rules
 score:
   band: strong
-  composite: 61.6
+  composite: 61.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -459,9 +767,9 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 56.98
+    base: 56.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.58
+    uncapped: 61.3
   coverage:
     artifact_dirs: 41
     catalog_earned: 74.8
@@ -469,12 +777,12 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 66.0
-    developer_ergonomics: 58.8
+    developer_ergonomics: 57.4
     discoverability: 76.7
     operational_transparency: 23.8
   needs_work:
@@ -500,8 +808,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -14,10 +14,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-28'
+  score: 3.8
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The EPAM Systems API provides access to platform services and data for enterprise integration and automation.
@@ -85,6 +87,138 @@ common:
   title: ''
   type: Website
   url: https://www.epam.com
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/statgpt-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/ai-applications-development-from-api-to-agents
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/js-ai-applications-development-from-api-to-agents
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/java-ai-applications-development-from-api-to-agents
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/TimeBase-Agent-Plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/ai-dial-core
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/ai-dial-chat
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/dm.ai
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/ai-dial
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/badgerdoc
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/statgpt
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/statgpt-backend
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/statgpt-admin-frontend
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/statgpt-helm
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/ai-dial-admin-frontend
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/ai-dial-quickapps-backend
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/ai-dial-ui-kit
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/ai-dial-admin-deployment-manager-backend
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/ai-dial-deep-research-backend
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/ai-dial-admin-evaluation-framework-backend
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/ai-dial-mind-map-frontend
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/ai-dial-typescript-sdk
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/ai-dial-analytics
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/ai-dial-analytics-enrichment-runner
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/ai-dial-analytics-mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/ai-dial-react-pdf-highlighter
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/ai-dial-react-file-manager
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/statgpt-sdmx-proxy
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/ai-dial-quickapps-frontend
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/sap-gui-automation
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/ai-dial-mcp-gateway
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/ai-dial-keycloak-helpers
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epam/ai-powered-app-development-final-task
 created: '2026-04-19'
 description: EPAM Systems is a major US corporation and Fortune 1000 company. The EPAM Systems API provides programmatic access to its platform services, data, and integrations for enterprise customers and partners.
 finops:
@@ -104,19 +238,19 @@ network: true
 overview: 'EPAM Systems is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Software Engineering and Digital Transformation.
 
 
-  EPAM Systems'' developer surface includes engineering blog and 7 more developer resources.'
+  EPAM Systems'' developer surface includes engineering blog and 40 more developer resources.'
 plans:
 - name: EPAM Systems Plans Pricing
   plan_count: 1
   slug: epam-systems-plans-pricing
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 1
   name: EPAM Systems Rate Limits
   slug: epam-systems-rate-limits
 score:
   band: minimal
-  composite: 7.9
+  composite: 9.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -125,9 +259,9 @@ score:
       mean: 15.1
       score: 0.0
       weight: 0.15
-    base: 10.19
+    base: 11.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.92
+    uncapped: 9.12
   coverage:
     artifact_dirs: 9
     catalog_earned: 36.0
@@ -135,12 +269,12 @@ score:
     catalog_gap: 79.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 4.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 17.9
     discoverability: 57.1
     operational_transparency: 9.5
   previous_composite: 7.9
@@ -151,8 +285,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

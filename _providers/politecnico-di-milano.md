@@ -14,15 +14,16 @@ agent_readiness:
   dimensions:
     agent_card: false
     agent_skills: false
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -39,9 +41,16 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-28'
-api_count: 4
+  score: 28.5
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: Politecnico di Milano Agentic Access
+  operation_count: 6
+  slug: politecnico-di-milano-agentic-access
+  summary_line: 6 operations
+api_count: 7
 apis:
 - description: 'Politecnico di Milano''s membership of IDEM, the Italian academic identity federation run by GARR. The federation aggregate at md.idem.garr.it carries the university''s own IdP entity plus three of its '
   name: IDEM GARR Identity Federation membership
@@ -72,8 +81,57 @@ apis:
   description: The six OAI-PMH 2.0 verbs.
   name: Politecnico di Milano Harvesting API
   slug: politecnico-di-milano-harvesting-api
-artifact_total: 19
+artifact_total: 20
 common:
+- group: agent
+  href: https://artifacts.apis.io/politecnico-di-milano/agentic-access/politecnico-di-milano-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/politecnico-di-milano-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/politecnico-di-milano/rules/politecnico-di-milano-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/politecnico-di-milano-rules.yml
+- group: design
+  href: https://artifacts.apis.io/politecnico-di-milano/json-ld/politecnico-di-milano-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/politecnico-di-milano-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/politecnico-di-milano/vocabulary/politecnico-di-milano-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/politecnico-di-milano-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/politecnico-di-milano/data-model/politecnico-di-milano-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/politecnico-di-milano-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/politecnico-di-milano/errors/politecnico-di-milano-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/politecnico-di-milano-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/politecnico-di-milano/hosts/politecnico-di-milano-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/politecnico-di-milano-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/politecnico-di-milano/integrations/politecnico-di-milano-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/politecnico-di-milano-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/politecnico-di-milano/vendors/politecnico-di-milano-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/politecnico-di-milano-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.polimi.it/en/research/news
 - group: company
   title: ''
   type: Website
@@ -243,23 +301,35 @@ modified: '2026-09-01'
 name: Politecnico di Milano
 nav: Providers
 network: true
-overview: 'Politecnico di Milano publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Catalog API, Distributions API, Federation API, and 4 more. Tagged areas include Education, Higher Education, University, Technical University, and Research.
+overview: 'Politecnico di Milano is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Catalog API, Distributions API, Federation API, and 4 more. Tagged areas include Education, Higher Education, University, Technical University, and Research.
 
 
-  The Politecnico di Milano catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
+  The Politecnico di Milano catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Politecnico di Milano''s developer surface includes engineering blog, support, authentication, code examples, and 25 more developer resources.'
+  Politecnico di Milano''s developer surface includes engineering blog, support, authentication, code examples, and 35 more developer resources.'
 plans:
 - name: Politecnico di Milano Plans Pricing
   plan_count: 2
   slug: politecnico-di-milano-plans-pricing
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 1
   name: Politecnico di Milano Rate Limits
   slug: politecnico-di-milano-rate-limits
 rules:
+- authorship: generated
+  effective_rule_count: 94
+  extends:
+  - spectral:oas
+  name: Politecnico di Milano API Rules
+  rule_count: 53
+  severity_counts:
+    error: 51
+    hint: 0
+    info: 1
+    warn: 1
+  slug: politecnico-di-milano-rules
 - authorship: generated
   effective_rule_count: 52
   extends:
@@ -272,39 +342,34 @@ rules:
     info: 0
     warn: 3
   slug: politecnico-di-milano-spectral-ruleset
-scopes:
-- name: Politecnico di Milano Scopes
-  scope_count: 0
-  slug: politecnico-di-milano-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 28.1
+  composite: 29.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.92
+      contribution: -0.55
       facet: regulatory
       mean: 18.4
-      score: 24.5
+      score: 14.7
       weight: 0.15
-    base: 27.23
+    base: 29.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.15
+    uncapped: 29.4
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 63.3
+    artifact_dirs: 32
+    catalog_earned: 64.0
     catalog_earned_first_party: 5.0
-    catalog_gap: 51.8
+    catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 19.1
-    contract_governance: 26.5
-    contract_quality: 27.0
-    developer_ergonomics: 28.6
-    discoverability: 71.4
+    contract_governance: 47.0
+    contract_quality: 27.9
+    developer_ergonomics: 27.9
+    discoverability: 73.2
     operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -322,20 +387,22 @@ score:
       reason: not_a_repo
   previous_composite: 28.1
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
-      derived: 4
+      derived: 12
       marker_coverage: 100.0
-      total: 4
+      total: 12
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 14.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 15.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 2
 apis:
 - description: Shield API provides content redaction and transformation via a single REST endpoint.
@@ -180,7 +179,7 @@ overview: 'Magier AI is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
 
 
   Magier AI''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, and 16 more developer resources.'
-random_paper: 5
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -196,7 +195,7 @@ rules:
   slug: magier-rules
 score:
   band: thin
-  composite: 29.1
+  composite: 28.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -205,9 +204,9 @@ score:
       mean: 15.1
       score: 11.8
       weight: 0.15
-    base: 29.59
+    base: 29.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.1
+    uncapped: 28.55
   coverage:
     artifact_dirs: 22
     catalog_earned: 48.2
@@ -219,11 +218,11 @@ score:
   facets:
     access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 21.2
+    contract_quality: 19.0
     developer_ergonomics: 40.5
     discoverability: 58.9
     operational_transparency: 0.0
-  previous_composite: 29.1
+  previous_composite: 28.5
   provenance:
     conformance: derived
     contracts:
@@ -238,8 +237,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

@@ -35,6 +35,11 @@ apis:
   slug: extinvo-com-mcp-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/extinvo-com/capabilities/extinvo-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/extinvo-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/extinvo-com/agentic-access/extinvo-com-agentic-access.yml
   title: ''
@@ -167,12 +172,12 @@ overview: 'Extinvo publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Extinvo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Extinvo''s developer surface includes support, pricing, authentication, and 21 more developer resources.'
+  Extinvo''s developer surface includes support, pricing, authentication, and 22 more developer resources.'
 plans:
 - name: Extinvo Plans Pricing
   plan_count: 2
   slug: extinvo-com-plans-pricing
-random_paper: 1
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 90

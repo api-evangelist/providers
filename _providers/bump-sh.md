@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.9
-  scored_at: '2026-11-28'
+  score: 56.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -490,6 +492,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/bump-sh-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/bump-sh/skills
 created: '2026-03-16'
 description: Bump.sh is "the modern API doc platform" — automatic, diff-aware documentation for OpenAPI and AsyncAPI specifications, plus a managed Model Context Protocol (MCP) platform that compiles Flower or Arazzo workflow documents into deterministic, observable MCP servers for AI agents. Customers include Aviobook, MongoDB, Elastic, Lightspeed, and BigID.
 examples:
@@ -608,7 +614,7 @@ overview: 'Bump.sh publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Bump.sh catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Bump.sh''s developer surface includes CLI, getting-started guide, authentication, documentation, API reference, engineering blog, pricing, and 53 more developer resources.'
+  Bump.sh''s developer surface includes CLI, getting-started guide, authentication, documentation, API reference, engineering blog, pricing, and 54 more developer resources.'
 plans:
 - name: Bump.sh Plans Pricing
   plan_count: 3
@@ -616,7 +622,7 @@ plans:
 - name: Bump.sh Price Estimates
   plan_count: 0
   slug: bump-sh-price-estimates
-random_paper: 24
+random_paper: 0
 rate_limits:
 - limit_count: 5
   name: Bump.sh Rate Limits
@@ -659,7 +665,7 @@ rules:
   slug: bump-sh-rules
 score:
   band: exemplar
-  composite: 66.6
+  composite: 68.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -669,9 +675,9 @@ score:
       score: 30.4
       weight: 0.15
     - against: base
-      contribution: -2.78
+      contribution: -0.44
       facet: open_source
-      score: 40.0
+      score: 62.6
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -679,27 +685,27 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 67.79
+    base: 67.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.6
+    uncapped: 68.19
   coverage:
-    artifact_dirs: 45
-    catalog_earned: 77.4
+    artifact_dirs: 46
+    catalog_earned: 72.9
     catalog_earned_first_party: 12.0
-    catalog_gap: 37.6
+    catalog_gap: 42.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.6
   facets:
     access_clarity: 80.9
-    contract_governance: 31.8
-    contract_quality: 77.5
-    developer_ergonomics: 62.5
+    contract_governance: 18.2
+    contract_quality: 80.3
+    developer_ergonomics: 63.4
     discoverability: 85.0
     operational_transparency: 57.1
   open_source:
     applies: true
-    score: 40.0
+    score: 62.6
   previous_composite: 66.6
   provenance:
     agentic_access: derived
@@ -707,8 +713,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 44.4
-      total: 18
+      marker_coverage: 88.9
+      total: 9
     mcp: first-party
     skills: derived
   regulatory:
@@ -717,8 +723,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

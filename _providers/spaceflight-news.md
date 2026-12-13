@@ -17,12 +17,13 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-28'
+  score: 27.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -95,6 +97,49 @@ collections:
   name: Spaceflight News API
   slug: open-spaceflight-news
 common:
+- group: design
+  href: https://artifacts.apis.io/spaceflight-news/rules/spaceflight-news-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/spaceflight-news-rules.yml
+- group: design
+  href: https://artifacts.apis.io/spaceflight-news/rules/spaceflight-news-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/spaceflight-news-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/spaceflight-news/data-model/spaceflight-news-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/spaceflight-news-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/spaceflight-news/errors/spaceflight-news-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/spaceflight-news-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/spaceflight-news/conformance/spaceflight-news-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/spaceflight-news-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/spaceflight-news/hosts/spaceflight-news-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/spaceflight-news-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/spaceflight-news/vendors/spaceflight-news-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/spaceflight-news-vendors.yml
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.spaceflightnewsapi.net/blog
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://api.spaceflightnewsapi.net/v4/docs
 - group: company
   title: ''
   type: BlogRSS
@@ -141,10 +186,6 @@ common:
   title: ''
   type: ChangeLog
   url: https://github.com/TheSpaceDevs/spaceflightnewsapi/releases
-- group: company
-  title: ''
-  type: Twitter
-  url: https://twitter.com/the_snapi
 - group: operate
   title: ''
   type: Discord
@@ -196,6 +237,14 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/spaceflight-news-context.jsonld
+coverage:
+  checked: '2026-12-11'
+  detail: Home page renders via Docusaurus JS, preventing machine-readable spec discovery.
+  evidence:
+  - status: 200
+    url: https://spaceflightnewsapi.net
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-28'
 description: The Spaceflight News API (SNAPI) by The Space Devs (TSD) is the most complete and up-to-date open spaceflight news API. It aggregates articles, blogs, and reports from 40+ news sites (NASA, ESA, SpaceX, Spaceflight Now, SpaceNews, Ars Technica, Reuters, and more) and exposes them through a public REST API (and a GraphQL endpoint). The project is open source under AGPL-3.0, runs on community Patreon funding, and is integrated with the Launch Library 2 API so any article can be linked to a specific launch or event.
 examples:
@@ -321,8 +370,8 @@ overview: 'Spaceflight News is listed with 5 APIs on the [APIs.io](https://apis.
   The Spaceflight News catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Spaceflight News'' developer surface includes documentation, changelog, FAQ, tooling, and 20 more developer resources.'
-random_paper: 14
+  Spaceflight News'' developer surface includes engineering blog, API reference, documentation, changelog, FAQ, tooling, and 26 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -348,8 +397,8 @@ rules:
     warn: 24
   slug: spaceflight-news-rules
 score:
-  band: emerging
-  composite: 22.7
+  band: thin
+  composite: 26.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -358,40 +407,42 @@ score:
       mean: 15.1
       score: 10.8
       weight: 0.15
-    base: 23.32
+    base: 27.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.67
+    uncapped: 26.66
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 60.0
+    artifact_dirs: 25
+    catalog_earned: 69.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 40.0
+    catalog_gap: 31.0
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.0
   facets:
     access_clarity: 0.0
-    contract_governance: 27.3
-    contract_quality: 25.3
-    developer_ergonomics: 14.3
+    contract_governance: 31.8
+    contract_quality: 31.9
+    developer_ergonomics: 23.3
     discoverability: 71.4
     operational_transparency: 28.6
   previous_composite: 22.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 5
       marker_coverage: 100.0
       total: 5
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -402,7 +453,7 @@ security:
 - kind: domain-security
   name: Spaceflight News Domain Security
   slug: spaceflight-news-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: spaceflight-news
 tags:
 - News

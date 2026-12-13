@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 42.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://usero.io
@@ -241,7 +243,7 @@ plans:
 - name: Usero Plans Pricing
   plan_count: 3
   slug: usero-io-plans-pricing
-random_paper: 13
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -257,7 +259,7 @@ rules:
   slug: usero-io-rules
 score:
   band: developing
-  composite: 46.4
+  composite: 46.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -266,22 +268,22 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 44.11
+    base: 43.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.41
+    uncapped: 46.25
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 66.8
     catalog_earned_first_party: 12.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 61.7
     contract_governance: 35.6
     contract_quality: 32.2
-    developer_ergonomics: 35.7
+    developer_ergonomics: 34.9
     discoverability: 76.7
     operational_transparency: 35.7
   previous_composite: 46.4
@@ -303,8 +305,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

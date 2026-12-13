@@ -16,13 +16,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-28'
+  score: 29.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -60,16 +62,52 @@ apis:
   baseurl_source: declared
   description: API key authentication and verification
   name: Fundamental Research Labs Authentication API
+  phrasing_intents:
+  - id: getApiSpreadsheetsVerify
+    intent: Verify an API key or access token
+    question: How do I check that my API key is valid?
+  phrasing_ops: 1
   slug: fundamental-research-labs-authentication-api
 - baseURL: https://api.shortcut.ai
   baseurl_source: declared
   description: Spreadsheet processing and automation endpoints
   name: Fundamental Research Labs Spreadsheets API
+  phrasing_intents:
+  - id: postApiSpreadsheets
+    intent: Process a spreadsheet with a prompt
+    question: How do I get a spreadsheet processed from a plain-language prompt?
+  - id: getApiSpreadsheets
+    intent: List my spreadsheet processing runs
+    question: What spreadsheet processing jobs have I run recently?
+  - id: getApiSpreadsheetsModels
+    intent: List available spreadsheet processing models
+    question: Which models can I use to process spreadsheets?
+  - id: getApiSpreadsheetsSkills
+    intent: List available spreadsheet skills
+    question: What skills can I apply to spreadsheet jobs?
+  - id: postApiSpreadsheetsSkillsImport
+    intent: Import a portable spreadsheet skill
+    question: How do I import a portable skill bundle into my spreadsheet skills?
+  - id: getApiSpreadsheetsSkillsBySkillIdExport
+    intent: Export a spreadsheet skill
+    question: How do I export a personal spreadsheet skill as a portable bundle?
+  - id: postApiSpreadsheetsUpload
+    intent: Upload a file for spreadsheet jobs
+    question: How do I upload an Excel file so I can process it with a prompt?
+  - id: postApiSpreadsheetsByRunIdCancel
+    intent: Cancel a spreadsheet processing job
+    question: How do I stop a spreadsheet job that's still running?
+  phrasing_ops: 11
   slug: fundamental-research-labs-spreadsheets-api
 - baseURL: https://api.shortcut.ai
   baseurl_source: declared
   description: 'Export team usage metrics for reporting, finance, and internal analytics. Usage Metrics in Shortcut provides a prefilled request with your team_id; use this reference to customize date range, format, '
   name: Fundamental Research Labs Usage API
+  phrasing_intents:
+  - id: getApiV1TeamUsageExport
+    intent: Export team usage metrics
+    question: How much has my team used Shortcut over the last month?
+  phrasing_ops: 1
   slug: fundamental-research-labs-usage-api
 artifact_total: 21
 asyncapis:
@@ -272,6 +310,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/fundamental-research-labs-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/fundamental-research-labs/shortcutxl-plugins
 created: '2026-07-17'
 description: Fundamental Research Labs (formerly Altera) is an applied AI research company building autonomous, collaborative AI agents, founded by researchers from MIT EECS, the Stanford NLP Group, Google X, and Citadel and backed by Andreessen Horowitz and Prosus. Its flagship product, Shortcut, is an AI analyst for Excel that turns natural-language prompts into full spreadsheet models — LBOs, DCFs, three-statement models, waterfalls — and ships a web app, desktop app, Excel and Google Sheets plugins, a ShortcutXL terminal agent (CLI), and a Platform API. The Shortcut Platform API lets teams submit spreadsheet-automation jobs, poll status, download generated workbooks, upload context files, list agent skills, and export organization usage data programmatically using API-key bearer authentication.
 finops:
@@ -294,7 +336,7 @@ overview: 'Fundamental Research Labs publishes 1 API contract, indexed on the [A
   The Fundamental Research Labs catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Fundamental Research Labs'' developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, support, and 31 more developer resources.'
+  Fundamental Research Labs'' developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, support, and 32 more developer resources.'
 plans:
 - name: Fundamental Research Labs Plans
   plan_count: 4
@@ -302,7 +344,7 @@ plans:
 - name: Fundamental Research Labs Price Estimates
   plan_count: 0
   slug: fundamental-research-labs-price-estimates
-random_paper: 24
+random_paper: 0
 rate_limits:
 - limit_count: 5
   name: Fundamental Research Labs Rate Limits
@@ -321,15 +363,15 @@ rules:
     warn: 4
   slug: fundamental-research-labs-rules
 score:
-  band: strong
-  composite: 63.4
+  band: developing
+  composite: 45.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.01
+      contribution: -0.76
       facet: regulatory
       mean: 15.1
-      score: 21.8
+      score: 10.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -337,9 +379,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.14
+    base: 46.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.44
+    uncapped: 45.02
   coverage:
     artifact_dirs: 39
     catalog_earned: 68.5
@@ -347,12 +389,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -18.4
   facets:
-    access_clarity: 93.6
+    access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 50.8
-    developer_ergonomics: 67.3
+    contract_quality: 53.0
+    developer_ergonomics: 23.8
     discoverability: 73.2
     operational_transparency: 54.8
   previous_composite: 63.4
@@ -362,8 +404,8 @@ score:
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 50.0
-      total: 6
+      marker_coverage: 100.0
+      total: 3
     mcp: derived
     skills: derived
   regulatory:
@@ -371,10 +413,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 10.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 0.0

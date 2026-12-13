@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 17.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: The provider documents an API for capabilities.txt via the guide at https://www.capabilitiestxt.org/guides/agent-ready-api.
@@ -51,6 +53,11 @@ apis:
   slug: capabilitiestxt-org-api
 artifact_total: 6
 common:
+- group: other
+  href: https://artifacts.apis.io/capabilitiestxt-org/capabilities/capabilitiestxt-org-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/capabilitiestxt-org-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/capabilitiestxt-org/rules/capabilitiestxt-org-rules.yml
   title: ''
@@ -144,8 +151,8 @@ overview: 'Project Auxo, Inc. is listed with 2 APIs on the [APIs.io](https://api
   The Project Auxo, Inc. catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Project Auxo, Inc.''s developer surface includes documentation and 12 more developer resources.'
-random_paper: 7
+  Project Auxo, Inc.''s developer surface includes documentation and 13 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 73
@@ -170,11 +177,11 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    base: 17.26
+    base: 17.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.73
+    uncapped: 15.69
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 48.2
     catalog_earned_first_party: 0.0
     catalog_gap: 66.9
@@ -185,7 +192,7 @@ score:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 18.4
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 75.0
     operational_transparency: 4.8
   previous_composite: 15.7
@@ -203,8 +210,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

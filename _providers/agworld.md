@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: Cloud farm-management platform for growers, agronomists, and ag retailers. Covers the Agworld Basics core, Planning, Scheduling, Precision (spray records), Insights (financial and agronomic), and Comp
@@ -156,13 +158,17 @@ common:
   type: Parent
   url: https://www.telus.com/en/agriculture
 coverage:
-  checked: '2026-11-17'
-  detail: Agworld Help Center renders documentation via JavaScript, providing no machine‑readable OpenAPI/AsyncAPI spec.
+  checked: '2026-12-02'
+  detail: Neither Agworld nor its Greenbook/DBX crop-input label database documents a public API; api.greenbook.net (an observed, undocumented host) answers every GET path, including /openapi.json and /mcp discovery, with 401 "User is not valid." and the docs-to-contract generator found no endpoint on any reference page.
   evidence:
+  - status: 401
+    url: https://api.greenbook.net/openapi.json
+  - status: 404
+    url: https://www.greenbook.net/api
   - status: 200
-    url: https://help.agworld.com/en/
-  reason: js-rendered-docs
-  state: unreadable
+    url: https://help.agworld.com/llms.txt
+  reason: no-developer-program
+  state: none
 created: '2026-05-23'
 description: Agworld is a collaborative farm-management platform - now part of the Semios Group and majority-owned by Telus Agriculture & Consumer Goods - used by growers, agronomists, and ag retailers to plan, schedule, record, and report on field activities. The product surface covers planning, scheduling, precision spray records, agronomic and financial insights, and compliance reporting. Agworld integrates with John Deere, Climate-style monitor data via Agworld DBX, plus Figured, PowerBI, Shed, CalAg, Frames, CART by FarmReady, and Mobble. The companion DBX product is a label, manufacturer, ingredient, and pest database (Greenbook). Agworld does not publish an open public developer portal; partner integrations are arranged through their team.
 finops:
@@ -194,7 +200,7 @@ rate_limits:
   slug: agworld-rate-limits
 score:
   band: emerging
-  composite: 24.5
+  composite: 24.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -203,9 +209,9 @@ score:
       mean: 15.1
       score: 14.7
       weight: 0.15
-    base: 24.55
+    base: 24.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.49
+    uncapped: 24.41
   coverage:
     artifact_dirs: 17
     catalog_earned: 44.0
@@ -213,12 +219,12 @@ score:
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 89.3
     operational_transparency: 28.6
   previous_composite: 24.5
@@ -235,8 +241,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

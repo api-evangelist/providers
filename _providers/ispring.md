@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 81
   human_in_the_loop: 3
@@ -933,7 +935,7 @@ plans:
 - name: iSpring Learn Plans Pricing
   plan_count: 3
   slug: ispring-plans-pricing
-random_paper: 10
+random_paper: 8
 rate_limits:
 - limit_count: 3
   name: iSpring Learn Rate Limits
@@ -952,7 +954,7 @@ rules:
   slug: ispring-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 39.9
+  composite: 39.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -967,9 +969,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.33
+    base: 41.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.92
+    uncapped: 39.7
   coverage:
     artifact_dirs: 26
     catalog_earned: 46.3
@@ -977,12 +979,12 @@ score:
     catalog_gap: 68.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 38.3
     contract_governance: 9.8
     contract_quality: 50.6
-    developer_ergonomics: 47.6
+    developer_ergonomics: 46.5
     discoverability: 66.1
     operational_transparency: 28.6
   previous_composite: 39.9
@@ -999,8 +1001,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 13.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

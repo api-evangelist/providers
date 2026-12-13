@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.3
-  scored_at: '2026-11-28'
+  score: 19.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: http://live-test.ravendb.net
@@ -195,6 +197,10 @@ common:
   title: ''
   type: StatusPage
   url: https://status.ravendb.net/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/ravendb/skills
 created: '2026-11-24'
 description: RavenDB is a fully ACID NoSQL document database company (RavenDB Ltd., founded by Oren Eini) offering RavenDB On-Prem, the managed RavenDB Cloud, RavenDB Edge and Quill, a live context layer for AI. Developers work through first-party client SDKs (.NET, Java, Node.js, Python, PHP, Go) and an HTTP REST API served by every RavenDB server, with documented document, query, patch and bulk commands, data subscriptions, a Changes API and database-native AI agents.
 image: https://ravendb.net/favicon.ico
@@ -221,7 +227,7 @@ overview: 'RavenDB is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The RavenDB catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  RavenDB''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 25 more developer resources.'
+  RavenDB''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
 plans:
 - name: RavenDB Plans Pricing
   plan_count: 6
@@ -246,7 +252,7 @@ rules:
   slug: ravendb-rules
 score:
   band: developing
-  composite: 48.9
+  composite: 48.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -255,21 +261,22 @@ score:
       mean: 15.1
       score: 23.5
       weight: 0.15
-    base: 47.64
+    base: 47.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.9
+    uncapped: 48.85
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 71.8
     catalog_earned_first_party: 12.0
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.1
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 23.9
-    developer_ergonomics: 59.5
+    contract_quality: 24.8
+    developer_ergonomics: 58.1
     discoverability: 73.2
     operational_transparency: 47.6
   needs_work:
@@ -278,10 +285,11 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 48.9
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 1
       marker_coverage: 100.0
       total: 1
@@ -293,8 +301,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

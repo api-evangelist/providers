@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 39
   human_in_the_loop: 3
@@ -134,6 +136,11 @@ apis:
   slug: getstarhunt-com-well-known-api
 artifact_total: 34
 common:
+- group: other
+  href: https://artifacts.apis.io/getstarhunt-com/capabilities/getstarhunt-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/getstarhunt-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/getstarhunt-com/agentic-access/getstarhunt-com-agentic-access.yml
   title: ''
@@ -245,12 +252,12 @@ overview: 'StarHunt publishes 1 API contract, indexed on the [APIs.io](https://a
   The StarHunt catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  StarHunt''s developer surface includes pricing, engineering blog, and 16 more developer resources.'
+  StarHunt''s developer surface includes pricing, engineering blog, and 17 more developer resources.'
 plans:
 - name: StarHunt Plans Pricing
   plan_count: 3
   slug: getstarhunt-com-plans-pricing
-random_paper: 13
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -266,7 +273,7 @@ rules:
   slug: getstarhunt-com-rules
 score:
   band: thin
-  composite: 30.9
+  composite: 32.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -281,11 +288,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.08
+    base: 32.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.9
+    uncapped: 32.03
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 55.2
     catalog_earned_first_party: 12.0
     catalog_gap: 59.9
@@ -295,18 +302,18 @@ score:
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 48.8
-    developer_ergonomics: 2.4
+    contract_quality: 53.4
+    developer_ergonomics: 2.3
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 30.9
+  previous_composite: 32.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 27
     mcp: derived
   regulatory:
@@ -315,12 +322,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/getstarhunt-com/getstarhunt-com-2026-12-08T212222.png
 security:
 - kind: domain-security
   name: StarHunt Domain Security

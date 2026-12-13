@@ -8,27 +8,27 @@
    "label": "Exemplar",
    "range": "66.5+",
    "blurb": "Reference-quality API operations across every facet.",
-   "count": 9,
-   "shown": 9,
+   "count": 8,
+   "shown": 8,
    "providers": [
     {
      "name": "Redocly",
      "slug": "redocly",
      "description": "Redocly is a company that specializes in API documentation and governance tooling. Their platform helps organizations create, manage, and publish API documentation through Realm (the integrated lifecycle platform that unifies Redoc, Revel, and Reef), Reunite (Git-connected collaboration and deployment for docs/APIs), Revel (developer portal), Reef (internal API catalog and scorecard), and Redoc (open-source OpenAPI renderer). The Redocly CLI provides linting, bundling, splitting, decoration, and documentation generation for OpenAPI, AsyncAPI, and Arazzo specifications. Respect Monitoring adds continuous, Arazzo-powered API monitoring, and the Enterprise tier exposes MCP Servers and AI search for Realm portals — positioning Redocly's catalog as an AI substrate for agentic software.",
      "screenshot": "https://artifacts.apis.io/redocly/screenshots/redocly-2026-06-20T192731.png",
-     "score": 82.2,
+     "score": 83.0,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
       "discoverability": 71.7,
-      "contract_quality": 67.2,
+      "contract_quality": 70.2,
       "contract_governance": 45.5,
       "operational_transparency": 95.2,
-      "developer_ergonomics": 78.6,
+      "developer_ergonomics": 79.1,
       "access_clarity": 95.7
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -43,7 +43,7 @@
        }
       ]
      },
-     "agent_score": 43.0,
+     "agent_score": 42.9,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -56,7 +56,7 @@
       "openapi_examples": "verified",
       "rate_limit_signal": "documented",
       "event_surface_described": "verified",
-      "agent_skills": true,
+      "agent_skills": "partial",
       "well_known_catalog": true,
       "consent_identity": false,
       "agent_card": false,
@@ -71,7 +71,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": true,
+      "cli": "half"
      },
      "tier": "Hosted Documentation Platforms",
      "rank": 1
@@ -81,7 +83,7 @@
      "slug": "scalar",
      "description": "Scalar is an open-source API platform built around the OpenAPI standard. It provides API documentation (API References), an offline-first API client, a centralized API registry for managing OpenAPI documents, JSON schemas and Spectral rules, and automated SDK generation for TypeScript, Python, Go, PHP, Java, and Ruby. Used by teams at SmartBear, Microsoft ASP.NET, and 30+ framework ecosystems including Express, FastAPI, NestJS, and Spring Boot. The platform has 14.9k GitHub stars and is MIT licensed. Scalar is backed by a strong open-source community and positions itself as the modern, open alternative to Swagger UI and Postman.",
      "screenshot": "https://artifacts.apis.io/scalar/screenshots/scalar-2026-06-20T193504.png",
-     "score": 77.0,
+     "score": 77.1,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
@@ -89,11 +91,11 @@
       "contract_quality": 77.2,
       "contract_governance": 45.5,
       "operational_transparency": 57.1,
-      "developer_ergonomics": 73.2,
+      "developer_ergonomics": 73.8,
       "access_clarity": 100.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -108,7 +110,7 @@
        }
       ]
      },
-     "agent_score": 54.8,
+     "agent_score": 56.0,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -121,7 +123,7 @@
       "openapi_examples": "partial",
       "rate_limit_signal": "derived",
       "event_surface_described": "verified",
-      "agent_skills": "derived",
+      "agent_skills": "partial",
       "well_known_catalog": true,
       "consent_identity": "signal",
       "agent_card": false,
@@ -136,7 +138,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": true,
+      "cli": "three_quarters"
      },
      "tier": "API Reference Renderers",
      "rank": 2
@@ -154,11 +158,11 @@
       "contract_quality": 60.6,
       "contract_governance": 86.4,
       "operational_transparency": 50.0,
-      "developer_ergonomics": 80.4,
+      "developer_ergonomics": 80.8,
       "access_clarity": 89.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -173,7 +177,7 @@
        }
       ]
      },
-     "agent_score": 32.2,
+     "agent_score": 34.0,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -186,7 +190,7 @@
       "openapi_examples": "verified",
       "rate_limit_signal": "documented",
       "event_surface_described": false,
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -201,7 +205,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "three_quarters"
      },
      "tier": "Hosted Documentation Platforms",
      "rank": 3
@@ -211,19 +217,19 @@
      "slug": "gitbook",
      "description": "GitBook is a documentation and knowledge platform, positioned as \"the knowledge layer for AI\", that connects a company's docs, product and users, answers user questions with AI, and identifies gaps in its knowledge. Teams write and publish product and API documentation with docs-as-code support and AI insights built in.",
      "screenshot": "https://artifacts.apis.io/gitbook/screenshots/gitbook-2026-06-20T181833.png",
-     "score": 72.0,
+     "score": 71.4,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
       "discoverability": 66.7,
-      "contract_quality": 72.7,
+      "contract_quality": 74.0,
       "contract_governance": 35.6,
       "operational_transparency": 61.9,
-      "developer_ergonomics": 63.7,
-      "access_clarity": 83.0
+      "developer_ergonomics": 64.5,
+      "access_clarity": 77.7
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -238,7 +244,7 @@
        }
       ]
      },
-     "agent_score": 56.7,
+     "agent_score": 59.4,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -251,7 +257,7 @@
       "openapi_examples": "partial",
       "rate_limit_signal": "derived",
       "event_surface_described": "verified",
-      "agent_skills": "derived",
+      "agent_skills": "partial",
       "well_known_catalog": false,
       "consent_identity": "signal",
       "agent_card": false,
@@ -260,13 +266,15 @@
       "protected_resource_metadata": "verified",
       "dynamic_client_registration": true,
       "agentic_commerce": false,
-      "pagination_ratio": false,
+      "pagination_ratio": "partial",
       "operation_distinctiveness": "distinct",
       "mcp_tool_quality": "na",
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": true,
+      "cli": "three_quarters"
      },
      "tier": "Hosted Documentation Platforms",
      "rank": 4
@@ -276,19 +284,19 @@
      "slug": "archbee",
      "description": "Archbee is a documentation and knowledge-portal platform for software teams. It creates, manages and publishes technical documentation, API references and internal wikis, with collaborative editing, revision history, branching and review, custom-domain publishing, an embeddable in-product docs widget, and AI-assisted search, writing and translation. Archbee imports and syncs OpenAPI and Postman collections to generate rendered API reference documentation. Its own developer surface is a 24-operation REST Public API at https://api.archbee.com/api/public-api, a first-party CLI (@archbee/cli), a React widget package (@archbee/app-widget), and a Model Context Protocol server shipped in two deployments — a hosted OAuth endpoint at https://api.archbee.com/api/public-mcp-ds/sse and a local stdio server on npm as @archbee/mcp — exposing 26 tools over documents, spaces, templates, snippets and variables.",
      "screenshot": "https://artifacts.apis.io/archbee/screenshots/archbee-2026-06-20T172408.png",
-     "score": 71.6,
+     "score": 71.2,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
       "discoverability": 80.0,
       "contract_quality": 55.2,
-      "contract_governance": 35.6,
+      "contract_governance": 31.8,
       "operational_transparency": 47.6,
-      "developer_ergonomics": 77.5,
+      "developer_ergonomics": 78.0,
       "access_clarity": 100.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -296,7 +304,7 @@
       "score": 45.1,
       "matched_via": "fallback"
      },
-     "agent_score": 58.4,
+     "agent_score": 60.1,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -309,7 +317,7 @@
       "openapi_examples": "verified",
       "rate_limit_signal": "documented",
       "event_surface_described": "verified",
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": true,
       "consent_identity": false,
       "agent_card": false,
@@ -324,7 +332,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "full"
      },
      "tier": "Hosted Documentation Platforms",
      "rank": 5
@@ -334,7 +344,7 @@
      "slug": "readme",
      "description": "ReadMe is a developer hub platform that helps companies design, document, and operate their APIs. The platform combines hosted API reference (OpenAPI-driven), guides and changelog, bi-directional Git sync (GitHub and GitLab), interactive API explorer, Try-It console, Developer Dashboard with real-time API logs, and a deep layer of AI tooling — including the ReadMe Agent for multi-page editing, Inline AI rewrites, the AI Linter for style-guide enforcement, Docs Audit, GitHub AI Writer for PR-triggered doc updates, Ask AI for end users, and Model Context Protocol (MCP) servers for both ReadMe itself and each customer project so AI tools can search, read, update docs, and call APIs.",
      "screenshot": "https://artifacts.apis.io/readme/screenshots/readme-2026-06-20T192737.png",
-     "score": 69.2,
+     "score": 69.3,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
@@ -342,11 +352,11 @@
       "contract_quality": 65.1,
       "contract_governance": 31.8,
       "operational_transparency": 54.8,
-      "developer_ergonomics": 74.4,
+      "developer_ergonomics": 75.0,
       "access_clarity": 91.5
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -354,7 +364,7 @@
       "score": 27.3,
       "matched_via": "fallback"
      },
-     "agent_score": 34.1,
+     "agent_score": 35.3,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -367,7 +377,7 @@
       "openapi_examples": false,
       "rate_limit_signal": "derived",
       "event_surface_described": "verified",
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -382,7 +392,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": true,
+      "cli": "half"
      },
      "tier": "Hosted Documentation Platforms",
      "rank": 6
@@ -392,19 +404,19 @@
      "slug": "developerhub",
      "description": "DeveloperHub is a hosted developer documentation platform that enables teams to create beautiful API references, user guides, and knowledge bases. It features auto-generated API documentation from OpenAPI specifications, built-in versioning, full-text search, custom domains, and a WYSIWYG editor. DeveloperHub provides a complete developer portal solution with support for multiple documentation projects, custom branding, and SEO optimization. The platform is itself programmable: a published OpenAPI 3.2 contract covers 25 operations for pages, versions, documentation sections, API references, reader access, project export and changelog posts, and two first-party remote MCP servers expose the same surface to agents — a read-only reader server on every customer's docs site and an OAuth-protected editor server.",
      "screenshot": "https://artifacts.apis.io/developerhub/screenshots/developerhub-2026-06-20T175947.png",
-     "score": 68.5,
+     "score": 69.1,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
       "discoverability": 75.0,
       "contract_quality": 61.8,
       "contract_governance": 31.8,
-      "operational_transparency": 69.0,
-      "developer_ergonomics": 70.7,
+      "operational_transparency": 76.2,
+      "developer_ergonomics": 69.1,
       "access_clarity": 72.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -412,7 +424,7 @@
       "score": 40.2,
       "matched_via": "fallback"
      },
-     "agent_score": 61.7,
+     "agent_score": 61.0,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -425,7 +437,7 @@
       "openapi_examples": "verified",
       "rate_limit_signal": "verified",
       "event_surface_described": false,
-      "agent_skills": "unknown",
+      "agent_skills": "partial",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -440,7 +452,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": true,
+      "cli": "na"
      },
      "tier": "Hosted Documentation Platforms",
      "rank": 7
@@ -450,19 +464,19 @@
      "slug": "bump-sh",
      "description": "Bump.sh is \"the modern API doc platform\" — automatic, diff-aware documentation for OpenAPI and AsyncAPI specifications, plus a managed Model Context Protocol (MCP) platform that compiles Flower or Arazzo workflow documents into deterministic, observable MCP servers for AI agents. Customers include Aviobook, MongoDB, Elastic, Lightspeed, and BigID.",
      "screenshot": "https://artifacts.apis.io/bump-sh/screenshots/bump-sh-2026-06-20T173758.png",
-     "score": 66.6,
+     "score": 68.2,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
       "discoverability": 85.0,
-      "contract_quality": 77.5,
-      "contract_governance": 31.8,
+      "contract_quality": 80.3,
+      "contract_governance": 18.2,
       "operational_transparency": 57.1,
-      "developer_ergonomics": 62.5,
+      "developer_ergonomics": 63.4,
       "access_clarity": 80.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -470,7 +484,7 @@
       "score": 30.4,
       "matched_via": "fallback"
      },
-     "agent_score": 55.9,
+     "agent_score": 56.5,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -483,7 +497,7 @@
       "openapi_examples": "verified",
       "rate_limit_signal": "documented",
       "event_surface_described": "verified",
-      "agent_skills": "derived",
+      "agent_skills": "partial",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -498,37 +512,50 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "three_quarters"
      },
      "tier": "Hosted Documentation Platforms",
      "rank": 8
-    },
+    }
+   ],
+   "open": true
+  },
+  {
+   "band": "strong",
+   "label": "Strong",
+   "range": "54.3 – 66.4",
+   "blurb": "Solid contracts, transparent operations, and an easy start.",
+   "count": 4,
+   "shown": 4,
+   "providers": [
     {
      "name": "Mintlify",
      "slug": "mintlify",
      "description": "Mintlify is an AI-native intelligent documentation platform designed for the next generation of technical documentation, combining beautiful out-of-the-box design with advanced collaboration and AI capabilities.",
      "screenshot": "https://artifacts.apis.io/mintlify/screenshots/mintlify-2026-06-20T185606.png",
-     "score": 66.5,
-     "band": "exemplar",
-     "band_label": "Exemplar",
+     "score": 64.7,
+     "band": "strong",
+     "band_label": "Strong",
      "facets": {
       "discoverability": 66.7,
       "contract_quality": 62.8,
       "contract_governance": 31.8,
       "operational_transparency": 59.5,
-      "developer_ergonomics": 57.7,
-      "access_clarity": 95.7
+      "developer_ergonomics": 58.7,
+      "access_clarity": 89.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "AI & Biometrics",
       "regime_id": "ai_biometrics",
-      "score": 35.3,
+      "score": 30.4,
       "matched_via": "residual_tags"
      },
-     "agent_score": 49.7,
+     "agent_score": 50.4,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -541,7 +568,7 @@
       "openapi_examples": false,
       "rate_limit_signal": "derived",
       "event_surface_described": false,
-      "agent_skills": "derived",
+      "agent_skills": "verified",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": "conformant",
@@ -556,28 +583,19 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": true,
+      "cli": "half"
      },
      "tier": "Hosted Documentation Platforms",
      "rank": 9
-    }
-   ],
-   "open": true
-  },
-  {
-   "band": "strong",
-   "label": "Strong",
-   "range": "54.3 – 66.4",
-   "blurb": "Solid contracts, transparent operations, and an easy start.",
-   "count": 3,
-   "shown": 3,
-   "providers": [
+    },
     {
      "name": "Theneo",
      "slug": "theneo",
      "description": "Beautiful, up-to-date docs without the effort. Theneo is an AI-native API documentation and developer portal platform that auto-generates interactive docs from OpenAPI, Swagger, Postman, GraphQL, gRPC, SOAP/WSDL, and AsyncAPI specifications. Its AI Co-pilot can fully generate, enhance, or stay out of the way of human-authored content, while Ask AI Bot, MCP server integration, llms.txt support, smart changelogs, and the Elva API management platform extend the same surface to AI agents. Used by 15,000+ teams including Ticketmaster, Corpay, and SimilarWeb; backed by Y Combinator; SOC 2 Type II, ISO 27001, ISO 9001, and GDPR compliant.",
      "screenshot": "https://artifacts.apis.io/theneo/screenshots/theneo-2026-06-20T195249.png",
-     "score": 62.8,
+     "score": 62.5,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -585,11 +603,11 @@
       "contract_quality": 68.8,
       "contract_governance": 28.0,
       "operational_transparency": 35.7,
-      "developer_ergonomics": 62.5,
+      "developer_ergonomics": 61.0,
       "access_clarity": 80.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -597,7 +615,7 @@
       "score": 23.6,
       "matched_via": "fallback"
      },
-     "agent_score": 32.4,
+     "agent_score": 31.9,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -610,7 +628,7 @@
       "openapi_examples": false,
       "rate_limit_signal": "derived",
       "event_surface_described": false,
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -625,75 +643,19 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Hosted Documentation Platforms",
      "rank": 10
-    },
-    {
-     "name": "Zeroheight",
-     "slug": "zeroheight",
-     "description": "zeroheight is a design system platform where teams document components, patterns, guidelines and design tokens in a styleguide, then deliver that documentation to designers, engineers and AI agents. It exposes two machine surfaces: a small key-authenticated REST API (https://zeroheight.com/open_api/v2) covering styleguides, pages, page content, page statuses, versions, categories and token sets, and a substantially richer Model Context Protocol server, hosted at https://mcp.zeroheight.com/mcp and also shipped as the npm package @zeroheight/mcp-server, which lets a coding or prototyping agent read a team's design system directly. Design tokens export in W3C DTCG format and through stable per-set Style Dictionary URLs usable as build-pipeline endpoints.",
-     "screenshot": "https://artifacts.apis.io/zeroheight/screenshots/zeroheight-2026-06-20T201844.png",
-     "score": 57.0,
-     "band": "strong",
-     "band_label": "Strong",
-     "facets": {
-      "discoverability": 75.0,
-      "contract_quality": 16.9,
-      "contract_governance": 31.8,
-      "operational_transparency": 42.9,
-      "developer_ergonomics": 75.6,
-      "access_clarity": 93.6
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 33.3,
-      "matched_via": "fallback"
-     },
-     "agent_score": 56.7,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": "verified",
-      "auth_clarity": "served",
-      "idempotency": false,
-      "error_semantics": "verified",
-      "openapi_examples": "verified",
-      "rate_limit_signal": "verified",
-      "event_surface_described": false,
-      "agent_skills": "derived",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": "served",
-      "protected_resource_metadata": "verified",
-      "dynamic_client_registration": true,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "tier": "Hosted Documentation Platforms",
-     "rank": 11
     },
     {
      "name": "Document360",
      "slug": "document360",
      "description": "Document360 is a SaaS knowledge base platform that allows teams to create, manage, and publish self-service knowledge bases and documentation portals. It supports version control, categories, team collaboration, analytics, and an API for integrating documentation into external workflows.",
      "screenshot": "https://artifacts.apis.io/document360/screenshots/document360-2026-06-20T180118.png",
-     "score": 54.5,
+     "score": 57.8,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -701,19 +663,19 @@
       "contract_quality": 71.0,
       "contract_governance": 9.8,
       "operational_transparency": 54.8,
-      "developer_ergonomics": 56.0,
-      "access_clarity": 46.8
+      "developer_ergonomics": 60.9,
+      "access_clarity": 55.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 21.6,
+      "score": 25.5,
       "matched_via": "fallback"
      },
-     "agent_score": 43.3,
+     "agent_score": 45.1,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -726,7 +688,7 @@
       "openapi_examples": false,
       "rate_limit_signal": "derived",
       "event_surface_described": false,
-      "agent_skills": false,
+      "agent_skills": "partial",
       "well_known_catalog": false,
       "consent_identity": "signal",
       "agent_card": false,
@@ -741,7 +703,69 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "served"
+      "unattended_agent_grants": "served",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "tier": "Hosted Documentation Platforms",
+     "rank": 11
+    },
+    {
+     "name": "Zeroheight",
+     "slug": "zeroheight",
+     "description": "zeroheight is a design system platform where teams document components, patterns, guidelines and design tokens in a styleguide, then deliver that documentation to designers, engineers and AI agents. It exposes two machine surfaces: a small key-authenticated REST API (https://zeroheight.com/open_api/v2) covering styleguides, pages, page content, page statuses, versions, categories and token sets, and a substantially richer Model Context Protocol server, hosted at https://mcp.zeroheight.com/mcp and also shipped as the npm package @zeroheight/mcp-server, which lets a coding or prototyping agent read a team's design system directly. Design tokens export in W3C DTCG format and through stable per-set Style Dictionary URLs usable as build-pipeline endpoints.",
+     "screenshot": "https://artifacts.apis.io/zeroheight/screenshots/zeroheight-2026-06-20T201844.png",
+     "score": 57.1,
+     "band": "strong",
+     "band_label": "Strong",
+     "facets": {
+      "discoverability": 75.0,
+      "contract_quality": 16.9,
+      "contract_governance": 31.8,
+      "operational_transparency": 42.9,
+      "developer_ergonomics": 76.2,
+      "access_clarity": 93.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 33.3,
+      "matched_via": "fallback"
+     },
+     "agent_score": 56.4,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "verified",
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "verified",
+      "event_surface_described": false,
+      "agent_skills": "verified",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "half"
      },
      "tier": "Hosted Documentation Platforms",
      "rank": 12
@@ -762,28 +786,28 @@
      "slug": "swaggerhub",
      "description": "SwaggerHub is SmartBear's enterprise collaborative API design and documentation platform built around the OpenAPI specification. It provides tools for designing, building, documenting, and consuming RESTful APIs with support for OpenAPI 2.0, OpenAPI 3.0, OpenAPI 3.1, and AsyncAPI specifications. The platform offers automated validation, team collaboration, lifecycle management, integrations with CI/CD pipelines, and an organizational API registry.",
      "screenshot": "https://artifacts.apis.io/swaggerhub/screenshots/swaggerhub-2026-06-20T194753.png",
-     "score": 48.4,
+     "score": 51.6,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
-      "discoverability": 66.1,
-      "contract_quality": 58.7,
-      "contract_governance": 13.6,
-      "operational_transparency": 26.2,
-      "developer_ergonomics": 69.0,
-      "access_clarity": 34.0
+      "discoverability": 71.4,
+      "contract_quality": 66.9,
+      "contract_governance": 31.8,
+      "operational_transparency": 33.3,
+      "developer_ergonomics": 78.5,
+      "access_clarity": 14.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 14.7,
+      "score": 10.8,
       "matched_via": "fallback"
      },
-     "agent_score": 26.3,
-     "agent_band": "agent-aware",
+     "agent_score": 31.6,
+     "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
       "agentic_access": "derived",
@@ -794,8 +818,8 @@
       "error_semantics": "verified",
       "openapi_examples": "partial",
       "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": false,
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -810,7 +834,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "half"
      },
      "tier": "Hosted Documentation Platforms",
      "rank": 13
@@ -820,7 +846,7 @@
      "slug": "apiary",
      "description": "Apiary is an API design and documentation platform, now part of Oracle Cloud Infrastructure. With 486,000+ users and 591,000+ APIs managed, it uses API Blueprint and Swagger/OpenAPI specifications to produce interactive API documentation, mock servers, automated testing, and collaborative API design workflows. Apiary enables teams to design APIs before writing code, generate documentation automatically, and validate implementations against specifications.",
      "screenshot": "https://artifacts.apis.io/apiary/screenshots/apiary-2026-06-20T172227.png",
-     "score": 43.6,
+     "score": 44.4,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -828,11 +854,11 @@
       "contract_quality": 22.2,
       "contract_governance": 18.2,
       "operational_transparency": 38.1,
-      "developer_ergonomics": 67.3,
+      "developer_ergonomics": 71.5,
       "access_clarity": 70.2
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -840,8 +866,8 @@
       "score": 18.6,
       "matched_via": "fallback"
      },
-     "agent_score": 28.1,
-     "agent_band": "agent-aware",
+     "agent_score": 30.1,
+     "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
       "agentic_access": false,
@@ -853,7 +879,7 @@
       "openapi_examples": "partial",
       "rate_limit_signal": "documented",
       "event_surface_described": false,
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -868,7 +894,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "three_quarters"
      },
      "tier": "Hosted Documentation Platforms",
      "rank": 14
@@ -888,7 +916,7 @@
      "slug": "rapidoc",
      "description": "RapiDoc is a web component that allows developers to easily integrate interactive documentation for their APIs. It provides a user-friendly interface for exploring and testing API endpoints, displaying detailed information about request and response parameters, and offering code examples in multiple programming languages. RapiDoc also supports authentication methods, response validation, and custom theming options to tailor the documentation to a specific brand or project.",
      "screenshot": "https://artifacts.apis.io/rapidoc/screenshots/rapidoc-2026-06-20T192601.png",
-     "score": 33.4,
+     "score": 33.3,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -896,11 +924,11 @@
       "contract_quality": 64.7,
       "contract_governance": 27.3,
       "operational_transparency": 26.2,
-      "developer_ergonomics": 21.4,
+      "developer_ergonomics": 20.9,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -908,7 +936,7 @@
       "score": 4.9,
       "matched_via": "fallback"
      },
-     "agent_score": 20.7,
+     "agent_score": 22.9,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -921,7 +949,7 @@
       "openapi_examples": "documented",
       "rate_limit_signal": "derived",
       "event_surface_described": false,
-      "agent_skills": false,
+      "agent_skills": "partial",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -936,7 +964,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "API Reference Renderers",
      "rank": 15
@@ -946,7 +976,7 @@
      "slug": "zudoku",
      "description": "Zudoku is an open-source, developer-first platform for creating clean, consistent API documentation built on a modern stack including React, TypeScript, and Vite. The tool enables developers to auto-generate documentation from OpenAPI v2/v3 schemas (supporting both single and multi-API setups) and provides built-in authentication and authorization support for OAuth2, JWT, and more.",
      "screenshot": "https://artifacts.apis.io/zudoku/screenshots/zudoku-2026-06-20T201959.png",
-     "score": 32.9,
+     "score": 32.8,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -954,11 +984,11 @@
       "contract_quality": 66.9,
       "contract_governance": 9.8,
       "operational_transparency": 11.9,
-      "developer_ergonomics": 28.6,
+      "developer_ergonomics": 27.9,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -994,7 +1024,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "API Reference Renderers",
      "rank": 16
@@ -1004,7 +1036,7 @@
      "slug": "doctave",
      "description": "Doctave is a platform for building modern technical documentation sites. Bring your guides, your API references and SDK documentation, and build developer portals that make your product stand out. It supports a docs-as-code workflow powered by Markdown and OpenAPI, with Git-friendly version control, full-text search, and automated deployments.",
      "screenshot": "https://artifacts.apis.io/doctave/screenshots/doctave-2026-06-20T180112.png",
-     "score": 30.0,
+     "score": 29.9,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1012,11 +1044,11 @@
       "contract_quality": 64.3,
       "contract_governance": 9.8,
       "operational_transparency": 11.9,
-      "developer_ergonomics": 23.8,
+      "developer_ergonomics": 23.3,
       "access_clarity": 14.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1052,7 +1084,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Hosted Documentation Platforms",
      "rank": 17
@@ -1070,11 +1104,11 @@
       "contract_quality": 58.4,
       "contract_governance": 9.8,
       "operational_transparency": 26.2,
-      "developer_ergonomics": 19.0,
+      "developer_ergonomics": 18.6,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1110,7 +1144,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "API Reference Renderers",
      "rank": 18
@@ -1130,7 +1166,7 @@
      "slug": "redoc",
      "description": "ReDoc is an open-source API documentation renderer for OpenAPI specifications by Redocly. It generates a responsive three-panel documentation layout from OpenAPI 3.1, 3.0, and Swagger 2.0 definitions. The left panel provides a search bar and navigation menu, the central panel displays documentation content, and the right panel shows request and response examples. ReDoc is available as a CLI tool, HTML custom element, React component, and Docker image. It supports vendor extensions for logos, tag groups, custom code samples, and internal operations.",
      "screenshot": "https://artifacts.apis.io/redoc/screenshots/redoc-2026-06-20T192730.png",
-     "score": 25.1,
+     "score": 25.4,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1138,11 +1174,11 @@
       "contract_quality": 16.5,
       "contract_governance": 23.5,
       "operational_transparency": 26.2,
-      "developer_ergonomics": 42.9,
+      "developer_ergonomics": 44.2,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1150,7 +1186,7 @@
       "score": 4.9,
       "matched_via": "fallback"
      },
-     "agent_score": 6.9,
+     "agent_score": 7.9,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": false,
@@ -1178,7 +1214,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "quarter"
      },
      "tier": "API Reference Renderers",
      "rank": 19
@@ -1196,11 +1234,11 @@
       "contract_quality": 62.7,
       "contract_governance": 9.8,
       "operational_transparency": 9.5,
-      "developer_ergonomics": 11.9,
+      "developer_ergonomics": 11.6,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1236,7 +1274,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Docs-as-Code Static Site Generators",
      "rank": 20
@@ -1246,7 +1286,7 @@
      "slug": "slate",
      "description": "Slate is an open-source tool for creating beautiful, three-panel API documentation from Markdown. Built on Ruby and Middleman, Slate renders a left-side navigation menu, a center documentation panel, and a right-side code sample panel. It supports multiple language tabs, full-text search, GitHub Pages deployment, and over 100 syntax-highlighted languages.",
      "screenshot": "https://artifacts.apis.io/slate/screenshots/slate-2026-06-20T194025.png",
-     "score": 24.4,
+     "score": 24.3,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1254,11 +1294,11 @@
       "contract_quality": 24.3,
       "contract_governance": 23.5,
       "operational_transparency": 26.2,
-      "developer_ergonomics": 33.3,
+      "developer_ergonomics": 32.6,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1294,17 +1334,79 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "API Reference Renderers",
      "rank": 21
+    },
+    {
+     "name": "Docusaurus",
+     "slug": "docusaurus",
+     "description": "Docusaurus is an open-source static site generator built by Meta for creating documentation websites. Powered by React, it supports MDX, versioning, internationalization, search, and a plugin ecosystem, making it a popular choice for open-source project documentation and developer portals.",
+     "screenshot": "https://artifacts.apis.io/docusaurus/screenshots/docusaurus-2026-06-20T180120.png",
+     "score": 20.7,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 26.2,
+      "developer_ergonomics": 37.2,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 1.9,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "quarter"
+     },
+     "tier": "Docs-as-Code Static Site Generators",
+     "rank": 22
     },
     {
      "name": "Nextra",
      "slug": "nextra",
      "description": "Nextra is an open-source, Next.js-based documentation framework for building fast, modern, and beautifully styled documentation sites. It extends Next.js with MDX support, file-system routing, built-in search powered by Pagefind, syntax highlighting via Rehype Pretty Code, LaTeX rendering, static image optimization, i18n support, and a full-featured docs theme with sidebar, navbar, TOC, dark mode, and breadcrumb navigation.",
      "screenshot": "https://artifacts.apis.io/nextra/screenshots/nextra-2026-06-20T190301.png",
-     "score": 20.7,
+     "score": 20.6,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1312,11 +1414,11 @@
       "contract_quality": 21.3,
       "contract_governance": 9.8,
       "operational_transparency": 26.2,
-      "developer_ergonomics": 23.8,
+      "developer_ergonomics": 23.3,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1352,65 +1454,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "tier": "Docs-as-Code Static Site Generators",
-     "rank": 22
-    },
-    {
-     "name": "Docusaurus",
-     "slug": "docusaurus",
-     "description": "Docusaurus is an open-source static site generator built by Meta for creating documentation websites. Powered by React, it supports MDX, versioning, internationalization, search, and a plugin ecosystem, making it a popular choice for open-source project documentation and developer portals.",
-     "screenshot": "https://artifacts.apis.io/docusaurus/screenshots/docusaurus-2026-06-20T180120.png",
-     "score": 20.4,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 57.1,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 26.2,
-      "developer_ergonomics": 35.7,
-      "access_clarity": 8.5
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 0.0,
-      "matched_via": "fallback"
-     },
-     "agent_score": 0.6,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Docs-as-Code Static Site Generators",
      "rank": 23
@@ -1420,7 +1466,7 @@
      "slug": "apinotes",
      "description": "ApiNotes is an interactive API documentation tool that generates developer portals with live endpoint testing, code examples in multiple languages, and shareable documentation from OpenAPI and Swagger specifications.",
      "screenshot": "https://artifacts.apis.io/apinotes/screenshots/apinotes-2026-06-20T172251.png",
-     "score": 17.6,
+     "score": 17.5,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1428,11 +1474,11 @@
       "contract_quality": 21.3,
       "contract_governance": 9.8,
       "operational_transparency": 7.1,
-      "developer_ergonomics": 23.8,
+      "developer_ergonomics": 23.3,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1468,7 +1514,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Hosted Documentation Platforms",
      "rank": 24
@@ -1478,7 +1526,7 @@
      "slug": "vitepress",
      "description": "VitePress is a Vite and Vue powered static site generator widely used for developer documentation. It converts Markdown content into fast, beautiful documentation sites with support for Vue components embedded directly in Markdown pages. VitePress ships a polished default theme with built-in dark mode, mobile-responsive layout, full-text local search, Algolia DocSearch integration, internationalization, and automatic sitemap generation. VitePress is the official documentation framework used by Vue, Vite, Rollup, Pinia, and many CNCF and open source projects.",
      "screenshot": "https://artifacts.apis.io/vitepress/screenshots/vitepress-2026-06-20T201107.png",
-     "score": 15.9,
+     "score": 15.8,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1486,11 +1534,11 @@
       "contract_quality": 7.9,
       "contract_governance": 23.5,
       "operational_transparency": 11.9,
-      "developer_ergonomics": 16.7,
+      "developer_ergonomics": 16.3,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1526,7 +1574,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Docs-as-Code Static Site Generators",
      "rank": 25
@@ -1536,7 +1586,7 @@
      "slug": "dapperdox",
      "description": "DapperDox is an open-source API documentation generator that creates beautiful, customizable reference documentation from OpenAPI specifications. It supports theming, overlays, and cross-referencing across multiple API specifications, making it suitable for teams managing complex API ecosystems. DapperDox is a developer tool rather than a hosted service, so it does not expose its own public web API.",
      "screenshot": "https://artifacts.apis.io/dapperdox/screenshots/dapperdox-2026-06-20T175450.png",
-     "score": 14.9,
+     "score": 14.8,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1544,11 +1594,11 @@
       "contract_quality": 0.0,
       "contract_governance": 13.6,
       "operational_transparency": 26.2,
-      "developer_ergonomics": 10.7,
+      "developer_ergonomics": 10.5,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1584,7 +1634,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "API Reference Renderers",
      "rank": 26
@@ -1594,7 +1646,7 @@
      "slug": "mkdocs",
      "description": "MkDocs is a fast, simple, and beautiful static site generator designed for building project documentation from Markdown source files. Written in Python, it reads a single YAML configuration file (mkdocs.yml) and converts a directory of Markdown documents into a self-contained static HTML site. MkDocs supports multiple built-in themes (mkdocs, readthedocs), a rich plugin ecosystem via Python entry points, live-reloading development server, and one-command deployment to GitHub Pages.",
      "screenshot": "https://artifacts.apis.io/mkdocs/screenshots/mkdocs-2026-06-20T185621.png",
-     "score": 11.3,
+     "score": 11.2,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1602,11 +1654,11 @@
       "contract_quality": 7.9,
       "contract_governance": 9.8,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 21.4,
+      "developer_ergonomics": 20.9,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1642,7 +1694,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Docs-as-Code Static Site Generators",
      "rank": 27
@@ -1662,7 +1716,7 @@
      "slug": "docsify",
      "description": "Docsify is a lightweight, no-build documentation site generator that turns Markdown files into a website on the fly using client-side JavaScript rendering.",
      "screenshot": "https://artifacts.apis.io/docsify/screenshots/docsify-2026-06-20T180111.png",
-     "score": 7.9,
+     "score": 7.8,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -1670,11 +1724,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 11.9,
-      "developer_ergonomics": 17.1,
+      "developer_ergonomics": 16.7,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1682,7 +1736,7 @@
       "score": 0.0,
       "matched_via": "fallback"
      },
-     "agent_score": 3.8,
+     "agent_score": 2.5,
      "agent_band": "human-only",
      "agent_dims": {
       "spec_presence": false,
@@ -1695,7 +1749,7 @@
       "openapi_examples": false,
       "rate_limit_signal": "derived",
       "event_surface_described": false,
-      "agent_skills": "unknown",
+      "agent_skills": "partial",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -1710,7 +1764,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Docs-as-Code Static Site Generators",
      "rank": 28

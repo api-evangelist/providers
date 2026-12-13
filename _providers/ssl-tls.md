@@ -199,7 +199,7 @@ plans:
 - name: SSL/TLS Plans Pricing
   plan_count: 1
   slug: ssl-tls-plans-pricing
-random_paper: 20
+random_paper: 22
 rate_limits:
 - limit_count: 7
   name: SSL/TLS Rate Limits

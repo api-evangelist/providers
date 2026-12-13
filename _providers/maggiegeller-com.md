@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 28.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 0
 artifact_total: 1
 common:
@@ -106,11 +105,11 @@ modified: '2026-11-17'
 name: Dr. Maggie Geller, OD
 nav: Providers
 network: true
-overview: Dr. Maggie Geller, OD is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Optometry, Healthcare, Vision Care, Myopia Management, and Dry Eye Therapy.
-random_paper: 5
+overview: Dr. Maggie Geller, OD is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Optometry, Healthcare, Vision Care, MyopiaManagement, and DryEyeTherapy.
+random_paper: 21
 score:
   band: minimal
-  composite: 5.5
+  composite: 4.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -119,9 +118,9 @@ score:
       mean: 12.1
       score: 4.7
       weight: 0.15
-    base: 6.61
+    base: 5.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 5.5
+    uncapped: 4.78
   coverage:
     artifact_dirs: 8
     catalog_earned: 27.0
@@ -129,21 +128,13 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 66.1
+    discoverability: 58.9
     operational_transparency: 0.0
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 5.5
   provenance:
     mcp: derived
   regulatory:
@@ -152,9 +143,8 @@ score:
     regime: Health
     regime_id: health
     score: 4.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -169,7 +159,7 @@ tags:
 - Optometry
 - Healthcare
 - Vision Care
-- Myopia Management
-- Dry Eye Therapy
+- MyopiaManagement
+- DryEyeTherapy
 website: https://maggiegeller.com/
 ---

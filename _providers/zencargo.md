@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 7
 apis:
 - description: 'Query bookings by Zencargo reference and retrieve booking details: cargo, consignor/consignee, forwarder, incoterms, load type, mode of transport, bills of lading, required delivery date, and attached'
@@ -148,14 +150,14 @@ plans:
 - name: Zencargo Plans Pricing
   plan_count: 1
   slug: zencargo-plans-pricing
-random_paper: 25
+random_paper: 17
 rate_limits:
 - limit_count: 4
   name: Zencargo Rate Limits
   slug: zencargo-rate-limits
 score:
   band: emerging
-  composite: 23.8
+  composite: 23.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -164,9 +166,9 @@ score:
       mean: 15.1
       score: 5.9
       weight: 0.15
-    base: 25.16
+    base: 25.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.78
+    uncapped: 23.62
   coverage:
     artifact_dirs: 12
     catalog_earned: 40.0
@@ -174,12 +176,12 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 4.3
     contract_governance: 0.0
     contract_quality: 40.2
-    developer_ergonomics: 31.0
+    developer_ergonomics: 30.2
     discoverability: 65.0
     operational_transparency: 11.9
   previous_composite: 23.8
@@ -191,8 +193,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

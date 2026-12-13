@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -57,47 +59,137 @@ apis:
   baseurl_source: declared
   description: Key check and account-related helpers
   name: acuris-geo-com Account API
+  phrasing_intents:
+  - id: checkKey
+    intent: Check whether my API key is active
+    question: Is my API key still active and how many transactions does it have left?
+  - id: accountBalances
+    intent: See my account's transaction pools and trial
+    question: How many lookups are left on my account's transaction pools?
+  - id: meUsage
+    intent: See my own API usage history
+    question: How many calls has my own API key made recently?
+  - id: devKey
+    intent: Get a free evaluation key
+    question: How do I get a free evaluation key without signing up?
+  phrasing_ops: 4
   slug: acuris-geo-com-account-api
 - baseURL: https://api.acuris-geo.com
   baseurl_source: declared
   description: Stripe-hosted self-serve subscription checkout
   name: acuris-geo-com Billing API
+  phrasing_intents:
+  - id: stripeCreateCheckoutSession
+    intent: Start a Stripe Checkout subscription
+    question: How do I start a Stripe Checkout session for a self-serve plan?
+  phrasing_ops: 1
   slug: acuris-geo-com-billing-api
 - baseURL: https://api.acuris-geo.com
   baseurl_source: declared
   conformant_ops: 0
   description: Client configuration for forms
   name: acuris-geo-com Config API
+  phrasing_intents:
+  - id: countryConfig
+    intent: Get the address form order and examples per country
+    question: In what order should address fields be presented for a given country?
+  phrasing_ops: 1
   slug: acuris-geo-com-config-api
 - baseURL: https://api.acuris-geo.com
   baseurl_source: declared
   conformant_ops: 2
   description: Rooftop / reference-database geocoding
   name: acuris-geo-com Geocoding API
+  phrasing_intents:
+  - id: geocode
+    intent: Geocode an address in any supported country
+    question: How do I turn a free-text address into coordinates anywhere in the world?
+  - id: geocodeUsa
+    intent: Geocode a US address
+    question: How do I geocode a US address with a house number, city and state?
+  - id: reverseGeocode
+    intent: Find the address nearest a coordinate
+    question: What is the nearest address to a given latitude and longitude?
+  - id: geocodeCredits
+    intent: Check geocoding credits
+    question: How many geocoding credits do I have left?
+  - id: geocodeUk
+    intent: Geocode a UK address
+    question: How do I geocode a UK address and get its Royal Mail PAF UDPRN?
+  phrasing_ops: 5
   slug: acuris-geo-com-geocoding-api
 - baseURL: https://api.acuris-geo.com
   baseurl_source: declared
   description: UK postcode → all addresses (Royal Mail PAF)
   name: acuris-geo-com Postcode lookup API
+  phrasing_intents:
+  - id: postcodeLookup
+    intent: List every address at a UK postcode
+    question: How do I get every Royal Mail delivery point for a UK postcode?
+  phrasing_ops: 1
   slug: acuris-geo-com-postcode-lookup-api
 - baseURL: https://api.acuris-geo.com
   baseurl_source: declared
   description: Autocomplete-style suggestions
   name: acuris-geo-com Suggest API
+  phrasing_intents:
+  - id: suggest
+    intent: Suggest addresses for autocomplete
+    question: How do I build an address autocomplete that works in the USA?
+  - id: widgetToken
+    intent: Mint a widget token for the address widget
+    question: How does the on-page address widget get authenticated?
+  phrasing_ops: 2
   slug: acuris-geo-com-suggest-api
 - baseURL: https://api.acuris-geo.com
   baseurl_source: declared
   conformant_ops: 1
   description: Address validation and free-tier transactions
   name: acuris-geo-com Validation API
+  phrasing_intents:
+  - id: validateAddress
+    intent: Validate a single address
+    question: How do I check whether a single address is valid in a given country?
+  - id: validateCredits
+    intent: Check free validations remaining
+    question: How many free address validations can I still run today?
+  - id: validateAddressBatch
+    intent: Validate up to 200 addresses at once
+    question: Can I validate a batch of addresses in one request?
+  - id: validateAddressCreateJob
+    intent: Submit a large async address-validation job
+    question: How do I validate a list of more than 200 addresses?
+  - id: validateAddressGetJob
+    intent: Get the results of an async validation job
+    question: Where do I get the results of a large address-validation job?
+  phrasing_ops: 5
   slug: acuris-geo-com-validation-api
 - baseURL: https://api.acuris-geo.com
   baseurl_source: declared
   description: Stable `/v1/*` mirrors of the core endpoints. Behaviour is identical to the unversioned routes above — same engine, same response schema — but the path is guaranteed not to change, so prefer these for
   name: acuris-geo-com Versioned aliases (v1) API
+  phrasing_intents:
+  - id: validateAddressV1
+    intent: Validate an address
+    question: How do I check whether an address is valid in a given country?
+  - id: validateAddressBatchV1
+    intent: Validate up to 200 addresses at once
+    question: Can I validate a batch of addresses in a single request?
+  - id: geocodeV1
+    intent: Geocode an address
+    question: How do I turn an address into latitude and longitude?
+  - id: reverseGeocodeV1
+    intent: Find addresses near a coordinate
+    question: Which addresses are near a given latitude and longitude?
+  phrasing_ops: 4
   slug: acuris-geo-com-versioned-aliases-v1-api
-artifact_total: 29
+artifact_total: 28
 common:
+- group: other
+  href: https://artifacts.apis.io/acuris-geo-com/capabilities/acuris-geo-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/acuris-geo-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/acuris-geo-com/agentic-access/acuris-geo-com-agentic-access.yml
   title: ''
@@ -251,6 +343,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/acuris-geo-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/acuris-gmbh/acuris-agent-context
 created: '2026-10-30'
 description: Acuris Geo provides developer APIs for global address validation and geocoding across more than 240 countries, delivering point-coordinate precision, forward and reverse geocoding, UK Royal Mail PAF data (UDPRN/UPRN), and eIDAS 2.0 EUDI Wallet verification. The service offers real-time responses and includes an open-source MCP server for AI assistants such as Claude, Cursor, and Copilot. It serves worldwide customers seeking reliable location data and compliance-ready address services.
 finops:
@@ -304,12 +400,12 @@ overview: 'acuris-geo-com publishes 1 API contract, indexed on the [APIs.io](htt
   The acuris-geo-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  acuris-geo-com''s developer surface includes authentication, support, sandbox, API reference, getting-started guide, and 28 more developer resources.'
+  acuris-geo-com''s developer surface includes authentication, support, sandbox, API reference, getting-started guide, and 30 more developer resources.'
 plans:
 - name: acuris-geo-com Plans Pricing
   plan_count: 1
   slug: acuris-geo-com-plans-pricing
-random_paper: 19
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: acuris-geo-com Rate Limits
@@ -327,21 +423,16 @@ rules:
     info: 1
     warn: 0
   slug: acuris-geo-com-rules
-scopes:
-- name: acuris-geo-com Scopes
-  scope_count: 0
-  slug: acuris-geo-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 57.8
+  composite: 56.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -349,22 +440,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.51
+    base: 56.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.8
+    uncapped: 56.01
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 68.0
     catalog_earned_first_party: 8.0
     catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -1.8
   facets:
     access_clarity: 66.0
     contract_governance: 33.3
     contract_quality: 69.9
-    developer_ergonomics: 66.0
+    developer_ergonomics: 64.4
     discoverability: 61.7
     operational_transparency: 19.0
   needs_work:
@@ -373,7 +464,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.5
+  previous_composite: 57.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -389,9 +480,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

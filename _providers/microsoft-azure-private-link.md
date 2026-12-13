@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-28'
+  score: 27.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -59,28 +61,103 @@ apis:
   baseurl_source: declared
   description: The PrivateDnsZoneGroups API from Microsoft Azure Private Link — 2 operation(s) for privatednszonegroups.
   name: Microsoft Azure Private Link Private Dns Zone Groups API
+  phrasing_intents:
+  - id: PrivateDnsZoneGroups_Delete
+    intent: Delete a private DNS zone group
+    question: How do I detach DNS zones from a private endpoint?
+  - id: PrivateDnsZoneGroups_Get
+    intent: Get a private DNS zone group
+    question: Which DNS zone group is attached to my private endpoint?
+  - id: PrivateDnsZoneGroups_CreateOrUpdate
+    intent: Create or update a private DNS zone group
+    question: How do I attach DNS zones to a private endpoint?
+  - id: PrivateDnsZoneGroups_List
+    intent: List private DNS zone groups on a private endpoint
+    question: What DNS zone groups are attached to a private endpoint?
+  phrasing_ops: 4
   slug: microsoft-azure-private-link-privatednszonegroups-api
 - baseURL: https://management.azure.com/
   baseurl_source: declared
   description: The PrivateLinkService API from Microsoft Azure Private Link — 1 operation(s) for privatelinkservice.
   name: Microsoft Azure Private Link Private Link Service API
+  phrasing_intents:
+  - id: PrivateLinkServices_CreateOrUpdate
+    intent: Create or update a private link service
+    question: How do I create a private link service so users can reach my backend over a private endpoint?
+  phrasing_ops: 1
   slug: microsoft-azure-private-link-privatelinkservice-api
 - baseURL: https://management.azure.com/
   baseurl_source: declared
   description: The PrivateLinkServices API from Microsoft Azure Private Link — 9 operation(s) for privatelinkservices.
   name: Microsoft Azure Private Link Private Link Services API
+  phrasing_intents:
+  - id: PrivateLinkServices_Delete
+    intent: Delete a private link service
+    question: How do I delete a private link service I no longer use?
+  - id: PrivateLinkServices_Get
+    intent: Get a private link service
+    question: How do I look up a private link service in a resource group?
+  - id: PrivateLinkServices_List
+    intent: List private link services in a resource group
+    question: Which private link services exist in my resource group?
+  - id: PrivateLinkServices_ListBySubscription
+    intent: List private link services in a subscription
+    question: What private link services are available across my whole subscription?
+  - id: PrivateLinkServices_GetPrivateEndpointConnection
+    intent: Get a private endpoint connection on a private link service
+    question: What is the state of one private endpoint connection on my private link service?
+  - id: PrivateLinkServices_UpdatePrivateEndpointConnection
+    intent: Approve or reject a private endpoint connection
+    question: How do I approve a private endpoint connection on a private link service?
+  - id: PrivateLinkServices_DeletePrivateEndpointConnection
+    intent: Delete a private endpoint connection
+    question: How do I remove an endpoint connection from a private link service?
+  - id: PrivateLinkServices_ListPrivateEndpointConnections
+    intent: List endpoint connections on a private link service
+    question: Which private endpoint connections are attached to a private link service?
+  phrasing_ops: 12
   slug: microsoft-azure-private-link-privatelinkservices-api
 - baseURL: https://management.azure.com/
   baseurl_source: declared
   description: The Subscriptions API from Microsoft Azure Private Link — 2 operation(s) for subscriptions.
   name: Microsoft Azure Private Link Subscriptions API
+  phrasing_intents:
+  - id: AvailablePrivateEndpointTypes_List
+    intent: List private endpoint types for a region
+    question: Which resource types can I link to a private endpoint in a given region?
+  - id: AvailablePrivateEndpointTypes_ListByResourceGroup
+    intent: List private endpoint types for a resource group and region
+    question: Which resource types can be linked to a private endpoint within a specific resource group in a region?
+  phrasing_ops: 2
   slug: microsoft-azure-private-link-subscriptions-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Private Endpoints API from Microsoft Azure Private Link — 3 operation(s) for private endpoints.
   name: Microsoft Azure Private Link Private Endpoints API
+  phrasing_intents:
+  - id: PrivateEndpoints_Delete
+    intent: Delete a private endpoint
+    question: How do I remove a private endpoint from a resource group?
+  - id: PrivateEndpoints_Get
+    intent: Get a private endpoint
+    question: How do I look up one private endpoint in a resource group?
+  - id: PrivateEndpoints_CreateOrUpdate
+    intent: Create or update a private endpoint
+    question: How do I create a private endpoint to connect to a private link resource?
+  - id: PrivateEndpoints_List
+    intent: List private endpoints in a resource group
+    question: Which private endpoints exist in my resource group?
+  - id: PrivateEndpoints_ListBySubscription
+    intent: List private endpoints in a subscription
+    question: What private endpoints are in my whole subscription?
+  phrasing_ops: 5
   slug: microsoft-azure-private-link-private-endpoints-api
-artifact_total: 34
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Operations operations
+  name: Microsoft Azure Private Link Operations API
+  slug: microsoft-azure-private-link-operations-api
+artifact_total: 35
 collections:
 - collection_type: open
   name: Azure Private Link REST Operations API
@@ -413,7 +490,7 @@ modified: '2026-11-05'
 name: Microsoft Azure Private Link
 nav: Providers
 network: true
-overview: 'Microsoft Azure Private Link publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Private Dns Zone Groups API, Private Link Service API, Private Link Services API, and 2 more. Tagged areas include Networking, Private Connectivity, Cloud Infrastructure, Virtual Networks, and DNS.
+overview: 'Microsoft Azure Private Link publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Private Dns Zone Groups API, Private Link Service API, Private Link Services API, and 3 more. Tagged areas include Networking, Private Connectivity, Cloud Infrastructure, Virtual Networks, and DNS.
 
 
   The Microsoft Azure Private Link catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -424,7 +501,7 @@ plans:
 - name: Microsoft Azure Private Link Plans Pricing
   plan_count: 0
   slug: microsoft-azure-private-link-plans-pricing
-random_paper: 1
+random_paper: 5
 rate_limits:
 - limit_count: 6
   name: Microsoft Azure Private Link Rate Limits
@@ -449,7 +526,7 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 71.3
+  composite: 71.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -464,9 +541,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 65.25
+    base: 65.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.27
+    uncapped: 71.94
   coverage:
     artifact_dirs: 45
     catalog_earned: 77.8
@@ -474,23 +551,23 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 61.1
-    developer_ergonomics: 73.2
+    contract_quality: 63.3
+    developer_ergonomics: 73.8
     discoverability: 91.1
     operational_transparency: 83.3
-  previous_composite: 71.3
+  previous_composite: 71.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 16
+      marker_coverage: 42.9
+      total: 7
     mcp: derived
     skills: derived
   regulatory:
@@ -499,8 +576,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

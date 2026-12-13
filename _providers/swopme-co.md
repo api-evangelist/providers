@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-28'
+  score: 33.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 71
   human_in_the_loop: 22
@@ -56,6 +58,11 @@ apis:
 - description: Swop API provides endpoints for decentralized identity, payments, and AI agent interactions.
   name: Swop API
   slug: swop-api
+- baseURL: https://mcp.swopme.co
+  baseurl_source: declared
+  description: Swop API as documented publicly. Contract generated from the documentation by API Evangelist (2026-11-26); not the provider's own document.
+  name: Swop API
+  slug: swopme-co-api
 - baseURL: https://mcp.swopme.co
   baseurl_source: declared
   description: Organization, project, environment, and policy management
@@ -111,11 +118,6 @@ apis:
   description: Health, capabilities, and infrastructure status
   name: Swop System API
   slug: swopme-co-system-api
-- baseURL: https://mcp.swopme.co
-  baseurl_source: declared
-  description: Swop API as documented publicly. Contract generated from the documentation by API Evangelist (2026-11-26); not the provider's own document.
-  name: Swop API
-  slug: swopme-co-api
 artifact_total: 36
 asyncapis:
 - description: ''
@@ -295,7 +297,7 @@ modified: '2026-11-26'
 name: Swop
 nav: Providers
 network: true
-overview: 'Swop publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Control API, OIDC API, Runtime Accounts API, and 10 more. Tagged areas include Company, Decentralized, Identity, Payments, and Artificial Intelligence.
+overview: 'Swop publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Control API, OIDC API, and 11 more. Tagged areas include Company, Decentralized, Identity, Payments, and Artificial Intelligence.
 
 
   The Swop catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -306,7 +308,7 @@ plans:
 - name: Swop Plans Pricing
   plan_count: 1
   slug: swopme-co-plans-pricing
-random_paper: 12
+random_paper: 26
 rate_limits:
 - limit_count: 2
   name: Swop Rate Limits
@@ -326,7 +328,7 @@ rules:
   slug: swopme-co-rules
 score:
   band: developing
-  composite: 50.4
+  composite: 49.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -341,25 +343,25 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 49.39
+    base: 48.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.35
+    uncapped: 49.17
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 73.8
     catalog_earned_first_party: 16.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.5
+  delta: -0.7
   facets:
     access_clarity: 34.0
     contract_governance: 22.0
     contract_quality: 64.9
-    developer_ergonomics: 57.1
+    developer_ergonomics: 51.2
     discoverability: 64.3
     operational_transparency: 45.2
-  previous_composite: 46.9
+  previous_composite: 49.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -376,8 +378,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 15.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

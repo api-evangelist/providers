@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,7 +33,8 @@ agent_readiness:
     onboarding_descriptor: true
     openapi_examples: partial
     operation_distinctiveness: na
-    pagination_ratio: na
+    oss_agent_tooling: na
+    pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.3
-  scored_at: '2026-11-28'
+  score: 40.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -55,46 +57,127 @@ apis:
   baseurl_source: declared
   description: Проверка токена и контекста организации.
   name: AppsMax Access API
+  phrasing_intents:
+  - id: ping
+    intent: Check that my API token works
+    question: Is my API token still valid?
+  - id: getCurrentApiContext
+    intent: Get my API token and organization
+    question: Which organization does my API token belong to?
+  phrasing_ops: 2
   slug: appsmax-rest-api-v1-access-api
 - baseURL: https://telegram.appsmax.ru/api/v1
   baseurl_source: declared
   description: Заявки и их теги.
   name: AppsMax Applications API
+  phrasing_intents:
+  - id: listApplications
+    intent: List bot application requests
+    question: Which bot application requests have been submitted?
+  - id: createApplication
+    intent: Submit a bot application request
+    question: How do I submit a new application for a bot?
+  - id: getApplication
+    intent: Get a bot application request
+    question: What is the status of a specific application?
+  - id: syncApplicationTags
+    intent: Set tags on an application
+    question: How do I set the tags on an application?
+  phrasing_ops: 4
   slug: appsmax-rest-api-v1-applications-api
 - baseURL: https://telegram.appsmax.ru/api/v1
   baseurl_source: declared
   description: Боты и их безопасные сведения о подключении без секретов.
   name: AppsMax Bots API
+  phrasing_intents:
+  - id: listBots
+    intent: List my bots
+    question: Which bots are registered on my AppsMax account?
+  - id: getBot
+    intent: Get one bot
+    question: How do I look up a single bot by ID?
+  - id: listBotConnections
+    intent: List a bot's connections
+    question: Which connections does a bot have?
+  phrasing_ops: 3
   slug: appsmax-rest-api-v1-bots-api
 - baseURL: https://telegram.appsmax.ru/api/v1
   baseurl_source: declared
   description: Рассылки и их запуск.
   name: AppsMax Campaigns API
+  phrasing_intents:
+  - id: listCampaigns
+    intent: List bot campaigns
+    question: Which campaigns has my bot sent?
+  - id: createCampaign
+    intent: Create a bot campaign
+    question: How do I create a scheduled campaign for my bot?
+  - id: getCampaign
+    intent: Get a bot campaign
+    question: What content and status does a campaign have?
+  - id: runCampaign
+    intent: Run a bot campaign
+    question: How do I start a scheduled campaign?
+  phrasing_ops: 4
   slug: appsmax-rest-api-v1-campaigns-api
 - baseURL: https://telegram.appsmax.ru/api/v1
   baseurl_source: declared
   description: Сценарии и воронки ботов.
   name: AppsMax Funnels API
+  phrasing_intents:
+  - id: listFunnels
+    intent: List chatbot funnels
+    question: Which chatbot funnels are set up for my bot?
+  phrasing_ops: 1
   slug: appsmax-rest-api-v1-funnels-api
 - baseURL: https://telegram.appsmax.ru/api/v1
   baseurl_source: declared
   description: Элементы интерактивного меню ботов.
   name: AppsMax Interactive menu API
+  phrasing_intents:
+  - id: listInteractiveMenuItems
+    intent: List interactive menu items
+    question: What items are in the interactive menu for my bot?
+  phrasing_ops: 1
   slug: appsmax-rest-api-v1-interactive-menu-api
 - baseURL: https://telegram.appsmax.ru/api/v1
   baseurl_source: declared
   description: Мини-приложения организации.
   name: AppsMax Miniapps API
+  phrasing_intents:
+  - id: listMiniapps
+    intent: List mini-apps
+    question: Which mini-apps are registered on my bot?
+  phrasing_ops: 1
   slug: appsmax-rest-api-v1-miniapps-api
 - baseURL: https://telegram.appsmax.ru/api/v1
   baseurl_source: declared
   description: Организация, к которой привязан токен.
   name: AppsMax Organizations API
+  phrasing_intents:
+  - id: listOrganizations
+    intent: Get the current organization
+    question: Which organization is my API key authenticated against?
+  phrasing_ops: 1
   slug: appsmax-rest-api-v1-organizations-api
 - baseURL: https://telegram.appsmax.ru/api/v1
   baseurl_source: declared
   description: Подписчики и их сегментационные теги.
   name: AppsMax Subscribers API
+  phrasing_intents:
+  - id: listSubscribers
+    intent: List subscribers
+    question: Which subscribers are on a given channel?
+  - id: upsertSubscriber
+    intent: Create or update a subscriber
+    question: How do I add a new subscriber to a bot?
+  - id: getSubscriber
+    intent: Get a subscriber
+    question: What are the details of one subscriber?
+  - id: updateSubscriber
+    intent: Update a subscriber
+    question: How do I change a subscriber's status?
+  phrasing_ops: 4
   slug: appsmax-rest-api-v1-subscribers-api
 artifact_total: 32
 collections:
@@ -348,7 +431,7 @@ scopes:
   summary_line: 12 scopes
 score:
   band: strong
-  composite: 65.3
+  composite: 65.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -363,9 +446,9 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 58.78
+    base: 59.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.31
+    uncapped: 65.94
   coverage:
     artifact_dirs: 37
     catalog_earned: 68.5
@@ -373,12 +456,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
     access_clarity: 78.7
     contract_governance: 18.2
-    contract_quality: 58.0
-    developer_ergonomics: 63.7
+    contract_quality: 61.7
+    developer_ergonomics: 62.2
     discoverability: 80.4
     operational_transparency: 42.9
   previous_composite: 65.3
@@ -386,7 +469,7 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 9
@@ -398,8 +481,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -22,10 +22,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -40,6 +41,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: true
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -48,8 +50,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.5
-  scored_at: '2026-11-28'
+  score: 55.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 674
   human_in_the_loop: 7
@@ -2466,6 +2468,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/hubspot-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hubspot/agent-cli-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hubspot/hubspot-mcp-plugins
 created: 2023/11/14
 description: HubSpot is an AI-native customer platform built around the Smart CRM, unifying marketing, sales, customer service, content, commerce and operations on a single shared customer record. Its developer platform exposes that record through a broad REST surface at api.hubapi.com covering CRM objects and associations, engagements, lists and segments, marketing and transactional email, CMS pages, blogs and HubDB, conversations, commerce payments and subscriptions, custom workflow actions, webhooks and analytics events. HubSpot ships first-party Node, Python, Ruby and PHP clients, a CLI, OAuth 2.0 with a granular scope model, a public developer changelog, date-based API versioning and a hosted MCP server for agents.
 examples:
@@ -9370,7 +9380,7 @@ overview: 'HubSpot publishes 107 API contracts, indexed on the [APIs.io](https:/
   The HubSpot catalog on APIs.io includes 1 event-driven AsyncAPI specification, 61 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  HubSpot''s developer surface includes authentication, API reference, developer portal, documentation, changelog, support, engineering blog, and 183 more developer resources.'
+  HubSpot''s developer surface includes authentication, API reference, developer portal, documentation, changelog, support, engineering blog, and 185 more developer resources.'
 plans:
 - name: HubSpot Plans Pricing
   plan_count: 4
@@ -9378,7 +9388,7 @@ plans:
 - name: HubSpot Price Estimates
   plan_count: 0
   slug: hubspot-price-estimates
-random_paper: 19
+random_paper: 17
 rate_limits:
 - limit_count: 13
   name: HubSpot Rate Limits
@@ -9438,7 +9448,7 @@ scopes:
   summary_line: 29 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 92.3
+  composite: 94.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -9453,23 +9463,23 @@ score:
       mean: 7.06
       score: 100.0
       weight: 0.1
-    base: 78.54
+    base: 80.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 92.34
+    uncapped: 94.04
   coverage:
-    artifact_dirs: 55
-    catalog_earned: 77.0
+    artifact_dirs: 56
+    catalog_earned: 87.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 38.0
+    catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.7
   facets:
     access_clarity: 100.0
     contract_governance: 45.5
     contract_quality: 65.4
-    developer_ergonomics: 94.6
-    discoverability: 66.7
+    developer_ergonomics: 94.8
+    discoverability: 83.3
     operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -9493,8 +9503,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

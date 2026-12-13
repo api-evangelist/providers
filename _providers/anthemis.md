@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-11-28'
+  generated: '2026-07-22'
   label: Unknown
   method: derived
   onboarding: unknown
@@ -17,11 +17,11 @@ description: 'Anthemis Group is a London-based venture capital and asset managem
   Corporation.'
 image: https://www.anthemis.com/favicon.ico
 layout: provider
-modified: '2026-07-17'
+modified: '2026-12-06'
 name: Anthemis Group
 nav: Providers
 network: true
-random_paper: 25
+random_paper: 17
 slug: anthemis
 tags:
 - Venture Capital

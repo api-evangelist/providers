@@ -15,12 +15,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -43,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-28'
+  score: 39.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 0
@@ -602,6 +605,14 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/commercetools-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/commercetools/commercetools-ai-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/commercetools/commercetools-anthropic-agents
 created: '2025-09-15'
 description: commercetools is the leading composable, headless, API-first Commerce platform powering large-scale B2C, B2B, and marketplace digital commerce for enterprise brands. The platform exposes a broad API surface organized into the HTTP API (core REST interface), GraphQL API (flexible query and mutation alternative), Import API (bulk data ingestion), Change History API (audit log), Checkout API (managed checkout configuration), and Merchant Center Customizations API (custom UI extensions). It is complemented by official SDKs (TypeScript, Java, PHP, .NET, Python) and AsyncAPI-based subscriptions for event-driven integrations.
 features:
@@ -1007,12 +1018,12 @@ overview: 'commercetools publishes 3 API contracts, indexed on the [APIs.io](htt
   The commercetools catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  commercetools'' developer surface includes support, signup flow, getting-started guide, changelog, authentication, documentation, pricing, and 39 more developer resources.'
+  commercetools'' developer surface includes support, signup flow, getting-started guide, changelog, authentication, documentation, pricing, and 41 more developer resources.'
 plans:
 - name: commercetools Plans Pricing
   plan_count: 1
   slug: commercetools-plans-pricing
-random_paper: 0
+random_paper: 4
 rate_limits:
 - limit_count: 1
   name: commercetools Rate Limits
@@ -1060,7 +1071,7 @@ scopes:
   summary_line: 87 scopes
 score:
   band: strong
-  composite: 60.3
+  composite: 61.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1075,22 +1086,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 57.72
+    base: 58.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.27
+    uncapped: 61.31
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 78.8
     catalog_earned_first_party: 16.0
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
     contract_quality: 73.3
-    developer_ergonomics: 48.8
+    developer_ergonomics: 54.0
     discoverability: 80.0
     operational_transparency: 64.3
   previous_composite: 60.3
@@ -1109,8 +1120,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-28'
+  score: 30.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -92,7 +94,7 @@ apis:
   description: Universal and Meaningful Connectivity targets and scores.
   name: ITU UMC API
   slug: itu-umc-api
-artifact_total: 17
+artifact_total: 33
 collections:
 - collection_type: open
   name: ITU DataHub API
@@ -101,6 +103,59 @@ collections:
   name: ITU Proximity to Fibre Node API
   slug: open-itu-proximity
 common:
+- group: design
+  href: https://artifacts.apis.io/itu/rules/itu-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/itu-rules.yml
+- group: design
+  href: https://artifacts.apis.io/itu/json-ld/itu-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/itu-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/itu/vocabulary/itu-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/itu-vocabulary.yml
+- group: start
+  href: https://artifacts.apis.io/itu/sandbox/itu-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/itu-sandbox.yml
+- group: operate
+  href: https://artifacts.apis.io/itu/lifecycle/itu-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/itu-lifecycle.yml
+- group: agent
+  href: https://artifacts.apis.io/itu/llms/itu-bbmaps-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/itu-bbmaps-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/itu/well-known/itu-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/itu-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/itu/hosts/itu-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/itu-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/itu/vendors/itu-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/itu-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.itu.int/hub/news/
+- group: company
+  title: ''
+  type: Website
+  url: https://www.itu.int
 - group: other
   href: https://artifacts.apis.io/itu/overlays/itu-datahub-overlay.yaml
   title: ''
@@ -161,11 +216,6 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/itu-mcp.yml
-- group: build
-  href: https://artifacts.apis.io/itu/mcp/itu-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/itu-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/itu/skills/_index.yml
   title: ''
@@ -192,10 +242,6 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/ITUINT
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/itu
 - group: company
   title: ''
   type: Blog
@@ -227,10 +273,69 @@ common:
   title: ''
   type: DataLicense
   url: data-license/itu-data-license.yml
+coverage:
+  checked: '2026-12-09'
+  detail: Documentation page https://www.itu.int/en/ITU-D/Technology/Pages/EmergingTechnologiesPages/api.aspx returns HTML with no OpenAPI/AsyncAPI/GraphQL spec.
+  evidence:
+  - status: 200
+    url: https://www.itu.int/en/ITU-D/Technology/Pages/EmergingTechnologiesPages/api.aspx
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-25'
 description: 'The International Telecommunication Union (ITU) is the United Nations specialized agency for information and communication technologies, headquartered in Geneva and made up of 194 Member States plus roughly 1,000 sector members. It sits at the top of the global telecom value chain rather than inside it: ITU-R allocates the global radio spectrum and manages the master international frequency register and satellite filings, ITU-T publishes the Recommendations that define interoperable telecom networks, and ITU-D collects and publishes the world''s reference ICT statistics. Its market is Global by treaty. Its API posture is genuinely open but entirely undeclared: ITU operates real, anonymously callable HTTP APIs behind the DataHub statistics portal and behind an ITU-D "Proximity to Fibre Node" demonstration built on the ITU Broadband Maps, and neither requires a key, a login, or a partner agreement — but there is no developer portal, no api.itu.int, no published OpenAPI, no SDK,
   no terms of programmatic use, and the official ITU GitHub organization has zero public repositories. ITU is not a CAMARA participant and not a GSMA Open Gateway operator; network APIs are being standardised outside the UN system, and ITU''s role in that layer is limited to the IMT requirements framework rather than any callable interface.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: AggregatePoint
+  property_count: 14
+  slug: itu-aggregate-point
+- name: Country
+  property_count: 5
+  slug: itu-country
+- name: Dashboard
+  property_count: 6
+  slug: itu-dashboard
+- name: DataPoint
+  property_count: 10
+  slug: itu-data-point
+- name: Dataset
+  property_count: 8
+  slug: itu-dataset
+- name: IdiNode
+  property_count: 5
+  slug: itu-idi-node
+- name: IdiScore
+  property_count: 5
+  slug: itu-idi-score
+- name: IndicatorCategory
+  property_count: 3
+  slug: itu-indicator-category
+- name: IndicatorDefinition
+  property_count: 29
+  slug: itu-indicator-definition
+- name: Region
+  property_count: 4
+  slug: itu-region
+- name: UmcCountryScore
+  property_count: 17
+  slug: itu-umc-country-score
+- name: UmcIndicator
+  property_count: 16
+  slug: itu-umc-indicator
+- name: UmcMacro
+  property_count: 2
+  slug: itu-umc-macro
+- name: UmcTarget
+  property_count: 4
+  slug: itu-umc-target
+- name: UmcTopic
+  property_count: 2
+  slug: itu-umc-topic
+jsonld:
+- class_count: 18
+  name: Itu Context
+  property_count: 87
+  slug: itu-context
 layout: provider
 modified: '2026-07-26'
 name: ITU
@@ -239,27 +344,27 @@ network: true
 overview: 'ITU publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Dashboards API, Data API, IDI API, and 5 more. Tagged areas include Telecommunications, Global, Regulator, Standards, and Spectrum.
 
 
-  The ITU catalog on APIs.io includes 1 Spectral governance ruleset.
+  The ITU catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ITU''s developer surface includes authentication, code examples, documentation, engineering blog, support, and 22 more developer resources.'
-random_paper: 0
+  ITU''s developer surface includes sandbox, authentication, code examples, documentation, engineering blog, support, and 30 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
-  effective_rule_count: 103
+  effective_rule_count: 105
   extends:
   - spectral:oas
   name: ITU API Rules
-  rule_count: 62
+  rule_count: 64
   severity_counts:
-    error: 58
+    error: 60
     hint: 0
     info: 1
     warn: 3
   slug: itu-rules
 score:
   band: thin
-  composite: 27.0
+  composite: 34.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -274,24 +379,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 27.64
+    base: 35.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.0
+    uncapped: 34.38
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 41.5
+    artifact_dirs: 34
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.4
   facets:
     access_clarity: 27.7
-    contract_governance: 18.2
-    contract_quality: 17.9
-    developer_ergonomics: 37.5
-    discoverability: 73.2
-    operational_transparency: 4.8
+    contract_governance: 22.0
+    contract_quality: 32.7
+    developer_ergonomics: 48.1
+    discoverability: 75.0
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -317,16 +422,16 @@ score:
       marker_coverage: 100.0
       total: 8
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
     score: 20.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -342,11 +447,11 @@ security:
   summary_line: TLSv1.3 · DMARC
 skill_count: 3
 skills:
-- name: Build a country connectivity scorecard from ITU
+- name: build-a-country-connectivity-scorecard-from-itu
   slug: itu-country-connectivity-scorecard
-- name: Score coordinates against ITU fibre infrastructure
+- name: score-coordinates-against-itu-fibre-infrastructure
   slug: itu-fibre-proximity-batch
-- name: Look up an ITU ICT indicator for a country
+- name: look-up-an-itu-ict-indicator-for-a-country
   slug: itu-lookup-ict-indicator
 slug: itu
 tags:
@@ -360,5 +465,5 @@ tags:
 - ICT Statistics
 - Open Data
 - United Nations
-website: https://www.itu.int/
+website: https://www.itu.int
 ---

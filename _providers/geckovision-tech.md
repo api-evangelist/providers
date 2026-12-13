@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: documented
     rate_limit_signal: verified
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 48.5
-  scored_at: '2026-11-28'
+  score: 48.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -195,6 +197,18 @@ common:
   title: ''
   type: Website
   url: https://geckovision.tech/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://geckovision.tech/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.geckovision.tech/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.geckovision.tech/.well-known/skills/index.json
 created: '2026-11-09'
 description: Gecko provides a platform that aggregates and curates factual data for AI agents. It enables agents to access verified sources, approve payments, and retrieve information across a wide range of domains, ensuring transparency and control over data usage. The service emphasizes data provenance, living data updates, and compliance with Model Context Protocol standards, offering tools for enrichment, sourcing, and secure payment handling.
 image: https://geckovision.tech/opengraph-image?8264ba119c7358d5
@@ -214,8 +228,8 @@ overview: 'Gecko publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Gecko catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Gecko''s developer surface includes authentication, engineering blog, documentation, API reference, and 24 more developer resources.'
-random_paper: 12
+  Gecko''s developer surface includes authentication, engineering blog, documentation, API reference, and 27 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -231,7 +245,7 @@ rules:
   slug: geckovision-tech-rules
 score:
   band: developing
-  composite: 42.0
+  composite: 40.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -246,22 +260,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.33
+    base: 40.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.03
+    uncapped: 40.89
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 47.8
     catalog_earned_first_party: 0.0
     catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.1
   facets:
     access_clarity: 19.1
     contract_governance: 22.0
     contract_quality: 59.7
-    developer_ergonomics: 42.3
+    developer_ergonomics: 36.6
     discoverability: 83.9
     operational_transparency: 23.8
   previous_composite: 42.0
@@ -281,12 +295,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/geckovision-tech/geckovision-tech-2026-12-08T211514.png
 security:
 - kind: authentication
   name: Gecko Authentication

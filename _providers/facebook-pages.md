@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-28'
+  score: 27.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -111,7 +113,7 @@ apis:
   description: The Tagged API from Facebook Pages API — 1 operation(s) for tagged.
   name: Facebook Pages API Tagged API
   slug: facebook-pages-tagged-api
-artifact_total: 28
+artifact_total: 34
 collections:
 - collection_type: open
   name: Meta Graph API - Pages Comments API
@@ -150,6 +152,56 @@ collections:
   name: Meta Graph API - Pages
   slug: open-facebook-pages
 common:
+- group: build
+  href: https://artifacts.apis.io/facebook-pages/packages/facebook-pages-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/facebook-pages-packages.yml
+- group: build
+  href: https://artifacts.apis.io/facebook-pages/packages/facebook-pages-packages.yml
+  title: ''
+  type: Packages
+  url: packages/facebook-pages-packages.yml
+- group: design
+  href: https://artifacts.apis.io/facebook-pages/rules/facebook-pages-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/facebook-pages-rules.yml
+- group: design
+  href: https://artifacts.apis.io/facebook-pages/json-ld/facebook-pages-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/facebook-pages-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/facebook-pages/vocabulary/facebook-pages-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/facebook-pages-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/facebook-pages/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/facebook-pages/data-model/facebook-pages-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/facebook-pages-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/facebook-pages/conformance/facebook-pages-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/facebook-pages-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/facebook-pages/hosts/facebook-pages-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/facebook-pages-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/facebook-pages/integrations/facebook-pages-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/facebook-pages-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/facebook-pages/capabilities/facebook-pages-capability-edges.yml
   title: ''
@@ -205,6 +257,18 @@ common:
 created: '2026-05-11'
 description: The Facebook Pages API is part of the Meta Graph API and allows applications to manage Facebook Pages, including posting content, reading insights, moderating comments, managing tabs and settings, and receiving real-time webhook updates for Page events. Access is granted via OAuth 2.0 Page access tokens with permission scopes such as pages_manage_posts, pages_read_engagement, and pages_messaging.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/facebook-pages.png
+json_schemas:
+- name: GraphCollection
+  property_count: 2
+  slug: facebook-pages-graph-collection
+- name: Page
+  property_count: 6
+  slug: facebook-pages-page
+jsonld:
+- class_count: 2
+  name: Facebook Pages Context
+  property_count: 8
+  slug: facebook-pages-context
 layout: provider
 modified: '2026-05-11'
 name: Facebook Pages API
@@ -213,11 +277,11 @@ network: true
 overview: 'Facebook Pages API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Comments API, Conversations API, Feed API, and 9 more. Tagged areas include Social Media, Facebook, Meta Graph API, Pages, and Content Publishing.
 
 
-  The Facebook Pages API catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Facebook Pages API catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Facebook Pages API''s developer surface includes authentication, documentation, pricing, signup flow, support, engineering blog, and 6 more developer resources.'
-random_paper: 21
+  Facebook Pages API''s developer surface includes authentication, documentation, pricing, signup flow, support, engineering blog, and 16 more developer resources.'
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -238,14 +302,14 @@ scopes:
   summary_line: 7 scopes · authorizationCode
 score:
   band: thin
-  composite: 30.4
+  composite: 35.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.09
+      contribution: 0.83
       facet: regulatory
       mean: 15.1
-      score: 15.7
+      score: 20.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -253,41 +317,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.04
+    base: 35.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.42
+    uncapped: 35.52
   coverage:
-    artifact_dirs: 13
-    catalog_earned: 41.5
+    artifact_dirs: 25
+    catalog_earned: 53.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 61.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.1
   facets:
     access_clarity: 19.1
-    contract_governance: 13.6
-    contract_quality: 46.5
-    developer_ergonomics: 28.6
+    contract_governance: 22.0
+    contract_quality: 53.5
+    developer_ergonomics: 36.6
     discoverability: 73.2
     operational_transparency: 7.1
   previous_composite: 30.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 11
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 20.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -297,6 +364,14 @@ security:
   name: Facebook Pages API Authentication
   slug: facebook-pages-authentication
   summary_line: oauth2 · 1 scheme
+skill_count: 3
+skills:
+- name: facebook-pages-feed-manage
+  slug: facebook-pages-feed-manage
+- name: facebook-pages-manage-page
+  slug: facebook-pages-manage-page
+- name: facebook-pages-manage-subscribed-apps
+  slug: facebook-pages-manage-subscribed-apps
 slug: facebook-pages
 tags:
 - Social Media

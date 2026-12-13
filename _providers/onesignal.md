@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 70.1
-  scored_at: '2026-11-28'
+  score: 69.1
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - baseURL: https://api.onesignal.com
@@ -428,6 +430,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/onesignal-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/onesignal/onesignal-ai-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/onesignal/onesignal-agent-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/onesignal/onesignal-cursor-plugin
 created: '2026-05-08'
 description: OneSignal is a lifecycle customer engagement platform for mobile push, web push, email, SMS/RCS, in-app messaging and iOS Live Activities, orchestrated through Journeys, segments and a single REST API at api.onesignal.com. It reports 1.3 trillion messages a year across 200k apps and 1.5 billion monthly active users. The developer surface is a published OpenAPI 3.1 contract, a full set of first-party server and client SDKs, a hosted OAuth-authenticated MCP server, an A2A agent card and six provider-published Agent Skills.
 finops:
@@ -454,7 +468,7 @@ overview: 'OneSignal publishes 2 API contracts, indexed on the [APIs.io](https:/
   The OneSignal catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  OneSignal''s developer surface includes authentication, engineering blog, changelog, CLI, documentation, API reference, getting-started guide, and 44 more developer resources.'
+  OneSignal''s developer surface includes authentication, engineering blog, changelog, CLI, documentation, API reference, getting-started guide, and 47 more developer resources.'
 plans:
 - name: OneSignal Plans Pricing
   plan_count: 4
@@ -462,7 +476,7 @@ plans:
 - name: OneSignal Price Estimates
   plan_count: 0
   slug: onesignal-price-estimates
-random_paper: 24
+random_paper: 8
 rate_limits:
 - limit_count: 6
   name: OneSignal Rate Limits
@@ -482,7 +496,7 @@ rules:
   slug: onesignal-rules
 score:
   band: exemplar
-  composite: 76.9
+  composite: 77.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -497,9 +511,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 70.06
+    base: 70.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.91
+    uncapped: 76.99
   coverage:
     artifact_dirs: 41
     catalog_earned: 68.5
@@ -507,12 +521,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 63.0
-    developer_ergonomics: 81.0
+    developer_ergonomics: 81.4
     discoverability: 85.0
     operational_transparency: 83.3
   jurisdiction:
@@ -536,8 +550,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 30.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

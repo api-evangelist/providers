@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Tugboat Logic is now OneTrust Certification Automation. Programmatic access, where available, is provided through the OneTrust developer platform. Legacy Tugboat Logic APIs are not separately document
@@ -118,7 +120,7 @@ plans:
 - name: Tugboat Logic Plans Pricing
   plan_count: 1
   slug: tugboat-logic-plans-pricing
-random_paper: 3
+random_paper: 13
 rate_limits:
 - limit_count: 1
   name: Tugboat Logic Rate Limits
@@ -134,9 +136,9 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    base: 11.55
+    base: 11.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.02
+    uncapped: 9.96
   coverage:
     artifact_dirs: 7
     catalog_earned: 36.0
@@ -149,7 +151,7 @@ score:
     access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 64.3
     operational_transparency: 4.8
   previous_composite: 10.0
@@ -160,8 +162,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

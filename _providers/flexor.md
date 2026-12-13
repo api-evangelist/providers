@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -104,7 +106,7 @@ overview: 'Flexor is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
 
   Flexor''s developer surface includes engineering blog and 8 more developer resources.'
-random_paper: 6
+random_paper: 12
 score:
   band: minimal
   composite: 7.0
@@ -116,11 +118,11 @@ score:
       mean: 15.1
       score: 3.6
       weight: 0.15
-    base: 8.75
+    base: 8.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.03
+    uncapped: 7.01
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -131,7 +133,7 @@ score:
     access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 57.1
     operational_transparency: 0.0
   needs_work:
@@ -149,13 +151,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 3.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/flexor/flexor-2026-12-08T210022.png
 security:
 - kind: domain-security
   name: Flexor Domain Security

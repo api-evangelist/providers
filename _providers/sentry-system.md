@@ -22,10 +22,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -40,6 +41,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -48,8 +50,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.8
-  scored_at: '2026-11-28'
+  score: 55.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 90
   human_in_the_loop: 0
@@ -1773,7 +1775,7 @@ plans:
 - name: Sentry Price Estimates
   plan_count: 0
   slug: sentry-system-price-estimates
-random_paper: 21
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: Sentry Rate Limits
@@ -1812,9 +1814,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 74.45
+    base: 74.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 80.46
+    uncapped: 80.5
   coverage:
     artifact_dirs: 49
     catalog_earned: 75.3
@@ -1827,7 +1829,7 @@ score:
     access_clarity: 97.9
     contract_governance: 28.0
     contract_quality: 72.1
-    developer_ergonomics: 89.9
+    developer_ergonomics: 90.1
     discoverability: 90.0
     operational_transparency: 50.0
   jurisdiction:
@@ -1852,8 +1854,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

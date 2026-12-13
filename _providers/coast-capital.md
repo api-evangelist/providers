@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 10.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 3
 common:
@@ -100,7 +102,7 @@ overview: 'Coast Capital Savings is profiled on the [APIs.io](https://apis.io/) 
 
 
   Coast Capital Savings'' developer surface includes authentication and 8 more developer resources.'
-random_paper: 17
+random_paper: 1
 scopes:
 - name: Coast Capital Savings Scopes
   scope_count: 2
@@ -117,9 +119,9 @@ score:
       mean: 20.4
       score: 25.2
       weight: 0.15
-    base: 11.8
+    base: 11.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.52
+    uncapped: 12.46
   coverage:
     artifact_dirs: 10
     catalog_earned: 27.0
@@ -132,7 +134,7 @@ score:
     access_clarity: 8.5
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
@@ -151,8 +153,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 25.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

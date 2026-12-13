@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API platform for open banking, providing sandbox and compliance tools.
@@ -130,10 +132,10 @@ overview: 'Open Bank Project is listed with 1 API on the [APIs.io](https://apis.
 
 
   Open Bank Project''s developer surface includes sandbox, documentation, API reference, support, engineering blog, and 11 more developer resources.'
-random_paper: 19
+random_paper: 9
 score:
   band: emerging
-  composite: 18.3
+  composite: 18.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -142,9 +144,9 @@ score:
       mean: 20.4
       score: 11.8
       weight: 0.15
-    base: 19.57
+    base: 19.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.28
+    uncapped: 18.1
   coverage:
     artifact_dirs: 13
     catalog_earned: 25.0
@@ -152,12 +154,12 @@ score:
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 23.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 38.1
+    developer_ergonomics: 37.2
     discoverability: 44.6
     operational_transparency: 4.8
   needs_work:
@@ -176,8 +178,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

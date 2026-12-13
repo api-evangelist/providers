@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Smart hospitality software API providing access to reservations, housekeeping, channel management, and analytics.
@@ -108,7 +110,7 @@ overview: 'umnify is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   umnify''s developer surface includes signup flow, engineering blog, and 7 more developer resources.'
-random_paper: 14
+random_paper: 20
 score:
   band: minimal
   composite: 10.1
@@ -120,9 +122,9 @@ score:
       mean: 15.1
       score: 3.9
       weight: 0.15
-    base: 11.77
+    base: 11.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.09
+    uncapped: 10.07
   coverage:
     artifact_dirs: 12
     catalog_earned: 32.0
@@ -135,7 +137,7 @@ score:
     access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 66.1
     operational_transparency: 0.0
   needs_work:
@@ -153,8 +155,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 3.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

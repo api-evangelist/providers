@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: deployed
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.8
-  scored_at: '2026-11-28'
+  score: 34.3
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Browser-side JavaScript API for the Osano Consent Management Platform, loaded from cmp.osano.com. Exposes functions (showDialog, showDrawer, getConsent, ready, addEventListener), properties (consentMo
@@ -563,7 +565,7 @@ plans:
 - name: Osano Price Estimates
   plan_count: 0
   slug: osano-price-estimates
-random_paper: 24
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Osano Rate Limits
@@ -582,8 +584,8 @@ rules:
     warn: 9
   slug: osano-rules
 score:
-  band: strong
-  composite: 54.3
+  band: developing
+  composite: 53.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -598,9 +600,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.29
+    base: 53.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.26
+    uncapped: 53.94
   coverage:
     artifact_dirs: 34
     catalog_earned: 56.5
@@ -608,12 +610,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 55.6
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 47.6
   jurisdiction:
@@ -645,8 +647,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

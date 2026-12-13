@@ -164,7 +164,7 @@ plans:
 - name: Funnelvo Plans Pricing
   plan_count: 2
   slug: funnelvo-com-plans-pricing
-random_paper: 19
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -178,6 +178,7 @@ rules:
     info: 1
     warn: 1
   slug: funnelvo-com-rules
+screenshot: https://apis.io/screenshots/funnelvo-com/funnelvo-com-2026-12-08T211059.png
 security:
 - kind: authentication
   name: Funnelvo Authentication

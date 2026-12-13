@@ -8,16 +8,18 @@ access_model:
   source:
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-28'
+  score: 35.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 85
   human_in_the_loop: 2
@@ -191,7 +194,7 @@ apis:
   description: The Direct Debits API from Form3 — 26 operation(s) for direct debits.
   name: Form3 Direct Debits API
   slug: form3-direct-debits-api
-artifact_total: 41
+artifact_total: 154
 asyncapis:
 - description: ''
   name: Form3 Notifications Webhooks
@@ -204,6 +207,39 @@ collections:
   name: Form3 Public API
   slug: open-form3-payments
 common:
+- group: design
+  href: https://artifacts.apis.io/form3/rules/form3-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/form3-rules.yml
+- group: design
+  href: https://artifacts.apis.io/form3/json-ld/form3-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/form3-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/form3/vocabulary/form3-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/form3-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/form3/hosts/form3-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/form3-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/form3/vendors/form3-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/form3-vendors.yml
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://www.form3.tech/platform/sandbox
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.form3.tech/company/team
 - group: other
   href: https://artifacts.apis.io/form3/capabilities/form3-capability-edges.yml
   title: ''
@@ -233,11 +269,6 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/form3-agentic-access.yml
-- group: auth
-  href: https://artifacts.apis.io/form3/scopes/form3-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/form3-scopes.yml
 - group: auth
   href: https://artifacts.apis.io/form3/authentication/form3-authentication.yml
   title: ''
@@ -370,10 +401,6 @@ common:
   url: https://status.form3.tech/
 - group: company
   title: ''
-  type: Blog
-  url: https://www.form3.tech/news
-- group: company
-  title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/form3
 - group: commercial
@@ -399,10 +426,356 @@ common:
   title: ''
   type: DataLicense
   url: data-license/form3-data-license.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://api-docs.form3.tech/
 created: '2026-07-24'
 description: Form3 is a United Kingdom-headquartered, cloud-native payments technology company offering account-to-account payment processing as a single, unified REST API to banks and fintechs. Founded in 2016 and headquartered in London, Form3 runs a fully managed, Payments-as-a-Service platform that connects customers to domestic and cross-border schemes - UK Faster Payments, Bacs and CHAPS, SEPA Credit Transfer, SEPA Instant and SEPA Direct Debit, and US instant rails - alongside Confirmation of Payee / Verification of Payee name-checking, direct debit mandate management, scheme-addressable account identification, event notifications (webhooks), and full audit trails. Its public API is REST built on the json:api specification, documented at api-docs.form3.tech with a downloadable Swagger 2.0 definition, and authenticated with OAuth2 client-credentials plus HTTP Message Signatures request signing and, in some environments, mutual TLS. Form3 is API-native and developer-facing but is a
   regulated B2B rail rather than an open self-serve signup product; production access is contracted.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: AccountAmendment
+  property_count: 1
+  slug: form3-account-amendment
+- name: AccountCreationResponse
+  property_count: 2
+  slug: form3-account-creation-response
+- name: AccountCreation
+  property_count: 1
+  slug: form3-account-creation
+- name: AccountDetailsListResponse
+  property_count: 2
+  slug: form3-account-details-list-response
+- name: AccountDetailsResponse
+  property_count: 2
+  slug: form3-account-details-response
+- name: AccountEventListResponse
+  property_count: 2
+  slug: form3-account-event-list-response
+- name: AccountIdentificationListResponse
+  property_count: 2
+  slug: form3-account-identification-list-response
+- name: AccountIdentificationRequest
+  property_count: 1
+  slug: form3-account-identification-request
+- name: AccountIdentificationResponse
+  property_count: 1
+  slug: form3-account-identification-response
+- name: AccountNumberDetailsResponse
+  property_count: 2
+  slug: form3-account-number-details-response
+- name: AceCreationResponse
+  property_count: 2
+  slug: form3-ace-creation-response
+- name: AceCreation
+  property_count: 1
+  slug: form3-ace-creation
+- name: AceDetailsListResponse
+  property_count: 2
+  slug: form3-ace-details-list-response
+- name: AceDetailsResponse
+  property_count: 2
+  slug: form3-ace-details-response
+- name: AuditEntryListResponse
+  property_count: 2
+  slug: form3-audit-entry-list-response
+- name: BranchAmendment
+  property_count: 1
+  slug: form3-branch-amendment
+- name: BranchCreationResponse
+  property_count: 2
+  slug: form3-branch-creation-response
+- name: BranchCreation
+  property_count: 1
+  slug: form3-branch-creation
+- name: BranchDetailsListResponse
+  property_count: 2
+  slug: form3-branch-details-list-response
+- name: BranchDetailsResponse
+  property_count: 2
+  slug: form3-branch-details-response
+- name: BranchIdentificationListResponse
+  property_count: 2
+  slug: form3-branch-identification-list-response
+- name: BranchIdentificationRequest
+  property_count: 1
+  slug: form3-branch-identification-request
+- name: BranchIdentificationResponse
+  property_count: 1
+  slug: form3-branch-identification-response
+- name: ClaimDetailsListResponse
+  property_count: 2
+  slug: form3-claim-details-list-response
+- name: ClaimDetailsResponse
+  property_count: 2
+  slug: form3-claim-details-response
+- name: ClaimReversalDetailsResponse
+  property_count: 2
+  slug: form3-claim-reversal-details-response
+- name: ClaimReversalSubmissionCreation
+  property_count: 1
+  slug: form3-claim-reversal-submission-creation
+- name: ClaimReversalSubmissionDetailsResponse
+  property_count: 2
+  slug: form3-claim-reversal-submission-details-response
+- name: ClaimSubmissionDetailsResponse
+  property_count: 2
+  slug: form3-claim-submission-details-response
+- name: CredentialCreationResponse
+  property_count: 2
+  slug: form3-credential-creation-response
+- name: DirectDebitDecisionAdmissionDetailsResponse
+  property_count: 2
+  slug: form3-direct-debit-decision-admission-details-response
+- name: DirectDebitDecisionSubmissionCreationResponse
+  property_count: 2
+  slug: form3-direct-debit-decision-submission-creation-response
+- name: DirectDebitDecisionSubmissionDetailsResponse
+  property_count: 2
+  slug: form3-direct-debit-decision-submission-details-response
+- name: DirectDebitDetailsListResponse
+  property_count: 2
+  slug: form3-direct-debit-details-list-response
+- name: DirectDebitReturnReversalAdmissionDetailsResponse
+  property_count: 2
+  slug: form3-direct-debit-return-reversal-admission-details-response
+- name: DirectDebitReversalSubmissionCreationResponse
+  property_count: 2
+  slug: form3-direct-debit-reversal-submission-creation-response
+- name: DirectDebitReversalSubmissionDetailsResponse
+  property_count: 2
+  slug: form3-direct-debit-reversal-submission-details-response
+- name: FetchQualifiedTransactionResponse
+  property_count: 1
+  slug: form3-fetch-qualified-transaction-response
+- name: ListSchemeFilesResponse
+  property_count: 2
+  slug: form3-list-scheme-files-response
+- name: ListTransactionFilesResponse
+  property_count: 2
+  slug: form3-list-transaction-files-response
+- name: MandateAdmissionDetailsResponse
+  property_count: 2
+  slug: form3-mandate-admission-details-response
+- name: MandateDetailsListResponse
+  property_count: 2
+  slug: form3-mandate-details-list-response
+- name: MandateReturnSubmissionCreationResponse
+  property_count: 2
+  slug: form3-mandate-return-submission-creation-response
+- name: MandateReturnSubmissionDetailsResponse
+  property_count: 2
+  slug: form3-mandate-return-submission-details-response
+- name: MandateSubmissionCreation
+  property_count: 1
+  slug: form3-mandate-submission-creation
+- name: MandateSubmissionDetailsResponse
+  property_count: 2
+  slug: form3-mandate-submission-details-response
+- name: MetricsQueryResponse
+  property_count: 5
+  slug: form3-metrics-query-response
+- name: NameVerificationAdmissionDetailsResponse
+  property_count: 1
+  slug: form3-name-verification-admission-details-response
+- name: NameVerificationCreationResponse
+  property_count: 1
+  slug: form3-name-verification-creation-response
+- name: NameVerificationCreation
+  property_count: 1
+  slug: form3-name-verification-creation
+- name: NameVerificationDetailsListResponse
+  property_count: 2
+  slug: form3-name-verification-details-list-response
+- name: NameVerificationDetailsResponse
+  property_count: 1
+  slug: form3-name-verification-details-response
+- name: OrganisationCreationResponse
+  property_count: 2
+  slug: form3-organisation-creation-response
+- name: OrganisationCreation
+  property_count: 1
+  slug: form3-organisation-creation
+- name: OrganisationDetailsListResponse
+  property_count: 2
+  slug: form3-organisation-details-list-response
+- name: OrganisationDetailsResponse
+  property_count: 2
+  slug: form3-organisation-details-response
+- name: OrganisationUpdate
+  property_count: 1
+  slug: form3-organisation-update
+- name: PaymentAdmissionTaskDetailsResponse
+  property_count: 2
+  slug: form3-payment-admission-task-details-response
+- name: PaymentAdmissionTaskListResponse
+  property_count: 2
+  slug: form3-payment-admission-task-list-response
+- name: PaymentDetailsListResponse
+  property_count: 2
+  slug: form3-payment-details-list-response
+- name: PaymentSubmissionCreationResponse
+  property_count: 2
+  slug: form3-payment-submission-creation-response
+- name: PaymentSubmissionTaskDetailsResponse
+  property_count: 2
+  slug: form3-payment-submission-task-details-response
+- name: PublicKeyCreationResponse
+  property_count: 2
+  slug: form3-public-key-creation-response
+- name: PublicKeyCreation
+  property_count: 1
+  slug: form3-public-key-creation
+- name: PublicKeyResponse
+  property_count: 2
+  slug: form3-public-key-response
+- name: PublicKeysListResponse
+  property_count: 2
+  slug: form3-public-keys-list-response
+- name: QualifiedTransactionsListResponse
+  property_count: 2
+  slug: form3-qualified-transactions-list-response
+- name: QueryAdmissionResponse
+  property_count: 2
+  slug: form3-query-admission-response
+- name: QueryListResponse
+  property_count: 2
+  slug: form3-query-list-response
+- name: QueryResponseAdmissionResponse
+  property_count: 2
+  slug: form3-query-response-admission-response
+- name: QueryResponseResponse
+  property_count: 2
+  slug: form3-query-response-response
+- name: QueryResponseSubmissionResponse
+  property_count: 2
+  slug: form3-query-response-submission-response
+- name: QuerySubmissionResponse
+  property_count: 2
+  slug: form3-query-submission-response
+- name: RecallDecisionAdmissionFetchResponse
+  property_count: 2
+  slug: form3-recall-decision-admission-fetch-response
+- name: RecallDecisionSubmissionCreationResponse
+  property_count: 2
+  slug: form3-recall-decision-submission-creation-response
+- name: RecallDecisionSubmissionFetchResponse
+  property_count: 2
+  slug: form3-recall-decision-submission-fetch-response
+- name: ReportAdmissionDetailsResponse
+  property_count: 2
+  slug: form3-report-admission-details-response
+- name: ReportDetailsListResponse
+  property_count: 2
+  slug: form3-report-details-list-response
+- name: ReportDetailsResponse
+  property_count: 2
+  slug: form3-report-details-response
+- name: ReturnSubmissionTaskDetailsResponse
+  property_count: 2
+  slug: form3-return-submission-task-details-response
+- name: ReturnSubmissionTaskListResponse
+  property_count: 2
+  slug: form3-return-submission-task-list-response
+- name: ReversalAdmissionTaskDetailsResponse
+  property_count: 2
+  slug: form3-reversal-admission-task-details-response
+- name: ReversalAdmissionTaskListResponse
+  property_count: 2
+  slug: form3-reversal-admission-task-list-response
+- name: RoleCreationResponse
+  property_count: 2
+  slug: form3-role-creation-response
+- name: RoleCreation
+  property_count: 1
+  slug: form3-role-creation
+- name: RoleDetailsListResponse
+  property_count: 2
+  slug: form3-role-details-list-response
+- name: RoleDetailsResponse
+  property_count: 2
+  slug: form3-role-details-response
+- name: ScheduleDeletionResponse
+  property_count: 1
+  slug: form3-schedule-deletion-response
+- name: SchemeFileAdmissionCreation
+  property_count: 1
+  slug: form3-scheme-file-admission-creation
+- name: SchemeFileAdmissionResponse
+  property_count: 2
+  slug: form3-scheme-file-admission-response
+- name: SchemeFileResponse
+  property_count: 2
+  slug: form3-scheme-file-response
+- name: SchemeFileSubmissionCreation
+  property_count: 1
+  slug: form3-scheme-file-submission-creation
+- name: SchemeFileSubmissionResponse
+  property_count: 2
+  slug: form3-scheme-file-submission-response
+- name: SchemeMessageAdmissionDetailsResponse
+  property_count: 2
+  slug: form3-scheme-message-admission-details-response
+- name: SchemeMessageDetailsListResponse
+  property_count: 2
+  slug: form3-scheme-message-details-list-response
+- name: SchemeMessageDetailsResponse
+  property_count: 2
+  slug: form3-scheme-message-details-response
+- name: SigningKeysListResponse
+  property_count: 1
+  slug: form3-signing-keys-list-response
+- name: SortCodeDetailsResponse
+  property_count: 2
+  slug: form3-sort-code-details-response
+- name: SubscriptionAmendment
+  property_count: 1
+  slug: form3-subscription-amendment
+- name: SubscriptionCreationResponse
+  property_count: 2
+  slug: form3-subscription-creation-response
+- name: SubscriptionCreation
+  property_count: 1
+  slug: form3-subscription-creation
+- name: SubscriptionDetailsListResponse
+  property_count: 2
+  slug: form3-subscription-details-list-response
+- name: SubscriptionDetailsResponse
+  property_count: 2
+  slug: form3-subscription-details-response
+- name: Token
+  property_count: 3
+  slug: form3-token
+- name: TransactionFileAdmissionResponse
+  property_count: 2
+  slug: form3-transaction-file-admission-response
+- name: TransactionFileResponse
+  property_count: 2
+  slug: form3-transaction-file-response
+- name: TransactionFileSubmissionResponse
+  property_count: 2
+  slug: form3-transaction-file-submission-response
+- name: TransactionFileSubmissionTaskAmendment
+  property_count: 1
+  slug: form3-transaction-file-submission-task-amendment
+- name: TransactionFileSubmissionTaskResponse
+  property_count: 2
+  slug: form3-transaction-file-submission-task-response
+- name: UserCredentialListResponse
+  property_count: 2
+  slug: form3-user-credential-list-response
+- name: UserDetailsListResponse
+  property_count: 2
+  slug: form3-user-details-list-response
+- name: UserRoleListResponse
+  property_count: 2
+  slug: form3-user-role-list-response
+jsonld:
+- class_count: 120
+  name: Form3 Context
+  property_count: 120
+  slug: form3-context
 layout: provider
 modified: '2026-09-16'
 name: Form3
@@ -411,11 +784,11 @@ network: true
 overview: 'Form3 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Account Identification API, Accounts API, ACE API, and 25 more. Tagged areas include Payments, United Kingdom, Payment Processing, Account-to-Account, and Real-Time Payments.
 
 
-  The Form3 catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Form3 catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Form3''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, engineering blog, and 36 more developer resources.'
-random_paper: 19
+  Form3''s developer surface includes sandbox, authentication, changelog, documentation, API reference, getting-started guide, and 42 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -436,7 +809,7 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 44.3
+  composite: 50.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -451,23 +824,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.75
+    base: 47.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.28
+    uncapped: 49.97
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 41.5
+    artifact_dirs: 41
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.7
   facets:
     access_clarity: 40.4
-    contract_governance: 18.2
-    contract_quality: 55.7
-    developer_ergonomics: 28.0
-    discoverability: 73.2
+    contract_governance: 22.0
+    contract_quality: 69.1
+    developer_ergonomics: 36.5
+    discoverability: 75.0
     operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -487,7 +860,7 @@ score:
       marker_coverage: 0.0
       total: 28
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     jurisdictions:
@@ -498,9 +871,9 @@ score:
     regime: Payments
     regime_id: payments
     score: 41.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -524,11 +897,11 @@ security:
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018
 skill_count: 3
 skills:
-- name: Run a Confirmation of Payee check with Form3
+- name: run-a-confirmation-of-payee-check-with-form3
   slug: form3-confirmation-of-payee
-- name: Receive Form3 event notifications (webhooks)
+- name: receive-form3-event-notifications-webhooks
   slug: form3-event-notifications
-- name: Send a payment with Form3
+- name: send-a-payment-with-form3
   slug: form3-send-a-payment
 slug: form3
 tags:
@@ -545,5 +918,7 @@ tags:
 - Cross-Border
 - Banking as a Service
 - Embedded Payments
+- Fintech
+- Cloud
 website: https://www.form3.tech/
 ---

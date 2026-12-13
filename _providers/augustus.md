@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-28'
+  score: 40.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 2
@@ -51,7 +53,7 @@ agentic_access:
   operation_count: 68
   slug: augustus-agentic-access
   summary_line: 68 operations · 36 acting · 2 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - description: The 2023-01-01 Ivy API for Open Banking pay-ins and Manual Bank Transfer. Checkout sessions, orders, customers, refunds, banks, capabilities, and beneficiary payouts. Existing Ivy customers keep using
   name: Ivy API (Open Banking)
@@ -153,7 +155,7 @@ apis:
   description: The Transactions API from Augustus — 2 operation(s) for transactions.
   name: Augustus Transactions API
   slug: augustus-transactions-api
-artifact_total: 43
+artifact_total: 93
 asyncapis:
 - description: ''
   name: Augustus Webhooks
@@ -199,6 +201,66 @@ collections:
   name: Augustus Banking Account Programs Webhook Subscriptions API
   slug: open-augustus-webhook-subscriptions-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/augustus/changelog/augustus-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/augustus-changelog.yml
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.augustus.com/changelog
+- group: agent
+  href: https://artifacts.apis.io/augustus/llms/augustus-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/augustus-llms.txt
+- group: design
+  href: https://artifacts.apis.io/augustus/rules/augustus-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/augustus-rules.yml
+- group: design
+  href: https://artifacts.apis.io/augustus/json-ld/augustus-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/augustus-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/augustus/vocabulary/augustus-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/augustus-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/augustus/a2a/augustus-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/augustus-a2a.yml
+- group: other
+  href: https://artifacts.apis.io/augustus/hosts/augustus-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/augustus-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/augustus/vendors/augustus-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/augustus-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://augustus.com/newsroom/americas-first-clearing-bank-for-the-AI-era
+- group: company
+  title: ''
+  type: Blog
+  url: https://augustus.com/blog/how-stablecoins-are-revolutionizing-cross-border-payments
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/augustus
+- group: company
+  title: ''
+  type: Website
+  url: https://augustus.com/
 - group: other
   href: https://artifacts.apis.io/augustus/capabilities/augustus-capability-edges.yml
   title: ''
@@ -219,10 +281,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/augustus-authentication.yml
-- group: company
-  title: ''
-  type: Website
-  url: https://augustus.com/
 - group: start
   title: ''
   type: DeveloperPortal
@@ -282,11 +340,6 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/augustus-mcp.yml
-- group: agent
-  href: https://artifacts.apis.io/augustus/llms/augustus-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/augustus-llms.txt
 - group: other
   href: https://artifacts.apis.io/augustus/overlays/augustus-banking-overlay.yaml
   title: ''
@@ -302,11 +355,6 @@ common:
   title: ''
   type: ErrorCatalog
   url: errors/augustus-error-codes.yml
-- group: build
-  href: https://artifacts.apis.io/augustus/errors/augustus-decline-codes.yml
-  title: ''
-  type: DeclineCodes
-  url: errors/augustus-decline-codes.yml
 - group: design
   href: https://artifacts.apis.io/augustus/lifecycle/augustus-lifecycle.yml
   title: ''
@@ -359,31 +407,184 @@ common:
 created: '2026-07-17'
 description: Augustus (formerly Ivy, getivy.io) is a global payments and banking platform that lets developers move money between fiat and stablecoins, accept Open Banking bank payments, send payouts, run FX conversions, and hold balances through a single REST API. Building blocks include accounts and virtual accounts, account programs, checkout sessions and orders, deposits, payouts, refunds and returns, conversions and quotes, plus webhooks for real-time events. Augustus runs the Ivy Open Banking API (version 2023-01-01) alongside the newer Augustus Banking API (version 2026-05-01), authenticates with scoped bearer API keys, supports idempotent POSTs and cursor pagination, and is building an AI-native, stablecoin-based clearing bank. Backed by Creandum and Valar Ventures.
 image: https://a.storyblok.com/f/292219090989234/1920x1080/ea9e21e94c/website-header.png
+json_schemas:
+- name: AccountBalanceResourceDto
+  property_count: 5
+  slug: augustus-account-balance-resource-dto
+- name: AccountDrainSimulationResourceDto
+  property_count: 3
+  slug: augustus-account-drain-simulation-resource-dto
+- name: AccountHolderResourceDto
+  property_count: 7
+  slug: augustus-account-holder-resource-dto
+- name: AccountProgramBalanceResourceDto
+  property_count: 5
+  slug: augustus-account-program-balance-resource-dto
+- name: AccountProgramDrainSimulationResourceDto
+  property_count: 3
+  slug: augustus-account-program-drain-simulation-resource-dto
+- name: AccountProgramResourceDto
+  property_count: 6
+  slug: augustus-account-program-resource-dto
+- name: AccountResourceDto
+  property_count: 10
+  slug: augustus-account-resource-dto
+- name: ApiKeyResourceDto
+  property_count: 9
+  slug: augustus-api-key-resource-dto
+- name: CloseAccountBodyDto
+  property_count: 1
+  slug: augustus-close-account-body-dto
+- name: ConversionResourceDto
+  property_count: 11
+  slug: augustus-conversion-resource-dto
+- name: CounterpartyResourceDto
+  property_count: 14
+  slug: augustus-counterparty-resource-dto
+- name: CreateAccountBodyDto
+  property_count: 3
+  slug: augustus-create-account-body-dto
+- name: CreateAccountHolderBodyDto
+  property_count: 4
+  slug: augustus-create-account-holder-body-dto
+- name: CreateAccountProgramSimulationBodyDto
+  property_count: 2
+  slug: augustus-create-account-program-simulation-body-dto
+- name: CreateConversionBodyDto
+  property_count: 4
+  slug: augustus-create-conversion-body-dto
+- name: CreateCounterpartyBodyDto
+  property_count: 10
+  slug: augustus-create-counterparty-body-dto
+- name: CreateDepositSimulationBodyDto
+  property_count: 7
+  slug: augustus-create-deposit-simulation-body-dto
+- name: CreatePayoutBodyDto
+  property_count: 8
+  slug: augustus-create-payout-body-dto
+- name: CreateReturnBodyDto
+  property_count: 2
+  slug: augustus-create-return-body-dto
+- name: CreateWebhookSubscriptionBodyDto
+  property_count: 3
+  slug: augustus-create-webhook-subscription-body-dto
+- name: DepositResourceDto
+  property_count: 13
+  slug: augustus-deposit-resource-dto
+- name: DrainAccountProgramSimulationBodyDto
+  property_count: 1
+  slug: augustus-drain-account-program-simulation-body-dto
+- name: DrainAccountSimulationBodyDto
+  property_count: 1
+  slug: augustus-drain-account-simulation-body-dto
+- name: EventResourceDto
+  property_count: 6
+  slug: augustus-event-resource-dto
+- name: GetIndicativeQuoteResponseDto
+  property_count: 7
+  slug: augustus-get-indicative-quote-response-dto
+- name: ListAccountHoldersResponseDto
+  property_count: 5
+  slug: augustus-list-account-holders-response-dto
+- name: ListAccountProgramsResponseDto
+  property_count: 5
+  slug: augustus-list-account-programs-response-dto
+- name: ListAccountsResponseDto
+  property_count: 5
+  slug: augustus-list-accounts-response-dto
+- name: ListApiVersionsResponseDto
+  property_count: 5
+  slug: augustus-list-api-versions-response-dto
+- name: ListConversionsResponseDto
+  property_count: 5
+  slug: augustus-list-conversions-response-dto
+- name: ListCounterpartiesResponseDto
+  property_count: 5
+  slug: augustus-list-counterparties-response-dto
+- name: ListDepositsResponseDto
+  property_count: 5
+  slug: augustus-list-deposits-response-dto
+- name: ListEventsResponseDto
+  property_count: 5
+  slug: augustus-list-events-response-dto
+- name: ListPayoutTrackingEventsResponseDto
+  property_count: 5
+  slug: augustus-list-payout-tracking-events-response-dto
+- name: ListPayoutsResponseDto
+  property_count: 5
+  slug: augustus-list-payouts-response-dto
+- name: ListReturnsResponseDto
+  property_count: 5
+  slug: augustus-list-returns-response-dto
+- name: ListScopesResponseDto
+  property_count: 5
+  slug: augustus-list-scopes-response-dto
+- name: ListTransactionsResponseDto
+  property_count: 5
+  slug: augustus-list-transactions-response-dto
+- name: ListWebhookDeliveriesResponseDto
+  property_count: 5
+  slug: augustus-list-webhook-deliveries-response-dto
+- name: ListWebhookSubscriptionsResponseDto
+  property_count: 5
+  slug: augustus-list-webhook-subscriptions-response-dto
+- name: PayoutResourceDto
+  property_count: 16
+  slug: augustus-payout-resource-dto
+- name: PayoutTrackingEventResourceDto
+  property_count: 15
+  slug: augustus-payout-tracking-event-resource-dto
+- name: ReturnResourceDto
+  property_count: 12
+  slug: augustus-return-resource-dto
+- name: TransactionResourceDto
+  property_count: 15
+  slug: augustus-transaction-resource-dto
+- name: UpdateAccountHolderBodyDto
+  property_count: 1
+  slug: augustus-update-account-holder-body-dto
+- name: UpdateCounterpartyBodyDto
+  property_count: 8
+  slug: augustus-update-counterparty-body-dto
+- name: UpdateWebhookSubscriptionBodyDto
+  property_count: 2
+  slug: augustus-update-webhook-subscription-body-dto
+- name: WebhookDeliveryResourceDto
+  property_count: 8
+  slug: augustus-webhook-delivery-resource-dto
+- name: WebhookSubscriptionResourceDto
+  property_count: 7
+  slug: augustus-webhook-subscription-resource-dto
+jsonld:
+- class_count: 101
+  name: Augustus Context
+  property_count: 161
+  slug: augustus-context
 layout: provider
 modified: '2026-07-18'
 name: Augustus
 nav: Providers
 network: true
-overview: 'Augustus publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Account Programs API, Accounts API, API Key API, and 17 more. Tagged areas include Company, Fintech, Payments, Banking, and Open Banking.
+overview: 'Augustus publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Account Programs API, Accounts API, API Key API, and 17 more. Tagged areas include Company, Fintech, Payments, Banking, and Open Banking.
 
 
-  The Augustus catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Augustus catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Augustus'' developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, support, sandbox, and 27 more developer resources.'
-random_paper: 13
+  Augustus'' developer surface includes changelog, engineering blog, authentication, documentation, API reference, getting-started guide, signup flow, and 37 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
-  effective_rule_count: 106
+  effective_rule_count: 107
   extends:
   - spectral:oas
   name: Augustus API Rules
-  rule_count: 65
+  rule_count: 66
   severity_counts:
     error: 59
     hint: 0
     info: 1
-    warn: 5
+    warn: 6
   slug: augustus-rules
 scopes:
 - name: Augustus Scopes
@@ -391,8 +592,8 @@ scopes:
   slug: augustus-scopes
   summary_line: 16 scopes
 score:
-  band: developing
-  composite: 47.3
+  band: strong
+  composite: 55.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -407,24 +608,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.82
+    base: 55.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.3
+    uncapped: 55.94
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 41.5
+    artifact_dirs: 39
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.6
   facets:
     access_clarity: 17.0
-    contract_governance: 18.2
-    contract_quality: 62.9
-    developer_ergonomics: 70.8
-    discoverability: 73.2
-    operational_transparency: 31.0
+    contract_governance: 22.0
+    contract_quality: 80.9
+    developer_ergonomics: 76.0
+    discoverability: 75.0
+    operational_transparency: 50.0
   previous_composite: 47.3
   provenance:
     agentic_access: derived
@@ -432,19 +633,19 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 54.5
-      total: 33
+      marker_coverage: 89.5
+      total: 19
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 28.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -460,13 +661,13 @@ security:
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 4
 skills:
-- name: Create and track a payout
+- name: create-and-track-a-payout
   slug: augustus-create-payout
-- name: Quote and execute an FX conversion
+- name: quote-and-execute-an-fx-conversion
   slug: augustus-fx-conversion
-- name: Open an account and check its balance
+- name: open-an-account-and-check-its-balance
   slug: augustus-open-account-and-check-balance
-- name: Subscribe to and verify webhooks
+- name: subscribe-to-and-verify-webhooks
   slug: augustus-subscribe-webhooks
 slug: augustus
 tags:

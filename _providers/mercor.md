@@ -11,12 +11,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -39,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-28'
+  score: 39.1
+  scored_at: '2026-12-12'
 api_count: 6
 apis:
 - description: 'The core Mercor platform that matches expert humans to AI lab and enterprise demand for RLHF, SFT, evals, agent training, and frontier research projects. Domains covered include software engineering, '
@@ -222,6 +225,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/mercor-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://talent.docs.mercor.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://talent.docs.mercor.com/.well-known/skills/index.json
 coverage:
   checked: '2026-10-27'
   detail: Mercor's Mintlify docs host docs.mercor.com 307-redirects every path, including /openapi.json and /api-reference, to /login, and its /mcp answers 401, while the public www.mercor.com/docs/api/ is a soft-404 page.
@@ -279,30 +290,30 @@ network: true
 overview: 'Mercor is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Talent Marketplace, Human Intelligence, RLHF, SFT, and AI Evals.
 
 
-  Mercor''s developer surface includes developer portal, documentation, engineering blog, signup flow, support, getting-started guide, YouTube channel, and 29 more developer resources.'
+  Mercor''s developer surface includes developer portal, documentation, engineering blog, signup flow, support, getting-started guide, YouTube channel, and 31 more developer resources.'
 plans:
 - name: Mercor Plans Pricing
   plan_count: 0
   slug: mercor-plans-pricing
-random_paper: 24
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Mercor Rate Limits
   slug: mercor-rate-limits
 score:
   band: thin
-  composite: 29.7
+  composite: 28.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 18.6
       weight: 0.15
-    base: 28.4
+    base: 28.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.66
+    uncapped: 28.72
   coverage:
     artifact_dirs: 24
     catalog_earned: 35.0
@@ -310,12 +321,12 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.0
   facets:
-    access_clarity: 53.2
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 38.1
+    developer_ergonomics: 43.5
     discoverability: 73.3
     operational_transparency: 4.8
   previous_composite: 29.7
@@ -327,9 +338,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

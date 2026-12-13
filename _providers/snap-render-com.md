@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -37,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
-    rate_limit_signal: false
+    rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.4
-  scored_at: '2026-11-28'
+  score: 56.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -54,45 +56,146 @@ agentic_access:
   operation_count: 23
   slug: snap-render-com-agentic-access
   summary_line: 23 operations · 11 acting
-api_count: 2
+api_count: 3
 apis:
 - baseURL: https://app.snap-render.com
   baseurl_source: declared
   description: The Extract API from snap-render-com — 1 operation(s) for extract.
   name: snap-render-com Extract API
+  phrasing_intents:
+  - id: extractContentGet
+    intent: Extract structured content from a page (GET)
+    question: How do I pull readable text out of a web page with a GET request?
+  - id: extractContentPost
+    intent: Extract structured content from a page (POST)
+    question: Can I send a JSON body to extract structured content from a page?
+  phrasing_ops: 2
   slug: snap-render-com-extract-api
 - baseURL: https://app.snap-render.com
   baseurl_source: declared
   conformant_ops: 1
   description: The Health API from snap-render-com — 1 operation(s) for health.
   name: snap-render-com Health API
+  phrasing_intents:
+  - id: healthCheck
+    intent: Check API health
+    question: Is the screenshot API up and running?
+  phrasing_ops: 1
   slug: snap-render-com-health-api
 - baseURL: https://app.snap-render.com
   baseurl_source: declared
   description: The Schedules API from snap-render-com — 4 operation(s) for schedules.
   name: snap-render-com Schedules API
+  phrasing_intents:
+  - id: createSchedule
+    intent: Schedule regular screenshots of a page
+    question: How do I capture a page's screenshot every hour or day?
+  - id: listSchedules
+    intent: List scheduled screenshot captures
+    question: Which pages am I capturing screenshots of on a schedule?
+  - id: getSchedule
+    intent: Get a scheduled capture
+    question: What interval and format does one of my schedules use?
+  - id: updateSchedule
+    intent: Rename, pause or resume a schedule
+    question: How do I pause a schedule temporarily?
+  - id: deleteSchedule
+    intent: Delete a scheduled capture
+    question: How do I stop a schedule and remove its captures?
+  - id: runScheduleNow
+    intent: Capture a page right now
+    question: Can I make a scheduled capture run immediately?
+  - id: listScheduleCaptures
+    intent: List a schedule's capture history
+    question: What screenshots has a schedule taken over time?
+  phrasing_ops: 7
   slug: snap-render-com-schedules-api
 - baseURL: https://app.snap-render.com
   baseurl_source: declared
   description: The Usage API from snap-render-com — 2 operation(s) for usage.
   name: snap-render-com Usage API
+  phrasing_intents:
+  - id: getUsage
+    intent: Get current month screenshot usage
+    question: How many screenshots have I used this billing period?
+  - id: getDailyUsage
+    intent: Get daily screenshot usage
+    question: How many screenshots did I take each day this month?
+  phrasing_ops: 2
   slug: snap-render-com-usage-api
 - baseURL: https://app.snap-render.com
   baseurl_source: declared
   description: The Webhooks API from snap-render-com — 3 operation(s) for webhooks.
   name: snap-render-com Webhooks API
+  phrasing_intents:
+  - id: createWebhook
+    intent: Register a webhook for screenshot events
+    question: How do I get notified when a screenshot is taken?
+  - id: listWebhooks
+    intent: List my screenshot webhooks
+    question: Which webhook URLs am I receiving screenshot events on?
+  - id: deleteWebhook
+    intent: Remove a screenshot webhook
+    question: How do I stop receiving screenshot events at a URL?
+  - id: testWebhook
+    intent: Send a test payload to a webhook
+    question: Can I check that my webhook URL is receiving screenshot events?
+  phrasing_ops: 4
   slug: snap-render-com-webhooks-api
 - baseURL: https://app.snap-render.com
   baseurl_source: declared
   description: The Screenshot API from SnapRender — 6 operation(s) for screenshot.
   name: SnapRender Screenshot API
+  phrasing_intents:
+  - id: takeScreenshotPost
+    intent: Take a screenshot from HTML or Markdown
+    question: Can I render raw HTML or Markdown as a screenshot instead of a URL?
+  - id: takeScreenshot
+    intent: Take a screenshot of a website
+    question: How do I capture a screenshot of a website and get it back as a base64 data URI?
+  - id: getScreenshotInfo
+    intent: Check whether a screenshot is cached
+    question: Has a screenshot of this URL been captured recently?
+  - id: signScreenshotUrl
+    intent: Generate a signed URL for a screenshot
+    question: How do I share a screenshot of a URL without giving out my API key?
+  - id: renderSignedUrl
+    intent: Render a screenshot from a signed URL
+    question: What happens if I visit a signed screenshot URL after it expired?
+  - id: createBatchJob
+    intent: Capture screenshots for many URLs in one job
+    question: Can I capture screenshots of up to 50 URLs in a single batch?
+  - id: getBatchJobStatus
+    intent: Get the status of a batch screenshot job
+    question: How far along is my batch screenshot job?
+  phrasing_ops: 7
   slug: snap-render-com-screenshot-api
-artifact_total: 24
+artifact_total: 25
 asyncapis:
 - description: ''
   name: Snap Render Com Webhooks
   slug: snap-render-com-webhooks
 common:
+- group: commercial
+  href: https://artifacts.apis.io/snap-render-com/finops/snap-render-com-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/snap-render-com-finops.yml
+- group: other
+  href: https://artifacts.apis.io/snap-render-com/overlays/snap-render-com-extract-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/snap-render-com-extract-api-phrasing-overlay.yaml
+- group: build
+  href: https://artifacts.apis.io/snap-render-com/integrations/snap-render-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/snap-render-com-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/snap-render-com/capabilities/snap-render-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/snap-render-com-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/snap-render-com/security/snap-render-com-vulnerability-disclosure.yml
   title: ''
@@ -344,38 +447,42 @@ mcp_servers:
 - description: Remote MCP server at app.snap-render.com requiring OAuth.
   name: SnapRender MCP Server
   slug: snap-render-com-mcp-yml
-modified: '2026-11-11'
+modified: '2026-12-06'
 name: SnapRender
 nav: Providers
 network: true
-overview: 'SnapRender publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including snap-render-com Extract API, snap-render-com Health API, snap-render-com Schedules API, and 3 more. Tagged areas include Company, Screenshots, Rendering, Automation, and Cloud.
+overview: 'SnapRender publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including snap-render-com Extract API, snap-render-com Health API, snap-render-com Schedules API, and 3 more. Tagged areas include Company, Screenshots, Rendering, Automation, and Cloud.
 
 
   The SnapRender catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  SnapRender''s developer surface includes support, pricing, authentication, changelog, engineering blog, documentation, API reference, and 39 more developer resources.'
+  SnapRender''s developer surface includes support, pricing, authentication, changelog, engineering blog, documentation, API reference, and 43 more developer resources.'
 plans:
 - name: SnapRender Plans Pricing
   plan_count: 5
   slug: snap-render-com-plans-pricing
-random_paper: 1
+random_paper: 27
+rate_limits:
+- limit_count: 0
+  name: SnapRender Rate Limits
+  slug: snap-render-com-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 106
+  effective_rule_count: 105
   extends:
   - spectral:oas
   name: SnapRender API Rules
-  rule_count: 65
+  rule_count: 64
   severity_counts:
-    error: 52
+    error: 50
     hint: 0
-    info: 4
-    warn: 9
+    info: 6
+    warn: 8
   slug: snap-render-com-rules
 score:
-  band: strong
-  composite: 65.2
+  band: exemplar
+  composite: 66.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -390,23 +497,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.62
+    base: 64.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.21
+    uncapped: 66.5
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 77.8
+    artifact_dirs: 40
+    catalog_earned: 80.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 37.3
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 1.3
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 74.8
-    developer_ergonomics: 56.5
-    discoverability: 85.0
+    contract_quality: 79.0
+    developer_ergonomics: 55.2
+    discoverability: 90.0
     operational_transparency: 45.2
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -414,14 +521,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 63.9
+  previous_composite: 65.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 6
     mcp: first-party
     skills: derived
@@ -431,8 +538,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

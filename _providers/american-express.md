@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 12
 apis:
 - description: 'The American Express Token Service (AETS) API allows developers to securely tokenize cardholder data, providing a layer of security for online transactions. By generating unique tokens that represent '
@@ -83,6 +85,34 @@ apis:
   slug: american-express-network-loyalty-platform
 artifact_total: 36
 common:
+- group: operate
+  href: https://artifacts.apis.io/american-express/changelog/american-express-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/american-express-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/american-express/hosts/american-express-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/american-express-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/american-express/integrations/american-express-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/american-express-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/american-express/vendors/american-express-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/american-express-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.americanexpress.com/en-us/security/?inav=en_us_menu_rewards_benefits_benefits_and_offers_security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.americanexpress.com/en-us/newsroom/?inav=en_us_footer_About_Newsroom
 - group: commercial
   href: https://artifacts.apis.io/american-express/plans/american-express-plans-pricing.yml
   title: ''
@@ -188,11 +218,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/american-express-authentication.yml
-- group: build
-  href: https://artifacts.apis.io/american-express/packages/american-express-packages.yml
-  title: ''
-  type: Packages
-  url: packages/american-express-packages.yml
 - group: design
   href: https://artifacts.apis.io/american-express/conformance/american-express-conformance.yml
   title: ''
@@ -207,11 +232,6 @@ common:
   title: ''
   type: ChangeLog
   url: https://developer.americanexpress.com/documentation/whats-new
-- group: agent
-  href: https://artifacts.apis.io/american-express/llms/american-express-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/american-express-llms.txt
 - group: build
   title: JavaScript SDK
   type: SDKs
@@ -241,6 +261,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/american-express-data-license.yml
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.americanexpress.com/en-us/newsroom/
+- group: company
+  title: ''
+  type: Website
+  url: https://www.americanexpress.com/en-ca/
+coverage:
+  checked: '2026-12-06'
+  detail: OpenAPI endpoint returned HTML page instead of a machine‑readable spec, indicating the docs are rendered via JavaScript.
+  evidence:
+  - status: 200
+    url: https://developer.americanexpress.com/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2024-11-15'
 description: American Express is a globally integrated payments company and card network that offers charge and credit cards, merchant acquiring, corporate payments, travel, and Membership Rewards loyalty. Its developer platform at developer.americanexpress.com publishes a partner-oriented catalog of REST APIs spanning tokenization (AETS), fraud prevention (Enhanced Authorization), PSD2 open-banking account, transaction and confirmation-of-funds services, corporate @ Work expense management, Pay with Points redemption, Pay with Bank transfer payment initiation, Payment Account Reference, card-linked Smart Offers, Account Connect card-on-file, and the R42 Network Loyalty Platform. Access is onboarding-gated for registered issuers, merchants, acquirers, and partners rather than open self-service.
 features:
@@ -288,7 +324,7 @@ network: true
 overview: 'American Express is listed with 12 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Credit Cards, Financial Services, Payments, Card Network, and Tokenization.
 
 
-  American Express'' developer surface includes developer portal, documentation, engineering blog, support, signup flow, getting-started guide, authentication, and 29 more developer resources.'
+  American Express'' developer surface includes changelog, developer portal, documentation, engineering blog, support, signup flow, getting-started guide, and 35 more developer resources.'
 plans:
 - name: American Express Plans Pricing
   plan_count: 1
@@ -309,40 +345,40 @@ press:
 - date: ''
   title: How Amex exploits new AI tools
   url: https://www.paymentsdive.com/news/how-amex-exploits-new-ai-tools/816000/
-random_paper: 17
+random_paper: 3
 rate_limits:
 - limit_count: 1
   name: American Express Rate Limits
   slug: american-express-rate-limits
 score:
   band: emerging
-  composite: 20.3
+  composite: 22.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.58
+      contribution: 0.14
       facet: regulatory
       mean: 20.4
-      score: 16.5
+      score: 21.3
       weight: 0.15
-    base: 20.9
+    base: 22.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.31
+    uncapped: 22.39
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 39.0
     catalog_earned_first_party: 0.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.1
   facets:
     access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 14.3
-    discoverability: 69.6
-    operational_transparency: 9.5
+    developer_ergonomics: 14.0
+    discoverability: 71.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -353,6 +389,7 @@ score:
   previous_composite: 20.3
   provenance:
     conformance: first-party
+    mcp: unknown
   regulatory:
     applies: true
     jurisdictions:
@@ -362,9 +399,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 16.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 21.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -392,6 +429,11 @@ tags:
 - Rewards
 - United States
 - Fortune 100
+- Banking
+- Canada
+- Schedule II Bank
+- Foreign Bank Subsidiary
+- Consumer-Driven Banking
 use_cases:
 - description: Tokenizing American Express card data for secure online checkout, reducing PCI scope and preventing card data breaches at merchants.
   name: E-Commerce Payment Security

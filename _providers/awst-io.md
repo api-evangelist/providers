@@ -1,10 +1,10 @@
 ---
 access_model:
   confidence: low
-  label: Paid · Open access
-  onboarding: open
+  label: Paid
+  onboarding: unknown
   pricing: paid
-  public: true
+  public: false
   source:
   - plans
   - security
@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -109,7 +111,7 @@ plans:
 - name: AWST Plans Pricing
   plan_count: 3
   slug: awst-io-plans-pricing
-random_paper: 6
+random_paper: 8
 score:
   band: emerging
   composite: 12.7
@@ -121,9 +123,9 @@ score:
       mean: 19.5
       score: 3.6
       weight: 0.15
-    base: 15.08
+    base: 15.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.7
+    uncapped: 12.68
   coverage:
     artifact_dirs: 12
     catalog_earned: 39.0
@@ -136,7 +138,7 @@ score:
     access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 48.2
     operational_transparency: 0.0
   previous_composite: 12.7
@@ -149,8 +151,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 3.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -4,6 +4,6 @@ layout: provider
 name: drybar
 nav: Providers
 network: true
-random_paper: 20
+random_paper: 0
 slug: drybar
 ---

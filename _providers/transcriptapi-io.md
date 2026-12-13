@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.4
-  scored_at: '2026-11-28'
+  score: 33.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -60,43 +62,101 @@ apis:
   baseurl_source: declared
   description: The auth API from transcriptapi-io — 1 operation(s) for auth.
   name: transcriptapi-io Auth API
+  phrasing_intents:
+  - id: login_auth_login_post
+    intent: Log in to Transcript API
+    question: How do I authenticate to Transcript API with a JWT?
+  phrasing_ops: 1
   slug: transcriptapi-io-auth-api
 - baseURL: https://api.transcriptapi.io
   baseurl_source: declared
   description: The Channels API from transcriptapi-io — 2 operation(s) for channels.
   name: transcriptapi-io Channels API
+  phrasing_intents:
+  - id: channel_videos_channel_videos_get
+    intent: List a channel's videos
+    question: What videos has a YouTube channel uploaded?
+  - id: channel_search_channel_search_get
+    intent: Search a channel's videos
+    question: Can I search a channel's videos by keyword?
+  phrasing_ops: 2
   slug: transcriptapi-io-channels-api
 - baseURL: https://api.transcriptapi.io
   baseurl_source: declared
   description: The Health API from transcriptapi-io — 1 operation(s) for health.
   name: transcriptapi-io Health API
+  phrasing_intents:
+  - id: health_health_get
+    intent: Check the transcript service health
+    question: Is the transcript API up and responding?
+  phrasing_ops: 1
   slug: transcriptapi-io-health-api
 - baseURL: https://api.transcriptapi.io
   baseurl_source: declared
   description: The Playlists API from transcriptapi-io — 1 operation(s) for playlists.
   name: transcriptapi-io Playlists API
+  phrasing_intents:
+  - id: get_playlist_playlist_get
+    intent: Get a YouTube playlist
+    question: How do I fetch the videos in a YouTube playlist?
+  phrasing_ops: 1
   slug: transcriptapi-io-playlists-api
 - baseURL: https://api.transcriptapi.io
   baseurl_source: declared
   description: The Public tools API from transcriptapi-io — 5 operation(s) for public tools.
   name: transcriptapi-io Public tools API
+  phrasing_intents:
+  - id: tool_transcript_tool_transcript_post
+    intent: Get a transcript for a YouTube video
+    question: How do I pull the transcript out of a YouTube video?
+  - id: tool_channel_tool_channel_post
+    intent: List a YouTube channel's videos
+    question: How do I get the latest videos from a YouTube channel?
+  - id: tool_playlist_tool_playlist_post
+    intent: List a YouTube playlist's videos
+    question: How do I get the videos in a YouTube playlist?
+  - id: tool_translate_tool_translate_post
+    intent: Translate a video transcript
+    question: How do I translate a YouTube transcript into another language?
+  - id: tool_summarize_tool_summarize_post
+    intent: Summarize a video transcript
+    question: How do I get a short summary of a YouTube video?
+  phrasing_ops: 5
   slug: transcriptapi-io-public-tools-api
 - baseURL: https://api.transcriptapi.io
   baseurl_source: declared
   description: The Search API from transcriptapi-io — 1 operation(s) for search.
   name: transcriptapi-io Search API
+  phrasing_intents:
+  - id: search_search_get
+    intent: Search videos by keyword
+    question: How do I find videos that mention a given keyword?
+  phrasing_ops: 1
   slug: transcriptapi-io-search-api
 - baseURL: https://api.transcriptapi.io
   baseurl_source: declared
   description: The Transcripts API from transcriptapi-io — 1 operation(s) for transcripts.
   name: transcriptapi-io Transcripts API
+  phrasing_intents:
+  - id: get_transcript_transcript_get
+    intent: Get a video transcript
+    question: Can I get the transcript for a YouTube video in a specific language?
+  phrasing_ops: 1
   slug: transcriptapi-io-transcripts-api
 - baseURL: https://api.transcriptapi.io
   baseurl_source: declared
   description: The Webhooks API from transcriptapi-io — 1 operation(s) for webhooks.
   name: transcriptapi-io Webhooks API
+  phrasing_intents:
+  - id: subscribe_channel_subscribe_post
+    intent: Subscribe a webhook to a channel
+    question: How do I get webhook notifications when a new video is posted to a channel?
+  - id: unsubscribe_channel_subscribe_delete
+    intent: Unsubscribe a webhook from a channel
+    question: How do I stop webhook notifications for a channel?
+  phrasing_ops: 2
   slug: transcriptapi-io-webhooks-api
-artifact_total: 27
+artifact_total: 26
 common:
 - group: agent
   href: https://artifacts.apis.io/transcriptapi-io/agentic-access/transcriptapi-io-agentic-access.yml
@@ -274,7 +334,7 @@ plans:
 - name: transcriptapi-io Plans Pricing
   plan_count: 3
   slug: transcriptapi-io-plans-pricing
-random_paper: 9
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: transcriptapi-io Rate Limits
@@ -292,21 +352,16 @@ rules:
     info: 2
     warn: 1
   slug: transcriptapi-io-rules
-scopes:
-- name: transcriptapi-io Scopes
-  scope_count: 0
-  slug: transcriptapi-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 42.9
+  composite: 40.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: -0.36
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 12.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -314,22 +369,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.45
+    base: 41.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.85
+    uncapped: 40.32
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 67.8
     catalog_earned_first_party: 12.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.6
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
     contract_quality: 53.2
-    developer_ergonomics: 28.6
+    developer_ergonomics: 23.3
     discoverability: 63.3
     operational_transparency: 0.0
   needs_work:
@@ -354,9 +409,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 12.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

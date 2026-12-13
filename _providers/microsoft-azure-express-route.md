@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-28'
+  score: 26.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 56
   human_in_the_loop: 1
@@ -200,7 +202,12 @@ apis:
   description: The ExpressRoute Circuits API from Azure ExpressRoute — 7 operation(s) for expressroute circuits.
   name: Azure ExpressRoute ExpressRoute Circuits API
   slug: microsoft-azure-express-route-expressroute-circuits-api
-artifact_total: 106
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Operations operations
+  name: Azure ExpressRoute Operations API
+  slug: microsoft-azure-express-route-operations-api
+artifact_total: 107
 collections:
 - collection_type: open
   name: Azure ExpressRoute REST ExpressRoute Circuits API
@@ -642,7 +649,7 @@ modified: '2026-09-16'
 name: Azure ExpressRoute
 nav: Providers
 network: true
-overview: 'Azure ExpressRoute publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Bgp Service Communities API, Express Route Circuit Arp Table API, Express Route Circuit Authorizations API, and 26 more. Tagged areas include Express Route, Hybrid Network, Private Connectivity, and WAN.
+overview: 'Azure ExpressRoute publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Bgp Service Communities API, Express Route Circuit Arp Table API, Express Route Circuit Authorizations API, and 27 more. Tagged areas include Express Route, Hybrid Network, Private Connectivity, and WAN.
 
 
   The Azure ExpressRoute catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -653,7 +660,7 @@ plans:
 - name: Azure ExpressRoute Plans Pricing
   plan_count: 3
   slug: microsoft-azure-express-route-plans-pricing
-random_paper: 15
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Azure ExpressRoute Rate Limits
@@ -678,7 +685,7 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: strong
-  composite: 63.4
+  composite: 63.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -693,9 +700,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 57.38
+    base: 57.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.39
+    uncapped: 63.55
   coverage:
     artifact_dirs: 40
     catalog_earned: 66.8
@@ -703,12 +710,12 @@ score:
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 59.6
     contract_governance: 22.0
     contract_quality: 61.0
-    developer_ergonomics: 64.3
+    developer_ergonomics: 65.1
     discoverability: 82.1
     operational_transparency: 50.0
   previous_composite: 63.4
@@ -719,7 +726,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 64
+      total: 31
     mcp: derived
   regulatory:
     applies: true
@@ -727,8 +734,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

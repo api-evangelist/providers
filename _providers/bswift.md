@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: bswift's partner-facing REST API, served from an AWS API Gateway at api.bswift.com. bswift publicly describes API coverage for demographics and employment data, with lifecycle domains (plan, rate, enr
@@ -146,7 +148,7 @@ overview: 'bswift is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   bswift''s developer surface includes engineering blog, changelog, and 14 more developer resources.'
-random_paper: 5
+random_paper: 11
 score:
   band: emerging
   composite: 22.4
@@ -158,9 +160,9 @@ score:
       mean: 16.6
       score: 28.1
       weight: 0.15
-    base: 20.71
+    base: 20.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.43
+    uncapped: 22.37
   coverage:
     artifact_dirs: 11
     catalog_earned: 37.0
@@ -173,7 +175,7 @@ score:
     access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 66.1
     operational_transparency: 23.8
   previous_composite: 22.4
@@ -191,8 +193,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 28.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

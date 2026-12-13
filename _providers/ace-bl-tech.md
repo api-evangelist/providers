@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: bearer
+    cli: na
     consent_identity: deployed
     delegated_identity: false
     dns_aid_index: true
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 48.8
-  scored_at: '2026-11-28'
+  score: 50.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 1
@@ -114,6 +116,11 @@ apis:
   slug: ace-bl-tech-triggers-api
 artifact_total: 23
 common:
+- group: other
+  href: https://artifacts.apis.io/ace-bl-tech/capabilities/ace-bl-tech-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ace-bl-tech-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/ace-bl-tech/agentic-access/ace-bl-tech-agentic-access.yml
   title: ''
@@ -275,6 +282,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/ace-bl-tech-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://ace-bl.tech/.well-known/agent-skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -331,12 +342,12 @@ overview: 'Ace AI Assistant publishes 2 API contracts, indexed on the [APIs.io](
   The Ace AI Assistant catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Ace AI Assistant''s developer surface includes pricing, changelog, authentication, documentation, support, and 29 more developer resources.'
+  Ace AI Assistant''s developer surface includes pricing, changelog, authentication, documentation, support, and 31 more developer resources.'
 plans:
 - name: Ace AI Assistant Plans Pricing
   plan_count: 9
   slug: ace-bl-tech-plans-pricing
-random_paper: 25
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -351,8 +362,8 @@ rules:
     warn: 2
   slug: ace-bl-tech-rules
 score:
-  band: developing
-  composite: 53.2
+  band: strong
+  composite: 54.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -367,22 +378,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.98
+    base: 53.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.24
+    uncapped: 54.34
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 34
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 1.1
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
     contract_quality: 64.6
-    developer_ergonomics: 35.7
+    developer_ergonomics: 41.2
     discoverability: 85.0
     operational_transparency: 23.8
   needs_work:
@@ -391,7 +402,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.0
+  previous_composite: 53.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -407,12 +418,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/ace-bl-tech/ace-bl-tech-2026-12-08T090907.png
 security:
 - kind: authentication
   name: Ace AI Assistant Authentication

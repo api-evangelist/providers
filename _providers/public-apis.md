@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -71,7 +73,7 @@ apis:
   description: Service health check.
   name: Public APIs Health API
   slug: public-apis-health-api
-artifact_total: 13
+artifact_total: 15
 collections:
 - collection_type: open
   name: Public APIs Categories API
@@ -86,6 +88,41 @@ collections:
   name: Public APIs API
   slug: open-public-apis
 common:
+- group: design
+  href: https://artifacts.apis.io/public-apis/rules/public-apis-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/public-apis-rules.yml
+- group: design
+  href: https://artifacts.apis.io/public-apis/json-ld/public-apis-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/public-apis-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/public-apis/vocabulary/public-apis-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/public-apis-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/public-apis/data-model/public-apis-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/public-apis-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/public-apis/conformance/public-apis-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/public-apis-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/public-apis/hosts/public-apis-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/public-apis-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/public-apis/vendors/public-apis-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/public-apis-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/public-apis/plans/public-apis-plans-pricing.yml
   title: ''
@@ -135,6 +172,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/public-apis-data-license.yml
+coverage:
+  checked: '2026-12-10'
+  detail: The public-apis project is a curated list of APIs, not a software service exposing its own API.
+  evidence:
+  - status: 200
+    url: https://github.com/public-apis/public-apis
+  reason: not-a-software-company
+  state: none
 created: '2026-03-26'
 description: Public APIs is a community-curated collective list of over 1,400 free APIs organized across 50+ categories, maintained by contributors and the team at APILayer. It is one of the most popular open-source projects on GitHub with over 400k stars. A companion REST API (davemachado/public-api) exposes the directory data programmatically over HTTPS with no authentication.
 finops:
@@ -146,6 +191,15 @@ finops:
   slug: public-apis-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/public-apis.png
+json_schemas:
+- name: EntriesResponse
+  property_count: 2
+  slug: public-apis-entries-response
+jsonld:
+- class_count: 2
+  name: Public Apis Context
+  property_count: 9
+  slug: public-apis-context
 layout: provider
 modified: '2026-05-19'
 name: Public APIs
@@ -154,7 +208,7 @@ network: true
 overview: 'Public APIs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Categories API, Entries API, Health API, and 1 more. Tagged areas include API Aggregation, API Directory, API Discovery, Free APIs, and Open Source.
 
 
-  The Public APIs catalog on APIs.io includes 1 Spectral governance ruleset.'
+  The Public APIs catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
 plans:
 - name: Public APIs Plans Pricing
   plan_count: 3
@@ -179,36 +233,36 @@ rules:
   slug: public-apis-rules
 score:
   band: emerging
-  composite: 22.0
+  composite: 25.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.53
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 4.9
       weight: 0.15
     - against: base
-      contribution: 0.08
+      contribution: -0.21
       facet: open_source
       score: 25.0
       weight: 0.1
-    base: 24.21
+    base: 27.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.02
+    uncapped: 25.36
   coverage:
-    artifact_dirs: 13
-    catalog_earned: 42.5
+    artifact_dirs: 23
+    catalog_earned: 54.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 72.5
+    catalog_gap: 60.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.4
   facets:
     access_clarity: 8.5
-    contract_governance: 13.6
-    contract_quality: 44.0
-    developer_ergonomics: 9.5
+    contract_governance: 22.0
+    contract_quality: 51.7
+    developer_ergonomics: 9.3
     discoverability: 64.3
     operational_transparency: 11.9
   open_source:
@@ -217,19 +271,21 @@ score:
   previous_composite: 22.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 4.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

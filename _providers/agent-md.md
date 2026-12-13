@@ -63,7 +63,7 @@ overview: 'AGENT.md is profiled on the [APIs.io](https://apis.io/) network. Tagg
 
 
   AGENT.md''s developer surface includes documentation and 4 more developer resources.'
-random_paper: 1
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 5

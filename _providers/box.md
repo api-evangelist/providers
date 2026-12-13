@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,7 +38,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: false
+    oss_agent_tooling: true
+    pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.6
-  scored_at: '2026-11-28'
+  score: 55.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 165
   human_in_the_loop: 3
@@ -1437,7 +1439,7 @@ apis:
     question: What file or folder does a shared link point to?
   phrasing_ops: 1
   slug: box-shared-links-app-items-api
-artifact_total: 474
+artifact_total: 600
 collections:
 - collection_type: postman
   name: Box Authorize Authorization API
@@ -1926,6 +1928,130 @@ collections:
   name: Box Authorize Authorization Zip Downloads API
   slug: open-box-zip-downloads-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/box/changelog/box-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/box-changelog.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://developer.box.com/guides/tooling/sdks/sdk-versioning.md
+- group: design
+  href: https://artifacts.apis.io/box/lifecycle/box-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/box-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/box/rules/box-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/box-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/box/rules/box-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/box-rules.yml
+- group: design
+  href: https://artifacts.apis.io/box/rules/box-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/box-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/box/json-ld/box-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/box-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/box/vocabulary/box-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/box-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/box/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/box/data-model/box-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/box-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/box/errors/box-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/box-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/box/conformance/box-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/box-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/box/overlays/box-ai-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/box-ai-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/box/llms/box-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/box-llms.txt
+- group: other
+  href: https://artifacts.apis.io/box/a2a/box-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/box-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/box/well-known/box-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/box-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/box/hosts/box-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/box-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/box/integrations/box-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/box-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/box/vendors/box-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/box-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/box/packages/box-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/box-packages.yml
+- group: build
+  href: https://artifacts.apis.io/box/packages/box-packages.yml
+  title: ''
+  type: Packages
+  url: packages/box-packages.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://www.box.com/trust
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.box.com/about-us/press
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.box.com/about-us/leadership
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.box.com/guides/cli/quick-start/build-commands-help
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.box.com/reference
 - group: commercial
   href: https://artifacts.apis.io/box/plans/box-plans-pricing.yml
   title: ''
@@ -2102,6 +2228,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/box-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/box/skills
+coverage:
+  checked: '2026-12-07'
+  detail: Box provides only markdown documentation (llms.txt) with no public spec.
+  evidence:
+  - status: 200
+    url: https://developer.box.com/llms.txt
+  reason: no-machine-readable-spec
+  state: unreadable
 created: 2023/11/09
 description: Box is a cloud content management and file sharing service for businesses. Box provides a secure platform for storing, managing, and sharing files and content, with features for collaboration, workflow automation, and integration with other business applications.
 examples:
@@ -2173,16 +2311,64 @@ image: https://www.box.com/themes/custom/box/logo.svg
 json_schemas:
 - name: Access token
   property_count: 6
+  slug: box-access-token
+- name: Access token
+  property_count: 6
   slug: box-accesstoken
+- name: AI ask request
+  property_count: 6
+  slug: box-ai-ask
+- name: AI metadata freeform extraction request
+  property_count: 3
+  slug: box-ai-extract
+- name: AI extract structured response
+  property_count: 6
+  slug: box-ai-extract-structured-response
+- name: AI Extract Structured Request
+  property_count: 7
+  slug: box-ai-extract-structured
+- name: AI agents list
+  property_count: 4
+  slug: box-ai-multiple-agent-response
+- name: AI response
+  property_count: 4
+  slug: box-ai-response
+- name: AI agent (Full)
+  property_count: 14
+  slug: box-ai-single-agent-response-full
+- name: AI text gen request
+  property_count: 4
+  slug: box-ai-text-gen
+- name: App item associations
+  property_count: 4
+  slug: box-app-item-associations
+- name: App item
+  property_count: 3
+  slug: box-app-item
 - name: Classification
   property_count: 8
   slug: box-classification
+- name: Classification Template
+  property_count: 8
+  slug: box-classification-template
 - name: Classification Template
   property_count: 8
   slug: box-classificationtemplate
 - name: Client error
   property_count: 7
   slug: box-clienterror
+- name: Allowed collaboration domains
+  property_count: 4
+  slug: box-collaboration-allowlist-entries
+- name: Allowed collaboration domain
+  property_count: 6
+  slug: box-collaboration-allowlist-entry
+- name: Allowed collaboration domains user exemption
+  property_count: 6
+  slug: box-collaboration-allowlist-exempt-target
+- name: Allowed collaboration domains user exemptions
+  property_count: 4
+  slug: box-collaboration-allowlist-exempt-targets
 - name: Collaboration
   property_count: 14
   slug: box-collaboration
@@ -2198,6 +2384,9 @@ json_schemas:
 - name: Allowed collaboration domains user exemptions
   property_count: 4
   slug: box-collaborationallowlistexempttargets
+- name: Collaborations
+  property_count: 4
+  slug: box-collaborations-offset-paginated
 - name: Collaborations
   property_count: 5
   slug: box-collaborations
@@ -2222,12 +2411,27 @@ json_schemas:
 - name: Conflict error
   property_count: 1
   slug: box-conflicterror
+- name: Create AI agent request
+  property_count: 8
+  slug: box-create-ai-agent
+- name: Device pinner
+  property_count: 4
+  slug: box-device-pinner
+- name: Device pinners
+  property_count: 4
+  slug: box-device-pinners
 - name: Device pinner
   property_count: 4
   slug: box-devicepinner
 - name: Device pinners
   property_count: 4
   slug: box-devicepinners
+- name: Email alias
+  property_count: 4
+  slug: box-email-alias
+- name: Email aliases
+  property_count: 2
+  slug: box-email-aliases
 - name: Email alias
   property_count: 4
   slug: box-emailalias
@@ -2255,9 +2459,39 @@ json_schemas:
 - name: File (Mini)
   property_count: 4
   slug: box-file-mini
+- name: File Request (Copy)
+  property_count: 7
+  slug: box-file-request-copy-request
+- name: File Request
+  property_count: 15
+  slug: box-file-request
+- name: File Request (Update)
+  property_count: 6
+  slug: box-file-request-update-request
 - name: File
   property_count: 15
   slug: box-file
+- name: File version (Full)
+  property_count: 15
+  slug: box-file-version-full
+- name: File version legal hold
+  property_count: 6
+  slug: box-file-version-legal-hold
+- name: File version legal holds
+  property_count: 4
+  slug: box-file-version-legal-holds
+- name: File version retention
+  property_count: 7
+  slug: box-file-version-retention
+- name: File version retentions
+  property_count: 4
+  slug: box-file-version-retentions
+- name: File versions on hold
+  property_count: 4
+  slug: box-file-versions-on-hold
+- name: File versions
+  property_count: 5
+  slug: box-file-versions
 - name: File (Conflict)
   property_count: 2
   slug: box-fileconflict
@@ -2273,9 +2507,15 @@ json_schemas:
 - name: File Request (Update)
   property_count: 6
   slug: box-filerequestupdaterequest
+- name: Files on hold
+  property_count: 4
+  slug: box-files-on-hold
 - name: Files
   property_count: 2
   slug: box-files
+- name: Files under retention
+  property_count: 4
+  slug: box-files-under-retention
 - name: Files under retention
   property_count: 4
   slug: box-filesunderretention
@@ -2312,6 +2552,12 @@ json_schemas:
 - name: Folder (Full)
   property_count: 14
   slug: box-folder-full
+- name: Folder Lock
+  property_count: 7
+  slug: box-folder-lock
+- name: Folder Locks
+  property_count: 3
+  slug: box-folder-locks
 - name: Folder (Mini)
   property_count: 2
   slug: box-folder-mini
@@ -2333,6 +2579,12 @@ json_schemas:
 - name: Group (Full)
   property_count: 6
   slug: box-group-full
+- name: Group membership
+  property_count: 7
+  slug: box-group-membership
+- name: Group memberships
+  property_count: 5
+  slug: box-group-memberships
 - name: Group (Mini)
   property_count: 2
   slug: box-group-mini
@@ -2348,6 +2600,24 @@ json_schemas:
 - name: Groups
   property_count: 5
   slug: box-groups
+- name: Integration mapping Slack
+  property_count: 11
+  slug: box-integration-mapping
+- name: Create Slack integration mapping request
+  property_count: 3
+  slug: box-integration-mapping-slack-create-request
+- name: Integration mapping options for type Slack
+  property_count: 1
+  slug: box-integration-mapping-slack-options
+- name: Create teams integration mapping request
+  property_count: 2
+  slug: box-integration-mapping-teams-create-request
+- name: Integration mapping Teams
+  property_count: 8
+  slug: box-integration-mapping-teams
+- name: Integration mappings Slack
+  property_count: 3
+  slug: box-integration-mappings
 - name: Integration mapping (Base)
   property_count: 2
   slug: box-integrationmapping-base
@@ -2377,10 +2647,25 @@ json_schemas:
   slug: box-invite
 - name: Items
   property_count: 5
+  slug: box-items-offset-paginated
+- name: Items
+  property_count: 5
   slug: box-items
 - name: Keyword Skill Card
   property_count: 7
   slug: box-keywordskillcard
+- name: Legal hold policies
+  property_count: 4
+  slug: box-legal-hold-policies
+- name: Legal hold policy assignment
+  property_count: 7
+  slug: box-legal-hold-policy-assignment
+- name: Legal hold policy assignments
+  property_count: 4
+  slug: box-legal-hold-policy-assignments
+- name: Legal hold policy
+  property_count: 13
+  slug: box-legal-hold-policy
 - name: Legal hold policies
   property_count: 4
   slug: box-legalholdpolicies
@@ -2402,12 +2687,51 @@ json_schemas:
 - name: Metadata instance (Base)
   property_count: 4
   slug: box-metadata-base
+- name: Metadata cascade policies
+  property_count: 4
+  slug: box-metadata-cascade-policies
+- name: Metadata cascade policy
+  property_count: 6
+  slug: box-metadata-cascade-policy
 - name: Metadata instance (Full)
   property_count: 4
   slug: box-metadata-full
+- name: Metadata Instance Value
+  property_count: 0
+  slug: box-metadata-instance-value
+- name: Metadata query search results
+  property_count: 3
+  slug: box-metadata-query-results
+- name: Metadata query search request
+  property_count: 8
+  slug: box-metadata-query
 - name: Metadata instance
   property_count: 0
   slug: box-metadata
+- name: Metadata taxonomies
+  property_count: 4
+  slug: box-metadata-taxonomies
+- name: Metadata taxonomy level
+  property_count: 3
+  slug: box-metadata-taxonomy-level
+- name: Metadata taxonomy levels
+  property_count: 1
+  slug: box-metadata-taxonomy-levels
+- name: Metadata taxonomy node
+  property_count: 6
+  slug: box-metadata-taxonomy-node
+- name: Metadata taxonomy nodes
+  property_count: 4
+  slug: box-metadata-taxonomy-nodes
+- name: Metadata taxonomy
+  property_count: 5
+  slug: box-metadata-taxonomy
+- name: Metadata template
+  property_count: 8
+  slug: box-metadata-template
+- name: Metadata templates
+  property_count: 4
+  slug: box-metadata-templates
 - name: Metadata cascade policies
   property_count: 4
   slug: box-metadatacascadepolicies
@@ -2453,6 +2777,18 @@ json_schemas:
 - name: OAuth 2.0 error
   property_count: 2
   slug: box-oauth2error
+- name: Outcome
+  property_count: 6
+  slug: box-outcome
+- name: Token revocation request
+  property_count: 3
+  slug: box-post-oauth2-revoke
+- name: Refresh access token
+  property_count: 4
+  slug: box-post-oauth2-token-refresh-access-token
+- name: Token request
+  property_count: 15
+  slug: box-post-oauth2-token
 - name: Token revocation request
   property_count: 3
   slug: box-postoauth2revoke
@@ -2468,12 +2804,30 @@ json_schemas:
 - name: Real-time servers
   property_count: 2
   slug: box-realtimeservers
+- name: Recent items
+  property_count: 4
+  slug: box-recent-items
 - name: Recent item
   property_count: 5
   slug: box-recentitem
 - name: Recent items
   property_count: 4
   slug: box-recentitems
+- name: Retention policies
+  property_count: 3
+  slug: box-retention-policies
+- name: Retention policy assignment
+  property_count: 8
+  slug: box-retention-policy-assignment
+- name: Retention policy assignments
+  property_count: 3
+  slug: box-retention-policy-assignments
+- name: Retention policy max extension length (request)
+  property_count: 0
+  slug: box-retention-policy-max-extension-length-request
+- name: Retention policy
+  property_count: 17
+  slug: box-retention-policy
 - name: Retention policies
   property_count: 3
   slug: box-retentionpolicies
@@ -2495,6 +2849,9 @@ json_schemas:
 - name: Retention policy assignments
   property_count: 3
   slug: box-retentionpolicyassignments
+- name: Search results response
+  property_count: 0
+  slug: box-search-results-response
 - name: Search Results
   property_count: 5
   slug: box-searchresults
@@ -2506,7 +2863,49 @@ json_schemas:
   slug: box-searchresultwithsharedlink
 - name: Session termination message
   property_count: 1
+  slug: box-session-termination-message
+- name: Session termination message
+  property_count: 1
   slug: box-sessionterminationmessage
+- name: Shared link OTP settings (Write)
+  property_count: 0
+  slug: box-shared-link-otp-writable
+- name: Shield information barrier (Base)
+  property_count: 2
+  slug: box-shield-information-barrier-base
+- name: Shield information barrier reference
+  property_count: 1
+  slug: box-shield-information-barrier-reference
+- name: Shield information barrier report
+  property_count: 8
+  slug: box-shield-information-barrier-report
+- name: List of Shield Information Barrier Reports
+  property_count: 3
+  slug: box-shield-information-barrier-reports
+- name: Shield information barrier
+  property_count: 10
+  slug: box-shield-information-barrier
+- name: Shield information barrier segment member
+  property_count: 9
+  slug: box-shield-information-barrier-segment-member
+- name: List of Shield Information Barrier Segment Members
+  property_count: 3
+  slug: box-shield-information-barrier-segment-members
+- name: Shield information barrier segment restriction
+  property_count: 9
+  slug: box-shield-information-barrier-segment-restriction
+- name: List of Shield Information Barrier Segment Restrictions
+  property_count: 3
+  slug: box-shield-information-barrier-segment-restrictions
+- name: Shield information barrier segment
+  property_count: 9
+  slug: box-shield-information-barrier-segment
+- name: List of Shield Information Barrier Segments
+  property_count: 3
+  slug: box-shield-information-barrier-segments
+- name: List of Shield Information Barriers
+  property_count: 3
+  slug: box-shield-information-barriers
 - name: Shield information barrier (Base)
   property_count: 2
   slug: box-shieldinformationbarrier-base
@@ -2561,6 +2960,24 @@ json_schemas:
 - name: List of Shield Information Barrier Segments
   property_count: 3
   slug: box-shieldinformationbarriersegments
+- name: Sign request cancel request
+  property_count: 1
+  slug: box-sign-request-cancel-request
+- name: Create a Box Sign request
+  property_count: 18
+  slug: box-sign-request-create-request
+- name: Box Sign request
+  property_count: 32
+  slug: box-sign-request
+- name: Box Sign requests
+  property_count: 3
+  slug: box-sign-requests
+- name: Box Sign template
+  property_count: 18
+  slug: box-sign-template
+- name: Box Sign templates
+  property_count: 4
+  slug: box-sign-templates
 - name: Sign Request (Base)
   property_count: 13
   slug: box-signrequest-base
@@ -2591,6 +3008,12 @@ json_schemas:
 - name: Box Sign templates
   property_count: 4
   slug: box-signtemplates
+- name: Box Skill card
+  property_count: 0
+  slug: box-skill-card
+- name: Skills metadata instance
+  property_count: 9
+  slug: box-skill-cards-metadata
 - name: Skills metadata instance
   property_count: 9
   slug: box-skillcardsmetadata
@@ -2600,6 +3023,18 @@ json_schemas:
 - name: Status Skill Card
   property_count: 7
   slug: box-statusskillcard
+- name: Storage policies
+  property_count: 4
+  slug: box-storage-policies
+- name: Storage policy assignment
+  property_count: 4
+  slug: box-storage-policy-assignment
+- name: Storage policy assignments
+  property_count: 4
+  slug: box-storage-policy-assignments
+- name: Storage policy
+  property_count: 3
+  slug: box-storage-policy
 - name: Storage policies
   property_count: 4
   slug: box-storagepolicies
@@ -2615,6 +3050,12 @@ json_schemas:
 - name: Storage policy assignments
   property_count: 4
   slug: box-storagepolicyassignments
+- name: Task assignment
+  property_count: 10
+  slug: box-task-assignment
+- name: Task assignments
+  property_count: 2
+  slug: box-task-assignments
 - name: Task
   property_count: 11
   slug: box-task
@@ -2633,6 +3074,18 @@ json_schemas:
 - name: Template Signer Input
   property_count: 11
   slug: box-templatesignerinput
+- name: Terms of service
+  property_count: 8
+  slug: box-terms-of-service
+- name: Terms of service user status
+  property_count: 7
+  slug: box-terms-of-service-user-status
+- name: Terms of service user statuses
+  property_count: 2
+  slug: box-terms-of-service-user-statuses
+- name: Terms of services
+  property_count: 2
+  slug: box-terms-of-services
 - name: Terms of service (Base)
   property_count: 2
   slug: box-termsofservice-base
@@ -2653,10 +3106,31 @@ json_schemas:
   slug: box-timelineskillcard
 - name: Tracking code
   property_count: 3
+  slug: box-tracking-code
+- name: Tracking code
+  property_count: 3
   slug: box-trackingcode
 - name: Transcript Skill Card
   property_count: 8
   slug: box-transcriptskillcard
+- name: Trashed File (Restored)
+  property_count: 22
+  slug: box-trash-file-restored
+- name: Trashed File
+  property_count: 22
+  slug: box-trash-file
+- name: Trashed Folder (Restored)
+  property_count: 21
+  slug: box-trash-folder-restored
+- name: Trashed Folder
+  property_count: 21
+  slug: box-trash-folder
+- name: Trashed Web Link (Restored)
+  property_count: 18
+  slug: box-trash-web-link-restored
+- name: Trashed Web Link
+  property_count: 18
+  slug: box-trash-web-link
 - name: Trashed File
   property_count: 22
   slug: box-trashfile
@@ -2675,6 +3149,15 @@ json_schemas:
 - name: Trashed Web Link (Restored)
   property_count: 18
   slug: box-trashweblinkrestored
+- name: Upload parts
+  property_count: 5
+  slug: box-upload-parts
+- name: Upload session plan response
+  property_count: 3
+  slug: box-upload-session-plan-response
+- name: Upload session
+  property_count: 7
+  slug: box-upload-session
 - name: Uploaded part
   property_count: 1
   slug: box-uploadedpart
@@ -2693,6 +3176,9 @@ json_schemas:
 - name: Upload URL
   property_count: 2
   slug: box-uploadurl
+- name: User avatar
+  property_count: 1
+  slug: box-user-avatar
 - name: User (Base)
   property_count: 2
   slug: box-user-base
@@ -2720,6 +3206,9 @@ json_schemas:
 - name: Watermark
   property_count: 1
   slug: box-watermark
+- name: Web link
+  property_count: 20
+  slug: box-web-link
 - name: Webhook (Mini)
   property_count: 3
   slug: box-webhook-mini
@@ -2753,6 +3242,15 @@ json_schemas:
 - name: Workflows
   property_count: 4
   slug: box-workflows
+- name: Create a `zip` archive
+  property_count: 2
+  slug: box-zip-download-request
+- name: Zip download
+  property_count: 4
+  slug: box-zip-download
+- name: Zip download status
+  property_count: 5
+  slug: box-zip-download-status
 - name: Zip download
   property_count: 4
   slug: box-zipdownload
@@ -2766,6 +3264,11 @@ json_structures:
 - name: Box Structure
   property_count: 0
   slug: box-structure
+jsonld:
+- class_count: 120
+  name: Box Context
+  property_count: 205
+  slug: box-context
 layout: provider
 mcp_servers:
 - description: ''
@@ -2781,10 +3284,10 @@ network: true
 overview: 'Box publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 73 APIs, including Authorization API, Classifications API, Classifications on Files API, and 70 more. Tagged areas include Cloud Storage, Collaboration, Content Management, Documents, and Enterprise.
 
 
-  The Box catalog on APIs.io includes 2 Spectral governance rulesets.
+  The Box catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Box''s developer surface includes authentication, engineering blog, changelog, code examples, pricing, CLI, support, and 34 more developer resources.'
+  Box''s developer surface includes changelog, getting-started guide, API reference, authentication, engineering blog, code examples, pricing, and 61 more developer resources.'
 plans:
 - name: Box Plans Pricing
   plan_count: 13
@@ -2792,7 +3295,7 @@ plans:
 - name: Box Price Estimates
   plan_count: 0
   slug: box-price-estimates
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 5
   name: Box Rate Limits
@@ -2809,6 +3312,18 @@ rules:
     info: 1
     warn: 4
   slug: box-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 121
+  extends:
+  - spectral:oas
+  name: Box API Rules
+  rule_count: 80
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 3
+    warn: 17
+  slug: box-rules
 - authorship: generated
   effective_rule_count: 51
   extends:
@@ -2827,15 +3342,15 @@ scopes:
   slug: box-scopes
   summary_line: 9 scopes · authorizationCode
 score:
-  band: strong
-  composite: 63.0
+  band: exemplar
+  composite: 80.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 2.73
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 33.3
       weight: 0.15
     - against: peer mean
       contribution: 4.29
@@ -2843,24 +3358,24 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 57.49
+    base: 73.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.04
+    uncapped: 80.91
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 59.5
+    artifact_dirs: 49
+    catalog_earned: 84.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 55.5
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 17.9
   facets:
-    access_clarity: 78.7
-    contract_governance: 13.6
-    contract_quality: 61.2
-    developer_ergonomics: 63.6
-    discoverability: 68.3
-    operational_transparency: 40.5
+    access_clarity: 85.1
+    contract_governance: 31.8
+    contract_quality: 85.9
+    developer_ergonomics: 87.8
+    discoverability: 78.3
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -2869,21 +3384,23 @@ score:
   previous_composite: 63.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 74.0
+      callable: 100.0
       derived: 0
-      marker_coverage: 37.8
-      total: 193
+      marker_coverage: 100.0
+      total: 73
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 33.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 50.0
@@ -2897,6 +3414,16 @@ security:
   name: Box Domain Security
   slug: box-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 4
+skills:
+- name: box-create-and-view-folder
+  slug: box-create-and-view-folder
+- name: box-duplicate-file-get-thumbnail
+  slug: box-duplicate-file-get-thumbnail
+- name: box-upload-file
+  slug: box-upload-file
+- name: box-webhook-lifecycle
+  slug: box-webhook-lifecycle
 slug: box
 tags:
 - Cloud Storage

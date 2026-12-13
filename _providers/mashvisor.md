@@ -31,18 +31,17 @@ agent_readiness:
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: verified
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.3
-  scored_at: '2026-11-28'
+  score: 28.8
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -217,14 +216,14 @@ modified: '2026-10-06'
 name: Mashvisor
 nav: Providers
 network: true
-overview: 'Mashvisor publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Investment Analysis API, Property Info API, Rental Rates API, and 2 more. Tagged areas include Company, Real Estate, Property Data, Analytics, and Rentals.
+overview: 'Mashvisor publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Investment Analysis API, Property Info API, Rental Rates API, and 2 more. Tagged areas include Company, Real Estate, Property Data, Analytics, and Rentals.
 
 
   The Mashvisor catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Mashvisor''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, support, and 18 more developer resources.'
-random_paper: 0
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -240,7 +239,7 @@ rules:
   slug: mashvisor-rules
 score:
   band: thin
-  composite: 37.5
+  composite: 35.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -249,9 +248,9 @@ score:
       mean: 15.1
       score: 14.7
       weight: 0.15
-    base: 37.61
+    base: 35.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.55
+    uncapped: 35.57
   coverage:
     artifact_dirs: 27
     catalog_earned: 41.5
@@ -263,11 +262,11 @@ score:
   facets:
     access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 63.7
+    contract_quality: 55.8
     developer_ergonomics: 37.5
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 37.5
+  previous_composite: 35.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -284,8 +283,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

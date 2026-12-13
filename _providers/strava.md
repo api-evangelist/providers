@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.3
-  scored_at: '2026-11-28'
+  score: 52.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -178,7 +180,7 @@ apis:
     question: Can I get heart rate and cadence data for a ride as separate streams?
   phrasing_ops: 1
   slug: strava-streams-api
-artifact_total: 36
+artifact_total: 54
 asyncapis:
 - description: 'AsyncAPI definition for Strava''s Webhook Events API. Strava uses a push subscription model: an application creates a single push subscription with a callback URL and an application-defined verify_toke'
   name: Strava Webhooks API
@@ -212,6 +214,132 @@ collections:
   name: Strava API
   slug: open-strava
 common:
+- group: agent
+  href: https://artifacts.apis.io/strava/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/strava/rules/strava-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/strava-rules.yml
+- group: design
+  href: https://artifacts.apis.io/strava/rules/strava-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/strava-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/strava/rules/strava-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/strava-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/strava/json-ld/strava-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/strava-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/strava/vocabulary/strava-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/strava-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/strava/asyncapi/strava-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/strava-webhooks-asyncapi.yml
+- group: docs
+  href: https://artifacts.apis.io/strava/asyncapi/strava-webhooks-asyncapi.yml
+  title: ''
+  type: AsyncAPI
+  url: asyncapi/strava-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/strava/data-model/strava-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/strava-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/strava/changelog/strava-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/strava-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/strava/security/strava-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/strava-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/strava/errors/strava-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/strava-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/strava/conformance/strava-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/strava-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/strava/overlays/strava-activities-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/strava-activities-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/strava/llms/strava-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/strava-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/strava/mcp/strava-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/strava-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/strava/well-known/strava-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/strava-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/strava/hosts/strava-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/strava-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/strava/integrations/strava-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/strava-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/strava/vendors/strava-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/strava-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/strava/packages/strava-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/strava-packages.yml
+- group: build
+  href: https://artifacts.apis.io/strava/packages/strava-packages.yml
+  title: ''
+  type: Packages
+  url: packages/strava-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.strava.com
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.strava.com/pricing
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://stories.strava.com/topics/whats-new
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.strava.com/docs/getting-started
 - group: other
   href: https://artifacts.apis.io/strava/capabilities/strava-capability-edges.yml
   title: ''
@@ -297,10 +425,6 @@ common:
   title: ''
   type: Blog
   url: https://blog.strava.com
-- group: operate
-  title: ''
-  type: Forums
-  url: https://communityhub.strava.com/developers
 - group: start
   title: ''
   type: Signup
@@ -313,22 +437,6 @@ common:
   title: ''
   type: App Registration
   url: https://www.strava.com/settings/api
-- group: docs
-  title: ''
-  type: OpenAPI
-  url: https://raw.githubusercontent.com/api-evangelist/strava/refs/heads/main/openapi/strava-openapi.yml
-- group: docs
-  title: ''
-  type: AsyncAPI
-  url: https://raw.githubusercontent.com/api-evangelist/strava/refs/heads/main/asyncapi/strava-webhooks-asyncapi.yml
-- group: docs
-  title: ''
-  type: JSONSchema
-  url: https://raw.githubusercontent.com/api-evangelist/strava/refs/heads/main/json-schema/strava-activity-schema.json
-- group: design
-  title: ''
-  type: JSONLDContext
-  url: https://raw.githubusercontent.com/api-evangelist/strava/refs/heads/main/json-ld/strava-context.jsonld
 - group: commercial
   href: https://artifacts.apis.io/strava/terms/strava-terms-of-service.yml
   title: ''
@@ -374,6 +482,60 @@ json_schemas:
 - name: Strava Activity
   property_count: 30
   slug: strava-activity
+- name: ActivityStats
+  property_count: 11
+  slug: strava-activity-stats
+- name: Comment
+  property_count: 5
+  slug: strava-comment
+- name: DetailedActivity
+  property_count: 35
+  slug: strava-detailed-activity
+- name: DetailedAthlete
+  property_count: 20
+  slug: strava-detailed-athlete
+- name: DetailedClub
+  property_count: 14
+  slug: strava-detailed-club
+- name: DetailedGear
+  property_count: 9
+  slug: strava-detailed-gear
+- name: DetailedSegmentEffort
+  property_count: 20
+  slug: strava-detailed-segment-effort
+- name: DetailedSegment
+  property_count: 20
+  slug: strava-detailed-segment
+- name: Lap
+  property_count: 18
+  slug: strava-lap
+- name: Route
+  property_count: 13
+  slug: strava-route
+- name: SegmentLeaderboard
+  property_count: 4
+  slug: strava-segment-leaderboard
+- name: StreamSet
+  property_count: 9
+  slug: strava-stream-set
+- name: SummaryActivity
+  property_count: 22
+  slug: strava-summary-activity
+- name: SummaryAthlete
+  property_count: 9
+  slug: strava-summary-athlete
+- name: SummaryClub
+  property_count: 9
+  slug: strava-summary-club
+- name: SummarySegment
+  property_count: 10
+  slug: strava-summary-segment
+- name: UpdatableActivity
+  property_count: 8
+  slug: strava-updatable-activity
+- name: Zones
+  property_count: 2
+  slug: strava-zones
 json_structures:
 - name: Strava Activity Structure
   property_count: 0
@@ -398,12 +560,12 @@ overview: 'Strava publishes 1 API contract, indexed on the [APIs.io](https://api
   The Strava catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Strava''s developer surface includes authentication, documentation, engineering blog, signup flow, and 27 more developer resources.'
+  Strava''s developer surface includes changelog, support, pricing, getting-started guide, authentication, documentation, engineering blog, and 45 more developer resources.'
 plans:
 - name: Strava Plans Pricing
   plan_count: 3
   slug: strava-plans-pricing
-random_paper: 7
+random_paper: 13
 rate_limits:
 - limit_count: 5
   name: Strava Rate Limits
@@ -450,8 +612,8 @@ scopes:
   slug: strava-scopes
   summary_line: 7 scopes · authorizationCode
 score:
-  band: developing
-  composite: 52.5
+  band: strong
+  composite: 63.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -466,42 +628,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.43
+    base: 60.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.49
+    uncapped: 63.29
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 52.5
+    artifact_dirs: 44
+    catalog_earned: 66.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 62.5
+    catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.8
   facets:
-    access_clarity: 46.8
-    contract_governance: 13.6
-    contract_quality: 65.1
-    developer_ergonomics: 48.8
-    discoverability: 68.3
-    operational_transparency: 42.9
+    access_clarity: 55.3
+    contract_governance: 31.8
+    contract_quality: 71.1
+    developer_ergonomics: 63.3
+    discoverability: 75.0
+    operational_transparency: 57.1
   previous_composite: 52.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 8
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

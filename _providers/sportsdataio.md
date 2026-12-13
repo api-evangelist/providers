@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -15,13 +15,14 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-28'
+  score: 31.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -220,7 +222,7 @@ apis:
   description: The Soccer v4 Stats API from SportsDataIO — 11 operation(s) for soccer v4 stats.
   name: SportsDataIO Soccer v4 Stats API
   slug: sportsdataio-soccer-v4-stats-api
-artifact_total: 186
+artifact_total: 216
 collections:
 - collection_type: open
   name: MLB MLB v3 Headshots API
@@ -337,6 +339,82 @@ collections:
   name: SOCCER API
   slug: open-sportsdataio-soccer
 common:
+- group: start
+  title: ''
+  type: SignUp
+  url: https://sportsdata.io/user/register
+- group: design
+  href: https://artifacts.apis.io/sportsdataio/rules/sportsdataio-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sportsdataio-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sportsdataio/rules/sportsdataio-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sportsdataio-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sportsdataio/json-ld/sportsdataio-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/sportsdataio-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/sportsdataio/vocabulary/sportsdataio-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/sportsdataio-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/sportsdataio/data-model/sportsdataio-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/sportsdataio-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/sportsdataio/errors/sportsdataio-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/sportsdataio-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/sportsdataio/conformance/sportsdataio-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/sportsdataio-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/sportsdataio/llms/sportsdataio-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/sportsdataio-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/sportsdataio/well-known/sportsdataio-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/sportsdataio-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/sportsdataio/hosts/sportsdataio-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/sportsdataio-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/sportsdataio/integrations/sportsdataio-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/sportsdataio-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/sportsdataio/vendors/sportsdataio-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/sportsdataio-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://sportsdata.io/terms-of-service
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.sportsdata.io/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://sportsdata.io/privacy-policy
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -399,14 +477,6 @@ common:
   title: ''
   type: Pricing
   url: https://sportsdata.io/pricing
-- group: start
-  title: ''
-  type: Login
-  url: https://sportsdata.io/login
-- group: start
-  title: ''
-  type: Signup
-  url: https://sportsdata.io/signup
 - group: operate
   title: ''
   type: Support
@@ -434,6 +504,21 @@ json_schemas:
 - name: Area
   property_count: 4
   slug: sportsdataio-area
+- name: BettingEntityMetadataCollection
+  property_count: 5
+  slug: sportsdataio-betting-entity-metadata-collection
+- name: BettingEvent
+  property_count: 25
+  slug: sportsdataio-betting-event
+- name: BettingMarketResult
+  property_count: 14
+  slug: sportsdataio-betting-market-result
+- name: BettingMarket
+  property_count: 21
+  slug: sportsdataio-betting-market
+- name: BettingMarketSplit
+  property_count: 13
+  slug: sportsdataio-betting-market-split
 - name: BettingEntityMetadata
   property_count: 3
   slug: sportsdataio-bettingentitymetadata
@@ -469,6 +554,9 @@ json_schemas:
   slug: sportsdataio-booking
 - name: BoxScore
   property_count: 4
+  slug: sportsdataio-box-score
+- name: BoxScore
+  property_count: 4
   slug: sportsdataio-boxscore
 - name: BoxScoreV3
   property_count: 7
@@ -499,6 +587,12 @@ json_schemas:
   slug: sportsdataio-depthchartweekly
 - name: DfsSlate
   property_count: 14
+  slug: sportsdataio-dfs-slate
+- name: DfsSlateWithOwnershipProjection
+  property_count: 7
+  slug: sportsdataio-dfs-slate-with-ownership-projection
+- name: DfsSlate
+  property_count: 14
   slug: sportsdataio-dfsslate
 - name: DfsSlateGame
   property_count: 6
@@ -512,6 +606,15 @@ json_schemas:
 - name: DfsSlateWithOwnershipProjection
   property_count: 7
   slug: sportsdataio-dfsslatewithownershipprojection
+- name: FantasyDefenseGameProjection
+  property_count: 110
+  slug: sportsdataio-fantasy-defense-game-projection
+- name: FantasyDefenseSeasonProjection
+  property_count: 91
+  slug: sportsdataio-fantasy-defense-season-projection
+- name: FantasyGame
+  property_count: 29
+  slug: sportsdataio-fantasy-game
 - name: FantasyDefenseGame
   property_count: 110
   slug: sportsdataio-fantasydefensegame
@@ -527,6 +630,12 @@ json_schemas:
 - name: FantasyGame
   property_count: 29
   slug: sportsdataio-fantasygame
+- name: GameInfoResult
+  property_count: 25
+  slug: sportsdataio-game-info-result
+- name: GameInfo
+  property_count: 21
+  slug: sportsdataio-game-info
 - name: Game
   property_count: 82
   slug: sportsdataio-game
@@ -593,15 +702,45 @@ json_schemas:
 - name: Pitch
   property_count: 13
   slug: sportsdataio-pitch
+- name: PlayByPlay
+  property_count: 2
+  slug: sportsdataio-play-by-play
 - name: Play
   property_count: 37
   slug: sportsdataio-play
 - name: PlayByPlay
   property_count: 2
   slug: sportsdataio-playbyplay
+- name: PlayerDetail
+  property_count: 76
+  slug: sportsdataio-player-detail
+- name: PlayerGameBasic
+  property_count: 64
+  slug: sportsdataio-player-game-basic
+- name: PlayerGameProjection
+  property_count: 139
+  slug: sportsdataio-player-game-projection
+- name: PlayerGameRedZone
+  property_count: 169
+  slug: sportsdataio-player-game-red-zone
+- name: PlayerGame
+  property_count: 139
+  slug: sportsdataio-player-game
 - name: SportsDataIO Player
   property_count: 19
   slug: sportsdataio-player
+- name: PlayerSeasonProjection
+  property_count: 117
+  slug: sportsdataio-player-season-projection
+- name: PlayerSeasonRedZone
+  property_count: 141
+  slug: sportsdataio-player-season-red-zone
+- name: PlayerSeason
+  property_count: 117
+  slug: sportsdataio-player-season
+- name: PlayerSeasonThirdDown
+  property_count: 141
+  slug: sportsdataio-player-season-third-down
 - name: PlayerBasic
   property_count: 19
   slug: sportsdataio-playerbasic
@@ -656,12 +795,18 @@ json_schemas:
 - name: Round
   property_count: 14
   slug: sportsdataio-round
+- name: ScheduleBasic
+  property_count: 24
+  slug: sportsdataio-schedule-basic
 - name: Schedule
   property_count: 31
   slug: sportsdataio-schedule
 - name: ScheduleBasic
   property_count: 20
   slug: sportsdataio-schedulebasic
+- name: ScoreBasic
+  property_count: 33
+  slug: sportsdataio-score-basic
 - name: Score
   property_count: 78
   slug: sportsdataio-score
@@ -694,13 +839,28 @@ json_schemas:
   slug: sportsdataio-standing
 - name: StartingGoaltenders
   property_count: 12
+  slug: sportsdataio-starting-goaltenders
+- name: StartingLineups
+  property_count: 16
+  slug: sportsdataio-starting-lineups
+- name: StartingGoaltenders
+  property_count: 12
   slug: sportsdataio-startinggoaltenders
 - name: StartingLineups
   property_count: 16
   slug: sportsdataio-startinglineups
+- name: TeamGame
+  property_count: 119
+  slug: sportsdataio-team-game
+- name: TeamLine
+  property_count: 6
+  slug: sportsdataio-team-line
 - name: Team
   property_count: 18
   slug: sportsdataio-team
+- name: TeamSeason
+  property_count: 110
+  slug: sportsdataio-team-season
 - name: TeamBasic
   property_count: 23
   slug: sportsdataio-teambasic
@@ -766,12 +926,12 @@ overview: 'SportsDataIO publishes 5 API contracts, indexed on the [APIs.io](http
   The SportsDataIO catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SportsDataIO''s developer surface includes engineering blog, authentication, developer portal, documentation, pricing, signup flow, support, and 12 more developer resources.'
+  SportsDataIO''s developer surface includes signup flow, engineering blog, authentication, developer portal, documentation, pricing, support, and 26 more developer resources.'
 plans:
 - name: SportsDataIO Plans Pricing
   plan_count: 4
   slug: sportsdataio-plans-pricing
-random_paper: 9
+random_paper: 21
 rate_limits:
 - limit_count: 5
   name: SportsDataIO Rate Limits
@@ -801,51 +961,53 @@ rules:
     warn: 3
   slug: sportsdataio-rules
 score:
-  band: thin
-  composite: 38.2
+  band: developing
+  composite: 50.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 18.6
       weight: 0.15
-    base: 38.84
+    base: 49.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.2
+    uncapped: 49.96
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 58.5
+    artifact_dirs: 30
+    catalog_earned: 72.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 56.5
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 11.8
   facets:
-    access_clarity: 17.0
-    contract_governance: 13.6
-    contract_quality: 60.5
-    developer_ergonomics: 46.4
+    access_clarity: 42.6
+    contract_governance: 31.8
+    contract_quality: 67.1
+    developer_ergonomics: 45.3
     discoverability: 78.6
-    operational_transparency: 11.9
+    operational_transparency: 26.2
   previous_composite: 38.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 33
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

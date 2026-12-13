@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,7 +39,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.8
-  scored_at: '2026-11-28'
+  score: 51.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 62
   human_in_the_loop: 5
@@ -134,6 +136,11 @@ asyncapis:
   name: Assinafy Com Br Webhooks
   slug: assinafy-com-br-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/assinafy-com-br/capabilities/assinafy-com-br-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/assinafy-com-br-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/assinafy-com-br/agentic-access/assinafy-com-br-agentic-access.yml
   title: ''
@@ -317,6 +324,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/assinafy-com-br-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/assinafy/agent-plugin
 created: '2026-11-01'
 description: Assinafy provides a free electronic signature platform for Brazilian users, allowing online signing of documents with legal validity under ICP‑Brasil standards. The service offers a public, fully documented API for developers to integrate signature workflows into their applications, supports unlimited users per document, customizable branding, and a range of plans for businesses such as software houses, law firms, accountants, SaaS platforms, marketplaces, fintechs, and more.
 finops:
@@ -414,12 +425,12 @@ overview: 'Assinafy publishes 1 API contract, indexed on the [APIs.io](https://a
   The Assinafy catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Assinafy''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 32 more developer resources.'
+  Assinafy''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 34 more developer resources.'
 plans:
 - name: Assinafy Plans Pricing
   plan_count: 4
   slug: assinafy-com-br-plans-pricing
-random_paper: 1
+random_paper: 27
 rate_limits:
 - limit_count: 1
   name: Assinafy Rate Limits
@@ -444,7 +455,7 @@ scopes:
   summary_line: 10 scopes · authorizationCode
 score:
   band: strong
-  composite: 64.7
+  composite: 64.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -459,22 +470,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 62.33
+    base: 62.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.72
+    uncapped: 64.82
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 43
     catalog_earned: 77.8
     catalog_earned_first_party: 20.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 73.3
-    developer_ergonomics: 77.9
+    developer_ergonomics: 78.4
     discoverability: 64.3
     operational_transparency: 31.0
   jurisdiction:
@@ -507,12 +518,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 11.1
+screenshot: https://apis.io/screenshots/assinafy-com-br/assinafy-com-br-2026-12-08T193049.png
 security:
 - kind: authentication
   name: Assinafy Authentication

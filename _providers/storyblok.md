@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.3
-  scored_at: '2026-11-28'
+  score: 42.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -60,51 +62,179 @@ apis:
   baseurl_source: contract
   description: Assets are files stored in Storyblok's asset library, including images, documents, and other media. The Management API allows uploading, tagging, and organizing assets.
   name: Storyblok Assets API
+  phrasing_intents:
+  - id: listAssets
+    intent: List assets in a space
+    question: Which images and files are in my Storyblok space?
+  - id: signAssetUpload
+    intent: Request a signed URL to upload an asset
+    question: How do I upload a file to Storyblok's asset library?
+  - id: getAsset
+    intent: Get an asset's metadata
+    question: What is the CDN URL and dimensions of an asset?
+  - id: deleteAsset
+    intent: Delete an asset from the library
+    question: How do I permanently remove an image from my space?
+  phrasing_ops: 4
   slug: storyblok-assets-api
 - baseURL: https://mapi.storyblok.com/v1
   baseurl_source: contract
   description: Collaborators are users invited to a Storyblok space with specific roles and permissions. The Management API allows adding, updating, and removing collaborators.
   name: Storyblok Collaborators API
+  phrasing_intents:
+  - id: listCollaborators
+    intent: List collaborators in a space
+    question: Who has access to my Storyblok space?
+  - id: addCollaborator
+    intent: Invite a user to a space
+    question: How do I invite a teammate to a Storyblok space by email?
+  - id: deleteCollaborator
+    intent: Remove a collaborator from a space
+    question: How do I revoke a teammate's access to a space?
+  phrasing_ops: 3
   slug: storyblok-collaborators-api
 - baseURL: https://mapi.storyblok.com/v1
   baseurl_source: contract
   description: Components define the schema and field structure for story content. This includes managing component definitions, field types, and component groups.
   name: Storyblok Components API
+  phrasing_intents:
+  - id: listComponents
+    intent: List a space's component definitions
+    question: What components are defined in my Storyblok space?
+  - id: createComponent
+    intent: Create a component definition
+    question: How do I define a new reusable component with its own fields?
+  - id: getComponent
+    intent: Retrieve a component definition
+    question: What field schema does a specific component use?
+  - id: updateComponent
+    intent: Update a component definition
+    question: How do I change the fields of a component that stories already use?
+  - id: deleteComponent
+    intent: Delete a component definition
+    question: Can I remove a component I no longer use from a space?
+  phrasing_ops: 5
   slug: storyblok-components-api
 - baseURL: https://img2.storyblok.com
   baseurl_source: contract
   description: URL-based image transformation operations applied by constructing a specific path structure following the base asset URL. All operations require the /m/ path segment prefix.
   name: Storyblok Image Transformation API
+  phrasing_intents:
+  - id: getOriginalImage
+    intent: Get an image without transformations
+    question: How do I get the original image from the asset CDN without any resizing?
+  - id: resizeImage
+    intent: Resize an image to exact dimensions
+    question: How do I resize an image to a specific width and height?
+  - id: transformImageWithFilters
+    intent: Resize and apply filters to an image
+    question: How do I resize an image and convert it to WebP at the same time?
+  - id: fitInImage
+    intent: Fit an image inside dimensions without cropping
+    question: How do I scale an image so it fits inside a box without cropping?
+  phrasing_ops: 4
   slug: storyblok-image-transformation-api
 - baseURL: https://api.storyblok.com/v2/cdn
   baseurl_source: declared
   description: The links endpoint returns a flat or tree-structured list of all story URLs in a space, suitable for navigation generation and sitemap building.
   name: Storyblok Links API
+  phrasing_intents:
+  - id: listLinks
+    intent: List all story URLs in the space
+    question: How do I get every published story URL for a sitemap?
+  phrasing_ops: 1
   slug: storyblok-links-api
 - baseURL: https://mapi.storyblok.com/v1
   baseurl_source: contract
   description: Spaces are the top-level containers in Storyblok. Each space has its own content, components, assets, and settings. The spaces endpoint allows retrieval and management of space metadata and configurat
   name: Storyblok Spaces API
+  phrasing_intents:
+  - id: getSpace
+    intent: Get a Storyblok space
+    question: What plan and regional endpoint does my Storyblok space use?
+  phrasing_ops: 1
   slug: storyblok-spaces-api
 - baseURL: https://api.storyblok.com/v2/cdn
   baseurl_source: declared
   description: Stories are the content entries in Storyblok. Each story is defined by a component schema and holds the content of a page, post, or any other structured content type.
   name: Storyblok Stories API
+  phrasing_intents:
+  - id: listStories
+    intent: List published stories
+    question: How do I get all published stories in a space?
+  - id: getStoryBySlug
+    intent: Get a story by slug
+    question: How do I fetch a story by its full slug path?
+  - id: getStoryById
+    intent: Get a story by ID
+    question: How do I fetch a story when I only have its numeric ID?
+  - id: listManagementStories
+    intent: List stories in the management API
+    question: How do I list all stories in a space through the management API?
+  - id: createStory
+    intent: Create a story
+    question: How do I create a new story in a space?
+  - id: getManagementStory
+    intent: Get a story's management details
+    question: How do I see a story's draft, workflow state and locks?
+  - id: updateStory
+    intent: Update a story
+    question: How do I change a story's content or settings?
+  - id: deleteStory
+    intent: Delete a story
+    question: How do I permanently delete a story?
+  phrasing_ops: 10
   slug: storyblok-stories-api
 - baseURL: https://api.storyblok.com/v2/cdn
   baseurl_source: declared
   description: The Tags API from Storyblok — 1 operation(s) for tags.
   name: Storyblok Tags API
+  phrasing_intents:
+  - id: listTags
+    intent: List tags used in published stories
+    question: Which tags are used across my published stories?
+  phrasing_ops: 1
   slug: storyblok-tags-api
 - baseURL: https://mapi.storyblok.com/v1
   baseurl_source: contract
   description: Webhooks allow external services to be notified when events occur in a Storyblok space, such as story publication or asset upload. The Management API provides full CRUD operations for webhook configur
   name: Storyblok Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhook endpoints
+    question: Which URLs are my Storyblok space's webhooks sending events to?
+  - id: createWebhook
+    intent: Register a webhook endpoint
+    question: How do I get Storyblok events pushed to my own URL?
+  - id: getWebhook
+    intent: Get a webhook endpoint
+    question: What URL and events does a specific webhook endpoint subscribe to?
+  - id: updateWebhook
+    intent: Update a webhook endpoint
+    question: How do I point an existing webhook at a new URL?
+  - id: deleteWebhook
+    intent: Delete a webhook endpoint
+    question: How do I stop Storyblok from sending events to a URL?
+  phrasing_ops: 5
   slug: storyblok-webhooks-api
 - baseURL: https://api.storyblok.com/v2/cdn
   baseurl_source: declared
   description: Datasources are reusable key-value collections used for options lists, translations, and configuration data within Storyblok spaces.
   name: Storyblok Data Sources API
+  phrasing_intents:
+  - id: listDatasources
+    intent: List all datasources in a space
+    question: Which datasources are defined in my Storyblok space?
+  - id: listDatasourceEntries
+    intent: List entries of a datasource
+    question: What key-value entries does a datasource contain?
+  - id: listManagementDatasources
+    intent: List datasources in a space (management)
+    question: What datasources exist in a given space?
+  - id: createDatasource
+    intent: Create a datasource in a space
+    question: How do I create a new datasource for options lists or translations?
+  phrasing_ops: 4
   slug: storyblok-data-sources-api
 arazzos:
 - description: Sign an asset upload, create a story that references the asset, then publish it.
@@ -462,6 +592,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/storyblok-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/storyblok/agent-plugin
 created: '2026-05-02'
 description: Storyblok is a headless content management system (CMS) with a visual editor that enables developers and content editors to collaboratively build and manage digital experiences. It provides APIs for content delivery, content management, image optimization, and webhook-based event notifications. Storyblok supports composable content through reusable components, multi-language content, and multi-site management with real-time collaboration features.
 examples:
@@ -521,7 +655,7 @@ overview: 'Storyblok publishes 3 API contracts, indexed on the [APIs.io](https:/
   The Storyblok catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Storyblok''s developer surface includes changelog, CLI, authentication, developer portal, documentation, pricing, engineering blog, and 46 more developer resources.'
+  Storyblok''s developer surface includes changelog, CLI, authentication, developer portal, documentation, pricing, engineering blog, and 47 more developer resources.'
 plans:
 - name: Storyblok Plans Pricing
   plan_count: 7
@@ -529,7 +663,7 @@ plans:
 - name: Storyblok Price Estimates
   plan_count: 0
   slug: storyblok-price-estimates
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 6
   name: Storyblok Rate Limits
@@ -572,7 +706,7 @@ rules:
   slug: storyblok-rules
 score:
   band: strong
-  composite: 55.9
+  composite: 57.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -587,9 +721,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.92
+    base: 57.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.89
+    uncapped: 57.39
   coverage:
     artifact_dirs: 45
     catalog_earned: 65.5
@@ -597,12 +731,12 @@ score:
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.5
   facets:
     access_clarity: 74.5
     contract_governance: 18.2
     contract_quality: 67.8
-    developer_ergonomics: 48.8
+    developer_ergonomics: 56.3
     discoverability: 71.7
     operational_transparency: 38.1
   needs_work:
@@ -631,8 +765,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

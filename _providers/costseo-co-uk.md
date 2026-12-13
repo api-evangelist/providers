@@ -32,6 +32,11 @@ apis:
   slug: costseo-co-uk-mcp-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/costseo-co-uk/capabilities/costseo-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/costseo-co-uk-capability-edges.yml
 - group: agent
   title: ''
   type: MCPServer
@@ -188,8 +193,8 @@ overview: 'Cost SEO publishes 1 API contract, indexed on the [APIs.io](https://a
   The Cost SEO catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cost SEO''s developer surface includes authentication, support, and 27 more developer resources.'
-random_paper: 18
+  Cost SEO''s developer surface includes authentication, support, and 28 more developer resources.'
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Cost SEO Rate Limits

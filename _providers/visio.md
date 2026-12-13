@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -59,36 +61,89 @@ apis:
   baseurl_source: declared
   description: Operations for controlling the Visio application host settings
   name: Microsoft Visio API Application API
+  phrasing_intents:
+  - id: getApplication
+    intent: Get Visio application settings
+    question: Are the toolbars visible in my embedded Visio session?
+  - id: updateApplication
+    intent: Hide or show the Visio toolbars
+    question: Can I hide the toolbars in an embedded Visio session?
+  phrasing_ops: 2
   slug: visio-application-api
 - baseURL: https://appsforoffice.microsoft.com/embedded/1.0
   baseurl_source: declared
   description: Operations for reading and managing shape comments
   name: Microsoft Visio API Comments API
+  phrasing_intents:
+  - id: listShapeComments
+    intent: List comments on a shape
+    question: Who commented on a particular shape in my Visio diagram?
+  phrasing_ops: 1
   slug: visio-comments-api
 - baseURL: https://appsforoffice.microsoft.com/embedded/1.0
   baseurl_source: declared
   description: Operations for accessing and managing Visio document properties and views
   name: Microsoft Visio API Documents API
+  phrasing_intents:
+  - id: getDocument
+    intent: Get the Visio document in the session
+    question: Which Visio document is loaded in the embedded session?
+  phrasing_ops: 1
   slug: visio-documents-api
 - baseURL: https://appsforoffice.microsoft.com/embedded/1.0
   baseurl_source: declared
   description: Operations for accessing hyperlinks attached to shapes
   name: Microsoft Visio API Hyperlinks API
+  phrasing_intents:
+  - id: listShapeHyperlinks
+    intent: List hyperlinks on a shape
+    question: Which hyperlinks are attached to a shape in my Visio diagram?
+  phrasing_ops: 1
   slug: visio-hyperlinks-api
 - baseURL: https://appsforoffice.microsoft.com/embedded/1.0
   baseurl_source: declared
   description: Operations for listing and managing pages within a Visio document
   name: Microsoft Visio API Pages API
+  phrasing_intents:
+  - id: listPages
+    intent: List pages in a Visio document
+    question: Which pages exist in my Visio diagram?
+  - id: getPage
+    intent: Get a page by name
+    question: How do I read the shapes and view settings of one named page?
+  - id: getActivePage
+    intent: Get the active Visio page
+    question: Which page is currently active in my Visio diagram?
+  - id: updatePageView
+    intent: Zoom or scroll a Visio page
+    question: How do I zoom a Visio page to a specific percentage?
+  phrasing_ops: 4
   slug: visio-pages-api
 - baseURL: https://appsforoffice.microsoft.com/embedded/1.0
   baseurl_source: declared
   description: Operations for reading structured data associated with shapes
   name: Microsoft Visio API Shape Data API
+  phrasing_intents:
+  - id: listShapeDataItems
+    intent: List a shape's structured data items
+    question: What structured data is stored on a shape in a Visio diagram?
+  phrasing_ops: 1
   slug: visio-shape-data-api
 - baseURL: https://appsforoffice.microsoft.com/embedded/1.0
   baseurl_source: declared
   description: Operations for accessing and managing shapes on a Visio page
   name: Microsoft Visio API Shapes API
+  phrasing_intents:
+  - id: listShapes
+    intent: List shapes on a Visio page
+    question: What shapes are on a Visio page?
+  - id: getShape
+    intent: Get one shape on a Visio page
+    question: How do I read the text and data of a single shape?
+  - id: updateShapeView
+    intent: Highlight or change a shape's tooltip
+    question: How do I highlight a shape in Visio?
+  phrasing_ops: 3
   slug: visio-shapes-api
 - description: JavaScript API for building add-ins and extending Visio functionality in the browser with access to documents, pages, shapes, and comments.
   name: Visio JavaScript API
@@ -461,7 +516,7 @@ plans:
 - name: Microsoft Visio API Price Estimates
   plan_count: 0
   slug: visio-price-estimates
-random_paper: 8
+random_paper: 22
 rate_limits:
 - limit_count: 5
   name: Microsoft Visio API Rate Limits
@@ -497,7 +552,7 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 68.6
+  composite: 68.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -512,22 +567,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.77
+    base: 64.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.56
+    uncapped: 68.26
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
     contract_quality: 74.8
-    developer_ergonomics: 65.5
+    developer_ergonomics: 64.0
     discoverability: 85.7
     operational_transparency: 42.9
   previous_composite: 68.6
@@ -546,8 +601,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

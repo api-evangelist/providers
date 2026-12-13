@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,10 +42,33 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/lifesum/hosts/lifesum-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/lifesum-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/lifesum/vendors/lifesum-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/lifesum-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/lifesum/packages/lifesum-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/lifesum-packages.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://account.lifesum.com/en/sign-in
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://help.lifesum.com/
 - group: company
   title: ''
   type: Website
@@ -76,10 +101,6 @@ common:
   title: ''
   type: Contact
   url: https://lifesum.com/contact/
-- group: company
-  title: ''
-  type: Careers
-  url: https://jobs.lifesum.com/
 - group: auth
   href: https://artifacts.apis.io/lifesum/security/lifesum-domain-security.yml
   title: ''
@@ -105,11 +126,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/lifesum-eligibility.yml
-- group: agent
-  href: https://artifacts.apis.io/lifesum/llms/lifesum-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/lifesum-llms.txt
+coverage:
+  checked: '2026-12-10'
+  detail: No public OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract is available despite accessible website and docs.
+  evidence:
+  - status: 403
+    url: https://api.lifesum.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: Lifesum is a Stockholm-based digital health company whose consumer mobile application helps people improve their well-being through food logging, calorie and macronutrient tracking, personalized meal plans, recipes, and habit building. Backed by Balderton Capital, the company operates a subscription business-to-consumer product across iOS and Android in a dozen languages. As of this profile Lifesum publishes no public developer program, API documentation, or partner API portal, so this entry is an identity-only company record in the API Evangelist network rather than an API profile.
 image: https://lifesum.com/public/apple-touch-icon.png
@@ -121,11 +145,11 @@ network: true
 overview: 'Lifesum is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Nutrition, Fitness, and Wellness.
 
 
-  Lifesum''s developer surface includes support, engineering blog, and 13 more developer resources.'
-random_paper: 3
+  Lifesum''s developer surface includes documentation, support, engineering blog, and 15 more developer resources.'
+random_paper: 1
 score:
   band: emerging
-  composite: 12.4
+  composite: 17.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -134,22 +158,22 @@ score:
       mean: 12.1
       score: 6.3
       weight: 0.15
-    base: 13.29
+    base: 18.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.42
+    uncapped: 17.78
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.4
   facets:
-    access_clarity: 27.7
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 23.3
     discoverability: 57.1
     operational_transparency: 4.8
   jurisdiction:
@@ -161,16 +185,17 @@ score:
     - europe
     - nordics
   previous_composite: 12.4
-  provenance: null
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 6.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

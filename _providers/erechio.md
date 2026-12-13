@@ -1,15 +1,20 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
+  - plans
   - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-native
   dimensions:
@@ -18,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,11 +48,11 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 44.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Erechio Agentic Access
+  name: eRechio Agentic Access
   operation_count: 2
   slug: erechio-agentic-access
   summary_line: 2 operations
@@ -62,19 +69,55 @@ apis:
   description: Zustand des Dienstes
   name: Erechio Status API
   slug: erechio-status-api
-- baseURL: https://api.erechio.de
-  baseurl_source: declared
-  description: E-Rechnung prüfen
-  name: Erechio Prüfen API
-  slug: erechio-pr-fen-api
-- baseURL: https://api.erechio.de
-  baseurl_source: declared
-  conformant_ops: 1
-  description: Zustand des Dienstes
-  name: Erechio Status API
-  slug: erechio-status-api
-artifact_total: 12
+- description: Remote Model Context Protocol server (Streamable HTTP) exposing invoice validation, rule explanation and status tools to AI agents.
+  name: eRechio MCP Server
+  slug: erechio-mcp
+artifact_total: 13
 common:
+- group: operate
+  href: https://artifacts.apis.io/erechio/rate-limits/erechio-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/erechio-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/erechio/plans/erechio-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/erechio-plans-pricing.yml
+- group: operate
+  href: https://artifacts.apis.io/erechio/changelog/erechio-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/erechio-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/erechio/conventions/erechio-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/erechio-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/erechio/conventions/erechio-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/erechio-conventions.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://erechio.de/api/aenderungen.html
+- group: design
+  href: https://artifacts.apis.io/erechio/lifecycle/erechio-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/erechio-lifecycle.yml
+- group: build
+  href: https://artifacts.apis.io/erechio/mcp/erechio-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/erechio-tool-crosswalk.yml
+- group: build
+  href: https://artifacts.apis.io/erechio/integrations/erechio-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/erechio-integration-edges.yml
 - group: agent
   href: https://artifacts.apis.io/erechio/mcp/erechio-mcp.yml
   title: ''
@@ -175,8 +218,32 @@ common:
   title: ''
   type: Imprint
   url: https://erechio.de/impressum.html
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://erechio.de/api/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://erechio.de/api/aenderungen.html
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://erechio.de/en/guides/
+- group: operate
+  title: ''
+  type: Support
+  url: mailto:info@erechio.de
+- group: other
+  title: ''
+  type: APICatalog
+  url: https://erechio.de/.well-known/api-catalog
+- group: other
+  title: ''
+  type: APICatalog
+  url: https://api.erechio.de/.well-known/api-catalog
 created: '2026-11-10'
-description: Erechio provides a free REST API for validating German e‑invoices according to XRechnung and ZUGFeRD standards, using the official KoSIT rules. Users can upload invoices via the browser or API, receive detailed error explanations in German, and test up to 50 documents per month without payment. The service is hosted in Nürnberg, Germany, and offers a public endpoint at https://api.erechio.de. An English quickstart is at https://erechio.de/en/api.html; the German docs are the full reference. The free test key (50 documents per month) is open to everyone; paid plans are for businesses based in Germany.
+description: eRechio is a German service for validating e-invoices (XRechnung UBL/CII and the XML of ZUGFeRD / Factur-X invoices) against the XML schema and the official KoSIT Schematron rules, with every finding explained in German. It offers a REST API at https://api.erechio.de (POST /v1/validate with an optional Idempotency-Key header, GET /v1/status), a remote MCP server at https://api.erechio.de/mcp for AI agents (registry name de.erechio/erechio), an RFC 9727 api-catalog on both hosts, a published versioning and deprecation policy, and a status page. A free test key covers 50 documents per month; paid plans are for businesses based in Germany. Hosted in Nürnberg.
 image: https://erechio.de/assets/og/start.png
 json_schemas:
 - name: Ergebnis
@@ -192,37 +259,45 @@ jsonld:
   slug: erechio-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at api.erechio.de.
-  name: Erechio MCP Server
-  slug: erechio-mcp-yml
-modified: '2026-11-11'
-name: Erechio
+- description: Remote MCP server at api.erechio.de requiring an API key; 3 tools listed.
+  name: eRechio MCP server
+  slug: erechio-mcp-server
+modified: '2026-12-03'
+name: eRechio
 nav: Providers
 network: true
-overview: 'Erechio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Prüfen API, Status API, and 2 more. Tagged areas include German, E-invoice, Validation, XRechnung, and ZUGFeRD.
+overview: 'eRechio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Prüfen API, Status API, and 1 more. Tagged areas include German, E-invoice, Validation, XRechnung, and ZUGFeRD.
 
 
-  The Erechio catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The eRechio catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Erechio''s developer surface includes getting-started guide, authentication, documentation, pricing, and 18 more developer resources.'
+  eRechio''s developer surface includes changelog, getting-started guide, authentication, documentation, pricing, support, and 31 more developer resources.'
+plans:
+- name: eRechio Plans Pricing
+  plan_count: 3
+  slug: erechio-plans-pricing
 random_paper: 7
+rate_limits:
+- limit_count: 2
+  name: eRechio Rate Limits
+  slug: erechio-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 98
+  effective_rule_count: 103
   extends:
   - spectral:oas
-  name: Erechio API Rules
-  rule_count: 57
+  name: eRechio API Rules
+  rule_count: 62
   severity_counts:
-    error: 55
+    error: 60
     hint: 0
     info: 1
     warn: 1
   slug: erechio-rules
 score:
-  band: developing
-  composite: 42.3
+  band: strong
+  composite: 57.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -231,24 +306,24 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 41.79
+    base: 57.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.31
+    uncapped: 57.81
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 62.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 52.3
+    artifact_dirs: 25
+    catalog_earned: 82.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
-    access_clarity: 25.5
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 70.8
-    developer_ergonomics: 33.3
+    contract_quality: 80.7
+    developer_ergonomics: 46.5
     discoverability: 78.3
-    operational_transparency: 14.3
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -260,14 +335,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 42.3
+  previous_composite: 57.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 2
     mcp: first-party
   regulatory:
@@ -276,8 +351,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -285,11 +360,11 @@ score:
     reason: read_only
 security:
 - kind: authentication
-  name: Erechio Authentication
+  name: eRechio Authentication
   slug: erechio-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Erechio Domain Security
+  name: eRechio Domain Security
   slug: erechio-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: erechio

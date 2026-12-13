@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,39 +44,96 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.5
-  scored_at: '2026-11-28'
+  score: 37.0
+  scored_at: '2026-12-12'
 api_count: 7
 apis:
 - baseURL: https://portal.sourcepoint.com/api/external/v1/reports
   baseurl_source: contract
   description: The GDPR reporting API API from Sourcepoint — 2 operation(s) for gdpr reporting api.
   name: Sourcepoint GDPR reporting API
+  phrasing_intents:
+  - id: postTcfv2DashboardV2PvUsersByPeriodFilter
+    intent: Get GDPR pageview data for my properties
+    question: How do I pull pageview numbers for my sites that have implemented GDPR?
+  - id: postTcfv2DashboardV2MessagesByPeriodFilter
+    intent: Get GDPR message data for my properties
+    question: How do I get consent message data for my sites that have implemented GDPR?
+  phrasing_ops: 2
   slug: sourcepoint-gdpr-reporting-api-api
 - baseURL: https://cdn.privacy-mgmt.com/consent/tcfv2
   baseurl_source: declared
   description: The GDPR TCF end-user consent status API from Sourcepoint — 3 operation(s) for gdpr tcf end-user consent status.
   name: Sourcepoint GDPR TCF end-user consent status API
+  phrasing_intents:
+  - id: getConsentV3HistoryBySiteId
+    intent: Get a user's GDPR TCF consent history
+    question: What did a user consent to on my site over time?
+  - id: postConsentV3BySiteIdTcstring
+    intent: Merge a user's vendor consent with a TCString
+    question: How do I confirm a user's vendor consent from an identity provider's TCString?
+  - id: deleteConsentV3BySiteId
+    intent: Delete a user's GDPR TCF consent
+    question: How do I erase a user's consent on my site?
+  phrasing_ops: 3
   slug: sourcepoint-gdpr-tcf-end-user-consent-status-api
 - baseURL: https://cdn.privacy-mgmt.com/consent/tcfv2
   baseurl_source: declared
   description: The GDPR TCF vendor list API from Sourcepoint — 3 operation(s) for gdpr tcf vendor list.
   name: Sourcepoint GDPR TCF vendor list API
+  phrasing_intents:
+  - id: getVendorListVendorPurposeMapping
+    intent: Map vendors to purposes and legal bases
+    question: Which vendors on my property have a configured legal basis for each purpose?
+  - id: postVendorListVendorUrlMapping
+    intent: Map URLs to vendors for vendor-level mapping
+    question: Which vendors and purposes correspond to a URL on my site?
+  - id: getVendorListVendors
+    intent: List vendors on the GDPR vendor list
+    question: Which vendors are on the GDPR TCF vendor list for my property?
+  phrasing_ops: 3
   slug: sourcepoint-gdpr-tcf-vendor-list-api
 - baseURL: https://cdn.privacy-mgmt.com/preferences
   baseurl_source: contract
   description: The Preferences end-user history API from Sourcepoint — 2 operation(s) for preferences end-user history.
   name: Sourcepoint Preferences end-user history API
+  phrasing_intents:
+  - id: getUserPreferenceHistory
+    intent: Get a user's consent history
+    question: What has a user consented to on my property?
+  - id: deleteUserPreference
+    intent: Delete a user's preferences
+    question: Can I wipe a visitor's preferences for a property?
+  phrasing_ops: 2
   slug: sourcepoint-preferences-end-user-history-api
 - baseURL: https://cdn.privacy-mgmt.com/usnat
   baseurl_source: contract
   description: The U.S. Multi-State Privacy end-user consent status API from Sourcepoint — 3 operation(s) for u.s. multi-state privacy end-user consent status.
   name: Sourcepoint U.S. Multi-State Privacy end-user consent status API
+  phrasing_intents:
+  - id: getConsentHistoryBySiteId
+    intent: Get a user's consent history
+    question: Can I see a user's consent history for a property?
+  - id: deleteConsentBySiteId
+    intent: Delete a user's consent status
+    question: How do I delete a user's consent status for a property?
+  - id: postConsentBySiteIdRejectAll
+    intent: Opt a user out of all vendors
+    question: How do I opt a user out of all vendors and privacy choices?
+  phrasing_ops: 3
   slug: sourcepoint-u-s-multi-state-privacy-end-user-consent-status-api
 - baseURL: https://portal.sourcepoint.com/api/external/v1/reports
   baseurl_source: contract
   description: The U.S. Multi-State Privacy reporting API API from Sourcepoint — 2 operation(s) for u.s. multi-state privacy reporting api.
   name: Sourcepoint U.S. Multi-State Privacy reporting API
+  phrasing_intents:
+  - id: postUsnatDashboardV2PvUsersByPeriodFilter
+    intent: Get U.S. multi-state privacy pageview data
+    question: How many pageviews did my properties get under U.S. multi-state privacy?
+  - id: postUsnatDashboardV2MessagesByPeriodFilter
+    intent: Get U.S. multi-state privacy message data
+    question: How many U.S. privacy messages were shown on my properties?
+  phrasing_ops: 2
   slug: sourcepoint-u-s-multi-state-privacy-reporting-api-api
 artifact_total: 42
 collections:
@@ -518,7 +577,7 @@ plans:
 - name: Sourcepoint Price Estimates
   plan_count: 0
   slug: sourcepoint-price-estimates
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Sourcepoint Rate Limits
@@ -538,7 +597,7 @@ rules:
   slug: sourcepoint-rules
 score:
   band: strong
-  composite: 65.3
+  composite: 65.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -553,9 +612,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.98
+    base: 62.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.31
+    uncapped: 64.97
   coverage:
     artifact_dirs: 39
     catalog_earned: 59.5
@@ -563,12 +622,12 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
     contract_quality: 49.6
-    developer_ergonomics: 74.4
+    developer_ergonomics: 72.7
     discoverability: 81.7
     operational_transparency: 28.6
   jurisdiction:
@@ -606,8 +665,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

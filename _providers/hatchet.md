@@ -15,20 +15,21 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: documented
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
     mcp_server: false
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-28'
+  score: 34.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 59
   human_in_the_loop: 1
@@ -53,144 +55,520 @@ agentic_access:
   operation_count: 141
   slug: hatchet-agentic-access
   summary_line: 141 operations · 59 acting · 1 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.hatchet-cloud.run
   baseurl_source: declared
   description: The API Token API from Hatchet — 2 operation(s) for api token.
   name: Hatchet API Token API
+  phrasing_intents:
+  - id: api-token:create
+    intent: Create an API token for a tenant
+    question: How do I generate a new API key for a tenant?
+  - id: api-token:list
+    intent: List a tenant's API tokens
+    question: Which API tokens exist for my tenant?
+  - id: api-token:update:revoke
+    intent: Revoke an API token
+    question: How do I invalidate an API token?
+  phrasing_ops: 3
   slug: hatchet-api-token-api
 - baseURL: https://api.hatchet-cloud.run
   baseurl_source: declared
   description: The CEL API from Hatchet — 1 operation(s) for cel.
   name: Hatchet CEL API
+  phrasing_intents:
+  - id: v1-cel:debug
+    intent: Evaluate a CEL expression against input
+    question: How do I test a CEL expression against my workflow input?
+  phrasing_ops: 1
   slug: hatchet-cel-api
 - baseURL: https://api.hatchet-cloud.run
   baseurl_source: declared
   description: The Durable Tasks API from Hatchet — 1 operation(s) for durable tasks.
   name: Hatchet Durable Tasks API
+  phrasing_intents:
+  - id: v1-durable-task:event-log:list
+    intent: List a durable task's event log
+    question: What happened in a durable task's execution, step by step?
+  phrasing_ops: 1
   slug: hatchet-durable-tasks-api
 - baseURL: https://api.hatchet-cloud.run
   baseurl_source: declared
   description: The Event API from Hatchet — 11 operation(s) for event.
   name: Hatchet Event API
+  phrasing_intents:
+  - id: v1-event:list
+    intent: List events in the stable API
+    question: How do I list events in the stable Hatchet API?
+  - id: v1-event:get
+    intent: Get a stable event by id
+    question: How do I fetch one event from the stable API?
+  - id: v1:event-key:list
+    intent: List event keys in the stable API
+    question: Which event keys exist in the stable Hatchet API?
+  - id: event:list
+    intent: List events in the legacy API
+    question: How do I list events in the legacy Hatchet API?
+  - id: event:create
+    intent: Create an event
+    question: How do I send a new event to Hatchet?
+  - id: event:create:bulk
+    intent: Bulk create events
+    question: How do I send many events in one request?
+  - id: event:update:replay
+    intent: Replay events
+    question: How do I replay a list of events?
+  - id: event:update:cancel
+    intent: Cancel runs for events
+    question: How do I cancel all runs of certain events?
+  phrasing_ops: 12
   slug: hatchet-event-api
 - baseURL: https://api.hatchet-cloud.run
   baseurl_source: declared
   description: The Feature Flags API from Hatchet — 1 operation(s) for feature flags.
   name: Hatchet Feature Flags API
+  phrasing_intents:
+  - id: tenant:feature-flag:evaluate
+    intent: Evaluate a feature flag for a tenant
+    question: Is a particular feature enabled for a tenant?
+  phrasing_ops: 1
   slug: hatchet-feature-flags-api
 - baseURL: https://api.hatchet-cloud.run
   baseurl_source: declared
   description: The Filter API from Hatchet — 2 operation(s) for filter.
   name: Hatchet Filter API
+  phrasing_intents:
+  - id: v1-filter:list
+    intent: List a tenant's filters
+    question: Which filters are configured for my tenant?
+  - id: v1-filter:create
+    intent: Create a filter
+    question: How do I add a filter that only matches certain workflow runs?
+  - id: v1-filter:get
+    intent: Get a filter
+    question: What expression does a specific filter use?
+  - id: v1-filter:delete
+    intent: Delete a filter
+    question: How do I remove a filter I no longer need?
+  - id: v1-filter:update
+    intent: Update a filter
+    question: Can I change the expression of an existing filter?
+  phrasing_ops: 5
   slug: hatchet-filter-api
 - baseURL: https://api.hatchet-cloud.run
   baseurl_source: declared
   description: The Github API from Hatchet — 1 operation(s) for github.
   name: Hatchet Github API
+  phrasing_intents:
+  - id: sns:update
+    intent: Send a GitHub event to a tenant
+    question: How do I forward a GitHub webhook event to a tenant?
+  phrasing_ops: 1
   slug: hatchet-github-api
 - baseURL: https://api.hatchet-cloud.run
   baseurl_source: declared
   description: The Log API from Hatchet — 3 operation(s) for log.
   name: Hatchet Log API
+  phrasing_intents:
+  - id: v1-log-line:list
+    intent: List a task's log lines
+    question: Can I see the logs for a single task?
+  - id: v1-tenant-log-line:list
+    intent: List a tenant's log lines
+    question: Can I see all the logs for a tenant?
+  - id: v1-tenant-log-line:get:point-metrics
+    intent: Break down a tenant's logs by minute
+    question: Can I get a minute-by-minute breakdown of a tenant's log volume?
+  phrasing_ops: 3
   slug: hatchet-log-api
 - baseURL: https://api.hatchet-cloud.run
   baseurl_source: declared
   description: The Metadata API from Hatchet — 3 operation(s) for metadata.
   name: Hatchet Metadata API
+  phrasing_intents:
+  - id: metadata:get
+    intent: Get Hatchet instance metadata
+    question: What version and build is my Hatchet instance running?
+  - id: cloudMetadata::get
+    intent: Get Hatchet Cloud metadata
+    question: What metadata does the Hatchet Cloud instance expose?
+  - id: metadata:list:integrations
+    intent: List integrations
+    question: Which integrations are available to connect to?
+  phrasing_ops: 3
   slug: hatchet-metadata-api
 - baseURL: https://api.hatchet-cloud.run
   baseurl_source: declared
   description: The Monitoring API from Hatchet — 1 operation(s) for monitoring.
   name: Hatchet Monitoring API
+  phrasing_intents:
+  - id: monitoring:post:runProbe
+    intent: Run a health probe on the instance
+    question: How do I check whether my Hatchet instance is up?
+  phrasing_ops: 1
   slug: hatchet-monitoring-api
 - baseURL: https://api.hatchet-cloud.run
   baseurl_source: declared
   description: The Observability API from Hatchet — 1 operation(s) for observability.
   name: Hatchet Observability API
+  phrasing_intents:
+  - id: v1-observability:get-trace
+    intent: Get the OpenTelemetry trace of a run
+    question: How do I see the OpenTelemetry trace for a workflow run?
+  phrasing_ops: 1
   slug: hatchet-observability-api
 - baseURL: https://api.hatchet-cloud.run
   baseurl_source: declared
   description: The Rate Limits API from Hatchet — 1 operation(s) for rate limits.
   name: Hatchet Rate Limits API
+  phrasing_intents:
+  - id: rate-limit:list
+    intent: List a tenant's rate limits
+    question: What rate limits are set for my tenant?
+  - id: rate-limit:delete
+    intent: Delete a tenant rate limit
+    question: How do I remove a rate limit from a tenant?
+  phrasing_ops: 2
   slug: hatchet-rate-limits-api
 - baseURL: https://api.hatchet-cloud.run
   baseurl_source: declared
   description: The Slack API from Hatchet — 2 operation(s) for slack.
   name: Hatchet Slack API
+  phrasing_intents:
+  - id: slack-webhook:list
+    intent: List Slack webhooks
+    question: Which Slack webhooks are configured for my tenant?
+  - id: slack-webhook:delete
+    intent: Delete a Slack webhook
+    question: How do I remove a Slack webhook?
+  phrasing_ops: 2
   slug: hatchet-slack-api
 - baseURL: https://api.hatchet-cloud.run
   baseurl_source: declared
   description: The SNS API from Hatchet — 2 operation(s) for sns.
   name: Hatchet SNS API
+  phrasing_intents:
+  - id: sns:list
+    intent: List SNS integrations
+    question: Which SNS integrations exist for my tenant?
+  - id: sns:create
+    intent: Create an SNS integration
+    question: How do I send event notifications to an SNS topic?
+  - id: sns:delete
+    intent: Delete an SNS integration
+    question: Can I remove an SNS integration?
+  phrasing_ops: 3
   slug: hatchet-sns-api
 - baseURL: https://api.hatchet-cloud.run
   baseurl_source: declared
   description: The Step Run API from Hatchet — 7 operation(s) for step run.
   name: Hatchet Step Run API
+  phrasing_intents:
+  - id: step-run:list:events
+    intent: List events for a step run
+    question: What happened inside a particular step run?
+  - id: workflow-run:list:step-run-events
+    intent: List events across all step runs of a workflow run
+    question: Can I stream the step run events of a whole workflow run?
+  - id: step-run:list:archives
+    intent: List archives for a step run
+    question: Where are the archives of a step run?
+  - id: step-run:get
+    intent: Get a step run
+    question: What is the status of a step run?
+  - id: step-run:update:rerun
+    intent: Rerun a step run
+    question: Can I rerun a step run with new input?
+  - id: step-run:update:cancel
+    intent: Attempt to cancel a step run
+    question: Can I cancel a step run that is still running?
+  - id: step-run:get:schema
+    intent: Get the schema of a step run
+    question: What input schema does a step run expect?
+  phrasing_ops: 7
   slug: hatchet-step-run-api
 - baseURL: https://api.hatchet-cloud.run
   baseurl_source: declared
   description: The Task API from Hatchet — 8 operation(s) for task.
   name: Hatchet Task API
+  phrasing_intents:
+  - id: v1-task:get
+    intent: Get a task by id
+    question: How do I look up one task's status by its id?
+  - id: v1-task-event:list
+    intent: List events for a task
+    question: What happened during a task's execution?
+  - id: v1-task:cancel
+    intent: Cancel tasks by external ID
+    question: How do I cancel tasks that are still running?
+  - id: v1-task:replay
+    intent: Replay tasks
+    question: How do I replay tasks that failed?
+  - id: v1-task:restore
+    intent: Restore an evicted durable task
+    question: How do I bring back a durable task that was evicted?
+  - id: v1-dag:list:tasks
+    intent: List tasks for DAGs
+    question: Which tasks belong to a given DAG?
+  - id: v1-task:list:status-metrics
+    intent: Get task run status metrics
+    question: How many tasks succeeded, failed or are still running?
+  - id: v1-task:get:point-metrics
+    intent: Get minute-by-minute task metrics
+    question: How did task runs perform minute by minute?
+  phrasing_ops: 8
   slug: hatchet-task-api
 - baseURL: https://api.hatchet-cloud.run
   baseurl_source: declared
   description: The Tenant API from Hatchet — 15 operation(s) for tenant.
   name: Hatchet Tenant API
+  phrasing_intents:
+  - id: alert-email-group:create
+    intent: Create a tenant alert email group
+    question: How do I add a new group of emails that gets alerted?
+  - id: alert-email-group:list
+    intent: List a tenant's alert email groups
+    question: Which email groups are set up to receive tenant alerts?
+  - id: tenant-resource-policy:get
+    intent: Get a tenant's resource policy
+    question: What resource limits apply to my tenant?
+  - id: alert-email-group:update
+    intent: Update a tenant alert email group
+    question: Can I change the emails in an existing alert group?
+  - id: alert-email-group:delete
+    intent: Delete a tenant alert email group
+    question: How do I remove an alert email group?
+  - id: user:list:tenant-invites
+    intent: List tenant invites for the current user
+    question: Which tenant invites have I received?
+  - id: tenant-invite:accept
+    intent: Accept a tenant invite
+    question: How do I accept an invite to join a tenant?
+  - id: tenant-invite:reject
+    intent: Reject a tenant invite
+    question: Can I decline an invite to a tenant?
+  phrasing_ops: 20
   slug: hatchet-tenant-api
 - baseURL: https://api.hatchet-cloud.run
   baseurl_source: declared
   description: The Tenants API from Hatchet — 2 operation(s) for tenants.
   name: Hatchet Tenants API
+  phrasing_intents:
+  - id: tenant-invite:update
+    intent: Change a tenant invite's role
+    question: Can I change the role a new tenant gets when they accept an invite?
+  - id: tenant-invite:delete
+    intent: Revoke a tenant invite
+    question: How do I withdraw an invite sent to a new tenant?
+  - id: webhook:list
+    intent: List a tenant's webhook workers
+    question: Which webhook workers are configured for my tenant?
+  - id: webhook:create
+    intent: Create a webhook for a tenant
+    question: How do I send tenant events to my own webhook URL?
+  phrasing_ops: 4
   slug: hatchet-tenants-api
 - baseURL: https://api.hatchet-cloud.run
   baseurl_source: declared
   description: The User API from Hatchet — 12 operation(s) for user.
   name: Hatchet User API
+  phrasing_intents:
+  - id: user:update:login
+    intent: Log in a user with email and password
+    question: How do I sign a user into Hatchet with their email and password?
+  - id: user:update:google-oauth-start
+    intent: Start Google OAuth login
+    question: How do I begin the Google OAuth login flow for a user?
+  - id: user:update:google-oauth-callback
+    intent: Complete the Google OAuth login
+    question: How do I finish the Google OAuth login after the user accepts?
+  - id: user:update:github-oauth-start
+    intent: Start GitHub OAuth login
+    question: How do I begin the GitHub OAuth login flow?
+  - id: user:update:github-oauth-callback
+    intent: Complete the GitHub OAuth login
+    question: How do I finish the GitHub OAuth login after the user accepts?
+  - id: user:update:slack-oauth-start
+    intent: Start Slack OAuth login for a tenant
+    question: How do I begin the Slack OAuth login flow for a tenant?
+  - id: user:update:slack-oauth-callback
+    intent: Complete the Slack OAuth login
+    question: How do I finish the Slack OAuth login after the user accepts?
+  - id: user:get:current
+    intent: Get the current logged-in user
+    question: Who is the user currently logged in to Hatchet?
+  phrasing_ops: 12
   slug: hatchet-user-api
 - baseURL: https://api.hatchet-cloud.run
   baseurl_source: declared
   description: The Version API from Hatchet — 1 operation(s) for version.
   name: Hatchet Version API
+  phrasing_intents:
+  - id: info:get:version
+    intent: Get the running server version
+    question: Which version of the Hatchet server is currently running?
+  phrasing_ops: 1
   slug: hatchet-version-api
 - baseURL: https://api.hatchet-cloud.run
   baseurl_source: declared
   description: The Webhook API from Hatchet — 2 operation(s) for webhook.
   name: Hatchet Webhook API
+  phrasing_intents:
+  - id: v1-webhook:list
+    intent: List a tenant's webhooks
+    question: Which webhooks are configured for my tenant?
+  - id: v1-webhook:create
+    intent: Create a webhook
+    question: How do I register a webhook URL for my tenant?
+  - id: v1-webhook:get
+    intent: Get a webhook
+    question: What are the settings of one webhook?
+  - id: v1-webhook:delete
+    intent: Delete a webhook
+    question: How do I remove a webhook?
+  - id: v1-webhook:receive
+    intent: Post a message to a webhook
+    question: How do I send an event payload into a webhook?
+  - id: v1-webhook:update
+    intent: Update a webhook
+    question: How do I change the event key expression on a webhook?
+  phrasing_ops: 6
   slug: hatchet-webhook-api
 - baseURL: https://api.hatchet-cloud.run
   baseurl_source: declared
   description: The Webhook Workers API from Hatchet — 2 operation(s) for webhook workers.
   name: Hatchet Webhook Workers API
+  phrasing_intents:
+  - id: webhook:delete
+    intent: Delete a webhook
+    question: How do I remove a webhook I no longer need?
+  - id: webhook-requests:list
+    intent: List requests sent to a webhook
+    question: Which requests has a webhook received?
+  phrasing_ops: 2
   slug: hatchet-webhook-workers-api
 - baseURL: https://api.hatchet-cloud.run
   baseurl_source: declared
   description: The Worker API from Hatchet — 2 operation(s) for worker.
   name: Hatchet Worker API
+  phrasing_intents:
+  - id: worker:list
+    intent: List a tenant's workers
+    question: Which workers are running in my tenant?
+  - id: worker:update
+    intent: Pause or resume a worker
+    question: How do I pause a worker so it stops accepting new runs?
+  - id: worker:get
+    intent: Get a worker
+    question: What is the current status of a worker?
+  phrasing_ops: 3
   slug: hatchet-worker-api
 - baseURL: https://api.hatchet-cloud.run
   baseurl_source: declared
   description: The Workflow API from Hatchet — 16 operation(s) for workflow.
   name: Hatchet Workflow API
+  phrasing_intents:
+  - id: tenant:get:queue-metrics
+    intent: Get workflow queue metrics for a tenant
+    question: How many workflow runs are queued for my tenant right now?
+  - id: workflow:list
+    intent: List workflows in a tenant
+    question: Which workflows are defined in my tenant?
+  - id: workflow-scheduled:list
+    intent: List scheduled workflow runs
+    question: What workflow runs are scheduled to run soon?
+  - id: workflow-scheduled:get
+    intent: Get a scheduled workflow run
+    question: What are the details of one scheduled workflow run?
+  - id: workflow-scheduled:delete
+    intent: Cancel a scheduled workflow run
+    question: How do I cancel a scheduled workflow run?
+  - id: workflow-scheduled:update
+    intent: Reschedule a scheduled workflow run
+    question: How do I reschedule a workflow run that's already scheduled?
+  - id: workflow-scheduled:bulk-delete
+    intent: Cancel several scheduled workflow runs at once
+    question: Can I cancel a batch of scheduled workflow runs in one call?
+  - id: workflow-scheduled:bulk-update
+    intent: Reschedule many scheduled workflow runs at once
+    question: Can I reschedule a batch of scheduled workflow runs in one call?
+  phrasing_ops: 22
   slug: hatchet-workflow-api
 - baseURL: https://api.hatchet-cloud.run
   baseurl_source: declared
   description: The Workflow Run API from Hatchet — 6 operation(s) for workflow run.
   name: Hatchet Workflow Run API
+  phrasing_intents:
+  - id: scheduled-workflow-run:create
+    intent: Schedule a workflow run for a tenant
+    question: How do I schedule a workflow run for a specific tenant?
+  - id: cron-workflow-trigger:create
+    intent: Create a cron job trigger for a workflow
+    question: How do I create a recurring cron job that triggers a workflow?
+  - id: workflow-run:cancel
+    intent: Cancel a batch of workflow runs
+    question: How do I cancel several workflow runs at once?
+  - id: workflow-run:create
+    intent: Trigger a workflow run
+    question: How do I kick off a new run of a workflow?
+  - id: workflow-run:update:replay
+    intent: Replay workflow runs
+    question: How do I replay a list of workflow runs?
+  - id: workflow-run:get:input
+    intent: Get a workflow run's input
+    question: What input was passed to a particular workflow run?
+  phrasing_ops: 6
   slug: hatchet-workflow-run-api
 - baseURL: https://api.hatchet-cloud.run
   baseurl_source: declared
   description: The Workflow Runs API from Hatchet — 9 operation(s) for workflow runs.
   name: Hatchet Workflow Runs API
+  phrasing_intents:
+  - id: v1-workflow-run:list
+    intent: List workflow runs
+    question: Which workflow runs did my tenant's workflows produce since a date?
+  - id: v1-workflow-run:display-names:list
+    intent: Get display names for workflow runs
+    question: How do I get readable names for a batch of workflow runs?
+  - id: v1-workflow-run:external-ids:list
+    intent: List external IDs of workflow runs
+    question: Can I get just the external IDs of workflow runs matching a status?
+  - id: v1-workflow-run:create
+    intent: Trigger a new workflow run
+    question: How do I kick off a workflow run with an input?
+  - id: v1-durable-task:branch
+    intent: Branch a durable task
+    question: How do I replay a durable task from a specific node?
+  - id: v1-workflow-run:get
+    intent: Get a workflow run's details
+    question: What are the metadata and status of a workflow run?
+  - id: v1-workflow-run:get-status
+    intent: Get a workflow run's status
+    question: Is a workflow run still running or has it failed?
+  - id: v1-workflow-run:task-events:list
+    intent: List task events of a workflow run
+    question: What happened in each task of a workflow run?
+  phrasing_ops: 9
   slug: hatchet-workflow-runs-api
 - baseURL: https://api.hatchet-cloud.run
   baseurl_source: declared
-  description: The Health Check API from Hatchet — 2 operation(s) for health check.
+  description: The Health Check API from Hatchet, for health check.
   name: Hatchet Health Check API
+  phrasing_intents:
+  - id: readiness:get
+    intent: Check readiness of the Hatchet server
+    question: Is the Hatchet server ready to accept workflow runs?
+  - id: liveness:get
+    intent: Check liveness of the Hatchet server
+    question: Is the Hatchet server process running?
+  phrasing_ops: 2
   slug: hatchet-health-check-api
-artifact_total: 182
+artifact_total: 186
+asyncapis:
+- description: ''
+  name: Hatchet Webhooks
+  slug: hatchet-webhooks
 collections:
 - collection_type: postman
   name: Hatchet API Token API
@@ -358,6 +736,81 @@ collections:
   name: Hatchet API
   slug: open-hatchet
 common:
+- group: design
+  href: https://artifacts.apis.io/hatchet/rules/hatchet-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hatchet-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hatchet/rules/hatchet-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hatchet-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/hatchet/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/hatchet/asyncapi/hatchet-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/hatchet-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/hatchet/data-model/hatchet-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/hatchet-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/hatchet/errors/hatchet-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/hatchet-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/hatchet/conformance/hatchet-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/hatchet-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/hatchet/llms/hatchet-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/hatchet-llms.txt
+- group: other
+  href: https://artifacts.apis.io/hatchet/hosts/hatchet-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hatchet-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/hatchet/integrations/hatchet-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/hatchet-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/hatchet/vendors/hatchet-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/hatchet-vendors.yml
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://hatchet.run/announcement/webhooks
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://hatchet.run/policies/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://hatchet.run/policies/privacy
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.hatchet.run/v1/quickstart
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://pkg.go.dev/github.com/hatchet-dev/hatchet/sdks/go
 - group: operate
   href: https://artifacts.apis.io/hatchet/rate-limits/hatchet-rate-limits.yml
   title: ''
@@ -755,13 +1208,13 @@ modified: '2026-10-06'
 name: Hatchet
 nav: Providers
 network: true
-overview: 'Hatchet publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including API Token API, CEL API, Durable Tasks API, and 24 more. Tagged areas include Task Queue, Workflow Engine, Durable Execution, Background Tasks, and AI Agents.
+overview: 'Hatchet publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including API Token API, CEL API, Durable Tasks API, and 24 more. Tagged areas include Task Queue, Workflow Engine, Durable Execution, Background Tasks, and AI Agents.
 
 
-  The Hatchet catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Hatchet catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Hatchet''s developer surface includes authentication, documentation, pricing, engineering blog, CLI, tooling, and 31 more developer resources.'
+  Hatchet''s developer surface includes getting-started guide, API reference, authentication, documentation, pricing, engineering blog, CLI, and 46 more developer resources.'
 plans:
 - name: Hatchet Plans Pricing
   plan_count: 2
@@ -796,18 +1249,18 @@ rules:
     warn: 8
   slug: hatchet-rules
 score:
-  band: strong
-  composite: 57.3
+  band: exemplar
+  composite: 67.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.98
+      contribution: 2.14
       facet: regulatory
       mean: 15.1
-      score: 21.6
+      score: 29.4
       weight: 0.15
     - against: base
-      contribution: 3.1
+      contribution: 2.11
       facet: open_source
       score: 85.0
       weight: 0.1
@@ -817,44 +1270,53 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.96
+    base: 63.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.33
+    uncapped: 67.43
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 42
     catalog_earned: 80.0
     catalog_earned_first_party: 8.0
     catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.1
   facets:
-    access_clarity: 42.6
-    contract_governance: 27.3
-    contract_quality: 66.5
-    developer_ergonomics: 67.9
+    access_clarity: 59.6
+    contract_governance: 45.5
+    contract_quality: 74.5
+    developer_ergonomics: 74.9
     discoverability: 73.2
-    operational_transparency: 35.7
+    operational_transparency: 42.9
   open_source:
     applies: true
     score: 85.0
   previous_composite: 57.3
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 27
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 29.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -868,6 +1330,14 @@ security:
   name: Hatchet Domain Security
   slug: hatchet-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 3
+skills:
+- name: hatchet-list-and-view-workflow-runs
+  slug: hatchet-list-and-view-workflow-runs
+- name: hatchet-task-cancel
+  slug: hatchet-task-cancel
+- name: hatchet-trigger-and-monitor-workflow-run
+  slug: hatchet-trigger-and-monitor-workflow-run
 slug: hatchet
 solutions:
 - description: Fully managed orchestration engine on Hatchet's infrastructure with tier-included task-run allowances and SOC 2 / HIPAA controls.

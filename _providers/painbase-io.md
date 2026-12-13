@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Painbase provides an MCP server and REST API for accessing market‑intelligence data about tech community pain points. Documentation is at the developer portal.
@@ -208,9 +210,9 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 28.84
+    base: 28.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.14
+    uncapped: 31.1
   coverage:
     artifact_dirs: 17
     catalog_earned: 56.2
@@ -223,7 +225,7 @@ score:
     access_clarity: 53.2
     contract_governance: 22.0
     contract_quality: 19.7
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 75.0
     operational_transparency: 9.5
   needs_work:
@@ -247,8 +249,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

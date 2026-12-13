@@ -21,10 +21,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.6
-  scored_at: '2026-11-28'
+  score: 58.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 579
   human_in_the_loop: 22
@@ -4229,6 +4231,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/twilio-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/twilio/twilio-agent-connect-python
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/twilio/twilio-agent-connect-typescript
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/twilio/ai
 created: 2024/04/14
 description: Cloud communications platform providing APIs for SMS, voice, video, and authentication services. Twilio offers 30+ APIs covering messaging, voice, video, email, identity verification, IoT connectivity, and contact center solutions. Used by over 10 million developers globally with SDKs for Node.js, Python, Ruby, Java, PHP, C#, and Go.
 examples:
@@ -4836,7 +4850,7 @@ overview: 'Twilio publishes 55 API contracts, indexed on the [APIs.io](https://a
   The Twilio catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 5 Spectral governance rulesets.
 
 
-  Twilio''s developer surface includes sandbox, changelog, CLI, authentication, signup flow, support, engineering blog, and 130 more developer resources.'
+  Twilio''s developer surface includes sandbox, changelog, CLI, authentication, signup flow, support, engineering blog, and 133 more developer resources.'
 plans:
 - name: Twilio Plans Pricing
   plan_count: 13
@@ -4844,7 +4858,7 @@ plans:
 - name: Twilio Price Estimates
   plan_count: 0
   slug: twilio-price-estimates
-random_paper: 14
+random_paper: 20
 rate_limits:
 - limit_count: 3
   name: Twilio Rate Limits
@@ -4916,7 +4930,7 @@ scopes:
   summary_line: 11 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 90.8
+  composite: 90.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -4931,9 +4945,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 77.84
+    base: 77.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 90.8
+    uncapped: 90.91
   coverage:
     artifact_dirs: 54
     catalog_earned: 84.8
@@ -4941,12 +4955,12 @@ score:
     catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 93.6
     contract_governance: 35.6
-    contract_quality: 72.8
-    developer_ergonomics: 86.9
+    contract_quality: 73.0
+    developer_ergonomics: 87.2
     discoverability: 75.0
     operational_transparency: 90.5
   jurisdiction:
@@ -4965,7 +4979,7 @@ score:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 92.8
+      callable: 98.0
       derived: 0
       marker_coverage: 22.2
       total: 153
@@ -4977,8 +4991,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 70.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

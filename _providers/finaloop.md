@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.0
-  scored_at: '2026-11-28'
+  score: 16.2
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -110,6 +112,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/finaloop-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/finaloop/finaloop-plugin
 created: '2026-07-17'
 description: Finaloop is a real-time, ecommerce-native bookkeeping and accounting platform for direct-to-consumer (DTC) and multichannel brands. It replaces QuickBooks/Xero, human bookkeepers, and integration tooling with automation plus a team of ecommerce accounting experts, delivering always-current financials. Finaloop continuously syncs sales, returns, fees, reimbursements, inventory movements, COGS, and banking across 60+ ecommerce, marketplace, payment, banking, lending, and 3PL integrations (Shopify, Amazon, TikTok Shop, Walmart, PayPal, Stripe, Chase, ShipBob, and more) to produce real-time P&L, balance sheet, and cash-flow statements, inventory analytics, and tax services. Finaloop exposes no public developer API; its APIs are internal connectors to source platforms, so this profile is identity- and posture-focused rather than spec-bearing.
 image: https://cdn.prod.website-files.com/633534248ff88b82a9d4bbb1/6374d36ed341423dd86154d2_Frame%2034194.min.jpg
@@ -125,11 +131,11 @@ network: true
 overview: 'Finaloop is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Accounting, Bookkeeping, E-Commerce, and Finance.
 
 
-  Finaloop''s developer surface includes support, pricing, engineering blog, signup flow, and 11 more developer resources.'
-random_paper: 24
+  Finaloop''s developer surface includes support, pricing, engineering blog, signup flow, and 12 more developer resources.'
+random_paper: 16
 score:
   band: emerging
-  composite: 16.6
+  composite: 17.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -138,9 +144,9 @@ score:
       mean: 15.1
       score: 7.8
       weight: 0.15
-    base: 17.65
+    base: 18.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.56
+    uncapped: 17.8
   coverage:
     artifact_dirs: 12
     catalog_earned: 27.0
@@ -148,12 +154,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 13.3
     discoverability: 58.3
     operational_transparency: 4.8
   previous_composite: 16.6
@@ -165,8 +171,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

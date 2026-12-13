@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 58.4
-  scored_at: '2026-11-28'
+  score: 55.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 4
@@ -203,8 +205,13 @@ apis:
     question: How do I get the rendered HTML of a JavaScript-heavy page?
   phrasing_ops: 1
   slug: finedata-ai-web-scraping-api
-artifact_total: 36
+artifact_total: 35
 common:
+- group: other
+  href: https://artifacts.apis.io/finedata-ai/capabilities/finedata-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/finedata-ai-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/finedata-ai/well-known/finedata-ai-modelcontextprotocol-security.txt
   title: ''
@@ -409,6 +416,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/finedata-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://finedata.ai/.well-known/agent-skills/index.json
 created: '2026-10-30'
 description: FineData.ai provides an AI‑powered web scraping service that extracts structured data from any website. It offers anti‑bot bypass, full JavaScript rendering, CAPTCHA solving, residential proxies, and batch processing. Users obtain an API key and can POST to endpoints like /api/v1/scrape to retrieve HTML or markdown. The platform supports Model Context Protocol (MCP) for AI agents, token‑based pricing, and detailed documentation. Hosted at api.finedata.ai, it emphasizes privacy, scalability, and developer‑friendly tooling.
 image: https://finedata.ai/logo-light.svg
@@ -478,12 +489,12 @@ overview: 'finedata-ai publishes 1 API contract, indexed on the [APIs.io](https:
   The finedata-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  finedata-ai''s developer surface includes changelog, authentication, documentation, engineering blog, support, pricing, getting-started guide, and 37 more developer resources.'
+  finedata-ai''s developer surface includes changelog, authentication, documentation, engineering blog, support, pricing, getting-started guide, and 39 more developer resources.'
 plans:
 - name: finedata-ai Plans Pricing
   plan_count: 0
   slug: finedata-ai-plans-pricing
-random_paper: 9
+random_paper: 11
 rate_limits:
 - limit_count: 4
   name: finedata-ai Rate Limits
@@ -501,21 +512,16 @@ rules:
     info: 2
     warn: 5
   slug: finedata-ai-rules
-scopes:
-- name: finedata-ai Scopes
-  scope_count: 0
-  slug: finedata-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: exemplar
-  composite: 66.7
+  band: strong
+  composite: 64.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.0
+      contribution: 2.64
       facet: regulatory
       mean: 15.1
-      score: 41.8
+      score: 32.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -523,22 +529,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.36
+    base: 62.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.66
+    uncapped: 64.06
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.6
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
     contract_quality: 66.4
-    developer_ergonomics: 63.6
+    developer_ergonomics: 57.4
     discoverability: 85.0
     operational_transparency: 71.4
   needs_work:
@@ -563,9 +569,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 32.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

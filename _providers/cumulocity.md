@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-28'
+  score: 32.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 154
   human_in_the_loop: 9
@@ -1693,6 +1695,18 @@ common:
   title: ''
   type: FinOps
   url: finops/cumulocity-finops.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cumulocity-iot/cumulocity-skills-community
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cumulocity-iot/cumulocity-ui-toolkit
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cumulocity-iot/cumulocity-fleet-intelligence-demos
 created: '2026-05-25T00:00:00.000Z'
 description: Cumulocity is an enterprise AIoT (Artificial Intelligence of Things) platform that connects, manages, and analyzes industrial assets from cloud to edge. Founded inside Software AG and divested via a 2025 management buyout into an independent company (sale announced alongside the IBM acquisition of Software AG's StreamSets and webMethods), Cumulocity provides a full-stack platform — REST and MQTT APIs, device management, digital twin modeling, streaming analytics powered by Apama, DataHub data-lake offload, Cockpit dashboards, and on-prem Edge deployments — validated at 100 million devices and 1 million messages/second across industrial equipment, medical devices, manufacturing, utilities, energy, transport, retail, and telecommunications.
 examples:
@@ -1790,7 +1804,7 @@ overview: 'Cumulocity publishes 4 API contracts, indexed on the [APIs.io](https:
   The Cumulocity catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Cumulocity''s developer surface includes pricing, authentication, developer portal, documentation, getting-started guide, changelog, support, and 65 more developer resources.'
+  Cumulocity''s developer surface includes pricing, authentication, developer portal, documentation, getting-started guide, changelog, support, and 68 more developer resources.'
 plans:
 - name: Cumulocity Plans Pricing
   plan_count: 5
@@ -1841,7 +1855,7 @@ rules:
   slug: cumulocity-rules
 score:
   band: exemplar
-  composite: 69.6
+  composite: 71.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1856,9 +1870,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 62.01
+    base: 63.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.55
+    uncapped: 71.1
   coverage:
     artifact_dirs: 29
     catalog_earned: 79.5
@@ -1866,30 +1880,30 @@ score:
     catalog_gap: 35.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.5
   facets:
     access_clarity: 74.5
     contract_governance: 13.6
-    contract_quality: 74.5
-    developer_ergonomics: 63.1
+    contract_quality: 75.0
+    developer_ergonomics: 70.2
     discoverability: 80.4
     operational_transparency: 47.6
   previous_composite: 69.6
   provenance:
     agentic_access: derived
     contracts:
-      callable: 46.6
+      callable: 8.8
       derived: 0
-      marker_coverage: 50.5
-      total: 103
+      marker_coverage: 86.7
+      total: 60
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

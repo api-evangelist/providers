@@ -14,10 +14,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-28'
+  score: 3.8
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Open Worldwide Application Security Project providing resources, tools, projects, and standards for application and web security.
@@ -110,6 +112,22 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/OWASP/apicheck/blob/2a4b1d884867ff9674d84d6e2108bf9e046835ee/tools-edge/oas-checker/spectral.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/owasp/wrongsecrets
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/owasp/secure-agent-playbook
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/owasp/legacy2mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/owasp/AI-Threat-Modeler
 created: '2026-03-16'
 description: The Open Worldwide Application Security Project (OWASP) is a nonprofit foundation that works to improve the security of software through community-led open source projects, hundreds of chapters worldwide, and educational resources. OWASP does not provide a centralized public API, but maintains many open source projects, standards (such as the OWASP Top 10 and ASVS), and tools (such as ZAP) that include APIs.
 finops:
@@ -132,12 +150,12 @@ overview: 'OWASP is listed with 1 API on the [APIs.io](https://apis.io/) network
   The OWASP catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  OWASP''s developer surface includes engineering blog, documentation, support, and 11 more developer resources.'
+  OWASP''s developer surface includes engineering blog, documentation, support, and 15 more developer resources.'
 plans:
 - name: OWASP Plans Pricing
   plan_count: 3
   slug: owasp-plans-pricing
-random_paper: 8
+random_paper: 22
 rate_limits:
 - limit_count: 5
   name: OWASP Rate Limits
@@ -157,7 +175,7 @@ rules:
   slug: owasp-apicheck-spectral-rules
 score:
   band: emerging
-  composite: 18.1
+  composite: 19.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -166,9 +184,9 @@ score:
       mean: 15.1
       score: 11.8
       weight: 0.15
-    base: 18.57
+    base: 19.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.08
+    uncapped: 19.26
   coverage:
     artifact_dirs: 10
     catalog_earned: 53.0
@@ -176,12 +194,12 @@ score:
     catalog_gap: 62.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 6.4
     contract_governance: 45.5
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 22.6
     discoverability: 57.1
     operational_transparency: 21.4
   previous_composite: 18.1
@@ -192,8 +210,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -15,18 +15,20 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
@@ -36,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.9
-  scored_at: '2026-11-28'
+  score: 41.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 41
   human_in_the_loop: 0
@@ -424,7 +427,7 @@ apis:
     question: How do I permanently remove a webhook?
   phrasing_ops: 5
   slug: basecamp-webhooks-api
-artifact_total: 207
+artifact_total: 256
 asyncapis:
 - description: 'The Basecamp webhook system delivers real-time HTTP notifications to registered HTTPS endpoints when events occur within a Basecamp project. Webhooks are configured per project with a payload URL and '
   name: Basecamp Webhook Events
@@ -494,6 +497,116 @@ collections:
   name: Basecamp Authorization Webhooks API
   slug: open-basecamp-webhooks-api
 common:
+- group: design
+  href: https://artifacts.apis.io/basecamp/rules/basecamp-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/basecamp-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/basecamp/rules/basecamp-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/basecamp-rules.yml
+- group: design
+  href: https://artifacts.apis.io/basecamp/rules/basecamp-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/basecamp-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/basecamp/rules/basecamp-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/basecamp-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/basecamp/vocabulary/basecamp-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/basecamp-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/basecamp/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/basecamp/asyncapi/basecamp-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/basecamp-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/basecamp/data-model/basecamp-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/basecamp-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://37signals.com/trust
+- group: design
+  href: https://artifacts.apis.io/basecamp/errors/basecamp-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/basecamp-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/basecamp/conformance/basecamp-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/basecamp-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/basecamp/overlays/basecamp-authorization-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/basecamp-authorization-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/basecamp/well-known/basecamp-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/basecamp-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/basecamp/hosts/basecamp-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/basecamp-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/basecamp/integrations/basecamp-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/basecamp-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/basecamp/vendors/basecamp-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/basecamp-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/basecamp/packages/basecamp-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/basecamp-packages.yml
+- group: build
+  href: https://artifacts.apis.io/basecamp/packages/basecamp-packages.yml
+  title: ''
+  type: Packages
+  url: packages/basecamp-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://basecamp.com/support
+- group: auth
+  title: ''
+  type: Security
+  url: https://basecamp.com/security
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://basecamp.com/pricing
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://basecamp.com/projects/client-onboarding
+- group: auth
+  href: https://artifacts.apis.io/basecamp/security/basecamp-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/basecamp-trust-center.yml
 - group: commercial
   href: https://artifacts.apis.io/basecamp/plans/basecamp-plans-pricing.yml
   title: ''
@@ -550,10 +663,6 @@ common:
   title: ''
   type: Signup
   url: https://launchpad.37signals.com/
-- group: company
-  title: ''
-  type: Blog
-  url: https://basecamp.com/blog
 - group: commercial
   title: ''
   type: TermsOfService
@@ -597,6 +706,46 @@ common:
   title: ''
   type: DataLicense
   url: data-license/basecamp-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/basecamp/hey-cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/basecamp/basecamp-cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/basecamp/house-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/basecamp/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/basecamp/writebook-cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/basecamp/basecamp-local-agent-connector
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/basecamp/plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/basecamp/fizzy-cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/basecamp/rails-to-rust
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/basecamp/banyan
 created: '2024-01-01'
 description: Basecamp is a project management and team collaboration platform developed by 37signals. The Basecamp REST API (bc3-api) provides programmatic access to projects, to-do lists, messages, documents, schedules, and team members. OAuth2 authentication via the 37signals Launchpad is required. The API returns JSON and is documented on GitHub at github.com/basecamp/bc3-api.
 examples:
@@ -765,12 +914,141 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/basecamp.png
 json_schemas:
+- name: CampfireLineCreateRequest
+  property_count: 1
+  slug: basecamp-campfire-line-create-request
+- name: CampfireLine
+  property_count: 11
+  slug: basecamp-campfire-line
+- name: Campfire
+  property_count: 13
+  slug: basecamp-campfire
+- name: CardMoveRequest
+  property_count: 3
+  slug: basecamp-card-move-request
+- name: CardTable
+  property_count: 13
+  slug: basecamp-card-table
+- name: CommentCreateRequest
+  property_count: 1
+  slug: basecamp-comment-create-request
+- name: Comment
+  property_count: 15
+  slug: basecamp-comment
+- name: DocumentCreateRequest
+  property_count: 3
+  slug: basecamp-document-create-request
+- name: Document
+  property_count: 16
+  slug: basecamp-document
+- name: Identity
+  property_count: 3
+  slug: basecamp-identity
+- name: MessageCreateRequest
+  property_count: 5
+  slug: basecamp-message-create-request
+- name: Message
+  property_count: 17
+  slug: basecamp-message
+- name: MessageUpdateRequest
+  property_count: 3
+  slug: basecamp-message-update-request
+- name: Person
+  property_count: 22
+  slug: basecamp-person
+- name: PositionRequest
+  property_count: 1
+  slug: basecamp-position-request
+- name: ProfileUpdateRequest
+  property_count: 6
+  slug: basecamp-profile-update-request
+- name: ProjectAccessRequest
+  property_count: 3
+  slug: basecamp-project-access-request
+- name: ProjectConstructionRequest
+  property_count: 1
+  slug: basecamp-project-construction-request
+- name: ProjectConstruction
+  property_count: 4
+  slug: basecamp-project-construction
+- name: ProjectCreateRequest
+  property_count: 2
+  slug: basecamp-project-create-request
 - name: Basecamp Project
   property_count: 14
   slug: basecamp-project
+- name: ProjectUpdateRequest
+  property_count: 4
+  slug: basecamp-project-update-request
+- name: Recording
+  property_count: 12
+  slug: basecamp-recording
+- name: RefreshTokenRequest
+  property_count: 4
+  slug: basecamp-refresh-token-request
+- name: ScheduleEntryCreateRequest
+  property_count: 7
+  slug: basecamp-schedule-entry-create-request
+- name: ScheduleEntry
+  property_count: 20
+  slug: basecamp-schedule-entry
+- name: Schedule
+  property_count: 15
+  slug: basecamp-schedule
+- name: ScheduleUpdateRequest
+  property_count: 1
+  slug: basecamp-schedule-update-request
+- name: Subscription
+  property_count: 4
+  slug: basecamp-subscription
+- name: SubscriptionUpdateRequest
+  property_count: 2
+  slug: basecamp-subscription-update-request
+- name: TemplateCreateRequest
+  property_count: 2
+  slug: basecamp-template-create-request
+- name: Template
+  property_count: 9
+  slug: basecamp-template
+- name: TodoCreateRequest
+  property_count: 7
+  slug: basecamp-todo-create-request
+- name: TodoListCreateRequest
+  property_count: 2
+  slug: basecamp-todo-list-create-request
+- name: TodoList
+  property_count: 19
+  slug: basecamp-todo-list
+- name: Todo
+  property_count: 22
+  slug: basecamp-todo
+- name: TokenRequest
+  property_count: 5
+  slug: basecamp-token-request
+- name: TokenResponse
+  property_count: 4
+  slug: basecamp-token-response
+- name: UploadCreateRequest
+  property_count: 3
+  slug: basecamp-upload-create-request
+- name: Upload
+  property_count: 21
+  slug: basecamp-upload
+- name: UploadUpdateRequest
+  property_count: 2
+  slug: basecamp-upload-update-request
+- name: WebhookCreateRequest
+  property_count: 3
+  slug: basecamp-webhook-create-request
 - name: Basecamp Webhook Payload
   property_count: 6
   slug: basecamp-webhook-payload
+- name: Webhook
+  property_count: 8
+  slug: basecamp-webhook
+- name: WebhookUpdateRequest
+  property_count: 3
+  slug: basecamp-webhook-update-request
 - name: BucketRef
   property_count: 5
   slug: bucketref
@@ -1061,18 +1339,18 @@ network: true
 overview: 'Basecamp publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Webhooks, Authorization API, Campfires API, and 17 more. Tagged areas include Collaboration, Project Management, REST, Software-as-a-Service, and Team Communication.
 
 
-  The Basecamp catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Basecamp catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  Basecamp''s developer surface includes authentication, documentation, signup flow, engineering blog, and 18 more developer resources.'
+  Basecamp''s developer surface includes support, pricing, getting-started guide, authentication, documentation, signup flow, and 48 more developer resources.'
 plans:
 - name: Basecamp Plans Pricing
-  plan_count: 5
+  plan_count: 1
   slug: basecamp-plans-pricing
 - name: Basecamp Price Estimates
   plan_count: 0
   slug: basecamp-price-estimates
-random_paper: 22
+random_paper: 16
 rate_limits:
 - limit_count: 2
   name: Basecamp Rate Limits
@@ -1102,6 +1380,18 @@ rules:
     warn: 5
   slug: basecamp-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 110
+  extends:
+  - spectral:oas
+  name: Basecamp API Rules
+  rule_count: 69
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 7
+    warn: 6
+  slug: basecamp-rules
+- authorship: generated
   effective_rule_count: 63
   extends:
   - spectral:oas
@@ -1114,15 +1404,15 @@ rules:
     warn: 12
   slug: basecamp-spectral-rules
 score:
-  band: developing
-  composite: 49.4
+  band: strong
+  composite: 60.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 3.03
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 35.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1130,41 +1420,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.84
+    base: 58.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.42
+    uncapped: 60.43
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 71.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 44.0
+    artifact_dirs: 41
+    catalog_earned: 76.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 11.0
   facets:
-    access_clarity: 72.3
-    contract_governance: 27.3
-    contract_quality: 69.4
-    developer_ergonomics: 21.4
+    access_clarity: 85.1
+    contract_governance: 31.8
+    contract_quality: 74.8
+    developer_ergonomics: 45.9
     discoverability: 66.1
-    operational_transparency: 14.3
+    operational_transparency: 21.4
   previous_composite: 49.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 19
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -1182,6 +1475,20 @@ security:
   name: Basecamp Vulnerability Disclosure
   slug: basecamp-vulnerability-disclosure
   summary_line: no policy recorded
+- kind: trust-center
+  name: Basecamp Trust Center
+  slug: basecamp-trust-center
+  summary_line: PCI DSS, GDPR
+skill_count: 4
+skills:
+- name: basecamp-create-and-complete-todo
+  slug: basecamp-create-and-complete-todo
+- name: basecamp-create-and-manage-todo-list
+  slug: basecamp-create-and-manage-todo-list
+- name: basecamp-messages-create-and-retrieve
+  slug: basecamp-messages-create-and-retrieve
+- name: basecamp-webhook-management
+  slug: basecamp-webhook-management
 slug: basecamp
 tags:
 - Collaboration

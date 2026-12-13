@@ -15,8 +15,9 @@ agent_readiness:
     agent_card: conformant
     agent_skills: false
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-28'
+  score: 43.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 73
   human_in_the_loop: 0
@@ -62,6 +64,11 @@ apis:
   slug: hubvibe-io-com-workers-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/hubvibe-io-com/capabilities/hubvibe-io-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/hubvibe-io-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/hubvibe-io-com/agentic-access/hubvibe-io-com-agentic-access.yml
   title: ''
@@ -175,7 +182,7 @@ overview: 'HubVibe publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   The HubVibe catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 14
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -210,7 +217,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 30.36
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
@@ -240,12 +247,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/hubvibe-io-com/hubvibe-io-com-2026-12-08T215327.png
 security:
 - kind: domain-security
   name: HubVibe Domain Security

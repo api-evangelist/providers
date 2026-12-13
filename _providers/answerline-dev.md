@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.7
-  scored_at: '2026-11-28'
+  score: 42.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -56,29 +58,92 @@ apis:
   baseurl_source: declared
   description: The Async API from answerline-dev — 5 operation(s) for async.
   name: answerline-dev Async API
+  phrasing_intents:
+  - id: createAsyncTask
+    intent: Queue an async task for an engine
+    question: How do I send a long-running query to Answerline and get the result later?
+  - id: createBatchAsyncTasks
+    intent: Submit many async tasks at once
+    question: Can I queue up to 500 async tasks in one request?
+  - id: getTaskStatus
+    intent: Check an async task's status
+    question: Has my async task finished yet?
+  - id: getAsyncStatus
+    intent: Check the async queue metrics
+    question: How many async tasks are queued and in progress right now?
+  - id: clearAsyncQueue
+    intent: Clear queued async tasks
+    question: How do I empty the pending async backlog?
+  phrasing_ops: 5
   slug: answerline-dev-async-api
 - baseURL: https://api.answerline.dev
   baseurl_source: declared
   description: The Countries API from answerline-dev — 1 operation(s) for countries.
   name: answerline-dev Countries API
+  phrasing_intents:
+  - id: getCountries
+    intent: List supported countries
+    question: Which countries can I geo-target my requests to?
+  phrasing_ops: 1
   slug: answerline-dev-countries-api
 - baseURL: https://api.answerline.dev
   baseurl_source: declared
   description: The Credits API from answerline-dev — 1 operation(s) for credits.
   name: answerline-dev Credits API
+  phrasing_intents:
+  - id: getCredits
+    intent: Check the account's credit balance
+    question: How many Answerline credits does my account have left?
+  phrasing_ops: 1
   slug: answerline-dev-credits-api
 - baseURL: https://api.answerline.dev
   baseurl_source: declared
   description: The Monitor API from answerline-dev — 9 operation(s) for monitor.
   name: answerline-dev Monitor API
+  phrasing_intents:
+  - id: monitorChatgpt
+    intent: Track ChatGPT answers
+    question: How do I get ChatGPT's answer to a prompt in a specific country?
+  - id: monitorGemini
+    intent: Track Gemini answers
+    question: How do I get Google Gemini's answer to a prompt in a specific country?
+  - id: monitorGrok
+    intent: Track Grok answers in a country
+    question: Can I see how Grok answers a prompt, with its sources, in a specific country?
+  - id: monitorGoogle
+    intent: Track Google Search results
+    question: How do I get Google Search results for a query in a specific country?
+  - id: resolveGoogleGoto
+    intent: Resolve a Google redirect link
+    question: How do I find out where a Google redirect link leads?
+  - id: monitorGoogleNews
+    intent: Track Google News results
+    question: How do I get Google News headlines for a topic in a specific country?
+  - id: monitorCopilot
+    intent: Track Copilot answers in a country
+    question: What does Copilot say about a product prompt in each region I target?
+  - id: monitorPerplexity
+    intent: Track Perplexity answers
+    question: How do I get Perplexity AI's answer to a prompt in a specific country?
+  phrasing_ops: 9
   slug: answerline-dev-monitor-api
 - baseURL: https://api.answerline.dev
   baseurl_source: declared
   description: The States API from answerline-dev — 1 operation(s) for states.
   name: answerline-dev States API
+  phrasing_intents:
+  - id: getStates
+    intent: List US state codes for geo-targeting
+    question: Which US state codes can I geo-target for Answerline?
+  phrasing_ops: 1
   slug: answerline-dev-states-api
-artifact_total: 33
+artifact_total: 32
 common:
+- group: other
+  href: https://artifacts.apis.io/answerline-dev/capabilities/answerline-dev-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/answerline-dev-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/answerline-dev/agentic-access/answerline-dev-agentic-access.yml
   title: ''
@@ -345,8 +410,8 @@ overview: 'answerline-dev publishes 1 API contract, indexed on the [APIs.io](htt
   The answerline-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  answerline-dev''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, support, and 36 more developer resources.'
-random_paper: 14
+  answerline-dev''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, support, and 37 more developer resources.'
+random_paper: 16
 rate_limits:
 - limit_count: 1
   name: answerline-dev Rate Limits
@@ -364,21 +429,16 @@ rules:
     info: 1
     warn: 1
   slug: answerline-dev-rules
-scopes:
-- name: answerline-dev Scopes
-  scope_count: 0
-  slug: answerline-dev-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 59.6
+  composite: 57.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 1.97
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 28.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -386,22 +446,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.0
+    base: 55.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.62
+    uncapped: 57.02
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 39
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.6
   facets:
     access_clarity: 38.3
     contract_governance: 22.0
     contract_quality: 76.6
-    developer_ergonomics: 66.1
+    developer_ergonomics: 59.9
     discoverability: 78.3
     operational_transparency: 50.0
   needs_work:
@@ -426,9 +486,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 28.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

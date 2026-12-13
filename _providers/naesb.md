@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.7
-  scored_at: '2026-11-28'
+  score: 16.2
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: The NAESB REQ.21 ESPI Model Business Practices define the data exchange protocol for transferring retail energy usage information from a utility (Data Custodian) to a Third Party with the Retail Custo
@@ -215,10 +217,10 @@ overview: 'NAESB is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
 
 
   NAESB''s developer surface includes documentation, tooling, pricing, support, authentication, changelog, and 27 more developer resources.'
-random_paper: 1
+random_paper: 17
 score:
   band: thin
-  composite: 36.1
+  composite: 35.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -227,9 +229,9 @@ score:
       mean: 13.2
       score: 19.7
       weight: 0.15
-    base: 35.11
+    base: 34.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.09
+    uncapped: 35.87
   coverage:
     artifact_dirs: 21
     catalog_earned: 32.0
@@ -237,12 +239,12 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 44.7
     contract_governance: 4.5
     contract_quality: 28.6
-    developer_ergonomics: 47.0
+    developer_ergonomics: 45.9
     discoverability: 66.1
     operational_transparency: 19.0
   jurisdiction:
@@ -263,8 +265,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 19.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

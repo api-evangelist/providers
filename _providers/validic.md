@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-28'
+  score: 29.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -57,31 +59,106 @@ apis:
   baseurl_source: declared
   description: Cellular-enabled health device activation and suspension.
   name: Validic Devices API
+  phrasing_intents:
+  - id: activateCellularDevice
+    intent: Activate a cellular-enabled device
+    question: How do I turn on the cellular data plan for a health device?
+  - id: suspendCellularDevice
+    intent: Suspend a cellular-enabled health device
+    question: How can I shut off the data plan on a patient's cellular health device?
+  phrasing_ops: 2
   slug: validic-devices-api
 - baseURL: https://api.v2.validic.com
   baseurl_source: declared
   description: Hosted Marketplace tokens and connection (connect/disconnect) event history.
   name: Validic Marketplace & Connections API
+  phrasing_intents:
+  - id: getConnectionEventsByOrgId
+    intent: Get connection events for an organization
+    question: What data sources has my organization connected or disconnected through the Marketplace?
+  phrasing_ops: 1
   slug: validic-marketplace-connections-api
 - baseURL: https://api.v2.validic.com
   baseurl_source: declared
   description: Standardized health observations recorded by connected apps and devices.
   name: Validic Observations & Data API
+  phrasing_intents:
+  - id: getCgm
+    intent: Get a user's continuous glucose monitoring data
+    question: Can I pull a patient's CGM readings for a date range?
+  - id: getIntraday
+    intent: Get a user's intraday activity data
+    question: Can I get a patient's step count and heart rate by the hour?
+  - id: getMeasurements
+    intent: Get a user's point-in-time health measurements
+    question: Can I pull a patient's weight, blood pressure and blood glucose readings?
+  - id: getNutrition
+    intent: Get a user's daily nutrition intake
+    question: Can I see a patient's daily calorie and nutrient intake?
+  - id: getSleep
+    intent: Get a user's sleep session data
+    question: Can I pull a patient's sleep sessions and duration?
+  - id: getSummaries
+    intent: Get a user's daily activity summaries
+    question: Can I get a patient's daily step, calorie and heart rate totals?
+  - id: getWorkouts
+    intent: List a user's workout events
+    question: Can I list the workouts a patient has recorded?
+  phrasing_ops: 7
   slug: validic-observations-data-api
 - baseURL: https://api.v2.validic.com
   baseurl_source: declared
   description: Event-based webhook delivery to a customer endpoint.
   name: Validic Push Service API
+  phrasing_intents:
+  - id: createPushSubscription
+    intent: Register a webhook for event notifications
+    question: How do I get Validic to POST new data to my endpoint as it arrives?
+  phrasing_ops: 1
   slug: validic-push-service-api
 - baseURL: https://api.v2.validic.com
   baseurl_source: contract
   description: Server-Sent Events stream of organization-wide health events.
   name: Validic Streaming API
+  phrasing_intents:
+  - id: createStream
+    intent: Create a streaming health data feed
+    question: How do I stream patient health data from devices into my EHR?
+  - id: getStream
+    intent: Get a streaming health data feed
+    question: What are the details of a stream I created?
+  - id: updateStream
+    intent: Update a streaming health data feed
+    question: Can I change the start date of an existing stream?
+  - id: deleteStream
+    intent: Delete a streaming health data feed
+    question: How do I stop and delete a stream?
+  - id: connectToStream
+    intent: Open a stream to receive health events
+    question: How do I open a stream to get health events in real time?
+  - id: replayStream
+    intent: Replay a stream's events
+    question: Can I replay a stream's events from a certain date?
+  phrasing_ops: 6
   slug: validic-streaming-api
 - baseURL: https://api.v2.validic.com
   baseurl_source: declared
   description: Provision and manage users within an organization.
   name: Validic Users API
+  phrasing_intents:
+  - id: getAllUsers
+    intent: List users in an organization
+    question: Which users have been provisioned under my organization?
+  - id: provisionUser
+    intent: Provision a user for device connection
+    question: How do I create a user record so a patient can connect a device?
+  - id: getUser
+    intent: Get a user's record and connected sources
+    question: What sources and tokens are connected to a user?
+  - id: deleteUser
+    intent: Delete a user and their access
+    question: How do I permanently remove a user and their platform access?
+  phrasing_ops: 4
   slug: validic-users-api
 - description: Self-serve registration, email verification, login and organization provisioning for the free Validic developer tier. Returns the organization_id and organization_token that every Inform API call requ
   name: Validic Developer Signup API
@@ -90,16 +167,64 @@ apis:
   baseurl_source: declared
   description: The Measurements API from Validic — 1 operation(s) for measurements.
   name: Validic Measurements API
+  phrasing_intents:
+  - id: cgm-reports
+    intent: Get continuous glucose monitor reports
+    question: Can I pull continuous glucose monitor data for a patient?
+  phrasing_ops: 1
   slug: validic-measurements-api
 - baseURL: https://api.v2.validic.com
   baseurl_source: declared
   description: The Organizations API from Validic — 15 operation(s) for organizations.
   name: Validic Organizations API
+  phrasing_intents:
+  - id: provision-a-user
+    intent: Create a user in an organization
+    question: How do I add a new end user to my organization?
+  - id: get-all-user-profiles
+    intent: List all users in an organization
+    question: Who are the end users set up in my organization?
+  - id: get-user-profile
+    intent: Get a user's profile and connected devices
+    question: What is the profile and connected devices of one user in my organization?
+  - id: update-user
+    intent: Update a user's profile
+    question: How do I change a user's time zone or country code?
+  - id: delete-user
+    intent: Delete a user from an organization
+    question: What happens to a user's data when I delete them from an organization?
+  - id: generate-new-marketplace-token
+    intent: Generate a new marketplace token for a user
+    question: How do I give a user a new marketplace token and URL?
+  - id: summaries
+    intent: Get summary data for a user
+    question: Can I pull a user's summaries between two dates?
+  - id: measurements
+    intent: Get measurement data for a user
+    question: Can I pull a user's measurement data over a date range?
+  phrasing_ops: 18
   slug: validic-organizations-api
 - baseURL: https://streams.v2.validic.com
   baseurl_source: contract
   description: The Streams API from Validic — 1 operation(s) for streams.
   name: Validic Streams API
+  phrasing_intents:
+  - id: create-a-stream
+    intent: Create a stream
+    question: How do I create a stream to receive data?
+  - id: get-a-stream
+    intent: List customer streams
+    question: Which streams have I created for data streaming?
+  - id: get-a-stream-by-id-1
+    intent: Get a stream by ID
+    question: Can I fetch a single stream by its ID?
+  - id: update-a-stream-1
+    intent: Rename a stream
+    question: Can I rename an existing stream?
+  - id: delete-a-stream-1
+    intent: Delete a stream
+    question: Can I delete a stream I no longer need?
+  phrasing_ops: 5
   slug: validic-streams-api
 artifact_total: 30
 asyncapis:
@@ -358,7 +483,7 @@ rules:
   slug: validic-rules
 score:
   band: strong
-  composite: 59.1
+  composite: 58.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -373,9 +498,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.28
+    base: 56.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.1
+    uncapped: 58.76
   coverage:
     artifact_dirs: 39
     catalog_earned: 68.5
@@ -383,12 +508,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 72.3
     contract_governance: 13.6
     contract_quality: 38.4
-    developer_ergonomics: 73.8
+    developer_ergonomics: 72.1
     discoverability: 78.6
     operational_transparency: 69.0
   needs_work:
@@ -414,8 +539,8 @@ score:
     regime: Health
     regime_id: health
     score: 28.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

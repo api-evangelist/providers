@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API documentation for Cyber Library providing access to its structured knowledge base.
@@ -142,7 +144,7 @@ overview: 'Cyber Library is listed with 2 APIs on the [APIs.io](https://apis.io/
 
 
   Cyber Library''s developer surface includes documentation and 11 more developer resources.'
-random_paper: 16
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 76
@@ -158,18 +160,18 @@ rules:
   slug: cyberlibrary-com-rules
 score:
   band: emerging
-  composite: 18.2
+  composite: 15.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.85
+      contribution: -1.44
       facet: regulatory
       mean: 18.4
-      score: 12.7
+      score: 8.8
       weight: 0.15
-    base: 19.08
+    base: 16.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.22
+    uncapped: 14.98
   coverage:
     artifact_dirs: 15
     catalog_earned: 51.8
@@ -177,12 +179,12 @@ score:
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.2
   facets:
-    access_clarity: 17.0
+    access_clarity: 8.5
     contract_governance: 22.0
     contract_quality: 21.7
-    developer_ergonomics: 9.5
+    developer_ergonomics: 4.7
     discoverability: 57.1
     operational_transparency: 0.0
   previous_composite: 18.2
@@ -199,9 +201,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 8.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

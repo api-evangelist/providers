@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API reference for Folio, an open-source team wiki platform.
@@ -178,7 +180,7 @@ overview: 'Folio is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
 
 
   Folio''s developer surface includes authentication, support, documentation, changelog, engineering blog, API reference, getting-started guide, and 12 more developer resources.'
-random_paper: 25
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -194,7 +196,7 @@ rules:
   slug: foliowiki-online-rules
 score:
   band: thin
-  composite: 29.9
+  composite: 29.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -203,22 +205,22 @@ score:
       mean: 17.9
       score: 18.6
       weight: 0.15
-    base: 29.82
+    base: 29.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.93
+    uncapped: 29.71
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 51.8
     catalog_earned_first_party: 0.0
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 23.9
-    developer_ergonomics: 47.6
+    developer_ergonomics: 46.5
     discoverability: 64.3
     operational_transparency: 14.3
   previous_composite: 29.9
@@ -236,13 +238,14 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/foliowiki-online/foliowiki-online-2026-12-08T210331.png
 security:
 - kind: authentication
   name: Folio Authentication

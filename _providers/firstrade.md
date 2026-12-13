@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -12,23 +12,25 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: true
 agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: false
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
     mcp_server: false
@@ -36,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,12 +47,12 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.2
-  scored_at: '2026-11-28'
+  score: 37.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 235
   human_in_the_loop: 9
-  name: Firstrade Agentic Access
+  name: Firstrade Securities Inc. Agentic Access
   operation_count: 350
   slug: firstrade-agentic-access
   summary_line: 350 operations · 235 acting · 9 human-in-the-loop
@@ -63,7 +66,11 @@ apis:
   description: The Plaid API
   name: Firstrade Plaid API
   slug: firstrade-plaid-api
-artifact_total: 14
+artifact_total: 25
+asyncapis:
+- description: ''
+  name: Firstrade Webhooks
+  slug: firstrade-webhooks
 collections:
 - collection_type: open
   name: Firstrade Unofficial Account API
@@ -82,15 +89,120 @@ collections:
   slug: open-firstrade-watchlist-api
 common:
 - group: commercial
+  href: https://artifacts.apis.io/firstrade/plans/firstrade-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/firstrade-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/firstrade/rules/firstrade-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/firstrade-rules.yml
+- group: design
+  href: https://artifacts.apis.io/firstrade/json-ld/firstrade-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/firstrade-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/firstrade/vocabulary/firstrade-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/firstrade-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/firstrade/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/firstrade/asyncapi/firstrade-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/firstrade-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/firstrade/data-model/firstrade-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/firstrade-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/firstrade/changelog/firstrade-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/firstrade-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/firstrade/conventions/firstrade-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/firstrade-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/firstrade/conventions/firstrade-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/firstrade-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/firstrade/sandbox/firstrade-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/firstrade-sandbox.yml
+- group: design
+  href: https://artifacts.apis.io/firstrade/errors/firstrade-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/firstrade-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/firstrade/conformance/firstrade-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/firstrade-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/firstrade/well-known/firstrade-help-firstrade-info-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/firstrade-help-firstrade-info-security.txt
+- group: agent
+  href: https://artifacts.apis.io/firstrade/well-known/firstrade-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/firstrade-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/firstrade/hosts/firstrade-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/firstrade-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/firstrade/vendors/firstrade-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/firstrade-vendors.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signup.firstrade.com/apply/en-us
+- group: company
+  title: ''
+  type: Blog
+  url: https://blog.firstrade.com
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.firstrade.info/en/articles/15771131-getting-started-with-mobile-trading
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://help.en-us.firstrade.com/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/firstrade
+- group: auth
+  href: https://artifacts.apis.io/firstrade/scopes/firstrade-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/firstrade-scopes.yml
+- group: commercial
   href: https://artifacts.apis.io/firstrade/plans/plans.yml
   title: ''
   type: Plans
   url: plans/plans.yml
-- group: operate
-  href: https://artifacts.apis.io/firstrade/rate-limits/rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/firstrade/finops/finops.yml
   title: ''
@@ -171,6 +283,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/firstrade-eligibility.yml
+coverage:
+  checked: '2026-12-08'
+  detail: Documentation pages are rendered via JavaScript, preventing machine‑readable contract extraction.
+  evidence:
+  - status: 200
+    url: https://www.firstrade.com/resources/guides
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-06-13'
 description: Firstrade Securities is a commission-free online brokerage offering trading in stocks, ETFs, options, mutual funds, and fixed income securities with no account minimums and no inactivity fees. Firstrade does not publish an official public REST API; programmatic account access is available through the Plaid financial data aggregator, which supports account balance retrieval, transaction history, investment holdings, and asset reports for Firstrade accounts. Community-developed unofficial Python SDKs also exist for session- based automation but are not affiliated with or endorsed by Firstrade.
 finops:
@@ -182,23 +302,50 @@ finops:
   slug: finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/firstrade.png
+json_schemas:
+- name: BetaPartnerCustomerV1CreateRequest
+  property_count: 17
+  slug: firstrade-beta-partner-customer-v1-create-request
+- name: CraReportCreateRequest
+  property_count: 13
+  slug: firstrade-cra-report-create-request
+- name: LinkTokenCreateRequest
+  property_count: 48
+  slug: firstrade-link-token-create-request
+- name: PartnerCustomerCreateRequest
+  property_count: 18
+  slug: firstrade-partner-customer-create-request
+- name: SignalEvaluateRequest
+  property_count: 14
+  slug: firstrade-signal-evaluate-request
+- name: TransferAuthorizationCreateRequest
+  property_count: 27
+  slug: firstrade-transfer-authorization-create-request
+jsonld:
+- class_count: 120
+  name: Firstrade Context
+  property_count: 259
+  slug: firstrade-context
 layout: provider
 modified: '2026-06-13'
-name: Firstrade
+name: Firstrade Securities Inc.
 nav: Providers
 network: true
-overview: 'Firstrade publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Plaid API, and 1 more. Tagged areas include Brokerage, Commission-Free Trading, Stocks, ETFs, and Options.
+overview: 'Firstrade Securities Inc. publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Firstrade Plaid API, and 1 more. Tagged areas include Brokerage, Commission-Free Trading, Stocks, ETFs, and Options.
 
 
-  The Firstrade catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Firstrade Securities Inc. catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Firstrade''s developer surface includes authentication, pricing, and 18 more developer resources.'
+  Firstrade Securities Inc.''s developer surface includes changelog, sandbox, signup flow, engineering blog, getting-started guide, documentation, authentication, and 35 more developer resources.'
 plans:
+- name: Firstrade Securities Inc. Plans Pricing
+  plan_count: 1
+  slug: firstrade-plans-pricing
 - name: Plans
   plan_count: 2
   slug: plans
-random_paper: 2
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -208,7 +355,7 @@ rules:
   effective_rule_count: 109
   extends:
   - spectral:oas
-  name: Firstrade API Rules
+  name: Firstrade Securities Inc. API Rules
   rule_count: 68
   severity_counts:
     error: 54
@@ -216,16 +363,21 @@ rules:
     info: 1
     warn: 13
   slug: firstrade-rules
+scopes:
+- name: Firstrade Securities Inc. Scopes
+  scope_count: 11
+  slug: firstrade-scopes
+  summary_line: 11 scopes · clientCredentials
 score:
-  band: thin
-  composite: 38.7
+  band: strong
+  composite: 63.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.93
+      contribution: 2.37
       facet: regulatory
       mean: 20.4
-      score: 14.2
+      score: 36.2
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -233,54 +385,61 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 36.42
+    base: 57.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.67
+    uncapped: 63.0
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 43.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 71.5
+    artifact_dirs: 37
+    catalog_earned: 70.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 24.3
   facets:
-    access_clarity: 40.4
-    contract_governance: 13.6
-    contract_quality: 57.5
-    developer_ergonomics: 28.6
-    discoverability: 66.1
-    operational_transparency: 0.0
+    access_clarity: 63.8
+    contract_governance: 22.0
+    contract_quality: 78.4
+    developer_ergonomics: 50.6
+    discoverability: 76.8
+    operational_transparency: 35.7
   previous_composite: 38.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 14.3
-      total: 7
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 14.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 36.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 38.9
 screenshot: https://apis.io/screenshots/firstrade/firstrade-2026-06-20T181243.png
 security:
 - kind: authentication
-  name: Firstrade Authentication
+  name: Firstrade Securities Inc. Authentication
   slug: firstrade-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Firstrade Domain Security
+  name: Firstrade Securities Inc. Domain Security
   slug: firstrade-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: firstrade-asset-report-create-and-retrieve
+  slug: firstrade-asset-report-create-and-retrieve
 slug: firstrade
 tags:
 - Brokerage

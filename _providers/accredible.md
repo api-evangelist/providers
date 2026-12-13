@@ -15,16 +15,17 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-28'
+  score: 27.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 0
@@ -50,7 +52,7 @@ agentic_access:
   operation_count: 64
   slug: accredible-agentic-access
   summary_line: 64 operations · 38 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.accredible.com/v1
   baseurl_source: declared
@@ -315,7 +317,7 @@ apis:
     question: How do I find the skill id for a framework skill?
   phrasing_ops: 2
   slug: accredible-skills-frameworks-api
-artifact_total: 33
+artifact_total: 39
 collections:
 - collection_type: open
   name: Accredible Analytics API
@@ -351,6 +353,103 @@ collections:
   name: Accredible API
   slug: open-accredible
 common:
+- group: design
+  href: https://artifacts.apis.io/accredible/rules/accredible-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/accredible-rules.yml
+- group: design
+  href: https://artifacts.apis.io/accredible/vocabulary/accredible-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/accredible-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/accredible/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.accredible.com/whitehat
+- group: design
+  href: https://artifacts.apis.io/accredible/errors/accredible-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/accredible-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/accredible/conformance/accredible-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/accredible-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/accredible/overlays/accredible-analytics-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/accredible-analytics-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/accredible/llms/accredible-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/accredible-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/accredible/well-known/accredible-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/accredible-security.txt
+- group: agent
+  href: https://artifacts.apis.io/accredible/well-known/accredible-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/accredible-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/accredible/hosts/accredible-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/accredible-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/accredible/integrations/accredible-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/accredible-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/accredible/vendors/accredible-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/accredible-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.accredible.com/legal/terms-of-service
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.accredible.com/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.accredible.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.accredible.com/privacy-policy/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.accredible.com/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.accredible.com/newsroom
+- group: start
+  title: ''
+  type: Login
+  url: https://www.accredible.com/sign-in
+- group: auth
+  href: https://artifacts.apis.io/accredible/security/accredible-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/accredible-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/accredible/capabilities/accredible-capability-edges.yml
   title: ''
@@ -432,45 +531,45 @@ modified: '2026-10-06'
 name: Accredible
 nav: Providers
 network: true
-overview: 'Accredible publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Analytics API, Credentials API, Departments API, and 11 more. Tagged areas include Digital Credentials, Certificates, Badges, Open Badges, and Credentialing.
+overview: 'Accredible publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Analytics API, Credentials API, Departments API, and 11 more. Tagged areas include Digital Credentials, Certificates, Badges, Open Badges, and Credentialing.
 
 
   The Accredible catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Accredible''s developer surface includes engineering blog, authentication, documentation, and 11 more developer resources.'
+  Accredible''s developer surface includes support, pricing, engineering blog, authentication, documentation, and 30 more developer resources.'
 plans:
 - name: Accredible Plans Pricing
-  plan_count: 4
+  plan_count: 3
   slug: accredible-plans-pricing
-random_paper: 8
+random_paper: 14
 rate_limits:
 - limit_count: 3
   name: Accredible Rate Limits
   slug: accredible-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 96
+  effective_rule_count: 94
   extends:
   - spectral:oas
   name: Accredible API Rules
-  rule_count: 55
+  rule_count: 53
   severity_counts:
     error: 45
     hint: 0
     info: 3
-    warn: 7
+    warn: 5
   slug: accredible-rules
 score:
-  band: thin
-  composite: 29.4
+  band: developing
+  composite: 51.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: 3.03
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 35.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -478,41 +577,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.72
+    base: 48.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.37
+    uncapped: 51.26
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 47.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    artifact_dirs: 29
+    catalog_earned: 57.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 21.9
   facets:
-    access_clarity: 17.0
-    contract_governance: 13.6
-    contract_quality: 54.9
-    developer_ergonomics: 15.5
-    discoverability: 73.2
-    operational_transparency: 11.9
+    access_clarity: 72.3
+    contract_governance: 22.0
+    contract_quality: 57.3
+    developer_ergonomics: 21.5
+    discoverability: 85.7
+    operational_transparency: 35.7
   previous_composite: 29.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 56.0
-      total: 25
+      marker_coverage: 100.0
+      total: 14
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -526,10 +628,26 @@ security:
   name: Accredible Domain Security
   slug: accredible-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Accredible Vulnerability Disclosure
+  slug: accredible-vulnerability-disclosure
+  summary_line: security.txt · contact published
 - kind: trust-center
   name: Accredible Trust Center
   slug: accredible-trust-center
-  summary_line: SOC 2, GDPR
+  summary_line: trust center published
+skill_count: 5
+skills:
+- name: accredible-collections-create-and-search
+  slug: accredible-collections-create-and-search
+- name: accredible-create-and-search-attribute-keys
+  slug: accredible-create-and-search-attribute-keys
+- name: accredible-data-exports-create-and-view
+  slug: accredible-data-exports-create-and-view
+- name: accredible-evidence-item-crud
+  slug: accredible-evidence-item-crud
+- name: accredible-references-crud
+  slug: accredible-references-crud
 slug: accredible
 tags:
 - Digital Credentials

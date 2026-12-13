@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-28'
+  score: 31.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Public Agent API for Emora Health providing therapist matching and care tools.
@@ -133,6 +135,14 @@ common:
   title: ''
   type: Website
   url: https://emorahealth.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://emorahealth.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.emorahealth.com/.well-known/agent-skills/index.json
 created: '2026-11-06'
 description: Emora Health provides online mental health care for children, teens, and parents, offering therapy, medication management, and ADHD/Autism testing. The platform emphasizes no waitlists, insurance coverage, and low copays, aiming to make mental health services accessible and convenient through a digital portal.
 image: https://www.emorahealth.com/cdn-cgi/image/fit=cover%2Cformat=auto%2Cwidth=1200%2Cq=90%2Cdpr=1%2Ch=630%2Cscq=60/https://storage.googleapis.com/payload_cms/emora-preview-card-summer-26.png?v=tiw4dv
@@ -144,15 +154,15 @@ network: true
 overview: 'Emora Health is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Mental Health, Telehealth, Pediatrics, and Therapy.
 
 
-  Emora Health''s developer surface includes authentication, documentation, API reference, and 15 more developer resources.'
+  Emora Health''s developer surface includes authentication, documentation, API reference, and 17 more developer resources.'
 plans:
 - name: Emora Health Plans Pricing
   plan_count: 1
   slug: emorahealth-com-plans-pricing
-random_paper: 18
+random_paper: 14
 score:
   band: emerging
-  composite: 26.0
+  composite: 25.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -161,9 +171,9 @@ score:
       mean: 12.1
       score: 14.8
       weight: 0.15
-    base: 25.63
+    base: 25.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.04
+    uncapped: 25.88
   coverage:
     artifact_dirs: 15
     catalog_earned: 46.3
@@ -171,12 +181,12 @@ score:
     catalog_gap: 68.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 34.0
     contract_governance: 22.0
     contract_quality: 0.0
-    developer_ergonomics: 35.0
+    developer_ergonomics: 34.2
     discoverability: 85.7
     operational_transparency: 4.8
   needs_work:
@@ -200,8 +210,8 @@ score:
     regime: Health
     regime_id: health
     score: 14.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

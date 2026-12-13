@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: served
+    cli: three_quarters
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 78.4
-  scored_at: '2026-11-28'
+  score: 78.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -126,6 +128,11 @@ asyncapis:
   name: Adadiamonds Com Webhooks
   slug: adadiamonds-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/adadiamonds-com/capabilities/adadiamonds-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/adadiamonds-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/adadiamonds-com/agentic-access/adadiamonds-com-agentic-access.yml
   title: ''
@@ -294,6 +301,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/adadiamonds-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://adadiamonds.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.adadiamonds.com/.well-known/agent-skills/index.json
 created: '2026-10-31'
 description: Ada Diamonds is a New York‑based jeweler specializing in lab‑grown diamond engagement rings and fine jewelry. The company offers custom‑made pieces crafted with premium lab diamonds curated by experts, providing high quality at accessible prices. Their online store showcases a wide selection of settings, styles, and metal options, catering to customers seeking sustainable and ethically sourced gemstones for special occasions.
 finops:
@@ -389,12 +404,12 @@ overview: 'Ada Diamonds publishes 1 API contract, indexed on the [APIs.io](https
   The Ada Diamonds catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Ada Diamonds'' developer surface includes CLI, authentication, sandbox, pricing, API reference, and 30 more developer resources.'
+  Ada Diamonds'' developer surface includes CLI, authentication, sandbox, pricing, API reference, and 33 more developer resources.'
 plans:
 - name: Ada Diamonds Plans Pricing
   plan_count: 1
   slug: adadiamonds-com-plans-pricing
-random_paper: 23
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -415,7 +430,7 @@ scopes:
   summary_line: 6 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 52.3
+  composite: 52.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -430,22 +445,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.98
+    base: 51.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.27
+    uncapped: 52.53
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 38
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 55.3
     contract_governance: 22.0
     contract_quality: 76.9
-    developer_ergonomics: 42.3
+    developer_ergonomics: 43.6
     discoverability: 86.7
     operational_transparency: 7.1
   jurisdiction:
@@ -478,12 +493,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/adadiamonds-com/adadiamonds-com-2026-12-08T090958.png
 security:
 - kind: authentication
   name: Ada Diamonds Authentication

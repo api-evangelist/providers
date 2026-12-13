@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.9
-  scored_at: '2026-11-28'
+  score: 43.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -98,8 +100,13 @@ apis:
   description: The Usage API from soldfetch-com — 1 operation(s) for usage.
   name: soldfetch-com Usage API
   slug: soldfetch-com-usage-api
-artifact_total: 18
+artifact_total: 17
 common:
+- group: other
+  href: https://artifacts.apis.io/soldfetch-com/capabilities/soldfetch-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/soldfetch-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/soldfetch-com/agentic-access/soldfetch-com-agentic-access.yml
   title: ''
@@ -246,6 +253,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/soldfetch-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.soldfetch.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.soldfetch.com/.well-known/skills/index.json
 created: '2026-10-31'
 description: SoldFetch offers an eBay Sold Listings & Pricing API that returns up to 200 sold listings per request, including displayed prices, item details, and seller information. Designed for resellers, developers, and enterprises, the service provides free and paid plans, comprehensive documentation, pricing details, and contact support. It enables integration of eBay historical sales data into applications and AI agents.
 finops:
@@ -272,12 +287,12 @@ overview: 'soldfetch-com publishes 1 API contract, indexed on the [APIs.io](http
   The soldfetch-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  soldfetch-com''s developer surface includes authentication, getting-started guide, documentation, pricing, engineering blog, support, and 25 more developer resources.'
+  soldfetch-com''s developer surface includes authentication, getting-started guide, documentation, pricing, engineering blog, support, and 28 more developer resources.'
 plans:
 - name: soldfetch-com Plans Pricing
   plan_count: 4
   slug: soldfetch-com-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 4
   name: soldfetch-com Rate Limits
@@ -295,21 +310,16 @@ rules:
     info: 4
     warn: 1
   slug: soldfetch-com-rules
-scopes:
-- name: soldfetch-com Scopes
-  scope_count: 0
-  slug: soldfetch-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 52.9
+  composite: 51.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -317,22 +327,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.58
+    base: 51.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.87
+    uncapped: 51.2
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -1.7
   facets:
     access_clarity: 72.3
     contract_governance: 18.2
     contract_quality: 53.6
-    developer_ergonomics: 42.3
+    developer_ergonomics: 41.3
     discoverability: 75.0
     operational_transparency: 42.9
   needs_work:
@@ -341,7 +351,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.6
+  previous_composite: 52.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -357,9 +367,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

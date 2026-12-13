@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-28'
+  score: 23.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Dartmouth''s institutional API platform, serving resource APIs such as People (directory identity) and Nextgen class schedules. Live and institution-operated: every resource path on api.dartmouth.edu r'
@@ -195,6 +197,14 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/dartmouth-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/dartmouth/dartmouth-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/dartmouth/desktop-ai-agent-workshop
 coverage:
   detail: 'Dartmouth operates real APIs and almost all of them are closed. developer.dartmouth.edu, including every /docs/ page, 302s to Microsoft Entra SAML, so DartAPI''s endpoint inventory cannot be read from outside the institution and none is asserted here. api.dartmouth.edu answers 401 on every resource path and chat.dartmouth.edu/api answers 401 without a DARTMOUTH_API_KEY — both live, both credentialed, neither describable. What could be captured was captured: the keyless Dartmouth Class Search backend, described from live probes into a full artifact set, and Dartmouth''s InCommon SAML metadata. The research and data surfaces are tenant deployments whose contracts belong to Esri, bepress/Elsevier and the Dataverse project. Seven ArcGIS Hub Search OpenAPIs plus 26 files derived from them were removed from this repo on 2026-08-30; they described Esri''s product, were re-based onto chat.dartmouth.edu, and their sample data was a StoryMap about a park in Panama City.'
   evidence:
@@ -252,12 +262,12 @@ overview: 'Dartmouth College publishes 1 API contract, indexed on the [APIs.io](
   The Dartmouth College catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Dartmouth College''s developer surface includes GitHub presence, support, engineering blog, authentication, and 25 more developer resources.'
+  Dartmouth College''s developer surface includes GitHub presence, support, engineering blog, authentication, and 27 more developer resources.'
 plans:
 - name: Dartmouth College Plans Pricing
   plan_count: 2
   slug: dartmouth-plans-pricing
-random_paper: 22
+random_paper: 4
 rate_limits:
 - limit_count: 1
   name: Dartmouth College Rate Limits
@@ -276,7 +286,7 @@ rules:
   slug: dartmouth-class-search-rules
 score:
   band: thin
-  composite: 34.6
+  composite: 35.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -291,9 +301,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.07
+    base: 37.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.64
+    uncapped: 35.7
   coverage:
     artifact_dirs: 22
     catalog_earned: 38.5
@@ -301,12 +311,12 @@ score:
     catalog_gap: 76.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 19.1
     contract_governance: 7.6
     contract_quality: 61.4
-    developer_ergonomics: 45.2
+    developer_ergonomics: 50.5
     discoverability: 57.1
     operational_transparency: 9.5
   jurisdiction:
@@ -330,8 +340,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 13.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

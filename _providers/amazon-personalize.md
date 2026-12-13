@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 54
   human_in_the_loop: 2
@@ -57,81 +59,323 @@ apis:
   baseurl_source: declared
   description: Operations for managing datasets and dataset groups
   name: Amazon Personalize Datasets API
+  phrasing_intents:
+  - id: CreateDataset
+    intent: Create an empty dataset in a dataset group
+    question: How do I create a blank dataset to import my training data into?
+  - id: DeleteDataset
+    intent: Delete a dataset
+    question: How do I remove a dataset I no longer need?
+  - id: DescribeDataset
+    intent: Describe a dataset
+    question: What type and schema does a given dataset use?
+  - id: ListDatasets
+    intent: List datasets in a dataset group
+    question: Which datasets are in my dataset group?
+  - id: UpdateDataset
+    intent: Replace a dataset's schema
+    question: Can I change the schema a dataset uses?
+  - id: CreateDatasetGroup
+    intent: Create a dataset group
+    question: How do I create a container for my Personalize resources?
+  phrasing_ops: 6
   slug: amazon-personalize-datasets-api
 - baseURL: https://personalize.amazonaws.com
   baseurl_source: declared
   description: The Personalize Batch Inference Job API from Amazon Personalize — 3 operation(s) for personalize batch inference job.
   name: Amazon Personalize Personalize Batch Inference Job API
+  phrasing_intents:
+  - id: CreateBatchInferenceJob
+    intent: Generate batch recommendations from a file
+    question: How do I recommend items to a list of users from an S3 file?
+  - id: DescribeBatchInferenceJob
+    intent: Describe a batch inference job
+    question: What status is my batch inference job in?
+  - id: ListBatchInferenceJobs
+    intent: List batch inference jobs for a solution version
+    question: Which batch inference jobs have been run on a solution version?
+  phrasing_ops: 3
   slug: amazon-personalize-batch-inference-job-api
 - baseURL: https://personalize.amazonaws.com
   baseurl_source: declared
   description: The Personalize Batch Segment Job API from Amazon Personalize — 3 operation(s) for personalize batch segment job.
   name: Amazon Personalize Personalize Batch Segment Job API
+  phrasing_intents:
+  - id: CreateBatchSegmentJob
+    intent: Generate user segments in a batch
+    question: How do I create a batch job that segments users from a solution version?
+  - id: DescribeBatchSegmentJob
+    intent: Describe a batch segment job
+    question: What status is my batch segment job in?
+  - id: ListBatchSegmentJobs
+    intent: List batch segment jobs for a solution version
+    question: Which batch segment jobs have run against a solution version?
+  phrasing_ops: 3
   slug: amazon-personalize-batch-segment-job-api
 - baseURL: https://personalize.amazonaws.com
   baseurl_source: declared
   description: The Personalize Campaign API from Amazon Personalize — 5 operation(s) for personalize campaign.
   name: Amazon Personalize Personalize Campaign API
+  phrasing_intents:
+  - id: CreateCampaign
+    intent: Deploy a solution version as a campaign
+    question: How do I deploy a trained model so I can call GetRecommendations?
+  - id: DeleteCampaign
+    intent: Delete a campaign
+    question: How do I stop a campaign from charging me while I'm not using it?
+  - id: DescribeCampaign
+    intent: Get a campaign's status and properties
+    question: Is my campaign deployed and active yet?
+  - id: ListCampaigns
+    intent: List campaigns
+    question: Which campaigns are using a particular solution?
+  - id: UpdateCampaign
+    intent: Update a campaign's model or settings
+    question: How do I switch an existing campaign to a retrained solution version?
+  phrasing_ops: 5
   slug: amazon-personalize-campaign-api
 - baseURL: https://personalize.amazonaws.com
   baseurl_source: declared
   description: The Personalize Data Deletion Job API from Amazon Personalize — 3 operation(s) for personalize data deletion job.
   name: Amazon Personalize Personalize Data Deletion Job API
+  phrasing_intents:
+  - id: CreateDataDeletionJob
+    intent: Delete users from a dataset group
+    question: How do I delete specific users from a Personalize dataset group?
+  - id: DescribeDataDeletionJob
+    intent: Describe a data deletion job
+    question: Has my user deletion job finished?
+  - id: ListDataDeletionJobs
+    intent: List data deletion jobs
+    question: Which user deletion jobs have run on my dataset group?
+  phrasing_ops: 3
   slug: amazon-personalize-data-deletion-job-api
 - baseURL: https://personalize.amazonaws.com
   baseurl_source: declared
   description: The Personalize Dataset Export Job API from Amazon Personalize — 3 operation(s) for personalize dataset export job.
   name: Amazon Personalize Personalize Dataset Export Job API
+  phrasing_intents:
+  - id: CreateDatasetExportJob
+    intent: Export a dataset to Amazon S3
+    question: How do I export a dataset to S3 so I can train a model offline?
+  - id: DescribeDatasetExportJob
+    intent: Check a dataset export job's status
+    question: Has my dataset export finished yet?
+  - id: ListDatasetExportJobs
+    intent: List dataset export jobs
+    question: Which dataset export jobs exist for one dataset?
+  phrasing_ops: 3
   slug: amazon-personalize-dataset-export-job-api
 - baseURL: https://personalize.amazonaws.com
   baseurl_source: declared
   description: The Personalize Dataset Group API from Amazon Personalize — 4 operation(s) for personalize dataset group.
   name: Amazon Personalize Personalize Dataset Group API
+  phrasing_intents:
+  - id: CreateDatasetGroup
+    intent: Create a dataset group for Personalize
+    question: How do I create a dataset group to hold my item, user and action datasets?
+  - id: DeleteDatasetGroup
+    intent: Delete a dataset group
+    question: How do I delete a dataset group I no longer use?
+  - id: DescribeDatasetGroup
+    intent: Describe a dataset group
+    question: What are the details of a dataset group?
+  - id: ListDatasetGroups
+    intent: List dataset groups
+    question: Which dataset groups do I have?
+  phrasing_ops: 4
   slug: amazon-personalize-dataset-group-api
 - baseURL: https://personalize.amazonaws.com
   baseurl_source: declared
   description: The Personalize Dataset Import Job API from Amazon Personalize — 3 operation(s) for personalize dataset import job.
   name: Amazon Personalize Personalize Dataset Import Job API
+  phrasing_intents:
+  - id: CreateDatasetImportJob
+    intent: Import training data into a dataset
+    question: How do I load my product catalog into a Personalize dataset?
+  - id: DescribeDatasetImportJob
+    intent: Check a dataset import job
+    question: Has my dataset import finished?
+  - id: ListDatasetImportJobs
+    intent: List dataset import jobs
+    question: Which import jobs have run against a dataset?
+  phrasing_ops: 3
   slug: amazon-personalize-dataset-import-job-api
 - baseURL: https://personalize.amazonaws.com
   baseurl_source: declared
   description: The Personalize Event Tracker API from Amazon Personalize — 4 operation(s) for personalize event tracker.
   name: Amazon Personalize Personalize Event Tracker API
+  phrasing_intents:
+  - id: CreateEventTracker
+    intent: Create an event tracker for event data
+    question: How do I start tracking user events for a dataset group?
+  - id: DeleteEventTracker
+    intent: Delete an event tracker
+    question: How do I stop tracking events by deleting an event tracker?
+  - id: DescribeEventTracker
+    intent: Describe an event tracker
+    question: What status is my event tracker in?
+  - id: ListEventTrackers
+    intent: List event trackers
+    question: Which event trackers exist in my account?
+  phrasing_ops: 4
   slug: amazon-personalize-event-tracker-api
 - baseURL: https://personalize.amazonaws.com
   baseurl_source: declared
   description: The Personalize Filter API from Amazon Personalize — 4 operation(s) for personalize filter.
   name: Amazon Personalize Personalize Filter API
+  phrasing_intents:
+  - id: CreateFilter
+    intent: Create a recommendation filter
+    question: How do I filter which items a user sees in recommendations?
+  - id: DeleteFilter
+    intent: Delete a recommendation filter
+    question: How do I remove a filter I no longer use?
+  - id: DescribeFilter
+    intent: Describe a recommendation filter
+    question: What expression and properties does a filter use?
+  - id: ListFilters
+    intent: List filters in a dataset group
+    question: Which filters exist in my dataset group?
+  phrasing_ops: 4
   slug: amazon-personalize-filter-api
 - baseURL: https://personalize.amazonaws.com
   baseurl_source: declared
   description: The Personalize Metric Attribution API from Amazon Personalize — 5 operation(s) for personalize metric attribution.
   name: Amazon Personalize Personalize Metric Attribution API
+  phrasing_intents:
+  - id: CreateMetricAttribution
+    intent: Create a metric attribution
+    question: How do I measure the impact of recommendations on my events?
+  - id: DeleteMetricAttribution
+    intent: Delete a metric attribution
+    question: How do I remove a metric attribution?
+  - id: DescribeMetricAttribution
+    intent: Describe a metric attribution
+    question: What metrics and output config does a metric attribution have?
+  - id: ListMetricAttributions
+    intent: List metric attributions
+    question: Which metric attributions exist for a dataset group?
+  - id: UpdateMetricAttribution
+    intent: Update a metric attribution
+    question: How do I add metrics to an existing metric attribution?
+  phrasing_ops: 5
   slug: amazon-personalize-metric-attribution-api
 - baseURL: https://personalize.amazonaws.com
   baseurl_source: declared
   description: The Personalize Operations API from Amazon Personalize — 10 operation(s) for personalize operations.
   name: Amazon Personalize Personalize Operations API
+  phrasing_intents:
+  - id: DescribeAlgorithm
+    intent: Describe a recommendation algorithm
+    question: What does a given Personalize algorithm do and what hyperparameters does it use?
+  - id: DescribeFeatureTransformation
+    intent: Describe a feature transformation
+    question: How do I see the feature transformation used to prepare input data for a model?
+  - id: DescribeRecipe
+    intent: Describe a recipe
+    question: What algorithm, hyperparameters and feature transformation make up a recipe?
+  - id: ListRecipes
+    intent: List available recipes
+    question: Which recipes are available for creating solutions?
+  - id: GetSolutionMetrics
+    intent: Get metrics for a solution version
+    question: How well did a trained solution version perform on its test data?
+  - id: ListMetricAttributionMetrics
+    intent: List metrics for metric attribution
+    question: Which metrics does a metric attribution track?
+  - id: ListTagsForResource
+    intent: List tags on a resource
+    question: What tags are attached to a Personalize resource?
+  - id: StopSolutionVersionCreation
+    intent: Stop a solution version creation
+    question: Can I stop a solution version that is still training?
+  phrasing_ops: 18
   slug: amazon-personalize-operations-api
 - baseURL: https://personalize.amazonaws.com
   baseurl_source: declared
   description: The Personalize Recommender API from Amazon Personalize — 7 operation(s) for personalize recommender.
   name: Amazon Personalize Personalize Recommender API
+  phrasing_intents:
+  - id: CreateRecommender
+    intent: Create a recommender
+    question: How do I create a recommender that uses a recipe for a domain dataset group?
+  - id: DeleteRecommender
+    intent: Delete a recommender
+    question: How do I deactivate and remove a recommender so it stops being used in GetRecommendations?
+  - id: DescribeRecommender
+    intent: Describe a recommender
+    question: What is the status of my recommender, and why did it fail to create?
+  - id: ListRecommenders
+    intent: List recommenders
+    question: Which recommenders exist in my domain dataset group?
+  - id: StartRecommender
+    intent: Start an inactive recommender
+    question: How do I reactivate a recommender that is currently inactive?
+  - id: StopRecommender
+    intent: Stop an active recommender
+    question: How do I pause billing and automatic retraining for a recommender?
+  - id: UpdateRecommender
+    intent: Update a recommender's configuration
+    question: How do I change the columns a recommender uses for training?
+  phrasing_ops: 7
   slug: amazon-personalize-recommender-api
 - baseURL: https://personalize.amazonaws.com
   baseurl_source: declared
   description: The Personalize Schema API from Amazon Personalize — 4 operation(s) for personalize schema.
   name: Amazon Personalize Personalize Schema API
+  phrasing_intents:
+  - id: CreateSchema
+    intent: Create a schema for a dataset
+    question: How do I create a schema for a dataset in a domain dataset group?
+  - id: DeleteSchema
+    intent: Delete a schema
+    question: How do I delete a schema?
+  - id: DescribeSchema
+    intent: Describe a schema
+    question: What fields does a schema contain?
+  - id: ListSchemas
+    intent: List schemas
+    question: Which schemas exist in my account?
+  phrasing_ops: 4
   slug: amazon-personalize-schema-api
 - baseURL: https://personalize.amazonaws.com
   baseurl_source: declared
   description: The Personalize Solution API from Amazon Personalize — 5 operation(s) for personalize solution.
   name: Amazon Personalize Personalize Solution API
+  phrasing_intents:
+  - id: CreateSolution
+    intent: Create a recommendation solution
+    question: How do I create a solution to train a recommendation model?
+  - id: DeleteSolution
+    intent: Delete a solution and its versions
+    question: How do I delete a solution I'm no longer using?
+  - id: DescribeSolution
+    intent: Describe a solution
+    question: What recipe and configuration does a solution use?
+  - id: ListSolutions
+    intent: List solutions in a dataset group
+    question: Which solutions exist in my dataset group?
+  - id: UpdateSolution
+    intent: Change a solution's automatic training settings
+    question: How do I change how often a solution trains automatically?
+  phrasing_ops: 5
   slug: amazon-personalize-solution-api
 - baseURL: https://personalize.amazonaws.com
   baseurl_source: declared
   description: The Personalize Solution Version API from Amazon Personalize — 3 operation(s) for personalize solution version.
   name: Amazon Personalize Personalize Solution Version API
+  phrasing_intents:
+  - id: CreateSolutionVersion
+    intent: Train a new version of a solution
+    question: How do I train a new version of a custom Personalize solution?
+  - id: DescribeSolutionVersion
+    intent: Describe a solution version
+    question: What are the properties of a specific solution version?
+  - id: ListSolutionVersions
+    intent: List versions of a solution
+    question: Which versions exist for my solution?
+  phrasing_ops: 3
   slug: amazon-personalize-solution-version-api
 arazzos:
 - description: Create an empty Amazon Personalize dataset group for organizing training datasets.
@@ -804,7 +1048,7 @@ plans:
 - name: Amazon Personalize Plans Pricing
   plan_count: 24
   slug: amazon-personalize-plans-pricing
-random_paper: 15
+random_paper: 11
 rate_limits:
 - limit_count: 9
   name: Amazon Personalize Rate Limits
@@ -847,7 +1091,7 @@ rules:
   slug: amazon-personalize-spectral-rules
 score:
   band: exemplar
-  composite: 75.6
+  composite: 77.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -862,22 +1106,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 73.65
+    base: 75.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.59
+    uncapped: 77.73
   coverage:
-    artifact_dirs: 46
+    artifact_dirs: 47
     catalog_earned: 93.0
     catalog_earned_first_party: 24.0
     catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.1
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
-    contract_quality: 78.9
-    developer_ergonomics: 60.7
+    contract_quality: 79.3
+    developer_ergonomics: 70.9
     discoverability: 91.1
     operational_transparency: 71.4
   previous_composite: 75.6
@@ -887,8 +1131,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 94.1
-      total: 17
+      marker_coverage: 100.0
+      total: 16
     mcp: derived
   regulatory:
     applies: true
@@ -896,8 +1140,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

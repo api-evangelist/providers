@@ -16,7 +16,8 @@ agent_readiness:
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.7
-  scored_at: '2026-11-28'
+  score: 24.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -116,7 +118,7 @@ apis:
     question: What kinds of scooters and bikes are available in the system?
   phrasing_ops: 1
   slug: lime-vehicle-types-api
-artifact_total: 17
+artifact_total: 24
 collections:
 - collection_type: open
   name: Lime GBFS Public Feed Free Bike Status API
@@ -140,6 +142,66 @@ collections:
   name: Lime GBFS Public Feed Free Bike Status Vehicle Types API
   slug: open-lime-vehicle-types-api
 common:
+- group: design
+  href: https://artifacts.apis.io/lime/rules/lime-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/lime-rules.yml
+- group: design
+  href: https://artifacts.apis.io/lime/json-ld/lime-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/lime-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/lime/vocabulary/lime-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/lime-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/lime/data-model/lime-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/lime-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/lime/security/lime-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/lime-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/lime/conformance/lime-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/lime-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/lime/overlays/lime-free-bike-status-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/lime-free-bike-status-api-phrasing-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/lime/well-known/lime-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/lime-security.txt
+- group: agent
+  href: https://artifacts.apis.io/lime/well-known/lime-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/lime-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/lime/hosts/lime-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/lime-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/lime/integrations/lime-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/lime-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/lime/vendors/lime-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/lime-vendors.yml
 - group: company
   title: ''
   type: Blog
@@ -237,6 +299,30 @@ created: '2026-05-25'
 description: Lime is a San Francisco–based shared electric vehicle company that operates e-scooters and e-bikes across more than 280 cities in 30+ countries. Riders unlock and pay for vehicles through the Lime mobile app; cities and transit agencies receive operational data via standardized public feeds. Lime publishes per-city public GBFS (General Bikeshare Feed Specification) 2.2 feeds covering system information, station information, station status, free (dockless) bike status, and vehicle types under the Lime Public GBFS Terms. Lime also publishes MDS Extensions on GitHub — an open-source aggregation layer that sits on top of the MDS Provider standard for sharing k-anonymized operational data with regulators. There is no public, commercially licensable rider/booking API; the rider-facing endpoints at web-production.lime.bike are private to the Lime app. Integrations with trip-planning surfaces (Google Maps, Uber, Moovit, Citymapper) and city permit dashboards are delivered through the
   GBFS and MDS feeds.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/lime.png
+json_schemas:
+- name: FreeBikeStatusFeed
+  property_count: 4
+  slug: lime-free-bike-status-feed
+- name: GbfsDiscovery
+  property_count: 4
+  slug: lime-gbfs-discovery
+- name: StationInformationFeed
+  property_count: 4
+  slug: lime-station-information-feed
+- name: StationStatusFeed
+  property_count: 4
+  slug: lime-station-status-feed
+- name: SystemInformationFeed
+  property_count: 4
+  slug: lime-system-information-feed
+- name: VehicleTypesFeed
+  property_count: 4
+  slug: lime-vehicle-types-feed
+jsonld:
+- class_count: 5
+  name: Lime Context
+  property_count: 23
+  slug: lime-context
 layout: provider
 modified: '2026-10-06'
 name: Lime
@@ -245,11 +331,11 @@ network: true
 overview: 'Lime publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Free Bike Status API, Gbfs.json API, Station Information API, and 3 more. Tagged areas include Shared Mobility, Micromobility, Electric Scooters, Electric Bikes, and E-Bikes.
 
 
-  The Lime catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Lime catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Lime''s developer surface includes engineering blog, support, and 20 more developer resources.'
-random_paper: 7
+  Lime''s developer surface includes engineering blog, support, and 32 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -264,51 +350,53 @@ rules:
     warn: 1
   slug: lime-rules
 score:
-  band: thin
-  composite: 34.8
+  band: developing
+  composite: 41.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.68
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 19.6
+      score: 30.4
       weight: 0.15
-    base: 34.1
+    base: 39.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.77
+    uncapped: 41.41
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 36.5
+    artifact_dirs: 25
+    catalog_earned: 54.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 63.5
+    catalog_gap: 45.9
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.6
   facets:
     access_clarity: 43.5
-    contract_governance: 13.6
-    contract_quality: 50.7
-    developer_ergonomics: 16.7
-    discoverability: 58.9
+    contract_governance: 22.0
+    contract_quality: 62.8
+    developer_ergonomics: 16.3
+    discoverability: 69.6
     operational_transparency: 14.3
   previous_composite: 34.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

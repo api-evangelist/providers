@@ -13,10 +13,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
+  score: 3.2
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -104,6 +106,22 @@ common:
   title: ''
   type: Website
   url: https://www.thalesgroup.com
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/thalesgroup/fred
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/thalesgroup/agilab
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/thalesgroup/sql-data-guard
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/thalesgroup/data2report
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -121,11 +139,11 @@ network: true
 overview: 'Thales is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Technology, Aerospace, Defense, and Digital Identity.
 
 
-  Thales'' developer surface includes documentation and 12 more developer resources.'
-random_paper: 2
+  Thales'' developer surface includes documentation and 16 more developer resources.'
+random_paper: 22
 score:
   band: minimal
-  composite: 9.2
+  composite: 7.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -134,9 +152,9 @@ score:
       mean: 15.1
       score: 11.8
       weight: 0.15
-    base: 9.66
+    base: 7.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.16
+    uncapped: 7.25
   coverage:
     artifact_dirs: 9
     catalog_earned: 25.0
@@ -144,14 +162,14 @@ score:
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.0
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 13.3
     discoverability: 44.6
-    operational_transparency: 14.3
+    operational_transparency: 4.8
   previous_composite: 9.2
   provenance: null
   regulatory:
@@ -160,8 +178,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

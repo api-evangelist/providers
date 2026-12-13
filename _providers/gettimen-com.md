@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 4
 common:
@@ -150,7 +152,7 @@ plans:
 - name: Timen Plans Pricing
   plan_count: 1
   slug: gettimen-com-plans-pricing
-random_paper: 3
+random_paper: 21
 score:
   band: emerging
   composite: 24.2
@@ -162,11 +164,11 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 21.91
+    base: 21.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.2
+    uncapped: 24.18
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
@@ -177,7 +179,7 @@ score:
     access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 58.9
     operational_transparency: 14.3
   previous_composite: 24.2
@@ -189,13 +191,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/gettimen-com/gettimen-com-2026-12-08T212228.png
 security:
 - kind: domain-security
   name: Timen Domain Security

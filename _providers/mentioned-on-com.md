@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.8
-  scored_at: '2026-11-28'
+  score: 44.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'MentionedOn API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-11-18); not the provider''s own document.'
@@ -161,6 +163,10 @@ common:
   title: ''
   type: Blog
   url: https://mentioned-on.com/blog
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://mentioned-on.com/.well-known/agent-skills/index.json
 created: '2026-11-18'
 description: MentionedOn provides AI‑driven visibility monitoring for local businesses, helping them understand how often they are mentioned by AI assistants like ChatGPT, Claude, Gemini, Perplexity, Grok and Copilot. The service scans a business’s online presence, generates reports, and offers actionable recommendations to improve AI discoverability. It serves a range of local service sectors including plumbing, HVAC, dentistry, hospitality, and more, with no signup required for a free scan.
 image: https://mentioned-on.com/opengraph-image
@@ -179,12 +185,12 @@ overview: 'MentionedOn is listed with 1 API on the [APIs.io](https://apis.io/) n
   The MentionedOn catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  MentionedOn''s developer surface includes changelog, support, pricing, documentation, API reference, engineering blog, and 18 more developer resources.'
+  MentionedOn''s developer surface includes changelog, support, pricing, documentation, API reference, engineering blog, and 19 more developer resources.'
 plans:
 - name: MentionedOn Plans Pricing
   plan_count: 3
   slug: mentioned-on-com-plans-pricing
-random_paper: 7
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 70
@@ -200,7 +206,7 @@ rules:
   slug: mentioned-on-com-rules
 score:
   band: thin
-  composite: 35.0
+  composite: 36.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -209,22 +215,22 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 34.65
+    base: 35.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.98
+    uncapped: 36.12
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 49.8
     catalog_earned_first_party: 12.0
     catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 61.7
     contract_governance: 35.6
     contract_quality: 11.9
-    developer_ergonomics: 23.8
+    developer_ergonomics: 29.5
     discoverability: 78.3
     operational_transparency: 19.0
   needs_work:
@@ -252,13 +258,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/mentioned-on-com/mentioned-on-com-2026-12-08T230745.png
 security:
 - kind: domain-security
   name: MentionedOn Domain Security

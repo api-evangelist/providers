@@ -1,11 +1,14 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: high
+  label: Free
   onboarding: unknown
-  pricing: unknown
+  pricing: free
   public: false
   source:
+  - plans
+  - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -13,10 +16,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: open
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -39,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.7
-  scored_at: '2026-11-28'
+  score: 48.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -121,7 +126,7 @@ apis:
   description: The Tlds API from Cheapest Domains — 2 operation(s) for tlds.
   name: Cheapest Domains Tlds API
   slug: cheapest-domains-tlds-api
-artifact_total: 30
+artifact_total: 35
 common:
 - group: agent
   href: https://artifacts.apis.io/cheapest-domains/agentic-access/cheapest-domains-agentic-access.yml
@@ -253,6 +258,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/cheapest-domains-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://cheapest.domains/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.cheapest.domains/.well-known/agent-skills/index.json
 created: '2026-11-04'
 description: Cheapest Domains provides a platform to compare domain registration and renewal prices across multiple registrars, helping users find affordable domain options. The service offers price comparisons, availability checks, and portfolio management tools, aiming to simplify domain ownership decisions and reduce costs for individuals and businesses.
 image: https://www.cheapest.domains/brand/social/share.png
@@ -313,8 +326,16 @@ overview: 'Cheapest Domains publishes 1 API contract, indexed on the [APIs.io](h
   The Cheapest Domains catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cheapest Domains'' developer surface includes support, documentation, engineering blog, API reference, and 24 more developer resources.'
-random_paper: 25
+  Cheapest Domains'' developer surface includes support, documentation, engineering blog, API reference, and 26 more developer resources.'
+plans:
+- name: Cheapest Domains Plans Pricing
+  plan_count: 1
+  slug: cheapest-domains-plans-pricing
+random_paper: 13
+rate_limits:
+- limit_count: 9
+  name: Cheapest Domains Rate Limits
+  slug: cheapest-domains-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -330,7 +351,7 @@ rules:
   slug: cheapest-domains-rules
 score:
   band: developing
-  composite: 47.3
+  composite: 48.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -339,24 +360,24 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 46.75
+    base: 47.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.27
+    uncapped: 48.03
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 57.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 42.3
-    catalog_max: 100.0
+    artifact_dirs: 34
+    catalog_earned: 77.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 37.3
+    catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
-    access_clarity: 60.9
+    access_clarity: 46.8
     contract_governance: 22.0
     contract_quality: 66.6
-    developer_ergonomics: 30.2
+    developer_ergonomics: 29.5
     discoverability: 80.0
-    operational_transparency: 9.5
+    operational_transparency: 38.1
   previous_composite: 47.3
   provenance:
     agentic_access: derived
@@ -374,18 +395,29 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/cheapest-domains/cheapest-domains-2026-12-08T195850.png
 security:
+- kind: authentication
+  name: Cheapest Domains Authentication
+  slug: cheapest-domains-authentication
+  summary_line: 1 scheme
 - kind: domain-security
   name: Cheapest Domains Domain Security
   slug: cheapest-domains-domain-security
   summary_line: TLSv1.3 · HSTS
+skill_count: 2
+skills:
+- name: check-name-availability
+  slug: cheapest-domains-check-name-availability
+- name: compare-renewal-prices
+  slug: cheapest-domains-compare-renewal-prices
 slug: cheapest-domains
 tags:
 - Domain Registration

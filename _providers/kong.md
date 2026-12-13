@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.1
-  scored_at: '2026-11-28'
+  score: 46.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 780
   human_in_the_loop: 121
@@ -4064,6 +4066,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/kong-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kong/ai-marketplace
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kong/volcano-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kong/volcano-agentic-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://developer.konghq.com/.well-known/agent-skills/index.json
 created: '2026-03-18'
 description: Kong is the AI Connectivity Company. Its platform spans Kong Gateway (the open-source API gateway built on NGINX and Lua), Kong Konnect (the SaaS control plane), Kong AI Gateway (LLM, MCP, and agent-to-agent traffic governance with semantic caching, token budgeting, and prompt firewalls), Kong Agent Gateway, Kong Event Gateway (Kafka-native governance), Kong Mesh (service mesh on Kuma and Envoy), Kong MCP Registry (centralized directory of MCP servers and tools for AI agents), Kong Context Mesh, and Kong Insomnia (API design and testing). Together they unify governance across APIs, real-time event streams, LLM calls, MCP tools, and agent-to-agent communication for the agentic era.
 examples:
@@ -8163,7 +8181,7 @@ overview: 'Kong publishes 2 API contracts, indexed on the [APIs.io](https://apis
   The Kong catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Kong''s developer surface includes CLI, authentication, documentation, developer portal, signup flow, getting-started guide, engineering blog, and 54 more developer resources.'
+  Kong''s developer surface includes CLI, authentication, documentation, developer portal, signup flow, getting-started guide, engineering blog, and 58 more developer resources.'
 plans:
 - name: Kong Plans Pricing
   plan_count: 6
@@ -8171,7 +8189,7 @@ plans:
 - name: Kong Price Estimates
   plan_count: 0
   slug: kong-price-estimates
-random_paper: 15
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Kong Rate Limits
@@ -8214,7 +8232,7 @@ rules:
   slug: kong-spectral-rules
 score:
   band: exemplar
-  composite: 74.6
+  composite: 73.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -8224,9 +8242,9 @@ score:
       score: 27.3
       weight: 0.15
     - against: base
-      contribution: 3.19
+      contribution: 2.28
       facet: open_source
-      score: 100.0
+      score: 91.1
       weight: 0.1
     - against: peer mean
       contribution: 1.51
@@ -8234,27 +8252,27 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 68.09
+    base: 68.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.62
+    uncapped: 73.89
   coverage:
-    artifact_dirs: 49
+    artifact_dirs: 50
     catalog_earned: 66.4
     catalog_earned_first_party: 12.0
     catalog_gap: 48.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.7
   facets:
     access_clarity: 91.5
     contract_governance: 45.5
     contract_quality: 71.3
-    developer_ergonomics: 62.5
+    developer_ergonomics: 63.4
     discoverability: 75.0
     operational_transparency: 50.0
   open_source:
     applies: true
-    score: 100.0
+    score: 91.1
   previous_composite: 74.6
   provenance:
     agentic_access: derived
@@ -8272,8 +8290,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

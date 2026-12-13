@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,17 +34,18 @@ agent_readiness:
     mcp_tool_quality: three_quarters
     onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: false
+    operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 39.7
-  scored_at: '2026-11-28'
+  score: 43.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 1
@@ -51,7 +53,7 @@ agentic_access:
   operation_count: 39
   slug: chroma-agentic-access
   summary_line: 39 operations · 18 acting · 1 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - description: The Chroma Python Client is a first-party SDK for interacting with both self-hosted Chroma servers and Chroma Cloud. It provides a simple, developer-friendly interface with a core API of just four fun
   name: Chroma Python Client
@@ -210,7 +212,7 @@ apis:
     question: How do I rename an existing tenant?
   phrasing_ops: 3
   slug: chroma-tenant-api
-artifact_total: 55
+artifact_total: 90
 collections:
 - collection_type: postman
   name: Chroma Cloud Collections API
@@ -258,6 +260,117 @@ collections:
   name: Chroma Cloud Collections Tenants API
   slug: open-chroma-tenants-api
 common:
+- group: design
+  href: https://artifacts.apis.io/chroma/rules/chroma-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/chroma-rules.yml
+- group: design
+  href: https://artifacts.apis.io/chroma/rules/chroma-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/chroma-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/chroma/json-ld/chroma-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/chroma-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/chroma/vocabulary/chroma-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/chroma-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/chroma/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/chroma/data-model/chroma-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/chroma-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/chroma/cli/chroma-cli.yml
+  title: ''
+  type: CLI
+  url: cli/chroma-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.trychroma.com/security
+- group: design
+  href: https://artifacts.apis.io/chroma/errors/chroma-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/chroma-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/chroma/conformance/chroma-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/chroma-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/chroma/overlays/chroma-authentication-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/chroma-authentication-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/chroma/llms/chroma-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/chroma-llms.txt
+- group: other
+  href: https://artifacts.apis.io/chroma/a2a/chroma-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/chroma-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/chroma/mcp/chroma-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/chroma-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/chroma/well-known/chroma-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/chroma-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/chroma/hosts/chroma-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/chroma-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/chroma/integrations/chroma-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/chroma-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/chroma/vendors/chroma-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/chroma-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/chroma/packages/chroma-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/chroma-packages.yml
+- group: build
+  href: https://artifacts.apis.io/chroma/packages/chroma-packages.yml
+  title: ''
+  type: Packages
+  url: packages/chroma-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.trychroma.com/security
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.trychroma.com/docs/overview/getting-started
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.trychroma.com/reference/overview
 - group: other
   href: https://artifacts.apis.io/chroma/capabilities/chroma-capability-edges.yml
   title: ''
@@ -446,12 +559,99 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/chroma.png
 json_schemas:
+- name: AddAttachedFunctionInputRequest
+  property_count: 1
+  slug: chroma-add-attached-function-input-request
+- name: AddAttachedFunctionInputResponse
+  property_count: 2
+  slug: chroma-add-attached-function-input-response
+- name: AddCollectionRecordsPayload
+  property_count: 5
+  slug: chroma-add-collection-records-payload
+- name: AttachFunctionRequest
+  property_count: 4
+  slug: chroma-attach-function-request
+- name: AttachFunctionResponse
+  property_count: 2
+  slug: chroma-attach-function-response
+- name: ChecklistResponse
+  property_count: 2
+  slug: chroma-checklist-response
 - name: Chroma Collection
   property_count: 5
   slug: chroma-collection
+- name: ConditionalGetResponse
+  property_count: 7
+  slug: chroma-conditional-get-response
+- name: CreateCollectionPayload
+  property_count: 5
+  slug: chroma-create-collection-payload
+- name: CreateDatabasePayload
+  property_count: 1
+  slug: chroma-create-database-payload
+- name: CreateDatabaseResponse
+  property_count: 0
+  slug: chroma-create-database-response
+- name: CreateTenantPayload
+  property_count: 1
+  slug: chroma-create-tenant-payload
+- name: CreateTenantResponse
+  property_count: 0
+  slug: chroma-create-tenant-response
+- name: Database
+  property_count: 3
+  slug: chroma-database
+- name: DeleteDatabaseResponse
+  property_count: 0
+  slug: chroma-delete-database-response
+- name: DetachFunctionRequest
+  property_count: 1
+  slug: chroma-detach-function-request
+- name: ForkCollectionPayload
+  property_count: 1
+  slug: chroma-fork-collection-payload
+- name: ForkCountResponse
+  property_count: 1
+  slug: chroma-fork-count-response
+- name: GetAttachedFunctionResponse
+  property_count: 1
+  slug: chroma-get-attached-function-response
+- name: GetTenantResponse
+  property_count: 2
+  slug: chroma-get-tenant-response
+- name: GetUserIdentityResponse
+  property_count: 3
+  slug: chroma-get-user-identity-response
+- name: HeartbeatResponse
+  property_count: 1
+  slug: chroma-heartbeat-response
+- name: QueryResponse
+  property_count: 7
+  slug: chroma-query-response
 - name: Chroma Record
   property_count: 5
   slug: chroma-record
+- name: SearchResponse
+  property_count: 6
+  slug: chroma-search-response
+- name: UpdateCollectionPayload
+  property_count: 3
+  slug: chroma-update-collection-payload
+- name: UpdateCollectionRecordsPayload
+  property_count: 5
+  slug: chroma-update-collection-records-payload
+- name: UpdateTenantPayload
+  property_count: 1
+  slug: chroma-update-tenant-payload
+- name: UpdateTenantResponse
+  property_count: 0
+  slug: chroma-update-tenant-response
+- name: UpsertCollectionRecordsPayload
+  property_count: 5
+  slug: chroma-upsert-collection-records-payload
+- name: Vec
+  property_count: 0
+  slug: chroma-vec
 jsonld:
 - class_count: 0
   name: Chroma Context
@@ -466,18 +666,18 @@ modified: '2026-05-19'
 name: Chroma
 nav: Providers
 network: true
-overview: 'Chroma publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including System API, Authentication API, Collection API, and 6 more. Tagged areas include Artificial Intelligence, AI-native, Apache 2.0, Cloud, and Embeddings.
+overview: 'Chroma publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including System API, Authentication API, Collection API, and 6 more. Tagged areas include Artificial Intelligence, AI-native, Apache 2.0, Cloud, and Embeddings.
 
 
-  The Chroma catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Chroma catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Chroma''s developer surface includes authentication, documentation, developer portal, pricing, engineering blog, and 30 more developer resources.'
+  Chroma''s developer surface includes CLI, getting-started guide, API reference, authentication, documentation, developer portal, pricing, and 51 more developer resources.'
 plans:
 - name: Chroma Plans Pricing
   plan_count: 9
   slug: chroma-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 2
   name: Chroma Rate Limits
@@ -494,9 +694,21 @@ rules:
     info: 2
     warn: 4
   slug: chroma-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 99
+  extends:
+  - spectral:oas
+  name: Chroma API Rules
+  rule_count: 58
+  severity_counts:
+    error: 36
+    hint: 0
+    info: 5
+    warn: 17
+  slug: chroma-rules
 score:
-  band: strong
-  composite: 60.9
+  band: exemplar
+  composite: 72.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -511,42 +723,44 @@ score:
       mean: 7.06
       score: 72.2
       weight: 0.1
-    base: 52.71
+    base: 64.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.9
+    uncapped: 72.76
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 57.3
+    artifact_dirs: 44
+    catalog_earned: 68.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 57.8
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 11.9
   facets:
-    access_clarity: 80.9
-    contract_governance: 9.8
-    contract_quality: 60.3
-    developer_ergonomics: 46.4
+    access_clarity: 87.2
+    contract_governance: 35.6
+    contract_quality: 67.4
+    developer_ergonomics: 75.0
     discoverability: 66.7
     operational_transparency: 33.3
   previous_composite: 60.9
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
-      callable: 56.3
+      callable: 0.0
       derived: 0
-      marker_coverage: 43.8
-      total: 16
+      marker_coverage: 85.7
+      total: 7
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 29.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 72.2
@@ -568,6 +782,18 @@ security:
   name: Chroma Trust Center
   slug: chroma-trust-center
   summary_line: SOC 2, ISO 27001
+skill_count: 5
+skills:
+- name: chroma-add-and-query-records
+  slug: chroma-add-and-query-records
+- name: chroma-attach-function-with-input
+  slug: chroma-attach-function-with-input
+- name: chroma-collection-create-and-retrieve
+  slug: chroma-collection-create-and-retrieve
+- name: chroma-database-create-and-list
+  slug: chroma-database-create-and-list
+- name: chroma-tenant-create-get-update
+  slug: chroma-tenant-create-get-update
 slug: chroma
 tags:
 - Artificial Intelligence

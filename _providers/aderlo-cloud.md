@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 41.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Customer API for managing domains, DNS, email, databases, and other hosting resources.
@@ -202,6 +204,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/aderlo-cloud-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://aderlo.cloud/.well-known/agent-skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -244,12 +250,12 @@ overview: 'Aderlo Cloud publishes 1 API contract, indexed on the [APIs.io](https
   The Aderlo Cloud catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Aderlo Cloud''s developer surface includes authentication, documentation, support, pricing, and 26 more developer resources.'
+  Aderlo Cloud''s developer surface includes authentication, documentation, support, pricing, and 27 more developer resources.'
 plans:
 - name: Aderlo Cloud Plans Pricing
   plan_count: 4
   slug: aderlo-cloud-plans-pricing
-random_paper: 15
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -269,8 +275,8 @@ scopes:
   slug: aderlo-cloud-scopes
   summary_line: 6 scopes
 score:
-  band: strong
-  composite: 54.3
+  band: developing
+  composite: 54.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -285,22 +291,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.14
+    base: 51.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.31
+    uncapped: 54.11
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 68.2
     catalog_earned_first_party: 12.0
     catalog_gap: 46.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -0.2
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
     contract_quality: 53.0
-    developer_ergonomics: 39.8
+    developer_ergonomics: 38.8
     discoverability: 83.9
     operational_transparency: 28.6
   jurisdiction:
@@ -317,7 +323,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.0
+  previous_composite: 54.3
   provenance:
     conformance: derived
     mcp: derived
@@ -328,12 +334,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/aderlo-cloud/aderlo-cloud-2026-12-08T091119.png
 security:
 - kind: authentication
   name: Aderlo Cloud Authentication

@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'An authenticated Model Context Protocol (MCP) endpoint served from Aera Technology''s own corporate WordPress host. Anonymous discovery works: the site publishes RFC 9728 protected-resource metadata an'
@@ -188,7 +190,7 @@ overview: 'Aera Technology is listed with 1 API on the [APIs.io](https://apis.io
 
 
   Aera Technology''s developer surface includes engineering blog, support, authentication, and 20 more developer resources.'
-random_paper: 4
+random_paper: 26
 scopes:
 - name: Aera Technology Scopes
   scope_count: 1
@@ -205,9 +207,9 @@ score:
       mean: 15.1
       score: 41.8
       weight: 0.15
-    base: 24.24
+    base: 24.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.24
+    uncapped: 28.16
   coverage:
     artifact_dirs: 16
     catalog_earned: 37.0
@@ -220,7 +222,7 @@ score:
     access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 75.0
     operational_transparency: 23.8
   previous_composite: 28.2
@@ -239,8 +241,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

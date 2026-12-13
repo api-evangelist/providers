@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 38.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -87,6 +89,11 @@ apis:
   slug: statorigin-statistics-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/statorigin/capabilities/statorigin-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/statorigin-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/statorigin/mcp/statorigin-hosted-mcp.yml
   title: ''
@@ -227,7 +234,7 @@ overview: 'StatOrigin publishes 1 API contract, indexed on the [APIs.io](https:/
   The StatOrigin catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  StatOrigin''s developer surface includes documentation, support, and 20 more developer resources.'
+  StatOrigin''s developer surface includes documentation, support, and 21 more developer resources.'
 random_paper: 0
 rules:
 - authorship: generated
@@ -253,11 +260,11 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 41.48
+    base: 41.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.12
+    uncapped: 41.06
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 40.3
@@ -268,7 +275,7 @@ score:
     access_clarity: 60.9
     contract_governance: 22.0
     contract_quality: 65.2
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 75.0
     operational_transparency: 0.0
   previous_composite: 41.1
@@ -287,8 +294,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

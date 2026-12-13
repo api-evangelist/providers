@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.3
-  scored_at: '2026-11-28'
+  score: 18.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -207,8 +209,13 @@ apis:
   description: The Watchlist API from 13FLOW — 2 operation(s) for watchlist.
   name: 13FLOW Watchlist API
   slug: 13flow-eu-watchlist-api
-artifact_total: 34
+artifact_total: 33
 common:
+- group: other
+  href: https://artifacts.apis.io/13flow-eu/capabilities/13flow-eu-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/13flow-eu-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/13flow-eu/agentic-access/13flow-eu-agentic-access.yml
   title: ''
@@ -281,12 +288,12 @@ overview: '13FLOW publishes 1 API contract, indexed on the [APIs.io](https://api
   The 13FLOW catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  13FLOW''s developer surface includes sandbox, API reference, and 11 more developer resources.'
+  13FLOW''s developer surface includes sandbox, API reference, and 12 more developer resources.'
 plans:
 - name: 13FLOW Plans Pricing
   plan_count: 0
   slug: 13flow-eu-plans-pricing
-random_paper: 23
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: 13FLOW Rate Limits
@@ -304,21 +311,16 @@ rules:
     info: 1
     warn: 1
   slug: 13flow-eu-rules
-scopes:
-- name: 13FLOW Scopes
-  scope_count: 0
-  slug: 13flow-eu-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 30.3
+  composite: 28.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.35
+      contribution: -0.03
       facet: regulatory
       mean: 20.6
-      score: 29.6
+      score: 20.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -326,22 +328,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 29.69
+    base: 29.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.34
+    uncapped: 28.9
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 42.5
     catalog_earned_first_party: 8.0
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.4
   facets:
     access_clarity: 12.8
     contract_governance: 18.2
     contract_quality: 44.6
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 53.6
     operational_transparency: 42.9
   needs_work:
@@ -365,13 +367,14 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 29.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 20.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/13flow-eu/13flow-eu-2026-12-08T090417.png
 security:
 - kind: authentication
   name: 13FLOW Authentication

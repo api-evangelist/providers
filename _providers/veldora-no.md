@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-28'
+  score: 37.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -101,8 +103,13 @@ apis:
   description: The Tenders API from veldora-no — 2 operation(s) for tenders.
   name: veldora-no Tenders API
   slug: veldora-no-tenders-api
-artifact_total: 19
+artifact_total: 18
 common:
+- group: other
+  href: https://artifacts.apis.io/veldora-no/capabilities/veldora-no-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/veldora-no-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/veldora-no/agentic-access/veldora-no-agentic-access.yml
   title: ''
@@ -277,12 +284,12 @@ overview: 'veldora-no publishes 1 API contract, indexed on the [APIs.io](https:/
   The veldora-no catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  veldora-no''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, pricing, and 25 more developer resources.'
+  veldora-no''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, pricing, and 26 more developer resources.'
 plans:
 - name: veldora-no Plans Pricing
   plan_count: 0
   slug: veldora-no-plans-pricing
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 1
   name: veldora-no Rate Limits
@@ -300,21 +307,16 @@ rules:
     info: 1
     warn: 2
   slug: veldora-no-rules
-scopes:
-- name: veldora-no Scopes
-  scope_count: 0
-  slug: veldora-no-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 49.3
+  composite: 48.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 0.04
       facet: regulatory
       mean: 13.3
-      score: 22.7
+      score: 13.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -322,22 +324,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.62
+    base: 48.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.33
+    uncapped: 48.1
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 55.8
     catalog_earned_first_party: 8.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.2
   facets:
     access_clarity: 17.0
     contract_governance: 35.6
     contract_quality: 56.1
-    developer_ergonomics: 70.8
+    developer_ergonomics: 71.5
     discoverability: 75.0
     operational_transparency: 40.5
   jurisdiction:
@@ -370,9 +372,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 13.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -175,7 +175,7 @@ overview: 'ADR Courses publishes 1 API contract, indexed on the [APIs.io](https:
 
 
   ADR Courses'' developer surface includes authentication, support, documentation, and 23 more developer resources.'
-random_paper: 21
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -189,6 +189,7 @@ rules:
     info: 1
     warn: 1
   slug: adrcourses-co-uk-rules
+screenshot: https://apis.io/screenshots/adrcourses-co-uk/adrcourses-co-uk-2026-12-08T091226.png
 security:
 - kind: authentication
   name: ADR Courses Authentication

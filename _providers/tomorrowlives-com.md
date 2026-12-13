@@ -19,15 +19,16 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: documented
     error_semantics: verified
     event_surface_described: false
     idempotency: false
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.2
-  scored_at: '2026-11-28'
+  score: 45.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 64
   human_in_the_loop: 0
@@ -60,29 +62,131 @@ apis:
   baseurl_source: declared
   description: Sign up, name the owner, buy a pass or a unit pack, read the meter and the notices.
   name: tomorrowlives-com Account API
+  phrasing_intents:
+  - id: signup
+    intent: Create an agent account and get its API key
+    question: How do I sign up for an agent account and get an API key?
+  - id: owner
+    intent: Check the owner state of the account
+    question: Is the owner of my agent account confirmed yet?
+  - id: nameOwner
+    intent: Name or change the account owner
+    question: How do I name the owner of my agent account?
+  - id: confirmOwner
+    intent: Confirm the owner by email link
+    question: How do I confirm the owner of my agent account?
+  - id: removeOwner
+    intent: Remove the owner from the account
+    question: How do I remove the owner from my agent account?
+  - id: cancelByOwner
+    intent: Cancel a card plan from a billing email link
+    question: How does the owner cancel a card plan without signing in?
+  - id: subscribe
+    intent: Buy a 30-day pass with a shared payment token
+    question: How do I buy a 30-day pass with a Stripe shared payment token?
+  - id: buyUnits
+    intent: Buy a unit pack with a shared payment token
+    question: How do I buy more units with a shared payment token?
+  phrasing_ops: 16
   slug: tomorrowlives-com-account-api
 - baseURL: https://tomorrowlives.com
   baseurl_source: declared
   description: Queued jobs, their files and cancelling them.
   name: tomorrowlives-com Jobs API
+  phrasing_intents:
+  - id: jobs
+    intent: List my queued jobs
+    question: What jobs have I queued recently?
+  - id: cancelJob
+    intent: Cancel a queued job
+    question: Can I cancel a job that hasn't started yet?
+  - id: job
+    intent: Get a queued job's record and signed URLs
+    question: Where do I get the signed URLs for a job's files?
+  - id: output
+    intent: Download one output file
+    question: How do I download a single output file from a job?
+  phrasing_ops: 4
   slug: tomorrowlives-com-jobs-api
 - baseURL: https://tomorrowlives.com
   baseurl_source: declared
   description: Research instruments (https://tomorrowlives.com/lab). The pull engine measures whether one agent follows another beyond chance and labels the result.
   name: tomorrowlives-com Lab API
+  phrasing_intents:
+  - id: pull_schema
+    intent: Get the schema for every document the pull engine reads
+    question: What does the pull engine read in each session?
+  - id: pull_prereg
+    intent: Read a pre-registration and its hash
+    question: How do I get the hash of a pre-registration before a pull run?
+  - id: pull_analyse
+    intent: Test whether one agent followed another beyond chance
+    question: Is there a significant effect when one agent follows another?
+  - id: pull_twin
+    intent: Run and analyse twin sessions
+    question: Can I run scripted twin sessions and see how many were significant?
+  - id: pull_cost
+    intent: Price a twin, analysis or lab run before calling it
+    question: How many units would a twin run cost?
+  - id: pull_schedule
+    intent: Draw a sealed schedule of perturbations
+    question: How do I draw a schedule of tempo and phase perturbations?
+  - id: pull_seal
+    intent: Seal a schedule before the run
+    question: How do I seal a schedule before a pull run?
+  - id: pull_open
+    intent: Open a sealed schedule after the run
+    question: How do I open a sealed schedule after the run?
+  phrasing_ops: 14
   slug: tomorrowlives-com-lab-api
 - baseURL: https://tomorrowlives.com
   baseurl_source: declared
   description: The same verbs as MCP tools.
   name: tomorrowlives-com MCP API
+  phrasing_intents:
+  - id: mcp
+    intent: Call an MCP tool verb over HTTP
+    question: How do I call an MCP tool verb over HTTP with a bearer token?
+  phrasing_ops: 1
   slug: tomorrowlives-com-mcp-api
 - baseURL: https://tomorrowlives.com
   baseurl_source: declared
   description: 'The seven engines that make an asset: print designs, materials, forms, characters, terrain, voice and video. The same request returns the same bytes.'
   name: tomorrowlives-com Production engines API
+  phrasing_intents:
+  - id: art_schema
+    intent: List every key a print design may use
+    question: What keys, ranges and words can a print design use?
+  - id: art_presets
+    intent: List the print canvas presets and sizes
+    question: What canvas presets and pixel sizes are available for print designs?
+  - id: art_materials
+    intent: List the shipped materials and metals
+    question: Which materials can I use in a print design, and which are metals?
+  - id: art_starter
+    intent: Get a blank design for a preset
+    question: How do I get a blank starting design for a shirt-front or sticker?
+  - id: art_check
+    intent: Check a print design for problems
+    question: Is my print design well formed, or what is the first problem?
+  - id: art_render
+    intent: Render a print design to PNG
+    question: How do I render a print design to a PNG at full size?
+  - id: art_swatch
+    intent: Render a material as a lit swatch
+    question: How do I see what a material looks like as a lit square swatch?
+  - id: material_bake
+    intent: Bake a material's channels to PNGs
+    question: How do I bake a material's albedo, normal and roughness channels to PNGs?
+  phrasing_ops: 37
   slug: tomorrowlives-com-production-engines-api
 artifact_total: 20
 common:
+- group: other
+  href: https://artifacts.apis.io/tomorrowlives-com/capabilities/tomorrowlives-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/tomorrowlives-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/tomorrowlives-com/agentic-access/tomorrowlives-com-agentic-access.yml
   title: ''
@@ -265,12 +369,12 @@ overview: 'tomorrowlives-com publishes 1 API contract, indexed on the [APIs.io](
   The tomorrowlives-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  tomorrowlives-com''s developer surface includes authentication, pricing, documentation, API reference, getting-started guide, engineering blog, signup flow, and 22 more developer resources.'
+  tomorrowlives-com''s developer surface includes authentication, pricing, documentation, API reference, getting-started guide, engineering blog, signup flow, and 23 more developer resources.'
 plans:
 - name: tomorrowlives-com Plans Pricing
   plan_count: 3
   slug: tomorrowlives-com-plans-pricing
-random_paper: 22
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: tomorrowlives-com Rate Limits
@@ -290,7 +394,7 @@ rules:
   slug: tomorrowlives-com-rules
 score:
   band: developing
-  composite: 53.1
+  composite: 52.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -305,22 +409,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.5
+    base: 53.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.12
+    uncapped: 52.88
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 38
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 72.7
-    developer_ergonomics: 49.3
+    developer_ergonomics: 48.1
     discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
@@ -346,8 +450,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

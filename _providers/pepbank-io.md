@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.5
-  scored_at: '2026-11-28'
+  score: 48.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -94,8 +96,13 @@ apis:
   description: Change feed and query replay.
   name: PepBank Sync API
   slug: pepbank-io-sync-api
-artifact_total: 32
+artifact_total: 31
 common:
+- group: other
+  href: https://artifacts.apis.io/pepbank-io/capabilities/pepbank-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/pepbank-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/pepbank-io/agentic-access/pepbank-io-agentic-access.yml
   title: ''
@@ -240,6 +247,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/pepbank-io-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/pepbank/peptide-research-mcp
 created: '2026-11-06'
 description: PepBank is a free peptide guide and research database that aggregates peptide data from scientific studies, provides searchable entries, links to original research, and offers tools for comparing peptides, asking questions, and exploring methods. It aims to make peptide information accessible to researchers, educators, and enthusiasts worldwide.
 image: https://pepbank.io/opengraph-image
@@ -303,12 +314,12 @@ overview: 'PepBank publishes 1 API contract, indexed on the [APIs.io](https://ap
   The PepBank catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  PepBank''s developer surface includes changelog, API reference, documentation, getting-started guide, pricing, support, and 25 more developer resources.'
+  PepBank''s developer surface includes changelog, API reference, documentation, getting-started guide, pricing, support, and 27 more developer resources.'
 plans:
 - name: PepBank Plans Pricing
   plan_count: 0
   slug: pepbank-io-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: PepBank Rate Limits
@@ -326,21 +337,16 @@ rules:
     info: 2
     warn: 7
   slug: pepbank-io-rules
-scopes:
-- name: PepBank Scopes
-  scope_count: 0
-  slug: pepbank-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 49.4
+  composite: 47.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: -0.36
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 12.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -348,22 +354,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.02
+    base: 48.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.42
+    uncapped: 47.75
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 72.9
-    developer_ergonomics: 39.8
+    developer_ergonomics: 38.8
     discoverability: 75.0
     operational_transparency: 19.0
   needs_work:
@@ -388,9 +394,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 12.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -13,36 +13,39 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    cli: na
+    consent_identity: signal
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    onboarding_descriptor: false
+    onboarding_descriptor: true
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
-    unattended_agent_grants: na
-    well_known_catalog: false
+    unattended_agent_grants: served
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-28'
+  score: 55.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1446
   human_in_the_loop: 33
@@ -271,19 +274,9 @@ apis:
   slug: engineering-platform-asn-intelligence-api
 - baseURL: https://api.cloudflare.com/client/v4
   baseurl_source: declared
-  description: The Audit Logs API from APIs.io Engineering Platform — 4 operation(s) for audit logs.
-  name: APIs.io Engineering Platform Audit Logs API
-  slug: engineering-platform-audit-logs-api
-- baseURL: https://api.cloudflare.com/client/v4
-  baseurl_source: declared
   description: The AWS Identity And Access Management API from APIs.io Engineering Platform — 158 operation(s) for aws identity and access management.
   name: APIs.io Engineering Platform AWS Identity And Access Management API
   slug: engineering-platform-aws-identity-and-access-management-api
-- baseURL: https://api.cloudflare.com/client/v4
-  baseurl_source: declared
-  description: Monitor charges and usage from Actions and Packages.
-  name: APIs.io Engineering Platform Billing API
-  slug: engineering-platform-billing-api
 - baseURL: https://api.cloudflare.com/client/v4
   baseurl_source: declared
   description: The Botnet Threat Feed API from APIs.io Engineering Platform — 4 operation(s) for botnet threat feed.
@@ -541,11 +534,6 @@ apis:
   slug: engineering-platform-enterprise-admin-api
 - baseURL: https://api.cloudflare.com/client/v4
   baseurl_source: declared
-  description: The **Environments** endpoints enable you to manage your Postman [environments](https://learning.postman.com/docs/sending-requests/managing-environments/).
-  name: APIs.io Engineering Platform Environments API
-  slug: engineering-platform-environments-api
-- baseURL: https://api.cloudflare.com/client/v4
-  baseurl_source: declared
   description: The Event Source Mappings API from APIs.io Engineering Platform — 2 operation(s) for event source mappings.
   name: APIs.io Engineering Platform Event Source Mappings API
   slug: engineering-platform-event-source-mappings-api
@@ -569,11 +557,6 @@ apis:
   description: Raw Git functionality.
   name: APIs.io Engineering Platform Git API
   slug: engineering-platform-git-api
-- baseURL: https://api.cloudflare.com/client/v4
-  baseurl_source: declared
-  description: The GitHub V3 REST API API from APIs.io Engineering Platform — 0 operation(s) for github v3 rest api.
-  name: APIs.io Engineering Platform GitHub V3 REST API
-  slug: engineering-platform-github-v3-rest-api-api
 - baseURL: https://api.cloudflare.com/client/v4
   baseurl_source: declared
   description: View gitignore templates
@@ -1081,11 +1064,6 @@ apis:
   slug: engineering-platform-schema-api
 - baseURL: https://api.cloudflare.com/client/v4
   baseurl_source: declared
-  description: Provisioning of GitHub organization membership for SCIM-enabled providers.
-  name: APIs.io Engineering Platform SCIM API
-  slug: engineering-platform-scim-api
-- baseURL: https://api.cloudflare.com/client/v4
-  baseurl_source: declared
   description: The Sdktypes API from APIs.io Engineering Platform — 2 operation(s) for sdktypes.
   name: APIs.io Engineering Platform Sdktypes API
   slug: engineering-platform-sdktypes-api
@@ -1176,11 +1154,6 @@ apis:
   slug: engineering-platform-stream-webhook-api
 - baseURL: https://api.cloudflare.com/client/v4
   baseurl_source: declared
-  description: The Tags API from APIs.io Engineering Platform — 5 operation(s) for tags.
-  name: APIs.io Engineering Platform Tags API
-  slug: engineering-platform-tags-api
-- baseURL: https://api.cloudflare.com/client/v4
-  baseurl_source: declared
   description: Interact with GitHub Teams.
   name: APIs.io Engineering Platform Teams API
   slug: engineering-platform-teams-api
@@ -1209,11 +1182,6 @@ apis:
   description: The URL Scanner API from APIs.io Engineering Platform — 4 operation(s) for url scanner.
   name: APIs.io Engineering Platform URL Scanner API
   slug: engineering-platform-url-scanner-api
-- baseURL: https://api.cloudflare.com/client/v4
-  baseurl_source: declared
-  description: The User API from APIs.io Engineering Platform — 2 operation(s) for user.
-  name: APIs.io Engineering Platform User API
-  slug: engineering-platform-user-api
 - baseURL: https://api.cloudflare.com/client/v4
   baseurl_source: declared
   description: The User API Tokens API from APIs.io Engineering Platform — 4 operation(s) for user api tokens.
@@ -1544,51 +1512,6 @@ apis:
   description: The Zones API from APIs.io Engineering Platform — 1 operation(s) for zones.
   name: APIs.io Engineering Platform Zones API
   slug: engineering-platform-zones-api
-- baseURL: https://rds.amazonaws.com
-  baseurl_source: declared
-  description: The API Keys API from APIs.io Engineering Platform — 2 operation(s) for api keys.
-  name: APIs.io Engineering Platform API Keys API
-  slug: engineering-platform-api-keys-api
-- baseURL: https://rds.amazonaws.com
-  baseurl_source: declared
-  description: The Domain Names API from APIs.io Engineering Platform — 4 operation(s) for domain names.
-  name: APIs.io Engineering Platform Domain Names API
-  slug: engineering-platform-domain-names-api
-- baseURL: https://rds.amazonaws.com
-  baseurl_source: declared
-  description: The News Category API from APIs.io Engineering Platform — 1 operation(s) for news category.
-  name: APIs.io Engineering Platform News Category API
-  slug: engineering-platform-news-category-api
-- baseURL: https://rds.amazonaws.com
-  baseurl_source: declared
-  description: The News Search API from APIs.io Engineering Platform — 1 operation(s) for news search.
-  name: APIs.io Engineering Platform News Search API
-  slug: engineering-platform-news-search-api
-- baseURL: https://rds.amazonaws.com
-  baseurl_source: declared
-  description: The Notification Web Hooks API from APIs.io Engineering Platform — 2 operation(s) for notification web hooks.
-  name: APIs.io Engineering Platform Notification Web Hooks API
-  slug: engineering-platform-notification-web-hooks-api
-- baseURL: https://rds.amazonaws.com
-  baseurl_source: declared
-  description: The REST APIs API from APIs.io Engineering Platform — 30 operation(s) for rest apis.
-  name: APIs.io Engineering Platform REST APIs API
-  slug: engineering-platform-rest-apis-api
-- baseURL: https://rds.amazonaws.com
-  baseurl_source: declared
-  description: The Usage Plans API from APIs.io Engineering Platform — 6 operation(s) for usage plans.
-  name: APIs.io Engineering Platform Usage Plans API
-  slug: engineering-platform-usage-plans-api
-- baseURL: https://rds.amazonaws.com
-  baseurl_source: declared
-  description: The Video Search API from APIs.io Engineering Platform — 1 operation(s) for video search.
-  name: APIs.io Engineering Platform Video Search API
-  slug: engineering-platform-video-search-api
-- baseURL: https://rds.amazonaws.com
-  baseurl_source: declared
-  description: The Web Search API from APIs.io Engineering Platform — 1 operation(s) for web search.
-  name: APIs.io Engineering Platform Web Search API
-  slug: engineering-platform-web-search-api
 - baseURL: https://online.visualstudio.com
   baseurl_source: declared
   description: The Agents API from APIs.io Engineering Platform, for agents.
@@ -1664,7 +1587,91 @@ apis:
   description: The Warmup API from APIs.io Engineering Platform, for warmup.
   name: APIs.io Engineering Platform Warmup API
   slug: engineering-platform-warmup-api
-artifact_total: 6832
+- baseURL: https://rds.amazonaws.com
+  baseurl_source: declared
+  description: The API Keys API from APIs.io Engineering Platform — 2 operation(s) for api keys.
+  name: APIs.io Engineering Platform API Keys API
+  slug: engineering-platform-api-keys-api
+- baseURL: https://rds.amazonaws.com
+  baseurl_source: declared
+  description: The Audit Logs API from APIs.io Engineering Platform — 4 operation(s) for audit logs.
+  name: APIs.io Engineering Platform Audit Logs API
+  slug: engineering-platform-audit-logs-api
+- baseURL: https://rds.amazonaws.com
+  baseurl_source: declared
+  description: The Billing API from APIs.io Engineering Platform — 9 operation(s) for billing.
+  name: APIs.io Engineering Platform Billing API
+  slug: engineering-platform-billing-api
+- baseURL: https://rds.amazonaws.com
+  baseurl_source: declared
+  description: The Domain Names API from APIs.io Engineering Platform — 4 operation(s) for domain names.
+  name: APIs.io Engineering Platform Domain Names API
+  slug: engineering-platform-domain-names-api
+- baseURL: https://api.getpostman.com
+  baseurl_source: declared
+  description: The Environments API from APIs.io Engineering Platform — 25 operation(s) for environments.
+  name: APIs.io Engineering Platform Environments API
+  slug: engineering-platform-environments-api
+- baseURL: https://api.cognitive.microsoft.com/bing/v7.0
+  baseurl_source: declared
+  description: The News Category API from APIs.io Engineering Platform — 1 operation(s) for news category.
+  name: APIs.io Engineering Platform News Category API
+  slug: engineering-platform-news-category-api
+- baseURL: https://api.cognitive.microsoft.com/bing/v7.0
+  baseurl_source: declared
+  description: The News Search API from APIs.io Engineering Platform — 1 operation(s) for news search.
+  name: APIs.io Engineering Platform News Search API
+  slug: engineering-platform-news-search-api
+- baseURL: https://rds.amazonaws.com
+  baseurl_source: declared
+  description: The Notification Web Hooks API from APIs.io Engineering Platform — 2 operation(s) for notification web hooks.
+  name: APIs.io Engineering Platform Notification Web Hooks API
+  slug: engineering-platform-notification-web-hooks-api
+- baseURL: https://rds.amazonaws.com
+  baseurl_source: declared
+  description: The REST APIs API from APIs.io Engineering Platform — 30 operation(s) for rest apis.
+  name: APIs.io Engineering Platform REST APIs API
+  slug: engineering-platform-rest-apis-api
+- baseURL: https://rds.amazonaws.com
+  baseurl_source: declared
+  description: Provisioning of GitHub organization membership for SCIM-enabled providers.
+  name: APIs.io Engineering Platform SCIM API
+  slug: engineering-platform-scim-api
+- baseURL: https://rds.amazonaws.com
+  baseurl_source: declared
+  description: The Tags API from APIs.io Engineering Platform — 5 operation(s) for tags.
+  name: APIs.io Engineering Platform Tags API
+  slug: engineering-platform-tags-api
+- baseURL: https://rds.amazonaws.com
+  baseurl_source: declared
+  description: The Usage Plans API from APIs.io Engineering Platform — 6 operation(s) for usage plans.
+  name: APIs.io Engineering Platform Usage Plans API
+  slug: engineering-platform-usage-plans-api
+- baseURL: https://rds.amazonaws.com
+  baseurl_source: declared
+  description: The User API from APIs.io Engineering Platform — 2 operation(s) for user.
+  name: APIs.io Engineering Platform User API
+  slug: engineering-platform-user-api
+- baseURL: https://api.cognitive.microsoft.com/bing/v7.0
+  baseurl_source: declared
+  description: The Video Search API from APIs.io Engineering Platform — 1 operation(s) for video search.
+  name: APIs.io Engineering Platform Video Search API
+  slug: engineering-platform-video-search-api
+- baseURL: https://api.cognitive.microsoft.com/bing/v7.0
+  baseurl_source: declared
+  description: The Web Search API from APIs.io Engineering Platform — 1 operation(s) for web search.
+  name: APIs.io Engineering Platform Web Search API
+  slug: engineering-platform-web-search-api
+- baseURL: https://rds.amazonaws.com
+  baseurl_source: declared
+  description: The GitHub V3 REST API API from APIs.io Engineering Platform, for github v3 rest api.
+  name: APIs.io Engineering Platform GitHub V3 REST API
+  slug: engineering-platform-github-v3-rest-api-api
+artifact_total: 7079
+asyncapis:
+- description: ''
+  name: Engineering Platform Webhooks
+  slug: engineering-platform-webhooks
 collections:
 - collection_type: open
   name: APIs.io Engineering Platform Amazon API Gateway 2014 11 13 API
@@ -3071,6 +3078,163 @@ collections:
   name: APIs.io Engineering Platform Amazon API Gateway 2014 11 13 Zones API
   slug: open-engineering-platform-zones-api
 common:
+- group: design
+  href: https://artifacts.apis.io/engineering-platform/conventions/engineering-platform-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/engineering-platform-conventions.yml
+- group: operate
+  href: https://artifacts.apis.io/engineering-platform/lifecycle/engineering-platform-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/engineering-platform-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/engineering-platform/lifecycle/engineering-platform-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/engineering-platform-lifecycle.yml
+- group: agent
+  href: https://artifacts.apis.io/engineering-platform/llms/engineering-platform-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/engineering-platform-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/engineering-platform/well-known/engineering-platform-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/engineering-platform-security.txt
+- group: auth
+  href: https://artifacts.apis.io/engineering-platform/well-known/engineering-platform-examples-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/engineering-platform-examples-security.txt
+- group: agent
+  href: https://artifacts.apis.io/engineering-platform/well-known/engineering-platform-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/engineering-platform-well-known.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://apis.io/terms/
+- group: operate
+  title: ''
+  type: Support
+  url: https://apis.io/support/
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://apis.io/playground/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://apis.io/privacy/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://apis.io/plans/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://apis.io/changelog/
+- group: company
+  title: ''
+  type: Blog
+  url: https://apis.io/blog/
+- group: start
+  title: ''
+  type: Login
+  url: https://apis.io/api/v1/auth/login
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://apis.io/llms.txt
+- group: design
+  href: https://artifacts.apis.io/engineering-platform/rules/engineering-platform-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/engineering-platform-rules.yml
+- group: design
+  href: https://artifacts.apis.io/engineering-platform/rules/engineering-platform-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/engineering-platform-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/engineering-platform/json-ld/engineering-platform-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/engineering-platform-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/engineering-platform/vocabulary/engineering-platform-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/engineering-platform-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/engineering-platform/vocabulary/apis-io-engineering-platform-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/apis-io-engineering-platform-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/engineering-platform/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/engineering-platform/asyncapi/engineering-platform-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/engineering-platform-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/engineering-platform/data-model/engineering-platform-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/engineering-platform-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://apis.io/security/
+- group: auth
+  title: ''
+  type: Security
+  url: https://apis.io/developer/security
+- group: design
+  href: https://artifacts.apis.io/engineering-platform/errors/engineering-platform-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/engineering-platform-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/engineering-platform/conformance/engineering-platform-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/engineering-platform-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/engineering-platform/hosts/engineering-platform-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/engineering-platform-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/engineering-platform/vendors/engineering-platform-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/engineering-platform-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.cloudflare.com/agent-setup/llms.txt
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.cloudflare.com/
+- group: auth
+  href: https://artifacts.apis.io/engineering-platform/security/engineering-platform-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/engineering-platform-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/engineering-platform/security/engineering-platform-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/engineering-platform-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/engineering-platform/plans/engineering-platform-plans-pricing.yml
   title: ''
@@ -3096,6 +3260,10 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/engineering-platform-agentic-access.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://apis.io/
 - group: auth
   href: https://artifacts.apis.io/engineering-platform/security/engineering-platform-domain-security.yml
   title: ''
@@ -3118,8 +3286,16 @@ common:
   title: ''
   type: Portal
   url: https://developer.apis.io/
+coverage:
+  checked: '2026-12-09'
+  detail: API reference page is a JavaScript‑rendered SPA with no machine‑readable spec.
+  evidence:
+  - status: 200
+    url: https://apis.io/developer/api
+  reason: js-rendered-docs
+  state: unreadable
 created: '2024-09-06'
-description: This is an index of all of the infrastructure and services used to operate the engineering side of APIs.io, providing a single manifest of all the 3rd-party suppliers we depend on for digital resources and capabilities.The goal of this engineering platform definition is to define the platform in a way that can be federated and distributed as part of API operations, helping educate teams where they can access platform resources.
+description: APIs.io Engineering Platform is a comprehensive catalog of the infrastructure, services, and third‑party suppliers that power the engineering side of the APIs.io ecosystem. It defines the platform in a federated, distributable format to support API operations, enabling teams to discover, access, and manage platform resources such as databases, storage, CI/CD tools, monitoring, and security services across cloud providers and SaaS offerings.
 examples:
 - key_count: 6
   name: Apis Io Engineering Platform Account Request Tracer Request Trace Example
@@ -21227,27 +21403,746 @@ json_schemas:
 - name: zones_zone_settings_response_collection
   property_count: 1
   slug: apis-io-engineering-platform-zones-zone-settings-response-collection
+- name: access_access-requests_components-schemas-response_collection
+  property_count: 4
+  slug: engineering-platform-access-access-requests-components-schemas-response-collection
+- name: access_app-policies_components-schemas-response_collection
+  property_count: 5
+  slug: engineering-platform-access-app-policies-components-schemas-response-collection
+- name: access_app-policies_components-schemas-single_response
+  property_count: 4
+  slug: engineering-platform-access-app-policies-components-schemas-single-response
+- name: access_app_policy_request
+  property_count: 12
+  slug: engineering-platform-access-app-policy-request
+- name: access_app_request
+  property_count: 0
+  slug: engineering-platform-access-app-request
+- name: access_app_response
+  property_count: 0
+  slug: engineering-platform-access-app-response
+- name: access_apps_components-schemas-response_collection
+  property_count: 5
+  slug: engineering-platform-access-apps-components-schemas-response-collection
+- name: access_apps_components-schemas-single_response
+  property_count: 4
+  slug: engineering-platform-access-apps-components-schemas-single-response
+- name: access_associated_hostnames
+  property_count: 0
+  slug: engineering-platform-access-associated-hostnames
+- name: access_bookmarks_components-schemas-response_collection
+  property_count: 5
+  slug: engineering-platform-access-bookmarks-components-schemas-response-collection
+- name: access_bookmarks_components-schemas-single_response
+  property_count: 4
+  slug: engineering-platform-access-bookmarks-components-schemas-single-response
+- name: access_ca_components-schemas-response_collection
+  property_count: 5
+  slug: engineering-platform-access-ca-components-schemas-response-collection
+- name: access_ca_components-schemas-single_response
+  property_count: 4
+  slug: engineering-platform-access-ca-components-schemas-single-response
+- name: access_certificates_components-schemas-response_collection
+  property_count: 5
+  slug: engineering-platform-access-certificates-components-schemas-response-collection
+- name: access_certificates_components-schemas-single_response
+  property_count: 4
+  slug: engineering-platform-access-certificates-components-schemas-single-response
+- name: access_components-schemas-id_response
+  property_count: 4
+  slug: engineering-platform-access-components-schemas-id-response
+- name: access_components-schemas-response_collection
+  property_count: 5
+  slug: engineering-platform-access-components-schemas-response-collection
+- name: access_components-schemas-single_response
+  property_count: 4
+  slug: engineering-platform-access-components-schemas-single-response
+- name: access_create_response
+  property_count: 4
+  slug: engineering-platform-access-create-response
+- name: access_custom_page
+  property_count: 7
+  slug: engineering-platform-access-custom-page
+- name: access_custom-pages_components-schemas-response_collection
+  property_count: 5
+  slug: engineering-platform-access-custom-pages-components-schemas-response-collection
+- name: access_custom-pages_components-schemas-single_response
+  property_count: 4
+  slug: engineering-platform-access-custom-pages-components-schemas-single-response
+- name: access_duration
+  property_count: 0
+  slug: engineering-platform-access-duration
+- name: access_exclude
+  property_count: 0
+  slug: engineering-platform-access-exclude
+- name: access_groups_components-schemas-single_response
+  property_count: 4
+  slug: engineering-platform-access-groups-components-schemas-single-response
+- name: access_id_response
+  property_count: 4
+  slug: engineering-platform-access-id-response
+- name: access_identity-providers
+  property_count: 0
+  slug: engineering-platform-access-identity-providers
+- name: access_include
+  property_count: 0
+  slug: engineering-platform-access-include
+- name: access_key_rotation_interval_days
+  property_count: 0
+  slug: engineering-platform-access-key-rotation-interval-days
+- name: access_keys_components-schemas-single_response
+  property_count: 4
+  slug: engineering-platform-access-keys-components-schemas-single-response
+- name: access_name_response
+  property_count: 4
+  slug: engineering-platform-access-name-response
+- name: access_policy_check_response
+  property_count: 4
+  slug: engineering-platform-access-policy-check-response
+- name: access_policy_init_resp
+  property_count: 2
+  slug: engineering-platform-access-policy-init-resp
+- name: access_policy_req
+  property_count: 11
+  slug: engineering-platform-access-policy-req
+- name: access_policy_resp
+  property_count: 14
+  slug: engineering-platform-access-policy-resp
+- name: access_policy_update_resp
+  property_count: 9
+  slug: engineering-platform-access-policy-update-resp
+- name: access_policy_users_resp
+  property_count: 0
+  slug: engineering-platform-access-policy-users-resp
+- name: access_require
+  property_count: 0
+  slug: engineering-platform-access-require
+- name: access_response_collection_hostnames
+  property_count: 5
+  slug: engineering-platform-access-response-collection-hostnames
+- name: access_response_collection
+  property_count: 5
+  slug: engineering-platform-access-response-collection
+- name: access_reusable-policies_components-schemas-id_response
+  property_count: 4
+  slug: engineering-platform-access-reusable-policies-components-schemas-id-response
+- name: access_reusable-policies_components-schemas-response_collection
+  property_count: 5
+  slug: engineering-platform-access-reusable-policies-components-schemas-response-collection
+- name: access_reusable-policies_components-schemas-single_response
+  property_count: 4
+  slug: engineering-platform-access-reusable-policies-components-schemas-single-response
+- name: access_schemas-id_response
+  property_count: 4
+  slug: engineering-platform-access-schemas-id-response
+- name: access_schemas-name
+  property_count: 0
+  slug: engineering-platform-access-schemas-name
+- name: access_schemas-response_collection
+  property_count: 5
+  slug: engineering-platform-access-schemas-response-collection
+- name: access_schemas-single_response
+  property_count: 4
+  slug: engineering-platform-access-schemas-single-response
+- name: Hostname Settings
+  property_count: 3
+  slug: engineering-platform-access-settings
+- name: access_single_response_without_html
+  property_count: 4
+  slug: engineering-platform-access-single-response-without-html
+- name: access_tag_without_app_count
+  property_count: 3
+  slug: engineering-platform-access-tag-without-app-count
+- name: access_tags_components-schemas-name
+  property_count: 0
+  slug: engineering-platform-access-tags-components-schemas-name
+- name: access_tags_components-schemas-response_collection
+  property_count: 5
+  slug: engineering-platform-access-tags-components-schemas-response-collection
+- name: access_tags_components-schemas-single_response
+  property_count: 4
+  slug: engineering-platform-access-tags-components-schemas-single-response
+- name: Account
+  property_count: 4
+  slug: engineering-platform-account
+- name: addressing_api-response-single
+  property_count: 3
+  slug: engineering-platform-addressing-api-response-single
+- name: addressing_ips_jdcloud
+  property_count: 4
+  slug: engineering-platform-addressing-ips-jdcloud
+- name: addressing_ips
+  property_count: 3
+  slug: engineering-platform-addressing-ips
+- name: ApiKeyIds
+  property_count: 2
+  slug: engineering-platform-api-key-ids
+- name: App Permissions
+  property_count: 45
+  slug: engineering-platform-app-permissions
+- name: bill-subs-api_account_subscription_response_collection
+  property_count: 5
+  slug: engineering-platform-bill-subs-api-account-subscription-response-collection
+- name: bill-subs-api_account_subscription_response_single
+  property_count: 4
+  slug: engineering-platform-bill-subs-api-account-subscription-response-single
+- name: bill-subs-api_api-response-single
+  property_count: 4
+  slug: engineering-platform-bill-subs-api-api-response-single
+- name: bill-subs-api_billing_response_single
+  property_count: 4
+  slug: engineering-platform-bill-subs-api-billing-response-single
+- name: bill-subs-api_schemas-identifier
+  property_count: 0
+  slug: engineering-platform-bill-subs-api-schemas-identifier
+- name: bill-subs-api_subscription-v2
+  property_count: 11
+  slug: engineering-platform-bill-subs-api-subscription-v2
+- name: calls_app_editable_fields
+  property_count: 1
+  slug: engineering-platform-calls-app-editable-fields
+- name: calls_app_response_collection
+  property_count: 4
+  slug: engineering-platform-calls-app-response-collection
+- name: calls_app_response_single
+  property_count: 4
+  slug: engineering-platform-calls-app-response-single
+- name: calls_app_response_single_with_secret
+  property_count: 4
+  slug: engineering-platform-calls-app-response-single-with-secret
+- name: calls_turn_key_collection
+  property_count: 4
+  slug: engineering-platform-calls-turn-key-collection
+- name: calls_turn_key_editable_fields
+  property_count: 1
+  slug: engineering-platform-calls-turn-key-editable-fields
+- name: calls_turn_key_response_single
+  property_count: 4
+  slug: engineering-platform-calls-turn-key-response-single
+- name: calls_turn_key_with_key
+  property_count: 5
+  slug: engineering-platform-calls-turn-key-with-key
+- name: Check Annotation
+  property_count: 10
+  slug: engineering-platform-check-annotation
+- name: CheckRun
+  property_count: 17
+  slug: engineering-platform-check-run
+- name: Check Suite Preference
+  property_count: 2
+  slug: engineering-platform-check-suite-preference
+- name: CheckSuite
+  property_count: 19
+  slug: engineering-platform-check-suite
+- name: ClientCertificate
+  property_count: 6
+  slug: engineering-platform-client-certificate
+- name: ClientCertificates
+  property_count: 2
+  slug: engineering-platform-client-certificates
+- name: Code Of Conduct
+  property_count: 5
+  slug: engineering-platform-code-of-conduct
+- name: code-scanning-alert-instance
+  property_count: 10
+  slug: engineering-platform-code-scanning-alert-instance
+- name: code-scanning-alert-items
+  property_count: 15
+  slug: engineering-platform-code-scanning-alert-items
+- name: code-scanning-alert
+  property_count: 15
+  slug: engineering-platform-code-scanning-alert
+- name: code-scanning-analysis
+  property_count: 15
+  slug: engineering-platform-code-scanning-analysis
+- name: code-scanning-default-setup
+  property_count: 4
+  slug: engineering-platform-code-scanning-default-setup
+- name: code-scanning-organization-alert-items
+  property_count: 16
+  slug: engineering-platform-code-scanning-organization-alert-items
+- name: CreateCodeSigningConfigResponse
+  property_count: 1
+  slug: engineering-platform-create-code-signing-config-response
+- name: CreatePolicyRequest
+  property_count: 5
+  slug: engineering-platform-create-policy-request
+- name: CreateRoleRequest
+  property_count: 7
+  slug: engineering-platform-create-role-request
+- name: custom-indicator-feeds_create_feed
+  property_count: 2
+  slug: engineering-platform-custom-indicator-feeds-create-feed
+- name: custom-indicator-feeds_indicator_feed_metadata_response
+  property_count: 4
+  slug: engineering-platform-custom-indicator-feeds-indicator-feed-metadata-response
+- name: custom-indicator-feeds_indicator_feed_response
+  property_count: 4
+  slug: engineering-platform-custom-indicator-feeds-indicator-feed-response
+- name: custom-indicator-feeds_permission_list_item_response
+  property_count: 4
+  slug: engineering-platform-custom-indicator-feeds-permission-list-item-response
+- name: custom-indicator-feeds_permissions_request
+  property_count: 2
+  slug: engineering-platform-custom-indicator-feeds-permissions-request
+- name: custom-indicator-feeds_update_public_field_request
+  property_count: 5
+  slug: engineering-platform-custom-indicator-feeds-update-public-field-request
+- name: custom-pages_custom_pages_response_collection
+  property_count: 5
+  slug: engineering-platform-custom-pages-custom-pages-response-collection
+- name: custom-pages_custom_pages_response_single
+  property_count: 4
+  slug: engineering-platform-custom-pages-custom-pages-response-single
+- name: custom-pages_state
+  property_count: 0
+  slug: engineering-platform-custom-pages-state
+- name: custom-pages_url
+  property_count: 0
+  slug: engineering-platform-custom-pages-url
+- name: d1_api-response-common
+  property_count: 4
+  slug: engineering-platform-d1-api-response-common
+- name: d1_database-details-response
+  property_count: 6
+  slug: engineering-platform-d1-database-details-response
+- name: d1_database-response
+  property_count: 4
+  slug: engineering-platform-d1-database-response
+- name: d1_primary-location-hint
+  property_count: 0
+  slug: engineering-platform-d1-primary-location-hint
+- name: d1_query-meta
+  property_count: 7
+  slug: engineering-platform-d1-query-meta
+- name: d1_raw-result-response
+  property_count: 3
+  slug: engineering-platform-d1-raw-result-response
+- name: dependabot-alert
+  property_count: 15
+  slug: engineering-platform-dependabot-alert
+- name: dependabot-alert-with-repository
+  property_count: 16
+  slug: engineering-platform-dependabot-alert-with-repository
+- name: DependabotPublicKey
+  property_count: 2
+  slug: engineering-platform-dependabot-public-key
+- name: Dependabot Secret
+  property_count: 3
+  slug: engineering-platform-dependabot-secret
+- name: Dependency Graph Diff
+  property_count: 0
+  slug: engineering-platform-dependency-graph-diff
+- name: Dependency Graph SPDX SBOM
+  property_count: 1
+  slug: engineering-platform-dependency-graph-spdx-sbom
+- name: Deployment
+  property_count: 18
+  slug: engineering-platform-deployment
+- name: digital-experience-monitoring_fleet_status_live_response
+  property_count: 4
+  slug: engineering-platform-digital-experience-monitoring-fleet-status-live-response
+- name: digital-experience-monitoring_http_details_response
+  property_count: 9
+  slug: engineering-platform-digital-experience-monitoring-http-details-response
+- name: digital-experience-monitoring_tests_response
+  property_count: 2
+  slug: engineering-platform-digital-experience-monitoring-tests-response
+- name: digital-experience-monitoring_traceroute_details_response
+  property_count: 8
+  slug: engineering-platform-digital-experience-monitoring-traceroute-details-response
+- name: digital-experience-monitoring_traceroute_test_network_path_response
+  property_count: 7
+  slug: engineering-platform-digital-experience-monitoring-traceroute-test-network-path-response
+- name: digital-experience-monitoring_traceroute_test_result_network_path_response
+  property_count: 5
+  slug: engineering-platform-digital-experience-monitoring-traceroute-test-result-network-path-response
+- name: dns-custom-nameservers_acns_response_collection
+  property_count: 5
+  slug: engineering-platform-dns-custom-nameservers-acns-response-collection
+- name: dns-custom-nameservers_availability_response
+  property_count: 5
+  slug: engineering-platform-dns-custom-nameservers-availability-response
+- name: Custom NS Input
+  property_count: 2
+  slug: engineering-platform-dns-custom-nameservers-custom-nsinput
+- name: dns-custom-nameservers_empty_response
+  property_count: 5
+  slug: engineering-platform-dns-custom-nameservers-empty-response
+- name: dos_api-response-common
+  property_count: 3
+  slug: engineering-platform-dos-api-response-common
+- name: Empty Object
+  property_count: 0
+  slug: engineering-platform-empty-object
+- name: Event
+  property_count: 8
+  slug: engineering-platform-event
+- name: Feed
+  property_count: 11
+  slug: engineering-platform-feed
+- name: GetAccountSettingsResponse
+  property_count: 2
+  slug: engineering-platform-get-account-settings-response
+- name: GetCodeSigningConfigResponse
+  property_count: 1
+  slug: engineering-platform-get-code-signing-config-response
+- name: Simple webhook delivery
+  property_count: 12
+  slug: engineering-platform-hook-delivery-item
+- name: Webhook delivery
+  property_count: 15
+  slug: engineering-platform-hook-delivery
+- name: iam_api-response-single-id
+  property_count: 4
+  slug: engineering-platform-iam-api-response-single-id
+- name: Members with Policies
+  property_count: 5
+  slug: engineering-platform-iam-collection-member-response-with-policies
+- name: List of Resource groups
+  property_count: 5
+  slug: engineering-platform-iam-collection-permission-groups-response
+- name: List of Resource groups
+  property_count: 5
+  slug: engineering-platform-iam-collection-resource-groups-response
+- name: iam_collection_role_response
+  property_count: 5
+  slug: engineering-platform-iam-collection-role-response
+- name: iam_components-schemas-account
+  property_count: 4
+  slug: engineering-platform-iam-components-schemas-account
+- name: Create account
+  property_count: 3
+  slug: engineering-platform-iam-create-account
+- name: Add Member with Policies
+  property_count: 3
+  slug: engineering-platform-iam-create-member-with-policies
+- name: Add Member with Account Roles
+  property_count: 3
+  slug: engineering-platform-iam-create-member-with-roles
+- name: iam_create_resource_group
+  property_count: 3
+  slug: engineering-platform-iam-create-resource-group
+- name: iam_created_resource_group_response
+  property_count: 3
+  slug: engineering-platform-iam-created-resource-group-response
+- name: iam_permission_group
+  property_count: 3
+  slug: engineering-platform-iam-permission-group
+- name: iam_resource_group
+  property_count: 4
+  slug: engineering-platform-iam-resource-group
+- name: Response with a list of accounts
+  property_count: 5
+  slug: engineering-platform-iam-response-collection-accounts
+- name: Response with a single account
+  property_count: 4
+  slug: engineering-platform-iam-response-single-account
+- name: iam_schemas-response_collection
+  property_count: 5
+  slug: engineering-platform-iam-schemas-response-collection
+- name: Response with Policies
+  property_count: 4
+  slug: engineering-platform-iam-single-member-response-with-policies
+- name: iam_single_role_response
+  property_count: 4
+  slug: engineering-platform-iam-single-role-response
+- name: Update Member with Policies
+  property_count: 1
+  slug: engineering-platform-iam-update-member-with-policies
+- name: images_deleted_response
+  property_count: 4
+  slug: engineering-platform-images-deleted-response
+- name: images_image_basic_upload
+  property_count: 4
+  slug: engineering-platform-images-image-basic-upload
+- name: images_image_direct_upload_request_v2
+  property_count: 4
+  slug: engineering-platform-images-image-direct-upload-request-v2
+- name: images_image_direct_upload_response_v2
+  property_count: 4
+  slug: engineering-platform-images-image-direct-upload-response-v2
+- name: images_image_key_response_collection
+  property_count: 4
+  slug: engineering-platform-images-image-key-response-collection
+- name: images_image_patch_request
+  property_count: 2
+  slug: engineering-platform-images-image-patch-request
+- name: images_image_variant_definition
+  property_count: 3
+  slug: engineering-platform-images-image-variant-definition
+- name: images_image_variant_list_response
+  property_count: 4
+  slug: engineering-platform-images-image-variant-list-response
+- name: images_image_variant_patch_request
+  property_count: 2
+  slug: engineering-platform-images-image-variant-patch-request
+- name: images_image_variant_simple_response
+  property_count: 4
+  slug: engineering-platform-images-image-variant-simple-response
+- name: images_images_list_response
+  property_count: 4
+  slug: engineering-platform-images-images-list-response
+- name: images_images_list_response_v2
+  property_count: 4
+  slug: engineering-platform-images-images-list-response-v2
+- name: Installation
+  property_count: 20
+  slug: engineering-platform-installation
+- name: GitHub app
+  property_count: 17
+  slug: engineering-platform-integration
+- name: intel_asn_components-schemas-response
+  property_count: 4
+  slug: engineering-platform-intel-asn-components-schemas-response
+- name: intel_count
+  property_count: 0
+  slug: engineering-platform-intel-count
+- name: intel_page
+  property_count: 0
+  slug: engineering-platform-intel-page
+- name: intel_per_page
+  property_count: 0
+  slug: engineering-platform-intel-per-page
+- name: Job
+  property_count: 23
+  slug: engineering-platform-job
+- name: ListCodeSigningConfigsResponse
+  property_count: 2
+  slug: engineering-platform-list-code-signing-configs-response
+- name: ListFunctionsByCodeSigningConfigResponse
+  property_count: 2
+  slug: engineering-platform-list-functions-by-code-signing-config-response
+- name: load-balancing_api-response-collection
+  property_count: 4
+  slug: engineering-platform-load-balancing-api-response-collection
+- name: load-balancing_check_regions
+  property_count: 0
+  slug: engineering-platform-load-balancing-check-regions
+- name: load-balancing_health_details
+  property_count: 4
+  slug: engineering-platform-load-balancing-health-details
+- name: load-balancing_id_response
+  property_count: 4
+  slug: engineering-platform-load-balancing-id-response
+- name: load-balancing_load_shedding
+  property_count: 4
+  slug: engineering-platform-load-balancing-load-shedding
+- name: load-balancing_monitor-editable
+  property_count: 16
+  slug: engineering-platform-load-balancing-monitor-editable
+- name: load-balancing_monitor-response-collection
+  property_count: 5
+  slug: engineering-platform-load-balancing-monitor-response-collection
+- name: load-balancing_origin_steering
+  property_count: 1
+  slug: engineering-platform-load-balancing-origin-steering
+- name: load-balancing_preview_response
+  property_count: 4
+  slug: engineering-platform-load-balancing-preview-response
+- name: load-balancing_preview_result_response
+  property_count: 4
+  slug: engineering-platform-load-balancing-preview-result-response
+- name: load-balancing_references_response
+  property_count: 5
+  slug: engineering-platform-load-balancing-references-response
+- name: load-balancing_schemas-references_response
+  property_count: 5
+  slug: engineering-platform-load-balancing-schemas-references-response
+- name: load-balancing_search_result
+  property_count: 1
+  slug: engineering-platform-load-balancing-search-result
+- name: magic-transit_colos
+  property_count: 0
+  slug: engineering-platform-magic-transit-colos
+- name: magic-transit_options
+  property_count: 5
+  slug: engineering-platform-magic-transit-options
+- name: magic-transit_targets
+  property_count: 0
+  slug: engineering-platform-magic-transit-targets
+- name: Minimal Repository
+  property_count: 87
+  slug: engineering-platform-minimal-repository
+- name: Dependabot Secret for an Organization
+  property_count: 5
+  slug: engineering-platform-organization-dependabot-secret
+- name: PatchOperation
+  property_count: 4
+  slug: engineering-platform-patch-operation
+- name: Pending Deployment
+  property_count: 5
+  slug: engineering-platform-pending-deployment
+- name: Repository
+  property_count: 95
+  slug: engineering-platform-repository
+- name: Repository Invitation
+  property_count: 6
+  slug: engineering-platform-repository-subscription
+- name: request-tracer_api-response-common
+  property_count: 3
+  slug: engineering-platform-request-tracer-api-response-common
+- name: request-tracer_trace
+  property_count: 0
+  slug: engineering-platform-request-tracer-trace
+- name: SigningProfileVersionArns
+  property_count: 0
+  slug: engineering-platform-signing-profile-version-arns
+- name: Simple User
+  property_count: 21
+  slug: engineering-platform-simple-user
+- name: SimulateCustomPolicyRequest
+  property_count: 11
+  slug: engineering-platform-simulate-custom-policy-request
+- name: SimulatePrincipalPolicyRequest
+  property_count: 12
+  slug: engineering-platform-simulate-principal-policy-request
+- name: snapshot
+  property_count: 8
+  slug: engineering-platform-snapshot
+- name: String
+  property_count: 0
+  slug: engineering-platform-string
+- name: teams-devices_components-schemas-response_collection
+  property_count: 5
+  slug: engineering-platform-teams-devices-components-schemas-response-collection
+- name: teams-devices_components-schemas-single_response
+  property_count: 4
+  slug: engineering-platform-teams-devices-components-schemas-single-response
+- name: teams-devices_components-schemas-type
+  property_count: 0
+  slug: engineering-platform-teams-devices-components-schemas-type
+- name: teams-devices_config_request
+  property_count: 0
+  slug: engineering-platform-teams-devices-config-request
+- name: teams-devices_device-dex-test-schemas-http
+  property_count: 7
+  slug: engineering-platform-teams-devices-device-dex-test-schemas-http
+- name: teams-devices_device-managed-networks_components-schemas-name
+  property_count: 0
+  slug: engineering-platform-teams-devices-device-managed-networks-components-schemas-name
+- name: teams-devices_dex-response_collection
+  property_count: 4
+  slug: engineering-platform-teams-devices-dex-response-collection
+- name: teams-devices_dex-single_response
+  property_count: 4
+  slug: engineering-platform-teams-devices-dex-single-response
+- name: teams-devices_disable_auto_fallback
+  property_count: 0
+  slug: engineering-platform-teams-devices-disable-auto-fallback
+- name: teams-devices_expiration
+  property_count: 0
+  slug: engineering-platform-teams-devices-expiration
+- name: teams-devices_fallback_domain
+  property_count: 3
+  slug: engineering-platform-teams-devices-fallback-domain
+- name: teams-devices_id_response
+  property_count: 4
+  slug: engineering-platform-teams-devices-id-response
+- name: teams-devices_input
+  property_count: 0
+  slug: engineering-platform-teams-devices-input
+- name: teams-devices_interval
+  property_count: 0
+  slug: engineering-platform-teams-devices-interval
+- name: teams-devices_lan_allow_minutes
+  property_count: 0
+  slug: engineering-platform-teams-devices-lan-allow-minutes
+- name: teams-devices_response_collection
+  property_count: 5
+  slug: engineering-platform-teams-devices-response-collection
+- name: teams-devices_schemas-config_request
+  property_count: 0
+  slug: engineering-platform-teams-devices-schemas-config-request
+- name: teams-devices_schemas-id_response
+  property_count: 4
+  slug: engineering-platform-teams-devices-schemas-id-response
+- name: teams-devices_schemas-response_collection
+  property_count: 5
+  slug: engineering-platform-teams-devices-schemas-response-collection
+- name: teams-devices_schemas-single_response
+  property_count: 4
+  slug: engineering-platform-teams-devices-schemas-single-response
+- name: teams-devices_schemas-type
+  property_count: 0
+  slug: engineering-platform-teams-devices-schemas-type
+- name: teams-devices_service_mode_v2
+  property_count: 2
+  slug: engineering-platform-teams-devices-service-mode-v2
+- name: teams-devices_single_response
+  property_count: 4
+  slug: engineering-platform-teams-devices-single-response
+- name: teams-devices_split_tunnel_include
+  property_count: 3
+  slug: engineering-platform-teams-devices-split-tunnel-include
+- name: teams-devices_split_tunnel
+  property_count: 3
+  slug: engineering-platform-teams-devices-split-tunnel
+- name: teams-devices_type
+  property_count: 0
+  slug: engineering-platform-teams-devices-type
+- name: tunnel_config
+  property_count: 3
+  slug: engineering-platform-tunnel-config
+- name: tunnel_config_src
+  property_count: 0
+  slug: engineering-platform-tunnel-config-src
+- name: tunnel_configuration_response
+  property_count: 4
+  slug: engineering-platform-tunnel-configuration-response
+- name: tunnel_tunnel_client_response
+  property_count: 4
+  slug: engineering-platform-tunnel-tunnel-client-response
+- name: tunnel_tunnel_connections_response
+  property_count: 5
+  slug: engineering-platform-tunnel-tunnel-connections-response
+- name: tunnel_tunnel-response-collection
+  property_count: 5
+  slug: engineering-platform-tunnel-tunnel-response-collection
+- name: tunnel_tunnel-response-single
+  property_count: 4
+  slug: engineering-platform-tunnel-tunnel-response-single
+- name: tunnel_tunnel_secret
+  property_count: 0
+  slug: engineering-platform-tunnel-tunnel-secret
+- name: UpdateAccountPasswordPolicyRequest
+  property_count: 9
+  slug: engineering-platform-update-account-password-policy-request
+- name: UpdateCodeSigningConfigResponse
+  property_count: 1
+  slug: engineering-platform-update-code-signing-config-response
+- name: UploadServerCertificateRequest
+  property_count: 6
+  slug: engineering-platform-upload-server-certificate-request
+- name: Workflow Run
+  property_count: 36
+  slug: engineering-platform-workflow-run
 json_structures:
 - name: Apis Io Engineering Platform Structure
   property_count: 0
   slug: apis-io-engineering-platform-structure
+jsonld:
+- class_count: 120
+  name: Engineering Platform Context
+  property_count: 248
+  slug: engineering-platform-context
 layout: provider
 modified: '2026-09-16'
 name: APIs.io Engineering Platform
 nav: Providers
 network: true
-overview: 'APIs.io Engineering Platform publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 324 APIs, including Amazon Relational Database Service, Amazon Simple Storage Service, Access Application-Scoped Policies API, and 321 more. Tagged areas include APIs.io, Engineering, and Platform.
+overview: 'APIs.io Engineering Platform publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 324 APIs, including Amazon Relational Database Service, Amazon Simple Storage Service, Access Application-Scoped Policies API, and 321 more. Tagged areas include APIs.io, Engineering, Platform, Infrastructure, and Cloud.
 
 
-  The APIs.io Engineering Platform catalog on APIs.io includes 1 Spectral governance ruleset.
+  The APIs.io Engineering Platform catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  APIs.io Engineering Platform''s developer surface includes authentication, developer portal, and 8 more developer resources.'
+  APIs.io Engineering Platform''s developer surface includes support, sandbox, pricing, changelog, engineering blog, API reference, getting-started guide, and 38 more developer resources.'
 plans:
 - name: APIs.io Engineering Platform Plans Pricing
   plan_count: 1
   slug: engineering-platform-plans-pricing
-random_paper: 23
+random_paper: 5
 rate_limits:
 - limit_count: 1
   name: APIs.io Engineering Platform Rate Limits
@@ -21264,16 +22159,28 @@ rules:
     info: 1
     warn: 4
   slug: engineering-platform-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: APIs.io Engineering Platform API Rules
+  rule_count: 61
+  severity_counts:
+    error: 34
+    hint: 0
+    info: 8
+    warn: 19
+  slug: engineering-platform-rules
 score:
-  band: thin
-  composite: 31.1
+  band: exemplar
+  composite: 69.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: 3.03
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 35.3
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -21281,41 +22188,44 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 27.11
+    base: 60.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.13
+    uncapped: 69.36
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 37.3
+    artifact_dirs: 32
+    catalog_earned: 68.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 77.8
+    catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 38.3
   facets:
-    access_clarity: 4.3
-    contract_governance: 9.8
-    contract_quality: 49.1
-    developer_ergonomics: 31.0
-    discoverability: 53.6
-    operational_transparency: 9.5
+    access_clarity: 53.2
+    contract_governance: 45.5
+    contract_quality: 70.8
+    developer_ergonomics: 64.5
+    discoverability: 80.4
+    operational_transparency: 47.6
   previous_composite: 31.1
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
-      callable: 26.5
+      callable: 25.3
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 4.7
       total: 322
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 61.1
@@ -21328,11 +22238,32 @@ security:
 - kind: domain-security
   name: APIs.io Engineering Platform Domain Security
   slug: engineering-platform-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: APIs.io Engineering Platform Vulnerability Disclosure
+  slug: engineering-platform-vulnerability-disclosure
+  summary_line: security.txt · contact published
+- kind: trust-center
+  name: APIs.io Engineering Platform Trust Center
+  slug: engineering-platform-trust-center
+  summary_line: SOC 2, ISO 27001, HIPAA, GDPR, CSA STAR
+skill_count: 4
+skills:
+- name: engineering-platform-api-versions-crud
+  slug: engineering-platform-api-versions-crud
+- name: engineering-platform-create-api-and-check-status
+  slug: engineering-platform-create-api-and-check-status
+- name: engineering-platform-create-response-with-comment
+  slug: engineering-platform-create-response-with-comment
+- name: engineering-platform-create-update-delete-collection-request
+  slug: engineering-platform-create-update-delete-collection-request
 slug: engineering-platform
 tags:
 - APIs.io
 - Engineering
 - Platform
-website: https://developer.apis.io/
+- Infrastructure
+- Cloud
+- Software-as-a-Service
+website: https://apis.io/
 ---

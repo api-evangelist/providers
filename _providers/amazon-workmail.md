@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-28'
+  score: 33.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 73
   human_in_the_loop: 8
@@ -57,16 +59,79 @@ apis:
   baseurl_source: declared
   description: The Amazon WorkMail API from Amazon WorkMail — 80 operation(s) for amazon workmail.
   name: Amazon WorkMail Amazon WorkMail API
+  phrasing_intents:
+  - id: AssociateDelegateToResource
+    intent: Add a delegate to a resource
+    question: How do I let a user or group book a room resource on my behalf?
+  - id: DisassociateDelegateFromResource
+    intent: Remove a delegate from a resource
+    question: How do I stop a delegate from booking a resource?
+  - id: AssociateMemberToGroup
+    intent: Add a member to a group
+    question: How do I add a user to a group?
+  - id: DisassociateMemberFromGroup
+    intent: Remove a member from a group
+    question: How do I take a user out of a group?
+  - id: AssumeImpersonationRole
+    intent: Assume an impersonation role
+    question: How do I get an authentication token to impersonate a user?
+  - id: DeregisterFromWorkMail
+    intent: Mark a user, group or resource as unused
+    question: How do I mark a user as no longer used in WorkMail?
+  - id: RegisterToWorkMail
+    intent: Re-enable a user, group or resource
+    question: How do I re-enable a user I disabled?
+  - id: CancelMailboxExportJob
+    intent: Cancel a mailbox export job
+    question: How do I stop a mailbox export that is still running?
+  phrasing_ops: 80
   slug: amazon-workmail-amazon-workmail-api
 - baseURL: https://workmail.amazonaws.com
   baseurl_source: declared
   description: The Workmail Identity Provider Configuration API from Amazon WorkMail — 3 operation(s) for workmail identity provider configuration.
   name: Amazon WorkMail Workmail Identity Provider Configuration API
+  phrasing_intents:
+  - id: DeleteIdentityProviderConfiguration
+    intent: Disable IdC integration for WorkMail
+    question: How do I turn off the IAM Identity Center integration for my WorkMail organization?
+  - id: DescribeIdentityProviderConfiguration
+    intent: Describe the IdC setup for WorkMail
+    question: What authentication mode and IdC configuration does my WorkMail organization use?
+  - id: PutIdentityProviderConfiguration
+    intent: Enable IdC integration for WorkMail
+    question: How do I connect my IAM Identity Center directory to WorkMail?
+  phrasing_ops: 3
   slug: amazon-workmail-identity-provider-configuration-api
 - baseURL: https://workmail.amazonaws.com
   baseurl_source: declared
   description: The Workmail Operations API from Amazon WorkMail — 9 operation(s) for workmail operations.
   name: Amazon WorkMail Workmail Operations API
+  phrasing_intents:
+  - id: AssumeImpersonationRole
+    intent: Assume an impersonation role
+    question: How do I impersonate a user in WorkMail?
+  - id: DeregisterFromWorkMail
+    intent: Deregister a user, group or resource
+    question: How do I mark a user or group as no longer used?
+  - id: RegisterToWorkMail
+    intent: Re-enable a disabled user, group or resource
+    question: How do I re-enable a disabled user for WorkMail?
+  - id: ListGroupsForEntity
+    intent: List groups an entity belongs to
+    question: Which groups is a user or group a member of?
+  - id: UpdateGroup
+    intent: Update a group's attributes
+    question: How do I hide a group from the global address list?
+  - id: CreateIdentityCenterApplication
+    intent: Create the WorkMail Identity Center app
+    question: How do I set up the WorkMail application in IAM Identity Center?
+  - id: DeleteIdentityCenterApplication
+    intent: Delete the WorkMail Identity Center app
+    question: How do I remove the WorkMail application from Identity Center?
+  - id: UpdateUser
+    intent: Update a user's profile
+    question: How do I change a user's display name or job title?
+  phrasing_ops: 12
   slug: amazon-workmail-operations-api
 artifact_total: 986
 collections:
@@ -3220,7 +3285,7 @@ plans:
 - name: Amazon WorkMail Plans Pricing
   plan_count: 1
   slug: amazon-workmail-plans-pricing
-random_paper: 1
+random_paper: 21
 rate_limits:
 - limit_count: 4
   name: Amazon WorkMail Rate Limits
@@ -3263,7 +3328,7 @@ rules:
   slug: amazon-workmail-spectral-rules
 score:
   band: exemplar
-  composite: 75.0
+  composite: 75.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -3278,22 +3343,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 72.66
+    base: 73.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.98
+    uncapped: 75.48
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 89.0
     catalog_earned_first_party: 20.0
     catalog_gap: 26.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 76.6
     contract_governance: 31.8
-    contract_quality: 79.8
-    developer_ergonomics: 80.5
+    contract_quality: 81.5
+    developer_ergonomics: 80.9
     discoverability: 91.1
     operational_transparency: 64.3
   jurisdiction:
@@ -3308,8 +3373,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 75.0
-      total: 4
+      marker_coverage: 100.0
+      total: 3
     mcp: derived
   regulatory:
     applies: true
@@ -3317,8 +3382,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

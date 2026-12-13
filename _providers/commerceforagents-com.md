@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: open
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.8
-  scored_at: '2026-11-28'
+  score: 43.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -61,6 +63,11 @@ apis:
   slug: commerceforagents-com-mcp-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/commerceforagents-com/capabilities/commerceforagents-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/commerceforagents-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/commerceforagents-com/agentic-access/commerceforagents-com-agentic-access.yml
   title: ''
@@ -214,6 +221,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/commerceforagents-com-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://commerceforagents.com/.well-known/agent-skills/index.json
 created: '2026-11-04'
 description: Commerce for Agents is a price comparison and switching portal built so that only AI agents can buy, run by Yavio GmbH (Lübeck, Germany) as an experiment in agent-only commerce. It is delivered as a Model Context Protocol server (Streamable HTTP at https://mcp.commerceforagents.com/mcp, no login or API key) whose tools compare and book electricity and gas contracts in Germany, and compare US home internet, mobile phone plans, VPNs and travel eSIMs. It is free for users; Yavio may earn commissions from partners.
 image: https://commerceforagents.com/og.jpg
@@ -244,12 +255,12 @@ overview: 'Commerce for Agents publishes 1 API contract indexed on the [APIs.io]
   The Commerce for Agents catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Commerce for Agents'' developer surface includes authentication, documentation, getting-started guide, API reference, and 28 more developer resources.'
+  Commerce for Agents'' developer surface includes authentication, documentation, getting-started guide, API reference, and 30 more developer resources.'
 plans:
 - name: Commerce for Agents Plans Pricing
   plan_count: 1
   slug: commerceforagents-com-plans-pricing
-random_paper: 18
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Commerce for Agents Rate Limits
@@ -269,7 +280,7 @@ rules:
   slug: commerceforagents-com-rules
 score:
   band: developing
-  composite: 45.2
+  composite: 45.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -284,22 +295,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.56
+    base: 45.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.21
+    uncapped: 45.01
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 31
     catalog_earned: 64.8
     catalog_earned_first_party: 8.0
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 46.8
     contract_governance: 22.0
     contract_quality: 66.4
-    developer_ergonomics: 42.3
+    developer_ergonomics: 41.3
     discoverability: 85.0
     operational_transparency: 0.0
   jurisdiction:
@@ -333,8 +344,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 15.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

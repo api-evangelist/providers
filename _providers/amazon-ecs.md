@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-28'
+  score: 38.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 70
   human_in_the_loop: 2
@@ -65,76 +67,340 @@ apis:
   baseurl_source: declared
   description: Operations for managing capacity providers
   name: Amazon ECS Capacity Providers API
+  phrasing_intents:
+  - id: DescribeCapacityProviders
+    intent: Describe capacity providers
+    question: What capacity providers are set up in my cluster?
+  - id: CreateCapacityProvider
+    intent: Create a capacity provider
+    question: How do I add a capacity provider to a cluster?
+  - id: UpdateCapacityProvider
+    intent: Update a capacity provider
+    question: How do I change the settings of an existing capacity provider?
+  - id: DeleteCapacityProvider
+    intent: Delete a capacity provider
+    question: How do I remove a capacity provider from a cluster?
+  phrasing_ops: 4
   slug: amazon-ecs-capacity-providers-api
 - baseURL: https://ecs.amazonaws.com
   baseurl_source: declared
   description: Operations for managing ECS clusters
   name: Amazon ECS Clusters API
+  phrasing_intents:
+  - id: CreateCluster
+    intent: Create an ECS cluster
+    question: How do I create a new ECS cluster with a custom name?
+  - id: DescribeClusters
+    intent: Describe one or more ECS clusters
+    question: What are the settings of my ECS clusters?
+  - id: ListClusters
+    intent: List my ECS clusters
+    question: Which ECS clusters exist in my account?
+  - id: UpdateCluster
+    intent: Update an ECS cluster's settings
+    question: How do I change the settings of an existing cluster?
+  - id: DeleteCluster
+    intent: Delete an ECS cluster
+    question: How do I delete an ECS cluster?
+  - id: ListTagsForResource
+    intent: List tags on an ECS resource
+    question: What tags are attached to my ECS cluster?
+  - id: TagResource
+    intent: Tag an ECS resource
+    question: How do I tag an ECS cluster or service?
+  - id: UntagResource
+    intent: Remove tags from an ECS resource
+    question: How do I remove a tag from an ECS cluster?
+  phrasing_ops: 8
   slug: amazon-ecs-clusters-api
 - baseURL: https://ecs.amazonaws.com
   baseurl_source: declared
   description: Operations for managing container instances
   name: Amazon ECS Container Instances API
+  phrasing_intents:
+  - id: DeregisterContainerInstance
+    intent: Deregister a container instance from a cluster
+    question: How do I remove a container instance from an ECS cluster so it can no longer run tasks?
+  - id: ListContainerInstances
+    intent: List container instances in a cluster
+    question: Which container instances are registered in my ECS cluster?
+  - id: DescribeContainerInstances
+    intent: Describe container instances
+    question: What metadata is available for specific container instances?
+  - id: RegisterContainerInstance
+    intent: Register an EC2 instance as a container instance
+    question: How does an EC2 instance register itself as an ECS container instance?
+  phrasing_ops: 4
   slug: amazon-ecs-container-instances-api
 - baseURL: https://ecs.amazonaws.com
   baseurl_source: declared
   description: Operations for managing ECS task definitions
   name: Amazon ECS Task Definitions API
+  phrasing_intents:
+  - id: DeregisterTaskDefinition
+    intent: Deregister a task definition revision
+    question: How do I retire an old task definition revision so it can no longer be used?
+  - id: DescribeTaskDefinition
+    intent: Describe a task definition
+    question: What container definitions and CPU and memory does a given task definition use?
+  - id: DeleteTaskDefinitions
+    intent: Delete several task definition revisions
+    question: Can I delete multiple task definition revisions in one call?
+  - id: ListTaskDefinitions
+    intent: List task definitions
+    question: Which task definition families exist in my account?
+  - id: RegisterTaskDefinition
+    intent: Register a new task definition
+    question: How do I register a new task definition with container definitions?
+  - id: ListTagsForResource
+    intent: List tags on an ECS resource
+    question: What tags are attached to a task definition?
+  - id: ListTaskDefinitionFamilies
+    intent: List task definition families
+    question: Which task definition families have I registered?
+  - id: TagResource
+    intent: Tag an ECS resource
+    question: How do I tag a task definition with a key and value?
+  phrasing_ops: 9
   slug: amazon-ecs-task-definitions-api
 - baseURL: https://ecs.amazonaws.com
   baseurl_source: declared
   description: Operations for running and managing ECS tasks
   name: Amazon ECS Tasks API
+  phrasing_intents:
+  - id: ListTasks
+    intent: List tasks in a cluster
+    question: Which tasks are running in my ECS cluster?
+  - id: DescribeTasks
+    intent: Describe tasks
+    question: What state are my tasks in?
+  - id: RunTask
+    intent: Run a task on a cluster
+    question: How do I start a new task on my cluster?
+  - id: StartTask
+    intent: Start a task on container instances
+    question: Can I start a task on specific container instances?
+  - id: StopTask
+    intent: Stop a running task
+    question: How do I stop a task that is running?
+  - id: ListTagsForResource
+    intent: List tags on an ECS resource
+    question: What tags are attached to an ECS task or service?
+  - id: TagResource
+    intent: Tag an ECS resource
+    question: How do I tag a task or service?
+  - id: UntagResource
+    intent: Remove tags from an ECS resource
+    question: How do I remove tags from a task?
+  phrasing_ops: 9
   slug: amazon-ecs-tasks-api
 - baseURL: https://ecs.amazonaws.com
   baseurl_source: declared
   description: The Amazon ECS Amazon Elastic Container Service (ECS) API API from Amazon ECS — 5 operation(s) for amazon ecs amazon elastic container service (ecs) api.
   name: Amazon ECS Amazon ECS Amazon Elastic Container Service (ECS) API
+  phrasing_intents:
+  - id: CreateService
+    intent: Run and maintain a replicated service
+    question: How do I run a set number of tasks from a task definition in a cluster?
+  - id: DeleteService
+    intent: Delete a service
+    question: How do I delete a service that still has tasks running?
+  - id: DescribeServices
+    intent: Describe one or more services
+    question: What is the desired count and status of my ECS services?
+  - id: ListServices
+    intent: List services in a cluster
+    question: Which services are running on a particular launch type?
+  - id: UpdateService
+    intent: Update a service's configuration
+    question: How do I scale a service up or down without redeploying?
+  phrasing_ops: 5
   slug: amazon-ecs-amazon-ecs-amazon-elastic-container-service-ecs-api-api
 - baseURL: https://ecs.amazonaws.com
   baseurl_source: declared
   description: The Ecs Account Setting API from Amazon ECS — 3 operation(s) for ecs account setting.
   name: Amazon ECS Ecs Account Setting API
+  phrasing_intents:
+  - id: DeleteAccountSetting
+    intent: Disable an account setting for a user or role
+    question: How do I turn off a long-ARN account setting for a specific role?
+  - id: ListAccountSettings
+    intent: List account settings for a principal
+    question: Which account settings are enabled for a given user or role?
+  - id: PutAccountSetting
+    intent: Set an account setting for a user or role
+    question: How do I enable long ARN formatting for my ECS services?
+  phrasing_ops: 3
   slug: amazon-ecs-account-setting-api
 - baseURL: https://ecs.amazonaws.com
   baseurl_source: declared
   description: The Ecs Attribute API from Amazon ECS — 3 operation(s) for ecs attribute.
   name: Amazon ECS Ecs Attribute API
+  phrasing_intents:
+  - id: ListAttributes
+    intent: List custom attributes on ECS resources
+    question: Which custom attributes are set on my container instances?
+  - id: DeleteAttributes
+    intent: Delete custom attributes from an ECS resource
+    question: How do I remove custom attributes from a task or container?
+  - id: PutAttributes
+    intent: Create or update custom attributes on an ECS resource
+    question: How do I tag a container with a custom attribute?
+  phrasing_ops: 3
   slug: amazon-ecs-attribute-api
 - baseURL: https://ecs.amazonaws.com
   baseurl_source: declared
   description: The Ecs Daemon API from Amazon ECS — 5 operation(s) for ecs daemon.
   name: Amazon ECS Ecs Daemon API
+  phrasing_intents:
+  - id: CreateDaemon
+    intent: Create a daemon task on capacity providers
+    question: How do I deploy a security monitoring agent across all my container instances?
+  - id: DeleteDaemon
+    intent: Delete a daemon
+    question: How do I remove a daemon from my cluster?
+  - id: DescribeDaemon
+    intent: Describe a daemon
+    question: What task definition and status does a daemon use?
+  - id: ListDaemons
+    intent: List daemons
+    question: Which daemons are deployed in my cluster?
+  - id: UpdateDaemon
+    intent: Update a daemon's task definition
+    question: How do I roll out a new version of a daemon?
+  phrasing_ops: 5
   slug: amazon-ecs-daemon-api
 - baseURL: https://ecs.amazonaws.com
   baseurl_source: declared
   description: The Ecs Daemon Task Definition API from Amazon ECS — 4 operation(s) for ecs daemon task definition.
   name: Amazon ECS Ecs Daemon Task Definition API
+  phrasing_intents:
+  - id: DeleteDaemonTaskDefinition
+    intent: Delete a daemon task definition
+    question: How do I delete a daemon task definition so no new daemons can use it?
+  - id: DescribeDaemonTaskDefinition
+    intent: Describe a daemon task definition
+    question: What containers and settings does a daemon task definition use?
+  - id: ListDaemonTaskDefinitions
+    intent: List daemon task definitions
+    question: Which daemon task definitions are registered to my account?
+  - id: RegisterDaemonTaskDefinition
+    intent: Register a daemon task definition
+    question: How do I register a daemon task definition for cross-cutting agents like telemetry?
+  phrasing_ops: 4
   slug: amazon-ecs-daemon-task-definition-api
 - baseURL: https://ecs.amazonaws.com
   baseurl_source: declared
   description: The Ecs Express Gateway Service API from Amazon ECS — 4 operation(s) for ecs express gateway service.
   name: Amazon ECS Ecs Express Gateway Service API
+  phrasing_intents:
+  - id: CreateExpressGatewayService
+    intent: Create an Express Gateway service
+    question: How do I deploy a containerized web app on ECS with an Express Gateway service?
+  - id: DeleteExpressGatewayService
+    intent: Delete an Express Gateway service
+    question: How do I tear down an Express Gateway service and its load balancer?
+  - id: DescribeExpressGatewayService
+    intent: Describe an Express Gateway service
+    question: What is the current status and configuration of my Express Gateway service?
+  - id: UpdateExpressGatewayService
+    intent: Update an Express Gateway service
+    question: Can I change the CPU and memory of an Express Gateway service without recreating it?
+  phrasing_ops: 4
   slug: amazon-ecs-express-gateway-service-api
 - baseURL: https://ecs.amazonaws.com
   baseurl_source: declared
   description: The Ecs Gateway API from Amazon ECS — 7 operation(s) for ecs gateway.
   name: Amazon ECS Ecs Gateway API
+  phrasing_intents:
+  - id: AssociateGatewayWithCluster
+    intent: Associate a gateway with an ECS cluster
+    question: How do I let my ECS services route traffic through a gateway?
+  - id: CreateGateway
+    intent: Create an ingress gateway
+    question: How do I create a gateway that routes traffic to my ECS services?
+  - id: DeleteGateway
+    intent: Delete a gateway
+    question: How do I remove a gateway I no longer use?
+  - id: DescribeGateway
+    intent: Describe a gateway
+    question: What configuration and status does a gateway have?
+  - id: DisassociateGatewayFromCluster
+    intent: Remove a gateway from a cluster
+    question: How do I stop a gateway from serving a cluster?
+  - id: ListGateways
+    intent: List gateways
+    question: Which gateways exist in my account?
+  - id: UpdateGateway
+    intent: Update a gateway's configuration
+    question: How do I change a gateway's configuration without interrupting traffic?
+  phrasing_ops: 7
   slug: amazon-ecs-gateway-api
 - baseURL: https://ecs.amazonaws.com
   baseurl_source: declared
   description: The Ecs Operations API from Amazon ECS — 27 operation(s) for ecs operations.
   name: Amazon ECS Ecs Operations API
+  phrasing_intents:
+  - id: ContinueServiceDeployment
+    intent: Continue or roll back a paused service deployment
+    question: How do I resume a paused Amazon ECS service deployment?
+  - id: DiscoverPollEndpoint
+    intent: Find the agent poll endpoint for a container instance
+    question: What endpoint does the ECS agent poll for updates on a container instance?
+  - id: SubmitAttachmentStateChanges
+    intent: Acknowledge an attachment state change
+    question: How does the ECS agent report that an attachment changed state?
+  - id: SubmitContainerStateChange
+    intent: Report a container state change
+    question: How does the ECS agent report that a container's status changed?
+  - id: SubmitTaskStateChange
+    intent: Report a task state change
+    question: How does the ECS agent report that a task's status changed?
+  - id: ListTagsForResource
+    intent: List tags on an ECS resource
+    question: What tags are attached to an ECS task or service?
+  - id: ListTaskDefinitionFamilies
+    intent: List task definition families
+    question: Which task definition families exist in my account?
+  - id: TagResource
+    intent: Tag an ECS resource
+    question: How do I tag an ECS task or service?
+  phrasing_ops: 27
   slug: amazon-ecs-operations-api
 - baseURL: https://ecs.amazonaws.com
   baseurl_source: declared
   description: The Ecs Service Deployment API from Amazon ECS — 3 operation(s) for ecs service deployment.
   name: Amazon ECS Ecs Service Deployment API
+  phrasing_intents:
+  - id: DescribeServiceDeployments
+    intent: Get details of service deployments
+    question: What happened in a specific service deployment?
+  - id: ListServiceDeployments
+    intent: List deployments for an ECS service
+    question: How do I see the deployment history of an ECS service?
+  - id: StopServiceDeployment
+    intent: Stop a service deployment
+    question: How do I roll back a service deployment that's in progress?
+  phrasing_ops: 3
   slug: amazon-ecs-service-deployment-api
 - baseURL: https://ecs.amazonaws.com
   baseurl_source: declared
   description: The Ecs Task Set API from Amazon ECS — 4 operation(s) for ecs task set.
   name: Amazon ECS Ecs Task Set API
+  phrasing_intents:
+  - id: CreateTaskSet
+    intent: Create a task set for a service
+    question: How do I create a task set for a service that uses the external deployment controller?
+  - id: DescribeTaskSets
+    intent: Describe a service's task sets
+    question: What task sets exist for my service?
+  - id: UpdateTaskSet
+    intent: Scale a task set
+    question: How do I scale up a task set I created for an external deployment?
+  - id: DeleteTaskSet
+    intent: Delete a task set
+    question: How do I delete a task set from a service?
+  phrasing_ops: 4
   slug: amazon-ecs-task-set-api
 artifact_total: 285
 collections:
@@ -1226,7 +1492,7 @@ plans:
 - name: Amazon ECS Plans Pricing
   plan_count: 4
   slug: amazon-ecs-plans-pricing
-random_paper: 18
+random_paper: 26
 rate_limits:
 - limit_count: 2
   name: Amazon ECS Rate Limits
@@ -1269,7 +1535,7 @@ rules:
   slug: amazon-ecs-spectral-rules
 score:
   band: exemplar
-  composite: 78.2
+  composite: 78.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1279,7 +1545,7 @@ score:
       score: 35.3
       weight: 0.15
     - against: base
-      contribution: -0.78
+      contribution: -0.8
       facet: open_source
       score: 65.0
       weight: 0.1
@@ -1289,22 +1555,22 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 72.76
+    base: 72.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.2
+    uncapped: 78.38
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 75.0
     catalog_earned_first_party: 12.0
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 91.5
     contract_governance: 31.8
-    contract_quality: 79.3
-    developer_ergonomics: 81.5
+    contract_quality: 79.7
+    developer_ergonomics: 82.0
     discoverability: 83.3
     operational_transparency: 47.6
   jurisdiction:
@@ -1322,8 +1588,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 93.8
-      total: 16
+      marker_coverage: 100.0
+      total: 15
     mcp: first-party
     skills: derived
   regulatory:
@@ -1332,8 +1598,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

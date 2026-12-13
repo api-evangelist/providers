@@ -1,38 +1,44 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: false
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
     onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: distinct
-    pagination_ratio: na
+    operation_distinctiveness: false
+    oss_agent_tooling: na
+    pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
@@ -40,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-28'
+  score: 37.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -49,26 +55,35 @@ agentic_access:
   operation_count: 4
   slug: parcelsapp-agentic-access
   summary_line: 4 operations · 2 acting
-api_count: 1
+api_count: 3
 apis:
+- baseURL: https://parcelsapp.com/api/v3
+  baseurl_source: declared
+  description: Callbacks sent to your `webhookUrl` when tracking progresses or completes. Pass `webhookUrl` in `POST /shipments/tracking`; Parcels sends JSON `POST` requests to that URL.
+  name: Parcels App Webhooks API
+  slug: parcelsapp-webhooks-api
 - baseURL: https://parcelsapp.com/api/v3
   baseurl_source: declared
   conformant_ops: 1
   description: Subscription usage and account limits
   name: Parcels App Account API
   slug: parcelsapp-account-api
+- baseURL: https://parcelsapp.com/api/v4
+  baseurl_source: declared
+  description: Estimate total or remaining delivery time from completed journeys. Start with carrier, transport mode, origin country, and destination country; add route detail only when known. This does not start tr
+  name: Parcels App Delivery Estimates API
+  slug: parcelsapp-delivery-estimates-api
 - baseURL: https://parcelsapp.com/api/v3
   baseurl_source: declared
   conformant_ops: 0
   description: Create tracking requests and read results
   name: Parcels App Tracking API
   slug: parcelsapp-tracking-api
-- baseURL: https://parcelsapp.com/api/v3
-  baseurl_source: declared
-  description: Callbacks sent to your `webhookUrl` when tracking progresses or completes. Pass `webhookUrl` in `POST /shipments/tracking`; Parcels sends JSON `POST` requests to that URL.
-  name: Parcels App Webhooks API
-  slug: parcelsapp-webhooks-api
-artifact_total: 14
+artifact_total: 28
+asyncapis:
+- description: ''
+  name: Parcelsapp Webhooks
+  slug: parcelsapp-webhooks
 collections:
 - collection_type: open
   name: Parcels Account API
@@ -83,6 +98,79 @@ collections:
   name: Parcels App Tracking API
   slug: open-parcelsapp
 common:
+- group: agent
+  href: https://artifacts.apis.io/parcelsapp/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/parcelsapp/rules/parcelsapp-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/parcelsapp-rules.yml
+- group: design
+  href: https://artifacts.apis.io/parcelsapp/json-ld/parcelsapp-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/parcelsapp-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/parcelsapp/vocabulary/parcelsapp-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/parcelsapp-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/parcelsapp/asyncapi/parcelsapp-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/parcelsapp-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/parcelsapp/data-model/parcelsapp-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/parcelsapp-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/parcelsapp/errors/parcelsapp-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/parcelsapp-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/parcelsapp/conformance/parcelsapp-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/parcelsapp-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/parcelsapp/llms/parcelsapp-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/parcelsapp-llms.txt
+- group: build
+  href: https://artifacts.apis.io/parcelsapp/mcp/parcelsapp-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/parcelsapp-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/parcelsapp/mcp/parcelsapp-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/parcelsapp-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/parcelsapp/hosts/parcelsapp-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/parcelsapp-hosts.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://parcelsapp.com/en/privacy
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://parcelsapp.com/api-docs
+- group: auth
+  href: https://artifacts.apis.io/parcelsapp/authentication/parcelsapp-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/parcelsapp-authentication.yml
 - group: other
   href: https://artifacts.apis.io/parcelsapp/capabilities/parcelsapp-capability-edges.yml
   title: ''
@@ -153,6 +241,36 @@ finops:
   slug: parcelsapp-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/parcelsapp.png
+json_schemas:
+- name: AccountInfo
+  property_count: 4
+  slug: parcelsapp-account-info
+- name: CreateTrackingRequest
+  property_count: 3
+  slug: parcelsapp-create-tracking-request
+- name: DeliveryEstimateCarrierSearchResponse
+  property_count: 5
+  slug: parcelsapp-delivery-estimate-carrier-search-response
+- name: DeliveryEstimateRequest
+  property_count: 1
+  slug: parcelsapp-delivery-estimate-request
+- name: ErrorResponse
+  property_count: 5
+  slug: parcelsapp-error-response
+- name: TrackingCarrierCatalogResponse
+  property_count: 7
+  slug: parcelsapp-tracking-carrier-catalog-response
+- name: TrackingResponse
+  property_count: 7
+  slug: parcelsapp-tracking-response
+- name: WebhookPayload
+  property_count: 7
+  slug: parcelsapp-webhook-payload
+jsonld:
+- class_count: 40
+  name: Parcelsapp Context
+  property_count: 165
+  slug: parcelsapp-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at parcelsapp.com over HTTP; 3 tools listed.
@@ -162,45 +280,45 @@ modified: '2026-07-11'
 name: Parcels App
 nav: Providers
 network: true
-overview: 'Parcels App publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Account API, Tracking API, and Webhooks API. Tagged areas include Parcel Tracking, Shipment Status, Package Tracking, Logistics, and Shipping.
+overview: 'Parcels App publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Webhooks API, Account API, Delivery Estimates API, and 1 more. Tagged areas include Parcel Tracking, Shipment Status, Package Tracking, Logistics, and Shipping.
 
 
-  The Parcels App catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Parcels App catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Parcels App''s developer surface includes documentation, developer portal, pricing, engineering blog, and 9 more developer resources.'
+  Parcels App''s developer surface includes API reference, authentication, documentation, developer portal, pricing, engineering blog, and 22 more developer resources.'
 plans:
 - name: Parcels App Plans Pricing
   plan_count: 4
   slug: parcelsapp-plans-pricing
-random_paper: 1
+random_paper: 3
 rate_limits:
 - limit_count: 4
   name: Parcels App Rate Limits
   slug: parcelsapp-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 92
+  effective_rule_count: 104
   extends:
   - spectral:oas
   name: Parcels App API Rules
-  rule_count: 51
+  rule_count: 63
   severity_counts:
-    error: 49
+    error: 59
     hint: 0
     info: 1
-    warn: 1
+    warn: 3
   slug: parcelsapp-rules
 score:
-  band: thin
-  composite: 30.9
+  band: developing
+  composite: 44.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.56
+      contribution: -0.69
       facet: regulatory
       mean: 20.4
-      score: 3.3
+      score: 15.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -208,51 +326,63 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.14
+    base: 46.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.87
+    uncapped: 44.63
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 47.5
+    artifact_dirs: 31
+    catalog_earned: 71.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 13.7
   facets:
-    access_clarity: 27.7
-    contract_governance: 13.6
-    contract_quality: 51.3
-    developer_ergonomics: 28.6
-    discoverability: 75.0
-    operational_transparency: 7.1
+    access_clarity: 36.2
+    contract_governance: 22.0
+    contract_quality: 72.1
+    developer_ergonomics: 41.3
+    discoverability: 80.0
+    operational_transparency: 14.3
   previous_composite: 30.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 3
+      total: 4
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 3.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 15.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/parcelsapp/parcelsapp-2026-08-07T191439.png
 security:
+- kind: authentication
+  name: Parcels App Authentication
+  slug: parcelsapp-authentication
+  summary_line: http · 1 scheme
 - kind: domain-security
   name: Parcels App Domain Security
   slug: parcelsapp-domain-security
   summary_line: TLSv1.2 · DMARC
+skill_count: 2
+skills:
+- name: parcelsapp-get-delivery-estimate
+  slug: parcelsapp-get-delivery-estimate
+- name: parcelsapp-tracking-request
+  slug: parcelsapp-tracking-request
 slug: parcelsapp
 tags:
 - Parcel Tracking

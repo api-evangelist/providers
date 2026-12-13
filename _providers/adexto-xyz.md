@@ -15,13 +15,13 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.7
-  scored_at: '2026-11-28'
+  score: 37.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -60,7 +61,7 @@ apis:
   description: The X402 API from ADEXTO — 1 operation(s) for x402.
   name: ADEXTO X402 API
   slug: adexto-xyz-x402-api
-artifact_total: 8
+artifact_total: 7
 common:
 - group: agent
   href: https://artifacts.apis.io/adexto-xyz/agentic-access/adexto-xyz-agentic-access.yml
@@ -189,7 +190,7 @@ overview: 'ADEXTO publishes 1 API contract indexed on the [APIs.io](https://apis
 
 
   ADEXTO''s developer surface includes getting-started guide, documentation, and 21 more developer resources.'
-random_paper: 13
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -203,38 +204,33 @@ rules:
     info: 1
     warn: 1
   slug: adexto-xyz-rules
-scopes:
-- name: ADEXTO Scopes
-  scope_count: 0
-  slug: adexto-xyz-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 44.6
+  composite: 43.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
-    base: 42.63
+    base: 42.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.63
+    uncapped: 43.02
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 60.9
     contract_governance: 18.2
     contract_quality: 56.0
-    developer_ergonomics: 27.9
+    developer_ergonomics: 27.2
     discoverability: 68.3
     operational_transparency: 14.3
   needs_work:
@@ -259,14 +255,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/adexto-xyz/adexto-xyz-2026-12-08T091121.png
 security:
 - kind: authentication
   name: ADEXTO Authentication

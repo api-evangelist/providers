@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 68.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -81,8 +83,13 @@ apis:
   description: The Sellers API from kleinanzeigen-agent-de — 2 operation(s) for sellers.
   name: kleinanzeigen-agent-de Sellers API
   slug: kleinanzeigen-agent-de-sellers-api
-artifact_total: 19
+artifact_total: 18
 common:
+- group: other
+  href: https://artifacts.apis.io/kleinanzeigen-agent-de/capabilities/kleinanzeigen-agent-de-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/kleinanzeigen-agent-de-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/kleinanzeigen-agent-de/agentic-access/kleinanzeigen-agent-de-agentic-access.yml
   title: ''
@@ -233,6 +240,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/kleinanzeigen-agent-de-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://kleinanzeigen-agent.de/.well-known/agent-skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -271,7 +282,7 @@ overview: 'kleinanzeigen-agent-de publishes 1 API contract, indexed on the [APIs
   The kleinanzeigen-agent-de catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  kleinanzeigen-agent-de''s developer surface includes authentication, sandbox, documentation, engineering blog, pricing, signup flow, support, and 25 more developer resources.'
+  kleinanzeigen-agent-de''s developer surface includes authentication, sandbox, documentation, engineering blog, pricing, signup flow, support, and 27 more developer resources.'
 plans:
 - name: kleinanzeigen-agent-de Plans Pricing
   plan_count: 0
@@ -294,38 +305,33 @@ rules:
     info: 1
     warn: 1
   slug: kleinanzeigen-agent-de-rules
-scopes:
-- name: kleinanzeigen-agent-de Scopes
-  scope_count: 0
-  slug: kleinanzeigen-agent-de-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 46.7
+  composite: 45.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
-    base: 44.68
+    base: 44.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.67
+    uncapped: 45.02
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 53.2
     catalog_earned_first_party: 0.0
     catalog_gap: 61.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 55.9
-    developer_ergonomics: 42.1
+    developer_ergonomics: 41.2
     discoverability: 85.0
     operational_transparency: 7.1
   jurisdiction:
@@ -358,9 +364,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

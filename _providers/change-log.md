@@ -4,6 +4,6 @@ layout: provider
 name: change-log
 nav: Providers
 network: true
-random_paper: 19
+random_paper: 1
 slug: change-log
 ---

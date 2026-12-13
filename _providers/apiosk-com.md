@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 55.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -103,7 +105,7 @@ apis:
   description: The Usage API from Apiosk — 1 operation(s) for usage.
   name: Apiosk Usage API
   slug: apiosk-com-usage-api
-artifact_total: 26
+artifact_total: 25
 common:
 - group: start
   title: ''
@@ -278,6 +280,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/apiosk-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apiosk/apiosk-gateway-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apiosk/cursor-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.apiosk.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.apiosk.com/.well-known/skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -339,12 +357,12 @@ overview: 'Apiosk publishes 1 API contract, indexed on the [APIs.io](https://api
   The Apiosk catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Apiosk''s developer surface includes signup flow, changelog, authentication, engineering blog, documentation, API reference, getting-started guide, and 30 more developer resources.'
+  Apiosk''s developer surface includes signup flow, changelog, authentication, engineering blog, documentation, API reference, getting-started guide, and 34 more developer resources.'
 plans:
 - name: Apiosk Plans Pricing
   plan_count: 0
   slug: apiosk-com-plans-pricing
-random_paper: 23
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Apiosk Rate Limits
@@ -362,21 +380,16 @@ rules:
     info: 3
     warn: 5
   slug: apiosk-com-rules
-scopes:
-- name: Apiosk Scopes
-  scope_count: 0
-  slug: apiosk-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 55.3
+  band: developing
+  composite: 51.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.51
+      contribution: 1.14
       facet: regulatory
       mean: 15.1
-      score: 31.8
+      score: 22.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -384,22 +397,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.53
+    base: 51.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.33
+    uncapped: 51.58
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.7
   facets:
-    access_clarity: 48.9
+    access_clarity: 38.3
     contract_governance: 22.0
     contract_quality: 70.8
-    developer_ergonomics: 56.5
+    developer_ergonomics: 55.2
     discoverability: 83.9
     operational_transparency: 28.6
   needs_work:
@@ -424,13 +437,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 22.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/apiosk-com/apiosk-com-2026-12-08T192434.png
 security:
 - kind: authentication
   name: Apiosk Authentication

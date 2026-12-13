@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.4
-  scored_at: '2026-11-28'
+  score: 38.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -61,26 +63,51 @@ apis:
   baseurl_source: declared
   description: The Images API from RouterPlex — 1 operation(s) for images.
   name: RouterPlex Images API
+  phrasing_intents:
+  - id: createImageGeneration
+    intent: Generate an image from a prompt
+    question: How do I generate an image from a text prompt through RouterPlex?
+  phrasing_ops: 1
   slug: routerplex-images-api
 - baseURL: https://api.routerplex.com/v1
   baseurl_source: declared
   description: The Messages API from RouterPlex — 1 operation(s) for messages.
   name: RouterPlex Messages API
+  phrasing_intents:
+  - id: createMessage
+    intent: Send a message to an Anthropic-compatible model
+    question: How do I send a chat message to an Anthropic model through RouterPlex?
+  phrasing_ops: 1
   slug: routerplex-messages-api
 - baseURL: https://api.routerplex.com/v1
   baseurl_source: declared
   description: The Models API from RouterPlex — 1 operation(s) for models.
   name: RouterPlex Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List models available to my key
+    question: Which models can my RouterPlex API key access?
+  phrasing_ops: 1
   slug: routerplex-models-api
 - baseURL: https://api.routerplex.com/v1
   baseurl_source: declared
   description: The Responses API from RouterPlex — 1 operation(s) for responses.
   name: RouterPlex Responses API
+  phrasing_intents:
+  - id: createCodexResponse
+    intent: Respond to a Codex custom provider request
+    question: How do I send a Responses API reply back to a Codex custom model provider?
+  phrasing_ops: 1
   slug: routerplex-responses-api
 - baseURL: https://api.routerplex.com/v1
   baseurl_source: declared
   description: The Chat Completions API from RouterPlex — 1 operation(s) for chat completions.
   name: RouterPlex Chat Completions API
+  phrasing_intents:
+  - id: createChatCompletion
+    intent: Get a chat completion
+    question: How do I send a chat message and get a reply back?
+  phrasing_ops: 1
   slug: routerplex-chat-completions-api
 artifact_total: 22
 collections:
@@ -295,6 +322,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/routerplex-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://routerplex.com/.well-known/agent-skills/index.json
 created: '2026-07-26'
 description: RouterPlex is an OpenAI- and Anthropic-compatible AI gateway that fronts 64 chat and image models from 15 vendors — OpenAI, Anthropic, Google, DeepSeek, Moonshot, Alibaba, MiniMax, Zhipu, xAI and others — behind one API key and one prepaid balance, at vendor list prices with no markup and no top-up fee. It exposes OpenAI Chat Completions, the OpenAI Responses route for Codex, Anthropic Messages, image generation and a model catalog on a single v1 REST surface, so the official OpenAI and Anthropic SDKs work unmodified with only a base URL change. Per-key hard spend budgets, model allowlists and optional RPM/TPM limits are the containment model for autonomous agents. RouterPlex also runs an anonymous read-only MCP server for model discovery and publishes an RFC 9727 API catalog, an OpenAPI 3.1 description, llms.txt and Markdown pricing and benchmark companions.
 finops:
@@ -321,7 +352,7 @@ overview: 'RouterPlex publishes 1 API contract, indexed on the [APIs.io](https:/
   The RouterPlex catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  RouterPlex''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 36 more developer resources.'
+  RouterPlex''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 37 more developer resources.'
 plans:
 - name: RouterPlex Plans
   plan_count: 4
@@ -348,15 +379,15 @@ rules:
     warn: 1
   slug: routerplex-rules
 score:
-  band: developing
-  composite: 50.3
+  band: strong
+  composite: 59.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.22
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 13.6
+      score: 17.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -364,9 +395,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.2
+    base: 59.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.27
+    uncapped: 59.36
   coverage:
     artifact_dirs: 38
     catalog_earned: 68.5
@@ -374,12 +405,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.1
   facets:
-    access_clarity: 64.9
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 60.9
-    developer_ergonomics: 39.9
+    developer_ergonomics: 64.5
     discoverability: 85.0
     operational_transparency: 33.3
   previous_composite: 50.3
@@ -398,10 +429,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

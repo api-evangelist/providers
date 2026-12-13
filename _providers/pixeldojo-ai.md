@@ -1,60 +1,119 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
+  confidence: medium
+  label: Paid
   onboarding: unknown
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: partial
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
-    dry_run_mode: false
+    dry_run_mode: true
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: false
-    pagination_ratio: false
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    pagination_ratio: paginated
     protected_resource_metadata: verified
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-11-28'
+  score: 54.3
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 7
+  human_in_the_loop: 0
+  name: PixelDojo Agentic Access
+  operation_count: 18
+  slug: pixeldojo-ai-agentic-access
+  summary_line: 18 operations · 7 acting
 api_count: 1
 apis:
-- baseURL: https://cdn.pixeldojo.ai
+- baseURL: https://pixeldojo.ai/api/v1
   baseurl_source: declared
-  description: 'Pixel Dojo API as documented publicly: 22 operations. Contract generated from the documentation by API Evangelist (2026-11-21); not the provider''s own document.'
-  name: Pixel Dojo API
-  slug: pixeldojo-ai-api
-artifact_total: 11
+  description: 'Async REST API for AI image and video generation: list models and fetch each model''s canonical request schema, submit generation jobs, poll job status or inspect and replay terminal webhooks, upload i'
+  name: PixelDojo API
+  slug: pixeldojo-api
+- description: 'Hosted Model Context Protocol server exposing PixelDojo image, video, audio, character, workflow and library tools to Claude, Cursor, Codex, ChatGPT and other MCP clients, authenticated by OAuth or a '
+  name: PixelDojo MCP Server
+  slug: pixeldojo-mcp
+artifact_total: 23
 common:
-- group: docs
+- group: design
+  href: https://artifacts.apis.io/pixeldojo-ai/conventions/pixeldojo-ai-conventions.yml
   title: ''
-  type: Documentation
-  url: https://pixeldojo.ai/guides
+  type: Conventions
+  url: conventions/pixeldojo-ai-conventions.yml
+- group: build
+  href: https://artifacts.apis.io/pixeldojo-ai/mcp/pixeldojo-ai-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/pixeldojo-ai-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/pixeldojo-ai/mcp/pixeldojo-ai-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/pixeldojo-ai-mcp.yml
+- group: build
+  href: https://artifacts.apis.io/pixeldojo-ai/packages/pixeldojo-ai-packages.yml
+  title: ''
+  type: Packages
+  url: packages/pixeldojo-ai-packages.yml
+- group: build
+  title: ''
+  type: SDKs
+  url: https://www.npmjs.com/package/@pixeldojo/sdk
+- group: agent
+  href: https://artifacts.apis.io/pixeldojo-ai/agentic-access/pixeldojo-ai-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/pixeldojo-ai-agentic-access.yml
+- group: agent
+  href: https://artifacts.apis.io/pixeldojo-ai/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/pixeldojo-ai/errors/pixeldojo-ai-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/pixeldojo-ai-problem-types.yml
+- group: build
+  href: https://artifacts.apis.io/pixeldojo-ai/integrations/pixeldojo-ai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/pixeldojo-ai-integration-edges.yml
+- group: auth
+  href: https://artifacts.apis.io/pixeldojo-ai/authentication/pixeldojo-ai-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/pixeldojo-ai-authentication.yml
 - group: commercial
   href: https://artifacts.apis.io/pixeldojo-ai/plans/pixeldojo-ai-plans-pricing.yml
   title: ''
@@ -109,10 +168,6 @@ common:
   title: ''
   type: TrustCenter
   url: https://pixeldojo.ai/trust
-- group: build
-  title: ''
-  type: SDKs
-  url: https://www.npmjs.com/package/@pixeldojo/sdk
 - group: company
   title: ''
   type: Newsroom
@@ -134,14 +189,6 @@ common:
   title: ''
   type: Website
   url: https://pixeldojo.ai/
-- group: docs
-  title: ''
-  type: APIReference
-  url: https://pixeldojo.ai/api/
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://pixeldojo.ai/pricing/
 - group: commercial
   title: ''
   type: TermsOfService
@@ -150,18 +197,56 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://pixeldojo.ai/privacy/
-coverage:
-  checked: '2026-11-21'
-  detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL files were discoverable at the API host despite probing known endpoints.
-  evidence:
-  - status: 0
-    url: https://api.pixeldojo.ai/openapi.json
-  reason: no-machine-readable-spec
-  state: unreadable
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://pixeldojo.ai/api-docs
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://pixeldojo.ai/api-docs
+- group: docs
+  title: ''
+  type: Guides
+  url: https://pixeldojo.ai/guides
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://pixeldojo.ai/api-platform
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://pixeldojo.ai/api-platform
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/pixeldojo
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://pixeldojo.ai/.well-known/agent-skills/index.json
 created: '2026-11-21'
-description: Pixel Dojo is an AI-powered creative platform that offers image and video generation across 140+ models. Users can create visuals by describing prompts, with tools for editing, face swapping, and video production. The service provides subscription plans starting at $10/month, supports a community gallery, and integrates with various AI models like Flux, Ideogram, and Qwen. It targets creators, marketers, and developers looking to automate content creation.
+description: PixelDojo is an AI image, video and audio generation platform with a web studio and an agent-first async REST API that puts top image and video models behind one key. Developers discover a model, fetch its JSON request schema, submit a job and then poll, wait in one call or receive a webhook; API usage is pay-as-you-go from a prepaid balance with no subscription required, and failed runs are not charged. PixelDojo also runs a hosted MCP server at pixeldojo.ai/mcp (OAuth or API key), a local npx MCP install, and a TypeScript SDK on npm.
 image: https://pixeldojo.ai/images/pixeldojo-share-card.jpg
 json_schemas:
+- name: Brand OverlaysRequest
+  property_count: 35
+  slug: pixeldojo-ai-brand-overlay-request
+- name: Flux 2 Dev + LoRARequest
+  property_count: 20
+  slug: pixeldojo-ai-flux2-dev-lora-request
+- name: Flux 2 DevRequest
+  property_count: 20
+  slug: pixeldojo-ai-flux2-dev-request
+- name: Flux 2 Klein 4BRequest
+  property_count: 20
+  slug: pixeldojo-ai-flux2-klein4b-request
+- name: Flux 2 Klein 9BRequest
+  property_count: 20
+  slug: pixeldojo-ai-flux2-klein9b-request
+- name: Flux 2 Klein 9B + LoRARequest
+  property_count: 20
+  slug: pixeldojo-ai-flux2-lora-request
 - name: GetApiV1JobsJobidResponse
   property_count: 5
   slug: pixeldojo-ai-get-api-v1-jobs-jobid-response
@@ -186,38 +271,46 @@ jsonld:
   property_count: 34
   slug: pixeldojo-ai-context
 layout: provider
-modified: '2026-11-21'
-name: Pixel Dojo
+mcp_servers:
+- description: Remote MCP server at pixeldojo.ai requiring OAuth; 31 tools listed.
+  name: PixelDojo MCP Server
+  slug: pixeldojo-mcp-server
+modified: '2026-12-03'
+name: PixelDojo
 nav: Providers
 network: true
-overview: 'Pixel Dojo is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Image Generation, Video Generation, Creative Platform, and Subscription.
+overview: 'PixelDojo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs. Tagged areas include Artificial Intelligence, Image Generation, Video Generation, Creative Platform, and Subscription.
 
 
-  The Pixel Dojo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The PixelDojo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Pixel Dojo''s developer surface includes documentation, changelog, API reference, pricing, and 18 more developer resources.'
+  PixelDojo''s developer surface includes authentication, changelog, documentation, API reference, pricing, and 30 more developer resources.'
 plans:
-- name: Pixel Dojo Plans Pricing
-  plan_count: 4
+- name: PixelDojo Plans Pricing
+  plan_count: 1
   slug: pixeldojo-ai-plans-pricing
-random_paper: 25
+random_paper: 17
+rate_limits:
+- limit_count: 0
+  name: PixelDojo Rate Limits
+  slug: pixeldojo-ai-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 85
+  effective_rule_count: 95
   extends:
   - spectral:oas
-  name: Pixel Dojo API Rules
-  rule_count: 44
+  name: PixelDojo API Rules
+  rule_count: 54
   severity_counts:
-    error: 41
+    error: 40
     hint: 0
-    info: 1
-    warn: 2
+    info: 4
+    warn: 10
   slug: pixeldojo-ai-rules
 score:
   band: developing
-  composite: 39.3
+  composite: 52.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -226,54 +319,72 @@ score:
       mean: 17.9
       score: 21.8
       weight: 0.15
-    base: 38.67
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 47.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.26
+    uncapped: 52.18
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 74.8
-    catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    artifact_dirs: 25
+    catalog_earned: 70.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 4.2
   facets:
-    access_clarity: 68.1
+    access_clarity: 59.6
     contract_governance: 22.0
-    contract_quality: 28.9
-    developer_ergonomics: 23.8
-    discoverability: 85.7
-    operational_transparency: 14.3
+    contract_quality: 49.7
+    developer_ergonomics: 45.9
+    discoverability: 86.7
+    operational_transparency: 19.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 48.0
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 1
-      marker_coverage: 100.0
-      total: 1
-    mcp: derived
+      marker_coverage: 50.0
+      total: 2
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 50.0
 security:
+- kind: authentication
+  name: PixelDojo Authentication
+  slug: pixeldojo-ai-authentication
+  summary_line: http · 1 scheme
 - kind: domain-security
-  name: Pixel Dojo Domain Security
+  name: PixelDojo Domain Security
   slug: pixeldojo-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: pixeldojo-ai-generate-media
+  slug: pixeldojo-ai-generate-media
 slug: pixeldojo-ai
 tags:
 - Artificial Intelligence
@@ -281,5 +392,7 @@ tags:
 - Video Generation
 - Creative Platform
 - Subscription
+- MCP
+- Pay-as-you-go
 website: https://pixeldojo.ai/
 ---

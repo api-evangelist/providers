@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 0
 artifact_total: 1
 common:
@@ -108,7 +107,7 @@ overview: 'Magentic is profiled on the [APIs.io](https://apis.io/) network. Tagg
 
 
   Magentic''s developer surface includes documentation, support, and 8 more developer resources.'
-random_paper: 8
+random_paper: 0
 score:
   band: emerging
   composite: 11.6
@@ -153,8 +152,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 9.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

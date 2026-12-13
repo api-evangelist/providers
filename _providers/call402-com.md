@@ -16,8 +16,9 @@ agent_readiness:
     agent_card: flavored
     agent_skills: false
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.5
-  scored_at: '2026-11-28'
+  score: 25.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -161,6 +163,11 @@ apis:
   slug: call402-com-x402-integration-pack-api
 artifact_total: 25
 common:
+- group: other
+  href: https://artifacts.apis.io/call402-com/capabilities/call402-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/call402-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/call402-com/agentic-access/call402-com-agentic-access.yml
   title: ''
@@ -232,12 +239,12 @@ overview: 'x402 Agent Services publishes 1 API contract, indexed on the [APIs.io
   The x402 Agent Services catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  x402 Agent Services'' developer surface includes pricing and 11 more developer resources.'
+  x402 Agent Services'' developer surface includes pricing and 12 more developer resources.'
 plans:
 - name: x402 Agent Services Plans Pricing
   plan_count: 1
   slug: call402-com-plans-pricing
-random_paper: 16
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -272,7 +279,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 24.82
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 47.5
     catalog_earned_first_party: 8.0
     catalog_gap: 67.5
@@ -308,12 +315,13 @@ score:
     regime: Payments
     regime_id: payments
     score: 4.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/call402-com/call402-com-2026-12-08T195215.png
 security:
 - kind: domain-security
   name: x402 Agent Services Domain Security

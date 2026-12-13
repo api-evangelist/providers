@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 5
 apis:
 - description: Persistent URLs into the Stanford Digital Repository. GET /{druid} returns HTML, /{druid}.xml returns the cocina publicObject document, /{druid}.mods returns MODS 3.7. Open, no credential. Verified li
@@ -154,7 +156,7 @@ apis:
   description: Operations about workspaces
   name: Stanford University Workspaces API
   slug: stanford-workspaces-api
-artifact_total: 43
+artifact_total: 42
 common:
 - group: commercial
   title: ''
@@ -403,7 +405,7 @@ plans:
 - name: Stanford University Plans Pricing
   plan_count: 2
   slug: stanford-plans-pricing
-random_paper: 7
+random_paper: 25
 rate_limits:
 - limit_count: 1
   name: Stanford University Rate Limits
@@ -420,21 +422,16 @@ rules:
     info: 0
     warn: 0
   slug: stanford-rules
-scopes:
-- name: Stanford University Scopes
-  scope_count: 0
-  slug: stanford-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 47.3
+  composite: 45.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.88
+      contribution: 0.51
       facet: regulatory
       mean: 18.4
-      score: 30.9
+      score: 21.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -442,9 +439,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.11
+    base: 45.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.28
+    uncapped: 45.7
   coverage:
     artifact_dirs: 29
     catalog_earned: 57.3
@@ -452,12 +449,12 @@ score:
     catalog_gap: 57.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 55.3
     contract_governance: 3.8
     contract_quality: 69.4
-    developer_ergonomics: 48.8
+    developer_ergonomics: 47.7
     discoverability: 62.5
     operational_transparency: 9.5
   jurisdiction:
@@ -480,9 +477,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 30.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 21.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

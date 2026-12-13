@@ -37,11 +37,10 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -118,11 +117,6 @@ collections:
   name: MapQuest Directions API
   slug: open-mapquest
 common:
-- group: other
-  href: https://artifacts.apis.io/mapquest/capabilities/mapquest-capability-edges.yml
-  title: ''
-  type: CapabilityMap
-  url: capabilities/mapquest-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/mapquest/plans/mapquest-plans-pricing.yml
   title: ''
@@ -228,18 +222,18 @@ modified: '2026-05-19'
 name: MapQuest
 nav: Providers
 network: true
-overview: 'MapQuest publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Directions API, and 9 more. Tagged areas include Geocoding, Mapping, Maps, Navigation, and Routing.
+overview: 'MapQuest publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Directions API, and 9 more. Tagged areas include Geocoding, Mapping, Maps, Navigation, and Routing.
 
 
   The MapQuest catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  MapQuest''s developer surface includes developer portal, getting-started guide, signup flow, support, engineering blog, and 16 more developer resources.'
+  MapQuest''s developer surface includes developer portal, getting-started guide, signup flow, support, engineering blog, and 15 more developer resources.'
 plans:
 - name: MapQuest Plans Pricing
   plan_count: 3
   slug: mapquest-plans-pricing
-random_paper: 22
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: MapQuest Rate Limits
@@ -259,7 +253,7 @@ rules:
   slug: mapquest-rules
 score:
   band: thin
-  composite: 36.5
+  composite: 35.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -274,11 +268,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 38.31
+    base: 36.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.51
+    uncapped: 35.16
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 20
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -288,11 +282,11 @@ score:
   facets:
     access_clarity: 44.7
     contract_governance: 13.6
-    contract_quality: 44.0
+    contract_quality: 38.6
     developer_ergonomics: 42.9
     discoverability: 66.1
     operational_transparency: 11.9
-  previous_composite: 36.5
+  previous_composite: 35.2
   provenance:
     agentic_access: derived
     contracts:
@@ -306,8 +300,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

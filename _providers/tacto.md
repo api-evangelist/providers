@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 12.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 3
 common:
@@ -116,7 +118,7 @@ overview: 'Tacto is profiled on the [APIs.io](https://apis.io/) network. Tagged 
 
 
   Tacto''s developer surface includes engineering blog, support, and 11 more developer resources.'
-random_paper: 19
+random_paper: 7
 score:
   band: emerging
   composite: 16.6
@@ -128,9 +130,9 @@ score:
       mean: 15.1
       score: 23.6
       weight: 0.15
-    base: 15.31
+    base: 15.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.59
+    uncapped: 16.57
   coverage:
     artifact_dirs: 11
     catalog_earned: 27.0
@@ -143,7 +145,7 @@ score:
     access_clarity: 23.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 51.7
     operational_transparency: 14.3
   jurisdiction:
@@ -168,8 +170,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

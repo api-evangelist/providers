@@ -13,6 +13,6 @@ layout: provider
 name: krishparekhdev-com
 nav: Providers
 network: true
-random_paper: 17
+random_paper: 15
 slug: krishparekhdev-com
 ---

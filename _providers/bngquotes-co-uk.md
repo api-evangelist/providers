@@ -118,7 +118,7 @@ name: BNG Quotes
 nav: Providers
 network: true
 overview: BNG Quotes is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biodiversity, Net Gain, United Kingdom, and Ecology.
-random_paper: 0
+random_paper: 24
 security:
 - kind: domain-security
   name: BNG Quotes Domain Security

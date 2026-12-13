@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.4
-  scored_at: '2026-11-28'
+  score: 17.2
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: EVM-compatible JSON-RPC interface for Kite Chain mainnet (chain ID 2366, native token KITE), available over HTTPS and WSS from a global endpoint plus Virginia, Tokyo, and Ireland regional endpoints.
@@ -215,6 +217,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/kite-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/gokite-ai/passport-skills
 created: '2026-07-17'
 description: Kite (gokite.ai, formerly Zettablock) builds agentic payment infrastructure for the machine-to-machine economy. Kite Agent Passport gives autonomous AI agents their own identity, a funded wallet, user-set spending rules, delegated payment authority, and verifiable on-chain receipts, driven from a coding agent through the kpass and ksearch CLIs and a set of published Passport agent skills. Kite also operates Kite Chain, an EVM-compatible Avalanche-subnet Layer 1 (mainnet chain ID 2366, testnet 2368) with public HTTPS and WSS JSON-RPC endpoints, a stablecoin gasless transfer relayer built on EIP-3009 signed authorizations, and an x402 HTTP-402 payment surface with support for the Stripe/Tempo Machine Payments Protocol (MPP). Kite raised an $18M Series A led by PayPal Ventures and General Catalyst in September 2025.
 image: https://gokite.ai/preview-newkiteai.png
@@ -230,11 +236,11 @@ network: true
 overview: 'Kite is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Agentic Payments, AI Agents, x402, Stablecoins, and Blockchain.
 
 
-  Kite''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, CLI, changelog, and 27 more developer resources.'
-random_paper: 13
+  Kite''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, CLI, changelog, and 28 more developer resources.'
+random_paper: 9
 score:
   band: thin
-  composite: 37.3
+  composite: 37.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -243,9 +249,9 @@ score:
       mean: 19.5
       score: 17.0
       weight: 0.15
-    base: 37.65
+    base: 37.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.27
+    uncapped: 37.39
   coverage:
     artifact_dirs: 24
     catalog_earned: 40.0
@@ -253,12 +259,12 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 73.8
+    developer_ergonomics: 74.4
     discoverability: 76.7
     operational_transparency: 38.1
   previous_composite: 37.3
@@ -272,8 +278,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 17.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

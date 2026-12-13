@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-28'
+  score: 29.5
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: GraphQL API for accessing book data, user progress, and community content.
@@ -55,7 +57,7 @@ apis:
   description: 'Hardcover API as documented publicly: 4 operations. Contract generated from the documentation by API Evangelist (2026-10-28); not the provider''s own document.'
   name: Hardcover API
   slug: hardcover-api
-artifact_total: 10
+artifact_total: 9
 common:
 - group: design
   href: https://artifacts.apis.io/hardcover/rules/hardcover-rules.yml
@@ -217,7 +219,7 @@ overview: 'Hardcover is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
 
 
   Hardcover''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 21 more developer resources.'
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Hardcover Rate Limits
@@ -235,25 +237,20 @@ rules:
     info: 1
     warn: 1
   slug: hardcover-rules
-scopes:
-- name: Hardcover Scopes
-  scope_count: 0
-  slug: hardcover-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 38.2
+  composite: 35.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.59
+      contribution: 1.11
       facet: regulatory
       mean: 15.1
-      score: 32.4
+      score: 22.5
       weight: 0.15
-    base: 35.62
+    base: 34.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.22
+    uncapped: 35.8
   coverage:
     artifact_dirs: 23
     catalog_earned: 53.2
@@ -261,14 +258,14 @@ score:
     catalog_gap: 61.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.4
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 19.9
-    developer_ergonomics: 70.7
+    developer_ergonomics: 69.1
     discoverability: 76.8
-    operational_transparency: 47.6
+    operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -290,9 +287,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 22.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

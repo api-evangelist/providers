@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 6.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 6
 apis:
 - description: Chainguard API v2 is the current REST API for the Chainguard platform. Endpoints cover Identity and Access Management (IAM), image registry operations, and vulnerability data under /iam/v2beta1/, /reg
@@ -164,6 +166,22 @@ common:
   title: ''
   type: AgentSkills
   url: https://www.chainguard.dev/unchained/introducing-chainguard-agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/chainguard-dev/cg-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/chainguard-dev/chainguard-cursor-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.chainguard.dev/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://chainguard.dev/.well-known/agent-skills/index.json
 created: '2026-03-26'
 description: Chainguard builds, secures, and maintains a catalog of hardened, minimal container images and software supply chain security tools. Its flagship Chainguard Images rebuild open source software from source daily on a zero-known-CVE promise, signed with Sigstore, and distributed through the cgr.dev registry. The Chainguard platform exposes REST APIs, a command- line tool (chainctl), a Terraform provider, and an SDK for managing organizations, IAM, image repositories, registries, vulnerabilities, and event subscriptions. Chainguard Libraries extends the model to language ecosystems (Java, Python, Go, Node.js).
 features:
@@ -210,19 +228,19 @@ network: true
 overview: 'Chainguard is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Cloud-Native, Container Images, Containers, DevSecOps, and Kubernetes.
 
 
-  Chainguard''s developer surface includes documentation, academy / training, engineering blog, GitHub presence, pricing, signup flow, developer console, and 16 more developer resources.'
+  Chainguard''s developer surface includes documentation, academy / training, engineering blog, GitHub presence, pricing, signup flow, developer console, and 20 more developer resources.'
 plans:
 - name: Chainguard Plans Pricing
   plan_count: 3
   slug: chainguard-plans-pricing
-random_paper: 6
+random_paper: 10
 rate_limits:
 - limit_count: 5
   name: Chainguard Rate Limits
   slug: chainguard-rate-limits
 score:
   band: emerging
-  composite: 22.6
+  composite: 22.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -231,9 +249,9 @@ score:
       mean: 15.1
       score: 11.8
       weight: 0.15
-    base: 23.11
+    base: 22.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.62
+    uncapped: 22.42
   coverage:
     artifact_dirs: 10
     catalog_earned: 41.0
@@ -241,12 +259,12 @@ score:
     catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 39.8
+    developer_ergonomics: 38.8
     discoverability: 69.6
     operational_transparency: 23.8
   previous_composite: 22.6
@@ -257,8 +275,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

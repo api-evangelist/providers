@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,8 +34,9 @@ agent_readiness:
     mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-28'
+  score: 34.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 0
@@ -52,7 +54,7 @@ agentic_access:
   operation_count: 50
   slug: conduit-agentic-access
   summary_line: 50 operations · 50 acting
-api_count: 1
+api_count: 3
 apis:
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
@@ -554,7 +556,67 @@ apis:
     question: How do I set up a Zircuit mainnet node?
   phrasing_ops: 1
   slug: conduit-zircuit-mainnet-api
-artifact_total: 114
+- baseURL: https://mpp.conduit.xyz
+  baseurl_source: declared
+  description: The Base Mainnet API from Conduit, for base mainnet.
+  name: Conduit Base Mainnet API
+  slug: conduit-base-mainnet-api
+- baseURL: https://mpp.conduit.xyz
+  baseurl_source: declared
+  description: The Base Sepolia API from Conduit, for base sepolia.
+  name: Conduit Base Sepolia API
+  slug: conduit-base-sepolia-api
+- baseURL: https://mpp.conduit.xyz
+  baseurl_source: declared
+  description: The Dia Testnet Ywxw5ybu5j API from Conduit, for dia testnet ywxw5ybu5j.
+  name: Conduit Dia Testnet Ywxw5ybu5j API
+  slug: conduit-dia-testnet-ywxw5ybu5j-api
+- baseURL: https://mpp.conduit.xyz
+  baseurl_source: declared
+  description: The Elysium Mainnet API from Conduit, for elysium mainnet.
+  name: Conduit Elysium Mainnet API
+  slug: conduit-elysium-mainnet-api
+- baseURL: https://mpp.conduit.xyz
+  baseurl_source: declared
+  description: The Ethereum Mainnet API from Conduit, for ethereum mainnet.
+  name: Conduit Ethereum Mainnet API
+  slug: conduit-ethereum-mainnet-api
+- baseURL: https://mpp.conduit.xyz
+  baseurl_source: declared
+  description: The Ethereum Sepolia API from Conduit, for ethereum sepolia.
+  name: Conduit Ethereum Sepolia API
+  slug: conduit-ethereum-sepolia-api
+- baseURL: https://mpp.conduit.xyz
+  baseurl_source: declared
+  description: The Gensyn Mainnet API from Conduit, for gensyn mainnet.
+  name: Conduit Gensyn Mainnet API
+  slug: conduit-gensyn-mainnet-api
+- baseURL: https://rpc.plume.org/YOUR_API_KEY
+  baseurl_source: declared
+  description: The JSON RPC Reference API from Conduit, for json rpc reference.
+  name: Conduit JSON RPC Reference API
+  slug: conduit-json-rpc-reference-api
+- baseURL: https://mpp.conduit.xyz
+  baseurl_source: declared
+  description: The Robinhood Mainnet API from Conduit, for robinhood mainnet.
+  name: Conduit Robinhood Mainnet API
+  slug: conduit-robinhood-mainnet-api
+- baseURL: https://mpp.conduit.xyz
+  baseurl_source: declared
+  description: The Robinhood Testnet API from Conduit, for robinhood testnet.
+  name: Conduit Robinhood Testnet API
+  slug: conduit-robinhood-testnet-api
+- baseURL: https://mpp.conduit.xyz
+  baseurl_source: declared
+  description: The Aevo Mainnet Prod 0 API from Conduit — 1 operation(s) for aevo mainnet prod 0.
+  name: Conduit Aevo Mainnet Prod 0 API
+  phrasing_intents:
+  - id: postAevoMainnetProd0
+    intent: Create an Aevo mainnet prod 0 node
+    question: How do I create a node on Aevo mainnet prod 0?
+  phrasing_ops: 1
+  slug: conduit-aevo-mainnet-prod-0-api
+artifact_total: 128
 collections:
 - collection_type: open
   name: Conduit Nodes Aevo Mainnet Prod 0 API
@@ -714,6 +776,56 @@ collections:
   slug: open-conduit-zora-sepolia-0thyhxtf5e-api
 common:
 - group: commercial
+  href: https://artifacts.apis.io/conduit/finops/conduit-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/conduit-finops.yml
+- group: design
+  href: https://artifacts.apis.io/conduit/rules/conduit-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/conduit-rules.yml
+- group: design
+  href: https://artifacts.apis.io/conduit/json-ld/conduit-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/conduit-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/conduit/vocabulary/conduit-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/conduit-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/conduit/data-model/conduit-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/conduit-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/conduit/lifecycle/conduit-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/conduit-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/conduit/errors/conduit-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/conduit-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/conduit/hosts/conduit-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/conduit-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/conduit/integrations/conduit-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/conduit-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/conduit/vendors/conduit-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/conduit-vendors.yml
+- group: commercial
   href: https://artifacts.apis.io/conduit/plans/conduit-plans-pricing.yml
   title: ''
   type: Plans
@@ -822,16 +934,6 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/conduit-changelog.yml
-- group: build
-  href: https://artifacts.apis.io/conduit/packages/conduit-packages.yml
-  title: ''
-  type: Packages
-  url: packages/conduit-packages.yml
-- group: build
-  href: https://artifacts.apis.io/conduit/packages/conduit-packages.yml
-  title: ''
-  type: SDKs
-  url: packages/conduit-packages.yml
 - group: start
   href: https://artifacts.apis.io/conduit/sandbox/conduit-sandbox.yml
   title: ''
@@ -920,6 +1022,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/conduit-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/conduitxyz/skills
 created: '2026-07-17'
 description: Conduit is a blockchain infrastructure provider that lets teams design, deploy, and operate production-grade rollups (OP Stack, Arbitrum Orbit, Agglayer CDK) without running the chain themselves — "you build the product, we run the chain." It offers self-serve rollup deployment, the G3 sequencer, managed high-performance RPC nodes across 60+ networks, a bundled block explorer, account-abstraction bundlers, gas sponsorship, and bridged USDC. Developers reach the JSON-RPC endpoints with an API key appended to the RPC URL, or through the agentic Machine Payments Protocol (MPP) gateway at mpp.conduit.xyz that authenticates with USDC payment channels on Tempo. Conduit powers chains for Aevo, Zora, Mode, and others, and is backed by Paradigm.
 finops:
@@ -931,6 +1037,18 @@ finops:
   slug: conduit-finops
   template: false
 image: https://cdn.prod.website-files.com/66697b36164b98f5f5be828b/68556c0d0fcffff1c39b51c8_conduit-og_image-home.png
+json_schemas:
+- name: alchemy_getTransactionReceipts_Param_block
+  property_count: 1
+  slug: conduit-alchemy-get-transaction-receipts-param-block
+- name: ReceiptInfo
+  property_count: 27
+  slug: conduit-receipt-info
+jsonld:
+- class_count: 36
+  name: Conduit Context
+  property_count: 138
+  slug: conduit-context
 layout: provider
 mcp_servers:
 - description: 'Official hosted MCP server for the Conduit documentation. Connect any MCP client (Claude Code, Cursor, etc.) to search the docs. Verified live: an initialize handshake returns serverInfo fern-docs-mcp'
@@ -940,13 +1058,13 @@ modified: '2026-10-06'
 name: Conduit
 nav: Providers
 network: true
-overview: 'Conduit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 50 APIs, including Aevo Mainnet Prod 0 API, Aevo Testnet K1zx5a2ajj API, Bob Mainnet 0 API, and 47 more. Tagged areas include Company, Crypto Infrastructure, Blockchain, Rollup, and RPC Nodes.
+overview: 'Conduit publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 61 APIs, including Aevo Mainnet Prod 0 API, Aevo Testnet K1zx5a2ajj API, Bob Mainnet 0 API, and 58 more. Tagged areas include Company, Crypto Infrastructure, Blockchain, Rollup, and RPC Nodes.
 
 
-  The Conduit catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Conduit catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Conduit''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 38 more developer resources.'
+  Conduit''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 47 more developer resources.'
 plans:
 - name: Conduit Plans Pricing
   plan_count: 11
@@ -954,27 +1072,27 @@ plans:
 - name: Conduit Price Estimates
   plan_count: 0
   slug: conduit-price-estimates
-random_paper: 4
+random_paper: 2
 rate_limits:
 - limit_count: 3
   name: Conduit Rate Limits
   slug: conduit-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 61
+  effective_rule_count: 71
   extends:
   - spectral:oas
   name: Conduit API Rules
-  rule_count: 20
+  rule_count: 30
   severity_counts:
-    error: 18
+    error: 23
     hint: 0
     info: 1
-    warn: 1
+    warn: 6
   slug: conduit-rules
 score:
-  band: strong
-  composite: 64.7
+  band: exemplar
+  composite: 69.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -989,33 +1107,33 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.33
+    base: 67.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.66
+    uncapped: 69.69
   coverage:
-    artifact_dirs: 39
-    catalog_earned: 68.5
+    artifact_dirs: 46
+    catalog_earned: 92.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 46.5
+    catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.0
   facets:
     access_clarity: 87.2
-    contract_governance: 31.8
-    contract_quality: 40.8
-    developer_ergonomics: 69.0
-    discoverability: 71.7
-    operational_transparency: 76.2
+    contract_governance: 35.6
+    contract_quality: 58.9
+    developer_ergonomics: 60.5
+    discoverability: 80.0
+    operational_transparency: 83.3
   previous_composite: 64.7
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 1.7
       derived: 0
-      marker_coverage: 49.0
-      total: 102
+      marker_coverage: 100.0
+      total: 60
     mcp: first-party
     skills: first-party
   regulatory:
@@ -1024,9 +1142,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -1047,7 +1165,7 @@ security:
 - kind: trust-center
   name: Conduit Trust Center
   slug: conduit-trust-center
-  summary_line: SOC 2 Type 1
+  summary_line: SOC 2, PCI DSS
 skill_count: 1
 skills:
 - name: conduit-rpc-gateway

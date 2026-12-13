@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 17.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API reference for BoundaryAI platform
@@ -56,6 +58,11 @@ apis:
   slug: boundaryai-ai-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/boundaryai-ai/capabilities/boundaryai-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/boundaryai-ai-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/boundaryai-ai/plans/boundaryai-ai-plans-pricing.yml
   title: ''
@@ -221,12 +228,12 @@ overview: 'BoundaryAI is listed with 2 APIs on the [APIs.io](https://apis.io/) n
   The BoundaryAI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BoundaryAI''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 22 more developer resources.'
+  BoundaryAI''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 23 more developer resources.'
 plans:
 - name: BoundaryAI Plans Pricing
   plan_count: 4
   slug: boundaryai-ai-plans-pricing
-random_paper: 17
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 75
@@ -242,7 +249,7 @@ rules:
   slug: boundaryai-ai-rules
 score:
   band: developing
-  composite: 44.0
+  composite: 43.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -251,22 +258,22 @@ score:
       mean: 15.1
       score: 29.4
       weight: 0.15
-    base: 41.86
+    base: 41.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.0
+    uncapped: 43.8
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 63.8
     catalog_earned_first_party: 12.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 78.7
     contract_governance: 35.6
     contract_quality: 22.4
-    developer_ergonomics: 42.9
+    developer_ergonomics: 41.9
     discoverability: 64.3
     operational_transparency: 9.5
   needs_work:
@@ -296,8 +303,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

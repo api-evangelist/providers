@@ -17,14 +17,16 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
@@ -37,16 +39,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.4
-  scored_at: '2026-11-28'
+  score: 44.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 124
   human_in_the_loop: 0
@@ -54,7 +57,7 @@ agentic_access:
   operation_count: 297
   slug: openproject-agentic-access
   summary_line: 297 operations · 124 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://community.openproject.org/api/v3
   baseurl_source: declared
@@ -1136,7 +1139,7 @@ apis:
     question: What does the workspace schema look like?
   phrasing_ops: 4
   slug: openproject-workspaces-api
-- baseURL: https://community.openproject.org/api/v3
+- baseURL: https://qa.openproject-edge.com
   baseurl_source: declared
   description: TBD
   name: OpenProject O Auth2 API
@@ -1149,9 +1152,9 @@ apis:
     question: How do I fetch the client credentials for an OAuth application?
   phrasing_ops: 2
   slug: openproject-oauth2-api
-- baseURL: https://community.openproject.org/api/v3
+- baseURL: https://qa.openproject-edge.com
   baseurl_source: declared
-  description: The user preferences endpoints return collections or single entities of type `UserPreferences`.
+  description: 'The user preferences endpoints return collections or single entities of type `UserPreferences`. The following tables list the different properties of `UserPreferences` entities. ## Linked Properties |'
   name: OpenProject User Preferences API
   phrasing_intents:
   - id: Show_my_preferences
@@ -1162,7 +1165,7 @@ apis:
     question: How do I change my time zone in OpenProject?
   phrasing_ops: 2
   slug: openproject-user-preferences-api
-artifact_total: 132
+artifact_total: 268
 collections:
 - collection_type: open
   name: OpenProject API V3 (Stable) Actions & Capabilities API
@@ -1351,6 +1354,94 @@ collections:
   name: OpenProject API V3 (Stable)
   slug: open-openproject
 common:
+- group: agent
+  href: https://artifacts.apis.io/openproject/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/openproject/rules/openproject-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/openproject-rules.yml
+- group: design
+  href: https://artifacts.apis.io/openproject/json-ld/openproject-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/openproject-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/openproject/vocabulary/openproject-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/openproject-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/openproject/data-model/openproject-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/openproject-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.openproject.org/docs/security-and-privacy/statement-on-security/
+- group: design
+  href: https://artifacts.apis.io/openproject/errors/openproject-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/openproject-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/openproject/conformance/openproject-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/openproject-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/openproject/overlays/openproject-actions-capabilities-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/openproject-actions-capabilities-api-phrasing-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/openproject/well-known/openproject-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/openproject-security.txt
+- group: agent
+  href: https://artifacts.apis.io/openproject/well-known/openproject-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/openproject-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/openproject/hosts/openproject-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/openproject-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/openproject/integrations/openproject-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/openproject-integration-edges.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.openproject.org/de/rechtliches/nutzungsbedingungen/
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://www.openproject.org/roadmap/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.openproject.org/legal/privacy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://community.openproject.org/news
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.openproject.org/docs/release-notes/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.openproject.org/docs/getting-started
 - group: commercial
   href: https://artifacts.apis.io/openproject/finops/openproject-finops.yml
   title: ''
@@ -1423,10 +1514,6 @@ common:
   title: ''
   type: Login
   url: https://community.openproject.org/login
-- group: operate
-  title: ''
-  type: Support
-  url: https://www.openproject.org/docs/support/
 - group: company
   title: ''
   type: Blog
@@ -1442,18 +1529,414 @@ finops:
   slug: openproject-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/openproject.png
+json_schemas:
+- name: ActivityCommentWriteModel
+  property_count: 2
+  slug: openproject-activity-comment-write-model
+- name: ActivityModel
+  property_count: 10
+  slug: openproject-activity-model
+- name: AttachmentModel
+  property_count: 9
+  slug: openproject-attachment-model
+- name: Attachments_Model
+  property_count: 5
+  slug: openproject-attachments-model
+- name: Available_projects_for_time_entriesModel
+  property_count: 0
+  slug: openproject-available-projects-for-time-entries-model
+- name: Available_projects_for_versionsModel
+  property_count: 0
+  slug: openproject-available-projects-for-versions-model
+- name: Available_projects_for_work_packageModel
+  property_count: 0
+  slug: openproject-available-projects-for-work-package-model
+- name: BudgetModel
+  property_count: 1
+  slug: openproject-budget-model
+- name: Budgets_by_ProjectModel
+  property_count: 0
+  slug: openproject-budgets-by-project-model
+- name: Categories_by_WorkspaceModel
+  property_count: 5
+  slug: openproject-categories-by-workspace-model
+- name: CategoryModel
+  property_count: 3
+  slug: openproject-category-model
+- name: ConfigurationModel
+  property_count: 5
+  slug: openproject-configuration-model
+- name: CustomActionModel
+  property_count: 4
+  slug: openproject-custom-action-model
+- name: CustomOptionModel
+  property_count: 3
+  slug: openproject-custom-option-model
+- name: DayCollectionModel
+  property_count: 5
+  slug: openproject-day-collection-model
+- name: DayModel
+  property_count: 5
+  slug: openproject-day-model
+- name: DocumentModel
+  property_count: 5
+  slug: openproject-document-model
+- name: DocumentsModel
+  property_count: 0
+  slug: openproject-documents-model
+- name: EmojiReactionModel
+  property_count: 7
+  slug: openproject-emoji-reaction-model
+- name: EmojiReactions_Model
+  property_count: 5
+  slug: openproject-emoji-reactions-model
+- name: Example_FormModel
+  property_count: 0
+  slug: openproject-example-form-model
+- name: Example_SchemaModel
+  property_count: 0
+  slug: openproject-example-schema-model
+- name: FileLinkCollectionReadModel
+  property_count: 7
+  slug: openproject-file-link-collection-read-model
+- name: FileLinkReadModel
+  property_count: 7
+  slug: openproject-file-link-read-model
+- name: FileUploadForm
+  property_count: 2
+  slug: openproject-file-upload-form
+- name: GridCollectionModel
+  property_count: 7
+  slug: openproject-grid-collection-model
+- name: GridReadModel
+  property_count: 8
+  slug: openproject-grid-read-model
+- name: GridWriteModel
+  property_count: 4
+  slug: openproject-grid-write-model
+- name: GroupCollectionModel
+  property_count: 5
+  slug: openproject-group-collection-model
+- name: GroupModel
+  property_count: 7
+  slug: openproject-group-model
+- name: GroupWriteModel
+  property_count: 2
+  slug: openproject-group-write-model
+- name: HelpTextCollectionModel
+  property_count: 5
+  slug: openproject-help-text-collection-model
+- name: HelpTextModel
+  property_count: 6
+  slug: openproject-help-text-model
+- name: HierarchyItemCollectionModel
+  property_count: 5
+  slug: openproject-hierarchy-item-collection-model
+- name: HierarchyItemReadModel
+  property_count: 8
+  slug: openproject-hierarchy-item-read-model
+- name: List_actionsModel
+  property_count: 0
+  slug: openproject-list-actions-model
+- name: List_available_parent_project_candidatesModel
+  property_count: 5
+  slug: openproject-list-available-parent-project-candidates-model
+- name: List_capabilitiesModel
+  property_count: 0
+  slug: openproject-list-capabilities-model
+- name: List_of_NewsModel
+  property_count: 0
+  slug: openproject-list-of-news-model
+- name: List_workspaces_by_versionModel
+  property_count: 0
+  slug: openproject-list-workspaces-by-version-model
+- name: MarkdownModel
+  property_count: 0
+  slug: openproject-markdown-model
+- name: MeetingCollectionModel
+  property_count: 7
+  slug: openproject-meeting-collection-model
+- name: MeetingModel
+  property_count: 12
+  slug: openproject-meeting-model
+- name: MembershipCollectionModel
+  property_count: 7
+  slug: openproject-membership-collection-model
+- name: MembershipFormModel
+  property_count: 3
+  slug: openproject-membership-form-model
+- name: MembershipReadModel
+  property_count: 6
+  slug: openproject-membership-read-model
+- name: MembershipSchemaModel
+  property_count: 10
+  slug: openproject-membership-schema-model
+- name: MembershipWriteModel
+  property_count: 2
+  slug: openproject-membership-write-model
+- name: NewsCreateModel
+  property_count: 4
+  slug: openproject-news-create-model
+- name: NewsModel
+  property_count: 6
+  slug: openproject-news-model
+- name: NonWorkingDayCollectionModel
+  property_count: 5
+  slug: openproject-non-working-day-collection-model
+- name: NonWorkingDayModel
+  property_count: 4
+  slug: openproject-non-working-day-model
+- name: NotificationCollectionModel
+  property_count: 5
+  slug: openproject-notification-collection-model
+- name: NotificationModel
+  property_count: 9
+  slug: openproject-notification-model
+- name: OAuthApplicationReadModel
+  property_count: 10
+  slug: openproject-oauth-application-read-model
+- name: OAuthClientCredentialsReadModel
+  property_count: 7
+  slug: openproject-oauth-client-credentials-read-model
+- name: Plain_TextModel
+  property_count: 0
+  slug: openproject-plain-text-model
+- name: PortfolioCollectionModel
+  property_count: 7
+  slug: openproject-portfolio-collection-model
+- name: PortfolioModel
+  property_count: 12
+  slug: openproject-portfolio-model
+- name: PostModel
+  property_count: 3
+  slug: openproject-post-model
+- name: PriorityCollectionModel
+  property_count: 5
+  slug: openproject-priority-collection-model
+- name: PriorityModel
+  property_count: 6
+  slug: openproject-priority-model
+- name: ProgramCollectionModel
+  property_count: 7
+  slug: openproject-program-collection-model
+- name: ProgramModel
+  property_count: 12
+  slug: openproject-program-model
+- name: ProjectCollectionModel
+  property_count: 7
+  slug: openproject-project-collection-model
+- name: ProjectConfigurationModel
+  property_count: 6
+  slug: openproject-project-configuration-model
+- name: ProjectModel
+  property_count: 12
+  slug: openproject-project-model
+- name: ProjectPhaseDefinitionCollectionModel
+  property_count: 7
+  slug: openproject-project-phase-definition-collection-model
+- name: ProjectPhaseDefinitionModel
+  property_count: 10
+  slug: openproject-project-phase-definition-model
+- name: ProjectPhaseModel
+  property_count: 7
+  slug: openproject-project-phase-model
+- name: ProjectStorageModel
+  property_count: 6
+  slug: openproject-project-storage-model
+- name: QueriesModel
+  property_count: 0
+  slug: openproject-queries-model
+- name: Query_ColumnModel
+  property_count: 2
+  slug: openproject-query-column-model
+- name: Query_Filter_Instance_SchemaModel
+  property_count: 2
+  slug: openproject-query-filter-instance-schema-model
+- name: Query_Filter_Instance_Schemas_For_WorkspaceModel
+  property_count: 0
+  slug: openproject-query-filter-instance-schemas-for-workspace-model
+- name: Query_Filter_Instance_SchemasModel
+  property_count: 0
+  slug: openproject-query-filter-instance-schemas-model
+- name: Query_FilterModel
+  property_count: 1
+  slug: openproject-query-filter-model
+- name: QueryModel
+  property_count: 16
+  slug: openproject-query-model
+- name: Query_OperatorModel
+  property_count: 2
+  slug: openproject-query-operator-model
+- name: Query_Sort_ByModel
+  property_count: 2
+  slug: openproject-query-sort-by-model
+- name: RelationCollectionModel
+  property_count: 5
+  slug: openproject-relation-collection-model
+- name: RelationReadModel
+  property_count: 9
+  slug: openproject-relation-read-model
+- name: RelationWriteModel
+  property_count: 4
+  slug: openproject-relation-write-model
+- name: ReminderModel
+  property_count: 4
+  slug: openproject-reminder-model
+- name: RevisionModel
+  property_count: 7
+  slug: openproject-revision-model
+- name: RoleModel
+  property_count: 4
+  slug: openproject-role-model
+- name: RolesModel
+  property_count: 0
+  slug: openproject-roles-model
+- name: RootModel
+  property_count: 4
+  slug: openproject-root-model
+- name: Schema_For_Global_QueriesModel
+  property_count: 0
+  slug: openproject-schema-for-global-queries-model
+- name: Schema_For_Workspace_QueriesModel
+  property_count: 0
+  slug: openproject-schema-for-workspace-queries-model
+- name: SchemaModel
+  property_count: 3
+  slug: openproject-schema-model
+- name: SprintCollectionModel
+  property_count: 5
+  slug: openproject-sprint-collection-model
+- name: SprintModel
+  property_count: 9
+  slug: openproject-sprint-model
+- name: Star_QueryModel
+  property_count: 0
+  slug: openproject-star-query-model
+- name: StatusCollectionModel
+  property_count: 5
+  slug: openproject-status-collection-model
+- name: StatusModel
+  property_count: 11
+  slug: openproject-status-model
+- name: StorageFilesModel
+  property_count: 5
+  slug: openproject-storage-files-model
+- name: StorageReadModel
+  property_count: 14
+  slug: openproject-storage-read-model
+- name: StorageWriteModel
+  property_count: 6
+  slug: openproject-storage-write-model
+- name: TimeEntryActivityModel
+  property_count: 7
+  slug: openproject-time-entry-activity-model
+- name: TimeEntryCollectionModel
+  property_count: 5
+  slug: openproject-time-entry-collection-model
+- name: TimeEntryModel
+  property_count: 10
+  slug: openproject-time-entry-model
+- name: TypeModel
+  property_count: 9
+  slug: openproject-type-model
+- name: Types_by_WorkspaceModel
+  property_count: 5
+  slug: openproject-types-by-workspace-model
+- name: TypesModel
+  property_count: 0
+  slug: openproject-types-model
+- name: Unstar_QueryModel
+  property_count: 0
+  slug: openproject-unstar-query-model
+- name: UserCollectionModel
+  property_count: 5
+  slug: openproject-user-collection-model
+- name: UserCreateModel
+  property_count: 9
+  slug: openproject-user-create-model
+- name: UserModel
+  property_count: 15
+  slug: openproject-user-model
+- name: UserNonWorkingTimeCollectionModel
+  property_count: 5
+  slug: openproject-user-non-working-time-collection-model
+- name: UserNonWorkingTimeModel
+  property_count: 5
+  slug: openproject-user-non-working-time-model
+- name: UserPreferencesModel
+  property_count: 0
+  slug: openproject-user-preferences-model
+- name: UserWorkingHoursCollectionModel
+  property_count: 5
+  slug: openproject-user-working-hours-collection-model
+- name: UserWorkingHoursModel
+  property_count: 12
+  slug: openproject-user-working-hours-model
+- name: ValuesPropertyModel
+  property_count: 4
+  slug: openproject-values-property-model
+- name: VersionReadModel
+  property_count: 11
+  slug: openproject-version-read-model
+- name: Version_schemaModel
+  property_count: 0
+  slug: openproject-version-schema-model
+- name: View_actionModel
+  property_count: 0
+  slug: openproject-view-action-model
+- name: View_capabilitiesModel
+  property_count: 0
+  slug: openproject-view-capabilities-model
+- name: View_global_contextModel
+  property_count: 0
+  slug: openproject-view-global-context-model
+- name: View_time_entry_schemaModel
+  property_count: 0
+  slug: openproject-view-time-entry-schema-model
+- name: View_user_schemaModel
+  property_count: 0
+  slug: openproject-view-user-schema-model
+- name: WatchersModel
+  property_count: 5
+  slug: openproject-watchers-model
+- name: WeekDayCollectionModel
+  property_count: 5
+  slug: openproject-week-day-collection-model
+- name: WeekDayCollectionWriteModel
+  property_count: 2
+  slug: openproject-week-day-collection-write-model
+- name: Wiki_PageModel
+  property_count: 3
+  slug: openproject-wiki-page-model
+- name: WorkPackageModel
+  property_count: 24
+  slug: openproject-work-package-model
+- name: WorkPackageWriteModel
+  property_count: 10
+  slug: openproject-work-package-write-model
+- name: WorkspaceCollectionModel
+  property_count: 7
+  slug: openproject-workspace-collection-model
+- name: Workspaces_schemaModel
+  property_count: 15
+  slug: openproject-workspaces-schema-model
+jsonld:
+- class_count: 86
+  name: Openproject Context
+  property_count: 181
+  slug: openproject-context
 layout: provider
 modified: '2026-05-19'
 name: OpenProject
 nav: Providers
 network: true
-overview: 'OpenProject publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 61 APIs, including Actions & Capabilities API, Activities API, Attachments API, and 58 more. Tagged areas include Agile, Gantt, Open Source, Project Management, and Time Tracking.
+overview: 'OpenProject publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 61 APIs, including Actions & Capabilities API, Activities API, Attachments API, and 58 more. Tagged areas include Agile, Gantt, Open Source, Project Management, and Time Tracking.
 
 
-  The OpenProject catalog on APIs.io includes 1 Spectral governance ruleset.
+  The OpenProject catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OpenProject''s developer surface includes authentication, documentation, GitHub presence, pricing, support, engineering blog, and 12 more developer resources.'
+  OpenProject''s developer surface includes changelog, getting-started guide, authentication, documentation, GitHub presence, pricing, engineering blog, and 29 more developer resources.'
 plans:
 - name: OpenProject Plans Pricing
   plan_count: 7
@@ -1461,7 +1944,7 @@ plans:
 - name: OpenProject Price Estimates
   plan_count: 0
   slug: openproject-price-estimates
-random_paper: 23
+random_paper: 17
 rate_limits:
 - limit_count: 3
   name: OpenProject Rate Limits
@@ -1474,21 +1957,21 @@ rules:
   name: OpenProject API Rules
   rule_count: 55
   severity_counts:
-    error: 39
+    error: 38
     hint: 0
     info: 3
-    warn: 13
+    warn: 14
   slug: openproject-rules
 score:
-  band: developing
-  composite: 43.8
+  band: strong
+  composite: 61.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 17.6
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1496,41 +1979,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 44.1
+    base: 60.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.77
+    uncapped: 61.82
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 68.5
+    artifact_dirs: 34
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 46.5
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 18.0
   facets:
-    access_clarity: 51.1
-    contract_governance: 13.6
-    contract_quality: 61.2
-    developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 42.9
-  previous_composite: 42.5
+    access_clarity: 68.1
+    contract_governance: 22.0
+    contract_quality: 79.3
+    developer_ergonomics: 41.2
+    discoverability: 78.6
+    operational_transparency: 61.9
+  previous_composite: 43.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 61
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -1543,11 +2029,23 @@ security:
 - kind: domain-security
   name: OpenProject Domain Security
   slug: openproject-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: OpenProject Vulnerability Disclosure
   slug: openproject-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 5
+skills:
+- name: openproject-attach-file-to-work-package
+  slug: openproject-attach-file-to-work-package
+- name: openproject-create-and-view-query
+  slug: openproject-create-and-view-query
+- name: openproject-create-project
+  slug: openproject-create-project
+- name: openproject-create-time-entry
+  slug: openproject-create-time-entry
+- name: openproject-create-work-package
+  slug: openproject-create-work-package
 slug: openproject
 tags:
 - Agile

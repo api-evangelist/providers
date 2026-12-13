@@ -30,7 +30,7 @@ name: Maza
 nav: Providers
 network: true
 overview: Maza is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Financial Services, Banking, and Immigration.
-random_paper: 9
+random_paper: 5
 slug: maza
 tags:
 - Company

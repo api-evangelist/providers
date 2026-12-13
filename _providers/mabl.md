@@ -41,11 +41,10 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 435
   human_in_the_loop: 22
@@ -677,6 +676,14 @@ common:
   title: ''
   type: Blog
   url: https://www.mabl.com/blog/rss.xml
+coverage:
+  checked: '2026-12-10'
+  detail: Documentation pages are served via a JavaScript‑rendered ReadMe site, preventing machine-readable spec extraction.
+  evidence:
+  - status: 200
+    url: https://docs.mabl.com/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2025-01-08'
 description: mabl, the leading AI-native test automation platform, empowers software teams to accelerate innovation while ensuring exceptional quality. Their unified platform streamlines testing across web, mobile, API, accessibility, and performance, enabling teams to release faster with confidence. Trusted by industry leaders like Microsoft, Charles Schwab, and JetBlue, mabl transforms how teams approach software quality.
 finops:
@@ -697,7 +704,7 @@ modified: '2026-04-28'
 name: Mabl
 nav: Providers
 network: true
-overview: 'Mabl publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 104 APIs, including Credentials API, Ab Test Config API, Access API, and 101 more. Tagged areas include Test Automation, QA, DevOps, AI Testing, and Platform.
+overview: 'Mabl publishes 104 API contracts indexed on the [APIs.io](https://apis.io/) network, including Credentials API, Ab Test Config API, Access API, and 101 more. Tagged areas include Test Automation, QA, DevOps, AI Testing, and Platform.
 
 
   The Mabl catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -708,7 +715,7 @@ plans:
 - name: Mabl Plans Pricing
   plan_count: 3
   slug: mabl-plans-pricing
-random_paper: 22
+random_paper: 20
 rate_limits:
 - limit_count: 5
   name: Mabl Rate Limits
@@ -728,7 +735,7 @@ rules:
   slug: mabl-rules
 score:
   band: thin
-  composite: 33.9
+  composite: 36.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -738,14 +745,14 @@ score:
       score: 10.8
       weight: 0.15
     - against: peer mean
-      contribution: 2.62
+      contribution: 5.4
       facet: upsert
       mean: 7.06
-      score: 33.3
+      score: 61.1
       weight: 0.1
-    base: 31.91
+    base: 32.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.89
+    uncapped: 36.82
   coverage:
     artifact_dirs: 19
     catalog_earned: 42.5
@@ -757,23 +764,17 @@ score:
   facets:
     access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 53.2
+    contract_quality: 53.8
     developer_ergonomics: 31.0
     discoverability: 66.7
     operational_transparency: 11.9
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 33.9
+  previous_composite: 36.8
   provenance:
     agentic_access: derived
     contracts:
       callable: 9.6
-      derived: 1
-      marker_coverage: 0.9
+      derived: 0
+      marker_coverage: 90.4
       total: 114
     mcp: first-party
   regulatory:
@@ -782,12 +783,12 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true
-    score: 33.3
+    score: 61.1
 screenshot: https://apis.io/screenshots/mabl/mabl-2026-06-20T184832.png
 security:
 - kind: authentication

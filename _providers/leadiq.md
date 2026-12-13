@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.1
-  scored_at: '2026-11-28'
+  score: 57.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -65,31 +67,115 @@ apis:
   baseurl_source: declared
   description: The account API from LeadIQ — 1 operation(s) for account.
   name: LeadIQ Account API
+  phrasing_intents:
+  - id: getV1Whoami
+    intent: Identify the account behind my credentials
+    question: Which account does my API key belong to?
+  phrasing_ops: 1
   slug: leadiq-account-api
 - baseURL: https://mcp.leadiq.com/mcp
   baseurl_source: declared
   description: The lists API from LeadIQ — 5 operation(s) for lists.
   name: LeadIQ Lists API
+  phrasing_intents:
+  - id: postV1Lists
+    intent: Create a prospect list
+    question: How do I create a new list to store prospects?
+  - id: getV1Lists
+    intent: List my prospect lists
+    question: Which prospect lists do I own or collaborate on?
+  - id: getV1ListsByListId
+    intent: Get a prospect list
+    question: What are the details of one prospect list?
+  - id: getV1ListsByListIdProspects
+    intent: List prospects in a list
+    question: Who are the prospects in one of my lists?
+  - id: postV1ListsByListIdProspects
+    intent: Save a prospect to a list
+    question: How do I add a person to a prospect list?
+  - id: postV1ListsByListIdProspectsBatch
+    intent: Save many prospects to a list in one call
+    question: Can I add up to 100 prospects to a list in a single request?
+  - id: postV1ListsByListIdProspectsByProspectId
+    intent: Attach an existing prospect to a list
+    question: How do I attach a prospect I already own to a list?
+  phrasing_ops: 7
   slug: leadiq-lists-api
 - baseURL: https://mcp.leadiq.com/mcp
   baseurl_source: declared
   description: The prospects API from LeadIQ — 5 operation(s) for prospects.
   name: LeadIQ Prospects API
+  phrasing_intents:
+  - id: getV1Prospects
+    intent: Search or list prospects across all leads
+    question: How do I find a person across every lead I own?
+  - id: postV1Prospects
+    intent: Save a prospect without a list
+    question: How do I add a person to my leads without putting them on a list?
+  - id: getV1VerifyEmail
+    intent: Verify an email address without creating a lead
+    question: Can I check whether an email address is valid before saving a prospect?
+  - id: getV1ProspectsByProspectId
+    intent: Get a prospect by prospect ID
+    question: How do I look up one prospect by its prospect ID?
+  - id: postV1ProspectsByProspectIdVerifyEmail
+    intent: Verify the email on an existing prospect
+    question: How do I re-verify the email on a prospect I already have?
+  - id: postV1ProspectsByProspectIdExportSalesforce
+    intent: Export a prospect into Salesforce
+    question: How do I create or enrich a Lead or Contact in Salesforce from a prospect?
+  phrasing_ops: 6
   slug: leadiq-prospects-api
 - baseURL: https://mcp.leadiq.com/mcp
   baseurl_source: declared
   description: The company-lists API from LeadIQ — 5 operation(s) for company-lists.
   name: LeadIQ Company Lists API
+  phrasing_intents:
+  - id: getV1CompanyLists
+    intent: List company lists
+    question: What company lists have I saved?
+  - id: postV1CompanyLists
+    intent: Create a company list
+    question: How do I create a new company list?
+  - id: getV1CompanyListsByListId
+    intent: Get a company list
+    question: What is in one of my company lists?
+  - id: patchV1CompanyListsByListId
+    intent: Rename or redescribe a company list
+    question: Can I rename a company list?
+  - id: deleteV1CompanyListsByListId
+    intent: Delete a company list
+    question: How do I permanently delete a company list?
+  - id: getV1CompanyListsByListIdCompanies
+    intent: List the companies in a company list
+    question: Which companies are in one of my company lists?
+  - id: postV1CompanyListsByListIdCompanies
+    intent: Add a company to a company list
+    question: How do I add a company to a company list?
+  - id: postV1CompanyListsByListIdCompaniesBatch
+    intent: Add many companies to a company list
+    question: Can I add up to 100 companies to a list in one call?
+  phrasing_ops: 9
   slug: leadiq-company-lists-api
 - baseURL: https://mcp.leadiq.com/mcp
   baseurl_source: declared
   description: The salesforce API from LeadIQ — 1 operation(s) for salesforce.
   name: LeadIQ Salesforce API
+  phrasing_intents:
+  - id: postV1SalesforceFindDuplicates
+    intent: Check people against Salesforce for duplicates
+    question: Does this person already exist as a Lead or Contact in my Salesforce?
+  phrasing_ops: 1
   slug: leadiq-salesforce-api
 - baseURL: https://api.leadiq.com
   baseurl_source: declared
   description: Single GraphQL endpoint exposing all LeadIQ queries and mutations.
   name: LeadIQ Graph QL API
+  phrasing_intents:
+  - id: executeGraphQL
+    intent: Run a GraphQL query or mutation
+    question: How do I search people or companies with LeadIQ?
+  phrasing_ops: 1
   slug: leadiq-graph-ql-api
 artifact_total: 25
 collections:
@@ -397,7 +483,7 @@ plans:
 - name: LeadIQ Price Estimates
   plan_count: 0
   slug: leadiq-price-estimates
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 2
   name: LeadIQ Rate Limits
@@ -422,7 +508,7 @@ scopes:
   summary_line: 2 scopes · authorizationCode/clientCredentials/deviceCode
 score:
   band: strong
-  composite: 58.8
+  composite: 59.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -437,9 +523,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.55
+    base: 58.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.84
+    uncapped: 59.6
   coverage:
     artifact_dirs: 39
     catalog_earned: 64.5
@@ -447,12 +533,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 60.8
-    developer_ergonomics: 58.9
+    contract_quality: 64.9
+    developer_ergonomics: 57.6
     discoverability: 68.3
     operational_transparency: 38.1
   jurisdiction:
@@ -468,15 +554,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 58.8
+  previous_composite: 59.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 20.0
+      callable: 16.7
       derived: 0
-      marker_coverage: 0.0
-      total: 10
+      marker_coverage: 83.3
+      total: 6
     mcp: first-party
     skills: derived
   regulatory:
@@ -485,8 +571,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

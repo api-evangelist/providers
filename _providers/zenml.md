@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -33,7 +34,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: true
+    pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.7
-  scored_at: '2026-11-28'
+  score: 38.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -448,6 +450,38 @@ common:
   title: ''
   type: DataLicense
   url: data-license/zenml-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zenml-io/kitaru-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zenml-io/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zenml-io/kitaru
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zenml-io/deep-research
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zenml-io/kura
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zenml-io/kitaru-evals-in-the-wild
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.zenml.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://zenml.io/.well-known/agent-skills/index.json
 created: '2025-02-08'
 description: ZenML is an open-source MLOps and LLMOps framework that unifies machine learning and generative AI workflows through a single orchestration, versioning, and governance layer. It provides a Python SDK, CLI, REST API, and server for managing pipelines, stacks, artifacts, models, and deployments across any infrastructure backend, with 60+ integrations spanning orchestrators, ML frameworks, GenAI tools, cloud storage, and experiment tracking platforms.
 examples:
@@ -515,12 +549,12 @@ overview: 'ZenML publishes 1 API contract, indexed on the [APIs.io](https://apis
   The ZenML catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  ZenML''s developer surface includes authentication, developer portal, documentation, getting-started guide, changelog, pricing, engineering blog, and 47 more developer resources.'
+  ZenML''s developer surface includes authentication, developer portal, documentation, getting-started guide, changelog, pricing, engineering blog, and 55 more developer resources.'
 plans:
 - name: ZenML Plans Pricing
   plan_count: 1
   slug: zenml-plans-pricing
-random_paper: 4
+random_paper: 18
 rate_limits:
 - limit_count: 5
   name: ZenML Rate Limits
@@ -551,7 +585,7 @@ rules:
   slug: zenml-rules
 score:
   band: strong
-  composite: 59.9
+  composite: 59.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -561,9 +595,9 @@ score:
       score: 22.7
       weight: 0.15
     - against: base
-      contribution: 4.5
+      contribution: 4.14
       facet: open_source
-      score: 100.0
+      score: 96.1
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -571,27 +605,27 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.0
+    base: 54.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.94
+    uncapped: 59.28
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 64.5
     catalog_earned_first_party: 8.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.6
   facets:
     access_clarity: 57.4
     contract_governance: 13.6
     contract_quality: 61.2
-    developer_ergonomics: 67.1
+    developer_ergonomics: 65.6
     discoverability: 66.7
     operational_transparency: 50.0
   open_source:
     applies: true
-    score: 100.0
+    score: 96.1
   previous_composite: 59.9
   provenance:
     agentic_access: derived
@@ -607,8 +641,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

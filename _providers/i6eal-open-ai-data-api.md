@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-28'
+  score: 33.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -211,6 +213,15 @@ collections:
   name: i6eal Open AI Data Public AI System Evidence Pass API
   slug: open-i6eal-open-ai-data-api-public-ai-system-evidence-pass-api
 common:
+- group: agent
+  title: ''
+  type: LLMsTxt
+  url: https://i6eal.de/llms.txt
+- group: build
+  href: https://artifacts.apis.io/i6eal-open-ai-data-api/integrations/i6eal-open-ai-data-api-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/i6eal-open-ai-data-api-integration-edges.yml
 - group: agent
   href: https://artifacts.apis.io/i6eal-open-ai-data-api/agentic-access/i6eal-open-ai-data-api-agentic-access.yml
   title: ''
@@ -378,8 +389,29 @@ common:
   title: ''
   type: DataLicense
   url: data-license/i6eal-open-ai-data-api-data-license.yml
+- group: agent
+  title: ''
+  type: LLMsFullTxt
+  url: https://i6eal.de/llms-full.txt
+- group: other
+  title: ''
+  type: APICatalog
+  url: https://i6eal.de/.well-known/api-catalog
+- group: agent
+  title: ''
+  type: MCPServerCard
+  url: https://i6eal.de/.well-known/mcp/server-card.json
+- group: start
+  title: ''
+  type: MCPRegistry
+  url: https://registry.modelcontextprotocol.io/v0/servers?search=de.i6eal
+- group: build
+  title: ''
+  type: SourceCode
+  url: https://github.com/i6eal/open-ai-data-mcp
 created: '2026-08-05'
-description: A free, no-authentication open-data REST API from i6eal (a German AI studio operated by Syka Ventures UG) exposing 16 AI-related datasets and monitors for Germany and the EU as static JSON/CSV/JSON-LD/Atom files served over HTTPS from CloudFront. Coverage spans public procurement, federal budget lines, case law, supervisory authorities, standardisation work items, EU AI Act transparency evidence, medical devices, clinical trials, platform automation, enforcement actions and adoption statistics. Backed by a live OpenAPI 3.0.3 contract with 83 GET operations, a DCAT JSON-LD catalogue of 16 datasets and 82 distributions, a provider-published llms.txt, and per-dataset Atom change feeds. No authentication, no registration, no published rate limit; CORS is open and responses carry ETag validators. The i6eal compilation is CC BY 4.0; underlying official records retain their source-specific rights.
+description: A free, no-authentication, read-only open research data catalogue from i6eal (a German AI studio operated by Syka Ventures UG) publishing AI-related datasets and monitors for Germany and the EU as static JSON/CSV/JSON-LD/Atom files served over HTTPS. It is research data ABOUT public procurement, federal budget lines, case law, supervisory authorities, standardisation work items, EU AI Act transparency evidence, EUDAMED medical devices, clinical trials, DSA platform automation, enforcement actions and adoption statistics; it is not procurement software and processes no customer data. Backed by a live OpenAPI 3.0.3 contract of GET operations, a DCAT JSON-LD catalogue, an RFC 9727 api-catalog linkset, a self-hosted APIs.json, provider-published llms.txt, per-dataset Atom change feeds, and a remote read-only MCP server listed in the Official MCP Registry. Entirely free, with no paid tier, no accounts, no keys. The i6eal compilation is CC BY 4.0; underlying official records retain
+  their source-specific rights.
 examples:
 - key_count: 7
   name: i6eal Open AI Data API State Layers Schema
@@ -418,7 +450,7 @@ mcp_servers:
 - description: Remote MCP server at i6eal.de over HTTP; 10 tools listed.
   name: i6eal Open AI Data MCP Server
   slug: i6eal-open-ai-data
-modified: '2026-10-06'
+modified: '2026-12-03'
 name: i6eal Open AI Data API
 nav: Providers
 network: true
@@ -428,12 +460,12 @@ overview: 'i6eal Open AI Data API publishes 1 API contract, indexed on the [APIs
   The i6eal Open AI Data API catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  i6eal Open AI Data API''s developer surface includes documentation, API reference, support, engineering blog, code examples, and 31 more developer resources.'
+  i6eal Open AI Data API''s developer surface includes documentation, API reference, support, engineering blog, code examples, and 38 more developer resources.'
 plans:
 - name: i6eal Open AI Data API Plans Pricing
   plan_count: 0
   slug: i6eal-open-ai-data-api-plans-pricing
-random_paper: 3
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: i6eal Open AI Data API Rate Limits
@@ -453,7 +485,7 @@ rules:
   slug: i6eal-open-ai-data-api-rules
 score:
   band: developing
-  composite: 42.0
+  composite: 42.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -462,9 +494,9 @@ score:
       mean: 13.3
       score: 11.8
       weight: 0.15
-    base: 42.23
+    base: 43.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.01
+    uncapped: 42.85
   coverage:
     artifact_dirs: 40
     catalog_earned: 56.8
@@ -472,13 +504,13 @@ score:
     catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.8
   facets:
     access_clarity: 31.9
     contract_governance: 22.0
     contract_quality: 69.6
-    developer_ergonomics: 35.1
-    discoverability: 81.7
+    developer_ergonomics: 34.3
+    discoverability: 91.7
     operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -488,7 +520,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 42.3
+  previous_composite: 42.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -505,8 +537,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -6,6 +6,7 @@ access_model:
   pricing: unknown
   public: false
   source:
+  - authentication
   - security
   trial: false
   try_now: false
@@ -13,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,24 +42,49 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.9
-  scored_at: '2026-11-28'
-api_count: 2
+  score: 28.2
+  scored_at: '2026-12-12'
+api_count: 4
 apis:
-- description: VAT Checker API provides endpoints for VAT ID validation, results, batch checks, and webhooks.
-  name: VAT Checker API
-  slug: vat-checker-api
-- baseURL: https://api.trustcomponent.com
+- baseURL: https://api.trustcomponent.com/taxvalidation/v1
   baseurl_source: declared
-  description: 'TrustComponent VAT Checker API as documented publicly: 16 operations. Contract generated from the documentation by API Evangelist (2026-11-22); not the provider''s own document.'
-  name: TrustComponent VAT Checker API
-  slug: trustcomponent-com-api
-artifact_total: 12
+  description: Trust VAT Checker API validates EU VAT IDs against official registries with audit-proof evidence, returning validation results for single and batch checks, with webhooks for completed validations. Con
+  name: Trust VAT Checker API
+  slug: vat-checker-api
+- description: TrustCaptcha API lets a backend validate the result of the TrustCaptcha invisible, EU-hosted bot-protection widget, verifying a captcha solution server-side before accepting a form submission or reque
+  name: TrustCaptcha API
+  slug: trustcaptcha-api
+- baseURL: https://api.trustcomponent.com/monitoring
+  baseurl_source: declared
+  description: 'TrustComponent Monitoring (TrustMonitoring) API receives heartbeat pings from scheduled jobs and services and lets alerts be acknowledged, as part of EU-hosted website and uptime monitoring. Contract '
+  name: TrustComponent Monitoring API
+  slug: trustmonitoring-api
+- baseURL: https://api.trustcomponent.com/analytics
+  baseurl_source: declared
+  description: TrustAnalytics API ingests server-side analytics events and returns privacy-friendly website statistics such as overviews, timeseries, breakdowns, conversions and realtime visitors. Contract generated
+  name: TrustAnalytics API
+  slug: trustanalytics-api
+artifact_total: 16
 asyncapis:
 - description: ''
   name: Trustcomponent Com Webhooks
   slug: trustcomponent-com-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/trustcomponent-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/trustcomponent-com/changelog/trustcomponent-com-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/trustcomponent-com-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/trustcomponent-com/authentication/trustcomponent-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/trustcomponent-com-authentication.yml
 - group: design
   href: https://artifacts.apis.io/trustcomponent-com/rules/trustcomponent-com-rules.yml
   title: ''
@@ -122,7 +150,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.trustcomponent.com/en/products/vat-checker
+  url: https://www.trustcomponent.com/
 - group: docs
   title: ''
   type: Documentation
@@ -144,16 +172,15 @@ common:
   type: PrivacyPolicy
   url: https://www.trustcomponent.com/en/legal/privacy-policy
 coverage:
-  detail: the company publishes developer documentation but serves no machine-readable contract from it
+  checked: '2026-12-06'
+  detail: Provider’s documentation pages are HTML without an OpenAPI/AsyncAPI/GraphQL spec
   evidence:
-  - status: 401
-    url: https://id.trustcomponent.com/mcp
   - status: 200
-    url: https://www.trustcomponent.com/en/products/vat-checker
+    url: https://docs.trustcomponent.com/api/analytics/
   reason: no-machine-readable-spec
   state: unreadable
 created: '2026-11-22'
-description: TrustComponent VAT Checker validates VAT IDs with audit‑proof evidence, EU‑hosted. It offers features checking, outcomes, registries coverage, qualified checks, reliability with retries, batch & API access, scheduled re‑validation, manual review, results & evidence exports, reports, webhooks, and platform governance support for agencies.
+description: TrustComponent (Trustcaptcha GmbH) provides a suite of EU‑hosted web infrastructure services, including the invisible TrustCaptcha bot‑protection widget, TrustMonitoring uptime and heartbeat monitoring, TrustAnalytics privacy‑friendly web analytics, and the Trust VAT Checker for audit‑proof EU VAT ID validation. All services expose REST APIs hosted on api.trustcomponent.com and are documented at docs.trustcomponent.com, offering European businesses secure, compliant, and data‑sovereign solutions.
 json_schemas:
 - name: GetAnalyticsV1WebsitesCc2E2D5ED1Ef4A7FA7BdDec5B37Df47AStatsB
   property_count: 5
@@ -179,24 +206,24 @@ jsonld:
   property_count: 32
   slug: trustcomponent-com-context
 layout: provider
-modified: '2026-11-22'
-name: TrustComponent VAT Checker
+modified: '2026-12-06'
+name: TrustComponent
 nav: Providers
 network: true
-overview: 'TrustComponent VAT Checker is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, VAT, Validation, and EU.
+overview: 'TrustComponent is listed with 4 APIs on the [APIs.io](https://apis.io/) network, including Trust VAT Checker API, Monitoring API, TrustAnalytics API, and 1 more. Tagged areas include Company, VAT, Validation, EU, and CAPTCHA.
 
 
-  The TrustComponent VAT Checker catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+  The TrustComponent catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  TrustComponent VAT Checker''s developer surface includes signup flow, documentation, pricing, support, and 15 more developer resources.'
-random_paper: 23
+  TrustComponent''s developer surface includes changelog, authentication, signup flow, documentation, pricing, support, and 16 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 87
   extends:
   - spectral:oas
-  name: TrustComponent VAT Checker API Rules
+  name: TrustComponent API Rules
   rule_count: 46
   severity_counts:
     error: 44
@@ -206,7 +233,7 @@ rules:
   slug: trustcomponent-com-rules
 score:
   band: thin
-  composite: 31.3
+  composite: 37.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -215,59 +242,79 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 30.77
+    base: 36.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.29
+    uncapped: 37.18
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 55.8
+    artifact_dirs: 19
+    catalog_earned: 63.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 59.3
+    catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 5.9
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
     contract_quality: 34.2
-    developer_ergonomics: 14.3
-    discoverability: 60.7
-    operational_transparency: 26.2
+    developer_ergonomics: 27.3
+    discoverability: 75.0
+    operational_transparency: 40.5
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - europe
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 31.3
   provenance:
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 1
+      derived: 4
       marker_coverage: 100.0
-      total: 1
+      total: 4
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
+- kind: authentication
+  name: TrustComponent Authentication
+  slug: trustcomponent-com-authentication
+  summary_line: 1 scheme
 - kind: domain-security
-  name: TrustComponent VAT Checker Domain Security
+  name: TrustComponent Domain Security
   slug: trustcomponent-com-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
+skill_count: 1
+skills:
+- name: trustcomponent-com-taxvalidation-process
+  slug: trustcomponent-com-taxvalidation-process
 slug: trustcomponent-com
 tags:
 - Company
 - VAT
 - Validation
 - EU
-website: https://www.trustcomponent.com/en/products/vat-checker
+- CAPTCHA
+- Monitoring
+- Analytics
+website: https://www.trustcomponent.com/
 ---

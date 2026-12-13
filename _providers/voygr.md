@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.3
-  scored_at: '2026-11-28'
+  score: 44.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.voygr.tech
@@ -197,6 +199,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/voygr-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/voygr-tech/placecall
 created: '2026-07-17'
 description: VOYGR provides real-world place intelligence for AI apps and agents, delivering continuous location and point-of-interest (POI) data validation and enrichment. Its Location Freshness Validation confirms historical existence and current operating status, detecting relocations, rebrands, and closures across multiple attributes with up to 99.62% validation precision and configurable decision thresholds. Its Location Data Enrichment populates and continuously enriches place records from web, social, authoritative, and other sources, spanning foundational attributes (address, contacts, web presence), operating data (hours, menus, prices), and fresh context (articles, reviews, news, events). Two APIs are public and self-serve. The Voygr Calls API (api.voygr.tech) places real outbound phone calls with an AI voice agent — submit a task, the agent dials, conducts the conversation, and returns a structured outcome with a full transcript — which is how VOYGR reaches the businesses that
   have a phone but no API. The Voygr Business Validation API (dev.voygr.tech) returns existence and open/closed status for a business name and address. Both authenticate with an X-API-Key header, share one prepaid credit balance, and issue keys self-serve by email. VOYGR is a Y Combinator (Winter 2026) and SNR.VC backed seed-stage company based in San Francisco, founded by Vlad Baskakov (CEO, ex-Google Maps) and Yarik Markov (CTO, ex-Google/Meta/Apple ML). Its maps API goes beyond the 10-15 standard attributes of existing mapping providers. The location-data products themselves remain demo-gated on voygr.tech, but the calling and validation APIs are documented, priced, and reachable without a sales conversation.
@@ -220,12 +226,12 @@ overview: 'VOYGR publishes 1 API contract, indexed on the [APIs.io](https://apis
   The VOYGR catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  VOYGR''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, pricing, support, and 23 more developer resources.'
+  VOYGR''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, pricing, support, and 24 more developer resources.'
 plans:
 - name: VOYGR Plans Pricing
   plan_count: 4
   slug: voygr-plans-pricing
-random_paper: 21
+random_paper: 7
 rate_limits:
 - limit_count: 5
   name: VOYGR Rate Limits
@@ -245,7 +251,7 @@ rules:
   slug: voygr-rules
 score:
   band: strong
-  composite: 56.5
+  composite: 56.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -260,9 +266,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.13
+    base: 57.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.53
+    uncapped: 56.63
   coverage:
     artifact_dirs: 35
     catalog_earned: 65.5
@@ -270,12 +276,12 @@ score:
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 76.6
     contract_governance: 18.2
     contract_quality: 48.3
-    developer_ergonomics: 78.6
+    developer_ergonomics: 79.1
     discoverability: 75.0
     operational_transparency: 33.3
   jurisdiction:
@@ -301,8 +307,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

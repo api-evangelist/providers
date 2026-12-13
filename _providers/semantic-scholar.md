@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-28'
+  score: 35.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -151,7 +153,7 @@ apis:
     question: Can I find the most relevant snippet of a paper that matches my query?
   phrasing_ops: 1
   slug: semantic-scholar-snippet-text-api
-artifact_total: 28
+artifact_total: 41
 collections:
 - collection_type: open
   name: Academic Graph Author Data API
@@ -172,6 +174,109 @@ collections:
   name: Academic Graph Author Data Snippet Text API
   slug: open-semantic-scholar-snippet-text-api
 common:
+- group: design
+  href: https://artifacts.apis.io/semantic-scholar/rules/semantic-scholar-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/semantic-scholar-rules.yml
+- group: design
+  href: https://artifacts.apis.io/semantic-scholar/rules/semantic-scholar-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/semantic-scholar-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/semantic-scholar/json-ld/semantic-scholar-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/semantic-scholar-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/semantic-scholar/vocabulary/semantic-scholar-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/semantic-scholar-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/semantic-scholar/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/semantic-scholar/data-model/semantic-scholar-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/semantic-scholar-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/semantic-scholar/security/semantic-scholar-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/semantic-scholar-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/semantic-scholar/errors/semantic-scholar-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/semantic-scholar-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/semantic-scholar/conformance/semantic-scholar-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/semantic-scholar-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/semantic-scholar/overlays/semantic-scholar-author-data-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/semantic-scholar-author-data-api-phrasing-overlay.yaml
+- group: build
+  href: https://artifacts.apis.io/semantic-scholar/mcp/semantic-scholar-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/semantic-scholar-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/semantic-scholar/mcp/semantic-scholar-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/semantic-scholar-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/semantic-scholar/well-known/semantic-scholar-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/semantic-scholar-security.txt
+- group: agent
+  href: https://artifacts.apis.io/semantic-scholar/well-known/semantic-scholar-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/semantic-scholar-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/semantic-scholar/hosts/semantic-scholar-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/semantic-scholar-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/semantic-scholar/integrations/semantic-scholar-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/semantic-scholar-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/semantic-scholar/vendors/semantic-scholar-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/semantic-scholar-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/semantic-scholar/packages/semantic-scholar-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/semantic-scholar-packages.yml
+- group: build
+  href: https://artifacts.apis.io/semantic-scholar/packages/semantic-scholar-packages.yml
+  title: ''
+  type: Packages
+  url: packages/semantic-scholar-packages.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://www.semanticscholar.org/sign-in
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.semanticscholar.org/product/release-notes
 - group: other
   href: https://artifacts.apis.io/semantic-scholar/capabilities/semantic-scholar-capability-edges.yml
   title: ''
@@ -228,10 +333,6 @@ common:
   title: ''
   type: Pricing
   url: https://www.semanticscholar.org/product/api
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.semanticscholar.org/privacy-policy
 - group: commercial
   title: ''
   type: TermsOfService
@@ -292,9 +393,27 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/semantic-scholar.png
 json_schemas:
+- name: AuthorBatch
+  property_count: 3
+  slug: semantic-scholar-author-batch
+- name: AuthorIdList
+  property_count: 1
+  slug: semantic-scholar-author-id-list
+- name: AuthorPaperBatch
+  property_count: 3
+  slug: semantic-scholar-author-paper-batch
+- name: AuthorSearchBatch
+  property_count: 4
+  slug: semantic-scholar-author-search-batch
+- name: AuthorWithPapers
+  property_count: 10
+  slug: semantic-scholar-author-with-papers
 - name: AuthorWithPapers
   property_count: 10
   slug: semantic-scholar-author
+- name: CitationBatch
+  property_count: 3
+  slug: semantic-scholar-citation-batch
 - name: Citation
   property_count: 5
   slug: semantic-scholar-citation
@@ -303,7 +422,22 @@ json_schemas:
   slug: semantic-scholar-dataset-release
 - name: FullPaper
   property_count: 26
+  slug: semantic-scholar-full-paper
+- name: PaperBulkSearchBatch
+  property_count: 3
+  slug: semantic-scholar-paper-bulk-search-batch
+- name: PaperRelevanceSearchBatch
+  property_count: 4
+  slug: semantic-scholar-paper-relevance-search-batch
+- name: FullPaper
+  property_count: 26
   slug: semantic-scholar-paper
+- name: ReferenceBatch
+  property_count: 3
+  slug: semantic-scholar-reference-batch
+- name: SnippetMatch
+  property_count: 2
+  slug: semantic-scholar-snippet-match
 jsonld:
 - class_count: 0
   name: Semantic Scholar Context
@@ -321,15 +455,15 @@ network: true
 overview: 'Semantic Scholar publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Author Data API, Incremental Updates API, Paper Data API, and 3 more. Tagged areas include Academic, Research, Paper, Citations, and Authors.
 
 
-  The Semantic Scholar catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Semantic Scholar catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Semantic Scholar''s developer surface includes documentation, engineering blog, pricing, tutorials, and 18 more developer resources.'
+  Semantic Scholar''s developer surface includes changelog, documentation, engineering blog, pricing, tutorials, and 37 more developer resources.'
 plans:
 - name: Semantic Scholar Plans Pricing
   plan_count: 3
   slug: semantic-scholar-plans-pricing
-random_paper: 7
+random_paper: 21
 rate_limits:
 - limit_count: 3
   name: Semantic Scholar Rate Limits
@@ -346,9 +480,21 @@ rules:
     info: 2
     warn: 4
   slug: semantic-scholar-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 81
+  extends:
+  - spectral:oas
+  name: Semantic Scholar API Rules
+  rule_count: 40
+  severity_counts:
+    error: 35
+    hint: 0
+    info: 1
+    warn: 4
+  slug: semantic-scholar-rules
 score:
-  band: thin
-  composite: 35.0
+  band: developing
+  composite: 46.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -363,24 +509,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.58
+    base: 47.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.98
+    uncapped: 46.85
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 57.3
+    artifact_dirs: 33
+    catalog_earned: 72.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.8
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 11.9
   facets:
-    access_clarity: 31.9
-    contract_governance: 9.8
-    contract_quality: 54.7
-    developer_ergonomics: 11.9
-    discoverability: 73.3
-    operational_transparency: 35.7
+    access_clarity: 42.6
+    contract_governance: 31.8
+    contract_quality: 64.9
+    developer_ergonomics: 20.3
+    discoverability: 83.3
+    operational_transparency: 50.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -390,21 +536,23 @@ score:
   previous_composite: 35.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 66.7
       total: 6
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
     score: 19.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -418,6 +566,10 @@ security:
   name: Semantic Scholar Vulnerability Disclosure
   slug: semantic-scholar-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: semantic-scholar-paper-data-retrieval
+  slug: semantic-scholar-paper-data-retrieval
 slug: semantic-scholar
 tags:
 - Academic

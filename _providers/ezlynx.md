@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 10.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 5
 apis:
 - description: Create and update applicants, contacts, prospects, and opportunities in the EZLynx management system and CRM so external lead-capture, marketing, and onboarding tools stay in sync without rekeying dat
@@ -60,6 +62,72 @@ apis:
   slug: ezlynx-events-webhooks-api
 artifact_total: 8
 common:
+- group: operate
+  href: https://artifacts.apis.io/ezlynx/changelog/ezlynx-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/ezlynx-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.ezlynx.com/company/security/
+- group: design
+  href: https://artifacts.apis.io/ezlynx/conformance/ezlynx-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ezlynx-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/ezlynx/well-known/ezlynx-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ezlynx-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ezlynx/hosts/ezlynx-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ezlynx-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/ezlynx/integrations/ezlynx-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/ezlynx-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/ezlynx/vendors/ezlynx-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ezlynx-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.ezlynx.com/legal/terms-of-use/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.ezlynx.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.ezlynx.com/company/security/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.ezlynx.com/legal/privacy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.ezlynx.com/news/press-releases/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.ezlynx.com/products/whats-new/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.ezlynx.com/why-ezlynx/onboarding-support/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/EZLynx
 - group: auth
   href: https://artifacts.apis.io/ezlynx/security/ezlynx-trust-center.yml
   title: ''
@@ -87,10 +155,6 @@ common:
   title: ''
   type: Documentation
   url: https://www.ezlynx.com/products/ezlynx-api-solutions/
-- group: docs
-  title: ''
-  type: APIReference
-  url: https://documenter.getpostman.com/view/17108315/UVXjHahb
 - group: start
   title: ''
   type: SignUp
@@ -104,6 +168,14 @@ common:
   title: ''
   type: Attestations
   url: compliance/ezlynx-compliance.yml
+coverage:
+  checked: '2026-12-08'
+  detail: Provider documentation is HTML pages without any published OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL specifications.
+  evidence:
+  - status: 200
+    url: https://www.ezlynx.com/insurance-api.html
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-10'
 description: EZLynx is an insurance agency platform combining real-time comparative rating, an agency management system (AMS), and CRM for independent property and casualty (P&C) insurance agencies. Part of Applied Systems since 2021, EZLynx offers enterprise API solutions that let agencies push and pull data, create and update applicants, contacts, prospects, and opportunities, create policy headers, retrieve policy and quote-result data, and drive high-volume automated quoting through the EZLynx Rating Engine and Quoting Automation Services (QAS). An event-driven layer emits webhooks in XML or JSON for platform changes. API access is partner and enterprise-gated (contact sales, OAuth 2.0), not a public self-serve developer program, so the API surface below is honestly modeled from EZLynx's public product and integration material rather than a published open reference.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/ezlynx.png
@@ -115,48 +187,50 @@ network: true
 overview: 'EZLynx is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Insurtech, Comparative Rating, Agency Management System, and CRM.
 
 
-  EZLynx''s developer surface includes documentation, API reference, signup flow, engineering blog, and 6 more developer resources.'
-random_paper: 6
+  EZLynx''s developer surface includes changelog, getting-started guide, documentation, signup flow, engineering blog, and 19 more developer resources.'
+random_paper: 10
 score:
-  band: emerging
-  composite: 15.3
+  band: thin
+  composite: 30.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.26
+      contribution: 2.25
       facet: regulatory
       mean: 16.6
-      score: 14.9
+      score: 31.6
       weight: 0.15
-    base: 15.55
+    base: 27.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.29
+    uncapped: 30.04
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 14
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 14.7
   facets:
-    access_clarity: 21.3
-    contract_governance: 0.0
+    access_clarity: 44.7
+    contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
-    discoverability: 62.5
-    operational_transparency: 9.5
+    developer_ergonomics: 23.3
+    discoverability: 64.3
+    operational_transparency: 42.9
   previous_composite: 15.3
-  provenance: null
+  provenance:
+    conformance: first-party
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 14.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 31.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -170,7 +244,7 @@ security:
 - kind: vulnerability-disclosure
   name: EZLynx Vulnerability Disclosure
   slug: ezlynx-vulnerability-disclosure
-  summary_line: Hackerone
+  summary_line: no policy recorded
 - kind: trust-center
   name: EZLynx Trust Center
   slug: ezlynx-trust-center

@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 47.8
-  scored_at: '2026-11-28'
+  score: 50.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -174,6 +176,7 @@ common:
   type: Packages
   url: packages/ibm-translate-packages.yml
 - group: operate
+  href: https://www.ibm.com/support/
   title: ''
   type: Support
   url: https://www.ibm.com/support/?utm_source=developer-site&utm_medium=menu
@@ -293,6 +296,14 @@ common:
   title: ''
   type: FinOps
   url: finops/ibm-translate-finops.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://developer.watson-orchestrate.ibm.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://developer.watson-orchestrate.ibm.com/.well-known/skills/index.json
 coverage:
   checked: '2026-11-25'
   detail: IBM withdrew Watson Language Translator; its regional API host api.us-south.language-translator.watson.cloud.ibm.com no longer resolves in DNS and the product page now redirects to watsonx Orchestrate.
@@ -387,7 +398,7 @@ overview: 'IBM Language Translator publishes 1 API contract, indexed on the [API
   The IBM Language Translator catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  IBM Language Translator''s developer surface includes support, signup flow, pricing, getting-started guide, API reference, authentication, documentation, and 38 more developer resources.'
+  IBM Language Translator''s developer surface includes support, signup flow, pricing, getting-started guide, API reference, authentication, documentation, and 40 more developer resources.'
 plans:
 - name: IBM Language Translator Plans Pricing
   plan_count: 4
@@ -395,7 +406,7 @@ plans:
 - name: IBM Language Translator Price Estimates
   plan_count: 0
   slug: ibm-translate-price-estimates
-random_paper: 5
+random_paper: 15
 rate_limits:
 - limit_count: 3
   name: IBM Language Translator Rate Limits
@@ -426,7 +437,7 @@ rules:
   slug: ibm-translate-rules
 score:
   band: strong
-  composite: 61.0
+  composite: 61.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -436,7 +447,7 @@ score:
       score: 24.5
       weight: 0.15
     - against: base
-      contribution: 0.52
+      contribution: 0.43
       facet: open_source
       score: 65.0
       weight: 0.1
@@ -446,9 +457,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.76
+    base: 60.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.99
+    uncapped: 61.85
   coverage:
     artifact_dirs: 36
     catalog_earned: 80.8
@@ -456,18 +467,18 @@ score:
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 13.6
+  delta: 0.9
   facets:
     access_clarity: 59.6
     contract_governance: 22.0
     contract_quality: 69.8
-    developer_ergonomics: 64.3
+    developer_ergonomics: 69.1
     discoverability: 83.9
     operational_transparency: 50.0
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 47.4
+  previous_composite: 61.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -475,7 +486,7 @@ score:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
-      total: 9
+      total: 4
     mcp: derived
   regulatory:
     applies: true
@@ -483,9 +494,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: rising
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

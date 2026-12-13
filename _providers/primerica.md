@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Primerica's own API gateway (Broadcom/CA Layer7 — unmatched paths return a SOAP "Policy Falsified" fault in the layer7tech policy-fault namespace). It fronts the backend-for-frontend routes used by th
@@ -179,7 +181,7 @@ plans:
 - name: Primerica Plans Pricing
   plan_count: 0
   slug: primerica-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Primerica Rate Limits
@@ -200,9 +202,9 @@ score:
       mean: 16.6
       score: 42.1
       weight: 0.15
-    base: 22.11
+    base: 22.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.94
+    uncapped: 25.86
   coverage:
     artifact_dirs: 18
     catalog_earned: 37.0
@@ -215,7 +217,7 @@ score:
     access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 66.1
     operational_transparency: 14.3
   previous_composite: 25.9
@@ -228,8 +230,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 42.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

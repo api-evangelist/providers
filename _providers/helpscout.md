@@ -15,13 +15,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-28'
+  score: 32.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -193,11 +195,14 @@ apis:
     question: What workflows are set up in my mailbox?
   phrasing_ops: 1
   slug: helpscout-workflows-api
-artifact_total: 57
+artifact_total: 65
 asyncapis:
 - description: 'Help Scout publishes webhook events from the Mailbox, Beacon, Docs, and organization surfaces to subscriber-configured URLs. Each delivery is an HTTP POST containing a JSON body, an X-HelpScout-Event '
   name: Help Scout Webhooks
   slug: helpscout-webhooks-asyncapi
+- description: ''
+  name: Helpscout Webhooks
+  slug: helpscout-webhooks
 collections:
 - collection_type: postman
   name: Help Scout Mailbox Conversations API
@@ -257,6 +262,104 @@ collections:
   name: Help Scout Mailbox API
   slug: open-helpscout
 common:
+- group: agent
+  href: https://artifacts.apis.io/helpscout/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/helpscout/asyncapi/helpscout-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/helpscout-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/helpscout/rules/helpscout-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/helpscout-rules.yml
+- group: design
+  href: https://artifacts.apis.io/helpscout/rules/helpscout-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/helpscout-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/helpscout/json-ld/helpscout-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/helpscout-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/helpscout/vocabulary/helpscout-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/helpscout-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/helpscout/asyncapi/helpscout-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/helpscout-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/helpscout/data-model/helpscout-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/helpscout-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/helpscout/changelog/helpscout-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/helpscout-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/helpscout/conformance/helpscout-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/helpscout-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/helpscout/overlays/helpscout-conversations-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/helpscout-conversations-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/helpscout/llms/helpscout-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/helpscout-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/helpscout/well-known/helpscout-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/helpscout-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/helpscout/hosts/helpscout-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/helpscout-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/helpscout/integrations/helpscout-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/helpscout-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/helpscout/vendors/helpscout-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/helpscout-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/helpscout/packages/helpscout-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/helpscout-packages.yml
+- group: build
+  href: https://artifacts.apis.io/helpscout/packages/helpscout-packages.yml
+  title: ''
+  type: Packages
+  url: packages/helpscout-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.helpscout.com/company/legal/security/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.helpscout.com/apps/getting-started/
 - group: other
   href: https://artifacts.apis.io/helpscout/capabilities/helpscout-capability-edges.yml
   title: ''
@@ -291,11 +394,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/helpscout-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/helpscout/scopes/helpscout-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/helpscout-scopes.yml
 - group: company
   title: ''
   type: LinkedIn
@@ -316,10 +414,6 @@ common:
   title: ''
   type: Pricing
   url: https://www.helpscout.com/pricing/
-- group: start
-  title: ''
-  type: Login
-  url: https://secure.helpscout.net/login/
 - group: operate
   title: ''
   type: StatusPage
@@ -422,6 +516,24 @@ finops:
   slug: helpscout-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/helpscout.png
+json_schemas:
+- name: Conversation
+  property_count: 5
+  slug: helpscout-conversation
+- name: Customer
+  property_count: 4
+  slug: helpscout-customer
+- name: Thread
+  property_count: 3
+  slug: helpscout-thread
+- name: Webhook
+  property_count: 3
+  slug: helpscout-webhook
+jsonld:
+- class_count: 4
+  name: Helpscout Context
+  property_count: 13
+  slug: helpscout-context
 layout: provider
 modified: '2026-05-30'
 name: Help Scout
@@ -430,10 +542,10 @@ network: true
 overview: 'Help Scout is listed with 17 APIs on the [APIs.io](https://apis.io/) network, including Conversations API, Customers API, Mailboxes API, and 14 more. Tagged areas include Customer Service, Help Desk, Email, Live Chat, and Knowledge Base.
 
 
-  The Help Scout catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Help Scout catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Help Scout''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, support, and 26 more developer resources.'
+  Help Scout''s developer surface includes changelog, getting-started guide, authentication, documentation, API reference, pricing, engineering blog, and 43 more developer resources.'
 plans:
 - name: Help Scout Plans Pricing
   plan_count: 5
@@ -441,7 +553,7 @@ plans:
 - name: Help Scout Price Estimates
   plan_count: 0
   slug: helpscout-price-estimates
-random_paper: 21
+random_paper: 3
 rate_limits:
 - limit_count: 3
   name: Help Scout Rate Limits
@@ -459,21 +571,33 @@ rules:
     info: 1
     warn: 5
   slug: helpscout-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 95
+  extends:
+  - spectral:oas
+  name: Help Scout API Rules
+  rule_count: 54
+  severity_counts:
+    error: 52
+    hint: 0
+    info: 1
+    warn: 1
+  slug: helpscout-rules
 scopes:
 - name: Help Scout Scopes
   scope_count: 0
   slug: helpscout-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 52.7
+  band: strong
+  composite: 63.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 3.62
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 39.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -481,41 +605,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.44
+    base: 60.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.73
+    uncapped: 63.55
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 52.5
+    artifact_dirs: 46
+    catalog_earned: 67.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 62.5
+    catalog_gap: 47.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.8
   facets:
-    access_clarity: 89.4
-    contract_governance: 13.6
-    contract_quality: 58.5
-    developer_ergonomics: 34.5
-    discoverability: 60.7
-    operational_transparency: 33.3
+    access_clarity: 78.7
+    contract_governance: 22.0
+    contract_quality: 67.5
+    developer_ergonomics: 54.1
+    discoverability: 71.4
+    operational_transparency: 57.1
   previous_composite: 52.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 10
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 39.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -532,7 +659,11 @@ security:
 - kind: trust-center
   name: Help Scout Trust Center
   slug: helpscout-trust-center
-  summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, FedRAMP, GDPR, CSA STAR
+  summary_line: trust center published
+skill_count: 1
+skills:
+- name: helpscout-webhook-setup
+  slug: helpscout-webhook-setup
 slug: helpscout
 tags:
 - Customer Service

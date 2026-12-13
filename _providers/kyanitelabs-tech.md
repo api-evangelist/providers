@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 19.9
-  scored_at: '2026-11-28'
+  score: 18.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -57,7 +59,7 @@ apis:
 - description: Public discovery, health, contact, newsletter, and implementation-intake endpoints.
   name: Public Website API
   slug: public-website-api
-artifact_total: 9
+artifact_total: 8
 common:
 - group: agent
   href: https://artifacts.apis.io/kyanitelabs-tech/skills/_index.yml
@@ -171,6 +173,54 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/kyanitelabs-tech-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kyanitelabs/tastecheck
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kyanitelabs/kinocut
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kyanitelabs/Epoch
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kyanitelabs/checkyourself
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kyanitelabs/Elixis
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kyanitelabs/ag4te
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kyanitelabs/DialectOS
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kyanitelabs/Achiote
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kyanitelabs/llm-3d-viz
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kyanitelabs/selenite
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kyanitelabs/kinocut-site
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://kyanitelabs.tech/.well-known/agent-skills/index.json
 created: '2026-10-29'
 description: KyaniteLabs helps builders and teams get open-source AI tools, MCP systems, media pipelines, localization QA, and repo diagnostics working in their real environment. The company provides a public API for discovery, contact, newsletter, and implementation intake workflows, exposing endpoints for health checks and an OpenAPI specification. Their platform focuses on integrating AI tools into production pipelines, offering resources such as documentation, blog posts, and open-source repositories.
 image: https://kyanitelabs.tech/static/brand/kyanite-open-graph-generated-original-1200x630.png
@@ -189,12 +239,12 @@ overview: 'kyanitelabs-tech is listed with 1 API on the [APIs.io](https://apis.i
   The kyanitelabs-tech catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  kyanitelabs-tech''s developer surface includes documentation, API reference, engineering blog, and 21 more developer resources.'
+  kyanitelabs-tech''s developer surface includes documentation, API reference, engineering blog, and 33 more developer resources.'
 plans:
 - name: kyanitelabs-tech Plans Pricing
   plan_count: 0
   slug: kyanitelabs-tech-plans-pricing
-random_paper: 2
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: kyanitelabs-tech Rate Limits
@@ -212,25 +262,20 @@ rules:
     info: 1
     warn: 1
   slug: kyanitelabs-tech-rules
-scopes:
-- name: kyanitelabs-tech Scopes
-  scope_count: 0
-  slug: kyanitelabs-tech-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 24.7
+  composite: 23.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.87
+      contribution: -0.49
       facet: regulatory
       mean: 15.1
-      score: 20.9
+      score: 11.8
       weight: 0.15
-    base: 23.85
+    base: 23.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.72
+    uncapped: 23.19
   coverage:
     artifact_dirs: 31
     catalog_earned: 41.5
@@ -238,12 +283,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
     access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 35.0
+    developer_ergonomics: 34.2
     discoverability: 85.0
     operational_transparency: 4.8
   needs_work:
@@ -263,9 +308,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 11.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: flavored
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.2
-  scored_at: '2026-11-28'
+  score: 37.1
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'AI Design Blueprint API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-11-01); not the provider''s own document.'
@@ -146,6 +148,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/aidesignblueprint-com-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/aidesignblueprint/ai-design-blueprint
 created: '2026-11-01'
 description: AI Design Blueprint provides a doctrine and runtime standard for production agentic AI. It offers principles, examples, runtime architecture guidance, privacy policies, pricing, and tools for building, validating, and deploying agentic systems. The platform includes a handbook, case studies, and integration with major AI coding assistants, aiming to help product designers, engineers, and founders create trustworthy, auditable AI agents.
 image: https://aidesignblueprint.com/en/opengraph-image
@@ -160,12 +166,12 @@ overview: 'AI Design Blueprint is listed with 1 API on the [APIs.io](https://api
   The AI Design Blueprint catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AI Design Blueprint''s developer surface includes documentation, pricing, support, and 18 more developer resources.'
+  AI Design Blueprint''s developer surface includes documentation, pricing, support, and 19 more developer resources.'
 plans:
 - name: AI Design Blueprint Plans Pricing
   plan_count: 3
   slug: aidesignblueprint-com-plans-pricing
-random_paper: 23
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 49
@@ -181,7 +187,7 @@ rules:
   slug: aidesignblueprint-com-rules
 score:
   band: thin
-  composite: 30.3
+  composite: 31.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -190,22 +196,22 @@ score:
       mean: 15.1
       score: 21.8
       weight: 0.15
-    base: 29.27
+    base: 30.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.27
+    uncapped: 31.45
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 49.8
     catalog_earned_first_party: 12.0
     catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 70.2
     contract_governance: 22.0
     contract_quality: 10.7
-    developer_ergonomics: 14.3
+    developer_ergonomics: 20.2
     discoverability: 64.3
     operational_transparency: 4.8
   previous_composite: 30.3
@@ -223,13 +229,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/aidesignblueprint-com/aidesignblueprint-com-2026-12-08T092121.png
 security:
 - kind: domain-security
   name: AI Design Blueprint Domain Security

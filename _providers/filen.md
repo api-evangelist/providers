@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-28'
+  score: 31.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 137
   human_in_the_loop: 1
@@ -74,104 +76,8 @@ apis:
   - id: postTrashEmpty
     intent: Empty the trash
     question: How do I permanently delete everything in the trash?
-  - id: postItemFavorite
-    intent: Set an item's favorite status
-    question: How do I mark a file or folder as a favorite?
-  phrasing_ops: 3
+  phrasing_ops: 2
   slug: filen-items-api
-- baseURL: https://gateway.filen.io/v3
-  baseurl_source: declared
-  description: 'The Items: Directories API from Filen — 15 operation(s) for items: directories.'
-  name: 'Filen Items: Directories API'
-  phrasing_intents:
-  - id: postDir
-    intent: Get information about a directory
-    question: How do I get the details of a folder by its UUID?
-  - id: postDirContent
-    intent: List files and folders inside a directory
-    question: What files and subfolders are inside a given directory?
-  - id: postDirDownload
-    intent: Get the complete folder tree as a flat list
-    question: How do I download the whole directory tree as one flattened list?
-  - id: postDirTree
-    intent: Get a synced flattened directory tree
-    question: How do I get a synced directory tree for a device?
-  - id: postDirCreate
-    intent: Create a new directory
-    question: How do I create a new folder inside a parent directory?
-  - id: postDirPresent
-    intent: Check whether a directory exists
-    question: How do I check if a folder exists by its UUID?
-  - id: postDirExists
-    intent: Check whether a directory with a name exists in a parent
-    question: Does a folder with a given name already exist in a parent directory?
-  - id: postDirSize
-    intent: Get the size of a directory
-    question: How big is a folder, including shared or trashed items?
-  phrasing_ops: 15
-  slug: filen-items-directories-api
-- baseURL: https://gateway.filen.io/v3
-  baseurl_source: declared
-  description: 'The Items: Files API from Filen — 9 operation(s) for items: files.'
-  name: 'Filen Items: Files API'
-  phrasing_intents:
-  - id: postFile
-    intent: Get a file's info
-    question: How do I look up the details of a file by its UUID?
-  - id: postUploadDone
-    intent: Mark a chunked upload as completed
-    question: After uploading file chunks, how do I tell Filen the upload is done?
-  - id: postFilePresent
-    intent: Check whether a file exists
-    question: Is a file with a given UUID already in my account?
-  - id: postFileExists
-    intent: Check whether a file with a name exists in a parent
-    question: Does a file with a given name already exist in a folder?
-  - id: postFileMove
-    intent: Move a file to another location
-    question: How do I move a file to a different folder?
-  - id: postFileRename
-    intent: Rename a file
-    question: How do I rename a file?
-  - id: postFileTrash
-    intent: Move a file to the trash
-    question: How do I delete a file by moving it to the trash?
-  - id: postFileRestore
-    intent: Restore a file from the trash
-    question: How do I bring a trashed file back?
-  phrasing_ops: 9
-  slug: filen-items-files-api
-- baseURL: https://gateway.filen.io/v3
-  baseurl_source: declared
-  description: The Public Links API from Filen — 15 operation(s) for public links.
-  name: Filen Public Links API
-  phrasing_intents:
-  - id: postFileLinkInfo
-    intent: Get info about a file public link
-    question: What password and expiration does a file public link have?
-  - id: postFileLinkStatus
-    intent: Check a file public link's status
-    question: Is a file public link still active?
-  - id: postFileLinkEdit
-    intent: Edit a file public link
-    question: Can I change the password on a file public link?
-  - id: postFileLinkPassword
-    intent: Check if a file link is password protected
-    question: Is a file public link password protected?
-  - id: postDirLinkInfo
-    intent: Get info about a folder public link
-    question: What password and expiration does a folder public link have?
-  - id: postDirLinkStatus
-    intent: Check a folder public link's status
-    question: Is a folder public link still active?
-  - id: postDirLinkContent
-    intent: List a folder public link's contents
-    question: What files are in a folder public link?
-  - id: postDirLinkEdit
-    intent: Edit a folder public link
-    question: Can I change the password on a folder public link?
-  phrasing_ops: 15
-  slug: filen-public-links-api
 - baseURL: https://gateway.filen.io/v3
   baseurl_source: declared
   description: The Shared API from Filen — 8 operation(s) for shared.
@@ -183,25 +89,7 @@ apis:
   - id: postSharedOut
     intent: List items I've shared out
     question: What have I shared with other users?
-  - id: postDirDownloadShared
-    intent: Get the folder tree of a shared folder
-    question: Can I see the full folder tree of a shared folder?
-  - id: postItemShare
-    intent: Share an item with a user
-    question: How do I share a file or folder with someone?
-  - id: postItemShared
-    intent: Check if an item is shared
-    question: Is a particular item already shared?
-  - id: postItemSharedRename
-    intent: Rename a shared item
-    question: Can I rename an item that was shared with me?
-  - id: postItemSharedInRemove
-    intent: Remove an item shared with me
-    question: How do I remove a file that was shared with my account?
-  - id: postItemSharedOutRemove
-    intent: Remove an item I shared out
-    question: Can I stop sharing an item I sent to someone?
-  phrasing_ops: 8
+  phrasing_ops: 2
   slug: filen-shared-api
 - baseURL: https://gateway.filen.io/v3
   baseurl_source: declared
@@ -209,15 +97,15 @@ apis:
   description: The User API from Filen — 7 operation(s) for user.
   name: Filen User API
   phrasing_intents:
+  - id: postUserMasterKeys
+    intent: Retrieve or save user master keys
+    question: How do I retrieve my user master keys?
   - id: postAuthInfo
     intent: Get user authentication info
     question: How do I get the authentication info for a user?
   - id: postLogin
     intent: Log in and get an API key
     question: How do I log in and get an API key?
-  - id: postUserMasterKeys
-    intent: Retrieve or save user master keys
-    question: How do I retrieve my user master keys?
   - id: getUserKeyPairInfo
     intent: Get the user's encrypted keypair
     question: Where do I get the user's encrypted keypair?
@@ -491,7 +379,7 @@ apis:
     question: How do I archive a note?
   phrasing_ops: 24
   slug: filen-notes-api
-artifact_total: 31
+artifact_total: 27
 common:
 - group: other
   href: https://artifacts.apis.io/filen/capabilities/filen-capability-edges.yml
@@ -668,7 +556,7 @@ modified: '2026-10-28'
 name: Filen
 nav: Providers
 network: true
-overview: 'Filen publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Health API, Items API, Items: Directories API, and 16 more. Tagged areas include Company, Cloud Storage, Encryption, Zero Knowledge, and File Sync.
+overview: 'Filen publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Health API, Items API, Shared API, and 13 more. Tagged areas include Company, Cloud Storage, Encryption, Zero Knowledge, and File Sync.
 
 
   The Filen catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -679,7 +567,7 @@ plans:
 - name: Filen Plans Pricing
   plan_count: 4
   slug: filen-plans-pricing
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Filen Rate Limits
@@ -697,21 +585,16 @@ rules:
     info: 1
     warn: 3
   slug: filen-rules
-scopes:
-- name: Filen Scopes
-  scope_count: 0
-  slug: filen-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 56.6
+  composite: 55.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 3.03
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 35.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -719,9 +602,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.83
+    base: 53.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.63
+    uncapped: 55.48
   coverage:
     artifact_dirs: 42
     catalog_earned: 68.2
@@ -729,15 +612,15 @@ score:
     catalog_gap: 46.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -1.2
   facets:
     access_clarity: 85.1
     contract_governance: 22.0
-    contract_quality: 56.9
-    developer_ergonomics: 52.4
+    contract_quality: 57.3
+    developer_ergonomics: 53.5
     discoverability: 66.1
     operational_transparency: 14.3
-  previous_composite: 55.3
+  previous_composite: 56.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -745,16 +628,16 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 19
+      total: 16
     mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

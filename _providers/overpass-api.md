@@ -1,15 +1,18 @@
 ---
 access_model:
   confidence: low
-  label: Free
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Free · Open access
+  onboarding: open
   pricing: free
-  public: false
+  public: true
   source:
   - plans
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: human-only
   dimensions:
@@ -18,6 +21,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,7 +46,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Read-only API for querying OpenStreetMap data. Supports retrieval of nodes, ways, relations, and areas using the Overpass Query Language (QL) or XML syntax, with output in JSON, XML, CSV, or custom fo
@@ -133,7 +138,7 @@ plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 20
+random_paper: 10
 rate_limits:
 - limit_count: 3
   name: Rate Limits
@@ -150,13 +155,13 @@ score:
       score: 4.9
       weight: 0.15
     - against: base
-      contribution: 0.93
+      contribution: 0.94
       facet: open_source
       score: 25.0
       weight: 0.1
-    base: 15.67
+    base: 15.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.35
+    uncapped: 15.31
   coverage:
     artifact_dirs: 8
     catalog_earned: 47.0
@@ -169,7 +174,7 @@ score:
     access_clarity: 4.3
     contract_governance: 0.0
     contract_quality: 7.9
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 66.1
     operational_transparency: 33.3
   open_source:
@@ -183,8 +188,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 63.6
-  scored_at: '2026-11-28'
+  score: 63.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -337,6 +339,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/chia-health-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/chia-health/skills
 created: '2026-11-03'
 description: Chia Health, Inc. (Chia) is a US telehealth company offering physician-supervised peptide and prescription treatments, including GLP-1 weight loss medications (semaglutide, tirzepatide), sermorelin, NAD+, glutathione, GHK-Cu, PT-141 and menopause hormone therapy, prescribed by US-licensed clinicians and delivered to the patient's door, with HSA/FSA eligibility. For developers it publishes the Chia Partner API at partners.chia.health, a server-to-server API for approved care-program marketplace partners covering catalog publications, consent-gated handoff sessions, settlements and signed webhooks, with an OpenAPI 3.1 and AsyncAPI 3.0 contract, a TypeScript SDK (@chiahealth/partner), and a remote MCP server (health.chia/chia-mcp) listed in the MCP registry.
 image: https://chia.health/assets/og-image-v2.jpg
@@ -379,12 +385,12 @@ overview: 'Chia Health publishes 1 API contract, indexed on the [APIs.io](https:
   The Chia Health catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Chia Health''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, engineering blog, and 48 more developer resources.'
+  Chia Health''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, engineering blog, and 49 more developer resources.'
 plans:
 - name: Chia Health Plans Pricing
   plan_count: 0
   slug: chia-health-plans-pricing
-random_paper: 14
+random_paper: 16
 rate_limits:
 - limit_count: 1
   name: Chia Health Rate Limits
@@ -404,7 +410,7 @@ rules:
   slug: chia-health-rules
 score:
   band: strong
-  composite: 66.3
+  composite: 65.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -419,22 +425,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.91
+    base: 65.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.32
+    uncapped: 65.53
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.8
   facets:
     access_clarity: 42.6
     contract_governance: 35.6
-    contract_quality: 77.8
-    developer_ergonomics: 73.2
+    contract_quality: 76.0
+    developer_ergonomics: 71.5
     discoverability: 85.0
     operational_transparency: 81.0
   needs_work:
@@ -448,7 +454,7 @@ score:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 100.0
+      callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 4
@@ -460,12 +466,13 @@ score:
     regime: Health
     regime_id: health
     score: 19.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/chia-health/chia-health-2026-12-08T195920.png
 security:
 - kind: authentication
   name: Chia Health Authentication

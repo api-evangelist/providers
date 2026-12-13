@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 19.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Conversational analytics API providing endpoints for exporting data, intents, events, and tracker information.
@@ -225,7 +227,7 @@ plans:
 - name: Dashbot Plans Pricing
   plan_count: 5
   slug: dashbot-io-plans-pricing
-random_paper: 14
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -240,19 +242,19 @@ rules:
     warn: 1
   slug: dashbot-io-rules
 score:
-  band: developing
-  composite: 44.4
+  band: thin
+  composite: 37.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 0.09
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 15.7
       weight: 0.15
-    base: 43.13
+    base: 37.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.39
+    uncapped: 37.82
   coverage:
     artifact_dirs: 23
     catalog_earned: 69.8
@@ -260,12 +262,12 @@ score:
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -6.6
   facets:
-    access_clarity: 76.6
+    access_clarity: 59.6
     contract_governance: 35.6
     contract_quality: 28.9
-    developer_ergonomics: 28.6
+    developer_ergonomics: 18.6
     discoverability: 75.0
     operational_transparency: 23.8
   previous_composite: 44.4
@@ -286,10 +288,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 15.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

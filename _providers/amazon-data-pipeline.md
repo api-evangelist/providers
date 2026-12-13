@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-11-28'
+  score: 29.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -57,26 +59,99 @@ apis:
   baseurl_source: declared
   description: Operations for managing pipeline object definitions
   name: Amazon Data Pipeline Objects API
+  phrasing_intents:
+  - id: GetPipelineDefinition
+    intent: Get a pipeline's definition
+    question: What does a pipeline's definition contain?
+  - id: PutPipelineDefinition
+    intent: Save a pipeline's definition
+    question: How do I add tasks and schedules to a pipeline?
+  - id: ValidatePipelineDefinition
+    intent: Validate a pipeline definition
+    question: Can I check a pipeline definition for errors before saving it?
+  phrasing_ops: 3
   slug: amazon-data-pipeline-pipeline-objects-api
 - baseURL: https://datapipeline.amazonaws.com
   baseurl_source: declared
   description: Operations for managing pipeline execution and task runs
   name: Amazon Data Pipeline Runs API
+  phrasing_intents:
+  - id: ActivatePipeline
+    intent: Activate a pipeline for processing
+    question: How do I start a pipeline running after fixing its components?
+  - id: DeactivatePipeline
+    intent: Pause a running pipeline
+    question: How do I temporarily stop a pipeline that's failing?
+  - id: QueryObjects
+    intent: Find object names in a pipeline
+    question: Which components or instances match a condition in my pipeline?
+  - id: DescribeObjects
+    intent: Get the definitions of pipeline objects
+    question: What properties do the objects in my pipeline have?
+  phrasing_ops: 4
   slug: amazon-data-pipeline-pipeline-runs-api
 - baseURL: https://datapipeline.amazonaws.com
   baseurl_source: declared
   description: Operations for managing data pipelines
   name: Amazon Data Pipeline Pipelines API
+  phrasing_intents:
+  - id: CreatePipeline
+    intent: Create an empty pipeline
+    question: How do I create a new empty pipeline to schedule data jobs?
+  - id: DeletePipeline
+    intent: Delete a pipeline and its history
+    question: How do I permanently delete a pipeline and all its run history?
+  - id: DescribePipelines
+    intent: Describe pipeline metadata
+    question: What state and owner does a pipeline have, and how do I check them?
+  - id: ListPipelines
+    intent: List my active pipelines
+    question: Which of my pipelines are still active?
+  phrasing_ops: 4
   slug: amazon-data-pipeline-pipelines-api
 - baseURL: https://datapipeline.amazonaws.com
   baseurl_source: declared
   description: Operations for managing pipeline tags
   name: Amazon Data Pipeline Tags API
+  phrasing_intents:
+  - id: AddTags
+    intent: Add tags to a Data Pipeline
+    question: How do I tag a Data Pipeline for cost allocation?
+  - id: RemoveTags
+    intent: Remove tags from a Data Pipeline
+    question: How do I remove tags from a Data Pipeline?
+  phrasing_ops: 2
   slug: amazon-data-pipeline-tags-api
 - baseURL: https://datapipeline.amazonaws.com
   baseurl_source: declared
   description: The Data Pipeline Operations API from Amazon Data Pipeline — 6 operation(s) for data pipeline operations.
   name: Amazon Data Pipeline Data Pipeline Operations API
+  phrasing_intents:
+  - id: ActivatePipeline
+    intent: Activate a pipeline
+    question: How do I start a pipeline running after it's been created?
+  - id: DeactivatePipeline
+    intent: Deactivate a running pipeline
+    question: How do I pause a pipeline that's running so I can investigate a problem?
+  - id: EvaluateExpression
+    intent: Evaluate an expression in a pipeline object
+    question: Can a task runner evaluate a SQL query stored in Amazon S3?
+  - id: PollForTask
+    intent: Poll for a task to perform
+    question: How does a task runner get a task to run on a pipeline?
+  - id: QueryObjects
+    intent: Query a pipeline's objects
+    question: Which components or instances in a pipeline match a query?
+  - id: ReportTaskProgress
+    intent: Report progress on a task
+    question: How often must a task runner report progress on a task?
+  - id: ReportTaskRunnerHeartbeat
+    intent: Report a task runner heartbeat
+    question: How does a task runner keep its instance alive in AWS Data Pipeline?
+  - id: SetStatus
+    intent: Set the status of pipeline objects
+    question: How do I pause or resume a pipeline component?
+  phrasing_ops: 9
   slug: amazon-data-pipeline-operations-api
 arazzos:
 - description: Copy an existing pipeline's definition into a brand-new pipeline and activate it.
@@ -620,7 +695,7 @@ plans:
 - name: Amazon Data Pipeline Plans Pricing
   plan_count: 0
   slug: amazon-data-pipeline-plans-pricing
-random_paper: 24
+random_paper: 12
 rate_limits:
 - limit_count: 34
   name: Amazon Data Pipeline Rate Limits
@@ -663,7 +738,7 @@ rules:
   slug: amazon-data-pipeline-spectral-rules
 score:
   band: exemplar
-  composite: 67.8
+  composite: 70.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -678,22 +753,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.49
+    base: 68.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.81
+    uncapped: 70.63
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 78.0
     catalog_earned_first_party: 12.0
     catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.8
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 78.1
-    developer_ergonomics: 58.3
+    contract_quality: 79.3
+    developer_ergonomics: 70.9
     discoverability: 89.3
     operational_transparency: 64.3
   previous_composite: 67.8
@@ -703,8 +778,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 83.3
-      total: 6
+      marker_coverage: 100.0
+      total: 5
     mcp: derived
   regulatory:
     applies: true
@@ -712,8 +787,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

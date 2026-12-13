@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: quarter
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.6
-  scored_at: '2026-11-28'
+  score: 30.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -59,105 +61,295 @@ apis:
   baseurl_source: declared
   description: Per-project commits enriched with coding time.
   name: WakaTime Commits API
+  phrasing_intents:
+  - id: listProjectCommits
+    intent: List commits with coding time for a project
+    question: How much time did my team spend coding on each commit in a project?
+  - id: getProjectCommit
+    intent: Get one commit with coding time
+    question: How much time did I spend coding on a specific commit?
+  phrasing_ops: 2
   slug: wakatime-commits-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: User and organization custom-rule definitions for time attribution.
   name: WakaTime Custom Rules API
+  phrasing_intents:
+  - id: listCustomRules
+    intent: List my custom attribution rules
+    question: What custom time-attribution rules have I set up?
+  - id: putCustomRules
+    intent: Create or update custom attribution rules
+    question: How do I add a custom rule to attribute time to a project?
+  - id: deleteCustomRule
+    intent: Delete a custom attribution rule
+    question: How do I remove a custom rule I no longer use?
+  - id: getCustomRulesProgress
+    intent: Check custom rules reprocessing progress
+    question: Is my custom rules reprocessing job still running?
+  - id: abortCustomRulesProgress
+    intent: Abort custom rules reprocessing
+    question: How do I stop a custom rules reprocessing job that's taking too long?
+  phrasing_ops: 5
   slug: wakatime-custom-rules-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: Full data exports.
   name: WakaTime Data Dumps API
+  phrasing_intents:
+  - id: listDataDumps
+    intent: List my data exports
+    question: Which data exports have I requested?
+  - id: createDataDump
+    intent: Request a new data export
+    question: How do I get a copy of my WakaTime data?
+  phrasing_ops: 2
   slug: wakatime-data-dumps-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: Continuous time-on-task spans derived from heartbeats.
   name: WakaTime Durations API
+  phrasing_intents:
+  - id: listDurations
+    intent: Get daily coding time by project
+    question: How much time did I spend coding on a project today?
+  phrasing_ops: 1
   slug: wakatime-durations-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   conformant_ops: 0
   description: Available editor plugins and versions.
   name: WakaTime Editors API
+  phrasing_intents:
+  - id: listEditors
+    intent: List available editor plugins
+    question: Which editor plugins and versions does WakaTime support?
+  phrasing_ops: 1
   slug: wakatime-editors-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: Non-IDE activity durations created via the API.
   name: WakaTime External Durations API
+  phrasing_intents:
+  - id: listExternalDurations
+    intent: List external durations for a day
+    question: How much time did I spend on a meeting or design tool today?
+  - id: createExternalDuration
+    intent: Record a meeting or design tool session
+    question: How do I log time spent in a meeting that wasn't in my editor?
+  - id: createExternalDurationsBulk
+    intent: Log many external durations at once
+    question: Can I send up to 1,000 external durations in one request?
+  - id: deleteExternalDurationsBulk
+    intent: Delete external durations by id and date
+    question: How do I remove external durations I recorded by mistake?
+  phrasing_ops: 4
   slug: wakatime-external-durations-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: User coding goals and their progress.
   name: WakaTime Goals API
+  phrasing_intents:
+  - id: listGoals
+    intent: List my coding goals
+    question: What coding goals have I set?
+  - id: getGoal
+    intent: Get one goal's progress
+    question: How far am I toward a specific goal?
+  phrasing_ops: 2
   slug: wakatime-goals-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: Coding-activity pings sent by editor plugins.
   name: WakaTime Heartbeats API
+  phrasing_intents:
+  - id: listHeartbeats
+    intent: List my daily heartbeats
+    question: What did I code on a given day?
+  - id: createHeartbeat
+    intent: Send a single heartbeat from my editor
+    question: How does my editor plugin send a heartbeat?
+  - id: createHeartbeatsBulk
+    intent: Send many heartbeats in one request
+    question: Can I send several heartbeats at once?
+  - id: deleteHeartbeatsBulk
+    intent: Delete many heartbeats at once
+    question: How do I delete several heartbeats by date?
+  phrasing_ops: 4
   slug: wakatime-heartbeats-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: Curated analytics views (weekdays, days, projects, languages, editors, machines, operating systems, AI days, best day, daily average).
   name: WakaTime Insights API
+  phrasing_intents:
+  - id: getInsight
+    intent: Get a time-tracking insight
+    question: How much time did I spend on a language last week?
+  phrasing_ops: 1
   slug: wakatime-insights-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   conformant_ops: 0
   description: Programming languages.
   name: WakaTime Languages API
+  phrasing_intents:
+  - id: listLanguages
+    intent: List all languages WakaTime recognizes
+    question: Which programming languages does WakaTime recognize?
+  - id: listProgramLanguages
+    intent: List programming-language metadata
+    question: What metadata is available for each programming language?
+  - id: listUserLanguages
+    intent: List languages I've logged time in
+    question: Which languages have I logged time in?
+  phrasing_ops: 3
   slug: wakatime-languages-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   conformant_ops: 1
   description: Public and private leaderboard rankings.
   name: WakaTime Leaderboards API
+  phrasing_intents:
+  - id: listLeaders
+    intent: Get the public WakaTime leaderboard
+    question: Who is on the public WakaTime leaderboard?
+  - id: listPrivateLeaderboards
+    intent: List my private leaderboards
+    question: What private leaderboards have I created?
+  - id: listPrivateLeaderboardLeaders
+    intent: Get rankings on a private leaderboard
+    question: Who is leading on one of my private leaderboards?
+  phrasing_ops: 3
   slug: wakatime-leaderboards-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: Devices that have sent heartbeats.
   name: WakaTime Machines API
+  phrasing_intents:
+  - id: listMachineNames
+    intent: List devices that sent heartbeats
+    question: Which devices have sent heartbeats for my user?
+  phrasing_ops: 1
   slug: wakatime-machines-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   conformant_ops: 0
   description: WakaTime infrastructure metadata.
   name: WakaTime Meta API
+  phrasing_intents:
+  - id: getMeta
+    intent: Get WakaTime infrastructure metadata
+    question: What IP ranges does WakaTime use for its servers?
+  phrasing_ops: 1
   slug: wakatime-meta-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: Team/organization dashboards and member analytics.
   name: WakaTime Organizations API
+  phrasing_intents:
+  - id: listOrgs
+    intent: List the organizations I belong to
+    question: Which organizations does my WakaTime account belong to?
+  - id: listOrgCustomRules
+    intent: List an organization's custom rules
+    question: What custom rules are defined at the organization level?
+  - id: putOrgCustomRules
+    intent: Replace an organization's custom rules
+    question: How do I replace the custom rules for an organization?
+  - id: listOrgDashboards
+    intent: List the dashboards in an organization
+    question: Which dashboards are available in my organization?
+  - id: listDashboardMembers
+    intent: List the members of an organization dashboard
+    question: Who is included in a particular organization dashboard?
+  - id: listDashboardSummaries
+    intent: Get aggregated daily summaries for an organization dashboard
+    question: How much time did my organization spend on a project each day?
+  - id: listDashboardMemberSummaries
+    intent: Get one member's time summaries for a date range
+    question: How much time did a team member spend on the dashboard in a given period?
+  - id: listDashboardDurations
+    intent: Get daily durations for an organization dashboard
+    question: How many hours did my organization spend on a dashboard on a given day?
+  phrasing_ops: 9
   slug: wakatime-organizations-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: Projects the authenticated user has logged time against.
   name: WakaTime Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List my tracked projects
+    question: Which projects have I logged time against?
+  - id: getProject
+    intent: Get a project's details
+    question: How do I see the details of one project?
+  phrasing_ops: 2
   slug: wakatime-projects-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: User-wide statistics over preset and custom ranges.
   name: WakaTime Stats API
+  phrasing_intents:
+  - id: getAllTimeSinceTodayCurrent
+    intent: Get my all-time coding time
+    question: How many hours have I coded since I started using WakaTime?
+  - id: getAllTimeSinceToday
+    intent: Get another user's all-time coding time
+    question: How much has a teammate coded since their account started?
+  - id: getStatsForRange
+    intent: Get my coding stats for a date range
+    question: How much time did I spend coding last month?
+  - id: getStatsByRange
+    intent: Get my coding stats for a preset range
+    question: How many hours did I code last week?
+  - id: getStatsAggregated
+    intent: Get aggregated coding stats across all users
+    question: What's the average coding time across all WakaTime users?
+  phrasing_ops: 5
   slug: wakatime-stats-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: Cached today-only stats for status-bar displays.
   name: WakaTime Status Bar API
+  phrasing_intents:
+  - id: getStatusBar
+    intent: Get today's status bar stats
+    question: How do I get today's time-tracking stats for my editor status bar?
+  phrasing_ops: 1
   slug: wakatime-status-bar-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: Daily aggregations of coding activity by project, language, editor, OS, machine, branch, and category.
   name: WakaTime Summaries API
+  phrasing_intents:
+  - id: listSummaries
+    intent: Summarize coding activity by project and language
+    question: How much time did I spend coding in a given project last month?
+  phrasing_ops: 1
   slug: wakatime-summaries-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: Editor + OS user-agent inventory.
   name: WakaTime User Agents API
+  phrasing_intents:
+  - id: listUserAgents
+    intent: List the editors and operating systems I've used
+    question: Which editors and operating systems have I used?
+  phrasing_ops: 1
   slug: wakatime-user-agents-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: Authenticated user profile and public user lookups.
   name: WakaTime Users API
+  phrasing_intents:
+  - id: getCurrentUser
+    intent: Get my own user profile
+    question: How do I see my own WakaTime profile?
+  - id: getUser
+    intent: Get another user's public profile
+    question: How do I see another developer's public profile?
+  phrasing_ops: 2
   slug: wakatime-users-api
 arazzos:
 - description: Pull the status-bar today snapshot, then the day's raw heartbeats and computed durations.
@@ -871,7 +1063,7 @@ plans:
 - name: WakaTime Price Estimates
   plan_count: 0
   slug: wakatime-price-estimates
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: WakaTime Rate Limits
@@ -907,7 +1099,7 @@ scopes:
   summary_line: 8 scopes · authorizationCode/implicit
 score:
   band: strong
-  composite: 56.6
+  composite: 56.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -922,9 +1114,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 50.03
+    base: 50.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.6
+    uncapped: 56.82
   coverage:
     artifact_dirs: 34
     catalog_earned: 84.0
@@ -932,12 +1124,12 @@ score:
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 93.6
     contract_governance: 27.3
     contract_quality: 28.6
-    developer_ergonomics: 51.2
+    developer_ergonomics: 52.3
     discoverability: 78.6
     operational_transparency: 21.4
   previous_composite: 56.6
@@ -954,8 +1146,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -28,7 +28,7 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: verified
+    event_surface_described: true
     idempotency: false
     markdown_negotiation: na
     mcp_server: platform
@@ -41,11 +41,10 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 52.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 4
 apis:
 - baseURL: https://{engage-host}/api/rest/v19
@@ -1132,7 +1131,7 @@ modified: '2026-08-12'
 name: Mapp Marketing Cloud
 nav: Providers
 network: true
-overview: 'Mapp Marketing Cloud publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Address Attributes API, Analysis API, Async API, and 34 more. Tagged areas include Company, Marketing, Marketing Automation, Email, and Analytics.
+overview: 'Mapp Marketing Cloud publishes 37 API contracts indexed on the [APIs.io](https://apis.io/) network, including Address Attributes API, Analysis API, Async API, and 34 more. Tagged areas include Company, Marketing, Marketing Automation, Email, and Analytics.
 
 
   The Mapp Marketing Cloud catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -1146,7 +1145,7 @@ plans:
 - name: Mapp Marketing Cloud Price Estimates
   plan_count: 0
   slug: mapp-price-estimates
-random_paper: 14
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: Mapp Marketing Cloud Rate Limits
@@ -1186,11 +1185,11 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 66.17
+    base: 66.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.48
+    uncapped: 71.5
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 32
     catalog_earned: 67.5
     catalog_earned_first_party: 20.0
     catalog_gap: 47.5
@@ -1200,7 +1199,7 @@ score:
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 58.3
+    contract_quality: 58.4
     developer_ergonomics: 70.8
     discoverability: 80.0
     operational_transparency: 59.5
@@ -1235,8 +1234,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 38.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

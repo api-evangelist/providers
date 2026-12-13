@@ -17,19 +17,20 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
@@ -38,7 +39,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
-    pagination_ratio: paginated
+    oss_agent_tooling: na
+    pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-11-28'
+  score: 26.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 104
   human_in_the_loop: 0
@@ -55,104 +57,596 @@ agentic_access:
   operation_count: 153
   slug: flowaccount-agentic-access
   summary_line: 153 operations · 104 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://openapi.flowaccount.com/v3-alpha
   baseurl_source: declared
   description: The BillingNote API from FlowAccount — 8 operation(s) for billingnote.
   name: FlowAccount BillingNote API
+  phrasing_intents:
+  - id: BillingNote_Index
+    intent: List billing notes
+    question: How do I list billing notes in a culture?
+  - id: BillingNote_Details
+    intent: Get a billing note
+    question: How do I view one billing note?
+  - id: BillingNote_Delete
+    intent: Delete a billing note
+    question: How do I delete a billing note?
+  - id: BillingNote_Create
+    intent: Create a billing note (simple)
+    question: How do I create a billing note with simple fields?
+  - id: BillingNote_Create2
+    intent: Create a billing note (inline)
+    question: Can I create a billing note with inline items?
+  - id: BillingNote_Edit
+    intent: Update a billing note (simple)
+    question: How do I edit an existing billing note?
+  - id: BillingNote_Edit2
+    intent: Update a billing note (inline)
+    question: Can I edit a billing note with inline items?
+  - id: BillingNote_ChangeStatusByKey
+    intent: Change a billing note's status
+    question: How do I change a billing note's status by its key?
+  phrasing_ops: 9
   slug: flowaccount-billingnote-api
 - baseURL: https://openapi.flowaccount.com/v3-alpha
   baseurl_source: declared
   description: The CashInvoice API from FlowAccount — 8 operation(s) for cashinvoice.
   name: FlowAccount CashInvoice API
+  phrasing_intents:
+  - id: CashInvoice_Index
+    intent: List cash invoices
+    question: How do I list cash invoices for a given month?
+  - id: CashInvoice_Details
+    intent: Get a cash invoice
+    question: What are the details of one cash invoice?
+  - id: CashInvoice_Delete
+    intent: Delete a cash invoice
+    question: How do I delete a cash invoice?
+  - id: CashInvoice_Create
+    intent: Create a cash invoice (simple)
+    question: How do I create a simple cash invoice?
+  - id: CashInvoice_Create2
+    intent: Create a cash invoice (inline)
+    question: Can I create a cash invoice with inline items?
+  - id: CashInvoice_Edit
+    intent: Update a cash invoice (simple)
+    question: How do I edit an existing simple cash invoice?
+  - id: CashInvoice_Edit2
+    intent: Update a cash invoice inline
+    question: How do I change the items or totals of a cash invoice?
+  - id: CashInvoice_ChangeStatusByKey
+    intent: Change a cash invoice's status
+    question: How do I change a cash invoice's status by its status key?
+  phrasing_ops: 9
   slug: flowaccount-cashinvoice-api
 - baseURL: https://openapi.flowaccount.com/v3-alpha
   baseurl_source: declared
   description: The CompanyCurrency API from FlowAccount — 2 operation(s) for companycurrency.
   name: FlowAccount CompanyCurrency API
+  phrasing_intents:
+  - id: CompanyCurrency_GetList
+    intent: List currencies selected for multi-currency
+    question: Which currencies has my company selected for multi-currency?
+  - id: CompanyCurrency_GetCompanyCurrencies
+    intent: List currencies available to my company
+    question: What currencies can my company add to multi-currency?
+  phrasing_ops: 2
   slug: flowaccount-companycurrency-api
 - baseURL: https://openapi.flowaccount.com/v3-alpha
   baseurl_source: declared
   description: The Contact API from FlowAccount — 4 operation(s) for contact.
   name: FlowAccount Contact API
+  phrasing_intents:
+  - id: Contact_Search
+    intent: Search contacts
+    question: How do I look up a contact by name in FlowAccount?
+  - id: Contact_GetContactList
+    intent: List contacts
+    question: What contacts are in my FlowAccount contact list?
+  - id: Contact_Create
+    intent: Create a contact
+    question: How do I add a new customer or vendor to FlowAccount?
+  - id: Contact_GetContactList2
+    intent: Get a contact by ID
+    question: How do I look up one contact by its ID?
+  - id: Contact_Update
+    intent: Update a contact
+    question: How do I change an existing customer's email or bank details?
+  - id: Contact_RemoveContact
+    intent: Delete a contact
+    question: How do I remove a customer or vendor from FlowAccount?
+  - id: Contact_UploadContactQRCode
+    intent: Upload a contact's QR code
+    question: How do I upload a QR code for a contact?
+  phrasing_ops: 7
   slug: flowaccount-contact-api
 - baseURL: https://openapi.flowaccount.com/v3-alpha
   baseurl_source: declared
   description: The DebitNote API from FlowAccount — 9 operation(s) for debitnote.
   name: FlowAccount DebitNote API
+  phrasing_intents:
+  - id: DebitNote_GetCumulativeDocumentReferenceList
+    intent: List cumulative debit note reference numbers
+    question: What cumulative reference numbers are used for debit notes in a culture?
+  - id: DebitNote_Index
+    intent: List debit notes
+    question: Which debit notes have been issued in a given month?
+  - id: DebitNote_Details
+    intent: Get a debit note
+    question: What are the details of a specific debit note?
+  - id: DebitNote_Delete
+    intent: Delete a debit note
+    question: How do I delete a debit note?
+  - id: DebitNote_Create
+    intent: Create a debit note with simple document
+    question: How do I create a debit note with simple document fields?
+  - id: DebitNote_Create2
+    intent: Create a debit note with inline document
+    question: Can I create a debit note using inline document fields?
+  - id: DebitNote_Edit
+    intent: Update a debit note with simple document
+    question: How do I edit an existing debit note using simple document fields?
+  - id: DebitNote_Edit2
+    intent: Update a debit note with inline document
+    question: Can I edit an existing debit note using inline document fields?
+  phrasing_ops: 10
   slug: flowaccount-debitnote-api
 - baseURL: https://openapi.flowaccount.com/v3-alpha
   baseurl_source: declared
   description: The Employee API from FlowAccount — 3 operation(s) for employee.
   name: FlowAccount Employee API
+  phrasing_intents:
+  - id: Employee_GetById
+    intent: Get an employee by ID
+    question: Can I look up one employee's record by their ID?
+  - id: Employee_Remove
+    intent: Delete an employee
+    question: How do I remove an employee record?
+  - id: Employee_GetList
+    intent: List employees
+    question: Which employees are on my payroll?
+  - id: Employee_Create
+    intent: Create an employee
+    question: How do I add a new employee?
+  - id: Employee_Edit
+    intent: Update an employee
+    question: How do I change an employee's salary or bank account?
+  - id: Employee_Count
+    intent: Count employees
+    question: How many employees do I have?
+  phrasing_ops: 6
   slug: flowaccount-employee-api
 - baseURL: https://openapi.flowaccount.com/v3-alpha
   baseurl_source: declared
   description: The Expense API from FlowAccount — 12 operation(s) for expense.
   name: FlowAccount Expense API
+  phrasing_intents:
+  - id: Expense_GetBusinessCategories
+    intent: List business expense categories
+    question: Which business expense categories are available in a given culture?
+  - id: Expense_GetChartOfAccounts
+    intent: List the accounting chart of accounts
+    question: What chart of accounts is available for a culture?
+  - id: Expense_GetBusinessCategoriesWithoutAsset
+    intent: List business categories excluding asset accounts
+    question: Can I get business expense categories that are not asset accounts?
+  - id: Expense_GetChartOfAccountsWithoutAsset
+    intent: List accounting chart excluding asset accounts
+    question: Can I get the accounting chart without asset accounts?
+  - id: Expense_Index
+    intent: Search or list expense documents
+    question: How do I find expense documents from a given month?
+  - id: Expense_Details
+    intent: Get an expense document
+    question: How do I view the details of one expense document?
+  - id: Expense_Delete
+    intent: Delete an expense document
+    question: How do I delete an expense document?
+  - id: Expense_Create
+    intent: Create an expense document with simple fields
+    question: How do I create an expense document with simple fields?
+  phrasing_ops: 13
   slug: flowaccount-expense-api
 - baseURL: https://openapi.flowaccount.com/v3-alpha
   baseurl_source: declared
   description: The Products API from FlowAccount — 3 operation(s) for products.
   name: FlowAccount Products API
+  phrasing_intents:
+  - id: Products_Search
+    intent: Search products
+    question: How do I search products by name in a given culture?
+  - id: Products_GetList
+    intent: List products
+    question: What products are available in a culture?
+  - id: Products_Create
+    intent: Create a product
+    question: How do I add a new product with a barcode and price?
+  - id: Products_GetById
+    intent: Get a product
+    question: How do I look up one product by ID?
+  - id: Products_Update
+    intent: Update a product
+    question: How do I change a product's price or barcode?
+  - id: Products_Remove
+    intent: Delete a product
+    question: How do I delete a product from the catalog?
+  phrasing_ops: 6
   slug: flowaccount-products-api
 - baseURL: https://openapi.flowaccount.com/v3-alpha
   baseurl_source: declared
   description: The ProductUnit API from FlowAccount — 2 operation(s) for productunit.
   name: FlowAccount ProductUnit API
+  phrasing_intents:
+  - id: ProductUnit_GetProductUnitList
+    intent: List product units
+    question: What units are defined for my products?
+  - id: ProductUnit_CreateProductUnit
+    intent: Create a product unit
+    question: How do I define a new unit of measure for products?
+  - id: ProductUnit_UpdateProductUnit
+    intent: Update or delete a product unit
+    question: How do I rename a unit of measure in a product?
+  - id: ProductUnit_DeleteProductUnit
+    intent: Delete a product unit
+    question: How do I remove a product unit?
+  phrasing_ops: 4
   slug: flowaccount-productunit-api
 - baseURL: https://openapi.flowaccount.com/v3-alpha
   baseurl_source: declared
   description: The Purchase API from FlowAccount — 8 operation(s) for purchase.
   name: FlowAccount Purchase API
+  phrasing_intents:
+  - id: Purchase_Index
+    intent: List purchase invoices
+    question: How do I list purchase invoices for a given month?
+  - id: Purchase_Details
+    intent: Get a purchase invoice
+    question: How do I see the line items on a purchase invoice?
+  - id: Purchase_Delete
+    intent: Delete a purchase invoice
+    question: How do I delete a purchase invoice?
+  - id: Purchase_Create
+    intent: Create a purchase invoice with simple document
+    question: How do I create a purchase invoice with simple document?
+  - id: Purchase_Create2
+    intent: Create a purchase invoice with inline document
+    question: Can I create a purchase invoice with inline line items?
+  - id: Purchase_Edit
+    intent: Update a purchase invoice with simple document
+    question: How do I change the line items on a purchase invoice created with simple document?
+  - id: Purchase_Edit2
+    intent: Update a purchase invoice with inline document
+    question: Can I edit the line items on a purchase invoice created with inline document?
+  - id: Purchase_ChangeStatusByKey
+    intent: Change a purchase invoice's status by key
+    question: How do I approve a purchase invoice by its status key?
+  phrasing_ops: 9
   slug: flowaccount-purchase-api
 - baseURL: https://openapi.flowaccount.com/v3-alpha
   baseurl_source: declared
   description: The Quotation API from FlowAccount — 10 operation(s) for quotation.
   name: FlowAccount Quotation API
+  phrasing_intents:
+  - id: Quotation_CreatePartialManualPayall
+    intent: Pay a partial amount on a quotation manually
+    question: How do I collect a partial payment on a quotation without closing it?
+  - id: Quotation_PartialManualCancel
+    intent: Cancel a partial manual payment on a quotation
+    question: How do I cancel a partial manual payment I already collected on a quotation?
+  - id: Quotation_Index
+    intent: List quotations in a culture
+    question: Which quotations exist in a given culture?
+  - id: Quotation_Details
+    intent: Get a quotation's details
+    question: What are the details of a specific quotation?
+  - id: Quotation_Delete
+    intent: Delete a quotation
+    question: How do I delete a quotation?
+  - id: Quotation_Create
+    intent: Create a quotation with simple document fields
+    question: How do I create a quotation from a simple document?
+  - id: Quotation_Create2
+    intent: Create a quotation with inline document fields
+    question: How do I create a quotation using the inline document format?
+  - id: Quotation_Edit
+    intent: Update a quotation with simple document fields
+    question: How do I edit an existing quotation using simple document fields?
+  phrasing_ops: 11
   slug: flowaccount-quotation-api
 - baseURL: https://openapi.flowaccount.com/v3-alpha
   baseurl_source: declared
   description: The Receipt API from FlowAccount — 10 operation(s) for receipt.
   name: FlowAccount Receipt API
+  phrasing_intents:
+  - id: Receipt_GetBusinessCategories
+    intent: List business receipt categories
+    question: What business categories can I use for receipts?
+  - id: Receipt_GetChartOfAccounts
+    intent: List accounting receipt categories
+    question: What accounting categories can I use for receipts?
+  - id: Receipt_Index
+    intent: Search receipts
+    question: How do I find receipts issued in a given month?
+  - id: Receipt_Details
+    intent: Get a receipt
+    question: How do I view the line items on a receipt?
+  - id: Receipt_Delete
+    intent: Delete a receipt
+    question: How do I delete a receipt?
+  - id: Receipt_Create
+    intent: Create a simple receipt
+    question: How do I create a simple receipt with a contact and total?
+  - id: Receipt_Create2
+    intent: Create an inline receipt
+    question: How do I create a receipt with inline VAT and discount lines?
+  - id: Receipt_Edit
+    intent: Update a simple receipt
+    question: How do I change the total on an existing simple receipt?
+  phrasing_ops: 11
   slug: flowaccount-receipt-api
 - baseURL: https://openapi.flowaccount.com/v3-alpha
   baseurl_source: declared
   description: The ReceivableInvoice API from FlowAccount — 8 operation(s) for receivableinvoice.
   name: FlowAccount ReceivableInvoice API
+  phrasing_intents:
+  - id: ReceivableInvoice_Index
+    intent: List receivable invoices
+    question: How do I list all receivable invoices for a customer?
+  - id: ReceivableInvoice_Details
+    intent: Get a receivable invoice
+    question: What are the details of one receivable invoice?
+  - id: ReceivableInvoice_Delete
+    intent: Delete a receivable invoice
+    question: How do I delete a customer invoice?
+  - id: ReceivableInvoice_Create
+    intent: Create a receivable invoice
+    question: How do I create a new customer invoice?
+  - id: ReceivableInvoice_Create2
+    intent: Create an invoice with inline items
+    question: Can I create an invoice where line items are sent inline instead of as a separate record?
+  - id: ReceivableInvoice_Edit
+    intent: Update a receivable invoice
+    question: How do I change the amount or due date on an existing invoice?
+  - id: ReceivableInvoice_Edit2
+    intent: Update an invoice with inline items
+    question: Can I edit an invoice whose line items are sent inline?
+  - id: ReceivableInvoice_ChangeStatusByKey
+    intent: Change an invoice's status by key
+    question: How do I mark an invoice as paid or void by its status key?
+  phrasing_ops: 9
   slug: flowaccount-receivableinvoice-api
 - baseURL: https://openapi.flowaccount.com/v3-alpha
   baseurl_source: declared
   description: The TaxInvoice API from FlowAccount — 9 operation(s) for taxinvoice.
   name: FlowAccount TaxInvoice API
+  phrasing_intents:
+  - id: TaxInvoice_GetCumulativeDocumentReferenceList
+    intent: Get cumulative tax invoice references
+    question: What cumulative document references exist for a culture?
+  - id: TaxInvoice_Index
+    intent: Search tax invoices
+    question: How do I find tax invoices issued in a given month?
+  - id: TaxInvoice_Details
+    intent: Get a tax invoice
+    question: What are the details of one tax invoice?
+  - id: TaxInvoice_Delete
+    intent: Delete a tax invoice
+    question: How do I delete a tax invoice?
+  - id: TaxInvoice_Create
+    intent: Create a tax invoice with simple document
+    question: How do I create a tax invoice from a simple document?
+  - id: TaxInvoice_Create2
+    intent: Create a tax invoice with inline document
+    question: Can I create a tax invoice using the inline document format?
+  - id: TaxInvoice_Edit
+    intent: Update a tax invoice with simple document
+    question: How do I edit an existing tax invoice using the simple document format?
+  - id: TaxInvoice_Edit2
+    intent: Update a tax invoice inline
+    question: Can I edit the contact and totals of a tax invoice with an inline update?
+  phrasing_ops: 10
   slug: flowaccount-taxinvoice-api
-- baseURL: https://openapi.flowaccount.com/v3-alpha
-  baseurl_source: declared
-  description: The Batch Import API from FlowAccount — 10 operation(s) for batch import.
-  name: FlowAccount Batch Import API
-  slug: flowaccount-batch-import-api
-- baseURL: https://openapi.flowaccount.com/v3-alpha
-  baseurl_source: declared
-  description: The Credit Note API from FlowAccount — 9 operation(s) for credit note.
-  name: FlowAccount Credit Note API
-  slug: flowaccount-credit-note-api
-- baseURL: https://openapi.flowaccount.com/v3-alpha
-  baseurl_source: declared
-  description: The Product Category API from FlowAccount — 2 operation(s) for product category.
-  name: FlowAccount Product Category API
-  slug: flowaccount-product-category-api
-- baseURL: https://openapi.flowaccount.com/v3-alpha
-  baseurl_source: declared
-  description: The Product Inventory API from FlowAccount — 2 operation(s) for product inventory.
-  name: FlowAccount Product Inventory API
-  slug: flowaccount-product-inventory-api
 - baseURL: https://openapi.flowaccount.com/v3-alpha
   baseurl_source: declared
   description: The Purchase Order API from FlowAccount — 8 operation(s) for purchase order.
   name: FlowAccount Purchase Order API
+  phrasing_intents:
+  - id: PurchaseOrder_Index
+    intent: List purchase orders
+    question: How do I list purchase orders in a culture?
+  - id: PurchaseOrder_Details
+    intent: Get a purchase order
+    question: How do I view one purchase order?
+  - id: PurchaseOrder_Delete
+    intent: Delete a purchase order
+    question: How do I delete a purchase order?
+  - id: PurchaseOrder_Create
+    intent: Create a purchase order with simple lines
+    question: How do I create a purchase order from a simple list of items?
+  - id: PurchaseOrder_Create2
+    intent: Create a purchase order with inline totals
+    question: Can I create a purchase order where total and lines are calculated inline?
+  - id: PurchaseOrder_Edit
+    intent: Edit a purchase order with simple lines
+    question: How do I change a purchase order I already created with simple lines?
+  - id: PurchaseOrder_Edit2
+    intent: Edit a purchase order with inline totals
+    question: Can I change an existing inline purchase order's totals?
+  - id: PurchaseOrder_ChangeStatusByKey
+    intent: Change a purchase order's status by key
+    question: How do I change a purchase order's status using its status key?
+  phrasing_ops: 9
   slug: flowaccount-purchase-order-api
-artifact_total: 50
+- baseURL: https://openapi.flowaccount.com/v1
+  baseurl_source: declared
+  description: The Authentication API from FlowAccount, for authentication.
+  name: FlowAccount Authentication API
+  slug: flowaccount-authentication-api
+- baseURL: https://openapi.flowaccount.com/v1
+  baseurl_source: declared
+  description: The Bank Channel API from FlowAccount, for bank channel.
+  name: FlowAccount Bank Channel API
+  slug: flowaccount-bank-channel-api
+- baseURL: https://openapi.flowaccount.com/v1
+  baseurl_source: declared
+  description: The Billing Notes API from FlowAccount, for billing notes.
+  name: FlowAccount Billing Notes API
+  slug: flowaccount-billing-notes-api
+- baseURL: https://openapi.flowaccount.com/v1
+  baseurl_source: declared
+  description: The Business Infomation API from FlowAccount, for business infomation.
+  name: FlowAccount Business Infomation API
+  slug: flowaccount-business-infomation-api
+- baseURL: https://openapi.flowaccount.com/v1
+  baseurl_source: declared
+  description: The Cash Invoice API from FlowAccount, for cash invoice.
+  name: FlowAccount Cash Invoice API
+  slug: flowaccount-cash-invoice-api
+- baseURL: https://openapi.flowaccount.com/v1
+  baseurl_source: declared
+  description: The Chart Of Accounts API from FlowAccount, for chart of accounts.
+  name: FlowAccount Chart Of Accounts API
+  slug: flowaccount-chart-of-accounts-api
+- baseURL: https://openapi.flowaccount.com/v1
+  baseurl_source: declared
+  description: The Contacts API from FlowAccount, for contacts.
+  name: FlowAccount Contacts API
+  slug: flowaccount-contacts-api
+- baseURL: https://openapi.flowaccount.com/v1
+  baseurl_source: declared
+  description: The Expenses API from FlowAccount, for expenses.
+  name: FlowAccount Expenses API
+  slug: flowaccount-expenses-api
+- baseURL: https://openapi.flowaccount.com/v1
+  baseurl_source: declared
+  description: The Journal Entry API from FlowAccount, for journal entry.
+  name: FlowAccount Journal Entry API
+  slug: flowaccount-journal-entry-api
+- baseURL: https://openapi.flowaccount.com/v1
+  baseurl_source: declared
+  description: The Product Master API from FlowAccount, for product master.
+  name: FlowAccount Product Master API
+  slug: flowaccount-product-master-api
+- baseURL: https://openapi.flowaccount.com/v1
+  baseurl_source: declared
+  description: The Quotations API from FlowAccount, for quotations.
+  name: FlowAccount Quotations API
+  slug: flowaccount-quotations-api
+- baseURL: https://openapi.flowaccount.com/v1
+  baseurl_source: declared
+  description: The Receiving Inventory API from FlowAccount, for receiving inventory.
+  name: FlowAccount Receiving Inventory API
+  slug: flowaccount-receiving-inventory-api
+- baseURL: https://openapi.flowaccount.com/v1
+  baseurl_source: declared
+  description: The Tax Invoice API from FlowAccount, for tax invoice.
+  name: FlowAccount Tax Invoice API
+  slug: flowaccount-tax-invoice-api
+- baseURL: https://openapi.flowaccount.com/v1
+  baseurl_source: declared
+  description: The Withholding Tax API from FlowAccount, for withholding tax.
+  name: FlowAccount Withholding Tax API
+  slug: flowaccount-withholding-tax-api
+- baseURL: https://openapi.flowaccount.com/sandbox
+  baseurl_source: declared
+  description: The Batch Import API from FlowAccount, for batch import.
+  name: FlowAccount Batch Import API
+  phrasing_intents:
+  - id: BatchImport_GenerateBacthIdMetadata
+    intent: Get batch import metadata for a file
+    question: How do I get the metadata for a batch import file before uploading?
+  - id: BatchImport_QueryBatchHistory
+    intent: List batch import history
+    question: What batch imports have been run in a culture?
+  - id: BatchImport_QueryBatch
+    intent: Check a cash invoice batch
+    question: Is my cash invoice batch done importing?
+  - id: BatchImport_RetrySimpleDocuments
+    intent: Retry simple documents in a batch
+    question: How do I retry documents that failed in a batch import?
+  - id: BatchImport_MarkViewed
+    intent: Mark a batch as viewed in notifications
+    question: How do I mark a batch import as viewed?
+  - id: BatchImport_GetPresign
+    intent: Get a presigned URL to upload simple documents
+    question: How do I upload simple documents to a batch?
+  - id: BatchImport_GetOrgingalFile
+    intent: Download the original batch import file
+    question: How do I download the original file a batch was imported from?
+  - id: BatchImport_GetBatchS3Data
+    intent: Get batch data from storage
+    question: How do I read the data stored for a batch?
+  phrasing_ops: 11
+  slug: flowaccount-batch-import-api
+- baseURL: https://openapi.flowaccount.com/sandbox
+  baseurl_source: declared
+  description: The Credit Note API from FlowAccount, for credit note.
+  name: FlowAccount Credit Note API
+  phrasing_intents:
+  - id: CreditNote_GetCumulativeDocumentReferenceList
+    intent: List cumulative credit note references
+    question: What cumulative credit note reference numbers exist for a culture?
+  - id: CreditNote_Index
+    intent: List credit notes
+    question: How do I list credit notes for a year and month?
+  - id: CreditNote_Details
+    intent: Get a credit note
+    question: What are the details of one credit note?
+  - id: CreditNote_Delete
+    intent: Delete a credit note
+    question: How do I delete a credit note?
+  - id: CreditNote_Create
+    intent: Create a credit note (simple format)
+    question: How do I create a credit note with simple line items?
+  - id: CreditNote_Create2
+    intent: Create a credit note (inline format)
+    question: Can I create a credit note with inline line items and totals?
+  - id: CreditNote_Edit
+    intent: Update a credit note (simple format)
+    question: How do I edit an existing credit note with simple items?
+  - id: CreditNote_Edit2
+    intent: Update a credit note (inline format)
+    question: Can I edit an existing credit note with inline items?
+  phrasing_ops: 10
+  slug: flowaccount-credit-note-api
+- baseURL: https://openapi.flowaccount.com/sandbox
+  baseurl_source: declared
+  description: The Product Category API from FlowAccount, for product category.
+  name: FlowAccount Product Category API
+  phrasing_intents:
+  - id: ProductCategory_GetProductCategory
+    intent: List product categories in a culture
+    question: What product categories exist in a given language culture?
+  - id: ProductCategory_CreateProductCategory
+    intent: Create a product category
+    question: How do I add a new product category?
+  - id: ProductCategory_UpdateProductCategory
+    intent: Update a product category
+    question: How do I rename an existing product category?
+  - id: ProductCategory_DeleteProductCategory
+    intent: Delete a product category
+    question: How do I delete a product category?
+  phrasing_ops: 4
+  slug: flowaccount-product-category-api
+- baseURL: https://openapi.flowaccount.com/sandbox
+  baseurl_source: declared
+  description: The Product Inventory API from FlowAccount, for product inventory.
+  name: FlowAccount Product Inventory API
+  phrasing_intents:
+  - id: ProductInventory_GetList
+    intent: List product inventory for a warehouse
+    question: How do I see the stock levels for one warehouse?
+  - id: ProductInventory_DeleteProductInventory
+    intent: Delete a product inventory record
+    question: How do I remove a stock record from a warehouse?
+  - id: ProductInventory_Adjust
+    intent: Adjust product inventory
+    question: How do I record a stock adjustment?
+  phrasing_ops: 3
+  slug: flowaccount-product-inventory-api
+artifact_total: 84
 asyncapis:
 - description: ''
   name: Flowaccount Webhooks
@@ -216,6 +710,50 @@ collections:
   name: FlowAccount Open BatchImport TaxInvoice API
   slug: open-flowaccount-taxinvoice-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/flowaccount/finops/flowaccount-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/flowaccount-finops.yml
+- group: design
+  href: https://artifacts.apis.io/flowaccount/rules/flowaccount-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/flowaccount-rules.yml
+- group: design
+  href: https://artifacts.apis.io/flowaccount/json-ld/flowaccount-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/flowaccount-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/flowaccount/vocabulary/flowaccount-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/flowaccount-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/flowaccount/errors/flowaccount-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/flowaccount-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/flowaccount/hosts/flowaccount-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/flowaccount-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/flowaccount/integrations/flowaccount-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/flowaccount-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/flowaccount/vendors/flowaccount-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/flowaccount-vendors.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.flowaccount.com/api-reference
 - group: commercial
   href: https://artifacts.apis.io/flowaccount/plans/flowaccount-plans-pricing.yml
   title: ''
@@ -382,35 +920,98 @@ finops:
   slug: flowaccount-finops
   template: false
 image: https://flowaccountcdn.com/favicon/landing/FlowAccount.png
+json_schemas:
+- name: APIResponseOfBoolean
+  property_count: 4
+  slug: flowaccount-apiresponse-of-boolean
+- name: APIResponseOfISimpleListResultOfIProductResult
+  property_count: 4
+  slug: flowaccount-apiresponse-of-isimple-list-result-of-iproduct-result
+- name: BatchHistory
+  property_count: 1
+  slug: flowaccount-batch-history
+- name: BatchImportMetadata
+  property_count: 15
+  slug: flowaccount-batch-import-metadata
+- name: BatchImportPayload
+  property_count: 4
+  slug: flowaccount-batch-import-payload
+- name: BatchImportRetry
+  property_count: 2
+  slug: flowaccount-batch-import-retry
+- name: BatchStatus
+  property_count: 2
+  slug: flowaccount-batch-status
+- name: ContactResult
+  property_count: 32
+  slug: flowaccount-contact-result
+- name: CustomTemplate
+  property_count: 9
+  slug: flowaccount-custom-template
+- name: EmployeeModel
+  property_count: 69
+  slug: flowaccount-employee-model
+- name: InlineDocument
+  property_count: 46
+  slug: flowaccount-inline-document
+- name: MessageSent
+  property_count: 2
+  slug: flowaccount-message-sent
+- name: PaymentModel
+  property_count: 38
+  slug: flowaccount-payment-model
+- name: PayrollQuery
+  property_count: 26
+  slug: flowaccount-payroll-query
+- name: ProductCategory
+  property_count: 5
+  slug: flowaccount-product-category
+- name: ProductResult
+  property_count: 38
+  slug: flowaccount-product-result
+- name: ProductUnit
+  property_count: 4
+  slug: flowaccount-product-unit
+- name: SimpleDocument
+  property_count: 42
+  slug: flowaccount-simple-document
+- name: StockCard
+  property_count: 26
+  slug: flowaccount-stock-card
+jsonld:
+- class_count: 120
+  name: Flowaccount Context
+  property_count: 660
+  slug: flowaccount-context
 layout: provider
 modified: '2026-10-06'
 name: FlowAccount
 nav: Providers
 network: true
-overview: 'FlowAccount publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including BillingNote API, CashInvoice API, CompanyCurrency API, and 16 more. Tagged areas include Company, Accounting, Invoicing, Payroll, and Point-of-Sale.
+overview: 'FlowAccount publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including BillingNote API, CashInvoice API, CompanyCurrency API, and 30 more. Tagged areas include Company, Accounting, Invoicing, Payroll, and Point-of-Sale.
 
 
-  The FlowAccount catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The FlowAccount catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  FlowAccount''s developer surface includes documentation, getting-started guide, signup flow, pricing, engineering blog, support, changelog, and 27 more developer resources.'
+  FlowAccount''s developer surface includes API reference, documentation, getting-started guide, signup flow, pricing, engineering blog, support, and 36 more developer resources.'
 plans:
 - name: FlowAccount Plans Pricing
   plan_count: 6
   slug: flowaccount-plans-pricing
-random_paper: 19
+random_paper: 13
 rules:
 - authorship: generated
-  effective_rule_count: 89
+  effective_rule_count: 88
   extends:
   - spectral:oas
   name: FlowAccount API Rules
-  rule_count: 48
+  rule_count: 47
   severity_counts:
-    error: 39
+    error: 37
     hint: 0
     info: 2
-    warn: 7
+    warn: 8
   slug: flowaccount-rules
 scopes:
 - name: FlowAccount Scopes
@@ -419,7 +1020,7 @@ scopes:
   summary_line: 1 scope
 score:
   band: exemplar
-  composite: 68.3
+  composite: 71.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -434,22 +1035,22 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 60.84
+    base: 64.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.35
+    uncapped: 71.76
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 56.5
+    artifact_dirs: 44
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.5
   facets:
     access_clarity: 83.0
-    contract_governance: 18.2
-    contract_quality: 54.4
-    developer_ergonomics: 73.2
+    contract_governance: 22.0
+    contract_quality: 67.6
+    developer_ergonomics: 71.5
     discoverability: 73.2
     operational_transparency: 50.0
   jurisdiction:
@@ -467,7 +1068,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 19
+      total: 33
     mcp: derived
     skills: derived
   regulatory:
@@ -476,8 +1077,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -498,11 +1099,11 @@ security:
   summary_line: Hackerone · contact published
 skill_count: 3
 skills:
-- name: Record a cash sale and receive payment
+- name: record-a-cash-sale-and-receive-payment
   slug: flowaccount-cash-sale-and-payment
-- name: Create a contact and issue a quotation
+- name: create-a-contact-and-issue-a-quotation
   slug: flowaccount-create-contact-and-quote
-- name: Manage products and inventory
+- name: manage-products-and-inventory
   slug: flowaccount-manage-products
 slug: flowaccount
 tags:

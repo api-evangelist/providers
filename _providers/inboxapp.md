@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.3
-  scored_at: '2026-11-28'
+  score: 43.1
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Inboxapp provides a shared inbox and CRM platform with a developer API documented on the Mintlify site.
@@ -232,6 +234,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/inboxapp-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://inboxapp.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.inboxapp.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.inboxapp.com/.well-known/skills/index.json
 coverage:
   checked: '2026-10-20'
   detail: Documentation is rendered via Mintlify JavaScript and provides no machine‑readable OpenAPI spec.
@@ -282,12 +296,12 @@ overview: 'Inboxapp is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The Inboxapp catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Inboxapp''s developer surface includes changelog, getting-started guide, API reference, documentation, pricing, engineering blog, support, and 30 more developer resources.'
+  Inboxapp''s developer surface includes changelog, getting-started guide, API reference, documentation, pricing, engineering blog, support, and 33 more developer resources.'
 plans:
 - name: Inboxapp Plans Pricing
   plan_count: 2
   slug: inboxapp-plans-pricing
-random_paper: 7
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -303,7 +317,7 @@ rules:
   slug: inboxapp-rules
 score:
   band: developing
-  composite: 45.8
+  composite: 46.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -312,9 +326,9 @@ score:
       mean: 15.1
       score: 24.5
       weight: 0.15
-    base: 44.43
+    base: 44.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.84
+    uncapped: 46.2
   coverage:
     artifact_dirs: 30
     catalog_earned: 65.0
@@ -322,19 +336,19 @@ score:
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 57.4
     contract_governance: 19.7
-    contract_quality: 33.4
-    developer_ergonomics: 35.7
+    contract_quality: 34.2
+    developer_ergonomics: 36.5
     discoverability: 76.7
     operational_transparency: 57.1
   previous_composite: 45.8
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 1
       marker_coverage: 100.0
       total: 1
@@ -345,8 +359,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

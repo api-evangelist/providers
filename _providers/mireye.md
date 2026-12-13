@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.7
-  scored_at: '2026-11-28'
+  score: 52.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 3
@@ -358,6 +360,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/mireye-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mireye-labs/mireye-earth-mcp
 created: '2026-07-17'
 description: 'Mireye is infrastructure for physical-world AI agents, turning any US latitude and longitude into sourced, structured geospatial ground truth. Its Mireye Earth API exposes two HTTP endpoints — POST /v1/fetch for deterministic per-field values and POST /v1/ask for natural-language, citation-backed Q&A — plus GET /v1/meta/fields for a self-describing catalog of 175+ fields across seven layers (terrain, land cover, built environment, utilities and energy, climate and resource, hazards, and parcels and boundaries) and 14 preset bundles. Every value carries provenance: the source identifier, upstream URL, dataset vintage, timestamp, and a confidence rating, sourced from federal agencies (USGS, NOAA, USDA, USFS, FEMA, EPA, EIA, NREL, US Census) and open and commercial datasets (Sentinel-2, Overture Maps, Regrid). Mireye also runs a hosted OAuth 2.1 MCP server (com.mireye/earth) and a local stdio adapter so agents in Claude, Cursor, and custom loops can query the earth as easily as
   the web. Founded 2026 by Ansh Chokshi and Shashwat Kapoor; Y Combinator S26.'
@@ -385,7 +391,7 @@ overview: 'Mireye publishes 1 API contract, indexed on the [APIs.io](https://api
   The Mireye catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Mireye''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, support, and 28 more developer resources.'
+  Mireye''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, support, and 29 more developer resources.'
 plans:
 - name: Mireye Plans Pricing
   plan_count: 6
@@ -393,7 +399,7 @@ plans:
 - name: Mireye Price Estimates
   plan_count: 0
   slug: mireye-price-estimates
-random_paper: 1
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -414,14 +420,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 55.5
+  composite: 57.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.73
+      contribution: 2.25
       facet: regulatory
       mean: 16.6
-      score: 28.1
+      score: 31.6
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -429,9 +435,9 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 50.56
+    base: 52.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.47
+    uncapped: 57.84
   coverage:
     artifact_dirs: 36
     catalog_earned: 56.5
@@ -439,12 +445,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.3
   facets:
-    access_clarity: 74.5
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 40.6
-    developer_ergonomics: 71.4
+    developer_ergonomics: 72.1
     discoverability: 75.0
     operational_transparency: 11.9
   previous_composite: 55.5
@@ -463,9 +469,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 28.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 31.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

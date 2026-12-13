@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 11.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Terex digital solutions including MyTerex fleet management, Connected Dealer Inventory (CDI), and telematics data access for real-time machine monitoring, performance dashboards, and predictive mainte
@@ -141,7 +143,7 @@ press:
 - date: ''
   title: Terex Corporation Standardizes 36 Websites ...
   url: https://www.progress.com/customers/terex-corporation-standardizes-sitefinity
-random_paper: 6
+random_paper: 20
 rate_limits:
 - limit_count: 5
   name: Terex Rate Limits
@@ -157,9 +159,9 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    base: 17.26
+    base: 17.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.73
+    uncapped: 15.65
   coverage:
     artifact_dirs: 12
     catalog_earned: 53.5
@@ -172,7 +174,7 @@ score:
     access_clarity: 6.4
     contract_governance: 13.6
     contract_quality: 17.5
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 57.1
     operational_transparency: 7.1
   previous_composite: 15.7
@@ -183,8 +185,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -30,7 +30,7 @@ name: Alooma
 nav: Providers
 network: true
 overview: Alooma is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, ETL, Data Integration, Data Pipeline, and Data Warehouse.
-random_paper: 9
+random_paper: 17
 slug: alooma
 tags:
 - Company

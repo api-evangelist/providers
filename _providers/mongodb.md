@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.9
-  scored_at: '2026-11-28'
+  score: 62.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 272
   human_in_the_loop: 12
@@ -1836,6 +1838,26 @@ common:
   title: ''
   type: DataLicense
   url: data-license/mongodb-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mongodb/skill-gate
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mongodb/agents
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mongodb/agent-engine-examples
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mongodb/agent-engine-client-libraries
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mongodb/tines-claude
 created: '2024'
 description: MongoDB provides a document‑model database platform that can be deployed on any cloud or on‑premises infrastructure. It offers services such as MongoDB Atlas for multi‑cloud data management, vector search, real‑time operational workloads, and tools like Compass for GUI access. The platform is used by developers and enterprises building applications that require scalable, searchable, and AI‑enabled data handling.
 features:
@@ -2426,7 +2448,7 @@ overview: 'MongoDB publishes 2 API contracts, indexed on the [APIs.io](https://a
   The MongoDB catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  MongoDB''s developer surface includes CLI, changelog, documentation, API reference, signup flow, pricing, authentication, and 47 more developer resources.'
+  MongoDB''s developer surface includes CLI, changelog, documentation, API reference, signup flow, pricing, authentication, and 52 more developer resources.'
 plans:
 - name: MongoDB Plans Pricing
   plan_count: 6
@@ -2471,14 +2493,14 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: exemplar
-  composite: 82.6
+  composite: 80.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 3.77
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 40.2
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -2486,9 +2508,9 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 74.92
+    base: 73.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 82.6
+    uncapped: 80.71
   coverage:
     artifact_dirs: 43
     catalog_earned: 89.8
@@ -2496,12 +2518,12 @@ score:
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.9
   facets:
-    access_clarity: 100.0
+    access_clarity: 93.6
     contract_governance: 22.0
     contract_quality: 82.1
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 78.3
     operational_transparency: 71.4
   jurisdiction:
@@ -2525,9 +2547,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 40.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

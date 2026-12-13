@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.3
-  scored_at: '2026-11-28'
+  score: 52.1
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Remote Model Context Protocol server over Streamable HTTP at https://api.aircover.ai/mcp. An authenticated Aircover user's agent can list and read meetings and transcripts, ask questions across indexe
@@ -56,16 +58,43 @@ apis:
   conformant_ops: 2
   description: Machine-readable discovery metadata
   name: Aircover Discovery API
+  phrasing_intents:
+  - id: getAuthorizationServerMetadata
+    intent: Get OAuth 2.0 server metadata
+    question: Which OAuth 2.0 endpoints and scopes does Aircover support?
+  - id: getProtectedResourceMetadata
+    intent: Get the MCP protected resource endpoint
+    question: Where is the Model Context Protocol endpoint for my Aircover account?
+  phrasing_ops: 2
   slug: aircover-discovery-api
 - baseURL: https://api.aircover.ai/mcp
   baseurl_source: declared
   description: Model Context Protocol server (Streamable HTTP transport)
   name: Aircover MCP API
+  phrasing_intents:
+  - id: mcpJsonRpc
+    intent: Send Model Context Protocol messages over MCP
+    question: How does an agent send JSON-RPC 2.0 messages to Aircover over MCP?
+  phrasing_ops: 1
   slug: aircover-mcp-api
 - baseURL: https://api.aircover.ai/mcp
   baseurl_source: declared
   description: OAuth 2.0 authorization server (authorization code + PKCE, dynamic client registration)
   name: Aircover OAuth API
+  phrasing_intents:
+  - id: oauthAuthorize
+    intent: Start the OAuth authorization code flow
+    question: How do I begin the authorization code flow to get an access token?
+  - id: oauthToken
+    intent: Exchange an authorization code for a token
+    question: How do I exchange an authorization code for an access token?
+  - id: oauthRegisterClient
+    intent: Register an OAuth client programmatically
+    question: Can an MCP client register itself without human intervention?
+  - id: oauthRevokeToken
+    intent: Revoke an access or refresh token
+    question: How do I revoke a leaked access token?
+  phrasing_ops: 4
   slug: aircover-oauth-api
 artifact_total: 23
 common:
@@ -299,6 +328,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/aircover-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/aircover/aircover-skills
 created: '2026-09-19'
 description: 'Aircover is an AI-native revenue agent platform for sales teams: specialist AI agents work before, during and after every customer conversation, joining Zoom, Microsoft Teams, Google Meet and Webex calls to surface real-time coaching, objection handling, battlecards and technical answers from live transcription (no recording by default), then generating notes, follow-ups, MEDDPICC-style qualification scoring and CRM updates into Salesforce, HubSpot and ServiceNow. For developers and agents the company publishes a remote Model Context Protocol server at https://api.aircover.ai/mcp (Streamable HTTP, OAuth 2.0 with PKCE and RFC 7591 dynamic client registration, twelve read tools over meetings, transcripts, agent results, deals, teams, reports and documents), an OpenAPI 3.0.3 contract for the public agent API, an MCP registry server.json manifest, llms.txt, markdown content negotiation on every page, four open-source Claude/ChatGPT Skills and a PyPI-published Python pipeline CLI.
   The full customer REST API and webhooks are customer-only.'
@@ -345,12 +378,12 @@ overview: 'Aircover publishes 1 API contract, indexed on the [APIs.io](https://a
   The Aircover catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Aircover''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, CLI, and 43 more developer resources.'
+  Aircover''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, CLI, and 44 more developer resources.'
 plans:
 - name: Aircover Plans Pricing
   plan_count: 1
   slug: aircover-plans-pricing
-random_paper: 1
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Aircover Rate Limits
@@ -375,7 +408,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 64.6
+  composite: 64.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -390,22 +423,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.98
+    base: 62.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.6
+    uncapped: 64.7
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 58.5
     catalog_earned_first_party: 8.0
     catalog_gap: 56.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 76.6
     contract_governance: 31.8
     contract_quality: 68.6
-    developer_ergonomics: 78.6
+    developer_ergonomics: 79.1
     discoverability: 75.0
     operational_transparency: 19.0
   previous_composite: 64.6
@@ -424,8 +457,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

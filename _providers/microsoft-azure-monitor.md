@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -97,6 +99,101 @@ apis:
     question: How do I delete a scheduled query rule?
   phrasing_ops: 6
   slug: microsoft-azure-monitor-scheduledqueryrules-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Operations for managing action groups
+  name: Azure Monitor Action Groups API
+  slug: microsoft-azure-monitor-action-groups-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Operations for querying Azure Activity Log events
+  name: Azure Monitor Activity Logs API
+  slug: microsoft-azure-monitor-activity-logs-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Operations for managing classic metric alert rules
+  name: Azure Monitor Alert Rules API
+  slug: microsoft-azure-monitor-alert-rules-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Operations for managing autoscale settings
+  name: Azure Monitor Autoscale Settings API
+  slug: microsoft-azure-monitor-autoscale-settings-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Operations for managing data collection endpoints
+  name: Azure Monitor Data Collection Endpoints API
+  slug: microsoft-azure-monitor-data-collection-endpoints-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Operations for managing data collection rules
+  name: Azure Monitor Data Collection Rules API
+  slug: microsoft-azure-monitor-data-collection-rules-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Operations for managing diagnostic settings on Azure resources
+  name: Azure Monitor Diagnostic Settings API
+  slug: microsoft-azure-monitor-diagnostic-settings-api
+- baseURL: https://api.applicationinsights.io/v1
+  baseurl_source: declared
+  description: Operations for retrieving Application Insights events
+  name: Azure Monitor Events API
+  slug: microsoft-azure-monitor-events-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Operations for ingesting custom log data into Azure Monitor
+  name: Azure Monitor Logs Ingestion API
+  slug: microsoft-azure-monitor-logs-ingestion-api
+- baseURL: https://api.applicationinsights.io/v1
+  baseurl_source: declared
+  description: Operations for retrieving Application Insights metadata
+  name: Azure Monitor Metadata API
+  slug: microsoft-azure-monitor-metadata-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Operations for listing metric definitions
+  name: Azure Monitor Metric Definitions API
+  slug: microsoft-azure-monitor-metric-definitions-api
+- baseURL: https://api.applicationinsights.io/v1
+  baseurl_source: declared
+  description: Operations for retrieving Application Insights metrics
+  name: Azure Monitor Metrics API
+  slug: microsoft-azure-monitor-metrics-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Operations for batch querying Azure Monitor metrics across multiple resources
+  name: Azure Monitor Metrics Batch API
+  slug: microsoft-azure-monitor-metrics-batch-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Operations for getting predictive autoscale metrics
+  name: Azure Monitor Predictive Metrics API
+  slug: microsoft-azure-monitor-predictive-metrics-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Operations for managing Azure Monitor Private Link Scopes
+  name: Azure Monitor Private Link Scopes API
+  slug: microsoft-azure-monitor-private-link-scopes-api
+- baseURL: https://api.applicationinsights.io/v1
+  baseurl_source: declared
+  description: Operations for querying Application Insights telemetry data
+  name: Azure Monitor Query API
+  slug: microsoft-azure-monitor-query-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Operations for managing scheduled query-based alert rules
+  name: Azure Monitor Scheduled Query Rules API
+  slug: microsoft-azure-monitor-scheduled-query-rules-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Operations for managing scoped resources within a Private Link Scope
+  name: Azure Monitor Scoped Resources API
+  slug: microsoft-azure-monitor-scoped-resources-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Operations for sending and retrieving test notifications
+  name: Azure Monitor Test Notifications API
+  slug: microsoft-azure-monitor-test-notifications-api
 arazzos:
 - description: Create an action group, read it back, and send a test notification to validate its receivers.
   name: Azure Monitor Action Group Lifecycle
@@ -128,7 +225,7 @@ arazzos:
 - description: Discover the metric definitions available for a resource and then pull the metric values for them.
   name: Azure Monitor Resource Metrics Explorer
   slug: microsoft-azure-monitor-resource-metrics-explorer-workflow
-artifact_total: 191
+artifact_total: 210
 collections:
 - collection_type: postman
   name: Azure Monitor Action Groups API
@@ -940,7 +1037,7 @@ modified: '2026-05-19'
 name: Azure Monitor
 nav: Providers
 network: true
-overview: 'Azure Monitor publishes 17 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Data Collection Rule Configuration Metadata API, Operations API, and Scheduled Query Rules API. Tagged areas include Application Insights, Cloud, Logs, Metrics, and Monitoring.
+overview: 'Azure Monitor publishes 17 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Data Collection Rule Configuration Metadata API, Operations API, Scheduled Query Rules API, and 19 more. Tagged areas include Application Insights, Cloud, Logs, Metrics, and Monitoring.
 
 
   The Azure Monitor catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
@@ -951,7 +1048,7 @@ plans:
 - name: Azure Monitor Plans Pricing
   plan_count: 4
   slug: microsoft-azure-monitor-plans-pricing
-random_paper: 7
+random_paper: 19
 rate_limits:
 - limit_count: 8
   name: Azure Monitor Rate Limits
@@ -987,7 +1084,7 @@ scopes:
   summary_line: 4 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 67.6
+  composite: 67.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1002,9 +1099,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 63.16
+    base: 63.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.56
+    uncapped: 67.86
   coverage:
     artifact_dirs: 40
     catalog_earned: 83.8
@@ -1012,12 +1109,12 @@ score:
     catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 69.4
-    developer_ergonomics: 63.1
+    contract_quality: 69.9
+    developer_ergonomics: 64.0
     discoverability: 86.7
     operational_transparency: 57.1
   needs_work:
@@ -1033,8 +1130,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 5.1
-      total: 59
+      marker_coverage: 13.6
+      total: 22
     mcp: first-party
   regulatory:
     applies: true
@@ -1042,8 +1139,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

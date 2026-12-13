@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-11-28'
+  score: 34.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 40
   human_in_the_loop: 1
@@ -59,91 +61,343 @@ apis:
   baseurl_source: declared
   description: The Admin API from Bigtincan — 10 operation(s) for admin.
   name: Bigtincan Admin API
+  phrasing_intents:
+  - id: get-v1-admin-channels
+    intent: List company channels
+    question: What company channels exist in Bigtincan Hub?
+  - id: patch-v1-admin-channels-by-channel-id
+    intent: Rename or reconfigure a company channel
+    question: How do I rename a company channel?
+  - id: delete-v1-admin-groups-by-group-id
+    intent: Delete a company group
+    question: How do I delete a company group?
+  - id: patch-v1-admin-groups-by-group-id
+    intent: Rename or edit a company group
+    question: How do I rename a company group?
+  - id: get-v1-admin-group-get-by-group-id
+    intent: Get a company group
+    question: What are the details of a company group?
+  - id: delete-v1-admin-groups-by-group-id-users-by-user-id
+    intent: Remove a user from a company group
+    question: How do I take a user out of a company group?
+  - id: get-v1-admin-tabs
+    intent: List admin tabs
+    question: What admin tabs exist in the company?
+  - id: patch-v1-admin-tabs-by-tab-id
+    intent: Rename or reconfigure an admin tab
+    question: How do I rename an admin tab?
+  phrasing_ops: 11
   slug: bigtincan-admin-api
 - baseURL: https://pubapi.bigtincan.com
   baseurl_source: declared
   description: The Bookmark API from Bigtincan — 1 operation(s) for bookmark.
   name: Bigtincan Bookmark API
+  phrasing_intents:
+  - id: get-v1-bookmarks
+    intent: List my saved bookmarks
+    question: Which stories and files have I bookmarked?
+  phrasing_ops: 1
   slug: bigtincan-bookmark-api
 - baseURL: https://pubapi.bigtincan.com
   baseurl_source: declared
   description: The Channel API from Bigtincan — 7 operation(s) for channel.
   name: Bigtincan Channel API
+  phrasing_intents:
+  - id: get-v1-channel-all
+    intent: List channels I can access
+    question: Which channels can I see based on my group associations?
+  - id: post-v1-channels
+    intent: Retrieve channels by ID
+    question: How do I fetch several channels at once by their IDs?
+  - id: get-v1-admin-channels
+    intent: List all company channels
+    question: What company-wide channels exist?
+  - id: delete-v1-channel-by-channel-id
+    intent: Delete a channel
+    question: How do I delete a channel?
+  - id: patch-v1-channel-by-channel-id
+    intent: Rename or update a channel
+    question: Can I rename a channel or change its cover art?
+  - id: post-v1-channel-personal-add
+    intent: Create a personal channel
+    question: How do I create a personal channel for myself?
+  - id: patch-v1-admin-channels-by-channel-id
+    intent: Rename or reassign a company channel
+    question: How do I rename a company channel?
+  - id: post-v1-1-channel
+    intent: Create a company channel
+    question: How do I create a new company channel?
+  phrasing_ops: 8
   slug: bigtincan-channel-api
 - baseURL: https://pubapi.bigtincan.com
   baseurl_source: declared
   description: The CRM API from Bigtincan — 1 operation(s) for crm.
   name: Bigtincan CRM API
+  phrasing_intents:
+  - id: get-v1-story-crm-recommendation
+    intent: Recommend stories for an opportunity
+    question: Can I get story recommendations tailored to a specific opportunity stage?
+  phrasing_ops: 1
   slug: bigtincan-crm-api
 - baseURL: https://pubapi.bigtincan.com
   baseurl_source: declared
   description: The Event API from Bigtincan — 1 operation(s) for event.
   name: Bigtincan Event API
+  phrasing_intents:
+  - id: get-v1-events
+    intent: List a user's events
+    question: What events has a user attended in a date range?
+  phrasing_ops: 1
   slug: bigtincan-event-api
 - baseURL: https://pubapi.bigtincan.com
   baseurl_source: declared
   description: The File API from Bigtincan — 4 operation(s) for file.
   name: Bigtincan File API
+  phrasing_intents:
+  - id: post-v1-files-by-file-perm-id-tags
+    intent: Add tags to a file
+    question: How do I tag a file so it's easier to find later?
+  - id: get-v1-files-by-file-perm-id
+    intent: Get a file's details
+    question: What are the details of a specific file?
+  - id: get-v1-files
+    intent: List files in a tab or channel
+    question: Which files are in a particular tab or channel?
+  - id: get-v1-file-allowed-extensions
+    intent: List file types allowed for upload
+    question: Which file extensions can I upload to Hub?
+  phrasing_ops: 4
   slug: bigtincan-file-api
 - baseURL: https://pubapi.bigtincan.com
   baseurl_source: declared
   description: The Form API from Bigtincan — 5 operation(s) for form.
   name: Bigtincan Form API
+  phrasing_intents:
+  - id: get-v1-form-category-all
+    intent: List form categories
+    question: What form categories are available?
+  - id: get-v1-form-all
+    intent: List forms
+    question: Which forms exist in a category?
+  - id: get-v1-form-get-by-form-id
+    intent: Get a form
+    question: How do I view one form's details?
+  - id: get-v1-form-data-by-form-id
+    intent: List a form's submissions
+    question: Who has submitted a form and what did they send?
+  - id: get-v1-form-get-file-by-form-id-by-submission-key-by-filename
+    intent: Download a form submission file
+    question: How do I download a file a user submitted in a form?
+  phrasing_ops: 5
   slug: bigtincan-form-api
 - baseURL: https://pubapi.bigtincan.com
   baseurl_source: declared
   description: The Group API from Bigtincan — 5 operation(s) for group.
   name: Bigtincan Group API
+  phrasing_intents:
+  - id: get-v1-group-all
+    intent: List groups
+    question: Which groups exist in my Hub account?
+  - id: post-v1-group
+    intent: Create a group
+    question: How do I create a new group?
+  - id: delete-v1-admin-groups-by-group-id
+    intent: Delete a group
+    question: How do I delete a group?
+  - id: patch-v1-admin-groups-by-group-id
+    intent: Rename or edit a group
+    question: How do I rename a group?
+  - id: put-v1-group-by-group-id-users
+    intent: Add users to a group
+    question: How do I add users to a group?
+  - id: delete-v1-admin-groups-by-group-id-users-by-user-id
+    intent: Remove a user from a group
+    question: How do I remove a user from a group?
+  phrasing_ops: 6
   slug: bigtincan-group-api
 - baseURL: https://pubapi.bigtincan.com
   baseurl_source: declared
   description: The History API from Bigtincan — 1 operation(s) for history.
   name: Bigtincan History API
+  phrasing_intents:
+  - id: post-v1-track-interactions
+    intent: Record a user interaction
+    question: How do I log a user's interaction with a story?
+  phrasing_ops: 1
   slug: bigtincan-history-api
 - baseURL: https://pubapi.bigtincan.com
   baseurl_source: declared
   description: The Links API from Bigtincan — 1 operation(s) for links.
   name: Bigtincan Links API
+  phrasing_intents:
+  - id: post-v1-links
+    intent: Get a link to a story or file from its URN
+    question: How do I get a shareable link to a story or file from its URN?
+  phrasing_ops: 1
   slug: bigtincan-links-api
 - baseURL: https://pubapi.bigtincan.com
   baseurl_source: declared
   description: The Public File Share API from Bigtincan — 3 operation(s) for public file share.
   name: Bigtincan Public File Share API
+  phrasing_intents:
+  - id: get-v1-shares
+    intent: List a user's file shares
+    question: Which file shares have I created?
+  - id: post-v1-shares
+    intent: Create a file share
+    question: How do I share a file with a link?
+  - id: get-v1-shares-by-share-id
+    intent: Get a file share
+    question: What files are in a share?
+  - id: delete-v1-shares-by-share-id
+    intent: Delete a file share
+    question: How do I revoke a share I no longer want?
+  - id: put-v1-shares-by-share-id-files-by-file-id
+    intent: Add a file to a share
+    question: How do I put a file into an existing share?
+  - id: delete-v1-shares-by-share-id-files-by-file-id
+    intent: Remove a file from a share
+    question: How do I take a file out of a share?
+  phrasing_ops: 6
   slug: bigtincan-public-file-share-api
 - baseURL: https://pubapi.bigtincan.com
   baseurl_source: declared
   description: The Search API from Bigtincan — 2 operation(s) for search.
   name: Bigtincan Search API
+  phrasing_intents:
+  - id: get-v1-3-search-files
+    intent: Search files in the Hub
+    question: How do I find files in the Hub by keyword?
+  - id: get-v1-3-search-stories
+    intent: Search stories in the Hub
+    question: How do I search stories in the Hub?
+  phrasing_ops: 2
   slug: bigtincan-search-api
 - baseURL: https://pubapi.bigtincan.com
   baseurl_source: declared
   description: The Settings API from Bigtincan — 1 operation(s) for settings.
   name: Bigtincan Settings API
+  phrasing_intents:
+  - id: get-v1-settings
+    intent: Get Hub settings
+    question: What settings are configured on my Hub?
+  phrasing_ops: 1
   slug: bigtincan-settings-api
 - baseURL: https://pubapi.bigtincan.com
   baseurl_source: declared
   description: The Story API from Bigtincan — 11 operation(s) for story.
   name: Bigtincan Story API
+  phrasing_intents:
+  - id: post-v1-story-add-tag-by-story-perm-id
+    intent: Tag a story
+    question: How do I tag a story by its perm ID?
+  - id: delete-v1-story-archive-by-revision-id
+    intent: Archive a story
+    question: How do I archive a story by its revision ID?
+  - id: post-v1-story-comment-by-revision-id
+    intent: Comment on a story
+    question: How do I comment on a story?
+  - id: get-v1-story-search
+    intent: Find stories (deprecated)
+    question: How do I search stories with the legacy story search endpoint?
+  - id: post-v1-story-share-by-revision-id
+    intent: Share a story
+    question: How do I email a story to colleagues?
+  - id: post-v1-story-upload-file
+    intent: Upload a file to a story
+    question: How do I attach a file to a story?
+  - id: get-v1-story-by-story-perm-id-widgets
+    intent: Get a story's template widgets
+    question: What widgets are in a story's template?
+  - id: get-v1-1-story-get-by-story-perm-id
+    intent: Retrieve a story (v1.1)
+    question: How do I fetch a story by its perm ID with the v1.1 endpoint?
+  phrasing_ops: 11
   slug: bigtincan-story-api
 - baseURL: https://pubapi.bigtincan.com
   baseurl_source: declared
   description: The Tab API from Bigtincan — 7 operation(s) for tab.
   name: Bigtincan Tab API
+  phrasing_intents:
+  - id: get-v1-tab-all
+    intent: List tabs in my groups
+    question: Which tabs can I see in my group?
+  - id: get-v1-admin-tabs
+    intent: List all tabs as an admin
+    question: As an admin, how do I see every tab?
+  - id: post-v1-tab
+    intent: Create a tab
+    question: How do I create a new tab?
+  - id: put-v1-tabs-by-tab-id-channels-by-channel-id-groups
+    intent: Add groups to a tab-channel
+    question: How do I make a tab-channel visible to a group?
+  - id: delete-v1-tabs-by-tab-id-channels-by-channel-id-groups-by-group-id
+    intent: Remove a group from a tab-channel
+    question: How do I stop a group from seeing a tab-channel?
+  - id: delete-v1-tab-by-tab-id
+    intent: Delete a tab
+    question: How do I delete a tab?
+  - id: patch-v1-admin-tabs-by-tab-id
+    intent: Rename or relabel a tab
+    question: How do I rename a tab?
+  phrasing_ops: 7
   slug: bigtincan-tab-api
 - baseURL: https://pubapi.bigtincan.com
   baseurl_source: declared
   description: The Tag API from Bigtincan — 1 operation(s) for tag.
   name: Bigtincan Tag API
+  phrasing_intents:
+  - id: get-v1-tags
+    intent: List company tags
+    question: What tags are defined in my company?
+  phrasing_ops: 1
   slug: bigtincan-tag-api
 - baseURL: https://pubapi.bigtincan.com
   baseurl_source: declared
   description: The User API from Bigtincan — 6 operation(s) for user.
   name: Bigtincan User API
+  phrasing_intents:
+  - id: delete-v1-user-by-user-id
+    intent: Delete a user
+    question: How do I remove a user from the platform?
+  - id: patch-v1-user-change-password
+    intent: Change the current user's password
+    question: How do I change my own password?
+  - id: patch-v1-user-forgot-password
+    intent: Send a password reset email
+    question: How do I send a password reset email to a user?
+  - id: get-v1-user-me
+    intent: Get information about the current user
+    question: What profile details are available for the user I'm logged in as?
+  - id: get-v1-user-by-user-id-metadata
+    intent: Get a user's metadata
+    question: How do I read the metadata stored on a user?
+  - id: patch-v1-user-by-user-id-metadata
+    intent: Replace a user's metadata
+    question: How do I overwrite all metadata on a user?
+  - id: post-v1-1-user
+    intent: Create a new user
+    question: How do I add a new user to the platform?
+  - id: patch-v1-1-user
+    intent: Update an existing user
+    question: How do I change an existing user's details?
+  phrasing_ops: 8
   slug: bigtincan-user-api
 - baseURL: https://pubapi.bigtincan.com
   baseurl_source: declared
   description: The User Metadata API from Bigtincan — 2 operation(s) for user metadata.
   name: Bigtincan User Metadata API
+  phrasing_intents:
+  - id: get-v1-user-metadata
+    intent: List user metadata across the platform
+    question: How do I get metadata for every user in the platform?
+  - id: get-v1-user-by-user-id-metadata
+    intent: Get one user's metadata
+    question: How do I fetch the metadata for a single user?
+  - id: patch-v1-user-by-user-id-metadata
+    intent: Replace a user's metadata
+    question: How do I overwrite a user's metadata with a new set?
+  phrasing_ops: 3
   slug: bigtincan-user-metadata-api
 artifact_total: 55
 common:
@@ -500,7 +754,7 @@ plans:
 - name: Bigtincan Plans Pricing
   plan_count: 5
   slug: bigtincan-plans-pricing
-random_paper: 7
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Bigtincan Rate Limits
@@ -525,7 +779,7 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 65.7
+  composite: 65.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -540,9 +794,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 60.04
+    base: 59.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.73
+    uncapped: 65.47
   coverage:
     artifact_dirs: 42
     catalog_earned: 74.8
@@ -550,12 +804,12 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 89.4
     contract_governance: 22.0
     contract_quality: 62.2
-    developer_ergonomics: 56.5
+    developer_ergonomics: 55.2
     discoverability: 67.9
     operational_transparency: 45.2
   previous_composite: 65.7
@@ -575,8 +829,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 39.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

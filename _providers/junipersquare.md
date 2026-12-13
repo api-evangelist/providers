@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Developer API with broad read and write coverage across the GPX platform — investor data, fund accounting, payments, compliance, and reporting. Used to sync investor and fund data into CRMs (Salesforc
@@ -172,13 +174,17 @@ common:
   type: DataLicense
   url: data-license/junipersquare-data-license.yml
 coverage:
-  checked: '2026-11-17'
-  detail: The provider’s developer portal describes APIs but only provides HTML pages without any OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract.
+  checked: '2026-12-02'
+  detail: Juniper Square's APIs & Integrations page says its REST APIs and webhooks are "built in alignment with OpenAPI specifications", but no API reference or spec is public; developer.junipersquare.com 302s to the marketing homepage and api.junipersquare.com answers 403 to anonymous GETs.
   evidence:
   - status: 200
-    url: https://www.junipersquare.com/platform/apis-and-integrations
-  reason: no-machine-readable-spec
-  state: unreadable
+    url: https://www.junipersquare.com/gpx/apis-and-integrations
+  - status: 302
+    url: https://developer.junipersquare.com/
+  - status: 403
+    url: https://api.junipersquare.com/openapi.json
+  reason: customer-only-docs
+  state: gated
 created: '2026-07-17'
 description: Juniper Square is a fund operating system for the private markets, used by 2,300+ general partners across private equity, venture capital, commercial real estate, and private credit to raise capital, run fund administration and fund accounting, and manage the LP experience. Its GPX platform unifies investor data, fund accounting, payments, compliance, and reporting, and exposes them through a developer API (broad read/write coverage delivered as a developer-led engagement), pre-built connectors (HubSpot, Preqin, Outlook, DocuSign, Yardi IM/Voyager, Lob), and Headless GPX — an MCP server that brings the platform to any MCP-compatible AI client (Claude, Copilot, ChatGPT, Gemini) with authentication, permissions, and audit inherited from the customer's existing configuration.
 image: https://assets.junipersquare.com/images/_1200x630_crop_center-center_82_none/share.png?v=1779402326
@@ -195,10 +201,10 @@ overview: 'Juniper Square is listed with 1 API on the [APIs.io](https://apis.io/
 
 
   Juniper Square''s developer surface includes getting-started guide, engineering blog, documentation, and 24 more developer resources.'
-random_paper: 18
+random_paper: 22
 score:
   band: thin
-  composite: 33.3
+  composite: 33.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -207,9 +213,9 @@ score:
       mean: 15.1
       score: 29.4
       weight: 0.15
-    base: 31.12
+    base: 30.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.27
+    uncapped: 33.13
   coverage:
     artifact_dirs: 19
     catalog_earned: 37.0
@@ -217,12 +223,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 33.3
+    developer_ergonomics: 32.6
     discoverability: 75.0
     operational_transparency: 28.6
   previous_composite: 33.3
@@ -241,8 +247,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

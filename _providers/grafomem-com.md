@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-28'
+  score: 31.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 100
   human_in_the_loop: 2
@@ -227,8 +229,13 @@ apis:
   description: The World Model API from grafomem-com — 12 operation(s) for world model.
   name: grafomem-com World Model API
   slug: grafomem-com-world-model-api
-artifact_total: 108
+artifact_total: 107
 common:
+- group: other
+  href: https://artifacts.apis.io/grafomem-com/capabilities/grafomem-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/grafomem-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/grafomem-com/agentic-access/grafomem-com-agentic-access.yml
   title: ''
@@ -560,8 +567,8 @@ overview: 'grafomem-com publishes 1 API contract, indexed on the [APIs.io](https
   The grafomem-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  grafomem-com''s developer surface includes authentication, documentation, engineering blog, getting-started guide, and 20 more developer resources.'
-random_paper: 14
+  grafomem-com''s developer surface includes authentication, documentation, engineering blog, getting-started guide, and 21 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -575,21 +582,16 @@ rules:
     info: 1
     warn: 7
   slug: grafomem-com-rules
-scopes:
-- name: grafomem-com Scopes
-  scope_count: 0
-  slug: grafomem-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 40.7
+  band: thin
+  composite: 39.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.14
+      contribution: -0.22
       facet: regulatory
       mean: 15.1
-      score: 22.7
+      score: 13.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -597,22 +599,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.29
+    base: 40.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.72
+    uncapped: 39.08
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 31
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 12.8
     contract_governance: 35.6
     contract_quality: 55.0
-    developer_ergonomics: 58.8
+    developer_ergonomics: 57.4
     discoverability: 73.2
     operational_transparency: 4.8
   needs_work:
@@ -637,9 +639,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 13.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

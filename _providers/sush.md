@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Integration API for synchronizing Stripe data with QuickBooks as described in the help documentation.
@@ -136,10 +138,10 @@ overview: 'Sush.io is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
 
   Sush.io''s developer surface includes getting-started guide, documentation, engineering blog, and 12 more developer resources.'
-random_paper: 9
+random_paper: 3
 score:
   band: emerging
-  composite: 17.4
+  composite: 15.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -148,9 +150,9 @@ score:
       mean: 19.5
       score: 17.9
       weight: 0.15
-    base: 17.67
+    base: 15.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.43
+    uncapped: 14.99
   coverage:
     artifact_dirs: 12
     catalog_earned: 32.0
@@ -158,12 +160,12 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.4
   facets:
     access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 23.8
+    developer_ergonomics: 11.6
     discoverability: 57.1
     operational_transparency: 9.5
   previous_composite: 17.4
@@ -175,8 +177,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 17.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

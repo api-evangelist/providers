@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Remote MCP server (streamable HTTP) documented at cmein.com/mcp that lets AI assistants such as Claude, ChatGPT and Cursor use ten CMeIn tools. Six need no account (photo_advice, cmein_pricing, see_ex
@@ -213,7 +215,7 @@ plans:
 - name: CMeIn Plans Pricing
   plan_count: 3
   slug: cmein-com-plans-pricing
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: CMeIn Rate Limits
@@ -225,7 +227,7 @@ scopes:
   summary_line: 5 scopes
 score:
   band: thin
-  composite: 32.7
+  composite: 32.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -234,9 +236,9 @@ score:
       mean: 15.1
       score: 26.4
       weight: 0.15
-    base: 30.98
+    base: 30.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.68
+    uncapped: 32.48
   coverage:
     artifact_dirs: 22
     catalog_earned: 49.0
@@ -244,12 +246,12 @@ score:
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 40.5
+    developer_ergonomics: 39.5
     discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
@@ -268,8 +270,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

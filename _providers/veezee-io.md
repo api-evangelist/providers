@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: near-conformant
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 56.7
-  scored_at: '2026-11-28'
+  score: 55.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -61,54 +63,148 @@ apis:
   baseurl_source: declared
   description: The Checkout API from veezee-io — 1 operation(s) for checkout.
   name: veezee-io Checkout API
+  phrasing_intents:
+  - id: createCheckout
+    intent: Buy a credit pack and start checkout
+    question: How do I buy a credit pack and get an API key?
+  phrasing_ops: 1
   slug: veezee-io-checkout-api
 - baseURL: https://api.veezee.io
   baseurl_source: declared
   description: The Claim API from veezee-io — 1 operation(s) for claim.
   name: veezee-io Claim API
+  phrasing_intents:
+  - id: claim
+    intent: Claim a trial account with a token
+    question: How do I turn a trial claim link into a real account?
+  phrasing_ops: 1
   slug: veezee-io-claim-api
 - baseURL: https://api.veezee.io
   baseurl_source: declared
   description: The Keys API from veezee-io — 1 operation(s) for keys.
   name: veezee-io Keys API
+  phrasing_intents:
+  - id: mintKey
+    intent: Get a free trial API key
+    question: How do I get a free trial API key without signing up?
+  phrasing_ops: 1
   slug: veezee-io-keys-api
 - baseURL: https://api.veezee.io
   baseurl_source: declared
   description: The Portal API from veezee-io — 1 operation(s) for portal.
   name: veezee-io Portal API
+  phrasing_intents:
+  - id: createPortalSession
+    intent: Open the billing portal
+    question: How does a customer manage or cancel their subscription?
+  phrasing_ops: 1
   slug: veezee-io-portal-api
 - baseURL: https://api.veezee.io
   baseurl_source: declared
   description: The Recover API from veezee-io — 1 operation(s) for recover.
   name: veezee-io Recover API
+  phrasing_intents:
+  - id: recover
+    intent: Request a re-key link for a claimed account
+    question: How do I get a new key for an account I claimed?
+  phrasing_ops: 1
   slug: veezee-io-recover-api
 - baseURL: https://api.veezee.io
   baseurl_source: declared
   description: The Reddit API from veezee-io — 6 operation(s) for reddit.
   name: veezee-io Reddit API
+  phrasing_intents:
+  - id: redditSearch
+    intent: Search Reddit posts, comments, subreddits or users
+    question: What are people saying on Reddit about a product or problem?
+  - id: getSubreddit
+    intent: Get a subreddit's profile
+    question: How many subscribers and active users does a subreddit have?
+  - id: getSubredditPosts
+    intent: Get a subreddit's posts
+    question: What are the latest posts in a subreddit?
+  - id: getRedditUser
+    intent: Get a Reddit user's profile
+    question: How old is a Reddit user and how much karma do they have?
+  - id: getRedditPost
+    intent: Get Reddit posts by id
+    question: How do I fetch the full text of Reddit posts from their ids?
+  - id: redditResolveUrl
+    intent: Identify a Reddit URL
+    question: Does this Reddit link point to a post, comment, subreddit or user?
+  phrasing_ops: 6
   slug: veezee-io-reddit-api
 - baseURL: https://api.veezee.io
   baseurl_source: declared
   description: The Rekey API from veezee-io — 1 operation(s) for rekey.
   name: veezee-io Rekey API
+  phrasing_intents:
+  - id: rekey
+    intent: Issue a new API key from a recovery token
+    question: How do I get a new API key after losing access to my account?
+  phrasing_ops: 1
   slug: veezee-io-rekey-api
 - baseURL: https://api.veezee.io
   baseurl_source: declared
   description: The Usage API from veezee-io — 1 operation(s) for usage.
   name: veezee-io Usage API
+  phrasing_intents:
+  - id: getUsage
+    intent: Check my credit balance and recent charges
+    question: How many credits do I have left and what did I spend them on?
+  phrasing_ops: 1
   slug: veezee-io-usage-api
 - baseURL: https://api.veezee.io
   baseurl_source: declared
   description: The X API from veezee-io — 5 operation(s) for x.
   name: veezee-io X API
+  phrasing_intents:
+  - id: xSearch
+    intent: Search X (formerly Twitter)
+    question: How do I search X for a keyword and get the most popular tweets?
+  - id: getXProfile
+    intent: Get an X profile
+    question: How do I get the bio, follower count and verification status of an X account?
+  - id: getXTweets
+    intent: Get an X account's tweets
+    question: How do I read the tweets from an X account?
+  - id: getXTweet
+    intent: Get one X tweet with full metrics
+    question: How do I see the full engagement metrics for a single X tweet?
+  - id: xResolveUrl
+    intent: Identify an X URL
+    question: How do I find out whether an X link points at a profile or a tweet?
+  phrasing_ops: 5
   slug: veezee-io-x-api
 - baseURL: https://api.veezee.io
   baseurl_source: declared
   description: The Linked In API from veezee-io — 5 operation(s) for linked in.
   name: veezee-io Linked In API
+  phrasing_intents:
+  - id: resolveUrl
+    intent: Identify what a LinkedIn URL points to
+    question: Does this LinkedIn profile URL resolve to a person, company or post?
+  - id: getProfile
+    intent: Get a person's LinkedIn profile
+    question: How do I fetch one person's full LinkedIn profile?
+  - id: searchPeople
+    intent: Search people on LinkedIn
+    question: Who works at a given company in a certain role?
+  - id: getCompany
+    intent: Get a company's LinkedIn page
+    question: How do I get a company's description and employee count?
+  - id: getPosts
+    intent: Get recent posts by a person or company
+    question: What recent posts has a company posted?
+  phrasing_ops: 5
   slug: veezee-io-linked-in-api
-artifact_total: 29
+artifact_total: 28
 common:
+- group: other
+  href: https://artifacts.apis.io/veezee-io/capabilities/veezee-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/veezee-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/veezee-io/agentic-access/veezee-io-agentic-access.yml
   title: ''
@@ -316,6 +412,22 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/veezee-io-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/veezeehq/veezee-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/veezeehq/veezee-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/veezeehq/veezee-sdk
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://veezee.io/.well-known/agent-skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -380,12 +492,12 @@ overview: 'veezee-io publishes 1 API contract, indexed on the [APIs.io](https://
   The veezee-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  veezee-io''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, pricing, and 37 more developer resources.'
+  veezee-io''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, pricing, and 42 more developer resources.'
 plans:
 - name: veezee-io Plans Pricing
   plan_count: 4
   slug: veezee-io-plans-pricing
-random_paper: 21
+random_paper: 9
 rate_limits:
 - limit_count: 1
   name: veezee-io Rate Limits
@@ -403,21 +515,16 @@ rules:
     info: 1
     warn: 1
   slug: veezee-io-rules
-scopes:
-- name: veezee-io Scopes
-  scope_count: 0
-  slug: veezee-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 66.2
+  composite: 65.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.0
+      contribution: 2.64
       facet: regulatory
       mean: 15.1
-      score: 41.8
+      score: 32.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -425,22 +532,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.9
+    base: 63.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.2
+    uncapped: 65.02
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 43
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.2
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
     contract_quality: 72.3
-    developer_ergonomics: 60.1
+    developer_ergonomics: 61.0
     discoverability: 85.0
     operational_transparency: 61.9
   needs_work:
@@ -465,9 +572,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 32.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

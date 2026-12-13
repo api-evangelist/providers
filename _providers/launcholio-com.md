@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API for Launcholio services
@@ -118,7 +120,7 @@ plans:
 - name: Launcholio Plans Pricing
   plan_count: 7
   slug: launcholio-com-plans-pricing
-random_paper: 4
+random_paper: 6
 score:
   band: emerging
   composite: 16.0
@@ -130,11 +132,11 @@ score:
       mean: 15.1
       score: 7.8
       weight: 0.15
-    base: 17.13
+    base: 17.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.04
+    uncapped: 16.02
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
@@ -145,7 +147,7 @@ score:
     access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 64.3
     operational_transparency: 0.0
   needs_work:
@@ -163,13 +165,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/launcholio-com/launcholio-com-2026-12-08T224019.png
 security:
 - kind: domain-security
   name: Launcholio Domain Security

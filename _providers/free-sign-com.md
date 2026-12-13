@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -66,6 +68,11 @@ apis:
   slug: free-sign-com-envelopes-api
 artifact_total: 8
 common:
+- group: other
+  href: https://artifacts.apis.io/free-sign-com/capabilities/free-sign-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/free-sign-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/free-sign-com/agentic-access/free-sign-com-agentic-access.yml
   title: ''
@@ -177,12 +184,12 @@ overview: 'FreeSign publishes 1 API contract, indexed on the [APIs.io](https://a
   The FreeSign catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  FreeSign''s developer surface includes support, pricing, documentation, and 17 more developer resources.'
+  FreeSign''s developer surface includes support, pricing, documentation, and 18 more developer resources.'
 plans:
 - name: FreeSign Plans Pricing
   plan_count: 2
   slug: free-sign-com-plans-pricing
-random_paper: 12
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 63
@@ -213,11 +220,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.49
+    base: 35.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.34
+    uncapped: 36.28
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 44.5
     catalog_earned_first_party: 8.0
     catalog_gap: 70.5
@@ -228,7 +235,7 @@ score:
     access_clarity: 40.4
     contract_governance: 31.8
     contract_quality: 47.3
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 76.7
     operational_transparency: 9.5
   previous_composite: 36.3
@@ -251,12 +258,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/free-sign-com/free-sign-com-2026-12-08T210727.png
 security:
 - kind: domain-security
   name: FreeSign Domain Security

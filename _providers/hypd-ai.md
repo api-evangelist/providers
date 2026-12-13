@@ -14,10 +14,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.7
-  scored_at: '2026-11-28'
+  score: 4.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: HYPD provides AI co‑pilot for performance marketers, documented at https://docs.hypd.ai
@@ -124,6 +126,34 @@ common:
   title: ''
   type: Website
   url: https://www.hypd.ai/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hypd-ai/ads-mcp-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hypd-ai/claude-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hypd-ai/hypd-grok-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hypd-ai/hypd-cursor-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hypd-ai/hypd-hermes-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.hypd.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.hypd.ai/.well-known/skills/index.json
 coverage:
   checked: '2026-11-12'
   detail: Documentation is served via Mintlify with JavaScript rendering, no machine‑readable spec discovered.
@@ -143,15 +173,15 @@ network: true
 overview: 'HYPD is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Marketing, Advertising, and GDPR.
 
 
-  HYPD''s developer surface includes changelog, pricing, engineering blog, getting-started guide, documentation, API reference, and 11 more developer resources.'
+  HYPD''s developer surface includes changelog, pricing, engineering blog, getting-started guide, documentation, API reference, and 18 more developer resources.'
 plans:
 - name: HYPD Plans Pricing
   plan_count: 5
   slug: hypd-ai-plans-pricing
-random_paper: 8
+random_paper: 12
 score:
   band: emerging
-  composite: 24.2
+  composite: 25.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -160,22 +190,22 @@ score:
       mean: 15.1
       score: 7.3
       weight: 0.15
-    base: 25.32
+    base: 26.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.15
+    uncapped: 25.25
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 31.0
+    developer_ergonomics: 36.5
     discoverability: 64.3
     operational_transparency: 19.0
   previous_composite: 24.2
@@ -187,13 +217,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/hypd-ai/hypd-ai-2026-12-08T215612.png
 security:
 - kind: domain-security
   name: HYPD Domain Security

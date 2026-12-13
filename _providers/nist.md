@@ -22,12 +22,13 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-28'
+  score: 23.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -75,13 +77,13 @@ apis:
   description: Common Platform Enumeration
   name: National Institute of Standards and Technology (NIST) CPE API
   slug: nist-cpe-api
-- baseURL: https://webbook.nist.gov/cgi
+- baseURL: https://services.nvd.nist.gov/rest/json
   baseurl_source: declared
   conformant_ops: 1
-  description: The CVE History API from National Institute of Standards and Technology (NIST) — 1 operation(s) for cve history.
+  description: The CVE History API from National Institute of Standards and Technology (NIST), for cve history.
   name: National Institute of Standards and Technology (NIST) CVE History API
   slug: nist-cve-history-api
-artifact_total: 16
+artifact_total: 20
 collections:
 - collection_type: open
   name: NIST NVD CVE Cvehistory API
@@ -93,6 +95,93 @@ collections:
   name: NIST NVD CVE API
   slug: open-nist-nvd-cve
 common:
+- group: design
+  href: https://artifacts.apis.io/nist/rules/nist-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/nist-rules.yml
+- group: design
+  href: https://artifacts.apis.io/nist/json-ld/nist-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/nist-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/nist/vocabulary/nist-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/nist-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/nist/data-model/nist-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/nist-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/nist/security/nist-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/nist-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/nist/errors/nist-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/nist-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/nist/conformance/nist-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/nist-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/nist/overlays/nist-cve-history-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/nist-cve-history-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/nist/well-known/nist-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/nist-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/nist/hosts/nist-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/nist-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/nist/integrations/nist-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/nist-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/nist/vendors/nist-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/nist-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/nist/packages/nist-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/nist-packages.yml
+- group: build
+  href: https://artifacts.apis.io/nist/packages/nist-packages.yml
+  title: ''
+  type: Packages
+  url: packages/nist-packages.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.nist.gov/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.nist.gov/news-events/news
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.nist.gov/director/leadership
+- group: auth
+  href: https://artifacts.apis.io/nist/security/nist-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/nist-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/nist/plans/nist-plans-pricing.yml
   title: ''
@@ -116,7 +205,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://nist.gov
+  url: https://www.nist.gov
 - group: agent
   href: https://artifacts.apis.io/nist/agentic-access/nist-agentic-access.yml
   title: ''
@@ -149,7 +238,7 @@ common:
   type: Documentation
   url: https://nvd.nist.gov/developers/vulnerabilities
 created: '2024-01-01'
-description: APIs provided by the National Institute of Standards and Technology for accessing scientific and technical data, standards, and research information including vulnerability databases, chemistry data, and time services.
+description: The National Institute of Standards and Technology (NIST) offers a broad suite of public APIs that provide programmatic access to its extensive scientific and technical resources. These include vulnerability databases, chemistry property data, time synchronization services, and a wide range of research datasets covering cybersecurity, measurements, standards, and more, enabling developers to integrate authoritative government data into applications.
 finops:
 - has_sources: true
   method: generated
@@ -159,6 +248,18 @@ finops:
   slug: nist-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/nist.png
+json_schemas:
+- name: CveHistoryResponse
+  property_count: 7
+  slug: nist-cve-history-response
+- name: CveResponse
+  property_count: 7
+  slug: nist-cve-response
+jsonld:
+- class_count: 2
+  name: Nist Context
+  property_count: 8
+  slug: nist-context
 layout: provider
 modified: '2026-09-16'
 name: National Institute of Standards and Technology (NIST)
@@ -167,15 +268,15 @@ network: true
 overview: 'National Institute of Standards and Technology (NIST) publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Cves API, CPE API, CVE History API, and 3 more. Tagged areas include Cybersecurity, Government, Measurements, Research, and Scientific Data.
 
 
-  The National Institute of Standards and Technology (NIST) catalog on APIs.io includes 1 Spectral governance ruleset.
+  The National Institute of Standards and Technology (NIST) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  National Institute of Standards and Technology (NIST)''s developer surface includes authentication, engineering blog, developer portal, documentation, and 8 more developer resources.'
+  National Institute of Standards and Technology (NIST)''s developer surface includes authentication, engineering blog, developer portal, documentation, and 26 more developer resources.'
 plans:
 - name: National Institute of Standards and Technology (NIST) Plans Pricing
   plan_count: 2
   slug: nist-plans-pricing
-random_paper: 4
+random_paper: 26
 rate_limits:
 - limit_count: 3
   name: National Institute of Standards and Technology (NIST) Rate Limits
@@ -195,50 +296,52 @@ rules:
   slug: nist-rules
 score:
   band: thin
-  composite: 30.0
+  composite: 38.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.11
+      contribution: 1.98
       facet: regulatory
       mean: 13.3
-      score: 5.9
+      score: 26.5
       weight: 0.15
-    base: 31.13
+    base: 36.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.02
+    uncapped: 38.26
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 41.5
+    artifact_dirs: 30
+    catalog_earned: 53.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 61.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.3
   facets:
-    access_clarity: 4.3
-    contract_governance: 13.6
-    contract_quality: 58.9
-    developer_ergonomics: 33.3
-    discoverability: 57.1
-    operational_transparency: 11.9
+    access_clarity: 12.8
+    contract_governance: 22.0
+    contract_quality: 66.6
+    developer_ergonomics: 27.9
+    discoverability: 60.7
+    operational_transparency: 21.4
   previous_composite: 30.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 26.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -253,6 +356,10 @@ security:
   name: National Institute of Standards and Technology (NIST) Domain Security
   slug: nist-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: National Institute of Standards and Technology (NIST) Vulnerability Disclosure
+  slug: nist-vulnerability-disclosure
+  summary_line: no policy recorded
 slug: nist
 tags:
 - Cybersecurity
@@ -261,5 +368,5 @@ tags:
 - Research
 - Scientific Data
 - Standards
-website: https://nist.gov
+website: https://www.nist.gov
 ---

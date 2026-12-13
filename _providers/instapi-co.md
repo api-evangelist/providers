@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-28'
+  score: 24.1
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Instapi.co provides an Instagram search and post enrichment API. It allows developers to query Instagram users, hashtags, places, and retrieve posts with AI-parsed text, images, and videos.
@@ -54,8 +56,13 @@ apis:
 - description: 'instapi-co API as documented publicly: 11 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: instapi-co API
   slug: instapi-co-api
-artifact_total: 16
+artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/instapi-co/capabilities/instapi-co-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/instapi-co-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/instapi-co/plans/instapi-co-plans-pricing.yml
   title: ''
@@ -191,12 +198,12 @@ overview: 'instapi-co is listed with 2 APIs on the [APIs.io](https://apis.io/) n
   The instapi-co catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  instapi-co''s developer surface includes authentication, support, documentation, API reference, getting-started guide, and 15 more developer resources.'
+  instapi-co''s developer surface includes authentication, support, documentation, API reference, getting-started guide, and 16 more developer resources.'
 plans:
 - name: instapi-co Plans Pricing
   plan_count: 2
   slug: instapi-co-plans-pricing
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: instapi-co Rate Limits
@@ -214,38 +221,33 @@ rules:
     info: 1
     warn: 1
   slug: instapi-co-rules
-scopes:
-- name: instapi-co Scopes
-  scope_count: 0
-  slug: instapi-co-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 32.6
+  composite: 30.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.83
+      contribution: -0.64
       facet: regulatory
       mean: 15.1
-      score: 20.6
+      score: 10.8
       weight: 0.15
-    base: 31.82
+    base: 31.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.65
+    uncapped: 30.92
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 60.8
     catalog_earned_first_party: 8.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
     contract_quality: 27.4
-    developer_ergonomics: 54.8
+    developer_ergonomics: 53.5
     discoverability: 58.3
     operational_transparency: 0.0
   needs_work:
@@ -268,9 +270,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 10.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

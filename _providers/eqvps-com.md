@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: flavored
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 11.1
-  scored_at: '2026-11-28'
+  score: 13.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: No‑KYC crypto VPS API providing sandboxed compute and VPS management.
@@ -150,6 +152,10 @@ common:
   title: ''
   type: Website
   url: https://eqvps.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://eqvps.com/.well-known/agent-skills/index.json
 created: '2026-11-07'
 description: EQVPS provides private, no‑KYC cryptocurrency‑focused virtual private servers hosted in the EU. It offers per‑second code sandboxes for AI agents, email‑only signup, and payment via USDC, USDT, BTC or XMR. Plans start from $3 per month, targeting privacy‑conscious users and developers needing secure, anonymous compute resources.
 image: https://eqvps.com/en/opengraph-image
@@ -165,15 +171,15 @@ network: true
 overview: 'EQVPS is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Private, VPS, Cryptocurrency, NoKYC, and EU.
 
 
-  EQVPS''s developer surface includes authentication, support, pricing, documentation, engineering blog, getting-started guide, API reference, and 15 more developer resources.'
+  EQVPS''s developer surface includes authentication, support, pricing, documentation, engineering blog, getting-started guide, API reference, and 16 more developer resources.'
 plans:
 - name: EQVPS Plans Pricing
   plan_count: 16
   slug: eqvps-com-plans-pricing
-random_paper: 13
+random_paper: 27
 score:
   band: thin
-  composite: 32.3
+  composite: 33.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -182,9 +188,9 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 30.02
+    base: 31.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.31
+    uncapped: 33.35
   coverage:
     artifact_dirs: 14
     catalog_earned: 49.0
@@ -192,12 +198,12 @@ score:
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 51.1
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 47.6
+    developer_ergonomics: 52.8
     discoverability: 85.0
     operational_transparency: 9.5
   jurisdiction:
@@ -221,8 +227,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

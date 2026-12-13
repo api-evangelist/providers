@@ -16,19 +16,19 @@
      "slug": "oracle-hospitality",
      "description": "Oracle Hospitality is Oracle Corporation's hotel and food-and-beverage technology line, built on the 2014 acquisition of MICROS Systems and anchored by OPERA Cloud, the property management system that runs the front desk, reservations, housekeeping, cashiering and event sales for a large share of the world's branded hotel rooms, alongside OPERA Cloud Distribution, Simphony point of sale and Nor1 upsell. Home market is the United States. It sits in the middle of the hotel distribution chain rather than at either end: it is the system of record a property runs on, and the switch through which that property's availability, rates and inventory reach GDS, OTA and web channels and through which reservations come back. Its API posture is unusually open at the specification layer and firmly gated at the credential layer - Oracle publishes 59 Swagger 2.0 specifications covering roughly 3,500 operations to a public GitHub repository under the Universal Permissive License, and publishes the full Oracle Hospitality Integration Platform (OHIP) developer guide openly, but there is no self-serve signup: partners must purchase Oracle Hospitality Integration Cloud Service through the Oracle Store or a CPQ form, production access requires an Oracle Partner Network reference number, and distribution channel partners additionally need an Oracle-issued global Channel Code and an Oracle Cloud Marketplace listing.",
      "screenshot": "https://artifacts.apis.io/oracle-hospitality/screenshots/oracle-hospitality-2026-08-07T190821.png",
-     "score": 83.5,
+     "score": 83.4,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
       "discoverability": 71.4,
-      "contract_quality": 61.1,
+      "contract_quality": 62.0,
       "contract_governance": 35.6,
       "operational_transparency": 81.0,
-      "developer_ergonomics": 70.8,
+      "developer_ergonomics": 69.2,
       "access_clarity": 91.5
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -43,7 +43,7 @@
        }
       ]
      },
-     "agent_score": 30.4,
+     "agent_score": 29.9,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -56,7 +56,7 @@
       "openapi_examples": "partial",
       "rate_limit_signal": "documented",
       "event_surface_described": "verified",
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -71,7 +71,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 1
     }
@@ -83,15 +85,74 @@
    "label": "Strong",
    "range": "54.3 – 66.4",
    "blurb": "Solid contracts, transparent operations, and an easy start.",
-   "count": 1,
-   "shown": 1,
+   "count": 2,
+   "shown": 2,
    "providers": [
+    {
+     "name": "Channex",
+     "slug": "channex",
+     "description": "Channex is a white-label hotel channel manager API that gives Property Management Systems and booking engines a single JSON-based REST integration to distribute availability, rates, and restrictions (ARI) to Booking.com, Airbnb, Expedia, and 50+ other OTAs, and to receive bookings back in real time via webhooks.",
+     "screenshot": "https://artifacts.apis.io/channex/screenshots/channex-2026-07-25T205054.png",
+     "score": 62.3,
+     "band": "strong",
+     "band_label": "Strong",
+     "facets": {
+      "discoverability": 83.9,
+      "contract_quality": 84.4,
+      "contract_governance": 22.0,
+      "operational_transparency": 64.3,
+      "developer_ergonomics": 65.7,
+      "access_clarity": 42.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 20.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 41.3,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "verified",
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 2
+    },
     {
      "name": "WeTravel",
      "slug": "wetravel",
      "description": "WeTravel is a booking and payments platform for the multi-day and group travel industry - tour operators, retreat and adventure-travel organizers, and travel agencies. Its Partner API (Trip Builder, Bookings, Payments/Payment Links, Transactions, Suppliers and Leads) lets travel companies programmatically create WeTravel trip and booking pages from their own IT systems and sync customer, order, payment and transaction data, while WeTravel handles the customer-facing booking experience, automated payment plans and low-cost payment processing. A Zapier integration extends the same data to 8000+ services, and a documented webhook catalog streams booking, payment, transaction, trip and lead events. Backed by Index Ventures and Sapphire Ventures.",
      "screenshot": "https://artifacts.apis.io/wetravel/screenshots/wetravel-2026-08-17T082914.png",
-     "score": 55.5,
+     "score": 55.2,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -99,11 +160,11 @@
       "contract_quality": 62.7,
       "contract_governance": 18.2,
       "operational_transparency": 77.4,
-      "developer_ergonomics": 60.1,
+      "developer_ergonomics": 58.7,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -111,7 +172,7 @@
       "score": 20.5,
       "matched_via": "tags"
      },
-     "agent_score": 36.2,
+     "agent_score": 35.7,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -124,7 +185,7 @@
       "openapi_examples": "partial",
       "rate_limit_signal": "documented",
       "event_surface_described": "verified",
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -139,9 +200,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 2
+     "rank": 3
     }
    ],
    "open": true
@@ -151,15 +214,74 @@
    "label": "Developing",
    "range": "39.3 – 54.2",
    "blurb": "Real signal across most facets with visible, nameable gaps.",
-   "count": 7,
-   "shown": 7,
+   "count": 10,
+   "shown": 10,
    "providers": [
+    {
+     "name": "Airbnb",
+     "slug": "airbnb",
+     "description": "Airbnb is a global online marketplace that connects hosts offering unique homes, apartments, and experiences with travelers seeking accommodations worldwide. Through its developer platform, approved partners such as property management systems, channel managers, and experience providers can integrate via APIs to create, update, and retrieve listings, manage reservations and calendars, handle messaging and reviews, and receive webhook notifications for real‑time events. The platform emphasizes secure, partner‑only access to ensure reliable and high‑quality travel experiences for guests and hosts alike.",
+     "screenshot": "https://artifacts.apis.io/airbnb/screenshots/airbnb-2026-06-20T171418.png",
+     "score": 53.1,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 71.4,
+      "contract_quality": 77.2,
+      "contract_governance": 31.8,
+      "operational_transparency": 40.5,
+      "developer_ergonomics": 34.3,
+      "access_clarity": 38.3
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 40.2,
+      "matched_via": "fallback"
+     },
+     "agent_score": 34.6,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "verified",
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": "documented",
+      "rate_limit_signal": "derived",
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 4
+    },
     {
      "name": "Akia",
      "slug": "akia",
      "description": "Akia (The Akia Syndicate) is a San Francisco based hospitality technology company whose AI agent platform automates the guest lifecycle for hotels and vacation rentals — guest messaging over SMS/WhatsApp/web chat, an AI voice agent, digital check-in and pre-registration through Mini Apps, guidebooks, upsells, tipping, tasks, team chat, keyless entry, surveys, reputation management and marketing campaigns. Akia synchronizes with more than fifty property management, smart-lock, payment and operations systems (Opera, Mews, Cloudbeds, Apaleo, StayNTouch, Track, Guesty, RemoteLock, Brivo, Salto KS, Veriff, Stripe) and exposes a partner-gated REST API at api.akia.com/v3 with OAuth 2.0 authorization, a published scope catalog, outbound webhook subscriptions, an embeddable web chat and partner embed SDK, and a remote MCP server at sys.akia.ai/mcp for agent access.",
      "screenshot": "https://artifacts.apis.io/akia/screenshots/akia-2026-08-07T161133.png",
-     "score": 53.2,
+     "score": 53.0,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -167,11 +289,11 @@
       "contract_quality": 39.0,
       "contract_governance": 18.2,
       "operational_transparency": 16.7,
-      "developer_ergonomics": 57.1,
+      "developer_ergonomics": 55.8,
       "access_clarity": 80.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -207,49 +329,51 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 3
+     "rank": 5
     },
     {
-     "name": "OpenTravel Alliance",
-     "slug": "opentravel-alliance",
-     "description": "The OpenTravel Alliance is a volunteer, non-profit travel technology standards body headquartered in Melbourne, Florida, United States. Since 1999 it has published the OpenTravel Specification — the OTA 1.0 XML message suite (releases 2001A through 2024A) and the model-driven OpenTravel 2.0 Object Model (OTM), which generates XML Schema, JSON Schema and Swagger 2.0 resource contracts — plus the OpenTravel Code Lists used across air, hospitality, car rental, cruise, rail, GDS, channel and technology-provider systems. OpenTravel does not operate a booking service or sit in the distribution chain itself; it supplies the message vocabulary that suppliers, GDSs, channel managers and OTAs implement between each other, which makes it a switching-cost reducer rather than a switching-cost holder. Its API posture is honest but thin: there is no OpenTravel-operated runtime API and no public certification registry, though it does run a free self-serve developer portal — the OpenTravel Developers Network at opentraveldevelopersnetwork.com — and, as of 2026, an OAuth 2.1 protected Model Context Protocol server on opentravel.org. Specifications are royalty-free and free of charge, but the canonical download is behind a name/company/email lead-capture form with terms acceptance, and the OTM repository and member review periods are membership-gated ($950–$11,250/yr by revenue band). A public, unlicensed GitHub mirror at github.com/OpenTravel/OpenTravel-Specifications carries the bulk of the corpus — including eight Swagger 2.0 resource contracts — and is the only ungated route to machine-readable artifacts. The organization has announced work with the Linux Foundation to form an Open Travel Foundation.",
-     "screenshot": "https://artifacts.apis.io/opentravel-alliance/screenshots/opentravel-alliance-2026-08-07T190651.png",
-     "score": 45.8,
+     "name": "Apaleo",
+     "slug": "apaleo",
+     "description": "apaleo is an API-first cloud hotel property-management system (PMS) and platform. Every capability - reservations, bookings, blocks, inventory, rate plans, availability, and finance - is exposed through documented REST APIs secured with OAuth 2.0, published as OpenAPI, with webhooks for real-time events, enabling an open marketplace of integrations.",
+     "screenshot": "https://artifacts.apis.io/apaleo/screenshots/apaleo-2026-07-25T200530.png",
+     "score": 52.4,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
-      "discoverability": 71.7,
-      "contract_quality": 53.6,
-      "contract_governance": 33.3,
-      "operational_transparency": 31.0,
-      "developer_ergonomics": 54.2,
-      "access_clarity": 26.6
+      "discoverability": 68.3,
+      "contract_quality": 68.6,
+      "contract_governance": 22.0,
+      "operational_transparency": 45.2,
+      "developer_ergonomics": 50.6,
+      "access_clarity": 42.6
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 26.5,
+      "score": 28.4,
       "matched_via": "fallback"
      },
-     "agent_score": 44.8,
-     "agent_band": "agent-ready",
+     "agent_score": 64.7,
+     "agent_band": "agent-native",
      "agent_dims": {
       "spec_presence": true,
       "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": "platform",
+      "reversibility_documented": "documented",
+      "mcp_server": "verified",
       "auth_clarity": "served",
-      "idempotency": false,
+      "idempotency": "verified",
       "error_semantics": "verified",
-      "openapi_examples": "documented",
-      "rate_limit_signal": false,
+      "openapi_examples": "verified",
+      "rate_limit_signal": "derived",
       "event_surface_described": "verified",
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -259,269 +383,43 @@
       "dynamic_client_registration": true,
       "agentic_commerce": false,
       "pagination_ratio": "na",
-      "operation_distinctiveness": "distinct",
+      "operation_distinctiveness": "mostly",
       "mcp_tool_quality": "na",
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 4
-    },
-    {
-     "name": "Airbnb",
-     "slug": "airbnb",
-     "description": "Airbnb is the world's leading home-sharing and short-term rental marketplace, connecting hosts who offer accommodations and experiences with guests worldwide. The Airbnb developer platform provides connectivity partners — property management systems, channel managers, and experience operators — with APIs to manage listings, reservations, calendars, messaging, reviews, and webhook-based event notifications. Access is restricted to approved partners.",
-     "screenshot": "https://artifacts.apis.io/airbnb/screenshots/airbnb-2026-06-20T171418.png",
-     "score": 44.5,
-     "band": "developing",
-     "band_label": "Developing",
-     "facets": {
-      "discoverability": 60.7,
-      "contract_quality": 71.9,
-      "contract_governance": 27.3,
-      "operational_transparency": 33.3,
-      "developer_ergonomics": 21.4,
-      "access_clarity": 27.7
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 40.2,
-      "matched_via": "fallback"
-     },
-     "agent_score": 33.5,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": "verified",
-      "mcp_server": false,
-      "auth_clarity": "served",
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": "documented",
-      "rate_limit_signal": "derived",
-      "event_surface_described": "verified",
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": "served",
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 5
-    },
-    {
-     "name": "Amadeus",
-     "slug": "amadeus",
-     "description": "Amadeus for Developers was the self-service developer program from Amadeus IT Group, a technology provider for the global travel and tourism industry. Amadeus states on developers.amadeus.com that the self-service portal was decommissioned on July 17th and that the site now serves its Enterprise API Portal only, with over 100 Enterprise APIs, including SOAP services, available by request. The REST APIs listed here were published for the self-service program. Their test host, test.api.amadeus.com, no longer resolves and the OpenAPI repository is archived (both checked 2026-11-05).",
-     "screenshot": "https://artifacts.apis.io/amadeus/screenshots/amadeus-2026-06-20T171604.png",
-     "score": 42.6,
-     "band": "developing",
-     "band_label": "Developing",
-     "facets": {
-      "discoverability": 78.6,
-      "contract_quality": 65.8,
-      "contract_governance": 27.3,
-      "operational_transparency": 21.4,
-      "developer_ergonomics": 45.2,
-      "access_clarity": 14.9
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 20.9,
-      "matched_via": "fallback"
-     },
-     "agent_score": 33.3,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": "verified",
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": "verified",
-      "openapi_examples": "verified",
-      "rate_limit_signal": "documented",
-      "event_surface_described": "verified",
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": false,
-      "operation_distinctiveness": false,
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 6
     },
     {
-     "name": "Sabre Corporation",
-     "slug": "sabre",
-     "description": "Sabre Corporation is a leading technology provider for the global travel industry, operating one of the world’s largest travel marketplaces through its Global Distribution System (GDS). Sabre offers a comprehensive suite of APIs enabling air shopping, flight booking, hotel reservations, car rentals, rail ticketing, and travel agency workflow automation. These APIs empower airlines, hotels, travel agencies, and online travel agencies (OTAs) to build innovative travel solutions, integrate with Sabre’s extensive content, and deliver seamless booking experiences for travelers worldwide. Sabre also provides data analytics, loyalty program integration, and a robust developer ecosystem with extensive documentation, SDKs, and support resources to help partners create customized travel solutions.",
-     "screenshot": "https://artifacts.apis.io/sabre/screenshots/sabre-2026-06-20T193316.png",
-     "score": 42.5,
+     "name": "Expedia Group",
+     "slug": "expedia-group",
+     "description": "Expedia Group is an American travel technology company that owns and operates travel fare aggregators and travel metasearch engines, including Expedia, Hotels.com, Vrbo, Travelocity, Hotwire.com, Orbitz, Ebookers, CheapTickets, CarRentals.com, and Trivago. Their developer platform provides APIs for travel inventory, lodging, and analytics.",
+     "screenshot": "https://artifacts.apis.io/expedia-group/screenshots/expedia-group-2026-06-20T180935.png",
+     "score": 51.5,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
-      "discoverability": 66.7,
-      "contract_quality": 75.6,
-      "contract_governance": 31.8,
-      "operational_transparency": 9.5,
-      "developer_ergonomics": 50.5,
-      "access_clarity": 12.8
+      "discoverability": 66.1,
+      "contract_quality": 72.6,
+      "contract_governance": 22.0,
+      "operational_transparency": 38.1,
+      "developer_ergonomics": 57.6,
+      "access_clarity": 31.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 14.7,
+      "score": 28.4,
       "matched_via": "fallback"
      },
-     "agent_score": 49.8,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": "documented",
-      "mcp_server": "verified",
-      "auth_clarity": "served",
-      "idempotency": false,
-      "error_semantics": "verified",
-      "openapi_examples": "verified",
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": "unknown",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": "verified",
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 7
-    },
-    {
-     "name": "Webjet",
-     "slug": "webjet",
-     "description": "Webjet Group Limited (ASX: WJL) is the Australian consumer travel company created when Webjet Limited demerged in September 2024 — the B2C half, while the B2B WebBeds bed bank went to Web Travel Group (ASX: WEB). It operates Webjet OTA (webjet.com.au / webjet.co.nz), which the company describes as the number one online travel agency position in Australia and New Zealand; the GoSee vehicle-rental brands Airport Rentals and Motorhome Republic; and Trip Ninja, a travel-technology business selling flight-construction software to other travel platforms. Webjet sits downstream of airline distribution — it resells airline content sourced through GDS and NDC connections rather than owning inventory, and holds ATIA/ATAS accreditation A17325 with an IATA accredited agent entity (Webjet Marketing). Its API posture is honestly lopsided: the consumer brands publish no developer documentation and no public API at all (developer/api/docs subdomains do not resolve; www.webjet.com.au returns 403 to non-browser clients), while the group's only public API surface is Trip Ninja's: the SmartFlights developer hub at devhub.tripninja.io, with eleven OpenAPI 3.0.0 documents rendered in-page, plus six further OpenAPI 3.0.0 documents published in Trip Ninja's own GitHub organisation (trip-ninja-inc/trip_ninja_api_docs) covering flights core, pricing/booking/ ticketing, hotels, MSDP dynamic packaging and the v2 legacy surface. Seventeen specifications in all, and two Apache-2.0 client libraries on PyPI and NuGet. Docs are freely readable but access is zero self-serve: production use requires a commercial agreement, Trip Ninja-issued admin panel credentials, IP allow-listing and a certification pass, every API host returns 403 to a non-allow-listed IP, and no data-export operation is published.",
-     "screenshot": "https://artifacts.apis.io/webjet/screenshots/webjet-2026-08-17T082854.png",
-     "score": 41.4,
-     "band": "developing",
-     "band_label": "Developing",
-     "facets": {
-      "discoverability": 58.9,
-      "contract_quality": 49.6,
-      "contract_governance": 18.2,
-      "operational_transparency": 23.8,
-      "developer_ergonomics": 35.1,
-      "access_clarity": 51.1
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 23.5,
-      "matched_via": "fallback"
-     },
-     "agent_score": 29.1,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": "documented",
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": "documented",
-      "openapi_examples": "verified",
-      "rate_limit_signal": "documented",
-      "event_surface_described": false,
-      "agent_skills": "derived",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": false,
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 8
-    },
-    {
-     "name": "Channex",
-     "slug": "channex",
-     "description": "Channex is a white-label hotel channel manager API that gives Property Management Systems and booking engines a single JSON-based REST integration to distribute availability, rates, and restrictions (ARI) to Booking.com, Airbnb, Expedia, and 50+ other OTAs, and to receive bookings back in real time via webhooks.",
-     "screenshot": "https://artifacts.apis.io/channex/screenshots/channex-2026-07-25T205054.png",
-     "score": 40.0,
-     "band": "developing",
-     "band_label": "Developing",
-     "facets": {
-      "discoverability": 73.2,
-      "contract_quality": 68.1,
-      "contract_governance": 13.6,
-      "operational_transparency": 33.3,
-      "developer_ergonomics": 25.0,
-      "access_clarity": 34.0
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 5.9,
-      "matched_via": "fallback"
-     },
-     "agent_score": 34.3,
+     "agent_score": 32.9,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -532,9 +430,9 @@
       "idempotency": false,
       "error_semantics": "verified",
       "openapi_examples": "verified",
-      "rate_limit_signal": "documented",
+      "rate_limit_signal": "derived",
       "event_surface_described": false,
-      "agent_skills": false,
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -549,116 +447,51 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 9
-    }
-   ]
-  },
-  {
-   "band": "thin",
-   "label": "Thin",
-   "range": "26.2 – 39.2",
-   "blurb": "Limited machine-readable signal beyond documentation a human can read.",
-   "count": 18,
-   "shown": 18,
-   "providers": [
-    {
-     "name": "Switchfly",
-     "slug": "switchfly",
-     "description": "Switchfly is a B2B travel loyalty and commerce technology company that powers white-label travel booking, dynamic packaging, and points-plus-cash redemption for airlines, financial services loyalty programs, and HR/employee-rewards platforms. Its platform connects flights, hotels, cars, and activities to loyalty currencies with real-time pricing, business rules, markups, and 24/7 traveler support, giving partners access to more than 400,000 travel options. Switchfly exposes a REST Loyalty API (v3.4, OpenAPI 3.1) for OAuth2 SSO authentication, traveler-profile retrieval, points redemption, and refunds, plus a family of embeddable travel-search and identity UI widgets with a JavaScript SDK. Headquartered in Denver, Colorado, Switchfly has operated in travel technology for more than twenty years.",
-     "screenshot": "https://artifacts.apis.io/switchfly/screenshots/switchfly-2026-09-02T161418.png",
-     "score": 36.0,
-     "band": "thin",
-     "band_label": "Thin",
-     "facets": {
-      "discoverability": 64.3,
-      "contract_quality": 50.4,
-      "contract_governance": 18.2,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 54.2,
-      "access_clarity": 23.4
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 14.7,
-      "matched_via": "fallback"
-     },
-     "agent_score": 24.9,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": false,
-      "reversibility_documented": "documented",
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": "derived",
-      "openapi_examples": "verified",
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": "derived",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 10
+     "rank": 7
     },
     {
      "name": "Lighthouse",
      "slug": "lighthouse-travel",
      "description": "Lighthouse (formerly OTA Insight) is the commercial platform for the travel and hospitality industry, transforming data complexity into revenue growth for 80,000+ hotels across 185+ countries. Headquartered in London with offices across Europe, the Americas, and Asia-Pacific, Lighthouse combines market intelligence, business intelligence, and revenue management into a single SaaS suite. Core products include Rate Insight and Market Insight for competitive pricing and forward demand, Pricing Manager for automated revenue optimization, Benchmark Insight for Smart Compset competitive analysis, Business Intelligence for portfolio reporting, Parity Insight for distribution parity, Channel Manager for independent hotels, and newer AI products like KITT (AI receptionist) and Connect AI (ChatGPT direct-booking app). The platform processes 1.7 billion hotel rates per day across 300,000+ profiled competitor hotels. Lighthouse exposes a public, subscription-gated Integration API (api.mylighthouse.com, v3.1) for hotel customers and certified technology partners — covering Hotels, Markets, Rates, Demand, Ranking, Reviews, Parity, and Market Insight — and runs a partner program with 20+ named integrations including Mews, Infor, Duetto, Cendyn, Ideas, Atomize, SHR Group, and Cloudbeds. Revenue model is subscription SaaS sold by sales engagement; pricing is not published publicly.",
      "screenshot": "https://artifacts.apis.io/lighthouse-travel/screenshots/lighthouse-travel-2026-06-20T184520.png",
-     "score": 34.7,
-     "band": "thin",
-     "band_label": "Thin",
+     "score": 47.1,
+     "band": "developing",
+     "band_label": "Developing",
      "facets": {
-      "discoverability": 73.2,
+      "discoverability": 83.9,
       "contract_quality": 56.0,
-      "contract_governance": 13.6,
+      "contract_governance": 22.0,
       "operational_transparency": 14.3,
-      "developer_ergonomics": 23.8,
-      "access_clarity": 21.3
+      "developer_ergonomics": 41.2,
+      "access_clarity": 46.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 20.9,
+      "score": 32.7,
       "matched_via": "fallback"
      },
-     "agent_score": 24.2,
-     "agent_band": "agent-aware",
+     "agent_score": 30.8,
+     "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
       "agentic_access": "derived",
       "reversibility_documented": "na",
       "mcp_server": false,
-      "auth_clarity": "bearer",
+      "auth_clarity": "served",
       "idempotency": "na",
-      "error_semantics": false,
+      "error_semantics": "derived",
       "openapi_examples": false,
       "rate_limit_signal": "documented",
       "event_surface_described": false,
-      "agent_skills": false,
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -673,36 +506,274 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 11
+     "rank": 8
     },
     {
-     "name": "Expedia Group",
-     "slug": "expedia-group",
-     "description": "Expedia Group is an American travel technology company that owns and operates travel fare aggregators and travel metasearch engines, including Expedia, Hotels.com, Vrbo, Travelocity, Hotwire.com, Orbitz, Ebookers, CheapTickets, CarRentals.com, and Trivago. Their developer platform provides APIs for travel inventory, lodging, and analytics.",
-     "screenshot": "https://artifacts.apis.io/expedia-group/screenshots/expedia-group-2026-06-20T180935.png",
-     "score": 34.3,
-     "band": "thin",
-     "band_label": "Thin",
+     "name": "HotelRunner",
+     "slug": "hotelrunner",
+     "description": "HotelRunner is a Turkey-founded global hospitality technology platform - a channel manager, central reservation system, booking engine, and website/content manager for hotels, apartments, and travel agencies. Its Custom Apps program exposes a token-authenticated REST API (and a legacy OTA-style XML/SOAP API) so a property's PMS or revenue management system can pull room and rate configuration, push availability/rate/restriction updates to connected OTAs and channels, retrieve and acknowledge reservations, and receive real-time reservation pushes via an HTTP webhook callback.",
+     "screenshot": "https://artifacts.apis.io/hotelrunner/screenshots/hotelrunner-2026-07-25T221503.png",
+     "score": 44.8,
+     "band": "developing",
+     "band_label": "Developing",
      "facets": {
-      "discoverability": 62.5,
-      "contract_quality": 56.0,
-      "contract_governance": 13.6,
-      "operational_transparency": 23.8,
-      "developer_ergonomics": 45.2,
-      "access_clarity": 4.3
+      "discoverability": 75.0,
+      "contract_quality": 66.8,
+      "contract_governance": 22.0,
+      "operational_transparency": 7.1,
+      "developer_ergonomics": 54.0,
+      "access_clarity": 31.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 15.7,
+      "score": 18.6,
       "matched_via": "fallback"
      },
-     "agent_score": 30.2,
+     "agent_score": 44.2,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "documented",
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": false,
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 9
+    },
+    {
+     "name": "Amadeus",
+     "slug": "amadeus",
+     "description": "Amadeus for Developers was the self-service developer program from Amadeus IT Group, a technology provider for the global travel and tourism industry. Amadeus states on developers.amadeus.com that the self-service portal was decommissioned on July 17th and that the site now serves its Enterprise API Portal only, with over 100 Enterprise APIs, including SOAP services, available by request. The REST APIs listed here were published for the self-service program. Their test host, test.api.amadeus.com, no longer resolves and the OpenAPI repository is archived (both checked 2026-11-05).",
+     "screenshot": "https://artifacts.apis.io/amadeus/screenshots/amadeus-2026-06-20T171604.png",
+     "score": 43.7,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 89.3,
+      "contract_quality": 63.3,
+      "contract_governance": 31.8,
+      "operational_transparency": 21.4,
+      "developer_ergonomics": 45.9,
+      "access_clarity": 14.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 20.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 45.5,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "verified",
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": "partial",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": false,
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 10
+    },
+    {
+     "name": "Beds24",
+     "slug": "beds24",
+     "description": "Beds24 provides an all‑in‑one vacation rental management platform that combines a channel manager, property management system (PMS), and online booking engine. It enables property owners and managers to synchronize availability, rates, and reservations across major OTAs such as Booking.com, Airbnb, Expedia, Vrbo, and Google, while also offering a documented REST API (v2 at api.beds24.com/v2, with a legacy JSON/XML v1) for programmatic access to bookings, properties, inventory, calendars, pricing, invoices, channels, and account settings. The API uses expiring access tokens, scoped permissions, optional IP whitelisting, and a credit‑based rate‑limit applied over a rolling five‑minute window, supporting both read and write operations for seamless integration.",
+     "screenshot": "https://artifacts.apis.io/beds24/screenshots/beds24-2026-07-25T202622.png",
+     "score": 42.8,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 75.0,
+      "contract_quality": 73.1,
+      "contract_governance": 22.0,
+      "operational_transparency": 11.9,
+      "developer_ergonomics": 44.8,
+      "access_clarity": 23.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 14.7,
+      "matched_via": "fallback"
+     },
+     "agent_score": 28.9,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 11
+    },
+    {
+     "name": "Sabre Corporation",
+     "slug": "sabre",
+     "description": "Sabre Corporation is a leading technology provider for the global travel industry, operating one of the world’s largest travel marketplaces through its Global Distribution System (GDS). Sabre offers a comprehensive suite of APIs enabling air shopping, flight booking, hotel reservations, car rentals, rail ticketing, and travel agency workflow automation. These APIs empower airlines, hotels, travel agencies, and online travel agencies (OTAs) to build innovative travel solutions, integrate with Sabre’s extensive content, and deliver seamless booking experiences for travelers worldwide. Sabre also provides data analytics, loyalty program integration, and a robust developer ecosystem with extensive documentation, SDKs, and support resources to help partners create customized travel solutions.",
+     "screenshot": "https://artifacts.apis.io/sabre/screenshots/sabre-2026-06-20T193316.png",
+     "score": 42.5,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 66.7,
+      "contract_quality": 75.6,
+      "contract_governance": 22.0,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 67.9,
+      "access_clarity": 4.3
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 10.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 48.0,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "documented",
+      "mcp_server": "verified",
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 12
+    },
+    {
+     "name": "Webjet",
+     "slug": "webjet",
+     "description": "Webjet Group Limited (ASX: WJL) is the Australian consumer travel company created when Webjet Limited demerged in September 2024 — the B2C half, while the B2B WebBeds bed bank went to Web Travel Group (ASX: WEB). It operates Webjet OTA (webjet.com.au / webjet.co.nz), which the company describes as the number one online travel agency position in Australia and New Zealand; the GoSee vehicle-rental brands Airport Rentals and Motorhome Republic; and Trip Ninja, a travel-technology business selling flight-construction software to other travel platforms. Webjet sits downstream of airline distribution — it resells airline content sourced through GDS and NDC connections rather than owning inventory, and holds ATIA/ATAS accreditation A17325 with an IATA accredited agent entity (Webjet Marketing). Its API posture is honestly lopsided: the consumer brands publish no developer documentation and no public API at all (developer/api/docs subdomains do not resolve; www.webjet.com.au returns 403 to non-browser clients), while the group's only public API surface is Trip Ninja's: the SmartFlights developer hub at devhub.tripninja.io, with eleven OpenAPI 3.0.0 documents rendered in-page, plus six further OpenAPI 3.0.0 documents published in Trip Ninja's own GitHub organisation (trip-ninja-inc/trip_ninja_api_docs) covering flights core, pricing/booking/ ticketing, hotels, MSDP dynamic packaging and the v2 legacy surface. Seventeen specifications in all, and two Apache-2.0 client libraries on PyPI and NuGet. Docs are freely readable but access is zero self-serve: production use requires a commercial agreement, Trip Ninja-issued admin panel credentials, IP allow-listing and a certification pass, every API host returns 403 to a non-allow-listed IP, and no data-export operation is published.",
+     "screenshot": "https://artifacts.apis.io/webjet/screenshots/webjet-2026-08-17T082854.png",
+     "score": 41.2,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 58.9,
+      "contract_quality": 49.6,
+      "contract_governance": 18.2,
+      "operational_transparency": 23.8,
+      "developer_ergonomics": 34.3,
+      "access_clarity": 51.1
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 23.5,
+      "matched_via": "fallback"
+     },
+     "agent_score": 28.6,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -711,11 +782,11 @@
       "mcp_server": false,
       "auth_clarity": "bearer",
       "idempotency": false,
-      "error_semantics": "verified",
+      "error_semantics": "documented",
       "openapi_examples": "verified",
-      "rate_limit_signal": "derived",
+      "rate_limit_signal": "documented",
       "event_surface_described": false,
-      "agent_skills": false,
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -724,34 +795,46 @@
       "protected_resource_metadata": false,
       "dynamic_client_registration": false,
       "agentic_commerce": false,
-      "pagination_ratio": false,
-      "operation_distinctiveness": "distinct",
+      "pagination_ratio": "na",
+      "operation_distinctiveness": false,
       "mcp_tool_quality": "na",
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 12
-    },
+     "rank": 13
+    }
+   ]
+  },
+  {
+   "band": "thin",
+   "label": "Thin",
+   "range": "26.2 – 39.2",
+   "blurb": "Limited machine-readable signal beyond documentation a human can read.",
+   "count": 14,
+   "shown": 14,
+   "providers": [
     {
-     "name": "United Airlines",
-     "slug": "united-airlines",
-     "description": "United Airlines is a major American airline headquartered in Chicago, Illinois. It operates one of the largest route networks in the world with hubs in Chicago, Denver, Houston, Los Angeles, New York, San Francisco, and Washington, D.C. United provides NDC (New Distribution Capability) APIs for flight shopping, booking, and servicing, as well as corporate travel integration capabilities.",
-     "screenshot": "https://artifacts.apis.io/united-airlines/screenshots/united-airlines-2026-06-20T200049.png",
-     "score": 33.7,
+     "name": "OpenTravel Alliance",
+     "slug": "opentravel-alliance",
+     "description": "The OpenTravel Alliance is a volunteer, non-profit travel technology standards body headquartered in Melbourne, Florida, United States. Since 1999 it has published the OpenTravel Specification — the OTA 1.0 XML message suite (releases 2001A through 2024A) and the model-driven OpenTravel 2.0 Object Model (OTM), which generates XML Schema, JSON Schema and Swagger 2.0 resource contracts — plus the OpenTravel Code Lists used across air, hospitality, car rental, cruise, rail, GDS, channel and technology-provider systems. OpenTravel does not operate a booking service or sit in the distribution chain itself; it supplies the message vocabulary that suppliers, GDSs, channel managers and OTAs implement between each other, which makes it a switching-cost reducer rather than a switching-cost holder. Its API posture is honest but thin: there is no OpenTravel-operated runtime API and no public certification registry, though it does run a free self-serve developer portal — the OpenTravel Developers Network at opentraveldevelopersnetwork.com — and, as of 2026, an OAuth 2.1 protected Model Context Protocol server on opentravel.org. Specifications are royalty-free and free of charge, but the canonical download is behind a name/company/email lead-capture form with terms acceptance, and the OTM repository and member review periods are membership-gated ($950–$11,250/yr by revenue band). A public, unlicensed GitHub mirror at github.com/OpenTravel/OpenTravel-Specifications carries the bulk of the corpus — including eight Swagger 2.0 resource contracts — and is the only ungated route to machine-readable artifacts. The organization has announced work with the Linux Foundation to form an Open Travel Foundation.",
+     "screenshot": "https://artifacts.apis.io/opentravel-alliance/screenshots/opentravel-alliance-2026-08-07T190651.png",
+     "score": 37.4,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
-      "discoverability": 66.1,
-      "contract_quality": 63.9,
-      "contract_governance": 27.3,
-      "operational_transparency": 4.8,
-      "developer_ergonomics": 31.0,
-      "access_clarity": 4.3
+      "discoverability": 71.7,
+      "contract_quality": 53.6,
+      "contract_governance": 33.3,
+      "operational_transparency": 31.0,
+      "developer_ergonomics": 43.6,
+      "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -759,20 +842,79 @@
       "score": 20.6,
       "matched_via": "fallback"
      },
-     "agent_score": 28.2,
-     "agent_band": "agent-aware",
+     "agent_score": 43.3,
+     "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
       "agentic_access": "derived",
-      "reversibility_documented": "documented",
-      "mcp_server": false,
-      "auth_clarity": "negotiable",
+      "reversibility_documented": false,
+      "mcp_server": "platform",
+      "auth_clarity": "served",
       "idempotency": false,
       "error_semantics": "verified",
-      "openapi_examples": false,
-      "rate_limit_signal": "derived",
+      "openapi_examples": "documented",
+      "rate_limit_signal": false,
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "quarter"
+     },
+     "rank": 14
+    },
+    {
+     "name": "Switchfly",
+     "slug": "switchfly",
+     "description": "Switchfly is a B2B travel loyalty and commerce technology company that powers white-label travel booking, dynamic packaging, and points-plus-cash redemption for airlines, financial services loyalty programs, and HR/employee-rewards platforms. Its platform connects flights, hotels, cars, and activities to loyalty currencies with real-time pricing, business rules, markups, and 24/7 traveler support, giving partners access to more than 400,000 travel options. Switchfly exposes a REST Loyalty API (v3.4, OpenAPI 3.1) for OAuth2 SSO authentication, traveler-profile retrieval, points redemption, and refunds, plus a family of embeddable travel-search and identity UI widgets with a JavaScript SDK. Headquartered in Denver, Colorado, Switchfly has operated in travel technology for more than twenty years.",
+     "screenshot": "https://artifacts.apis.io/switchfly/screenshots/switchfly-2026-09-02T161418.png",
+     "score": 35.7,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 64.3,
+      "contract_quality": 50.4,
+      "contract_governance": 18.2,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 52.9,
+      "access_clarity": 23.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 14.7,
+      "matched_via": "fallback"
+     },
+     "agent_score": 24.4,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": "documented",
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": "verified",
+      "rate_limit_signal": false,
       "event_surface_described": false,
-      "agent_skills": false,
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -781,22 +923,24 @@
       "protected_resource_metadata": false,
       "dynamic_client_registration": false,
       "agentic_commerce": false,
-      "pagination_ratio": false,
+      "pagination_ratio": "na",
       "operation_distinctiveness": "distinct",
       "mcp_tool_quality": "na",
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 13
+     "rank": 15
     },
     {
      "name": "DerbySoft",
      "slug": "derbysoft",
      "description": "DerbySoft is a global travel-technology company — \"The Travel Commerce Accelerator\" — that provides high-performance distribution connectivity, content management, and digital-marketing services to the travel industry. Founded in 2002 and operating worldwide, DerbySoft connects hotel suppliers, channel managers, OTAs, metasearch engines, and TMCs through standardized APIs: a JSON/REST Property Connector Integration API for pushing rates, availability, inventory and reservations across 500+ channels, and OTA 2016B-based Content Distributor and Content Supplier APIs for querying and writing hotel content (properties, guestrooms, rate plans, images). The platform also covers streamlined connectivity, business-travel and flight distribution, and AI-driven marketing. This profile was enriched from DerbySoft's public developer knowledge bases.",
      "screenshot": "https://artifacts.apis.io/derbysoft/screenshots/derbysoft-2026-07-25T211736.png",
-     "score": 33.1,
+     "score": 32.8,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -804,11 +948,11 @@
       "contract_quality": 0.0,
       "contract_governance": 18.2,
       "operational_transparency": 33.3,
-      "developer_ergonomics": 64.3,
+      "developer_ergonomics": 62.8,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -851,16 +995,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 14
+     "rank": 16
     },
     {
      "name": "Cloudbeds",
      "slug": "cloudbeds",
      "description": "Cloudbeds is a San Diego-based hospitality management platform for small and mid-size independent hotels, hostels, and groups, offering PMS, channel manager, booking engine, payments, and a marketplace of integrations. Cloudbeds publishes a public REST API (v1.2 and v1.3), a GraphQL API, blueprints, and webhooks for reservations, guests, rooms, rates, payments, and events.",
      "screenshot": "https://artifacts.apis.io/cloudbeds/screenshots/cloudbeds-2026-10-11T184031.png",
-     "score": 32.1,
+     "score": 32.0,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -868,11 +1014,11 @@
       "contract_quality": 67.1,
       "contract_governance": 23.5,
       "operational_transparency": 9.5,
-      "developer_ergonomics": 23.8,
+      "developer_ergonomics": 23.3,
       "access_clarity": 4.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -908,16 +1054,77 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 15
+     "rank": 17
+    },
+    {
+     "name": "United Airlines",
+     "slug": "united-airlines",
+     "description": "United Airlines is a major American airline headquartered in Chicago, Illinois. It operates one of the largest route networks in the world with hubs in Chicago, Denver, Houston, Los Angeles, New York, San Francisco, and Washington, D.C. United provides NDC (New Distribution Capability) APIs for flight shopping, booking, and servicing, as well as corporate travel integration capabilities.",
+     "screenshot": "https://artifacts.apis.io/united-airlines/screenshots/united-airlines-2026-06-20T200049.png",
+     "score": 31.9,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 66.1,
+      "contract_quality": 63.9,
+      "contract_governance": 13.6,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 30.2,
+      "access_clarity": 4.3
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 20.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 28.2,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "documented",
+      "mcp_server": false,
+      "auth_clarity": "negotiable",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": false,
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 18
     },
     {
      "name": "SiteMinder",
      "slug": "siteminder",
      "description": "SiteMinder is an Australian hotel commerce platform (ASX SDR) that connects hotels with more than 450 online distribution channels, including OTAs (Booking.com, Expedia, Airbnb, Agoda), metasearch sites (Google, Trivago, TripAdvisor), and global distribution systems. Through its developer portal at developer.siteminder.com, SiteMinder publishes five integration APIs spanning property management system connectivity (pmsXchange), booking channel distribution (SiteConnect, Channels Plus), metasearch publication (SMX), and direct booking flows (Direct Booking API). The platform serves more than 53,000 properties across 150 countries and manages over three million hotel rooms.",
      "screenshot": "https://artifacts.apis.io/siteminder/screenshots/siteminder-2026-06-20T193959.png",
-     "score": 30.8,
+     "score": 30.5,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -925,11 +1132,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 28.6,
-      "developer_ergonomics": 57.1,
+      "developer_ergonomics": 55.8,
       "access_clarity": 36.2
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -965,16 +1172,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 16
+     "rank": 19
     },
     {
      "name": "RoomKeyPMS",
      "slug": "roomkeypms",
      "description": "RoomKeyPMS is a cloud property management system (PMS) for independent hotels and small chains across the US and Canada, with a team of hoteliers behind roughly 70,000 managed rooms. Alongside the core PMS it sells Pulse (AI marketing and guest messaging), Embedded Payments, Capital (growth financing), Mobile Guest, a built-in Distribution/CRS module, and an integrations marketplace. RoomKeyPMS publishes a real REST API (JSON or XML, selectable via request header) documented publicly at its support portal under three API types - Pulling Reservation Data, POS, and Statistics and Forecasts. The API is described as \"a one-way interface that allows you to draw out key data from your hotel or chain environment\" for use in marketing (e.g. exporting guest lists to MailChimp) and BI tools (e.g. Cvent). It is partner-gated - a hotel's IT team must email RoomKeyPMS support and the property must sign off before an API key and per-hotel credentials are issued - so no open self-serve signup or public sandbox exists. Endpoint paths and query parameters below are taken directly from RoomKeyPMS's own published support articles; the exact API base host is inferred from the same documentation (RoomKeyPMS hosts its interactive Help/reference pages alongside the live API) and should be confirmed once credentials are issued.",
      "screenshot": "https://artifacts.apis.io/roomkeypms/screenshots/roomkeypms-2026-09-02T154117.png",
-     "score": 30.5,
+     "score": 30.3,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -982,11 +1191,11 @@
       "contract_quality": 53.3,
       "contract_governance": 13.6,
       "operational_transparency": 16.7,
-      "developer_ergonomics": 31.0,
+      "developer_ergonomics": 30.2,
       "access_clarity": 4.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1022,178 +1231,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 17
-    },
-    {
-     "name": "Beds24",
-     "slug": "beds24",
-     "description": "Beds24 is a vacation rental and hotel channel manager, property management system (PMS), and online booking engine. It synchronizes availability, rates, and reservations across OTAs such as Booking.com, Airbnb, Expedia, Vrbo, and Google, and exposes a documented REST API (v2 at api.beds24.com/v2, with a legacy JSON/XML v1) for reading and writing bookings, properties, room inventory, availability calendars, prices, invoices, channels, and account data. API V2 uses expiring access tokens generated from refresh tokens, scoped permissions, optional IP whitelisting, and a credit-based rate limit enforced per account over a rolling 5-minute window.",
-     "screenshot": "https://artifacts.apis.io/beds24/screenshots/beds24-2026-07-25T202622.png",
-     "score": 30.1,
-     "band": "thin",
-     "band_label": "Thin",
-     "facets": {
-      "discoverability": 73.2,
-      "contract_quality": 58.3,
-      "contract_governance": 13.6,
-      "operational_transparency": 7.1,
-      "developer_ergonomics": 32.1,
-      "access_clarity": 6.4
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 5.9,
-      "matched_via": "fallback"
-     },
-     "agent_score": 28.6,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": "verified",
-      "openapi_examples": "verified",
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": false,
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 18
-    },
-    {
-     "name": "apaleo",
-     "slug": "apaleo",
-     "description": "apaleo is an API-first cloud hotel property-management system (PMS) and platform. Every capability - reservations, bookings, blocks, inventory, rate plans, availability, and finance - is exposed through documented REST APIs secured with OAuth 2.0, published as OpenAPI, with webhooks for real-time events, enabling an open marketplace of integrations.",
-     "screenshot": "https://artifacts.apis.io/apaleo/screenshots/apaleo-2026-07-25T200530.png",
-     "score": 28.6,
-     "band": "thin",
-     "band_label": "Thin",
-     "facets": {
-      "discoverability": 68.3,
-      "contract_quality": 48.1,
-      "contract_governance": 13.6,
-      "operational_transparency": 9.5,
-      "developer_ergonomics": 31.0,
-      "access_clarity": 6.4
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 15.7,
-      "matched_via": "fallback"
-     },
-     "agent_score": 60.2,
-     "agent_band": "agent-native",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": "documented",
-      "mcp_server": "verified",
-      "auth_clarity": "served",
-      "idempotency": "verified",
-      "error_semantics": "verified",
-      "openapi_examples": "verified",
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": "served",
-      "protected_resource_metadata": "verified",
-      "dynamic_client_registration": true,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "mostly",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 19
-    },
-    {
-     "name": "HotelRunner",
-     "slug": "hotelrunner",
-     "description": "HotelRunner is a Turkey-founded global hospitality technology platform - a channel manager, central reservation system, booking engine, and website/content manager for hotels, apartments, and travel agencies. Its Custom Apps program exposes a token-authenticated REST API (and a legacy OTA-style XML/SOAP API) so a property's PMS or revenue management system can pull room and rate configuration, push availability/rate/restriction updates to connected OTAs and channels, retrieve and acknowledge reservations, and receive real-time reservation pushes via an HTTP webhook callback.",
-     "screenshot": "https://artifacts.apis.io/hotelrunner/screenshots/hotelrunner-2026-07-25T221503.png",
-     "score": 28.5,
-     "band": "thin",
-     "band_label": "Thin",
-     "facets": {
-      "discoverability": 73.2,
-      "contract_quality": 52.0,
-      "contract_governance": 13.6,
-      "operational_transparency": 7.1,
-      "developer_ergonomics": 32.1,
-      "access_clarity": 6.4
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 5.9,
-      "matched_via": "fallback"
-     },
-     "agent_score": 41.9,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": "documented",
-      "mcp_server": false,
-      "auth_clarity": "served",
-      "idempotency": false,
-      "error_semantics": "verified",
-      "openapi_examples": false,
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": "served",
-      "protected_resource_metadata": "verified",
-      "dynamic_client_registration": true,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 20
     },
@@ -1202,7 +1242,7 @@
      "slug": "hilton",
      "description": "Hilton is one of the largest and fastest-growing hospitality companies in the world, with a portfolio of hotel brands across luxury, full-service, focused-service, and timeshare segments. Hilton operates a developer program that exposes APIs for hotel search, availability, reservations, loyalty program integration, and partner distribution. Most Hilton APIs are partner-gated and require credentials issued through the Hilton developer program.",
      "screenshot": "https://artifacts.apis.io/hilton/screenshots/hilton-2026-10-11T190201.png",
-     "score": 28.4,
+     "score": 28.3,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1210,11 +1250,11 @@
       "contract_quality": 58.0,
       "contract_governance": 13.6,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 21.4,
+      "developer_ergonomics": 20.9,
       "access_clarity": 10.6
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1250,7 +1290,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 21
     },
@@ -1259,7 +1301,7 @@
      "slug": "amenitiz",
      "description": "Amenitiz is an all-in-one hotel management platform built exclusively for independent hotels and B&Bs in Europe. Founded in 2017 and headquartered in Barcelona, Spain, it is trusted by 15,000+ properties across Spain, France, Italy, and Portugal. The platform combines a property management system (PMS), a commission-free direct booking engine, a channel manager connecting to 150+ OTAs (Booking.com Premier Plus Connectivity Partner), a hotel website builder, dynamic pricing (PriceAdvisor), and native payment processing (AmenitizPay) in a single per-room monthly subscription. Amenitiz exposes a REST API for Enterprise-tier customers, documented on a Stoplight developer portal at developers.amenitiz.com; access is requested through the in-product dashboard. Amenitiz is a Point Nine portfolio company.",
      "screenshot": "https://artifacts.apis.io/amenitiz/screenshots/amenitiz-2026-07-25T200038.png",
-     "score": 27.9,
+     "score": 27.7,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1267,11 +1309,11 @@
       "contract_quality": 0.0,
       "contract_governance": 18.2,
       "operational_transparency": 19.0,
-      "developer_ergonomics": 26.2,
+      "developer_ergonomics": 25.6,
       "access_clarity": 55.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -1318,7 +1360,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 22
     },
@@ -1327,7 +1371,7 @@
      "slug": "travelport",
      "description": "A global travel technology company connecting travel providers with online and offline travel agencies. Operates a commerce platform facilitating airline, hotel, and car rental bookings through its Galileo, Apollo, and Worldspan systems.",
      "screenshot": "https://artifacts.apis.io/travelport/screenshots/travelport-2026-06-20T195638.png",
-     "score": 27.9,
+     "score": 27.7,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1335,11 +1379,11 @@
       "contract_quality": 51.3,
       "contract_governance": 13.6,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 40.5,
+      "developer_ergonomics": 39.5,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -1375,7 +1419,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 23
     },
@@ -1384,7 +1430,7 @@
      "slug": "nuitee",
      "description": "Nuitée is the travel technology company behind LiteAPI, a hotel-booking and distribution API platform. LiteAPI exposes a unified REST interface over 2M+ hotels for static content, real-time rates and availability, the prebook/book/cancel reservation flow, loyalty and vouchers, and booking webhooks, with a commission/markup revenue model and a free sandbox.",
      "screenshot": "https://artifacts.apis.io/nuitee/screenshots/nuitee-2026-08-07T185721.png",
-     "score": 27.6,
+     "score": 27.5,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1392,11 +1438,11 @@
       "contract_quality": 50.0,
       "contract_governance": 13.6,
       "operational_transparency": 9.5,
-      "developer_ergonomics": 32.1,
+      "developer_ergonomics": 31.4,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1432,7 +1478,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 24
     },
@@ -1449,11 +1497,11 @@
       "contract_quality": 17.5,
       "contract_governance": 22.0,
       "operational_transparency": 11.9,
-      "developer_ergonomics": 14.3,
+      "developer_ergonomics": 14.0,
       "access_clarity": 40.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1489,7 +1537,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 25
     },
@@ -1498,7 +1548,7 @@
      "slug": "ezee",
      "description": "eZee Technosys is a hospitality technology company offering eZee Absolute (cloud hotel PMS), eZee Centrix (channel manager), eZee Reservation (booking engine), and eZee Optimus (restaurant POS). Its YCS Connectivity Portal exposes a partner-gated HTTP API for PMS connectivity, channel manager, booking engine, and POS integrations so third-party systems can sync reservations, room inventory, rates, restrictions, and guest data. eZee is now part of Yanolja Cloud (Yanolja Cloud Solution).",
      "screenshot": "https://artifacts.apis.io/ezee/screenshots/ezee-2026-07-25T214046.png",
-     "score": 27.4,
+     "score": 27.3,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1506,11 +1556,11 @@
       "contract_quality": 52.0,
       "contract_governance": 13.6,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 23.8,
+      "developer_ergonomics": 23.3,
       "access_clarity": 10.6
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1546,7 +1596,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 26
     },
@@ -1563,11 +1615,11 @@
       "contract_quality": 58.8,
       "contract_governance": 13.6,
       "operational_transparency": 9.5,
-      "developer_ergonomics": 20.2,
+      "developer_ergonomics": 19.8,
       "access_clarity": 4.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1603,7 +1655,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 27
     }
@@ -1630,11 +1684,11 @@
       "contract_quality": 0.0,
       "contract_governance": 18.2,
       "operational_transparency": 9.5,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 48.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -1681,7 +1735,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 28
     },
@@ -1690,7 +1746,7 @@
      "slug": "travelclick-amadeus",
      "description": "TravelClick, now Amadeus Hospitality, is a hotel commerce and distribution technology provider whose flagship product is the iHotelier Booking Engine 4.0 (CRS/central reservation system). For developers it publishes the Amadeus iHotelier BE API — a family of OAuth 2.0 secured REST APIs that let web and B2C guest-facing applications search availability, hold and create reservations, manage group bookings, and drive the hotel booking flow. TravelClick also operates OTA Connect, a distribution API that connects channel-management partners and OTAs to hotel inventory. API documentation and interactive testing are available to accounts registered on the developer portal at developer.travelclick.com; non-production API keys are issued on request.",
      "screenshot": "https://artifacts.apis.io/travelclick-amadeus/screenshots/travelclick-amadeus-2026-09-02T164140.png",
-     "score": 23.2,
+     "score": 23.0,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1698,11 +1754,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 50.0,
+      "developer_ergonomics": 48.8,
       "access_clarity": 34.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1738,7 +1794,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 29
     },
@@ -1747,7 +1805,7 @@
      "slug": "booking-holdings",
      "description": "Booking Holdings is the world's leading provider of online travel and related services, operating a portfolio of brands including Booking.com, Priceline, Agoda, KAYAK, OpenTable, Rentalcars.com, Rocketmiles, FareHarbor, HotelsCombined, Cheapflights, and Momondo. The company connects travelers with accommodations, flights, rental cars, restaurant reservations, and travel experiences worldwide.",
      "screenshot": "https://artifacts.apis.io/booking-holdings/screenshots/booking-holdings-2026-06-20T173602.png",
-     "score": 19.9,
+     "score": 19.8,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1755,11 +1813,11 @@
       "contract_quality": 24.2,
       "contract_governance": 27.3,
       "operational_transparency": 11.9,
-      "developer_ergonomics": 11.9,
+      "developer_ergonomics": 11.6,
       "access_clarity": 4.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1795,7 +1853,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 30
     },
@@ -1812,11 +1872,11 @@
       "contract_quality": 0.0,
       "contract_governance": 18.2,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1852,7 +1912,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 31
     },
@@ -1869,11 +1931,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 14.3,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 42.6
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1909,7 +1971,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 32
     },
@@ -1918,7 +1982,7 @@
      "slug": "duetto-research",
      "description": "Duetto Research is a hospitality technology company whose cloud platform, marketed as Duetto, delivers a Revenue & Profit Operating System (RP-OS) for hotels, casinos, and resorts. The platform pairs real-time dynamic pricing, demand forecasting, group and block business management, and profitability benchmarking so revenue teams can optimize rates and total property profit across more than 20,000 properties in over 100 countries. Its marquee products include GameChanger (dynamic pricing and rate optimization), ScoreBoard (forecasting and reporting), BlockBuster (group business), Advance (AI-driven rate recommendations), GameTime (select-service revenue management), and HotStats (profitability benchmarking). Duetto connects with the property management systems, booking engines, and channel managers hotels already use through a large partner-integration ecosystem rather than a self-serve public developer API. Backed by Battery Ventures; surfaced into the API Evangelist network as a portfolio lead.",
      "screenshot": "https://artifacts.apis.io/duetto-research/screenshots/duetto-research-2026-07-25T212453.png",
-     "score": 13.8,
+     "score": 15.1,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1926,11 +1990,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 13.3,
       "access_clarity": 40.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1938,7 +2002,7 @@
       "score": 7.8,
       "matched_via": "fallback"
      },
-     "agent_score": 0.0,
+     "agent_score": 1.9,
      "agent_band": "human-only",
      "agent_dims": {
       "spec_presence": false,
@@ -1951,7 +2015,7 @@
       "openapi_examples": false,
       "rate_limit_signal": false,
       "event_surface_described": false,
-      "agent_skills": false,
+      "agent_skills": "partial",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -1966,7 +2030,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 33
     },
@@ -1983,11 +2049,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2023,7 +2089,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 34
     }
@@ -2042,7 +2110,7 @@
      "slug": "delta-airlines",
      "description": "Delta Airlines (alias of Delta Air Lines) is a major U.S. airline providing scheduled air transportation for passengers and cargo throughout the United States and across the world. This repository is an alias of the canonical delta-air-lines profile and points to the same partner developer portal at apiportal.delta.com.",
      "screenshot": "https://artifacts.apis.io/delta-airlines/screenshots/delta-airlines-2026-07-25T211717.png",
-     "score": 10.9,
+     "score": 10.8,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2050,11 +2118,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 11.9,
+      "developer_ergonomics": 11.6,
       "access_clarity": 21.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2090,7 +2158,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 35
     },
@@ -2107,11 +2177,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2147,7 +2217,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 36
     },
@@ -2156,7 +2228,7 @@
      "slug": "cartrawler",
      "description": "CarTrawler is a leading B2B technology provider of car rental, ground transport and insurtech solutions to the global travel industry. Through its Connect Platform it links airlines, online travel agencies and travel companies to a worldwide marketplace of car rental suppliers, private transfers and ride-hailing partners, displaying millions of cars daily and processing billions of queries. CarTrawler serves 70+ airlines and 250+ travel companies worldwide (including American Airlines, Ryanair, easyJet, Qantas, Southwest, eDreamsODIGEO and Uber), differentiating through proprietary technology, real-time machine-learning pricing and personalized retailing. Integration is delivered through partner and supplier programs rather than a public self-service developer portal; this profile was surfaced as an Insight Partners portfolio company and enriched by the API Evangelist pipeline.",
      "screenshot": "https://artifacts.apis.io/cartrawler/screenshots/cartrawler-2026-07-25T204658.png",
-     "score": 9.1,
+     "score": 9.0,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2164,11 +2236,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 21.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Insurance",
@@ -2204,7 +2276,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 37
     },
@@ -2224,8 +2298,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 10.6
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2261,7 +2335,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 38
     },
@@ -2278,11 +2354,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 19.1
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -2318,7 +2394,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 39
     },
@@ -2335,11 +2413,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2375,7 +2453,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 40
     },
@@ -2392,11 +2472,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2432,7 +2512,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 41
     },
@@ -2441,7 +2523,7 @@
      "slug": "hotelogix",
      "description": "Hotelogix is a cloud-based hotel property management system (PMS) headquartered in Noida, India, serving more than 12,000 independent hotels, groups, chains, and resorts across 100+ countries since 2008. The platform provides front desk management, reservations, point-of-sale, housekeeping, revenue management, multi-property and group management, a web booking engine, a guest service mobile app, and an integrated channel manager that distributes inventory to OTAs and GDS. Hotelogix exposes a partner Web API (HAPI) at developer.hotelogix.net that uses XML POST over HTTP rather than REST/JSON, enabling channel managers, payment gateways, accounting systems, CRMs, loyalty programs, door locks, ID scanners, and in-room devices to integrate with the PMS. Documentation is split into Web (booking engine), Admin, and Frontdesk surfaces. There is no public OpenAPI specification, no public SDK, and no public GitHub org content; partner access and credentials are granted on request through the Hotelogix support and partnership teams. Revenue model is SaaS subscriptions per hotel/room along with an integration marketplace ecosystem.",
      "screenshot": "https://artifacts.apis.io/hotelogix/screenshots/hotelogix-2026-06-20T182847.png",
-     "score": 5.7,
+     "score": 5.6,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2449,11 +2531,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 11.9,
+      "developer_ergonomics": 11.6,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2489,7 +2571,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 42
     },
@@ -2506,11 +2590,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -2546,7 +2630,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 43
     },
@@ -2566,8 +2652,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2603,7 +2689,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 44
     },
@@ -2623,8 +2711,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 10.6
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2660,7 +2748,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 45
     },
@@ -2677,11 +2767,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2717,7 +2807,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 46
     },
@@ -2734,11 +2826,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2774,7 +2866,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 47
     },
@@ -2783,7 +2877,7 @@
      "slug": "dida",
      "description": "DidaTravel (道旅科技, Shenzhen Dida Travel Technology Co., Ltd.) is a technology-driven global travel distribution company. It operates an open platform that connects travel buyers and suppliers, providing flexible connectivity solutions across hotels, flights, airport transfers, and attraction tickets. Headquartered in Shenzhen, China, DidaTravel serves online travel agencies, tour operators, and other travel businesses worldwide with aggregated hotel content, dynamic rates, and booking delivered through its B2B distribution technology. The company positions itself as a global technology leader in travel product connectivity and is backed by investors including IDG Capital.",
      "screenshot": "https://artifacts.apis.io/dida/screenshots/dida-2026-07-25T212037.png",
-     "score": 3.7,
+     "score": 3.6,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2791,11 +2885,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2831,7 +2925,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 48
     },
@@ -2848,11 +2944,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -2888,7 +2984,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 49
     },
@@ -2908,8 +3006,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2945,7 +3043,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 50
     },
@@ -2962,11 +3062,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -3002,7 +3102,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 51
     },
@@ -3022,8 +3124,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -3059,7 +3161,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 52
     }

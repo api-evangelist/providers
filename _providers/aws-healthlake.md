@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.3
-  scored_at: '2026-11-28'
+  score: 37.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -68,36 +70,134 @@ apis:
   baseurl_source: declared
   description: Operations for creating, describing, listing, and deleting FHIR R4 data stores
   name: AWS HealthLake Datastore API
+  phrasing_intents:
+  - id: CreateFHIRDatastore
+    intent: Create a FHIR data store
+    question: How do I create a FHIR data store for storing HL7 FHIR resources?
+  - id: DeleteFHIRDatastore
+    intent: Delete a FHIR data store
+    question: How do I delete a FHIR data store I no longer need?
+  - id: DescribeFHIRDatastore
+    intent: Describe a FHIR data store
+    question: What are the properties of a FHIR data store?
+  - id: ListFHIRDatastores
+    intent: List FHIR data stores
+    question: Which FHIR data stores exist in my account?
+  phrasing_ops: 4
   slug: aws-healthlake-datastore-api
 - baseURL: https://healthlake.us-east-1.amazonaws.com
   baseurl_source: declared
   description: Asynchronous bulk export operations for exporting FHIR resources to Amazon S3
   name: AWS HealthLake Export API
+  phrasing_intents:
+  - id: DescribeFHIRExportJob
+    intent: Get a FHIR export job's status
+    question: Has my FHIR export finished?
+  - id: ListFHIRExportJobs
+    intent: List FHIR export jobs
+    question: Which FHIR export jobs have I started?
+  - id: StartFHIRExportJob
+    intent: Start a FHIR export
+    question: How do I export FHIR data from a data store?
+  phrasing_ops: 3
   slug: aws-healthlake-export-api
 - baseURL: https://healthlake.us-east-1.amazonaws.com
   baseurl_source: declared
   description: Asynchronous bulk import operations for loading FHIR resources from Amazon S3
   name: AWS HealthLake Import API
+  phrasing_intents:
+  - id: DescribeFHIRImportJob
+    intent: Get the status of a FHIR import job
+    question: Has my FHIR import job finished?
+  - id: ListFHIRImportJobs
+    intent: List FHIR import jobs
+    question: Which FHIR import jobs have run in my account?
+  - id: StartFHIRImportJob
+    intent: Import bulk FHIR data into a data store
+    question: How do I bulk import FHIR data into an active HealthLake data store?
+  phrasing_ops: 3
   slug: aws-healthlake-import-api
 - baseURL: https://healthlake.us-east-1.amazonaws.com
   baseurl_source: declared
   description: Resource tagging operations for cost allocation and resource management
   name: AWS HealthLake Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a HealthLake data store
+    question: Which tags are attached to my HealthLake data store?
+  - id: TagResource
+    intent: Add a tag to a HealthLake data store
+    question: How do I label a HealthLake data store with a custom key and value?
+  - id: UntagResource
+    intent: Remove a tag from a HealthLake data store
+    question: How do I remove a tag from a HealthLake data store?
+  phrasing_ops: 3
   slug: aws-healthlake-tags-api
 - baseURL: https://healthlake.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Healthlake Data Transformation Job API from AWS HealthLake — 3 operation(s) for healthlake data transformation job.
   name: AWS HealthLake Healthlake Data Transformation Job API
+  phrasing_intents:
+  - id: DescribeDataTransformationJob
+    intent: Describe a data transformation job
+    question: What is the status and progress of a data transformation job?
+  - id: ListDataTransformationJobs
+    intent: List data transformation jobs
+    question: Which data transformation jobs have I run?
+  - id: StartDataTransformationJob
+    intent: Start a data transformation job
+    question: How do I convert source files from S3 into HealthLake?
+  phrasing_ops: 3
   slug: aws-healthlake-data-transformation-job-api
 - baseURL: https://healthlake.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Healthlake Data Transformation Profile API from AWS HealthLake — 5 operation(s) for healthlake data transformation profile.
   name: AWS HealthLake Healthlake Data Transformation Profile API
+  phrasing_intents:
+  - id: CreateDataTransformationProfile
+    intent: Create a data transformation profile
+    question: How do I create a data transformation profile for C-CDA or CSV data?
+  - id: DeleteDataTransformationProfile
+    intent: Delete a data transformation profile
+    question: How do I delete a data transformation profile and all its versions?
+  - id: GetDataTransformationProfile
+    intent: Get a data transformation profile
+    question: How do I retrieve the content of a transformation profile at a specific version?
+  - id: ListDataTransformationProfiles
+    intent: List data transformation profiles
+    question: Which data transformation profiles exist in my account?
+  - id: UpdateDataTransformationProfile
+    intent: Update a data transformation profile's draft
+    question: How do I replace the draft version of a transformation profile?
+  phrasing_ops: 5
   slug: aws-healthlake-data-transformation-profile-api
 - baseURL: https://healthlake.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Healthlake Operations API from AWS HealthLake — 7 operation(s) for healthlake operations.
   name: AWS HealthLake Healthlake Operations API
+  phrasing_intents:
+  - id: PublishDataTransformationProfile
+    intent: Publish a data transformation profile
+    question: How do I promote a draft data transformation profile to a published version?
+  - id: RestoreFHIRDatastore
+    intent: Restore a FHIR data store from a backup
+    question: How do I restore a backup-enabled FHIR data store to a point in time?
+  - id: UpdateFHIRDatastore
+    intent: Update a FHIR data store
+    question: How do I change the name or analytics settings of an existing FHIR data store?
+  - id: ListDataTransformationProfileVersions
+    intent: List versions of a data transformation profile
+    question: What versions exist for a data transformation profile, newest first?
+  - id: TagResource
+    intent: Add tags to a data store
+    question: How do I tag a FHIR data store with custom key-value pairs?
+  - id: UntagResource
+    intent: Remove tags from a data store
+    question: How do I remove tags from a FHIR data store?
+  - id: UpdateProfileWithAgent
+    intent: Edit a transformation profile with an agent
+    question: Can I chat with an agent to customize a data transformation profile?
+  phrasing_ops: 7
   slug: aws-healthlake-operations-api
 artifact_total: 120
 collections:
@@ -677,7 +777,7 @@ plans:
 - name: AWS HealthLake Price Estimates
   plan_count: 0
   slug: aws-healthlake-price-estimates
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 33
   name: AWS HealthLake Rate Limits
@@ -708,7 +808,7 @@ rules:
   slug: aws-healthlake-rules
 score:
   band: exemplar
-  composite: 72.8
+  composite: 73.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -723,22 +823,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 71.15
+    base: 71.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.84
+    uncapped: 73.12
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 40
     catalog_earned: 83.8
     catalog_earned_first_party: 12.0
     catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 85.1
     contract_governance: 22.0
-    contract_quality: 80.8
-    developer_ergonomics: 79.8
+    contract_quality: 81.6
+    developer_ergonomics: 80.2
     discoverability: 88.3
     operational_transparency: 50.0
   previous_composite: 72.8
@@ -748,8 +848,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 87.5
-      total: 8
+      marker_coverage: 100.0
+      total: 7
     mcp: first-party
   regulatory:
     applies: true
@@ -757,8 +857,8 @@ score:
     regime: Health
     regime_id: health
     score: 28.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

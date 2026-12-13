@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-28'
+  score: 27.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Kubernetes-style declarative control-plane API for managing Datum Cloud resources — projects, domains, DNS zones and record sets, gateways, HTTPProxies, HTTPRoutes, traffic protection policies (WAF), '
@@ -181,6 +183,34 @@ common:
   title: ''
   type: DomainSecurity
   url: security/datum-domain-security.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/datum-cloud/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/datum-cloud/compute
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/datum-cloud/network-services-operator
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/datum-cloud/dns
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/datum-cloud/datum-mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.datum.net/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://datum.net/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: 'Datum is an open source network cloud built for AI, founded in 2024 and backed by $13.6M from Amplify Partners, CRV, Encoded Ventures, Cervin Ventures, Ex/Ante, Step Function, and Vine Ventures, and founded by Zac Smith and Jacob Smith (ex-Equinix, Packet). Datum gives AI-native developers and alternative cloud providers critical, neutral network infrastructure to compete at scale: an Envoy-based AI Edge with a Coraza OWASP WAF, Layer 7 HTTPProxy/HTTPRoute traffic management, authoritative DNS and programmatic domain management, QUIC-based secure tunnels (Connectors) powered by Iroh, and a Galactic VPC global backbone, all deployed across 17+ global network locations. The platform is exposed through a Kubernetes-style declarative control-plane API at api.datum.net, the datumctl CLI, an official MCP server, and packaged agent Skills, with OAuth 2.0 / OIDC authentication and a forever-free Builder tier. Core platform is licensed AGPLv3.'
 finops:
@@ -204,12 +234,12 @@ network: true
 overview: 'Datum is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data, Cloud, Networking, and Edge.
 
 
-  Datum''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 22 more developer resources.'
+  Datum''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 29 more developer resources.'
 plans:
 - name: Datum Plans Pricing
   plan_count: 15
   slug: datum-plans-pricing
-random_paper: 19
+random_paper: 7
 scopes:
 - name: Datum Scopes
   scope_count: 6
@@ -217,7 +247,7 @@ scopes:
   summary_line: 6 scopes
 score:
   band: developing
-  composite: 39.5
+  composite: 39.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -226,9 +256,9 @@ score:
       mean: 15.1
       score: 19.1
       weight: 0.15
-    base: 38.9
+    base: 39.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.5
+    uncapped: 39.64
   coverage:
     artifact_dirs: 25
     catalog_earned: 52.0
@@ -236,12 +266,12 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 71.4
+    developer_ergonomics: 72.1
     discoverability: 85.0
     operational_transparency: 28.6
   previous_composite: 39.5
@@ -255,8 +285,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

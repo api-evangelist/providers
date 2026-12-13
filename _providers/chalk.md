@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.4
-  scored_at: '2026-11-28'
+  score: 18.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'REST + gRPC API for querying features from the Chalk Context Engine — online single-row queries, bulk (feather/Arrow) queries, and asynchronous offline dataset generation — plus deployment of feature '
@@ -206,6 +208,18 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/chalk-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/chalk-ai/agent-prompts
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/chalk-ai/chalk-ai-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/chalk-ai/chalk-router-oss
 created: '2026-07-17'
 description: 'Chalk is a real-time AI/ML data platform ("Context Engine") that lets teams define features, embeddings, LLM outputs, and prompts once in Python and serve them everywhere — training, real-time inference, and agents — computed on infrastructure the customer controls. Instead of stitching together a feature store, vector database, retrieval and prompt tooling, orchestration, and a sandbox runtime, Chalk unifies them: features are point-in-time correct, served in single-digit milliseconds, and deployed via a branch-based model inside the customer''s own cloud. It exposes a REST API and gRPC client libraries (Python, TypeScript, Go, Java, C#), a first-party CLI, OAuth 2.0 authentication, and MCP-scoped agent access. Backed by Felicis and General Catalyst.'
 image: https://chalk.ai/opengraph.png
@@ -217,8 +231,8 @@ network: true
 overview: 'Chalk is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Machine Learning, Feature Store, Artificial Intelligence, and Data Platform.
 
 
-  Chalk''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, changelog, authentication, and 27 more developer resources.'
-random_paper: 21
+  Chalk''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, changelog, authentication, and 30 more developer resources.'
+random_paper: 11
 scopes:
 - name: Chalk Scopes
   scope_count: 3
@@ -226,7 +240,7 @@ scopes:
   summary_line: 3 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 43.6
+  composite: 45.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -235,9 +249,9 @@ score:
       mean: 15.1
       score: 41.8
       weight: 0.15
-    base: 39.62
+    base: 41.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.63
+    uncapped: 45.01
   coverage:
     artifact_dirs: 24
     catalog_earned: 37.0
@@ -245,12 +259,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.4
   facets:
     access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 73.8
+    developer_ergonomics: 80.7
     discoverability: 73.2
     operational_transparency: 42.9
   previous_composite: 43.6
@@ -263,8 +277,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -295,6 +309,6 @@ tags:
 - Real-Time Data
 - LLM
 - Agents
-- Feature Engineering
+- Feature-Engineering
 website: https://chalk.ai
 ---

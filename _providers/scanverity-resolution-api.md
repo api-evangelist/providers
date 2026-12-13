@@ -1,30 +1,29 @@
 ---
 access_model:
   confidence: high
-  gated: none
+  gated: partner
   gated_source:
-  - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
-  pricing: freemium
+  - provider-correction
+  - x-access
+  label: Private beta · Approval required
+  onboarding: approval
+  pricing: unknown
   public: false
   source:
-  - plans
-  - authentication
-  - scopes
-  - rate-limits
-  - security
-  - sandbox
+  - x-access
+  - https://scanverity.com/en/pricing
+  - https://scanverity.com/resolution-api/changelog.md
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -47,31 +47,111 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 67.5
-  scored_at: '2026-11-28'
+  score: 68.7
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 4
+  human_in_the_loop: 0
+  name: Scanverity Resolution API Agentic Access
+  operation_count: 9
+  slug: scanverity-resolution-api-agentic-access
+  summary_line: 9 operations · 4 acting
 api_count: 1
 apis:
 - baseURL: https://scanverity.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: Create and poll account-scoped assessment resources.
   name: Scanverity Resolution API Resolution assessments API
+  phrasing_intents:
+  - id: createResolutionAssessment
+    intent: Request a market resolution assessment
+    question: How do I get a market's resolution assessed?
+  - id: getResolutionAssessment
+    intent: Read a resolution assessment
+    question: Has my resolution assessment finished?
+  phrasing_ops: 2
   slug: scanverity-resolution-api-resolution-assessments-api
 - baseURL: https://scanverity.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: Read account-scoped monthly reconciled usage totals and their cursor-paginated evidence events.
   name: Scanverity Resolution API Resolution usage API
+  phrasing_intents:
+  - id: getResolutionUsageSummary
+    intent: Read reconciled monthly usage totals
+    question: How many resolved cases has my account used this month?
+  - id: listResolutionUsageEvents
+    intent: List reconciled usage evidence events
+    question: What resolved case events were released this month?
+  phrasing_ops: 2
   slug: scanverity-resolution-api-resolution-usage-api
 - baseURL: https://scanverity.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: Register account- and environment-scoped signed endpoints, inspect append-only delivery evidence and request non-billable redelivery.
   name: Scanverity Resolution API Webhook endpoints API
+  phrasing_intents:
+  - id: createResolutionWebhookEndpoint
+    intent: Register a signed webhook endpoint
+    question: How do I register a webhook that gets signed resolution events?
+  - id: listResolutionWebhookEndpoints
+    intent: List webhook endpoints
+    question: Which webhook endpoints have I registered?
+  - id: deleteResolutionWebhookEndpoint
+    intent: Remove a webhook endpoint
+    question: How do I stop receiving webhook events by removing an endpoint?
+  - id: listResolutionWebhookDeliveries
+    intent: List webhook delivery evidence
+    question: Did my webhook endpoint receive a resolution event?
+  - id: redeliverResolutionWebhook
+    intent: Request a manual redelivery of a webhook
+    question: Can I resend a webhook event that failed to deliver?
+  phrasing_ops: 5
   slug: scanverity-resolution-api-webhook-endpoints-api
-artifact_total: 18
+artifact_total: 28
 asyncapis:
 - description: ''
   name: Scanverity Resolution Api Webhooks
   slug: scanverity-resolution-api-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/scanverity-resolution-api/agentic-access/scanverity-resolution-api-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/scanverity-resolution-api-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/scanverity-resolution-api/finops/scanverity-resolution-api-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/scanverity-resolution-api-finops.yml
+- group: design
+  href: https://artifacts.apis.io/scanverity-resolution-api/rules/scanverity-resolution-api-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/scanverity-resolution-api-rules.yml
+- group: design
+  href: https://artifacts.apis.io/scanverity-resolution-api/json-ld/scanverity-resolution-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/scanverity-resolution-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/scanverity-resolution-api/vocabulary/scanverity-resolution-api-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/scanverity-resolution-api-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/scanverity-resolution-api/changelog/scanverity-resolution-api-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/scanverity-resolution-api-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/scanverity-resolution-api/hosts/scanverity-resolution-api-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/scanverity-resolution-api-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/scanverity-resolution-api/integrations/scanverity-resolution-api-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/scanverity-resolution-api-integration-edges.yml
 - group: agent
   href: https://artifacts.apis.io/scanverity-resolution-api/mcp/scanverity-resolution-api-hosted-mcp.yml
   title: ''
@@ -218,22 +298,52 @@ finops:
   slug: scanverity-resolution-api-finops
   template: false
 image: https://scanverity.com/icon-512.png
+json_schemas:
+- name: Assessment
+  property_count: 0
+  slug: scanverity-resolution-api-assessment
+- name: CreateAssessmentRequest
+  property_count: 3
+  slug: scanverity-resolution-api-create-assessment-request
+- name: RegisterWebhookEndpointRequest
+  property_count: 3
+  slug: scanverity-resolution-api-register-webhook-endpoint-request
+- name: ResolutionUsageEventsPage
+  property_count: 6
+  slug: scanverity-resolution-api-resolution-usage-events-page
+- name: ResolutionUsageSummary
+  property_count: 4
+  slug: scanverity-resolution-api-resolution-usage-summary
+- name: WebhookDelivery
+  property_count: 12
+  slug: scanverity-resolution-api-webhook-delivery
+- name: WebhookEndpointCreated
+  property_count: 11
+  slug: scanverity-resolution-api-webhook-endpoint-created
+- name: WebhookEndpoint
+  property_count: 11
+  slug: scanverity-resolution-api-webhook-endpoint
+jsonld:
+- class_count: 36
+  name: Scanverity Resolution Api Context
+  property_count: 104
+  slug: scanverity-resolution-api-context
 layout: provider
 mcp_servers:
 - description: Scanverity's own hosted MCP server (registry com.scanverity/resolution-rules). Requires an approved account; setup at https://scanverity.com/connectors. Adding the connector does not grant API or paid
   name: Scanverity hosted MCP server
   slug: scanverity-hosted-mcp-server
-modified: '2026-09-04'
+modified: '2026-12-05'
 name: Scanverity Resolution API
 nav: Providers
 network: true
 overview: 'Scanverity Resolution API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Resolution assessments API, Resolution usage API, and Webhook endpoints API. Tagged areas include Prediction Markets, Resolution Risk, Market Intelligence, Due Diligence, and Webhook.
 
 
-  The Scanverity Resolution API catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Scanverity Resolution API catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Scanverity Resolution API''s developer surface includes documentation, API reference, pricing, signup flow, support, engineering blog, and 23 more developer resources.'
+  Scanverity Resolution API''s developer surface includes changelog, documentation, API reference, pricing, signup flow, support, engineering blog, and 30 more developer resources.'
 plans:
 - name: Scanverity Resolution API Plans Pricing
   plan_count: 13
@@ -241,7 +351,7 @@ plans:
 - name: Scanverity Resolution API Price Estimates
   plan_count: 0
   slug: scanverity-resolution-api-price-estimates
-random_paper: 8
+random_paper: 4
 rate_limits:
 - limit_count: 4
   name: Scanverity Resolution API Rate Limits
@@ -265,8 +375,8 @@ scopes:
   slug: scanverity-resolution-api-scopes
   summary_line: 4 scopes · bearer token (not OAuth)
 score:
-  band: strong
-  composite: 61.7
+  band: exemplar
+  composite: 68.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -281,26 +391,27 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.43
+    base: 67.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.72
+    uncapped: 68.5
   coverage:
-    artifact_dirs: 39
-    catalog_earned: 63.5
+    artifact_dirs: 46
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 51.5
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 83.0
-    contract_governance: 13.6
-    contract_quality: 73.8
-    developer_ergonomics: 54.2
-    discoverability: 73.3
-    operational_transparency: 42.9
-  previous_composite: 61.7
+    contract_governance: 22.0
+    contract_quality: 87.2
+    developer_ergonomics: 52.9
+    discoverability: 81.7
+    operational_transparency: 57.1
+  previous_composite: 68.8
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
@@ -315,8 +426,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

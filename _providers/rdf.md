@@ -115,7 +115,7 @@ overview: 'RDF is profiled on the [APIs.io](https://apis.io/) network. Tagged ar
 
 
   RDF''s developer surface includes code examples, documentation, GitHub presence, and 12 more developer resources.'
-random_paper: 4
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 6

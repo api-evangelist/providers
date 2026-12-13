@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,17 +36,18 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.4
-  scored_at: '2026-11-28'
+  score: 19.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -55,22 +57,12 @@ agentic_access:
   summary_line: 3 operations · 1 acting
 api_count: 1
 apis:
-- description: WireWatch core API providing health, assessments and usage endpoints.
+- baseURL: https://wirewatch.getingeniousai.com
+  baseurl_source: declared
+  description: WireWatch core API from Ingenious AI for wire-transfer fraud prevention, exposing a health check, wire-instruction risk assessment creation and API usage reporting, authenticated with an X-API-Key hea
   name: WireWatch API
   slug: wirewatch-api
-- description: Automated Decision-Making Notice Kit API for identity and usage.
-  name: ADMT API
-  slug: admt-api
-- description: AgentBlock service API.
-  name: AgentBlock API
-  slug: agentblock-api
-- description: AgentGate service API.
-  name: AgentGate API
-  slug: agentgate-api
-- description: 'WireWatch Api API: 3 operations.'
-  name: WireWatch Api API
-  slug: wirewatch-api-api
-artifact_total: 11
+artifact_total: 7
 common:
 - group: agent
   href: https://artifacts.apis.io/wirewatch-getingeniousai-com/agentic-access/wirewatch-getingeniousai-com-agentic-access.yml
@@ -177,11 +169,11 @@ created: '2026-11-17'
 description: WireWatch, built by Ingenious AI, provides real‑time monitoring and deterministic fraud‑prevention for wire transfers. It enforces a four‑step ceremony—hold, verify, dual‑approve, release—to stop fraudulent payments before they move. The platform offers free and paid tiers, detailed audit logs, and integrates with existing financial workflows to protect businesses from wire fraud.
 image: https://wirewatch.getingeniousai.com/static/og-image.png
 layout: provider
-modified: '2026-11-17'
+modified: '2026-12-04'
 name: WireWatch (Ingenious AI)
 nav: Providers
 network: true
-overview: 'WireWatch (Ingenious AI) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs. Tagged areas include Fintech, Payments, Fraud Prevention, and Real-Time Monitoring.
+overview: 'WireWatch (Ingenious AI) publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: WireWatch API. Tagged areas include Fintech, Payments, Fraud Prevention, Real-Time Monitoring, and Wire Transfers.
 
 
   The WireWatch (Ingenious AI) catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -192,23 +184,23 @@ plans:
 - name: WireWatch (Ingenious AI) Plans Pricing
   plan_count: 4
   slug: wirewatch-getingeniousai-com-plans-pricing
-random_paper: 22
+random_paper: 26
 rules:
 - authorship: generated
-  effective_rule_count: 58
+  effective_rule_count: 82
   extends:
   - spectral:oas
   name: WireWatch (Ingenious AI) API Rules
-  rule_count: 17
+  rule_count: 41
   severity_counts:
-    error: 15
+    error: 39
     hint: 0
     info: 1
     warn: 1
   slug: wirewatch-getingeniousai-com-rules
 score:
-  band: thin
-  composite: 30.0
+  band: developing
+  composite: 43.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -223,23 +215,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.33
+    base: 43.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.04
+    uncapped: 43.3
   coverage:
     artifact_dirs: 17
-    catalog_earned: 43.5
+    catalog_earned: 53.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 71.5
+    catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: -0.2
   facets:
     access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 0.0
-    developer_ergonomics: 39.8
-    discoverability: 66.1
+    contract_quality: 46.7
+    developer_ergonomics: 38.8
+    discoverability: 83.9
     operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -247,10 +239,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 35.9
+  previous_composite: 43.5
   provenance:
     agentic_access: derived
     conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 1
     mcp: derived
     skills: unknown
   regulatory:
@@ -259,9 +256,9 @@ score:
     regime: Payments
     regime_id: payments
     score: 22.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: falling
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -284,5 +281,6 @@ tags:
 - Payments
 - Fraud Prevention
 - Real-Time Monitoring
+- Wire Transfers
 website: https://wirewatch.getingeniousai.com
 ---

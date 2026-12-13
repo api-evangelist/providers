@@ -41,11 +41,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.8
-  scored_at: '2026-11-28'
+  score: 21.7
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: Hosted, remote Model Context Protocol server that connects governed enterprise data sources into a sandboxed agent workspace. OAuth 2.0 (WorkOS AuthKit) protected; requires a bearer token.
@@ -154,7 +153,7 @@ overview: 'Marco Polo is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
 
   Marco Polo''s developer surface includes documentation, getting-started guide, pricing, engineering blog, authentication, CLI, and 12 more developer resources.'
-random_paper: 3
+random_paper: 9
 scopes:
 - name: Marco Polo Scopes
   scope_count: 4
@@ -199,8 +198,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

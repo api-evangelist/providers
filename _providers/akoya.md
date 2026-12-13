@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,9 +47,9 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-28'
-api_count: 11
+  score: 22.0
+  scored_at: '2026-12-12'
+api_count: 12
 apis:
 - description: FDX-aligned REST endpoints returning the list of a consumer's permissioned accounts and detailed account information (account identifiers, type, status, nickname, and product details) for the accounts
   name: Akoya Accounts API
@@ -82,12 +84,74 @@ apis:
 - description: Platform/service API for subscribing to and receiving operational notifications about the Akoya network, such as data-provider outages and availability events, delivered via webhook callbacks to regis
   name: Akoya Notifications API
   slug: notifications-api
-artifact_total: 18
+- baseURL: https://sandbox-products.ddp.akoya.com
+  baseurl_source: declared
+  description: Akoya API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-06); not the provider's own document.
+  name: Akoya API
+  slug: akoya-api
+artifact_total: 28
 asyncapis:
 - description: ''
   name: Akoya Notifications Webhooks
   slug: akoya-notifications-webhooks
+- description: ''
+  name: Akoya Webhooks
+  slug: akoya-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/akoya/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/akoya/rules/akoya-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/akoya-rules.yml
+- group: design
+  href: https://artifacts.apis.io/akoya/json-ld/akoya-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/akoya-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/akoya/vocabulary/akoya-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/akoya-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/akoya/asyncapi/akoya-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/akoya-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/akoya/data-model/akoya-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/akoya-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/akoya/lifecycle/akoya-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/akoya-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/akoya/hosts/akoya-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/akoya-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/akoya/integrations/akoya-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/akoya-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/akoya/vendors/akoya-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/akoya-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://akoya.com/news
 - group: company
   title: ''
   type: Blog
@@ -263,6 +327,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/akoya-data-license.yml
+coverage:
+  checked: '2026-12-06'
+  detail: API documentation is served as a JavaScript‑rendered site with no machine‑readable OpenAPI spec accessible.
+  evidence:
+  - status: 200
+    url: https://docs.akoya.com/reference/api-overview
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-08'
 description: Akoya operates a tokenized, consumer-permissioned data-access network for US open finance, reaching 4,500+ financial institutions and powering 7,500+ apps and data recipients. It implements the Financial Data Exchange (FDX) API standard to replace screen-scraping with token-permissioned, OAuth 2.0 access to consumer financial data. The Akoya API surface is a 100% API-driven catalog organized into consumer data-access products — Accounts, Balances, Transactions, Investments (holdings and tax lots), Statements, Customers, Tax forms, and Payments (ACH/RTP payment networks) — plus a set of platform/service APIs for Consent, Apps Management, and Notifications. Consumers authenticate at their own financial institution's authorization server; data recipients exchange authorization codes for access tokens and call FDX-aligned REST endpoints. Documentation is published as OpenAPI 3.1.0 (rendered via the docs.akoya.com reference hub); Akoya's GitHub org ships Go code samples for the OAuth
   client-credentials, auth-code, and account-fetch flows. There is no publicly downloadable OpenAPI/Postman artifact — production access requires a network membership agreement.
@@ -275,56 +347,93 @@ finops:
   slug: akoya-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/akoya.png
+json_schemas:
+- name: GetAccountsInfoVersionProvideridResponse
+  property_count: 15
+  slug: akoya-get-accounts-info-version-providerid-response
+- name: GetCustomersVersionProvideridCurrentResponse
+  property_count: 5
+  slug: akoya-get-customers-version-providerid-current-response
+- name: GetPaymentsVersionProvideridAccountidPaymentNetworksResponse
+  property_count: 7
+  slug: akoya-get-payments-version-providerid-accountid-payment-networks-response
+- name: GetStatementsVersionProvideridAccountidResponse
+  property_count: 6
+  slug: akoya-get-statements-version-providerid-accountid-response
+- name: GetTaxlotsVersionProvideridAccountidHoldingidResponse
+  property_count: 10
+  slug: akoya-get-taxlots-version-providerid-accountid-holdingid-response
+- name: GetTransactionsVersionProvideridAccountidResponse
+  property_count: 8
+  slug: akoya-get-transactions-version-providerid-accountid-response
+jsonld:
+- class_count: 11
+  name: Akoya Context
+  property_count: 51
+  slug: akoya-context
 layout: provider
 modified: '2026-10-06'
 name: Akoya
 nav: Providers
 network: true
-overview: 'Akoya is listed with 11 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Fintech, Open Banking, Open Finance, Aggregator, and Data Access Network.
+overview: 'Akoya is listed with 12 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Fintech, Open Banking, Open Finance, Aggregator, and Data Access Network.
 
 
-  The Akoya catalog on APIs.io includes 1 event-driven AsyncAPI specification.
+  The Akoya catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Akoya''s developer surface includes engineering blog, developer portal, documentation, support, pricing, API reference, getting-started guide, and 32 more developer resources.'
+  Akoya''s developer surface includes engineering blog, developer portal, documentation, support, pricing, API reference, getting-started guide, and 43 more developer resources.'
 plans:
 - name: Akoya Plans Pricing
   plan_count: 2
   slug: akoya-plans-pricing
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 2
   name: Akoya Rate Limits
   slug: akoya-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 87
+  extends:
+  - spectral:oas
+  name: Akoya API Rules
+  rule_count: 46
+  severity_counts:
+    error: 41
+    hint: 0
+    info: 2
+    warn: 3
+  slug: akoya-rules
 score:
   band: strong
-  composite: 55.4
+  composite: 60.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.48
+      contribution: 1.43
       facet: regulatory
       mean: 20.4
-      score: 23.6
+      score: 29.9
       weight: 0.15
-    base: 54.94
+    base: 58.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.42
+    uncapped: 59.97
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 50.0
+    artifact_dirs: 40
+    catalog_earned: 75.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 65.0
+    catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.6
   facets:
     access_clarity: 85.1
-    contract_governance: 18.2
-    contract_quality: 39.0
-    developer_ergonomics: 64.3
-    discoverability: 78.6
-    operational_transparency: 40.5
+    contract_governance: 35.6
+    contract_quality: 36.8
+    developer_ergonomics: 69.1
+    discoverability: 80.4
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -335,14 +444,21 @@ score:
   previous_composite: 55.4
   provenance:
     conformance: first-party
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 23.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 29.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -361,7 +477,7 @@ security:
 - kind: trust-center
   name: Akoya Trust Center
   slug: akoya-trust-center
-  summary_line: SOC 2 Type 2, FIPS 140
+  summary_line: SOC 2, FIPS 140
 slug: akoya
 tags:
 - Fintech

@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -110,10 +112,10 @@ overview: 'iCabbi is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
 
   iCabbi''s developer surface includes support, engineering blog, and 8 more developer resources.'
-random_paper: 4
+random_paper: 14
 score:
   band: minimal
-  composite: 8.0
+  composite: 7.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -122,22 +124,22 @@ score:
       mean: 17.9
       score: 3.9
       weight: 0.15
-    base: 10.06
+    base: 10.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.96
+    uncapped: 7.94
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 22.0
     catalog_earned_first_party: 0.0
     catalog_gap: 93.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 19.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 48.2
     operational_transparency: 0.0
   needs_work:
@@ -155,13 +157,14 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 3.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/icabbi/icabbi-2026-12-08T215749.png
 security:
 - kind: domain-security
   name: iCabbi Domain Security

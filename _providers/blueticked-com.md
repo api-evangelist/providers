@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 62.8
-  scored_at: '2026-11-28'
+  score: 62.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 75
   human_in_the_loop: 2
@@ -173,6 +175,11 @@ asyncapis:
   name: Blueticked Com Webhooks
   slug: blueticked-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/blueticked-com/capabilities/blueticked-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/blueticked-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/blueticked-com/agentic-access/blueticked-com-agentic-access.yml
   title: ''
@@ -360,12 +367,12 @@ overview: 'Blueticked publishes 1 API contract, indexed on the [APIs.io](https:/
   The Blueticked catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Blueticked''s developer surface includes changelog, authentication, support, pricing, getting-started guide, API reference, and 26 more developer resources.'
+  Blueticked''s developer surface includes changelog, authentication, support, pricing, getting-started guide, API reference, and 27 more developer resources.'
 plans:
 - name: Blueticked Plans Pricing
   plan_count: 6
   slug: blueticked-com-plans-pricing
-random_paper: 12
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 114
@@ -381,7 +388,7 @@ rules:
   slug: blueticked-com-rules
 score:
   band: strong
-  composite: 56.6
+  composite: 56.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -396,22 +403,22 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 55.75
+    base: 55.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.57
+    uncapped: 56.35
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 62.8
     catalog_earned_first_party: 12.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -0.2
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
     contract_quality: 69.7
-    developer_ergonomics: 47.0
+    developer_ergonomics: 45.9
     discoverability: 73.2
     operational_transparency: 21.4
   jurisdiction:
@@ -427,7 +434,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.3
+  previous_composite: 56.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -444,8 +451,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 15.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

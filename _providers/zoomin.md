@@ -12,13 +12,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.8
-  scored_at: '2026-11-28'
+  score: 28.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -109,6 +111,11 @@ apis:
   slug: zoomin-users-api
 artifact_total: 26
 common:
+- group: other
+  href: https://artifacts.apis.io/zoomin/capabilities/zoomin-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/zoomin-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/zoomin/agentic-access/zoomin-agentic-access.yml
   title: ''
@@ -275,12 +282,12 @@ overview: 'Zoomin publishes 1 API contract, indexed on the [APIs.io](https://api
   The Zoomin catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Zoomin''s developer surface includes getting-started guide, authentication, documentation, support, and 23 more developer resources.'
+  Zoomin''s developer surface includes getting-started guide, authentication, documentation, support, and 24 more developer resources.'
 plans:
 - name: Zoomin Plans Pricing
   plan_count: 0
   slug: zoomin-plans-pricing
-random_paper: 18
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: Zoomin Rate Limits
@@ -300,7 +307,7 @@ rules:
   slug: zoomin-rules
 score:
   band: developing
-  composite: 43.0
+  composite: 42.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -315,25 +322,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.14
+    base: 42.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.95
+    uncapped: 42.73
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 29.0
+  delta: -0.3
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
     contract_quality: 65.9
-    developer_ergonomics: 47.0
+    developer_ergonomics: 45.9
     discoverability: 66.1
     operational_transparency: 19.0
-  previous_composite: 14.0
+  previous_composite: 43.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -350,9 +357,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: rising
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 5.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 3
 common:
@@ -179,7 +181,7 @@ press:
 - date: ''
   title: Give Your Valentine a Gift With Meaning
   url: https://calumet.com/give-your-valentine-a-gift-with-meaning/
-random_paper: 5
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Calumet Specialty Products Partners Rate Limits
@@ -195,9 +197,9 @@ score:
       mean: 13.2
       score: 6.6
       weight: 0.15
-    base: 10.5
+    base: 10.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.51
+    uncapped: 9.49
   coverage:
     artifact_dirs: 12
     catalog_earned: 27.0
@@ -210,7 +212,7 @@ score:
     access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 48.2
     operational_transparency: 0.0
   jurisdiction:
@@ -228,8 +230,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 6.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

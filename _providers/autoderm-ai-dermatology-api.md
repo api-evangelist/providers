@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-28'
+  score: 26.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -58,22 +60,75 @@ apis:
   conformant_ops: 1
   description: The device API from Autoderm – AI Dermatology API — 1 operation(s) for device.
   name: Autoderm – AI Dermatology API Device API
+  phrasing_intents:
+  - id: get_label_v1_label_get
+    intent: Get the medical device label
+    question: Where can I read the medical device label for my device?
+  phrasing_ops: 1
   slug: autoderm-ai-dermatology-api-device-api
 - baseURL: https://api.autoderm.ai
   baseurl_source: declared
   description: The inference API from Autoderm – AI Dermatology API — 5 operation(s) for inference.
   name: Autoderm – AI Dermatology API Inference API
+  phrasing_intents:
+  - id: infer_genitals_v1_v1_infer_genitals_v1_post
+    intent: Detect genitalia in an image
+    question: Does this image contain genitalia?
+  - id: infer_age_v1_v1_infer_age_v1_post
+    intent: Predict the age in an image
+    question: How old is the person in this photo?
+  - id: infer_diseases_v1_v1_infer_diseases_v1_post
+    intent: Detect the top skin diseases in an image
+    question: What skin diseases does this image show?
+  - id: get_disease_catalog_v1_v1_infer_diseases_v1_diseases_get
+    intent: List the skin disease catalog
+    question: Which skin diseases can the model predict?
+  - id: infer_skin_tone_v1_v1_infer_skin_tone_v1_post
+    intent: Predict Fitzpatrick skin type
+    question: What Fitzpatrick skin type does this image show?
+  phrasing_ops: 5
   slug: autoderm-ai-dermatology-api-inference-api
 - baseURL: https://api.autoderm.ai
   baseurl_source: declared
   conformant_ops: 2
   description: The system API from Autoderm – AI Dermatology API — 6 operation(s) for system.
   name: Autoderm – AI Dermatology API System API
+  phrasing_intents:
+  - id: get_health_healthz_get
+    intent: Check the API health with a GET request
+    question: Is the Autoderm API up right now?
+  - id: get_health_healthz_head
+    intent: Check the API health with a HEAD request
+    question: Can I check the API health with a HEAD request?
+  - id: get_health_health_get
+    intent: Check the plain API health status
+    question: Is the Autoderm service running at the plain /health path?
+  - id: get_health_health_head
+    intent: Check API availability with a HEAD request
+    question: Can I run a HEAD request to check if the API is reachable?
+  - id: get_version_version_get
+    intent: Get the global app name and version
+    question: What is the global app name and version of the service?
+  - id: get_health_v1_system_healthz_get
+    intent: Check the v1 system health with a GET request
+    question: Is the v1 system health endpoint responding?
+  - id: get_health_v1_system_healthz_head
+    intent: Check the v1 system health with a HEAD request
+    question: Can I check the v1 system health with a HEAD request?
+  - id: get_health_v1_system_health_get
+    intent: Check the v1 system health status
+    question: Is the service running according to the /v1/system/health path?
+  phrasing_ops: 10
   slug: autoderm-ai-dermatology-api-system-api
 - baseURL: https://api.autoderm.ai
   baseurl_source: declared
   description: The utils API from Autoderm – AI Dermatology API — 1 operation(s) for utils.
   name: Autoderm – AI Dermatology API Utils API
+  phrasing_intents:
+  - id: detect_blur_v1_utils_detect_blur_post
+    intent: Detect whether an image is blurry
+    question: Is this photo too blurry for dermatology analysis?
+  phrasing_ops: 1
   slug: autoderm-ai-dermatology-api-utils-api
 artifact_total: 41
 collections:
@@ -387,7 +442,7 @@ plans:
 - name: Autoderm – AI Dermatology API Price Estimates
   plan_count: 0
   slug: autoderm-ai-dermatology-api-price-estimates
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 3
   name: Autoderm – AI Dermatology API Rate Limits
@@ -406,8 +461,8 @@ rules:
     warn: 1
   slug: autoderm-ai-dermatology-api-rules
 score:
-  band: exemplar
-  composite: 66.7
+  band: strong
+  composite: 66.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -422,9 +477,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 66.59
+    base: 66.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.71
+    uncapped: 66.38
   coverage:
     artifact_dirs: 43
     catalog_earned: 68.5
@@ -432,12 +487,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
     contract_quality: 63.1
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 59.5
   previous_composite: 66.7
@@ -457,8 +512,8 @@ score:
     regime: Health
     regime_id: health
     score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

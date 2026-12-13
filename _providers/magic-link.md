@@ -41,11 +41,10 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -150,7 +149,7 @@ modified: '2026-05-08'
 name: Magic
 nav: Providers
 network: true
-overview: 'Magic publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Client API, Users API, and 2 more. Tagged areas include Web3, Wallets, Authentication, Embedded Wallets, and MPC.
+overview: 'Magic publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Client API, Users API, and 2 more. Tagged areas include Web3, Wallets, Authentication, Embedded Wallets, and MPC.
 
 
   The Magic catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -161,7 +160,7 @@ plans:
 - name: Magic Plans Pricing
   plan_count: 4
   slug: magic-link-plans-pricing
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 1
   name: Magic Rate Limits
@@ -229,8 +228,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 5.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

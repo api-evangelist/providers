@@ -1,23 +1,27 @@
 ---
 access_model:
-  confidence: low
-  label: Paid
-  onboarding: unknown
-  pricing: paid
-  public: false
+  confidence: high
+  gated: none
+  gated_source: []
+  label: Free · Open access
+  onboarding: open
+  pricing: free
+  public: true
   source:
-  - plans
-  - security
+  - '{''url'': ''https://glpcompare.co/openapi.json'', ''status'': 200, ''note'': ''OpenAPI 3.1 declares no security and no securitySchemes; info.description: Free, read-only, no key''}'
+  - '{''url'': ''https://glpcompare.co/api/mcp'', ''status'': 200, ''note'': ''tools/list answered without credentials''}'
+  - '{''note'': ''Owner correction, hello@glpcompare.co 2026-12-02: REST endpoints and MCP server are public, read-only and free without an API key or account''}'
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-28'
+  score: 26.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -53,21 +58,31 @@ api_count: 1
 apis:
 - baseURL: https://glpcompare.co
   baseurl_source: declared
-  description: The Medications API from GLPcompare — 1 operation(s) for medications.
+  description: Lists the GLP-1 medications GLPcompare tracks (GET /api/v1/medications), free and keyless.
   name: GLPcompare Medications API
   slug: glpcompare-medications-api
 - baseURL: https://glpcompare.co
   baseurl_source: declared
-  description: The Prices API from GLPcompare — 1 operation(s) for prices.
+  description: Finds current US cash prices for a GLP-1 medication ranked by cost per 30 days (GET /api/v1/prices), free and keyless.
   name: GLPcompare Prices API
   slug: glpcompare-prices-api
 - baseURL: https://glpcompare.co
   baseurl_source: declared
-  description: The Sellers API from GLPcompare — 1 operation(s) for sellers.
+  description: Returns the GLP-1 prices a named seller publishes (GET /api/v1/sellers), free and keyless.
   name: GLPcompare Sellers API
   slug: glpcompare-sellers-api
 artifact_total: 8
 common:
+- group: design
+  href: https://artifacts.apis.io/glpcompare/vocabulary/glpcompare-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/glpcompare-vocabulary.yml
+- group: build
+  href: https://artifacts.apis.io/glpcompare/integrations/glpcompare-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/glpcompare-integration-edges.yml
 - group: agent
   href: https://artifacts.apis.io/glpcompare/agentic-access/glpcompare-agentic-access.yml
   title: ''
@@ -151,15 +166,15 @@ common:
 - group: docs
   title: ''
   type: Documentation
-  url: https://glpcompare.co/api/mcp
+  url: https://glpcompare.co/partners
 - group: docs
   title: ''
   type: APIReference
-  url: https://glpcompare.co/api/mcp
+  url: https://glpcompare.co/openapi.json
 - group: start
   title: ''
   type: GettingStarted
-  url: https://glpcompare.co/prices
+  url: https://glpcompare.co/assistants
 - group: other
   title: ''
   type: Methodology
@@ -170,45 +185,45 @@ common:
   type: MCPServer
   url: mcp/glpcompare-mcp.yml
 created: '2026-11-08'
-description: GLPcompare provides a free, read‑only MCP (Machine‑Readable Clinical Pricing) server that streams cash prices, clinical evidence, and FDA shortage status for GLP‑1 medications. The platform aggregates data from multiple providers, cites sources, and updates regularly, enabling researchers, clinicians, and patients to compare drug pricing and availability without authentication. It also offers tools such as find_glp1_prices, find_seller_glp1_prices, and list_glp1_medications via a simple HTTP API.
+description: GLPcompare tracks current US self-pay (cash) prices for GLP-1 medications, compounded semaglutide and tirzepatide and brands such as Zepbound, Wegovy, Mounjaro and Ozempic, at telehealth sellers, pharmacies and manufacturer programs, each read on the seller's own page and dated. It publishes a free, read-only, keyless REST API (OpenAPI 3.1 at glpcompare.co/openapi.json) and a remote Model Context Protocol (MCP) server over Streamable HTTP at glpcompare.co/api/mcp, also free and keyless, with price, seller, medication and insurance-coverage lookup tools. The REST endpoints and the MCP server are two ways to get the same price data. Data is licensed CC BY 4.0.
 image: https://glpcompare.co/opengraph-image
 layout: provider
 mcp_servers:
-- description: GLPcompare runs a remote MCP server at https://glpcompare.co/api/mcp (Streamable HTTP, no authentication). initialize and tools/list were called anonymously on 2026-11-25 and both returned 200; the to
+- description: Remote MCP server at glpcompare.co.
   name: GLPcompare MCP Server manifest
-  slug: glpcompare
-modified: '2026-11-08'
+  slug: glpcompare-mcp-server-manifest
+modified: '2026-12-06'
 name: GLPcompare
 nav: Providers
 network: true
-overview: 'GLPcompare publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Medications API, Prices API, and Sellers API. Tagged areas include GLP-1, Pricing, Healthcare, and Free.
+overview: 'GLPcompare publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Medications API, Prices API, and Sellers API. Tagged areas include GLP-1, Pricing, Healthcare, Free, and MCP.
 
 
   The GLPcompare catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  GLPcompare''s developer surface includes engineering blog, documentation, API reference, getting-started guide, and 18 more developer resources.'
+  GLPcompare''s developer surface includes engineering blog, documentation, API reference, getting-started guide, and 20 more developer resources.'
 plans:
 - name: GLPcompare Plans Pricing
   plan_count: 1
   slug: glpcompare-plans-pricing
-random_paper: 0
+random_paper: 2
 rules:
 - authorship: generated
-  effective_rule_count: 83
+  effective_rule_count: 87
   extends:
   - spectral:oas
   name: GLPcompare API Rules
-  rule_count: 42
+  rule_count: 46
   severity_counts:
-    error: 40
+    error: 44
     hint: 0
     info: 1
     warn: 1
   slug: glpcompare-rules
 score:
   band: thin
-  composite: 36.5
+  composite: 38.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -217,23 +232,23 @@ score:
       mean: 12.1
       score: 10.2
       weight: 0.15
-    base: 36.79
+    base: 38.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.5
+    uncapped: 38.33
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 39.5
+    artifact_dirs: 21
+    catalog_earned: 50.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 75.5
+    catalog_gap: 64.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 19.3
+  delta: -1.0
   facets:
     access_clarity: 34.0
-    contract_governance: 18.2
-    contract_quality: 53.3
-    developer_ergonomics: 37.4
-    discoverability: 70.0
+    contract_governance: 22.0
+    contract_quality: 59.3
+    developer_ergonomics: 28.4
+    discoverability: 86.7
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -241,14 +256,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 17.2
+  previous_composite: 39.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 3
     mcp: first-party
     skills: unknown
@@ -258,13 +273,14 @@ score:
     regime: Health
     regime_id: health
     score: 10.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: rising
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/glpcompare/glpcompare-2026-12-08T212548.png
 security:
 - kind: domain-security
   name: GLPcompare Domain Security
@@ -276,5 +292,6 @@ tags:
 - Pricing
 - Healthcare
 - Free
+- MCP
 website: https://glpcompare.co
 ---

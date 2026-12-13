@@ -37,11 +37,10 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: 'The official public API for the Manifest Cyber platform v1. Used by Manifest''s frontend apps and internal ETL processes to access SBOM data, vulnerability analysis, and software supply chain security '
@@ -169,7 +168,7 @@ modified: '2026-04-28'
 name: Manifest Cyber
 nav: Providers
 network: true
-overview: 'Manifest Cyber publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Assets API, Organizations API, Products API, and 4 more. Tagged areas include Cybersecurity, SBOM, Supply Chain Security, and Vulnerability Management.
+overview: 'Manifest Cyber publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Organizations API, Products API, and 4 more. Tagged areas include Cybersecurity, SBOM, Supply Chain Security, and Vulnerability Management.
 
 
   The Manifest Cyber catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -180,7 +179,7 @@ plans:
 - name: Manifest Cyber Plans Pricing
   plan_count: 3
   slug: manifest-cyber-plans-pricing
-random_paper: 3
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: Manifest Cyber Rate Limits
@@ -200,7 +199,7 @@ rules:
   slug: manifest-cyber-rules
 score:
   band: thin
-  composite: 27.8
+  composite: 26.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -215,9 +214,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 27.78
+    base: 26.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.77
+    uncapped: 26.27
   coverage:
     artifact_dirs: 18
     catalog_earned: 42.5
@@ -229,11 +228,11 @@ score:
   facets:
     access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 51.3
+    contract_quality: 45.3
     developer_ergonomics: 11.9
     discoverability: 60.0
     operational_transparency: 11.9
-  previous_composite: 27.8
+  previous_composite: 26.3
   provenance:
     contracts:
       callable: 100.0
@@ -247,8 +246,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

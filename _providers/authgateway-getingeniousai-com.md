@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-28'
+  score: 21.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 2
@@ -53,100 +55,110 @@ agentic_access:
   operation_count: 47
   slug: authgateway-getingeniousai-com-agentic-access
   summary_line: 47 operations · 26 acting · 2 human-in-the-loop
-api_count: 2
+api_count: 3
 apis:
 - baseURL: https://authgateway.getingeniousai.com
-  baseurl_source: spec
-  description: The Agents API from Agent Auth Gateway (Ingenious AI) — 4 operation(s) for agents.
+  baseurl_source: declared
+  description: The Agents API from Agent Auth Gateway (Ingenious AI) for agents, served from the Agent Auth Gateway production host https://authgateway.getingeniousai.com.
   name: Agent Auth Gateway (Ingenious AI) Agents API
   slug: authgateway-getingeniousai-com-agents-api
 - baseURL: https://authgateway.getingeniousai.com
-  baseurl_source: spec
-  description: The Approvals API from Agent Auth Gateway (Ingenious AI) — 5 operation(s) for approvals.
+  baseurl_source: declared
+  description: The Approvals API from Agent Auth Gateway (Ingenious AI) for approvals, served from the Agent Auth Gateway production host https://authgateway.getingeniousai.com.
   name: Agent Auth Gateway (Ingenious AI) Approvals API
   slug: authgateway-getingeniousai-com-approvals-api
 - baseURL: https://authgateway.getingeniousai.com
-  baseurl_source: spec
-  description: The Audit API from Agent Auth Gateway (Ingenious AI) — 1 operation(s) for audit.
+  baseurl_source: declared
+  description: The Audit API from Agent Auth Gateway (Ingenious AI) for audit, served from the Agent Auth Gateway production host https://authgateway.getingeniousai.com.
   name: Agent Auth Gateway (Ingenious AI) Audit API
   slug: authgateway-getingeniousai-com-audit-api
 - baseURL: https://authgateway.getingeniousai.com
-  baseurl_source: spec
-  description: The Blastradius API from Agent Auth Gateway (Ingenious AI) — 2 operation(s) for blastradius.
+  baseurl_source: declared
+  description: The Blastradius API from Agent Auth Gateway (Ingenious AI) for blastradius, served from the Agent Auth Gateway production host https://authgateway.getingeniousai.com.
   name: Agent Auth Gateway (Ingenious AI) Blastradius API
   slug: authgateway-getingeniousai-com-blastradius-api
 - baseURL: https://authgateway.getingeniousai.com
-  baseurl_source: spec
-  description: The Commerce API from Agent Auth Gateway (Ingenious AI) — 6 operation(s) for commerce.
+  baseurl_source: declared
+  description: The Commerce API from Agent Auth Gateway (Ingenious AI) for commerce, served from the Agent Auth Gateway production host https://authgateway.getingeniousai.com.
   name: Agent Auth Gateway (Ingenious AI) Commerce API
   slug: authgateway-getingeniousai-com-commerce-api
 - baseURL: https://authgateway.getingeniousai.com
-  baseurl_source: spec
-  description: The Connector API from Agent Auth Gateway (Ingenious AI) — 3 operation(s) for connector.
+  baseurl_source: declared
+  description: The Connector API from Agent Auth Gateway (Ingenious AI) for connector, served from the Agent Auth Gateway production host https://authgateway.getingeniousai.com.
   name: Agent Auth Gateway (Ingenious AI) Connector API
   slug: authgateway-getingeniousai-com-connector-api
 - baseURL: https://authgateway.getingeniousai.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The Destructive Gates API from Agent Auth Gateway (Ingenious AI) — 4 operation(s) for destructive gates.
   name: Agent Auth Gateway (Ingenious AI) Destructive Gates API
   slug: authgateway-getingeniousai-com-destructive-gates-api
 - baseURL: https://authgateway.getingeniousai.com
-  baseurl_source: spec
-  description: The Egress API from Agent Auth Gateway (Ingenious AI) — 3 operation(s) for egress.
+  baseurl_source: declared
+  description: The Egress API from Agent Auth Gateway (Ingenious AI) for egress, served from the Agent Auth Gateway production host https://authgateway.getingeniousai.com.
   name: Agent Auth Gateway (Ingenious AI) Egress API
   slug: authgateway-getingeniousai-com-egress-api
 - baseURL: https://authgateway.getingeniousai.com
-  baseurl_source: spec
-  description: The Forecast API from Agent Auth Gateway (Ingenious AI) — 1 operation(s) for forecast.
+  baseurl_source: declared
+  description: The Forecast API from Agent Auth Gateway (Ingenious AI) for forecast, served from the Agent Auth Gateway production host https://authgateway.getingeniousai.com.
   name: Agent Auth Gateway (Ingenious AI) Forecast API
   slug: authgateway-getingeniousai-com-forecast-api
 - baseURL: https://authgateway.getingeniousai.com
-  baseurl_source: spec
-  description: The Policy Rules API from Agent Auth Gateway (Ingenious AI) — 2 operation(s) for policy rules.
+  baseurl_source: declared
+  description: The Policy Rules API from Agent Auth Gateway (Ingenious AI) for policy rules, served from the Agent Auth Gateway production host https://authgateway.getingeniousai.com.
   name: Agent Auth Gateway (Ingenious AI) Policy Rules API
   slug: authgateway-getingeniousai-com-policy-rules-api
 - baseURL: https://authgateway.getingeniousai.com
-  baseurl_source: spec
-  description: The Proxy API from Agent Auth Gateway (Ingenious AI) — 1 operation(s) for proxy.
+  baseurl_source: declared
+  description: The Proxy API from Agent Auth Gateway (Ingenious AI) for proxy, served from the Agent Auth Gateway production host https://authgateway.getingeniousai.com.
   name: Agent Auth Gateway (Ingenious AI) Proxy API
   slug: authgateway-getingeniousai-com-proxy-api
 - baseURL: https://authgateway.getingeniousai.com
-  baseurl_source: spec
-  description: The Regpackets API from Agent Auth Gateway (Ingenious AI) — 2 operation(s) for regpackets.
+  baseurl_source: declared
+  description: The Regpackets API from Agent Auth Gateway (Ingenious AI) for regpackets, served from the Agent Auth Gateway production host https://authgateway.getingeniousai.com.
   name: Agent Auth Gateway (Ingenious AI) Regpackets API
   slug: authgateway-getingeniousai-com-regpackets-api
 - baseURL: https://authgateway.getingeniousai.com
-  baseurl_source: spec
-  description: The Reservations API from Agent Auth Gateway (Ingenious AI) — 3 operation(s) for reservations.
+  baseurl_source: declared
+  description: The Reservations API from Agent Auth Gateway (Ingenious AI) for reservations, served from the Agent Auth Gateway production host https://authgateway.getingeniousai.com.
   name: Agent Auth Gateway (Ingenious AI) Reservations API
   slug: authgateway-getingeniousai-com-reservations-api
 - baseURL: https://authgateway.getingeniousai.com
-  baseurl_source: spec
-  description: The Reserve API from Agent Auth Gateway (Ingenious AI) — 1 operation(s) for reserve.
+  baseurl_source: declared
+  description: The Reserve API from Agent Auth Gateway (Ingenious AI) for reserve, served from the Agent Auth Gateway production host https://authgateway.getingeniousai.com.
   name: Agent Auth Gateway (Ingenious AI) Reserve API
   slug: authgateway-getingeniousai-com-reserve-api
 - baseURL: https://authgateway.getingeniousai.com
-  baseurl_source: spec
-  description: The Simulate API from Agent Auth Gateway (Ingenious AI) — 1 operation(s) for simulate.
+  baseurl_source: declared
+  description: The Simulate API from Agent Auth Gateway (Ingenious AI) for simulate, served from the Agent Auth Gateway production host https://authgateway.getingeniousai.com.
   name: Agent Auth Gateway (Ingenious AI) Simulate API
   slug: authgateway-getingeniousai-com-simulate-api
 - baseURL: https://authgateway.getingeniousai.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The Tool Definition Guard API from Agent Auth Gateway (Ingenious AI) — 1 operation(s) for tool definition guard.
   name: Agent Auth Gateway (Ingenious AI) Tool Definition Guard API
   slug: authgateway-getingeniousai-com-tool-definition-guard-api
 - baseURL: https://authgateway.getingeniousai.com
-  baseurl_source: spec
-  description: The Usage API from Agent Auth Gateway (Ingenious AI) — 1 operation(s) for usage.
+  baseurl_source: declared
+  description: The Usage API from Agent Auth Gateway (Ingenious AI) for usage, served from the Agent Auth Gateway production host https://authgateway.getingeniousai.com.
   name: Agent Auth Gateway (Ingenious AI) Usage API
   slug: authgateway-getingeniousai-com-usage-api
 - baseURL: https://authgateway.getingeniousai.com
   baseurl_source: declared
-  description: The Attestations API from Agent Auth Gateway (Ingenious AI) — 4 operation(s) for attestations.
+  description: The Attestations API from Agent Auth Gateway (Ingenious AI) for attestations, served from the Agent Auth Gateway production host https://authgateway.getingeniousai.com.
   name: Agent Auth Gateway (Ingenious AI) Attestations API
   slug: authgateway-getingeniousai-com-attestations-api
-artifact_total: 25
+- baseURL: https://authgateway.getingeniousai.com
+  baseurl_source: declared
+  description: The Proofs API from Agent Auth Gateway (Ingenious AI) exposes authorization decision proofs, listing them and retrieving the proof for a single decision id.
+  name: Agent Auth Gateway (Ingenious AI) Proofs API
+  slug: authgateway-getingeniousai-com-proofs-api
+artifact_total: 26
 common:
+- group: other
+  href: https://artifacts.apis.io/authgateway-getingeniousai-com/capabilities/authgateway-getingeniousai-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/authgateway-getingeniousai-com-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/authgateway-getingeniousai-com/vocabulary/authgateway-getingeniousai-com-vocabulary.yml
   title: ''
@@ -275,38 +287,38 @@ created: '2026-11-17'
 description: Agent Auth Gateway (Ingenious AI) provides an authorization layer for always‑on AI agents, enabling teams to enforce spend caps, allow‑lists, deny‑lists and risk tiers before any tool or API call is executed. The platform offers a free tier with unlimited policy checks, plus paid plans for higher request volumes and advanced governance features. It logs every decision for auditability and supports real‑time policy testing via an in‑browser playground without requiring sign‑up.
 image: https://authgateway.getingeniousai.com/static/hub-master.jpg
 layout: provider
-modified: '2026-11-17'
+modified: '2026-12-04'
 name: Agent Auth Gateway (Ingenious AI)
 nav: Providers
 network: true
-overview: 'Agent Auth Gateway (Ingenious AI) publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Agents API, Approvals API, Audit API, and 15 more. Tagged areas include Artificial Intelligence, Authorization, Governance, Spend Control, and Platform.
+overview: 'Agent Auth Gateway (Ingenious AI) publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Agents API, Approvals API, Audit API, and 16 more. Tagged areas include Artificial Intelligence, Authorization, Governance, Spend Control, and Platform.
 
 
   The Agent Auth Gateway (Ingenious AI) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Agent Auth Gateway (Ingenious AI)''s developer surface includes sandbox, authentication, documentation, pricing, engineering blog, support, signup flow, and 20 more developer resources.'
+  Agent Auth Gateway (Ingenious AI)''s developer surface includes sandbox, authentication, documentation, pricing, engineering blog, support, signup flow, and 21 more developer resources.'
 plans:
 - name: Agent Auth Gateway (Ingenious AI) Plans Pricing
   plan_count: 3
   slug: authgateway-getingeniousai-com-plans-pricing
-random_paper: 2
+random_paper: 16
 rules:
 - authorship: generated
-  effective_rule_count: 92
+  effective_rule_count: 95
   extends:
   - spectral:oas
   name: Agent Auth Gateway (Ingenious AI) API Rules
-  rule_count: 51
+  rule_count: 54
   severity_counts:
-    error: 49
+    error: 50
     hint: 0
     info: 1
-    warn: 1
+    warn: 3
   slug: authgateway-getingeniousai-com-rules
 score:
   band: developing
-  composite: 44.5
+  composite: 45.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -321,23 +333,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.24
+    base: 44.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.5
+    uncapped: 45.75
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 49.8
+    artifact_dirs: 23
+    catalog_earned: 57.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 65.3
+    catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: -0.2
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 48.1
-    developer_ergonomics: 37.5
-    discoverability: 75.0
+    developer_ergonomics: 36.6
+    discoverability: 89.3
     operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -345,7 +357,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.0
+  previous_composite: 45.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -353,7 +365,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 18
+      total: 19
     mcp: derived
     skills: derived
   regulatory:
@@ -362,12 +374,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/authgateway-getingeniousai-com/authgateway-getingeniousai-com-2026-12-08T193340.png
 security:
 - kind: authentication
   name: Agent Auth Gateway (Ingenious AI) Authentication

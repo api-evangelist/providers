@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 419
   human_in_the_loop: 16
@@ -1593,6 +1595,58 @@ common:
   title: ''
   type: DataLicense
   url: data-license/elastic-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/elastic/agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/elastic/elastic-docs-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/elastic/integration-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/elastic/elastic-agent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/elastic/apm-agent-android
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/elastic/apm-agent-ios
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/elastic/cursor-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/elastic/example-mcp-app-security
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/elastic/claude-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/elastic/copilot-cowork-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/elastic/ai-dotnet
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/elastic/oblt-aw
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/elastic/elastic-aws-kiro-powers
 created: '2025-01-08'
 description: Elastic is a software company that builds search-powered solutions for observability, security, and search use cases. The Elastic Stack (Elasticsearch, Kibana, and related tools) lets organizations ingest, search, analyze, and visualize structured and unstructured data in real time. Elastic Cloud delivers managed Elasticsearch and Kibana deployments with REST APIs for both data operations and deployment management.
 features:
@@ -1840,7 +1894,7 @@ overview: 'Elastic publishes 4 API contracts, indexed on the [APIs.io](https://a
   The Elastic catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 6 Spectral governance rulesets.
 
 
-  Elastic''s developer surface includes changelog, signup flow, getting-started guide, authentication, documentation, GitHub presence, developer console, and 50 more developer resources.'
+  Elastic''s developer surface includes changelog, signup flow, getting-started guide, authentication, documentation, GitHub presence, developer console, and 63 more developer resources.'
 plans:
 - name: Elastic Plans Pricing
   plan_count: 0
@@ -1858,10 +1912,10 @@ rules:
   name: Elastic — apm server rules
   rule_count: 6
   severity_counts:
-    error: 2
+    error: 4
     hint: 0
-    info: 1
-    warn: 3
+    info: 4
+    warn: 11
   slug: elastic-apm-server-spectral-rules
 - authorship: provider
   effective_rule_count: 41
@@ -1870,10 +1924,10 @@ rules:
   name: Elastic — docs actions rules
   rule_count: 0
   severity_counts:
-    error: 0
+    error: 2
     hint: 0
     info: 0
-    warn: 0
+    warn: 6
   slug: elastic-docs-actions-spectral-rules
 - authorship: provider
   effective_rule_count: 47
@@ -1882,10 +1936,10 @@ rules:
   name: Elastic — elasticsearch specification rules
   rule_count: 6
   severity_counts:
-    error: 2
+    error: 3
     hint: 0
-    info: 1
-    warn: 3
+    info: 3
+    warn: 15
   slug: elastic-elasticsearch-specification-spectral-rules
 - authorship: generated
   effective_rule_count: 5
@@ -1905,10 +1959,10 @@ rules:
   name: Elastic — kibana rules
   rule_count: 7
   severity_counts:
-    error: 2
+    error: 4
     hint: 0
-    info: 1
-    warn: 4
+    info: 4
+    warn: 15
   slug: elastic-kibana-spectral-rules
 - authorship: generated
   effective_rule_count: 53
@@ -1924,7 +1978,7 @@ rules:
   slug: elastic-rules
 score:
   band: exemplar
-  composite: 78.4
+  composite: 76.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1939,9 +1993,9 @@ score:
       mean: 7.06
       score: 100.0
       weight: 0.1
-    base: 66.97
+    base: 64.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.41
+    uncapped: 76.15
   coverage:
     artifact_dirs: 44
     catalog_earned: 85.5
@@ -1949,12 +2003,12 @@ score:
     catalog_gap: 29.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.2
   facets:
-    access_clarity: 68.1
+    access_clarity: 57.4
     contract_governance: 72.7
-    contract_quality: 67.7
-    developer_ergonomics: 51.8
+    contract_quality: 68.2
+    developer_ergonomics: 50.6
     discoverability: 92.9
     operational_transparency: 61.9
   jurisdiction:
@@ -1967,7 +2021,7 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 7.3
+      callable: 24.0
       derived: 0
       marker_coverage: 0.0
       total: 50
@@ -1979,8 +2033,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

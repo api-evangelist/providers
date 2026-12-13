@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-28'
+  score: 30.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 58
   human_in_the_loop: 0
@@ -60,98 +62,364 @@ apis:
   baseurl_source: contract
   description: The Account API from Sonetel — 11 operation(s) for account.
   name: Sonetel Account API
+  phrasing_intents:
+  - id: get-voiceapps-account
+    intent: List the voice apps in an account
+    question: Which interactive voice response apps are set up in my account?
+  - id: create-voiceapp-account
+    intent: Create a voice app
+    question: How do I create a new IVR app for my account?
+  - id: get-account-voiceappid
+    intent: Get a voice app
+    question: What are the settings of one specific voice app?
+  - id: update-account-voiceappid
+    intent: Update a voice app
+    question: How do I change the menu of an existing voice app?
+  - id: delete-account-voiceappid
+    intent: Delete a voice app
+    question: How do I permanently remove an IVR app?
+  - id: post-user
+    intent: Create a custom prompt
+    question: How do I add a custom welcome message to a voice app?
+  - id: get-user
+    intent: List prompts linked to a voice app
+    question: Which welcome and goodbye prompts are attached to a voice app?
+  - id: get-voiceapp-prompt-id
+    intent: Get a prompt by ID
+    question: What are the details of one specific prompt in a voice app?
+  phrasing_ops: 26
   slug: sonetel-account-api
 - baseURL: https://public-api.sonetel.com
   baseurl_source: contract
   description: The Ai Integration API from Sonetel — 4 operation(s) for ai integration.
   name: Sonetel Ai Integration API
+  phrasing_intents:
+  - id: get-ai-integration-customer_faq-faq_template
+    intent: Download the FAQ upload template
+    question: Where do I get the template to upload my FAQs?
+  - id: get-faq
+    intent: List uploaded FAQs
+    question: What FAQs have I uploaded to AI?
+  - id: post-faq
+    intent: Upload FAQs from a file
+    question: How do I upload my FAQs so AI suggests answers?
+  - id: delete-faq
+    intent: Delete all uploaded FAQs
+    question: How do I clear all my FAQs from AI?
+  - id: get-customer_faq-csv
+    intent: Download FAQs as CSV
+    question: Can I export my FAQs as a CSV?
+  - id: get-suggested-answers
+    intent: Get an AI suggested answer to a question
+    question: Can AI suggest an answer to a customer's question?
+  phrasing_ops: 6
   slug: sonetel-ai-integration-api
 - baseURL: https://public-api.sonetel.com
   baseurl_source: contract
   description: The Ai Service API from Sonetel — 8 operation(s) for ai service.
   name: Sonetel Ai Service API
+  phrasing_intents:
+  - id: post-ai-service-business-description
+    intent: Write or rewrite a business description
+    question: Can the AI write a business description from my website URL?
+  - id: post-ai-service-blog-title-list
+    intent: Generate blog titles from a business description
+    question: Can the AI generate blog titles from my business description?
+  - id: post-ai-service-blog
+    intent: Write a blog article
+    question: Can the AI write a full blog article from a title?
+  - id: post-ai-service-meeting-minutes
+    intent: Write meeting minutes from a recording
+    question: Can the AI turn a meeting recording into minutes?
+  - id: post-ai-service-vm-summary
+    intent: Summarize a voicemail
+    question: Can the AI summarize a voicemail audio file?
+  - id: post-ai-service-call-summary
+    intent: Summarize a phone call
+    question: Can the AI summarize a phone call?
+  - id: get-ai-service-status
+    intent: Check an AI service instance
+    question: Is my AI service instance running?
+  - id: get-ai-service
+    intent: List AI service instances
+    question: Which AI service instances do I have?
+  phrasing_ops: 8
   slug: sonetel-ai-service-api
 - baseURL: https://api.sonetel.com
   baseurl_source: contract
   description: The App View Settings API from Sonetel — 1 operation(s) for app view settings.
   name: Sonetel App View Settings API
+  phrasing_intents:
+  - id: get-app-view-settings
+    intent: Get app view settings
+    question: What app view settings are configured for my app?
+  phrasing_ops: 1
   slug: sonetel-app-view-settings-api
 - baseURL: https://public-api.sonetel.com
   baseurl_source: contract
   description: The Business API from Sonetel — 2 operation(s) for business.
   name: Sonetel Business API
+  phrasing_intents:
+  - id: get-business
+    intent: List business profiles
+    question: Which business profiles exist in my account?
+  - id: post-business
+    intent: Create a business profile
+    question: How do I add a new business profile to my account?
+  - id: put-business-id
+    intent: Update a business profile
+    question: How do I change the name of an existing business?
+  - id: get-ai-business-business-business-id
+    intent: Get a business profile
+    question: What are the details of one business profile?
+  - id: delete-business-id
+    intent: Delete a business profile
+    question: How do I delete a business profile from my account?
+  phrasing_ops: 5
   slug: sonetel-business-api
 - baseURL: https://public-api.sonetel.com
   baseurl_source: contract
   description: The Call Recording API from Sonetel — 4 operation(s) for call recording.
   name: Sonetel Call Recording API
+  phrasing_intents:
+  - id: get-recording-recordingId
+    intent: Get a call recording
+    question: How do I retrieve the audio file of a recorded call?
+  - id: delete-call-recording-recording-id
+    intent: Delete a call recording
+    question: Can I permanently delete a recorded call I don't need?
+  - id: get-call-recording
+    intent: List call recordings
+    question: Which call recordings exist in my account?
+  - id: delete-call-recording
+    intent: Delete many call recordings
+    question: Can I bulk delete call recordings?
+  - id: get-call-recording-recording-id-summarize
+    intent: Summarize a call recording
+    question: Can Sonetel AI summarize a call recording?
+  - id: get-call-recording-summarize
+    intent: Summarize many call recordings
+    question: Can I summarize all call recordings in my account at once?
+  phrasing_ops: 6
   slug: sonetel-call-recording-api
 - baseURL: https://public-api.sonetel.com
   baseurl_source: contract
   conformant_ops: 0
   description: The Country API from Sonetel — 1 operation(s) for country.
   name: Sonetel Country API
+  phrasing_intents:
+  - id: get-country
+    intent: List countries with phone number support
+    question: Which countries support mobile phone numbers?
+  phrasing_ops: 1
   slug: sonetel-country-api
 - baseURL: https://public-api.sonetel.com
   baseurl_source: contract
   description: The Filemgr API from Sonetel — 6 operation(s) for filemgr.
   name: Sonetel Filemgr API
+  phrasing_intents:
+  - id: post-filemgr-upload
+    intent: Upload a file under 10MB
+    question: How do I upload a small file, under 10MB, to the file manager?
+  - id: post-filemgr-upload-url
+    intent: Get URLs for large file uploads
+    question: How do I upload a file larger than 10MB?
+  - id: post-filemgr-upload-url-complete
+    intent: Complete a multi-part file upload
+    question: How do I finish a multi-part upload after uploading the parts?
+  - id: get-filemgr-file_id
+    intent: Download a file's content
+    question: How do I download the actual content of a file?
+  - id: delete-filemgr-file-file_id
+    intent: Delete a file
+    question: How do I delete a file from the file manager?
+  - id: get-filemgr-file-file_id-meta-data
+    intent: Get a file's metadata
+    question: What name, type and size does a file have?
+  - id: put-filemgr-file-file_id-meta-data
+    intent: Update a file's metadata
+    question: How do I change the description or visibility of an existing file?
+  - id: get-filemgr-file
+    intent: List files
+    question: Which files do I have stored in the file manager?
+  phrasing_ops: 8
   slug: sonetel-filemgr-api
 - baseURL: https://public-api.sonetel.com
   baseurl_source: contract
   conformant_ops: 0
   description: The Globaldata API from Sonetel — 3 operation(s) for globaldata.
   name: Sonetel Globaldata API
+  phrasing_intents:
+  - id: get-globaldata-timezone
+    intent: List timezones
+    question: Which timezone IDs can I set for a user's location?
+  - id: get-globaldata-voiceprompts
+    intent: List pre-recorded voices
+    question: Which pre-recorded voices are available for voice apps?
+  - id: get-globaldata-language
+    intent: List language codes
+    question: Which language codes can I set for my account?
+  phrasing_ops: 3
   slug: sonetel-globaldata-api
 - baseURL: https://public-api.sonetel.com
   baseurl_source: contract
   description: The Internal API from Sonetel — 2 operation(s) for internal.
   name: Sonetel Internal API
+  phrasing_intents:
+  - id: post-internal-filemgr-upload-url
+    intent: Create an upload URL for files
+    question: How do I get a URL to upload a file into the file manager?
+  - id: post-internal-filemgr-file
+    intent: Add a file to the file manager
+    question: How do I register a file stored in my own storage with the file manager?
+  phrasing_ops: 2
   slug: sonetel-internal-api
 - baseURL: https://public-api.sonetel.com
   baseurl_source: contract
   description: The Make Calls API from Sonetel — 1 operation(s) for make calls.
   name: Sonetel Make Calls API
+  phrasing_intents:
+  - id: post-make-calls-call-call-back
+    intent: Start a callback call between two numbers
+    question: How do I make a callback call between two phone numbers?
+  phrasing_ops: 1
   slug: sonetel-make-calls-api
 - baseURL: https://public-api.sonetel.com
   baseurl_source: contract
   description: The Numberstocksummary API from Sonetel — 2 operation(s) for numberstocksummary.
   name: Sonetel Numberstocksummary API
+  phrasing_intents:
+  - id: get-stock
+    intent: Count phone numbers available by country
+    question: How many phone numbers are still in stock for a country?
+  - id: get-numberstocksummary-country-availablephonenumber
+    intent: List available phone numbers for a country
+    question: Which phone numbers are available to buy in a country?
+  phrasing_ops: 2
   slug: sonetel-numberstocksummary-api
 - baseURL: https://api.sonetel.com/SonetelAuth/beta
   baseurl_source: declared
   description: The Oauth API from Sonetel — 1 operation(s) for oauth.
   name: Sonetel OAuth API
+  phrasing_intents:
+  - id: create-JWT-token
+    intent: Get an API access token
+    question: How do I get a bearer token to call the Sonetel API?
+  phrasing_ops: 1
   slug: sonetel-oauth-api
 - baseURL: https://public-api.sonetel.com
   baseurl_source: contract
   description: The Prompt API from Sonetel — 5 operation(s) for prompt.
   name: Sonetel Prompt API
+  phrasing_intents:
+  - id: upload-message
+    intent: Add a voice message to a prompt
+    question: How do I upload a voice recording to a prompt?
+  - id: get-prompt
+    intent: List prompts
+    question: Which prompts have I created?
+  - id: post-prompt
+    intent: Create a prompt
+    question: How do I create a prompt for an AI service?
+  - id: get-prompt-id
+    intent: Get a prompt
+    question: What text does a prompt contain?
+  - id: delete-prompt-prompt_id
+    intent: Delete a prompt and all its versions
+    question: How do I delete a prompt?
+  - id: put-prompt-prompt_id
+    intent: Update a prompt's description
+    question: Can I change the description of a prompt?
+  - id: get-prompt-prompt_id-version
+    intent: List a prompt's versions
+    question: What versions exist for a prompt?
+  - id: post-prompt-prompt_id-version
+    intent: Create a prompt version
+    question: How do I add a new version to a prompt?
+  phrasing_ops: 11
   slug: sonetel-prompt-api
 - baseURL: https://public-api.sonetel.com
   baseurl_source: contract
   description: The Textmgr API from Sonetel — 19 operation(s) for textmgr.
   name: Sonetel Textmgr API
+  phrasing_intents:
+  - id: get-textmgr-text
+    intent: List AI-generated texts
+    question: Which AI-generated texts exist for a user or business?
+  - id: post-textmgr-text
+    intent: Create an AI-generated text
+    question: How do I create a new text object for AI processing?
+  - id: delete-textmgr-text
+    intent: Delete many texts at once
+    question: Can I delete all texts of a type for an account in one call?
+  - id: get-textmgr-text-text-id
+    intent: Get an AI text by ID
+    question: How do I fetch a single AI-generated text by its ID?
+  - id: put-ai-textman-text-text-id
+    intent: Update a text's metadata
+    question: Can I change which user or business a text is associated with?
+  - id: delete-ai-textmgr-text-text-id
+    intent: Delete a text and all its versions
+    question: Does deleting a text also remove every version of it?
+  - id: post-textmgr-text-text-id-version
+    intent: Create a new version of a text
+    question: How do I add a new version to an existing text?
+  - id: put-textmgr-text-text-id-version-version-id
+    intent: Update a text version internally
+    question: Can an internal app update a text version's status or error?
+  phrasing_ops: 27
   slug: sonetel-textmgr-api
 - baseURL: https://public-api.sonetel.com
   baseurl_source: contract
   description: The Transcription API from Sonetel — 2 operation(s) for transcription.
   name: Sonetel Transcription API
+  phrasing_intents:
+  - id: transcribeFile
+    intent: Transcribe an audio or video file asynchronously
+    question: How do I send an audio file for transcription without waiting for the result?
+  - id: get-transcription-transcribe_async-req_id
+    intent: Check a transcription request's status
+    question: Has my asynchronous transcription finished yet?
+  phrasing_ops: 2
   slug: sonetel-transcription-api
 - baseURL: https://public-api.sonetel.com
   baseurl_source: contract
   description: The Tts API from Sonetel — 2 operation(s) for tts.
   name: Sonetel Tts API
+  phrasing_intents:
+  - id: post-prompt-convert
+    intent: Convert text to a voice message
+    question: How do I turn a welcome message into a voice clip for my IVR?
+  - id: get-tts-prompt-voice
+    intent: List available TTS voices
+    question: Which voices and languages can I use for text-to-speech?
+  phrasing_ops: 2
   slug: sonetel-tts-api
 - baseURL: https://public-api.sonetel.com
   baseurl_source: contract
   description: The Usage API from Sonetel — 2 operation(s) for usage.
   name: Sonetel Usage API
+  phrasing_intents:
+  - id: get-usagerecord
+    intent: Get usage records as JSON
+    question: How do I see my call usage charges for a period?
+  - id: get-usagerecord-download
+    intent: Download usage records as CSV
+    question: How do I download my usage records to a CSV file?
+  phrasing_ops: 2
   slug: sonetel-usage-api
 - baseURL: https://public-api.sonetel.com
   baseurl_source: contract
   description: The User API from Sonetel — 1 operation(s) for user.
   name: Sonetel User API
+  phrasing_intents:
+  - id: get-user-userid-ai-settings
+    intent: Get a user's data management settings
+    question: Which data categories are stored for a user's data management settings?
+  - id: put-user-userid-ai-settings
+    intent: Update a user's data management settings
+    question: Which data management settings of a user can I update?
+  phrasing_ops: 2
   slug: sonetel-user-api
 artifact_total: 55
 common:
@@ -453,7 +721,7 @@ plans:
 - name: Sonetel Price Estimates
   plan_count: 0
   slug: sonetel-price-estimates
-random_paper: 8
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Sonetel Rate Limits
@@ -491,7 +759,7 @@ scopes:
   summary_line: 2 scopes · password
 score:
   band: strong
-  composite: 60.8
+  composite: 60.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -506,9 +774,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.03
+    base: 59.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.77
+    uncapped: 60.51
   coverage:
     artifact_dirs: 42
     catalog_earned: 80.8
@@ -516,12 +784,12 @@ score:
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 83.0
     contract_governance: 35.6
     contract_quality: 69.4
-    developer_ergonomics: 56.5
+    developer_ergonomics: 55.2
     discoverability: 80.4
     operational_transparency: 19.0
   needs_work:
@@ -547,8 +815,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 30.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 0
 artifact_total: 1
 common:
@@ -77,7 +76,7 @@ overview: 'Marley Medical is profiled on the [APIs.io](https://apis.io/) network
 
 
   Marley Medical''s developer surface includes signup flow, support, and 3 more developer resources.'
-random_paper: 10
+random_paper: 14
 score:
   band: minimal
   composite: 4.1
@@ -108,15 +107,14 @@ score:
     discoverability: 48.2
     operational_transparency: 0.0
   previous_composite: 4.1
-  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

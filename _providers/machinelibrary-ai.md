@@ -43,11 +43,10 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 68.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -416,7 +415,7 @@ modified: '2026-10-06'
 name: Space Frontiers
 nav: Providers
 network: true
-overview: 'Space Frontiers publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Documents API, Payments API, Raw document downloads API, and 6 more. Tagged areas include Research, Scholarly Search, Full-Text Search, Retrieval, and RAG.
+overview: 'Space Frontiers publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Documents API, Payments API, Raw document downloads API, and 6 more. Tagged areas include Research, Scholarly Search, Full-Text Search, Retrieval, and RAG.
 
 
   The Space Frontiers catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -427,7 +426,7 @@ plans:
 - name: Space Frontiers Plans Pricing
   plan_count: 2
   slug: machinelibrary-ai-plans-pricing
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 5
   name: Space Frontiers Rate Limits
@@ -452,7 +451,7 @@ scopes:
   summary_line: 1 scope
 score:
   band: strong
-  composite: 66.2
+  composite: 64.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -467,11 +466,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.64
+    base: 61.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.2
+    uncapped: 64.05
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 39
     catalog_earned: 68.8
     catalog_earned_first_party: 8.0
     catalog_gap: 46.3
@@ -481,11 +480,11 @@ score:
   facets:
     access_clarity: 63.8
     contract_governance: 35.6
-    contract_quality: 81.5
+    contract_quality: 72.9
     developer_ergonomics: 59.5
     discoverability: 78.3
     operational_transparency: 50.0
-  previous_composite: 66.2
+  previous_composite: 64.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -502,8 +501,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

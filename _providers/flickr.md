@@ -11,19 +11,20 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.1
-  scored_at: '2026-11-28'
+  score: 29.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -458,7 +460,7 @@ apis:
     question: How do I get a user's NSID from their Flickr profile URL?
   phrasing_ops: 1
   slug: flickr-urls-api
-artifact_total: 307
+artifact_total: 312
 collections:
 - collection_type: postman
   name: Flickr Activity API
@@ -656,6 +658,85 @@ collections:
   name: Flickr API
   slug: open-flickr
 common:
+- group: agent
+  href: https://artifacts.apis.io/flickr/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/flickr/rules/flickr-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/flickr-rules.yml
+- group: design
+  href: https://artifacts.apis.io/flickr/rules/flickr-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/flickr-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/flickr/data-model/flickr-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/flickr-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/flickr/security/flickr-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/flickr-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/flickr/errors/flickr-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/flickr-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/flickr/conformance/flickr-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/flickr-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/flickr/overlays/flickr-activity-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/flickr-activity-api-phrasing-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/flickr/well-known/flickr-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/flickr-security.txt
+- group: auth
+  href: https://artifacts.apis.io/flickr/well-known/flickr-flickr-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/flickr-flickr-security.txt
+- group: agent
+  href: https://artifacts.apis.io/flickr/well-known/flickr-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/flickr-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/flickr/hosts/flickr-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/flickr-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/flickr/integrations/flickr-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/flickr-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/flickr/vendors/flickr-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/flickr-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/flickr/packages/flickr-packages.yml
+  title: ''
+  type: Packages
+  url: packages/flickr-packages.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://www.flickr.com/signin
 - group: other
   href: https://artifacts.apis.io/flickr/capabilities/flickr-capability-edges.yml
   title: ''
@@ -1033,6 +1114,9 @@ json_schemas:
 - name: ActivityList
   property_count: 4
   slug: flickr-activity-list
+- name: Album
+  property_count: 14
+  slug: flickr-album
 - name: BlogList
   property_count: 1
   slug: flickr-blog-list
@@ -1111,6 +1195,9 @@ json_schemas:
 - name: MethodList
   property_count: 1
   slug: flickr-method-list
+- name: MethodResponse
+  property_count: 0
+  slug: flickr-method-response
 - name: Note
   property_count: 7
   slug: flickr-note
@@ -1168,6 +1255,9 @@ json_schemas:
 - name: Stat
   property_count: 4
   slug: flickr-stat
+- name: SuccessResponse
+  property_count: 1
+  slug: flickr-success-response
 - name: TagClusterList
   property_count: 3
   slug: flickr-tag-cluster-list
@@ -1392,12 +1482,12 @@ overview: 'Flickr publishes 2 API contracts, indexed on the [APIs.io](https://ap
   The Flickr catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Flickr''s developer surface includes authentication, developer portal, getting-started guide, signup flow, pricing, engineering blog, changelog, and 27 more developer resources.'
+  Flickr''s developer surface includes authentication, developer portal, getting-started guide, signup flow, pricing, engineering blog, changelog, and 43 more developer resources.'
 plans:
 - name: Flickr Plans Pricing
   plan_count: 0
   slug: flickr-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 4
   name: Flickr Rate Limits
@@ -1433,7 +1523,7 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: developing
-  composite: 48.9
+  composite: 47.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1442,46 +1532,57 @@ score:
       mean: 15.1
       score: 40.2
       weight: 0.15
+    - against: base
+      contribution: -4.91
+      facet: open_source
+      score: 0.0
+      weight: 0.1
     - against: peer mean
       contribution: -0.71
       facet: upsert
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.82
+    base: 49.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.88
+    uncapped: 47.26
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 55.0
+    artifact_dirs: 44
+    catalog_earned: 64.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.0
+    catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 48.9
-    contract_governance: 27.3
-    contract_quality: 22.2
+    contract_governance: 31.8
+    contract_quality: 28.9
     developer_ergonomics: 75.0
-    discoverability: 57.1
+    discoverability: 67.9
     operational_transparency: 50.0
+  open_source:
+    applies: true
+    score: 0.0
   previous_composite: 48.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 32
       marker_coverage: 100.0
       total: 33
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -1500,6 +1601,12 @@ security:
   name: Flickr Vulnerability Disclosure
   slug: flickr-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
+skill_count: 2
+skills:
+- name: flickr-photos-licenses-assign
+  slug: flickr-photos-licenses-assign
+- name: flickr-photoset-management
+  slug: flickr-photoset-management
 slug: flickr
 solutions:
 - description: Free API key for personal/non-commercial apps; standard online sign-up.

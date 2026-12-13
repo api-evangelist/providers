@@ -12,13 +12,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.4
-  scored_at: '2026-11-28'
+  score: 6.6
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 4
 common:
@@ -145,6 +147,14 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/sipgate-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sipgate/sipgate-labs-api-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sipgate/agentiqworld
 coverage:
   checked: '2026-10-26'
   detail: Swagger UI page at https://api.sipgate.com/v2/doc returns HTML without a downloadable OpenAPI spec.
@@ -164,7 +174,7 @@ network: true
 overview: 'sipgate is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Telephony, Cloud, and Communications.
 
 
-  sipgate''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, and 16 more developer resources.'
+  sipgate''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, and 18 more developer resources.'
 plans:
 - name: sipgate Plans Pricing
   plan_count: 1
@@ -177,7 +187,7 @@ scopes:
   summary_line: 5 scopes
 score:
   band: thin
-  composite: 27.1
+  composite: 28.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -186,9 +196,9 @@ score:
       mean: 15.1
       score: 25.5
       weight: 0.15
-    base: 25.56
+    base: 26.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.12
+    uncapped: 28.12
   coverage:
     artifact_dirs: 16
     catalog_earned: 30.0
@@ -196,12 +206,12 @@ score:
     catalog_gap: 85.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 52.4
+    developer_ergonomics: 57.4
     discoverability: 46.4
     operational_transparency: 21.4
   previous_composite: 27.1
@@ -214,8 +224,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

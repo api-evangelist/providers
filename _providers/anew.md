@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: near-conformant
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: deployed
     delegated_identity: false
     dns_aid_index: true
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 55.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://anew.page
@@ -207,6 +209,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/anew-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.anew.page/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://anew.page/.well-known/agent-skills/index.json
 created: '2026-09-04'
 description: A stateless "page-in-a-URL" service that encodes a self-contained HTML document into a shareable, immutable URL (HTML → URL) and reads it back (URL → HTML). No account, no hosting; free, deterministic, and unauthenticated. Exposes a REST/HTTP API, a hosted MCP server, an A2A agent, and llms.txt.
 finops:
@@ -233,12 +243,12 @@ overview: 'anew publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The anew catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  anew''s developer surface includes documentation, API reference, getting-started guide, support, and 26 more developer resources.'
+  anew''s developer surface includes documentation, API reference, getting-started guide, support, and 28 more developer resources.'
 plans:
 - name: anew Plans Pricing
   plan_count: 0
   slug: anew-plans-pricing
-random_paper: 11
+random_paper: 7
 rate_limits:
 - limit_count: 1
   name: anew Rate Limits
@@ -258,7 +268,7 @@ rules:
   slug: anew-rules
 score:
   band: developing
-  composite: 52.4
+  composite: 52.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -273,9 +283,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.76
+    base: 50.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.35
+    uncapped: 52.03
   coverage:
     artifact_dirs: 36
     catalog_earned: 41.5
@@ -283,12 +293,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 29.8
     contract_governance: 31.8
     contract_quality: 59.0
-    developer_ergonomics: 69.0
+    developer_ergonomics: 67.4
     discoverability: 71.7
     operational_transparency: 40.5
   previous_composite: 52.4
@@ -307,8 +317,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

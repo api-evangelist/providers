@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 26.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Flash Props API provides player-props data and MCP services.
@@ -222,7 +224,7 @@ plans:
 - name: flashodds-live Plans Pricing
   plan_count: 4
   slug: flashodds-live-plans-pricing
-random_paper: 25
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -238,7 +240,7 @@ rules:
   slug: flashodds-live-rules
 score:
   band: strong
-  composite: 55.9
+  composite: 55.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -253,9 +255,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.04
+    base: 55.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.86
+    uncapped: 55.62
   coverage:
     artifact_dirs: 28
     catalog_earned: 77.8
@@ -263,15 +265,15 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -0.3
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
     contract_quality: 67.9
-    developer_ergonomics: 50.0
+    developer_ergonomics: 48.8
     discoverability: 83.9
     operational_transparency: 14.3
-  previous_composite: 54.6
+  previous_composite: 55.9
   provenance:
     conformance: derived
   regulatory:
@@ -280,8 +282,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

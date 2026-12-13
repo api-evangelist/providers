@@ -1,11 +1,12 @@
 ---
 access_model:
   confidence: low
-  label: Unknown
+  label: Paid
   onboarding: unknown
-  pricing: unknown
+  pricing: paid
   public: false
   source:
+  - plans
   - security
   trial: false
   try_now: false
@@ -17,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,10 +43,25 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
-artifact_total: 1
+artifact_total: 2
 common:
+- group: commercial
+  href: https://artifacts.apis.io/acquirecom-fka-microacquire/plans/acquirecom-fka-microacquire-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/acquirecom-fka-microacquire-plans-pricing.yml
+- group: other
+  href: https://artifacts.apis.io/acquirecom-fka-microacquire/hosts/acquirecom-fka-microacquire-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/acquirecom-fka-microacquire-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/acquirecom-fka-microacquire/vendors/acquirecom-fka-microacquire-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/acquirecom-fka-microacquire-vendors.yml
 - group: company
   title: ''
   type: Website
@@ -94,11 +112,6 @@ common:
   title: ''
   type: DomainSecurity
   url: security/acquirecom-fka-microacquire-domain-security.yml
-- group: agent
-  href: https://artifacts.apis.io/acquirecom-fka-microacquire/llms/acquirecom-fka-microacquire-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/acquirecom-fka-microacquire-llms.txt
 - group: commercial
   href: https://artifacts.apis.io/acquirecom-fka-microacquire/terms/acquirecom-fka-microacquire-terms-of-service.yml
   title: ''
@@ -124,6 +137,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/acquirecom-fka-microacquire-data-license.yml
+coverage:
+  checked: '2026-12-07'
+  detail: Documentation is served as a custom JavaScript site without a machine‑readable OpenAPI or other contract.
+  evidence:
+  - status: 200
+    url: https://help.acquire.com/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-17'
 description: Acquire.com (formerly MicroAcquire) is an online marketplace for buying and selling startups and online businesses. It connects vetted buyers with founders looking to sell, offering deal discovery, financial metrics, escrow and closing tooling, buyer memberships, and M&A education through the Acquire Academy. Founded by Andrew Gazdecki and backed by Bessemer Venture Partners, the platform operates as a self-serve acquisition marketplace (app.acquire.com) rather than a developer API provider. This profile tracks the company in the API Evangelist network; no public developer API, SDKs, or webhook surface is currently published.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/acquirecom-fka-microacquire.png
@@ -135,11 +156,15 @@ network: true
 overview: 'Acquire.com (fka MicroAcquire) is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Marketplace, Mergers and Acquisitions, Startups, and Business Brokerage.
 
 
-  Acquire.com (fka MicroAcquire)''s developer surface includes signup flow, pricing, documentation, support, engineering blog, and 13 more developer resources.'
-random_paper: 15
+  Acquire.com (fka MicroAcquire)''s developer surface includes signup flow, pricing, documentation, support, engineering blog, and 15 more developer resources.'
+plans:
+- name: Acquire.com (fka MicroAcquire) Plans Pricing
+  plan_count: 2
+  slug: acquirecom-fka-microacquire-plans-pricing
+random_paper: 1
 score:
   band: emerging
-  composite: 15.4
+  composite: 18.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -148,34 +173,35 @@ score:
       mean: 15.1
       score: 7.8
       weight: 0.15
-    base: 16.48
+    base: 19.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.39
+    uncapped: 18.73
   coverage:
-    artifact_dirs: 12
-    catalog_earned: 27.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 88.0
+    artifact_dirs: 18
+    catalog_earned: 35.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.3
   facets:
-    access_clarity: 40.4
+    access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 55.4
     operational_transparency: 0.0
   previous_composite: 15.4
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

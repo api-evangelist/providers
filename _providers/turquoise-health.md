@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.8
-  scored_at: '2026-11-28'
+  score: 55.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -62,6 +64,32 @@ apis:
   baseurl_source: declared
   description: The Consumer Pricing API from Turquoise Health — 15 operation(s) for consumer pricing.
   name: Turquoise Health Consumer Pricing API
+  phrasing_intents:
+  - id: v3_get_provider_types
+    intent: List provider types for pricing
+    question: What provider types can I filter pricing providers by?
+  - id: v3_list_providers
+    intent: Find providers with pricing
+    question: Which providers have a price estimate for a given package and payer?
+  - id: v3_get_provider
+    intent: Get a provider's details
+    question: What are the details of a single provider?
+  - id: v3_list_payers
+    intent: List payers with pricing
+    question: Which payers have price estimates for a given package?
+  - id: v3_get_payer
+    intent: Get a payer's details
+    question: What are the details of a single payer?
+  - id: v3_list_networks
+    intent: List payer networks with pricing
+    question: Which payer networks have price estimates for a given package?
+  - id: v3_get_network
+    intent: Look up a payer network
+    question: What are the details of a payer network?
+  - id: v3_list_packages
+    intent: Find service packages priced for a provider
+    question: Which service packages does Turquoise have price estimates for at a provider?
+  phrasing_ops: 15
   slug: turquoise-health-consumer-pricing-api
 artifact_total: 17
 common:
@@ -287,7 +315,7 @@ plans:
 - name: Turquoise Health Plans Pricing
   plan_count: 7
   slug: turquoise-health-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Turquoise Health Rate Limits
@@ -312,7 +340,7 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: strong
-  composite: 58.4
+  composite: 58.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -327,9 +355,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.74
+    base: 56.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.43
+    uncapped: 58.15
   coverage:
     artifact_dirs: 38
     catalog_earned: 64.5
@@ -337,12 +365,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 77.7
     contract_governance: 31.8
     contract_quality: 68.0
-    developer_ergonomics: 61.3
+    developer_ergonomics: 59.9
     discoverability: 75.0
     operational_transparency: 4.8
   previous_composite: 58.4
@@ -366,8 +394,8 @@ score:
     regime: Health
     regime_id: health
     score: 28.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

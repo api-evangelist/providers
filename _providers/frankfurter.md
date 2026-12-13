@@ -17,11 +17,12 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: deployed
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.7
-  scored_at: '2026-11-28'
+  score: 50.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -127,7 +129,13 @@ apis:
     question: What is the exchange rate from USD to EUR today?
   phrasing_ops: 1
   slug: frankfurter-rate-api
-artifact_total: 87
+- baseURL: https://api.frankfurter.dev/v1
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The current-rates API from Frankfurter — 1 operation(s) for current-rates.
+  name: Frankfurter Current Rates API
+  slug: frankfurter-current-rates-api
+artifact_total: 94
 collections:
 - collection_type: open
   name: Frankfurter Currencies API
@@ -154,6 +162,98 @@ collections:
   name: Frankfurter API
   slug: open-frankfurter-v2
 common:
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://frankfurter.dev/
+- group: design
+  href: https://artifacts.apis.io/frankfurter/rules/frankfurter-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/frankfurter-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/frankfurter/rules/frankfurter-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/frankfurter-rules.yml
+- group: design
+  href: https://artifacts.apis.io/frankfurter/rules/frankfurter-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/frankfurter-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/frankfurter/json-ld/frankfurter-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/frankfurter-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/frankfurter/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/frankfurter/data-model/frankfurter-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/frankfurter-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/frankfurter/errors/frankfurter-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/frankfurter-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/frankfurter/conformance/frankfurter-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/frankfurter-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/frankfurter/overlays/frankfurter-coverage-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/frankfurter-coverage-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/frankfurter/llms/frankfurter-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/frankfurter-llms.txt
+- group: build
+  href: https://artifacts.apis.io/frankfurter/mcp/frankfurter-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/frankfurter-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/frankfurter/mcp/frankfurter-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/frankfurter-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/frankfurter/well-known/frankfurter-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/frankfurter-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/frankfurter/hosts/frankfurter-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/frankfurter-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/frankfurter/integrations/frankfurter-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/frankfurter-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/frankfurter/vendors/frankfurter-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/frankfurter-vendors.yml
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://frankfurter.dev/playground/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.docker.com/accounts/organization/setup/orgs/
 - group: other
   href: https://artifacts.apis.io/frankfurter/capabilities/frankfurter-capability-edges.yml
   title: ''
@@ -324,6 +424,15 @@ integrations:
 - description: Community 'Show and Tell' for libraries and tools built on Frankfurter.
   name: GitHub Discussions
 json_schemas:
+- name: Coverage
+  property_count: 5
+  slug: frankfurter-coverage
+- name: CurrencyDetail
+  property_count: 6
+  slug: frankfurter-currency-detail
+- name: Rate
+  property_count: 5
+  slug: frankfurter-rate
 - name: amount
   property_count: 0
   slug: v1-amount
@@ -398,6 +507,10 @@ json_structures:
   property_count: 5
   slug: v2-rate-structure
 jsonld:
+- class_count: 5
+  name: Frankfurter Context
+  property_count: 24
+  slug: frankfurter-context
 - class_count: 3
   name: Frankfurter V1 Context
   property_count: 4
@@ -415,18 +528,18 @@ modified: '2026-05-29'
 name: Frankfurter
 nav: Providers
 network: true
-overview: 'Frankfurter publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Currencies API, Providers API, Rates API, and 3 more. Tagged areas include Foreign Exchange, Open Source, MIT, Self-Hosted, and Public APIs.
+overview: 'Frankfurter publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Currencies API, Providers API, Rates API, and 4 more. Tagged areas include Foreign Exchange, Open Source, MIT, Self-Hosted, and Public APIs.
 
 
-  The Frankfurter catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Frankfurter catalog on APIs.io includes 3 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Frankfurter''s developer surface includes documentation, tooling, and 20 more developer resources.'
+  Frankfurter''s developer surface includes API reference, sandbox, getting-started guide, documentation, tooling, and 36 more developer resources.'
 plans:
 - name: Frankfurter Plans Pricing
   plan_count: 2
   slug: frankfurter-plans-pricing
-random_paper: 24
+random_paper: 18
 rate_limits:
 - limit_count: 2
   name: Frankfurter Rate Limits
@@ -444,6 +557,18 @@ rules:
     warn: 4
   slug: frankfurter-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 92
+  extends:
+  - spectral:oas
+  name: Frankfurter API Rules
+  rule_count: 51
+  severity_counts:
+    error: 45
+    hint: 0
+    info: 5
+    warn: 1
+  slug: frankfurter-rules
+- authorship: generated
   effective_rule_count: 81
   extends:
   - spectral:oas
@@ -456,8 +581,8 @@ rules:
     warn: 20
   slug: frankfurter-spectral-rules
 score:
-  band: thin
-  composite: 34.0
+  band: developing
+  composite: 40.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -466,22 +591,27 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    base: 35.49
+    - against: base
+      contribution: -1.92
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 44.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.96
+    uncapped: 40.75
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 67.0
+    artifact_dirs: 31
+    catalog_earned: 70.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 48.0
+    catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.2
   facets:
     access_clarity: 4.3
-    contract_governance: 27.3
-    contract_quality: 71.6
-    developer_ergonomics: 14.3
+    contract_governance: 31.8
+    contract_quality: 79.1
+    developer_ergonomics: 45.8
     discoverability: 75.0
     operational_transparency: 23.8
   needs_work:
@@ -490,24 +620,29 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 34.0
+  open_source:
+    applies: true
+    score: 25.0
+  previous_composite: 34.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 14
+      marker_coverage: 85.7
+      total: 7
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -517,7 +652,11 @@ security:
 - kind: domain-security
   name: Frankfurter Domain Security
   slug: frankfurter-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · DMARC
+skill_count: 1
+skills:
+- name: get-rates
+  slug: get-rates
 slug: frankfurter
 solutions:
 - description: api.frankfurter.dev — no key, soft fair-use limits, ideal for prototypes and low-volume production.

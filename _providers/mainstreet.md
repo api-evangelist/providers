@@ -38,11 +38,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: The OpenID Connect / OAuth 2.0 authorization surface behind MainStreet sign-in, served from login.mainstreet.com on an Auth0 tenant. It publishes a complete OIDC Discovery 1.0 document and an RFC 8414
@@ -170,7 +169,7 @@ overview: 'MainStreet is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
 
   MainStreet''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, changelog, and 17 more developer resources.'
-random_paper: 18
+random_paper: 20
 scopes:
 - name: MainStreet Scopes
   scope_count: 14
@@ -218,8 +217,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

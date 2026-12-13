@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.8
-  scored_at: '2026-11-28'
+  score: 49.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -73,8 +75,13 @@ apis:
   description: OAuth 2.1 registered tier. Optional — anonymous access to /mcp is fully supported.
   name: Anahana OAuth API
   slug: anahana-com-oauth-api
-artifact_total: 16
+artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/anahana-com/capabilities/anahana-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/anahana-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/anahana-com/agentic-access/anahana-com-agentic-access.yml
   title: ''
@@ -220,6 +227,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/anahana-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://anahana.com/.well-known/agent-skills/index.json
 created: '2026-11-01'
 description: Anahana — Spiritual Wellness & Personal Growth. Explore angel numbers, astrology, tarot, zodiac, crystals, yoga, meditation, and more. Trusted resources for spiritual growth and holistic wellness. A place for wellbeing, movement, and meaning.
 image: https://www.anahana.com/images/discovery/river-still.fd59b390aa50f393007f4e9a2de7214820710813a116cb5bdab54f749a3df5e5.webp
@@ -253,8 +264,8 @@ overview: 'Anahana publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Anahana catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Anahana''s developer surface includes authentication, engineering blog, support, and 27 more developer resources.'
-random_paper: 10
+  Anahana''s developer surface includes authentication, engineering blog, support, and 29 more developer resources.'
+random_paper: 12
 rate_limits:
 - limit_count: 2
   name: Anahana Rate Limits
@@ -272,21 +283,16 @@ rules:
     info: 1
     warn: 0
   slug: anahana-com-rules
-scopes:
-- name: Anahana Scopes
-  scope_count: 0
-  slug: anahana-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 46.6
+  composite: 45.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -294,22 +300,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.55
+    base: 43.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.61
+    uncapped: 45.02
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 34
     catalog_earned: 67.0
     catalog_earned_first_party: 8.0
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 29.8
     contract_governance: 33.3
     contract_quality: 65.1
-    developer_ergonomics: 25.5
+    developer_ergonomics: 24.9
     discoverability: 85.0
     operational_transparency: 28.6
   needs_work:
@@ -334,13 +340,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/anahana-com/anahana-com-2026-12-08T192206.png
 security:
 - kind: authentication
   name: Anahana Authentication

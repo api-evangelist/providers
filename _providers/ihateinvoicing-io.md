@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: AI‑powered invoicing API for freelancers, described in the developer guide.
@@ -126,7 +128,7 @@ plans:
 - name: I Hate Invoicing Plans Pricing
   plan_count: 1
   slug: ihateinvoicing-io-plans-pricing
-random_paper: 8
+random_paper: 14
 score:
   band: emerging
   composite: 17.4
@@ -138,11 +140,11 @@ score:
       mean: 19.5
       score: 11.7
       weight: 0.15
-    base: 18.61
+    base: 18.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.44
+    uncapped: 17.4
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 38.0
     catalog_earned_first_party: 8.0
     catalog_gap: 77.0
@@ -153,7 +155,7 @@ score:
     access_clarity: 53.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 60.7
     operational_transparency: 0.0
   needs_work:
@@ -171,13 +173,14 @@ score:
     regime: Payments
     regime_id: payments
     score: 11.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/ihateinvoicing-io/ihateinvoicing-io-2026-12-08T215945.png
 security:
 - kind: domain-security
   name: I Hate Invoicing Domain Security

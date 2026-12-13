@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 41.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 82
   human_in_the_loop: 0
@@ -1186,6 +1188,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/liveramp-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/liveramp/logscale-mcp
 created: '2026-03-16'
 description: LiveRamp is a data collaboration platform that lets enterprises connect, control, and activate first-party customer data across the digital ecosystem without moving raw PII between parties. Its developer surface spans identity resolution (AbiliTec links and RampID), programmatic activation to more than 500 destination platforms, privacy-safe clean-room collaboration on the former Habu platform, data marketplace buying and selling, Safe Haven analytics job automation, cookieless authenticated addressability through ATS, and a Privacy API for data-subject requests. LiveRamp publishes downloadable OpenAPI specifications for the Activation, Clean Room and Privacy APIs, an RFC 9727 API catalog, and an llms.txt index across ten developer sub-sites; API credentials are issued as Service Accounts by a LiveRamp representative rather than through self-serve signup.
 finops:
@@ -1212,7 +1218,7 @@ overview: 'LiveRamp publishes 3 API contracts, indexed on the [APIs.io](https://
   The LiveRamp catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  LiveRamp''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 50 more developer resources.'
+  LiveRamp''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 51 more developer resources.'
 plans:
 - name: LiveRamp Plans Pricing
   plan_count: 3
@@ -1220,7 +1226,7 @@ plans:
 - name: LiveRamp Price Estimates
   plan_count: 0
   slug: liveramp-price-estimates
-random_paper: 6
+random_paper: 24
 rate_limits:
 - limit_count: 3
   name: LiveRamp Rate Limits
@@ -1245,7 +1251,7 @@ scopes:
   summary_line: 1 scope · clientCredentials/password
 score:
   band: exemplar
-  composite: 73.8
+  composite: 73.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1260,22 +1266,22 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 67.81
+    base: 67.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.83
+    uncapped: 73.55
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 66.5
     catalog_earned_first_party: 24.0
     catalog_gap: 48.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 57.0
-    developer_ergonomics: 64.9
+    contract_quality: 57.1
+    developer_ergonomics: 63.4
     discoverability: 78.3
     operational_transparency: 78.6
   jurisdiction:
@@ -1296,8 +1302,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 13.7
-      total: 51
+      marker_coverage: 16.7
+      total: 42
     mcp: first-party
     skills: derived
   regulatory:
@@ -1306,8 +1312,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

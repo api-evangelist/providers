@@ -37,6 +37,11 @@ apis:
   slug: citizenshipdescentchecker-com-mcp-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/citizenshipdescentchecker-com/capabilities/citizenshipdescentchecker-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/citizenshipdescentchecker-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/citizenshipdescentchecker-com/agentic-access/citizenshipdescentchecker-com-agentic-access.yml
   title: ''
@@ -176,8 +181,8 @@ overview: 'Citizenship Descent Checker publishes 1 API contract, indexed on the 
   The Citizenship Descent Checker catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Citizenship Descent Checker''s developer surface includes authentication and 24 more developer resources.'
-random_paper: 9
+  Citizenship Descent Checker''s developer surface includes authentication and 25 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 90

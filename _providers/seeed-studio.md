@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.7
-  scored_at: '2026-11-28'
+  score: 14.6
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: GraphQL endpoint providing data for Seeed Studio services.
@@ -96,6 +98,10 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/seeed-studio-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/seeed-studio/ai-skills
 created: '2026-10-13'
 description: Seeed Studio is a global IoT hardware enabler offering a wide range of open‑source hardware, development boards, sensors, and modules. Founded in 2010, it supports makers, startups, and enterprises with products like the Wio Terminal, Grove system, and reComputer series, plus a comprehensive wiki, community forums, and developer resources. The company emphasizes rapid prototyping, open‑source collaboration, and end‑to‑end solutions from hardware to cloud services.
 image: https://www.seeedstudio.com/_pub/images/seeedstudio.png
@@ -107,11 +113,11 @@ network: true
 overview: 'Seeed Studio is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, IoT, Hardware, Open Source, and Community.
 
 
-  Seeed Studio''s developer surface includes documentation, getting-started guide, support, engineering blog, and 7 more developer resources.'
-random_paper: 5
+  Seeed Studio''s developer surface includes documentation, getting-started guide, support, engineering blog, and 8 more developer resources.'
+random_paper: 23
 score:
   band: emerging
-  composite: 22.4
+  composite: 23.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -120,9 +126,9 @@ score:
       mean: 15.1
       score: 3.9
       weight: 0.15
-    base: 24.04
+    base: 25.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.36
+    uncapped: 23.48
   coverage:
     artifact_dirs: 12
     catalog_earned: 37.0
@@ -130,12 +136,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 34.1
-    developer_ergonomics: 28.6
+    developer_ergonomics: 34.2
     discoverability: 66.1
     operational_transparency: 4.8
   previous_composite: 22.4
@@ -147,8 +153,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 3.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

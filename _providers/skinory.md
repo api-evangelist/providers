@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,16 +33,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 26.0
-  scored_at: '2026-11-28'
+  score: 29.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -176,7 +178,7 @@ overview: 'Skinory (submitted as g2push) publishes 1 API contract, indexed on th
 
 
   Skinory (submitted as g2push)''s developer surface includes authentication, documentation, getting-started guide, and 18 more developer resources.'
-random_paper: 3
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -192,7 +194,7 @@ rules:
   slug: skinory-rules
 score:
   band: thin
-  composite: 37.2
+  composite: 37.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -201,9 +203,9 @@ score:
       mean: 15.1
       score: 26.5
       weight: 0.15
-    base: 35.53
+    base: 35.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.24
+    uncapped: 37.1
   coverage:
     artifact_dirs: 19
     catalog_earned: 36.5
@@ -211,12 +213,12 @@ score:
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 12.8
     contract_governance: 18.2
     contract_quality: 58.0
-    developer_ergonomics: 33.3
+    developer_ergonomics: 32.6
     discoverability: 83.9
     operational_transparency: 9.5
   previous_composite: 37.2
@@ -235,8 +237,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

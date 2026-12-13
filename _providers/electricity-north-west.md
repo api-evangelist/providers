@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-11-28'
+  score: 37.0
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - baseURL: https://electricitynorthwest.opendatasoft.com/api/explore/v2.1
@@ -52,12 +54,61 @@ apis:
   conformant_ops: 0
   description: API to enumerate datasets
   name: Electricity North West Catalog API
+  phrasing_intents:
+  - id: getDatasets
+    intent: List datasets in the catalog
+    question: Which datasets are available in the electricity catalog?
+  - id: listExportFormats
+    intent: List export formats
+    question: What export formats can I download the catalog in?
+  - id: exportDatasets
+    intent: Export the catalog in a format
+    question: Can I export the whole catalog as CSV or JSON?
+  - id: exportCatalogCSV
+    intent: Export the catalog as CSV
+    question: How do I download the catalog as a CSV file?
+  - id: exportCatalogDCAT
+    intent: Export the catalog as DCAT RDF/XML
+    question: Can I export the catalog as a DCAT description in RDF/XML?
+  - id: getDatasetsFacets
+    intent: List facet values for catalog datasets
+    question: What values can I filter the catalog datasets by?
+  - id: getDataset
+    intent: Get information about one dataset
+    question: What endpoints does a specific dataset expose?
+  phrasing_ops: 7
   slug: electricity-north-west-catalog-api
 - baseURL: https://electricitynorthwest.opendatasoft.com/api/explore/v2.1
   baseurl_source: declared
   conformant_ops: 1
   description: API to work on records
   name: Electricity North West Dataset API
+  phrasing_intents:
+  - id: getRecords
+    intent: Query a dataset's records
+    question: How do I filter a large dataset's records by a condition?
+  - id: listDatasetExportFormats
+    intent: List export formats for a dataset
+    question: Which file formats can I export a dataset as?
+  - id: exportRecords
+    intent: Export a dataset in a given format
+    question: How do I download a dataset as CSV or Excel?
+  - id: exportRecordsCSV
+    intent: Export a dataset as CSV
+    question: How do I export a dataset as a comma-separated CSV file?
+  - id: exportRecordsParquet
+    intent: Export a dataset as Parquet
+    question: How do I export a dataset in the Parquet columnar format?
+  - id: exportRecordsGPX
+    intent: Export a dataset as GPX
+    question: How do I export a dataset of GPS tracks as GPX?
+  - id: getRecordsFacets
+    intent: List facet values for a dataset
+    question: What values exist for a field in a dataset, for filtering?
+  - id: getDatasetAttachments
+    intent: List a dataset's attachments
+    question: What attachments are available for a dataset?
+  phrasing_ops: 9
   slug: electricity-north-west-dataset-api
 artifact_total: 19
 collections:
@@ -317,7 +368,7 @@ overview: 'Electricity North West publishes 2 API contracts indexed on the [APIs
 
 
   Electricity North West''s developer surface includes developer portal, documentation, API reference, getting-started guide, sandbox, developer console, signup flow, and 40 more developer resources.'
-random_paper: 19
+random_paper: 13
 rate_limits:
 - limit_count: 3
   name: Electricity North West Rate Limits
@@ -342,7 +393,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 62.3
+  composite: 62.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -351,9 +402,9 @@ score:
       mean: 13.2
       score: 45.9
       weight: 0.15
-    base: 57.44
+    base: 57.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.34
+    uncapped: 61.98
   coverage:
     artifact_dirs: 32
     catalog_earned: 53.5
@@ -361,12 +412,12 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 66.7
-    developer_ergonomics: 77.5
+    developer_ergonomics: 75.7
     discoverability: 73.2
     operational_transparency: 78.6
   jurisdiction:
@@ -393,8 +444,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 45.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

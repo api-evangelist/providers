@@ -13,13 +13,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.8
-  scored_at: '2026-11-28'
+  score: 37.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 66
   human_in_the_loop: 1
@@ -57,167 +59,449 @@ apis:
   baseurl_source: declared
   description: The Container.Audio API from FriendliAI — 2 operation(s) for container.audio.
   name: FriendliAI Container.Audio API
+  phrasing_intents:
+  - id: containerAudioTranscriptions
+    intent: Transcribe an audio file to text
+    question: How do I turn a recorded voice file into text?
+  - id: containerAudioTranscriptionsStream
+    intent: Stream an audio transcription
+    question: Can I get transcription output as a stream of chunks?
+  phrasing_ops: 2
   slug: friendliai-container-audio-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Container.Chat API from FriendliAI — 2 operation(s) for container.chat.
   name: FriendliAI Container.Chat API
+  phrasing_intents:
+  - id: containerChatComplete
+    intent: Send a chat message and get a full response
+    question: How do I send a chat message and get the model's full answer back?
+  - id: containerChatStream
+    intent: Stream chat responses token by token
+    question: Can I stream a chat response so I see tokens as they come out?
+  phrasing_ops: 2
   slug: friendliai-container-chat-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Container.Classification API from FriendliAI — 1 operation(s) for container.classification.
   name: FriendliAI Container.Classification API
+  phrasing_intents:
+  - id: containerTextClassification
+    intent: Classify text into categories
+    question: How do I classify a piece of text into categories with probabilities?
+  phrasing_ops: 1
   slug: friendliai-container-classification-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Container.Completions API from FriendliAI — 2 operation(s) for container.completions.
   name: FriendliAI Container.Completions API
+  phrasing_intents:
+  - id: containerCompletionsComplete
+    intent: Generate a text completion
+    question: How do I get a model to finish a prompt I give it in a container deployment?
+  - id: containerCompletionsStream
+    intent: Stream a prompt completion
+    question: Can I stream a model's completion token by token?
+  phrasing_ops: 2
   slug: friendliai-container-completions-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Container.Image API from FriendliAI — 2 operation(s) for container.image.
   name: FriendliAI Container.Image API
+  phrasing_intents:
+  - id: containerImagesGenerate
+    intent: Generate an image from a text prompt
+    question: How do I generate an image from a text description?
+  - id: containerImagesEdit
+    intent: Edit an image with a text prompt
+    question: How do I change part of an existing image with a text prompt?
+  phrasing_ops: 2
   slug: friendliai-container-image-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Container.Messages API from FriendliAI — 2 operation(s) for container.messages.
   name: FriendliAI Container.Messages API
+  phrasing_intents:
+  - id: containerMessages
+    intent: Generate a model response from a conversation
+    question: How do I get a model to answer a chat conversation?
+  - id: containerMessagesStream
+    intent: Stream a model response from a conversation
+    question: Can I stream a model's chat response as it generates?
+  phrasing_ops: 2
   slug: friendliai-container-messages-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Container.Responses API from FriendliAI — 2 operation(s) for container.responses.
   name: FriendliAI Container.Responses API
+  phrasing_intents:
+  - id: containerResponses
+    intent: Generate a model response from text or image input
+    question: How do I get a model to answer a question from text or an image?
+  - id: containerResponsesStream
+    intent: Stream a model response from text or image input
+    question: Can I stream a model's answer as it generates it?
+  phrasing_ops: 2
   slug: friendliai-container-responses-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Container.Token API from FriendliAI — 2 operation(s) for container.token.
   name: FriendliAI Container.Token API
+  phrasing_intents:
+  - id: containerTokenization
+    intent: Convert text into token IDs
+    question: How do I turn a prompt into token IDs for a model?
+  - id: containerDetokenization
+    intent: Convert token IDs back to text
+    question: How do I turn a list of token IDs back into text?
+  phrasing_ops: 2
   slug: friendliai-container-token-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Cost API from FriendliAI — 1 operation(s) for cost.
   name: FriendliAI Cost API
+  phrasing_intents:
+  - id: getCost
+    intent: Get team cost details over time
+    question: How much has my team spent on Friendli over the last month?
+  phrasing_ops: 1
   slug: friendliai-cost-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Dataset API from FriendliAI — 8 operation(s) for dataset.
   name: FriendliAI Dataset API
+  phrasing_intents:
+  - id: create_dataset
+    intent: Create a dataset
+    question: How do I create a new dataset for my project?
+  - id: list_datasets
+    intent: List datasets in a project
+    question: Which datasets exist in my project?
+  - id: get_dataset
+    intent: Get a dataset's information
+    question: What are the details of a specific dataset?
+  - id: delete_dataset
+    intent: Delete a dataset
+    question: How do I delete a dataset I no longer need?
+  - id: create_version
+    intent: Create a dataset version from the split
+    question: How do I version the current state of my dataset split?
+  - id: list_versions
+    intent: List versions of a dataset
+    question: What versions exist for a dataset?
+  - id: get_version
+    intent: Get a dataset version
+    question: What does a specific dataset version contain?
+  - id: delete_version
+    intent: Delete a dataset version
+    question: How do I delete an old dataset version?
+  phrasing_ops: 16
   slug: friendliai-dataset-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Dedicated.Audio API from FriendliAI — 2 operation(s) for dedicated.audio.
   name: FriendliAI Dedicated.Audio API
+  phrasing_intents:
+  - id: dedicatedAudioTranscriptions
+    intent: Transcribe an audio file to text
+    question: How do I turn a recording into text with Friendli?
+  - id: dedicatedAudioTranscriptionsStream
+    intent: Stream an audio transcription
+    question: Can I get transcription results as the audio is processed?
+  phrasing_ops: 2
   slug: friendliai-dedicated-audio-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Dedicated.Chat API from FriendliAI — 2 operation(s) for dedicated.chat.
   name: FriendliAI Dedicated.Chat API
+  phrasing_intents:
+  - id: dedicatedChatComplete
+    intent: Send a chat completion request to a dedicated endpoint
+    question: How do I send a chat completion to a dedicated endpoint instead of the shared one?
+  - id: dedicatedChatStream
+    intent: Stream a chat completion from a dedicated endpoint
+    question: Can I stream a chat completion from a dedicated endpoint?
+  phrasing_ops: 2
   slug: friendliai-dedicated-chat-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Dedicated.ChatRender API from FriendliAI — 1 operation(s) for dedicated.chatrender.
   name: FriendliAI Dedicated.ChatRender API
+  phrasing_intents:
+  - id: dedicatedChatRender
+    intent: Render chat messages into prompt text
+    question: How do I turn a chat history into the prompt text a model receives?
+  phrasing_ops: 1
   slug: friendliai-dedicated-chatrender-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Dedicated.Classification API from FriendliAI — 1 operation(s) for dedicated.classification.
   name: FriendliAI Dedicated.Classification API
+  phrasing_intents:
+  - id: dedicatedTextClassification
+    intent: Classify text into categories
+    question: How do I classify a piece of text into categories with probabilities?
+  phrasing_ops: 1
   slug: friendliai-dedicated-classification-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Dedicated.Completions API from FriendliAI — 2 operation(s) for dedicated.completions.
   name: FriendliAI Dedicated.Completions API
+  phrasing_intents:
+  - id: dedicatedCompletionsComplete
+    intent: Generate a text completion from a prompt
+    question: How do I get a text completion from a prompt on a dedicated endpoint?
+  - id: dedicatedCompletionsStream
+    intent: Stream a text completion from a prompt
+    question: Can I stream a completion back as it's generated?
+  phrasing_ops: 2
   slug: friendliai-dedicated-completions-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Dedicated.Embeddings API from FriendliAI — 1 operation(s) for dedicated.embeddings.
   name: FriendliAI Dedicated.Embeddings API
+  phrasing_intents:
+  - id: dedicatedEmbeddings
+    intent: Generate embedding vectors for text
+    question: How do I turn a prompt into a vector embedding?
+  phrasing_ops: 1
   slug: friendliai-dedicated-embeddings-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Dedicated.Endpoint API from FriendliAI — 9 operation(s) for dedicated.endpoint.
   name: FriendliAI Dedicated.Endpoint API
+  phrasing_intents:
+  - id: dedicatedEndpointWandbArtifactCreate
+    intent: Create an endpoint from a W&B artifact
+    question: How do I spin up a dedicated endpoint from a Weights & Biases artifact?
+  - id: dedicatedCreateEndpoint
+    intent: Create a dedicated endpoint from a model repo
+    question: How do I create a dedicated endpoint for a model hosted on Hugging Face?
+  - id: dedicatedListEndpoints
+    intent: List dedicated endpoints
+    question: Which dedicated endpoints do I have running?
+  - id: dedicatedGetEndpoint
+    intent: Get a dedicated endpoint's spec
+    question: What instance type and model does a dedicated endpoint use?
+  - id: dedicatedUpdateEndpoint
+    intent: Update a dedicated endpoint's spec
+    question: How do I change the model a dedicated endpoint runs?
+  - id: dedicatedDeleteEndpoint
+    intent: Delete a dedicated endpoint
+    question: How do I delete a dedicated endpoint I no longer need?
+  - id: dedicatedGetEndpointVersionHistory
+    intent: Get an endpoint's version history
+    question: Which model versions has a dedicated endpoint served?
+  - id: dedicatedGetEndpointStatus
+    intent: Get an endpoint's status
+    question: Is my dedicated endpoint running or sleeping?
+  phrasing_ops: 12
   slug: friendliai-dedicated-endpoint-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Dedicated.Image API from FriendliAI — 2 operation(s) for dedicated.image.
   name: FriendliAI Dedicated.Image API
+  phrasing_intents:
+  - id: dedicatedImagesGenerate
+    intent: Generate an image from a text prompt
+    question: How do I generate a picture from a text description?
+  - id: dedicatedImagesEdit
+    intent: Edit an image with a text prompt
+    question: How do I edit an existing image by describing what I want changed?
+  phrasing_ops: 2
   slug: friendliai-dedicated-image-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Dedicated.Messages API from FriendliAI — 2 operation(s) for dedicated.messages.
   name: FriendliAI Dedicated.Messages API
+  phrasing_intents:
+  - id: dedicatedMessages
+    intent: Generate a model response from a conversation
+    question: How do I get a model to answer a chat conversation through the dedicated endpoint?
+  - id: dedicatedMessagesStream
+    intent: Stream a model response from a conversation
+    question: Can I stream a model's chat response so my app shows it word by word?
+  phrasing_ops: 2
   slug: friendliai-dedicated-messages-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Dedicated.Responses API from FriendliAI — 2 operation(s) for dedicated.responses.
   name: FriendliAI Dedicated.Responses API
+  phrasing_intents:
+  - id: dedicatedResponses
+    intent: Generate a model response from text or image input
+    question: How do I get a model to answer a question from text or an image?
+  - id: dedicatedResponsesStream
+    intent: Stream a model response from text or image input
+    question: Can I stream a model's answer token by token?
+  phrasing_ops: 2
   slug: friendliai-dedicated-responses-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Dedicated.Token API from FriendliAI — 2 operation(s) for dedicated.token.
   name: FriendliAI Dedicated.Token API
+  phrasing_intents:
+  - id: dedicatedTokenization
+    intent: Convert text to token IDs
+    question: How do I turn a prompt into token IDs for a model?
+  - id: dedicatedDetokenization
+    intent: Convert token IDs back to text
+    question: How do I turn a list of token IDs back into text?
+  phrasing_ops: 2
   slug: friendliai-dedicated-token-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The File API from FriendliAI — 3 operation(s) for file.
   name: FriendliAI File API
+  phrasing_intents:
+  - id: init_upload
+    intent: Start a file upload
+    question: How do I start uploading a file to Friendli?
+  - id: complete_upload
+    intent: Mark a file upload as complete
+    question: How do I finish an upload once the file is uploaded?
+  - id: get_info
+    intent: Get a file's upload info
+    question: Has my file finished uploading yet?
+  - id: get_download_url
+    intent: Get a download URL for a file
+    question: Where do I download a file from after it's uploaded?
+  phrasing_ops: 4
   slug: friendliai-file-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Serverless.Audio API from FriendliAI — 2 operation(s) for serverless.audio.
   name: FriendliAI Serverless.Audio API
+  phrasing_intents:
+  - id: serverlessAudioTranscriptions
+    intent: Transcribe an audio file to text
+    question: How do I turn a voice recording into text?
+  - id: serverlessAudioTranscriptionsStream
+    intent: Stream a transcription of audio
+    question: Can I stream a transcription as the audio plays?
+  phrasing_ops: 2
   slug: friendliai-serverless-audio-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Serverless.Chat API from FriendliAI — 2 operation(s) for serverless.chat.
   name: FriendliAI Serverless.Chat API
+  phrasing_intents:
+  - id: serverlessChatComplete
+    intent: Generate a chat completion
+    question: How do I get a model to reply to a conversation?
+  - id: serverlessChatStream
+    intent: Stream a chat completion
+    question: How do I stream chat tokens as they are generated?
+  phrasing_ops: 2
   slug: friendliai-serverless-chat-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Serverless.ChatRender API from FriendliAI — 1 operation(s) for serverless.chatrender.
   name: FriendliAI Serverless.ChatRender API
+  phrasing_intents:
+  - id: serverlessChatRender
+    intent: Render chat messages into a model prompt
+    question: How do I turn a chat history into the prompt a model will see?
+  phrasing_ops: 1
   slug: friendliai-serverless-chatrender-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Serverless.Completions API from FriendliAI — 2 operation(s) for serverless.completions.
   name: FriendliAI Serverless.Completions API
+  phrasing_intents:
+  - id: serverlessCompletionsComplete
+    intent: Generate a text completion from a prompt
+    question: How do I get a model to finish a prompt I give it?
+  - id: serverlessCompletionsStream
+    intent: Stream a text completion
+    question: Can I stream the model's completion token by token?
+  phrasing_ops: 2
   slug: friendliai-serverless-completions-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Serverless.Knowledge API from FriendliAI — 1 operation(s) for serverless.knowledge.
   name: FriendliAI Serverless.Knowledge API
+  phrasing_intents:
+  - id: serverlessKnowledgeRetrieve
+    intent: Retrieve knowledge base documents by similarity
+    question: How do I find documents in a knowledge base that are similar to a query?
+  phrasing_ops: 1
   slug: friendliai-serverless-knowledge-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Serverless.Messages API from FriendliAI — 2 operation(s) for serverless.messages.
   name: FriendliAI Serverless.Messages API
+  phrasing_intents:
+  - id: serverlessMessages
+    intent: Generate a model response from a conversation
+    question: How do I get a model to answer a chat conversation through the serverless Messages API?
+  - id: serverlessMessagesStream
+    intent: Stream a model response from a conversation
+    question: Can I stream a model's answer as it generates tokens?
+  phrasing_ops: 2
   slug: friendliai-serverless-messages-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   conformant_ops: 1
   description: The Serverless.Model API from FriendliAI — 2 operation(s) for serverless.model.
   name: FriendliAI Serverless.Model API
+  phrasing_intents:
+  - id: serverlessModelList
+    intent: List serverless models
+    question: Which serverless models can I call?
+  - id: serverlessOpenrouterModelList
+    intent: List models for OpenRouter
+    question: Which models does OpenRouter support through serverless?
+  phrasing_ops: 2
   slug: friendliai-serverless-model-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Serverless.Responses API from FriendliAI — 2 operation(s) for serverless.responses.
   name: FriendliAI Serverless.Responses API
+  phrasing_intents:
+  - id: serverlessResponses
+    intent: Generate a model response from text or image input
+    question: How do I get a model to answer a question or describe an image?
+  - id: serverlessResponsesStream
+    intent: Stream a model response to text or image input
+    question: Can I stream a model's answer token by token?
+  phrasing_ops: 2
   slug: friendliai-serverless-responses-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Serverless.Token API from FriendliAI — 2 operation(s) for serverless.token.
   name: FriendliAI Serverless.Token API
+  phrasing_intents:
+  - id: serverlessTokenization
+    intent: Convert text to token IDs
+    question: How do I turn a prompt into token IDs for a model?
+  - id: serverlessDetokenization
+    intent: Convert token IDs back to text
+    question: How do I turn a list of token IDs back into text?
+  phrasing_ops: 2
   slug: friendliai-serverless-token-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Serverless.ToolAssistedChat API from FriendliAI — 2 operation(s) for serverless.toolassistedchat.
   name: FriendliAI Serverless.ToolAssistedChat API
+  phrasing_intents:
+  - id: serverlessToolAssistedChatComplete
+    intent: Chat with a model that can call tools
+    question: How do I send a chat message to a model that can call tools?
+  - id: serverlessToolAssistedChatStream
+    intent: Stream a tool-assisted chat response
+    question: Can I stream a chat response from a model that calls tools?
+  phrasing_ops: 2
   slug: friendliai-serverless-toolassistedchat-api
 - baseURL: https://api.friendli.ai
   baseurl_source: declared
   description: The Usage API from FriendliAI — 1 operation(s) for usage.
   name: FriendliAI Usage API
+  phrasing_intents:
+  - id: getUsage
+    intent: Get team usage over time
+    question: How much has my team used Friendli over the last month?
+  phrasing_ops: 1
   slug: friendliai-usage-api
 arazzos:
 - description: Discover a serverless model then generate a chat completion.
@@ -563,7 +847,7 @@ plans:
 - name: FriendliAI Plans Pricing
   plan_count: 15
   slug: friendliai-plans-pricing
-random_paper: 7
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: FriendliAI Rate Limits
@@ -583,7 +867,7 @@ rules:
   slug: friendliai-rules
 score:
   band: strong
-  composite: 60.0
+  composite: 61.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -598,9 +882,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.79
+    base: 61.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.99
+    uncapped: 61.06
   coverage:
     artifact_dirs: 43
     catalog_earned: 56.5
@@ -608,12 +892,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 76.6
     contract_governance: 18.2
-    contract_quality: 64.9
-    developer_ergonomics: 70.8
+    contract_quality: 68.6
+    developer_ergonomics: 71.5
     discoverability: 73.2
     operational_transparency: 42.9
   previous_composite: 60.0
@@ -621,7 +905,7 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 33
@@ -633,8 +917,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

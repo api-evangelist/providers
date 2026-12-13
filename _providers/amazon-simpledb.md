@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -60,6 +62,32 @@ apis:
   baseurl_source: declared
   description: The Amazon SimpleDB API from Amazon SimpleDB — 10 operation(s) for amazon simpledb.
   name: Amazon SimpleDB Amazon SimpleDB API
+  phrasing_intents:
+  - id: GET_BatchDeleteAttributes
+    intent: Delete attributes from items over URL
+    question: Can I delete several attributes from items by specifying them in a query string?
+  - id: POST_BatchDeleteAttributes
+    intent: Delete attributes from items in a POST body
+    question: Can I send a POST body to delete attributes from many items in one call?
+  - id: GET_BatchPutAttributes
+    intent: Write attributes to items over URL
+    question: Can I write a batch of attributes to items by listing them in a query string?
+  - id: POST_BatchPutAttributes
+    intent: Write attributes to items in a POST body
+    question: Can I store new attributes on several items in a single POST body?
+  - id: GET_CreateDomain
+    intent: Create a SimpleDB domain
+    question: How do I create a new SimpleDB domain?
+  - id: POST_CreateDomain
+    intent: Create a SimpleDB domain
+    question: What do I need to do to add a new domain in SimpleDB via a POST body?
+  - id: GET_DeleteAttributes
+    intent: Delete attributes from an item
+    question: How do I delete an attribute from an item?
+  - id: POST_DeleteAttributes
+    intent: Delete attributes from an item
+    question: How do I remove attributes from a single item in a domain?
+  phrasing_ops: 20
   slug: amazon-simpledb-amazon-simpledb-api
 artifact_total: 154
 collections:
@@ -737,7 +765,7 @@ plans:
 - name: Amazon SimpleDB Plans Pricing
   plan_count: 4
   slug: amazon-simpledb-plans-pricing
-random_paper: 5
+random_paper: 27
 rate_limits:
 - limit_count: 10
   name: Amazon SimpleDB Rate Limits
@@ -780,7 +808,7 @@ rules:
   slug: amazon-simpledb-spectral-rules
 score:
   band: exemplar
-  composite: 71.0
+  composite: 72.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -795,22 +823,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 68.68
+    base: 69.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.01
+    uncapped: 72.13
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 40
     catalog_earned: 93.0
     catalog_earned_first_party: 24.0
     catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
     contract_quality: 71.5
-    developer_ergonomics: 61.4
+    developer_ergonomics: 67.0
     discoverability: 85.7
     operational_transparency: 57.1
   previous_composite: 71.0
@@ -829,8 +857,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

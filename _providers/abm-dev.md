@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-28'
+  score: 27.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 3
@@ -55,50 +57,232 @@ apis:
   baseurl_source: declared
   description: Orchestrate multi-step outreach campaigns that combine people-finding, enrichment, and CRM writeback
   name: abm-dev Campaigns API
+  phrasing_intents:
+  - id: previewCampaign
+    intent: Preview a campaign before launching
+    question: How many credits will a campaign cost before I launch it?
+  - id: confirmCampaign
+    intent: Confirm and start a campaign
+    question: How do I start a campaign once I've previewed it?
+  - id: listCampaigns
+    intent: List campaigns
+    question: Which campaigns has my organization run?
+  - id: getCampaign
+    intent: Get a campaign's status and progress
+    question: How far along is a particular campaign?
+  - id: cancelCampaign
+    intent: Cancel a running campaign
+    question: Can I stop a campaign that is still running?
+  - id: streamCampaign
+    intent: Stream a campaign's progress in real time
+    question: Can I watch a campaign's progress as it runs?
+  - id: getCampaignResults
+    intent: Get the candidates a campaign found
+    question: Which people did my campaign find?
+  - id: approveCampaignCandidates
+    intent: Approve candidates for enrichment and CRM writeback
+    question: How do I approve the people a campaign found?
+  phrasing_ops: 9
   slug: abm-dev-campaigns-api
 - baseURL: https://api.abm.dev
   baseurl_source: declared
   description: CRM integration configuration and field mappings
   name: abm-dev CRM API
+  phrasing_intents:
+  - id: listCrmIntegrations
+    intent: List CRM integrations
+    question: Which CRMs are connected to my account?
+  - id: createCrmIntegration
+    intent: Connect a CRM integration
+    question: How do I connect my HubSpot or Salesforce account?
+  - id: getCrmIntegration
+    intent: Get a CRM integration
+    question: What API key is stored for a given CRM integration?
+  - id: deleteCrmIntegration
+    intent: Disconnect a CRM integration
+    question: How do I disconnect a CRM I no longer use?
+  - id: testCrmIntegration
+    intent: Test CRM integration credentials
+    question: Can I check that my HubSpot API key is valid before saving?
+  - id: getCrmPlatformHealth
+    intent: Check a CRM platform's health
+    question: Is the Salesforce platform currently reachable?
+  - id: getCrmFieldMappings
+    intent: Get field mappings for a CRM platform
+    question: Which ABM fields map to which fields in Salesforce?
+  phrasing_ops: 7
   slug: abm-dev-crm-api
 - baseURL: https://api.abm.dev
   baseurl_source: declared
   description: Core enrichment operations - enrich persons and companies with data from multiple sources
   name: abm-dev Enrichment API
+  phrasing_intents:
+  - id: createEnrichment
+    intent: Submit an enrichment request
+    question: How do I enrich a person or company with a new enrichment request?
+  - id: listEnrichments
+    intent: List enrichment requests
+    question: Which enrichment requests have I submitted?
+  - id: getEnrichmentStats
+    intent: Get enrichment usage statistics
+    question: How many enrichment requests have I used?
+  - id: getEnrichment
+    intent: Get an enrichment request
+    question: What is the current state of one enrichment request?
+  - id: cancelEnrichment
+    intent: Cancel an enrichment request
+    question: How do I cancel an enrichment request I no longer need?
+  - id: streamEnrichment
+    intent: Stream progress of an enrichment request
+    question: Can I watch an enrichment request progress in real time?
+  - id: approveEnrichment
+    intent: Approve an enrichment and write it back to CRM
+    question: How do I approve an enrichment so it gets pushed to the CRM?
+  - id: getEnrichmentSources
+    intent: See where an enrichment's data came from
+    question: Which sources did each field in an enrichment come from?
+  phrasing_ops: 22
   slug: abm-dev-enrichment-api
 - baseURL: https://api.abm.dev
   baseurl_source: declared
   description: Global enrichment settings — source priority, auto-approval, writeback behavior
   name: abm-dev Enrichment Config API
+  phrasing_intents:
+  - id: getEnrichmentConfig
+    intent: Get the organization's enrichment settings
+    question: Which enrichment sources does my organization rank highest?
+  - id: updateEnrichmentConfig
+    intent: Change the organization's enrichment settings
+    question: How do I change which enrichment sources are prioritized?
+  - id: resetEnrichmentConfig
+    intent: Reset enrichment settings to defaults
+    question: How do I restore the enrichment configuration to platform defaults?
+  phrasing_ops: 3
   slug: abm-dev-enrichment-config-api
 - baseURL: https://api.abm.dev
   baseurl_source: declared
   description: Configure which enrichment fields are enabled, required, or mapped to CRM properties
   name: abm-dev Field Configuration API
+  phrasing_intents:
+  - id: listFieldConfigs
+    intent: List field configurations
+    question: Which enrichment fields are enabled for my organization?
+  - id: updateFieldConfig
+    intent: Update a field configuration
+    question: How do I change which CRM field a data field maps to?
+  - id: resetFieldConfig
+    intent: Reset field configurations to defaults
+    question: Can I restore every field configuration to the platform defaults?
+  phrasing_ops: 3
   slug: abm-dev-field-configuration-api
 - baseURL: https://api.abm.dev
   baseurl_source: declared
   conformant_ops: 0
   description: System health monitoring
   name: abm-dev Health API
+  phrasing_intents:
+  - id: healthCheck
+    intent: Check the service is up
+    question: Is the ABM.dev service up right now?
+  - id: detailedHealthCheck
+    intent: Check service health with dependency status
+    question: Are the service dependencies up, not just the service itself?
+  phrasing_ops: 2
   slug: abm-dev-health-api
 - baseURL: https://api.abm.dev
   baseurl_source: declared
   description: Account and workspace management
   name: abm-dev Organization API
+  phrasing_intents:
+  - id: getCurrentOrganization
+    intent: Get the current organization
+    question: Which organization is my API key authenticated against?
+  - id: signupOrganization
+    intent: Provision a new organization for a new user
+    question: How does a freshly signed-up user get an organization created?
+  - id: listApiKeys
+    intent: List API keys for the organization
+    question: Which API keys does my organization have?
+  - id: createApiKey
+    intent: Create an API key
+    question: How do I generate a new API key with a secret value?
+  - id: getApiKey
+    intent: Get an API key's metadata
+    question: What scopes and expiry does a particular API key have?
+  - id: revokeApiKey
+    intent: Revoke an API key
+    question: How do I permanently disable an API key?
+  - id: rotateApiKey
+    intent: Rotate an API key
+    question: How do I replace an API key with a new one while keeping the same name and scopes?
+  - id: listWorkspaces
+    intent: List workspaces in the organization
+    question: Which workspaces exist under my organization?
+  phrasing_ops: 9
   slug: abm-dev-organization-api
 - baseURL: https://api.abm.dev
   baseurl_source: declared
   description: Find decision-makers at target companies by role — powered by multi-source search and optional enrichment
   name: abm-dev People Finder API
+  phrasing_intents:
+  - id: createPersonFinderJob
+    intent: Find decision-makers at a company
+    question: How do I find the VP of Sales at a target company?
+  - id: listPersonFinderJobs
+    intent: List people-finder jobs
+    question: Which people-finder jobs has my organization run?
+  - id: getPersonFinderJob
+    intent: Get a people-finder job's results
+    question: Did my people-finder job finish and what did it find?
+  - id: cancelPersonFinderJob
+    intent: Cancel a people-finder job
+    question: Can I cancel a people-finder job that hasn't finished yet?
+  - id: streamPersonFinderJob
+    intent: Stream progress of a people-finder job
+    question: Can I watch a people-finder job's progress in real time?
+  - id: previewPersonFinderList
+    intent: Preview a HubSpot list for people-finder jobs
+    question: How many companies are in a HubSpot list I want to run people-finder jobs on?
+  - id: confirmPersonFinderList
+    intent: Queue people-finder jobs from a previewed list
+    question: How do I turn a previewed HubSpot list into real people-finder jobs?
+  - id: uploadPersonFinderFile
+    intent: Upload a file of companies for people-finder jobs
+    question: Can I upload an Excel file of company domains to find decision-makers?
+  phrasing_ops: 9
   slug: abm-dev-people-finder-api
 - baseURL: https://api.abm.dev
   baseurl_source: declared
   description: Subscribe to real-time event notifications for enrichments, campaigns, and system events
   name: abm-dev Webhooks API
+  phrasing_intents:
+  - id: listWebhookSubscriptions
+    intent: List webhook subscriptions
+    question: Which webhook subscriptions exist in my organization?
+  - id: createWebhookSubscription
+    intent: Subscribe a URL to events
+    question: How do I start receiving webhook events at my own HTTPS endpoint?
+  - id: getWebhookSubscription
+    intent: Get a webhook subscription
+    question: What URL and event types does one webhook subscription use?
+  - id: updateWebhookSubscription
+    intent: Update a webhook subscription
+    question: Can I change the URL of an existing webhook subscription?
+  - id: deleteWebhookSubscription
+    intent: Delete a webhook subscription
+    question: How do I stop receiving events at a URL for good?
+  - id: listWebhookEventTypes
+    intent: List webhook event types
+    question: Which events can I subscribe to for webhooks?
+  phrasing_ops: 6
   slug: abm-dev-webhooks-api
-artifact_total: 28
+artifact_total: 27
 common:
+- group: other
+  href: https://artifacts.apis.io/abm-dev/capabilities/abm-dev-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/abm-dev-capability-edges.yml
 - group: auth
   title: ''
   type: Security
@@ -295,8 +479,8 @@ overview: 'abm-dev publishes 1 API contract, indexed on the [APIs.io](https://ap
   The abm-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  abm-dev''s developer surface includes authentication, signup flow, sandbox, documentation, API reference, getting-started guide, support, and 24 more developer resources.'
-random_paper: 18
+  abm-dev''s developer surface includes authentication, signup flow, sandbox, documentation, API reference, getting-started guide, support, and 25 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -310,21 +494,16 @@ rules:
     info: 1
     warn: 1
   slug: abm-dev-rules
-scopes:
-- name: abm-dev Scopes
-  scope_count: 0
-  slug: abm-dev-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 57.9
+  band: developing
+  composite: 40.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.18
+      contribution: 1.11
       facet: regulatory
       mean: 15.1
-      score: 36.3
+      score: 22.5
       weight: 0.15
     - against: peer mean
       contribution: 4.29
@@ -332,24 +511,24 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 50.38
+    base: 34.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.85
+    uncapped: 40.35
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -17.6
   facets:
-    access_clarity: 31.9
+    access_clarity: 4.3
     contract_governance: 22.0
     contract_quality: 69.8
-    developer_ergonomics: 68.3
+    developer_ergonomics: 24.9
     discoverability: 83.9
-    operational_transparency: 14.3
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -372,10 +551,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 22.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 50.0

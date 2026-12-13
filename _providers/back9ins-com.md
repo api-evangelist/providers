@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-28'
+  score: 32.5
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: BackNine's BOSS API provides quoting, e‑application, commission, and policy management endpoints.
@@ -57,7 +59,7 @@ apis:
   description: 'back9ins-com API as documented publicly: 46 operations. Contract generated from the documentation by API Evangelist (2026-10-29); not the provider''s own document.'
   name: back9ins-com API
   slug: back9ins-com-api
-artifact_total: 17
+artifact_total: 16
 common:
 - group: auth
   href: https://artifacts.apis.io/back9ins-com/well-known/back9ins-com-status-security.txt
@@ -281,7 +283,7 @@ plans:
 - name: back9ins-com Plans Pricing
   plan_count: 1
   slug: back9ins-com-plans-pricing
-random_paper: 8
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -295,25 +297,20 @@ rules:
     info: 4
     warn: 3
   slug: back9ins-com-rules
-scopes:
-- name: back9ins-com Scopes
-  scope_count: 0
-  slug: back9ins-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 50.1
+  composite: 45.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.69
+      contribution: 1.45
       facet: regulatory
       mean: 16.6
-      score: 41.2
+      score: 26.3
       weight: 0.15
-    base: 46.36
+    base: 44.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.05
+    uncapped: 45.5
   coverage:
     artifact_dirs: 41
     catalog_earned: 70.8
@@ -321,12 +318,12 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -4.6
   facets:
-    access_clarity: 83.0
+    access_clarity: 72.3
     contract_governance: 22.0
     contract_quality: 30.1
-    developer_ergonomics: 36.9
+    developer_ergonomics: 36.0
     discoverability: 85.0
     operational_transparency: 28.6
   needs_work:
@@ -349,9 +346,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 41.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 26.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

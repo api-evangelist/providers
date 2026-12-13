@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 2
@@ -62,26 +64,72 @@ apis:
   baseurl_source: declared
   description: Model cost catalog and tenant-level overrides
   name: Waxell Cost Management API
+  phrasing_intents:
+  - id: listModelCosts
+    intent: List model costs
+    question: What are the input and output costs for my models?
+  - id: setModelCost
+    intent: Override a model's cost
+    question: How do I set a custom price per million input tokens for a model?
+  - id: deleteModelCost
+    intent: Remove a model cost override
+    question: How do I remove my custom cost override for a model?
+  phrasing_ops: 3
   slug: waxell-cost-management-api
 - baseURL: https://{tenant}.waxell.dev/api/v1/observe
   baseurl_source: declared
   description: Pre-execution policy checks and audit events
   name: Waxell Governance API
+  phrasing_intents:
+  - id: checkPolicy
+    intent: Evaluate a proposed agent action against governance policies
+    question: Should this agent action be allowed, warned or blocked by the governance policies?
+  - id: recordEvent
+    intent: Record a governance or audit event
+    question: How do I log an audit event to the immutable governance trail?
+  phrasing_ops: 2
   slug: waxell-governance-api
 - baseURL: https://{tenant}.waxell.dev/api/v1/observe
   baseurl_source: declared
   description: Managed prompts retrievable by name and version
   name: Waxell Prompts API
+  phrasing_intents:
+  - id: getPrompt
+    intent: Get a managed prompt
+    question: How do I fetch a managed prompt by name?
+  phrasing_ops: 1
   slug: waxell-prompts-api
 - baseURL: https://{tenant}.waxell.dev/api/v1/observe
   baseurl_source: declared
   description: Lifecycle endpoints for agent execution runs
   name: Waxell Runs API
+  phrasing_intents:
+  - id: startRun
+    intent: Start an agent execution run
+    question: How do I begin a new agent run and get a run_id for telemetry?
+  - id: completeRun
+    intent: Complete or fail an agent run
+    question: How do I mark an in-flight agent run as completed?
+  phrasing_ops: 2
   slug: waxell-runs-api
 - baseURL: https://{tenant}.waxell.dev/api/v1/observe
   baseurl_source: declared
   description: LLM calls, spans, steps, and quality scores recorded against a run
   name: Waxell Telemetry API
+  phrasing_intents:
+  - id: recordLlmCall
+    intent: Record an LLM call in a run
+    question: How do I log the model, tokens and latency of one LLM call in a run?
+  - id: recordStep
+    intent: Record a step in an agent run
+    question: How do I log one step of an agent's execution in a run?
+  - id: recordSpan
+    intent: Record an OpenTelemetry span in a run
+    question: How do I capture a tool call or retrieval as a span in a run?
+  - id: recordScore
+    intent: Submit a score against an agent run
+    question: How do I submit a quality or safety score for a run?
+  phrasing_ops: 4
   slug: waxell-telemetry-api
 artifact_total: 68
 collections:
@@ -379,7 +427,7 @@ plans:
 - name: Waxell Plans Pricing
   plan_count: 1
   slug: waxell-plans-pricing
-random_paper: 3
+random_paper: 9
 rate_limits:
 - limit_count: 3
   name: Waxell Rate Limits
@@ -410,7 +458,7 @@ rules:
   slug: waxell-rules
 score:
   band: developing
-  composite: 54.0
+  composite: 53.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -425,22 +473,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.71
+    base: 53.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.98
+    uncapped: 53.72
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 74.0
     catalog_earned_first_party: 8.0
     catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 46.8
     contract_governance: 27.3
     contract_quality: 69.8
-    developer_ergonomics: 58.3
+    developer_ergonomics: 57.0
     discoverability: 73.2
     operational_transparency: 35.7
   previous_composite: 54.0
@@ -457,8 +505,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

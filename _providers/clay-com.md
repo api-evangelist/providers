@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.1
-  scored_at: '2026-11-28'
+  score: 57.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -397,6 +399,14 @@ common:
   title: ''
   type: Attestations
   url: compliance/clay-com-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/clay-run/clay-skill-creator
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/clay-run/agent-plugins
 created: '2026-05-23'
 description: 'Clay is an AI-native sales prospecting and GTM data orchestration platform built around Clay Tables — spreadsheet-like workspaces that combine 150+ data providers, AI research agents, and outbound automations. Clay''s developer surface is integration-oriented rather than a traditional public REST API: HTTP API enrichment columns, incoming and outgoing webhooks, a Chrome extension, and native connectors to CRMs, sequencers, and data providers. External systems push data into Clay Tables and consume enriched rows via webhooks or exports back to systems of record.'
 finops:
@@ -423,7 +433,7 @@ overview: 'Clay publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The Clay catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Clay''s developer surface includes changelog, CLI, API reference, getting-started guide, support, authentication, documentation, and 42 more developer resources.'
+  Clay''s developer surface includes changelog, CLI, API reference, getting-started guide, support, authentication, documentation, and 44 more developer resources.'
 plans:
 - name: Clay Plans Pricing
   plan_count: 6
@@ -431,7 +441,7 @@ plans:
 - name: Clay Price Estimates
   plan_count: 0
   slug: clay-com-price-estimates
-random_paper: 9
+random_paper: 5
 rate_limits:
 - limit_count: 1
   name: Clay Rate Limits
@@ -455,8 +465,8 @@ scopes:
   slug: clay-com-scopes
   summary_line: 1 scope · authorizationCode/deviceCode/refreshToken
 score:
-  band: strong
-  composite: 65.3
+  band: exemplar
+  composite: 67.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -471,22 +481,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.57
+    base: 64.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.33
+    uncapped: 67.0
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.8
   facets:
     access_clarity: 70.2
     contract_governance: 18.2
-    contract_quality: 62.4
-    developer_ergonomics: 71.4
+    contract_quality: 68.5
+    developer_ergonomics: 72.1
     discoverability: 75.0
     operational_transparency: 69.0
   needs_work:
@@ -495,15 +505,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 65.3
+  previous_composite: 66.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 10
+      marker_coverage: 100.0
+      total: 6
     mcp: first-party
     skills: first-party
   regulatory:
@@ -512,8 +522,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 38.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

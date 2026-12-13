@@ -21,10 +21,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-28'
+  score: 31.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 1
@@ -93,66 +95,155 @@ apis:
   baseurl_source: contract
   description: The Account Transfer API from Citizens Financial Group — 1 operation(s) for account transfer.
   name: Citizens Financial Group Account Transfer API
+  phrasing_intents:
+  - id: initiateTransfer
+    intent: Transfer funds between my accounts
+    question: How do I move money from one of my Citizens accounts to another?
+  phrasing_ops: 1
   slug: citizens-financial-group-account-transfer-api
 - baseURL: https://api.citizensbank.com/fdx/v1.0
   baseurl_source: declared
   description: The Accounts API from Citizens Financial Group — 7 operation(s) for accounts.
   name: Citizens Financial Group Accounts API
+  phrasing_intents:
+  - id: getAccountsByAccountIdContact
+    intent: Get the contact for an account
+    question: Who is the contact person on a specific account?
+  - id: getAccountsByAccountIdPaymentNetworks
+    intent: List payment networks linked to an account
+    question: Which payment networks are linked to a given account?
+  - id: getAccountsByAccountIdTransactions
+    intent: List transactions on an account
+    question: What transactions have happened on a specific account?
+  - id: getAccountsByAccountId
+    intent: Get an account's details
+    question: What are the details of a specific account?
+  - id: getAccounts
+    intent: List the user's accounts
+    question: Which accounts does the user have?
+  - id: getAccountsByAccountIdStatements
+    intent: List statements for an account
+    question: What statements have been issued for an account?
+  - id: getAccountsByAccountIdStatementsByStatementId
+    intent: Get one account statement
+    question: How do I read a customer's account statement?
+  phrasing_ops: 7
   slug: citizens-financial-group-accounts-api
 - baseURL: https://apis.citizensbank.com/v1/account-validation
   baseurl_source: contract
   description: The Get Account Inquiry Status API from Citizens Financial Group — 1 operation(s) for get account inquiry status.
   name: Citizens Financial Group Get Account Inquiry Status API
+  phrasing_intents:
+  - id: getAccountInquiryByRefId
+    intent: Check an account inquiry's status
+    question: Has the account validation inquiry I submitted finished?
+  phrasing_ops: 1
   slug: citizens-financial-group-get-account-inquiry-status-api
 - baseURL: https://apis.citizensbank.com/v1/information-reporting
   baseurl_source: contract
   description: The Information Reporting API from Citizens Financial Group — 3 operation(s) for information reporting.
   name: Citizens Financial Group Information Reporting API
+  phrasing_intents:
+  - id: getAccountDetails
+    intent: Get balances for my authorized accounts
+    question: Can my non-human account system look up the balances of the accounts it holds?
+  - id: getAccountList
+    intent: List accounts for an API user
+    question: Which accounts does my API user have access to?
+  - id: getTransactions
+    intent: List transactions for an account
+    question: Can my system fetch the transaction history of an account it is entitled to?
+  phrasing_ops: 3
   slug: citizens-financial-group-information-reporting-api
 - baseURL: https://apis.citizensbank.com/v1/account-validation
   baseurl_source: contract
   description: The Initiate Account Validation Inquiry API from Citizens Financial Group — 1 operation(s) for initiate account validation inquiry.
   name: Citizens Financial Group Initiate Account Validation Inquiry API
+  phrasing_intents:
+  - id: getAccountInquiry
+    intent: Validate a payee's account details
+    question: How do I check whether a beneficiary's bank account number is valid?
+  phrasing_ops: 1
   slug: citizens-financial-group-initiate-account-validation-inquiry-api
 - baseURL: https://apis.citizensbank.com/v3/payments
   baseurl_source: contract
   description: The Initiate Payment API from Citizens Financial Group — 1 operation(s) for initiate payment.
   name: Citizens Financial Group Initiate Payment API
+  phrasing_intents:
+  - id: initiatePayment
+    intent: Submit a payment instruction
+    question: How do I send a payment to a counterparty account?
+  phrasing_ops: 1
   slug: citizens-financial-group-initiate-payment-api
 - baseURL: https://api.citizensbank.com/fdx/v1.0
   baseurl_source: declared
   description: The Latitude API from Citizens Financial Group — 1 operation(s) for latitude.
   name: Citizens Financial Group Latitude API
+  phrasing_intents:
+  - id: getLatitude\{latitude}LongitudeByLongitude
+    intent: Find the branch at a latitude and longitude
+    question: Which Citizens branch is located at a given latitude and longitude?
+  phrasing_ops: 1
   slug: citizens-financial-group-latitude-api
 - baseURL: https://apis.citizensbank.com/v3/payments
   baseurl_source: contract
   description: The Participant Status API from Citizens Financial Group — 1 operation(s) for participant status.
   name: Citizens Financial Group Participant Status API
+  phrasing_intents:
+  - id: checkParticipantStatus
+    intent: Check participant status for a routing number
+    question: Is a routing number a wire or RTP participant?
+  phrasing_ops: 1
   slug: citizens-financial-group-participant-status-api
 - baseURL: https://apis.citizensbank.com/v3/payments
   baseurl_source: contract
   description: The Payment Status API from Citizens Financial Group — 1 operation(s) for payment status.
   name: Citizens Financial Group Payment Status API
+  phrasing_intents:
+  - id: retrievePaymentStatus
+    intent: Check the status of a payment
+    question: Has the payment I submitted been processed yet?
+  phrasing_ops: 1
   slug: citizens-financial-group-payment-status-api
 - baseURL: https://api.citizensbank.com/fdx/v1.0
   baseurl_source: declared
   description: The Postalcode API from Citizens Financial Group — 1 operation(s) for postalcode.
   name: Citizens Financial Group Postalcode API
+  phrasing_intents:
+  - id: findBranchesByPostalCode
+    intent: Find branches by postal code
+    question: Which Citizens Bank branches are near a given zip code?
+  phrasing_ops: 1
   slug: citizens-financial-group-postalcode-api
 - baseURL: https://api.citizensbank.com/authorize/v1.0
   baseurl_source: contract
   description: The Revoke API from Citizens Financial Group — 1 operation(s) for revoke.
   name: Citizens Financial Group Revoke API
+  phrasing_intents:
+  - id: postRevoke
+    intent: Revoke a client's access token
+    question: How do I revoke a partner's token so they lose access to accounts?
+  phrasing_ops: 1
   slug: citizens-financial-group-revoke-api
 - baseURL: https://api.citizensbank.com/fdx/v1.0
   baseurl_source: declared
   description: The Routingnumber API from Citizens Financial Group — 1 operation(s) for routingnumber.
   name: Citizens Financial Group Routingnumber API
+  phrasing_intents:
+  - id: getRoutingnumberByRoutingnumber
+    intent: Look up a bank by routing number
+    question: Which bank uses a given routing number?
+  phrasing_ops: 1
   slug: citizens-financial-group-routingnumber-api
 - baseURL: https://api.citizensbank.com/fdx/v1.0
   baseurl_source: declared
   description: The State API from Citizens Financial Group — 1 operation(s) for state.
   name: Citizens Financial Group State API
+  phrasing_intents:
+  - id: getStateByStateCityByCity
+    intent: Get state and city details
+    question: What state and city details are available for a given city?
+  phrasing_ops: 1
   slug: citizens-financial-group-state-api
 artifact_total: 59
 common:
@@ -487,7 +578,7 @@ plans:
 - name: Citizens Financial Group Plans Pricing
   plan_count: 11
   slug: citizens-financial-group-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 8
   name: Citizens Financial Group Rate Limits
@@ -512,7 +603,7 @@ scopes:
   summary_line: 5 scopes
 score:
   band: strong
-  composite: 57.0
+  composite: 56.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -527,9 +618,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 49.76
+    base: 49.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.04
+    uncapped: 56.8
   coverage:
     artifact_dirs: 34
     catalog_earned: 81.0
@@ -537,12 +628,12 @@ score:
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 42.6
     contract_governance: 33.3
     contract_quality: 62.0
-    developer_ergonomics: 51.8
+    developer_ergonomics: 50.6
     discoverability: 64.3
     operational_transparency: 38.1
   jurisdiction:
@@ -573,8 +664,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 55.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

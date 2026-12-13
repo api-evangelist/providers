@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-28'
+  score: 35.3
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: RESTful API providing headless access to the BeyondWords platform for content items, voices, player settings, analytics and more.
@@ -202,6 +204,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/beyondwords-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.beyondwords.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.beyondwords.io/.well-known/skills/index.json
 created: '2026-10-28'
 description: BeyondWords provides an AI-powered audio CMS that enables publishers to convert text articles into natural‑sounding speech. Their platform offers voice cloning, content‑to‑audio transformation, analytics, and integration capabilities, helping media companies boost engagement and accessibility through automated audio publishing.
 image: https://beyondwords.io/social.jpg
@@ -240,8 +250,8 @@ overview: 'BeyondWords is listed with 2 APIs on the [APIs.io](https://apis.io/) 
   The BeyondWords catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  BeyondWords'' developer surface includes changelog, documentation, API reference, getting-started guide, engineering blog, pricing, and 25 more developer resources.'
-random_paper: 4
+  BeyondWords'' developer surface includes changelog, documentation, API reference, getting-started guide, engineering blog, pricing, and 27 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -257,7 +267,7 @@ rules:
   slug: beyondwords-rules
 score:
   band: thin
-  composite: 38.1
+  composite: 39.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -266,9 +276,9 @@ score:
       mean: 17.9
       score: 16.7
       weight: 0.15
-    base: 38.32
+    base: 39.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.14
+    uncapped: 39.22
   coverage:
     artifact_dirs: 28
     catalog_earned: 62.8
@@ -276,12 +286,12 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 29.8
     contract_governance: 22.0
     contract_quality: 36.8
-    developer_ergonomics: 38.1
+    developer_ergonomics: 43.5
     discoverability: 73.2
     operational_transparency: 42.9
   needs_work:
@@ -305,8 +315,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

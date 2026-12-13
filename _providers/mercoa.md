@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 124
   human_in_the_loop: 1
@@ -323,7 +325,22 @@ apis:
   description: The Transaction API from Mercoa — 1 operation(s) for transaction.
   name: Mercoa Transaction API
   slug: mercoa-transaction-api
-artifact_total: 72
+- baseURL: https://api.mercoa.com
+  baseurl_source: declared
+  description: The Invoice API from Mercoa, for invoice.
+  name: Mercoa Invoice API
+  slug: mercoa-invoice-api
+- baseURL: https://api.mercoa.com
+  baseurl_source: declared
+  description: The invoice > approval API from Mercoa, for invoice > approval.
+  name: Mercoa invoice > approval API
+  slug: mercoa-invoice-approval-api
+- baseURL: https://api.mercoa.com
+  baseurl_source: declared
+  description: The invoice-template API from Mercoa, for invoice-template.
+  name: Mercoa Invoice Template API
+  slug: mercoa-invoice-template-api
+artifact_total: 75
 collections:
 - collection_type: open
   name: Mercoa Entities API
@@ -435,7 +452,7 @@ modified: '2026-05-23'
 name: Mercoa
 nav: Providers
 network: true
-overview: 'Mercoa publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 54 APIs, including Entities API, Entity Groups API, Invoice Templates API, and 51 more. Tagged areas include Mercoa, Embedded Finance, Accounts Payable, Accounts Receivable, and Bill Pay.
+overview: 'Mercoa publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 57 APIs, including Entities API, Entity Groups API, Invoice Templates API, and 54 more. Tagged areas include Mercoa, Embedded Finance, Accounts Payable, Accounts Receivable, and Bill Pay.
 
 
   The Mercoa catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -446,7 +463,7 @@ plans:
 - name: Mercoa Plans Pricing
   plan_count: 1
   slug: mercoa-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 2
   name: Mercoa Rate Limits
@@ -466,7 +483,7 @@ rules:
   slug: mercoa-rules
 score:
   band: thin
-  composite: 35.1
+  composite: 35.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -481,9 +498,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 36.83
+    base: 36.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.12
+    uncapped: 35.22
   coverage:
     artifact_dirs: 19
     catalog_earned: 45.5
@@ -491,12 +508,12 @@ score:
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 59.6
-    developer_ergonomics: 42.9
+    contract_quality: 60.8
+    developer_ergonomics: 41.9
     discoverability: 75.0
     operational_transparency: 9.5
   needs_work:
@@ -505,14 +522,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 35.1
+  previous_composite: 35.4
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 66
+      marker_coverage: 21.4
+      total: 56
     mcp: first-party
   regulatory:
     applies: true
@@ -520,8 +537,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 5.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

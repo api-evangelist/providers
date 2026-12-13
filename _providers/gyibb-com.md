@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'GYIBB API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-11-10); not the provider''s own document.'
@@ -170,7 +172,7 @@ plans:
 - name: GYIBB Plans Pricing
   plan_count: 3
   slug: gyibb-com-plans-pricing
-random_paper: 5
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 71
@@ -195,11 +197,11 @@ score:
       mean: 15.1
       score: 24.5
       weight: 0.15
-    base: 25.39
+    base: 25.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.8
+    uncapped: 26.78
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 60.2
     catalog_earned_first_party: 12.0
     catalog_gap: 54.9
@@ -210,7 +212,7 @@ score:
     access_clarity: 42.6
     contract_governance: 22.0
     contract_quality: 19.6
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 66.7
     operational_transparency: 9.5
   previous_composite: 26.8
@@ -228,13 +230,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/gyibb-com/gyibb-com-2026-12-08T213638.png
 security:
 - kind: domain-security
   name: GYIBB Domain Security

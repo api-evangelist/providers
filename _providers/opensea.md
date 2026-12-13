@@ -16,14 +16,16 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: near-conformant
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: half
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
@@ -36,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
-    well_known_catalog: false
+    unattended_agent_grants: served
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 37.5
-  scored_at: '2026-11-28'
+  score: 52.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -388,7 +391,7 @@ apis:
     question: Has my cross-chain buy or sweep transaction gone through?
   phrasing_ops: 1
   slug: opensea-transaction-endpoints-api
-artifact_total: 345
+artifact_total: 412
 collections:
 - collection_type: open
   name: OpenSea Account Endpoints API
@@ -439,6 +442,107 @@ collections:
   name: OpenSea Account Endpoints Transaction Endpoints API
   slug: open-opensea-transaction-endpoints-api
 common:
+- group: design
+  href: https://artifacts.apis.io/opensea/rules/opensea-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/opensea-rules.yml
+- group: design
+  href: https://artifacts.apis.io/opensea/rules/opensea-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/opensea-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/opensea/json-ld/opensea-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/opensea-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/opensea/vocabulary/opensea-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/opensea-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/opensea/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/opensea/data-model/opensea-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/opensea-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/opensea/cli/opensea-cli.yml
+  title: ''
+  type: CLI
+  url: cli/opensea-cli.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://bugcrowd.com/opensea
+- group: design
+  href: https://artifacts.apis.io/opensea/errors/opensea-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/opensea-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/opensea/conformance/opensea-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/opensea-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/opensea/overlays/opensea-account-endpoints-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/opensea-account-endpoints-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/opensea/llms/opensea-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/opensea-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/opensea/well-known/opensea-support-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/opensea-support-security.txt
+- group: auth
+  href: https://artifacts.apis.io/opensea/well-known/opensea-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/opensea-security.txt
+- group: agent
+  href: https://artifacts.apis.io/opensea/well-known/opensea-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/opensea-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/opensea/hosts/opensea-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/opensea-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/opensea/integrations/opensea-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/opensea-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/opensea/vendors/opensea-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/opensea-vendors.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/ProjectOpenSea
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.opensea.io/docs/part-1-setup
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.opensea.io/changelog/new-api-endpoints.md
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -528,6 +632,10 @@ common:
   title: ''
   type: Blog
   url: https://opensea.io/blog
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.opensea.io/
 - group: commercial
   href: https://artifacts.apis.io/opensea/terms/opensea-terms-of-service.yml
   title: ''
@@ -553,6 +661,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/opensea-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/projectopensea/opensea-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/projectopensea/tool-sdk
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://opensea.io/.well-known/agent-skills/index.json
 created: '2026-06-13'
 description: OpenSea is the world's largest NFT marketplace, offering a REST API for querying NFT collections, listings, offers, orders, and events, and for managing programmatic NFT trading across 27+ blockchain chains including Ethereum, Polygon, Base, Solana, Arbitrum, and more.
 examples:
@@ -1475,7 +1595,191 @@ json_schemas:
 - name: X402SettlementFields
   property_count: 3
   slug: X402SettlementFields
+- name: AccountResolveResponse
+  property_count: 3
+  slug: opensea-account-resolve-response
+- name: AccountResponse
+  property_count: 8
+  slug: opensea-account-response
+- name: AssetEventsResponse
+  property_count: 2
+  slug: opensea-asset-events-response
+- name: AssetMetadataResponse
+  property_count: 6
+  slug: opensea-asset-metadata-response
+- name: BatchCollectionsRequest
+  property_count: 1
+  slug: opensea-batch-collections-request
+- name: BatchNftsRequest
+  property_count: 1
+  slug: opensea-batch-nfts-request
+- name: BuildOfferRequest
+  property_count: 5
+  slug: opensea-build-offer-request
+- name: BuildOfferResponse
+  property_count: 3
+  slug: opensea-build-offer-response
+- name: CancelRequest
+  property_count: 1
+  slug: opensea-cancel-request
+- name: CancelResponse
+  property_count: 1
+  slug: opensea-cancel-response
+- name: ChainListResponse
+  property_count: 1
+  slug: opensea-chain-list-response
+- name: CollectionDetailedResponse
+  property_count: 28
+  slug: opensea-collection-detailed-response
+- name: CollectionHoldersPaginatedResponse
+  property_count: 2
+  slug: opensea-collection-holders-paginated-response
+- name: CollectionOfferAggregatesPaginatedResponse
+  property_count: 2
+  slug: opensea-collection-offer-aggregates-paginated-response
+- name: CollectionStatsResponse
+  property_count: 2
+  slug: opensea-collection-stats-response
+- name: ContractResponse
+  property_count: 5
+  slug: opensea-contract-response
+- name: CreateListingActionsRequest
+  property_count: 4
+  slug: opensea-create-listing-actions-request
+- name: CrossChainFulfillmentRequest
+  property_count: 4
+  slug: opensea-cross-chain-fulfillment-request
+- name: DropDeployReceiptResponse
+  property_count: 4
+  slug: opensea-drop-deploy-receipt-response
+- name: DropDeployRequest
+  property_count: 6
+  slug: opensea-drop-deploy-request
+- name: DropDeployResponse
+  property_count: 4
+  slug: opensea-drop-deploy-response
+- name: DropDetailedResponse
+  property_count: 13
+  slug: opensea-drop-detailed-response
+- name: DropMintResponse
+  property_count: 4
+  slug: opensea-drop-mint-response
+- name: DropPaginatedResponse
+  property_count: 2
+  slug: opensea-drop-paginated-response
+- name: FloorPriceHistoryResponse
+  property_count: 1
+  slug: opensea-floor-price-history-response
+- name: FullfillListingRequest
+  property_count: 6
+  slug: opensea-fullfill-listing-request
+- name: FullfillmentDataRequest
+  property_count: 5
+  slug: opensea-fullfillment-data-request
+- name: GetOrderResponse
+  property_count: 1
+  slug: opensea-get-order-response
+- name: InstantApiKeyResponse
+  property_count: 5
+  slug: opensea-instant-api-key-response
+- name: Listing
+  property_count: 10
+  slug: opensea-listing
+- name: ListingsResponse
+  property_count: 2
+  slug: opensea-listings-response
+- name: NftAnalyticsResponse
+  property_count: 2
+  slug: opensea-nft-analytics-response
+- name: Offer
+  property_count: 10
+  slug: opensea-offer
+- name: OfferWithCriteriaRequest
+  property_count: 3
+  slug: opensea-offer-with-criteria-request
+- name: PaymentToken
+  property_count: 8
+  slug: opensea-payment-token
+- name: PortfolioHistoryResponse
+  property_count: 2
+  slug: opensea-portfolio-history-response
+- name: PortfolioStatsResponse
+  property_count: 6
+  slug: opensea-portfolio-stats-response
+- name: ProfileCollectionsResponse
+  property_count: 2
+  slug: opensea-profile-collections-response
+- name: RegisteredToolResponse
+  property_count: 21
+  slug: opensea-registered-tool-response
+- name: SeaportRequest
+  property_count: 3
+  slug: opensea-seaport-request
+- name: SearchResponse
+  property_count: 1
+  slug: opensea-search-response
+- name: SwapExecuteRequest
+  property_count: 5
+  slug: opensea-swap-execute-request
+- name: SwapExecuteResponse
+  property_count: 2
+  slug: opensea-swap-execute-response
+- name: SwapQuoteResponse
+  property_count: 2
+  slug: opensea-swap-quote-response
+- name: SweepCollectionRequest
+  property_count: 6
+  slug: opensea-sweep-collection-request
+- name: SweepCollectionResponse
+  property_count: 2
+  slug: opensea-sweep-collection-response
+- name: TokenBalancePaginatedResponse
+  property_count: 2
+  slug: opensea-token-balance-paginated-response
+- name: TokenDetailedResponse
+  property_count: 12
+  slug: opensea-token-detailed-response
+- name: TokenGroupResponse
+  property_count: 12
+  slug: opensea-token-group-response
+- name: TokenHoldersResponse
+  property_count: 4
+  slug: opensea-token-holders-response
+- name: TokenLiquidityPoolsResponse
+  property_count: 2
+  slug: opensea-token-liquidity-pools-response
+- name: TokenSwapActivityPaginatedResponse
+  property_count: 2
+  slug: opensea-token-swap-activity-paginated-response
+- name: ToolListPaginatedResponse
+  property_count: 2
+  slug: opensea-tool-list-paginated-response
+- name: ToolSearchPaginatedResponse
+  property_count: 2
+  slug: opensea-tool-search-paginated-response
+- name: ToolUsageRequest
+  property_count: 7
+  slug: opensea-tool-usage-request
+- name: ToolUsageResponse
+  property_count: 3
+  slug: opensea-tool-usage-response
+- name: TransactionReceiptResponse
+  property_count: 7
+  slug: opensea-transaction-receipt-response
+- name: TransferRequest
+  property_count: 3
+  slug: opensea-transfer-request
+- name: TransferResponse
+  property_count: 1
+  slug: opensea-transfer-response
+- name: ValidateMetadataResponse
+  property_count: 4
+  slug: opensea-validate-metadata-response
 jsonld:
+- class_count: 120
+  name: Opensea Context
+  property_count: 265
+  slug: opensea-context
 - class_count: 0
   name: Opensea Context
   property_count: 0
@@ -1488,10 +1792,10 @@ network: true
 overview: 'OpenSea publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Account Endpoints API, Analytics Endpoints API, Auth Endpoints API, and 14 more. Tagged areas include NFT, Marketplace, Web3, Blockchain, and Trading.
 
 
-  The OpenSea catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The OpenSea catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  OpenSea''s developer surface includes authentication, CLI, support, engineering blog, and 21 more developer resources.'
+  OpenSea''s developer surface includes CLI, getting-started guide, API reference, authentication, support, engineering blog, and 44 more developer resources.'
 plans:
 - name: OpenSea Plans
   plan_count: 2
@@ -1513,9 +1817,21 @@ rules:
     info: 2
     warn: 3
   slug: opensea-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 110
+  extends:
+  - spectral:oas
+  name: OpenSea API Rules
+  rule_count: 69
+  severity_counts:
+    error: 51
+    hint: 0
+    info: 4
+    warn: 14
+  slug: opensea-rules
 score:
-  band: developing
-  composite: 44.8
+  band: strong
+  composite: 57.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1530,41 +1846,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.46
+    base: 56.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.81
+    uncapped: 57.64
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 50.3
+    artifact_dirs: 42
+    catalog_earned: 67.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 64.8
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 12.8
   facets:
     access_clarity: 36.2
-    contract_governance: 9.8
-    contract_quality: 62.4
-    developer_ergonomics: 44.0
-    discoverability: 66.1
-    operational_transparency: 31.0
+    contract_governance: 22.0
+    contract_quality: 73.5
+    developer_ergonomics: 75.0
+    discoverability: 83.9
+    operational_transparency: 35.7
   previous_composite: 44.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 16
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -1582,6 +1901,18 @@ security:
   name: OpenSea Vulnerability Disclosure
   slug: opensea-vulnerability-disclosure
   summary_line: Bugcrowd · security.txt · contact published
+skill_count: 5
+skills:
+- name: opensea-collect-collection-details
+  slug: opensea-collect-collection-details
+- name: opensea-create-listing
+  slug: opensea-create-listing
+- name: opensea-make-an-offer
+  slug: opensea-make-an-offer
+- name: opensea-order-cancel-and-verify
+  slug: opensea-order-cancel-and-verify
+- name: opensea-transfer-nft
+  slug: opensea-transfer-nft
 slug: opensea
 tags:
 - NFT

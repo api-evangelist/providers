@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.4
-  scored_at: '2026-11-28'
+  score: 6.5
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 4
 common:
@@ -148,6 +150,10 @@ common:
   title: ''
   type: Website
   url: https://docugrip.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/docugrip/docugrip-claude-plugin
 coverage:
   checked: '2026-11-05'
   detail: Documentation pages are rendered via JavaScript, preventing machine-readable spec discovery.
@@ -171,15 +177,15 @@ network: true
 overview: 'DocuGrip is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include PDF editor, PDF converter, E-Signature, Document Security, and OCR.
 
 
-  DocuGrip''s developer surface includes changelog, support, pricing, getting-started guide, engineering blog, and 18 more developer resources.'
+  DocuGrip''s developer surface includes changelog, support, pricing, getting-started guide, engineering blog, and 19 more developer resources.'
 plans:
 - name: DocuGrip Plans Pricing
   plan_count: 8
   slug: docugrip-com-plans-pricing
-random_paper: 3
+random_paper: 21
 score:
   band: thin
-  composite: 32.1
+  composite: 33.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -188,9 +194,9 @@ score:
       mean: 15.1
       score: 24.5
       weight: 0.15
-    base: 30.73
+    base: 31.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.14
+    uncapped: 33.32
   coverage:
     artifact_dirs: 12
     catalog_earned: 39.0
@@ -198,12 +204,12 @@ score:
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 24.9
     discoverability: 68.3
     operational_transparency: 42.9
   previous_composite: 32.1
@@ -220,8 +226,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

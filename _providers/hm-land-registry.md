@@ -15,13 +15,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,7 +37,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: paginated
+    oss_agent_tooling: na
+    pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.2
-  scored_at: '2026-11-28'
+  score: 37.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -134,7 +136,7 @@ apis:
   description: Operations regarding titles
   name: HM Land Registry Titles API
   slug: hm-land-registry-titles-api
-artifact_total: 54
+artifact_total: 76
 asyncapis:
 - description: Event surface of the HM Land Registry Business Gateway. As an application to change the Land Register moves through HMLR processing, HMLR raises notifications about it. Business units retrieve their n
   name: HM Land Registry Business Gateway Notifications
@@ -171,6 +173,51 @@ collections:
   name: Use Land and Property Data API
   slug: open-hm-land-registry-use-land-property-data
 common:
+- group: design
+  href: https://artifacts.apis.io/hm-land-registry/rules/hm-land-registry-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hm-land-registry-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hm-land-registry/json-ld/hm-land-registry-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/hm-land-registry-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/hm-land-registry/vocabulary/hm-land-registry-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/hm-land-registry-vocabulary.yml
+- group: docs
+  href: https://artifacts.apis.io/hm-land-registry/asyncapi/hm-land-registry-business-gateway-notifications-asyncapi.yml
+  title: ''
+  type: AsyncAPI
+  url: asyncapi/hm-land-registry-business-gateway-notifications-asyncapi.yml
+- group: operate
+  href: https://artifacts.apis.io/hm-land-registry/lifecycle/hm-land-registry-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/hm-land-registry-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/hm-land-registry/hosts/hm-land-registry-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hm-land-registry-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/hm-land-registry/integrations/hm-land-registry-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/hm-land-registry-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/hm-land-registry/vendors/hm-land-registry-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/hm-land-registry-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/hm-land-registry/packages/hm-land-registry-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/hm-land-registry-packages.yml
 - group: company
   title: ''
   type: Newsroom
@@ -317,16 +364,6 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/hm-land-registry-mcp.yml
-- group: build
-  href: https://artifacts.apis.io/hm-land-registry/mcp/hm-land-registry-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/hm-land-registry-tool-crosswalk.yml
-- group: agent
-  href: https://artifacts.apis.io/hm-land-registry/llms/hm-land-registry-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/hm-land-registry-llms.txt
 - group: design
   href: https://artifacts.apis.io/hm-land-registry/conformance/hm-land-registry-conformance.yml
   title: ''
@@ -486,6 +523,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/hm-land-registry-data-license.yml
+coverage:
+  checked: '2026-12-09'
+  detail: Business Gateway API requires a client certificate and account, blocking contract discovery.
+  evidence:
+  - status: '403'
+    url: https://businessgateway.landregistry.gov.uk/bg2/api
+  reason: auth-required
+  state: gated
 created: '2026-07-26'
 description: 'HM Land Registry is the non-ministerial government department that registers the ownership of land and property in England and Wales, guaranteeing title to more than 26 million registered estates. In a United Kingdom market that has no MLS and no cooperative listing standard — residential listings are controlled by the Rightmove and Zoopla duopoly and reach them through agency CRM software — HMLR is the counterweight, and it sits at the legal foundation of the value chain rather than at the consumer end: it is the authoritative source of who owns what, what it sold for, and where its boundaries are, and every conveyancing transaction in England and Wales terminates at its register. Its API posture is genuinely and unusually good for a registry, but it is split into three tiers that should never be conflated. First, a real open layer: the landregistry.data.gov.uk platform serves a live, anonymous, unauthenticated SPARQL 1.1 endpoint plus a W3C Linked Data API over Price Paid
   Data and the UK House Price Index, with JSON/CSV/Turtle content negotiation, alongside bulk Price Paid CSVs and INSPIRE index polygons — all under the Open Government Licence v3.0 with no signup, no key and no fee. Second, a self-serve keyed tier: the Use land and property data service issues an API key automatically on account creation and exposes a documented REST API for dataset metadata and signed download URLs, but the datasets behind it require a signed licence per dataset and some are chargeable — the Registered Leases commercial licence is £5,000 a year plus VAT, and the National Polygon Service, which holds the title boundary polygons and the title number to UPRN lookup, is £20,000 a year plus VAT. A state registry selling the spatial extent of the public record back to the public is the finding, and it is recorded here plainly. Third, the Business Gateway: the B2B channel that conveyancers and their case management systems use to submit applications to change the register, order
@@ -509,6 +554,7 @@ examples:
 - key_count: 5
   name: HM Land Registry Submit An Application 1.0 Test Stubs
   slug: hm-land-registry-submit-an-application-1.0-test-stubs
+image: https://www.gov.uk/assets/collections/govuk-opengraph-image-4196a4d6333cf92aaf720047f56cfd91b3532d7635fc21ebcf0d5897df6b5f77.png
 json_schemas:
 - name: Hm Land Registry Application Accepted Priority Pending
   property_count: 1
@@ -531,9 +577,15 @@ json_schemas:
 - name: Hm Land Registry Application Correspondence Despatched
   property_count: 1
   slug: hm-land-registry-application-correspondence-despatched
+- name: ApplicationCreationDataResponse
+  property_count: 1
+  slug: hm-land-registry-application-creation-data-response
 - name: Hm Land Registry Application Error
   property_count: 1
   slug: hm-land-registry-application-error
+- name: ApplicationInformationDataResponse
+  property_count: 1
+  slug: hm-land-registry-application-information-data-response
 - name: Hm Land Registry Application Message Failed
   property_count: 1
   slug: hm-land-registry-application-message-failed
@@ -543,6 +595,68 @@ json_schemas:
 - name: Hm Land Registry Application Validation Failed
   property_count: 1
   slug: hm-land-registry-application-validation-failed
+- name: AttachADocumentRequest
+  property_count: 1
+  slug: hm-land-registry-attach-adocument-request
+- name: AttachAMessageRequest
+  property_count: 1
+  slug: hm-land-registry-attach-amessage-request
+- name: BulkAcknowledgeResult
+  property_count: 2
+  slug: hm-land-registry-bulk-acknowledge-result
+- name: DatasetHistoryResponse
+  property_count: 3
+  slug: hm-land-registry-dataset-history-response
+- name: DatasetListResponse
+  property_count: 2
+  slug: hm-land-registry-dataset-list-response
+- name: DatasetResponse
+  property_count: 2
+  slug: hm-land-registry-dataset-response
+- name: DocumentUploadUrlDataResponse
+  property_count: 1
+  slug: hm-land-registry-document-upload-url-data-response
+- name: DocumentUploadUrlRequest
+  property_count: 1
+  slug: hm-land-registry-document-upload-url-request
+- name: DownloadResponse
+  property_count: 2
+  slug: hm-land-registry-download-response
+- name: ECDResponseData
+  property_count: 5
+  slug: hm-land-registry-ecdresponse-data
+- name: NotificationResponse
+  property_count: 10
+  slug: hm-land-registry-notification-response
+- name: OfficialCopiesResponse
+  property_count: 8
+  slug: hm-land-registry-official-copies-response
+- name: OfficialSearchAcceptedResponseData
+  property_count: 5
+  slug: hm-land-registry-official-search-accepted-response-data
+- name: OfficialSearchCreatedResponseData
+  property_count: 8
+  slug: hm-land-registry-official-search-created-response-data
+- name: OfficialSearchRequest
+  property_count: 7
+  slug: hm-land-registry-official-search-request
+- name: RegisteredProprietorsResponse
+  property_count: 1
+  slug: hm-land-registry-registered-proprietors-response
+- name: StatusDataResponse
+  property_count: 1
+  slug: hm-land-registry-status-data-response
+- name: SubstantiveApplication
+  property_count: 1
+  slug: hm-land-registry-substantive-application
+- name: TitleResponse
+  property_count: 24
+  slug: hm-land-registry-title-response
+jsonld:
+- class_count: 120
+  name: Hm Land Registry Context
+  property_count: 267
+  slug: hm-land-registry-context
 layout: provider
 modified: '2026-10-06'
 name: HM Land Registry
@@ -551,11 +665,11 @@ network: true
 overview: 'HM Land Registry publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Application information API, Attach a document API, Attach a message API, and 14 more. Tagged areas include Real Estate, United Kingdom, Land Registry, Open Data, and Title.
 
 
-  The HM Land Registry catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The HM Land Registry catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  HM Land Registry''s developer surface includes engineering blog, authentication, documentation, API reference, signup flow, support, sandbox, and 64 more developer resources.'
-random_paper: 21
+  HM Land Registry''s developer surface includes engineering blog, authentication, documentation, API reference, signup flow, support, sandbox, and 71 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 110
@@ -571,7 +685,7 @@ rules:
   slug: hm-land-registry-rules
 score:
   band: strong
-  composite: 55.3
+  composite: 59.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -586,24 +700,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.45
+    base: 58.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.31
+    uncapped: 59.87
   coverage:
-    artifact_dirs: 39
-    catalog_earned: 47.0
+    artifact_dirs: 43
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.0
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.6
   facets:
     access_clarity: 51.1
-    contract_governance: 31.8
-    contract_quality: 61.1
-    developer_ergonomics: 67.3
-    discoverability: 69.6
-    operational_transparency: 28.6
+    contract_governance: 22.0
+    contract_quality: 74.6
+    developer_ergonomics: 72.7
+    discoverability: 73.2
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -629,8 +743,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -644,18 +758,18 @@ security:
 - kind: domain-security
   name: HM Land Registry Domain Security
   slug: hm-land-registry-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC
 - kind: vulnerability-disclosure
   name: HM Land Registry Vulnerability Disclosure
   slug: hm-land-registry-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 4
 skills:
-- name: Check a title before you order
+- name: check-a-title-before-you-order
   slug: hm-land-registry-check-a-title-before-you-order
-- name: Download bulk property ownership datasets
+- name: download-bulk-property-ownership-datasets
   slug: hm-land-registry-download-bulk-property-datasets
-- name: Lodge an application to change the Land Register
+- name: lodge-an-application-to-change-the-land-register
   slug: hm-land-registry-lodge-an-application-to-change-the-register
 - name: Query open Price Paid Data and the House Price Index
   slug: hm-land-registry-query-open-price-paid-data

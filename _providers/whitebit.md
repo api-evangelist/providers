@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.1
-  scored_at: '2026-11-28'
+  score: 57.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 76
   human_in_the_loop: 6
@@ -394,6 +396,7 @@ common:
   type: Newsroom
   url: https://whitebit.com/m/media
 - group: company
+  href: https://blog.whitebit.com/en
   title: ''
   type: Blog
   url: https://blog.whitebit.com/en?utm_source=whitebit_exchange
@@ -495,6 +498,14 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/whitebit-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/whitebit-exchange/whitebit-mcp-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/whitebit-exchange/whitebit-mcp
 created: '2026-10-13'
 description: WhiteBIT is a European centralized cryptocurrency exchange offering spot, collateral (margin/futures) trading, and account/wallet services, with public and private REST APIs (v1/v4), OAuth 2.0, and a WebSocket API.
 image: https://static.whitebit.com/img/og-image-en.png
@@ -618,8 +629,8 @@ overview: 'WhiteBIT publishes 6 API contracts, indexed on the [APIs.io](https://
   The WhiteBIT catalog on APIs.io includes 41 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  WhiteBIT''s developer surface includes changelog, engineering blog, signup flow, authentication, documentation, API reference, getting-started guide, and 35 more developer resources.'
-random_paper: 6
+  WhiteBIT''s developer surface includes changelog, engineering blog, signup flow, authentication, documentation, API reference, getting-started guide, and 37 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 113
@@ -635,7 +646,7 @@ rules:
   slug: whitebit-rules
 score:
   band: strong
-  composite: 54.3
+  composite: 55.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -650,9 +661,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 52.63
+    base: 54.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.26
+    uncapped: 55.7
   coverage:
     artifact_dirs: 34
     catalog_earned: 60.8
@@ -660,12 +671,12 @@ score:
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.4
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
     contract_quality: 71.5
-    developer_ergonomics: 61.9
+    developer_ergonomics: 69.1
     discoverability: 73.3
     operational_transparency: 33.3
   previous_composite: 54.3
@@ -684,8 +695,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.6
-  scored_at: '2026-11-28'
+  score: 56.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Primary GraphQL API for companies, tests, test sessions, live interviews, and interview templates. Authenticated with an API key.
@@ -58,6 +60,23 @@ apis:
   baseurl_source: declared
   description: The Organization API from Codesignal — 5 operation(s) for organization.
   name: Codesignal Organization API
+  phrasing_intents:
+  - id: getApiV1OrganizationsMembers
+    intent: List members of my organization
+    question: Who are the members of my organization?
+  - id: getApiV1OrganizationsMembersByMemberId
+    intent: Get one organization member
+    question: What are the details of a specific organization member?
+  - id: getApiV1OrganizationsMembersSkillSets
+    intent: List skill sets of organization members
+    question: Which skill sets do my organization's members have?
+  - id: getApiV1OrganizationsMembersProgress
+    intent: List progress of organization members
+    question: How far are my organization's members along in their learning?
+  - id: getApiV1OrganizationsMembersByMemberIdProgress
+    intent: Get progress for one member
+    question: What is the learning progress of a specific member?
+  phrasing_ops: 5
   slug: codesignal-organization-api
 artifact_total: 18
 asyncapis:
@@ -248,6 +267,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/codesignal-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/codesignal/learn_cosmo-chat
 created: '2026-07-17'
 description: CodeSignal is a technical interview and skills-assessment platform used by companies to screen, interview, and upskill software engineers. Its developer surface includes a GraphQL API (companies, tests, test sessions, interviews, and interview templates), a versioned Learn REST API (OpenAPI 3.1) for organization members, skill sets, and learning progress, a webhook event API covering assessment, candidate, auditor, and live-interview workflows with HMAC-SHA256 signed deliveries, and an official remote MCP server that lets AI agents work with assessments, candidate sessions, and interviews. CodeSignal is backed by Menlo Ventures.
 finops:
@@ -274,7 +297,7 @@ overview: 'Codesignal publishes 1 API contract, indexed on the [APIs.io](https:/
   The Codesignal catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Codesignal''s developer surface includes engineering blog, authentication, documentation, API reference, support, pricing, signup flow, and 32 more developer resources.'
+  Codesignal''s developer surface includes engineering blog, authentication, documentation, API reference, support, pricing, signup flow, and 33 more developer resources.'
 plans:
 - name: Codesignal Plans Pricing
   plan_count: 11
@@ -282,7 +305,7 @@ plans:
 - name: Codesignal Price Estimates
   plan_count: 0
   slug: codesignal-price-estimates
-random_paper: 9
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -303,7 +326,7 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: strong
-  composite: 57.3
+  composite: 57.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -312,9 +335,9 @@ score:
       mean: 18.4
       score: 45.1
       weight: 0.15
-    base: 53.26
+    base: 53.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.26
+    uncapped: 57.04
   coverage:
     artifact_dirs: 37
     catalog_earned: 56.5
@@ -322,12 +345,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 53.4
-    developer_ergonomics: 47.0
+    developer_ergonomics: 45.9
     discoverability: 75.0
     operational_transparency: 35.7
   previous_composite: 57.3
@@ -346,8 +369,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

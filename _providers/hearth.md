@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,10 +42,41 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
-api_count: 0
-artifact_total: 2
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: Hearth provides a business‑management platform for residential home‑improvement contractors. Public documentation is available but no machine‑readable contract was found.
+  name: Hearth API
+  slug: hearth-api
+artifact_total: 3
 common:
+- group: operate
+  href: https://artifacts.apis.io/hearth/changelog/hearth-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/hearth-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/hearth/hosts/hearth-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hearth-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/hearth/vendors/hearth-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/hearth-vendors.yml
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://gethearth.com/whats-new/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.gethearth.com/categories/getting-started-DMLnmidcdD
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://help.gethearth.com/
 - group: company
   title: ''
   type: Website
@@ -90,11 +123,6 @@ common:
   title: ''
   type: DomainSecurity
   url: security/hearth-domain-security.yml
-- group: agent
-  href: https://artifacts.apis.io/hearth/llms/hearth-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/hearth-llms.txt
 - group: commercial
   href: https://artifacts.apis.io/hearth/terms/hearth-terms-of-service.yml
   title: ''
@@ -120,6 +148,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/hearth-data-license.yml
+coverage:
+  checked: '2026-12-09'
+  detail: No OpenAPI, GraphQL, AsyncAPI, gRPC, or WSDL contract could be retrieved; only a GraphQL endpoint returned 404.
+  evidence:
+  - status: 404
+    url: https://api.gethearth.com/graphql
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: Hearth is a business-management platform for residential home-improvement contractors and trades professionals. It bundles customer financing (a marketplace of 18+ lenders with $0 dealer fees), quotes and estimates, digital contracts and e-signature, invoicing and payments, client management, and scheduling, together with Harper, a 24/7 AI receptionist that answers calls, handles follow-ups, and creates social content. Hearth serves 16+ residential contracting verticals including roofing, HVAC, plumbing, landscaping, fencing, and flooring, and is backed by 8vc.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/hearth.png
@@ -128,14 +164,14 @@ modified: '2026-07-19'
 name: Hearth
 nav: Providers
 network: true
-overview: 'Hearth is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Contractors, Home Improvement, Financing, and Payments.
+overview: 'Hearth is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Contractors, Home Improvement, Financing, and Payments.
 
 
-  Hearth''s developer surface includes pricing, engineering blog, support, signup flow, and 13 more developer resources.'
-random_paper: 12
+  Hearth''s developer surface includes changelog, getting-started guide, documentation, pricing, engineering blog, support, signup flow, and 15 more developer resources.'
+random_paper: 20
 score:
   band: emerging
-  composite: 18.2
+  composite: 25.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -144,35 +180,36 @@ score:
       mean: 19.5
       score: 17.9
       weight: 0.15
-    base: 18.42
+    base: 25.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.17
+    uncapped: 25.08
   coverage:
-    artifact_dirs: 11
-    catalog_earned: 27.0
+    artifact_dirs: 18
+    catalog_earned: 32.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 88.0
+    catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.9
   facets:
     access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
-    discoverability: 55.4
-    operational_transparency: 9.5
+    developer_ergonomics: 27.9
+    discoverability: 64.3
+    operational_transparency: 23.8
   previous_composite: 18.2
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
     score: 17.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

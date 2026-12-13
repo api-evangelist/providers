@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 48.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -66,26 +68,87 @@ apis:
   baseurl_source: spec
   description: Create and manage Retool applications. Apps are the core visual building blocks created in the Retool editor.
   name: Retool Apps API
+  phrasing_intents:
+  - id: listApps
+    intent: List all apps in the organization
+    question: Which apps exist across my whole Retool organization?
+  - id: createApp
+    intent: Create a new empty app
+    question: How do I create a blank new app to build a dashboard in?
+  - id: getApp
+    intent: Get an app's details
+    question: What are the configuration and access settings of one app?
+  - id: updateApp
+    intent: Rename or move an app
+    question: How do I rename an existing app?
+  - id: deleteApp
+    intent: Permanently delete an app
+    question: How do I delete an app I no longer use?
+  phrasing_ops: 5
   slug: retool-apps-api
 - baseURL: https://api.retool.com/v1
   baseurl_source: spec
   description: Organize apps, resources, and workflows into folders for better team organization.
   name: Retool Folders API
+  phrasing_intents:
+  - id: listFolders
+    intent: List folders in the organization
+    question: Which folders exist in my Retool organization?
+  - id: createFolder
+    intent: Create a folder to organize apps, resources or workflows
+    question: How do I create a folder to group my apps?
+  phrasing_ops: 2
   slug: retool-folders-api
 - baseURL: https://api.retool.com/v1
   baseurl_source: spec
   description: Manage groups and group membership. Groups control access to apps, resources, and workflows within the organization.
   name: Retool Groups API
+  phrasing_intents:
+  - id: listGroups
+    intent: List all groups in the organization
+    question: Which groups exist in my Retool organization?
+  - id: createGroup
+    intent: Create a new group
+    question: How do I create a group to organize users?
+  - id: addGroupMember
+    intent: Add a user to a group
+    question: How do I give a user access to everything a group owns?
+  - id: removeGroupMember
+    intent: Remove a user from a group
+    question: How do I take a user's access away by removing them from a group?
+  phrasing_ops: 4
   slug: retool-groups-api
 - baseURL: https://api.retool.com/v1
   baseurl_source: spec
   description: Manage data source connections (databases, APIs, services) that power Retool queries.
   name: Retool Resources API
+  phrasing_intents:
+  - id: listResources
+    intent: List data source connections
+    question: Which databases and third-party integrations are configured in my organization?
+  phrasing_ops: 1
   slug: retool-resources-api
 - baseURL: https://api.retool.com/v1
   baseurl_source: spec
   description: Create, read, update, and delete users within a Retool organization. Manage user roles (admin, standard, end-user) and activation status.
   name: Retool Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List all users in the organization
+    question: Who are all the users in my Retool organization?
+  - id: createUser
+    intent: Add a new user to the organization
+    question: How do I invite a new person to my Retool organization?
+  - id: getUser
+    intent: Get a user's profile and groups
+    question: What admin status and group memberships does a particular user have?
+  - id: updateUser
+    intent: Update a user's name, admin status or disable them
+    question: How do I make an existing user an administrator?
+  - id: deleteUser
+    intent: Permanently remove a user
+    question: What happens to a user's access when I delete them?
+  phrasing_ops: 5
   slug: retool-users-api
 artifact_total: 53
 collections:
@@ -231,6 +294,10 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.retool.com/llms.txt
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/tryretool/agent-plugins
 created: '2025-01-08'
 description: Retool is a low-code platform for building internal tools, dashboards, and admin panels quickly using pre-built UI components that connect to any database or API. Retool provides a management REST API for programmatically administering users, groups, apps, resources, permissions, and source control integrations. It supports enterprise features including SSO, SCIM 2.0 provisioning, self-hosting, and AI-powered app generation.
 examples:
@@ -325,7 +392,7 @@ overview: 'Retool publishes 1 API contract, indexed on the [APIs.io](https://api
   The Retool catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Retool''s developer surface includes authentication, documentation, API reference, engineering blog, changelog, support, GitHub presence, and 18 more developer resources.'
+  Retool''s developer surface includes authentication, documentation, API reference, engineering blog, changelog, support, GitHub presence, and 19 more developer resources.'
 plans:
 - name: Retool Plans Pricing
   plan_count: 8
@@ -333,7 +400,7 @@ plans:
 - name: Retool Price Estimates
   plan_count: 0
   slug: retool-price-estimates
-random_paper: 11
+random_paper: 17
 rate_limits:
 - limit_count: 3
   name: Retool Rate Limits
@@ -376,7 +443,7 @@ rules:
   slug: retool-rules
 score:
   band: developing
-  composite: 50.8
+  composite: 49.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -391,22 +458,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.43
+    base: 49.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.81
+    uncapped: 49.38
   coverage:
     artifact_dirs: 40
-    catalog_earned: 70.0
+    catalog_earned: 65.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.0
+    catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.4
   facets:
     access_clarity: 57.4
-    contract_governance: 31.8
+    contract_governance: 18.2
     contract_quality: 71.1
-    developer_ergonomics: 32.1
+    developer_ergonomics: 33.1
     discoverability: 66.7
     operational_transparency: 40.5
   previous_composite: 50.8
@@ -426,8 +493,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

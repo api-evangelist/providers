@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,8 +47,15 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.6
-  scored_at: '2026-11-28'
+  score: 32.7
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 158
+  human_in_the_loop: 0
+  name: MEF Agentic Access
+  operation_count: 257
+  slug: mef-agentic-access
+  summary_line: 257 operations · 158 acting
 api_count: 94
 apis:
 - description: MEF 133.1 streaming template — the AsyncAPI definition published by Mplify (formerly MEF) in the MEF LSO Interlude SDK, Kylie release. LSO Interlude is the Interface Reference Point between two Servic
@@ -104,11 +113,6 @@ apis:
   slug: mef-event-listeners-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
-  description: The events subscription API from MEF — 2 operation(s) for events subscription.
-  name: MEF events subscription API
-  slug: mef-events-subscription-api
-- baseURL: https://{server}:{port}{basePath}
-  baseurl_source: declared
   description: Mechanisms for BUS to subscribe/unsubscribe to *Notifications*.
   name: MEF Event Subscription Hub API
   slug: mef-eventsubscriptionhub-api
@@ -152,11 +156,6 @@ apis:
   description: The modifyTestJob API from MEF — 2 operation(s) for modifytestjob.
   name: MEF Modify Test Job API
   slug: mef-modifytestjob-api
-- baseURL: https://{server}:{port}{basePath}
-  baseurl_source: declared
-  description: The Buyer/Client's endpoint to send particular event types notifications to.
-  name: MEF Notification listeners API
-  slug: mef-notification-listeners-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The performanceJob API from MEF — 9 operation(s) for performancejob.
@@ -279,11 +278,6 @@ apis:
   slug: mef-topic-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
-  description: The trackingRecord API from MEF — 1 operation(s) for trackingrecord.
-  name: MEF Tracking Record API
-  slug: mef-trackingrecord-api
-- baseURL: https://{server}:{port}{basePath}
-  baseurl_source: declared
   description: The troubleTicket operations API from MEF — 3 operation(s) for troubleticket operations.
   name: MEF troubleTicket operations API
   slug: mef-troubleticket-operations-api
@@ -294,12 +288,22 @@ apis:
   slug: mef-workorder-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
-  description: The Performance Report API from MEF — 3 operation(s) for performance report.
+  description: The events subscription API from MEF, for events subscription.
+  name: MEF events subscription API
+  slug: mef-events-subscription-api
+- baseURL: https://{server}:{port}{basePath}
+  baseurl_source: declared
+  description: The Buyer/Client's endpoint to send particular event types notifications to.
+  name: MEF Notification listeners API
+  slug: mef-notification-listeners-api
+- baseURL: https://{server}:{port}{basePath}
+  baseurl_source: declared
+  description: The Performance Report API from MEF, for performance report.
   name: MEF Performance Report API
   slug: mef-performance-report-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
-  description: The Product Specification API from MEF — 2 operation(s) for product specification.
+  description: The Product Specification API from MEF, for product specification.
   name: MEF Product Specification API
   slug: mef-product-specification-api
 - baseURL: https://{server}:{port}{basePath}
@@ -309,15 +313,20 @@ apis:
   slug: mef-service-specification-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
-  description: The Test Result API from MEF — 2 operation(s) for test result.
+  description: The Test Result API from MEF, for test result.
   name: MEF Test Result API
   slug: mef-test-result-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
-  description: The Trouble Ticket API from MEF — 2 operation(s) for trouble ticket.
+  description: The trackingRecord API from MEF, for trackingrecord.
+  name: MEF Tracking Record API
+  slug: mef-trackingrecord-api
+- baseURL: https://{server}:{port}{basePath}
+  baseurl_source: declared
+  description: The Trouble Ticket API from MEF, for trouble ticket.
   name: MEF Trouble Ticket API
   slug: mef-trouble-ticket-api
-artifact_total: 161
+artifact_total: 283
 asyncapis:
 - description: ''
   name: MEF 133.1 streaming template
@@ -609,6 +618,50 @@ collections:
   name: WorkOrder Management Notification
   slug: open-mef-lso-sonata-workorder-notification
 common:
+- group: agent
+  href: https://artifacts.apis.io/mef/agentic-access/mef-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/mef-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/mef/rules/mef-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mef-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mef/json-ld/mef-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/mef-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/mef/vocabulary/mef-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/mef-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/mef/lifecycle/mef-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/mef-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/mef/hosts/mef-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/mef-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/mef/vendors/mef-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/mef-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/mef/packages/mef-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/mef-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.mplify.net/news/
 - group: other
   href: https://artifacts.apis.io/mef/capabilities/mef-capability-edges.yml
   title: ''
@@ -869,10 +922,384 @@ common:
   title: ''
   type: DataLicense
   url: data-license/mef-data-license.yml
+coverage:
+  checked: '2026-12-10'
+  detail: 'Identity guard (roadmap#1203): the record names MEF, but the body the pass wrote describes a different business -- the recorded name ''MEF'' was replaced with ''Mplify Alliance'', which shares nothing with it'
+  evidence:
+  - status: null
+    url: https://www.mplify.net/
+  reason: domain-reassigned
+  state: none
 created: '2026-07-25'
 description: 'MEF — rebranded as Mplify Alliance on 24 June 2025 — is a US-headquartered nonprofit industry alliance of network, cloud, cybersecurity and enterprise organizations that defines the standards behind Carrier Ethernet, SD-WAN, SASE and Network-as-a-Service, and that publishes the LSO (Lifecycle Service Orchestration) API suite used by carriers to automate wholesale and inter-provider business and operational transactions. MEF sits on the wireline/standards side of the telecom value chain: it does not operate a network and sells no connectivity, it produces specifications, SDKs, an interop test service and the MEF 3.0 LSO API Certification Program that service providers and their software vendors implement. Its API posture is unusually open for this sector — the LSO Cantata, Sonata, Allegro, Interlude, Legato and Presto SDKs are published as Apache-2.0 OpenAPI documents in the public MEF-GIT GitHub organization, and lso.mplify.net is a genuine, no-login developer portal with an
   API catalog, payload catalog, an API blending tool and SDK release downloads. The membership wall sits one layer in, not around the specs: the per-API Developer Guides on GitHub and the test-requirements documents on the Mplify wiki are member-only, while the machine-readable API definitions themselves are free to anyone. On network APIs MEF is a GSMA Open Gateway MOU signatory (announced 11 November 2025, alongside the GSMA, the Linux Foundation and TM Forum) and ships a pre-standard LSO Quality on Demand payload schema explicitly aligned to the CAMARA QoD API — it complements CAMARA on the wireline side rather than exposing CAMARA endpoints itself, because it has no network to expose.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: Alarm_Common
+  property_count: 16
+  slug: mef-alarm-common
+- name: Alarm
+  property_count: 25
+  slug: mef-alarm
+- name: Appointment_Create
+  property_count: 5
+  slug: mef-appointment-create
+- name: Appointment_Find
+  property_count: 6
+  slug: mef-appointment-find
+- name: Appointment
+  property_count: 9
+  slug: mef-appointment
+- name: Appointment_Update
+  property_count: 5
+  slug: mef-appointment-update
+- name: AsyncAPIModel
+  property_count: 0
+  slug: mef-async-apimodel
+- name: CancelFaultManagementJob
+  property_count: 5
+  slug: mef-cancel-fault-management-job
+- name: CancelFaultManagementJobStateChangeEvent
+  property_count: 4
+  slug: mef-cancel-fault-management-job-state-change-event
+- name: CancelPerformanceJob
+  property_count: 5
+  slug: mef-cancel-performance-job
+- name: CancelPerformanceJobStateChangeEvent
+  property_count: 4
+  slug: mef-cancel-performance-job-state-change-event
+- name: CancelProductOrder_Create
+  property_count: 4
+  slug: mef-cancel-product-order-create
+- name: CancelProductOrder_Find
+  property_count: 4
+  slug: mef-cancel-product-order-find
+- name: CancelProductOrder
+  property_count: 9
+  slug: mef-cancel-product-order
+- name: CancelTestJob_Common
+  property_count: 2
+  slug: mef-cancel-test-job-common
+- name: CancelTestJob
+  property_count: 7
+  slug: mef-cancel-test-job
+- name: CimIncident
+  property_count: 19
+  slug: mef-cim-incident
+- name: CustomerBill_Find
+  property_count: 6
+  slug: mef-customer-bill-find
+- name: CustomerBillItem
+  property_count: 15
+  slug: mef-customer-bill-item
+- name: CustomerBill
+  property_count: 25
+  slug: mef-customer-bill
+- name: EventSubscriptionInput
+  property_count: 2
+  slug: mef-event-subscription-input
+- name: EventSubscription
+  property_count: 3
+  slug: mef-event-subscription
+- name: FaultManagementJobComplexQuery_Create
+  property_count: 12
+  slug: mef-fault-management-job-complex-query-create
+- name: FaultManagementJob_Create
+  property_count: 10
+  slug: mef-fault-management-job-create
+- name: FaultManagementJobReportPreparationErrorEvent
+  property_count: 4
+  slug: mef-fault-management-job-report-preparation-error-event
+- name: FaultManagementJob
+  property_count: 16
+  slug: mef-fault-management-job
+- name: FaultManagementReportComplexQuery_Create
+  property_count: 13
+  slug: mef-fault-management-report-complex-query-create
+- name: FaultManagementReport_Find
+  property_count: 11
+  slug: mef-fault-management-report-find
+- name: FaultManagementReport
+  property_count: 15
+  slug: mef-fault-management-report
+- name: GeographicAddress
+  property_count: 9
+  slug: mef-geographic-address
+- name: GeographicAddressValidation_Create
+  property_count: 2
+  slug: mef-geographic-address-validation-create
+- name: GeographicAddressValidation
+  property_count: 6
+  slug: mef-geographic-address-validation
+- name: GeographicSite_Query
+  property_count: 7
+  slug: mef-geographic-site-query
+- name: GeographicSite
+  property_count: 10
+  slug: mef-geographic-site
+- name: Incident_Find
+  property_count: 13
+  slug: mef-incident-find
+- name: Incident
+  property_count: 18
+  slug: mef-incident
+- name: MEFModifyProductOrderItemRequestedDeliveryDate_Create
+  property_count: 3
+  slug: mef-mefmodify-product-order-item-requested-delivery-date-create
+- name: MEFModifyProductOrderItemRequestedDeliveryDate
+  property_count: 7
+  slug: mef-mefmodify-product-order-item-requested-delivery-date
+- name: MEFProduct_Find
+  property_count: 12
+  slug: mef-mefproduct-find
+- name: MEFProductOrderCharge_Find
+  property_count: 6
+  slug: mef-mefproduct-order-charge-find
+- name: MEFProductOrderCharge
+  property_count: 10
+  slug: mef-mefproduct-order-charge
+- name: MEFProductOrderCharge_Update
+  property_count: 1
+  slug: mef-mefproduct-order-charge-update
+- name: MEFProduct
+  property_count: 19
+  slug: mef-mefproduct
+- name: ModifyFaultManagementJob_Create
+  property_count: 9
+  slug: mef-modify-fault-management-job-create
+- name: ModifyFaultManagementJob
+  property_count: 13
+  slug: mef-modify-fault-management-job
+- name: ModifyFaultManagementJobStateChangeEvent
+  property_count: 4
+  slug: mef-modify-fault-management-job-state-change-event
+- name: ModifyPerformanceJob_Create
+  property_count: 7
+  slug: mef-modify-performance-job-create
+- name: ModifyPerformanceJob
+  property_count: 11
+  slug: mef-modify-performance-job
+- name: ModifyPerformanceJobStateChangeEvent
+  property_count: 4
+  slug: mef-modify-performance-job-state-change-event
+- name: ModifyTestJob_Common
+  property_count: 10
+  slug: mef-modify-test-job-common
+- name: ModifyTestJob
+  property_count: 15
+  slug: mef-modify-test-job
+- name: PerformanceJobComplexQuery_Create
+  property_count: 9
+  slug: mef-performance-job-complex-query-create
+- name: PerformanceJob_Create
+  property_count: 7
+  slug: mef-performance-job-create
+- name: PerformanceJobReportPreparationErrorEvent
+  property_count: 4
+  slug: mef-performance-job-report-preparation-error-event
+- name: PerformanceJob
+  property_count: 13
+  slug: mef-performance-job
+- name: PerformanceProfile_Create
+  property_count: 9
+  slug: mef-performance-profile-create
+- name: PerformanceProfile
+  property_count: 14
+  slug: mef-performance-profile
+- name: PerformanceProfile_Update
+  property_count: 8
+  slug: mef-performance-profile-update
+- name: PricingDiscovery_Request
+  property_count: 5
+  slug: mef-pricing-discovery-request
+- name: PricingDiscovery
+  property_count: 6
+  slug: mef-pricing-discovery
+- name: ProductCategory
+  property_count: 8
+  slug: mef-product-category
+- name: ProductOfferingAvailability_Request
+  property_count: 5
+  slug: mef-product-offering-availability-request
+- name: ProductOfferingAvailability
+  property_count: 6
+  slug: mef-product-offering-availability
+- name: ProductOffering_Find
+  property_count: 14
+  slug: mef-product-offering-find
+- name: ProductOfferingQualification_Create
+  property_count: 7
+  slug: mef-product-offering-qualification-create
+- name: ProductOfferingQualification_Find
+  property_count: 6
+  slug: mef-product-offering-qualification-find
+- name: ProductOfferingQualification
+  property_count: 13
+  slug: mef-product-offering-qualification
+- name: ProductOffering
+  property_count: 26
+  slug: mef-product-offering
+- name: ProductOrder_Create
+  property_count: 5
+  slug: mef-product-order-create
+- name: ProductOrder_Find
+  property_count: 7
+  slug: mef-product-order-find
+- name: ProductOrder
+  property_count: 14
+  slug: mef-product-order
+- name: ProductOrder_Update
+  property_count: 5
+  slug: mef-product-order-update
+- name: Quote_Create
+  property_count: 9
+  slug: mef-quote-create
+- name: Quote_Find
+  property_count: 9
+  slug: mef-quote-find
+- name: QuoteOperationData
+  property_count: 2
+  slug: mef-quote-operation-data
+- name: Quote
+  property_count: 18
+  slug: mef-quote
+- name: ResumeTestJob_Common
+  property_count: 2
+  slug: mef-resume-test-job-common
+- name: ResumeTestJob
+  property_count: 7
+  slug: mef-resume-test-job
+- name: SearchTimeSlot_Create
+  property_count: 2
+  slug: mef-search-time-slot-create
+- name: SearchTimeSlot
+  property_count: 3
+  slug: mef-search-time-slot
+- name: ServiceAttributeValueChangeEvent
+  property_count: 4
+  slug: mef-service-attribute-value-change-event
+- name: ServiceCreateEvent
+  property_count: 4
+  slug: mef-service-create-event
+- name: ServiceDeleteEvent
+  property_count: 4
+  slug: mef-service-delete-event
+- name: ServiceOrder_Create
+  property_count: 9
+  slug: mef-service-order-create
+- name: ServiceOrder
+  property_count: 16
+  slug: mef-service-order
+- name: Service
+  property_count: 16
+  slug: mef-service
+- name: ServiceStateChangeEvent
+  property_count: 4
+  slug: mef-service-state-change-event
+- name: SuspendTestJob_Common
+  property_count: 2
+  slug: mef-suspend-test-job-common
+- name: SuspendTestJob
+  property_count: 7
+  slug: mef-suspend-test-job
+- name: tapi.connectivity.ConnectionEndPoint
+  property_count: 12
+  slug: mef-tapi-connectivity-connection-end-point
+- name: tapi.connectivity.Connection
+  property_count: 10
+  slug: mef-tapi-connectivity-connection
+- name: tapi.connectivity.connectivitycontext.ConnectivityService
+  property_count: 41
+  slug: mef-tapi-connectivity-connectivitycontext-connectivity-service
+- name: tapi.connectivity.CreateConnectivityServiceOutput
+  property_count: 1
+  slug: mef-tapi-connectivity-create-connectivity-service-output
+- name: tapi.connectivity.DeleteConnectivityServiceOutput
+  property_count: 1
+  slug: mef-tapi-connectivity-delete-connectivity-service-output
+- name: tapi.connectivity.GetConnectionDetailsInput
+  property_count: 1
+  slug: mef-tapi-connectivity-get-connection-details-input
+- name: tapi.connectivity.GetConnectivityServiceDetailsOutput
+  property_count: 1
+  slug: mef-tapi-connectivity-get-connectivity-service-details-output
+- name: tapi.connectivity.GetConnectivityServiceListOutput
+  property_count: 1
+  slug: mef-tapi-connectivity-get-connectivity-service-list-output
+- name: tapi.connectivity.UpdateConnectivityServiceOutput
+  property_count: 1
+  slug: mef-tapi-connectivity-update-connectivity-service-output
+- name: tapi.path.computation.ComputeP2PPathInput
+  property_count: 1
+  slug: mef-tapi-path-computation-compute-p2-ppath-input
+- name: tapi.path.computation.ComputeP2PPathOutput
+  property_count: 1
+  slug: mef-tapi-path-computation-compute-p2-ppath-output
+- name: tapi.path.computation.DeleteP2PPathInput
+  property_count: 1
+  slug: mef-tapi-path-computation-delete-p2-ppath-input
+- name: tapi.path.computation.DeleteP2PPathOutput
+  property_count: 1
+  slug: mef-tapi-path-computation-delete-p2-ppath-output
+- name: tapi.path.computation.OptimizeP2PPathInput
+  property_count: 1
+  slug: mef-tapi-path-computation-optimize-p2-ppath-input
+- name: tapi.path.computation.OptimizeP2PPathOutput
+  property_count: 1
+  slug: mef-tapi-path-computation-optimize-p2-ppath-output
+- name: tapi.topology.GetLinkDetailsInput
+  property_count: 1
+  slug: mef-tapi-topology-get-link-details-input
+- name: tapi.topology.GetNodeDetailsInput
+  property_count: 1
+  slug: mef-tapi-topology-get-node-details-input
+- name: tapi.topology.GetNodeEdgePointDetailsInput
+  property_count: 1
+  slug: mef-tapi-topology-get-node-edge-point-details-input
+- name: tapi.topology.GetNodeEdgePointDetailsOutput
+  property_count: 1
+  slug: mef-tapi-topology-get-node-edge-point-details-output
+- name: tapi.topology.GetTopologyDetailsOutput
+  property_count: 1
+  slug: mef-tapi-topology-get-topology-details-output
+- name: tapi.topology.GetTopologyListOutput
+  property_count: 1
+  slug: mef-tapi-topology-get-topology-list-output
+- name: tapi.topology.Link
+  property_count: 22
+  slug: mef-tapi-topology-link
+- name: tapi.topology.NodeRuleGroup
+  property_count: 11
+  slug: mef-tapi-topology-node-rule-group
+- name: tapi.topology.topology.Node
+  property_count: 20
+  slug: mef-tapi-topology-topology-node
+- name: TestJob_Common
+  property_count: 9
+  slug: mef-test-job-common
+- name: TestJob_Find
+  property_count: 7
+  slug: mef-test-job-find
+- name: TestJob
+  property_count: 17
+  slug: mef-test-job
+- name: TestProfile_Create
+  property_count: 9
+  slug: mef-test-profile-create
+- name: TestProfile
+  property_count: 14
+  slug: mef-test-profile
+- name: TopicSubscriptionRequest
+  property_count: 2
+  slug: mef-topic-subscription-request
+- name: TopicSubscription
+  property_count: 6
+  slug: mef-topic-subscription
+jsonld:
+- class_count: 120
+  name: Mef Context
+  property_count: 169
+  slug: mef-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server over HTTP.
@@ -885,11 +1312,11 @@ network: true
 overview: 'MEF publishes 94 API contracts, indexed on the [APIs.io](https://apis.io/) network as 54 APIs, including LSO Interlude MEF 133.1 streaming template, Alarm API, Appointment API, and 51 more. Tagged areas include Telecommunications, United States, Standards, LSO, and Network APIs.
 
 
-  The MEF catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
+  The MEF catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  MEF''s developer surface includes documentation, SDKs, tooling, getting-started guide, support, authentication, changelog, and 51 more developer resources.'
-random_paper: 0
+  MEF''s developer surface includes documentation, SDKs, tooling, getting-started guide, support, authentication, changelog, and 60 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -909,15 +1336,15 @@ scopes:
   slug: mef-scopes
   summary_line: 218 scopes · clientCredentials
 score:
-  band: developing
-  composite: 53.6
+  band: strong
+  composite: 59.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.19
+      contribution: 2.82
       facet: regulatory
       mean: 20.4
-      score: 35.0
+      score: 39.2
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -925,24 +1352,24 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 49.35
+    base: 54.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.61
+    uncapped: 59.52
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 39.5
+    artifact_dirs: 44
+    catalog_earned: 60.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 75.5
+    catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.9
   facets:
     access_clarity: 38.3
-    contract_governance: 18.2
-    contract_quality: 49.0
-    developer_ergonomics: 85.1
-    discoverability: 68.3
-    operational_transparency: 26.2
+    contract_governance: 22.0
+    contract_quality: 63.6
+    developer_ergonomics: 85.5
+    discoverability: 70.0
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -952,9 +1379,10 @@ score:
     - north-america
   previous_composite: 53.6
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 53
@@ -965,10 +1393,10 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 35.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 39.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 27.8
@@ -984,17 +1412,17 @@ security:
   summary_line: TLSv1.3 · DMARC
 skill_count: 6
 skills:
-- name: LSO Legato service order and inventory
+- name: lso-legato-service-order-and-inventory
   slug: mef-legato-service-order-and-inventory
-- name: LSO performance and fault management jobs
+- name: lso-performance-and-fault-management-jobs
   slug: mef-performance-and-fault-jobs
-- name: Run an LSO API as an MCP server
+- name: run-an-lso-api-as-an-mcp-server
   slug: mef-run-lso-mcp-server
-- name: LSO Sonata quote-to-order
+- name: lso-sonata-quote-to-order
   slug: mef-sonata-quote-to-order
-- name: Subscribe to LSO events
+- name: subscribe-to-lso-events
   slug: mef-subscribe-to-lso-events
-- name: LSO trouble ticket lifecycle
+- name: lso-trouble-ticket-lifecycle
   slug: mef-trouble-ticket-lifecycle
 slug: mef
 tags:

@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: documented
+    reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-28'
+  score: 32.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -53,7 +55,7 @@ agentic_access:
   operation_count: 49
   slug: expedia-group-agentic-access
   summary_line: 49 operations · 22 acting
-api_count: 5
+api_count: 7
 apis:
 - baseURL: https://test.ean.com/v3
   baseurl_source: spec
@@ -307,7 +309,37 @@ apis:
     question: Which dates are available at a property over a date range?
   phrasing_ops: 5
   slug: expedia-group-shopping-api
-artifact_total: 41
+- baseURL: https://apim.expedia.com
+  baseurl_source: declared
+  description: The Flight Details API from Expedia Group, for flight details.
+  name: Expedia Group Flight Details API
+  slug: expedia-group-flight-details-api
+- baseURL: https://apim.expedia.com
+  baseurl_source: declared
+  description: The Flight FareCalendar API from Expedia Group, for flight farecalendar.
+  name: Expedia Group Flight FareCalendar API
+  slug: expedia-group-flight-farecalendar-api
+- baseURL: https://apim.expedia.com
+  baseurl_source: declared
+  description: The Flight FlexSearch API from Expedia Group, for flight flexsearch.
+  name: Expedia Group Flight FlexSearch API
+  slug: expedia-group-flight-flexsearch-api
+- baseURL: https://apim.expedia.com
+  baseurl_source: declared
+  description: The Flight Links API from Expedia Group, for flight links.
+  name: Expedia Group Flight Links API
+  slug: expedia-group-flight-links-api
+- baseURL: https://apim.expedia.com
+  baseurl_source: declared
+  description: The Flight Listings API from Expedia Group, for flight listings.
+  name: Expedia Group Flight Listings API
+  slug: expedia-group-flight-listings-api
+- baseURL: https://apim.expedia.com
+  baseurl_source: declared
+  description: Information about campaigns, promotions, and other merchandising opportunities
+  name: Expedia Group Merchandising API
+  slug: expedia-group-merchandising-api
+artifact_total: 97
 collections:
 - collection_type: open
   name: Expedia Group EPS Deposit Bookings API
@@ -355,6 +387,93 @@ collections:
   name: Expedia Group EPS Deposit Bookings Shopping API
   slug: open-expedia-group-shopping-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/expedia-group/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.expediagroup.com/rapid/setup/changelog
+- group: design
+  href: https://artifacts.apis.io/expedia-group/rules/expedia-group-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/expedia-group-rules.yml
+- group: design
+  href: https://artifacts.apis.io/expedia-group/json-ld/expedia-group-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/expedia-group-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/expedia-group/vocabulary/expedia-group-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/expedia-group-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/expedia-group/data-model/expedia-group-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/expedia-group-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/expedia-group/errors/expedia-group-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/expedia-group-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/expedia-group/conformance/expedia-group-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/expedia-group-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/expedia-group/overlays/expedia-group-bookings-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/expedia-group-bookings-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/expedia-group/hosts/expedia-group-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/expedia-group-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/expedia-group/integrations/expedia-group-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/expedia-group-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/expedia-group/vendors/expedia-group-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/expedia-group-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.expediagroup.com/en-us/terms-of-use
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://partner.expediagroup.com/en-us/partner-support/privacy-statement
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://ir.expediagroup.com/news-and-events/media/
+- group: start
+  title: ''
+  type: Login
+  url: https://partner.expediagroup.com/en-us/log-in
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.expediagroup.com/en-us/about-us/leadership
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://developers.expediagroup.com/docs/changelog
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developers.expediagroup.com/
 - group: commercial
   href: https://artifacts.apis.io/expedia-group/plans/expedia-group-plans-pricing.yml
   title: ''
@@ -446,39 +565,183 @@ finops:
   slug: expedia-group-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/expedia-group.png
+json_schemas:
+- name: Chain
+  property_count: 3
+  slug: expedia-group-chain
+- name: ChangeRoomDetailsRequest
+  property_count: 6
+  slug: expedia-group-change-room-details-request
+- name: CommitChangeRoomRequestBody
+  property_count: 2
+  slug: expedia-group-commit-change-room-request-body
+- name: CompletePaymentSession
+  property_count: 3
+  slug: expedia-group-complete-payment-session
+- name: CreateItineraryRequest
+  property_count: 9
+  slug: expedia-group-create-itinerary-request
+- name: Deposit
+  property_count: 3
+  slug: expedia-group-deposit
+- name: FareCalendarResponse
+  property_count: 3
+  slug: expedia-group-fare-calendar-response
+- name: FlexSearchResponse
+  property_count: 3
+  slug: expedia-group-flex-search-response
+- name: FlightDetailsResponse
+  property_count: 8
+  slug: expedia-group-flight-details-response
+- name: FlightLinksRequest
+  property_count: 3
+  slug: expedia-group-flight-links-request
+- name: FlightLinksResponse
+  property_count: 3
+  slug: expedia-group-flight-links-response
+- name: FlightSearchResponse
+  property_count: 8
+  slug: expedia-group-flight-search-response
+- name: GuestReviews
+  property_count: 1
+  slug: expedia-group-guest-reviews
+- name: ItineraryCreation
+  property_count: 4
+  slug: expedia-group-itinerary-creation
+- name: Itinerary
+  property_count: 17
+  slug: expedia-group-itinerary
+- name: Link
+  property_count: 3
+  slug: expedia-group-link
+- name: LoyaltyLastUpdateResponse
+  property_count: 1
+  slug: expedia-group-loyalty-last-update-response
+- name: LoyaltyResponse
+  property_count: 1
+  slug: expedia-group-loyalty-response
+- name: Notification
+  property_count: 7
+  slug: expedia-group-notification
+- name: OrderPurchaseScreenRequest
+  property_count: 1
+  slug: expedia-group-order-purchase-screen-request
+- name: OrderPurchaseScreenResponse
+  property_count: 2
+  slug: expedia-group-order-purchase-screen-response
+- name: OrderPurchaseUpdateRequest
+  property_count: 2
+  slug: expedia-group-order-purchase-update-request
+- name: OrderPurchaseUpdateResponse
+  property_count: 1
+  slug: expedia-group-order-purchase-update-response
+- name: PaymentOption
+  property_count: 2
+  slug: expedia-group-payment-option
+- name: PaymentSessionsRequest
+  property_count: 7
+  slug: expedia-group-payment-sessions-request
+- name: PaymentSessions
+  property_count: 3
+  slug: expedia-group-payment-sessions
+- name: PropertiesGeoJsonRequest
+  property_count: 2
+  slug: expedia-group-properties-geo-json-request
+- name: PropertyAvailability
+  property_count: 5
+  slug: expedia-group-property-availability
+- name: PropertyCalendarAvailability
+  property_count: 2
+  slug: expedia-group-property-calendar-availability
+- name: PropertyContent
+  property_count: 34
+  slug: expedia-group-property-content
+- name: PropertyGeography
+  property_count: 1
+  slug: expedia-group-property-geography
+- name: PropertyInactive
+  property_count: 1
+  slug: expedia-group-property-inactive
+- name: Property
+  property_count: 3
+  slug: expedia-group-property
+- name: RatePlanDTO
+  property_count: 28
+  slug: expedia-group-rate-plan-dto
+- name: Region
+  property_count: 17
+  slug: expedia-group-region
+- name: ResponseWrapperDTO_List_PropertyDTO
+  property_count: 2
+  slug: expedia-group-response-wrapper-dto-list-property-dto
+- name: ResponseWrapperDTO_List_RatePlanDTO
+  property_count: 2
+  slug: expedia-group-response-wrapper-dto-list-rate-plan-dto
+- name: ResponseWrapperDTO_List_RoomTypeAmenityDTO
+  property_count: 2
+  slug: expedia-group-response-wrapper-dto-list-room-type-amenity-dto
+- name: ResponseWrapperDTO_PropertyDTO
+  property_count: 2
+  slug: expedia-group-response-wrapper-dto-property-dto
+- name: ResponseWrapperDTO_RatePlanDTO
+  property_count: 2
+  slug: expedia-group-response-wrapper-dto-rate-plan-dto
+- name: ResponseWrapperDTO_RateVerificationThresholdsDTO
+  property_count: 2
+  slug: expedia-group-response-wrapper-dto-rate-verification-thresholds-dto
+- name: RoomPriceCheck
+  property_count: 10
+  slug: expedia-group-room-price-check
+- name: RoomTypeAmenityDTO
+  property_count: 3
+  slug: expedia-group-room-type-amenity-dto
+- name: RoomType
+  property_count: 15
+  slug: expedia-group-room-type
+- name: SuccessfulGetResponse
+  property_count: 1
+  slug: expedia-group-successful-get-response
+- name: TestNotificationRequest
+  property_count: 1
+  slug: expedia-group-test-notification-request
+jsonld:
+- class_count: 120
+  name: Expedia Group Context
+  property_count: 286
+  slug: expedia-group-context
 layout: provider
 modified: '2026-05-19'
 name: Expedia Group
 nav: Providers
 network: true
-overview: 'Expedia Group publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Bookings API, Content API, Deposit API, and 12 more. Tagged areas include Flights, Hotels, Lodging, Travel, and Fortune 500.
+overview: 'Expedia Group publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Bookings API, Content API, Deposit API, and 18 more. Tagged areas include Flights, Hotels, Lodging, Travel, and Fortune 500.
 
 
-  The Expedia Group catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Expedia Group catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Expedia Group''s developer surface includes authentication, developer portal, engineering blog, support, and 13 more developer resources.'
+  Expedia Group''s developer surface includes getting-started guide, changelog, documentation, authentication, developer portal, engineering blog, support, and 29 more developer resources.'
 plans:
 - name: Expedia Group Plans Pricing
   plan_count: 1
   slug: expedia-group-plans-pricing
-random_paper: 12
+random_paper: 22
 rate_limits:
 - limit_count: 1
   name: Expedia Group Rate Limits
   slug: expedia-group-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 104
+  effective_rule_count: 109
   extends:
   - spectral:oas
   name: Expedia Group API Rules
-  rule_count: 63
+  rule_count: 68
   severity_counts:
-    error: 49
+    error: 44
     hint: 0
-    info: 5
-    warn: 9
+    info: 7
+    warn: 17
   slug: expedia-group-rules
 scopes:
 - name: Expedia Group Scopes
@@ -486,15 +749,15 @@ scopes:
   slug: expedia-group-scopes
   summary_line: 3 scopes · clientCredentials
 score:
-  band: thin
-  composite: 34.3
+  band: developing
+  composite: 51.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.09
+      contribution: 1.99
       facet: regulatory
       mean: 15.1
-      score: 15.7
+      score: 28.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -502,24 +765,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.88
+    base: 50.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.26
+    uncapped: 51.54
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 43.5
+    artifact_dirs: 31
+    catalog_earned: 64.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 71.5
+    catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 17.2
   facets:
-    access_clarity: 4.3
-    contract_governance: 13.6
-    contract_quality: 56.0
-    developer_ergonomics: 45.2
-    discoverability: 62.5
-    operational_transparency: 23.8
+    access_clarity: 31.9
+    contract_governance: 22.0
+    contract_quality: 72.6
+    developer_ergonomics: 57.6
+    discoverability: 66.1
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -528,20 +791,23 @@ score:
   previous_composite: 34.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 15
+      marker_coverage: 23.8
+      total: 21
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 28.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -555,6 +821,14 @@ security:
   name: Expedia Group Domain Security
   slug: expedia-group-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 3
+skills:
+- name: expedia-group-create-booking
+  slug: expedia-group-create-booking
+- name: expedia-group-notifications-retrieve-and-test
+  slug: expedia-group-notifications-retrieve-and-test
+- name: expedia-group-rate-plan-management
+  slug: expedia-group-rate-plan-management
 slug: expedia-group
 tags:
 - Flights

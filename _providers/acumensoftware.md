@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: Authenticated REST surface behind the Forcelink mobile field-service ERP, served from the vendor-hosted za2.forcelink.net tenant alongside the Forcelink web login and the Forcelink Android/iOS apps. E
@@ -162,7 +164,7 @@ plans:
 - name: Acumen Software Plans Pricing
   plan_count: 0
   slug: acumensoftware-plans-pricing
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Acumen Software Rate Limits
@@ -178,9 +180,9 @@ score:
       mean: 13.2
       score: 14.8
       weight: 0.15
-    base: 20.54
+    base: 20.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.78
+    uncapped: 20.76
   coverage:
     artifact_dirs: 16
     catalog_earned: 40.0
@@ -193,7 +195,7 @@ score:
     access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 80.0
     operational_transparency: 0.0
   jurisdiction:
@@ -213,8 +215,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 14.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

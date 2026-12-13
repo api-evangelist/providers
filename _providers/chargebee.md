@@ -19,12 +19,13 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: half
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
@@ -37,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
-    rate_limit_signal: documented
+    rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 53.0
-  scored_at: '2026-11-28'
+  score: 61.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 376
   human_in_the_loop: 4
@@ -54,7 +56,7 @@ agentic_access:
   operation_count: 558
   slug: chargebee-agentic-access
   summary_line: 558 operations · 376 acting · 4 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://{site}.chargebee.com/api/v2
   baseurl_source: declared
@@ -449,11 +451,6 @@ apis:
     question: What card is a customer's account set up with?
   phrasing_ops: 1
   slug: chargebee-cards-api
-- baseURL: https://{site}.chargebee.com/api/v2
-  baseurl_source: declared
-  description: The Chargebee API API from Chargebee — 0 operation(s) for chargebee api.
-  name: Chargebee Chargebee API
-  slug: chargebee-chargebee-api-api
 - baseURL: https://{site}.chargebee.com/api/v2
   baseurl_source: declared
   description: The Comments API from Chargebee — 3 operation(s) for comments.
@@ -1158,6 +1155,32 @@ apis:
   baseurl_source: declared
   description: The Payment Sources API from Chargebee — 18 operation(s) for payment sources.
   name: Chargebee Payment Sources API
+  phrasing_intents:
+  - id: create_using_permanent_token
+    intent: Add a payment source from a permanent token
+    question: How do I save a card to a customer using a permanent token?
+  - id: delete_a_payment_source
+    intent: Delete a payment source
+    question: How do I remove a saved card or bank account from a customer?
+  - id: create_a_card_payment_source
+    intent: Add a card to a customer
+    question: How do I save a credit card to a customer's profile?
+  - id: list_gateway_payment_method_tokens_for_a_payment_source
+    intent: List gateway tokens for a payment source
+    question: Which gateway tokens exist for a saved card or bank account?
+  - id: verify_bank_account_payment_source
+    intent: Verify a bank account with micro-deposits
+    question: How do I verify a customer's bank account with two small deposits?
+  - id: list_payment_sources
+    intent: List a customer's saved payment sources
+    question: Which cards and bank accounts are saved to a customer?
+  - id: export_payment_source
+    intent: Export a payment source to a gateway
+    question: How do I export a saved card to a gateway account?
+  - id: create_using_payment_intent
+    intent: Add a payment source from a payment intent
+    question: How do I save a card a customer just paid with?
+  phrasing_ops: 18
   slug: chargebee-payment-sources-api
 - baseURL: https://{site}.chargebee.com/api/v2
   baseurl_source: declared
@@ -1735,6 +1758,61 @@ apis:
   slug: chargebee-webhook-endpoints-api
 - baseURL: https://{site}.chargebee.com/api/v2
   baseurl_source: declared
+  description: A collections payment promise represents a customer's commitment to pay a specific invoice by a promised date.
+  name: Chargebee Collections Payment Promises API
+  slug: chargebee-collections-payment-promises-api
+- baseURL: https://{site}.chargebee.com/api/v2
+  baseurl_source: declared
+  description: This resource represents the configuration for a specific [custom field](/docs/api/advanced-features#custom-fields).
+  name: Chargebee Custom Field Configs API
+  slug: chargebee-custom-field-configs-api
+- baseURL: https://{site}.chargebee.com/api/v2
+  baseurl_source: declared
+  description: A gateway request log is a record of a single request that Chargebee sent to a payment gateway, such as a payment, refund, or payment method verification call, along with the gateway's response.
+  name: Chargebee Gateway Request Logs API
+  slug: chargebee-gateway-request-logs-api
+- baseURL: https://{site}.chargebee.com/api/v2
+  baseurl_source: declared
+  description: A gateway webhook log is a record of a single webhook that a payment gateway sent to Chargebee, along with the response Chargebee returned to the gateway.
+  name: Chargebee Gateway Webhook Logs API
+  slug: chargebee-gateway-webhook-logs-api
+- baseURL: https://{site}.chargebee.com/api/v2
+  baseurl_source: declared
+  description: An invoice retry context is the [retry segment](/docs/api/retry_segments) and the retry settings locked on an invoice when its dunning started.
+  name: Chargebee Invoice Retry Contexts API
+  slug: chargebee-invoice-retry-contexts-api
+- baseURL: https://{site}.chargebee.com/api/v2
+  baseurl_source: declared
+  description: Operations on the `organization_details` resource.
+  name: Chargebee Organization Details API
+  slug: chargebee-organization-details-api
+- baseURL: https://{site}.chargebee.com/api/v2
+  baseurl_source: declared
+  description: The Preferences API is in **beta** .
+  name: Chargebee Preferences API
+  slug: chargebee-preferences-api
+- baseURL: https://{site}.chargebee.com/api/v2
+  baseurl_source: declared
+  description: Price ramp resource lets you define a stepped pricing schedule on an [item price](/docs/api/item_prices) in the Product Catalog.
+  name: Chargebee Price Ramps API
+  slug: chargebee-price-ramps-api
+- baseURL: https://{site}.chargebee.com/api/v2
+  baseurl_source: declared
+  description: A retry segment is a set of conditions together with the retry settings Chargebee uses for invoices that meet them.
+  name: Chargebee Retry Segments API
+  slug: chargebee-retry-segments-api
+- baseURL: https://{site}.chargebee.com/api/v2
+  baseurl_source: declared
+  description: Operations on the `site_pc_meta_records` resource.
+  name: Chargebee Site Pc Meta Records API
+  slug: chargebee-site-pc-meta-records-api
+- baseURL: https://{site}.chargebee.com/api/v2
+  baseurl_source: declared
+  description: Tokenization hides sensitive payment information into a unique token for a secure transaction.
+  name: Chargebee Tokens API
+  slug: chargebee-tokens-api
+- baseURL: https://{site}.chargebee.com/api/v2
+  baseurl_source: declared
   description: The Add Ons API from Chargebee — 5 operation(s) for add ons.
   name: Chargebee Add Ons API
   phrasing_intents:
@@ -1761,7 +1839,12 @@ apis:
     question: How do I remove an addon from my site?
   phrasing_ops: 7
   slug: chargebee-add-ons-api
-artifact_total: 110
+- baseURL: https://{site}.chargebee.com/api/v2
+  baseurl_source: declared
+  description: The Chargebee API API from Chargebee, for chargebee api.
+  name: Chargebee Chargebee API
+  slug: chargebee-chargebee-api-api
+artifact_total: 212
 asyncapis:
 - description: AsyncAPI description of Chargebee's webhook (event) surface. When a notable change occurs on a Chargebee site (customer created, subscription cancelled, invoice generated, payment failed, etc.) Charge
   name: Chargebee Webhooks
@@ -1795,6 +1878,128 @@ collections:
   name: Chargebee API v2
   slug: open-chargebee
 common:
+- group: auth
+  href: https://artifacts.apis.io/chargebee/well-known/chargebee-dev-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/chargebee-dev-security.txt
+- group: commercial
+  href: https://artifacts.apis.io/chargebee/finops/chargebee-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/chargebee-finops.yml
+- group: design
+  href: https://artifacts.apis.io/chargebee/rules/chargebee-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/chargebee-rules.yml
+- group: design
+  href: https://artifacts.apis.io/chargebee/rules/chargebee-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/chargebee-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/chargebee/json-ld/chargebee-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/chargebee-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/chargebee/vocabulary/chargebee-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/chargebee-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/chargebee/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: docs
+  href: https://artifacts.apis.io/chargebee/asyncapi/chargebee-asyncapi.yml
+  title: ''
+  type: AsyncAPI
+  url: asyncapi/chargebee-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/chargebee/data-model/chargebee-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/chargebee-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/chargebee/cli/chargebee-cli.yml
+  title: ''
+  type: CLI
+  url: cli/chargebee-cli.yml
+- group: design
+  href: https://artifacts.apis.io/chargebee/conventions/chargebee-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/chargebee-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/chargebee/errors/chargebee-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/chargebee-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/chargebee/conformance/chargebee-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/chargebee-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/chargebee/overlays/chargebee-add-ons-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/chargebee-add-ons-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/chargebee/llms/chargebee-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/chargebee-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/chargebee/mcp/chargebee-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/chargebee-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/chargebee/well-known/chargebee-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/chargebee-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/chargebee/hosts/chargebee-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/chargebee-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/chargebee/integrations/chargebee-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/chargebee-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/chargebee/vendors/chargebee-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/chargebee-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/chargebee/packages/chargebee-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/chargebee-packages.yml
+- group: build
+  href: https://artifacts.apis.io/chargebee/packages/chargebee-packages.yml
+  title: ''
+  type: Packages
+  url: packages/chargebee-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.chargebee.com/security/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.chargebee.com/company/press/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://dev.chargebee.com/
 - group: commercial
   href: https://artifacts.apis.io/chargebee/plans/chargebee-plans-pricing.yml
   title: ''
@@ -1874,10 +2079,6 @@ common:
   url: https://apidocs.chargebee.com/docs/api/auth
 - group: operate
   title: ''
-  type: RateLimits
-  url: https://apidocs.chargebee.com/docs/api/api-rate-limits
-- group: operate
-  title: ''
   type: StatusPage
   url: https://status.chargebee.com
 - group: operate
@@ -1924,6 +2125,18 @@ common:
   title: ''
   type: Blog
   url: https://www.chargebee.com/blog/feed/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/chargebee/ai
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.chargebee.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://chargebee.com/.well-known/agent-skills/index.json
 created: '2026-05-11'
 description: Chargebee is a subscription billing and revenue management platform that enables SaaS and subscription businesses to automate recurring billing, invoicing, payments, dunning, and revenue recognition. The Chargebee REST API v2 provides programmatic access to subscriptions, customers, invoices, payments, plans, addons, coupons, and usage metering, with HTTP Basic Auth using API keys scoped to each Chargebee site.
 finops:
@@ -1935,6 +2148,276 @@ finops:
   slug: chargebee-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/chargebee.png
+json_schemas:
+- name: Addon
+  property_count: 44
+  slug: chargebee-addon
+- name: Address
+  property_count: 16
+  slug: chargebee-address
+- name: Alert
+  property_count: 14
+  slug: chargebee-alert
+- name: AlertStatus
+  property_count: 4
+  slug: chargebee-alert-status
+- name: ApplyRule
+  property_count: 7
+  slug: chargebee-apply-rule
+- name: AttachedItem
+  property_count: 16
+  slug: chargebee-attached-item
+- name: Brand
+  property_count: 2
+  slug: chargebee-brand
+- name: BusinessEntityTransfer
+  property_count: 8
+  slug: chargebee-business-entity-transfer
+- name: BusinessRule
+  property_count: 15
+  slug: chargebee-business-rule
+- name: BusinessRulesetRule
+  property_count: 2
+  slug: chargebee-business-ruleset-rule
+- name: BusinessRuleset
+  property_count: 11
+  slug: chargebee-business-ruleset
+- name: Card
+  property_count: 28
+  slug: chargebee-card
+- name: Comment
+  property_count: 8
+  slug: chargebee-comment
+- name: Configuration
+  property_count: 3
+  slug: chargebee-configuration
+- name: CouponCode
+  property_count: 5
+  slug: chargebee-coupon-code
+- name: Coupon
+  property_count: 34
+  slug: chargebee-coupon
+- name: CouponSet
+  property_count: 7
+  slug: chargebee-coupon-set
+- name: CreditNote
+  property_count: 51
+  slug: chargebee-credit-note
+- name: CreditUnit
+  property_count: 11
+  slug: chargebee-credit-unit
+- name: Currency
+  property_count: 6
+  slug: chargebee-currency
+- name: Customer
+  property_count: 67
+  slug: chargebee-customer
+- name: DifferentialPrice
+  property_count: 15
+  slug: chargebee-differential-price
+- name: Dispute
+  property_count: 14
+  slug: chargebee-dispute
+- name: Download
+  property_count: 3
+  slug: chargebee-download
+- name: Einvoice
+  property_count: 14
+  slug: chargebee-einvoice
+- name: EmailLog
+  property_count: 12
+  slug: chargebee-email-log
+- name: Entitlement
+  property_count: 7
+  slug: chargebee-entitlement
+- name: Estimate
+  property_count: 9
+  slug: chargebee-estimate
+- name: Event
+  property_count: 12
+  slug: chargebee-event
+- name: Export
+  property_count: 6
+  slug: chargebee-export
+- name: Feature
+  property_count: 11
+  slug: chargebee-feature
+- name: Gift
+  property_count: 11
+  slug: chargebee-gift
+- name: GrantBlock
+  property_count: 23
+  slug: chargebee-grant-block
+- name: HostedPage
+  property_count: 16
+  slug: chargebee-hosted-page
+- name: InAppSubscription
+  property_count: 6
+  slug: chargebee-in-app-subscription
+- name: Invoice
+  property_count: 72
+  slug: chargebee-invoice
+- name: ItemEntitlement
+  property_count: 7
+  slug: chargebee-item-entitlement
+- name: ItemFamily
+  property_count: 9
+  slug: chargebee-item-family
+- name: ItemPrice
+  property_count: 43
+  slug: chargebee-item-price
+- name: Item
+  property_count: 29
+  slug: chargebee-item
+- name: LedgerAccountBalance
+  property_count: 8
+  slug: chargebee-ledger-account-balance
+- name: LedgerEntry
+  property_count: 15
+  slug: chargebee-ledger-entry
+- name: LedgerOperation
+  property_count: 16
+  slug: chargebee-ledger-operation
+- name: Media
+  property_count: 4
+  slug: chargebee-media
+- name: Meter
+  property_count: 10
+  slug: chargebee-meter
+- name: NonSubscription
+  property_count: 4
+  slug: chargebee-non-subscription
+- name: OfferFulfillment
+  property_count: 10
+  slug: chargebee-offer-fulfillment
+- name: OmnichannelOneTimeOrder
+  property_count: 10
+  slug: chargebee-omnichannel-one-time-order
+- name: OmnichannelSubscriptionItemScheduledChange
+  property_count: 9
+  slug: chargebee-omnichannel-subscription-item-scheduled-change
+- name: OmnichannelSubscription
+  property_count: 11
+  slug: chargebee-omnichannel-subscription
+- name: OmnichannelTransaction
+  property_count: 12
+  slug: chargebee-omnichannel-transaction
+- name: Order
+  property_count: 56
+  slug: chargebee-order
+- name: PaymentIntent
+  property_count: 22
+  slug: chargebee-payment-intent
+- name: PaymentSchedule
+  property_count: 11
+  slug: chargebee-payment-schedule
+- name: PaymentScheduleScheme
+  property_count: 10
+  slug: chargebee-payment-schedule-scheme
+- name: PaymentSource
+  property_count: 27
+  slug: chargebee-payment-source
+- name: PaymentVoucher
+  property_count: 20
+  slug: chargebee-payment-voucher
+- name: PersonalizedOffer
+  property_count: 4
+  slug: chargebee-personalized-offer
+- name: Plan
+  property_count: 56
+  slug: chargebee-plan
+- name: PortalSession
+  property_count: 13
+  slug: chargebee-portal-session
+- name: PriceVariant
+  property_count: 13
+  slug: chargebee-price-variant
+- name: PricingPageSession
+  property_count: 4
+  slug: chargebee-pricing-page-session
+- name: Product
+  property_count: 14
+  slug: chargebee-product
+- name: PromotionalCredit
+  property_count: 13
+  slug: chargebee-promotional-credit
+- name: Purchase
+  property_count: 6
+  slug: chargebee-purchase
+- name: Quote
+  property_count: 42
+  slug: chargebee-quote
+- name: QuotedSubscription
+  property_count: 25
+  slug: chargebee-quoted-subscription
+- name: Ramp
+  property_count: 20
+  slug: chargebee-ramp
+- name: RecordedPurchase
+  property_count: 11
+  slug: chargebee-recorded-purchase
+- name: ResourceMigration
+  property_count: 7
+  slug: chargebee-resource-migration
+- name: Rule
+  property_count: 10
+  slug: chargebee-rule
+- name: SiteMigrationDetail
+  property_count: 6
+  slug: chargebee-site-migration-detail
+- name: SubscriptionEntitlement
+  property_count: 11
+  slug: chargebee-subscription-entitlement
+- name: Subscription
+  property_count: 80
+  slug: chargebee-subscription
+- name: ThirdPartyConfiguration
+  property_count: 4
+  slug: chargebee-third-party-configuration
+- name: ThirdPartyEntityMapping
+  property_count: 16
+  slug: chargebee-third-party-entity-mapping
+- name: ThirdPartySyncDetail
+  property_count: 4
+  slug: chargebee-third-party-sync-detail
+- name: TimeMachine
+  property_count: 7
+  slug: chargebee-time-machine
+- name: TpSiteUser
+  property_count: 3
+  slug: chargebee-tp-site-user
+- name: Transaction
+  property_count: 47
+  slug: chargebee-transaction
+- name: UnbilledCharge
+  property_count: 25
+  slug: chargebee-unbilled-charge
+- name: UsageEvent
+  property_count: 4
+  slug: chargebee-usage-event
+- name: UsageFile
+  property_count: 17
+  slug: chargebee-usage-file
+- name: Usage
+  property_count: 12
+  slug: chargebee-usage
+- name: Variant
+  property_count: 13
+  slug: chargebee-variant
+- name: VaultedPaymentMethod
+  property_count: 5
+  slug: chargebee-vaulted-payment-method
+- name: VirtualBankAccount
+  property_count: 15
+  slug: chargebee-virtual-bank-account
+- name: WebhookEndpoint
+  property_count: 9
+  slug: chargebee-webhook-endpoint
+jsonld:
+- class_count: 120
+  name: Chargebee Context
+  property_count: 398
+  slug: chargebee-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.chargebee.com over HTTP.
@@ -1944,13 +2427,13 @@ modified: '2026-05-30'
 name: Chargebee
 nav: Providers
 network: true
-overview: 'Chargebee publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 92 APIs, including Customers API, Invoices API, Items API, and 89 more. Tagged areas include Billing, Subscription, Recurring Billing, Revenue, and Payments.
+overview: 'Chargebee publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 103 APIs, including Customers API, Invoices API, Items API, and 100 more. Tagged areas include Billing, Subscription, Recurring Billing, Revenue, and Payments.
 
 
-  The Chargebee catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Chargebee catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Chargebee''s developer surface includes sandbox, changelog, getting-started guide, authentication, documentation, API reference, pricing, and 24 more developer resources.'
+  Chargebee''s developer surface includes CLI, sandbox, changelog, getting-started guide, authentication, documentation, API reference, and 51 more developer resources.'
 plans:
 - name: Chargebee Plans Pricing
   plan_count: 9
@@ -1958,7 +2441,7 @@ plans:
 - name: Chargebee Price Estimates
   plan_count: 0
   slug: chargebee-price-estimates
-random_paper: 8
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 36
@@ -1972,16 +2455,28 @@ rules:
     info: 0
     warn: 8
   slug: chargebee-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 106
+  extends:
+  - spectral:oas
+  name: Chargebee API Rules
+  rule_count: 65
+  severity_counts:
+    error: 51
+    hint: 0
+    info: 1
+    warn: 13
+  slug: chargebee-rules
 score:
-  band: strong
-  composite: 60.4
+  band: exemplar
+  composite: 75.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.51
+      contribution: 2.03
       facet: regulatory
       mean: 19.5
-      score: 16.1
+      score: 33.0
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -1989,42 +2484,50 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 58.33
+    base: 70.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.45
+    uncapped: 75.15
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 55.8
+    artifact_dirs: 38
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 59.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 14.7
   facets:
     access_clarity: 68.1
-    contract_governance: 11.4
-    contract_quality: 65.2
-    developer_ergonomics: 71.4
-    discoverability: 75.0
-    operational_transparency: 40.5
+    contract_governance: 35.6
+    contract_quality: 79.5
+    developer_ergonomics: 87.8
+    discoverability: 86.7
+    operational_transparency: 50.0
   previous_composite: 60.4
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 90.1
-      total: 101
+      marker_coverage: 82.5
+      total: 103
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 16.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 33.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 33.3
@@ -2038,6 +2541,10 @@ security:
   name: Chargebee Domain Security
   slug: chargebee-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: subscriptions
+  slug: chargebee-subscriptions-skill
 slug: chargebee
 tags:
 - Billing

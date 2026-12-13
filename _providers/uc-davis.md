@@ -12,13 +12,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-28'
+  score: 31.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 4
@@ -138,7 +140,7 @@ apis:
   description: The page search API from University of California, Davis — 1 operation(s) for page search.
   name: University of California, Davis page search API
   slug: uc-davis-page-search-api
-artifact_total: 52
+artifact_total: 51
 collections:
 - collection_type: open
   name: PEAKS API v1 Access API
@@ -305,6 +307,18 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/ucdavis/ai-skills-registry
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/ucdavis/ucdhpc-cluster-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/ucdavis/caes-skills
 created: '2026-06-03'
 description: 'The University of California, Davis is a public land-grant research university in Davis, California and a member of the ten-campus University of California system. Its programmable footprint is real but decentralized: there is no campus-wide developer portal, no API gateway, no published deprecation policy and no self-service signup for anything. What UC Davis genuinely operates and authored itself is three things — the Aggie Experts API (UC Davis Library, OpenAPI 3.0.0 v5.0, twelve operations over experts, works and grants, callable anonymously and returning JSON-LD with ORCID iDs and UC Davis ARK identifiers), the DAMS API behind digital.ucdavis.edu (built on the Library''s own open-source ''fin'' framework, though several documented operations return soft-200 errors), and the PEAKS asset- and access-tracking API run by the College of Agricultural and Environmental Sciences (MIT-licensed, source at github.com/ucdavis/Peaks, API-key gated). Alongside those it runs a SAML 2.0
   Shibboleth identity provider published to InCommon as urn:mace:incommon:ucdavis.edu, and UC Davis Health operates a live FHIR R4 endpoint on its own domain — although that endpoint''s CapabilityStatement is Epic''s work, not UC Davis''s, and is deliberately not claimed here. Two further surfaces are TENANT relationships and are labelled as such rather than credited as UC Davis engineering: scholarly output in eScholarship (operated by the California Digital Library for all of UC) and library discovery on Ex Libris Primo. Several campus surfaces that plainly exist — the open data portal aggiedata.ucdavis.edu, the registrar''s course search, research computing at hpc.ucdavis.edu — sit behind a Cloudflare bot challenge and could not be read; that is a limit on this profile, not evidence of absence.'
@@ -375,12 +389,12 @@ overview: 'University of California, Davis publishes 5 API contracts, indexed on
   The University of California, Davis catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  University of California, Davis'' developer surface includes engineering blog, status page, support, documentation, API reference, authentication, and 25 more developer resources.'
+  University of California, Davis'' developer surface includes engineering blog, status page, support, documentation, API reference, authentication, and 28 more developer resources.'
 plans:
 - name: University of California, Davis Plans Pricing
   plan_count: 2
   slug: uc-davis-plans-pricing
-random_paper: 16
+random_paper: 12
 rate_limits:
 - limit_count: 1
   name: University of California, Davis Rate Limits
@@ -408,21 +422,16 @@ rules:
     info: 0
     warn: 4
   slug: uc-davis-rules
-scopes:
-- name: University of California, Davis Scopes
-  scope_count: 0
-  slug: uc-davis-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 43.0
+  composite: 43.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.5
+      contribution: 0.03
       facet: regulatory
       mean: 18.4
-      score: 28.4
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -430,9 +439,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.23
+    base: 43.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.02
+    uncapped: 43.07
   coverage:
     artifact_dirs: 29
     catalog_earned: 60.7
@@ -440,12 +449,12 @@ score:
     catalog_gap: 54.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 43.0
     contract_governance: 9.8
     contract_quality: 59.1
-    developer_ergonomics: 42.9
+    developer_ergonomics: 50.5
     discoverability: 62.5
     operational_transparency: 21.9
   jurisdiction:
@@ -475,9 +484,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

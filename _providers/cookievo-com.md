@@ -36,6 +36,11 @@ apis:
   slug: cookievo-com-mcp-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/cookievo-com/capabilities/cookievo-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cookievo-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cookievo-com/agentic-access/cookievo-com-agentic-access.yml
   title: ''
@@ -187,12 +192,12 @@ overview: 'Cookievo publishes 1 API contract, indexed on the [APIs.io](https://a
   The Cookievo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cookievo''s developer surface includes authentication, pricing, support, and 25 more developer resources.'
+  Cookievo''s developer surface includes authentication, pricing, support, and 26 more developer resources.'
 plans:
 - name: Cookievo Plans Pricing
   plan_count: 2
   slug: cookievo-com-plans-pricing
-random_paper: 5
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Cookievo Rate Limits

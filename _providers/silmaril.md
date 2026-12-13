@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-11-28'
+  score: 32.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: AI application firewall classify API. A Firewall client sends each sanitized classification input (user input, tool response, model output, or system prompt) with a hook label and optional tool name t
@@ -169,6 +171,18 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/silmaril-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/silmaril-security/OpenCodeFirewallPlugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/silmaril-security/CursorFirewallPlugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/silmaril-security/PiFirewallPlugin
 created: '2026-07-17'
 description: Silmaril is a Y Combinator-backed runtime security company that builds an AI application firewall for agentic systems. The Silmaril Firewall classifies prompts, retrieved context, tool calls, tool responses, model output, and accumulated execution state before harmful outcomes materialize, returning a benign/malicious prediction plus a primary-outcome classification across secret exposure, information disclosure, control abuse, system compromise, and service disruption. It ships first-party TypeScript, Python, Go, and Java SDKs, LiteLLM and Vercel AI gateway guardrails, LangChain/LangGraph handlers, and agent plugins for Codex, Claude Code, OpenClaw, and Hermes, plus a hosted read-only MCP evidence server. Offered as managed and customer-controlled self-hosted container deployments.
 image: https://www.silmaril.dev/icon.svg
@@ -184,11 +198,11 @@ network: true
 overview: 'Silmaril is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, AI Security, AI Firewall, Prompt Injection, and Agent Security.
 
 
-  Silmaril''s developer surface includes documentation, API reference, getting-started guide, support, authentication, changelog, and 20 more developer resources.'
-random_paper: 3
+  Silmaril''s developer surface includes documentation, API reference, getting-started guide, support, authentication, changelog, and 23 more developer resources.'
+random_paper: 21
 score:
   band: thin
-  composite: 35.0
+  composite: 36.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -197,9 +211,9 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 32.74
+    base: 33.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.04
+    uncapped: 36.0
   coverage:
     artifact_dirs: 18
     catalog_earned: 37.0
@@ -207,12 +221,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 25.5
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 61.9
+    developer_ergonomics: 66.7
     discoverability: 75.0
     operational_transparency: 42.9
   previous_composite: 35.0
@@ -225,8 +239,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

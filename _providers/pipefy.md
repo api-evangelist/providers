@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.9
-  scored_at: '2026-11-28'
+  score: 50.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -133,6 +135,18 @@ common:
   title: ''
   type: LlmsText
   url: https://developers.pipefy.com/llms.txt
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/pipefy/ai-toolkit
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/pipefy/mcp-builders
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/pipefy/ipaas-migrator
 created: '2026-05-11'
 description: Pipefy is a no-code business process and workflow automation platform that lets teams build, run, and orchestrate processes such as procurement, HR onboarding, customer onboarding, and IT service requests using customizable pipes, forms, and AI agents. The platform exposes a GraphQL API at api.pipefy.com/graphql for managing pipes, cards, phases, fields, users, organizations, webhooks, and AI-driven workflow integrations, with OAuth2 Bearer token authentication via Personal Access Tokens or Service Accounts.
 graphqls:
@@ -155,8 +169,8 @@ overview: 'Pipefy publishes 1 API contract, indexed on the [APIs.io](https://api
   The Pipefy catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Pipefy''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, and 10 more developer resources.'
-random_paper: 3
+  Pipefy''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, and 13 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -172,7 +186,7 @@ rules:
   slug: pipefy-rules
 score:
   band: thin
-  composite: 35.7
+  composite: 36.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -187,9 +201,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.02
+    base: 38.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.67
+    uncapped: 36.83
   coverage:
     artifact_dirs: 18
     catalog_earned: 41.5
@@ -197,12 +211,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 25.5
     contract_governance: 13.6
     contract_quality: 60.7
-    developer_ergonomics: 22.6
+    developer_ergonomics: 28.4
     discoverability: 75.0
     operational_transparency: 23.8
   previous_composite: 35.7
@@ -220,8 +234,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

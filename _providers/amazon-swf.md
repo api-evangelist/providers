@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-28'
+  score: 31.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 2
@@ -60,11 +62,63 @@ apis:
   baseurl_source: declared
   description: The Amazon Simple Workflow Service API from Amazon Simple Workflow Service — 37 operation(s) for amazon simple workflow service.
   name: Amazon Simple Workflow Service Amazon Simple Workflow Service API
+  phrasing_intents:
+  - id: CountClosedWorkflowExecutions
+    intent: Count closed workflow executions
+    question: How many workflow executions in a domain have already finished?
+  - id: CountOpenWorkflowExecutions
+    intent: Count open workflow executions
+    question: How many workflow executions are still running in a domain?
+  - id: CountPendingActivityTasks
+    intent: Count pending activity tasks
+    question: How many activity tasks are waiting in a task list?
+  - id: CountPendingDecisionTasks
+    intent: Count pending decision tasks
+    question: How many decision tasks are waiting in a task list?
+  - id: DeprecateActivityType
+    intent: Deprecate an activity type
+    question: How do I stop new activity tasks of a type being scheduled?
+  - id: DeprecateDomain
+    intent: Deprecate a domain
+    question: How do I retire a domain so no new workflow executions can start?
+  - id: DeprecateWorkflowType
+    intent: Deprecate a workflow type
+    question: How do I stop new workflow executions of a type being started?
+  - id: PollForActivityTask
+    intent: Poll for an activity task
+    question: How does a worker pick up an activity task from a task list?
+  phrasing_ops: 37
   slug: amazon-swf-amazon-simple-workflow-service-api
 - baseURL: https://swf.amazonaws.com
   baseurl_source: declared
   description: The Swf Operations API from Amazon Simple Workflow Service — 2 operation(s) for swf operations.
   name: Amazon Simple Workflow Service Swf Operations API
+  phrasing_intents:
+  - id: CountClosedWorkflowExecutions
+    intent: Count closed workflow executions in a domain
+    question: How many closed workflow executions ran in my domain last month?
+  - id: CountOpenWorkflowExecutions
+    intent: Count open workflow executions in a domain
+    question: How many workflow executions are still running in my domain?
+  - id: CountPendingActivityTasks
+    intent: Count pending activity tasks in a task list
+    question: How many activity tasks are waiting to be picked up in a task list?
+  - id: CountPendingDecisionTasks
+    intent: Count pending decision tasks in a task list
+    question: How many decision tasks are waiting for a decider in a task list?
+  - id: DeprecateActivityType
+    intent: Deprecate an activity type
+    question: How do I stop new activity tasks being scheduled for an activity type?
+  - id: DeprecateDomain
+    intent: Deprecate a domain
+    question: How do I stop new workflow executions being created in a domain?
+  - id: DeprecateWorkflowType
+    intent: Deprecate a workflow type
+    question: How do I stop new workflow executions of a type from starting?
+  - id: PollForActivityTask
+    intent: Poll a task list for an activity task
+    question: How do I get an activity task to work on from a task list?
+  phrasing_ops: 22
   slug: amazon-swf-operations-api
 artifact_total: 563
 collections:
@@ -1963,7 +2017,7 @@ plans:
 - name: Amazon Simple Workflow Service Price Estimates
   plan_count: 0
   slug: amazon-swf-price-estimates
-random_paper: 13
+random_paper: 19
 rate_limits:
 - limit_count: 44
   name: Amazon Simple Workflow Service Rate Limits
@@ -2006,7 +2060,7 @@ rules:
   slug: amazon-swf-spectral-rules
 score:
   band: exemplar
-  composite: 75.7
+  composite: 77.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2021,22 +2075,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 73.35
+    base: 75.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.67
+    uncapped: 77.76
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 85.0
     catalog_earned_first_party: 24.0
     catalog_gap: 30.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.1
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
-    contract_quality: 77.0
-    developer_ergonomics: 73.3
+    contract_quality: 79.3
+    developer_ergonomics: 80.9
     discoverability: 76.8
     operational_transparency: 64.3
   previous_composite: 75.7
@@ -2046,8 +2100,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 66.7
-      total: 3
+      marker_coverage: 100.0
+      total: 2
     mcp: derived
   regulatory:
     applies: true
@@ -2055,8 +2109,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

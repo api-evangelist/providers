@@ -15,16 +15,17 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
@@ -32,8 +33,9 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: paginated
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-28'
+  score: 21.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -52,18 +54,13 @@ agentic_access:
   summary_line: 3 operations · 2 acting
 api_count: 1
 apis:
-- baseURL: https://api.loqate.com
-  baseurl_source: declared
-  description: The Plants API from Loqate — 2 operation(s) for plants.
+- baseURL: http://sandbox.mintlify.com
+  baseurl_source: spec
+  description: The Plants API from Loqate, for plants.
   name: Loqate Plants API
   slug: loqate-plants-api
 artifact_total: 10
 common:
-- group: agent
-  href: https://artifacts.apis.io/loqate/agentic-access/loqate-agentic-access.yml
-  title: ''
-  type: AgenticAccess
-  url: agentic-access/loqate-agentic-access.yml
 - group: commercial
   href: https://artifacts.apis.io/loqate/plans/loqate-plans-pricing.yml
   title: ''
@@ -74,21 +71,6 @@ common:
   title: ''
   type: Spectral
   url: rules/loqate-rules.yml
-- group: design
-  href: https://artifacts.apis.io/loqate/json-ld/loqate-context.jsonld
-  title: ''
-  type: JSONLD
-  url: json-ld/loqate-context.jsonld
-- group: design
-  href: https://artifacts.apis.io/loqate/vocabulary/loqate-vocabulary.yml
-  title: ''
-  type: Vocabulary
-  url: vocabulary/loqate-vocabulary.yml
-- group: design
-  href: https://artifacts.apis.io/loqate/data-model/loqate-data-model.yml
-  title: ''
-  type: DataModel
-  url: data-model/loqate-data-model.yml
 - group: build
   href: https://artifacts.apis.io/loqate/cli/loqate-cli.yml
   title: ''
@@ -183,21 +165,14 @@ common:
   title: ''
   type: Website
   url: https://www.loqate.com/
-- group: commercial
-  href: https://artifacts.apis.io/loqate/terms/loqate-terms-of-service.yml
+- group: agent
   title: ''
-  type: UsageTerms
-  url: terms/loqate-terms-of-service.yml
-- group: other
-  href: https://artifacts.apis.io/loqate/privacy/loqate-privacy-policy.yml
+  type: AgentSkills
+  url: https://docs.loqate.com/.well-known/agent-skills/index.json
+- group: agent
   title: ''
-  type: DataProcessing
-  url: privacy/loqate-privacy-policy.yml
-- group: commercial
-  href: https://artifacts.apis.io/loqate/data-license/loqate-data-license.yml
-  title: ''
-  type: DataLicense
-  url: data-license/loqate-data-license.yml
+  type: AgentSkills
+  url: https://docs.loqate.com/.well-known/skills/index.json
 coverage:
   checked: '2026-10-13'
   detail: API reference pages exist but no OpenAPI spec was found at the API host.
@@ -252,12 +227,12 @@ overview: 'Loqate publishes 1 API contract indexed on the [APIs.io](https://apis
   The Loqate catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Loqate''s developer surface includes CLI, changelog, authentication, pricing, engineering blog, getting-started guide, documentation, and 23 more developer resources.'
+  Loqate''s developer surface includes CLI, changelog, authentication, pricing, engineering blog, getting-started guide, documentation, and 18 more developer resources.'
 plans:
 - name: Loqate Plans Pricing
   plan_count: 3
   slug: loqate-plans-pricing
-random_paper: 22
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -272,8 +247,8 @@ rules:
     warn: 1
   slug: loqate-rules
 score:
-  band: developing
-  composite: 43.3
+  band: thin
+  composite: 38.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -288,25 +263,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.49
+    base: 38.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.31
+    uncapped: 38.37
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 71.8
+    artifact_dirs: 28
+    catalog_earned: 51.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.3
+    catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.5
   facets:
-    access_clarity: 68.1
-    contract_governance: 22.0
-    contract_quality: 23.9
-    developer_ergonomics: 59.5
-    discoverability: 75.0
+    access_clarity: 57.4
+    contract_governance: 18.2
+    contract_quality: 15.9
+    developer_ergonomics: 66.7
+    discoverability: 57.1
     operational_transparency: 14.3
-  previous_composite: 43.3
+  previous_composite: 34.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -322,8 +297,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

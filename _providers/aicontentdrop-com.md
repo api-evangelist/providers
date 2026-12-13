@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: true
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 68.1
-  scored_at: '2026-11-28'
+  score: 66.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 3
@@ -93,6 +95,11 @@ apis:
   slug: aicontentdrop-com-models-api
 artifact_total: 31
 common:
+- group: other
+  href: https://artifacts.apis.io/aicontentdrop-com/capabilities/aicontentdrop-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/aicontentdrop-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/aicontentdrop-com/agentic-access/aicontentdrop-com-agentic-access.yml
   title: ''
@@ -301,6 +308,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/aicontentdrop-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://aicontentdrop.com/.well-known/agent-skills/index.json
 created: '2026-11-01'
 description: AI Content Drop provides an AI-powered video generation platform that transforms text prompts into high-quality video ads, marketing content, and social media clips. The service offers a suite of tools including ad‑spy, marketing‑studio, canvas planning, and a marketplace of AI models such as Kling, Sora, and Veo‑3. Users can create, edit, and publish videos quickly, leveraging features like caption generation, hashtag tools, and e‑commerce use‑case templates. The company emphasizes ease of use, rapid iteration, and integration with popular e‑commerce and social platforms, aiming to democratize video creation for creators, agencies, and brands.
 finops:
@@ -360,12 +371,12 @@ overview: 'AI Content Drop publishes 1 API contract, indexed on the [APIs.io](ht
   The AI Content Drop catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AI Content Drop''s developer surface includes CLI, changelog, sandbox, authentication, support, signup flow, getting-started guide, and 37 more developer resources.'
+  AI Content Drop''s developer surface includes CLI, changelog, sandbox, authentication, support, signup flow, getting-started guide, and 39 more developer resources.'
 plans:
 - name: AI Content Drop Plans Pricing
   plan_count: 5
   slug: aicontentdrop-com-plans-pricing
-random_paper: 24
+random_paper: 2
 rate_limits:
 - limit_count: 10
   name: AI Content Drop Rate Limits
@@ -385,7 +396,7 @@ rules:
   slug: aicontentdrop-com-rules
 score:
   band: exemplar
-  composite: 69.7
+  composite: 69.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -400,25 +411,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 68.39
+    base: 68.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.65
+    uncapped: 69.81
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 42
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.1
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
     contract_quality: 76.3
-    developer_ergonomics: 66.1
+    developer_ergonomics: 66.9
     discoverability: 85.0
     operational_transparency: 64.3
-  previous_composite: 68.4
+  previous_composite: 69.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -435,12 +446,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/aicontentdrop-com/aicontentdrop-com-2026-12-08T092109.png
 security:
 - kind: authentication
   name: AI Content Drop Authentication

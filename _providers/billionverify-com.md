@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -240,6 +242,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/billionverify-com-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/billionverify/billionverify-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/billionverify/billionverify-claude-plugin
 created: '2026-11-02'
 description: BillionVerify provides an email verification service with real‑time SMTP checks, bulk list cleaning, and a robust API for developers and AI agents. Users can validate single emails or upload large lists, receiving detailed deliverability status, risk scores, and actionable insights. The platform offers free daily credits, tiered pricing, and comprehensive documentation, supporting multiple languages and integrations.
 finops:
@@ -286,12 +296,12 @@ overview: 'BillionVerify publishes 1 API contract, indexed on the [APIs.io](http
   The BillionVerify catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BillionVerify''s developer surface includes authentication, support, signup flow, getting-started guide, API reference, documentation, pricing, and 28 more developer resources.'
+  BillionVerify''s developer surface includes authentication, support, signup flow, getting-started guide, API reference, documentation, pricing, and 30 more developer resources.'
 plans:
 - name: BillionVerify Plans Pricing
   plan_count: 18
   slug: billionverify-com-plans-pricing
-random_paper: 2
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 111
@@ -307,7 +317,7 @@ rules:
   slug: billionverify-com-rules
 score:
   band: strong
-  composite: 58.5
+  composite: 56.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -322,9 +332,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.05
+    base: 54.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.49
+    uncapped: 56.37
   coverage:
     artifact_dirs: 31
     catalog_earned: 69.8
@@ -332,14 +342,14 @@ score:
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.1
   facets:
     access_clarity: 85.1
     contract_governance: 22.0
     contract_quality: 65.6
-    developer_ergonomics: 58.9
+    developer_ergonomics: 52.9
     discoverability: 64.3
-    operational_transparency: 21.4
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -363,8 +373,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

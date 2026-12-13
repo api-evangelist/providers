@@ -24,6 +24,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 52.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 1
@@ -64,38 +66,148 @@ apis:
   baseurl_source: declared
   description: The Adb API from Travel Risk API — 13 operation(s) for adb.
   name: Travel Risk API Adb API
+  phrasing_intents:
+  - id: adb_airports_iata_adb_airports_iata__code__get
+    intent: Look up an airport by IATA code
+    question: What is the name and location of an airport with a given IATA code?
+  - id: adb_airports_icao_adb_airports_icao__code__get
+    intent: Look up an airport by ICAO code
+    question: What are the details of an airport identified by its ICAO code?
+  - id: adb_airports_search_location_adb_airports_search_location_get
+    intent: Find airports near a location
+    question: Which airports are near a given latitude and longitude?
+  - id: adb_airports_search_ip_adb_airports_search_ip_get
+    intent: Find the airport an IP address is near
+    question: Which airport is closest to a given IP address?
+  - id: adb_aircrafts_reg_adb_aircrafts_Reg__reg__get
+    intent: Look up an aircraft by registration
+    question: What are the details of an aircraft registered with a given registration number?
+  - id: adb_aircrafts_reg_adb_aircrafts_reg__reg__get
+    intent: Look up an aircraft by registration (alternate path)
+    question: Is there another path to find an aircraft by registration number?
+  - id: adb_aircrafts_icao24_adb_aircrafts_icao24__hex__get
+    intent: Look up an aircraft by ICAO 24-bit address
+    question: What aircraft is broadcasting a given ICAO 24-bit address?
+  - id: adb_airports_weather_adb_airports_iata__code__weather_get
+    intent: Get current weather at an airport
+    question: What is the current weather at an airport with a given IATA code?
+  phrasing_ops: 13
   slug: travel-risk-api-adb-api
 - baseURL: https://api.travelriskapi.com
   baseurl_source: declared
   description: Self-serve API key registration.
   name: Travel Risk API Auth API
+  phrasing_intents:
+  - id: register_api_key_api_v1_register_post
+    intent: Register a free API key
+    question: How do I get a free API key for travel risk data?
+  - id: recover_key_api_v1_recover_key_post
+    intent: Email my registered API key
+    question: How do I get my API key emailed to me again?
+  phrasing_ops: 2
   slug: travel-risk-api-auth-api
 - baseURL: https://api.travelriskapi.com
   baseurl_source: declared
   conformant_ops: 0
   description: Stripe checkout + webhook receiver.
   name: Travel Risk API Billing API
+  phrasing_intents:
+  - id: list_plans_api_v1_billing_plans_get
+    intent: List available plans and credit packs
+    question: What plans and credit packs are available to buy?
+  - id: create_checkout_api_v1_billing_checkout_post
+    intent: Start a checkout to subscribe to a tier
+    question: How do I subscribe my key to the starter, pro or enterprise plan?
+  - id: buy_credits_api_v1_billing_credits_post
+    intent: Start a checkout to buy prepaid credits
+    question: How do I buy prepaid credits through Stripe?
+  - id: billing_portal_api_v1_billing_portal_post
+    intent: Open the customer billing portal
+    question: How do I cancel my subscription or switch plans through the portal?
+  phrasing_ops: 4
   slug: travel-risk-api-billing-api
 - baseURL: https://api.travelriskapi.com
   baseurl_source: declared
   description: The Ext API from Travel Risk API — 24 operation(s) for ext.
   name: Travel Risk API Ext API
+  phrasing_intents:
+  - id: airport_status_ext_v1_airport__iata__status_get
+    intent: Get an airport's status
+    question: Is the airport I'm flying into delayed or closed?
+  - id: airport_security_ext_v1_airport__iata__security_get
+    intent: Get an airport's security wait times
+    question: How long are security lines at a given airport?
+  - id: airport_immigration_ext_v1_airport__iata__immigration_get
+    intent: Get an airport's immigration wait times
+    question: How long do I have to wait at immigration at a specific airport?
+  - id: airport_weather_ext_v1_airport__iata__weather_get
+    intent: Get an airport's weather
+    question: What is the weather like at an airport?
+  - id: airport_summary_ext_v1_airport__iata__summary_get
+    intent: Get a summary of an airport
+    question: What is a quick summary of an airport's status?
+  - id: border_ext_v1_border__port__get
+    intent: Get a border crossing wait time
+    question: How long is the wait at a specific border crossing?
+  - id: aircraft_by_reg_ext_v1_aircraft__reg__get
+    intent: Look up an aircraft by registration
+    question: What does a plane registration number tell me about the aircraft?
+  - id: geoip_lookup_ext_v1_geoip__ip__get
+    intent: Geolocate an IP address
+    question: Which country and city is an IP address located in?
+  phrasing_ops: 26
   slug: travel-risk-api-ext-api
 - baseURL: https://api.travelriskapi.com
   baseurl_source: declared
   description: Country advisories, alerts, and risk scores. All endpoints require X-API-Key.
   name: Travel Risk API Public Data API
+  phrasing_intents:
+  - id: list_country_codes_api_v1_countries_codes_get
+    intent: List all supported country codes
+    question: Which ISO 3166-1 alpha-3 country codes does the risk API cover?
+  - id: get_countries_api_v1_countries_get
+    intent: List countries with advisory levels
+    question: What is the current government advisory level for each country?
+  - id: get_country_api_v1_countries__iso_code__get
+    intent: Get a country's advisory level
+    question: What is the current government advisory level for a specific country?
+  - id: get_alerts_api_v1_alerts_get
+    intent: List active travel alerts
+    question: What active travel alerts are currently in effect?
+  - id: get_alert_api_v1_alerts__alert_id__get
+    intent: Get an alert by ID
+    question: What are the details of a specific travel alert?
+  - id: get_risk_score_api_v1_risk_score__iso_code__get
+    intent: Get a country's composite risk score
+    question: What is the composite risk score for a country?
+  - id: assess_trip_api_v1_trips_assess_post
+    intent: Assess a trip's risk and flight status
+    question: What is the risk of a trip and are flights departing within 48 hours affected?
+  - id: watch_trip_api_v1_trips_post
+    intent: Watch a trip for re-assessment
+    question: How do I get travel risk updates pushed to my Slack when a trip changes?
+  phrasing_ops: 14
   slug: travel-risk-api-public-data-api
 - baseURL: https://api.travelriskapi.com
   baseurl_source: declared
   conformant_ops: 0
   description: Health and service metadata. No auth.
   name: Travel Risk API System API
+  phrasing_intents:
+  - id: health_check_api_v1_health_get
+    intent: Check the service health
+    question: Is the travel risk service up and responding?
+  phrasing_ops: 1
   slug: travel-risk-api-system-api
 - baseURL: https://api.travelriskapi.com
   baseurl_source: declared
   description: Per-key usage metering and quota status.
   name: Travel Risk API Usage API
+  phrasing_intents:
+  - id: get_usage_api_v1_usage_get
+    intent: See daily or monthly API usage
+    question: How many requests has my API key made each day?
+  phrasing_ops: 1
   slug: travel-risk-api-usage-api
 artifact_total: 21
 common:
@@ -316,7 +428,7 @@ plans:
 - name: Travel Risk API Price Estimates
   plan_count: 0
   slug: travel-risk-api-price-estimates
-random_paper: 17
+random_paper: 15
 rate_limits:
 - limit_count: 10
   name: Travel Risk API Rate Limits
@@ -336,7 +448,7 @@ rules:
   slug: travel-risk-api-rules
 score:
   band: strong
-  composite: 58.4
+  composite: 59.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -351,32 +463,32 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.59
+    base: 59.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.41
+    uncapped: 59.72
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 67.9
-    developer_ergonomics: 31.0
+    contract_quality: 73.8
+    developer_ergonomics: 30.2
     discoverability: 91.7
     operational_transparency: 57.1
-  previous_composite: 58.4
+  previous_composite: 59.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 7
     mcp: first-party
   regulatory:
@@ -385,8 +497,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

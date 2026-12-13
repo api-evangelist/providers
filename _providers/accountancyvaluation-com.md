@@ -32,6 +32,11 @@ apis:
   slug: accountancyvaluation-com-mcp-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/accountancyvaluation-com/capabilities/accountancyvaluation-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/accountancyvaluation-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/accountancyvaluation-com/agentic-access/accountancyvaluation-com-agentic-access.yml
   title: ''
@@ -170,8 +175,8 @@ overview: 'Accountancy Valuation publishes 2 API contracts indexed on the [APIs.
   The Accountancy Valuation catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Accountancy Valuation''s developer surface includes authentication and 24 more developer resources.'
-random_paper: 23
+  Accountancy Valuation''s developer surface includes authentication and 25 more developer resources.'
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -185,6 +190,7 @@ rules:
     info: 1
     warn: 1
   slug: accountancyvaluation-com-rules
+screenshot: https://apis.io/screenshots/accountancyvaluation-com/accountancyvaluation-com-2026-12-08T090857.png
 security:
 - kind: authentication
   name: Accountancy Valuation Authentication

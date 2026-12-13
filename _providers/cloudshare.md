@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -39,13 +41,10 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-28'
-api_count: 16
+  score: 36.2
+  scored_at: '2026-12-12'
+api_count: 15
 apis:
-- description: Cloudshare provides a developer API documented at https://docs.cloudshare.com/.
-  name: Cloudshare API
-  slug: cloudshare-api
 - description: The Class API from Cloudshare — 10 operation(s) for class.
   name: Cloudshare Class API
   slug: cloudshare-class-api
@@ -91,7 +90,7 @@ apis:
 - description: The Webhooks API from Cloudshare — 1 operation(s) for webhooks.
   name: Cloudshare Webhooks API
   slug: cloudshare-webhooks-api
-artifact_total: 18
+artifact_total: 17
 common:
 - group: design
   href: https://artifacts.apis.io/cloudshare/rules/cloudshare-rules.yml
@@ -180,6 +179,26 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/cloudshare-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cloudshare/NadavAgentRepo
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://cloudshare.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://cloudshare.com/.well-known/skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.cloudshare.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.cloudshare.com/.well-known/skills/index.json
 coverage:
   checked: '2026-10-09'
   detail: Documentation at https://docs.cloudshare.com/ is a JavaScript‑rendered page with no machine‑readable OpenAPI spec discovered.
@@ -196,14 +215,14 @@ modified: '2026-10-09'
 name: Cloudshare
 nav: Providers
 network: true
-overview: 'Cloudshare is listed with 16 APIs on the [APIs.io](https://apis.io/) network, including Class API, Class Analytics API, and 14 more. Tagged areas include Cloud, Virtual Labs, Training, Sandbox, and Enterprise.
+overview: 'Cloudshare is listed with 15 APIs on the [APIs.io](https://apis.io/) network, including Class API, Class Analytics API, Cloudfolders API, and 12 more. Tagged areas include Cloud, Virtual Labs, Training, Sandbox, and Enterprise.
 
 
   The Cloudshare catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cloudshare''s developer surface includes support, pricing, engineering blog, documentation, and 15 more developer resources.'
-random_paper: 0
+  Cloudshare''s developer surface includes support, pricing, engineering blog, documentation, and 20 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 49
@@ -218,8 +237,8 @@ rules:
     warn: 1
   slug: cloudshare-rules
 score:
-  band: emerging
-  composite: 25.8
+  band: thin
+  composite: 26.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -234,9 +253,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 25.69
+    base: 26.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.81
+    uncapped: 26.95
   coverage:
     artifact_dirs: 17
     catalog_earned: 39.5
@@ -244,12 +263,12 @@ score:
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 21.3
     contract_governance: 18.2
     contract_quality: 10.9
-    developer_ergonomics: 23.8
+    developer_ergonomics: 29.5
     discoverability: 80.4
     operational_transparency: 28.6
   previous_composite: 25.8
@@ -267,8 +286,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

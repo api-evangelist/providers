@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.8
-  scored_at: '2026-11-28'
+  score: 58.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 0
@@ -477,7 +479,20 @@ apis:
     question: Can I add the same recipients to many signals in one call?
   phrasing_ops: 5
   slug: honeycomb-anomaly-detection-api
-artifact_total: 176
+- baseURL: https://api.honeycomb.io
+  baseurl_source: declared
+  description: Create and poll for asynchronous query results.
+  name: Honeycomb Query Results API
+  phrasing_intents:
+  - id: createQueryResult
+    intent: Run a query and get its result
+    question: How do I run a query and get its results back asynchronously?
+  - id: getQueryResult
+    intent: Get the status and data of a query result
+    question: Has my query finished and what did it return?
+  phrasing_ops: 2
+  slug: honeycomb-query-results-api
+artifact_total: 177
 asyncapis:
 - description: 'AsyncAPI description of Honeycomb''s event-driven and streaming-style surfaces. Honeycomb does not publish a long-lived bidirectional streaming API (no public Kafka topic, no WebSocket, no Server-Sent '
   name: Honeycomb Streaming, OTLP Ingest & Trigger Webhooks
@@ -805,6 +820,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/honeycomb-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://api-docs.honeycomb.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://api-docs.honeycomb.io/.well-known/skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.honeycomb.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.honeycomb.io/.well-known/skills/index.json
 description: Honeycomb provides an observability platform that gives engineering teams real‑time visibility into distributed tracing, log analytics, metrics, and AI agent workflows. The platform supports OpenTelemetry, private‑cloud deployments, and telemetry pipelines for enterprises, AI startups, financial services, retail and other software‑focused organizations.
 features:
 - 'Free: 20M events/mo + 100M metrics/mo'
@@ -1136,13 +1167,13 @@ modified: '2026-09-16'
 name: Honeycomb
 nav: Providers
 network: true
-overview: 'Honeycomb publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Events API, Queries API, Datasets API, and 19 more. Tagged areas include Observability, Telemetry, Analytics, Data Management, and Monitoring.
+overview: 'Honeycomb publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Events API, Queries API, Datasets API, and 20 more. Tagged areas include Observability, Telemetry, Analytics, Data Management, and Monitoring.
 
 
   The Honeycomb catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Honeycomb''s developer surface includes changelog, support, signup flow, sandbox, pricing, getting-started guide, documentation, and 47 more developer resources.'
+  Honeycomb''s developer surface includes changelog, support, signup flow, sandbox, pricing, getting-started guide, documentation, and 51 more developer resources.'
 plans:
 - name: Honeycomb Plans Pricing
   plan_count: 4
@@ -1150,7 +1181,7 @@ plans:
 - name: Honeycomb Price Estimates
   plan_count: 0
   slug: honeycomb-price-estimates
-random_paper: 2
+random_paper: 12
 rate_limits:
 - limit_count: 4
   name: Honeycomb Rate Limits
@@ -1193,14 +1224,14 @@ rules:
   slug: honeycomb-rules
 score:
   band: exemplar
-  composite: 71.5
+  composite: 69.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1208,22 +1239,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 70.98
+    base: 69.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.53
+    uncapped: 69.75
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 78.0
     catalog_earned_first_party: 12.0
     catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.7
   facets:
-    access_clarity: 100.0
+    access_clarity: 93.6
     contract_governance: 45.5
-    contract_quality: 78.8
-    developer_ergonomics: 66.1
+    contract_quality: 84.7
+    developer_ergonomics: 59.9
     discoverability: 73.3
     operational_transparency: 40.5
   jurisdiction:
@@ -1237,15 +1268,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 71.5
+  previous_composite: 72.4
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 41
+      marker_coverage: 95.7
+      total: 23
     mcp: first-party
     skills: derived
   regulatory:
@@ -1259,9 +1290,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

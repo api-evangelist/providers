@@ -18,16 +18,17 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.5
-  scored_at: '2026-11-28'
+  score: 23.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -95,7 +97,7 @@ apis:
   description: Event stream management for real-time data
   name: Rithum Streams API
   slug: rithum-streams-api
-artifact_total: 39
+artifact_total: 43
 collections:
 - collection_type: postman
   name: Dsco Platform Authentication API
@@ -149,6 +151,87 @@ collections:
   name: Dsco Platform Authentication Streams API
   slug: open-rithum-streams-api
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.rithum.com/terms-of-use/
+- group: design
+  href: https://artifacts.apis.io/rithum/rules/rithum-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/rithum-rules.yml
+- group: design
+  href: https://artifacts.apis.io/rithum/rules/rithum-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/rithum-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/rithum/rules/dsco-platform-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/dsco-platform-rules.yml
+- group: design
+  href: https://artifacts.apis.io/rithum/json-ld/rithum-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/rithum-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/rithum/vocabulary/rithum-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/rithum-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/rithum/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/rithum/data-model/rithum-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/rithum-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/rithum/errors/rithum-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/rithum-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/rithum/conformance/rithum-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/rithum-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/rithum/well-known/rithum-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/rithum-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/rithum/hosts/rithum-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/rithum-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/rithum/integrations/rithum-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/rithum-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/rithum/vendors/rithum-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/rithum-vendors.yml
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.rithum.com/blog/pricing-best-practices-on-e-commerce-marketplaces/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.rithum.com/press/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.rithum.com/company/leadership/
 - group: commercial
   href: https://artifacts.apis.io/rithum/plans/rithum-plans-pricing.yml
   title: ''
@@ -212,10 +295,6 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.rithum.com/privacy-policy/
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.rithum.com/terms-of-service/
 - group: operate
   title: ''
   type: StatusPage
@@ -224,14 +303,6 @@ common:
   title: ''
   type: GitHub
   url: https://github.com/rithum
-- group: design
-  title: ''
-  type: JSONLDContext
-  url: https://raw.githubusercontent.com/api-evangelist/rithum/refs/heads/main/json-ld/rithum-context.jsonld
-- group: design
-  title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/rithum/refs/heads/main/vocabulary/rithum-vocabulary.yml
 - group: start
   title: ''
   type: DeveloperPortal
@@ -287,15 +358,15 @@ network: true
 overview: 'Rithum publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Authentication API, Catalog API, Inventory API, and 5 more. Tagged areas include Commerce, Dropship, Marketplace, E-Commerce, and Supply Chain.
 
 
-  The Rithum catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Rithum catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Rithum''s developer surface includes authentication, documentation, support, engineering blog, GitHub presence, and 17 more developer resources.'
+  Rithum''s developer surface includes pricing, authentication, documentation, support, engineering blog, GitHub presence, and 30 more developer resources.'
 plans:
 - name: Rithum Plans Pricing
   plan_count: 3
   slug: rithum-plans-pricing
-random_paper: 15
+random_paper: 21
 rate_limits:
 - limit_count: 5
   name: Rithum Rate Limits
@@ -324,9 +395,21 @@ rules:
     info: 2
     warn: 3
   slug: rithum-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 109
+  extends:
+  - spectral:oas
+  name: Rithum API Rules
+  rule_count: 68
+  severity_counts:
+    error: 65
+    hint: 0
+    info: 1
+    warn: 2
+  slug: rithum-rules
 score:
   band: developing
-  composite: 42.7
+  composite: 45.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -341,40 +424,49 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.44
+    base: 46.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.68
+    uncapped: 45.39
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 69.0
+    artifact_dirs: 36
+    catalog_earned: 64.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 46.0
+    catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.7
   facets:
-    access_clarity: 19.1
-    contract_governance: 27.3
+    access_clarity: 27.7
+    contract_governance: 31.8
     contract_quality: 68.1
-    developer_ergonomics: 51.2
-    discoverability: 66.1
+    developer_ergonomics: 51.7
+    discoverability: 69.6
     operational_transparency: 19.0
   previous_composite: 42.7
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 8
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: ccpa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -389,6 +481,14 @@ security:
   name: Rithum Domain Security
   slug: rithum-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 3
+skills:
+- name: rithum-create-retailer-order
+  slug: rithum-create-retailer-order
+- name: rithum-create-return
+  slug: rithum-create-return
+- name: rithum-stream-management
+  slug: rithum-stream-management
 slug: rithum
 tags:
 - Commerce

@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: deployed
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-11-28'
+  score: 33.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -145,7 +147,7 @@ apis:
     question: Which jobs has a particular employer posted on Indeed?
   phrasing_ops: 5
   slug: indeed-jobs-api
-artifact_total: 181
+artifact_total: 185
 collections:
 - collection_type: postman
   name: Indeed Employer Candidates API
@@ -169,6 +171,115 @@ collections:
   name: Indeed Employer Candidates Jobs API
   slug: open-indeed-jobs-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/indeed/well-known/indeed-docs-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/indeed-docs-security.txt
+- group: auth
+  href: https://artifacts.apis.io/indeed/well-known/indeed-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/indeed-security.txt
+- group: operate
+  href: https://artifacts.apis.io/indeed/rate-limits/indeed-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/indeed-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/indeed/rules/indeed-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/indeed-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/indeed/rules/indeed-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/indeed-rules.yml
+- group: design
+  href: https://artifacts.apis.io/indeed/rules/indeed-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/indeed-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/indeed/json-ld/indeed-employer-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/indeed-employer-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/indeed/vocabulary/indeed-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/indeed-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/indeed/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/indeed/data-model/indeed-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/indeed-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.indeed.com/legal?hl=en&from=gnav-homepage#ivrp
+- group: design
+  href: https://artifacts.apis.io/indeed/errors/indeed-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/indeed-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/indeed/conformance/indeed-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/indeed-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/indeed/overlays/indeed-candidates-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/indeed-candidates-api-phrasing-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/indeed/well-known/indeed-apis-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/indeed-apis-security.txt
+- group: agent
+  href: https://artifacts.apis.io/indeed/well-known/indeed-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/indeed-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/indeed/hosts/indeed-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/indeed-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/indeed/integrations/indeed-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/indeed-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/indeed/vendors/indeed-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/indeed-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/indeed/packages/indeed-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/indeed-packages.yml
+- group: build
+  href: https://artifacts.apis.io/indeed/packages/indeed-packages.yml
+  title: ''
+  type: Packages
+  url: packages/indeed-packages.yml
+- group: auth
+  href: https://artifacts.apis.io/indeed/security/indeed-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/indeed-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/indeed/plans/indeed-plans-pricing.yml
   title: ''
@@ -216,14 +327,6 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://opensource.indeedeng.io/
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.indeed.com/legal/terms-of-service
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.indeed.com/legal/privacy
 - group: operate
   title: ''
   type: StatusPage
@@ -268,6 +371,14 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/indeed-com/
+coverage:
+  checked: '2026-12-09'
+  detail: Documentation pages return HTTP 403, preventing access to specs.
+  evidence:
+  - status: 403
+    url: https://docs.indeed.com/api/conversion-tracking-api/conversion-tracking-api
+  reason: auth-required
+  state: gated
 created: '2025-01-01'
 description: Indeed is the world's largest job site, connecting millions of job seekers with employers across industries and locations worldwide. Indeed offers a suite of APIs for applicant tracking systems, job boards, and hiring platforms to integrate with its employment ecosystem.
 examples:
@@ -718,15 +829,15 @@ network: true
 overview: 'Indeed publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Candidates API, Employers API, Jobs API, and 12 more. Tagged areas include Careers, Employment, Hiring, Job Search, and Job.
 
 
-  The Indeed catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Indeed catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Indeed''s developer surface includes authentication, support, engineering blog, getting-started guide, release notes, sandbox, and 17 more developer resources.'
+  Indeed''s developer surface includes authentication, support, engineering blog, getting-started guide, release notes, sandbox, and 37 more developer resources.'
 plans:
 - name: Indeed Plans Pricing
   plan_count: 2
   slug: indeed-plans-pricing
-random_paper: 19
+random_paper: 1
 rate_limits:
 - limit_count: 1
   name: Indeed Rate Limits
@@ -743,6 +854,18 @@ rules:
     info: 2
     warn: 3
   slug: indeed-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 114
+  extends:
+  - spectral:oas
+  name: Indeed API Rules
+  rule_count: 73
+  severity_counts:
+    error: 70
+    hint: 0
+    info: 1
+    warn: 2
+  slug: indeed-rules
 - authorship: generated
   effective_rule_count: 59
   extends:
@@ -761,15 +884,15 @@ scopes:
   slug: indeed-scopes
   summary_line: 3 scopes · clientCredentials
 score:
-  band: developing
-  composite: 47.0
+  band: strong
+  composite: 55.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.27
+      contribution: 2.04
       facet: regulatory
       mean: 18.8
-      score: 20.6
+      score: 32.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -777,41 +900,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.43
+    base: 54.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.0
+    uncapped: 55.44
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 65.5
+    artifact_dirs: 38
+    catalog_earned: 70.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 49.5
+    catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.4
   facets:
     access_clarity: 21.3
-    contract_governance: 13.6
+    contract_governance: 31.8
     contract_quality: 78.8
-    developer_ergonomics: 56.0
-    discoverability: 66.1
-    operational_transparency: 31.0
+    developer_ergonomics: 63.4
+    discoverability: 83.9
+    operational_transparency: 40.5
   previous_composite: 47.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 20.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 32.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -825,6 +951,16 @@ security:
   name: Indeed Domain Security
   slug: indeed-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: Indeed Vulnerability Disclosure
+  slug: indeed-vulnerability-disclosure
+  summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: indeed-employer-workflow
+  slug: indeed-employer-workflow
+- name: indeed-job-posting-workflow
+  slug: indeed-job-posting-workflow
 slug: indeed
 tags:
 - Careers

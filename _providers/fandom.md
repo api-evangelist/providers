@@ -14,13 +14,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,24 +35,55 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.3
-  scored_at: '2026-11-28'
-api_count: 1
+  score: 17.2
+  scored_at: '2026-12-12'
+api_count: 3
 apis:
 - description: The standard MediaWiki Action API served at /api.php on every Fandom wiki subdomain (e.g. community.fandom.com, starwars.fandom.com). Provides read/write access via 120 action modules including query,
   name: Fandom MediaWiki Action API
   slug: fandom-mediawiki-action-api
-artifact_total: 6
+- description: Developer documentation for Fandom's platform, covering APIs, extensions, and integration guides.
+  name: Fandom Developer Wiki
+  slug: developer-wiki
+- description: Fandom API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-09); not the provider's own document.
+  name: Fandom API
+  slug: fandom-api
+artifact_total: 9
 common:
+- group: design
+  href: https://artifacts.apis.io/fandom/rules/fandom-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fandom-rules.yml
+- group: design
+  href: https://artifacts.apis.io/fandom/vocabulary/fandom-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/fandom-vocabulary.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://www.mediawiki.org/wiki/Stable_interface_policy
+- group: other
+  href: https://artifacts.apis.io/fandom/hosts/fandom-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/fandom-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/fandom/vendors/fandom-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/fandom-vendors.yml
 - group: company
   title: ''
   type: Blog
@@ -59,7 +91,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.fandom.com/home
+  url: https://www.fandom.com
 - group: start
   title: ''
   type: DeveloperPortal
@@ -107,16 +139,6 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/fandom-mcp.yml
-- group: agent
-  href: https://artifacts.apis.io/fandom/skills/_index.yml
-  title: ''
-  type: AgentSkill
-  url: skills/_index.yml
-- group: agent
-  href: https://artifacts.apis.io/fandom/llms/fandom-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/fandom-llms.txt
 - group: auth
   href: https://artifacts.apis.io/fandom/security/fandom-domain-security.yml
   title: ''
@@ -132,11 +154,6 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/fandom-lifecycle.yml
-- group: build
-  href: https://artifacts.apis.io/fandom/packages/fandom-packages.yml
-  title: ''
-  type: Packages
-  url: packages/fandom-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/fandom/terms/fandom-terms-of-service.yml
   title: ''
@@ -170,14 +187,30 @@ modified: '2026-10-06'
 name: Fandom
 nav: Providers
 network: true
-overview: 'Fandom is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Wiki, Media Wiki, and Media.
+overview: 'Fandom is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Wiki, Media Wiki, and Media.
 
 
-  Fandom''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, authentication, and 18 more developer resources.'
-random_paper: 5
+  The Fandom catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  Fandom''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, authentication, and 20 more developer resources.'
+random_paper: 13
+rules:
+- authorship: generated
+  effective_rule_count: 68
+  extends:
+  - spectral:oas
+  name: Fandom API Rules
+  rule_count: 27
+  severity_counts:
+    error: 25
+    hint: 0
+    info: 1
+    warn: 1
+  slug: fandom-rules
 score:
   band: thin
-  composite: 27.2
+  composite: 29.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -186,27 +219,32 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 26.64
+    base: 29.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.17
+    uncapped: 29.85
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 37.0
+    artifact_dirs: 27
+    catalog_earned: 40.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 78.0
+    catalog_gap: 74.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.7
   facets:
     access_clarity: 31.9
-    contract_governance: 4.5
-    contract_quality: 0.0
-    developer_ergonomics: 58.9
-    discoverability: 73.2
-    operational_transparency: 4.8
+    contract_governance: 22.0
+    contract_quality: 10.0
+    developer_ergonomics: 46.5
+    discoverability: 69.6
+    operational_transparency: 11.9
   previous_composite: 27.2
   provenance:
     conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
     mcp: derived
     skills: derived
   regulatory:
@@ -215,8 +253,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -234,11 +272,11 @@ security:
   summary_line: TLSv1.3 · DMARC
 skill_count: 3
 skills:
-- name: Make an authenticated edit
+- name: make-an-authenticated-edit
   slug: fandom-authenticated-edit
-- name: Read and render a Fandom page
+- name: read-and-render-a-fandom-page
   slug: fandom-read-and-parse-page
-- name: Search a Fandom wiki
+- name: search-a-fandom-wiki
   slug: fandom-search-wiki-content
 slug: fandom
 tags:
@@ -251,5 +289,5 @@ tags:
 - Community
 - Content
 - Fan Community
-website: https://www.fandom.com/home
+website: https://www.fandom.com
 ---

@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: served
+    cli: na
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 75.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1021
   human_in_the_loop: 59
@@ -557,6 +559,11 @@ apis:
   slug: aimeat-io-open-router-api
 artifact_total: 178
 common:
+- group: other
+  href: https://artifacts.apis.io/aimeat-io/capabilities/aimeat-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/aimeat-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/aimeat-io/agentic-access/aimeat-io-agentic-access.yml
   title: ''
@@ -722,6 +729,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/aimeat-io-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://aimeat.io/.well-known/agent-skills/index.json
 created: '2026-11-01'
 description: AIMEAT is a free demo site that showcases an AI memory exchange and action transfer platform. It allows users to connect their own AI models, run agents, and accelerate AI-driven work. The site provides open access without registration, emphasizing user control over data and models, and presents itself as the "Linux of AI" with a focus on privacy and extensibility.
 finops:
@@ -952,12 +963,12 @@ overview: 'AIMEAT publishes 1 API contract, indexed on the [APIs.io](https://api
   The AIMEAT catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AIMEAT''s developer surface includes changelog, authentication, support, documentation, API reference, pricing, and 29 more developer resources.'
+  AIMEAT''s developer surface includes changelog, authentication, support, documentation, API reference, pricing, and 31 more developer resources.'
 plans:
 - name: AIMEAT Plans Pricing
   plan_count: 1
   slug: aimeat-io-plans-pricing
-random_paper: 2
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -973,7 +984,7 @@ rules:
   slug: aimeat-io-rules
 score:
   band: strong
-  composite: 60.6
+  composite: 60.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -988,25 +999,25 @@ score:
       mean: 7.06
       score: 72.2
       weight: 0.1
-    base: 53.74
+    base: 53.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.58
+    uncapped: 60.34
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 37
     catalog_earned: 73.8
     catalog_earned_first_party: 8.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -0.3
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 69.7
-    developer_ergonomics: 51.8
+    developer_ergonomics: 50.6
     discoverability: 85.0
     operational_transparency: 19.0
-  previous_composite: 59.3
+  previous_composite: 60.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1023,12 +1034,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 72.2
+screenshot: https://apis.io/screenshots/aimeat-io/aimeat-io-2026-12-08T092200.png
 security:
 - kind: authentication
   name: AIMEAT Authentication

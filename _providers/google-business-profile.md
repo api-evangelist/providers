@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -544,7 +546,7 @@ plans:
 - name: Google Business Profile Plans Pricing
   plan_count: 0
   slug: google-business-profile-plans-pricing
-random_paper: 16
+random_paper: 4
 rate_limits:
 - limit_count: 11
   name: Google Business Profile Rate Limits
@@ -580,7 +582,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 59.0
+  composite: 59.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -595,9 +597,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.95
+    base: 56.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.01
+    uncapped: 59.57
   coverage:
     artifact_dirs: 39
     catalog_earned: 68.8
@@ -609,19 +611,19 @@ score:
   facets:
     access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 71.1
-    developer_ergonomics: 51.2
+    contract_quality: 71.9
+    developer_ergonomics: 53.0
     discoverability: 89.3
     operational_transparency: 57.1
-  previous_composite: 59.0
+  previous_composite: 59.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 87.5
-      total: 24
+      marker_coverage: 100.0
+      total: 15
     mcp: derived
   regulatory:
     applies: true
@@ -629,8 +631,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

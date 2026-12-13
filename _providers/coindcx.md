@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 13.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Cryptocurrency Trading Platform
@@ -107,9 +109,9 @@ score:
       mean: 15.1
       score: 0.0
       weight: 0.15
-    base: 18.41
+    base: 18.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.15
+    uncapped: 16.11
   coverage:
     artifact_dirs: 6
     catalog_earned: 26.5
@@ -122,7 +124,7 @@ score:
     access_clarity: 0.0
     contract_governance: 13.6
     contract_quality: 43.8
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 39.3
     operational_transparency: 0.0
   previous_composite: 16.1
@@ -133,8 +135,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

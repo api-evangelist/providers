@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.3
-  scored_at: '2026-11-28'
+  score: 45.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 4
@@ -158,8 +160,13 @@ apis:
   description: The Workspace API from FactIQ — 13 operation(s) for workspace.
   name: FactIQ Workspace API
   slug: factiq-com-workspace-api
-artifact_total: 60
+artifact_total: 59
 common:
+- group: other
+  href: https://artifacts.apis.io/factiq-com/capabilities/factiq-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/factiq-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/factiq-com/agentic-access/factiq-com-agentic-access.yml
   title: ''
@@ -418,8 +425,8 @@ overview: 'FactIQ publishes 1 API contract, indexed on the [APIs.io](https://api
   The FactIQ catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  FactIQ''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, support, and 23 more developer resources.'
-random_paper: 8
+  FactIQ''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, support, and 24 more developer resources.'
+random_paper: 16
 rate_limits:
 - limit_count: 2
   name: FactIQ Rate Limits
@@ -437,21 +444,16 @@ rules:
     info: 3
     warn: 6
   slug: factiq-com-rules
-scopes:
-- name: FactIQ Scopes
-  scope_count: 0
-  slug: factiq-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 51.0
+  composite: 48.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 17.3
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -459,22 +461,22 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 47.77
+    base: 46.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.98
+    uncapped: 48.37
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.6
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
     contract_quality: 65.1
-    developer_ergonomics: 63.6
+    developer_ergonomics: 57.4
     discoverability: 75.0
     operational_transparency: 23.8
   needs_work:
@@ -499,9 +501,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

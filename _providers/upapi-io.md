@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 51.0
-  scored_at: '2026-11-28'
+  score: 46.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 63
   human_in_the_loop: 0
@@ -111,8 +113,13 @@ apis:
   description: The Utility API from upapi-io — 4 operation(s) for utility.
   name: upapi-io Utility API
   slug: upapi-io-utility-api
-artifact_total: 21
+artifact_total: 20
 common:
+- group: other
+  href: https://artifacts.apis.io/upapi-io/capabilities/upapi-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/upapi-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/upapi-io/skills/_index.yml
   title: ''
@@ -395,12 +402,12 @@ overview: 'upapi-io publishes 1 API contract, indexed on the [APIs.io](https://a
   The upapi-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  upapi-io''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, pricing, and 44 more developer resources.'
+  upapi-io''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, pricing, and 45 more developer resources.'
 plans:
 - name: upapi-io Plans Pricing
   plan_count: 4
   slug: upapi-io-plans-pricing
-random_paper: 24
+random_paper: 20
 rate_limits:
 - limit_count: 2
   name: upapi-io Rate Limits
@@ -418,21 +425,16 @@ rules:
     info: 1
     warn: 1
   slug: upapi-io-rules
-scopes:
-- name: upapi-io Scopes
-  scope_count: 0
-  slug: upapi-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 66.1
+  composite: 64.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -440,22 +442,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.02
+    base: 62.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.08
+    uncapped: 64.29
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 70.8
     catalog_earned_first_party: 20.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -1.8
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
     contract_quality: 55.7
-    developer_ergonomics: 68.3
+    developer_ergonomics: 66.7
     discoverability: 85.7
     operational_transparency: 61.9
   needs_work:
@@ -464,7 +466,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 64.8
+  previous_composite: 66.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -480,9 +482,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

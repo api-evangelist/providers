@@ -18,16 +18,17 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.0
-  scored_at: '2026-11-28'
+  score: 23.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -68,7 +70,7 @@ apis:
   description: Manage internet connections
   name: Lumen Technologies Connections API
   slug: lumen-technologies-connections-api
-artifact_total: 14
+artifact_total: 19
 collections:
 - collection_type: open
   name: Lumen Internet On-Demand API
@@ -80,6 +82,94 @@ collections:
   name: Lumen Internet On-Demand Bandwidth Connections API
   slug: open-lumen-technologies-connections-api
 common:
+- group: design
+  href: https://artifacts.apis.io/lumen-technologies/rules/lumen-technologies-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/lumen-technologies-rules.yml
+- group: design
+  href: https://artifacts.apis.io/lumen-technologies/json-ld/lumen-technologies-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/lumen-technologies-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/lumen-technologies/vocabulary/lumen-technologies-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/lumen-technologies-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/lumen-technologies/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/lumen-technologies/data-model/lumen-technologies-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/lumen-technologies-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/lumen-technologies/errors/lumen-technologies-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/lumen-technologies-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/lumen-technologies/conformance/lumen-technologies-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/lumen-technologies-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/lumen-technologies/llms/lumen-technologies-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/lumen-technologies-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/lumen-technologies/well-known/lumen-technologies-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/lumen-technologies-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/lumen-technologies/hosts/lumen-technologies-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/lumen-technologies-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/lumen-technologies/integrations/lumen-technologies-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/lumen-technologies-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/lumen-technologies/vendors/lumen-technologies-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/lumen-technologies-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://connect.lumen.com/services/security/anon?state=eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJyZXNwb25zZV90eXBlIjoidG9rZW4iLCJjbGllbnRfaWQiOiJwby1kZXZjZW50ZXItZnJvbnRlbmQtYXBwIiwicmVkaXJlY3RfdXJpIjoiaHR0cHM6Ly9kZXZlbG9wZXIubHVtZW4uY29tL2RldmNlbnRlci9sb2dpbiIsInN0YXRlIjoiL2hvbWV8fHNwfHxmNzBjNWU4ZS0xZTAzLTQ4OGItYjg4MS01OGVjYzljOWUwOWEifQ.
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.lumen.com/en-us/about/legal/privacy-center.html
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.lumen.com/en-us/services/pricing.html
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.lumen.com/blog-and-news/en-us/newsroom
+- group: start
+  title: ''
+  type: Login
+  url: https://controlcenter.lumen.com/login
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.lumen.com/lumen-connect/general/release-notes/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.lumen.com/lumen-connect/getting-started/
 - group: commercial
   href: https://artifacts.apis.io/lumen-technologies/plans/lumen-technologies-plans-pricing.yml
   title: ''
@@ -171,8 +261,20 @@ common:
   title: ''
   type: DataLicense
   url: data-license/lumen-technologies-data-license.yml
+coverage:
+  checked: '2026-12-10'
+  detail: Documentation pages are served as HTML/JS shells with no OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL files found.
+  evidence:
+  - status: 404
+    url: https://api.lumen.com/openapi.json
+  - status: 404
+    url: https://api.lumen.com/openapi.yaml
+  - status: 404
+    url: https://api.lumen.com/swagger.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-03-21'
-description: Lumen Technologies is a multinational technology company that delivers networking, edge cloud, security, communication and collaboration, and managed and professional services to global enterprises and consumers. Through its Developer Center, Lumen exposes REST APIs that allow customers to programmatically provision and manage network and bandwidth services across its global fiber infrastructure using OAuth 2.0 authentication.
+description: Lumen Technologies is a multinational technology company that provides networking, edge cloud, security, communication, collaboration, and managed professional services to enterprises and consumers worldwide. Its Developer Center offers REST APIs enabling customers to programmatically provision, configure, and manage network and bandwidth services across a global fiber infrastructure, with OAuth 2.0 client‑credentials authentication and detailed documentation for integration.
 finops:
 - has_sources: true
   method: generated
@@ -182,6 +284,21 @@ finops:
   slug: lumen-technologies-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/lumen-technologies.png
+json_schemas:
+- name: BandwidthUpdate
+  property_count: 2
+  slug: lumen-technologies-bandwidth-update
+- name: ConnectionRequest
+  property_count: 3
+  slug: lumen-technologies-connection-request
+- name: Connection
+  property_count: 5
+  slug: lumen-technologies-connection
+jsonld:
+- class_count: 3
+  name: Lumen Technologies Context
+  property_count: 8
+  slug: lumen-technologies-context
 layout: provider
 modified: '2026-05-19'
 name: Lumen Technologies
@@ -190,15 +307,15 @@ network: true
 overview: 'Lumen Technologies publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Bandwidth API, Connections API, and 1 more. Tagged areas include Bandwidth, Edge Cloud, Fiber, Infrastructure, and Internet.
 
 
-  The Lumen Technologies catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Lumen Technologies catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Lumen Technologies'' developer surface includes authentication, developer portal, documentation, FAQ, support, and 15 more developer resources.'
+  Lumen Technologies'' developer surface includes pricing, changelog, getting-started guide, authentication, developer portal, documentation, FAQ, and 32 more developer resources.'
 plans:
 - name: Lumen Technologies Plans Pricing
   plan_count: 2
   slug: lumen-technologies-plans-pricing
-random_paper: 2
+random_paper: 26
 rate_limits:
 - limit_count: 2
   name: Lumen Technologies Rate Limits
@@ -222,15 +339,15 @@ scopes:
   slug: lumen-technologies-scopes
   summary_line: 2 scopes · clientCredentials
 score:
-  band: thin
-  composite: 33.8
+  band: developing
+  composite: 51.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.32
+      contribution: 2.19
       facet: regulatory
       mean: 20.4
-      score: 22.5
+      score: 35.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -238,41 +355,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.19
+    base: 50.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.8
+    uncapped: 51.53
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 45.5
+    artifact_dirs: 32
+    catalog_earned: 60.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.5
+    catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 17.7
   facets:
-    access_clarity: 21.3
-    contract_governance: 13.6
-    contract_quality: 58.0
-    developer_ergonomics: 26.2
-    discoverability: 73.2
-    operational_transparency: 9.5
+    access_clarity: 48.9
+    contract_governance: 22.0
+    contract_quality: 68.4
+    developer_ergonomics: 43.5
+    discoverability: 75.0
+    operational_transparency: 33.3
   previous_composite: 33.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 2
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 35.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -286,6 +406,10 @@ security:
   name: Lumen Technologies Domain Security
   slug: lumen-technologies-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: internet-on-demand
+  slug: lumen-technologies-internet-on-demand
 slug: lumen-technologies
 tags:
 - Bandwidth
@@ -297,5 +421,7 @@ tags:
 - Networking
 - Security
 - Telecommunications
+- Internet Service Provider
+- Historical
 website: https://www.lumen.com
 ---

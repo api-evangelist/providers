@@ -1,30 +1,33 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: high
+  label: Paid
   onboarding: unknown
-  pricing: unknown
+  pricing: paid
   public: false
   source:
+  - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: documented
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -32,16 +35,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-28'
+  score: 30.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -94,7 +98,11 @@ apis:
   description: The Webhooks API from Follow Up Boss — 2 operation(s) for webhooks.
   name: Follow Up Boss Webhooks API
   slug: follow-up-boss-webhooks-api
-artifact_total: 23
+artifact_total: 29
+asyncapis:
+- description: ''
+  name: Follow Up Boss Webhooks
+  slug: follow-up-boss-webhooks
 collections:
 - collection_type: open
   name: Follow Up Boss Calls API
@@ -124,6 +132,112 @@ collections:
   name: Follow Up Boss API
   slug: open-follow-up-boss
 common:
+- group: operate
+  href: https://artifacts.apis.io/follow-up-boss/rate-limits/follow-up-boss-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/follow-up-boss-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/follow-up-boss/asyncapi/follow-up-boss-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/follow-up-boss-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/follow-up-boss/conventions/follow-up-boss-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/follow-up-boss-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/follow-up-boss/well-known/follow-up-boss-apps-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/follow-up-boss-apps-security.txt
+- group: commercial
+  href: https://artifacts.apis.io/follow-up-boss/plans/follow-up-boss-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/follow-up-boss-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/follow-up-boss/rules/follow-up-boss-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/follow-up-boss-rules.yml
+- group: design
+  href: https://artifacts.apis.io/follow-up-boss/vocabulary/follow-up-boss-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/follow-up-boss-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/follow-up-boss/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/follow-up-boss/conformance/follow-up-boss-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/follow-up-boss-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/follow-up-boss/llms/follow-up-boss-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/follow-up-boss-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/follow-up-boss/well-known/follow-up-boss-app-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/follow-up-boss-app-security.txt
+- group: auth
+  href: https://artifacts.apis.io/follow-up-boss/well-known/follow-up-boss-api-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/follow-up-boss-api-security.txt
+- group: agent
+  href: https://artifacts.apis.io/follow-up-boss/well-known/follow-up-boss-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/follow-up-boss-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/follow-up-boss/hosts/follow-up-boss-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/follow-up-boss-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/follow-up-boss/integrations/follow-up-boss-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/follow-up-boss-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/follow-up-boss/vendors/follow-up-boss-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/follow-up-boss-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/follow-up-boss/packages/follow-up-boss-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/follow-up-boss-packages.yml
+- group: build
+  href: https://artifacts.apis.io/follow-up-boss/packages/follow-up-boss-packages.yml
+  title: ''
+  type: Packages
+  url: packages/follow-up-boss-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.followupboss.com/legal-pages/terms-of-service
+- group: start
+  title: ''
+  type: SignUp
+  url: https://app.followupboss.com/signup/v2
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.followupboss.com/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.followupboss.com/legal-pages/privacy-notice
 - group: other
   href: https://artifacts.apis.io/follow-up-boss/capabilities/follow-up-boss-capability-edges.yml
   title: ''
@@ -189,6 +303,18 @@ common:
   title: ''
   type: Blog
   url: https://www.followupboss.com/blog
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.followupboss.com/reference
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.followupboss.com/reference/getting-started
+- group: auth
+  title: ''
+  type: Authentication
+  url: https://docs.followupboss.com/reference/authentication
 created: '2026-05-11'
 description: Follow Up Boss is a real estate CRM and lead management platform helping agents and teams capture leads from any source, automate follow-up via texts, emails, and calls, manage pipelines and deals, and track team performance. The Follow Up Boss REST API exposes resources such as people, notes, tasks, deals, calls, text messages, events, and webhooks, secured with HTTP Basic authentication using an API key obtained from the application's admin settings.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/follow-up-boss.png
@@ -200,11 +326,19 @@ network: true
 overview: 'Follow Up Boss publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Calls API, Deals API, Events API, and 6 more. Tagged areas include Real Estate, CRM, Lead Management, Sales Automation, and Follow Up.
 
 
-  The Follow Up Boss catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Follow Up Boss catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Follow Up Boss'' developer surface includes authentication, documentation, pricing, signup flow, support, engineering blog, and 9 more developer resources.'
-random_paper: 13
+  Follow Up Boss'' developer surface includes signup flow, authentication, documentation, pricing, support, engineering blog, API reference, and 33 more developer resources.'
+plans:
+- name: Follow Up Boss Plans Pricing
+  plan_count: 7
+  slug: follow-up-boss-plans-pricing
+random_paper: 17
+rate_limits:
+- limit_count: 8
+  name: Follow Up Boss Rate Limits
+  slug: follow-up-boss-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -219,15 +353,15 @@ rules:
     warn: 1
   slug: follow-up-boss-rules
 score:
-  band: emerging
-  composite: 23.0
+  band: developing
+  composite: 45.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 17.6
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -235,41 +369,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 23.3
+    base: 43.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.97
+    uncapped: 45.11
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 41.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    artifact_dirs: 29
+    catalog_earned: 66.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 22.1
   facets:
-    access_clarity: 19.1
-    contract_governance: 13.6
-    contract_quality: 3.4
-    developer_ergonomics: 34.5
-    discoverability: 73.2
-    operational_transparency: 21.4
+    access_clarity: 61.7
+    contract_governance: 22.0
+    contract_quality: 11.4
+    developer_ergonomics: 54.0
+    discoverability: 83.9
+    operational_transparency: 50.0
   previous_composite: 23.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 8
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -287,6 +424,14 @@ security:
   name: Follow Up Boss Vulnerability Disclosure
   slug: follow-up-boss-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 3
+skills:
+- name: follow-up-boss-create-and-retrieve-person
+  slug: follow-up-boss-create-and-retrieve-person
+- name: follow-up-boss-create-task
+  slug: follow-up-boss-create-task
+- name: follow-up-boss-deal-create-and-retrieve
+  slug: follow-up-boss-deal-create-and-retrieve
 slug: follow-up-boss
 tags:
 - Real Estate

@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Dock's financial infrastructure API, branded Caradhras, covering card issuing and processing, digital accounts, transfers, Pix, bank slips and acquiring. The gateway is live at api.caradhras.io (AWS A
@@ -53,6 +55,30 @@ apis:
   slug: caradhras
 artifact_total: 5
 common:
+- group: operate
+  href: https://artifacts.apis.io/dock/lifecycle/dock-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/dock-lifecycle.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.dock.tech/
+- group: other
+  href: https://artifacts.apis.io/dock/hosts/dock-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/dock-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/dock/integrations/dock-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/dock-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/dock/vendors/dock-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/dock-vendors.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -69,6 +95,10 @@ common:
 - group: start
   title: ''
   type: DeveloperPortal
+  url: https://developers.dock.tech/
+- group: docs
+  title: ''
+  type: APIReference
   url: https://developers.dock.tech/
 - group: company
   title: ''
@@ -120,11 +150,6 @@ common:
   title: ''
   type: ErrorCatalog
   url: errors/dock-problem-types.yml
-- group: build
-  href: https://artifacts.apis.io/dock/packages/dock-packages.yml
-  title: ''
-  type: Packages
-  url: packages/dock-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/dock/plans/dock-plans-pricing.yml
   title: ''
@@ -135,6 +160,10 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/dock-rate-limits.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developers.dock.tech/
 - group: other
   href: https://artifacts.apis.io/dock/privacy/dock-privacy-policy.yml
   title: ''
@@ -165,19 +194,19 @@ network: true
 overview: 'Dock is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Banking, Payments, Cards, Card Issuing, and Banking as a Service.
 
 
-  Dock''s developer surface includes engineering blog, support, and 17 more developer resources.'
+  Dock''s developer surface includes API reference, engineering blog, support, documentation, and 21 more developer resources.'
 plans:
 - name: Dock Plans Pricing
   plan_count: 0
   slug: dock-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Dock Rate Limits
   slug: dock-rate-limits
 score:
   band: emerging
-  composite: 12.1
+  composite: 18.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -186,24 +215,24 @@ score:
       mean: 19.5
       score: 12.5
       weight: 0.15
-    base: 13.18
+    base: 19.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.13
+    uncapped: 18.16
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.1
   facets:
     access_clarity: 19.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 23.3
     discoverability: 73.2
-    operational_transparency: 4.8
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -214,15 +243,16 @@ score:
   previous_composite: 12.1
   provenance:
     conformance: first-party
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
     score: 12.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

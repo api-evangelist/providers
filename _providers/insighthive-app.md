@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.3
-  scored_at: '2026-11-28'
+  score: 21.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Read‑only Watchlist API providing competitor posts, captions, images and engagement metrics.
@@ -186,7 +188,7 @@ plans:
 - name: Insight Hive Plans Pricing
   plan_count: 3
   slug: insighthive-app-plans-pricing
-random_paper: 18
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -202,7 +204,7 @@ rules:
   slug: insighthive-app-rules
 score:
   band: developing
-  composite: 44.6
+  composite: 44.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -211,22 +213,22 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 45.01
+    base: 44.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.65
+    uncapped: 44.41
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 64.8
     catalog_earned_first_party: 12.0
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 57.3
-    developer_ergonomics: 51.7
+    developer_ergonomics: 50.5
     discoverability: 53.6
     operational_transparency: 0.0
   needs_work:
@@ -246,13 +248,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/insighthive-app/insighthive-app-2026-12-08T220728.png
 security:
 - kind: domain-security
   name: Insight Hive Domain Security

@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,16 +36,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 44.7
-  scored_at: '2026-11-28'
+  score: 51.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 40
   human_in_the_loop: 0
@@ -69,8 +71,33 @@ apis:
   description: The Twitter API from TwitterAPI.io — 67 operation(s) for twitter.
   name: TwitterAPI.io Twitter API
   slug: twitterapi-io-twitter-api
-artifact_total: 17
+artifact_total: 20
 common:
+- group: commercial
+  href: https://artifacts.apis.io/twitterapi-io/finops/twitterapi-io-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/twitterapi-io-finops.yml
+- group: agent
+  href: https://artifacts.apis.io/twitterapi-io/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: agent
+  href: https://artifacts.apis.io/twitterapi-io/mcp/twitterapi-io-hosted-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/twitterapi-io-hosted-mcp.yml
+- group: build
+  href: https://artifacts.apis.io/twitterapi-io/integrations/twitterapi-io-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/twitterapi-io-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/twitterapi-io/capabilities/twitterapi-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/twitterapi-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/twitterapi-io/mcp/twitterapi-io-hosted-mcp.yml
   title: ''
@@ -218,8 +245,20 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/twitterapi-io-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://twitterapi.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.twitterapi.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.twitterapi.io/.well-known/skills/index.json
 created: '2026-10-29'
-description: TwitterAPI.io provides a third‑party REST API that mirrors X (formerly Twitter) data, offering endpoints for tweets, users, and analytics. The service includes comprehensive documentation at https://docs.twitterapi.io, an MCP portal at https://mcp.twitterapi.io/mcp, and public pricing information. It aims to give developers reliable access to X data without direct platform restrictions.
+description: TwitterAPI.io provides a third‑party REST API that mirrors X (formerly Twitter) data, offering endpoints for tweets, users, and analytics. The service includes comprehensive documentation at https://docs.twitterapi.io, an MCP portal at https://mcp.twitterapi.io/mcp, and public pricing information. It aims to give developers reliable access to X data without direct platform restrictions, supporting both traditional applications and AI agents with predictable per‑call pricing, no minimum spend, and detailed usage metrics.
 finops:
 - has_sources: true
   method: derived
@@ -254,6 +293,10 @@ jsonld:
   property_count: 89
   slug: twitterapi-io-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at mcp.twitterapi.io.
+  name: TwitterAPI.io MCP Server
+  slug: twitterapi-io-hosted-mcp-yml
 modified: '2026-10-29'
 name: TwitterAPI.io
 nav: Providers
@@ -264,12 +307,12 @@ overview: 'TwitterAPI.io publishes 1 API contract, indexed on the [APIs.io](http
   The TwitterAPI.io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  TwitterAPI.io''s developer surface includes authentication, engineering blog, getting-started guide, documentation, API reference, pricing, and 25 more developer resources.'
+  TwitterAPI.io''s developer surface includes authentication, engineering blog, getting-started guide, documentation, API reference, pricing, and 33 more developer resources.'
 plans:
 - name: TwitterAPI.io Plans Pricing
   plan_count: 1
   slug: twitterapi-io-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 4
   name: TwitterAPI.io Rate Limits
@@ -289,7 +332,7 @@ rules:
   slug: twitterapi-io-rules
 score:
   band: developing
-  composite: 51.2
+  composite: 53.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -304,23 +347,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.37
+    base: 53.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.19
+    uncapped: 52.98
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 37
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.8
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
     contract_quality: 67.5
-    developer_ergonomics: 50.0
-    discoverability: 75.0
+    developer_ergonomics: 50.6
+    discoverability: 91.7
     operational_transparency: 28.6
   previous_composite: 51.2
   provenance:
@@ -332,14 +375,15 @@ score:
       marker_coverage: 0.0
       total: 3
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -354,6 +398,12 @@ security:
   name: TwitterAPI.io Domain Security
   slug: twitterapi-io-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 2
+skills:
+- name: twitterapi-io-get-user-info-and-last-tweets
+  slug: twitterapi-io-get-user-info-and-last-tweets
+- name: twitterapi-io-manage-tweet-filter-rules
+  slug: twitterapi-io-manage-tweet-filter-rules
 slug: twitterapi-io
 tags:
 - Company

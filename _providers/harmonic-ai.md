@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.5
-  scored_at: '2026-11-28'
+  score: 57.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 67
   human_in_the_loop: 0
@@ -59,6 +61,32 @@ apis:
   baseurl_source: declared
   description: 'REST API for company search, enrichment, saved searches, list management, and bulk operations, plus a full GraphQL endpoint for flexible queries across companies, people, investors, lists, and custom '
   name: Harmonic REST & GraphQL API
+  phrasing_intents:
+  - id: batch_get_company_by_id_or_urn_companies_get
+    intent: Look up companies by ID or URN
+    question: How do I fetch several companies at once by their IDs or URNs?
+  - id: get_company_by_identifiers_companies_post
+    intent: Find a company by website, LinkedIn or other URL
+    question: How do I find a company using its website domain?
+  - id: global_import_companies_companies_entries_post
+    intent: Import companies with custom field values
+    question: How do I bulk import companies along with custom field values?
+  - id: get_global_custom_fields_companies_custom_fields_get
+    intent: List global custom fields for companies
+    question: What custom fields are defined for companies?
+  - id: create_global_custom_field_companies_custom_field_post
+    intent: Create a global company custom field
+    question: How do I add a new custom field to company records?
+  - id: update_global_custom_field_companies_custom_field_put
+    intent: Update a global company custom field
+    question: How do I rename a global custom field on companies?
+  - id: delete_custom_field_companies_custom_field_delete
+    intent: Delete a global company custom field
+    question: How do I remove a custom field from company records?
+  - id: batch_get_companies_by_id_or_urn_using_post_companies_batchGet_post
+    intent: Look up companies by ID or URN in a POST body
+    question: How do I fetch companies by URN in a POST request body?
+  phrasing_ops: 39
   slug: harmonic-rest-graphql-api
 - description: Hosted, agent-native MCP server exposing 40+ tools for enrichment, search, saved searches, lists, investors, network mapping, batch lookup, custom fields, and team. Listed in the Claude Connector stor
   name: Harmonic MCP Server
@@ -333,7 +361,7 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: strong
-  composite: 57.6
+  composite: 57.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -348,9 +376,9 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 48.77
+    base: 48.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.57
+    uncapped: 57.43
   coverage:
     artifact_dirs: 41
     catalog_earned: 53.5
@@ -358,12 +386,12 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 72.3
     contract_governance: 31.8
     contract_quality: 54.7
-    developer_ergonomics: 32.7
+    developer_ergonomics: 32.0
     discoverability: 75.0
     operational_transparency: 21.4
   previous_composite: 57.6
@@ -383,8 +411,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

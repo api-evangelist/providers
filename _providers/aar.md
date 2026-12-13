@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 7.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 9
 apis:
 - description: AAR's parts supply division distributes new and used aircraft and engine parts to commercial airlines, MROs, and government customers globally. Shipped and received 23 million commercial parts in FY20
@@ -237,7 +239,7 @@ press:
 - date: ''
   title: After-Action Review for AI (AAR/AI)
   url: https://dl.acm.org/doi/10.1145/3453173
-random_paper: 22
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: AAR Rate Limits
@@ -253,9 +255,9 @@ score:
       mean: 13.3
       score: 23.5
       weight: 0.15
-    base: 24.0
+    base: 23.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.53
+    uncapped: 25.45
   coverage:
     artifact_dirs: 23
     catalog_earned: 51.0
@@ -268,7 +270,7 @@ score:
     access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 62.5
     operational_transparency: 19.0
   previous_composite: 25.5
@@ -280,8 +282,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

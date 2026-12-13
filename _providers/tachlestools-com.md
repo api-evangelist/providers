@@ -1,12 +1,14 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: high
+  label: Paid
   onboarding: unknown
-  pricing: unknown
+  pricing: paid
   public: false
   source:
+  - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -14,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,16 +35,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-28'
+  score: 37.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -66,8 +70,38 @@ apis:
   description: Date arithmetic with public holidays.
   name: Business Days API (Tachles Tools) Working days API
   slug: tachlestools-com-working-days-api
-artifact_total: 14
+artifact_total: 16
 common:
+- group: agent
+  href: https://artifacts.apis.io/tachlestools-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/tachlestools-com/rate-limits/tachlestools-com-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/tachlestools-com-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/tachlestools-com/plans/tachlestools-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/tachlestools-com-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/tachlestools-com/conventions/tachlestools-com-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/tachlestools-com-conventions.yml
+- group: agent
+  href: https://artifacts.apis.io/tachlestools-com/llms/tachlestools-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/tachlestools-com-llms.txt
+- group: other
+  href: https://artifacts.apis.io/tachlestools-com/capabilities/tachlestools-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/tachlestools-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/tachlestools-com/agentic-access/tachlestools-com-agentic-access.yml
   title: ''
@@ -143,6 +177,10 @@ common:
   title: ''
   type: GettingStarted
   url: https://tachlestools.com/en/business-days-api/free/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://tachlestools.com/en/business-days-api/free/
 - group: operate
   title: ''
   type: Support
@@ -160,7 +198,7 @@ common:
   type: PrivacyPolicy
   url: https://tachlestools.com/en/privacy/
 created: '2026-11-21'
-description: Business Days API, offered by Tachles Tools, provides a simple RESTful service to calculate business days, network days, and public holidays across 115 calendars in 24 countries. It supports adding or subtracting business days, counting working days between dates, and listing public holidays, with clear JSON responses. The API is designed for developers integrating date calculations into applications, spreadsheets, and automation workflows, offering free and paid plans with varying call limits.
+description: Business Days API, offered by Tachles Tools, provides a simple RESTful service to calculate business days, network days, and public holidays across 115 calendars in 24 countries. It supports adding or subtracting business days, counting working days between dates, and listing public holidays, with clear JSON responses. The API is designed for developers integrating date calculations into applications, spreadsheets, and automation workflows. Access is public and self-serve; authentication is an API key sent in the X-Api-Key header (or the key query parameter), not a bearer token. A free plan needs no credit card and shows the key on screen; paid plans are billed yearly.
 json_schemas:
 - name: About
   property_count: 7
@@ -186,34 +224,42 @@ jsonld:
   property_count: 38
   slug: tachlestools-com-context
 layout: provider
-modified: '2026-11-21'
+modified: '2026-12-06'
 name: Business Days API (Tachles Tools)
 nav: Providers
 network: true
-overview: 'Business Days API (Tachles Tools) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Account API, Holidays API, and Working days API. Tagged areas include Business Days, Holiday Calendar, and Developer Tools.
+overview: 'Business Days API (Tachles Tools) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Account API, Holidays API, and Working days API. Tagged areas include Business Days, Holiday Calendar, Developer Tools, Date Calculation, and Working Days.
 
 
   The Business Days API (Tachles Tools) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Business Days API (Tachles Tools)''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 14 more developer resources.'
-random_paper: 1
+  Business Days API (Tachles Tools)''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, support, pricing, and 20 more developer resources.'
+plans:
+- name: Business Days API (Tachles Tools) Plans Pricing
+  plan_count: 3
+  slug: tachlestools-com-plans-pricing
+random_paper: 13
+rate_limits:
+- limit_count: 3
+  name: Business Days API (Tachles Tools) Rate Limits
+  slug: tachlestools-com-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 103
+  effective_rule_count: 102
   extends:
   - spectral:oas
   name: Business Days API (Tachles Tools) API Rules
-  rule_count: 62
+  rule_count: 61
   severity_counts:
-    error: 58
+    error: 59
     hint: 0
-    info: 3
+    info: 1
     warn: 1
   slug: tachlestools-com-rules
 score:
-  band: developing
-  composite: 42.4
+  band: strong
+  composite: 57.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -222,46 +268,50 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 41.89
+    base: 56.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.41
+    uncapped: 57.52
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 55.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 59.3
+    artifact_dirs: 25
+    catalog_earned: 84.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 15.1
   facets:
-    access_clarity: 25.5
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 71.3
-    developer_ergonomics: 54.8
-    discoverability: 53.6
-    operational_transparency: 0.0
+    contract_quality: 77.5
+    developer_ergonomics: 59.8
+    discoverability: 69.6
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 42.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 3
     mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -280,5 +330,7 @@ tags:
 - Business Days
 - Holiday Calendar
 - Developer Tools
+- Date Calculation
+- Working Days
 website: https://tachlestools.com/en/business-days-api/
 ---

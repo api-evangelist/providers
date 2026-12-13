@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The DesignSystemImport API from Contentful Global — 5 operation(s) for designsystemimport.
@@ -154,7 +156,7 @@ overview: 'Contentful Global publishes 1 API contract, indexed on the [APIs.io](
 
 
   The Contentful Global catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 18
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -185,9 +187,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 21.92
+    base: 21.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.52
+    uncapped: 23.5
   coverage:
     artifact_dirs: 14
     catalog_earned: 26.5
@@ -200,7 +202,7 @@ score:
     access_clarity: 21.3
     contract_governance: 18.2
     contract_quality: 38.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 39.3
     operational_transparency: 4.8
   previous_composite: 23.5
@@ -218,8 +220,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

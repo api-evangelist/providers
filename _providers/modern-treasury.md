@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
   label: Enterprise
   onboarding: unknown
   pricing: enterprise
@@ -8,40 +8,43 @@ access_model:
   source:
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: verified
-    markdown_negotiation: true
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-28'
+  score: 41.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 88
   human_in_the_loop: 0
@@ -49,7 +52,7 @@ agentic_access:
   operation_count: 177
   slug: modern-treasury-agentic-access
   summary_line: 177 operations · 88 acting
-api_count: 1
+api_count: 3
 apis:
 - baseURL: https://app.moderntreasury.com/api
   baseurl_source: declared
@@ -231,47 +234,76 @@ apis:
   description: The Validation API from Modern Treasury — 1 operation(s) for validation.
   name: Modern Treasury Validation API
   slug: modern-treasury-validation-api
-- baseURL: https://app.moderntreasury.com/api
+- baseURL: https://app.moderntreasury.com
   baseurl_source: declared
-  description: The Invoice Line Item API from Modern Treasury — 2 operation(s) for invoice line item.
+  description: The Case API from Modern Treasury, for case.
+  name: Modern Treasury Case API
+  slug: modern-treasury-case-api
+- baseURL: https://app.moderntreasury.com
+  baseurl_source: declared
+  description: The EmbeddableFlow API from Modern Treasury, for embeddableflow.
+  name: Modern Treasury Embeddable Flow API
+  slug: modern-treasury-embeddableflow-api
+- baseURL: https://app.moderntreasury.com
+  baseurl_source: declared
+  description: The Identification API from Modern Treasury, for identification.
+  name: Modern Treasury Identification API
+  slug: modern-treasury-identification-api
+- baseURL: https://app.moderntreasury.com
+  baseurl_source: declared
+  description: The LegalEntityAssociation API from Modern Treasury, for legalentityassociation.
+  name: Modern Treasury Legal Entity Association API
+  slug: modern-treasury-legalentityassociation-api
+- baseURL: https://app.moderntreasury.com
+  baseurl_source: declared
+  description: The VirtualAccountSetting API from Modern Treasury, for virtualaccountsetting.
+  name: Modern Treasury Virtual Account Setting API
+  slug: modern-treasury-virtualaccountsetting-api
+- baseURL: https://app.moderntreasury.com
+  baseurl_source: declared
+  description: The Invoice Line Item API from Modern Treasury, for invoice line item.
   name: Modern Treasury Invoice Line Item API
   slug: modern-treasury-invoice-line-item-api
-- baseURL: https://app.moderntreasury.com/api
+- baseURL: https://app.moderntreasury.com
   baseurl_source: declared
-  description: The Journal Entry API from Modern Treasury — 2 operation(s) for journal entry.
+  description: The Journal Entry API from Modern Treasury, for journal entry.
   name: Modern Treasury Journal Entry API
   slug: modern-treasury-journal-entry-api
-- baseURL: https://app.moderntreasury.com/api
+- baseURL: https://app.moderntreasury.com
   baseurl_source: declared
-  description: The Ledger Account API from Modern Treasury — 2 operation(s) for ledger account.
+  description: The Ledger Account API from Modern Treasury, for ledger account.
   name: Modern Treasury Ledger Account API
   slug: modern-treasury-ledger-account-api
-- baseURL: https://app.moderntreasury.com/api
+- baseURL: https://app.moderntreasury.com
   baseurl_source: declared
-  description: The Ledger Entry API from Modern Treasury — 2 operation(s) for ledger entry.
+  description: The Ledger Entry API from Modern Treasury, for ledger entry.
   name: Modern Treasury Ledger Entry API
   slug: modern-treasury-ledger-entry-api
-- baseURL: https://app.moderntreasury.com/api
+- baseURL: https://app.moderntreasury.com
   baseurl_source: declared
-  description: The Legal Entity API from Modern Treasury — 3 operation(s) for legal entity.
+  description: The Legal Entity API from Modern Treasury, for legal entity.
   name: Modern Treasury Legal Entity API
   slug: modern-treasury-legal-entity-api
-- baseURL: https://app.moderntreasury.com/api
+- baseURL: https://app.moderntreasury.com
   baseurl_source: declared
-  description: The Line Item API from Modern Treasury — 2 operation(s) for line item.
+  description: The Line Item API from Modern Treasury, for line item.
   name: Modern Treasury Line Item API
   slug: modern-treasury-line-item-api
-- baseURL: https://app.moderntreasury.com/api
+- baseURL: https://app.moderntreasury.com
   baseurl_source: declared
-  description: The Payment Flow API from Modern Treasury — 2 operation(s) for payment flow.
+  description: The Payment Flow API from Modern Treasury, for payment flow.
   name: Modern Treasury Payment Flow API
   slug: modern-treasury-payment-flow-api
-- baseURL: https://app.moderntreasury.com/api
+- baseURL: https://app.moderntreasury.com
   baseurl_source: declared
-  description: The Virtual Account API from Modern Treasury — 2 operation(s) for virtual account.
+  description: The Virtual Account API from Modern Treasury, for virtual account.
   name: Modern Treasury Virtual Account API
   slug: modern-treasury-virtual-account-api
-artifact_total: 253
+artifact_total: 270
+asyncapis:
+- description: ''
+  name: Modern Treasury Webhooks
+  slug: modern-treasury-webhooks
 collections:
 - collection_type: open
   name: Modern Treasury AccountCapability API
@@ -409,6 +441,117 @@ collections:
   name: Modern Treasury
   slug: open-modern-treasury
 common:
+- group: design
+  href: https://artifacts.apis.io/modern-treasury/asyncapi/modern-treasury-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/modern-treasury-webhooks.yml
+- group: operate
+  href: https://artifacts.apis.io/modern-treasury/changelog/modern-treasury-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/modern-treasury-changelog.yml
+- group: start
+  href: https://artifacts.apis.io/modern-treasury/sandbox/modern-treasury-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/modern-treasury-sandbox.yml
+- group: design
+  href: https://artifacts.apis.io/modern-treasury/rules/modern-treasury-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/modern-treasury-rules.yml
+- group: design
+  href: https://artifacts.apis.io/modern-treasury/rules/modern-treasury-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/modern-treasury-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/modern-treasury/json-ld/modern-treasury-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/modern-treasury-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/modern-treasury/vocabulary/modern-treasury-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/modern-treasury-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/modern-treasury/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/modern-treasury/data-model/modern-treasury-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/modern-treasury-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/modern-treasury/conventions/modern-treasury-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/modern-treasury-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/modern-treasury/conventions/modern-treasury-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/modern-treasury-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.moderntreasury.com/security
+- group: design
+  href: https://artifacts.apis.io/modern-treasury/errors/modern-treasury-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/modern-treasury-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/modern-treasury/conformance/modern-treasury-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/modern-treasury-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/modern-treasury/llms/modern-treasury-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/modern-treasury-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/modern-treasury/well-known/modern-treasury-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/modern-treasury-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/modern-treasury/hosts/modern-treasury-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/modern-treasury-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/modern-treasury/vendors/modern-treasury-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/modern-treasury-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/modern-treasury/packages/modern-treasury-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/modern-treasury-packages.yml
+- group: build
+  href: https://artifacts.apis.io/modern-treasury/packages/modern-treasury-packages.yml
+  title: ''
+  type: Packages
+  url: packages/modern-treasury-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.moderntreasury.com/newsroom
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.moderntreasury.com/platform/reference
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.moderntreasury.com/
 - group: company
   title: ''
   type: Blog
@@ -509,7 +652,7 @@ common:
   type: Attestations
   url: compliance/modern-treasury-compliance.yml
 created: '2026-05-08'
-description: Modern Treasury is a money movement platform unifying ACH, wires, RTP, checks, FX, and reconciliation across multiple bank partners. Operates as the financial operations system of record.
+description: Modern Treasury provides a comprehensive financial API platform that lets businesses onboard customers, open both fiat and stablecoin accounts, and move money across a wide range of payment rails. The service includes built‑in compliance, KYC/KYB, ledgering, and detailed reporting, enabling automation of pay‑ins, payouts, and account management without needing multiple providers. It supports ACH, RTP, FedNow, wires, checks, push‑to‑card, and stablecoin transactions, offering a unified solution for modern financial operations.
 finops:
 - has_sources: true
   method: derived
@@ -586,6 +729,12 @@ json_schemas:
 - name: bulk_result
   property_count: 12
   slug: modern-treasury-bulk-result
+- name: case_resolve_request
+  property_count: 1
+  slug: modern-treasury-case-resolve-request
+- name: case
+  property_count: 10
+  slug: modern-treasury-case
 - name: child_legal_entity_create
   property_count: 41
   slug: modern-treasury-child-legal-entity-create
@@ -697,6 +846,9 @@ json_schemas:
 - name: identification
   property_count: 11
   slug: modern-treasury-identification
+- name: identification_update_request
+  property_count: 5
+  slug: modern-treasury-identification-update-request
 - name: incoming_payment_detail_create_request
   property_count: 10
   slug: modern-treasury-incoming-payment-detail-create-request
@@ -841,6 +993,9 @@ json_schemas:
 - name: legal_entity_address
   property_count: 13
   slug: modern-treasury-legal-entity-address
+- name: legal_entity_association_create_request
+  property_count: 6
+  slug: modern-treasury-legal-entity-association-create-request
 - name: legal_entity_association_inline_create_request
   property_count: 5
   slug: modern-treasury-legal-entity-association-inline-create-request
@@ -952,6 +1107,9 @@ json_schemas:
 - name: routing_number_lookup_request
   property_count: 6
   slug: modern-treasury-routing-number-lookup-request
+- name: standalone_identification_create_request
+  property_count: 7
+  slug: modern-treasury-standalone-identification-create-request
 - name: third_party_verification
   property_count: 7
   slug: modern-treasury-third-party-verification
@@ -979,6 +1137,12 @@ json_schemas:
 - name: virtual_account
   property_count: 16
   slug: modern-treasury-virtual-account
+- name: virtual_account_setting_create_request
+  property_count: 8
+  slug: modern-treasury-virtual-account-setting-create-request
+- name: virtual_account_setting
+  property_count: 6
+  slug: modern-treasury-virtual-account-setting
 - name: virtual_account_update_request
   property_count: 4
   slug: modern-treasury-virtual-account-update-request
@@ -986,23 +1150,28 @@ json_structures:
 - name: Modern Treasury Structure
   property_count: 0
   slug: modern-treasury-structure
+jsonld:
+- class_count: 120
+  name: Modern Treasury Context
+  property_count: 348
+  slug: modern-treasury-context
 layout: provider
 modified: '2026-10-06'
 name: Modern Treasury
 nav: Providers
 network: true
-overview: 'Modern Treasury publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 44 APIs, including AccountCapability API, AccountCollectionFlow API, AccountDetail API, and 41 more. Tagged areas include Fintech, Payments, ACH, Wires, and Treasury.
+overview: 'Modern Treasury publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 49 APIs, including AccountCapability API, AccountCollectionFlow API, AccountDetail API, and 46 more. Tagged areas include Fintech, Payments, ACH, Wires, and Treasury.
 
 
-  The Modern Treasury catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Modern Treasury catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Modern Treasury''s developer surface includes engineering blog, changelog, pricing, getting-started guide, authentication, and 17 more developer resources.'
+  Modern Treasury''s developer surface includes changelog, sandbox, API reference, documentation, engineering blog, pricing, getting-started guide, and 38 more developer resources.'
 plans:
 - name: Modern Treasury Plans Pricing
   plan_count: 0
   slug: modern-treasury-plans-pricing
-random_paper: 25
+random_paper: 17
 rate_limits:
 - limit_count: 1
   name: Modern Treasury Rate Limits
@@ -1019,16 +1188,28 @@ rules:
     info: 1
     warn: 4
   slug: modern-treasury-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Modern Treasury API Rules
+  rule_count: 59
+  severity_counts:
+    error: 43
+    hint: 0
+    info: 5
+    warn: 11
+  slug: modern-treasury-rules
 score:
-  band: developing
-  composite: 44.6
+  band: strong
+  composite: 60.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.23
+      contribution: 1.89
       facet: regulatory
       mean: 19.5
-      score: 27.7
+      score: 32.1
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -1036,41 +1217,44 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 41.3
+    base: 56.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.61
+    uncapped: 60.76
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 37.3
+    artifact_dirs: 43
+    catalog_earned: 67.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 77.8
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 16.2
   facets:
-    access_clarity: 40.4
-    contract_governance: 9.8
-    contract_quality: 56.6
-    developer_ergonomics: 35.7
-    discoverability: 64.3
-    operational_transparency: 33.3
+    access_clarity: 46.8
+    contract_governance: 22.0
+    contract_quality: 79.9
+    developer_ergonomics: 57.6
+    discoverability: 80.4
+    operational_transparency: 40.5
   previous_composite: 44.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 44
+      marker_coverage: 100.0
+      total: 49
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 27.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 32.1
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 27.8
@@ -1092,6 +1276,12 @@ security:
   name: Modern Treasury Trust Center
   slug: modern-treasury-trust-center
   summary_line: SOC 2, PCI DSS, GDPR
+skill_count: 2
+skills:
+- name: modern-treasury-create-and-retrieve-payment-order
+  slug: modern-treasury-create-and-retrieve-payment-order
+- name: modern-treasury-ledger-account-create-and-retrieve
+  slug: modern-treasury-ledger-account-create-and-retrieve
 slug: modern-treasury
 tags:
 - Fintech

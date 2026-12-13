@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Artera's outbound SMS API, marketed to health systems and Artera Marketplace vendors as the SendMessage API. It sends real-time text messages to patients from the health system's trusted Artera number
@@ -58,6 +60,34 @@ asyncapis:
   name: Artera Webhooks
   slug: artera-webhooks
 common:
+- group: commercial
+  href: https://artifacts.apis.io/artera/finops/artera-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/artera-finops.yml
+- group: auth
+  href: https://artifacts.apis.io/artera/security/artera-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/artera-trust-center.yml
+- group: other
+  href: https://artifacts.apis.io/artera/hosts/artera-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/artera-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/artera/vendors/artera-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/artera-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://artera.io/newsroom/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://artera.io/leadership/zach-wood/
 - group: company
   title: ''
   type: Website
@@ -183,11 +213,6 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/artera-rate-limits.yml
-- group: build
-  href: https://artifacts.apis.io/artera/packages/artera-packages.yml
-  title: ''
-  type: Packages
-  url: packages/artera-packages.yml
 - group: agent
   href: https://artifacts.apis.io/artera/llms/artera-llms.txt
   title: ''
@@ -263,19 +288,19 @@ overview: 'Artera is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Artera catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Artera''s developer surface includes engineering blog, support, documentation, API reference, getting-started guide, changelog, release notes, and 30 more developer resources.'
+  Artera''s developer surface includes engineering blog, support, documentation, API reference, getting-started guide, changelog, release notes, and 35 more developer resources.'
 plans:
 - name: Artera Plans Pricing
   plan_count: 0
   slug: artera-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Artera Rate Limits
   slug: artera-rate-limits
 score:
   band: developing
-  composite: 50.7
+  composite: 49.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -284,28 +309,28 @@ score:
       mean: 12.1
       score: 28.1
       weight: 0.15
-    base: 48.33
+    base: 46.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.73
+    uncapped: 49.19
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 31
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
     access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 56.0
-    discoverability: 73.2
+    developer_ergonomics: 46.5
+    discoverability: 76.8
     operational_transparency: 52.4
   previous_composite: 50.7
   provenance:
     conformance: first-party
-    mcp: derived
+    mcp: unknown
   regulatory:
     applies: true
     jurisdictions:
@@ -320,8 +345,8 @@ score:
     regime: Health
     regime_id: health
     score: 28.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -340,7 +365,7 @@ security:
 - kind: vulnerability-disclosure
   name: Artera Vulnerability Disclosure
   slug: artera-vulnerability-disclosure
-  summary_line: contact published
+  summary_line: no policy recorded
 - kind: trust-center
   name: Artera Trust Center
   slug: artera-trust-center

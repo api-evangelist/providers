@@ -37,6 +37,11 @@ apis:
   slug: coloradoroofreplacementcost-com-mcp-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/coloradoroofreplacementcost-com/capabilities/coloradoroofreplacementcost-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/coloradoroofreplacementcost-com-capability-edges.yml
 - group: agent
   title: ''
   type: MCPServer
@@ -198,12 +203,12 @@ overview: 'Colorado Roof Replacement Cost publishes 1 API contract, indexed on t
   The Colorado Roof Replacement Cost catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Colorado Roof Replacement Cost''s developer surface includes authentication, support, and 28 more developer resources.'
+  Colorado Roof Replacement Cost''s developer surface includes authentication, support, and 29 more developer resources.'
 plans:
 - name: Colorado Roof Replacement Cost Plans Pricing
   plan_count: 2
   slug: coloradoroofreplacementcost-com-plans-pricing
-random_paper: 12
+random_paper: 14
 rate_limits:
 - limit_count: 2
   name: Colorado Roof Replacement Cost Rate Limits

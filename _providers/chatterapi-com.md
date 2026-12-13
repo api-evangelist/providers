@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.8
-  scored_at: '2026-11-28'
+  score: 41.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -58,24 +60,106 @@ apis:
   conformant_ops: 1
   description: Account, usage, health and the generic run alias.
   name: chatterapi-com Account API
+  phrasing_intents:
+  - id: run_tool
+    intent: Run a tool by id
+    question: How do I run a Reddit or X tool by its id?
+  - id: account
+    intent: Check my account and balance
+    question: How many credits do I have left on my key?
+  - id: usage
+    intent: See my daily credit usage
+    question: How many credits have I spent each day?
+  - id: health
+    intent: Check the API server status
+    question: Is the ChatterAPI server up?
+  phrasing_ops: 4
   slug: chatterapi-com-account-api
 - baseURL: https://chatterapi.com
   baseurl_source: declared
   description: Tools that search Reddit and X together.
   name: chatterapi-com Everywhere API
+  phrasing_intents:
+  - id: everywhere_search
+    intent: Search Reddit and X for a keyword
+    question: Can I search a keyword across both Reddit and X in one call?
+  - id: everywhere_leads
+    intent: Find people asking for recommendations
+    question: Who on Reddit and X is asking for a tool like mine?
+  - id: everywhere_mentions
+    intent: Find mentions of a brand across Reddit and X
+    question: Where is my brand mentioned on Reddit and X?
+  phrasing_ops: 3
   slug: chatterapi-com-everywhere-api
 - baseURL: https://chatterapi.com
   baseurl_source: declared
   description: Reddit read tools.
   name: chatterapi-com Reddit API
+  phrasing_intents:
+  - id: reddit_search
+    intent: Search Reddit posts by keyword
+    question: How do I find Reddit posts that mention my product or its competitors?
+  - id: reddit_nsfw_search
+    intent: Search adult Reddit posts
+    question: How do I find NSFW Reddit posts about a topic?
+  - id: reddit_search_comments
+    intent: Search Reddit comments by keyword
+    question: Where are people actually recommending or complaining about tools on Reddit?
+  - id: reddit_search_media
+    intent: Find Reddit image, video and gallery posts
+    question: How do I find Reddit image or video posts about a topic?
+  - id: reddit_scrape
+    intent: Fetch one Reddit post by id or URL
+    question: How do I get the full text of a single Reddit post?
+  - id: reddit_thread
+    intent: Get a Reddit post with its comments
+    question: How do I get a Reddit post together with all of its comments?
+  - id: reddit_communities
+    intent: Find subreddits about a topic
+    question: What subreddits exist around a given topic?
+  - id: reddit_nsfw_communities
+    intent: Find adult subreddits on Reddit
+    question: Which of the subreddits about a topic are for adults?
+  phrasing_ops: 17
   slug: chatterapi-com-reddit-api
 - baseURL: https://chatterapi.com
   baseurl_source: declared
   description: X read tools.
   name: chatterapi-com X API
+  phrasing_intents:
+  - id: x_user
+    intent: Look up an X account by handle
+    question: How do I see the bio, follower count and verification status of an X account?
+  - id: x_follow_check
+    intent: Check whether one X account follows another
+    question: Does account A follow account B, and can I DM account B from account A?
+  - id: x_user_search
+    intent: Search X accounts by keyword in name or bio
+    question: How do I find X accounts whose name or bio matches a keyword?
+  - id: x_followers
+    intent: Export the followers of an X account
+    question: How do I get a list of every follower of an X account?
+  - id: x_following
+    intent: List the accounts an X user follows
+    question: Which accounts does a given X user follow?
+  - id: x_verified_followers
+    intent: Export only the verified followers of an X account
+    question: How do I get just the blue-check followers of an X account?
+  - id: x_tweets
+    intent: Get an X account's recent tweets
+    question: How do I scrape the recent tweets of an X account?
+  - id: x_mentions
+    intent: Get tweets that mention an X handle
+    question: How do I monitor when someone mentions an X handle in a tweet?
+  phrasing_ops: 18
   slug: chatterapi-com-x-api
-artifact_total: 25
+artifact_total: 24
 common:
+- group: other
+  href: https://artifacts.apis.io/chatterapi-com/capabilities/chatterapi-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/chatterapi-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/chatterapi-com/agentic-access/chatterapi-com-agentic-access.yml
   title: ''
@@ -311,12 +395,12 @@ overview: 'chatterapi-com publishes 1 API contract, indexed on the [APIs.io](htt
   The chatterapi-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  chatterapi-com''s developer surface includes authentication, changelog, getting-started guide, API reference, documentation, pricing, engineering blog, and 28 more developer resources.'
+  chatterapi-com''s developer surface includes authentication, changelog, getting-started guide, API reference, documentation, pricing, engineering blog, and 29 more developer resources.'
 plans:
 - name: chatterapi-com Plans Pricing
   plan_count: 3
   slug: chatterapi-com-plans-pricing
-random_paper: 21
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: chatterapi-com Rate Limits
@@ -334,21 +418,16 @@ rules:
     info: 2
     warn: 5
   slug: chatterapi-com-rules
-scopes:
-- name: chatterapi-com Scopes
-  scope_count: 0
-  slug: chatterapi-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 59.2
+  composite: 57.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -356,22 +435,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.87
+    base: 57.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.16
+    uncapped: 57.45
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 44
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.8
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
     contract_quality: 77.0
-    developer_ergonomics: 49.3
+    developer_ergonomics: 48.1
     discoverability: 75.0
     operational_transparency: 28.6
   needs_work:
@@ -396,9 +475,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

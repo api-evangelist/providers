@@ -35,11 +35,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 0
 artifact_total: 0
 created: '2026-07-17'
@@ -51,7 +50,7 @@ name: Magmatic Games
 nav: Providers
 network: true
 overview: Magmatic Games is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Gaming, and Mobile Games.
-random_paper: 1
+random_paper: 5
 score:
   band: minimal
   composite: 1.7
@@ -90,15 +89,14 @@ score:
     - owner: catalog
       reason: never_enriched
   previous_composite: 1.7
-  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

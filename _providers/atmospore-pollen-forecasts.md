@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-28'
+  score: 33.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -64,22 +66,42 @@ apis:
   baseurl_source: declared
   description: The Pollen API from Atmospore Pollen Forecasts — 1 operation(s) for pollen.
   name: Atmospore Pollen Forecasts Pollen API
+  phrasing_intents:
+  - id: getPollenForecast
+    intent: Get a pollen forecast for a location
+    question: What is the pollen forecast for a city today?
+  phrasing_ops: 1
   slug: atmospore-pollen-forecasts-pollen-api
 - baseURL: https://pollenapi.com
   baseurl_source: declared
   description: The Pollen Area API from Atmospore Pollen Forecasts — 1 operation(s) for pollen area.
   name: Atmospore Pollen Forecasts Pollen Area API
+  phrasing_intents:
+  - id: getPollenArea
+    intent: Get area pollen averages
+    question: What is the average, minimum and maximum pollen level over a radius around a location?
+  phrasing_ops: 1
   slug: atmospore-pollen-forecasts-pollen-area-api
 - baseURL: https://pollenapi.com
   baseurl_source: declared
   description: The Pollen Top API from Atmospore Pollen Forecasts — 1 operation(s) for pollen top.
   name: Atmospore Pollen Forecasts Pollen Top API
+  phrasing_intents:
+  - id: getPollenTop
+    intent: Rank the top pollen species for a location
+    question: Which pollen species are most severe in a city over the next week?
+  phrasing_ops: 1
   slug: atmospore-pollen-forecasts-pollen-top-api
 - baseURL: https://pollenapi.com
   baseurl_source: declared
   conformant_ops: 1
   description: The Species API from Atmospore Pollen Forecasts — 1 operation(s) for species.
   name: Atmospore Pollen Forecasts Species API
+  phrasing_intents:
+  - id: getSpecies
+    intent: List pollen species with risk thresholds
+    question: Which pollen species are forecasted and what are their risk thresholds?
+  phrasing_ops: 1
   slug: atmospore-pollen-forecasts-species-api
 arazzos:
 - description: 'Resolve the Atmospore species catalogue, rank the worst allergens for the coming week at a coordinate, then pull the day-by-day forecast for the species the user actually reacts to. Every operationId '
@@ -333,7 +355,7 @@ plans:
 - name: Atmospore Pollen Forecasts Price Estimates
   plan_count: 0
   slug: atmospore-pollen-forecasts-price-estimates
-random_paper: 18
+random_paper: 8
 rate_limits:
 - limit_count: 4
   name: Atmospore Pollen Forecasts Rate Limits
@@ -352,8 +374,8 @@ rules:
     warn: 1
   slug: atmospore-pollen-forecasts-rules
 score:
-  band: strong
-  composite: 60.3
+  band: developing
+  composite: 54.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -362,9 +384,14 @@ score:
       mean: 12.1
       score: 26.6
       weight: 0.15
-    base: 58.13
+    - against: base
+      contribution: -5.78
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    base: 57.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.3
+    uncapped: 54.24
   coverage:
     artifact_dirs: 40
     catalog_earned: 68.5
@@ -372,12 +399,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -6.1
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 63.7
-    developer_ergonomics: 61.3
+    developer_ergonomics: 59.9
     discoverability: 68.3
     operational_transparency: 33.3
   jurisdiction:
@@ -388,6 +415,9 @@ score:
     regions:
     - europe
     - nordics
+  open_source:
+    applies: true
+    score: 0.0
   previous_composite: 60.3
   provenance:
     agentic_access: derived
@@ -405,9 +435,9 @@ score:
     regime: Health
     regime_id: health
     score: 26.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

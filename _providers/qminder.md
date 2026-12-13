@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-28'
+  score: 32.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 41
   human_in_the_loop: 1
@@ -57,36 +59,167 @@ apis:
   baseurl_source: declared
   description: Manage scheduled appointments
   name: Qminder Appointments API
+  phrasing_intents:
+  - id: create-appointment
+    intent: Schedule a visitor's appointment
+    question: How do I book a visitor into a queue line for a specific time slot?
+  - id: create-auto-assign-appointment
+    intent: Schedule an appointment auto-assigned to staff
+    question: Can an appointment be assigned to the next available staff member automatically?
+  - id: edit-appointment
+    intent: Change an appointment's time or staff
+    question: Can I move an existing appointment to a different time slot?
+  - id: cancel-appointment
+    intent: Cancel a scheduled appointment
+    question: How do I cancel a visitor's scheduled appointment?
+  - id: checkin-appointment
+    intent: Check a visitor in for their appointment
+    question: How do I check a visitor in for their scheduled appointment?
+  - id: mark-appointment-noshow
+    intent: Mark an appointment as a no-show
+    question: How do I record that a visitor never showed up for their appointment?
+  phrasing_ops: 6
   slug: qminder-appointments-api
 - baseURL: https://api.qminder.com
   baseurl_source: declared
   description: Manage custom data fields for locations
   name: Qminder Input Fields API
+  phrasing_intents:
+  - id: create-input-field
+    intent: Create a custom input field for a location
+    question: How do I add a custom field for visitors to fill in at my location?
+  - id: edit-input-field
+    intent: Edit an existing input field
+    question: Can I change the title shown to visitors on an existing input field?
+  phrasing_ops: 2
   slug: qminder-input-fields-api
 - baseURL: https://api.qminder.com
   baseurl_source: declared
   description: Manage virtual queues within locations
   name: Qminder Lines API
+  phrasing_intents:
+  - id: create-line
+    intent: Create a line at a location
+    question: How do I add a new queue to a location?
+  - id: get-list-of-lines
+    intent: List the lines at a location
+    question: What queues are set up at a location?
+  - id: editing-a-line
+    intent: Rename or recolor a line
+    question: Can I change the name of an existing line?
+  - id: get-details-of-a-line
+    intent: Get a line's details
+    question: What color and settings does a specific line have?
+  - id: deletion
+    intent: Delete a line
+    question: How do I permanently remove a queue?
+  - id: enabling-a-line
+    intent: Enable a disabled line
+    question: How do I turn a disabled line back on?
+  - id: disabling-a-line
+    intent: Disable a line
+    question: Can I temporarily turn off a line without deleting it?
+  - id: archiving-a-line
+    intent: Archive a line
+    question: How do I archive a line that's no longer in use?
+  phrasing_ops: 9
   slug: qminder-lines-api
 - baseURL: https://api.qminder.com
   baseurl_source: declared
   description: Manage physical service locations
   name: Qminder Locations API
+  phrasing_intents:
+  - id: create-location
+    intent: Create a new location
+    question: How do I add a new restaurant or office location to my account?
+  - id: edit-location
+    intent: Update a location's details
+    question: How do I change the name or address of a location?
+  - id: get-details-of-a-location
+    intent: Get a location's details
+    question: What are the details of one location in my account?
+  - id: get-desks-of-a-location
+    intent: List the desks at a location
+    question: Which desks are set up at a given location?
+  - id: get-the-list-of-locations
+    intent: List all locations
+    question: Which locations are in my account?
+  phrasing_ops: 5
   slug: qminder-locations-api
 - baseURL: https://api.qminder.com
   baseurl_source: declared
   description: Manage visitor queue entries
   name: Qminder Tickets API
+  phrasing_intents:
+  - id: create-ticket
+    intent: Create a ticket in a line
+    question: How do I add a new visitor to a queue line?
+  - id: searching-tickets
+    intent: Search tickets in a line
+    question: Which tickets are still waiting in a line?
+  - id: counting-tickets
+    intent: Count tickets in a line
+    question: How many tickets are waiting in a line?
+  - id: calling-a-ticket
+    intent: Call a ticket at a desk
+    question: How do I call a ticket at a specific desk?
+  - id: re-calling-a-ticket
+    intent: Recall a ticket
+    question: How do I bring back a ticket that was called?
+  - id: editing-a-ticket
+    intent: Update a ticket's name, phone or line
+    question: How do I change a visitor's phone number on their ticket?
+  - id: marking-a-ticket-as-served
+    intent: Mark a ticket as served
+    question: How do I mark a ticket as served?
+  - id: marking-a-ticket-as-no-show
+    intent: Mark a ticket as a no-show
+    question: How do I mark a visitor who didn't show up?
+  phrasing_ops: 21
   slug: qminder-tickets-api
 - baseURL: https://api.qminder.com
   baseurl_source: declared
   description: Manage user accounts and permissions
   name: Qminder Users API
+  phrasing_intents:
+  - id: getting-a-list-of-users
+    intent: List users in a location
+    question: Which staff users are set up in my Qminder location?
+  - id: creating-a-user
+    intent: Create a staff user
+    question: How do I add a new staff member to Qminder?
+  - id: getting-details-of-a-user
+    intent: Get a user's details
+    question: What roles and details does a particular user have?
+  - id: getting-users-selected-desk-id
+    intent: Get a user's selected desk
+    question: Which desk has a staff member selected?
+  - id: changing-the-users-selected-desk
+    intent: Set a user's selected desk
+    question: How do I assign a staff member to a different desk?
+  - id: clearing-the-users-selected-desk
+    intent: Clear a user's selected desk
+    question: How do I remove a desk selection from a staff member?
+  - id: getting-the-users-selected-lines
+    intent: List a user's selected lines
+    question: Which service lines has a staff member selected?
+  - id: selecting-lines
+    intent: Set a user's selected lines
+    question: How do I assign several lines to a staff member?
+  phrasing_ops: 8
   slug: qminder-users-api
 - baseURL: https://api.qminder.com
   baseurl_source: declared
   description: Manage webhook subscriptions
   name: Qminder Webhooks API
+  phrasing_intents:
+  - id: adding-a-webhook
+    intent: Add a webhook to receive queue events
+    question: How do I get notified when a customer joins or leaves a queue?
+  - id: removing-a-webhook
+    intent: Remove a webhook
+    question: How do I stop a webhook from sending events?
+  phrasing_ops: 2
   slug: qminder-webhooks-api
 artifact_total: 26
 asyncapis:
@@ -348,7 +481,7 @@ rules:
   slug: qminder-rules
 score:
   band: strong
-  composite: 63.3
+  composite: 64.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -363,9 +496,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.76
+    base: 63.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.32
+    uncapped: 63.96
   coverage:
     artifact_dirs: 38
     catalog_earned: 64.5
@@ -373,12 +506,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
     access_clarity: 87.2
     contract_governance: 31.8
     contract_quality: 61.7
-    developer_ergonomics: 61.3
+    developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 50.0
   previous_composite: 63.3
@@ -404,8 +537,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

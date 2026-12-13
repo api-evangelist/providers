@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.commonspecs.com
@@ -211,6 +213,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/commonspecs-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/commonspecs/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://commonspecs.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://commonspecs.com/.well-known/skills/index.json
 created: '2026-11-04'
 description: commonspecs is a live product and service specifications database built for AI agents, operated by YNOTS sp. z o.o. (Krakow, Poland). It lets agents find, compare and recommend products on objective, evidence-backed specs with confidence scores, current prices and regional availability, instead of answering from stale model memory. It is delivered as an agent skill (commonspecs/skills), a remote MCP server at https://api.commonspecs.com/mcp, and a bearer-token REST API (get_product, search_products, compare_products).
 image: https://commonspecs.com/favicon.svg
@@ -238,12 +252,12 @@ overview: 'commonspecs is listed with 1 API on the [APIs.io](https://apis.io/) n
   The commonspecs catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  commonspecs'' developer surface includes authentication, documentation, API reference, engineering blog, signup flow, and 28 more developer resources.'
+  commonspecs'' developer surface includes authentication, documentation, API reference, engineering blog, signup flow, and 31 more developer resources.'
 plans:
 - name: commonspecs Plans Pricing
   plan_count: 1
   slug: commonspecs-com-plans-pricing
-random_paper: 21
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: commonspecs Rate Limits
@@ -263,7 +277,7 @@ rules:
   slug: commonspecs-com-rules
 score:
   band: thin
-  composite: 37.5
+  composite: 37.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -272,9 +286,9 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 36.93
+    base: 36.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.45
+    uncapped: 37.27
   coverage:
     artifact_dirs: 32
     catalog_earned: 61.2
@@ -282,12 +296,12 @@ score:
     catalog_gap: 53.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 59.6
     contract_governance: 35.6
     contract_quality: 21.2
-    developer_ergonomics: 39.9
+    developer_ergonomics: 39.0
     discoverability: 68.3
     operational_transparency: 4.8
   needs_work:
@@ -312,8 +326,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

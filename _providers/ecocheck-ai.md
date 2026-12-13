@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: platform
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: true
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 56.5
-  scored_at: '2026-11-28'
+  score: 57.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -99,6 +101,11 @@ apis:
   slug: ecocheck-ai-services-api
 artifact_total: 16
 common:
+- group: other
+  href: https://artifacts.apis.io/ecocheck-ai/capabilities/ecocheck-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ecocheck-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/ecocheck-ai/agentic-access/ecocheck-ai-agentic-access.yml
   title: ''
@@ -231,12 +238,12 @@ overview: 'EcoCheck publishes 1 API contract, indexed on the [APIs.io](https://a
   The EcoCheck catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  EcoCheck''s developer surface includes pricing, documentation, engineering blog, API reference, and 19 more developer resources.'
+  EcoCheck''s developer surface includes pricing, documentation, engineering blog, API reference, and 20 more developer resources.'
 plans:
 - name: EcoCheck Plans Pricing
   plan_count: 4
   slug: ecocheck-ai-plans-pricing
-random_paper: 2
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 76
@@ -261,11 +268,11 @@ score:
       mean: 13.2
       score: 25.4
       weight: 0.15
-    base: 39.81
+    base: 39.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.64
+    uncapped: 41.56
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -276,7 +283,7 @@ score:
     access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 47.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 85.0
     operational_transparency: 9.5
   jurisdiction:
@@ -308,8 +315,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 25.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

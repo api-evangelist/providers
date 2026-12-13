@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,22 +32,33 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.8
-  scored_at: '2026-11-28'
-api_count: 1
+  score: 24.3
+  scored_at: '2026-12-12'
+api_count: 3
 apis:
 - description: Google Patents publishes no REST API of its own. Its programmatic route is the Google Patents Public Datasets on BigQuery (patents-public-data), queried with SQL through the Google Cloud BigQuery API;
   name: Google Patents Public Datasets
   slug: google-patents-public-datasets
-artifact_total: 6
+- baseURL: https://risc.googleapis.com
+  baseurl_source: declared
+  description: The Repos API from Google Patents, for repos.
+  name: Google Patents Repos API
+  slug: google-patents-repos-api
+- baseURL: https://risc.googleapis.com
+  baseurl_source: declared
+  description: The V1Beta API from Google Patents, for v1beta.
+  name: Google Patents V1Beta API
+  slug: google-patents-v1beta-api
+artifact_total: 8
 common:
 - group: start
   title: ''
@@ -162,14 +174,14 @@ modified: '2026-11-12'
 name: Google Patents
 nav: Providers
 network: true
-overview: 'Google Patents is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Patents, Search, Intellectual Property, and Google.
+overview: 'Google Patents is listed with 3 APIs on the [APIs.io](https://apis.io/) network, including Repos API, V1Beta API, and 1 more. Tagged areas include Company, Patents, Search, Intellectual Property, and Google.
 
 
   The Google Patents catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Google Patents'' developer surface includes getting-started guide, documentation, engineering blog, and 16 more developer resources.'
-random_paper: 19
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -185,7 +197,7 @@ rules:
   slug: google-patents-rules
 score:
   band: thin
-  composite: 26.6
+  composite: 29.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -200,23 +212,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 24.97
+    base: 27.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.56
+    uncapped: 28.96
   coverage:
     artifact_dirs: 21
-    catalog_earned: 44.5
+    catalog_earned: 47.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 70.5
+    catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.4
   facets:
     access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 9.9
-    developer_ergonomics: 33.3
-    discoverability: 62.5
+    contract_quality: 17.9
+    developer_ergonomics: 32.6
+    discoverability: 67.9
     operational_transparency: 14.3
   previous_composite: 26.6
   provenance:
@@ -233,8 +245,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

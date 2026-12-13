@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,10 +42,25 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/akkari/hosts/akkari-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/akkari-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/akkari/integrations/akkari-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/akkari-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/akkari/vendors/akkari-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/akkari-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/akkari/security/akkari-domain-security.yml
   title: ''
@@ -90,6 +107,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/akkari-data-license.yml
+coverage:
+  checked: '2026-12-08'
+  detail: Akkari provides no public developer program or API documentation.
+  evidence:
+  - status: 200
+    url: https://akkari.io
+  reason: no-developer-program
+  state: none
 created: '2026-07-17'
 description: 'Akkari is an autonomous customer operations platform that runs the operational work across the entire customer lifecycle — from the first sales call through onboarding, success, and expansion. It captures every commitment, issue, request, and opportunity surfaced across customer channels like Slack, Discord, email, calls, and meetings, then executes the actual work to close each loop: drafting follow-ups, converting bug reports into tickets, scheduling meetings, and flagging expansion signals. Built for AI-native startups by 2x Y Combinator founders (OrderAhead, acquired by Square; and BLADE), Akkari integrates with tools including Slack, Linear, GitHub, Gmail, and PostHog.'
 image: https://akkari.io/favicon-192x192.png
@@ -99,7 +124,7 @@ name: Akkari
 nav: Providers
 network: true
 overview: Akkari is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Customer Operations, Customer Success, Artificial Intelligence, and Automation.
-random_paper: 3
+random_paper: 11
 score:
   band: emerging
   composite: 12.2
@@ -115,7 +140,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 12.17
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -130,15 +155,16 @@ score:
     discoverability: 48.2
     operational_transparency: 0.0
   previous_composite: 12.2
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

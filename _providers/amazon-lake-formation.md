@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-28'
+  score: 28.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 2
@@ -56,11 +58,60 @@ apis:
   baseurl_source: declared
   description: Data lake resource management
   name: Amazon Lake Formation Resources API
+  phrasing_intents:
+  - id: DeregisterResource
+    intent: Deregister a registered data location
+    question: How do I stop Lake Formation from managing an S3 path I registered?
+  - id: DescribeResource
+    intent: Get the data access role for a registered resource
+    question: Which data access role is attached to a resource registered in Lake Formation?
+  - id: GrantPermissions
+    intent: Grant a principal access to a resource
+    question: How do I give a user or role read and write access to a registered data location?
+  - id: ListPermissions
+    intent: List principal permissions on a resource
+    question: Which permissions has a given principal been granted on a table?
+  - id: ListResources
+    intent: List registered data locations
+    question: Which S3 paths have I registered with Lake Formation?
+  - id: RegisterResource
+    intent: Register an S3 path as managed by Lake Formation
+    question: How do I register an S3 path so Lake Formation can manage its access?
+  - id: RevokePermissions
+    intent: Revoke a principal's access to a resource
+    question: How do I take away a user's read access to a registered data location?
+  phrasing_ops: 7
   slug: amazon-lake-formation-resources-api
 - baseURL: https://lakeformation.amazonaws.com
   baseurl_source: declared
   description: The Lake Formation Operations API from Amazon Lake Formation — 62 operation(s) for lake formation operations.
   name: Amazon Lake Formation Lake Formation Operations API
+  phrasing_intents:
+  - id: AddLFTagsToResource
+    intent: Attach LF-tags to a resource
+    question: How do I tag a table or database with LF-tags for column-level filtering?
+  - id: AssumeDecoratedRoleWithSAML
+    intent: Assume a SAML-decorated role for Lake Formation
+    question: How can a SAML user assume a role decorated for Lake Formation access?
+  - id: AttachRLSPolicy
+    intent: Attach a row-level security policy to a resource
+    question: How do I restrict which rows a user sees on a table?
+  - id: BatchGrantPermissions
+    intent: Grant permissions to a principal in bulk
+    question: Can I grant a principal permissions on many resources in one call?
+  - id: BatchRevokePermissions
+    intent: Revoke permissions from a principal in bulk
+    question: Can I revoke a principal's permissions on many resources at once?
+  - id: CancelTransaction
+    intent: Cancel a Lake Formation transaction
+    question: How do I roll back a transaction that hasn't committed yet?
+  - id: CommitTransaction
+    intent: Commit a Lake Formation transaction
+    question: How do I finalize the changes made in a transaction?
+  - id: CreateDataCellsFilter
+    intent: Create a data cell filter
+    question: How do I grant column-level access to certain rows of a table?
+  phrasing_ops: 64
   slug: amazon-lake-formation-operations-api
 arazzos:
 - description: Enumerate registered data lake locations and list the permissions on a selected resource.
@@ -448,7 +499,7 @@ plans:
 - name: Amazon Lake Formation Plans Pricing
   plan_count: 0
   slug: amazon-lake-formation-plans-pricing
-random_paper: 18
+random_paper: 24
 rate_limits:
 - limit_count: 7
   name: Amazon Lake Formation Rate Limits
@@ -491,7 +542,7 @@ rules:
   slug: amazon-lake-formation-spectral-rules
 score:
   band: exemplar
-  composite: 68.2
+  composite: 71.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -506,22 +557,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.87
+    base: 68.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.19
+    uncapped: 71.2
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 72.0
     catalog_earned_first_party: 12.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.0
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 74.8
-    developer_ergonomics: 67.9
+    contract_quality: 77.0
+    developer_ergonomics: 80.2
     discoverability: 85.7
     operational_transparency: 71.4
   jurisdiction:
@@ -536,8 +587,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 66.7
-      total: 3
+      marker_coverage: 100.0
+      total: 2
     mcp: derived
   regulatory:
     applies: true
@@ -545,8 +596,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

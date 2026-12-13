@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.9
-  scored_at: '2026-11-28'
+  score: 26.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 5
@@ -87,8 +89,13 @@ apis:
 - description: The web API from Audifact — 44 operation(s) for web.
   name: Audifact Web API
   slug: audifact-io-web-api
-artifact_total: 27
+artifact_total: 26
 common:
+- group: other
+  href: https://artifacts.apis.io/audifact-io/capabilities/audifact-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/audifact-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/audifact-io/agentic-access/audifact-io-agentic-access.yml
   title: ''
@@ -224,6 +231,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/audifact-io-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/audifact/audifact-plugin
 created: '2026-11-02'
 description: Audifact provides an auditable ledger for AI agents, recording decisions, context, and outcomes in a hash‑chained append‑only event log. The platform enables enterprises and product teams to prove AI behavior, support compliance, and troubleshoot models. Features include quick integration via a simple wrap() for LangGraph, CrewAI, and other frameworks, as well as direct API access. Audifact offers a free demo mode, enterprise‑grade security, and tools for compliance reporting.
 image: https://audifact.io/static/images/brand/favicon.svg
@@ -269,7 +280,7 @@ overview: 'Audifact publishes 1 API contract, indexed on the [APIs.io](https://a
   The Audifact catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Audifact''s developer surface includes authentication, getting-started guide, documentation, API reference, signup flow, and 24 more developer resources.'
+  Audifact''s developer surface includes authentication, getting-started guide, documentation, API reference, signup flow, and 26 more developer resources.'
 random_paper: 2
 rules:
 - authorship: generated
@@ -284,21 +295,16 @@ rules:
     info: 1
     warn: 7
   slug: audifact-io-rules
-scopes:
-- name: Audifact Scopes
-  scope_count: 0
-  slug: audifact-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 47.4
+  composite: 45.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 17.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -306,22 +312,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.46
+    base: 46.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.45
+    uncapped: 45.82
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 36
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
     contract_quality: 60.2
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 60.0
     operational_transparency: 19.0
   needs_work:
@@ -346,13 +352,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/audifact-io/audifact-io-2026-12-08T193237.png
 security:
 - kind: authentication
   name: Audifact Authentication

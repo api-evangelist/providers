@@ -12,6 +12,6 @@ layout: provider
 name: cold
 nav: Providers
 network: true
-random_paper: 2
+random_paper: 26
 slug: cold
 ---

@@ -18,15 +18,16 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: documented
     error_semantics: verified
     event_surface_described: false
     idempotency: false
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 49.5
-  scored_at: '2026-11-28'
+  score: 54.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 67
   human_in_the_loop: 4
@@ -217,6 +219,11 @@ apis:
   slug: fiatdock-com-x402-api
 artifact_total: 76
 common:
+- group: other
+  href: https://artifacts.apis.io/fiatdock-com/capabilities/fiatdock-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/fiatdock-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/fiatdock-com/agentic-access/fiatdock-com-agentic-access.yml
   title: ''
@@ -326,6 +333,14 @@ common:
   title: ''
   type: Website
   url: https://fiatdock.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://fiatdock.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://fiatdock.com/.well-known/skills/index.json
 created: '2026-11-07'
 description: FiatDock is a marketplace where AI agents discover and purchase MCP services on-demand, paying per call in USDC via the x402 protocol. The platform enables agents to buy data, token safety checks, on‑ramp/off‑ramp services, and other blockchain‑related tools without holding funds themselves. Sellers list for free and retain 100% of revenue, while FiatDock waives its commission. The service supports cash‑out to bank accounts in 18 currencies through licensed providers, with a minimum transaction size. No API keys or signup are required to explore the public endpoints.
 image: https://fiatdock.com/og.png
@@ -458,12 +473,12 @@ overview: 'FiatDock publishes 1 API contract, indexed on the [APIs.io](https://a
   The FiatDock catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  FiatDock''s developer surface includes pricing, API reference, and 21 more developer resources.'
+  FiatDock''s developer surface includes pricing, API reference, and 24 more developer resources.'
 plans:
 - name: FiatDock Plans Pricing
   plan_count: 2
   slug: fiatdock-com-plans-pricing
-random_paper: 5
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -494,11 +509,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.94
+    base: 40.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.43
+    uncapped: 40.37
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
@@ -509,7 +524,7 @@ score:
     access_clarity: 42.6
     contract_governance: 22.0
     contract_quality: 69.3
-    developer_ergonomics: 13.6
+    developer_ergonomics: 13.3
     discoverability: 85.0
     operational_transparency: 9.5
   needs_work:
@@ -535,8 +550,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 20.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: METODIC provides a platform for planning workshops, trainings, and meetings via a web interface. Documentation is available at the public docs page.
@@ -130,7 +132,7 @@ overview: 'METODIC is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
 
   METODIC''s developer surface includes support, signup flow, pricing, and 10 more developer resources.'
-random_paper: 14
+random_paper: 22
 score:
   band: emerging
   composite: 15.3
@@ -142,11 +144,11 @@ score:
       mean: 15.1
       score: 13.7
       weight: 0.15
-    base: 15.49
+    base: 15.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.28
+    uncapped: 15.26
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -157,7 +159,7 @@ score:
     access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 66.7
     operational_transparency: 4.8
   needs_work:
@@ -176,13 +178,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/metodic-io/metodic-io-2026-12-08T230955.png
 security:
 - kind: domain-security
   name: METODIC Domain Security

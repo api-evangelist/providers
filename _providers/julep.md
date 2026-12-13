@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 52
   human_in_the_loop: 0
@@ -251,6 +253,10 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/julep-ai/mem-plugins
 created: '2026-07-17'
 description: Julep is an open-source platform for building stateful AI agents that remember past interactions and execute long-running, multi-step tasks. Its cloud API and self-hostable server expose agents, sessions, tasks, executions, documents (RAG), tools, users, projects, secrets, and files, along with a task-workflow engine that supports decisions, loops, parallel branches, and integrations to external tools and APIs. Official Python and TypeScript SDKs and a command-line interface wrap the REST API; authentication is via API key. Julep is Apache-2.0 licensed and backed by Version One Ventures.
 image: https://avatars.githubusercontent.com/u/112750682?v=4
@@ -265,8 +271,8 @@ overview: 'Julep publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Julep catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Julep''s developer surface includes documentation, API reference, getting-started guide, CLI, changelog, and 17 more developer resources.'
-random_paper: 24
+  Julep''s developer surface includes documentation, API reference, getting-started guide, CLI, changelog, and 18 more developer resources.'
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Julep Rate Limits
@@ -286,7 +292,7 @@ rules:
   slug: julep-rules
 score:
   band: thin
-  composite: 38.8
+  composite: 38.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -296,7 +302,7 @@ score:
       score: 10.0
       weight: 0.15
     - against: base
-      contribution: -1.45
+      contribution: -1.47
       facet: open_source
       score: 25.0
       weight: 0.1
@@ -306,9 +312,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 39.49
+    base: 39.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.79
+    uncapped: 38.94
   coverage:
     artifact_dirs: 26
     catalog_earned: 41.5
@@ -316,12 +322,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 57.2
-    developer_ergonomics: 66.1
+    developer_ergonomics: 66.9
     discoverability: 73.2
     operational_transparency: 19.0
   open_source:
@@ -344,8 +350,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

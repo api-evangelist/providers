@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 13.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 4
 apis:
 - description: As a Kroger subsidiary, Roundy's stores (Pick 'n Save, Metro Market, Mariano's) are accessible through the Kroger Developer Platform product catalog API. The API enables searching and browsing product
@@ -175,7 +177,7 @@ press:
 - date: ''
   title: Kroger Outlines Plan to Redefine the Way America Eats ...
   url: https://www.prnewswire.com/news-releases/kroger-outlines-plan-to-redefine-the-way-america-eats-and-to-deliver-value-for-customers--shareholders-300534819.html
-random_paper: 8
+random_paper: 4
 rate_limits:
 - limit_count: 5
   name: Roundy's Rate Limits
@@ -203,9 +205,9 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    base: 21.36
+    base: 21.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.83
+    uncapped: 19.81
   coverage:
     artifact_dirs: 15
     catalog_earned: 53.8
@@ -218,7 +220,7 @@ score:
     access_clarity: 6.4
     contract_governance: 23.5
     contract_quality: 36.5
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 62.5
     operational_transparency: 7.1
   previous_composite: 19.8
@@ -229,8 +231,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

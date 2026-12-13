@@ -15,13 +15,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-28'
+  score: 25.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -59,29 +61,98 @@ apis:
   baseurl_source: declared
   description: The Basic lookup API from dunkapi-com — 5 operation(s) for basic lookup.
   name: dunkapi-com Basic lookup API
+  phrasing_intents:
+  - id: list_games
+    intent: List games with scores
+    question: Which NBA games were played this season?
+  - id: get_schedule
+    intent: Get upcoming games with lines
+    question: What are the upcoming games for a team with the spread and total?
+  - id: get_standings
+    intent: Get regular-season standings
+    question: What are the regular-season standings for a league?
+  - id: get_injuries
+    intent: Get the injury report
+    question: Who is out injured for a team today?
+  - id: get_ratings
+    intent: Get team power ratings
+    question: What are the Elo ratings for teams in a league?
+  phrasing_ops: 5
   slug: dunkapi-com-basic-lookup-api
 - baseURL: https://mcp.dunkapi.com
   baseurl_source: declared
   description: The Multi-table API from dunkapi-com — 4 operation(s) for multi-table.
   name: dunkapi-com Multi Table API
+  phrasing_intents:
+  - id: get_plays
+    intent: Get play-by-play events for a game or player
+    question: How do I get every play of a game with score and expected points after each?
+  - id: get_shot_chart
+    intent: Get a player or team's shot profile by zone
+    question: How do I see a player's shooting percentage in each zone?
+  - id: get_player_props
+    intent: Get player prop lines from sportsbooks
+    question: Where can I see the over/under on a player's points before a game?
+  - id: get_prop_history
+    intent: Track a player's performance against his prop line
+    question: How has a player done against his points over/under over time?
+  phrasing_ops: 4
   slug: dunkapi-com-multi-table-api
 - baseURL: https://mcp.dunkapi.com
   baseurl_source: declared
   description: The Static reference API from dunkapi-com — 2 operation(s) for static reference.
   name: dunkapi-com Static reference API
+  phrasing_intents:
+  - id: list_teams
+    intent: List NBA, WNBA or college teams
+    question: What team ids and abbreviations exist for the latest season?
+  - id: search_players
+    intent: Find a player's id by name
+    question: How do I get a player's id from their name?
+  phrasing_ops: 2
   slug: dunkapi-com-static-reference-api
 - baseURL: https://mcp.dunkapi.com
   baseurl_source: declared
   description: The Stats + aggregation API from dunkapi-com — 6 operation(s) for stats + aggregation.
   name: dunkapi-com Stats + aggregation API
+  phrasing_intents:
+  - id: get_game
+    intent: Get a full game with box scores and lines
+    question: How do I get the final score, box scores and betting lines for one game?
+  - id: get_player
+    intent: Get a player's profile and splits
+    question: What are a player's per-season averages and shooting splits?
+  - id: get_player_games
+    intent: Get a player's game log
+    question: What did a player score in each of their last games?
+  - id: get_leaders
+    intent: Get a season's statistical leaders
+    question: Who led the league in points per game last season?
+  - id: get_team_stats
+    intent: Get a team's efficiency stats
+    question: What is a team's offensive and defensive rating per 100 possessions?
+  - id: get_odds
+    intent: Get betting lines for a game or day
+    question: What were the opening and closing lines for a game?
+  phrasing_ops: 6
   slug: dunkapi-com-stats-aggregation-api
 - baseURL: https://mcp.dunkapi.com
   baseurl_source: declared
   description: The Time-series API from dunkapi-com — 1 operation(s) for time-series.
   name: dunkapi-com Time Series API
+  phrasing_intents:
+  - id: get_line_movement
+    intent: Track how a game's betting line moved
+    question: How did the betting line for a game move before tip-off?
+  phrasing_ops: 1
   slug: dunkapi-com-time-series-api
-artifact_total: 15
+artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/dunkapi-com/capabilities/dunkapi-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/dunkapi-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/dunkapi-com/agentic-access/dunkapi-com-agentic-access.yml
   title: ''
@@ -275,7 +346,7 @@ overview: 'dunkapi-com publishes 1 API contract, indexed on the [APIs.io](https:
   The dunkapi-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  dunkapi-com''s developer surface includes changelog, authentication, sandbox, documentation, API reference, getting-started guide, support, and 29 more developer resources.'
+  dunkapi-com''s developer surface includes changelog, authentication, sandbox, documentation, API reference, getting-started guide, support, and 30 more developer resources.'
 plans:
 - name: dunkapi-com Plans Pricing
   plan_count: 4
@@ -298,21 +369,16 @@ rules:
     info: 1
     warn: 1
   slug: dunkapi-com-rules
-scopes:
-- name: dunkapi-com Scopes
-  scope_count: 0
-  slug: dunkapi-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 60.1
+  composite: 58.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -320,22 +386,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.78
+    base: 58.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.07
+    uncapped: 58.24
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 42
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.9
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 58.0
-    developer_ergonomics: 75.5
+    developer_ergonomics: 73.7
     discoverability: 75.0
     operational_transparency: 28.6
   needs_work:
@@ -360,9 +426,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

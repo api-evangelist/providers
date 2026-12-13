@@ -10,18 +10,19 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
@@ -31,16 +32,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.7
-  scored_at: '2026-11-28'
+  score: 20.8
+  scored_at: '2026-12-12'
 api_count: 6
 apis:
 - description: Submit customer profile and onboarding signals (KYC, KYB, document verification, sanctions/PEP screening, identity fraud, synthetic ID detection, behavioral biometrics, device intelligence) and receiv
@@ -63,6 +65,52 @@ apis:
   slug: sardine-case-management-api
 artifact_total: 32
 common:
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.sardine.ai/security
+- group: auth
+  title: ''
+  type: Security
+  url: https://bugcrowd.com/engagements/sardine-vdp-ess
+- group: agent
+  href: https://artifacts.apis.io/sardine-ai/llms/sardine-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/sardine-ai-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/sardine-ai/well-known/sardine-ai-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sardine-ai-security.txt
+- group: agent
+  href: https://artifacts.apis.io/sardine-ai/well-known/sardine-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/sardine-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/sardine-ai/hosts/sardine-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/sardine-ai-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/sardine-ai/integrations/sardine-ai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/sardine-ai-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/sardine-ai/vendors/sardine-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/sardine-ai-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.sardine.ai/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.sardine.ai/media
 - group: company
   title: ''
   type: Website
@@ -231,6 +279,14 @@ common:
   title: ''
   type: Attestations
   url: compliance/sardine-ai-compliance.yml
+coverage:
+  checked: '2026-12-11'
+  detail: Documentation is provided as Markdown pages without a published OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract.
+  evidence:
+  - status: 200
+    url: https://docs.sardine.ai/home
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-25T00:00:00.000Z'
 description: Sardine is a San Francisco-based fraud prevention, AML compliance, and risk management platform for fintechs, banks, marketplaces, and crypto VASPs. It unifies onboarding (KYC, KYB, document and bank verification), device intelligence and behavioral biometrics, payment and card fraud scoring, AML transaction monitoring, sanctions screening, and case management into a single risk operating system. Sardine's "agentic" layer applies atomic agents (OSINT, data analysis, transaction monitoring, business due diligence, sanctions screening) to compress investigation time from days to minutes, while Sonar provides cross-industry fraud intelligence across the consortium. The platform serves 400+ enterprise customers including FIS, GoDaddy, Intuit, Nubank, Novo, and bunq, has screened $1.3T+ in payments, and profiled 5.4B+ devices. Sardine has raised ~$170M from Andreessen Horowitz, Visa, Experian, Google Ventures, FIS, and others. Public docs cover the risk landscape and integration
   overview; full API reference, SDKs, and sandbox access are gated and require a Sardine account.
@@ -267,36 +323,36 @@ network: true
 overview: 'Sardine is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Fraud Prevention, AML, Compliance, KYC, and KYB.
 
 
-  Sardine''s developer surface includes developer portal, documentation, getting-started guide, support, engineering blog, tooling, pricing, and 34 more developer resources.'
-random_paper: 1
+  Sardine''s developer surface includes developer portal, documentation, getting-started guide, support, engineering blog, tooling, pricing, and 44 more developer resources.'
+random_paper: 9
 score:
-  band: emerging
-  composite: 21.8
+  band: thin
+  composite: 27.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.28
+      contribution: 1.14
       facet: regulatory
       mean: 17.9
-      score: 16.0
+      score: 25.5
       weight: 0.15
-    base: 22.12
+    base: 26.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.83
+    uncapped: 27.31
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.5
   facets:
-    access_clarity: 19.1
+    access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 38.1
-    discoverability: 69.6
+    developer_ergonomics: 37.2
+    discoverability: 82.1
     operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -306,16 +362,17 @@ score:
     regions:
     - north-america
   previous_composite: 21.8
-  provenance: null
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 16.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 25.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

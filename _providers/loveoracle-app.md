@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 9.5
-  scored_at: '2026-11-28'
+  score: 9.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -136,6 +138,10 @@ common:
   title: ''
   type: Website
   url: https://loveoracle.app/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://loveoracle.app/.well-known/agent-skills/index.json
 created: '2026-11-17'
 description: 'loveoracle-app is a company surfaced via the API Evangelist harvest backlog (source: mcp-registry) and added to the network as a stub for full-pipeline profiling.'
 image: https://www.loveoracle.app/api/og?title=Love%20Oracle%20%E2%80%94%20AI%20Love%20Tarot%20Reading%20Online%20(Free)
@@ -154,12 +160,12 @@ overview: 'loveoracle-app is listed with 1 API on the [APIs.io](https://apis.io/
   The loveoracle-app catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  loveoracle-app''s developer surface includes pricing, engineering blog, and 15 more developer resources.'
+  loveoracle-app''s developer surface includes pricing, engineering blog, and 16 more developer resources.'
 plans:
 - name: loveoracle-app Plans Pricing
   plan_count: 3
   slug: loveoracle-app-plans-pricing
-random_paper: 4
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -184,11 +190,11 @@ score:
       mean: 15.1
       score: 11.8
       weight: 0.15
-    base: 20.07
+    base: 20.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.58
+    uncapped: 19.56
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 43.5
     catalog_earned_first_party: 12.0
     catalog_gap: 71.5
@@ -199,7 +205,7 @@ score:
     access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 4.2
+    developer_ergonomics: 4.1
     discoverability: 68.3
     operational_transparency: 0.0
   needs_work:
@@ -220,13 +226,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/loveoracle-app/loveoracle-app-2026-12-08T225410.png
 security:
 - kind: domain-security
   name: loveoracle-app Domain Security

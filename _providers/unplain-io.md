@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.6
-  scored_at: '2026-11-28'
+  score: 50.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 2
@@ -61,20 +63,61 @@ apis:
   conformant_ops: 0
   description: Machine-readable descriptions of this API.
   name: unplain-io Discovery API
+  phrasing_intents:
+  - id: getOpenApiDocument
+    intent: Get the OpenAPI document
+    question: Where is the OpenAPI document served?
+  - id: getMcpManifest
+    intent: Get the MCP server manifest
+    question: What does the MCP server manifest contain?
+  phrasing_ops: 2
   slug: unplain-io-discovery-api
 - baseURL: https://app.unplain.io
   baseurl_source: declared
   conformant_ops: 2
   description: The public, anonymous feature-request leaderboard.
   name: unplain-io Feature requests API
+  phrasing_intents:
+  - id: listFeatureRequests
+    intent: List feature requests
+    question: What feature requests are most popular right now?
+  - id: submitFeatureRequest
+    intent: Submit a feature request
+    question: How do I suggest a new feature to the product team?
+  - id: findSimilarFeatureRequests
+    intent: Find similar feature requests
+    question: Has anyone else already asked for the feature I'm thinking of?
+  - id: castFeatureVote
+    intent: Vote for a feature request
+    question: How do I upvote a feature request?
+  - id: removeFeatureVote
+    intent: Remove my vote from a feature request
+    question: How do I take back my vote on a feature request?
+  phrasing_ops: 5
   slug: unplain-io-feature-requests-api
 - baseURL: https://app.unplain.io
   baseurl_source: declared
   description: Model Context Protocol endpoint. One multiplexed JSON-RPC path, API key required.
   name: unplain-io MCP API
+  phrasing_intents:
+  - id: mcpRpc
+    intent: Send a JSON-RPC message over MCP
+    question: Can I send a JSON-RPC request over MCP?
+  - id: mcpStream
+    intent: Open an event stream over MCP
+    question: How do I open a server-sent event stream over MCP?
+  - id: mcpEndSession
+    intent: Close an MCP session
+    question: Does MCP keep a session I need to end?
+  phrasing_ops: 3
   slug: unplain-io-mcp-api
-artifact_total: 19
+artifact_total: 18
 common:
+- group: other
+  href: https://artifacts.apis.io/unplain-io/capabilities/unplain-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/unplain-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/unplain-io/agentic-access/unplain-io-agentic-access.yml
   title: ''
@@ -260,12 +303,12 @@ overview: 'unplain-io publishes 1 API contract, indexed on the [APIs.io](https:/
   The unplain-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  unplain-io''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, support, and 21 more developer resources.'
+  unplain-io''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, support, and 22 more developer resources.'
 plans:
 - name: unplain-io Plans Pricing
   plan_count: 3
   slug: unplain-io-plans-pricing
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: unplain-io Rate Limits
@@ -283,21 +326,16 @@ rules:
     info: 1
     warn: 1
   slug: unplain-io-rules
-scopes:
-- name: unplain-io Scopes
-  scope_count: 0
-  slug: unplain-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 53.8
+  composite: 52.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 17.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -305,22 +343,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.81
+    base: 52.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.8
+    uncapped: 52.25
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 43
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -1.5
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
     contract_quality: 73.0
-    developer_ergonomics: 42.1
+    developer_ergonomics: 41.2
     discoverability: 73.2
     operational_transparency: 0.0
   needs_work:
@@ -329,7 +367,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.5
+  previous_composite: 53.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -345,9 +383,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

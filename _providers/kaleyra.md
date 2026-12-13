@@ -9,17 +9,17 @@ access_model:
   - plans
   - authentication
   - security
-  - '{''url'': ''https://www.kaleyra.com/'', ''status'': 301, ''note'': ''declared website redirects to https://www.tatacommunications.com/kaleyra — a different registrable domain (kaleyra.com -> tatacommunications.com), possible rename or acquisition (probed 2026-09-03, roadmap#169)''}'
   trial: false
   try_now: false
 agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-28'
+  score: 30.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -108,7 +109,7 @@ apis:
     question: How do I connect two people with a click-to-call bridge?
   phrasing_ops: 1
   slug: kaleyra-voice-api
-artifact_total: 28
+artifact_total: 38
 asyncapis:
 - description: ''
   name: Kaleyra Webhooks
@@ -139,11 +140,70 @@ collections:
   name: Kaleyra CPaaS Messages Voice API
   slug: open-kaleyra-voice-api
 common:
+- group: design
+  href: https://artifacts.apis.io/kaleyra/rules/kaleyra-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kaleyra-rules.yml
+- group: design
+  href: https://artifacts.apis.io/kaleyra/json-ld/kaleyra-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/kaleyra-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/kaleyra/vocabulary/kaleyra-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/kaleyra-vocabulary.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://developers.kaleyra.io/docs/release-notes-summary
+- group: design
+  href: https://artifacts.apis.io/kaleyra/errors/kaleyra-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/kaleyra-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/kaleyra/hosts/kaleyra-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/kaleyra-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/kaleyra/integrations/kaleyra-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/kaleyra-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/kaleyra/vendors/kaleyra-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/kaleyra-vendors.yml
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://www.tatacommunications.com/sandbox
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.tatacommunications.com/knowledge-base/tag/media
+- group: start
+  title: ''
+  type: Login
+  url: https://www.tatacommunications.com/login
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.tatacommunications.com/about/leadership
 - group: other
   href: https://artifacts.apis.io/kaleyra/capabilities/kaleyra-capability-edges.yml
   title: ''
   type: CapabilityMap
   url: capabilities/kaleyra-capability-edges.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.tatacommunications.com/kaleyra
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -330,6 +390,13 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/kaleyra-privacy-policy.yml
+coverage:
+  detail: Documentation pages return HTML shells and require JS rendering, preventing machine‑readable spec discovery.
+  evidence:
+  - status: 200
+    url: https://developers.kaleyra.io/llms.txt
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-17'
 description: Kaleyra is a global omnichannel CPaaS provider (a Tata Communications company since October 2023) offering SMS, WhatsApp, RCS, Voice, Email, Verify (OTP), and Video communication APIs. Its REST APIs authenticate with an api-key header, address accounts by SID in the path, and are served from region-specific hosts for India, APAC, and EU data residency.
 finops:
@@ -341,6 +408,39 @@ finops:
   slug: kaleyra-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/kaleyra.png
+json_schemas:
+- name: ClickToCallRequest
+  property_count: 4
+  slug: kaleyra-click-to-call-request
+- name: CreateRoomRequest
+  property_count: 3
+  slug: kaleyra-create-room-request
+- name: GenerateOtpRequest
+  property_count: 3
+  slug: kaleyra-generate-otp-request
+- name: MessageLogResponse
+  property_count: 1
+  slug: kaleyra-message-log-response
+- name: MessageResponse
+  property_count: 4
+  slug: kaleyra-message-response
+- name: RoomResponse
+  property_count: 3
+  slug: kaleyra-room-response
+- name: SendMessageRequest
+  property_count: 7
+  slug: kaleyra-send-message-request
+- name: VerifyResponse
+  property_count: 3
+  slug: kaleyra-verify-response
+- name: VoiceResponse
+  property_count: 2
+  slug: kaleyra-voice-response
+jsonld:
+- class_count: 10
+  name: Kaleyra Context
+  property_count: 23
+  slug: kaleyra-context
 layout: provider
 modified: '2026-07-17'
 name: Kaleyra
@@ -349,10 +449,10 @@ network: true
 overview: 'Kaleyra publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Messages API, Verify API, Video API, and 3 more. Tagged areas include CPaaS, Messaging, SMS, WhatsApp, and Voice.
 
 
-  The Kaleyra catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Kaleyra catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Kaleyra''s developer surface includes authentication, changelog, getting-started guide, API reference, support, documentation, engineering blog, and 34 more developer resources.'
+  Kaleyra''s developer surface includes sandbox, authentication, changelog, getting-started guide, API reference, support, documentation, and 47 more developer resources.'
 plans:
 - name: Kaleyra Plans Pricing
   plan_count: 2
@@ -376,8 +476,8 @@ rules:
     warn: 1
   slug: kaleyra-rules
 score:
-  band: developing
-  composite: 47.4
+  band: strong
+  composite: 55.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -392,24 +492,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.64
+    base: 55.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.37
+    uncapped: 55.67
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 46.5
+    artifact_dirs: 43
+    catalog_earned: 67.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.5
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.3
   facets:
-    access_clarity: 21.3
-    contract_governance: 18.2
-    contract_quality: 56.9
-    developer_ergonomics: 67.3
-    discoverability: 73.2
-    operational_transparency: 47.6
+    access_clarity: 31.9
+    contract_governance: 22.0
+    contract_quality: 70.3
+    developer_ergonomics: 72.7
+    discoverability: 76.8
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -440,9 +540,9 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 23.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -470,9 +570,9 @@ skills:
   slug: kaleyra-click-to-call
 - name: Create a Kaleyra Video room
   slug: kaleyra-create-video-room
-- name: Send an SMS and track delivery
+- name: send-an-sms-and-track-delivery
   slug: kaleyra-send-sms
-- name: Verify a user with an OTP
+- name: verify-a-user-with-an-otp
   slug: kaleyra-verify-otp
 slug: kaleyra
 tags:
@@ -483,5 +583,5 @@ tags:
 - Voice
 - OTP
 - India
-website: https://www.kaleyra.com/
+website: https://www.tatacommunications.com/kaleyra
 ---

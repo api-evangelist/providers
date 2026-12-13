@@ -4,6 +4,6 @@ layout: provider
 name: nfc
 nav: Providers
 network: true
-random_paper: 25
+random_paper: 3
 slug: nfc
 ---

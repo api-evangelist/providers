@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -18,34 +19,36 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: documented
     event_surface_described: false
-    idempotency: false
+    idempotency: documented
     markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-11-28'
+  score: 37.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -53,19 +56,43 @@ agentic_access:
   operation_count: 5
   slug: monitly-agentic-access
   summary_line: 5 operations · 2 acting
-api_count: 3
+api_count: 1
 apis:
-- description: The Charts API from Monitly — 1 operation(s) for charts.
-  name: Monitly Charts API
-  slug: monitly-charts-api
-- description: The Datasets API from Monitly — 3 operation(s) for datasets.
-  name: Monitly Datasets API
-  slug: monitly-datasets-api
-- description: The Mcp API from Monitly — 1 operation(s) for mcp.
-  name: Monitly MCP API
-  slug: monitly-mcp-api
-artifact_total: 19
+- baseURL: https://monit.ly/api
+  baseurl_source: declared
+  description: Unified JSON API for official statistics and economic indicators from Eurostat, World Bank, OECD, IMF, WHO and national statistical offices. Search the dataset catalog, read dataset metadata, pull tim
+  name: Monitly API
+  slug: monitly-api
+- description: Remote Model Context Protocol server (Streamable HTTP) for AI agents to search the Monitly dataset catalog, inspect coverage, pull series and export data. The keyed endpoint is https://monit.ly/api/mc
+  name: Monitly MCP Server
+  slug: monitly-mcp-server
+artifact_total: 23
 common:
+- group: operate
+  href: https://artifacts.apis.io/monitly/rate-limits/monitly-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/monitly-rate-limits.yml
+- group: agent
+  href: https://artifacts.apis.io/monitly/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/monitly/conventions/monitly-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/monitly-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/monitly/conventions/monitly-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/monitly-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/monitly/errors/monitly-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/monitly-problem-types.yml
 - group: agent
   href: https://artifacts.apis.io/monitly/agentic-access/monitly-agentic-access.yml
   title: ''
@@ -177,10 +204,6 @@ common:
   type: StatusPage
   url: https://monit.ly/status
 - group: auth
-  title: ''
-  type: Security
-  url: https://monit.ly/statistics/chad/categories/security
-- group: auth
   href: https://artifacts.apis.io/monitly/security/monitly-vulnerability-disclosure.yml
   title: ''
   type: VulnerabilityDisclosure
@@ -206,6 +229,14 @@ common:
   title: ''
   type: APIReference
   url: https://monit.ly/api-docs
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://monit.ly/mcp-docs
+- group: build
+  title: ''
+  type: SourceCode
+  url: https://github.com/ContentWriterco/Monitly-MCP
 - group: start
   title: ''
   type: GettingStarted
@@ -256,7 +287,7 @@ common:
   type: DataLicense
   url: data-license/monitly-data-license.yml
 created: '2026-10-08'
-description: Monitly provides a live data platform aggregating millions of official statistics and economic indicators from sources like Eurostat. Users can browse datasets, create custom dashboards, receive real‑time updates, and integrate data via a unified JSON API. The service offers AI‑assisted dataset selection, chart generation, and collaboration tools for individuals, teams, and organizations, enabling data‑driven decision making across public and private sectors.
+description: Monitly, operated by Content Writer sp. z o.o., is a live data platform that aggregates official statistics and economic indicators from Eurostat, World Bank, OECD, IMF, WHO and national statistical offices across 150+ countries. It publishes one unified JSON REST API (OpenAPI 3.0.3 at monit.ly/openapi/v1.yaml), a remote MCP server for AI agents with a keyless public endpoint, an agent skill, llms.txt and an RFC 9727 API catalog, alongside dashboards, AI-assisted dataset selection and chart generation.
 finops:
 - has_sources: true
   method: derived
@@ -267,12 +298,18 @@ finops:
   template: false
 image: https://monit.ly/og.png
 json_schemas:
+- name: DatasetMeta
+  property_count: 12
+  slug: monitly-dataset-meta
 - name: GetApiDatasetsIdResponse
   property_count: 2
   slug: monitly-get-api-datasets-id-response
 - name: GetApiDatasetsResponse
   property_count: 2
   slug: monitly-get-api-datasets-response
+- name: Pagination
+  property_count: 4
+  slug: monitly-pagination
 - name: PostApiChartsGeneratePngRequest
   property_count: 9
   slug: monitly-post-api-charts-generate-png-request
@@ -285,6 +322,9 @@ json_schemas:
 - name: PostApiMcpResponse
   property_count: 2
   slug: monitly-post-api-mcp-response
+- name: SeriesBlock
+  property_count: 3
+  slug: monitly-series-block
 jsonld:
 - class_count: 7
   name: Monitly Context
@@ -295,17 +335,17 @@ mcp_servers:
 - description: Remote MCP server at monit.ly requiring an API key.
   name: Monitly MCP Server
   slug: monitly-mcp-yml
-modified: '2026-10-08'
+modified: '2026-12-03'
 name: Monitly
 nav: Providers
 network: true
-overview: 'Monitly is listed with 3 APIs on the [APIs.io](https://apis.io/) network: Charts API, Datasets API, and MCP API. Tagged areas include Company, Data, Statistics, Dashboards, and Data Platform.
+overview: 'Monitly publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs. Tagged areas include Company, Data, Statistics, Dashboards, and Data Platform.
 
 
   The Monitly catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Monitly''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 34 more developer resources.'
+  Monitly''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 40 more developer resources.'
 plans:
 - name: Monitly Plans Pricing
   plan_count: 3
@@ -313,23 +353,27 @@ plans:
 - name: Monitly Price Estimates
   plan_count: 0
   slug: monitly-price-estimates
-random_paper: 0
+random_paper: 24
+rate_limits:
+- limit_count: 3
+  name: Monitly Rate Limits
+  slug: monitly-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 88
+  effective_rule_count: 105
   extends:
   - spectral:oas
   name: Monitly API Rules
-  rule_count: 47
+  rule_count: 64
   severity_counts:
-    error: 45
+    error: 62
     hint: 0
     info: 1
     warn: 1
   slug: monitly-rules
 score:
-  band: developing
-  composite: 52.3
+  band: strong
+  composite: 59.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -344,43 +388,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.74
+    base: 58.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.33
+    uncapped: 59.89
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 75.8
-    catalog_earned_first_party: 12.0
-    catalog_gap: 39.3
+    artifact_dirs: 34
+    catalog_earned: 89.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.3
+  delta: -0.3
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 27.8
-    developer_ergonomics: 70.7
-    discoverability: 88.3
-    operational_transparency: 28.6
-  previous_composite: 47.0
+    contract_quality: 40.1
+    developer_ergonomics: 69.8
+    discoverability: 91.7
+    operational_transparency: 61.9
+  previous_composite: 60.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 20.0
       derived: 4
-      marker_coverage: 100.0
-      total: 4
+      marker_coverage: 80.0
+      total: 5
     mcp: first-party
+    skills: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: rising
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -389,7 +434,7 @@ security:
 - kind: authentication
   name: Monitly Authentication
   slug: monitly-authentication
-  summary_line: http · 1 scheme
+  summary_line: apiKey · 1 scheme
 - kind: domain-security
   name: Monitly Domain Security
   slug: monitly-domain-security
@@ -398,6 +443,10 @@ security:
   name: Monitly Vulnerability Disclosure
   slug: monitly-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: monitly
+  slug: monitly
 slug: monitly
 tags:
 - Company

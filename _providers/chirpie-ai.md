@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 51.6
-  scored_at: '2026-11-28'
+  score: 50.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://chirpie.ai/api/v1
@@ -58,6 +60,11 @@ apis:
   slug: chirpie-ai-api
 artifact_total: 17
 common:
+- group: other
+  href: https://artifacts.apis.io/chirpie-ai/capabilities/chirpie-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/chirpie-ai-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/chirpie-ai/rate-limits/chirpie-ai-rate-limits.yml
   title: ''
@@ -264,6 +271,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/chirpie-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://chirpie.ai/.well-known/agent-skills/index.json
 created: '2026-11-03'
 description: 'Chirpie, published by Fireflo LLC, is "the social media layer for AI agents": a hosted posting API and MCP server that lets Claude, ChatGPT, Cursor or your own agent post, schedule, thread, upload media, read comments and track analytics on X, Bluesky, LinkedIn, Threads, Mastodon, Instagram, Facebook, Telegram and more. It offers a REST API at https://chirpie.ai/api/v1 (chirpie_sk_ API keys), a hosted MCP server at https://chirpie.ai/mcp, a local @chirpie/mcp stdio server, the @chirpie/sdk TypeScript SDK, a CLI and an n8n node, and is listed in the Claude Connectors Directory with a free plan.'
 image: https://chirpie.ai/images/og/chirpie-og.png
@@ -306,12 +317,12 @@ overview: 'Chirpie is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Chirpie catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Chirpie''s developer surface includes CLI, authentication, documentation, getting-started guide, API reference, pricing, signup flow, and 37 more developer resources.'
+  Chirpie''s developer surface includes CLI, authentication, documentation, getting-started guide, API reference, pricing, signup flow, and 39 more developer resources.'
 plans:
 - name: Chirpie Plans Pricing
   plan_count: 6
   slug: chirpie-ai-plans-pricing
-random_paper: 25
+random_paper: 7
 rate_limits:
 - limit_count: 11
   name: Chirpie Rate Limits
@@ -336,7 +347,7 @@ scopes:
   summary_line: 9 scopes
 score:
   band: strong
-  composite: 54.6
+  composite: 54.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -345,22 +356,22 @@ score:
       mean: 15.1
       score: 28.4
       weight: 0.15
-    base: 52.57
+    base: 52.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.56
+    uncapped: 54.7
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 35
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 74.5
     contract_governance: 35.6
     contract_quality: 28.9
-    developer_ergonomics: 66.7
+    developer_ergonomics: 67.4
     discoverability: 85.0
     operational_transparency: 33.3
   needs_work:
@@ -385,13 +396,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/chirpie-ai/chirpie-ai-2026-12-08T195946.png
 security:
 - kind: authentication
   name: Chirpie Authentication

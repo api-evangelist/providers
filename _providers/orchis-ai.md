@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 3
@@ -83,6 +85,11 @@ apis:
   slug: orchis-ai-users-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/orchis-ai/capabilities/orchis-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/orchis-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/orchis-ai/agentic-access/orchis-ai-agentic-access.yml
   title: ''
@@ -157,8 +164,8 @@ overview: 'Orchis.ai LLC publishes 1 API contract, indexed on the [APIs.io](http
   The Orchis.ai LLC catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Orchis.ai LLC''s developer surface includes changelog, authentication, and 11 more developer resources.'
-random_paper: 11
+  Orchis.ai LLC''s developer surface includes changelog, authentication, and 12 more developer resources.'
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 70
@@ -189,11 +196,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 27.87
+    base: 27.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.94
+    uncapped: 26.88
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
@@ -204,7 +211,7 @@ score:
     access_clarity: 8.5
     contract_governance: 18.2
     contract_quality: 48.7
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 69.6
     operational_transparency: 19.0
   previous_composite: 26.9
@@ -223,8 +230,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

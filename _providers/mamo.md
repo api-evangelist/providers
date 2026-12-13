@@ -29,7 +29,7 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: verified
+    event_surface_described: true
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -42,11 +42,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - baseURL: https://business.mamopay.com/manage_api/v1
@@ -520,7 +519,7 @@ modified: '2026-07-20'
 name: Mamo
 nav: Providers
 network: true
-overview: 'Mamo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Business Details API, Cards API, Expenses API, and 9 more. Tagged areas include Company, Payments, Fintech, Payment Links, and Subscription.
+overview: 'Mamo publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Business Details API, Cards API, Expenses API, and 9 more. Tagged areas include Company, Payments, Fintech, Payment Links, and Subscription.
 
 
   The Mamo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -531,7 +530,7 @@ plans:
 - name: Mamo Plans Pricing
   plan_count: 6
   slug: mamo-plans-pricing
-random_paper: 10
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -566,7 +565,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 68.22
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -604,8 +603,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 42.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

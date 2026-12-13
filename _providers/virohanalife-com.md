@@ -123,7 +123,7 @@ plans:
 - name: virohanalife-com Plans Pricing
   plan_count: 11
   slug: virohanalife-com-plans-pricing
-random_paper: 24
+random_paper: 12
 screenshot: https://apis.io/screenshots/virohanalife-com/virohanalife-com-2026-11-03T145833.png
 security:
 - kind: domain-security

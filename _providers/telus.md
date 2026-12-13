@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-28'
+  score: 22.9
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - baseURL: https://location-api.insights.telus.com/product/insightsRequest/v1
@@ -61,6 +63,26 @@ asyncapis:
   name: Telus Chr Event Notifications
   slug: telus-chr-event-notifications
 common:
+- group: other
+  href: https://artifacts.apis.io/telus/hosts/telus-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/telus-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/telus/integrations/telus-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/telus-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/telus/vendors/telus-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/telus-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/telus/packages/telus-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/telus-packages.yml
 - group: company
   title: ''
   type: Website
@@ -184,11 +206,6 @@ common:
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
-  href: https://artifacts.apis.io/telus/llms/telus-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/telus-llms.txt
-- group: agent
   href: https://artifacts.apis.io/telus/well-known/telus-well-known.yml
   title: ''
   type: WellKnown
@@ -218,8 +235,8 @@ overview: 'TELUS is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The TELUS catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  TELUS''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 24 more developer resources.'
-random_paper: 11
+  TELUS''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 27 more developer resources.'
+random_paper: 25
 rate_limits:
 - limit_count: 4
   name: TELUS Rate Limits
@@ -231,7 +248,7 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 49.0
+  composite: 51.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -240,22 +257,22 @@ score:
       mean: 20.4
       score: 45.0
       weight: 0.15
-    base: 45.36
+    base: 48.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.05
+    uncapped: 51.75
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 27
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.8
   facets:
     access_clarity: 17.0
-    contract_governance: 4.5
+    contract_governance: 18.2
     contract_quality: 51.0
-    developer_ergonomics: 68.5
+    developer_ergonomics: 73.8
     discoverability: 66.1
     operational_transparency: 64.3
   jurisdiction:
@@ -267,16 +284,21 @@ score:
     - north-america
   previous_composite: 49.0
   provenance:
-    conformance: derived
+    conformance: first-party
+    mcp: unknown
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
     score: 45.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -297,11 +319,11 @@ security:
   summary_line: Hackerone · security.txt
 skill_count: 3
 skills:
-- name: Book a CHR appointment
+- name: book-a-chr-appointment
   slug: telus-chr-book-appointment
-- name: Consume CHR event notifications
+- name: consume-chr-event-notifications
   slug: telus-chr-event-notifications
-- name: Run a TELUS Insights study-zone analysis
+- name: run-a-telus-insights-study-zone-analysis
   slug: telus-insights-study-zone-analysis
 slug: telus
 tags:

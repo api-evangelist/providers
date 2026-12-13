@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 63.2
-  scored_at: '2026-11-28'
+  score: 59.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 131
   human_in_the_loop: 2
@@ -1006,7 +1008,7 @@ plans:
 - name: Drippay Price Estimates
   plan_count: 0
   slug: drippay-price-estimates
-random_paper: 7
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Drippay Rate Limits
@@ -1046,9 +1048,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 71.1
+    base: 71.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.96
+    uncapped: 77.02
   coverage:
     artifact_dirs: 44
     catalog_earned: 56.5
@@ -1061,7 +1063,7 @@ score:
     access_clarity: 100.0
     contract_governance: 31.8
     contract_quality: 63.6
-    developer_ergonomics: 86.9
+    developer_ergonomics: 87.2
     discoverability: 75.0
     operational_transparency: 50.0
   previous_composite: 77.0
@@ -1085,8 +1087,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 41.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

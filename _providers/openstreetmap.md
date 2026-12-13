@@ -18,16 +18,17 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-28'
+  score: 32.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -195,7 +197,7 @@ apis:
     question: Is the Nominatim geocoding service up and running?
   phrasing_ops: 1
   slug: openstreetmap-status-api
-artifact_total: 66
+artifact_total: 72
 collections:
 - collection_type: postman
   name: OpenStreetMap API v0.6 Capabilities API
@@ -255,6 +257,95 @@ collections:
   name: OpenStreetMap API v0.6 Capabilities Ways API
   slug: open-openstreetmap-ways-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/openstreetmap/rate-limits/openstreetmap-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/openstreetmap-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/openstreetmap/rules/openstreetmap-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/openstreetmap-rules.yml
+- group: design
+  href: https://artifacts.apis.io/openstreetmap/rules/openstreetmap-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/openstreetmap-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/openstreetmap/json-ld/openstreetmap-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/openstreetmap-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/openstreetmap/vocabulary/openstreetmap-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/openstreetmap-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/openstreetmap/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/openstreetmap/data-model/openstreetmap-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/openstreetmap-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/openstreetmap/changelog/openstreetmap-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/openstreetmap-changelog.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://github.com/openstreetmap/operations/blob/master/SECURITY.md
+- group: design
+  href: https://artifacts.apis.io/openstreetmap/errors/openstreetmap-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/openstreetmap-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/openstreetmap/conformance/openstreetmap-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/openstreetmap-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/openstreetmap/overlays/openstreetmap-capabilities-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/openstreetmap-capabilities-api-phrasing-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/openstreetmap/well-known/openstreetmap-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/openstreetmap-security.txt
+- group: auth
+  href: https://artifacts.apis.io/openstreetmap/well-known/openstreetmap-api-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/openstreetmap-api-security.txt
+- group: agent
+  href: https://artifacts.apis.io/openstreetmap/well-known/openstreetmap-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/openstreetmap-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/openstreetmap/hosts/openstreetmap-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/openstreetmap-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/openstreetmap/integrations/openstreetmap-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/openstreetmap-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/openstreetmap/vendors/openstreetmap-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/openstreetmap-vendors.yml
 - group: other
   href: https://artifacts.apis.io/openstreetmap/capabilities/openstreetmap-capability-edges.yml
   title: ''
@@ -449,6 +540,15 @@ json_schemas:
 - name: Relation
   property_count: 7
   slug: openstreetmap-relation
+- name: ReverseResult
+  property_count: 16
+  slug: openstreetmap-reverse-result
+- name: SearchResults
+  property_count: 0
+  slug: openstreetmap-search-results
+- name: Status
+  property_count: 5
+  slug: openstreetmap-status
 - name: User
   property_count: 8
   slug: openstreetmap-user
@@ -472,15 +572,15 @@ network: true
 overview: 'OpenStreetMap publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Capabilities API, Changesets API, Map Data API, and 8 more. Tagged areas include Geospatial, Mapping, Open Data, Geocoding, and Editing.
 
 
-  The OpenStreetMap catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The OpenStreetMap catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  OpenStreetMap''s developer surface includes authentication, developer portal, documentation, engineering blog, support, and 28 more developer resources.'
+  OpenStreetMap''s developer surface includes changelog, authentication, developer portal, documentation, engineering blog, support, and 45 more developer resources.'
 plans:
 - name: OpenStreetMap Plans Pricing
   plan_count: 3
   slug: openstreetmap-plans-pricing
-random_paper: 11
+random_paper: 15
 rate_limits:
 - limit_count: 4
   name: OpenStreetMap Rate Limits
@@ -497,6 +597,18 @@ rules:
     info: 1
     warn: 4
   slug: openstreetmap-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 109
+  extends:
+  - spectral:oas
+  name: OpenStreetMap API Rules
+  rule_count: 68
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 3
+    warn: 6
+  slug: openstreetmap-rules
 scopes:
 - name: OpenStreetMap Scopes
   scope_count: 7
@@ -504,7 +616,7 @@ scopes:
   summary_line: 7 scopes · authorizationCode
 score:
   band: developing
-  composite: 47.4
+  composite: 53.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -519,41 +631,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 44.06
+    base: 50.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.39
+    uncapped: 53.75
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 62.7
+    artifact_dirs: 42
+    catalog_earned: 72.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 52.4
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.4
   facets:
     access_clarity: 36.2
-    contract_governance: 9.8
-    contract_quality: 67.9
-    developer_ergonomics: 46.4
-    discoverability: 66.1
-    operational_transparency: 21.4
+    contract_governance: 31.8
+    contract_quality: 70.5
+    developer_ergonomics: 47.1
+    discoverability: 76.8
+    operational_transparency: 35.7
   previous_composite: 47.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 10
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -571,6 +686,12 @@ security:
   name: OpenStreetMap Vulnerability Disclosure
   slug: openstreetmap-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: openstreetmap-create-upload-close-changeset
+  slug: openstreetmap-create-upload-close-changeset
+- name: openstreetmap-notes-create-and-retrieve
+  slug: openstreetmap-notes-create-and-retrieve
 slug: openstreetmap
 tags:
 - Geospatial

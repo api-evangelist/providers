@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -44,13 +46,13 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 27.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Public API providing access to Umesh Malik developer resources (11 operations).
   name: Umesh Malik API
   slug: api
-artifact_total: 9
+artifact_total: 8
 common:
 - group: design
   href: https://artifacts.apis.io/umesh-malik-com/rules/umesh-malik-com-rules.yml
@@ -196,6 +198,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/umesh-malik-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://umesh-malik.com/.well-known/agent-skills/index.json
 created: '2026-10-31'
 description: Umesh Malik is a technology-focused platform that publishes extensive blog content and provides a public API for developers. The site offers a developer portal, detailed documentation, and a range of AI, cloud, and observability guides. It hosts an OpenAPI specification at https://umesh-malik.com/openapi.json and an MCP endpoint, along with SDKs, security best practices, and open-source resources. The company emphasizes transparent security policies, community engagement, and practical tooling for modern cloud and AI workloads.
 image: https://umesh-malik.com/blog/default-cover.png
@@ -219,7 +225,7 @@ overview: 'umesh-malik-com publishes 1 API contract indexed on the [APIs.io](htt
   The umesh-malik-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  umesh-malik-com''s developer surface includes getting-started guide, engineering blog, documentation, and 28 more developer resources.'
+  umesh-malik-com''s developer surface includes getting-started guide, engineering blog, documentation, and 29 more developer resources.'
 random_paper: 25
 rules:
 - authorship: generated
@@ -234,21 +240,16 @@ rules:
     info: 1
     warn: 0
   slug: umesh-malik-com-rules
-scopes:
-- name: umesh-malik-com Scopes
-  scope_count: 0
-  slug: umesh-malik-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 34.8
+  composite: 33.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 1.97
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 28.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -256,9 +257,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.19
+    base: 31.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.81
+    uncapped: 33.23
   coverage:
     artifact_dirs: 32
     catalog_earned: 53.0
@@ -266,12 +267,12 @@ score:
     catalog_gap: 62.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 27.7
     contract_governance: 19.7
     contract_quality: 17.5
-    developer_ergonomics: 46.9
+    developer_ergonomics: 45.8
     discoverability: 86.7
     operational_transparency: 14.3
   needs_work:
@@ -290,9 +291,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 28.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

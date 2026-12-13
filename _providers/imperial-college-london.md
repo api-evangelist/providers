@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-28'
+  score: 27.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -182,6 +184,10 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/imperial-college-london-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/imperialcollegelondon/ese-borg-skills
 coverage:
   detail: 'Verified institution-operated and machine-readable: the Shibboleth IdP metadata document (200, 12,549 bytes of SAML 2.0 EntityDescriptor, entityID https://shibboleth.imperial.ac.uk/shibboleth, present in the UK Access Management Federation aggregate alongside 11,112 other entities) and www.imperial.ac.uk/llms.txt (200, 5,803 bytes, self-dated 2026-06-23, with per-section crawl priorities and attribution rules). Verified live but tenant-operated: the Spiral DSpace 7.6.1 REST API and its OAI-PMH endpoint (11 metadata prefixes, OpenAIRE CERIF 1.1), the Canvas LTI 1.3 JWKS and OIDC discovery documents, and the Blackboard Learn public REST version endpoint. Institution-operated but gated: api.imperial.ac.uk resolves to 20.77.142.125 (Azure) and answers every path — /, /v1, /docs, /openapi.json, /swagger.json, /health, /.well-known/openapi.json — with `{"statusCode":404,"message":"Resource not found"}` as application/json. That is a live API gateway with no published surface, not a
     dead host. Confirmed dead or absent, and removed from or never added to this profile: data.imperial.ac.uk, developer.imperial.ac.uk and openaccess.imperial.ac.uk (no DNS); www.imperial.ac.uk/business-school/icbs-apis/ (403 that renders a "Page not found" body — soft-404, and robots.txt disallows it); profiles.imperial.ac.uk (200 but the identical 4,151-byte SPA shell at /, /api and /server/api — soft-200, no API); /.well-known/security.txt and /news/rss/ (404 HTML).'
@@ -283,12 +289,12 @@ overview: 'Imperial College London publishes 1 API contract, indexed on the [API
   The Imperial College London catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Imperial College London''s developer surface includes engineering blog, support, and 21 more developer resources.'
+  Imperial College London''s developer surface includes engineering blog, support, and 22 more developer resources.'
 plans:
 - name: Imperial College London Plans Pricing
   plan_count: 2
   slug: imperial-college-london-plans-pricing
-random_paper: 8
+random_paper: 26
 rate_limits:
 - limit_count: 1
   name: Imperial College London Rate Limits
@@ -318,7 +324,7 @@ rules:
   slug: imperial-college-london-rules
 score:
   band: thin
-  composite: 29.1
+  composite: 30.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -327,9 +333,9 @@ score:
       mean: 18.4
       score: 8.8
       weight: 0.15
-    base: 30.55
+    base: 31.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.11
+    uncapped: 30.25
   coverage:
     artifact_dirs: 22
     catalog_earned: 47.3
@@ -337,12 +343,12 @@ score:
     catalog_gap: 67.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 17.0
     contract_governance: 9.8
     contract_quality: 54.2
-    developer_ergonomics: 23.8
+    developer_ergonomics: 29.5
     discoverability: 64.3
     operational_transparency: 9.5
   jurisdiction:
@@ -368,8 +374,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 8.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

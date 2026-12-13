@@ -1,13 +1,10 @@
 ---
 access_model:
   confidence: low
-  gated: none
-  gated_source:
-  - onboarding
-  label: Open access
-  onboarding: open
+  label: Unknown
+  onboarding: unknown
   pricing: unknown
-  public: true
+  public: false
   source: []
   trial: false
   try_now: false
@@ -19,11 +16,12 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: documented
     error_semantics: verified
     event_surface_described: false
     idempotency: false
@@ -33,6 +31,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,8 +40,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-28'
+  score: 33.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.snapapi.pics
@@ -204,7 +203,7 @@ overview: 'SnapAPI publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   SnapAPI''s developer surface includes documentation, API reference, signup flow, pricing, changelog, engineering blog, and 3 more developer resources.'
-random_paper: 2
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -220,7 +219,7 @@ rules:
   slug: snapapi-pics-rules
 score:
   band: thin
-  composite: 31.2
+  composite: 31.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -235,9 +234,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.16
+    base: 34.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.18
+    uncapped: 31.1
   coverage:
     artifact_dirs: 8
     catalog_earned: 41.5
@@ -245,12 +244,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 19.1
     contract_governance: 13.6
     contract_quality: 58.3
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 66.1
     operational_transparency: 28.6
   previous_composite: 31.2
@@ -266,8 +265,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

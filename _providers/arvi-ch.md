@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: flavored
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: true
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,14 +45,14 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-28'
+  score: 29.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Read‑only Model Context Protocol (MCP) server providing search, facets, vintage data and product details for ARVI SA's wine catalog.
   name: ARVI Catalog MCP
   slug: arvi-catalog-mcp
-artifact_total: 8
+artifact_total: 7
 common:
 - group: agent
   href: https://artifacts.apis.io/arvi-ch/skills/_index.yml
@@ -163,43 +165,38 @@ plans:
 - name: ARVI SA Plans Pricing
   plan_count: 0
   slug: arvi-ch-plans-pricing
-random_paper: 6
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: ARVI SA Rate Limits
   slug: arvi-ch-rate-limits
-scopes:
-- name: ARVI SA Scopes
-  scope_count: 0
-  slug: arvi-ch-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 19.9
+  composite: 16.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: -0.21
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 13.7
       weight: 0.15
-    base: 18.68
+    base: 16.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.94
+    uncapped: 16.33
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.6
   facets:
-    access_clarity: 38.3
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 6.4
+    developer_ergonomics: 6.3
     discoverability: 85.0
     operational_transparency: 9.5
   jurisdiction:
@@ -226,14 +223,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 13.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/arvi-ch/arvi-ch-2026-12-08T192909.png
 security:
 - kind: authentication
   name: ARVI SA Authentication

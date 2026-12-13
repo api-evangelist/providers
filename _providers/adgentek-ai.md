@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.4
-  scored_at: '2026-11-28'
+  score: 51.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -187,6 +189,14 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/adgentek-ai-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.adgentek.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.adgentek.ai/.well-known/skills/index.json
 created: '2026-10-31'
 description: 'Adgentek powers the agentic era of advertising: the Adgentek Ad Server monetizes AI surfaces and agents, delivering context‑aware ads within chatbots, AI‑powered apps, and autonomous agents. Publishers integrate via a lightweight JavaScript SDK, retain full control over formats and placements, and benefit from privacy‑safe derived signals. Brands reach high‑intent AI audiences at the moment of decision, while users experience seamless, conversational ad experiences across AI interfaces.'
 image: https://adgentek.ai/assets/logo-on-dark.svg
@@ -218,8 +228,8 @@ overview: 'Adgentek publishes 1 API contract, indexed on the [APIs.io](https://a
   The Adgentek catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Adgentek''s developer surface includes authentication, getting-started guide, documentation, API reference, engineering blog, and 20 more developer resources.'
-random_paper: 16
+  Adgentek''s developer surface includes authentication, getting-started guide, documentation, API reference, engineering blog, and 22 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 48
@@ -234,32 +244,32 @@ rules:
     warn: 0
   slug: adgentek-ai-rules
 score:
-  band: developing
-  composite: 41.2
+  band: thin
+  composite: 37.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.22
+      contribution: -0.76
       facet: regulatory
       mean: 15.1
-      score: 13.6
+      score: 10.0
       weight: 0.15
-    base: 41.43
+    base: 38.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.21
+    uncapped: 37.25
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 51.0
     catalog_earned_first_party: 0.0
     catalog_gap: 49.0
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -4.0
   facets:
-    access_clarity: 26.1
+    access_clarity: 8.7
     contract_governance: 19.7
     contract_quality: 55.3
-    developer_ergonomics: 59.5
+    developer_ergonomics: 59.8
     discoverability: 75.0
     operational_transparency: 4.8
   needs_work:
@@ -283,14 +293,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 10.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/adgentek-ai/adgentek-ai-2026-12-08T091125.png
 security:
 - kind: authentication
   name: Adgentek Authentication

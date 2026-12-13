@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Open access
-  onboarding: open
+  label: Freemium (free trial) · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
-  public: true
+  public: false
   source:
   - plans
   - authentication
@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.2
-  scored_at: '2026-11-28'
+  score: 38.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -60,68 +62,241 @@ apis:
   baseurl_source: declared
   description: Athletes, search, game logs and availability history
   name: realtimesportsapi-com Athletes API
+  phrasing_intents:
+  - id: listAthletes
+    intent: List athletes in a league
+    question: Which players are on a team roster?
+  - id: searchAthletes
+    intent: Search athletes by name
+    question: How do I find a player by name?
+  - id: getAthlete
+    intent: Get an athlete's profile and stats
+    question: What are a player's career stats?
+  - id: getAthleteGameLog
+    intent: Get an athlete's game log
+    question: How did a player perform in each game of a season?
+  - id: getAthleteAvailabilityHistory
+    intent: Get an athlete's injury history
+    question: Has a player been injured this season?
+  phrasing_ops: 5
   slug: realtimesportsapi-com-athletes-api
 - baseURL: https://www.realtimesportsapi.com/api/v1
   baseurl_source: declared
   description: 'Games: lists, live games, single game, box score, win probability, game rosters'
   name: realtimesportsapi-com Events API
+  phrasing_intents:
+  - id: listEvents
+    intent: List a league's events
+    question: What games are scheduled in a league this week?
+  - id: listLiveEvents
+    intent: List live events
+    question: Which games are in progress right now?
+  - id: getEvent
+    intent: Get a game's details
+    question: What are the details of a specific game?
+  - id: getEventBoxScore
+    intent: Get a game's box score
+    question: How did each team score in a game?
+  - id: getEventWinProbability
+    intent: Get a game's win probability
+    question: What are the win probabilities for a game as it plays out?
+  - id: getEventRoster
+    intent: Get a game's rosters
+    question: Who started and who sat out a game?
+  phrasing_ops: 6
   slug: realtimesportsapi-com-events-api
 - baseURL: https://www.realtimesportsapi.com/api/v1
   baseurl_source: declared
   description: Injury reports and normalized player availability
   name: realtimesportsapi-com Injuries & Availability API
+  phrasing_intents:
+  - id: getAthleteAvailabilityHistory
+    intent: Get a player's injury and availability history
+    question: What has been the injury and availability history of a player over time?
+  - id: getInjuries
+    intent: Get the current injury report for a league
+    question: Which players are currently injured in a league?
+  - id: getPlayerAvailability
+    intent: Get normalized player availability for a league
+    question: Is a player currently available or injured?
+  - id: getPlayerAvailabilityHistory
+    intent: Get the league-wide availability change feed
+    question: Which players changed their availability recently?
+  phrasing_ops: 4
   slug: realtimesportsapi-com-injuries-availability-api
 - baseURL: https://www.realtimesportsapi.com/api/v1
   baseurl_source: declared
   description: League news and the news archive
   name: realtimesportsapi-com News API
+  phrasing_intents:
+  - id: getNews
+    intent: Get recent news for a league
+    question: What's the latest news about the NBA?
+  - id: getNewsHistory
+    intent: Get archived league news
+    question: Where is the archive of a league's past news?
+  phrasing_ops: 2
   slug: realtimesportsapi-com-news-api
 - baseURL: https://www.realtimesportsapi.com/api/v1
   baseurl_source: declared
   description: Current betting lines and line history (single source book)
   name: realtimesportsapi-com Odds API
+  phrasing_intents:
+  - id: getEventOdds
+    intent: Get current odds for a game
+    question: What are the current spread, moneyline and totals for a game?
+  - id: getEventOddsHistory
+    intent: Get the odds history of a game
+    question: How has the point spread changed over time for a game?
+  phrasing_ops: 2
   slug: realtimesportsapi-com-odds-api
 - baseURL: https://www.realtimesportsapi.com/api/v1
   baseurl_source: declared
   description: Play-by-play and penalties
   name: realtimesportsapi-com Plays API
+  phrasing_intents:
+  - id: listPlays
+    intent: Get a game's play-by-play
+    question: How do I get every play in a football game in chronological order?
+  - id: listPenalties
+    intent: List only penalty plays in a game
+    question: Which plays in a game were penalties?
+  phrasing_ops: 2
   slug: realtimesportsapi-com-plays-api
 - baseURL: https://www.realtimesportsapi.com/api/v1
   baseurl_source: declared
   description: Seasons, season types, groups, weeks, schedules and tournaments
   name: realtimesportsapi-com Seasons API
+  phrasing_intents:
+  - id: getCurrentSeason
+    intent: Get the active season for a league
+    question: Which season is currently active for the NFL?
+  - id: listSeasons
+    intent: List seasons for a league
+    question: What seasons are available for a league?
+  - id: getSeason
+    intent: Get one season for a league
+    question: How do I look up a single season for a league?
+  - id: getSeasonSchedule
+    intent: Get a season's schedule
+    question: What games are scheduled in a season?
+  - id: listSeasonWeeks
+    intent: List the weeks in a season
+    question: Which weeks make up a season?
+  - id: listSeasonTypes
+    intent: List a season's types
+    question: What types does a season have, like regular season and playoffs?
+  - id: getSeasonType
+    intent: Look up one season type of a league
+    question: What does a specific regular season type mean for one league?
+  - id: listGroups
+    intent: List conferences or divisions in a season type
+    question: Which conferences or divisions are in a season type?
+  phrasing_ops: 12
   slug: realtimesportsapi-com-seasons-api
 - baseURL: https://www.realtimesportsapi.com/api/v1
   baseurl_source: declared
   description: Sports and leagues
   name: realtimesportsapi-com Sports API
+  phrasing_intents:
+  - id: listSports
+    intent: List sports
+    question: Which sports does the sports API cover?
+  - id: listLeagues
+    intent: List leagues for a sport
+    question: What leagues exist in a given sport?
+  - id: getLeague
+    intent: Get league details
+    question: What season is a league currently in?
+  phrasing_ops: 3
   slug: realtimesportsapi-com-sports-api
 - baseURL: https://www.realtimesportsapi.com/api/v1
   baseurl_source: declared
   description: Teams, rosters and depth charts
   name: realtimesportsapi-com Teams API
+  phrasing_intents:
+  - id: listTeams
+    intent: List a league's teams
+    question: Which teams play in a given league?
+  - id: getTeam
+    intent: Get a team
+    question: What are the details of one team?
+  - id: getTeamRoster
+    intent: Get a team's roster
+    question: Who are the current players on a team?
+  - id: getTeamDepthChart
+    intent: Get a team's depth chart
+    question: What is a team's depth chart for a season?
+  - id: listGroupTeams
+    intent: List teams in a conference or division
+    question: Which teams are in a conference or division?
+  - id: listTeamSeasonEvents
+    intent: List a team's events in a season
+    question: What games did a team play in a season?
+  phrasing_ops: 6
   slug: realtimesportsapi-com-teams-api
 - baseURL: https://www.realtimesportsapi.com/api/v1
   baseurl_source: declared
   description: Roster transactions
   name: realtimesportsapi-com Transactions API
+  phrasing_intents:
+  - id: getTransactions
+    intent: Get recent player transactions
+    question: What recent signings, trades and call-ups have happened in a league?
+  phrasing_ops: 1
   slug: realtimesportsapi-com-transactions-api
 - baseURL: https://www.realtimesportsapi.com/api/v1
   baseurl_source: declared
   description: Manage webhook subscriptions (paid plans). These management calls do not count toward your quota; deliveries do.
   name: realtimesportsapi-com Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List my webhooks
+    question: Which webhooks have I set up to receive play-by-play events?
+  - id: createWebhook
+    intent: Create a webhook
+    question: How do I get play-by-play events delivered to my server as they happen?
+  - id: getWebhook
+    intent: Get a webhook
+    question: What URL and events does a specific webhook deliver to?
+  - id: updateWebhook
+    intent: Update a webhook
+    question: Can I change the URL a webhook delivers to?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I stop a webhook from receiving events?
+  - id: getWebhookSecret
+    intent: Get a webhook's signing secret
+    question: Where is the signing secret for a webhook I already created?
+  - id: rotateWebhookSecret
+    intent: Rotate a webhook's signing secret
+    question: How do I rotate the signing secret on a webhook?
+  - id: testWebhook
+    intent: Send a test delivery to a webhook
+    question: Can I send a sample event to a webhook to check it works?
+  phrasing_ops: 9
   slug: realtimesportsapi-com-webhooks-api
 - baseURL: https://www.realtimesportsapi.com/api/v1
   baseurl_source: declared
   description: Get a short-lived token for the WebSocket push stream
   name: realtimesportsapi-com WebSocket API
+  phrasing_intents:
+  - id: createWebSocketToken
+    intent: Get a WebSocket token
+    question: How do I connect to the real-time sports WebSocket?
+  phrasing_ops: 1
   slug: realtimesportsapi-com-websocket-api
-artifact_total: 40
+artifact_total: 39
 asyncapis:
 - description: ''
   name: Realtimesportsapi Com Webhooks
   slug: realtimesportsapi-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/realtimesportsapi-com/capabilities/realtimesportsapi-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/realtimesportsapi-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/realtimesportsapi-com/agentic-access/realtimesportsapi-com-agentic-access.yml
   title: ''
@@ -367,12 +542,12 @@ overview: 'realtimesportsapi-com publishes 1 API contract, indexed on the [APIs.
   The realtimesportsapi-com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  realtimesportsapi-com''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 28 more developer resources.'
+  realtimesportsapi-com''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 29 more developer resources.'
 plans:
 - name: realtimesportsapi-com Plans Pricing
   plan_count: 5
   slug: realtimesportsapi-com-plans-pricing
-random_paper: 2
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -386,21 +561,16 @@ rules:
     info: 1
     warn: 1
   slug: realtimesportsapi-com-rules
-scopes:
-- name: realtimesportsapi-com Scopes
-  scope_count: 0
-  slug: realtimesportsapi-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 59.1
+  composite: 57.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -408,22 +578,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.84
+    base: 57.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.13
+    uncapped: 57.42
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 43
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: -1.7
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
     contract_quality: 76.5
-    developer_ergonomics: 51.8
+    developer_ergonomics: 50.6
     discoverability: 66.1
     operational_transparency: 35.7
   needs_work:
@@ -432,7 +602,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 57.9
+  previous_composite: 59.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -448,9 +618,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

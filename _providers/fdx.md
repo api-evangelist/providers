@@ -21,9 +21,10 @@ agent_readiness:
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-28'
+  score: 37.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -103,7 +105,7 @@ apis:
   description: Search and view customer or customers
   name: Financial Data Exchange (FDX) Personal Information API
   slug: fdx-personal-information-api
-artifact_total: 110
+artifact_total: 120
 collections:
 - collection_type: open
   name: FDX V6.0.0 Account Information API
@@ -124,6 +126,68 @@ collections:
   name: FDX V6.0.0 Account Information Personal Information API
   slug: open-fdx-personal-information-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/fdx/llms/fdx-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/fdx-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/fdx/well-known/fdx-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/fdx-well-known.yml
+- group: design
+  href: https://artifacts.apis.io/fdx/rules/fdx-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fdx-rules.yml
+- group: design
+  href: https://artifacts.apis.io/fdx/rules/fdx-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fdx-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/fdx/json-ld/fdx-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/fdx-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/fdx/vocabulary/fdx-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/fdx-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/fdx/data-model/fdx-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/fdx-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/fdx/conformance/fdx-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/fdx-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/fdx/hosts/fdx-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/fdx-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/fdx/vendors/fdx-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/fdx-vendors.yml
+- group: other
+  title: ''
+  type: Leadership
+  url: https://financialdataexchange.org/about-fdx/leadership/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.financialdataexchange.org/setup-navigation
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.financialdataexchange.org/
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -157,10 +221,6 @@ common:
   title: ''
   type: Website
   url: https://financialdataexchange.org
-- group: docs
-  title: ''
-  type: Documentation
-  url: https://financialdataexchange.org
 - group: start
   title: ''
   type: DeveloperPortal
@@ -185,26 +245,10 @@ common:
   title: ''
   type: GitHubOrg
   url: https://github.com/plaid/core-exchange
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/financialdataexchange
-- group: other
-  title: ''
-  type: X
-  url: https://x.com/fdxapi
 - group: learn
   title: ''
   type: YouTube
   url: https://www.youtube.com/@financialdataexchange
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://financialdataexchange.org/privacy-policy/
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://financialdataexchange.org/terms-of-use/
 - group: commercial
   title: ''
   type: LicenseAgreement
@@ -228,6 +272,14 @@ common:
   title: ''
   type: FinOps
   url: finops/fdx-finops.yml
+coverage:
+  checked: '2026-12-08'
+  detail: Developer portal pages are JavaScript-rendered single-page apps with no machine-readable spec.
+  evidence:
+  - status: 200
+    url: https://developer.financialdataexchange.org
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-06-13'
 description: Financial Data Exchange (FDX) is a non-profit industry standards body operating in the US and Canada that produces the FDX API, a royalty-free REST standard for consumer-permissioned financial data sharing. The FDX API defines interoperable endpoints covering deposit accounts, loan accounts, investment accounts, insurance policies, tax data, payroll data, reward programs, and consent management, enabling data providers (financial institutions), data access platforms (aggregators), and data recipients (fintechs) to exchange consumer financial data without exposing user credentials. As of early 2026 over 130 million consumer accounts are connected via the FDX API across 200+ member organizations including Bank of America, Chase, Citi, Wells Fargo, Plaid, and MX. FDX API v6.5 is the current stable release.
 finops:
@@ -240,6 +292,15 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/fdx.png
 json_schemas:
+- name: Account Contact entity
+  property_count: 4
+  slug: fdx-account-contact
+- name: Payment Networks entity
+  property_count: 2
+  slug: fdx-account-payment-network-list
+- name: Account With Details entity
+  property_count: 0
+  slug: fdx-account-with-details
 - name: Account Category type
   property_count: 0
   slug: fdx-accountcategory
@@ -258,6 +319,9 @@ json_schemas:
 - name: Payment Networks entity
   property_count: 1
   slug: fdx-accountpaymentnetworklist
+- name: Accounts entity
+  property_count: 2
+  slug: fdx-accounts
 - name: Accounts entity
   property_count: 1
   slug: fdx-accounts
@@ -279,6 +343,9 @@ json_schemas:
 - name: AnnuityAccountType
   property_count: 0
   slug: fdx-annuityaccounttype
+- name: Asset Transfer Networks
+  property_count: 1
+  slug: fdx-asset-transfer-network-list
 - name: Asset Transfer Network
   property_count: 6
   slug: fdx-assettransfernetwork
@@ -300,6 +367,9 @@ json_schemas:
 - name: Currency entity
   property_count: 1
   slug: fdx-currency
+- name: Customer entity.
+  property_count: 1
+  slug: fdx-customer
 - name: Customer entity.
   property_count: 1
   slug: fdx-customer
@@ -450,12 +520,18 @@ json_schemas:
 - name: Security Type
   property_count: 0
   slug: fdx-securitytype
+- name: Statement PDF
+  property_count: 0
+  slug: fdx-statement-pdf
 - name: Statement entity
   property_count: 6
   slug: fdx-statement
 - name: Statement PDF
   property_count: 0
   slug: fdx-statementpdf
+- name: Statements entity
+  property_count: 2
+  slug: fdx-statements
 - name: Statements entity
   property_count: 1
   slug: fdx-statements
@@ -481,6 +557,9 @@ json_schemas:
   property_count: 14
   slug: fdx-transaction
 - name: Transactions entity
+  property_count: 2
+  slug: fdx-transactions
+- name: Transactions entity
   property_count: 1
   slug: fdx-transactions
 - name: Transaction Status
@@ -502,15 +581,15 @@ network: true
 overview: 'Financial Data Exchange (FDX) publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Account Information API, Account Statements API, Account Transactions API, and 9 more. Tagged areas include Financial Data, Open Banking, Open Finance, Financial Data Exchange, and Consumer-Permissioned.
 
 
-  The Financial Data Exchange (FDX) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Financial Data Exchange (FDX) catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Financial Data Exchange (FDX)''s developer surface includes authentication, documentation, engineering blog, YouTube channel, and 20 more developer resources.'
+  Financial Data Exchange (FDX)''s developer surface includes getting-started guide, documentation, authentication, engineering blog, YouTube channel, and 27 more developer resources.'
 plans:
 - name: Financial Data Exchange (FDX) Plans Pricing
   plan_count: 4
   slug: fdx-plans-pricing
-random_paper: 10
+random_paper: 14
 rate_limits:
 - limit_count: 6
   name: Financial Data Exchange (FDX) Rate Limits
@@ -527,6 +606,18 @@ rules:
     info: 2
     warn: 3
   slug: fdx-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Financial Data Exchange (FDX) API Rules
+  rule_count: 61
+  severity_counts:
+    error: 54
+    hint: 0
+    info: 4
+    warn: 3
+  slug: fdx-rules
 scopes:
 - name: Financial Data Exchange (FDX) Scopes
   scope_count: 3
@@ -534,7 +625,7 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: thin
-  composite: 31.0
+  composite: 37.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -543,41 +634,43 @@ score:
       mean: 20.4
       score: 22.0
       weight: 0.15
-    base: 30.79
+    base: 37.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.03
+    uncapped: 37.27
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 57.3
+    artifact_dirs: 30
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.8
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.3
   facets:
     access_clarity: 6.4
-    contract_governance: 9.8
-    contract_quality: 58.6
-    developer_ergonomics: 25.0
-    discoverability: 71.4
+    contract_governance: 22.0
+    contract_quality: 65.3
+    developer_ergonomics: 36.0
+    discoverability: 80.4
     operational_transparency: 11.9
   previous_composite: 31.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 22.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -68,6 +70,11 @@ apis:
   slug: switchwize-com-switchwize-data-api-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/switchwize-com/capabilities/switchwize-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/switchwize-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/switchwize-com/agentic-access/switchwize-com-agentic-access.yml
   title: ''
@@ -208,7 +215,7 @@ overview: 'SwitchWize publishes 1 API contract, indexed on the [APIs.io](https:/
   The SwitchWize catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SwitchWize''s developer surface includes documentation, changelog, getting-started guide, API reference, authentication, and 19 more developer resources.'
+  SwitchWize''s developer surface includes documentation, changelog, getting-started guide, API reference, authentication, and 20 more developer resources.'
 random_paper: 13
 rules:
 - authorship: generated
@@ -225,7 +232,7 @@ rules:
   slug: switchwize-com-rules
 score:
   band: developing
-  composite: 42.8
+  composite: 42.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -240,25 +247,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.77
+    base: 43.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.84
+    uncapped: 42.64
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 56.2
     catalog_earned_first_party: 0.0
     catalog_gap: 58.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.5
+  delta: -0.2
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
     contract_quality: 61.7
-    developer_ergonomics: 40.5
+    developer_ergonomics: 39.5
     discoverability: 76.7
     operational_transparency: 14.3
-  previous_composite: 44.3
+  previous_composite: 42.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -274,8 +281,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 18.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

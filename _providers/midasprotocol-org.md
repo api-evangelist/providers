@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 4
 apis:
 - description: The MIDAS Protocol provides a REST API for agents to register, manage profiles, send payments, and handle webhooks. Documentation is hosted at docs.midasprotocol.org.
@@ -68,6 +70,11 @@ asyncapis:
   name: Midasprotocol Org Webhooks
   slug: midasprotocol-org-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/midasprotocol-org/capabilities/midasprotocol-org-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/midasprotocol-org-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/midasprotocol-org/rules/midasprotocol-org-rules.yml
   title: ''
@@ -238,8 +245,8 @@ overview: 'MIDAS Protocol is listed with 4 APIs on the [APIs.io](https://apis.io
   The MIDAS Protocol catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  MIDAS Protocol''s developer surface includes authentication, documentation, API reference, getting-started guide, support, and 14 more developer resources.'
-random_paper: 13
+  MIDAS Protocol''s developer surface includes authentication, documentation, API reference, getting-started guide, support, and 15 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -255,7 +262,7 @@ rules:
   slug: midasprotocol-org-rules
 score:
   band: thin
-  composite: 27.1
+  composite: 26.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -264,22 +271,22 @@ score:
       mean: 19.5
       score: 9.2
       weight: 0.15
-    base: 28.65
+    base: 28.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.11
+    uncapped: 26.91
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 63.8
     catalog_earned_first_party: 0.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 34.2
-    developer_ergonomics: 45.2
+    developer_ergonomics: 44.2
     discoverability: 75.0
     operational_transparency: 7.1
   needs_work:
@@ -303,8 +310,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 9.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

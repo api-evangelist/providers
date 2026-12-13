@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-28'
+  score: 34.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -63,7 +65,7 @@ apis:
 - description: Receive structured post-call event data from Phonely after each AI voice interaction completes. The Send Call Data post-call workflow action POSTs a JSON payload containing call metadata, full transcr
   name: Phonely Webhooks API
   slug: phonely-webhooks-api
-artifact_total: 58
+artifact_total: 59
 asyncapis:
 - description: Phonely delivers post-call event data to any HTTPS endpoint configured via the "Send Call Data" post-call action in the workflow builder. The event is delivered as an HTTP POST with a JSON body contai
   name: Phonely Webhooks
@@ -73,6 +75,115 @@ collections:
   name: Phonely Agents API
   slug: open-phonely-agents-api
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.phonely.ai/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.phonely.ai/privacy-policy
+- group: design
+  href: https://artifacts.apis.io/phonely/rules/phonely-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/phonely-rules.yml
+- group: design
+  href: https://artifacts.apis.io/phonely/rules/phonely-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/phonely-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/phonely/rules/phonely-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/phonely-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/phonely/vocabulary/phonely-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/phonely-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/phonely/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/phonely/asyncapi/phonely-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/phonely-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/phonely/data-model/phonely-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/phonely-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/phonely/changelog/phonely-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/phonely-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/phonely/conventions/phonely-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/phonely-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/phonely/errors/phonely-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/phonely-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/phonely/conformance/phonely-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/phonely-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/phonely/llms/phonely-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/phonely-llms.txt
+- group: other
+  href: https://artifacts.apis.io/phonely/a2a/phonely-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/phonely-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/phonely/well-known/phonely-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/phonely-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/phonely/hosts/phonely-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/phonely-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/phonely/integrations/phonely-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/phonely-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/phonely/vendors/phonely-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/phonely-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.phonely.ai/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.phonely.ai/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.phonely.ai/pricing
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.phonely.ai/api-reference/v1/overview
 - group: company
   title: ''
   type: Website
@@ -124,14 +235,6 @@ common:
   title: ''
   type: Signup
   url: https://app.phonely.ai
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.phonely.ai/terms
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.phonely.ai/privacy
 - group: company
   title: ''
   type: LinkedIn
@@ -159,6 +262,14 @@ common:
   title: ''
   type: FinOps
   url: finops/phonely-finops.yml
+coverage:
+  checked: '2026-12-10'
+  detail: Docs site renders via JavaScript and the OpenAPI spec could not be linked in the YAML without breaking structure.
+  evidence:
+  - status: 200
+    url: https://docs.phonely.ai/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-24'
 description: Phonely is an AI voice agent platform that answers business phone calls in real time with large-language-model-powered conversation, sub-400ms response latency, 1,000+ voices across 100+ languages, and fine-tuned industry models for healthcare, finance, real estate, and insurance. The platform exposes a REST API at app.phonely.ai/api for agent management and a post-call webhook that delivers structured JSON (transcript, summary, sentiment, action items, recording URL) to any HTTPS endpoint after each call. Prebuilt integrations cover Google Calendar, Salesforce, HubSpot, Five9, Zapier, Outlook, Slack, and Gmail; the visual workflow builder also supports importing arbitrary REST APIs from a curl command. Pricing is usage-based with Free, Starter ($50/mo), Pro ($150/mo), and Enterprise tiers — minutes-included plus per-minute overage rather than per-agent seats. The platform is SOC 2, HIPAA, GDPR, CCPA, and PCI compliant.
 examples:
@@ -236,12 +347,12 @@ overview: 'Phonely is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The Phonely catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Phonely''s developer surface includes authentication, developer portal, documentation, getting-started guide, changelog, engineering blog, signup flow, and 13 more developer resources.'
+  Phonely''s developer surface includes changelog, support, pricing, API reference, authentication, developer portal, documentation, and 34 more developer resources.'
 plans:
 - name: Phonely Plans Pricing
   plan_count: 4
   slug: phonely-plans-pricing
-random_paper: 13
+random_paper: 11
 rate_limits:
 - limit_count: 3
   name: Phonely Rate Limits
@@ -284,7 +395,7 @@ rules:
   slug: phonely-rules
 score:
   band: developing
-  composite: 39.4
+  composite: 50.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -299,41 +410,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.83
+    base: 52.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.35
+    uncapped: 50.37
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 55.9
+    artifact_dirs: 33
+    catalog_earned: 60.4
     catalog_earned_first_party: 0.0
-    catalog_gap: 59.1
+    catalog_gap: 54.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 11.0
   facets:
-    access_clarity: 23.4
-    contract_governance: 13.6
+    access_clarity: 31.9
+    contract_governance: 31.8
     contract_quality: 76.5
-    developer_ergonomics: 45.2
+    developer_ergonomics: 57.6
     discoverability: 64.3
-    operational_transparency: 7.1
+    operational_transparency: 42.9
   previous_composite: 39.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 1
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
     score: 8.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -347,6 +461,10 @@ security:
   name: Phonely Domain Security
   slug: phonely-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 1
+skills:
+- name: phonely-retrieve-and-update-agent
+  slug: phonely-retrieve-and-update-agent
 slug: phonely
 tags:
 - Artificial Intelligence

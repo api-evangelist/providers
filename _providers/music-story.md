@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,14 +42,9 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.5
-  scored_at: '2026-11-28'
-api_count: 3
+  scored_at: '2026-12-12'
+api_count: 2
 apis:
-- baseURL: https://api.v2.music-story.com
-  baseurl_source: spec
-  description: Provides access to music metadata, credits, and licensing information via REST endpoints.
-  name: Music Story API
-  slug: music-story-api
 - baseURL: https://api.v2.music-story.com
   baseurl_source: declared
   description: The Artist API from Music Story — 2 operation(s) for artist.
@@ -58,7 +55,7 @@ apis:
   description: The Music Story API API from Music Story — 2 operation(s) for music story api.
   name: Music Story Music Story API
   slug: music-story-music-story-api-api
-artifact_total: 9
+artifact_total: 8
 common:
 - group: design
   href: https://artifacts.apis.io/music-story/rules/music-story-rules.yml
@@ -210,14 +207,14 @@ modified: '2026-10-12'
 name: Music Story
 nav: Providers
 network: true
-overview: 'Music Story is listed with 3 APIs on the [APIs.io](https://apis.io/) network, including Artist API, Music Story API, and 1 more. Tagged areas include Company, Music, Metadata, and Services.
+overview: 'Music Story is listed with 2 APIs on the [APIs.io](https://apis.io/) network: Artist API and Music Story API. Tagged areas include Company, Music, Metadata, and Services.
 
 
   The Music Story catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Music Story''s developer surface includes changelog, documentation, API reference, getting-started guide, support, signup flow, and 20 more developer resources.'
-random_paper: 23
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -233,7 +230,7 @@ rules:
   slug: music-story-rules
 score:
   band: thin
-  composite: 37.2
+  composite: 37.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -242,23 +239,23 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 37.57
+    base: 37.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.21
+    uncapped: 37.4
   coverage:
     artifact_dirs: 21
-    catalog_earned: 52.8
+    catalog_earned: 54.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 62.3
+    catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 40.4
     contract_governance: 35.6
-    contract_quality: 26.7
-    developer_ergonomics: 50.0
-    discoverability: 60.7
+    contract_quality: 27.0
+    developer_ergonomics: 48.8
+    discoverability: 64.3
     operational_transparency: 19.0
   previous_composite: 37.2
   provenance:
@@ -279,8 +276,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

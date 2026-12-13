@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The Booksy Public API is a partner-facing REST API for managing Booksy businesses and their booking data. It is organized around resource-oriented URLs, returns JSON, uses standard HTTP verbs and stat
@@ -234,14 +236,14 @@ plans:
 - name: Booksy Price Estimates
   plan_count: 0
   slug: booksy-price-estimates
-random_paper: 13
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: Booksy Rate Limits
   slug: booksy-rate-limits
 score:
   band: developing
-  composite: 51.6
+  composite: 51.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -250,9 +252,9 @@ score:
       mean: 19.5
       score: 21.4
       weight: 0.15
-    base: 51.31
+    base: 51.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.6
+    uncapped: 51.42
   coverage:
     artifact_dirs: 27
     catalog_earned: 60.0
@@ -260,12 +262,12 @@ score:
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 93.6
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 39.3
+    developer_ergonomics: 38.4
     discoverability: 73.2
     operational_transparency: 54.8
   previous_composite: 51.6
@@ -277,8 +279,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 21.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

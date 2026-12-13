@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.8
-  scored_at: '2026-11-28'
+  score: 35.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -61,46 +63,169 @@ apis:
   baseurl_source: declared
   description: C.H. Robinson uses OAuth v2.0 to secure connections to its APIs. oAuth v2 works by delegating user authentication to the service that hosts the user account and authorizing third-party applications to
   name: C.H. Robinson Authentication API
+  phrasing_intents:
+  - id: GenerateToken
+    intent: Get an access token for the API
+    question: How do I get an access token to call the C.H. Robinson API?
+  phrasing_ops: 1
   slug: ch-robinson-worldwide-authentication-api
 - baseURL: https://api.navisphere.com
   baseurl_source: declared
   description: C.H. Robinson's Documents product allows our partners to generate, post, and retrieve documents. C.H. Robinson currently offers customers the ability to generate blank BOLs and retrieve signed BOLs, P
   name: C.H. Robinson Documents API
+  phrasing_intents:
+  - id: GENERATEDBOLRETRIEVAL-OrderLevel
+    intent: Generate an order-level BOL
+    question: Can I generate a BOL for a single order on a load?
+  - id: GENERATEDBOLRETRIEVAL-LoadLevel
+    intent: Generate a load-level BOL
+    question: Can I generate a BOL that covers the whole load?
+  - id: InvoiceDocumentRetrieval
+    intent: Download an invoice PDF
+    question: How do I download an invoice as a PDF?
+  - id: LoadDocumentIDRetrieval
+    intent: List document IDs for a load
+    question: Which documents are available for a load?
+  - id: LoadDocumentRetrieval
+    intent: Download a BOL, POD or lumper receipt
+    question: How do I download a BOL or proof of delivery?
+  - id: LoadDocumentsCallback
+    intent: Push load documents to C.H. Robinson
+    question: Can I push carrier documents to C.H. Robinson?
+  - id: CarrierDocumentUpload
+    intent: Upload a carrier document to a load
+    question: How do I upload a carrier's bill or POD to a load?
+  phrasing_ops: 7
   slug: ch-robinson-worldwide-documents-api
 - baseURL: https://api.navisphere.com
   baseurl_source: declared
   description: C.H. Robinson's Events product gives complete, near real-time order and shipment information, including all transportation updates. Integrating with C.H. Robinson's Events API give partners near visib
   name: C.H. Robinson Events API
+  phrasing_intents:
+  - id: EventsCallback
+    intent: Receive real-time shipment and booking events
+    question: Can my TMS receive shipment events in real time when orders change?
+  - id: EventRetrieval
+    intent: Retrieve shipment and order events
+    question: Can I pull shipment events for a past date range?
+  phrasing_ops: 2
   slug: ch-robinson-worldwide-events-api
 - baseURL: https://api.navisphere.com
   baseurl_source: declared
   description: C.H. Robinson's financial product provides customers and carriers insight into their invoicing. Currently, customers can retrieve their invoice information from the Financials product. C.H. Robinson g
   name: C.H. Robinson Financials API
+  phrasing_intents:
+  - id: PaymentStatusRetrieval
+    intent: Check an invoice's payment status
+    question: Has the carrier paid the invoice for a given shipment?
+  - id: InvoiceSummaryRetrieval
+    intent: List invoice summaries
+    question: What invoices have I received for a customer?
+  - id: InvoiceRetrieval
+    intent: Get an invoice's details
+    question: What are the details of a specific invoice?
+  phrasing_ops: 3
   slug: ch-robinson-worldwide-financials-api
 - baseURL: https://api.navisphere.com
   baseurl_source: declared
   description: 'A service for generating small parcel shipping labels. An associated C.H. Robinson order is also created to track the package updates through Navisphere®. Note: Configuration of your company’s parcel '
   name: C.H. Robinson Labels API
+  phrasing_intents:
+  - id: GenerateLabel
+    intent: Generate a shipping label
+    question: How do I generate a shipping label for a package?
+  phrasing_ops: 1
   slug: ch-robinson-worldwide-labels-api
 - baseURL: https://api.navisphere.com
   baseurl_source: declared
   description: C.H. Robinson’s Orders and Bookings products are the starting point for all freight execution in Navisphere®. They provide a unified gateway for customers to submit and manage shipment and booking det
   name: C.H. Robinson Orders and Booking API
+  phrasing_intents:
+  - id: OrderCreate
+    intent: Create an order
+    question: How do I create a new order in Navisphere from my system?
+  - id: OrderUpdate
+    intent: Update an existing order
+    question: How do I change the bill-to or services on an order I already created?
+  - id: OrderCreateWithQuoteID
+    intent: Convert a quote into an order
+    question: How do I turn a C.H. Robinson freight quote into an order without re-entering the shipment details?
+  - id: OrderDelete
+    intent: Delete an order
+    question: How do I cancel an order I no longer need?
+  - id: BookingCreate
+    intent: Create a global forwarding booking
+    question: How do I book a shipment with C.H. Robinson for a customer?
+  - id: BookingUpdate
+    intent: Update a global forwarding booking
+    question: How do I change the shipper-ready date on a forwarding booking?
+  - id: BookingDelete
+    intent: Delete a global forwarding booking
+    question: How do I cancel a forwarding booking?
+  phrasing_ops: 7
   slug: ch-robinson-worldwide-orders-and-booking-api
 - baseURL: https://api.navisphere.com
   baseurl_source: declared
   description: C.H. Robinson's rating product allows our customers to retrieve contractual or transactional quotes. Customers can generate quotes with nothing more than weights and zip codes! However, the more detai
   name: C.H. Robinson Rating API
+  phrasing_intents:
+  - id: RatingRequest
+    intent: Request a freight quote
+    question: How do I get a freight quote for a shipment?
+  - id: EstimatingFreightClass
+    intent: Estimate a freight class from density
+    question: What freight class does my shipment get based on its density?
+  phrasing_ops: 2
   slug: ch-robinson-worldwide-rating-api
 - baseURL: https://api.navisphere.com
   baseurl_source: declared
   description: C.H. Robinson's Shipments product allows our partner base to access C.H. Robinson's available shipments, send offers on those shipments, and book those shipments. Additionally, our partners can update
   name: C.H. Robinson Shipments API
+  phrasing_intents:
+  - id: AvailableShipmentSearch
+    intent: Find available freight loads
+    question: Which freight loads are available to haul in a region?
+  - id: LoadOffer
+    intent: Submit a carrier offer on a load
+    question: Can a carrier bid on a load through the API?
+  - id: OfferResponseCallback
+    intent: Report a load offer response
+    question: What happens when a shipper accepts or counters my load offer?
+  - id: LoadBook
+    intent: Book a load
+    question: How do I book a load I found?
+  - id: ShipmentDetailsCallback
+    intent: Send shipment details for a booked load
+    question: Where do I send shipment details for a load I booked?
+  - id: MilestoneUpdates
+    intent: Report a shipment milestone
+    question: How do I report a load arrived at destination?
+  phrasing_ops: 6
   slug: ch-robinson-worldwide-shipments-api
 - baseURL: https://api.navisphere.com
   baseurl_source: declared
   description: Navisphere® Vision and Visibility tool is a global visibility technology that allows select customers to view and proactively manage their supply chain movements from a single platform. The tool combi
   name: C.H. Robinson Visibility API
+  phrasing_intents:
+  - id: VisibilityShipmentCreate
+    intent: Post a shipment to Vision
+    question: How do I post a shipment into Navisphere Vision or Analytics?
+  - id: VisibilityGETShipments
+    intent: List shipments
+    question: How do I pull back shipments I posted to Navisphere Vision?
+  - id: VisibilityShipmentDelete
+    intent: Delete a shipment from Vision
+    question: How do I remove a shipment from Navisphere Vision?
+  - id: VisibilityInvoiceCreate
+    intent: Post an invoice to Vision
+    question: How do I post an invoice into Navisphere Vision?
+  - id: VisibilityOrderCreate
+    intent: Post an order to Vision
+    question: How do I post an order into Navisphere Vision?
+  - id: VisibilityGETMilestone
+    intent: List order and shipment events
+    question: How do I see events like pickup and delivery for an order or shipment?
+  phrasing_ops: 6
   slug: ch-robinson-worldwide-visibility-api
 artifact_total: 96
 asyncapis:
@@ -527,7 +652,7 @@ press:
 - date: ''
   title: In-House Tech and AI Agents Expand Impact
   url: https://www.chrobinson.com/en-us/about-us/newsroom/news/2026/lean-ai-growing-shipper-impact/
-random_paper: 12
+random_paper: 16
 rate_limits:
 - limit_count: 1
   name: C.H. Robinson Rate Limits
@@ -547,7 +672,7 @@ rules:
   slug: ch-robinson-worldwide-rules
 score:
   band: developing
-  composite: 54.2
+  composite: 54.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -562,9 +687,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.34
+    base: 54.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.16
+    uncapped: 53.98
   coverage:
     artifact_dirs: 44
     catalog_earned: 78.8
@@ -572,12 +697,12 @@ score:
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 63.8
     contract_governance: 35.6
     contract_quality: 72.4
-    developer_ergonomics: 37.5
+    developer_ergonomics: 36.6
     discoverability: 76.8
     operational_transparency: 31.0
   previous_composite: 54.2
@@ -597,8 +722,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

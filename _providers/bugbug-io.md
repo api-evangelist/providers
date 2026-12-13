@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-28'
+  score: 24.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 2
@@ -147,6 +149,11 @@ apis:
   slug: bugbug-io-visual-regression-api
 artifact_total: 85
 common:
+- group: other
+  href: https://artifacts.apis.io/bugbug-io/capabilities/bugbug-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/bugbug-io-capability-edges.yml
 - group: start
   title: ''
   type: GettingStarted
@@ -512,12 +519,12 @@ overview: 'BugBug publishes 1 API contract, indexed on the [APIs.io](https://api
   The BugBug catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BugBug''s developer surface includes getting-started guide, API reference, authentication, documentation, pricing, engineering blog, and 29 more developer resources.'
+  BugBug''s developer surface includes getting-started guide, API reference, authentication, documentation, pricing, engineering blog, and 30 more developer resources.'
 plans:
 - name: BugBug Plans Pricing
   plan_count: 4
   slug: bugbug-io-plans-pricing
-random_paper: 13
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -533,7 +540,7 @@ rules:
   slug: bugbug-io-rules
 score:
   band: strong
-  composite: 58.2
+  composite: 57.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -548,25 +555,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.57
+    base: 56.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.16
+    uncapped: 57.92
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -0.3
   facets:
     access_clarity: 70.2
     contract_governance: 22.0
     contract_quality: 72.2
-    developer_ergonomics: 51.8
+    developer_ergonomics: 50.6
     discoverability: 83.9
     operational_transparency: 23.8
-  previous_composite: 56.9
+  previous_composite: 58.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -583,8 +590,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

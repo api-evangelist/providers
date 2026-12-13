@@ -37,6 +37,11 @@ apis:
   slug: binruleschecker-co-uk-mcp-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/binruleschecker-co-uk/capabilities/binruleschecker-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/binruleschecker-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/binruleschecker-co-uk/agentic-access/binruleschecker-co-uk-agentic-access.yml
   title: ''
@@ -179,8 +184,8 @@ overview: 'Bin Rules Checker publishes 1 API contract, indexed on the [APIs.io](
   The Bin Rules Checker catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bin Rules Checker''s developer surface includes authentication, API reference, support, and 23 more developer resources.'
-random_paper: 11
+  Bin Rules Checker''s developer surface includes authentication, API reference, support, and 24 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 90

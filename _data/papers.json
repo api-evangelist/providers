@@ -40,6 +40,16 @@
     "cover": "https://papers.apievangelist.com/assets/covers/change-on-the-agent-surface.png"
   },
   {
+    "slug": "cli-design-guide",
+    "kind": "paper",
+    "url": "https://papers.apievangelist.com/papers/cli-design-guide/",
+    "title": "CLI Design",
+    "tagline": "Installing, naming, authenticating, outputting and grounding the command-line tools that drive your API, for people, scripts and agents.",
+    "area": "Fundamentals",
+    "price": "",
+    "cover": "https://papers.apievangelist.com/assets/covers/cli-design-guide.png"
+  },
+  {
     "slug": "conversational-api-governance",
     "kind": "paper",
     "url": "https://papers.apievangelist.com/papers/conversational-api-governance/",
@@ -188,6 +198,16 @@
     "area": "Fundamentals",
     "price": "",
     "cover": "https://papers.apievangelist.com/assets/covers/running-a-local-food-business-on-apis.png"
+  },
+  {
+    "slug": "state-of-open-source-in-api-operations",
+    "kind": "paper",
+    "url": "https://papers.apievangelist.com/papers/state-of-open-source-in-api-operations/",
+    "title": "The State of Open Source in API Operations",
+    "tagline": "What 41 API gateway and API tooling providers actually publish on GitHub, and whether an agent can find it, install it and trust it.",
+    "area": "Fundamentals",
+    "price": "",
+    "cover": "https://papers.apievangelist.com/assets/covers/state-of-open-source-in-api-operations.png"
   },
   {
     "slug": "the-agent-era-standards-onramp",

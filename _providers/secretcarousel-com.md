@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 12.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: SecretCarousel provides a secret vault API as described in the API Reference.
@@ -138,7 +140,7 @@ overview: 'SecretCarousel is listed with 2 APIs on the [APIs.io](https://apis.io
 
 
   SecretCarousel''s developer surface includes API reference, getting-started guide, and 12 more developer resources.'
-random_paper: 0
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 61
@@ -154,7 +156,7 @@ rules:
   slug: secretcarousel-com-rules
 score:
   band: emerging
-  composite: 21.9
+  composite: 21.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -163,9 +165,9 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 22.24
+    base: 22.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.88
+    uncapped: 21.76
   coverage:
     artifact_dirs: 14
     catalog_earned: 37.8
@@ -173,11 +175,12 @@ score:
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.1
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 10.7
-    developer_ergonomics: 26.2
+    developer_ergonomics: 25.6
     discoverability: 64.3
     operational_transparency: 14.3
   needs_work:
@@ -186,6 +189,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 21.9
   provenance:
     conformance: derived
     contracts:
@@ -200,8 +204,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

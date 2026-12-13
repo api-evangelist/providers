@@ -15,10 +15,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.0
-  scored_at: '2026-11-28'
+  score: 4.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: GraphQL API exposed by a running Mina daemon (node) for querying node, account, and chain state and submitting payments, delegations, and zkApp transactions. Bound to localhost:3085 by default. 41 que
@@ -207,10 +209,10 @@ overview: 'Mina is listed with 1 API on the [APIs.io](https://apis.io/) network.
 
 
   Mina''s developer surface includes documentation, getting-started guide, engineering blog, support, CLI, sandbox, changelog, and 24 more developer resources.'
-random_paper: 5
+random_paper: 1
 score:
   band: thin
-  composite: 35.4
+  composite: 35.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -219,9 +221,9 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 33.15
+    base: 33.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.44
+    uncapped: 35.52
   coverage:
     artifact_dirs: 24
     catalog_earned: 32.0
@@ -229,12 +231,12 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 31.9
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 80.4
+    developer_ergonomics: 80.8
     discoverability: 64.3
     operational_transparency: 28.6
   previous_composite: 35.4
@@ -248,8 +250,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

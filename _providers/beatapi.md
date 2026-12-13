@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 51.2
-  scored_at: '2026-11-28'
+  score: 49.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
@@ -56,96 +58,279 @@ apis:
   baseurl_source: declared
   description: Read your account and balance, manage API keys and read payments with a personal access token.
   name: BeatAPI Account API
+  phrasing_intents:
+  - id: getAccount
+    intent: Get my account profile and balance
+    question: How much money is left on my BeatAPI account?
+  - id: getAccountNotifications
+    intent: Get low-balance notification settings
+    question: How do I know when my account balance is low?
+  - id: updateAccountNotifications
+    intent: Change low-balance notification settings
+    question: Can I change the email address that gets low-balance alerts?
+  - id: listAccountPayments
+    intent: List my account payments
+    question: When did I top up my account?
+  - id: listAccountApiKeys
+    intent: List my API keys
+    question: What API keys have I created?
+  - id: createAccountApiKey
+    intent: Create an API key
+    question: How do I create a new API key for my account?
+  - id: getAccountApiKey
+    intent: Get one API key
+    question: What models and IP addresses is a particular key allowed to call?
+  - id: updateAccountApiKey
+    intent: Update an API key
+    question: Can I change the models an existing key is allowed to call?
+  phrasing_ops: 10
   slug: beatapi-account-api
 - baseURL: https://api.beatapi.io
   baseurl_source: declared
   description: 'Start here: one Search → Inspect → Run loop covers every BeatAPI capability — social media data, text, image, video and decision models, web search and workflows.'
   name: BeatAPI Capabilities API
+  phrasing_intents:
+  - id: searchCapabilities
+    intent: Search what BeatAPI can do
+    question: What social media data, text, image or video models does BeatAPI support?
+  - id: inspectCapability
+    intent: Inspect a capability contract
+    question: What inputs, pricing and execution mode does a capability have?
+  - id: runCapability
+    intent: Run a capability or poll a task
+    question: How do I run an inspected capability and spend my balance?
+  phrasing_ops: 3
   slug: beatapi-capabilities-api
 - baseURL: https://api.beatapi.io
   baseurl_source: declared
   description: The Decisions API from BeatAPI — 1 operation(s) for decisions.
   name: BeatAPI Decisions API
+  phrasing_intents:
+  - id: createDecision
+    intent: Answer decision questions with JEV
+    question: How do I get a model to answer a typed decision question with JEV?
+  phrasing_ops: 1
   slug: beatapi-decisions-api
 - baseURL: https://api.beatapi.io
   baseurl_source: declared
   description: Create product ad video tasks from product images and duration.
   name: BeatAPI Ecommerce Video API
+  phrasing_intents:
+  - id: createEcommerceVideoTask
+    intent: Create an ecommerce product video
+    question: How do I generate a product video from my product images?
+  phrasing_ops: 1
   slug: beatapi-ecommerce-video-api
 - baseURL: https://api.beatapi.io
   baseurl_source: declared
   conformant_ops: 1
   description: Discover versioned effects and create image or video effect tasks.
   name: BeatAPI Effects API
+  phrasing_intents:
+  - id: listEffects
+    intent: List active Effects
+    question: Which Effects are published and available to use?
+  - id: getEffect
+    intent: Get an active Effect
+    question: What does a specific Effect version cost and what does it accept?
+  - id: createEffectTask
+    intent: Apply an Effect to images
+    question: How do I apply a published Effect to a batch of images?
+  phrasing_ops: 3
   slug: beatapi-effects-api
 - baseURL: https://api.beatapi.io
   baseurl_source: declared
   description: Upload local assets and use the returned HTTPS URL as workflow input.
   name: BeatAPI Files API
+  phrasing_intents:
+  - id: uploadFile
+    intent: Upload a file for workflows
+    question: How do I upload an image or video so I can use it as input in a workflow?
+  phrasing_ops: 1
   slug: beatapi-files-api
 - baseURL: https://api.beatapi.io
   baseurl_source: declared
   conformant_ops: 0
   description: Discover BeatAPI generation models and create image or video tasks.
   name: BeatAPI Generation API
+  phrasing_intents:
+  - id: listGenerationModels
+    intent: List image and video generation models
+    question: Which image and video generation models does BeatAPI support?
+  - id: createImageGenerationTask
+    intent: Generate an image asynchronously
+    question: How do I generate an image asynchronously?
+  - id: createVideoGenerationTask
+    intent: Generate a video asynchronously
+    question: How do I generate a video asynchronously?
+  phrasing_ops: 3
   slug: beatapi-generation-api
 - baseURL: https://api.beatapi.io
   baseurl_source: declared
   description: Create music video tasks from images, audio, and optional creative controls.
   name: BeatAPI Music Video API
+  phrasing_intents:
+  - id: createMusicVideoTask
+    intent: Create a music video task
+    question: Can I generate a music video from a music video URL?
+  - id: editMusicVideoShot
+    intent: Edit a music video storyboard shot
+    question: How do I change the visuals of one shot in a music video?
+  - id: getMusicVideoShotMedia
+    intent: Get a music video storyboard shot's media URL
+    question: Where is the generated video for one music video shot?
+  - id: composeMusicVideoTask
+    intent: Compose a music video from selected shots
+    question: How do I assemble the final music video from storyboard shots?
+  phrasing_ops: 4
   slug: beatapi-music-video-api
 - baseURL: https://api.beatapi.io
   baseurl_source: declared
   description: Create and manage short-lived BeatAPI browser sessions for live AI video effects.
   name: BeatAPI Realtime Video API
+  phrasing_intents:
+  - id: createRealtimeSession
+    intent: Reserve a short-lived browser video session
+    question: How do I reserve a browser video session that expires automatically?
+  - id: getRealtimeSession
+    intent: Get a browser video session
+    question: What is the status of my browser video session?
+  - id: closeRealtimeSession
+    intent: Close a browser video session
+    question: How do I end a browser video session early?
+  phrasing_ops: 3
   slug: beatapi-realtime-video-api
 - baseURL: https://api.beatapi.io
   baseurl_source: declared
   description: The Social Data API from BeatAPI — 1 operation(s) for social data.
   name: BeatAPI Social Data API
+  phrasing_intents:
+  - id: callSocialData
+    intent: Call a social data action
+    question: How do I fetch social data through BeatAPI's catalogued actions?
+  phrasing_ops: 1
   slug: beatapi-social-data-api
 - baseURL: https://api.beatapi.io
   baseurl_source: declared
   description: Poll task status and read output URLs.
   name: BeatAPI Tasks API
+  phrasing_intents:
+  - id: getTask
+    intent: Check status of an asynchronous task
+    question: Has my image generation or video task finished?
+  phrasing_ops: 1
   slug: beatapi-tasks-api
 - baseURL: https://api.beatapi.io
   baseurl_source: declared
   description: Discover enabled text models and call them through OpenAI, Anthropic, or Gemini-compatible request formats.
   name: BeatAPI Text API
+  phrasing_intents:
+  - id: listTextModels
+    intent: List text models enabled for my environment
+    question: Which text models are enabled for my BeatAPI environment?
+  - id: createTextResponse
+    intent: Get a reasoning or tool call response
+    question: How do I send a prompt to a reasoning model and get its tools back?
+  - id: createChatCompletion
+    intent: Chat with a model over the OpenAI chat endpoint
+    question: Can I use the OpenAI chat endpoint to chat with a model?
+  - id: createMessage
+    intent: Send a message to an Anthropic-compatible model
+    question: How do I send a message to an Anthropic-compatible model?
+  - id: generateGeminiCompatibleContent
+    intent: Generate content with a Gemini-compatible request
+    question: Can I call Gemini's generateContent endpoint through BeatAPI?
+  phrasing_ops: 5
   slug: beatapi-text-api
 - baseURL: https://api.beatapi.io
   baseurl_source: declared
   description: Inspect task totals and account concurrency.
   name: BeatAPI Usage API
+  phrasing_intents:
+  - id: getUsage
+    intent: Get account spend and concurrency
+    question: How much has my account spent on BeatAPI this month?
+  - id: listUsageRecords
+    intent: List billed usage records
+    question: Which models did my account use and how much did each cost?
+  - id: getUsageRecord
+    intent: Get one usage record
+    question: How much did a specific task cost?
+  phrasing_ops: 3
   slug: beatapi-usage-api
 - baseURL: https://api.beatapi.io
   baseurl_source: declared
   description: Analyze uploaded videos with standard or deep multimodal reasoning.
   name: BeatAPI Video Analysis API
+  phrasing_intents:
+  - id: createVideoAnalysisTask
+    intent: Analyze an uploaded video
+    question: How do I get a captioned transcript of a video I uploaded?
+  phrasing_ops: 1
   slug: beatapi-video-analysis-api
 - baseURL: https://api.beatapi.io
   baseurl_source: declared
   description: Search the web, read pages as Markdown or plain text, list the pages of a site and research a question.
   name: BeatAPI Web Search API
+  phrasing_intents:
+  - id: searchWeb
+    intent: Search the web for a query
+    question: How do I find recent news articles about a topic?
+  - id: readWebPages
+    intent: Read the content of web pages
+    question: How do I get the main text of a webpage?
+  - id: mapWebsite
+    intent: List the URLs of a website
+    question: How do I find all the pages on a website?
+  - id: researchWeb
+    intent: Research a question with web sources
+    question: How do I get research notes that cite sources for a question?
+  phrasing_ops: 4
   slug: beatapi-web-search-api
 - baseURL: https://api.beatapi.io
   baseurl_source: declared
   description: Manage optional completion callbacks.
   name: BeatAPI Webhooks API
+  phrasing_intents:
+  - id: listWebhookEndpoints
+    intent: List my webhook endpoints
+    question: Which webhook endpoints have I registered?
+  - id: createWebhookEndpoint
+    intent: Register a webhook endpoint
+    question: How do I get task success and failure events delivered to my server?
+  - id: getWebhookEndpoint
+    intent: Get a webhook endpoint
+    question: What URL and events does one webhook endpoint deliver to?
+  - id: updateWebhookEndpoint
+    intent: Update a webhook endpoint
+    question: Can I change the URL a webhook endpoint delivers to?
+  - id: deleteWebhookEndpoint
+    intent: Delete a webhook endpoint
+    question: How do I stop task events being delivered to a callback URL?
+  phrasing_ops: 5
   slug: beatapi-webhooks-api
 - baseURL: https://api.beatapi.io
   baseurl_source: declared
   conformant_ops: 1
   description: Discover the workflow IDs available for task creation.
   name: BeatAPI Workflows API
+  phrasing_intents:
+  - id: listWorkflows
+    intent: List video workflows
+    question: What video workflows can I launch?
+  phrasing_ops: 1
   slug: beatapi-workflows-api
-artifact_total: 71
+artifact_total: 70
 asyncapis:
 - description: ''
   name: Beatapi Webhooks
   slug: beatapi-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/beatapi/capabilities/beatapi-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/beatapi-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/beatapi/agentic-access/beatapi-agentic-access.yml
   title: ''
@@ -309,6 +494,90 @@ common:
   title: ''
   type: DataLicense
   url: data-license/beatapi-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/beatapi/grokbot-growth
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/beatapi/BeatCMO
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/beatapi/readme-refiner
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/beatapi/topic-map
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/beatapi/indie-payment-kit
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/beatapi/beatapi-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/beatapi/beatapi-veo-3-1
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/beatapi/beatapi-nano-banana
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/beatapi/beatapi-gpt-image
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/beatapi/beatapi-seedance
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/beatapi/beatapi-minimax-h3
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/beatapi/awesome-jev
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/beatapi/BeatGEO
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/beatapi/BeatBrowser
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/beatapi/codex-deepseek-worker
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/beatapi/BeatCode
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/beatapi/beatapi-agent-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/beatapi/BeatSocial
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/beatapi/omniscraper
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/beatapi/BeatDesign
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/beatapi/beatapi-saas-template
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -464,12 +733,12 @@ overview: 'BeatAPI publishes 1 API contract, indexed on the [APIs.io](https://ap
   The BeatAPI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  BeatAPI''s developer surface includes authentication, pricing, getting-started guide, changelog, engineering blog, documentation, API reference, and 28 more developer resources.'
+  BeatAPI''s developer surface includes authentication, pricing, getting-started guide, changelog, engineering blog, documentation, API reference, and 50 more developer resources.'
 plans:
 - name: BeatAPI Plans Pricing
   plan_count: 0
   slug: beatapi-plans-pricing
-random_paper: 24
+random_paper: 26
 rate_limits:
 - limit_count: 1
   name: BeatAPI Rate Limits
@@ -487,21 +756,16 @@ rules:
     info: 3
     warn: 4
   slug: beatapi-rules
-scopes:
-- name: BeatAPI Scopes
-  scope_count: 0
-  slug: beatapi-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 58.4
+  composite: 57.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 17.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -509,22 +773,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.37
+    base: 58.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.36
+    uncapped: 57.64
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 42
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.8
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
     contract_quality: 73.7
-    developer_ergonomics: 61.3
+    developer_ergonomics: 64.5
     discoverability: 83.9
     operational_transparency: 45.2
   needs_work:
@@ -549,9 +813,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

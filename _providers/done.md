@@ -16,13 +16,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-28'
+  score: 28.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -478,6 +480,10 @@ common:
   title: ''
   type: Packages
   url: packages/done-packages.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/underscoredone/x402-tools-skill
 created: '2026-08-10'
 description: '_done is an agent-native catalog of 27 single-purpose utility REST APIs — network and DNS lookups, domain intelligence, email-authentication checks, HTTP and SEO inspection, OCR, screenshots, hashing, JSON tooling, web3 resolution and finance calculators. There are no accounts, no signups and no API keys: every call is metered individually at $0.01 in USDC over the x402 protocol, settled on Base Mainnet or Solana Mainnet through the Coinbase CDP facilitator. Each service runs on its own subdomain, exposes a single POST operation, and publishes its own OpenAPI 3.1.0 spec annotated for AI agents with x-ai-instructions, x-guidance, x-pricing and x-402 payment metadata. Discovery is served from /.well-known/x402.json, /llms.txt, robots.txt and sitemap.xml. There is no MCP server, no A2A agent card, no SDK, no changelog, no status page and no published terms of service.'
 image: https://underscoredone.com/logo.png
@@ -492,12 +498,12 @@ overview: '_done publishes 26 API contracts, indexed on the [APIs.io](https://ap
   The _done catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  _done''s developer surface includes documentation, API reference, support, authentication, code examples, pricing, and 44 more developer resources.'
+  _done''s developer surface includes documentation, API reference, support, authentication, code examples, pricing, and 45 more developer resources.'
 plans:
 - name: _done Plans Pricing
   plan_count: 1
   slug: done-plans-pricing
-random_paper: 6
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: _done Rate Limits
@@ -517,7 +523,7 @@ rules:
   slug: done-rules
 score:
   band: thin
-  composite: 38.2
+  composite: 38.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -532,9 +538,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 39.52
+    base: 39.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.19
+    uncapped: 37.99
   coverage:
     artifact_dirs: 27
     catalog_earned: 47.5
@@ -542,12 +548,12 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 21.3
     contract_governance: 18.2
     contract_quality: 66.3
-    developer_ergonomics: 44.6
+    developer_ergonomics: 43.6
     discoverability: 69.6
     operational_transparency: 4.8
   previous_composite: 38.2
@@ -567,8 +573,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 9.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

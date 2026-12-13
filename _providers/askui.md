@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-28'
+  score: 27.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 1
@@ -56,76 +58,244 @@ apis:
   baseurl_source: declared
   description: The access-tokens API from AskUI — 6 operation(s) for access-tokens.
   name: AskUI Access Tokens API
+  phrasing_intents:
+  - id: create_access_token_api_v1_access_tokens_post
+    intent: Create a global access token
+    question: How do I generate a new global access token for my account?
+  - id: list_access_tokens_api_v1_access_tokens_get
+    intent: List global access tokens
+    question: Which global access tokens exist across all workspaces?
+  - id: delete_access_token_api_v1_access_tokens__token_id__delete
+    intent: Delete a global access token
+    question: How do I revoke a global access token I no longer need?
+  - id: lookup_access_token_api_v1_access_tokens_lookup_post
+    intent: Look up a global access token ID
+    question: How do I get the stable ID of a global access token I only have the value for?
+  - id: create_access_token_api_v1_workspaces__workspace_id__access_tokens_post
+    intent: Create an access token in a workspace
+    question: How do I create an access token scoped to one workspace?
+  - id: list_access_tokens_api_v1_workspaces__workspace_id__access_tokens_get
+    intent: List a workspace's access tokens
+    question: Which access tokens belong to one workspace?
+  - id: delete_access_token_api_v1_workspaces__workspace_id__access_tokens__token_id__delete
+    intent: Delete an access token from a workspace
+    question: How do I delete an access token from a specific workspace?
+  - id: lookup_workspace_access_token_api_v1_workspaces__workspace_id__access_tokens_lookup_post
+    intent: Look up a workspace access token ID
+    question: How do I find the access_token_id of a workspace-level access token?
+  phrasing_ops: 8
   slug: askui-access-tokens-api
 - baseURL: https://workspaces.askui.com
   baseurl_source: declared
   description: The agent-executions API from AskUI — 2 operation(s) for agent-executions.
   name: AskUI Agent Executions API
+  phrasing_intents:
+  - id: create_agent_execution_api_v1_agent_executions_post
+    intent: Run an agent on files
+    question: How do I run an agent on a PDF or email?
+  - id: list_agent_executions_api_v1_agent_executions_get
+    intent: List agent executions
+    question: Which agent executions ran on a given agent?
+  - id: update_agent_execution_api_v1_agent_executions__agent_execution_id__patch
+    intent: Update an agent execution
+    question: Can I change the state of an agent execution after it starts?
+  phrasing_ops: 3
   slug: askui-agent-executions-api
 - baseURL: https://workspaces.askui.com
   baseurl_source: declared
   description: The agents API from AskUI — 3 operation(s) for agents.
   name: AskUI Agents API
+  phrasing_intents:
+  - id: list_agents_api_v1_agents_get
+    intent: List agents in a workspace
+    question: Which agents exist in my workspace?
+  - id: create_agent_api_v1_agents_post
+    intent: Create an agent from a template
+    question: How do I create an agent that extracts data from uploaded documents?
+  - id: update_agent_api_v1_agents__agent_id__patch
+    intent: Update an agent
+    question: Can I rename an existing agent?
+  - id: list_agent_templates_api_v1_agents_templates_get
+    intent: List agent templates
+    question: What agent templates are available to create from?
+  phrasing_ops: 4
   slug: askui-agents-api
 - baseURL: https://workspaces.askui.com
   baseurl_source: declared
   description: The analytics API from AskUI — 1 operation(s) for analytics.
   name: AskUI Analytics API
+  phrasing_intents:
+  - id: identify_api_v1_analytics_identify_post
+    intent: Send user traits to analytics
+    question: How do I send user traits to AskUI analytics?
+  phrasing_ops: 1
   slug: askui-analytics-api
 - baseURL: https://workspaces.askui.com
   baseurl_source: declared
   description: The auth API from AskUI — 2 operation(s) for auth.
   name: AskUI Auth API
+  phrasing_intents:
+  - id: send_verification_email_api_v1_auth_verification_email_post
+    intent: Send a verification email to a user
+    question: How do I send a verification email to a user who hasn't confirmed their email yet?
+  - id: get_job_status_api_v1_auth_jobs__job_id__get
+    intent: Check the status of an email verification job
+    question: Has the verification email job I started finished?
+  phrasing_ops: 2
   slug: askui-auth-api
 - baseURL: https://workspaces.askui.com
   baseurl_source: declared
   description: The billing API from AskUI — 4 operation(s) for billing.
   name: AskUI Billing API
+  phrasing_intents:
+  - id: create_customer_portal_session_api_v1_workspaces__workspace_id__billing_customer_portal_session_post
+    intent: Open the billing portal for a workspace
+    question: How does a workspace owner open the Stripe billing portal to manage their subscription?
+  - id: get_workspace_subscription_api_v1_workspaces__workspace_id__billing_subscription_get
+    intent: Get a workspace's subscription details
+    question: What subscription plan is my workspace on?
+  - id: list_prices_api_v1_workspaces__workspace_id__billing_prices_get
+    intent: List subscription prices for a workspace
+    question: Which subscription plans can a workspace buy?
+  - id: create_checkout_session_api_v1_workspaces__workspace_id__billing_checkout_post
+    intent: Start a checkout session for a trial workspace
+    question: How does a trial workspace buy a subscription plan?
+  phrasing_ops: 4
   slug: askui-billing-api
 - baseURL: https://workspaces.askui.com
   baseurl_source: declared
   description: The dashboard API from AskUI — 1 operation(s) for dashboard.
   name: AskUI Dashboard API
+  phrasing_intents:
+  - id: aggregate_usage_events_api_v1_dashboard_usage_get
+    intent: List usage events for workspaces
+    question: How do I see usage events for a workspace over a date range?
+  phrasing_ops: 1
   slug: askui-dashboard-api
 - baseURL: https://workspaces.askui.com
   baseurl_source: declared
   description: The files API from AskUI — 3 operation(s) for files.
   name: AskUI Files API
+  phrasing_intents:
+  - id: list_files_api_v1_files_get
+    intent: List files in a workspace
+    question: How do I list the files in one AskUI workspace?
+  - id: upload_file_api_v1_files__file_path__put
+    intent: Upload a file to a workspace
+    question: How do I upload a file into a workspace?
+  - id: delete_file_api_v1_files__file_path__delete
+    intent: Delete a file
+    question: How do I delete a single file by its path?
+  - id: set_signed_cookies_api_v1_files_signed_cookies_post
+    intent: Set signed cookies for file access
+    question: How do I get signed cookies to read files across workspaces?
+  phrasing_ops: 4
   slug: askui-files-api
 - baseURL: https://workspaces.askui.com
   baseurl_source: declared
   description: The invites API from AskUI — 3 operation(s) for invites.
   name: AskUI Invites API
+  phrasing_intents:
+  - id: list_user_invites_api_v1_invites_get
+    intent: List my pending invites
+    question: Which workspace invites have I been sent?
+  - id: create_invite_api_v1_workspaces__workspace_id__invites_post
+    intent: Invite someone to a workspace
+    question: How do I invite a teammate to a workspace?
+  - id: list_invites_api_v1_workspaces__workspace_id__invites_get
+    intent: List invites sent to a workspace
+    question: Who has been invited to my workspace?
+  - id: process_invite_api_v1_workspaces__workspace_id__invites__invitation_id__put
+    intent: Accept or decline a workspace invite
+    question: How do I accept an invite to a workspace?
+  - id: revoke_invite_api_v1_workspaces__workspace_id__invites__invitation_id__delete
+    intent: Revoke a workspace invite
+    question: How do I withdraw an invitation I sent?
+  phrasing_ops: 5
   slug: askui-invites-api
 - baseURL: https://workspaces.askui.com
   baseurl_source: declared
   description: The runner-jobs API from AskUI — 3 operation(s) for runner-jobs.
   name: AskUI Runner Jobs API
+  phrasing_intents:
+  - id: lease_api_v1_runner_jobs_lease_post
+    intent: Lease a runner job
+    question: How do I lease a runner job for a workspace?
+  - id: ping_api_v1_runner_jobs_ping_post
+    intent: Ping a runner job
+    question: How do I ping a runner job to acknowledge it?
+  - id: complete_api_v1_runner_jobs_complete_post
+    intent: Complete a runner job
+    question: How do I mark a runner job as complete?
+  phrasing_ops: 3
   slug: askui-runner-jobs-api
 - baseURL: https://workspaces.askui.com
   baseurl_source: declared
   description: The runs API from AskUI — 1 operation(s) for runs.
   name: AskUI Runs API
+  phrasing_intents:
+  - id: list_runs_api_v1_workspaces__workspace_id__runs_get
+    intent: List runs in a workspace
+    question: What runs have been executed in my workspace?
+  phrasing_ops: 1
   slug: askui-runs-api
 - baseURL: https://workspaces.askui.com
   baseurl_source: declared
   description: The schedules API from AskUI — 2 operation(s) for schedules.
   name: AskUI Schedules API
+  phrasing_intents:
+  - id: suspend_schedule_api_v1_workspaces__workspace_id__schedules__schedule_id__suspend_post
+    intent: Suspend a schedule
+    question: How do I pause a schedule so it stops running?
+  - id: create_schedule_api_v1_workspaces__workspace_id__schedules_post
+    intent: Create a recurring schedule
+    question: How do I schedule workflows to run on a cron schedule?
+  phrasing_ops: 2
   slug: askui-schedules-api
 - baseURL: https://workspaces.askui.com
   baseurl_source: declared
   description: The tools API from AskUI — 1 operation(s) for tools.
   name: AskUI Tools API
+  phrasing_intents:
+  - id: extract_data_api_v1_tools_extract_data_post
+    intent: Extract data from files into a schema
+    question: How do I pull structured data out of my files with AskUI?
+  phrasing_ops: 1
   slug: askui-tools-api
 - baseURL: https://workspaces.askui.com
   baseurl_source: declared
   description: The workspace-memberships API from AskUI — 3 operation(s) for workspace-memberships.
   name: AskUI Workspace Memberships API
+  phrasing_intents:
+  - id: list_workspace_membership_api_v1_users__user_id__workspace_memberships_get
+    intent: List one user's workspace memberships
+    question: Which workspaces is a particular user a member of?
+  - id: create_workspace_membership_api_v1_workspace_memberships_post
+    intent: Add a user to a workspace
+    question: How do I invite a user to a workspace?
+  - id: list_workspace_memberships_api_v1_workspace_memberships_get
+    intent: List workspace memberships
+    question: Who are the members of a specific workspace?
+  - id: delete_workspace_membership_api_v1_workspace_memberships__workspace_membership_id__delete
+    intent: Remove a user from a workspace
+    question: How do I remove someone from a workspace?
+  phrasing_ops: 4
   slug: askui-workspace-memberships-api
 - baseURL: https://workspaces.askui.com
   baseurl_source: declared
   description: The workspaces API from AskUI — 2 operation(s) for workspaces.
   name: AskUI Workspaces API
+  phrasing_intents:
+  - id: create_workspace_api_v1_workspaces_post
+    intent: Create a workspace
+    question: How do I create a new workspace for my team?
+  - id: update_workspace_name_api_v1_workspaces__workspace_id__patch
+    intent: Rename a workspace
+    question: How do I rename an existing workspace?
+  - id: delete_workspace_api_v1_workspaces__workspace_id__delete
+    intent: Delete a workspace
+    question: How do I delete a workspace?
+  phrasing_ops: 3
   slug: askui-workspaces-api
 artifact_total: 39
 collections:
@@ -375,7 +545,7 @@ plans:
 - name: AskUI Plans Pricing
   plan_count: 3
   slug: askui-plans-pricing
-random_paper: 21
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -391,7 +561,7 @@ rules:
   slug: askui-rules
 score:
   band: developing
-  composite: 50.6
+  composite: 50.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -406,9 +576,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 49.69
+    base: 49.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.61
+    uncapped: 50.81
   coverage:
     artifact_dirs: 34
     catalog_earned: 53.5
@@ -416,12 +586,12 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 62.8
     contract_governance: 18.2
     contract_quality: 54.1
-    developer_ergonomics: 54.2
+    developer_ergonomics: 55.2
     discoverability: 71.7
     operational_transparency: 26.2
   jurisdiction:
@@ -453,8 +623,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -12,6 +12,7 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: true
 agent_readiness:
@@ -19,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,16 +39,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 44.6
-  scored_at: '2026-11-28'
+  score: 54.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -195,11 +198,14 @@ apis:
     question: How do I stop a webhook from sending notifications?
   phrasing_ops: 5
   slug: mercury-webhooks-api
-artifact_total: 35
+artifact_total: 38
 asyncapis:
 - description: AsyncAPI description of Mercury Banking's outbound webhook surface. Mercury delivers event notifications by issuing HTTP POST requests with a JSON body to a subscriber HTTPS endpoint that is registere
   name: Mercury Webhooks
   slug: mercury-webhooks-asyncapi
+- description: ''
+  name: Mercury Webhooks
+  slug: mercury-webhooks
 collections:
 - collection_type: open
   name: Mercury Accounts API
@@ -229,6 +235,119 @@ collections:
   name: Mercury API
   slug: open-mercury
 common:
+- group: operate
+  href: https://artifacts.apis.io/mercury/changelog/mercury-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/mercury-changelog.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://sandbox.mercury.com/signup
+- group: design
+  href: https://artifacts.apis.io/mercury/rules/mercury-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mercury-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mercury/rules/mercury-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mercury-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mercury/vocabulary/mercury-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/mercury-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/mercury/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/mercury/asyncapi/mercury-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/mercury-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/mercury/asyncapi/mercury-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/mercury-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/mercury/conformance/mercury-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/mercury-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/mercury/overlays/mercury-accounts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/mercury-accounts-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/mercury/llms/mercury-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/mercury-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/mercury/mcp/mercury-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/mercury-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/mercury/well-known/mercury-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/mercury-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/mercury/hosts/mercury-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/mercury-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/mercury/integrations/mercury-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/mercury-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/mercury/vendors/mercury-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/mercury-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/mercury/packages/mercury-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/mercury-packages.yml
+- group: build
+  href: https://artifacts.apis.io/mercury/packages/mercury-packages.yml
+  title: ''
+  type: Packages
+  url: packages/mercury-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://mercury.com/legal/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.mercury.com/hc/en-us/sections/28736349558420-Getting-Started
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.mercury.com
+- group: auth
+  title: ''
+  type: Security
+  url: https://mercury.com/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://mercury.com/legal/privacy
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.mercury.com/reference
 - group: commercial
   title: ''
   type: Pricing
@@ -300,6 +419,14 @@ common:
   title: ''
   type: Blog
   url: https://mercury.com/blog
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mercurytechnologies/mercury-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mercurytechnologies/claude
 created: '2026-05-08'
 description: Mercury is a banking platform built for startups and tech companies, offering checking, savings, treasury, and corporate-card services. The Mercury REST API exposes accounts, transactions, statements, recipients, ACH and wire payments, treasury yield, and webhooks.
 finops:
@@ -323,10 +450,10 @@ network: true
 overview: 'Mercury publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Webhooks API, Accounts API, Cards API, and 13 more. Tagged areas include Banking, Fintech, Startups, Treasury, and Payments.
 
 
-  The Mercury catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Mercury catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 2 Spectral governance rulesets.
 
 
-  Mercury''s developer surface includes pricing, changelog, getting-started guide, authentication, documentation, engineering blog, and 10 more developer resources.'
+  Mercury''s developer surface includes changelog, signup flow, support, API reference, pricing, getting-started guide, authentication, and 35 more developer resources.'
 plans:
 - name: Mercury Plans Pricing
   plan_count: 4
@@ -334,7 +461,7 @@ plans:
 - name: Mercury Price Estimates
   plan_count: 0
   slug: mercury-price-estimates
-random_paper: 21
+random_paper: 19
 rate_limits:
 - limit_count: 4
   name: Mercury Rate Limits
@@ -352,16 +479,28 @@ rules:
     info: 1
     warn: 6
   slug: mercury-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 83
+  extends:
+  - spectral:oas
+  name: Mercury API Rules
+  rule_count: 42
+  severity_counts:
+    error: 40
+    hint: 0
+    info: 1
+    warn: 1
+  slug: mercury-rules
 score:
-  band: thin
-  composite: 38.0
+  band: strong
+  composite: 55.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.36
+      contribution: -0.1
       facet: regulatory
       mean: 20.4
-      score: 4.7
+      score: 19.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -369,42 +508,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.1
+    base: 56.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.04
+    uncapped: 55.76
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 56.5
+    artifact_dirs: 31
+    catalog_earned: 57.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 17.8
   facets:
-    access_clarity: 34.0
-    contract_governance: 13.6
+    access_clarity: 61.7
+    contract_governance: 22.0
     contract_quality: 58.5
-    developer_ergonomics: 35.7
-    discoverability: 75.0
-    operational_transparency: 26.2
+    developer_ergonomics: 55.2
+    discoverability: 85.0
+    operational_transparency: 57.1
   previous_composite: 38.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 8
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 4.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 19.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -418,6 +559,10 @@ security:
   name: Mercury Domain Security
   slug: mercury-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 1
+skills:
+- name: mercury-webhook-create-and-manage
+  slug: mercury-webhook-create-and-manage
 slug: mercury
 tags:
 - Banking

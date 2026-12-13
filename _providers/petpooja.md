@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 17.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -72,7 +74,7 @@ apis:
   description: Store / restaurant online-ordering availability.
   name: Petpooja Stores API
   slug: petpooja-stores-api
-artifact_total: 17
+artifact_total: 25
 collections:
 - collection_type: open
   name: Petpooja Online Ordering Menu API
@@ -90,6 +92,84 @@ collections:
   name: Petpooja Online Ordering API
   slug: open-petpooja
 common:
+- group: design
+  href: https://artifacts.apis.io/petpooja/rules/petpooja-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/petpooja-rules.yml
+- group: design
+  href: https://artifacts.apis.io/petpooja/json-ld/petpooja-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/petpooja-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/petpooja/vocabulary/petpooja-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/petpooja-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/petpooja/data-model/petpooja-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/petpooja-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/petpooja/conformance/petpooja-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/petpooja-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/petpooja/llms/petpooja-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/petpooja-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/petpooja/well-known/petpooja-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/petpooja-security.txt
+- group: agent
+  href: https://artifacts.apis.io/petpooja/well-known/petpooja-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/petpooja-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/petpooja/hosts/petpooja-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/petpooja-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/petpooja/vendors/petpooja-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/petpooja-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.petpooja.com/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.petpooja.com/terms-and-conditions
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.petpooja.com/poss/support
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.petpooja.com/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.petpooja.com/privacy-and-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.petpooja.com/poss/pricing
+- group: company
+  title: ''
+  type: Blog
+  url: https://blog.petpooja.com/
 - group: company
   title: ''
   type: BlogRSS
@@ -116,10 +196,6 @@ common:
   url: authentication/petpooja-authentication.yml
 - group: company
   title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/petpooja
-- group: company
-  title: ''
   type: Website
   url: https://www.petpooja.com
 - group: docs
@@ -141,6 +217,14 @@ common:
   title: ''
   type: FinOps
   url: finops/petpooja-finops.yml
+coverage:
+  checked: '2026-12-10'
+  detail: Docs host https://onlineorderingapisv210.docs.apiary.io/ returns 403, blocking access to OpenAPI spec.
+  evidence:
+  - status: 403
+    url: https://onlineorderingapisv210.docs.apiary.io/
+  reason: auth-required
+  state: gated
 created: '2026-06-21'
 description: Petpooja is a restaurant point-of-sale (POS) and management platform serving 75,000+ restaurants across India, the Middle East, Canada, and South Africa. Its Online Ordering API lets aggregators and partner ordering platforms sync a restaurant's menu/catalog, push orders into the Petpooja POS, receive order-status callbacks, and toggle item stock and store availability.
 finops:
@@ -152,6 +236,33 @@ finops:
   slug: petpooja-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/petpooja.png
+json_schemas:
+- name: FetchMenuRequest
+  property_count: 1
+  slug: petpooja-fetch-menu-request
+- name: GenericResponse
+  property_count: 2
+  slug: petpooja-generic-response
+- name: ItemStockRequest
+  property_count: 5
+  slug: petpooja-item-stock-request
+- name: MenuResponse
+  property_count: 12
+  slug: petpooja-menu-response
+- name: SaveOrderRequest
+  property_count: 6
+  slug: petpooja-save-order-request
+- name: SaveOrderResponse
+  property_count: 5
+  slug: petpooja-save-order-response
+- name: StoreStatusRequest
+  property_count: 4
+  slug: petpooja-store-status-request
+jsonld:
+- class_count: 14
+  name: Petpooja Context
+  property_count: 60
+  slug: petpooja-context
 layout: provider
 modified: '2026-10-06'
 name: Petpooja
@@ -160,15 +271,15 @@ network: true
 overview: 'Petpooja publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Menu API, Orders API, Stock API, and 1 more. Tagged areas include Restaurant, Point-of-Sale, Online Ordering, Menus, and Food Delivery.
 
 
-  The Petpooja catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Petpooja catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Petpooja''s developer surface includes authentication, documentation, and 9 more developer resources.'
+  Petpooja''s developer surface includes support, pricing, engineering blog, authentication, documentation, and 22 more developer resources.'
 plans:
 - name: Petpooja Plans Pricing
   plan_count: 3
   slug: petpooja-plans-pricing
-random_paper: 8
+random_paper: 26
 rate_limits:
 - limit_count: 3
   name: Petpooja Rate Limits
@@ -187,15 +298,15 @@ rules:
     warn: 1
   slug: petpooja-rules
 score:
-  band: thin
-  composite: 29.5
+  band: developing
+  composite: 45.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: 3.03
       facet: regulatory
       mean: 15.1
-      score: 17.6
+      score: 35.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -203,41 +314,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 29.81
+    base: 43.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.48
+    uncapped: 45.59
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 47.5
+    artifact_dirs: 28
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 16.1
   facets:
-    access_clarity: 6.4
-    contract_governance: 13.6
-    contract_quality: 52.5
-    developer_ergonomics: 21.4
-    discoverability: 73.2
+    access_clarity: 38.3
+    contract_governance: 22.0
+    contract_quality: 67.3
+    developer_ergonomics: 27.9
+    discoverability: 83.9
     operational_transparency: 16.7
   previous_composite: 29.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

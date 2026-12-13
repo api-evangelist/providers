@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: StewAI provides a visual AI workflow builder with a developer SDK exposing REST endpoints for runs, storage, and recipes.
@@ -201,7 +203,7 @@ overview: 'StewAI is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
 
 
   StewAI''s developer surface includes authentication, documentation, pricing, engineering blog, getting-started guide, support, and 18 more developer resources.'
-random_paper: 3
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -217,7 +219,7 @@ rules:
   slug: stewai-com-rules
 score:
   band: thin
-  composite: 30.1
+  composite: 27.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -226,21 +228,22 @@ score:
       mean: 15.1
       score: 20.9
       weight: 0.15
-    base: 29.26
+    base: 26.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.13
+    uncapped: 27.29
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 56.8
     catalog_earned_first_party: 0.0
     catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -2.8
   facets:
-    access_clarity: 8.5
+    access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 23.1
-    developer_ergonomics: 47.6
+    developer_ergonomics: 41.9
     discoverability: 83.9
     operational_transparency: 9.5
   needs_work:
@@ -249,6 +252,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 30.1
   provenance:
     conformance: derived
     contracts:
@@ -263,8 +267,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

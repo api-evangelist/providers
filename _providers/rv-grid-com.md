@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-11-28'
+  score: 24.8
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: RevoGrid provides a JavaScript data grid component library; it does not expose a public web API.
@@ -54,7 +56,7 @@ apis:
 - description: 'rv-grid-com API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: rv-grid-com API
   slug: rv-grid-com-api
-artifact_total: 11
+artifact_total: 10
 common:
 - group: agent
   href: https://artifacts.apis.io/rv-grid-com/mcp/rv-grid-com-hosted-mcp.yml
@@ -220,7 +222,7 @@ plans:
 - name: rv-grid-com Plans Pricing
   plan_count: 1
   slug: rv-grid-com-plans-pricing
-random_paper: 23
+random_paper: 27
 rate_limits:
 - limit_count: 1
   name: rv-grid-com Rate Limits
@@ -238,25 +240,20 @@ rules:
     info: 1
     warn: 1
   slug: rv-grid-com-rules
-scopes:
-- name: rv-grid-com Scopes
-  scope_count: 0
-  slug: rv-grid-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 39.0
+  composite: 36.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.45
+      contribution: 0.36
       facet: regulatory
       mean: 13.2
-      score: 29.5
+      score: 15.6
       weight: 0.15
-    base: 36.54
+    base: 36.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.98
+    uncapped: 36.72
   coverage:
     artifact_dirs: 34
     catalog_earned: 62.6
@@ -264,12 +261,12 @@ score:
     catalog_gap: 52.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.3
   facets:
     access_clarity: 51.5
     contract_governance: 22.0
     contract_quality: 18.4
-    developer_ergonomics: 38.1
+    developer_ergonomics: 37.2
     discoverability: 66.7
     operational_transparency: 36.2
   previous_composite: 39.0
@@ -286,9 +283,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 29.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 15.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.5
-  scored_at: '2026-11-28'
+  score: 43.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 3
@@ -186,21 +188,107 @@ apis:
   baseurl_source: declared
   description: The AccessPolicyAssignments API from Microsoft Azure Cache For Redis — 2 operation(s) for accesspolicyassignments.
   name: Microsoft Azure Cache For Redis Access Policy Assignments API
+  phrasing_intents:
+  - id: AccessPolicyAssignment_List
+    intent: List access policy assignments on a database
+    question: Which access policy assignments are applied to my Redis Enterprise database?
+  - id: AccessPolicyAssignment_Get
+    intent: Get an access policy assignment
+    question: What role does a particular access policy assignment grant on my database?
+  - id: AccessPolicyAssignment_CreateUpdate
+    intent: Create or update an access policy assignment
+    question: How do I assign a role to a user on my Redis Enterprise database?
+  - id: AccessPolicyAssignment_Delete
+    intent: Delete an access policy assignment
+    question: How do I revoke a role from a user on my database?
+  phrasing_ops: 4
   slug: microsoft-azure-cache-for-redis-accesspolicyassignments-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Clusters API from Microsoft Azure Cache For Redis — 6 operation(s) for clusters.
   name: Microsoft Azure Cache For Redis Clusters API
+  phrasing_intents:
+  - id: RedisEnterprise_List
+    intent: List Redis Enterprise clusters in a subscription
+    question: Which Redis Enterprise clusters exist across my whole subscription?
+  - id: RedisEnterprise_ListByResourceGroup
+    intent: List Redis Enterprise clusters in a resource group
+    question: What Redis Enterprise clusters are in one resource group?
+  - id: RedisEnterprise_Get
+    intent: Get a Redis Enterprise cluster
+    question: How do I look up one Redis Enterprise cluster by name?
+  - id: RedisEnterprise_Create
+    intent: Create a Redis Enterprise cluster
+    question: How do I create a new Redis Enterprise cluster?
+  - id: RedisEnterprise_Update
+    intent: Update a Redis Enterprise cluster
+    question: Can I change the SKU of an existing Redis Enterprise cluster?
+  - id: RedisEnterprise_Delete
+    intent: Delete a Redis Enterprise cluster
+    question: How do I delete a Redis Enterprise cluster?
+  - id: RedisEnterprise_ListSkusForScaling
+    intent: List SKUs available for scaling a cluster
+    question: Which cluster sizes can I scale my Redis Enterprise cluster to?
+  - id: PrivateLinkResources_ListByCluster
+    intent: List private link resources for a cluster
+    question: Which private link resources need to be created for a Redis Enterprise cluster?
+  phrasing_ops: 9
   slug: microsoft-azure-cache-for-redis-clusters-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Databases API from Microsoft Azure Cache For Redis — 10 operation(s) for databases.
   name: Microsoft Azure Cache For Redis Databases API
+  phrasing_intents:
+  - id: Databases_ListByCluster
+    intent: List databases in a Redis Enterprise cluster
+    question: Which databases exist in my Redis Enterprise cluster?
+  - id: Databases_Get
+    intent: Get a Redis Enterprise database
+    question: What are the details of one database in my Redis Enterprise cluster?
+  - id: Databases_Create
+    intent: Create a Redis Enterprise database
+    question: How do I create a new database on a Redis Enterprise cluster?
+  - id: Databases_Update
+    intent: Update a Redis Enterprise database
+    question: Can I change the properties of an existing Redis Enterprise database?
+  - id: Databases_Delete
+    intent: Delete a Redis Enterprise database
+    question: How do I delete a database from a Redis Enterprise cluster?
+  - id: Databases_Export
+    intent: Export a Redis Enterprise database file
+    question: How do I export a database file from a Redis Enterprise cluster?
+  - id: Databases_Flush
+    intent: Flush all keys in a Redis Enterprise database
+    question: How do I clear every key from a Redis Enterprise database?
+  - id: Databases_ForceLinkToReplicationGroup
+    intent: Rejoin a Redis Enterprise database to a replication group
+    question: How do I forcibly rejoin a Redis Enterprise database to its replication group?
+  phrasing_ops: 13
   slug: microsoft-azure-cache-for-redis-databases-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Migrations API from Microsoft Azure Cache For Redis — 5 operation(s) for migrations.
   name: Microsoft Azure Cache For Redis Migrations API
+  phrasing_intents:
+  - id: Migrations_List
+    intent: List migration attempts on a cluster
+    question: Which migration attempts have run on my Redis Enterprise cluster?
+  - id: Migrations_Get
+    intent: Get a Redis Enterprise migration status
+    question: Has my Redis Enterprise data migration finished?
+  - id: Migrations_Start
+    intent: Start a new migration
+    question: How do I start a migration to a Redis Enterprise cluster?
+  - id: Migrations_Undo
+    intent: Cancel or rollback a migration
+    question: Can I cancel a migration that is in progress?
+  - id: Migrations_UnlinkMigratedEndpoint
+    intent: Unlink the migrated source endpoint
+    question: How do I remove the source endpoint from a migrated cluster?
+  - id: Migrations_Validate
+    intent: Validate a migration source
+    question: Can I check whether a source cache can be migrated before starting?
+  phrasing_ops: 6
   slug: microsoft-azure-cache-for-redis-migrations-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
@@ -831,7 +919,7 @@ plans:
 - name: Microsoft Azure Cache For Redis Plans Pricing
   plan_count: 0
   slug: microsoft-azure-cache-for-redis-plans-pricing
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 7
   name: Microsoft Azure Cache For Redis Rate Limits
@@ -856,7 +944,7 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 74.0
+  composite: 74.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -871,9 +959,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 68.03
+    base: 68.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.04
+    uncapped: 74.16
   coverage:
     artifact_dirs: 46
     catalog_earned: 77.8
@@ -881,12 +969,12 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 59.6
     contract_governance: 35.6
     contract_quality: 66.4
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 88.3
     operational_transparency: 90.5
   previous_composite: 74.0
@@ -897,7 +985,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 29
+      total: 14
     mcp: first-party
     skills: derived
   regulatory:
@@ -906,8 +994,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

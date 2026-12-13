@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
+  label: Freemium · Open access
+  onboarding: open
   pricing: freemium
-  public: false
+  public: true
   source:
   - plans
   - authentication
@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.9
-  scored_at: '2026-11-28'
+  score: 41.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -97,6 +99,11 @@ apis:
   slug: tradestarinsider-com-verify-api
 artifact_total: 22
 common:
+- group: other
+  href: https://artifacts.apis.io/tradestarinsider-com/capabilities/tradestarinsider-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/tradestarinsider-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/tradestarinsider-com/agentic-access/tradestarinsider-com-agentic-access.yml
   title: ''
@@ -242,12 +249,12 @@ overview: 'TradeStar Insider publishes 1 API contract, indexed on the [APIs.io](
   The TradeStar Insider catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  TradeStar Insider''s developer surface includes authentication, documentation, pricing, and 19 more developer resources.'
+  TradeStar Insider''s developer surface includes authentication, documentation, pricing, and 20 more developer resources.'
 plans:
 - name: TradeStar Insider Plans Pricing
   plan_count: 2
   slug: tradestarinsider-com-plans-pricing
-random_paper: 4
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -263,7 +270,7 @@ rules:
   slug: tradestarinsider-com-rules
 score:
   band: developing
-  composite: 42.6
+  composite: 42.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -272,21 +279,22 @@ score:
       mean: 20.6
       score: 23.1
       weight: 0.15
-    base: 42.26
+    base: 42.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.64
+    uncapped: 42.5
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 63.8
     catalog_earned_first_party: 8.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.1
   facets:
     access_clarity: 42.6
     contract_governance: 35.6
     contract_quality: 62.8
-    developer_ergonomics: 27.9
+    developer_ergonomics: 27.2
     discoverability: 63.3
     operational_transparency: 14.3
   needs_work:
@@ -295,6 +303,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 42.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -315,8 +324,9 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

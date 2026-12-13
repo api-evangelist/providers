@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-28'
+  score: 32.6
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: MikMak Aura provides real-time intelligence, fueled by AI, to connect marketing spend across channels to actual sales performance at retailers.
@@ -370,7 +372,7 @@ plans:
 - name: MikMak Plans Pricing
   plan_count: 0
   slug: mikmak-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 3
   name: MikMak Rate Limits
@@ -395,14 +397,14 @@ scopes:
   summary_line: 1 scope
 score:
   band: developing
-  composite: 53.8
+  composite: 51.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 2.73
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 33.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -410,9 +412,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.14
+    base: 49.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.77
+    uncapped: 51.75
   coverage:
     artifact_dirs: 40
     catalog_earned: 51.5
@@ -420,19 +422,19 @@ score:
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.0
   facets:
-    access_clarity: 57.4
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 53.9
-    developer_ergonomics: 51.8
+    contract_quality: 56.0
+    developer_ergonomics: 50.6
     discoverability: 68.3
     operational_transparency: 52.4
   previous_composite: 53.8
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 63.6
       derived: 0
       marker_coverage: 0.0
       total: 11
@@ -443,9 +445,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 33.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

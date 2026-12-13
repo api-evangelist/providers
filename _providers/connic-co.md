@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.8
-  scored_at: '2026-11-28'
+  score: 40.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Public REST API for Connic AI agent platform
@@ -211,6 +213,14 @@ common:
   title: ''
   type: Support
   url: https://connic.co/contact
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/connic-org/connic-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://connic.co/.well-known/agent-skills/index.json
 created: '2026-11-04'
 description: Connic is an AI agent platform that deploys, runs, and governs production agents written in YAML and Python. Based in Munich, it provides infrastructure for software teams to automate operational steps with AI agents, offering features like managed runtime, connectors, retrieval, models, and compliance tools. The platform includes a marketplace, documentation, pricing, and a blog, targeting enterprises seeking scalable AI agent solutions.
 finops:
@@ -257,12 +267,12 @@ overview: 'Connic publishes 1 API contract, indexed on the [APIs.io](https://api
   The Connic catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Connic''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 26 more developer resources.'
+  Connic''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 28 more developer resources.'
 plans:
 - name: Connic Plans Pricing
   plan_count: 4
   slug: connic-co-plans-pricing
-random_paper: 5
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -278,7 +288,7 @@ rules:
   slug: connic-co-rules
 score:
   band: strong
-  composite: 55.7
+  composite: 55.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -293,9 +303,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 53.37
+    base: 53.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.74
+    uncapped: 55.92
   coverage:
     artifact_dirs: 27
     catalog_earned: 77.8
@@ -303,12 +313,12 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.2
   facets:
     access_clarity: 57.4
     contract_governance: 35.6
     contract_quality: 49.4
-    developer_ergonomics: 61.2
+    developer_ergonomics: 62.1
     discoverability: 83.9
     operational_transparency: 35.7
   jurisdiction:
@@ -325,7 +335,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.5
+  previous_composite: 55.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -340,8 +350,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

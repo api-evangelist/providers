@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.7
-  scored_at: '2026-11-28'
+  score: 55.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -57,54 +59,185 @@ apis:
   baseurl_source: declared
   description: The analytics API from Paragraph — 2 operation(s) for analytics.
   name: Paragraph Analytics API
+  phrasing_intents:
+  - id: analyticsQuery
+    intent: Run a SQL query against analytics
+    question: How do I count my posts by month with a custom analytics query?
+  - id: analyticsSchema
+    intent: Describe the analytics schema
+    question: Which tables and columns does the analytics schema expose?
+  phrasing_ops: 2
   slug: paragraph-analytics-api
 - baseURL: https://public.api.paragraph.com/api
   baseurl_source: declared
   description: The auth API from Paragraph — 2 operation(s) for auth.
   name: Paragraph Auth API
+  phrasing_intents:
+  - id: createAuthSession
+    intent: Start an API auth session
+    question: How do I get an API key for my CLI by approving a session in the browser?
+  - id: getAuthSession
+    intent: Get the API key from an auth session
+    question: How do I get the API key once my browser session is approved?
+  - id: deleteAuthSession
+    intent: Deny a pending API auth session
+    question: Can I cancel an API auth session before it is approved?
+  phrasing_ops: 3
   slug: paragraph-auth-api
 - baseURL: https://public.api.paragraph.com/api
   baseurl_source: declared
   conformant_ops: 1
   description: Operations related to tokenized content
   name: Paragraph Coins API
+  phrasing_intents:
+  - id: getCoin
+    intent: Get a tokenized post by ID
+    question: How do I look up a coined post by its internal ID?
+  - id: getCoinByContract
+    intent: Get a tokenized post by contract address
+    question: Can I look up a coined post using its contract address?
+  - id: getCoinHoldersById
+    intent: List holders of a coined post by ID
+    question: Who owns a tokenized post by its internal ID?
+  - id: getCoinHoldersByContract
+    intent: List holders of a coined post by contract address
+    question: Which wallets hold a tokenized post by its contract address?
+  - id: getBuyArgsById
+    intent: Get buy arguments for a coined post by ID
+    question: What does a wallet need to buy a tokenized post by its internal ID?
+  - id: getBuyArgsByContract
+    intent: Get buy arguments for a coin
+    question: What does a wallet need to buy a token by its contract?
+  - id: getSellArgsById
+    intent: Get sell arguments for a coin
+    question: How do I sell a coin I hold using its ID?
+  - id: getSellArgsByContract
+    intent: Get the args to sell a coin by contract address
+    question: What do I need to sell a coin from my wallet when I only know its contract address?
+  phrasing_ops: 11
   slug: paragraph-coins-api
 - baseURL: https://public.api.paragraph.com/api
   baseurl_source: declared
   description: The discover API from Paragraph — 3 operation(s) for discover.
   name: Paragraph Discover API
+  phrasing_intents:
+  - id: searchPosts
+    intent: Search posts across publications
+    question: How do I find posts about a given topic across all Paragraph publications?
+  - id: searchBlogs
+    intent: Search publications
+    question: How do I find a publication by its name or slug?
+  - id: searchCoins
+    intent: Search writer coins
+    question: How do I find a writer coin by its ticker or contract address?
+  phrasing_ops: 3
   slug: paragraph-discover-api
 - baseURL: https://public.api.paragraph.com/api
   baseurl_source: declared
   description: The emails API from Paragraph — 1 operation(s) for emails.
   name: Paragraph Emails API
+  phrasing_intents:
+  - id: sendCustomEmail
+    intent: Send a custom email to a list
+    question: How do I email a list of subscribers from my publication?
+  phrasing_ops: 1
   slug: paragraph-emails-api
 - baseURL: https://public.api.paragraph.com/api
   baseurl_source: declared
   description: The me API from Paragraph — 1 operation(s) for me.
   name: Paragraph Me API
+  phrasing_intents:
+  - id: getMe
+    intent: Get my authenticated publication
+    question: Which Paragraph publication does my API key belong to?
+  phrasing_ops: 1
   slug: paragraph-me-api
 - baseURL: https://public.api.paragraph.com/api
   baseurl_source: declared
   conformant_ops: 2
   description: Operations related to posts and content
   name: Paragraph Posts API
+  phrasing_intents:
+  - id: getPostsFeed
+    intent: Get the curated posts feed
+    question: How do I get the latest posts from Paragraph's curated feed?
+  - id: getPostsByTag
+    intent: List posts tagged with a keyword
+    question: How do I find all posts tagged with a specific keyword?
+  - id: getPosts
+    intent: List published posts in a publication
+    question: How do I list only the published posts from one publication?
+  - id: getPostById
+    intent: Get a single post by ID
+    question: How do I fetch the full details of one post?
+  - id: updatePost
+    intent: Update a post by its ID
+    question: How do I edit the content of a post I already published?
+  - id: deletePost
+    intent: Delete a post by its ID
+    question: How do I permanently delete a post from my publication?
+  - id: getPostByPublicationIdAndPostSlug
+    intent: Get a post by publication ID and slug
+    question: How do I fetch a post using its slug and the publication's ID?
+  - id: getPostByPublicationSlugAndPostSlug
+    intent: Get a post by its publication and post slugs
+    question: How do I load a post when I know both its publication slug and post slug?
+  phrasing_ops: 13
   slug: paragraph-posts-api
 - baseURL: https://public.api.paragraph.com/api
   baseurl_source: declared
   conformant_ops: 1
   description: Operations related to publications
   name: Paragraph Publications API
+  phrasing_intents:
+  - id: getPublicationById
+    intent: Get a publication by ID
+    question: How do I fetch a publication's details from its ID?
+  - id: updatePublication
+    intent: Update a publication's settings
+    question: How do I change my publication's theme color or fonts?
+  - id: getPublicationBySlug
+    intent: Get a publication by slug
+    question: How do I find a publication from its URL slug?
+  - id: getPublicationByDomain
+    intent: Get a publication by custom domain
+    question: How do I find a publication from its custom domain?
+  - id: getSubscriberCount
+    intent: Get a publication's subscriber count
+    question: How many subscribers does my publication have?
+  phrasing_ops: 5
   slug: paragraph-publications-api
 - baseURL: https://public.api.paragraph.com/api
   baseurl_source: declared
   description: Operations related to subscriber management (requires API key)
   name: Paragraph Subscribers API
+  phrasing_intents:
+  - id: importSubscribers
+    intent: Import subscribers from a CSV file
+    question: How do I bulk add subscribers to my publication from a CSV?
+  - id: addSubscriber
+    intent: Add a subscriber
+    question: How do I add a new subscriber to my publication?
+  - id: removeSubscriber
+    intent: Remove a subscriber
+    question: How do I remove a subscriber from my publication?
+  - id: listSubscribers
+    intent: List subscribers
+    question: Who are my active subscribers?
+  phrasing_ops: 4
   slug: paragraph-subscribers-api
 - baseURL: https://public.api.paragraph.com/api
   baseurl_source: declared
   description: Operations related to users and authors
   name: Paragraph Users API
+  phrasing_intents:
+  - id: getUser
+    intent: Get a user by ID
+    question: How do I look up a Paragraph user's profile by their user ID?
+  - id: getUserByWallet
+    intent: Get a user by wallet address
+    question: How do I find a Paragraph user's profile from their Ethereum wallet address?
+  phrasing_ops: 2
   slug: paragraph-users-api
 artifact_total: 32
 collections:
@@ -332,6 +465,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/paragraph-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/paragraph-xyz/skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/paragraph-xyz/publish-cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://paragraph.com/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: Paragraph is a web3-native publishing and newsletter platform where writers get a website, a newsletter, an owned subscriber list, and an AI agent that drafts, distributes, and maintains their publication. It supports custom domains, Substack import, subscriber management, and onchain monetization through writer coins and post coins. Paragraph ships a full public REST API (public.api.paragraph.com), an official TypeScript SDK, a CLI, a hosted Model Context Protocol server, and published Agent Skills so developers and AI agents can manage posts, publications, subscribers, and coins programmatically. Backed by Union Square Ventures.
 finops:
@@ -358,7 +503,7 @@ overview: 'Paragraph publishes 1 API contract, indexed on the [APIs.io](https://
   The Paragraph catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Paragraph''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 34 more developer resources.'
+  Paragraph''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 37 more developer resources.'
 plans:
 - name: Paragraph Plans Pricing
   plan_count: 4
@@ -366,7 +511,7 @@ plans:
 - name: Paragraph Price Estimates
   plan_count: 0
   slug: paragraph-price-estimates
-random_paper: 14
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: Paragraph Rate Limits
@@ -391,7 +536,7 @@ scopes:
   summary_line: 2 scopes
 score:
   band: strong
-  composite: 62.2
+  composite: 60.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -406,22 +551,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.93
+    base: 58.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.22
+    uncapped: 60.18
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.0
   facets:
-    access_clarity: 83.0
+    access_clarity: 72.3
     contract_governance: 31.8
     contract_quality: 59.3
-    developer_ergonomics: 78.6
+    developer_ergonomics: 79.1
     discoverability: 75.0
     operational_transparency: 19.0
   previous_composite: 62.2
@@ -441,8 +586,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

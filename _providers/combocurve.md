@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -41,8 +43,15 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.8
-  scored_at: '2026-11-28'
+  score: 47.0
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 155
+  human_in_the_loop: 0
+  name: ComboCurve Agentic Access
+  operation_count: 328
+  slug: combocurve-agentic-access
+  summary_line: 328 operations · 155 acting
 api_count: 1
 apis:
 - baseURL: https://api.combocurve.com
@@ -295,7 +304,7 @@ apis:
   description: The Wells API from ComboCurve — 2 operation(s) for wells.
   name: ComboCurve Wells API
   slug: combocurve-wells-api
-artifact_total: 73
+artifact_total: 226
 collections:
 - collection_type: open
   name: ComboCurve REST v1 custom-columns API
@@ -352,11 +361,46 @@ collections:
   name: ComboCurve REST v1 custom-columns v2 exports API
   slug: open-combocurve-v2-exports-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/combocurve/agentic-access/combocurve-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/combocurve-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/combocurve/rules/combocurve-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/combocurve-rules.yml
+- group: design
+  href: https://artifacts.apis.io/combocurve/json-ld/combocurve-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/combocurve-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/combocurve/vocabulary/combocurve-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/combocurve-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/combocurve/hosts/combocurve-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/combocurve-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/combocurve/vendors/combocurve-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/combocurve-vendors.yml
 - group: other
   href: https://artifacts.apis.io/combocurve/overlays/combocurve-openapi-overlay.yaml
   title: ''
   type: Overlay
   url: overlays/combocurve-openapi-overlay.yaml
+- group: docs
+  href: https://artifacts.apis.io/combocurve/openapi/combocurve-openapi.yaml
+  title: ''
+  type: OpenAPISpec
+  url: openapi/combocurve-openapi.yaml
 - group: company
   title: ''
   type: Website
@@ -439,11 +483,6 @@ common:
   title: ''
   type: Conformance
   url: conformance/combocurve-conformance.yml
-- group: build
-  href: https://artifacts.apis.io/combocurve/packages/combocurve-packages.yml
-  title: ''
-  type: Packages
-  url: packages/combocurve-packages.yml
 - group: agent
   href: https://artifacts.apis.io/combocurve/mcp/combocurve-mcp.yml
   title: ''
@@ -492,6 +531,462 @@ common:
 created: '2026-07-17'
 description: ComboCurve is an oil & gas well forecasting, type-curve, reserves and economics platform used by petroleum engineers, operators, private equity firms, investment banks, and mineral/royalty companies for acquisition-and-divestiture (A&D), upstream asset management, and reserves analysis. Its public REST API at https://api.combocurve.com exposes well headers, daily and monthly production data, directional surveys, forecasts, forecast configurations, econ-models (capex, expenses, differentials, escalations, depreciation, ownership reversions), economics runs, and asynchronous export jobs. Backed by Bessemer Venture Partners.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/combocurve.png
+json_schemas:
+- name: ActualForecastInputList
+  property_count: 0
+  slug: combocurve-actual-forecast-input-list
+- name: ActualForecastMultiStatusResponse
+  property_count: 4
+  slug: combocurve-actual-forecast-multi-status-response
+- name: ActualForecastResponseList
+  property_count: 0
+  slug: combocurve-actual-forecast-response-list
+- name: ActualForecastResponse
+  property_count: 11
+  slug: combocurve-actual-forecast-response
+- name: AriesForecastList
+  property_count: 0
+  slug: combocurve-aries-forecast-list
+- name: CapexInputList
+  property_count: 0
+  slug: combocurve-capex-input-list
+- name: CapexList
+  property_count: 0
+  slug: combocurve-capex-list
+- name: CapexMultiStatusResponse
+  property_count: 4
+  slug: combocurve-capex-multi-status-response
+- name: Capex
+  property_count: 14
+  slug: combocurve-capex
+- name: CompanyDateSettingsInputList
+  property_count: 0
+  slug: combocurve-company-date-settings-input-list
+- name: CompanyDateSettingsList
+  property_count: 0
+  slug: combocurve-company-date-settings-list
+- name: CompanyDateSettings
+  property_count: 13
+  slug: combocurve-company-date-settings
+- name: CompanyEconModelList
+  property_count: 0
+  slug: combocurve-company-econ-model-list
+- name: CompanyEconModel
+  property_count: 11
+  slug: combocurve-company-econ-model
+- name: CompanyWellInputList
+  property_count: 0
+  slug: combocurve-company-well-input-list
+- name: CompanyWellMultiStatusResponse
+  property_count: 4
+  slug: combocurve-company-well-multi-status-response
+- name: CustomColumns
+  property_count: 60
+  slug: combocurve-custom-columns
+- name: DailyProductionInputList
+  property_count: 0
+  slug: combocurve-daily-production-input-list
+- name: DailyProductionList
+  property_count: 0
+  slug: combocurve-daily-production-list
+- name: DailyProductionPatchInputList
+  property_count: 0
+  slug: combocurve-daily-production-patch-input-list
+- name: DateSettingsInputList
+  property_count: 0
+  slug: combocurve-date-settings-input-list
+- name: DateSettingsList
+  property_count: 0
+  slug: combocurve-date-settings-list
+- name: DateSettings
+  property_count: 13
+  slug: combocurve-date-settings
+- name: DepreciationInputList
+  property_count: 0
+  slug: combocurve-depreciation-input-list
+- name: DepreciationList
+  property_count: 0
+  slug: combocurve-depreciation-list
+- name: DepreciationMultiStatusResponse
+  property_count: 4
+  slug: combocurve-depreciation-multi-status-response
+- name: Depreciation
+  property_count: 12
+  slug: combocurve-depreciation
+- name: DifferentialsInputList
+  property_count: 0
+  slug: combocurve-differentials-input-list
+- name: DifferentialsList
+  property_count: 0
+  slug: combocurve-differentials-list
+- name: DifferentialsMultiStatusResponse
+  property_count: 4
+  slug: combocurve-differentials-multi-status-response
+- name: Differentials
+  property_count: 12
+  slug: combocurve-differentials
+- name: DirectionalSurveyCreatedResponse
+  property_count: 4
+  slug: combocurve-directional-survey-created-response
+- name: DirectionalSurveyInsertRequest
+  property_count: 12
+  slug: combocurve-directional-survey-insert-request
+- name: DirectionalSurveyResponseList
+  property_count: 0
+  slug: combocurve-directional-survey-response-list
+- name: DirectionalSurveyResponse
+  property_count: 13
+  slug: combocurve-directional-survey-response
+- name: DirectionalSurveyUpdateRequest
+  property_count: 5
+  slug: combocurve-directional-survey-update-request
+- name: EconModelAssignmentUpsertMultiStatusResponse
+  property_count: 4
+  slug: combocurve-econ-model-assignment-upsert-multi-status-response
+- name: EconModelAssignmentUpsertPayloadList
+  property_count: 0
+  slug: combocurve-econ-model-assignment-upsert-payload-list
+- name: EconModelList
+  property_count: 0
+  slug: combocurve-econ-model-list
+- name: EconModel
+  property_count: 12
+  slug: combocurve-econ-model
+- name: EconModelsAssignmentsReadOKResponseList
+  property_count: 0
+  slug: combocurve-econ-models-assignments-read-okresponse-list
+- name: EconRunList
+  property_count: 0
+  slug: combocurve-econ-run-list
+- name: EconRunResult
+  property_count: 1
+  slug: combocurve-econ-run-result
+- name: EconRun
+  property_count: 7
+  slug: combocurve-econ-run
+- name: EmissionsEconModelList
+  property_count: 0
+  slug: combocurve-emissions-econ-model-list
+- name: EmissionsEconModel
+  property_count: 12
+  slug: combocurve-emissions-econ-model
+- name: EmissionsInputList
+  property_count: 0
+  slug: combocurve-emissions-input-list
+- name: EmissionsMultiStatusResponse
+  property_count: 4
+  slug: combocurve-emissions-multi-status-response
+- name: EscalationsInputList
+  property_count: 0
+  slug: combocurve-escalations-input-list
+- name: EscalationsList
+  property_count: 0
+  slug: combocurve-escalations-list
+- name: EscalationsMultiStatusResponse
+  property_count: 4
+  slug: combocurve-escalations-multi-status-response
+- name: Escalations
+  property_count: 12
+  slug: combocurve-escalations
+- name: ExpensesInputList
+  property_count: 0
+  slug: combocurve-expenses-input-list
+- name: ExpensesList
+  property_count: 0
+  slug: combocurve-expenses-list
+- name: ExpensesMultiStatusResponse
+  property_count: 4
+  slug: combocurve-expenses-multi-status-response
+- name: Expenses
+  property_count: 15
+  slug: combocurve-expenses
+- name: ExportRequest
+  property_count: 2
+  slug: combocurve-export-request
+- name: ExportResponse
+  property_count: 3
+  slug: combocurve-export-response
+- name: FluidModelInputList
+  property_count: 0
+  slug: combocurve-fluid-model-input-list
+- name: FluidModelList
+  property_count: 0
+  slug: combocurve-fluid-model-list
+- name: FluidModelMultiStatusResponse
+  property_count: 4
+  slug: combocurve-fluid-model-multi-status-response
+- name: FluidModel
+  property_count: 12
+  slug: combocurve-fluid-model
+- name: ForecastList
+  property_count: 0
+  slug: combocurve-forecast-list
+- name: ForecastOutputList
+  property_count: 0
+  slug: combocurve-forecast-output-list
+- name: ForecastOutput
+  property_count: 24
+  slug: combocurve-forecast-output
+- name: ForecastParameterMultiStatusResponse
+  property_count: 4
+  slug: combocurve-forecast-parameter-multi-status-response
+- name: ForecastParametersSuccessResponse
+  property_count: 3
+  slug: combocurve-forecast-parameters-success-response
+- name: ForecastParametersV2InputList
+  property_count: 0
+  slug: combocurve-forecast-parameters-v2-input-list
+- name: ForecastPatchInput
+  property_count: 1
+  slug: combocurve-forecast-patch-input
+- name: Forecast
+  property_count: 8
+  slug: combocurve-forecast
+- name: ForecastSegmentInputList
+  property_count: 0
+  slug: combocurve-forecast-segment-input-list
+- name: ForecastVolumesList
+  property_count: 0
+  slug: combocurve-forecast-volumes-list
+- name: ForecastsMultiStatusResponse
+  property_count: 4
+  slug: combocurve-forecasts-multi-status-response
+- name: GeneralOptionsInputList
+  property_count: 0
+  slug: combocurve-general-options-input-list
+- name: GeneralOptionsList
+  property_count: 0
+  slug: combocurve-general-options-list
+- name: GeneralOptionsMultiStatusResponse
+  property_count: 4
+  slug: combocurve-general-options-multi-status-response
+- name: GeneralOptions
+  property_count: 16
+  slug: combocurve-general-options
+- name: MonthlyExportJob
+  property_count: 1
+  slug: combocurve-monthly-export-job
+- name: MonthlyExport
+  property_count: 2
+  slug: combocurve-monthly-export
+- name: MonthlyProductionInputList
+  property_count: 0
+  slug: combocurve-monthly-production-input-list
+- name: MonthlyProductionList
+  property_count: 0
+  slug: combocurve-monthly-production-list
+- name: MonthlyProductionPatchInputList
+  property_count: 0
+  slug: combocurve-monthly-production-patch-input-list
+- name: OneLinerList
+  property_count: 0
+  slug: combocurve-one-liner-list
+- name: OneLiner
+  property_count: 8
+  slug: combocurve-one-liner
+- name: OwnershipQualifierInputList
+  property_count: 0
+  slug: combocurve-ownership-qualifier-input-list
+- name: OwnershipQualifierList
+  property_count: 0
+  slug: combocurve-ownership-qualifier-list
+- name: OwnershipQualifierMultiStatusResponse
+  property_count: 4
+  slug: combocurve-ownership-qualifier-multi-status-response
+- name: OwnershipQualifier
+  property_count: 8
+  slug: combocurve-ownership-qualifier
+- name: OwnershipReversionInputList
+  property_count: 0
+  slug: combocurve-ownership-reversion-input-list
+- name: OwnershipReversionList
+  property_count: 0
+  slug: combocurve-ownership-reversion-list
+- name: OwnershipReversionMultiStatusResponse
+  property_count: 4
+  slug: combocurve-ownership-reversion-multi-status-response
+- name: OwnershipReversion
+  property_count: 12
+  slug: combocurve-ownership-reversion
+- name: PricingInputList
+  property_count: 0
+  slug: combocurve-pricing-input-list
+- name: PricingList
+  property_count: 0
+  slug: combocurve-pricing-list
+- name: PricingMultiStatusResponse
+  property_count: 4
+  slug: combocurve-pricing-multi-status-response
+- name: Pricing
+  property_count: 12
+  slug: combocurve-pricing
+- name: ProductionMultiStatusResponse
+  property_count: 4
+  slug: combocurve-production-multi-status-response
+- name: ProductionTaxesInputList
+  property_count: 0
+  slug: combocurve-production-taxes-input-list
+- name: ProductionTaxesList
+  property_count: 0
+  slug: combocurve-production-taxes-list
+- name: ProductionTaxesMultiStatusResponse
+  property_count: 4
+  slug: combocurve-production-taxes-multi-status-response
+- name: ProductionTaxes
+  property_count: 13
+  slug: combocurve-production-taxes
+- name: ProjectCustomHeaderList
+  property_count: 0
+  slug: combocurve-project-custom-header-list
+- name: ProjectInputList
+  property_count: 0
+  slug: combocurve-project-input-list
+- name: ProjectList
+  property_count: 0
+  slug: combocurve-project-list
+- name: ProjectMultiStatusResponse
+  property_count: 4
+  slug: combocurve-project-multi-status-response
+- name: Project
+  property_count: 4
+  slug: combocurve-project
+- name: ProjectWellList
+  property_count: 0
+  slug: combocurve-project-well-list
+- name: ProjectWell
+  property_count: 374
+  slug: combocurve-project-well
+- name: QualifierUpsertPayloadList
+  property_count: 0
+  slug: combocurve-qualifier-upsert-payload-list
+- name: QualifiersReadOKResponse
+  property_count: 12
+  slug: combocurve-qualifiers-read-okresponse
+- name: QualifiersUpsertMultiStatusResponse
+  property_count: 4
+  slug: combocurve-qualifiers-upsert-multi-status-response
+- name: ReservesCategoryInputList
+  property_count: 0
+  slug: combocurve-reserves-category-input-list
+- name: ReservesCategoryList
+  property_count: 0
+  slug: combocurve-reserves-category-list
+- name: ReservesCategoryMultiStatusResponse
+  property_count: 4
+  slug: combocurve-reserves-category-multi-status-response
+- name: ReservesCategory
+  property_count: 12
+  slug: combocurve-reserves-category
+- name: RiskingsInputList
+  property_count: 0
+  slug: combocurve-riskings-input-list
+- name: RiskingsList
+  property_count: 0
+  slug: combocurve-riskings-list
+- name: RiskingsMultiStatusResponse
+  property_count: 4
+  slug: combocurve-riskings-multi-status-response
+- name: Riskings
+  property_count: 13
+  slug: combocurve-riskings
+- name: SavedCombosPayloadList
+  property_count: 0
+  slug: combocurve-saved-combos-payload-list
+- name: ScenarioCombosReadOKResponseList
+  property_count: 0
+  slug: combocurve-scenario-combos-read-okresponse-list
+- name: ScenarioCombosUpsertMultiStatusResponse
+  property_count: 4
+  slug: combocurve-scenario-combos-upsert-multi-status-response
+- name: ScenarioInputList
+  property_count: 0
+  slug: combocurve-scenario-input-list
+- name: ScenarioList
+  property_count: 0
+  slug: combocurve-scenario-list
+- name: ScenarioMultiStatusResponse
+  property_count: 4
+  slug: combocurve-scenario-multi-status-response
+- name: Scenario
+  property_count: 4
+  slug: combocurve-scenario
+- name: ScenarioWellsReadOKResponse
+  property_count: 1
+  slug: combocurve-scenario-wells-read-okresponse
+- name: ScenarioWellsUpsertMultiStatusResponse
+  property_count: 4
+  slug: combocurve-scenario-wells-upsert-multi-status-response
+- name: ScenarioWellsUpsertStringList
+  property_count: 0
+  slug: combocurve-scenario-wells-upsert-string-list
+- name: StreamPropertiesInputList
+  property_count: 0
+  slug: combocurve-stream-properties-input-list
+- name: StreamPropertiesList
+  property_count: 0
+  slug: combocurve-stream-properties-list
+- name: StreamPropertiesMultiStatusResponse
+  property_count: 4
+  slug: combocurve-stream-properties-multi-status-response
+- name: StreamProperties
+  property_count: 15
+  slug: combocurve-stream-properties
+- name: TagList
+  property_count: 0
+  slug: combocurve-tag-list
+- name: TypeCurveList
+  property_count: 0
+  slug: combocurve-type-curve-list
+- name: TypeCurve
+  property_count: 6
+  slug: combocurve-type-curve
+- name: TypeCurveVolumeList
+  property_count: 0
+  slug: combocurve-type-curve-volume-list
+- name: TypeCurveWellRepList
+  property_count: 0
+  slug: combocurve-type-curve-well-rep-list
+- name: UserResourceRolesList
+  property_count: 0
+  slug: combocurve-user-resource-roles-list
+- name: WellCommentList
+  property_count: 0
+  slug: combocurve-well-comment-list
+- name: WellIdInput
+  property_count: 1
+  slug: combocurve-well-id-input
+- name: WellIdentifierMultiStatusResponse
+  property_count: 4
+  slug: combocurve-well-identifier-multi-status-response
+- name: WellIdentifierPatchInputList
+  property_count: 0
+  slug: combocurve-well-identifier-patch-input-list
+- name: WellInputList
+  property_count: 0
+  slug: combocurve-well-input-list
+- name: WellInput
+  property_count: 237
+  slug: combocurve-well-input
+- name: WellList
+  property_count: 0
+  slug: combocurve-well-list
+- name: WellMultiStatusResponse
+  property_count: 4
+  slug: combocurve-well-multi-status-response
+- name: WellPatchInputList
+  property_count: 0
+  slug: combocurve-well-patch-input-list
+- name: WellPatchInput
+  property_count: 237
+  slug: combocurve-well-patch-input
+- name: Well
+  property_count: 324
+  slug: combocurve-well
+jsonld:
+- class_count: 120
+  name: Combocurve Context
+  property_count: 1721
+  slug: combocurve-context
 layout: provider
 modified: '2026-07-18'
 name: ComboCurve
@@ -500,34 +995,39 @@ network: true
 overview: 'ComboCurve publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 50 APIs, including Actual Forecast API, Aries Forecast API, Capex API, and 47 more. Tagged areas include Company, Vertical Software, Oil and Gas, Energy, and Forecasting.
 
 
-  The ComboCurve catalog on APIs.io includes 1 Spectral governance ruleset.
+  The ComboCurve catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ComboCurve''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 24 more developer resources.'
-random_paper: 11
+  ComboCurve''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 30 more developer resources.'
+random_paper: 13
 rules:
 - authorship: generated
-  effective_rule_count: 95
+  effective_rule_count: 90
   extends:
   - spectral:oas
   name: ComboCurve API Rules
-  rule_count: 54
+  rule_count: 49
   severity_counts:
-    error: 42
+    error: 37
     hint: 0
-    info: 3
-    warn: 9
+    info: 2
+    warn: 10
   slug: combocurve-rules
+scopes:
+- name: ComboCurve Scopes
+  scope_count: 0
+  slug: combocurve-scopes
+  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 49.5
+  band: strong
+  composite: 55.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.36
+      contribution: 2.45
       facet: regulatory
       mean: 13.2
-      score: 15.6
+      score: 29.5
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -535,32 +1035,33 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 46.47
+    base: 50.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.46
+    uncapped: 55.82
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 41.5
+    artifact_dirs: 40
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.3
   facets:
     access_clarity: 40.4
-    contract_governance: 18.2
-    contract_quality: 60.9
-    developer_ergonomics: 63.7
+    contract_governance: 22.0
+    contract_quality: 77.4
+    developer_ergonomics: 62.2
     discoverability: 73.2
     operational_transparency: 7.1
   previous_composite: 49.5
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 72.5
-      total: 69
+      marker_coverage: 100.0
+      total: 50
     mcp: derived
     skills: derived
   regulatory:
@@ -568,10 +1069,10 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 15.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 29.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 33.3
@@ -587,9 +1088,9 @@ security:
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2
 skills:
-- name: Forecast wells and export economics
+- name: forecast-wells-and-export-economics
   slug: combocurve-forecast-and-export-economics
-- name: Import wells and production data
+- name: import-wells-and-production-data
   slug: combocurve-import-wells-and-production
 slug: combocurve
 tags:

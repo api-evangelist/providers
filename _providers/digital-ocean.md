@@ -1,50 +1,62 @@
 ---
 access_model:
-  confidence: medium
-  label: Freemium
-  onboarding: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
   - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: verified
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: verified
     markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
-    pagination_ratio: na
+    oss_agent_tooling: na
+    pagination_ratio: partial
     protected_resource_metadata: verified
-    rate_limit_signal: documented
-    reversibility_documented: documented
+    rate_limit_signal: verified
+    reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.1
-  scored_at: '2026-11-28'
-api_count: 2
+  score: 65.1
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 896
+  human_in_the_loop: 2
+  name: Digital Ocean Agentic Access
+  operation_count: 1827
+  slug: digital-ocean-agentic-access
+  summary_line: 1827 operations · 896 acting · 2 human-in-the-loop
+api_count: 5
 apis:
 - baseURL: https://api.digitalocean.com/v2
   baseurl_source: declared
@@ -1462,6 +1474,365 @@ apis:
   slug: digital-ocean-vpc-nat-gateways-api
 - baseURL: https://api.digitalocean.com
   baseurl_source: declared
+  conformant_ops: 0
+  description: 1-Click applications are pre-built Droplet images or Kubernetes apps with software, features, and configuration details already set up for you. They can be found in the [DigitalOcean Marketplace](http
+  name: Digital Ocean 1-Click Applications API
+  phrasing_intents:
+  - id: oneClicks_list
+    intent: List 1-Click applications
+    question: Which 1-Click applications can I install on a new Droplet?
+  - id: oneClicks_install_kubernetes
+    intent: Install 1-Click apps on a Kubernetes cluster
+    question: How do I install a WordPress 1-Click app on my Kubernetes cluster?
+  phrasing_ops: 2
+  slug: digital-ocean-1-click-applications-api
+- baseURL: https://api.digitalocean.com
+  baseurl_source: declared
+  description: 'The Action Gateway data plane finds and runs tools in a session. These endpoints are the REST forms of the session''s MCP meta tools: - `POST /tools/search` is `action_search`. - `POST /tools/invoke` i'
+  name: Digital Ocean Action Gateway Data Plane API
+  slug: digital-ocean-action-gateway-data-plane-api
+- baseURL: https://api.digitalocean.com
+  baseurl_source: declared
+  description: DigitalOcean Agent Platform allows you to create multi-agent workflows to power your AI applications. This allows developers to integrate agents into your AI applications. **Note:** The Agent Inferenc
+  name: Digital Ocean Agent Inference API
+  slug: digital-ocean-agent-inference-api
+- baseURL: https://api.digitalocean.com
+  baseurl_source: declared
+  description: The API lets you build GPU-powered AI agents with pre-built or custom foundation models, function and agent routes, and RAG pipelines with knowledge bases.
+  name: Digital Ocean Agent Platform API
+  slug: digital-ocean-agent-platform-api-api
+- baseURL: https://api.digitalocean.com
+  baseurl_source: declared
+  description: Batch Inference is an asynchronous processing capability designed to help you scale high-volume AI projects more efficiently. Ideal for heavy-duty workloads like large-scale data classification, evalu
+  name: Digital Ocean Batch Inference API
+  slug: digital-ocean-batch-inference-api
+- baseURL: https://api.digitalocean.com
+  baseurl_source: declared
+  description: Block storage actions are commands that can be given to a DigitalOcean Block Storage Volume. An example would be detaching or attaching a volume from a Droplet. These requests are made on the `/v2/vol
+  name: Digital Ocean Block Storage Actions API
+  phrasing_intents:
+  - id: volumeActions_post
+    intent: Attach a block storage volume by name
+    question: Can I attach a block storage volume to a Droplet when I only know the volume's name?
+  - id: volumeActions_list
+    intent: List actions on a volume
+    question: What actions have been run on a block storage volume?
+  - id: volumeActions_post_byId
+    intent: Attach a block storage volume by ID
+    question: How do I attach a block storage volume to a Droplet using the volume's ID?
+  - id: volumeActions_get
+    intent: Check a volume action
+    question: Has a volume attachment action finished?
+  phrasing_ops: 4
+  slug: digital-ocean-block-storage-actions-api
+- baseURL: https://api.digitalocean.com
+  baseurl_source: declared
+  description: Content hosted in DigitalOcean's object storage solution, [Spaces](https://docs.digitalocean.com/products/spaces/), can optionally be served by our globally distributed Content Delivery Network (CDN).
+  name: Digital Ocean CDN Endpoints API
+  phrasing_intents:
+  - id: cdn_list_endpoints
+    intent: List CDN endpoints
+    question: Which CDN endpoints do I have?
+  - id: cdn_create_endpoint
+    intent: Create a CDN endpoint
+    question: How do I serve a Space's content through the CDN?
+  - id: cdn_get_endpoint
+    intent: Get a CDN endpoint
+    question: What origin and TTL does a CDN endpoint use?
+  - id: cdn_update_endpoints
+    intent: Update a CDN endpoint
+    question: How do I change the TTL of an existing CDN endpoint?
+  - id: cdn_delete_endpoint
+    intent: Delete a CDN endpoint
+    question: How do I remove a CDN endpoint I no longer use?
+  - id: cdn_purge_cache
+    intent: Purge cached files from a CDN endpoint
+    question: How do I clear stale files from a CDN endpoint's cache?
+  phrasing_ops: 6
+  slug: digital-ocean-cdn-endpoints-api
+- baseURL: https://api.digitalocean.com
+  baseurl_source: declared
+  description: DigitalOcean now supports up to nine additional registries (for a total maximum of 10) per team if your container registry uses the Professional subscription plan. The storage is shared among the regi
+  name: Digital Ocean Container Registries API
+  slug: digital-ocean-container-registries-api
+- baseURL: https://api.digitalocean.com
+  baseurl_source: declared
+  description: DigitalOcean offers the ability for you to create a [private container registry](https://docs.digitalocean.com/products/container-registry/) to store your Docker images for use with your Kubernetes cl
+  name: Digital Ocean Container Registry API
+  phrasing_intents:
+  - id: registry_get
+    intent: Get Container Registry information
+    question: What subscription tier and region is my container registry on?
+  - id: registry_create
+    intent: Create a container registry
+    question: How do I create a container registry to store my Docker images?
+  - id: registry_delete
+    intent: Delete my container registry
+    question: How do I delete my container registry and all its images?
+  - id: registry_get_subscription
+    intent: Get Container Registry subscription details
+    question: What subscription tier is my registry on?
+  - id: registry_update_subscription
+    intent: Switch my registry's subscription tier
+    question: How do I upgrade my registry to a higher storage tier?
+  - id: registry_get_dockerCredentials
+    intent: Get Docker credentials for my registry
+    question: How do I authenticate Docker to push images to my registry?
+  - id: registry_validate_name
+    intent: Check if a registry name is available
+    question: Is a registry name already taken before I create it?
+  - id: registry_list_repositories
+    intent: List repositories in a registry (legacy)
+    question: Which repositories are in my registry using the older repositories list endpoint?
+  phrasing_ops: 18
+  slug: digital-ocean-container-registry-api
+- baseURL: https://api.digitalocean.com
+  baseurl_source: declared
+  description: '[Dedicated Inference](https://docs.digitalocean.com/products/agent-platform/dedicated-inference/) delivers scalable production-grade LLM hosting on DigitalOcean. Create, list, get, update, and delete '
+  name: Digital Ocean Dedicated Inference API
+  slug: digital-ocean-dedicated-inference-api
+- baseURL: https://api.digitalocean.com
+  baseurl_source: declared
+  description: Domain record resources are used to set or retrieve information about the individual DNS records configured for a domain. This allows you to build and manage DNS zone files by adding and modifying ind
+  name: Digital Ocean Domain Records API
+  phrasing_intents:
+  - id: domains_list_records
+    intent: List DNS records for a domain
+    question: What A records are configured for my domain?
+  - id: domains_create_record
+    intent: Add a DNS record to a domain
+    question: How do I add an A record pointing my domain to an IP address?
+  - id: domains_get_record
+    intent: Retrieve one domain record
+    question: What type and data does a specific DNS record on my domain have?
+  - id: domains_patch_record
+    intent: Change some attributes of a domain record
+    question: Can I change just the TTL of an existing DNS record?
+  - id: domains_update_record
+    intent: Replace a domain record's attributes
+    question: How do I change the data of an existing DNS record?
+  - id: domains_delete_record
+    intent: Delete a domain record
+    question: How do I remove a DNS record from my domain?
+  phrasing_ops: 6
+  slug: digital-ocean-domain-records-api
+- baseURL: https://api.digitalocean.com
+  baseurl_source: declared
+  description: Droplet actions are tasks that can be executed on a Droplet. These can be things like rebooting, resizing, snapshotting, etc. Droplet action requests are generally targeted at one of the "actions" end
+  name: Digital Ocean Droplet Actions API
+  phrasing_intents:
+  - id: dropletActions_list
+    intent: List actions taken on a Droplet
+    question: What actions have already been run on a Droplet?
+  - id: dropletActions_post
+    intent: Run an action on a Droplet
+    question: How do I reboot a Droplet?
+  - id: dropletActions_post_byTag
+    intent: Run an action on all Droplets with a tag
+    question: Can I reboot every Droplet tagged with a name at once?
+  - id: dropletActions_get
+    intent: Get one action on a Droplet
+    question: Did a specific action on my Droplet succeed?
+  phrasing_ops: 4
+  slug: digital-ocean-droplet-actions-api
+- baseURL: https://api.digitalocean.com
+  baseurl_source: declared
+  description: Droplet autoscale pools manage automatic horizontal scaling for your applications based on resource usage (CPU, memory, or both) or a static configuration.
+  name: Digital Ocean Droplet Autoscale Pools API
+  phrasing_intents:
+  - id: autoscalepools_list
+    intent: List autoscale pools
+    question: Which autoscale pools exist in my team?
+  - id: autoscalepools_create
+    intent: Create an autoscale pool
+    question: How do I create an autoscale pool that scales by CPU?
+  - id: autoscalepools_get
+    intent: Get an autoscale pool
+    question: What scaling config does a given autoscale pool use?
+  - id: autoscalepools_update
+    intent: Update an autoscale pool
+    question: How do I change the scaling config of an existing autoscale pool?
+  - id: autoscalepools_delete
+    intent: Delete an autoscale pool
+    question: How do I delete an autoscale pool without its droplets?
+  - id: autoscalepools_delete_dangerous
+    intent: Delete an autoscale pool and its droplets
+    question: How do I delete an autoscale pool along with all the droplets it created?
+  - id: autoscalepools_list_members
+    intent: List droplets in an autoscale pool
+    question: Which droplets are currently in an autoscale pool?
+  - id: autoscalepools_list_history
+    intent: List scaling history of a pool
+    question: What scaling events has an autoscale pool had?
+  phrasing_ops: 8
+  slug: digital-ocean-droplet-autoscale-pools-api
+- baseURL: https://api.digitalocean.com
+  baseurl_source: declared
+  description: As of 16 June 2022, we have renamed the Floating IP product to [Reserved IPs](https://docs.digitalocean.com/reference/api/api-reference/#tag/Reserved-IPs). The Reserved IP product's endpoints function
+  name: Digital Ocean Floating IP Actions API
+  phrasing_intents:
+  - id: floatingIPsAction_list
+    intent: List actions on a floating IP
+    question: What actions have been run on a floating IP?
+  - id: floatingIPsAction_post
+    intent: Assign or unassign a floating IP
+    question: How do I assign a floating IP to a Droplet?
+  - id: floatingIPsAction_get
+    intent: Check a floating IP action
+    question: Has my floating IP action finished?
+  phrasing_ops: 3
+  slug: digital-ocean-floating-ip-actions-api
+- baseURL: https://api.digitalocean.com
+  baseurl_source: declared
+  description: 'DigitalOcean Harness Runtime API under `/v2/harness-runtime`. An environment is a reusable configuration that defines what an agent needs to do work; starting a session from an environment provisions '
+  name: Digital Ocean Harness Runtime API
+  slug: digital-ocean-harness-runtime-api
+- baseURL: https://api.digitalocean.com
+  baseurl_source: declared
+  description: 'Persistent workspaces (`/v2/harness-runtime/workspaces`) are sets of files that outlive a session. Attach one by passing `workspace_id` when you create a session from an Environment Config; it mounts '
+  name: Digital Ocean Harness Runtime Workspaces [Public Preview] API
+  slug: digital-ocean-harness-runtime-workspaces-public-preview-api
+- baseURL: https://api.digitalocean.com
+  baseurl_source: declared
+  description: Image actions are commands that can be given to a DigitalOcean image. In general, these requests are made on the actions endpoint of a specific image. An image action object is returned. These objects
+  name: Digital Ocean Image Actions API
+  phrasing_intents:
+  - id: imageActions_list
+    intent: List actions taken on an image
+    question: What actions have been run on a custom image?
+  - id: imageActions_post
+    intent: Convert an image to a snapshot or transfer it
+    question: How do I turn a custom image into a snapshot?
+  - id: imageActions_get
+    intent: Check the status of an image action
+    question: Has a transfer or conversion of my image finished?
+  phrasing_ops: 3
+  slug: digital-ocean-image-actions-api
+- baseURL: https://api.digitalocean.com
+  baseurl_source: declared
+  description: NFS actions are tasks that can be executed on an NFS share. These can be things like resizing, snapshotting, etc.
+  name: Digital Ocean NFS Actions API
+  slug: digital-ocean-nfs-actions-api
+- baseURL: https://api.digitalocean.com
+  baseurl_source: declared
+  description: Project Resources are resources that can be grouped into your projects. You can group resources (like Droplets, Spaces, load balancers, domains, and floating IPs) in ways that align with the applicati
+  name: Digital Ocean Project Resources API
+  phrasing_intents:
+  - id: projects_list_resources
+    intent: List resources in a project
+    question: Which Droplets and other resources are in a particular project?
+  - id: projects_assign_resources
+    intent: Add resources to a project
+    question: How do I group existing Droplets into a project?
+  - id: projects_list_resources_default
+    intent: List resources in the default project
+    question: What resources are in my default project?
+  - id: projects_assign_resources_default
+    intent: Add resources to the default project
+    question: How do I move existing resources into my default project?
+  phrasing_ops: 4
+  slug: digital-ocean-project-resources-api
+- baseURL: https://api.digitalocean.com
+  baseurl_source: declared
+  description: As of 16 June 2022, we have renamed the [Floating IP](https://docs.digitalocean.com/reference/api/api-reference/#tag/Floating-IPs) product to Reserved IPs. The Reserved IP product's endpoints function
+  name: Digital Ocean Reserved IP Actions API
+  phrasing_intents:
+  - id: reservedIPsActions_list
+    intent: List actions on a reserved IP
+    question: What actions have been run on a reserved IP address?
+  - id: reservedIPsActions_post
+    intent: Assign or unassign a reserved IP
+    question: How do I assign a reserved IP to a Droplet?
+  - id: reservedIPsActions_get
+    intent: Check a reserved IP action
+    question: Has a reserved IP action finished?
+  phrasing_ops: 3
+  slug: digital-ocean-reserved-ip-actions-api
+- baseURL: https://api.digitalocean.com
+  baseurl_source: declared
+  description: Reserved IPv6 actions requests are made on the actions endpoint of a specific reserved IPv6. An action object is returned. These objects hold the current status of the requested action.
+  name: Digital Ocean Reserved IPv6 Actions API
+  slug: digital-ocean-reserved-ipv6-actions-api
+- baseURL: https://api.digitalocean.com
+  baseurl_source: declared
+  description: Sandboxes are isolated microVMs that run your code. By sending requests to the `/v2/sandboxes` endpoints, you can create, list, retrieve, pause, resume, fork, roll back, and delete sandboxes; start, l
+  name: Digital Ocean Sandboxes API
+  slug: digital-ocean-sandboxes-api
+- baseURL: https://api.digitalocean.com
+  baseurl_source: declared
+  description: DigitalOcean Inference allows access to serverless inference models. You can access models by providing an inference key. **Note:** The Serverless Inference API uses a separate base URL (`https://infe
+  name: Digital Ocean Serverless Inference API
+  slug: digital-ocean-serverless-inference-api
+- baseURL: https://api.digitalocean.com
+  baseurl_source: declared
+  description: Spaces keys authenticate requests to DigitalOcean Spaces Buckets. You can create, list, update, or delete Spaces keys by sending requests to to the `/v2/spaces/keys` endpoint.
+  name: Digital Ocean Spaces Keys API
+  slug: digital-ocean-spaces-keys-api
+- baseURL: https://api.digitalocean.com
+  baseurl_source: declared
+  description: Manage SSH keys available on your account.
+  name: Digital Ocean SSH Keys API
+  phrasing_intents:
+  - id: sshKeys_list
+    intent: List my SSH keys
+    question: Which SSH public keys are stored on my DigitalOcean account?
+  - id: sshKeys_create
+    intent: Add an SSH public key
+    question: How do I add a new public SSH key to my account?
+  - id: sshKeys_get
+    intent: Get an SSH key
+    question: How do I look up one SSH key by its ID or fingerprint?
+  - id: sshKeys_update
+    intent: Rename an SSH key
+    question: Can I rename an SSH key I already have?
+  - id: sshKeys_delete
+    intent: Delete an SSH key
+    question: How do I remove an SSH key from my account?
+  phrasing_ops: 5
+  slug: digital-ocean-ssh-keys-api
+- baseURL: https://api.digitalocean.com
+  baseurl_source: declared
+  description: Routes control how traffic from resources in VPC subnets reaches destination networks. VPC-scoped routes are read-only, while customer-managed static routes can be added to individual VPC subnets.
+  name: Digital Ocean VPC Routes [Public Preview] API
+  slug: digital-ocean-vpc-routes-public-preview-api
+- baseURL: https://api.digitalocean.com
+  baseurl_source: declared
+  description: VPC subnets divide a VPC network into isolated IP ranges. You can create, retrieve, rename, list, and delete subnets within a VPC.
+  name: Digital Ocean VPC Subnets [Public Preview] API
+  slug: digital-ocean-vpc-subnets-public-preview-api
+- baseURL: https://api.digitalocean.com
+  baseurl_source: declared
+  description: DigitalOcean Block Storage Volumes provide expanded storage capacity for your Droplets and can be moved between Droplets within a specific region. Volumes function as raw block devices, meaning they a
+  name: Digital Ocean Blockstorage API
+  phrasing_intents:
+  - id: volumes_list
+    intent: List block storage volumes
+    question: Which block storage volumes do I have?
+  - id: volumes_create
+    intent: Create a block storage volume
+    question: How do I create a new block storage volume?
+  - id: volumes_delete_byName
+    intent: Delete a block storage volume by name
+    question: Can I delete a volume by its name instead of its ID?
+  - id: volumeSnapshots_get_byId
+    intent: Retrieve a volume snapshot
+    question: What are the details of a volume snapshot?
+  - id: volumeSnapshots_delete_byId
+    intent: Delete a volume snapshot
+    question: How do I delete a volume snapshot?
+  - id: volumes_get
+    intent: Retrieve a block storage volume
+    question: What size and status is a block storage volume?
+  - id: volumes_delete
+    intent: Delete a block storage volume by ID
+    question: How do I delete a volume using its ID?
+  - id: volumeSnapshots_list
+    intent: List snapshots of a volume
+    question: Which snapshots exist for a volume?
+  phrasing_ops: 9
+  slug: digital-ocean-blockstorage-api
+- baseURL: https://api.digitalocean.com
+  baseurl_source: declared
   description: The Chat Completions API from Digital Ocean — 2 operation(s) for chat completions.
   name: Digital Ocean Chat Completions API
   phrasing_intents:
@@ -1473,7 +1844,7 @@ apis:
     question: Can I reach the chat completions API through the /api/v1 path?
   phrasing_ops: 2
   slug: digital-ocean-chat-completions-api
-artifact_total: 108
+artifact_total: 254
 collections:
 - collection_type: open
   name: DigitalOcean 1-Click Applications API
@@ -1587,6 +1958,144 @@ collections:
   name: DigitalOcean VPCs API
   slug: open-digital-ocean-vpcs-api
 common:
+- group: design
+  href: https://artifacts.apis.io/digital-ocean/json-ld/digital-ocean-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/digital-ocean-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/digital-ocean/data-model/digital-ocean-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/digital-ocean-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/digital-ocean/changelog/digital-ocean-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/digital-ocean-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/digital-ocean/conventions/digital-ocean-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/digital-ocean-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/digital-ocean/conventions/digital-ocean-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/digital-ocean-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/digital-ocean/errors/digital-ocean-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/digital-ocean-problem-types.yml
+- group: agent
+  href: https://artifacts.apis.io/digital-ocean/agentic-access/digital-ocean-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/digital-ocean-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/digital-ocean/rules/digital-ocean-openapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/digital-ocean-openapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/digital-ocean/vocabulary/digital-ocean-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/digital-ocean-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/digital-ocean/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.digitalocean.com/trust
+- group: auth
+  href: https://artifacts.apis.io/digital-ocean/authentication/digital-ocean-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/digital-ocean-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/digital-ocean/conformance/digital-ocean-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/digital-ocean-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/digital-ocean/overlays/digital-ocean-1-click-applications-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/digital-ocean-1-click-applications-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/digital-ocean/llms/digital-ocean-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/digital-ocean-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/digital-ocean/mcp/digital-ocean-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/digital-ocean-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/digital-ocean/well-known/digital-ocean-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/digital-ocean-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/digital-ocean/hosts/digital-ocean-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/digital-ocean-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/digital-ocean/integrations/digital-ocean-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/digital-ocean-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/digital-ocean/vendors/digital-ocean-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/digital-ocean-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/digital-ocean/packages/digital-ocean-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/digital-ocean-packages.yml
+- group: build
+  href: https://artifacts.apis.io/digital-ocean/packages/digital-ocean-packages.yml
+  title: ''
+  type: Packages
+  url: packages/digital-ocean-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.digitalocean.com/security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.digitalocean.com/press
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.digitalocean.com/leadership/executive-management
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.digitalocean.com/products/droplets/getting-started/recommended-gpu-setup/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.digitalocean.com/release-notes
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://api.digitalocean.com`
+- group: auth
+  href: https://artifacts.apis.io/digital-ocean/security/digital-ocean-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/digital-ocean-trust-center.yml
 - group: commercial
   href: https://artifacts.apis.io/digital-ocean/finops/digital-ocean-finops.yml
   title: ''
@@ -1730,6 +2239,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/digital-ocean-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/digitalocean/CodexPlugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/digitalocean/agent-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/digitalocean/grokbot-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/digitalocean/marketplace-agents
 created: '2024-03-30'
 description: DigitalOcean Holdings, Inc. is an American multinational technology company and cloud service provider. The company is headquartered in New York City, New York, US, with 15 globally distributed data centers. DigitalOcean provides developers, startups, and SMBs with cloud infrastructure-as-a-service platforms.
 finops:
@@ -1741,6 +2266,348 @@ finops:
   slug: digital-ocean-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/digital-ocean.png
+json_schemas:
+- name: agent_manifest
+  property_count: 4
+  slug: digital-ocean-agent-manifest
+- name: apiCreateAgentInputPublic
+  property_count: 19
+  slug: digital-ocean-api-create-agent-input-public
+- name: apiCreateKnowledgeBaseInputPublic
+  property_count: 10
+  slug: digital-ocean-api-create-knowledge-base-input-public
+- name: apiCreateModelEvaluationRunInputPublic
+  property_count: 15
+  slug: digital-ocean-api-create-model-evaluation-run-input-public
+- name: apiListModelCatalogOutput
+  property_count: 8
+  slug: digital-ocean-api-list-model-catalog-output
+- name: apiListModelCatalogV2Output
+  property_count: 12
+  slug: digital-ocean-api-list-model-catalog-v2-output
+- name: apiUpdateAgentInputPublic
+  property_count: 27
+  slug: digital-ocean-api-update-agent-input-public
+- name: approval_decision_response
+  property_count: 3
+  slug: digital-ocean-approval-decision-response
+- name: async_invoke_request
+  property_count: 3
+  slug: digital-ocean-async-invoke-request
+- name: autoscale_pool_create
+  property_count: 3
+  slug: digital-ocean-autoscale-pool-create
+- name: batch_create_request
+  property_count: 6
+  slug: digital-ocean-batch-create-request
+- name: BatchFileCreateRequest
+  property_count: 1
+  slug: digital-ocean-batch-file-create-request
+- name: batch_file_create_response
+  property_count: 3
+  slug: digital-ocean-batch-file-create-response
+- name: BatchListResponse
+  property_count: 5
+  slug: digital-ocean-batch-list-response
+- name: BatchResultsResponse
+  property_count: 5
+  slug: digital-ocean-batch-results-response
+- name: batch
+  property_count: 19
+  slug: digital-ocean-batch
+- name: cdn_endpoint
+  property_count: 7
+  slug: digital-ocean-cdn-endpoint
+- name: chat_completion_chunk
+  property_count: 6
+  slug: digital-ocean-chat-completion-chunk
+- name: chat_completion_request
+  property_count: 21
+  slug: digital-ocean-chat-completion-request
+- name: chat_completion_response
+  property_count: 6
+  slug: digital-ocean-chat-completion-response
+- name: create_response_request
+  property_count: 13
+  slug: digital-ocean-create-response-request
+- name: create_response_response
+  property_count: 14
+  slug: digital-ocean-create-response-response
+- name: create_response_stream_response
+  property_count: 6
+  slug: digital-ocean-create-response-stream-response
+- name: create_session_config_request
+  property_count: 5
+  slug: digital-ocean-create-session-config-request
+- name: create_workspace_request
+  property_count: 2
+  slug: digital-ocean-create-workspace-request
+- name: create_workspace_response
+  property_count: 1
+  slug: digital-ocean-create-workspace-response
+- name: dashboard_request
+  property_count: 1
+  slug: digital-ocean-dashboard-request
+- name: dedicated_inference_accelerator
+  property_count: 6
+  slug: digital-ocean-dedicated-inference-accelerator
+- name: dedicated_inference_create_request
+  property_count: 2
+  slug: digital-ocean-dedicated-inference-create-request
+- name: dedicated_inference_gpu_model_configs_response
+  property_count: 1
+  slug: digital-ocean-dedicated-inference-gpu-model-configs-response
+- name: dedicated_inference_sizes_response
+  property_count: 2
+  slug: digital-ocean-dedicated-inference-sizes-response
+- name: dedicated_inference_token_create_request
+  property_count: 1
+  slug: digital-ocean-dedicated-inference-token-create-request
+- name: dedicated_inference_update_request
+  property_count: 2
+  slug: digital-ocean-dedicated-inference-update-request
+- name: domain_record_caa
+  property_count: 10
+  slug: digital-ocean-domain-record-caa
+- name: domain_record_mx
+  property_count: 10
+  slug: digital-ocean-domain-record-mx
+- name: domain_record_ns
+  property_count: 10
+  slug: digital-ocean-domain-record-ns
+- name: domain_record
+  property_count: 10
+  slug: digital-ocean-domain-record
+- name: domain_record_srv
+  property_count: 10
+  slug: digital-ocean-domain-record-srv
+- name: domain_record_txt
+  property_count: 10
+  slug: digital-ocean-domain-record-txt
+- name: droplet_action_change_backup_policy
+  property_count: 2
+  slug: digital-ocean-droplet-action-change-backup-policy
+- name: droplet_action_enable_backups
+  property_count: 2
+  slug: digital-ocean-droplet-action-enable-backups
+- name: droplet_action_rebuild
+  property_count: 2
+  slug: digital-ocean-droplet-action-rebuild
+- name: droplet_action_resize
+  property_count: 3
+  slug: digital-ocean-droplet-action-resize
+- name: droplet_action_restore
+  property_count: 2
+  slug: digital-ocean-droplet-action-restore
+- name: droplet_action
+  property_count: 1
+  slug: digital-ocean-droplet-action
+- name: endpoint_patch
+  property_count: 2
+  slug: digital-ocean-endpoint-patch
+- name: endpoint_publish_response
+  property_count: 4
+  slug: digital-ocean-endpoint-publish-response
+- name: endpoint_version_spec
+  property_count: 6
+  slug: digital-ocean-endpoint-version-spec
+- name: exec_in_sandbox_request
+  property_count: 6
+  slug: digital-ocean-exec-in-sandbox-request
+- name: execute_code_request
+  property_count: 1
+  slug: digital-ocean-execute-code-request
+- name: execute_code_response
+  property_count: 5
+  slug: digital-ocean-execute-code-response
+- name: floating_ip_action_assign
+  property_count: 2
+  slug: digital-ocean-floating-ip-action-assign
+- name: floating_ip_action_unassign
+  property_count: 1
+  slug: digital-ocean-floating-ip-action-unassign
+- name: get_workspace_response
+  property_count: 1
+  slug: digital-ocean-get-workspace-response
+- name: image_action_base
+  property_count: 1
+  slug: digital-ocean-image-action-base
+- name: image_action_transfer
+  property_count: 2
+  slug: digital-ocean-image-action-transfer
+- name: invoke_tools_request
+  property_count: 2
+  slug: digital-ocean-invoke-tools-request
+- name: invoke_tools_response
+  property_count: 4
+  slug: digital-ocean-invoke-tools-response
+- name: key
+  property_count: 4
+  slug: digital-ocean-key
+- name: list_workspaces_response
+  property_count: 2
+  slug: digital-ocean-list-workspaces-response
+- name: log_export_destination_create_request
+  property_count: 4
+  slug: digital-ocean-log-export-destination-create-request
+- name: log_export_destination_test_request
+  property_count: 1
+  slug: digital-ocean-log-export-destination-test-request
+- name: log_export_destination_update_request
+  property_count: 4
+  slug: digital-ocean-log-export-destination-update-request
+- name: log_export_policy_create_request
+  property_count: 5
+  slug: digital-ocean-log-export-policy-create-request
+- name: log_export_policy_update_request
+  property_count: 4
+  slug: digital-ocean-log-export-policy-update-request
+- name: microvm_access_token_create
+  property_count: 2
+  slug: digital-ocean-microvm-access-token-create
+- name: microvm_update
+  property_count: 2
+  slug: digital-ocean-microvm-update
+- name: microvm_url_create
+  property_count: 1
+  slug: digital-ocean-microvm-url-create
+- name: multiregistry_create
+  property_count: 4
+  slug: digital-ocean-multiregistry-create
+- name: nfs_action_attach
+  property_count: 3
+  slug: digital-ocean-nfs-action-attach
+- name: nfs_action_detach
+  property_count: 3
+  slug: digital-ocean-nfs-action-detach
+- name: nfs_action_reassign
+  property_count: 3
+  slug: digital-ocean-nfs-action-reassign
+- name: nfs_action_resize
+  property_count: 3
+  slug: digital-ocean-nfs-action-resize
+- name: nfs_action_snapshot
+  property_count: 3
+  slug: digital-ocean-nfs-action-snapshot
+- name: nfs_action_switch_performance_tier
+  property_count: 3
+  slug: digital-ocean-nfs-action-switch-performance-tier
+- name: oneClicks_create
+  property_count: 2
+  slug: digital-ocean-one-clicks-create
+- name: patch_session_request
+  property_count: 4
+  slug: digital-ocean-patch-session-request
+- name: project_assignment
+  property_count: 1
+  slug: digital-ocean-project-assignment
+- name: provider_credential_create
+  property_count: 10
+  slug: digital-ocean-provider-credential-create
+- name: provider_credential_response
+  property_count: 2
+  slug: digital-ocean-provider-credential-response
+- name: provider_credential_update
+  property_count: 7
+  slug: digital-ocean-provider-credential-update
+- name: purge_cache
+  property_count: 1
+  slug: digital-ocean-purge-cache
+- name: registry_create
+  property_count: 4
+  slug: digital-ocean-registry-create
+- name: registry_run_gc
+  property_count: 1
+  slug: digital-ocean-registry-run-gc
+- name: reserved_ip_action_assign
+  property_count: 2
+  slug: digital-ocean-reserved-ip-action-assign
+- name: reserved_ip_action_unassign
+  property_count: 1
+  slug: digital-ocean-reserved-ip-action-unassign
+- name: reserved_ipv6_action_assign
+  property_count: 2
+  slug: digital-ocean-reserved-ipv6-action-assign
+- name: reserved_ipv6_action_unassign
+  property_count: 1
+  slug: digital-ocean-reserved-ipv6-action-unassign
+- name: route_create
+  property_count: 2
+  slug: digital-ocean-route-create
+- name: route_update
+  property_count: 1
+  slug: digital-ocean-route-update
+- name: sandbox_command_start
+  property_count: 6
+  slug: digital-ocean-sandbox-command-start
+- name: sandbox_create
+  property_count: 8
+  slug: digital-ocean-sandbox-create
+- name: sandbox_exec_start
+  property_count: 7
+  slug: digital-ocean-sandbox-exec-start
+- name: sandbox_exec_stdin
+  property_count: 3
+  slug: digital-ocean-sandbox-exec-stdin
+- name: search_tools_request
+  property_count: 4
+  slug: digital-ocean-search-tools-request
+- name: ssh_key_name
+  property_count: 0
+  slug: digital-ocean-ssh-key-name
+- name: sshKeys
+  property_count: 4
+  slug: digital-ocean-ssh-keys
+- name: stream_event
+  property_count: 16
+  slug: digital-ocean-stream-event
+- name: tags_array
+  property_count: 0
+  slug: digital-ocean-tags-array
+- name: template_create
+  property_count: 3
+  slug: digital-ocean-template-create
+- name: template_update
+  property_count: 2
+  slug: digital-ocean-template-update
+- name: update_endpoint
+  property_count: 3
+  slug: digital-ocean-update-endpoint
+- name: update_registry
+  property_count: 1
+  slug: digital-ocean-update-registry
+- name: validate_registry
+  property_count: 1
+  slug: digital-ocean-validate-registry
+- name: validation_result
+  property_count: 8
+  slug: digital-ocean-validation-result
+- name: volume_action_post_attach
+  property_count: 4
+  slug: digital-ocean-volume-action-post-attach
+- name: volume_action_post_detach
+  property_count: 3
+  slug: digital-ocean-volume-action-post-detach
+- name: volume_action_post_resize
+  property_count: 3
+  slug: digital-ocean-volume-action-post-resize
+- name: volumes_ext4
+  property_count: 11
+  slug: digital-ocean-volumes-ext4
+- name: volumes_xfs
+  property_count: 11
+  slug: digital-ocean-volumes-xfs
+- name: vpc_subnet_create
+  property_count: 2
+  slug: digital-ocean-vpc-subnet-create
+- name: vpc_subnet_update
+  property_count: 1
+  slug: digital-ocean-vpc-subnet-update
+jsonld:
+- class_count: 120
+  name: Digital Ocean Context
+  property_count: 211
+  slug: digital-ocean-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at apps.mcp.digitalocean.com over HTTP.
@@ -1750,13 +2617,13 @@ modified: '2026-05-30'
 name: Digital Ocean
 nav: Providers
 network: true
-overview: 'Digital Ocean publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 63 APIs, including Account API, Actions API, Apps API, and 60 more. Tagged areas include Cloud, Compute, Servers, and Infrastructure.
+overview: 'Digital Ocean publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 91 APIs, including Account API, Actions API, Apps API, and 88 more. Tagged areas include Cloud, Compute, Servers, Infrastructure, and Hosting.
 
 
-  The Digital Ocean catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Digital Ocean catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Digital Ocean''s developer surface includes documentation, support, engineering blog, pricing, GitHub presence, signup flow, and 27 more developer resources.'
+  Digital Ocean''s developer surface includes changelog, authentication, getting-started guide, documentation, support, engineering blog, pricing, and 59 more developer resources.'
 plans:
 - name: Digital Ocean Plans Pricing
   plan_count: 20
@@ -1764,7 +2631,7 @@ plans:
 - name: Digital Ocean Price Estimates
   plan_count: 0
   slug: digital-ocean-price-estimates
-random_paper: 23
+random_paper: 9
 rate_limits:
 - limit_count: 8
   name: Digital Ocean Rate Limits
@@ -1784,45 +2651,45 @@ rules:
     warn: 0
   slug: digital-ocean-openapi-spectral-rules
 score:
-  band: developing
-  composite: 46.2
+  band: exemplar
+  composite: 70.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.56
+      contribution: 3.03
       facet: regulatory
       mean: 15.1
-      score: 25.5
+      score: 35.3
       weight: 0.15
     - against: base
-      contribution: -2.26
+      contribution: -4.24
       facet: open_source
       score: 25.0
       weight: 0.1
     - against: peer mean
-      contribution: -0.71
+      contribution: 4.29
       facet: upsert
       mean: 7.06
-      score: 0.0
+      score: 50.0
       weight: 0.1
-    base: 47.56
+    base: 67.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.16
+    uncapped: 70.48
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 64.0
+    artifact_dirs: 46
+    catalog_earned: 84.3
     catalog_earned_first_party: 29.0
-    catalog_gap: 51.0
+    catalog_gap: 30.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 23.4
   facets:
-    access_clarity: 83.0
-    contract_governance: 15.2
-    contract_quality: 46.8
-    developer_ergonomics: 16.7
-    discoverability: 66.7
-    operational_transparency: 57.1
+    access_clarity: 95.7
+    contract_governance: 23.5
+    contract_quality: 65.2
+    developer_ergonomics: 57.6
+    discoverability: 83.3
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1839,28 +2706,35 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 46.2
+  previous_composite: 47.1
   provenance:
+    agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 77
+      marker_coverage: 97.8
+      total: 91
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
-    score: 0.0
+    score: 50.0
 screenshot: https://apis.io/screenshots/digital-ocean/digital-ocean-2026-06-20T180020.png
 security:
+- kind: authentication
+  name: Digital Ocean Authentication
+  slug: digital-ocean-authentication
+  summary_line: 2 schemes
 - kind: domain-security
   name: Digital Ocean Domain Security
   slug: digital-ocean-domain-security
@@ -1869,11 +2743,24 @@ security:
   name: Digital Ocean Vulnerability Disclosure
   slug: digital-ocean-vulnerability-disclosure
   summary_line: Intigriti · security.txt · contact published
+- kind: trust-center
+  name: Digital Ocean Trust Center
+  slug: digital-ocean-trust-center
+  summary_line: SOC 2, HIPAA
+skill_count: 2
+skills:
+- name: digital-ocean-manage-ssh-keys
+  slug: digital-ocean-manage-ssh-keys
+- name: digital-ocean-uptime-create-and-monitor
+  slug: digital-ocean-uptime-create-and-monitor
 slug: digital-ocean
 tags:
 - Cloud
 - Compute
 - Servers
 - Infrastructure
+- Hosting
+- Platform
+- DevOps
 website: https://www.digitalocean.com/
 ---

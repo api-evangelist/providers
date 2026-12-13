@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -102,12 +104,6 @@ apis:
   description: The Organization API from Cigna — 1 operation(s) for organization.
   name: Cigna Organization API
   slug: cigna-organization-api
-- baseURL: https://fhir.cigna.com/PatientAccess/v1
-  baseurl_source: declared
-  conformant_ops: 0
-  description: The Patient API from Cigna — 4 operation(s) for patient.
-  name: Cigna Patient API
-  slug: cigna-patient-api
 - baseURL: https://fhir.cigna.com/ProviderDirectory/v1
   baseurl_source: contract
   conformant_ops: 0
@@ -115,13 +111,13 @@ apis:
   name: Cigna Practitioner API
   slug: cigna-practitioner-api
 - baseURL: https://fhir.cigna.com/ProviderDirectory/v1
-  baseurl_source: contract
+  baseurl_source: declared
   conformant_ops: 0
   description: The Healthcare Service API from Cigna — 1 operation(s) for healthcare service.
   name: Cigna Healthcare Service API
   slug: cigna-healthcare-service-api
 - baseURL: https://fhir.cigna.com/DrugFormulary/v1
-  baseurl_source: contract
+  baseurl_source: declared
   description: The Insurance Plan API from Cigna — 2 operation(s) for insurance plan.
   name: Cigna Insurance Plan API
   slug: cigna-insurance-plan-api
@@ -130,13 +126,19 @@ apis:
   description: The Medication Request API from Cigna — 1 operation(s) for medication request.
   name: Cigna Medication Request API
   slug: cigna-medication-request-api
+- baseURL: https://fhir.cigna.com/PatientAccess/v1
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The Patient API from Cigna — 4 operation(s) for patient.
+  name: Cigna Patient API
+  slug: cigna-patient-api
 - baseURL: https://fhir.cigna.com/ProviderDirectory/v1
-  baseurl_source: contract
+  baseurl_source: declared
   conformant_ops: 0
   description: The Practitioner Role API from Cigna — 1 operation(s) for practitioner role.
   name: Cigna Practitioner Role API
   slug: cigna-practitioner-role-api
-artifact_total: 61
+artifact_total: 62
 collections:
 - collection_type: postman
   name: Cigna Drug Formulary Bulk Data API
@@ -241,6 +243,84 @@ collections:
   name: Cigna Provider Directory API
   slug: open-cigna-provider-directory-api
 common:
+- group: start
+  title: ''
+  type: Login
+  url: https://cignaforhcp.cigna.com/app/login
+- group: agent
+  href: https://artifacts.apis.io/cigna/well-known/cigna-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/cigna-well-known.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.cigna.com/legal/compliance/terms-of-use
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.cigna.com/legal/compliance/privacy-notices
+- group: design
+  href: https://artifacts.apis.io/cigna/rules/cigna-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cigna-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cigna/rules/cigna-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cigna-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cigna/json-ld/cigna-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/cigna-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/cigna/vocabulary/cigna-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/cigna-vocabulary.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.cigna.com/
+- group: auth
+  href: https://artifacts.apis.io/cigna/security/cigna-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/cigna-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/cigna/conformance/cigna-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/cigna-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/cigna/overlays/cigna-insurance-plan-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/cigna-insurance-plan-api-certification-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/cigna/hosts/cigna-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cigna-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/cigna/vendors/cigna-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cigna-vendors.yml
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.cigna.com/individuals-families/shop-plans/plans-through-employer
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.cigna.com/employers/insights/informed-on-reform/news
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.cigna.com/employers/insights/getting-started-in-wellness
 - group: commercial
   href: https://artifacts.apis.io/cigna/plans/cigna-plans-pricing.yml
   title: ''
@@ -323,14 +403,6 @@ common:
   title: ''
   type: Support
   url: https://developer.cigna.com/support
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.cigna.com/legal/terms-of-use
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.cigna.com/legal/privacy
 - group: design
   href: https://artifacts.apis.io/cigna/json-ld/cigna-context.jsonld
   title: ''
@@ -382,10 +454,10 @@ network: true
 overview: 'Cigna publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Bulk Data API, Condition API, Coverage API, and 12 more. Tagged areas include CMS Interoperability, Da Vinci, Drug Formulary, FHIR, and Health Insurance.
 
 
-  The Cigna catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Cigna catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Cigna''s developer surface includes authentication, developer portal, documentation, support, engineering blog, and 20 more developer resources.'
+  Cigna''s developer surface includes pricing, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 33 more developer resources.'
 plans:
 - name: Cigna Plans Pricing
   plan_count: 3
@@ -415,7 +487,7 @@ press:
 - date: ''
   title: Cigna Corporation Announces Appearance at the Credit Suisse 29th Annual Healthcare Conference
   url: https://www.cigna.com/newsroom/news-releases/2020/cigna-corporation-announces-appearance-at-the-credit-suisse-29th-annual-healthcare-conference.html
-random_paper: 20
+random_paper: 10
 rate_limits:
 - limit_count: 2
   name: Cigna Rate Limits
@@ -432,14 +504,26 @@ rules:
     info: 2
     warn: 3
   slug: cigna-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 86
+  extends:
+  - spectral:oas
+  name: Cigna API Rules
+  rule_count: 45
+  severity_counts:
+    error: 43
+    hint: 0
+    info: 1
+    warn: 1
+  slug: cigna-rules
 scopes:
 - name: Cigna Scopes
   scope_count: 6
   slug: cigna-scopes
   summary_line: 6 scopes · authorizationCode/clientCredentials
 score:
-  band: thin
-  composite: 33.9
+  band: developing
+  composite: 44.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -448,23 +532,23 @@ score:
       mean: 12.1
       score: 35.2
       weight: 0.15
-    base: 30.39
+    base: 41.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.86
+    uncapped: 44.47
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 53.3
+    artifact_dirs: 33
+    catalog_earned: 55.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 61.8
+    catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.6
   facets:
-    access_clarity: 12.8
-    contract_governance: 9.8
+    access_clarity: 38.3
+    contract_governance: 35.6
     contract_quality: 52.9
-    developer_ergonomics: 15.5
-    discoverability: 78.6
+    developer_ergonomics: 26.7
+    discoverability: 80.4
     operational_transparency: 19.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -475,20 +559,26 @@ score:
   previous_composite: 33.9
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 15
+    mcp: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Health
     regime_id: health
     score: 35.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

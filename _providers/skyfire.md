@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -274,6 +276,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/skyfire-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/skyfire-xyz/skills
 created: '2026-07-17'
 description: Skyfire is the open identity and payments layer for AI agents. It lets AI agents securely create accounts, verify a real-world identity (Know Your Agent, KYA), and autonomously pay for digital services using token-based authentication and stablecoin settlement. Developers use Skyfire to monetize APIs, tools, MCP servers, and content directly to agents. The platform issues three signed, interoperable KYAPay token types — kya (identity), pay (payment), and kya-pay (combined) — that buyer agents present to seller services over a simple REST API and a hosted MCP server. Sellers validate and charge tokens, discover services, and manage seller-service lifecycles, while enterprises manage users and agents through admin APIs. Skyfire is backed by DCVC, Lightspeed Venture Partners, and Trinity Ventures.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/skyfire.png
@@ -307,8 +313,8 @@ overview: 'Skyfire publishes 4 API contracts, indexed on the [APIs.io](https://a
   The Skyfire catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Skyfire''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, support, authentication, and 34 more developer resources.'
-random_paper: 11
+  Skyfire''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, support, authentication, and 35 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -324,7 +330,7 @@ rules:
   slug: skyfire-rules
 score:
   band: developing
-  composite: 48.6
+  composite: 48.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -339,9 +345,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.69
+    base: 49.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.61
+    uncapped: 48.33
   coverage:
     artifact_dirs: 36
     catalog_earned: 59.2
@@ -349,12 +355,12 @@ score:
     catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 29.8
     contract_governance: 35.6
     contract_quality: 73.8
-    developer_ergonomics: 61.9
+    developer_ergonomics: 60.5
     discoverability: 80.0
     operational_transparency: 4.8
   previous_composite: 48.6
@@ -374,8 +380,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 17.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

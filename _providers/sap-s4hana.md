@@ -13,17 +13,19 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
-    agent_card: false
+    agent_card: conformant
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
@@ -33,16 +35,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.3
-  scored_at: '2026-11-28'
+  score: 50.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -82,7 +85,7 @@ apis:
   description: Operations on header and item text records
   name: SAP S/4HANA Text API
   slug: sap-s4hana-text-api
-artifact_total: 95
+artifact_total: 96
 collections:
 - collection_type: open
   name: SAP S/4HANA Sales Order Partners API
@@ -106,6 +109,120 @@ collections:
   name: SAP S/4HANA Sales Order Partners Text API
   slug: open-sap-s4hana-text-api
 common:
+- group: design
+  href: https://artifacts.apis.io/sap-s4hana/rules/sap-s4hana-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sap-s4hana-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sap-s4hana/rules/sap-s4hana-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sap-s4hana-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sap-s4hana/rules/sap-s4hana-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sap-s4hana-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sap-s4hana/json-ld/sap-s4hana-sales-order-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/sap-s4hana-sales-order-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/sap-s4hana/vocabulary/sap-s4hana-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/sap-s4hana-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/sap-s4hana/data-model/sap-s4hana-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/sap-s4hana-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/sap-s4hana/security/sap-s4hana-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/sap-s4hana-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/sap-s4hana/errors/sap-s4hana-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/sap-s4hana-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/sap-s4hana/conformance/sap-s4hana-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/sap-s4hana-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/sap-s4hana/llms/sap-s4hana-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/sap-s4hana-llms.txt
+- group: other
+  href: https://artifacts.apis.io/sap-s4hana/a2a/sap-s4hana-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/sap-s4hana-a2a.yml
+- group: auth
+  href: https://artifacts.apis.io/sap-s4hana/well-known/sap-s4hana-support-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-s4hana-support-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-s4hana/well-known/sap-s4hana-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-s4hana-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-s4hana/well-known/sap-s4hana-sap-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-s4hana-sap-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-s4hana/well-known/sap-s4hana-partners-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-s4hana-partners-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-s4hana/well-known/sap-s4hana-partner-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-s4hana-partner-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-s4hana/well-known/sap-s4hana-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-s4hana-help-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-s4hana/well-known/sap-s4hana-developers-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-s4hana-developers-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-s4hana/well-known/sap-s4hana-developer-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-s4hana-developer-security.txt
+- group: agent
+  href: https://artifacts.apis.io/sap-s4hana/well-known/sap-s4hana-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/sap-s4hana-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/sap-s4hana/hosts/sap-s4hana-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/sap-s4hana-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/sap-s4hana/vendors/sap-s4hana-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/sap-s4hana-vendors.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.sap.com/
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -458,15 +575,15 @@ network: true
 overview: 'SAP S/4HANA publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Partners API, Pricing Elements API, Sales Order Items API, and 3 more. Tagged areas include Business Applications, Cloud, ERP, Finance, and Human Resources.
 
 
-  The SAP S/4HANA catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
+  The SAP S/4HANA catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  SAP S/4HANA''s developer surface includes authentication, developer portal, getting-started guide, changelog, support, and 25 more developer resources.'
+  SAP S/4HANA''s developer surface includes documentation, authentication, developer portal, getting-started guide, changelog, support, and 47 more developer resources.'
 plans:
 - name: SAP S/4HANA Plans Pricing
   plan_count: 1
   slug: sap-s4hana-plans-pricing
-random_paper: 8
+random_paper: 20
 rate_limits:
 - limit_count: 1
   name: SAP S/4HANA Rate Limits
@@ -483,6 +600,18 @@ rules:
     info: 1
     warn: 5
   slug: sap-s4hana-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 107
+  extends:
+  - spectral:oas
+  name: SAP S/4HANA API Rules
+  rule_count: 66
+  severity_counts:
+    error: 64
+    hint: 0
+    info: 1
+    warn: 1
+  slug: sap-s4hana-rules
 - authorship: generated
   effective_rule_count: 58
   extends:
@@ -502,7 +631,7 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: developing
-  composite: 39.3
+  composite: 43.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -517,40 +646,42 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.76
+    base: 40.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.26
+    uncapped: 43.15
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 48.5
+    artifact_dirs: 31
+    catalog_earned: 53.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 66.5
+    catalog_gap: 62.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.9
   facets:
     access_clarity: 25.5
-    contract_governance: 13.6
+    contract_governance: 31.8
     contract_quality: 76.1
-    developer_ergonomics: 15.5
-    discoverability: 35.7
+    developer_ergonomics: 15.1
+    discoverability: 53.6
     operational_transparency: 33.3
   previous_composite: 39.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

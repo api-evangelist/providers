@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-28'
+  score: 34.5
+  scored_at: '2026-12-12'
 api_count: 7
 apis:
 - description: FineVoice provides a public API for AI voice generation, voice conversion, speech-to-text, sound effects, music generation and audio processing as documented in their Mintlify docs.
@@ -90,6 +92,11 @@ apis:
   slug: finevoice-fineshare-createaudiofilechanger-api
 artifact_total: 32
 common:
+- group: other
+  href: https://artifacts.apis.io/finevoice/capabilities/finevoice-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/finevoice-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/finevoice/errors/finevoice-problem-types.yml
   title: ''
@@ -234,6 +241,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/finevoice-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://api.finevoice.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://api.finevoice.ai/.well-known/skills/index.json
 coverage:
   checked: '2026-10-22'
   detail: Mintlify documentation lists API endpoints but no OpenAPI/AsyncAPI/GraphQL spec is provided.
@@ -315,12 +330,12 @@ overview: 'FineVoice (Fineshare) publishes 7 API contracts, indexed on the [APIs
   The FineVoice (Fineshare) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  FineVoice (Fineshare)''s developer surface includes changelog, authentication, API reference, documentation, engineering blog, pricing, getting-started guide, and 24 more developer resources.'
+  FineVoice (Fineshare)''s developer surface includes changelog, authentication, API reference, documentation, engineering blog, pricing, getting-started guide, and 27 more developer resources.'
 plans:
 - name: FineVoice (Fineshare) Plans Pricing
   plan_count: 8
   slug: finevoice-plans-pricing
-random_paper: 16
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -351,11 +366,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.17
+    base: 43.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.37
+    uncapped: 42.45
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 30
     catalog_earned: 75.8
     catalog_earned_first_party: 12.0
     catalog_gap: 39.3
@@ -366,7 +381,7 @@ score:
     access_clarity: 66.0
     contract_governance: 22.0
     contract_quality: 27.5
-    developer_ergonomics: 52.4
+    developer_ergonomics: 52.8
     discoverability: 75.0
     operational_transparency: 19.0
   needs_work:
@@ -390,8 +405,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

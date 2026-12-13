@@ -18,12 +18,13 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: quarter
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-28'
+  score: 33.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -138,7 +140,7 @@ apis:
   description: Lookup, browse, and search for musical works (abstract compositions).
   name: MusicBrainz Works API
   slug: musicbrainz-works-api
-artifact_total: 67
+artifact_total: 69
 collections:
 - collection_type: postman
   name: MusicBrainz Web Service v2 Areas API
@@ -240,6 +242,73 @@ collections:
   name: MusicBrainz Web Service v2 Areas Works API
   slug: open-musicbrainz-works-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/musicbrainz/well-known/musicbrainz-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/musicbrainz-well-known.yml
+- group: operate
+  href: https://artifacts.apis.io/musicbrainz/rate-limits/musicbrainz-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/musicbrainz-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/musicbrainz/rules/musicbrainz-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/musicbrainz-rules.yml
+- group: design
+  href: https://artifacts.apis.io/musicbrainz/rules/musicbrainz-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/musicbrainz-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/musicbrainz/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/musicbrainz/data-model/musicbrainz-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/musicbrainz-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/musicbrainz/errors/musicbrainz-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/musicbrainz-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/musicbrainz/conformance/musicbrainz-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/musicbrainz-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/musicbrainz/hosts/musicbrainz-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/musicbrainz-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/musicbrainz/integrations/musicbrainz-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/musicbrainz-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/musicbrainz/packages/musicbrainz-packages.yml
+  title: ''
+  type: Packages
+  url: packages/musicbrainz-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://musicbrainz.org/register?returnto=%2F
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://github.com/metabrainz/musicbrainz-docker/releases/tag/v-2026-12-03.0
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://musicbrainz.org/doc/MusicBrainz_Server/Setup
 - group: commercial
   href: https://artifacts.apis.io/musicbrainz/plans/musicbrainz-plans-pricing.yml
   title: ''
@@ -339,10 +408,6 @@ common:
   url: https://musicbrainz.org/doc/Replication_Mechanics
 - group: other
   title: ''
-  type: Mirror
-  url: https://musicbrainz.org/doc/MusicBrainz_Database/Mirror
-- group: other
-  title: ''
   type: Identifiers
   url: https://musicbrainz.org/doc/MusicBrainz_Identifier
 - group: docs
@@ -357,10 +422,6 @@ common:
   title: ''
   type: RateLimits
   url: https://musicbrainz.org/doc/MusicBrainz_API/Rate_Limiting
-- group: auth
-  title: ''
-  type: Authentication
-  url: https://musicbrainz.org/doc/MusicBrainz_API/Authentication
 - group: build
   title: MusicBrainz Server (canonical implementation)
   type: GitHubRepository
@@ -436,6 +497,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/musicbrainz-data-license.yml
+coverage:
+  checked: '2026-12-11'
+  detail: API documentation page renders via JavaScript, no machine‑readable spec found.
+  evidence:
+  - status: 200
+    url: https://musicbrainz.org/doc/MusicBrainz_API
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-28'
 description: MusicBrainz is an open-source, community-maintained music encyclopedia operated by the MetaBrainz Foundation, a US 501(c)(3) non-profit. It collects metadata about artists, releases, recordings, works, labels, places, areas, events, instruments, series, URLs, and the relationships between them, then exposes the catalog through a free public REST web service at https://musicbrainz.org/ws/2/. The dataset itself is released under CC0 (core data) and CC-BY-NC-SA (supplemental tables), the schema is open, and full database dumps and a live replication feed are available. The web service is read-mostly with authenticated submission endpoints for tags, ratings, collections, barcodes, and ISRCs, and is rate-limited to one request per IP per second with a mandatory descriptive User-Agent header.
 examples:
@@ -485,12 +554,12 @@ overview: 'MusicBrainz is listed with 16 APIs on the [APIs.io](https://apis.io/)
   The MusicBrainz catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  MusicBrainz''s developer surface includes authentication, documentation, engineering blog, CLI, tooling, and 42 more developer resources.'
+  MusicBrainz''s developer surface includes signup flow, changelog, getting-started guide, authentication, documentation, engineering blog, CLI, and 52 more developer resources.'
 plans:
 - name: MusicBrainz Plans Pricing
   plan_count: 3
   slug: musicbrainz-plans-pricing
-random_paper: 21
+random_paper: 15
 rate_limits:
 - limit_count: 4
   name: MusicBrainz Rate Limits
@@ -526,7 +595,7 @@ scopes:
   summary_line: 7 scopes · authorizationCode
 score:
   band: developing
-  composite: 39.3
+  composite: 45.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -541,41 +610,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.76
+    base: 43.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.32
+    uncapped: 45.32
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 35
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.0
   facets:
-    access_clarity: 34.0
-    contract_governance: 27.3
+    access_clarity: 44.7
+    contract_governance: 31.8
     contract_quality: 33.1
-    developer_ergonomics: 53.6
+    developer_ergonomics: 60.9
     discoverability: 71.4
-    operational_transparency: 11.9
+    operational_transparency: 26.2
   previous_composite: 39.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 17
       marker_coverage: 100.0
       total: 17
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -589,6 +661,12 @@ security:
   name: MusicBrainz Domain Security
   slug: musicbrainz-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 2
+skills:
+- name: lookup-artist
+  slug: musicbrainz-lookup-artist
+- name: musicbrainz-submit-user-data
+  slug: musicbrainz-submit-user-data
 slug: musicbrainz
 tags:
 - Music

@@ -36,6 +36,11 @@ apis:
   slug: employeecostaustralia-com-mcp-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/employeecostaustralia-com/capabilities/employeecostaustralia-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/employeecostaustralia-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/employeecostaustralia-com/agentic-access/employeecostaustralia-com-agentic-access.yml
   title: ''
@@ -145,8 +150,8 @@ overview: 'Employee Cost Australia publishes 1 API contract, indexed on the [API
   The Employee Cost Australia catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Employee Cost Australia''s developer surface includes authentication and 18 more developer resources.'
-random_paper: 9
+  Employee Cost Australia''s developer surface includes authentication and 19 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 90

@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 7
@@ -58,16 +60,70 @@ apis:
   baseurl_source: declared
   description: The Accounts API from tickerall-com — 8 operation(s) for accounts.
   name: tickerall-com Accounts API
+  phrasing_intents:
+  - id: getV1Accounts
+    intent: List my connected broker accounts
+    question: Which broker accounts are attached to my API key?
+  - id: getV1AccountsId
+    intent: Get live account info and positions
+    question: What is my account's balance, equity and margin right now?
+  - id: deleteV1AccountsId
+    intent: Remove a broker account from my roster
+    question: How do I disconnect a broker account from my API key without touching the account itself?
+  - id: getV1AccountsIdPositions
+    intent: List current open positions
+    question: What positions does an account hold right now?
+  - id: postV1AccountsIdMigrate
+    intent: Switch an account's terminal type
+    question: Can I switch an account to present itself as a mobile or web terminal?
+  - id: patchV1AccountsIdAlwayshot
+    intent: Keep one account warm 24/7
+    question: How do I keep a single account's connection warm all the time?
+  - id: patchV1Alwayshot
+    intent: Make all eligible accounts always-hot
+    question: Can I make every eligible connection stay warm by default?
+  - id: getV1AlwayshotPending
+    intent: Find accounts needing a credentials refresh
+    question: Which always-hot accounts have no live connection and need a credentials refresh?
+  phrasing_ops: 10
   slug: tickerall-com-accounts-api
 - baseURL: https://api.tickerall.com
   baseurl_source: declared
   description: The Bulk API from tickerall-com — 6 operation(s) for bulk.
   name: tickerall-com Bulk API
+  phrasing_intents:
+  - id: postV1BulkOrders
+    intent: Place many orders across accounts
+    question: How do I send a batch of trades to all my connected accounts at once?
+  - id: postV1BulkPositionsClose
+    intent: Close positions across many accounts
+    question: Can I close every open position across all my accounts in one call?
+  - id: postV1BulkPositionsModify
+    intent: Change stop-loss and take-profit across accounts
+    question: How do I move stop-losses on many positions at once?
+  - id: postV1BulkOrdersCancel
+    intent: Cancel pending orders across accounts
+    question: How do I cancel all my pending limit and stop orders across accounts?
+  - id: postV1BulkOrdersModify
+    intent: Modify pending orders across many accounts
+    question: Can I change stop-loss and take-profit on pending orders across all my broker accounts in one request?
+  - id: getV1BulkAccounts
+    intent: Read live state for many accounts
+    question: What is the connection status and financial state of all my accounts right now?
+  phrasing_ops: 6
   slug: tickerall-com-bulk-api
 - baseURL: https://api.tickerall.com
   baseurl_source: declared
   description: The Candles & History API from tickerall-com — 2 operation(s) for candles & history.
   name: tickerall-com Candles & History API
+  phrasing_intents:
+  - id: getV1AccountsIdCandles
+    intent: Get historical candles from my broker
+    question: How do I pull OHLC bars for a symbol on my connected broker?
+  - id: getV1PublicCandles
+    intent: Read demo candles for sparklines
+    question: Where do the sparklines on tickerall.com get their candle data?
+  phrasing_ops: 2
   slug: tickerall-com-candles-history-api
 - baseURL: https://api.tickerall.com
   baseurl_source: declared
@@ -78,23 +134,79 @@ apis:
   baseurl_source: declared
   description: The Orders API from tickerall-com — 5 operation(s) for orders.
   name: tickerall-com Orders API
+  phrasing_intents:
+  - id: postV1AccountsIdOrders
+    intent: Place a market or pending order
+    question: How do I buy or sell a currency pair immediately?
+  - id: getV1AccountsIdOrders
+    intent: List pending limit and stop orders
+    question: Which pending limit and stop orders are resting on my account?
+  - id: deleteV1AccountsIdOrdersTicket
+    intent: Cancel a resting pending order
+    question: Can I cancel a single limit or stop order that hasn't triggered yet using its ticket?
+  - id: patchV1AccountsIdOrdersTicket
+    intent: Change a pending order's price or targets
+    question: Can I move the trigger price of a pending order?
+  - id: postV1AccountsIdOrdersCancelall
+    intent: Cancel all pending orders
+    question: How do I cancel every pending order on my account at once?
+  - id: deleteV1AccountsIdPositionsTicket
+    intent: Close an open position
+    question: How do I close an open position?
+  - id: patchV1AccountsIdPositionsTicket
+    intent: Change a position's stop-loss or take-profit
+    question: Can I move the stop-loss on an open position?
+  - id: postV1AccountsIdPositionsCloseall
+    intent: Close every open position
+    question: How do I flatten my account by closing all open positions?
+  phrasing_ops: 8
   slug: tickerall-com-orders-api
 - baseURL: https://api.tickerall.com
   baseurl_source: declared
   description: The Sessions API from tickerall-com — 2 operation(s) for sessions.
   name: tickerall-com Sessions API
+  phrasing_intents:
+  - id: postV1Sessions
+    intent: Connect a broker account
+    question: How do I connect my MetaTrader 5 or MT4 broker account to the API?
+  - id: deleteV1SessionsAccountId
+    intent: Disconnect a broker account
+    question: How do I disconnect a broker account and release its connection?
+  phrasing_ops: 2
   slug: tickerall-com-sessions-api
 - baseURL: https://api.tickerall.com
   baseurl_source: declared
   description: The Symbols API from tickerall-com — 2 operation(s) for symbols.
   name: tickerall-com Symbols API
+  phrasing_intents:
+  - id: getV1AccountsIdSymbols
+    intent: List symbols available to trade
+    question: Which symbols can I trade on my account?
+  - id: getV1AccountsIdSymbolspecs
+    intent: Get per-symbol trading specs
+    question: What is the minimum and maximum volume I can trade on each symbol?
+  phrasing_ops: 2
   slug: tickerall-com-symbols-api
 - baseURL: https://api.tickerall.com
   baseurl_source: declared
   description: The Trade History API from tickerall-com — 4 operation(s) for trade history.
   name: tickerall-com Trade History API
+  phrasing_intents:
+  - id: getV1AccountsIdHistory
+    intent: Get closed-trade history for an account
+    question: How do I see the round-trip trades my account closed?
+  - id: getV1AccountsIdDealshistory
+    intent: Get individual deal fills for an account
+    question: How do I see every executed deal fill, not just round-trips?
+  - id: getV1AccountsIdOrdershistory
+    intent: Get historical order history for an account
+    question: How do I see the full lifecycle of every order that reached a terminal state?
+  - id: getV1AccountsIdBalanceoperations
+    intent: Get balance operations for an account
+    question: How do I see deposits, withdrawals and credits on my account?
+  phrasing_ops: 4
   slug: tickerall-com-trade-history-api
-artifact_total: 19
+artifact_total: 18
 common:
 - group: other
   href: https://artifacts.apis.io/tickerall-com/capabilities/tickerall-com-capability-edges.yml
@@ -246,6 +358,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/tickerall-com-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/tickerall/tickerall-skills
 created: '2026-10-31'
 description: Ticker All! provides a hosted MT5 & MT4 broker API that enables developers to integrate trading functionality via REST and WebSocket. It offers real‑time market data, order placement, account management, and copy‑trading capabilities without requiring an EA bridge. The service includes free demo access, tiered pricing, comprehensive documentation, and SDKs for multiple languages, making algorithmic trading implementation straightforward and scalable.
 image: https://tickerall.com/og-card.png
@@ -265,8 +381,8 @@ overview: 'tickerall-com publishes 1 API contract, indexed on the [APIs.io](http
   The tickerall-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  tickerall-com''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, and 27 more developer resources.'
-random_paper: 19
+  tickerall-com''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, and 28 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -280,21 +396,16 @@ rules:
     info: 1
     warn: 2
   slug: tickerall-com-rules
-scopes:
-- name: tickerall-com Scopes
-  scope_count: 0
-  slug: tickerall-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 50.5
+  composite: 48.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.77
+      contribution: 0.38
       facet: regulatory
       mean: 20.6
-      score: 32.4
+      score: 23.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -302,22 +413,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.48
+    base: 49.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.54
+    uncapped: 48.89
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 47.8
     catalog_earned_first_party: 0.0
     catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 46.8
     contract_governance: 22.0
     contract_quality: 62.4
-    developer_ergonomics: 54.2
+    developer_ergonomics: 52.9
     discoverability: 73.2
     operational_transparency: 28.6
   needs_work:
@@ -342,9 +453,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 32.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 23.1
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

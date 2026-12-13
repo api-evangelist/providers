@@ -14,10 +14,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.2
-  scored_at: '2026-11-28'
+  score: 4.4
+  scored_at: '2026-12-12'
 api_count: 23
 apis:
 - description: Endpoints for MLS listings data assembled by Anywhere's MLS Data Platform (MDP), which downloads, processes and enriches listings from multiple MLS sources. Returns listings in canonical RESO format e
@@ -115,6 +117,36 @@ apis:
   slug: anywhere-leads-engine
 artifact_total: 27
 common:
+- group: agent
+  href: https://artifacts.apis.io/anywhere-real-estate/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/anywhere-real-estate/lifecycle/anywhere-real-estate-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/anywhere-real-estate-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/anywhere-real-estate/hosts/anywhere-real-estate-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/anywhere-real-estate-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/anywhere-real-estate/integrations/anywhere-real-estate-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/anywhere-real-estate-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/anywhere-real-estate/vendors/anywhere-real-estate-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/anywhere-real-estate-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/anywhere-real-estate/packages/anywhere-real-estate-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/anywhere-real-estate-packages.yml
 - group: auth
   href: https://artifacts.apis.io/anywhere-real-estate/authentication/anywhere-real-estate-authentication.yml
   title: ''
@@ -174,11 +206,6 @@ common:
   title: ''
   type: Components
   url: components/anywhere-real-estate-components.yml
-- group: agent
-  href: https://artifacts.apis.io/anywhere-real-estate/llms/anywhere-real-estate-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/anywhere-real-estate-llms.txt
 - group: auth
   href: https://artifacts.apis.io/anywhere-real-estate/security/anywhere-real-estate-trust-center.yml
   title: ''
@@ -268,10 +295,6 @@ common:
   title: ''
   type: X (Twitter)
   url: https://x.com/anywhere_re
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/@anywhererealestateinc
 - group: company
   title: ''
   type: InvestorRelations
@@ -308,6 +331,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/anywhere-real-estate-data-license.yml
+coverage:
+  checked: '2026-12-06'
+  detail: API specifications redirect to a login page, preventing access to the OpenAPI document.
+  evidence:
+  - status: 302
+    url: https://developers.anywhere.re/api-product/agentcrmintegration/specification
+  reason: auth-required
+  state: gated
 created: '2026-07-26'
 description: 'Anywhere Real Estate Inc. (formerly Realogy Holdings Corp., NYSE: HOUS) is one of the largest residential real estate services companies in the United States, headquartered at 175 Park Avenue, Madison, New Jersey. It franchises and operates Better Homes and Gardens Real Estate, CENTURY 21, Coldwell Banker, Coldwell Banker Commercial, Corcoran, ERA and Sotheby''s International Realty; runs the Anywhere Advisors brokerage, the Anywhere Integrated Services title and settlement business, the Anywhere Leads referral network and Cartus relocation. Its own home page states that as of January 9, 2026 Anywhere Real Estate and Compass came together as Compass International Holdings. Unusually for a brokerage, Anywhere operates a genuine Apigee-backed developer portal at developers.anywhere.re that publicly lists 23 documented API products spanning MLS and listing data, marketing syndication, transactions, back office, leads, agent recruiting, earnest money, title settlement, relocation
   and user access. Anywhere is a RESO consumer rather than a RESO certificant: its MLS Data Service returns listings in "canonical RESO format" and its Master Data product uses RESO name space convention, but Anywhere appears nowhere in the RESO Certification Status directory. Access is licensed, not open — every specification, Postman collection and SDK page redirects anonymous visitors to login, and both sandbox and production access require an Anywhere review of up to two business days under a binding API Terms of Use and License Agreement.'
@@ -320,42 +351,42 @@ network: true
 overview: 'Anywhere Real Estate is listed with 23 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Real Estate, United States, Property Listings, MLS, and RESO.
 
 
-  Anywhere Real Estate''s developer surface includes authentication, changelog, sandbox, developer portal, documentation, getting-started guide, signup flow, and 36 more developer resources.'
-random_paper: 21
+  Anywhere Real Estate''s developer surface includes authentication, changelog, sandbox, developer portal, documentation, getting-started guide, signup flow, and 40 more developer resources.'
+random_paper: 7
 scopes:
 - name: Anywhere Real Estate Scopes
-  scope_count: 0
+  scope_count: 19
   slug: anywhere-real-estate-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+  summary_line: 19 scopes
 score:
-  band: thin
-  composite: 39.0
+  band: developing
+  composite: 40.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.46
+      contribution: 1.9
       facet: regulatory
       mean: 20.6
-      score: 37.0
+      score: 33.3
       weight: 0.15
-    base: 36.55
+    base: 38.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.01
+    uncapped: 40.03
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
-    access_clarity: 51.1
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 64.3
+    developer_ergonomics: 76.0
     discoverability: 69.6
-    operational_transparency: 33.3
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -366,14 +397,20 @@ score:
   previous_composite: 39.0
   provenance:
     conformance: first-party
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 37.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 33.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -392,7 +429,7 @@ security:
 - kind: trust-center
   name: Anywhere Real Estate Trust Center
   slug: anywhere-real-estate-trust-center
-  summary_line: SOC 1, SOC 2 Type 2, ISO/IEC 27001:2022, SOX, GDPR, EU-US Data Privacy Framework, Cyber Essentials
+  summary_line: SOC 2, ISO 27001, GDPR
 slug: anywhere-real-estate
 tags:
 - Real Estate

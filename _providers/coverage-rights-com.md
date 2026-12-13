@@ -18,7 +18,8 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: open
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.3
-  scored_at: '2026-11-28'
+  score: 12.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Public, read-only Model Context Protocol server (Streamable HTTP, JSON-RPC) exposing Coverage Rights'' published insurance-denial data to AI assistants -- insurer CY2025 CMS-0057-F prior-authorization '
@@ -150,14 +152,14 @@ plans:
 - name: Coverage Rights Plans Pricing
   plan_count: 2
   slug: coverage-rights-com-plans-pricing
-random_paper: 12
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Coverage Rights Rate Limits
   slug: coverage-rights-com-rate-limits
 score:
   band: emerging
-  composite: 21.5
+  composite: 21.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -166,9 +168,9 @@ score:
       mean: 16.6
       score: 12.3
       weight: 0.15
-    base: 22.1
+    base: 21.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.46
+    uncapped: 21.34
   coverage:
     artifact_dirs: 16
     catalog_earned: 45.0
@@ -176,12 +178,12 @@ score:
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 26.2
+    developer_ergonomics: 25.6
     discoverability: 75.0
     operational_transparency: 0.0
   previous_composite: 21.5
@@ -193,8 +195,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 12.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

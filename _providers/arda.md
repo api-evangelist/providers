@@ -11,6 +11,6 @@ layout: provider
 name: arda
 nav: Providers
 network: true
-random_paper: 18
+random_paper: 16
 slug: arda
 ---

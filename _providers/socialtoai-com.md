@@ -15,13 +15,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-28'
+  score: 37.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -59,54 +61,104 @@ apis:
   baseurl_source: declared
   description: The Account API from socialtoai-com — 1 operation(s) for account.
   name: socialtoai-com Account API
+  phrasing_intents:
+  - id: account
+    intent: Check my API key's account balance and plan
+    question: How much credit is left on my API key?
+  phrasing_ops: 1
   slug: socialtoai-com-account-api
 - baseURL: https://api.socialtoai.com/v1
   baseurl_source: declared
   description: The Call API from socialtoai-com — 1 operation(s) for call.
   name: socialtoai-com Call API
+  phrasing_intents:
+  - id: call
+    intent: Call a platform-specific catalog interface
+    question: How do I search a TikTok hashtag with the catalog?
+  phrasing_ops: 1
   slug: socialtoai-com-call-api
 - baseURL: https://api.socialtoai.com/v1
   baseurl_source: declared
   conformant_ops: 0
   description: The Capabilities API from socialtoai-com — 1 operation(s) for capabilities.
   name: socialtoai-com Capabilities API
+  phrasing_intents:
+  - id: capabilities
+    intent: List what I can call per platform
+    question: Which social platforms can I call right now, and how many credits does each action cost?
+  phrasing_ops: 1
   slug: socialtoai-com-capabilities-api
 - baseURL: https://api.socialtoai.com/v1
   baseurl_source: declared
   description: The Comments API from socialtoai-com — 1 operation(s) for comments.
   name: socialtoai-com Comments API
+  phrasing_intents:
+  - id: comments
+    intent: Read the comments on a social media post
+    question: How do I read the comments under a TikTok or X post?
+  phrasing_ops: 1
   slug: socialtoai-com-comments-api
 - baseURL: https://api.socialtoai.com/v1
   baseurl_source: declared
   description: The Detail API from socialtoai-com — 1 operation(s) for detail.
   name: socialtoai-com Detail API
+  phrasing_intents:
+  - id: detail
+    intent: Get one social media post by id or link
+    question: How do I fetch a single post from a social platform by its id?
+  phrasing_ops: 1
   slug: socialtoai-com-detail-api
 - baseURL: https://api.socialtoai.com/v1
   baseurl_source: declared
   description: The Find API from socialtoai-com — 1 operation(s) for find.
   name: socialtoai-com Find API
+  phrasing_intents:
+  - id: find
+    intent: Find the right capability for a plain-language query
+    question: How do I find the capability that can answer a plain-language question about social media?
+  phrasing_ops: 1
   slug: socialtoai-com-find-api
 - baseURL: https://api.socialtoai.com/v1
   baseurl_source: declared
   description: The Search API from socialtoai-com — 1 operation(s) for search.
   name: socialtoai-com Search API
+  phrasing_intents:
+  - id: search
+    intent: Search a social platform for content
+    question: Can I search TikTok for videos posted in the last week?
+  phrasing_ops: 1
   slug: socialtoai-com-search-api
 - baseURL: https://api.socialtoai.com/v1
   baseurl_source: declared
   description: The Trending API from socialtoai-com — 1 operation(s) for trending.
   name: socialtoai-com Trending API
+  phrasing_intents:
+  - id: trending
+    intent: Read a platform's trending list
+    question: What is trending on TikTok right now?
+  phrasing_ops: 1
   slug: socialtoai-com-trending-api
 - baseURL: https://api.socialtoai.com/v1
   baseurl_source: declared
   description: The User Posts API from socialtoai-com — 1 operation(s) for user posts.
   name: socialtoai-com User Posts API
+  phrasing_intents:
+  - id: user_posts
+    intent: List what one account has published
+    question: How do I see every post an account has published?
+  phrasing_ops: 1
   slug: socialtoai-com-user-posts-api
 - baseURL: https://api.socialtoai.com/v1
   baseurl_source: declared
   description: The User Profile API from socialtoai-com — 1 operation(s) for user profile.
   name: socialtoai-com User Profile API
+  phrasing_intents:
+  - id: user_profile
+    intent: Get a social media account's public profile
+    question: How do I get the name, bio and follower count of a public account?
+  phrasing_ops: 1
   slug: socialtoai-com-user-profile-api
-artifact_total: 25
+artifact_total: 24
 common:
 - group: other
   href: https://artifacts.apis.io/socialtoai-com/overlays/socialtoai-com-openapi-overlay.yaml
@@ -274,6 +326,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/socialtoai-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/socialtoai/socialtoai-skills
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -330,12 +386,12 @@ overview: 'socialtoai-com publishes 1 API contract, indexed on the [APIs.io](htt
   The socialtoai-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  socialtoai-com''s developer surface includes changelog, authentication, sandbox, documentation, API reference, getting-started guide, support, and 29 more developer resources.'
+  socialtoai-com''s developer surface includes changelog, authentication, sandbox, documentation, API reference, getting-started guide, support, and 30 more developer resources.'
 plans:
 - name: socialtoai-com Plans Pricing
   plan_count: 5
   slug: socialtoai-com-plans-pricing
-random_paper: 24
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: socialtoai-com Rate Limits
@@ -353,21 +409,16 @@ rules:
     info: 1
     warn: 1
   slug: socialtoai-com-rules
-scopes:
-- name: socialtoai-com Scopes
-  scope_count: 0
-  slug: socialtoai-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 59.8
+  composite: 58.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 17.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -375,9 +426,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.78
+    base: 58.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.77
+    uncapped: 58.12
   coverage:
     artifact_dirs: 42
     catalog_earned: 74.8
@@ -385,12 +436,12 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
     contract_quality: 70.6
-    developer_ergonomics: 58.8
+    developer_ergonomics: 57.4
     discoverability: 75.0
     operational_transparency: 33.3
   needs_work:
@@ -415,9 +466,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

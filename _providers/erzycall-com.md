@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: self
     auth_clarity: served
+    cli: quarter
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.1
-  scored_at: '2026-11-28'
+  score: 45.8
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: ErzyCall API provides call handling, outbound follow‑ups, and WhatsApp messaging endpoints.
@@ -59,6 +61,11 @@ asyncapis:
   name: Erzycall Com Webhooks
   slug: erzycall-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/erzycall-com/capabilities/erzycall-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/erzycall-com-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/erzycall-com/rate-limits/erzycall-com-rate-limits.yml
   title: ''
@@ -183,6 +190,10 @@ common:
   title: ''
   type: Website
   url: https://erzycall.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://erzycall.com/.well-known/agent-skills/index.json
 created: '2026-11-07'
 description: ErzyCall is an AI-powered communications platform that provides inbound call handling, outbound follow‑ups, and WhatsApp conversations for businesses. It leverages artificial intelligence to answer calls, schedule callbacks, and engage customers via WhatsApp, aiming to ensure no customer call is missed and to streamline outreach.
 image: https://www.erzycall.com/hero-illustration.png
@@ -221,12 +232,12 @@ overview: 'ErzyCall is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The ErzyCall catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  ErzyCall''s developer surface includes CLI, authentication, pricing, engineering blog, API reference, getting-started guide, documentation, and 20 more developer resources.'
+  ErzyCall''s developer surface includes CLI, authentication, pricing, engineering blog, API reference, getting-started guide, documentation, and 22 more developer resources.'
 plans:
 - name: ErzyCall Plans Pricing
   plan_count: 7
   slug: erzycall-com-plans-pricing
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 2
   name: ErzyCall Rate Limits
@@ -246,7 +257,7 @@ rules:
   slug: erzycall-com-rules
 score:
   band: developing
-  composite: 45.5
+  composite: 45.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -255,22 +266,22 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 44.95
+    base: 44.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.48
+    uncapped: 45.06
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 77.8
     catalog_earned_first_party: 20.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 35.7
-    developer_ergonomics: 59.5
+    developer_ergonomics: 57.4
     discoverability: 78.6
     operational_transparency: 26.2
   needs_work:
@@ -294,8 +305,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -37,11 +37,10 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -171,7 +170,7 @@ modified: '2026-06-13'
 name: Manifold
 nav: Providers
 network: true
-overview: 'Manifold publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Authorization Code Grant API, Signature Grant API, and 5 more. Tagged areas include NFT, Creator Tools, Smart Contracts, Blockchain, and Web3.
+overview: 'Manifold publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorization Code Grant API, Signature Grant API, and 5 more. Tagged areas include NFT, Creator Tools, Smart Contracts, Blockchain, and Web3.
 
 
   The Manifold catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -182,7 +181,7 @@ plans:
 - name: Manifold Plans Pricing
   plan_count: 1
   slug: manifold-plans-pricing
-random_paper: 10
+random_paper: 2
 rate_limits:
 - limit_count: 3
   name: Manifold Rate Limits
@@ -201,7 +200,7 @@ rules:
   slug: manifold-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 25.5
+  composite: 23.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -216,9 +215,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 28.47
+    base: 26.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.5
+    uncapped: 23.9
   coverage:
     artifact_dirs: 16
     catalog_earned: 45.3
@@ -230,11 +229,11 @@ score:
   facets:
     access_clarity: 4.3
     contract_governance: 9.8
-    contract_quality: 56.0
+    contract_quality: 49.6
     developer_ergonomics: 21.4
     discoverability: 66.1
     operational_transparency: 11.9
-  previous_composite: 25.5
+  previous_composite: 23.9
   provenance:
     agentic_access: derived
     contracts:
@@ -248,8 +247,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

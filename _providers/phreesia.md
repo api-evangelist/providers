@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 5
 apis:
 - description: Digital intake, consent, and clinical questionnaire capture - logic-driven interviews customized per patient and delivered as mobile intake in 20+ languages. Completed intake, consent, and patient-rep
@@ -124,7 +126,7 @@ overview: 'Phreesia is listed with 5 APIs on the [APIs.io](https://apis.io/) net
 
 
   Phreesia''s developer surface includes engineering blog, documentation, and 8 more developer resources.'
-random_paper: 17
+random_paper: 9
 score:
   band: minimal
   composite: 9.5
@@ -136,9 +138,9 @@ score:
       mean: 12.1
       score: 3.9
       weight: 0.15
-    base: 10.75
+    base: 10.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.52
+    uncapped: 9.46
   coverage:
     artifact_dirs: 7
     catalog_earned: 35.0
@@ -151,7 +153,7 @@ score:
     access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 62.5
     operational_transparency: 0.0
   previous_composite: 9.5
@@ -162,8 +164,8 @@ score:
     regime: Health
     regime_id: health
     score: 3.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

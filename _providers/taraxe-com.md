@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Developer documentation for Taraxe's AI assistant platform, covering MCP integration and available endpoints.
@@ -193,7 +195,7 @@ overview: 'Taraxe is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
 
 
   Taraxe''s developer surface includes documentation and 19 more developer resources.'
-random_paper: 21
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -218,9 +220,9 @@ score:
       mean: 15.1
       score: 28.2
       weight: 0.15
-    base: 23.44
+    base: 23.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.41
+    uncapped: 25.37
   coverage:
     artifact_dirs: 15
     catalog_earned: 51.8
@@ -233,9 +235,17 @@ score:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 23.9
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 76.7
     operational_transparency: 14.3
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - france
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - europe
+    - france-iberia
   previous_composite: 25.4
   provenance:
     conformance: derived
@@ -251,8 +261,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -1,9 +1,9 @@
 ---
 access_model:
   confidence: medium
-  label: Freemium
+  label: Enterprise
   onboarding: unknown
-  pricing: freemium
+  pricing: enterprise
   public: false
   source:
   - plans
@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-11-28'
+  score: 39.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 238
   human_in_the_loop: 1
@@ -51,7 +53,7 @@ agentic_access:
   operation_count: 501
   slug: akamai-agentic-access
   summary_line: 501 operations · 238 acting · 1 human-in-the-loop
-api_count: 12
+api_count: 13
 apis:
 - description: Adaptive Media Delivery supports Token Authentication. You can apply it to generate unique tokens and include them in requests for your content. Akamai validates these tokens to grant access to your m
   name: Akamai Access Revocation API
@@ -263,11 +265,6 @@ apis:
   description: Get status information about your activations and activation requests.
   name: Akamai Activation status API
   slug: akamai-activation-status-api
-- baseURL_template: https://{hostname}/appsec/v1
-  baseurl_source: spec_template
-  description: Manage your security configuration activations.
-  name: Akamai Activations API
-  slug: akamai-activations-api
 - baseURL_template: https://{hostname}/papi/v1
   baseurl_source: spec_template
   description: The Active property hostnames API from Akamai — 2 operation(s) for active property hostnames.
@@ -398,16 +395,6 @@ apis:
   description: Get comprehensive details about a security configuration version.
   name: Akamai Configuration version export API
   slug: akamai-configuration-version-export-api
-- baseURL_template: https://{hostname}/api-definitions/v2
-  baseurl_source: spec_template
-  description: The Contracts and groups API from Akamai — 4 operation(s) for contracts and groups.
-  name: Akamai Contracts and groups API
-  slug: akamai-contracts-and-groups-api
-- baseURL_template: https://{hostname}/edgeworkers/v1
-  baseurl_source: spec_template
-  description: The Contracts API from Akamai — 1 operation(s) for contracts.
-  name: Akamai Contracts API
-  slug: akamai-contracts-api
 - baseURL_template: https://{hostname}/appsec/v1
   baseurl_source: spec_template
   description: The Cookie Settings API from Akamai — 1 operation(s) for cookie settings.
@@ -423,11 +410,6 @@ apis:
   description: Purge by content provider (CP) code.
   name: Akamai CP code API
   slug: akamai-cp-code-api
-- baseURL_template: https://{hostname}/cprg/v1
-  baseurl_source: spec_template
-  description: The CP codes API from Akamai — 2 operation(s) for cp codes.
-  name: Akamai CP codes API
-  slug: akamai-cp-codes-api
 - baseURL_template: https://{hostname}/papi/v1
   baseurl_source: spec_template
   description: The Custom behaviors API from Akamai — 2 operation(s) for custom behaviors.
@@ -488,11 +470,6 @@ apis:
   description: The Elements API from Akamai — 1 operation(s) for elements.
   name: Akamai Elements API
   slug: akamai-elements-api
-- baseURL_template: https://{hostname}/api-definitions/v2
-  baseurl_source: spec_template
-  description: The Endpoints API from Akamai — 10 operation(s) for endpoints.
-  name: Akamai Endpoints API
-  slug: akamai-endpoints-api
 - baseURL_template: https://{hostname}/cps/v2
   baseurl_source: spec_template
   description: The Enrollments API from Akamai — 4 operation(s) for enrollments.
@@ -638,11 +615,6 @@ apis:
   description: Manage your post-activation validations and CNAME your hostnames to Akamai in order to go live.
   name: 'Akamai Onboarding: Post-activation validation API'
   slug: akamai-onboarding-post-activation-validation-api
-- baseURL_template: https://{hostname}/edgekv/v1
-  baseurl_source: spec_template
-  description: The Permission groups API from Akamai — 4 operation(s) for permission groups.
-  name: Akamai Permission groups API
-  slug: akamai-permission-groups-api
 - baseURL_template: https://{hostname}/api-definitions/v2
   baseurl_source: spec_template
   description: The Personally identifiable information API from Akamai — 6 operation(s) for personally identifiable information.
@@ -663,16 +635,6 @@ apis:
   description: Manage your prefetch request protections. When enabled, your application firewall rules inspect internal requests, which are those between your origin and Akamai's servers, for the file types you spec
   name: Akamai Prefetch requests API
   slug: akamai-prefetch-requests-api
-- baseURL_template: https://{hostname}/cprg/v1
-  baseurl_source: spec_template
-  description: The Products API from Akamai — 3 operation(s) for products.
-  name: Akamai Products API
-  slug: akamai-products-api
-- baseURL_template: https://{hostname}/edgeworkers/v1
-  baseurl_source: spec_template
-  description: The Properties API from Akamai — 6 operation(s) for properties.
-  name: Akamai Properties API
-  slug: akamai-properties-api
 - baseURL_template: https://{hostname}/papi/v1
   baseurl_source: spec_template
   description: The Property activations API from Akamai — 2 operation(s) for property activations.
@@ -858,11 +820,6 @@ apis:
   description: Manage your slow POST protection settings for your security policies.
   name: Akamai Slow POST protections API
   slug: akamai-slow-post-protections-api
-- baseURL_template: https://{hostname}/appsec/v1
-  baseurl_source: spec_template
-  description: Manage the email subscriptions for features within a specific security configuration.
-  name: Akamai Subscriptions API
-  slug: akamai-subscriptions-api
 - baseURL_template: https://{hostname}/ccu/v3
   baseurl_source: spec_template
   description: Purge by URL or by Akamai resource locator (ARL).
@@ -883,11 +840,6 @@ apis:
   description: The Validations API from Akamai — 1 operation(s) for validations.
   name: Akamai Validations API
   slug: akamai-validations-api
-- baseURL_template: https://{hostname}/api-definitions/v2
-  baseurl_source: spec_template
-  description: The Versions API from Akamai — 11 operation(s) for versions.
-  name: Akamai Versions API
-  slug: akamai-versions-api
 - baseURL_template: https://{hostname}/appsec/v1
   baseurl_source: spec_template
   description: Manage your WAF attack groups.
@@ -933,12 +885,95 @@ apis:
   description: The Watermark limits API from Akamai — 2 operation(s) for watermark limits.
   name: Akamai Watermark limits API
   slug: akamai-watermark-limits-api
+- baseURL_template: https://{hostname}/adaptive-acceleration/v1
+  baseurl_source: spec_template
+  description: Get information about your Adaptive Acceleration report for an Ion property.
+  name: Akamai Property report API
+  slug: akamai-property-report-api
+- baseURL_template: https://{hostname}/appsec/v1
+  baseurl_source: spec_template
+  description: Manage your security configuration activations.
+  name: Akamai Activations API
+  slug: akamai-activations-api
+- baseURL_template: https://{hostname}/appsec/v1
+  baseurl_source: spec_template
+  description: The Contracts and groups API from Akamai — 4 operation(s) for contracts and groups.
+  name: Akamai Contracts and groups API
+  slug: akamai-contracts-and-groups-api
+- baseURL_template: https://{hostname}/edgeworkers/v1
+  baseurl_source: spec_template
+  description: The Contracts API from Akamai — 1 operation(s) for contracts.
+  name: Akamai Contracts API
+  slug: akamai-contracts-api
+- baseURL_template: https://{hostname}/cprg/v1
+  baseurl_source: spec_template
+  description: The CP codes API from Akamai — 2 operation(s) for cp codes.
+  name: Akamai CP codes API
+  slug: akamai-cp-codes-api
+- baseURL_template: https://{hostname}/appsec/v1
+  baseurl_source: spec_template
+  description: The Endpoints API from Akamai — 10 operation(s) for endpoints.
+  name: Akamai Endpoints API
+  slug: akamai-endpoints-api
 - baseURL_template: https://{hostname}/api-definitions/v2
   baseurl_source: spec_template
   description: The Graph QL API from Akamai — 1 operation(s) for graph ql.
   name: Akamai Graph QL API
   slug: akamai-graph-ql-api
-artifact_total: 1000
+- baseURL_template: https://{hostname}/edgekv/v1
+  baseurl_source: spec_template
+  description: The Permission Groups API from Akamai — 4 operation(s) for permission groups.
+  name: Akamai Permission Groups API
+  slug: akamai-permission-groups-api
+- baseURL_template: https://{hostname}/cprg/v1
+  baseurl_source: spec_template
+  description: The Products API from Akamai — 3 operation(s) for products.
+  name: Akamai Products API
+  slug: akamai-products-api
+- baseURL_template: https://{hostname}/edgeworkers/v1
+  baseurl_source: spec_template
+  description: The Properties API from Akamai — 6 operation(s) for properties.
+  name: Akamai Properties API
+  slug: akamai-properties-api
+- baseURL_template: https://{hostname}/appsec/v1
+  baseurl_source: spec_template
+  description: Manage the email subscriptions for features within a specific security configuration.
+  name: Akamai Subscriptions API
+  slug: akamai-subscriptions-api
+- baseURL_template: https://{hostname}/edgeworkers/v1
+  baseurl_source: spec_template
+  description: The Versions API from Akamai — 11 operation(s) for versions.
+  name: Akamai Versions API
+  slug: akamai-versions-api
+- baseURL_template: https://{hostname}/api-definitions/v2
+  baseurl_source: spec_template
+  description: The Filter operations API from Akamai, part of the API Definitions v2 API, for filter operations.
+  name: Akamai Filter operations API
+  slug: akamai-filter-operations-api
+- baseURL_template: https://{hostname}/api-definitions/v2
+  baseurl_source: spec_template
+  description: The Multistep groups API from Akamai, part of the API Definitions v2 API, for multistep groups.
+  name: Akamai Multistep groups API
+  slug: akamai-multistep-groups-api
+- baseURL_template: https://{hostname}/api-definitions/v2
+  baseurl_source: spec_template
+  description: The Resource operations API from Akamai, part of the API Definitions v2 API, for resource operations.
+  name: Akamai Resource operations API
+  slug: akamai-resource-operations-api
+- baseURL_template: https://{hostname}/api-definitions/v2
+  baseurl_source: spec_template
+  description: The Resources and operations API from Akamai, part of the API Definitions v2 API, for resources and operations.
+  name: Akamai Resources and operations API
+  slug: akamai-resources-and-operations-api
+- baseURL_template: https://{hostname}/api-definitions/v2
+  baseurl_source: spec_template
+  description: The Verify operations API from Akamai, part of the API Definitions v2 API, for verify operations.
+  name: Akamai Verify operations API
+  slug: akamai-verify-operations-api
+- description: Akamai provides a comprehensive set of REST APIs for managing and configuring their platform services, including API security, CDN, edge computing, and security products. The APIs use the Akamai EdgeG
+  name: Akamai APIs
+  slug: akamai-apis
+artifact_total: 1014
 asyncapis:
 - description: ''
   name: Akamai Event Surface
@@ -1398,6 +1433,46 @@ collections:
   name: 'Akamai: API Endpoint Definition Access tokens Watermark limits API'
   slug: open-akamai-watermark-limits-api
 common:
+- group: design
+  href: https://artifacts.apis.io/akamai/json-ld/akamai-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/akamai-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/akamai/rules/akamai-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/akamai-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/akamai/rules/akamai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/akamai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/akamai/rules/akamai-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/akamai-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/akamai/vocabulary/akamai-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/akamai-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/akamai/hosts/akamai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/akamai-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/akamai/integrations/akamai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/akamai-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/akamai/vendors/akamai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/akamai-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/akamai/plans/akamai-plans-pricing.yml
   title: ''
@@ -1447,16 +1522,6 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/akamai/akamai-apis
-- group: build
-  href: https://artifacts.apis.io/akamai/packages/akamai-packages.yml
-  title: ''
-  type: Packages
-  url: packages/akamai-packages.yml
-- group: build
-  href: https://artifacts.apis.io/akamai/packages/akamai-packages.yml
-  title: ''
-  type: SDKs
-  url: packages/akamai-packages.yml
 - group: agent
   href: https://artifacts.apis.io/akamai/well-known/akamai-well-known.yml
   title: ''
@@ -1522,16 +1587,6 @@ common:
   title: ''
   type: Deprecation
   url: lifecycle/akamai-lifecycle.yml
-- group: auth
-  href: https://artifacts.apis.io/akamai/security/akamai-vulnerability-disclosure.yml
-  title: ''
-  type: VulnerabilityDisclosure
-  url: security/akamai-vulnerability-disclosure.yml
-- group: auth
-  href: https://artifacts.apis.io/akamai/security/akamai-vulnerability-disclosure.yml
-  title: ''
-  type: Security
-  url: security/akamai-vulnerability-disclosure.yml
 - group: start
   href: https://artifacts.apis.io/akamai/sandbox/akamai-sandbox.yml
   title: ''
@@ -1542,11 +1597,6 @@ common:
   title: ''
   type: Conventions
   url: conventions/akamai-conventions.yml
-- group: operate
-  href: https://artifacts.apis.io/akamai/changelog/akamai-changelog.yml
-  title: ''
-  type: ChangeLog
-  url: changelog/akamai-changelog.yml
 - group: build
   href: https://artifacts.apis.io/akamai/cli/akamai-cli.yml
   title: ''
@@ -1630,6 +1680,22 @@ common:
   title: ''
   type: StatusPage
   url: https://www.akamaistatus.com/
+- group: company
+  title: ''
+  type: Website
+  url: https://www.akamai.com/products/api-security
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/akamai/edge-skills
+coverage:
+  checked: '2026-12-06'
+  detail: Access to OpenAPI spec at developers.akamai.com/openapi.json returns HTTP 403, indicating authentication is required.
+  evidence:
+  - status: 403
+    url: https://developers.akamai.com/openapi.json
+  reason: auth-required
+  state: gated
 created: '2025-01-08'
 description: Akamai is a global content delivery network (CDN), cloud services, and cybersecurity company that helps organizations deliver fast, reliable, and secure digital experiences. Akamai's intelligent edge platform spans over 4,000 locations in 130+ countries, enabling customers to accelerate content delivery, protect against cyberattacks, and run cloud applications at the edge of the internet.
 examples:
@@ -3507,6 +3573,11 @@ json_structures:
 - name: Akamai Structure
   property_count: 0
   slug: akamai-structure
+jsonld:
+- class_count: 3
+  name: Akamai Context
+  property_count: 23
+  slug: akamai-context
 layout: provider
 mcp_servers:
 - description: Akamai publishes one official Model Context Protocol server, akamai-cloud-mcp, covering Akamai Cloud (Linode). It is read-only by construction - a GET-only HTTP client, an allowlist serializer and a r
@@ -3516,18 +3587,18 @@ modified: '2026-05-30'
 name: Akamai
 nav: Providers
 network: true
-overview: 'Akamai publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 203 APIs, including DataStream 2 API V2, Identity Cloud Webhooks V3 API, Access tokens API, and 200 more. Tagged areas include CDN, Cloud, Edge Computing, Networks, and Platform.
+overview: 'Akamai publishes 13 API contracts, indexed on the [APIs.io](https://apis.io/) network as 210 APIs, including DataStream 2 API V2, Identity Cloud Webhooks V3 API, Access tokens API, and 207 more. Tagged areas include CDN, Cloud, Edge Computing, Networks, and Platform.
 
 
-  The Akamai catalog on APIs.io includes 1 event-driven AsyncAPI specification and 2 Spectral governance rulesets.
+  The Akamai catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Akamai''s developer surface includes API reference, getting-started guide, signup flow, sandbox, changelog, CLI, developer portal, and 43 more developer resources.'
+  Akamai''s developer surface includes API reference, getting-started guide, signup flow, sandbox, CLI, developer portal, documentation, and 48 more developer resources.'
 plans:
 - name: Akamai Plans Pricing
   plan_count: 3
   slug: akamai-plans-pricing
-random_paper: 14
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: Akamai Rate Limits
@@ -3544,6 +3615,18 @@ rules:
     info: 2
     warn: 3
   slug: akamai-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 99
+  extends:
+  - spectral:oas
+  name: Akamai API Rules
+  rule_count: 58
+  severity_counts:
+    error: 41
+    hint: 0
+    info: 3
+    warn: 14
+  slug: akamai-rules
 - authorship: generated
   effective_rule_count: 67
   extends:
@@ -3563,39 +3646,47 @@ scopes:
   summary_line: 37 scopes · authorizationCode
 score:
   band: developing
-  composite: 53.8
+  composite: 46.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.59
+      contribution: 0.83
       facet: regulatory
       mean: 15.1
-      score: 32.4
+      score: 20.6
       weight: 0.15
+    - against: base
+      contribution: -4.76
+      facet: open_source
+      score: 0.0
+      weight: 0.1
     - against: peer mean
       contribution: 2.62
       facet: upsert
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 48.6
+    base: 47.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.82
+    uncapped: 46.27
   coverage:
-    artifact_dirs: 41
-    catalog_earned: 44.5
+    artifact_dirs: 46
+    catalog_earned: 57.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 70.5
+    catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -7.5
   facets:
     access_clarity: 17.0
-    contract_governance: 13.6
-    contract_quality: 56.2
-    developer_ergonomics: 73.2
+    contract_governance: 31.8
+    contract_quality: 60.8
+    developer_ergonomics: 66.9
     discoverability: 68.3
-    operational_transparency: 61.9
+    operational_transparency: 38.1
+  open_source:
+    applies: true
+    score: 0.0
   previous_composite: 53.8
   provenance:
     agentic_access: derived
@@ -3604,7 +3695,7 @@ score:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
-      total: 138
+      total: 144
     mcp: first-party
     skills: derived
   regulatory:
@@ -3612,10 +3703,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 20.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 33.3
@@ -3624,11 +3715,23 @@ security:
 - kind: domain-security
   name: Akamai Domain Security
   slug: akamai-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Akamai Vulnerability Disclosure
   slug: akamai-vulnerability-disclosure
   summary_line: Hackerone
+skill_count: 5
+skills:
+- name: akamai-create-and-retrieve-resource
+  slug: akamai-create-and-retrieve-resource
+- name: akamai-onboarding-activation-status
+  slug: akamai-onboarding-activation-status
+- name: akamai-onboarding-create-and-configure
+  slug: akamai-onboarding-create-and-configure
+- name: akamai-register-and-verify-endpoint
+  slug: akamai-register-and-verify-endpoint
+- name: akamai-subscription-manage
+  slug: akamai-subscription-manage
 slug: akamai
 tags:
 - CDN
@@ -3637,6 +3740,12 @@ tags:
 - Networks
 - Platform
 - Security
+- API Discovery
+- API Security
+- Cloud Security
+- Posture Management
+- Runtime Protection
+- Threat Protection
 use_cases:
 - description: Broadcasters and OTT platforms deliver live and on-demand video at scale using Akamai Media Services.
   name: Media Streaming

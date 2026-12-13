@@ -1,54 +1,110 @@
 ---
 access_model:
-  confidence: low
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
   public: false
   source:
   - plans
+  - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: documented
     event_surface_described: documented
     idempotency: false
-    markdown_negotiation: na
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 8.7
-  scored_at: '2026-11-28'
+  score: 30.6
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
-- description: 'REST API for ambient clinical documentation: upload audio or open a WebSocket stream, generate structured SOAP / custom-template clinical notes, extract medical codes (ICD-10, CPT, SNOMED), and receiv'
-  name: Sully AI Scribe API
+- baseURL: https://api.sully.ai
+  baseurl_source: declared
+  description: 'Clinical AI REST API at https://api.sully.ai: Sully M1 chat completions (OpenAI-compatible, under /openai/v1), synchronous note generation (POST /v3/notes; asynchronous /v2/notes for legacy customers)'
+  name: Sully AI API
   slug: scribe
-artifact_total: 5
+artifact_total: 17
 common:
+- group: build
+  href: https://artifacts.apis.io/sully-ai/mcp/sully-ai-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/sully-ai-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/sully-ai/mcp/sully-ai-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/sully-ai-mcp.yml
+- group: design
+  href: https://artifacts.apis.io/sully-ai/rules/sully-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sully-ai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sully-ai/json-ld/sully-ai-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/sully-ai-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/sully-ai/vocabulary/sully-ai-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/sully-ai-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/sully-ai/data-model/sully-ai-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/sully-ai-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/sully-ai/conventions/sully-ai-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/sully-ai-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/sully-ai/authentication/sully-ai-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/sully-ai-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/sully-ai/errors/sully-ai-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/sully-ai-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/sully-ai/conformance/sully-ai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/sully-ai-conformance.yml
 - group: commercial
   href: https://artifacts.apis.io/sully-ai/plans/sully-ai-plans-pricing.yml
   title: ''
@@ -126,6 +182,10 @@ common:
   title: ''
   type: GettingStarted
   url: https://www.sully.ai/help-center/get-started
+- group: agent
+  title: ''
+  type: LLMsTxt
+  url: https://docs.sully.ai/llms.txt
 - group: operate
   title: ''
   type: ChangeLog
@@ -133,7 +193,11 @@ common:
 - group: start
   title: ''
   type: DeveloperPortal
-  url: https://api.sully.ai`
+  url: https://www.sully.ai/api
+- group: start
+  title: ''
+  type: SignUp
+  url: https://dashboard.api.sully.ai/
 - group: auth
   href: https://artifacts.apis.io/sully-ai/security/sully-ai-trust-center.yml
   title: ''
@@ -205,83 +269,151 @@ common:
   title: ''
   type: DataLicense
   url: data-license/sully-ai-data-license.yml
-coverage:
-  checked: '2026-10-29'
-  detail: Documentation exists but no OpenAPI/AsyncAPI/GraphQL spec was found.
-  evidence:
-  - status: 200
-    url: https://docs.sully.ai/
-  reason: no-machine-readable-spec
-  state: unreadable
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.sully.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.sully.ai/.well-known/skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://legacy.docs.sully.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://legacy.docs.sully.ai/.well-known/skills/index.json
 created: '2026-05-24'
-description: Sully AI is a US-based healthcare AI company that ships a portfolio of "AI employees" for clinical and administrative work — including an AI Scribe that turns patient conversations into structured, HIPAA-compliant notes, an AI Receptionist for scheduling and front desk, an AI Triage Nurse for patient engagement, an AI Medical Coder for autonomous ICD-10 coding, an AI Pharmacist, and an AI Consultant for chart prep. The platform integrates with Epic, Cerner, MEDITECH, Athenahealth, Allscripts, Veradigm, and 50+ other EHRs. Beyond the end-user products, Sully exposes a public REST API covering audio transcription (file upload and real-time WebSocket streaming), clinical note generation (SOAP and custom templates), medical coding extraction (ICD-10, CPT, SNOMED), note templates, and a medical consensus alpha feature, with asynchronous results delivered over webhooks. Official Apache-2.0 licensed TypeScript/Node and Python SDKs are published under the sullyai GitHub org, and an
-  Odiggo-maintained sully-api-demo repo showcases end-to-end usage. Sully's revenue model is SaaS subscriptions to healthcare providers, hospitals, and digital health platforms.
+description: 'Sully.ai is a US healthcare AI company that sells a team of "AI employees" for clinical and administrative work, including an AI Scribe, AI Receptionist, AI Triage Nurse, AI Medical Coder, AI Pharmacist and AI Consultant, integrated with EHRs such as Epic, Cerner, MEDITECH and Athenahealth. Its developer program (www.sully.ai/api, docs.sully.ai) exposes the same clinical intelligence as public APIs at https://api.sully.ai: Sully M1, a general-purpose clinical LLM behind an OpenAI-compatible Chat Completions endpoint; synchronous clinical note generation from a transcript and a caller-supplied template (v3, with v2 kept for legacy customers); Text to JSON extraction against a caller-supplied JSON Schema; prerecorded audio transcription; and streaming transcription over WebSocket. REST requests authenticate with X-Account-Id and X-Api-Key headers, API keys are issued from the dashboard at dashboard.api.sully.ai, and official TypeScript and Python SDKs are published under the
+  sullyai GitHub org. A medical coding (ICD-10-CM) API is listed as coming soon.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/sully-ai.png
+json_schemas:
+- name: DeleteV1NotesNoteidResponse
+  property_count: 4
+  slug: sully-ai-delete-v1-notes-noteid-response
+- name: GetV1NotesNoteidResponse
+  property_count: 5
+  slug: sully-ai-get-v1-notes-noteid-response
+- name: GetV2NotesNoteidResponse
+  property_count: 5
+  slug: sully-ai-get-v2-notes-noteid-response
+- name: PostV1NotesRequest
+  property_count: 11
+  slug: sully-ai-post-v1-notes-request
+- name: PostV1UtilsTextToJsonRequest
+  property_count: 2
+  slug: sully-ai-post-v1-utils-text-to-json-request
+- name: PostV2AudioTranscriptionsRequest
+  property_count: 3
+  slug: sully-ai-post-v2-audio-transcriptions-request
+- name: PostV2NotesRequest
+  property_count: 3
+  slug: sully-ai-post-v2-notes-request
+- name: PostV3NotesRequest
+  property_count: 3
+  slug: sully-ai-post-v3-notes-request
+jsonld:
+- class_count: 14
+  name: Sully Ai Context
+  property_count: 25
+  slug: sully-ai-context
 layout: provider
-modified: '2026-05-24'
+mcp_servers:
+- description: Remote MCP server at docs.sully.ai; 3 tools listed.
+  name: Sully Developer Docs MCP
+  slug: sully-developer-docs-mcp
+modified: '2026-12-06'
 name: Sully AI
 nav: Providers
 network: true
 overview: 'Sully AI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Healthcare, Health Tech, Medical AI, Clinical AI, and AI Scribe.
 
 
-  Sully AI''s developer surface includes pricing, getting-started guide, changelog, documentation, engineering blog, support, GitHub presence, and 28 more developer resources.'
+  The Sully AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Sully AI''s developer surface includes authentication, pricing, getting-started guide, changelog, signup flow, documentation, engineering blog, and 44 more developer resources.'
 plans:
 - name: Sully AI Plans Pricing
   plan_count: 5
   slug: sully-ai-plans-pricing
-random_paper: 10
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Sully AI Rate Limits
   slug: sully-ai-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 86
+  extends:
+  - spectral:oas
+  name: Sully AI API Rules
+  rule_count: 45
+  severity_counts:
+    error: 43
+    hint: 0
+    info: 1
+    warn: 1
+  slug: sully-ai-rules
 score:
-  band: developing
-  composite: 45.9
+  band: strong
+  composite: 56.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 1.69
       facet: regulatory
       mean: 12.1
-      score: 19.5
+      score: 23.4
       weight: 0.15
-    base: 44.81
+    base: 54.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.92
+    uncapped: 56.27
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 49.0
+    artifact_dirs: 32
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 66.0
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.4
   facets:
     access_clarity: 89.4
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 57.1
-    discoverability: 83.9
+    contract_governance: 22.0
+    contract_quality: 26.2
+    developer_ergonomics: 64.4
+    discoverability: 75.0
     operational_transparency: 54.8
   previous_composite: 45.9
   provenance:
-    mcp: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 23.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/sully-ai/sully-ai-2026-06-20T194647.png
 security:
+- kind: authentication
+  name: Sully AI Authentication
+  slug: sully-ai-authentication
+  summary_line: 3 schemes
 - kind: domain-security
   name: Sully AI Domain Security
   slug: sully-ai-domain-security

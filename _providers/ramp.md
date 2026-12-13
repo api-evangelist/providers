@@ -15,38 +15,39 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
-    dry_run_mode: na
-    dynamic_client_registration: false
-    error_semantics: false
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: verified
-    idempotency: na
+    idempotency: verified
     markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
-    reversibility_documented: na
+    reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
-    well_known_catalog: false
+    unattended_agent_grants: served
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 39.8
-  scored_at: '2026-11-28'
+  score: 62.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -54,63 +55,146 @@ agentic_access:
   operation_count: 12
   slug: ramp-agentic-access
   summary_line: 12 operations
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.ramp.com/developer/v1
   baseurl_source: declared
   description: General ledger account resources used to map Ramp activity to accounting systems.
   name: Ramp Accounts API
+  phrasing_intents:
+  - id: listAccountingAccounts
+    intent: List general ledger accounts
+    question: Which general ledger accounts are set up for my organization?
+  phrasing_ops: 1
   slug: ramp-accounts-api
 - baseURL: https://api.ramp.com/developer/v1
   baseurl_source: declared
   description: Audit events recording activity within a Ramp organization.
   name: Ramp Audit Logs API
+  phrasing_intents:
+  - id: listAuditEvents
+    intent: List audit log events
+    question: Who changed settings in our Ramp account recently?
+  phrasing_ops: 1
   slug: ramp-audit-logs-api
 - baseURL: https://api.ramp.com/developer/v1
   baseurl_source: declared
   description: Bill pay records and approval workflows.
   name: Ramp Bills API
+  phrasing_intents:
+  - id: listBills
+    intent: List bills
+    question: Which bills have I issued?
+  phrasing_ops: 1
   slug: ramp-bills-api
 - baseURL: https://api.ramp.com/developer/v1
   baseurl_source: declared
   description: Physical and virtual cards issued to users and departments.
   name: Ramp Cards API
+  phrasing_intents:
+  - id: listCards
+    intent: List cards
+    question: Which cards are on my account?
+  phrasing_ops: 1
   slug: ramp-cards-api
 - baseURL: https://api.ramp.com/developer/v1
   baseurl_source: declared
   description: Department records used to organize spend.
   name: Ramp Departments API
+  phrasing_intents:
+  - id: listDepartments
+    intent: List departments
+    question: Which departments exist in my Ramp account?
+  phrasing_ops: 1
   slug: ramp-departments-api
 - baseURL: https://api.ramp.com/developer/v1
   baseurl_source: declared
   description: Location records used to organize spend.
   name: Ramp Locations API
+  phrasing_intents:
+  - id: listLocations
+    intent: List company locations
+    question: Which company locations are set up in Ramp?
+  phrasing_ops: 1
   slug: ramp-locations-api
 - baseURL: https://api.ramp.com/developer/v1
   baseurl_source: declared
   description: Out-of-pocket reimbursement requests.
   name: Ramp Reimbursements API
+  phrasing_intents:
+  - id: listReimbursements
+    intent: List reimbursements
+    question: Which reimbursements have been processed for my Ramp account?
+  phrasing_ops: 1
   slug: ramp-reimbursements-api
 - baseURL: https://api.ramp.com/developer/v1
   baseurl_source: declared
   description: Card statement records.
   name: Ramp Statements API
+  phrasing_intents:
+  - id: listStatements
+    intent: List statements
+    question: Which statements have been issued for my account?
+  phrasing_ops: 1
   slug: ramp-statements-api
 - baseURL: https://api.ramp.com/developer/v1
   baseurl_source: declared
   description: Card and bill transactions across the organization.
   name: Ramp Transactions API
+  phrasing_intents:
+  - id: listTransactions
+    intent: List transactions
+    question: Which transactions has my organization made?
+  - id: getTransaction
+    intent: Retrieve a transaction
+    question: What are the details of one transaction?
+  phrasing_ops: 2
   slug: ramp-transactions-api
 - baseURL: https://api.ramp.com/developer/v1
   baseurl_source: declared
   description: User accounts within a Ramp organization.
   name: Ramp Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users in the account
+    question: Who are the users in my Ramp account?
+  phrasing_ops: 1
   slug: ramp-users-api
 - baseURL: https://api.ramp.com/developer/v1
   baseurl_source: declared
   description: Vendor records used by accounting integrations and bill pay workflows.
   name: Ramp Vendors API
+  phrasing_intents:
+  - id: listAccountingVendors
+    intent: List accounting software vendors
+    question: Which accounting software vendors can I connect to?
+  phrasing_ops: 1
   slug: ramp-vendors-api
+- baseURL: https://api.ramp.com/developer/v1
+  baseurl_source: declared
+  description: The Health API from Ramp, for health.
+  name: Ramp Health API
+  slug: ramp-health-api
+- baseURL: https://api.ramp.com/developer/v1
+  baseurl_source: declared
+  description: The legacy API from Ramp, for legacy.
+  name: Ramp Legacy API
+  slug: ramp-legacy-api
+- baseURL: https://api.ramp.com/developer/v1
+  baseurl_source: declared
+  description: The Oauth API from Ramp, for oauth.
+  name: Ramp OAuth API
+  slug: ramp-oauth-api
+- baseURL: https://api.ramp.com/developer/v1
+  baseurl_source: declared
+  description: The ramp_data API from Ramp, for ramp_data.
+  name: Ramp Ramp Data API
+  slug: ramp-ramp-data-api
+- baseURL: https://api.ramp.com/developer/v1
+  baseurl_source: declared
+  description: The Register API from Ramp, for register.
+  name: Ramp Register API
+  slug: ramp-register-api
 arazzos:
 - description: Resolve a transaction's card and user, then pull the user and card directories for attribution.
   name: Ramp Attribute Transaction To Cardholder
@@ -166,7 +250,7 @@ arazzos:
 - description: List transactions, retrieve the first in full, then pull GL accounts for coding.
   name: Ramp Trace Transaction To Account Detail
   slug: ramp-trace-transaction-to-account-detail-workflow
-artifact_total: 67
+artifact_total: 72
 asyncapis:
 - description: Event-driven surface for the Ramp Developer API. Ramp delivers webhook events to subscriber-provided HTTPS endpoints whenever state changes occur on resources such as transactions, bills, reimbursemen
   name: Ramp Developer API Webhooks
@@ -212,6 +296,148 @@ collections:
   name: Ramp Developer Accounts Vendors API
   slug: open-ramp-vendors-api
 common:
+- group: design
+  href: https://artifacts.apis.io/ramp/rules/ramp-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ramp-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ramp/rules/ramp-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ramp-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ramp/rules/ramp-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ramp-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ramp/asyncapi/ramp-developer-api-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/ramp-developer-api-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/ramp/data-model/ramp-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/ramp-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/ramp/conventions/ramp-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/ramp-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/ramp/conventions/ramp-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/ramp-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.ramp.com/
+- group: design
+  href: https://artifacts.apis.io/ramp/errors/ramp-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ramp-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/ramp/conformance/ramp-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ramp-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/ramp/overlays/ramp-accounts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/ramp-accounts-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/ramp/llms/ramp-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/ramp-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/ramp/mcp/ramp-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/ramp-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/ramp/well-known/ramp-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ramp-security.txt
+- group: auth
+  href: https://artifacts.apis.io/ramp/well-known/ramp-mcp-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ramp-mcp-security.txt
+- group: auth
+  href: https://artifacts.apis.io/ramp/well-known/ramp-docs-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ramp-docs-security.txt
+- group: auth
+  href: https://artifacts.apis.io/ramp/well-known/ramp-community-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ramp-community-security.txt
+- group: auth
+  href: https://artifacts.apis.io/ramp/well-known/ramp-app-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ramp-app-security.txt
+- group: auth
+  href: https://artifacts.apis.io/ramp/well-known/ramp-api-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ramp-api-security.txt
+- group: auth
+  href: https://artifacts.apis.io/ramp/well-known/ramp-agents-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ramp-agents-security.txt
+- group: auth
+  href: https://artifacts.apis.io/ramp/well-known/ramp-accountants-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ramp-accountants-security.txt
+- group: agent
+  href: https://artifacts.apis.io/ramp/well-known/ramp-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ramp-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ramp/hosts/ramp-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ramp-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/ramp/integrations/ramp-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/ramp-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/ramp/vendors/ramp-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ramp-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/ramp/packages/ramp-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/ramp-packages.yml
+- group: build
+  href: https://artifacts.apis.io/ramp/packages/ramp-packages.yml
+  title: ''
+  type: Packages
+  url: packages/ramp-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://ramp.com/security
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://support.ramp.com/getting-started-as-an-admin
 - group: commercial
   href: https://artifacts.apis.io/ramp/plans/ramp-plans-pricing.yml
   title: ''
@@ -442,6 +668,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/ramp-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/ramp-public/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/ramp-public/cursor-plugin
 created: '2025-02-17'
 description: Ramp is a finance automation platform that combines corporate cards, expense management, accounts payable, vendor management, and accounting integrations into a single product. The Ramp Developer API enables developers to access and manage Ramp account data, build applications for the Ramp App Center reaching over 25,000 Ramp customers, and automate financial workflows by integrating Ramp into existing systems.
 examples:
@@ -497,13 +731,13 @@ modified: '2026-05-30'
 name: Ramp
 nav: Providers
 network: true
-overview: 'Ramp publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Accounts API, Audit Logs API, Bills API, and 8 more. Tagged areas include Finance, Spend Management, Corporate Cards, Expense Management, and Accounts Payable.
+overview: 'Ramp publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Accounts API, Audit Logs API, Bills API, and 13 more. Tagged areas include Finance, Spend Management, Corporate Cards, Expense Management, and Accounts Payable.
 
 
   The Ramp catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Ramp''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, support, and 43 more developer resources.'
+  Ramp''s developer surface includes getting-started guide, authentication, documentation, signup flow, pricing, engineering blog, support, and 73 more developer resources.'
 plans:
 - name: Ramp Plans Pricing
   plan_count: 3
@@ -511,7 +745,7 @@ plans:
 - name: Ramp Price Estimates
   plan_count: 0
   slug: ramp-price-estimates
-random_paper: 16
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: Ramp Rate Limits
@@ -558,56 +792,62 @@ scopes:
   slug: ramp-scopes
   summary_line: 12 scopes · clientCredentials
 score:
-  band: developing
-  composite: 53.7
+  band: strong
+  composite: 62.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.24
+      contribution: 3.77
       facet: regulatory
       mean: 19.5
-      score: 41.1
+      score: 44.6
       weight: 0.15
-    base: 50.49
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 58.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.73
+    uncapped: 62.87
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 47
     catalog_earned: 81.0
     catalog_earned_first_party: 12.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.2
   facets:
-    access_clarity: 89.4
-    contract_governance: 27.3
-    contract_quality: 69.6
-    developer_ergonomics: 3.6
-    discoverability: 75.0
-    operational_transparency: 28.6
+    access_clarity: 95.7
+    contract_governance: 31.8
+    contract_quality: 67.7
+    developer_ergonomics: 28.4
+    discoverability: 85.0
+    operational_transparency: 35.7
   previous_composite: 53.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 100.0
+      callable: 68.8
       derived: 0
       marker_coverage: 0.0
-      total: 11
+      total: 16
     mcp: first-party
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 41.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 44.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    applies: true
+    score: 11.1
 screenshot: https://apis.io/screenshots/ramp/ramp-2026-06-20T192620.png
 security:
 - kind: authentication

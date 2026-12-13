@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 0
 artifact_total: 10
 common:
@@ -117,6 +116,14 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://magnific.ai/privacy
+coverage:
+  checked: '2026-12-10'
+  detail: Provider only offers a web app and no public API spec; attempts to fetch OpenAPI files returned 200 but were HTML shells without spec.
+  evidence:
+  - status: 200
+    url: https://docs.magnific.com/openapi/magnific-api-v2-openapi.yaml
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-25'
 description: Magnific is a Spanish AI image enhancement startup, founded in 2023 by Javi Lopez and Emilio Nicolas, best known for its AI image upscaler and enhancer that hallucinates believable new detail at higher resolutions. The product line expanded from the original Upscaler into Relight (AI-driven scene relighting), Structure (compose-from-sketch), Style Transfer, Mystic (text-to-image), and Fluffy (consistent characters). Magnific was acquired by Freepik in May 2024 and continues to operate under the Magnific brand while powering Freepik's image enhancement surface. There is no publicly documented developer API for Magnific itself; access is via the web application at magnific.ai (now magnific.com) and through the Freepik AI suite, where related image generation and upscaling capabilities are exposed via the Freepik API. Customer support is handled through an Intercom-backed help center and the founders maintain a high-visibility presence on X/Twitter.
 features:
@@ -139,7 +146,7 @@ overview: 'Magnific is profiled on the [APIs.io](https://apis.io/) network. Tagg
 
 
   Magnific''s developer surface includes signup flow, pricing, support, engineering blog, and 14 more developer resources.'
-random_paper: 11
+random_paper: 13
 score:
   band: minimal
   composite: 7.1
@@ -178,15 +185,14 @@ score:
     - europe
     - france-iberia
   previous_composite: 7.1
-  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

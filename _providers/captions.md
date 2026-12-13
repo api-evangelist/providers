@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-28'
+  score: 36.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 5
@@ -115,7 +117,7 @@ apis:
   description: The Videos v2 API from Captions — 2 operation(s) for videos v2.
   name: Captions Videos v2 API
   slug: captions-videos-v2-api
-artifact_total: 39
+artifact_total: 68
 collections:
 - collection_type: open
   name: Captions AI Creator & AI Ads API
@@ -145,6 +147,56 @@ collections:
   name: Mirage Video Audio Videos API
   slug: open-captions-videos-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/captions/plans/captions-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/captions-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/captions/rules/captions-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/captions-rules.yml
+- group: design
+  href: https://artifacts.apis.io/captions/rules/captions-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/captions-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/captions/json-ld/captions-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/captions-context.jsonld
+- group: operate
+  href: https://artifacts.apis.io/captions/changelog/captions-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/captions-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/captions/conventions/captions-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/captions-conventions.yml
+- group: agent
+  href: https://artifacts.apis.io/captions/well-known/captions-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/captions-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/captions/hosts/captions-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/captions-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/captions/integrations/captions-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/captions-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/captions/vendors/captions-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/captions-vendors.yml
 - group: other
   href: https://artifacts.apis.io/captions/capabilities/captions-capability-edges.yml
   title: ''
@@ -167,6 +219,10 @@ common:
   title: ''
   type: APIReference
   url: https://captions.ai/help/api-reference
+- group: company
+  title: ''
+  type: Website
+  url: https://captions.ai
 - group: start
   title: ''
   type: GettingStarted
@@ -199,10 +255,6 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/captions-ai
-- group: company
-  title: ''
-  type: Website
-  url: https://captions.ai
 - group: operate
   title: ''
   type: StatusPage
@@ -271,10 +323,6 @@ common:
   title: ''
   type: Plans
   url: plans/captions-plans.yml
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/captionsapp
 - group: other
   title: ''
   type: X
@@ -333,6 +381,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/captions-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://captions.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://captions.ai/.well-known/skills/index.json
 created: '2026-07-17'
 description: 'Captions is an AI video editor and generator built by Mirage, an AI research company headquartered in New York City. The consumer and enterprise apps automate the most time-consuming parts of video production — cutting scenes, adding B-roll, inserting music and sound effects, generating and styling captions, dubbing into 30+ languages, correcting eye contact, and generating entirely new videos from a text prompt or a selfie via AI Avatars, AI Actors, and AI Twins. The Mirage Video API (api.mirage.app) exposes this pipeline to developers: asynchronous AI video generation, adding stylized captions to videos, caption-template discovery, text-to-speech audio, and meta text overlays. Authentication is a simple x-api-key header, keys are minted in the Mirage platform dashboard, and long-running jobs are polled for status.'
 examples:
@@ -355,12 +411,96 @@ finops:
   template: true
 image: https://captions.ai/logo256.png
 json_schemas:
+- name: AdsSubmitRequest
+  property_count: 5
+  slug: captions-ads-submit-request
+- name: ApiKeyInfo
+  property_count: 6
+  slug: captions-api-key-info
+- name: Body_create_captioned_video_v1_videos_captions_post
+  property_count: 3
+  slug: captions-body-create-captioned-video-v1-videos-captions-post
+- name: Body_create_meta_text_overlay_v1_meta_text_overlays_post
+  property_count: 8
+  slug: captions-body-create-meta-text-overlay-v1-meta-text-overlays-post
+- name: Body_create_video_generation_v1_videos_post
+  property_count: 4
+  slug: captions-body-create-video-generation-v1-videos-post
 - name: MACaptionTemplate
   property_count: 5
   slug: captions-caption-template
+- name: CatalogPage[PublicAvatar]
+  property_count: 3
+  slug: captions-catalog-page-public-avatar
+- name: CatalogPage[PublicVoice]
+  property_count: 3
+  slug: captions-catalog-page-public-voice
+- name: CreateApiKeyResponse
+  property_count: 2
+  slug: captions-create-api-key-response
 - name: CreatorJobPollResponse
   property_count: 4
   slug: captions-creator-job
+- name: CreatorListResponse
+  property_count: 2
+  slug: captions-creator-list-response
+- name: CreatorSubmitRequest
+  property_count: 4
+  slug: captions-creator-submit-request
+- name: FalBridgeLifecycleResponse
+  property_count: 1
+  slug: captions-fal-bridge-lifecycle-response
+- name: FalBridgeReferenceToVideoRequest
+  property_count: 4
+  slug: captions-fal-bridge-reference-to-video-request
+- name: FalBridgeStatusResponse
+  property_count: 7
+  slug: captions-fal-bridge-status-response
+- name: FalBridgeSubmitResponse
+  property_count: 3
+  slug: captions-fal-bridge-submit-response
+- name: FalBridgeTextToVideoRequest
+  property_count: 4
+  slug: captions-fal-bridge-text-to-video-request
+- name: MACaptionTemplateList
+  property_count: 3
+  slug: captions-macaption-template-list
+- name: MACaptionTemplate
+  property_count: 5
+  slug: captions-macaption-template
+- name: MAVideo
+  property_count: 14
+  slug: captions-mavideo
+- name: MetaTextOverlay
+  property_count: 7
+  slug: captions-meta-text-overlay
+- name: MirageVideoAPIV2Video
+  property_count: 9
+  slug: captions-mirage-video-apiv2-video
+- name: PollRequest
+  property_count: 1
+  slug: captions-poll-request
+- name: PollResponse
+  property_count: 3
+  slug: captions-poll-response
+- name: RateLimitOverrideCreateRequest
+  property_count: 3
+  slug: captions-rate-limit-override-create-request
+- name: RateLimitOverrideResponse
+  property_count: 7
+  slug: captions-rate-limit-override-response
+- name: RateLimitOverrideUpdateRequest
+  property_count: 2
+  slug: captions-rate-limit-override-update-request
+- name: RetentionPurgeResponse
+  property_count: 4
+  slug: captions-retention-purge-response
+- name: SubmitResponse
+  property_count: 1
+  slug: captions-submit-response
+- name: TTSRequest
+  property_count: 2
+  slug: captions-ttsrequest
 - name: MAVideo
   property_count: 12
   slug: captions-video
@@ -377,10 +517,10 @@ network: true
 overview: 'Captions publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Audio API, Health API, Internal API, and 9 more. Tagged areas include Company, Video, Artificial Intelligence, Video Editing, and Video Generation.
 
 
-  The Captions catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Captions catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Captions'' developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 34 more developer resources.'
+  Captions'' developer surface includes changelog, developer portal, documentation, API reference, getting-started guide, support, engineering blog, and 45 more developer resources.'
 plans:
 - name: Captions Plans Pricing
   plan_count: 6
@@ -388,7 +528,7 @@ plans:
 - name: Captions Plans
   plan_count: 5
   slug: captions-plans
-random_paper: 7
+random_paper: 25
 rate_limits:
 - limit_count: 6
   name: Captions Rate Limits
@@ -405,9 +545,21 @@ rules:
     info: 1
     warn: 4
   slug: captions-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 97
+  extends:
+  - spectral:oas
+  name: Captions API Rules
+  rule_count: 56
+  severity_counts:
+    error: 44
+    hint: 0
+    info: 3
+    warn: 9
+  slug: captions-rules
 score:
   band: strong
-  composite: 57.1
+  composite: 57.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -422,22 +574,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.24
+    base: 57.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.12
+    uncapped: 57.3
   coverage:
-    artifact_dirs: 40
-    catalog_earned: 58.8
+    artifact_dirs: 46
+    catalog_earned: 69.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 56.3
+    catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 68.1
-    contract_governance: 41.7
-    contract_quality: 57.0
-    developer_ergonomics: 58.9
+    access_clarity: 57.4
+    contract_governance: 45.5
+    contract_quality: 65.5
+    developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 40.5
   jurisdiction:
@@ -450,10 +602,10 @@ score:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 15.0
+      callable: 16.7
       derived: 0
-      marker_coverage: 50.0
-      total: 20
+      marker_coverage: 83.3
+      total: 12
     mcp: derived
     skills: derived
   regulatory:
@@ -462,8 +614,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -480,11 +632,11 @@ security:
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3
 skills:
-- name: Add stylized captions to a video
+- name: add-stylized-captions-to-a-video
   slug: captions-add-captions
-- name: Generate an AI avatar video and retrieve the result
+- name: generate-an-ai-avatar-video-and-retrieve-the-result
   slug: captions-generate-avatar-video
-- name: Synthesize speech audio from text
+- name: synthesize-speech-audio-from-text
   slug: captions-text-to-speech
 slug: captions
 tags:
@@ -499,5 +651,6 @@ tags:
 - AI Avatars
 - Content Creation
 - Media
+- Machine Learning
 website: https://captions.ai
 ---

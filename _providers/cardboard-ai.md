@@ -1,12 +1,17 @@
 ---
 access_model:
-  confidence: low
-  label: Paid
-  onboarding: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Paid · Self-serve signup
+  onboarding: self-serve
   pricing: paid
   public: false
   source:
   - plans
+  - authentication
+  - scopes
   - security
   trial: false
   try_now: false
@@ -14,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,15 +47,25 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 30.6
-  scored_at: '2026-11-28'
+  score: 32.4
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
-- description: API documented at Cardboard AI MCP docs, providing video editing operations. No machine‑readable contract was found; the docs are HTML pages without OpenAPI/GraphQL/etc.
-  name: Cardboard AI API
+- description: Remote Model Context Protocol server for the Cardboard video editor. Claude connects at /claude and ChatGPT and other clients at /mcp; tools list, create and inspect projects, edit the timeline with u
+  name: Cardboard MCP Server
   slug: cardboard-ai-api
-artifact_total: 5
+artifact_total: 7
 common:
+- group: auth
+  href: https://artifacts.apis.io/cardboard-ai/authentication/cardboard-ai-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/cardboard-ai-authentication.yml
+- group: auth
+  href: https://artifacts.apis.io/cardboard-ai/scopes/cardboard-ai-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/cardboard-ai-scopes.yml
 - group: agent
   href: https://artifacts.apis.io/cardboard-ai/mcp/cardboard-ai-hosted-mcp.yml
   title: ''
@@ -164,7 +181,7 @@ common:
 - group: docs
   title: ''
   type: Documentation
-  url: https://docs.cardboard.ai/
+  url: https://docs.cardboard.ai/mcp
 - group: auth
   href: https://artifacts.apis.io/cardboard-ai/security/cardboard-ai-vulnerability-disclosure.yml
   title: ''
@@ -204,65 +221,91 @@ common:
   title: ''
   type: DataLicense
   url: data-license/cardboard-ai-data-license.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.cardboard.ai/mcp/first-video
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.cardboard.ai/signup
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://cardboard.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.cardboard.ai/.well-known/agent-skills/index.json
 coverage:
-  checked: '2026-11-26'
-  detail: Docs are served as HTML pages without a machine‑readable OpenAPI spec; attempts to fetch common spec URLs returned 404 or HTML shells.
+  detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
+  - status: 401
+    url: https://mcp.cardboard.ai/mcp
+  - status: 401
+    url: https://www.cardboard.ai/api/graphql
+  - status: 401
+    url: https://www.cardboard.ai/api/mcp
   - status: 200
-    url: https://docs.cardboard.ai/mcp
-  reason: js-rendered-docs
-  state: unreadable
+    url: https://www.cardboard.ai
+  reason: partner-login
+  state: gated
 created: '2026-10-29'
-description: Cardboard AI provides a cloud‑based video editing platform that leverages AI to automate cutting, captioning, and effects for creators and marketers. Users can upload raw footage, select style presets, and let the system generate polished clips ready for social media, webinars, or internal communications. The service includes collaborative tools, brand‑consistent templates, and integrations with popular storage and publishing platforms. Backed by Y‑Combinator, Cardboard AI aims to democratize high‑quality video production for teams of any size.
+description: Cardboard is an agentic AI video editor (Y Combinator W26) for individuals and teams, in the browser and as a Mac app. Users bring in footage, describe the edit in plain words, and the agent cuts, trims, reorders, titles, colors, captions and exports the video. Cardboard also runs a remote MCP server (streamable HTTP, OAuth) at mcp.cardboard.ai so Claude, ChatGPT and agents built on Composio can edit and export Cardboard projects; paid plans start with Lite at $8/month.
 image: https://www.cardboard.ai/images/marketing/og-make-a-video-about-anything.jpg
 layout: provider
 mcp_servers:
-- description: Remote MCP server at mcp.cardboard.ai requiring OAuth.
-  name: Cardboard MCP Server
-  slug: cardboard-ai-hosted-mcp-yml
-modified: '2026-10-29'
+- description: Cardboard is an agentic AI video editor; its remote MCP server lets Claude, ChatGPT and agents (via Composio) upload footage, edit a project timeline, add titles and audio, preview and export MP4 vide
+  name: Cardboard MCP server
+  slug: cardboard-mcp-server
+modified: '2026-12-02'
 name: Cardboard
 nav: Providers
 network: true
-overview: 'Cardboard is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Video Editing, AI Generation, Browser App, Mac App, and Generative AI.
+overview: 'Cardboard is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include AI Generation, AI Agents, Browser App, Generative AI, and MCP.
 
 
-  Cardboard''s developer surface includes changelog, support, pricing, engineering blog, documentation, and 28 more developer resources.'
+  Cardboard''s developer surface includes authentication, changelog, support, pricing, engineering blog, documentation, getting-started guide, and 32 more developer resources.'
 plans:
 - name: Cardboard Plans Pricing
   plan_count: 4
   slug: cardboard-ai-plans-pricing
-random_paper: 7
+random_paper: 1
+scopes:
+- name: Cardboard Scopes
+  scope_count: 2
+  slug: cardboard-ai-scopes
+  summary_line: 2 scopes
 score:
-  band: thin
-  composite: 32.8
+  band: developing
+  composite: 40.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.55
+      contribution: 2.91
       facet: regulatory
       mean: 17.9
-      score: 28.2
+      score: 37.3
       weight: 0.15
-    base: 31.28
+    base: 37.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.83
+    uncapped: 40.84
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 44.0
+    artifact_dirs: 22
+    catalog_earned: 49.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 71.0
+    catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
-    discoverability: 76.7
+    developer_ergonomics: 45.8
+    discoverability: 85.0
     operational_transparency: 38.1
-  previous_composite: 32.8
+  previous_composite: 39.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -271,9 +314,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 37.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -281,6 +324,10 @@ score:
     reason: no_specs
 screenshot: https://apis.io/screenshots/cardboard-ai/cardboard-ai-2026-11-03T123313.png
 security:
+- kind: authentication
+  name: Cardboard Authentication
+  slug: cardboard-ai-authentication
+  summary_line: 1 scheme
 - kind: domain-security
   name: Cardboard Domain Security
   slug: cardboard-ai-domain-security
@@ -291,10 +338,12 @@ security:
   summary_line: security.txt · contact published
 slug: cardboard-ai
 tags:
-- Video Editing
 - AI Generation
+- AI Agents
 - Browser App
-- Mac App
 - Generative AI
+- MCP
+- Mac App
+- Video Editing
 website: https://www.cardboard.ai
 ---

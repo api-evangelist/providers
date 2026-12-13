@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 0
@@ -239,7 +241,7 @@ plans:
 - name: SmartPDF Plans Pricing
   plan_count: 3
   slug: smartpdf-ru-plans-pricing
-random_paper: 23
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -255,7 +257,7 @@ rules:
   slug: smartpdf-ru-rules
 score:
   band: developing
-  composite: 50.3
+  composite: 50.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -270,9 +272,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.45
+    base: 50.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.27
+    uncapped: 50.03
   coverage:
     artifact_dirs: 22
     catalog_earned: 74.8
@@ -280,19 +282,29 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.3
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 68.2
-    developer_ergonomics: 50.0
+    developer_ergonomics: 48.8
     discoverability: 75.0
     operational_transparency: 7.1
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - russia
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - cee
+    - europe
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 50.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -308,8 +320,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

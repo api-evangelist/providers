@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 77
   human_in_the_loop: 6
@@ -56,156 +58,524 @@ apis:
   baseurl_source: declared
   description: The Accountpermissions API from Amazon Inspector — 1 operation(s) for accountpermissions.
   name: Amazon Inspector Accountpermissions API
+  phrasing_intents:
+  - id: ListAccountPermissions
+    intent: List permissions for Inspector account settings
+    question: What permissions does my account have to configure Inspector?
+  phrasing_ops: 1
   slug: amazon-inspector-accountpermissions-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Codesnippet API from Amazon Inspector — 1 operation(s) for codesnippet.
   name: Amazon Inspector Codesnippet API
+  phrasing_intents:
+  - id: BatchGetCodeSnippet
+    intent: Get code snippets from findings
+    question: Can I pull the actual code snippets from findings that had code vulnerabilities?
+  phrasing_ops: 1
   slug: amazon-inspector-codesnippet-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Configuration API from Amazon Inspector — 2 operation(s) for configuration.
   name: Amazon Inspector Configuration API
+  phrasing_intents:
+  - id: GetConfiguration
+    intent: Get the scan configuration
+    question: What scan settings are configured for my account?
+  - id: UpdateConfiguration
+    intent: Update the scan configuration
+    question: How do I change the scan settings for my account?
+  phrasing_ops: 2
   slug: amazon-inspector-configuration-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Coverage API from Amazon Inspector — 2 operation(s) for coverage.
   name: Amazon Inspector Coverage API
+  phrasing_intents:
+  - id: ListCoverage
+    intent: List Inspector coverage details
+    question: Which resources in my environment are covered by Inspector scanning?
+  - id: ListCoverageStatistics
+    intent: List Inspector coverage statistics
+    question: What percentage of my resources are covered by Inspector scanning?
+  phrasing_ops: 2
   slug: amazon-inspector-coverage-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Delegatedadminaccounts API from Amazon Inspector — 4 operation(s) for delegatedadminaccounts.
   name: Amazon Inspector Delegatedadminaccounts API
+  phrasing_intents:
+  - id: DisableDelegatedAdminAccount
+    intent: Disable the delegated administrator for Inspector2
+    question: How do I remove the delegated Inspector2 administrator for my organization?
+  - id: EnableDelegatedAdminAccount
+    intent: Enable the delegated admin account
+    question: How do I make Inspector the delegated administrator for my organization?
+  - id: GetDelegatedAdminAccount
+    intent: Get the delegated admin account
+    question: Which account is currently the Inspector delegated administrator?
+  - id: ListDelegatedAdminAccounts
+    intent: List delegated admin accounts
+    question: Which accounts have been set up as Inspector delegated administrators?
+  phrasing_ops: 4
   slug: amazon-inspector-delegatedadminaccounts-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Disable API from Amazon Inspector — 1 operation(s) for disable.
   name: Amazon Inspector Disable API
+  phrasing_intents:
+  - id: Disable
+    intent: Disable Inspector scans for accounts
+    question: How do I turn off Amazon Inspector scans for my accounts?
+  phrasing_ops: 1
   slug: amazon-inspector-disable-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Ec2deepinspectionconfiguration API from Amazon Inspector — 3 operation(s) for ec2deepinspectionconfiguration.
   name: Amazon Inspector Ec2deepinspectionconfiguration API
+  phrasing_intents:
+  - id: GetEc2DeepInspectionConfiguration
+    intent: Get EC2 deep inspection settings
+    question: Is EC2 deep inspection turned on for my account?
+  - id: UpdateEc2DeepInspectionConfiguration
+    intent: Turn EC2 deep inspection on or off
+    question: How do I turn on EC2 deep inspection for my account?
+  - id: UpdateOrgEc2DeepInspectionConfiguration
+    intent: Update organization deep inspection paths
+    question: How do I set custom paths for deep inspection across my organization?
+  phrasing_ops: 3
   slug: amazon-inspector-ec2deepinspectionconfiguration-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Ec2deepinspectionstatus API from Amazon Inspector — 2 operation(s) for ec2deepinspectionstatus.
   name: Amazon Inspector Ec2deepinspectionstatus API
+  phrasing_intents:
+  - id: BatchGetMemberEc2DeepInspectionStatus
+    intent: Get deep inspection status for member accounts
+    question: Is deep inspection turned on for the member accounts in my organization?
+  - id: BatchUpdateMemberEc2DeepInspectionStatus
+    intent: Activate or deactivate deep inspection for members
+    question: How do I turn on deep inspection for several member accounts?
+  phrasing_ops: 2
   slug: amazon-inspector-ec2deepinspectionstatus-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Enable API from Amazon Inspector — 1 operation(s) for enable.
   name: Amazon Inspector Enable API
+  phrasing_intents:
+  - id: Enable
+    intent: Enable Inspector scans for accounts
+    question: How do I turn on Amazon Inspector scans for my accounts?
+  phrasing_ops: 1
   slug: amazon-inspector-enable-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Encryptionkey API from Amazon Inspector — 3 operation(s) for encryptionkey.
   name: Amazon Inspector Encryptionkey API
+  phrasing_intents:
+  - id: GetEncryptionKey
+    intent: Get the encryption key for a scan type
+    question: Which KMS key is used to encrypt findings for a given scan type?
+  - id: ResetEncryptionKey
+    intent: Reset the encryption key back to AWS-owned
+    question: How do I stop using my own KMS key for encryption?
+  - id: UpdateEncryptionKey
+    intent: Use a different KMS key for encryption
+    question: Can I switch the KMS key used to encrypt findings?
+  phrasing_ops: 3
   slug: amazon-inspector-encryptionkey-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Filters API from Amazon Inspector — 4 operation(s) for filters.
   name: Amazon Inspector Filters API
+  phrasing_intents:
+  - id: CreateFilter
+    intent: Create a filter or suppression rule
+    question: How do I create a filter that suppresses findings matching certain criteria?
+  - id: DeleteFilter
+    intent: Delete a filter
+    question: How do I delete a filter I no longer need?
+  - id: ListFilters
+    intent: List filters and suppression rules
+    question: Which filters and suppression rules exist in my account?
+  - id: UpdateFilter
+    intent: Change a filter's action
+    question: How do I change the action a filter applies to matched findings?
+  phrasing_ops: 4
   slug: amazon-inspector-filters-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Findings API from Amazon Inspector — 4 operation(s) for findings.
   name: Amazon Inspector Findings API
+  phrasing_intents:
+  - id: BatchGetFindingDetails
+    intent: Get vulnerability details for findings
+    question: How do I get the vulnerability details for several findings at once?
+  - id: ListFindingAggregations
+    intent: Aggregate finding data across accounts
+    question: How do I get aggregated finding counts across my accounts?
+  - id: ListFindings
+    intent: List findings for the environment
+    question: What findings exist across my whole environment?
+  - id: DescribeFindings
+    intent: Describe findings by ARN
+    question: How do I get the full description of a finding by its ARN?
+  - id: ListFindings
+    intent: List findings from assessment runs
+    question: Which findings came from specific assessment runs?
+  - id: GetFindingsReportStatus
+    intent: Check a findings report's status
+    question: Has my findings report finished generating?
+  phrasing_ops: 6
   slug: amazon-inspector-findings-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Freetrialinfo API from Amazon Inspector — 1 operation(s) for freetrialinfo.
   name: Amazon Inspector Freetrialinfo API
+  phrasing_intents:
+  - id: BatchGetFreeTrialInfo
+    intent: Check free trial status for several accounts
+    question: Which of my linked accounts are still on a free trial?
+  phrasing_ops: 1
   slug: amazon-inspector-freetrialinfo-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Members API from Amazon Inspector — 4 operation(s) for members.
   name: Amazon Inspector Members API
+  phrasing_intents:
+  - id: AssociateMember
+    intent: Make a member account an Inspector delegated administrator
+    question: How do I make another AWS account an Inspector delegated administrator?
+  - id: DisassociateMember
+    intent: Remove a member account from the delegated administrator
+    question: How do I stop a member account from being an Inspector delegated administrator?
+  - id: GetMember
+    intent: Get information about a member account
+    question: What is the status of a specific member account in my Inspector organization?
+  - id: ListMembers
+    intent: List member accounts in the organization
+    question: Which member accounts are associated with my Inspector delegated administrator?
+  phrasing_ops: 4
   slug: amazon-inspector-members-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Reporting API from Amazon Inspector — 3 operation(s) for reporting.
   name: Amazon Inspector Reporting API
+  phrasing_intents:
+  - id: CancelFindingsReport
+    intent: Cancel a findings report
+    question: How do I cancel a findings report I no longer need?
+  - id: CreateFindingsReport
+    intent: Create a findings report
+    question: How do I generate a report of my findings?
+  - id: GetFindingsReportStatus
+    intent: Get a findings report's status
+    question: Has my findings report finished generating?
+  phrasing_ops: 3
   slug: amazon-inspector-reporting-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Sbomexport API from Amazon Inspector — 3 operation(s) for sbomexport.
   name: Amazon Inspector Sbomexport API
+  phrasing_intents:
+  - id: CancelSbomExport
+    intent: Cancel an SBOM export
+    question: How do I stop a software bill of materials report that is still running?
+  - id: CreateSbomExport
+    intent: Create a software bill of materials report
+    question: How do I generate a software bill of materials report for my images?
+  - id: GetSbomExport
+    intent: Get an SBOM export
+    question: What is the status of a software bill of materials report?
+  phrasing_ops: 3
   slug: amazon-inspector-sbomexport-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: Operations for enabling and managing vulnerability scanning
   name: Amazon Inspector Scanning API
+  phrasing_intents:
+  - id: Disable
+    intent: Disable Inspector scans for accounts
+    question: How do I stop Inspector scans for several accounts at once?
+  - id: Enable
+    intent: Enable Inspector scans for accounts
+    question: How do I turn on Inspector scans for my accounts?
+  phrasing_ops: 2
   slug: amazon-inspector-scanning-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Status API from Amazon Inspector — 1 operation(s) for status.
   name: Amazon Inspector Status API
+  phrasing_intents:
+  - id: BatchGetAccountStatus
+    intent: Check Amazon Inspector status across accounts
+    question: Is Amazon Inspector enabled in several accounts at once?
+  phrasing_ops: 1
   slug: amazon-inspector-status-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon Inspector — 2 operation(s) for tags.
   name: Amazon Inspector Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a resource
+    question: What tags are attached to an Inspector2 resource?
+  - id: TagResource
+    intent: Add tags to a resource
+    question: How do I tag an Inspector2 resource with a key and value?
+  - id: UntagResource
+    intent: Remove tags from a resource
+    question: How do I remove a tag from a resource?
+  - id: ListTagsForResource
+    intent: List tags on an assessment template
+    question: Which tags are set on an assessment template?
+  - id: SetTagsForResource
+    intent: Set tags on an assessment template
+    question: How do I set tags on an assessment template?
+  phrasing_ops: 5
   slug: amazon-inspector-tags-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Usage API from Amazon Inspector — 1 operation(s) for usage.
   name: Amazon Inspector Usage API
+  phrasing_intents:
+  - id: ListUsageTotals
+    intent: Get Inspector usage totals over the last 30 days
+    question: How much Amazon Inspector usage have I racked up in the last 30 days?
+  phrasing_ops: 1
   slug: amazon-inspector-usage-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Vulnerabilities API from Amazon Inspector — 1 operation(s) for vulnerabilities.
   name: Amazon Inspector Vulnerabilities API
+  phrasing_intents:
+  - id: SearchVulnerabilities
+    intent: Get coverage details for a vulnerability
+    question: How do I see which resources are covered for a given vulnerability?
+  phrasing_ops: 1
   slug: amazon-inspector-vulnerabilities-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Inspector Assessment Run API from Amazon Inspector — 5 operation(s) for inspector assessment run.
   name: Amazon Inspector Inspector Assessment Run API
+  phrasing_intents:
+  - id: DeleteAssessmentRun
+    intent: Delete an assessment run
+    question: How do I delete an assessment run I no longer need?
+  - id: DescribeAssessmentRuns
+    intent: Describe several assessment runs
+    question: What are the details of the assessment runs I passed in?
+  - id: ListAssessmentRuns
+    intent: List assessment runs for templates
+    question: Which assessment runs were created from my assessment templates?
+  - id: StartAssessmentRun
+    intent: Start an assessment run
+    question: How do I kick off a new assessment run from a template?
+  - id: StopAssessmentRun
+    intent: Stop an assessment run
+    question: How do I stop an assessment run that's still running?
+  phrasing_ops: 5
   slug: amazon-inspector-assessment-run-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Inspector Assessment Target API from Amazon Inspector — 5 operation(s) for inspector assessment target.
   name: Amazon Inspector Inspector Assessment Target API
+  phrasing_intents:
+  - id: CreateAssessmentTarget
+    intent: Create an assessment target
+    question: How do I create an assessment target for a resource group?
+  - id: DeleteAssessmentTarget
+    intent: Delete an assessment target
+    question: How do I remove an assessment target?
+  - id: DescribeAssessmentTargets
+    intent: Describe assessment targets
+    question: What is the resource group behind an assessment target?
+  - id: ListAssessmentTargets
+    intent: List assessment targets
+    question: Which assessment targets exist in my account?
+  - id: UpdateAssessmentTarget
+    intent: Update an assessment target
+    question: How do I change the resource group on an assessment target?
+  phrasing_ops: 5
   slug: amazon-inspector-assessment-target-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Inspector Assessment Template API from Amazon Inspector — 4 operation(s) for inspector assessment template.
   name: Amazon Inspector Inspector Assessment Template API
+  phrasing_intents:
+  - id: CreateAssessmentTemplate
+    intent: Create an assessment template
+    question: How do I create an assessment template for an assessment target?
+  - id: DeleteAssessmentTemplate
+    intent: Delete an assessment template
+    question: How do I delete an assessment template?
+  - id: DescribeAssessmentTemplates
+    intent: Describe assessment templates
+    question: What are the settings of specific assessment templates?
+  - id: ListAssessmentTemplates
+    intent: List assessment templates
+    question: Which assessment templates exist for my assessment targets?
+  phrasing_ops: 4
   slug: amazon-inspector-assessment-template-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Inspector Cis API from Amazon Inspector — 9 operation(s) for inspector cis.
   name: Amazon Inspector Inspector Cis API
+  phrasing_intents:
+  - id: CreateCisScanConfiguration
+    intent: Create a CIS scan configuration
+    question: How do I create a CIS scan configuration that runs on a schedule?
+  - id: DeleteCisScanConfiguration
+    intent: Delete a CIS scan configuration
+    question: How do I delete a CIS scan configuration?
+  - id: GetCisScanReport
+    intent: Get a CIS scan report
+    question: Can I download a CIS scan report as a PDF or CSV?
+  - id: GetCisScanResultDetails
+    intent: Get CIS scan results for a resource
+    question: What did a CIS scan find on a specific resource?
+  - id: ListCisScanConfigurations
+    intent: List CIS scan configurations
+    question: Which CIS scan configurations exist in my account?
+  - id: ListCisScanResultsAggregatedByChecks
+    intent: List CIS scan results grouped by check
+    question: Which CIS checks failed across my resources?
+  - id: ListCisScanResultsAggregatedByTargetResource
+    intent: List CIS scan results grouped by target resource
+    question: Which of my resources had the most CIS findings in a scan?
+  - id: ListCisScans
+    intent: List CIS scans
+    question: What CIS scans have run in my account?
+  phrasing_ops: 9
   slug: amazon-inspector-cis-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Inspector Cissession API from Amazon Inspector — 4 operation(s) for inspector cissession.
   name: Amazon Inspector Inspector Cissession API
+  phrasing_intents:
+  - id: SendCisSessionHealth
+    intent: Send a CIS session health report
+    question: How does the Inspector SSM plugin report CIS session health?
+  - id: SendCisSessionTelemetry
+    intent: Send CIS session telemetry
+    question: How do I send telemetry messages for a CIS session?
+  - id: StartCisSession
+    intent: Start a CIS session
+    question: How does the SSM plugin start a CIS scan session?
+  - id: StopCisSession
+    intent: Stop a CIS session
+    question: How do I stop a CIS session?
+  phrasing_ops: 4
   slug: amazon-inspector-cissession-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Inspector Codesecurity API from Amazon Inspector — 15 operation(s) for inspector codesecurity.
   name: Amazon Inspector Inspector Codesecurity API
+  phrasing_intents:
+  - id: BatchAssociateCodeSecurityScanConfiguration
+    intent: Associate repos with a code scan config
+    question: How do I attach several code repositories to one code security scan configuration at once?
+  - id: BatchDisassociateCodeSecurityScanConfiguration
+    intent: Disassociate repos from a code scan config
+    question: How do I detach several code repositories from a scan configuration?
+  - id: CreateCodeSecurityIntegration
+    intent: Create a code security integration
+    question: How do I connect a source code repository provider to Inspector2 for code scanning?
+  - id: CreateCodeSecurityScanConfiguration
+    intent: Create a code security scan configuration
+    question: How do I define a new code security scan configuration with a security level?
+  - id: DeleteCodeSecurityIntegration
+    intent: Delete a code security integration
+    question: How do I remove a code security integration I no longer use?
+  - id: DeleteCodeSecurityScanConfiguration
+    intent: Delete a code security scan configuration
+    question: How do I delete a code security scan configuration?
+  - id: GetCodeSecurityIntegration
+    intent: Get a code security integration
+    question: What type and details does a code security integration have?
+  - id: GetCodeSecurityScan
+    intent: Get a code security scan
+    question: How do I check the results of a specific code security scan?
+  phrasing_ops: 15
   slug: amazon-inspector-codesecurity-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Inspector Connector API from Amazon Inspector — 4 operation(s) for inspector connector.
   name: Amazon Inspector Inspector Connector API
+  phrasing_intents:
+  - id: CreateConnector
+    intent: Create a cloud provider connector
+    question: How do I link an external cloud provider to Inspector for vulnerability scanning?
+  - id: DeleteConnector
+    intent: Delete a connector
+    question: How do I remove a cloud provider connector from my account?
+  - id: ListConnectors
+    intent: List connectors in my account
+    question: Which cloud provider connectors are linked to my account?
+  - id: UpdateConnector
+    intent: Update a connector's description or provider details
+    question: How do I change the description of an existing connector?
+  phrasing_ops: 4
   slug: amazon-inspector-connector-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Inspector Ondemand API from Amazon Inspector — 3 operation(s) for inspector ondemand.
   name: Amazon Inspector Inspector Ondemand API
+  phrasing_intents:
+  - id: GetOnDemandScanStatus
+    intent: Check the status of an on-demand scan
+    question: Has my on-demand scan finished yet?
+  - id: ListOnDemandScans
+    intent: List on-demand scans for a resource
+    question: Which on-demand scans have been run against this resource?
+  - id: StartOnDemandScan
+    intent: Start an on-demand scan of a resource
+    question: How do I kick off a one-off scan of an AMI?
+  phrasing_ops: 3
   slug: amazon-inspector-ondemand-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Inspector Operations API from Amazon Inspector — 23 operation(s) for inspector operations.
   name: Amazon Inspector Inspector Operations API
+  phrasing_intents:
+  - id: PreviewAgents
+    intent: Preview agents on an assessment target
+    question: Which EC2 instances have agents installed for an assessment target?
+  - id: SubscribeToEvent
+    intent: Subscribe an SNS topic to an event
+    question: How do I get SNS notifications when a specified event happens?
+  - id: UnsubscribeFromEvent
+    intent: Unsubscribe an SNS topic from an event
+    question: How do I stop getting SNS notifications about an event?
+  - id: GetClustersForImage
+    intent: List clusters in an image
+    question: What clusters and metadata are associated with an image?
+  - id: ListConnectorScanConfigurations
+    intent: List Config connector scan configurations
+    question: Which scan configurations are set up for Config connectors?
+  - id: UpdateConnectorScanConfiguration
+    intent: Update a Config connector scan configuration
+    question: How do I change the scan settings for a Config connector?
+  - id: AddAttributesToFindings
+    intent: Assign attributes to findings
+    question: How do I tag findings with custom attributes?
+  - id: RemoveAttributesFromFindings
+    intent: Remove attributes from findings
+    question: How do I remove an attribute from findings?
+  phrasing_ops: 23
   slug: amazon-inspector-operations-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Organization Configuration API from Amazon Inspector — 2 operation(s) for organization configuration.
   name: Amazon Inspector Organization Configuration API
+  phrasing_intents:
+  - id: DescribeOrganizationConfiguration
+    intent: Get the organization's Inspector configuration
+    question: What auto-enable settings does my organization have for Inspector2?
+  - id: UpdateOrganizationConfiguration
+    intent: Update the organization's Inspector configuration
+    question: How do I turn on auto-enable for Inspector scanning across my organization?
+  phrasing_ops: 2
   slug: amazon-inspector-organization-configuration-api
 artifact_total: 808
 asyncapis:
@@ -2751,7 +3121,7 @@ plans:
 - name: Amazon Inspector Price Estimates
   plan_count: 0
   slug: amazon-inspector-price-estimates
-random_paper: 10
+random_paper: 22
 rate_limits:
 - limit_count: 5
   name: Amazon Inspector Rate Limits
@@ -2794,7 +3164,7 @@ rules:
   slug: amazon-inspector-spectral-rules
 score:
   band: exemplar
-  composite: 72.3
+  composite: 72.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2809,22 +3179,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 69.96
+    base: 69.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.28
+    uncapped: 72.08
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 87.0
     catalog_earned_first_party: 12.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 81.9
-    developer_ergonomics: 65.5
+    contract_quality: 82.3
+    developer_ergonomics: 64.0
     discoverability: 91.1
     operational_transparency: 42.9
   previous_composite: 72.3
@@ -2834,8 +3204,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 93.9
-      total: 33
+      marker_coverage: 100.0
+      total: 31
     mcp: derived
   regulatory:
     applies: true
@@ -2843,8 +3213,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

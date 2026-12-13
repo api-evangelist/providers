@@ -42,11 +42,10 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -60,89 +59,21 @@ apis:
   baseurl_source: declared
   description: Real-time and historical index candles and quotes.
   name: Market Data Indices API
-  phrasing_intents:
-  - id: getIndexCandles
-    intent: Get OHLC candles for an index
-    question: Can I get daily candles for the VIX over a date range?
-  - id: getIndexQuote
-    intent: Get a quote for an index
-    question: What is the current value and change for the VIX?
-  phrasing_ops: 2
   slug: marketdata-app-indices-api
 - baseURL: https://api.marketdata.app/v1/markets
   baseurl_source: declared
   description: Reference and status data about the markets covered by Market Data.
   name: Market Data Markets API
-  phrasing_intents:
-  - id: v1_markets_status_retrieve
-    intent: Get market status for a date or range
-    question: Is the US stock market open on a given trading day?
-  - id: getMarketStatus
-    intent: Check whether a market is open or closed
-    question: Is the market open today?
-  phrasing_ops: 2
   slug: marketdata-app-markets-api
 - baseURL: https://api.marketdata.app/v1/options
   baseurl_source: declared
   description: Options chains, per-contract quotes, expirations, strikes, and OCC symbol lookup.
   name: Market Data Options API
-  phrasing_intents:
-  - id: v1_options_chain_retrieve
-    intent: Get an options chain for a stock
-    question: What calls and puts are trading on Tesla right now?
-  - id: v1_options_expirations_retrieve
-    intent: List options expiration dates
-    question: When do the options on Apple expire?
-  - id: v1_options_lookup_retrieve
-    intent: Convert a human option description to an OCC symbol
-    question: How do I turn "AAPL 7/26/23 $200 Call" into an OCC option symbol?
-  - id: v1_options_quotes_retrieve
-    intent: Get quotes for an option contract
-    question: What are the bid, ask and last prices for an option contract?
-  - id: v1_options_strikes_retrieve
-    intent: List option strikes for a stock
-    question: What strike prices are available for options on a stock?
-  - id: getOptionExpirations
-    intent: List options expirations (legacy)
-    question: What expirations does the options chain for a stock have?
-  - id: getOptionLookup
-    intent: Convert a human option description to an OCC symbol (legacy)
-    question: How do I convert a human option description to an OCC symbol with the legacy endpoint?
-  - id: getOptionStrikes
-    intent: Get option strikes for an underlying
-    question: What strike prices are available for an options chain?
-  phrasing_ops: 10
   slug: marketdata-app-options-api
 - baseURL: https://api.marketdata.app/v1/stocks
   baseurl_source: declared
   description: Real-time and historical stock candles, quotes, bulk data, prices, earnings, and news.
   name: Market Data Stocks API
-  phrasing_intents:
-  - id: v1_stocks_bulkcandles_retrieve
-    intent: Get daily candle data for several stocks
-    question: Can I pull daily candlesticks for many stocks from the v1 endpoint?
-  - id: v1_stocks_bulkquotes_retrieve
-    intent: Get real-time quotes for many stocks at once
-    question: How do I get live quotes for a whole portfolio of stocks in one request?
-  - id: v1_stocks_candles_retrieve
-    intent: Get historical candles for one stock
-    question: How do I get daily candles for a single stock over a date range?
-  - id: v1_stocks_earnings_retrieve
-    intent: Get a stock's earnings history or calendar
-    question: How do I get a company's past earnings per share history?
-  - id: v1_stocks_news_retrieve
-    intent: Get news headlines for a stock
-    question: How do I get the latest news headlines about a company?
-  - id: stocks_prices
-    intent: Get last prices for several stocks
-    question: How do I get the most recent closing price for a list of stocks?
-  - id: stocks_price_by_symbol
-    intent: Get the last price for a stock
-    question: What is the most recent price for a stock symbol?
-  - id: stocks_quotes
-    intent: Get last quotes for several stocks
-    question: How do I get the latest bid, ask and volume for a portfolio of stocks?
-  phrasing_ops: 15
   slug: marketdata-app-stocks-api
 artifact_total: 24
 collections:
@@ -174,11 +105,6 @@ collections:
   name: Market Data API
   slug: open-marketdata-app
 common:
-- group: other
-  href: https://artifacts.apis.io/marketdata-app/capabilities/marketdata-app-capability-edges.yml
-  title: ''
-  type: CapabilityMap
-  url: capabilities/marketdata-app-capability-edges.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -373,6 +299,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/marketdata-app-data-license.yml
+coverage:
+  checked: '2026-12-10'
+  detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract was found on the provider's hosts.
+  evidence:
+  - status: 404
+    url: https://api.marketdata.app/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-11'
 description: Market Data (marketdata.app) is a financial market data provider offering a REST API for real-time and historical U.S. stock, options, and index data. The API (base https://api.marketdata.app/v1, Bearer-token authenticated) covers stock candles and quotes - single and bulk - plus earnings and news; full options chains with per-contract quotes, expirations, strikes, and OCC symbol lookup; index candles and quotes; and market open/closed status. Responses are JSON or CSV and are billed on a daily API-credit model, where multi-symbol responses (bulk quotes, options chains) consume one credit per symbol. A 30-day trial, a Free Forever tier, and paid Starter, Trader, and Prime plans are available. Note that the API may return HTTP 203 from its caching tier and clients must treat it as success.
 finops:
@@ -389,13 +323,13 @@ modified: '2026-09-16'
 name: Market Data
 nav: Providers
 network: true
-overview: 'Market Data publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Indices API, Markets API, Options API, and 1 more. Tagged areas include Market Data, Financial Data, Stocks, Options, and Indices.
+overview: 'Market Data publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Indices API, Markets API, Options API, and 1 more. Tagged areas include Market Data, Financial Data, Stocks, Options, and Indices.
 
 
   The Market Data catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Market Data''s developer surface includes authentication, changelog, sandbox, documentation, API reference, getting-started guide, support, and 36 more developer resources.'
+  Market Data''s developer surface includes authentication, changelog, sandbox, documentation, API reference, getting-started guide, support, and 35 more developer resources.'
 plans:
 - name: Market Data Plans Pricing
   plan_count: 7
@@ -403,7 +337,7 @@ plans:
 - name: Market Data Price Estimates
   plan_count: 0
   slug: marketdata-app-price-estimates
-random_paper: 16
+random_paper: 20
 rate_limits:
 - limit_count: 7
   name: Market Data Rate Limits
@@ -423,7 +357,7 @@ rules:
   slug: marketdata-app-rules
 score:
   band: strong
-  composite: 60.4
+  composite: 59.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -432,11 +366,11 @@ score:
       mean: 20.6
       score: 23.1
       weight: 0.15
-    base: 60.0
+    base: 58.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.38
+    uncapped: 59.33
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 35
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
@@ -446,11 +380,11 @@ score:
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 51.6
+    contract_quality: 47.4
     developer_ergonomics: 75.6
     discoverability: 73.2
     operational_transparency: 45.2
-  previous_composite: 60.4
+  previous_composite: 59.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -467,8 +401,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

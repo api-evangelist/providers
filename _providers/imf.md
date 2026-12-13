@@ -1,15 +1,18 @@
 ---
 access_model:
   confidence: low
-  label: Free
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Free · Open access
+  onboarding: open
   pricing: free
-  public: false
+  public: true
   source:
   - plans
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
   dimensions:
@@ -18,6 +21,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,11 +46,11 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: IMF Data Agentic Access
+  name: International Monetary Fund Agentic Access
   operation_count: 5
   slug: imf-agentic-access
   summary_line: 5 operations
@@ -62,7 +67,7 @@ apis:
   description: Retrieve dataset metadata including dataflows, data structures, codelists, and concept schemes
   name: IMF Data Structure API
   slug: imf-structure-api
-artifact_total: 19
+artifact_total: 25
 collections:
 - collection_type: open
   name: IMF SDMX 3.0 Data API
@@ -71,6 +76,51 @@ collections:
   name: IMF SDMX 3.0 Data Structure API
   slug: open-imf-structure-api
 common:
+- group: design
+  href: https://artifacts.apis.io/imf/rules/imf-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/imf-rules.yml
+- group: design
+  href: https://artifacts.apis.io/imf/rules/imf-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/imf-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/imf/json-ld/imf-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/imf-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/imf/vocabulary/imf-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/imf-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/imf/data-model/imf-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/imf-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/imf/errors/imf-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/imf-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/imf/conformance/imf-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/imf-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/imf/hosts/imf-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/imf-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/imf/vendors/imf-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/imf-vendors.yml
 - group: agent
   href: https://artifacts.apis.io/imf/agentic-access/imf-agentic-access.yml
   title: ''
@@ -89,10 +139,6 @@ common:
   title: ''
   type: Documentation
   url: https://datahelp.imf.org/knowledgebase/articles/667294-using-json-restful-web-service
-- group: build
-  title: ''
-  type: GitHubOrg
-  url: https://github.com/IMFStatistics
 - group: company
   title: ''
   type: LinkedIn
@@ -109,10 +155,6 @@ common:
   title: ''
   type: StatusPage
   url: https://data.imf.org/
-- group: other
-  title: ''
-  type: X
-  url: https://x.com/IMFData
 - group: commercial
   href: https://artifacts.apis.io/imf/plans/imf-plans-pricing.yml
   title: ''
@@ -143,7 +185,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: IMF Data Finops
+  name: International Monetary Fund Finops
   primary_unit: ''
   service_category: ''
   slug: imf-finops
@@ -162,6 +204,18 @@ json_schemas:
 - name: Dataflow
   property_count: 6
   slug: dataflow
+- name: Codelist
+  property_count: 3
+  slug: imf-codelist
+- name: DataMessage
+  property_count: 2
+  slug: imf-data-message
+- name: DataStructure
+  property_count: 3
+  slug: imf-data-structure
+- name: Dataflow
+  property_count: 6
+  slug: imf-dataflow
 jsonld:
 - class_count: 39
   name: context Context
@@ -171,32 +225,36 @@ jsonld:
   name: Imf Api Context
   property_count: 0
   slug: imf-api
+- class_count: 6
+  name: Imf Context
+  property_count: 17
+  slug: imf-context
 layout: provider
 modified: '2026-09-16'
-name: IMF Data
+name: International Monetary Fund
 nav: Providers
 network: true
-overview: 'IMF Data publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Structure API, and 1 more. Tagged areas include Financial Data, Economic Indicators, Balance of Payments, Exchange Rates, and International Finance.
+overview: 'International Monetary Fund publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: IMF Data API and IMF Data Structure API. Tagged areas include Financial Data, Economic Indicators, Balance of Payments, Exchange Rates, and International Finance.
 
 
-  The IMF Data catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
+  The International Monetary Fund catalog on APIs.io includes 3 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  IMF Data''s developer surface includes documentation, engineering blog, pricing, and 10 more developer resources.'
+  International Monetary Fund''s developer surface includes documentation, engineering blog, pricing, and 17 more developer resources.'
 plans:
-- name: IMF Data Plans Pricing
+- name: International Monetary Fund Plans Pricing
   plan_count: 1
   slug: imf-plans-pricing
-random_paper: 4
+random_paper: 8
 rate_limits:
-- limit_count: 1
-  name: IMF Data Rate Limits
+- limit_count: 2
+  name: International Monetary Fund Rate Limits
   slug: imf-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 5
   extends: []
-  name: IMF Data — jsonschema rules
+  name: International Monetary Fund — jsonschema rules
   rule_count: 5
   severity_counts:
     error: 0
@@ -204,9 +262,21 @@ rules:
     info: 2
     warn: 3
   slug: imf-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 99
+  extends:
+  - spectral:oas
+  name: International Monetary Fund API Rules
+  rule_count: 58
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 1
+    warn: 1
+  slug: imf-rules
 score:
   band: thin
-  composite: 28.0
+  composite: 30.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -215,40 +285,42 @@ score:
       mean: 19.5
       score: 4.5
       weight: 0.15
-    base: 30.24
+    base: 32.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.99
+    uncapped: 30.46
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 55.3
+    artifact_dirs: 27
+    catalog_earned: 66.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 59.8
+    catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.5
   facets:
     access_clarity: 12.8
-    contract_governance: 9.8
-    contract_quality: 61.5
-    developer_ergonomics: 7.1
+    contract_governance: 22.0
+    contract_quality: 68.1
+    developer_ergonomics: 7.0
     discoverability: 66.1
-    operational_transparency: 23.8
+    operational_transparency: 19.0
   previous_composite: 28.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 2
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
     score: 4.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -257,7 +329,7 @@ score:
 screenshot: https://apis.io/screenshots/imf/imf-2026-06-20T183250.png
 security:
 - kind: domain-security
-  name: IMF Data Domain Security
+  name: International Monetary Fund Domain Security
   slug: imf-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: imf

@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Developer API for real-time and historical motorsports data across multiple racing series.
@@ -88,7 +90,7 @@ plans:
 - name: Racing Data Plans Pricing
   plan_count: 3
   slug: racing-data-plans-pricing
-random_paper: 17
+random_paper: 19
 rate_limits:
 - limit_count: 5
   name: Racing Data Rate Limits
@@ -104,9 +106,9 @@ score:
       mean: 15.1
       score: 0.0
       weight: 0.15
-    base: 8.87
+    base: 8.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 6.61
+    uncapped: 6.59
   coverage:
     artifact_dirs: 6
     catalog_earned: 38.0
@@ -119,7 +121,7 @@ score:
     access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 57.1
     operational_transparency: 7.1
   previous_composite: 6.6
@@ -130,8 +132,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

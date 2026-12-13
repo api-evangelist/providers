@@ -22,10 +22,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -40,6 +41,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -48,8 +50,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-11-28'
+  score: 43.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -464,6 +466,10 @@ common:
   title: ''
   type: DeprecationSchedule
   url: deprecation/hubble-network-deprecation-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hubblenetwork/agent-plugins
 created: '2026-08-04'
 description: 'Hubble Network is a Seattle-based IoT connectivity company, founded in 2021 by Alex Haro (Life360) and Ben Wild (Amazon Sidewalk), building a dual-stack global network that any standard Bluetooth Low Energy 5.0+ chip can reach with no modem and no custom radio hardware. The Terrestrial Network aggregates 100M+ BLE scanning gateways across 2,500+ cities, and a low-Earth-orbit Satellite Network is rolling out on the same silicon. The platform is built API-first: the Hubble Platform (Cloud) API at api.hubble.com covers device registration and lifecycle, encrypted packet retrieval and streaming, packet webhooks, platform metrics, organization and user administration, scoped API keys, and billing. Hubble publishes a public OpenAPI definition, an open-source Device SDK in C, a Python SDK/CLI, gateway SDKs for Linux, iOS and Android, and an official Claude Code agent skill for its Cloud API.'
 finops:
@@ -517,7 +523,7 @@ overview: 'Hubble Network publishes 2 API contracts, indexed on the [APIs.io](ht
   The Hubble Network catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Hubble Network''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 42 more developer resources.'
+  Hubble Network''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 43 more developer resources.'
 plans:
 - name: Hubble Network Plans Pricing
   plan_count: 3
@@ -525,7 +531,7 @@ plans:
 - name: Hubble Network Price Estimates
   plan_count: 0
   slug: hubble-network-price-estimates
-random_paper: 19
+random_paper: 21
 rate_limits:
 - limit_count: 7
   name: Hubble Network Rate Limits
@@ -550,7 +556,7 @@ scopes:
   summary_line: 16 scopes
 score:
   band: exemplar
-  composite: 72.0
+  composite: 72.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -565,9 +571,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 68.99
+    base: 69.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.04
+    uncapped: 72.8
   coverage:
     artifact_dirs: 42
     catalog_earned: 77.5
@@ -575,12 +581,12 @@ score:
     catalog_gap: 37.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.8
   facets:
     access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 70.5
-    developer_ergonomics: 85.7
+    contract_quality: 73.3
+    developer_ergonomics: 86.0
     discoverability: 73.2
     operational_transparency: 95.2
   jurisdiction:
@@ -597,8 +603,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 50.0
-      total: 16
+      marker_coverage: 100.0
+      total: 8
     mcp: derived
     skills: first-party
   regulatory:
@@ -607,8 +613,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

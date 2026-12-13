@@ -18,16 +18,17 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-28'
+  score: 25.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -75,11 +77,14 @@ apis:
   description: Account transaction history
   name: Teller Transactions API
   slug: teller-transactions-api
-artifact_total: 26
+artifact_total: 31
 asyncapis:
 - description: AsyncAPI specification describing Teller's outbound webhook surface. Teller sends signed HTTPS POST callbacks to a developer-configured endpoint when notable events occur on enrollments and accounts (
   name: Teller Webhooks
   slug: teller-webhooks-asyncapi
+- description: ''
+  name: Teller Webhooks
+  slug: teller-webhooks
 collections:
 - collection_type: open
   name: Teller Accounts API
@@ -97,6 +102,84 @@ collections:
   name: Teller API
   slug: open-teller
 common:
+- group: design
+  href: https://artifacts.apis.io/teller/rules/teller-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/teller-rules.yml
+- group: design
+  href: https://artifacts.apis.io/teller/rules/teller-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/teller-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/teller/rules/teller-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/teller-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/teller/json-ld/teller-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/teller-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/teller/vocabulary/teller-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/teller-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/teller/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/teller/asyncapi/teller-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/teller-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/teller/asyncapi/teller-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/teller-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/teller/data-model/teller-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/teller-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/teller/errors/teller-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/teller-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/teller/conformance/teller-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/teller-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/teller/hosts/teller-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/teller-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/teller/vendors/teller-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/teller-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/teller/packages/teller-packages.yml
+  title: ''
+  type: Packages
+  url: packages/teller-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://teller.io/legal/user/terms/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://teller.io/legal/user/privacy/
 - group: commercial
   href: https://artifacts.apis.io/teller/plans/teller-plans-pricing.yml
   title: ''
@@ -172,6 +255,14 @@ common:
   title: ''
   type: Blog
   url: https://teller.io/blog
+coverage:
+  checked: '2026-12-11'
+  detail: Teller provides HTML API reference but no OpenAPI/AsyncAPI/GraphQL spec was reachable.
+  evidence:
+  - status: timeout
+    url: https://api.teller.io/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 description: Teller is a unified banking API providing real-time access to bank accounts, transactions, balances, identity data, and payment initiation across US financial institutions. Connect to thousands of banks and credit unions through a single integration. Teller uses mutual TLS (mTLS) for application authentication and access tokens obtained via Teller Connect for per-account authorization.
 examples:
 - key_count: 4
@@ -193,9 +284,21 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/teller.png
 json_schemas:
+- name: AccountBalances
+  property_count: 4
+  slug: teller-account-balances
+- name: AccountDetails
+  property_count: 3
+  slug: teller-account-details
+- name: AccountIdentity
+  property_count: 11
+  slug: teller-account-identity
 - name: Teller Account
   property_count: 10
   slug: teller-account
+- name: Institution
+  property_count: 3
+  slug: teller-institution
 - name: Teller Transaction
   property_count: 10
   slug: teller-transaction
@@ -216,15 +319,15 @@ network: true
 overview: 'Teller publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Accounts API, Identity API, Institutions API, and 1 more. Tagged areas include Banking, Financial Data, Fintech, Open Banking, and Transaction.
 
 
-  The Teller catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Teller catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Teller''s developer surface includes authentication, documentation, engineering blog, and 14 more developer resources.'
+  Teller''s developer surface includes authentication, documentation, engineering blog, and 30 more developer resources.'
 plans:
 - name: Teller Plans Pricing
   plan_count: 3
   slug: teller-plans-pricing
-random_paper: 24
+random_paper: 4
 rate_limits:
 - limit_count: 5
   name: Teller Rate Limits
@@ -265,51 +368,54 @@ rules:
     warn: 5
   slug: teller-rules
 score:
-  band: thin
-  composite: 36.9
+  band: developing
+  composite: 46.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.76
+      contribution: -0.81
       facet: regulatory
       mean: 20.4
-      score: 8.7
+      score: 15.0
       weight: 0.15
-    base: 38.65
+    base: 47.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.89
+    uncapped: 46.81
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 52.5
+    artifact_dirs: 33
+    catalog_earned: 66.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 62.5
+    catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.9
   facets:
-    access_clarity: 6.4
-    contract_governance: 13.6
-    contract_quality: 60.8
-    developer_ergonomics: 61.9
+    access_clarity: 23.4
+    contract_governance: 31.8
+    contract_quality: 66.8
+    developer_ergonomics: 66.7
     discoverability: 66.1
-    operational_transparency: 11.9
+    operational_transparency: 19.0
   previous_composite: 36.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: unknown
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 8.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 15.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -323,7 +429,7 @@ security:
 - kind: domain-security
   name: Teller Domain Security
   slug: teller-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: teller
 tags:
 - Banking

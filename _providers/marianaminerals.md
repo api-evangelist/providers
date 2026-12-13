@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 0
 artifact_total: 1
 common:
@@ -69,7 +68,7 @@ overview: 'Marianaminerals is profiled on the [APIs.io](https://apis.io/) networ
 
 
   Marianaminerals'' developer surface includes engineering blog and 2 more developer resources.'
-random_paper: 2
+random_paper: 20
 score:
   band: minimal
   composite: 3.3
@@ -107,15 +106,14 @@ score:
     regions:
     - north-america
   previous_composite: 3.3
-  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

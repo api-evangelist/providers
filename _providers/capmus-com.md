@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-28'
+  score: 27.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -62,6 +64,11 @@ apis:
   slug: capmus-com-public-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/capmus-com/capabilities/capmus-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/capmus-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/capmus-com/agentic-access/capmus-com-agentic-access.yml
   title: ''
@@ -241,12 +248,12 @@ overview: 'Capmus publishes 1 API contract indexed on the [APIs.io](https://apis
   The Capmus catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Capmus'' developer surface includes support, API reference, and 29 more developer resources.'
+  Capmus'' developer surface includes support, API reference, and 30 more developer resources.'
 plans:
 - name: Capmus Plans Pricing
   plan_count: 0
   slug: capmus-com-plans-pricing
-random_paper: 25
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Capmus Rate Limits
@@ -281,11 +288,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.79
+    base: 36.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.22
+    uncapped: 35.16
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 35
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
@@ -296,7 +303,7 @@ score:
     access_clarity: 31.9
     contract_governance: 22.0
     contract_quality: 70.1
-    developer_ergonomics: 13.7
+    developer_ergonomics: 13.4
     discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
@@ -322,12 +329,13 @@ score:
     regime: Education & Research
     regime_id: education
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/capmus-com/capmus-com-2026-12-08T195344.png
 security:
 - kind: authentication
   name: Capmus Authentication

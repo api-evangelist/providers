@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 74.3
-  scored_at: '2026-11-28'
+  score: 70.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 52
   human_in_the_loop: 2
@@ -104,8 +106,13 @@ apis:
   description: The Webhooks API from whatsync-app — 7 operation(s) for webhooks.
   name: whatsync-app Webhooks API
   slug: whatsync-app-webhooks-api
-artifact_total: 18
+artifact_total: 17
 common:
+- group: other
+  href: https://artifacts.apis.io/whatsync-app/capabilities/whatsync-app-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/whatsync-app-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/whatsync-app/mcp/whatsync-app-hosted-mcp.yml
   title: ''
@@ -234,6 +241,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/whatsync-app-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://whatsync.app/.well-known/agent-skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -268,8 +279,8 @@ overview: 'whatsync-app publishes 1 API contract, indexed on the [APIs.io](https
   The whatsync-app catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  whatsync-app''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, and 22 more developer resources.'
-random_paper: 25
+  whatsync-app''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, and 24 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -283,21 +294,16 @@ rules:
     info: 1
     warn: 4
   slug: whatsync-app-rules
-scopes:
-- name: whatsync-app Scopes
-  scope_count: 0
-  slug: whatsync-app-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 51.1
+  composite: 49.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.37
+      contribution: 1.01
       facet: regulatory
       mean: 15.1
-      score: 30.9
+      score: 21.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -305,22 +311,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.47
+    base: 49.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.13
+    uncapped: 49.53
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 56.2
     catalog_earned_first_party: 0.0
     catalog_gap: 58.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
     contract_quality: 69.4
-    developer_ergonomics: 51.7
+    developer_ergonomics: 50.5
     discoverability: 85.0
     operational_transparency: 0.0
   needs_work:
@@ -345,9 +351,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 21.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

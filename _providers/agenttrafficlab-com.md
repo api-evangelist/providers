@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 7
@@ -118,6 +120,11 @@ apis:
   slug: agenttrafficlab-com-well-known-api
 artifact_total: 26
 common:
+- group: other
+  href: https://artifacts.apis.io/agenttrafficlab-com/capabilities/agenttrafficlab-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/agenttrafficlab-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/agenttrafficlab-com/agentic-access/agenttrafficlab-com-agentic-access.yml
   title: ''
@@ -208,7 +215,7 @@ overview: 'Agent Traffic Lab publishes 1 API contract, indexed on the [APIs.io](
 
 
   The Agent Traffic Lab catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 5
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -239,11 +246,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 21.43
+    base: 21.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.13
+    uncapped: 19.11
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 40.8
     catalog_earned_first_party: 0.0
     catalog_gap: 74.3
@@ -254,7 +261,7 @@ score:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 45.2
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 60.7
     operational_transparency: 0.0
   needs_work:
@@ -279,12 +286,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/agenttrafficlab-com/agenttrafficlab-com-2026-12-08T091901.png
 security:
 - kind: domain-security
   name: Agent Traffic Lab Domain Security

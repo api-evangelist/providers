@@ -4,6 +4,6 @@ layout: provider
 name: d1-brands
 nav: Providers
 network: true
-random_paper: 22
+random_paper: 16
 slug: d1-brands
 ---

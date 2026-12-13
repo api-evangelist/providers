@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 4.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -106,7 +108,7 @@ name: ETFIQ
 nav: Providers
 network: true
 overview: ETFIQ is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, ETFs, Data, and Investment.
-random_paper: 17
+random_paper: 5
 score:
   band: minimal
   composite: 9.5
@@ -151,8 +153,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 7.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

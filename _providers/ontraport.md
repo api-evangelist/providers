@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.8
-  scored_at: '2026-11-28'
+  score: 53.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -60,11 +62,48 @@ apis:
   baseurl_source: declared
   description: Object metadata and field information.
   name: Ontraport Metadata API
+  phrasing_intents:
+  - id: getObjectsMeta
+    intent: Get field metadata for an object type
+    question: What fields does a contact object have?
+  - id: getObjectsGetInfo
+    intent: Get collection counts for an object type
+    question: How many contacts are in my account?
+  - id: postObjectsFieldeditor
+    intent: Create custom fields and sections
+    question: How do I add a custom field to a contact?
+  phrasing_ops: 3
   slug: ontraport-metadata-api
 - baseURL: https://api.ontraport.com/1
   baseurl_source: declared
   description: Generic CRUD operations across Ontraport object types.
   name: Ontraport Objects API
+  phrasing_intents:
+  - id: getObjects
+    intent: List objects of a given type
+    question: How do I pull a batch of contacts or transactions from Ontraport?
+  - id: postObjects
+    intent: Create new objects
+    question: How do I add a new contact or transaction?
+  - id: putObjects
+    intent: Update an object's data
+    question: How do I change an existing object's fields in one call?
+  - id: deleteObjects
+    intent: Delete objects
+    question: How do I permanently remove a contact or transaction?
+  - id: getObject
+    intent: Retrieve one object by ID
+    question: How do I fetch a single contact or transaction by its ID?
+  - id: postObjectsSaveorupdate
+    intent: Save or merge an object
+    question: How do I create a contact or merge it with an existing one if the email matches?
+  - id: getObjectsTag
+    intent: List objects tagged with a tag
+    question: Which contacts or transactions carry a particular tag?
+  - id: getObjectGetByEmail
+    intent: Look up an object by email
+    question: How do I find a contact's ID from their email address?
+  phrasing_ops: 8
   slug: ontraport-objects-api
 - description: Ontraport's first-party, hosted, remote MCP server. A streamable-HTTP endpoint an agent POSTs to directly at https://mcp.ontraport.com — there is no package to install and no local stdio process. It i
   name: Ontraport MCP Server
@@ -338,7 +377,7 @@ plans:
 - name: Ontraport Plans Pricing
   plan_count: 0
   slug: ontraport-plans-pricing
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 1
   name: Ontraport Rate Limits
@@ -363,7 +402,7 @@ scopes:
   summary_line: 1 scope
 score:
   band: strong
-  composite: 60.7
+  composite: 60.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -378,9 +417,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.75
+    base: 59.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.68
+    uncapped: 60.36
   coverage:
     artifact_dirs: 39
     catalog_earned: 49.5
@@ -388,12 +427,12 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 63.8
     contract_governance: 31.8
     contract_quality: 57.9
-    developer_ergonomics: 67.3
+    developer_ergonomics: 65.7
     discoverability: 75.0
     operational_transparency: 59.5
   jurisdiction:
@@ -418,8 +457,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

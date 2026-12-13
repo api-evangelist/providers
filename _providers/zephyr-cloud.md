@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: flavored
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-28'
+  score: 28.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -66,7 +68,7 @@ apis:
   description: Public discovery resources for crawlers, agents, and developer tooling.
   name: Zephyr Cloud Discovery API
   slug: zephyr-cloud-discovery-api
-artifact_total: 9
+artifact_total: 8
 common:
 - group: agent
   href: https://artifacts.apis.io/zephyr-cloud/agentic-access/zephyr-cloud-agentic-access.yml
@@ -214,6 +216,14 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/zephyr-cloud-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zephyrcloudio/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zephyrcloudio/claude-cloud-plugin
 created: '2026-10-29'
 description: Zephyr Cloud provides a developer‑focused cloud deployment platform that turns any build into a live, previewable URL instantly. By integrating with existing bundlers, it offers continuous deployment, controlled releases, instant rollbacks, and zero‑rebuild publishing. The service is built by the team behind Module Federation and targets modern web applications seeking seamless, automated cloud hosting. Zephyr Cloud emphasizes speed, reliability, and developer productivity, delivering production‑grade infrastructure without complex configuration.
 image: https://zephyr-cloud.io/static/svg/wordmark-light.67b7053753.svg
@@ -228,12 +238,12 @@ overview: 'Zephyr Cloud publishes 1 API contract, indexed on the [APIs.io](https
   The Zephyr Cloud catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Zephyr Cloud''s developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 25 more developer resources.'
+  Zephyr Cloud''s developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 27 more developer resources.'
 plans:
 - name: Zephyr Cloud Plans Pricing
   plan_count: 4
   slug: zephyr-cloud-plans-pricing
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Zephyr Cloud Rate Limits
@@ -251,25 +261,20 @@ rules:
     info: 1
     warn: 1
   slug: zephyr-cloud-rules
-scopes:
-- name: Zephyr Cloud Scopes
-  scope_count: 0
-  slug: zephyr-cloud-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 47.7
+  composite: 41.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: -0.36
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 12.7
       weight: 0.15
-    base: 46.62
+    base: 41.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.73
+    uncapped: 41.15
   coverage:
     artifact_dirs: 36
     catalog_earned: 54.8
@@ -277,14 +282,14 @@ score:
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -6.5
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
     contract_quality: 44.0
-    developer_ergonomics: 35.7
+    developer_ergonomics: 13.3
     discoverability: 75.0
-    operational_transparency: 42.9
+    operational_transparency: 38.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -306,10 +311,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 12.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

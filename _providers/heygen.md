@@ -18,18 +18,19 @@ agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
-    agent_card: false
-    agent_skills: false
+    agent_card: conformant
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
-    event_surface_described: false
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: verified
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.5
-  scored_at: '2026-11-28'
+  score: 57.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 1
@@ -293,7 +295,11 @@ apis:
     question: What webhook events can I subscribe to?
   phrasing_ops: 5
   slug: heygen-webhooks-api
-artifact_total: 37
+artifact_total: 42
+asyncapis:
+- description: ''
+  name: Heygen Webhooks
+  slug: heygen-webhooks
 collections:
 - collection_type: open
   name: HeyGen Account API
@@ -335,6 +341,110 @@ collections:
   name: HeyGen API
   slug: open-heygen
 common:
+- group: design
+  href: https://artifacts.apis.io/heygen/rules/heygen-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/heygen-rules.yml
+- group: design
+  href: https://artifacts.apis.io/heygen/vocabulary/heygen-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/heygen-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/heygen/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/heygen/asyncapi/heygen-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/heygen-webhooks.yml
+- group: build
+  href: https://artifacts.apis.io/heygen/cli/heygen-cli.yml
+  title: ''
+  type: CLI
+  url: cli/heygen-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/heygen/changelog/heygen-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/heygen-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://security.heygen.com/
+- group: design
+  href: https://artifacts.apis.io/heygen/errors/heygen-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/heygen-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/heygen/conformance/heygen-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/heygen-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/heygen/overlays/heygen-account-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/heygen-account-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/heygen/llms/heygen-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/heygen-llms.txt
+- group: other
+  href: https://artifacts.apis.io/heygen/a2a/heygen-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/heygen-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/heygen/mcp/heygen-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/heygen-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/heygen/well-known/heygen-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/heygen-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/heygen/hosts/heygen-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/heygen-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/heygen/integrations/heygen-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/heygen-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/heygen/vendors/heygen-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/heygen-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.heygen.com/en/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.heygen.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.heygen.com/security
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://api.heygen.com`
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.heygen.com/docs/reference/list-videos
 - group: commercial
   href: https://artifacts.apis.io/heygen/plans/heygen-plans-pricing.yml
   title: ''
@@ -463,10 +573,10 @@ network: true
 overview: 'HeyGen publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Account API, Assets API, Avatars API, and 10 more. Tagged areas include Artificial Intelligence, Generative AI, Video, Avatars, and Voice Cloning.
 
 
-  The HeyGen catalog on APIs.io includes 1 Spectral governance ruleset.
+  The HeyGen catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  HeyGen''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, and 18 more developer resources.'
+  HeyGen''s developer surface includes CLI, changelog, support, API reference, authentication, documentation, engineering blog, and 38 more developer resources.'
 plans:
 - name: HeyGen Plans Pricing
   plan_count: 5
@@ -474,7 +584,7 @@ plans:
 - name: HeyGen Price Estimates
   plan_count: 0
   slug: heygen-price-estimates
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: HeyGen Rate Limits
@@ -493,15 +603,15 @@ rules:
     warn: 11
   slug: heygen-rules
 score:
-  band: developing
-  composite: 51.4
+  band: strong
+  composite: 65.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.4
+      contribution: 2.06
       facet: regulatory
       mean: 17.9
-      score: 27.2
+      score: 31.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -509,42 +619,52 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.68
+    base: 64.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.36
+    uncapped: 65.56
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 58.5
+    artifact_dirs: 40
+    catalog_earned: 59.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 56.5
+    catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 14.2
   facets:
-    access_clarity: 87.2
-    contract_governance: 13.6
-    contract_quality: 62.5
-    developer_ergonomics: 23.8
+    access_clarity: 93.6
+    contract_governance: 35.6
+    contract_quality: 64.7
+    developer_ergonomics: 55.2
     discoverability: 75.0
-    operational_transparency: 28.6
+    operational_transparency: 50.0
   previous_composite: 51.4
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 12
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: ccpa
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 27.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 31.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -565,7 +685,17 @@ security:
 - kind: trust-center
   name: HeyGen Trust Center
   slug: heygen-trust-center
-  summary_line: SOC 2, ISO 27001
+  summary_line: SOC 2, HIPAA, GDPR
+skill_count: 4
+skills:
+- name: heygen-create-and-manage-video
+  slug: heygen-create-and-manage-video
+- name: heygen-generate-video-from-template
+  slug: heygen-generate-video-from-template
+- name: heygen-manage-folders
+  slug: heygen-manage-folders
+- name: heygen-update-brand-voice
+  slug: heygen-update-brand-voice
 slug: heygen
 tags:
 - Artificial Intelligence

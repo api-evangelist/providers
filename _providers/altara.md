@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,10 +42,24 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
+- group: other
+  href: https://artifacts.apis.io/altara/hosts/altara-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/altara-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/altara/vendors/altara-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/altara-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://altara.ai/press
 - group: auth
   href: https://artifacts.apis.io/altara/security/altara-domain-security.yml
   title: ''
@@ -52,7 +68,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.altara.co/
+  url: https://altara.ai/
 - group: company
   title: ''
   type: Blog
@@ -115,6 +131,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/altara-data-license.yml
+coverage:
+  checked: '2026-12-07'
+  detail: Altara does not publish a public API, SDK, or developer documentation.
+  evidence:
+  - status: 200
+    url: https://altara.com
+  reason: no-developer-program
+  state: none
 created: '2026-07-17'
 description: Altara is a deep-tech AI company (seed-stage, $7M, backed by Greylock and Jeff Dean) building an agentic scientific intelligence platform for the physical sciences. Its AI agents reason across fragmented technical data — sensor and instrument time series, wafer maps, inspection images, and experimental records — to accelerate R&D-through-manufacturing workflows such as experimental design, yield analysis, anomaly detection, and failure analysis. Altara unifies siloed data in place without migrations, giving agents full operational context across numerical, text, and image sources for semiconductors, advanced materials, batteries, medical devices, specialty chemicals, and industrials. The platform is SOC 2 Type II compliant with encryption, RBAC, SSO, and self-hosted (VPC) or dedicated single-tenant cloud deployment. Altara does not currently publish a public API, SDK, or developer documentation; this profile captures its identity and security posture as a lead for future enrichment.
 image: https://altara.co/images/altara-og-image.png
@@ -126,47 +150,48 @@ network: true
 overview: 'Altara is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Deep Tech, Artificial Intelligence, AI Agents, and Physical Sciences.
 
 
-  Altara''s developer surface includes engineering blog, support, and 14 more developer resources.'
-random_paper: 5
+  Altara''s developer surface includes engineering blog, support, and 17 more developer resources.'
+random_paper: 13
 score:
   band: emerging
-  composite: 14.5
+  composite: 13.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.49
+      contribution: -0.84
       facet: regulatory
       mean: 15.1
-      score: 11.8
+      score: 9.5
       weight: 0.15
-    base: 14.96
+    base: 13.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.47
+    uncapped: 13.0
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 17
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
-    access_clarity: 43.6
+    access_clarity: 37.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
-    discoverability: 48.2
+    developer_ergonomics: 7.0
+    discoverability: 50.0
     operational_transparency: 0.0
   previous_composite: 14.5
-  provenance: null
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 9.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -194,5 +219,5 @@ tags:
 - Manufacturing
 - Scientific Data
 - Failure Analysis
-website: https://www.altara.co/
+website: https://altara.ai/
 ---

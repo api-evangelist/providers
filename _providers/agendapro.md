@@ -15,13 +15,13 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,59 +45,163 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.1
-  scored_at: '2026-11-28'
+  score: 38.6
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://connect.agendapro.com
   baseurl_source: declared
   description: Query available booking slots for a service at a location
   name: AgendaPro Available Slots API
+  phrasing_intents:
+  - id: listAvailableSlots
+    intent: List booking slots for a date
+    question: What time slots are free for a service at a location on a given date?
+  phrasing_ops: 1
   slug: agendapro-available-slots-api
 - baseURL: https://connect.agendapro.com
   baseurl_source: declared
   description: Booking management (list, show, create, update, cancel)
   name: AgendaPro Bookings API
+  phrasing_intents:
+  - id: listBookings
+    intent: List a company's bookings
+    question: Which appointments has my company taken on?
+  - id: createBooking
+    intent: Book an appointment
+    question: How do I book a client in for a service through the API?
+  - id: getBooking
+    intent: Get one booking
+    question: What are the details of a specific booking?
+  - id: updateBooking
+    intent: Change an existing booking
+    question: Can I reschedule an appointment I already booked?
+  - id: cancelBooking
+    intent: Cancel a booking
+    question: How do I cancel a client's appointment?
+  phrasing_ops: 5
   slug: agendapro-bookings-api
 - baseURL: https://connect.agendapro.com
   baseurl_source: declared
   description: Shopping carts for the online payment flow
   name: AgendaPro Carts API
+  phrasing_intents:
+  - id: createCart
+    intent: Create a shopping cart
+    question: How do I start a checkout flow by creating a cart?
+  - id: getCart
+    intent: Get a shopping cart
+    question: Can I look up a cart by its ID?
+  - id: updateCart
+    intent: Update a shopping cart
+    question: Can I change the items in an existing cart?
+  phrasing_ops: 3
   slug: agendapro-carts-api
 - baseURL: https://connect.agendapro.com
   baseurl_source: declared
   description: Client management (list, show, create, update) and custom attributes
   name: AgendaPro Clients API
+  phrasing_intents:
+  - id: listClients
+    intent: List company clients
+    question: Who are all the clients in my company?
+  - id: createClient
+    intent: Create a client
+    question: How do I add a new client to the company?
+  - id: quickSearchClients
+    intent: Autocomplete a client by text
+    question: How do I find a client's name, email or phone as I type?
+  - id: getClient
+    intent: Get a client
+    question: Can I look up one client by ID?
+  - id: updateClient
+    intent: Update a client
+    question: How do I change an existing client's phone number?
+  - id: deactivateClient
+    intent: Deactivate a client
+    question: How do I deactivate a client without deleting them?
+  - id: listClientCustomAttributes
+    intent: List a client's custom attributes
+    question: What custom attribute values are set on a client?
+  phrasing_ops: 7
   slug: agendapro-clients-api
 - baseURL: https://connect.agendapro.com
   baseurl_source: declared
   description: Custom attribute templates (company-level definitions)
   name: AgendaPro Custom Attributes API
+  phrasing_intents:
+  - id: listCustomAttributeTemplates
+    intent: List custom attribute templates
+    question: Which custom attributes can I set on clients?
+  phrasing_ops: 1
   slug: agendapro-custom-attributes-api
 - baseURL: https://connect.agendapro.com
   baseurl_source: declared
   description: Location listing and details
   name: AgendaPro Locations API
+  phrasing_intents:
+  - id: listLocations
+    intent: List company locations
+    question: Which locations does my company have in AgendaPro?
+  - id: getLocation
+    intent: Get a location
+    question: What are the details of one location?
+  phrasing_ops: 2
   slug: agendapro-locations-api
 - baseURL: https://connect.agendapro.com
   baseurl_source: declared
   description: Online payment requests (checkout URL) on a cart
   name: AgendaPro Payment Requests API
+  phrasing_intents:
+  - id: createPaymentRequest
+    intent: Create an online payment request for a cart
+    question: How do I get a customer to pay for a cart online?
+  - id: cancelPaymentRequest
+    intent: Cancel a pending payment request
+    question: Can I release the bookings reserved by a payment request I no longer need?
+  phrasing_ops: 2
   slug: agendapro-payment-requests-api
 - baseURL: https://connect.agendapro.com
   baseurl_source: declared
   description: Service provider listing and details
   name: AgendaPro Providers API
+  phrasing_intents:
+  - id: listProviders
+    intent: List service providers
+    question: Which service providers does my company have?
+  - id: getProvider
+    intent: Get a service provider
+    question: What details are stored for one provider?
+  phrasing_ops: 2
   slug: agendapro-providers-api
 - baseURL: https://connect.agendapro.com
   baseurl_source: declared
   description: Sales records (read-only)
   name: AgendaPro Sales API
+  phrasing_intents:
+  - id: listSales
+    intent: List sales
+    question: Which sales has my company made?
+  - id: getSale
+    intent: Get a sale
+    question: What are the details of one sale?
+  phrasing_ops: 2
   slug: agendapro-sales-api
 - baseURL: https://connect.agendapro.com
   baseurl_source: declared
   description: Service catalog listing and details
   name: AgendaPro Services API
+  phrasing_intents:
+  - id: listServices
+    intent: List the company's services
+    question: Which services does my company offer?
+  - id: getService
+    intent: Get one service
+    question: What are the details of a single service?
+  - id: listCategories
+    intent: List service categories
+    question: What categories are the services grouped into?
+  phrasing_ops: 3
   slug: agendapro-services-api
 artifact_total: 22
 asyncapis:
@@ -286,7 +391,7 @@ plans:
 - name: AgendaPro Price Estimates
   plan_count: 0
   slug: agendapro-price-estimates
-random_paper: 9
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: AgendaPro Rate Limits
@@ -311,7 +416,7 @@ scopes:
   summary_line: 11 scopes
 score:
   band: strong
-  composite: 57.0
+  composite: 56.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -326,9 +431,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.7
+    base: 56.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.96
+    uncapped: 56.7
   coverage:
     artifact_dirs: 36
     catalog_earned: 64.5
@@ -336,12 +441,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 58.9
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 38.1
   jurisdiction:
@@ -365,8 +470,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 25.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

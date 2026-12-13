@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -82,6 +84,54 @@ collections:
   name: Lowe's Product Inventory Stores API
   slug: open-lowes-stores-api
 common:
+- group: build
+  href: https://artifacts.apis.io/lowes/packages/lowes-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/lowes-packages.yml
+- group: build
+  href: https://artifacts.apis.io/lowes/packages/lowes-packages.yml
+  title: ''
+  type: Packages
+  url: packages/lowes-packages.yml
+- group: design
+  href: https://artifacts.apis.io/lowes/rules/lowes-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/lowes-rules.yml
+- group: design
+  href: https://artifacts.apis.io/lowes/vocabulary/lowes-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/lowes-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/lowes/conformance/lowes-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/lowes-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/lowes/overlays/lowes-products-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/lowes-products-api-certification-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/lowes/hosts/lowes-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/lowes-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/lowes/vendors/lowes-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/lowes-vendors.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.lowes.com/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.lowes.com/
 - group: commercial
   href: https://artifacts.apis.io/lowes/plans/lowes-plans-pricing.yml
   title: ''
@@ -141,6 +191,14 @@ common:
   title: ''
   type: Login
   url: https://portal.apim.lowes.com/signin
+coverage:
+  checked: '2026-12-10'
+  detail: Developer portal pages are JavaScript-rendered and no machine‑readable OpenAPI spec was found.
+  evidence:
+  - status: 200
+    url: https://developer.lowes.com/portal
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-03-21'
 description: Lowe's Companies, Inc. is an American retail company specializing in home improvement. Lowe's operates a developer portal built on Microsoft Azure API Management that provides partners and developers access to product, inventory, pricing, and store APIs for integration with Lowe's retail operations. Discover APIs, learn how to use them, try them out interactively, and sign up to acquire keys.
 finops:
@@ -163,7 +221,7 @@ overview: 'Lowe''s publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Lowe''s catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Lowe''s'' developer surface includes authentication, developer portal, signup flow, and 10 more developer resources.'
+  Lowe''s'' developer surface includes documentation, API reference, authentication, developer portal, signup flow, and 18 more developer resources.'
 plans:
 - name: Lowe's Plans Pricing
   plan_count: 1
@@ -184,7 +242,7 @@ press:
 - date: ''
   title: Lowe's deploys First at-scale AI assistant for Retail ...
   url: https://corporate.lowes.com/newsroom/press-releases/lowes-deploys-first-scale-ai-assistant-retail-associates-05-05-25
-random_paper: 8
+random_paper: 22
 rate_limits:
 - limit_count: 1
   name: Lowe's Rate Limits
@@ -204,31 +262,31 @@ rules:
   slug: lowes-rules
 score:
   band: thin
-  composite: 30.0
+  composite: 34.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: -0.64
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 10.8
       weight: 0.15
-    base: 31.33
+    base: 34.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.95
+    uncapped: 34.34
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 45.5
+    artifact_dirs: 28
+    catalog_earned: 46.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.5
+    catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.3
   facets:
     access_clarity: 14.9
-    contract_governance: 13.6
+    contract_governance: 22.0
     contract_quality: 50.7
-    developer_ergonomics: 31.0
+    developer_ergonomics: 44.2
     discoverability: 66.1
     operational_transparency: 9.5
   jurisdiction:
@@ -239,19 +297,21 @@ score:
   previous_composite: 30.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 10.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

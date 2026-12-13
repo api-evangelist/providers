@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.5
-  scored_at: '2026-11-28'
+  score: 7.6
+  scored_at: '2026-12-12'
 api_count: 7
 apis:
 - description: 'Deposit (formerly Direct Deposit Switching) lets users redirect all or part of their paycheck to a new account. Atomic connects to thousands of payroll providers and employers, signs in on the user''s '
@@ -127,6 +129,10 @@ common:
   title: ''
   type: Sandbox
   url: https://docs.atomicfi.com/reference/api
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://atomic.financial/.well-known/agent-skills/index.json
 created: '2026-05-25'
 description: Atomic is the connected-banking infrastructure for income, payroll, and merchant data. Their user-permissioned APIs let banks, lenders, fintechs, and HR platforms link consumers to thousands of payroll providers, gig platforms, employers, and merchants — and then read or update that data in real time. Core use cases include direct-deposit switching, paycheck-linked income and employment verification, tax-document retrieval, and card-on-file / subscription management. Integration is done through the Transact SDK (web, iOS, Android, React Native, Flutter, Capacitor) plus a REST API at api.atomicfi.com that manages access tokens, tasks, companies, deposit accounts, and webhooks. Atomic is headquartered in Salt Lake City, Utah.
 features:
@@ -176,11 +182,11 @@ network: true
 overview: 'Atomic is listed with 7 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Income, Payroll, Direct Deposit, Employment Verification, and Open Banking.
 
 
-  Atomic''s developer surface includes documentation, API reference, developer portal, signup flow, YouTube channel, support, engineering blog, and 8 more developer resources.'
-random_paper: 3
+  Atomic''s developer surface includes documentation, API reference, developer portal, signup flow, YouTube channel, support, engineering blog, and 9 more developer resources.'
+random_paper: 19
 score:
   band: emerging
-  composite: 18.5
+  composite: 19.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -189,9 +195,9 @@ score:
       mean: 18.8
       score: 5.9
       weight: 0.15
-    base: 20.41
+    base: 21.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.47
+    uncapped: 19.45
   coverage:
     artifact_dirs: 5
     catalog_earned: 35.0
@@ -199,12 +205,12 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 59.5
+    developer_ergonomics: 64.4
     discoverability: 69.6
     operational_transparency: 11.9
   jurisdiction:
@@ -222,8 +228,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

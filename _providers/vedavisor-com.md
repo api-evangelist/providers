@@ -1,0 +1,188 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: signal
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 1.1
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: API for VedaVisor astrology platform
+  name: VedaVisor API
+  slug: vedavisor-api
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/vedavisor-com/plans/vedavisor-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/vedavisor-com-plans-pricing.yml
+- group: other
+  href: https://artifacts.apis.io/vedavisor-com/hosts/vedavisor-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/vedavisor-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/vedavisor-com/vendors/vedavisor-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/vedavisor-com-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/vedavisor-com/security/vedavisor-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/vedavisor-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://vedavisor.com/
+- group: company
+  title: ''
+  type: Blog
+  url: https://vedavisor.com/blog
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://vedavisor.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://vedavisor.com/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://vedavisor.com/
+- group: operate
+  title: ''
+  type: Support
+  url: https://vedavisor.com/
+coverage:
+  checked: '2026-11-27'
+  detail: The provider's website does not expose any machine‑readable API specification despite having a public site.
+  evidence:
+  - status: 200
+    url: https://vedavisor.com/
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-27'
+description: VedaVisor offers an AI-powered Vedic astrology platform that generates personalized birth charts, daily forecasts, compatibility reports, and on-demand cosmic advice. Users can ask questions about career, relationships, health, and timing, leveraging a professional-grade Vedic calculation engine. The service provides free basic tools and subscription plans for deeper insights, emphasizing privacy and data security.
+image: https://vedavisor.com/og-social-card.png
+layout: provider
+modified: '2026-11-27'
+name: VedaVisor
+nav: Providers
+network: true
+overview: 'VedaVisor is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Astrology, Artificial Intelligence, Personalization, Vedic, and Horoscope.
+
+
+  VedaVisor''s developer surface includes engineering blog, pricing, support, and 7 more developer resources.'
+plans:
+- name: VedaVisor Plans Pricing
+  plan_count: 2
+  slug: vedavisor-com-plans-pricing
+random_paper: 27
+score:
+  band: minimal
+  composite: 6.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 9.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.85
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 40.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 75.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -7.7
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 57.1
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 14.5
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 0.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: VedaVisor Domain Security
+  slug: vedavisor-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: vedavisor-com
+tags:
+- Astrology
+- Artificial Intelligence
+- Personalization
+- Vedic
+- Horoscope
+- Company
+website: https://vedavisor.com/
+---

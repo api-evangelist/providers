@@ -12,15 +12,15 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bound
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
@@ -33,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.3
-  scored_at: '2026-11-28'
+  score: 37.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 1
@@ -57,36 +58,11 @@ apis:
   description: The Articles API from CMS — Centers for Medicare & Medicaid Services — 1 operation(s) for articles.
   name: CMS — Centers for Medicare & Medicaid Services Articles API
   slug: cms-gov-articles-api
-- baseURL: https://api.bluebutton.cms.gov/v2/fhir
-  baseurl_source: declared
-  description: The Auth API from CMS — Centers for Medicare & Medicaid Services — 2 operation(s) for auth.
-  name: CMS — Centers for Medicare & Medicaid Services Auth API
-  slug: cms-gov-auth-api
 - baseURL: https://qpp.cms.gov/api
   baseurl_source: contract
   description: The Benchmarks API from CMS — Centers for Medicare & Medicaid Services — 1 operation(s) for benchmarks.
   name: CMS — Centers for Medicare & Medicaid Services Benchmarks API
   slug: cms-gov-benchmarks-api
-- baseURL: https://api.ab2d.cms.gov/api/v2
-  baseurl_source: contract
-  description: The Bulk Export API from CMS — Centers for Medicare & Medicaid Services — 10 operation(s) for bulk export.
-  name: CMS — Centers for Medicare & Medicaid Services Bulk Export API
-  slug: cms-gov-bulk-export-api
-- baseURL: https://data.cms.gov/data-api/v1
-  baseurl_source: contract
-  description: The Catalog API from CMS — Centers for Medicare & Medicaid Services — 4 operation(s) for catalog.
-  name: CMS — Centers for Medicare & Medicaid Services Catalog API
-  slug: cms-gov-catalog-api
-- baseURL: https://prod.bfd.cms.gov/v2/fhir
-  baseurl_source: contract
-  description: The Coverage API from CMS — Centers for Medicare & Medicaid Services — 2 operation(s) for coverage.
-  name: CMS — Centers for Medicare & Medicaid Services Coverage API
-  slug: cms-gov-coverage-api
-- baseURL: https://data.cms.gov/data-api/v1
-  baseurl_source: contract
-  description: The Data API from CMS — Centers for Medicare & Medicaid Services — 4 operation(s) for data.
-  name: CMS — Centers for Medicare & Medicaid Services Data API
-  slug: cms-gov-data-api
 - baseURL: https://marketplace.api.healthcare.gov/api/v1
   baseurl_source: contract
   description: The Drugs API from CMS — Centers for Medicare & Medicaid Services — 1 operation(s) for drugs.
@@ -97,21 +73,6 @@ apis:
   description: The Eligibility API from CMS — Centers for Medicare & Medicaid Services — 1 operation(s) for eligibility.
   name: CMS — Centers for Medicare & Medicaid Services Eligibility API
   slug: cms-gov-eligibility-api
-- baseURL: https://prod.bfd.cms.gov/v2/fhir
-  baseurl_source: contract
-  description: The ExplanationOfBenefit API from CMS — Centers for Medicare & Medicaid Services — 2 operation(s) for explanationofbenefit.
-  name: CMS — Centers for Medicare & Medicaid Services ExplanationOfBenefit API
-  slug: cms-gov-explanationofbenefit-api
-- baseURL: https://marketplace.api.healthcare.gov/api/v1
-  baseurl_source: contract
-  description: The Geography API from CMS — Centers for Medicare & Medicaid Services — 1 operation(s) for geography.
-  name: CMS — Centers for Medicare & Medicaid Services Geography API
-  slug: cms-gov-geography-api
-- baseURL: https://api.dpc.cms.gov/api/v1
-  baseurl_source: contract
-  description: The Group API from CMS — Centers for Medicare & Medicaid Services — 2 operation(s) for group.
-  name: CMS — Centers for Medicare & Medicaid Services Group API
-  slug: cms-gov-group-api
 - baseURL: https://marketplace.api.healthcare.gov/api/v1
   baseurl_source: contract
   description: The Issuers API from CMS — Centers for Medicare & Medicaid Services — 1 operation(s) for issuers.
@@ -132,11 +93,6 @@ apis:
   description: The MEDCAC API from CMS — Centers for Medicare & Medicaid Services — 1 operation(s) for medcac.
   name: CMS — Centers for Medicare & Medicaid Services MEDCAC API
   slug: cms-gov-medcac-api
-- baseURL: https://api.bcda.cms.gov/api/v2
-  baseurl_source: contract
-  description: The Metadata API from CMS — Centers for Medicare & Medicaid Services — 2 operation(s) for metadata.
-  name: CMS — Centers for Medicare & Medicaid Services Metadata API
-  slug: cms-gov-metadata-api
 - baseURL: https://www.cms.gov/medicare-coverage-database/api
   baseurl_source: contract
   description: The NCD API from CMS — Centers for Medicare & Medicaid Services — 2 operation(s) for ncd.
@@ -147,16 +103,6 @@ apis:
   description: The Organization API from CMS — Centers for Medicare & Medicaid Services — 2 operation(s) for organization.
   name: CMS — Centers for Medicare & Medicaid Services Organization API
   slug: cms-gov-organization-api
-- baseURL: https://prod.bfd.cms.gov/v2/fhir
-  baseurl_source: contract
-  description: The Patient API from CMS — Centers for Medicare & Medicaid Services — 2 operation(s) for patient.
-  name: CMS — Centers for Medicare & Medicaid Services Patient API
-  slug: cms-gov-patient-api
-- baseURL: https://marketplace.api.healthcare.gov/api/v1
-  baseurl_source: contract
-  description: The Plans API from CMS — Centers for Medicare & Medicaid Services — 2 operation(s) for plans.
-  name: CMS — Centers for Medicare & Medicaid Services Plans API
-  slug: cms-gov-plans-api
 - baseURL: https://api.dpc.cms.gov/api/v1
   baseurl_source: contract
   description: The Practitioner API from CMS — Centers for Medicare & Medicaid Services — 2 operation(s) for practitioner.
@@ -314,7 +260,62 @@ apis:
   description: API to determine the status of the job, the files to download once the job is complete and an endpoint to cancel a job
   name: CMS — Centers for Medicare & Medicaid Services Status API
   slug: cms-gov-status-api
-artifact_total: 136
+- baseURL: https://www.cms.gov/medicare-coverage-database/api
+  baseurl_source: declared
+  description: The Auth API from CMS — Centers for Medicare & Medicaid Services — 5 operation(s) for auth.
+  name: CMS — Centers for Medicare & Medicaid Services Auth API
+  slug: cms-gov-auth-api
+- baseURL: https://api.ab2d.cms.gov/api/v2
+  baseurl_source: declared
+  description: The Bulk Export API from CMS — Centers for Medicare & Medicaid Services — 10 operation(s) for bulk export.
+  name: CMS — Centers for Medicare & Medicaid Services Bulk Export API
+  slug: cms-gov-bulk-export-api
+- baseURL: https://data.cms.gov/data-api/v1
+  baseurl_source: declared
+  description: The Catalog API from CMS — Centers for Medicare & Medicaid Services — 4 operation(s) for catalog.
+  name: CMS — Centers for Medicare & Medicaid Services Catalog API
+  slug: cms-gov-catalog-api
+- baseURL: https://prod.bfd.cms.gov/v2/fhir
+  baseurl_source: declared
+  description: The Coverage API from CMS — Centers for Medicare & Medicaid Services — 2 operation(s) for coverage.
+  name: CMS — Centers for Medicare & Medicaid Services Coverage API
+  slug: cms-gov-coverage-api
+- baseURL: https://www.cms.gov/medicare-coverage-database/api
+  baseurl_source: declared
+  description: The Data API from CMS — Centers for Medicare & Medicaid Services — 5 operation(s) for data.
+  name: CMS — Centers for Medicare & Medicaid Services Data API
+  slug: cms-gov-data-api
+- baseURL: https://prod.bfd.cms.gov/v2/fhir
+  baseurl_source: declared
+  description: The ExplanationOfBenefit API from CMS — Centers for Medicare & Medicaid Services — 2 operation(s) for explanationofbenefit.
+  name: CMS — Centers for Medicare & Medicaid Services Explanation Of Benefit API
+  slug: cms-gov-explanationofbenefit-api
+- baseURL: https://marketplace.api.healthcare.gov/api/v1
+  baseurl_source: declared
+  description: Geographic data, including information on states, counties, and zipcodes.
+  name: CMS — Centers for Medicare & Medicaid Services Geography API
+  slug: cms-gov-geography-api
+- baseURL: https://www.cms.gov/medicare-coverage-database/api
+  baseurl_source: declared
+  description: The Group API from CMS — Centers for Medicare & Medicaid Services — 4 operation(s) for group.
+  name: CMS — Centers for Medicare & Medicaid Services Group API
+  slug: cms-gov-group-api
+- baseURL: https://www.cms.gov/medicare-coverage-database/api
+  baseurl_source: declared
+  description: The Metadata API from CMS — Centers for Medicare & Medicaid Services — 5 operation(s) for metadata.
+  name: CMS — Centers for Medicare & Medicaid Services Metadata API
+  slug: cms-gov-metadata-api
+- baseURL: https://prod.bfd.cms.gov/v2/fhir
+  baseurl_source: declared
+  description: The Patient API from CMS — Centers for Medicare & Medicaid Services — 4 operation(s) for patient.
+  name: CMS — Centers for Medicare & Medicaid Services Patient API
+  slug: cms-gov-patient-api
+- baseURL: https://marketplace.api.healthcare.gov/api/v1
+  baseurl_source: declared
+  description: The Plans API from CMS — Centers for Medicare & Medicaid Services — 3 operation(s) for plans.
+  name: CMS — Centers for Medicare & Medicaid Services Plans API
+  slug: cms-gov-plans-api
+artifact_total: 146
 collections:
 - collection_type: open
   name: CMS AB2D API
@@ -422,6 +423,83 @@ collections:
   name: CMS AB2D Articles Submissions API
   slug: open-cms-gov-submissions-api
 common:
+- group: design
+  href: https://artifacts.apis.io/cms-gov/rules/cms-gov-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cms-gov-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cms-gov/rules/cms-gov-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cms-gov-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cms-gov/vocabulary/cms-gov-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/cms-gov-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/cms-gov/data-model/cms-gov-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/cms-gov-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/cms-gov/errors/cms-gov-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/cms-gov-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/cms-gov/conformance/cms-gov-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/cms-gov-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/cms-gov/overlays/cms-gov-code-search-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/cms-gov-code-search-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/cms-gov/well-known/cms-gov-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/cms-gov-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/cms-gov/hosts/cms-gov-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cms-gov-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/cms-gov/integrations/cms-gov-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/cms-gov-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/cms-gov/vendors/cms-gov-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cms-gov-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/cms-gov/packages/cms-gov-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/cms-gov-packages.yml
+- group: build
+  href: https://artifacts.apis.io/cms-gov/packages/cms-gov-packages.yml
+  title: ''
+  type: Packages
+  url: packages/cms-gov-packages.yml
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.cms.gov/medicare/medicaid-coordination/plans
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.cms.gov/about-cms/contact/newsroom
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/cmsgov
 - group: operate
   href: https://artifacts.apis.io/cms-gov/rate-limits/cms-gov-rate-limits.yml
   title: ''
@@ -577,6 +655,16 @@ common:
   title: ''
   type: DeprecationSchedule
   url: deprecation/cms-gov-deprecation-policy.yml
+coverage:
+  checked: '2026-12-08'
+  detail: OpenAPI files at https://api.bluebutton.cms.gov/openapi.json and https://api.ab2d.cms.gov/openapi.json returned 404 or timed out, indicating no published spec.
+  evidence:
+  - status: 404
+    url: https://api.bluebutton.cms.gov/openapi.json
+  - status: timeout
+    url: https://api.ab2d.cms.gov/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-25'
 description: The Centers for Medicare & Medicaid Services (CMS) is the U.S. federal agency within the Department of Health and Human Services that administers Medicare, Medicaid, the Children's Health Insurance Program (CHIP), the Health Insurance Marketplace, and the broader CMS open-data program. CMS operates one of the largest collections of HL7 FHIR APIs in the U.S. federal government — Blue Button 2.0, BCDA, AB2D, DPC, and the upstream BFD server — alongside the Marketplace API, the data.cms.gov open-data catalog, the Provider Data Catalog, the Quality Payment Program API, and the Medicare Coverage Database.
 examples:
@@ -603,18 +691,30 @@ json_schemas:
 - name: BundleResponse
   property_count: 4
   slug: cms-gov-bundle-response
+- name: CapabilityStatement
+  property_count: 35
+  slug: cms-gov-capability-statement
 - name: Code
   property_count: 3
   slug: cms-gov-code
 - name: Cost
   property_count: 4
   slug: cms-gov-cost
+- name: County
+  property_count: 3
+  slug: cms-gov-county
 - name: Coverage
   property_count: 11
   slug: cms-gov-coverage
+- name: CSRRequestEnum
+  property_count: 0
+  slug: cms-gov-csrrequest-enum
 - name: DataVersion
   property_count: 2
   slug: cms-gov-data-version
+- name: Dataset
+  property_count: 11
+  slug: cms-gov-dataset
 - name: DrugCoverage
   property_count: 4
   slug: cms-gov-drug-coverage
@@ -654,9 +754,15 @@ json_schemas:
 - name: MaintenanceModeResponse
   property_count: 1
   slug: cms-gov-maintenance-mode-response
+- name: MarketEnum
+  property_count: 0
+  slug: cms-gov-market-enum
 - name: MarketYears
   property_count: 2
   slug: cms-gov-market-years
+- name: NDJSON
+  property_count: 0
+  slug: cms-gov-ndjson
 - name: NearbyProvider
   property_count: 3
   slug: cms-gov-nearby-provider
@@ -675,6 +781,9 @@ json_schemas:
 - name: PlanSearchRequest
   property_count: 12
   slug: cms-gov-plan-search-request
+- name: PovertyGuideline
+  property_count: 2
+  slug: cms-gov-poverty-guideline
 - name: ProviderCoverage
   property_count: 5
   slug: cms-gov-provider-coverage
@@ -687,6 +796,15 @@ json_schemas:
 - name: RateArea
   property_count: 2
   slug: cms-gov-rate-area
+- name: StateMedicaid
+  property_count: 12
+  slug: cms-gov-state-medicaid
+- name: State
+  property_count: 12
+  slug: cms-gov-state
+- name: ZIPCounty
+  property_count: 4
+  slug: cms-gov-zipcounty
 jsonld:
 - class_count: 0
   name: Cms Gov Context
@@ -697,16 +815,16 @@ modified: '2026-05-25'
 name: CMS — Centers for Medicare & Medicaid Services
 nav: Providers
 network: true
-overview: 'CMS — Centers for Medicare & Medicaid Services publishes 42 API contracts, indexed on the [APIs.io](https://apis.io/) network as 56 APIs, including Articles API, Auth API, Benchmarks API, and 53 more. Tagged areas include Healthcare, Medicare, Medicaid, FHIR, and Bulk Data.
+overview: 'CMS — Centers for Medicare & Medicaid Services publishes 42 API contracts, indexed on the [APIs.io](https://apis.io/) network as 56 APIs, including Articles API, Benchmarks API, Drugs API, and 53 more. Tagged areas include Healthcare, Medicare, Medicaid, FHIR, and Bulk Data.
 
 
   The CMS — Centers for Medicare & Medicaid Services catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  CMS — Centers for Medicare & Medicaid Services'' developer surface includes authentication, developer portal, support, sandbox, engineering blog, privacy policy, documentation, and 30 more developer resources.'
-random_paper: 24
+  CMS — Centers for Medicare & Medicaid Services'' developer surface includes pricing, authentication, developer portal, support, sandbox, engineering blog, privacy policy, and 46 more developer resources.'
+random_paper: 0
 rate_limits:
-- limit_count: 0
+- limit_count: 7
   name: CMS — Centers for Medicare & Medicaid Services Rate Limits
   slug: cms-gov-rate-limits
 rules:
@@ -740,7 +858,7 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: developing
-  composite: 48.0
+  composite: 52.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -755,24 +873,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.16
+    base: 50.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.96
+    uncapped: 52.54
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 58.5
+    artifact_dirs: 35
+    catalog_earned: 62.4
     catalog_earned_first_party: 0.0
-    catalog_gap: 56.5
+    catalog_gap: 52.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.5
   facets:
-    access_clarity: 8.5
-    contract_governance: 13.6
-    contract_quality: 67.2
-    developer_ergonomics: 58.8
-    discoverability: 71.4
-    operational_transparency: 54.8
+    access_clarity: 17.0
+    contract_governance: 31.8
+    contract_quality: 64.7
+    developer_ergonomics: 59.9
+    discoverability: 73.2
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -787,19 +905,22 @@ score:
   previous_composite: 48.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 95.7
+      callable: 82.0
       derived: 0
       marker_coverage: 0.0
-      total: 47
+      total: 50
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
     score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 3
@@ -59,91 +61,271 @@ apis:
   baseurl_source: spec_template
   description: Backend REST API for issuing, validating, listing, updating, and revoking end-user API keys that PropelAuth manages on behalf of your users and tenant organizations. Includes personal and org-scoped k
   name: PropelAuth End-User API Keys API
+  phrasing_intents:
+  - id: fetchActiveApiKeys
+    intent: List a user's active API keys
+    question: Which API keys are still active for a user?
+  - id: createApiKey
+    intent: Create an API key for a user or organization
+    question: How do I issue a new API key for a user?
+  - id: fetchApiKey
+    intent: Get one API key's metadata
+    question: Can I look up a single API key's metadata?
+  - id: updateApiKey
+    intent: Change an API key's expiry or metadata
+    question: Can I extend the expiry of an existing API key?
+  - id: deleteApiKey
+    intent: Revoke an API key
+    question: How do I revoke an API key so it stops working?
+  - id: fetchExpiredApiKeys
+    intent: List a user's expired API keys
+    question: Which API keys for a user have expired or been revoked?
+  - id: importApiKey
+    intent: Import a legacy API key
+    question: How do I bring an existing API key from a legacy system into PropelAuth?
+  phrasing_ops: 7
   slug: propelauth-api-keys-api
 - baseURL_template: https://{authId}.propelauthtest.com
   baseurl_source: spec_template
   description: Mint short-lived access tokens for impersonation and testing
   name: PropelAuth Access Tokens API
+  phrasing_intents:
+  - id: createAccessToken
+    intent: Create a short-lived access token for a user
+    question: How do I mint a temporary access token for a user to test my app?
+  phrasing_ops: 1
   slug: propelauth-access-tokens-api
 - baseURL_template: https://{authId}.propelauthtest.com
   baseurl_source: spec_template
   description: OpenID Connect discovery
   name: PropelAuth Discovery API
+  phrasing_intents:
+  - id: oidcDiscovery
+    intent: Get the OpenID Connect discovery document
+    question: Where do I find the OpenID Connect configuration for my PropelAuth tenant?
+  phrasing_ops: 1
   slug: propelauth-discovery-api
 - baseURL: https://auth.example.com
   baseurl_source: spec
   description: RFC 7591 dynamic client registration
   name: PropelAuth Dynamic Client Registration API
+  phrasing_intents:
+  - id: mcpRegister
+    intent: Register an MCP client dynamically
+    question: How do I register an MCP client for my AI agent?
+  phrasing_ops: 1
   slug: propelauth-dynamic-client-registration-api
 - baseURL_template: https://{authId}.propelauthtest.com
   baseurl_source: spec_template
   description: Inspect PropelAuth dashboard employees (internal team)
   name: PropelAuth Employees API
+  phrasing_intents:
+  - id: fetchEmployeeById
+    intent: Look up a dashboard employee by ID
+    question: How do I look up a PropelAuth dashboard employee by their employee ID?
+  phrasing_ops: 1
   slug: propelauth-employees-api
 - baseURL_template: https://{authId}.propelauthtest.com
   baseurl_source: spec_template
   description: Inspect and revoke pending organization invites
   name: PropelAuth Invites API
+  phrasing_intents:
+  - id: inviteUserToOrg
+    intent: Invite a user to an organization
+    question: How do I invite a new person to my organization by email?
+  - id: inviteUserToOrgById
+    intent: Invite an existing user to an organization
+    question: How do I add a user who already has an account to an organization?
+  - id: fetchPendingInvites
+    intent: List pending organization invites
+    question: Which invites are still waiting to be accepted in my organization?
+  - id: revokePendingOrgInvite
+    intent: Revoke a pending organization invite
+    question: How do I cancel an invite someone never accepted?
+  phrasing_ops: 4
   slug: propelauth-invites-api
 - baseURL_template: https://{authId}.propelauthtest.com
   baseurl_source: spec_template
   description: Issue one-time magic links for login flows
   name: PropelAuth Magic Links API
+  phrasing_intents:
+  - id: createMagicLink
+    intent: Send a magic sign-in link
+    question: How do I send a one-time magic link to a user?
+  phrasing_ops: 1
   slug: propelauth-magic-links-api
 - baseURL: https://auth.example.com
   baseurl_source: spec
   description: OAuth 2.1 flows for MCP clients
   name: PropelAuth MCP OAuth 2.1 API
+  phrasing_intents:
+  - id: mcpAuthorize
+    intent: Start an MCP authorization code flow
+    question: How does an MCP client start an OAuth 2.1 authorization code flow with PKCE?
+  - id: mcpToken
+    intent: Exchange an MCP authorization code for tokens
+    question: How does an MCP client exchange an authorization code for access and refresh tokens?
+  - id: mcpIntrospect
+    intent: Introspect an MCP access token
+    question: How can an MCP server validate an access token and see which user and organization it belongs to?
+  phrasing_ops: 3
   slug: propelauth-mcp-oauth-2-1-api
 - baseURL_template: https://{authId}.propelauthtest.com
   baseurl_source: spec_template
   description: Add, remove, invite, and change roles for users within an organization
   name: PropelAuth Members API
+  phrasing_intents:
+  - id: fetchUsersInOrg
+    intent: List users in an organization
+    question: Which users belong to my organization?
+  - id: addUserToOrg
+    intent: Add a user to an organization
+    question: How do I add an existing user to an organization?
+  - id: changeRole
+    intent: Change a user's role in an organization
+    question: How do I promote a member to admin in my organization?
+  - id: removeUserFromOrg
+    intent: Remove a user from an organization
+    question: How do I remove a member from my organization?
+  phrasing_ops: 4
   slug: propelauth-members-api
 - baseURL: https://auth.example.com
   baseurl_source: spec
   description: Authorization server metadata discovery
   name: PropelAuth Metadata API
+  phrasing_intents:
+  - id: mcpAuthServerMetadata
+    intent: Get OAuth 2.1 authorization server metadata
+    question: Which OAuth 2.1 scopes and grant types does the authorization server support?
+  phrasing_ops: 1
   slug: propelauth-metadata-api
 - baseURL_template: https://{authId}.propelauthtest.com
   baseurl_source: spec_template
   description: Migrate users from external authentication providers
   name: PropelAuth Migration API
+  phrasing_intents:
+  - id: migrateUser
+    intent: Import a user from another auth provider
+    question: How do I bring a user from my old auth system into PropelAuth?
+  - id: migrateUserPassword
+    intent: Attach a legacy password hash to a user
+    question: How do I add a hashed password to a user I already imported?
+  phrasing_ops: 2
   slug: propelauth-migration-api
 - baseURL_template: https://{authId}.propelauthtest.com
   baseurl_source: spec_template
   description: Create, read, update, and delete tenant organizations
   name: PropelAuth Organizations API
+  phrasing_intents:
+  - id: createOrg
+    intent: Create a tenant organization
+    question: How do I create a new tenant organization in PropelAuth?
+  - id: fetchOrg
+    intent: Get a tenant organization
+    question: What are the details of a specific organization?
+  - id: updateOrg
+    intent: Update a tenant organization
+    question: How do I change the name or domain of an existing organization?
+  - id: deleteOrg
+    intent: Delete a tenant organization
+    question: How do I permanently delete an organization?
+  - id: fetchOrgs
+    intent: List tenant organizations
+    question: Which organizations exist in my PropelAuth instance?
+  phrasing_ops: 5
   slug: propelauth-organizations-api
 - baseURL_template: https://{authId}.propelauthtest.com
   baseurl_source: spec_template
   description: Manage custom role mappings per organization
   name: PropelAuth Role Mappings API
+  phrasing_intents:
+  - id: fetchRoleMappings
+    intent: List custom role mappings
+    question: Which custom role mappings are configured in my project?
+  phrasing_ops: 1
   slug: propelauth-role-mappings-api
 - baseURL_template: https://{authId}.propelauthtest.com
   baseurl_source: spec_template
   description: Manage user sessions and forced logout
   name: PropelAuth Sessions API
+  phrasing_intents:
+  - id: logoutAllUserSessions
+    intent: Invalidate all sessions for a user
+    question: How do I force a user out of every session at once?
+  phrasing_ops: 1
   slug: propelauth-sessions-api
 - baseURL_template: https://{authId}.propelauthtest.com
   baseurl_source: spec_template
   description: Inspect API key usage statistics
   name: PropelAuth Usage API
+  phrasing_intents:
+  - id: fetchApiKeyUsage
+    intent: Get usage stats for end-user API keys
+    question: How many times has a given end-user API key been validated?
+  phrasing_ops: 1
   slug: propelauth-usage-api
 - baseURL_template: https://{authId}.propelauthtest.com
   baseurl_source: spec_template
   description: Create, query, update, disable, delete, and inspect users
   name: PropelAuth Users API
+  phrasing_intents:
+  - id: createUser
+    intent: Create a user
+    question: How do I add a new user to my PropelAuth instance?
+  - id: fetchUserById
+    intent: Get a user by ID
+    question: How do I look up a user's profile from their user ID?
+  - id: updateUser
+    intent: Update a user's profile
+    question: How do I change a user's name or picture URL?
+  - id: deleteUser
+    intent: Permanently delete a user
+    question: How do I permanently remove a user?
+  - id: fetchUserByEmail
+    intent: Get a user by email
+    question: How do I find a user by their email address?
+  - id: fetchUserByUsername
+    intent: Look up a user by username
+    question: How can I find the user with a given username?
+  - id: queryUsers
+    intent: Search users
+    question: How do I find users whose email contains a substring?
+  - id: updateUserEmail
+    intent: Change a user's email
+    question: How do I change a user's email address?
+  phrasing_ops: 14
   slug: propelauth-users-api
 - baseURL_template: https://{authId}.propelauthtest.com
   baseurl_source: spec_template
   description: Validate end-user, personal, organization, and imported API keys
   name: PropelAuth Validation API
+  phrasing_intents:
+  - id: validateApiKey
+    intent: Validate an end-user API key
+    question: How do I check whether an end-user API key is valid before letting a request through?
+  - id: validateImportedApiKey
+    intent: Validate an imported API key
+    question: How do I validate an API key I imported from another auth system?
+  phrasing_ops: 2
   slug: propelauth-validation-api
 - baseURL_template: https://{authId}.propelauthtest.com
   baseurl_source: spec_template
   description: Authorize, token, refresh, and userinfo endpoints
   name: PropelAuth O Auth2 API
+  phrasing_intents:
+  - id: authorize
+    intent: Start the OAuth login flow
+    question: How do I send a user to the login page to get an authorization code?
+  - id: token
+    intent: Exchange a code or refresh token for tokens
+    question: How do I turn an authorization code into an access token?
+  - id: userInfo
+    intent: Get the logged-in user's profile
+    question: How do I get the current user's profile from a bearer token?
+  - id: logout
+    intent: Invalidate a refresh token
+    question: How do I revoke a user's refresh token on the backend?
+  phrasing_ops: 4
   slug: propelauth-oauth2-api
 arazzos:
 - description: Create a user, fetch it back, then enrich the profile with a follow-up update.
@@ -722,7 +904,7 @@ rules:
   slug: propelauth-rules
 score:
   band: strong
-  composite: 60.5
+  composite: 60.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -737,22 +919,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.98
+    base: 59.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.53
+    uncapped: 60.23
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 76.0
     catalog_earned_first_party: 12.0
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 78.7
     contract_governance: 27.3
     contract_quality: 69.4
-    developer_ergonomics: 63.1
+    developer_ergonomics: 61.6
     discoverability: 69.6
     operational_transparency: 31.0
   previous_composite: 60.5
@@ -769,8 +951,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

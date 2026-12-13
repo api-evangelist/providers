@@ -1,24 +1,29 @@
 ---
 access_model:
-  confidence: medium
-  label: Paid
-  onboarding: unknown
-  pricing: paid
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-28'
+  score: 32.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -270,6 +276,92 @@ collections:
   name: GIPHY API
   slug: open-giphy
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.giphy.com/terms
+- group: design
+  href: https://artifacts.apis.io/giphy/rules/giphy-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/giphy-rules.yml
+- group: design
+  href: https://artifacts.apis.io/giphy/rules/giphy-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/giphy-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/giphy/data-model/giphy-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/giphy-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/giphy/conventions/giphy-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/giphy-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://giphy.com/explore/compliance
+- group: auth
+  href: https://artifacts.apis.io/giphy/security/giphy-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/giphy-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/giphy/errors/giphy-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/giphy-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/giphy/conformance/giphy-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/giphy-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/giphy/overlays/giphy-analytics-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/giphy-analytics-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/giphy/llms/giphy-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/giphy-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/giphy/well-known/giphy-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/giphy-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/giphy/hosts/giphy-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/giphy-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/giphy/integrations/giphy-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/giphy-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/giphy/vendors/giphy-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/giphy-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/giphy/packages/giphy-packages.yml
+  title: ''
+  type: Packages
+  url: packages/giphy-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.giphy.com/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.giphy.com/docs/api/#quick-start-guide
 - group: other
   href: https://artifacts.apis.io/giphy/capabilities/giphy-capability-edges.yml
   title: ''
@@ -339,16 +431,8 @@ common:
   url: https://giphy.com/login
 - group: commercial
   title: ''
-  type: TermsOfService
-  url: https://developers.giphy.com/terms/
-- group: commercial
-  title: ''
   type: PrivacyPolicy
   url: https://support.giphy.com/hc/en-us/articles/360032872931-GIPHY-Privacy-Policy
-- group: other
-  title: ''
-  type: Branding
-  url: https://support.giphy.com/hc/en-us/articles/360020027252-GIPHY-Brand-Guidelines
 - group: operate
   title: ''
   type: Support
@@ -416,6 +500,14 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/giphy-privacy-policy.yml
+coverage:
+  checked: '2026-12-09'
+  detail: API documentation is served as HTML pages without a machine‑readable OpenAPI spec.
+  evidence:
+  - status: 404
+    url: https://api.giphy.com/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-28'
 description: GIPHY is the world's largest library of GIFs, stickers, animated emoji, and Clips (GIFs with sound), with a developer API used by messaging apps, social platforms, productivity tools, ads, and creator products. GIPHY is owned by Meta. Authentication is via API key (Beta or Production tier) and all surfaces share the same envelope (data + meta + pagination) with rich, multi-rendition media payloads.
 examples:
@@ -557,14 +649,14 @@ overview: 'Giphy publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Giphy catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Giphy''s developer surface includes authentication, documentation, developer console, signup flow, support, engineering blog, tooling, and 26 more developer resources.'
+  Giphy''s developer surface includes getting-started guide, authentication, documentation, developer console, signup flow, support, engineering blog, and 42 more developer resources.'
 plans:
 - name: Giphy Plans Pricing
   plan_count: 3
   slug: giphy-plans-pricing
-random_paper: 25
+random_paper: 13
 rate_limits:
-- limit_count: 0
+- limit_count: 1
   name: Giphy Rate Limits
   slug: giphy-rate-limits
 rules:
@@ -593,7 +685,7 @@ rules:
   slug: giphy-rules
 score:
   band: strong
-  composite: 57.2
+  composite: 63.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -608,41 +700,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.48
+    base: 61.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.22
+    uncapped: 63.7
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 69.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 46.0
+    artifact_dirs: 39
+    catalog_earned: 77.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 38.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.5
   facets:
-    access_clarity: 44.7
-    contract_governance: 27.3
+    access_clarity: 51.1
+    contract_governance: 31.8
     contract_quality: 73.5
-    developer_ergonomics: 82.1
-    discoverability: 66.1
-    operational_transparency: 14.3
+    developer_ergonomics: 80.2
+    discoverability: 73.2
+    operational_transparency: 47.6
   previous_composite: 57.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 11
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -663,7 +757,7 @@ security:
 - kind: trust-center
   name: Giphy Trust Center
   slug: giphy-trust-center
-  summary_line: HIPAA, GDPR
+  summary_line: GDPR
 slug: giphy
 solutions:
 - description: Free, rate-limited API access for development.

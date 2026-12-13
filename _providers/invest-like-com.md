@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.5
-  scored_at: '2026-11-28'
+  score: 4.6
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Invest Like provides AI‑powered stock analysis and portfolio insights via a public API. The API surface is documented on the website but no machine‑readable contract (OpenAPI/GraphQL/etc.) is publicly
@@ -171,7 +173,7 @@ plans:
 - name: Invest Like Plans Pricing
   plan_count: 2
   slug: invest-like-com-plans-pricing
-random_paper: 13
+random_paper: 11
 score:
   band: thin
   composite: 27.2
@@ -183,11 +185,11 @@ score:
       mean: 15.1
       score: 22.7
       weight: 0.15
-    base: 26.05
+    base: 26.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.19
+    uncapped: 27.15
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
@@ -198,7 +200,7 @@ score:
     access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 8.8
+    developer_ergonomics: 8.6
     discoverability: 80.0
     operational_transparency: 23.8
   needs_work:
@@ -217,13 +219,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/invest-like-com/invest-like-com-2026-12-08T221049.png
 security:
 - kind: domain-security
   name: Invest Like Domain Security

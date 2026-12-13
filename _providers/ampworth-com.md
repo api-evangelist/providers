@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-28'
+  score: 32.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -72,7 +74,7 @@ apis:
   description: The guides, articles and question sets.
   name: ampworth-com Documents API
   slug: ampworth-com-documents-api
-artifact_total: 21
+artifact_total: 20
 common:
 - group: agent
   href: https://artifacts.apis.io/ampworth-com/agentic-access/ampworth-com-agentic-access.yml
@@ -210,6 +212,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/ampworth-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/ampworth/skills
 created: '2026-10-29'
 description: Ampworth provides UK homeowners with clean energy solutions, offering heat pumps, solar panels, and battery storage systems. Their platform includes calculators, guides, and open data APIs that deliver real-time information on energy consumption, savings, and system performance. All data is accessible without authentication, supporting developers and researchers in building tools for sustainable home energy management.
 image: https://ampworth.com/favicon.ico
@@ -258,12 +264,12 @@ overview: 'ampworth-com publishes 1 API contract, indexed on the [APIs.io](https
   The ampworth-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ampworth-com''s developer surface includes CLI, changelog, support, documentation, API reference, getting-started guide, and 23 more developer resources.'
+  ampworth-com''s developer surface includes CLI, changelog, support, documentation, API reference, getting-started guide, and 24 more developer resources.'
 plans:
 - name: ampworth-com Plans Pricing
   plan_count: 0
   slug: ampworth-com-plans-pricing
-random_paper: 24
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: ampworth-com Rate Limits
@@ -281,21 +287,16 @@ rules:
     info: 1
     warn: 1
   slug: ampworth-com-rules
-scopes:
-- name: ampworth-com Scopes
-  scope_count: 0
-  slug: ampworth-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 45.5
+  composite: 43.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.71
+      contribution: -0.38
       facet: regulatory
       mean: 13.2
-      score: 24.6
+      score: 10.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -303,9 +304,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 44.51
+    base: 44.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.51
+    uncapped: 43.68
   coverage:
     artifact_dirs: 36
     catalog_earned: 62.8
@@ -313,12 +314,12 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.8
   facets:
     access_clarity: 29.8
     contract_governance: 22.0
     contract_quality: 69.9
-    developer_ergonomics: 42.3
+    developer_ergonomics: 43.6
     discoverability: 75.0
     operational_transparency: 19.0
   jurisdiction:
@@ -351,9 +352,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 24.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 10.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

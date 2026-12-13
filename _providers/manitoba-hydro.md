@@ -1,15 +1,18 @@
 ---
 access_model:
-  confidence: high
-  label: Free · Anonymous, no registration, no documentation
-  onboarding: self-serve
-  pricing: free
+  confidence: low
+  gated: none
+  gated_source:
+  - onboarding
+  label: Open access
+  onboarding: open
+  pricing: unknown
   public: true
   source:
-  - documentation
-  - probes
+  - authentication
+  - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: human-only
   dimensions:
@@ -37,11 +40,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 4
 apis:
 - description: A hosted Esri feature service published by Manitoba Hydro's ArcGIS Online organization (org id QoeQkfdOG126FqSi, org name "Manitoba Hydro", item owner dcarpenter@hydro.mb.ca) carrying live unplanned p
@@ -233,10 +235,10 @@ overview: 'Manitoba Hydro is listed with 4 APIs on the [APIs.io](https://apis.io
 
 
   Manitoba Hydro''s developer surface includes authentication, code examples, documentation, signup flow, support, engineering blog, and 21 more developer resources.'
-random_paper: 8
+random_paper: 10
 score:
   band: thin
-  composite: 34.0
+  composite: 33.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -245,9 +247,9 @@ score:
       mean: 13.2
       score: 25.4
       weight: 0.15
-    base: 32.2
+    base: 31.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.03
+    uncapped: 33.31
   coverage:
     artifact_dirs: 21
     catalog_earned: 42.5
@@ -259,7 +261,7 @@ score:
   facets:
     access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 18.1
+    contract_quality: 15.2
     developer_ergonomics: 45.2
     discoverability: 71.4
     operational_transparency: 9.5
@@ -270,7 +272,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 34.0
+  previous_composite: 33.3
   provenance:
     conformance: first-party
   regulatory:
@@ -279,8 +281,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 25.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

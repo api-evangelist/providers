@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.2
-  scored_at: '2026-11-28'
+  score: 39.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -75,6 +77,11 @@ apis:
   slug: nuditok-com-videos-api
 artifact_total: 16
 common:
+- group: other
+  href: https://artifacts.apis.io/nuditok-com/capabilities/nuditok-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/nuditok-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/nuditok-com/agentic-access/nuditok-com-agentic-access.yml
   title: ''
@@ -213,8 +220,8 @@ overview: 'NudiTok publishes 1 API contract, indexed on the [APIs.io](https://ap
   The NudiTok catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  NudiTok''s developer surface includes authentication and 21 more developer resources.'
-random_paper: 12
+  NudiTok''s developer surface includes authentication and 22 more developer resources.'
+random_paper: 10
 rate_limits:
 - limit_count: 3
   name: NudiTok Rate Limits
@@ -249,11 +256,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.24
+    base: 36.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.83
+    uncapped: 37.77
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 61.8
     catalog_earned_first_party: 12.0
     catalog_gap: 53.3
@@ -264,7 +271,7 @@ score:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 63.6
-    developer_ergonomics: 13.7
+    developer_ergonomics: 13.4
     discoverability: 66.1
     operational_transparency: 38.1
   previous_composite: 37.8
@@ -283,8 +290,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

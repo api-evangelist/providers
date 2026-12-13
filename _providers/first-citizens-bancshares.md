@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 22.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 10
 apis:
 - description: The Authorization API issues OAuth2 access tokens for the SVB commercial banking platform (now part of First Citizens). Partners exchange client credentials at /v1/security/oauth/token for a bearer to
@@ -227,7 +229,7 @@ overview: 'First Citizens BancShares is listed with 10 APIs on the [APIs.io](htt
 random_paper: 17
 score:
   band: thin
-  composite: 35.3
+  composite: 35.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -236,9 +238,9 @@ score:
       mean: 20.4
       score: 24.4
       weight: 0.15
-    base: 34.67
+    base: 34.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.27
+    uncapped: 35.17
   coverage:
     artifact_dirs: 18
     catalog_earned: 40.0
@@ -246,12 +248,12 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 42.6
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 21.4
+    developer_ergonomics: 20.9
     discoverability: 78.6
     operational_transparency: 28.6
   jurisdiction:
@@ -270,8 +272,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 24.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

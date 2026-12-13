@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -17,13 +17,13 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -46,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.0
-  scored_at: '2026-11-28'
+  score: 37.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 1
@@ -61,35 +62,106 @@ apis:
   baseurl_source: declared
   description: The account behind the calling credential. Accepts an API key or a session cookie. Costs no credits.
   name: SerpResult Account API
+  phrasing_intents:
+  - id: getMe
+    intent: Get the account behind my credential
+    question: Which plan is my API key on and how many credits are left?
+  phrasing_ops: 1
   slug: serpresult-com-account-api
 - baseURL: https://api.serpresult.com
   baseurl_source: declared
   description: Mint, list, rename, rotate and revoke secret keys. Session only.
   name: SerpResult API keys API
+  phrasing_intents:
+  - id: listApiKeys
+    intent: List my API keys
+    question: Which API keys does my account have?
+  - id: createApiKey
+    intent: Create an API key
+    question: How do I mint a new API key for my account?
+  - id: renameApiKey
+    intent: Rename an API key
+    question: Can I change the label on an existing API key?
+  - id: revokeApiKey
+    intent: Revoke an API key
+    question: How do I stop an API key from authenticating?
+  - id: rotateApiKey
+    intent: Rotate an API key
+    question: How do I replace a leaked API key with a new one?
+  phrasing_ops: 5
   slug: serpresult-com-api-keys-api
 - baseURL: https://api.serpresult.com
   baseurl_source: declared
   description: The account's plan, where it stands against its quota, and buying or moving between plans through Polar. Session only.
   name: SerpResult Billing API
+  phrasing_intents:
+  - id: billingSummary
+    intent: Get plan, quota and upgrade options
+    question: Which plan am I on and how much quota have I used?
+  - id: billingCheckout
+    intent: Start a plan purchase
+    question: How do I upgrade my plan through the checkout?
+  - id: billingCreditsCheckout
+    intent: Buy a credit pack
+    question: Can I buy more credits without a subscription?
+  - id: billingPortal
+    intent: Open the customer portal
+    question: Where can I manage my payment methods and invoices?
+  - id: billingChangePlan
+    intent: Switch an existing subscription to another plan
+    question: How do I move my subscription to a different plan?
+  phrasing_ops: 5
   slug: serpresult-com-billing-api
 - baseURL: https://api.serpresult.com
   baseurl_source: declared
   conformant_ops: 2
   description: Unauthenticated service endpoints.
   name: SerpResult Meta API
+  phrasing_intents:
+  - id: health
+    intent: Check that the API is up
+    question: Is the SerpResult API up right now?
+  - id: openapiDocument
+    intent: Get the API reference
+    question: Where is the OpenAPI document that describes the search endpoints?
+  phrasing_ops: 2
   slug: serpresult-com-meta-api
 - baseURL: https://api.serpresult.com
   baseurl_source: declared
   description: The metered search endpoints. Accept an API key, a session cookie, the demo header or the marketplace proxy.
   name: SerpResult Search API
+  phrasing_intents:
+  - id: query
+    intent: Run one search
+    question: How do I run a single search and get the top organic results back?
+  - id: bulk
+    intent: Run up to 50 searches in one request
+    question: Can I send a batch of up to 50 searches in a single request?
+  phrasing_ops: 2
   slug: serpresult-com-search-api
 - baseURL: https://api.serpresult.com
   baseurl_source: declared
   description: Account-wide reporting read off the query log. Session only.
   name: SerpResult Usage API
+  phrasing_intents:
+  - id: usageSummary
+    intent: Summarize API usage over a date range
+    question: How many queries has my account run in the last 30 days?
+  - id: recentQueries
+    intent: List my most recent queries
+    question: What were my latest few queries, served or refused?
+  - id: queryHistory
+    intent: Page through my full query history
+    question: Can I see every query my account made, newest first?
+  phrasing_ops: 3
   slug: serpresult-com-usage-api
 artifact_total: 32
 common:
+- group: other
+  href: https://artifacts.apis.io/serpresult-com/capabilities/serpresult-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/serpresult-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/serpresult-com/agentic-access/serpresult-com-agentic-access.yml
   title: ''
@@ -308,7 +380,7 @@ overview: 'SerpResult publishes 2 API contracts, indexed on the [APIs.io](https:
   The SerpResult catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SerpResult''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, signup flow, and 24 more developer resources.'
+  SerpResult''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, signup flow, and 25 more developer resources.'
 plans:
 - name: SerpResult Plans Pricing
   plan_count: 4
@@ -333,7 +405,7 @@ rules:
   slug: serpresult-com-rules
 score:
   band: strong
-  composite: 61.6
+  composite: 57.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -348,22 +420,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.78
+    base: 57.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.6
+    uncapped: 57.32
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 37
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -4.3
   facets:
-    access_clarity: 74.5
+    access_clarity: 63.8
     contract_governance: 22.0
     contract_quality: 76.4
-    developer_ergonomics: 61.2
+    developer_ergonomics: 50.5
     discoverability: 73.2
     operational_transparency: 42.9
   needs_work:
@@ -389,8 +461,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

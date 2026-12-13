@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,79 +44,200 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.0
-  scored_at: '2026-11-28'
+  score: 36.5
+  scored_at: '2026-12-12'
 api_count: 8
 apis:
 - baseURL: https://www.sp-api.koin.com
   baseurl_source: contract
   description: The Access API from Koin — 1 operation(s) for access.
   name: Koin Access API
+  phrasing_intents:
+  - id: generate-by-rest
+    intent: Generate an authorization token for the resource
+    question: How do I get an access token for a resource using the resource endpoint?
+  phrasing_ops: 1
   slug: koin-access-api
 - baseURL: https://api-sandbox.koin.com.br
   baseurl_source: declared
   description: The Account Take Over Services API from Koin — 2 operation(s) for account take over services.
   name: Koin Account Take Over Services API
+  phrasing_intents:
+  - id: atoEvaluationUsingPOST
+    intent: Evaluate a transaction for account takeover
+    question: How do I send a new transaction to evaluate for account takeover?
+  - id: sendAccountTakeOverUpdatesUsingPATCH
+    intent: Send updates about an account takeover case
+    question: How do I notify a customer about an account takeover case?
+  phrasing_ops: 2
   slug: koin-account-take-over-services-api
 - baseURL: https://api-sandbox.koin.com.br
   baseurl_source: declared
   description: The Availability Services API from Koin — 1 operation(s) for availability services.
   name: Koin Availability Services API
+  phrasing_intents:
+  - id: availabilityPOST
+    intent: Check eligibility for buy now pay later
+    question: Is this customer eligible for buy now pay later?
+  phrasing_ops: 1
   slug: koin-availability-services-api
 - baseURL: https://api-sandbox.koin.com.br
   baseurl_source: declared
   description: The Communication Services API from Koin — 1 operation(s) for communication services.
   name: Koin Communication Services API
+  phrasing_intents:
+  - id: validateAccountPOST
+    intent: Validate an account for communications
+    question: How do I check that an account is valid before sending a payment communication?
+  phrasing_ops: 1
   slug: koin-communication-services-api
 - baseURL: https://api-sandbox.koin.com.br
   baseurl_source: declared
   description: The Ecommerce API from Koin — 2 operation(s) for ecommerce.
   name: Koin Ecommerce API
+  phrasing_intents:
+  - id: createPreEvaluationUsingPOST
+    intent: Send a transaction for antifraud pre-evaluation
+    question: How do I get a fraud risk score before authorizing a payment?
+  - id: createEvaluationUsingPOST
+    intent: Send a transaction for antifraud evaluation after payment
+    question: What do I send to antifraud after a payment has been authorized?
+  phrasing_ops: 2
   slug: koin-ecommerce-api
 - baseURL: https://api-sandbox.koin.com.br
   baseurl_source: declared
   description: The Notification Services Sales API from Koin — 1 operation(s) for notification services sales.
   name: Koin Notification Services Sales API
+  phrasing_intents:
+  - id: notificationPOST
+    intent: Confirm or cancel a sale
+    question: How do I confirm a sale was finalized?
+  phrasing_ops: 1
   slug: koin-notification-services-sales-api
 - baseURL: https://api-sandbox.koin.com.br
   baseurl_source: declared
   description: Onboarding Service
   name: Koin Onboarding Services API
+  phrasing_intents:
+  - id: evaluationUsingPOST
+    intent: Send onboarding data
+    question: How do I send onboarding data to Koin?
+  - id: onboardingStatusUsingGET
+    intent: Check an onboarding evaluation's status
+    question: Has my onboarding evaluation finished?
+  phrasing_ops: 2
   slug: koin-onboarding-services-api
 - baseURL: https://api-sandbox.koin.com.br
   baseurl_source: declared
   description: The Payment Services API from Koin — 5 operation(s) for payment services.
   name: Koin Payment Services API
+  phrasing_intents:
+  - id: createPayment
+    intent: Create a payment order
+    question: How do I create a new payment order for a customer?
+  - id: paymentByReferenceIdGET
+    intent: Look up a payment by its reference ID
+    question: How do I find a payment when I only have the client-generated reference ID?
+  - id: paymentByTransactionIdGET
+    intent: Look up payments by transaction ID
+    question: Which payment orders were made with a given transaction ID?
+  - id: capturePayment
+    intent: Capture a payment
+    question: How do I capture a card payment after it has been authorized?
+  - id: paymentByOrderIdGET
+    intent: Get a payment order
+    question: What are the details of a specific payment order?
+  - id: cancelPaymentPUT
+    intent: Cancel a payment
+    question: How do I cancel a payment that hasn't been captured yet?
+  phrasing_ops: 6
   slug: koin-payment-services-api
 - baseURL: https://api-sandbox.koin.com.br
   baseurl_source: declared
   description: The Payout Services API from Koin — 4 operation(s) for payout services.
   name: Koin Payout Services API
+  phrasing_intents:
+  - id: getCurrenciesPOST
+    intent: List currencies available for crypto payouts
+    question: Which cryptocurrencies can I payout to?
+  - id: getQuotationsPOST
+    intent: Get a cryptocurrency payout quotation
+    question: What does a crypto payout quotation cost before I send it?
+  - id: createPayoutPOST
+    intent: Create a payout
+    question: How do I send a payout to a recipient?
+  - id: payoutByReferenceIdGET
+    intent: Look up a payout by reference ID
+    question: Has a payout with a given reference ID been processed?
+  - id: payoutByPayoutId
+    intent: Get a payout by payout ID
+    question: What are the details of a payout I created?
+  phrasing_ops: 5
   slug: koin-payout-services-api
 - baseURL: https://api-sandbox.koin.com.br
   baseurl_source: declared
   description: The Recipient Services Account API from Koin — 1 operation(s) for recipient services account.
   name: Koin Recipient Services Account API
+  phrasing_intents:
+  - id: RecipientAccountPOST
+    intent: Look up recipient account info from a payment key
+    question: How do I find the bank account details behind a Pix payment key?
+  phrasing_ops: 1
   slug: koin-recipient-services-account-api
 - baseURL: https://api-sandbox.koin.com.br
   baseurl_source: declared
   description: The Refund Services API from Koin — 2 operation(s) for refund services.
   name: Koin Refund Services API
+  phrasing_intents:
+  - id: createRefundPUTbyOrderId
+    intent: Refund an order payment
+    question: How do I refund a customer's order payment?
+  - id: consultRefundGET
+    intent: Get an order refund
+    question: Has a refund on my order gone through?
+  phrasing_ops: 2
   slug: koin-refund-services-api
 - baseURL: https://api-sandbox.koin.com.br
   baseurl_source: declared
   description: The Support Services API from Koin — 3 operation(s) for support services.
   name: Koin Support Services API
+  phrasing_intents:
+  - id: evaluationStatusUsingGET
+    intent: Check an antifraud evaluation's status
+    question: Has the antifraud evaluation I submitted been completed?
+  - id: cancelEvaluationUsingDELETE
+    intent: Cancel an antifraud evaluation
+    question: How do I cancel an antifraud evaluation because the order was canceled?
+  - id: sendEvaluationUpdatesUsingPATCH
+    intent: Send antifraud notifications
+    question: How do I report a chargeback on an evaluated transaction?
+  - id: healthCheckUsingGET
+    intent: Check antifraud service health
+    question: Is the antifraud service up and responding?
+  phrasing_ops: 4
   slug: koin-support-services-api
 - baseURL: https://api-sandbox.koin.com.br
   baseurl_source: declared
   description: The Tokenize Services API from Koin — 1 operation(s) for tokenize services.
   name: Koin Tokenize Services API
+  phrasing_intents:
+  - id: tokenizeCardPOST
+    intent: Create a secure token from a card
+    question: How do I turn a card number into a token I can charge?
+  phrasing_ops: 1
   slug: koin-tokenize-services-api
 - baseURL: https://www.sp-api.koin.com
   baseurl_source: contract
   description: The Payment Request API from Koin — 2 operation(s) for payment request.
   name: Koin Payment Request API
+  phrasing_intents:
+  - id: check
+    intent: Check a BNPL payment request
+    question: Can I check whether a customer qualifies for a buy-now-pay-later plan?
+  - id: include
+    intent: Include an order in a payment request
+    question: How do I add an order to a BNPL payment request?
+  phrasing_ops: 2
   slug: koin-payment-request-api
 artifact_total: 41
 asyncapis:
@@ -373,7 +496,7 @@ plans:
 - name: Koin Plans Pricing
   plan_count: 3
   slug: koin-plans-pricing
-random_paper: 17
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -389,7 +512,7 @@ rules:
   slug: koin-rules
 score:
   band: strong
-  composite: 57.1
+  composite: 56.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -404,9 +527,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.81
+    base: 56.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.07
+    uncapped: 56.75
   coverage:
     artifact_dirs: 36
     catalog_earned: 59.5
@@ -414,12 +537,12 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 69.1
     contract_governance: 18.2
     contract_quality: 56.9
-    developer_ergonomics: 67.3
+    developer_ergonomics: 65.7
     discoverability: 78.6
     operational_transparency: 40.5
   jurisdiction:
@@ -451,8 +574,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 25.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

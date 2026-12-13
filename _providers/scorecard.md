@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.4
-  scored_at: '2026-11-28'
+  score: 55.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -60,36 +62,149 @@ apis:
   baseurl_source: declared
   description: The Metrics API from Scorecard — 1 operation(s) for metrics.
   name: Scorecard Metrics API
+  phrasing_intents:
+  - id: getMetric
+    intent: Get a metric definition
+    question: What does a particular metric measure and how is it evaluated?
+  - id: updateMetric
+    intent: Update a metric's definition
+    question: How do I change how a metric is evaluated or what it outputs?
+  - id: deleteMetric
+    intent: Delete a metric
+    question: How do I remove a metric so it stops showing up in monitors?
+  phrasing_ops: 3
   slug: scorecard-metrics-api
 - baseURL: https://api2.scorecard.io/api/v2
   baseurl_source: declared
   description: The Projects API from Scorecard — 5 operation(s) for projects.
   name: Scorecard Projects API
+  phrasing_intents:
+  - id: createProject
+    intent: Create a project
+    question: How do I create a new project?
+  - id: listProjects
+    intent: List projects
+    question: Which projects exist in my Scorecard account?
+  - id: listTestsets
+    intent: List testsets in a project
+    question: What testsets are in one of my projects?
+  - id: createTestset
+    intent: Create a testset in a project
+    question: How do I create a testset of test cases for a project?
+  - id: listMetrics
+    intent: List metrics in a project
+    question: Which metrics are configured for a project?
+  - id: createMetric
+    intent: Create a metric for a project
+    question: How do I create a metric to evaluate system outputs?
+  - id: listRuns
+    intent: List runs in a project
+    question: What runs have been run in a project?
+  - id: createRun
+    intent: Create a run in a project
+    question: How do I run a testset against a system version?
+  phrasing_ops: 10
   slug: scorecard-projects-api
 - baseURL: https://api2.scorecard.io/api/v2
   baseurl_source: declared
   description: The Records API from Scorecard — 5 operation(s) for records.
   name: Scorecard Records API
+  phrasing_intents:
+  - id: deleteRecord
+    intent: Delete a record
+    question: How do I delete a record from Scorecard?
+  - id: listAnnotations
+    intent: List ratings and comments on a record
+    question: What ratings and comments have been left on a record?
+  - id: listRecordTags
+    intent: List tags on a record
+    question: Which tags are applied to a record?
+  - id: createRecordTag
+    intent: Tag a record
+    question: How do I tag a record with a keyword?
+  - id: deleteRecordTag
+    intent: Remove a tag from a record
+    question: How do I remove a tag from a record?
+  - id: upsertScore
+    intent: Set or update a record's score
+    question: How do I set a score on a record for a metric?
+  phrasing_ops: 6
   slug: scorecard-records-api
 - baseURL: https://api2.scorecard.io/api/v2
   baseurl_source: declared
   description: The Runs API from Scorecard — 2 operation(s) for runs.
   name: Scorecard Runs API
+  phrasing_intents:
+  - id: getRun
+    intent: Get a test run
+    question: What happened in a particular test run?
+  - id: createRecord
+    intent: Score a test case in a run
+    question: How do I record the actual and expected outputs of a test case?
+  - id: listRecords
+    intent: List records scored in a run
+    question: Which records were scored in a test run?
+  phrasing_ops: 3
   slug: scorecard-runs-api
 - baseURL: https://api2.scorecard.io/api/v2
   baseurl_source: declared
   description: The Systems API from Scorecard — 3 operation(s) for systems.
   name: Scorecard Systems API
+  phrasing_intents:
+  - id: getSystem
+    intent: Get a system definition
+    question: How do I look up a system definition by ID?
+  - id: updateSystem
+    intent: Update a system definition
+    question: How do I rename a system definition?
+  - id: deleteSystem
+    intent: Delete a system definition
+    question: How do I delete a system definition without touching its versions?
+  - id: getSystemVersion
+    intent: Get a system version
+    question: How do I look up a system version by ID?
+  - id: upsertSystemVersion
+    intent: Create or update a system version
+    question: How do I create a new version of a system?
+  phrasing_ops: 5
   slug: scorecard-systems-api
 - baseURL: https://api2.scorecard.io/api/v2
   baseurl_source: declared
   description: The Test Cases API from Scorecard — 2 operation(s) for test cases.
   name: Scorecard Test Cases API
+  phrasing_intents:
+  - id: getTestcase
+    intent: Get a test case
+    question: How do I fetch one test case by ID?
+  - id: updateTestcase
+    intent: Replace a test case
+    question: How do I replace an existing test case's data?
+  - id: deleteTestcases
+    intent: Delete several test cases
+    question: How do I delete multiple test cases at once?
+  phrasing_ops: 3
   slug: scorecard-test-cases-api
 - baseURL: https://api2.scorecard.io/api/v2
   baseurl_source: declared
   description: The Test Sets API from Scorecard — 2 operation(s) for test sets.
   name: Scorecard Test Sets API
+  phrasing_intents:
+  - id: getTestset
+    intent: Get a test set
+    question: What schema and field mappings does a test set use?
+  - id: updateTestset
+    intent: Update a test set's schema and mappings
+    question: How do I change the schema of a test set?
+  - id: deleteTestset
+    intent: Delete a test set
+    question: How do I delete a test set?
+  - id: listTestcases
+    intent: List test cases in a test set
+    question: What test cases are in a test set?
+  - id: createTestcases
+    intent: Add test cases to a test set
+    question: How do I add new test cases to a test set?
+  phrasing_ops: 5
   slug: scorecard-test-sets-api
 artifact_total: 25
 collections:
@@ -281,6 +396,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/scorecard-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/scorecard-ai/scorecard-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/scorecard-ai/scorecard-claude-plugin
 created: '2026-07-17'
 description: Scorecard is a simulation and evaluation platform for building, testing, and deploying frontier AI agents. Teams run their agents through thousands of realistic scenarios, judge outputs with configurable AI, human, and heuristic metrics, and ship new capabilities with confidence. The platform organizes work into Projects, Testsets, Testcases, Metrics, Runs, Records, Scores, and Systems, and exposes a REST API (bearer API keys prefixed ak_) plus official Python, TypeScript/Node, and Go SDKs, a hosted MCP server, tracing integrations for LangChain, the Vercel AI SDK, and the Claude Agent SDK, and a GitHub Actions integration for evals in CI. Scorecard was founded to solve AI agent evaluation at scale and is backed by Kindred Ventures.
 finops:
@@ -307,7 +430,7 @@ overview: 'Scorecard publishes 1 API contract, indexed on the [APIs.io](https://
   The Scorecard catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Scorecard''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 29 more developer resources.'
+  Scorecard''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 31 more developer resources.'
 plans:
 - name: Scorecard Plans Pricing
   plan_count: 3
@@ -315,7 +438,7 @@ plans:
 - name: Scorecard Price Estimates
   plan_count: 0
   slug: scorecard-price-estimates
-random_paper: 14
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -331,7 +454,7 @@ rules:
   slug: scorecard-rules
 score:
   band: strong
-  composite: 63.2
+  composite: 63.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -346,22 +469,22 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 59.61
+    base: 59.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.24
+    uncapped: 62.96
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 95.7
     contract_governance: 18.2
     contract_quality: 58.0
-    developer_ergonomics: 61.3
+    developer_ergonomics: 59.9
     discoverability: 75.0
     operational_transparency: 31.0
   jurisdiction:
@@ -386,8 +509,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

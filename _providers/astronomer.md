@@ -1,27 +1,25 @@
 ---
 access_model:
   confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
-  pricing: freemium
+  label: Paid
+  onboarding: unknown
+  pricing: paid
   public: false
   source:
   - plans
   - authentication
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-28'
+  score: 31.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -59,13 +58,23 @@ apis:
   baseurl_source: declared
   description: The Mux Create Upload API from Astronomer — 1 operation(s) for mux create upload.
   name: Astronomer Mux Create Upload API
+  phrasing_intents:
+  - id: createMuxUpload
+    intent: Create a Mux direct-upload URL
+    question: How do I get a direct upload URL for a Mux video?
+  phrasing_ops: 1
   slug: astronomer-mux-create-upload-api
 - baseURL: https://api.astronomer.io/v1
   baseurl_source: declared
   description: The Mux Get Playback Id API from Astronomer — 1 operation(s) for mux get playback id.
   name: Astronomer Mux Get Playback Id API
+  phrasing_intents:
+  - id: getMuxPlaybackId
+    intent: Check whether a Mux video is ready to play
+    question: Has my Mux video finished processing so I can embed it?
+  phrasing_ops: 1
   slug: astronomer-mux-get-playback-id-api
-artifact_total: 30
+artifact_total: 31
 collections:
 - collection_type: open
   name: Astro Platform AgentToken API
@@ -113,6 +122,58 @@ collections:
   name: Astro Platform AgentToken Workspace API
   slug: open-astronomer-workspace-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/astronomer/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/astronomer/finops/astronomer-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/astronomer-finops.yml
+- group: design
+  href: https://artifacts.apis.io/astronomer/rules/astronomer-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/astronomer-rules.yml
+- group: design
+  href: https://artifacts.apis.io/astronomer/json-ld/astronomer-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/astronomer-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/astronomer/vocabulary/astronomer-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/astronomer-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/astronomer/hosts/astronomer-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/astronomer-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/astronomer/integrations/astronomer-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/astronomer-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/astronomer/vendors/astronomer-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/astronomer-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.astronomer.io/hc/en-us
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.astronomer.io/press/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.astronomer.io/docs/
 - group: commercial
   href: https://artifacts.apis.io/astronomer/plans/astronomer-plans-pricing.yml
   title: ''
@@ -153,10 +214,6 @@ common:
   title: ''
   type: Documentation
   url: https://www.astronomer.io/docs
-- group: start
-  title: ''
-  type: DeveloperPortal
-  url: https://www.astronomer.io/docs/astro/api/overview
 - group: start
   title: ''
   type: GettingStarted
@@ -265,11 +322,6 @@ common:
   title: ''
   type: WellKnown
   url: well-known/astronomer-well-known.yml
-- group: agent
-  href: https://artifacts.apis.io/astronomer/skills/_index.yml
-  title: ''
-  type: AgentSkill
-  url: skills/_index.yml
 - group: operate
   href: https://artifacts.apis.io/astronomer/deprecation/astronomer-deprecation-policy.yml
   title: ''
@@ -295,6 +347,30 @@ common:
   title: ''
   type: DataLicense
   url: data-license/astronomer-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/astronomer/agents
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/astronomer/ai-orchestration-examples
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/astronomer/best-practices-CICD-demo
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://astronomer.io/.well-known/agent-skills/index.json
+coverage:
+  checked: '2026-12-07'
+  detail: The provider's documented OpenAPI at /.well-known/openapi.json contains no paths, and no other machine‑readable contract was found.
+  evidence:
+  - status: 200
+    url: https://www.astronomer.io/.well-known/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: Astronomer is the company behind Astro, a fully managed data operations platform powered by Apache Airflow. Astro lets data teams author, orchestrate, run, and observe data pipelines (DAGs) at scale across a managed control plane and data plane. The Astro Platform API is a production-ready REST API for programmatic control of Astro resources — Organizations, Workspaces, Deployments, Clusters, Users, Teams, role-based access control, API tokens, deploys, and environment objects — authenticated with bearer API tokens. Astronomer also ships the Astro CLI, an official Terraform provider, the Astro Python SDK, a documentation MCP server, and Astro Runtime, its distribution of Apache Airflow.
 finops:
@@ -306,6 +382,11 @@ finops:
   slug: astronomer-finops
   template: false
 image: https://www.astronomer.io/img/logos/astronomer-logo.png
+jsonld:
+- class_count: 1
+  name: Astronomer Context
+  property_count: 3
+  slug: astronomer-context
 layout: provider
 mcp_servers:
 - description: Official documentation MCP server for https://www.astronomer.io/docs (Fern-hosted). Provides AI-powered search over the Astronomer documentation. Referenced from the Astronomer docs llms.txt for AI cl
@@ -318,13 +399,13 @@ network: true
 overview: 'Astronomer publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Mux Create Upload API and Mux Get Playback Id API. Tagged areas include Company, Data Orchestration, Apache Airflow, Data Pipeline, and Data Engineering.
 
 
-  The Astronomer catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Astronomer catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Astronomer''s developer surface includes engineering blog, documentation, getting-started guide, pricing, signup flow, CLI, changelog, and 33 more developer resources.'
+  Astronomer''s developer surface includes support, API reference, engineering blog, documentation, getting-started guide, pricing, signup flow, and 46 more developer resources.'
 plans:
 - name: Astronomer Plans Pricing
-  plan_count: 8
+  plan_count: 2
   slug: astronomer-plans-pricing
 random_paper: 6
 rules:
@@ -342,7 +423,7 @@ rules:
   slug: astronomer-rules
 score:
   band: strong
-  composite: 62.1
+  composite: 63.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -357,33 +438,33 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.79
+    base: 61.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.11
+    uncapped: 63.65
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 56.5
-    catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    artifact_dirs: 43
+    catalog_earned: 58.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.1
   facets:
-    access_clarity: 93.6
-    contract_governance: 18.2
-    contract_quality: 47.2
-    developer_ergonomics: 63.2
-    discoverability: 73.2
+    access_clarity: 85.1
+    contract_governance: 22.0
+    contract_quality: 55.6
+    developer_ergonomics: 65.7
+    discoverability: 75.0
     operational_transparency: 54.8
-  previous_composite: 62.1
+  previous_composite: 61.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 11.1
-      total: 18
+      marker_coverage: 100.0
+      total: 2
     mcp: first-party
     skills: derived
   regulatory:
@@ -396,8 +477,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -415,20 +496,20 @@ security:
 - kind: vulnerability-disclosure
   name: Astronomer Vulnerability Disclosure
   slug: astronomer-vulnerability-disclosure
-  summary_line: Bugcrowd
+  summary_line: Bugcrowd · security.txt · contact published
 - kind: trust-center
   name: Astronomer Trust Center
   slug: astronomer-trust-center
   summary_line: SOC 2, PCI DSS, GDPR
 skill_count: 4
 skills:
-- name: Deploy an image or DAGs to a Deployment
+- name: deploy-an-image-or-dags-to-a-deployment
   slug: astronomer-deploy-to-deployment
-- name: Create, scope, rotate, and revoke API tokens
+- name: create-scope-rotate-and-revoke-api-tokens
   slug: astronomer-manage-api-tokens
-- name: Manage Teams, membership, and RBAC roles
+- name: manage-teams-membership-and-rbac-roles
   slug: astronomer-manage-teams-rbac
-- name: Provision an Astro Deployment in a Workspace
+- name: provision-an-astro-deployment-in-a-workspace
   slug: astronomer-provision-deployment
 slug: astronomer
 tags:

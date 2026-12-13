@@ -15,13 +15,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.8
-  scored_at: '2026-11-28'
+  score: 28.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 1
@@ -102,11 +104,14 @@ apis:
     question: How do I disconnect a user from all their channels at once?
   phrasing_ops: 1
   slug: pusher-users-api
-artifact_total: 19
+artifact_total: 21
 asyncapis:
 - description: AsyncAPI definition of the Pusher Channels public WebSocket wire protocol (protocol version 7). Pusher Channels is a pub/sub realtime messaging service. Clients connect over WebSocket to `ws-{cluster}
   name: Pusher Channels WebSocket Protocol
   slug: pusher-asyncapi
+- description: ''
+  name: Pusher Webhooks
+  slug: pusher-webhooks
 collections:
 - collection_type: open
   name: Pusher HTTP Channels API
@@ -121,6 +126,102 @@ collections:
   name: Pusher Channels HTTP API
   slug: open-pusher
 common:
+- group: design
+  href: https://artifacts.apis.io/pusher/rules/pusher-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/pusher-rules.yml
+- group: design
+  href: https://artifacts.apis.io/pusher/rules/pusher-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/pusher-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/pusher/vocabulary/pusher-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/pusher-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/pusher/asyncapi/pusher-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/pusher-webhooks.yml
+- group: build
+  href: https://artifacts.apis.io/pusher/cli/pusher-cli.yml
+  title: ''
+  type: CLI
+  url: cli/pusher-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://pusher.com/security/
+- group: design
+  href: https://artifacts.apis.io/pusher/errors/pusher-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/pusher-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/pusher/conformance/pusher-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/pusher-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/pusher/overlays/pusher-channels-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/pusher-channels-api-phrasing-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/pusher/well-known/pusher-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/pusher-www-security.txt
+- group: auth
+  href: https://artifacts.apis.io/pusher/well-known/pusher-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/pusher-security.txt
+- group: agent
+  href: https://artifacts.apis.io/pusher/well-known/pusher-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/pusher-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/pusher/hosts/pusher-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/pusher-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/pusher/integrations/pusher-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/pusher-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/pusher/vendors/pusher-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/pusher-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/pusher/packages/pusher-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/pusher-packages.yml
+- group: build
+  href: https://artifacts.apis.io/pusher/packages/pusher-packages.yml
+  title: ''
+  type: Packages
+  url: packages/pusher-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://pusher.com/legal/terms-of-service
+- group: auth
+  title: ''
+  type: Security
+  url: https://pusher.com/security/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://pusher.com/docs/channels/getting_started/javascript/?ref=docs-index
 - group: other
   href: https://artifacts.apis.io/pusher/capabilities/pusher-capability-edges.yml
   title: ''
@@ -203,8 +304,16 @@ common:
   title: ''
   type: Attestations
   url: compliance/pusher-compliance.yml
+coverage:
+  checked: '2026-12-10'
+  detail: No OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL contracts were found on the API host despite public documentation.
+  evidence:
+  - status: error
+    url: https://api.pusher.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-08'
-description: Pusher is a realtime communication platform owned by MessageBird/Bird. Its primary product Channels provides pub/sub messaging over WebSocket and HTTP; Beams provides device push notifications. Authentication uses an app key + secret per Pusher app. Channels and Beams are still actively sold; the older Chatkit product was sunset.
+description: Pusher empowers developers with real‑time APIs that enable collaboration, communication, and live data experiences in web and mobile applications. Its flagship Channels product offers pub/sub messaging over WebSocket and HTTP, supporting public, private, and presence channels across multiple regions. Beams provides push notifications to iOS, Android, and web browsers via APNs, FCM, and Web Push. The platform is owned by MessageBird and delivers scalable, reliable services trusted by enterprises for dashboards, chat, geotracking, and more.
 finops:
 - has_sources: true
   method: generated
@@ -222,15 +331,15 @@ network: true
 overview: 'Pusher publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Channels API, Events API, and 3 more. Tagged areas include Real-Time, WebSocket, Pub/Sub, Push Notifications, and Messaging.
 
 
-  The Pusher catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Pusher catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 2 Spectral governance rulesets.
 
 
-  Pusher''s developer surface includes authentication, developer portal, documentation, pricing, GitHub presence, engineering blog, and 12 more developer resources.'
+  Pusher''s developer surface includes CLI, getting-started guide, authentication, developer portal, documentation, pricing, GitHub presence, and 31 more developer resources.'
 plans:
 - name: Pusher Plans Pricing
   plan_count: 9
   slug: pusher-plans-pricing
-random_paper: 13
+random_paper: 19
 rate_limits:
 - limit_count: 9
   name: Pusher Rate Limits
@@ -248,16 +357,28 @@ rules:
     info: 0
     warn: 6
   slug: pusher-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 95
+  extends:
+  - spectral:oas
+  name: Pusher API Rules
+  rule_count: 54
+  severity_counts:
+    error: 52
+    hint: 0
+    info: 1
+    warn: 1
+  slug: pusher-rules
 score:
-  band: thin
-  composite: 38.4
+  band: developing
+  composite: 51.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 2.44
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 31.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -265,41 +386,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.95
+    base: 49.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.36
+    uncapped: 51.39
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 46.8
+    artifact_dirs: 30
+    catalog_earned: 48.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.3
+    catalog_gap: 66.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 13.0
   facets:
-    access_clarity: 25.5
-    contract_governance: 11.4
+    access_clarity: 40.4
+    contract_governance: 22.0
     contract_quality: 54.3
-    developer_ergonomics: 33.3
-    discoverability: 66.1
-    operational_transparency: 35.7
+    developer_ergonomics: 60.5
+    discoverability: 76.8
+    operational_transparency: 42.9
   previous_composite: 38.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 31.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

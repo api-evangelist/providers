@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.9
-  scored_at: '2026-11-28'
+  score: 33.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 41
   human_in_the_loop: 0
@@ -56,19 +58,66 @@ apis:
   baseurl_source: declared
   description: The App Build Shares API from capawesome-io — 1 operation(s) for app build shares.
   name: capawesome-io App Build Shares API
+  phrasing_intents:
+  - id: getV1AppBuildSharesByShareId
+    intent: Get a public app build share
+    question: How do I fetch the public app build share a user shared with me?
+  phrasing_ops: 1
   slug: capawesome-io-app-build-shares-api
 - baseURL: https://api.cloud.capawesome.io
   baseurl_source: declared
   description: The Apps API from capawesome-io — 38 operation(s) for apps.
   name: capawesome-io Apps API
+  phrasing_intents:
+  - id: postV1AppsByAppIdAutomations
+    intent: Create an app automation
+    question: How do I set up a new build automation for an app?
+  - id: getV1AppsByAppIdAutomations
+    intent: List an app's automations
+    question: Which build automations are set up for my app?
+  - id: getV1AppsByAppIdAutomationsByAutomationId
+    intent: Get an app automation
+    question: What trigger and destination does a specific app automation use?
+  - id: patchV1AppsByAppIdAutomationsByAutomationId
+    intent: Update an app automation
+    question: Can I change the trigger pattern of an existing app automation?
+  - id: deleteV1AppsByAppIdAutomationsByAutomationId
+    intent: Delete an app automation
+    question: How do I remove a build automation from an app?
+  - id: getV1AppsByAppIdBuildSourcesByBuildSourceIdDownload
+    intent: Download an app build source
+    question: How do I download the source code used to build an app?
+  - id: postV1AppsByAppIdBuildSources
+    intent: Create an app build source
+    question: How do I upload a new build source for an app?
+  - id: getV1AppsByAppIdBuildsByBuildIdArtifactsByArtifactIdDownload
+    intent: Download an app build artifact
+    question: How do I download a specific artifact from an app build?
+  phrasing_ops: 72
   slug: capawesome-io-apps-api
 - baseURL: https://api.cloud.capawesome.io
   baseurl_source: declared
   description: The Jobs API from capawesome-io — 3 operation(s) for jobs.
   name: capawesome-io Jobs API
+  phrasing_intents:
+  - id: getV1JobsByJobIdLogs
+    intent: Get a job's logs
+    question: How do I see the logs for a job that failed?
+  - id: getV1Jobs
+    intent: List jobs in an organization
+    question: Which jobs have run in my organization?
+  - id: getV1JobsByJobId
+    intent: Get a job
+    question: What is the status of a specific job?
+  phrasing_ops: 3
   slug: capawesome-io-jobs-api
-artifact_total: 14
+artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/capawesome-io/capabilities/capawesome-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/capawesome-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/capawesome-io/mcp/capawesome-io-hosted-mcp.yml
   title: ''
@@ -273,6 +322,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/capawesome-io-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/capawesome-team/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/capawesome-team/capacitor-firebase
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/capawesome-team/capacitor-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://capawesome.io/.well-known/agent-skills/index.json
 created: '2026-10-29'
 description: Capawesome offers a mobile app platform for Capacitor, Ionic, and Cordova, delivering cloud CI/CD, OTA live updates, app store publishing, and nearly 200 native plugins. It is the officially recommended migration partner for Ionic Appflow and the Ionic Enterprise SDKs, providing a comprehensive DevOps solution for modern mobile teams with cloud builds, instant updates, automated store submissions, and a rich plugin ecosystem across iOS and Android.
 finops:
@@ -295,12 +360,12 @@ overview: 'capawesome-io publishes 1 API contract, indexed on the [APIs.io](http
   The capawesome-io catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  capawesome-io''s developer surface includes CLI, authentication, changelog, API reference, documentation, getting-started guide, support, and 37 more developer resources.'
+  capawesome-io''s developer surface includes CLI, authentication, changelog, API reference, documentation, getting-started guide, support, and 42 more developer resources.'
 plans:
 - name: capawesome-io Plans Pricing
   plan_count: 4
   slug: capawesome-io-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: capawesome-io Rate Limits
@@ -318,21 +383,16 @@ rules:
     info: 1
     warn: 2
   slug: capawesome-io-rules
-scopes:
-- name: capawesome-io Scopes
-  scope_count: 0
-  slug: capawesome-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: exemplar
-  composite: 66.8
+  band: strong
+  composite: 64.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 3.03
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 35.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -340,22 +400,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.97
+    base: 62.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.77
+    uncapped: 64.46
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 42
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -2.3
   facets:
     access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 53.0
-    developer_ergonomics: 77.9
+    developer_ergonomics: 73.7
     discoverability: 85.0
     operational_transparency: 42.9
   needs_work:
@@ -364,7 +424,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 65.5
+  previous_composite: 66.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -380,9 +440,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

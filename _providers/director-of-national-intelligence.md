@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-28'
+  score: 34.4
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://www.odni.gov/wp-json
@@ -206,7 +208,7 @@ plans:
 - name: Director of National Intelligence Plans Pricing
   plan_count: 0
   slug: director-of-national-intelligence-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Director of National Intelligence Rate Limits
@@ -235,9 +237,9 @@ score:
       mean: 13.3
       score: 10.8
       weight: 0.15
-    base: 16.92
+    base: 16.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.54
+    uncapped: 16.48
   coverage:
     artifact_dirs: 25
     catalog_earned: 36.5
@@ -250,7 +252,7 @@ score:
     access_clarity: 0.0
     contract_governance: 31.8
     contract_quality: 18.6
-    developer_ergonomics: 13.7
+    developer_ergonomics: 13.4
     discoverability: 57.1
     operational_transparency: 0.0
   jurisdiction:
@@ -274,8 +276,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

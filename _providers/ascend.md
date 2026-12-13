@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-28'
+  score: 31.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 0
@@ -167,7 +169,7 @@ apis:
   description: Represents records of a transaction between an insured and an agency or MGA.
   name: Ascend One-Time Payments API
   slug: ascend-one-time-payments-api
-artifact_total: 55
+artifact_total: 78
 asyncapis:
 - description: ''
   name: Ascend Webhooks
@@ -243,6 +245,40 @@ collections:
   name: Ascend API V1 Accounts Wholesalers API
   slug: open-ascend-wholesalers-api
 common:
+- group: design
+  href: https://artifacts.apis.io/ascend/rules/ascend-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ascend-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ascend/json-ld/ascend-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ascend-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ascend/vocabulary/ascend-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ascend-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/ascend/hosts/ascend-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ascend-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/ascend/integrations/ascend-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/ascend-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/ascend/vendors/ascend-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ascend-vendors.yml
+- group: company
+  title: ''
+  type: Blog
+  url: https://useascend.com/blog
 - group: other
   href: https://artifacts.apis.io/ascend/capabilities/ascend-capability-edges.yml
   title: ''
@@ -400,6 +436,78 @@ common:
 created: '2026-07-17'
 description: Ascend is a financial operations platform built for the insurance industry, offering AI-powered accounting automation, payments, and premium financing in a single vertically integrated solution. Its REST API (v1) lets insurance agencies, wholesalers, MGAs, and carriers automate billing and invoicing, premium financing and installment plans, cash application, carrier payables, and direct bill workflows — managing insureds, programs, billables, invoices, loans, payouts, refunds, and one-time payments programmatically, secured with bearer tokens and HMAC-signed webhooks for invoice, payout, and refund events. Trusted by over 4,000 insurance businesses, including over half of the 50 largest brokers.
 image: https://www.useascend.com/favicons/icon-512.png
+json_schemas:
+- name: Account
+  property_count: 8
+  slug: ascend-account
+- name: Attachment
+  property_count: 4
+  slug: ascend-attachment
+- name: Billable
+  property_count: 28
+  slug: ascend-billable
+- name: CancelationReturn
+  property_count: 7
+  slug: ascend-cancelation-return
+- name: FinanceEstimate
+  property_count: 7
+  slug: ascend-finance-estimate
+- name: InstallmentPlan
+  property_count: 11
+  slug: ascend-installment-plan
+- name: Installment
+  property_count: 8
+  slug: ascend-installment
+- name: Insured
+  property_count: 13
+  slug: ascend-insured
+- name: InvoiceItem
+  property_count: 2
+  slug: ascend-invoice-item
+- name: Invoice
+  property_count: 20
+  slug: ascend-invoice
+- name: LoanPayoffEstimate
+  property_count: 2
+  slug: ascend-loan-payoff-estimate
+- name: Loan
+  property_count: 11
+  slug: ascend-loan
+- name: OneTimePayment
+  property_count: 18
+  slug: ascend-one-time-payment
+- name: PaymentMethod
+  property_count: 5
+  slug: ascend-payment-method
+- name: Payout
+  property_count: 21
+  slug: ascend-payout
+- name: PremiumReducingEndorsement
+  property_count: 12
+  slug: ascend-premium-reducing-endorsement
+- name: Program
+  property_count: 24
+  slug: ascend-program
+- name: Refund
+  property_count: 9
+  slug: ascend-refund
+- name: Return
+  property_count: 7
+  slug: ascend-return
+- name: StateAnsiCodes
+  property_count: 0
+  slug: ascend-state-ansi-codes
+- name: User
+  property_count: 5
+  slug: ascend-user
+- name: UserWithArchivedStatus
+  property_count: 7
+  slug: ascend-user-with-archived-status
+jsonld:
+- class_count: 25
+  name: Ascend Context
+  property_count: 137
+  slug: ascend-context
 layout: provider
 modified: '2026-07-18'
 name: Ascend
@@ -408,27 +516,27 @@ network: true
 overview: 'Ascend publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Accounts API, Attachments API, Billables API, and 20 more. Tagged areas include Company, Fintech, Insurance, Insurtech, and Payments.
 
 
-  The Ascend catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Ascend catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Ascend''s developer surface includes authentication, documentation, API reference, getting-started guide, support, signup flow, sandbox, and 26 more developer resources.'
-random_paper: 24
+  Ascend''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, signup flow, and 33 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
-  effective_rule_count: 92
+  effective_rule_count: 95
   extends:
   - spectral:oas
   name: Ascend API Rules
-  rule_count: 51
+  rule_count: 54
   severity_counts:
-    error: 43
+    error: 46
     hint: 0
     info: 3
     warn: 5
   slug: ascend-rules
 score:
-  band: developing
-  composite: 51.6
+  band: strong
+  composite: 55.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -443,22 +551,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.01
+    base: 54.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.56
+    uncapped: 55.56
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 41.5
+    artifact_dirs: 39
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.0
   facets:
     access_clarity: 48.9
-    contract_governance: 31.8
-    contract_quality: 54.4
-    developer_ergonomics: 58.9
+    contract_governance: 35.6
+    contract_quality: 67.8
+    developer_ergonomics: 59.9
     discoverability: 73.2
     operational_transparency: 28.6
   previous_composite: 51.6
@@ -478,8 +586,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 31.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -500,11 +608,11 @@ security:
   summary_line: Hackerone · contact published
 skill_count: 3
 skills:
-- name: Bill and invoice an insured
+- name: bill-and-invoice-an-insured
   slug: ascend-bill-and-invoice-an-insured
-- name: Reconcile payouts and invoices
+- name: reconcile-payouts-and-invoices
   slug: ascend-reconcile-payouts
-- name: Set up premium financing for a program
+- name: set-up-premium-financing-for-a-program
   slug: ascend-set-up-premium-financing
 slug: ascend
 tags:

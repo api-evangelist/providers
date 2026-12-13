@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -22,10 +22,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -39,7 +40,8 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: mostly
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -48,8 +50,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.4
-  scored_at: '2026-11-28'
+  score: 40.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 0
@@ -72,19 +74,6 @@ apis:
     question: How do I get an access token for the Telstra Developer API?
   phrasing_ops: 1
   slug: telstra-access-token-request-api
-- baseURL: https://products.api.telstra.com/messaging/v3
-  baseurl_source: declared
-  description: The Authentication API from Telstra — 2 operation(s) for authentication.
-  name: Telstra Authentication API
-  phrasing_intents:
-  - id: authToken
-    intent: Get an OAuth2 token for the v2 API
-    question: How do I get an OAuth2 access token for the v2 API?
-  - id: postOauthToken
-    intent: Get an OAuth2 token for the free-trial API
-    question: How do I get an OAuth2 token for the free-trial API?
-  phrasing_ops: 2
-  slug: telstra-authentication-api
 - baseURL: https://products.api.telstra.com/messaging/v3
   baseurl_source: declared
   description: Validate if the SIM of the end-user has been installed in a different device during a past period
@@ -210,29 +199,6 @@ apis:
     question: How do I move my Adaptive Broadband service to a higher plan?
   phrasing_ops: 3
   slug: telstra-modify-api
-- baseURL: https://products.api.telstra.com/messaging/v3
-  baseurl_source: declared
-  description: Request for access token to make the API request
-  name: Telstra OIDC Access Token Request API
-  phrasing_intents:
-  - id: authToken
-    intent: Request an OAuth2 access token
-    question: How do I exchange an authorization code for an OAuth2 access token?
-  phrasing_ops: 1
-  slug: telstra-oidc-access-token-request-api
-- baseURL: https://products.api.telstra.com/messaging/v3
-  baseurl_source: declared
-  description: Request authorisation grant
-  name: Telstra OIDC Authentication Request API
-  phrasing_intents:
-  - id: authCode
-    intent: Get an authorization code for my app
-    question: How do I get an OAuth authorization code for my application?
-  - id: authReqId
-    intent: Start a push-based login for an end user
-    question: How do I start a push login for a customer on my app?
-  phrasing_ops: 2
-  slug: telstra-oidc-authentication-request-api
 - baseURL: https://www.telstra.com.au/business-enterprise/solutions/cloud-services/cloud-management/telstra-cloud-sight
   baseurl_source: contract
   description: The Our website API from Telstra — 1 operation(s) for our website.
@@ -309,22 +275,6 @@ apis:
     question: Which sender names are approved for my account?
   phrasing_ops: 1
   slug: telstra-sender-names-api
-- baseURL: https://prod.okapi.ogw.evolve.okapi.telstra.com/connectivity/v0
-  baseurl_source: contract
-  description: Retrieve services
-  name: Telstra Services API
-  phrasing_intents:
-  - id: listCustomerServices
-    intent: List a customer's services
-    question: Which services belong to a customer's account?
-  - id: getServices
-    intent: List services by device or account
-    question: How do I find the service for a specific SIM by IMSI?
-  - id: getService
-    intent: Get one service by IMSI
-    question: What plan and data allocation does a particular SIM have?
-  phrasing_ops: 3
-  slug: telstra-services-api
 - baseURL: https://prod.okapi.ogw.evolve.okapi.telstra.com/connectivity/v0
   baseurl_source: contract
   description: Fetch status of requests
@@ -418,6 +368,58 @@ apis:
     question: How do I check that a user's phone number is on the Telstra network?
   phrasing_ops: 1
   slug: telstra-verification-api
+- baseURL: https://prod.okapi.ogw.evolve.okapi.telstra.com/connectivity/v0
+  baseurl_source: declared
+  description: The Authentication API from Telstra, for authentication.
+  name: Telstra Authentication API
+  phrasing_intents:
+  - id: authToken
+    intent: Get an OAuth2 token for the v2 API
+    question: How do I get an OAuth2 access token for the v2 API?
+  - id: generateToken
+    intent: Get an OAuth2 token for the free-trial API
+    question: How do I get an OAuth2 token for the free-trial API?
+  phrasing_ops: 2
+  slug: telstra-authentication-api
+- baseURL: https://prod.okapi.ogw.evolve.okapi.telstra.com/connectivity/v0
+  baseurl_source: declared
+  description: Request for access token to make the API request
+  name: Telstra OIDC Access Token Request API
+  phrasing_intents:
+  - id: authToken
+    intent: Request an OAuth2 access token
+    question: How do I exchange an authorization code for an OAuth2 access token?
+  phrasing_ops: 1
+  slug: telstra-oidc-access-token-request-api
+- baseURL: https://prod.okapi.ogw.evolve.okapi.telstra.com/connectivity/v0
+  baseurl_source: declared
+  description: Request authorisation grant
+  name: Telstra OIDC Authentication Request API
+  phrasing_intents:
+  - id: authCode
+    intent: Get an authorization code for my app
+    question: How do I get an OAuth authorization code for my application?
+  - id: authReqId
+    intent: Start a push-based login for an end user
+    question: How do I start a push login for a customer on my app?
+  phrasing_ops: 2
+  slug: telstra-oidc-authentication-request-api
+- baseURL: https://prod.okapi.ogw.evolve.okapi.telstra.com/connectivity/v0
+  baseurl_source: declared
+  description: Retrieve services
+  name: Telstra Services API
+  phrasing_intents:
+  - id: listCustomerServices
+    intent: List a customer's services
+    question: Which services belong to a customer's account?
+  - id: getServices
+    intent: List services by device or account
+    question: How do I find the service for a specific SIM by IMSI?
+  - id: getService
+    intent: Get one service by IMSI
+    question: What plan and data allocation does a particular SIM have?
+  phrasing_ops: 3
+  slug: telstra-services-api
 artifact_total: 107
 collections:
 - collection_type: postman
@@ -868,7 +870,7 @@ modified: '2026-10-20'
 name: Telstra
 nav: Providers
 network: true
-overview: 'Telstra publishes 13 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Access Token Request API, Authentication API, Check Device Swap API, and 24 more. Tagged areas include Telecommunications, Mobile, Messaging, SMS, and MMS.
+overview: 'Telstra publishes 13 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Access Token Request API, Check Device Swap API, Check Subscriber Tenure API, and 24 more. Tagged areas include Telecommunications, Mobile, Messaging, SMS, and MMS.
 
 
   The Telstra catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -879,7 +881,7 @@ plans:
 - name: Telstra Plans Pricing
   plan_count: 11
   slug: telstra-plans-pricing
-random_paper: 13
+random_paper: 11
 rate_limits:
 - limit_count: 3
   name: Telstra Rate Limits
@@ -914,8 +916,8 @@ scopes:
   slug: telstra-scopes
   summary_line: 12 scopes · clientCredentials/authorizationCode
 score:
-  band: exemplar
-  composite: 73.8
+  band: strong
+  composite: 64.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -930,9 +932,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 70.59
+    base: 60.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.83
+    uncapped: 64.06
   coverage:
     artifact_dirs: 46
     catalog_earned: 82.0
@@ -940,14 +942,14 @@ score:
     catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -9.6
   facets:
-    access_clarity: 72.3
+    access_clarity: 63.8
     contract_governance: 45.5
-    contract_quality: 70.5
-    developer_ergonomics: 87.5
+    contract_quality: 71.5
+    developer_ergonomics: 55.2
     discoverability: 75.0
-    operational_transparency: 61.9
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -961,12 +963,12 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 73.8
+  previous_composite: 73.7
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 50.0
+      callable: 90.9
       derived: 0
       marker_coverage: 0.0
       total: 26
@@ -978,9 +980,9 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 46.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 0.0

@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 9.1
-  scored_at: '2026-11-28'
+  score: 23.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -58,8 +60,34 @@ apis:
 - description: Read-only public API providing hotel booking timing data and last‑minute deals.
   name: Best Time To Book Hotels API
   slug: best-time-to-book-hotels-api
-artifact_total: 14
+- baseURL: https://www.besttimetobookhotels.com
+  baseurl_source: declared
+  description: When to book, from observed prices.
+  name: Best Time To Book Hotels Booking Timing API
+  slug: besttimetobookhotels-com-booking-timing-api
+- baseURL: https://www.besttimetobookhotels.com
+  baseurl_source: declared
+  description: Agent-readable Markdown for public pages.
+  name: Best Time To Book Hotels Content API
+  slug: besttimetobookhotels-com-content-api
+- baseURL: https://www.besttimetobookhotels.com
+  baseurl_source: declared
+  description: Last-minute deal price history.
+  name: Best Time To Book Hotels Deals API
+  slug: besttimetobookhotels-com-deals-api
+- baseURL: https://www.besttimetobookhotels.com
+  baseurl_source: declared
+  conformant_ops: 1
+  description: Service health.
+  name: Best Time To Book Hotels Operations API
+  slug: besttimetobookhotels-com-operations-api
+artifact_total: 17
 common:
+- group: other
+  href: https://artifacts.apis.io/besttimetobookhotels-com/capabilities/besttimetobookhotels-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/besttimetobookhotels-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/besttimetobookhotels-com/skills/_index.yml
   title: ''
@@ -131,14 +159,14 @@ modified: '2026-11-02'
 name: Best Time To Book Hotels
 nav: Providers
 network: true
-overview: 'Best Time To Book Hotels publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Travel, Hotels, Pricing, Data, and Multilingual.
+overview: 'Best Time To Book Hotels publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Booking Timing API, Content API, Deals API, and 2 more. Tagged areas include Travel, Hotels, Pricing, Data, and Multilingual.
 
 
   The Best Time To Book Hotels catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Best Time To Book Hotels'' developer surface includes API reference and 8 more developer resources.'
-random_paper: 12
+  Best Time To Book Hotels'' developer surface includes API reference and 9 more developer resources.'
+random_paper: 14
 rate_limits:
 - limit_count: 1
   name: Best Time To Book Hotels Rate Limits
@@ -156,38 +184,33 @@ rules:
     info: 3
     warn: 1
   slug: besttimetobookhotels-com-rules
-scopes:
-- name: Best Time To Book Hotels Scopes
-  scope_count: 0
-  slug: besttimetobookhotels-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 20.6
+  composite: 25.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: -1.53
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 4.9
       weight: 0.15
-    base: 20.62
+    base: 27.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.56
+    uncapped: 25.5
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 58.5
     catalog_earned_first_party: 8.0
     catalog_gap: 56.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.9
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 24.6
-    developer_ergonomics: 8.9
+    contract_quality: 53.2
+    developer_ergonomics: 5.2
     discoverability: 80.4
     operational_transparency: 19.0
   needs_work:
@@ -212,9 +235,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 4.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

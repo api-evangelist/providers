@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: true
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.8
-  scored_at: '2026-11-28'
+  score: 49.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -68,36 +70,176 @@ apis:
   baseurl_source: declared
   description: This collection contains endpoints for retrieving information about your account status, subscription details, and current credit and API unit balances. Use these requests to monitor your usage and pl
   name: SE Ranking Account & system API
+  phrasing_intents:
+  - id: getAccountSubscription
+    intent: Check my API subscription plan
+    question: Is my API subscription active and when does it end?
+  - id: getAccountCreditBalance
+    intent: Check my account credit balance
+    question: How many API credits do I have left on my account?
+  phrasing_ops: 2
   slug: se-ranking-account-system-api
 - baseURL: https://api.seranking.com
   baseurl_source: declared
   description: 'This collection of endpoints allows you to analyze a domain or brand''s visibility and performance within various Large Language Model (LLM) results, such as ChatGPT, Gemini, and Perplexity. Use these '
   name: SE Ranking AI search API
+  phrasing_intents:
+  - id: getAiOverviewAggregated
+    intent: Get aggregated AI search performance over time
+    question: How has a domain's AI search performance trended over time across all LLM engines?
+  - id: getAiSearchOverviewByEngineTimeSeries
+    intent: Get AI search performance for one LLM engine
+    question: How is a domain performing in a single LLM engine over time?
+  - id: createAiSearchOverviewLeaderboard
+    intent: Get an AI search leaderboard
+    question: Can I get a leaderboard of AI search performance for a brand?
+  - id: getAiSearchDiscoverBrand
+    intent: Discover the brand behind a domain
+    question: Which brand is a given domain or URL associated with?
+  - id: getAiSearchPromptsByTarget
+    intent: List AI search prompts where a domain appears
+    question: Which AI search prompts include a given domain in their results?
+  - id: getAiSearchPromptsByBrand
+    intent: List AI search prompts mentioning a brand
+    question: Which AI search prompts mention a particular brand name?
+  phrasing_ops: 6
   slug: se-ranking-ai-search-api
 - baseURL: https://api.seranking.com
   baseurl_source: declared
   description: '# Backlinks API This collection of requests allows you to conduct a comprehensive analysis of the backlink profile for any given target, whether it''s a root domain, a specific host (subdomain), or a p'
   name: SE Ranking Backlinks API
+  phrasing_intents:
+  - id: getBacklinksSummary
+    intent: Summarize backlink statistics for a target
+    question: How many backlinks and referring domains does a website have in total?
+  - id: createBacklinksSummary
+    intent: Submit targets for a backlink summary
+    question: Can I POST a list of domains to get backlink summary statistics?
+  - id: getBacklinksMetrics
+    intent: Get key backlink counts for a target
+    question: How many backlinks and referring domains does a site have?
+  - id: createBacklinksMetrics
+    intent: Submit targets for backlink metrics
+    question: Can I POST domains to get backlink metrics in bulk?
+  - id: getBacklinksAll
+    intent: List all backlinks to a target
+    question: What backlinks point to my website?
+  - id: createBacklinksAll
+    intent: Submit targets for a full backlink list
+    question: Can I POST domains to get the complete backlink list?
+  - id: getBacklinksRaw
+    intent: Fetch backlinks in raw batches
+    question: Can I fetch a target's backlinks in raw batches with a cursor?
+  - id: getBacklinksCount
+    intent: Count live backlinks to a target
+    question: How many live backlinks does a website have?
+  phrasing_ops: 44
   slug: se-ranking-backlinks-api
 - baseURL: https://api.seranking.com
   baseurl_source: declared
   description: This collection of endpoints allows you to perform in-depth competitive analysis on any domain. Use these requests to uncover keyword strategies, traffic trends, and competitor performance in both org
   name: SE Ranking Domain Analysis API
+  phrasing_intents:
+  - id: getDomainOverviewDb
+    intent: Get a domain's keyword performance in one region
+    question: How many keywords does a domain rank for in a single country's database?
+  - id: getDomainOverviewWorldwide
+    intent: Get a domain's worldwide keyword performance
+    question: What are a domain's global organic and paid keyword rankings?
+  - id: getDomainOverviewWorldwideUrl
+    intent: Get a domain's worldwide search performance
+    question: How is a domain performing across all countries?
+  - id: getDomainOverviewHistory
+    intent: Get a domain's keyword performance trends over time
+    question: How have a domain's keyword rankings changed over time in a region?
+  - id: getDomainKeywords
+    intent: List a domain's organic or paid keywords
+    question: Which keywords is a domain ranking for in a given database?
+  - id: getDomainPages
+    intent: List a domain's pages by keyword traffic
+    question: Which pages of a domain get the most keyword traffic?
+  - id: getDomainSubdomains
+    intent: List a domain's subdomains by keyword traffic
+    question: Which subdomains of a domain rank for the most keywords?
+  - id: getDomainAds
+    intent: List a domain's paid keywords and ad creatives
+    question: Which keywords is a domain bidding on, and what ads are shown for them?
+  phrasing_ops: 10
   slug: se-ranking-domain-analysis-api
 - baseURL: https://api.seranking.com
   baseurl_source: declared
   description: This collection of endpoints is designed for comprehensive keyword analysis and discovery. Use these requests to retrieve performance metrics for large lists of keywords or to generate new keyword ide
   name: SE Ranking Keyword Research API
+  phrasing_intents:
+  - id: createKeywordsExport
+    intent: Export performance metrics for keywords
+    question: How do I download search volume, CPC and difficulty for a batch of keywords?
+  - id: getKeywordsSimilar
+    intent: Find semantically similar keywords
+    question: What synonyms and close variations exist for a keyword I'm targeting?
+  - id: getKeywordsRelated
+    intent: Find topically related keywords
+    question: Which keywords are topically related to my seed term because they share many of the same result URLs?
+  - id: getKeywordsQuestions
+    intent: Generate question keywords
+    question: What questions do users commonly ask about a given keyword?
+  - id: getKeywordsLongtail
+    intent: Get long-tail keyword variations
+    question: What longer, more specific keyword variations are related to my seed term?
+  phrasing_ops: 5
   slug: se-ranking-keyword-research-api
 - baseURL: https://api.seranking.com
   baseurl_source: declared
   description: The SERP Results > classic API from SE Ranking — 4 operation(s) for serp results > classic.
   name: SE Ranking SERP Results > classic API
+  phrasing_intents:
+  - id: createSerpClassicTasks
+    intent: Queue keywords for SERP data
+    question: How do I queue keywords for search engine results data?
+  - id: getSerpClassicTasks
+    intent: List or get SERP tasks
+    question: Which SERP tasks have I queued in the last 24 hours?
+  - id: getSerpClassicTasksResults_advanced
+    intent: Get advanced SERP results
+    question: Can I get the top 100 SERP results as advanced data?
+  - id: getSerpClassicTasksHtml
+    intent: Get an HTML dump of SERP results
+    question: Can I download the raw HTML of SERP results?
+  - id: getSerpClassicLocations
+    intent: List SERP locations
+    question: Which locations have I submitted SERP tasks for?
+  phrasing_ops: 5
   slug: se-ranking-serp-results-classic-api
 - baseURL: https://api.seranking.com
   baseurl_source: declared
   description: 'This collection of endpoints provides a comprehensive suite of tools to programmatically manage the full lifecycle of your technical SEO audits. These requests allow you to launch new crawls, monitor '
   name: SE Ranking Website Audit API
+  phrasing_intents:
+  - id: createSiteAuditAuditsStandard
+    intent: Run a standard HTML site audit
+    question: How do I crawl a website's raw HTML for SEO issues?
+  - id: createSiteAuditAuditsAdvanced
+    intent: Audit a JavaScript-rendered site
+    question: How do I audit a single-page app that loads content with JavaScript?
+  - id: getSiteAuditAudits
+    intent: List website audits
+    question: Which website audits have I run?
+  - id: updateSiteAuditAudits
+    intent: Rename a website audit
+    question: Can I change the display title of an existing audit?
+  - id: deleteSiteAuditAudits
+    intent: Delete a website audit
+    question: How do I permanently delete a website audit report?
+  - id: getSiteAuditAuditsStatus
+    intent: Check a website audit's progress
+    question: How many pages has my audit crawled so far?
+  - id: getSiteAuditAuditsReport
+    intent: Get a completed audit's summary report
+    question: What is the overall health score of a completed audit?
+  - id: getSiteAuditAuditsPages
+    intent: List every page crawled in an audit
+    question: Which URLs did my audit crawl, and what were their metrics?
+  phrasing_ops: 14
   slug: se-ranking-website-audit-api
 - description: 'Hosted remote Model Context Protocol server exposing 217 tools and 5 prompts across three SE Ranking surfaces: the credit-billed Data API (66 DATA_* tools, backed 1:1 by the published OpenAPI), the Pr'
   name: SE Ranking MCP Server
@@ -332,6 +474,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/se-ranking-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/seranking/seo-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/seranking/marketing-automation-plugins
 created: '2026-06-13'
 description: SE Ranking is an SEO platform providing a REST API for keyword rank tracking, competitor analysis, backlink monitoring, on-page auditing, AI search visibility, and generating white-label SEO reports. The platform offers two API layers — a Data API with pay-as-you-go credits for SEO data retrieval and a Project API for managing SEO workflows — covering 5.4B keywords, 2.2B domain profiles, and 188+ regions.
 examples:
@@ -392,7 +542,7 @@ overview: 'SE Ranking publishes 1 API contract, indexed on the [APIs.io](https:/
   The SE Ranking catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SE Ranking''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 38 more developer resources.'
+  SE Ranking''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 40 more developer resources.'
 plans:
 - name: SE Ranking Plans Pricing
   plan_count: 5
@@ -400,7 +550,7 @@ plans:
 - name: SE Ranking Price Estimates
   plan_count: 0
   slug: se-ranking-price-estimates
-random_paper: 19
+random_paper: 27
 rate_limits:
 - limit_count: 6
   name: SE Ranking Rate Limits
@@ -424,7 +574,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 63.6
+  composite: 64.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -439,24 +589,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.33
+    base: 62.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.62
+    uncapped: 64.24
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 75.3
     catalog_earned_first_party: 24.0
     catalog_gap: 39.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
     access_clarity: 83.0
     contract_governance: 14.4
     contract_quality: 64.4
-    developer_ergonomics: 66.7
+    developer_ergonomics: 65.1
     discoverability: 68.3
-    operational_transparency: 59.5
+    operational_transparency: 66.7
   previous_composite: 63.6
   provenance:
     agentic_access: derived
@@ -474,8 +624,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

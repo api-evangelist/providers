@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: HouseData provides a read‑only Zillow data API delivering listings, Zestimate histories, agent info, market stats, and mortgage rates.
@@ -50,7 +52,7 @@ apis:
 - description: 'housedata-dev API as documented publicly: 21 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: housedata-dev API
   slug: housedata-dev-api
-artifact_total: 13
+artifact_total: 12
 common:
 - group: design
   href: https://artifacts.apis.io/housedata-dev/rules/housedata-dev-rules.yml
@@ -195,7 +197,7 @@ overview: 'housedata-dev is listed with 2 APIs on the [APIs.io](https://apis.io/
 
 
   housedata-dev''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 15 more developer resources.'
-random_paper: 22
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -209,25 +211,20 @@ rules:
     info: 1
     warn: 2
   slug: housedata-dev-rules
-scopes:
-- name: housedata-dev Scopes
-  scope_count: 0
-  slug: housedata-dev-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 35.3
+  composite: 33.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
-    base: 33.34
+    base: 33.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.33
+    uncapped: 33.66
   coverage:
     artifact_dirs: 26
     catalog_earned: 57.8
@@ -235,12 +232,12 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
     contract_quality: 27.4
-    developer_ergonomics: 45.2
+    developer_ergonomics: 44.2
     discoverability: 57.1
     operational_transparency: 14.3
   jurisdiction:
@@ -268,9 +265,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

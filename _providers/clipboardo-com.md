@@ -189,7 +189,7 @@ plans:
 - name: clipboardo-com Plans Pricing
   plan_count: 2
   slug: clipboardo-com-plans-pricing
-random_paper: 15
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 57

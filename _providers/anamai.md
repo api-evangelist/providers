@@ -18,11 +18,12 @@ access_model:
 agent_readiness:
   band: agent-native
   dimensions:
-    agent_card: false
-    agent_skills: derived
+    agent_card: conformant
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.1
-  scored_at: '2026-11-28'
+  score: 56.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 1
@@ -335,7 +337,7 @@ apis:
     question: How do I archive a pronunciation dictionary so it can't be selected?
   phrasing_ops: 6
   slug: anamai-pronunciation-dictionaries-api
-artifact_total: 45
+artifact_total: 76
 collections:
 - collection_type: postman
   name: Anam AI Avatars API
@@ -398,6 +400,61 @@ collections:
   name: Anam AI Avatars Voices API
   slug: open-anamai-voices-api
 common:
+- group: build
+  href: https://artifacts.apis.io/anamai/mcp/anamai-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/anamai-tool-crosswalk.yml
+- group: commercial
+  href: https://artifacts.apis.io/anamai/finops/anamai-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/anamai-finops.yml
+- group: design
+  href: https://artifacts.apis.io/anamai/rules/anamai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/anamai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/anamai/json-ld/anamai-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/anamai-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/anamai/vocabulary/anamai-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/anamai-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/anamai/conventions/anamai-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/anamai-conventions.yml
+- group: other
+  href: https://artifacts.apis.io/anamai/a2a/anamai-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/anamai-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/anamai/mcp/anamai-hosted-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/anamai-hosted-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/anamai/hosts/anamai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/anamai-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/anamai/integrations/anamai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/anamai-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/anamai/vendors/anamai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/anamai-vendors.yml
 - group: agent
   href: https://artifacts.apis.io/anamai/mcp/anamai-hosted-mcp.yml
   title: ''
@@ -502,6 +559,10 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/anamai-mcp.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://anam.ai/
 - group: agent
   href: https://artifacts.apis.io/anamai/skills/_index.yml
   title: ''
@@ -621,7 +682,104 @@ finops:
   slug: anamai-finops
   template: false
 image: https://framerusercontent.com/assets/cyASyHEg6g3WK5dCwQoOyyVbFZU.png
+json_schemas:
+- name: Avatar
+  property_count: 17
+  slug: anamai-avatar
+- name: AvatarVideo
+  property_count: 14
+  slug: anamai-avatar-video
+- name: Cartesia Sonic-3
+  property_count: 3
+  slug: anamai-cartesia-sonic3-voice-generation-options
+- name: ConcurrencyStatus
+  property_count: 4
+  slug: anamai-concurrency-status
+- name: CreateAvatarVideoRequest
+  property_count: 12
+  slug: anamai-create-avatar-video-request
+- name: CreateMeetingInviteRequest
+  property_count: 10
+  slug: anamai-create-meeting-invite-request
+- name: CreateVoiceImportRequest
+  property_count: 9
+  slug: anamai-create-voice-import-request
+- name: ElevenLabs V1
+  property_count: 3
+  slug: anamai-eleven-labs-v1-voice-generation-options
+- name: ElevenLabs V2
+  property_count: 6
+  slug: anamai-eleven-labs-v2-voice-generation-options
+- name: KnowledgeDocument
+  property_count: 13
+  slug: anamai-knowledge-document
+- name: KnowledgeGroup
+  property_count: 8
+  slug: anamai-knowledge-group
+- name: KnowledgeSearchResult
+  property_count: 6
+  slug: anamai-knowledge-search-result
+- name: LLM
+  property_count: 21
+  slug: anamai-llm
+- name: MeetingInvite
+  property_count: 12
+  slug: anamai-meeting-invite
+- name: Pagination
+  property_count: 6
+  slug: anamai-pagination
+- name: Persona
+  property_count: 23
+  slug: anamai-persona
+- name: PersonaShareLink
+  property_count: 15
+  slug: anamai-persona-share-link
+- name: PersonaSummary
+  property_count: 11
+  slug: anamai-persona-summary
+- name: PronunciationDictionary
+  property_count: 6
+  slug: anamai-pronunciation-dictionary
+- name: PronunciationDictionarySummary
+  property_count: 5
+  slug: anamai-pronunciation-dictionary-summary
+- name: PronunciationEntry
+  property_count: 5
+  slug: anamai-pronunciation-entry
+- name: SessionAnalyticsTurn
+  property_count: 25
+  slug: anamai-session-analytics-turn
+- name: SessionPronunciationDictionary
+  property_count: 1
+  slug: anamai-session-pronunciation-dictionary
+- name: Session
+  property_count: 16
+  slug: anamai-session
+- name: SessionToolCallDetail
+  property_count: 14
+  slug: anamai-session-tool-call-detail
+- name: ShareLink
+  property_count: 12
+  slug: anamai-share-link
+- name: Tool
+  property_count: 9
+  slug: anamai-tool
+- name: VoiceDetectionOptions
+  property_count: 6
+  slug: anamai-voice-detection-options
+- name: Voice
+  property_count: 15
+  slug: anamai-voice
+jsonld:
+- class_count: 44
+  name: Anamai Context
+  property_count: 210
+  slug: anamai-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at lab.anam.ai requiring OAuth.
+  name: Anam.ai MCP Server
+  slug: anamai-hosted-mcp-yml
 modified: '2026-07-17'
 name: Anam.ai
 nav: Providers
@@ -629,10 +787,10 @@ network: true
 overview: 'Anam.ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Avatars API, Engine API, Knowledge API, and 9 more. Tagged areas include Company, AI Avatars, Conversational AI, Real-Time Video, and WebRTC.
 
 
-  The Anam.ai catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Anam.ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Anam.ai''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 39 more developer resources.'
+  Anam.ai''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 51 more developer resources.'
 plans:
 - name: Anam.ai Plans Pricing
   plan_count: 6
@@ -640,7 +798,7 @@ plans:
 - name: Anam.ai Price Estimates
   plan_count: 0
   slug: anamai-price-estimates
-random_paper: 17
+random_paper: 27
 rate_limits:
 - limit_count: 5
   name: Anam.ai Rate Limits
@@ -660,7 +818,7 @@ rules:
   slug: anamai-rules
 score:
   band: exemplar
-  composite: 66.7
+  composite: 71.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -675,22 +833,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.9
+    base: 70.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.74
+    uncapped: 71.35
   coverage:
-    artifact_dirs: 41
-    catalog_earned: 68.5
+    artifact_dirs: 47
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 46.5
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.6
   facets:
     access_clarity: 85.1
-    contract_governance: 18.2
-    contract_quality: 65.8
-    developer_ergonomics: 67.3
+    contract_governance: 22.0
+    contract_quality: 83.7
+    developer_ergonomics: 65.7
     discoverability: 75.0
     operational_transparency: 71.4
   previous_composite: 66.7
@@ -700,8 +858,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 52.2
-      total: 23
+      marker_coverage: 100.0
+      total: 12
     mcp: first-party
     skills: derived
   regulatory:
@@ -714,8 +872,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -740,11 +898,11 @@ security:
   summary_line: SOC 2, HIPAA
 skill_count: 3
 skills:
-- name: Build a RAG knowledge base for a persona
+- name: build-a-rag-knowledge-base-for-a-persona
   slug: anamai-build-knowledge-base
-- name: Create a persona and start a live avatar session
+- name: create-a-persona-and-start-a-live-avatar-session
   slug: anamai-create-persona-and-start-session
-- name: Invite a persona to a video meeting
+- name: invite-a-persona-to-a-video-meeting
   slug: anamai-invite-persona-to-meeting
 slug: anamai
 tags:

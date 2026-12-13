@@ -38,11 +38,10 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 1
@@ -316,7 +315,7 @@ modified: '2026-05-04'
 name: Make
 nav: Providers
 network: true
-overview: 'Make publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including AI Agents API, Scenario Execution API, Scenario Variables API, and 5 more. Tagged areas include Automation, Integration, iPaaS, No-Code, and Scenarios.
+overview: 'Make publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Agents API, Scenario Execution API, Scenario Variables API, and 5 more. Tagged areas include Automation, Integration, iPaaS, No-Code, and Scenarios.
 
 
   The Make catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -327,7 +326,7 @@ plans:
 - name: Make Plans Pricing
   plan_count: 0
   slug: make-plans-pricing
-random_paper: 24
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Make Rate Limits
@@ -347,7 +346,7 @@ rules:
   slug: make-rules
 score:
   band: developing
-  composite: 45.0
+  composite: 43.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -362,11 +361,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.04
+    base: 43.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.01
+    uncapped: 43.44
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 21
     catalog_earned: 33.5
     catalog_earned_first_party: 0.0
     catalog_gap: 81.5
@@ -376,11 +375,11 @@ score:
   facets:
     access_clarity: 40.4
     contract_governance: 13.6
-    contract_quality: 55.0
+    contract_quality: 48.7
     developer_ergonomics: 57.1
     discoverability: 58.3
     operational_transparency: 33.3
-  previous_composite: 45.0
+  previous_composite: 43.4
   provenance:
     agentic_access: derived
     contracts:
@@ -395,8 +394,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

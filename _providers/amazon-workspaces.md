@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 94
   human_in_the_loop: 9
@@ -55,51 +57,230 @@ apis:
   baseurl_source: declared
   description: The Amazon WorkSpaces API from Amazon WorkSpaces — 65 operation(s) for amazon workspaces.
   name: Amazon WorkSpaces Amazon WorkSpaces API
+  phrasing_intents:
+  - id: AssociateConnectionAlias
+    intent: Associate a connection alias with a directory
+    question: How do I enable cross-Region redirection by associating a connection alias with a directory?
+  - id: CreateConnectionAlias
+    intent: Create a connection alias for redirection
+    question: Can I redirect WorkSpaces users across Regions with a connection alias?
+  - id: DeleteConnectionAlias
+    intent: Delete a connection alias
+    question: How do I delete a connection alias I no longer use for redirection?
+  - id: DisassociateConnectionAlias
+    intent: Disassociate a connection alias from a directory
+    question: How do I stop cross-Region redirection by disassociating a connection alias?
+  - id: AssociateIpGroups
+    intent: Associate IP access control groups with a directory
+    question: How do I restrict which IP ranges can access a directory by associating IP groups?
+  - id: CreateIpGroup
+    intent: Create an IP access control group
+    question: How do I create an IP access control group to restrict access to my WorkSpaces?
+  - id: DeleteIpGroup
+    intent: Delete an IP access control group
+    question: How do I delete an IP access control group I no longer use?
+  - id: DescribeIpGroups
+    intent: Describe IP access control groups
+    question: Which IP access control groups exist in my account?
+  phrasing_ops: 65
   slug: amazon-workspaces-amazon-workspaces-api
 - baseURL: https://workspaces.amazonaws.com
   baseurl_source: declared
   description: The Workspaces Account Link Invitation API from Amazon WorkSpaces — 4 operation(s) for workspaces account link invitation.
   name: Amazon WorkSpaces Workspaces Account Link Invitation API
+  phrasing_intents:
+  - id: AcceptAccountLinkInvitation
+    intent: Accept an account link invitation
+    question: How do I accept an account link invitation from another AWS account?
+  - id: CreateAccountLinkInvitation
+    intent: Invite another account to link
+    question: How do I invite another account to link with mine?
+  - id: DeleteAccountLinkInvitation
+    intent: Delete an account link invitation
+    question: How do I withdraw an account link invitation I sent?
+  - id: RejectAccountLinkInvitation
+    intent: Reject an account link invitation
+    question: How do I decline an account link invitation?
+  phrasing_ops: 4
   slug: amazon-workspaces-account-link-invitation-api
 - baseURL: https://workspaces.amazonaws.com
   baseurl_source: declared
   description: The Workspaces Operations API from Amazon WorkSpaces — 17 operation(s) for workspaces operations.
   name: Amazon WorkSpaces Workspaces Operations API
+  phrasing_intents:
+  - id: AuthorizeIpRules
+    intent: Add IP rules to a WorkSpaces access group
+    question: How do I let users access their WorkSpaces from certain IP ranges?
+  - id: CopyWorkspaceImage
+    intent: Copy a WorkSpaces image to the current Region
+    question: How do I copy a custom WorkSpaces image from another Region?
+  - id: DeployWorkspaceApplications
+    intent: Deploy applications to a WorkSpace
+    question: How do I push an application to a user's WorkSpace?
+  - id: MigrateWorkspace
+    intent: Migrate a WorkSpace to a different bundle
+    question: How do I move a WorkSpace to a different operating system bundle?
+  - id: RebootWorkspaces
+    intent: Reboot WorkSpaces
+    question: How do I reboot a WorkSpace that's stuck in the REBOOTING state?
+  - id: RebuildWorkspaces
+    intent: Rebuild WorkSpaces
+    question: How do I rebuild a WorkSpace that's in an ERROR state?
+  - id: TerminateWorkspaces
+    intent: Terminate WorkSpaces
+    question: How do I permanently terminate WorkSpaces?
+  - id: TerminateWorkspacesPool
+    intent: Terminate a WorkSpaces pool
+    question: How do I end a WorkSpaces pool?
+  phrasing_ops: 30
   slug: amazon-workspaces-operations-api
 - baseURL: https://workspaces.amazonaws.com
   baseurl_source: declared
   description: The Workspaces Workspaces Pool API from Amazon WorkSpaces — 5 operation(s) for workspaces workspaces pool.
   name: Amazon WorkSpaces Workspaces Workspaces Pool API
+  phrasing_intents:
+  - id: CreateWorkspacesPool
+    intent: Create a WorkSpaces pool
+    question: How do I create a pool of WorkSpaces for my users?
+  - id: DescribeWorkspacesPools
+    intent: Describe WorkSpaces pools
+    question: What are the details of my WorkSpaces pools?
+  - id: StartWorkspacesPool
+    intent: Start a WorkSpaces pool
+    question: How do I start a WorkSpaces pool that is stopped?
+  - id: StopWorkspacesPool
+    intent: Stop a WorkSpaces pool
+    question: How do I stop a WorkSpaces pool?
+  - id: UpdateWorkspacesPool
+    intent: Update a WorkSpaces pool
+    question: How do I change the bundle or capacity of a WorkSpaces pool?
+  phrasing_ops: 5
   slug: amazon-workspaces-workspaces-pool-api
 - baseURL: https://workspaces.amazonaws.com
   baseurl_source: declared
   description: The Workspaces Devices API from Amazon WorkSpaces — 2 operation(s) for workspaces devices.
   name: Amazon WorkSpaces Workspaces Devices API
+  phrasing_intents:
+  - id: DeleteDevice
+    intent: Delete a thin client device
+    question: How do I remove a thin client device?
+  - id: GetDevice
+    intent: Get a thin client device
+    question: What is the status of a thin client device?
+  - id: UpdateDevice
+    intent: Update a thin client device
+    question: Can I rename a thin client device?
+  - id: ListDevices
+    intent: List thin client devices
+    question: Which thin client devices are registered?
+  phrasing_ops: 4
   slug: amazon-workspaces-devices-api
 - baseURL: https://workspaces.amazonaws.com
   baseurl_source: declared
   description: The Workspaces Environments API from Amazon WorkSpaces — 2 operation(s) for workspaces environments.
   name: Amazon WorkSpaces Workspaces Environments API
+  phrasing_intents:
+  - id: CreateEnvironment
+    intent: Create a thin client environment
+    question: How do I stream a desktop to thin client devices?
+  - id: ListEnvironments
+    intent: List thin client environments
+    question: Which thin client environments have I set up?
+  - id: DeleteEnvironment
+    intent: Delete a thin client environment
+    question: How do I remove a thin client environment?
+  - id: GetEnvironment
+    intent: Get a thin client environment
+    question: What desktop and tags does one environment use?
+  - id: UpdateEnvironment
+    intent: Update a thin client environment
+    question: Can I change the software update schedule on an existing environment?
+  phrasing_ops: 5
   slug: amazon-workspaces-environments-api
 - baseURL: https://workspaces.amazonaws.com
   baseurl_source: declared
   description: The Workspaces Softwaresets API from Amazon WorkSpaces — 2 operation(s) for workspaces softwaresets.
   name: Amazon WorkSpaces Workspaces Softwaresets API
+  phrasing_intents:
+  - id: GetSoftwareSet
+    intent: Get a software set
+    question: What software is included in a software set?
+  - id: UpdateSoftwareSet
+    intent: Set a software set's validation status
+    question: How do I mark a software set as validated?
+  - id: ListSoftwareSets
+    intent: List software sets
+    question: Which software sets have I created?
+  phrasing_ops: 3
   slug: amazon-workspaces-softwaresets-api
 - baseURL: https://workspaces.amazonaws.com
   baseurl_source: declared
   description: The Workspaces Tags API from Amazon WorkSpaces — 1 operation(s) for workspaces tags.
   name: Amazon WorkSpaces Workspaces Tags API
+  phrasing_intents:
+  - id: CreateTags
+    intent: Tag a WorkSpaces resource
+    question: How do I add a cost-center tag to a WorkSpaces bundle?
+  - id: DeleteTags
+    intent: Remove tags from a WorkSpaces resource
+    question: How do I remove a tag from a WorkSpaces image?
+  - id: DescribeTags
+    intent: Describe tags on a WorkSpaces resource
+    question: What tags are attached to a WorkSpaces bundle?
+  - id: ListTagsForResource
+    intent: List tags on a WorkSpace instance
+    question: Which tags are on a specific WorkSpace instance?
+  - id: ListTagsForResource
+    intent: List tags on a WorkSpaces resource by ARN
+    question: How do I list tags on a WorkSpaces resource using its ARN?
+  - id: TagResource
+    intent: Assign tags to a WorkSpaces resource
+    question: How do I attach key-value tags to a WorkSpaces resource using its ARN?
+  - id: UntagResource
+    intent: Untag a WorkSpaces resource by ARN
+    question: How do I remove a tag from a WorkSpace by its ARN?
+  phrasing_ops: 7
   slug: amazon-workspaces-tags-api
 - baseURL: https://workspaces.amazonaws.com
   baseurl_source: declared
   description: The Workspaces Volume API from Amazon WorkSpaces — 5 operation(s) for workspaces volume.
   name: Amazon WorkSpaces Workspaces Volume API
+  phrasing_intents:
+  - id: AssociateVolume
+    intent: Attach a volume to a WorkSpace
+    question: How do I attach a persistent volume to a WorkSpace instance?
+  - id: CreateVolume
+    intent: Create a volume for WorkSpaces
+    question: How do I create a new EBS volume for WorkSpace instances?
+  - id: DeleteVolume
+    intent: Delete a WorkSpace volume
+    question: How do I delete a WorkSpace volume I no longer need?
+  - id: DisassociateVolume
+    intent: Detach a volume from a WorkSpace
+    question: How do I detach a volume from a WorkSpace instance?
+  - id: ModifyVolume
+    intent: Resize or change a WorkSpace volume
+    question: How do I resize a WorkSpace volume?
+  phrasing_ops: 5
   slug: amazon-workspaces-volume-api
 - baseURL: https://workspaces.amazonaws.com
   baseurl_source: declared
   description: The Workspaces Workspace Instance API from Amazon WorkSpaces — 4 operation(s) for workspaces workspace instance.
   name: Amazon WorkSpaces Workspaces Workspace Instance API
+  phrasing_intents:
+  - id: CreateWorkspaceInstance
+    intent: Launch a WorkSpace instance
+    question: How do I launch a new WorkSpace programmatically?
+  - id: DeleteWorkspaceInstance
+    intent: Delete a WorkSpace instance
+    question: How do I delete a WorkSpace instance?
+  - id: GetWorkspaceInstance
+    intent: Get a WorkSpace instance
+    question: What is the state of a specific WorkSpace instance?
+  - id: ListWorkspaceInstances
+    intent: List WorkSpace instances
+    question: Which WorkSpace instances exist in my directory?
+  phrasing_ops: 4
   slug: amazon-workspaces-workspace-instance-api
 artifact_total: 1036
 collections:
@@ -3376,7 +3557,7 @@ plans:
 - name: Amazon WorkSpaces Plans Pricing
   plan_count: 0
   slug: amazon-workspaces-plans-pricing
-random_paper: 13
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Amazon WorkSpaces Rate Limits
@@ -3419,7 +3600,7 @@ rules:
   slug: amazon-workspaces-spectral-rules
 score:
   band: strong
-  composite: 64.4
+  composite: 65.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -3434,22 +3615,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.03
+    base: 63.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.35
+    uncapped: 65.58
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 53.2
     contract_governance: 31.8
-    contract_quality: 80.4
-    developer_ergonomics: 68.6
+    contract_quality: 81.0
+    developer_ergonomics: 74.0
     discoverability: 91.1
     operational_transparency: 35.7
   previous_composite: 64.4
@@ -3459,8 +3640,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 90.9
-      total: 11
+      marker_coverage: 100.0
+      total: 10
     mcp: derived
   regulatory:
     applies: true
@@ -3468,8 +3649,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

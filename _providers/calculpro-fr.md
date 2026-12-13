@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: CalculPro offers a suite of calculation tools accessible via a web interface; no public machine‑readable API specification was found.
@@ -112,7 +114,7 @@ plans:
 - name: CalculPro Plans Pricing
   plan_count: 2
   slug: calculpro-fr-plans-pricing
-random_paper: 4
+random_paper: 22
 score:
   band: emerging
   composite: 12.2
@@ -124,11 +126,11 @@ score:
       mean: 15.1
       score: 0.0
       weight: 0.15
-    base: 14.5
+    base: 14.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.24
+    uncapped: 12.2
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 38.0
     catalog_earned_first_party: 8.0
     catalog_gap: 77.0
@@ -139,7 +141,7 @@ score:
     access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 53.6
     operational_transparency: 0.0
   needs_work:
@@ -157,13 +159,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/calculpro-fr/calculpro-fr-2026-12-08T195205.png
 security:
 - kind: domain-security
   name: CalculPro Domain Security

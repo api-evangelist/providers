@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-28'
+  score: 41.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Buska's public REST API for social listening and B2B lead generation.
@@ -166,6 +168,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/buska-io-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://buska.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.buska.io/.well-known/agent-skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -193,15 +203,15 @@ overview: 'Buska is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Buska catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Buska''s developer surface includes authentication, pricing, engineering blog, getting-started guide, documentation, API reference, and 18 more developer resources.'
+  Buska''s developer surface includes authentication, pricing, engineering blog, getting-started guide, documentation, API reference, and 20 more developer resources.'
 plans:
 - name: Buska Plans Pricing
   plan_count: 3
   slug: buska-io-plans-pricing
-random_paper: 15
+random_paper: 11
 score:
   band: developing
-  composite: 43.4
+  composite: 43.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -210,9 +220,9 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 43.03
+    base: 43.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.36
+    uncapped: 43.94
   coverage:
     artifact_dirs: 21
     catalog_earned: 49.0
@@ -220,12 +230,12 @@ score:
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 42.9
+    developer_ergonomics: 45.8
     discoverability: 83.9
     operational_transparency: 7.1
   needs_work:
@@ -248,8 +258,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

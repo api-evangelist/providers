@@ -14,15 +14,16 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: documented
     error_semantics: false
     event_surface_described: verified
     idempotency: false
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.7
-  scored_at: '2026-11-28'
+  score: 22.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -233,7 +235,7 @@ apis:
     question: How does a Matrix client pull new messages and events from the server?
   phrasing_ops: 1
   slug: matrix-sync-api
-artifact_total: 42
+artifact_total: 45
 asyncapis:
 - description: AsyncAPI description of the Matrix Client-Server sync mechanism. Matrix delivers real-time events to clients through the `/_matrix/client/v3/sync` endpoint, which is a long-lived HTTPS GET request (HT
   name: Matrix Client-Server Sync API
@@ -288,6 +290,112 @@ collections:
   name: Matrix Client-Server API
   slug: open-matrix
 common:
+- group: agent
+  href: https://artifacts.apis.io/matrix/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: build
+  href: https://artifacts.apis.io/matrix/packages/matrix-packages.yml
+  title: ''
+  type: Packages
+  url: packages/matrix-packages.yml
+- group: design
+  href: https://artifacts.apis.io/matrix/rules/matrix-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/matrix-rules.yml
+- group: design
+  href: https://artifacts.apis.io/matrix/rules/matrix-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/matrix-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/matrix/vocabulary/matrix-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/matrix-vocabulary.yml
+- group: docs
+  href: https://artifacts.apis.io/matrix/asyncapi/matrix-sync-asyncapi.yml
+  title: ''
+  type: AsyncAPI
+  url: asyncapi/matrix-sync-asyncapi.yml
+- group: operate
+  href: https://artifacts.apis.io/matrix/changelog/matrix-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/matrix-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/matrix/conformance/matrix-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/matrix-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/matrix/overlays/matrix-account-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/matrix-account-api-phrasing-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/matrix/well-known/matrix-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/matrix-security.txt
+- group: agent
+  href: https://artifacts.apis.io/matrix/well-known/matrix-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/matrix-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/matrix/hosts/matrix-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/matrix-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/matrix/integrations/matrix-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/matrix-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/matrix/vendors/matrix-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/matrix-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://matrix.org/blog/2025/07/terms-update/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.matrix.org/
+- group: auth
+  title: ''
+  type: Security
+  url: https://matrix.org/category/security/
+- group: build
+  title: ''
+  type: SDKs
+  url: https://matrix.org/ecosystem/sdks/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://matrix.org/legal/privacy-notice
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://matrix.org/homeserver/pricing/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://matrix.org/category/news/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://matrix.org/category/releases/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://matrix.org/blog/2016/02/10/advanced-synapse-setup-with-let-s-encrypt/
 - group: other
   href: https://artifacts.apis.io/matrix/capabilities/matrix-capability-edges.yml
   title: ''
@@ -345,6 +453,14 @@ common:
   title: ''
   type: Blog
   url: https://matrix.org/blog/feed/
+coverage:
+  checked: '2026-12-10'
+  detail: Documentation pages are HTML rendered without machine‑readable OpenAPI files.
+  evidence:
+  - status: 200
+    url: https://spec.matrix.org/latest/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-11'
 description: Matrix is an open standard and decentralized protocol for real-time communication, providing federated messaging, voice, video, and IoT signalling across independently operated homeservers. The Matrix specification defines several REST APIs (Client-Server, Server-Server, Application Service, Identity Service, and Push Gateway) that interoperate across the federation. Authentication is typically performed via Bearer access tokens, with newer flows using OAuth 2.0.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/matrix.png
@@ -356,11 +472,11 @@ network: true
 overview: 'Matrix publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Account API, Capabilities API, CreateRoom API, and 17 more. Tagged areas include Messaging, Decentralized, Federated, Open Standard, and Real-Time Communication.
 
 
-  The Matrix catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Matrix catalog on APIs.io includes 1 event-driven AsyncAPI specification and 2 Spectral governance rulesets.
 
 
-  Matrix''s developer surface includes authentication, documentation, signup flow, support, engineering blog, and 8 more developer resources.'
-random_paper: 11
+  Matrix''s developer surface includes changelog, pricing, getting-started guide, authentication, documentation, signup flow, support, and 29 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 32
@@ -374,16 +490,28 @@ rules:
     info: 0
     warn: 4
   slug: matrix-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 90
+  extends:
+  - spectral:oas
+  name: Matrix API Rules
+  rule_count: 49
+  severity_counts:
+    error: 46
+    hint: 0
+    info: 1
+    warn: 2
+  slug: matrix-rules
 score:
-  band: thin
-  composite: 30.9
+  band: developing
+  composite: 48.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 17.6
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -391,41 +519,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.27
+    base: 47.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.94
+    uncapped: 48.94
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 42.8
+    artifact_dirs: 26
+    catalog_earned: 44.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 72.3
+    catalog_gap: 70.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 18.0
   facets:
-    access_clarity: 10.6
-    contract_governance: 17.4
-    contract_quality: 51.5
-    developer_ergonomics: 28.6
-    discoverability: 66.1
-    operational_transparency: 14.3
+    access_clarity: 36.2
+    contract_governance: 28.0
+    contract_quality: 54.6
+    developer_ergonomics: 48.3
+    discoverability: 78.6
+    operational_transparency: 42.9
   previous_composite: 30.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 15
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -443,6 +574,12 @@ security:
   name: Matrix Vulnerability Disclosure
   slug: matrix-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: matrix-login
+  slug: matrix-login
+- name: matrix-room-interaction
+  slug: matrix-room-interaction
 slug: matrix
 tags:
 - Messaging

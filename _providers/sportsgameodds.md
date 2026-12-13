@@ -19,20 +19,22 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-28'
+  score: 24.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -50,13 +52,8 @@ agentic_access:
   operation_count: 11
   slug: sportsgameodds-agentic-access
   summary_line: 11 operations
-api_count: 1
+api_count: 2
 apis:
-- baseURL: https://api.sportsgameodds.com/v1
-  baseurl_source: declared
-  description: The Account API from SportsGameOdds — 1 operation(s) for account.
-  name: SportsGameOdds Account API
-  slug: sportsgameodds-account-api
 - baseURL: https://api.sportsgameodds.com/v1
   baseurl_source: declared
   description: The Events API from SportsGameOdds — 2 operation(s) for events.
@@ -92,7 +89,12 @@ apis:
   description: The Teams API from SportsGameOdds — 2 operation(s) for teams.
   name: SportsGameOdds Teams API
   slug: sportsgameodds-teams-api
-artifact_total: 32
+- baseURL: https://api.sportsgameodds.com/v1
+  baseurl_source: declared
+  description: The Account API from SportsGameOdds, for account.
+  name: SportsGameOdds Account API
+  slug: sportsgameodds-account-api
+artifact_total: 38
 collections:
 - collection_type: open
   name: SportsGameOdds Account API
@@ -122,6 +124,82 @@ collections:
   name: SportsGameOdds API
   slug: open-sportsgameodds
 common:
+- group: design
+  href: https://artifacts.apis.io/sportsgameodds/rules/sportsgameodds-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sportsgameodds-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sportsgameodds/rules/sportsgameodds-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sportsgameodds-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sportsgameodds/json-ld/sportsgameodds-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/sportsgameodds-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/sportsgameodds/vocabulary/sportsgameodds-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/sportsgameodds-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/sportsgameodds/data-model/sportsgameodds-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/sportsgameodds-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/sportsgameodds/conventions/sportsgameodds-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/sportsgameodds-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/sportsgameodds/errors/sportsgameodds-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/sportsgameodds-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/sportsgameodds/conformance/sportsgameodds-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/sportsgameodds-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/sportsgameodds/llms/sportsgameodds-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/sportsgameodds-llms.txt
+- group: other
+  href: https://artifacts.apis.io/sportsgameodds/hosts/sportsgameodds-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/sportsgameodds-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/sportsgameodds/vendors/sportsgameodds-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/sportsgameodds-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/sportsgameodds/packages/sportsgameodds-packages.yml
+  title: ''
+  type: Packages
+  url: packages/sportsgameodds-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://sportsgameodds.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://sportsgameodds.com/privacy
+- group: build
+  title: ''
+  type: Postman
+  url: https://www.postman.com/downloads/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://sportsgameodds.com/docs/basics/setup.mdx
 - group: other
   href: https://artifacts.apis.io/sportsgameodds/capabilities/sportsgameodds-capability-edges.yml
   title: ''
@@ -228,12 +306,30 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/sportsgameodds.png
 json_schemas:
+- name: AccountUsage
+  property_count: 6
+  slug: sportsgameodds-account-usage
 - name: SportsGameOdds Event
   property_count: 8
   slug: sportsgameodds-event
+- name: League
+  property_count: 4
+  slug: sportsgameodds-league
 - name: SportsGameOdds Market
   property_count: 7
   slug: sportsgameodds-market
+- name: Player
+  property_count: 10
+  slug: sportsgameodds-player
+- name: Sport
+  property_count: 14
+  slug: sportsgameodds-sport
+- name: Stats
+  property_count: 7
+  slug: sportsgameodds-stats
+- name: Team
+  property_count: 12
+  slug: sportsgameodds-team
 json_structures:
 - name: SportsGameOdds Event Structure
   property_count: 0
@@ -248,13 +344,13 @@ modified: '2026-05-19'
 name: SportsGameOdds
 nav: Providers
 network: true
-overview: 'SportsGameOdds publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Account API, Events API, Leagues API, and 5 more. Tagged areas include Sports Betting, Odds, Sports Data, Fantasy Sports, and Gambling.
+overview: 'SportsGameOdds publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Events API, Leagues API, Markets API, and 5 more. Tagged areas include Sports Betting, Odds, Sports Data, Fantasy Sports, and Gambling.
 
 
   The SportsGameOdds catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SportsGameOdds'' developer surface includes authentication, developer portal, documentation, pricing, GitHub presence, engineering blog, and 14 more developer resources.'
+  SportsGameOdds'' developer surface includes getting-started guide, authentication, developer portal, documentation, pricing, GitHub presence, engineering blog, and 29 more developer resources.'
 plans:
 - name: SportsGameOdds Plans Pricing
   plan_count: 4
@@ -262,7 +358,7 @@ plans:
 - name: SportsGameOdds Price Estimates
   plan_count: 0
   slug: sportsgameodds-price-estimates
-random_paper: 11
+random_paper: 7
 rate_limits:
 - limit_count: 5
   name: SportsGameOdds Rate Limits
@@ -292,51 +388,53 @@ rules:
     warn: 4
   slug: sportsgameodds-rules
 score:
-  band: developing
-  composite: 47.6
+  band: strong
+  composite: 54.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 18.6
       weight: 0.15
-    base: 48.27
+    base: 54.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.62
+    uncapped: 54.73
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 67.5
+    artifact_dirs: 36
+    catalog_earned: 77.4
     catalog_earned_first_party: 12.0
-    catalog_gap: 47.5
+    catalog_gap: 37.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.1
   facets:
-    access_clarity: 40.4
-    contract_governance: 13.6
-    contract_quality: 62.6
-    developer_ergonomics: 70.2
+    access_clarity: 57.4
+    contract_governance: 31.8
+    contract_quality: 62.5
+    developer_ergonomics: 72.1
     discoverability: 73.2
     operational_transparency: 11.9
   previous_composite: 47.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 8
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

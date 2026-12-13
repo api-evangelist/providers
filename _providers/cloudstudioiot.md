@@ -13,12 +13,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -28,11 +30,12 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.7
-  scored_at: '2026-11-28'
+  score: 41.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -87,12 +90,40 @@ apis:
   description: 'Events the platform sends to your own URL: a step of an action ("Call a webhook") and the alarms of an alert when they open, close or are acknowledged. Webhooks are off by default and are switched on '
   name: Cloud Studio IoT Webhooks API
   slug: cloudstudioiot-webhooks-api
-artifact_total: 23
+artifact_total: 25
 asyncapis:
 - description: ''
   name: Cloudstudioiot Webhooks
   slug: cloudstudioiot-webhooks
 common:
+- group: build
+  href: https://artifacts.apis.io/cloudstudioiot/mcp/cloudstudioiot-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/cloudstudioiot-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/cloudstudioiot/mcp/cloudstudioiot-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/cloudstudioiot-mcp.yml
+- group: agent
+  title: ''
+  type: MCPServerCard
+  url: https://cloudstudioiot.com/.well-known/mcp/server-card.json
+- group: start
+  title: ''
+  type: MCPRegistry
+  url: https://registry.modelcontextprotocol.io/v0/servers?search=io.github.CloudStudioIoT/gear-mcp
+- group: build
+  href: https://artifacts.apis.io/cloudstudioiot/packages/cloudstudioiot-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/cloudstudioiot-packages.yml
+- group: build
+  href: https://artifacts.apis.io/cloudstudioiot/packages/cloudstudioiot-packages.yml
+  title: ''
+  type: Packages
+  url: packages/cloudstudioiot-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/cloudstudioiot/finops/cloudstudioiot-finops.yml
   title: ''
@@ -259,6 +290,14 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/cloudstudioiot-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cloudstudioiot/gear-api-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://cloudstudioiot.com/.well-known/agent-skills/index.json
 created: '2026-10-05'
 description: Cloud Studio IoT provides an Industrial AI IoT platform delivering end‑to‑end solutions for verticals such as smart cities, energy management, agriculture and manufacturing. Their cloud‑based services include data extraction APIs, AI‑driven analytics, device connectivity (LoRaWAN, MQTT, NB‑IoT) and a low‑code scripting environment. The company emphasizes real‑time telemetry, AI‑powered insights and a comprehensive suite of tools for developers to integrate, monitor and manage IoT deployments.
 finops:
@@ -295,7 +334,11 @@ jsonld:
   property_count: 49
   slug: cloudstudioiot-context
 layout: provider
-modified: '2026-10-05'
+mcp_servers:
+- description: MCP server requiring an API key; 8 tools listed.
+  name: Cloud Studio Gear MCP server
+  slug: cloud-studio-gear-mcp-server
+modified: '2026-12-05'
 name: Cloud Studio IoT
 nav: Providers
 network: true
@@ -305,7 +348,7 @@ overview: 'Cloud Studio IoT publishes 2 API contracts, indexed on the [APIs.io](
   The Cloud Studio IoT catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Cloud Studio IoT''s developer surface includes changelog, authentication, documentation, getting-started guide, support, engineering blog, pricing, and 29 more developer resources.'
+  Cloud Studio IoT''s developer surface includes changelog, authentication, documentation, getting-started guide, support, engineering blog, pricing, and 37 more developer resources.'
 plans:
 - name: Cloud Studio IoT Plans Pricing
   plan_count: 2
@@ -313,23 +356,23 @@ plans:
 - name: Cloud Studio IoT Price Estimates
   plan_count: 0
   slug: cloudstudioiot-price-estimates
-random_paper: 23
+random_paper: 19
 rules:
 - authorship: generated
-  effective_rule_count: 110
+  effective_rule_count: 107
   extends:
   - spectral:oas
   name: Cloud Studio IoT API Rules
-  rule_count: 69
+  rule_count: 66
   severity_counts:
-    error: 63
+    error: 61
     hint: 0
     info: 2
-    warn: 4
+    warn: 3
   slug: cloudstudioiot-rules
 score:
   band: strong
-  composite: 61.4
+  composite: 63.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -344,9 +387,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.16
+    base: 61.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.42
+    uncapped: 63.08
   coverage:
     artifact_dirs: 35
     catalog_earned: 73.8
@@ -354,34 +397,34 @@ score:
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.3
+  delta: -1.0
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 69.3
-    developer_ergonomics: 51.7
-    discoverability: 91.1
+    contract_quality: 73.8
+    developer_ergonomics: 55.8
+    discoverability: 88.3
     operational_transparency: 54.8
-  previous_composite: 56.1
+  previous_composite: 64.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 85.7
       total: 7
-    mcp: derived
-    skills: unknown
+    mcp: first-party
+    skills: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: rising
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -399,6 +442,10 @@ security:
   name: Cloud Studio IoT Vulnerability Disclosure
   slug: cloudstudioiot-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: gear-api
+  slug: cloudstudioiot-gear-api
 slug: cloudstudioiot
 tags:
 - Company

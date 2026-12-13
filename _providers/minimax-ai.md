@@ -12,13 +12,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-28'
+  score: 28.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -236,6 +238,38 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/MiniMax-AI/minimax-desgin-plugin/blob/bef9de2101e9d873619c83553b8f03ebb0c10663/comfyui-plugin/backend/.spectral.yaml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/minimax-ai/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/minimax-ai/mcode-stack
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/minimax-ai/MiniMax-H3-Image
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/minimax-ai/Mini-Agent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/minimax-ai/minimax-code
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/minimax-ai/MiniMax-Code-MiniApps
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/minimax-ai/MiniMax-Code-Plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/minimax-ai/cli
 created: '2026-05-08'
 description: 'MiniMax is a Chinese foundation model company offering full-stack multimodal APIs: text generation (M2.7, M2.5, M2.1, M2, M1, Text-01), speech synthesis (Speech 2.8/2.6/2.5), voice cloning, voice design, image generation (Image-01), video generation (Hailuo 2.3), and music generation (Music-2.6).'
 finops:
@@ -258,12 +292,12 @@ overview: 'MiniMax publishes 1 API contract, indexed on the [APIs.io](https://ap
   The MiniMax catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  MiniMax''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
+  MiniMax''s developer surface includes authentication, documentation, engineering blog, and 17 more developer resources.'
 plans:
 - name: MiniMax Plans Pricing
   plan_count: 4
   slug: minimax-ai-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 8
   name: MiniMax Rate Limits
@@ -276,14 +310,14 @@ rules:
   name: MiniMax — minimax desgin plugin rules
   rule_count: 6
   severity_counts:
-    error: 0
+    error: 4
     hint: 2
     info: 0
-    warn: 4
+    warn: 6
   slug: minimax-ai-minimax-desgin-plugin-spectral-rules
 score:
   band: thin
-  composite: 35.2
+  composite: 35.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -298,9 +332,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.8
+    base: 38.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.24
+    uncapped: 35.92
   coverage:
     artifact_dirs: 16
     catalog_earned: 58.0
@@ -308,12 +342,12 @@ score:
     catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
     access_clarity: 25.5
     contract_governance: 45.5
     contract_quality: 57.3
-    developer_ergonomics: 23.8
+    developer_ergonomics: 27.2
     discoverability: 66.1
     operational_transparency: 11.9
   jurisdiction:
@@ -335,8 +369,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 5.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

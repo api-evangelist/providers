@@ -12,36 +12,39 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: na
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
-    rate_limit_signal: false
+    rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.6
-  scored_at: '2026-11-28'
+  score: 55.3
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Himalayas Remote Jobs API
@@ -49,11 +52,21 @@ apis:
   slug: remote-jobs-api
 - baseURL: https://himalayas.app
   baseurl_source: declared
-  description: Himalayas (https://himalayas.app) is the leading remote job board. This is its free, public REST API — free API keys available, with anonymous access during migration. Himalayas exposes three JSON end
-  name: Himalayas Remote Jobs API API
-  slug: himalayas-remote-jobs-api-api
-artifact_total: 9
+  description: Lets AI agents report anything that blocked or complicated their task.
+  name: Himalayas Agent Feedback API
+  slug: himalayas-app-agent-feedback-api
+- baseURL: https://himalayas.app
+  baseurl_source: declared
+  description: Remote job listings from Himalayas. Use the browse endpoint to page through the full feed, or the search endpoint to filter by keyword, country, seniority, employment type, company slug, timezone, and
+  name: Himalayas Jobs API
+  slug: himalayas-app-jobs-api
+artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/himalayas-app/capabilities/himalayas-app-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/himalayas-app-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/himalayas-app/rules/himalayas-app-rules.yml
   title: ''
@@ -164,6 +177,18 @@ common:
   title: ''
   type: APIReference
   url: https://himalayas.app/api
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/himalayas-app/himalayas-mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/himalayas-app/himalayas-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://himalayas.app/.well-known/agent-skills/index.json
 created: '2026-11-11'
 description: Himalayas is the leading remote job board offering AI-powered tools for job seekers. It provides a platform to find remote jobs, research companies, and generate tailored resumes, cover letters, and mock interviews instantly. The service aims to simplify remote work discovery and support career growth with free AI tools and a comprehensive job marketplace.
 image: https://cdn-images.himalayas.app/og_images/default-open-graph-image.jpg
@@ -188,18 +213,18 @@ modified: '2026-11-11'
 name: Himalayas
 nav: Providers
 network: true
-overview: 'Himalayas publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Remote Jobs API API, and 1 more. Tagged areas include Remote Jobs, AI Tools, Job Search, Careers, and Technology.
+overview: 'Himalayas publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Agent Feedback API, Jobs API, and 1 more. Tagged areas include Remote Jobs, AI Tools, Job Search, Careers, and Technology.
 
 
   The Himalayas catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Himalayas'' developer surface includes getting-started guide, changelog, pricing, documentation, API reference, and 19 more developer resources.'
+  Himalayas'' developer surface includes getting-started guide, changelog, pricing, documentation, API reference, and 23 more developer resources.'
 plans:
 - name: Himalayas Plans Pricing
   plan_count: 2
   slug: himalayas-app-plans-pricing
-random_paper: 19
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 111
@@ -215,7 +240,7 @@ rules:
   slug: himalayas-app-rules
 score:
   band: developing
-  composite: 46.4
+  composite: 50.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -230,22 +255,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.55
+    base: 50.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.36
+    uncapped: 50.09
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 67.8
     catalog_earned_first_party: 8.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.7
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 62.7
-    developer_ergonomics: 38.1
+    contract_quality: 73.3
+    developer_ergonomics: 43.5
     discoverability: 75.0
     operational_transparency: 19.0
   previous_composite: 46.4
@@ -263,12 +288,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/himalayas-app/himalayas-app-2026-12-08T214705.png
 security:
 - kind: domain-security
   name: Himalayas Domain Security

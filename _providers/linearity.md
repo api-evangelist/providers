@@ -14,10 +14,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
+  score: 3.2
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -147,6 +149,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/linearity-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.linearity.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://linearity.io/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: Linearity GmbH is a Berlin-based design-technology company building AI-assisted design and animation software for individuals, marketing teams, and enterprises. Its two flagship products are Linearity Curve, a professional vector design and graphic art tool formerly released as Vectornator, and Linearity Move, an animation tool that turns static designs into motion graphics with Auto-Animate and keyframe control. The platform adds an AI Design Generator that produces entire marketing campaigns, social posts, ads, and templates from a text prompt as fully editable vector files rather than flat images, along with an AI Vector Generator, Auto-Resize for adapting assets across channels, brand-kit management, and collaborative team workspaces with role-based permissions. Products ship on macOS and iOS with a web workspace. Linearity publishes no public HTTP API, developer portal, or SDKs as of July 2026; it does publish an llms.txt, dated release notes, a help center, and a public
   status page.
@@ -159,26 +169,26 @@ network: true
 overview: 'Linearity is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Design Tech, Graphic Design, Vector Graphics, and Animation.
 
 
-  Linearity''s developer surface includes engineering blog, pricing, signup flow, support, documentation, getting-started guide, changelog, and 16 more developer resources.'
+  Linearity''s developer surface includes engineering blog, pricing, signup flow, support, documentation, getting-started guide, changelog, and 18 more developer resources.'
 plans:
 - name: Linearity Plans Pricing
   plan_count: 8
   slug: linearity-plans-pricing
-random_paper: 15
+random_paper: 25
 score:
-  band: emerging
-  composite: 18.1
+  band: thin
+  composite: 28.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.17
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 7.3
       weight: 0.15
-    base: 20.41
+    base: 29.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.14
+    uncapped: 28.08
   coverage:
     artifact_dirs: 16
     catalog_earned: 39.0
@@ -186,14 +196,14 @@ score:
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.0
   facets:
-    access_clarity: 40.4
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 26.2
+    developer_ergonomics: 24.9
     discoverability: 55.4
-    operational_transparency: 11.9
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -209,10 +219,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 7.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

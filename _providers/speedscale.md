@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: true
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.8
-  scored_at: '2026-11-28'
+  score: 7.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Speedscale captures production API traffic and replays it in lower environments for load testing, regression testing, and chaos testing. It provides traffic capture, replay, mocking of backend depende
@@ -133,6 +135,14 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.speedscale.com/llms.txt
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/speedscale/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/speedscale/speedy-template
 created: '2026-03-26'
 description: Speedscale is an API traffic replay and performance testing platform that captures production API traffic and replays it in test environments for load testing, regression testing, and validation of AI-generated code. It enables teams to simulate realistic traffic patterns without building test scripts from scratch, with native Kubernetes support, service virtualization for backend mocking, PII-safe replay, and MCP integration for AI coding agents (Claude Code, Cursor, Copilot).
 examples:
@@ -172,12 +182,12 @@ overview: 'Speedscale is listed with 1 API on the [APIs.io](https://apis.io/) ne
   The Speedscale catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Speedscale''s developer surface includes documentation, engineering blog, pricing, signup flow, support, GitHub presence, YouTube channel, and 13 more developer resources.'
+  Speedscale''s developer surface includes documentation, engineering blog, pricing, signup flow, support, GitHub presence, YouTube channel, and 15 more developer resources.'
 plans:
 - name: Speedscale Plans Pricing
   plan_count: 3
   slug: speedscale-plans-pricing
-random_paper: 9
+random_paper: 13
 rate_limits:
 - limit_count: 5
   name: Speedscale Rate Limits
@@ -208,7 +218,7 @@ rules:
   slug: speedscale-rules
 score:
   band: thin
-  composite: 31.3
+  composite: 32.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -217,22 +227,22 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    base: 32.83
+    base: 34.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.3
+    uncapped: 32.86
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 68.4
     catalog_earned_first_party: 0.0
     catalog_gap: 46.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.6
   facets:
     access_clarity: 25.5
     contract_governance: 27.3
     contract_quality: 33.8
-    developer_ergonomics: 35.7
+    developer_ergonomics: 43.5
     discoverability: 73.2
     operational_transparency: 11.9
   previous_composite: 31.3
@@ -243,8 +253,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

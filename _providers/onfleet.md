@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.4
-  scored_at: '2026-11-28'
+  score: 48.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 1
@@ -312,11 +314,14 @@ arazzos:
 - description: Look up a recipient by phone, create one if missing, then create a task for them.
   name: Onfleet Upsert Recipient and Create Task
   slug: onfleet-upsert-recipient-and-create-task-workflow
-artifact_total: 88
+artifact_total: 99
 asyncapis:
 - description: Real-time event stream delivered as HTTPS POST callbacks from Onfleet to a URL you register via the Webhooks API. Each webhook is bound to a single triggerId; payloads share a common envelope with `ti
   name: Onfleet Webhooks
   slug: onfleet-webhooks-asyncapi
+- description: ''
+  name: Onfleet Webhooks
+  slug: onfleet-webhooks
 collections:
 - collection_type: postman
   name: Onfleet Destinations API
@@ -370,6 +375,111 @@ collections:
   name: Onfleet Destinations Workers API
   slug: open-onfleet-workers-api
 common:
+- group: design
+  href: https://artifacts.apis.io/onfleet/rules/onfleet-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/onfleet-rules.yml
+- group: design
+  href: https://artifacts.apis.io/onfleet/rules/onfleet-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/onfleet-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/onfleet/rules/onfleet-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/onfleet-asyncapi-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/onfleet/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/onfleet/asyncapi/onfleet-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/onfleet-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/onfleet/asyncapi/onfleet-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/onfleet-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/onfleet/data-model/onfleet-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/onfleet-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/onfleet/changelog/onfleet-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/onfleet-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://onfleet.com/security
+- group: design
+  href: https://artifacts.apis.io/onfleet/conformance/onfleet-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/onfleet-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/onfleet/overlays/onfleet-destinations-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/onfleet-destinations-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/onfleet/llms/onfleet-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/onfleet-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/onfleet/mcp/onfleet-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/onfleet-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/onfleet/well-known/onfleet-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/onfleet-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/onfleet/hosts/onfleet-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/onfleet-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/onfleet/integrations/onfleet-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/onfleet-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/onfleet/vendors/onfleet-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/onfleet-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/onfleet/packages/onfleet-packages.yml
+  title: ''
+  type: Packages
+  url: packages/onfleet-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://onfleet.com/security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://onfleet.com/press
+- group: start
+  title: ''
+  type: Login
+  url: https://onfleet.com/login
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.onfleet.com/reference
 - group: company
   title: ''
   type: Website
@@ -682,9 +792,27 @@ integrations:
 - Zendrive
 - Onfleet Connect (150+ courier partners)
 json_schemas:
+- name: Administrator
+  property_count: 11
+  slug: onfleet-administrator
 - name: OnfleetDestination
   property_count: 5
   slug: onfleet-destination
+- name: OptimizationRequest
+  property_count: 8
+  slug: onfleet-optimization-request
+- name: OrderCreate
+  property_count: 6
+  slug: onfleet-order-create
+- name: Order
+  property_count: 11
+  slug: onfleet-order
+- name: OrderUpdate
+  property_count: 4
+  slug: onfleet-order-update
+- name: Organization
+  property_count: 9
+  slug: onfleet-organization
 - name: OnfleetRecipient
   property_count: 7
   slug: onfleet-recipient
@@ -694,6 +822,15 @@ json_schemas:
 - name: OnfleetTask
   property_count: 19
   slug: onfleet-task
+- name: Team
+  property_count: 7
+  slug: onfleet-team
+- name: WebhookCreate
+  property_count: 4
+  slug: onfleet-webhook-create
+- name: Webhook
+  property_count: 7
+  slug: onfleet-webhook
 - name: OnfleetWorker
   property_count: 13
   slug: onfleet-worker
@@ -718,10 +855,10 @@ network: true
 overview: 'Onfleet is listed with 9 APIs on the [APIs.io](https://apis.io/) network, including Tasks API, Workers API, Route Plans API, and 6 more. Tagged areas include Last Mile Delivery, Logistics, Fleet Management, Dispatch, and Route Optimization.
 
 
-  The Onfleet catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Onfleet catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Onfleet''s developer surface includes authentication, developer portal, documentation, getting-started guide, changelog, engineering blog, signup flow, and 51 more developer resources.'
+  Onfleet''s developer surface includes changelog, API reference, authentication, developer portal, documentation, getting-started guide, engineering blog, and 73 more developer resources.'
 plans:
 - name: Onfleet Plans Pricing
   plan_count: 4
@@ -772,14 +909,14 @@ rules:
   slug: onfleet-rules
 score:
   band: exemplar
-  composite: 67.6
+  composite: 74.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.1
+      contribution: 2.64
       facet: regulatory
       mean: 15.1
-      score: 29.1
+      score: 32.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -787,24 +924,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 66.25
+    base: 72.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.65
+    uncapped: 74.82
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 80.4
+    artifact_dirs: 46
+    catalog_earned: 84.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 34.6
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.2
   facets:
-    access_clarity: 85.1
-    contract_governance: 27.3
-    contract_quality: 75.2
-    developer_ergonomics: 67.9
-    discoverability: 80.0
-    operational_transparency: 42.9
+    access_clarity: 100.0
+    contract_governance: 31.8
+    contract_quality: 77.6
+    developer_ergonomics: 75.0
+    discoverability: 81.7
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -813,21 +950,23 @@ score:
   previous_composite: 67.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 9
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 32.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -849,6 +988,10 @@ security:
   name: Onfleet Trust Center
   slug: onfleet-trust-center
   summary_line: ISO 27001, GDPR, FIPS 140
+skill_count: 1
+skills:
+- name: onfleet-order-create-and-retrieve
+  slug: onfleet-order-create-and-retrieve
 slug: onfleet
 tags:
 - Last Mile Delivery

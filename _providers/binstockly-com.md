@@ -26,7 +26,7 @@ apis:
 - description: Binstockly API provides endpoints for accessing free inventory sheets and Pro features.
   name: Binstockly API
   slug: binstockly-api
-artifact_total: 11
+artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/binstockly-com/overlays/binstockly-com-openapi-overlay.yaml
@@ -203,7 +203,7 @@ plans:
 - name: binstockly-com Plans Pricing
   plan_count: 2
   slug: binstockly-com-plans-pricing
-random_paper: 24
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: binstockly-com Rate Limits
@@ -221,11 +221,6 @@ rules:
     info: 1
     warn: 1
   slug: binstockly-com-rules
-scopes:
-- name: binstockly-com Scopes
-  scope_count: 0
-  slug: binstockly-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 screenshot: https://apis.io/screenshots/binstockly-com/binstockly-com-2026-11-03T121731.png
 security:
 - kind: authentication

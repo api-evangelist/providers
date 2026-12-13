@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: false
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-28'
+  score: 21.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -77,7 +79,7 @@ apis:
   description: Transaction submission
   name: Aleo Transactions API
   slug: aleo-transactions-api
-artifact_total: 17
+artifact_total: 20
 collections:
 - collection_type: open
   name: Aleo Node REST Blocks API
@@ -95,6 +97,36 @@ collections:
   name: Aleo Node REST Blocks Transactions API
   slug: open-aleo-transactions-api
 common:
+- group: design
+  href: https://artifacts.apis.io/aleo/rules/aleo-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aleo-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aleo/json-ld/aleo-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aleo-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aleo/vocabulary/aleo-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/aleo-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/aleo/hosts/aleo-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/aleo-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/aleo/integrations/aleo-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/aleo-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/aleo/vendors/aleo-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/aleo-vendors.yml
 - group: other
   href: https://artifacts.apis.io/aleo/capabilities/aleo-capability-edges.yml
   title: ''
@@ -104,6 +136,10 @@ common:
   title: ''
   type: Website
   url: https://aleo.org
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://aleo.org/pricing
 - group: auth
   href: https://artifacts.apis.io/aleo/security/aleo-domain-security.yml
   title: ''
@@ -218,11 +254,6 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/aleo-lifecycle.yml
-- group: auth
-  href: https://artifacts.apis.io/aleo/authentication/aleo-authentication.yml
-  title: ''
-  type: Authentication
-  url: authentication/aleo-authentication.yml
 - group: design
   href: https://artifacts.apis.io/aleo/conventions/aleo-conventions.yml
   title: ''
@@ -246,6 +277,18 @@ common:
 created: '2026-07-17'
 description: Aleo is a privacy-first, zero-knowledge Layer-1 blockchain for building fully private applications. Developers write smart contracts in Leo — a purpose-built language for zero-knowledge applications — compile them with snarkVM, and run them on the decentralized snarkOS network, keeping inputs, outputs, and program state private using zk-SNARK proofs while still being publicly verifiable. The ecosystem, developed by Provable (ProvableHQ), includes the Leo language and CLI, the snarkVM zkVM and snarkOS operating system, JavaScript/TypeScript and Python SDKs, a WASM runtime for in-browser proving, the Aleo Explorer, and a public node REST API for reading on-chain state and broadcasting transactions across mainnet and testnet. Aleo is a portfolio company of a16z.
 image: https://aleo.org/social.webp
+json_schemas:
+- name: Block
+  property_count: 4
+  slug: aleo-block
+- name: Transaction
+  property_count: 4
+  slug: aleo-transaction
+jsonld:
+- class_count: 2
+  name: Aleo Context
+  property_count: 8
+  slug: aleo-context
 layout: provider
 modified: '2026-09-16'
 name: Aleo
@@ -254,11 +297,11 @@ network: true
 overview: 'Aleo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Blocks API, Chain API, Network API, and 2 more. Tagged areas include Company, Blockchain, Zero Knowledge, Cryptography, and Privacy.
 
 
-  The Aleo catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Aleo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Aleo''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, sandbox, CLI, and 25 more developer resources.'
-random_paper: 1
+  Aleo''s developer surface includes pricing, documentation, API reference, getting-started guide, engineering blog, support, sandbox, and 31 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -274,14 +317,14 @@ rules:
   slug: aleo-rules
 score:
   band: developing
-  composite: 44.0
+  composite: 45.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: -0.94
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 8.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -289,22 +332,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 44.8
+    base: 47.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.03
+    uncapped: 45.66
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 41.5
+    artifact_dirs: 38
+    catalog_earned: 56.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.7
   facets:
-    access_clarity: 12.8
-    contract_governance: 18.2
-    contract_quality: 49.3
-    developer_ergonomics: 80.4
+    access_clarity: 21.3
+    contract_governance: 22.0
+    contract_quality: 59.7
+    developer_ergonomics: 69.2
     discoverability: 73.2
     operational_transparency: 33.3
   previous_composite: 44.0
@@ -323,9 +366,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 8.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -339,14 +382,14 @@ security:
 - kind: domain-security
   name: Aleo Domain Security
   slug: aleo-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3
 skills:
-- name: Broadcast a signed Aleo transaction
+- name: broadcast-a-signed-aleo-transaction
   slug: aleo-broadcast-transaction
-- name: Read Aleo chain state
+- name: read-aleo-chain-state
   slug: aleo-read-chain-state
-- name: Read Aleo program and mapping state
+- name: read-aleo-program-and-mapping-state
   slug: aleo-read-program-state
 slug: aleo
 tags:

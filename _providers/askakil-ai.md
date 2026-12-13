@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 24.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -143,7 +145,7 @@ overview: 'Akil is profiled on the [APIs.io](https://apis.io/) network. Tagged a
 
 
   Akil''s developer surface includes documentation and 15 more developer resources.'
-random_paper: 21
+random_paper: 3
 score:
   band: emerging
   composite: 14.0
@@ -155,11 +157,11 @@ score:
       mean: 13.3
       score: 12.7
       weight: 0.15
-    base: 14.11
+    base: 14.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.02
+    uncapped: 13.98
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -170,7 +172,7 @@ score:
     access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 58.3
     operational_transparency: 0.0
   needs_work:
@@ -188,13 +190,14 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/askakil-ai/askakil-ai-2026-12-08T192940.png
 security:
 - kind: domain-security
   name: Akil Domain Security

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API for Pantry Aide meal planning and grocery shopping services.
@@ -114,7 +116,7 @@ plans:
 - name: Pantry Aide Plans Pricing
   plan_count: 2
   slug: pantryaide-com-plans-pricing
-random_paper: 7
+random_paper: 9
 score:
   band: emerging
   composite: 14.2
@@ -126,9 +128,9 @@ score:
       mean: 15.1
       score: 9.1
       weight: 0.15
-    base: 15.13
+    base: 15.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.23
+    uncapped: 14.19
   coverage:
     artifact_dirs: 10
     catalog_earned: 40.0
@@ -141,7 +143,7 @@ score:
     access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 64.3
     operational_transparency: 0.0
   needs_work:
@@ -159,8 +161,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 9.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

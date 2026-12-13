@@ -32,6 +32,11 @@ apis:
   slug: cmmsly-com-mcp-api
 artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/cmmsly-com/capabilities/cmmsly-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cmmsly-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cmmsly-com/agentic-access/cmmsly-com-agentic-access.yml
   title: ''
@@ -177,8 +182,8 @@ overview: 'cmmsly-com publishes 1 API contract, indexed on the [APIs.io](https:/
   The cmmsly-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  cmmsly-com''s developer surface includes authentication, API reference, pricing, support, getting-started guide, and 22 more developer resources.'
-random_paper: 11
+  cmmsly-com''s developer surface includes authentication, API reference, pricing, support, getting-started guide, and 23 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 53

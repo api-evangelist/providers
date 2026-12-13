@@ -5,7 +5,8 @@ access_model:
   onboarding: unknown
   pricing: unknown
   public: false
-  source: []
+  source:
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -16,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -30,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,10 +42,30 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
-artifact_total: 0
+artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/myheritage/hosts/myheritage-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/myheritage-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/myheritage/integrations/myheritage-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/myheritage-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/myheritage/vendors/myheritage-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/myheritage-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/myheritage/security/myheritage-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/myheritage-domain-security.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -79,6 +102,14 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/myheritage
+coverage:
+  checked: '2026-12-10'
+  detail: API spec endpoints on api.myheritage.com return 403 bot protection, indicating access requires authentication.
+  evidence:
+  - status: 403
+    url: https://api.myheritage.com/openapi.json
+  reason: auth-required
+  state: gated
 created: '2026-07-17'
 description: 'MyHeritage is an online genealogy and consumer DNA platform that lets families build and explore their family trees, take at-home DNA tests for ancestry and genetic ethnicity, and search more than 40 billion historical records for genealogy research. Founded in 2003 and headquartered in Israel, the company also offers photo tools such as colorization, enhancement and the AI-based Deep Nostalgia animation feature, alongside DNA matching that connects relatives worldwide. MyHeritage previously operated a public FamilyGraph developer API, but that program has been retired: the developers.myheritage.com and developer.myheritage.com hosts now 301-redirect to the company homepage and familygraph.com no longer resolves to documentation, so there is no current public API surface to catalog. This profile therefore captures the company identity and its published web properties.'
 image: https://cf.mhcache.com/FP/Assets/Images/Social/mh_logo_350x350.png
@@ -90,8 +121,8 @@ network: true
 overview: 'MyHeritage is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Genealogy, DNA, and Family Tree.
 
 
-  MyHeritage''s developer surface includes engineering blog, support, pricing, signup flow, and 5 more developer resources.'
-random_paper: 5
+  MyHeritage''s developer surface includes engineering blog, support, pricing, signup flow, and 9 more developer resources.'
+random_paper: 7
 score:
   band: emerging
   composite: 13.0
@@ -103,11 +134,11 @@ score:
       mean: 15.1
       score: 7.8
       weight: 0.15
-    base: 14.1
+    base: 14.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.01
+    uncapped: 12.99
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -118,7 +149,7 @@ score:
     access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 48.2
     operational_transparency: 4.8
   jurisdiction:
@@ -126,12 +157,6 @@ score:
     countries:
     - israel
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: never_enriched
   previous_composite: 13.0
   provenance: null
   regulatory:
@@ -140,14 +165,19 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/myheritage/myheritage-2026-08-07T184527.png
+security:
+- kind: domain-security
+  name: MyHeritage Domain Security
+  slug: myheritage-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: myheritage
 tags:
 - Company

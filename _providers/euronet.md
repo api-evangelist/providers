@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-28'
+  score: 35.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -180,7 +182,7 @@ apis:
   description: The Transaction API from Euronet Worldwide — 2 operation(s) for transaction.
   name: Euronet Worldwide Transaction API
   slug: euronet-transaction-api
-artifact_total: 38
+artifact_total: 84
 collections:
 - collection_type: open
   name: XE Currency Data API
@@ -198,6 +200,45 @@ collections:
   name: XETA
   slug: open-xeta-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/euronet/changelog/euronet-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/euronet-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/euronet/rules/euronet-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/euronet-rules.yml
+- group: design
+  href: https://artifacts.apis.io/euronet/json-ld/euronet-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/euronet-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/euronet/vocabulary/euronet-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/euronet-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/euronet/well-known/euronet-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/euronet-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/euronet/hosts/euronet-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/euronet-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/euronet/vendors/euronet-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/euronet-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.xe.com/docs/payments-api/getting-started
 - group: other
   href: https://artifacts.apis.io/euronet/capabilities/euronet-capability-edges.yml
   title: ''
@@ -271,11 +312,6 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/euronet-mcp.yml
-- group: build
-  href: https://artifacts.apis.io/euronet/mcp/euronet-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/euronet-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/euronet/llms/euronet-llms.txt
   title: ''
@@ -296,10 +332,6 @@ common:
   title: ''
   type: AgentSkills
   url: skills/_index.yml
-- group: docs
-  title: ''
-  type: APIReference
-  url: https://app.swaggerhub.com/apis/XE.com
 - group: commercial
   title: ''
   type: Pricing
@@ -345,10 +377,159 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/euronet-privacy-policy.yml
+coverage:
+  checked: '2026-12-09'
+  detail: Provider's documentation pages are HTML/JS rendered with no machine‑readable OpenAPI, AsyncAPI, GraphQL or other contract available.
+  evidence:
+  - status: 200
+    url: https://www.xe.com/platform/payments-api/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-24'
 description: 'Euronet Worldwide (NASDAQ: EEFT) is a US-based (Leawood, Kansas) global payments and financial technology company operating across three segments: Payments Infrastructure (EFT/ATM networks, transaction processing, merchant acquiring, and the REN payments software from Euronet Software Solutions); epay (prepaid and digital-media distribution across 60+ countries); and Money Transfer, home to its Ria, Xe, and Dandelion brands. The company processes roughly 20 billion transactions a year across 200 countries and territories. Its most API-native surface sits in the Money Transfer segment: the Xe brand publishes several developer APIs on SwaggerHub (Currency Data, Payments, Mass Payments, Tradable Rates, and XETA), and Dandelion operates a real-time, ISO 20022-compliant cross-border payments developer portal. As a US company in a market with no single payments mandate, Euronet exposes a fragmented but genuine set of self-serve (Xe Currency Data free trial) and partner-onboarded
   (Payments, Dandelion) developer surfaces rather than one unified platform API.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: AccountInfoResponse
+  property_count: 8
+  slug: euronet-account-info-response
+- name: AlternativeSourceExchangeRateResponse
+  property_count: 7
+  slug: euronet-alternative-source-exchange-rate-response
+- name: BidAskResponse
+  property_count: 3
+  slug: euronet-bid-ask-response
+- name: BudgetCategoryList
+  property_count: 0
+  slug: euronet-budget-category-list
+- name: Budget Category
+  property_count: 7
+  slug: euronet-budget-category
+- name: CentralBankExchangeRateResponse
+  property_count: 8
+  slug: euronet-central-bank-exchange-rate-response
+- name: ConvertFromResponse
+  property_count: 6
+  slug: euronet-convert-from-response
+- name: ConvertToResponse
+  property_count: 6
+  slug: euronet-convert-to-response
+- name: CurrencyInfoResponse
+  property_count: 3
+  slug: euronet-currency-info-response
+- name: DeleteTransactionResponse
+  property_count: 2
+  slug: euronet-delete-transaction-response
+- name: DetailedPaymentItem
+  property_count: 16
+  slug: euronet-detailed-payment-item
+- name: EnterpriseAccount
+  property_count: 3
+  slug: euronet-enterprise-account
+- name: Expense Invitation
+  property_count: 10
+  slug: euronet-expense-invitation
+- name: ExpenseList
+  property_count: 0
+  slug: euronet-expense-list
+- name: Expense
+  property_count: 23
+  slug: euronet-expense
+- name: FriendList
+  property_count: 0
+  slug: euronet-friend-list
+- name: Friend
+  property_count: 9
+  slug: euronet-friend
+- name: GetTransactionResponse
+  property_count: 3
+  slug: euronet-get-transaction-response
+- name: HistoricRatePeriodResponse
+  property_count: 5
+  slug: euronet-historic-rate-period-response
+- name: HistoricRateResponse
+  property_count: 6
+  slug: euronet-historic-rate-response
+- name: InvoiceResponse
+  property_count: 3
+  slug: euronet-invoice-response
+- name: MonthlyAverageResponse
+  property_count: 6
+  slug: euronet-monthly-average-response
+- name: PaymentItemPagedData
+  property_count: 2
+  slug: euronet-payment-item-paged-data
+- name: PaymentListResponse
+  property_count: 5
+  slug: euronet-payment-list-response
+- name: PaymentList
+  property_count: 2
+  slug: euronet-payment-list
+- name: PermissionResponse
+  property_count: 3
+  slug: euronet-permission-response
+- name: PurposeOfPaymentListResponse
+  property_count: 5
+  slug: euronet-purpose-of-payment-list-response
+- name: QuoteApprove
+  property_count: 4
+  slug: euronet-quote-approve
+- name: QuoteResponse
+  property_count: 3
+  slug: euronet-quote-response
+- name: RecipientFieldDefinitionsResponse
+  property_count: 5
+  slug: euronet-recipient-field-definitions-response
+- name: RecipientListResponse
+  property_count: 5
+  slug: euronet-recipient-list-response
+- name: RecipientRequest
+  property_count: 3
+  slug: euronet-recipient-request
+- name: RecipientResponse
+  property_count: 5
+  slug: euronet-recipient-response
+- name: StatsResponse
+  property_count: 4
+  slug: euronet-stats-response
+- name: StringArrayResponse
+  property_count: 5
+  slug: euronet-string-array-response
+- name: TradableRatesResponse
+  property_count: 6
+  slug: euronet-tradable-rates-response
+- name: TradeableCurrencyListResponse
+  property_count: 5
+  slug: euronet-tradeable-currency-list-response
+- name: TransactionListItemPagedData
+  property_count: 2
+  slug: euronet-transaction-list-item-paged-data
+- name: TripList
+  property_count: 0
+  slug: euronet-trip-list
+- name: Trip
+  property_count: 14
+  slug: euronet-trip
+- name: UpdatePaymentRequest
+  property_count: 2
+  slug: euronet-update-payment-request
+- name: UpdateQuoteRequest
+  property_count: 8
+  slug: euronet-update-quote-request
+- name: User
+  property_count: 13
+  slug: euronet-user
+- name: V2CurrencyInfoResponse
+  property_count: 3
+  slug: euronet-v2-currency-info-response
+- name: Xeta User
+  property_count: 17
+  slug: euronet-xeta-user
+jsonld:
+- class_count: 101
+  name: Euronet Context
+  property_count: 303
+  slug: euronet-context
 layout: provider
 modified: '2026-10-06'
 name: Euronet Worldwide
@@ -357,11 +538,11 @@ network: true
 overview: 'Euronet Worldwide publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Account API, Account Information API, Budget Category API, and 23 more. Tagged areas include Payments, United States, Payment Processing, Cross-Border, and Money Transfer.
 
 
-  The Euronet Worldwide catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Euronet Worldwide catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Euronet Worldwide''s developer surface includes authentication, API reference, pricing, engineering blog, documentation, signup flow, and 26 more developer resources.'
-random_paper: 16
+  Euronet Worldwide''s developer surface includes changelog, getting-started guide, authentication, pricing, engineering blog, documentation, signup flow, and 31 more developer resources.'
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Euronet Worldwide Rate Limits
@@ -374,21 +555,21 @@ rules:
   name: Euronet Worldwide API Rules
   rule_count: 47
   severity_counts:
-    error: 32
+    error: 33
     hint: 0
     info: 2
-    warn: 13
+    warn: 12
   slug: euronet-rules
 score:
   band: developing
-  composite: 40.0
+  composite: 50.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: 0.69
       facet: regulatory
       mean: 19.5
-      score: 17.0
+      score: 24.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -396,24 +577,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.12
+    base: 50.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.04
+    uncapped: 50.37
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 39.5
+    artifact_dirs: 37
+    catalog_earned: 60.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 75.5
+    catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.1
   facets:
     access_clarity: 40.4
-    contract_governance: 18.2
-    contract_quality: 51.5
-    developer_ergonomics: 45.8
+    contract_governance: 35.6
+    contract_quality: 67.1
+    developer_ergonomics: 52.9
     discoverability: 69.6
-    operational_transparency: 14.3
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -427,15 +608,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 40.0
+  previous_composite: 40.3
   provenance:
     agentic_access: derived
-    conformance: derived
+    conformance: first-party
     contracts:
-      callable: 41.9
+      callable: 28.0
       derived: 0
-      marker_coverage: 0.0
-      total: 31
+      marker_coverage: 24.0
+      total: 25
     mcp: derived
     skills: derived
   regulatory:
@@ -443,10 +624,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 24.1
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -462,9 +643,9 @@ security:
   summary_line: TLSv1.3 · DMARC
 skill_count: 2
 skills:
-- name: Send a cross-border payment with Xe Payments
+- name: send-a-cross-border-payment-with-xe-payments
   slug: euronet-cross-border-payment
-- name: Convert currency with Xe Currency Data
+- name: convert-currency-with-xe-currency-data
   slug: euronet-currency-convert
 slug: euronet
 tags:

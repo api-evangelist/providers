@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.4
-  scored_at: '2026-11-28'
+  score: 40.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -58,71 +60,240 @@ apis:
   baseurl_source: contract
   description: Loan application records.
   name: Kita Applications API
+  phrasing_intents:
+  - id: intakeApplication
+    intent: Create an application and upload documents in one call
+    question: How do I submit a new loan application along with its documents in a single request?
+  - id: createApplication
+    intent: Create application metadata without documents
+    question: Can I create an application record first and add documents later?
+  - id: listApplications
+    intent: List applications
+    question: Which applications have been submitted to my organization?
+  - id: getApplication
+    intent: Get an application
+    question: What are the details of a specific application?
+  - id: updateApplication
+    intent: Update an application
+    question: Can I change the loan amount or purpose on an application?
+  - id: deleteApplication
+    intent: Delete an application
+    question: Can I permanently delete an application and its documents?
+  phrasing_ops: 6
   slug: kita-applications-api
 - baseURL: https://portal.usekita.com
   baseurl_source: declared
   description: Process up to 100 documents from URLs in one request.
   name: Kita Batch API
+  phrasing_intents:
+  - id: createBatch
+    intent: Submit scanned documents for processing
+    question: How do I send scanned bank statements and IDs for extraction?
+  - id: getBatch
+    intent: Check a batch's status
+    question: Has my document batch finished processing?
+  - id: getBatchResults
+    intent: Get results for every document in a batch
+    question: Can I download the extracted data for every document in a batch?
+  phrasing_ops: 3
   slug: kita-batch-api
 - baseURL: https://underwriter.kita.ai/api/v1
   baseurl_source: contract
   description: Borrower message thread.
   name: Kita Conversation API
+  phrasing_intents:
+  - id: getConversation
+    intent: Read the borrower conversation thread
+    question: What did the borrower say in their conversation thread?
+  phrasing_ops: 1
   slug: kita-conversation-api
 - baseURL: https://underwriter.kita.ai/api/v1
   baseurl_source: contract
   description: Deterministic credit picture — spread, adjustments, policy decision.
   name: Kita Credit API
+  phrasing_intents:
+  - id: getCreditPicture
+    intent: Get the credit picture for an application
+    question: What spread and decision does the underwriter give for an application?
+  phrasing_ops: 1
   slug: kita-credit-api
 - baseURL: https://underwriter.kita.ai/api/v1
   baseurl_source: contract
   description: Borrower document upload and extraction.
   name: Kita Documents API
+  phrasing_intents:
+  - id: uploadDocuments
+    intent: Upload borrower documents
+    question: How do I upload pay stubs and bank statements for a borrower?
+  - id: listDocuments
+    intent: List documents on an application
+    question: Which documents have been uploaded for a loan application?
+  - id: getDocument
+    intent: Get a document and its extraction
+    question: What did the AI extract from a specific document?
+  - id: deleteDocument
+    intent: Delete a document from an application
+    question: How do I remove a duplicate file from an application?
+  phrasing_ops: 4
   slug: kita-documents-api
 - baseURL: https://underwriter.kita.ai/api/v1
   baseurl_source: contract
   description: PDF and XLSX exports.
   name: Kita Exports API
+  phrasing_intents:
+  - id: exportMemo
+    intent: Export the credit memo or financial spread
+    question: Can I download the credit memo as a PDF?
+  - id: exportExtractions
+    intent: Export raw field extractions
+    question: Can I download the raw field-extraction workbook?
+  phrasing_ops: 2
   slug: kita-exports-api
 - baseURL: https://portal.usekita.com
   baseurl_source: declared
   description: Group documents into containers.
   name: Kita Folders API
+  phrasing_intents:
+  - id: createFolder
+    intent: Create a capture folder
+    question: How do I create a folder to group documents?
+  - id: listFolders
+    intent: List capture folders
+    question: Which capture folders do I have?
+  - id: listFolderDocuments
+    intent: List documents in a folder
+    question: What documents are in a capture folder?
+  phrasing_ops: 3
   slug: kita-folders-api
 - baseURL: https://underwriter.kita.ai/api/v1
   baseurl_source: contract
   description: Cited credit memo synthesis and retrieval.
   name: Kita Memo API
+  phrasing_intents:
+  - id: synthesizeMemo
+    intent: Draft or redraft the credit memo
+    question: How do I generate a credit memo from a borrower's documents?
+  - id: getMemo
+    intent: Read the credit memo for an application
+    question: What does the credit memo say about a borrower's income and employment?
+  - id: getMemoStatus
+    intent: Check an application's memo synthesis status
+    question: Has the underwriter memo finished generating for my application?
+  phrasing_ops: 3
   slug: kita-memo-api
 - baseURL: https://portal.usekita.com
   baseurl_source: declared
   description: Submit documents for extraction.
   name: Kita Processing API
+  phrasing_intents:
+  - id: processDocumentAsync
+    intent: Submit a scanned document for extraction
+    question: How do I send a scanned bank statement to Kita for transaction extraction?
+  phrasing_ops: 1
   slug: kita-processing-api
 - baseURL: https://portal.usekita.com
   baseurl_source: declared
   description: Retrieve extraction results, summaries and exports.
   name: Kita Results API
+  phrasing_intents:
+  - id: getDocumentResult
+    intent: Get the full processed result for a document
+    question: How do I get the full extracted result for a scanned bank statement?
+  - id: getDocumentSummary
+    intent: Get a bank statement's summary
+    question: What was the average balance on a bank statement?
+  - id: listDocuments
+    intent: List processed documents
+    question: Which documents has my organization processed?
+  - id: exportDocument
+    intent: Download the schema-driven Excel export
+    question: Can I download a multi-sheet Excel workbook for an audited financial statement?
+  - id: customExportDocument
+    intent: Download the organization's configured Excel export
+    question: Can I download the custom export schema my organization configured?
+  - id: getDocumentJob
+    intent: Get a document's processing cost
+    question: How much did it cost to process a scanned document?
+  phrasing_ops: 6
   slug: kita-results-api
 - baseURL: https://portal.usekita.com
   baseurl_source: declared
   description: Custom extraction schemas.
   name: Kita Schemas API
+  phrasing_intents:
+  - id: listSchemas
+    intent: List custom extraction schemas
+    question: Which custom schemas have I defined for extracting data from documents?
+  - id: createSchema
+    intent: Create a custom extraction schema
+    question: How do I define my own extraction shape for scanned documents?
+  - id: getSchema
+    intent: Get a custom extraction schema
+    question: What fields does one of my custom schemas define?
+  - id: updateSchema
+    intent: Update a custom extraction schema
+    question: Can I change an existing custom schema?
+  - id: deleteSchema
+    intent: Delete a custom extraction schema
+    question: How do I delete a custom extraction schema?
+  phrasing_ops: 5
   slug: kita-schemas-api
 - baseURL: https://underwriter.kita.ai/api/v1
   baseurl_source: contract
   description: Plain-text document transcripts.
   name: Kita Transcripts API
+  phrasing_intents:
+  - id: getDocumentTranscript
+    intent: Get the transcript of one document
+    question: How do I get the AI transcript of a single uploaded document?
+  - id: listApplicationTranscripts
+    intent: Get transcripts for all documents
+    question: Can I get transcripts for every document in an application at once?
+  phrasing_ops: 2
   slug: kita-transcripts-api
 - baseURL: https://portal.usekita.com
   baseurl_source: declared
   description: Cross-document verification checks.
   name: Kita Verification API
+  phrasing_intents:
+  - id: verifyDocuments
+    intent: Run cross-document verification
+    question: Can I confirm a payslip, bank statement and ID all belong to the same person?
+  - id: verifySingleDocument
+    intent: Get fraud signals for one document
+    question: What fraud-detection block does one document return?
+  phrasing_ops: 2
   slug: kita-verification-api
 - baseURL: https://portal.usekita.com
   baseurl_source: declared
   description: Register and manage HMAC-signed outbound webhooks.
   name: Kita Webhooks API
+  phrasing_intents:
+  - id: createWebhook
+    intent: Register a webhook endpoint
+    question: How do I start receiving Capture results as webhooks?
+  - id: listWebhooks
+    intent: List registered webhook endpoints
+    question: Which webhook endpoints have I registered?
+  - id: getWebhook
+    intent: Get a webhook endpoint
+    question: What URL and events does a specific webhook use?
+  - id: updateWebhook
+    intent: Update a webhook endpoint
+    question: Can I change the URL or events of an existing webhook?
+  - id: deleteWebhook
+    intent: Delete a webhook endpoint
+    question: How do I stop receiving webhooks by deleting the endpoint?
+  - id: testWebhook
+    intent: Send a test delivery to a webhook
+    question: Can I send a test payload to my webhook before going live?
+  - id: rotateWebhookSecret
+    intent: Rotate a webhook's signing secret
+    question: How do I rotate the signing secret on a webhook?
+  - id: getWebhookSecret
+    intent: Get a webhook's current signing secret
+    question: Where do I find the current signing secret for a webhook?
+  phrasing_ops: 13
   slug: kita-webhooks-api
 artifact_total: 56
 asyncapis:
@@ -464,7 +635,7 @@ plans:
 - name: Kita Plans
   plan_count: 5
   slug: kita-plans
-random_paper: 9
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Kita Rate Limits
@@ -484,7 +655,7 @@ rules:
   slug: kita-rules
 score:
   band: strong
-  composite: 62.9
+  composite: 62.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -499,9 +670,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.64
+    base: 61.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.87
+    uncapped: 62.53
   coverage:
     artifact_dirs: 41
     catalog_earned: 53.5
@@ -509,12 +680,12 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 91.5
     contract_governance: 18.2
     contract_quality: 65.3
-    developer_ergonomics: 74.4
+    developer_ergonomics: 72.7
     discoverability: 71.7
     operational_transparency: 21.4
   needs_work:
@@ -540,8 +711,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 29.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

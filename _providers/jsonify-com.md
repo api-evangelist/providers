@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-28'
+  score: 34.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://factory.jsonify.com
@@ -215,7 +217,7 @@ plans:
 - name: Jsonify Plans Pricing
   plan_count: 8
   slug: jsonify-com-plans-pricing
-random_paper: 16
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -230,8 +232,8 @@ rules:
     warn: 1
   slug: jsonify-com-rules
 score:
-  band: developing
-  composite: 40.3
+  band: thin
+  composite: 38.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -240,22 +242,22 @@ score:
       mean: 15.1
       score: 28.2
       weight: 0.15
-    base: 38.29
+    base: 36.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.25
+    uncapped: 38.66
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 28.9
-    developer_ergonomics: 42.9
+    developer_ergonomics: 34.9
     discoverability: 83.9
     operational_transparency: 9.5
   previous_composite: 40.3
@@ -273,13 +275,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/jsonify-com/jsonify-com-2026-12-08T222044.png
 security:
 - kind: authentication
   name: Jsonify Authentication

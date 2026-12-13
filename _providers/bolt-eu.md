@@ -1,8 +1,11 @@
 ---
 access_model:
   confidence: medium
-  label: Paid
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Paid · Self-serve signup
+  onboarding: self-serve
   pricing: paid
   public: false
   source:
@@ -15,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.4
-  scored_at: '2026-11-28'
+  score: 24.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 0
@@ -54,8 +59,18 @@ api_count: 3
 apis:
 - baseURL: https://node.bolt.eu/delivery-provider-pos
   baseurl_source: declared
+  description: The ValidateLoyaltyCard API from Bolt — 1 operation(s) for validateloyaltycard.
+  name: Bolt ValidateLoyaltyCard API
+  phrasing_intents:
+  - id: validateLoyaltyCard
+    intent: Validate a loyalty card
+    question: How do I check whether a customer's loyalty card is valid?
+  phrasing_ops: 1
+  slug: bolt-eu-validateloyaltycard-api
+- baseURL: https://node.bolt.eu/delivery-provider-pos
+  baseurl_source: declared
   description: The GenericClient API from Bolt — 17 operation(s) for genericclient.
-  name: Bolt GenericClient API
+  name: Bolt Generic Client API
   phrasing_intents:
   - id: genericClient-pushMenu
     intent: Push a menu to a store
@@ -116,30 +131,24 @@ apis:
   slug: bolt-eu-pim-api
 - baseURL: https://node.bolt.eu/delivery-provider-pos
   baseurl_source: declared
-  description: The ValidateLoyaltyCard API from Bolt — 1 operation(s) for validateloyaltycard.
-  name: Bolt ValidateLoyaltyCard API
-  phrasing_intents:
-  - id: validateLoyaltyCard
-    intent: Validate a loyalty card
-    question: How do I check whether a customer's loyalty card is valid?
-  phrasing_ops: 1
-  slug: bolt-eu-validateloyaltycard-api
-- baseURL: https://node.bolt.eu/delivery-provider-pos
-  baseurl_source: declared
-  description: The Bolt Delivery API API from Bolt — 0 operation(s) for bolt delivery api.
-  name: Bolt Delivery API
+  description: The Bolt Delivery API API from Bolt, for bolt delivery api.
+  name: Bolt Bolt Delivery API
   slug: bolt-eu-bolt-delivery-api-api
 - baseURL: https://node.bolt.eu/delivery-provider-pos
   baseurl_source: declared
-  description: The Bolt Food API API from Bolt — 0 operation(s) for bolt food api.
-  name: Bolt Food API
+  description: The Bolt Food API API from Bolt, for bolt food api.
+  name: Bolt Bolt Food API
   slug: bolt-eu-bolt-food-api-api
 - baseURL: https://node.bolt.eu/delivery-provider-pos
   baseurl_source: declared
-  description: The Bolt Stores API API from Bolt — 0 operation(s) for bolt stores api.
-  name: Bolt Stores API
+  description: The Bolt Stores API API from Bolt, for bolt stores api.
+  name: Bolt Bolt Stores API
   slug: bolt-eu-bolt-stores-api-api
-artifact_total: 16
+artifact_total: 21
+asyncapis:
+- description: ''
+  name: Bolt Eu Webhooks
+  slug: bolt-eu-webhooks
 collections:
 - collection_type: open
   name: Bolt Delivery GenericClient API
@@ -151,6 +160,91 @@ collections:
   name: Bolt Delivery GenericClient ValidateLoyaltyCard API
   slug: open-bolt-eu-validateloyaltycard-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/bolt-eu/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/bolt-eu/rules/bolt-eu-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bolt-eu-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bolt-eu/vocabulary/bolt-eu-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/bolt-eu-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/bolt-eu/asyncapi/bolt-eu-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/bolt-eu-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/bolt-eu/data-model/bolt-eu-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/bolt-eu-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://bolt.eu/en/security/
+- group: design
+  href: https://artifacts.apis.io/bolt-eu/conformance/bolt-eu-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/bolt-eu-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/bolt-eu/overlays/bolt-eu-genericclient-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/bolt-eu-genericclient-api-phrasing-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/bolt-eu/well-known/bolt-eu-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bolt-eu-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bolt-eu/well-known/bolt-eu-sandbox-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bolt-eu-sandbox-security.txt
+- group: agent
+  href: https://artifacts.apis.io/bolt-eu/well-known/bolt-eu-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bolt-eu-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bolt-eu/hosts/bolt-eu-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bolt-eu-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/bolt-eu/integrations/bolt-eu-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/bolt-eu-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/bolt-eu/vendors/bolt-eu-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bolt-eu-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://bolt.eu/en/security/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://bolt.eu/en/privacy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://bolt.eu/en/company/newsroom/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://bolt.eu/en/company/leadership/
 - group: other
   href: https://artifacts.apis.io/bolt-eu/capabilities/bolt-eu-capability-edges.yml
   title: ''
@@ -197,6 +291,10 @@ common:
   title: ''
   type: Documentation
   url: https://developer.bolt.eu/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.bolt.eu/
 - group: commercial
   href: https://artifacts.apis.io/bolt-eu/plans/bolt-eu-plans-pricing.yml
   title: ''
@@ -206,6 +304,10 @@ common:
   title: ''
   type: Blog
   url: https://bolt.eu/en/blog/
+- group: operate
+  title: ''
+  type: Support
+  url: https://bolt.eu/en/support/
 - group: other
   title: ''
   type: ProductPage
@@ -218,23 +320,30 @@ common:
 created: '2026-07-11'
 description: Bolt (bolt.eu) is the Estonian mobility super-app operating ride-hailing, ride booking, scooter and e-bike rentals, car-sharing, and food and grocery delivery across 50+ countries in Europe and Africa. This is NOT Bolt the US checkout/payments company (bolt.com). Bolt does not offer a public ride-booking API - the company states it has no public or private APIs for ride-hailing, and business ride booking happens through the Ride Booker web tool and private travel-platform partnerships. Its documented developer surface at developer.bolt.eu is partner-gated and covers the delivery side of the platform - Food, Stores, and Delivery APIs for POS, menu, order, warehouse, and PIM integration - plus a fleet API whose credentials are issued in the Fleet Portal but whose endpoints are not publicly documented.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bolt-eu.png
+json_schemas:
+- name: SummarizedRequest
+  property_count: 0
+  slug: bolt-eu-summarized-request
+- name: SummarizedResponse
+  property_count: 0
+  slug: bolt-eu-summarized-response
 layout: provider
 modified: '2026-09-16'
 name: Bolt
 nav: Providers
 network: true
-overview: 'Bolt publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including GenericClient API, Pim API, ValidateLoyaltyCard API, and 3 more. Tagged areas include Ride Booking, Ride Hailing, Mobility, Transportation, and Food Delivery.
+overview: 'Bolt publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including ValidateLoyaltyCard API, Generic Client API, Pim API, and 3 more. Tagged areas include Ride Booking, Ride Hailing, Mobility, Transportation, and Food Delivery.
 
 
-  The Bolt catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Bolt catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Bolt''s developer surface includes authentication, documentation, engineering blog, and 11 more developer resources.'
+  Bolt''s developer surface includes authentication, documentation, API reference, engineering blog, support, and 29 more developer resources.'
 plans:
 - name: Bolt Plans Pricing
   plan_count: 3
   slug: bolt-eu-plans-pricing
-random_paper: 20
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -249,15 +358,15 @@ rules:
     warn: 1
   slug: bolt-eu-rules
 score:
-  band: thin
-  composite: 33.8
+  band: developing
+  composite: 46.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 2.44
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 31.4
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -265,24 +374,24 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 31.13
+    base: 42.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.76
+    uncapped: 46.33
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 47.5
+    artifact_dirs: 28
+    catalog_earned: 57.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 12.5
   facets:
-    access_clarity: 17.0
-    contract_governance: 13.6
-    contract_quality: 56.0
-    developer_ergonomics: 15.5
-    discoverability: 71.4
-    operational_transparency: 14.3
+    access_clarity: 31.9
+    contract_governance: 22.0
+    contract_quality: 65.2
+    developer_ergonomics: 28.5
+    discoverability: 85.7
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -291,20 +400,23 @@ score:
   previous_composite: 33.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 31.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 22.2
@@ -325,7 +437,13 @@ security:
 - kind: trust-center
   name: Bolt Trust Center
   slug: bolt-eu-trust-center
-  summary_line: ISO 27001, PCI DSS, GDPR
+  summary_line: ISO 27001, PCI DSS
+skill_count: 2
+skills:
+- name: bolt-eu-pim-product-import-workflow
+  slug: bolt-eu-pim-product-import-workflow
+- name: bolt-eu-process-order
+  slug: bolt-eu-process-order
 slug: bolt-eu
 tags:
 - Ride Booking

@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-28'
+  score: 34.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -60,29 +62,104 @@ apis:
   baseurl_source: declared
   description: The Basic lookup API from fastballapi-com — 5 operation(s) for basic lookup.
   name: fastballapi-com Basic lookup API
+  phrasing_intents:
+  - id: get_games
+    intent: List baseball games with runs, hits and errors
+    question: How do I see every final game a team played this season?
+  - id: get_schedule
+    intent: Get the next week's schedule with lines
+    question: What are the moneylines, run lines and totals for the next few games?
+  - id: get_standings
+    intent: Get regular-season standings for a league
+    question: How do I see the MLB regular-season standings for a given year?
+  - id: get_injuries
+    intent: Get the injury report
+    question: Who is out injured on a team right now?
+  - id: get_ratings
+    intent: Get team power ratings (Elo)
+    question: How strong are baseball teams rated right now in Elo?
+  phrasing_ops: 5
   slug: fastballapi-com-basic-lookup-api
 - baseURL: https://mcp.fastballapi.com
   baseurl_source: declared
   description: The Multi-table API from fastballapi-com — 5 operation(s) for multi-table.
   name: fastballapi-com Multi Table API
+  phrasing_intents:
+  - id: get_plate_appearances
+    intent: Get plate appearances with base-out state
+    question: How do I get the base-out state before each plate appearance in a game?
+  - id: get_pitches
+    intent: Get pitch-by-pitch data
+    question: How do I get every pitch thrown in a game with its velocity and location?
+  - id: get_spray_chart
+    intent: Get a spray chart of where a batter hits
+    question: How do I see where a batter hits the ball, by field and trajectory?
+  - id: get_player_props
+    intent: Get player prop lines by sportsbook
+    question: Where can I see the over/under prop lines for a player across sportsbooks?
+  - id: get_prop_history
+    intent: Track a player's prop performance over time
+    question: How has a player performed against his prop line over his career?
+  phrasing_ops: 5
   slug: fastballapi-com-multi-table-api
 - baseURL: https://mcp.fastballapi.com
   baseurl_source: declared
   description: The Static reference API from fastballapi-com — 2 operation(s) for static reference.
   name: fastballapi-com Static reference API
+  phrasing_intents:
+  - id: list_teams
+    intent: List baseball teams
+    question: What team ids and abbreviations exist for a season?
+  - id: search_players
+    intent: Find a player id by name
+    question: How do I get a player's id from their name?
+  phrasing_ops: 2
   slug: fastballapi-com-static-reference-api
 - baseURL: https://mcp.fastballapi.com
   baseurl_source: declared
   description: The Stats + aggregation API from fastballapi-com — 7 operation(s) for stats + aggregation.
   name: fastballapi-com Stats + aggregation API
+  phrasing_intents:
+  - id: get_game
+    intent: Get a full game report
+    question: How do I get the line score, every batter's and pitcher's line, and the win-probability range for one game?
+  - id: get_player
+    intent: Get a player's season stats
+    question: What are a player's batting and pitching stats for the season?
+  - id: get_player_games
+    intent: Get a player's game log
+    question: What did a player hit and pitch in every game of the season?
+  - id: get_leaders
+    intent: Get the season leaders
+    question: Who led the league in batting average or ERA this season?
+  - id: get_team_stats
+    intent: Get a team's season stats
+    question: How many runs did a team score and allow per game this season?
+  - id: get_pitch_mix
+    intent: Get a pitcher's arsenal
+    question: What pitches does a pitcher throw and how often?
+  - id: get_odds
+    intent: Get betting lines for a game
+    question: What were the opening and closing moneylines and totals for a game?
+  phrasing_ops: 7
   slug: fastballapi-com-stats-aggregation-api
 - baseURL: https://mcp.fastballapi.com
   baseurl_source: declared
   description: The Time-series API from fastballapi-com — 1 operation(s) for time-series.
   name: fastballapi-com Time Series API
+  phrasing_intents:
+  - id: get_line_movement
+    intent: See how a game's line moved before first pitch
+    question: How did the moneyline and run line change on a game before the first pitch?
+  phrasing_ops: 1
   slug: fastballapi-com-time-series-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/fastballapi-com/capabilities/fastballapi-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/fastballapi-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/fastballapi-com/agentic-access/fastballapi-com-agentic-access.yml
   title: ''
@@ -276,12 +353,12 @@ overview: 'fastballapi-com publishes 1 API contract, indexed on the [APIs.io](ht
   The fastballapi-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  fastballapi-com''s developer surface includes authentication, support, sandbox, changelog, documentation, pricing, signup flow, and 29 more developer resources.'
+  fastballapi-com''s developer surface includes authentication, support, sandbox, changelog, documentation, pricing, signup flow, and 30 more developer resources.'
 plans:
 - name: fastballapi-com Plans Pricing
   plan_count: 4
   slug: fastballapi-com-plans-pricing
-random_paper: 11
+random_paper: 7
 rate_limits:
 - limit_count: 2
   name: fastballapi-com Rate Limits
@@ -301,7 +378,7 @@ rules:
   slug: fastballapi-com-rules
 score:
   band: strong
-  composite: 56.4
+  composite: 56.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -316,22 +393,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.6
+    base: 56.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.42
+    uncapped: 56.16
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 33
     catalog_earned: 57.8
     catalog_earned_first_party: 20.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 58.0
-    developer_ergonomics: 56.4
+    developer_ergonomics: 55.1
     discoverability: 66.7
     operational_transparency: 47.6
   needs_work:
@@ -357,8 +434,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

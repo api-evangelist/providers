@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 5.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Antares Therapeutics website at antaresrx.com: the route index of the site''s content management system, catalogued as one site surface rather than as sep'
@@ -159,10 +161,10 @@ overview: 'Antares Therapeutics is listed with 1 API on the [APIs.io](https://ap
 
 
   Antares Therapeutics'' developer surface includes engineering blog, product news, authentication, and 17 more developer resources.'
-random_paper: 12
+random_paper: 20
 score:
   band: emerging
-  composite: 19.1
+  composite: 19.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -171,9 +173,9 @@ score:
       mean: 12.1
       score: 19.1
       weight: 0.15
-    base: 18.04
+    base: 17.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.09
+    uncapped: 18.99
   coverage:
     artifact_dirs: 14
     catalog_earned: 32.0
@@ -181,12 +183,12 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 23.8
+    developer_ergonomics: 23.3
     discoverability: 65.0
     operational_transparency: 9.5
   previous_composite: 19.1
@@ -198,8 +200,8 @@ score:
     regime: Health
     regime_id: health
     score: 19.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -32,6 +32,11 @@ apis:
   slug: compressedairservicing-co-uk-mcp-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/compressedairservicing-co-uk/capabilities/compressedairservicing-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/compressedairservicing-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/compressedairservicing-co-uk/agentic-access/compressedairservicing-co-uk-agentic-access.yml
   title: ''
@@ -189,8 +194,8 @@ overview: 'Compressed Air Servicing publishes 1 API contract, indexed on the [AP
   The Compressed Air Servicing catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Compressed Air Servicing''s developer surface includes authentication, support, and 27 more developer resources.'
-random_paper: 1
+  Compressed Air Servicing''s developer surface includes authentication, support, and 28 more developer resources.'
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Compressed Air Servicing Rate Limits

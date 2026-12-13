@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.9
-  scored_at: '2026-11-28'
+  score: 16.0
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Betterlytics provides cookieless web analytics, session replay, error tracking, Core Web Vitals, and uptime monitoring via its platform.
@@ -54,7 +56,7 @@ apis:
 - description: 'Betterlytics API as documented publicly: 3 operations. Contract generated from the documentation by API Evangelist (2026-11-02); not the provider''s own document.'
   name: Betterlytics API
   slug: betterlytics-io-api
-artifact_total: 11
+artifact_total: 10
 common:
 - group: commercial
   href: https://artifacts.apis.io/betterlytics-io/plans/betterlytics-io-plans-pricing.yml
@@ -232,7 +234,7 @@ plans:
 - name: Betterlytics Plans Pricing
   plan_count: 3
   slug: betterlytics-io-plans-pricing
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Betterlytics Rate Limits
@@ -250,25 +252,20 @@ rules:
     info: 1
     warn: 1
   slug: betterlytics-io-rules
-scopes:
-- name: Betterlytics Scopes
-  scope_count: 0
-  slug: betterlytics-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 45.2
+  composite: 43.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.88
+      contribution: 1.41
       facet: regulatory
       mean: 15.1
-      score: 34.3
+      score: 24.5
       weight: 0.15
-    base: 42.28
+    base: 42.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.16
+    uncapped: 43.55
   coverage:
     artifact_dirs: 35
     catalog_earned: 60.2
@@ -276,12 +273,12 @@ score:
     catalog_gap: 54.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 76.6
     contract_governance: 35.6
     contract_quality: 18.4
-    developer_ergonomics: 28.6
+    developer_ergonomics: 27.9
     discoverability: 67.9
     operational_transparency: 42.9
   needs_work:
@@ -310,9 +307,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 24.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

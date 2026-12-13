@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
-    agentic_access: derived
+    agent_skills: verified
+    agentic_access: true
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: documented
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.3
-  scored_at: '2026-11-28'
+  score: 60.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -54,8 +56,13 @@ agentic_access:
   operation_count: 6
   slug: safetydatasheetapi-agentic-access
   summary_line: 6 operations · 4 acting
-api_count: 1
+api_count: 2
 apis:
+- baseURL: https://api.safetydatasheetapi.com
+  baseurl_source: declared
+  description: The dedicated extraction API on api.safetydatasheetapi.com. POST a Safety Data Sheet PDF to /v1/extract and receive its fields as JSON following a customer-agreed JSON Schema (GET /v1/schema), with op
+  name: SafetyDataSheetAPI v1 API
+  slug: safetydatasheetapi-v1-api
 - baseURL: https://safetydatasheetapi.com
   baseurl_source: declared
   description: Prepaid balance and usage for per-customer API keys.
@@ -76,12 +83,27 @@ apis:
   description: Public website endpoints used by the sample uploader and contact form. Not for production extraction.
   name: SafetyDataSheetAPI Website API
   slug: safetydatasheetapi-website-api
-artifact_total: 19
+artifact_total: 20
 asyncapis:
 - description: ''
   name: Safetydatasheetapi Webhooks
   slug: safetydatasheetapi-webhooks
 common:
+- group: design
+  href: https://artifacts.apis.io/safetydatasheetapi/lifecycle/safetydatasheetapi-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/safetydatasheetapi-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/safetydatasheetapi/errors/safetydatasheetapi-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/safetydatasheetapi-error-codes.yml
+- group: build
+  href: https://artifacts.apis.io/safetydatasheetapi/integrations/safetydatasheetapi-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/safetydatasheetapi-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/safetydatasheetapi/capabilities/safetydatasheetapi-capability-edges.yml
   title: ''
@@ -241,6 +263,18 @@ common:
   title: ''
   type: Website
   url: https://safetydatasheetapi.com
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://safetydatasheetapi.com/api-docs/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://safetydatasheetapi.com/dashboard/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://safetydatasheetapi.com/.well-known/agent-skills/index.json
 created: '2026-09-16'
 description: A REST API by SafetyDataSheetAPI (a product of DscvryAI) that converts Safety Data Sheet PDFs into normalized 16-section structured records (product identity, GHS/H&P statements, composition, exposure controls/PPE, tox/eco data, disposal, transport, regulatory, revision metadata) output as JSON, XML, and CSV with confidence scores and warnings. Supports OCR for scanned PDFs, multilingual input, custom schema mapping, and bulk/webhook async flows.
 json_schemas:
@@ -263,42 +297,42 @@ mcp_servers:
 - description: MCP server requiring an API key; 3 tools listed. A candidate, not confirmed as published by the provider.
   name: SafetyDataSheetAPI MCP Server
   slug: safetydatasheetapi-mcp-yml
-modified: '2026-10-06'
+modified: '2026-12-03'
 name: SafetyDataSheetAPI
 nav: Providers
 network: true
-overview: 'SafetyDataSheetAPI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Account API, Bulk API, Extraction API, and 1 more. Tagged areas include Safety Data Sheets, msds, Ghs Classification, Chemical Compliance, and EHS.
+overview: 'SafetyDataSheetAPI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including v1 API, Account API, Bulk API, and 2 more. Tagged areas include Safety Data Sheets, msds, Ghs Classification, Chemical Compliance, and EHS.
 
 
   The SafetyDataSheetAPI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  SafetyDataSheetAPI''s developer surface includes changelog, authentication, documentation, engineering blog, and 30 more developer resources.'
+  SafetyDataSheetAPI''s developer surface includes changelog, authentication, documentation, engineering blog, API reference, signup flow, and 34 more developer resources.'
 plans:
 - name: SafetyDataSheetAPI Plans Pricing
   plan_count: 4
   slug: safetydatasheetapi-plans-pricing
-random_paper: 15
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: SafetyDataSheetAPI Rate Limits
   slug: safetydatasheetapi-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 110
+  effective_rule_count: 112
   extends:
   - spectral:oas
   name: SafetyDataSheetAPI API Rules
-  rule_count: 69
+  rule_count: 71
   severity_counts:
-    error: 63
+    error: 60
     hint: 0
-    info: 5
+    info: 10
     warn: 1
   slug: safetydatasheetapi-rules
 score:
   band: strong
-  composite: 55.2
+  composite: 58.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -313,33 +347,33 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.62
+    base: 57.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.21
+    uncapped: 58.92
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
-    access_clarity: 42.6
+    access_clarity: 53.2
     contract_governance: 35.6
-    contract_quality: 76.2
-    developer_ergonomics: 37.4
+    contract_quality: 77.7
+    developer_ergonomics: 43.5
     discoverability: 71.7
     operational_transparency: 54.8
-  previous_composite: 55.2
+  previous_composite: 59.1
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 66.7
+      callable: 71.4
       derived: 0
-      marker_coverage: 0.0
-      total: 6
+      marker_coverage: 71.4
+      total: 7
     mcp: first-party
     skills: unknown
   regulatory:
@@ -354,8 +388,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

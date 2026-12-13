@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-28'
+  score: 35.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -69,6 +71,14 @@ apis:
   baseurl_source: declared
   description: The Graph QL API from Dagger — 1 operation(s) for graph ql.
   name: Dagger Graph QL API
+  phrasing_intents:
+  - id: postQuery
+    intent: Run a GraphQL query or mutation
+    question: How do I send a GraphQL mutation to the Dagger engine over POST?
+  - id: getQuery
+    intent: Run a GraphQL query via GET
+    question: Can I send a GraphQL query as a GET request with variables in the URL?
+  phrasing_ops: 2
   slug: dagger-graph-ql-api
 artifact_total: 21
 collections:
@@ -327,6 +337,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/dagger-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/dagger/skill
 created: '2026-03-26'
 description: Dagger is an open-source programmable CI/CD engine that runs pipelines in containers using a unified, introspectable GraphQL API. Pipelines are written as code in the developer's preferred language (Go, Python, TypeScript, PHP, Java, .NET, Elixir, or Rust) using Dagger SDKs and packaged as Dagger Modules that can be published to the Daggerverse module index. The Dagger Engine exposes Container, Directory, File, Secret, and CacheVolume as first-class GraphQL types backed by a content-addressed store, enabling deterministic builds and aggressive caching. Dagger Cloud provides the hosted control plane for pipeline traces, checks, and module observability. Dagger does not expose a public REST API; clients connect to a per-session Dagger Engine GraphQL endpoint and the optional Dagger Cloud Web UI.
 finops:
@@ -362,7 +376,7 @@ overview: 'Dagger publishes 1 API contract, indexed on the [APIs.io](https://api
   The Dagger catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Dagger''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, signup flow, YouTube channel, and 48 more developer resources.'
+  Dagger''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, signup flow, YouTube channel, and 49 more developer resources.'
 plans:
 - name: Dagger Plans Pricing
   plan_count: 7
@@ -370,7 +384,7 @@ plans:
 - name: Dagger Price Estimates
   plan_count: 0
   slug: dagger-price-estimates
-random_paper: 20
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Dagger Rate Limits
@@ -390,7 +404,7 @@ rules:
   slug: dagger-rules
 score:
   band: strong
-  composite: 60.4
+  composite: 60.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -400,31 +414,31 @@ score:
       score: 18.6
       weight: 0.15
     - against: base
-      contribution: 0.57
+      contribution: 1.87
       facet: open_source
-      score: 65.0
+      score: 76.8
       weight: 0.1
-    base: 59.34
+    base: 58.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.43
+    uncapped: 60.51
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 69.0
     catalog_earned_first_party: 12.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 72.3
     contract_governance: 45.5
     contract_quality: 61.9
-    developer_ergonomics: 63.7
+    developer_ergonomics: 57.6
     discoverability: 71.7
     operational_transparency: 31.0
   open_source:
     applies: true
-    score: 65.0
+    score: 76.8
   previous_composite: 60.4
   provenance:
     agentic_access: derived
@@ -442,8 +456,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

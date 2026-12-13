@@ -13,10 +13,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.2
-  scored_at: '2026-11-28'
+  score: 4.4
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 23
 common:
@@ -293,6 +295,10 @@ common:
   title: ''
   type: Blog
   url: https://www.unitree.com/news
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/unitreerobotics/unitree_robotskills
 created: '2026-05-24'
 description: Unitree Robotics is a Hangzhou, China-based high-performance robot manufacturer founded in 2016 by Wang Xingxing. The company is a global pioneer in the commercial quadruped (robot dog) market and has expanded into bipedal humanoid robots. Its product line includes the Go1, Go2, and Go2-W quadrupeds for consumers, education, and research; the industrial-grade B1 and B2 quadrupeds for inspection, patrol, and logistics; the H1 full-size humanoid; the G1 humanoid for research and developer experimentation; the R1 humanoid; and the Z1 robotic arm. Unitree also produces in-house components including the L1/L2 LiDAR, hand-grade actuators, and dexterous hands (Dex1-1). Unitree's developer surface is SDK-centric — there is no public REST or gRPC cloud API. Robot control happens on-device over DDS (Data Distribution Service) via the unitree_sdk2 (C++) and unitree_sdk2_python libraries, with high-level message bindings published as unitree_ros and unitree_ros2. The company maintains an
   active GitHub presence at github.com/unitreerobotics with 46+ public repositories covering SDKs, ROS packages, MuJoCo and Isaac Lab simulation environments, reinforcement learning frameworks (unitree_rl_gym, unitree_rl_lab), teleoperation tooling (xr_teleoperate, kinect_teleoperate, televuer), imitation learning (unitree_lerobot), a vision-language-action model (unifolm-vla), and a Unitree App Store template repo. Documentation lives at support.unitree.com/home/en/developer. Unitree's revenue model is direct robot hardware sales via shop.unitree.com and partner distribution; there is no metered API service tier.
@@ -328,11 +334,11 @@ network: true
 overview: 'Unitree Robotics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Robotics, Quadruped Robots, Humanoid Robots, Robot Dog, and Embodied AI.
 
 
-  Unitree Robotics'' developer surface includes developer portal, documentation, tooling, code examples, product news, YouTube channel, engineering blog, and 55 more developer resources.'
-random_paper: 10
+  Unitree Robotics'' developer surface includes developer portal, documentation, tooling, code examples, product news, YouTube channel, engineering blog, and 56 more developer resources.'
+random_paper: 8
 score:
-  band: minimal
-  composite: 10.5
+  band: emerging
+  composite: 11.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -341,9 +347,9 @@ score:
       mean: 18.4
       score: 0.0
       weight: 0.15
-    base: 13.29
+    base: 14.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.53
+    uncapped: 11.65
   coverage:
     artifact_dirs: 5
     catalog_earned: 27.0
@@ -351,12 +357,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 7.8
-    developer_ergonomics: 28.6
+    developer_ergonomics: 34.2
     discoverability: 50.0
     operational_transparency: 4.8
   jurisdiction:
@@ -372,8 +378,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

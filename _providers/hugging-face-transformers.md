@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.4
-  scored_at: '2026-11-28'
+  score: 49.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 147
   human_in_the_loop: 2
@@ -190,7 +192,7 @@ apis:
   description: The following endpoints are for use with OAuth.
   name: Hugging Face Transformers OAUTH API
   slug: hugging-face-transformers-oauth-api
-artifact_total: 63
+artifact_total: 65
 collections:
 - collection_type: open
   name: Hub API Endpoints agentic-provisioning API
@@ -265,6 +267,50 @@ collections:
   name: Hub API Endpoints
   slug: open-hugging-face-transformers
 common:
+- group: design
+  href: https://artifacts.apis.io/hugging-face-transformers/rules/hugging-face-transformers-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hugging-face-transformers-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hugging-face-transformers/json-ld/hugging-face-transformers-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/hugging-face-transformers-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/hugging-face-transformers/vocabulary/hugging-face-transformers-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/hugging-face-transformers-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/hugging-face-transformers/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.huggingface.co
+- group: other
+  href: https://artifacts.apis.io/hugging-face-transformers/hosts/hugging-face-transformers-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hugging-face-transformers-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/hugging-face-transformers/integrations/hugging-face-transformers-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/hugging-face-transformers-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/hugging-face-transformers/vendors/hugging-face-transformers-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/hugging-face-transformers-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/hugging-face-transformers/packages/hugging-face-transformers-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/hugging-face-transformers-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/hugging-face-transformers/plans/hugging-face-transformers-plans-pricing.yml
   title: ''
@@ -350,11 +396,6 @@ common:
   title: ''
   type: MCPServer
   url: mcp/hugging-face-transformers-mcp.yml
-- group: agent
-  href: https://artifacts.apis.io/hugging-face-transformers/llms/hugging-face-transformers-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/hugging-face-transformers-llms.txt
 - group: other
   href: https://artifacts.apis.io/hugging-face-transformers/overlays/hugging-face-transformers-hub-overlay.yaml
   title: ''
@@ -444,10 +485,6 @@ common:
   title: ''
   type: Signup
   url: https://huggingface.co/join
-- group: design
-  title: ''
-  type: Rules
-  url: https://raw.githubusercontent.com/api-evangelist/hugging-face-transformers/refs/heads/main/hugging-face-transformers-rules.yml
 - group: agent
   title: ''
   type: AgentSkills
@@ -478,7 +515,7 @@ common:
   type: DataLicense
   url: data-license/hugging-face-transformers-data-license.yml
 created: '2024'
-description: Hugging Face Transformers is an open-source machine learning library providing thousands of pretrained models and pipelines for Natural Language Processing, Computer Vision, Audio, and multimodal tasks. This index covers the Transformers library and the surrounding Hugging Face APIs that developers use to run inference, manage models, deploy demos, and serve LLMs at scale.
+description: Hugging Face is a leading AI company that builds open-source tools and services for natural language processing, computer vision, audio, and multimodal machine learning. The Transformers library offers thousands of pretrained models and pipelines that enable developers to perform tasks such as text generation, classification, translation, summarization, speech recognition, and image analysis. Hugging Face also provides hosted inference APIs, model hosting, and a collaborative hub where the community shares models, datasets, and demos. Through its open-source ethos and commercial offerings, Hugging Face aims to democratize AI and accelerate the development of responsible, scalable machine learning applications across research and industry.
 finops:
 - has_sources: true
   method: derived
@@ -488,6 +525,15 @@ finops:
   slug: hugging-face-transformers-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/hugging-face-transformers.png
+json_schemas:
+- name: RepoId
+  property_count: 2
+  slug: hugging-face-transformers-repo-id
+jsonld:
+- class_count: 1
+  name: Hugging Face Transformers Context
+  property_count: 2
+  slug: hugging-face-transformers-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at huggingface.co; 4 tools listed.
@@ -500,10 +546,10 @@ network: true
 overview: 'Hugging Face Transformers publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Agentic Provisioning API, Auth API, Buckets API, and 24 more. Tagged areas include Artificial Intelligence, Computer Vision, Deep Learning, Machine Learning, and Natural Language Processing.
 
 
-  The Hugging Face Transformers catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Hugging Face Transformers catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Hugging Face Transformers'' developer surface includes authentication, changelog, CLI, engineering blog, documentation, YouTube channel, signup flow, and 39 more developer resources.'
+  Hugging Face Transformers'' developer surface includes authentication, changelog, CLI, engineering blog, documentation, YouTube channel, signup flow, and 46 more developer resources.'
 plans:
 - name: Hugging Face Transformers Plans Pricing
   plan_count: 14
@@ -536,7 +582,7 @@ scopes:
   summary_line: 15 scopes · authorizationCode/deviceCode
 score:
   band: exemplar
-  composite: 66.9
+  composite: 71.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -546,7 +592,7 @@ score:
       score: 37.3
       weight: 0.15
     - against: base
-      contribution: 4.65
+      contribution: 4.16
       facet: open_source
       score: 100.0
       weight: 0.1
@@ -556,24 +602,24 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 53.49
+    base: 58.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.87
+    uncapped: 71.33
   coverage:
-    artifact_dirs: 40
-    catalog_earned: 54.5
+    artifact_dirs: 46
+    catalog_earned: 66.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 60.5
+    catalog_gap: 48.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.4
   facets:
     access_clarity: 83.0
-    contract_governance: 18.2
-    contract_quality: 56.8
-    developer_ergonomics: 49.3
+    contract_governance: 22.0
+    contract_quality: 64.5
+    developer_ergonomics: 52.9
     discoverability: 60.0
-    operational_transparency: 35.7
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -590,16 +636,17 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 46
+      total: 23
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

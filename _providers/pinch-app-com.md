@@ -14,15 +14,16 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: documented
     error_semantics: false
     event_surface_described: false
     idempotency: false
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.7
-  scored_at: '2026-11-28'
+  score: 21.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 1
@@ -206,7 +208,7 @@ overview: 'Pinch Pty Ltd publishes 1 API contract, indexed on the [APIs.io](http
 
 
   Pinch Pty Ltd''s developer surface includes pricing, documentation, API reference, authentication, and 15 more developer resources.'
-random_paper: 12
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 74
@@ -222,7 +224,7 @@ rules:
   slug: pinch-app-com-rules
 score:
   band: thin
-  composite: 36.6
+  composite: 36.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -237,9 +239,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.79
+    base: 36.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.6
+    uncapped: 36.4
   coverage:
     artifact_dirs: 19
     catalog_earned: 50.8
@@ -247,19 +249,28 @@ score:
     catalog_gap: 64.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.2
   facets:
     access_clarity: 25.5
     contract_governance: 22.0
     contract_quality: 51.3
-    developer_ergonomics: 44.5
+    developer_ergonomics: 43.5
     discoverability: 73.2
     operational_transparency: 0.0
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - australia
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - anz
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 36.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -276,8 +287,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

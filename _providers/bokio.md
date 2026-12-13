@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,7 +37,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: false
+    oss_agent_tooling: na
+    pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
@@ -44,89 +46,334 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.8
-  scored_at: '2026-11-28'
+  score: 39.9
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - baseURL: https://api.bokio.se/v1
   baseurl_source: declared
   description: Authorization operations for OAuth 2.0 Grants
   name: Bokio Authorization API
+  phrasing_intents:
+  - id: request-token
+    intent: Get an access token
+    question: How do I exchange an authorization code for an access token?
+  - id: authorize
+    intent: Start the OAuth authorization flow
+    question: How do I begin the OAuth flow to get an access token for a company?
+  phrasing_ops: 2
   slug: bokio-authorization-api
 - baseURL: https://api.bokio.se/v1
   baseurl_source: declared
   description: Operations for creating and reading bank payments
   name: Bokio Bank Payments API
+  phrasing_intents:
+  - id: post-bank-payment
+    intent: Create a bank payment
+    question: How do I create a bank payment through the integration?
+  - id: get-bank-payments-limited
+    intent: List bank payments created by the integration
+    question: Which bank payments has my integration created for a company?
+  - id: get-bank-payments-bank-payment-id
+    intent: Get a bank payment created by the integration
+    question: What is the status of a bank payment my integration created?
+  - id: post-bank-payments-bulk
+    intent: Create many bank payments at once
+    question: Can I create up to 100 bank payments in one request?
+  phrasing_ops: 4
   slug: bokio-bank-payments-api
 - baseURL: https://api.bokio.se/v1
   baseurl_source: declared
   description: Operations for managing chart of accounts
   name: Bokio Chart Of Accounts API
+  phrasing_intents:
+  - id: get-chart-of-accounts
+    intent: Get a company's chart of accounts
+    question: What accounts make up my company's chart of accounts?
+  - id: get-account-with-number
+    intent: Get one account from the chart of accounts
+    question: Can I look up a single account by its number?
+  phrasing_ops: 2
   slug: bokio-chart-of-accounts-api
 - baseURL: https://api.bokio.se/v1
   baseurl_source: declared
   description: Operations for managing company information
   name: Bokio Company Information API
+  phrasing_intents:
+  - id: get-company-information-with-id
+    intent: Get a company's information
+    question: What is the name and address of a company?
+  phrasing_ops: 1
   slug: bokio-company-information-api
 - baseURL: https://api.bokio.se/v1
   baseurl_source: declared
   description: Connections operations
   name: Bokio Connections API
+  phrasing_intents:
+  - id: get-connections
+    intent: List connections
+    question: Which connections have I set up with Bokio?
+  - id: get-connection-by-id
+    intent: Get a connection
+    question: How do I look up one connection by ID?
+  - id: delete-connection-by-id
+    intent: Disconnect and remove a connection
+    question: How do I disconnect from a tenant and remove its connection?
+  phrasing_ops: 3
   slug: bokio-connections-api
 - baseURL: https://api.bokio.se/v1
   baseurl_source: declared
   description: Operations for managing credit notes
   name: Bokio Credit Notes API
+  phrasing_intents:
+  - id: list-credit-notes-v1
+    intent: List a company's credit notes
+    question: Which credit notes have been issued to my customers?
+  - id: get-credit-note-v1
+    intent: Get a credit note
+    question: What are the details of one credit note?
+  - id: update-credit-note-v1
+    intent: Edit a draft credit note
+    question: Can I change the line items on a credit note before it's published?
+  - id: delete-credit-note-with-id
+    intent: Delete a draft credit note
+    question: Can I delete a credit note I created by mistake?
+  - id: publish-credit-note-v1
+    intent: Publish a draft credit note
+    question: How do I make a draft credit note official?
+  - id: record-credit-note-with-id
+    intent: Record a credit note
+    question: Can I record a credit note so it shows up in the books?
+  - id: download-credit-note
+    intent: Download a published credit note
+    question: Can I download a credit note as a PDF?
+  phrasing_ops: 7
   slug: bokio-credit-notes-api
 - baseURL: https://api.bokio.se/v1
   baseurl_source: declared
   description: Operations for managing customer data
   name: Bokio Customers API
+  phrasing_intents:
+  - id: post-customer
+    intent: Create a customer
+    question: How do I add a new customer to my company?
+  - id: get-customer
+    intent: List customers of a company
+    question: Which customers are set up for my company?
+  - id: get-customers-customerId
+    intent: Get a customer
+    question: What are the details of one customer?
+  - id: put-customer
+    intent: Update a customer
+    question: How do I change a customer's payment terms?
+  - id: delete-customer
+    intent: Delete a customer
+    question: Can I delete a customer from my company?
+  phrasing_ops: 5
   slug: bokio-customers-api
 - baseURL: https://api.bokio.se/v1
   baseurl_source: declared
   description: Operations for managing fiscal years
   name: Bokio Fiscal Years API
+  phrasing_intents:
+  - id: get-fiscal-years
+    intent: List a company's fiscal years
+    question: What fiscal years exist for my company?
+  - id: get-fiscal-year-with-id
+    intent: Get one fiscal year
+    question: How do I look up a single fiscal year by id?
+  phrasing_ops: 2
   slug: bokio-fiscal-years-api
 - baseURL: https://api.bokio.se/v1
   baseurl_source: declared
   description: Operations for managing invoices
   name: Bokio Invoices API
+  phrasing_intents:
+  - id: post-invoice
+    intent: Create a draft invoice
+    question: How do I create a draft invoice for a customer?
+  - id: get-invoice
+    intent: List a company's invoices
+    question: What invoices does a company have?
+  - id: get-invoices-invoiceId
+    intent: Get one invoice
+    question: What are the details of a specific invoice?
+  - id: put-invoice
+    intent: Update a draft invoice
+    question: How do I edit a draft invoice after creating it?
+  - id: delete-invoice-with-id
+    intent: Delete a draft invoice
+    question: Can I delete an invoice that hasn't been sent yet?
+  - id: post-invoice-attachment
+    intent: Attach a file to a draft invoice
+    question: How do I add a file to a draft invoice?
+  - id: get-invoice-attachments
+    intent: List attachments on an invoice
+    question: Which files are attached to an invoice?
+  - id: get-invoice-attachment
+    intent: Get one invoice attachment
+    question: What are the details of a single file attached to an invoice?
+  phrasing_ops: 25
   slug: bokio-invoices-api
 - baseURL: https://api.bokio.se/v1
   baseurl_source: declared
   description: Operations for managing inventory items
   name: Bokio Items API
+  phrasing_intents:
+  - id: post-item
+    intent: Create an item
+    question: How do I add a new item to a company?
+  - id: get-items
+    intent: List a company's items
+    question: What items are set up for my company?
+  - id: get-items-itemId
+    intent: Get one item
+    question: What are the details of a specific item?
+  - id: put-item
+    intent: Update an item
+    question: How do I edit an existing item?
+  - id: delete-item
+    intent: Delete an item
+    question: How do I remove an item from a company?
+  phrasing_ops: 5
   slug: bokio-items-api
 - baseURL: https://api.bokio.se/v1
   baseurl_source: declared
   description: Operations for managing accounting journal entries
   name: Bokio Journal Entries API
+  phrasing_intents:
+  - id: post-journalentry
+    intent: Create a journal entry
+    question: How do I post a new journal entry for a company?
+  - id: get-journalentry
+    intent: List a company's journal entries
+    question: How do I pull all journal entries for a company?
+  - id: get-journalentries-journalId
+    intent: Get a journal entry
+    question: What are the details of one journal entry?
+  - id: reverse-journalentry
+    intent: Reverse a journal entry
+    question: How do I reverse a journal entry I posted?
+  - id: put-journalentry-tags
+    intent: Replace a journal entry's tags
+    question: How do I replace all verification-level tags on a journal entry?
+  - id: post-journal-entry-comment
+    intent: Add a comment to a journal entry
+    question: How do I add a comment to a journal entry?
+  - id: get-journal-entry-comments
+    intent: List comments on a journal entry
+    question: What comments have been left on a journal entry?
+  - id: get-journal-entry-comment
+    intent: Get a comment on a journal entry
+    question: Can I read a comment attached to a journal entry?
+  phrasing_ops: 10
   slug: bokio-journal-entries-api
 - baseURL: https://api.bokio.se/v1
   baseurl_source: declared
   description: Operations for managing SIE files
   name: Bokio Sie Files API
+  phrasing_intents:
+  - id: download-sie-file
+    intent: Download a company's SIE file
+    question: How do I download the SIE file for a fiscal year?
+  phrasing_ops: 1
   slug: bokio-sie-files-api
 - baseURL: https://api.bokio.se/v1
   baseurl_source: declared
   description: Operations for managing supplier invoices
   name: Bokio Supplier Invoices API
+  phrasing_intents:
+  - id: post-supplier-invoice
+    intent: Create a supplier invoice
+    question: How do I record a supplier invoice in Bokio?
+  - id: get-supplier-invoices
+    intent: List supplier invoices
+    question: Which supplier invoices have I received for a vendor?
+  - id: get-supplier-invoice-by-id
+    intent: Get a supplier invoice
+    question: What are the details of one supplier invoice?
+  - id: put-supplier-invoice
+    intent: Update a supplier invoice
+    question: Can I change the amount or due date on a supplier invoice?
+  - id: delete-supplier-invoice
+    intent: Delete a supplier invoice
+    question: How do I remove a supplier invoice I added by mistake?
+  - id: post-supplier-invoice-upload
+    intent: Attach a file to a supplier invoice
+    question: How do I attach a scanned copy to a supplier invoice?
+  phrasing_ops: 6
   slug: bokio-supplier-invoices-api
 - baseURL: https://api.bokio.se/v1
   baseurl_source: declared
   description: Operations for managing suppliers
   name: Bokio Suppliers API
+  phrasing_intents:
+  - id: post-supplier
+    intent: Create a supplier
+    question: How do I add a new supplier to a company?
+  - id: get-suppliers
+    intent: List a company's suppliers
+    question: Which suppliers are set up for my company?
+  - id: get-supplier-by-id
+    intent: Get a supplier
+    question: What are the details of one supplier?
+  - id: put-supplier
+    intent: Update a supplier
+    question: How do I change a supplier's details?
+  - id: delete-supplier
+    intent: Delete a supplier
+    question: How do I remove a supplier from a company?
+  phrasing_ops: 5
   slug: bokio-suppliers-api
 - baseURL: https://api.bokio.se/v1
   baseurl_source: declared
   description: Operations for managing tag groups and tags
   name: Bokio Tag Groups API
+  phrasing_intents:
+  - id: post-tag-group
+    intent: Create a tag group
+    question: How do I create a new category for tagging journal entries?
+  - id: get-tag-groups
+    intent: List a company's tag groups
+    question: Which tag groups exist for my company's journal entries?
+  - id: get-tag-group-by-id
+    intent: Get a tag group
+    question: What tags belong to a specific tag group?
+  - id: put-tag-group
+    intent: Rename a tag group
+    question: Can I rename an existing tag group?
+  - id: delete-tag-group
+    intent: Delete a tag group and its tags
+    question: Can I delete a tag group that still has tags?
+  - id: post-tag-group-tag
+    intent: Add a tag to a tag group
+    question: How do I add a new tag value to an existing tag group?
+  - id: put-tag-group-tag
+    intent: Rename a tag in a tag group
+    question: Can I rename a tag value inside a tag group?
+  - id: delete-tag-group-tag
+    intent: Delete a tag from a tag group
+    question: Can I delete a tag that is still used on journal entries?
+  phrasing_ops: 8
   slug: bokio-tag-groups-api
 - baseURL: https://api.bokio.se/v1
   baseurl_source: declared
   description: Operations for managing file uploads
   name: Bokio Uploads API
+  phrasing_intents:
+  - id: add-upload
+    intent: Upload a receipt or document
+    question: How do I upload a receipt to a company?
+  - id: get-uploads
+    intent: List a company's uploaded files
+    question: Which receipts and documents has my company uploaded?
+  - id: get-upload
+    intent: Get a company upload
+    question: What are the details of one uploaded file?
+  - id: download-upload
+    intent: Download a company upload
+    question: How do I download the actual file behind an upload?
+  phrasing_ops: 4
   slug: bokio-uploads-api
 artifact_total: 59
 collections:
@@ -447,7 +694,7 @@ plans:
 - name: Bokio Plans Pricing
   plan_count: 4
   slug: bokio-plans-pricing
-random_paper: 12
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 112
@@ -468,7 +715,7 @@ scopes:
   summary_line: 24 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 59.4
+  composite: 59.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -483,9 +730,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.18
+    base: 56.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.45
+    uncapped: 59.19
   coverage:
     artifact_dirs: 39
     catalog_earned: 56.5
@@ -493,12 +740,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 57.1
-    developer_ergonomics: 57.7
+    developer_ergonomics: 56.4
     discoverability: 73.2
     operational_transparency: 40.5
   jurisdiction:
@@ -525,8 +772,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 39.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

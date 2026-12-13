@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 0
@@ -56,111 +58,389 @@ apis:
   baseurl_source: declared
   description: The Global Settings API from Amazon Well-Architected Tool — 1 operation(s) for global settings.
   name: Amazon Well-Architected Tool Global Settings API
+  phrasing_intents:
+  - id: GetGlobalSettings
+    intent: Get global sharing and discovery settings
+    question: Is my AWS account opted into organization sharing and discovery integration?
+  - id: UpdateGlobalSettings
+    intent: Update global sharing and discovery settings
+    question: How do I opt my account into organization sharing?
+  phrasing_ops: 2
   slug: amazon-well-architected-tool-global-settings-api
 - baseURL: https://wellarchitected.amazonaws.com
   baseurl_source: declared
   description: The Lenses API from Amazon Well-Architected Tool — 8 operation(s) for lenses.
   name: Amazon Well-Architected Tool Lenses API
+  phrasing_intents:
+  - id: DeleteLens
+    intent: Delete a custom lens
+    question: How do I delete a custom lens I created?
+  - id: GetLens
+    intent: Get a Well-Architected lens
+    question: What does a particular Well-Architected lens contain?
+  - id: ListLenses
+    intent: List Well-Architected lenses
+    question: Which Well-Architected lenses are available?
+  - id: CreateLensShare
+    intent: Share a custom lens with others
+    question: How do I share my custom lens with another account or organization?
+  - id: ListLensShares
+    intent: List who a lens is shared with
+    question: Which accounts or organizations have access to my lens?
+  - id: DeleteLensShare
+    intent: Revoke a lens share
+    question: How do I stop sharing a lens with one account?
+  - id: CreateLensVersion
+    intent: Publish a new version of a lens
+    question: How do I publish a new version of my custom lens?
+  - id: ExportLens
+    intent: Export a lens as JSON
+    question: How do I download the JSON definition of a lens?
+  phrasing_ops: 9
   slug: amazon-well-architected-tool-lenses-api
 - baseURL: https://wellarchitected.amazonaws.com
   baseurl_source: declared
   description: The Notifications API from Amazon Well-Architected Tool — 1 operation(s) for notifications.
   name: Amazon Well-Architected Tool Notifications API
+  phrasing_intents:
+  - id: ListNotifications
+    intent: List notifications for a workload
+    question: What notifications are pending for a workload?
+  phrasing_ops: 1
   slug: amazon-well-architected-tool-notifications-api
 - baseURL: https://wellarchitected.amazonaws.com
   baseurl_source: declared
   description: The Profiles API from Amazon Well-Architected Tool — 5 operation(s) for profiles.
   name: Amazon Well-Architected Tool Profiles API
+  phrasing_intents:
+  - id: CreateProfile
+    intent: Create a custom Well-Architected profile
+    question: How do I save a custom set of questions as a reusable profile?
+  - id: DeleteProfile
+    intent: Delete a profile
+    question: How do I delete a profile I no longer use?
+  - id: GetProfile
+    intent: Get a profile's questions and description
+    question: What questions does a particular profile contain?
+  - id: UpdateProfile
+    intent: Update a profile's questions or description
+    question: Can I change the questions in a profile?
+  - id: CreateProfileShare
+    intent: Share a profile with another account
+    question: How do I let another account use my profile?
+  - id: ListProfileShares
+    intent: List who a profile is shared with
+    question: Which accounts can use a profile I shared?
+  - id: DeleteProfileShare
+    intent: Revoke a profile share
+    question: How do I stop sharing a profile with an account?
+  phrasing_ops: 7
   slug: amazon-well-architected-tool-profiles-api
 - baseURL: https://wellarchitected.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon Well-Architected Tool — 2 operation(s) for tags.
   name: Amazon Well-Architected Tool Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a workload or lens
+    question: Which tags are attached to a Well-Architected workload?
+  - id: TagResource
+    intent: Tag a workload or lens
+    question: How do I add tags to a workload for cost tracking?
+  - id: UntagResource
+    intent: Remove tags from a workload or lens
+    question: How do I remove tags from a workload?
+  phrasing_ops: 3
   slug: amazon-well-architected-tool-tags-api
 - baseURL: https://wellarchitected.amazonaws.com
   baseurl_source: declared
   description: The Workloads API from Amazon Well-Architected Tool — 23 operation(s) for workloads.
   name: Amazon Well-Architected Tool Workloads API
+  phrasing_intents:
+  - id: CreateWorkload
+    intent: Create a workload
+    question: How do I create a new workload to track a project in Well-Architected Tool?
+  - id: DeleteWorkload
+    intent: Delete a workload
+    question: How do I delete a workload I no longer need?
+  - id: GetWorkload
+    intent: Get a workload
+    question: What regions and accounts are in a workload?
+  - id: UpdateWorkload
+    intent: Update a workload
+    question: Can I change the review owner or notes on a workload?
+  - id: AssociateLenses
+    intent: Add lenses to a workload
+    question: How do I add a new lens to a workload?
+  - id: AssociateProfiles
+    intent: Add profiles to a workload
+    question: How do I attach a profile to a workload?
+  - id: CreateWorkloadShare
+    intent: Share a workload with an account
+    question: How do I share a workload with another AWS account?
+  - id: ListWorkloadShares
+    intent: List shares of a workload
+    question: Who has been given access to my workload?
+  phrasing_ops: 27
   slug: amazon-well-architected-tool-workloads-api
 - baseURL: https://wellarchitected.amazonaws.com
   baseurl_source: declared
   description: The ConsolidatedReport API from Amazon Well-Architected Tool — 1 operation(s) for consolidatedreport.
   name: Amazon Well-Architected Tool Consolidated Report API
+  phrasing_intents:
+  - id: GetConsolidatedReport
+    intent: Get a consolidated report of workloads
+    question: Can I get one consolidated report of all my workloads?
+  phrasing_ops: 1
   slug: amazon-well-architected-tool-consolidatedreport-api
 - baseURL: https://wellarchitected.amazonaws.com
   baseurl_source: declared
   description: The Profile Notifications API from Amazon Well-Architected Tool — 1 operation(s) for profile notifications.
   name: Amazon Well-Architected Tool Profile Notifications API
+  phrasing_intents:
+  - id: ListProfileNotifications
+    intent: List profile notifications
+    question: What notifications are waiting for me in my Well-Architected profile?
+  phrasing_ops: 1
   slug: amazon-well-architected-tool-profile-notifications-api
 - baseURL: https://wellarchitected.amazonaws.com
   baseurl_source: declared
   description: The Well Architected Tool Answers API from Amazon Well-Architected Tool — 2 operation(s) for well architected tool answers.
   name: Amazon Well-Architected Tool Well Architected Tool Answers API
+  phrasing_intents:
+  - id: GetAnswer
+    intent: Get one question's answer in a workload review
+    question: What did we answer for a specific question in a workload review?
+  - id: UpdateAnswer
+    intent: Update a question's answer in a workload review
+    question: How do I change our answer to a question in a workload review?
+  - id: GetReviewTemplateAnswer
+    intent: Get one question's answer in a review template
+    question: What is the default answer to a question in a review template?
+  - id: UpdateReviewTemplateAnswer
+    intent: Update a question's answer in a review template
+    question: How do I change the default answer in a review template?
+  - id: ListAnswers
+    intent: List answers for a workload and lens
+    question: What answers have we given for a workload review?
+  - id: ListReviewTemplateAnswers
+    intent: List answers for a review template
+    question: What answers does a review template have?
+  phrasing_ops: 6
   slug: amazon-well-architected-tool-answers-api
 - baseURL: https://wellarchitected.amazonaws.com
   baseurl_source: declared
   description: The Well Architected Tool Contexts API from Amazon Well-Architected Tool — 2 operation(s) for well architected tool contexts.
   name: Amazon Well-Architected Tool Well Architected Tool Contexts API
+  phrasing_intents:
+  - id: CreateAgentContext
+    intent: Create a context on an optimization profile
+    question: How do I give the optimization agent context about my application environment?
+  - id: ListAgentContexts
+    intent: List contexts on an optimization profile
+    question: Which contexts are attached to my Well-Architected optimization profile?
+  - id: DeleteAgentContext
+    intent: Delete a context from an optimization profile
+    question: How do I remove a context from a profile?
+  - id: GetAgentContext
+    intent: Get a context on an optimization profile
+    question: What content does a specific profile context hold?
+  - id: UpdateAgentContext
+    intent: Update a context on an optimization profile
+    question: Can I change the content of an existing profile context?
+  phrasing_ops: 5
   slug: amazon-well-architected-tool-contexts-api
 - baseURL: https://wellarchitected.amazonaws.com
   baseurl_source: declared
   description: The Well Architected Tool Generations API from Amazon Well-Architected Tool — 2 operation(s) for well architected tool generations.
   name: Amazon Well-Architected Tool Well Architected Tool Generations API
+  phrasing_intents:
+  - id: GetAgentRecommendationGeneration
+    intent: Check a recommendation generation
+    question: Has my optimization recommendation generation finished?
+  - id: ListAgentRecommendationGenerations
+    intent: List recommendation generations
+    question: Which recommendation generations have run for a profile?
+  - id: StartAgentRecommendationGeneration
+    intent: Start a recommendation generation
+    question: How do I generate optimization recommendations for a profile?
+  phrasing_ops: 3
   slug: amazon-well-architected-tool-generations-api
 - baseURL: https://wellarchitected.amazonaws.com
   baseurl_source: declared
   description: The Well Architected Tool Goals API from Amazon Well-Architected Tool — 2 operation(s) for well architected tool goals.
   name: Amazon Well-Architected Tool Well Architected Tool Goals API
+  phrasing_intents:
+  - id: CreateAgentGoal
+    intent: Create an optimization goal for a profile
+    question: How do I add a new optimization goal to a profile?
+  - id: ListAgentGoals
+    intent: List optimization goals for a profile
+    question: Which optimization goals are set on a Well-Architected profile?
+  - id: DeleteAgentGoal
+    intent: Delete an optimization goal
+    question: How do I remove a goal from a profile?
+  - id: GetAgentGoal
+    intent: Get an optimization goal
+    question: What pillars and title does a specific goal have?
+  - id: UpdateAgentGoal
+    intent: Update a goal's pillars and title
+    question: Can I change which pillars a goal targets?
+  phrasing_ops: 5
   slug: amazon-well-architected-tool-goals-api
 - baseURL: https://wellarchitected.amazonaws.com
   baseurl_source: declared
   description: The Well Architected Tool Operations API from Amazon Well-Architected Tool — 7 operation(s) for well architected tool operations.
   name: Amazon Well-Architected Tool Well Architected Tool Operations API
+  phrasing_intents:
+  - id: GetReviewTemplateLensReview
+    intent: Get a lens review in a review template
+    question: What notes are recorded for a lens in a review template?
+  - id: UpdateReviewTemplateLensReview
+    intent: Update a lens review in a review template
+    question: Can I edit the notes on a lens in a review template?
+  - id: ListAgentRecommendationItems
+    intent: List items of an optimization recommendation
+    question: What individual optimization items make up a recommendation?
+  - id: ListAgentRecommendations
+    intent: List optimization recommendations for a profile
+    question: Which optimization recommendations are open for my profile?
+  - id: PutAgentRecommendationFeedback
+    intent: Submit feedback on an optimization recommendation
+    question: How do I tell the optimization agent whether a recommendation was implemented?
+  - id: UpdateAgentRecommendationStatus
+    intent: Change a recommendation's status
+    question: How do I close an optimization recommendation?
+  - id: UpdateIntegration
+    intent: Update an integration feature
+    question: How do I update the integration settings for a workload?
+  - id: UpgradeReviewTemplateLensReview
+    intent: Upgrade a lens review in a template
+    question: How do I upgrade a lens review to the latest version?
+  phrasing_ops: 8
   slug: amazon-well-architected-tool-operations-api
 - baseURL: https://wellarchitected.amazonaws.com
   baseurl_source: declared
   description: The Well Architected Tool Reviewtemplates API from Amazon Well-Architected Tool — 2 operation(s) for well architected tool reviewtemplates.
   name: Amazon Well-Architected Tool Well Architected Tool Reviewtemplates API
+  phrasing_intents:
+  - id: CreateReviewTemplate
+    intent: Create a review template
+    question: How do I save a reusable set of questions for future reviews?
+  - id: ListReviewTemplates
+    intent: List review templates
+    question: Which review templates have I saved in Well-Architected Tool?
+  - id: DeleteReviewTemplate
+    intent: Delete a review template
+    question: Can I delete a review template I no longer use?
+  - id: GetReviewTemplate
+    intent: Get a review template
+    question: What lenses and notes does a review template contain?
+  - id: UpdateReviewTemplate
+    intent: Update a review template
+    question: How do I add lenses to an existing review template?
+  phrasing_ops: 5
   slug: amazon-well-architected-tool-reviewtemplates-api
 - baseURL: https://wellarchitected.amazonaws.com
   baseurl_source: declared
   description: The Well Architected Tool Templates API from Amazon Well-Architected Tool — 2 operation(s) for well architected tool templates.
   name: Amazon Well-Architected Tool Well Architected Tool Templates API
+  phrasing_intents:
+  - id: CreateTemplateShare
+    intent: Share a review template with an account or organization
+    question: How do I share a review template with another AWS account?
+  - id: ListTemplateShares
+    intent: List who a review template is shared with
+    question: Which AWS accounts or organizations have access to my review template?
+  - id: DeleteTemplateShare
+    intent: Revoke a review template share
+    question: How do I stop an account from using a template I shared?
+  phrasing_ops: 3
   slug: amazon-well-architected-tool-templates-api
 - baseURL: https://wellarchitected.amazonaws.com
   baseurl_source: declared
   description: The Agent Profiles API from Amazon Well-Architected Tool — 2 operation(s) for agent profiles.
   name: Amazon Well-Architected Tool Agent Profiles API
+  phrasing_intents:
+  - id: CreateAgentProfile
+    intent: Create an optimization profile
+    question: How do I define a new optimization profile for my accounts?
+  - id: ListAgentProfiles
+    intent: List optimization profiles
+    question: Which optimization profiles exist in my account?
+  - id: DeleteAgentProfile
+    intent: Delete an optimization profile
+    question: How do I delete an optimization profile?
+  - id: GetAgentProfile
+    intent: Get an optimization profile
+    question: What pillars and aggregation does a given profile use?
+  - id: UpdateAgentProfile
+    intent: Update an optimization profile
+    question: Can I change the pillars or aggregation of an existing profile?
+  phrasing_ops: 5
   slug: amazon-well-architected-tool-agent-profiles-api
 - baseURL: https://wellarchitected.amazonaws.com
   baseurl_source: declared
   description: The Agent Recommendations API from Amazon Well-Architected Tool — 1 operation(s) for agent recommendations.
   name: Amazon Well-Architected Tool Agent Recommendations API
+  phrasing_intents:
+  - id: GetAgentRecommendation
+    intent: Get an optimization recommendation
+    question: What impact and implementation guidance does a specific optimization recommendation have?
+  phrasing_ops: 1
   slug: amazon-well-architected-tool-agent-recommendations-api
 - baseURL: https://wellarchitected.amazonaws.com
   baseurl_source: declared
   description: The Import Lens API from Amazon Well-Architected Tool — 1 operation(s) for import lens.
   name: Amazon Well-Architected Tool Import Lens API
+  phrasing_intents:
+  - id: ImportLens
+    intent: Import or update a custom lens
+    question: How do I create a custom lens for my workloads?
+  phrasing_ops: 1
   slug: amazon-well-architected-tool-import-lens-api
 - baseURL: https://wellarchitected.amazonaws.com
   baseurl_source: declared
   description: The Profile Summaries API from Amazon Well-Architected Tool — 1 operation(s) for profile summaries.
   name: Amazon Well-Architected Tool Profile Summaries API
+  phrasing_intents:
+  - id: ListProfiles
+    intent: List Well-Architected profiles
+    question: Which Well-Architected profiles exist in my account?
+  phrasing_ops: 1
   slug: amazon-well-architected-tool-profile-summaries-api
 - baseURL: https://wellarchitected.amazonaws.com
   baseurl_source: declared
   description: The Profile Template API from Amazon Well-Architected Tool — 1 operation(s) for profile template.
   name: Amazon Well-Architected Tool Profile Template API
+  phrasing_intents:
+  - id: GetProfileTemplate
+    intent: Get the profile template
+    question: What does the default profile template look like?
+  phrasing_ops: 1
   slug: amazon-well-architected-tool-profile-template-api
 - baseURL: https://wellarchitected.amazonaws.com
   baseurl_source: declared
   description: The Share Invitations API from Amazon Well-Architected Tool — 2 operation(s) for share invitations.
   name: Amazon Well-Architected Tool Share Invitations API
+  phrasing_intents:
+  - id: ListShareInvitations
+    intent: List share invitations
+    question: Who has been invited to share a workload or lens?
+  - id: UpdateShareInvitation
+    intent: Accept or decline a share invitation
+    question: How do I accept a share invitation for a workload?
+  phrasing_ops: 2
   slug: amazon-well-architected-tool-share-invitations-api
 - baseURL: https://wellarchitected.amazonaws.com
   baseurl_source: declared
   description: The Workloads Summaries API from Amazon Well-Architected Tool — 1 operation(s) for workloads summaries.
   name: Amazon Well-Architected Tool Workloads Summaries API
+  phrasing_intents:
+  - id: ListWorkloads
+    intent: List Workload summaries
+    question: Which workloads have I set up in Well-Architected Tool?
+  phrasing_ops: 1
   slug: amazon-well-architected-tool-workloads-summaries-api
 arazzos:
 - description: Read a lens review and record lens-level and pillar-level notes on it.
@@ -3139,7 +3419,7 @@ plans:
 - name: Amazon Well-Architected Tool Plans Pricing
   plan_count: 1
   slug: amazon-well-architected-tool-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: Amazon Well-Architected Tool Rate Limits
@@ -3182,7 +3462,7 @@ rules:
   slug: amazon-well-architected-tool-spectral-rules
 score:
   band: exemplar
-  composite: 70.2
+  composite: 70.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -3197,22 +3477,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 67.87
+    base: 67.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.2
+    uncapped: 69.95
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 80.0
     catalog_earned_first_party: 8.0
     catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 76.6
     contract_governance: 31.8
-    contract_quality: 84.9
-    developer_ergonomics: 70.2
+    contract_quality: 85.2
+    developer_ergonomics: 68.6
     discoverability: 88.3
     operational_transparency: 35.7
   jurisdiction:
@@ -3227,8 +3507,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 95.7
-      total: 23
+      marker_coverage: 100.0
+      total: 22
     mcp: first-party
   regulatory:
     applies: true
@@ -3236,8 +3516,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

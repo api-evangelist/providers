@@ -4,6 +4,6 @@ layout: provider
 name: cqrs
 nav: Providers
 network: true
-random_paper: 25
+random_paper: 21
 slug: cqrs
 ---

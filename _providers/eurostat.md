@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -203,7 +205,7 @@ apis:
     question: How do I pull time series data from an Eurostat statistics dataset?
   phrasing_ops: 1
   slug: eurostat-statistics-data-queries-api
-artifact_total: 28
+artifact_total: 29
 collections:
 - collection_type: open
   name: Eurostat SDMX RESTful Async API
@@ -230,6 +232,60 @@ collections:
   name: Eurostat SDMX RESTful Async Statistics data queries API
   slug: open-eurostat-statistics-data-queries-api
 common:
+- group: design
+  href: https://artifacts.apis.io/eurostat/rules/eurostat-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/eurostat-rules.yml
+- group: design
+  href: https://artifacts.apis.io/eurostat/rules/eurostat-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/eurostat-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/eurostat/vocabulary/eurostat-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/eurostat-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/eurostat/errors/eurostat-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/eurostat-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/eurostat/conformance/eurostat-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/eurostat-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/eurostat/overlays/eurostat-async-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/eurostat-async-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/eurostat/hosts/eurostat-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/eurostat-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/eurostat/vendors/eurostat-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/eurostat-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/eurostat/packages/eurostat-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/eurostat-packages.yml
+- group: build
+  href: https://artifacts.apis.io/eurostat/packages/eurostat-packages.yml
+  title: ''
+  type: Packages
+  url: packages/eurostat-packages.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://commission.europa.eu/privacy-policy-websites-managed-european-commission_en
 - group: commercial
   title: ''
   type: TermsOfService
@@ -330,15 +386,15 @@ network: true
 overview: 'Eurostat publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Async API, Catalogue queries API, SDMX 2.1 Data queries API, and 9 more. Tagged areas include Statistics, European Union, Open Data, Demographics, and Economy.
 
 
-  The Eurostat catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Eurostat catalog on APIs.io includes 2 Spectral governance rulesets.
 
 
-  Eurostat''s developer surface includes support, documentation, engineering blog, pricing, FAQ, and 12 more developer resources.'
+  Eurostat''s developer surface includes support, documentation, engineering blog, pricing, FAQ, and 23 more developer resources.'
 plans:
 - name: Eurostat Plans Pricing
   plan_count: 1
   slug: eurostat-plans-pricing
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 4
   name: Eurostat Rate Limits
@@ -355,33 +411,45 @@ rules:
     info: 2
     warn: 4
   slug: eurostat-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 78
+  extends:
+  - spectral:oas
+  name: Eurostat API Rules
+  rule_count: 37
+  severity_counts:
+    error: 35
+    hint: 0
+    info: 1
+    warn: 1
+  slug: eurostat-rules
 score:
   band: thin
-  composite: 33.0
+  composite: 38.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.41
+      contribution: -0.09
       facet: regulatory
       mean: 13.3
-      score: 3.9
+      score: 12.7
       weight: 0.15
-    base: 34.4
+    base: 38.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.99
+    uncapped: 38.74
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 45.3
+    artifact_dirs: 28
+    catalog_earned: 47.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.8
+    catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.7
   facets:
-    access_clarity: 21.3
-    contract_governance: 9.8
+    access_clarity: 29.8
+    contract_governance: 22.0
     contract_quality: 52.2
-    developer_ergonomics: 28.6
+    developer_ergonomics: 34.9
     discoverability: 67.9
     operational_transparency: 26.2
   jurisdiction:
@@ -392,20 +460,22 @@ score:
   previous_composite: 33.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 8
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 3.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 12.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

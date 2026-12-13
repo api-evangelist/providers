@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.1
-  scored_at: '2026-11-28'
+  score: 36.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -60,46 +62,187 @@ apis:
   baseurl_source: declared
   description: The Access Preview API from Amazon IAM Access Analyzer — 3 operation(s) for access preview.
   name: Amazon IAM Access Analyzer Access Preview API
+  phrasing_intents:
+  - id: CreateAccessPreview
+    intent: Preview IAM permissions before deploying
+    question: Can I preview IAM Access Analyzer findings for a resource before I deploy its permissions?
+  - id: ListAccessPreviews
+    intent: List access previews for an analyzer
+    question: Which access previews have been generated for my analyzer?
+  - id: GetAccessPreview
+    intent: Get an access preview
+    question: What does a specific access preview contain?
+  - id: ListAccessPreviewFindings
+    intent: List findings from an access preview
+    question: What findings did an access preview generate?
+  phrasing_ops: 4
   slug: amazon-iam-access-analyzer-access-preview-api
 - baseURL: https://access-analyzer.amazonaws.com
   baseurl_source: declared
   description: The Analyzed Resource API from Amazon IAM Access Analyzer — 1 operation(s) for analyzed resource.
   name: Amazon IAM Access Analyzer Analyzed Resource API
+  phrasing_intents:
+  - id: GetAnalyzedResource
+    intent: Get one analyzed resource
+    question: What did Access Analyzer find when it analyzed a specific resource?
+  - id: ListAnalyzedResources
+    intent: List analyzed resources
+    question: Which resources of a given type has my analyzer checked?
+  phrasing_ops: 2
   slug: amazon-iam-access-analyzer-analyzed-resource-api
 - baseURL: https://access-analyzer.amazonaws.com
   baseurl_source: declared
   description: The Analyzer API from Amazon IAM Access Analyzer — 4 operation(s) for analyzer.
   name: Amazon IAM Access Analyzer API
+  phrasing_intents:
+  - id: GetFindingsStatistics
+    intent: Get aggregated findings statistics
+    question: How do I see aggregated statistics for findings across my analyzers?
+  - id: CreateAnalyzer
+    intent: Create an analyzer
+    question: How do I create an analyzer to monitor external access?
+  - id: ListAnalyzers
+    intent: List analyzers
+    question: Which analyzers exist in my account?
+  - id: GetAnalyzer
+    intent: Get an analyzer
+    question: What type and configuration does a given analyzer have?
+  - id: UpdateAnalyzer
+    intent: Update an analyzer's configuration
+    question: How do I change the configuration of an existing analyzer?
+  - id: DeleteAnalyzer
+    intent: Delete an analyzer
+    question: How do I delete an analyzer and stop monitoring?
+  - id: CreateArchiveRule
+    intent: Create an archive rule
+    question: How do I automatically archive findings that match a filter?
+  - id: ListArchiveRules
+    intent: List an analyzer's archive rules
+    question: Which archive rules are set on an analyzer?
+  phrasing_ops: 11
   slug: amazon-iam-access-analyzer-analyzer-api
 - baseURL: https://access-analyzer.amazonaws.com
   baseurl_source: declared
   description: The Archive Rule API from Amazon IAM Access Analyzer — 1 operation(s) for archive rule.
   name: Amazon IAM Access Analyzer Archive Rule API
+  phrasing_intents:
+  - id: ApplyArchiveRule
+    intent: Retroactively archive findings matching a rule
+    question: Can I apply an archive rule to findings that already exist?
+  - id: CreateArchiveRule
+    intent: Create an archive rule for an analyzer
+    question: How do I automatically archive findings that match certain criteria?
+  - id: ListArchiveRules
+    intent: List archive rules for an analyzer
+    question: Which archive rules are set up for my analyzer?
+  - id: GetArchiveRule
+    intent: Get an archive rule
+    question: What criteria does a specific archive rule use?
+  - id: UpdateArchiveRule
+    intent: Update an archive rule's criteria
+    question: Can I change the filter on an existing archive rule?
+  - id: DeleteArchiveRule
+    intent: Delete an archive rule
+    question: How do I remove an archive rule from an analyzer?
+  phrasing_ops: 6
   slug: amazon-iam-access-analyzer-archive-rule-api
 - baseURL: https://access-analyzer.amazonaws.com
   baseurl_source: declared
   description: The Finding API from Amazon IAM Access Analyzer — 2 operation(s) for finding.
   name: Amazon IAM Access Analyzer Finding API
+  phrasing_intents:
+  - id: GetFinding
+    intent: Get an access analyzer finding
+    question: What does a specific finding from an external access analyzer say?
+  - id: ListFindings
+    intent: List findings from an analyzer
+    question: Which findings has an external access analyzer found?
+  - id: UpdateFindings
+    intent: Archive or reactivate findings
+    question: How do I archive findings that are no longer relevant?
+  phrasing_ops: 3
   slug: amazon-iam-access-analyzer-finding-api
 - baseURL: https://access-analyzer.amazonaws.com
   baseurl_source: declared
   description: The Policy API from Amazon IAM Access Analyzer — 3 operation(s) for policy.
   name: Amazon IAM Access Analyzer Policy API
+  phrasing_intents:
+  - id: CancelPolicyGeneration
+    intent: Cancel a policy generation job
+    question: How do I stop a policy generation request that's still running?
+  - id: GetGeneratedPolicy
+    intent: Get a generated policy
+    question: How do I retrieve the policy Access Analyzer generated for a principal?
+  - id: CheckAccessNotGranted
+    intent: Check whether a policy denies specific access
+    question: How do I verify that a policy does not grant access to certain actions?
+  - id: CheckNoNewAccess
+    intent: Check whether an updated policy grants new access
+    question: How do I compare an updated policy against the existing one to catch new permissions?
+  - id: CheckNoPublicAccess
+    intent: Check whether a resource policy allows public access
+    question: How do I check if a bucket policy could allow public access?
+  - id: ListPolicyGenerations
+    intent: List policy generation jobs
+    question: Which policy generation jobs have I requested recently?
+  - id: StartPolicyGeneration
+    intent: Start generating a policy for a principal
+    question: How do I generate a policy for a user or role from CloudTrail logs?
+  - id: ValidatePolicy
+    intent: Validate a policy for issues
+    question: How do I find issues in a policy and get recommendations?
+  phrasing_ops: 8
   slug: amazon-iam-access-analyzer-policy-api
 - baseURL: https://access-analyzer.amazonaws.com
   baseurl_source: declared
   description: The Resource API from Amazon IAM Access Analyzer — 1 operation(s) for resource.
   name: Amazon IAM Access Analyzer Resource API
+  phrasing_intents:
+  - id: StartResourceScan
+    intent: Scan a resource's policies for external access
+    question: How do I check whether a resource's policies allow external access?
+  phrasing_ops: 1
   slug: amazon-iam-access-analyzer-resource-api
 - baseURL: https://access-analyzer.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon IAM Access Analyzer — 2 operation(s) for tags.
   name: Amazon IAM Access Analyzer Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on an Access Analyzer resource
+    question: Which tags are applied to an Access Analyzer resource?
+  - id: TagResource
+    intent: Tag an Access Analyzer resource
+    question: How do I add a tag to an Access Analyzer resource?
+  - id: UntagResource
+    intent: Remove tags from an Access Analyzer resource
+    question: How do I remove a tag from an Access Analyzer resource?
+  phrasing_ops: 3
   slug: amazon-iam-access-analyzer-tags-api
 - baseURL: https://access-analyzer.amazonaws.com
   baseurl_source: declared
   description: The Iam Access Analyzer Operations API from Amazon IAM Access Analyzer — 5 operation(s) for iam access analyzer operations.
   name: Amazon IAM Access Analyzer Iam Access Analyzer Operations API
+  phrasing_intents:
+  - id: CreateServiceLinkedAnalyzer
+    intent: Create a service-linked analyzer
+    question: How does a service create an analyzer on my behalf?
+  - id: DeleteServiceLinkedAnalyzer
+    intent: Delete a service-linked analyzer
+    question: Can I delete a service-linked analyzer that a managing service still uses?
+  - id: GenerateFindingRecommendation
+    intent: Create a recommendation for a finding
+    question: How do I generate a recommendation for an unused permissions finding?
+  - id: GetFindingRecommendation
+    intent: Get a finding recommendation
+    question: What does a recommendation say about a finding?
+  - id: GetFindingV2
+    intent: Get a finding
+    question: What does a finding say about a resource's permissions?
+  - id: ListFindingsV2
+    intent: List findings
+    question: Which findings has my analyzer found?
+  phrasing_ops: 6
   slug: amazon-iam-access-analyzer-operations-api
 artifact_total: 534
 collections:
@@ -1902,7 +2045,7 @@ plans:
 - name: Amazon IAM Access Analyzer Plans Pricing
   plan_count: 3
   slug: amazon-iam-access-analyzer-plans-pricing
-random_paper: 14
+random_paper: 12
 rate_limits:
 - limit_count: 3
   name: Amazon IAM Access Analyzer Rate Limits
@@ -1945,7 +2088,7 @@ rules:
   slug: amazon-iam-access-analyzer-spectral-rules
 score:
   band: exemplar
-  composite: 73.3
+  composite: 73.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1960,22 +2103,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 70.94
+    base: 71.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.26
+    uncapped: 73.54
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 84.0
     catalog_earned_first_party: 12.0
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 70.2
     contract_governance: 31.8
-    contract_quality: 81.0
-    developer_ergonomics: 81.5
+    contract_quality: 81.7
+    developer_ergonomics: 82.0
     discoverability: 91.1
     operational_transparency: 57.1
   previous_composite: 73.3
@@ -1985,8 +2128,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 90.0
-      total: 10
+      marker_coverage: 100.0
+      total: 9
     mcp: derived
     skills: derived
   regulatory:
@@ -1995,8 +2138,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

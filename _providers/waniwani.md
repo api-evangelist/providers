@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-28'
+  score: 33.1
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The WaniWani AI-distribution platform and its hosted MCP server — build MCP funnels with the open-source SDK/CLI, operate environments, API keys, analytics and sessions via the OAuth 2.1 MCP server.
@@ -216,6 +218,18 @@ common:
   title: ''
   type: Attestations
   url: compliance/waniwani-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/waniwani-ai/sdk
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/waniwani-ai/mcp-distribution-template
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/waniwani-ai/alpic-x-waniwani-demo
 created: '2026-07-17'
 description: 'Waniwani is an AI distribution platform: it helps companies build, deploy, and optimize AI apps — lightweight services built on the Model Context Protocol (MCP) that represent a product inside AI conversations on ChatGPT, Claude, Gemini, and Perplexity. The platform spans an AI app builder, synthetic-buyer monitoring, full-funnel analytics, and continuous compliance monitoring (GDPR, EU AI Act, DORA, SOC 2). Its open-source TypeScript SDK (@waniwani/sdk) and CLI (@waniwani/cli) let any quote-based vendor — insurance, mortgage, software, home services — build multi-step conversational funnels (lead generation, booking, quotes) that compile to a single MCP tool, backed by a hosted MCP server for operating the platform from an AI client. Backed by an $8M seed round led by Seedcamp.'
 image: https://compliance.waniwani.ai/brand/logo
@@ -231,8 +245,8 @@ network: true
 overview: 'Waniwani is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, MCP, AI Distribution, and Conversational AI.
 
 
-  Waniwani''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, pricing, support, and 29 more developer resources.'
-random_paper: 4
+  Waniwani''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, pricing, support, and 32 more developer resources.'
+random_paper: 22
 scopes:
 - name: Waniwani Scopes
   scope_count: 25
@@ -240,7 +254,7 @@ scopes:
   summary_line: 25 scopes
 score:
   band: developing
-  composite: 44.0
+  composite: 44.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -249,9 +263,9 @@ score:
       mean: 16.6
       score: 43.4
       weight: 0.15
-    base: 39.99
+    base: 40.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.01
+    uncapped: 44.07
   coverage:
     artifact_dirs: 25
     catalog_earned: 37.0
@@ -259,12 +273,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 85.7
+    developer_ergonomics: 86.0
     discoverability: 75.0
     operational_transparency: 35.7
   previous_composite: 44.0
@@ -278,8 +292,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 43.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

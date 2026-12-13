@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 1
@@ -81,31 +83,115 @@ apis:
   baseurl_source: declared
   description: Manage AI agent registrations
   name: Barndoor Agents API
+  phrasing_intents:
+  - id: getAgentCounts
+    intent: Count registered agents
+    question: How many internal and external agents are registered?
+  - id: unregisterAgent
+    intent: Unregister an agent
+    question: How do I unregister an agent without deleting its directory?
+  - id: getAgent
+    intent: Get an agent's details
+    question: What application directory is an agent configured with?
+  - id: listAgents
+    intent: List registered agents
+    question: Which agents are registered on the platform?
+  - id: registerAgent
+    intent: Register an agent
+    question: How do I register a new agent with Barndoor?
+  phrasing_ops: 5
   slug: barndoor-agents-api
 - baseURL: https://{organization_id}.platform.barndoor.ai
   baseurl_source: declared
   description: Manage OAuth connections to MCP servers
   name: Barndoor Connections API
+  phrasing_intents:
+  - id: deleteConnection
+    intent: Disconnect from a server
+    question: How do I disconnect from a server and remove my credentials?
+  - id: getConnectionStatus
+    intent: Check a server connection
+    question: Is my connection to a server still active?
+  - id: initiateConnection
+    intent: Start an OAuth connection to a server
+    question: How do I start the OAuth flow to connect to a server?
+  phrasing_ops: 3
   slug: barndoor-connections-api
 - baseURL: https://{organization_id}.platform.barndoor.ai
   baseurl_source: declared
   description: Proxy requests to MCP servers
   name: Barndoor MCP Proxy API
+  phrasing_intents:
+  - id: proxyMcpRequest
+    intent: Proxy an MCP JSON-RPC request
+    question: How do I send a JSON-RPC request to a third-party MCP server?
+  - id: proxySSERequest
+    intent: Stream events from an MCP server
+    question: How do I get real-time events from a third-party server?
+  phrasing_ops: 2
   slug: barndoor-mcp-proxy-api
 - baseURL: https://{organization_id}.platform.barndoor.ai
   baseurl_source: declared
   description: Manage access control policies for agents and servers
   name: Barndoor Policies API
+  phrasing_intents:
+  - id: clone_policy_admin_v2_policies__policy_id__clone_post
+    intent: Clone a policy
+    question: How do I make a copy of an existing policy?
+  - id: disable_restriction_admin_policies_restrictions_disable__restriction_name__put
+    intent: Disable a policy restriction
+    question: How do I turn off a policy restriction for one agent?
+  - id: enable_restriction_admin_policies_restrictions_enable__restriction_name__put
+    intent: Enable a policy restriction
+    question: How do I re-enable a policy restriction for one agent?
+  - id: get_filter_definitions_admin_v2_policies_filter_definitions_get
+    intent: List policy filter categories
+    question: What filter categories are available for the policies list?
+  - id: get_policies_summary_admin_v2_policies_summary_get
+    intent: Summarize policies by status
+    question: How many policies are in each status?
+  - id: get_policy_admin_v2_policies__policy_id__get
+    intent: Get a policy
+    question: What rules and status does a specific policy have?
+  - id: update_policy_admin_v2_policies__policy_id__patch
+    intent: Update a policy
+    question: How do I change the rules or status of an existing policy?
+  - id: list_policies_admin_v2_policies_get
+    intent: List policies
+    question: Which policies apply to a particular MCP server?
+  phrasing_ops: 10
   slug: barndoor-policies-api
 - baseURL: https://{organization_id}.platform.barndoor.ai
   baseurl_source: declared
   description: The Policy API from Barndoor — 1 operation(s) for policy.
   name: Barndoor Policy API
+  phrasing_intents:
+  - id: publish_cerbos_policy_admin_policy_post
+    intent: Publish a Cerbos policy
+    question: How do I publish a new policy to Cerbos?
+  phrasing_ops: 1
   slug: barndoor-policy-api
 - baseURL: https://{organization_id}.platform.barndoor.ai
   baseurl_source: declared
   description: Manage MCP server instances
   name: Barndoor Servers API
+  phrasing_intents:
+  - id: createServer
+    intent: Create an MCP server
+    question: How do I create a new MCP server from a directory template?
+  - id: listServers
+    intent: List MCP servers
+    question: Which MCP servers are available to my organization?
+  - id: deleteServer
+    intent: Delete an MCP server
+    question: What happens to user connections when an MCP server is deleted?
+  - id: getServer
+    intent: Get an MCP server's details
+    question: What is the connection status of a specific MCP server?
+  - id: updateServer
+    intent: Update an MCP server's configuration
+    question: How do I change the OAuth credentials on an existing MCP server?
+  phrasing_ops: 5
   slug: barndoor-servers-api
 artifact_total: 156
 collections:
@@ -680,7 +766,7 @@ plans:
 - name: Barndoor Plans Pricing
   plan_count: 3
   slug: barndoor-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 6
   name: Barndoor Rate Limits
@@ -711,7 +797,7 @@ rules:
   slug: barndoor-spectral-rules
 score:
   band: strong
-  composite: 59.7
+  composite: 60.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -721,9 +807,9 @@ score:
       score: 27.5
       weight: 0.15
     - against: base
-      contribution: 2.94
+      contribution: 3.42
       facet: open_source
-      score: 85.0
+      score: 89.6
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -731,27 +817,27 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.62
+    base: 55.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.71
+    uncapped: 59.98
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 34
     catalog_earned: 69.0
     catalog_earned_first_party: 12.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 68.1
     contract_governance: 27.3
     contract_quality: 67.3
-    developer_ergonomics: 48.8
+    developer_ergonomics: 47.7
     discoverability: 75.0
     operational_transparency: 35.7
   open_source:
     applies: true
-    score: 85.0
+    score: 89.6
   previous_composite: 59.7
   provenance:
     agentic_access: derived
@@ -767,8 +853,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

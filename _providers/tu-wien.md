@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-28'
+  score: 24.1
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Public REST API of the TU Wien Research Data repository, running InvenioRDM 14.0. Records, communities, affiliations, funders and vocabularies are readable anonymously; /api/names returns 403 without '
@@ -243,6 +245,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/tu-wien-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/tu-wien-datalab/aqueduct
 created: '2026-06-03'
 description: 'TU Wien (Vienna University of Technology) is Austria''s largest science and technology university, founded in 1815, with more than 30,000 students across eight faculties. It operates no central developer portal, publishes no API key issuance page and offers no unified developer credential, and most of what looks like a TU Wien API is a product it bought rather than built. What it does operate is real and unusually varied for the cohort: a self-hosted InvenioRDM research-data repository whose REST API answers anonymously, two live OAI-PMH endpoints, a DSpace-CRIS institutional repository, the TISS student-information REST API (versioned, structured errors, documentation behind TU Wien SSO), a SAML 2.0 identity provider registered in the ACOnet/eduID.at federation and interfederated into eduGAIN, and — the one genuinely engineered contract — the FUNDify funding API, written and maintained by TU Wien Campus Software Development for the Austrian RIS Synergy network the university
   led. Its library discovery layer is a tenant surface on the OBVSG consortium''s Ex Libris Primo platform, not TU Wien engineering. Conformance is concentrated in research infrastructure: OAI-PMH 2.0, DataCite, ORCID and SAML are all verified live; SCIM, LTI, OneRoster, Ed-Fi, Caliper and QTI are absent.'
@@ -275,12 +281,12 @@ overview: 'TU Wien publishes 1 API contract, indexed on the [APIs.io](https://ap
   The TU Wien catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  TU Wien''s developer surface includes documentation, API reference, engineering blog, authentication, code examples, and 32 more developer resources.'
+  TU Wien''s developer surface includes documentation, API reference, engineering blog, authentication, code examples, and 33 more developer resources.'
 plans:
 - name: TU Wien Plans Pricing
   plan_count: 2
   slug: tu-wien-plans-pricing
-random_paper: 11
+random_paper: 13
 rate_limits:
 - limit_count: 1
   name: TU Wien Rate Limits
@@ -305,7 +311,7 @@ scopes:
   summary_line: 4 scopes
 score:
   band: developing
-  composite: 40.5
+  composite: 43.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -314,9 +320,14 @@ score:
       mean: 18.4
       score: 40.2
       weight: 0.15
-    base: 37.21
+    - against: base
+      contribution: 2.17
+      facet: open_source
+      score: 60.0
+      weight: 0.1
+    base: 38.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.48
+    uncapped: 43.75
   coverage:
     artifact_dirs: 24
     catalog_earned: 55.5
@@ -324,12 +335,12 @@ score:
     catalog_gap: 59.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.2
   facets:
     access_clarity: 31.9
     contract_governance: 15.2
     contract_quality: 54.9
-    developer_ergonomics: 31.0
+    developer_ergonomics: 36.5
     discoverability: 66.1
     operational_transparency: 19.0
   jurisdiction:
@@ -340,6 +351,9 @@ score:
     regions:
     - dach
     - europe
+  open_source:
+    applies: true
+    score: 60.0
   previous_composite: 40.5
   provenance:
     conformance: derived
@@ -354,8 +368,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

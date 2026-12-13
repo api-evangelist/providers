@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-28'
+  score: 29.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://ob.tmbl.com.au/tmbank/cds-au/v1/banking/products
@@ -237,7 +239,7 @@ overview: 'Teachers Mutual Bank publishes 1 API contract, indexed on the [APIs.i
 
 
   Teachers Mutual Bank''s developer surface includes authentication, API reference, getting-started guide, documentation, support, and 21 more developer resources.'
-random_paper: 11
+random_paper: 25
 rate_limits:
 - limit_count: 2
   name: Teachers Mutual Bank Rate Limits
@@ -262,7 +264,7 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: developing
-  composite: 42.9
+  composite: 42.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -271,9 +273,9 @@ score:
       mean: 20.4
       score: 33.1
       weight: 0.15
-    base: 41.02
+    base: 40.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.93
+    uncapped: 42.67
   coverage:
     artifact_dirs: 26
     catalog_earned: 49.5
@@ -281,12 +283,12 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 17.0
     contract_governance: 18.2
     contract_quality: 48.7
-    developer_ergonomics: 56.5
+    developer_ergonomics: 55.2
     discoverability: 73.2
     operational_transparency: 35.7
   jurisdiction:
@@ -316,8 +318,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 33.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

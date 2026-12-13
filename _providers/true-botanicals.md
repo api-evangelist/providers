@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.5
-  scored_at: '2026-11-28'
+  score: 26.9
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: The Universal Commerce Protocol shopping service True Botanicals serves at its own domain. A POST to /api/ucp/mcp answers an unauthenticated MCP tools/list with 13 tools — search_catalog, lookup_catal
@@ -187,7 +189,7 @@ plans:
 - name: True Botanicals Plans Pricing
   plan_count: 0
   slug: true-botanicals-plans-pricing
-random_paper: 15
+random_paper: 9
 rate_limits:
 - limit_count: 2
   name: True Botanicals Rate Limits
@@ -199,7 +201,7 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 27.9
+  composite: 27.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -208,9 +210,9 @@ score:
       mean: 15.1
       score: 28.4
       weight: 0.15
-    base: 25.89
+    base: 25.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.89
+    uncapped: 27.75
   coverage:
     artifact_dirs: 22
     catalog_earned: 45.0
@@ -218,12 +220,12 @@ score:
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 30.4
+    developer_ergonomics: 29.7
     discoverability: 75.0
     operational_transparency: 19.0
   previous_composite: 27.9
@@ -237,8 +239,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

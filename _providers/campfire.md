@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.4
-  scored_at: '2026-11-28'
+  score: 53.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 235
   human_in_the_loop: 2
@@ -380,7 +382,7 @@ apis:
     question: What currencies are set up for my customer?
   phrasing_ops: 26
   slug: campfire-settings-api
-artifact_total: 36
+artifact_total: 88
 asyncapis:
 - description: ''
   name: Campfire Webhooks
@@ -423,6 +425,50 @@ collections:
   name: Campfire Developer APIs Accounts Payable Settings API
   slug: open-campfire-settings-api
 common:
+- group: design
+  href: https://artifacts.apis.io/campfire/rules/campfire-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/campfire-rules.yml
+- group: design
+  href: https://artifacts.apis.io/campfire/json-ld/campfire-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/campfire-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/campfire/vocabulary/campfire-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/campfire-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/campfire/a2a/campfire-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/campfire-a2a.yml
+- group: build
+  href: https://artifacts.apis.io/campfire/mcp/campfire-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/campfire-tool-crosswalk.yml
+- group: other
+  href: https://artifacts.apis.io/campfire/hosts/campfire-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/campfire-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/campfire/integrations/campfire-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/campfire-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/campfire/vendors/campfire-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/campfire-vendors.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.campfire.ai/
 - group: company
   title: ''
   type: BlogRSS
@@ -602,6 +648,165 @@ common:
 created: '2026-07-17'
 description: Campfire is an AI-native ERP built for high-growth startups and mid-market finance teams outgrowing QuickBooks or Xero, or replacing NetSuite and Sage Intacct. It automates core accounting work — general ledger, bank reconciliation, accounts payable and receivable, revenue recognition, close management, and financial reporting — with an AI assistant (Ember). Campfire ships developer-first REST APIs (188 paths / 362 operations across Cash Management, Core Accounting, Accounts Payable/Receivable, Revenue Recognition, Financial Statements, and Integrations), an official hosted Model Context Protocol (MCP) server, and outbound webhooks. Founded 2023; backed by Accel, Ribbit Capital, Foundation Capital, Capital49, and Y Combinator.
 image: https://cdn.sanity.io/images/zu7n19wi/production/97e3241f607c6a5bfab50ffb0bcdb75b63fd5071-9781x5136.png?rect=0,13,9781,5111&w=1200&h=627&fit=crop&auto=format
+json_schemas:
+- name: AccountingBillPayment
+  property_count: 18
+  slug: campfire-accounting-bill-payment
+- name: AccountingBill
+  property_count: 60
+  slug: campfire-accounting-bill
+- name: AccountingCreditMemo
+  property_count: 50
+  slug: campfire-accounting-credit-memo
+- name: AccountingDebitMemo
+  property_count: 41
+  slug: campfire-accounting-debit-memo
+- name: AccountingInvoice
+  property_count: 112
+  slug: campfire-accounting-invoice
+- name: BankAccount
+  property_count: 34
+  slug: campfire-bank-account
+- name: BankFeed
+  property_count: 4
+  slug: campfire-bank-feed
+- name: BankTransaction
+  property_count: 33
+  slug: campfire-bank-transaction
+- name: BillDraftRead
+  property_count: 25
+  slug: campfire-bill-draft-read
+- name: BulkMatchTransactionRequest
+  property_count: 1
+  slug: campfire-bulk-match-transaction-request
+- name: ChartAccount
+  property_count: 37
+  slug: campfire-chart-account
+- name: ChartAccountSettings
+  property_count: 62
+  slug: campfire-chart-account-settings
+- name: ChartEntity
+  property_count: 51
+  slug: campfire-chart-entity
+- name: ChartTransaction
+  property_count: 92
+  slug: campfire-chart-transaction
+- name: ConfirmTransactionSelectionRequest
+  property_count: 2
+  slug: campfire-confirm-transaction-selection-request
+- name: ContractCustomer
+  property_count: 82
+  slug: campfire-contract-customer
+- name: Contract
+  property_count: 60
+  slug: campfire-contract
+- name: Department
+  property_count: 13
+  slug: campfire-department
+- name: File
+  property_count: 17
+  slug: campfire-file
+- name: FixedAssetClass
+  property_count: 14
+  slug: campfire-fixed-asset-class
+- name: FixedAsset
+  property_count: 54
+  slug: campfire-fixed-asset
+- name: JournalEntry
+  property_count: 49
+  slug: campfire-journal-entry
+- name: PaginatedBankTransactionList
+  property_count: 4
+  slug: campfire-paginated-bank-transaction-list
+- name: PaginatedReconciliationReportV2ListList
+  property_count: 4
+  slug: campfire-paginated-reconciliation-report-v2-list-list
+- name: PaginatedReconciliationReportV2SourceTransactionListList
+  property_count: 4
+  slug: campfire-paginated-reconciliation-report-v2-source-transaction-list-list
+- name: PatchedAccountingBill
+  property_count: 60
+  slug: campfire-patched-accounting-bill
+- name: PatchedAccountingCreditMemo
+  property_count: 50
+  slug: campfire-patched-accounting-credit-memo
+- name: PatchedAccountingDebitMemo
+  property_count: 41
+  slug: campfire-patched-accounting-debit-memo
+- name: PatchedAccountingInvoice
+  property_count: 112
+  slug: campfire-patched-accounting-invoice
+- name: PatchedBankAccount
+  property_count: 34
+  slug: campfire-patched-bank-account
+- name: PatchedBankTransaction
+  property_count: 33
+  slug: campfire-patched-bank-transaction
+- name: PatchedChartAccount
+  property_count: 37
+  slug: campfire-patched-chart-account
+- name: PatchedChartAccountSettings
+  property_count: 62
+  slug: campfire-patched-chart-account-settings
+- name: PatchedChartEntity
+  property_count: 51
+  slug: campfire-patched-chart-entity
+- name: PatchedChartTransaction
+  property_count: 92
+  slug: campfire-patched-chart-transaction
+- name: PatchedContractCustomer
+  property_count: 82
+  slug: campfire-patched-contract-customer
+- name: PatchedContract
+  property_count: 60
+  slug: campfire-patched-contract
+- name: PatchedFile
+  property_count: 17
+  slug: campfire-patched-file
+- name: PatchedJournalEntry
+  property_count: 49
+  slug: campfire-patched-journal-entry
+- name: PatchedProduct
+  property_count: 44
+  slug: campfire-patched-product
+- name: PatchedReconciliationReportV2
+  property_count: 61
+  slug: campfire-patched-reconciliation-report-v2
+- name: PatchedRevenueTransaction
+  property_count: 84
+  slug: campfire-patched-revenue-transaction
+- name: PatchedVendor
+  property_count: 67
+  slug: campfire-patched-vendor
+- name: PatchedWebhook
+  property_count: 9
+  slug: campfire-patched-webhook
+- name: Product
+  property_count: 44
+  slug: campfire-product
+- name: ReconciliationReportV2
+  property_count: 61
+  slug: campfire-reconciliation-report-v2
+- name: RevenueTransaction
+  property_count: 84
+  slug: campfire-revenue-transaction
+- name: TrialBalanceResponse
+  property_count: 5
+  slug: campfire-trial-balance-response
+- name: Vendor
+  property_count: 67
+  slug: campfire-vendor
+- name: WebhookEvent
+  property_count: 8
+  slug: campfire-webhook-event
+- name: Webhook
+  property_count: 9
+  slug: campfire-webhook
+jsonld:
+- class_count: 120
+  name: Campfire Context
+  property_count: 452
+  slug: campfire-context
 layout: provider
 mcp_servers:
 - description: 'Campfire exposes an official hosted (remote HTTP) MCP server that maps 12 tools directly onto its accounting, company-data, financial-reporting, and revenue/budget API endpoints, so AI tools (Cursor, '
@@ -614,11 +819,11 @@ network: true
 overview: 'Campfire publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Accounts Payable API, Accounts Receivable API, Bank Reconciliation API, and 9 more. Tagged areas include Company, Accounting, ERP, Finance, and Revenue Recognition.
 
 
-  The Campfire catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Campfire catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Campfire''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 31 more developer resources.'
-random_paper: 7
+  Campfire''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 40 more developer resources.'
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -639,7 +844,7 @@ scopes:
   summary_line: 3 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 55.1
+  composite: 60.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -654,24 +859,24 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 49.52
+    base: 54.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.07
+    uncapped: 60.48
   coverage:
-    artifact_dirs: 36
-    catalog_earned: 41.5
+    artifact_dirs: 43
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.4
   facets:
     access_clarity: 53.2
-    contract_governance: 31.8
-    contract_quality: 52.0
-    developer_ergonomics: 58.9
+    contract_governance: 35.6
+    contract_quality: 65.4
+    developer_ergonomics: 57.6
     discoverability: 75.0
-    operational_transparency: 21.4
+    operational_transparency: 35.7
   previous_composite: 55.1
   provenance:
     agentic_access: derived
@@ -689,9 +894,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 38.9
@@ -704,18 +909,18 @@ security:
 - kind: domain-security
   name: Campfire Domain Security
   slug: campfire-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 5
 skills:
-- name: Invoice a customer and collect payment
+- name: invoice-a-customer-and-collect-payment
   slug: campfire-invoice-and-collect
-- name: Post a journal entry
+- name: post-a-journal-entry
   slug: campfire-post-journal-entry
-- name: Pull financial statements
+- name: pull-financial-statements
   slug: campfire-pull-financial-statements
-- name: Record and pay an accounts-payable bill
+- name: record-and-pay-an-accounts-payable-bill
   slug: campfire-record-and-pay-bill
-- name: Subscribe to webhooks
+- name: subscribe-to-webhooks
   slug: campfire-subscribe-to-webhooks
 slug: campfire
 tags:

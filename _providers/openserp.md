@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.0
-  scored_at: '2026-11-28'
+  score: 35.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -63,26 +65,90 @@ apis:
   baseurl_source: declared
   description: OpenAPI and Swagger UI endpoints
   name: OpenSERP Docs API
+  phrasing_intents:
+  - id: getOpenAPISpec
+    intent: Get the raw OpenAPI spec
+    question: Where is the raw OpenAPI YAML for the search API?
+  - id: getSwaggerUI
+    intent: Open the interactive API docs
+    question: How do I try the search API endpoints interactively?
+  phrasing_ops: 2
   slug: openserp-docs-api
 - baseURL: https://api.openserp.org
   baseurl_source: declared
   description: Health and readiness endpoints
   name: OpenSERP Health API
+  phrasing_intents:
+  - id: healthCheck
+    intent: Check service health
+    question: Is the OpenSERP service up and responding?
+  - id: readinessCheck
+    intent: Check service readiness
+    question: Is the service ready to accept search requests?
+  phrasing_ops: 2
   slug: openserp-health-api
 - baseURL: https://api.openserp.org
   baseurl_source: declared
   description: Cross-engine aggregated search endpoints
   name: OpenSERP Mega API
+  phrasing_intents:
+  - id: megaSearch
+    intent: Search across multiple engines
+    question: How do I search Google, Bing and DuckDuckGo together?
+  - id: megaImageSearch
+    intent: Image search across multiple engines
+    question: Can I search images across several engines at once?
+  - id: listMegaEngines
+    intent: List available search engines
+    question: Which engines does the mega search endpoint support?
+  phrasing_ops: 3
   slug: openserp-mega-api
 - baseURL: https://api.openserp.org
   baseurl_source: declared
   description: Dedicated per-engine search endpoints
   name: OpenSERP Search API
+  phrasing_intents:
+  - id: searchWeb
+    intent: Search the web with a keyword
+    question: How do I search Google for a keyword and get the results back?
+  - id: searchImages
+    intent: Search images with a keyword
+    question: Can I search Google Images for a keyword?
+  - id: parseGoogleHTML
+    intent: Parse raw Google HTML into structured results
+    question: How do I turn raw Google search results HTML into structured JSON?
+  - id: parseBingHTML
+    intent: Parse raw Bing HTML into structured results
+    question: How do I parse a Bing search results page that arrived as raw HTML?
+  - id: extractURL
+    intent: Extract clean text from a single URL
+    question: How do I get the clean article text from a news site?
+  - id: extractURLPost
+    intent: Extract clean text from a URL in a POST body
+    question: Can I send a URL in a POST body to extract its content?
+  - id: extractBatch
+    intent: Extract content from many URLs at once
+    question: How do I extract clean text from a batch of URLs in one request?
+  phrasing_ops: 7
   slug: openserp-search-api
 - baseURL: https://api.openserp.org
   baseurl_source: declared
   description: Runtime statistics endpoints
   name: OpenSERP Stats API
+  phrasing_intents:
+  - id: getStats
+    intent: Get combined cache, proxy and circuit-breaker stats
+    question: What are the combined cache, proxy and circuit-breaker stats?
+  - id: getCacheStats
+    intent: Get only the cache statistics
+    question: How much cache is being used across engines?
+  - id: getProxyStats
+    intent: Get proxy pool and per-engine proxy stats
+    question: How many proxies are in the pool for each engine?
+  - id: getCircuitBreakerStats
+    intent: Get circuit breaker state per engine
+    question: Is the circuit breaker tripped for any engine?
+  phrasing_ops: 4
   slug: openserp-stats-api
 artifact_total: 20
 asyncapis:
@@ -372,7 +438,7 @@ plans:
 - name: OpenSERP Price Estimates
   plan_count: 0
   slug: openserp-price-estimates
-random_paper: 18
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -388,7 +454,7 @@ rules:
   slug: openserp-rules
 score:
   band: strong
-  composite: 57.3
+  composite: 57.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -408,9 +474,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.37
+    base: 58.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.35
+    uncapped: 57.42
   coverage:
     artifact_dirs: 40
     catalog_earned: 56.5
@@ -418,12 +484,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 47.7
-    developer_ergonomics: 80.4
+    developer_ergonomics: 80.8
     discoverability: 81.7
     operational_transparency: 26.2
   open_source:
@@ -446,8 +512,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

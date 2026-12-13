@@ -13,13 +13,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-28'
+  score: 28.2
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: The public Ethereum-compatible JSON-RPC endpoint for the GUNZ L1 chain, an Avalanche subnet running Subnet-EVM. It inherits the full EVM API surface of an Ethereum node (eth_*, net_*, web3_*), plus th
@@ -214,14 +216,14 @@ overview: 'Gunzilla Games is listed with 2 APIs on the [APIs.io](https://apis.io
 
 
   Gunzilla Games'' developer surface includes documentation, API reference, engineering blog, support, authentication, sandbox, and 24 more developer resources.'
-random_paper: 10
+random_paper: 12
 rate_limits:
 - limit_count: 2
   name: Gunzilla Games Rate Limits
   slug: gunzilla-games-rate-limits
 score:
   band: developing
-  composite: 45.4
+  composite: 45.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -230,9 +232,9 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 43.07
+    base: 42.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.36
+    uncapped: 45.1
   coverage:
     artifact_dirs: 22
     catalog_earned: 45.0
@@ -240,12 +242,12 @@ score:
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 21.3
     contract_governance: 18.2
     contract_quality: 51.0
-    developer_ergonomics: 54.2
+    developer_ergonomics: 52.9
     discoverability: 83.9
     operational_transparency: 35.7
   previous_composite: 45.4
@@ -259,8 +261,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

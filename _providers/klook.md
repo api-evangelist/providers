@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,15 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-11-28'
+  score: 31.3
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 7
+  human_in_the_loop: 0
+  name: Klook Agentic Access
+  operation_count: 12
+  slug: klook-agentic-access
+  summary_line: 12 operations · 7 acting
 api_count: 1
 apis:
 - baseURL: https://{supplier_endpoint}/octo
@@ -64,7 +73,7 @@ apis:
   description: The Supplier API from Klook — 1 operation(s) for supplier.
   name: Klook Supplier API
   slug: klook-supplier-api
-artifact_total: 15
+artifact_total: 16
 asyncapis:
 - description: ''
   name: Klook Notifications Webhooks
@@ -83,6 +92,46 @@ collections:
   name: OCTO API Specification Availability Supplier API
   slug: open-klook-supplier-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/klook/agentic-access/klook-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/klook-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/klook/rules/klook-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/klook-rules.yml
+- group: design
+  href: https://artifacts.apis.io/klook/vocabulary/klook-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/klook-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/klook/lifecycle/klook-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/klook-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/klook/errors/klook-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/klook-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/klook/hosts/klook-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/klook-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/klook/integrations/klook-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/klook-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/klook/vendors/klook-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/klook-vendors.yml
 - group: other
   href: https://artifacts.apis.io/klook/capabilities/klook-capability-edges.yml
   title: ''
@@ -204,11 +253,6 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/klook-notifications-webhooks.yml
-- group: build
-  href: https://artifacts.apis.io/klook/packages/klook-packages.yml
-  title: ''
-  type: Packages
-  url: packages/klook-packages.yml
 - group: auth
   href: https://artifacts.apis.io/klook/security/klook-domain-security.yml
   title: ''
@@ -239,6 +283,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/klook-data-license.yml
+coverage:
+  checked: '2026-12-09'
+  detail: GitBook docs return HTML without a parsable OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://klook.gitbook.io/openapi
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: 'Klook is a Hong Kong-headquartered travel and experiences booking platform for the "things to do" sector — attractions, tours and activities, theme parks, food and beverage, WiFi and SIM cards, and transportation passes. Klook publishes an Open API specification for merchants, suppliers, reservation systems and channel managers who want to distribute their inventory through Klook''s website, app and partner channels. The specification is an implementation of OCTO (Open Connectivity for Tours, Activities and Attractions), the open standard for the in-destination experiences industry: the supplier implements the OCTO core endpoints (Supplier, Products, Availability, Bookings) at their own host and Klook consumes them as the reseller, with optional Capabilities negotiated through the Octo-Capabilities header. Klook additionally runs an affiliate program and a merchant portal.'
 image: https://res.klook.com/image/upload/klook_logo.png
@@ -253,8 +305,8 @@ overview: 'Klook publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Klook catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Klook''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, authentication, changelog, and 27 more developer resources.'
-random_paper: 24
+  Klook''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, authentication, changelog, and 34 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -270,7 +322,7 @@ rules:
   slug: klook-rules
 score:
   band: developing
-  composite: 45.8
+  composite: 46.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -285,24 +337,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.95
+    base: 47.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.77
+    uncapped: 46.9
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 41.5
+    artifact_dirs: 37
+    catalog_earned: 42.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 31.9
-    contract_governance: 31.8
+    contract_governance: 35.6
     contract_quality: 57.4
-    developer_ergonomics: 56.5
+    developer_ergonomics: 55.2
     discoverability: 73.2
-    operational_transparency: 21.4
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -310,6 +362,7 @@ score:
     - greater-china
   previous_composite: 45.8
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 0.0
@@ -324,8 +377,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -342,11 +395,11 @@ security:
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
-- name: Cancel or amend a Klook booking
+- name: cancel-or-amend-a-klook-booking
   slug: klook-cancel-and-amend-booking
-- name: Reserve and confirm a Klook booking
+- name: reserve-and-confirm-a-klook-booking
   slug: klook-reserve-and-confirm-booking
-- name: Sync a Klook supplier product catalog and pricing
+- name: sync-a-klook-supplier-product-catalog-and-pricing
   slug: klook-sync-product-catalog
 slug: klook
 tags:

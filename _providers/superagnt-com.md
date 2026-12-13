@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 47.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 0
@@ -342,8 +344,13 @@ apis:
   description: 'The YouTube: Video API from superagnt-com — 7 operation(s) for youtube: video.'
   name: 'superagnt-com YouTube: Video API'
   slug: superagnt-com-youtube-video-api
-artifact_total: 72
+artifact_total: 71
 common:
+- group: other
+  href: https://artifacts.apis.io/superagnt-com/capabilities/superagnt-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/superagnt-com-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/superagnt-com/data-model/superagnt-com-data-model.yml
   title: ''
@@ -470,6 +477,7 @@ common:
   type: Pricing
   url: https://www.superagnt.com/pricing
 - group: start
+  href: https://app.superagnt.com/signup
   title: ''
   type: SignUp
   url: https://app.superagnt.com/signup?utm_source=nav-toolkit-cta
@@ -510,6 +518,42 @@ common:
   title: ''
   type: DataLicense
   url: data-license/superagnt-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/superagnt/leverage
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/superagnt/supereo-audit
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/superagnt/claude-marketing-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/superagnt/claude-seo-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/superagnt/x-twitter-mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/superagnt/reddit-mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/superagnt/plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/superagnt/meta-ads-library-mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://superagnt.com/.well-known/agent-skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -558,8 +602,8 @@ overview: 'superagnt-com publishes 1 API contract, indexed on the [APIs.io](http
   The superagnt-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  superagnt-com''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 29 more developer resources.'
-random_paper: 23
+  superagnt-com''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 39 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -573,21 +617,16 @@ rules:
     info: 1
     warn: 1
   slug: superagnt-com-rules
-scopes:
-- name: superagnt-com Scopes
-  scope_count: 0
-  slug: superagnt-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 57.2
+  composite: 54.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -595,22 +634,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.11
+    base: 53.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.17
+    uncapped: 54.9
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 51.8
     catalog_earned_first_party: 0.0
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.3
   facets:
     access_clarity: 51.1
     contract_governance: 35.6
     contract_quality: 56.8
-    developer_ergonomics: 70.7
+    developer_ergonomics: 66.7
     discoverability: 85.0
     operational_transparency: 21.4
   needs_work:
@@ -635,9 +674,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

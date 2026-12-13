@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-28'
+  score: 33.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -128,6 +130,57 @@ apis:
     question: Can I fetch one element from a public library?
   phrasing_ops: 4
   slug: adobe-premiere-library-service-public-api
+- baseURL: https://cc-libraries.adobe.io
+  baseurl_source: declared
+  description: Manage library elements (colors, graphics, fonts, etc.)
+  name: Adobe Premiere Pro Elements API
+  phrasing_intents:
+  - id: getLibraryElements
+    intent: List elements in a Creative Cloud Library
+    question: What colors, brushes and graphics are in a Creative Cloud Library?
+  - id: createLibraryElement
+    intent: Add an element to a Creative Cloud Library
+    question: How do I add a new color swatch to a Creative Cloud Library?
+  - id: getLibraryElement
+    intent: Get one element from a Creative Cloud Library
+    question: What are the details of a specific element in a Creative Cloud Library?
+  - id: deleteLibraryElement
+    intent: Remove an element from a Creative Cloud Library
+    question: How do I remove a graphics element from a Creative Cloud Library?
+  phrasing_ops: 4
+  slug: adobe-premiere-elements-api
+- baseURL: https://cc-libraries.adobe.io
+  baseurl_source: declared
+  description: Manage Creative Cloud Libraries
+  name: Adobe Premiere Pro Libraries API
+  phrasing_intents:
+  - id: getLibraries
+    intent: List Creative Cloud Libraries
+    question: Which Creative Cloud Libraries do I have access to?
+  - id: createLibrary
+    intent: Create a Creative Cloud Library
+    question: How do I create a new Creative Cloud Library?
+  - id: getLibrary
+    intent: Get a Creative Cloud Library
+    question: What are the details of one Creative Cloud Library?
+  - id: updateLibrary
+    intent: Rename a Creative Cloud Library
+    question: Can I rename an existing Creative Cloud Library?
+  - id: deleteLibrary
+    intent: Delete a Creative Cloud Library
+    question: How do I delete a Creative Cloud Library?
+  phrasing_ops: 5
+  slug: adobe-premiere-libraries-api
+- baseURL: https://cc-libraries.adobe.io
+  baseurl_source: declared
+  description: Manage element representations and renditions
+  name: Adobe Premiere Pro Representations API
+  phrasing_intents:
+  - id: getElementRepresentation
+    intent: Get a rendition of a library element
+    question: Can I fetch a specific rendition of a color swatch in a Creative Cloud Library?
+  phrasing_ops: 1
+  slug: adobe-premiere-representations-api
 arazzos:
 - description: Create a library, add an element to it, then read the element back.
   name: Adobe Premiere Add Element to Creative Cloud Library
@@ -150,7 +203,7 @@ arazzos:
 - description: Read a library, update its name, then read it back to confirm the change.
   name: Adobe Premiere Rename and Verify Creative Cloud Library
   slug: adobe-premiere-rename-and-verify-library-workflow
-artifact_total: 89
+artifact_total: 92
 asyncapis:
 - description: ''
   name: Adobe Premiere Libraries Webhooks
@@ -601,7 +654,7 @@ modified: '2026-04-19'
 name: Adobe Premiere Pro
 nav: Providers
 network: true
-overview: 'Adobe Premiere Pro publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Library Service API, Library Service - Bookmarks API, Library Service - Public API, and 1 more. Tagged areas include Adobe, Automation, Creative Cloud, Media, and Premiere Pro.
+overview: 'Adobe Premiere Pro publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Library Service API, Library Service - Bookmarks API, Library Service - Public API, and 4 more. Tagged areas include Adobe, Automation, Creative Cloud, Media, and Premiere Pro.
 
 
   The Adobe Premiere Pro catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
@@ -612,7 +665,7 @@ plans:
 - name: Adobe Premiere Pro Plans Pricing
   plan_count: 0
   slug: adobe-premiere-plans-pricing
-random_paper: 5
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Adobe Premiere Pro Rate Limits
@@ -663,9 +716,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.58
+    base: 55.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.63
+    uncapped: 58.6
   coverage:
     artifact_dirs: 40
     catalog_earned: 66.0
@@ -677,8 +730,8 @@ score:
   facets:
     access_clarity: 17.0
     contract_governance: 45.5
-    contract_quality: 65.3
-    developer_ergonomics: 77.5
+    contract_quality: 69.0
+    developer_ergonomics: 72.7
     discoverability: 83.9
     operational_transparency: 50.0
   jurisdiction:
@@ -699,8 +752,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 10
+      marker_coverage: 83.3
+      total: 6
     mcp: derived
     skills: derived
   regulatory:
@@ -709,8 +762,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 62.4
-  scored_at: '2026-11-28'
+  score: 60.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 117
   human_in_the_loop: 6
@@ -50,7 +52,7 @@ agentic_access:
   operation_count: 224
   slug: coinbase-agentic-access
   summary_line: 224 operations · 117 acting · 6 human-in-the-loop
-api_count: 4
+api_count: 7
 apis:
 - description: The Coinbase Wallet SDK allows developers to integrate Coinbase Wallet connectivity into decentralized applications. It provides a streamlined interface for users to connect their wallets, sign transa
   name: Coinbase Wallet SDK
@@ -878,7 +880,435 @@ apis:
     question: What curated x402 workflow bundles are available?
   phrasing_ops: 10
   slug: coinbase-x402-facilitator-api
-artifact_total: 192
+- baseURL: https://drb.coinbase.com/api/v2
+  baseurl_source: declared
+  description: The Account Management API from Coinbase, for account management.
+  name: Coinbase Account Management API
+  phrasing_intents:
+  - id: getPrivateChangeMarginModel
+    intent: Switch the margin model for an account
+    question: How do I change my account's margin model from Standard to Portfolio Margin?
+  - id: getPrivateGetAccessLog
+    intent: View the API access log
+    question: Who has been accessing my account through the API recently?
+  - id: getPrivateGetAccountSummaries
+    intent: Get account summaries for all currencies
+    question: What is my total equity and available funds across every currency?
+  - id: getPrivateGetAccountSummary
+    intent: Get one currency's account summary
+    question: What is my balance, equity and available funds in a specific currency?
+  - id: getPrivateGetLeverage
+    intent: Get leverage settings for a future
+    question: What leverage am I using on a particular future contract?
+  - id: getPrivateGetPmeParams
+    intent: Get Portfolio Margin risk limits
+    question: What are the open-order restrictions and risk limits for Portfolio Margin?
+  - id: getPrivateGetPosition
+    intent: Get my open position for one instrument
+    question: What size is my open position in BTC-PERPETUAL?
+  - id: getPrivateGetPositions
+    intent: Get all open positions
+    question: What positions do I hold across all currencies?
+  phrasing_ops: 17
+  slug: coinbase-account-management-api
+- baseURL: https://api.prime.coinbase.com/
+  baseurl_source: declared
+  description: The Advanced Transfer API from Coinbase, for advanced transfer.
+  name: Coinbase Advanced Transfer API
+  phrasing_intents:
+  - id: PrimeRESTAPI_ListAdvancedTransfers
+    intent: List advanced transfers in a portfolio
+    question: Which advanced transfers have been matched in my portfolio?
+  - id: PrimeRESTAPI_CreateAdvancedTransfer
+    intent: Create an advanced transfer
+    question: How do I create a complex advanced transfer in a portfolio?
+  - id: PrimeRESTAPI_CancelAdvancedTransfer
+    intent: Cancel an advanced transfer
+    question: How do I cancel an advanced transfer I already created?
+  - id: PrimeRESTAPI_GetPortfolioCounterpartyID
+    intent: Get a portfolio's counterparty ID
+    question: What counterparty ID does my portfolio use?
+  phrasing_ops: 4
+  slug: coinbase-advanced-transfer-api
+- baseURL: https://api.prime.coinbase.com/
+  baseurl_source: declared
+  description: The API Key Management API from Coinbase, for api key management.
+  name: Coinbase API Key Management API
+  phrasing_intents:
+  - id: PrimeRESTAPI_RotateAPIKey
+    intent: Rotate an API key
+    question: How do I rotate an API key so the old one keeps working for a while?
+  phrasing_ops: 1
+  slug: coinbase-api-key-management-api
+- baseURL: https://drb.coinbase.com/api/v2
+  baseurl_source: declared
+  description: The Authentication API from Coinbase, for authentication.
+  name: Coinbase Authentication API
+  phrasing_intents:
+  - id: getPrivateLogout
+    intent: Close the WebSocket session
+    question: How do I close my WebSocket connection cleanly?
+  - id: postPublicAuth
+    intent: Authenticate with a credential
+    question: How do I authenticate using a Coinbase-issued credential?
+  phrasing_ops: 2
+  slug: coinbase-authentication-api
+- baseURL: https://drb.coinbase.com/api/v2
+  baseurl_source: declared
+  description: The Combo Books API from Coinbase, for combo books.
+  name: Coinbase Combo Books API
+  phrasing_intents:
+  - id: getPrivateCreateCombo
+    intent: Create or find a combo book
+    question: How do I create a combo book from a list of trades?
+  - id: getPrivateGetLegPrices
+    intent: Break down a combo's price per leg
+    question: How is the price of each leg of a combo calculated?
+  - id: getPublicGetComboDetails
+    intent: Get a combo's leg structure and state
+    question: What are the legs and current state of a combo?
+  - id: getPublicGetComboIds
+    intent: List combo IDs in a currency
+    question: Which combo IDs exist for a given currency?
+  - id: getPublicGetCombos
+    intent: List active combos for a currency
+    question: What active combos are available for a currency?
+  phrasing_ops: 5
+  slug: coinbase-combo-books-api
+- baseURL: https://api.prime.coinbase.com/
+  baseurl_source: declared
+  description: The Commission API from Coinbase, for commission.
+  name: Coinbase Commission API
+  phrasing_intents:
+  - id: PrimeRESTAPI_GetPortfolioCommission
+    intent: Get a portfolio's commission
+    question: What commission does a portfolio pay on a given product?
+  phrasing_ops: 1
+  slug: coinbase-commission-api
+- baseURL: https://api.prime.coinbase.com/
+  baseurl_source: declared
+  description: The Financing API from Coinbase, for financing.
+  name: Coinbase Financing API
+  phrasing_intents:
+  - id: PrimeRESTAPI_GetConversionFees
+    intent: Get stablecoin conversion fees and volume
+    question: What stablecoin conversion fees does my organization pay?
+  - id: PrimeRESTAPI_GetInterestAccruals
+    intent: List interest accruals for an entity
+    question: How much interest has accrued on my entity's portfolio?
+  - id: PrimeRESTAPI_GetCrossMarginOverview
+    intent: Get live cross margin data for an entity
+    question: What is the current cross margin balance for my entity?
+  - id: PrimeRESTAPI_GetXMLiquidation
+    intent: Get cross margin liquidation data
+    question: What is the most recent cross margin liquidation for my entity?
+  - id: PrimeRESTAPI_ListXMLiquidations
+    intent: List historical cross margin liquidations
+    question: Which cross margin liquidations has my entity had?
+  - id: PrimeRESTAPI_GetCrossMarginRiskParameters
+    intent: Get cross margin risk parameters
+    question: What are the current cross margin risk parameters for my entity?
+  - id: PrimeRESTAPI_UpdateFundingSettings
+    intent: Set cross margin funding settings
+    question: How do I set my cross margin funding portfolio and automatic conversion?
+  - id: PrimeRESTAPI_GetLocateAvailabilities
+    intent: Get currencies available to locate
+    question: Which currencies can I locate and at what rates?
+  phrasing_ops: 24
+  slug: coinbase-financing-api
+- baseURL: https://api.prime.coinbase.com/
+  baseurl_source: declared
+  description: The Futures API from Coinbase, for futures.
+  name: Coinbase Futures API
+  phrasing_intents:
+  - id: PrimeRESTAPI_SetAutoSweep
+    intent: Turn on auto sweep for futures funds
+    question: Can I automatically sweep excess futures funds into my spot wallet?
+  - id: PrimeRESTAPI_GetFcmBalance
+    intent: Get futures margin balance summary
+    question: What is my futures margin balance right now?
+  - id: PrimeRESTAPI_GetFcmEquity
+    intent: Get futures margin equity
+    question: What is my futures margin equity?
+  - id: PrimeRESTAPI_GetFcmMarginCallDetails
+    intent: Get futures margin call details
+    question: Am I at risk of a margin call on my futures account?
+  - id: PrimeRESTAPI_GetPositions
+    intent: List futures positions
+    question: Which futures positions am I holding?
+  - id: PrimeRESTAPI_GetFcmRiskLimits
+    intent: Get futures risk limits
+    question: What are my futures risk limits?
+  - id: PrimeRESTAPI_GetFcmSettings
+    intent: Get futures margin settings
+    question: What settings are applied to my futures entity?
+  - id: PrimeRESTAPI_SetFcmSettings
+    intent: Update futures margin settings
+    question: Can I change the target excess for my futures margin?
+  phrasing_ops: 13
+  slug: coinbase-futures-api
+- baseURL: https://api.prime.coinbase.com/
+  baseurl_source: declared
+  description: The Invoice API from Coinbase, for invoice.
+  name: Coinbase Invoice API
+  phrasing_intents:
+  - id: PrimeRESTAPI_GetInvoices
+    intent: List an entity's invoices
+    question: Which invoices has my entity issued?
+  phrasing_ops: 1
+  slug: coinbase-invoice-api
+- baseURL: https://drb.coinbase.com/api/v2
+  baseurl_source: declared
+  description: The Market Data API from Coinbase, for market data.
+  name: Coinbase Market Data API
+  phrasing_intents:
+  - id: getPublicGetBookSummaryByCurrency
+    intent: Get market summary for all instruments in a currency
+    question: What is the open interest and 24-hour volume for every instrument in a currency?
+  - id: getPublicGetBookSummaryByInstrument
+    intent: Get market summary for one instrument
+    question: What is the best bid, ask and mark price for a single instrument?
+  - id: getPublicGetContractSize
+    intent: Get the contract size of an instrument
+    question: How much is one contract worth in USD or the base currency?
+  - id: getPublicGetCurrencies
+    intent: List supported cryptocurrencies
+    question: Which cryptocurrencies can I trade on Deribit?
+  - id: getPublicGetDeliveryPrices
+    intent: Get historical delivery prices for an index
+    question: What were the historical settlement prices for a futures contract?
+  - id: getPublicGetExpirations
+    intent: List available expiration dates for instruments
+    question: When are the futures and options contracts set to expire?
+  - id: getPublicGetFundingChartData
+    intent: Get funding rate chart data for a perpetual
+    question: What has the funding rate been for a perpetual contract over the last 24 hours?
+  - id: getPublicGetFundingRateHistory
+    intent: Get hourly perp funding rate history
+    question: How has the funding rate for a perp contract changed hourly over a period?
+  phrasing_ops: 30
+  slug: coinbase-market-data-api
+- baseURL: https://api.prime.coinbase.com/
+  baseurl_source: declared
+  description: The Onchain Address Book API from Coinbase, for onchain address book.
+  name: Coinbase Onchain Address Book API
+  phrasing_intents:
+  - id: PrimeRESTAPI_UpdateOnchainAddressGroup
+    intent: Update an onchain address group
+    question: How do I rename an address group in my portfolio's onchain address book?
+  - id: PrimeRESTAPI_CreateOnchainAddressGroup
+    intent: Add an address group to the onchain address book
+    question: How do I add a new address group to my portfolio's onchain address book?
+  - id: PrimeRESTAPI_DeleteOnchainAddressGroup
+    intent: Delete an address group from the onchain address book
+    question: How do I remove an address group from my portfolio's onchain address book?
+  - id: PrimeRESTAPI_ListOnchainAddressGroups
+    intent: List address groups in the onchain address book
+    question: Which address groups are in my portfolio's onchain address book?
+  phrasing_ops: 4
+  slug: coinbase-onchain-address-book-api
+- baseURL: https://api.prime.coinbase.com/
+  baseurl_source: declared
+  description: The Positions API from Coinbase, for positions.
+  name: Coinbase Positions API
+  phrasing_intents:
+  - id: PrimeRESTAPI_ListAggregateEntityPositions
+    intent: List an entity's aggregate positions
+    question: What are the total positions across all accounts for an entity?
+  - id: PrimeRESTAPI_ListEntityPositions
+    intent: List positions for an entity
+    question: What positions does a particular entity hold?
+  phrasing_ops: 2
+  slug: coinbase-positions-api
+- baseURL: https://api.prime.coinbase.com/
+  baseurl_source: declared
+  description: The Products API from Coinbase, for products.
+  name: Coinbase Products API
+  phrasing_intents:
+  - id: PrimeRESTAPI_GetCandles
+    intent: Get price candles for a product
+    question: Can I get hourly candles for a product in my portfolio?
+  - id: PrimeRESTAPI_GetPortfolioProducts
+    intent: List products in a portfolio
+    question: Which spot and futures products are in my portfolio?
+  phrasing_ops: 2
+  slug: coinbase-products-api
+- baseURL: https://drb.coinbase.com/api/v2
+  baseurl_source: declared
+  description: The Session Management API from Coinbase, for session management.
+  name: Coinbase Session Management API
+  phrasing_intents:
+  - id: getPrivateDisableCancelOnDisconnect
+    intent: Disable cancel on disconnect for a WebSocket connection
+    question: How do I stop orders from being cancelled when my WebSocket connection drops?
+  - id: getPrivateEnableCancelOnDisconnect
+    intent: Check whether cancel on disconnect is enabled
+    question: Is Cancel On Disconnect on for my Deribit connection?
+  - id: getPrivateGetCancelOnDisconnect
+    intent: Read the cancel on disconnect setting
+    question: Is cancel on disconnect currently enabled on my account?
+  - id: getPublicDisableHeartbeat
+    intent: Stop sending heartbeat messages
+    question: How do I stop my connection from sending heartbeat messages?
+  - id: getPublicSetHeartbeat
+    intent: Set the heartbeat interval on a WebSocket connection
+    question: How do I detect stale WebSocket connections by setting heartbeats?
+  phrasing_ops: 5
+  slug: coinbase-session-management-api
+- baseURL: https://api.prime.coinbase.com/
+  baseurl_source: declared
+  description: The Staking API from Coinbase, for staking.
+  name: Coinbase Staking API
+  phrasing_intents:
+  - id: PrimeRESTAPI_PortfolioStakingInitiate
+    intent: Stake funds across a portfolio
+    question: How do I stake a currency across all wallets in a portfolio at once?
+  - id: PrimeRESTAPI_ListTransactionValidators
+    intent: List ETH 0x02 validators for stake transactions
+    question: Which Ethereum 0x02 validators did my staking transactions go to?
+  - id: PrimeRESTAPI_PortfolioStakingUnstake
+    intent: Unstake funds across a portfolio
+    question: How do I unstake a currency from every wallet in a portfolio?
+  - id: PrimeRESTAPI_StakingClaimRewards
+    intent: Claim staking rewards for a wallet
+    question: How do I claim staking rewards from a wallet's ETH Pectra validators?
+  - id: PrimeRESTAPI_StakingInitiate
+    intent: Stake or delegate a wallet
+    question: How do I stake or delegate funds to a validator from a single wallet?
+  - id: PrimeRESTAPI_GetStakingStatus
+    intent: Get staking status for a wallet
+    question: How far along is my wallet's staking request?
+  - id: PrimeRESTAPI_StakingUnstake
+    intent: Unstake a wallet's delegated funds
+    question: How do I unstake delegated funds from a single wallet?
+  - id: PrimeRESTAPI_PreviewUnstake
+    intent: Preview an unstake amount
+    question: How much would I get back if I unstaked a certain amount?
+  phrasing_ops: 9
+  slug: coinbase-staking-api
+- baseURL: https://drb.coinbase.com/api/v2
+  baseurl_source: declared
+  description: Subscription works as [notifications](#notifications), so users will automatically (after subscribing) receive messages from the server. Overview for each channel response format is described in [subs
+  name: Coinbase Subscription Management API
+  phrasing_intents:
+  - id: getPrivateSubscribe
+    intent: Subscribe to private channels
+    question: How do I subscribe to private channels like my own account and positions?
+  - id: getPrivateUnsubscribe
+    intent: Unsubscribe from private channels
+    question: How do I stop receiving private notifications for certain channels?
+  - id: getPrivateUnsubscribeAll
+    intent: Unsubscribe from all private channels
+    question: How do I unsubscribe from every private channel at once?
+  - id: getPublicSubscribe
+    intent: Subscribe to public channels
+    question: How do I subscribe to public market data channels?
+  - id: getPublicUnsubscribe
+    intent: Unsubscribe from public channels
+    question: How do I stop receiving public market data for certain channels?
+  - id: getPublicUnsubscribeAll
+    intent: Unsubscribe from all public channels
+    question: How do I unsubscribe from every public channel at once?
+  phrasing_ops: 6
+  slug: coinbase-subscription-management-api
+- baseURL: https://drb.coinbase.com/api/v2
+  baseurl_source: declared
+  description: The Supporting API from Coinbase, for supporting.
+  name: Coinbase Supporting API
+  phrasing_intents:
+  - id: getPublicGetTime
+    intent: Get the Deribit server time
+    question: What is the current time on the Deribit server?
+  - id: getPublicHello
+    intent: Introduce a client over WebSocket
+    question: How do I introduce my client software to Deribit over WebSocket?
+  - id: getPublicStatus
+    intent: Get information about locked currencies
+    question: Which currencies are currently locked on Deribit?
+  - id: getPublicTest
+    intent: Test the API connection and version
+    question: Is the API server reachable, and what version does it report?
+  phrasing_ops: 4
+  slug: coinbase-supporting-api
+- baseURL: https://drb.coinbase.com/api/v2
+  baseurl_source: declared
+  description: The Trading API from Coinbase, for trading.
+  name: Coinbase Trading API
+  slug: coinbase-trading-api
+- baseURL: https://api.prime.coinbase.com/
+  baseurl_source: declared
+  description: The Travel Rule API from Coinbase, for travel rule.
+  name: Coinbase Travel Rule API
+  phrasing_intents:
+  - id: PrimeRESTAPI_GetTransactionTravelRuleData
+    intent: Get travel rule data for a transaction
+    question: What travel rule data was submitted for a specific transaction?
+  - id: PrimeRESTAPI_SubmitDepositTravelRuleData
+    intent: Submit travel rule data for a deposit
+    question: How do I submit originator and beneficiary data for a deposit transaction?
+  phrasing_ops: 2
+  slug: coinbase-travel-rule-api
+- baseURL: https://drb.coinbase.com/api/v2
+  baseurl_source: declared
+  description: The Wallet API from Coinbase, for wallet.
+  name: Coinbase Wallet API
+  phrasing_intents:
+  - id: getPrivateSubmitTransferBetweenSubaccounts
+    intent: Transfer funds between subaccounts
+    question: How do I move funds from one subaccount to another?
+  phrasing_ops: 1
+  slug: coinbase-wallet-api
+- baseURL: https://api.cdp.coinbase.com/platform
+  baseurl_source: declared
+  description: Lend APIs let your end users earn yield through vaults you deploy in the CDP Portal on top of a catalog vault, such as Morpho's Steakhouse USDC vault. End users deposit into and withdraw from your vau
+  name: Coinbase Lend API
+  phrasing_intents:
+  - id: listVaults
+    intent: List lending vaults
+    question: Which lending vaults has my project created?
+  - id: getVault
+    intent: Get a lending vault
+    question: What APY and TVL does a vault currently have?
+  - id: listLendPositions
+    intent: List lend positions for an account
+    question: How much USDC am I earning in a vault through lend positions?
+  - id: redeemVaultFeesWithEvmAccount
+    intent: Redeem a vault's fees as an EVM account
+    question: How do I cash out the fees a vault has paid me as its fee recipient?
+  - id: redeemVaultFeesWithEvmSmartAccount
+    intent: Redeem a vault's fees as a Smart Account
+    question: Can a vault's fee recipient Smart Account redeem its fees through a paymaster?
+  - id: depositToVaultWithEvmAccount
+    intent: Deposit into a vault as an EVM account
+    question: How do I deposit USDC into a vault from an EVM account?
+  - id: depositToVaultWithEvmSmartAccount
+    intent: Deposit into a vault as a Smart Account
+    question: Can a vault's fee recipient Smart Account deposit into a vault?
+  - id: withdrawFromVaultWithEvmAccount
+    intent: Withdraw from a vault as an EVM account
+    question: How do I withdraw USDC from a vault position as an EVM account?
+  phrasing_ops: 9
+  slug: coinbase-lend-api
+- baseURL: https://api.cdp.coinbase.com/platform
+  baseurl_source: declared
+  description: 'Onramp APIs used by partner mobile apps for the app-to-app handoff into the Coinbase retail app. Both flows have the same shape: your backend mints a short-lived challenge with a CDP API key (`apiKeyA'
+  name: Coinbase Onramp (App2App) API
+  phrasing_intents:
+  - id: createOnrampMobileChallenge
+    intent: Issue an onramp challenge for a mobile app
+    question: How does a partner backend start an onramp from a mobile app?
+  - id: createOnrampMobileSession
+    intent: Create an onramp session from a signed challenge
+    question: How does a mobile app turn a signed challenge into an onramp URL?
+  - id: createOnrampIosAttestationChallenge
+    intent: Issue an iOS App Attest registration challenge
+    question: How does a partner app register a device key for App Attest?
+  - id: registerOnrampIosAttestation
+    intent: Register an iOS App Attest device key
+    question: How is an iOS device key registered for onramp?
+  phrasing_ops: 4
+  slug: coinbase-onramp-app2app-api
+artifact_total: 252
 asyncapis:
 - description: The Coinbase Advanced Trade WebSocket API provides real-time market data streaming including heartbeats, ticker updates, candle data, market trades, level2 order book updates, and user order status ch
   name: Coinbase Advanced Trade WebSocket
@@ -1065,6 +1495,40 @@ collections:
   name: Coinbase Advanced Trade Accounts Withdrawals API
   slug: open-coinbase-withdrawals-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/coinbase/changelog/coinbase-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/coinbase-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/coinbase/scopes/coinbase-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/coinbase-scopes.yml
+- group: other
+  href: https://artifacts.apis.io/coinbase/overlays/coinbase-accounts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/coinbase-accounts-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/coinbase/a2a/coinbase-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/coinbase-a2a.yml
+- group: other
+  href: https://artifacts.apis.io/coinbase/hosts/coinbase-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/coinbase-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/coinbase/vendors/coinbase-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/coinbase-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.cdp.coinbase.com/wallets/quickstart/user-auth
 - group: design
   href: https://artifacts.apis.io/coinbase/conventions/coinbase-conventions.yml
   title: ''
@@ -1215,10 +1679,6 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.coinbase.com/legal/privacy
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.coinbase.com/legal/user-agreement
 - group: design
   href: https://artifacts.apis.io/coinbase/json-ld/coinbase-context.jsonld
   title: ''
@@ -1288,6 +1748,22 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/coinbase-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/coinbase/agentic-wallet-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/coinbase/agents
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.coinbase.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://coinbase.com/.well-known/agent-skills/index.json
 created: '2026-03-20'
 description: Coinbase is a leading cryptocurrency platform providing trading, custody, and payment infrastructure for individuals, businesses, and institutions. The Coinbase Developer Platform (CDP) exposes a wide product surface across retail trading (Advanced Trade), professional and institutional trading (Exchange and Prime), merchant payments (Commerce), fiat onboarding (Onramp), developer wallet integration (Wallet SDK), market and on-chain data (Data API), and AI agent toolkits (AgentKit). Authentication is performed using API keys with HMAC-SHA256 signatures (Advanced Trade, Exchange) or JWT bearer tokens (Prime, CDP), with WebSocket and FIX feeds available for low-latency market data and order management.
 finops:
@@ -1345,6 +1821,117 @@ json_schemas:
 - name: Checkout
   property_count: 7
   slug: coinbase-checkout
+- name: coinbase.public_rest_api.ActivityCreationResponse
+  property_count: 3
+  slug: coinbase-coinbase-public-rest-api-activity-creation-response
+- name: coinbase.public_rest_api.AddressGroup
+  property_count: 5
+  slug: coinbase-coinbase-public-rest-api-address-group
+- name: coinbase.public_rest_api.AdvancedTransfer
+  property_count: 6
+  slug: coinbase-coinbase-public-rest-api-advanced-transfer
+- name: coinbase.public_rest_api.beta.GetRewardsRateResponse
+  property_count: 2
+  slug: coinbase-coinbase-public-rest-api-beta-get-rewards-rate-response
+- name: coinbase.public_rest_api.CancelAdvancedTransferResponse
+  property_count: 1
+  slug: coinbase-coinbase-public-rest-api-cancel-advanced-transfer-response
+- name: coinbase.public_rest_api.CreateAdvancedTransferResponse
+  property_count: 1
+  slug: coinbase-coinbase-public-rest-api-create-advanced-transfer-response
+- name: Candle response structure
+  property_count: 1
+  slug: coinbase-coinbase-public-rest-api-get-candles-response
+- name: coinbase.public_rest_api.GetCrossMarginPrimeOverviewResponse
+  property_count: 4
+  slug: coinbase-coinbase-public-rest-api-get-cross-margin-prime-overview-response
+- name: coinbase.public_rest_api.GetCrossMarginRiskParametersResponse
+  property_count: 5
+  slug: coinbase-coinbase-public-rest-api-get-cross-margin-risk-parameters-response
+- name: coinbase.public_rest_api.GetDerivativePositionsResponse
+  property_count: 1
+  slug: coinbase-coinbase-public-rest-api-get-derivative-positions-response
+- name: coinbase.public_rest_api.GetDerivativesCurrencySummaryResponse
+  property_count: 2
+  slug: coinbase-coinbase-public-rest-api-get-derivatives-currency-summary-response
+- name: coinbase.public_rest_api.GetFcmBalanceResponse
+  property_count: 10
+  slug: coinbase-coinbase-public-rest-api-get-fcm-balance-response
+- name: coinbase.public_rest_api.GetFcmEquityResponse
+  property_count: 4
+  slug: coinbase-coinbase-public-rest-api-get-fcm-equity-response
+- name: coinbase.public_rest_api.GetFcmRiskLimitsResponse
+  property_count: 8
+  slug: coinbase-coinbase-public-rest-api-get-fcm-risk-limits-response
+- name: coinbase.public_rest_api.GetInvoicesResponse
+  property_count: 1
+  slug: coinbase-coinbase-public-rest-api-get-invoices-response
+- name: coinbase.public_rest_api.GetPortfolioCommissionResponse
+  property_count: 1
+  slug: coinbase-coinbase-public-rest-api-get-portfolio-commission-response
+- name: coinbase.public_rest_api.GetPortfolioCounterpartyIDResponse
+  property_count: 1
+  slug: coinbase-coinbase-public-rest-api-get-portfolio-counterparty-idresponse
+- name: coinbase.public_rest_api.GetPortfolioProductsResponse
+  property_count: 2
+  slug: coinbase-coinbase-public-rest-api-get-portfolio-products-response
+- name: coinbase.public_rest_api.GetPositionsResponse
+  property_count: 2
+  slug: coinbase-coinbase-public-rest-api-get-positions-response
+- name: coinbase.public_rest_api.GetStakingStatusResponse
+  property_count: 5
+  slug: coinbase-coinbase-public-rest-api-get-staking-status-response
+- name: Response containing fulfilled travel rule data for a transaction
+  property_count: 9
+  slug: coinbase-coinbase-public-rest-api-get-transaction-travel-rule-data-response
+- name: coinbase.public_rest_api.GetUnstakingStatusResponse
+  property_count: 5
+  slug: coinbase-coinbase-public-rest-api-get-unstaking-status-response
+- name: coinbase.public_rest_api.ListAdvancedTransfersResponse
+  property_count: 2
+  slug: coinbase-coinbase-public-rest-api-list-advanced-transfers-response
+- name: coinbase.public_rest_api.ListAggregateEntityPositionsResponse
+  property_count: 2
+  slug: coinbase-coinbase-public-rest-api-list-aggregate-entity-positions-response
+- name: coinbase.public_rest_api.ListEntityPositionsResponse
+  property_count: 2
+  slug: coinbase-coinbase-public-rest-api-list-entity-positions-response
+- name: ListFinancingEligibleAssetsResponse contains the list of financing eligible assets with their details
+  property_count: 1
+  slug: coinbase-coinbase-public-rest-api-list-financing-eligible-assets-response
+- name: coinbase.public_rest_api.ListOnchainAddressGroupsResponse
+  property_count: 1
+  slug: coinbase-coinbase-public-rest-api-list-onchain-address-groups-response
+- name: ListXMLiquidationsResponse contains a paginated list of XM liquidation summaries
+  property_count: 2
+  slug: coinbase-coinbase-public-rest-api-list-xmliquidations-response
+- name: coinbase.public_rest_api.PreviewUnstakeResponse
+  property_count: 5
+  slug: coinbase-coinbase-public-rest-api-preview-unstake-response
+- name: coinbase.public_rest_api.RotateAPIKeyRequest
+  property_count: 1
+  slug: coinbase-coinbase-public-rest-api-rotate-apikey-request
+- name: coinbase.public_rest_api.RotateAPIKeyResponse
+  property_count: 2
+  slug: coinbase-coinbase-public-rest-api-rotate-apikey-response
+- name: Response after submitting travel rule data for a deposit
+  property_count: 1
+  slug: coinbase-coinbase-public-rest-api-submit-deposit-travel-rule-data-response
+- name: coinbase.public_rest_api.TravelRuleParty
+  property_count: 11
+  slug: coinbase-coinbase-public-rest-api-travel-rule-party
+- name: coinbase.public_rest_api.UpdateFundingSettingsResponse
+  property_count: 3
+  slug: coinbase-coinbase-public-rest-api-update-funding-settings-response
+- name: coinbase.public_rest_api.WalletStakeInputs
+  property_count: 3
+  slug: coinbase-coinbase-public-rest-api-wallet-stake-inputs
+- name: coinbase.public_rest_api.WalletStakingMetadata
+  property_count: 1
+  slug: coinbase-coinbase-public-rest-api-wallet-staking-metadata
+- name: coinbase.public_rest_api.WalletUnstakeInputs
+  property_count: 3
+  slug: coinbase-coinbase-public-rest-api-wallet-unstake-inputs
 - name: Conversion
   property_count: 6
   slug: coinbase-conversion
@@ -1513,18 +2100,18 @@ modified: '2026-05-19'
 name: Coinbase
 nav: Providers
 network: true
-overview: 'Coinbase publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 52 APIs, including Accounts API, Activities API, Address Book API, and 49 more. Tagged areas include Blockchain, Cryptocurrency, Custody, Exchange, and On-Ramp.
+overview: 'Coinbase publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 74 APIs, including Accounts API, Activities API, Address Book API, and 71 more. Tagged areas include Blockchain, Cryptocurrency, Custody, Exchange, and On-Ramp.
 
 
   The Coinbase catalog on APIs.io includes 4 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Coinbase''s developer surface includes authentication, documentation, engineering blog, GitHub presence, support, CLI, and 41 more developer resources.'
+  Coinbase''s developer surface includes changelog, getting-started guide, authentication, documentation, engineering blog, GitHub presence, support, and 50 more developer resources.'
 plans:
 - name: Coinbase Plans Pricing
   plan_count: 11
   slug: coinbase-plans-pricing
-random_paper: 4
+random_paper: 24
 rate_limits:
 - limit_count: 4
   name: Coinbase Rate Limits
@@ -1565,41 +2152,46 @@ rules:
     info: 2
     warn: 5
   slug: coinbase-rules
+scopes:
+- name: Coinbase Scopes
+  scope_count: 10
+  slug: coinbase-scopes
+  summary_line: 10 scopes · authorizationCode
 score:
   band: strong
-  composite: 54.9
+  composite: 62.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.23
+      contribution: 2.57
       facet: regulatory
       mean: 19.5
-      score: 27.7
+      score: 36.6
       weight: 0.15
     - against: peer mean
-      contribution: 0.4
+      contribution: 3.18
       facet: upsert
       mean: 7.06
-      score: 11.1
+      score: 38.9
       weight: 0.1
-    base: 53.24
+    base: 57.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.88
+    uncapped: 62.8
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 46
     catalog_earned: 64.0
     catalog_earned_first_party: 0.0
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.9
   facets:
     access_clarity: 29.8
     contract_governance: 31.8
-    contract_quality: 76.0
-    developer_ergonomics: 67.9
+    contract_quality: 74.5
+    developer_ergonomics: 79.5
     discoverability: 71.7
-    operational_transparency: 28.6
+    operational_transparency: 42.9
   previous_composite: 54.9
   provenance:
     agentic_access: derived
@@ -1607,22 +2199,22 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 44.4
-      total: 54
+      marker_coverage: 44.6
+      total: 65
     mcp: first-party
-    skills: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 27.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 36.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
-    score: 11.1
+    score: 38.9
 screenshot: https://apis.io/screenshots/coinbase/coinbase-2026-06-20T174726.png
 security:
 - kind: authentication

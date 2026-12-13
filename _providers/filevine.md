@@ -1,33 +1,31 @@
 ---
 access_model:
   confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
-  pricing: freemium
+  label: Enterprise
+  onboarding: unknown
+  pricing: enterprise
   public: false
   source:
   - plans
   - authentication
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
@@ -36,16 +34,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-28'
+  score: 33.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -53,7 +52,7 @@ agentic_access:
   operation_count: 25
   slug: filevine-agentic-access
   summary_line: 25 operations · 14 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.filevine.io
   baseurl_source: spec
@@ -180,8 +179,50 @@ apis:
     question: How do I stop a webhook from sending notifications?
   phrasing_ops: 3
   slug: filevine-webhooks-api
+- description: The AdminMetrics API from Filevine, for adminmetrics.
+  name: Filevine Admin Metrics API
+  slug: filevine-adminmetrics-api
+- description: The ApiTier API from Filevine, for apitier.
+  name: Filevine API Tier API
+  slug: filevine-apitier-api
+- description: The BucketConfiguration API from Filevine, for bucketconfiguration.
+  name: Filevine Bucket Configuration API
+  slug: filevine-bucketconfiguration-api
+- description: The Client API from Filevine, for client.
+  name: Filevine Client API
+  slug: filevine-client-api
+- description: The CorsOrigin API from Filevine, for corsorigin.
+  name: Filevine Cors Origin API
+  slug: filevine-corsorigin-api
+- description: The Metrics API from Filevine, for metrics.
+  name: Filevine Metrics API
+  slug: filevine-metrics-api
+- description: The OAuthProtectedResource API from Filevine, for oauthprotectedresource.
+  name: Filevine O Auth Protected Resource API
+  slug: filevine-oauthprotectedresource-api
+- description: The Quotas API from Filevine, for quotas.
+  name: Filevine Quotas API
+  slug: filevine-quotas-api
+- description: The RecordMetric API from Filevine, for recordmetric.
+  name: Filevine Record Metric API
+  slug: filevine-recordmetric-api
+- description: The Routing API from Filevine, for routing.
+  name: Filevine Routing API
+  slug: filevine-routing-api
+- description: The ScheduledQueries API from Filevine, for scheduledqueries.
+  name: Filevine Scheduled Queries API
+  slug: filevine-scheduledqueries-api
+- description: The Shard API from Filevine, for shard.
+  name: Filevine Shard API
+  slug: filevine-shard-api
+- description: The Tenant API from Filevine, for tenant.
+  name: Filevine Tenant API
+  slug: filevine-tenant-api
+- description: The TenantRateLimit API from Filevine, for tenantratelimit.
+  name: Filevine Tenant Rate Limit API
+  slug: filevine-tenantratelimit-api
 - baseURL: https://api.filevine.io
-  baseurl_source: spec
+  baseurl_source: declared
   description: Billable time tracking.
   name: Filevine Time Entries API
   phrasing_intents:
@@ -193,7 +234,7 @@ apis:
     question: How do I log a time entry against a project?
   phrasing_ops: 2
   slug: filevine-time-entries-api
-artifact_total: 82
+artifact_total: 149
 asyncapis:
 - description: Filevine emits webhook events to subscribed callback URLs when activity occurs in the platform. Subscriptions are configured per organization and select from a curated event catalog. Each subscription
   name: Filevine Webhook Events
@@ -257,6 +298,107 @@ collections:
   name: Filevine Contacts Webhooks API
   slug: open-filevine-webhooks-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/filevine/changelog/filevine-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/filevine-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/filevine/conventions/filevine-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/filevine-conventions.yml
+- group: operate
+  href: https://artifacts.apis.io/filevine/lifecycle/filevine-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/filevine-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/filevine/lifecycle/filevine-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/filevine-lifecycle.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.filevine.io/docs/v2-us/branches/main/7bd09e1e16fa3-get-user-orgs-with-token
+- group: design
+  href: https://artifacts.apis.io/filevine/rules/filevine-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/filevine-rules.yml
+- group: design
+  href: https://artifacts.apis.io/filevine/rules/filevine-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/filevine-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/filevine/rules/filevine-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/filevine-asyncapi-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/filevine/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/filevine/data-model/filevine-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/filevine-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.filevine.com/security/
+- group: design
+  href: https://artifacts.apis.io/filevine/errors/filevine-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/filevine-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/filevine/conformance/filevine-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/filevine-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/filevine/overlays/filevine-contacts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/filevine-contacts-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/filevine/llms/filevine-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/filevine-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/filevine/well-known/filevine-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/filevine-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/filevine/hosts/filevine-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/filevine-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/filevine/integrations/filevine-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/filevine-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/filevine/vendors/filevine-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/filevine-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.filevine.com/security/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.filevine.com/news/
 - group: other
   href: https://artifacts.apis.io/filevine/capabilities/filevine-capability-edges.yml
   title: ''
@@ -547,15 +689,162 @@ integrations:
 - description: Custom Filevine API requests via Zapier custom request action.
   name: Zapier
 json_schemas:
+- name: AddOrUpdateClientCommandRequest
+  property_count: 3
+  slug: filevine-add-or-update-client-command-request
+- name: AddOrUpdateClientResponse
+  property_count: 3
+  slug: filevine-add-or-update-client-response
 - name: Filevine Contact
   property_count: 9
   slug: filevine-contact
+- name: CreateBucketConfigCommandRequest
+  property_count: 4
+  slug: filevine-create-bucket-config-command-request
+- name: CreateBucketConfigResponse
+  property_count: 6
+  slug: filevine-create-bucket-config-response
+- name: CreateCorsOriginCommandRequest
+  property_count: 2
+  slug: filevine-create-cors-origin-command-request
+- name: CreateDeadlineRequest
+  property_count: 4
+  slug: filevine-create-deadline-request
+- name: CreateNoteRequest
+  property_count: 4
+  slug: filevine-create-note-request
+- name: CreateRoutingRecordCommandRequest
+  property_count: 4
+  slug: filevine-create-routing-record-command-request
+- name: CreateSubscriptionRequest
+  property_count: 4
+  slug: filevine-create-subscription-request
+- name: CreateTaskRequest
+  property_count: 5
+  slug: filevine-create-task-request
+- name: CreateTierConfigCommandRequest
+  property_count: 3
+  slug: filevine-create-tier-config-command-request
+- name: CreateTierConfigResponse
+  property_count: 4
+  slug: filevine-create-tier-config-response
+- name: CreateTimeEntryRequest
+  property_count: 7
+  slug: filevine-create-time-entry-request
+- name: DeadlineList
+  property_count: 2
+  slug: filevine-deadline-list
+- name: Deadline
+  property_count: 7
+  slug: filevine-deadline
+- name: DeleteClientsCommandRequest
+  property_count: 1
+  slug: filevine-delete-clients-command-request
+- name: DeleteClientsResponse
+  property_count: 2
+  slug: filevine-delete-clients-response
 - name: Filevine Document
   property_count: 12
   slug: filevine-document
+- name: ExecuteScheduledQueryRequest
+  property_count: 3
+  slug: filevine-execute-scheduled-query-request
+- name: ExecuteScheduledQueryResponse
+  property_count: 2
+  slug: filevine-execute-scheduled-query-response
+- name: GetClientSummaryResponse
+  property_count: 3
+  slug: filevine-get-client-summary-response
+- name: GetPaginatedBucketConfigsResponse
+  property_count: 4
+  slug: filevine-get-paginated-bucket-configs-response
+- name: GetPaginatedClientSummaryResponse
+  property_count: 4
+  slug: filevine-get-paginated-client-summary-response
+- name: GetPaginatedRateLimitBucketEndpointResponse
+  property_count: 4
+  slug: filevine-get-paginated-rate-limit-bucket-endpoint-response
+- name: GetPaginatedTenantSummaryResponse
+  property_count: 4
+  slug: filevine-get-paginated-tenant-summary-response
+- name: ListApiTiersQueryResponse
+  property_count: 4
+  slug: filevine-list-api-tiers-query-response
+- name: ListAssignedQueryResponse
+  property_count: 4
+  slug: filevine-list-assigned-query-response
+- name: MetricsFiltersResponse
+  property_count: 8
+  slug: filevine-metrics-filters-response
+- name: MetricsQueryResponse
+  property_count: 2
+  slug: filevine-metrics-query-response
+- name: NoteList
+  property_count: 2
+  slug: filevine-note-list
+- name: Note
+  property_count: 10
+  slug: filevine-note
+- name: OAuthProtectedResourceMetadata
+  property_count: 3
+  slug: filevine-oauth-protected-resource-metadata
 - name: Filevine Project
   property_count: 9
   slug: filevine-project
+- name: QuotaQueryResponse
+  property_count: 2
+  slug: filevine-quota-query-response
+- name: RecordMetricRequest
+  property_count: 12
+  slug: filevine-record-metric-request
+- name: RemoveClientsFromApiTierResponse
+  property_count: 2
+  slug: filevine-remove-clients-from-api-tier-response
+- name: RenameApiTierConfigResponse
+  property_count: 3
+  slug: filevine-rename-api-tier-config-response
+- name: SubscriptionList
+  property_count: 1
+  slug: filevine-subscription-list
+- name: Subscription
+  property_count: 7
+  slug: filevine-subscription
+- name: SyncScheduledQueriesCommandHandler
+  property_count: 0
+  slug: filevine-sync-scheduled-queries-command-handler
+- name: TaskList
+  property_count: 2
+  slug: filevine-task-list
+- name: Task
+  property_count: 9
+  slug: filevine-task
+- name: TimeEntryList
+  property_count: 2
+  slug: filevine-time-entry-list
+- name: TimeEntry
+  property_count: 10
+  slug: filevine-time-entry
+- name: TokenRequest
+  property_count: 5
+  slug: filevine-token-request
+- name: TokenResponse
+  property_count: 4
+  slug: filevine-token-response
+- name: UpdateBucketConfigCommandRequest
+  property_count: 4
+  slug: filevine-update-bucket-config-command-request
+- name: UpdateBucketConfigResponse
+  property_count: 4
+  slug: filevine-update-bucket-config-response
+- name: UpdateNoteRequest
+  property_count: 2
+  slug: filevine-update-note-request
+- name: UpdateRoutingRecordCommandRequest
+  property_count: 3
+  slug: filevine-update-routing-record-command-request
+- name: UpdateTaskRequest
+  property_count: 4
+  slug: filevine-update-task-request
 json_structures:
 - name: Filevine Project Structure
   property_count: 10
@@ -570,18 +859,18 @@ modified: '2026-05-25'
 name: Filevine
 nav: Providers
 network: true
-overview: 'Filevine publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Identity API, Projects API, Contacts API, and 6 more. Tagged areas include Legal, Case Management, Matter, Intake, and Documents.
+overview: 'Filevine publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Identity API, Projects API, Contacts API, and 20 more. Tagged areas include Legal, Case Management, Matter, Intake, and Documents.
 
 
   The Filevine catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Filevine''s developer surface includes authentication, developer portal, documentation, pricing, engineering blog, support, code examples, and 44 more developer resources.'
+  Filevine''s developer surface includes changelog, getting-started guide, authentication, developer portal, documentation, pricing, engineering blog, and 65 more developer resources.'
 plans:
 - name: Filevine Plans Pricing
   plan_count: 2
   slug: filevine-plans-pricing
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 3
   name: Filevine Rate Limits
@@ -624,7 +913,7 @@ rules:
   slug: filevine-rules
 score:
   band: strong
-  composite: 55.3
+  composite: 62.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -639,41 +928,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.0
+    base: 60.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.33
+    uncapped: 62.89
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 62.4
+    artifact_dirs: 48
+    catalog_earned: 66.0
     catalog_earned_first_party: 8.0
-    catalog_gap: 52.6
+    catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.6
   facets:
-    access_clarity: 68.1
-    contract_governance: 27.3
-    contract_quality: 68.7
-    developer_ergonomics: 39.3
-    discoverability: 64.3
-    operational_transparency: 35.7
+    access_clarity: 74.5
+    contract_governance: 31.8
+    contract_quality: 69.9
+    developer_ergonomics: 51.7
+    discoverability: 66.1
+    operational_transparency: 57.1
   previous_composite: 55.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 100.0
+      callable: 39.1
       derived: 0
-      marker_coverage: 0.0
-      total: 9
+      marker_coverage: 60.9
+      total: 23
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -695,6 +987,16 @@ security:
   name: Filevine Trust Center
   slug: filevine-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 4
+skills:
+- name: filevine-create-update-list-projects
+  slug: filevine-create-update-list-projects
+- name: filevine-documents-upload-and-list
+  slug: filevine-documents-upload-and-list
+- name: filevine-manage-webhook-subscriptions
+  slug: filevine-manage-webhook-subscriptions
+- name: filevine-task-management
+  slug: filevine-task-management
 slug: filevine
 tags:
 - Legal

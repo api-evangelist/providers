@@ -1,0 +1,144 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-12'
+api_count: 0
+artifact_total: 1
+common:
+- group: other
+  href: https://artifacts.apis.io/azalea-robotics-corporation/hosts/azalea-robotics-corporation-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/azalea-robotics-corporation-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/azalea-robotics-corporation/vendors/azalea-robotics-corporation-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/azalea-robotics-corporation-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.azalearobotics.com/news
+- group: auth
+  href: https://artifacts.apis.io/azalea-robotics-corporation/security/azalea-robotics-corporation-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/azalea-robotics-corporation-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://azalearobotics.com/
+coverage:
+  checked: '2026-12-10'
+  detail: No OpenAPI, AsyncAPI, GraphQL, or other machine-readable contract was found on the provider's API host or documentation pages.
+  evidence:
+  - status: 0
+    url: https://api.azalearobotics.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-12-10'
+description: Azalea Robotics builds safe, reliable robotic systems that automate baggage handling at airports worldwide. Their technology integrates advanced robotics, AI-driven navigation, and secure hardware to improve efficiency, reduce turnaround time, and enhance passenger experience across major international hubs.
+image: https://cdn.prod.website-files.com/69b2e97a0e33221ae2092aad/69df55628756f8987adcb683_opengraph.jpg
+layout: provider
+modified: '2026-12-10'
+name: Azalea Robotics Corporation
+nav: Providers
+network: true
+overview: Azalea Robotics Corporation is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Robotics, Baggage Handling, Airport Technology, and Artificial Intelligence.
+random_paper: 9
+score:
+  band: minimal
+  composite: 2.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 5.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.74
+  coverage:
+    artifact_dirs: 6
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 0.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 50.0
+    operational_transparency: 0.0
+  provenance: null
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 0.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Azalea Robotics Corporation Domain Security
+  slug: azalea-robotics-corporation-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: azalea-robotics-corporation
+tags:
+- Company
+- Robotics
+- Baggage Handling
+- Airport Technology
+- Artificial Intelligence
+website: https://azalearobotics.com/
+---

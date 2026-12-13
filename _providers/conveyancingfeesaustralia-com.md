@@ -32,6 +32,11 @@ apis:
   slug: conveyancingfeesaustralia-com-mcp-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/conveyancingfeesaustralia-com/capabilities/conveyancingfeesaustralia-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/conveyancingfeesaustralia-com-capability-edges.yml
 - group: agent
   title: ''
   type: MCPServer
@@ -174,12 +179,12 @@ overview: 'Conveyancing Fees Australia publishes 1 API contract, indexed on the 
   The Conveyancing Fees Australia catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Conveyancing Fees Australia''s developer surface includes authentication, support, and 24 more developer resources.'
+  Conveyancing Fees Australia''s developer surface includes authentication, support, and 25 more developer resources.'
 plans:
 - name: Conveyancing Fees Australia Plans Pricing
   plan_count: 0
   slug: conveyancingfeesaustralia-com-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Conveyancing Fees Australia Rate Limits

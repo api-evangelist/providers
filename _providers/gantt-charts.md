@@ -4,6 +4,6 @@ layout: provider
 name: gantt-charts
 nav: Providers
 network: true
-random_paper: 10
+random_paper: 0
 slug: gantt-charts
 ---

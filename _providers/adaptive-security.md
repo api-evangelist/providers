@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.7
-  scored_at: '2026-11-28'
+  score: 51.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -57,31 +59,106 @@ apis:
   baseurl_source: declared
   description: '<span style="background-color: #ff9500; color: white; padding: 2px 6px; border-radius: 3px; font-size: 10px; font-weight: bold; text-transform: uppercase; margin-right: 8px;">BETA</span>Admin audit lo'
   name: Adaptive Security Audit Logs API
+  phrasing_intents:
+  - id: listAuditLogs
+    intent: List admin audit log entries
+    question: Who created or changed a training campaign in our tenant?
+  - id: getAuditLog
+    intent: Get an admin audit log entry
+    question: What exactly happened in a specific audit log entry?
+  phrasing_ops: 2
   slug: adaptive-security-audit-logs-api
 - baseURL: https://api.adaptivesecurity.com
   baseurl_source: declared
   description: '<span style="background-color: #ff9500; color: white; padding: 2px 6px; border-radius: 3px; font-size: 10px; font-weight: bold; text-transform: uppercase; margin-right: 8px;">BETA</span>User group man'
   name: Adaptive Security Groups API
+  phrasing_intents:
+  - id: listGroups
+    intent: List user groups
+    question: Which user groups exist in Adaptive?
+  - id: getGroup
+    intent: Get a user group
+    question: What are the details of a specific user group?
+  - id: getGroupMembers
+    intent: List users in a group
+    question: Who are the users in a particular group?
+  phrasing_ops: 3
   slug: adaptive-security-groups-api
 - baseURL: https://api.adaptivesecurity.com
   baseurl_source: declared
   description: '<span style="background-color: #ff9500; color: white; padding: 2px 6px; border-radius: 3px; font-size: 10px; font-weight: bold; text-transform: uppercase; margin-right: 8px;">BETA</span>Phishing campa'
   name: Adaptive Security Phishing API
+  phrasing_intents:
+  - id: listPhishingCampaigns
+    intent: List phishing campaigns
+    question: What phishing campaigns have we run?
+  - id: getPhishingEnrollments
+    intent: Get phishing enrollment details
+    question: Which users enrolled in a phishing campaign?
+  - id: getPhishingCampaign
+    intent: Get a phishing campaign's details
+    question: What simulations were run in a phishing campaign?
+  - id: listCampaignSimulations
+    intent: List a phishing campaign's simulations
+    question: Which simulation executions ran in a campaign?
+  - id: getSimulation
+    intent: Get a phishing simulation execution
+    question: What happened in one phishing simulation execution?
+  phrasing_ops: 5
   slug: adaptive-security-phishing-api
 - baseURL: https://api.adaptivesecurity.com
   baseurl_source: declared
   description: '<span style="background-color: #ff9500; color: white; padding: 2px 6px; border-radius: 3px; font-size: 10px; font-weight: bold; text-transform: uppercase; margin-right: 8px;">BETA</span>Training campa'
   name: Adaptive Security Training API
+  phrasing_intents:
+  - id: listTrainingCampaigns
+    intent: List training campaigns
+    question: Which security awareness training campaigns are running?
+  - id: getTrainingCampaignEnrollments
+    intent: Get training campaign enrollments
+    question: Who is enrolled in a particular training campaign?
+  - id: getTrainingCampaign
+    intent: Get a training campaign
+    question: What are the details of one training campaign?
+  phrasing_ops: 3
   slug: adaptive-security-training-api
 - baseURL: https://api.adaptivesecurity.com
   baseurl_source: declared
   description: '<span style="background-color: #ff9500; color: white; padding: 2px 6px; border-radius: 3px; font-size: 10px; font-weight: bold; text-transform: uppercase; margin-right: 8px;">BETA</span>User managemen'
   name: Adaptive Security Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users
+    question: Which users are in my Adaptive tenant?
+  - id: getUser
+    intent: Get a user's details
+    question: What details are stored for one user?
+  phrasing_ops: 2
   slug: adaptive-security-users-api
 - baseURL: https://api.adaptivesecurity.com
   baseurl_source: declared
   description: Email Security detections and company-configured email security rules
   name: Adaptive Security Email Security API
+  phrasing_intents:
+  - id: getSecurityEvent
+    intent: Get an email security event
+    question: What happened in a particular email security event?
+  - id: remediateSecurityEvent
+    intent: Remediate an email security event
+    question: How do I move a phishing email out of every recipient's inbox?
+  - id: undoSecurityEventRemediation
+    intent: Undo remediation of an email security event
+    question: How do I restore a phishing email to recipients' inboxes after it was moved?
+  - id: listRules
+    intent: List email security sender rules
+    question: Which sender rules are currently enabled?
+  - id: createRule
+    intent: Create an email security sender rule
+    question: How do I block emails from a specific sender?
+  - id: deleteRule
+    intent: Delete an email security sender rule
+    question: How do I remove a sender rule I no longer need?
+  phrasing_ops: 6
   slug: adaptive-security-email-security-api
 - baseURL: https://api.adaptivesecurity.com
   baseurl_source: declared
@@ -320,7 +397,7 @@ plans:
 - name: Adaptive Security Plans Pricing
   plan_count: 2
   slug: adaptive-security-plans-pricing
-random_paper: 11
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Adaptive Security Rate Limits
@@ -340,7 +417,7 @@ rules:
   slug: adaptive-security-rules
 score:
   band: developing
-  composite: 48.4
+  composite: 48.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -355,9 +432,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.86
+    base: 48.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.42
+    uncapped: 48.92
   coverage:
     artifact_dirs: 36
     catalog_earned: 49.5
@@ -365,12 +442,12 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 68.1
     contract_governance: 18.2
-    contract_quality: 65.0
-    developer_ergonomics: 20.8
+    contract_quality: 67.4
+    developer_ergonomics: 20.3
     discoverability: 73.2
     operational_transparency: 33.3
   previous_composite: 48.4
@@ -380,8 +457,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 46.2
-      total: 13
+      marker_coverage: 85.7
+      total: 7
     mcp: derived
     skills: derived
   regulatory:
@@ -396,8 +473,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

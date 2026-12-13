@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-28'
+  score: 31.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -72,7 +74,7 @@ apis:
   description: The Take Home API from takehomeapi-com — 1 operation(s) for take home.
   name: takehomeapi-com Take Home API
   slug: takehomeapi-com-take-home-api
-artifact_total: 13
+artifact_total: 12
 common:
 - group: agent
   href: https://artifacts.apis.io/takehomeapi-com/agentic-access/takehomeapi-com-agentic-access.yml
@@ -201,7 +203,7 @@ plans:
 - name: takehomeapi-com Plans Pricing
   plan_count: 4
   slug: takehomeapi-com-plans-pricing
-random_paper: 16
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: takehomeapi-com Rate Limits
@@ -219,21 +221,16 @@ rules:
     info: 1
     warn: 1
   slug: takehomeapi-com-rules
-scopes:
-- name: takehomeapi-com Scopes
-  scope_count: 0
-  slug: takehomeapi-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 45.2
+  composite: 43.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.44
+      contribution: -0.03
       facet: regulatory
       mean: 18.8
-      score: 28.4
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -241,9 +238,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 44.46
+    base: 44.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.19
+    uncapped: 43.54
   coverage:
     artifact_dirs: 29
     catalog_earned: 53.5
@@ -251,12 +248,12 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 63.8
     contract_governance: 18.2
     contract_quality: 55.1
-    developer_ergonomics: 42.1
+    developer_ergonomics: 41.2
     discoverability: 73.2
     operational_transparency: 0.0
   jurisdiction:
@@ -289,9 +286,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

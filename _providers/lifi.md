@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.9
-  scored_at: '2026-11-28'
+  score: 43.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 1
@@ -62,54 +64,137 @@ apis:
   baseurl_source: declared
   description: The advanced API from LI.FI — 3 operation(s) for advanced.
   name: LI.FI Advanced API
+  phrasing_intents:
+  - id: postV1AdvancedPossibilities
+    intent: Get cross-chain swap possibilities
+    question: Which chains, bridges and exchanges can I use to move tokens?
+  - id: postV1AdvancedRoutes
+    intent: Find cross-chain routes for a token transfer
+    question: Which cross-chain routes can I use to bridge USDC from Ethereum to Polygon?
+  - id: postV1AdvancedStepTransaction
+    intent: Get transaction data for a route step
+    question: How do I get the transaction for a step in a cross-chain route?
+  phrasing_ops: 3
   slug: lifi-advanced-api
 - baseURL: https://li.quest
   baseurl_source: declared
   conformant_ops: 0
   description: The Analytics API from LI.FI — 4 operation(s) for analytics.
   name: LI.FI Analytics API
+  phrasing_intents:
+  - id: getV1AnalyticsWalletsByWalletAddress
+    intent: List a wallet's transactions
+    question: Which cross-chain transfers has a particular wallet made?
+  - id: getV1AnalyticsTransfers
+    intent: List transfers
+    question: What cross-chain transfers happened between two chains?
+  - id: getV2AnalyticsTransfers
+    intent: Paginate filtered transfers
+    question: Can I page through many transfers with a cursor?
+  - id: getV1AnalyticsTransfersSummary
+    intent: Summarize cross-chain token receipts on a chain
+    question: How much of a token did wallets receive via cross-chain transfers on a given chain?
+  phrasing_ops: 4
   slug: lifi-analytics-api
 - baseURL: https://li.quest
   baseurl_source: declared
   conformant_ops: 0
   description: The Chains API from LI.FI — 1 operation(s) for chains.
   name: LI.FI Chains API
+  phrasing_intents:
+  - id: getV1Chains
+    intent: List supported chains
+    question: Which blockchains does LI.FI support for swaps?
+  phrasing_ops: 1
   slug: lifi-chains-api
 - baseURL: https://li.quest
   baseurl_source: declared
   description: The Connections API from LI.FI — 1 operation(s) for connections.
   name: LI.FI Connections API
+  phrasing_intents:
+  - id: getV1Connections
+    intent: List cross-chain transfer connections
+    question: What are the possible ways to send a token from Ethereum to Solana?
+  phrasing_ops: 1
   slug: lifi-connections-api
 - baseURL: https://earn.li.fi
   baseurl_source: contract
   description: The Earn Chains API from LI.FI — 1 operation(s) for earn chains.
   name: LI.FI Earn Chains API
+  phrasing_intents:
+  - id: ChainsController_getChains_v1
+    intent: List chains with Earn vaults
+    question: Which chains currently have at least one Earn vault?
+  phrasing_ops: 1
   slug: lifi-earn-chains-api
 - baseURL: https://earn.li.fi
   baseurl_source: contract
   description: The Earn Portfolio API from LI.FI — 1 operation(s) for earn portfolio.
   name: LI.FI Earn Portfolio API
+  phrasing_intents:
+  - id: PortfolioController_getPositions_v1
+    intent: Get a user's DeFi portfolio positions
+    question: Which DeFi positions does a user hold across all supported protocols and chains?
+  phrasing_ops: 1
   slug: lifi-earn-portfolio-api
 - baseURL: https://earn.li.fi
   baseurl_source: contract
   description: The Earn Protocols API from LI.FI — 1 operation(s) for earn protocols.
   name: LI.FI Earn Protocols API
+  phrasing_intents:
+  - id: ProtocolsController_getProtocols_v1
+    intent: List protocols with vaults
+    question: Which DeFi protocols have vaults available right now?
+  phrasing_ops: 1
   slug: lifi-earn-protocols-api
 - baseURL: https://earn.li.fi
   baseurl_source: contract
   description: The Earn Vaults API from LI.FI — 2 operation(s) for earn vaults.
   name: LI.FI Earn Vaults API
+  phrasing_intents:
+  - id: VaultsController_getVault_v1
+    intent: Get a vault's details
+    question: What are the full details of a single vault on a given chain?
+  - id: VaultsController_listVaults_v1
+    intent: List vaults with filtering
+    question: Which vaults on a chain pay the highest APY?
+  phrasing_ops: 2
   slug: lifi-earn-vaults-api
 - baseURL: https://li.quest
   baseurl_source: declared
   conformant_ops: 0
   description: The Gas API from LI.FI — 5 operation(s) for gas.
   name: LI.FI Gas API
+  phrasing_intents:
+  - id: getV1GasStatus
+    intent: Check the status of a gas refilling transaction
+    question: Has the gas refilling transaction I started actually gone through?
+  - id: getV1GasRefetch
+    intent: Refetch a gas refilling transaction
+    question: A gas refilling transaction was missed by the relayer, can I trigger it again?
+  - id: getV1GasSuggestionByChain
+    intent: Get a gas suggestion for a chain
+    question: How much gas should I send on a given chain to cover a transaction?
+  - id: getV1GasPrices
+    intent: Get gas prices for all enabled chains
+    question: What are the current gas prices across all chains?
+  - id: getV1GasPricesByChainId
+    intent: Get gas price for one chain
+    question: What is the gas price on a specific chain right now?
+  phrasing_ops: 5
   slug: lifi-gas-api
 - baseURL: https://li.quest
   baseurl_source: declared
   description: The Integrators API from LI.FI — 2 operation(s) for integrators.
   name: LI.FI Integrators API
+  phrasing_intents:
+  - id: getV1IntegratorsByIntegratorId
+    intent: Get an integrator's collected fees
+    question: How much has my integrator collected in fees across all chains?
+  - id: getV1IntegratorsByIntegratorIdWithdrawByChainId
+    intent: Request a fee withdrawal
+    question: How do I withdraw collected fees from a chain?
+  phrasing_ops: 2
   slug: lifi-integrators-api
 - baseURL: https://li.quest
   baseurl_source: declared
@@ -121,34 +206,70 @@ apis:
   baseurl_source: declared
   description: The Relayer API from LI.FI — 3 operation(s) for relayer.
   name: LI.FI Relayer API
+  phrasing_intents:
+  - id: getV1RelayerStatusByTaskId
+    intent: Check a cross-chain transfer's status
+    question: Has my cross-chain transfer been relayed yet?
+  - id: getV1RelayerQuote
+    intent: Get a quote for a cross-chain token transfer
+    question: How much will I get for a cross-chain token swap?
+  - id: postV1RelayerRelay
+    intent: Submit a signed Permit2 transaction to a relayer
+    question: How do I send a gasless transaction through a relayer?
+  phrasing_ops: 3
   slug: lifi-relayer-api
 - baseURL: https://li.quest
   baseurl_source: declared
   conformant_ops: 0
   description: The Status API from LI.FI — 1 operation(s) for status.
   name: LI.FI Status API
+  phrasing_intents:
+  - id: getV1Status
+    intent: Check a cross-chain transfer's status
+    question: Has my cross-chain transfer been completed yet?
+  phrasing_ops: 1
   slug: lifi-status-api
 - baseURL: https://li.quest
   baseurl_source: declared
   conformant_ops: 0
   description: The Token API from LI.FI — 1 operation(s) for token.
   name: LI.FI Token API
+  phrasing_intents:
+  - id: getV1Token
+    intent: Look up a token by address or symbol
+    question: What is the name and decimals of a token on a given chain?
+  phrasing_ops: 1
   slug: lifi-token-api
 - baseURL: https://li.quest
   baseurl_source: declared
   description: The Tokens API from LI.FI — 1 operation(s) for tokens.
   name: LI.FI Tokens API
+  phrasing_intents:
+  - id: getV1Tokens
+    intent: List tokens across chains
+    question: Which tokens are supported across all chains?
+  phrasing_ops: 1
   slug: lifi-tokens-api
 - baseURL: https://li.quest
   baseurl_source: declared
   conformant_ops: 0
   description: The Tools API from LI.FI — 1 operation(s) for tools.
   name: LI.FI Tools API
+  phrasing_intents:
+  - id: getV1Tools
+    intent: List bridges and exchanges available for swaps
+    question: Which cross-chain bridges and exchanges can I use for swaps?
+  phrasing_ops: 1
   slug: lifi-tools-api
 - baseURL: https://order.li.fi
   baseurl_source: declared
   description: The Call Data API from LI.FI — 1 operation(s) for call data.
   name: LI.FI Call Data API
+  phrasing_intents:
+  - id: getV1CalldataParse
+    intent: Parse transaction call data
+    question: How do I decode the call data of a cross-chain transaction?
+  phrasing_ops: 1
   slug: lifi-call-data-api
 artifact_total: 47
 collections:
@@ -389,6 +510,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/lifi-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/lifinance/lifi-agent-skills
 created: '2026-07-17'
 description: LI.FI is the routing and execution layer for cross-chain liquidity, payments, swaps and yield. A single integration gives an application access to more than 100 aggregated bridges, DEXs, DEX aggregators and intent-based solvers across 58+ chains spanning EVM, Solana, Bitcoin, SUI and TRON. The LI.FI API returns an optimal route plus a ready-to-sign, unsigned transaction; the product set extends to Composer for one-click DeFi deposits across 20+ protocols, Earn for yield discovery and portfolio tracking, an intent/solver marketplace built on the Open Intents Framework, an embeddable Widget, a TypeScript SDK, a CLI and a hosted MCP server for AI agents.
 finops:
@@ -415,12 +540,12 @@ overview: 'LI.FI publishes 2 API contracts, indexed on the [APIs.io](https://api
   The LI.FI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  LI.FI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 33 more developer resources.'
+  LI.FI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 34 more developer resources.'
 plans:
 - name: LI.FI Plans Pricing
   plan_count: 2
   slug: lifi-plans-pricing
-random_paper: 4
+random_paper: 0
 rate_limits:
 - limit_count: 4
   name: LI.FI Rate Limits
@@ -440,7 +565,7 @@ rules:
   slug: lifi-rules
 score:
   band: strong
-  composite: 61.1
+  composite: 61.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -455,9 +580,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.57
+    base: 60.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.1
+    uncapped: 61.18
   coverage:
     artifact_dirs: 38
     catalog_earned: 61.5
@@ -465,12 +590,12 @@ score:
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 58.5
     contract_governance: 18.2
     contract_quality: 55.3
-    developer_ergonomics: 80.4
+    developer_ergonomics: 80.8
     discoverability: 75.0
     operational_transparency: 71.4
   needs_work:
@@ -496,8 +621,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

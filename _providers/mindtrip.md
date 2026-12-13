@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 8
 apis:
 - description: Consumer-facing web application for conversational AI trip planning, itinerary building, collaboration, and booking of flights, hotels, restaurants, experiences, and events.
@@ -147,7 +149,7 @@ plans:
 - name: Mindtrip Plans Pricing
   plan_count: 3
   slug: mindtrip-plans-pricing
-random_paper: 13
+random_paper: 3
 rate_limits:
 - limit_count: 1
   name: Mindtrip Rate Limits
@@ -163,9 +165,9 @@ score:
       mean: 15.1
       score: 10.9
       weight: 0.15
-    base: 14.26
+    base: 14.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.63
+    uncapped: 13.57
   coverage:
     artifact_dirs: 8
     catalog_earned: 40.0
@@ -178,7 +180,7 @@ score:
     access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 64.3
     operational_transparency: 19.0
   previous_composite: 13.6
@@ -189,8 +191,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

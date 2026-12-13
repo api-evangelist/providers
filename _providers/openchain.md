@@ -4,6 +4,6 @@ layout: provider
 name: openchain
 nav: Providers
 network: true
-random_paper: 13
+random_paper: 25
 slug: openchain
 ---

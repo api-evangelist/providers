@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: A live, anonymous Model Context Protocol endpoint served from the Scripta Insights marketing host and advertised in the company's own /llms.txt. It is the stock Wix Site MCP server (platform-authored,
@@ -183,7 +185,7 @@ plans:
 - name: Scripta Insights Plans Pricing
   plan_count: 0
   slug: scripta-insights-plans-pricing
-random_paper: 12
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Scripta Insights Rate Limits
@@ -199,9 +201,9 @@ score:
       mean: 12.1
       score: 23.4
       weight: 0.15
-    base: 23.4
+    base: 23.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.09
+    uncapped: 25.07
   coverage:
     artifact_dirs: 16
     catalog_earned: 37.0
@@ -214,7 +216,7 @@ score:
     access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 75.0
     operational_transparency: 9.5
   previous_composite: 25.1
@@ -233,8 +235,8 @@ score:
     regime: Health
     regime_id: health
     score: 23.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

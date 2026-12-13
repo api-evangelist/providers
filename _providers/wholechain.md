@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-28'
+  score: 24.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -58,39 +60,118 @@ apis:
   baseurl_source: declared
   description: The Connect API from Wholechain — 19 operation(s) for connect.
   name: Wholechain Connect API
+  phrasing_intents:
+  - id: XML
+    intent: Send an XML payload to the integration endpoint
+    question: How do I post an XML document to the integration endpoint?
+  - id: ProcessEvents
+    intent: Process integration events immediately
+    question: How do I process a batch of integration events right away?
+  - id: EnqueueEvents
+    intent: Queue integration events for later processing
+    question: How do I queue events so the integration processes them later?
+  - id: DeleteEvent
+    intent: Delete an integration event
+    question: How do I delete an event from the integration?
+  - id: ProcessLocations
+    intent: Process location records in the integration
+    question: How do I process a batch of location records through the integration?
+  - id: ListLocations
+    intent: List locations in the integration
+    question: Which locations are available in the integration?
+  - id: UpdateLocation
+    intent: Update a location record in the integration
+    question: How do I update a location record in the integration?
+  - id: GetLocation
+    intent: Get a location record from the integration
+    question: What are the details of one location in the integration?
+  phrasing_ops: 22
   slug: wholechain-connect-api
 - baseURL: https://connect.wholechain.com
   baseurl_source: declared
   description: The Edi API from Wholechain — 1 operation(s) for edi.
   name: Wholechain Edi API
+  phrasing_intents:
+  - id: NotifyNewEdiFile
+    intent: Notify that a new EDI file arrived
+    question: How do I tell Wholechain a new EDI file has been uploaded?
+  phrasing_ops: 1
   slug: wholechain-edi-api
 - baseURL: https://connect.wholechain.com
   baseurl_source: declared
   description: The EPCIS Interface API from Wholechain — 5 operation(s) for epcis interface.
   name: Wholechain EPCIS Interface API
+  phrasing_intents:
+  - id: Capture
+    intent: Capture EPCIS events
+    question: How do I send EPCIS events to Wholechain?
+  - id: ListCaptureStatus
+    intent: List EPCIS capture status
+    question: How do I check whether EPCIS capture is enabled for my GS1 data?
+  - id: GetCaptureStatus
+    intent: Get an EPCIS capture status
+    question: How do I check the status of one EPCIS capture?
+  - id: EpcisQueryInterface
+    intent: Query EPCIS events by GS1 version
+    question: How do I query EPCIS events for a GS1 EPCIS version?
+  - id: getGdstByGdstVersionEpcisEvents
+    intent: Query EPCIS events for a GDSN version
+    question: How do I pull EPCIS events that record events happening at a given biz step?
+  - id: getEpcisEvents
+    intent: Query EPCIS events with standards filters
+    question: What EPCIS events has Wholechain recorded for a particular EPC or EPC class?
+  phrasing_ops: 6
   slug: wholechain-epcis-interface-api
 - baseURL: https://connect.wholechain.com
   baseurl_source: declared
   description: The EPCIS Legacy Interface API from Wholechain — 1 operation(s) for epcis legacy interface.
   name: Wholechain EPCIS Legacy Interface API
+  phrasing_intents:
+  - id: SimpleEventQuery
+    intent: Query EPCIS events
+    question: How do I query EPCIS events with a simple query?
+  phrasing_ops: 1
   slug: wholechain-epcis-legacy-interface-api
 - baseURL: https://connect.wholechain.com
   baseurl_source: declared
   description: The Events API from Wholechain — 1 operation(s) for events.
   name: Wholechain Events API
+  phrasing_intents:
+  - id: ListEventDetails
+    intent: List supply chain event details
+    question: What events have been recorded in my supply chain?
+  phrasing_ops: 1
   slug: wholechain-events-api
 - baseURL: https://connect.wholechain.com
   baseurl_source: declared
   description: The ExternalOAuth API from Wholechain — 2 operation(s) for externaloauth.
   name: Wholechain External O Auth API
+  phrasing_intents:
+  - id: Login
+    intent: Start the Walmart App Store app login
+    question: How do I log in to the Walmart App Store app?
+  - id: Callback
+    intent: Handle the OAuth callback after login
+    question: What happens after the app login callback returns?
+  phrasing_ops: 2
   slug: wholechain-externaloauth-api
 - baseURL: https://connect.wholechain.com
   baseurl_source: declared
   description: The Health API from Wholechain — 1 operation(s) for health.
   name: Wholechain Health API
+  phrasing_intents:
+  - id: GetHealth
+    intent: Check the service health
+    question: Is the Wholechain service up and responding?
+  phrasing_ops: 1
   slug: wholechain-health-api
-artifact_total: 27
+artifact_total: 26
 common:
+- group: other
+  href: https://artifacts.apis.io/wholechain/capabilities/wholechain-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/wholechain-capability-edges.yml
 - group: build
   href: https://artifacts.apis.io/wholechain/integrations/wholechain-integration-edges.yml
   title: ''
@@ -331,12 +412,12 @@ overview: 'Wholechain publishes 2 API contracts, indexed on the [APIs.io](https:
   The Wholechain catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Wholechain''s developer surface includes sandbox, authentication, documentation, getting-started guide, API reference, support, engineering blog, and 34 more developer resources.'
+  Wholechain''s developer surface includes sandbox, authentication, documentation, getting-started guide, API reference, support, engineering blog, and 35 more developer resources.'
 plans:
 - name: Wholechain Plans Pricing
   plan_count: 4
   slug: wholechain-plans-pricing
-random_paper: 18
+random_paper: 22
 rate_limits:
 - limit_count: 4
   name: Wholechain Rate Limits
@@ -354,21 +435,16 @@ rules:
     info: 1
     warn: 0
   slug: wholechain-rules
-scopes:
-- name: Wholechain Scopes
-  scope_count: 0
-  slug: wholechain-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 64.8
+  composite: 56.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.73
+      contribution: 1.26
       facet: regulatory
       mean: 15.1
-      score: 33.3
+      score: 23.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -376,24 +452,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.8
+    base: 55.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.83
+    uncapped: 56.08
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 86.0
     catalog_earned_first_party: 24.0
     catalog_gap: 29.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -8.7
   facets:
     access_clarity: 80.9
     contract_governance: 33.3
     contract_quality: 63.6
-    developer_ergonomics: 66.1
+    developer_ergonomics: 34.3
     discoverability: 73.2
-    operational_transparency: 47.6
+    operational_transparency: 40.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -416,10 +492,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 23.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 0.0

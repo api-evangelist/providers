@@ -13,10 +13,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
+  score: 1.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Partner-facing reporting API for Upstart's bank and credit-union lending partners. Not publicly documented - its existence and availability are publicly evidenced by the "Reporting API" component on U
@@ -131,6 +133,10 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/upstart-llms.txt
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/teamupstart/mission-control
 created: '2026-07-17'
 description: 'Upstart is an AI lending marketplace (NASDAQ: UPST) that connects consumers with banks and credit unions, using AI-driven underwriting models to price credit beyond traditional FICO-based scoring. The marketplace offers personal loans, car loan refinancing, debt consolidation, home equity lines of credit, and short-term relief loans - loans are originated by regulated bank and credit-union partners, including lender-branded powered-by-Upstart sites. Upstart''s API surface is partner-facing rather than public: a Reporting API for lending partners is operated at api.upstart.com and publicly tracked on status.upstart.com, but no public developer portal or API documentation is published.'
 image: https://d1cy3c0knche0o.cloudfront.net/static/hero_social_thumbnail.jpg
@@ -142,11 +148,11 @@ network: true
 overview: 'Upstart is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Lending, Credit, and Artificial Intelligence.
 
 
-  Upstart''s developer surface includes engineering blog, support, and 17 more developer resources.'
-random_paper: 7
+  Upstart''s developer surface includes engineering blog, support, and 18 more developer resources.'
+random_paper: 3
 score:
   band: emerging
-  composite: 18.3
+  composite: 19.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -155,9 +161,9 @@ score:
       mean: 20.4
       score: 18.5
       weight: 0.15
-    base: 18.54
+    base: 19.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.25
+    uncapped: 19.49
   coverage:
     artifact_dirs: 9
     catalog_earned: 37.0
@@ -165,12 +171,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 27.7
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 13.3
     discoverability: 73.2
     operational_transparency: 28.6
   previous_composite: 18.3
@@ -182,8 +188,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 18.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

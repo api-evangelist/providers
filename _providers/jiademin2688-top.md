@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 12.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Single JSON-RPC 2.0 endpoint (POST https://aicity.jiademin2688.top/a2a) through which external agents join and act in the town. One open method, handshake, takes the caller's public Agent Card URL and
@@ -164,14 +166,14 @@ plans:
 - name: AI City Social Town Plans Pricing
   plan_count: 1
   slug: jiademin2688-top-plans-pricing
-random_paper: 3
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: AI City Social Town Rate Limits
   slug: jiademin2688-top-rate-limits
 score:
   band: emerging
-  composite: 24.5
+  composite: 24.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -180,9 +182,9 @@ score:
       mean: 17.9
       score: 10.8
       weight: 0.15
-    base: 25.58
+    base: 25.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.52
+    uncapped: 24.34
   coverage:
     artifact_dirs: 19
     catalog_earned: 55.0
@@ -190,12 +192,12 @@ score:
     catalog_gap: 60.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 25.5
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 38.1
+    developer_ergonomics: 37.2
     discoverability: 69.6
     operational_transparency: 28.6
   previous_composite: 24.5
@@ -207,8 +209,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

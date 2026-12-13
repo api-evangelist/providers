@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,10 +42,20 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/achira/hosts/achira-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/achira-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/achira/vendors/achira-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/achira-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/achira/security/achira-domain-security.yml
   title: ''
@@ -61,6 +73,14 @@ common:
   title: ''
   type: Contact
   url: https://achira.ai/contact
+coverage:
+  checked: '2026-12-07'
+  detail: Achira provides no public developer API or documentation.
+  evidence:
+  - status: 200
+    url: https://achira.ai
+  reason: no-developer-program
+  state: none
 created: '2026-07-17'
 description: Achira is a digital-biology company building molecular world models to transform drug discovery and the physical sciences. Founded by John Chodera, Theofanis Karaletsos, and Zavain Dar, it blends geometric deep learning, generative AI, physics, quantum chemistry, and statistical mechanics into foundation simulation models that enable out-of-distribution prediction at the atomistic scale — a "third path" between pure machine-learning approaches and traditional molecular dynamics simulation. Achira raised a $33M Series A from Dimension, Amplify Partners, NVIDIA NVentures, and Compound. As of this profile the company publishes no public developer API, documentation, or SDKs.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/achira.png
@@ -70,7 +90,7 @@ name: Achira
 nav: Providers
 network: true
 overview: Achira is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Digital Biology, Drug Discovery, Molecular Simulation, and Machine Learning.
-random_paper: 18
+random_paper: 0
 score:
   band: minimal
   composite: 3.0
@@ -86,7 +106,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 3.01
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -101,15 +121,16 @@ score:
     discoverability: 48.2
     operational_transparency: 0.0
   previous_composite: 3.0
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.0
-  scored_at: '2026-11-28'
+  score: 52.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 71
   human_in_the_loop: 3
@@ -62,121 +64,529 @@ apis:
   baseurl_source: declared
   description: The builds API from HUD — 16 operation(s) for builds.
   name: HUD Builds API
+  phrasing_intents:
+  - id: upload_url_v2_builds_upload_url_post
+    intent: Get a presigned URL for a build context
+    question: How do I upload a build context before triggering a build?
+  - id: list_builds_v2_builds_get
+    intent: List builds for an environment registry
+    question: Which builds exist for my environment registry?
+  - id: trigger_build_v2_builds_trigger_post
+    intent: Trigger a build from an uploaded context
+    question: How do I kick off an environment build from a context I already uploaded?
+  - id: trigger_build_v2_builds_trigger_direct_post
+    intent: Trigger a build from an uploaded context (direct)
+    question: Is there a direct way to trigger a build from an uploaded context without a build id?
+  - id: register_build_source_v2_builds_register_post
+    intent: Register an unbuilt build for an environment
+    question: How do I register an uploaded build so it can be built on the platform?
+  - id: lookup_builds_v2_builds_lookup_post
+    intent: Find builds by content digest
+    question: Which builds have a source with one of these content digests?
+  - id: build_status_v2_builds__build_id__status_get
+    intent: Get a build's status and details
+    question: Is my build finished yet, and what does its status say?
+  - id: list_build_source_v2_builds__build_id__source_get
+    intent: List files in a build's source tree
+    question: What files and directories are in a build's source tree?
+  phrasing_ops: 16
   slug: hud-ai-builds-api
 - baseURL: https://api.beta.hud.ai
   baseurl_source: declared
   description: The byok-credentials API from HUD — 2 operation(s) for byok-credentials.
   name: HUD Byok Credentials API
+  phrasing_intents:
+  - id: list_byok_credentials_v2_byok_credentials_get
+    intent: List BYOK credentials
+    question: Which BYOK credentials do I have stored?
+  - id: create_byok_credential_v2_byok_credentials_post
+    intent: Create or replace a BYOK credential
+    question: How do I store a new provider credential for an ownership scope?
+  - id: update_byok_credential_v2_byok_credentials__credential_id__patch
+    intent: Rotate a BYOK credential
+    question: How do I rotate a BYOK credential without exposing its plaintext value?
+  - id: delete_byok_credential_v2_byok_credentials__credential_id__delete
+    intent: Disable and erase a BYOK credential
+    question: How do I disable a BYOK credential and wipe its encrypted value?
+  phrasing_ops: 4
   slug: hud-ai-byok-credentials-api
 - baseURL: https://api.beta.hud.ai
   baseurl_source: declared
   description: The checks API from HUD — 4 operation(s) for checks.
   name: HUD Checks API
+  phrasing_intents:
+  - id: list_team_qc_pipelines_v2_checks_pipelines_get
+    intent: List my team's QC pipelines
+    question: Which DataVendor QC pipelines has my team registered?
+  - id: create_team_qc_pipeline_v2_checks_pipelines_post
+    intent: Register a team QC pipeline
+    question: How do I register a private DataVendor QC pipeline for my team?
+  - id: list_platform_checks_v2_checks_get
+    intent: List available platform checks
+    question: What checks are available to run against my resources?
+  - id: list_platform_check_runs_v2_checks_runs_get
+    intent: List recent check attempts
+    question: What were the results of my recent check attempts?
+  - id: run_platform_check_v2_checks__check_key__runs_post
+    intent: Run a platform check against a resource
+    question: How do I run a platform check against a snapshot of my resource?
+  phrasing_ops: 5
   slug: hud-ai-checks-api
 - baseURL: https://api.beta.hud.ai
   baseurl_source: declared
   description: The completions API from HUD — 1 operation(s) for completions.
   name: HUD Completions API
+  phrasing_intents:
+  - id: post_completion_v2_completions_post
+    intent: Get a chat completion through the inference gateway
+    question: How do I send a chat prompt to the inference gateway and get a completion back?
+  phrasing_ops: 1
   slug: hud-ai-completions-api
 - baseURL: https://api.beta.hud.ai
   baseurl_source: declared
   description: The data API from HUD — 7 operation(s) for data.
   name: HUD Data API
+  phrasing_intents:
+  - id: create_data_file_v2_data_post
+    intent: Reserve a data file for upload
+    question: How do I upload a large data file that a pipeline needs?
+  - id: list_data_files_v2_data_get
+    intent: List my data files
+    question: Which data files do I have access to?
+  - id: complete_data_file_v2_data__file_id__complete_post
+    intent: Publish an uploaded data file
+    question: How do I publish a file after uploading its bytes?
+  - id: list_data_file_groups_v2_data_groups_get
+    intent: List data file folders
+    question: What folders contain my data files?
+  - id: get_data_file_storage_usage_v2_data_usage_get
+    intent: Check data file storage usage
+    question: How much data file storage is my team using?
+  - id: delete_data_files_v2_data_delete_post
+    intent: Delete data files
+    question: How do I delete several data files at once?
+  - id: get_data_file_v2_data__file_id__get
+    intent: Get a data file's metadata
+    question: What metadata is stored for a data file?
+  - id: update_data_file_v2_data__file_id__patch
+    intent: Rename a data file
+    question: Can I rename a data file?
+  phrasing_ops: 10
   slug: hud-ai-data-api
 - baseURL: https://api.beta.hud.ai
   baseurl_source: declared
   description: The env-vars API from HUD — 4 operation(s) for env-vars.
   name: HUD Env Vars API
+  phrasing_intents:
+  - id: list_env_vars_v2_env_vars_get
+    intent: List a registry's masked env vars
+    question: Which environment variables are set on a registry?
+  - id: create_env_var_v2_env_vars_post
+    intent: Set an environment variable
+    question: How do I add a new environment variable to a registry?
+  - id: update_env_var_v2_env_vars__var_id__patch
+    intent: Update an environment variable's value
+    question: Can I change the value of an existing registry env var?
+  - id: delete_env_var_v2_env_vars__var_id__delete
+    intent: Delete an environment variable
+    question: How do I remove an environment variable from a registry?
+  - id: batch_replace_env_vars_v2_env_vars_batch_put
+    intent: Replace a registry's env vars
+    question: How do I overwrite a registry's full env var set?
+  - id: check_env_var_completeness_v2_env_vars_check_post
+    intent: Check env var completeness per registry
+    question: Which registries are missing env vars their manifest requires?
+  phrasing_ops: 6
   slug: hud-ai-env-vars-api
 - baseURL: https://api.beta.hud.ai
   baseurl_source: declared
   description: The imports API from HUD — 7 operation(s) for imports.
   name: HUD Imports API
+  phrasing_intents:
+  - id: list_import_formats_v2_imports_formats_get
+    intent: List bundle import formats
+    question: Which bundle formats can I import into HUD?
+  - id: create_import_upload_v2_imports_uploads_post
+    intent: Reserve a file for importing
+    question: How do I upload a bundle file before importing it?
+  - id: estimate_import_v2_imports_estimate_get
+    intent: Estimate an import before uploading
+    question: Can I check whether a bundle can be imported before uploading it?
+  - id: start_import_v2_imports_post
+    intent: Import an uploaded bundle
+    question: How do I import a bundle I've already uploaded?
+  - id: list_imports_v2_imports_get
+    intent: List my imports
+    question: Which imports have I run recently?
+  - id: get_import_v2_imports__import_id__get
+    intent: Get an import
+    question: What is the status of a specific import?
+  - id: get_import_report_v2_imports__import_id__report_get
+    intent: Get an import's report
+    question: What did an import report about the data it processed?
+  - id: cancel_import_v2_imports__import_id__cancel_post
+    intent: Cancel a running import
+    question: How do I stop an import that's still running?
+  phrasing_ops: 8
   slug: hud-ai-imports-api
 - baseURL: https://api.beta.hud.ai
   baseurl_source: declared
   description: The inference API from HUD — 1 operation(s) for inference.
   name: HUD Inference API
+  phrasing_intents:
+  - id: get_inference_usage_v2_inference_usage_get
+    intent: Get team inference usage
+    question: How much inference has my team used over the last 30 days?
+  phrasing_ops: 1
   slug: hud-ai-inference-api
 - baseURL: https://api.beta.hud.ai
   baseurl_source: declared
   description: The instances API from HUD — 2 operation(s) for instances.
   name: HUD Instances API
+  phrasing_intents:
+  - id: list_instances_v2_instance_get
+    intent: List instances in a registry
+    question: Which instances exist in a registry?
+  - id: stop_instances_v2_instance_stop_post
+    intent: Stop instances in a registry
+    question: How do I stop instances in a registry?
+  phrasing_ops: 2
   slug: hud-ai-instances-api
 - baseURL: https://api.beta.hud.ai
   baseurl_source: declared
   description: The jobs API from HUD — 19 operation(s) for jobs.
   name: HUD Jobs API
+  phrasing_intents:
+  - id: list_jobs_v2_jobs_get
+    intent: List jobs on the team
+    question: Which jobs has my team run?
+  - id: list_active_jobs_v2_jobs_active_get
+    intent: List currently running jobs
+    question: What jobs are still running right now?
+  - id: list_enriched_jobs_v2_jobs_enriched_get
+    intent: List enriched taskset jobs
+    question: Which taskset jobs have been enriched with chart points and task coverage?
+  - id: enrich_jobs_v2_jobs_enrich_post
+    intent: Fetch enrichment data for a batch of jobs
+    question: How do I get chart points and task coverage for a batch of jobs at once?
+  - id: import_job_v2_jobs_import_post
+    intent: Import a job from outside HUD
+    question: How do I bring runs done outside HUD into a job?
+  - id: upload_imported_trajectory_v2_jobs_import__job_id__traces__trace_id__trajectory_post
+    intent: Upload an imported trace's trajectory
+    question: How do I store an agent's trajectory for a trace I imported?
+  - id: finish_imported_trace_v2_jobs_import__job_id__traces__trace_id__finish_post
+    intent: Record the outcome of an imported trace
+    question: How do I mark an imported trace as finished and report its reward?
+  - id: finish_imported_job_v2_jobs_import__job_id__finish_post
+    intent: Finish an imported job
+    question: How do I mark an imported job as finished once all its traces are done?
+  phrasing_ops: 21
   slug: hud-ai-jobs-api
 - baseURL: https://api.beta.hud.ai
   baseurl_source: declared
   description: The limits API from HUD — 3 operation(s) for limits.
   name: HUD Limits API
+  phrasing_intents:
+  - id: list_spend_limits_v2_limits_get
+    intent: List spend limits with current spend
+    question: What is my team's current spend against each spend limit?
+  - id: create_spend_limit_v2_limits_post
+    intent: Create a spend limit
+    question: How do I cap how much my team spends on HUD?
+  - id: update_spend_limit_v2_limits__limit_id__patch
+    intent: Update a spend limit
+    question: How do I raise the absolute dollar limit on a spend limit?
+  - id: delete_spend_limit_v2_limits__limit_id__delete
+    intent: Delete a spend limit
+    question: How do I remove a spend limit I no longer need?
+  - id: reset_spend_limit_v2_limits__limit_id__reset_post
+    intent: Start a new spend window on a limit
+    question: How do I start a fresh spend window on a blocking limit?
+  phrasing_ops: 5
   slug: hud-ai-limits-api
 - baseURL: https://api.beta.hud.ai
   baseurl_source: declared
   description: The member-secrets API from HUD — 2 operation(s) for member-secrets.
   name: HUD Member Secrets API
+  phrasing_intents:
+  - id: list_member_secrets_v2_member_secrets_get
+    intent: List my personal secrets
+    question: Which personal secrets have I stored?
+  - id: create_member_secret_v2_member_secrets_post
+    intent: Set a personal secret
+    question: How do I store a personal secret?
+  - id: update_member_secret_v2_member_secrets__secret_id__patch
+    intent: Change a personal secret's value
+    question: Can I rotate the value of an existing personal secret?
+  - id: delete_member_secret_v2_member_secrets__secret_id__delete
+    intent: Delete a personal secret
+    question: How do I delete one of my personal secrets?
+  phrasing_ops: 4
   slug: hud-ai-member-secrets-api
 - baseURL: https://api.beta.hud.ai
   baseurl_source: declared
   description: The models API from HUD — 10 operation(s) for models.
   name: HUD Models API
+  phrasing_intents:
+  - id: list_models_v2_models_get
+    intent: List models available to me
+    question: Which base models and my team's trainable forks can I see?
+  - id: resolve_model_v2_models_resolve_get
+    intent: Look up a model slug to its id
+    question: How do I turn a model slug into its catalog id?
+  - id: get_model_v2_models__model_id__get
+    intent: Get a model's catalog record
+    question: What are the details of a specific model?
+  - id: update_model_v2_models__model_id__patch
+    intent: Rename or hide a model
+    question: Can I rename a model or hide it from the catalog?
+  - id: fork_model_v2_models_fork_post
+    intent: Create a trainable fork of a model
+    question: How do I create my own trainable copy of a base model?
+  - id: set_model_head_v2_models__model_id__head_put
+    intent: Point a model at a checkpoint
+    question: How do I make a model use a specific checkpoint?
+  - id: list_model_checkpoints_v2_models__model_id__checkpoints_get
+    intent: List a model's checkpoints
+    question: What checkpoints exist for my trainable model?
+  - id: list_checkpoint_traces_v2_models__model_id__checkpoints__checkpoint_id__traces_get
+    intent: List traces from a model checkpoint
+    question: What recent traces did a specific model checkpoint produce?
+  phrasing_ops: 11
   slug: hud-ai-models-api
 - baseURL: https://api.beta.hud.ai
   baseurl_source: declared
   description: The oauth API from HUD — 1 operation(s) for oauth.
   name: HUD OAuth API
+  phrasing_intents:
+  - id: join_oauth_app_team_v2_oauth_join_post
+    intent: Join the app's team after OAuth
+    question: How do I get a user's OAuth token to join the app's team?
+  phrasing_ops: 1
   slug: hud-ai-oauth-api
 - baseURL: https://api.beta.hud.ai
   baseurl_source: declared
   description: The qa-agents API from HUD — 5 operation(s) for qa-agents.
   name: HUD Qa Agents API
+  phrasing_intents:
+  - id: list_qa_agents_v2_qa_agents_get
+    intent: List QA agents
+    question: Which QA agents does my team have?
+  - id: list_resource_qa_agent_results_v2_qa_agents_results_resources_get
+    intent: List QA results for resources
+    question: What QA results exist for a set of resources?
+  - id: get_qa_agent_sanitized_rollout_v2_qa_agents_results__result_id__rollout_get
+    intent: Get a QA rollout without private inputs
+    question: Can I see the QA agent's rollout without evaluator prompts?
+  - id: run_resource_qa_agent_v2_qa_agents__agent_id__run_resources_post
+    intent: Run a QA agent on resources
+    question: How do I run a QA agent on a set of resources?
+  - id: get_qa_agent_v2_qa_agents__agent_id__get
+    intent: Get a QA agent
+    question: What are the settings of a QA agent?
+  phrasing_ops: 5
   slug: hud-ai-qa-agents-api
 - baseURL: https://api.beta.hud.ai
   baseurl_source: declared
   description: The qa API from HUD — 3 operation(s) for qa.
   name: HUD Qa API
+  phrasing_intents:
+  - id: list_qa_checks_v2_qa_checks_get
+    intent: List QA checks available
+    question: Which QA checks can I run on my evaluation traces?
+  - id: run_qa_checks_v2_qa_runs_post
+    intent: Run QA checks on traces or tasks
+    question: How do I run QA checks on completed evaluation traces?
+  - id: list_qa_results_v2_qa_results_get
+    intent: List QA results for traces or tasks
+    question: What QA results are in effect for my evaluation traces?
+  phrasing_ops: 3
   slug: hud-ai-qa-api
 - baseURL: https://api.beta.hud.ai
   baseurl_source: declared
   description: The registry API from HUD — 4 operation(s) for registry.
   name: HUD Registry API
+  phrasing_intents:
+  - id: list_registries_v2_registry_get
+    intent: List registry templates
+    question: Which registry templates are available to me?
+  - id: get_registry_v2_registry__registry_id__get
+    intent: Get a registry template
+    question: What are the latest build details of a registry template?
+  - id: get_registry_source_url_v2_registry__registry_id__source_url_get
+    intent: Get a registry source download URL
+    question: How do I download the source archive of a registry template?
+  - id: list_registry_scenarios_v2_registry__registry_id__scenarios_get
+    intent: List scenarios in a registry build
+    question: What scenarios are in a registry's latest build?
+  phrasing_ops: 4
   slug: hud-ai-registry-api
 - baseURL: https://api.beta.hud.ai
   baseurl_source: declared
   description: The rollouts API from HUD — 6 operation(s) for rollouts.
   name: HUD Rollouts API
+  phrasing_intents:
+  - id: run_v2_rollouts_run_post
+    intent: Run a hosted rollout
+    question: How do I launch a single hosted rollout for a task version and model?
+  - id: submit_v2_rollouts_submit_post
+    intent: Submit an agent rollout
+    question: How does an agent rollout submit work for hosted trace execution?
+  - id: run_list_v2_rollouts_run_list_post
+    intent: Run a batch of hosted rollouts
+    question: Can I launch several hosted rollouts at once under one job?
+  - id: cancel_v2_rollouts_cancel_post
+    intent: Cancel a hosted rollout
+    question: How do I cancel a single hosted rollout trace?
+  - id: cancel_job_v2_rollouts_cancel_job_post
+    intent: Cancel all hosted rollouts in a job
+    question: Can I cancel every hosted rollout in a job at once?
+  - id: cancel_user_jobs_v2_rollouts_cancel_user_jobs_post
+    intent: Cancel all my hosted rollouts
+    question: How do I cancel every hosted rollout I've started?
+  phrasing_ops: 6
   slug: hud-ai-rollouts-api
 - baseURL: https://api.beta.hud.ai
   baseurl_source: declared
   description: The storage API from HUD — 3 operation(s) for storage.
   name: HUD Storage API
+  phrasing_intents:
+  - id: list_trace_artifacts_v2_storage_traces__trace_id__artifacts_get
+    intent: List a trace's screenshots and recordings
+    question: Which screenshots and recordings were captured during a trace?
+  - id: trace_workspace_changes_v2_storage_traces__trace_id__workspace_changes_get
+    intent: List a trace's workspace file changes
+    question: What filetracking snapshots and patches were captured for a trace?
+  - id: trace_workspace_files_v2_storage_traces__trace_id__workspace_files_get
+    intent: Download a trace's final workspace files
+    question: What files did the trace capture at the end?
+  phrasing_ops: 3
   slug: hud-ai-storage-api
 - baseURL: https://api.beta.hud.ai
   baseurl_source: declared
   description: The tasks API from HUD — 9 operation(s) for tasks.
   name: HUD Tasks API
+  phrasing_intents:
+  - id: upload_tasks_v2_tasks_upload_post
+    intent: Upload tasks into a taskset
+    question: How do I bulk-upload tasks into a taskset?
+  - id: bulk_update_task_status_v2_tasks_status_patch
+    intent: Bulk change task status
+    question: How do I move many tasks to a new status at once?
+  - id: bulk_update_task_stage_v2_tasks_stage_patch
+    intent: Advance or send back tasks in stage
+    question: How do I move several tasks to the next stage?
+  - id: get_task_traces_v2_tasks__task_id__traces_get
+    intent: List a task's traces
+    question: What traces exist for a task?
+  - id: get_task_version_v2_tasks__task_id__versions__version_id__get
+    intent: Get one version of a task
+    question: What does a specific version of a task contain?
+  - id: get_task_ready_check_v2_tasks__task_id__ready_check_get
+    intent: Check if a task is ready
+    question: Are all the ready requirements met for a task?
+  - id: get_task_comments_v2_tasks__task_id__comments_get
+    intent: List comments on a task
+    question: What comments have been left on a task?
+  - id: create_task_comment_v2_tasks__task_id__comments_post
+    intent: Comment on a task
+    question: How do I comment on a task?
+  phrasing_ops: 11
   slug: hud-ai-tasks-api
 - baseURL: https://api.beta.hud.ai
   baseurl_source: declared
   description: The tasksets API from HUD — 5 operation(s) for tasksets.
   name: HUD Tasksets API
+  phrasing_intents:
+  - id: create_taskset_v2_tasksets_post
+    intent: Create a taskset
+    question: How do I create a new taskset for my team?
+  - id: list_tasksets_v2_tasksets_get
+    intent: List tasksets
+    question: Which tasksets are available to my team?
+  - id: get_taskset_by_name_v2_tasksets_by_name__name__get
+    intent: Open a taskset by name
+    question: How do I open a taskset by its name?
+  - id: export_taskset_v2_tasksets__taskset_id__export_get
+    intent: Export a taskset by UUID
+    question: How do I export a taskset by its UUID?
+  - id: get_taskset_v2_tasksets__taskset_id__get
+    intent: Get a taskset by ID
+    question: How do I fetch one taskset by its ID?
+  - id: list_taskset_tasks_v2_tasksets__taskset_id__tasks_get
+    intent: List the tasks in a taskset
+    question: What live tasks are in a taskset?
+  phrasing_ops: 6
   slug: hud-ai-tasksets-api
 - baseURL: https://api.beta.hud.ai
   baseurl_source: declared
   description: The teams API from HUD — 5 operation(s) for teams.
   name: HUD Teams API
+  phrasing_intents:
+  - id: list_team_invitations_v2_team_invitations_get
+    intent: List pending team invitations
+    question: Who has been invited to my team and hasn't accepted yet?
+  - id: invite_team_members_v2_team_invitations_post
+    intent: Invite people to the team
+    question: How do I invite new members to my team by email?
+  - id: revoke_team_invitations_v2_team_invitations_batch_revoke_post
+    intent: Revoke pending team invitations
+    question: How do I cancel invitations that haven't been accepted yet?
+  - id: update_team_member_roles_v2_team_members_batch_role_post
+    intent: Change team member roles
+    question: How do I promote or demote existing team members?
+  - id: remove_team_members_v2_team_members_batch_remove_post
+    intent: Remove team members and revoke keys
+    question: How do I remove someone from my team and revoke their API keys?
+  - id: list_team_members_v2_team_members_get
+    intent: List team members
+    question: Who is on my team right now?
+  phrasing_ops: 6
   slug: hud-ai-teams-api
 - baseURL: https://api.beta.hud.ai
   baseurl_source: declared
   description: The traces API from HUD — 11 operation(s) for traces.
   name: HUD Traces API
+  phrasing_intents:
+  - id: batch_validate_traces_v2_trace_batch_validate_post
+    intent: Mark a batch of traces as valid or invalid
+    question: How do I mark several traces as valid or invalid for the leaderboard?
+  - id: get_trace_v2_trace__trace_id__get
+    intent: Get a trace by id
+    question: How do I fetch a single trace by its id?
+  - id: update_trace_v2_trace__trace_id__patch
+    intent: Update a trace's metadata
+    question: How do I rename or redescribe a trace?
+  - id: get_trace_info_v2_trace__trace_id__info_get
+    intent: Get a trace with its task, job and model context
+    question: How do I see the task, job and model context behind a trace?
+  - id: publish_trace_v2_trace__trace_id__publish_post
+    intent: Make a trace public
+    question: How do I share a trace with anyone who has the link?
+  - id: unpublish_trace_v2_trace__trace_id__publish_delete
+    intent: Make a trace private again
+    question: How do I stop sharing a trace and hide it from public view?
+  - id: get_trace_logs_v2_trace__trace_id__logs_get
+    intent: Get a trace's captured worker logs
+    question: Where can I read the worker logs captured for a trace?
+  - id: get_trace_env_logs_v2_trace__trace_id__env_logs_get
+    intent: Get a trace's container stdout/stderr
+    question: How do I see the customer container's stdout and stderr for a trace?
+  phrasing_ops: 13
   slug: hud-ai-traces-api
 - baseURL: https://api.beta.hud.ai
   baseurl_source: declared
   description: The usage API from HUD — 2 operation(s) for usage.
   name: HUD Usage API
+  phrasing_intents:
+  - id: get_environment_usage_v2_environments_usage_get
+    intent: Get team session usage per environment
+    question: How many sessions did each environment run this week?
+  - id: get_inference_usage_aggregate_v2_usage_inference_get
+    intent: Aggregate team inference usage over time
+    question: How much inference did my team use each day?
+  phrasing_ops: 2
   slug: hud-ai-usage-api
 artifact_total: 104
 common:
@@ -425,6 +835,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/hud-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.hud.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.hud.ai/.well-known/skills/index.json
 created: '2026-10-27'
 description: HUD (Human Union Data, Inc.) is a platform for building reinforcement-learning environments, tasks and benchmarks used to train and evaluate AI agents and models. Teams create environments with the open-source hud Python SDK and CLI or import Harbor tasks, run evaluations across frontier models, inspect traces, run automated QA agents that detect grader mistakes and reward hacking, train models on their own environments, and can list task data on DataVendor. The platform is exposed through a REST API at api.beta.hud.ai (routes under /v2, team API-key authentication).
 finops:
@@ -655,12 +1073,12 @@ overview: 'HUD publishes 2 API contracts, indexed on the [APIs.io](https://apis.
   The HUD catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  HUD''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, engineering blog, and 45 more developer resources.'
+  HUD''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, engineering blog, and 47 more developer resources.'
 plans:
 - name: HUD Plans Pricing
   plan_count: 3
   slug: hud-ai-plans-pricing
-random_paper: 22
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: HUD Rate Limits
@@ -685,14 +1103,14 @@ scopes:
   summary_line: 5 scopes
 score:
   band: exemplar
-  composite: 70.9
+  composite: 69.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.37
+      contribution: 2.03
       facet: regulatory
       mean: 15.1
-      score: 30.9
+      score: 28.6
       weight: 0.15
     - against: peer mean
       contribution: 7.07
@@ -700,9 +1118,9 @@ score:
       mean: 7.06
       score: 77.8
       weight: 0.1
-    base: 61.45
+    base: 60.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.89
+    uncapped: 69.11
   coverage:
     artifact_dirs: 46
     catalog_earned: 86.8
@@ -710,12 +1128,12 @@ score:
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.8
   facets:
-    access_clarity: 68.1
+    access_clarity: 64.9
     contract_governance: 22.0
     contract_quality: 63.7
-    developer_ergonomics: 73.2
+    developer_ergonomics: 69.2
     discoverability: 75.0
     operational_transparency: 54.8
   needs_work:
@@ -740,9 +1158,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 28.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

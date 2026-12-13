@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-28'
+  score: 20.9
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Programmatically create surveys, launch them to targeted audiences, and export responses.
@@ -55,8 +57,13 @@ apis:
   description: 'chorusresearch-io API as documented publicly: 12 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: chorusresearch-io API
   slug: chorusresearch-io-api
-artifact_total: 15
+artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/chorusresearch-io/capabilities/chorusresearch-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/chorusresearch-io-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/chorusresearch-io/rate-limits/chorusresearch-io-rate-limits.yml
   title: ''
@@ -229,12 +236,12 @@ overview: 'chorusresearch-io is listed with 2 APIs on the [APIs.io](https://apis
   The chorusresearch-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  chorusresearch-io''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, signup flow, and 21 more developer resources.'
+  chorusresearch-io''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, signup flow, and 22 more developer resources.'
 plans:
 - name: chorusresearch-io Plans Pricing
   plan_count: 1
   slug: chorusresearch-io-plans-pricing
-random_paper: 24
+random_paper: 2
 rate_limits:
 - limit_count: 2
   name: chorusresearch-io Rate Limits
@@ -252,38 +259,33 @@ rules:
     info: 1
     warn: 1
   slug: chorusresearch-io-rules
-scopes:
-- name: chorusresearch-io Scopes
-  scope_count: 0
-  slug: chorusresearch-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 43.3
+  band: thin
+  composite: 37.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 17.3
       weight: 0.15
-    base: 41.61
+    base: 37.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.31
+    uncapped: 37.72
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 78.8
     catalog_earned_first_party: 16.0
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -5.6
   facets:
-    access_clarity: 57.4
+    access_clarity: 46.8
     contract_governance: 22.0
     contract_quality: 28.9
-    developer_ergonomics: 52.4
+    developer_ergonomics: 41.9
     discoverability: 73.2
     operational_transparency: 19.0
   needs_work:
@@ -306,10 +308,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

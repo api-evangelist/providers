@@ -13,10 +13,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,11 +41,25 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
+  score: 3.2
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/gametime/hosts/gametime-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/gametime-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/gametime/vendors/gametime-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/gametime-vendors.yml
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://portal.gametime.co/
 - group: company
   title: ''
   type: Website
@@ -107,6 +123,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/gametime-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/gametimesf/open-trove
+coverage:
+  checked: '2026-12-09'
+  detail: Provider's website has no public API docs and the only found OpenAPI spec belongs to a different product (Trove) not owned by Gametime.
+  evidence:
+  - status: 200
+    url: https://gametime.co
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: Gametime is a mobile-first ticket marketplace for last-minute tickets to live sports, concerts, comedy, and theater across the United States and Canada. Founded in 2012 by Brad Griffith and headquartered in San Francisco, Gametime United, Inc. lets fans buy tickets up to roughly 90 minutes after an event begins, with all-in (fee-inclusive) pricing, a two-tap checkout, mobile ticket delivery, and buyer guarantees (Lowest Price Guarantee and lightning refunds). The company is backed by Accel, GV, and others. Gametime does not publish a public developer API; it runs a B2B "API Seller" program for professional point-of-sale sellers. This profile was added to the API Evangelist network as a portfolio-lead stub and enriched with identity and domain-security data.
 image: https://assets.gametime.co/web/message-preview.png?auto=webp&format=pjpg&width=1200&height=1200
@@ -118,11 +146,11 @@ network: true
 overview: 'Gametime is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Ticketing, Event, and Ticketing Marketplace.
 
 
-  Gametime''s developer surface includes support, engineering blog, and 12 more developer resources.'
-random_paper: 9
+  Gametime''s developer surface includes support, engineering blog, and 16 more developer resources.'
+random_paper: 1
 score:
   band: emerging
-  composite: 12.9
+  composite: 16.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -131,22 +159,22 @@ score:
       mean: 15.1
       score: 7.8
       weight: 0.15
-    base: 13.96
+    base: 17.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.87
+    uncapped: 15.97
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 18
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.1
   facets:
     access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 22.6
     discoverability: 55.4
     operational_transparency: 4.8
   jurisdiction:
@@ -155,15 +183,16 @@ score:
     regions:
     - north-america
   previous_composite: 12.9
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

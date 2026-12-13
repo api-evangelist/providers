@@ -25,6 +25,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 51.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 237
   human_in_the_loop: 9
@@ -1084,7 +1086,7 @@ plans:
 - name: hi.health Plans Pricing
   plan_count: 3
   slug: hihealth-plans-pricing
-random_paper: 7
+random_paper: 27
 rate_limits:
 - limit_count: 1
   name: hi.health Rate Limits
@@ -1109,7 +1111,7 @@ scopes:
   summary_line: 3 scopes
 score:
   band: exemplar
-  composite: 73.0
+  composite: 72.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1124,9 +1126,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 62.43
+    base: 62.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.98
+    uncapped: 72.72
   coverage:
     artifact_dirs: 37
     catalog_earned: 82.8
@@ -1134,12 +1136,12 @@ score:
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 57.4
     contract_governance: 35.6
     contract_quality: 77.5
-    developer_ergonomics: 54.8
+    developer_ergonomics: 53.5
     discoverability: 76.7
     operational_transparency: 66.7
   previous_composite: 73.0
@@ -1158,8 +1160,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 50.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

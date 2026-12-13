@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-28'
+  score: 28.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 156
   human_in_the_loop: 0
@@ -57,111 +59,452 @@ apis:
   baseurl_source: declared
   description: The Admin Sessions API from Daon — 3 operation(s) for admin sessions.
   name: Daon Admin Sessions API
+  phrasing_intents:
+  - id: getTenantOidcSessionBySessionId
+    intent: Get an admin OIDC session by session ID
+    question: How do I look up an admin OIDC session when I only have its session ID?
+  - id: listTenantOidcSessions
+    intent: List admin OIDC sessions for a tenant
+    question: Which admin OIDC sessions are active for my tenant?
+  - id: getTenantOidcSessionById
+    intent: Get an admin OIDC session by ID
+    question: How do I fetch an admin OIDC session using its unique ID?
+  phrasing_ops: 3
   slug: daon-admin-sessions-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
   description: The API Keys API from Daon — 3 operation(s) for api keys.
   name: Daon API Keys API
+  phrasing_intents:
+  - id: issueTenantJwt
+    intent: Get a bearer token for the tenant
+    question: How do I get a JWT bearer token for my tenant with an API key?
+  - id: listTenantApiKeys
+    intent: List the tenant's API keys
+    question: Which API keys does my tenant have?
+  - id: createTenantApiKey
+    intent: Create an API key for the tenant
+    question: How do I create a new API key for my tenant?
+  - id: getFromTenant
+    intent: Get a tenant API key
+    question: What permissions does a specific tenant API key have?
+  - id: updateTenantApiKey
+    intent: Update a tenant API key
+    question: How do I change the permissions on an existing tenant API key?
+  - id: deleteFromTenant
+    intent: Delete a tenant API key
+    question: Can a deleted tenant API key be recovered?
+  phrasing_ops: 6
   slug: daon-api-keys-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
   description: The Archive Policies API from Daon — 5 operation(s) for archive policies.
   name: Daon Archive Policies API
+  phrasing_intents:
+  - id: listArchivePolicies
+    intent: List archive policies
+    question: Which archive policies exist for my tenant?
+  - id: createArchivePolicy
+    intent: Create an archive policy
+    question: How do I create an archive policy that encrypts data with a passphrase?
+  - id: getArchivePolicyByNameAndVersion
+    intent: Get an archive policy by name and version
+    question: What does a specific version of an archive policy contain?
+  - id: listArchivePolicyVersions
+    intent: List all versions of an archive policy
+    question: What versions of an archive policy exist for a tenant?
+  - id: getArchivePolicyUsage
+    intent: Check archive policy usage
+    question: How many archive policies am I using?
+  - id: getArchivePolicy
+    intent: Get an archive policy by ID
+    question: Can I read an archive policy's passphrase by its ID?
+  - id: deleteArchivePolicy
+    intent: Delete an archive policy
+    question: How do I delete an archive policy?
+  phrasing_ops: 7
   slug: daon-archive-policies-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
   description: The Audits API from Daon — 3 operation(s) for audits.
   name: Daon Audits API
+  phrasing_intents:
+  - id: getAuditQueryStatus
+    intent: Check an audit query's status
+    question: Has my audit query finished running?
+  - id: startAuditQuery
+    intent: Run an audit query
+    question: How do I search audit messages for a time range?
+  - id: getAuditQueryResults
+    intent: Get an audit query's results
+    question: Where do I download the results of an audit query?
+  phrasing_ops: 3
   slug: daon-audits-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
   description: The Cloud Secrets API from Daon — 2 operation(s) for cloud secrets.
   name: Daon Cloud Secrets API
+  phrasing_intents:
+  - id: listCloudSecrets
+    intent: List cloud secrets
+    question: Which cloud secrets are stored for my tenant?
+  - id: addCloudSecret
+    intent: Create a cloud secret
+    question: How do I store a password or API key as a cloud secret?
+  - id: getCloudSecret
+    intent: Get a cloud secret
+    question: How do I read the value of a cloud secret?
+  - id: updateCloudSecret
+    intent: Update a cloud secret
+    question: Can I rotate the value of an existing cloud secret?
+  - id: deleteCloudSecret
+    intent: Delete a cloud secret
+    question: How do I remove a cloud secret I no longer need?
+  phrasing_ops: 5
   slug: daon-cloud-secrets-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
   description: The Custom Pages API from Daon — 7 operation(s) for custom pages.
   name: Daon Custom Pages API
+  phrasing_intents:
+  - id: listCustomPages
+    intent: List custom pages
+    question: Which custom pages exist for my tenant?
+  - id: createCustomPage
+    intent: Create a custom page
+    question: How do I add a new custom page to my theme?
+  - id: getCustomPageByNameAndVersion
+    intent: Get a custom page by name and version
+    question: What does a custom page look like at a specific version?
+  - id: createArchivePreview
+    intent: Upload a custom page preview archive
+    question: How do I preview a custom page from an archive?
+  - id: changeCustomPageStatus
+    intent: Change a custom page's status
+    question: How do I activate or deactivate a custom page?
+  - id: exportCustomPageArchive
+    intent: Download a custom page as a ZIP archive
+    question: How do I download a custom page as a ZIP file?
+  - id: deleteCustomPageArchive
+    intent: Delete a custom page archive
+    question: How do I remove the ZIP archive of a custom page?
+  - id: getCustomPage
+    intent: Get a custom page
+    question: What are the details of one custom page?
+  phrasing_ops: 11
   slug: daon-custom-pages-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
   description: The Process Archive Search API from Daon — 6 operation(s) for process archive search.
   name: Daon Process Archive Search API
+  phrasing_intents:
+  - id: getQueryStatus
+    intent: Check a process archive search query
+    question: Has my process archive search finished yet?
+  - id: getSignatureFile
+    intent: Download a detached signature file
+    question: How do I get the detached PGP signature for an archive?
+  - id: getArchiveFile
+    intent: Download an encrypted process archive ZIP
+    question: How do I download the encrypted ZIP of a process archive?
+  - id: getQueryResults
+    intent: Get results of a completed archive search
+    question: What process archives match my search?
+  - id: deleteArchive
+    intent: Delete a process archive and its signature
+    question: How do I permanently delete a process archive?
+  - id: startQuery
+    intent: Search process archives
+    question: How do I search process archives for a customer?
+  phrasing_ops: 6
   slug: daon-process-archive-search-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
   description: The Process Definition Tags API from Daon — 3 operation(s) for process definition tags.
   name: Daon Process Definition Tags API
+  phrasing_intents:
+  - id: deleteTagFromProcessDefinition
+    intent: Delete a tag from a process definition
+    question: How do I remove a tag from a process definition?
+  - id: tagProcessDefinition
+    intent: Tag a process definition
+    question: How do I tag a process definition?
+  - id: getTagsForTenant
+    intent: List process definition tags
+    question: Which tags exist for my tenant?
+  phrasing_ops: 3
   slug: daon-process-definition-tags-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
   description: The Process Definitions API from Daon — 1 operation(s) for process definitions.
   name: Daon Process Definitions API
+  phrasing_intents:
+  - id: listProcessDefinitions
+    intent: List process definitions
+    question: Which process definitions are available in TrustX?
+  phrasing_ops: 1
   slug: daon-process-definitions-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
   description: The Process Instance API from Daon — 2 operation(s) for process instance.
   name: Daon Process Instance API
+  phrasing_intents:
+  - id: continueProcess
+    intent: Signal a process instance to continue
+    question: How do I resume a suspended process instance with a signal?
+  - id: startProcessByInstanceId
+    intent: Start a process instance by its id
+    question: How do I start a process instance using its process instance id?
+  phrasing_ops: 2
   slug: daon-process-instance-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
   description: The Process Instance Archiving API from Daon — 3 operation(s) for process instance archiving.
   name: Daon Process Instance Archiving API
+  phrasing_intents:
+  - id: getArchiveStatus
+    intent: Check whether a process instance is archived
+    question: Has my process instance been archived yet?
+  - id: getArchiveInflight
+    intent: Check the tenant's archive in-flight load
+    question: How many process instances are still being archived right now?
+  - id: archiveProcessInstances
+    intent: Archive process instances
+    question: How do I archive process instances that match a filter?
+  phrasing_ops: 3
   slug: daon-process-instance-archiving-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
   description: The Process Instances API from Daon — 9 operation(s) for process instances.
   name: Daon Process Instances API
+  phrasing_intents:
+  - id: getProcessInstanceFraudState
+    intent: Get a process instance's fraud state
+    question: Has a fraud state been reported for this process instance?
+  - id: updateProcessInstanceFraudState
+    intent: Set a process instance's fraud state
+    question: How do I mark a process instance as fraudulent?
+  - id: getProcessInstance
+    intent: Get a process instance
+    question: What are the details of a process instance?
+  - id: deleteProcessInstance
+    intent: Delete a process instance
+    question: How do I delete a process instance?
+  - id: exportProcessInstancesToCsv
+    intent: Export process instances to CSV
+    question: How do I export process instances matching a search to CSV?
+  - id: getProcessInstancesByIds
+    intent: Get process instances by ID
+    question: How do I fetch several process instances by their IDs at once?
+  - id: createProcessInstance
+    intent: Create a process instance
+    question: How do I start a new process instance for a given process type?
+  - id: searchProcessInstancesBetweenDates
+    intent: Search process instances between dates
+    question: How do I search process instances created between two dates?
+  phrasing_ops: 12
   slug: daon-process-instances-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
   description: The Process Tokens API from Daon — 2 operation(s) for process tokens.
   name: Daon Process Tokens API
+  phrasing_intents:
+  - id: getProcessToken
+    intent: Get a process token
+    question: How do I look up a process token by its ID?
+  - id: invalidateProcessToken
+    intent: Invalidate a process token
+    question: How do I invalidate a process token so it can no longer be used?
+  - id: deleteProcessToken
+    intent: Delete a process token
+    question: How do I permanently delete a process token?
+  - id: listProcessTokens
+    intent: List process tokens
+    question: Which process tokens exist for a given search criteria?
+  - id: addProcessToken
+    intent: Create a process token
+    question: How do I create a new process token for a process definition?
+  phrasing_ops: 5
   slug: daon-process-tokens-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
   description: The Store Appkey Configuration Management API from Daon — 2 operation(s) for store appkey configuration management.
   name: Daon Store Appkey Configuration Management API
+  phrasing_intents:
+  - id: getStoreAppkeyConfiguration
+    intent: Get an appkey config for a relying party
+    question: Which trusted facets and policies does a relying party's appkey config use?
+  - id: updateStoreAppkeyConfiguration
+    intent: Update an appkey config for a relying party
+    question: How do I change the trusted facets on an existing appkey configuration?
+  - id: deleteStoreAppkeyConfiguration
+    intent: Delete an appkey config for a relying party
+    question: How do I remove an appkey configuration for a relying party?
+  - id: addStoreAppkeyConfiguration
+    intent: Create an appkey config for a relying party
+    question: How do I add a relying party's appkey configuration to an identity store?
+  phrasing_ops: 4
   slug: daon-store-appkey-configuration-management-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
   description: The Store Management API from Daon — 3 operation(s) for store management.
   name: Daon Store Management API
+  phrasing_intents:
+  - id: getStore
+    intent: Get an identity store's configuration
+    question: What face, voice and passkey settings does an identity store have?
+  - id: updateStore
+    intent: Update an identity store
+    question: Can I rename an existing identity store?
+  - id: deleteStore
+    intent: Delete an identity store
+    question: How do I delete an identity store?
+  - id: listStores
+    intent: List identity stores
+    question: Which identity stores exist in my tenant?
+  - id: addStore
+    intent: Create an identity store
+    question: How do I create a new identity store for my tenant?
+  - id: getStoreStats
+    intent: Get event statistics for an identity store
+    question: How many operations has an identity store performed?
+  phrasing_ops: 6
   slug: daon-store-management-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
   description: The Store Passcode Policy Management API from Daon — 2 operation(s) for store passcode policy management.
   name: Daon Store Passcode Policy Management API
+  phrasing_intents:
+  - id: getStorePasscodePolicy
+    intent: Get a passcode policy
+    question: What minimum and maximum length does a passcode policy enforce?
+  - id: updateStorePasscodePolicy
+    intent: Update a passcode policy
+    question: How do I raise the minimum length of a passcode policy?
+  - id: deleteStorePasscodePolicy
+    intent: Delete a passcode policy
+    question: How do I remove a passcode policy from an identity store?
+  - id: addStorePasscodePolicy
+    intent: Create a passcode policy
+    question: How do I create a new passcode policy for an identity store?
+  phrasing_ops: 4
   slug: daon-store-passcode-policy-management-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
   description: The Store Passkey Configuration Management API from Daon — 2 operation(s) for store passkey configuration management.
   name: Daon Store Passkey Configuration Management API
+  phrasing_intents:
+  - id: addStorePasskeyConfiguration
+    intent: Create a passkey configuration for a relying party
+    question: How do I register a relying party's passkey configuration in an identity store?
+  - id: getStorePasskeyConfiguration
+    intent: Get a relying party's passkey configuration
+    question: What registration and authentication policies does a relying party's passkey config have?
+  - id: updateStorePasskeyConfiguration
+    intent: Update a relying party's passkey configuration
+    question: How do I change the registration policies on an existing relying party passkey config?
+  - id: deleteStorePasskeyConfiguration
+    intent: Delete a relying party's passkey configuration
+    question: How do I remove a relying party's passkey configuration?
+  phrasing_ops: 4
   slug: daon-store-passkey-configuration-management-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
   description: The Store Push Notification Policy Management API from Daon — 3 operation(s) for store push notification policy management.
   name: Daon Store Push Notification Policy Management API
+  phrasing_intents:
+  - id: getStorePushNotificationPolicy
+    intent: Get a push notification policy for a relying party
+    question: How do I see the push notification policy for one relying party in an identity store?
+  - id: updateStorePushNotificationPolicy
+    intent: Update a push notification policy for a relying party
+    question: How do I change the APNs or FCM settings of a relying party's push policy?
+  - id: deleteStorePushNotificationPolicy
+    intent: Delete a push notification policy for a relying party
+    question: How do I remove a relying party's push notification policy?
+  - id: listPushNotificationRelyingParties
+    intent: List relying parties eligible for push notifications
+    question: Which relying parties can receive push notifications in an identity store?
+  - id: addStorePushNotificationPolicy
+    intent: Create a push notification policy for a relying party
+    question: How do I set up push notifications for a relying party in an identity store?
+  phrasing_ops: 5
   slug: daon-store-push-notification-policy-management-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
   description: The Store TOTP Policy Management API from Daon — 2 operation(s) for store totp policy management.
   name: Daon Store TOTP Policy Management API
+  phrasing_intents:
+  - id: getStoreTOTPPolicy
+    intent: Get a TOTP policy
+    question: What TOTP policy is configured for a store?
+  - id: updateStoreTOTPPolicy
+    intent: Update a TOTP policy
+    question: Can I change the digits or period of an existing TOTP policy?
+  - id: deleteStoreTOTPPolicy
+    intent: Delete a TOTP policy
+    question: Can I delete a TOTP policy I no longer use?
+  - id: addStoreTOTPPolicy
+    intent: Create a TOTP policy
+    question: How do I create a new TOTP policy for an identity store?
+  phrasing_ops: 4
   slug: daon-store-totp-policy-management-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
   description: The Tenant Key Management API from Daon — 2 operation(s) for tenant key management.
   name: Daon Tenant Key Management API
+  phrasing_intents:
+  - id: rotateTenantKey
+    intent: Rotate a tenant's encryption keys
+    question: How do I force a rotation of my tenant's CA, KEK and data encryption keys?
+  - id: listTenantKeys
+    intent: List a tenant's encryption keys
+    question: Which keys belong to my tenant?
+  phrasing_ops: 2
   slug: daon-tenant-key-management-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
   description: The Tenant Management API from Daon — 4 operation(s) for tenant management.
   name: Daon Tenant Management API
+  phrasing_intents:
+  - id: getStoreEventsQueryResults
+    intent: Get the results of an identity store event query
+    question: How do I fetch the events returned by a long-running identity store event query?
+  - id: getStoreEventsQueryStatus
+    intent: Check the status of an identity store event query
+    question: Has my long-running identity store event query finished yet?
+  - id: getTenantStats
+    intent: Get tenant identity store statistics
+    question: How many users and stores does my tenant have?
+  - id: startStoreEventQuery
+    intent: Start a long-running identity store event query
+    question: How do I search identity store events across a time range?
+  phrasing_ops: 4
   slug: daon-tenant-management-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
   description: The Trends API from Daon — 5 operation(s) for trends.
   name: Daon Trends API
+  phrasing_intents:
+  - id: listTrendRecords
+    intent: List watchlist trend records over time
+    question: How has a person's watchlist score trended over a time period?
+  - id: addTrendRecord
+    intent: Record a watchlist trend
+    question: Can I add a phone number to the watchlist trends?
+  - id: deleteTrendRecordsByProcessInstanceId
+    intent: Delete all watchlist trends for a process
+    question: How do I clear every watchlist trend tied to one process instance?
+  - id: listProcessInstancesForTrend
+    intent: Find processes that share a watchlist trend value
+    question: Which processes triggered a watchlist alert for a given email?
+  - id: getTrendRecord
+    intent: Get one watchlist trend record
+    question: What attributes does a single watchlist trend record have?
+  - id: getTrendStatistics
+    intent: Get watchlist trend statistics over time
+    question: What does a watchlist trend look like as a time series?
+  phrasing_ops: 6
   slug: daon-trends-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
@@ -172,16 +515,94 @@ apis:
   baseurl_source: declared
   description: The User Biometric Management API from Daon — 29 operation(s) for user biometric management.
   name: Daon User Biometric Management API
+  phrasing_intents:
+  - id: listUserBiometricVersionsByExtUserId
+    intent: List biometric versions by external user ID
+    question: Which versions of a biometric type and subtype exist for a user with an external ID?
+  - id: listUserBiometricsByExtUserId
+    intent: List biometrics by external user ID
+    question: What biometrics are stored for a user when I only have their external ID?
+  - id: listUserBiometricVersions
+    intent: List biometric versions for a user
+    question: Can I see the different versions of one biometric type for a user?
+  - id: continueAuthenticateVoice
+    intent: Send more audio to a voice authentication session
+    question: How do I send additional audio to a voice authentication session I started?
+  - id: authenticateVoice
+    intent: Start a voice authentication session
+    question: How do I start a voice authentication session for a user?
+  - id: deleteUserBiometricByExtId
+    intent: Delete a biometric by external user ID
+    question: How do I delete a biometric when I only know the user's external ID?
+  - id: listUserBiometrics
+    intent: List a user's biometrics
+    question: What biometrics does a user have enrolled in an identity store?
+  - id: addUserBiometric
+    intent: Add or update a biometric by internal user ID
+    question: How do I add a face or voice biometric for a user?
+  phrasing_ops: 32
   slug: daon-user-biometric-management-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
   description: The User Management API from Daon — 11 operation(s) for user management.
   name: Daon User Management API
+  phrasing_intents:
+  - id: listUserAuthenticationsByExtId
+    intent: List a user's authentications by external ID
+    question: How do I see the authentication history of a user when I only know their external ID?
+  - id: getUserAuthenticationPresentedData
+    intent: Get presented data for an internal authentication
+    question: What did the user present during a specific authentication, given the internal authentication ID?
+  - id: listUsers
+    intent: List users in an identity store
+    question: How do I find a user in an identity store by their external ID?
+  - id: createUser
+    intent: Create a user in an identity store
+    question: How do I add a new user to an identity store with a known external ID?
+  - id: getUserAuthenticationPresentedDataByExtUserId
+    intent: Get presented data for an authentication by external user ID
+    question: What did a user present during one authentication, if I only know their external ID?
+  - id: getUser
+    intent: Get a user by internal ID
+    question: How do I look up a user's profile using their internal user ID?
+  - id: updateUser
+    intent: Update a user by internal ID
+    question: How do I change a user's email or status using their internal ID?
+  - id: deleteUser
+    intent: Delete a user by internal ID
+    question: How do I delete a user from an identity store using their internal ID?
+  phrasing_ops: 16
   slug: daon-user-management-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
   description: The User Passcode Management API from Daon — 16 operation(s) for user passcode management.
   name: Daon User Passcode Management API
+  phrasing_intents:
+  - id: completePasscodeRenewal
+    intent: Complete a passcode renewal session
+    question: How do I finish a passcode renewal session for a user?
+  - id: completePasscodeRegistration
+    intent: Complete a passcode registration session
+    question: How do I finish a passcode registration session for a user?
+  - id: createPasscodeRegistrationForUserByExtUserId
+    intent: Start a passcode registration for a user by external ID
+    question: How do I start a passcode registration for a user when I only have their external ID?
+  - id: listUserPasscodesByExtUserId
+    intent: List a user's passcodes by external ID
+    question: Which passcodes are registered for a user when I only know their external ID?
+  - id: createPasscodeAuthenticationForUserByExtUserId
+    intent: Start a passcode login for a user by external ID
+    question: Can a client start a passcode login for a user identified only by their external ID?
+  - id: createPasscodeAuthenticationForUser
+    intent: Start a passcode login for a user by internal ID
+    question: Can a server start a passcode login for a user with my own internal user ID?
+  - id: getUserPasscode
+    intent: Get a passcode by internal user ID and passcode ID
+    question: How do I fetch one passcode for a user when I know both IDs?
+  - id: updateUserPasscode
+    intent: Update a passcode's status or expiration by internal ID
+    question: How do I change the status or expiration of a passcode by internal user ID?
+  phrasing_ops: 21
   slug: daon-user-passcode-management-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
@@ -192,39 +613,178 @@ apis:
   baseurl_source: declared
   description: The User Push Notification Management API from Daon — 6 operation(s) for user push notification management.
   name: Daon User Push Notification Management API
+  phrasing_intents:
+  - id: sendPushNotification
+    intent: Send a push notification to a user
+    question: How do I send a push notification to a user's registered devices?
+  - id: sendPushNotificationByExtUserId
+    intent: Send a push notification to a user
+    question: How do I push a TrustX or generic notification to a user's registered devices?
+  - id: listUserPushNotifications
+    intent: List a user's active push notifications
+    question: Which push notifications are still active for a user?
+  - id: getUserPushNotificationRecordByExtUserID
+    intent: Get a push notification record by external user ID
+    question: How do I look up one push notification record for a user when I only have their external ID?
+  - id: listUserPushNotificationsByExtUserId
+    intent: List a user's push notifications by external user ID
+    question: Can I list a user's push notifications using their external ID?
+  - id: getUserPushNotificationRecord
+    intent: Get a push notification record for a user
+    question: What did a push notification sent to a user contain, and was it received?
+  phrasing_ops: 6
   slug: daon-user-push-notification-management-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
   description: The User TOTP Management API from Daon — 12 operation(s) for user totp management.
   name: Daon User TOTP Management API
+  phrasing_intents:
+  - id: getUserTOTPByExtUserId
+    intent: Get a TOTP for a user by external ID
+    question: How do I look up a TOTP record for a user when I only have their external ID?
+  - id: updateUserTOTPStatusByExtUserId
+    intent: Set the status of a TOTP by external ID
+    question: How do I activate or deactivate a TOTP when I know the user's external ID?
+  - id: deleteUserTOTPByExtUserId
+    intent: Delete a TOTP by external user ID
+    question: How do I remove a TOTP from a user when I only have their external ID?
+  - id: getTOTPForUser
+    intent: Get a TOTP registration for a user by internal ID
+    question: How do I get the TOTP registration details for a user when I have their internal ID?
+  - id: createTOTPRegistrationForUser
+    intent: Start a TOTP registration for a user by internal ID
+    question: How do I generate a TOTP QR code for an existing user with an internal ID?
+  - id: authenticateWithTOTPForUser
+    intent: Authenticate a user with a TOTP code by internal ID
+    question: How do I verify a TOTP code for a user when I have their internal ID?
+  - id: authenticateWithTOTPForUserByExtUserId
+    intent: Authenticate a user against a TOTP policy by external ID
+    question: How does a user sign in with their authenticator code?
+  - id: deregisterTOTPForUser
+    intent: Deregister a TOTP for a user by internal ID
+    question: How do I remove a TOTP from a user when I have their internal ID?
+  phrasing_ops: 18
   slug: daon-user-totp-management-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
   description: The userdata-controller API from Daon — 4 operation(s) for userdata-controller.
   name: Daon Userdata Controller API
+  phrasing_intents:
+  - id: getChecksByKey
+    intent: Get checks for a process instance
+    question: What checks were run on a particular process instance?
+  - id: getProcessInstanceImages
+    intent: Get base64 images from a process instance
+    question: How do I get a base64-encoded document or face image from a process instance?
+  - id: getProcessInstanceUserData
+    intent: Get a process instance's user data
+    question: What user data was collected in a process instance?
+  - id: getProcessInstanceUserDataArchive
+    intent: Download a PII summary archive for a process instance
+    question: How do I download a summary archive of a process instance that includes PII?
+  phrasing_ops: 4
   slug: daon-userdata-controller-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
   description: The Watchlist Entry V2 API from Daon — 2 operation(s) for watchlist entry v2.
   name: Daon Watchlist Entry V2 API
+  phrasing_intents:
+  - id: getWatchlistEntry
+    intent: Get a watchlist entry
+    question: How do I look up one entry on a watchlist?
+  - id: deleteWatchlistEntry
+    intent: Delete a watchlist entry
+    question: How do I permanently remove an entry from a watchlist?
+  - id: listWatchlistEntries
+    intent: List entries on a watchlist
+    question: Which entries are on a watchlist?
+  - id: createWatchlistEntry
+    intent: Add an entry to a watchlist
+    question: How do I add a phone number to a watchlist?
+  phrasing_ops: 4
   slug: daon-watchlist-entry-v2-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
   description: The Watchlist Management (Deprecated) API from Daon — 2 operation(s) for watchlist management (deprecated).
   name: Daon Watchlist Management (Deprecated) API
+  phrasing_intents:
+  - id: listWatchLists
+    intent: List face watchlists (deprecated)
+    question: Which face watchlists exist in the deprecated facewatchlists endpoint?
+  - id: createWatchlist
+    intent: Create a face watchlist (deprecated)
+    question: How do I create a face watchlist with the deprecated endpoint?
+  - id: getWatchlist
+    intent: Get a face watchlist (deprecated)
+    question: What details are stored on one face watchlist?
+  - id: updateWatchlist
+    intent: Update a face watchlist (deprecated)
+    question: Can I rename or deactivate an existing face watchlist?
+  - id: deleteWatchlist
+    intent: Delete a face watchlist (deprecated)
+    question: How do I delete a face watchlist?
+  phrasing_ops: 5
   slug: daon-watchlist-management-deprecated-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
   description: The Watchlist Member Management (Deprecated) API from Daon — 3 operation(s) for watchlist member management (deprecated).
   name: Daon Watchlist Member Management (Deprecated) API
+  phrasing_intents:
+  - id: listWatchlistMembers
+    intent: List members of a face watchlist (deprecated)
+    question: How do I list the people on a face watchlist with the older API?
+  - id: createWatchlistMember
+    intent: Add a person to a face watchlist (deprecated)
+    question: How do I add a person to a face watchlist with the older API?
+  - id: getWatchlistMember
+    intent: Get a face watchlist member (deprecated)
+    question: How do I look up one person on a face watchlist with the older API?
+  - id: deleteWatchlistMember
+    intent: Remove a person from a face watchlist (deprecated)
+    question: How do I remove someone from a face watchlist with the older API?
+  - id: getWatchlistMemberImage
+    intent: Get a face watchlist member's image (deprecated)
+    question: How do I download the face image of a watchlist member with the older API?
+  phrasing_ops: 5
   slug: daon-watchlist-member-management-deprecated-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
   description: The Watchlist V2 API from Daon — 6 operation(s) for watchlist v2.
   name: Daon Watchlist V2 API
+  phrasing_intents:
+  - id: getWatchlistV2
+    intent: Get a watchlist by ID
+    question: How many entries does a particular watchlist contain?
+  - id: updateWatchlistV2
+    intent: Rename or change a watchlist
+    question: Can I rename a watchlist?
+  - id: deleteWatchlistV2
+    intent: Delete a watchlist and its entries
+    question: Can I permanently delete a watchlist and all its entries?
+  - id: getLargestWatchlists
+    intent: List the largest watchlists
+    question: Which watchlists are the biggest by entry count?
+  - id: getWatchlistUsage
+    intent: Get a watchlist's entry usage
+    question: How many entries does a watchlist hold, and how many remain?
+  - id: listWatchlistsV2
+    intent: List watchlists
+    question: Which watchlists exist in my tenant?
+  - id: createWatchlistV2
+    intent: Create a watchlist
+    question: How do I create a watchlist for face matches or IP addresses?
+  - id: getWatchlistV2Usage
+    intent: Get total watchlist usage statistics
+    question: How many watchlists do I have, and how many entries can I still add?
+  phrasing_ops: 9
   slug: daon-watchlist-v2-api
-artifact_total: 118
+artifact_total: 117
 common:
+- group: other
+  href: https://artifacts.apis.io/daon/capabilities/daon-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/daon-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/daon/well-known/daon-status-security.txt
   title: ''
@@ -659,12 +1219,12 @@ overview: 'Daon publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The Daon catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Daon''s developer surface includes changelog, sandbox, authentication, documentation, API reference, support, engineering blog, and 39 more developer resources.'
+  Daon''s developer surface includes changelog, sandbox, authentication, documentation, API reference, support, engineering blog, and 40 more developer resources.'
 plans:
 - name: Daon Plans Pricing
   plan_count: 0
   slug: daon-plans-pricing
-random_paper: 2
+random_paper: 26
 rate_limits:
 - limit_count: 2
   name: Daon Rate Limits
@@ -682,21 +1242,16 @@ rules:
     info: 4
     warn: 15
   slug: daon-rules
-scopes:
-- name: Daon Scopes
-  scope_count: 0
-  slug: daon-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: exemplar
-  composite: 69.5
+  band: strong
+  composite: 66.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.97
+      contribution: 1.56
       facet: regulatory
       mean: 17.9
-      score: 37.7
+      score: 28.3
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -704,22 +1259,22 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 61.15
+    base: 59.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.52
+    uncapped: 65.97
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.5
   facets:
     access_clarity: 44.7
     contract_governance: 22.0
     contract_quality: 79.8
-    developer_ergonomics: 61.3
+    developer_ergonomics: 50.6
     discoverability: 83.9
     operational_transparency: 69.0
   needs_work:
@@ -744,9 +1299,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 37.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 28.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

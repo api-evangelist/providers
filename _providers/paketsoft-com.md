@@ -1,47 +1,52 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: high
+  label: Paid
   onboarding: unknown
-  pricing: unknown
+  pricing: paid
   public: false
   source:
+  - plans
   - authentication
+  - scopes
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-28'
+  score: 34.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -51,51 +56,113 @@ agentic_access:
   summary_line: 20 operations · 9 acting
 api_count: 1
 apis:
-- baseURL_template: https://{magaza}/api/v1
-  baseurl_source: spec_template
-  description: The Katalog API from PaketSoft — 2 operation(s) for katalog.
+- baseURL: https://magazaniz.paketsoft.com/api/v1
+  baseurl_source: declared
+  description: 'PaketSoft Katalog API: Read the store category tree and brand list. Served from each store''s own domain under /api/v1 with X-Api-Key/X-Api-Secret or Basic auth.'
   name: PaketSoft Katalog API
   slug: paketsoft-com-katalog-api
-- baseURL_template: https://{magaza}/api/v1
-  baseurl_source: spec_template
-  description: The Kuponlar API from PaketSoft — 1 operation(s) for kuponlar.
+- baseURL: https://magazaniz.paketsoft.com/api/v1
+  baseurl_source: declared
+  description: 'PaketSoft Kuponlar API: List and create campaign coupons (percentage values are percent x 100). Served from each store''s own domain under /api/v1 with X-Api-Key/X-Api-Secret or Basic auth.'
   name: PaketSoft Kuponlar API
   slug: paketsoft-com-kuponlar-api
-- baseURL_template: https://{magaza}/api/v1
-  baseurl_source: spec_template
-  description: The Müşteriler API from PaketSoft — 2 operation(s) for müşteriler.
+- baseURL: https://magazaniz.paketsoft.com/api/v1
+  baseurl_source: declared
+  description: 'PaketSoft Müşteriler API: Read customer cards and their recent orders. Served from each store''s own domain under /api/v1 with X-Api-Key/X-Api-Secret or Basic auth.'
   name: PaketSoft Müşteriler API
   slug: paketsoft-com-m-teriler-api
-- baseURL_template: https://{magaza}/api/v1
-  baseurl_source: spec_template
-  description: The Ürünler API from PaketSoft — 4 operation(s) for ürünler.
+- baseURL: https://magazaniz.paketsoft.com/api/v1
+  baseurl_source: declared
+  description: 'PaketSoft Ürünler API: List, create and update products, write absolute stock and bulk-update stock and price in batches. Served from each store''s own domain under /api/v1 with X-Api-Key/X-Api-Secret '
   name: PaketSoft Ürünler API
   slug: paketsoft-com-r-nler-api
-- baseURL_template: https://{magaza}/api/v1
-  baseurl_source: spec_template
-  description: The Rapor API from PaketSoft — 1 operation(s) for rapor.
+- baseURL: https://magazaniz.paketsoft.com/api/v1
+  baseurl_source: declared
+  description: 'PaketSoft Rapor API: Sales summary for a date range: revenue, order count, average basket and status distribution. Served from each store''s own domain under /api/v1 with X-Api-Key/X-Api-Secret or Basi'
   name: PaketSoft Rapor API
   slug: paketsoft-com-rapor-api
-- baseURL_template: https://{magaza}/api/v1
-  baseurl_source: spec_template
-  description: The Siparişler API from PaketSoft — 3 operation(s) for siparişler.
+- baseURL: https://magazaniz.paketsoft.com/api/v1
+  baseurl_source: declared
+  description: 'PaketSoft Siparişler API: Filter and read orders, write tracking numbers and change order status in bulk. Served from each store''s own domain under /api/v1 with X-Api-Key/X-Api-Secret or Basic auth.'
   name: PaketSoft Siparişler API
   slug: paketsoft-com-sipari-ler-api
-- baseURL_template: https://{magaza}/api/v1
-  baseurl_source: spec_template
-  description: The Webhooklar API from PaketSoft — 1 operation(s) for webhooklar.
+- baseURL: https://magazaniz.paketsoft.com/api/v1
+  baseurl_source: declared
+  description: 'PaketSoft Webhooklar API: Register, list and delete HMAC-SHA256 signed webhook targets for order, stock and price events (Konteyner package). Served from each store''s own domain under /api/v1 with X-A'
   name: PaketSoft Webhooklar API
   slug: paketsoft-com-webhooklar-api
-artifact_total: 16
+- description: Per-store remote MCP server (Streamable HTTP, JSON-RPC over POST at the store root /api/mcp) exposing documented read and write tools for products, stock, categories, orders, customers, campaigns, cou
+  name: PaketSoft MCP
+  slug: paketsoft-com-mcp
+artifact_total: 22
+asyncapis:
+- description: ''
+  name: Paketsoft Com Webhooks
+  slug: paketsoft-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/paketsoft-com/capabilities/paketsoft-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/paketsoft-com-capability-edges.yml
+- group: operate
+  href: https://artifacts.apis.io/paketsoft-com/rate-limits/paketsoft-com-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/paketsoft-com-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/paketsoft-com/plans/paketsoft-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/paketsoft-com-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/paketsoft-com/asyncapi/paketsoft-com-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/paketsoft-com-webhooks.yml
+- group: operate
+  href: https://artifacts.apis.io/paketsoft-com/changelog/paketsoft-com-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/paketsoft-com-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/paketsoft-com/conventions/paketsoft-com-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/paketsoft-com-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/paketsoft-com/scopes/paketsoft-com-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/paketsoft-com-scopes.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://paketsoft.com/durum
+- group: design
+  href: https://artifacts.apis.io/paketsoft-com/lifecycle/paketsoft-com-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/paketsoft-com-lifecycle.yml
+- group: build
+  href: https://artifacts.apis.io/paketsoft-com/mcp/paketsoft-com-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/paketsoft-com-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/paketsoft-com/mcp/paketsoft-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/paketsoft-com-mcp.yml
+- group: build
+  href: https://artifacts.apis.io/paketsoft-com/integrations/paketsoft-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/paketsoft-com-integration-edges.yml
 - group: start
   title: ''
   type: Signup
   url: https://paketsoft.com/kayit
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://paketsoft.com/fiyatlar
 - group: agent
   href: https://artifacts.apis.io/paketsoft-com/agentic-access/paketsoft-com-agentic-access.yml
   title: ''
@@ -167,14 +234,34 @@ common:
 - group: start
   title: ''
   type: DeveloperPortal
-  url: https://paketsoft.com/docs
+  url: https://developer.paketsoft.com
 - group: commercial
   title: ''
   type: Pricing
   url: https://paketsoft.com/fiyatlar
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.paketsoft.com/urunler
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.paketsoft.com
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://paketsoft.com/hesap-kosullari
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://paketsoft.com/hukuki/kvkk-aydinlatma
+- group: operate
+  title: ''
+  type: Support
+  url: https://paketsoft.com/iletisim
 created: '2026-11-16'
-description: PaketSoft is a Turkish e‑commerce platform that provides a full‑featured store API for managing products, stock, orders, and webhooks. The service enables online retailers to integrate catalog data, inventory updates, order processing, and real‑time notifications into their own applications, offering a seamless e‑commerce solution with customizable storefronts and extensive integration options for payments, shipping, marketplaces, and accounting systems.
-image: http://localhost:3120/opengraph-image
+description: PaketSoft is a Turkish e-commerce platform (Paketsoft) that sells packaged online stores and custom software. Every store exposes a REST Mağaza API on its own domain for products, absolute stock, orders, customers, categories, brands, coupons, sales reports and HMAC-signed webhooks, published as an OpenAPI 3.1 contract, plus a per-store remote MCP server with OAuth 2.1 + PKCE that lets assistants such as Claude read and, with scoped approval, manage catalog, orders, campaigns, design and mail. REST read access starts on the Koli package, writes on Palet and webhooks on Konteyner.
+image: https://paketsoft.com/favicon.ico
 json_schemas:
 - name: Liste
   property_count: 2
@@ -185,41 +272,58 @@ jsonld:
   property_count: 3
   slug: paketsoft-com-context
 layout: provider
-modified: '2026-11-16'
+mcp_servers:
+- description: Remote MCP server at magazaniz.paketsoft.com over streamable HTTP requiring OAuth; 36 tools listed.
+  name: PaketSoft MCP
+  slug: paketsoft-mcp
+modified: '2026-12-03'
 name: PaketSoft
 nav: Providers
 network: true
-overview: 'PaketSoft publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Katalog API, Kuponlar API, Müşteriler API, and 4 more. Tagged areas include E-Commerce, Turkish, Store, and Webhook.
+overview: 'PaketSoft publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Katalog API, Kuponlar API, Müşteriler API, and 5 more. Tagged areas include E-Commerce, Turkish, Store, Webhook, and MCP.
 
 
-  The PaketSoft catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The PaketSoft catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  PaketSoft''s developer surface includes signup flow, pricing, authentication, documentation, and 14 more developer resources.'
-random_paper: 15
+  PaketSoft''s developer surface includes changelog, signup flow, authentication, documentation, pricing, API reference, getting-started guide, and 27 more developer resources.'
+plans:
+- name: PaketSoft Plans Pricing
+  plan_count: 5
+  slug: paketsoft-com-plans-pricing
+random_paper: 25
+rate_limits:
+- limit_count: 3
+  name: PaketSoft Rate Limits
+  slug: paketsoft-com-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 102
+  effective_rule_count: 101
   extends:
   - spectral:oas
   name: PaketSoft API Rules
-  rule_count: 61
+  rule_count: 60
   severity_counts:
-    error: 59
+    error: 58
     hint: 0
     info: 1
     warn: 1
   slug: paketsoft-com-rules
+scopes:
+- name: PaketSoft Scopes
+  scope_count: 7
+  slug: paketsoft-com-scopes
+  summary_line: 7 scopes
 score:
-  band: thin
-  composite: 30.7
+  band: strong
+  composite: 60.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: 1.99
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 28.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -227,24 +331,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.07
+    base: 59.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.71
+    uncapped: 60.52
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 43.2
-    catalog_earned_first_party: 0.0
-    catalog_gap: 71.9
+    artifact_dirs: 28
+    catalog_earned: 77.2
+    catalog_earned_first_party: 24.0
+    catalog_gap: 37.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.7
+  delta: 0.4
   facets:
-    access_clarity: 19.1
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 54.1
-    developer_ergonomics: 32.7
-    discoverability: 55.4
-    operational_transparency: 0.0
+    contract_quality: 69.4
+    developer_ergonomics: 55.2
+    discoverability: 75.0
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -256,26 +360,26 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 25.0
+  previous_composite: 60.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 7
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: rising
+    score: 28.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -283,7 +387,7 @@ security:
 - kind: authentication
   name: PaketSoft Authentication
   slug: paketsoft-com-authentication
-  summary_line: apiKey/http · 3 schemes
+  summary_line: apiKey/http · 4 schemes
 - kind: domain-security
   name: PaketSoft Domain Security
   slug: paketsoft-com-domain-security
@@ -302,5 +406,8 @@ tags:
 - Turkish
 - Store
 - Webhook
+- MCP
+- Order
+- Inventory
 website: https://paketsoft.com
 ---

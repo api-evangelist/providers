@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.8
-  scored_at: '2026-11-28'
+  score: 40.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 58
   human_in_the_loop: 0
@@ -284,6 +286,11 @@ apis:
   slug: llmotions-com-zodiacal-releasing-api
 artifact_total: 53
 common:
+- group: other
+  href: https://artifacts.apis.io/llmotions-com/capabilities/llmotions-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/llmotions-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/llmotions-com/mcp/llmotions-com-hosted-mcp.yml
   title: ''
@@ -335,7 +342,7 @@ plans:
 - name: llmotions-com Plans Pricing
   plan_count: 4
   slug: llmotions-com-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 4
   name: llmotions-com Rate Limits
@@ -374,7 +381,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 30.35
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 69.5
     catalog_earned_first_party: 24.0
     catalog_gap: 45.5
@@ -405,8 +412,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

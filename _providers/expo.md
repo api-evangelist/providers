@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-28'
+  score: 21.0
+  scored_at: '2026-12-12'
 api_count: 7
 apis:
 - description: Cloud compilation and code-signing service for Android and iOS React Native apps. Submits build jobs via eas-cli or programmatic token access, returns build artifacts, and fires BUILD webhooks on comp
@@ -142,6 +144,38 @@ common:
   title: ''
   type: Attestations
   url: compliance/expo-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/expo/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/expo/tuft-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/expo/exact
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/expo/expo-agent-cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/expo/agent-templates
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/expo/expo-livekit-template
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/expo/code-review-cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/expo/expo-harbor-eval
 created: 2026-06-13
 description: Expo is a React Native development platform providing cloud infrastructure for building, submitting, updating, and managing mobile apps. Expo Application Services (EAS) delivers REST and CLI-driven APIs for EAS Build (cloud compilation and code signing for Android and iOS), EAS Submit (automated App Store and Google Play submissions), EAS Update (over-the-air JavaScript bundle delivery), EAS Workflows (CI/CD pipelines with cron and Slack integration), EAS Hosting (edge deployment of Expo Router and React Native web apps), EAS Insights (analytics), EAS Observe (performance monitoring), and a Push Notifications broker. All services are accessible programmatically via the eas-cli, Personal Access Tokens, or Robot User tokens, and support webhooks for build and submission events.
 finops:
@@ -173,19 +207,19 @@ overview: 'Expo is listed with 7 APIs on the [APIs.io](https://apis.io/) network
   The Expo catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Expo''s developer surface includes documentation, engineering blog, pricing, changelog, CLI, and 12 more developer resources.'
+  Expo''s developer surface includes documentation, engineering blog, pricing, changelog, CLI, and 20 more developer resources.'
 plans:
 - name: Expo Plans Pricing
   plan_count: 4
   slug: expo-plans-pricing
-random_paper: 2
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Expo Rate Limits
   slug: expo-rate-limits
 score:
   band: thin
-  composite: 30.6
+  composite: 32.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -194,9 +228,9 @@ score:
       mean: 15.1
       score: 27.5
       weight: 0.15
-    base: 28.71
+    base: 30.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.57
+    uncapped: 32.13
   coverage:
     artifact_dirs: 12
     catalog_earned: 54.0
@@ -204,12 +238,12 @@ score:
     catalog_gap: 61.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.5
   facets:
     access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 14.3
-    developer_ergonomics: 31.0
+    developer_ergonomics: 38.8
     discoverability: 73.3
     operational_transparency: 50.0
   previous_composite: 30.6
@@ -221,8 +255,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

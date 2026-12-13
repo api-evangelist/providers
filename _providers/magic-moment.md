@@ -38,11 +38,10 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 51
   human_in_the_loop: 0
@@ -327,7 +326,7 @@ modified: '2026-08-13'
 name: Magic Moment
 nav: Providers
 network: true
-overview: 'Magic Moment publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Aggregate API, Calendars API, Call Log API, and 21 more. Tagged areas include Company, Enterprise, Sales, Artificial Intelligence, and CRM.
+overview: 'Magic Moment publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aggregate API, Calendars API, Call Log API, and 21 more. Tagged areas include Company, Enterprise, Sales, Artificial Intelligence, and CRM.
 
 
   The Magic Moment catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -338,7 +337,7 @@ plans:
 - name: Magic Moment Plans Pricing
   plan_count: 2
   slug: magic-moment-plans-pricing
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Magic Moment Rate Limits
@@ -358,7 +357,7 @@ rules:
   slug: magic-moment-rules
 score:
   band: developing
-  composite: 43.5
+  composite: 42.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -373,11 +372,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.76
+    base: 42.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.52
+    uncapped: 42.44
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 28
     catalog_earned: 55.5
     catalog_earned_first_party: 8.0
     catalog_gap: 59.5
@@ -387,7 +386,7 @@ score:
   facets:
     access_clarity: 72.3
     contract_governance: 31.8
-    contract_quality: 50.0
+    contract_quality: 45.7
     developer_ergonomics: 25.6
     discoverability: 78.6
     operational_transparency: 0.0
@@ -398,13 +397,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 43.5
+  previous_composite: 42.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -421,8 +414,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

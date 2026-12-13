@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -68,6 +70,11 @@ apis:
   slug: receptapi-search-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/receptapi/capabilities/receptapi-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/receptapi-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/receptapi/agentic-access/receptapi-agentic-access.yml
   title: ''
@@ -192,8 +199,8 @@ overview: 'ReceptAPI publishes 1 API contract, indexed on the [APIs.io](https://
   The ReceptAPI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ReceptAPI''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, support, and 14 more developer resources.'
-random_paper: 21
+  ReceptAPI''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, support, and 15 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -208,32 +215,32 @@ rules:
     warn: 1
   slug: receptapi-rules
 score:
-  band: developing
-  composite: 40.8
+  band: thin
+  composite: 34.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: -0.36
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 12.7
       weight: 0.15
-    base: 40.91
+    base: 34.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.85
+    uncapped: 34.41
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -6.4
   facets:
-    access_clarity: 17.0
+    access_clarity: 8.5
     contract_governance: 22.0
     contract_quality: 69.9
-    developer_ergonomics: 54.8
+    developer_ergonomics: 32.6
     discoverability: 64.3
     operational_transparency: 0.0
   needs_work:
@@ -257,10 +264,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 12.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

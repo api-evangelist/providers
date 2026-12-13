@@ -4,6 +4,6 @@ layout: provider
 name: customs-computer-system
 nav: Providers
 network: true
-random_paper: 10
+random_paper: 20
 slug: customs-computer-system
 ---

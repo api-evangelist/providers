@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-28'
+  score: 32.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://integration-api.meshconnect.com
@@ -367,7 +369,7 @@ overview: 'Mesh publishes 1 API contract, indexed on the [APIs.io](https://apis.
 
 
   Mesh''s developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, changelog, sandbox, and 31 more developer resources.'
-random_paper: 13
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -383,7 +385,7 @@ rules:
   slug: mesh-rules
 score:
   band: strong
-  composite: 56.4
+  composite: 57.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -398,9 +400,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.25
+    base: 56.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.37
+    uncapped: 57.0
   coverage:
     artifact_dirs: 36
     catalog_earned: 41.5
@@ -412,8 +414,8 @@ score:
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 56.9
-    developer_ergonomics: 68.5
+    contract_quality: 60.7
+    developer_ergonomics: 66.9
     discoverability: 73.2
     operational_transparency: 40.5
   needs_work:
@@ -422,14 +424,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.4
+  previous_composite: 57.0
   provenance:
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 29
+      marker_coverage: 68.4
+      total: 19
     mcp: derived
     skills: derived
   regulatory:
@@ -438,8 +440,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 25.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The BuildOps Public API, named by the BuildOps Dev Center as the REST + webhook-callback integration surface for customers, software partners and vendors. The Dev Center gates its reference behind "In
@@ -53,6 +55,35 @@ asyncapis:
   name: Buildops Webhooks
   slug: buildops-webhooks
 common:
+- group: operate
+  href: https://artifacts.apis.io/buildops/changelog/buildops-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/buildops-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/buildops/asyncapi/buildops-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/buildops-webhooks.yml
+- group: agent
+  href: https://artifacts.apis.io/buildops/mcp/buildops-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/buildops-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/buildops/hosts/buildops-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/buildops-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/buildops/vendors/buildops-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/buildops-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://buildops.com/press
 - group: company
   title: ''
   type: Website
@@ -134,16 +165,6 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/buildops-rate-limits.yml
-- group: build
-  href: https://artifacts.apis.io/buildops/packages/buildops-packages.yml
-  title: ''
-  type: Packages
-  url: packages/buildops-packages.yml
-- group: agent
-  href: https://artifacts.apis.io/buildops/llms/buildops-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/buildops-llms.txt
 - group: commercial
   href: https://artifacts.apis.io/buildops/terms/buildops-terms-of-service.yml
   title: ''
@@ -211,19 +232,19 @@ overview: 'BuildOps is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The BuildOps catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  BuildOps'' developer surface includes pricing, signup flow, support, documentation, engineering blog, and 22 more developer resources.'
+  BuildOps'' developer surface includes changelog, pricing, signup flow, support, documentation, engineering blog, and 25 more developer resources.'
 plans:
 - name: BuildOps Plans Pricing
   plan_count: 0
   slug: buildops-plans-pricing
-random_paper: 8
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: BuildOps Rate Limits
   slug: buildops-rate-limits
 score:
-  band: thin
-  composite: 36.5
+  band: developing
+  composite: 39.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -232,24 +253,24 @@ score:
       mean: 15.1
       score: 24.5
       weight: 0.15
-    base: 35.11
+    base: 38.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.52
+    uncapped: 39.41
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.9
   facets:
     access_clarity: 68.1
     contract_governance: 0.0
     contract_quality: 39.0
-    developer_ergonomics: 11.9
-    discoverability: 75.0
-    operational_transparency: 14.3
+    developer_ergonomics: 11.6
+    discoverability: 76.7
+    operational_transparency: 35.7
   previous_composite: 36.5
   provenance:
     mcp: first-party
@@ -259,8 +280,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

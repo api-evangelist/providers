@@ -1,12 +1,13 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
   label: Enterprise
   onboarding: unknown
   pricing: enterprise
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
   try_now: false
@@ -14,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.7
-  scored_at: '2026-11-28'
+  score: 20.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -60,7 +63,7 @@ apis:
   description: The En API from Arrow Electronics — 4 operation(s) for en.
   name: Arrow Electronics En API
   slug: arrow-electronics-en-api
-artifact_total: 21
+artifact_total: 23
 collections:
 - collection_type: open
   name: Arrow Electronics ItemService En API
@@ -69,6 +72,46 @@ collections:
   name: Arrow Electronics ItemService API
   slug: open-arrow-electronics
 common:
+- group: agent
+  href: https://artifacts.apis.io/arrow-electronics/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/arrow-electronics/rules/arrow-electronics-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/arrow-electronics-rules.yml
+- group: design
+  href: https://artifacts.apis.io/arrow-electronics/vocabulary/arrow-electronics-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/arrow-electronics-vocabulary.yml
+- group: auth
+  href: https://artifacts.apis.io/arrow-electronics/authentication/arrow-electronics-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/arrow-electronics-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/arrow-electronics/conformance/arrow-electronics-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/arrow-electronics-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/arrow-electronics/llms/arrow-electronics-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/arrow-electronics-llms.txt
+- group: other
+  href: https://artifacts.apis.io/arrow-electronics/hosts/arrow-electronics-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/arrow-electronics-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/arrow-electronics/vendors/arrow-electronics-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/arrow-electronics-vendors.yml
 - group: other
   href: https://artifacts.apis.io/arrow-electronics/capabilities/arrow-electronics-capability-edges.yml
   title: ''
@@ -155,6 +198,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/arrow-electronics-data-license.yml
+coverage:
+  checked: '2026-12-07'
+  detail: Provider documentation pages are HTML without any published OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL specifications.
+  evidence:
+  - status: 200
+    url: https://developers.arrow.com/api/index.php/site/page?view=Itemservice
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2024-12-03'
 description: Arrow Electronics is a global provider of products, services, and solutions to industrial and commercial users of electronic components and enterprise computing solutions. With over 2,200 suppliers and more than 200,000 customers worldwide, Arrow serves as a vital link in the technology supply chain, enabling the design, manufacture, and operation of electronic components. Arrow provides REST APIs for pricing and availability lookups, order placement, and supply chain automation, enabling distributors, OEMs, and procurement teams to integrate electronic component sourcing directly into their systems.
 features:
@@ -193,7 +244,7 @@ overview: 'Arrow Electronics is listed with 2 APIs on the [APIs.io](https://apis
   The Arrow Electronics catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Arrow Electronics'' developer surface includes developer portal, getting-started guide, support, and 16 more developer resources.'
+  Arrow Electronics'' developer surface includes authentication, developer portal, getting-started guide, support, and 23 more developer resources.'
 plans:
 - name: Arrow Electronics Plans Pricing
   plan_count: 1
@@ -214,7 +265,7 @@ press:
 - date: ''
   title: Distribution's first AI cloud companion now widely available
   url: https://www.arrow.com/globalecs/at/arrow-channel-advisor/ai-companion-arrowsphere-assistant-now-widely-available/
-random_paper: 11
+random_paper: 15
 rate_limits:
 - limit_count: 1
   name: Arrow Electronics Rate Limits
@@ -234,49 +285,52 @@ rules:
   slug: arrow-electronics-rules
 score:
   band: thin
-  composite: 34.7
+  composite: 36.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.79
+      contribution: -0.06
       facet: regulatory
       mean: 15.1
-      score: 9.8
+      score: 14.7
       weight: 0.15
-    base: 35.5
+    base: 36.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.71
+    uncapped: 36.59
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 45.5
+    artifact_dirs: 32
+    catalog_earned: 46.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.5
+    catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.9
   facets:
     access_clarity: 23.4
-    contract_governance: 13.6
+    contract_governance: 22.0
     contract_quality: 47.3
-    developer_ergonomics: 47.6
+    developer_ergonomics: 48.3
     discoverability: 66.1
     operational_transparency: 9.5
   previous_composite: 34.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 2
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 14.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -284,10 +338,18 @@ score:
     reason: read_only
 screenshot: https://apis.io/screenshots/arrow-electronics/arrow-electronics-2026-06-20T172438.png
 security:
+- kind: authentication
+  name: Arrow Electronics Authentication
+  slug: arrow-electronics-authentication
+  summary_line: 2 schemes
 - kind: domain-security
   name: Arrow Electronics Domain Security
   slug: arrow-electronics-domain-security
   summary_line: TLSv1.2 · DMARC
+skill_count: 1
+skills:
+- name: arrow-electronics-search-items
+  slug: arrow-electronics-search-items
 slug: arrow-electronics
 tags:
 - Electronics

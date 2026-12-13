@@ -35,6 +35,11 @@ apis:
   slug: focusvo-com-mcp-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/focusvo-com/capabilities/focusvo-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/focusvo-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/focusvo-com/agentic-access/focusvo-com-agentic-access.yml
   title: ''
@@ -167,12 +172,12 @@ overview: 'Focusvo publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Focusvo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Focusvo''s developer surface includes support, pricing, authentication, and 21 more developer resources.'
+  Focusvo''s developer surface includes support, pricing, authentication, and 22 more developer resources.'
 plans:
 - name: Focusvo Plans Pricing
   plan_count: 2
   slug: focusvo-com-plans-pricing
-random_paper: 19
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -186,6 +191,7 @@ rules:
     info: 5
     warn: 1
   slug: focusvo-com-rules
+screenshot: https://apis.io/screenshots/focusvo-com/focusvo-com-2026-12-08T210312.png
 security:
 - kind: authentication
   name: Focusvo Authentication

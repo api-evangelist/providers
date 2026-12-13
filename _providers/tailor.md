@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: 'The Tailor Platform control plane. A single tailor.v1.OperatorService with 254 RPCs covering organizations, folders, teams, access grants, IP restrictions, workspaces, applications and every platform '
@@ -295,7 +297,7 @@ plans:
 - name: Tailor Plans Pricing
   plan_count: 0
   slug: tailor-plans-pricing
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 1
   name: Tailor Rate Limits
@@ -316,9 +318,9 @@ score:
       mean: 15.1
       score: 35.3
       weight: 0.15
-    base: 53.33
+    base: 53.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.36
+    uncapped: 56.42
   coverage:
     artifact_dirs: 34
     catalog_earned: 48.0
@@ -331,7 +333,7 @@ score:
     access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 44.2
-    developer_ergonomics: 85.7
+    developer_ergonomics: 86.0
     discoverability: 76.7
     operational_transparency: 61.9
   previous_composite: 56.4
@@ -345,8 +347,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 98
   human_in_the_loop: 0
@@ -59,101 +61,498 @@ apis:
   baseurl_source: declared
   description: The Investments API from Lynx — 20 operation(s) for investments.
   name: Lynx Investments API
+  phrasing_intents:
+  - id: getInvestmentAccountBalance
+    intent: Get a member's investment account balance
+    question: How much cash is in a member's investment account right now?
+  - id: getEODAccountPositions
+    intent: List end-of-day equity positions
+    question: What equity positions did a member hold at the close of business yesterday?
+  - id: getAccountPerformance
+    intent: Get a member's investment performance
+    question: How much has a member's investment account made or lost today?
+  - id: updatePortfolio
+    intent: Reassign an account's risk portfolio
+    question: How do I move a member from their current risk portfolio to a new one?
+  - id: getAccountPositions
+    intent: List a member's current equity positions
+    question: Which stocks does a member currently hold?
+  - id: closeAllPositions
+    intent: Liquidate all held positions
+    question: How do I sell every security a member holds at once?
+  - id: getInvestmentAccountTransactions
+    intent: List investment account transactions
+    question: What trades and activity has a member's investment account had?
+  - id: getDisclosuresUrl
+    intent: Get the account opening disclosures URL
+    question: Where do customers need to agree to terms before opening a brokerage account?
+  phrasing_ops: 22
   slug: lynx-investments-api
 - baseURL: https://sandbox.lynx-fh.co
   baseurl_source: declared
   description: The Tags API from Lynx — 2 operation(s) for tags.
   name: Lynx Tags API
+  phrasing_intents:
+  - id: addTag
+    intent: Add tags to a resource
+    question: Can I attach tags like customer segment or purpose to a member?
+  - id: deleteTag
+    intent: Delete a tag from a resource
+    question: How do I remove a tag from a member or transaction?
+  - id: patchTag
+    intent: Update tags on a resource
+    question: Can I change the tags already on a member?
+  - id: getTags
+    intent: List tags on a resource
+    question: What tags are attached to a member or transaction?
+  phrasing_ops: 4
   slug: lynx-tags-api
 - baseURL: https://sandbox.lynx-fh.co
   baseurl_source: declared
   description: The Accounts API from Lynx — 9 operation(s) for accounts.
   name: Lynx Accounts API
+  phrasing_intents:
+  - id: getClientOrgAccountNumber
+    intent: Get a client organization's FBO account number
+    question: What is the full bank account number for a client organization's FBO account?
+  - id: getAllFBOAccountBalances
+    intent: Get settled and available balances for a client org
+    question: What is the settled and available balance across all FBO accounts of a client organization?
+  - id: getClientOrgAccounts
+    intent: List a client organization's business accounts
+    question: Which business accounts belong to a client organization?
+  - id: updateMemberAccount
+    intent: Update a member account
+    question: How do I change the details of a member's account?
+  - id: getMemberAccountNumber
+    intent: Get a member's account number
+    question: What is the full account number for a member's account?
+  - id: postAccountTransfer
+    intent: Request a transfer between member accounts
+    question: How do I move money between two member accounts?
+  - id: getAccountTransfers
+    intent: List a member's account transfers
+    question: What transfers have been requested between a member's accounts?
+  - id: getBalance
+    intent: Get a member's account balance
+    question: What is the settled and available balance of a member's account?
+  phrasing_ops: 9
   slug: lynx-accounts-api
 - baseURL: https://sandbox.lynx-fh.co
   baseurl_source: declared
   description: The Cards API from Lynx — 14 operation(s) for cards.
   name: Lynx Cards API
+  phrasing_intents:
+  - id: activateCard
+    intent: Activate a card
+    question: How do I turn on a card so it can be used for transactions?
+  - id: createMemberCard
+    intent: Add a card to an existing member
+    question: How do I issue a second card to a member who already has one?
+  - id: getCardRequests
+    intent: List card requests
+    question: Which card requests have been made for a member?
+  - id: closeCard
+    intent: Close a card
+    question: How do I permanently shut down a card?
+  - id: createDependentCard
+    intent: Request a card for a dependent
+    question: How do I get a card for a spouse or child?
+  - id: getCard
+    intent: Get a card's details
+    question: What are the details of a specific card?
+  - id: freezeCard
+    intent: Freeze a card
+    question: How do I temporarily suspend a card?
+  - id: getCards
+    intent: List all cards for a member
+    question: Which cards does a member own?
+  phrasing_ops: 14
   slug: lynx-cards-api
 - baseURL: https://sandbox.lynx-fh.co
   baseurl_source: declared
   description: The Claims API from Lynx — 3 operation(s) for claims.
   name: Lynx Claims API
+  phrasing_intents:
+  - id: updateClaim
+    intent: Update a submitted claim
+    question: Can I edit a claim that's already been submitted?
+  - id: createClaim
+    intent: Submit a claim for an out-of-pocket expense
+    question: How does a member file a claim for a medical expense?
+  - id: memberClaimDetail
+    intent: Get a member's claim details
+    question: What are the details of a specific claim?
+  - id: memberClaims
+    intent: List a member's claims
+    question: Which claims has a member submitted?
+  phrasing_ops: 4
   slug: lynx-claims-api
 - baseURL: https://sandbox.lynx-fh.co
   baseurl_source: declared
   description: The client-org-application-token-controller API from Lynx — 1 operation(s) for client-org-application-token-controller.
   name: Lynx Client Org Application Token Controller API
+  phrasing_intents:
+  - id: generateApplicationToken
+    intent: Generate an application token for a client org
+    question: How do I get a new API token for an application under my client organization?
+  phrasing_ops: 1
   slug: lynx-client-org-application-token-controller-api
 - baseURL: https://sandbox.lynx-fh.co
   baseurl_source: declared
   description: The Clients API from Lynx — 5 operation(s) for clients.
   name: Lynx Clients API
+  phrasing_intents:
+  - id: getClientOrgApplications
+    intent: List a client organization's applications
+    question: Which applications are associated with a client organization?
+  - id: getClientOrgSubscribedEvents
+    intent: List a client organization's subscribed events
+    question: Which events is a client organization subscribed to?
+  - id: updateClientOrgSubscribedEvents
+    intent: Update a client organization's event subscriptions
+    question: How do I change which events a client organization subscribes to?
+  - id: getClientOrgPlanSummary
+    intent: Summarize a client organization's plans and products
+    question: What plans and products does a client organization have?
+  - id: patchClientOrgSubstantiationModel
+    intent: Update auto-substantiation rules
+    question: How do I change how client substantiation notifications are sent?
+  - id: getClientOrgSubstantiationModel
+    intent: View a client organization's substantiation rules
+    question: What auto-substantiation rules does a client organization use?
+  - id: getClientOrgWebHookUrls
+    intent: List a client organization's webhook URLs
+    question: Which webhook URLs are configured for a client organization?
+  - id: addClientOrgWebHookUrl
+    intent: Add a webhook URL for a client
+    question: How do I set up a webhook that fires when client subsidies change?
+  phrasing_ops: 9
   slug: lynx-clients-api
 - baseURL: https://sandbox.lynx-fh.co
   baseurl_source: declared
   description: The Commerce API from Lynx — 23 operation(s) for commerce.
   name: Lynx Commerce API
+  phrasing_intents:
+  - id: addToCart
+    intent: Add an item to a member's cart
+    question: How do I add a commodity to a member's cart?
+  - id: getCartDetail
+    intent: Get a member's cart details
+    question: What is in a member's cart right now?
+  - id: updateCart
+    intent: Update an item in a member's cart
+    question: Can I change the quantity of something already in a member's cart?
+  - id: deleteCoupon
+    intent: Remove a coupon from a member's cart
+    question: How do I remove a promotional coupon from a member's cart?
+  - id: validateCoupon
+    intent: Check a coupon code against the cart
+    question: How do I check whether a member's coupon code applies to their current cart?
+  - id: deleteExternalCard
+    intent: Remove an external card from a member
+    question: How do I remove a card a member added to their account?
+  - id: getExternalCardsList
+    intent: List a member's external cards
+    question: Which cards has a member added to their account?
+  - id: postMemberEcommerceOrder
+    intent: Place an e-commerce order
+    question: How do I place a full order for a member through e-commerce?
+  phrasing_ops: 25
   slug: lynx-commerce-api
 - baseURL: https://sandbox.lynx-fh.co
   baseurl_source: declared
   description: The Copay API from Lynx — 2 operation(s) for copay.
   name: Lynx Copay API
+  phrasing_intents:
+  - id: getCopayGroupsByClientOrg
+    intent: List copay groups for a client organization
+    question: Which copay groups are configured for a client organization?
+  - id: create
+    intent: Set up copay groups
+    question: How do I define copay amounts per MCC category for substantiating transactions?
+  - id: replace
+    intent: Replace a client org copay group
+    question: How do I overwrite a whole copay group for my client organization?
+  - id: edit
+    intent: Change a copay group
+    question: How do I change the effective or expiration date of a copay group?
+  - id: deleteCopayGroupAmount
+    intent: Delete a copay amount from a copay group
+    question: How do I remove a copay amount from a client organization copay group category?
+  - id: getCopayGroupDetail
+    intent: Get a copay group's details
+    question: What are the details of a specific copay group?
+  phrasing_ops: 6
   slug: lynx-copay-api
 - baseURL: https://sandbox.lynx-fh.co
   baseurl_source: declared
   description: The Enrollments API from Lynx — 3 operation(s) for enrollments.
   name: Lynx Enrollments API
+  phrasing_intents:
+  - id: businessEnroll
+    intent: Enroll a client organization
+    question: How do I enroll my whole company with Lynx?
+  - id: getMemberEnrollmentsByClientOrg
+    intent: List member enrollments for a client
+    question: Which members of my company have enrolled?
+  - id: member
+    intent: Enroll a single member
+    question: How do I enroll one employee onto Lynx?
+  - id: patchMemberEnrollment
+    intent: Enroll an existing member in another product
+    question: Can I add Investments to a member who already has a HSA?
+  phrasing_ops: 4
   slug: lynx-enrollments-api
 - baseURL: https://sandbox.lynx-fh.co
   baseurl_source: declared
   description: The Expense API from Lynx — 1 operation(s) for expense.
   name: Lynx Expense API
+  phrasing_intents:
+  - id: createMemberExpense
+    intent: Log a member's expense
+    question: How do I log an expense a member incurred?
+  phrasing_ops: 1
   slug: lynx-expense-api
 - baseURL: https://sandbox.lynx-fh.co
   baseurl_source: declared
   description: The Externalaccounts API from Lynx — 6 operation(s) for externalaccounts.
   name: Lynx Externalaccounts API
+  phrasing_intents:
+  - id: getClientOrgAccounts
+    intent: List external accounts linked to a client organization
+    question: Which external accounts are linked to my client organization?
+  - id: addClientOrgExternalBankAccount
+    intent: Link an external account to a client organization
+    question: How do I let a client organization transfer funds into an FBO contribution account from a bank?
+  - id: deleteClientOrgAccount
+    intent: Delete a linked external account from a client organization
+    question: How do I unlink a bank account from my client organization?
+  - id: updateBankAccountAuthorization
+    intent: Authorize an external account for ACH
+    question: How do I let a client organization actually send ACH transactions from a linked account?
+  - id: deleteMemberExternalAccount
+    intent: Delete a linked external account from a member
+    question: How do I unlink a bank account from a member's HSA?
+  - id: createExternalAccount
+    intent: Link a member's bank account to their HSA
+    question: How do I connect a member's bank account so they can transfer money into their HSA?
+  - id: addAccount
+    intent: Link a Plaid-verified bank account to a member's HSA
+    question: What happens when I link a Plaid-verified bank account to a member's HSA?
+  - id: getAll
+    intent: List a member's linked external accounts
+    question: Which external accounts has a member linked for contributions or reimbursements?
+  phrasing_ops: 9
   slug: lynx-externalaccounts-api
 - baseURL: https://sandbox.lynx-fh.co
   baseurl_source: declared
   description: The Externalnotifications API from Lynx — 7 operation(s) for externalnotifications.
   name: Lynx Externalnotifications API
+  phrasing_intents:
+  - id: getClientOrgNotificationConfiguration
+    intent: Get a client organization's notification config
+    question: What message and recipients does a client organization's notification use?
+  - id: createClientOrgNotificationConfig
+    intent: Configure a member alert
+    question: How do I get members alerted when payments are sent?
+  - id: patchClientOrgNotificationConfig
+    intent: Update a member alert
+    question: Can I change the recipient of a configured member alert?
+  - id: deleteClientOrgNotificationConfig
+    intent: Delete a client organization notification
+    question: How do I stop a notification from being sent to members?
+  - id: getClientOrgNotificationConfigurationById
+    intent: Get a notification config by ID
+    question: Can I fetch a notification configuration using its ID?
+  - id: getAllClientOrgNotificationConfigs
+    intent: List all client organization notifications
+    question: Which notifications have I configured for my members?
+  - id: updateMemberNotificationStatus
+    intent: Mark a member's notification as read
+    question: How do I mark a member notification as read?
+  - id: getUnreadMemberNotificationsCount
+    intent: Count unread member notifications
+    question: How many unread notifications does a member have?
+  phrasing_ops: 10
   slug: lynx-externalnotifications-api
 - baseURL: https://sandbox.lynx-fh.co
   baseurl_source: declared
   description: The member-expense-controller API from Lynx — 4 operation(s) for member-expense-controller.
   name: Lynx Member Expense Controller API
+  phrasing_intents:
+  - id: updateMemberExpense
+    intent: Edit a cardholder's expense
+    question: How can a cardholder change the amount on an expense?
+  - id: deleteMemberExpenseReceipt
+    intent: Delete a receipt from a member's expense
+    question: How do I remove a receipt from a member's expense?
+  - id: addExpenseReceipts
+    intent: Upload receipts to an expense
+    question: How do cardholders attach receipts to an expense?
+  - id: getMemberExpenses
+    intent: List a member's expenses
+    question: What expenses has a member recorded?
+  phrasing_ops: 4
   slug: lynx-member-expense-controller-api
 - baseURL: https://sandbox.lynx-fh.co
   baseurl_source: declared
   description: The Members API from Lynx — 8 operation(s) for members.
   name: Lynx Members API
+  phrasing_intents:
+  - id: accountDetails
+    intent: List a member's accounts
+    question: Which accounts does a member have across their organizations?
+  - id: updateMemberAddresses
+    intent: Update a member's addresses
+    question: How do I change a member's address?
+  - id: deleteMemberAddress
+    intent: Delete a member's address
+    question: How do I remove an address from a member?
+  - id: getMemberDetails
+    intent: Get a member's full profile
+    question: What is a member's full profile including their plan benefit package?
+  - id: updateMemberDetails
+    intent: Update a member's profile details
+    question: How do I change a member's profile details?
+  - id: updateMemberEmails
+    intent: Update a member's email addresses
+    question: How do I change a member's email addresses?
+  - id: deleteMemberEmail
+    intent: Delete a member's email address
+    question: How do I remove an email from a member?
+  - id: getMemberSummariesByClientOrg
+    intent: List members of an organization
+    question: Who are the members of my organization?
+  phrasing_ops: 14
   slug: lynx-members-api
 - baseURL: https://sandbox.lynx-fh.co
   baseurl_source: declared
   description: The Payments API from Lynx — 11 operation(s) for payments.
   name: Lynx Payments API
+  phrasing_intents:
+  - id: achPull
+    intent: Pull funds from a child client's external account
+    question: How do I move money from a child client's external account into their FBO contribution account?
+  - id: achPullv2
+    intent: Pull funds into a client-owned account
+    question: Can I pull money from a linked external account into a specific client-owned account?
+  - id: achPush
+    intent: Push funds from a client's revenue account
+    question: How do I send money from a client's revenue account to their linked external account?
+  - id: deleteAchPush
+    intent: Delete a pending ACH push
+    question: Can I cancel an ACH push that hasn't been processed yet?
+  - id: executeExternalBookTransfer
+    intent: Move funds between client org accounts
+    question: How do I move funds between different contribution FBOs of the same client?
+  - id: clientOrgContribute
+    intent: Contribute to a member account from a client
+    question: How does a client organization send money to a member account on the Lynx platform?
+  - id: adjustMemberPurse
+    intent: Adjust a member's account balance
+    question: Can I increase or decrease a member's account balance manually?
+  - id: memberFundTransfer
+    intent: Transfer funds between a member's accounts
+    question: How do I move funds between two member accounts in different sub-programs?
+  phrasing_ops: 12
   slug: lynx-payments-api
 - baseURL: https://sandbox.lynx-fh.co
   baseurl_source: declared
   description: The Relatedpersons API from Lynx — 7 operation(s) for relatedpersons.
   name: Lynx Relatedpersons API
+  phrasing_intents:
+  - id: addNewRelatedPerson
+    intent: Add a related person
+    question: How do I add a person who is related to a member?
+  - id: deleteRelatedPerson
+    intent: Remove a related person from a member
+    question: How do I remove a related person from a member?
+  - id: updateRelatedPersonAddresses
+    intent: Update a related person's addresses
+    question: How do I change the address on file for a related person?
+  - id: deleteRelatedPersonAddress
+    intent: Delete a related person's address
+    question: How do I remove one address from a related person?
+  - id: updateAllocationPercentage
+    intent: Update beneficiaries' allocation percentages
+    question: How do I change how much each beneficiary gets of a member's allocation?
+  - id: getRelatedPersonDetails
+    intent: Get a related person's details
+    question: What are the details of a related person on a member's account?
+  - id: updateRelatedPersonDetails
+    intent: Update a related person's details
+    question: How do I update the name or other details of a related person?
+  - id: putRelatedPersonEmails
+    intent: Update a related person's emails
+    question: How do I change the email addresses for a related person?
+  phrasing_ops: 12
   slug: lynx-relatedpersons-api
 - baseURL: https://sandbox.lynx-fh.co
   baseurl_source: declared
   description: The Substantiation API from Lynx — 5 operation(s) for substantiation.
   name: Lynx Substantiation API
+  phrasing_intents:
+  - id: getAllMemberSubstantiations
+    intent: List substantiation items for a member
+    question: Which transactions does a member need to substantiate?
+  - id: patchMemberSubstantiation
+    intent: Approve, reject or request more info on substantiation
+    question: How do I mark a member's expense as ineligible?
+  - id: getMemberSubstantiationHistory
+    intent: Get substantiation history for a transaction
+    question: What has happened to a member's substantiation over time?
+  - id: deleteMemberSubstantiationReceipt
+    intent: Delete a receipt from substantiation
+    question: How do I remove a receipt from a member's substantiation?
+  - id: addReceipts
+    intent: Upload receipts to substantiation
+    question: How do members upload receipts for substantiation?
+  phrasing_ops: 5
   slug: lynx-substantiation-api
 - baseURL: https://sandbox.lynx-fh.co
   baseurl_source: declared
   description: The Transactions API from Lynx — 13 operation(s) for transactions.
   name: Lynx Transactions API
+  phrasing_intents:
+  - id: getPendingACHActivity
+    intent: List pending ACH transactions for a client
+    question: Which ACH transactions are still pending for my client organization?
+  - id: getAllMemberAuthorizationsByClient
+    intent: List member authorizations for a client
+    question: What authorizations have my members completed in the last seven days?
+  - id: getClientOrgTransactions
+    intent: List a client's business account transactions
+    question: What transactions have happened on my client organization's business accounts?
+  - id: getAllMemberTransactionsByClient
+    intent: List all member transactions for a client
+    question: What transactions have my members made across the whole client organization?
+  - id: getMemberAuthorizationsDetail
+    intent: Get a member authorization
+    question: What are the details of a specific member authorization?
+  - id: getMemberAuthorizationSummary
+    intent: List a member's authorizations
+    question: Which authorizations does a member have, settled or pending?
+  - id: getMemberContributionLimit
+    intent: Get a member's contribution limit
+    question: What is the maximum I can contribute on behalf of a member?
+  - id: getMemberContributionDetail
+    intent: Get a member contribution request
+    question: What are the details of a member's contribution request?
+  phrasing_ops: 13
   slug: lynx-transactions-api
 - baseURL: https://sandbox.lynx-fh.co
   baseurl_source: declared
   description: The Uploads API from Lynx — 2 operation(s) for uploads.
   name: Lynx Uploads API
+  phrasing_intents:
+  - id: businessUploadDocument
+    intent: Upload a client organization enrollment document
+    question: How do I upload a client organization's enrollment documents?
+  - id: handleFileUpload
+    intent: Upload a member enrollment document
+    question: How do I upload a member's enrollment documents?
+  phrasing_ops: 2
   slug: lynx-uploads-api
 artifact_total: 122
 common:
@@ -635,7 +1034,7 @@ overview: 'Lynx publishes 18 API contracts, indexed on the [APIs.io](https://api
 
 
   Lynx''s developer surface includes authentication, documentation, API reference, getting-started guide, changelog, sandbox, signup flow, and 30 more developer resources.'
-random_paper: 17
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -651,7 +1050,7 @@ rules:
   slug: lynx-rules
 score:
   band: strong
-  composite: 58.9
+  composite: 58.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -666,22 +1065,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 57.63
+    base: 57.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.86
+    uncapped: 58.6
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 48.9
     contract_governance: 35.6
     contract_quality: 80.8
-    developer_ergonomics: 57.1
+    developer_ergonomics: 55.8
     discoverability: 73.2
     operational_transparency: 35.7
   previous_composite: 58.9
@@ -704,8 +1103,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 25.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

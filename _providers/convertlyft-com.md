@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 58.7
-  scored_at: '2026-11-28'
+  score: 58.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 1
@@ -281,6 +283,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/convertlyft-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/convertlyft/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://convertlyft.com/.well-known/skills/index.json
 created: '2026-11-04'
 description: Convertlyft (Convertlyft LLC, Dubai, United Arab Emirates) is web analytics with SEO in one that shows why website visitors don't buy and what to change. A single script tracks every visit unsampled, combining funnels, session replays, heatmaps, rage and dead clicks, JavaScript error tracking, Core Web Vitals from real visits, keyword rank tracking, a site audit crawler, Google Search Console data and SEO content briefs, then ranks suggested to-dos. It publishes a developer API with an OpenAPI contract, an MCP server at mcp.convertlyft.com for AI apps, agent skills on GitHub, and Shopify and WordPress plugins.
 image: https://convertlyft.com/assets/og/home.png
@@ -304,12 +314,12 @@ overview: 'Convertlyft publishes 1 API contract indexed on the [APIs.io](https:/
   The Convertlyft catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Convertlyft''s developer surface includes CLI, changelog, authentication, documentation, engineering blog, pricing, signup flow, and 39 more developer resources.'
+  Convertlyft''s developer surface includes CLI, changelog, authentication, documentation, engineering blog, pricing, signup flow, and 41 more developer resources.'
 plans:
 - name: Convertlyft Plans Pricing
   plan_count: 9
   slug: convertlyft-com-plans-pricing
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 2
   name: Convertlyft Rate Limits
@@ -334,7 +344,7 @@ scopes:
   summary_line: 18 scopes
 score:
   band: strong
-  composite: 60.1
+  composite: 60.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -349,9 +359,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.18
+    base: 58.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.07
+    uncapped: 60.31
   coverage:
     artifact_dirs: 35
     catalog_earned: 67.8
@@ -359,12 +369,12 @@ score:
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 74.5
     contract_governance: 35.6
     contract_quality: 59.0
-    developer_ergonomics: 49.4
+    developer_ergonomics: 50.6
     discoverability: 85.0
     operational_transparency: 45.2
   needs_work:
@@ -390,8 +400,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

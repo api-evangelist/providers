@@ -1,8 +1,11 @@
 ---
 access_model:
   confidence: high
-  label: Paid
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Paid · Self-serve signup
+  onboarding: self-serve
   pricing: paid
   public: false
   source:
@@ -18,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.3
-  scored_at: '2026-11-28'
+  score: 44.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 403
   human_in_the_loop: 13
@@ -2052,6 +2057,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/dotcms-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/dotcms/agent-toolkit
 created: '2025-01-08'
 description: 'dotCMS is a Java-based visual headless content management system aimed at compliance-led enterprises, deployable as SaaS (dotCMS Cloud), on premise, or as a managed service. It covers content modelling, authoring, workflow, multi-site management, personalization, experiments and content analytics, and pairs headless delivery with a Universal Visual Editor so authors can edit content in place inside a React, Angular or Next.js front end. Every dotCMS instance serves its own first-party OpenAPI 3.0.1 at /api/openapi.json — 592 paths and 754 operations across 71 tags, covering content, content types, workflow, publishing, sites, roles, permissions and dotAI — alongside a GraphQL endpoint at /api/v1/graphql. dotCMS also ships an early agent surface: a first-party MCP server, two published Agent Skills, an RFC 9727 API catalog and markdown content negotiation. It is certified to ISO/IEC 27001, ISO/IEC 42001 (AI management), SOC 2 Type II and TX-RAMP Level II.'
 finops:
@@ -2082,12 +2091,12 @@ overview: 'dotCMS publishes 1 API contract, indexed on the [APIs.io](https://api
   The dotCMS catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  dotCMS''s developer surface includes authentication, engineering blog, CLI, changelog, sandbox, documentation, API reference, and 42 more developer resources.'
+  dotCMS''s developer surface includes authentication, engineering blog, CLI, changelog, sandbox, documentation, API reference, and 43 more developer resources.'
 plans:
 - name: dotCMS Plans Pricing
   plan_count: 4
   slug: dotcms-plans-pricing
-random_paper: 0
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: dotCMS Rate Limits
@@ -2122,9 +2131,9 @@ score:
       mean: 7.06
       score: 72.2
       weight: 0.1
-    base: 64.62
+    base: 64.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.16
+    uncapped: 74.25
   coverage:
     artifact_dirs: 44
     catalog_earned: 53.5
@@ -2136,8 +2145,8 @@ score:
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 50.0
-    developer_ergonomics: 85.7
+    contract_quality: 50.1
+    developer_ergonomics: 86.0
     discoverability: 81.7
     operational_transparency: 52.4
   previous_composite: 74.2
@@ -2145,10 +2154,10 @@ score:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 10.0
+      callable: 0.0
       derived: 0
-      marker_coverage: 90.0
-      total: 80
+      marker_coverage: 100.0
+      total: 72
     mcp: first-party
     skills: first-party
   regulatory:
@@ -2157,8 +2166,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

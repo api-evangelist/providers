@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: InvoiceBloom API provides invoicing capabilities via a developer portal.
@@ -52,6 +54,11 @@ apis:
   slug: invoicebloom-io-api
 artifact_total: 8
 common:
+- group: other
+  href: https://artifacts.apis.io/invoicebloom-io/capabilities/invoicebloom-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/invoicebloom-io-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/invoicebloom-io/plans/invoicebloom-io-plans-pricing.yml
   title: ''
@@ -151,12 +158,12 @@ overview: 'InvoiceBloom is listed with 2 APIs on the [APIs.io](https://apis.io/)
   The InvoiceBloom catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  InvoiceBloom''s developer surface includes support, pricing, engineering blog, and 13 more developer resources.'
+  InvoiceBloom''s developer surface includes support, pricing, engineering blog, and 14 more developer resources.'
 plans:
 - name: InvoiceBloom Plans Pricing
   plan_count: 1
   slug: invoicebloom-io-plans-pricing
-random_paper: 13
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -181,11 +188,11 @@ score:
       mean: 19.5
       score: 11.6
       weight: 0.15
-    base: 26.53
+    base: 26.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.35
+    uncapped: 25.27
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 59.8
     catalog_earned_first_party: 8.0
     catalog_gap: 55.3
@@ -196,7 +203,7 @@ score:
     access_clarity: 42.6
     contract_governance: 22.0
     contract_quality: 22.4
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 64.3
     operational_transparency: 0.0
   previous_composite: 25.3
@@ -214,13 +221,14 @@ score:
     regime: Payments
     regime_id: payments
     score: 11.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/invoicebloom-io/invoicebloom-io-2026-12-08T221119.png
 security:
 - kind: domain-security
   name: InvoiceBloom Domain Security

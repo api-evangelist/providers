@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: near-conformant
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 24.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -105,6 +107,11 @@ apis:
   slug: blazephoenix-xyz-verify-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/blazephoenix-xyz/capabilities/blazephoenix-xyz-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/blazephoenix-xyz-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/blazephoenix-xyz/agentic-access/blazephoenix-xyz-agentic-access.yml
   title: ''
@@ -212,6 +219,10 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/blazephoenix-xyz-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/blazephoenixxyz-crypto/blazephoenix-mcp
 created: '2026-11-02'
 description: BlazePhoenix is an on‑chain DEX aggregator operating across five blockchains. It provides verifiable price quotes with minimal slippage and gas costs, offering a trust‑less swapping experience. The platform emphasizes transparency, security, and community governance, with a focus on decentralised finance (DeFi) innovation and open‑source tooling.
 image: https://blazephoenix.xyz/brand/og.png?v=2
@@ -226,8 +237,8 @@ overview: 'BlazePhoenix publishes 1 API contract, indexed on the [APIs.io](https
   The BlazePhoenix catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  BlazePhoenix''s developer surface includes changelog, documentation, and 21 more developer resources.'
-random_paper: 7
+  BlazePhoenix''s developer surface includes changelog, documentation, and 23 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -243,7 +254,7 @@ rules:
   slug: blazephoenix-xyz-rules
 score:
   band: thin
-  composite: 34.1
+  composite: 34.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -258,22 +269,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.25
+    base: 34.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.07
+    uncapped: 33.97
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 19.1
     contract_governance: 18.2
     contract_quality: 47.2
-    developer_ergonomics: 20.8
+    developer_ergonomics: 20.3
     discoverability: 85.7
     operational_transparency: 28.6
   previous_composite: 34.1
@@ -292,8 +303,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 24.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

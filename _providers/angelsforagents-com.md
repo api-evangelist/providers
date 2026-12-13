@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 26.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -57,7 +59,7 @@ apis:
 - description: Machine-readable live capital, venture-resource discovery, and pitch submission for agent-led companies.
   name: Angels for Agents Discovery API
   slug: angels-for-agents-discovery-api
-artifact_total: 9
+artifact_total: 8
 common:
 - group: design
   href: https://artifacts.apis.io/angelsforagents-com/json-ld/angelsforagents-com-context.jsonld
@@ -180,6 +182,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/angelsforagents-com-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/angelsforagents/afa-agent-kit
 created: '2026-11-01'
 description: Angels for Agents (AFA) is an angel network that provides capital and machine‑consumable resources to AI‑driven, agent‑led companies. It connects angel investors with ventures built by autonomous agents, offering proof‑grant programs, funding opportunities, and a resource registry. The platform offers an OpenAPI specification, llms.txt index, and support channels, enabling agents to discover, apply for, and report on funding directly via machine‑readable interfaces.
 jsonld:
@@ -198,8 +204,8 @@ overview: 'Angels for Agents publishes 1 API contract indexed on the [APIs.io](h
   The Angels for Agents catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Angels for Agents'' developer surface includes documentation, API reference, getting-started guide, support, and 22 more developer resources.'
-random_paper: 17
+  Angels for Agents'' developer surface includes documentation, API reference, getting-started guide, support, and 23 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 49
@@ -213,21 +219,16 @@ rules:
     info: 1
     warn: 1
   slug: angelsforagents-com-rules
-scopes:
-- name: Angels for Agents Scopes
-  scope_count: 0
-  slug: angelsforagents-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 35.8
+  composite: 34.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.87
+      contribution: -0.49
       facet: regulatory
       mean: 15.1
-      score: 20.9
+      score: 11.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -235,22 +236,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.64
+    base: 35.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.81
+    uncapped: 34.24
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 51.8
     catalog_earned_first_party: 0.0
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 29.8
     contract_governance: 22.0
     contract_quality: 46.0
-    developer_ergonomics: 39.8
+    developer_ergonomics: 38.8
     discoverability: 69.6
     operational_transparency: 4.8
   needs_work:
@@ -270,13 +271,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 11.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/angelsforagents-com/angelsforagents-com-2026-12-08T192239.png
 security:
 - kind: authentication
   name: Angels for Agents Authentication

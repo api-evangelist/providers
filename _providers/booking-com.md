@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.9
-  scored_at: '2026-11-28'
+  score: 44.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 72
   human_in_the_loop: 0
@@ -107,6 +109,32 @@ apis:
   baseurl_source: contract
   description: 'This API collection is specific for the stay part of the connected trip. </br></br>Use these endpoints to search for stays such as hotels and apartments, check availability, retrieve reviews, and get '
   name: Booking.com Accommodations API
+  phrasing_intents:
+  - id: /accommodations/search
+    intent: Search accommodations by dates, guests and filters
+    question: How do I find the cheapest hotel rooms in Paris for my check-in and check-out?
+  - id: /accommodations/availability
+    intent: Check room availability and price for a hotel
+    question: Can I check if a specific hotel has rooms available for my dates and guests?
+  - id: /accommodations/bulk-availability
+    intent: Check availability across many hotels
+    question: Can I check availability across a whole portfolio of hotels at once?
+  - id: /accommodations/chains
+    intent: List hotel chains and their brands
+    question: Which hotel chains operate under a brand like Radisson Blu?
+  - id: /accommodations/constants
+    intent: Get accommodation type codes and names
+    question: What facility, room type and bed type codes are available for filters?
+  - id: /accommodations/details
+    intent: Get detailed information about accommodations
+    question: How do I get full details for a hotel by its ID?
+  - id: /accommodations/details/changes
+    intent: Track opened, closed or updated accommodations
+    question: Which hotels opened, closed or had content changes since a timestamp?
+  - id: /accommodations/reviews
+    intent: Get guest reviews for accommodations
+    question: What do guests say about a particular hotel?
+  phrasing_ops: 11
   slug: booking-com-accommodations-api
 - baseURL: https://demandapi.booking.com/3.1
   baseurl_source: contract
@@ -1167,6 +1195,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/booking-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/bookingcom/temper
 created: '2026-05-03'
 description: 'Booking.com is the world''s largest online travel agency, part of Booking Holdings, listing more than 28 million accommodation options plus car rentals, flights, attractions and airport transfers in over 60,000 destinations. It runs two distinct API programmes. The Demand API serves affiliate partners who want to search, price and book Booking.com inventory inside their own product; the Connectivity platform serves the supply side - channel managers, property management systems and hotel groups keeping rooms, rates, availability, content, reservations and payouts in sync. Twenty OpenAPI descriptions covering 210 operations are published through the developer portal, and the Connectivity estate additionally speaks OpenTravel Alliance (OTA) and Booking.com''s own B.XML message formats. Both programmes are credentialed: keys come from the Affiliate Partner Centre or from a machine account in the Connectivity Portal, and no API host answers an anonymous request.'
 features:
@@ -1212,7 +1244,7 @@ overview: 'Booking.com publishes 17 API contracts, indexed on the [APIs.io](http
   The Booking.com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Booking.com''s developer surface includes documentation, authentication, engineering blog, sandbox, changelog, API reference, getting-started guide, and 65 more developer resources.'
+  Booking.com''s developer surface includes documentation, authentication, engineering blog, sandbox, changelog, API reference, getting-started guide, and 66 more developer resources.'
 plans:
 - name: Booking.com Plans Pricing
   plan_count: 0
@@ -1235,8 +1267,8 @@ rules:
     warn: 5
   slug: booking-com-jsonschema-spectral-rules
 score:
-  band: exemplar
-  composite: 66.6
+  band: strong
+  composite: 66.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1251,9 +1283,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 62.42
+    base: 62.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.63
+    uncapped: 66.33
   coverage:
     artifact_dirs: 43
     catalog_earned: 63.3
@@ -1261,12 +1293,12 @@ score:
     catalog_gap: 51.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 55.3
     contract_governance: 14.4
     contract_quality: 64.5
-    developer_ergonomics: 63.7
+    developer_ergonomics: 62.2
     discoverability: 90.0
     operational_transparency: 90.5
   jurisdiction:
@@ -1297,8 +1329,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 37.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

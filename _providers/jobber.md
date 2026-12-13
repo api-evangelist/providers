@@ -16,16 +16,17 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.8
-  scored_at: '2026-11-28'
+  score: 46.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -53,9 +55,9 @@ agentic_access:
   summary_line: 1 operation · 1 acting
 api_count: 1
 apis:
-- baseURL: https://api.getjobber.com/api/graphql
+- baseURL: https://api.getjobber.com
   baseurl_source: declared
-  description: The Graph QL API from Jobber — 1 operation(s) for graph ql.
+  description: The Graph QL API from Jobber, for graph ql.
   name: Jobber Graph QL API
   phrasing_intents:
   - id: executeGraphQLQuery
@@ -63,7 +65,7 @@ apis:
     question: How do I run a GraphQL query against the Jobber Developer API?
   phrasing_ops: 1
   slug: jobber-graph-ql-api
-artifact_total: 56
+artifact_total: 58
 collections:
 - collection_type: open
   name: Jobber Developer API
@@ -72,6 +74,119 @@ collections:
   name: Jobber Developer GraphQL API
   slug: open-jobber-graphql-api
 common:
+- group: design
+  href: https://artifacts.apis.io/jobber/conventions/jobber-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/jobber-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/jobber/lifecycle/jobber-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/jobber-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/jobber/rules/jobber-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/jobber-rules.yml
+- group: design
+  href: https://artifacts.apis.io/jobber/rules/jobber-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/jobber-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/jobber/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/jobber/data-model/jobber-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/jobber-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/jobber/errors/jobber-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/jobber-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/jobber/conformance/jobber-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/jobber-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/jobber/overlays/jobber-graph-ql-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/jobber-graph-ql-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/jobber/llms/jobber-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/jobber-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/jobber/mcp/jobber-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/jobber-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/jobber/well-known/jobber-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/jobber-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/jobber/hosts/jobber-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/jobber-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/jobber/integrations/jobber-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/jobber-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/jobber/vendors/jobber-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/jobber-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/jobber/packages/jobber-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/jobber-packages.yml
+- group: build
+  href: https://artifacts.apis.io/jobber/packages/jobber-packages.yml
+  title: ''
+  type: Packages
+  url: packages/jobber-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.getjobber.com/terms-of-service/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.getjobber.com/security/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.getjobber.com/privacy-policy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.getjobber.com/about/media/
+- group: start
+  title: ''
+  type: Login
+  url: https://secure.getjobber.com/login
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.getjobber.com/about/team/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.getjobber.com/en/topics/get-started/
 - group: company
   title: ''
   type: Website
@@ -197,6 +312,14 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/jobber-vocabulary.yml
+coverage:
+  checked: '2026-12-09'
+  detail: Documentation is available but no OpenAPI, GraphQL schema, or other machine‑readable contract could be retrieved.
+  evidence:
+  - status: 200
+    url: https://developer.getjobber.com/docs/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-25T00:00:00.000Z'
 description: Jobber is field service management software for home and commercial service businesses, serving 100,000+ businesses across more than 50 trade verticals (cleaning, HVAC, plumbing, electrical, landscaping, roofing, painting, handyman, and more). The platform covers the full service-delivery lifecycle — requests, assessments, quotes, scheduling, visits, time tracking, expenses, invoicing, payments, and reporting — with first-party iOS and Android apps for technicians. The Jobber Developer API is a single GraphQL endpoint at https://api.getjobber.com/api/graphql secured by OAuth 2.0, versioned by date via the X-JOBBER-GRAPHQL-VERSION header, and throttled by a leaky-bucket query-cost budget on top of a 2,500-requests / 5-minute DDoS guard. Third-party apps are published in the Jobber App Marketplace.
 examples:
@@ -263,6 +386,12 @@ json_schemas:
 - name: Jobber Client
   property_count: 15
   slug: jobber-client
+- name: GraphQLRequest
+  property_count: 3
+  slug: jobber-graph-qlrequest
+- name: GraphQLResponse
+  property_count: 3
+  slug: jobber-graph-qlresponse
 - name: Jobber Invoice
   property_count: 12
   slug: jobber-invoice
@@ -289,7 +418,7 @@ overview: 'Jobber publishes 1 API contract indexed on the [APIs.io](https://apis
   The Jobber catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Jobber''s developer surface includes authentication, developer portal, documentation, signup flow, developer console, pricing, academy / training, and 22 more developer resources.'
+  Jobber''s developer surface includes getting-started guide, authentication, developer portal, documentation, signup flow, developer console, pricing, and 46 more developer resources.'
 plans:
 - name: Jobber Plans Pricing
   plan_count: 13
@@ -297,7 +426,7 @@ plans:
 - name: Jobber Price Estimates
   plan_count: 0
   slug: jobber-price-estimates
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 2
   name: Jobber Rate Limits
@@ -327,15 +456,15 @@ rules:
     warn: 3
   slug: jobber-rules
 score:
-  band: developing
-  composite: 53.5
+  band: strong
+  composite: 62.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -343,23 +472,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.11
+    base: 60.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.51
+    uncapped: 62.2
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 38
     catalog_earned: 77.0
     catalog_earned_first_party: 12.0
     catalog_gap: 38.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.7
   facets:
-    access_clarity: 51.1
-    contract_governance: 27.3
-    contract_quality: 67.3
-    developer_ergonomics: 54.8
-    discoverability: 75.0
+    access_clarity: 68.1
+    contract_governance: 31.8
+    contract_quality: 70.7
+    developer_ergonomics: 66.7
+    discoverability: 78.3
     operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -371,21 +500,23 @@ score:
   previous_composite: 53.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 1
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

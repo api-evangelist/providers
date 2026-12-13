@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://vanchin.streamlake.ai/api/gateway/v1/endpoints
@@ -236,7 +238,7 @@ plans:
 - name: StreamLake Plans Pricing
   plan_count: 9
   slug: streamlake-plans-pricing
-random_paper: 25
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -252,7 +254,7 @@ rules:
   slug: streamlake-rules
 score:
   band: developing
-  composite: 48.6
+  composite: 43.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -267,9 +269,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.01
+    base: 44.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.63
+    uncapped: 43.91
   coverage:
     artifact_dirs: 27
     catalog_earned: 74.8
@@ -277,14 +279,14 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -4.7
   facets:
-    access_clarity: 83.0
+    access_clarity: 72.3
     contract_governance: 22.0
     contract_quality: 27.0
-    developer_ergonomics: 59.5
+    developer_ergonomics: 51.2
     discoverability: 67.9
-    operational_transparency: 33.3
+    operational_transparency: 26.2
   previous_composite: 48.6
   provenance:
     conformance: derived
@@ -300,8 +302,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

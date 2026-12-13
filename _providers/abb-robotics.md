@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -30,18 +31,19 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
-api_count: 4
+  score: 14.5
+  scored_at: '2026-12-12'
+api_count: 5
 apis:
 - description: Robot Web Services is the canonical REST/HTTP(S) API exposed by ABB OmniCore (RobotWare 7) and IRC5 controllers. It provides programmatic access to RAPID program data and execution, IO signals, motion
   name: ABB Robot Web Services (RWS)
@@ -55,8 +57,60 @@ apis:
 - description: The RobotStudio SDK enables developers to build custom applications, Add-Ins, and SmartComponents that extend RobotStudio. The current version targets RobotStudio 2026 and is built on .NET 10. Used by
   name: ABB RobotStudio SDK
   slug: robotstudio-sdk
-artifact_total: 21
+- description: ABB Robotics API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-06); not the provider's own document.
+  name: ABB Robotics API
+  slug: abb-robotics-api
+artifact_total: 27
 common:
+- group: design
+  href: https://artifacts.apis.io/abb-robotics/rules/abb-robotics-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/abb-robotics-rules.yml
+- group: design
+  href: https://artifacts.apis.io/abb-robotics/json-ld/abb-robotics-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/abb-robotics-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/abb-robotics/vocabulary/abb-robotics-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/abb-robotics-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/abb-robotics/data-model/abb-robotics-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/abb-robotics-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/abb-robotics/changelog/abb-robotics-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/abb-robotics-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/abb-robotics/conformance/abb-robotics-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/abb-robotics-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/abb-robotics/llms/abb-robotics-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/abb-robotics-llms.txt
+- group: other
+  href: https://artifacts.apis.io/abb-robotics/hosts/abb-robotics-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/abb-robotics-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/abb-robotics/vendors/abb-robotics-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/abb-robotics-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developercenter.robotstudio.com/api/pcsdk/articles/Introduction/GettingStarted.html
 - group: auth
   href: https://artifacts.apis.io/abb-robotics/security/abb-robotics-domain-security.yml
   title: ''
@@ -170,10 +224,6 @@ common:
   title: ''
   type: Newsroom
   url: https://global.abb/group/en/media
-- group: operate
-  title: ''
-  type: PressReleases
-  url: https://global.abb/group/en/media/press-releases
 - group: company
   title: ''
   type: Careers
@@ -184,32 +234,12 @@ common:
   url: https://global.abb/group/en/investors
 - group: other
   title: ''
-  type: AnnualReport
-  url: https://global.abb/group/en/investors/financial-information/annual-reports
-- group: other
-  title: ''
   type: Sustainability
   url: https://global.abb/group/en/sustainability
 - group: commercial
   title: ''
   type: TermsOfService
   url: https://global.abb/group/en/legal/general-terms-of-use
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://global.abb/group/en/legal/privacy-notice
-- group: operate
-  title: ''
-  type: Contact
-  url: https://global.abb/group/en/contact-centers
-- group: operate
-  title: ''
-  type: Support
-  url: https://global.abb/group/en/contact-centers
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/showcase/abb-robotics/
 - group: company
   title: ''
   type: Twitter
@@ -218,6 +248,14 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@ABBRobotics
+coverage:
+  checked: '2026-12-07'
+  detail: Documentation is served as a JavaScript‑rendered site with no machine‑readable OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://developercenter.robotstudio.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-25'
 description: ABB Robotics is the robotics and discrete-automation business of ABB Ltd, the Swiss-Swedish multinational headquartered in Zurich, Switzerland. ABB was formed in 1988 from the merger of ASEA (Sweden) and Brown, Boveri & Cie (Switzerland), with ASEA's IRB 6 (1974) considered the world's first microprocessor-controlled industrial robot. ABB Robotics manufactures a broad portfolio of articulated industrial robots, collaborative robots (GoFa, SWIFTI, YuMi), delta robots (FlexPicker / IRB 360), painting and welding robots, and autonomous mobile robots, paired with the OmniCore family of controllers running RobotWare 7 and the RAPID programming language. The developer surface is anchored by Robot Web Services (RWS) — a RESTful HTTP/HTTPS API for IO, RAPID, motion, file service, controller, e-log, subscriptions over WebSockets, and user authentication — plus the PC SDK (.NET) for native controller applications and the RobotStudio SDK (.NET 10 / RobotStudio 2026) for building Add-Ins
   and SmartComponents. RobotStudio Cloud extends offline programming and simulation into a collaborative browser surface. ABB also boosts RobotStudio with NVIDIA Omniverse libraries for AI-driven simulation. The company sells robots, controllers, software licenses, and PowerPac add-ons; RobotStudio Basic is free, RobotStudio Premium is sold by annual subscription via local sales.
@@ -238,6 +276,19 @@ features:
 - Digest authentication for RWS, with session cookies (ABBCX, http-session)
 - Community ROS-Industrial drivers (abb_librws, abb_libegm) and Python (abb_robot_client)
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/abb-robotics.png
+json_schemas:
+- name: GetProgressProgreidResponse
+  property_count: 2
+  slug: abb-robotics-get-progress-progreid-response
+- name: GetRwIosystemSignalsResponse
+  property_count: 1
+  slug: abb-robotics-get-rw-iosystem-signals-response
+- name: PostCtrlBackupRequest
+  property_count: 1
+  slug: abb-robotics-post-ctrl-backup-request
+- name: PostSubscriptionRequest
+  property_count: 3
+  slug: abb-robotics-post-subscription-request
 jsonld:
 - class_count: 7
   name: Abb Robotics Context
@@ -248,17 +299,30 @@ modified: '2026-05-25'
 name: ABB Robotics
 nav: Providers
 network: true
-overview: 'ABB Robotics is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Robotics, Industrial Robotics, Industrial Automation, Manufacturing, and Robot Controllers.
+overview: 'ABB Robotics is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Robotics, Industrial Robotics, Industrial Automation, Manufacturing, and Robot Controllers.
 
 
-  The ABB Robotics catalog on APIs.io includes 1 JSON-LD context.
+  The ABB Robotics catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ABB Robotics'' developer surface includes developer portal, documentation, engineering blog, support, YouTube channel, and 35 more developer resources.'
-random_paper: 11
+  ABB Robotics'' developer surface includes changelog, getting-started guide, developer portal, documentation, engineering blog, YouTube channel, and 38 more developer resources.'
+random_paper: 3
+rules:
+- authorship: generated
+  effective_rule_count: 74
+  extends:
+  - spectral:oas
+  name: ABB Robotics API Rules
+  rule_count: 33
+  severity_counts:
+    error: 31
+    hint: 0
+    info: 1
+    warn: 1
+  slug: abb-robotics-rules
 score:
-  band: emerging
-  composite: 19.8
+  band: thin
+  composite: 30.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -267,24 +331,24 @@ score:
       mean: 15.1
       score: 8.8
       weight: 0.15
-    base: 20.75
+    base: 31.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.8
+    uncapped: 30.34
   coverage:
-    artifact_dirs: 8
-    catalog_earned: 46.0
+    artifact_dirs: 22
+    catalog_earned: 64.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.0
+    catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.5
   facets:
     access_clarity: 8.5
-    contract_governance: 0.0
-    contract_quality: 17.5
-    developer_ergonomics: 38.1
-    discoverability: 64.3
-    operational_transparency: 4.8
+    contract_governance: 31.8
+    contract_quality: 25.6
+    developer_ergonomics: 48.8
+    discoverability: 71.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -294,16 +358,23 @@ score:
     - dach
     - europe
   previous_composite: 19.8
-  provenance: null
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 8.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

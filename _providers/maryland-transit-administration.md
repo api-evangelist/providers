@@ -37,11 +37,10 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 6
 apis:
 - description: Static GTFS feed and GTFS-RT vehicle positions and trip updates for MDOT MTA Local Bus service. Includes GTFS-Fares V2 fare data.
@@ -137,7 +136,7 @@ plans:
 - name: Maryland Transit Administration Plans Pricing
   plan_count: 3
   slug: maryland-transit-administration-plans-pricing
-random_paper: 5
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Maryland Transit Administration Rate Limits
@@ -172,15 +171,14 @@ score:
     discoverability: 71.4
     operational_transparency: 16.7
   previous_composite: 14.6
-  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

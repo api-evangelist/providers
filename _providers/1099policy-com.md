@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API for managing contractors, coverage, and compliance.
@@ -54,7 +56,7 @@ apis:
   description: '1099policy-com API as documented publicly: 40 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: 1099policy-com API
   slug: 1099policy-com-api
-artifact_total: 16
+artifact_total: 15
 common:
 - group: design
   href: https://artifacts.apis.io/1099policy-com/rules/1099policy-com-rules.yml
@@ -264,7 +266,7 @@ plans:
 - name: 1099policy-com Plans Pricing
   plan_count: 0
   slug: 1099policy-com-plans-pricing
-random_paper: 9
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: 1099policy-com Rate Limits
@@ -282,25 +284,20 @@ rules:
     info: 1
     warn: 2
   slug: 1099policy-com-rules
-scopes:
-- name: 1099policy-com Scopes
-  scope_count: 0
-  slug: 1099policy-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 43.5
+  composite: 40.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 0.79
       facet: regulatory
       mean: 16.6
-      score: 36.8
+      score: 21.9
       weight: 0.15
-    base: 40.46
+    base: 39.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.49
+    uncapped: 40.12
   coverage:
     artifact_dirs: 36
     catalog_earned: 57.8
@@ -308,14 +305,14 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.4
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
     contract_quality: 30.1
-    developer_ergonomics: 47.6
+    developer_ergonomics: 46.5
     discoverability: 66.7
-    operational_transparency: 33.3
+    operational_transparency: 26.2
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -336,9 +333,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 36.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 21.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-28'
+  score: 31.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -139,6 +141,11 @@ apis:
   slug: stat-fi-tables-api
 artifact_total: 45
 common:
+- group: other
+  href: https://artifacts.apis.io/stat-fi/capabilities/stat-fi-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/stat-fi-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/stat-fi/agentic-access/stat-fi-agentic-access.yml
   title: ''
@@ -250,6 +257,10 @@ common:
   title: ''
   type: License
   url: https://creativecommons.org/licenses/by/4.0/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/statisticsfinland/PxMCP
 created: '2026-11-11'
 description: Statistics Finland (Tilastokeskus, Statistikcentralen) is Finland's national statistical institute. It publishes official statistics as open data under CC BY 4.0 through the PxWeb StatFin database API (pxdata.stat.fi), a new PxApi (beta) and Content API on api.stat.fi, an open classifications API, WMS/WFS geographic interfaces and an INSPIRE OGC API - Features service on geo.stat.fi, and an open-source self-hosted MCP server (PxMCP) for its PX API.
 image: https://tkcdn.azureedge.net/icons/apple-touch-icon.png
@@ -334,12 +345,12 @@ overview: 'Statistics Finland publishes 4 API contracts, indexed on the [APIs.io
   The Statistics Finland catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Statistics Finland''s developer surface includes authentication, documentation, API reference, and 21 more developer resources.'
+  Statistics Finland''s developer surface includes authentication, documentation, API reference, and 23 more developer resources.'
 plans:
 - name: Statistics Finland Plans Pricing
   plan_count: 1
   slug: stat-fi-plans-pricing
-random_paper: 20
+random_paper: 24
 rate_limits:
 - limit_count: 4
   name: Statistics Finland Rate Limits
@@ -359,7 +370,7 @@ rules:
   slug: stat-fi-rules
 score:
   band: developing
-  composite: 45.1
+  composite: 46.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -374,22 +385,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.05
+    base: 46.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.14
+    uncapped: 46.34
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 85.8
     catalog_earned_first_party: 20.0
     catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 34.0
     contract_governance: 22.0
-    contract_quality: 62.9
-    developer_ergonomics: 38.1
+    contract_quality: 63.4
+    developer_ergonomics: 43.5
     discoverability: 70.0
     operational_transparency: 40.5
   jurisdiction:
@@ -411,7 +422,7 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 86.7
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 15
@@ -422,8 +433,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.4
-  scored_at: '2026-11-28'
+  score: 37.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -57,11 +59,48 @@ apis:
   baseurl_source: declared
   description: The Code API from Relace — 5 operation(s) for code.
   name: Relace Code API
+  phrasing_intents:
+  - id: postV1CodeCompact
+    intent: Compress an agent trace to important details
+    question: How do I shrink an agent trace down to its essential details?
+  - id: postV1CodeApply
+    intent: Merge an LLM code snippet into existing code
+    question: How do I apply an LLM-generated code edit to my existing code?
+  - id: postV1CodeRank
+    intent: Rank files by relevance to a query (v1)
+    question: Which files in my codebase are most relevant to a given query?
+  - id: postV2CodeRank
+    intent: Assess file relevance to a query (v2)
+    question: How do I assess each file in my codebase for relevance to a query with the v2 endpoint?
+  - id: postV1CodeEmbed
+    intent: Embed code snippets into a vector database
+    question: How do I embed code snippets so I can search them semantically?
+  phrasing_ops: 5
   slug: relace-code-api
 - baseURL: https://api.relace.run
   baseurl_source: declared
   description: The Repo API from Relace — 5 operation(s) for repo.
   name: Relace Repo API
+  phrasing_intents:
+  - id: postV1Repo
+    intent: Create a repository
+    question: How do I create a new repository?
+  - id: getV1Repo
+    intent: List repositories
+    question: Which repositories do I have in Relace?
+  - id: deleteV1RepoByRepoId
+    intent: Delete a repository
+    question: How do I delete a repository?
+  - id: postV1RepoByRepoIdUpdate
+    intent: Update a repository's content
+    question: How do I push new content into a repository?
+  - id: postV1RepoByRepoIdRetrieve
+    intent: Retrieve files from a repo with a semantic query
+    question: How do I find files in a repository that match a semantic query?
+  - id: postV1RepoByRepoIdSearch
+    intent: Search a repository for text patterns
+    question: How do I search a repository for a text pattern?
+  phrasing_ops: 6
   slug: relace-repo-api
 artifact_total: 14
 collections:
@@ -274,7 +313,7 @@ plans:
 - name: Relace Plans Pricing
   plan_count: 6
   slug: relace-plans-pricing
-random_paper: 22
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -290,7 +329,7 @@ rules:
   slug: relace-rules
 score:
   band: strong
-  composite: 57.0
+  composite: 55.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -305,9 +344,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.1
+    base: 55.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.98
+    uncapped: 55.81
   coverage:
     artifact_dirs: 38
     catalog_earned: 56.5
@@ -315,12 +354,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.2
   facets:
     access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 56.7
-    developer_ergonomics: 68.5
+    contract_quality: 53.3
+    developer_ergonomics: 66.9
     discoverability: 75.0
     operational_transparency: 16.7
   previous_composite: 57.0
@@ -328,7 +367,7 @@ score:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 100.0
+      callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 2
@@ -340,8 +379,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.0
-  scored_at: '2026-11-28'
+  score: 24.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -316,6 +318,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/tailscale-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/tailscale/tailscale-skill
 created: '2026-05-11'
 description: Tailscale is a zero-config mesh VPN built on WireGuard that creates secure private networks between devices, users, and services with identity-based access controls, Access Control Lists (ACLs), DNS, and device sharing. Tailscale eliminates traditional VPN complexity with peer-to-peer connectivity and SSO-based authentication. The Tailscale REST API provides programmatic control over tailnets, devices, users, ACLs, and keys using API tokens or OAuth client credentials.
 finops:
@@ -338,7 +344,7 @@ overview: 'Tailscale publishes 1 API contract, indexed on the [APIs.io](https://
   The Tailscale catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Tailscale''s developer surface includes authentication, documentation, pricing, signup flow, GitHub presence, engineering blog, and 10 more developer resources.'
+  Tailscale''s developer surface includes authentication, documentation, pricing, signup flow, GitHub presence, engineering blog, and 11 more developer resources.'
 plans:
 - name: Tailscale Plans Pricing
   plan_count: 6
@@ -346,7 +352,7 @@ plans:
 - name: Tailscale Price Estimates
   plan_count: 0
   slug: tailscale-price-estimates
-random_paper: 10
+random_paper: 22
 rate_limits:
 - limit_count: 1
   name: Tailscale Rate Limits
@@ -366,7 +372,7 @@ rules:
   slug: tailscale-rules
 score:
   band: developing
-  composite: 43.6
+  composite: 44.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -381,9 +387,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.21
+    base: 44.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.61
+    uncapped: 44.75
   coverage:
     artifact_dirs: 23
     catalog_earned: 64.5
@@ -391,15 +397,15 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 1.2
   facets:
     access_clarity: 61.7
     contract_governance: 13.6
     contract_quality: 51.3
-    developer_ergonomics: 23.8
+    developer_ergonomics: 29.5
     discoverability: 73.2
     operational_transparency: 33.3
-  previous_composite: 42.3
+  previous_composite: 43.6
   provenance:
     agentic_access: derived
     contracts:
@@ -413,8 +419,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

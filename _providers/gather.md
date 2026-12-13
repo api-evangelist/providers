@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.gather.town
@@ -198,6 +200,14 @@ common:
   title: ''
   type: Website
   url: https://gather.town/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/gathertown/webhook-objects
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/gathertown/eng-workflow
 created: '2026-07-17'
 description: Gather (gather.town) is a video-calling platform that places people in a navigable 2D virtual space, letting multiple groups hold separate conversations in parallel and walk in and out of them as easily as they would in real life. It is used for remote and hybrid offices, conferences, and events. Gather exposes a public HTTP API for programmatically creating spaces and reading/writing the map (room) data of a space, plus managing a space's email guestlist, and a realtime WebSocket "game" API (via the official @gathertown/gather-game-client SDK) for subscribing to player/movement/chat events and driving avatars or bots. API keys are generated at gather.town/apiKeys and require Admin or Builder permission on the target space. Gather was surfaced as a portfolio company of Index Ventures and True Ventures and enriched into the API Evangelist network.
 image: https://app.gather.town/images/site/site_preview.png
@@ -212,8 +222,8 @@ overview: 'Gather publishes 1 API contract, indexed on the [APIs.io](https://api
   The Gather catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Gather''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 21 more developer resources.'
-random_paper: 11
+  Gather''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 23 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -229,7 +239,7 @@ rules:
   slug: gather-rules
 score:
   band: thin
-  composite: 28.0
+  composite: 27.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -244,9 +254,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 28.22
+    base: 27.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.98
+    uncapped: 27.5
   coverage:
     artifact_dirs: 23
     catalog_earned: 41.5
@@ -254,19 +264,19 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.5
   facets:
     access_clarity: 8.5
     contract_governance: 13.6
-    contract_quality: 15.2
-    developer_ergonomics: 56.5
+    contract_quality: 14.3
+    developer_ergonomics: 55.2
     discoverability: 73.2
     operational_transparency: 19.0
   previous_composite: 28.0
   provenance:
     conformance: derived
     contracts:
-      callable: 100.0
+      callable: 0.0
       derived: 3
       marker_coverage: 100.0
       total: 3
@@ -278,8 +288,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -106,6 +108,71 @@ collections:
   name: ipify Public IP Address API
   slug: open-ipify-ip-api
 common:
+- group: design
+  href: https://artifacts.apis.io/ipify/rules/ipify-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ipify-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ipify/rules/ipify-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ipify-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ipify/data-model/ipify-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/ipify-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/ipify/errors/ipify-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ipify-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/ipify/conformance/ipify-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ipify-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/ipify/overlays/ipify-account-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/ipify-account-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/ipify/hosts/ipify-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ipify-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/ipify/vendors/ipify-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ipify-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/ipify/packages/ipify-packages.yml
+  title: ''
+  type: Packages
+  url: packages/ipify-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://geo.ipify.org/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://geo.ipify.org/privacy-policy
+- group: start
+  title: ''
+  type: Login
+  url: https://geo.ipify.org/login
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/gregce
+- group: company
+  title: ''
+  type: Blog
+  url: https://geo.ipify.org/blog
 - group: other
   href: https://artifacts.apis.io/ipify/capabilities/ipify-capability-edges.yml
   title: ''
@@ -263,12 +330,12 @@ overview: 'ipify is listed with 3 APIs on the [APIs.io](https://apis.io/) networ
   The ipify catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  ipify''s developer surface includes authentication and 16 more developer resources.'
+  ipify''s developer surface includes engineering blog, authentication, and 29 more developer resources.'
 plans:
 - name: ipify Plans Pricing
   plan_count: 6
   slug: ipify-plans-pricing
-random_paper: 25
+random_paper: 13
 rate_limits:
 - limit_count: 4
   name: ipify Rate Limits
@@ -298,31 +365,36 @@ rules:
   slug: ipify-rules
 score:
   band: thin
-  composite: 29.4
+  composite: 33.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 18.6
       weight: 0.15
-    base: 30.08
+    - against: base
+      contribution: -3.65
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    base: 36.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.44
+    uncapped: 33.34
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 30
     catalog_earned: 71.4
     catalog_earned_first_party: 0.0
     catalog_gap: 43.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.9
   facets:
-    access_clarity: 14.9
-    contract_governance: 27.3
+    access_clarity: 42.6
+    contract_governance: 31.8
     contract_quality: 32.0
-    developer_ergonomics: 35.7
+    developer_ergonomics: 37.2
     discoverability: 71.4
     operational_transparency: 11.9
   needs_work:
@@ -331,22 +403,27 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  open_source:
+    applies: true
+    score: 0.0
   previous_composite: 29.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 5
       marker_coverage: 100.0
       total: 5
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

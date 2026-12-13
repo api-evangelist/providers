@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: SmartStake provides sports odds, analytics, and betting tools via its API. Documentation is available at the API reference page.
@@ -52,6 +54,11 @@ apis:
   slug: smartstake-app-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/smartstake-app/capabilities/smartstake-app-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/smartstake-app-capability-edges.yml
 - group: operate
   title: ''
   type: Support
@@ -181,12 +188,12 @@ overview: 'Smartstake is listed with 2 APIs on the [APIs.io](https://apis.io/) n
   The Smartstake catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Smartstake''s developer surface includes support, pricing, documentation, and 15 more developer resources.'
+  Smartstake''s developer surface includes support, pricing, documentation, and 16 more developer resources.'
 plans:
 - name: Smartstake Plans Pricing
   plan_count: 5
   slug: smartstake-app-plans-pricing
-random_paper: 23
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -211,21 +218,22 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 31.12
+    base: 31.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.64
+    uncapped: 31.59
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 27.4
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 64.3
     operational_transparency: 0.0
   needs_work:
@@ -234,6 +242,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 31.6
   provenance:
     conformance: derived
     contracts:
@@ -248,8 +257,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

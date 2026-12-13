@@ -37,11 +37,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 12.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: Single unauthenticated endpoint that validates a remotely hosted SVG for BIMI suitability (SVG Tiny P/S). Described by the provider's own llms.txt as "the unauthenticated SVG validation endpoint", con
@@ -124,10 +123,10 @@ plans:
 - name: makeBIMI Plans Pricing
   plan_count: 1
   slug: makebimi-plans-pricing
-random_paper: 25
+random_paper: 19
 score:
   band: emerging
-  composite: 25.8
+  composite: 23.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -136,9 +135,9 @@ score:
       mean: 15.1
       score: 15.7
       weight: 0.15
-    base: 25.7
+    base: 23.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.79
+    uncapped: 23.92
   coverage:
     artifact_dirs: 7
     catalog_earned: 38.0
@@ -150,20 +149,19 @@ score:
   facets:
     access_clarity: 38.3
     contract_governance: 0.0
-    contract_quality: 28.6
+    contract_quality: 24.0
     developer_ergonomics: 14.3
-    discoverability: 67.9
+    discoverability: 60.7
     operational_transparency: 9.5
-  previous_composite: 25.8
-  provenance: null
+  previous_composite: 23.9
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

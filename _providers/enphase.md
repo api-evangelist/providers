@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: high
+  confidence: medium
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,8 +8,6 @@ access_model:
   source:
   - plans
   - authentication
-  - scopes
-  - rate-limits
   - security
   trial: false
   try_now: false
@@ -17,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.2
-  scored_at: '2026-11-28'
+  score: 34.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 39
   human_in_the_loop: 7
@@ -620,7 +620,7 @@ apis:
     question: How much energy has my revenue-grade meter measured?
   phrasing_ops: 13
   slug: enphase-systems-api
-artifact_total: 50
+artifact_total: 95
 asyncapis:
 - description: Server-sent event stream of a single Enphase system's real-time power state. Derived by API Evangelist from the published Monitoring API operation getLiveData, which produces text/event-stream and car
   name: Enphase Enlighten Live Status Stream
@@ -636,6 +636,50 @@ collections:
   name: API Reference
   slug: open-enphase-vpp-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/enphase/finops/enphase-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/enphase-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/enphase/plans/enphase-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/enphase-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/enphase/rules/enphase-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/enphase-rules.yml
+- group: design
+  href: https://artifacts.apis.io/enphase/json-ld/enphase-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/enphase-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/enphase/vocabulary/enphase-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/enphase-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/enphase/hosts/enphase-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/enphase-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/enphase/integrations/enphase-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/enphase-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/enphase/vendors/enphase-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/enphase-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://enphase.com/installers/news
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -675,11 +719,6 @@ common:
   type: DomainSecurity
   url: security/enphase-domain-security.yml
 - group: auth
-  href: https://artifacts.apis.io/enphase/security/enphase-vulnerability-disclosure.yml
-  title: ''
-  type: VulnerabilityDisclosure
-  url: security/enphase-vulnerability-disclosure.yml
-- group: auth
   title: ''
   type: Security
   url: https://enphase.com/cybersecurity
@@ -688,11 +727,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/enphase-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/enphase/scopes/enphase-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/enphase-scopes.yml
 - group: design
   href: https://artifacts.apis.io/enphase/conventions/enphase-conventions.yml
   title: ''
@@ -727,31 +761,16 @@ common:
   title: ''
   type: DataModel
   url: data-model/enphase-data-model.yml
-- group: build
-  href: https://artifacts.apis.io/enphase/packages/enphase-packages.yml
-  title: ''
-  type: Packages
-  url: packages/enphase-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/enphase/plans/enphase-plans.yml
   title: ''
   type: Plans
   url: plans/enphase-plans.yml
-- group: operate
-  href: https://artifacts.apis.io/enphase/rate-limits/enphase-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/enphase-rate-limits.yml
 - group: agent
   href: https://artifacts.apis.io/enphase/mcp/enphase-mcp.yml
   title: ''
   type: X-MCPServerCandidate
   url: mcp/enphase-mcp.yml
-- group: build
-  href: https://artifacts.apis.io/enphase/mcp/enphase-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/enphase-tool-crosswalk.yml
 - group: docs
   href: https://artifacts.apis.io/enphase/asyncapi/enphase-live-status-asyncapi.yml
   title: ''
@@ -762,11 +781,6 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
-- group: agent
-  href: https://artifacts.apis.io/enphase/llms/enphase-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/enphase-llms.txt
 - group: company
   title: ''
   type: Website
@@ -909,6 +923,144 @@ finops:
   slug: enphase-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: AccessTokenResponse
+  property_count: 3
+  slug: enphase-access-token-response
+- name: ChargeSessionDetailsResponse
+  property_count: 3
+  slug: enphase-charge-session-details-response
+- name: ChargerSummaryResponse
+  property_count: 4
+  slug: enphase-charger-summary-response
+- name: DefaultCommandResponse
+  property_count: 1
+  slug: enphase-default-command-response
+- name: DeviceLevelEnchargeTelemetryResponse
+  property_count: 12
+  slug: enphase-device-level-encharge-telemetry-response
+- name: DeviceLevelPVProductionResponse
+  property_count: 10
+  slug: enphase-device-level-pvproduction-response
+- name: EnvoysResponse
+  property_count: 2
+  slug: enphase-envoys-response
+- name: EVEnergyResponse
+  property_count: 3
+  slug: enphase-evenergy-response
+- name: EventCreateRequest
+  property_count: 11
+  slug: enphase-event-create-request
+- name: EventCreateRequestV2
+  property_count: 14
+  slug: enphase-event-create-request-v2
+- name: EventOptoutOptinRequest
+  property_count: 2
+  slug: enphase-event-optout-optin-request
+- name: EventResponse
+  property_count: 6
+  slug: enphase-event-response
+- name: EventUpdateRequest
+  property_count: 2
+  slug: enphase-event-update-request
+- name: EVEventsResponse
+  property_count: 3
+  slug: enphase-evevents-response
+- name: EVIntervalEnergyResponse
+  property_count: 7
+  slug: enphase-evinterval-energy-response
+- name: ForecastRequest
+  property_count: 4
+  slug: enphase-forecast-request
+- name: ForecastResponse
+  property_count: 7
+  slug: enphase-forecast-response
+- name: GsApiApplication
+  property_count: 10
+  slug: enphase-gs-api-application
+- name: GsApiListApplicationResponse
+  property_count: 5
+  slug: enphase-gs-api-list-application-response
+- name: GsApiProgram
+  property_count: 16
+  slug: enphase-gs-api-program
+- name: GsApiVppEventResponse
+  property_count: 4
+  slug: enphase-gs-api-vpp-event-response
+- name: GsApiVPP
+  property_count: 12
+  slug: enphase-gs-api-vpp
+- name: InvertersSummaryByEnvoyOrSiteResponse
+  property_count: 2
+  slug: enphase-inverters-summary-by-envoy-or-site-response
+- name: OCPPConfigurationRequest
+  property_count: 3
+  slug: enphase-ocppconfiguration-request
+- name: OCPPConfigurationStatusResponse
+  property_count: 6
+  slug: enphase-ocppconfiguration-status-response
+- name: ProgramsListResponse
+  property_count: 2
+  slug: enphase-programs-list-response
+- name: RegisterLiveStreamStatusResponse
+  property_count: 2
+  slug: enphase-register-live-stream-status-response
+- name: ReservedSOCUpdateRequest
+  property_count: 1
+  slug: enphase-reserved-socupdate-request
+- name: RgmStatsResponse
+  property_count: 5
+  slug: enphase-rgm-stats-response
+- name: SchedulesBodyResponse
+  property_count: 2
+  slug: enphase-schedules-body-response
+- name: StartChargingRequestBody
+  property_count: 2
+  slug: enphase-start-charging-request-body
+- name: StartStreamResponse
+  property_count: 2
+  slug: enphase-start-stream-response
+- name: StatsResponse
+  property_count: 4
+  slug: enphase-stats-response
+- name: StopStreamResponse
+  property_count: 2
+  slug: enphase-stop-stream-response
+- name: SummaryResponse
+  property_count: 12
+  slug: enphase-summary-response
+- name: SystemSummaryResponse
+  property_count: 15
+  slug: enphase-system-summary-response
+- name: SystemsBatteryLifeTimeResponse
+  property_count: 5
+  slug: enphase-systems-battery-life-time-response
+- name: SystemsBatterySettingsResponse
+  property_count: 6
+  slug: enphase-systems-battery-settings-response
+- name: SystemsResponse
+  property_count: 2
+  slug: enphase-systems-response
+- name: SystemsTelemetryExportResponse
+  property_count: 8
+  slug: enphase-systems-telemetry-export-response
+- name: TelemetryGranularity
+  property_count: 0
+  slug: enphase-telemetry-granularity
+- name: VPPCreateRequest
+  property_count: 3
+  slug: enphase-vppcreate-request
+- name: VPPsListResponse
+  property_count: 2
+  slug: enphase-vpps-list-response
+- name: VPPUpdateRequest
+  property_count: 1
+  slug: enphase-vppupdate-request
+jsonld:
+- class_count: 120
+  name: Enphase Context
+  property_count: 250
+  slug: enphase-context
 layout: provider
 modified: '2026-10-06'
 name: Enphase Energy
@@ -917,11 +1069,14 @@ network: true
 overview: 'Enphase Energy publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Activations API, Applications API, Arrays API, and 28 more. Tagged areas include Energy, United States, Solar, DER, and Renewables.
 
 
-  The Enphase Energy catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Enphase Energy catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Enphase Energy''s developer surface includes authentication, changelog, signup flow, documentation, getting-started guide, pricing, support, and 51 more developer resources.'
+  Enphase Energy''s developer surface includes authentication, changelog, signup flow, documentation, getting-started guide, pricing, support, and 54 more developer resources.'
 plans:
+- name: Enphase Energy Plans Pricing
+  plan_count: 4
+  slug: enphase-plans-pricing
 - name: Enphase Energy Plans
   plan_count: 3
   slug: enphase-plans
@@ -930,7 +1085,7 @@ plans:
   slug: enphase-price-estimates
 random_paper: 12
 rate_limits:
-- limit_count: 8
+- limit_count: 0
   name: Enphase Energy Rate Limits
   slug: enphase-rate-limits
 rules:
@@ -946,21 +1101,16 @@ rules:
     info: 2
     warn: 11
   slug: enphase-rules
-scopes:
-- name: Enphase Energy Scopes
-  scope_count: 0
-  slug: enphase-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: exemplar
-  composite: 68.6
+  band: strong
+  composite: 65.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.91
+      contribution: 2.07
       facet: regulatory
       mean: 13.2
-      score: 45.9
+      score: 27.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -968,24 +1118,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.44
+    base: 64.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.64
+    uncapped: 65.78
   coverage:
-    artifact_dirs: 41
-    catalog_earned: 71.5
-    catalog_earned_first_party: 24.0
-    catalog_gap: 43.5
+    artifact_dirs: 47
+    catalog_earned: 80.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.8
   facets:
     access_clarity: 83.0
-    contract_governance: 31.8
-    contract_quality: 58.2
-    developer_ergonomics: 63.2
-    discoverability: 78.6
-    operational_transparency: 69.0
+    contract_governance: 35.6
+    contract_quality: 71.6
+    developer_ergonomics: 61.7
+    discoverability: 80.4
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1009,9 +1159,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 45.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 27.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -1025,22 +1175,22 @@ security:
 - kind: domain-security
   name: Enphase Energy Domain Security
   slug: enphase-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Enphase Energy Vulnerability Disclosure
   slug: enphase-vulnerability-disclosure
   summary_line: Hackerone
 skill_count: 5
 skills:
-- name: Authorize a homeowner and read their system energy
+- name: authorize-a-homeowner-and-read-their-system-energy
   slug: enphase-authorize-and-read-system-energy
-- name: Read and change battery, storm guard and load control settings
+- name: read-and-change-battery-storm-guard-and-load-control-settings
   slug: enphase-battery-and-load-control
-- name: Commission a site as an Enphase installer
+- name: commission-a-site-as-an-enphase-installer
   slug: enphase-commission-a-site
-- name: Monitor and control an Enphase IQ EV charger
+- name: monitor-and-control-an-enphase-iq-ev-charger
   slug: enphase-ev-charger-sessions
-- name: Dispatch and manage a VPP demand-response event
+- name: dispatch-and-manage-a-vpp-demand-response-event
   slug: enphase-vpp-dispatch-event
 slug: enphase
 tags:

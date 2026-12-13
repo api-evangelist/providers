@@ -13,12 +13,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.3
-  scored_at: '2026-11-28'
+  score: 40.1
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: GraphQL API for Genlook virtual try‑on platform
@@ -183,6 +186,18 @@ common:
   title: ''
   type: Website
   url: https://genlook.app/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/genlooklabs/claude-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.genlook.app/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.genlook.app/.well-known/skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -252,7 +267,7 @@ overview: 'Genlook is listed with 3 APIs on the [APIs.io](https://apis.io/) netw
   The Genlook catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Genlook''s developer surface includes changelog, authentication, engineering blog, getting-started guide, documentation, and 21 more developer resources.'
+  Genlook''s developer surface includes changelog, authentication, engineering blog, getting-started guide, documentation, and 24 more developer resources.'
 plans:
 - name: Genlook Plans Pricing
   plan_count: 2
@@ -272,8 +287,8 @@ rules:
     warn: 2
   slug: genlook-app-rules
 score:
-  band: thin
-  composite: 39.0
+  band: developing
+  composite: 40.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -282,22 +297,22 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 38.65
+    base: 39.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.98
+    uncapped: 40.04
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 73.8
     catalog_earned_first_party: 8.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 34.0
     contract_governance: 22.0
     contract_quality: 34.2
-    developer_ergonomics: 45.2
+    developer_ergonomics: 50.5
     discoverability: 82.1
     operational_transparency: 26.2
   needs_work:
@@ -321,13 +336,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/genlook-app/genlook-app-2026-12-08T211656.png
 security:
 - kind: authentication
   name: Genlook Authentication

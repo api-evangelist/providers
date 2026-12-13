@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API for Funkel AI platform providing lead generation and enrichment services.
@@ -158,6 +160,7 @@ common:
   type: Blog
   url: https://funkel.ai/blog
 - group: start
+  href: https://app.funkel.ai/signup?cadence=monthly
   title: ''
   type: SignUp
   url: https://app.funkel.ai/signup?utm_source=funkel.ai&utm_medium=marketing-site&utm_campaign=launch&utm_content=pricing&cadence=monthly
@@ -231,7 +234,7 @@ plans:
 - name: Funkel AI Plans Pricing
   plan_count: 2
   slug: funkel-ai-plans-pricing
-random_paper: 8
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -247,7 +250,7 @@ rules:
   slug: funkel-ai-rules
 score:
   band: developing
-  composite: 45.1
+  composite: 44.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -256,22 +259,22 @@ score:
       mean: 15.1
       score: 28.2
       weight: 0.15
-    base: 43.09
+    base: 42.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.06
+    uncapped: 44.86
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 67.8
     catalog_earned_first_party: 8.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 53.2
     contract_governance: 35.6
     contract_quality: 34.2
-    developer_ergonomics: 40.5
+    developer_ergonomics: 39.5
     discoverability: 75.0
     operational_transparency: 31.0
   needs_work:
@@ -299,13 +302,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/funkel-ai/funkel-ai-2026-12-08T211120.png
 security:
 - kind: authentication
   name: Funkel AI Authentication

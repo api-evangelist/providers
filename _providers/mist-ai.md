@@ -15,15 +15,16 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: documented
     dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: documented
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.3
-  scored_at: '2026-11-28'
+  score: 44.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 520
   human_in_the_loop: 15
@@ -50,7 +52,7 @@ agentic_access:
   operation_count: 1037
   slug: mist-ai-agentic-access
   summary_line: 1037 operations · 520 acting · 15 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - description: Mist exposes a WebSocket channel for real-time event subscriptions including device events, location updates, presence, RSSI, stats, and Marvis events. Clients authenticate with an API token and subsc
   name: Juniper Mist WebSocket Streaming API
@@ -1107,12 +1109,76 @@ apis:
   description: API Calls to use Devices Troubleshooting tools specific to Wireless Assurance
   name: Juniper Mist AI Utilities Wi-Fi API
   slug: mist-ai-utilities-wi-fi-api
-- baseURL: https://api.mist.com/api/v1
+- baseURL: https://api.mist.com
   baseurl_source: declared
-  description: The Mist API API from Juniper Mist AI — 0 operation(s) for mist api.
+  description: API Calls specific to AOS-CX (Aruba Operating System - CX) devices
+  name: Juniper Mist AI Orgs Devices - AOSCX API
+  slug: mist-ai-orgs-devices-aoscx-api
+- baseURL: https://api.mist.com
+  baseurl_source: declared
+  description: API Calls specific to EdgeConnect devices
+  name: Juniper Mist AI Orgs Devices - EdgeConnect API
+  slug: mist-ai-orgs-devices-edgeconnect-api
+- baseURL: https://api.mist.com
+  baseurl_source: declared
+  description: Search and count client device fingerprint records (family, manufacturer, model, and OS) inferred by Mist NAC insights across the organization.
+  name: Juniper Mist AI Orgs NAC Fingerprints API
+  slug: mist-ai-orgs-nac-fingerprints-api
+- baseURL: https://api.mist.com
+  baseurl_source: declared
+  description: API tokens with `oauth_enabled` set can be used as OAuth2 clients. This enables third-party applications (including MCP integrations) to obtain short-lived access tokens on behalf of a user, with expl
+  name: Juniper Mist AI Orgs OAuth2 API
+  slug: mist-ai-orgs-oauth2-api
+- baseURL: https://api.mist.com
+  baseurl_source: declared
+  description: Security Zones are Org-level zones used by SRX gateways. The zone `name` is used as the security zone name on the device, and Networks can reference a zone through their `zone_id`.
+  name: Juniper Mist AI Orgs Security Zones API
+  slug: mist-ai-orgs-security-zones-api
+- baseURL: https://api.mist.com
+  baseurl_source: declared
+  description: API Calls to retrieve statistics about Marvis Clients at the Org level
+  name: Juniper Mist AI Orgs Stats - Marvis Clients API
+  slug: mist-ai-orgs-stats-marvis-clients-api
+- baseURL: https://api.mist.com
+  baseurl_source: declared
+  description: API Calls to retrieve statistics about the VTEP Peers (EVPN/VXLAN) at the Org level
+  name: Juniper Mist AI Orgs Stats - VTEP Peers API
+  slug: mist-ai-orgs-stats-vtep-peers-api
+- baseURL: https://api.mist.com
+  baseurl_source: declared
+  description: Zone Policies are Org-level policies that allow or deny traffic from source zones to destination zones for tenants and services.
+  name: Juniper Mist AI Orgs Zone Policies API
+  slug: mist-ai-orgs-zone-policies-api
+- baseURL: https://api.mist.com
+  baseurl_source: declared
+  description: Marvis Config Actions are config changes injected by Marvis into network devices. These actions can be searched, counted, deleted, and given feedback.
+  name: Juniper Mist AI Sites Marvis Configs API
+  slug: mist-ai-sites-marvis-configs-api
+- baseURL: https://api.mist.com
+  baseurl_source: declared
+  description: Security Zones are Org-level zones used by SRX gateways. This tag provides the Security Zones derived for a Site
+  name: Juniper Mist AI Sites Security Zones API
+  slug: mist-ai-sites-security-zones-api
+- baseURL: https://api.mist.com
+  baseurl_source: declared
+  description: API Calls to retrieve statistics about the VTEP Peers (EVPN/VXLAN) at the Site level
+  name: Juniper Mist AI Sites Stats - VTEP Peers API
+  slug: mist-ai-sites-stats-vtep-peers-api
+- baseURL: https://api.mist.com
+  baseurl_source: declared
+  description: Zone Policies are Org-level policies that allow or deny traffic from source zones to destination zones for tenants and services. This tag provides the Zone Policies derived for a Site
+  name: Juniper Mist AI Sites Zone Policies API
+  slug: mist-ai-sites-zone-policies-api
+- baseURL: https://api.mist.com
+  baseurl_source: declared
+  description: The Mist API API from Juniper Mist AI, for mist api.
   name: Juniper Mist AI Mist API
   slug: mist-ai-mist-api-api
-artifact_total: 451
+artifact_total: 672
+asyncapis:
+- description: ''
+  name: Mist Ai Webhooks
+  slug: mist-ai-webhooks
 collections:
 - collection_type: open
   name: Mist Admins API
@@ -1745,6 +1811,75 @@ collections:
   name: Mist API
   slug: open-mist-ai
 common:
+- group: operate
+  href: https://artifacts.apis.io/mist-ai/changelog/mist-ai-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/mist-ai-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/mist-ai/conventions/mist-ai-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/mist-ai-conventions.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://networkingdocs.hpe.com/documentation/us/en/software/mist/api/http/api/
+- group: design
+  href: https://artifacts.apis.io/mist-ai/rules/mist-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mist-ai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mist-ai/json-ld/mist-ai-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/mist-ai-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/mist-ai/vocabulary/mist-ai-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/mist-ai-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/mist-ai/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/mist-ai/asyncapi/mist-ai-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/mist-ai-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/mist-ai/data-model/mist-ai-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/mist-ai-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/mist-ai/errors/mist-ai-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/mist-ai-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/mist-ai/conformance/mist-ai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/mist-ai-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/mist-ai/hosts/mist-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/mist-ai-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/mist-ai/vendors/mist-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/mist-ai-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/mist-ai/packages/mist-ai-packages.yml
+  title: ''
+  type: Packages
+  url: packages/mist-ai-packages.yml
 - group: company
   title: ''
   type: Website
@@ -1781,10 +1916,6 @@ common:
   title: ''
   type: Portal
   url: https://www.mist.com/
-- group: start
-  title: ''
-  type: Portal
-  url: https://www.juniper.net/us/en/solutions/ai-driven-enterprise.html
 - group: docs
   title: ''
   type: Documentation
@@ -1897,18 +2028,6 @@ common:
   title: ''
   type: Blog
   url: https://blogs.juniper.net/category/mist
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/showcase/juniper-mist-ai/
-- group: company
-  title: ''
-  type: Twitter
-  url: https://twitter.com/JuniperNetworks
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/c/MistSystemsInc
 - group: operate
   title: ''
   type: ChangeLog
@@ -1946,83 +2065,711 @@ features:
 - Audit logs and webhook-based event streams for SIEM/SOAR integration
 - Sky ATP (Secintel) profiles for Org and Site threat-intelligence enforcement
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/mist-ai.png
+json_schemas:
+- name: aamw_profile
+  property_count: 10
+  slug: mist-ai-aamw-profile
+- name: account_cradlepoint_config
+  property_count: 5
+  slug: mist-ai-account-cradlepoint-config
+- name: account_jse_config
+  property_count: 3
+  slug: mist-ai-account-jse-config
+- name: account_juniper_config
+  property_count: 2
+  slug: mist-ai-account-juniper-config
+- name: account_juniper_info
+  property_count: 1
+  slug: mist-ai-account-juniper-info
+- name: account_oauth_add
+  property_count: 0
+  slug: mist-ai-account-oauth-add
+- name: account_oauth_config
+  property_count: 3
+  slug: mist-ai-account-oauth-config
+- name: account_skyatp_config
+  property_count: 4
+  slug: mist-ai-account-skyatp-config
+- name: account_skyatp_data
+  property_count: 3
+  slug: mist-ai-account-skyatp-data
+- name: account_zscaler_config
+  property_count: 4
+  slug: mist-ai-account-zscaler-config
+- name: admin_invite
+  property_count: 18
+  slug: mist-ai-admin-invite
+- name: admin
+  property_count: 19
+  slug: mist-ai-admin
+- name: alarm_ack
+  property_count: 2
+  slug: mist-ai-alarm-ack
+- name: alarm_template
+  property_count: 7
+  slug: mist-ai-alarm-template
+- name: alarms
+  property_count: 2
+  slug: mist-ai-alarms
+- name: ap_import_json
+  property_count: 0
+  slug: mist-ai-ap-import-json
+- name: ap_template
+  property_count: 8
+  slug: mist-ai-ap-template
+- name: asset_filter
+  property_count: 17
+  slug: mist-ai-asset-filter
+- name: asset
+  property_count: 10
+  slug: mist-ai-asset
+- name: assets_import_file
+  property_count: 1
+  slug: mist-ai-assets-import-file
+- name: assets_import_json
+  property_count: 0
+  slug: mist-ai-assets-import-json
+- name: assets
+  property_count: 0
+  slug: mist-ai-assets
+- name: auto_map_assignment_request
+  property_count: 1
+  slug: mist-ai-auto-map-assignment-request
+- name: auto_map_assignment
+  property_count: 2
+  slug: mist-ai-auto-map-assignment
+- name: auto_orient
+  property_count: 4
+  slug: mist-ai-auto-orient
+- name: auto_placement
+  property_count: 4
+  slug: mist-ai-auto-placement
+- name: autoplacement_localization_selector
+  property_count: 2
+  slug: mist-ai-autoplacement-localization-selector
+- name: avprofile
+  property_count: 11
+  slug: mist-ai-avprofile
+- name: beacon
+  property_count: 19
+  slug: mist-ai-beacon
+- name: binary_stream
+  property_count: 1
+  slug: mist-ai-binary-stream
+- name: capture_org
+  property_count: 0
+  slug: mist-ai-capture-org
+- name: capture_site
+  property_count: 0
+  slug: mist-ai-capture-site
+- name: claim_codes
+  property_count: 0
+  slug: mist-ai-claim-codes
+- name: client_cert_serial_numbers
+  property_count: 1
+  slug: mist-ai-client-cert-serial-numbers
+- name: code_string
+  property_count: 1
+  slug: mist-ai-code-string
+- name: days_number
+  property_count: 1
+  slug: mist-ai-days-number
+- name: device_id_string
+  property_count: 1
+  slug: mist-ai-device-id-string
+- name: device_iot_config
+  property_count: 0
+  slug: mist-ai-device-iot-config
+- name: device_upgrade
+  property_count: 5
+  slug: mist-ai-device-upgrade
+- name: deviceprofile
+  property_count: 0
+  slug: mist-ai-deviceprofile
+- name: devices_gbp_tag
+  property_count: 2
+  slug: mist-ai-devices-gbp-tag
+- name: email_string
+  property_count: 1
+  slug: mist-ai-email-string
+- name: evpn_topology
+  property_count: 11
+  slug: mist-ai-evpn-topology
+- name: flow_capture_request
+  property_count: 7
+  slug: mist-ai-flow-capture-request
+- name: gateway_cluster
+  property_count: 1
+  slug: mist-ai-gateway-cluster
+- name: gateway_template
+  property_count: 32
+  slug: mist-ai-gateway-template
+- name: guest_org
+  property_count: 20
+  slug: mist-ai-guest-org
+- name: guest
+  property_count: 18
+  slug: mist-ai-guest
+- name: ha_cluster_config
+  property_count: 5
+  slug: mist-ai-ha-cluster-config
+- name: ha_cluster_delete
+  property_count: 1
+  slug: mist-ai-ha-cluster-delete
+- name: idp_profile
+  property_count: 7
+  slug: mist-ai-idp-profile
+- name: image_import
+  property_count: 2
+  slug: mist-ai-image-import
+- name: installer_provision_device
+  property_count: 12
+  slug: mist-ai-installer-provision-device
+- name: installer_site
+  property_count: 8
+  slug: mist-ai-installer-site
+- name: inventory_update
+  property_count: 8
+  slug: mist-ai-inventory-update
+- name: local_port_config
+  property_count: 0
+  slug: mist-ai-local-port-config
+- name: login
+  property_count: 3
+  slug: mist-ai-login
+- name: mac_addresses
+  property_count: 1
+  slug: mist-ai-mac-addresses
+- name: map_org_import_file
+  property_count: 4
+  slug: mist-ai-map-org-import-file
+- name: map
+  property_count: 31
+  slug: mist-ai-map
+- name: map_site_import_file
+  property_count: 4
+  slug: mist-ai-map-site-import-file
+- name: map_site_replace_file
+  property_count: 2
+  slug: mist-ai-map-site-replace-file
+- name: mapstack
+  property_count: 1
+  slug: mist-ai-mapstack
+- name: marvis_client
+  property_count: 7
+  slug: mist-ai-marvis-client
+- name: mist_device
+  property_count: 0
+  slug: mist-ai-mist-device
+- name: ml_overwrite
+  property_count: 0
+  slug: mist-ai-ml-overwrite
+- name: msp_license_action
+  property_count: 6
+  slug: mist-ai-msp-license-action
+- name: msp_logo
+  property_count: 1
+  slug: mist-ai-msp-logo
+- name: msp_org_change
+  property_count: 2
+  slug: mist-ai-msp-org-change
+- name: msp
+  property_count: 8
+  slug: mist-ai-msp
+- name: mxcluster
+  property_count: 21
+  slug: mist-ai-mxcluster
+- name: mxedge
+  property_count: 29
+  slug: mist-ai-mxedge
+- name: mxedge_upgrade_multi
+  property_count: 9
+  slug: mist-ai-mxedge-upgrade-multi
+- name: mxedges_assign
+  property_count: 2
+  slug: mist-ai-mxedges-assign
+- name: mxedges_unassign
+  property_count: 1
+  slug: mist-ai-mxedges-unassign
+- name: mxtunnel
+  property_count: 16
+  slug: mist-ai-mxtunnel
+- name: nac_client_coa
+  property_count: 1
+  slug: mist-ai-nac-client-coa
+- name: nac_portal
+  property_count: 21
+  slug: mist-ai-nac-portal
+- name: nac_portal_template
+  property_count: 4
+  slug: mist-ai-nac-portal-template
+- name: nac_rule
+  property_count: 12
+  slug: mist-ai-nac-rule
+- name: nac_tag
+  property_count: 19
+  slug: mist-ai-nac-tag
+- name: name_string
+  property_count: 1
+  slug: mist-ai-name-string
+- name: network
+  property_count: 18
+  slug: mist-ai-network
+- name: network_template
+  property_count: 30
+  slug: mist-ai-network-template
+- name: note_string
+  property_count: 1
+  slug: mist-ai-note-string
+- name: notes_string
+  property_count: 1
+  slug: mist-ai-notes-string
+- name: oauth_authorize_grant
+  property_count: 4
+  slug: mist-ai-oauth-authorize-grant
+- name: org_apitoken
+  property_count: 9
+  slug: mist-ai-org-apitoken
+- name: org_crl_import_file
+  property_count: 2
+  slug: mist-ai-org-crl-import-file
+- name: org_license_action
+  property_count: 6
+  slug: mist-ai-org-license-action
+- name: org
+  property_count: 11
+  slug: mist-ai-org
+- name: org_service_policy
+  property_count: 17
+  slug: mist-ai-org-service-policy
+- name: org_setting_scep
+  property_count: 3
+  slug: mist-ai-org-setting-scep
+- name: org_setting
+  property_count: 52
+  slug: mist-ai-org-setting
+- name: org_ui_settings
+  property_count: 11
+  slug: mist-ai-org-ui-settings
+- name: orggroup
+  property_count: 6
+  slug: mist-ai-orggroup
+- name: other_device_update_multi
+  property_count: 3
+  slug: mist-ai-other-device-update-multi
+- name: other_device_update
+  property_count: 2
+  slug: mist-ai-other-device-update
+- name: pcap_bucket
+  property_count: 1
+  slug: mist-ai-pcap-bucket
+- name: pcap_bucket_verify
+  property_count: 2
+  slug: mist-ai-pcap-bucket-verify
+- name: psk_id_list
+  property_count: 1
+  slug: mist-ai-psk-id-list
+- name: psk_portal_image
+  property_count: 2
+  slug: mist-ai-psk-portal-image
+- name: psk_portal
+  property_count: 25
+  slug: mist-ai-psk-portal
+- name: psk_portal_template
+  property_count: 1
+  slug: mist-ai-psk-portal-template
+- name: psk
+  property_count: 23
+  slug: mist-ai-psk
+- name: psks_import_file
+  property_count: 1
+  slug: mist-ai-psks-import-file
+- name: psks
+  property_count: 0
+  slug: mist-ai-psks
+- name: recover
+  property_count: 3
+  slug: mist-ai-recover
+- name: replace_device
+  property_count: 5
+  slug: mist-ai-replace-device
+- name: rf_diag
+  property_count: 5
+  slug: mist-ai-rf-diag
+- name: rf_template
+  property_count: 17
+  slug: mist-ai-rf-template
+- name: rssi_zone
+  property_count: 8
+  slug: mist-ai-rssi-zone
+- name: rssi_zones
+  property_count: 0
+  slug: mist-ai-rssi-zones
+- name: sdk_invite_sms
+  property_count: 1
+  slug: mist-ai-sdk-invite-sms
+- name: sdkinvite
+  property_count: 10
+  slug: mist-ai-sdkinvite
+- name: sdkstats_wireless_client
+  property_count: 10
+  slug: mist-ai-sdkstats-wireless-client
+- name: sdktemplate
+  property_count: 13
+  slug: mist-ai-sdktemplate
+- name: secintel_profile
+  property_count: 2
+  slug: mist-ai-secintel-profile
+- name: secpolicy
+  property_count: 7
+  slug: mist-ai-secpolicy
+- name: service
+  property_count: 27
+  slug: mist-ai-service
+- name: site
+  property_count: 20
+  slug: mist-ai-site
+- name: site_setting
+  property_count: 101
+  slug: mist-ai-site-setting
+- name: site_template
+  property_count: 3
+  slug: mist-ai-site-template
+- name: sitegroup
+  property_count: 6
+  slug: mist-ai-sitegroup
+- name: skyatp_list
+  property_count: 2
+  slug: mist-ai-skyatp-list
+- name: sle_threshold
+  property_count: 7
+  slug: mist-ai-sle-threshold
+- name: spectrum_analysis
+  property_count: 5
+  slug: mist-ai-spectrum-analysis
+- name: sso_delete_admins_response
+  property_count: 2
+  slug: mist-ai-sso-delete-admins-response
+- name: sso_delete_admins
+  property_count: 1
+  slug: mist-ai-sso-delete-admins
+- name: sso_role_msp
+  property_count: 8
+  slug: mist-ai-sso-role-msp
+- name: sso_role_org
+  property_count: 8
+  slug: mist-ai-sso-role-org
+- name: sso
+  property_count: 46
+  slug: mist-ai-sso
+- name: ssr_upgrade_multi
+  property_count: 6
+  slug: mist-ai-ssr-upgrade-multi
+- name: ssr_upgrade
+  property_count: 4
+  slug: mist-ai-ssr-upgrade
+- name: stats_assets
+  property_count: 0
+  slug: mist-ai-stats-assets
+- name: stats_beacons
+  property_count: 0
+  slug: mist-ai-stats-beacons
+- name: stats_sdkclients
+  property_count: 0
+  slug: mist-ai-stats-sdkclients
+- name: stats_site
+  property_count: 33
+  slug: mist-ai-stats-site
+- name: stats_unconnected_clients
+  property_count: 0
+  slug: mist-ai-stats-unconnected-clients
+- name: stats_wireless_clients
+  property_count: 0
+  slug: mist-ai-stats-wireless-clients
+- name: strings
+  property_count: 0
+  slug: mist-ai-strings
+- name: suppressed_alarm
+  property_count: 4
+  slug: mist-ai-suppressed-alarm
+- name: synthetictest_device
+  property_count: 16
+  slug: mist-ai-synthetictest-device
+- name: synthetictest_radius_server
+  property_count: 3
+  slug: mist-ai-synthetictest-radius-server
+- name: synthetictest
+  property_count: 1
+  slug: mist-ai-synthetictest
+- name: template
+  property_count: 9
+  slug: mist-ai-template
+- name: test_sms_global
+  property_count: 3
+  slug: mist-ai-test-sms-global
+- name: test_telstra
+  property_count: 3
+  slug: mist-ai-test-telstra
+- name: test_twilio
+  property_count: 4
+  slug: mist-ai-test-twilio
+- name: ticket_comment_import_file
+  property_count: 2
+  slug: mist-ai-ticket-comment-import-file
+- name: ticket_comment
+  property_count: 5
+  slug: mist-ai-ticket-comment
+- name: ticket
+  property_count: 10
+  slug: mist-ai-ticket
+- name: ticket_upload_attachments_file
+  property_count: 1
+  slug: mist-ai-ticket-upload-attachments-file
+- name: two_factor_code
+  property_count: 1
+  slug: mist-ai-two-factor-code
+- name: two_factor_string
+  property_count: 1
+  slug: mist-ai-two-factor-string
+- name: ui_settings
+  property_count: 16
+  slug: mist-ai-ui-settings
+- name: upgrade_bios_multi
+  property_count: 4
+  slug: mist-ai-upgrade-bios-multi
+- name: upgrade_bios
+  property_count: 2
+  slug: mist-ai-upgrade-bios
+- name: upgrade_fpga_multi
+  property_count: 4
+  slug: mist-ai-upgrade-fpga-multi
+- name: upgrade_org_devices
+  property_count: 24
+  slug: mist-ai-upgrade-org-devices
+- name: upgrade_site_devices
+  property_count: 21
+  slug: mist-ai-upgrade-site-devices
+- name: use_auto_ap_values
+  property_count: 3
+  slug: mist-ai-use-auto-ap-values
+- name: user_apitoken
+  property_count: 5
+  slug: mist-ai-user-apitoken
+- name: user_mac
+  property_count: 7
+  slug: mist-ai-user-mac
+- name: usermacs_id
+  property_count: 1
+  slug: mist-ai-usermacs-id
+- name: username_password
+  property_count: 2
+  slug: mist-ai-username-password
+- name: utils_add_gbp_tag
+  property_count: 0
+  slug: mist-ai-utils-add-gbp-tag
+- name: utils_clear_arp
+  property_count: 5
+  slug: mist-ai-utils-clear-arp
+- name: utils_clear_bgp
+  property_count: 4
+  slug: mist-ai-utils-clear-bgp
+- name: utils_clear_session
+  property_count: 3
+  slug: mist-ai-utils-clear-session
+- name: utils_ping
+  property_count: 7
+  slug: mist-ai-utils-ping
+- name: utils_release_dhcp_leases
+  property_count: 4
+  slug: mist-ai-utils-release-dhcp-leases
+- name: utils_remove_gbp_tag
+  property_count: 0
+  slug: mist-ai-utils-remove-gbp-tag
+- name: utils_reset_radio_config
+  property_count: 2
+  slug: mist-ai-utils-reset-radio-config
+- name: utils_rrm_optimize
+  property_count: 3
+  slug: mist-ai-utils-rrm-optimize
+- name: utils_send_ble_beacon
+  property_count: 5
+  slug: mist-ai-utils-send-ble-beacon
+- name: utils_service_ping
+  property_count: 6
+  slug: mist-ai-utils-service-ping
+- name: utils_show_arp
+  property_count: 6
+  slug: mist-ai-utils-show-arp
+- name: utils_show_dot1x
+  property_count: 3
+  slug: mist-ai-utils-show-dot1x
+- name: utils_show_evpn_database
+  property_count: 4
+  slug: mist-ai-utils-show-evpn-database
+- name: utils_show_forwarding_table
+  property_count: 8
+  slug: mist-ai-utils-show-forwarding-table
+- name: utils_show_ospf_neighbors
+  property_count: 4
+  slug: mist-ai-utils-show-ospf-neighbors
+- name: utils_show_route
+  property_count: 8
+  slug: mist-ai-utils-show-route
+- name: utils_traceroute
+  property_count: 8
+  slug: mist-ai-utils-traceroute
+- name: utils_tunterm_bounce_port
+  property_count: 2
+  slug: mist-ai-utils-tunterm-bounce-port
+- name: utils_zeroize_fips
+  property_count: 1
+  slug: mist-ai-utils-zeroize-fips
+- name: utils_zigbee_join
+  property_count: 1
+  slug: mist-ai-utils-zigbee-join
+- name: utils_zigbee_kick
+  property_count: 1
+  slug: mist-ai-utils-zigbee-kick
+- name: vbeacon
+  property_count: 18
+  slug: mist-ai-vbeacon
+- name: vc_port
+  property_count: 1
+  slug: mist-ai-vc-port
+- name: virtual_chassis_config
+  property_count: 3
+  slug: mist-ai-virtual-chassis-config
+- name: virtual_chassis_port
+  property_count: 2
+  slug: mist-ai-virtual-chassis-port
+- name: virtual_chassis_update
+  property_count: 5
+  slug: mist-ai-virtual-chassis-update
+- name: vpn
+  property_count: 8
+  slug: mist-ai-vpn
+- name: wayfinding_import_json
+  property_count: 0
+  slug: mist-ai-wayfinding-import-json
+- name: webhook
+  property_count: 24
+  slug: mist-ai-webhook
+- name: wlan_portal_template
+  property_count: 1
+  slug: mist-ai-wlan-portal-template
+- name: wlan
+  property_count: 105
+  slug: mist-ai-wlan
+- name: wxlan_rule
+  property_count: 16
+  slug: mist-ai-wxlan-rule
+- name: wxlan_tag
+  property_count: 18
+  slug: mist-ai-wxlan-tag
+- name: wxlan_tunnel
+  property_count: 21
+  slug: mist-ai-wxlan-tunnel
+- name: zone
+  property_count: 9
+  slug: mist-ai-zone
+jsonld:
+- class_count: 120
+  name: Mist Ai Context
+  property_count: 355
+  slug: mist-ai-context
 layout: provider
 modified: '2026-05-25'
 name: Juniper Mist AI
 nav: Providers
 network: true
-overview: 'Juniper Mist AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 212 APIs, including Admins API, Admins Login API, Admins Login - OAuth2 API, and 209 more. Tagged areas include Artificial Intelligence, AIOps, Networking, Wi-Fi, and Wireless LAN.
+overview: 'Juniper Mist AI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 224 APIs, including Admins API, Admins Login API, Admins Login - OAuth2 API, and 221 more. Tagged areas include Artificial Intelligence, AIOps, Networking, Wi-Fi, and Wireless LAN.
 
 
-  The Juniper Mist AI catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Juniper Mist AI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Juniper Mist AI''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, training material, tooling, and 35 more developer resources.'
-random_paper: 16
+  Juniper Mist AI''s developer surface includes changelog, API reference, authentication, developer portal, documentation, getting-started guide, support, and 45 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
-  effective_rule_count: 107
+  effective_rule_count: 111
   extends:
   - spectral:oas
   name: Juniper Mist AI API Rules
-  rule_count: 66
+  rule_count: 70
   severity_counts:
-    error: 51
+    error: 53
     hint: 0
     info: 1
-    warn: 14
+    warn: 16
   slug: mist-ai-rules
+scopes:
+- name: Juniper Mist AI Scopes
+  scope_count: 0
+  slug: mist-ai-scopes
+  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 47.7
+  composite: 51.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: 1.69
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 26.4
       weight: 0.15
+    - against: base
+      contribution: -5.19
+      facet: open_source
+      score: 0.0
+      weight: 0.1
     - against: peer mean
       contribution: 2.62
       facet: upsert
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 45.41
+    base: 51.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.68
+    uncapped: 51.01
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 36.5
+    artifact_dirs: 34
+    catalog_earned: 57.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 78.5
+    catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.3
   facets:
     access_clarity: 17.0
-    contract_governance: 13.6
-    contract_quality: 68.0
-    developer_ergonomics: 66.7
+    contract_governance: 22.0
+    contract_quality: 80.4
+    developer_ergonomics: 73.8
     discoverability: 57.1
-    operational_transparency: 33.3
+    operational_transparency: 40.5
+  open_source:
+    applies: true
+    score: 0.0
   previous_composite: 47.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 210
+      total: 222
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 26.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -2037,6 +2784,16 @@ security:
   name: Juniper Mist AI Domain Security
   slug: mist-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: mist-ai-create-and-send-sdkinvite
+  slug: mist-ai-create-and-send-sdkinvite
+- name: mist-ai-setup-and-sync-cradlepoint-connection
+  slug: mist-ai-setup-and-sync-cradlepoint-connection
+- name: mist-ai-setup-skyatp-integration
+  slug: mist-ai-setup-skyatp-integration
+- name: mist-ai-update-self-email
+  slug: mist-ai-update-self-email
 slug: mist-ai
 tags:
 - Artificial Intelligence

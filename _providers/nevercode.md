@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-28'
+  score: 30.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 3
@@ -59,67 +61,306 @@ apis:
   baseurl_source: spec
   description: REST API endpoints for app previews.
   name: Nevercode App Previews API
+  phrasing_intents:
+  - id: ApiV3BuildsBuildIdPreviewStartPreview
+    intent: Start an app preview
+    question: How do I get a live preview of an app build?
+  - id: ApiV3TeamsTeamIdPreviewsListTeamPreviews
+    intent: List app previews for a team
+    question: Which app previews exist for my team?
+  - id: ApiV3PreviewsPreviewIdGetPreviewInformation
+    intent: Get app preview information
+    question: What's the status of an app preview?
+  - id: ApiV3PreviewsPreviewIdStopPreview
+    intent: Stop an app preview
+    question: How do I stop a live app preview?
+  - id: ApiV3PreviewsPreviewIdShareSharePreview
+    intent: Share an app preview
+    question: How do I share an app preview with a public link?
+  - id: ApiV3SharedPreviewsSharedPreviewIdGetSharedPreview
+    intent: Get a public app preview
+    question: Can I open a shared app preview without logging in?
+  phrasing_ops: 6
   slug: nevercode-app-previews-api
 - baseURL: https://codemagic.io/
   baseurl_source: spec
   description: REST API endpoints for applications.
   name: Nevercode Applications API
+  phrasing_intents:
+  - id: ApiV3UserAppsGetApps
+    intent: List my apps
+    question: Which apps do I have in Codemagic?
+  - id: ApiV3TeamsTeamIdAppsListTeamApps
+    intent: List a team's apps
+    question: What apps belong to a team?
+  phrasing_ops: 2
   slug: nevercode-applications-api
 - baseURL: https://codemagic.io/
   baseurl_source: spec
   description: REST API endpoints for billing.
   name: Nevercode Billing API
+  phrasing_intents:
+  - id: ApiV3TeamsTeamIdSubscriptionsSubscriptionIdPromotionCodeApplySubscriptionPromotionCode
+    intent: Apply a promotion code to a subscription
+    question: How do I redeem a promotion code on a team subscription?
+  - id: ApiV3TeamsTeamIdSubscriptionsSubscriptionIdGetSubscription
+    intent: Get a team subscription's details
+    question: What plan and status does a team subscription have?
+  - id: ApiV3TeamsTeamIdSubscriptionsSubscriptionIdCancelSubscription
+    intent: Cancel a team subscription
+    question: How do I cancel a team subscription?
+  - id: ApiV3TeamsTeamIdSubscriptionsListTeamSubscriptions
+    intent: List a team's subscriptions
+    question: Which subscriptions does a team have?
+  - id: ApiV3TeamsTeamIdSubscriptionsCreateTeamSubscription
+    intent: Create a team subscription
+    question: How do I subscribe a team to a plan?
+  - id: ApiV3TeamsTeamIdSubscriptionsSubscriptionIdInvoicePreviewGetSubscriptionInvoicePreview
+    intent: Preview a subscription's next invoice
+    question: What will my next subscription invoice look like?
+  - id: ApiV3TeamsTeamIdSubscriptionsSubscriptionIdInvoicesListSubscriptionInvoices
+    intent: List a subscription's invoices
+    question: Which invoices have been issued for a subscription?
+  - id: ApiV3TeamsTeamIdSubscriptionsSubscriptionIdDefaultPaymentMethodSetSubscriptionDefaultPaymentMethod
+    intent: Set a subscription's default payment method
+    question: How do I make a card the default payment method for a subscription?
+  phrasing_ops: 11
   slug: nevercode-billing-api
 - baseURL: https://codemagic.io/
   baseurl_source: spec
   description: REST API endpoints for build dashboards.
   name: Nevercode Build Dashboards API
+  phrasing_intents:
+  - id: ApiV3DashboardsUuidGetDashboard
+    intent: Get a build dashboard
+    question: What does a particular build dashboard show?
+  - id: ApiV3DashboardsUuidBuildsGetBuilds
+    intent: List builds on a dashboard
+    question: Which builds appear on a dashboard?
+  phrasing_ops: 2
   slug: nevercode-build-dashboards-api
 - baseURL: https://codemagic.io/
   baseurl_source: spec
   description: REST API endpoints for builds.
   name: Nevercode Builds API
+  phrasing_intents:
+  - id: ApiV3BuildsBuildIdGetBuild
+    intent: Get a build's info
+    question: What are the details of a specific build?
+  - id: ApiV3BuildsBuildIdRemoteAccessGetBuildRemoteAccess
+    intent: Get a build's remote access info
+    question: How do I get remote access details for a build?
+  - id: ApiV3BuildsBuildIdActionsGetBuildActions
+    intent: List the actions of a build
+    question: What actions ran during a build?
+  - id: ApiV3TeamsTeamIdBuildsListTeamBuilds
+    intent: List a team's builds
+    question: Which builds has my team run?
+  phrasing_ops: 4
   slug: nevercode-builds-api
 - baseURL: https://codemagic.io/
   baseurl_source: spec
   conformant_ops: 2
   description: REST API endpoints for meta data.
   name: Nevercode Meta API
+  phrasing_intents:
+  - id: ApiV3MetaGetMeta
+    intent: Get Codemagic meta information
+    question: Which public IP addresses does Codemagic use?
+  - id: ApiV3MetaShorebirdGetShorebirdMeta
+    intent: Get Shorebird integration information
+    question: What does the Shorebird integration return?
+  phrasing_ops: 2
   slug: nevercode-meta-api
 - baseURL: https://codemagic.io/
   baseurl_source: spec
   description: REST API endpoints for over-the-air updates.
   name: Nevercode Over-the-air Updates API
+  phrasing_intents:
+  - id: ApiV3OverTheAirUpdatesGetAccountInfo
+    intent: Get my OTA account info (v3)
+    question: What account info is available for the authenticated user on the over-the-air updates v3 API?
+  - id: ApiV3OtaGetAccountInfo
+    intent: Get my OTA account info (legacy)
+    question: What account details does the legacy OTA endpoint return?
+  - id: ApiV3OverTheAirUpdatesDeploymentsDeploymentIdReleasesListDeploymentReleases
+    intent: List releases for an OTA deployment (v3)
+    question: What releases have been pushed to an over-the-air deployment?
+  - id: ApiV3OtaDeploymentsDeploymentIdReleasesListDeploymentReleases
+    intent: List releases for an OTA deployment (legacy)
+    question: What releases exist for an OTA deployment on the legacy path?
+  - id: ApiV3OverTheAirUpdatesProjectsProjectIdDeploymentKeysListDeploymentKeys
+    intent: List deployment keys for a project (v3)
+    question: Which deployment keys exist for a project on the v3 API?
+  - id: ApiV3OtaProjectsProjectIdDeploymentKeysListDeploymentKeys
+    intent: List OTA deployment keys
+    question: Which keys are set up for over-the-air updates on my project?
+  - id: ApiV3OtaDeploymentsDeploymentIdUsageMetricGetDeploymentUsage
+    intent: Get OTA usage stats for a deployment channel
+    question: How many over-the-air updates were delivered to a deployment channel?
+  - id: ApiV3OverTheAirUpdatesDeploymentsDeploymentIdUsageMetricGetDeploymentUsage
+    intent: Get OTA usage stats for a deployment (v3)
+    question: How many over-the-air updates were delivered to a deployment on the v3 API?
+  phrasing_ops: 15
   slug: nevercode-over-the-air-updates-api
 - baseURL: https://codemagic.io/
   baseurl_source: spec
   description: REST API endpoints for environment variables.
   name: Nevercode Secrets and Environment Vars API
+  phrasing_intents:
+  - id: ApiV3AppsAppIdVariableGroupsGetVariableGroups
+    intent: List an app's variable groups
+    question: Which variable groups are defined for my app?
+  - id: ApiV3AppsAppIdVariableGroupsCreateVariableGroup
+    intent: Create a variable group for an app
+    question: How do I group environment variables together for an app?
+  - id: ApiV3VariableGroupsVariableGroupIdVariablesGetVariables
+    intent: List variables in a variable group
+    question: What variables are stored in a given variable group?
+  - id: ApiV3VariableGroupsVariableGroupIdVariablesBulkImport
+    intent: Bulk import variables into a group
+    question: How do I load many variables into a variable group at once?
+  - id: ApiV3VariableGroupsVariableGroupIdGetGroup
+    intent: Get a variable group's settings
+    question: What are the settings of a particular variable group?
+  - id: ApiV3VariableGroupsVariableGroupIdDeleteGroup
+    intent: Delete a variable group and its variables
+    question: How do I remove a variable group and all its variables?
+  - id: ApiV3VariableGroupsVariableGroupIdUpdateGroup
+    intent: Rename or change a variable group's settings
+    question: Can I rename a variable group?
+  - id: ApiV3VariableGroupsVariableGroupIdVariablesVariableIdGetVariable
+    intent: Get one variable from a group
+    question: What is the value of a single variable in a variable group?
+  phrasing_ops: 12
   slug: nevercode-secrets-and-environment-vars-api
 - baseURL: https://codemagic.io/
   baseurl_source: spec
   description: REST API endpoints for team invitations.
   name: Nevercode Team Invitations API
+  phrasing_intents:
+  - id: ApiV3InvitationsCodeAcceptAcceptTeamInvitation
+    intent: Accept a team invitation
+    question: How do I accept a team invitation I was sent?
+  - id: ApiV3TeamsTeamIdInvitationsListPendingTeamInvitations
+    intent: List pending team invitations
+    question: Which team invitations are still open for me to accept?
+  - id: ApiV3TeamsTeamIdInvitationsCreateTeamInvitation
+    intent: Invite a user to a team
+    question: How do I invite a teammate to my Codemagic team?
+  - id: ApiV3InvitationsPublicCodeGetInvitationByCode
+    intent: Look up a team invitation by code
+    question: Can I check whether a team invitation code is still valid?
+  - id: ApiV3TeamsTeamIdInvitationsInvitationIdRevokeTeamInvitation
+    intent: Revoke a team invitation
+    question: How do I withdraw a team invitation I sent?
+  phrasing_ops: 5
   slug: nevercode-team-invitations-api
 - baseURL: https://codemagic.io/
   baseurl_source: spec
   description: REST API endpoints for team members.
   name: Nevercode Team Members API
+  phrasing_intents:
+  - id: ApiV3UserMembershipsTeamIdLeaveTeam
+    intent: Leave a team
+    question: How do I leave a team I'm a member of?
+  - id: ApiV3TeamsTeamIdMembersListTeamMembers
+    intent: List a team's members
+    question: Who are the members of a team?
+  - id: ApiV3TeamsTeamIdMembershipsUserIdUpdateTeamMembership
+    intent: Change a member's role
+    question: How do I change a team member's role?
+  - id: ApiV3TeamsTeamIdMembershipsUserIdDeleteTeamMembership
+    intent: Remove a member from a team
+    question: How do I remove a member from a team?
+  phrasing_ops: 4
   slug: nevercode-team-members-api
 - baseURL: https://codemagic.io/
   baseurl_source: spec
   description: REST API endpoints for teams.
   name: Nevercode Teams API
+  phrasing_intents:
+  - id: ApiV3SubscriptionsTeamIdFeaturesUpdateFeatures
+    intent: Update a team's subscription features
+    question: How do I turn on a new feature for my team's subscription?
+  - id: ApiV3UserTeamsGetTeams
+    intent: List teams a user belongs to
+    question: Which teams is the signed-in user a member of?
+  - id: ApiV3TeamsTeamIdGetTeam
+    intent: Get a team's information
+    question: What details are stored for a team?
+  - id: ApiV3TeamsTeamIdAuditLogDownloadAuditLog
+    intent: Download a team's audit log as CSV
+    question: Where can I download the full audit log for a team?
+  - id: ApiV3TeamsTeamIdAuditLogConnectorGetAuditLogConnector
+    intent: Get a team's audit log connector settings
+    question: Which AWS bucket is a team's audit log connector writing to?
+  - id: ApiV3TeamsTeamIdAuditLogConnectorUpdateAuditLogConnector
+    intent: Set a team's audit log connector
+    question: How do I send a team's audit log events to an AWS bucket?
+  - id: ApiV3TeamsTeamIdAuditLogConnectorDeleteAuditLogConnector
+    intent: Remove a team's audit log connector
+    question: How do I stop a team from sending audit log events to a bucket?
+  phrasing_ops: 7
   slug: nevercode-teams-api
 - baseURL: https://codemagic.io/
   baseurl_source: spec
   description: REST API endpoints for tester groups.
   name: Nevercode Tester Groups API
+  phrasing_intents:
+  - id: ApiV3AppsAppIdTesterGroupsGetTesterGroups
+    intent: List tester groups for an app
+    question: Which tester groups exist for my app?
+  - id: ApiV3AppsAppIdTesterGroupsCreateTesterGroup
+    intent: Create a tester group for an app
+    question: How do I create a tester group for my app?
+  - id: ApiV3TesterGroupsTesterGroupIdContactsListContacts
+    intent: List contacts in a tester group
+    question: Who are the contacts in a tester group?
+  - id: ApiV3TesterGroupsTesterGroupIdContactsBulkImport
+    intent: Bulk import contacts into a tester group
+    question: How do I add many testers to a tester group at once?
+  - id: ApiV3TesterGroupsTesterGroupIdContactsContactIdDeleteContact
+    intent: Remove a contact from a tester group
+    question: How do I remove one tester from a tester group?
+  - id: ApiV3TesterGroupsTesterGroupIdGetGroup
+    intent: Get a tester group
+    question: What are the details of one tester group?
+  - id: ApiV3TesterGroupsTesterGroupIdDeleteGroup
+    intent: Delete a tester group
+    question: How do I delete a tester group?
+  - id: ApiV3TesterGroupsTesterGroupIdUpdateTesterGroup
+    intent: Rename a tester group
+    question: How do I rename an existing tester group?
+  phrasing_ops: 8
   slug: nevercode-tester-groups-api
 - baseURL: https://codemagic.io/
   baseurl_source: spec
   description: REST API endpoints for users.
   name: Nevercode Users API
+  phrasing_intents:
+  - id: ApiV3UserGetUser
+    intent: Get my own user profile
+    question: What user info is returned for the API token I'm using?
+  - id: ApiV3UserPreferencesGetPreferences
+    intent: Get my user preferences
+    question: What preferences are saved for my user account?
+  - id: ApiV3UserApiKeyGetApiKey
+    intent: Get my API key
+    question: Where can I see the API key I already have?
+  - id: ApiV3UserApiKeyRevokeApiKey
+    intent: Revoke my API key
+    question: How do I revoke the API key I no longer use?
+  - id: ApiV3UserTrackTrack
+    intent: Track a user event
+    question: Can I send a custom event from my own app?
+  - id: ApiV3UserNotificationsGetNotifications
+    intent: List my notifications
+    question: What notifications have I received?
+  - id: ApiV3UserTeamsTeamIdPermissionsGetTeamPermissions
+    intent: Check my permissions in a team
+    question: What can I do in a team I belong to?
+  phrasing_ops: 7
   slug: nevercode-users-api
 artifact_total: 35
 collections:
@@ -359,7 +600,7 @@ plans:
 - name: Nevercode Price Estimates
   plan_count: 0
   slug: nevercode-price-estimates
-random_paper: 19
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -375,7 +616,7 @@ rules:
   slug: nevercode-rules
 score:
   band: strong
-  composite: 58.3
+  composite: 58.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -390,9 +631,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.83
+    base: 56.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.27
+    uncapped: 58.43
   coverage:
     artifact_dirs: 38
     catalog_earned: 51.5
@@ -400,12 +641,12 @@ score:
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
     contract_quality: 55.1
-    developer_ergonomics: 66.1
+    developer_ergonomics: 66.9
     discoverability: 64.3
     operational_transparency: 26.2
   previous_composite: 58.3
@@ -431,8 +672,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

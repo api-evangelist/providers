@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-28'
+  score: 28.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 14
@@ -57,26 +59,111 @@ apis:
   baseurl_source: declared
   description: The Payment Cryptography Control Plane API from Amazon Payment Cryptography — 20 operation(s) for payment cryptography control plane.
   name: Amazon Payment Cryptography Payment Cryptography Control Plane API
+  phrasing_intents:
+  - id: ExportKey
+    intent: Export a key from Payment Cryptography
+    question: How do I export a key from Payment Cryptography so a partner can use it?
+  - id: ImportKey
+    intent: Import a key into Payment Cryptography
+    question: How do I import a symmetric key into Payment Cryptography?
+  - id: RestoreKey
+    intent: Restore a key scheduled for deletion
+    question: How do I undo a scheduled key deletion?
+  - id: CreateKey
+    intent: Create a Payment Cryptography key
+    question: How do I create a new key for encryption and decryption?
+  - id: GetKey
+    intent: Get a key's metadata
+    question: What are the attributes and state of a key?
+  - id: DeleteKey
+    intent: Delete a key
+    question: How do I permanently delete a key?
+  - id: ListKeys
+    intent: List keys in the account
+    question: Which keys exist in my account?
+  - id: GetParametersForExport
+    intent: Get parameters to export a key
+    question: What do I need before exporting a key?
+  phrasing_ops: 20
   slug: amazon-payment-cryptography-payment-cryptography-control-plane-api
 - baseURL: https://controlplane.payment-cryptography.amazonaws.com
   baseurl_source: declared
   description: The Payment Cryptography Default Key Replication Region API from Amazon Payment Cryptography — 3 operation(s) for payment cryptography default key replication region.
   name: Amazon Payment Cryptography Payment Cryptography Default Key Replication Region API
+  phrasing_intents:
+  - id: DisableDefaultKeyReplicationRegions
+    intent: Stop automatic key replication to regions
+    question: How do I stop new keys from being replicated to certain regions automatically?
+  - id: EnableDefaultKeyReplicationRegions
+    intent: Enable automatic key replication to regions
+    question: How do I make new keys replicate automatically to other regions?
+  - id: GetDefaultKeyReplicationRegions
+    intent: List default Multi-Region key replication regions
+    question: In which regions are new Multi-Region keys replicated automatically?
+  phrasing_ops: 3
   slug: amazon-payment-cryptography-default-key-replication-region-api
 - baseURL: https://dataplane.payment-cryptography.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Payment Cryptography Operations API from Amazon Payment Cryptography — 6 operation(s) for payment cryptography operations.
   name: Amazon Payment Cryptography Payment Cryptography Operations API
+  phrasing_intents:
+  - id: AssociateMpaTeam
+    intent: Require multi-party approval for a protected operation
+    question: How do I require two people to approve a protected operation before it runs?
+  - id: DisassociateMpaTeam
+    intent: Remove an MPA team from a protected operation
+    question: How do I stop a Multi-Party Approval team from protecting a protected operation?
+  - id: GetCertificateSigningRequest
+    intent: Create a certificate signing request
+    question: How do I generate a CSR for a key pair to get a certificate?
+  - id: GetMpaTeamAssociation
+    intent: Check which MPA team protects an operation
+    question: Which Multi-Party Approval team is protecting a protected operation?
+  - id: AddKeyReplicationRegions
+    intent: Add replication regions to a key
+    question: How do I make a key available in more regions?
+  - id: RemoveKeyReplicationRegions
+    intent: Remove replication regions from a key
+    question: How do I stop a key from being used in certain regions?
+  - id: DecryptData
+    intent: Decrypt encrypted data
+    question: How do I get the original plaintext data back from ciphertext?
+  - id: EncryptData
+    intent: Encrypt plaintext data
+    question: How do I protect sensitive data as ciphertext?
+  phrasing_ops: 18
   slug: amazon-payment-cryptography-operations-api
 - baseURL: https://controlplane.payment-cryptography.amazonaws.com
   baseurl_source: declared
   description: The Payment Cryptography Resource Policy API from Amazon Payment Cryptography — 3 operation(s) for payment cryptography resource policy.
   name: Amazon Payment Cryptography Payment Cryptography Resource Policy API
+  phrasing_intents:
+  - id: DeleteResourcePolicy
+    intent: Remove a key's resource-based policy
+    question: How do I revoke the resource-based policy attached to a Payment Cryptography key?
+  - id: GetResourcePolicy
+    intent: Get a key's resource-based policy
+    question: What resource-based policy is attached to a Payment Cryptography key?
+  - id: PutResourcePolicy
+    intent: Attach or replace a key's resource-based policy
+    question: How do I grant cross-account access to a Payment Cryptography key with a resource-based policy?
+  phrasing_ops: 3
   slug: amazon-payment-cryptography-resource-policy-api
 - baseURL: https://dataplane.payment-cryptography.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Payment Cryptography Pindata API from Amazon Payment Cryptography — 3 operation(s) for payment cryptography pindata.
   name: Amazon Payment Cryptography Payment Cryptography Pindata API
+  phrasing_intents:
+  - id: GeneratePinData
+    intent: Generate a PIN and PVV for a card
+    question: How do I generate a new card PIN and PVV for issuance?
+  - id: TranslatePinData
+    intent: Translate an encrypted PIN block between keys
+    question: How do I change an encrypted PIN block from one encryption key to another?
+  - id: VerifyPinData
+    intent: Verify a cardholder's PIN
+    question: How do I check whether a cardholder's entered PIN is correct?
+  phrasing_ops: 3
   slug: amazon-payment-cryptography-pindata-api
 artifact_total: 376
 collections:
@@ -1438,7 +1525,7 @@ plans:
 - name: Amazon Payment Cryptography Plans Pricing
   plan_count: 3
   slug: amazon-payment-cryptography-plans-pricing
-random_paper: 18
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: Amazon Payment Cryptography Rate Limits
@@ -1496,11 +1583,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 72.31
+    base: 72.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.49
+    uncapped: 73.47
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 96.0
     catalog_earned_first_party: 24.0
     catalog_gap: 19.0
@@ -1510,8 +1597,8 @@ score:
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 80.4
-    developer_ergonomics: 64.9
+    contract_quality: 81.5
+    developer_ergonomics: 63.4
     discoverability: 91.1
     operational_transparency: 71.4
   previous_composite: 73.5
@@ -1521,8 +1608,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 83.3
-      total: 6
+      marker_coverage: 100.0
+      total: 5
     mcp: derived
     skills: derived
   regulatory:
@@ -1531,8 +1618,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 32.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

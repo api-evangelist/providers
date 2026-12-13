@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.2
-  scored_at: '2026-11-28'
+  score: 56.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 522
   human_in_the_loop: 13
@@ -446,12 +448,22 @@ apis:
   description: WhatsApp Business API management including business profile, phone number settings, and platform-specific features.
   name: SendSeven GmbH Whats App API
   slug: sendseven-com-whats-app-api
-artifact_total: 98
+artifact_total: 274
 asyncapis:
 - description: ''
   name: Sendseven Com Webhooks
   slug: sendseven-com-webhooks
 common:
+- group: build
+  href: https://artifacts.apis.io/sendseven-com/integrations/sendseven-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/sendseven-com-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/sendseven-com/capabilities/sendseven-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/sendseven-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/sendseven-com/agentic-access/sendseven-com-agentic-access.yml
   title: ''
@@ -610,24 +622,552 @@ created: '2026-11-24'
 description: SendSeven GmbH provides a unified messaging platform enabling businesses to send and receive messages across channels such as WhatsApp, Telegram, SMS, Email, and more. Based in Augsburg, Germany, the company emphasizes developer‑first APIs, GDPR‑compliant data handling, AI‑powered agents, and transparent pricing. It serves a global customer base with features like unified inbox, AI assistants, team chat, and extensive integration options.
 image: https://sendseven.com/og-images/og-home-v5-en.png
 json_schemas:
+- name: AgentBuilderGenerateRequest
+  property_count: 13
+  slug: sendseven-com-agent-builder-generate-request
+- name: AgentCreate
+  property_count: 31
+  slug: sendseven-com-agent-create
+- name: AgentResponse
+  property_count: 42
+  slug: sendseven-com-agent-response
+- name: AgentSuggestionResponse
+  property_count: 9
+  slug: sendseven-com-agent-suggestion-response
+- name: AgentTestResponse
+  property_count: 22
+  slug: sendseven-com-agent-test-response
+- name: AgentTurnResponse
+  property_count: 32
+  slug: sendseven-com-agent-turn-response
+- name: AgentUpdate
+  property_count: 28
+  slug: sendseven-com-agent-update
+- name: AIAnswerEventListResponse
+  property_count: 2
+  slug: sendseven-com-aianswer-event-list-response
+- name: AIAnswerEventResponse
+  property_count: 22
+  slug: sendseven-com-aianswer-event-response
+- name: AIAnswerRateRequest
+  property_count: 5
+  slug: sendseven-com-aianswer-rate-request
+- name: AIAnswerRateResponse
+  property_count: 6
+  slug: sendseven-com-aianswer-rate-response
+- name: AlertDestinationCreate
+  property_count: 4
+  slug: sendseven-com-alert-destination-create
+- name: AlertDestinationResponse
+  property_count: 15
+  slug: sendseven-com-alert-destination-response
+- name: AlertSettingsBody
+  property_count: 5
+  slug: sendseven-com-alert-settings-body
+- name: AlertSettingsLayeredResponse
+  property_count: 8
+  slug: sendseven-com-alert-settings-layered-response
+- name: AlertSettingsResponse
+  property_count: 9
+  slug: sendseven-com-alert-settings-response
+- name: ApiTokenCreate
+  property_count: 5
+  slug: sendseven-com-api-token-create
+- name: ApiTokenCreated
+  property_count: 9
+  slug: sendseven-com-api-token-created
+- name: ApiTokenRegenerate
+  property_count: 3
+  slug: sendseven-com-api-token-regenerate
+- name: ApiTokenResponse
+  property_count: 9
+  slug: sendseven-com-api-token-response
+- name: ApiTokenUpdate
+  property_count: 5
+  slug: sendseven-com-api-token-update
+- name: AttachmentResponse
+  property_count: 5
+  slug: sendseven-com-app-schemas-attachment-schema-attachment-response
+- name: CampaignUnsubscribesResponse
+  property_count: 5
+  slug: sendseven-com-app-schemas-campaign-schema-campaign-unsubscribes-response
+- name: EmailSettingsResponse
+  property_count: 10
+  slug: sendseven-com-app-schemas-email-settings-schema-email-settings-response
+- name: ArchivedEmailProviderResponse
+  property_count: 13
+  slug: sendseven-com-archived-email-provider-response
+- name: AttachmentAISummary
+  property_count: 11
+  slug: sendseven-com-attachment-aisummary
+- name: AttachmentFromUrlRequest
+  property_count: 2
+  slug: sendseven-com-attachment-from-url-request
+- name: AttachmentSummaryActionResponse
+  property_count: 3
+  slug: sendseven-com-attachment-summary-action-response
+- name: AttachmentUploadResponse
+  property_count: 8
+  slug: sendseven-com-attachment-upload-response
+- name: AttachmentUrlResponse
+  property_count: 2
+  slug: sendseven-com-attachment-url-response
 - name: AutomationBotCreate
   property_count: 59
   slug: sendseven-com-automation-bot-create
+- name: AvailableTokenScopesResponse
+  property_count: 3
+  slug: sendseven-com-available-token-scopes-response
+- name: Body_import_email_contacts_api_v1_email_contacts_import_post
+  property_count: 16
+  slug: sendseven-com-body-import-email-contacts-api-v1-email-contacts-import-post
+- name: BounceAnalyticsResponse
+  property_count: 8
+  slug: sendseven-com-bounce-analytics-response
+- name: BounceSuppressionListResponse
+  property_count: 4
+  slug: sendseven-com-bounce-suppression-list-response
+- name: BulkActionExecuteRequest
+  property_count: 3
+  slug: sendseven-com-bulk-action-execute-request
+- name: BulkActionExecuteResponse
+  property_count: 3
+  slug: sendseven-com-bulk-action-execute-response
+- name: BulkActionPreviewRequest
+  property_count: 2
+  slug: sendseven-com-bulk-action-preview-request
+- name: BulkActionPreviewResponse
+  property_count: 4
+  slug: sendseven-com-bulk-action-preview-response
+- name: BulkActionStatusResponse
+  property_count: 11
+  slug: sendseven-com-bulk-action-status-response
+- name: BulkActionUndoResponse
+  property_count: 4
+  slug: sendseven-com-bulk-action-undo-response
+- name: BulkSuppressRequest
+  property_count: 2
+  slug: sendseven-com-bulk-suppress-request
+- name: BulkSuppressResponse
+  property_count: 3
+  slug: sendseven-com-bulk-suppress-response
+- name: CampaignCreate
+  property_count: 25
+  slug: sendseven-com-campaign-create
+- name: CampaignPerformanceResponse
+  property_count: 22
+  slug: sendseven-com-campaign-performance-response
+- name: CampaignRecipientItem
+  property_count: 10
+  slug: sendseven-com-campaign-recipient-item
+- name: CampaignResponse
+  property_count: 47
+  slug: sendseven-com-campaign-response
+- name: CampaignUpdate
+  property_count: 24
+  slug: sendseven-com-campaign-update
+- name: CannedResponseCreate
+  property_count: 5
+  slug: sendseven-com-canned-response-create
+- name: CannedResponseListResponse
+  property_count: 2
+  slug: sendseven-com-canned-response-list-response
+- name: CannedResponseResponse
+  property_count: 10
+  slug: sendseven-com-canned-response-response
+- name: CannedResponseUpdate
+  property_count: 5
+  slug: sendseven-com-canned-response-update
+- name: ChannelConnectDelegateRequest
+  property_count: 5
+  slug: sendseven-com-channel-connect-delegate-request
+- name: ChannelConnectDelegateResponse
+  property_count: 6
+  slug: sendseven-com-channel-connect-delegate-response
+- name: ChannelConnectTokenCreate
+  property_count: 9
+  slug: sendseven-com-channel-connect-token-create
+- name: ChannelConnectTokenCreatedResponse
+  property_count: 23
+  slug: sendseven-com-channel-connect-token-created-response
+- name: ChannelConnectTokenResponse
+  property_count: 21
+  slug: sendseven-com-channel-connect-token-response
 - name: ChannelResponse
   property_count: 27
   slug: sendseven-com-channel-response
+- name: CommentAndPrivateReplyRequest
+  property_count: 6
+  slug: sendseven-com-comment-and-private-reply-request
+- name: CommentAndPrivateReplyResponse
+  property_count: 5
+  slug: sendseven-com-comment-and-private-reply-response
+- name: CompanyProfileResponse
+  property_count: 14
+  slug: sendseven-com-company-profile-response
+- name: CompanyProfileUpdate
+  property_count: 12
+  slug: sendseven-com-company-profile-update
+- name: ComplianceFooterValidationResponse
+  property_count: 4
+  slug: sendseven-com-compliance-footer-validation-response
+- name: ConfigureWebhooksResponse
+  property_count: 4
+  slug: sendseven-com-configure-webhooks-response
+- name: ContactCreate
+  property_count: 12
+  slug: sendseven-com-contact-create
+- name: ContactExportStatusResponse
+  property_count: 15
+  slug: sendseven-com-contact-export-status-response
+- name: ContactMergeSuggestionResponse
+  property_count: 14
+  slug: sendseven-com-contact-merge-suggestion-response
+- name: ContactMethodCreate
+  property_count: 8
+  slug: sendseven-com-contact-method-create
+- name: ContactPinStatus
+  property_count: 5
+  slug: sendseven-com-contact-pin-status
+- name: ContactResponse
+  property_count: 30
+  slug: sendseven-com-contact-response
+- name: ContactTokenCreate
+  property_count: 9
+  slug: sendseven-com-contact-token-create
+- name: ContactTokenResponse
+  property_count: 11
+  slug: sendseven-com-contact-token-response
+- name: ContactTokenRevokeResponse
+  property_count: 3
+  slug: sendseven-com-contact-token-revoke-response
+- name: ContactUpdate
+  property_count: 10
+  slug: sendseven-com-contact-update
+- name: ContextEndpointCreate
+  property_count: 6
+  slug: sendseven-com-context-endpoint-create
+- name: ContextEndpointResponse
+  property_count: 12
+  slug: sendseven-com-context-endpoint-response
+- name: ContextEndpointTestResponse
+  property_count: 4
+  slug: sendseven-com-context-endpoint-test-response
+- name: ContextEndpointUpdate
+  property_count: 6
+  slug: sendseven-com-context-endpoint-update
+- name: ContextEndpointWithSecretResponse
+  property_count: 13
+  slug: sendseven-com-context-endpoint-with-secret-response
 - name: ConversationResponse
   property_count: 51
   slug: sendseven-com-conversation-response
+- name: ConversationStatsResponse
+  property_count: 10
+  slug: sendseven-com-conversation-stats-response
 - name: CreateFlowRequest
   property_count: 21
   slug: sendseven-com-create-flow-request
+- name: CsvSniffResponse
+  property_count: 4
+  slug: sendseven-com-csv-sniff-response
+- name: CustomFieldDefinitionCreate
+  property_count: 15
+  slug: sendseven-com-custom-field-definition-create
+- name: CustomFieldDefinitionResponse
+  property_count: 19
+  slug: sendseven-com-custom-field-definition-response
+- name: CustomFieldDefinitionUpdate
+  property_count: 13
+  slug: sendseven-com-custom-field-definition-update
+- name: CustomFieldKeyReferencesResponse
+  property_count: 4
+  slug: sendseven-com-custom-field-key-references-response
+- name: CustomFieldTypeChangeRequest
+  property_count: 5
+  slug: sendseven-com-custom-field-type-change-request
+- name: CustomFieldTypeChangeResult
+  property_count: 22
+  slug: sendseven-com-custom-field-type-change-result
+- name: DashboardMetricsResponse
+  property_count: 18
+  slug: sendseven-com-dashboard-metrics-response
+- name: DeleteResponse
+  property_count: 3
+  slug: sendseven-com-delete-response
+- name: DoubleOptInSendRequest
+  property_count: 5
+  slug: sendseven-com-double-opt-in-send-request
+- name: DoubleOptInTemplateCopyRequest
+  property_count: 4
+  slug: sendseven-com-double-opt-in-template-copy-request
+- name: DoubleOptInTemplateCreate
+  property_count: 7
+  slug: sendseven-com-double-opt-in-template-create
+- name: DoubleOptInTemplateResponse
+  property_count: 11
+  slug: sendseven-com-double-opt-in-template-response
+- name: DoubleOptInTemplateUpdate
+  property_count: 6
+  slug: sendseven-com-double-opt-in-template-update
+- name: EmailCampaignAnalyticsResponse
+  property_count: 23
+  slug: sendseven-com-email-campaign-analytics-response
+- name: EmailCampaignCreate
+  property_count: 21
+  slug: sendseven-com-email-campaign-create
+- name: EmailCampaignResponse
+  property_count: 38
+  slug: sendseven-com-email-campaign-response
+- name: EmailCampaignUpdate
+  property_count: 19
+  slug: sendseven-com-email-campaign-update
+- name: EmailComposeRequest
+  property_count: 12
+  slug: sendseven-com-email-compose-request
+- name: EmailConnectionListResponse
+  property_count: 2
+  slug: sendseven-com-email-connection-list-response
+- name: EmailConnectionResponse
+  property_count: 27
+  slug: sendseven-com-email-connection-response
+- name: EmailContactResponse
+  property_count: 13
+  slug: sendseven-com-email-contact-response
+- name: EmailContactUpdate
+  property_count: 5
+  slug: sendseven-com-email-contact-update
+- name: EmailContentCreate
+  property_count: 20
+  slug: sendseven-com-email-content-create
+- name: EmailContentPreviewResponse
+  property_count: 5
+  slug: sendseven-com-email-content-preview-response
+- name: EmailContentRenderRequest
+  property_count: 3
+  slug: sendseven-com-email-content-render-request
+- name: EmailContentRenderResponse
+  property_count: 6
+  slug: sendseven-com-email-content-render-response
+- name: EmailContentResponse
+  property_count: 31
+  slug: sendseven-com-email-content-response
+- name: EmailContentUpdate
+  property_count: 15
+  slug: sendseven-com-email-content-update
+- name: EmailForwardRequest
+  property_count: 14
+  slug: sendseven-com-email-forward-request
+- name: EmailIntegrationCreate
+  property_count: 17
+  slug: sendseven-com-email-integration-create
+- name: EmailIntegrationResponse
+  property_count: 36
+  slug: sendseven-com-email-integration-response
+- name: EmailIntegrationUpdate
+  property_count: 16
+  slug: sendseven-com-email-integration-update
+- name: EmailLayoutPreviewResponse
+  property_count: 2
+  slug: sendseven-com-email-layout-preview-response
+- name: EmailLayoutTemplateCreate
+  property_count: 7
+  slug: sendseven-com-email-layout-template-create
+- name: EmailLayoutTemplateListResponse
+  property_count: 12
+  slug: sendseven-com-email-layout-template-list-response
+- name: EmailLayoutTemplateResponse
+  property_count: 15
+  slug: sendseven-com-email-layout-template-response
+- name: EmailLayoutTemplateUpdate
+  property_count: 7
+  slug: sendseven-com-email-layout-template-update
+- name: EmailMailboxCreate
+  property_count: 11
+  slug: sendseven-com-email-mailbox-create
+- name: EmailMailboxListResponse
+  property_count: 2
+  slug: sendseven-com-email-mailbox-list-response
+- name: EmailMailboxResponse
+  property_count: 19
+  slug: sendseven-com-email-mailbox-response
+- name: EmailMailboxUpdate
+  property_count: 10
+  slug: sendseven-com-email-mailbox-update
+- name: EmailProviderConfigCreate
+  property_count: 6
+  slug: sendseven-com-email-provider-config-create
+- name: EmailProviderConfigResponse
+  property_count: 13
+  slug: sendseven-com-email-provider-config-response
+- name: EmailReplyRequest
+  property_count: 15
+  slug: sendseven-com-email-reply-request
+- name: EmailSettingsResetResponse
+  property_count: 1
+  slug: sendseven-com-email-settings-reset-response
+- name: EmailSettingsUpdate
+  property_count: 7
+  slug: sendseven-com-email-settings-update
+- name: ImportJobStartResponse
+  property_count: 4
+  slug: sendseven-com-import-job-start-response
+- name: ImportJobStatusResponse
+  property_count: 17
+  slug: sendseven-com-import-job-status-response
+- name: InboxCreate
+  property_count: 16
+  slug: sendseven-com-inbox-create
+- name: InboxListResponse
+  property_count: 1
+  slug: sendseven-com-inbox-list-response
+- name: InboxOut
+  property_count: 20
+  slug: sendseven-com-inbox-out
+- name: InboxUpdate
+  property_count: 16
+  slug: sendseven-com-inbox-update
+- name: InboxUsersUpdate
+  property_count: 1
+  slug: sendseven-com-inbox-users-update
+- name: LinkOutboundProviderRequest
+  property_count: 1
+  slug: sendseven-com-link-outbound-provider-request
+- name: LinkOutboundProviderResponse
+  property_count: 3
+  slug: sendseven-com-link-outbound-provider-response
+- name: LinkPerformanceSummaryResponse
+  property_count: 10
+  slug: sendseven-com-link-performance-summary-response
 - name: MessageCreate
   property_count: 22
   slug: sendseven-com-message-create
+- name: PrivateReplyRequest
+  property_count: 5
+  slug: sendseven-com-private-reply-request
+- name: PrivateReplyResponse
+  property_count: 12
+  slug: sendseven-com-private-reply-response
+- name: PublicReplyResponse
+  property_count: 8
+  slug: sendseven-com-public-reply-response
+- name: RecipientCountResponse
+  property_count: 10
+  slug: sendseven-com-recipient-count-response
+- name: RefreshDomainsResponse
+  property_count: 4
+  slug: sendseven-com-refresh-domains-response
+- name: RemoveSuppressionResponse
+  property_count: 2
+  slug: sendseven-com-remove-suppression-response
+- name: ResponseTimeMetricsResponse
+  property_count: 8
+  slug: sendseven-com-response-time-metrics-response
+- name: SendPlanResponse
+  property_count: 12
+  slug: sendseven-com-send-plan-response
 - name: SendTemplateRequest
   property_count: 12
   slug: sendseven-com-send-template-request
+- name: SetCampaignProviderResponse
+  property_count: 3
+  slug: sendseven-com-set-campaign-provider-response
+- name: SignaturePreviewRequest
+  property_count: 10
+  slug: sendseven-com-signature-preview-request
+- name: SignaturePreviewResponse
+  property_count: 4
+  slug: sendseven-com-signature-preview-response
+- name: SignatureTemplateResponse
+  property_count: 8
+  slug: sendseven-com-signature-template-response
+- name: SignatureTemplateUpdate
+  property_count: 3
+  slug: sendseven-com-signature-template-update
+- name: SkillCreate
+  property_count: 8
+  slug: sendseven-com-skill-create
+- name: SkillGoalStatsResponse
+  property_count: 7
+  slug: sendseven-com-skill-goal-stats-response
+- name: SkillImportResponse
+  property_count: 4
+  slug: sendseven-com-skill-import-response
+- name: SkillResponse
+  property_count: 18
+  slug: sendseven-com-skill-response
+- name: SkillUpdate
+  property_count: 8
+  slug: sendseven-com-skill-update
+- name: SkillVersionResponse
+  property_count: 13
+  slug: sendseven-com-skill-version-response
+- name: SocialCommentResponse
+  property_count: 28
+  slug: sendseven-com-social-comment-response
+- name: SocialCommentRuleCreate
+  property_count: 14
+  slug: sendseven-com-social-comment-rule-create
+- name: SocialCommentRuleUpdate
+  property_count: 13
+  slug: sendseven-com-social-comment-rule-update
+- name: SubscriberTrendsResponse
+  property_count: 10
+  slug: sendseven-com-subscriber-trends-response
+- name: SuccessResponse
+  property_count: 2
+  slug: sendseven-com-success-response
+- name: SuggestRequest
+  property_count: 3
+  slug: sendseven-com-suggest-request
+- name: SuggestionAcceptResponse
+  property_count: 3
+  slug: sendseven-com-suggestion-accept-response
+- name: TestAlertResponse
+  property_count: 3
+  slug: sendseven-com-test-alert-response
+- name: TranslateMessageRequest
+  property_count: 2
+  slug: sendseven-com-translate-message-request
+- name: TranslateMessageResponse
+  property_count: 6
+  slug: sendseven-com-translate-message-response
+- name: TranslateOriginalResponse
+  property_count: 6
+  slug: sendseven-com-translate-original-response
+- name: TranslateTextRequest
+  property_count: 3
+  slug: sendseven-com-translate-text-request
+- name: TranslateTextResponse
+  property_count: 2
+  slug: sendseven-com-translate-text-response
+- name: UnlinkOutboundProviderResponse
+  property_count: 3
+  slug: sendseven-com-unlink-outbound-provider-response
+- name: UserSignatureResponse
+  property_count: 9
+  slug: sendseven-com-user-signature-response
+- name: UserSignatureUpdate
+  property_count: 4
+  slug: sendseven-com-user-signature-update
+- name: VerificationCreate
+  property_count: 8
+  slug: sendseven-com-verification-create
+- name: VerificationResponse
+  property_count: 13
+  slug: sendseven-com-verification-response
+- name: VerificationSettingsResponse
+  property_count: 14
+  slug: sendseven-com-verification-settings-response
+- name: VerificationSettingsUpdate
+  property_count: 7
+  slug: sendseven-com-verification-settings-update
+- name: WebhookSettingsResponse
+  property_count: 3
+  slug: sendseven-com-webhook-settings-response
+- name: WhatsAppAuthTemplateCreate
+  property_count: 2
+  slug: sendseven-com-whats-app-auth-template-create
 jsonld:
 - class_count: 120
   name: Sendseven Com Context
@@ -638,38 +1178,38 @@ modified: '2026-11-24'
 name: SendSeven GmbH
 nav: Providers
 network: true
-overview: 'SendSeven GmbH publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 78 APIs, including Agent Suggestions API, AI Agents API, AI Answers API, and 75 more. Tagged areas include Messaging, Communications, Software-as-a-Service, and Germany.
+overview: 'SendSeven GmbH publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 78 APIs, including Agent Suggestions API, AI Agents API, AI Answers API, and 75 more. Tagged areas include Messaging, Communications, Software-as-a-Service, Germany, and Marketing Automation.
 
 
   The SendSeven GmbH catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  SendSeven GmbH''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, support, and 26 more developer resources.'
+  SendSeven GmbH''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, support, and 28 more developer resources.'
 plans:
 - name: SendSeven GmbH Plans Pricing
   plan_count: 5
   slug: sendseven-com-plans-pricing
-random_paper: 9
+random_paper: 19
 rate_limits:
-- limit_count: 10
+- limit_count: 11
   name: SendSeven GmbH Rate Limits
   slug: sendseven-com-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 98
+  effective_rule_count: 101
   extends:
   - spectral:oas
   name: SendSeven GmbH API Rules
-  rule_count: 57
+  rule_count: 60
   severity_counts:
-    error: 40
+    error: 42
     hint: 0
     info: 1
-    warn: 16
+    warn: 17
   slug: sendseven-com-rules
 score:
   band: exemplar
-  composite: 67.2
+  composite: 66.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -684,29 +1224,39 @@ score:
       mean: 7.06
       score: 100.0
       weight: 0.1
-    base: 55.57
+    base: 54.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.16
+    uncapped: 66.57
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 78.2
+    artifact_dirs: 26
+    catalog_earned: 86.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 36.9
+    catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.6
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 74.6
-    developer_ergonomics: 49.4
-    discoverability: 76.8
+    contract_quality: 77.0
+    developer_ergonomics: 39.0
+    discoverability: 85.7
     operational_transparency: 50.0
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - germany
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - dach
+    - europe
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 67.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -715,7 +1265,7 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 78
-    mcp: derived
+    mcp: unknown
     skills: derived
   regulatory:
     applies: true
@@ -723,8 +1273,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 100.0
@@ -732,7 +1283,7 @@ security:
 - kind: authentication
   name: SendSeven GmbH Authentication
   slug: sendseven-com-authentication
-  summary_line: 2 schemes
+  summary_line: 3 schemes
 - kind: domain-security
   name: SendSeven GmbH Domain Security
   slug: sendseven-com-domain-security
@@ -759,5 +1310,12 @@ tags:
 - Communications
 - Software-as-a-Service
 - Germany
+- Marketing Automation
+- Customer Service
+- AI Agents
+- Multi-Channel
+- Unified Inbox
+- WhatsApp Business
+- CRM
 website: https://sendseven.com/
 ---

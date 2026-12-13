@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.9
-  scored_at: '2026-11-28'
+  score: 26.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 53
   human_in_the_loop: 0
@@ -50,7 +52,7 @@ agentic_access:
   operation_count: 278
   slug: eia-agentic-access
   summary_line: 278 operations · 53 acting
-api_count: 1
+api_count: 2
 apis:
 - description: EIA's bulk data distribution surface, served from the same api.eia.gov host as APIv2 but requiring no API key whatsoever. A single manifest at /bulk/manifest.txt returns a JSON catalog of every bulk d
   name: EIA Bulk Download Facility
@@ -102,6 +104,11 @@ apis:
   slug: eia-ng-api
 - baseURL: https://api.eia.gov/v2
   baseurl_source: declared
+  description: Access to Petroleum Data from the U.S. Energy Information Administration - crude oil and petroleum product supply, refinery inputs, capacity and operations, field production of crude oil, stocks, impo
+  name: EIA PET API
+  slug: eia-pet-api
+- baseURL: https://api.eia.gov/v2
+  baseurl_source: declared
   description: Access to Nuclear Outages Data
   name: EIA NUC STATUS API
   slug: eia-nuc-status-api
@@ -135,7 +142,7 @@ apis:
   description: Access to Total Energy Data
   name: EIA TOTAL API
   slug: eia-total-api
-artifact_total: 28
+artifact_total: 29
 collections:
 - collection_type: open
   name: EIA APIv2
@@ -401,6 +408,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/eia-data-license.yml
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.eia.gov/rss/todayinenergy.xml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.eia.gov/developer/
 coverage:
   checked: '2026-11-09'
   detail: API endpoints require an API key which is only obtainable via a registration form.
@@ -424,34 +439,34 @@ modified: '2026-07-27'
 name: EIA
 nav: Providers
 network: true
-overview: 'EIA publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including AEO API, COAL API, CRUD IMPORTS API, and 14 more. Tagged areas include Energy, United States, Energy Markets, Electricity, and Natural Gas.
+overview: 'EIA publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including AEO API, COAL API, CRUD IMPORTS API, and 15 more. Tagged areas include Energy, United States, Energy Markets, Electricity, and Natural Gas.
 
 
   The EIA catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  EIA''s developer surface includes authentication, developer portal, documentation, signup flow, developer console, tooling, API reference, and 50 more developer resources.'
-random_paper: 17
+  EIA''s developer surface includes authentication, developer portal, documentation, signup flow, developer console, tooling, API reference, and 52 more developer resources.'
+random_paper: 23
 rate_limits:
 - limit_count: 3
   name: EIA Rate Limits
   slug: eia-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 93
+  effective_rule_count: 92
   extends:
   - spectral:oas
   name: EIA API Rules
-  rule_count: 52
+  rule_count: 51
   severity_counts:
-    error: 46
+    error: 43
     hint: 0
     info: 1
-    warn: 5
+    warn: 7
   slug: eia-rules
 score:
   band: strong
-  composite: 57.8
+  composite: 57.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -466,9 +481,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.71
+    base: 56.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.83
+    uncapped: 57.44
   coverage:
     artifact_dirs: 42
     catalog_earned: 65.8
@@ -476,12 +491,12 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 59.5
-    developer_ergonomics: 73.2
+    contract_quality: 59.3
+    developer_ergonomics: 71.5
     discoverability: 75.0
     operational_transparency: 69.0
   jurisdiction:
@@ -499,7 +514,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 16
+      total: 17
     mcp: third-party
     skills: derived
   regulatory:
@@ -508,8 +523,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 25.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -552,5 +567,9 @@ tags:
 - Government
 - Open Data
 - Energy Statistics
+- Federal Government
+- Data
+- Statistics
+- Power Generation
 website: https://www.eia.gov
 ---

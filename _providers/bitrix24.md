@@ -15,15 +15,16 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: documented
     idempotency: false
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.2
-  scored_at: '2026-11-28'
+  score: 57.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1000
   human_in_the_loop: 19
@@ -50,11 +52,8 @@ agentic_access:
   operation_count: 1625
   slug: bitrix24-agentic-access
   summary_line: 1625 operations · 1000 acting · 19 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
-- description: Tenant-scoped REST API for managing CRM entities, deals, leads, tasks, calendars, telephony, disk files, users, and marketplace apps. Each request targets the customer's portal URL of the form https:/
-  name: Bitrix24 REST API
-  slug: rest-api
 - baseURL: https://{installation}.bitrix24.com/rest/
   baseurl_source: declared
   description: The BIconnector API from Bitrix24 — 19 operation(s) for biconnector.
@@ -927,43 +926,33 @@ apis:
   slug: bitrix24-widgets-api
 - baseURL: https://{installation}.bitrix24.com/rest/
   baseurl_source: declared
-  description: The General API from Bitrix24 — 1 operation(s) for general.
-  name: Bitrix24 General API
-  phrasing_intents:
-  - id: batch
-    intent: Send many requests in one call
-    question: How do I run several Bitrix24 API calls in a single request?
-  phrasing_ops: 1
-  slug: bitrix24-general-api
-- baseURL: https://{installation}.bitrix24.com/rest/
-  baseurl_source: declared
   description: The Mail API from Bitrix24 — 24 operation(s) for mail.
   name: Bitrix24 Mail API
   phrasing_intents:
-  - id: mail_mailbox_field_get
-    intent: Get a mailbox field definition
-    question: What does a given mailbox field mean?
-  - id: mail_mailbox_field_list
-    intent: List mailbox fields
-    question: Which fields can I read on a mailbox?
-  - id: mail_mailbox_get
+  - id: postMailMailboxGet
     intent: Get a mail server mailbox
     question: Can I look up the configuration of a mailbox by its ID?
-  - id: mail_mailbox_list
+  - id: postMailMailboxList
     intent: List mailboxes
     question: Which mailboxes exist in my account?
-  - id: mail_mailbox_senders
+  - id: postMailMailboxSenders
     intent: List senders across mailboxes
     question: Who are the senders across my mailboxes?
-  - id: mail_message_createcalendarevent
-    intent: Create a calendar event from an email
-    question: Can I turn an email into a calendar event?
-  - id: mail_message_createchat
-    intent: Create a chat from an email
-    question: Can I start a chat from an email?
-  - id: mail_message_createcrmactivity
-    intent: Create a CRM activity from an email
-    question: Can I create a CRM activity from an email?
+  - id: postMailMessageGet
+    intent: Get an e-mail message
+    question: Can I read one email by its ID?
+  - id: postMailMessageList
+    intent: List emails
+    question: Which emails are in a mailbox?
+  - id: postMailMessageSend
+    intent: Send an email
+    question: Can I send an email from my own address?
+  - id: postMailMessageReply
+    intent: Reply to an email
+    question: Can I reply to an email from my own address?
+  - id: postMailMessageForward
+    intent: Forward an email
+    question: Can I forward an email to a new recipient?
   phrasing_ops: 24
   slug: bitrix24-mail-api
 - baseURL: https://{installation}.bitrix24.com/rest/
@@ -971,32 +960,107 @@ apis:
   description: The Note API from Bitrix24 — 25 operation(s) for note.
   name: Bitrix24 Note API
   phrasing_intents:
-  - id: note_collection_add
-    intent: Create a knowledge base
-    question: How do I create a new knowledge base?
-  - id: note_collection_archive
-    intent: Archive a knowledge base
-    question: How do I archive a knowledge base?
-  - id: note_collection_delete
-    intent: Move a knowledge base to the shopping cart
-    question: How do I move a knowledge base to the shopping cart?
-  - id: note_collection_field_get
-    intent: Get a knowledge base field definition
-    question: What is the type of a field in a knowledge base?
-  - id: note_collection_field_list
-    intent: List knowledge base fields
-    question: Which fields exist in a knowledge base?
-  - id: note_collection_get
-    intent: Get a knowledge base
-    question: How do I read the details of one knowledge base?
-  - id: note_collection_list
+  - id: postNoteDocumentSearchList
+    intent: Find documents by text
+    question: How do I search documents by text?
+  - id: postNoteDocumentTreeList
+    intent: List a knowledge base's document tree
+    question: How do I see the folder tree of a knowledge base?
+  - id: postNoteCollectionList
     intent: List knowledge bases
     question: What knowledge bases do I have?
-  - id: note_collection_update
+  - id: postNoteCollectionGet
+    intent: Get a knowledge base
+    question: How do I read the details of one knowledge base?
+  - id: postNoteCollectionAdd
+    intent: Create a knowledge base
+    question: How do I create a new knowledge base?
+  - id: postNoteCollectionUpdate
     intent: Rename a knowledge base
     question: How do I rename a knowledge base?
+  - id: postNoteCollectionArchive
+    intent: Archive a knowledge base
+    question: How do I archive a knowledge base?
+  - id: postNoteCollectionDelete
+    intent: Move a knowledge base to the shopping cart
+    question: How do I move a knowledge base to the shopping cart?
   phrasing_ops: 25
   slug: bitrix24-note-api
+- baseURL: https://{installation}.bitrix24.com/rest/
+  baseurl_source: declared
+  description: aiassistant module methods
+  name: Bitrix24 Aiassistant API
+  slug: bitrix24-aiassistant-api
+- baseURL: https://{installation}.bitrix24.com/rest/
+  baseurl_source: declared
+  description: The Batch API from Bitrix24 — 1 operation(s) for batch.
+  name: Bitrix24 Batch API
+  slug: bitrix24-batch-api
+- baseURL: https://{installation}.bitrix24.com/rest/
+  baseurl_source: declared
+  description: bizprocdesigner module methods
+  name: Bitrix24 Bizprocdesigner API
+  slug: bitrix24-bizprocdesigner-api
+- baseURL: https://{installation}.bitrix24.com/rest/
+  baseurl_source: declared
+  description: call module methods
+  name: Bitrix24 Call API
+  slug: bitrix24-call-api
+- baseURL: https://{installation}.bitrix24.com/rest/
+  baseurl_source: declared
+  description: catalog module methods
+  name: Bitrix24 Catalog API
+  slug: bitrix24-catalog-api
+- baseURL: https://{installation}.bitrix24.com/rest/
+  baseurl_source: declared
+  description: disk module methods
+  name: Bitrix24 Disk API
+  slug: bitrix24-disk-api
+- baseURL: https://{installation}.bitrix24.com/rest/
+  baseurl_source: declared
+  description: forum module methods
+  name: Bitrix24 Forum API
+  slug: bitrix24-forum-api
+- baseURL: https://{installation}.bitrix24.com/rest/
+  baseurl_source: declared
+  description: humanresources module methods
+  name: Bitrix24 Humanresources API
+  slug: bitrix24-humanresources-api
+- baseURL: https://{installation}.bitrix24.com/rest/
+  baseurl_source: declared
+  description: iblock module methods
+  name: Bitrix24 Iblock API
+  slug: bitrix24-iblock-api
+- baseURL: https://{installation}.bitrix24.com/rest/
+  baseurl_source: declared
+  description: landing module methods
+  name: Bitrix24 Landing API
+  slug: bitrix24-landing-api
+- baseURL: https://{installation}.bitrix24.com/rest/
+  baseurl_source: declared
+  description: main module methods
+  name: Bitrix24 Main API
+  slug: bitrix24-main-api
+- baseURL: https://{installation}.bitrix24.com/rest/
+  baseurl_source: declared
+  description: rest module methods
+  name: Bitrix24 Rest API
+  slug: bitrix24-rest-api
+- baseURL: https://{installation}.bitrix24.com/rest/
+  baseurl_source: declared
+  description: socialnetwork module methods
+  name: Bitrix24 Socialnetwork API
+  slug: bitrix24-socialnetwork-api
+- baseURL: https://{installation}.bitrix24.com/rest/
+  baseurl_source: declared
+  description: timeman module methods
+  name: Bitrix24 Timeman API
+  slug: bitrix24-timeman-api
+- baseURL: https://{installation}.bitrix24.com/rest/
+  baseurl_source: declared
+  description: vibecodeconnector module methods
+  name: Bitrix24 Vibecodeconnector API
+  slug: bitrix24-vibecodeconnector-api
 - baseURL: https://{installation}.bitrix24.com/rest/
   baseurl_source: declared
   description: The Ecommerce API from Bitrix24 — 139 operation(s) for ecommerce.
@@ -1033,7 +1097,39 @@ apis:
     question: How do I rename a Scrum backlog?
   phrasing_ops: 39
   slug: bitrix24-work-groups-api
-artifact_total: 83
+- baseURL: https://{installation}.bitrix24.com/rest/
+  baseurl_source: declared
+  description: The event-log API from Bitrix24, for event-log.
+  name: Bitrix24 Event Log API
+  phrasing_intents:
+  - id: main_eventlog_field_get
+    intent: Get the description of an event log field
+    question: What does a particular event log field mean?
+  - id: main_eventlog_field_list
+    intent: List event log fields
+    question: Which fields are logged in the event log?
+  - id: main_eventlog_get
+    intent: Get one event log entry
+    question: What happened in a single event log entry?
+  - id: main_eventlog_list
+    intent: List event log entries
+    question: Which events have been logged in Bitrix24?
+  - id: main_eventlog_tail
+    intent: Get new event log entries
+    question: What new events have been logged since my last read?
+  phrasing_ops: 5
+  slug: bitrix24-event-log-api
+- baseURL: https://{installation}.bitrix24.com/rest/
+  baseurl_source: declared
+  description: The General API from Bitrix24, for general.
+  name: Bitrix24 General API
+  phrasing_intents:
+  - id: batch
+    intent: Send many requests in one call
+    question: How do I run several Bitrix24 API calls in a single request?
+  phrasing_ops: 1
+  slug: bitrix24-general-api
+artifact_total: 110
 collections:
 - collection_type: open
   name: Bitrix24 REST BIconnector API
@@ -1144,6 +1240,105 @@ collections:
   name: Bitrix24 REST API
   slug: open-bitrix24
 common:
+- group: agent
+  href: https://artifacts.apis.io/bitrix24/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  href: https://artifacts.apis.io/bitrix24/well-known/bitrix24-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bitrix24-security.txt
+- group: design
+  href: https://artifacts.apis.io/bitrix24/rules/bitrix24-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bitrix24-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bitrix24/json-ld/bitrix24-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/bitrix24-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/bitrix24/vocabulary/bitrix24-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/bitrix24-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/bitrix24/data-model/bitrix24-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/bitrix24-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/bitrix24/errors/bitrix24-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/bitrix24-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/bitrix24/conformance/bitrix24-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/bitrix24-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/bitrix24/overlays/bitrix24-biconnector-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/bitrix24-biconnector-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/bitrix24/llms/bitrix24-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/bitrix24-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/bitrix24/mcp/bitrix24-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/bitrix24-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/bitrix24/well-known/bitrix24-training-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bitrix24-training-security.txt
+- group: agent
+  href: https://artifacts.apis.io/bitrix24/well-known/bitrix24-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bitrix24-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bitrix24/hosts/bitrix24-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bitrix24-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/bitrix24/integrations/bitrix24-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/bitrix24-integration-edges.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.bitrix24.com/terms/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.bitrix24.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.bitrix24.com/security/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.bitrix24.com/privacy/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://apidocs.bitrix24.com/api-reference/index.html
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://apidocs.bitrix24.com/first-steps/index.html
 - group: other
   href: https://artifacts.apis.io/bitrix24/capabilities/bitrix24-capability-edges.yml
   title: ''
@@ -1214,9 +1409,40 @@ common:
   title: ''
   type: Blog
   url: https://www.bitrix24.com/about/blogs/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/bitrix24/templates-mcp
 created: '2026-05-11'
 description: Bitrix24 is an all-in-one collaboration and business management suite that combines CRM, tasks and projects, contact center, telephony, documents, websites, and HR tooling in a single platform delivered as SaaS or self-hosted. The Bitrix24 REST API exposes more than a thousand methods across CRM, tasks, telephony, calendar, disk, and user management, callable via inbound webhooks or OAuth 2.0 marketplace applications. API endpoints live under each tenant at https://{installation}.bitrix24.com/rest/.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bitrix24.png
+json_schemas:
+- name: bitrix.bizprocdesigner.blocktypedto
+  property_count: 12
+  slug: bitrix24-bitrix-bizprocdesigner-blocktypedto
+- name: bitrix.bizprocdesigner.templatedto
+  property_count: 10
+  slug: bitrix24-bitrix-bizprocdesigner-templatedto
+- name: bitrix.catalog.productdto
+  property_count: 48
+  slug: bitrix24-bitrix-catalog-productdto
+- name: bitrix.crm.formdto
+  property_count: 25
+  slug: bitrix24-bitrix-crm-formdto
+- name: bitrix.main.eventlogdto
+  property_count: 13
+  slug: bitrix24-bitrix-main-eventlogdto
+- name: BitrixResponse
+  property_count: 4
+  slug: bitrix24-bitrix-response
+- name: bitrix.tasks.taskdto
+  property_count: 95
+  slug: bitrix24-bitrix-tasks-taskdto
+jsonld:
+- class_count: 3
+  name: Bitrix24 Context
+  property_count: 14
+  slug: bitrix24-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp-dev.bitrix24.tech over HTTP.
@@ -1229,26 +1455,26 @@ modified: '2026-05-11'
 name: Bitrix24
 nav: Providers
 network: true
-overview: 'Bitrix24 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 39 APIs, including BIconnector API, Business Processes API, Calendar API, and 36 more. Tagged areas include CRM, Collaboration, Project Management, Task, and Telephony.
+overview: 'Bitrix24 publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 54 APIs, including BIconnector API, Business Processes API, Calendar API, and 51 more. Tagged areas include CRM, Collaboration, Project Management, Task, and Telephony.
 
 
-  The Bitrix24 catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Bitrix24 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bitrix24''s developer surface includes authentication, documentation, pricing, signup flow, training material, engineering blog, and 10 more developer resources.'
-random_paper: 6
+  Bitrix24''s developer surface includes API reference, getting-started guide, authentication, documentation, pricing, signup flow, training material, and 31 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
-  effective_rule_count: 109
+  effective_rule_count: 98
   extends:
   - spectral:oas
   name: Bitrix24 API Rules
-  rule_count: 68
+  rule_count: 57
   severity_counts:
-    error: 63
+    error: 42
     hint: 0
     info: 2
-    warn: 3
+    warn: 13
   slug: bitrix24-rules
 scopes:
 - name: Bitrix24 Scopes
@@ -1256,15 +1482,15 @@ scopes:
   slug: bitrix24-scopes
   summary_line: 51 scopes · authorizationCode
 score:
-  band: developing
-  composite: 41.6
+  band: strong
+  composite: 57.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.31
+      contribution: 3.21
       facet: regulatory
       mean: 18.8
-      score: 27.5
+      score: 40.2
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -1272,48 +1498,50 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 34.92
+    base: 48.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.63
+    uncapped: 57.09
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 41.5
+    artifact_dirs: 33
+    catalog_earned: 59.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 14.8
   facets:
-    access_clarity: 19.1
-    contract_governance: 13.6
-    contract_quality: 50.1
-    developer_ergonomics: 33.3
-    discoverability: 75.0
-    operational_transparency: 21.4
+    access_clarity: 36.2
+    contract_governance: 22.0
+    contract_quality: 59.5
+    developer_ergonomics: 52.9
+    discoverability: 85.0
+    operational_transparency: 35.7
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 41.6
+  previous_composite: 42.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 100.0
+      callable: 68.5
       derived: 0
-      marker_coverage: 0.0
-      total: 75
+      marker_coverage: 61.1
+      total: 54
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 27.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 40.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 61.1
@@ -1331,6 +1559,16 @@ security:
   name: Bitrix24 Vulnerability Disclosure
   slug: bitrix24-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 4
+skills:
+- name: bitrix24-add-item-to-cart
+  slug: bitrix24-add-item-to-cart
+- name: bitrix24-add-payment-system
+  slug: bitrix24-add-payment-system
+- name: bitrix24-bind-unbind-event
+  slug: bitrix24-bind-unbind-event
+- name: bitrix24-create-trade-catalog
+  slug: bitrix24-create-trade-catalog
 slug: bitrix24
 tags:
 - CRM

@@ -1,27 +1,32 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
   - plans
   - authentication
+  - scopes
   - rate-limits
   - security
   - sandbox
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: false
+    consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: true
@@ -29,56 +34,37 @@ agent_readiness:
     error_semantics: verified
     event_surface_described: verified
     idempotency: verified
-    markdown_negotiation: na
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 66.2
-  scored_at: '2026-11-28'
+  score: 67.8
+  scored_at: '2026-12-12'
 agentic_access:
-- acting_count: 48
-  human_in_the_loop: 6
-  name: Apier.no Agentic Access
-  operation_count: 156
+- acting_count: 32
+  human_in_the_loop: 4
+  name: Apier Agentic Access
+  operation_count: 122
   slug: apier-no-agentic-access
-  summary_line: 156 operations · 48 acting · 6 human-in-the-loop
-api_count: 1
+  summary_line: 122 operations · 32 acting · 4 human-in-the-loop
+api_count: 3
 apis:
 - baseURL: https://www.apier.no
   baseurl_source: declared
   description: 'Consumer self-serve account management — sign-up, magic-link request, key issuance. The /api/v1/account/signup endpoint is `security: []` on purpose: an unauthenticated visitor can request a magic lin'
   name: Apier.no Account API
   slug: apier-no-account-api
-- baseURL: https://www.apier.no
-  baseurl_source: declared
-  description: Withdrawn (2026-10-21). The filing-action surface (`POST /api/v1/actions/execute` in dry-run and live mode, the pending-action approve / reject / status routes) answers HTTP 410 `CAPABILITY_WITHDRAWN`
-  name: Apier.no Actions API
-  slug: apier-no-actions-api
-- baseURL: https://www.apier.no
-  baseurl_source: declared
-  description: Administrative endpoints for managing consumers and API keys. Requires ADMIN_API_KEY.
-  name: Apier.no Admin API
-  slug: apier-no-admin-api
-- baseURL: https://www.apier.no
-  baseurl_source: declared
-  description: Withdrawn (2026-10-21). The Altinn-sourced authorisation surface (acting-capacity resolution over Altinn roles and delegations) answers HTTP 410 `CAPABILITY_WITHDRAWN`; its paths and schemas stay publ
-  name: Apier.no Altinn API
-  slug: apier-no-altinn-api
-- baseURL: https://www.apier.no
-  baseurl_source: declared
-  description: Withdrawn (2026-10-21). The delegation endpoints that used to arrange Maskinporten and Altinn access on the consumer's behalf answer HTTP 410 `CAPABILITY_WITHDRAWN` on every call; the paths stay publi
-  name: Apier.no Auth Gateway API
-  slug: apier-no-auth-gateway-api
 - baseURL: https://www.apier.no
   baseurl_source: declared
   description: Brønnøysund Enhetsregisteret context surface — agent-shaped company profile reads. NLOD-licensed public data; role codes only, never personal identifiers (two-layer defense).
@@ -100,11 +86,6 @@ apis:
   description: Agent-first discovery manifest. `/v1/capabilities` is the machine-readable menu of every callable capability; `llms.txt` and `workflows.json` are the prose and recipe counterparts.
   name: Apier.no Discovery API
   slug: apier-no-discovery-api
-- baseURL: https://www.apier.no
-  baseurl_source: declared
-  description: Withdrawn (2026-10-21). The fullmakt line (agent principals, brokered Altinn systembruker delegations, their receipts and revocation) answers HTTP 410 `CAPABILITY_WITHDRAWN` on every call; the paths a
-  name: Apier.no Fullmakt API
-  slug: apier-no-fullmakt-api
 - baseURL: https://www.apier.no
   baseurl_source: declared
   conformant_ops: 1
@@ -139,12 +120,75 @@ apis:
   description: Pro-tier change-detection webhook subscriptions. Consumers register a webhook URL + filter; Apier fires HMAC-SHA256-signed deliveries when matching change-archive events appear. SSRF-resistant (privat
   name: Apier.no Subscriptions API
   slug: apier-no-subscriptions-api
-artifact_total: 35
+- baseURL: https://www.apier.no
+  baseurl_source: declared
+  description: 'Human-in-the-loop approval tokens: after a human operator confirms a medium- or high-risk action in the consumer UI, the consumer mints a single-use approval token bound to the consumer, organisation '
+  name: Apier.no Auth Gateway API
+  slug: apier-no-auth-gateway-api
+- description: 'Hosted Model Context Protocol server exposing machine-verifiable Norwegian company authority to AI agents: company status, roles and the register''s coded signing authority, each answer stamped with it'
+  name: Apier MCP Server
+  slug: apier-no-mcp-server
+- baseURL: https://www.apier.no
+  baseurl_source: declared
+  description: Withdrawn (2026-10-21). The filing-action surface (`POST /api/v1/actions/execute` in dry-run and live mode, the pending-action approve / reject / status routes) answers HTTP 410 `CAPABILITY_WITHDRAWN`
+  name: Apier Actions API
+  slug: apier-no-actions-api
+- baseURL: https://www.apier.no
+  baseurl_source: declared
+  description: Administrative endpoints for managing consumers and API keys. Requires ADMIN_API_KEY.
+  name: Apier Admin API
+  slug: apier-no-admin-api
+- baseURL: https://www.apier.no
+  baseurl_source: declared
+  description: Withdrawn (2026-10-21). The Altinn-sourced authorisation surface (acting-capacity resolution over Altinn roles and delegations) answers HTTP 410 `CAPABILITY_WITHDRAWN`; its paths and schemas stay publ
+  name: Apier Altinn API
+  slug: apier-no-altinn-api
+- baseURL: https://www.apier.no
+  baseurl_source: declared
+  description: Withdrawn (2026-10-21). The fullmakt line (agent principals, brokered Altinn systembruker delegations, their receipts and revocation) answers HTTP 410 `CAPABILITY_WITHDRAWN` on every call; the paths a
+  name: Apier Fullmakt API
+  slug: apier-no-fullmakt-api
+artifact_total: 40
 asyncapis:
 - description: ''
   name: Apier No Webhooks
   slug: apier-no-webhooks
 common:
+- group: auth
+  href: https://artifacts.apis.io/apier-no/scopes/apier-no-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/apier-no-scopes.yml
+- group: build
+  href: https://artifacts.apis.io/apier-no/packages/apier-no-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/apier-no-packages.yml
+- group: build
+  href: https://artifacts.apis.io/apier-no/packages/apier-no-packages.yml
+  title: ''
+  type: Packages
+  url: packages/apier-no-packages.yml
+- group: other
+  href: https://artifacts.apis.io/apier-no/capabilities/apier-no-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/apier-no-capability-edges.yml
+- group: commercial
+  href: https://artifacts.apis.io/apier-no/finops/apier-no-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/apier-no-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/apier-no/changelog/apier-no-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/apier-no-changelog.yml
+- group: build
+  href: https://artifacts.apis.io/apier-no/integrations/apier-no-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/apier-no-integration-edges.yml
 - group: agent
   href: https://artifacts.apis.io/apier-no/agentic-access/apier-no-agentic-access.yml
   title: ''
@@ -305,7 +349,7 @@ common:
 - group: commercial
   title: ''
   type: Pricing
-  url: https://www.apier.no/pricing
+  url: https://www.apier.no/pricing/company-data
 - group: company
   title: ''
   type: Blog
@@ -354,12 +398,28 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/apier-no-ai-preferences.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/apier-no
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://apier.no/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.apier.no/.well-known/agent-skills/index.json
+- group: other
+  title: ''
+  type: APIsJSON
+  url: https://www.apier.no/apis.json
 created: '2026-11-01'
-description: Apier.no provides machine‑verifiable Norwegian company authority data via an API. It offers status, roles, and coded signing authority directly from Brønnøysundregistrene, with source, history, and signed receipts. The service is self‑serve, with no sales call, and supports AI agents through MCP tools and OpenAPI specifications.
+description: 'Apier (apier.no) serves machine-verifiable Norwegian company data through a public REST API and a hosted MCP server: company status, roles, obligations, deadlines, annual accounts and the register''s coded signing authority (signaturrett and prokura), sourced from Brønnøysundregistrene under NLOD with history and signed receipts. Access is self-serve: a free key on signup, keyless public and sandbox endpoints, and metered reads paid from a prepaid NOK wallet topped up in the dashboard. The Altinn, fullmakt, filing-action and delegation surfaces were withdrawn on 2026-10-21 and answer HTTP 410.'
 finops:
 - has_sources: true
   method: derived
-  name: Apier.no Finops
+  name: Apier Finops
   primary_unit: ''
   service_category: ''
   slug: apier-no-finops
@@ -391,50 +451,50 @@ jsonld:
   slug: apier-no-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at www.apier.no.
-  name: Apier.no MCP Server
-  slug: apier-no-mcp-yml
-modified: '2026-11-01'
-name: Apier.no
+- description: Remote MCP server at www.apier.no requiring an API key; 24 tools listed.
+  name: Apier MCP server
+  slug: apier-mcp-server
+modified: '2026-12-11'
+name: Apier
 nav: Providers
 network: true
-overview: 'Apier.no publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Account API, Actions API, Admin API, and 13 more. Tagged areas include Norwegian, Company Data, MCP, and Verification.
+overview: 'Apier publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Apier.no Account API, Apier.no Brreg API, Apier.no Changes API, and 14 more. Tagged areas include Norwegian, Company Data, MCP, Verification, and Norwegian company data.
 
 
-  The Apier.no catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+  The Apier catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Apier.no''s developer surface includes authentication, sandbox, changelog, getting-started guide, documentation, API reference, pricing, and 38 more developer resources.'
+  Apier''s developer surface includes changelog, authentication, sandbox, getting-started guide, documentation, API reference, pricing, and 49 more developer resources.'
 plans:
-- name: Apier.no Plans Pricing
-  plan_count: 1
+- name: Apier Plans Pricing
+  plan_count: 5
   slug: apier-no-plans-pricing
-random_paper: 15
+random_paper: 11
 rate_limits:
 - limit_count: 4
-  name: Apier.no Rate Limits
+  name: Apier Rate Limits
   slug: apier-no-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 119
+  effective_rule_count: 121
   extends:
   - spectral:oas
-  name: Apier.no API Rules
-  rule_count: 78
+  name: Apier API Rules
+  rule_count: 80
   severity_counts:
     error: 61
     hint: 0
-    info: 1
+    info: 3
     warn: 16
   slug: apier-no-rules
 scopes:
-- name: Apier.no Scopes
-  scope_count: 0
+- name: Apier Scopes
+  scope_count: 15
   slug: apier-no-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+  summary_line: 15 scopes
 score:
   band: exemplar
-  composite: 73.6
+  composite: 77.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -449,24 +509,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 69.83
+    base: 73.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.62
+    uncapped: 77.44
   coverage:
-    artifact_dirs: 42
-    catalog_earned: 77.8
-    catalog_earned_first_party: 20.0
-    catalog_gap: 37.3
+    artifact_dirs: 46
+    catalog_earned: 89.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.8
   facets:
-    access_clarity: 78.7
+    access_clarity: 87.2
     contract_governance: 35.6
-    contract_quality: 76.3
-    developer_ergonomics: 61.2
-    discoverability: 76.7
-    operational_transparency: 83.3
+    contract_quality: 77.3
+    developer_ergonomics: 66.7
+    discoverability: 96.7
+    operational_transparency: 73.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -490,34 +550,49 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/apier-no/apier-no-2026-12-08T192421.png
 security:
 - kind: authentication
-  name: Apier.no Authentication
+  name: Apier Authentication
   slug: apier-no-authentication
-  summary_line: 5 schemes
+  summary_line: 4 schemes
 - kind: domain-security
-  name: Apier.no Domain Security
+  name: Apier Domain Security
   slug: apier-no-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Apier.no Vulnerability Disclosure
+  name: Apier Vulnerability Disclosure
   slug: apier-no-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Apier.no Trust Center
+  name: Apier Trust Center
   slug: apier-no-trust-center
   summary_line: GDPR
+skill_count: 4
+skills:
+- name: apier-no-check-company-compliance
+  slug: apier-no-check-company-compliance
+- name: apier-no-manage-api-keys
+  slug: apier-no-manage-api-keys
+- name: apier-no-manage-subscriptions
+  slug: apier-no-manage-subscriptions
+- name: apier-no-verify-company
+  slug: apier-no-verify-company
 slug: apier-no
 tags:
 - Norwegian
 - Company Data
 - MCP
 - Verification
+- Norwegian company data
+- Signing authority
+- AI Agents
+- KYBA
 website: https://apier.no/
 ---

@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-11-28'
+  score: 29.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -59,31 +61,106 @@ apis:
   baseurl_source: declared
   description: The Auth API from Coviu — 1 operation(s) for auth.
   name: Coviu Auth API
+  phrasing_intents:
+  - id: access-token
+    intent: Request an OAuth2 access token
+    question: How do I get an access token for the Coviu API using my client credentials?
+  phrasing_ops: 1
   slug: coviu-auth-api
 - baseURL: https://api.coviu.com/v1
   baseurl_source: declared
   description: The Collections API from Coviu — 5 operation(s) for collections.
   name: Coviu Collections API
+  phrasing_intents:
+  - id: getCollections
+    intent: List a team's collections
+    question: Which collections exist for a team?
+  - id: listSubmissions
+    intent: List submissions in a collection
+    question: What submissions have been collected in a collection?
+  - id: getSubmission
+    intent: Get one submission from a collection
+    question: How do I fetch a single submission from a collection?
+  - id: getSubmissionFile
+    intent: Download a file from a submission
+    question: How do I download a file attached to a submission?
+  - id: getAudioRecording
+    intent: Download an audio recording from a submission
+    question: How do I download the audio recording of a collected submission?
+  phrasing_ops: 5
   slug: coviu-collections-api
 - baseURL: https://api.coviu.com/v1
   baseurl_source: declared
   description: The Participants API from Coviu — 2 operation(s) for participants.
   name: Coviu Participants API
+  phrasing_intents:
+  - id: listParticipants
+    intent: List participants in a session
+    question: Who is on a scheduled session?
+  - id: addParticipant
+    intent: Add a participant to a session
+    question: Can I add someone to a session after it starts?
+  - id: getParticipant
+    intent: Get a participant
+    question: What role and state does a participant have?
+  - id: updateParticipant
+    intent: Update a participant's details
+    question: Can I change a participant's role or state?
+  - id: cancelParticipant
+    intent: Cancel a participant's session
+    question: Can I cancel a session that has already started?
+  phrasing_ops: 5
   slug: coviu-participants-api
 - baseURL: https://api.coviu.com/v1
   baseurl_source: declared
   description: The Sessions API from Coviu — 3 operation(s) for sessions.
   name: Coviu Sessions API
+  phrasing_intents:
+  - id: createSession
+    intent: Create a session
+    question: How do I schedule a new session?
+  - id: listSessions
+    intent: List scheduled sessions
+    question: Which sessions are scheduled for a given time range?
+  - id: getSession
+    intent: Get a session
+    question: What are the details of a scheduled session?
+  - id: updateSession
+    intent: Update a session
+    question: Can I reschedule an existing session?
+  - id: cancelSession
+    intent: Cancel a session
+    question: How do I cancel a session that is no longer going ahead?
+  - id: getSessionSummary
+    intent: Get a session's summary
+    question: When did a session actually start and end?
+  phrasing_ops: 6
   slug: coviu-sessions-api
 - baseURL: https://api.coviu.com/v1
   baseurl_source: declared
   description: The Waiting Area API from Coviu — 3 operation(s) for waiting area.
   name: Coviu Waiting Area API
+  phrasing_intents:
+  - id: getCurrentlyWaitingCalls
+    intent: List calls waiting in a team
+    question: Which calls are waiting in my team's waiting area?
+  - id: getCurrentlyWaitingCallsForQueue
+    intent: List calls waiting in a queue
+    question: Who is waiting in a specific waiting queue?
+  - id: getCall
+    intent: Get a waiting call
+    question: What are the details of one waiting call?
+  phrasing_ops: 3
   slug: coviu-waiting-area-api
 - baseURL: https://api.coviu.com/v1
   baseurl_source: declared
   description: The Webhook Requests API from Coviu — 1 operation(s) for webhook requests.
   name: Coviu Webhook Requests API
+  phrasing_intents:
+  - id: postWebhook
+    intent: Receive webhooks from Coviu
+    question: How do I get meeting events pushed to my server?
+  phrasing_ops: 1
   slug: coviu-webhook-requests-api
 artifact_total: 21
 asyncapis:
@@ -314,7 +391,7 @@ plans:
 - name: Coviu Price Estimates
   plan_count: 0
   slug: coviu-price-estimates
-random_paper: 4
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -335,7 +412,7 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 62.1
+  composite: 61.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -350,9 +427,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.8
+    base: 58.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.08
+    uncapped: 61.14
   coverage:
     artifact_dirs: 39
     catalog_earned: 51.5
@@ -360,12 +437,12 @@ score:
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
     contract_quality: 51.2
-    developer_ergonomics: 70.4
+    developer_ergonomics: 65.7
     discoverability: 64.3
     operational_transparency: 23.8
   jurisdiction:
@@ -375,7 +452,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 62.1
+  previous_composite: 61.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -398,8 +475,8 @@ score:
     regime: Health
     regime_id: health
     score: 32.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

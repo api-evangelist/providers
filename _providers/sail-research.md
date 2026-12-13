@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,34 +46,74 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.4
-  scored_at: '2026-11-28'
+  score: 42.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.sailresearch.com/v1
   baseurl_source: declared
   description: Submit and manage batches of requests.
   name: Sail Research Batches API
+  phrasing_intents:
+  - id: createBatch
+    intent: Submit a batch of async requests
+    question: How do I send a large number of requests to be processed asynchronously?
+  - id: listBatches
+    intent: List asynchronous processing batches
+    question: Which batch jobs have I submitted for async processing?
+  - id: getBatch
+    intent: Check a batch's status
+    question: Has my batch finished processing yet?
+  - id: getBatchRequestResult
+    intent: Get one request's result from a batch
+    question: Where do I read the result of a single request inside a batch?
+  phrasing_ops: 4
   slug: sail-research-batches-api-api
 - baseURL: https://api.sailresearch.com/v1
   baseurl_source: declared
   description: OpenAI-compatible Chat Completions API endpoints.
   name: Sail Research Chat Completions API
+  phrasing_intents:
+  - id: createChatCompletion
+    intent: Generate a chat completion
+    question: How do I get a model to reply to a chat conversation?
+  phrasing_ops: 1
   slug: sail-research-chat-completions-api-api
 - baseURL: https://api.sailresearch.com/v1
   baseurl_source: declared
   description: Anthropic-compatible Messages API endpoints.
   name: Sail Research Messages API
+  phrasing_intents:
+  - id: createMessage
+    intent: Send a message to the model
+    question: How do I send a prompt to the model and get a streamed response?
+  - id: countMessageTokens
+    intent: Count tokens a message would use
+    question: How many tokens would a message consume before I send it?
+  phrasing_ops: 2
   slug: sail-research-messages-api-api
 - baseURL: https://api.sailresearch.com/v1
   baseurl_source: declared
   description: Model discovery endpoints.
   name: Sail Research Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List supported models
+    question: Which models does Sail support?
+  phrasing_ops: 1
   slug: sail-research-models-api-api
 - baseURL: https://api.sailresearch.com/v1
   baseurl_source: declared
   description: OpenAI-compatible Responses API endpoints.
   name: Sail Research Responses API
+  phrasing_intents:
+  - id: createResponse
+    intent: Create a Sail Responses API task
+    question: How do I send a prompt to Sail and get a response back?
+  - id: getResponse
+    intent: Retrieve a Sail responses task
+    question: How do I fetch the result of a Sail responses task I created?
+  phrasing_ops: 2
   slug: sail-research-responses-api-api
 artifact_total: 21
 asyncapis:
@@ -310,7 +352,7 @@ plans:
 - name: Sail Research Price Estimates
   plan_count: 0
   slug: sail-research-price-estimates
-random_paper: 15
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -326,7 +368,7 @@ rules:
   slug: sail-research-rules
 score:
   band: strong
-  composite: 59.0
+  composite: 59.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -341,9 +383,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.4
+    base: 59.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.02
+    uncapped: 59.16
   coverage:
     artifact_dirs: 43
     catalog_earned: 56.5
@@ -351,12 +393,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 87.2
     contract_governance: 18.2
     contract_quality: 59.5
-    developer_ergonomics: 68.5
+    developer_ergonomics: 69.2
     discoverability: 71.7
     operational_transparency: 31.0
   previous_composite: 59.0
@@ -375,8 +417,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

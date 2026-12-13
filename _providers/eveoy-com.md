@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: negotiable
+    cli: na
     consent_identity: deployed
     delegated_identity: documented
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.7
-  scored_at: '2026-11-28'
+  score: 43.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -68,6 +70,11 @@ apis:
   slug: eveoy-com-order-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/eveoy-com/capabilities/eveoy-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/eveoy-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/eveoy-com/agentic-access/eveoy-com-agentic-access.yml
   title: ''
@@ -183,6 +190,14 @@ common:
   title: ''
   type: Postman
   url: https://www.eveoy.com/postman
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://eveoy.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.eveoy.com/.well-known/agent-skills/index.json
 created: '2026-11-07'
 description: Eveoy provides in‑store customer photo collection, product sampling, and buy‑and‑try programs that connect brands with real shoppers. Their platform lets brands select stores, dates, and shopper numbers, then receive authentic verified visits, photos, and receipts without bots or clicks. With a community of over 575,000 shoppers, Eveoy turns offline retail experiences into measurable marketing data, offering real‑world insights, auto refunds, and zero‑click verification for advertisers.
 image: https://storage.googleapis.com/gpt-engineer-file-uploads/tpTdtbOUG3drEh0J2nMLZe2RW3O2/social-images/social-1777854282808-LOGO_TM-01.webp
@@ -201,12 +216,12 @@ overview: 'Eveoy publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Eveoy catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Eveoy''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, support, and 19 more developer resources.'
+  Eveoy''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, support, and 22 more developer resources.'
 plans:
 - name: Eveoy Plans Pricing
   plan_count: 3
   slug: eveoy-com-plans-pricing
-random_paper: 6
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Eveoy Rate Limits
@@ -230,15 +245,15 @@ scopes:
   slug: eveoy-com-scopes
   summary_line: 3 scopes · authorizationCode
 score:
-  band: developing
-  composite: 45.4
+  band: thin
+  composite: 33.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.83
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 20.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -246,22 +261,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 44.11
+    base: 32.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.4
+    uncapped: 33.11
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -12.3
   facets:
-    access_clarity: 51.1
+    access_clarity: 34.0
     contract_governance: 18.2
     contract_quality: 51.7
-    developer_ergonomics: 56.4
+    developer_ergonomics: 17.9
     discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
@@ -286,10 +301,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 20.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 0.0

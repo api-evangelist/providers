@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 36.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - baseURL: /
@@ -62,6 +64,11 @@ apis:
   slug: gimmetext-com-usage-api
 artifact_total: 6
 common:
+- group: other
+  href: https://artifacts.apis.io/gimmetext-com/capabilities/gimmetext-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/gimmetext-com-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/gimmetext-com/plans/gimmetext-com-plans-pricing.yml
   title: ''
@@ -150,15 +157,15 @@ network: true
 overview: 'GimmeText publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Jobs API, Uploads API, and Usage API. Tagged areas include Artificial Intelligence, Transcription, Audio, Video, and Privacy.
 
 
-  GimmeText''s developer surface includes authentication, getting-started guide, API reference, documentation, pricing, and 12 more developer resources.'
+  GimmeText''s developer surface includes authentication, getting-started guide, API reference, documentation, pricing, and 13 more developer resources.'
 plans:
 - name: GimmeText Plans Pricing
   plan_count: 4
   slug: gimmetext-com-plans-pricing
-random_paper: 18
+random_paper: 0
 score:
-  band: thin
-  composite: 39.0
+  band: developing
+  composite: 40.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -173,22 +180,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 39.41
+    base: 40.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.03
+    uncapped: 40.16
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 61.7
     contract_governance: 4.5
-    contract_quality: 48.0
-    developer_ergonomics: 40.5
+    contract_quality: 53.3
+    developer_ergonomics: 39.5
     discoverability: 64.3
     operational_transparency: 0.0
   needs_work:
@@ -197,13 +204,13 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 39.0
+  previous_composite: 40.4
   provenance:
     conformance: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 3
     mcp: unknown
   regulatory:
@@ -212,12 +219,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/gimmetext-com/gimmetext-com-2026-12-08T212359.png
 security:
 - kind: authentication
   name: GimmeText Authentication

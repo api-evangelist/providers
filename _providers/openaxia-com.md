@@ -1,23 +1,29 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
-  public: false
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Free · Open access
+  onboarding: open
+  pricing: free
+  public: true
   source:
+  - plans
   - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -40,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-28'
+  score: 41.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -83,11 +90,6 @@ apis:
   slug: openaxia-com-events-api
 - baseURL: https://openaxia.com
   baseurl_source: declared
-  description: The OpenAxia Public API API from OpenAxia — 1 operation(s) for openaxia public api.
-  name: OpenAxia OpenAxia Public API
-  slug: openaxia-com-openaxia-public-api-api
-- baseURL: https://openaxia.com
-  baseurl_source: declared
   description: The Products API from OpenAxia — 3 operation(s) for products.
   name: OpenAxia Products API
   slug: openaxia-com-products-api
@@ -111,8 +113,38 @@ apis:
   description: The Spec Templates API from OpenAxia — 2 operation(s) for spec templates.
   name: OpenAxia Spec Templates API
   slug: openaxia-com-spec-templates-api
-artifact_total: 24
+- baseURL: https://openaxia.com
+  baseurl_source: declared
+  description: The OpenAxia Public API API from OpenAxia, for openaxia public api.
+  name: OpenAxia OpenAxia Public API
+  slug: openaxia-com-openaxia-public-api-api
+artifact_total: 40
 common:
+- group: agent
+  href: https://artifacts.apis.io/openaxia-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/openaxia-com/rate-limits/openaxia-com-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/openaxia-com-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/openaxia-com/plans/openaxia-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/openaxia-com-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/openaxia-com/conventions/openaxia-com-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/openaxia-com-conventions.yml
+- group: other
+  href: https://artifacts.apis.io/openaxia-com/capabilities/openaxia-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/openaxia-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/openaxia-com/agentic-access/openaxia-com-agentic-access.yml
   title: ''
@@ -194,12 +226,36 @@ created: '2026-11-24'
 description: OpenAxia provides a public read‑only API delivering detailed data on motors, shading products, manufacturers and certifications. The service aggregates claim‑sourced knowledge about tubular, curtain, blind and door motors, offering product specifications, certifications and usage guidance. Anonymous users receive limited rate‑limited access, while free API keys grant higher quotas. The platform emphasizes attribution and data provenance, supporting developers building smart‑home and automation solutions.
 image: https://openaxia.com/og-default.png
 json_schemas:
+- name: ApiIndex
+  property_count: 7
+  slug: openaxia-com-api-index
 - name: ApplicationDetail
   property_count: 16
   slug: openaxia-com-application-detail
+- name: Certification
+  property_count: 16
+  slug: openaxia-com-certification
+- name: ChangeEvent
+  property_count: 6
+  slug: openaxia-com-change-event
+- name: CompanyDetail
+  property_count: 13
+  slug: openaxia-com-company-detail
+- name: CompanySummary
+  property_count: 5
+  slug: openaxia-com-company-summary
+- name: CursorMeta
+  property_count: 3
+  slug: openaxia-com-cursor-meta
+- name: DeprecatedIdentifierMeta
+  property_count: 1
+  slug: openaxia-com-deprecated-identifier-meta
 - name: Event
   property_count: 24
   slug: openaxia-com-event
+- name: ListMeta
+  property_count: 3
+  slug: openaxia-com-list-meta
 - name: ProductComparison
   property_count: 8
   slug: openaxia-com-product-comparison
@@ -212,6 +268,24 @@ json_schemas:
 - name: ReplacementResult
   property_count: 13
   slug: openaxia-com-replacement-result
+- name: SeriesDetail
+  property_count: 14
+  slug: openaxia-com-series-detail
+- name: SeriesSummary
+  property_count: 8
+  slug: openaxia-com-series-summary
+- name: Signal
+  property_count: 6
+  slug: openaxia-com-signal
+- name: SpecTemplate
+  property_count: 4
+  slug: openaxia-com-spec-template
+- name: SpecTemplateSummary
+  property_count: 6
+  slug: openaxia-com-spec-template-summary
+- name: SuccessEnvelope
+  property_count: 4
+  slug: openaxia-com-success-envelope
 jsonld:
 - class_count: 55
   name: Openaxia Com Context
@@ -222,7 +296,7 @@ mcp_servers:
 - description: Remote MCP server at openaxia.com.
   name: OpenAxia MCP Server
   slug: openaxia-com-mcp-yml
-modified: '2026-11-24'
+modified: '2026-12-06'
 name: OpenAxia
 nav: Providers
 network: true
@@ -232,24 +306,32 @@ overview: 'OpenAxia publishes 1 API contract, indexed on the [APIs.io](https://a
   The OpenAxia catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OpenAxia''s developer surface includes authentication, documentation, and 14 more developer resources.'
-random_paper: 21
+  OpenAxia''s developer surface includes authentication, documentation, and 19 more developer resources.'
+plans:
+- name: OpenAxia Plans Pricing
+  plan_count: 2
+  slug: openaxia-com-plans-pricing
+random_paper: 13
+rate_limits:
+- limit_count: 2
+  name: OpenAxia Rate Limits
+  slug: openaxia-com-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 93
+  effective_rule_count: 98
   extends:
   - spectral:oas
   name: OpenAxia API Rules
-  rule_count: 52
+  rule_count: 57
   severity_counts:
-    error: 41
+    error: 45
     hint: 0
-    info: 3
-    warn: 8
+    info: 5
+    warn: 7
   slug: openaxia-com-rules
 score:
-  band: thin
-  composite: 33.2
+  band: developing
+  composite: 41.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -258,46 +340,50 @@ score:
       mean: 15.1
       score: 14.7
       weight: 0.15
-    base: 33.27
+    base: 41.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.21
+    uncapped: 41.74
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 62.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 52.3
+    artifact_dirs: 24
+    catalog_earned: 78.8
+    catalog_earned_first_party: 16.0
+    catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 8.5
   facets:
-    access_clarity: 8.5
+    access_clarity: 25.5
     contract_governance: 22.0
-    contract_quality: 68.6
-    developer_ergonomics: 21.4
+    contract_quality: 74.6
+    developer_ergonomics: 27.2
     discoverability: 75.0
-    operational_transparency: 0.0
+    operational_transparency: 19.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 33.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 12
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -22,10 +22,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -40,6 +41,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 62.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -377,6 +379,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/fullenrich-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/fullenrich/fullenrich-skills
 created: '2026-07-01'
 description: FullEnrich is a B2B contact enrichment platform that finds verified business emails, personal emails and mobile phone numbers by running a waterfall across 25+ data vendors, billing credits only when data is found and passes verification. Its v2 REST API covers four surfaces — asynchronous bulk contact enrichment, bulk reverse email lookup, and synchronous people/company search and lookup across 800M people and 50M companies. Alongside the REST API it operates a first-party remote MCP server with 13 tools, publishes nine MIT-licensed Agent Skills, serves an A2A agent card, and maintains a machine-readable pricing document written for AI agents to read.
 finops:
@@ -403,7 +409,7 @@ overview: 'FullEnrich publishes 1 API contract, indexed on the [APIs.io](https:/
   The FullEnrich catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  FullEnrich''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 44 more developer resources.'
+  FullEnrich''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 45 more developer resources.'
 plans:
 - name: FullEnrich Plans Pricing
   plan_count: 4
@@ -411,7 +417,7 @@ plans:
 - name: FullEnrich Price Estimates
   plan_count: 0
   slug: fullenrich-price-estimates
-random_paper: 2
+random_paper: 4
 rate_limits:
 - limit_count: 4
   name: FullEnrich Rate Limits
@@ -436,7 +442,7 @@ scopes:
   summary_line: 14 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 66.1
+  composite: 65.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -451,9 +457,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.33
+    base: 62.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.12
+    uncapped: 65.92
   coverage:
     artifact_dirs: 42
     catalog_earned: 68.5
@@ -461,12 +467,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 87.2
     contract_governance: 31.8
     contract_quality: 66.9
-    developer_ergonomics: 44.0
+    developer_ergonomics: 43.0
     discoverability: 75.0
     operational_transparency: 61.9
   previous_composite: 66.1
@@ -486,8 +492,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

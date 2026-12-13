@@ -17,15 +17,16 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: negotiable
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: documented
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-28'
+  score: 32.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 384
   human_in_the_loop: 0
@@ -57,21 +59,6 @@ agentic_access:
   summary_line: 812 operations · 384 acting
 api_count: 2
 apis:
-- baseURL: https://graph.microsoft.com/v1.0/
-  baseurl_source: declared
-  description: The groups.onenote API from Microsoft OneNote — 103 operation(s) for groups.onenote.
-  name: Microsoft OneNote Groups.onenote API
-  slug: microsoft-onenote-groups-onenote-api
-- baseURL: https://graph.microsoft.com/v1.0/
-  baseurl_source: declared
-  description: The sites.onenote API from Microsoft OneNote — 104 operation(s) for sites.onenote.
-  name: Microsoft OneNote Sites.onenote API
-  slug: microsoft-onenote-sites-onenote-api
-- baseURL: https://graph.microsoft.com/v1.0/
-  baseurl_source: declared
-  description: The users.onenote API from Microsoft OneNote — 103 operation(s) for users.onenote.
-  name: Microsoft OneNote Users.onenote API
-  slug: microsoft-onenote-users-onenote-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The groups.site API from Microsoft OneNote — 104 operation(s) for groups.site.
@@ -102,6 +89,21 @@ apis:
   description: The Sections API from Microsoft OneNote, for sections.
   name: Microsoft OneNote Sections API
   slug: microsoft-onenote-sections-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The groups.onenote API from Microsoft OneNote, for groups.onenote.
+  name: Microsoft OneNote Groups.onenote API
+  slug: microsoft-onenote-groups-onenote-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The sites.onenote API from Microsoft OneNote, for sites.onenote.
+  name: Microsoft OneNote Sites.onenote API
+  slug: microsoft-onenote-sites-onenote-api
+- baseURL: https://graph.microsoft.com/v1.0/
+  baseurl_source: declared
+  description: The users.onenote API from Microsoft OneNote, for users.onenote.
+  name: Microsoft OneNote Users.onenote API
+  slug: microsoft-onenote-users-onenote-api
 artifact_total: 35
 collections:
 - collection_type: open
@@ -380,7 +382,7 @@ modified: '2026-05-19'
 name: Microsoft OneNote
 nav: Providers
 network: true
-overview: 'Microsoft OneNote publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Groups.onenote API, Sites.onenote API, Users.onenote API, and 6 more. Tagged areas include Microsoft, Microsoft 365, Notebooks, Notes, and Productivity.
+overview: 'Microsoft OneNote publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Groups.site API, Me.onenote API, Notebooks API, and 6 more. Tagged areas include Microsoft, Microsoft 365, Notebooks, Notes, and Productivity.
 
 
   The Microsoft OneNote catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -391,7 +393,7 @@ plans:
 - name: Microsoft OneNote Plans Pricing
   plan_count: 3
   slug: microsoft-onenote-plans-pricing
-random_paper: 19
+random_paper: 23
 rate_limits:
 - limit_count: 6
   name: Microsoft OneNote Rate Limits
@@ -416,7 +418,7 @@ scopes:
   summary_line: 6 scopes · authorizationCode
 score:
   band: strong
-  composite: 59.2
+  composite: 58.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -431,9 +433,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.17
+    base: 55.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.23
+    uncapped: 58.86
   coverage:
     artifact_dirs: 39
     catalog_earned: 72.8
@@ -441,12 +443,12 @@ score:
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 64.0
-    developer_ergonomics: 66.1
+    contract_quality: 63.8
+    developer_ergonomics: 64.5
     discoverability: 76.8
     operational_transparency: 69.0
   previous_composite: 59.2
@@ -457,7 +459,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 21
+      total: 10
     mcp: derived
     skills: derived
   regulatory:
@@ -466,8 +468,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

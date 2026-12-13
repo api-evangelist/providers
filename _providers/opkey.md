@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-28'
+  score: 27.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 76
   human_in_the_loop: 6
@@ -60,76 +62,301 @@ apis:
   baseurl_source: declared
   description: The Apk Instrumentation API from Opkey — 3 operation(s) for apk instrumentation.
   name: Opkey Apk Instrumentation API
+  phrasing_intents:
+  - id: instrumentInitiate
+    intent: Start instrumenting an Android APK
+    question: How do I enable test hooks on an Android app before testing it?
+  - id: instrumentationProgress
+    intent: Check APK instrumentation progress
+    question: Has my instrumented APK finished processing?
+  - id: downloadInstrumentedFile
+    intent: Download an instrumented APK to the cloud drive
+    question: Where do I get the instrumented APK once instrumentation is done?
+  phrasing_ops: 3
   slug: opkey-apk-instrumentation-api
 - baseURL: https://device.pcloudy.com
   baseurl_source: declared
   description: The Apk Instrumentation Apis API from Opkey — 3 operation(s) for apk instrumentation apis.
   name: Opkey Apk Instrumentation Apis API
+  phrasing_intents:
+  - id: instrumentInitiateLegacy
+    intent: Start instrumentation on an APK
+    question: How do I start instrumentation on an APK before testing it?
+  - id: instrumentationProgressLegacy
+    intent: Check APK instrumentation progress
+    question: Has my instrumented APK finished processing?
+  - id: downloadInstrumented
+    intent: Download an instrumented APK
+    question: Where do I download the instrumented APK after processing?
+  phrasing_ops: 3
   slug: opkey-apk-instrumentation-apis-api
 - baseURL: https://device.pcloudy.com
   baseurl_source: declared
   description: The App Center Api API from Opkey — 5 operation(s) for app center api.
   name: Opkey App Center Api
+  phrasing_intents:
+  - id: getAppCenterApps
+    intent: List apps in my App Center account
+    question: Which apps are already in my App Center account?
+  - id: appCenterReleases
+    intent: List builds of an App Center app
+    question: What builds of my App Center app are available to install?
+  - id: appCenterReleaseDetails
+    intent: Get details of one App Center release
+    question: What are the details of a specific build of my App Center app?
+  - id: downloadUploadAppCenter
+    intent: Download or upload an App Center app
+    question: How do I install an app from my App Center account on a pCloudy device?
+  - id: deleteAppCenterApp
+    intent: Delete an App Center app from pCloudy
+    question: How do I remove an app I uploaded from App Center?
+  phrasing_ops: 5
   slug: opkey-app-center-api-api
 - baseURL: https://device.pcloudy.com
   baseurl_source: declared
   description: The App Control API from Opkey — 4 operation(s) for app control.
   name: Opkey App Control API
+  phrasing_intents:
+  - id: checkAppInstalled
+    intent: Check if an app is installed on a device
+    question: Is my app already installed on the device before I install it?
+  - id: installApp
+    intent: Install an app build on a device
+    question: How do I install an app build onto a reserved device?
+  - id: openApp
+    intent: Launch an app on a device
+    question: How do I launch an app on a reserved device?
+  - id: closeApp
+    intent: Close an app on a device
+    question: How do I close an app on a device without killing it?
+  phrasing_ops: 4
   slug: opkey-app-control-api
 - baseURL: https://device.pcloudy.com
   baseurl_source: declared
   description: The Appium Automation API from Opkey — 11 operation(s) for appium automation.
   name: Opkey Appium Automation API
+  phrasing_intents:
+  - id: lonelyappium
+    intent: Keep an Appium session alive on a device
+    question: How do I keep an Appium session alive on a device while my external script runs?
+  - id: bookDevicesAppium
+    intent: Reserve a real device for Appium
+    question: Can I book a real device for an Appium test session before I start?
+  - id: initAppiumhub
+    intent: Start Appium on a device for an uploaded app
+    question: How do I start Appium on a device for an app I already uploaded?
+  - id: getAppiumFileList
+    intent: List performance files for an Appium session
+    question: Which performance files are available for an Appium session?
+  - id: updateAppiumSession
+    intent: Release an Appium device after a set time
+    question: How do I make an Appium device release itself after a certain number of minutes?
+  - id: downloadAppiumPerf
+    intent: Download Appium performance data
+    question: How do I download CPU, memory, battery and video performance data from an Appium session?
+  - id: appiumSession
+    intent: Create an Appium session on a real device
+    question: How do I create a new Appium WebDriver session on a pCloudy real device?
+  - id: bookDevicesAppiumLegacy
+    intent: Book Appium devices for a legacy session
+    question: How do I book Android or iOS devices for Appium execution in the legacy way?
+  phrasing_ops: 11
   slug: opkey-appium-automation-api
 - baseURL: https://device.pcloudy.com
   baseurl_source: declared
   description: The Authentication API from Opkey — 1 operation(s) for authentication.
   name: Opkey Authentication API
+  phrasing_intents:
+  - id: authentication
+    intent: Get an access token for the API
+    question: How do I get an access token to call the pCloudy API?
+  phrasing_ops: 1
   slug: opkey-authentication-api
 - baseURL: https://device.pcloudy.com
   baseurl_source: declared
   description: The Device Booking & Session API from Opkey — 3 operation(s) for device booking & session.
   name: Opkey Device Booking & Session API
+  phrasing_intents:
+  - id: cleanDevice
+    intent: Clean a reserved device
+    question: How do I clear leftover app data from a device between test runs?
+  - id: releaseDevice
+    intent: Release a reserved device
+    question: How do I end a device session and return the device to the pool?
+  - id: startDeviceServices
+    intent: Start device services for a booked session
+    question: How do I make a booked device ready for automation commands?
+  phrasing_ops: 3
   slug: opkey-device-booking-session-api
 - baseURL: https://device.pcloudy.com
   baseurl_source: declared
   description: The Device Interaction API from Opkey — 8 operation(s) for device interaction.
   name: Opkey Device Interaction API
+  phrasing_intents:
+  - id: sendText
+    intent: Type text into the device's input field
+    question: How do I type text into a form field on a booked device?
+  - id: rotateDevice
+    intent: Rotate the device screen
+    question: How do I turn a device's screen from portrait to landscape?
+  - id: sendHome
+    intent: Send the device to its home screen
+    question: How do I return an app to the home screen without closing it?
+  - id: executeAdb
+    intent: Run an Android shell command on a device
+    question: How do I run an ADB shell command on a reserved Android device?
+  - id: setPasscodeIos
+    intent: Set or reset a passcode on an iOS device
+    question: How do I lock an iOS device with a passcode for testing?
+  - id: toggleOfflineModeEnable
+    intent: Enable or disable airplane mode on an iOS device
+    question: How do I turn airplane mode on to test offline behaviour?
+  - id: biometricAuthentication
+    intent: Simulate a biometric unlock on the device
+    question: How do I test a biometric-protected login without touching the device?
+  - id: injectImage
+    intent: Inject an image into the device's camera feed
+    question: How do I make an app read a specific image as if it were taken with the camera?
+  phrasing_ops: 8
   slug: opkey-device-interaction-api
 - baseURL: https://device.pcloudy.com
   baseurl_source: declared
   description: The File Management API from Opkey — 2 operation(s) for file management.
   name: Opkey File Management API
+  phrasing_intents:
+  - id: filesInfo
+    intent: List files and apps in the pCloudy drive
+    question: Which apps and data files are available in my pCloudy drive?
+  - id: uploadApplication
+    intent: Upload an app binary to the pCloudy drive
+    question: How do I upload an APK or IPA so it can be installed on pCloudy devices?
+  phrasing_ops: 2
   slug: opkey-file-management-api
 - baseURL: https://device.pcloudy.com
   baseurl_source: declared
   description: The Generic API from Opkey — 30 operation(s) for generic.
   name: Opkey Generic API
+  phrasing_intents:
+  - id: killApp
+    intent: Force-stop an app on a reserved device
+    question: How do I kill a hung Android app on a device I've reserved?
+  - id: uninstallApp
+    intent: Uninstall an app from a reserved device
+    question: How do I remove an app from a device I'm testing on?
+  - id: geoIpLocation
+    intent: Route a device's traffic through a country
+    question: How do I make a device appear to be in another country for geo-targeted testing?
+  - id: startStreamer
+    intent: Start the live screen stream of a reserved device
+    question: How do I start viewing a device's screen in real time?
+  - id: setLocation
+    intent: Set a mock GPS location on a device
+    question: How do I test a map app by placing the device at a specific latitude and longitude?
+  - id: setTimezone
+    intent: Set a device's time zone
+    question: How do I test how an app handles a specific time zone?
+  - id: startPerformance
+    intent: Start collecting performance data for an app
+    question: How do I start gathering CPU, memory and battery usage for an app under test?
+  - id: performanceFileList
+    intent: List performance data files for a device
+    question: Which performance data files are stored for a particular device?
+  phrasing_ops: 30
   slug: opkey-generic-api
 - baseURL: https://device.pcloudy.com
   baseurl_source: declared
   description: The Network Simulation API from Opkey — 5 operation(s) for network simulation.
   name: Opkey Network Simulation API
+  phrasing_intents:
+  - id: startNetworkSimulation
+    intent: Throttle a device's network
+    question: How do I emulate 3G on a booked device?
+  - id: stopNetworkSimulation
+    intent: Stop network shaping on a device
+    question: How do I restore full speed on a device after throttling?
+  - id: getNetworkProfiles
+    intent: List network profiles available for shaping
+    question: Which network profiles like 3G or 4G can I shape a device with?
+  - id: setNetworkProfile
+    intent: Apply a named network profile to a device
+    question: Can I apply a named profile like 4G to a booked device?
+  - id: unshapeNetwork
+    intent: Remove network shaping from a device
+    question: How do I undo the network profile I just applied?
+  phrasing_ops: 5
   slug: opkey-network-simulation-api
 - baseURL: https://device.pcloudy.com
   baseurl_source: declared
   description: The Performance API from Opkey — 1 operation(s) for performance.
   name: Opkey Performance API
+  phrasing_intents:
+  - id: startTransaction
+    intent: Start a performance transaction on a device
+    question: How do I start measuring performance for a user flow on a booked device?
+  phrasing_ops: 1
   slug: opkey-performance-api
 - baseURL: https://device.pcloudy.com
   baseurl_source: declared
   description: The Resigning Apis API from Opkey — 3 operation(s) for resigning apis.
   name: Opkey Resigning Apis API
+  phrasing_intents:
+  - id: initiateResigning
+    intent: Start resigning an app archive
+    question: How do I kick off the resigning of an IPA or APK for a test device?
+  - id: resigningProgress
+    intent: Check resigning status
+    question: Has my resigned archive finished processing?
+  - id: downloadResigned
+    intent: Download the resigned archive
+    question: Where do I download the resigned IPA or APK?
+  phrasing_ops: 3
   slug: opkey-resigning-apis-api
 - baseURL: https://device.pcloudy.com
   baseurl_source: declared
   description: The Session Media & Logs API from Opkey — 5 operation(s) for session media & logs.
   name: Opkey Session Media & Logs API
+  phrasing_intents:
+  - id: downloadSessionVideo
+    intent: Download a session's screen-recording video
+    question: How do I get a shareable link to the screen recording of a recorded session?
+  - id: deviceLogsDownload
+    intent: Download device logs from a session
+    question: Where do I get the logcat or syslog output from a session?
+  - id: enableVideoRecord
+    intent: Start or stop screen-video recording
+    question: How do I start recording the screen during a session?
+  - id: crashLogsDownload
+    intent: Download iOS crash reports from a session
+    question: How do I get the crash reports from an iOS device session?
+  - id: videoUploadProgress
+    intent: Check a session video upload progress
+    question: Has the screen recording video finished uploading yet?
+  phrasing_ops: 5
   slug: opkey-session-media-logs-api
 - baseURL: https://device.pcloudy.com
   baseurl_source: declared
   description: The Xctest Automation API from Opkey — 6 operation(s) for xctest automation.
   name: Opkey Xctest Automation API
+  phrasing_intents:
+  - id: xctestBookDevice
+    intent: Book a device for XCTest automation
+    question: How do I reserve a real iOS device for XCTest automation?
+  - id: xctestInitAutomation
+    intent: Start XCTest on booked devices
+    question: How do I kick off an XCTest suite on the devices I booked?
+  - id: xctestStartServices
+    intent: Start device logs and recording for XCTest
+    question: How do I start device logs and performance data during XCTest?
+  - id: xctestShareableLink
+    intent: Get a shareable link to an XCTest report
+    question: How do I share the XCTest automation report with my team?
+  - id: xctestReleaseDevices
+    intent: Release devices used for XCTest
+    question: How do I release the devices after XCTest finishes?
+  - id: xctestBookDevices
+    intent: Book devices for XCTest automation
+    question: How do I book real iOS devices for XCTest automation execution?
+  phrasing_ops: 6
   slug: opkey-xctest-automation-api
 artifact_total: 42
 collections:
@@ -335,6 +562,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/opkey-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/smart-software-testing-solutions-opkey/datagen-toolset
 created: '2026-08-04'
 description: 'Opkey (Smart Software Testing Solutions, Inc.) is a US-headquartered Cloud Application Lifecycle Management and AI-powered test automation vendor for enterprise packaged applications. Its no-code platform ships pre-built automated tests and change-impact analysis for Oracle Cloud/EBS, Workday, Salesforce, SAP, Coupa, Veeva, UKG/Kronos and Microsoft Dynamics, alongside an agentic layer (Argus AI, Testing/Configuration/Training/Impact-Analysis/PMO agents, Release Advisor and Maestro). Opkey also operates pCloudy, the real-device mobile and browser testing cloud it acquired, which carries the company''s public developer surface: a documented REST API for device booking, app upload/install, device interaction, performance capture, network simulation, Appium/XCTest orchestration and APK instrumentation, plus a published pCloudy MCP server that exposes device booking, app management and QPilot AI test authoring as tools to MCP clients. The core Opkey product help and user guides
   sit behind a customer login; the pCloudy documentation, API reference and release notes are public.'
@@ -362,7 +593,7 @@ overview: 'Opkey publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Opkey catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Opkey''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, signup flow, pricing, and 27 more developer resources.'
+  Opkey''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, signup flow, pricing, and 28 more developer resources.'
 plans:
 - name: Opkey Plans Pricing
   plan_count: 6
@@ -370,7 +601,7 @@ plans:
 - name: Opkey Price Estimates
   plan_count: 0
   slug: opkey-price-estimates
-random_paper: 6
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -386,7 +617,7 @@ rules:
   slug: opkey-rules
 score:
   band: strong
-  composite: 61.1
+  composite: 61.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -401,9 +632,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.76
+    base: 60.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.06
+    uncapped: 61.2
   coverage:
     artifact_dirs: 39
     catalog_earned: 56.5
@@ -411,12 +642,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
     contract_quality: 62.3
-    developer_ergonomics: 68.5
+    developer_ergonomics: 69.2
     discoverability: 73.2
     operational_transparency: 19.0
   previous_composite: 61.1
@@ -436,8 +667,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

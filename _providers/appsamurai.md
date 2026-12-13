@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,44 +44,115 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-28'
+  score: 30.7
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - baseURL: http://api.appsamurai.com
   baseurl_source: declared
   description: The Campaign Spend API from Appsamurai — 1 operation(s) for campaign spend.
   name: Appsamurai Campaign Spend API
+  phrasing_intents:
+  - id: getCampaignSpend
+    intent: Pull campaign spend data
+    question: How much have my AppSamurai campaigns spent over the last 30 days?
+  phrasing_ops: 1
   slug: appsamurai-campaign-spend-api
 - baseURL: https://api.storyly.io
   baseurl_source: contract
   description: App management endpoints
   name: Appsamurai App API
+  phrasing_intents:
+  - id: listApps
+    intent: List apps for my account
+    question: Which apps are registered under my Storyly account?
+  phrasing_ops: 1
   slug: appsamurai-app-api
 - baseURL: https://api.storyly.io
   baseurl_source: contract
   description: Audience management endpoints
   name: Appsamurai Audience API
+  phrasing_intents:
+  - id: listAudiences
+    intent: List external audiences
+    question: Which audiences have I created for my Storyly account?
+  - id: createAudience
+    intent: Create an external audience
+    question: How do I import a CSV of users as an audience?
+  - id: updateAudience
+    intent: Rename an external audience
+    question: Can I rename an audience I already created?
+  phrasing_ops: 3
   slug: appsamurai-audience-api
 - baseURL: https://api.storyly.io
   baseurl_source: contract
   description: Instance management endpoints
   name: Appsamurai Instance API
+  phrasing_intents:
+  - id: listInstances
+    intent: List external Storyly instances
+    question: Which Storyly instances exist for my app?
+  phrasing_ops: 1
   slug: appsamurai-instance-api
 - baseURL: https://api.storyly.io
   baseurl_source: contract
   description: Segment management endpoints
   name: Appsamurai Segment API
+  phrasing_intents:
+  - id: listSegments
+    intent: List external segments
+    question: Which external segments have I created for Storyly?
+  - id: createSegment
+    intent: Create an external segment
+    question: How do I create a new external segment for my Storyly account?
+  - id: deleteSegment
+    intent: Delete an external segment
+    question: How do I delete an external segment by its label?
+  phrasing_ops: 3
   slug: appsamurai-segment-api
 - baseURL: https://api.storyly.io
   baseurl_source: contract
   description: Story management endpoints
   name: Appsamurai Story API
+  phrasing_intents:
+  - id: getStories
+    intent: List stories in a story group
+    question: What stories are in a particular story group?
+  - id: createStory
+    intent: Create a story
+    question: How do I add a new story to a story group?
+  - id: deleteStory
+    intent: Delete a story
+    question: How do I remove a story by its ID?
+  - id: updateStory
+    intent: Update a story
+    question: How do I change the title or media of an existing story?
+  - id: getStoryStats
+    intent: Get story statistics
+    question: How many views did a story get between two dates?
+  phrasing_ops: 5
   slug: appsamurai-story-api
 - baseURL: https://api.storyly.io
   baseurl_source: contract
   description: Story group management endpoints
   name: Appsamurai Story Group API
+  phrasing_intents:
+  - id: getStoryGroups
+    intent: List story groups
+    question: Which Storyly story groups exist for my instance?
+  - id: createStoryGroup
+    intent: Create a story group
+    question: How do I create a story group with a cover image?
+  - id: deleteStoryGroup
+    intent: Delete a story group
+    question: How do I delete a story group?
+  - id: updateStoryGroup
+    intent: Update a story group
+    question: How do I change the title or status of an existing story group?
+  - id: getStoryGroupStats
+    intent: Get story group statistics
+    question: How many stories were in a story group over a date range?
+  phrasing_ops: 5
   slug: appsamurai-story-group-api
 artifact_total: 21
 collections:
@@ -310,7 +383,7 @@ plans:
 - name: Appsamurai Price Estimates
   plan_count: 0
   slug: appsamurai-price-estimates
-random_paper: 9
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Appsamurai Rate Limits
@@ -330,7 +403,7 @@ rules:
   slug: appsamurai-rules
 score:
   band: strong
-  composite: 60.8
+  composite: 60.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -345,9 +418,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.21
+    base: 59.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.77
+    uncapped: 60.45
   coverage:
     artifact_dirs: 36
     catalog_earned: 59.5
@@ -355,12 +428,12 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 76.6
     contract_governance: 31.8
     contract_quality: 53.4
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 89.3
     operational_transparency: 42.9
   needs_work:
@@ -385,8 +458,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

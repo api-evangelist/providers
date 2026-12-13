@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 83
   human_in_the_loop: 3
@@ -499,6 +501,10 @@ common:
   title: ''
   type: LlmsText
   url: https://signoz.io/llms.txt
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/signoz/signoz
 created: '2026-03-25'
 description: SigNoz is an open source observability platform with logs, traces, and metrics in a single pane, built natively on OpenTelemetry. It is a full-stack open-source APM and observability tool that serves as an open-source alternative to DataDog, NewRelic, and other proprietary monitoring solutions. SigNoz provides distributed tracing, log management, infrastructure monitoring, and alerting capabilities unified under a single interface.
 examples:
@@ -557,7 +563,7 @@ overview: 'SigNoz publishes 1 API contract, indexed on the [APIs.io](https://api
   The SigNoz catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SigNoz''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, support, changelog, and 21 more developer resources.'
+  SigNoz''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, support, changelog, and 22 more developer resources.'
 plans:
 - name: SigNoz Plans Pricing
   plan_count: 4
@@ -565,7 +571,7 @@ plans:
 - name: SigNoz Price Estimates
   plan_count: 0
   slug: signoz-price-estimates
-random_paper: 16
+random_paper: 22
 rate_limits:
 - limit_count: 5
   name: SigNoz Rate Limits
@@ -596,7 +602,7 @@ rules:
   slug: signoz-rules
 score:
   band: strong
-  composite: 54.9
+  composite: 54.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -611,9 +617,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 53.17
+    base: 52.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.92
+    uncapped: 54.68
   coverage:
     artifact_dirs: 29
     catalog_earned: 72.0
@@ -621,12 +627,12 @@ score:
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 40.4
     contract_governance: 27.3
     contract_quality: 65.9
-    developer_ergonomics: 55.2
+    developer_ergonomics: 54.0
     discoverability: 71.7
     operational_transparency: 54.8
   previous_composite: 54.9
@@ -643,8 +649,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

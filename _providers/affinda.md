@@ -16,17 +16,18 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: documented
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
     mcp_server: verified
@@ -34,7 +35,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: false
+    oss_agent_tooling: true
+    pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.8
-  scored_at: '2026-11-28'
+  score: 58.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 81
   human_in_the_loop: 0
@@ -51,88 +53,414 @@ agentic_access:
   operation_count: 141
   slug: affinda-agentic-access
   summary_line: 141 operations · 81 acting
-api_count: 4
+api_count: 5
 apis:
 - baseURL_template: https://{region}.affinda.com
   baseurl_source: spec_template
   description: Upload documents (PDF, images, DOCX, XLSX, TXT, HTML) and Affinda returns structured JSON extraction with confidence scores, bounding boxes, and OCR text. Supports invoices, resumes, receipts, contrac
   name: Affinda Documents API
+  phrasing_intents:
+  - id: getAllDocuments
+    intent: List my parsed documents
+    question: Which documents have I uploaded for parsing?
+  - id: createDocument
+    intent: Upload a document for parsing
+    question: How do I upload a PDF so Affinda extracts its data?
+  - id: getDocument
+    intent: Get a parsed document's results
+    question: What data did Affinda extract from a document I uploaded?
+  - id: updateDocument
+    intent: Rename, move or expire a parsed document
+    question: Can I change the expiry time of a document?
+  - id: deleteDocument
+    intent: Delete a parsed document
+    question: How do I remove a document from my account?
+  - id: getRedactedDocument
+    intent: Download a redacted copy of a document
+    question: Can I get a redacted version of a document without changing the original?
+  phrasing_ops: 6
   slug: affinda-documents-api
 - baseURL_template: https://{region}.affinda.com
   baseurl_source: spec_template
   description: Manage document type definitions — the model configuration governing how a specific document category (invoice, resume, custom contract) is parsed. Each document type exposes a JSON Schema and optiona
   name: Affinda Document Types API
+  phrasing_intents:
+  - id: getDocumentTypes
+    intent: List document types
+    question: Which document types can I extract fields from?
+  - id: createDocumentType
+    intent: Create a document type
+    question: How do I define a new document type for my organization?
+  - id: getDocumentType
+    intent: Get a document type
+    question: What fields does a specific document type extract?
+  - id: updateDocumentType
+    intent: Update a document type
+    question: Can I rename an existing document type?
+  - id: deleteDocumentType
+    intent: Delete a document type
+    question: How do I remove a document type I no longer use?
+  - id: jsonSchemaFromDocumentType
+    intent: Generate a JSON schema from a document type
+    question: Can I turn a document type into a JSON schema?
+  - id: pydanticModelsFromDocumentType
+    intent: Generate Pydantic models from a document type
+    question: Can I generate Python Pydantic models from a document type?
+  phrasing_ops: 7
   slug: affinda-document-types-api
 - baseURL_template: https://{region}.affinda.com
   baseurl_source: spec_template
   description: Workspaces group together related collections, documents, members, and webhook subscriptions. Workspace identifiers scope every document upload, listing, and webhook delivery. Includes per-workspace u
   name: Affinda Workspaces API
+  phrasing_intents:
+  - id: getAllWorkspaces
+    intent: List my workspaces
+    question: Which workspaces do I have access to in Affinda?
+  - id: createWorkspace
+    intent: Create a workspace
+    question: How do I create a new workspace for a document type?
+  - id: getWorkspace
+    intent: Get a workspace
+    question: What document types and ingest settings does a workspace have?
+  - id: updateWorkspace
+    intent: Update a workspace
+    question: How do I change the visibility of an existing workspace?
+  - id: deleteWorkspace
+    intent: Delete a workspace
+    question: How do I delete a workspace I no longer use?
+  - id: getUsageByWorkspace
+    intent: Get a workspace's credit usage
+    question: How many credits has a workspace used this month?
+  - id: getAllWorkspaceMemberships
+    intent: List workspace memberships
+    question: Who has access to my workspaces?
+  - id: createWorkspaceMembership
+    intent: Add a user to a workspace
+    question: How do I invite a colleague to a workspace?
+  phrasing_ops: 10
   slug: affinda-workspaces-api
 - baseURL_template: https://{region}.affinda.com
   baseurl_source: spec_template
   description: Manage the top-level organization account — read and update organization details. Organizations contain users, billing, document types, and workspaces. Per-user limit of 3 API keys.
   name: Affinda Organizations API
+  phrasing_intents:
+  - id: getAllOrganizations
+    intent: List all organizations
+    question: Which organizations are in my Affinda account?
+  - id: getOrganization
+    intent: Get an organization's details
+    question: What details are stored for one organization?
+  phrasing_ops: 2
   slug: affinda-organizations-api
 - baseURL_template: https://{region}.affinda.com
   baseurl_source: spec_template
   conformant_ops: 1
   description: Manage custom mapping data sources — master-data lists used to match raw extracted values (vendor names, SKUs, categories) to known canonical entities. Upload values via the API and reference the data
   name: Affinda Data Sources API
+  phrasing_intents:
+  - id: createMappingDataSource
+    intent: Create a custom mapping data source
+    question: How do I create a custom mapping data source for my schema?
+  - id: listMappingDataSources
+    intent: List custom mapping data sources
+    question: Which custom mapping data sources exist for my organization?
+  - id: getMappingDataSource
+    intent: Get a custom mapping data source
+    question: What schema and values does a specific mapping data source contain?
+  - id: deleteMappingDataSource
+    intent: Delete a custom mapping data source
+    question: How do I remove a custom mapping data source I no longer use?
+  - id: listMappingDataSourceValues
+    intent: List values in a mapping data source
+    question: What values are in a custom mapping data source?
+  - id: replaceMappingDataSourceValues
+    intent: Replace all values in a mapping data source
+    question: How do I overwrite every value in a mapping data source at once?
+  - id: addMappingDataSourceValue
+    intent: Add a value to a mapping data source
+    question: How do I add a single new value to a custom mapping data source?
+  - id: getMappingDataSourceValue
+    intent: Get a value in a mapping data source
+    question: What is stored for a specific value in a mapping data source?
+  phrasing_ops: 10
   slug: affinda-data-sources-api
 - baseURL_template: https://{region}.affinda.com
   baseurl_source: spec_template
   description: Manually create, update, and delete annotations on uploaded documents. Annotations are the field-level extraction objects (value, confidence, bounding box, parent field) and provide the surface for hu
   name: Affinda Annotations API
+  phrasing_intents:
+  - id: getAllAnnotations
+    intent: List annotations on a document
+    question: Which annotations have been added to a specific document?
+  - id: createAnnotation
+    intent: Add an annotation to a document
+    question: How do I add an annotation to a document at a specific page?
+  - id: getAnnotation
+    intent: Get one annotation
+    question: What data is stored in a specific annotation?
+  - id: updateAnnotation
+    intent: Update an annotation's data
+    question: Can I change the parsed value of an existing annotation?
+  - id: deleteAnnotation
+    intent: Delete an annotation
+    question: How do I remove an annotation from a document?
+  - id: batchCreateAnnotations
+    intent: Create a batch of annotations
+    question: How do I annotate several text extracts at once?
+  - id: batchUpdateAnnotations
+    intent: Update a batch of annotations
+    question: Can I edit many annotations in a single request?
+  - id: batchDeleteAnnotations
+    intent: Delete a batch of annotations
+    question: How do I remove several annotations at once?
+  phrasing_ops: 8
   slug: affinda-annotations-api
 - baseURL_template: https://{region}.affinda.com
   baseurl_source: spec_template
   description: Track the status and findings of validation rules attached to parsed documents. Validation results record passes, failures, and remediation context for field-level rules and inform the embeddable vali
   name: Affinda Validation Results API
+  phrasing_intents:
+  - id: getAllValidationResults
+    intent: List validation results for a document
+    question: Which validation rules failed on a particular document?
+  - id: createValidationResult
+    intent: Record a validation result for a document
+    question: How do I record that a validation rule passed or failed on a document?
+  - id: getValidationResult
+    intent: Get one validation result
+    question: What annotations and message does a specific validation result have?
+  - id: updateValidationResult
+    intent: Update a validation result
+    question: Can I change the message on an existing validation result?
+  - id: deleteValidationResult
+    intent: Delete a validation result
+    question: Can I remove a validation result I recorded by mistake?
+  - id: batchCreateValidationResults
+    intent: Bulk upload validation results
+    question: How do I upload many validation results in one request?
+  - id: batchDeleteValidationResults
+    intent: Delete many validation results at once
+    question: Can I remove several validation results in one request?
+  phrasing_ops: 7
   slug: affinda-validation-results-api
 - baseURL_template: https://{region}.affinda.com
   baseurl_source: spec_template
   description: Tag management for parsed documents. Tags can be arbitrarily attached to documents to support routing, segmentation, search filters, and downstream workflow triggers. Supports batch-add and batch-remo
   name: Affinda Tags API
+  phrasing_intents:
+  - id: getAllTags
+    intent: List document tags
+    question: What tags have I created for grouping documents?
+  - id: createTag
+    intent: Create a document tag
+    question: How do I create a new tag to group documents?
+  - id: getTag
+    intent: Get a document tag
+    question: What is the name of a specific tag?
+  - id: updateTag
+    intent: Rename or move a document tag
+    question: Can I rename an existing tag?
+  - id: deleteTag
+    intent: Delete a document tag
+    question: How do I delete a tag I no longer use?
+  - id: batchAddTag
+    intent: Tag several documents at once
+    question: How do I tag a batch of documents with the same tag?
+  - id: batchRemoveTag
+    intent: Untag several documents at once
+    question: How do I remove a tag from many documents in one call?
+  phrasing_ops: 7
   slug: affinda-tags-api
 - baseURL_template: https://{region}.affinda.com
   baseurl_source: spec_template
   description: Retrieve daily credits consumption for the organization across all workspaces and document types. Used for billing reconciliation, budget tracking, and FinOps reporting.
   name: Affinda Usage API
+  phrasing_intents:
+  - id: getUsage
+    intent: Get daily credit usage for an organization
+    question: How many credits has my organization used each day?
+  phrasing_ops: 1
   slug: affinda-usage-api
 - baseURL_template: https://{region}.affinda.com
   baseurl_source: spec_template
   description: Resthook-style webhook subscriptions for document parsing events. Create a subscription, receive a probe payload, and call the activation endpoint to confirm the receiver. Affinda delivers events such
   name: Affinda Webhooks API
+  phrasing_intents:
+  - id: getAllResthookSubscriptions
+    intent: List my resthook subscriptions
+    question: Which webhook subscriptions have I set up?
+  - id: createResthookSubscription
+    intent: Subscribe a URL to an event
+    question: How do I get notified by webhook when a document is processed?
+  - id: getResthookSubscription
+    intent: Get a resthook subscription
+    question: What event and URL does a given webhook subscription use?
+  - id: updateResthookSubscription
+    intent: Change a resthook subscription
+    question: Can I change the event a webhook subscription listens for?
+  - id: deleteResthookSubscription
+    intent: Delete a resthook subscription
+    question: How do I stop a webhook subscription?
+  - id: activateResthookSubscription
+    intent: Confirm a webhook subscription
+    question: How do I confirm a webhook subscription after receiving the secret?
+  phrasing_ops: 6
   slug: affinda-webhooks-api
 - baseURL_template: https://{region}.affinda.com
   baseurl_source: spec_template
   description: Resume search, job description search, and matching across parsed-document indexes. Score candidates against a job description (or vice versa), retrieve match details, configure search and embed param
   name: Affinda Search and Match API
+  phrasing_intents:
+  - id: createDocumentFromData
+    intent: Create a resume or job description from data
+    question: How do I create a resume or job description without uploading a file?
+  - id: updateDocumentData
+    intent: Update a resume or job description's data
+    question: Can I change the data of a resume or job description I already created?
+  - id: listOccupationGroups
+    intent: List searchable occupation groups
+    question: Which occupation groups can I search through?
+  - id: createResumeSearch
+    intent: Match resumes against a job description
+    question: How do I find candidates who match a parsed job description?
+  - id: getResumeSearchDetail
+    intent: Get detailed resume match scores
+    question: Which resume criteria does a candidate match or miss?
+  - id: getResumeSearchConfig
+    intent: Get the resume search tool config
+    question: What fields and weights does my resume search tool use?
+  - id: updateResumeSearchConfig
+    intent: Change the resume search tool config
+    question: Can I change which fields the resume search tool displays?
+  - id: createResumeSearchEmbedUrl
+    intent: Create a URL to embed the resume search tool
+    question: How do I embed the resume search tool on my website?
+  phrasing_ops: 24
   slug: affinda-search-match-api
 - baseURL_template: https://{region}.affinda.com
   baseurl_source: spec_template
   description: Hidden endpoints not intended for public use. These endpoints include Splitting, Extractor, Organization, and Workspace Memberships & Usage functionality.
   name: Affinda Add x-hidden to endpoints API
+  phrasing_intents:
+  - id: createOrganization
+    intent: Create an organization
+    question: How do I create a new organization?
+  - id: updateOrganization
+    intent: Update an organization's details
+    question: How do I rename an organization?
+  - id: deleteOrganization
+    intent: Delete an organization
+    question: How do I delete an organization?
+  - id: getAllOrganizationMemberships
+    intent: List organization memberships
+    question: Who are the members of my organization?
+  - id: getOrganizationMembership
+    intent: Get an organization membership
+    question: What role does a specific member hold in my organization?
+  - id: updateOrganizationMembership
+    intent: Change a member's role in an organization
+    question: How do I promote a member to admin in my organization?
+  - id: deleteOrganizationMembership
+    intent: Remove a member from an organization
+    question: How do I remove a member from my organization?
+  phrasing_ops: 7
   slug: affinda-add-x-hidden-to-endpoints-api
 - baseURL_template: https://{region}.affinda.com
   baseurl_source: spec_template
   description: Deprecated endpoints that are maintained for backward compatibility. These endpoints include Data Point, Collection, and Users functionality that has been superseded by newer APIs.
   name: Affinda Deprecated End Points API
+  phrasing_intents:
+  - id: getAllCollections
+    intent: List document collections
+    question: Which document collections exist in my workspace?
+  - id: createCollection
+    intent: Create a document collection
+    question: How do I create a new collection to store extracted fields?
+  - id: getCollection
+    intent: Get a document collection
+    question: What fields and settings does a particular collection have?
+  - id: updateCollection
+    intent: Update a document collection
+    question: Can I change the date format preference of an existing collection?
+  - id: deleteCollection
+    intent: Delete a document collection
+    question: How do I delete a collection I no longer use?
+  - id: createDataFieldForCollection
+    intent: Add a field and data point to a collection
+    question: How do I add a new field to a collection along with a data point?
+  - id: getDataFieldForCollection
+    intent: Get a collection field linked to a data point
+    question: What field is a given data point linked to in a collection?
+  - id: updateDataFieldForCollection
+    intent: Update a collection field linked to a data point
+    question: Can I make a collection field mandatory or change its label?
+  phrasing_ops: 31
   slug: affinda-deprecated-end-points-api
 - baseURL_template: https://{region}.affinda.com
   baseurl_source: spec_template
   description: The Document API - Extractor API from Affinda — 2 operation(s) for document api - extractor.
   name: Affinda Document API - Extractor API
+  phrasing_intents:
+  - id: getAllExtractors
+    intent: List document extractors
+    question: Which custom and off-the-shelf extractors do I have?
+  - id: createExtractor
+    intent: Create a custom extractor
+    question: How do I build a custom extractor for a document type?
+  - id: getExtractor
+    intent: Get a document extractor
+    question: What fields does a particular extractor return?
+  - id: updateExtractor
+    intent: Update a document extractor
+    question: Can I rename an existing extractor?
+  - id: deleteExtractor
+    intent: Delete a document extractor
+    question: How do I remove an extractor I no longer use?
+  phrasing_ops: 5
   slug: affinda-document-api-extractor-api
 - baseURL_template: https://{region}.affinda.com
   baseurl_source: spec_template
   description: The Document API - Splitting API from Affinda — 3 operation(s) for document api - splitting.
   name: Affinda Document API - Splitting API
+  phrasing_intents:
+  - id: getAllDocumentSplitters
+    intent: List document splitting rules
+    question: Which document splitting rules are available to me?
+  - id: getDocumentSplitter
+    intent: Get one document splitting rule
+    question: How do I view the settings of a single document splitter?
+  - id: editDocumentPages
+    intent: Split, merge, rotate or delete document pages
+    question: How do I split a multi-page document into several documents?
+  phrasing_ops: 3
   slug: affinda-document-api-splitting-api
 - baseURL_template: https://{region}.affinda.com
   baseurl_source: spec_template
   description: The Organization API - Invitation API from Affinda — 3 operation(s) for organization api - invitation.
   name: Affinda Organization API - Invitation API
+  phrasing_intents:
+  - id: getAllInvitations
+    intent: List organization invitations
+    question: Which organization invitations have I sent or received?
+  - id: createInvitation
+    intent: Invite someone to an organization
+    question: How do I invite a new person to my organization?
+  - id: getInvitation
+    intent: Get an organization invitation
+    question: What are the details of a specific organization invitation?
+  - id: updateInvitation
+    intent: Change an organization invitation
+    question: Can I change the role on an invitation I already sent?
+  - id: deleteInvitation
+    intent: Delete an organization invitation
+    question: How do I withdraw an invitation I sent?
+  - id: getInvitationByToken
+    intent: View an organization invitation by token
+    question: Can someone who hasn't logged in view an organization invitation?
+  - id: respondToInvitation
+    intent: Accept or decline an organization invitation
+    question: How do I accept or decline an organization invitation?
+  phrasing_ops: 7
   slug: affinda-organization-api-invitation-api
 arazzos:
 - description: Create a workspace and collection, then add a custom data field plus data point to the collection.
@@ -216,7 +544,11 @@ arazzos:
 - description: List an organization's workspaces, then pull a daily credit-consumption report scoped to the first workspace.
   name: Affinda Workspace Usage Report
   slug: affinda-workspace-usage-report-workflow
-artifact_total: 123
+artifact_total: 182
+asyncapis:
+- description: ''
+  name: Affinda Webhooks
+  slug: affinda-webhooks
 collections:
 - collection_type: postman
   name: Affinda Annotations API
@@ -321,6 +653,107 @@ collections:
   name: Affinda Annotations Add x-hidden to endpoints Workspaces API
   slug: open-affinda-workspaces-api
 common:
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.affinda.com/privacy-and-data-protection-policy
+- group: design
+  href: https://artifacts.apis.io/affinda/rules/affinda-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/affinda-rules.yml
+- group: design
+  href: https://artifacts.apis.io/affinda/rules/affinda-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/affinda-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/affinda/vocabulary/affinda-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/affinda-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/affinda/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/affinda/asyncapi/affinda-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/affinda-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/affinda/data-model/affinda-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/affinda-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/affinda/errors/affinda-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/affinda-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/affinda/conformance/affinda-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/affinda-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/affinda/overlays/affinda-add-x-hidden-to-endpoints-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/affinda-add-x-hidden-to-endpoints-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/affinda/llms/affinda-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/affinda-llms.txt
+- group: other
+  href: https://artifacts.apis.io/affinda/a2a/affinda-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/affinda-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/affinda/mcp/affinda-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/affinda-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/affinda/well-known/affinda-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/affinda-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/affinda/hosts/affinda-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/affinda-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/affinda/integrations/affinda-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/affinda-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/affinda/vendors/affinda-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/affinda-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/affinda/packages/affinda-packages.yml
+  title: ''
+  type: Packages
+  url: packages/affinda-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.affinda.com/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.affinda.com/news/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.affinda.com/team/
 - group: company
   title: ''
   type: Website
@@ -549,10 +982,6 @@ common:
   title: ''
   type: Blog
   url: https://www.affinda.com/blog
-- group: learn
-  title: ''
-  type: Academy
-  url: https://www.affinda.com/affinda-academy
 - group: operate
   title: ''
   type: Support
@@ -565,14 +994,6 @@ common:
   title: ''
   type: Security
   url: https://www.affinda.com/security
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.affinda.com/legal/terms-of-use
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.affinda.com/legal/privacy-policy
 - group: build
   title: ''
   type: GitHubOrganization
@@ -632,6 +1053,10 @@ common:
   title: ''
   type: FinOps
   url: finops/affinda-finops.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/affinda/skills
 created: '2026-05-25T00:00:00.000Z'
 description: Affinda is an Intelligent Document Processing (IDP) platform that uses AI to extract structured data from documents — resumes, invoices, receipts, contracts, passports, IDs, and custom document types. The v3 REST API exposes document upload and parsing, document type configuration, workspaces, collections, data sources for master-data matching, validation results, annotations for human-in-the-loop review, webhooks via resthook subscriptions, daily usage reporting, and resume / job-description search and match for recruitment workflows. The platform is deployed across AUS/Global, US, and EU regions for data residency, holds SOC 2 Type II and ISO 27001:2022 certification, and ships official Python, TypeScript, .NET, and Java SDKs alongside a skill.md file for AI coding agents.
 examples:
@@ -685,18 +1110,186 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/affinda.png
 json_schemas:
+- name: AnnotationCreate
+  property_count: 10
+  slug: affinda-annotation-create
 - name: Affinda Annotation
   property_count: 15
   slug: affinda-annotation
+- name: AnnotationUpdate
+  property_count: 10
+  slug: affinda-annotation-update
+- name: AnnotationWithValidationResults
+  property_count: 17
+  slug: affinda-annotation-with-validation-results
+- name: ApiUserWithKey
+  property_count: 8
+  slug: affinda-api-user-with-key
+- name: BatchAddTagRequest
+  property_count: 2
+  slug: affinda-batch-add-tag-request
+- name: BatchDeleteAnnotationsResponse
+  property_count: 1
+  slug: affinda-batch-delete-annotations-response
+- name: BatchDeleteValidationResultsRequest
+  property_count: 1
+  slug: affinda-batch-delete-validation-results-request
+- name: BatchRemoveTagRequest
+  property_count: 2
+  slug: affinda-batch-remove-tag-request
+- name: CollectionCreate
+  property_count: 14
+  slug: affinda-collection-create
+- name: Collection
+  property_count: 21
+  slug: affinda-collection
+- name: DataField
+  property_count: 3
+  slug: affinda-data-field
+- name: DataPointChoiceReplaceResponse
+  property_count: 4
+  slug: affinda-data-point-choice-replace-response
+- name: DataPoint
+  property_count: 14
+  slug: affinda-data-point
+- name: DocumentEditRequest
+  property_count: 1
+  slug: affinda-document-edit-request
+- name: DocumentEditResponse
+  property_count: 0
+  slug: affinda-document-edit-response
 - name: Affinda Document
   property_count: 3
   slug: affinda-document
+- name: DocumentSplitter
+  property_count: 6
+  slug: affinda-document-splitter
+- name: DocumentTypeCreate
+  property_count: 3
+  slug: affinda-document-type-create
+- name: DocumentType
+  property_count: 5
+  slug: affinda-document-type
+- name: DocumentTypeUpdate
+  property_count: 2
+  slug: affinda-document-type-update
+- name: ExtractorCreate
+  property_count: 7
+  slug: affinda-extractor-create
+- name: Extractor
+  property_count: 11
+  slug: affinda-extractor
+- name: ExtractorUpdate
+  property_count: 6
+  slug: affinda-extractor-update
+- name: InvitationCreate
+  property_count: 3
+  slug: affinda-invitation-create
+- name: InvitationResponse
+  property_count: 1
+  slug: affinda-invitation-response
+- name: Invitation
+  property_count: 9
+  slug: affinda-invitation
+- name: InvitationUpdate
+  property_count: 1
+  slug: affinda-invitation-update
 - name: Affinda Invoice
   property_count: 27
   slug: affinda-invoice
+- name: JobDescriptionSearchConfig
+  property_count: 30
+  slug: affinda-job-description-search-config
+- name: JobDescriptionSearchDetail
+  property_count: 9
+  slug: affinda-job-description-search-detail
+- name: MappingDataSourceCreate
+  property_count: 7
+  slug: affinda-mapping-data-source-create
+- name: MappingDataSource
+  property_count: 7
+  slug: affinda-mapping-data-source
+- name: OrganizationCreate
+  property_count: 3
+  slug: affinda-organization-create
+- name: OrganizationMembership
+  property_count: 4
+  slug: affinda-organization-membership
+- name: OrganizationMembershipUpdate
+  property_count: 1
+  slug: affinda-organization-membership-update
+- name: Organization
+  property_count: 8
+  slug: affinda-organization
+- name: OrganizationUpdate
+  property_count: 4
+  slug: affinda-organization-update
+- name: PaginatedResponse
+  property_count: 3
+  slug: affinda-paginated-response
+- name: PydanticModelsResponse
+  property_count: 1
+  slug: affinda-pydantic-models-response
+- name: ResthookSubscriptionCreate
+  property_count: 5
+  slug: affinda-resthook-subscription-create
+- name: ResthookSubscription
+  property_count: 9
+  slug: affinda-resthook-subscription
+- name: ResthookSubscriptionUpdate
+  property_count: 4
+  slug: affinda-resthook-subscription-update
+- name: ResumeData
+  property_count: 25
+  slug: affinda-resume-data
 - name: Affinda Resume
   property_count: 15
   slug: affinda-resume
+- name: ResumeSearchConfig
+  property_count: 30
+  slug: affinda-resume-search-config
+- name: ResumeSearchDetail
+  property_count: 9
+  slug: affinda-resume-search-detail
+- name: ResumeSearchParameters
+  property_count: 39
+  slug: affinda-resume-search-parameters
+- name: TagCreate
+  property_count: 2
+  slug: affinda-tag-create
+- name: Tag
+  property_count: 4
+  slug: affinda-tag
+- name: TagUpdate
+  property_count: 2
+  slug: affinda-tag-update
+- name: UsageResponse
+  property_count: 6
+  slug: affinda-usage-response
+- name: ValidationResultCreate
+  property_count: 5
+  slug: affinda-validation-result-create
+- name: ValidationResult
+  property_count: 6
+  slug: affinda-validation-result
+- name: ValidationResultUpdate
+  property_count: 5
+  slug: affinda-validation-result-update
+- name: WorkspaceCreate
+  property_count: 8
+  slug: affinda-workspace-create
+- name: WorkspaceMembershipCreate
+  property_count: 2
+  slug: affinda-workspace-membership-create
+- name: WorkspaceMembership
+  property_count: 3
+  slug: affinda-workspace-membership
+- name: Workspace
+  property_count: 14
+  slug: affinda-workspace
+- name: WorkspaceUpdate
+  property_count: 7
+  slug: affinda-workspace-update
 jsonld:
 - class_count: 0
   name: Affinda Context
@@ -711,18 +1304,18 @@ modified: '2026-05-25'
 name: Affinda
 nav: Providers
 network: true
-overview: 'Affinda publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Documents API, Document Types API, Workspaces API, and 13 more. Tagged areas include Artificial Intelligence, Document Processing, Intelligent Document Processing, OCR, and Resume Parsing.
+overview: 'Affinda publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Documents API, Document Types API, Workspaces API, and 13 more. Tagged areas include Artificial Intelligence, Document Processing, Intelligent Document Processing, OCR, and Resume Parsing.
 
 
-  The Affinda catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Affinda catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Affinda''s developer surface includes authentication, developer portal, documentation, getting-started guide, API reference, pricing, signup flow, and 60 more developer resources.'
+  Affinda''s developer surface includes authentication, developer portal, documentation, getting-started guide, API reference, pricing, signup flow, and 79 more developer resources.'
 plans:
 - name: Affinda Plans Pricing
   plan_count: 3
   slug: affinda-plans-pricing
-random_paper: 11
+random_paper: 13
 rate_limits:
 - limit_count: 2
   name: Affinda Rate Limits
@@ -753,7 +1346,7 @@ rules:
   slug: affinda-rules
 score:
   band: strong
-  composite: 58.8
+  composite: 64.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -768,42 +1361,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.3
+    base: 64.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.8
+    uncapped: 64.44
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 66.9
+    artifact_dirs: 42
+    catalog_earned: 75.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 48.1
+    catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.6
   facets:
     access_clarity: 57.4
-    contract_governance: 13.6
-    contract_quality: 71.8
-    developer_ergonomics: 79.0
-    discoverability: 71.7
-    operational_transparency: 40.5
+    contract_governance: 31.8
+    contract_quality: 81.9
+    developer_ergonomics: 72.7
+    discoverability: 75.0
+    operational_transparency: 54.8
   previous_composite: 58.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 93.8
       total: 16
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
     score: 18.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -821,6 +1416,12 @@ security:
   name: Affinda Trust Center
   slug: affinda-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
+skill_count: 2
+skills:
+- name: affinda-manage-tags
+  slug: affinda-manage-tags
+- name: affinda-upload-and-retrieve-document
+  slug: affinda-upload-and-retrieve-document
 slug: affinda
 tags:
 - Artificial Intelligence

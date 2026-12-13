@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: near-conformant
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-28'
+  score: 24.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Use /.well-known/x402-listing for the complete endpoint catalog, including each resource's schema, example, use cases, freshness, and accepted payment options. This OpenAPI document describes the prim
@@ -63,7 +65,7 @@ apis:
   description: Use /.well-known/x402-listing for the complete endpoint catalog, including each resource's schema, example, use cases, freshness, price, and accepted payment options. This OpenAPI document describes t
   name: Saylor Innovations Agent API API
   slug: saylor-innovations-agent-api-api
-artifact_total: 15
+artifact_total: 14
 common:
 - group: operate
   href: https://artifacts.apis.io/saylorinnovations-com/rate-limits/saylorinnovations-com-rate-limits.yml
@@ -184,7 +186,7 @@ plans:
 - name: saylorinnovations-com Plans Pricing
   plan_count: 11
   slug: saylorinnovations-com-plans-pricing
-random_paper: 2
+random_paper: 26
 rate_limits:
 - limit_count: 1
   name: saylorinnovations-com Rate Limits
@@ -202,21 +204,16 @@ rules:
     info: 1
     warn: 0
   slug: saylorinnovations-com-rules
-scopes:
-- name: saylorinnovations-com Scopes
-  scope_count: 0
-  slug: saylorinnovations-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 38.0
+  composite: 31.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: -0.06
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 14.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -224,9 +221,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.7
+    base: 32.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.99
+    uncapped: 31.58
   coverage:
     artifact_dirs: 26
     catalog_earned: 62.0
@@ -234,12 +231,12 @@ score:
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -6.4
   facets:
-    access_clarity: 51.1
+    access_clarity: 38.3
     contract_governance: 19.7
     contract_quality: 28.6
-    developer_ergonomics: 35.0
+    developer_ergonomics: 26.0
     discoverability: 75.0
     operational_transparency: 19.0
   needs_work:
@@ -258,10 +255,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 14.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 0.0

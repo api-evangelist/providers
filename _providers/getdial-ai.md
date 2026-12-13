@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-11-28'
+  score: 44.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Dial provides a communication stack for AI agents via a REST API.
@@ -174,6 +176,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://getdial.ai/privacy
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://getdial.ai/.well-known/agent-skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -205,15 +211,15 @@ overview: 'Dial is listed with 1 API on the [APIs.io](https://apis.io/) network.
   The Dial catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Dial''s developer surface includes getting-started guide, API reference, CLI, changelog, authentication, documentation, engineering blog, and 19 more developer resources.'
+  Dial''s developer surface includes getting-started guide, API reference, CLI, changelog, authentication, documentation, engineering blog, and 20 more developer resources.'
 plans:
 - name: Dial Plans Pricing
   plan_count: 4
   slug: getdial-ai-plans-pricing
-random_paper: 15
+random_paper: 25
 score:
   band: developing
-  composite: 48.3
+  composite: 49.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -222,22 +228,22 @@ score:
       mean: 15.1
       score: 22.7
       weight: 0.15
-    base: 47.19
+    base: 48.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.33
+    uncapped: 49.79
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.5
   facets:
     access_clarity: 61.7
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 57.1
+    developer_ergonomics: 64.4
     discoverability: 85.0
     operational_transparency: 35.7
   needs_work:
@@ -256,13 +262,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/getdial-ai/getdial-ai-2026-12-08T212031.png
 security:
 - kind: authentication
   name: Dial Authentication

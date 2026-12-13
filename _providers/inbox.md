@@ -18,6 +18,6 @@ layout: provider
 name: inbox
 nav: Providers
 network: true
-random_paper: 24
+random_paper: 12
 slug: inbox
 ---

@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.1
-  scored_at: '2026-11-28'
+  score: 48.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
@@ -58,85 +60,254 @@ apis:
   baseurl_source: declared
   description: The company API from snoopscan-com — 1 operation(s) for company.
   name: snoopscan-com Company API
+  phrasing_intents:
+  - id: company_v1_company_post
+    intent: Extract company details from a URL
+    question: How do I get a company's details from its website?
+  phrasing_ops: 1
   slug: snoopscan-com-company-api
 - baseURL: https://api.snoopscan.com
   baseurl_source: declared
   description: The crawl API from snoopscan-com — 8 operation(s) for crawl.
   name: snoopscan-com Crawl API
+  phrasing_intents:
+  - id: start_crawl_v1_crawl_post
+    intent: Start a crawl of a website
+    question: How do I crawl a whole website and its links?
+  - id: crawl_status_v1_crawl__job_id__get
+    intent: Check a crawl job's status
+    question: Has my crawl finished yet?
+  - id: cancel_crawl_v1_crawl__job_id__delete
+    intent: Cancel a crawl job
+    question: How do I stop a crawl that is taking too long?
+  - id: crawl_pages_v1_crawl__job_id__pages_get
+    intent: List pages a crawl fetched
+    question: Which pages did my crawl actually fetch?
+  - id: crawl_errors_v1_crawl__job_id__errors_get
+    intent: List pages a crawl failed to read
+    question: Why did my crawl miss some pages?
+  - id: start_batch_v1_batch_scrape_post
+    intent: Start a batch scrape of URLs
+    question: How do I scrape many pages in one job?
+  - id: batch_status_v1_batch__job_id__get
+    intent: Check a batch scrape job's status
+    question: Has my batch scrape finished?
+  - id: batch_pages_v1_batch__job_id__pages_get
+    intent: List pages a batch scrape fetched
+    question: Which pages did my batch scrape actually fetch?
+  phrasing_ops: 9
   slug: snoopscan-com-crawl-api
 - baseURL: https://api.snoopscan.com
   baseurl_source: declared
   description: The domain API from snoopscan-com — 4 operation(s) for domain.
   name: snoopscan-com Domain API
+  phrasing_intents:
+  - id: domain_intelligence_v1_domain_post
+    intent: Get domain intelligence
+    question: Can I get registration, DNS and backlink data for a domain?
+  - id: domain_report_v1_domain_report_post
+    intent: Get a buyer's report on a domain
+    question: What are the key findings and concerns about buying a domain?
+  - id: domain_history_snapshots_v1_domain_history_snapshots_post
+    intent: Load pending domain history snapshots
+    question: How do I load the archived snapshots a domain report left pending?
+  - id: domain_screen_v1_domain_screen_post
+    intent: Check which domains can be registered
+    question: Can I check whether a batch of domain names are available?
+  phrasing_ops: 4
   slug: snoopscan-com-domain-api
 - baseURL: https://api.snoopscan.com
   baseurl_source: declared
   description: The extract API from snoopscan-com — 2 operation(s) for extract.
   name: snoopscan-com Extract API
+  phrasing_intents:
+  - id: extract_structured_v1_extract_post
+    intent: Extract structured data from web pages
+    question: How do I turn a batch of web pages into structured JSON?
+  - id: search_v1_search_post
+    intent: Search the web and scrape results
+    question: How do I search the web and get each result's page content?
+  phrasing_ops: 2
   slug: snoopscan-com-extract-api
 - baseURL: https://api.snoopscan.com
   baseurl_source: declared
   description: The fetch API from snoopscan-com — 1 operation(s) for fetch.
   name: snoopscan-com Fetch API
+  phrasing_intents:
+  - id: fetch_bytes_v1_fetch_get
+    intent: Fetch raw bytes from a web page
+    question: How do I get the raw bytes of a web page?
+  phrasing_ops: 1
   slug: snoopscan-com-fetch-api
 - baseURL: https://api.snoopscan.com
   baseurl_source: declared
   description: The leads API from snoopscan-com — 3 operation(s) for leads.
   name: snoopscan-com Leads API
+  phrasing_intents:
+  - id: start_leads_v1_leads_post
+    intent: Start a Leads job
+    question: How do I kick off a Leads job to extract data?
+  - id: leads_sources_v1_leads_sources_get
+    intent: List Find Leads sources for a country
+    question: Which sources does Find Leads search for a given country?
+  - id: leads_status_v1_leads__job_id__get
+    intent: Get a Find Leads run's status and leads
+    question: Has my Find Leads run finished, and how many leads did it find?
+  - id: cancel_leads_v1_leads__job_id__delete
+    intent: Cancel a Find Leads run
+    question: How do I stop a Find Leads run that's still running?
+  phrasing_ops: 4
   slug: snoopscan-com-leads-api
 - baseURL: https://api.snoopscan.com
   baseurl_source: declared
   description: The mentions API from snoopscan-com — 6 operation(s) for mentions.
   name: snoopscan-com Mentions API
+  phrasing_intents:
+  - id: create_watch_v1_mentions_watches_post
+    intent: Create a keyword watch
+    question: How do I watch for mentions of my brand or competitors?
+  - id: list_watches_v1_mentions_watches_get
+    intent: List keyword watches
+    question: Which keyword watches have I set up?
+  - id: get_watch_v1_mentions_watches__watch_id__get
+    intent: Get a keyword watch
+    question: What keywords and settings does a specific watch use?
+  - id: update_watch_v1_mentions_watches__watch_id__patch
+    intent: Update a keyword watch
+    question: Can I change the keywords or platforms on an existing watch?
+  - id: delete_watch_v1_mentions_watches__watch_id__delete
+    intent: Delete a keyword watch
+    question: How do I stop watching a keyword and delete the watch?
+  - id: test_saved_watch_v1_mentions_watches__watch_id__test_post
+    intent: Test a saved watch
+    question: Can I see what a saved watch would find before saving it?
+  - id: test_keywords_v1_mentions_test_post
+    intent: Test keywords without saving
+    question: How do I try a set of keywords before saving a watch?
+  - id: list_mentions_v1_mentions_get
+    intent: List mentions
+    question: What mentions have been found for a watch?
+  phrasing_ops: 9
   slug: snoopscan-com-mentions-api
 - baseURL: https://api.snoopscan.com
   baseurl_source: declared
   description: The monitor API from snoopscan-com — 4 operation(s) for monitor.
   name: snoopscan-com Monitor API
+  phrasing_intents:
+  - id: create_monitor_v1_monitor_post
+    intent: Start monitoring a page
+    question: How do I start watching a website for changes?
+  - id: list_monitors_v1_monitor_get
+    intent: List my monitors
+    question: Which web pages am I monitoring?
+  - id: get_monitor_v1_monitor__monitor_id__get
+    intent: Get a monitor
+    question: What URL and interval does a specific monitor use?
+  - id: delete_monitor_v1_monitor__monitor_id__delete
+    intent: Delete a monitor
+    question: How do I stop monitoring a page for good?
+  - id: run_now_v1_monitor__monitor_id__run_post
+    intent: Run a monitor now
+    question: Can I trigger a monitor check right away instead of waiting for its schedule?
+  - id: list_checks_v1_monitor__monitor_id__checks_get
+    intent: List a monitor's checks
+    question: What changes has a monitor found over time?
+  phrasing_ops: 6
   slug: snoopscan-com-monitor-api
 - baseURL: https://api.snoopscan.com
   baseurl_source: declared
   description: The parse API from snoopscan-com — 1 operation(s) for parse.
   name: snoopscan-com Parse API
+  phrasing_intents:
+  - id: parse_document_v1_parse_post
+    intent: Parse a web page into markdown
+    question: How do I turn a public web page into clean markdown?
+  phrasing_ops: 1
   slug: snoopscan-com-parse-api
 - baseURL: https://api.snoopscan.com
   baseurl_source: declared
   description: The places API from snoopscan-com — 1 operation(s) for places.
   name: snoopscan-com Places API
+  phrasing_intents:
+  - id: places_search_v1_places_search_post
+    intent: Search places and their contact details
+    question: How do I find businesses and their contact information on a web page?
+  phrasing_ops: 1
   slug: snoopscan-com-places-api
 - baseURL: https://api.snoopscan.com
   baseurl_source: declared
   description: The platforms API from snoopscan-com — 2 operation(s) for platforms.
   name: snoopscan-com Platforms API
+  phrasing_intents:
+  - id: products_v1_products_post
+    intent: List a store's products
+    question: What products does a store sell, with prices and stock?
+  - id: posts_v1_posts_post
+    intent: List a blog's posts
+    question: What posts has a blog published, newest first?
+  phrasing_ops: 2
   slug: snoopscan-com-platforms-api
 - baseURL: https://api.snoopscan.com
   baseurl_source: declared
   description: The scrape API from snoopscan-com — 1 operation(s) for scrape.
   name: snoopscan-com Scrape API
+  phrasing_intents:
+  - id: scrape_v1_scrape_post
+    intent: Scrape a web page into markdown or JSON
+    question: How do I turn a news article into clean markdown?
+  phrasing_ops: 1
   slug: snoopscan-com-scrape-api
 - baseURL: https://api.snoopscan.com
   baseurl_source: declared
   description: The serp API from snoopscan-com — 1 operation(s) for serp.
   name: snoopscan-com Serp API
+  phrasing_intents:
+  - id: serp_search_v1_serp_post
+    intent: Get Google SERP results for a keyword
+    question: What does Google show for a keyword in a given country?
+  phrasing_ops: 1
   slug: snoopscan-com-serp-api
 - baseURL: https://api.snoopscan.com
   baseurl_source: declared
   description: The social API from snoopscan-com — 2 operation(s) for social.
   name: snoopscan-com Social API
+  phrasing_intents:
+  - id: list_social_v1_social_get
+    intent: List the social endpoints
+    question: Which social endpoints does SnoopScan offer?
+  - id: run_social_v1_social__platform___endpoint__post
+    intent: Run a social endpoint
+    question: How do I fetch data from a social endpoint like Twitter or Instagram?
+  phrasing_ops: 2
   slug: snoopscan-com-social-api
 - baseURL: https://api.snoopscan.com
   baseurl_source: declared
   conformant_ops: 0
   description: The source API from snoopscan-com — 1 operation(s) for source.
   name: snoopscan-com Source API
+  phrasing_intents:
+  - id: source_offer_v1_source_get
+    intent: Get the source code of this instance
+    question: Where is the source code for this SnoopScan instance hosted?
+  phrasing_ops: 1
   slug: snoopscan-com-source-api
 - baseURL: https://api.snoopscan.com
   baseurl_source: declared
   description: The templates API from snoopscan-com — 1 operation(s) for templates.
   name: snoopscan-com Templates API
+  phrasing_intents:
+  - id: list_templates_v1_templates_get
+    intent: List extraction templates
+    question: What extraction templates are available for scraping web pages?
+  phrasing_ops: 1
   slug: snoopscan-com-templates-api
 artifact_total: 41
 common:
+- group: other
+  href: https://artifacts.apis.io/snoopscan-com/capabilities/snoopscan-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/snoopscan-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/snoopscan-com/agentic-access/snoopscan-com-agentic-access.yml
   title: ''
@@ -359,12 +530,12 @@ overview: 'snoopscan-com publishes 1 API contract, indexed on the [APIs.io](http
   The snoopscan-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  snoopscan-com''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, pricing, and 25 more developer resources.'
+  snoopscan-com''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, pricing, and 26 more developer resources.'
 plans:
 - name: snoopscan-com Plans Pricing
   plan_count: 5
   slug: snoopscan-com-plans-pricing
-random_paper: 18
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: snoopscan-com Rate Limits
@@ -384,7 +555,7 @@ rules:
   slug: snoopscan-com-rules
 score:
   band: developing
-  composite: 52.8
+  composite: 51.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -399,22 +570,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.02
+    base: 51.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.84
+    uncapped: 51.58
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.2
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
     contract_quality: 63.8
-    developer_ergonomics: 70.7
+    developer_ergonomics: 64.4
     discoverability: 66.7
     operational_transparency: 0.0
   needs_work:
@@ -440,8 +611,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

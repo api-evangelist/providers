@@ -35,6 +35,11 @@ apis:
   slug: flatratebook-com-mcp-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/flatratebook-com/capabilities/flatratebook-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/flatratebook-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/flatratebook-com/agentic-access/flatratebook-com-agentic-access.yml
   title: ''
@@ -167,12 +172,12 @@ overview: 'FlatRateBook publishes 1 API contract, indexed on the [APIs.io](https
   The FlatRateBook catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  FlatRateBook''s developer surface includes support, pricing, authentication, and 21 more developer resources.'
+  FlatRateBook''s developer surface includes support, pricing, authentication, and 22 more developer resources.'
 plans:
 - name: FlatRateBook Plans Pricing
   plan_count: 2
   slug: flatratebook-com-plans-pricing
-random_paper: 4
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -186,6 +191,7 @@ rules:
     info: 5
     warn: 1
   slug: flatratebook-com-rules
+screenshot: https://apis.io/screenshots/flatratebook-com/flatratebook-com-2026-12-08T205820.png
 security:
 - kind: authentication
   name: FlatRateBook Authentication

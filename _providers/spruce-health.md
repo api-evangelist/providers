@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.9
-  scored_at: '2026-11-28'
+  score: 50.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -57,76 +59,238 @@ apis:
   baseurl_source: declared
   description: The Contact Fields API from Spruce Health — 1 operation(s) for contact fields.
   name: Spruce Health Contact Fields API
+  phrasing_intents:
+  - id: ContactFields
+    intent: List contact fields on contacts
+    question: What contact fields are available on contacts in my organization?
+  - id: CreateContactField
+    intent: Create a contact field
+    question: How do I add a custom field to contacts?
+  phrasing_ops: 2
   slug: spruce-health-contact-fields-api
 - baseURL: https://api.sprucehealth.com/v1
   baseurl_source: declared
   description: The Contact Tags API from Spruce Health — 1 operation(s) for contact tags.
   name: Spruce Health Contact Tags API
+  phrasing_intents:
+  - id: ContactTags
+    intent: List contact tags
+    question: What contact tags exist in my organization?
+  - id: CreateContactTag
+    intent: Create a contact tag
+    question: How do I create a tag to label contacts?
+  phrasing_ops: 2
   slug: spruce-health-contact-tags-api
 - baseURL: https://api.sprucehealth.com/v1
   baseurl_source: declared
   description: The Contacts API from Spruce Health — 6 operation(s) for contacts.
   name: Spruce Health Contacts API
+  phrasing_intents:
+  - id: ListContacts
+    intent: List contacts in the organization
+    question: Which contacts are in my Spruce organization?
+  - id: CreateContact
+    intent: Create a contact
+    question: How do I add a patient or colleague to my contacts?
+  - id: DeleteContact
+    intent: Delete a contact
+    question: How do I remove a contact from my organization?
+  - id: Contact
+    intent: Get a contact by ID
+    question: How do I look up one contact's details?
+  - id: UpdateContact
+    intent: Update a contact
+    question: How do I change a contact's phone number or email?
+  - id: ContactConversations
+    intent: List a contact's conversations
+    question: What conversations has a contact had with my organization?
+  - id: DeleteContactIntegrationLink
+    intent: Unlink a contact from an external system
+    question: How do I unlink a contact from an external system?
+  - id: ContactIntegrationLinks
+    intent: List a contact's integration links
+    question: Which external systems is a contact linked to?
+  phrasing_ops: 11
   slug: spruce-health-contacts-api
 - baseURL: https://api.sprucehealth.com/v1
   baseurl_source: declared
   description: The Conversation Item API from Spruce Health — 1 operation(s) for conversation item.
   name: Spruce Health Conversation Item API
+  phrasing_intents:
+  - id: DeleteConversationItem
+    intent: Delete a conversation item
+    question: How do I delete a conversation item?
+  - id: ConversationItem
+    intent: Get a conversation item
+    question: How do I read one conversation item by its id?
+  phrasing_ops: 2
   slug: spruce-health-conversation-item-api
 - baseURL: https://api.sprucehealth.com/v1
   baseurl_source: declared
   description: The Conversation Tags API from Spruce Health — 1 operation(s) for conversation tags.
   name: Spruce Health Conversation Tags API
+  phrasing_intents:
+  - id: ConversationTags
+    intent: List conversation tags
+    question: What conversation tags are available for tagging conversations?
+  - id: CreateConversationTag
+    intent: Create a conversation tag
+    question: How do I add a new tag to conversations?
+  phrasing_ops: 2
   slug: spruce-health-conversation-tags-api
 - baseURL: https://api.sprucehealth.com/v1
   baseurl_source: declared
   description: The Conversations API from Spruce Health — 4 operation(s) for conversations.
   name: Spruce Health Conversations API
+  phrasing_intents:
+  - id: ListConversations
+    intent: List conversations in the organization
+    question: Which conversations exist across the whole organization?
+  - id: CreateConversation
+    intent: Create a conversation
+    question: How do I start a secure conversation with a patient?
+  - id: Conversation
+    intent: Get a conversation
+    question: What are the details of one conversation?
+  - id: UpdateConversation
+    intent: Archive, assign or tag a conversation
+    question: How do I archive a conversation?
+  - id: ConversationItems
+    intent: List the messages in a conversation
+    question: What messages have been sent in a conversation?
+  - id: PostConversationMessage
+    intent: Send a message to a conversation
+    question: How do I send a message to a patient conversation?
+  phrasing_ops: 6
   slug: spruce-health-conversations-api
 - baseURL: https://api.sprucehealth.com/v1
   baseurl_source: declared
   description: The Internal Endpoints API from Spruce Health — 3 operation(s) for internal endpoints.
   name: Spruce Health Internal Endpoints API
+  phrasing_intents:
+  - id: InternalEndpoints
+    intent: List internal endpoints
+    question: Which phone numbers, fax numbers and email addresses can my organization use to send messages?
+  - id: PostCreateProxyCall
+    intent: Call an external number through an internal endpoint
+    question: How do I call an external phone number through one of our internal phone numbers?
+  - id: PostMessageFromEndpoint
+    intent: Send a message from an internal endpoint
+    question: How do I send a text or email from one of our internal endpoints?
+  phrasing_ops: 3
   slug: spruce-health-internal-endpoints-api
 - baseURL: https://api.sprucehealth.com/v1
   baseurl_source: declared
   description: The Media API from Spruce Health — 1 operation(s) for media.
   name: Spruce Health Media API
+  phrasing_intents:
+  - id: UploadMedia
+    intent: Upload an image, video or file
+    question: How do I attach a photo or video to a conversation message?
+  phrasing_ops: 1
   slug: spruce-health-media-api
 - baseURL: https://api.sprucehealth.com/v1
   baseurl_source: declared
   description: The Organization API from Spruce Health — 3 operation(s) for organization.
   name: Spruce Health Organization API
+  phrasing_intents:
+  - id: Organization
+    intent: Get my organization's information
+    question: What is my organization's ID?
+  - id: OrganizationMembers
+    intent: List members of my organization
+    question: Who are the members of my organization?
+  - id: OrganizationMember
+    intent: Get an organization member by id
+    question: How do I look up a teammate or team in my organization by ID?
+  phrasing_ops: 3
   slug: spruce-health-organization-api
 - baseURL: https://api.sprucehealth.com/v1
   baseurl_source: declared
   description: The Phone Lines API from Spruce Health — 2 operation(s) for phone lines.
   name: Spruce Health Phone Lines API
+  phrasing_intents:
+  - id: PhoneLines
+    intent: List the organization's phone lines
+    question: Which phone lines does our organization have?
+  - id: PhoneLine
+    intent: Get a phone line by id
+    question: How do I look up one phone line by its id?
+  phrasing_ops: 2
   slug: spruce-health-phone-lines-api
 - baseURL: https://api.sprucehealth.com/v1
   baseurl_source: declared
   description: The Saved Messages API from Spruce Health — 1 operation(s) for saved messages.
   name: Spruce Health Saved Messages API
+  phrasing_intents:
+  - id: ListSavedMessages
+    intent: List saved messages
+    question: Which saved messages exist in my organization?
+  phrasing_ops: 1
   slug: spruce-health-saved-messages-api
 - baseURL: https://api.sprucehealth.com/v1
   baseurl_source: declared
   description: The Scheduled Messages API from Spruce Health — 3 operation(s) for scheduled messages.
   name: Spruce Health Scheduled Messages API
+  phrasing_intents:
+  - id: ListConversationScheduledMessages
+    intent: List messages scheduled in a conversation
+    question: Which messages are scheduled to go out in a patient conversation?
+  - id: ScheduleConversationMessage
+    intent: Schedule a message to send in a conversation
+    question: How do I schedule a message to go out in a patient conversation at a specific time?
+  - id: ListScheduledMessages
+    intent: List messages scheduled for the organization
+    question: What messages has my organization scheduled to send?
+  - id: DeleteScheduledMessage
+    intent: Delete a scheduled message
+    question: Can I cancel a message that's already scheduled to go out?
+  phrasing_ops: 4
   slug: spruce-health-scheduled-messages-api
 - baseURL: https://api.sprucehealth.com/v1
   baseurl_source: declared
   description: The Teams API from Spruce Health — 1 operation(s) for teams.
   name: Spruce Health Teams API
+  phrasing_intents:
+  - id: TeamMembers
+    intent: List the members of a team
+    question: Who are the members of a team?
+  phrasing_ops: 1
   slug: spruce-health-teams-api
 - baseURL: https://api.sprucehealth.com/v1
   baseurl_source: declared
   description: The Transcription API from Spruce Health — 1 operation(s) for transcription.
   name: Spruce Health Transcription API
+  phrasing_intents:
+  - id: Transcription
+    intent: Get a transcription and its summary
+    question: How do I get the full text of a transcription?
+  phrasing_ops: 1
   slug: spruce-health-transcription-api
 - baseURL: https://api.sprucehealth.com/v1
   baseurl_source: declared
   description: The Webhooks API from Spruce Health — 4 operation(s) for webhooks.
   name: Spruce Health Webhooks API
+  phrasing_intents:
+  - id: ListWebhookEndpoints
+    intent: List webhook endpoints
+    question: Which webhook endpoints has my organization registered?
+  - id: CreateWebhookEndpoint
+    intent: Create a webhook endpoint
+    question: How do I register a new URL to receive webhook events?
+  - id: DeleteWebhookEndpoint
+    intent: Delete a webhook endpoint
+    question: How do I stop a webhook endpoint from receiving events?
+  - id: WebhookEndpoint
+    intent: Get a webhook endpoint
+    question: What URL and status does a specific webhook endpoint have?
+  - id: ListWebhookEndpointEvents
+    intent: List events attempted to a webhook endpoint
+    question: Which events failed to reach a webhook endpoint?
+  - id: ModifyWebhookEndpointPaused
+    intent: Pause or resume a webhook destination
+    question: How do I temporarily stop outgoing webhooks to one endpoint?
+  phrasing_ops: 6
   slug: spruce-health-webhooks-api
 artifact_total: 46
 asyncapis:
@@ -487,7 +651,7 @@ plans:
 - name: Spruce Health Price Estimates
   plan_count: 0
   slug: spruce-health-price-estimates
-random_paper: 7
+random_paper: 17
 rate_limits:
 - limit_count: 3
   name: Spruce Health Rate Limits
@@ -507,7 +671,7 @@ rules:
   slug: spruce-health-rules
 score:
   band: strong
-  composite: 65.7
+  composite: 65.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -522,9 +686,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 61.91
+    base: 61.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.68
+    uncapped: 65.4
   coverage:
     artifact_dirs: 39
     catalog_earned: 71.5
@@ -532,12 +696,12 @@ score:
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 60.0
-    developer_ergonomics: 60.1
+    developer_ergonomics: 58.7
     discoverability: 80.0
     operational_transparency: 69.0
   previous_composite: 65.7
@@ -557,8 +721,8 @@ score:
     regime: Health
     regime_id: health
     score: 23.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

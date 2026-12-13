@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,34 +46,101 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.4
-  scored_at: '2026-11-28'
+  score: 38.9
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - baseURL: https://authservices.satispay.com/g_business/v1
   baseurl_source: declared
   description: The Authentication Keys API from Satispay — 1 operation(s) for authentication keys.
   name: Satispay Authentication Keys API
+  phrasing_intents:
+  - id: keyid
+    intent: Get the KeyId for the device
+    question: How do I get the KeyId for my device to authenticate the Satispay APIs?
+  phrasing_ops: 1
   slug: satispay-authentication-keys-api
 - baseURL: https://authservices.satispay.com
   baseurl_source: contract
   description: The G Business API from Satispay — 13 operation(s) for g business.
   name: Satispay G Business API
+  phrasing_intents:
+  - id: retrive-consumer
+    intent: Look up a customer by phone number
+    question: How do I get a customer's UID from their phone number?
+  - id: retrieve-daily-closure
+    intent: Get a shop's daily closure
+    question: How do I pull the daily closure for a shop on a given date?
+  - id: retrieve-shop-profile
+    intent: Get my shop's profile
+    question: Which Satispay shop details are tied to my G Business credentials?
+  - id: create-authorization
+    intent: Request a pre-authorized payment token
+    question: How do I request a pre-authorized token for a customer?
+  - id: get-authorization
+    intent: Get a pre-authorized payment token
+    question: How do I check the status of a pre-authorized token?
+  - id: update-authorization
+    intent: Cancel or bind a pre-authorized token
+    question: How do I cancel a pre-authorized token?
+  - id: create-mqtt-certificates
+    intent: Create MQTT certificates for a shop device
+    question: How do I get a PEM certificate and private key for a shop's MQTT device?
+  - id: open-session
+    intent: Open a session from a fund lock
+    question: How do I open a session using a fund lock?
+  phrasing_ops: 14
   slug: satispay-g-business-api
 - baseURL: https://authservices.satispay.com/g_business/v1
   baseurl_source: declared
   description: The Payments API from Satispay — 6 operation(s) for payments.
   name: Satispay Payments API
+  phrasing_intents:
+  - id: create-a-payment
+    intent: Create a payment
+    question: How do I charge a customer's Satispay wallet?
+  - id: get-list-of-payments
+    intent: List shop payments
+    question: Which payments has my shop received?
+  - id: get-the-details-of-a-payment
+    intent: Get a payment
+    question: What is the status of a specific payment?
+  - id: update-a-payment
+    intent: Accept or cancel a payment
+    question: How do I accept a pending payment?
+  - id: mv-create-payment
+    intent: Create a meal voucher payment
+    question: How do I create a payment for meal vouchers?
+  - id: mv-get-payment-details
+    intent: Get a meal voucher payment
+    question: What is the status of a meal voucher payment?
+  - id: mv-update-payment
+    intent: Accept or cancel a meal voucher payment
+    question: How do I accept a pending meal voucher payment?
+  - id: fringe-create-payment
+    intent: Create a fringe benefit payment
+    question: How do I create a payment for fringe benefits?
+  phrasing_ops: 10
   slug: satispay-payments-api
 - baseURL: https://authservices.satispay.com/g_business/v1
   baseurl_source: declared
   description: The Reports API from Satispay — 1 operation(s) for reports.
   name: Satispay Reports API
+  phrasing_intents:
+  - id: create-new-report
+    intent: Request a payment fee report
+    question: How do I get a CSV or XLS report of the fees collected on my payments?
+  phrasing_ops: 1
   slug: satispay-reports-api
 - baseURL: https://authservices.satispay.com/g_business/v1
   baseurl_source: declared
   description: The Wally Services API from Satispay — 1 operation(s) for wally services.
   name: Satispay Wally Services API
+  phrasing_intents:
+  - id: testinput
+    intent: Test Wally authentication
+    question: How do I test that my Wally signature is correct?
+  phrasing_ops: 1
   slug: satispay-wally-services-api
 artifact_total: 19
 asyncapis:
@@ -302,7 +371,7 @@ plans:
 - name: Satispay Price Estimates
   plan_count: 0
   slug: satispay-price-estimates
-random_paper: 20
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Satispay Rate Limits
@@ -322,7 +391,7 @@ rules:
   slug: satispay-rules
 score:
   band: strong
-  composite: 55.1
+  composite: 54.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -337,9 +406,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.75
+    base: 53.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.07
+    uncapped: 54.73
   coverage:
     artifact_dirs: 34
     catalog_earned: 59.5
@@ -347,12 +416,12 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 54.9
-    developer_ergonomics: 73.2
+    developer_ergonomics: 71.5
     discoverability: 80.0
     operational_transparency: 28.6
   jurisdiction:
@@ -385,8 +454,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 33.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

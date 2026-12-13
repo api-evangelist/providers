@@ -21,10 +21,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.3
-  scored_at: '2026-11-28'
+  score: 37.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 47
   human_in_the_loop: 0
@@ -383,7 +385,7 @@ plans:
 - name: Karrio Price Estimates
   plan_count: 0
   slug: karrio-price-estimates
-random_paper: 24
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Karrio Rate Limits
@@ -407,15 +409,15 @@ scopes:
   slug: karrio-scopes
   summary_line: 3 scopes · authorizationCode
 score:
-  band: strong
-  composite: 55.8
+  band: developing
+  composite: 46.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.94
+      contribution: 1.93
       facet: regulatory
       mean: 20.4
-      score: 40.0
+      score: 33.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -423,9 +425,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.52
+    base: 45.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.75
+    uncapped: 46.78
   coverage:
     artifact_dirs: 43
     catalog_earned: 56.5
@@ -433,12 +435,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -9.0
   facets:
-    access_clarity: 70.2
+    access_clarity: 44.7
     contract_governance: 18.2
-    contract_quality: 57.5
-    developer_ergonomics: 58.9
+    contract_quality: 60.1
+    developer_ergonomics: 41.3
     discoverability: 65.0
     operational_transparency: 35.7
   previous_composite: 55.8
@@ -448,8 +450,8 @@ score:
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 47.1
-      total: 34
+      marker_coverage: 100.0
+      total: 16
     mcp: first-party
     skills: derived
   regulatory:
@@ -457,10 +459,10 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 40.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 33.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 0.0

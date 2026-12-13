@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-28'
+  score: 22.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -150,7 +152,7 @@ overview: 'Order Group is listed with 1 API on the [APIs.io](https://apis.io/) n
 
 
   Order Group''s developer surface includes engineering blog and 16 more developer resources.'
-random_paper: 0
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 68
@@ -175,9 +177,9 @@ score:
       mean: 13.2
       score: 20.8
       weight: 0.15
-    base: 15.89
+    base: 15.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.03
+    uncapped: 16.99
   coverage:
     artifact_dirs: 15
     catalog_earned: 41.5
@@ -190,7 +192,7 @@ score:
     access_clarity: 8.5
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 8.8
+    developer_ergonomics: 8.6
     discoverability: 83.9
     operational_transparency: 14.3
   jurisdiction:
@@ -213,8 +215,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 20.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -27,7 +27,7 @@ name: Cerexa
 nav: Providers
 network: true
 overview: Cerexa is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, Anti-Infectives, and Antibiotics.
-random_paper: 8
+random_paper: 16
 security:
 - kind: domain-security
   name: Cerexa Domain Security

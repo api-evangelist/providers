@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.6
-  scored_at: '2026-11-28'
+  score: 31.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -65,46 +67,151 @@ apis:
   baseurl_source: spec
   description: The Accounts API from ibm-quantum — 1 operation(s) for accounts.
   name: ibm-quantum Accounts API
+  phrasing_intents:
+  - id: get_account
+    intent: Get an account's configuration
+    question: What is the current configuration of my account?
+  phrasing_ops: 1
   slug: ibm-quantum-accounts-api
 - baseURL: /api
   baseurl_source: spec
   description: The Analytics API from ibm-quantum — 4 operation(s) for analytics.
   name: ibm-quantum Analytics API
+  phrasing_intents:
+  - id: analytics_usage
+    intent: Get quantum usage analytics
+    question: How much quantum compute time have I used this month?
+  - id: get_usage_analytics_grouped
+    intent: Group quantum usage by a dimension
+    question: How is my usage split by backend?
+  - id: get_usage_analytics_grouped_by_date
+    intent: Group quantum usage by date
+    question: How much did I use each day?
+  - id: analytics_filters
+    intent: List analytics filters
+    question: Which filters can I use to slice quantum usage?
+  phrasing_ops: 4
   slug: ibm-quantum-analytics-api
 - baseURL: /api
   baseurl_source: spec
   description: The Backends API from ibm-quantum — 5 operation(s) for backends.
   name: ibm-quantum Backends API
+  phrasing_intents:
+  - id: list_backends
+    intent: List my quantum backends
+    question: Which quantum backends can my account access?
+  - id: get_backend_properties
+    intent: Get a backend's properties
+    question: What are the properties of a specific backend?
+  - id: get_backend_configuration
+    intent: Get a backend's configuration
+    question: What configuration does a backend have?
+  - id: get_backend_status
+    intent: Get a backend's status
+    question: Is a particular backend online and available?
+  - id: get_backend_defaults
+    intent: Get a backend's default settings
+    question: What are the default settings for a backend?
+  phrasing_ops: 5
   slug: ibm-quantum-backends-api
 - baseURL: /api
   baseurl_source: spec
   description: The Instances API from ibm-quantum — 3 operation(s) for instances.
   name: ibm-quantum Instances API
+  phrasing_intents:
+  - id: get_instance
+    intent: Get my current Qiskit Runtime instance
+    question: Which Qiskit Runtime instance am I currently logged in to?
+  - id: get_instance_configuration
+    intent: Get configuration of my Qiskit Runtime instance
+    question: What is the instance limit in seconds for my Qiskit Runtime instance?
+  - id: replace_instance_configuration
+    intent: Update the current instance configuration
+    question: How do I change the instance limit on my current instance?
+  - id: get_usage
+    intent: Check my instance's usage
+    question: How much of my Qiskit Runtime instance have I used?
+  phrasing_ops: 4
   slug: ibm-quantum-instances-api
 - baseURL: /api
   baseurl_source: spec
   description: The Jobs API from ibm-quantum — 7 operation(s) for jobs.
   name: ibm-quantum Jobs API
+  phrasing_intents:
+  - id: get_job
+    intent: Get a quantum job's details
+    question: What are the details of a quantum program job I ran?
+  - id: delete_job
+    intent: Delete a finished quantum job
+    question: How do I delete a quantum job and its data?
+  - id: list_jobs
+    intent: List my quantum program jobs
+    question: Which quantum jobs have I run?
+  - id: create_job
+    intent: Run a quantum program job
+    question: How do I run a quantum program on a backend?
+  - id: get_job_results_jid
+    intent: Get the results of a quantum job
+    question: Where do I get the final result of a quantum job?
+  - id: get_jog_logs_jid
+    intent: List logs for a quantum job
+    question: Can I see the logs a quantum job produced?
+  - id: cancel_job_jid
+    intent: Cancel a quantum job
+    question: How do I cancel a quantum job that is still running?
+  - id: get_job_metrics_jid
+    intent: Get metrics for a quantum job
+    question: What metrics were collected for a quantum job?
+  phrasing_ops: 9
   slug: ibm-quantum-jobs-api
 - baseURL: /api
   baseurl_source: spec
   description: The Sessions API from ibm-quantum — 3 operation(s) for sessions.
   name: ibm-quantum Sessions API
+  phrasing_intents:
+  - id: create_session
+    intent: Open a new runtime session
+    question: How do I open a new Qiskit Runtime session?
+  - id: get_session
+    intent: Get a runtime session
+    question: What is the status of a Qiskit Runtime session?
+  - id: update_session
+    intent: Accept or reject new jobs in a session
+    question: How do I stop a session from accepting new jobs?
+  - id: delete_session_close
+    intent: Close a runtime session
+    question: How do I close a Qiskit Runtime session so no more jobs run?
+  phrasing_ops: 4
   slug: ibm-quantum-sessions-api
 - baseURL: /api
   baseurl_source: spec
   description: The Tags API from ibm-quantum — 1 operation(s) for tags.
   name: ibm-quantum Tags API
+  phrasing_intents:
+  - id: list_tags
+    intent: Search job tags
+    question: How do I find the tags applied to my Qiskit Runtime jobs?
+  phrasing_ops: 1
   slug: ibm-quantum-tags-api
 - baseURL: /api
   baseurl_source: spec
   description: The Versions API from ibm-quantum — 1 operation(s) for versions.
   name: ibm-quantum Versions API
+  phrasing_intents:
+  - id: get_versions
+    intent: List available API versions
+    question: Which versions of the Qiskit Runtime API are available?
+  phrasing_ops: 1
   slug: ibm-quantum-versions-api
 - baseURL: /api
   baseurl_source: spec
   description: The Workloads API from ibm-quantum — 1 operation(s) for workloads.
   name: ibm-quantum Workloads API
+  phrasing_intents:
+  - id: find_instance_workloads
+    intent: List my instance workloads
+    question: Which jobs, sessions or batches have I run on my instance?
+  phrasing_ops: 1
   slug: ibm-quantum-workloads-api
 arazzos:
 - description: List recent job-mode workloads from analytics, then pull the full job record and metrics for the most recent one.
@@ -538,7 +645,7 @@ plans:
 - name: IBM Quantum Plans Pricing
   plan_count: 5
   slug: ibm-quantum-plans-pricing
-random_paper: 18
+random_paper: 16
 rate_limits:
 - limit_count: 3
   name: IBM Quantum Rate Limits
@@ -562,10 +669,10 @@ rules:
   name: IBM Quantum API Rules
   rule_count: 4
   severity_counts:
-    error: 2
+    error: 10
     hint: 0
     info: 0
-    warn: 2
+    warn: 5
   slug: ibm-quantum-rules
 score:
   band: strong
@@ -584,11 +691,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.07
+    base: 59.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.4
+    uncapped: 61.38
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 28
     catalog_earned: 65.0
     catalog_earned_first_party: 12.0
     catalog_gap: 50.0
@@ -598,26 +705,26 @@ score:
   facets:
     access_clarity: 72.3
     contract_governance: 27.3
-    contract_quality: 67.5
-    developer_ergonomics: 75.0
+    contract_quality: 68.8
+    developer_ergonomics: 73.3
     discoverability: 48.2
     operational_transparency: 35.7
   previous_composite: 61.4
   provenance:
     agentic_access: derived
     contracts:
-      callable: 62.5
+      callable: 0.0
       derived: 0
-      marker_coverage: 37.5
-      total: 24
+      marker_coverage: 100.0
+      total: 9
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

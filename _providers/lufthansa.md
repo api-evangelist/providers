@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -224,7 +226,7 @@ plans:
 - name: Lufthansa Plans Pricing
   plan_count: 2
   slug: lufthansa-plans-pricing
-random_paper: 4
+random_paper: 14
 rate_limits:
 - limit_count: 2
   name: Lufthansa Rate Limits
@@ -257,9 +259,9 @@ score:
       mean: 15.1
       score: 15.7
       weight: 0.15
-    base: 27.35
+    base: 27.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.44
+    uncapped: 27.36
   coverage:
     artifact_dirs: 20
     catalog_earned: 39.3
@@ -272,7 +274,7 @@ score:
     access_clarity: 14.9
     contract_governance: 9.8
     contract_quality: 49.8
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 57.1
     operational_transparency: 9.5
   previous_composite: 27.4
@@ -289,8 +291,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

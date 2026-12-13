@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -103,6 +105,11 @@ apis:
   slug: movahedi-ca-vm-health-api
 artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/movahedi-ca/capabilities/movahedi-ca-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/movahedi-ca-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/movahedi-ca/agentic-access/movahedi-ca-agentic-access.yml
   title: ''
@@ -221,8 +228,8 @@ overview: 'Mohammad Movahedi publishes 1 API contract, indexed on the [APIs.io](
   The Mohammad Movahedi catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Mohammad Movahedi''s developer surface includes authentication, documentation, changelog, API reference, and 19 more developer resources.'
-random_paper: 20
+  Mohammad Movahedi''s developer surface includes authentication, documentation, changelog, API reference, and 20 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 76
@@ -238,7 +245,7 @@ rules:
   slug: movahedi-ca-rules
 score:
   band: developing
-  composite: 46.6
+  composite: 46.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -247,22 +254,22 @@ score:
       mean: 15.1
       score: 35.3
       weight: 0.15
-    base: 43.58
+    base: 43.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.61
+    uncapped: 46.43
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 47.8
     contract_governance: 18.2
     contract_quality: 47.7
-    developer_ergonomics: 38.1
+    developer_ergonomics: 37.2
     discoverability: 85.7
     operational_transparency: 28.6
   jurisdiction:
@@ -294,8 +301,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

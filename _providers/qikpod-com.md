@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.9
-  scored_at: '2026-11-28'
+  score: 16.0
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API for QikPod locker control and data management as described in the partner API documentation.
@@ -53,7 +55,7 @@ apis:
 - description: 'QikPod API as documented publicly: 15 operations. Contract generated from the documentation by API Evangelist (2026-10-28); not the provider''s own document.'
   name: QikPod API
   slug: qikpod-com-api
-artifact_total: 15
+artifact_total: 14
 common:
 - group: design
   href: https://artifacts.apis.io/qikpod-com/rules/qikpod-com-rules.yml
@@ -175,7 +177,7 @@ plans:
 - name: QikPod Plans Pricing
   plan_count: 0
   slug: qikpod-com-plans-pricing
-random_paper: 24
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: QikPod Rate Limits
@@ -193,25 +195,20 @@ rules:
     info: 1
     warn: 0
   slug: qikpod-com-rules
-scopes:
-- name: QikPod Scopes
-  scope_count: 0
-  slug: qikpod-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 25.4
+  composite: 23.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: -0.36
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 12.7
       weight: 0.15
-    base: 24.26
+    base: 24.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.37
+    uncapped: 23.84
   coverage:
     artifact_dirs: 30
     catalog_earned: 57.0
@@ -219,12 +216,12 @@ score:
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 34.0
     contract_governance: 19.7
     contract_quality: 26.1
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 57.1
     operational_transparency: 0.0
   previous_composite: 25.4
@@ -241,9 +238,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 12.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

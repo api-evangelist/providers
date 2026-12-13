@@ -1,27 +1,26 @@
 ---
 access_model:
-  confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
+  confidence: high
+  label: Freemium
+  onboarding: unknown
   pricing: freemium
   public: false
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -30,12 +29,13 @@ agent_readiness:
     error_semantics: verified
     event_surface_described: verified
     idempotency: verified
-    markdown_negotiation: na
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -44,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 71.0
-  scored_at: '2026-11-28'
+  score: 73.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 39
   human_in_the_loop: 1
@@ -125,12 +125,42 @@ apis:
   description: Endpoints that receive events as they happen, signed as Standard Webhooks sign them.
   name: Rizamo Webhooks API
   slug: rizamo-com-webhooks-api
-artifact_total: 32
+artifact_total: 52
 asyncapis:
 - description: ''
   name: Rizamo Com Webhooks
   slug: rizamo-com-webhooks
 common:
+- group: operate
+  href: https://artifacts.apis.io/rizamo-com/rate-limits/rizamo-com-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/rizamo-com-rate-limits.yml
+- group: auth
+  href: https://artifacts.apis.io/rizamo-com/security/rizamo-com-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/rizamo-com-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/rizamo-com/well-known/rizamo-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/rizamo-com-security.txt
+- group: build
+  href: https://artifacts.apis.io/rizamo-com/integrations/rizamo-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/rizamo-com-integration-edges.yml
+- group: auth
+  href: https://artifacts.apis.io/rizamo-com/security/rizamo-com-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/rizamo-com-vulnerability-disclosure.yml
+- group: other
+  href: https://artifacts.apis.io/rizamo-com/capabilities/rizamo-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/rizamo-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/rizamo-com/agentic-access/rizamo-com-agentic-access.yml
   title: ''
@@ -277,38 +307,84 @@ common:
   title: ''
   type: Documentation
   url: https://docs.rizamo.com/api
-coverage:
-  detail: the company serves an API surface but requires credentials before any description of it can be read
-  evidence:
-  - status: null
-    url: https://docs.rizamo.com/openapi.json
-  - status: 401
-    url: https://app.rizamo.com/api/mcp
-  - status: 401
-    url: https://api.rizamo.com/mcp
-  - status: 200
-    url: https://rizamo.com
-  reason: partner-login
-  state: gated
+- group: start
+  title: ''
+  type: SignUp
+  url: https://app.rizamo.com/sign-up
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://rizamo.com/.well-known/agent-skills/index.json
 created: '2026-11-21'
-description: Rizamo provides a social media API and MCP server for AI agents, enabling publishing, tracking, and webhook notifications across Instagram, Facebook, TikTok, Threads, LinkedIn, and YouTube. It offers custom fields, scheduling, and analytics for agent‑run marketing workflows.
+description: Rizamo is a social media API and MCP server for AI agents, a product of Swonkie, Lda. (Portugal). It publishes, schedules and measures posts on Instagram, Facebook, TikTok, Threads, LinkedIn, YouTube and Google Business Profile, reads analytics, and answers comments and private messages, with typed custom fields and Standard Webhooks events. The REST API is public with free self-serve signup and an OpenAPI 3.1 contract at docs.rizamo.com/openapi.json; the remote MCP server at mcp.rizamo.com/mcp uses OAuth or an API key. Pricing is per connected social account per month, with the first two accounts free and seats, profiles, posts and agents unlimited.
 image: https://rizamo.com/og-image.png
 json_schemas:
+- name: AccountRemoval
+  property_count: 1
+  slug: rizamo-com-account-removal
+- name: AccountRemoved
+  property_count: 2
+  slug: rizamo-com-account-removed
+- name: Account
+  property_count: 13
+  slug: rizamo-com-account
+- name: Actor
+  property_count: 0
+  slug: rizamo-com-actor
 - name: AnalyticsOverview
   property_count: 12
   slug: rizamo-com-analytics-overview
+- name: Billing
+  property_count: 7
+  slug: rizamo-com-billing
 - name: CommentAutomation
   property_count: 24
   slug: rizamo-com-comment-automation
 - name: Event
   property_count: 7
   slug: rizamo-com-event
+- name: FieldDefinition
+  property_count: 6
+  slug: rizamo-com-field-definition
+- name: Link
+  property_count: 12
+  slug: rizamo-com-link
+- name: LinkStats
+  property_count: 2
+  slug: rizamo-com-link-stats
+- name: Media
+  property_count: 12
+  slug: rizamo-com-media
+- name: MusicTrack
+  property_count: 8
+  slug: rizamo-com-music-track
 - name: NetworkPost
   property_count: 20
   slug: rizamo-com-network-post
+- name: Place
+  property_count: 3
+  slug: rizamo-com-place
+- name: Profile
+  property_count: 5
+  slug: rizamo-com-profile
+- name: Queue
+  property_count: 5
+  slug: rizamo-com-queue
+- name: QueueSlot
+  property_count: 2
+  slug: rizamo-com-queue-slot
 - name: TargetOptions
   property_count: 7
   slug: rizamo-com-target-options
+- name: Teammate
+  property_count: 4
+  slug: rizamo-com-teammate
+- name: TikTokCreatorInfo
+  property_count: 9
+  slug: rizamo-com-tik-tok-creator-info
+- name: UploadRequest
+  property_count: 8
+  slug: rizamo-com-upload-request
 - name: WebhookEndpoint
   property_count: 16
   slug: rizamo-com-webhook-endpoint
@@ -322,7 +398,7 @@ mcp_servers:
 - description: Remote MCP server at mcp.rizamo.com requiring OAuth.
   name: Rizamo MCP Server
   slug: rizamo-com-mcp-yml
-modified: '2026-11-21'
+modified: '2026-12-06'
 name: Rizamo
 nav: Providers
 network: true
@@ -332,35 +408,39 @@ overview: 'Rizamo publishes 1 API contract, indexed on the [APIs.io](https://api
   The Rizamo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Rizamo''s developer surface includes changelog, authentication, pricing, getting-started guide, API reference, documentation, and 25 more developer resources.'
+  Rizamo''s developer surface includes changelog, authentication, pricing, getting-started guide, API reference, documentation, signup flow, and 32 more developer resources.'
 plans:
 - name: Rizamo Plans Pricing
-  plan_count: 2
+  plan_count: 3
   slug: rizamo-com-plans-pricing
-random_paper: 8
+random_paper: 14
+rate_limits:
+- limit_count: 6
+  name: Rizamo Rate Limits
+  slug: rizamo-com-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 105
+  effective_rule_count: 106
   extends:
   - spectral:oas
   name: Rizamo API Rules
-  rule_count: 64
+  rule_count: 65
   severity_counts:
-    error: 57
+    error: 59
     hint: 0
     info: 1
-    warn: 6
+    warn: 5
   slug: rizamo-com-rules
 score:
-  band: strong
-  composite: 55.0
+  band: exemplar
+  composite: 68.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -368,47 +448,50 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.22
+    base: 66.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.04
+    uncapped: 68.47
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 67.2
-    catalog_earned_first_party: 8.0
-    catalog_gap: 47.9
+    artifact_dirs: 26
+    catalog_earned: 86.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 13.5
   facets:
-    access_clarity: 42.6
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 81.3
-    developer_ergonomics: 58.9
+    contract_quality: 90.3
+    developer_ergonomics: 62.1
     discoverability: 91.7
-    operational_transparency: 21.4
+    operational_transparency: 59.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 55.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 14
     mcp: first-party
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -416,12 +499,16 @@ security:
 - kind: authentication
   name: Rizamo Authentication
   slug: rizamo-com-authentication
-  summary_line: 2 schemes
+  summary_line: 1 scheme
 - kind: domain-security
   name: Rizamo Domain Security
   slug: rizamo-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
-skill_count: 4
+- kind: vulnerability-disclosure
+  name: Rizamo Vulnerability Disclosure
+  slug: rizamo-com-vulnerability-disclosure
+  summary_line: security.txt · contact published
+skill_count: 5
 skills:
 - name: rizamo-com-create-and-retrieve-link
   slug: rizamo-com-create-and-retrieve-link
@@ -431,6 +518,8 @@ skills:
   slug: rizamo-com-create-profile-and-set-queue
 - name: rizamo-com-media-upload-and-retrieve
   slug: rizamo-com-media-upload-and-retrieve
+- name: profiles
+  slug: rizamo-com-profiles
 slug: rizamo-com
 tags:
 - Social Media API

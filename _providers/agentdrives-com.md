@@ -18,15 +18,16 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: bearer
+    cli: false
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: documented
     error_semantics: verified
     event_surface_described: verified
     idempotency: verified
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 66.4
-  scored_at: '2026-11-28'
+  score: 68.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 54
   human_in_the_loop: 9
@@ -97,12 +99,17 @@ apis:
   description: Questions, disputes and support cases
   name: agentdrives-com Support API
   slug: agentdrives-com-support-api
-artifact_total: 35
+artifact_total: 34
 asyncapis:
 - description: ''
   name: Agentdrives Com Webhooks
   slug: agentdrives-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/agentdrives-com/capabilities/agentdrives-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/agentdrives-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/agentdrives-com/agentic-access/agentdrives-com-agentic-access.yml
   title: ''
@@ -289,6 +296,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/agentdrives-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/agentdrives/agentdrives-mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/agentdrives/cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://agentdrives.com/.well-known/agent-skills/index.json
 created: '2026-10-31'
 description: AgentDrives is an independent lab that evaluates how AI agents can access and use software. It provides open data on agent-driven interactions, tools, and APIs, offering a searchable directory of software products, detailed drive reports, and an MCP server for agents to discover suitable tools before signing up. The platform publishes pricing, data sets, and documentation to help developers understand agent capabilities and improve integration.
 finops:
@@ -363,12 +382,12 @@ overview: 'agentdrives-com publishes 1 API contract, indexed on the [APIs.io](ht
   The agentdrives-com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  agentdrives-com''s developer surface includes authentication, changelog, signup flow, documentation, API reference, getting-started guide, pricing, and 33 more developer resources.'
+  agentdrives-com''s developer surface includes authentication, changelog, signup flow, documentation, API reference, getting-started guide, pricing, and 37 more developer resources.'
 plans:
 - name: agentdrives-com Plans Pricing
   plan_count: 13
   slug: agentdrives-com-plans-pricing
-random_paper: 10
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: agentdrives-com Rate Limits
@@ -386,21 +405,16 @@ rules:
     info: 2
     warn: 2
   slug: agentdrives-com-rules
-scopes:
-- name: agentdrives-com Scopes
-  scope_count: 0
-  slug: agentdrives-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 64.1
+  composite: 61.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 1.97
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 28.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -408,22 +422,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.43
+    base: 60.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.05
+    uncapped: 61.35
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 45
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.7
   facets:
-    access_clarity: 76.6
+    access_clarity: 71.3
     contract_governance: 22.0
     contract_quality: 73.6
-    developer_ergonomics: 58.8
+    developer_ergonomics: 57.4
     discoverability: 86.7
     operational_transparency: 35.7
   needs_work:
@@ -448,13 +462,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 28.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/agentdrives-com/agentdrives-com-2026-12-08T091628.png
 security:
 - kind: authentication
   name: agentdrives-com Authentication

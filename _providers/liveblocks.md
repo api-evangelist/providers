@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-28'
+  score: 35.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 81
   human_in_the_loop: 0
@@ -68,56 +70,294 @@ apis:
   baseurl_source: declared
   description: The Comments API from Liveblocks — 2 operation(s) for comments.
   name: Liveblocks Comments API
+  phrasing_intents:
+  - id: get-threads
+    intent: List threads in a room
+    question: What discussion threads exist in a room?
+  - id: create-thread
+    intent: Start a new discussion thread
+    question: How do I start a new discussion thread in a room?
+  - id: get-thread
+    intent: Get a discussion thread
+    question: What is in a specific discussion thread?
+  - id: delete-thread
+    intent: Delete a discussion thread
+    question: How do I delete a whole discussion thread?
+  - id: get-thread-participants
+    intent: List participants in a thread
+    question: Who has commented or been mentioned in a thread?
+  - id: edit-thread-metadata
+    intent: Update a thread's metadata
+    question: How do I attach custom metadata to a discussion thread?
+  - id: mark-thread-as-resolved
+    intent: Mark a discussion thread as resolved
+    question: How do I mark a discussion thread as resolved?
+  - id: mark-thread-as-unresolved
+    intent: Mark a discussion thread as unresolved
+    question: How do I reopen a discussion thread that was marked resolved?
+  phrasing_ops: 25
   slug: liveblocks-comments-api
 - baseURL: https://api.liveblocks.io/v2
   baseurl_source: declared
   description: The Storage API from Liveblocks — 2 operation(s) for storage.
   name: Liveblocks Storage API
+  phrasing_intents:
+  - id: get-storage-document
+    intent: Get a room's Storage tree
+    question: What is stored in a room's Storage tree?
+  - id: initialize-storage-document
+    intent: Initialize a room's Storage tree
+    question: How do I set up the initial Storage tree for a room?
+  - id: delete-storage-document
+    intent: Delete a room's Storage data
+    question: How do I wipe all Storage data from a room?
+  - id: patch-storage-document
+    intent: Apply JSON Patch operations to Storage
+    question: Can I change several Storage nodes in one request?
+  - id: get-storage-file
+    intent: Get a Storage file's download URL
+    question: How do I download a file stored in a room?
+  - id: upload-storage-file
+    intent: Upload a file to a room's Storage
+    question: How do I upload a file to a room's Storage?
+  - id: create-storage-file-multipart-upload
+    intent: Start a multipart upload for a Storage file
+    question: How do I upload a large file to a room's storage as several parts?
+  - id: upload-storage-file-multipart-part
+    intent: Upload one part of a Storage file multipart upload
+    question: How do I send the next part of a file I'm uploading to room storage?
+  phrasing_ops: 10
   slug: liveblocks-storage-api
 - baseURL: https://api.liveblocks.io/v2
   baseurl_source: declared
   description: The Yjs API from Liveblocks — 2 operation(s) for yjs.
   name: Liveblocks Yjs API
+  phrasing_intents:
+  - id: get-yjs-document
+    intent: Get a room's Yjs document as JSON
+    question: How do I get the collaborative document of a Liveblocks room as JSON?
+  - id: send-yjs-binary-update
+    intent: Send a Yjs binary update to a room
+    question: How do I initialize or update a room's collaborative document with a Yjs binary update?
+  - id: get-yjs-document-as-binary-update
+    intent: Get a room's Yjs document as a binary update
+    question: How do I get a room's collaborative document as a single Yjs binary update?
+  phrasing_ops: 3
   slug: liveblocks-yjs-api
 - baseURL: https://api.liveblocks.io/v2
   baseurl_source: declared
   description: The AI API from Liveblocks — 9 operation(s) for ai.
   name: Liveblocks AI API
+  phrasing_intents:
+  - id: get-ai-copilots
+    intent: List AI copilots
+    question: Which AI copilots have I created?
+  - id: create-ai-copilot
+    intent: Create an AI copilot
+    question: How do I set up an AI co-pilot for my Liveblocks rooms?
+  - id: get-ai-copilot
+    intent: Get an AI copilot
+    question: What provider and model does a specific AI copilot use?
+  - id: update-ai-copilot
+    intent: Update an AI copilot
+    question: How do I change the provider model of an existing AI copilot?
+  - id: delete-ai-copilot
+    intent: Delete an AI copilot
+    question: Can I permanently delete an AI copilot?
+  - id: get-knowledge-sources
+    intent: List a copilot's knowledge sources
+    question: Which knowledge sources are attached to an AI copilot?
+  - id: get-knowledge-source
+    intent: Get a knowledge source
+    question: What type and URL does a specific knowledge source have?
+  - id: create-web-knowledge-source
+    intent: Add a web knowledge source
+    question: How do I make an AI copilot read a website?
+  phrasing_ops: 13
   slug: liveblocks-ai-api
 - baseURL: https://api.liveblocks.io/v2
   baseurl_source: declared
   description: The Auth API from Liveblocks — 2 operation(s) for auth.
   name: Liveblocks Auth API
+  phrasing_intents:
+  - id: authorize-user
+    intent: Issue an access token for a user
+    question: How does my server give a client an access token to enter a room?
+  - id: identify-user
+    intent: Issue an ID token for a user
+    question: Can I issue an ID token instead of an access token?
+  phrasing_ops: 2
   slug: liveblocks-auth-api
 - baseURL: https://api.liveblocks.io/v2
   baseurl_source: declared
   description: The Feeds API from Liveblocks — 4 operation(s) for feeds.
   name: Liveblocks Feeds API
+  phrasing_intents:
+  - id: get-feeds
+    intent: List a room's feeds
+    question: What feeds exist in a room?
+  - id: create-feed
+    intent: Create a feed in a room
+    question: How do I add a new feed to a room?
+  - id: get-feed
+    intent: Get a feed by ID
+    question: How do I fetch one feed from a room?
+  - id: update-feed
+    intent: Update a feed's metadata
+    question: Can I change the metadata on an existing feed?
+  - id: delete-feed
+    intent: Delete a feed
+    question: How do I remove a feed from a room?
+  - id: get-feed-messages
+    intent: List messages in a feed
+    question: What messages are in a feed?
+  - id: create-feed-message
+    intent: Post a message to a feed
+    question: How do I post a message to a feed?
+  - id: update-feed-message
+    intent: Edit a feed message
+    question: Can I edit the text of a feed message?
+  phrasing_ops: 9
   slug: liveblocks-feeds-api
 - baseURL: https://api.liveblocks.io/v2
   baseurl_source: declared
   description: The Groups API from Liveblocks — 5 operation(s) for groups.
   name: Liveblocks Groups API
+  phrasing_intents:
+  - id: create-group
+    intent: Create a group
+    question: How do I create a new group with a set of members?
+  - id: get-groups
+    intent: List groups in the project
+    question: Which groups exist across my Liveblocks project?
+  - id: get-group
+    intent: Get a group
+    question: What scopes and members does a particular group have?
+  - id: delete-group
+    intent: Delete a group
+    question: How do I delete a group I no longer need?
+  - id: add-group-members
+    intent: Add members to a group
+    question: How do I add new members to an existing group?
+  - id: remove-group-members
+    intent: Remove members from a group
+    question: How do I remove users from a group?
+  - id: get-user-groups
+    intent: List the groups a user belongs to
+    question: Which groups is a given user a member of?
+  phrasing_ops: 7
   slug: liveblocks-groups-api
 - baseURL: https://api.liveblocks.io/v2
   baseurl_source: declared
   description: The Management API from Liveblocks — 13 operation(s) for management.
   name: Liveblocks Management API
+  phrasing_intents:
+  - id: get-management-projects
+    intent: List projects
+    question: Which projects exist in my Liveblocks account?
+  - id: create-management-project
+    intent: Create a project
+    question: How do I create a new project for my account?
+  - id: get-management-project
+    intent: Get a project
+    question: What are the settings of one project?
+  - id: update-management-project
+    intent: Update a project's settings
+    question: How do I rename an existing project?
+  - id: delete-management-project
+    intent: Delete a project
+    question: How do I delete a project I no longer use?
+  - id: activate-project-public-api-key
+    intent: Activate a project's public key
+    question: How do I turn on the public API key for a project?
+  - id: deactivate-project-public-api-key
+    intent: Deactivate a project's public API key
+    question: Can I revoke the public API key a project uses for client SDKs?
+  - id: roll-project-public-api-key
+    intent: Rotate a project's public key
+    question: How do I rotate the public API key for a project?
+  phrasing_ops: 20
   slug: liveblocks-management-api
 - baseURL: https://api.liveblocks.io/v2
   baseurl_source: declared
   description: The Notifications API from Liveblocks — 8 operation(s) for notifications.
   name: Liveblocks Notifications API
+  phrasing_intents:
+  - id: get-inbox-notification
+    intent: Get one user inbox notification
+    question: Can I fetch a single inbox notification by its ID?
+  - id: delete-inbox-notification
+    intent: Delete one user inbox notification
+    question: How do I clear a single inbox notification from a user?
+  - id: delete-all-inbox-notifications
+    intent: Clear all of a user's inbox notifications
+    question: How do I clear every notification from a user's inbox?
+  - id: get-inbox-notifications
+    intent: List a user's inbox notifications
+    question: Which inbox notifications has a user received?
+  - id: get-notification-settings
+    intent: Get a user's project notification settings
+    question: What notification settings does a user have for the whole project?
+  - id: update-notification-settings
+    intent: Update a user's project notification settings
+    question: How do I turn off email notifications for a user?
+  - id: delete-notification-settings
+    intent: Delete a user's project notification settings
+    question: How do I reset a user's notification settings to defaults?
+  - id: get-room-subscription-settings
+    intent: Get a user's room subscription settings
+    question: Which notifications is a user subscribed to in one room?
+  phrasing_ops: 16
   slug: liveblocks-notifications-api
 - baseURL: https://api.liveblocks.io/v2
   baseurl_source: declared
   description: The Room API from Liveblocks — 9 operation(s) for room.
   name: Liveblocks Room API
+  phrasing_intents:
+  - id: get-rooms
+    intent: List rooms
+    question: Which rooms exist in my Liveblocks organization?
+  - id: create-room
+    intent: Create a room
+    question: How do I create a new room with default read access for everyone?
+  - id: get-room
+    intent: Get a room
+    question: What are the current settings of a specific room?
+  - id: update-room
+    intent: Update a room's settings
+    question: How do I change the default access permissions on an existing room?
+  - id: delete-room
+    intent: Delete a room
+    question: What happens to a room once it is deleted?
+  - id: prewarm-room
+    intent: Prewarm a room for faster connect
+    question: How do I speed up the next user's connection to a room?
+  - id: upsert-room
+    intent: Update or create a room
+    question: How do I update a room's settings if it already exists?
+  - id: update-room-id
+    intent: Rename a room
+    question: How do I change a room's ID permanently?
+  phrasing_ops: 12
   slug: liveblocks-room-api
 - baseURL: https://api.liveblocks.io/v2
   baseurl_source: declared
   description: The Version History API from Liveblocks — 3 operation(s) for version history.
   name: Liveblocks Version History API
+  phrasing_intents:
+  - id: get-version-history
+    intent: List a room's version history
+    question: What snapshots exist in a room's version history?
+  - id: create-version-history-snapshot
+    intent: Take a version history snapshot
+    question: How do I capture a room's Storage and Yjs state as a snapshot?
+  - id: get-yjs-version
+    intent: Get a Yjs document version
+    question: How do I fetch a specific version of a room's Yjs document?
+  - id: delete-version
+    intent: Delete a version from history
+    question: How do I permanently remove an old version from a room's history?
+  phrasing_ops: 4
   slug: liveblocks-version-history-api
 artifact_total: 35
 asyncapis:
@@ -295,6 +535,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/liveblocks-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/liveblocks/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/liveblocks/liveblocks-plugin
 created: '2026-05-23'
 description: Liveblocks is a real-time collaboration platform that provides ready-made building blocks for multiplayer experiences, including presence, broadcast events, shared storage (LiveObject/LiveList/LiveMap), comments and threads, notifications, and Yjs-based collaborative documents. It exposes a public authorization endpoint, a server-side private REST API, and SDKs for React, JavaScript, Node.js, Python, Redux, Zustand, and Yjs.
 finops:
@@ -317,7 +565,7 @@ overview: 'Liveblocks publishes 1 API contract, indexed on the [APIs.io](https:/
   The Liveblocks catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Liveblocks'' developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, GitHub presence, and 24 more developer resources.'
+  Liveblocks'' developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, GitHub presence, and 26 more developer resources.'
 plans:
 - name: Liveblocks Plans Pricing
   plan_count: 4
@@ -325,7 +573,7 @@ plans:
 - name: Liveblocks Price Estimates
   plan_count: 0
   slug: liveblocks-price-estimates
-random_paper: 4
+random_paper: 6
 rate_limits:
 - limit_count: 2
   name: Liveblocks Rate Limits
@@ -345,7 +593,7 @@ rules:
   slug: liveblocks-rules
 score:
   band: exemplar
-  composite: 67.1
+  composite: 68.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -360,22 +608,22 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 62.15
+    base: 63.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.07
+    uncapped: 68.76
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 31
     catalog_earned: 58.5
     catalog_earned_first_party: 12.0
     catalog_gap: 56.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.7
   facets:
     access_clarity: 93.6
     contract_governance: 13.6
-    contract_quality: 69.4
-    developer_ergonomics: 50.0
+    contract_quality: 72.1
+    developer_ergonomics: 55.1
     discoverability: 73.2
     operational_transparency: 54.8
   previous_composite: 67.1
@@ -384,16 +632,16 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 52.4
-      total: 21
+      marker_coverage: 100.0
+      total: 11
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

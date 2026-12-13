@@ -14,10 +14,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -30,8 +31,9 @@ agent_readiness:
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: verified
+    openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.4
-  scored_at: '2026-11-28'
+  score: 42.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -54,8 +56,18 @@ apis:
 - description: FastSocial Instagram Data API provides read‑only access to public Instagram profile and post data.
   name: Instagram Data API
   slug: instagram-data-api
-artifact_total: 7
+- baseURL: https://data.fastsocial.co
+  baseurl_source: declared
+  description: The Profiles API from FastSocial, for profiles.
+  name: FastSocial Profiles API
+  slug: fastsocial-co-profiles-api
+artifact_total: 8
 common:
+- group: other
+  href: https://artifacts.apis.io/fastsocial-co/capabilities/fastsocial-co-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/fastsocial-co-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/fastsocial-co/skills/_index.yml
   title: ''
@@ -154,14 +166,14 @@ modified: '2026-11-08'
 name: FastSocial
 nav: Providers
 network: true
-overview: 'FastSocial publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Instagram Data API. Tagged areas include Social Media, Marketing, Instagram, and Software-as-a-Service.
+overview: 'FastSocial publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Profiles API, and 1 more. Tagged areas include Social Media, Marketing, Instagram, and Software-as-a-Service.
 
 
   The FastSocial catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  FastSocial''s developer surface includes engineering blog, API reference, and 13 more developer resources.'
-random_paper: 20
+  FastSocial''s developer surface includes engineering blog, API reference, and 14 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -177,7 +189,7 @@ rules:
   slug: fastsocial-co-rules
 score:
   band: thin
-  composite: 33.0
+  composite: 28.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -186,22 +198,22 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 30.69
+    base: 26.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.99
+    uncapped: 28.66
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -4.3
   facets:
     access_clarity: 17.0
     contract_governance: 18.2
-    contract_quality: 52.7
-    developer_ergonomics: 16.0
+    contract_quality: 35.7
+    developer_ergonomics: 15.6
     discoverability: 75.0
     operational_transparency: 9.5
   previous_composite: 33.0
@@ -221,8 +233,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

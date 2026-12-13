@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,10 +42,15 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/radionomy-azerion/hosts/radionomy-azerion-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/radionomy-azerion-hosts.yml
 - group: auth
   href: https://artifacts.apis.io/radionomy-azerion/security/radionomy-azerion-domain-security.yml
   title: ''
@@ -53,6 +60,14 @@ common:
   title: ''
   type: Website
   url: http://www.radionomy.com/index.html
+coverage:
+  checked: '2026-12-10'
+  detail: No public API documentation or machine‑readable contract was found on the provider's hosts.
+  evidence:
+  - status: 0
+    url: https://api.radionomy.com/openapi.json
+  reason: no-developer-program
+  state: none
 created: '2026-07-17'
 description: 'Radionomy (Azerion) is a company surfaced as a portfolio company of bain-capital-ventures and added to the API Evangelist network as a stub for enrichment. Sector: ai-apps. This profile is a lead awaiting the enrichment pipeline.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/radionomy-azerion.png
@@ -62,7 +77,7 @@ name: Radionomy (Azerion)
 nav: Providers
 network: true
 overview: Radionomy (Azerion) is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Ai Apps, Audio, Internet Radio, and Streaming.
-random_paper: 15
+random_paper: 19
 score:
   band: minimal
   composite: 2.6
@@ -78,7 +93,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 2.56
   coverage:
-    artifact_dirs: 2
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -100,8 +115,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

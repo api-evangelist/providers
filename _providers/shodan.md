@@ -18,24 +18,26 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: documented
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-28'
+  score: 27.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 1
@@ -53,7 +55,7 @@ agentic_access:
   operation_count: 51
   slug: shodan-agentic-access
   summary_line: 51 operations · 12 acting · 1 human-in-the-loop
-api_count: 5
+api_count: 6
 apis:
 - baseURL: https://api.shodan.io
   baseurl_source: declared
@@ -318,6 +320,41 @@ apis:
     question: Which IP address does Shodan see as my client IP?
   phrasing_ops: 2
   slug: shodan-utility-api
+- baseURL: https://api.shodan.io
+  baseurl_source: declared
+  description: The Account Methods API from Shodan, for account methods.
+  name: Shodan Account Methods API
+  slug: shodan-account-methods-api
+- baseURL: https://api.shodan.io
+  baseurl_source: declared
+  description: The API Status Methods API from Shodan, for api status methods.
+  name: Shodan API Status Methods API
+  slug: shodan-api-status-methods-api
+- baseURL: https://api.shodan.io
+  baseurl_source: declared
+  description: The Bulk Data (Enterprise) API from Shodan, for bulk data (enterprise).
+  name: Shodan Bulk Data (Enterprise) API
+  slug: shodan-bulk-data-enterprise-api
+- baseURL: https://api.shodan.io
+  baseurl_source: declared
+  description: The Directory Methods API from Shodan, for directory methods.
+  name: Shodan Directory Methods API
+  slug: shodan-directory-methods-api
+- baseURL: https://api.shodan.io
+  baseurl_source: declared
+  description: The DNS Methods API from Shodan, for dns methods.
+  name: Shodan DNS Methods API
+  slug: shodan-dns-methods-api
+- baseURL: https://api.shodan.io
+  baseurl_source: declared
+  description: The Manage Organization (Enterprise) API from Shodan, for manage organization (enterprise).
+  name: Shodan Manage Organization (Enterprise) API
+  slug: shodan-manage-organization-enterprise-api
+- baseURL: https://api.shodan.io
+  baseurl_source: declared
+  description: The Utility Methods API from Shodan, for utility methods.
+  name: Shodan Utility Methods API
+  slug: shodan-utility-methods-api
 arazzos:
 - description: Pull the account profile, API plan limits, and the client's own IP.
   name: Shodan Account Overview
@@ -364,11 +401,14 @@ arazzos:
 - description: Pull historical monthly trends for a query, then compare to the live count.
   name: Shodan Historical Trends vs Live Exposure
   slug: shodan-trends-vs-live-workflow
-artifact_total: 125
+artifact_total: 135
 asyncapis:
 - description: Real-time streaming firehose of banner data collected by Shodan, delivered as newline-separated JSON or Server-Sent Events. Subscribers can consume the full firehose or filter by ASN, country, port, o
   name: Shodan Streaming API
   slug: shodan-stream-asyncapi
+- description: ''
+  name: Shodan Webhooks
+  slug: shodan-webhooks
 collections:
 - collection_type: postman
   name: Shodan CVEDB API
@@ -446,6 +486,76 @@ collections:
   name: Shodan CVEDB Account Utility API
   slug: open-shodan-utility-api
 common:
+- group: design
+  href: https://artifacts.apis.io/shodan/rules/shodan-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/shodan-rules.yml
+- group: design
+  href: https://artifacts.apis.io/shodan/rules/shodan-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/shodan-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/shodan/rules/shodan-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/shodan-asyncapi-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/shodan/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/shodan/asyncapi/shodan-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/shodan-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/shodan/data-model/shodan-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/shodan-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/shodan/errors/shodan-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/shodan-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/shodan/conformance/shodan-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/shodan-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/shodan/overlays/shodan-account-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/shodan-account-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/shodan/llms/shodan-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/shodan-llms.txt
+- group: other
+  href: https://artifacts.apis.io/shodan/hosts/shodan-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/shodan-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/shodan/integrations/shodan-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/shodan-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/shodan/vendors/shodan-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/shodan-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/shodan/packages/shodan-packages.yml
+  title: ''
+  type: Packages
+  url: packages/shodan-packages.yml
 - group: other
   href: https://artifacts.apis.io/shodan/capabilities/shodan-capability-edges.yml
   title: ''
@@ -631,18 +741,6 @@ common:
   title: ''
   type: StatusPage
   url: https://status.shodan.io/
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.shodan.io/legal/tos
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.shodan.io/legal/privacy
-- group: commercial
-  title: ''
-  type: Legal
-  url: https://www.shodan.io/legal
 - group: other
   title: ''
   type: X
@@ -651,10 +749,6 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/shodan
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/@shodanhq
 - group: build
   title: ''
   type: GitHubOrganization
@@ -944,13 +1038,13 @@ modified: '2026-05-30'
 name: Shodan
 nav: Providers
 network: true
-overview: 'Shodan publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Account API, Bulk Data API, CPE API, and 12 more. Tagged areas include Security, Search, Internet, Devices, and IoT.
+overview: 'Shodan publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Account API, Bulk Data API, CPE API, and 19 more. Tagged areas include Security, Search, Internet, Devices, and IoT.
 
 
-  The Shodan catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Shodan catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Shodan''s developer surface includes authentication, documentation, API reference, pricing, signup flow, developer console, getting-started guide, and 77 more developer resources.'
+  Shodan''s developer surface includes authentication, documentation, API reference, pricing, signup flow, developer console, getting-started guide, and 87 more developer resources.'
 plans:
 - name: Shodan Plans Pricing
   plan_count: 6
@@ -958,7 +1052,7 @@ plans:
 - name: Shodan Price Estimates
   plan_count: 0
   slug: shodan-price-estimates
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 17
   name: Shodan Rate Limits
@@ -1001,7 +1095,7 @@ rules:
   slug: shodan-rules
 score:
   band: strong
-  composite: 61.4
+  composite: 62.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1016,24 +1110,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.71
+    base: 64.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.36
+    uncapped: 62.79
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 40
     catalog_earned: 87.0
     catalog_earned_first_party: 12.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.4
   facets:
     access_clarity: 51.1
-    contract_governance: 27.3
-    contract_quality: 75.8
-    developer_ergonomics: 85.7
+    contract_governance: 31.8
+    contract_quality: 74.0
+    developer_ergonomics: 87.8
     discoverability: 78.6
-    operational_transparency: 40.5
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1048,19 +1142,22 @@ score:
   previous_composite: 61.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 6.7
-      total: 15
+      marker_coverage: 4.5
+      total: 22
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -1075,6 +1172,12 @@ security:
   name: Shodan Domain Security
   slug: shodan-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
+skill_count: 2
+skills:
+- name: shodan-notifier-lifecycle
+  slug: shodan-notifier-lifecycle
+- name: shodan-on-demand-scan
+  slug: shodan-on-demand-scan
 slug: shodan
 solutions:
 - description: Hosted attack-surface monitoring product built on the network alerts and notifiers APIs.

@@ -17,36 +17,39 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: documented
     event_surface_described: documented
-    idempotency: false
+    idempotency: documented
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-28'
+  score: 39.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -242,7 +245,7 @@ apis:
     question: How do I tokenize a card to charge it later?
   phrasing_ops: 1
   slug: clover-tokens-api
-artifact_total: 60
+artifact_total: 74
 collections:
 - collection_type: open
   name: Clover Ecommerce CHARGES API
@@ -278,6 +281,113 @@ collections:
   name: Clover Ecommerce CHARGES TOKENS API
   slug: open-clover-tokens-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/clover/changelog/clover-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/clover-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/clover/conventions/clover-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/clover-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/clover/conventions/clover-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/clover-conventions.yml
+- group: company
+  title: ''
+  type: Blog
+  url: https://blog.clover.com/
+- group: design
+  href: https://artifacts.apis.io/clover/rules/clover-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/clover-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/clover/rules/clover-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/clover-rules.yml
+- group: design
+  href: https://artifacts.apis.io/clover/rules/clover-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/clover-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/clover/json-ld/clover-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/clover-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/clover/vocabulary/clover-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/clover-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/clover/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/clover/data-model/clover-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/clover-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/clover/errors/clover-decline-codes.yml
+  title: ''
+  type: DeclineCodes
+  url: errors/clover-decline-codes.yml
+- group: design
+  href: https://artifacts.apis.io/clover/errors/clover-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/clover-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/clover/conformance/clover-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/clover-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/clover/overlays/clover-charges-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/clover-charges-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/clover/llms/clover-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/clover-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/clover/well-known/clover-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/clover-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/clover/hosts/clover-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/clover-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/clover/integrations/clover-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/clover-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/clover/vendors/clover-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/clover-vendors.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.clover.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.clover.com/security
 - group: other
   href: https://artifacts.apis.io/clover/capabilities/clover-capability-edges.yml
   title: ''
@@ -398,14 +508,6 @@ common:
   title: Ecommerce API Context
   type: JSONLD
   url: json-ld/clover-ecommerce-api-context.jsonld
-- group: agent
-  title: ''
-  type: LlmsText
-  url: https://docs.clover.com/llms.txt
-- group: company
-  title: ''
-  type: Blog
-  url: https://blog.clover.com/feed/
 - group: commercial
   href: https://artifacts.apis.io/clover/terms/clover-terms-of-service.yml
   title: ''
@@ -436,6 +538,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/clover-data-license.yml
+coverage:
+  checked: '2026-12-08'
+  detail: API spec endpoints return empty responses while the documentation is served via a JavaScript-rendered ReadMe site.
+  evidence:
+  - status: 204
+    url: https://api.clover.com/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-08'
 description: Clover is a Fiserv-owned point-of-sale platform for small and mid-size merchants. The Clover developer platform exposes the Clover REST API for inventory/orders/customers/transactions, the Ecommerce API for online payments, an Android Payments API and Clover Android SDK for native apps on Clover devices, the REST Pay Display API for semi-integrated POS, the Remote Pay SDKs (cloud, Windows, iOS, Android), and the Clover Go SDK.
 examples:
@@ -473,6 +583,30 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/clover.png
 json_schemas:
+- name: Category
+  property_count: 8
+  slug: clover-category
+- name: Charge
+  property_count: 46
+  slug: clover-charge
+- name: Customer
+  property_count: 12
+  slug: clover-customer
+- name: Employee
+  property_count: 18
+  slug: clover-employee
+- name: Item
+  property_count: 28
+  slug: clover-item
+- name: Order
+  property_count: 36
+  slug: clover-order
+- name: Payment
+  property_count: 44
+  slug: clover-payment
+- name: Refund
+  property_count: 4
+  slug: clover-refund
 - name: Charge
   property_count: 46
   slug: ecommerce-api-charge
@@ -523,6 +657,10 @@ json_structures:
   property_count: 44
   slug: platform-rest-api-payment-structure
 jsonld:
+- class_count: 8
+  name: Clover Context
+  property_count: 160
+  slug: clover-context
 - class_count: 2
   name: Clover Ecommerce Api Context
   property_count: 47
@@ -539,15 +677,15 @@ network: true
 overview: 'Clover is listed with 14 APIs on the [APIs.io](https://apis.io/) network, including CHARGES API, CHECKOUT API, CUSTOMERS API, and 11 more. Tagged areas include Restaurant, Point-of-Sale, Payments, Retail, and Small Business.
 
 
-  The Clover catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Clover catalog on APIs.io includes 3 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Clover''s developer surface includes support, sandbox, API reference, changelog, pricing, getting-started guide, authentication, and 28 more developer resources.'
+  Clover''s developer surface includes changelog, engineering blog, support, sandbox, API reference, pricing, getting-started guide, and 48 more developer resources.'
 plans:
 - name: Clover Plans Pricing
   plan_count: 2
   slug: clover-plans-pricing
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 4
   name: Clover Rate Limits
@@ -564,6 +702,18 @@ rules:
     info: 2
     warn: 3
   slug: clover-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 111
+  extends:
+  - spectral:oas
+  name: Clover API Rules
+  rule_count: 70
+  severity_counts:
+    error: 64
+    hint: 0
+    info: 3
+    warn: 3
+  slug: clover-rules
 - authorship: generated
   effective_rule_count: 77
   extends:
@@ -583,14 +733,14 @@ scopes:
   summary_line: 13 scopes · authorizationCode
 score:
   band: developing
-  composite: 41.6
+  composite: 47.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.96
+      contribution: 1.77
       facet: regulatory
       mean: 19.5
-      score: 25.9
+      score: 31.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -598,24 +748,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.39
+    base: 46.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.64
+    uncapped: 47.64
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 60.0
+    artifact_dirs: 46
+    catalog_earned: 69.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.0
+    catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.0
   facets:
     access_clarity: 44.7
-    contract_governance: 27.3
-    contract_quality: 23.2
-    developer_ergonomics: 61.9
+    contract_governance: 31.8
+    contract_quality: 29.2
+    developer_ergonomics: 62.2
     discoverability: 69.6
-    operational_transparency: 31.0
+    operational_transparency: 54.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -625,20 +775,23 @@ score:
   previous_composite: 41.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 11
       marker_coverage: 100.0
       total: 11
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 31.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -652,6 +805,16 @@ security:
   name: Clover Domain Security
   slug: clover-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: clover-create-and-capture-charge
+  slug: clover-create-and-capture-charge
+- name: clover-create-and-retrieve-inventory-item
+  slug: clover-create-and-retrieve-inventory-item
+- name: clover-create-order-with-payment
+  slug: clover-create-order-with-payment
+- name: clover-refund-create-and-retrieve
+  slug: clover-refund-create-and-retrieve
 slug: clover
 tags:
 - Restaurant

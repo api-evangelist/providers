@@ -13,13 +13,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.2
-  scored_at: '2026-11-28'
+  score: 36.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 1
@@ -57,39 +59,118 @@ apis:
   baseurl_source: spec
   description: Classified local-government agenda items.
   name: aicdapi-com Agenda hits API
+  phrasing_intents:
+  - id: listRecentAgendaHits
+    intent: List recent classified agenda hits
+    question: Which topics have been classified on city council agendas recently?
+  - id: getAgendaHit
+    intent: Get one agenda hit by id
+    question: Where can I see the original record behind an agenda hit?
+  - id: listUpcomingAgendaHits
+    intent: List upcoming hits for a topic
+    question: What agenda hits are coming up for a topic?
+  phrasing_ops: 3
   slug: aicdapi-com-agenda-hits-api
 - baseURL: /
   baseurl_source: spec
   description: Frozen exports, durable changes, current records and source health.
   name: aicdapi-com Customer civic data API
+  phrasing_intents:
+  - id: createFeedSubscription
+    intent: Create a polling subscription
+    question: How do I start receiving change notifications for a civic resource?
+  - id: listFeedSubscriptions
+    intent: List live polling subscriptions
+    question: Which change feeds am I currently subscribed to?
+  - id: revokeFeedSubscription
+    intent: Revoke a polling subscription
+    question: How do I stop a change feed I created?
+  - id: readFeedSubscriptionChanges
+    intent: Poll a feed's change page
+    question: How do I fetch the next page of changes for a feed?
+  - id: createCivicSnapshot
+    intent: Create a frozen civic export
+    question: How do I freeze a seven-day snapshot of civic data?
+  - id: readCivicSnapshotPage
+    intent: Read a resource from a frozen export
+    question: How do I read a single resource from a frozen civic snapshot?
+  - id: readCivicChanges
+    intent: Read durable committed changes
+    question: How do I replay committed changes over the last 30 days?
+  - id: readCivicRecords
+    intent: Read the current state of records
+    question: How do I read the current state of up to 100 civic records?
+  phrasing_ops: 9
   slug: aicdapi-com-customer-civic-data-api
 - baseURL: /
   baseurl_source: spec
   description: Report a missing public record and follow what happened to the report.
   name: aicdapi-com Data reports API
+  phrasing_intents:
+  - id: submitDataReport
+    intent: Report a missing public record
+    question: How do I report a missing city permit or property record?
+  - id: getDataReport
+    intent: Check a missing-data report
+    question: Has my missing-record report been processed?
+  phrasing_ops: 2
   slug: aicdapi-com-data-reports-api
 - baseURL: /
   baseurl_source: spec
   description: The Model Context Protocol transport and its tools.
   name: aicdapi-com MCP API
+  phrasing_intents:
+  - id: getPrelaunchMcp
+    intent: Call the legacy MCP endpoint (refused)
+    question: Is there still an older /api/mcp endpoint for MCP calls?
+  - id: postPrelaunchMcp
+    intent: Send an MCP request to the legacy endpoint
+    question: Can I still post to the legacy /api/mcp path?
+  - id: postMcpJsonRpc
+    intent: Call an MCP tool over HTTP
+    question: How do I call an MCP tool over HTTP?
+  phrasing_ops: 3
   slug: aicdapi-com-mcp-api
 - baseURL: /
   baseurl_source: spec
   description: The machine-readable specification and the agent Markdown reference.
   name: aicdapi-com Public API specification API
+  phrasing_intents:
+  - id: getOpenApiDocument
+    intent: Download the OpenAPI document
+    question: Where is the full OpenAPI 3.1 document for this API?
+  phrasing_ops: 1
   slug: aicdapi-com-public-api-specification-api
 - baseURL: /
   baseurl_source: spec
   description: Dated evidence about possible DFW civic-data sources and research gaps.
   name: aicdapi-com Research coverage API
+  phrasing_intents:
+  - id: listDfwResearchCoverage
+    intent: List research coverage for DFW municipalities and counties
+    question: Which Dallas-Fort Worth municipalities and counties have research coverage?
+  phrasing_ops: 1
   slug: aicdapi-com-research-coverage-api
 - baseURL: /
   baseurl_source: spec
   description: Public source coverage and ingestion health.
   name: aicdapi-com Sources API
+  phrasing_intents:
+  - id: listPublicSourceStatuses
+    intent: Check ingestion health of public bodies
+    question: Is the city council's records ingested right now?
+  - id: getPublicBodyCadence
+    intent: Get a public body's meeting schedule
+    question: When is the city council next scheduled to meet?
+  phrasing_ops: 2
   slug: aicdapi-com-sources-api
-artifact_total: 34
+artifact_total: 33
 common:
+- group: other
+  href: https://artifacts.apis.io/aicdapi-com/capabilities/aicdapi-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/aicdapi-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/aicdapi-com/agentic-access/aicdapi-com-agentic-access.yml
   title: ''
@@ -322,12 +403,12 @@ overview: 'aicdapi-com publishes 1 API contract, indexed on the [APIs.io](https:
   The aicdapi-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  aicdapi-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 25 more developer resources.'
+  aicdapi-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 26 more developer resources.'
 plans:
 - name: aicdapi-com Plans Pricing
   plan_count: 3
   slug: aicdapi-com-plans-pricing
-random_paper: 13
+random_paper: 15
 rate_limits:
 - limit_count: 2
   name: aicdapi-com Rate Limits
@@ -345,21 +426,16 @@ rules:
     info: 1
     warn: 3
   slug: aicdapi-com-rules
-scopes:
-- name: aicdapi-com Scopes
-  scope_count: 0
-  slug: aicdapi-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 56.4
+  band: developing
+  composite: 52.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.26
+      contribution: 0.8
       facet: regulatory
       mean: 13.3
-      score: 28.4
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -367,22 +443,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.88
+    base: 52.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.44
+    uncapped: 52.13
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 75.8
     catalog_earned_first_party: 20.0
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: -4.3
   facets:
-    access_clarity: 83.0
+    access_clarity: 72.3
     contract_governance: 22.0
     contract_quality: 71.0
-    developer_ergonomics: 49.4
+    developer_ergonomics: 45.9
     discoverability: 55.4
     operational_transparency: 19.0
   needs_work:
@@ -391,7 +467,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.2
+  previous_composite: 56.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -407,9 +483,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -25,7 +25,7 @@ agent_readiness:
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: derived
@@ -36,15 +36,14 @@ agent_readiness:
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.0
-  scored_at: '2026-11-28'
+  score: 40.2
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -262,7 +261,7 @@ plans:
 - name: Makeup by Mario Plans Pricing
   plan_count: 0
   slug: makeup-by-mario-plans-pricing
-random_paper: 6
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Makeup by Mario Rate Limits
@@ -274,7 +273,7 @@ scopes:
   summary_line: 4 scopes · authorization_code
 score:
   band: thin
-  composite: 29.3
+  composite: 29.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -283,9 +282,9 @@ score:
       mean: 15.1
       score: 33.3
       weight: 0.15
-    base: 26.6
+    base: 26.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.33
+    uncapped: 28.98
   coverage:
     artifact_dirs: 27
     catalog_earned: 40.0
@@ -297,7 +296,7 @@ score:
   facets:
     access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 10.7
+    contract_quality: 9.3
     developer_ergonomics: 30.4
     discoverability: 80.0
     operational_transparency: 0.0
@@ -308,7 +307,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 29.3
+  previous_composite: 29.0
   provenance:
     agentic_access: first-party
     conformance: first-party
@@ -320,8 +319,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

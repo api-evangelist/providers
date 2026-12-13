@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 61.1
-  scored_at: '2026-11-28'
+  score: 63.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 67
   human_in_the_loop: 9
@@ -431,6 +433,14 @@ common:
   title: ''
   type: SignUp
   url: https://agentalog.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://agentalog.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://agentalog.com/.well-known/skills/index.json
 created: '2026-09-05'
 description: A registry/catalog of MCP servers, agent skills and plugins. It aggregates MCP metadata from the Official MCP Registry, Smithery and Casdoor, and public skill dumps, exposing a REST/HTTP API, a hosted MCP server, an llms.txt agent guide and a public OpenAPI 3.1 contract. Portuguese-language service based in Brazil. Canonical host is agentalog.com — the originally submitted classificado.app.br permanently redirects (301) every path there.
 finops:
@@ -457,12 +467,12 @@ overview: 'Meta Agent Tools publishes 1 API contract, indexed on the [APIs.io](h
   The Meta Agent Tools catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Meta Agent Tools'' developer surface includes authentication, pricing, support, getting-started guide, signup flow, and 21 more developer resources.'
+  Meta Agent Tools'' developer surface includes authentication, pricing, support, getting-started guide, signup flow, and 23 more developer resources.'
 plans:
 - name: Meta Agent Tools Plans Pricing
   plan_count: 3
   slug: meta-agent-tools-plans-pricing
-random_paper: 15
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: Meta Agent Tools Rate Limits
@@ -482,7 +492,7 @@ rules:
   slug: meta-agent-tools-rules
 score:
   band: developing
-  composite: 52.1
+  composite: 52.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -497,9 +507,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.53
+    base: 51.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.05
+    uncapped: 52.33
   coverage:
     artifact_dirs: 31
     catalog_earned: 60.5
@@ -507,12 +517,12 @@ score:
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 58.2
-    developer_ergonomics: 47.0
+    contract_quality: 60.2
+    developer_ergonomics: 45.9
     discoverability: 73.3
     operational_transparency: 38.1
   jurisdiction:
@@ -527,8 +537,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 65.7
-      total: 70
+      marker_coverage: 100.0
+      total: 46
     mcp: first-party
     skills: derived
   regulatory:
@@ -537,8 +547,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -11,15 +11,16 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
@@ -32,16 +33,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.6
-  scored_at: '2026-11-28'
+  score: 38.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -56,12 +58,54 @@ apis:
   description: The PSA Public API Methods API from Collectors — 6 operation(s) for psa public api methods.
   name: Collectors PSA Public API Methods API
   slug: collectors-psa-public-api-methods-api
-artifact_total: 9
+artifact_total: 14
 collections:
 - collection_type: open
   name: PSA Public PSA Public API Methods API
   slug: open-collectors-psa-public-api-methods-api
 common:
+- group: design
+  href: https://artifacts.apis.io/collectors/rules/collectors-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/collectors-rules.yml
+- group: design
+  href: https://artifacts.apis.io/collectors/json-ld/collectors-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/collectors-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/collectors/vocabulary/collectors-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/collectors-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/collectors/well-known/collectors-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/collectors-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/collectors/hosts/collectors-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/collectors-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/collectors/vendors/collectors-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/collectors-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.collectors.com/news
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.collectors.com/leadership
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.collectors.com/getting-started
 - group: company
   title: ''
   type: BlogRSS
@@ -183,9 +227,35 @@ common:
   title: ''
   type: DataLicense
   url: data-license/collectors-data-license.yml
+coverage:
+  checked: '2026-12-08'
+  detail: PSA Public API requires sign‑in to access documentation and endpoints.
+  evidence:
+  - status: 200
+    url: https://www.psacard.com/publicapi
+  reason: auth-required
+  state: gated
 created: '2026-07-17'
-description: Collectors (Collectors Holdings, Inc.) is the parent company behind PSA, PCGS, Beckett, SGC, Card Ladder, and Collectors vault and financial services — the infrastructure powering trust, authentication, grading, vaulting, and marketplace services for trading cards, coins, currency, and memorabilia. Its PSA brand publishes a public developer API for certificate verification, grading order and submission tracking, and population reports, secured with Bearer access tokens.
+description: Collectors Holdings, Inc. operates as the parent company for a portfolio of collectible‑focused brands, including PSA, PCGS, Beckett, SGC, and Card Ladder. The organization provides infrastructure that underpins authentication, grading, vaulting, and marketplace services for trading cards, coins, currency, and other memorabilia. Through its PSA brand, Collectors offers a public developer API that enables certificate verification, grading order submission, and access to population reports, secured via Bearer tokens. The company’s website presents its brands, leadership, values, news, and career opportunities, emphasizing its role in powering trust, security, and opportunity within the collectibles ecosystem.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/collectors.png
+json_schemas:
+- name: CertFileAppendModel
+  property_count: 6
+  slug: collectors-cert-file-append-model
+- name: OrderProgress
+  property_count: 9
+  slug: collectors-order-progress
+- name: PSASpecPopulationModel
+  property_count: 4
+  slug: collectors-psaspec-population-model
+- name: PublicCertificationModel
+  property_count: 2
+  slug: collectors-public-certification-model
+jsonld:
+- class_count: 13
+  name: Collectors Context
+  property_count: 103
+  slug: collectors-context
 layout: provider
 modified: '2026-10-06'
 name: Collectors
@@ -194,11 +264,11 @@ network: true
 overview: 'Collectors publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: PSA Public API Methods API. Tagged areas include Company, Marketplace, Collectibles, Authentication, and Grading.
 
 
-  The Collectors catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Collectors catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Collectors'' developer surface includes documentation, API reference, signup flow, engineering blog, authentication, and 21 more developer resources.'
-random_paper: 16
+  Collectors'' developer surface includes getting-started guide, documentation, API reference, signup flow, engineering blog, authentication, and 29 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -213,33 +283,33 @@ rules:
     warn: 1
   slug: collectors-rules
 score:
-  band: thin
-  composite: 37.8
+  band: developing
+  composite: 45.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: 0.53
       facet: regulatory
-      mean: 19.5
-      score: 17.0
+      mean: 15.1
+      score: 18.6
       weight: 0.15
-    base: 38.16
+    base: 44.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.78
+    uncapped: 45.32
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 41.5
+    artifact_dirs: 34
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.5
   facets:
     access_clarity: 42.6
-    contract_governance: 18.2
-    contract_quality: 46.7
-    developer_ergonomics: 42.3
-    discoverability: 73.2
+    contract_governance: 22.0
+    contract_quality: 61.5
+    developer_ergonomics: 52.9
+    discoverability: 76.8
     operational_transparency: 0.0
   previous_composite: 37.8
   provenance:
@@ -254,13 +324,13 @@ score:
     skills: derived
   regulatory:
     applies: true
-    matched_via: tags
-    regime: Payments
-    regime_id: payments
-    score: 17.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -277,11 +347,11 @@ security:
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
-- name: Read a PSA population report
+- name: read-a-psa-population-report
   slug: collectors-population-report
-- name: Track a PSA grading order
+- name: track-a-psa-grading-order
   slug: collectors-track-order
-- name: Verify a PSA certificate
+- name: verify-a-psa-certificate
   slug: collectors-verify-certificate
 slug: collectors
 tags:

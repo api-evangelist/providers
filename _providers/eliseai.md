@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,15 +43,53 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.8
-  scored_at: '2026-11-28'
+  score: 15.1
+  scored_at: '2026-12-12'
 api_count: 0
-artifact_total: 4
+artifact_total: 5
 common:
+- group: agent
+  href: https://artifacts.apis.io/eliseai/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: agent
+  href: https://artifacts.apis.io/eliseai/llms/eliseai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/eliseai-llms.txt
+- group: other
+  href: https://artifacts.apis.io/eliseai/hosts/eliseai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/eliseai-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/eliseai/integrations/eliseai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/eliseai-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/eliseai/vendors/eliseai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/eliseai-vendors.yml
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://eliseai.com/sandbox/vimeo-live
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://eliseai.com/newsroom
+- group: auth
+  href: https://artifacts.apis.io/eliseai/security/eliseai-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/eliseai-trust-center.yml
 - group: company
   title: ''
   type: Website
-  url: https://www.eliseai.com/
+  url: https://eliseai.com/
 - group: operate
   title: ''
   type: Support
@@ -124,7 +164,7 @@ network: true
 overview: 'EliseAI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Conversational AI, Property Management, and Real Estate.
 
 
-  EliseAI''s developer surface includes support, engineering blog, signup flow, authentication, and 11 more developer resources.'
+  EliseAI''s developer surface includes sandbox, support, engineering blog, signup flow, authentication, and 18 more developer resources.'
 random_paper: 4
 scopes:
 - name: EliseAI Scopes
@@ -133,7 +173,7 @@ scopes:
   summary_line: 14 scopes
 score:
   band: emerging
-  composite: 18.4
+  composite: 20.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -142,34 +182,36 @@ score:
       mean: 12.1
       score: 23.5
       weight: 0.15
-    base: 16.7
+    base: 18.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.41
+    uncapped: 20.04
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.6
   facets:
     access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
-    discoverability: 48.2
+    developer_ergonomics: 22.7
+    discoverability: 57.1
     operational_transparency: 0.0
   previous_composite: 18.4
-  provenance: null
+  provenance:
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -188,7 +230,11 @@ security:
 - kind: trust-center
   name: EliseAI Trust Center
   slug: eliseai-trust-center
-  summary_line: SOC 2 Type II, HIPAA, GDPR
+  summary_line: trust center published
+skill_count: 1
+skills:
+- name: get-prospect
+  slug: eliseai-get-prospect
 slug: eliseai
 tags:
 - Company
@@ -201,5 +247,5 @@ tags:
 - Voice AI
 - Automation
 - CRM
-website: https://www.eliseai.com/
+website: https://eliseai.com/
 ---

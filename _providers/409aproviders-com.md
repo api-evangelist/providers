@@ -119,7 +119,8 @@ name: 409A Providers
 nav: Providers
 network: true
 overview: 409A Providers is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 22
+random_paper: 12
+screenshot: https://apis.io/screenshots/409aproviders-com/409aproviders-com-2026-12-08T090629.png
 security:
 - kind: domain-security
   name: 409A Providers Domain Security

@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 66.1
-  scored_at: '2026-11-28'
+  score: 65.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 100
   human_in_the_loop: 2
@@ -124,6 +126,11 @@ asyncapis:
   name: Mepmail Dev Webhooks
   slug: mepmail-dev-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/mepmail-dev/capabilities/mepmail-dev-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/mepmail-dev-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/mepmail-dev/agentic-access/mepmail-dev-agentic-access.yml
   title: ''
@@ -309,6 +316,10 @@ common:
   title: ''
   type: Website
   url: https://mepmail.dev/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://mepmail.dev/.well-known/agent-skills/index.json
 created: '2026-11-18'
 description: MepMail provides an Email API and mailbox service for applications and AI agents. It offers sending, receiving, and managing email through a modern RESTful interface, with support for SMTP and MCP integrations. The platform includes features like delivery statistics, bounce handling, and abuse protection, targeting developers building communication capabilities into their products.
 image: https://mepmail.dev/og.jpg
@@ -347,7 +358,7 @@ overview: 'MepMail publishes 1 API contract, indexed on the [APIs.io](https://ap
   The MepMail catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  MepMail''s developer surface includes CLI, authentication, support, changelog, pricing, signup flow, getting-started guide, and 33 more developer resources.'
+  MepMail''s developer surface includes CLI, authentication, support, changelog, pricing, signup flow, getting-started guide, and 35 more developer resources.'
 plans:
 - name: MepMail Plans Pricing
   plan_count: 8
@@ -372,7 +383,7 @@ rules:
   slug: mepmail-dev-rules
 score:
   band: exemplar
-  composite: 75.4
+  composite: 76.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -387,22 +398,22 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 69.19
+    base: 69.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.41
+    uncapped: 76.13
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 28
     catalog_earned: 81.8
     catalog_earned_first_party: 24.0
     catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.8
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 79.1
-    developer_ergonomics: 70.8
+    contract_quality: 85.1
+    developer_ergonomics: 66.9
     discoverability: 75.0
     operational_transparency: 78.6
   needs_work:
@@ -411,14 +422,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 75.4
+  previous_composite: 76.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 13
     mcp: derived
     skills: derived
@@ -428,12 +439,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 38.9
+screenshot: https://apis.io/screenshots/mepmail-dev/mepmail-dev-2026-12-08T230754.png
 security:
 - kind: authentication
   name: MepMail Authentication

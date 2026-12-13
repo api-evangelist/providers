@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 38.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API documentation for Freelance Clearing, providing endpoints for jobs, offers, bidding, ratings, and escrow payments. See the API Docs page for details.
@@ -202,7 +204,7 @@ overview: 'Freelance Clearing is listed with 2 APIs on the [APIs.io](https://api
 
 
   Freelance Clearing''s developer surface includes documentation and 20 more developer resources.'
-random_paper: 2
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -227,11 +229,11 @@ score:
       mean: 19.5
       score: 27.7
       weight: 0.15
-    base: 25.37
+    base: 25.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.6
+    uncapped: 26.56
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 52.8
     catalog_earned_first_party: 0.0
     catalog_gap: 62.3
@@ -242,7 +244,7 @@ score:
     access_clarity: 27.7
     contract_governance: 22.0
     contract_quality: 28.9
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 68.3
     operational_transparency: 9.5
   previous_composite: 26.6
@@ -260,13 +262,14 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/freelanceclearing-com/freelanceclearing-com-2026-12-08T210754.png
 security:
 - kind: domain-security
   name: Freelance Clearing Domain Security

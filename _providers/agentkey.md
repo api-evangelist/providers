@@ -12,12 +12,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.3
-  scored_at: '2026-11-28'
+  score: 41.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -49,19 +52,14 @@ agentic_access:
   operation_count: 1
   slug: agentkey-agentic-access
   summary_line: 1 operation
-api_count: 2
+api_count: 1
 apis:
-- baseURL: https://agentkey.app
-  baseurl_source: spec
-  description: Unified data API layer for AI agents, as described in the API Reference.
-  name: AgentKey API
-  slug: agentkey-api
 - baseURL: https://agentkey.app
   baseurl_source: spec
   description: The Install API from AgentKey (Data API Layer) — 1 operation(s) for install.
   name: AgentKey (Data API Layer) Install API
   slug: agentkey-install-api
-artifact_total: 6
+artifact_total: 5
 common:
 - group: agent
   href: https://artifacts.apis.io/agentkey/agentic-access/agentkey-agentic-access.yml
@@ -174,6 +172,14 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/agentkey-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.agentkey.app/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.agentkey.app/.well-known/skills/index.json
 coverage:
   checked: '2026-10-15'
   detail: The provider's documentation does not expose any OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts.
@@ -190,14 +196,14 @@ modified: '2026-10-15'
 name: AgentKey (Data API Layer)
 nav: Providers
 network: true
-overview: 'AgentKey (Data API Layer) is listed with 2 APIs on the [APIs.io](https://apis.io/) network: AgentKey API and Install API. Tagged areas include Company, Data, Integration, Artificial Intelligence, and Automation.
+overview: 'AgentKey (Data API Layer) is listed with 1 API on the [APIs.io](https://apis.io/) network: Install API. Tagged areas include Company, Data, Integration, Artificial Intelligence, and Automation.
 
 
   The AgentKey (Data API Layer) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AgentKey (Data API Layer)''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, support, and 17 more developer resources.'
-random_paper: 24
+  AgentKey (Data API Layer)''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, support, and 19 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 73
@@ -213,7 +219,7 @@ rules:
   slug: agentkey-rules
 score:
   band: thin
-  composite: 30.4
+  composite: 29.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -222,9 +228,9 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 30.03
+    base: 29.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.36
+    uncapped: 29.82
   coverage:
     artifact_dirs: 24
     catalog_earned: 37.8
@@ -232,12 +238,12 @@ score:
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.6
   facets:
-    access_clarity: 38.3
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 15.1
-    developer_ergonomics: 47.6
+    contract_quality: 15.6
+    developer_ergonomics: 52.8
     discoverability: 64.3
     operational_transparency: 0.0
   previous_composite: 30.4
@@ -256,8 +262,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

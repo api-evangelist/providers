@@ -1,11 +1,12 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: high
+  label: Paid
   onboarding: unknown
-  pricing: unknown
+  pricing: paid
   public: false
   source:
+  - plans
   - authentication
   - security
   - sandbox
@@ -15,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.7
-  scored_at: '2026-11-28'
+  score: 16.2
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: Read-only GraphQL API serving a venue's activity schedules — classes, trainings, workshops, courses, events, retreats, camps, and educations — with venue, teacher, room, sport, and availability detail
@@ -54,8 +57,61 @@ apis:
 - description: Legacy JSON:API REST integration API used by aggregator and partner systems to manage users, venues, courts, and orders on the Eversports platform. Requests and responses follow the jsonapi.org format
   name: Eversports Integration API (v2)
   slug: eversports-integration-api-v2
-artifact_total: 7
+artifact_total: 9
 common:
+- group: auth
+  href: https://artifacts.apis.io/eversports/well-known/eversports-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/eversports-www-security.txt
+- group: commercial
+  href: https://artifacts.apis.io/eversports/plans/eversports-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/eversports-plans-pricing.yml
+- group: auth
+  href: https://artifacts.apis.io/eversports/well-known/eversports-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/eversports-security.txt
+- group: auth
+  href: https://artifacts.apis.io/eversports/well-known/eversports-app-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/eversports-app-security.txt
+- group: agent
+  href: https://artifacts.apis.io/eversports/well-known/eversports-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/eversports-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/eversports/hosts/eversports-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/eversports-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/eversports/integrations/eversports-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/eversports-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/eversports/vendors/eversports-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/eversports-vendors.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.eversports.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.eversports.at/h/security
+- group: auth
+  href: https://artifacts.apis.io/eversports/security/eversports-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/eversports-vulnerability-disclosure.yml
 - group: company
   title: ''
   type: Website
@@ -137,11 +193,6 @@ common:
   type: X-MCPServerCandidate
   url: mcp/eversports-mcp.yml
 - group: agent
-  href: https://artifacts.apis.io/eversports/llms/eversports-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/eversports-llms.txt
-- group: agent
   href: https://artifacts.apis.io/eversports/skills/_index.yml
   title: ''
   type: AgentSkill
@@ -171,6 +222,14 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/eversports-ai-preferences.yml
+coverage:
+  checked: '2026-12-09'
+  detail: Provider docs are rendered via JavaScript and no machine‑readable GraphQL schema could be retrieved.
+  evidence:
+  - status: 200
+    url: https://aggregator.eversports.io/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-17'
 description: 'Eversports is a European sports and fitness platform that lets consumers discover and book classes, courts, and memberships across studios, gyms, and clubs, and gives those businesses a back-office management suite (Eversports Manager) for scheduling, bookings, payments, and customer management. Eversports Manager exposes two public GraphQL APIs: a read-only Provider API that serves a venue''s activity schedules (classes, trainings, workshops, courses, events, retreats, camps, educations) with venue, teacher, room, sport, and availability detail; and an Aggregator API that exposes venues, classes, sessions, and reservations plus mutations to make, cancel, and check in reservations for aggregator partners. Both APIs authenticate with a Bearer token issued by Eversports and use Relay-style cursor pagination.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/eversports.png
@@ -182,37 +241,41 @@ network: true
 overview: 'Eversports is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sports, Fitness, Booking, and Scheduling.
 
 
-  Eversports'' developer surface includes documentation, support, pricing, signup flow, authentication, sandbox, and 19 more developer resources.'
+  Eversports'' developer surface includes documentation, support, pricing, signup flow, authentication, sandbox, and 29 more developer resources.'
+plans:
+- name: Eversports Plans Pricing
+  plan_count: 5
+  slug: eversports-plans-pricing
 random_paper: 25
 score:
-  band: thin
-  composite: 38.3
+  band: developing
+  composite: 49.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 30.4
       weight: 0.15
-    base: 37.77
+    base: 46.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.3
+    uncapped: 49.15
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 40.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 75.0
+    artifact_dirs: 25
+    catalog_earned: 52.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.9
   facets:
-    access_clarity: 48.9
+    access_clarity: 74.5
     contract_governance: 4.5
     contract_quality: 40.2
-    developer_ergonomics: 44.6
-    discoverability: 78.6
-    operational_transparency: 4.8
+    developer_ergonomics: 43.6
+    discoverability: 89.3
+    operational_transparency: 28.6
   previous_composite: 38.3
   provenance:
     conformance: derived
@@ -223,10 +286,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -240,12 +303,16 @@ security:
 - kind: domain-security
   name: Eversports Domain Security
   slug: eversports-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: Eversports Vulnerability Disclosure
+  slug: eversports-vulnerability-disclosure
+  summary_line: security.txt · contact published
 skill_count: 2
 skills:
-- name: List sessions and make a reservation
+- name: list-sessions-and-make-a-reservation
   slug: eversports-book-a-session
-- name: Sync a venue's activity schedule
+- name: sync-a-venue-s-activity-schedule
   slug: eversports-sync-activity-schedule
 slug: eversports
 tags:

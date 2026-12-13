@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: AuditFellow provides AI-powered audit methodology via MCP tools.
@@ -139,7 +141,7 @@ plans:
 - name: AuditFellow Plans Pricing
   plan_count: 1
   slug: auditfellow-app-plans-pricing
-random_paper: 16
+random_paper: 10
 score:
   band: emerging
   composite: 17.1
@@ -151,11 +153,11 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 17.5
+    base: 17.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.14
+    uncapped: 17.12
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
@@ -166,7 +168,7 @@ score:
     access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 55.4
     operational_transparency: 0.0
   needs_work:
@@ -183,13 +185,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/auditfellow-app/auditfellow-app-2026-12-08T193249.png
 security:
 - kind: domain-security
   name: AuditFellow Domain Security

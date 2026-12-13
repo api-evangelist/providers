@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-28'
+  score: 38.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://auregistre.fr/api
@@ -61,6 +63,11 @@ apis:
   slug: auregistre-fr-watch-api
 artifact_total: 6
 common:
+- group: other
+  href: https://artifacts.apis.io/auregistre-fr/capabilities/auregistre-fr-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/auregistre-fr-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/auregistre-fr/skills/_index.yml
   title: ''
@@ -122,10 +129,10 @@ name: Auregistre
 nav: Providers
 network: true
 overview: 'Auregistre publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Company API, Insolvency API, and Watch API. Tagged areas include Company, Data, French, Registry, and Historical.'
-random_paper: 18
+random_paper: 0
 score:
   band: emerging
-  composite: 22.0
+  composite: 21.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -134,22 +141,22 @@ score:
       mean: 15.1
       score: 0.0
       weight: 0.15
-    base: 24.23
+    base: 24.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.96
+    uncapped: 21.92
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 63.0
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 57.3
-    developer_ergonomics: 8.9
+    developer_ergonomics: 8.7
     discoverability: 75.0
     operational_transparency: 4.8
   needs_work:
@@ -173,13 +180,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/auregistre-fr/auregistre-fr-2026-12-08T193313.png
 security:
 - kind: domain-security
   name: Auregistre Domain Security

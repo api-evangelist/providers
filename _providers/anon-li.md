@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.6
-  scored_at: '2026-11-28'
+  score: 41.5
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: REST API for email aliasing, encrypted file sharing, and confidential forms.
@@ -53,7 +55,7 @@ apis:
 - description: 'anon.li API as documented publicly: 36 operations. Contract generated from the documentation by API Evangelist (2026-11-06); not the provider''s own document.'
   name: anon.li API
   slug: anon-li-api
-artifact_total: 16
+artifact_total: 15
 common:
 - group: operate
   href: https://artifacts.apis.io/anon-li/rate-limits/anon-li-rate-limits.yml
@@ -203,6 +205,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/anon-li-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://anon.li/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-11-07'
   detail: Public API documentation exists but no OpenAPI, AsyncAPI, GraphQL, or other machine‑readable spec is published.
@@ -249,12 +255,12 @@ overview: 'anon.li is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The anon.li catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  anon.li''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 25 more developer resources.'
+  anon.li''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 26 more developer resources.'
 plans:
 - name: anon.li Plans Pricing
   plan_count: 1
   slug: anon-li-plans-pricing
-random_paper: 10
+random_paper: 14
 rate_limits:
 - limit_count: 1
   name: anon.li Rate Limits
@@ -272,38 +278,33 @@ rules:
     info: 1
     warn: 3
   slug: anon-li-rules
-scopes:
-- name: anon.li Scopes
-  scope_count: 0
-  slug: anon-li-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 50.6
+  composite: 50.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 30.4
       weight: 0.15
-    base: 46.79
+    base: 48.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.56
+    uncapped: 50.53
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 73.8
     catalog_earned_first_party: 16.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 66.0
     contract_governance: 22.0
     contract_quality: 28.9
-    developer_ergonomics: 59.5
+    developer_ergonomics: 66.7
     discoverability: 75.0
     operational_transparency: 33.3
   needs_work:
@@ -326,14 +327,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/anon-li/anon-li-2026-12-08T192306.png
 security:
 - kind: authentication
   name: anon.li Authentication

@@ -12,13 +12,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-28'
+  score: 29.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -56,16 +58,37 @@ apis:
   baseurl_source: declared
   description: The Route Tables API from Amazon Transit Gateway — 1 operation(s) for route tables.
   name: Amazon Transit Gateway Route Tables API
+  phrasing_intents:
+  - id: CreateTransitGatewayRouteTable
+    intent: Create a transit gateway route table
+    question: How do I create a route table for a transit gateway?
+  phrasing_ops: 1
   slug: amazon-transit-gateway-route-tables-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: The Transit Gateways API from Amazon Transit Gateway — 3 operation(s) for transit gateways.
   name: Amazon Transit Gateway Transit Gateways API
+  phrasing_intents:
+  - id: CreateTransitGateway
+    intent: Create a transit gateway
+    question: How do I create a transit gateway to connect my VPCs and on-premises networks?
+  - id: DescribeTransitGateways
+    intent: Describe transit gateways
+    question: What transit gateways exist in my account?
+  - id: DeleteTransitGateway
+    intent: Delete a transit gateway
+    question: How do I delete a transit gateway I no longer need?
+  phrasing_ops: 3
   slug: amazon-transit-gateway-transit-gateways-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: The VPC Attachments API from Amazon Transit Gateway — 1 operation(s) for vpc attachments.
   name: Amazon Transit Gateway VPC Attachments API
+  phrasing_intents:
+  - id: CreateTransitGatewayVpcAttachment
+    intent: Attach a VPC to a transit gateway
+    question: How do I connect a VPC to a transit gateway?
+  phrasing_ops: 1
   slug: amazon-transit-gateway-vpc-attachments-api
 artifact_total: 32
 collections:
@@ -383,7 +406,7 @@ plans:
 - name: Amazon Transit Gateway Plans Pricing
   plan_count: 2
   slug: amazon-transit-gateway-plans-pricing
-random_paper: 1
+random_paper: 23
 rate_limits:
 - limit_count: 5
   name: Amazon Transit Gateway Rate Limits
@@ -426,7 +449,7 @@ rules:
   slug: amazon-transit-gateway-spectral-rules
 score:
   band: exemplar
-  composite: 67.6
+  composite: 70.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -435,22 +458,22 @@ score:
       mean: 15.1
       score: 35.3
       weight: 0.15
-    base: 64.57
+    base: 67.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.6
+    uncapped: 70.06
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 68.4
     catalog_earned_first_party: 8.0
     catalog_gap: 46.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.5
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
     contract_quality: 67.9
-    developer_ergonomics: 67.9
+    developer_ergonomics: 80.2
     discoverability: 76.8
     operational_transparency: 35.7
   jurisdiction:
@@ -474,8 +497,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

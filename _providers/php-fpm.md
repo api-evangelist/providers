@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -154,7 +156,7 @@ overview: 'PHP-FPM publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   PHP-FPM''s developer surface includes documentation and 14 more developer resources.'
-random_paper: 20
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -184,9 +186,9 @@ score:
       facet: open_source
       score: 85.0
       weight: 0.1
-    base: 26.0
+    base: 25.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.4
+    uncapped: 31.36
   coverage:
     artifact_dirs: 11
     catalog_earned: 36.5
@@ -199,7 +201,7 @@ score:
     access_clarity: 4.3
     contract_governance: 13.6
     contract_quality: 48.7
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 57.1
     operational_transparency: 28.6
   open_source:
@@ -219,8 +221,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

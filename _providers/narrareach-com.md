@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.1
-  scored_at: '2026-11-28'
+  score: 48.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -94,6 +96,11 @@ apis:
   slug: narrareach-com-stats-api
 - baseURL: https://www.narrareach.com
   baseurl_source: declared
+  description: Lists the token user's saved posts across Substack saves, the Medium reading list, X bookmarks, Bluesky bookmarks and posts saved in Narrareach, de-duplicated and newest first, with a per-platform syn
+  name: Narrareach Saved Posts API
+  slug: narrareach-com-saved-posts-api
+- baseURL: https://www.narrareach.com
+  baseurl_source: declared
   description: Timely topic suggestions for the writer's content pillars.
   name: Narrareach Topics API
   slug: narrareach-com-topics-api
@@ -107,12 +114,22 @@ apis:
   description: Events Narrareach POSTs to an endpoint registered in Settings → Integrations → REST API & webhooks.
   name: Narrareach Webhooks API
   slug: narrareach-com-webhooks-api
-artifact_total: 29
+artifact_total: 42
 asyncapis:
 - description: ''
   name: Narrareach Com Webhooks
   slug: narrareach-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/narrareach-com/capabilities/narrareach-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/narrareach-com-capability-edges.yml
+- group: build
+  href: https://artifacts.apis.io/narrareach-com/integrations/narrareach-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/narrareach-com-integration-edges.yml
 - group: agent
   href: https://artifacts.apis.io/narrareach-com/agentic-access/narrareach-com-agentic-access.yml
   title: ''
@@ -263,12 +280,45 @@ json_schemas:
 - name: ArticleBrief
   property_count: 15
   slug: narrareach-com-article-brief
+- name: AutomationScope
+  property_count: 0
+  slug: narrareach-com-automation-scope
+- name: ConversationListResponse
+  property_count: 4
+  slug: narrareach-com-conversation-list-response
+- name: ConversationReplyDraftOnlyResponse
+  property_count: 2
+  slug: narrareach-com-conversation-reply-draft-only-response
+- name: ConversationReplyDraftResponse
+  property_count: 3
+  slug: narrareach-com-conversation-reply-draft-response
+- name: ConversationResponse
+  property_count: 4
+  slug: narrareach-com-conversation-response
 - name: CreateNotesRequest
   property_count: 20
   slug: narrareach-com-create-notes-request
 - name: CreateTranscriptRequest
   property_count: 4
   slug: narrareach-com-create-transcript-request
+- name: ReaderActivityListResponse
+  property_count: 5
+  slug: narrareach-com-reader-activity-list-response
+- name: ReaderReplyContext
+  property_count: 3
+  slug: narrareach-com-reader-reply-context
+- name: ReaderReplyDraft
+  property_count: 16
+  slug: narrareach-com-reader-reply-draft
+- name: ReplyToReaderActivityRequest
+  property_count: 2
+  slug: narrareach-com-reply-to-reader-activity-request
+- name: ReplyToReaderActivityResponse
+  property_count: 4
+  slug: narrareach-com-reply-to-reader-activity-response
+- name: SavedPosts
+  property_count: 5
+  slug: narrareach-com-saved-posts
 - name: ScheduleArticleRequest
   property_count: 26
   slug: narrareach-com-schedule-article-request
@@ -278,44 +328,47 @@ json_schemas:
 - name: TopicSuggestions
   property_count: 6
   slug: narrareach-com-topic-suggestions
+- name: UpdateReaderActivityResponse
+  property_count: 2
+  slug: narrareach-com-update-reader-activity-response
 jsonld:
 - class_count: 44
   name: Narrareach Com Context
   property_count: 174
   slug: narrareach-com-context
 layout: provider
-modified: '2026-11-19'
+modified: '2026-12-03'
 name: Narrareach
 nav: Providers
 network: true
-overview: 'Narrareach publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Article briefs API, Articles API, Authentication API, and 8 more. Tagged areas include Artificial Intelligence, Publishing, Content Automation, Multi-Channel, and Software-as-a-Service.
+overview: 'Narrareach publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Article briefs API, Articles API, Authentication API, and 9 more. Tagged areas include Artificial Intelligence, Publishing, Content Automation, Multi-Channel, and Software-as-a-Service.
 
 
   The Narrareach catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Narrareach''s developer surface includes changelog, authentication, pricing, documentation, engineering blog, getting-started guide, API reference, and 24 more developer resources.'
+  Narrareach''s developer surface includes changelog, authentication, pricing, documentation, engineering blog, getting-started guide, API reference, and 26 more developer resources.'
 plans:
 - name: Narrareach Plans Pricing
   plan_count: 3
   slug: narrareach-com-plans-pricing
-random_paper: 7
+random_paper: 11
 rules:
 - authorship: generated
-  effective_rule_count: 106
+  effective_rule_count: 109
   extends:
   - spectral:oas
   name: Narrareach API Rules
-  rule_count: 65
+  rule_count: 68
   severity_counts:
-    error: 55
+    error: 58
     hint: 0
     info: 1
     warn: 9
   slug: narrareach-com-rules
 score:
   band: strong
-  composite: 54.5
+  composite: 56.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -330,22 +383,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.16
+    base: 55.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.46
+    uncapped: 56.18
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 71.2
+    artifact_dirs: 26
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.9
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 75.5
-    developer_ergonomics: 44.6
+    contract_quality: 83.2
+    developer_ergonomics: 43.6
     discoverability: 73.2
     operational_transparency: 21.4
   needs_work:
@@ -354,15 +407,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.5
+  previous_composite: 56.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 11
+      marker_coverage: 91.7
+      total: 12
     mcp: derived
     skills: derived
   regulatory:
@@ -371,8 +424,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

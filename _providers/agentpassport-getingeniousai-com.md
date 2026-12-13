@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 17.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -57,31 +59,36 @@ api_count: 1
 apis:
 - baseURL: https://agentpassport.getingeniousai.com
   baseurl_source: declared
-  description: The Lookup API from Agent Passport (Ingenious AI) — 1 operation(s) for lookup.
+  description: The Lookup API from Agent Passport (Ingenious AI), part of the Know-Your-Agent registry contract published at agentpassport.getingeniousai.com/openapi.json, covering lookup for registered AI agent pas
   name: Agent Passport (Ingenious AI) Lookup API
   slug: agentpassport-getingeniousai-com-lookup-api
 - baseURL: https://agentpassport.getingeniousai.com
   baseurl_source: declared
-  description: The Passports API from Agent Passport (Ingenious AI) — 1 operation(s) for passports.
+  description: The Passports API from Agent Passport (Ingenious AI), part of the Know-Your-Agent registry contract published at agentpassport.getingeniousai.com/openapi.json, covering passports for registered AI age
   name: Agent Passport (Ingenious AI) Passports API
   slug: agentpassport-getingeniousai-com-passports-api
 - baseURL: https://agentpassport.getingeniousai.com
   baseurl_source: declared
-  description: The Reports API from Agent Passport (Ingenious AI) — 1 operation(s) for reports.
+  description: The Reports API from Agent Passport (Ingenious AI), part of the Know-Your-Agent registry contract published at agentpassport.getingeniousai.com/openapi.json, covering reports for registered AI agent p
   name: Agent Passport (Ingenious AI) Reports API
   slug: agentpassport-getingeniousai-com-reports-api
 - baseURL: https://agentpassport.getingeniousai.com
   baseurl_source: declared
-  description: The Usage API from Agent Passport (Ingenious AI) — 1 operation(s) for usage.
+  description: The Usage API from Agent Passport (Ingenious AI), part of the Know-Your-Agent registry contract published at agentpassport.getingeniousai.com/openapi.json, covering usage for registered AI agent passp
   name: Agent Passport (Ingenious AI) Usage API
   slug: agentpassport-getingeniousai-com-usage-api
 - baseURL: https://agentpassport.getingeniousai.com
   baseurl_source: declared
-  description: The Verify API from Agent Passport (Ingenious AI) — 1 operation(s) for verify.
+  description: The Verify API from Agent Passport (Ingenious AI), part of the Know-Your-Agent registry contract published at agentpassport.getingeniousai.com/openapi.json, covering verify for registered AI agent pas
   name: Agent Passport (Ingenious AI) Verify API
   slug: agentpassport-getingeniousai-com-verify-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/agentpassport-getingeniousai-com/capabilities/agentpassport-getingeniousai-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/agentpassport-getingeniousai-com-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/agentpassport-getingeniousai-com/authentication/agentpassport-getingeniousai-com-authentication.yml
   title: ''
@@ -181,7 +188,7 @@ common:
 - group: docs
   title: ''
   type: Documentation
-  url: https://agentpassport.getingeniousai.com/openapi.json
+  url: https://agentpassport.getingeniousai.com/docs
 - group: start
   title: ''
   type: GettingStarted
@@ -219,7 +226,7 @@ jsonld:
   property_count: 10
   slug: agentpassport-getingeniousai-com-context
 layout: provider
-modified: '2026-11-17'
+modified: '2026-12-04'
 name: Agent Passport (Ingenious AI)
 nav: Providers
 network: true
@@ -229,7 +236,7 @@ overview: 'Agent Passport (Ingenious AI) publishes 1 API contract, indexed on th
   The Agent Passport (Ingenious AI) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Agent Passport (Ingenious AI)''s developer surface includes authentication, getting-started guide, documentation, support, signup flow, pricing, and 22 more developer resources.'
+  Agent Passport (Ingenious AI)''s developer surface includes authentication, getting-started guide, documentation, support, signup flow, pricing, and 23 more developer resources.'
 plans:
 - name: Agent Passport (Ingenious AI) Plans Pricing
   plan_count: 3
@@ -237,23 +244,23 @@ plans:
 - name: Agent Passport (Ingenious AI) Plans
   plan_count: 4
   slug: agentpassport-getingeniousai-com-plans
-random_paper: 25
+random_paper: 23
 rules:
 - authorship: generated
-  effective_rule_count: 93
+  effective_rule_count: 100
   extends:
   - spectral:oas
   name: Agent Passport (Ingenious AI) API Rules
-  rule_count: 52
+  rule_count: 59
   severity_counts:
-    error: 50
+    error: 57
     hint: 0
     info: 1
     warn: 1
   slug: agentpassport-getingeniousai-com-rules
 score:
   band: developing
-  composite: 47.8
+  composite: 48.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -268,22 +275,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.41
+    base: 48.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.84
+    uncapped: 48.56
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 62.8
     catalog_earned_first_party: 12.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 14.3
+  delta: -0.6
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 56.9
-    developer_ergonomics: 42.9
+    contract_quality: 62.5
+    developer_ergonomics: 39.5
     discoverability: 83.9
     operational_transparency: 9.5
   needs_work:
@@ -292,14 +299,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 33.5
+  previous_composite: 49.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 5
     mcp: derived
   regulatory:
@@ -308,12 +315,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: rising
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/agentpassport-getingeniousai-com/agentpassport-getingeniousai-com-2026-12-08T091755.png
 security:
 - kind: authentication
   name: Agent Passport (Ingenious AI) Authentication

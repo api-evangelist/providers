@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-28'
+  score: 29.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -127,7 +129,7 @@ apis:
     question: What transactions have posted to an account this month?
   phrasing_ops: 1
   slug: bank-of-america-transactions-api
-artifact_total: 85
+artifact_total: 96
 collections:
 - collection_type: open
   name: Bank of America Accounts API
@@ -154,6 +156,70 @@ collections:
   name: Bank of America Accounts Transactions API
   slug: open-bank-of-america-transactions-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/bank-of-america/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/bank-of-america/rules/bank-of-america-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bank-of-america-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bank-of-america/rules/bank-of-america-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bank-of-america-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bank-of-america/rules/bank-of-america-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bank-of-america-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bank-of-america/vocabulary/bank-of-america-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/bank-of-america-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/bank-of-america/data-model/bank-of-america-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/bank-of-america-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/bank-of-america/errors/bank-of-america-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/bank-of-america-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/bank-of-america/conformance/bank-of-america-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/bank-of-america-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/bank-of-america/overlays/bank-of-america-accounts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/bank-of-america-accounts-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/bank-of-america/hosts/bank-of-america-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bank-of-america-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/bank-of-america/integrations/bank-of-america-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/bank-of-america-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/bank-of-america/vendors/bank-of-america-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bank-of-america-vendors.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://secure.bankofamerica.com/login/sign-in/signOnV2Screen.go?reason=securitycenter&version=21.09&screen=ProfileAndSettings:SecurityCenterHome&channel=desktop&cm_sp=MobileSecurity-_-NotAssigned-_-M1T0LT7101_YNISecurityMeter2023_YNICta
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -202,10 +268,6 @@ common:
   title: ''
   type: OAuthScopes
   url: scopes/bank-of-america-scopes.yml
-- group: build
-  title: ''
-  type: GitHubOrganization
-  url: https://github.com/bankofamerica
 - group: company
   title: ''
   type: LinkedIn
@@ -230,10 +292,6 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.bankofamerica.com/online-banking/digital-banking-agreement.go
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.bankofamerica.com/security-center/overview.go
 - group: design
   href: https://artifacts.apis.io/bank-of-america/rules/bank-of-america-spectral-rules.yml
   title: ''
@@ -340,6 +398,33 @@ json_schemas:
 - name: BalanceResponse
   property_count: 2
   slug: balanceresponse
+- name: AccountListResponse
+  property_count: 4
+  slug: bank-of-america-account-list-response
+- name: Account
+  property_count: 8
+  slug: bank-of-america-account
+- name: BalanceResponse
+  property_count: 2
+  slug: bank-of-america-balance-response
+- name: PaymentListResponse
+  property_count: 4
+  slug: bank-of-america-payment-list-response
+- name: PaymentRequest
+  property_count: 8
+  slug: bank-of-america-payment-request
+- name: PaymentResponse
+  property_count: 10
+  slug: bank-of-america-payment-response
+- name: StatementListResponse
+  property_count: 2
+  slug: bank-of-america-statement-list-response
+- name: Statement
+  property_count: 9
+  slug: bank-of-america-statement
+- name: TransactionListResponse
+  property_count: 4
+  slug: bank-of-america-transaction-list-response
 - name: Beneficiary
   property_count: 6
   slug: beneficiary
@@ -420,10 +505,10 @@ network: true
 overview: 'Bank of America publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Accounts API, Balances API, Banking API, and 3 more. Tagged areas include Banking, Corporate Banking, Finance, Payments, and Treasury.
 
 
-  The Bank of America catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Bank of America catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Bank of America''s developer surface includes support, authentication, documentation, signup flow, engineering blog, and 16 more developer resources.'
+  Bank of America''s developer surface includes support, authentication, documentation, signup flow, engineering blog, and 27 more developer resources.'
 plans:
 - name: Bank of America Plans Pricing
   plan_count: 1
@@ -444,7 +529,7 @@ press:
 - date: ''
   title: Bank of America's Moynihan Says AI's Economic Benefit Is ' ...
   url: https://www.bloomberg.com/news/articles/2025-12-22/bofa-s-moynihan-says-ai-s-economic-benefit-is-kicking-in-more
-random_paper: 7
+random_paper: 9
 rate_limits:
 - limit_count: 1
   name: Bank of America Rate Limits
@@ -461,6 +546,18 @@ rules:
     info: 2
     warn: 3
   slug: bank-of-america-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 109
+  extends:
+  - spectral:oas
+  name: Bank of America API Rules
+  rule_count: 68
+  severity_counts:
+    error: 63
+    hint: 0
+    info: 3
+    warn: 2
+  slug: bank-of-america-rules
 - authorship: generated
   effective_rule_count: 65
   extends:
@@ -480,7 +577,7 @@ scopes:
   summary_line: 4 scopes · clientCredentials
 score:
   band: thin
-  composite: 37.7
+  composite: 39.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -495,24 +592,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.2
+    base: 38.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.68
+    uncapped: 39.05
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 61.0
+    artifact_dirs: 33
+    catalog_earned: 70.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 54.0
+    catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.4
   facets:
     access_clarity: 29.8
-    contract_governance: 27.3
-    contract_quality: 64.3
-    developer_ergonomics: 20.2
+    contract_governance: 31.8
+    contract_quality: 70.9
+    developer_ergonomics: 19.2
     discoverability: 66.1
-    operational_transparency: 9.5
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -522,19 +619,22 @@ score:
   previous_composite: 37.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 28.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -549,6 +649,10 @@ security:
   name: Bank of America Domain Security
   slug: bank-of-america-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 1
+skills:
+- name: bank-of-america-payments-create-and-check
+  slug: bank-of-america-payments-create-and-check
 slug: bank-of-america
 tags:
 - Banking

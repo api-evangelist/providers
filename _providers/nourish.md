@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,10 +42,41 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/nourish/hosts/nourish-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/nourish-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/nourish/integrations/nourish-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/nourish-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/nourish/vendors/nourish-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/nourish-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.nourish.com/faq-categories/contact-support
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.nourish.com/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signup.nourish.com
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://dev.nourish.com/
 - group: company
   title: ''
   type: Website
@@ -95,6 +128,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/nourish-data-license.yml
+coverage:
+  checked: '2026-12-10'
+  detail: No public developer API is offered; attempts to fetch OpenAPI spec at https://api.nourish.com/openapi.json returned no response.
+  evidence:
+  - status: no-response
+    url: https://api.nourish.com/openapi.json
+  reason: tenant-only
+  state: none
 created: '2026-07-17'
 description: Nourish is a virtual nutrition-counseling telehealth platform that connects patients with Registered Dietitian Nutritionists (RDNs) through insurance-covered video appointments in all 50 states. Its network of more than 10,000 dietitians supports conditions including diabetes, eating disorders, heart health, and gut health, and a companion mobile app handles meal and goal tracking, secure messaging, lab-work review, and between-session support. Nourish verifies insurance and submits claims on the patient's behalf, with the company reporting that 94% of patients pay $0 out of pocket. Backed by Index Ventures, Menlo Ventures, and Susa Ventures, the company raised a $100M Series C. Nourish exposes a consumer marketing and patient-app surface only; no public developer API, SDKs, or API documentation are published at this time.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/nourish.png
@@ -106,11 +147,11 @@ network: true
 overview: 'Nourish is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Nutrition, Dietitian, and Telehealth.
 
 
-  Nourish''s developer surface includes engineering blog and 10 more developer resources.'
-random_paper: 22
+  Nourish''s developer surface includes support, signup flow, documentation, engineering blog, and 14 more developer resources.'
+random_paper: 20
 score:
   band: emerging
-  composite: 11.5
+  composite: 18.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -119,35 +160,36 @@ score:
       mean: 12.1
       score: 6.3
       weight: 0.15
-    base: 12.4
+    base: 19.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.53
+    uncapped: 18.31
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.8
   facets:
-    access_clarity: 31.9
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 16.3
     discoverability: 55.4
-    operational_transparency: 0.0
+    operational_transparency: 14.3
   previous_composite: 11.5
-  provenance: null
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 6.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

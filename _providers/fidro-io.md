@@ -24,6 +24,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Fraud detection API offering email, IP, VPN, and domain risk checks.
@@ -56,7 +58,7 @@ apis:
 - description: 'fidro-io API as documented publicly: 9 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: fidro-io API
   slug: fidro-io-api
-artifact_total: 15
+artifact_total: 14
 common:
 - group: operate
   href: https://artifacts.apis.io/fidro-io/rate-limits/fidro-io-rate-limits.yml
@@ -216,7 +218,7 @@ plans:
 - name: fidro-io Plans Pricing
   plan_count: 4
   slug: fidro-io-plans-pricing
-random_paper: 13
+random_paper: 9
 rate_limits:
 - limit_count: 4
   name: fidro-io Rate Limits
@@ -234,25 +236,20 @@ rules:
     info: 1
     warn: 1
   slug: fidro-io-rules
-scopes:
-- name: fidro-io Scopes
-  scope_count: 0
-  slug: fidro-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 40.6
+  band: thin
+  composite: 39.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.42
+      contribution: -0.91
       facet: regulatory
       mean: 19.5
-      score: 22.3
+      score: 13.4
       weight: 0.15
-    base: 40.23
+    base: 39.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.65
+    uncapped: 39.07
   coverage:
     artifact_dirs: 30
     catalog_earned: 76.8
@@ -260,12 +257,12 @@ score:
     catalog_gap: 38.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
     access_clarity: 57.4
     contract_governance: 22.0
     contract_quality: 27.4
-    developer_ergonomics: 50.0
+    developer_ergonomics: 48.8
     discoverability: 55.4
     operational_transparency: 28.6
   needs_work:
@@ -288,9 +285,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 13.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

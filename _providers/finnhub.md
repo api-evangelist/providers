@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-28'
+  score: 30.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -53,14 +55,14 @@ agentic_access:
   operation_count: 117
   slug: finnhub-agentic-access
   summary_line: 117 operations · 2 acting
-api_count: 2
+api_count: 3
 apis:
 - baseURL: https://finnhub.io/api/v1
   baseurl_source: declared
-  description: The Default API from Finnhub — 117 operation(s) for default.
+  description: The Default API from Finnhub — 118 operation(s) for default.
   name: Finnhub Default API
   slug: finnhub-default-api
-artifact_total: 22
+artifact_total: 30
 asyncapis:
 - description: AsyncAPI specification for Finnhub's real-time streaming WebSocket APIs. A single WebSocket endpoint (wss://ws.finnhub.io) multiplexes three documented streams selected by the envelope `type` field on
   name: Finnhub WebSocket API
@@ -94,6 +96,46 @@ collections:
   name: Finnhub API
   slug: open-finnhub
 common:
+- group: design
+  href: https://artifacts.apis.io/finnhub/rules/finnhub-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/finnhub-rules.yml
+- group: design
+  href: https://artifacts.apis.io/finnhub/rules/finnhub-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/finnhub-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/finnhub/json-ld/finnhub-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/finnhub-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/finnhub/vocabulary/finnhub-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/finnhub-vocabulary.yml
+- group: docs
+  href: https://artifacts.apis.io/finnhub/asyncapi/finnhub-asyncapi.yml
+  title: ''
+  type: AsyncAPI
+  url: asyncapi/finnhub-asyncapi.yml
+- group: other
+  href: https://artifacts.apis.io/finnhub/hosts/finnhub-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/finnhub-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/finnhub/integrations/finnhub-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/finnhub-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/finnhub/vendors/finnhub-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/finnhub-vendors.yml
 - group: agent
   href: https://artifacts.apis.io/finnhub/agentic-access/finnhub-agentic-access.yml
   title: ''
@@ -129,16 +171,6 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/finnhub-mcp.yml
-- group: build
-  href: https://artifacts.apis.io/finnhub/mcp/finnhub-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/finnhub-tool-crosswalk.yml
-- group: agent
-  href: https://artifacts.apis.io/finnhub/llms/finnhub-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/finnhub-llms.txt
 - group: other
   href: https://artifacts.apis.io/finnhub/overlays/finnhub-swagger-overlay.yaml
   title: ''
@@ -246,7 +278,7 @@ common:
   type: DataLicense
   url: data-license/finnhub-data-license.yml
 created: '2025-02-08'
-description: With the sole mission of democratizing financial data, we are proud to offer a FREE realtime API for stocks, forex and cryptocurrency. With this API, you can access realtime market data from stock exchanges, 10 forex brokers, and 15+ crypto exchanges.
+description: Finnhub provides a free real‑time stock API delivering market data, global company fundamentals, economic indicators, and alternative data. Their platform offers access to stocks, forex, cryptocurrency, and news via simple HTTP endpoints, supporting both REST and WebSocket streams. Designed to democratize financial data, Finnhub enables developers to build applications with up‑to‑date financial information without cost barriers.
 finops:
 - has_sources: true
   method: derived
@@ -256,18 +288,42 @@ finops:
   slug: finnhub-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/finnhub.png
+json_schemas:
+- name: BondProfile
+  property_count: 21
+  slug: finnhub-bond-profile
+- name: BondTickData
+  property_count: 12
+  slug: finnhub-bond-tick-data
+- name: CompanyProfile
+  property_count: 33
+  slug: finnhub-company-profile
+- name: HistoricalNBBO
+  property_count: 12
+  slug: finnhub-historical-nbbo
+- name: SearchBody
+  property_count: 22
+  slug: finnhub-search-body
+- name: TickData
+  property_count: 9
+  slug: finnhub-tick-data
+jsonld:
+- class_count: 120
+  name: Finnhub Context
+  property_count: 334
+  slug: finnhub-context
 layout: provider
 modified: '2026-09-16'
 name: Finnhub
 nav: Providers
 network: true
-overview: 'Finnhub publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Default API. Tagged areas include Finance, Market Data, Stocks, Foreign Exchange, and Cryptocurrency.
+overview: 'Finnhub publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Default API. Tagged areas include Finance, Market Data, Stocks, Foreign Exchange, and Cryptocurrency.
 
 
-  The Finnhub catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Finnhub catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Finnhub''s developer surface includes authentication, documentation, API reference, support, pricing, signup flow, and 26 more developer resources.'
+  Finnhub''s developer surface includes authentication, documentation, API reference, support, pricing, signup flow, and 32 more developer resources.'
 plans:
 - name: Finnhub Plans Pricing
   plan_count: 2
@@ -293,9 +349,21 @@ rules:
     info: 0
     warn: 5
   slug: finnhub-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 95
+  extends:
+  - spectral:oas
+  name: Finnhub API Rules
+  rule_count: 54
+  severity_counts:
+    error: 43
+    hint: 0
+    info: 1
+    warn: 10
+  slug: finnhub-rules
 score:
   band: developing
-  composite: 43.0
+  composite: 47.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -310,23 +378,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.89
+    base: 48.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.0
+    uncapped: 47.39
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 54.8
+    artifact_dirs: 40
+    catalog_earned: 79.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 60.3
+    catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.4
   facets:
     access_clarity: 59.6
-    contract_governance: 15.9
-    contract_quality: 52.8
-    developer_ergonomics: 43.5
-    discoverability: 66.1
+    contract_governance: 22.0
+    contract_quality: 66.2
+    developer_ergonomics: 42.4
+    discoverability: 71.4
     operational_transparency: 11.9
   previous_composite: 43.0
   provenance:
@@ -345,8 +413,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 19.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -363,11 +431,11 @@ security:
   summary_line: TLSv1.2
 skill_count: 3
 skills:
-- name: Research a public company
+- name: research-a-public-company
   slug: finnhub-company-research
-- name: Fetch OHLCV candles across stocks, forex, and crypto
+- name: fetch-ohlcv-candles-across-stocks-forex-and-crypto
   slug: finnhub-market-candles
-- name: Get a real-time stock quote
+- name: get-a-real-time-stock-quote
   slug: finnhub-realtime-quote
 slug: finnhub
 tags:

@@ -24,7 +24,7 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: verified
+    event_surface_described: true
     idempotency: documented
     markdown_negotiation: na
     mcp_server: documented
@@ -37,11 +37,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: Mambu's REST API v2 for core banking — clients, loan accounts, deposit accounts, transactions, and related resources. Tenant-scoped host, HTTPS Basic or apikey auth, Idempotency-Key supported for writ
@@ -176,7 +175,7 @@ overview: 'Mambu is listed with 1 API on the [APIs.io](https://apis.io/) network
 
 
   Mambu''s developer surface includes engineering blog, documentation, API reference, support, changelog, authentication, and 17 more developer resources.'
-random_paper: 10
+random_paper: 26
 score:
   band: thin
   composite: 37.0
@@ -216,8 +215,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

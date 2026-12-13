@@ -21,10 +21,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.1
-  scored_at: '2026-11-28'
+  score: 48.8
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: The Grafana Loki HTTP API — 40 documented endpoints for pushing logs (native and OTLP), querying with LogQL over instants and ranges, discovering labels, series, patterns and detected fields, streamin
@@ -294,6 +296,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/grafana-loki-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/grafana/grafana-loki-datasource
 created: '2026-08-27'
 description: Grafana Loki is Grafana Labs' open source log aggregation system — "like Prometheus, but for logs." Rather than full-text indexing log contents, Loki indexes only a small set of labels per log stream and stores the compressed lines in object storage, which is what makes it cheap to run at scale. It is queried with LogQL, a Prometheus-inspired query language, over an HTTP API that covers ingestion, querying, label and pattern discovery, live tailing over WebSocket, a Prometheus-compatible ruler for alerting and recording rules, and a cancellable log deletion API. Loki accepts native pushes and OpenTelemetry OTLP/HTTP logs, publishes proto3 gRPC service definitions for its push and query paths, and ships a first-party CLI (LogCLI), Helm charts, a Kubernetes operator, and Docker images. It is licensed AGPL-3.0 and self-hosted; the same engine is sold as the managed Grafana Cloud Logs service and as the self-managed Grafana Enterprise Logs distribution.
 finops:
@@ -317,7 +323,7 @@ network: true
 overview: 'Grafana Loki is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Logs, Logging, Log Aggregation, and Observability.
 
 
-  Grafana Loki''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 43 more developer resources.'
+  Grafana Loki''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 44 more developer resources.'
 plans:
 - name: Grafana Loki Plans Pricing
   plan_count: 3
@@ -325,7 +331,7 @@ plans:
 - name: Grafana Loki Price Estimates
   plan_count: 0
   slug: grafana-loki-price-estimates
-random_paper: 0
+random_paper: 20
 rate_limits:
 - limit_count: 14
   name: Grafana Loki Rate Limits
@@ -337,7 +343,7 @@ scopes:
   summary_line: 6 scopes
 score:
   band: strong
-  composite: 66.0
+  composite: 66.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -346,9 +352,9 @@ score:
       mean: 15.1
       score: 45.1
       weight: 0.15
-    base: 61.51
+    base: 61.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.01
+    uncapped: 66.09
   coverage:
     artifact_dirs: 32
     catalog_earned: 64.0
@@ -356,12 +362,12 @@ score:
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 28.6
-    developer_ergonomics: 80.4
+    developer_ergonomics: 80.8
     discoverability: 80.0
     operational_transparency: 78.6
   previous_composite: 66.0
@@ -375,8 +381,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

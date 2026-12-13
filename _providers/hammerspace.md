@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 8.7
-  scored_at: '2026-11-28'
+  score: 10.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The management REST API served by the Hammerspace Anvil metadata server at the base path /mgmt/v1.2/rest. It is the programmatic control plane behind the Hammerspace GUI and admin CLI, covering shares
@@ -224,7 +226,7 @@ overview: 'Hammerspace is listed with 1 API on the [APIs.io](https://apis.io/) n
 
 
   Hammerspace''s developer surface includes documentation, support, engineering blog, authentication, changelog, CLI, and 29 more developer resources.'
-random_paper: 14
+random_paper: 10
 scopes:
 - name: Hammerspace Scopes
   scope_count: 36
@@ -232,7 +234,7 @@ scopes:
   summary_line: 36 scopes · authorizationCode/implicit
 score:
   band: emerging
-  composite: 23.6
+  composite: 23.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -242,13 +244,13 @@ score:
       score: 19.1
       weight: 0.15
     - against: base
-      contribution: 0.22
+      contribution: 0.19
       facet: open_source
       score: 25.0
       weight: 0.1
-    base: 22.76
+    base: 23.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.59
+    uncapped: 23.89
   coverage:
     artifact_dirs: 23
     catalog_earned: 37.0
@@ -256,12 +258,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 26.2
+    developer_ergonomics: 27.9
     discoverability: 73.3
     operational_transparency: 19.0
   open_source:
@@ -277,8 +279,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

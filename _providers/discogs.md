@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,17 +11,19 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -36,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-28'
+  score: 33.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -97,7 +100,7 @@ apis:
   description: Manage a user's wantlist.
   name: Discogs User Wantlist API
   slug: discogs-user-wantlist-api
-artifact_total: 184
+artifact_total: 188
 collections:
 - collection_type: open
   name: Discogs Database API
@@ -124,6 +127,71 @@ collections:
   name: Discogs Database User Wantlist API
   slug: open-discogs-user-wantlist-api
 common:
+- group: design
+  href: https://artifacts.apis.io/discogs/rules/discogs-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/discogs-rules.yml
+- group: design
+  href: https://artifacts.apis.io/discogs/rules/discogs-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/discogs-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/discogs/json-ld/discogs-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/discogs-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/discogs/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/discogs/data-model/discogs-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/discogs-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/discogs/errors/discogs-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/discogs-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/discogs/conformance/discogs-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/discogs-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/discogs/overlays/discogs-database-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/discogs-database-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/discogs/well-known/discogs-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/discogs-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/discogs/hosts/discogs-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/discogs-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/discogs/integrations/discogs-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/discogs-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/discogs/vendors/discogs-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/discogs-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/discogs/packages/discogs-packages.yml
+  title: ''
+  type: Packages
+  url: packages/discogs-packages.yml
 - group: agent
   href: https://artifacts.apis.io/discogs/agentic-access/discogs-agentic-access.yml
   title: ''
@@ -257,6 +325,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/discogs-data-license.yml
+coverage:
+  checked: '2026-12-08'
+  detail: Discogs developer docs at https://www.discogs.com/developers return a bot challenge page, blocking access to any OpenAPI/Swagger spec.
+  evidence:
+  - status: 403
+    url: https://www.discogs.com/developers
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-28'
 description: Discogs is a community-built music database and marketplace for physical music releases (vinyl, CD, cassette, and more). The Discogs API gives developers programmatic read/write access to artists, releases, masters, labels, search, user collections and wantlists, marketplace listings, orders, and inventory management — using Discogs Auth tokens, key+secret credentials, or full OAuth 1.0a on behalf of other users.
 examples:
@@ -756,14 +832,14 @@ overview: 'Discogs is listed with 8 APIs on the [APIs.io](https://apis.io/) netw
   The Discogs catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Discogs'' developer surface includes authentication, documentation, API reference, support, status page, engineering blog, tooling, and 23 more developer resources.'
+  Discogs'' developer surface includes authentication, documentation, API reference, support, status page, engineering blog, tooling, and 36 more developer resources.'
 plans:
 - name: Discogs Plans Pricing
   plan_count: 2
   slug: discogs-plans-pricing
 random_paper: 20
 rate_limits:
-- limit_count: 3
+- limit_count: 1
   name: Discogs Rate Limits
   slug: discogs-rate-limits
 rules:
@@ -796,8 +872,8 @@ scopes:
   slug: discogs-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: thin
-  composite: 38.3
+  band: developing
+  composite: 42.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -812,40 +888,43 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 34.82
+    base: 38.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.31
+    uncapped: 42.17
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 65.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 50.0
+    artifact_dirs: 37
+    catalog_earned: 79.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.9
   facets:
     access_clarity: 23.4
-    contract_governance: 27.3
-    contract_quality: 28.3
-    developer_ergonomics: 52.4
+    contract_governance: 31.8
+    contract_quality: 35.0
+    developer_ergonomics: 52.9
     discoverability: 71.4
-    operational_transparency: 16.7
+    operational_transparency: 28.6
   previous_composite: 38.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 9
       marker_coverage: 100.0
       total: 9
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -859,7 +938,17 @@ security:
 - kind: domain-security
   name: Discogs Domain Security
   slug: discogs-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
+skill_count: 4
+skills:
+- name: discogs-create-listing
+  slug: discogs-create-listing
+- name: discogs-inventory-export
+  slug: discogs-inventory-export
+- name: discogs-manage-user-identity
+  slug: discogs-manage-user-identity
+- name: discogs-user-collection-add-release
+  slug: discogs-user-collection-add-release
 slug: discogs
 tags:
 - Music

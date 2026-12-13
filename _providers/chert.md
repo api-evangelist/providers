@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,14 +43,17 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-28'
-api_count: 1
+  score: 27.3
+  scored_at: '2026-12-12'
+api_count: 2
 apis:
 - description: Programmatic send/receive/route over iMessage — 1:1 and group chats, attachments, rich links, tapbacks, typing indicators, location pins, webhook subscriptions and events.
   name: Chert Messaging API
   slug: chert-messaging-api
-artifact_total: 4
+- description: Create, read and end FaceTime calls on a provisioned Chert line, with call lifecycle events.
+  name: Chert FaceTime Calls API
+  slug: chert-facetime-calls-api
+artifact_total: 5
 asyncapis:
 - description: ''
   name: Chert Webhooks
@@ -57,7 +62,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.trychert.com/
+  url: https://chert.dev/
 - group: start
   title: ''
   type: DeveloperPortal
@@ -173,25 +178,29 @@ common:
   title: ''
   type: DataLicense
   url: data-license/chert-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cherthq/clawdtime
 created: '2026-07-17'
 description: Chert is iMessage infrastructure for reaching people at scale. Its Messaging API lets teams programmatically send, receive, route, and observe real iMessage conversations — blue-bubble threads from verified numbers with typing indicators, tapback reactions, reply context, multi-recipient group threads, SMS fallback, file attachments, rich-link previews, one-time location pins, and delivery receipts. Chert also ships native integrations for Salesforce, HubSpot, and Slack, plus webhook subscriptions and an event stream (message.received, reaction.added/removed) for real-time inbound replies. Auth is bearer token or HMAC-SHA256 request signing; writes support an idempotency_key. Chert is a Y Combinator (Spring 2026) company based in the San Francisco Bay Area.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/chert.png
 layout: provider
-modified: '2026-07-18'
+modified: '2026-12-06'
 name: Chert
 nav: Providers
 network: true
-overview: 'Chert is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Messaging, I Message, Communications, and Webhook.
+overview: 'Chert is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Messaging, I Message, Communications, and Webhook.
 
 
   The Chert catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Chert''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 19 more developer resources.'
-random_paper: 14
+  Chert''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 20 more developer resources.'
+random_paper: 2
 score:
   band: thin
-  composite: 35.3
+  composite: 36.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -200,22 +209,22 @@ score:
       mean: 15.1
       score: 13.7
       weight: 0.15
-    base: 35.54
+    base: 36.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.33
+    uncapped: 36.33
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 39.0
-    developer_ergonomics: 54.8
+    developer_ergonomics: 59.8
     discoverability: 73.2
     operational_transparency: 11.9
   previous_composite: 35.3
@@ -227,8 +236,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -252,5 +261,5 @@ tags:
 - Communications
 - Webhook
 - CRM Integration
-website: https://www.trychert.com/
+website: https://chert.dev/
 ---

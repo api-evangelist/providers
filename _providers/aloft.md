@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.6
-  scored_at: '2026-11-28'
+  score: 21.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 99
   human_in_the_loop: 0
@@ -526,16 +528,6 @@ common:
   title: ''
   type: DataLicense
   url: data-license/aloft-data-license.yml
-coverage:
-  checked: '2026-11-17'
-  detail: Developer portal loads via JavaScript and provides no direct OpenAPI or other spec links.
-  evidence:
-  - status: 200
-    url: https://www.aloft.ai/developer/
-  - status: 404
-    url: https://api.aloft.ai/openapi.json
-  reason: js-rendered-docs
-  state: unreadable
 created: '2026-07-17'
 description: 'Aloft (aloft.ai, formerly Kittyhawk.io) is the leading FAA-approved provider of drone airspace and fleet-management software in the United States, powering the majority of LAANC airspace authorizations and unmanned traffic management (UTM) for government, public-safety, enterprise, and recreational drone pilots. The Aloft API V1 is an http-bearer-authenticated REST API exposing 180 operations across 36 resource groups: airspace advisories and weather, LAANC / Notify & Fly, flights and flight logs, aircraft, batteries and maintenance, missions, risk assessments, checklists, incidents, alerts, files, workflows, and map tile layers. Aloft is SOC 2 Type II and ISO 27001 certified. This profile was enriched by the API Evangelist pipeline from Aloft''s public OpenAPI and developer surface.'
 image: https://www.aloft.ai/wp-content/uploads/2019/11/1-2.jpg
@@ -551,7 +543,7 @@ overview: 'Aloft publishes 1 API contract, indexed on the [APIs.io](https://apis
 
 
   Aloft''s developer surface includes changelog, getting-started guide, authentication, documentation, API reference, support, engineering blog, and 33 more developer resources.'
-random_paper: 14
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -567,7 +559,7 @@ rules:
   slug: aloft-rules
 score:
   band: strong
-  composite: 55.0
+  composite: 55.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -582,9 +574,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.64
+    base: 53.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.97
+    uncapped: 55.82
   coverage:
     artifact_dirs: 36
     catalog_earned: 42.8
@@ -592,22 +584,22 @@ score:
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 57.4
     contract_governance: 35.6
-    contract_quality: 43.1
-    developer_ergonomics: 66.1
+    contract_quality: 47.8
+    developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 42.9
-  previous_composite: 55.0
+  previous_composite: 56.1
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 36
     mcp: derived
     skills: derived
@@ -617,8 +609,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

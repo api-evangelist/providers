@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -59,26 +61,105 @@ apis:
   baseurl_source: declared
   description: Data lake creation and management
   name: Amazon Security Lake Data Lakes API
+  phrasing_intents:
+  - id: CreateDataLakeExceptionSubscription
+    intent: Subscribe to data lake exception notifications
+    question: How do I get notified when Security Lake can't resolve an exception?
+  - id: DeleteDataLakeExceptionSubscription
+    intent: Unsubscribe from data lake exception notifications
+    question: How do I stop receiving Security Lake exception notifications?
+  - id: GetDataLakeExceptionSubscription
+    intent: Get the exception notification subscription
+    question: Where are exception notifications from Security Lake being sent?
+  - id: UpdateDataLakeExceptionSubscription
+    intent: Change the exception notification subscription
+    question: Can I change where Security Lake sends exception notifications?
+  - id: DeregisterDataLakeDelegatedAdministrator
+    intent: Remove the delegated administrator
+    question: How do I take an account off delegated administrator status?
+  - id: RegisterDataLakeDelegatedAdministrator
+    intent: Designate a delegated administrator
+    question: How do I make another account the delegated administrator for Security Lake?
+  - id: ListDataLakeExceptions
+    intent: List Security Lake exceptions
+    question: What exceptions has Security Lake found that I need to fix?
+  - id: CreateAwsLogSource
+    intent: Add a native AWS service as a log source
+    question: How do I start collecting logs from a natively supported AWS service?
+  phrasing_ops: 20
   slug: amazon-security-lake-data-lakes-api
 - baseURL: https://securitylake.{region}.amazonaws.com
   baseurl_source: declared
   description: AWS and custom log source management
   name: Amazon Security Lake Log Sources API
+  phrasing_intents:
+  - id: CreateAwsLogSource
+    intent: Add a native AWS service as a log source
+    question: How do I get Security Lake to collect logs from a native AWS service like S3 or CloudTrail?
+  - id: CreateCustomLogSource
+    intent: Add a third-party custom log source
+    question: How do I get Security Lake to collect logs from a third-party custom source?
+  - id: GetDataLakeSources
+    intent: Get a snapshot of enabled accounts and sources
+    question: Which accounts have Security Lake enabled in my region right now?
+  - id: ListLogSources
+    intent: List log sources across accounts and regions
+    question: Which log sources are enabled in a particular region?
+  phrasing_ops: 4
   slug: amazon-security-lake-log-sources-api
 - baseURL: https://securitylake.{region}.amazonaws.com
   baseurl_source: declared
   description: Subscriber management for data access
   name: Amazon Security Lake Subscribers API
+  phrasing_intents:
+  - id: CreateSubscriber
+    intent: Subscribe an account to Security Lake
+    question: How do I let another account consume my Security Lake data?
+  - id: ListSubscribers
+    intent: List Security Lake subscribers
+    question: Which accounts subscribe to my Security Lake?
+  - id: GetSubscriber
+    intent: Get a Security Lake subscriber
+    question: What sources does a particular subscriber get?
+  - id: UpdateSubscriber
+    intent: Change a Security Lake subscriber's sources
+    question: Can I stop a subscriber from consuming certain sources?
+  - id: DeleteSubscriber
+    intent: Remove a Security Lake subscriber
+    question: How do I stop an account from consuming my Security Lake data?
+  phrasing_ops: 5
   slug: amazon-security-lake-subscribers-api
 - baseURL: https://securitylake.{region}.amazonaws.com
   baseurl_source: declared
   description: The Security Lake Notification API from Amazon Security Lake — 1 operation(s) for security lake notification.
   name: Amazon Security Lake Security Lake Notification API
+  phrasing_intents:
+  - id: CreateSubscriberNotification
+    intent: Notify a subscriber of new data
+    question: How do I get a subscriber notified when new data arrives in Security Lake?
+  - id: DeleteSubscriberNotification
+    intent: Delete a subscriber's notification
+    question: How do I stop a subscriber from getting notifications?
+  - id: UpdateSubscriberNotification
+    intent: Update a subscriber's notification
+    question: How do I change the SQS queue a subscriber gets notifications on?
+  phrasing_ops: 3
   slug: amazon-security-lake-notification-api
 - baseURL: https://securitylake.{region}.amazonaws.com
   baseurl_source: declared
   description: The Security Lake Tags API from Amazon Security Lake — 1 operation(s) for security lake tags.
   name: Amazon Security Lake Security Lake Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a Security Lake resource
+    question: Which tags are attached to my Security Lake subscriber?
+  - id: TagResource
+    intent: Add or update tags on a Security Lake resource
+    question: How do I tag a Security Lake subscriber with a department label?
+  - id: UntagResource
+    intent: Remove tags from a Security Lake resource
+    question: How do I remove a tag key from a Security Lake subscriber?
+  phrasing_ops: 3
   slug: amazon-security-lake-tags-api
 arazzos:
 - description: Resolve a data lake, update its configuration, then delete its configuration object.
@@ -547,7 +628,7 @@ plans:
 - name: Amazon Security Lake Plans Pricing
   plan_count: 4
   slug: amazon-security-lake-plans-pricing
-random_paper: 9
+random_paper: 21
 rate_limits:
 - limit_count: 5
   name: Amazon Security Lake Rate Limits
@@ -590,7 +671,7 @@ rules:
   slug: amazon-security-lake-spectral-rules
 score:
   band: exemplar
-  composite: 76.5
+  composite: 78.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -605,22 +686,22 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 70.3
+    base: 72.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.52
+    uncapped: 78.28
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 84.0
     catalog_earned_first_party: 12.0
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.8
   facets:
     access_clarity: 95.7
     contract_governance: 31.8
-    contract_quality: 76.3
-    developer_ergonomics: 72.6
+    contract_quality: 84.7
+    developer_ergonomics: 70.9
     discoverability: 91.1
     operational_transparency: 35.7
   previous_composite: 76.5
@@ -629,9 +710,9 @@ score:
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 1
+      derived: 0
       marker_coverage: 100.0
-      total: 6
+      total: 5
     mcp: derived
   regulatory:
     applies: true
@@ -639,8 +720,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

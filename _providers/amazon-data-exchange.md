@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-28'
+  score: 33.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 1
@@ -57,41 +59,168 @@ apis:
   baseurl_source: declared
   description: Operations for managing data assets within revisions
   name: Amazon Data Exchange Assets API
+  phrasing_intents:
+  - id: DeleteAsset
+    intent: Delete an asset from a data set revision
+    question: How do I remove a file asset from a data set revision?
+  - id: GetAsset
+    intent: Get an asset in a data set revision
+    question: What are the details of a specific file asset in a data set revision?
+  - id: UpdateAsset
+    intent: Rename an asset in a data set revision
+    question: Can I rename a file asset in a data set revision?
+  - id: ListRevisionAssets
+    intent: List the assets in a data set revision
+    question: Which files are in a particular data set revision?
+  phrasing_ops: 4
   slug: amazon-data-exchange-assets-api
 - baseURL: https://dataexchange.amazonaws.com
   baseurl_source: declared
   description: Operations for managing event-driven actions
   name: Amazon Data Exchange Event Actions API
+  phrasing_intents:
+  - id: CreateEventAction
+    intent: Create an event action
+    question: How do I get a notification when a new data set is added to an event source?
+  - id: ListEventActions
+    intent: List event actions
+    question: Which event actions have I set up for my event sources?
+  - id: DeleteEventAction
+    intent: Delete an event action
+    question: How do I stop an event action from firing?
+  - id: GetEventAction
+    intent: Get an event action
+    question: What action is configured for a specific event action?
+  - id: UpdateEventAction
+    intent: Update an event action
+    question: Can I change the action an event action performs?
+  phrasing_ops: 5
   slug: amazon-data-exchange-event-actions-api
 - baseURL: https://dataexchange.amazonaws.com
   baseurl_source: declared
   description: Operations for import/export jobs
   name: Amazon Data Exchange Jobs API
+  phrasing_intents:
+  - id: CancelJob
+    intent: Cancel a data exchange job
+    question: Can I cancel a data exchange job that is still waiting?
+  - id: GetJob
+    intent: Get a data exchange job
+    question: How do I check the status of a data exchange job?
+  - id: StartJob
+    intent: Start a data exchange job
+    question: How do I kick off a data exchange job that is waiting?
+  - id: CreateJob
+    intent: Create a data exchange job
+    question: How do I create a data exchange job to download a dataset?
+  - id: ListJobs
+    intent: List my data exchange jobs
+    question: Which data exchange jobs have I run?
+  phrasing_ops: 5
   slug: amazon-data-exchange-jobs-api
 - baseURL: https://dataexchange.amazonaws.com
   baseurl_source: declared
   description: Operations for managing data set revisions
   name: Amazon Data Exchange Revisions API
+  phrasing_intents:
+  - id: CreateRevision
+    intent: Create a revision of a data set
+    question: How do I add a new revision to a data set?
+  - id: ListDataSetRevisions
+    intent: List a data set's revisions
+    question: What revisions exist for a data set?
+  - id: DeleteRevision
+    intent: Delete a data set revision
+    question: How do I remove a revision from a data set?
+  - id: GetRevision
+    intent: Get a data set revision
+    question: What's in a specific revision of a data set?
+  - id: UpdateRevision
+    intent: Update a data set revision
+    question: Can I finalize a revision so it can be published?
+  phrasing_ops: 5
   slug: amazon-data-exchange-revisions-api
 - baseURL: https://dataexchange.amazonaws.com
   baseurl_source: declared
   description: Operations for managing resource tags
   name: Amazon Data Exchange Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a resource
+    question: Which tags are attached to a Data Exchange product or subscription?
+  - id: TagResource
+    intent: Tag a resource with metadata
+    question: How do I add tags to a Data Exchange product?
+  - id: UntagResource
+    intent: Remove tags from a resource
+    question: How do I remove tags from a Data Exchange product?
+  phrasing_ops: 3
   slug: amazon-data-exchange-tags-api
 - baseURL: https://dataexchange.amazonaws.com
   baseurl_source: declared
   description: The Data Exchange Data Grants API from Amazon Data Exchange — 2 operation(s) for data exchange data grants.
   name: Amazon Data Exchange Data Exchange Data Grants API
+  phrasing_intents:
+  - id: CreateDataGrant
+    intent: Grant access to a data set
+    question: How do I share a data set with another AWS account?
+  - id: ListDataGrants
+    intent: List data grants
+    question: Which data sets have I granted access to?
+  - id: DeleteDataGrant
+    intent: Revoke a data grant
+    question: How do I stop sharing a data set with another account?
+  - id: GetDataGrant
+    intent: Get a data grant
+    question: What does one of my data grants contain?
+  phrasing_ops: 4
   slug: amazon-data-exchange-data-grants-api
 - baseURL: https://dataexchange.amazonaws.com
   baseurl_source: declared
   description: The Data Exchange Operations API from Amazon Data Exchange — 6 operation(s) for data exchange operations.
   name: Amazon Data Exchange Data Exchange Operations API
+  phrasing_intents:
+  - id: SendApiAsset
+    intent: Invoke an API Gateway API asset
+    question: How do I call an API asset published through Data Exchange?
+  - id: AcceptDataGrant
+    intent: Accept a received data grant
+    question: How do I accept a data grant I received from a provider?
+  - id: GetReceivedDataGrant
+    intent: Get a received data grant
+    question: What are the details of a data grant I received?
+  - id: ListReceivedDataGrants
+    intent: List received data grants
+    question: Which data grants have I received from providers?
+  - id: RevokeRevision
+    intent: Revoke subscribers' access to a data set revision
+    question: How do I stop subscribers from accessing a revision?
+  - id: SendDataSetNotification
+    intent: Send a notification about a data set
+    question: How do I alert subscribers about a change to a data set?
+  phrasing_ops: 6
   slug: amazon-data-exchange-operations-api
 - baseURL: https://dataexchange.amazonaws.com
   baseurl_source: declared
   description: Operations for managing data sets
   name: Amazon Data Exchange Datasets API
+  phrasing_intents:
+  - id: CreateDataSet
+    intent: Create a data set
+    question: How do I create a data set to share my data?
+  - id: ListDataSets
+    intent: List my data sets
+    question: Which data sets have I created?
+  - id: DeleteDataSet
+    intent: Delete a data set
+    question: How do I delete a data set I no longer need?
+  - id: GetDataSet
+    intent: Get a data set
+    question: What is the description of a data set?
+  - id: UpdateDataSet
+    intent: Update a data set
+    question: Can I rename a data set I already created?
+  phrasing_ops: 5
   slug: amazon-data-exchange-datasets-api
 arazzos:
 - description: Register a RevisionPublished event action, then create and finalize a revision to trigger it.
@@ -761,7 +890,7 @@ plans:
 - name: Amazon Data Exchange Plans Pricing
   plan_count: 2
   slug: amazon-data-exchange-plans-pricing
-random_paper: 5
+random_paper: 21
 rate_limits:
 - limit_count: 5
   name: Amazon Data Exchange Rate Limits
@@ -804,7 +933,7 @@ rules:
   slug: amazon-data-exchange-spectral-rules
 score:
   band: exemplar
-  composite: 74.7
+  composite: 77.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -819,22 +948,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 72.37
+    base: 75.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.69
+    uncapped: 77.33
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 89.0
     catalog_earned_first_party: 20.0
     catalog_gap: 26.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.6
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 81.6
-    developer_ergonomics: 67.9
+    contract_quality: 82.3
+    developer_ergonomics: 80.2
     discoverability: 91.1
     operational_transparency: 71.4
   previous_composite: 74.7
@@ -844,8 +973,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 88.9
-      total: 9
+      marker_coverage: 100.0
+      total: 8
     mcp: derived
   regulatory:
     applies: true
@@ -853,8 +982,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

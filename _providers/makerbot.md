@@ -37,11 +37,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 5.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: Bearer-token / OAuth 2.0 authenticated JSON REST API for browsing and managing Thingiverse things (3D models), their files and images, users, collections, categories, tags, and search. Operated by Mak
@@ -155,7 +154,7 @@ overview: 'Makerbot is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   Makerbot''s developer surface includes documentation, API reference, authentication, signup flow, support, and 16 more developer resources.'
-random_paper: 21
+random_paper: 13
 score:
   band: thin
   composite: 27.1
@@ -195,8 +194,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

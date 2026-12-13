@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: half
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.4
-  scored_at: '2026-11-28'
+  score: 9.9
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -156,6 +158,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/dlthub-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/dlt-hub/example-background-agents
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/dlt-hub/dlthub-ai-harness
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/dlt-hub/dlthub-start
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/dlt-hub/dlthub-init
 created: '2026-07-17'
 description: 'dltHub is the company behind dlt (data load tool), the open-source, Python-first data-loading library that moves data from any source to any destination with automatic schema inference, nested-JSON normalization, incremental loads, and evolving types. On top of the Apache-2.0 library, dltHub ships dlt+ (a commercial framework for productionising pipelines in teams and at scale, with Iceberg and AI workflows) and an agentic platform that deploys, monitors, and scales dlt pipelines. The developer surface is code-first: PyPI packages (dlt, dlt-plus), a rich CLI (dlt init/pipeline/schema/deploy), a first-party MCP server for agentic coding tools, and extensive documentation, tutorials, and a Slack community. dltHub is backed by Bessemer Venture Partners and operates as ScaleVector GmbH.'
 image: https://dlthub.com/api/og?title=dltHub&kind=default
@@ -171,11 +189,11 @@ network: true
 overview: 'dltHub is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data, Data Engineering, ETL, and Data Pipeline.
 
 
-  dltHub''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, CLI, and 18 more developer resources.'
-random_paper: 19
+  dltHub''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, CLI, and 22 more developer resources.'
+random_paper: 27
 score:
   band: thin
-  composite: 29.0
+  composite: 30.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -184,9 +202,9 @@ score:
       mean: 15.1
       score: 7.8
       weight: 0.15
-    base: 30.09
+    base: 31.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.0
+    uncapped: 30.44
   coverage:
     artifact_dirs: 17
     catalog_earned: 27.0
@@ -194,12 +212,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.4
   facets:
     access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 59.5
+    developer_ergonomics: 66.7
     discoverability: 55.0
     operational_transparency: 19.0
   previous_composite: 29.0
@@ -211,8 +229,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

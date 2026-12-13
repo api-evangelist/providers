@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,44 +46,91 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.8
-  scored_at: '2026-11-28'
+  score: 39.3
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - baseURL: https://api.lifen.fr/fhir/v3
   baseurl_source: declared
   description: The CommunicationRequest API from Lifen — 3 operation(s) for communicationrequest.
   name: Lifen CommunicationRequest API
+  phrasing_intents:
+  - id: communicationrequestsend-to-ehr-1
+    intent: Send a document to the EHR
+    question: How do I push a discharge summary into the patient's EHR?
+  - id: send-document-to-the-hcp
+    intent: Send a document to a healthcare professional
+    question: How can I send a document to a healthcare professional through Lifen?
+  - id: send-to-mss-check-sending-status
+    intent: Check the sending status of a document
+    question: Was the document I sent to a healthcare professional delivered?
+  phrasing_ops: 3
   slug: lifen-communicationrequest-api
 - baseURL: https://api.lifen.fr/fhir/v3
   baseurl_source: declared
   description: The Coverage API from Lifen — 1 operation(s) for coverage.
   name: Lifen Coverage API
+  phrasing_intents:
+  - id: access-coverage-patient-information
+    intent: Look up a patient's coverage
+    question: What does a patient's insurance coverage include?
+  phrasing_ops: 1
   slug: lifen-coverage-api
 - baseURL: https://api.lifen.fr/fhir/v3
   baseurl_source: declared
   description: The Encounter API from Lifen — 2 operation(s) for encounter.
   name: Lifen Encounter API
+  phrasing_intents:
+  - id: encounter_search
+    intent: Search patient encounters
+    question: How do I find a patient's encounters on a given date?
+  - id: access-encounter-by-id
+    intent: Get one encounter
+    question: Can I fetch a single encounter by its id?
+  phrasing_ops: 2
   slug: lifen-encounter-api
 - baseURL: https://api.lifen.fr/fhir/v3
   baseurl_source: declared
   description: The Organization API from Lifen — 1 operation(s) for organization.
   name: Lifen Organization API
+  phrasing_intents:
+  - id: search-healthcare-structure
+    intent: Search healthcare structures
+    question: How do I find a healthcare structure by name or FINESS?
+  phrasing_ops: 1
   slug: lifen-organization-api
 - baseURL: https://api.lifen.fr/fhir/v3
   baseurl_source: declared
   description: The Patient API from Lifen — 2 operation(s) for patient.
   name: Lifen Patient API
+  phrasing_intents:
+  - id: patient
+    intent: Search patients by name, birthdate or phone
+    question: How do I find a patient by their first name?
+  - id: access-patient-by-id
+    intent: Get a patient record by id
+    question: How do I fetch one patient's record when I have their id?
+  phrasing_ops: 2
   slug: lifen-patient-api
 - baseURL: https://api.lifen.fr/fhir/v3
   baseurl_source: declared
   description: The Practitioner API from Lifen — 1 operation(s) for practitioner.
   name: Lifen Practitioner API
+  phrasing_intents:
+  - id: search-healthcare-professional
+    intent: Find a healthcare professional
+    question: How do I find a French doctor by name or RPPS number?
+  phrasing_ops: 1
   slug: lifen-practitioner-api
 - baseURL: https://api.lifen.fr/fhir/v3
   baseurl_source: declared
   description: The Token API from Lifen — 1 operation(s) for token.
   name: Lifen Token API
+  phrasing_intents:
+  - id: authenticate-application
+    intent: Get an access token for the API
+    question: How do I get an access token for Lifen's API from my server?
+  phrasing_ops: 1
   slug: lifen-token-api
 artifact_total: 30
 asyncapis:
@@ -335,7 +384,7 @@ overview: 'Lifen publishes 2 API contracts, indexed on the [APIs.io](https://api
 
 
   Lifen''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 34 more developer resources.'
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 6
   name: Lifen Rate Limits
@@ -360,7 +409,7 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 58.1
+  composite: 57.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -375,9 +424,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.28
+    base: 54.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.14
+    uncapped: 57.84
   coverage:
     artifact_dirs: 37
     catalog_earned: 53.5
@@ -385,12 +434,12 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 51.1
     contract_governance: 31.8
     contract_quality: 57.2
-    developer_ergonomics: 62.5
+    developer_ergonomics: 61.0
     discoverability: 73.2
     operational_transparency: 54.8
   jurisdiction:
@@ -421,8 +470,8 @@ score:
     regime: Health
     regime_id: health
     score: 35.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

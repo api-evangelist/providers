@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.2
-  scored_at: '2026-11-28'
+  score: 39.4
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API for AI agents to create and manage LNX profiles.
@@ -54,7 +56,7 @@ apis:
 - description: 'lnx-net API as documented publicly: 20 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: lnx-net API
   slug: lnx-net-api
-artifact_total: 16
+artifact_total: 15
 common:
 - group: design
   href: https://artifacts.apis.io/lnx-net/rules/lnx-net-rules.yml
@@ -201,7 +203,7 @@ plans:
 - name: lnx-net Plans Pricing
   plan_count: 0
   slug: lnx-net-plans-pricing
-random_paper: 8
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: lnx-net Rate Limits
@@ -219,25 +221,20 @@ rules:
     info: 1
     warn: 0
   slug: lnx-net-rules
-scopes:
-- name: lnx-net Scopes
-  scope_count: 0
-  slug: lnx-net-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 28.4
+  composite: 26.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
-    base: 26.42
+    base: 26.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.41
+    uncapped: 26.86
   coverage:
     artifact_dirs: 31
     catalog_earned: 57.0
@@ -245,12 +242,12 @@ score:
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
     access_clarity: 38.3
     contract_governance: 19.7
     contract_quality: 26.1
-    developer_ergonomics: 16.0
+    developer_ergonomics: 15.6
     discoverability: 66.7
     operational_transparency: 0.0
   needs_work:
@@ -274,9 +271,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

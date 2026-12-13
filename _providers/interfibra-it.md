@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -57,6 +59,11 @@ apis:
   slug: interfibra-it-agenti-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/interfibra-it/capabilities/interfibra-it-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/interfibra-it-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/interfibra-it/agentic-access/interfibra-it-agentic-access.yml
   title: ''
@@ -144,7 +151,7 @@ overview: 'Interfibra publishes 1 API contract indexed on the [APIs.io](https://
 
 
   The Interfibra catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 2
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -173,7 +180,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 28.67
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 39.3
@@ -217,13 +224,14 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 7.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/interfibra-it/interfibra-it-2026-12-08T220937.png
 security:
 - kind: domain-security
   name: Interfibra Domain Security

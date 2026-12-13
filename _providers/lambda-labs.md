@@ -15,16 +15,17 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-28'
+  score: 25.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 1
@@ -111,7 +113,7 @@ apis:
   description: The Lambda Support Ticketing API is currently in beta. Contact support to enable access.
   name: Lambda Support Tickets API
   slug: lambda-labs-support-tickets-api
-artifact_total: 41
+artifact_total: 68
 asyncapis:
 - description: AsyncAPI 2.6 description of the Lambda (formerly Lambda Labs) **Inference API** chat completion streaming surface. The Lambda Inference API is an OpenAI-compatible REST gateway hosted at `https://api.
   name: Lambda Inference API Chat Completions Streaming (HTTP + SSE)
@@ -148,6 +150,93 @@ collections:
   name: Lambda Cloud API
   slug: open-lambda-labs
 common:
+- group: design
+  href: https://artifacts.apis.io/lambda-labs/rules/lambda-labs-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/lambda-labs-rules.yml
+- group: design
+  href: https://artifacts.apis.io/lambda-labs/rules/lambda-labs-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/lambda-labs-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/lambda-labs/json-ld/lambda-labs-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/lambda-labs-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/lambda-labs/vocabulary/lambda-labs-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/lambda-labs-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/lambda-labs/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/lambda-labs/data-model/lambda-labs-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/lambda-labs-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.lambda.com/
+- group: auth
+  href: https://artifacts.apis.io/lambda-labs/security/lambda-labs-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/lambda-labs-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/lambda-labs/errors/lambda-labs-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/lambda-labs-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/lambda-labs/conformance/lambda-labs-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/lambda-labs-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/lambda-labs/llms/lambda-labs-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/lambda-labs-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/lambda-labs/well-known/lambda-labs-lambda-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/lambda-labs-lambda-security.txt
+- group: agent
+  href: https://artifacts.apis.io/lambda-labs/well-known/lambda-labs-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/lambda-labs-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/lambda-labs/hosts/lambda-labs-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/lambda-labs-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/lambda-labs/integrations/lambda-labs-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/lambda-labs-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/lambda-labs/vendors/lambda-labs-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/lambda-labs-vendors.yml
+- group: other
+  title: ''
+  type: Leadership
+  url: https://lambda.com/leadership
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.lambda.com/hardware/servers/getting-started/
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -311,6 +400,84 @@ integrations:
   name: PyTorch
 - description: TensorFlow ships pre-installed via Lambda Stack on all instances.
   name: TensorFlow
+json_schemas:
+- name: AttachmentDownloadResponse
+  property_count: 2
+  slug: lambda-labs-attachment-download-response
+- name: AttachmentInitiateResponse
+  property_count: 5
+  slug: lambda-labs-attachment-initiate-response
+- name: Attachment
+  property_count: 7
+  slug: lambda-labs-attachment
+- name: AuditEvent
+  property_count: 11
+  slug: lambda-labs-audit-event
+- name: EmptyResponse
+  property_count: 0
+  slug: lambda-labs-empty-response
+- name: FabricPartition
+  property_count: 5
+  slug: lambda-labs-fabric-partition
+- name: FilesystemDeleteResponse
+  property_count: 1
+  slug: lambda-labs-filesystem-delete-response
+- name: Filesystem
+  property_count: 8
+  slug: lambda-labs-filesystem
+- name: FirewallRule
+  property_count: 4
+  slug: lambda-labs-firewall-rule
+- name: FirewallRuleset
+  property_count: 6
+  slug: lambda-labs-firewall-ruleset
+- name: GeneratedSSHKey
+  property_count: 4
+  slug: lambda-labs-generated-sshkey
+- name: GlobalFirewallRuleset
+  property_count: 3
+  slug: lambda-labs-global-firewall-ruleset
+- name: Image
+  property_count: 9
+  slug: lambda-labs-image
+- name: InstanceLaunchResponse
+  property_count: 1
+  slug: lambda-labs-instance-launch-response
+- name: Instance
+  property_count: 16
+  slug: lambda-labs-instance
+- name: InstanceTerminateResponse
+  property_count: 1
+  slug: lambda-labs-instance-terminate-response
+- name: InstanceTypes
+  property_count: 0
+  slug: lambda-labs-instance-types
+- name: Region
+  property_count: 2
+  slug: lambda-labs-region
+- name: RequestedFilesystemMountEntry
+  property_count: 2
+  slug: lambda-labs-requested-filesystem-mount-entry
+- name: RequestedTagEntry
+  property_count: 2
+  slug: lambda-labs-requested-tag-entry
+- name: SSHKey
+  property_count: 3
+  slug: lambda-labs-sshkey
+- name: TicketCreateResponse
+  property_count: 7
+  slug: lambda-labs-ticket-create-response
+- name: TicketListResponse
+  property_count: 2
+  slug: lambda-labs-ticket-list-response
+- name: Ticket
+  property_count: 12
+  slug: lambda-labs-ticket
+jsonld:
+- class_count: 69
+  name: Lambda Labs Context
+  property_count: 96
+  slug: lambda-labs-context
 layout: provider
 modified: '2026-05-29'
 name: Lambda
@@ -319,15 +486,15 @@ network: true
 overview: 'Lambda publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Inference API, Audit Events API, Fabric API, and 10 more. Tagged areas include Artificial Intelligence, Cloud, Cluster, Compute, and GPU.
 
 
-  The Lambda catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Lambda catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Lambda''s developer surface includes authentication, documentation, developer portal, signup flow, pricing, engineering blog, support, and 22 more developer resources.'
+  Lambda''s developer surface includes getting-started guide, authentication, documentation, developer portal, signup flow, pricing, engineering blog, and 40 more developer resources.'
 plans:
 - name: Lambda Plans Pricing
   plan_count: 16
   slug: lambda-labs-plans-pricing
-random_paper: 6
+random_paper: 8
 rate_limits:
 - limit_count: 2
   name: Lambda Rate Limits
@@ -345,16 +512,28 @@ rules:
     info: 0
     warn: 4
   slug: lambda-labs-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Lambda API Rules
+  rule_count: 63
+  severity_counts:
+    error: 57
+    hint: 0
+    info: 2
+    warn: 4
+  slug: lambda-labs-rules
 score:
-  band: developing
-  composite: 53.6
+  band: strong
+  composite: 63.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.97
+      contribution: 2.64
       facet: regulatory
       mean: 15.1
-      score: 28.2
+      score: 32.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -362,41 +541,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.35
+    base: 61.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.61
+    uncapped: 63.5
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 52.8
+    artifact_dirs: 40
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 62.3
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.9
   facets:
-    access_clarity: 89.4
-    contract_governance: 11.4
-    contract_quality: 59.7
-    developer_ergonomics: 46.4
-    discoverability: 64.3
+    access_clarity: 95.7
+    contract_governance: 22.0
+    contract_quality: 71.6
+    developer_ergonomics: 58.7
+    discoverability: 76.8
     operational_transparency: 19.0
   previous_composite: 53.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 9
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 32.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -418,6 +600,10 @@ security:
   name: Lambda Trust Center
   slug: lambda-labs-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017
+skill_count: 1
+skills:
+- name: lambda-labs-filesystems-create-and-cleanup
+  slug: lambda-labs-filesystems-create-and-cleanup
 slug: lambda-labs
 tags:
 - Artificial Intelligence

@@ -14,13 +14,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,79 +45,296 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.8
-  scored_at: '2026-11-28'
+  score: 28.3
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - baseURL: https://api.sendlane.com/v2
   baseurl_source: declared
   description: The Automations API from Sendlane — 1 operation(s) for automations.
   name: Sendlane Automations API
+  phrasing_intents:
+  - id: post-automations-copy
+    intent: Copy automations
+    question: How do I duplicate a set of automations?
+  phrasing_ops: 1
   slug: sendlane-automations-api
 - baseURL: https://api.sendlane.com/v2
   baseurl_source: declared
   description: The Campaigns API from Sendlane — 3 operation(s) for campaigns.
   name: Sendlane Campaigns API
+  phrasing_intents:
+  - id: get-campaigns
+    intent: List email campaigns
+    question: Which email campaigns have I created?
+  - id: get-campaigns-campaignId
+    intent: Get one email campaign
+    question: How do I view the details of a single campaign?
+  - id: get-campaigns-report
+    intent: Get a campaign's report
+    question: How did a particular campaign perform?
+  phrasing_ops: 3
   slug: sendlane-campaigns-api
 - baseURL: https://api.sendlane.com/v2
   baseurl_source: declared
   description: The Contacts API from Sendlane — 18 operation(s) for contacts.
   name: Sendlane Contacts API
+  phrasing_intents:
+  - id: get-contacts
+    intent: List contacts
+    question: How do I get all my contacts?
+  - id: get-contacts-contactId
+    intent: Get a contact
+    question: How do I look up one contact by ID?
+  - id: delete-contacts-contactId
+    intent: Delete a contact
+    question: How do I remove a contact from my account?
+  - id: get-contacts-unsubscribed
+    intent: List unsubscribed contacts
+    question: Which contacts have unsubscribed?
+  - id: get-contacts-contactId-custom-fields
+    intent: List a contact's custom fields
+    question: What custom fields are set on a contact?
+  - id: post-contacts-contactId-custom-fields
+    intent: Set custom fields on a contact
+    question: How do I add custom field values to a contact?
+  - id: get-contacts-contactId-custom-fields-contactCustomFieldId
+    intent: Get one custom field on a contact
+    question: How do I read a single custom field value on a contact?
+  - id: delete-contacts-contactId-custom-fields-contactCustomFieldId
+    intent: Remove a custom field from a contact
+    question: How do I clear one custom field value on a contact?
+  phrasing_ops: 26
   slug: sendlane-contacts-api
 - baseURL: https://api.sendlane.com/v2
   baseurl_source: declared
   description: The Custom Fields API from Sendlane — 2 operation(s) for custom fields.
   name: Sendlane Custom Fields API
+  phrasing_intents:
+  - id: get-custom-fields
+    intent: List custom fields
+    question: What custom fields have been added to my account?
+  - id: post-custom-fields
+    intent: Create a custom field
+    question: How do I add a custom field to store extra subscriber data?
+  - id: get-custom-fields-customFieldId
+    intent: Get a custom field
+    question: What type is a particular custom field?
+  - id: patch-custom-fields-customFieldId
+    intent: Update a custom field
+    question: Can I rename an existing custom field?
+  phrasing_ops: 4
   slug: sendlane-custom-fields-api
 - baseURL: https://api.sendlane.com/v2
   baseurl_source: declared
   description: The Custom Integration Events API from Sendlane — 2 operation(s) for custom integration events.
   name: Sendlane Custom Integration Events API
+  phrasing_intents:
+  - id: index-custom-events
+    intent: List custom events for an integration
+    question: What custom events have been fired for my custom integration?
+  - id: create-custom-event
+    intent: Fire a custom event on an integration
+    question: How do I fire a custom event from my own integration?
+  - id: show-custom-event
+    intent: Get one custom event on an integration
+    question: How do I look up a single custom event fired on my integration?
+  - id: delete-custom-event
+    intent: Delete a custom event from an integration
+    question: How do I delete a custom event my integration fired?
+  phrasing_ops: 4
   slug: sendlane-custom-integration-events-api
 - baseURL: https://api.sendlane.com/v2
   baseurl_source: declared
   description: The Custom Integration Webhooks API from Sendlane — 9 operation(s) for custom integration webhooks.
   name: Sendlane Custom Integration Webhooks API
+  phrasing_intents:
+  - id: post-tracking-added-to-cart
+    intent: Track a product added to a cart
+    question: How do I send a cart add event from my store to Sendlane?
+  - id: post-tracking-back-in-stock
+    intent: Track a back-in-stock alert
+    question: How do I notify Sendlane when a back-ordered product comes back in stock?
+  - id: post-tracking-category-added
+    intent: Track a category added to a customer's account
+    question: How do I record that a customer added a category to their account?
+  - id: post-tracking-checkout-started
+    intent: Track a checkout start
+    question: How do I tell Sendlane a customer started checkout?
+  - id: post-tracking-customer-added
+    intent: Track a new customer added
+    question: How do I send a new customer to Sendlane?
+  - id: post-tracking-order-placed
+    intent: Track an order placed
+    question: How do I send an order to Sendlane when it's placed?
+  - id: post-tracking-product-added
+    intent: Track a product added to a cart
+    question: How do I track a product being added to a cart?
+  - id: post-tracking-product-viewed
+    intent: Track a product viewed
+    question: How do I track a customer viewing a product?
+  phrasing_ops: 9
   slug: sendlane-custom-integration-webhooks-api
 - baseURL: https://api.sendlane.com/v2
   baseurl_source: declared
   description: The Custom Integrations API from Sendlane — 2 operation(s) for custom integrations.
   name: Sendlane Custom Integrations API
+  phrasing_intents:
+  - id: list-custom-integrations
+    intent: List custom integrations
+    question: Which custom integrations are set up in my account?
+  - id: create-custom-integration
+    intent: Create a custom integration
+    question: How do I connect a third-party system to Sendlane with a custom integration?
+  - id: delete-custom-integration
+    intent: Delete a custom integration
+    question: How do I remove a custom integration I no longer use?
+  phrasing_ops: 3
   slug: sendlane-custom-integrations-api
 - baseURL: https://api.sendlane.com/v2
   baseurl_source: declared
   description: The List Contacts API from Sendlane — 2 operation(s) for list contacts.
   name: Sendlane List Contacts API
+  phrasing_intents:
+  - id: post-lists-listId-contacts
+    intent: Add contacts to a list
+    question: How do I add a new contact to a list?
+  - id: get-lists-listId-contacts
+    intent: List contacts on a list
+    question: Who is on a particular list?
+  - id: get-lists-listId-contacts-contactId
+    intent: Get a contact on a list
+    question: What are the details of one contact on a list?
+  - id: delete-lists-listId-contacts-contactId
+    intent: Remove a contact from a list
+    question: How do I remove a contact from a list?
+  phrasing_ops: 4
   slug: sendlane-list-contacts-api
 - baseURL: https://api.sendlane.com/v2
   baseurl_source: declared
   description: The Lists API from Sendlane — 3 operation(s) for lists.
   name: Sendlane Lists API
+  phrasing_intents:
+  - id: get-lists
+    intent: List email lists
+    question: Which email lists do I have in Sendlane?
+  - id: post-lists
+    intent: Create an email list
+    question: How do I create a new email list?
+  - id: delete-lists-listId
+    intent: Delete an email list
+    question: How do I delete an email list?
+  - id: put-lists-listId
+    intent: Rename or update an email list
+    question: How do I rename an existing email list?
+  - id: get-lists-listId
+    intent: Get an email list
+    question: What are the details of one email list?
+  - id: get-lists-unsubscribed
+    intent: List subscribers who unsubscribed from a list
+    question: Who has unsubscribed from a list?
+  phrasing_ops: 6
   slug: sendlane-lists-api
 - baseURL: https://api.sendlane.com/v2
   baseurl_source: declared
   description: The Segments API from Sendlane — 3 operation(s) for segments.
   name: Sendlane Segments API
+  phrasing_intents:
+  - id: get-segments-segmentId-contacts
+    intent: List contacts in a segment
+    question: Who is in a particular segment?
+  - id: get-segments
+    intent: List all segments
+    question: What segments do I have?
+  - id: get-segments-segmentId
+    intent: Get a segment
+    question: What are the settings of one segment?
+  phrasing_ops: 3
   slug: sendlane-segments-api
 - baseURL: https://api.sendlane.com/v2
   baseurl_source: declared
   description: The Senders API from Sendlane — 2 operation(s) for senders.
   name: Sendlane Senders API
+  phrasing_intents:
+  - id: get-senders
+    intent: List sender profiles
+    question: Which sender profiles are set up for sending emails?
+  - id: post-senders
+    intent: Create a sender profile
+    question: How do I add a new sender profile with a reply email?
+  - id: get-senders-senderId
+    intent: Get a sender profile
+    question: What address and email does a sender profile use?
+  - id: patch-senders-senderId
+    intent: Update a sender profile
+    question: Can I change the reply email on an existing sender profile?
+  - id: delete-senders-senderId
+    intent: Delete a sender profile
+    question: How do I remove a sender profile?
+  phrasing_ops: 5
   slug: sendlane-senders-api
 - baseURL: https://api.sendlane.com/v2
   baseurl_source: declared
   description: The SMS API from Sendlane — 3 operation(s) for sms.
   name: Sendlane SMS API
+  phrasing_intents:
+  - id: get-sms-messages
+    intent: List SMS messages sent
+    question: Which text messages have been sent through Sendlane?
+  - id: get-sms-message
+    intent: Get one SMS message
+    question: What was the content of a specific text message?
+  - id: get-sms-report
+    intent: Get delivery report for an SMS
+    question: Did my text message reach the recipient?
+  phrasing_ops: 3
   slug: sendlane-sms-api
 - baseURL: https://api.sendlane.com/v2
   baseurl_source: declared
   description: The Suppression API from Sendlane — 3 operation(s) for suppression.
   name: Sendlane Suppression API
+  phrasing_intents:
+  - id: delete-domain-suppression-suppressionId
+    intent: Remove a domain from the suppression list
+    question: How do I stop suppressing a whole domain?
+  - id: get-domain-suppression-suppressionId
+    intent: List domains on the suppression list
+    question: Which domains are currently suppressed?
+  - id: post-domain-suppression
+    intent: Suppress a whole domain
+    question: How do I suppress all emails from a domain?
+  - id: get-suppression
+    intent: List emails on the suppression list
+    question: Which individual emails are suppressed?
+  - id: post-suppression
+    intent: Suppress a single email address
+    question: How do I stop a single email address from receiving my emails?
+  phrasing_ops: 5
   slug: sendlane-suppression-api
 - baseURL: https://api.sendlane.com/v2
   baseurl_source: declared
   description: The Tags API from Sendlane — 3 operation(s) for tags.
   name: Sendlane Tags API
+  phrasing_intents:
+  - id: get-tags
+    intent: List contact tags
+    question: What tags have I created for my contacts?
+  - id: post-tags
+    intent: Create a contact tag
+    question: How do I create a new tag for segmenting contacts?
+  - id: get-tags-tagId
+    intent: Get a contact tag
+    question: How do I look up one tag by its ID?
+  - id: patch-tags-tagId
+    intent: Rename or update a contact tag
+    question: How do I rename an existing tag?
+  - id: delete-tags-tagId
+    intent: Delete a contact tag
+    question: How do I remove a tag I no longer use?
+  - id: get-tags-tagId-contacts
+    intent: List contacts in a tag
+    question: Which contacts belong to a particular tag?
+  phrasing_ops: 6
   slug: sendlane-tags-api
 artifact_total: 28
 asyncapis:
@@ -364,7 +583,7 @@ plans:
 - name: Sendlane Price Estimates
   plan_count: 0
   slug: sendlane-price-estimates
-random_paper: 10
+random_paper: 2
 rate_limits:
 - limit_count: 1
   name: Sendlane Rate Limits
@@ -384,7 +603,7 @@ rules:
   slug: sendlane-rules
 score:
   band: strong
-  composite: 62.4
+  composite: 62.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -399,9 +618,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.56
+    base: 62.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.38
+    uncapped: 62.06
   coverage:
     artifact_dirs: 41
     catalog_earned: 72.5
@@ -409,12 +628,12 @@ score:
     catalog_gap: 42.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 61.1
-    developer_ergonomics: 70.8
+    developer_ergonomics: 69.2
     discoverability: 66.1
     operational_transparency: 59.5
   previous_composite: 62.4
@@ -433,8 +652,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

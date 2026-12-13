@@ -15,13 +15,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,11 +32,12 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-28'
+  score: 30.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -53,35 +55,45 @@ agentic_access:
   operation_count: 8
   slug: domainguard-getingeniousai-com-agentic-access
   summary_line: 8 operations · 1 acting
-api_count: 2
+api_count: 1
 apis:
 - baseURL: https://domainguard.getingeniousai.com
-  baseurl_source: spec
-  description: The Actions API from DomainGuard (Ingenious AI) — 1 operation(s) for actions.
+  baseurl_source: declared
+  description: The Actions API from DomainGuard (Ingenious AI), covering its actions resources under /api/v1 on domainguard.getingeniousai.com.
   name: DomainGuard (Ingenious AI) Actions API
   slug: domainguard-getingeniousai-com-actions-api
 - baseURL: https://domainguard.getingeniousai.com
-  baseurl_source: spec
-  description: The Events API from DomainGuard (Ingenious AI) — 2 operation(s) for events.
+  baseurl_source: declared
+  description: The Events API from DomainGuard (Ingenious AI), covering its events resources under /api/v1 on domainguard.getingeniousai.com.
   name: DomainGuard (Ingenious AI) Events API
   slug: domainguard-getingeniousai-com-events-api
 - baseURL: https://domainguard.getingeniousai.com
-  baseurl_source: spec
-  description: The Health API from DomainGuard (Ingenious AI) — 1 operation(s) for health.
+  baseurl_source: declared
+  description: The Health API from DomainGuard (Ingenious AI), covering its health resources under /api/v1 on domainguard.getingeniousai.com.
   name: DomainGuard (Ingenious AI) Health API
   slug: domainguard-getingeniousai-com-health-api
 - baseURL: https://domainguard.getingeniousai.com
-  baseurl_source: spec
-  description: The Scans API from DomainGuard (Ingenious AI) — 2 operation(s) for scans.
+  baseurl_source: declared
+  description: The Scans API from DomainGuard (Ingenious AI), covering its scans resources under /api/v1 on domainguard.getingeniousai.com.
   name: DomainGuard (Ingenious AI) Scans API
   slug: domainguard-getingeniousai-com-scans-api
 - baseURL: https://domainguard.getingeniousai.com
-  baseurl_source: spec
-  description: The Usage API from DomainGuard (Ingenious AI) — 1 operation(s) for usage.
+  baseurl_source: declared
+  description: The Usage API from DomainGuard (Ingenious AI), covering its usage resources under /api/v1 on domainguard.getingeniousai.com.
   name: DomainGuard (Ingenious AI) Usage API
   slug: domainguard-getingeniousai-com-usage-api
-artifact_total: 13
+artifact_total: 14
 common:
+- group: build
+  href: https://artifacts.apis.io/domainguard-getingeniousai-com/mcp/domainguard-getingeniousai-com-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/domainguard-getingeniousai-com-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/domainguard-getingeniousai-com/mcp/domainguard-getingeniousai-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/domainguard-getingeniousai-com-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/domainguard-getingeniousai-com/skills/_index.yml
   title: ''
@@ -212,9 +224,13 @@ common:
 - group: docs
   title: ''
   type: Documentation
-  url: https://domainguard.getingeniousai.com/openapi.json
+  url: https://domainguard.getingeniousai.com/guides
+- group: other
+  title: ''
+  type: APIsJSON
+  url: https://domainguard.getingeniousai.com/apis.json
 created: '2026-11-17'
-description: DomainGuard, built by Ingenious AI, provides domain impersonation monitoring and detection for small businesses. It scans for lookalike and typosquat domains, checks DMARC/SPF and CAA records, and returns scored JSON findings. The service offers a free BASIC tier and paid plans, helping organizations protect their brand against phishing and credential theft.
+description: DomainGuard, built by Ingenious AI, finds domains impersonating yours. It sweeps registered lookalike and typosquat domains and Certificate Transparency logs for certificates issued to names like yours, checks CAA posture, and returns a scored exposure report as JSON over an API-key REST API. Free BASIC tier and paid plans. It maps impersonation risk; it does not grade your own SPF, DKIM or DMARC setup.
 image: https://domainguard.getingeniousai.com/static/hub-master.jpg
 jsonld:
 - class_count: 2
@@ -222,38 +238,42 @@ jsonld:
   property_count: 6
   slug: domainguard-getingeniousai-com-context
 layout: provider
-modified: '2026-11-17'
+mcp_servers:
+- description: Remote MCP server at domainguard.getingeniousai.com over streamable HTTP; 5 tools listed.
+  name: DomainGuard MCP server
+  slug: domainguard-mcp-server
+modified: '2026-12-04'
 name: DomainGuard (Ingenious AI)
 nav: Providers
 network: true
-overview: 'DomainGuard (Ingenious AI) publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Actions API, Events API, Health API, and 2 more. Tagged areas include Domain Impersonation, Certificate Transparency, Typosquat Monitoring, DNS CAA, and Phishing Defense.
+overview: 'DomainGuard (Ingenious AI) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Actions API, Events API, Health API, and 2 more. Tagged areas include Domain Impersonation, Certificate Transparency, Typosquat Monitoring, DNS CAA, and Phishing Defense.
 
 
   The DomainGuard (Ingenious AI) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  DomainGuard (Ingenious AI)''s developer surface includes authentication, support, pricing, engineering blog, documentation, and 23 more developer resources.'
+  DomainGuard (Ingenious AI)''s developer surface includes authentication, support, pricing, engineering blog, documentation, and 26 more developer resources.'
 plans:
 - name: DomainGuard (Ingenious AI) Plans Pricing
   plan_count: 3
   slug: domainguard-getingeniousai-com-plans-pricing
-random_paper: 3
+random_paper: 19
 rules:
 - authorship: generated
-  effective_rule_count: 91
+  effective_rule_count: 100
   extends:
   - spectral:oas
   name: DomainGuard (Ingenious AI) API Rules
-  rule_count: 50
+  rule_count: 59
   severity_counts:
-    error: 48
+    error: 57
     hint: 0
     info: 1
     warn: 1
   slug: domainguard-getingeniousai-com-rules
 score:
   band: developing
-  composite: 44.6
+  composite: 46.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -268,23 +288,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.0
+    base: 45.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.58
+    uncapped: 46.89
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 54.8
+    artifact_dirs: 22
+    catalog_earned: 59.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 60.3
+    catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.6
+  delta: 0.0
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 52.8
-    developer_ergonomics: 30.4
-    discoverability: 75.0
+    contract_quality: 58.6
+    developer_ergonomics: 29.7
+    discoverability: 85.0
     operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -292,16 +312,16 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 41.0
+  previous_composite: 46.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 5
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
@@ -309,8 +329,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

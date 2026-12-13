@@ -18,14 +18,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
-    agentic_access: false
-    agentic_commerce: false
+    agent_skills: partial
+    agentic_access: derived
+    agentic_commerce: self
     auth_clarity: served
+    cli: full
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -33,13 +33,14 @@ agent_readiness:
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
-    idempotency: false
+    idempotency: verified
     markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -48,9 +49,16 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 68.9
-  scored_at: '2026-11-28'
-api_count: 1
+  score: 79.4
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 56
+  human_in_the_loop: 3
+  name: 0xArchive Agentic Access
+  operation_count: 711
+  slug: 0xarchive-agentic-access
+  summary_line: 711 operations · 56 acting · 3 human-in-the-loop
+api_count: 4
 apis:
 - description: Real-time subscriptions for supported Hyperliquid channels and historical replay for Hyperliquid and Lighter. Clients authenticate during the handshake with a bearer API key.
   name: 0xArchive WebSocket API
@@ -1206,12 +1214,122 @@ apis:
     question: How do I stop watching a wallet?
   phrasing_ops: 3
   slug: 0xarchive-webhooks-watched-addresses-api
-artifact_total: 89
+- baseURL: https://api.0xarchive.io
+  baseurl_source: declared
+  description: Anonymous and signed-in product feedback submissions.
+  name: 0xArchive Feedback API
+  slug: 0xarchive-feedback-api
+- baseURL: https://api.0xarchive.io
+  baseurl_source: declared
+  description: 'Every active HIP-3 perp over a trailing window in one response: open interest change, taker flow, liquidations and typical moves. Build, Pro, Scale and Enterprise plans.'
+  name: 0xArchive HIP-3 Builder Perps - Positioning API
+  slug: 0xarchive-hip-3-builder-perps-positioning-api
+- baseURL: https://api.0xarchive.io
+  baseurl_source: declared
+  description: 'Why a HIP-3 market traded, per interval: volume by intent (opens, profit taken, stops, flips), market-maker volume, and the aggregate position and flow of the market''s winners and losers. Build, Pro, '
+  name: 0xArchive HIP-3 Builder Perps - Trade Intent API
+  slug: 0xarchive-hip-3-builder-perps-trade-intent-api
+- baseURL: https://api.0xarchive.io
+  baseurl_source: declared
+  description: 'Hyperliquid core perpetual factors: every perp''s momentum score at an hour, and the hourly returns of the long-short momentum factor. Build, Pro, Scale and Enterprise plans.'
+  name: 0xArchive Hyperliquid - Factors API
+  slug: 0xarchive-hyperliquid-factors-api
+- baseURL: https://api.0xarchive.io
+  baseurl_source: declared
+  description: 'Every listed Hyperliquid core perp over a trailing window in one response: open interest change, taker flow, liquidations and typical moves. Build, Pro, Scale and Enterprise plans.'
+  name: 0xArchive Hyperliquid - Positioning API
+  slug: 0xarchive-hyperliquid-positioning-api
+- baseURL: https://api.0xarchive.io
+  baseurl_source: declared
+  description: 'Why a Hyperliquid core market traded, per interval: volume by intent (opens, profit taken, stops, flips), market-maker volume, and the aggregate position and flow of the market''s winners and losers. B'
+  name: 0xArchive Hyperliquid - Trade Intent API
+  slug: 0xarchive-hyperliquid-trade-intent-api
+- baseURL: https://api.0xarchive.io
+  baseurl_source: declared
+  description: 'USDC entering and leaving HyperCore: Arbitrum bridge deposits and withdrawals, and transfers to and from HyperEVM, as events and as totals per interval. Build, Pro, Scale and Enterprise plans.'
+  name: 0xArchive Hyperliquid - USDC Flows API
+  slug: 0xarchive-hyperliquid-usdc-flows-api
+- baseURL: https://api.0xarchive.io
+  baseurl_source: declared
+  description: Main-line sports odds (moneyline, spread and total) for canonical events matched across venues, with each venue's own price, its implied probability, decimal and American odds, and the fee-adjusted pr
+  name: 0xArchive Sports Odds API
+  slug: 0xarchive-sports-odds-api
+artifact_total: 204
 asyncapis:
+- description: Live subscriptions and historical replay for Hyperliquid (core perps, HIP-3, HIP-4, spot), Lighter and Lighter on Robinhood Chain over one WebSocket connection, plus signed webhook deliveries. **Endpo
+  name: 0xArchive WebSocket API
+  slug: 0xarchive-asyncapi
 - description: ''
-  name: 0Xarchive Websocket Channels
+  name: 0Xarchive Webhooks
+  slug: 0xarchive-webhooks
+- description: Live subscriptions and historical replay for Hyperliquid (core perps, HIP-3, HIP-4, spot), Lighter and Lighter on Robinhood Chain over one WebSocket connection, plus signed webhook deliveries. **Endpo
+  name: 0xArchive WebSocket API
   slug: 0xarchive-websocket-channels
 common:
+- group: docs
+  href: https://artifacts.apis.io/0xarchive/asyncapi/0xarchive-asyncapi.yaml
+  title: ''
+  type: AsyncAPI
+  url: asyncapi/0xarchive-asyncapi.yaml
+- group: agent
+  href: https://artifacts.apis.io/0xarchive/agentic-access/0xarchive-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/0xarchive-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/0xarchive/finops/0xarchive-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/0xarchive-finops.yml
+- group: design
+  href: https://artifacts.apis.io/0xarchive/json-ld/0xarchive-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/0xarchive-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/0xarchive/vocabulary/0xarchive-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/0xarchive-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/0xarchive/asyncapi/0xarchive-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/0xarchive-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/0xarchive/conventions/0xarchive-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/0xarchive-conventions.yml
+- group: operate
+  href: https://artifacts.apis.io/0xarchive/lifecycle/0xarchive-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/0xarchive-lifecycle.yml
+- group: agent
+  href: https://artifacts.apis.io/0xarchive/llms/0xarchive-docs-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/0xarchive-docs-llms.txt
+- group: other
+  href: https://artifacts.apis.io/0xarchive/hosts/0xarchive-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/0xarchive-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/0xarchive/integrations/0xarchive-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/0xarchive-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/0xarchive/vendors/0xarchive-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/0xarchive-vendors.yml
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://0xarchive.io/webhooks
 - group: other
   href: https://artifacts.apis.io/0xarchive/capabilities/0xarchive-capability-edges.yml
   title: ''
@@ -1484,6 +1602,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/0xarchive-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/0xarchiveio/0xarchive-quant
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://0xarchive.io/.well-known/agent-skills/index.json
 created: '2026-08-30'
 description: '0xArchive is a replayable market-data archive for two decentralised perpetuals venues, Hyperliquid and Lighter, delivered as one REST API, one WebSocket API that carries both live subscriptions and historical replay on a single connection, bulk Parquet export, and a hosted MCP server. Hyperliquid coverage is split into four route families - core perpetuals, Spot, HIP-3 builder perps and HIP-4 binary outcome markets - each with its own symbol format and its own set of available data types. Beyond order books, trades, candles, funding, open interest and liquidations, the archive reconstructs order-level depth that the venues do not serve directly: L4 for the Hyperliquid families and L3 for Lighter. Access is unusually flat - every plan including Free reaches every route family, schema and served depth, and plans gate capacity and Free''s rolling 30-day history window rather than route access. An agent can buy its own 30-day Build or Pro access with an x402 USDC payment on Base
   and receive an API key on settlement, with no human signup step.'
@@ -1496,22 +1622,334 @@ finops:
   slug: 0xarchive-finops
   template: false
 image: https://0xarchive.io/logo-mark.svg
+json_schemas:
+- name: ApiResponseAccountSummaryArray
+  property_count: 3
+  slug: 0xarchive-api-response-account-summary-array
+- name: ApiResponseBreadthSnapshotArray
+  property_count: 3
+  slug: 0xarchive-api-response-breadth-snapshot-array
+- name: ApiResponseBreadthSnapshot
+  property_count: 3
+  slug: 0xarchive-api-response-breadth-snapshot
+- name: ApiResponseCandleArray
+  property_count: 3
+  slug: 0xarchive-api-response-candle-array
+- name: ApiResponseCoinFreshness
+  property_count: 3
+  slug: 0xarchive-api-response-coin-freshness
+- name: ApiResponseCoinSummary
+  property_count: 3
+  slug: 0xarchive-api-response-coin-summary
+- name: ApiResponseCvdBucketArray
+  property_count: 3
+  slug: 0xarchive-api-response-cvd-bucket-array
+- name: ApiResponseFullDepthL2OrderBookArray
+  property_count: 3
+  slug: 0xarchive-api-response-full-depth-l2-order-book-array
+- name: ApiResponseFullDepthL2OrderBook
+  property_count: 3
+  slug: 0xarchive-api-response-full-depth-l2-order-book
+- name: ApiResponseFundingRateArray
+  property_count: 3
+  slug: 0xarchive-api-response-funding-rate-array
+- name: ApiResponseFundingRate
+  property_count: 3
+  slug: 0xarchive-api-response-funding-rate
+- name: ApiResponseHip3InstrumentArray
+  property_count: 3
+  slug: 0xarchive-api-response-hip3-instrument-array
+- name: ApiResponseHip3Instrument
+  property_count: 3
+  slug: 0xarchive-api-response-hip3-instrument
+- name: ApiResponseHip3OracleDiscoveryBounds
+  property_count: 3
+  slug: 0xarchive-api-response-hip3-oracle-discovery-bounds
+- name: ApiResponseHip3OracleExternalPrice
+  property_count: 3
+  slug: 0xarchive-api-response-hip3-oracle-external-price
+- name: ApiResponseHip4OpenInterestArray
+  property_count: 3
+  slug: 0xarchive-api-response-hip4-open-interest-array
+- name: ApiResponseHip4OpenInterest
+  property_count: 3
+  slug: 0xarchive-api-response-hip4-open-interest
+- name: ApiResponseHip4OutcomeAggregateArray
+  property_count: 3
+  slug: 0xarchive-api-response-hip4-outcome-aggregate-array
+- name: ApiResponseHip4OutcomeAggregate
+  property_count: 3
+  slug: 0xarchive-api-response-hip4-outcome-aggregate
+- name: ApiResponseHip4OutcomeArray
+  property_count: 3
+  slug: 0xarchive-api-response-hip4-outcome-array
+- name: ApiResponseHip4Outcome
+  property_count: 3
+  slug: 0xarchive-api-response-hip4-outcome
+- name: ApiResponseHip4QuestionArray
+  property_count: 3
+  slug: 0xarchive-api-response-hip4-question-array
+- name: ApiResponseHip4Question
+  property_count: 3
+  slug: 0xarchive-api-response-hip4-question
+- name: ApiResponseInstrumentArray
+  property_count: 3
+  slug: 0xarchive-api-response-instrument-array
+- name: ApiResponseInstrument
+  property_count: 3
+  slug: 0xarchive-api-response-instrument
+- name: ApiResponseL2OrderBookDiffArray
+  property_count: 3
+  slug: 0xarchive-api-response-l2-order-book-diff-array
+- name: ApiResponseL3OrderBookArray
+  property_count: 3
+  slug: 0xarchive-api-response-l3-order-book-array
+- name: ApiResponseL3OrderBook
+  property_count: 3
+  slug: 0xarchive-api-response-l3-order-book
+- name: ApiResponseL4OrderBookArray
+  property_count: 3
+  slug: 0xarchive-api-response-l4-order-book-array
+- name: ApiResponseL4OrderBook
+  property_count: 3
+  slug: 0xarchive-api-response-l4-order-book
+- name: ApiResponseLighterInstrumentArray
+  property_count: 3
+  slug: 0xarchive-api-response-lighter-instrument-array
+- name: ApiResponseLighterInstrument
+  property_count: 3
+  slug: 0xarchive-api-response-lighter-instrument
+- name: ApiResponseLighterL1Accounts
+  property_count: 3
+  slug: 0xarchive-api-response-lighter-l1-accounts
+- name: ApiResponseLighterLiquidationArray
+  property_count: 3
+  slug: 0xarchive-api-response-lighter-liquidation-array
+- name: ApiResponseLighterLiquidationVolumeArray
+  property_count: 3
+  slug: 0xarchive-api-response-lighter-liquidation-volume-array
+- name: ApiResponseLighterTradeArray
+  property_count: 3
+  slug: 0xarchive-api-response-lighter-trade-array
+- name: ApiResponseLiquidationArray
+  property_count: 3
+  slug: 0xarchive-api-response-liquidation-array
+- name: ApiResponseLiquidationLevelsHistory
+  property_count: 3
+  slug: 0xarchive-api-response-liquidation-levels-history
+- name: ApiResponseLiquidationLevels
+  property_count: 3
+  slug: 0xarchive-api-response-liquidation-levels
+- name: ApiResponseLiquidationVolumeArray
+  property_count: 3
+  slug: 0xarchive-api-response-liquidation-volume-array
+- name: ApiResponseMarketPositionArray
+  property_count: 3
+  slug: 0xarchive-api-response-market-position-array
+- name: ApiResponseMarketPositionsSummaryArray
+  property_count: 3
+  slug: 0xarchive-api-response-market-positions-summary-array
+- name: ApiResponseMomentumReturnArray
+  property_count: 3
+  slug: 0xarchive-api-response-momentum-return-array
+- name: ApiResponseMomentumScoreArray
+  property_count: 3
+  slug: 0xarchive-api-response-momentum-score-array
+- name: ApiResponseOpenInterestArray
+  property_count: 3
+  slug: 0xarchive-api-response-open-interest-array
+- name: ApiResponseOpenInterest
+  property_count: 3
+  slug: 0xarchive-api-response-open-interest
+- name: ApiResponseOrderBookArray
+  property_count: 3
+  slug: 0xarchive-api-response-order-book-array
+- name: ApiResponseOrderBook
+  property_count: 3
+  slug: 0xarchive-api-response-order-book
+- name: ApiResponsePositionArray
+  property_count: 3
+  slug: 0xarchive-api-response-position-array
+- name: ApiResponsePositionChangeArray
+  property_count: 3
+  slug: 0xarchive-api-response-position-change-array
+- name: ApiResponsePositioningArray
+  property_count: 3
+  slug: 0xarchive-api-response-positioning-array
+- name: ApiResponsePriceSnapshotArray
+  property_count: 3
+  slug: 0xarchive-api-response-price-snapshot-array
+- name: ApiResponseSpotFreshness
+  property_count: 3
+  slug: 0xarchive-api-response-spot-freshness
+- name: ApiResponseSpotPairArray
+  property_count: 3
+  slug: 0xarchive-api-response-spot-pair-array
+- name: ApiResponseSpotTwapArray
+  property_count: 3
+  slug: 0xarchive-api-response-spot-twap-array
+- name: ApiResponseTradeArray
+  property_count: 3
+  slug: 0xarchive-api-response-trade-array
+- name: ApiResponseTradeIntentBucketArray
+  property_count: 3
+  slug: 0xarchive-api-response-trade-intent-bucket-array
+- name: ApiResponseTriggerLevelsHistory
+  property_count: 3
+  slug: 0xarchive-api-response-trigger-levels-history
+- name: ApiResponseTriggerLevels
+  property_count: 3
+  slug: 0xarchive-api-response-trigger-levels
+- name: ApiResponseTwapArray
+  property_count: 3
+  slug: 0xarchive-api-response-twap-array
+- name: ApiResponseUsdcFlowEventArray
+  property_count: 3
+  slug: 0xarchive-api-response-usdc-flow-event-array
+- name: ApiResponseUsdcFlowVolumeArray
+  property_count: 3
+  slug: 0xarchive-api-response-usdc-flow-volume-array
+- name: ApiResponseWalletClassifyData
+  property_count: 3
+  slug: 0xarchive-api-response-wallet-classify-data
+- name: ApiResponseWalletPositions
+  property_count: 3
+  slug: 0xarchive-api-response-wallet-positions
+- name: ApiResponseWebhookAck
+  property_count: 1
+  slug: 0xarchive-api-response-webhook-ack
+- name: ApiResponseWebhookDeliveryArray
+  property_count: 3
+  slug: 0xarchive-api-response-webhook-delivery-array
+- name: ApiResponseWebhookDeliveryQueued
+  property_count: 2
+  slug: 0xarchive-api-response-webhook-delivery-queued
+- name: ApiResponseWebhookDryRun
+  property_count: 2
+  slug: 0xarchive-api-response-webhook-dry-run
+- name: ApiResponseWebhookEndpointArray
+  property_count: 3
+  slug: 0xarchive-api-response-webhook-endpoint-array
+- name: ApiResponseWebhookEndpointCreated
+  property_count: 3
+  slug: 0xarchive-api-response-webhook-endpoint-created
+- name: ApiResponseWebhookEndpointSecret
+  property_count: 3
+  slug: 0xarchive-api-response-webhook-endpoint-secret
+- name: ApiResponseWebhookEstimate
+  property_count: 2
+  slug: 0xarchive-api-response-webhook-estimate
+- name: ApiResponseWebhookEventTypeArray
+  property_count: 3
+  slug: 0xarchive-api-response-webhook-event-type-array
+- name: ApiResponseWebhookLimits
+  property_count: 3
+  slug: 0xarchive-api-response-webhook-limits
+- name: ApiResponseWebhookRedelivery
+  property_count: 3
+  slug: 0xarchive-api-response-webhook-redelivery
+- name: ApiResponseWebhookSubscriptionArray
+  property_count: 3
+  slug: 0xarchive-api-response-webhook-subscription-array
+- name: ApiResponseWebhookSubscriptionResumeAll
+  property_count: 5
+  slug: 0xarchive-api-response-webhook-subscription-resume-all
+- name: ApiResponseWebhookSubscriptionResume
+  property_count: 4
+  slug: 0xarchive-api-response-webhook-subscription-resume
+- name: ApiResponseWebhookSubscription
+  property_count: 2
+  slug: 0xarchive-api-response-webhook-subscription
+- name: ApiResponseWebhookWatchedAddressArray
+  property_count: 4
+  slug: 0xarchive-api-response-webhook-watched-address-array
+- name: ApiResponseWebhookWatchedAddress
+  property_count: 3
+  slug: 0xarchive-api-response-webhook-watched-address
+- name: CoverageResponse
+  property_count: 1
+  slug: 0xarchive-coverage-response
+- name: FeedbackSubmissionRequest
+  property_count: 14
+  slug: 0xarchive-feedback-submission-request
+- name: FeedbackSubmissionResponse
+  property_count: 4
+  slug: 0xarchive-feedback-submission-response
+- name: Incident
+  property_count: 15
+  slug: 0xarchive-incident
+- name: ResponseMeta
+  property_count: 14
+  slug: 0xarchive-response-meta
+- name: SportsCoverageResponse
+  property_count: 3
+  slug: 0xarchive-sports-coverage-response
+- name: SportsEventResponse
+  property_count: 3
+  slug: 0xarchive-sports-event-response
+- name: SportsEventsResponse
+  property_count: 3
+  slug: 0xarchive-sports-events-response
+- name: SportsLeaguesResponse
+  property_count: 3
+  slug: 0xarchive-sports-leagues-response
+- name: SportsOddsHistoryResponse
+  property_count: 3
+  slug: 0xarchive-sports-odds-history-response
+- name: SportsOddsResponse
+  property_count: 3
+  slug: 0xarchive-sports-odds-response
+- name: StatsResponse
+  property_count: 1
+  slug: 0xarchive-stats-response
+- name: SymbolsResponse
+  property_count: 1
+  slug: 0xarchive-symbols-response
+- name: Web3AuthResponse
+  property_count: 3
+  slug: 0xarchive-web3-auth-response
+- name: Web3SubscribeResponse
+  property_count: 5
+  slug: 0xarchive-web3-subscribe-response
+- name: WebhookDryRunRequest
+  property_count: 5
+  slug: 0xarchive-webhook-dry-run-request
+- name: WebhookEndpointCreateRequest
+  property_count: 3
+  slug: 0xarchive-webhook-endpoint-create-request
+- name: WebhookEstimateRequest
+  property_count: 4
+  slug: 0xarchive-webhook-estimate-request
+- name: WebhookSubscriptionCreateRequest
+  property_count: 4
+  slug: 0xarchive-webhook-subscription-create-request
+- name: WebhookSubscriptionUpdateRequest
+  property_count: 3
+  slug: 0xarchive-webhook-subscription-update-request
+- name: WebhookWatchedAddressCreateRequest
+  property_count: 2
+  slug: 0xarchive-webhook-watched-address-create-request
+jsonld:
+- class_count: 120
+  name: 0Xarchive Context
+  property_count: 303
+  slug: 0xarchive-context
 layout: provider
 mcp_servers:
-- description: Read-only market-data discovery and retrieval for MCP clients across Hyperliquid (core perps, HIP-3 builder perps, HIP-4 outcome markets, Spot) and Lighter.
-  name: 0xArchive MCP
-  slug: 0xarchive-mcp
+- description: ''
+  name: 0xArchive MCP Server
+  slug: mcp
 modified: '2026-09-16'
 name: 0xArchive
 nav: Providers
 network: true
-overview: '0xArchive publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 74 APIs, including Data Quality API, HIP-3 Builder Perps - Breadth API, HIP-3 Builder Perps - Candles API, and 71 more. Tagged areas include Market Data, Historical Data, Cryptocurrency, DeFi, and Perpetuals.
+overview: '0xArchive publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 82 APIs, including Data Quality API, HIP-3 Builder Perps - Breadth API, HIP-3 Builder Perps - Candles API, and 79 more. Tagged areas include Market Data, Historical Data, Cryptocurrency, DeFi, and Perpetuals.
 
 
-  The 0xArchive catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The 0xArchive catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  0xArchive''s developer surface includes developer portal, pricing, status page, changelog, support, authentication, CLI, and 53 more developer resources.'
+  0xArchive''s developer surface includes developer portal, pricing, status page, changelog, support, authentication, CLI, and 68 more developer resources.'
 plans:
 - name: 0xArchive Plans Pricing
   plan_count: 12
@@ -1519,20 +1957,20 @@ plans:
 - name: 0xArchive Price Estimates
   plan_count: 0
   slug: 0xarchive-price-estimates
-random_paper: 22
+random_paper: 10
 rate_limits:
 - limit_count: 6
   name: 0xArchive Rate Limits
   slug: 0xarchive-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 118
+  effective_rule_count: 119
   extends:
   - spectral:oas
   name: 0xArchive API Rules
-  rule_count: 77
+  rule_count: 78
   severity_counts:
-    error: 59
+    error: 60
     hint: 0
     info: 3
     warn: 15
@@ -1544,7 +1982,7 @@ scopes:
   summary_line: 6 scopes
 score:
   band: exemplar
-  composite: 74.4
+  composite: 82.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1559,49 +1997,50 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 71.65
+    base: 79.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.38
+    uncapped: 82.01
   coverage:
-    artifact_dirs: 42
-    catalog_earned: 68.5
+    artifact_dirs: 51
+    catalog_earned: 92.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 46.5
+    catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.0
   facets:
     access_clarity: 83.0
-    contract_governance: 31.8
-    contract_quality: 65.0
-    developer_ergonomics: 85.7
-    discoverability: 91.7
-    operational_transparency: 66.7
+    contract_governance: 35.6
+    contract_quality: 84.6
+    developer_ergonomics: 85.3
+    discoverability: 96.7
+    operational_transparency: 81.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 74.4
+  previous_composite: 75.0
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 127
+      marker_coverage: 98.8
+      total: 80
     mcp: first-party
-    skills: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 43.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -1618,9 +2057,11 @@ security:
 - kind: vulnerability-disclosure
   name: 0xArchive Vulnerability Disclosure
   slug: 0xarchive-vulnerability-disclosure
-  summary_line: Hackerone · security.txt · contact published
-skill_count: 4
+  summary_line: security.txt · contact published
+skill_count: 5
 skills:
+- name: get-instruments
+  slug: 0xarchive-get-instruments-skill
 - name: 0xarchive-market-data
   slug: 0xarchive-market-data
 - name: 0xarchive-openapi

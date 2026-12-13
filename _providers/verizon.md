@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-11-28'
+  score: 32.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -99,26 +101,60 @@ apis:
   baseurl_source: declared
   description: Account information and management
   name: Verizon Accounts API
+  phrasing_intents:
+  - id: getAccountInformation
+    intent: Get information about a ThingSpace account
+    question: What type of account is a given account name?
+  phrasing_ops: 1
   slug: verizon-accounts-api
 - baseURL: https://thingspace.verizon.com/api/m2m/v2
   baseurl_source: declared
   description: Callback subscription management
   name: Verizon Callbacks API
+  phrasing_intents:
+  - id: listRegisteredCallbacks
+    intent: List registered callback endpoints
+    question: Which callback URLs are registered for my account?
+  - id: registerCallback
+    intent: Register a callback URL for device events
+    question: How do I get notified when devices change status?
+  phrasing_ops: 2
   slug: verizon-callbacks-api
 - baseURL: https://thingspace.verizon.com/api/m2m/v2
   baseurl_source: declared
   description: Device activation, deactivation, and management
   name: Verizon Devices API
+  phrasing_intents:
+  - id: listDevicesInAccount
+    intent: List devices in an account
+    question: Which devices are in my ThingSpace account?
+  - id: activateDevices
+    intent: Activate multiple devices at once
+    question: How do I activate many devices to a service plan in one call?
+  - id: deactivateDevices
+    intent: Deactivate devices from the network
+    question: How do I deactivate devices from the network?
+  phrasing_ops: 3
   slug: verizon-devices-api
 - baseURL: https://thingspace.verizon.com/api/m2m/v2
   baseurl_source: declared
   description: Session management and authentication
   name: Verizon Session API
+  phrasing_intents:
+  - id: loginSession
+    intent: Log in to ThingSpace and get an access token
+    question: How do I get an access token for the ThingSpace API?
+  phrasing_ops: 1
   slug: verizon-session-api
 - baseURL: https://thingspace.verizon.com/api/m2m/v2
   baseurl_source: declared
   description: SMS messaging to devices
   name: Verizon SMS API
+  phrasing_intents:
+  - id: sendSmsToDevices
+    intent: Send an SMS to one or more devices
+    question: How do I text a message to several IoT devices at once?
+  phrasing_ops: 1
   slug: verizon-sms-api
 artifact_total: 98
 asyncapis:
@@ -575,7 +611,7 @@ press:
 - date: ''
   title: Verizon unveils AI strategy to power next-gen AI demands
   url: https://www.verizon.com/about/news/verizon-unveils-ai-strategy-power-next-gen-ai-demands
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 1
   name: Verizon Rate Limits
@@ -610,8 +646,8 @@ scopes:
   slug: verizon-scopes
   summary_line: 3 scopes · clientCredentials
 score:
-  band: strong
-  composite: 55.9
+  band: developing
+  composite: 53.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -626,22 +662,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.25
+    base: 50.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.86
+    uncapped: 53.85
   coverage:
     artifact_dirs: 42
-    catalog_earned: 73.0
+    catalog_earned: 68.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 42.0
+    catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.1
   facets:
     access_clarity: 36.2
-    contract_governance: 31.8
+    contract_governance: 18.2
     contract_quality: 37.7
-    developer_ergonomics: 83.9
+    developer_ergonomics: 82.0
     discoverability: 78.6
     operational_transparency: 54.8
   jurisdiction:
@@ -666,8 +702,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 49.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

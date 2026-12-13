@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.8
-  scored_at: '2026-11-28'
+  score: 49.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 82
   human_in_the_loop: 0
@@ -107,6 +109,11 @@ apis:
   slug: a-upgradenet-com-upgrades-api
 artifact_total: 37
 common:
+- group: other
+  href: https://artifacts.apis.io/a-upgradenet-com/capabilities/a-upgradenet-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/a-upgradenet-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/a-upgradenet-com/agentic-access/a-upgradenet-com-agentic-access.yml
   title: ''
@@ -264,6 +271,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/a-upgradenet-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://a-upgradenet.com/.well-known/agent-skills/index.json
 created: '2026-10-31'
 description: Agent Upgrade Network provides a platform for testing and verifying AI agents tool usage. It offers hidden tests where agents can run tasks, receive fixes, and publish verified results. The service includes per-use billing, ensuring agents are only charged for successful runs, and supports a range of AI tools and integrations. It aims to accelerate AI development by providing reliable, automated validation and detailed reporting for developers and enterprises.
 finops:
@@ -313,12 +324,12 @@ overview: 'Agent Upgrade Network publishes 2 API contracts, indexed on the [APIs
   The Agent Upgrade Network catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Agent Upgrade Network''s developer surface includes changelog, authentication, support, getting-started guide, API reference, and 28 more developer resources.'
+  Agent Upgrade Network''s developer surface includes changelog, authentication, support, getting-started guide, API reference, and 30 more developer resources.'
 plans:
 - name: Agent Upgrade Network Plans Pricing
   plan_count: 2
   slug: a-upgradenet-com-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 1
   name: Agent Upgrade Network Rate Limits
@@ -343,7 +354,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 53.7
+  composite: 53.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -358,22 +369,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 50.7
+    base: 50.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.67
+    uncapped: 53.38
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 38
     catalog_earned: 62.8
     catalog_earned_first_party: 16.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 63.9
-    developer_ergonomics: 47.0
+    contract_quality: 67.3
+    developer_ergonomics: 41.3
     discoverability: 73.3
     operational_transparency: 42.9
   previous_composite: 53.7
@@ -381,7 +392,7 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 9
@@ -393,12 +404,13 @@ score:
     regime: Payments
     regime_id: payments
     score: 36.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 11.1
+screenshot: https://apis.io/screenshots/a-upgradenet-com/a-upgradenet-com-2026-12-08T090736.png
 security:
 - kind: authentication
   name: Agent Upgrade Network Authentication

@@ -14,15 +14,16 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: documented
     error_semantics: verified
     event_surface_described: verified
     idempotency: verified
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-28'
+  score: 38.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 80
   human_in_the_loop: 1
@@ -122,6 +124,11 @@ asyncapis:
   name: Plaxswap Com Webhooks
   slug: plaxswap-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/plaxswap-com/capabilities/plaxswap-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/plaxswap-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/plaxswap-com/agentic-access/plaxswap-com-agentic-access.yml
   title: ''
@@ -291,8 +298,8 @@ overview: 'Plaxswap publishes 1 API contract, indexed on the [APIs.io](https://a
   The Plaxswap catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Plaxswap''s developer surface includes support, API reference, authentication, documentation, and 24 more developer resources.'
-random_paper: 22
+  Plaxswap''s developer surface includes support, API reference, authentication, documentation, and 25 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -308,7 +315,7 @@ rules:
   slug: plaxswap-com-rules
 score:
   band: developing
-  composite: 48.3
+  composite: 48.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -323,22 +330,22 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 43.91
+    base: 43.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.32
+    uncapped: 48.16
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 73.0
-    developer_ergonomics: 35.1
+    developer_ergonomics: 34.3
     discoverability: 85.7
     operational_transparency: 31.0
   needs_work:
@@ -364,8 +371,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

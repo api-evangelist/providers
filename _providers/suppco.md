@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-28'
+  score: 34.2
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 3
 common:
@@ -117,6 +119,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/suppco-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://supp.co/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: SuppCo is a consumer supplement tracking and optimization platform, describing itself as the world's first real supplement tracker and optimizer. Its iOS and Android app lets people log their supplement stack and get a personalized StackScore across quality, dosing, goal coverage, and nutrient levels, plus a TrustScore that rates products on 29 attributes. It is backed by a database of 160,000+ products, 20,000+ research studies, and 80+ expert protocols from functional-medicine practitioners. SuppCo is in open beta (free, with an optional Pro tier) and was acquired by Function Health. No public developer API, OpenAPI, or developer portal is currently published; this profile captures its public web, security, and legal surface. Surfaced as a portfolio company of Union Square Ventures.
 image: https://supp.co/favicon.ico
@@ -132,11 +138,11 @@ network: true
 overview: 'SuppCo is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Supplements, Health, Wellness, and Nutrition.
 
 
-  SuppCo''s developer surface includes engineering blog, support, and 14 more developer resources.'
-random_paper: 16
+  SuppCo''s developer surface includes engineering blog, support, and 15 more developer resources.'
+random_paper: 22
 score:
   band: emerging
-  composite: 15.4
+  composite: 16.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -145,9 +151,9 @@ score:
       mean: 12.1
       score: 15.6
       weight: 0.15
-    base: 14.86
+    base: 16.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.39
+    uncapped: 16.63
   coverage:
     artifact_dirs: 12
     catalog_earned: 27.0
@@ -155,12 +161,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 13.3
     discoverability: 58.3
     operational_transparency: 9.5
   previous_composite: 15.4
@@ -172,8 +178,8 @@ score:
     regime: Health
     regime_id: health
     score: 15.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

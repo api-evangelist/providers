@@ -38,11 +38,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 6.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 0
 artifact_total: 3
 common:
@@ -139,7 +138,7 @@ overview: 'MacroFab is profiled on the [APIs.io](https://apis.io/) network. Tagg
 
 
   MacroFab''s developer surface includes documentation, support, engineering blog, signup flow, authentication, and 13 more developer resources.'
-random_paper: 21
+random_paper: 15
 scopes:
 - name: MacroFab Scopes
   scope_count: 2
@@ -188,8 +187,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

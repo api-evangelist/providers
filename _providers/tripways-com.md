@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,10 +42,37 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
+- group: agent
+  href: https://artifacts.apis.io/tripways-com/llms/tripways-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/tripways-com-llms.txt
+- group: other
+  href: https://artifacts.apis.io/tripways-com/hosts/tripways-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tripways-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/tripways-com/vendors/tripways-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/tripways-com-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://tripways.com/terms-of-use
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://tripways.com/privacy-policy
+- group: company
+  title: ''
+  type: Blog
+  url: https://tripways.com/blog
 - group: auth
   href: https://artifacts.apis.io/tripways-com/security/tripways-com-domain-security.yml
   title: ''
@@ -54,61 +83,66 @@ common:
   type: Website
   url: https://tripways.com/
 coverage:
-  checked: 2026-11-27
-  detail: No OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract found on discovered API hosts.
+  detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
-  - status: no-response
-    url: https://api.tripways.com/
-  - status: 301
-    url: https://go.tripways.com/
-  reason: no-machine-readable-spec
-  state: unreadable
+  - status: 200
+    url: https://tripways.com/
+  reason: no-developer-program
+  state: none
 created: '2026-11-27'
-description: TripWays is an AI‑assisted travel marketplace that connects travelers with local operators offering tours, activities, and experiences worldwide. The platform curates over 16,000 tours across 124 countries, providing instant booking, free cancellation on most listings, and secure checkout. Users can browse by destination, activity type, or vibe, and leverage AI tools for personalized trip planning and support.
+description: TripWays is a travel platform that aggregates tours and activities worldwide, offering AI‑powered search, instant booking, and free cancellation on most options. It connects travelers with local operators across 124 countries, providing over 16,000 tours, detailed itineraries, and personalized recommendations via its MCP chatbot.
+image: https://tripways.com/wp-content/uploads/2026/03/Happy-Group-Maldives-Home-Banner.jpg
 layout: provider
 modified: '2026-11-27'
 name: TripWays
 nav: Providers
 network: true
-overview: TripWays is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 15
+overview: 'TripWays is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Tours, Activities, and Travel Marketplace.
+
+
+  TripWays'' developer surface includes engineering blog and 7 more developer resources.'
+random_paper: 3
 score:
   band: minimal
-  composite: 2.0
+  composite: 7.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.1
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 7.8
       weight: 0.15
-    base: 4.29
+    base: 8.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 2.03
+    uncapped: 7.41
   coverage:
-    artifact_dirs: 3
-    catalog_earned: 20.0
+    artifact_dirs: 9
+    catalog_earned: 22.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 95.0
+    catalog_gap: 93.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 42.9
+    developer_ergonomics: 2.3
+    discoverability: 46.4
     operational_transparency: 0.0
-  provenance: null
+  previous_composite: 7.4
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 7.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -120,6 +154,8 @@ security:
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: tripways-com
 tags:
-- Company
+- Tours
+- Activities
+- Travel Marketplace
 website: https://tripways.com/
 ---

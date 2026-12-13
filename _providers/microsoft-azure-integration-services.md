@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-28'
+  score: 33.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 611
   human_in_the_loop: 2
@@ -205,7 +207,12 @@ apis:
   description: The Topics API from Microsoft Azure Integration Services — 13 operation(s) for topics.
   name: Microsoft Azure Integration Services Topics API
   slug: microsoft-azure-integration-services-topics-api
-artifact_total: 134
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Services operations
+  name: Microsoft Azure Integration Services Services API
+  slug: microsoft-azure-integration-services-services-api
+artifact_total: 135
 collections:
 - collection_type: open
   name: Azure API Management REST Operations API
@@ -732,7 +739,7 @@ modified: '2026-09-16'
 name: Microsoft Azure Integration Services
 nav: Providers
 network: true
-overview: 'Microsoft Azure Integration Services publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Arm Disaster Recoveries API, Ca Certificates API, Channels API, and 27 more. Tagged areas include API Management, Enterprise, Event-Driven, Integration, and Messaging.
+overview: 'Microsoft Azure Integration Services publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Arm Disaster Recoveries API, Ca Certificates API, Channels API, and 28 more. Tagged areas include API Management, Enterprise, Event-Driven, Integration, and Messaging.
 
 
   The Microsoft Azure Integration Services catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -743,7 +750,7 @@ plans:
 - name: Microsoft Azure Integration Services Plans Pricing
   plan_count: 0
   slug: microsoft-azure-integration-services-plans-pricing
-random_paper: 6
+random_paper: 0
 rate_limits:
 - limit_count: 7
   name: Microsoft Azure Integration Services Rate Limits
@@ -783,9 +790,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 61.59
+    base: 61.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.98
+    uncapped: 66.02
   coverage:
     artifact_dirs: 38
     catalog_earned: 77.8
@@ -798,7 +805,7 @@ score:
     access_clarity: 36.2
     contract_governance: 22.0
     contract_quality: 59.6
-    developer_ergonomics: 89.9
+    developer_ergonomics: 90.1
     discoverability: 80.0
     operational_transparency: 83.3
   previous_composite: 66.0
@@ -809,7 +816,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 78
+      total: 37
     mcp: first-party
     skills: derived
   regulatory:
@@ -818,8 +825,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

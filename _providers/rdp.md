@@ -93,7 +93,7 @@ overview: 'RDP is profiled on the [APIs.io](https://apis.io/) network. Tagged ar
 
 
   RDP''s developer surface includes code examples, documentation, and 9 more developer resources.'
-random_paper: 14
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 5

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Public REST API for partners and integrations to access Wagepoint Company, Person, Pay Group, and Time data.
@@ -79,6 +81,11 @@ apis:
   slug: wagepoint-time-entries-api
 artifact_total: 21
 common:
+- group: other
+  href: https://artifacts.apis.io/wagepoint/capabilities/wagepoint-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/wagepoint-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/wagepoint/rules/wagepoint-rules.yml
   title: ''
@@ -229,7 +236,7 @@ overview: 'Wagepoint publishes 1 API contract, indexed on the [APIs.io](https://
   The Wagepoint catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Wagepoint''s developer surface includes pricing, changelog, engineering blog, and 19 more developer resources.'
+  Wagepoint''s developer surface includes pricing, changelog, engineering blog, and 20 more developer resources.'
 plans:
 - name: Wagepoint Plans Pricing
   plan_count: 2
@@ -237,7 +244,7 @@ plans:
 - name: Wagepoint Price Estimates
   plan_count: 0
   slug: wagepoint-price-estimates
-random_paper: 12
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -268,11 +275,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.85
+    base: 40.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.38
+    uncapped: 39.36
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 73.8
     catalog_earned_first_party: 8.0
     catalog_gap: 41.3
@@ -283,7 +290,7 @@ score:
     access_clarity: 68.1
     contract_governance: 22.0
     contract_quality: 59.4
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 67.9
     operational_transparency: 19.0
   jurisdiction:
@@ -308,8 +315,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 13.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

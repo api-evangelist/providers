@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Free · Self-serve signup
-  onboarding: self-serve
+  label: Free · Open access
+  onboarding: open
   pricing: free
-  public: false
+  public: true
   source:
   - plans
   - authentication
@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.3
-  scored_at: '2026-11-28'
+  score: 45.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -60,11 +62,63 @@ apis:
   baseurl_source: spec_template
   description: The Exchange API from Dunamu — 24 operation(s) for exchange.
   name: Dunamu Exchange API
+  phrasing_intents:
+  - id: get-balance
+    intent: Check my account balances
+    question: What assets and balances do I own across all accounts?
+  - id: get-deposit
+    intent: Look up one deposit
+    question: Has a particular deposit arrived yet?
+  - id: list-deposits
+    intent: List my deposit history
+    question: What deposits have I made recently?
+  - id: available-deposit-information
+    intent: Check deposit availability for a currency
+    question: Is deposit available for a given currency on a network?
+  - id: get-deposit-address
+    intent: Get a deposit address for a currency
+    question: Where should I send funds to deposit a currency?
+  - id: list-deposit-addresses
+    intent: List all my deposit addresses
+    question: Which deposit addresses have I generated?
+  - id: create-deposit-address
+    intent: Generate a deposit address
+    question: How do I get a deposit address for a currency?
+  - id: get-order
+    intent: Look up one order
+    question: Is a particular order filled yet?
+  phrasing_ops: 28
   slug: dunamu-exchange-api
 - baseURL_template: https://{region}-api.upbit.com
   baseurl_source: spec_template
   description: The Quotation API from Dunamu — 12 operation(s) for quotation.
   name: Dunamu Quotation API
+  phrasing_intents:
+  - id: list-candles-days
+    intent: List daily candles for a market
+    question: What did the price do each day on a market?
+  - id: list-candles-minutes
+    intent: List minute candles for a market
+    question: What did the price do each minute on a market?
+  - id: list-candles-months
+    intent: List monthly candles for a market
+    question: What did the price do each month on a market?
+  - id: list-candles-seconds
+    intent: List second candles for a market
+    question: What did the price do each second on a market?
+  - id: list-candles-weeks
+    intent: List weekly candles for a market
+    question: What did the price do each week on a market?
+  - id: list-candles-years
+    intent: List yearly candles for a market
+    question: What did the price do each year on a market?
+  - id: list-trading-pairs
+    intent: List all supported trading pairs
+    question: Which trading pairs does Upbit support?
+  - id: list-orderbooks
+    intent: Get real-time orderbooks for markets
+    question: What are the buy and sell orders for BTC/USDT right now?
+  phrasing_ops: 12
   slug: dunamu-quotation-api
 artifact_total: 24
 common:
@@ -375,7 +429,7 @@ plans:
 - name: Dunamu Plans Pricing
   plan_count: 1
   slug: dunamu-plans-pricing
-random_paper: 0
+random_paper: 6
 rate_limits:
 - limit_count: 11
   name: Dunamu Rate Limits
@@ -395,7 +449,7 @@ rules:
   slug: dunamu-rules
 score:
   band: strong
-  composite: 59.5
+  composite: 59.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -410,22 +464,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.28
+    base: 60.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.54
+    uncapped: 59.64
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 43
     catalog_earned: 72.8
     catalog_earned_first_party: 20.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 48.9
     contract_governance: 35.6
     contract_quality: 72.6
-    developer_ergonomics: 78.6
+    developer_ergonomics: 79.1
     discoverability: 61.7
     operational_transparency: 47.6
   jurisdiction:
@@ -452,8 +506,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 20.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

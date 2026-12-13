@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: CKAN Action API for Dados Abertos POA, a consistent JSON-over-HTTP interface over a catalog of an open datasets. Standard actions include package_search, package_show, package_list, organization_list,
@@ -107,7 +109,7 @@ plans:
 - name: Dados Abertos POA Plans Pricing
   plan_count: 1
   slug: dados-portoalegre-rs-gov-br-plans-pricing
-random_paper: 12
+random_paper: 4
 rate_limits:
 - limit_count: 1
   name: Dados Abertos POA Rate Limits
@@ -123,9 +125,9 @@ score:
       mean: 13.3
       score: 0.0
       weight: 0.15
-    base: 9.99
+    base: 9.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.0
+    uncapped: 7.96
   coverage:
     artifact_dirs: 6
     catalog_earned: 41.0
@@ -138,7 +140,7 @@ score:
     access_clarity: 4.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 66.1
     operational_transparency: 4.8
   jurisdiction:
@@ -156,8 +158,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

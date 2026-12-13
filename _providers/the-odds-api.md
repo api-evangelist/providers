@@ -15,13 +15,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,8 +35,9 @@ agent_readiness:
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-28'
+  score: 30.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -85,7 +87,12 @@ apis:
   description: Available sports and their keys.
   name: The Odds API Sports API
   slug: the-odds-api-sports-api
-artifact_total: 25
+- baseURL: https://api.the-odds-api.com
+  baseurl_source: declared
+  description: Historical events and bookmaker odds as they appeared at a specified point in time. Historical snapshots for featured markets are available from June 2020, at 10 minute intervals until Sep 2022, and a
+  name: The Odds API historical events API
+  slug: the-odds-api-historical-events-api
+artifact_total: 32
 collections:
 - collection_type: open
   name: The Odds Events API
@@ -109,6 +116,82 @@ collections:
   name: The Odds API
   slug: open-the-odds-api
 common:
+- group: design
+  href: https://artifacts.apis.io/the-odds-api/rules/the-odds-api-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/the-odds-api-rules.yml
+- group: design
+  href: https://artifacts.apis.io/the-odds-api/rules/the-odds-api-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/the-odds-api-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/the-odds-api/json-ld/the-odds-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/the-odds-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/the-odds-api/data-model/the-odds-api-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/the-odds-api-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/the-odds-api/errors/the-odds-api-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/the-odds-api-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/the-odds-api/conformance/the-odds-api-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/the-odds-api-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/the-odds-api/llms/the-odds-api-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/the-odds-api-llms.txt
+- group: other
+  href: https://artifacts.apis.io/the-odds-api/hosts/the-odds-api-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/the-odds-api-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/the-odds-api/integrations/the-odds-api-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/the-odds-api-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/the-odds-api/vendors/the-odds-api-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/the-odds-api-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/the-odds-api/packages/the-odds-api-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/the-odds-api-packages.yml
+- group: build
+  href: https://artifacts.apis.io/the-odds-api/packages/the-odds-api-packages.yml
+  title: ''
+  type: Packages
+  url: packages/the-odds-api-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://the-odds-api.com/terms-and-conditions.html
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://the-odds-api.com/privacy.html
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://the-odds-api.com/releases/game-id.html
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://the-odds-api.com/api-reference/v4/
 - group: agent
   href: https://artifacts.apis.io/the-odds-api/agentic-access/the-odds-api-agentic-access.yml
   title: ''
@@ -199,9 +282,27 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/the-odds-api.png
 json_schemas:
+- name: AwayRotation
+  property_count: 0
+  slug: the-odds-api-away-rotation
+- name: AwayTeam
+  property_count: 0
+  slug: the-odds-api-away-team
 - name: The Odds API Event
   property_count: 7
   slug: the-odds-api-event
+- name: HomeRotation
+  property_count: 0
+  slug: the-odds-api-home-rotation
+- name: HomeTeam
+  property_count: 0
+  slug: the-odds-api-home-team
+- name: Outcome
+  property_count: 8
+  slug: the-odds-api-outcome
+- name: ScoreModel
+  property_count: 2
+  slug: the-odds-api-score-model
 json_structures:
 - name: The Odds API Event Structure
   property_count: 0
@@ -216,18 +317,18 @@ modified: '2026-05-25'
 name: The Odds API
 nav: Providers
 network: true
-overview: 'The Odds API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Events API, Historical API, Odds API, and 3 more. Tagged areas include Betting, Odds, Sports, Scores, and Historical Data.
+overview: 'The Odds API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Events API, Historical API, Odds API, and 4 more. Tagged areas include Betting, Odds, Sports, Scores, and Historical Data.
 
 
   The The Odds API catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  The Odds API''s developer surface includes authentication, documentation, signup flow, and 13 more developer resources.'
+  The Odds API''s developer surface includes changelog, API reference, authentication, documentation, signup flow, and 27 more developer resources.'
 plans:
 - name: The Odds API Plans Pricing
   plan_count: 3
   slug: the-odds-api-plans-pricing
-random_paper: 7
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: The Odds API Rate Limits
@@ -257,51 +358,53 @@ rules:
     warn: 6
   slug: the-odds-api-rules
 score:
-  band: thin
-  composite: 38.2
+  band: developing
+  composite: 49.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 18.6
       weight: 0.15
-    base: 38.89
+    base: 48.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.24
+    uncapped: 49.45
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 60.0
+    artifact_dirs: 29
+    catalog_earned: 69.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.0
+    catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 11.3
   facets:
-    access_clarity: 17.0
-    contract_governance: 27.3
-    contract_quality: 59.3
-    developer_ergonomics: 33.3
+    access_clarity: 34.0
+    contract_governance: 31.8
+    contract_quality: 65.7
+    developer_ergonomics: 46.5
     discoverability: 73.2
-    operational_transparency: 26.2
+    operational_transparency: 40.5
   previous_composite: 38.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 6
+      total: 7
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -315,7 +418,7 @@ security:
 - kind: domain-security
   name: The Odds API Domain Security
   slug: the-odds-api-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: the-odds-api
 tags:
 - Betting

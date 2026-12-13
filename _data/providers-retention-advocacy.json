@@ -16,7 +16,7 @@
      "slug": "thanx",
      "description": "Thanx is a customer engagement, loyalty, and marketing automation platform for restaurants and other offline businesses, built to acquire, engage, and retain best customers and grow customer lifetime value. The platform combines data infrastructure, lifecycle marketing, loyalty and CRM, and digital ordering experiences. Thanx is API-first and publishes a public developer portal documenting a Consumer API for custom consumer experiences, a Partner API for privileged integration use cases, and a Loyalty API for digital ordering and kiosk providers, along with webhooks and Connex data-export integrations to warehouses like Snowflake and BigQuery. Thanx serves roughly 500 brands and processes over a billion transactions annually. It also publishes a hosted Docs MCP server for natural-language API search and an open agent-skills starter kit.",
      "screenshot": "https://artifacts.apis.io/thanx/screenshots/thanx-2026-06-20T195212.png",
-     "score": 75.4,
+     "score": 75.0,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
@@ -24,11 +24,11 @@
       "contract_quality": 77.6,
       "contract_governance": 45.5,
       "operational_transparency": 85.7,
-      "developer_ergonomics": 84.5,
+      "developer_ergonomics": 82.6,
       "access_clarity": 68.1
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -36,7 +36,7 @@
       "score": 25.5,
       "matched_via": "fallback"
      },
-     "agent_score": 43.5,
+     "agent_score": 42.1,
      "agent_band": "agent-native",
      "agent_dims": {
       "spec_presence": true,
@@ -49,7 +49,7 @@
       "openapi_examples": "verified",
       "rate_limit_signal": "documented",
       "event_surface_described": "verified",
-      "agent_skills": true,
+      "agent_skills": "partial",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -64,7 +64,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 1
     },
@@ -73,7 +75,7 @@
      "slug": "talon-one",
      "description": "Talon.One is an enterprise promotion, loyalty, and incentives engine that lets teams build and run coupons, discounts, referrals, bundles, giveaways, and multi-tier loyalty programs from a single rules-based platform. It exposes two primary REST APIs. The Integration API pushes real-time customer sessions, profiles, and events into the rules engine and returns the effects (discounts, awarded loyalty points, accepted coupons) to apply in the calling application. The Management API programmatically administers applications, campaigns, rulesets, coupons, loyalty programs, audiences, custom attributes, collections, and analytics exports that back the Campaign Manager. Talon.One is delivered as a managed, per-customer deployment; each account calls its own base URL (https://yourbaseurl.talon.one) and authenticates with an API key whose prefix distinguishes the Integration key (ApiKey-v1) from the Management key (ManagementKey-v1).",
      "screenshot": "https://artifacts.apis.io/talon-one/screenshots/talon-one-2026-08-17T080429.png",
-     "score": 74.9,
+     "score": 74.6,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
@@ -81,11 +83,11 @@
       "contract_quality": 64.4,
       "contract_governance": 18.2,
       "operational_transparency": 81.0,
-      "developer_ergonomics": 81.0,
+      "developer_ergonomics": 79.1,
       "access_clarity": 93.6
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -100,7 +102,7 @@
        }
       ]
      },
-     "agent_score": 48.8,
+     "agent_score": 46.8,
      "agent_band": "agent-native",
      "agent_dims": {
       "spec_presence": true,
@@ -113,7 +115,7 @@
       "openapi_examples": "verified",
       "rate_limit_signal": "documented",
       "event_surface_described": "verified",
-      "agent_skills": true,
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -128,7 +130,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Sold to the advertiser (buy side)",
      "rank": 2
@@ -138,7 +142,7 @@
      "slug": "affise",
      "description": "Affise is a performance marketing platform with a REST API for managing affiliate offers, publishers, conversions, payouts, and accessing detailed campaign analytics. The API supports both admin and affiliate panel operations using API key authentication with GET and POST methods across statistics, conversions, offers, partners, and billing endpoints.",
      "screenshot": "https://artifacts.apis.io/affise/screenshots/affise-2026-06-20T165649.png",
-     "score": 71.2,
+     "score": 70.8,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
@@ -146,11 +150,11 @@
       "contract_quality": 68.6,
       "contract_governance": 35.6,
       "operational_transparency": 19.0,
-      "developer_ergonomics": 82.6,
+      "developer_ergonomics": 80.7,
       "access_clarity": 89.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -158,7 +162,7 @@
       "score": 35.3,
       "matched_via": "fallback"
      },
-     "agent_score": 42.2,
+     "agent_score": 41.8,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -171,7 +175,7 @@
       "openapi_examples": "verified",
       "rate_limit_signal": "documented",
       "event_surface_described": "verified",
-      "agent_skills": "unknown",
+      "agent_skills": "partial",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -186,74 +190,19 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": true,
+      "cli": "na"
      },
      "tier": "Sold to the advertiser (buy side)",
      "rank": 3
-    },
-    {
-     "name": "ThriveCart",
-     "slug": "thrivecart",
-     "description": "ThriveCart is a hosted shopping cart, checkout and course platform for creators, coaches and digital-product sellers, operated by ThriveCart LLC. It sells one-time and recurring digital and physical products through customisable checkout pages with order bumps, one-click upsells and downsells, A/B testing, abandoned-cart recovery, sales-tax automation and a built-in affiliate centre, and bundles a learning-management product (ThriveCart Learn / ThriveCart Academy). Payments are processed through Stripe, PayPal, Authorize.net and ThrivePay Installments rather than by ThriveCart itself. The public ThriveCart API is a bearer-token REST surface at https://thrivecart.com/api/external covering products, bump offers, upsells, downsells, pricing options, transactions, customers, subscriptions, affiliates, Learn students and event subscriptions, with an account-wide webhook surface and a targeted Event Subscription API alongside it.",
-     "screenshot": "https://artifacts.apis.io/thrivecart/screenshots/thrivecart-2026-08-17T082349.png",
-     "score": 70.4,
-     "band": "exemplar",
-     "band_label": "Exemplar",
-     "facets": {
-      "discoverability": 73.2,
-      "contract_quality": 57.6,
-      "contract_governance": 31.8,
-      "operational_transparency": 73.8,
-      "developer_ergonomics": 72.0,
-      "access_clarity": 91.5
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Payments",
-      "regime_id": "payments",
-      "score": 41.1,
-      "matched_via": "tags"
-     },
-     "agent_score": 37.1,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": false,
-      "reversibility_documented": "documented",
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": "documented",
-      "error_semantics": "verified",
-      "openapi_examples": "verified",
-      "rate_limit_signal": "documented",
-      "event_surface_described": "verified",
-      "agent_skills": "derived",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": "documented",
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": false,
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 4
     },
     {
      "name": "Antavo",
      "slug": "antavo",
      "description": "Antavo is an enterprise loyalty management platform - the Antavo AI Loyalty Cloud - that lets brands build and run omnichannel, multi-brand, multi-country loyalty programs. Its API-first, headless Loyalty Engine exposes a comprehensive REST API covering customer events, customer profiles, the headless Display surface for loyalty experiences, configurable entities (rewards, challenges, stores, products, transactions), coupons, offers, leaderboards, clubs, promotions, and bulk operations. Requests use standard HTTP verbs with JSON, secured by API key/secret with optional request signing, IP filtering, and token-based auth. API access is provisioned per Antavo environment for enterprise customers, while the developer documentation is fully public.",
      "screenshot": "https://artifacts.apis.io/antavo/screenshots/antavo-2026-07-25T200404.png",
-     "score": 69.7,
+     "score": 69.4,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
@@ -261,11 +210,11 @@
       "contract_quality": 57.1,
       "contract_governance": 31.8,
       "operational_transparency": 85.7,
-      "developer_ergonomics": 78.0,
+      "developer_ergonomics": 76.2,
       "access_clarity": 55.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -273,7 +222,7 @@
       "score": 41.2,
       "matched_via": "fallback"
      },
-     "agent_score": 34.9,
+     "agent_score": 34.4,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -286,7 +235,7 @@
       "openapi_examples": "verified",
       "rate_limit_signal": "documented",
       "event_surface_described": "verified",
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": "signal",
       "agent_card": false,
@@ -301,215 +250,31 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Sold to the publisher (sell side)",
-     "rank": 5
-    },
-    {
-     "name": "Tapfiliate",
-     "slug": "tapfiliate",
-     "description": "Tapfiliate is an affiliate tracking and management platform with a REST API for creating affiliate programs, managing affiliates, tracking conversions, and handling commission payouts. The API is versioned at V1.6 and uses API key authentication via the X-Api-Key header.",
-     "screenshot": "https://artifacts.apis.io/tapfiliate/screenshots/tapfiliate-2026-06-20T194920.png",
-     "score": 69.7,
-     "band": "exemplar",
-     "band_label": "Exemplar",
-     "facets": {
-      "discoverability": 75.0,
-      "contract_quality": 72.1,
-      "contract_governance": 28.0,
-      "operational_transparency": 35.7,
-      "developer_ergonomics": 73.2,
-      "access_clarity": 78.7
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 40.2,
-      "matched_via": "fallback"
-     },
-     "agent_score": 59.1,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": "documented",
-      "mcp_server": "verified",
-      "auth_clarity": "served",
-      "idempotency": false,
-      "error_semantics": "verified",
-      "openapi_examples": "partial",
-      "rate_limit_signal": "documented",
-      "event_surface_described": "verified",
-      "agent_skills": "derived",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": "served",
-      "protected_resource_metadata": "verified",
-      "dynamic_client_registration": true,
-      "agentic_commerce": false,
-      "pagination_ratio": "partial",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 6
-    },
-    {
-     "name": "Awin",
-     "slug": "awin-affiliate",
-     "description": "Awin is a global affiliate marketing network connecting advertisers (brands) with publishers (content creators, cashback, voucher, and loyalty partners) across thousands of programmes worldwide. Awin exposes a documented public REST API at https://api.awin.com that lets both publishers and advertisers pull data such as individual transactions and aggregated performance reports, inspect commission groups and programme details, list the accounts a user can access, and generate tracking links and offers. All endpoints follow REST principles, return JSON, are served over HTTPS only, and authenticate with an OAuth 2.0 Bearer access token issued at the user level from the Awin UI (the Create Transactions API is the exception and uses an x-api-key). A platform-wide throttle limits requests to 20 API calls per minute per user.",
-     "screenshot": "https://artifacts.apis.io/awin-affiliate/screenshots/awin-affiliate-2026-07-25T202025.png",
-     "score": 69.3,
-     "band": "exemplar",
-     "band_label": "Exemplar",
-     "facets": {
-      "discoverability": 73.2,
-      "contract_quality": 55.2,
-      "contract_governance": 31.8,
-      "operational_transparency": 73.8,
-      "developer_ergonomics": 67.3,
-      "access_clarity": 91.5
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 35.3,
-      "matched_via": "fallback",
-      "jurisdictions_satisfied": 1,
-      "jurisdictions": [
-       {
-        "standard": "gdpr",
-        "jurisdiction": "EU"
-       }
-      ]
-     },
-     "agent_score": 31.9,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": "na",
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": "na",
-      "error_semantics": "documented",
-      "openapi_examples": false,
-      "rate_limit_signal": "documented",
-      "event_surface_described": "verified",
-      "agent_skills": "derived",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": "na",
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": false,
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "tier": "Sold to the advertiser (buy side)",
-     "rank": 7
-    },
-    {
-     "name": "Extole",
-     "slug": "extole",
-     "description": "Extole is an enterprise referral, advocacy, and loyalty marketing platform that lets consumer brands run customer-acquisition programs powered by word-of-mouth. Its API surface spans four OpenAPI 3.0 specifications: a consumer-facing Integration API for advocate share links, referrals, and profiles; a server-side Integration API for rewards, persons, events, and files; and Management and Management Expert APIs for audiences, campaigns, components, zone rendering, reports, settings, and event webhooks. Authentication is token-based (Authorization header, extole_token cookie, or access_token query parameter) against api.extole.io, with first-party SDKs (iOS, Android, React Native), a developer CLI, published Postman collections, and an ISO 27001 / GDPR trust center. Extole also runs a first-party remote MCP server at mcp.extole.com — OAuth 2.1 with PKCE against idp.extole.com, 31 published toolsets — alongside published rate limits, a 90-code error registry, and a developer center at docs.extole.com. Surfaced originally as a Norwest Venture Partners portfolio lead and enriched from Extole's public developer surface.",
-     "screenshot": "https://artifacts.apis.io/extole/screenshots/extole-2026-07-25T213956.png",
-     "score": 69.1,
-     "band": "exemplar",
-     "band_label": "Exemplar",
-     "facets": {
-      "discoverability": 78.6,
-      "contract_quality": 66.3,
-      "contract_governance": 63.6,
-      "operational_transparency": 59.5,
-      "developer_ergonomics": 78.0,
-      "access_clarity": 44.7
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 29.4,
-      "matched_via": "fallback",
-      "jurisdictions_satisfied": 1,
-      "jurisdictions": [
-       {
-        "standard": "gdpr",
-        "jurisdiction": "EU"
-       }
-      ]
-     },
-     "agent_score": 52.7,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": "documented",
-      "mcp_server": false,
-      "auth_clarity": "served",
-      "idempotency": false,
-      "error_semantics": "verified",
-      "openapi_examples": "verified",
-      "rate_limit_signal": "documented",
-      "event_surface_described": "verified",
-      "agent_skills": "derived",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": "served",
-      "protected_resource_metadata": "verified",
-      "dynamic_client_registration": true,
-      "agentic_commerce": false,
-      "pagination_ratio": false,
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": true,
-      "unattended_agent_grants": "served"
-     },
-     "rank": 8
+     "rank": 4
     },
     {
      "name": "Punchh",
      "slug": "punchh",
      "description": "Punchh, now part of PAR Technology and offered under the PAR Engagement brand, is an enterprise loyalty, offers, and customer engagement platform for restaurants. It unifies guest data from online ordering, mobile apps, POS, and kiosks into a single view so brands can run personalized loyalty and marketing programs. PAR exposes well-documented Punchh APIs through its developer portal covering platform functions, mobile, online ordering, POS and kiosk integration, and a webhooks manager, with sample collections published to Postman. Most integration surfaces require partner certification. Over 275 restaurant brands rely on Punchh to grow customer lifetime value.",
      "screenshot": "https://artifacts.apis.io/punchh/screenshots/punchh-2026-06-20T192311.png",
-     "score": 68.1,
+     "score": 69.4,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
       "discoverability": 78.6,
-      "contract_quality": 68.2,
+      "contract_quality": 74.6,
       "contract_governance": 45.5,
       "operational_transparency": 85.7,
-      "developer_ergonomics": 68.5,
+      "developer_ergonomics": 66.9,
       "access_clarity": 42.6
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -517,7 +282,7 @@
       "score": 27.7,
       "matched_via": "tags"
      },
-     "agent_score": 44.2,
+     "agent_score": 43.7,
      "agent_band": "agent-native",
      "agent_dims": {
       "spec_presence": true,
@@ -530,7 +295,7 @@
       "openapi_examples": "verified",
       "rate_limit_signal": "documented",
       "event_surface_described": "verified",
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -545,7 +310,260 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 5
+    },
+    {
+     "name": "Tapfiliate",
+     "slug": "tapfiliate",
+     "description": "Tapfiliate is an affiliate tracking and management platform with a REST API for creating affiliate programs, managing affiliates, tracking conversions, and handling commission payouts. The API is versioned at V1.6 and uses API key authentication via the X-Api-Key header.",
+     "screenshot": "https://artifacts.apis.io/tapfiliate/screenshots/tapfiliate-2026-06-20T194920.png",
+     "score": 69.4,
+     "band": "exemplar",
+     "band_label": "Exemplar",
+     "facets": {
+      "discoverability": 75.0,
+      "contract_quality": 72.1,
+      "contract_governance": 28.0,
+      "operational_transparency": 35.7,
+      "developer_ergonomics": 71.5,
+      "access_clarity": 78.7
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 40.2,
+      "matched_via": "fallback"
+     },
+     "agent_score": 58.6,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "documented",
+      "mcp_server": "verified",
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "partial",
+      "rate_limit_signal": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "partial",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 6
+    },
+    {
+     "name": "ThriveCart",
+     "slug": "thrivecart",
+     "description": "ThriveCart is a hosted shopping cart, checkout and course platform for creators, coaches and digital-product sellers, operated by ThriveCart LLC. It sells one-time and recurring digital and physical products through customisable checkout pages with order bumps, one-click upsells and downsells, A/B testing, abandoned-cart recovery, sales-tax automation and a built-in affiliate centre, and bundles a learning-management product (ThriveCart Learn / ThriveCart Academy). Payments are processed through Stripe, PayPal, Authorize.net and ThrivePay Installments rather than by ThriveCart itself. The public ThriveCart API is a bearer-token REST surface at https://thrivecart.com/api/external covering products, bump offers, upsells, downsells, pricing options, transactions, customers, subscriptions, affiliates, Learn students and event subscriptions, with an account-wide webhook surface and a targeted Event Subscription API alongside it.",
+     "screenshot": "https://artifacts.apis.io/thrivecart/screenshots/thrivecart-2026-08-17T082349.png",
+     "score": 69.3,
+     "band": "exemplar",
+     "band_label": "Exemplar",
+     "facets": {
+      "discoverability": 73.2,
+      "contract_quality": 57.6,
+      "contract_governance": 31.8,
+      "operational_transparency": 59.5,
+      "developer_ergonomics": 76.2,
+      "access_clarity": 91.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Payments",
+      "regime_id": "payments",
+      "score": 41.1,
+      "matched_via": "tags"
+     },
+     "agent_score": 36.6,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": "documented",
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": "documented",
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "documented",
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 7
+    },
+    {
+     "name": "Awin",
+     "slug": "awin-affiliate",
+     "description": "Awin is a global affiliate marketing network connecting advertisers (brands) with publishers (content creators, cashback, voucher, and loyalty partners) across thousands of programmes worldwide. Awin exposes a documented public REST API at https://api.awin.com that lets both publishers and advertisers pull data such as individual transactions and aggregated performance reports, inspect commission groups and programme details, list the accounts a user can access, and generate tracking links and offers. All endpoints follow REST principles, return JSON, are served over HTTPS only, and authenticate with an OAuth 2.0 Bearer access token issued at the user level from the Awin UI (the Create Transactions API is the exception and uses an x-api-key). A platform-wide throttle limits requests to 20 API calls per minute per user.",
+     "screenshot": "https://artifacts.apis.io/awin-affiliate/screenshots/awin-affiliate-2026-07-25T202025.png",
+     "score": 69.0,
+     "band": "exemplar",
+     "band_label": "Exemplar",
+     "facets": {
+      "discoverability": 73.2,
+      "contract_quality": 55.2,
+      "contract_governance": 31.8,
+      "operational_transparency": 73.8,
+      "developer_ergonomics": 65.7,
+      "access_clarity": 91.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 35.3,
+      "matched_via": "fallback",
+      "jurisdictions_satisfied": 1,
+      "jurisdictions": [
+       {
+        "standard": "gdpr",
+        "jurisdiction": "EU"
+       }
+      ]
+     },
+     "agent_score": 31.3,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "na",
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": "na",
+      "error_semantics": "documented",
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": "na",
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "tier": "Sold to the advertiser (buy side)",
+     "rank": 8
+    },
+    {
+     "name": "Extole",
+     "slug": "extole",
+     "description": "Extole is an enterprise referral, advocacy, and loyalty marketing platform that lets consumer brands run customer-acquisition programs powered by word-of-mouth. Its API surface spans four OpenAPI 3.0 specifications: a consumer-facing Integration API for advocate share links, referrals, and profiles; a server-side Integration API for rewards, persons, events, and files; and Management and Management Expert APIs for audiences, campaigns, components, zone rendering, reports, settings, and event webhooks. Authentication is token-based (Authorization header, extole_token cookie, or access_token query parameter) against api.extole.io, with first-party SDKs (iOS, Android, React Native), a developer CLI, published Postman collections, and an ISO 27001 / GDPR trust center. Extole also runs a first-party remote MCP server at mcp.extole.com — OAuth 2.1 with PKCE against idp.extole.com, 31 published toolsets — alongside published rate limits, a 90-code error registry, and a developer center at docs.extole.com. Surfaced originally as a Norwest Venture Partners portfolio lead and enriched from Extole's public developer surface.",
+     "screenshot": "https://artifacts.apis.io/extole/screenshots/extole-2026-07-25T213956.png",
+     "score": 67.5,
+     "band": "exemplar",
+     "band_label": "Exemplar",
+     "facets": {
+      "discoverability": 78.6,
+      "contract_quality": 66.3,
+      "contract_governance": 63.6,
+      "operational_transparency": 59.5,
+      "developer_ergonomics": 78.5,
+      "access_clarity": 36.2
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 29.4,
+      "matched_via": "fallback",
+      "jurisdictions_satisfied": 1,
+      "jurisdictions": [
+       {
+        "standard": "gdpr",
+        "jurisdiction": "EU"
+       }
+      ]
+     },
+     "agent_score": 52.1,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "documented",
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "served",
+      "oss_agent_tooling": "na",
+      "cli": "half"
      },
      "rank": 9
     }
@@ -561,11 +579,81 @@
    "shown": 11,
    "providers": [
     {
+     "name": "CreatorIQ",
+     "slug": "creatoriq",
+     "description": "CreatorIQ is an enterprise creator- and influencer-marketing platform used by brands and agencies to discover creators, build and manage a private creator network, run and measure campaigns, handle creator payouts, and report on performance across Instagram, TikTok, YouTube and other social networks. Its public REST API — documented on a Stoplight portal at apidocs.creatoriq.com and served from https://apis.creatoriq.com — exposes the customer's own CRM: publishers (creators), campaigns, lists, one-sheets, notes, divisions, social accounts and post/account metrics, an asynchronous reporting surface of forty report views, ecommerce promo codes and transactions, affiliate link tracking, conversion metrics, SafeIQ brand-safety scoring, and a Payments API for payouts and payables. A pub/sub webhook API lets integrators subscribe to campaign, creator, one-sheet and list events with MD5 and SHA-256 signed callbacks. Authentication is a single `x-api-key` header issued per partner or per division by a CreatorIQ account manager; there is no self-serve signup.",
+     "screenshot": "https://artifacts.apis.io/creatoriq/screenshots/creatoriq-2026-08-17T080838.png",
+     "score": 65.3,
+     "band": "strong",
+     "band_label": "Strong",
+     "facets": {
+      "discoverability": 78.6,
+      "contract_quality": 63.5,
+      "contract_governance": 18.2,
+      "operational_transparency": 76.2,
+      "developer_ergonomics": 64.5,
+      "access_clarity": 66.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Payments",
+      "regime_id": "payments",
+      "score": 32.1,
+      "matched_via": "tags",
+      "jurisdictions_satisfied": 2,
+      "jurisdictions": [
+       {
+        "standard": "gdpr",
+        "jurisdiction": "EU"
+       },
+       {
+        "standard": "ccpa",
+        "jurisdiction": "US"
+       }
+      ]
+     },
+     "agent_score": 34.7,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "partial",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 10
+    },
+    {
      "name": "Talkable",
      "slug": "talkable",
      "description": "Talkable is a referral marketing and loyalty platform that helps e-commerce and subscription brands acquire and retain customers through referral programs, loyalty campaigns, and advocacy incentives. It provides a RESTful JSON API (v2) for origins (off-site purchase and event ingestion), offers and shares, referrals, people, coupons, loyalty members, metrics, assets, and traffic sources; native iOS and Android SDKs plus an official Ruby gem; a nine-event webhook surface; and a customer-facing hosted MCP server that lets AI agents operate a Talkable program over the Model Context Protocol using OAuth 2.1 or API keys. Talkable is backed by 500 Global.",
      "screenshot": "https://artifacts.apis.io/talkable/screenshots/talkable-2026-08-17T082242.png",
-     "score": 65.7,
+     "score": 64.4,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -573,11 +661,11 @@
       "contract_quality": 56.7,
       "contract_governance": 31.8,
       "operational_transparency": 38.1,
-      "developer_ergonomics": 73.2,
+      "developer_ergonomics": 66.9,
       "access_clarity": 87.2
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -598,7 +686,7 @@
       "openapi_examples": "verified",
       "rate_limit_signal": "documented",
       "event_surface_described": "verified",
-      "agent_skills": "derived",
+      "agent_skills": "verified",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -613,75 +701,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 10
-    },
-    {
-     "name": "CreatorIQ",
-     "slug": "creatoriq",
-     "description": "CreatorIQ is an enterprise creator- and influencer-marketing platform used by brands and agencies to discover creators, build and manage a private creator network, run and measure campaigns, handle creator payouts, and report on performance across Instagram, TikTok, YouTube and other social networks. Its public REST API — documented on a Stoplight portal at apidocs.creatoriq.com and served from https://apis.creatoriq.com — exposes the customer's own CRM: publishers (creators), campaigns, lists, one-sheets, notes, divisions, social accounts and post/account metrics, an asynchronous reporting surface of forty report views, ecommerce promo codes and transactions, affiliate link tracking, conversion metrics, SafeIQ brand-safety scoring, and a Payments API for payouts and payables. A pub/sub webhook API lets integrators subscribe to campaign, creator, one-sheet and list events with MD5 and SHA-256 signed callbacks. Authentication is a single `x-api-key` header issued per partner or per division by a CreatorIQ account manager; there is no self-serve signup.",
-     "screenshot": "https://artifacts.apis.io/creatoriq/screenshots/creatoriq-2026-08-17T080838.png",
-     "score": 65.6,
-     "band": "strong",
-     "band_label": "Strong",
-     "facets": {
-      "discoverability": 78.6,
-      "contract_quality": 63.5,
-      "contract_governance": 18.2,
-      "operational_transparency": 76.2,
-      "developer_ergonomics": 66.1,
-      "access_clarity": 66.0
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Payments",
-      "regime_id": "payments",
-      "score": 32.1,
-      "matched_via": "tags",
-      "jurisdictions_satisfied": 2,
-      "jurisdictions": [
-       {
-        "standard": "gdpr",
-        "jurisdiction": "EU"
-       },
-       {
-        "standard": "ccpa",
-        "jurisdiction": "US"
-       }
-      ]
-     },
-     "agent_score": 35.2,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": "verified",
-      "openapi_examples": "verified",
-      "rate_limit_signal": "documented",
-      "event_surface_described": "verified",
-      "agent_skills": "derived",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "partial",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 11
     },
@@ -690,7 +712,7 @@
      "slug": "cello",
      "description": "Cello is an all-in-one, AI-powered referral platform for SaaS companies. It lets product teams embed in-product user referrals and run partner/affiliate programs with a few lines of code, then automates attribution, campaigns, notifications, fraud detection, and cross-border payouts. Cello ships an embeddable Referral Component and Attribution JS SDK for web plus native iOS, Android, Flutter, and React Native SDKs, a REST API for tokens, referral-code validation, events, and new-user rewards, a Growth Portal for analytics, and an official hosted MCP server exposing developer and growth-manager tools. Customers include Typeform, Miro, Descript, Pleo, and SmallPDF. Backed by HV Capital.",
      "screenshot": "https://artifacts.apis.io/cello/screenshots/cello-2026-07-25T204908.png",
-     "score": 63.8,
+     "score": 63.4,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -698,11 +720,11 @@
       "contract_quality": 57.6,
       "contract_governance": 31.8,
       "operational_transparency": 19.0,
-      "developer_ergonomics": 78.6,
+      "developer_ergonomics": 76.7,
       "access_clarity": 89.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -734,7 +756,7 @@
       "openapi_examples": "verified",
       "rate_limit_signal": "documented",
       "event_surface_described": false,
-      "agent_skills": true,
+      "agent_skills": "verified",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -749,7 +771,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "served"
+      "unattended_agent_grants": "served",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 12
     },
@@ -758,7 +782,7 @@
      "slug": "gameball",
      "description": "Gameball is a customer loyalty and gamification platform that helps consumer brands turn one-time buyers into repeat customers through points, VIP tiers, referrals, cashback, coupons, reward campaigns and gamified experiences (spin the wheel, scratch & win, missions, stamps) plus email/SMS/push communication and automation campaigns. It exposes a RESTful API (base https://api.gameball.co/api/{version}) secured with APIKey and SecretKey headers — v4.1 \"Secure Integration Mode\" is the documented current release, though the only OpenAPI Gameball publishes is v4.0. Alongside it are server SDKs for Node.js, Python, PHP, Ruby and .NET, actively-maintained mobile client SDKs for iOS, Android, Flutter and React Native, an embeddable web widget, signed webhooks, asynchronous batch ingestion, a test/live dual-key sandbox, an official OAuth-gated remote MCP server at https://mcp.gameball.co exposing 54 dashboard tools, a published A2A agent card and a provider-authored Agent Skill. Gameball is trusted by 3,000+ brands across 70+ countries and is a 500 Global portfolio company.",
      "screenshot": "https://artifacts.apis.io/gameball/screenshots/gameball-2026-07-25T215414.png",
-     "score": 63.6,
+     "score": 63.2,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -766,11 +790,11 @@
       "contract_quality": 47.4,
       "contract_governance": 18.2,
       "operational_transparency": 69.0,
-      "developer_ergonomics": 78.6,
+      "developer_ergonomics": 76.7,
       "access_clarity": 68.1
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -778,7 +802,7 @@
       "score": 28.4,
       "matched_via": "fallback"
      },
-     "agent_score": 38.5,
+     "agent_score": 36.6,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -791,7 +815,7 @@
       "openapi_examples": false,
       "rate_limit_signal": "documented",
       "event_surface_described": "verified",
-      "agent_skills": true,
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": "signal",
       "agent_card": false,
@@ -806,73 +830,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 13
-    },
-    {
-     "name": "FirstPromoter",
-     "slug": "firstpromoter",
-     "description": "FirstPromoter is an affiliate, referral and influencer marketing platform for SaaS and subscription businesses, run by Igil Web SRL since 2016. It tracks clicks, leads and sales, manages promoters and campaigns, calculates multi-tier commissions and rewards, and pays affiliates through PayPal, Wise, Stripe and managed payouts. The public v2 REST API spans 37 first-party OpenAPI definitions and 179 operations across an admin surface, a promoter-facing surface and a server-side tracking surface, alongside a 44-event webhooks v2 system, a browser tracking library, and a remote MCP server for AI clients.",
-     "screenshot": "https://artifacts.apis.io/firstpromoter/screenshots/firstpromoter-2026-06-20T181244.png",
-     "score": 62.9,
-     "band": "strong",
-     "band_label": "Strong",
-     "facets": {
-      "discoverability": 80.0,
-      "contract_quality": 66.5,
-      "contract_governance": 18.2,
-      "operational_transparency": 31.0,
-      "developer_ergonomics": 71.4,
-      "access_clarity": 78.7
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 33.3,
-      "matched_via": "fallback"
-     },
-     "agent_score": 62.5,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": "documented",
-      "mcp_server": "verified",
-      "auth_clarity": "served",
-      "idempotency": false,
-      "error_semantics": "verified",
-      "openapi_examples": "verified",
-      "rate_limit_signal": "documented",
-      "event_surface_described": "verified",
-      "agent_skills": true,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": "served",
-      "protected_resource_metadata": "verified",
-      "dynamic_client_registration": true,
-      "agentic_commerce": false,
-      "pagination_ratio": false,
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
-     },
-     "rank": 14
     },
     {
      "name": "Friendbuy",
      "slug": "friendbuy",
      "description": "Friendbuy is a referral and loyalty marketing platform for ecommerce and direct-to-consumer brands. Merchants launch referral, loyalty, and reward campaigns through on-site widgets and a no-code dashboard, and integrate server-to-server through the Friendbuy Merchant API (base https://mapi.fbot.me/v1). The Merchant API lets merchants sync customer records, generate personal referral links, track purchase / sign-up / custom conversion events, pull campaign and reward analytics, and manage loyalty ledger balances, adjustments, redemptions, and coupons. Authentication is a key/secret exchange at POST /authorization that returns a short-lived Bearer JWT. Access to the API and to production credentials is gated behind a paid, contact-sales plan.",
      "screenshot": "https://artifacts.apis.io/friendbuy/screenshots/friendbuy-2026-07-25T215215.png",
-     "score": 62.6,
+     "score": 62.4,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -880,11 +849,11 @@
       "contract_quality": 58.2,
       "contract_governance": 18.2,
       "operational_transparency": 69.0,
-      "developer_ergonomics": 61.3,
+      "developer_ergonomics": 59.9,
       "access_clarity": 76.6
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -899,7 +868,7 @@
        }
       ]
      },
-     "agent_score": 34.5,
+     "agent_score": 34.0,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -912,7 +881,7 @@
       "openapi_examples": "partial",
       "rate_limit_signal": "documented",
       "event_surface_described": "verified",
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -927,16 +896,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 15
+     "rank": 14
     },
     {
      "name": "Playable",
      "slug": "playable",
      "description": "Playable (formerly Leadfamly, Playable ApS, Aarhus Denmark and London UK) is a self-service marketing gamification platform used by brands to build, publish and measure interactive campaigns — spin-the-wheel, advent calendars, quizzes, scratch cards, memory and skill games — across web, email, in-app, in-store and retail-media placements. The platform pairs a campaign builder with zero-party data collection, prize and voucher management, ESP/CRM/storage integrations, webhooks and campaign analytics. Programmatic access is delivered through a public REST API at api.playable.com documented with an OpenAPI 3.0 definition and secured with OAuth 2.0 client-credentials scoped per capability, plus a browser-side campaign SDK published to npm. API access is a Premium-plan entitlement; developer apps and credentials are created under Global settings.",
      "screenshot": "https://artifacts.apis.io/playable/screenshots/playable-2026-08-17T080409.png",
-     "score": 62.4,
+     "score": 62.1,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -944,11 +915,11 @@
       "contract_quality": 61.1,
       "contract_governance": 18.2,
       "operational_transparency": 40.5,
-      "developer_ergonomics": 73.2,
+      "developer_ergonomics": 71.5,
       "access_clarity": 80.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -963,7 +934,7 @@
        }
       ]
      },
-     "agent_score": 48.8,
+     "agent_score": 48.3,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -976,7 +947,7 @@
       "openapi_examples": "partial",
       "rate_limit_signal": "documented",
       "event_surface_described": "verified",
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -991,17 +962,19 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Sold to the advertiser (buy side)",
-     "rank": 16
+     "rank": 15
     },
     {
      "name": "Refersion",
      "slug": "refersion",
      "description": "Affiliate marketing platform for e-commerce brands providing a REST and GraphQL API for managing affiliates, tracking referrals, processing commissions, and integrating with Shopify, BigCommerce, WooCommerce, and other platforms.",
      "screenshot": "https://artifacts.apis.io/refersion/screenshots/refersion-2026-06-20T192744.png",
-     "score": 61.4,
+     "score": 61.1,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -1009,11 +982,11 @@
       "contract_quality": 63.2,
       "contract_governance": 28.0,
       "operational_transparency": 54.8,
-      "developer_ergonomics": 58.9,
+      "developer_ergonomics": 57.6,
       "access_clarity": 80.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1021,7 +994,7 @@
       "score": 18.6,
       "matched_via": "fallback"
      },
-     "agent_score": 38.0,
+     "agent_score": 37.5,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -1034,7 +1007,7 @@
       "openapi_examples": "verified",
       "rate_limit_signal": "documented",
       "event_surface_described": "verified",
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -1049,16 +1022,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 17
+     "rank": 16
     },
     {
      "name": "VigLink (Sovrn Commerce)",
      "slug": "viglink",
      "description": "VigLink pioneered automatic affiliate link monetization for publishers, turning ordinary product links into revenue-generating affiliate links across a network of tens of thousands of merchants. Founded in 2009 and backed by investors including Uncork Capital, VigLink was acquired by Sovrn in early 2018 and now operates as Sovrn Commerce. The product's public APIs still run on VigLink infrastructure (api.viglink.com, rest.viglink.com, viglink.io) and cover link monetization checks, real-time bid checks, campaigns, real-time revenue reporting, merchant summaries, product recommendations, promo codes, and price comparisons, documented on the Sovrn Developer Center alongside a hosted Commerce MCP server for AI agents.",
      "screenshot": "https://artifacts.apis.io/viglink/screenshots/viglink-2026-08-17T082748.png",
-     "score": 61.0,
+     "score": 60.7,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -1066,11 +1041,11 @@
       "contract_quality": 55.0,
       "contract_governance": 31.8,
       "operational_transparency": 40.5,
-      "developer_ergonomics": 73.2,
+      "developer_ergonomics": 71.5,
       "access_clarity": 66.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1089,7 +1064,7 @@
        }
       ]
      },
-     "agent_score": 34.5,
+     "agent_score": 34.0,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -1102,7 +1077,7 @@
       "openapi_examples": "verified",
       "rate_limit_signal": "documented",
       "event_surface_described": false,
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -1117,7 +1092,68 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 17
+    },
+    {
+     "name": "FirstPromoter",
+     "slug": "firstpromoter",
+     "description": "FirstPromoter is an affiliate, referral and influencer marketing platform for SaaS and subscription businesses, run by Igil Web SRL since 2016. It tracks clicks, leads and sales, manages promoters and campaigns, calculates multi-tier commissions and rewards, and pays affiliates through PayPal, Wise, Stripe and managed payouts. The public v2 REST API spans 37 first-party OpenAPI definitions and 179 operations across an admin surface, a promoter-facing surface and a server-side tracking surface, alongside a 44-event webhooks v2 system, a browser tracking library, and a remote MCP server for AI clients.",
+     "screenshot": "https://artifacts.apis.io/firstpromoter/screenshots/firstpromoter-2026-06-20T181244.png",
+     "score": 60.5,
+     "band": "strong",
+     "band_label": "Strong",
+     "facets": {
+      "discoverability": 80.0,
+      "contract_quality": 66.5,
+      "contract_governance": 18.2,
+      "operational_transparency": 31.0,
+      "developer_ergonomics": 69.8,
+      "access_clarity": 72.3
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 28.4,
+      "matched_via": "fallback"
+     },
+     "agent_score": 63.0,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "documented",
+      "mcp_server": "verified",
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": "verified",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": true,
+      "cli": "na"
      },
      "rank": 18
     },
@@ -1126,7 +1162,7 @@
      "slug": "partnerize",
      "description": "Partnerize is a partnership-automation platform for affiliate, influencer and performance marketing, used by brands to discover and recruit partners, track clicks and conversions, calculate and pay commissions, guard against fraud, and report on channel performance. Its API is built API-first — the Partnerize console runs on top of it — and is published as two OpenAPI documents, a Brands API and a Partners API, covering 327 operations across three concurrent versions (v1, v2 and v3) on api.partnerize.com, authenticated with HTTP Basic over an application key and a user API key.",
      "screenshot": "https://artifacts.apis.io/partnerize/screenshots/partnerize-2026-06-20T191430.png",
-     "score": 56.0,
+     "score": 55.7,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -1134,11 +1170,11 @@
       "contract_quality": 64.2,
       "contract_governance": 28.0,
       "operational_transparency": 50.0,
-      "developer_ergonomics": 66.1,
+      "developer_ergonomics": 64.5,
       "access_clarity": 48.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1146,7 +1182,7 @@
       "score": 18.6,
       "matched_via": "fallback"
      },
-     "agent_score": 45.8,
+     "agent_score": 45.3,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -1159,7 +1195,7 @@
       "openapi_examples": "verified",
       "rate_limit_signal": "documented",
       "event_surface_described": false,
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -1174,7 +1210,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Sold to the advertiser (buy side)",
      "rank": 19
@@ -1184,7 +1222,7 @@
      "slug": "sovrn",
      "description": "Sovrn is an advertising technology and content monetization company that helps online publishers, advertisers, and creators earn revenue from their websites and audiences. Its platform spans Ad Exchange (an omnichannel programmatic demand pipeline connecting publisher inventory to buyers and DSPs), Signal (ad-inventory and yield optimization), Commerce (affiliate and commerce-content monetization, formerly VigLink, with access to tens of thousands of merchants), and Data solutions for first-party data activation. Sovrn publishes a ReadMe-hosted developer center at developer.sovrn.com carrying eight OpenAPI definitions across seventeen operations — affiliate link checking, real-time bid pricing on clicks, campaign management, real-time commission reporting, merchant rate summaries, product recommendations, price comparisons, promo codes, and Ad Exchange performance reporting — plus a beta hosted Commerce MCP server at mcp.sovrn.com/commerce, an Agent Skills discovery document, and llms.txt files on three hosts. Sovrn is headquartered in Boulder, Colorado.",
      "screenshot": "https://artifacts.apis.io/sovrn/screenshots/sovrn-2026-08-17T082014.png",
-     "score": 55.6,
+     "score": 55.4,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -1192,11 +1230,11 @@
       "contract_quality": 58.0,
       "contract_governance": 18.2,
       "operational_transparency": 50.0,
-      "developer_ergonomics": 58.9,
+      "developer_ergonomics": 57.6,
       "access_clarity": 46.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1204,7 +1242,7 @@
       "score": 35.3,
       "matched_via": "fallback"
      },
-     "agent_score": 32.8,
+     "agent_score": 32.3,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -1217,7 +1255,7 @@
       "openapi_examples": "verified",
       "rate_limit_signal": "documented",
       "event_surface_described": false,
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -1232,7 +1270,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 20
     }
@@ -1248,69 +1288,11 @@
    "shown": 15,
    "providers": [
     {
-     "name": "ShopMy",
-     "slug": "shopmy",
-     "description": "ShopMy is a creator-commerce and influencer-marketing platform connecting top brands with content creators across beauty, fashion, and lifestyle. Creators build curated digital shops and earn performance commissions (typically 10-30%) plus paid brand partnerships, while brands run affiliate programs, product gifting (Lookbooks), and performance budgets (Opportunities). The ShopMy Partners API lets Brand Partners pull detailed affiliate order reports, and lets OAuth developer applications create and read product links, manage shelf collections, resolve and rate product URLs, search the catalog, and read public profile information on behalf of authenticated ShopMy users. Backed by Bain Capital Ventures, Bessemer Venture Partners, and Menlo Ventures.",
-     "screenshot": "https://artifacts.apis.io/shopmy/screenshots/shopmy-2026-08-17T081840.png",
-     "score": 52.2,
-     "band": "developing",
-     "band_label": "Developing",
-     "facets": {
-      "discoverability": 73.2,
-      "contract_quality": 66.4,
-      "contract_governance": 31.8,
-      "operational_transparency": 19.0,
-      "developer_ergonomics": 61.3,
-      "access_clarity": 38.3
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 33.3,
-      "matched_via": "fallback"
-     },
-     "agent_score": 36.7,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": "documented",
-      "error_semantics": "verified",
-      "openapi_examples": false,
-      "rate_limit_signal": "documented",
-      "event_surface_described": "verified",
-      "agent_skills": "derived",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": "documented",
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "tier": "Sold to the publisher (sell side)",
-     "rank": 21
-    },
-    {
      "name": "Hotmart",
      "slug": "hotmart",
      "description": "Hotmart is a Brazilian creator-economy platform for producing, selling and delivering digital products — online courses, ebooks, mentorships, paid communities, events and, more recently, physical products. It bundles a hosted checkout, a marketplace, an affiliate network, a members-area LMS (Hotmart Club) and payment processing as merchant of record (HotPay), and sells into more than 180 countries. Hotmart Developers is the public REST API over that platform: OAuth 2.0 client-credentials authentication, product-area path prefixes (/payments, /club, /products, /physicalproducts, /events, /accounts, /user), cursor pagination, a sparse-fieldset `select` parameter, a 500-request-per-minute rate limit, a full-parity sandbox host, and a per-product webhook (postback) event surface carrying purchase, subscription, members-area and logistics events on two independently versioned payload schemas. Hotmart publishes no OpenAPI, no SDK and no CLI — the contract an integrator works from is prose documentation plus per-endpoint cURL, Node and Java request samples.",
      "screenshot": "https://artifacts.apis.io/hotmart/screenshots/hotmart-2026-08-07T170326.png",
-     "score": 52.1,
+     "score": 51.8,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -1318,11 +1300,11 @@
       "contract_quality": 45.3,
       "contract_governance": 4.5,
       "operational_transparency": 66.7,
-      "developer_ergonomics": 61.3,
+      "developer_ergonomics": 59.9,
       "access_clarity": 51.1
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -1330,7 +1312,7 @@
       "score": 27.7,
       "matched_via": "tags"
      },
-     "agent_score": 26.8,
+     "agent_score": 26.2,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -1343,7 +1325,7 @@
       "openapi_examples": "documented",
       "rate_limit_signal": "documented",
       "event_surface_described": "verified",
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -1358,74 +1340,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 22
-    },
-    {
-     "name": "Involve Asia",
-     "slug": "involve-asia",
-     "description": "Involve Asia (Involve Asia Technologies Sdn. Bhd.) is a leading affiliate and partnership-marketing network across Southeast Asia and Taiwan, connecting advertisers with publishers and creators to grow revenue through performance marketing. Its public Publisher API lets publishers programmatically pull conversion (commission) data, browse offers and campaigns, generate trackable affiliate deeplinks, and access Shopee Commission Xtra boosted-payout brands — without logging into the dashboard. The API is REST over HTTPS with bearer-JWT auth (2-hour token TTL), form-urlencoded requests, page-number pagination, a 60 requests/minute throttle, and a 1,000-link rolling 30-day deeplink cap. Involve Asia publishes first-party machine-readable artifacts: an OpenAPI 3.1 spec, a Claude Skill, an llms.txt, and a Postman collection.",
-     "screenshot": "https://artifacts.apis.io/involve-asia/screenshots/involve-asia-2026-07-25T222801.png",
-     "score": 52.1,
-     "band": "developing",
-     "band_label": "Developing",
-     "facets": {
-      "discoverability": 73.2,
-      "contract_quality": 60.6,
-      "contract_governance": 18.2,
-      "operational_transparency": 40.5,
-      "developer_ergonomics": 69.0,
-      "access_clarity": 42.6
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 18.6,
-      "matched_via": "fallback"
-     },
-     "agent_score": 36.2,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": "documented",
-      "openapi_examples": "verified",
-      "rate_limit_signal": "documented",
-      "event_surface_described": "verified",
-      "agent_skills": true,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "tier": "Sold to the advertiser (buy side)",
-     "rank": 23
+     "rank": 21
     },
     {
      "name": "WoowUp",
      "slug": "woowup",
      "description": "WoowUp is a customer marketing and loyalty CRM platform built for retail and ecommerce brands across Latin America. Founded in Buenos Aires and backed by 500 Global, WoowUp centralizes customer, purchase, and product data from POS and ecommerce platforms (VTEX, Magento, Shopify, WooCommerce, PrestaShop, Tienda Nube) and activates it through segmentation, campaigns, loyalty programs, web push notifications, and abandoned-cart recovery. Its REST API v3 lets developers sync users (multi-ID), purchases, products, coupons, benefits, points, and custom events, with client libraries published in PHP.",
      "screenshot": "https://artifacts.apis.io/woowup/screenshots/woowup-2026-08-17T082935.png",
-     "score": 52.1,
+     "score": 51.8,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -1433,11 +1359,11 @@
       "contract_quality": 39.0,
       "contract_governance": 18.2,
       "operational_transparency": 23.8,
-      "developer_ergonomics": 54.8,
+      "developer_ergonomics": 53.5,
       "access_clarity": 83.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1473,17 +1399,79 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Sold to both sides",
-     "rank": 24
+     "rank": 22
+    },
+    {
+     "name": "Involve Asia",
+     "slug": "involve-asia",
+     "description": "Involve Asia (Involve Asia Technologies Sdn. Bhd.) is a leading affiliate and partnership-marketing network across Southeast Asia and Taiwan, connecting advertisers with publishers and creators to grow revenue through performance marketing. Its public Publisher API lets publishers programmatically pull conversion (commission) data, browse offers and campaigns, generate trackable affiliate deeplinks, and access Shopee Commission Xtra boosted-payout brands — without logging into the dashboard. The API is REST over HTTPS with bearer-JWT auth (2-hour token TTL), form-urlencoded requests, page-number pagination, a 60 requests/minute throttle, and a 1,000-link rolling 30-day deeplink cap. Involve Asia publishes first-party machine-readable artifacts: an OpenAPI 3.1 spec, a Claude Skill, an llms.txt, and a Postman collection.",
+     "screenshot": "https://artifacts.apis.io/involve-asia/screenshots/involve-asia-2026-07-25T222801.png",
+     "score": 51.7,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 73.2,
+      "contract_quality": 60.6,
+      "contract_governance": 18.2,
+      "operational_transparency": 40.5,
+      "developer_ergonomics": 67.4,
+      "access_clarity": 42.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 18.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 34.1,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "documented",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "tier": "Sold to the advertiser (buy side)",
+     "rank": 23
     },
     {
      "name": "CrowdTwist",
      "slug": "crowdtwist",
      "description": "CrowdTwist is a customer loyalty and engagement platform founded in New York City in 2009 and accelerated through Techstars. It lets consumer brands build multi-channel loyalty programs that reward customers for purchases, social sharing, referrals, and other engagement across web, mobile, email, and social channels, with points redeemable for rewards. CrowdTwist exposed a REST API for managing members, tracking earning and redemption activities, and administering points, tiers, and campaigns. Oracle acquired CrowdTwist in March 2019 and folded it into Oracle CX Marketing as Oracle CrowdTwist Loyalty and Engagement; the standalone crowdtwist.com site now redirects to Oracle and the developer documentation is hosted on Oracle Help Center.",
      "screenshot": "https://artifacts.apis.io/crowdtwist/screenshots/crowdtwist-2026-07-25T210811.png",
-     "score": 51.2,
+     "score": 50.9,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -1491,11 +1479,11 @@
       "contract_quality": 39.0,
       "contract_governance": 4.5,
       "operational_transparency": 50.0,
-      "developer_ergonomics": 66.2,
+      "developer_ergonomics": 64.7,
       "access_clarity": 57.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1531,8 +1519,70 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
+     "rank": 24
+    },
+    {
+     "name": "ShopMy",
+     "slug": "shopmy",
+     "description": "ShopMy is a creator-commerce and influencer-marketing platform connecting top brands with content creators across beauty, fashion, and lifestyle. Creators build curated digital shops and earn performance commissions (typically 10-30%) plus paid brand partnerships, while brands run affiliate programs, product gifting (Lookbooks), and performance budgets (Opportunities). The ShopMy Partners API lets Brand Partners pull detailed affiliate order reports, and lets OAuth developer applications create and read product links, manage shelf collections, resolve and rate product URLs, search the catalog, and read public profile information on behalf of authenticated ShopMy users. Backed by Bain Capital Ventures, Bessemer Venture Partners, and Menlo Ventures.",
+     "screenshot": "https://artifacts.apis.io/shopmy/screenshots/shopmy-2026-08-17T081840.png",
+     "score": 47.3,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 73.2,
+      "contract_quality": 66.4,
+      "contract_governance": 31.8,
+      "operational_transparency": 19.0,
+      "developer_ergonomics": 59.9,
+      "access_clarity": 21.3
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 25.5,
+      "matched_via": "fallback"
+     },
+     "agent_score": 36.2,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": "documented",
+      "error_semantics": "verified",
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "documented",
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "tier": "Sold to the publisher (sell side)",
      "rank": 25
     },
     {
@@ -1540,7 +1590,7 @@
      "slug": "keepface",
      "description": "KeepFace is an all-in-one influencer marketing platform that helps brands, agencies, and enterprises discover, manage, and measure creator campaigns at scale. The platform spans creator discovery and CRM across 2M+ influencers in 43 countries, campaign management from brief through outreach, contract, and content approval, AI-driven brand-safety scoring and sentiment analysis of posts, real-time performance reporting (engagement rate, estimated media value, deletion-proof post archives), affiliate link tracking with pay-on-attributed-sales commissioning, and customer and employee advocacy programs. KeepFace is a portfolio company of 500 Global.",
      "screenshot": "https://artifacts.apis.io/keepface/screenshots/keepface-2026-07-25T223555.png",
-     "score": 47.1,
+     "score": 46.9,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -1548,11 +1598,11 @@
       "contract_quality": 39.0,
       "contract_governance": 4.5,
       "operational_transparency": 61.9,
-      "developer_ergonomics": 45.2,
+      "developer_ergonomics": 44.2,
       "access_clarity": 51.1
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1588,28 +1638,30 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 26
     },
     {
-     "name": "CJ Affiliate",
-     "slug": "cj-affiliate",
-     "description": "CJ Affiliate (formerly Commission Junction) is one of the largest affiliate marketing networks, connecting publishers with thousands of advertiser programs. Its current developer platform is three GraphQL APIs - Commission Detail at commissions.api.cj.com for near-real-time commission and transaction data, Product Search / Ads at ads.api.cj.com for product discovery, product feeds and catalog writes, and Advertiser Tracking at tracking.api.cj.com for submitting, restating and cancelling orders. Alongside them CJ still documents a family of classic XML REST APIs - Link Search, Advertiser Lookup, Publisher Lookup, the Automated Offer Feed and a deprecated Commission Detail - plus two JSON click-tracking APIs, the Click Events API and the Publisher Tracking API. Everything authenticates with a single long-lived personal access token minted by hand in the CJ developer portal; there is no OAuth, no scopes and no programmatic token issuance. GraphQL introspection is open and unauthenticated on all three endpoints.",
-     "screenshot": "https://artifacts.apis.io/cj-affiliate/screenshots/cj-affiliate-2026-07-25T205448.png",
+     "name": "SkimBit",
+     "slug": "skimbit",
+     "description": "SkimBit Ltd, operating as Skimlinks, is a London-founded content-monetization and affiliate-marketing platform (now part of Taboola) that helps publishers and content creators earn commerce revenue from the products and merchants they mention in editorial content. Skimlinks automatically affiliates outbound merchant links, tracks the resulting clicks and commissions across thousands of affiliate networks and merchant programs, and pays publishers a share of the revenue. For developers, Skimlinks exposes a suite of publisher-facing REST APIs — the Merchant API (merchant programs, domains, verticals and offers), the Reporting API (raw commissions, aggregated performance, trending/purchased products, payment status and deactivated merchants) and the Product Key API (product details, pricing, availability and merchant alternatives across a billion+ product offers) — plus the Skimlinks JavaScript on-page monetization script and a batch Data Pipe delivering event-level clicks, impressions, commissions and product-purchase data to cloud storage.",
+     "screenshot": "https://artifacts.apis.io/skimbit/screenshots/skimbit-2026-08-17T081913.png",
      "score": 46.9,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
-      "discoverability": 73.2,
-      "contract_quality": 67.0,
-      "contract_governance": 31.8,
+      "discoverability": 78.6,
+      "contract_quality": 60.4,
+      "contract_governance": 18.2,
       "operational_transparency": 35.7,
-      "developer_ergonomics": 17.3,
-      "access_clarity": 55.3
+      "developer_ergonomics": 45.9,
+      "access_clarity": 40.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1617,7 +1669,67 @@
       "score": 18.6,
       "matched_via": "fallback"
      },
-     "agent_score": 31.6,
+     "agent_score": 29.3,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "partial",
+      "rate_limit_signal": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "tier": "Sold to the publisher (sell side)",
+     "rank": 27
+    },
+    {
+     "name": "CJ Affiliate",
+     "slug": "cj-affiliate",
+     "description": "CJ Affiliate (formerly Commission Junction) is one of the largest affiliate marketing networks, connecting publishers with thousands of advertiser programs. Its current developer platform is three GraphQL APIs - Commission Detail at commissions.api.cj.com for near-real-time commission and transaction data, Product Search / Ads at ads.api.cj.com for product discovery, product feeds and catalog writes, and Advertiser Tracking at tracking.api.cj.com for submitting, restating and cancelling orders. Alongside them CJ still documents a family of classic XML REST APIs - Link Search, Advertiser Lookup, Publisher Lookup, the Automated Offer Feed and a deprecated Commission Detail - plus two JSON click-tracking APIs, the Click Events API and the Publisher Tracking API. Everything authenticates with a single long-lived personal access token minted by hand in the CJ developer portal; there is no OAuth, no scopes and no programmatic token issuance. GraphQL introspection is open and unauthenticated on all three endpoints.",
+     "screenshot": "https://artifacts.apis.io/cj-affiliate/screenshots/cj-affiliate-2026-07-25T205448.png",
+     "score": 46.8,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 73.2,
+      "contract_quality": 67.0,
+      "contract_governance": 31.8,
+      "operational_transparency": 35.7,
+      "developer_ergonomics": 16.9,
+      "access_clarity": 55.3
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 18.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 31.0,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -1630,7 +1742,7 @@
       "openapi_examples": false,
       "rate_limit_signal": "documented",
       "event_surface_described": "verified",
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -1645,16 +1757,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 27
+     "rank": 28
     },
     {
      "name": "Epsilon",
      "slug": "epsilon",
      "description": "Epsilon is a Publicis Groupe marketing and advertising technology company that operates identity-led, data-driven marketing across paid, owned and earned channels. Its public, machine-readable API surface sits almost entirely inside Epsilon Retail Media (the platform built on CitrusAd, which Publicis acquired in 2021 and folded into Epsilon), whose developer hub at developers.citrusad.com publishes an Integration API for syncing catalogs, products, customers and orders and for generating product, banner and Banner X ads; a Filter Mapping API; a Cross-Sell Category API; and a Brand Pages API served from regional *.rmn.dotomi.com hosts. Epsilon also runs Epsilon PeopleCloud (loyalty, CRM, digital media) and CORE Private Exchange for publishers, but neither publishes a public machine-readable contract. API access is provisioned by a Technical Account Manager rather than self-service signup.",
      "screenshot": "https://artifacts.apis.io/epsilon/screenshots/epsilon-2026-09-02T145416.png",
-     "score": 46.5,
+     "score": 46.2,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -1662,11 +1776,11 @@
       "contract_quality": 51.7,
       "contract_governance": 31.8,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 66.1,
+      "developer_ergonomics": 64.5,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1674,7 +1788,7 @@
       "score": 18.6,
       "matched_via": "fallback"
      },
-     "agent_score": 30.5,
+     "agent_score": 30.0,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -1687,7 +1801,7 @@
       "openapi_examples": "verified",
       "rate_limit_signal": "documented",
       "event_surface_described": false,
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -1702,17 +1816,19 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Sold to the publisher (sell side)",
-     "rank": 28
+     "rank": 29
     },
     {
      "name": "Grin",
      "slug": "grin",
      "description": "GRIN is a creator management and influencer marketing platform for consumer and eCommerce brands, operating in the creator economy. Brands use GRIN to discover creators, manage relationships and content, run affiliate and ambassador programs, handle creator payments, track performance, and measure ROI at scale. The product line includes GRIN Classic, a manual creator and affiliate management platform, and Gia, an AI assistant that automates affiliate program management. GRIN exposes a bi-directional REST API (documented on Stoplight at api.grin.co) so a brand's own software can synchronize creators, content, and program data with GRIN, alongside native integrations for Shopify, Klaviyo, PayPal, Slack, and other commerce tools.",
      "screenshot": "https://artifacts.apis.io/grin/screenshots/grin-2026-07-25T220334.png",
-     "score": 46.3,
+     "score": 46.1,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -1720,11 +1836,11 @@
       "contract_quality": 0.0,
       "contract_governance": 18.2,
       "operational_transparency": 23.8,
-      "developer_ergonomics": 45.2,
+      "developer_ergonomics": 44.2,
       "access_clarity": 100.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1760,66 +1876,10 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "served"
+      "unattended_agent_grants": "served",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 29
-    },
-    {
-     "name": "SkimBit",
-     "slug": "skimbit",
-     "description": "SkimBit Ltd, operating as Skimlinks, is a London-founded content-monetization and affiliate-marketing platform (now part of Taboola) that helps publishers and content creators earn commerce revenue from the products and merchants they mention in editorial content. Skimlinks automatically affiliates outbound merchant links, tracks the resulting clicks and commissions across thousands of affiliate networks and merchant programs, and pays publishers a share of the revenue. For developers, Skimlinks exposes a suite of publisher-facing REST APIs — the Merchant API (merchant programs, domains, verticals and offers), the Reporting API (raw commissions, aggregated performance, trending/purchased products, payment status and deactivated merchants) and the Product Key API (product details, pricing, availability and merchant alternatives across a billion+ product offers) — plus the Skimlinks JavaScript on-page monetization script and a batch Data Pipe delivering event-level clicks, impressions, commissions and product-purchase data to cloud storage.",
-     "screenshot": "https://artifacts.apis.io/skimbit/screenshots/skimbit-2026-08-17T081913.png",
-     "score": 46.2,
-     "band": "developing",
-     "band_label": "Developing",
-     "facets": {
-      "discoverability": 78.6,
-      "contract_quality": 57.0,
-      "contract_governance": 18.2,
-      "operational_transparency": 35.7,
-      "developer_ergonomics": 47.0,
-      "access_clarity": 40.4
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 18.6,
-      "matched_via": "fallback"
-     },
-     "agent_score": 29.8,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": "verified",
-      "openapi_examples": "partial",
-      "rate_limit_signal": "documented",
-      "event_surface_described": "verified",
-      "agent_skills": "derived",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": false,
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "tier": "Sold to the publisher (sell side)",
      "rank": 30
     },
     {
@@ -1827,7 +1887,7 @@
      "slug": "crm-bonus",
      "description": "CRM Bonus (CRMBonus) is a Brazilian retail technology platform for customer acquisition, conversion, and loyalty. Its products include Giftback cashback and rewards, the Vale Bonus consumer rewards app connecting brands to over five million shoppers, CRMBack WhatsApp-based e-commerce conversion, CRMAds retail media on WhatsApp, and Oto CRM — the physical-retail CRM platform CRMBonus acquired outright from WPP in June 2025 and now lists as a first-party retail solution. It integrates with 300+ ERP, point-of-sale, and e-commerce systems including VTEX, Shopify, Linx, TOTVS, Nuvemshop, Wake, and PagSeguro. The publicly documented machine-readable contract is the Oto Data API — an OpenAPI 3.1.0 upsert-ingestion API for customers, orders, order items, products, stores, sellers, cashback, NPS, and Oto Tags events — served at data-api.otocrm.com.br with a public ReDoc/Swagger reference. The Giftback and Vale Bonus APIs on api.crmbonus.com are partner-token gated with no public reference; that host answers HTTP 200 with an \"OK!!\" envelope for every path, including every /.well-known/* probe, so none of those 200s carry a real document.",
      "screenshot": "https://artifacts.apis.io/crm-bonus/screenshots/crm-bonus-2026-07-25T210737.png",
-     "score": 45.8,
+     "score": 45.5,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -1835,11 +1895,11 @@
       "contract_quality": 61.1,
       "contract_governance": 18.2,
       "operational_transparency": 38.1,
-      "developer_ergonomics": 63.7,
+      "developer_ergonomics": 62.2,
       "access_clarity": 21.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1847,7 +1907,7 @@
       "score": 18.6,
       "matched_via": "fallback"
      },
-     "agent_score": 26.9,
+     "agent_score": 26.4,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -1860,7 +1920,7 @@
       "openapi_examples": false,
       "rate_limit_signal": "documented",
       "event_surface_described": false,
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": true,
       "consent_identity": false,
       "agent_card": false,
@@ -1875,7 +1935,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Sold to the publisher (sell side)",
      "rank": 31
@@ -1885,7 +1947,7 @@
      "slug": "nift",
      "description": "Nift is a customer-gifting and acquisition platform: businesses send \"thank-you\" gifts that let their own customers discover and try new brands, restaurants, and services, while the partnering brands gain new customers at the moment of gift selection. Proprietary AI matches each recipient to relevant gift options. For developers, Nift ships a partner integration surface: first-party SDKs (Web, iOS, Android, React Native) that embed the Nift gift-redemption \"card flow\" directly into a partner's app, plus a server-side Partners API secured with OAuth 2.0 client credentials for looking up customer eligibility status and submitting GDPR-style customer deletion (anonymization) requests. Backed by Foundry Group.",
      "screenshot": "https://artifacts.apis.io/nift/screenshots/nift-2026-08-07T185254.png",
-     "score": 43.1,
+     "score": 42.8,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -1893,11 +1955,11 @@
       "contract_quality": 16.9,
       "contract_governance": 31.8,
       "operational_transparency": 14.3,
-      "developer_ergonomics": 66.1,
+      "developer_ergonomics": 64.5,
       "access_clarity": 48.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1916,7 +1978,7 @@
        }
       ]
      },
-     "agent_score": 38.1,
+     "agent_score": 37.6,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -1929,7 +1991,7 @@
       "openapi_examples": "verified",
       "rate_limit_signal": "documented",
       "event_surface_described": false,
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -1944,7 +2006,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 32
     },
@@ -1953,7 +2017,7 @@
      "slug": "incentivio",
      "description": "Incentivio is a Boston-based digital guest engagement platform for multi-unit restaurant brands, unifying online ordering, loyalty, marketing automation, and guest analytics into a single system. Its Incentivio Connect product is an AI-powered, API-first restaurant data platform that ingests data from POS, loyalty, mobile apps, web, and marketplaces, resolves it into a single persistent Guest ID, and scores guests for lifetime value, churn risk, visit frequency, journey stage, propensity-to-purchase, and offer sensitivity. The platform is BigQuery-native with a Star Schema data model, SOC 2 aligned with encryption at rest and in transit and RBAC, and pairs an API-first surface with reverse ETL to sync unified guest records back to existing CRM and ad platforms. Incentivio is built on modern APIs and offers deep partner integrations with POS, payments, delivery, and marketing systems such as Toast, Oracle Simphony, Square, SpotOn, and PAR Brink. Incentivio runs a Theneo-hosted developer portal at apidocs.incentivio.com that publishes no public projects, but two production Spring Boot services expose live, unauthenticated springdoc OpenAPI definitions on Incentivio's own hosts: the guest-facing Mobile & Ordering API (125 operations) and the operator-facing Admin API (421 operations), both fronted by an OAuth 2.0 authorization server advertised via RFC 8414 metadata. Narrative documentation, pricing, and self-service onboarding remain gated behind partnership and enterprise onboarding (the Connect Enterprise tier markets dedicated API SLAs).",
      "screenshot": "https://artifacts.apis.io/incentivio/screenshots/incentivio-2026-06-20T183307.png",
-     "score": 42.8,
+     "score": 42.6,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -1961,11 +2025,11 @@
       "contract_quality": 50.9,
       "contract_governance": 31.8,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 39.9,
+      "developer_ergonomics": 39.0,
       "access_clarity": 36.2
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -1973,7 +2037,7 @@
       "score": 21.4,
       "matched_via": "tags"
      },
-     "agent_score": 26.4,
+     "agent_score": 25.9,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -1986,7 +2050,7 @@
       "openapi_examples": false,
       "rate_limit_signal": "documented",
       "event_surface_described": "verified",
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -2001,7 +2065,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Sold to the advertiser (buy side)",
      "rank": 33
@@ -2011,7 +2077,7 @@
      "slug": "ezr",
      "description": "EZR (上海驿氪 / Shanghai EasyRetailPro) is a Shanghai-based retail marketing technology company founded in 2015 that builds SCRM and new-retail CRM software for multi-store and chain brands. Its platform combines a Marketing Cloud and in-store CRM to deliver omnichannel member management, WeChat mini-program malls, guide (导购) distribution and full-staff sales tools, live-streaming commerce, points malls, and campaign automation. EZR serves 800+ brands across fashion, beauty, home goods, food, and pharmacy, and is backed by Tencent, JD.com, DCM, and Lenovo Star. The EZR Open Platform (开放平台) at open.ezrpro.com publishes a reference for 236 interfaces across 11 business domains — stores and staff, member master data, loyalty points, coupons, sales receipts, WeChat mall, gift cards, messaging and third-party platform binding — of which 31 are EZR-to-integrator push callbacks. Every interface is an HTTP POST with a form-encoded, SHA1/MD5-signed envelope carrying the business payload as a JSON string; there is no OpenAPI, no OAuth, no versioning scheme and no self-service onboarding. EZR does publish a packaged Agent Skill for generating integration code.",
      "screenshot": "https://artifacts.apis.io/ezr/screenshots/ezr-2026-07-25T214058.png",
-     "score": 39.7,
+     "score": 39.3,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -2019,11 +2085,11 @@
       "contract_quality": 39.0,
       "contract_governance": 4.5,
       "operational_transparency": 40.5,
-      "developer_ergonomics": 71.4,
+      "developer_ergonomics": 69.8,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2031,7 +2097,7 @@
       "score": 14.7,
       "matched_via": "fallback"
      },
-     "agent_score": 31.0,
+     "agent_score": 28.9,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -2044,7 +2110,7 @@
       "openapi_examples": false,
       "rate_limit_signal": "documented",
       "event_surface_described": "verified",
-      "agent_skills": true,
+      "agent_skills": "documented",
       "well_known_catalog": true,
       "consent_identity": false,
       "agent_card": false,
@@ -2059,7 +2125,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Sold to the publisher (sell side)",
      "rank": 34
@@ -2069,7 +2137,7 @@
      "slug": "swiftly",
      "description": "Swiftly (Swiftly Systems, Inc.) is a Seattle-based retail technology company that sells an AI platform purpose-built for grocery, convenience and wholesale retail. It powers white-labeled shopper mobile apps and websites for regional and independent retailers, and runs a multi-retailer closed-loop retail media network that lets brands buy targeted advertising against first-party shopper data. Products include the Marketing and Operations AI Stacks, Swiftly Connect (POS / loyalty / inventory / supplier data unification), Audience Optimizer, SmartCircular digital circulars, Alcohol Cashback (from the BYBE acquisition) and Retail Media. The company reports live transactions, 9 million products and closed-loop campaign outcomes across roughly 33,000 storefronts. Swiftly has raised more than $200M and trades on the Forge Global secondary market. Swiftly publishes no public developer program: the shopper-facing GraphQL API behind its retailer apps was anonymously introspectable at prod.swiftlyapi.net/graphql until at least August 2026 and is now Bearer-gated, and there is no developer portal, no reference documentation and no published SDK.",
      "screenshot": "https://artifacts.apis.io/swiftly/screenshots/swiftly-2026-09-02T161359.png",
-     "score": 39.5,
+     "score": 39.3,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -2077,11 +2145,11 @@
       "contract_quality": 40.2,
       "contract_governance": 4.5,
       "operational_transparency": 21.4,
-      "developer_ergonomics": 32.7,
+      "developer_ergonomics": 32.0,
       "access_clarity": 51.1
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2089,7 +2157,7 @@
       "score": 27.3,
       "matched_via": "fallback"
      },
-     "agent_score": 21.3,
+     "agent_score": 20.8,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -2102,7 +2170,7 @@
       "openapi_examples": false,
       "rate_limit_signal": "documented",
       "event_surface_described": false,
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -2117,7 +2185,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Sold to the publisher (sell side)",
      "rank": 35
@@ -2137,7 +2207,7 @@
      "slug": "bybe",
      "description": "BYBE, Inc. is a promotion platform for the beer, wine, and spirits industry, connecting alcohol beverage brands, retailers, and consumers through digital cash-back rebates. Brands fund offers in the BYBE dashboard; retailers embed those offers in their own apps, sites and loyalty programs, and BYBE handles US state-by-state alcohol promotion compliance, redemption validation, clearing and consumer payout. BYBE publishes a real OpenAPI 3.0.1 contract for its Retail API at api.bybe.io covering manufacturers, products, offers, clips, consumers, stores and redemption disbursements, with HTTP Basic authentication and a documented SFTP CSV batch alternative for retailers that cannot call the API in real time. Backed by Techstars and Rev1 Ventures, BYBE was acquired by Swiftly in March 2024 and continues to operate under its own brand and domains.",
      "screenshot": "https://artifacts.apis.io/bybe/screenshots/bybe-2026-07-25T204132.png",
-     "score": 38.7,
+     "score": 38.5,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -2145,11 +2215,11 @@
       "contract_quality": 54.0,
       "contract_governance": 18.2,
       "operational_transparency": 19.0,
-      "developer_ergonomics": 42.3,
+      "developer_ergonomics": 41.3,
       "access_clarity": 38.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -2157,7 +2227,7 @@
       "score": 9.8,
       "matched_via": "tags"
      },
-     "agent_score": 28.2,
+     "agent_score": 27.7,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -2170,7 +2240,7 @@
       "openapi_examples": "verified",
       "rate_limit_signal": "documented",
       "event_surface_described": false,
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -2185,7 +2255,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Sold to the publisher (sell side)",
      "rank": 36
@@ -2195,7 +2267,7 @@
      "slug": "ibotta",
      "description": "Ibotta is a Denver-based consumer technology company (NYSE: IBTA) that operates a cash-back rewards platform and the Ibotta Performance Network (IPN), a digital promotions and retail-media network. Consumers earn real cash back on everyday purchases in-store and online through the Ibotta mobile app, browser extension, and connected retailer loyalty accounts. For brands, agencies, and retailers, the Ibotta Performance Network distributes digital rebates and promotions to more than 200 million shoppers across Ibotta's owned properties and a network of partner retailers and publishers (including Walmart, Dollar General, Family Dollar, and others). Ibotta was surfaced in the API Evangelist network as a portfolio company of GGV Capital. Ibotta publishes exactly one machine-readable API contract: the Ibotta Product API (an OpenAPI 3.0.1 document at ibotta.com/bex-api/api-docs.json), declared by the ChatGPT plugin manifest Ibotta still serves at ibotta.com/.well-known/ai-plugin.json — a single product-search operation backing the Ibotta browser extension, gated by a service bearer token that is not self-serve. The Ibotta Performance Network APIs that partners actually integrate against are documented only inside the IPN partner portal (portal.ipn.ibotta.com), which is behind Auth0 and reached through a sales conversation; no public IPN API reference, pricing, or rate-limit documentation exists.",
      "screenshot": "https://artifacts.apis.io/ibotta/screenshots/ibotta-2026-07-25T221955.png",
-     "score": 38.6,
+     "score": 38.4,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -2203,11 +2275,11 @@
       "contract_quality": 47.3,
       "contract_governance": 18.2,
       "operational_transparency": 14.3,
-      "developer_ergonomics": 42.3,
+      "developer_ergonomics": 41.3,
       "access_clarity": 25.5
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2215,7 +2287,7 @@
       "score": 32.4,
       "matched_via": "fallback"
      },
-     "agent_score": 36.4,
+     "agent_score": 35.8,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -2228,7 +2300,7 @@
       "openapi_examples": false,
       "rate_limit_signal": "documented",
       "event_surface_described": false,
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -2243,7 +2315,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Sold to the publisher (sell side)",
      "rank": 37
@@ -2253,7 +2327,7 @@
      "slug": "beaconsai",
      "description": "Beacons.ai is an all-in-one creator business platform for creators, talent managers, and brands. It combines link-in-bio pages, creator websites, media kits, digital storefronts, email marketing, affiliate monetization, analytics, and creator-brand collaboration tools into one integrated product. Beacons helps creators build an owned web presence, grow and own their audience, monetize through products, affiliate links, and sponsorships, and manage creator-business workflows from a single place, with dedicated tooling for talent managers and brands running creator partnerships. Beacons.ai was surfaced as a portfolio company of a16z and profiled in the API Evangelist network. Beacons publishes no developer portal, no API reference and no OpenAPI, but it does operate a live, OAuth-protected Model Context Protocol server for creator data at https://beacons.ai/api/v001/creator/mcp, discoverable only through the RFC 8414 and RFC 9728 documents it serves at /.well-known/ — an agent surface that exists without any human-facing documentation.",
      "screenshot": "https://artifacts.apis.io/beaconsai/screenshots/beaconsai-2026-07-25T202526.png",
-     "score": 35.1,
+     "score": 35.0,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -2261,11 +2335,11 @@
       "contract_quality": 0.0,
       "contract_governance": 18.2,
       "operational_transparency": 33.3,
-      "developer_ergonomics": 19.0,
+      "developer_ergonomics": 18.6,
       "access_clarity": 76.6
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2301,7 +2375,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Sold to the advertiser (buy side)",
      "rank": 38
@@ -2311,7 +2387,7 @@
      "slug": "locbox-labs",
      "description": "LocBox Labs is the engineering identity behind Hownd, Inc. (formerly FetchRev, originally LocBox), a Tempe, Arizona automated promotions and local-merchant marketing platform that helps restaurants, health and beauty businesses, family entertainment centers, attractions and retail merchants generate new and repeat customers. The platform runs automated marketing across website popups, email drip and birthday campaigns, social media, buy-now promos, gift cards, a promo discovery portal, the MyHownd consumer mobile app, and guest-WiFi capture, billed at a flat monthly fee plus a share of each transaction. Merchants work in the Hownd app at hownd.app, with the legacy FetchRev merchant application still served at app.locbox.com. Hownd operates a partner-gated REST API at partner-api.hownd.com that lets approved partners manage subscribers on behalf of Hownd merchants; it is authenticated with OAuth 2.0 client-credentials against the company's Auth0 tenant and scoped per merchant with an X-Tenant-Id header. No OpenAPI, public API reference, or developer portal is published for it — the only public documentation is the first-party example repository in the company's LocBoxLabs GitHub org.",
      "screenshot": "https://artifacts.apis.io/locbox-labs/screenshots/locbox-labs-2026-07-25T225435.png",
-     "score": 31.4,
+     "score": 31.2,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -2319,11 +2395,11 @@
       "contract_quality": 0.0,
       "contract_governance": 18.2,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 40.5,
+      "developer_ergonomics": 39.5,
       "access_clarity": 59.6
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2366,7 +2442,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 39
     },
@@ -2375,7 +2453,7 @@
      "slug": "markable",
      "description": "Markable (markable.ai) is an all-in-one monetization platform for affiliate creators and social-commerce influencers. It turns social posts into revenue with smart affiliate deeplinks across Amazon, Target, and Walmart, a shop-in-bio storefront, storefront sync for product collections, Instagram auto-DM replies, AI-generated collages and captions, viral-product discovery, and performance analytics. It is offered as an iOS app and a desktop web app, with a creator performance/boosting program. Markable is backed by Partech. Markable also published an earlier developer product, the Markable Lens API — a visual search platform for finding products and styles inside images and video against indexed catalogs — whose reference is still publicly served at docs-dev.markable.ai. Access to that API is gated on manual developer verification, no machine-readable contract (OpenAPI/AsyncAPI/GraphQL/MCP) is published, and the API hosts it documents were not reachable when last probed.",
      "screenshot": "https://artifacts.apis.io/markable/screenshots/markable-2026-07-25T230203.png",
-     "score": 31.0,
+     "score": 30.8,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -2383,11 +2461,11 @@
       "contract_quality": 0.0,
       "contract_governance": 18.2,
       "operational_transparency": 23.8,
-      "developer_ergonomics": 39.3,
+      "developer_ergonomics": 38.4,
       "access_clarity": 57.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2423,7 +2501,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 40
     },
@@ -2432,7 +2512,7 @@
      "slug": "lucky-cart",
      "description": "Lucky Cart is a French MarTech company specializing in retail media and smart commerce for grocery and consumer-goods retailers. It combines first-party transactional data with e-retail media, machine learning, and AI to power personalized shopper engagement, gamified promotions, and the monetization of retailer audiences at scale. Lucky Cart works with major French grocery retailers and CPG brands to activate transactional data into targeted advertising, loyalty, and measurable campaigns. Its integration surface is a set of HTTP APIs consumed through three first-party SDKs published on GitHub — a shopper-event ingest, a promotional banner displayer, a cart-to-ticket endpoint that mints the post-purchase game, and a hosted game experience. Lucky Cart publishes no OpenAPI, no developer portal and no self-service signup: API keys are issued manually by its integration team to contracted retailers, and its Help Centre is access-restricted.",
      "screenshot": "https://artifacts.apis.io/lucky-cart/screenshots/lucky-cart-2026-07-25T225646.png",
-     "score": 28.1,
+     "score": 28.0,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -2440,11 +2520,11 @@
       "contract_quality": 0.0,
       "contract_governance": 18.2,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 35.7,
+      "developer_ergonomics": 34.9,
       "access_clarity": 48.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2480,7 +2560,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Sold to both sides",
      "rank": 41
@@ -2490,7 +2572,7 @@
      "slug": "cheerfy",
      "description": "Cheerfy is a customer-engagement and digital-experience platform for restaurants and hospitality brands, bringing CRM and loyalty, online ordering, pay-at-table, self-service kiosks, and a multi-brand marketplace together in a single platform. It centralizes customer data from POS, bookings, Wi-Fi and payment systems, then drives automated SMS, email and push marketing, branded loyalty cards and wallet-ready digital coupons, feedback surveys, and real-time analytics. Cheerfy serves 200+ restaurant brands and publishes developer documentation for its Loyalty Card and Coupons APIs. Backed by Techstars, it was added to the API Evangelist network from a Techstars portfolio lead and enriched from its public developer surface.",
      "screenshot": "https://artifacts.apis.io/cheerfy/screenshots/cheerfy-2026-07-25T205137.png",
-     "score": 27.9,
+     "score": 27.8,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -2498,11 +2580,11 @@
       "contract_quality": 0.0,
       "contract_governance": 18.2,
       "operational_transparency": 14.3,
-      "developer_ergonomics": 19.0,
+      "developer_ergonomics": 18.6,
       "access_clarity": 74.5
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -2545,7 +2627,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Sold to the advertiser (buy side)",
      "rank": 42
@@ -2557,15 +2641,15 @@
    "label": "Emerging",
    "range": "11 – 26.1",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
-   "count": 8,
-   "shown": 8,
+   "count": 9,
+   "shown": 9,
    "providers": [
     {
      "name": "Commsor",
      "slug": "commsor",
      "description": "Commsor is a go-to-network (GTN) platform for B2B revenue teams. It maps the collective relationship graph of a company's employees, executives, investors, advisors, customers and community, then surfaces the warmest path into a target account so sellers and marketers can source pipeline through trusted introductions and referrals instead of cold outbound. The platform ingests relationship and engagement data from connected systems (HubSpot CRM, uploaded lists, and other connectors), scores network signals against company events, and routes intro requests to the person best placed to make them. Commsor previously operated a community-operations analytics platform and publishes a knowledge base, a Go-to-Network methodology curriculum (GTN University), guides and a blog. It does not currently publish a public developer portal, OpenAPI definition, or self-serve API documentation; a legacy REST API was enabled per-account on request during the community-platform era, and a Zapier app remains the documented programmatic write path. On 2026-07-23 The Swarm announced it is acquiring Commsor and winding down the Commsor products, folding selected features into The Swarm; no product sunset date has been published and the application and status page remain live.",
      "screenshot": "https://artifacts.apis.io/commsor/screenshots/commsor-2026-08-07T163708.png",
-     "score": 25.6,
+     "score": 25.5,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -2573,11 +2657,11 @@
       "contract_quality": 0.0,
       "contract_governance": 18.2,
       "operational_transparency": 21.4,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 57.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2620,7 +2704,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 43
     },
@@ -2637,11 +2723,11 @@
       "contract_quality": 0.0,
       "contract_governance": 18.2,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 16.7,
+      "developer_ergonomics": 16.3,
       "access_clarity": 57.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2677,7 +2763,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "served"
+      "unattended_agent_grants": "served",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Sold to the advertiser (buy side)",
      "rank": 44
@@ -2687,7 +2775,7 @@
      "slug": "webloyalty",
      "description": "Webloyalty is a customer-engagement and loyalty-marketing company that helps ecommerce and retail businesses build stronger, more profitable customer relationships. Its market-leading rewards platform delivers savings, cashback, and shopping benefits to consumers, typically presented after an online transaction, while generating incremental secondary revenue for the retail partner. Founded in 1999 and historically part of the Affinion Group, the company operates localized programs across the United States, United Kingdom, France, Ireland, Spain, the Netherlands, Switzerland, Turkey, and Mexico. This API Evangelist profile was surfaced as a portfolio company of Canaan Partners. Webloyalty markets a consumer rewards/membership product and a partner engagement platform, and is a brand of Tenerity (formerly Affinion Group). It publishes no developer portal, API reference or OpenAPI — its commercial integration is sold as \"bespoke API solutions\" through sales. Its only public programmable surfaces are an OAuth-protected Model Context Protocol endpoint served from the UK site's WordPress REST API, and a first-party React Native SDK for embedding Webloyalty campaign banners in partner apps.",
      "screenshot": "https://artifacts.apis.io/webloyalty/screenshots/webloyalty-2026-09-02T170530.png",
-     "score": 22.4,
+     "score": 22.3,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -2695,11 +2783,11 @@
       "contract_quality": 0.0,
       "contract_governance": 18.2,
       "operational_transparency": 14.3,
-      "developer_ergonomics": 26.2,
+      "developer_ergonomics": 25.6,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2735,7 +2823,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Sold to the publisher (sell side)",
      "rank": 45
@@ -2745,7 +2835,7 @@
      "slug": "heyo",
      "description": "Heyo is a social marketing platform for building and running online promotions such as sweepstakes, contests, giveaways, quizzes, and coupons. Businesses use Heyo's drag-and-drop campaign builder and landing pages to create interactive campaign apps that publish to the web, mobile, and social networks including Facebook, Instagram, and Twitter. It is used to grow email marketing lists, generate sales leads, acquire new customers, reward existing customers, and increase social followers, with templated promotion apps and a free trial. Heyo is a portfolio company of 500 Global and was acquired by Votigo, Inc. in January 2016, continuing to operate as a stand-alone self-serve brand. Heyo publishes no public API, SDK or developer portal; the product is used entirely through the web dashboard at platform.heyo.com.",
      "screenshot": "https://artifacts.apis.io/heyo/screenshots/heyo-2026-07-25T221123.png",
-     "score": 20.8,
+     "score": 20.7,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -2753,11 +2843,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 74.5
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2793,7 +2883,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Sold to the advertiser (buy side)",
      "rank": 46
@@ -2811,11 +2903,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 61.7
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2851,9 +2943,70 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 47
+    },
+    {
+     "name": "Cuponomia",
+     "slug": "cuponomia",
+     "description": "Cuponomia is a Brazilian coupons and cashback platform that helps consumers save money on online purchases from more than 2,000 partner retailers. A pioneer in popularizing free discount coupons in Brazil, the company expanded into cashback in 2019 and now operates a website, a browser extension, and mobile apps alongside a Prime membership tier. It is backed by 500 Global. Cuponomia does not currently publish a public developer API, SDK, or OpenAPI definition; this profile captures its public web presence and domain-security posture for the API Evangelist network.",
+     "screenshot": "https://artifacts.apis.io/cuponomia/screenshots/cuponomia-2026-10-11T184036.png",
+     "score": 15.1,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 13.3,
+      "access_clarity": 40.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 3.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "partial",
+      "well_known_catalog": false,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 48
     },
     {
      "name": "Atolls",
@@ -2868,11 +3021,11 @@
       "contract_quality": 0.0,
       "contract_governance": 18.2,
       "operational_transparency": 9.5,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2908,66 +3061,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Sold to the publisher (sell side)",
-     "rank": 48
-    },
-    {
-     "name": "Cuponomia",
-     "slug": "cuponomia",
-     "description": "Cuponomia is a Brazilian coupons and cashback platform that helps consumers save money on online purchases from more than 2,000 partner retailers. A pioneer in popularizing free discount coupons in Brazil, the company expanded into cashback in 2019 and now operates a website, a browser extension, and mobile apps alongside a Prime membership tier. It is backed by 500 Global. Cuponomia does not currently publish a public developer API, SDK, or OpenAPI definition; this profile captures its public web presence and domain-security posture for the API Evangelist network.",
-     "screenshot": "https://artifacts.apis.io/cuponomia/screenshots/cuponomia-2026-10-11T184036.png",
-     "score": 13.8,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 48.2,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 4.8,
-      "developer_ergonomics": 7.1,
-      "access_clarity": 40.4
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 7.8,
-      "matched_via": "fallback"
-     },
-     "agent_score": 1.1,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": "signal",
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
      "rank": 49
     },
     {
@@ -2986,7 +3084,7 @@
       "developer_ergonomics": 11.9,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-11-28",
+     "scored_at": "2026-12-05",
      "schema_version": "0.30.0",
      "regulatory": {
       "applies": true,
@@ -3026,40 +3124,30 @@
       "unattended_agent_grants": "na"
      },
      "rank": 50
-    }
-   ]
-  },
-  {
-   "band": "minimal",
-   "label": "Minimal",
-   "range": "0 – 10.9",
-   "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 4,
-   "shown": 4,
-   "providers": [
+    },
     {
      "name": "Ebbo",
      "slug": "ebbo",
      "description": "Ebbo is an enterprise loyalty and promotional marketing technology company that helps brands build lasting customer relationships and grow revenue through engagement. Its platform powers paid, tiered, and engagement-based loyalty programs alongside promotional overlays such as sweepstakes, instant wins, contests, and user-generated-content campaigns, supported by real-time performance dashboards, purchase validation, and advanced privacy and security controls. Ebbo pairs this technology with full-service program design, creative, program management, data analytics, rewards sourcing, and customer service for brands including T-Mobile, Lowe's, and FULLBEAUTY Brands. Backed by Norwest Venture Partners.",
      "screenshot": "https://artifacts.apis.io/ebbo/screenshots/ebbo-2026-07-25T212725.png",
-     "score": 10.0,
-     "band": "minimal",
-     "band_label": "Minimal",
+     "score": 11.8,
+     "band": "emerging",
+     "band_label": "Emerging",
      "facets": {
       "discoverability": 55.4,
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 3.6,
-      "access_clarity": 25.5
+      "developer_ergonomics": 7.0,
+      "access_clarity": 29.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 5.9,
+      "score": 7.8,
       "matched_via": "fallback"
      },
      "agent_score": 2.5,
@@ -3090,11 +3178,23 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Sold to the advertiser (buy side)",
      "rank": 51
-    },
+    }
+   ]
+  },
+  {
+   "band": "minimal",
+   "label": "Minimal",
+   "range": "0 – 10.9",
+   "blurb": "Index entry only; little beyond a description and a link.",
+   "count": 3,
+   "shown": 3,
+   "providers": [
     {
      "name": "Mirado",
      "slug": "mirado",
@@ -3108,11 +3208,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -3148,7 +3248,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Sold to the advertiser (buy side)",
      "rank": 52
@@ -3169,8 +3271,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -3206,7 +3308,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Sold to the publisher (sell side)",
      "rank": 53
@@ -3227,8 +3331,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -3264,7 +3368,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Sold to both sides",
      "rank": 54

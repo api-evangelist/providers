@@ -12,15 +12,16 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-28'
+  score: 34.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
@@ -76,68 +78,6 @@ apis:
 - description: REST API for managing custom lists and list items used in expense forms, travel policies, and invoice configurations for dropdown and lookup fields.
   name: SAP Concur Lists API
   slug: lists-api
-- baseURL: https://us.api.concursolutions.com/expensereports/v4/
-  baseurl_source: declared
-  description: Manage expense reports
-  name: SAP Concur Expense Reports API
-  phrasing_intents:
-  - id: getExpenseReports
-    intent: List a user's expense reports
-    question: Which expense reports belong to a traveler or proxy user?
-  - id: createExpenseReport
-    intent: Create an expense report
-    question: How do I create a new expense report for a traveler?
-  - id: getExpenseReport
-    intent: Get an expense report by ID
-    question: What are the totals and approval status of a specific report?
-  - id: listExpenseReports
-    intent: List expense reports
-    question: Which expense reports are still pending approval?
-  - id: postExpenseReports
-    intent: Create an expense report header
-    question: How do I create a new expense report header before adding entries?
-  - id: getExpenseReportsById
-    intent: Retrieve a single expense report's header
-    question: What is the approval status and total on one specific Concur expense report?
-  - id: updateExpenseReport
-    intent: Update an expense report header
-    question: Can I edit an expense report that hasn't been submitted yet?
-  - id: deleteExpenseReport
-    intent: Delete an expense report
-    question: Can I delete an expense report that has never been submitted?
-  phrasing_ops: 8
-  slug: concur-expense-reports-api
-- baseURL: https://us.api.concursolutions.com/expensereports/v4/
-  baseurl_source: declared
-  description: Manage individual expense entries
-  name: SAP Concur Expenses API
-  phrasing_intents:
-  - id: getExpenses
-    intent: List all expenses on a report
-    question: What expenses are on a given expense report?
-  - id: createExpense
-    intent: Add an expense to a report
-    question: How do I add a meal or hotel charge to an expense report?
-  - id: getExpensereportsV4UsersByUserIDContextByContextTypeReportsByReportIdExpenses
-    intent: List a user's expenses on a report
-    question: As an approver, how do I see all expenses on a report I'm reviewing?
-  - id: getExpense
-    intent: Get one expense on a report
-    question: What vendor, amount and location are on a specific expense line?
-  - id: getExpenseItemizations
-    intent: List an expense's itemized breakdown
-    question: What individual charges make up a hotel or conference expense?
-  - id: updateSubmittedExpense
-    intent: Edit an expense on a submitted report
-    question: Can I mark an expense as rejected on a report that's already submitted?
-  - id: deleteExpense
-    intent: Remove an expense from a report
-    question: How do I delete a duplicate or wrong expense from a report?
-  - id: getExpenseFormFields
-    intent: Get form fields for an expense
-    question: What fields are required to record an expense of a given type?
-  phrasing_ops: 8
-  slug: concur-expenses-api
 - description: Manages user accounts and profiles, including creating, updating, and retrieving user information. Supports provisioning across Identity, Spend, and Travel services with bulk operations for managing m
   name: Concur User Provisioning API
   slug: concur-user-provisioning-api
@@ -231,25 +171,6 @@ apis:
 - description: Retrieve and manage payment batches for processed expense reports ready for reimbursement. Provides visibility into batch payment status, amounts, and payee information for integration with payroll an
   name: Payment Batch v1 API
   slug: payment-batch-v1-api
-- baseURL: https://us.api.concursolutions.com/expensereports/v4/
-  baseurl_source: declared
-  description: Operations for retrieving and updating expense allocations, which distribute expense amounts across cost centers or accounts.
-  name: SAP Concur Allocations API
-  phrasing_intents:
-  - id: getAllocations
-    intent: List allocations for an expense
-    question: How is an expense split across cost centers and accounts?
-  - id: getAllocation
-    intent: Get one expense allocation
-    question: What account codes and amounts are on a specific allocation?
-  - id: updateAllocation
-    intent: Partially update an expense allocation
-    question: Can I change just the custom fields on an allocation?
-  - id: listAllocations
-    intent: List allocations for an expense entry
-    question: Which cost centers or projects carry a given expense entry?
-  phrasing_ops: 4
-  slug: concur-allocations-api
 - baseURL: https://us.api.concursolutions.com/expensereports/v4/
   baseurl_source: declared
   description: Operations for creating, retrieving, updating, and deleting comments at the report header or individual expense level.
@@ -411,7 +332,88 @@ apis:
     question: Which cost centers, departments and projects are on a report that I'm approving?
   phrasing_ops: 5
   slug: concur-workflows-api
-artifact_total: 97
+- baseURL: https://us.api.concursolutions.com/api/v3.0
+  baseurl_source: declared
+  description: Operations for retrieving and updating expense allocations, which distribute expense amounts across cost centers or accounts.
+  name: SAP Concur Allocations API
+  phrasing_intents:
+  - id: listAllocations
+    intent: List allocations for an expense entry
+    question: Which cost centers or projects carry a given expense entry?
+  - id: getAllocations
+    intent: List allocations for an expense
+    question: How is an expense split across cost centers and accounts?
+  - id: getAllocation
+    intent: Get one expense allocation
+    question: What account codes and amounts are on a specific allocation?
+  - id: updateAllocation
+    intent: Partially update an expense allocation
+    question: Can I change just the custom fields on an allocation?
+  phrasing_ops: 4
+  slug: concur-allocations-api
+- baseURL: https://us.api.concursolutions.com
+  baseurl_source: declared
+  description: Create, read, update, and submit expense reports. Manage the full report lifecycle from draft through approval and reimbursement.
+  name: SAP Concur Expense Reports API
+  phrasing_intents:
+  - id: getExpenseReports
+    intent: List a user's expense reports
+    question: Which expense reports belong to a traveler or proxy user?
+  - id: createExpenseReport
+    intent: Create an expense report
+    question: How do I create a new expense report for a traveler?
+  - id: getExpenseReport
+    intent: Get an expense report by ID
+    question: What are the totals and approval status of a specific report?
+  - id: listExpenseReports
+    intent: List expense reports
+    question: Which expense reports are still pending approval?
+  - id: createExpenseReport
+    intent: Create an expense report header
+    question: How do I create a new expense report header before adding entries?
+  - id: getExpenseReport
+    intent: Retrieve a single expense report's header
+    question: What is the approval status and total on one specific Concur expense report?
+  - id: updateExpenseReport
+    intent: Update an expense report header
+    question: Can I edit an expense report that hasn't been submitted yet?
+  - id: deleteExpenseReport
+    intent: Delete an expense report
+    question: Can I delete an expense report that has never been submitted?
+  phrasing_ops: 8
+  slug: concur-expense-reports-api
+- baseURL: https://us.api.concursolutions.com
+  baseurl_source: declared
+  description: Operations for retrieving, updating, and deleting expense entries (line items) on a report, and retrieving itemizations.
+  name: SAP Concur Expenses API
+  phrasing_intents:
+  - id: getExpenses
+    intent: List all expenses on a report
+    question: What expenses are on a given expense report?
+  - id: createExpense
+    intent: Add an expense to a report
+    question: How do I add a meal or hotel charge to an expense report?
+  - id: getExpenses
+    intent: List a user's expenses on a report
+    question: As an approver, how do I see all expenses on a report I'm reviewing?
+  - id: getExpense
+    intent: Get one expense on a report
+    question: What vendor, amount and location are on a specific expense line?
+  - id: getExpenseItemizations
+    intent: List an expense's itemized breakdown
+    question: What individual charges make up a hotel or conference expense?
+  - id: updateSubmittedExpense
+    intent: Edit an expense on a submitted report
+    question: Can I mark an expense as rejected on a report that's already submitted?
+  - id: deleteExpense
+    intent: Remove an expense from a report
+    question: How do I delete a duplicate or wrong expense from a report?
+  - id: getExpenseFormFields
+    intent: Get form fields for an expense
+    question: What fields are required to record an expense of a given type?
+  phrasing_ops: 8
+  slug: concur-expenses-api
+artifact_total: 118
 collections:
 - collection_type: postman
   name: SAP Concur Expense Expense Reports API
@@ -426,6 +428,132 @@ collections:
   name: SAP Concur Expense Expense Reports Expenses API
   slug: open-concur-expenses-api
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://developer.concur.com/terms-of-use-2026.html
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.concur.com/about/pricing
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.concur.com/getting-started.html
+- group: design
+  href: https://artifacts.apis.io/concur/rules/concur-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/concur-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/concur/rules/concur-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/concur-rules.yml
+- group: design
+  href: https://artifacts.apis.io/concur/rules/concur-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/concur-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/concur/json-ld/concur-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/concur-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/concur/vocabulary/concur-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/concur-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/concur/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/concur/data-model/concur-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/concur-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/concur/security/concur-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/concur-vulnerability-disclosure.yml
+- group: operate
+  href: https://artifacts.apis.io/concur/lifecycle/concur-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/concur-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/concur/lifecycle/concur-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/concur-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/concur/errors/concur-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/concur-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/concur/conformance/concur-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/concur-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/concur/overlays/concur-allocations-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/concur-allocations-api-phrasing-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/concur/well-known/concur-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/concur-security.txt
+- group: auth
+  href: https://artifacts.apis.io/concur/well-known/concur-concur-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/concur-concur-security.txt
+- group: agent
+  href: https://artifacts.apis.io/concur/well-known/concur-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/concur-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/concur/hosts/concur-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/concur-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/concur/integrations/concur-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/concur-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/concur/vendors/concur-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/concur-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/concur/packages/concur-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/concur-packages.yml
+- group: build
+  href: https://artifacts.apis.io/concur/packages/concur-packages.yml
+  title: ''
+  type: Packages
+  url: packages/concur-packages.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://www.concur.com/Login
+- group: auth
+  href: https://artifacts.apis.io/concur/scopes/concur-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/concur-scopes.yml
 - group: other
   href: https://artifacts.apis.io/concur/capabilities/concur-capability-edges.yml
   title: ''
@@ -486,10 +614,6 @@ common:
   title: ''
   type: Documentation
   url: https://developer.concur.com/api-reference/
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://developer.concur.com/api-reference/getting-started.html
 - group: auth
   title: ''
   type: Authentication
@@ -498,42 +622,22 @@ common:
   title: ''
   type: Blog
   url: https://www.concur.com/blog
-- group: build
-  title: ''
-  type: GitHubOrganization
-  url: https://github.com/SAP/concur-platform
 - group: operate
   title: ''
   type: Support
   url: https://developer.concur.com/tools-support/support.html
 - group: commercial
   title: ''
-  type: TermsOfService
-  url: https://www.concur.com/en-us/terms-of-use
-- group: commercial
-  title: ''
   type: PrivacyPolicy
   url: https://www.concur.com/en-us/privacy-policy
-- group: start
-  title: ''
-  type: Sandbox
-  url: https://developer.concur.com/manage-apps/register.html
 - group: operate
   title: ''
   type: ChangeLog
   url: https://developer.concur.com/tools-support/release-notes/
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://www.concur.com/en-us/pricing
 - group: company
   title: ''
   type: Blog
   url: https://www.concur.com/newsroom
-- group: company
-  title: ''
-  type: Blog
-  url: https://developer.concur.com/blog/
 - group: build
   title: ''
   type: GitHubOrganization
@@ -543,6 +647,14 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/concur-privacy-policy.yml
+coverage:
+  checked: '2026-12-08'
+  detail: Provider documentation is HTML only and no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL files were found.
+  evidence:
+  - status: 200
+    url: https://developer.concur.com/api-reference/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2024-01-01'
 description: SAP Concur provides a comprehensive suite of REST APIs for travel, expense, and invoice management. The Concur API platform enables integration with expense reporting, travel booking, invoice processing, receipt capture, and user management services used by enterprises worldwide for spend management automation.
 examples:
@@ -592,15 +704,48 @@ integrations:
 - description: Approval and notification integration for expense workflows within Teams.
   name: Microsoft Teams
 json_schemas:
+- name: AllocationCollection
+  property_count: 2
+  slug: concur-allocation-collection
+- name: Allocation
+  property_count: 9
+  slug: concur-allocation
 - name: ExpenseReport
   property_count: 10
   slug: concur-expense-api-expense-report
 - name: Expense
   property_count: 8
   slug: concur-expense-api-expense
+- name: ExpenseCreate
+  property_count: 6
+  slug: concur-expense-create
+- name: ExpenseDetail
+  property_count: 25
+  slug: concur-expense-detail
+- name: ExpenseReport_2
+  property_count: 17
+  slug: concur-expense-report-2
+- name: ExpenseReportCollection_2
+  property_count: 2
+  slug: concur-expense-report-collection-2
+- name: ExpenseReportCreate_2
+  property_count: 5
+  slug: concur-expense-report-create-2
+- name: ExpenseReportCreate
+  property_count: 5
+  slug: concur-expense-report-create
+- name: ExpenseReport
+  property_count: 10
+  slug: concur-expense-report
+- name: ExpenseReportUpdate
+  property_count: 3
+  slug: concur-expense-report-update
 - name: Expense
   property_count: 8
   slug: concur-expense
+- name: ExpenseSummary
+  property_count: 9
+  slug: concur-expense-summary
 - name: ExpenseCollection
   property_count: 1
   slug: concur-expensecollection
@@ -616,6 +761,15 @@ json_schemas:
 - name: ExpenseReportCreate
   property_count: 5
   slug: concur-expensereportcreate
+- name: FormField
+  property_count: 8
+  slug: concur-form-field
+- name: UpdateAllocationRequest
+  property_count: 2
+  slug: concur-update-allocation-request
+- name: UpdateSubmittedExpense
+  property_count: 5
+  slug: concur-update-submitted-expense
 - name: SAP Concur Expense Report Schema
   property_count: 0
   slug: sap-concur-expense-report
@@ -643,18 +797,18 @@ modified: '2026-05-19'
 name: SAP Concur
 nav: Providers
 network: true
-overview: 'SAP Concur publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 50 APIs, including Expense Reports API, Expenses API, Allocations API, and 47 more. Tagged areas include Expense Management, Finance, Invoices, SAP, and Travel.
+overview: 'SAP Concur publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 50 APIs, including Comments API, Expense Entries API, Group Configurations API, and 47 more. Tagged areas include Expense Management, Finance, Invoices, SAP, and Travel.
 
 
-  The SAP Concur catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
+  The SAP Concur catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  SAP Concur''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, support, sandbox, and 20 more developer resources.'
+  SAP Concur''s developer surface includes pricing, getting-started guide, authentication, developer portal, documentation, engineering blog, support, and 40 more developer resources.'
 plans:
 - name: SAP Concur Plans Pricing
   plan_count: 1
   slug: concur-plans-pricing
-random_paper: 0
+random_paper: 6
 rate_limits:
 - limit_count: 2
   name: SAP Concur Rate Limits
@@ -672,6 +826,18 @@ rules:
     warn: 3
   slug: concur-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 116
+  extends:
+  - spectral:oas
+  name: SAP Concur API Rules
+  rule_count: 75
+  severity_counts:
+    error: 68
+    hint: 0
+    info: 1
+    warn: 6
+  slug: concur-rules
+- authorship: generated
   effective_rule_count: 59
   extends:
   - spectral:oas
@@ -683,16 +849,21 @@ rules:
     info: 2
     warn: 9
   slug: concur-spectral-rules
+scopes:
+- name: SAP Concur Scopes
+  scope_count: 3
+  slug: concur-scopes
+  summary_line: 3 scopes · authorizationCode
 score:
   band: developing
-  composite: 45.0
+  composite: 51.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.71
+      contribution: 3.18
       facet: regulatory
       mean: 15.1
-      score: 26.5
+      score: 36.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -700,41 +871,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.98
+    base: 49.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.99
+    uncapped: 51.47
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 61.9
+    artifact_dirs: 40
+    catalog_earned: 61.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 53.1
+    catalog_gap: 54.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.5
   facets:
-    access_clarity: 17.0
-    contract_governance: 13.6
-    contract_quality: 72.8
-    developer_ergonomics: 46.4
-    discoverability: 71.4
-    operational_transparency: 33.3
+    access_clarity: 27.7
+    contract_governance: 31.8
+    contract_quality: 61.4
+    developer_ergonomics: 54.1
+    discoverability: 82.1
+    operational_transparency: 40.5
   previous_composite: 45.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
-      derived: 1
-      marker_coverage: 8.3
+      derived: 3
+      marker_coverage: 25.0
       total: 12
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 36.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -747,11 +921,23 @@ security:
 - kind: domain-security
   name: SAP Concur Domain Security
   slug: concur-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: SAP Concur Vulnerability Disclosure
   slug: concur-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 5
+skills:
+- name: concur-create-and-retrieve-expense-report
+  slug: concur-create-and-retrieve-expense-report
+- name: concur-expense-entry-create-and-retrieve
+  slug: concur-expense-entry-create-and-retrieve
+- name: concur-expenses-create-and-manage
+  slug: concur-expenses-create-and-manage
+- name: concur-quick-expense-create
+  slug: concur-quick-expense-create
+- name: concur-receipt-image-upload
+  slug: concur-receipt-image-upload
 slug: concur
 tags:
 - Expense Management

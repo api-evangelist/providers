@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-28'
+  score: 34.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 1
@@ -53,39 +55,51 @@ api_count: 1
 apis:
 - baseURL: https://clickthislink.xyz
   baseurl_source: declared
-  description: The Badge API from ClickThisLink — 1 operation(s) for badge.
+  description: Returns an SVG score badge for a domain that site owners can embed to show their SEO, AEO and GEO visibility score.
   name: ClickThisLink Badge API
   slug: clickthislink-badge-api
 - baseURL: https://clickthislink.xyz
   baseurl_source: declared
-  description: The Badge.svg API from ClickThisLink — 1 operation(s) for badge.svg.
+  description: Returns an SVG badge showing the 0-100 AI visibility score for a checked URL.
   name: ClickThisLink Badge.svg API
   slug: clickthislink-badge-svg-api
 - baseURL: https://clickthislink.xyz
   baseurl_source: declared
-  description: The Check API from ClickThisLink — 1 operation(s) for check.
+  description: Scores any URL 0-100 for SEO, answer engine optimization and generative engine (AI) visibility and returns fix suggestions; free and keyless.
   name: ClickThisLink Check API
   slug: clickthislink-check-api
 - baseURL: https://clickthislink.xyz
   baseurl_source: declared
-  description: The Share.png API from ClickThisLink — 1 operation(s) for share.png.
+  description: Renders a PNG share image of a URL's AI visibility score for social posts.
   name: ClickThisLink Share.png API
   slug: clickthislink-share-png-api
 - baseURL: https://clickthislink.xyz
   baseurl_source: declared
-  description: The Share.svg API from ClickThisLink — 1 operation(s) for share.svg.
+  description: Renders an SVG share image of a URL's AI visibility score.
   name: ClickThisLink Share.svg API
   slug: clickthislink-share-svg-api
-- description: The main ClickThisLink API providing SEO/AEO/GEO checks and badge generation.
-  name: ClickThisLink Main API
-  slug: clickthislink-main-api
 - baseURL: https://clickthislink.xyz
   baseurl_source: declared
-  description: The opt Out API from ClickThisLink — 2 operation(s) for opt out.
+  description: Lets a site owner request and verify an opt-out token so their domain is excluded from checks.
   name: ClickThisLink opt Out API
   slug: clickthislink-opt-out-api
-artifact_total: 14
+artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/clickthislink/capabilities/clickthislink-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/clickthislink-capability-edges.yml
+- group: build
+  href: https://artifacts.apis.io/clickthislink/mcp/clickthislink-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/clickthislink-tool-crosswalk.yml
+- group: build
+  href: https://artifacts.apis.io/clickthislink/integrations/clickthislink-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/clickthislink-integration-edges.yml
 - group: design
   href: https://artifacts.apis.io/clickthislink/vocabulary/clickthislink-vocabulary.yml
   title: ''
@@ -172,14 +186,6 @@ common:
   title: ''
   type: GettingStarted
   url: https://clickthislink.xyz/about
-- group: operate
-  title: ''
-  type: Support
-  url: https://clickthislink.xyz/privacy
-- group: company
-  title: ''
-  type: Blog
-  url: https://clickthislink.xyz/
 created: '2026-10-24'
 description: ClickThisLink provides a free AI visibility audit tool that checks whether your website can be found and recommended by AI assistants such as ChatGPT, Claude, Perplexity, Grok, and Google. The service scans your site’s raw HTML without running JavaScript, evaluates SEO, AEO, and GEO factors, and offers actionable fixes. It operates with no cookies, no user accounts, and does not store or publish results, ensuring privacy while helping businesses improve AI-driven discoverability.
 image: https://clickthislink.xyz/og.png?v=2
@@ -188,22 +194,22 @@ mcp_servers:
 - description: Remote MCP server at clickthislink.xyz.
   name: ClickThisLink MCP Server
   slug: clickthislink-hosted-mcp-yml
-modified: '2026-10-24'
+modified: '2026-12-02'
 name: ClickThisLink
 nav: Providers
 network: true
-overview: 'ClickThisLink publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Badge API, Badge.svg API, Check API, and 4 more. Tagged areas include Company, SEO, Artificial Intelligence, and Visibility.
+overview: 'ClickThisLink publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Badge API, Badge.svg API, Check API, and 3 more. Tagged areas include Company, SEO, Artificial Intelligence, Visibility, and Generative Engine Optimization.
 
 
   The ClickThisLink catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ClickThisLink''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, and 15 more developer resources.'
+  ClickThisLink''s developer surface includes documentation, API reference, getting-started guide, and 18 more developer resources.'
 plans:
 - name: ClickThisLink Plans Pricing
   plan_count: 2
   slug: clickthislink-plans-pricing
-random_paper: 10
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -219,7 +225,7 @@ rules:
   slug: clickthislink-rules
 score:
   band: thin
-  composite: 31.5
+  composite: 32.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -234,32 +240,32 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.81
+    base: 34.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.51
+    uncapped: 32.16
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 45.8
+    artifact_dirs: 22
+    catalog_earned: 50.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 69.3
+    catalog_gap: 64.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 50.7
-    developer_ergonomics: 42.1
-    discoverability: 66.7
+    contract_quality: 56.3
+    developer_ergonomics: 34.2
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 31.5
+  previous_composite: 32.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 6
     mcp: first-party
     skills: unknown
@@ -269,8 +275,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -293,5 +299,7 @@ tags:
 - SEO
 - Artificial Intelligence
 - Visibility
+- Generative Engine Optimization
+- Answer Engine Optimization
 website: https://clickthislink.xyz
 ---

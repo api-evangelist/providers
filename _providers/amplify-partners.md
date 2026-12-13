@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-11-28'
+  generated: '2026-07-22'
   label: Unknown
   method: derived
   onboarding: unknown
@@ -17,11 +17,11 @@ description: 'Amplify Partners is an early-stage venture capital firm founded in
   Recursion.'
 image: https://www.amplifypartners.com/favicon.ico
 layout: provider
-modified: '2026-07-17'
+modified: '2026-12-06'
 name: Amplify Partners
 nav: Providers
 network: true
-random_paper: 14
+random_paper: 26
 slug: amplify-partners
 tags:
 - Venture Capital

@@ -13,13 +13,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.6
-  scored_at: '2026-11-28'
+  score: 38.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -66,21 +68,50 @@ apis:
   baseurl_source: declared
   description: The Content Types API from Contensis — 2 operation(s) for content types.
   name: Contensis Content Types API
+  phrasing_intents:
+  - id: getApiDeliveryProjectsByProjectIdContenttypes
+    intent: List content types in a project
+    question: Which content types are defined in my Contensis project?
+  - id: getApiDeliveryProjectsByProjectIdContenttypesByContentTypeId
+    intent: Get one content type
+    question: What fields does a specific content type have?
+  phrasing_ops: 2
   slug: contensis-content-types-api
 - baseURL: https://cms-{alias}.cloud.contensis.com
   baseurl_source: declared
   description: The Entries API from Contensis — 3 operation(s) for entries.
   name: Contensis Entries API
+  phrasing_intents:
+  - id: getApiDeliveryProjectsByProjectIdEntries
+    intent: List entries in a project
+    question: How do I list all entries in a Contensis project?
+  - id: getApiDeliveryProjectsByProjectIdEntriesByEntryId
+    intent: Get a single entry
+    question: How do I fetch one entry by its ID?
+  - id: getApiDeliveryProjectsByProjectIdEntriesSearch
+    intent: Search entries in a project
+    question: How do I search entries in a project by a keyword?
+  phrasing_ops: 3
   slug: contensis-entries-api
 - baseURL: https://cms-{alias}.cloud.contensis.com
   baseurl_source: declared
   description: The Projects API from Contensis — 1 operation(s) for projects.
   name: Contensis Projects API
+  phrasing_intents:
+  - id: getApiDeliveryProjectsByProjectId
+    intent: Get a delivery project
+    question: What does a delivery project contain?
+  phrasing_ops: 1
   slug: contensis-projects-api
 - baseURL: https://cms-{alias}.cloud.contensis.com
   baseurl_source: declared
   description: The Taxonomy API from Contensis — 1 operation(s) for taxonomy.
   name: Contensis Taxonomy API
+  phrasing_intents:
+  - id: getApiDeliveryProjectsByProjectIdTaxonomyNodes
+    intent: List taxonomy nodes
+    question: What categories and terms are in my project's taxonomy?
+  phrasing_ops: 1
   slug: contensis-taxonomy-api
 artifact_total: 23
 asyncapis:
@@ -337,6 +368,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/contensis-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/contensis/he-content-skills
 created: '2024-11-13'
 description: Contensis is an enterprise-level Content Management System (CMS) developed by Zengenti, designed to help organizations create, manage, and deliver digital content across multiple platforms and devices through HTTP, JavaScript, and .Net APIs.
 finops:
@@ -359,12 +394,12 @@ overview: 'Contensis publishes 1 API contract, indexed on the [APIs.io](https://
   The Contensis catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Contensis'' developer surface includes documentation, engineering blog, support, CLI, authentication, changelog, API reference, and 43 more developer resources.'
+  Contensis'' developer surface includes documentation, engineering blog, support, CLI, authentication, changelog, API reference, and 44 more developer resources.'
 plans:
 - name: Contensis Plans Pricing
   plan_count: 0
   slug: contensis-plans-pricing
-random_paper: 20
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Contensis Rate Limits
@@ -389,7 +424,7 @@ scopes:
   summary_line: 5 scopes · clientCredentials
 score:
   band: strong
-  composite: 63.4
+  composite: 63.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -398,22 +433,22 @@ score:
       mean: 18.4
       score: 45.1
       weight: 0.15
-    base: 59.43
+    base: 59.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.43
+    uncapped: 63.53
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
     contract_quality: 50.9
-    developer_ergonomics: 78.6
+    developer_ergonomics: 79.1
     discoverability: 83.9
     operational_transparency: 42.9
   previous_composite: 63.4
@@ -433,8 +468,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

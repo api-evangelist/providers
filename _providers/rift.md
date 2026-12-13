@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-28'
+  score: 29.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://router-gateway-v3-production.up.railway.app
@@ -187,7 +189,7 @@ overview: 'Rift publishes 1 API contract, indexed on the [APIs.io](https://apis.
 
 
   Rift''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, and 16 more developer resources.'
-random_paper: 21
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -202,8 +204,8 @@ rules:
     warn: 1
   slug: rift-rules
 score:
-  band: thin
-  composite: 31.6
+  band: emerging
+  composite: 23.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -218,22 +220,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.89
+    base: 26.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.63
+    uncapped: 23.93
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -7.7
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 54.2
-    developer_ergonomics: 54.2
+    developer_ergonomics: 15.7
     discoverability: 73.2
     operational_transparency: 0.0
   previous_composite: 31.6
@@ -252,9 +254,9 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 10.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 0.0

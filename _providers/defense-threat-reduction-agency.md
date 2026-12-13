@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 4
 apis:
 - description: Public-facing website of the Defense Threat Reduction Agency providing organizational information, leadership, news, and links to mission-area programs. The site does not expose a developer API.
@@ -127,7 +129,7 @@ plans:
 - name: Defense Threat Reduction Agency Plans Pricing
   plan_count: 3
   slug: defense-threat-reduction-agency-plans-pricing
-random_paper: 23
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Defense Threat Reduction Agency Rate Limits
@@ -143,9 +145,9 @@ score:
       mean: 13.3
       score: 3.9
       weight: 0.15
-    base: 12.23
+    base: 12.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.82
+    uncapped: 10.78
   coverage:
     artifact_dirs: 6
     catalog_earned: 41.0
@@ -158,7 +160,7 @@ score:
     access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 64.3
     operational_transparency: 7.1
   jurisdiction:
@@ -174,8 +176,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 3.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Developer API for managing content, sites, and AI features. Documentation is at the developer portal and describes endpoints for content CRUD, site publishing, and AI assistance.
@@ -54,6 +56,11 @@ apis:
   slug: sleekcms-com-api
 artifact_total: 7
 common:
+- group: other
+  href: https://artifacts.apis.io/sleekcms-com/capabilities/sleekcms-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/sleekcms-com-capability-edges.yml
 - group: start
   title: ''
   type: GettingStarted
@@ -163,12 +170,12 @@ overview: 'SleekCMS is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The SleekCMS catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SleekCMS''s developer surface includes getting-started guide, documentation, API reference, engineering blog, pricing, and 14 more developer resources.'
+  SleekCMS''s developer surface includes getting-started guide, documentation, API reference, engineering blog, pricing, and 15 more developer resources.'
 plans:
 - name: SleekCMS Plans Pricing
   plan_count: 2
   slug: sleekcms-com-plans-pricing
-random_paper: 23
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -184,7 +191,7 @@ rules:
   slug: sleekcms-com-rules
 score:
   band: thin
-  composite: 30.6
+  composite: 30.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -193,21 +200,22 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 30.27
+    base: 30.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.6
+    uncapped: 30.4
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 56.2
     catalog_earned_first_party: 8.0
     catalog_gap: 58.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.2
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
     contract_quality: 21.2
-    developer_ergonomics: 40.5
+    developer_ergonomics: 39.5
     discoverability: 57.1
     operational_transparency: 0.0
   needs_work:
@@ -216,6 +224,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 30.6
   provenance:
     conformance: derived
     contracts:
@@ -230,8 +239,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

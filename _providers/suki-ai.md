@@ -15,37 +15,40 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: derived
     event_surface_described: verified
     idempotency: false
-    markdown_negotiation: true
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.4
-  scored_at: '2026-11-28'
+  score: 39.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -75,11 +78,6 @@ apis:
   slug: suki-ai-authentication-api
 - baseURL: https://developer.suki.ai
   baseurl_source: declared
-  description: The Feedback API from Suki AI — 1 operation(s) for feedback.
-  name: Suki AI Feedback API
-  slug: suki-ai-feedback-api
-- baseURL: https://developer.suki.ai
-  baseurl_source: declared
   description: The Form Filling Content API from Suki AI — 1 operation(s) for form filling content.
   name: Suki AI Form Filling Content API
   slug: suki-ai-form-filling-content-api
@@ -105,25 +103,30 @@ apis:
   slug: suki-ai-user-preferences-api
 - baseURL: https://developer.suki.ai
   baseurl_source: declared
-  description: Generated Note And Transcript Retrieval
-  name: Suki AI Content API
-  slug: suki-ai-content-api
-- baseURL: https://developer.suki.ai
-  baseurl_source: declared
   description: Provider Personalization
   name: Suki AI Preferences API
   slug: suki-ai-preferences-api
 - baseURL: https://developer.suki.ai
   baseurl_source: declared
-  description: Ambient Session Lifecycle
-  name: Suki AI Sessions API
-  slug: suki-ai-sessions-api
-- baseURL: https://developer.suki.ai
-  baseurl_source: declared
   description: Suki Hosted Form Templates
   name: Suki AI Templates API
   slug: suki-ai-templates-api
-artifact_total: 65
+- baseURL: https://sdp.suki-stage.com/api/v1
+  baseurl_source: declared
+  description: Generated Note And Transcript Retrieval
+  name: Suki AI Content API
+  slug: suki-ai-content-api
+- baseURL: https://sdp.suki-stage.com/api/v1
+  baseurl_source: declared
+  description: Note And Section Feedback
+  name: Suki AI Feedback API
+  slug: suki-ai-feedback-api
+- baseURL: https://sdp.suki-stage.com/api/v1
+  baseurl_source: declared
+  description: Ambient Session Lifecycle
+  name: Suki AI Sessions API
+  slug: suki-ai-sessions-api
+artifact_total: 81
 asyncapis:
 - description: AsyncAPI description for the three WebSocket audio-streaming channels exposed by the Suki Speech Service (Suki for Partners). Each REST session-create call (Ambient, Dictation, Form Filling) returns a
   name: Suki Speech Service Streaming API
@@ -187,6 +190,75 @@ collections:
   name: Suki Platform API
   slug: open-suki-ai
 common:
+- group: design
+  href: https://artifacts.apis.io/suki-ai/rules/suki-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/suki-ai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/suki-ai/rules/suki-ai-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/suki-ai-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/suki-ai/rules/suki-ai-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/suki-ai-asyncapi-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/suki-ai/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: docs
+  href: https://artifacts.apis.io/suki-ai/asyncapi/suki-ai-asyncapi.yml
+  title: ''
+  type: AsyncAPI
+  url: asyncapi/suki-ai-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/suki-ai/data-model/suki-ai-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/suki-ai-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/suki-ai/errors/suki-ai-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/suki-ai-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/suki-ai/conformance/suki-ai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/suki-ai-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/suki-ai/mcp/suki-ai-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/suki-ai-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/suki-ai/well-known/suki-ai-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/suki-ai-help-security.txt
+- group: agent
+  href: https://artifacts.apis.io/suki-ai/well-known/suki-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/suki-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/suki-ai/hosts/suki-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/suki-ai-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/suki-ai/vendors/suki-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/suki-ai-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.suki.ai/
 - group: other
   href: https://artifacts.apis.io/suki-ai/capabilities/suki-ai-capability-edges.yml
   title: ''
@@ -237,10 +309,6 @@ common:
   url: https://www.suki.ai/press-releases/
 - group: company
   title: ''
-  type: News
-  url: https://www.suki.ai/news/
-- group: company
-  title: ''
   type: Careers
   url: https://www.suki.ai/careers/
 - group: operate
@@ -283,10 +351,6 @@ common:
   title: ''
   type: Clinicians
   url: https://www.suki.ai/clinicians/
-- group: other
-  title: ''
-  type: Platform
-  url: https://www.suki.ai/platform/
 - group: company
   title: ''
   type: Partners
@@ -323,10 +387,6 @@ common:
   title: ''
   type: TrustPortal
   url: https://trust.suki.ai
-- group: company
-  title: ''
-  type: Newsroom
-  url: https://www.suki.ai/news/
 - group: operate
   title: ''
   type: PressReleases
@@ -433,15 +493,51 @@ integrations:
 - description: Partner that has signed on to use Suki Platform to AI-enable its solution.
   name: Azalea Health
 json_schemas:
+- name: AmbientFeedback
+  property_count: 4
+  slug: suki-ai-ambient-feedback
+- name: AmbientSessionCreate
+  property_count: 7
+  slug: suki-ai-ambient-session-create
 - name: Suki Ambient Session
   property_count: 12
   slug: suki-ai-ambient-session
 - name: Suki Clinical Note
   property_count: 7
   slug: suki-ai-clinical-note
+- name: FormFillingContext
+  property_count: 2
+  slug: suki-ai-form-filling-context
+- name: FormFillingFeedback
+  property_count: 4
+  slug: suki-ai-form-filling-feedback
+- name: FormFillingSession
+  property_count: 5
+  slug: suki-ai-form-filling-session
+- name: FormStructuredData
+  property_count: 3
+  slug: suki-ai-form-structured-data
 - name: Suki Form Template
   property_count: 5
   slug: suki-ai-form-template
+- name: RecordingUrl
+  property_count: 3
+  slug: suki-ai-recording-url
+- name: SessionContext
+  property_count: 3
+  slug: suki-ai-session-context
+- name: SessionStatus
+  property_count: 4
+  slug: suki-ai-session-status
+- name: StructuredClinicalData
+  property_count: 3
+  slug: suki-ai-structured-clinical-data
+- name: Transcript
+  property_count: 2
+  slug: suki-ai-transcript
+- name: UserPreferences
+  property_count: 4
+  slug: suki-ai-user-preferences
 jsonld:
 - class_count: 26
   name: Suki Ai Context
@@ -459,15 +555,15 @@ network: true
 overview: 'Suki AI publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Ambient Content API, Ambient Sessions API, Authentication API, and 11 more. Tagged areas include Healthcare, Ambient AI, Clinical Documentation, Voice AI, and Speech Recognition.
 
 
-  The Suki AI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
+  The Suki AI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Suki AI''s developer surface includes authentication, documentation, engineering blog, product news, API reference, release notes, and 38 more developer resources.'
+  Suki AI''s developer surface includes authentication, documentation, engineering blog, API reference, release notes, and 50 more developer resources.'
 plans:
 - name: Suki AI Plans Pricing
   plan_count: 1
   slug: suki-ai-plans-pricing
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: Suki AI Rate Limits
@@ -496,16 +592,28 @@ rules:
     info: 2
     warn: 3
   slug: suki-ai-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 98
+  extends:
+  - spectral:oas
+  name: Suki AI API Rules
+  rule_count: 57
+  severity_counts:
+    error: 52
+    hint: 0
+    info: 1
+    warn: 4
+  slug: suki-ai-rules
 score:
-  band: developing
-  composite: 49.2
+  band: strong
+  composite: 55.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.01
+      contribution: 1.69
       facet: regulatory
       mean: 12.1
-      score: 18.8
+      score: 23.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -513,42 +621,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.88
+    base: 54.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.18
+    uncapped: 55.57
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 61.0
+    artifact_dirs: 40
+    catalog_earned: 70.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 54.0
+    catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.4
   facets:
-    access_clarity: 42.6
-    contract_governance: 27.3
-    contract_quality: 60.1
-    developer_ergonomics: 57.1
-    discoverability: 81.7
-    operational_transparency: 19.0
+    access_clarity: 48.9
+    contract_governance: 31.8
+    contract_quality: 66.3
+    developer_ergonomics: 57.6
+    discoverability: 91.7
+    operational_transparency: 28.6
   previous_composite: 49.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 16
+      total: 13
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 23.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -562,6 +672,14 @@ security:
   name: Suki AI Domain Security
   slug: suki-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 3
+skills:
+- name: suki-ai-ambient-session-workflow
+  slug: suki-ai-ambient-session-workflow
+- name: suki-ai-form-filling-workflow
+  slug: suki-ai-form-filling-workflow
+- name: suki-ai-submit-feedback
+  slug: suki-ai-submit-feedback
 slug: suki-ai
 tags:
 - Healthcare

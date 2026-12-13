@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-28'
+  score: 29.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 0
@@ -61,16 +63,94 @@ apis:
   baseurl_source: declared
   description: The Learning Management System API from Cloud Academy — 9 operation(s) for learning management system.
   name: Cloud Academy Learning Management System API
+  phrasing_intents:
+  - id: v1_content_catalog_list
+    intent: List the deprecated v1 content catalog
+    question: Is there still a v1 endpoint for the content catalog?
+  - id: v1_content_get_entity
+    intent: Get a v1 content item by UUID
+    question: How do I fetch one item from the v1 content catalog?
+  - id: v2_company_progress_list
+    intent: List company-wide content progress
+    question: How far along are all members of my company in learning?
+  - id: v2_content_catalog_list
+    intent: List the v2 content catalog
+    question: What courses, quizzes and labs are in the v2 content catalog?
+  - id: v2_content_get_entity
+    intent: Get a v2 content item by UUID
+    question: How do I fetch one item from the v2 content catalog?
+  - id: v2_user_progress_list
+    intent: Show my own progress (deprecated v2)
+    question: How far have I progressed in my learning?
+  - id: v2_user_progress_detail
+    intent: Show another user's progress (deprecated v2)
+    question: How far along is a specific team member in their learning?
+  - id: v3_user_progress_list
+    intent: Show logged-in user's learning progress
+    question: How far has the logged-in user gotten through their learning?
+  phrasing_ops: 9
   slug: cloud-academy-learning-management-system-api
 - baseURL: https://platform.qa.com/restapi
   baseurl_source: declared
   description: The Organizations API from Cloud Academy — 5 operation(s) for organizations.
   name: Cloud Academy Organizations API
+  phrasing_intents:
+  - id: v1_organizations_accounts_members
+    intent: Remove members from the company
+    question: How do I remove several people from my company at once?
+  - id: v1_organizations_accounts_teams_list
+    intent: List all teams in the company
+    question: Which teams exist in my company?
+  - id: v1_organizations_accounts_teams_create
+    intent: Create a new team
+    question: How do I create a new team inside the company?
+  - id: v1_organizations_accounts_teams_read
+    intent: Get a team's details
+    question: What are the details of a specific team?
+  - id: v1_organizations_accounts_teams_partial_update
+    intent: Update a team
+    question: How do I rename an existing team?
+  - id: v1_organizations_accounts_teams_delete
+    intent: Delete a team
+    question: How do I delete a team from the company?
+  - id: v1_organizations_accounts_teams_members_read
+    intent: List the members of a team
+    question: Who are the members of a particular team?
+  - id: v1_organizations_accounts_teams_members_create
+    intent: Add members to a team
+    question: How do I add several people to a team at once?
+  phrasing_ops: 10
   slug: cloud-academy-organizations-api
 - baseURL: https://platform.qa.com/restapi
   baseurl_source: declared
   description: The Reports API from Cloud Academy — 32 operation(s) for reports.
   name: Cloud Academy Reports API
+  phrasing_intents:
+  - id: v1_reports_certifications_create
+    intent: Trigger a certification report
+    question: How do I generate a report listing members' course certifications?
+  - id: v1_reports_content-access_create
+    intent: Trigger a content access report
+    question: How do I get a list of content members accessed in a period?
+  - id: v1_reports_content-inventory-export_create
+    intent: Trigger a content inventory report
+    question: How do I generate a report of every course, module and video in the catalog?
+  - id: v1_reports_content-progress_create
+    intent: Trigger a content progress report (DEPRECATED)
+    question: Can I still generate a content progress report with the deprecated endpoint?
+  - id: v1_reports_content-skills-export_create
+    intent: Trigger a content skills report (DEPRECATED)
+    question: Is the deprecated content-skills-export still available for my reports?
+  - id: v1_reports_course-uplift-export_create
+    intent: Trigger a course uplift report
+    question: How do I generate a course uplift report?
+  - id: v1_reports_cpe-score-export_create
+    intent: Trigger a CPE credit score report
+    question: How do I generate a report of CPE credits scored by members?
+  - id: v1_reports_custom-reports_list
+    intent: List available custom reports
+    question: Which custom reports can I generate?
+  phrasing_ops: 33
   slug: cloud-academy-reports-api
 artifact_total: 18
 collections:
@@ -256,7 +336,7 @@ plans:
 - name: Cloud Academy Price Estimates
   plan_count: 0
   slug: cloud-academy-price-estimates
-random_paper: 4
+random_paper: 16
 rate_limits:
 - limit_count: 3
   name: Cloud Academy Rate Limits
@@ -281,7 +361,7 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 54.1
+  composite: 52.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -296,9 +376,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.35
+    base: 51.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.14
+    uncapped: 52.18
   coverage:
     artifact_dirs: 33
     catalog_earned: 68.5
@@ -306,12 +386,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.9
   facets:
-    access_clarity: 61.7
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 50.4
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 54.8
   previous_composite: 54.1
@@ -331,8 +411,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

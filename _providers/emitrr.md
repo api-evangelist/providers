@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -260,7 +262,7 @@ overview: 'Emitrr publishes 1 API contract, indexed on the [APIs.io](https://api
 
 
   Emitrr''s developer surface includes engineering blog and 15 more developer resources.'
-random_paper: 9
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -291,9 +293,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 27.55
+    base: 27.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.13
+    uncapped: 27.11
   coverage:
     artifact_dirs: 20
     catalog_earned: 42.8
@@ -306,7 +308,7 @@ score:
     access_clarity: 29.8
     contract_governance: 22.0
     contract_quality: 42.5
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 66.1
     operational_transparency: 9.5
   previous_composite: 27.1
@@ -325,8 +327,8 @@ score:
     regime: Health
     regime_id: health
     score: 14.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

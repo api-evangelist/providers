@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: quarter
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.1
-  scored_at: '2026-11-28'
+  score: 34.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -56,46 +58,136 @@ apis:
   baseurl_source: declared
   description: Operations for accessing commit details and commit history within a repository, including diffs and changes.
   name: Azure Repos Commits API
+  phrasing_intents:
+  - id: commits_list
+    intent: List commits in a Git repo
+    question: Who committed what in my Azure Repos repo last month?
+  - id: commits_get
+    intent: Get a Git commit by SHA
+    question: What did a specific commit in my repo actually change?
+  phrasing_ops: 2
   slug: microsoft-azure-repo-commits-api
 - baseURL: https://dev.azure.com/{organization}/{project}/_apis/git
   baseurl_source: declared
   description: Operations for retrieving files, folders, and submodules from a repository. Files are blobs, folders are trees.
   name: Azure Repos Items API
+  phrasing_intents:
+  - id: items_list
+    intent: List files and folders in a Git repo
+    question: How do I list the files and folders in an Azure Repos Git repository?
+  phrasing_ops: 1
   slug: microsoft-azure-repo-items-api
 - baseURL: https://dev.azure.com/{organization}/{project}/_apis/git
   baseurl_source: declared
   description: Operations for managing reviewers on pull requests, including adding, removing, and updating reviewer votes.
   name: Azure Repos Pull Request Reviewers API
+  phrasing_intents:
+  - id: pullRequestReviewers_list
+    intent: List reviewers on a pull request
+    question: Who is reviewing a particular pull request?
+  - id: pullRequestReviewers_createOrUpdate
+    intent: Add or update a reviewer on a pull request
+    question: How do I add someone as a reviewer on a pull request?
+  - id: pullRequestReviewers_delete
+    intent: Remove a reviewer from a pull request
+    question: How do I take a reviewer off a pull request?
+  phrasing_ops: 3
   slug: microsoft-azure-repo-pull-request-reviewers-api
 - baseURL: https://dev.azure.com/{organization}/{project}/_apis/git
   baseurl_source: declared
   description: Operations for managing comment threads on pull requests, including creating threads and replying to comments.
   name: Azure Repos Pull Request Threads API
+  phrasing_intents:
+  - id: pullRequestThreads_list
+    intent: List comment threads on a pull request
+    question: What comments have been left on a pull request?
+  - id: pullRequestThreads_create
+    intent: Start a comment thread on a pull request
+    question: How do I start a new comment thread on a pull request?
+  phrasing_ops: 2
   slug: microsoft-azure-repo-pull-request-threads-api
 - baseURL: https://dev.azure.com/{organization}/{project}/_apis/git
   baseurl_source: declared
   description: Operations for creating, retrieving, updating, and completing pull requests. Includes managing reviewers, labels, and merge options.
   name: Azure Repos Pull Requests API
+  phrasing_intents:
+  - id: pullRequests_list
+    intent: List pull requests in a repository
+    question: Which pull requests are open in my Azure Repos repository?
+  - id: pullRequests_create
+    intent: Create a pull request
+    question: How do I open a pull request from a feature branch to main?
+  - id: pullRequests_get
+    intent: Get a pull request
+    question: What reviewers have looked at a specific pull request?
+  - id: pullRequests_update
+    intent: Update a pull request
+    question: How do I abandon a pull request I no longer need?
+  - id: pullRequestCommits_list
+    intent: List commits in a pull request
+    question: Which commits are included in a pull request?
+  phrasing_ops: 5
   slug: microsoft-azure-repo-pull-requests-api
 - baseURL: https://dev.azure.com/{organization}/{project}/_apis/git
   baseurl_source: declared
   description: Operations for listing and creating pushes, which represent one or more commits pushed to a repository branch.
   name: Azure Repos Pushes API
+  phrasing_intents:
+  - id: pushes_list
+    intent: List pushes to a repository
+    question: Who pushed to a branch and when?
+  - id: pushes_create
+    intent: Push commits and ref updates to a repository
+    question: How do I push new commits to a branch?
+  - id: pushes_get
+    intent: Get a push by ID
+    question: What commits were in a particular push?
+  phrasing_ops: 3
   slug: microsoft-azure-repo-pushes-api
 - baseURL: https://dev.azure.com/{organization}/{project}/_apis/git
   baseurl_source: declared
   description: Operations for managing branches and tags (refs) including listing, creating, updating, and deleting refs.
   name: Azure Repos Refs API
+  phrasing_intents:
+  - id: refs_list
+    intent: List branches and tags in a repo
+    question: Which branches and tags exist in my Azure Repos repository?
+  - id: refs_update
+    intent: Create, update or delete branches and tags
+    question: How do I create a new branch in an Azure Repos git repo?
+  phrasing_ops: 2
   slug: microsoft-azure-repo-refs-api
 - baseURL: https://dev.azure.com/{organization}/{project}/_apis/git
   baseurl_source: declared
   description: Operations for managing Git repositories including creating, listing, updating, and deleting repositories within a project.
   name: Azure Repos Repositories API
+  phrasing_intents:
+  - id: repositories_list
+    intent: List Git repositories in a project
+    question: Which Git repositories exist in my Azure DevOps project?
+  - id: repositories_create
+    intent: Create a Git repository
+    question: How do I create a new Git repository in a project?
+  - id: repositories_get
+    intent: Get a Git repository
+    question: What is the default branch and clone URL of a repository?
+  - id: repositories_update
+    intent: Rename a repository or change its default branch
+    question: Can I rename an existing repository?
+  - id: repositories_delete
+    intent: Delete a Git repository
+    question: Is deleting a repository reversible?
+  phrasing_ops: 5
   slug: microsoft-azure-repo-repositories-api
 - baseURL: https://dev.azure.com/{organization}/{project}/_apis/git
   baseurl_source: declared
   description: Operations for retrieving branch statistics such as commit counts ahead and behind relative to the default branch.
   name: Azure Repos Stats API
+  phrasing_intents:
+  - id: stats_list
+    intent: Get branch commit statistics
+    question: How many commits are ahead or behind each branch compared to the default branch?
+  phrasing_ops: 1
   slug: microsoft-azure-repo-stats-api
 artifact_total: 42
 collections:
@@ -422,7 +514,7 @@ plans:
 - name: Azure Repos Price Estimates
   plan_count: 0
   slug: microsoft-azure-repo-price-estimates
-random_paper: 7
+random_paper: 17
 rate_limits:
 - limit_count: 3
   name: Azure Repos Rate Limits
@@ -447,7 +539,7 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 70.5
+  composite: 70.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -462,22 +554,22 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 65.24
+    base: 65.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.52
+    uncapped: 70.6
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 75.8
     catalog_earned_first_party: 12.0
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
     contract_quality: 77.6
-    developer_ergonomics: 80.4
+    developer_ergonomics: 80.8
     discoverability: 70.0
     operational_transparency: 50.0
   previous_composite: 70.5
@@ -497,8 +589,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

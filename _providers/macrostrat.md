@@ -37,11 +37,10 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -232,7 +231,7 @@ modified: '2026-09-16'
 name: Macrostrat
 nav: Providers
 network: true
-overview: 'Macrostrat publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Age Model API, Cartography API, Columns API, and 11 more. Tagged areas include Geological Data, Geology, Rocks, Paleontology, and Earth Science.
+overview: 'Macrostrat publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Age Model API, Cartography API, Columns API, and 11 more. Tagged areas include Geological Data, Geology, Rocks, Paleontology, and Earth Science.
 
 
   The Macrostrat catalog on APIs.io includes 1 Spectral governance ruleset.'
@@ -240,7 +239,7 @@ plans:
 - name: Macrostrat Plans Pricing
   plan_count: 3
   slug: macrostrat-plans-pricing
-random_paper: 22
+random_paper: 24
 rate_limits:
 - limit_count: 5
   name: Macrostrat Rate Limits
@@ -260,7 +259,7 @@ rules:
   slug: macrostrat-rules
 score:
   band: emerging
-  composite: 22.5
+  composite: 21.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -269,9 +268,9 @@ score:
       mean: 15.1
       score: 0.0
       weight: 0.15
-    base: 24.79
+    base: 23.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.53
+    uncapped: 21.58
   coverage:
     artifact_dirs: 13
     catalog_earned: 47.5
@@ -283,11 +282,11 @@ score:
   facets:
     access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 47.3
+    contract_quality: 43.5
     developer_ergonomics: 9.5
     discoverability: 66.1
     operational_transparency: 11.9
-  previous_composite: 22.5
+  previous_composite: 21.6
   provenance:
     agentic_access: derived
     contracts:
@@ -301,8 +300,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

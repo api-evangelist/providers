@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 2
@@ -56,51 +58,227 @@ apis:
   baseurl_source: declared
   description: The Channels API from Amazon MediaPackage — 5 operation(s) for channels.
   name: Amazon MediaPackage Channels API
+  phrasing_intents:
+  - id: CreateChannel
+    intent: Create a VOD channel
+    question: How do I create a new MediaPackage VOD channel?
+  - id: ListChannels
+    intent: List MediaPackage VOD channels
+    question: Which MediaPackage VOD channels do I have?
+  - id: DeleteChannel
+    intent: Delete a VOD channel
+    question: How do I delete a MediaPackage VOD channel?
+  - id: DescribeChannel
+    intent: Get a VOD channel's details
+    question: What are the settings of a particular VOD channel?
+  - id: UpdateChannel
+    intent: Update a VOD channel
+    question: Can I change the description of an existing VOD channel?
+  - id: CreateChannel
+    intent: Create a MediaPackage channel
+    question: How do I create a channel to receive live content?
+  - id: ListChannels
+    intent: List channels in a channel group
+    question: Which channels belong to a specific channel group?
+  - id: GetChannel
+    intent: Get a channel in a channel group
+    question: What are the settings of a channel inside a channel group?
+  phrasing_ops: 14
   slug: amazon-mediapackage-channels-api
 - baseURL: http://mediapackage.{region}.amazonaws.com
   baseurl_source: declared
   description: The Harvest Jobs API from Amazon MediaPackage — 2 operation(s) for harvest jobs.
   name: Amazon MediaPackage Harvest Jobs API
+  phrasing_intents:
+  - id: CreateHarvestJob
+    intent: Create a harvest job
+    question: How do I export content from an origin endpoint to S3?
+  - id: ListHarvestJobs
+    intent: List live event harvest jobs
+    question: Which live event harvest jobs have finished?
+  - id: DescribeHarvestJob
+    intent: Get a harvest job's details
+    question: What is the status of a harvest job I created?
+  - id: CreateHarvestJob
+    intent: Harvest a channel group's content to S3
+    question: How do I export all manifests of a channel group to an S3 bucket?
+  - id: GetHarvestJob
+    intent: Get a harvest job by name
+    question: What are the details of a harvest job I named?
+  - id: CancelHarvestJob
+    intent: Cancel a harvest job
+    question: How do I stop a harvest job that is in progress?
+  - id: ListHarvestJobs
+    intent: List harvest jobs for a channel group
+    question: Which harvest jobs exist for a channel group?
+  phrasing_ops: 7
   slug: amazon-mediapackage-harvest-jobs-api
 - baseURL: http://mediapackage.{region}.amazonaws.com
   baseurl_source: declared
   description: The Origin Endpoints API from Amazon MediaPackage — 2 operation(s) for origin endpoints.
   name: Amazon MediaPackage Origin Endpoints API
+  phrasing_intents:
+  - id: CreateOriginEndpoint
+    intent: Create an origin endpoint
+    question: How do I create an origin endpoint for my channel?
+  - id: ListOriginEndpoints
+    intent: List origin endpoints
+    question: Which origin endpoints exist in my MediaPackage channel?
+  - id: DeleteOriginEndpoint
+    intent: Delete an origin endpoint
+    question: How do I stop an origin endpoint from serving content?
+  - id: DescribeOriginEndpoint
+    intent: Get an origin endpoint
+    question: What packaging settings does an origin endpoint use?
+  - id: UpdateOriginEndpoint
+    intent: Update an origin endpoint
+    question: Can I change the manifest name of an existing origin endpoint?
+  - id: CreateOriginEndpoint
+    intent: Create an endpoint on a channel
+    question: How do I create an origin endpoint attached to a channel?
+  - id: ListOriginEndpoints
+    intent: List a channel's origin endpoints
+    question: Which origin endpoints are configured for a channel?
+  - id: GetOriginEndpoint
+    intent: Get a channel endpoint's playback URL
+    question: What playback URL does a channel's origin endpoint use?
+  phrasing_ops: 10
   slug: amazon-mediapackage-origin-endpoints-api
 - baseURL: http://mediapackage.{region}.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon MediaPackage — 2 operation(s) for tags.
   name: Amazon MediaPackage Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a MediaPackage resource
+    question: Which tags are attached to a MediaPackage channel or endpoint?
+  - id: TagResource
+    intent: Tag a MediaPackage resource
+    question: How do I tag a MediaPackage channel or endpoint?
+  - id: UntagResource
+    intent: Remove tags from a MediaPackage resource
+    question: How do I remove a tag from a MediaPackage channel or endpoint?
+  phrasing_ops: 3
   slug: amazon-mediapackage-tags-api
 - baseURL: http://mediapackage.{region}.amazonaws.com
   baseurl_source: declared
   description: The Mediapackage Assets API from Amazon MediaPackage — 2 operation(s) for mediapackage assets.
   name: Amazon MediaPackage Mediapackage Assets API
+  phrasing_intents:
+  - id: CreateAsset
+    intent: Create a VOD asset from an S3 source
+    question: How do I add a video asset to MediaPackage from an S3 object?
+  - id: ListAssets
+    intent: List VOD assets in a packaging group
+    question: Which VOD assets are in my MediaPackage packaging group?
+  - id: DeleteAsset
+    intent: Delete a VOD asset
+    question: How do I remove a VOD asset I no longer need?
+  - id: DescribeAsset
+    intent: Get a VOD asset's details
+    question: What are the details of a VOD asset?
+  phrasing_ops: 4
   slug: amazon-mediapackage-assets-api
 - baseURL: http://mediapackage.{region}.amazonaws.com
   baseurl_source: declared
   description: The Mediapackage Channelgroup API from Amazon MediaPackage — 2 operation(s) for mediapackage channelgroup.
   name: Amazon MediaPackage Mediapackage Channelgroup API
+  phrasing_intents:
+  - id: CreateChannelGroup
+    intent: Create a channel group
+    question: How do I group channels and origin endpoints under one DNS?
+  - id: ListChannelGroups
+    intent: List channel groups
+    question: Which channel groups have I configured in MediaPackage?
+  - id: GetChannelGroup
+    intent: Get a channel group
+    question: What channels and origin endpoints are in a channel group?
+  - id: UpdateChannelGroup
+    intent: Update a channel group's description
+    question: Can I change the description of a channel group?
+  - id: DeleteChannelGroup
+    intent: Delete a channel group
+    question: How do I delete a channel group?
+  phrasing_ops: 5
   slug: amazon-mediapackage-channelgroup-api
 - baseURL: http://mediapackage.{region}.amazonaws.com
   baseurl_source: declared
   description: The Mediapackage Operations API from Amazon MediaPackage — 2 operation(s) for mediapackage operations.
   name: Amazon MediaPackage Mediapackage Operations API
+  phrasing_intents:
+  - id: ResetChannelState
+    intent: Reset a channel's ingest state
+    question: How do I clear encoder errors by resetting a MediaPackage channel?
+  - id: ResetOriginEndpointState
+    intent: Reset an origin endpoint's packaging state
+    question: How do I fix packaging issues on an origin endpoint?
+  phrasing_ops: 2
   slug: amazon-mediapackage-operations-api
 - baseURL: http://mediapackage.{region}.amazonaws.com
   baseurl_source: declared
   description: The Mediapackage Packaging Configurations API from Amazon MediaPackage — 2 operation(s) for mediapackage packaging configurations.
   name: Amazon MediaPackage Mediapackage Packaging Configurations API
+  phrasing_intents:
+  - id: CreatePackagingConfiguration
+    intent: Create a VOD packaging configuration
+    question: How do I package a VOD asset for delivery with MediaPackage?
+  - id: ListPackagingConfigurations
+    intent: List VOD packaging configurations
+    question: Which VOD packaging configurations exist in my MediaPackage account?
+  - id: DeletePackagingConfiguration
+    intent: Delete a VOD packaging configuration
+    question: How do I remove a VOD packaging configuration I no longer use?
+  - id: DescribePackagingConfiguration
+    intent: Get a VOD packaging configuration
+    question: What does a specific VOD packaging configuration contain?
+  phrasing_ops: 4
   slug: amazon-mediapackage-packaging-configurations-api
 - baseURL: http://mediapackage.{region}.amazonaws.com
   baseurl_source: declared
   description: The Mediapackage Packaging Groups API from Amazon MediaPackage — 2 operation(s) for mediapackage packaging groups.
   name: Amazon MediaPackage Mediapackage Packaging Groups API
+  phrasing_intents:
+  - id: CreatePackagingGroup
+    intent: Create a VOD packaging group
+    question: How do I create a packaging group for VOD content?
+  - id: ListPackagingGroups
+    intent: List VOD packaging groups
+    question: Which VOD packaging groups exist in my MediaPackage account?
+  - id: DeletePackagingGroup
+    intent: Delete a VOD packaging group
+    question: How do I delete a packaging group I no longer use?
+  - id: DescribePackagingGroup
+    intent: Describe a VOD packaging group
+    question: What are the settings of one packaging group?
+  - id: UpdatePackagingGroup
+    intent: Update a VOD packaging group
+    question: Can I change the authorization settings of an existing packaging group?
+  phrasing_ops: 5
   slug: amazon-mediapackage-packaging-groups-api
 - baseURL: http://mediapackage.{region}.amazonaws.com
   baseurl_source: declared
   description: The Mediapackage Policy API from Amazon MediaPackage — 2 operation(s) for mediapackage policy.
   name: Amazon MediaPackage Mediapackage Policy API
+  phrasing_intents:
+  - id: PutChannelPolicy
+    intent: Attach an IAM policy to a channel
+    question: How do I restrict who can access a MediaPackage channel?
+  - id: GetChannelPolicy
+    intent: Get a channel's IAM policy
+    question: What IAM policy is attached to a MediaPackage channel?
+  - id: DeleteChannelPolicy
+    intent: Remove a channel's IAM policy
+    question: How do I remove the policy from a MediaPackage channel?
+  - id: PutOriginEndpointPolicy
+    intent: Attach an IAM policy to an origin endpoint
+    question: How do I restrict who can access a MediaPackage origin endpoint?
+  - id: GetOriginEndpointPolicy
+    intent: Get an origin endpoint's IAM policy
+    question: What policy controls access to a MediaPackage origin endpoint?
+  - id: DeleteOriginEndpointPolicy
+    intent: Remove an origin endpoint's IAM policy
+    question: How do I remove the policy from a MediaPackage origin endpoint?
+  phrasing_ops: 6
   slug: amazon-mediapackage-policy-api
 artifact_total: 324
 collections:
@@ -1282,7 +1460,7 @@ plans:
 - name: Amazon MediaPackage Plans Pricing
   plan_count: 4
   slug: amazon-mediapackage-plans-pricing
-random_paper: 21
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: Amazon MediaPackage Rate Limits
@@ -1325,7 +1503,7 @@ rules:
   slug: amazon-mediapackage-spectral-rules
 score:
   band: exemplar
-  composite: 74.1
+  composite: 73.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1340,22 +1518,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 71.77
+    base: 71.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.09
+    uncapped: 73.94
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 82.0
     catalog_earned_first_party: 12.0
     catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 95.7
     contract_governance: 31.8
-    contract_quality: 84.0
-    developer_ergonomics: 65.5
+    contract_quality: 84.6
+    developer_ergonomics: 64.0
     discoverability: 82.1
     operational_transparency: 50.0
   previous_composite: 74.1
@@ -1365,8 +1543,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 90.9
-      total: 11
+      marker_coverage: 100.0
+      total: 10
     mcp: derived
   regulatory:
     applies: true
@@ -1374,8 +1552,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

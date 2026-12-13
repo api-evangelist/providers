@@ -37,11 +37,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -189,14 +188,14 @@ modified: '2026-11-17'
 name: MADDOG
 nav: Providers
 network: true
-overview: 'MADDOG publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Access API, Backtesting API, Market data API, and 2 more. Tagged areas include Artificial Intelligence, Trading, Finance, Analytics, and Price-Action.
+overview: 'MADDOG publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access API, Backtesting API, Market data API, and 2 more. Tagged areas include Artificial Intelligence, Trading, Finance, Analytics, and Price-Action.
 
 
   The MADDOG catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   MADDOG''s developer surface includes documentation, engineering blog, API reference, authentication, and 15 more developer resources.'
-random_paper: 11
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -212,7 +211,7 @@ rules:
   slug: maddog-finance-rules
 score:
   band: thin
-  composite: 32.0
+  composite: 30.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -221,37 +220,23 @@ score:
       mean: 20.6
       score: 9.5
       weight: 0.15
-    - against: peer mean
-      contribution: -0.71
-      facet: upsert
-      mean: 7.06
-      score: 0.0
-      weight: 0.1
-    base: 34.39
+    base: 31.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.02
+    uncapped: 29.95
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 18
     catalog_earned: 53.2
     catalog_earned_first_party: 0.0
     catalog_gap: 61.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 64.6
+    contract_quality: 57.5
     developer_ergonomics: 40.5
-    discoverability: 75.0
+    discoverability: 65.0
     operational_transparency: 0.0
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 32.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -267,12 +252,12 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 9.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 security:
 - kind: authentication
   name: MADDOG Authentication

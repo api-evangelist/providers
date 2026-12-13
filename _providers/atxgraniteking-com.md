@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,14 +46,14 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.8
-  scored_at: '2026-11-28'
+  score: 5.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Public pricing and countertop information API via MCP tools endpoint.
   name: ATX Granite King API
   slug: atx-granite-king-api
-artifact_total: 7
+artifact_total: 6
 common:
 - group: commercial
   href: https://artifacts.apis.io/atxgraniteking-com/plans/atxgraniteking-com-plans-pricing.yml
@@ -118,43 +120,38 @@ plans:
 - name: ATX Granite King Plans Pricing
   plan_count: 2
   slug: atxgraniteking-com-plans-pricing
-random_paper: 22
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: ATX Granite King Rate Limits
   slug: atxgraniteking-com-rate-limits
-scopes:
-- name: ATX Granite King Scopes
-  scope_count: 0
-  slug: atxgraniteking-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 12.9
+  composite: 11.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.79
+      contribution: -2.26
       facet: regulatory
       mean: 15.1
-      score: 9.8
+      score: 0.0
       weight: 0.15
-    base: 13.67
+    base: 13.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.88
+    uncapped: 11.37
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
     access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 66.7
     operational_transparency: 0.0
   needs_work:
@@ -172,14 +169,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 0.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/atxgraniteking-com/atxgraniteking-com-2026-12-08T193224.png
 security:
 - kind: authentication
   name: ATX Granite King Authentication

@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: quarter
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.4
-  scored_at: '2026-11-28'
+  score: 41.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -88,16 +90,58 @@ apis:
   baseurl_source: declared
   description: Operations on the account entity set. An account represents a business that is a customer or potential customer, typically the company billed in business transactions.
   name: Microsoft Power Apps Accounts API
+  phrasing_intents:
+  - id: getAccounts
+    intent: List accounts in Dataverse
+    question: How do I list all accounts in my Dataverse environment?
+  - id: createAccount
+    intent: Create an account record
+    question: How do I add a new company account to Dataverse?
+  - id: getAccount
+    intent: Retrieve one account
+    question: How do I look up a single account by its ID?
+  - id: updateAccount
+    intent: Update an existing account
+    question: How do I change an existing account's revenue or phone number?
+  - id: deleteAccount
+    intent: Delete an account
+    question: How do I delete an account record?
+  phrasing_ops: 5
   slug: microsoft-power-apps-accounts-api
 - baseURL: https://api.powerapps.com
   baseurl_source: declared
   description: Operations on the contact entity set. A contact represents a person with whom a business unit has a relationship, such as a customer, supplier, or colleague.
   name: Microsoft Power Apps Contacts API
+  phrasing_intents:
+  - id: getContacts
+    intent: List contacts in Dataverse
+    question: How do I pull all the contacts stored in my Dataverse environment?
+  - id: createContact
+    intent: Create a contact record
+    question: How do I add a new person to my Dataverse contacts?
+  - id: getContact
+    intent: Get one contact by ID
+    question: How do I look up a single contact when I know its GUID?
+  - id: updateContact
+    intent: Update a contact's details
+    question: How do I change an existing contact's email or phone number?
+  - id: deleteContact
+    intent: Delete a contact
+    question: How do I remove a contact from Dataverse?
+  phrasing_ops: 5
   slug: microsoft-power-apps-contacts-api
 - baseURL: https://api.powerapps.com
   baseurl_source: declared
   description: Operations on the entity definition entity set. Provides metadata about Dataverse tables (entities) including their logical names, collection names, and structural information. Read-only access via Re
   name: Microsoft Power Apps Entities API
+  phrasing_intents:
+  - id: getEntities
+    intent: List entity definitions in Dataverse
+    question: Which tables are available in my Dataverse environment?
+  - id: getEntity
+    intent: Get one entity definition
+    question: What are the details of a specific table definition?
+  phrasing_ops: 2
   slug: microsoft-power-apps-entities-api
 - description: APIs for building custom components using the Power Apps Component Framework (PCF).
   name: Power Apps Component Framework API
@@ -530,7 +574,7 @@ plans:
 - name: Microsoft Power Apps Price Estimates
   plan_count: 0
   slug: microsoft-power-apps-price-estimates
-random_paper: 11
+random_paper: 21
 rate_limits:
 - limit_count: 9
   name: Microsoft Power Apps Rate Limits
@@ -578,7 +622,7 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: strong
-  composite: 65.2
+  composite: 65.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -593,22 +637,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.02
+    base: 62.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.23
+    uncapped: 65.37
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 78.4
     catalog_earned_first_party: 24.0
     catalog_gap: 36.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 48.9
     contract_governance: 31.8
     contract_quality: 74.3
-    developer_ergonomics: 72.0
+    developer_ergonomics: 72.7
     discoverability: 61.7
     operational_transparency: 71.4
   previous_composite: 65.2
@@ -628,8 +672,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 39.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

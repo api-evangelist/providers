@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-28'
+  score: 36.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 82
   human_in_the_loop: 0
@@ -75,7 +77,67 @@ apis:
     question: What metadata and properties does a blob have?
   phrasing_ops: 4
   slug: microsoft-azure-blob-storage-azure-storage-blob-service-api
-artifact_total: 55
+- baseURL: https://{accountName}.dfs.core.windows.net
+  baseurl_source: declared
+  description: Operations specific to append blobs including append block
+  name: Azure Blob Storage Append Blobs API
+  slug: microsoft-azure-blob-storage-append-blobs-api
+- baseURL: https://{accountName}.dfs.core.windows.net
+  baseurl_source: declared
+  description: The appendblob API from Azure Blob Storage, for appendblob.
+  name: Azure Blob Storage Appendblob API
+  slug: microsoft-azure-blob-storage-appendblob-api
+- baseURL: https://{accountName}.dfs.core.windows.net
+  baseurl_source: declared
+  description: The Azure Blob Storage REST API API from Azure Blob Storage, for azure blob storage rest api.
+  name: Azure Blob Storage Azure Blob Storage REST API
+  slug: microsoft-azure-blob-storage-azure-blob-storage-rest-api-api
+- baseURL: https://{accountName}.dfs.core.windows.net
+  baseurl_source: declared
+  description: The Blob API from Azure Blob Storage, for blob.
+  name: Azure Blob Storage Blob API
+  slug: microsoft-azure-blob-storage-blob-api
+- baseURL: https://{accountName}.dfs.core.windows.net
+  baseurl_source: declared
+  description: Operations on blobs including get, put, delete, and metadata
+  name: Azure Blob Storage Blobs API
+  slug: microsoft-azure-blob-storage-blobs-api
+- baseURL: https://{accountName}.dfs.core.windows.net
+  baseurl_source: declared
+  description: Operations specific to block blobs including put block and put block list
+  name: Azure Blob Storage Block Blobs API
+  slug: microsoft-azure-blob-storage-block-blobs-api
+- baseURL: https://{accountName}.dfs.core.windows.net
+  baseurl_source: declared
+  description: The blockblob API from Azure Blob Storage, for blockblob.
+  name: Azure Blob Storage Blockblob API
+  slug: microsoft-azure-blob-storage-blockblob-api
+- baseURL: https://{accountName}.dfs.core.windows.net
+  baseurl_source: declared
+  description: The Container API from Azure Blob Storage, for container.
+  name: Azure Blob Storage Container API
+  slug: microsoft-azure-blob-storage-container-api
+- baseURL: https://{accountName}.dfs.core.windows.net
+  baseurl_source: declared
+  description: Operations on blob containers
+  name: Azure Blob Storage Containers API
+  slug: microsoft-azure-blob-storage-containers-api
+- baseURL: https://{accountName}.dfs.core.windows.net
+  baseurl_source: declared
+  description: Operations specific to page blobs including put page and get page ranges
+  name: Azure Blob Storage Page Blobs API
+  slug: microsoft-azure-blob-storage-page-blobs-api
+- baseURL: https://{accountName}.dfs.core.windows.net
+  baseurl_source: declared
+  description: The pageblob API from Azure Blob Storage, for pageblob.
+  name: Azure Blob Storage Pageblob API
+  slug: microsoft-azure-blob-storage-pageblob-api
+- baseURL: https://{accountName}.dfs.core.windows.net
+  baseurl_source: declared
+  description: The Service API from Azure Blob Storage, for service.
+  name: Azure Blob Storage Service API
+  slug: microsoft-azure-blob-storage-service-api
+artifact_total: 67
 asyncapis:
 - description: ''
   name: Microsoft Azure Blob Storage Events
@@ -483,7 +545,7 @@ modified: '2026-11-05'
 name: Azure Blob Storage
 nav: Providers
 network: true
-overview: 'Azure Blob Storage publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Azure Storage Blob Service API, and 1 more. Tagged areas include Microsoft Azure, Blobs, Cloud Storage, Microsoft, and Object Storage.
+overview: 'Azure Blob Storage publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Azure Storage Blob Service API, Append Blobs API, Appendblob API, and 11 more. Tagged areas include Microsoft Azure, Blobs, Cloud Storage, Microsoft, and Object Storage.
 
 
   The Azure Blob Storage catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
@@ -494,7 +556,7 @@ plans:
 - name: Azure Blob Storage Plans Pricing
   plan_count: 0
   slug: microsoft-azure-blob-storage-plans-pricing
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 3
   name: Azure Blob Storage Rate Limits
@@ -530,7 +592,7 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: strong
-  composite: 66.3
+  composite: 66.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -540,7 +602,7 @@ score:
       score: 34.3
       weight: 0.15
     - against: base
-      contribution: 3.98
+      contribution: 3.97
       facet: open_source
       score: 100.0
       weight: 0.1
@@ -550,9 +612,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.15
+    base: 60.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.31
+    uncapped: 66.43
   coverage:
     artifact_dirs: 45
     catalog_earned: 68.8
@@ -560,12 +622,12 @@ score:
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 61.9
-    developer_ergonomics: 81.5
+    contract_quality: 62.0
+    developer_ergonomics: 82.0
     discoverability: 76.7
     operational_transparency: 83.3
   open_source:
@@ -576,10 +638,10 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 89.7
+      callable: 92.3
       derived: 0
       marker_coverage: 0.0
-      total: 29
+      total: 13
     mcp: first-party
     skills: derived
   regulatory:
@@ -588,8 +650,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

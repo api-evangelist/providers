@@ -115,7 +115,7 @@ plans:
 - name: Atmosplay Plans Pricing
   plan_count: 0
   slug: atmosplay-plans-pricing
-random_paper: 24
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Atmosplay Rate Limits

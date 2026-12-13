@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-28'
+  score: 30.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 4
@@ -258,7 +260,7 @@ apis:
   description: The Webhooks API from OutcomeMeter (Ingenious AI), for webhooks.
   name: OutcomeMeter (Ingenious AI) Webhooks API
   slug: outcomemeter-getingeniousai-com-webhooks-api
-artifact_total: 49
+artifact_total: 51
 common:
 - group: agent
   href: https://artifacts.apis.io/outcomemeter-getingeniousai-com/agentic-access/outcomemeter-getingeniousai-com-agentic-access.yml
@@ -391,6 +393,12 @@ created: '2026-11-17'
 description: OutcomeMeter, powered by Ingenious AI, offers agencies a platform to measure cost per successful AI outcome. It connects to provider API keys, aggregates real spend data, and delivers per‑client cost reports. The service includes a free tier, paid plans with detailed pricing, and comprehensive documentation covering terms, privacy, and usage guides, all hosted on its own domain.
 image: https://outcomemeter.getingeniousai.com/static/hub-master.jpg
 json_schemas:
+- name: Body_forgot_password_post_forgot_password_post
+  property_count: 1
+  slug: outcomemeter-getingeniousai-com-body-forgot-password-post-forgot-password-post
+- name: Body_reset_password_post_reset_password_post
+  property_count: 3
+  slug: outcomemeter-getingeniousai-com-body-reset-password-post-reset-password-post
 - name: PostApiEventsRequest
   property_count: 7
   slug: outcomemeter-getingeniousai-com-post-api-events-request
@@ -415,23 +423,23 @@ plans:
 - name: OutcomeMeter (Ingenious AI) Plans Pricing
   plan_count: 3
   slug: outcomemeter-getingeniousai-com-plans-pricing
-random_paper: 15
+random_paper: 21
 rules:
 - authorship: generated
-  effective_rule_count: 97
+  effective_rule_count: 104
   extends:
   - spectral:oas
   name: OutcomeMeter (Ingenious AI) API Rules
-  rule_count: 56
+  rule_count: 63
   severity_counts:
-    error: 52
+    error: 49
     hint: 0
-    info: 2
-    warn: 2
+    info: 3
+    warn: 11
   slug: outcomemeter-getingeniousai-com-rules
 score:
   band: developing
-  composite: 45.5
+  composite: 45.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -446,9 +454,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.04
+    base: 44.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.47
+    uncapped: 45.24
   coverage:
     artifact_dirs: 22
     catalog_earned: 60.2
@@ -456,12 +464,12 @@ score:
     catalog_gap: 54.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.6
+  delta: -2.3
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 49.6
-    developer_ergonomics: 44.6
+    contract_quality: 57.9
+    developer_ergonomics: 33.1
     discoverability: 75.0
     operational_transparency: 9.5
   needs_work:
@@ -470,14 +478,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 35.9
+  previous_composite: 47.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 5
-      marker_coverage: 12.2
+      derived: 1
+      marker_coverage: 100.0
       total: 41
     mcp: derived
     skills: derived
@@ -487,9 +495,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: rising
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

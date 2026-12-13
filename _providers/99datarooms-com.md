@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-28'
+  score: 29.0
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 5
 common:
@@ -140,6 +142,10 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/99datarooms-com-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://99datarooms.com/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-10-31'
   detail: No public developer program or API documentation is provided on the site.
@@ -163,15 +169,15 @@ network: true
 overview: '99 Data Rooms is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Virtual Data Room, Secure Sharing, E-Signature, UK-hosted, and GDPR.
 
 
-  99 Data Rooms'' developer surface includes support, pricing, engineering blog, and 18 more developer resources.'
+  99 Data Rooms'' developer surface includes support, pricing, engineering blog, and 19 more developer resources.'
 plans:
 - name: 99 Data Rooms Plans Pricing
   plan_count: 4
   slug: 99datarooms-com-plans-pricing
-random_paper: 18
+random_paper: 20
 score:
   band: thin
-  composite: 29.2
+  composite: 30.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -180,22 +186,22 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 26.88
+    base: 28.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.18
+    uncapped: 30.36
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 68.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 22.6
     discoverability: 68.3
     operational_transparency: 23.8
   needs_work:
@@ -213,13 +219,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/99datarooms-com/99datarooms-com-2026-12-08T090731.png
 security:
 - kind: domain-security
   name: 99 Data Rooms Domain Security

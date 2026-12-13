@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-28'
+  score: 31.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 753
   human_in_the_loop: 29
@@ -56,22 +58,93 @@ apis:
   baseurl_source: declared
   description: The activations API from Spectro Cloud — 1 operation(s) for activations.
   name: Spectro Cloud Activations API
+  phrasing_intents:
+  - id: v1ActivationsSystemGet
+    intent: Check the system activation state
+    question: Is the system activated right now?
+  phrasing_ops: 1
   slug: spectro-cloud-activations-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The appProfiles API from Spectro Cloud — 11 operation(s) for appprofiles.
   name: Spectro Cloud App Profiles API
+  phrasing_intents:
+  - id: v1AppProfilesCreate
+    intent: Create an application profile
+    question: How do I create an application profile for my Palette project?
+  - id: v1AppProfilesMacrosList
+    intent: List application profile macros
+    question: What macros are available for application profiles?
+  - id: v1AppProfilesUidDelete
+    intent: Delete an application profile
+    question: How do I delete an application profile?
+  - id: v1AppProfilesUidGet
+    intent: Get an application profile
+    question: How do I view one application profile's spec?
+  - id: v1AppProfilesUidUpdate
+    intent: Replace an application profile's spec
+    question: How do I overwrite an application profile's spec?
+  - id: v1AppProfilesUidClone
+    intent: Clone an application profile
+    question: How do I copy an application profile to a new one?
+  - id: v1AppProfilesUidCloneValidate
+    intent: Validate a cloned application profile
+    question: Can I check a cloned app profile name before creating it?
+  - id: v1AppProfilesUidMetadataUpdate
+    intent: Update an application profile's metadata
+    question: How do I change the metadata of an application profile?
+  phrasing_ops: 20
   slug: spectro-cloud-appprofiles-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The audits API from Spectro Cloud — 4 operation(s) for audits.
   name: Spectro Cloud Audits API
+  phrasing_intents:
+  - id: v1AuditsList
+    intent: List audit logs
+    question: Who changed what in my Spectro Cloud tenant recently?
+  - id: v1AuditsUidGet
+    intent: Get an audit log
+    question: What exactly happened in a specific audit log entry?
+  - id: v1AuditsUidGetSysMsg
+    intent: Get a system audit message
+    question: Where can I read the system message attached to an audit log?
+  - id: v1AuditsUidMsgUpdate
+    intent: Add a user message to an audit log
+    question: Can I annotate an audit log with my own note?
+  phrasing_ops: 4
   slug: spectro-cloud-audits-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   conformant_ops: 4
   description: The auth API from Spectro Cloud — 17 operation(s) for auth.
   name: Spectro Cloud Auth API
+  phrasing_intents:
+  - id: v1Authenticate
+    intent: Log in with email and password
+    question: How do I log in to Palette with my email and password?
+  - id: V1AuthMfaDevicesList
+    intent: List my MFA devices
+    question: Which multi-factor authentication devices are registered on my account?
+  - id: v1AuthOrg
+    intent: Get the login methods for an organization
+    question: What login methods does my organization allow?
+  - id: V1OidcCallback
+    intent: Complete OIDC login with an authorization code
+    question: How do I finish logging in with an OIDC provider's authorization code?
+  - id: V1OidcLogout
+    intent: Log out of OIDC and return to the callback
+    question: How do I log out of an OIDC provider and get a callback?
+  - id: V1SamlCallback
+    intent: Complete SAML login with a SAML response
+    question: How do I finish logging in with a SAML response from my identity provider?
+  - id: V1SamlLogout
+    intent: Log out of SAML and return to the callback
+    question: How do I log out of a SAML provider and get a callback?
+  - id: V1AuthOrgs
+    intent: List the organizations I can log in to
+    question: Which organizations am I allowed to log in to?
+  phrasing_ops: 17
   slug: spectro-cloud-auth-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
@@ -87,121 +160,538 @@ apis:
   baseurl_source: declared
   description: The clusterprofiles API from Spectro Cloud — 26 operation(s) for clusterprofiles.
   name: Spectro Cloud Clusterprofiles API
+  phrasing_intents:
+  - id: v1ClusterProfilesCreate
+    intent: Create a cluster profile
+    question: How do I create a cluster profile for my Palette project?
+  - id: v1ClusterProfilesBulkDelete
+    intent: Delete several cluster profiles at once
+    question: Can I delete a list of cluster profiles in a single request?
+  - id: v1ClusterProfilesImport
+    intent: Import a cluster profile
+    question: How do I import a cluster profile from a spec?
+  - id: v1ClusterProfilesImportFile
+    intent: Import a cluster profile from a file
+    question: Can I import a cluster profile by uploading a YAML or JSON file?
+  - id: v1ClusterProfilesImportValidate
+    intent: Validate a cluster profile import
+    question: Can I check a cluster profile spec is valid before importing it?
+  - id: v1MacrosList
+    intent: List cluster profile macros
+    question: What macros are available for cluster profiles?
+  - id: v1ClusterProfilesValidateNameVersion
+    intent: Validate a cluster profile name and version
+    question: Is a cluster profile name and version already taken?
+  - id: v1ClusterProfilesValidatePacks
+    intent: Validate cluster profile packs
+    question: Can I validate the packs a cluster profile will use?
+  phrasing_ops: 37
   slug: spectro-cloud-clusterprofiles-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The clusterTemplates API from Spectro Cloud — 11 operation(s) for clustertemplates.
   name: Spectro Cloud Cluster Templates API
+  phrasing_intents:
+  - id: V1ClusterTemplatesCreate
+    intent: Create a cluster template
+    question: How do I create a reusable cluster template for launching clusters?
+  - id: V1ClusterTemplatesUidSpectroClustersUidVariablesPatch
+    intent: Update a cluster's template variables
+    question: How do I change the template variables on a cluster launched from a template?
+  - id: V1ClusterTemplatesTagsGet
+    intent: List cluster template tags
+    question: What tags are used on cluster templates?
+  - id: V1ClusterTemplatesValidateName
+    intent: Validate a cluster template name
+    question: Is a cluster template name already taken?
+  - id: V1ClusterTemplatesUidDelete
+    intent: Delete a cluster template
+    question: How do I delete a cluster template?
+  - id: V1ClusterTemplatesUidGet
+    intent: Get a cluster template
+    question: How do I view the spec of a cluster template?
+  - id: V1ClusterTemplatesUidMetadataUpdate
+    intent: Update a cluster template's metadata
+    question: How do I change the metadata of an existing cluster template?
+  - id: V1ClusterTemplatesUidPoliciesUpdate
+    intent: Update a cluster template's policies
+    question: How do I attach security policies to a cluster template?
+  phrasing_ops: 12
   slug: spectro-cloud-clustertemplates-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The dashboard API from Spectro Cloud — 61 operation(s) for dashboard.
   name: Spectro Cloud Dashboard API
+  phrasing_intents:
+  - id: v1DashboardAppDeployments
+    intent: List application deployments in a project
+    question: Which application deployments are running in my Spectro Cloud project?
+  - id: v1DashboardAppProfiles
+    intent: List application profiles
+    question: What application profiles are available for my projects?
+  - id: v1DashboardAppProfilesMetadata
+    intent: List application profile metadata
+    question: What application profile metadata is available across my projects?
+  - id: v1EdgeHostsMetadata
+    intent: List edge hosts in a project
+    question: Which edge hosts are registered in my project?
+  - id: v1DashboardCloudAccountsMetadata
+    intent: List cloud account metadata
+    question: Which cloud account metadata is available for my projects?
+  - id: v1ClusterTemplatesFilterSummary
+    intent: List cluster templates in a project
+    question: Which cluster templates are available for my projects?
+  - id: v1ClusterTemplatesMetadataGet
+    intent: List all cluster template metadata
+    question: What cluster template metadata is available across all projects?
+  - id: v1ClusterTemplatesUidSpectroclustersMetaGet
+    intent: Get spectroclusters metadata for a cluster template
+    question: Which spectroclusters were launched from a given cluster template?
+  phrasing_ops: 64
   slug: spectro-cloud-dashboard-api
 - baseURL: https://edge-host-ip:5080
   baseurl_source: contract
   description: The edge-mgmt API from Spectro Cloud — 64 operation(s) for edge-mgmt.
   name: Spectro Cloud Edge Mgmt API
+  phrasing_intents:
+  - id: v1ClusterConfig
+    intent: Get the edge cluster's configuration
+    question: What cluster configuration is currently deployed?
+  - id: v1CreateCluster
+    intent: Create an edge cluster
+    question: How do I create a new edge cluster?
+  - id: v1DeleteCluster
+    intent: Delete an edge cluster
+    question: How do I delete an edge cluster?
+  - id: v1PatchCluster
+    intent: 'Deprecated: Patch the cluster configuration'
+    question: Is the old deprecated patch endpoint still available for changing cluster settings?
+  - id: v1ClusterApplications
+    intent: List the cluster's packs
+    question: Which packs are installed on my edge cluster?
+  - id: v1CertificateDetails
+    intent: Get the cluster's certificates
+    question: What certificates are deployed on my edge cluster?
+  - id: v1ClusterGet
+    intent: Get edge cluster details
+    question: What are the details of my edge cluster?
+  - id: v1GetClusterEvents
+    intent: List cluster events
+    question: What events have happened on my edge cluster?
+  phrasing_ops: 84
   slug: spectro-cloud-edge-mgmt-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The edgehosts API from Spectro Cloud — 22 operation(s) for edgehosts.
   name: Spectro Cloud Edgehosts API
+  phrasing_intents:
+  - id: v1EdgeHostDevicesList
+    intent: List edge host devices (deprecated)
+    question: How do I list edge host devices with the deprecated v1 endpoint?
+  - id: v1EdgeHostDevicesCreate
+    intent: Create an edge host device
+    question: How do I register a new edge host device?
+  - id: v1EdgeHostsMetadataQuickFilterGet
+    intent: List edge host metadata by quick filter
+    question: Can I get edge host metadata matching a quick filter?
+  - id: v1EdgeHostDevicesRegister
+    intent: Register an edge host device
+    question: How do I register an edge host device with a spec?
+  - id: v1EdgeHostsTagsGet
+    intent: List edge host tags
+    question: What tags are used on edge hosts?
+  - id: v1EdgeTokensList
+    intent: List edge host tokens
+    question: Which edge host tokens exist?
+  - id: v1EdgeTokensCreate
+    intent: Create an edge host token
+    question: How do I create an edge host registration token?
+  - id: v1EdgeTokensUidDelete
+    intent: Delete an edge host token
+    question: How do I revoke an edge host registration token?
+  phrasing_ops: 30
   slug: spectro-cloud-edgehosts-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The events API from Spectro Cloud — 3 operation(s) for events.
   name: Spectro Cloud Events API
+  phrasing_intents:
+  - id: v1EventsComponentsList
+    intent: List component events
+    question: What component events have been recorded across my Palette projects?
+  - id: v1EventsComponentsCreate
+    intent: Record a component event
+    question: How do I log an event for a Palette component?
+  - id: v1EventsComponentsCreateBulk
+    intent: Record component events in bulk
+    question: Can I send several component events in one request?
+  - id: v1EventsComponentsObjTypeUidDelete
+    intent: Delete component events for an object
+    question: Can I clear all component events for an object?
+  - id: v1EventsComponentsObjTypeUidList
+    intent: List component events for an object
+    question: What component events are recorded for a given object?
+  phrasing_ops: 5
   slug: spectro-cloud-events-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The features API from Spectro Cloud — 2 operation(s) for features.
   name: Spectro Cloud Features API
+  phrasing_intents:
+  - id: v1FeaturesList
+    intent: List features
+    question: Which features are available in my Spectro Cloud project?
+  - id: v1FeaturesUpdate
+    intent: Update a feature
+    question: How do I change the spec of an existing feature?
+  phrasing_ops: 2
   slug: spectro-cloud-features-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The filters API from Spectro Cloud — 4 operation(s) for filters.
   name: Spectro Cloud Filters API
+  phrasing_intents:
+  - id: v1FiltersList
+    intent: List all tag filters
+    question: Which tag filters exist in my Spectro Cloud project?
+  - id: v1FiltersMetadata
+    intent: List metadata for tag filters
+    question: What metadata is available for tag filters?
+  - id: v1TagFiltersCreate
+    intent: Create a tag filter
+    question: How do I filter resources by tag in Spectro Cloud?
+  - id: v1TagFilterUidDelete
+    intent: Delete a tag filter
+    question: How do I delete a tag filter?
+  - id: v1TagFilterUidGet
+    intent: Get a tag filter
+    question: What does a specific tag filter contain?
+  - id: v1TagFilterUidUpdate
+    intent: Update a tag filter
+    question: How do I change an existing tag filter?
+  phrasing_ops: 6
   slug: spectro-cloud-filters-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The grpc API from Spectro Cloud — 1 operation(s) for grpc.
   name: Spectro Cloud Grpc API
+  phrasing_intents:
+  - id: V1GrpcConfiguration
+    intent: Get the gRPC configuration
+    question: What gRPC settings are configured for my project?
+  phrasing_ops: 1
   slug: spectro-cloud-grpc-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The health API from Spectro Cloud — 2 operation(s) for health.
   name: Spectro Cloud Health API
+  phrasing_intents:
+  - id: V1HealthPing
+    intent: Ping the service health endpoint
+    question: Is the service up and responding to a ping?
+  - id: V1HealthReady
+    intent: Check whether the service is ready
+    question: Is the service ready to accept requests?
+  phrasing_ops: 2
   slug: spectro-cloud-health-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The installers API from Spectro Cloud — 1 operation(s) for installers.
   name: Spectro Cloud Installers API
+  phrasing_intents:
+  - id: v1SpectrospectroInstallerCreate
+    intent: Create the spectro installer
+    question: How do I install the spectro agent on a cluster?
+  phrasing_ops: 1
   slug: spectro-cloud-installers-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The metrics API from Spectro Cloud — 2 operation(s) for metrics.
   name: Spectro Cloud Metrics API
+  phrasing_intents:
+  - id: v1MetricsList
+    intent: Get metrics for a resource kind
+    question: How do I get the CPU and memory metrics for all nodes of a kind?
+  - id: v1MetricsUidDelete
+    intent: Delete metrics for a resource
+    question: How do I clear the metrics stored for a node?
+  - id: v1MetricsUidList
+    intent: Get metric values for one resource by UID
+    question: What are the CPU and memory values of one specific cluster over the last few hours?
+  phrasing_ops: 3
   slug: spectro-cloud-metrics-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The notifications API from Spectro Cloud — 5 operation(s) for notifications.
   name: Spectro Cloud Notifications API
+  phrasing_intents:
+  - id: v1NotificationsList
+    intent: List notifications
+    question: What notifications have been sent across my Palette account?
+  - id: v1NotificationsEventCreate
+    intent: Send a notification event
+    question: How do I send a custom notification event to Palette?
+  - id: v1NotificationsObjTypeUidList
+    intent: List notifications for an object
+    question: What notifications are pending for a specific cluster or service?
+  - id: v1NotificationsUidAck
+    intent: Acknowledge a notification
+    question: How do I acknowledge a notification so it stops alerting?
+  - id: v1NotificationsUidDone
+    intent: Mark a notification action as done
+    question: How do I mark a notification action as done?
+  phrasing_ops: 5
   slug: spectro-cloud-notifications-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The overlords API from Spectro Cloud — 29 operation(s) for overlords.
   name: Spectro Cloud Overlords API
+  phrasing_intents:
+  - id: v1OverlordsList
+    intent: List private gateways
+    question: Which private gateways does my tenant own?
+  - id: v1OverlordsCloudStackManifest
+    intent: Get CloudStack private gateway manifests
+    question: What manifests do I need to install a CloudStack private gateway?
+  - id: v1OverlordsUidCloudStackAccountCreate
+    intent: Create a CloudStack private gateway account
+    question: How do I add CloudStack credentials to a private gateway?
+  - id: v1OverlordsUidCloudStackAccountUpdate
+    intent: Update a CloudStack private gateway account
+    question: How do I change the CloudStack credentials on a private gateway?
+  - id: v1OverlordsUidCloudStackAccountValidate
+    intent: Validate a CloudStack private gateway account
+    question: Can I check that CloudStack credentials work before saving them?
+  - id: v1OverlordsUidCloudStackCloudConfigCreate
+    intent: Create a CloudStack private gateway config
+    question: How do I set up a new CloudStack private gateway cluster?
+  - id: v1OverlordsUidCloudStackCloudConfigUpdate
+    intent: Update a CloudStack private gateway config
+    question: How do I resize the machine pool on a CloudStack private gateway?
+  - id: v1OverlordsUidCloudStackClusterProfile
+    intent: Get a CloudStack private gateway cluster profile
+    question: What cluster profile is a CloudStack private gateway using?
+  phrasing_ops: 47
   slug: spectro-cloud-overlords-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The packs API from Spectro Cloud — 6 operation(s) for packs.
   name: Spectro Cloud Packs API
+  phrasing_intents:
+  - id: v1PacksSummaryList
+    intent: List packs
+    question: Which packs are available in my Spectro Cloud project?
+  - id: v1PacksSearch
+    intent: Search packs with a filter
+    question: How do I find packs that match a specific filter?
+  - id: v1PacksNameRegistryUidList
+    intent: List packs from a registry
+    question: What packs are available in a given registry?
+  - id: v1PacksPackUidLogo
+    intent: Get a pack's logo
+    question: How do I get the logo image for a pack?
+  - id: v1PacksUid
+    intent: Get a pack
+    question: How do I look up one pack by its UID?
+  - id: v1PacksUidReadme
+    intent: Get a pack's readme
+    question: Where can I read the documentation for a pack?
+  phrasing_ops: 6
   slug: spectro-cloud-packs-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The pcg API from Spectro Cloud — 4 operation(s) for pcg.
   name: Spectro Cloud Pcg API
+  phrasing_intents:
+  - id: v1PcgSelfHosted
+    intent: Get the private gateway manifest link
+    question: Where do I get the private gateway manifest for my cluster?
+  - id: v1PcgUidRegister
+    intent: Register a private cluster gateway
+    question: How do I register a private cluster gateway with a pairing code?
+  - id: v1PcgUidAllyManifestGet
+    intent: Get the PCG ally manifest
+    question: What does the ally manifest of my private cluster gateway contain?
+  - id: v1PcgUidJetManifestGet
+    intent: Get the PCG jet manifest
+    question: Where do I find the jet manifest for my private cluster gateway?
+  phrasing_ops: 4
   slug: spectro-cloud-pcg-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The permissions API from Spectro Cloud — 1 operation(s) for permissions.
   name: Spectro Cloud Permissions API
+  phrasing_intents:
+  - id: v1PermissionsList
+    intent: List available permissions
+    question: What permissions can I grant to users?
+  phrasing_ops: 1
   slug: spectro-cloud-permissions-api
 - baseURL: https://edge-host-ip:5080
   baseurl_source: contract
   description: The ping API from Spectro Cloud — 1 operation(s) for ping.
   name: Spectro Cloud Ping API
+  phrasing_intents:
+  - id: V1Ping
+    intent: Ping the service to check it is up
+    question: Is the service up and responding?
+  phrasing_ops: 1
   slug: spectro-cloud-ping-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The plans API from Spectro Cloud — 9 operation(s) for plans.
   name: Spectro Cloud Plans API
+  phrasing_intents:
+  - id: v1PlansList
+    intent: List user plans
+    question: Which user plans exist in my Spectro Cloud account?
+  - id: v1PlansCreate
+    intent: Create a user plan
+    question: Can I create a new user plan for my account?
+  - id: v1PlansUidGet
+    intent: Get a user plan
+    question: What are the details of one user plan?
+  - id: v1PlansUidCreditsUidDelete
+    intent: Delete a plan's credit
+    question: How do I remove a credit entry from a plan?
+  - id: v1PlansUidCreditsUidUpdate
+    intent: Update a plan's credit
+    question: How do I change the credit data on an existing plan?
+  - id: v1PlansUidExpiryPatch
+    intent: Set a plan's expiry
+    question: How do I set an expiry date on a user plan?
+  - id: v1PlansUidFreeCreditAdd
+    intent: Add free credit to a plan
+    question: How do I give a user plan some free credit?
+  - id: v1PlansUidPlanLimitUpdate
+    intent: Set a plan's monthly limit
+    question: How do I cap how many times a user plan can be used each month?
+  phrasing_ops: 11
   slug: spectro-cloud-plans-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The projects API from Spectro Cloud — 12 operation(s) for projects.
   name: Spectro Cloud Projects API
+  phrasing_intents:
+  - id: v1ProjectsList
+    intent: List projects (deprecated)
+    question: How do I list projects through the deprecated v1 endpoint?
+  - id: v1ProjectsCreate
+    intent: Create a Spectro Cloud project
+    question: How do I create a project for a palette?
+  - id: v1ProjectsAlerts
+    intent: List supported alerts for a project
+    question: Which alert types does a project support?
+  - id: v1ProjectsUidDelete
+    intent: Delete a project
+    question: How do I delete a project?
+  - id: v1ProjectsUidGet
+    intent: Get a project
+    question: How do I look up one project by its UID?
+  - id: v1ProjectsUidUpdate
+    intent: Update a project's spec
+    question: How do I change a project's spec?
+  - id: v1ProjectsUidAlertDelete
+    intent: Delete an alert on a project
+    question: How do I remove a breached baseline alert from a project?
+  - id: v1ProjectsUidAlertCreate
+    intent: Create an alert on a project
+    question: How do I create a new alert on a project?
+  phrasing_ops: 23
   slug: spectro-cloud-projects-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The registries API from Spectro Cloud — 28 operation(s) for registries.
   name: Spectro Cloud Registries API
+  phrasing_intents:
+  - id: v1RegistriesHelmList
+    intent: List Helm chart registries
+    question: Which Helm chart repositories are configured in my Palette project?
+  - id: v1RegistriesHelmCreate
+    intent: Create a Helm chart registry
+    question: How do I add a Helm chart registry to Spectro Cloud?
+  - id: v1RegistriesHelmSummaryList
+    intent: Summarize Helm chart registries
+    question: Can I get a quick summary of all Helm chart repositories?
+  - id: V1RegistriesHelmValidate
+    intent: Validate a Helm chart registry
+    question: Can I check that a Helm chart repository endpoint and credentials are valid before saving it?
+  - id: v1RegistriesHelmUidDelete
+    intent: Delete a Helm chart registry
+    question: How do I remove a Helm chart repository from Palette?
+  - id: v1RegistriesHelmUidGet
+    intent: Get a Helm chart registry
+    question: What credentials and status does one Helm chart registry have?
+  - id: v1RegistriesHelmUidUpdate
+    intent: Update a Helm chart registry
+    question: Can I change the credentials of an existing Helm chart repository?
+  - id: v1RegistriesHelmUidSync
+    intent: Sync a Helm chart registry
+    question: How do I refresh the Helm charts in a Helm registry?
+  phrasing_ops: 38
   slug: spectro-cloud-registries-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The roles API from Spectro Cloud — 3 operation(s) for roles.
   name: Spectro Cloud Roles API
+  phrasing_intents:
+  - id: v1RolesList
+    intent: List roles
+    question: Which roles are defined in my Spectro Cloud project?
+  - id: v1RolesCreate
+    intent: Create a role with permissions
+    question: How do I create a new role with specific permissions?
+  - id: v1RolesUidDelete
+    intent: Delete a role
+    question: How do I delete a role I no longer need?
+  - id: v1RolesUidGet
+    intent: Get a role
+    question: What permissions does a particular role grant?
+  - id: v1RolesUidUpdate
+    intent: Update a role
+    question: How do I change the permissions of an existing role?
+  - id: v1RolesClone
+    intent: Clone a role
+    question: Can I duplicate an existing role with a new name?
+  phrasing_ops: 6
   slug: spectro-cloud-roles-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The services API from Spectro Cloud — 2 operation(s) for services.
   name: Spectro Cloud Services API
+  phrasing_intents:
+  - id: v1ServiceVersionGet
+    intent: Get the latest version of a service
+    question: What is the latest version of a Palette service?
+  - id: v1ServiceManifestGet
+    intent: Get a service manifest for a version
+    question: How do I download the manifest for a service at a specific version?
+  phrasing_ops: 2
   slug: spectro-cloud-services-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The spcPolicies API from Spectro Cloud — 5 operation(s) for spcpolicies.
   name: Spectro Cloud Spc Policies API
+  phrasing_intents:
+  - id: V1SpcPoliciesMaintenanceCreate
+    intent: Create a maintenance policy
+    question: How do I create a policy that runs maintenance on clusters?
+  - id: V1SpcPoliciesMaintenanceUidGet
+    intent: Get a maintenance policy
+    question: What does a maintenance policy I created look like?
+  - id: V1SpcPoliciesMaintenanceUidUpdate
+    intent: Update a maintenance policy
+    question: How do I change the schedule of an existing maintenance policy?
+  - id: V1SpcPoliciesTagsGet
+    intent: List SPC policy tags
+    question: What tags are used on SPC policies?
+  - id: V1SpcPoliciesValidateName
+    intent: Check an SPC policy name is valid
+    question: Is a policy name already taken or invalid?
+  - id: V1SpcPoliciesUidDelete
+    intent: Delete an SPC policy
+    question: How do I delete a policy I no longer need?
+  phrasing_ops: 6
   slug: spectro-cloud-spcpolicies-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
@@ -217,51 +707,266 @@ apis:
   baseurl_source: declared
   description: The teams API from Spectro Cloud — 7 operation(s) for teams.
   name: Spectro Cloud Teams API
+  phrasing_intents:
+  - id: v1TeamsList
+    intent: List teams in a project
+    question: Which teams exist in my Spectro Cloud project?
+  - id: v1TeamsCreate
+    intent: Create a team with users and roles
+    question: How do I create a new team and assign users and roles to it?
+  - id: v1TeamsSummary
+    intent: List team summaries (deprecated)
+    question: Is the old GET team summary endpoint still supported?
+  - id: v1TeamsSummaryGet
+    intent: Filter team summaries with a POST body
+    question: How do I filter team summaries using a POST body filter?
+  - id: v1TeamsUidDelete
+    intent: Delete a team
+    question: How do I delete a team I no longer need?
+  - id: v1TeamsUidGet
+    intent: Get a team
+    question: What are the details of one specific team?
+  - id: v1TeamsUidPatch
+    intent: Update a Spectro Cloud team
+    question: Can I rename or edit a team I already created?
+  - id: v1TeamsUidUpdate
+    intent: Replace a team's spec and roles
+    question: How do I fully replace a team's specification and roles?
+  phrasing_ops: 16
   slug: spectro-cloud-teams-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The tenants API from Spectro Cloud — 51 operation(s) for tenants.
   name: Spectro Cloud Tenants API
+  phrasing_intents:
+  - id: v1TenantsList
+    intent: List tenants
+    question: Which tenants exist in my Palette account?
+  - id: v1TenantsCreate
+    intent: Create a tenant
+    question: How do I create a new tenant?
+  - id: v1MarketplaceAwsSetup
+    intent: Set up an AWS Marketplace tenant
+    question: How do I register an AWS Marketplace user through the browser setup link?
+  - id: v1MarketplaceRegister
+    intent: Register a marketplace user
+    question: How do I finish the SaaS registration after buying on AWS Marketplace?
+  - id: v1TenantsSelfSignUp
+    intent: Self-sign up a tenant
+    question: Can I sign up a new tenant myself without an admin?
+  - id: v1TenantsSelfSignUpActivate
+    intent: Activate a self-signed tenant
+    question: How do I activate a tenant I signed up myself?
+  - id: v1TenantsValidate
+    intent: Validate a tenant
+    question: Is a tenant name or email already taken?
+  - id: v1TenantsDelete
+    intent: Delete a tenant
+    question: How do I delete a tenant I no longer need?
+  phrasing_ops: 80
   slug: spectro-cloud-tenants-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The tunnel API from Spectro Cloud — 1 operation(s) for tunnel.
   name: Spectro Cloud Tunnel API
+  phrasing_intents:
+  - id: V1TunnelConfiguration
+    intent: Get the tunnel configuration
+    question: What tunnel configuration is currently set up for my project?
+  phrasing_ops: 1
   slug: spectro-cloud-tunnel-api
 - baseURL: https://edge-host-ip:5080
   baseurl_source: contract
   description: The users API from Spectro Cloud — 44 operation(s) for users.
   name: Spectro Cloud Users API
+  phrasing_intents:
+  - id: V1CurrentUser
+    intent: Get my own user profile
+    question: Who am I logged in as in Spectro Cloud?
+  - id: v1PatchCurrentUser
+    intent: Update my own user settings
+    question: How do I change my own username or SSH keys?
+  - id: V1UserLogin
+    intent: Log in as a user
+    question: How do I authenticate as a user with a username and password?
+  - id: V1UserLogout
+    intent: Log out of the system
+    question: How do I sign out of Spectro Cloud?
+  - id: V1UserPasswordReset
+    intent: Reset my password
+    question: How do I change my password?
+  - id: V1UserTokenRenewal
+    intent: Refresh my authentication token
+    question: How do I get a new access token without logging in again?
+  - id: v1UsersList
+    intent: List users in my context
+    question: Who are the users in my Spectro Cloud context?
+  - id: v1UsersCreate
+    intent: Create a user
+    question: How do I create a new user account?
+  phrasing_ops: 70
   slug: spectro-cloud-users-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The workspaces API from Spectro Cloud — 14 operation(s) for workspaces.
   name: Spectro Cloud Workspaces API
+  phrasing_intents:
+  - id: v1WorkspacesCreate
+    intent: Create a workspace
+    question: How do I create a new workspace in Spectro Cloud?
+  - id: v1TeamsWorkspaceGetRoles
+    intent: List a team's workspace roles
+    question: Which workspaces and roles does a given team have?
+  - id: v1TeamsWorkspaceRolesPut
+    intent: Update a team's workspace roles
+    question: How do I change which workspaces a team can access?
+  - id: v1UsersWorkspaceGetRoles
+    intent: List a user's workspace roles
+    question: Which workspaces and roles does a given user have?
+  - id: v1UsersWorkspaceRolesPut
+    intent: Update a user's workspace roles
+    question: How do I change which workspaces a user can access?
+  - id: v1WorkspacesValidateName
+    intent: Check if a workspace name is valid
+    question: Is a given workspace name valid for my project?
+  - id: v1WorkspacesUidDelete
+    intent: Delete a workspace
+    question: How do I delete a workspace?
+  - id: v1WorkspacesUidGet
+    intent: Get a workspace
+    question: How do I look up a workspace by its UID?
+  phrasing_ops: 21
   slug: spectro-cloud-workspaces-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The API Keys API from Spectro Cloud — 3 operation(s) for api keys.
   name: Spectro Cloud API Keys API
+  phrasing_intents:
+  - id: v1ApiKeysList
+    intent: List API keys
+    question: Which API keys have been issued to my account?
+  - id: v1ApiKeysCreate
+    intent: Create an API key
+    question: How do I generate a new API key for my account?
+  - id: v1ApiKeysUidDelete
+    intent: Delete an API key
+    question: How do I revoke an API key I no longer use?
+  - id: v1ApiKeysUidGet
+    intent: Get an API key
+    question: What are the details of a specific API key?
+  - id: v1ApiKeysUidActiveState
+    intent: Activate or deactivate an API key
+    question: Can I temporarily disable an API key without deleting it?
+  - id: v1ApiKeysUidUpdate
+    intent: Update an API key
+    question: Can I rename or edit an existing API key?
+  - id: v1ApiKeysUidState
+    intent: Revoke or reactivate API key access
+    question: Can I revoke an API key's access and later restore it?
+  phrasing_ops: 7
   slug: spectro-cloud-api-keys-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The App Deployments API from Spectro Cloud — 9 operation(s) for app deployments.
   name: Spectro Cloud App Deployments API
+  phrasing_intents:
+  - id: v1AppDeploymentsVirtualClusterCreate
+    intent: Create an app deployment in a virtual cluster
+    question: How do I deploy an application into a virtual cluster?
+  - id: v1AppDeploymentsClusterGroupCreate
+    intent: Create an app deployment in a cluster group
+    question: Can I deploy an application into one virtual cluster of a cluster group?
+  - id: v1AppDeploymentsUidDelete
+    intent: Delete an application deployment
+    question: How do I remove a deployed application?
+  - id: v1AppDeploymentsUidGet
+    intent: Get an application deployment
+    question: What are the details of a deployed application?
+  - id: v1AppDeploymentsUidProfileGet
+    intent: Get an application deployment's profile
+    question: What does the profile of a deployed application contain?
+  - id: v1AppDeploymentsUidProfileUpdate
+    intent: Update an application deployment's profile
+    question: How do I change the profile of a deployed application?
+  - id: v1AppDeploymentsUidProfileApply
+    intent: Apply an application deployment's profile updates
+    question: How do I apply pending profile changes to a deployed application?
+  - id: v1AppDeploymentsProfileTiersUidGet
+    intent: Get one tier of an app deployment profile
+    question: What does one tier of an application deployment profile contain?
+  phrasing_ops: 13
   slug: spectro-cloud-app-deployments-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The Cloud Accounts API from Spectro Cloud — 32 operation(s) for cloud accounts.
   name: Spectro Cloud Cloud Accounts API
+  phrasing_intents:
+  - id: v1CloudAccountsCloudStackList
+    intent: List Apache CloudStack cloud accounts
+    question: Which Apache CloudStack cloud accounts are configured in Spectro Cloud?
+  - id: v1CloudAccountsCloudStackCreate
+    intent: Create an Apache CloudStack cloud account
+    question: How do I add an Apache CloudStack account to Spectro Cloud?
+  - id: v1CloudAccountsCloudStackDelete
+    intent: Delete an Apache CloudStack cloud account
+    question: How do I remove an Apache CloudStack account?
+  - id: v1CloudAccountsCloudStackGet
+    intent: Get an Apache CloudStack cloud account
+    question: What are the details of one Apache CloudStack account?
+  - id: v1CloudAccountsCloudStackUpdate
+    intent: Update an Apache CloudStack cloud account
+    question: Can I change the credentials of an existing Apache CloudStack account?
+  - id: v1CloudstackAccountsUidDiskofferings
+    intent: List disk offerings of a CloudStack account
+    question: What disk offerings are available in a CloudStack account?
+  - id: v1CloudstackAccountsUidDomains
+    intent: List CloudStack domains for a cloud account
+    question: Which CloudStack domains are available on a cloud account?
+  - id: v1CloudstackAccountsUidKeypairs
+    intent: List SSH key pairs of a CloudStack account
+    question: Which SSH key pairs are available in a CloudStack account?
+  phrasing_ops: 65
   slug: spectro-cloud-cloud-accounts-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The cluster groups API from Spectro Cloud — 10 operation(s) for cluster groups.
   name: Spectro Cloud cluster groups API
+  phrasing_intents:
+  - id: v1ClusterGroupsCreate
+    intent: Create a cluster group
+    question: How do I create a group of clusters to manage together?
+  - id: v1ClusterGroupsDeveloperCreditUsageGet
+    intent: Get developer credit usage by scope
+    question: How much developer credit has each cluster group used?
+  - id: v1ClusterGroupsHostClusterSummary
+    intent: Summarize host clusters across cluster groups
+    question: Which host clusters are managed by my cluster groups?
+  - id: v1ClusterGroupsHostClusterMetadata
+    intent: List host cluster metadata for cluster groups
+    question: Which cluster groups have a host cluster attached?
+  - id: v1ClusterGroupsValidateName
+    intent: Validate a cluster group name
+    question: Is a cluster group name already taken?
+  - id: v1ClusterGroupsUidDelete
+    intent: Delete a cluster group
+    question: How do I delete a cluster group I no longer use?
+  - id: v1ClusterGroupsUidGet
+    intent: Get a cluster group
+    question: What are the details of one cluster group?
+  - id: v1ClusterGroupsUidHostClusterUpdate
+    intent: Update host cluster references and config
+    question: How do I change which host clusters a cluster group references?
+  phrasing_ops: 12
   slug: spectro-cloud-cluster-groups-api
 - baseURL: https://api.spectrocloud.com
   baseurl_source: declared
   description: The Data Sinks API from Spectro Cloud — 1 operation(s) for data sinks.
   name: Spectro Cloud Data Sinks API
+  phrasing_intents:
+  - id: V1DataSinksCloudWatchSink
+    intent: Sync data to CloudWatch
+    question: How do I send my cluster data to CloudWatch?
+  phrasing_ops: 1
   slug: spectro-cloud-data-sinks-api
 artifact_total: 261
 collections:
@@ -587,6 +1292,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/spectro-cloud-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/spectrocloud/palette-agent-toolkit
 created: '2026-07-17'
 description: Spectro Cloud provides Palette, an enterprise platform for managing the full lifecycle of Kubernetes clusters and cloud-native and AI infrastructure across data centers, public clouds, bare metal, and the edge. Palette uses declarative cluster profiles (packs, Helm charts, manifests) for repeatable deployments, unified VM, container, and AI-workload management, and granular governance across distributed and air-gapped environments. Palette VerteX adds FIPS 140 and FedRAMP posture for regulated and public-sector organizations. The Palette API is a large REST surface (1,200+ operations) covering clusters, cluster profiles, cloud accounts, projects, tenants, registries, and edge hosts, with Go/TypeScript SDKs, a Terraform provider, a Crossplane provider, and the Palette CLI for automation.
 image: https://www.spectrocloud.com/favicon.ico
@@ -1108,8 +1817,8 @@ overview: 'Spectro Cloud publishes 3 API contracts, indexed on the [APIs.io](htt
   The Spectro Cloud catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Spectro Cloud''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, engineering blog, authentication, and 35 more developer resources.'
-random_paper: 22
+  Spectro Cloud''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, engineering blog, authentication, and 36 more developer resources.'
+random_paper: 4
 rate_limits:
 - limit_count: 1
   name: Spectro Cloud Rate Limits
@@ -1129,7 +1838,7 @@ rules:
   slug: spectro-cloud-rules
 score:
   band: exemplar
-  composite: 67.8
+  composite: 68.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1144,9 +1853,9 @@ score:
       mean: 7.06
       score: 88.9
       weight: 0.1
-    base: 58.39
+    base: 58.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.83
+    uncapped: 67.95
   coverage:
     artifact_dirs: 42
     catalog_earned: 63.5
@@ -1154,12 +1863,12 @@ score:
     catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
     contract_quality: 57.1
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 78.6
     operational_transparency: 45.2
   needs_work:
@@ -1189,8 +1898,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

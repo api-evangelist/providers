@@ -26,7 +26,7 @@ apis:
 - description: 'Free company car worksheets for UK drivers, directors and fleets: the benefit in kind and tax from list price and CO2 band, the advisory fuel rates, the allowance test and the electric rates, with a p'
   name: Carbikly API
   slug: carbikly-api
-artifact_total: 11
+artifact_total: 10
 common:
 - group: agent
   href: https://artifacts.apis.io/carbikly-com/agentic-access/carbikly-com-agentic-access.yml
@@ -193,7 +193,7 @@ plans:
 - name: carbikly-com Plans Pricing
   plan_count: 2
   slug: carbikly-com-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: carbikly-com Rate Limits
@@ -211,11 +211,6 @@ rules:
     info: 1
     warn: 1
   slug: carbikly-com-rules
-scopes:
-- name: carbikly-com Scopes
-  scope_count: 0
-  slug: carbikly-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 screenshot: https://apis.io/screenshots/carbikly-com/carbikly-com-2026-11-03T123247.png
 security:
 - kind: authentication

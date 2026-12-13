@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.5
-  scored_at: '2026-11-28'
+  score: 48.4
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Demostack webhooks push real-time demo engagement events to any CRM, data warehouse, BI tool, or custom HTTP endpoint. Events are fired when prospects view, interact with, or complete a demo, enabling
@@ -224,6 +226,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/demostack-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.demostack.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://demostack.com/.well-known/agent-skills/index.json
 created: '2026-06-13'
 description: Demostack is an enterprise-grade product simulation and demo automation platform that enables SaaS go-to-market teams to create, deliver, and analyze interactive product demos at scale. The platform provides a patented Cloner technology that converts live product workflows into fully independent demo environments, allowing sales engineers to personalize demo data and product experiences without touching production systems. Demostack exposes webhooks and native CRM integrations to push real-time demo engagement events into Salesforce, HubSpot, Slack, and custom endpoints, enabling revenue teams to measure how demos impact deals. The platform additionally ships a first-party remote MCP server so demo intelligence can be queried through AI assistants such as Claude, ChatGPT, and Gemini using natural language. Demostack publishes no public API reference or OpenAPI definition; its machine-readable surface is the OAuth-protected MCP endpoint and the in-product webhook configuration.
 finops:
@@ -255,12 +265,12 @@ overview: 'Demostack is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The Demostack catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 JSON-LD context.
 
 
-  Demostack''s developer surface includes documentation, support, engineering blog, pricing, changelog, authentication, and 29 more developer resources.'
+  Demostack''s developer surface includes documentation, support, engineering blog, pricing, changelog, authentication, and 31 more developer resources.'
 plans:
 - name: Demostack Plans Pricing
   plan_count: 0
   slug: demostack-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Demostack Rate Limits
@@ -272,7 +282,7 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: developing
-  composite: 52.5
+  composite: 53.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -281,9 +291,9 @@ score:
       mean: 15.1
       score: 41.8
       weight: 0.15
-    base: 48.48
+    base: 49.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.49
+    uncapped: 53.61
   coverage:
     artifact_dirs: 28
     catalog_earned: 48.0
@@ -291,12 +301,12 @@ score:
     catalog_gap: 67.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 53.2
-    developer_ergonomics: 28.6
+    developer_ergonomics: 34.2
     discoverability: 85.0
     operational_transparency: 42.9
   previous_composite: 52.5
@@ -315,8 +325,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

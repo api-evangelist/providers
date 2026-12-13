@@ -18,17 +18,18 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.2
-  scored_at: '2026-11-28'
+  score: 23.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 1
@@ -177,7 +179,11 @@ apis:
     question: How do I log a user out of Kakao and the app?
   phrasing_ops: 3
   slug: kakao-oauth-api
-artifact_total: 33
+artifact_total: 36
+asyncapis:
+- description: ''
+  name: Kakao Webhooks
+  slug: kakao-webhooks
 collections:
 - collection_type: open
   name: Kakao Login REST OAuth API
@@ -195,6 +201,50 @@ collections:
   name: Kakao Login REST API
   slug: open-kakao
 common:
+- group: design
+  href: https://artifacts.apis.io/kakao/asyncapi/kakao-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/kakao-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/kakao/rules/kakao-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kakao-rules.yml
+- group: design
+  href: https://artifacts.apis.io/kakao/vocabulary/kakao-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/kakao-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/kakao/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/kakao/conformance/kakao-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/kakao-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/kakao/overlays/kakao-oauth-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/kakao-oauth-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/kakao/hosts/kakao-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/kakao-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/kakao/integrations/kakao-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/kakao-integration-edges.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.kakao.com/docs/ko/rest-api/getting-started
 - group: commercial
   href: https://artifacts.apis.io/kakao/plans/kakao-plans-pricing.yml
   title: ''
@@ -233,7 +283,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.kakaocorp.com/
+  url: https://www.kakaocorp.com/page/
 - group: start
   title: ''
   type: DeveloperPortal
@@ -276,14 +326,6 @@ common:
   url: https://tech.kakao.com/
 - group: company
   title: ''
-  type: InvestorRelations
-  url: https://www.kakaocorp.com/page/ir/
-- group: company
-  title: ''
-  type: Newsroom
-  url: https://www.kakaocorp.com/page/detail
-- group: company
-  title: ''
   type: Careers
   url: https://careers.kakao.com/
 - group: company
@@ -294,6 +336,18 @@ common:
   title: ''
   type: Blog
   url: https://tech.kakao.com/feed/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kakao/prevue
+coverage:
+  checked: '2026-12-09'
+  detail: Developers site returns HTML with JavaScript rendering and no spec endpoints responded with valid OpenAPI.
+  evidence:
+  - status: 200
+    url: https://developers.kakao.com/docs
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-23'
 description: Kakao Corp. is the South Korean technology group behind KakaoTalk — the dominant mobile messenger in Korea — along with KakaoPay (payments), Kakao Bank (digital bank), KakaoMobility (taxi, navigation, parking), KakaoMap, Kakao Games, Kakao Entertainment (Melon, Kakao Webtoon, Daum), and KakaoCloud. Kakao runs its public developer platform at developers.kakao.com, exposing REST APIs for Kakao Login (OAuth 2.0), Kakao Sync, KakaoTalk Share / Message / Friend Picker / Channel, KakaoStory, KakaoNavi, KakaoMap, Local search, Daum Search, KakaoPay (PG / online easy-pay), and KoGPT generative AI. KakaoMobility and Kakao Enterprise / KakaoCloud each operate additional partner- facing developer surfaces.
 finops:
@@ -313,15 +367,15 @@ network: true
 overview: 'Kakao publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including OIDC API, Service Terms API, User API, and 18 more. Tagged areas include Messaging, Maps, Navigation, Payments, and Search.
 
 
-  The Kakao catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Kakao catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Kakao''s developer surface includes authentication, documentation, GitHub presence, engineering blog, and 19 more developer resources.'
+  Kakao''s developer surface includes getting-started guide, authentication, documentation, GitHub presence, engineering blog, and 26 more developer resources.'
 plans:
 - name: Kakao Plans Pricing
   plan_count: 1
   slug: kakao-plans-pricing
-random_paper: 25
+random_paper: 15
 rate_limits:
 - limit_count: 2
   name: Kakao Rate Limits
@@ -341,14 +395,14 @@ rules:
   slug: kakao-rules
 score:
   band: thin
-  composite: 27.8
+  composite: 33.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.18
+      contribution: -1.55
       facet: regulatory
       mean: 19.5
-      score: 5.0
+      score: 9.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -356,24 +410,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.68
+    base: 35.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.8
+    uncapped: 33.46
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 45.5
+    artifact_dirs: 28
+    catalog_earned: 46.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.5
+    catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.7
   facets:
     access_clarity: 4.3
-    contract_governance: 13.6
-    contract_quality: 54.0
-    developer_ergonomics: 33.3
-    discoverability: 67.9
-    operational_transparency: 9.5
+    contract_governance: 22.0
+    contract_quality: 57.0
+    developer_ergonomics: 45.9
+    discoverability: 66.1
+    operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -384,20 +438,23 @@ score:
   previous_composite: 27.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 5.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 9.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -411,6 +468,12 @@ security:
   name: Kakao Domain Security
   slug: kakao-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: kakao-oauth-flow
+  slug: kakao-oauth-flow
+- name: kakao-user-logout
+  slug: kakao-user-logout
 slug: kakao
 tags:
 - Messaging
@@ -424,5 +487,5 @@ tags:
 - Kakao Talk
 - LLM
 - Authentication
-website: https://www.kakaocorp.com/
+website: https://www.kakaocorp.com/page/
 ---

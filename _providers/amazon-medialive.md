@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-28'
+  score: 31.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 77
   human_in_the_loop: 5
@@ -61,41 +63,162 @@ apis:
   baseurl_source: declared
   description: The Medialive Alerts API from Amazon MediaLive — 3 operation(s) for medialive alerts.
   name: Amazon MediaLive Medialive Alerts API
+  phrasing_intents:
+  - id: ListAlerts
+    intent: List channel alerts
+    question: What alerts are set on my MediaLive channel?
+  - id: ListClusterAlerts
+    intent: List cluster alerts
+    question: What alerts are set on my MediaLive cluster?
+  - id: ListMultiplexAlerts
+    intent: List multiplex alerts
+    question: What alerts are set on my MediaLive multiplex?
+  phrasing_ops: 3
   slug: amazon-medialive-alerts-api
 - baseURL: http://medialive.{region}.amazonaws.com
   baseurl_source: declared
   description: The Medialive Channelplacementgroups API from Amazon MediaLive — 2 operation(s) for medialive channelplacementgroups.
   name: Amazon MediaLive Medialive Channelplacementgroups API
+  phrasing_intents:
+  - id: CreateChannelPlacementGroup
+    intent: Create a channel placement group
+    question: How do I group channels together so they can run on specific nodes?
+  - id: ListChannelPlacementGroups
+    intent: List channel placement groups in a cluster
+    question: Which channel placement groups exist in my MediaLive cluster?
+  - id: DeleteChannelPlacementGroup
+    intent: Delete a channel placement group
+    question: How do I remove a placement group I no longer need?
+  - id: DescribeChannelPlacementGroup
+    intent: Get a channel placement group
+    question: What nodes is a particular channel placement group attached to?
+  - id: UpdateChannelPlacementGroup
+    intent: Change a channel placement group
+    question: Can I move a placement group to different nodes?
+  phrasing_ops: 5
   slug: amazon-medialive-channelplacementgroups-api
 - baseURL: http://medialive.{region}.amazonaws.com
   baseurl_source: declared
   description: The Medialive Nodes API from Amazon MediaLive — 2 operation(s) for medialive nodes.
   name: Amazon MediaLive Medialive Nodes API
+  phrasing_intents:
+  - id: CreateNode
+    intent: Create a node in a cluster
+    question: How do I add a new encoding node to a MediaLive cluster?
+  - id: ListNodes
+    intent: List nodes in a cluster
+    question: Which nodes are running in my MediaLive cluster?
+  - id: DeleteNode
+    intent: Delete an idle node
+    question: How do I remove a node from a cluster?
+  - id: DescribeNode
+    intent: Get a node in a cluster
+    question: What role and status does a specific node have?
+  - id: UpdateNode
+    intent: Change a node's settings
+    question: Can I change a node's role after it's created?
+  phrasing_ops: 5
   slug: amazon-medialive-nodes-api
 - baseURL: http://medialive.{region}.amazonaws.com
   baseurl_source: declared
   description: The Medialive Operations API from Amazon MediaLive — 15 operation(s) for medialive operations.
   name: Amazon MediaLive Medialive Operations API
+  phrasing_intents:
+  - id: AcceptInputDeviceTransfer
+    intent: Accept an incoming input device transfer
+    question: How do I accept a device transfer that was sent to my account?
+  - id: CancelInputDeviceTransfer
+    intent: Cancel an input device transfer
+    question: Can I cancel a device transfer I requested before it completes?
+  - id: CreatePartnerInput
+    intent: Create a partner input
+    question: How do I create an input that a partner can send video to?
+  - id: DescribeInputDeviceThumbnail
+    intent: Get an input device's thumbnail
+    question: Can I fetch the latest thumbnail image of an input device?
+  - id: PurchaseOffering
+    intent: Purchase an offering and create a reservation
+    question: How do I buy a MediaLive offering and reserve capacity?
+  - id: RebootInputDevice
+    intent: Reboot an input device
+    question: How do I reboot an input device remotely?
+  - id: RejectInputDeviceTransfer
+    intent: Reject an incoming input device transfer
+    question: How do I turn down a device transfer sent to my account?
+  - id: StartInputDeviceMaintenanceWindow
+    intent: Start a maintenance window on an input device
+    question: How do I schedule a software update on an input device without stopping its channels?
+  phrasing_ops: 16
   slug: amazon-medialive-operations-api
 - baseURL: http://medialive.{region}.amazonaws.com
   baseurl_source: declared
   description: The Medialive Programs API from Amazon MediaLive — 2 operation(s) for medialive programs.
   name: Amazon MediaLive Medialive Programs API
+  phrasing_intents:
+  - id: CreateMultiplexProgram
+    intent: Create a program in a multiplex
+    question: How do I add a new program to a MediaLive multiplex?
+  - id: ListMultiplexPrograms
+    intent: List programs in a multiplex
+    question: Which channels are running in a MediaLive multiplex?
+  - id: DeleteMultiplexProgram
+    intent: Delete a program from a multiplex
+    question: How do I remove a program from a MediaLive multiplex?
+  - id: DescribeMultiplexProgram
+    intent: Get a multiplex program's settings
+    question: What settings does a program in my multiplex have?
+  - id: UpdateMultiplexProgram
+    intent: Update a multiplex program's settings
+    question: Can I change the settings of an existing program in a multiplex?
+  phrasing_ops: 5
   slug: amazon-medialive-programs-api
 - baseURL: http://medialive.{region}.amazonaws.com
   baseurl_source: declared
   description: The Medialive Schedule API from Amazon MediaLive — 1 operation(s) for medialive schedule.
   name: Amazon MediaLive Medialive Schedule API
+  phrasing_intents:
+  - id: BatchUpdateSchedule
+    intent: Update a channel's schedule
+    question: How do I add or remove actions on a MediaLive channel schedule?
+  - id: DeleteSchedule
+    intent: Clear a channel's schedule
+    question: How do I clear every action off a MediaLive channel schedule?
+  - id: DescribeSchedule
+    intent: Get a channel's schedule
+    question: What actions are scheduled on my MediaLive channel?
+  phrasing_ops: 3
   slug: amazon-medialive-schedule-api
 - baseURL: http://medialive.{region}.amazonaws.com
   baseurl_source: declared
   description: The Medialive Start API from Amazon MediaLive — 3 operation(s) for medialive start.
   name: Amazon MediaLive Medialive Start API
+  phrasing_intents:
+  - id: StartChannel
+    intent: Start a MediaLive channel
+    question: How do I start a MediaLive channel so it begins ingesting and outputting?
+  - id: StartInputDevice
+    intent: Start an input device attached to a flow
+    question: How do I start an input device that is attached to a MediaConnect flow?
+  - id: StartMultiplex
+    intent: Start a multiplex
+    question: How do I start a multiplex so it begins carrying channels?
+  phrasing_ops: 3
   slug: amazon-medialive-start-api
 - baseURL: http://medialive.{region}.amazonaws.com
   baseurl_source: declared
   description: The Medialive Stop API from Amazon MediaLive — 3 operation(s) for medialive stop.
   name: Amazon MediaLive Medialive Stop API
+  phrasing_intents:
+  - id: StopChannel
+    intent: Stop a running channel
+    question: How do I stop a channel that is currently running?
+  - id: StopInputDevice
+    intent: Stop an input device on a flow
+    question: How do I stop an input device that is attached to a MediaConnect flow?
+  - id: StopMultiplex
+    intent: Stop a running multiplex
+    question: How do I stop a multiplex that is currently running?
+  phrasing_ops: 3
   slug: amazon-medialive-stop-api
 artifact_total: 1948
 collections:
@@ -6147,7 +6270,7 @@ plans:
 - name: Amazon MediaLive Plans Pricing
   plan_count: 6
   slug: amazon-medialive-plans-pricing
-random_paper: 23
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Amazon MediaLive Rate Limits
@@ -6190,7 +6313,7 @@ rules:
   slug: amazon-medialive-spectral-rules
 score:
   band: exemplar
-  composite: 73.4
+  composite: 73.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -6205,22 +6328,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 71.08
+    base: 71.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.4
+    uncapped: 73.72
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 74.0
     catalog_earned_first_party: 12.0
     catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 84.5
-    developer_ergonomics: 72.6
+    contract_quality: 85.2
+    developer_ergonomics: 73.3
     discoverability: 73.2
     operational_transparency: 42.9
   previous_composite: 73.4
@@ -6230,8 +6353,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 90.0
-      total: 10
+      marker_coverage: 100.0
+      total: 9
     mcp: derived
   regulatory:
     applies: true
@@ -6239,8 +6362,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

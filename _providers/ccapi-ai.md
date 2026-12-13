@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-28'
+  score: 34.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 1
@@ -149,8 +151,13 @@ apis:
   description: 'Fast text-to-image generation with strong Chinese and English typography. Z-Image Turbo uses a strict four-field request contract, requires an explicit aspect ratio, and returns exactly one image per '
   name: ccapi-ai Z-Image Turbo API
   slug: ccapi-ai-z-image-turbo-api
-artifact_total: 29
+artifact_total: 28
 common:
+- group: other
+  href: https://artifacts.apis.io/ccapi-ai/capabilities/ccapi-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ccapi-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/ccapi-ai/agentic-access/ccapi-ai-agentic-access.yml
   title: ''
@@ -267,12 +274,12 @@ overview: 'ccapi-ai publishes 1 API contract, indexed on the [APIs.io](https://a
   The ccapi-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ccapi-ai''s developer surface includes authentication, sandbox, engineering blog, documentation, pricing, signup flow, and 14 more developer resources.'
+  ccapi-ai''s developer surface includes authentication, sandbox, engineering blog, documentation, pricing, signup flow, and 15 more developer resources.'
 plans:
 - name: ccapi-ai Plans Pricing
   plan_count: 0
   slug: ccapi-ai-plans-pricing
-random_paper: 5
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: ccapi-ai Rate Limits
@@ -290,21 +297,16 @@ rules:
     info: 1
     warn: 5
   slug: ccapi-ai-rules
-scopes:
-- name: ccapi-ai Scopes
-  scope_count: 0
-  slug: ccapi-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 38.7
+  composite: 37.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.14
+      contribution: -0.22
       facet: regulatory
       mean: 15.1
-      score: 22.7
+      score: 13.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -312,22 +314,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 38.25
+    base: 38.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.68
+    uncapped: 37.15
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 53.8
     catalog_earned_first_party: 0.0
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
     access_clarity: 31.9
     contract_governance: 22.0
     contract_quality: 62.1
-    developer_ergonomics: 31.0
+    developer_ergonomics: 30.2
     discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
@@ -351,9 +353,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 13.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

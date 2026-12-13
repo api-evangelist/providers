@@ -39,11 +39,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 44.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 2
 apis:
 - description: Maplith provides a company brain platform with an API documented at the developer docs.
@@ -237,7 +236,7 @@ rules:
   slug: maplith-com-rules
 score:
   band: thin
-  composite: 36.6
+  composite: 36.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -246,9 +245,9 @@ score:
       mean: 15.1
       score: 22.7
       weight: 0.15
-    base: 35.5
+    base: 34.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.64
+    uncapped: 36.04
   coverage:
     artifact_dirs: 24
     catalog_earned: 59.8
@@ -260,7 +259,7 @@ score:
   facets:
     access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 22.6
+    contract_quality: 20.2
     developer_ergonomics: 33.3
     discoverability: 78.3
     operational_transparency: 9.5
@@ -270,7 +269,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 36.6
+  previous_composite: 36.0
   provenance:
     conformance: derived
     contracts:
@@ -285,8 +284,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

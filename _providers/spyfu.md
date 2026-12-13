@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-28'
+  score: 34.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -57,46 +59,181 @@ apis:
   baseurl_source: declared
   description: The Account API API from SpyFu — 3 operation(s) for account api.
   name: SpyFu Account API
+  phrasing_intents:
+  - id: AccountApi_GetApiUsageForMonth_GET
+    intent: Get monthly API usage
+    question: How many API calls did my account make last month?
+  - id: AccountApi_GetApiUsageForMonthByDay_GET
+    intent: Get daily API usage for a month
+    question: Which days in a month did I use the most API calls?
+  - id: AccountApi_GetApiUsageForMonthByMethod_GET
+    intent: Get monthly API usage by method
+    question: Which API methods did I use most in a given month?
+  phrasing_ops: 3
   slug: spyfu-account-api-api
 - baseURL: https://api.spyfu.com
   baseurl_source: declared
   description: The Ad History Research API API from SpyFu — 3 operation(s) for ad history research api.
   name: SpyFu Ad History Research API
+  phrasing_intents:
+  - id: AdHistoryApi_GetDomainAdHistory_GET
+    intent: Get historical ads for a domain
+    question: What ads has a particular website been running over the years?
+  - id: AdHistoryApi_GetTermAdHistory_GET
+    intent: Get historical ads for a keyword
+    question: Which advertisers have run ads for a given keyword?
+  - id: AdHistoryApi_GetTermAdHistoryWithStats_GET
+    intent: Get keyword ad history with performance stats
+    question: Can I see keyword ad history along with domain performance stats?
+  phrasing_ops: 3
   slug: spyfu-ad-history-research-api-api
 - baseURL: https://api.spyfu.com
   baseurl_source: declared
   description: The Competitors API API from SpyFu — 3 operation(s) for competitors api.
   name: SpyFu Competitors API
+  phrasing_intents:
+  - id: CompetitorsApi_GetTopPpcCompetitors_GET
+    intent: Find paid search competitors
+    question: Which competitors are bidding on the same paid keywords as my site?
+  - id: CompetitorsApi_GetTopSeoCompetitors_GET
+    intent: Find organic search competitors
+    question: Who ranks for the same organic keywords as my website?
+  - id: CompetitorsApi_GetCombinedTopCompetitors_GET
+    intent: Find combined PPC and SEO competitors
+    question: Which competitors fight me in both paid ads and organic rankings?
+  phrasing_ops: 3
   slug: spyfu-competitors-api-api
 - baseURL: https://api.spyfu.com
   baseurl_source: declared
   description: The Domain Stats API API from SpyFu — 6 operation(s) for domain stats api.
   name: SpyFu Domain Stats API
+  phrasing_intents:
+  - id: DomainStatsApi_GetAllDomainStats_GET
+    intent: Get a domain's full historical stats
+    question: How has a domain's SEO and PPC performance trended over its whole history?
+  - id: DomainStatsApi_GetLatestDomainStats_GET
+    intent: Get a domain's most recent stats
+    question: What is a domain's latest SEO and PPC performance right now?
+  - id: DomainStatsApi_GetDomainStatsForExactDate_GET
+    intent: Get a domain's stats for one month
+    question: What did a domain's search rankings look like in a specific month?
+  - id: DomainStatsApi_GetActiveDatesForDomain_GET
+    intent: List the months a domain has stats
+    question: Which months does SpyFu have stats for a given domain?
+  - id: DomainStatsApi_GetBulkDomainStats_GET
+    intent: Get stats for many domains at once
+    question: Can I enrich a list of domains with SEO and PPC metrics in one request?
+  - id: DomainStatsApi_GetMatchingDomains_GET
+    intent: Find domains matching a pattern and metrics
+    question: How do I find domains that contain a word like blog or car?
+  phrasing_ops: 6
   slug: spyfu-domain-stats-api-api
 - baseURL: https://api.spyfu.com
   baseurl_source: declared
   description: The Keyword Research API API from SpyFu — 7 operation(s) for keyword research api.
   name: SpyFu Keyword Research API
+  phrasing_intents:
+  - id: RelatedKeywordsV2Api_GetKeywordExpansions_GET
+    intent: Expand a keyword with related terms
+    question: What other keywords co-target competitors' ads for a seed term?
+  - id: RelatedKeywordsV2Api_GetRelatedKeywords_GET
+    intent: Find thematically related keywords
+    question: What keywords share the same theme as my seed term?
+  - id: RelatedKeywordsV2Api_GetQuestionKeywords_GET
+    intent: Find question-based keywords
+    question: What questions do people ask about a given topic?
+  - id: RelatedKeywordsV2Api_GetAlsoBuysAdsForKeywords_GET
+    intent: Find keywords advertisers buy alongside a seed term
+    question: Which keywords do top advertisers also target in their paid campaigns?
+  - id: RelatedKeywordsV2Api_GetAlsoRanksForKeywords_GET
+    intent: Find keywords top-ranking sites also rank for
+    question: Which keywords do the sites already ranking for my seed keyword also rank for?
+  - id: RelatedKeywordsV2Api_GetTransactionKeywords_GET
+    intent: Find high-intent transactional keywords
+    question: Which keywords show strong buying intent for my seed topic?
+  - id: RelatedKeywordsV2Api_GetKeywordsByBulkSearch_GET
+    intent: Get keyword metrics for a list of exact keywords
+    question: Can I pull search volume and cost estimates for a list of exact keywords at once?
+  - id: RelatedKeywordsV2Api_GetKeywordsByBulkSearchPost_POST
+    intent: Post a large list of keywords for bulk metrics
+    question: Can I send a long list of keywords in a POST body to get bulk keyword metrics?
+  phrasing_ops: 8
   slug: spyfu-keyword-research-api-api
 - baseURL: https://api.spyfu.com
   baseurl_source: declared
   description: The Kombat API API from SpyFu — 2 operation(s) for kombat api.
   name: SpyFu Kombat API
+  phrasing_intents:
+  - id: KombatApi_GetCompetingPpcKeywords_GET
+    intent: Find paid keywords shared by competitors
+    question: Which paid search keywords do my competitors all rank for?
+  - id: KombatApi_GetCompetingSeoKeywords_GET
+    intent: Find organic keywords shared by competitors
+    question: Which organic keywords are my competitors ranking for in common?
+  phrasing_ops: 2
   slug: spyfu-kombat-api-api
 - baseURL: https://api.spyfu.com
   baseurl_source: declared
   description: The PPC Research API API from SpyFu — 3 operation(s) for ppc research api.
   name: SpyFu PPC Research API
+  phrasing_intents:
+  - id: PaidSerpApi_GetMostSuccessful_GET
+    intent: Get the most profitable PPC keywords for a domain
+    question: Which keywords are most profitable for my domain based on search volume and competitive strength?
+  - id: PaidSerpApi_GetNewKeywords_GET
+    intent: Get newly acquired PPC keywords
+    question: Which new paid keywords has a competitor started advertising on?
+  - id: PaidSerpApi_GetPaidSerps_GET
+    intent: Get the ads a domain appears in
+    question: Which paid search results does a domain appear in?
+  phrasing_ops: 3
   slug: spyfu-ppc-research-api-api
 - baseURL: https://api.spyfu.com
   baseurl_source: declared
   description: The Ranking History API API from SpyFu — 3 operation(s) for ranking history api.
   name: SpyFu Ranking History API
+  phrasing_intents:
+  - id: HistoricRanking_GetHistoricRankingsForDomain_GET
+    intent: Get a domain's keyword ranking history
+    question: How has my domain's organic ranking trended for a set of keywords over a date range?
+  - id: HistoricRanking_GetHistoricRankingsForKeywordOnDomains_GET
+    intent: Compare how domains rank for one keyword
+    question: Which domains rank highest for a given keyword over a date range?
+  - id: HistoricRanking_GetHistoricRankingsForDomainOnKeywords_GET
+    intent: Get a domain's rankings for a keyword list
+    question: How has my domain's position changed for each of my target keywords?
+  phrasing_ops: 3
   slug: spyfu-ranking-history-api-api
 - baseURL: https://api.spyfu.com
   baseurl_source: declared
   description: The SEO Research API API from SpyFu — 17 operation(s) for seo research api.
   name: SpyFu SEO Research API
+  phrasing_intents:
+  - id: OrganicSerpApi_GetMostValuableKeywords_GET
+    intent: List a domain's most valuable keywords
+    question: Which keywords drive the most organic clicks to my site?
+  - id: OrganicSerpApi_GetNewlyRankedKeywords_GET
+    intent: Find keywords a domain recently ranked for
+    question: Which keywords did my site start ranking for this month?
+  - id: OrganicSerpApi_GetGainedRanksKeywords_GET
+    intent: List keywords a domain improved on
+    question: Which keywords did my site rank higher for this month?
+  - id: OrganicSerpApi_GetLostRanksKeywords_GET
+    intent: Find keywords a domain lost rankings on
+    question: Which keywords has my site dropped out of the top 100 for?
+  - id: OrganicSerpApi_GetGainedClicksKeywords_GET
+    intent: Find keywords a domain gained organic clicks on
+    question: Which keywords drove the biggest organic click growth for my site?
+  - id: OrganicSerpApi_GetLostClicksKeywords_GET
+    intent: Find keywords a domain lost organic clicks on
+    question: Which keywords has my site lost organic clicks to?
+  - id: OrganicSerpApi_GetJustMadeItKeywords_GET
+    intent: Find keywords a site just started ranking for
+    question: Which keywords did my site rank in the top 10 for this month for the first time?
+  - id: OrganicSerpApi_GetJustFellOffKeywords_GET
+    intent: Find keywords a site just dropped out of
+    question: Which keywords did my site lose top-10 rankings for this month?
+  phrasing_ops: 17
   slug: spyfu-seo-research-api-api
 artifact_total: 53
 collections:
@@ -425,7 +562,7 @@ plans:
 - name: SpyFu Price Estimates
   plan_count: 0
   slug: spyfu-price-estimates
-random_paper: 21
+random_paper: 7
 rate_limits:
 - limit_count: 9
   name: SpyFu Rate Limits
@@ -444,7 +581,7 @@ rules:
   slug: spyfu-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 58.5
+  composite: 58.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -459,9 +596,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.67
+    base: 58.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.49
+    uncapped: 58.27
   coverage:
     artifact_dirs: 40
     catalog_earned: 85.2
@@ -469,12 +606,12 @@ score:
     catalog_gap: 29.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 76.6
     contract_governance: 28.0
     contract_quality: 65.6
-    developer_ergonomics: 47.0
+    developer_ergonomics: 45.9
     discoverability: 80.0
     operational_transparency: 47.6
   jurisdiction:
@@ -499,8 +636,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

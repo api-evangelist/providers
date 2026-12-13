@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 51.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 40
   human_in_the_loop: 2
@@ -58,90 +60,345 @@ apis:
   baseurl_source: declared
   description: The Alerts API from rumoro-dev — 11 operation(s) for alerts.
   name: rumoro-dev Alerts API
+  phrasing_intents:
+  - id: getAlert
+    intent: Get an alert
+    question: What filter, schedule and channels does one of my alerts use?
+  - id: updateAlert
+    intent: Update an alert's filter, schedule or channels
+    question: How do I change the filter or schedule of an existing alert?
+  - id: deleteAlert
+    intent: Delete an alert and its history
+    question: How do I stop an alert and remove its delivery history?
+  - id: listAlerts
+    intent: List my alerts
+    question: Which alerts do I have set up?
+  - id: createAlert
+    intent: Create an alert that posts mentions to channels
+    question: How do I get a new alert that posts every matching mention to my Slack channel?
+  - id: testAlert
+    intent: Send a test message to an alert's channels
+    question: Can I send a test message to each channel of an alert right now?
+  - id: runAlertDigest
+    intent: Send an alert's digest now
+    question: How do I send the digest of an alert right away?
+  - id: muteAlertAuthors
+    intent: Mute authors on an alert
+    question: How do I stop an alert from mentioning certain authors?
+  phrasing_ops: 17
   slug: rumoro-dev-alerts-api
 - baseURL: https://api.rumoro.dev
   baseurl_source: declared
   description: The Analytics API from rumoro-dev — 5 operation(s) for analytics.
   name: rumoro-dev Analytics API
+  phrasing_intents:
+  - id: getAnalyticsSummary
+    intent: Get summary counts for keywords
+    question: How many mentions and people are talking about my keywords this week?
+  - id: getAnalyticsSeries
+    intent: Chart keyword mentions over time
+    question: How have mentions of my keywords trended day by day?
+  - id: getAnalyticsBreakdown
+    intent: Break down mentions by row
+    question: Which platform has the most mentions of my keywords?
+  - id: getShareOfVoice
+    intent: Compare keyword share of voice
+    question: What share of voice do my keywords have versus competitors?
+  - id: getReviewsReport
+    intent: Get review stats from app stores and maps
+    question: How many reviews have my keywords collected on Google Play and the App Store?
+  phrasing_ops: 5
   slug: rumoro-dev-analytics-api
 - baseURL: https://api.rumoro.dev
   baseurl_source: declared
   description: The API keys API from rumoro-dev — 2 operation(s) for api keys.
   name: rumoro-dev API keys API
+  phrasing_intents:
+  - id: createApiKey
+    intent: Create an API key
+    question: How do I issue a new API key for a script or contractor?
+  - id: listApiKeys
+    intent: List active API keys
+    question: Which API keys are currently active in my workspace?
+  - id: revokeApiKey
+    intent: Revoke an API key
+    question: How do I immediately disable an API key that leaked?
+  phrasing_ops: 3
   slug: rumoro-dev-api-keys-api
 - baseURL: https://api.rumoro.dev
   baseurl_source: declared
   description: The Attention API from rumoro-dev — 2 operation(s) for attention.
   name: rumoro-dev Attention API
+  phrasing_intents:
+  - id: listAttention
+    intent: List items that need a person
+    question: Which keywords spiked in mentions or sentiment recently?
+  - id: dismissAttention
+    intent: Dismiss an attention item
+    question: How do I dismiss an attention item so it stops showing?
+  phrasing_ops: 2
   slug: rumoro-dev-attention-api
 - baseURL: https://api.rumoro.dev
   baseurl_source: declared
   description: The Auth API from rumoro-dev — 1 operation(s) for auth.
   name: rumoro-dev Auth API
+  phrasing_intents:
+  - id: whoami
+    intent: Check which workspace and type my credential has
+    question: Which workspace does my current credential belong to?
+  phrasing_ops: 1
   slug: rumoro-dev-auth-api
 - baseURL: https://api.rumoro.dev
   baseurl_source: declared
   description: The Billing API from rumoro-dev — 5 operation(s) for billing.
   name: rumoro-dev Billing API
+  phrasing_intents:
+  - id: createTopUp
+    intent: Start a top-up
+    question: How do I add money to my balance?
+  - id: getWallet
+    intent: Get the prepaid balance
+    question: How much money is left in my balance?
+  - id: listLedger
+    intent: List balance ledger entries
+    question: What has been debited from my balance?
+  - id: listInvoices
+    intent: List top-up receipts
+    question: Where are my top-up receipts?
+  - id: getInvoiceUrl
+    intent: Get a receipt PDF link
+    question: Can I download a receipt for a paid order?
+  phrasing_ops: 5
   slug: rumoro-dev-billing-api
 - baseURL: https://api.rumoro.dev
   baseurl_source: declared
   description: The Company API from rumoro-dev — 1 operation(s) for company.
   name: rumoro-dev Company API
+  phrasing_intents:
+  - id: getCompany
+    intent: Get my company profile
+    question: What does the classifier know about my company?
+  - id: updateCompany
+    intent: Update my company profile
+    question: How do I change our company description or use cases?
+  phrasing_ops: 2
   slug: rumoro-dev-company-api
 - baseURL: https://api.rumoro.dev
   baseurl_source: declared
   description: The Filters API from rumoro-dev — 1 operation(s) for filters.
   name: rumoro-dev Filters API
+  phrasing_intents:
+  - id: getFilters
+    intent: Get the workspace noise filters
+    question: Which terms, authors and repos are excluded from my workspace?
+  - id: updateFilters
+    intent: Update the workspace noise filters
+    question: How do I stop Rumoro from storing mentions of a term or author?
+  phrasing_ops: 2
   slug: rumoro-dev-filters-api
 - baseURL: https://api.rumoro.dev
   baseurl_source: declared
   description: The Groups API from rumoro-dev — 2 operation(s) for groups.
   name: rumoro-dev Groups API
+  phrasing_intents:
+  - id: listGroups
+    intent: List keyword groups
+    question: Which keyword groups exist in my workspace?
+  - id: createGroup
+    intent: Create a keyword group
+    question: How do I group keywords by client or campaign?
+  - id: getGroup
+    intent: Get a keyword group
+    question: How many keywords are in a given group?
+  - id: updateGroup
+    intent: Rename or relabel a keyword group
+    question: Can I change a group's name or external id?
+  - id: deleteGroup
+    intent: Delete a keyword group
+    question: Can I delete a group and all its keywords?
+  phrasing_ops: 5
   slug: rumoro-dev-groups-api
 - baseURL: https://api.rumoro.dev
   baseurl_source: declared
   description: The Keywords API from rumoro-dev — 4 operation(s) for keywords.
   name: rumoro-dev Keywords API
+  phrasing_intents:
+  - id: createKeyword
+    intent: Start monitoring a word or phrase
+    question: How do I start monitoring a brand name for mentions?
+  - id: listKeywords
+    intent: List keywords and their match counts
+    question: Which keywords are set up in my workspace and how many matches have they earned?
+  - id: getKeyword
+    intent: Get a keyword's settings and cost
+    question: What platforms is a particular keyword polling, and how much has it cost this month?
+  - id: updateKeyword
+    intent: Rename, mute or change a keyword
+    question: Can I rename a keyword without losing its past mentions?
+  - id: deleteKeyword
+    intent: Delete a keyword and its matches
+    question: How do I stop monitoring a keyword and remove its matches?
+  - id: duplicateKeyword
+    intent: Copy a keyword with a new term
+    question: Can I make a copy of a keyword under a different term?
+  - id: getKeywordHealth
+    intent: Check a keyword's health over a time range
+    question: Is a keyword earning its cost over the last 30 days?
+  phrasing_ops: 7
   slug: rumoro-dev-keywords-api
 - baseURL: https://api.rumoro.dev
   baseurl_source: declared
   description: The Members API from rumoro-dev — 4 operation(s) for members.
   name: rumoro-dev Members API
+  phrasing_intents:
+  - id: listMembers
+    intent: List workspace members
+    question: Who are the members of my workspace?
+  - id: listInvitations
+    intent: List pending member invitations
+    question: Which invitations to my workspace are still pending?
+  - id: createInvitation
+    intent: Invite a member by email
+    question: How do I invite someone to join my workspace?
+  - id: revokeInvitation
+    intent: Revoke a pending invitation
+    question: Can I cancel an invitation before it is accepted?
+  - id: removeMember
+    intent: Remove a workspace member
+    question: How do I remove someone from my workspace?
+  phrasing_ops: 5
   slug: rumoro-dev-members-api
 - baseURL: https://api.rumoro.dev
   baseurl_source: declared
   description: The Mentions API from rumoro-dev — 5 operation(s) for mentions.
   name: rumoro-dev Mentions API
+  phrasing_intents:
+  - id: updateMention
+    intent: Handle or reclassify a mention
+    question: How do I mark a mention as handled or ignored?
+  - id: getMention
+    intent: Get one mention
+    question: How do I fetch a single mention by its id?
+  - id: listMentionComments
+    intent: List comments on a mention
+    question: What comments have been posted on a mention's original post?
+  - id: searchMentions
+    intent: List mentions
+    question: Which mentions are relevant to a given keyword?
+  - id: exportMentionsCsv
+    intent: Export mentions as CSV
+    question: How do I download mentions as a CSV file?
+  - id: exportMentionsJson
+    intent: Export mentions as JSON
+    question: Can I get all mentions back in one JSON response?
+  phrasing_ops: 6
   slug: rumoro-dev-mentions-api
 - baseURL: https://api.rumoro.dev
   baseurl_source: declared
   description: The People API from rumoro-dev — 7 operation(s) for people.
   name: rumoro-dev People API
+  phrasing_intents:
+  - id: exportPeopleCsv
+    intent: Export people as CSV
+    question: Can I download all the people I'm listening to as a CSV file?
+  - id: listPeople
+    intent: List people I'm listening to
+    question: Who are the people I'm listening to across my social accounts?
+  - id: getPerson
+    intent: Get one person's profile
+    question: What accounts and stats does one person have in my workspace?
+  - id: updatePerson
+    intent: Update a person's tags, notes or owner
+    question: How do I change a person's outreach stage or owner?
+  - id: mergePeople
+    intent: Merge two people into one
+    question: How do I merge two accounts that belong to the same person?
+  - id: splitPerson
+    intent: Undo a person merge
+    question: Can I reverse a merge so an account becomes its own person again?
+  - id: listPersonActivities
+    intent: List a person's outreach activities
+    question: What have I and my team logged about a person across all their accounts?
+  - id: logPersonActivity
+    intent: Log a contact with a person
+    question: How do I log an email or call with a person I'm listening to?
+  phrasing_ops: 9
   slug: rumoro-dev-people-api
 - baseURL: https://api.rumoro.dev
   baseurl_source: declared
   description: The Segments API from rumoro-dev — 2 operation(s) for segments.
   name: rumoro-dev Segments API
+  phrasing_intents:
+  - id: listSegments
+    intent: List saved segments
+    question: Which saved segments do I have and how many people are in each?
+  - id: createSegment
+    intent: Save a people filter as a segment
+    question: How do I save a people filter so I can reuse it later?
+  - id: getSegment
+    intent: Get a segment's filter and count
+    question: What filter does a saved segment use, and how many people match it right now?
+  - id: updateSegment
+    intent: Rename, describe or replace a segment's filter
+    question: Can I change the filter a segment uses?
+  - id: deleteSegment
+    intent: Delete a segment
+    question: How do I delete a segment I no longer need?
+  phrasing_ops: 5
   slug: rumoro-dev-segments-api
 - baseURL: https://api.rumoro.dev
   baseurl_source: declared
   conformant_ops: 1
   description: The System API from rumoro-dev — 1 operation(s) for system.
   name: rumoro-dev System API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check the API is up
+    question: Is the Rumoro API up right now?
+  phrasing_ops: 1
   slug: rumoro-dev-system-api
 - baseURL: https://api.rumoro.dev
   baseurl_source: declared
   description: The Usage API from rumoro-dev — 2 operation(s) for usage.
   name: rumoro-dev Usage API
+  phrasing_intents:
+  - id: getUsage
+    intent: Check tracking status and balance
+    question: Is tracking stopped or my balance low?
+  - id: getUsageBreakdown
+    intent: Break down usage charges
+    question: How much did each keyword cost me this month?
+  phrasing_ops: 2
   slug: rumoro-dev-usage-api
 - baseURL: https://api.rumoro.dev
   baseurl_source: declared
   description: The Views API from rumoro-dev — 2 operation(s) for views.
   name: rumoro-dev Views API
+  phrasing_intents:
+  - id: listViews
+    intent: List saved mention views
+    question: Which saved views exist in my workspace?
+  - id: createView
+    intent: Save a named mention filter as a view
+    question: How do I save a mention filter under a name?
+  - id: getView
+    intent: Get a saved view's filter
+    question: What filter does a saved view use?
+  - id: updateView
+    intent: Rename or change a saved view
+    question: Can I change the filter of a saved view?
+  - id: deleteView
+    intent: Delete a saved view
+    question: How do I delete a saved view?
+  phrasing_ops: 5
   slug: rumoro-dev-views-api
 artifact_total: 54
 common:
+- group: other
+  href: https://artifacts.apis.io/rumoro-dev/capabilities/rumoro-dev-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/rumoro-dev-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/rumoro-dev/well-known/rumoro-dev-modelcontextprotocol-security.txt
   title: ''
@@ -329,6 +586,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/rumoro-dev-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://rumoro.dev/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://app.rumoro.dev/.well-known/agent-skills/index.json
 created: '2026-10-31'
 description: Rumoro provides an agent‑first social listening tool and API that monitors 16 major platforms—including Reddit, X, Hacker News, GitHub, Bluesky, LinkedIn, TikTok, Instagram, Stack Overflow, DEV, YouTube, News sites, App Store, Google Play, Trustpilot, and Google reviews—to deliver relevant mentions to Slack, webhooks, or AI agents. It offers a free starter credit, transparent pricing per keyword, and real‑time relevance scoring, enabling brands to stay informed and act on conversations that matter.
 image: https://rumoro.dev/rumoro-logo-black.png
@@ -434,12 +699,12 @@ overview: 'rumoro-dev publishes 1 API contract, indexed on the [APIs.io](https:/
   The rumoro-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  rumoro-dev''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, support, and 33 more developer resources.'
+  rumoro-dev''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, support, and 36 more developer resources.'
 plans:
 - name: rumoro-dev Plans Pricing
   plan_count: 0
   slug: rumoro-dev-plans-pricing
-random_paper: 0
+random_paper: 4
 rate_limits:
 - limit_count: 9
   name: rumoro-dev Rate Limits
@@ -464,7 +729,7 @@ scopes:
   summary_line: 2 scopes
 score:
   band: strong
-  composite: 62.7
+  composite: 62.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -479,22 +744,22 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 58.17
+    base: 58.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.75
+    uncapped: 62.91
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 44
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 71.7
-    developer_ergonomics: 63.7
+    developer_ergonomics: 64.5
     discoverability: 78.3
     operational_transparency: 52.4
   needs_work:
@@ -520,8 +785,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

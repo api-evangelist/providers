@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 59.0
-  scored_at: '2026-11-28'
+  score: 62.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 0
@@ -53,7 +55,7 @@ agentic_access:
   operation_count: 167
   slug: fodda-ai-agentic-access
   summary_line: 167 operations · 32 acting
-api_count: 2
+api_count: 4
 apis:
 - description: 'Hosted Model Context Protocol server at mcp.fodda.ai exposing 53 tools (tools-manifest.json, v1.46.79) over streamable-http (/mcp), SSE (/sse), a curated 17-tool Microsoft Copilot endpoint (/copilot) '
   name: Fodda MCP Server
@@ -134,50 +136,6 @@ apis:
     question: Can Copilot search metrics and expert quotes by meaning?
   phrasing_ops: 3
   slug: fodda-ai-copilot-api
-- baseURL: https://api.fodda.ai
-  baseurl_source: declared
-  description: The Graph Slice API from Fodda (PSFK) — 2 operation(s) for graph slice.
-  name: Fodda (PSFK) Graph Slice API
-  phrasing_intents:
-  - id: getGraphSlice
-    intent: Preview a graph's trending topics
-    question: Can I get a public preview of a knowledge graph's top trending topics?
-  - id: graph_slice_json_ld
-    intent: Get a Schema.org slice of a graph
-    question: Can I get a Schema.org JSON-LD slice of a knowledge graph?
-  phrasing_ops: 2
-  slug: fodda-ai-graph-slice-api
-- baseURL: https://api.fodda.ai
-  baseurl_source: declared
-  description: The Graphs API from Fodda (PSFK) — 18 operation(s) for graphs.
-  name: Fodda (PSFK) Graphs API
-  phrasing_intents:
-  - id: getGraphs
-    intent: List knowledge graphs
-    question: Which knowledge graphs are available to search?
-  - id: postGraphsByGraphIdSearch
-    intent: Search a knowledge graph
-    question: How do I find trends in a knowledge graph with a semantic query?
-  - id: getGraphsByGraphIdNodesByNodeId
-    intent: Get a knowledge graph node
-    question: What properties does a single node in a knowledge graph have?
-  - id: postGraphsByGraphIdNeighbors
-    intent: Explore a knowledge graph from a node
-    question: How do I explore the nodes connected to a starting node in a knowledge graph?
-  - id: postGraphsByGraphIdEvidence
-    intent: Get source evidence for a trend
-    question: Where do the trends in a knowledge graph come from?
-  - id: getGraphsByGraphIdLabelsByLabelValues
-    intent: List values for a label
-    question: What values can I filter a knowledge graph by?
-  - id: getGraphsByGraphIdAdjacent
-    intent: Find similar trends in a graph
-    question: How do I find trends similar to one in a knowledge graph?
-  - id: getGraphsByGraphIdStatistics
-    intent: Search statistics in a graph
-    question: Can I search curated statistics and data points in a knowledge graph?
-  phrasing_ops: 18
-  slug: fodda-ai-graphs-api
 - baseURL: https://api.fodda.ai
   baseurl_source: declared
   conformant_ops: 1
@@ -322,12 +280,125 @@ apis:
     question: How do I turn a user preference on or off?
   phrasing_ops: 5
   slug: fodda-ai-user-api
-artifact_total: 44
+- baseURL: https://api.fodda.ai
+  baseurl_source: declared
+  description: The Human Agents API from Fodda (PSFK), for human agents.
+  name: Fodda (PSFK) Human Agents API
+  slug: fodda-ai-human-agents-api
+- baseURL: https://api.fodda.ai
+  baseurl_source: declared
+  description: The Catalog.okf API from Fodda (PSFK), for catalog.okf.
+  name: Fodda (PSFK) Catalog.okf API
+  slug: fodda-ai-catalog-okf-api
+- baseURL: https://api.fodda.ai
+  baseurl_source: declared
+  description: The Experts API from Fodda (PSFK), for experts.
+  name: Fodda (PSFK) Experts API
+  slug: fodda-ai-experts-api
+- baseURL: https://api.fodda.ai
+  baseurl_source: declared
+  description: The Intelligence API from Fodda (PSFK), for intelligence.
+  name: Fodda (PSFK) Intelligence API
+  slug: fodda-ai-intelligence-api
+- baseURL: https://api.fodda.ai/v1
+  baseurl_source: declared
+  description: The Graph Slice API from Fodda (PSFK), for graph slice.
+  name: Fodda (PSFK) Graph Slice API
+  phrasing_intents:
+  - id: getGraphSlice
+    intent: Preview a graph's trending topics
+    question: Can I get a public preview of a knowledge graph's top trending topics?
+  - id: graph_slice_json_ld
+    intent: Get a Schema.org slice of a graph
+    question: Can I get a Schema.org JSON-LD slice of a knowledge graph?
+  phrasing_ops: 2
+  slug: fodda-ai-graph-slice-api
+- baseURL: https://api.fodda.ai/v1
+  baseurl_source: declared
+  description: The Graphs API from Fodda (PSFK), for graphs.
+  name: Fodda (PSFK) Graphs API
+  phrasing_intents:
+  - id: getGraphs
+    intent: List knowledge graphs
+    question: Which knowledge graphs are available to search?
+  - id: postGraphsByGraphIdSearch
+    intent: Search a knowledge graph
+    question: How do I find trends in a knowledge graph with a semantic query?
+  - id: getGraphsByGraphIdNodesByNodeId
+    intent: Get a knowledge graph node
+    question: What properties does a single node in a knowledge graph have?
+  - id: postGraphsByGraphIdNeighbors
+    intent: Explore a knowledge graph from a node
+    question: How do I explore the nodes connected to a starting node in a knowledge graph?
+  - id: postGraphsByGraphIdEvidence
+    intent: Get source evidence for a trend
+    question: Where do the trends in a knowledge graph come from?
+  - id: getGraphsByGraphIdLabelsByLabelValues
+    intent: List values for a label
+    question: What values can I filter a knowledge graph by?
+  - id: getGraphsByGraphIdAdjacent
+    intent: Find similar trends in a graph
+    question: How do I find trends similar to one in a knowledge graph?
+  - id: getGraphsByGraphIdStatistics
+    intent: Search statistics in a graph
+    question: Can I search curated statistics and data points in a knowledge graph?
+  phrasing_ops: 18
+  slug: fodda-ai-graphs-api
+artifact_total: 53
 asyncapis:
 - description: ''
   name: Fodda Ai Event Surface
   slug: fodda-ai-event-surface
 common:
+- group: commercial
+  href: https://artifacts.apis.io/fodda-ai/finops/fodda-ai-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/fodda-ai-finops.yml
+- group: design
+  href: https://artifacts.apis.io/fodda-ai/rules/fodda-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fodda-ai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/fodda-ai/json-ld/fodda-ai-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/fodda-ai-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/fodda-ai/vocabulary/fodda-ai-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/fodda-ai-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/fodda-ai/lifecycle/fodda-ai-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/fodda-ai-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/fodda-ai/hosts/fodda-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/fodda-ai-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/fodda-ai/integrations/fodda-ai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/fodda-ai-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/fodda-ai/vendors/fodda-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/fodda-ai-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/fodda-ai/packages/fodda-ai-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/fodda-ai-packages.yml
+- group: start
+  title: ''
+  type: Signup
+  url: https://app.fodda.ai/connections
 - group: other
   href: https://artifacts.apis.io/fodda-ai/capabilities/fodda-ai-capability-edges.yml
   title: ''
@@ -580,6 +651,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/fodda-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/fodda-ai/agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://fodda.ai/.well-known/skills/index.json
+coverage:
+  checked: '2026-12-10'
+  detail: Provider's API documentation page renders via JavaScript, preventing direct machine‑readable spec retrieval.
+  evidence:
+  - status: 200
+    url: https://www.fodda.ai
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-09-19'
 description: 'Fodda is the agent-native research layer built by PSFK, the trend-intelligence publisher, exposing 250+ expert-curated knowledge graphs (retail, beauty, fashion, sport, food and beverage, travel, technology), named-expert "Human Agent" digital twins, earnings-call intelligence across 500+ consumer-sector companies, and 80+ live institutional data sources (FRED, BEA, BLS, Census, ONS, Eurostat, ECB and more) to AI agents. It is reachable three ways from one data core: a REST API at api.fodda.ai (OpenAPI 3.1, 157 operations, per-operation price extensions), a hosted MCP server at mcp.fodda.ai (streamable-http, SSE, a curated Copilot endpoint, OAuth via Clerk with dynamic client registration, plus a stdio package on npm), and an A2A agent at mcp.fodda.ai/a2a discovered from /.well-known/agent-card.json. Access is metered per API call ($0.50) with three rails: an X-API-Key account key with a free monthly tier, enterprise OIDC bearer tokens, and a zero-onboarding Machine Payments
   Protocol flow in which any unauthenticated request answers HTTP 402 with the exact price and a Stripe Shared Payment Token is presented on retry. The catalog itself is published as an Open Knowledge Format bundle, an RFC 9727 api-catalog linkset, llms.txt/agents.txt manifests, and ten MIT-licensed installable Agent Skills.'
@@ -592,27 +679,41 @@ finops:
   slug: fodda-ai-finops
   template: false
 image: https://ucarecdn.com/6e7893d7-6b14-426b-83bc-574a3f72d6bc/foddafavicon.png
+json_schemas:
+- name: ApiResponse_2
+  property_count: 8
+  slug: fodda-ai-api-response-2
+- name: ApiResponse
+  property_count: 8
+  slug: fodda-ai-api-response
+- name: Graph
+  property_count: 5
+  slug: fodda-ai-graph
 jsonld:
+- class_count: 3
+  name: Fodda Ai Context
+  property_count: 13
+  slug: fodda-ai-context
 - class_count: 0
   name: Fodda Ai Retail Graph Slice Context
   property_count: 0
   slug: fodda-ai-retail-graph-slice
 layout: provider
 mcp_servers:
-- description: Fodda ships a hosted, first-party MCP server at mcp.fodda.ai (streamable-http /mcp, SSE /sse, a curated 17-tool Copilot Studio endpoint /copilot, and offering-scoped endpoints such as /grok-brand-cont
-  name: Fodda
-  slug: fodda
+- description: Remote MCP server at mcp.fodda.ai.
+  name: Fodda (PSFK) MCP Server
+  slug: fodda-ai-mcp-yml
 modified: '2026-09-19'
 name: Fodda (PSFK)
 nav: Providers
 network: true
-overview: 'Fodda (PSFK) publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Accounts API, Admin API, Analysts API, and 17 more. Tagged areas include Market Intelligence, Trend Research, Knowledge Graph, Consumer Insights, and Earnings Intelligence.
+overview: 'Fodda (PSFK) publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Accounts API, Admin API, Analysts API, and 21 more. Tagged areas include Market Intelligence, Trend Research, Knowledge Graph, Consumer Insights, and Earnings Intelligence.
 
 
-  The Fodda (PSFK) catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+  The Fodda (PSFK) catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 1 Spectral governance ruleset.
 
 
-  Fodda (PSFK)''s developer surface includes documentation, API reference, getting-started guide, support, FAQ, engineering blog, pricing, and 47 more developer resources.'
+  Fodda (PSFK)''s developer surface includes signup flow, documentation, API reference, getting-started guide, support, FAQ, engineering blog, and 59 more developer resources.'
 plans:
 - name: Fodda (PSFK) Plans Pricing
   plan_count: 4
@@ -620,9 +721,9 @@ plans:
 - name: Fodda (PSFK) Price Estimates
   plan_count: 0
   slug: fodda-ai-price-estimates
-random_paper: 3
+random_paper: 1
 rate_limits:
-- limit_count: 0
+- limit_count: 2
   name: Fodda (PSFK) Rate Limits
   slug: fodda-ai-rate-limits
 rules:
@@ -633,10 +734,10 @@ rules:
   name: Fodda (PSFK) API Rules
   rule_count: 52
   severity_counts:
-    error: 41
+    error: 36
     hint: 0
-    info: 5
-    warn: 6
+    info: 4
+    warn: 12
   slug: fodda-ai-rules
 scopes:
 - name: Fodda (PSFK) Scopes
@@ -645,7 +746,7 @@ scopes:
   summary_line: 8 scopes · authorizationCode/deviceCode
 score:
   band: exemplar
-  composite: 70.6
+  composite: 73.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -660,24 +761,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 66.95
+    base: 70.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.55
+    uncapped: 73.7
   coverage:
-    artifact_dirs: 44
-    catalog_earned: 61.5
-    catalog_earned_first_party: 12.0
-    catalog_gap: 53.5
+    artifact_dirs: 48
+    catalog_earned: 82.2
+    catalog_earned_first_party: 20.0
+    catalog_gap: 32.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.1
   facets:
-    access_clarity: 95.7
-    contract_governance: 31.8
-    contract_quality: 66.3
-    developer_ergonomics: 71.4
-    discoverability: 85.0
-    operational_transparency: 35.7
+    access_clarity: 85.1
+    contract_governance: 35.6
+    contract_quality: 71.2
+    developer_ergonomics: 69.8
+    discoverability: 90.0
+    operational_transparency: 61.9
   previous_composite: 70.6
   provenance:
     agentic_access: derived
@@ -685,9 +786,9 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 83.3
-      total: 18
-    mcp: first-party
+      marker_coverage: 68.2
+      total: 22
+    mcp: unknown
     skills: first-party
   regulatory:
     applies: true
@@ -695,8 +796,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 48.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -710,7 +811,7 @@ security:
 - kind: domain-security
   name: Fodda (PSFK) Domain Security
   slug: fodda-ai-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Fodda (PSFK) Vulnerability Disclosure
   slug: fodda-ai-vulnerability-disclosure
@@ -719,7 +820,7 @@ security:
   name: Fodda (PSFK) Trust Center
   slug: fodda-ai-trust-center
   summary_line: trust center published
-skill_count: 10
+skill_count: 11
 skills:
 - name: fodda-brand-intelligence
   slug: fodda-ai-brand-intelligence
@@ -737,9 +838,11 @@ skills:
   slug: fodda-ai-fodda-fit-discovery
 - name: fodda-pitch-prep
   slug: fodda-ai-pitch-prep-pressure-test
+- name: search-graph
+  slug: fodda-ai-search_graph
 - name: fodda-synthetic-consultant
   slug: fodda-ai-synthetic-consultant
-- name: fodda-topic-brief
+- name: fodda-ai-topic-brief
   slug: fodda-ai-topic-brief
 slug: fodda-ai
 tags:

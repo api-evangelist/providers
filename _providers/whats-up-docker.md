@@ -17,16 +17,17 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -34,23 +35,175 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.3
-  scored_at: '2026-11-28'
+  score: 27.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Welcome to the WUD REST API documentation.
   name: WUD REST API
   slug: wud-rest-api
-artifact_total: 10
+- baseURL: http://localhost:3000
+  baseurl_source: spec
+  description: Application metadata and health.
+  name: What's Up Docker App API
+  phrasing_intents:
+  - id: getAppInfos
+    intent: Get the Whats-Up-Docker app info
+    question: What version is my Whats-Up-Docker app running?
+  phrasing_ops: 1
+  slug: whats-up-docker-app-api
+- baseURL: http://localhost:3000
+  baseurl_source: spec
+  description: Authentication strategies, user session, login, and logout.
+  name: What's Up Docker Authentication API
+  phrasing_intents:
+  - id: getStrategies
+    intent: List available login strategies
+    question: Which login strategies does Whats Up Docker support?
+  - id: login
+    intent: Log in a user
+    question: How do I sign in to Whats Up Docker?
+  - id: logout
+    intent: Log out the current user
+    question: How do I sign out of Whats Up Docker?
+  - id: getUser
+    intent: Get the current user
+    question: Who am I logged in as?
+  - id: getAuthentications
+    intent: List all authentication providers
+    question: Which authentication providers are configured?
+  - id: getAuthentication
+    intent: Get one authentication provider
+    question: How do I view a single configured login provider?
+  phrasing_ops: 6
+  slug: whats-up-docker-authentication-api
+- baseURL: http://localhost:3000
+  baseurl_source: spec
+  description: Inspect, monitor, update, and manage containers.
+  name: What's Up Docker Containers API
+  phrasing_intents:
+  - id: getContainers
+    intent: List monitored containers
+    question: Which containers are currently monitored?
+  - id: watchContainers
+    intent: Start watching all containers
+    question: How do I start watching every container for updates?
+  - id: getContainer
+    intent: Get a container's details
+    question: What are the details of one container?
+  - id: deleteContainer
+    intent: Delete a container
+    question: How do I delete a container I no longer need?
+  - id: watchContainer
+    intent: Start watching a container
+    question: How do I start watching a single container for updates?
+  - id: snoozeContainer
+    intent: Snooze a container's update
+    question: How do I pause update notifications for a container?
+  - id: unsnoozeContainer
+    intent: Resume a container's update notifications
+    question: How do I turn update notifications back on for a container?
+  - id: getContainerTriggers
+    intent: List a container's triggers
+    question: What triggers are configured for a container?
+  phrasing_ops: 9
+  slug: whats-up-docker-containers-api
+- baseURL: http://localhost:3000
+  baseurl_source: spec
+  description: Real-time Server-Sent Events (SSE) stream.
+  name: What's Up Docker Events API
+  phrasing_intents:
+  - id: getEvents
+    intent: Subscribe to server-sent events
+    question: How do I stream Whats-Up-Docker events in real time?
+  phrasing_ops: 1
+  slug: whats-up-docker-events-api
+- baseURL: http://localhost:3000
+  baseurl_source: spec
+  description: Application logs and diagnostics.
+  name: What's Up Docker Logs API
+  phrasing_intents:
+  - id: getLog
+    intent: Get the monitoring log
+    question: Where can I see the monitoring log?
+  phrasing_ops: 1
+  slug: whats-up-docker-logs-api
+- baseURL: http://localhost:3000
+  baseurl_source: spec
+  description: Inspect and manage container registries.
+  name: What's Up Docker Registries API
+  phrasing_intents:
+  - id: postApiRegistriesByNameEvents
+    intent: Receive registry push notifications
+    question: How do I send a registry push notification to a watched repository?
+  - id: getRegistries
+    intent: List monitored registries
+    question: Which registries are monitored?
+  - id: getRegistry
+    intent: Get a monitored registry
+    question: What are the details of one monitored registry?
+  phrasing_ops: 3
+  slug: whats-up-docker-registries-api
+- baseURL: http://localhost:3000
+  baseurl_source: spec
+  description: Server configuration and status.
+  name: What's Up Docker Server API
+  phrasing_intents:
+  - id: getServer
+    intent: Get the Whats-Up-Docker server configuration
+    question: What configuration is the Whats-Up-Docker server running with?
+  phrasing_ops: 1
+  slug: whats-up-docker-server-api
+- baseURL: http://localhost:3000
+  baseurl_source: spec
+  description: Persistent storage management and inspection.
+  name: What's Up Docker Store API
+  phrasing_intents:
+  - id: getStore
+    intent: Get the store configuration
+    question: What is the current store configuration?
+  phrasing_ops: 1
+  slug: whats-up-docker-store-api
+- baseURL: http://localhost:3000
+  baseurl_source: spec
+  description: Inspect and manually execute notification and action triggers.
+  name: What's Up Docker Triggers API
+  phrasing_intents:
+  - id: getTriggers
+    intent: List all triggers
+    question: What triggers are configured in Whats Up Docker?
+  - id: getTrigger
+    intent: Get a trigger
+    question: How do I look up one trigger by type and name?
+  - id: runTrigger
+    intent: Run a trigger manually
+    question: Can I fire a trigger manually instead of waiting for its condition?
+  phrasing_ops: 3
+  slug: whats-up-docker-triggers-api
+- baseURL: http://localhost:3000
+  baseurl_source: spec
+  description: Inspect and manage container watchers.
+  name: What's Up Docker Watchers API
+  phrasing_intents:
+  - id: getWatchers
+    intent: List all container watchers
+    question: Which containers are currently being watched?
+  - id: getWatcher
+    intent: Get a specific container watcher
+    question: How do I check the settings of one watched container?
+  phrasing_ops: 2
+  slug: whats-up-docker-watchers-api
+artifact_total: 19
 common:
 - group: other
   href: https://artifacts.apis.io/whats-up-docker/capabilities/whats-up-docker-capability-edges.yml
@@ -148,7 +301,7 @@ modified: '2026-10-28'
 name: What's Up Docker
 nav: Providers
 network: true
-overview: 'What''s Up Docker publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Container Management, Docker, Kubernetes, and Open Source.
+overview: 'What''s Up Docker publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including App API, Authentication API, Containers API, and 8 more. Tagged areas include Company, Container Management, Docker, Kubernetes, and Open Source.
 
 
   The What''s Up Docker catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -159,7 +312,7 @@ plans:
 - name: What's Up Docker Plans Pricing
   plan_count: 0
   slug: whats-up-docker-plans-pricing
-random_paper: 20
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: What's Up Docker Rate Limits
@@ -177,21 +330,16 @@ rules:
     info: 1
     warn: 2
   slug: whats-up-docker-rules
-scopes:
-- name: What's Up Docker Scopes
-  scope_count: 0
-  slug: whats-up-docker-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 18.4
+  band: thin
+  composite: 27.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: -1.53
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 4.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -199,9 +347,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 19.15
+    base: 29.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.38
+    uncapped: 27.26
   coverage:
     artifact_dirs: 31
     catalog_earned: 45.8
@@ -209,12 +357,12 @@ score:
     catalog_gap: 69.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.9
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 12.7
-    developer_ergonomics: 35.0
+    contract_quality: 47.3
+    developer_ergonomics: 43.5
     discoverability: 57.1
     operational_transparency: 4.8
   needs_work:
@@ -238,10 +386,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 4.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

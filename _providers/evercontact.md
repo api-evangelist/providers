@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: REST API that extracts structured contact data from email signature text (parse), completes a known contact with verified details (enrich), retrieves canonical deduplicated person records, registers w
@@ -234,14 +236,14 @@ plans:
 - name: Evercontact Price Estimates
   plan_count: 0
   slug: evercontact-price-estimates
-random_paper: 12
+random_paper: 6
 rate_limits:
 - limit_count: 3
   name: Evercontact Rate Limits
   slug: evercontact-rate-limits
 score:
   band: strong
-  composite: 58.8
+  composite: 58.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -250,9 +252,9 @@ score:
       mean: 15.1
       score: 29.4
       weight: 0.15
-    base: 56.65
+    base: 56.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.79
+    uncapped: 58.55
   coverage:
     artifact_dirs: 27
     catalog_earned: 64.0
@@ -260,12 +262,12 @@ score:
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 44.2
-    developer_ergonomics: 52.4
+    developer_ergonomics: 51.2
     discoverability: 73.2
     operational_transparency: 59.5
   previous_composite: 58.8
@@ -282,8 +284,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

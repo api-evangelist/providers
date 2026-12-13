@@ -1,0 +1,244 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 19.0
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: Datical API as documented publicly. Contract generated from the documentation by API Evangelist (2026-11-30); not the provider's own document.
+  name: Datical API
+  slug: datical-api
+artifact_total: 3
+common:
+- group: design
+  href: https://artifacts.apis.io/datical/rules/datical-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/datical-rules.yml
+- group: design
+  href: https://artifacts.apis.io/datical/vocabulary/datical-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/datical-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/datical/conformance/datical-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/datical-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/datical/llms/datical-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/datical-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/datical/well-known/datical-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/datical-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/datical/hosts/datical-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/datical-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/datical/vendors/datical-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/datical-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.liquibase.com/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.liquibase.com/terms-of-use
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.liquibase.com/hc/en-us
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.liquibase.com/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.liquibase.com/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.liquibase.com/press
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.liquibase.com/company/leadership
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.liquibase.com/quickstart
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.liquibase.com/blog
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.liquibase.com/
+- group: auth
+  href: https://artifacts.apis.io/datical/security/datical-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/datical-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.liquibase.com
+coverage:
+  checked: '2026-11-30'
+  detail: The provider's developer documentation is served as JavaScript‑rendered pages, preventing machine‑readable spec discovery.
+  evidence:
+  - status: 200
+    url: https://www.liquibase.com
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-11-30'
+description: Datical, now part of Liquibase, provides database change management and governance solutions. The platform enables teams to automate, version, and secure database schema changes across development, testing, and production environments, supporting compliance and audit requirements for enterprise data operations.
+image: https://cdn.prod.website-files.com/65266fce90932cab2b87433d/65aa6612055cec8b4f66ab87_og.webp
+layout: provider
+modified: '2026-11-30'
+name: Datical
+nav: Providers
+network: true
+overview: 'Datical is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Database, Change Management, Governance, DevOps, and Enterprise.
+
+
+  The Datical catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  Datical''s developer surface includes support, pricing, getting-started guide, engineering blog, documentation, and 14 more developer resources.'
+random_paper: 22
+rules:
+- authorship: generated
+  effective_rule_count: 63
+  extends:
+  - spectral:oas
+  name: Datical API Rules
+  rule_count: 22
+  severity_counts:
+    error: 20
+    hint: 0
+    info: 1
+    warn: 1
+  slug: datical-rules
+score:
+  band: emerging
+  composite: 25.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 24.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.63
+  coverage:
+    artifact_dirs: 14
+    catalog_earned: 37.8
+    catalog_earned_first_party: 0.0
+    catalog_gap: 77.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.6
+  facets:
+    access_clarity: 31.9
+    contract_governance: 22.0
+    contract_quality: 11.9
+    developer_ergonomics: 27.9
+    discoverability: 67.9
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 25.0
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 23.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Datical Domain Security
+  slug: datical-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: datical
+tags:
+- Database
+- Change Management
+- Governance
+- DevOps
+- Enterprise
+website: https://www.liquibase.com
+---

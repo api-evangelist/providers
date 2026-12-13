@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -60,41 +62,171 @@ apis:
   baseurl_source: declared
   description: Patient/customer contacts and contact info.
   name: Weave Contacts API
+  phrasing_intents:
+  - id: listContacts
+    intent: List a location's contacts
+    question: Who are the patients or customers at my practice?
+  - id: searchContacts
+    intent: Search a location's contacts
+    question: How do I find a patient by phone number?
+  - id: listContactInfos
+    intent: List phone and email records for contacts
+    question: What phone numbers and emails are on file for my patients?
+  - id: blockContact
+    intent: Block a contact from messaging
+    question: How do I stop a patient from receiving text messages?
+  - id: unblockContact
+    intent: Unblock a previously blocked contact
+    question: How do I let a blocked patient receive messages again?
+  phrasing_ops: 5
   slug: weave-hq-contacts-api
 - baseURL: https://api.weaveconnect.com
   baseurl_source: declared
   description: Platform events and subscription management.
   name: Weave Events API
+  phrasing_intents:
+  - id: listEvents
+    intent: List events for a location
+    question: What calls, messages, appointments and payments has a location had?
+  - id: subscribe
+    intent: Subscribe to an event stream
+    question: How do I get live notifications when a patient appointment is booked?
+  - id: subscribeMulti
+    intent: Subscribe to several event streams
+    question: Can I subscribe to multiple event topics in one request?
+  - id: unsubscribe
+    intent: Unsubscribe from an event stream
+    question: How do I stop receiving notifications for one event topic?
+  phrasing_ops: 4
   slug: weave-hq-events-api
 - baseURL: https://api.weaveconnect.com
   baseurl_source: declared
   description: Weave Digital Forms - templates, links, and submissions.
   name: Weave Forms API
+  phrasing_intents:
+  - id: listForms
+    intent: List a location's configured forms
+    question: What digital forms are set up for a practice location?
+  - id: listDigitalForms
+    intent: List available digital form templates
+    question: Which digital form templates can I choose from for a location?
+  - id: createFormLinks
+    intent: Generate patient links to forms
+    question: How do I send patients a link to fill out a form?
+  - id: retrieveForms
+    intent: Retrieve submitted form documents
+    question: Where do I download the forms patients submitted?
+  - id: completeForm
+    intent: Mark a form submission as complete
+    question: How do I mark a submitted form as processed?
+  phrasing_ops: 5
   slug: weave-hq-forms-api
 - baseURL: https://api.weaveconnect.com
   baseurl_source: declared
   description: Two-way SMS/text messaging with patients.
   name: Weave Messaging API
+  phrasing_intents:
+  - id: listMessages
+    intent: List text messages sent to patients
+    question: How do I see the text messages sent to a patient at my practice?
+  - id: sendMessage
+    intent: Text a patient from the practice number
+    question: How do I send a text message to a patient from my practice number?
+  - id: listChartMessages
+    intent: List messages in a patient chart thread
+    question: How do I see the text messages exchanged with a patient in their chart?
+  - id: getBulkMessageQuota
+    intent: Check the remaining bulk text quota
+    question: How many bulk text messages can I still send this month?
+  - id: listSmsPhoneNumbers
+    intent: List SMS-capable phone numbers for a location
+    question: Which phone numbers can I text patients from?
+  - id: sendQuickFillMessage
+    intent: Text patients an open-appointment offer
+    question: How do I text patients an open-appointment offer?
+  - id: getQuickFillMessageHistory
+    intent: Get the Quick Fill message history
+    question: Which open-appointment texts has my practice sent?
+  phrasing_ops: 7
   slug: weave-hq-messaging-api
 - baseURL: https://api.weaveconnect.com
   baseurl_source: declared
   description: Weave Payments methods (text-to-pay, card-on-file).
   name: Weave Payments API
+  phrasing_intents:
+  - id: listPaymentMethods
+    intent: List cards on file for patients
+    question: Which cards have patients stored on file at my location?
+  - id: listFinanceAccountPaymentMethods
+    intent: List payment methods on the finance account
+    question: What payment methods are attached to my location's finance account?
+  phrasing_ops: 2
   slug: weave-hq-payments-api
 - baseURL: https://api.weaveconnect.com
   baseurl_source: declared
   description: VoIP call records, recordings, voicemails, and call queues.
   name: Weave Phone & Calls API
+  phrasing_intents:
+  - id: listCallRecords
+    intent: List inbound and outbound call records
+    question: What calls went in and out of a practice location?
+  - id: listCallRecordings
+    intent: List available call recordings
+    question: Where are the recorded calls for a location?
+  - id: getCallRecordingSignedUrl
+    intent: Get a download link for a call recording
+    question: How do I download a recorded call?
+  - id: listVoicemailMessages
+    intent: List voicemail messages
+    question: What voicemail messages are waiting for a location?
+  - id: listCallQueues
+    intent: List call queues
+    question: Which call queues are set up for a location?
+  - id: getCallQueueMetrics
+    intent: Get call queue performance metrics
+    question: How are the call queues performing?
+  - id: listDepartmentPhoneNumbers
+    intent: List phone numbers assigned to departments
+    question: Which phone numbers are assigned to departments?
+  phrasing_ops: 7
   slug: weave-hq-phone-calls-api
 - baseURL: https://api.weaveconnect.com
   baseurl_source: declared
   description: Review generation, reputation, and business listings.
   name: Weave Reviews API
+  phrasing_intents:
+  - id: getProviderReview
+    intent: Get review data for a provider
+    question: What review data is available for a provider?
+  - id: getReviewCompletion
+    intent: Get review request completion
+    question: What percentage of review requests have been completed?
+  - id: getListingStatus
+    intent: Check a location's online listing status
+    question: Is a location's online business listing active?
+  phrasing_ops: 3
   slug: weave-hq-reviews-api
 - baseURL: https://api.weaveconnect.com
   baseurl_source: declared
   description: Appointments, appointment types, schedules, and calendar events.
   name: Weave Scheduling API
+  phrasing_intents:
+  - id: listAppointments
+    intent: List appointments for a location
+    question: What appointments are scheduled at a practice location this month?
+  - id: listAppointmentTypes
+    intent: List appointment types for a location
+    question: Which appointment types are configured for a practice location?
+  - id: listSchedules
+    intent: List provider schedules for online booking
+    question: Which provider and operatory schedules are available for online booking?
+  - id: listCalendarEvents
+    intent: List calendar events for a location
+    question: What events are on a practice location's calendar?
+  - id: createBookingEmailRequest
+    intent: Submit an online booking request
+    question: How do I submit an online booking request for a patient?
+  phrasing_ops: 5
   slug: weave-hq-scheduling-api
 artifact_total: 28
 collections:
@@ -404,7 +536,7 @@ plans:
 - name: Weave Price Estimates
   plan_count: 0
   slug: weave-price-estimates
-random_paper: 16
+random_paper: 4
 rate_limits:
 - limit_count: 4
   name: Weave Rate Limits
@@ -429,7 +561,7 @@ scopes:
   summary_line: 3 scopes
 score:
   band: strong
-  composite: 59.2
+  composite: 59.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -444,22 +576,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.51
+    base: 55.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.2
+    uncapped: 59.06
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
     contract_quality: 52.3
-    developer_ergonomics: 33.3
+    developer_ergonomics: 32.6
     discoverability: 73.2
     operational_transparency: 35.7
   previous_composite: 59.2
@@ -481,8 +613,8 @@ score:
     regime: Health
     regime_id: health
     score: 41.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -9,17 +9,17 @@ access_model:
   - plans
   - authentication
   - security
-  - '{''url'': ''https://spire.com/maritime/'', ''status'': 301, ''note'': ''declared website redirects to https://www.kpler.com/product/maritime/kplerais — a different registrable domain (spire.com -> kpler.com), possible rename or acquisition (probed 2026-09-03, roadmap#169)''}'
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,18 +33,19 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
+    operation_distinctiveness: false
+    oss_agent_tooling: na
+    pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.1
-  scored_at: '2026-11-28'
-api_count: 5
+  score: 16.6
+  scored_at: '2026-12-12'
+api_count: 6
 apis:
 - baseURL: https://api.spire.com/graphql
   baseurl_source: declared
@@ -63,12 +64,89 @@ apis:
 - description: 'Always-on real-time AIS feed delivered over a RAW TCP SOCKET (not HTTP, not WebSocket). Client opens a TCP connection to streamingv2.ais.spire.com port 56784, authenticates with a token, and receives '
   name: Spire Maritime AIS TCP Stream
   slug: spire-maritime-ais-tcp-stream
-artifact_total: 11
+- baseURL: https://api.orb.spire.com
+  baseurl_source: declared
+  description: Spire Maritime API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-11); not the provider's own document.
+  name: Spire Maritime API
+  slug: spire-maritime-api
+artifact_total: 20
 collections:
 - collection_type: open
   name: Spire Maritime 2.0 (GraphQL)
   slug: open-spire-maritime
 common:
+- group: agent
+  href: https://artifacts.apis.io/spire-maritime/llms/spire-maritime-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/spire-maritime-llms.txt
+- group: design
+  href: https://artifacts.apis.io/spire-maritime/rules/spire-maritime-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/spire-maritime-rules.yml
+- group: design
+  href: https://artifacts.apis.io/spire-maritime/json-ld/spire-maritime-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/spire-maritime-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/spire-maritime/vocabulary/spire-maritime-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/spire-maritime-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/spire-maritime/data-model/spire-maritime-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/spire-maritime-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/spire-maritime/conformance/spire-maritime-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/spire-maritime-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/spire-maritime/hosts/spire-maritime-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/spire-maritime-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/spire-maritime/vendors/spire-maritime-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/spire-maritime-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.kpler.com/company/terms-of-use
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.spire.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.kpler.com/company/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://spire.com/plans/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://spire.com/press/
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.kpler.com/resources/blog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.wx.spire.com/overview
+- group: company
+  title: ''
+  type: Website
+  url: https://spire.com/maritime/
 - group: auth
   href: https://artifacts.apis.io/spire-maritime/security/spire-maritime-domain-security.yml
   title: ''
@@ -87,10 +165,6 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/spire-global
-- group: company
-  title: ''
-  type: Website
-  url: https://spire.com/maritime/
 - group: docs
   title: ''
   type: Documentation
@@ -110,6 +184,14 @@ common:
   title: ''
   type: FinOps
   url: finops/spire-maritime-finops.yml
+coverage:
+  checked: '2026-12-11'
+  detail: Public documentation exists but the GraphQL API at https://api.spire.com/graphql requires a Bearer token, preventing unauthenticated access.
+  evidence:
+  - status: 200
+    url: https://documentation.spire.com/maritime-2-0/
+  reason: auth-required
+  state: gated
 created: '2026-07-12'
 description: Spire Maritime (Spire Global) delivers satellite and terrestrial AIS vessel data - global ship positions, static vessel characteristics, voyage and destination data, port events, and predicted ETAs. The flagship Maritime 2.0 service is GraphQL-first at a single endpoint (https://api.spire.com/graphql, Bearer token auth), with a separate raw-TCP AIS stream for real-time message delivery in NMEA 0183 format. Access is enterprise / contact-sales. NOTE - following Spire Maritime's acquisition by Kpler, these APIs are being migrated/discontinued; new integrations are directed to developers.kpler.com.
 finops:
@@ -121,64 +203,111 @@ finops:
   slug: spire-maritime-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/spire-maritime.png
+json_schemas:
+- name: GetQuotaResponse
+  property_count: 10
+  slug: spire-maritime-get-quota-response
+- name: GetSatelliteSatelliteidResponse
+  property_count: 10
+  slug: spire-maritime-get-satellite-satelliteid-response
+- name: GetTaskingWindowsResponse
+  property_count: 11
+  slug: spire-maritime-get-tasking-windows-response
+- name: GetUploadsResponse
+  property_count: 6
+  slug: spire-maritime-get-uploads-response
+- name: GetV2AvailabilityResponse
+  property_count: 6
+  slug: spire-maritime-get-v2-availability-response
+- name: GetWindowsResponse
+  property_count: 11
+  slug: spire-maritime-get-windows-response
+jsonld:
+- class_count: 17
+  name: Spire Maritime Context
+  property_count: 45
+  slug: spire-maritime-context
 layout: provider
 modified: '2026-07-12'
 name: Spire Maritime
 nav: Providers
 network: true
-overview: 'Spire Maritime is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Vessels API, and 4 more. Tagged areas include Vessel Tracking, AIS, Maritime, Satellite AIS, and Ship Tracking.
+overview: 'Spire Maritime is listed with 6 APIs on the [APIs.io](https://apis.io/) network, including Vessels API, and 5 more. Tagged areas include Vessel Tracking, AIS, Maritime, Satellite AIS, and Ship Tracking.
 
 
-  Spire Maritime''s developer surface includes authentication, documentation, and 7 more developer resources.'
+  The Spire Maritime catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Spire Maritime''s developer surface includes pricing, engineering blog, getting-started guide, authentication, documentation, and 19 more developer resources.'
 plans:
 - name: Spire Maritime Plans Pricing
   plan_count: 1
   slug: spire-maritime-plans-pricing
-random_paper: 18
+random_paper: 20
 rate_limits:
 - limit_count: 4
   name: Spire Maritime Rate Limits
   slug: spire-maritime-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 81
+  extends:
+  - spectral:oas
+  name: Spire Maritime API Rules
+  rule_count: 40
+  severity_counts:
+    error: 36
+    hint: 0
+    info: 3
+    warn: 1
+  slug: spire-maritime-rules
 score:
-  band: emerging
-  composite: 15.5
+  band: thin
+  composite: 36.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 18.6
       weight: 0.15
-    base: 16.85
+    base: 36.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.47
+    uncapped: 36.67
   coverage:
-    artifact_dirs: 10
-    catalog_earned: 45.0
+    artifact_dirs: 26
+    catalog_earned: 70.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 70.0
+    catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 21.2
   facets:
-    access_clarity: 4.3
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 32.9
-    discoverability: 78.6
-    operational_transparency: 11.9
+    access_clarity: 29.8
+    contract_governance: 22.0
+    contract_quality: 27.6
+    developer_ergonomics: 46.0
+    discoverability: 80.4
+    operational_transparency: 26.2
   previous_composite: 15.5
-  provenance: null
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -192,7 +321,7 @@ security:
 - kind: domain-security
   name: Spire Maritime Domain Security
   slug: spire-maritime-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: spire-maritime
 tags:
 - Vessel Tracking

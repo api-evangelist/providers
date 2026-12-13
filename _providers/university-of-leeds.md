@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 4
 apis:
 - description: 'RELATIONSHIP, NOT A CONTRACT. University of Leeds Libraries discovery and resource management run on the Ex Libris Alma library services platform with the Primo discovery layer. The tenancy is a real '
@@ -76,7 +78,7 @@ apis:
   description: OpenSearch 1.1 description and search result feeds.
   name: University of Leeds Open Search API
   slug: university-of-leeds-open-search-api
-artifact_total: 17
+artifact_total: 16
 common:
 - group: commercial
   title: ''
@@ -249,7 +251,7 @@ plans:
 - name: University of Leeds Plans Pricing
   plan_count: 2
   slug: university-of-leeds-plans-pricing
-random_paper: 0
+random_paper: 18
 rate_limits:
 - limit_count: 1
   name: University of Leeds Rate Limits
@@ -266,25 +268,20 @@ rules:
     info: 0
     warn: 0
   slug: university-of-leeds-rules
-scopes:
-- name: University of Leeds Scopes
-  scope_count: 0
-  slug: university-of-leeds-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 29.0
+  composite: 27.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.5
+      contribution: 0.03
       facet: regulatory
       mean: 18.4
-      score: 28.4
+      score: 18.6
       weight: 0.15
-    base: 27.46
+    base: 27.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.96
+    uncapped: 27.41
   coverage:
     artifact_dirs: 24
     catalog_earned: 49.8
@@ -292,12 +289,12 @@ score:
     catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 31.9
     contract_governance: 3.8
-    contract_quality: 24.0
-    developer_ergonomics: 35.7
+    contract_quality: 24.3
+    developer_ergonomics: 34.9
     discoverability: 62.5
     operational_transparency: 9.5
   jurisdiction:
@@ -312,7 +309,7 @@ score:
   provenance:
     conformance: derived
     contracts:
-      callable: 60.0
+      callable: 100.0
       derived: 5
       marker_coverage: 100.0
       total: 5
@@ -321,9 +318,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -12,6 +12,6 @@ layout: provider
 name: dixingravitytechnology
 nav: Providers
 network: true
-random_paper: 6
+random_paper: 18
 slug: dixingravitytechnology
 ---

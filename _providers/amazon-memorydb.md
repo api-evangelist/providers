@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 45
   human_in_the_loop: 1
@@ -56,71 +58,243 @@ apis:
   baseurl_source: declared
   description: The Clusters API from Amazon MemoryDB — 1 operation(s) for clusters.
   name: Amazon MemoryDB Clusters API
+  phrasing_intents:
+  - id: BatchUpdateCluster
+    intent: Apply a service update to several clusters
+    question: How do I roll a new MemoryDB service update out to a list of clusters at once?
+  - id: CreateCluster
+    intent: Create a MemoryDB cluster
+    question: How do I create a new MemoryDB cluster with a given node type and ACL?
+  - id: DeleteCluster
+    intent: Delete a MemoryDB cluster
+    question: How do I delete a MemoryDB cluster and its nodes?
+  - id: DescribeClusters
+    intent: Describe MemoryDB clusters
+    question: What are the details of my MemoryDB clusters?
+  - id: UpdateCluster
+    intent: Update a MemoryDB cluster's settings
+    question: How do I change the maintenance window or security groups on a cluster?
+  phrasing_ops: 5
   slug: amazon-memorydb-clusters-api
 - baseURL: https://memory-db.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Events API from Amazon MemoryDB — 1 operation(s) for events.
   name: Amazon MemoryDB Events API
+  phrasing_intents:
+  - id: DescribeEvents
+    intent: List events for MemoryDB resources
+    question: What happened to my MemoryDB cluster, security group or parameter group recently?
+  phrasing_ops: 1
   slug: amazon-memorydb-events-api
 - baseURL: https://memory-db.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The NodeTypes API from Amazon MemoryDB — 1 operation(s) for nodetypes.
   name: Amazon MemoryDB NodeTypes API
+  phrasing_intents:
+  - id: ListAllowedNodeTypeUpdates
+    intent: List node types a cluster can scale to
+    question: Which node types can I scale my MemoryDB cluster to?
+  phrasing_ops: 1
   slug: amazon-memorydb-nodetypes-api
 - baseURL: https://memory-db.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The ReservedNodes API from Amazon MemoryDB — 2 operation(s) for reservednodes.
   name: Amazon MemoryDB ReservedNodes API
+  phrasing_intents:
+  - id: DescribeReservedNodes
+    intent: List my MemoryDB reserved nodes
+    question: Which MemoryDB reserved nodes have I purchased?
+  - id: PurchaseReservedNodesOffering
+    intent: Buy a MemoryDB reserved node offering
+    question: How do I reserve MemoryDB nodes for a fixed price?
+  - id: DescribeReservedNodesOfferings
+    intent: List MemoryDB reserved node offerings
+    question: What MemoryDB reserved node offerings are available to buy?
+  phrasing_ops: 3
   slug: amazon-memorydb-reservednodes-api
 - baseURL: https://memory-db.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Shards API from Amazon MemoryDB — 1 operation(s) for shards.
   name: Amazon MemoryDB Shards API
+  phrasing_intents:
+  - id: FailoverShard
+    intent: Fail over a shard
+    question: Can I force a shard to fail over for testing?
+  phrasing_ops: 1
   slug: amazon-memorydb-shards-api
 - baseURL: https://memory-db.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Snapshots API from Amazon MemoryDB — 2 operation(s) for snapshots.
   name: Amazon MemoryDB Snapshots API
+  phrasing_intents:
+  - id: CreateSnapshot
+    intent: Create a cluster snapshot
+    question: How do I take a backup of a MemoryDB cluster at a point in time?
+  - id: DeleteSnapshot
+    intent: Delete a cluster snapshot
+    question: Can I delete a cluster snapshot I no longer need?
+  - id: DescribeSnapshots
+    intent: List or describe cluster snapshots
+    question: Which snapshots exist for my MemoryDB clusters?
+  - id: CopySnapshot
+    intent: Copy an existing snapshot
+    question: How do I make a copy of an existing snapshot?
+  phrasing_ops: 4
   slug: amazon-memorydb-snapshots-api
 - baseURL: https://memory-db.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon MemoryDB — 1 operation(s) for tags.
   name: Amazon MemoryDB Tags API
+  phrasing_intents:
+  - id: ListTags
+    intent: List tags on a MemoryDB resource
+    question: Which tags are attached to my MemoryDB cluster?
+  - id: TagResource
+    intent: Add tags to a MemoryDB resource
+    question: How do I tag a MemoryDB cluster for cost allocation?
+  - id: UntagResource
+    intent: Remove tags from a MemoryDB resource
+    question: How do I remove a tag from a MemoryDB cluster?
+  phrasing_ops: 3
   slug: amazon-memorydb-tags-api
 - baseURL: https://memory-db.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Users API from Amazon MemoryDB — 1 operation(s) for users.
   name: Amazon MemoryDB Users API
+  phrasing_intents:
+  - id: CreateUser
+    intent: Create a MemoryDB user
+    question: How do I create a MemoryDB user with an access string?
+  - id: DeleteUser
+    intent: Delete a MemoryDB user
+    question: How do I remove a MemoryDB user?
+  - id: DescribeUsers
+    intent: List MemoryDB users
+    question: Which MemoryDB users exist?
+  - id: UpdateUser
+    intent: Change a MemoryDB user's password or access string
+    question: How do I rotate a MemoryDB user's password?
+  phrasing_ops: 4
   slug: amazon-memorydb-users-api
 - baseURL: https://memory-db.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The ACLs API from Amazon MemoryDB — 1 operation(s) for acls.
   name: Amazon MemoryDB AC Ls API
+  phrasing_intents:
+  - id: CreateACL
+    intent: Create an access control list
+    question: How do I create a new ACL to group MemoryDB users?
+  - id: DeleteACL
+    intent: Delete an access control list
+    question: How do I delete an ACL that is no longer used?
+  - id: DescribeACLs
+    intent: List access control lists
+    question: Which ACLs exist in my MemoryDB cluster?
+  - id: UpdateACL
+    intent: Add or remove users from an ACL
+    question: How do I add a user to an existing ACL?
+  phrasing_ops: 4
   slug: amazon-memorydb-acls-api
 - baseURL: https://memory-db.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Engine Versions API from Amazon MemoryDB — 1 operation(s) for engine versions.
   name: Amazon MemoryDB Engine Versions API
+  phrasing_intents:
+  - id: DescribeEngineVersions
+    intent: List Redis OSS engine versions
+    question: Which Redis OSS engine versions are available for MemoryDB?
+  phrasing_ops: 1
   slug: amazon-memorydb-engine-versions-api
 - baseURL: https://memory-db.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Parameter Groups API from Amazon MemoryDB — 1 operation(s) for parameter groups.
   name: Amazon MemoryDB Parameter Groups API
+  phrasing_intents:
+  - id: CreateParameterGroup
+    intent: Create a MemoryDB parameter group
+    question: How do I create a new parameter group for MemoryDB clusters?
+  - id: DeleteParameterGroup
+    intent: Delete a MemoryDB parameter group
+    question: How do I delete a parameter group I no longer use?
+  - id: DescribeParameterGroups
+    intent: Describe MemoryDB parameter groups
+    question: Which parameter groups exist in my MemoryDB account?
+  - id: ResetParameterGroup
+    intent: Reset a parameter group to defaults
+    question: How do I reset a parameter group back to its default values?
+  - id: UpdateParameterGroup
+    intent: Update parameters in a parameter group
+    question: How do I change the values of parameters in a parameter group?
+  phrasing_ops: 5
   slug: amazon-memorydb-parameter-groups-api
 - baseURL: https://memory-db.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Subnet Groups API from Amazon MemoryDB — 1 operation(s) for subnet groups.
   name: Amazon MemoryDB Subnet Groups API
+  phrasing_intents:
+  - id: CreateSubnetGroup
+    intent: Create a subnet group for MemoryDB clusters
+    question: How do I create a subnet group for MemoryDB clusters in my VPC?
+  - id: DeleteSubnetGroup
+    intent: Delete a subnet group
+    question: Can I delete a subnet group that is still used by clusters?
+  - id: DescribeSubnetGroups
+    intent: Describe MemoryDB subnet groups
+    question: Which subnet groups exist in my MemoryDB account?
+  - id: UpdateSubnetGroup
+    intent: Update a subnet group's subnets
+    question: Can I change the subnets in an existing subnet group?
+  phrasing_ops: 4
   slug: amazon-memorydb-subnet-groups-api
 - baseURL: https://memory-db.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Memorydb Multi Region Cluster API from Amazon MemoryDB — 4 operation(s) for memorydb multi region cluster.
   name: Amazon MemoryDB Memorydb Multi Region Cluster API
+  phrasing_intents:
+  - id: CreateMultiRegionCluster
+    intent: Create a multi-Region cluster
+    question: How do I create a multi-Region cluster with MemoryDB?
+  - id: DeleteMultiRegionCluster
+    intent: Delete a multi-Region cluster
+    question: How do I delete a multi-Region cluster?
+  - id: DescribeMultiRegionClusters
+    intent: Describe multi-Region clusters
+    question: What is the status of my multi-Region clusters?
+  - id: UpdateMultiRegionCluster
+    intent: Update a multi-Region cluster
+    question: How do I change the node type of an existing multi-Region cluster?
+  phrasing_ops: 4
   slug: amazon-memorydb-multi-region-cluster-api
 - baseURL: https://memory-db.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Memorydb Operations API from Amazon MemoryDB — 10 operation(s) for memorydb operations.
   name: Amazon MemoryDB Memorydb Operations API
+  phrasing_intents:
+  - id: CopySnapshot
+    intent: Copy a MemoryDB snapshot
+    question: How do I make a copy of an existing MemoryDB snapshot?
+  - id: FailoverShard
+    intent: Fail over a MemoryDB shard
+    question: How do I force a failover on a MemoryDB shard?
+  - id: PurchaseReservedNodesOffering
+    intent: Buy a MemoryDB reserved node offering
+    question: How do I reserve MemoryDB nodes for a fixed price?
+  - id: DescribeMultiRegionParameterGroups
+    intent: List multi-region parameter groups
+    question: Which multi-region parameter groups exist?
+  - id: DescribeMultiRegionParameters
+    intent: List parameters of a multi-region parameter group
+    question: What parameters are set in a multi-region parameter group?
+  - id: DescribeParameters
+    intent: List parameters of a parameter group
+    question: What settings and values does a MemoryDB parameter group contain?
+  - id: DescribeReservedNodesOfferings
+    intent: List MemoryDB reserved node offerings
+    question: Which reserved node offerings are available for MemoryDB?
+  - id: DescribeServiceUpdates
+    intent: Describe MemoryDB service updates
+    question: What service updates are available for MemoryDB?
+  phrasing_ops: 11
   slug: amazon-memorydb-operations-api
 artifact_total: 151
 collections:
@@ -741,7 +915,7 @@ plans:
 - name: Amazon MemoryDB Plans Pricing
   plan_count: 5
   slug: amazon-memorydb-plans-pricing
-random_paper: 20
+random_paper: 14
 rate_limits:
 - limit_count: 5
   name: Amazon MemoryDB Rate Limits
@@ -783,8 +957,8 @@ rules:
     warn: 12
   slug: amazon-memorydb-spectral-rules
 score:
-  band: strong
-  composite: 63.6
+  band: exemplar
+  composite: 69.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -799,22 +973,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.26
+    base: 66.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.59
+    uncapped: 69.15
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 82.0
     catalog_earned_first_party: 12.0
     catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.6
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 57.7
-    developer_ergonomics: 58.3
+    contract_quality: 81.0
+    developer_ergonomics: 57.0
     discoverability: 80.0
     operational_transparency: 35.7
   previous_composite: 63.6
@@ -823,9 +997,9 @@ score:
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 13
-      marker_coverage: 96.4
-      total: 28
+      derived: 0
+      marker_coverage: 100.0
+      total: 14
     mcp: first-party
   regulatory:
     applies: true
@@ -833,9 +1007,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

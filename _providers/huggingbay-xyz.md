@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: served
+    cli: quarter
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 65.9
-  scored_at: '2026-11-28'
+  score: 66.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 165
   human_in_the_loop: 10
@@ -599,8 +601,13 @@ apis:
   description: The Chat Completions API from huggingbay-xyz — 1 operation(s) for chat completions.
   name: huggingbay-xyz Chat Completions API
   slug: huggingbay-xyz-chat-completions-api
-artifact_total: 190
+artifact_total: 189
 common:
+- group: other
+  href: https://artifacts.apis.io/huggingbay-xyz/capabilities/huggingbay-xyz-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/huggingbay-xyz-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/huggingbay-xyz/agentic-access/huggingbay-xyz-agentic-access.yml
   title: ''
@@ -778,6 +785,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/huggingbay-xyz-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://huggingbay.xyz/.well-known/agent-skills/index.json
 created: '2026-10-30'
 description: Hugging Bay is a platform that provides open AI models for local use, offering a searchable catalog of models, downloadable files, and detailed metadata. Users can browse models, explore licensing, and integrate them via a public API that supports model search, metadata retrieval, and download endpoints. The service includes developer documentation, quickstart guides, and support resources to help developers build applications that leverage these open models.
 image: https://huggingbay.xyz/brand/harbor-social-card.png
@@ -1018,7 +1029,7 @@ overview: 'huggingbay-xyz publishes 2 API contracts, indexed on the [APIs.io](ht
   The huggingbay-xyz catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  huggingbay-xyz''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, support, and 31 more developer resources.'
+  huggingbay-xyz''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, support, and 33 more developer resources.'
 random_paper: 13
 rules:
 - authorship: generated
@@ -1033,21 +1044,16 @@ rules:
     info: 2
     warn: 4
   slug: huggingbay-xyz-rules
-scopes:
-- name: huggingbay-xyz Scopes
-  scope_count: 0
-  slug: huggingbay-xyz-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 62.3
+  composite: 61.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.0
+      contribution: 2.64
       facet: regulatory
       mean: 15.1
-      score: 41.8
+      score: 32.7
       weight: 0.15
     - against: peer mean
       contribution: 4.29
@@ -1055,22 +1061,22 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 54.0
+    base: 54.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.3
+    uncapped: 61.08
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.2
   facets:
     access_clarity: 34.0
     contract_governance: 22.0
     contract_quality: 67.8
-    developer_ergonomics: 70.8
+    developer_ergonomics: 71.5
     discoverability: 85.0
     operational_transparency: 38.1
   needs_work:
@@ -1095,9 +1101,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 32.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

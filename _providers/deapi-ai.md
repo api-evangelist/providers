@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 56
   human_in_the_loop: 0
@@ -115,12 +117,17 @@ apis:
     question: How much would it cost to edit an existing image with a prompt?
   phrasing_ops: 46
   slug: deapi-ai-client-api-v2-api
-artifact_total: 19
+artifact_total: 18
 asyncapis:
 - description: ''
   name: Deapi Ai Webhooks
   slug: deapi-ai-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/deapi-ai/capabilities/deapi-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/deapi-ai-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/deapi-ai/well-known/deapi-ai-n8n-security.txt
   title: ''
@@ -301,6 +308,26 @@ common:
   title: ''
   type: DataLicense
   url: data-license/deapi-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/deapi-ai/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/deapi-ai/pi-deapi
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/deapi-ai/openclaw-deapi
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.deapi.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.deapi.ai/.well-known/skills/index.json
 created: '2026-10-30'
 description: deAPI provides a unified RESTful API that gives developers access to open-source generative AI models for image generation, text-to-speech, video transcription, and more. By routing requests through a decentralized GPU cloud, it offers fast, scalable inference at a fraction of typical costs. New users receive free credits, and pricing is usage‑based with transparent rates. The platform includes comprehensive documentation, SDKs, and a playground for quick experimentation.
 image: https://deapi.ai/images/og/og-deapi.jpg
@@ -337,12 +364,12 @@ overview: 'deapi-ai publishes 2 API contracts indexed on the [APIs.io](https://a
   The deapi-ai catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  deapi-ai''s developer surface includes authentication, sandbox, changelog, getting-started guide, documentation, API reference, support, and 32 more developer resources.'
+  deapi-ai''s developer surface includes authentication, sandbox, changelog, getting-started guide, documentation, API reference, support, and 38 more developer resources.'
 plans:
 - name: deapi-ai Plans Pricing
   plan_count: 0
   slug: deapi-ai-plans-pricing
-random_paper: 8
+random_paper: 6
 rate_limits:
 - limit_count: 7
   name: deapi-ai Rate Limits
@@ -360,21 +387,16 @@ rules:
     info: 4
     warn: 9
   slug: deapi-ai-rules
-scopes:
-- name: deapi-ai Scopes
-  scope_count: 0
-  slug: deapi-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: exemplar
-  composite: 67.0
+  band: strong
+  composite: 64.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.09
+      contribution: 0.72
       facet: regulatory
       mean: 17.9
-      score: 31.8
+      score: 22.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -382,22 +404,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.64
+    base: 64.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.02
+    uncapped: 64.39
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.6
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
     contract_quality: 79.0
-    developer_ergonomics: 70.7
+    developer_ergonomics: 64.4
     discoverability: 85.0
     operational_transparency: 83.3
   needs_work:
@@ -422,9 +444,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 31.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 22.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

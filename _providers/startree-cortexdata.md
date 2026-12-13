@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,14 +43,19 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.9
-  scored_at: '2026-11-28'
+  score: 24.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://broker.pinot.celpxu.cp.s7e.startree.cloud
   baseurl_source: declared
   description: The Query API API from StarTree (Cortexdata) — 1 operation(s) for query api.
   name: StarTree (Cortexdata) Query API
+  phrasing_intents:
+  - id: executeQuery
+    intent: Run a SQL query on StarTree Cloud
+    question: How do I run a SQL query against my StarTree Cloud workspace?
+  phrasing_ops: 1
   slug: startree-cortexdata-query-api-api
 artifact_total: 10
 collections:
@@ -237,7 +244,7 @@ plans:
 - name: StarTree (Cortexdata) Plans Pricing
   plan_count: 3
   slug: startree-cortexdata-plans-pricing
-random_paper: 14
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -253,7 +260,7 @@ rules:
   slug: startree-cortexdata-rules
 score:
   band: strong
-  composite: 58.3
+  composite: 57.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -268,9 +275,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.98
+    base: 54.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.31
+    uncapped: 57.13
   coverage:
     artifact_dirs: 30
     catalog_earned: 56.5
@@ -278,12 +285,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.2
   facets:
     access_clarity: 87.2
     contract_governance: 31.8
     contract_quality: 52.0
-    developer_ergonomics: 54.2
+    developer_ergonomics: 48.3
     discoverability: 71.7
     operational_transparency: 28.6
   previous_composite: 58.3
@@ -302,8 +309,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -15,13 +15,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.1
-  scored_at: '2026-11-28'
+  score: 6.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: AdLoop API provides endpoints for managing ad campaigns and retrieving performance data via AI assistants. Documentation is available at the developer portal.
@@ -124,6 +126,14 @@ common:
   title: ''
   type: Website
   url: https://getadloop.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.getadloop.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.getadloop.com/.well-known/skills/index.json
 coverage:
   checked: '2026-11-09'
   detail: Documentation pages are rendered via JavaScript and no machine‑readable OpenAPI spec was found.
@@ -143,15 +153,15 @@ network: true
 overview: 'AdLoop is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Advertising, Artificial Intelligence, Analytics, Agency Tools, and Open Source.
 
 
-  AdLoop''s developer surface includes authentication, signup flow, pricing, API reference, getting-started guide, documentation, and 10 more developer resources.'
+  AdLoop''s developer surface includes authentication, signup flow, pricing, API reference, getting-started guide, documentation, and 12 more developer resources.'
 plans:
 - name: AdLoop Plans Pricing
   plan_count: 3
   slug: getadloop-com-plans-pricing
-random_paper: 23
+random_paper: 7
 score:
   band: thin
-  composite: 28.6
+  composite: 29.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -160,22 +170,22 @@ score:
       mean: 15.1
       score: 18.2
       weight: 0.15
-    base: 28.11
+    base: 29.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.57
+    uncapped: 29.63
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 61.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 40.5
+    developer_ergonomics: 45.8
     discoverability: 64.3
     operational_transparency: 9.5
   previous_composite: 28.6
@@ -187,13 +197,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/getadloop-com/getadloop-com-2026-12-08T211935.png
 security:
 - kind: authentication
   name: AdLoop Authentication

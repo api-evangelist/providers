@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://scrapewhale.dev
@@ -53,7 +55,7 @@ apis:
   description: 'Web data for marketing agents: traffic, ads, social profiles, and clean markdown from any URL or file.'
   name: ScrapeWhale API
   slug: scrapewhale-api
-artifact_total: 7
+artifact_total: 6
 common:
 - group: operate
   href: https://artifacts.apis.io/scrapewhale-dev/rate-limits/scrapewhale-dev-rate-limits.yml
@@ -181,30 +183,25 @@ plans:
 - name: scrapewhale-dev Plans Pricing
   plan_count: 4
   slug: scrapewhale-dev-plans-pricing
-random_paper: 23
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: scrapewhale-dev Rate Limits
   slug: scrapewhale-dev-rate-limits
-scopes:
-- name: scrapewhale-dev Scopes
-  scope_count: 0
-  slug: scrapewhale-dev-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 40.6
+  band: thin
+  composite: 39.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 17.3
       weight: 0.15
-    base: 38.87
+    base: 38.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.56
+    uncapped: 38.98
   coverage:
     artifact_dirs: 24
     catalog_earned: 46.0
@@ -212,12 +209,12 @@ score:
     catalog_gap: 69.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 61.7
     contract_governance: 4.5
     contract_quality: 36.7
-    developer_ergonomics: 47.6
+    developer_ergonomics: 46.5
     discoverability: 66.7
     operational_transparency: 4.8
   needs_work:
@@ -235,9 +232,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

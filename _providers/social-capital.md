@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-11-28'
+  generated: '2026-07-22'
   label: Unknown
   method: derived
   onboarding: unknown
@@ -17,11 +17,11 @@ description: Social Capital is a technology investment firm founded in 2011 by C
   Notable investments include Slack, Box, SurveyMonkey, Wealthfront, Netskope, Intercom, Groq, Palmetto, Saildrone, and Relativity Space.
 image: https://www.socialcapital.com/favicon.ico
 layout: provider
-modified: '2026-07-17'
+modified: '2026-12-06'
 name: Social Capital
 nav: Providers
 network: true
-random_paper: 10
+random_paper: 14
 slug: social-capital
 tags:
 - Venture Capital

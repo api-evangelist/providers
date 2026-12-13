@@ -15,7 +15,7 @@ apis:
 - description: Answering Service Picker provides a comparison guide for US answering services but does not publish a machine‑readable API contract.
   name: Answering Service Picker API
   slug: api
-artifact_total: 8
+artifact_total: 7
 common:
 - group: design
   href: https://artifacts.apis.io/answeringservicepicker-com/rules/answeringservicepicker-com-rules.yml
@@ -167,7 +167,7 @@ overview: 'Answering Service Picker publishes 2 API contracts, indexed on the [A
 
 
   Answering Service Picker''s developer surface includes authentication, pricing, and 24 more developer resources.'
-random_paper: 25
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -181,11 +181,7 @@ rules:
     info: 1
     warn: 1
   slug: answeringservicepicker-com-rules
-scopes:
-- name: Answering Service Picker Scopes
-  scope_count: 0
-  slug: answeringservicepicker-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+screenshot: https://apis.io/screenshots/answeringservicepicker-com/answeringservicepicker-com-2026-12-08T192318.png
 security:
 - kind: authentication
   name: Answering Service Picker Authentication

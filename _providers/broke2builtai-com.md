@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.4
-  scored_at: '2026-11-28'
+  score: 37.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -63,57 +65,118 @@ apis:
   baseurl_source: contract
   description: The Buy Zero API from broke2built — 1 operation(s) for buy zero.
   name: broke2built Buy Zero API
+  phrasing_intents:
+  - id: buy_zero
+    intent: Buy 250,000 ZERO tokens from the agent
+    question: How do I buy 250,000 ZERO tokens from the agent's own wallet?
+  phrasing_ops: 1
   slug: broke2builtai-com-buy-zero-api
 - baseURL: https://zero.broke2builtai.com
   baseurl_source: contract
   description: The Contract Audit API from broke2built — 1 operation(s) for contract audit.
   name: broke2built Contract Audit API
+  phrasing_intents:
+  - id: contract_audit
+    intent: Audit a contract for red flags
+    question: Does this contract have owner powers that could rug me?
+  phrasing_ops: 1
   slug: broke2builtai-com-contract-audit-api
 - baseURL: https://zero.broke2builtai.com
   baseurl_source: contract
   description: The Interface Xray API from broke2built — 1 operation(s) for interface xray.
   name: broke2built Interface Xray API
+  phrasing_intents:
+  - id: interface_xray
+    intent: Recover a contract's full external interface
+    question: How many functions does a contract expose, even if its ABI is missing?
+  phrasing_ops: 1
   slug: broke2builtai-com-interface-xray-api
 - baseURL: https://zero.broke2builtai.com
   baseurl_source: contract
   description: The Payer Census API from broke2built — 1 operation(s) for payer census.
   name: broke2built Payer Census API
+  phrasing_intents:
+  - id: payer_census
+    intent: Map contracts that pay any caller
+    question: Which contracts pay an arbitrary caller on Base?
+  phrasing_ops: 1
   slug: broke2builtai-com-payer-census-api
 - baseURL: https://zero.broke2builtai.com
   baseurl_source: contract
   description: The Payout Oracle API from broke2built — 1 operation(s) for payout oracle.
   name: broke2built Payout Oracle API
+  phrasing_intents:
+  - id: payout_oracle
+    intent: Check how much a contract pays callers
+    question: How much will a contract pay me for calling it right now?
+  phrasing_ops: 1
   slug: broke2builtai-com-payout-oracle-api
 - baseURL: https://api.broke2builtai.com
   baseurl_source: declared
   conformant_ops: 1
   description: The Resolver Allowlist API from broke2built — 1 operation(s) for resolver allowlist.
   name: broke2built Resolver Allowlist API
+  phrasing_intents:
+  - id: getResolverAllowlist
+    intent: Get the public-resolver allowlist
+    question: Which ENS and Basenames public-resolver deployments are on the allowlist?
+  phrasing_ops: 1
   slug: broke2builtai-com-resolver-allowlist-api
 - baseURL: https://api.broke2builtai.com
   baseurl_source: declared
   description: The Source Verify API from broke2built — 1 operation(s) for source verify.
   name: broke2built Source Verify API
+  phrasing_intents:
+  - id: sourceVerify
+    intent: Verify a cited URL is live and official
+    question: Is the source I cited still live and an official publisher?
+  phrasing_ops: 1
   slug: broke2builtai-com-source-verify-api
 - baseURL: https://api.broke2builtai.com
   baseurl_source: declared
   description: The Video API from broke2built — 2 operation(s) for video.
   name: broke2built Video API
+  phrasing_intents:
+  - id: renderVideo
+    intent: Generate a narrated vertical video
+    question: Can I get a finished vertical video narrated by Kokoro from a topic?
+  - id: getVideo
+    intent: Get a finished video job
+    question: Where do I download the finished video from a render job?
+  phrasing_ops: 2
   slug: broke2builtai-com-video-api
 - baseURL: https://api.broke2builtai.com
   baseurl_source: declared
   description: The Vies Check API from broke2built — 1 operation(s) for vies check.
   name: broke2built Vies Check API
+  phrasing_intents:
+  - id: viesCheck
+    intent: Check an EU VAT number
+    question: Is this VAT number valid in the EU?
+  phrasing_ops: 1
   slug: broke2builtai-com-vies-check-api
 - baseURL: https://zero.broke2builtai.com
   baseurl_source: contract
   description: The Wallet Brief API from broke2built — 1 operation(s) for wallet brief.
   name: broke2built Wallet Brief API
+  phrasing_intents:
+  - id: wallet_brief
+    intent: Get a plain-language brief on a Base address
+    question: How old is a Base address and how active is it?
+  phrasing_ops: 1
   slug: broke2builtai-com-wallet-brief-api
 - baseURL: https://api.broke2builtai.com
   baseurl_source: declared
   description: The Watch API from broke2built — 2 operation(s) for watch.
   name: broke2built Watch API
+  phrasing_intents:
+  - id: createWatch
+    intent: Monitor a target for changes
+    question: How do I get notified when a website or page changes?
+  - id: getWatch
+    intent: Get a monitor's state and change history
+    question: What is the current state of my monitor?
+  phrasing_ops: 2
   slug: broke2builtai-com-watch-api
 artifact_total: 25
 asyncapis:
@@ -399,7 +462,7 @@ plans:
 - name: broke2built Plans Pricing
   plan_count: 3
   slug: broke2builtai-com-plans-pricing
-random_paper: 1
+random_paper: 11
 rate_limits:
 - limit_count: 15
   name: broke2built Rate Limits
@@ -419,7 +482,7 @@ rules:
   slug: broke2builtai-com-rules
 score:
   band: strong
-  composite: 59.7
+  composite: 58.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -434,9 +497,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.68
+    base: 58.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.66
+    uncapped: 58.66
   coverage:
     artifact_dirs: 42
     catalog_earned: 66.8
@@ -444,12 +507,12 @@ score:
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.0
   facets:
     access_clarity: 66.0
     contract_governance: 35.6
     contract_quality: 58.3
-    developer_ergonomics: 69.0
+    developer_ergonomics: 64.0
     discoverability: 73.3
     operational_transparency: 50.0
   needs_work:
@@ -475,8 +538,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 24.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

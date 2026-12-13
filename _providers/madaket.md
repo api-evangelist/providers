@@ -39,11 +39,10 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - baseURL: https://provider.madakethealth.com/provider-services
@@ -474,7 +473,7 @@ modified: '2026-08-25'
 name: Madaket
 nav: Providers
 network: true
-overview: 'Madaket publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 57 APIs, including Adverse Action API, Area Of Study API, Board API, and 54 more. Tagged areas include Company, Healthcare, Provider Data Management, Payer Enrollment, and Credentialing.
+overview: 'Madaket publishes 57 API contracts indexed on the [APIs.io](https://apis.io/) network, including Adverse Action API, Area Of Study API, Board API, and 54 more. Tagged areas include Company, Healthcare, Provider Data Management, Payer Enrollment, and Credentialing.
 
 
   The Madaket catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -488,7 +487,7 @@ plans:
 - name: Madaket Price Estimates
   plan_count: 0
   slug: madaket-price-estimates
-random_paper: 25
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: Madaket Rate Limits
@@ -508,7 +507,7 @@ rules:
   slug: madaket-rules
 score:
   band: developing
-  composite: 45.8
+  composite: 44.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -523,11 +522,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.09
+    base: 45.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.78
+    uncapped: 44.83
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 32
     catalog_earned: 61.0
     catalog_earned_first_party: 12.0
     catalog_gap: 54.0
@@ -537,11 +536,11 @@ score:
   facets:
     access_clarity: 83.0
     contract_governance: 27.3
-    contract_quality: 45.9
+    contract_quality: 42.1
     developer_ergonomics: 37.5
     discoverability: 66.1
     operational_transparency: 4.8
-  previous_composite: 45.8
+  previous_composite: 44.8
   provenance:
     conformance: derived
     contracts:
@@ -557,8 +556,8 @@ score:
     regime: Health
     regime_id: health
     score: 14.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

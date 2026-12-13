@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 87
   human_in_the_loop: 2
@@ -64,96 +66,299 @@ apis:
   conformant_ops: 1
   description: The Banks API from PortOne — 1 operation(s) for banks.
   name: PortOne Banks API
+  phrasing_intents:
+  - id: getBankInfos
+    intent: List bank information
+    question: Which Korean banks and their names can I use for payments?
+  phrasing_ops: 1
   slug: portone-banks-api
 - baseURL: https://api.portone.io
   baseurl_source: declared
   description: The Billing Keys API from PortOne — 4 operation(s) for billing keys.
   name: PortOne Billing Keys API
+  phrasing_intents:
+  - id: getBillingKeyInfos
+    intent: List billing keys
+    question: Which saved card keys have I issued?
+  - id: issueBillingKey
+    intent: Issue a billing key
+    question: How do I issue a saved card key for a customer?
+  - id: confirmBillingKey
+    intent: Confirm a billing key issue
+    question: How do I approve a billing key that is waiting for manual approval?
+  - id: confirmBillingKeyIssueAndPay
+    intent: Confirm billing key and first payment
+    question: How do I approve a billing key issue and charge the first amount in one step?
+  - id: getBillingKeyInfo
+    intent: Get a billing key
+    question: What are the details of one billing key?
+  - id: deleteBillingKey
+    intent: Delete a billing key
+    question: How do I remove a saved card key?
+  phrasing_ops: 6
   slug: portone-billing-keys-api
 - baseURL: https://api.portone.io
   baseurl_source: declared
   description: The Cash Receipts API from PortOne — 1 operation(s) for cash receipts.
   name: PortOne Cash Receipts API
+  phrasing_intents:
+  - id: getCashReceipts
+    intent: List cash receipts
+    question: How do I see all the cash receipts issued for a store?
+  - id: issueCashReceipt
+    intent: Issue a cash receipt
+    question: How do I issue a cash receipt for a completed payment?
+  phrasing_ops: 2
   slug: portone-cash-receipts-api
 - baseURL: https://api.portone.io
   baseurl_source: declared
   description: The Checkout Profiles API from PortOne — 1 operation(s) for checkout profiles.
   name: PortOne Checkout Profiles API
+  phrasing_intents:
+  - id: evaluateCheckoutProfile
+    intent: List payment methods available in a checkout profile
+    question: Which payment methods can a customer use in a checkout profile for a given amount and country?
+  phrasing_ops: 1
   slug: portone-checkout-profiles-api
 - baseURL: https://api.portone.io
   baseurl_source: declared
   description: The Identity Verifications API from PortOne — 5 operation(s) for identity verifications.
   name: PortOne Identity Verifications API
+  phrasing_intents:
+  - id: confirmIdentityVerification
+    intent: Confirm an identity verification
+    question: How do I confirm an identity verification that failed?
+  - id: resendIdentityVerification
+    intent: Resend an SMS identity verification
+    question: Can I resend the SMS code for an identity verification?
+  - id: sendIdentityVerification
+    intent: Send an identity verification
+    question: How do I send an SMS or app-based identity verification?
+  - id: getIdentityVerification
+    intent: Get one identity verification
+    question: What is the status of a specific identity verification?
+  - id: getIdentityVerifications
+    intent: List identity verification attempts
+    question: What identity verification attempts have been recorded?
+  phrasing_ops: 5
   slug: portone-identity-verifications-api
 - baseURL: https://api.portone.io
   baseurl_source: declared
   description: The Kakaopay API from PortOne — 1 operation(s) for kakaopay.
   name: PortOne Kakaopay API
+  phrasing_intents:
+  - id: getKakaopayPaymentOrder
+    intent: Check a KakaoPay order
+    question: Has a customer's KakaoPay order been placed yet?
+  phrasing_ops: 1
   slug: portone-kakaopay-api
 - baseURL: https://api.portone.io
   baseurl_source: declared
   description: The Login API from PortOne — 1 operation(s) for login.
   name: PortOne Login API
+  phrasing_intents:
+  - id: loginViaApiSecret
+    intent: Get an API token from an API secret
+    question: How do I get an API token using my API secret?
+  phrasing_ops: 1
   slug: portone-login-api
 - baseURL: https://api.portone.io
   baseurl_source: declared
   description: The Payment Events By Cursor API from PortOne — 1 operation(s) for payment events by cursor.
   name: PortOne Payment Events By Cursor API
+  phrasing_intents:
+  - id: getAllPaymentEventsByCursor
+    intent: List payment events by cursor
+    question: How do I pull all payment events in a date range using a cursor?
+  phrasing_ops: 1
   slug: portone-payment-events-by-cursor-api
 - baseURL: https://api.portone.io
   baseurl_source: declared
   description: The Payment Gateways API from PortOne — 1 operation(s) for payment gateways.
   name: PortOne Payment Gateways API
+  phrasing_intents:
+  - id: getPgCardPromotions
+    intent: List card promotions for a channel
+    question: Which card promotions are available for a given channel and amount?
+  phrasing_ops: 1
   slug: portone-payment-gateways-api
 - baseURL: https://api.portone.io
   baseurl_source: declared
   description: The Payment Reconciliations API from PortOne — 2 operation(s) for payment reconciliations.
   name: PortOne Payment Reconciliations API
+  phrasing_intents:
+  - id: getPaymentReconciliationSettlementVatReport
+    intent: Get the VAT report by settlement date
+    question: How do I get the VAT report for a settlement date?
+  - id: getPaymentReconciliationTransactionVatReport
+    intent: Get the VAT report by transaction date
+    question: How do I get the VAT report for a transaction date?
+  phrasing_ops: 2
   slug: portone-payment-reconciliations-api
 - baseURL: https://api.portone.io
   baseurl_source: declared
   description: The Payment Schedules API from PortOne — 2 operation(s) for payment schedules.
   name: PortOne Payment Schedules API
+  phrasing_intents:
+  - id: getPaymentSchedule
+    intent: Get one scheduled payment
+    question: How do I look up a single recurring payment schedule?
+  - id: getPaymentSchedules
+    intent: List scheduled payments
+    question: Which recurring payments have I scheduled?
+  - id: revokePaymentSchedules
+    intent: Cancel scheduled payments
+    question: How do I cancel recurring payments scheduled on a billing key?
+  phrasing_ops: 3
   slug: portone-payment-schedules-api
 - baseURL: https://api.portone.io
   baseurl_source: declared
   description: The Payment Sessions API from PortOne — 3 operation(s) for payment sessions.
   name: PortOne Payment Sessions API
+  phrasing_intents:
+  - id: createPaymentSession
+    intent: Create a hosted checkout session
+    question: How do I generate a hosted checkout page for a customer?
+  - id: getPaymentSession
+    intent: Get a payment session
+    question: Can I look up a payment session by its ID?
+  - id: closePaymentSession
+    intent: Close a payment session
+    question: How do I invalidate a hosted checkout session?
+  phrasing_ops: 3
   slug: portone-payment-sessions-api
 - baseURL: https://api.portone.io
   baseurl_source: declared
   description: The Payments API from PortOne — 18 operation(s) for payments.
   name: PortOne Payments API
+  phrasing_intents:
+  - id: payWithBillingKey
+    intent: Pay a customer with a billing key
+    question: How do I charge a customer using a billing key they already saved?
+  - id: cancelPayment
+    intent: Cancel a payment
+    question: How do I refund part of a payment?
+  - id: stopPaymentCancellation
+    intent: Cancel a pending payment cancellation
+    question: How do I stop a payment cancellation that is still pending?
+  - id: capturePayment
+    intent: Capture a payment manually
+    question: How do I capture a payment that was authorized but not yet captured?
+  - id: cancelCashReceiptByPaymentId
+    intent: Cancel a cash receipt
+    question: How do I cancel a cash receipt I issued by mistake?
+  - id: getCashReceiptByPaymentId
+    intent: Get a cash receipt
+    question: What is the cash receipt number for a payment?
+  - id: confirmPayment
+    intent: Confirm an authenticated payment
+    question: How do I confirm a payment that was waiting for manual approval?
+  - id: confirmEscrow
+    intent: Confirm an escrow purchase
+    question: How do I confirm an escrow payment so the buyer gets the goods?
+  phrasing_ops: 19
   slug: portone-payments-api
 - baseURL: https://api.portone.io
   baseurl_source: declared
   description: The Payments By Cursor API from PortOne — 1 operation(s) for payments by cursor.
   name: PortOne Payments By Cursor API
+  phrasing_intents:
+  - id: getAllPaymentsByCursor
+    intent: List payments in a date range (cursor)
+    question: How do I list every payment made in a date range using cursor pagination?
+  phrasing_ops: 1
   slug: portone-payments-by-cursor-api
 - baseURL: https://api.portone.io
   baseurl_source: declared
   description: The Paymentwall API from PortOne — 1 operation(s) for paymentwall.
   name: PortOne Paymentwall API
+  phrasing_intents:
+  - id: confirmPaymentwallDelivery
+    intent: Confirm delivery for a paymentwall transaction
+    question: How do I confirm delivery for a paymentwall transaction?
+  phrasing_ops: 1
   slug: portone-paymentwall-api
 - baseURL: https://api.portone.io
   baseurl_source: declared
   description: The Platform API from PortOne — 44 operation(s) for platform.
   name: PortOne Platform API
+  phrasing_intents:
+  - id: getPlatformAccountTransfers
+    intent: List account transfers
+    question: How do I see the account transfers made to my platform?
+  - id: archivePlatformAdditionalFeePolicy
+    intent: Archive an additional fee policy
+    question: How do I archive an additional fee policy?
+  - id: recoverPlatformAdditionalFeePolicy
+    intent: Restore an archived additional fee policy
+    question: How do I restore an archived additional fee policy?
+  - id: getPlatformAdditionalFeePolicySchedule
+    intent: View a fee policy's scheduled update
+    question: When is a scheduled update to my additional fee policy going to apply?
+  - id: rescheduleAdditionalFeePolicy
+    intent: Reschedule a fee policy's update
+    question: How do I move up the date a scheduled fee policy change takes effect?
+  - id: scheduleAdditionalFeePolicy
+    intent: Schedule an additional fee policy update
+    question: How do I schedule an update to an additional fee policy for a later date?
+  - id: cancelPlatformAdditionalFeePolicySchedule
+    intent: Cancel a fee policy's scheduled update
+    question: How do I cancel a scheduled change to an additional fee policy?
+  - id: getPlatformAdditionalFeePolicy
+    intent: Get an additional fee policy
+    question: How do I view one additional fee policy?
+  phrasing_ops: 66
   slug: portone-platform-api
 - baseURL: https://api.portone.io
   baseurl_source: declared
   description: The Promotions API from PortOne — 1 operation(s) for promotions.
   name: PortOne Promotions API
+  phrasing_intents:
+  - id: getPromotion
+    intent: Get a promotion
+    question: How do I look up one promotion by its ID?
+  phrasing_ops: 1
   slug: portone-promotions-api
 - baseURL: https://api.portone.io
   baseurl_source: declared
   description: The Token API from PortOne — 1 operation(s) for token.
   name: PortOne Token API
+  phrasing_intents:
+  - id: refreshToken
+    intent: Refresh a token with its refresh token
+    question: How do I get a new access token when my current one expires?
+  phrasing_ops: 1
   slug: portone-token-api
 - baseURL: https://api.iamport.kr
   baseurl_source: declared
   description: The B2B API from PortOne — 26 operation(s) for b2b.
   name: PortOne B2B API
+  phrasing_intents:
+  - id: getB2bBulkTaxInvoice
+    intent: Get a bulk tax invoice
+    question: How do I look up a bulk tax invoice by its ID?
+  - id: getB2bBusinessInfos
+    intent: Look up business registration info
+    question: How do I check the registration details of several companies at once?
+  - id: getB2bCounterpartyCertificateRegistrationUrl
+    intent: Get a URL to register a business certificate
+    question: Where do I send a business's certificate for registration?
+  - id: validateB2bCounterpartyCertificate
+    intent: Validate a business certificate
+    question: How do I check that a company's uploaded certificate is valid?
+  - id: getB2bCounterpartyCertificate
+    intent: Get a business's certificate
+    question: What certificate has a company uploaded?
+  - id: getB2bCounterparty
+    intent: Look up a business partner
+    question: How do I find a business partner by its ID?
+  - id: deleteB2bCounterparty
+    intent: Delete a business partner
+    question: How do I remove a business partner from my B2B system?
+  - id: updateB2bCounterparty
+    intent: Update a business partner's details
+    question: How do I change a business partner's address or contact?
+  phrasing_ops: 31
   slug: portone-b2-b-api
 artifact_total: 72
 asyncapis:
@@ -498,7 +703,7 @@ plans:
 - name: PortOne Plans Pricing
   plan_count: 5
   slug: portone-plans-pricing
-random_paper: 21
+random_paper: 19
 rate_limits:
 - limit_count: 3
   name: PortOne Rate Limits
@@ -518,7 +723,7 @@ rules:
   slug: portone-rules
 score:
   band: strong
-  composite: 56.5
+  composite: 56.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -533,9 +738,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.35
+    base: 56.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.47
+    uncapped: 56.57
   coverage:
     artifact_dirs: 38
     catalog_earned: 59.5
@@ -543,12 +748,12 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 62.7
-    developer_ergonomics: 81.5
+    developer_ergonomics: 82.0
     discoverability: 71.7
     operational_transparency: 50.0
   jurisdiction:
@@ -575,8 +780,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 25.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

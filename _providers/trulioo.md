@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.5
-  scored_at: '2026-11-28'
+  score: 54.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -987,6 +989,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/trulioo-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/trulioo/trulioo-mcp
 created: '2026-05-25'
 description: Trulioo is a Vancouver-based global identity verification platform that operates GlobalGateway, a single-API gateway into 450+ data sources across 195+ countries for person verification (KYC), business verification (KYB), watchlist and PEP screening, identity document verification (DocV), biometric face match, and fraud-intelligence risk scoring. The Trulioo Platform layers Workflow Studio (hosted and low-code), reusable end-client profiles, event-driven webhooks, native mobile and web capture SDKs, and an MCP server on top of the underlying Verifications and Business APIs.
 examples:
@@ -1102,12 +1108,12 @@ overview: 'Trulioo publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Trulioo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Trulioo''s developer surface includes changelog, sandbox, authentication, documentation, getting-started guide, API reference, status page, and 105 more developer resources.'
+  Trulioo''s developer surface includes changelog, sandbox, authentication, documentation, getting-started guide, API reference, status page, and 106 more developer resources.'
 plans:
 - name: Trulioo Plans Pricing
   plan_count: 0
   slug: trulioo-plans-pricing
-random_paper: 2
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: Trulioo Rate Limits
@@ -1143,7 +1149,7 @@ scopes:
   summary_line: 12 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 71.5
+  composite: 70.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1158,24 +1164,24 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 65.05
+    base: 64.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.52
+    uncapped: 70.63
   coverage:
-    artifact_dirs: 48
+    artifact_dirs: 49
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.9
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
     contract_quality: 70.0
-    developer_ergonomics: 89.3
+    developer_ergonomics: 87.2
     discoverability: 78.3
-    operational_transparency: 85.7
+    operational_transparency: 82.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1200,8 +1206,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 50.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

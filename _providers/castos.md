@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 4.5
-  scored_at: '2026-11-28'
+  score: 7.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The Castos API allows managing podcasts, episodes, and private subscribers.
@@ -156,6 +158,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/castos-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://castos.com/.well-known/agent-skills/index.json
 created: '2026-10-28'
 description: Castos provides podcast hosting and publishing services, offering tools for creators to launch, grow, and monetize their shows. Their platform includes podcast hosting, hybrid and private podcasting solutions, YouTube republishing, analytics, customizable websites, transcription, AI assistance, and mobile apps. Castos serves businesses, agencies, churches, universities, and nonprofits, with features like commerce, advertising, and enterprise solutions.
 image: https://images-cdn.castos.com/2026/10/castos-default-og.webp
@@ -167,15 +173,15 @@ network: true
 overview: 'Castos is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Podcasts, Hosting, Media, Analytics, and Enterprise.
 
 
-  Castos'' developer surface includes documentation, API reference, engineering blog, pricing, support, getting-started guide, and 18 more developer resources.'
+  Castos'' developer surface includes documentation, API reference, engineering blog, pricing, support, getting-started guide, and 19 more developer resources.'
 plans:
 - name: Castos Plans Pricing
   plan_count: 4
   slug: castos-plans-pricing
-random_paper: 3
+random_paper: 9
 score:
   band: thin
-  composite: 33.8
+  composite: 34.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -184,9 +190,9 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 34.17
+    base: 35.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.81
+    uncapped: 34.91
   coverage:
     artifact_dirs: 17
     catalog_earned: 49.0
@@ -194,12 +200,12 @@ score:
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 83.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 35.7
+    developer_ergonomics: 41.2
     discoverability: 85.7
     operational_transparency: 14.3
   needs_work:
@@ -217,8 +223,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

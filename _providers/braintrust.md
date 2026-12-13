@@ -19,16 +19,17 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
@@ -37,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.3
-  scored_at: '2026-11-28'
+  score: 52.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 101
   human_in_the_loop: 0
@@ -54,11 +56,11 @@ agentic_access:
   operation_count: 226
   slug: braintrust-agentic-access
   summary_line: 226 operations · 101 acting
-api_count: 1
+api_count: 2
 apis:
-- description: The Braintrust REST API provides programmatic access to projects, experiments, datasets, prompts, functions, logs, and organization resources. It supports both US (api.braintrust.dev) and EU (api-eu.b
-  name: Braintrust API
-  slug: braintrust-api
+- description: Primary Braintrust API covering core endpoints.
+  name: Braintrust Main API
+  slug: braintrust-main-api
 - baseURL: https://api.braintrust.dev
   baseurl_source: declared
   conformant_ops: 0
@@ -678,6 +680,16 @@ apis:
   slug: braintrust-projectgroups-api
 - baseURL: https://api.braintrust.dev
   baseurl_source: declared
+  description: The CustomColumns API from Braintrust, for customcolumns.
+  name: Braintrust Custom Columns API
+  slug: braintrust-customcolumns-api
+- baseURL: https://api.braintrust.dev
+  baseurl_source: declared
+  description: The Ingest keys API from Braintrust, for ingest keys.
+  name: Braintrust Ingest keys API
+  slug: braintrust-ingest-keys-api
+- baseURL: https://api.braintrust.dev
+  baseurl_source: declared
   description: The API Keys API from Braintrust — 2 operation(s) for api keys.
   name: Braintrust API Keys API
   phrasing_intents:
@@ -788,7 +800,7 @@ apis:
     question: What happens when I permanently remove a service token I no longer need?
   phrasing_ops: 4
   slug: braintrust-service-tokens-api
-artifact_total: 70
+artifact_total: 165
 collections:
 - collection_type: open
   name: Braintrust Acls API
@@ -879,6 +891,114 @@ collections:
   slug: open-braintrust
 common:
 - group: operate
+  title: ''
+  type: Support
+  url: https://support.braintrust.dev/
+- group: design
+  href: https://artifacts.apis.io/braintrust/rules/braintrust-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/braintrust-rules.yml
+- group: design
+  href: https://artifacts.apis.io/braintrust/json-ld/braintrust-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/braintrust-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/braintrust/vocabulary/braintrust-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/braintrust-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/braintrust/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/braintrust/data-model/braintrust-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/braintrust-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/braintrust/errors/braintrust-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/braintrust-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/braintrust/conformance/braintrust-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/braintrust-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/braintrust/overlays/braintrust-acls-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/braintrust-acls-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/braintrust/llms/braintrust-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/braintrust-llms.txt
+- group: other
+  href: https://artifacts.apis.io/braintrust/a2a/braintrust-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/braintrust-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/braintrust/mcp/braintrust-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/braintrust-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/braintrust/well-known/braintrust-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/braintrust-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/braintrust/hosts/braintrust-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/braintrust-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/braintrust/integrations/braintrust-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/braintrust-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/braintrust/vendors/braintrust-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/braintrust-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/braintrust/packages/braintrust-packages.yml
+  title: ''
+  type: Packages
+  url: packages/braintrust-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.braintrust.dev/
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://www.braintrust.dev/playground
+- group: start
+  title: ''
+  type: Login
+  url: https://www.braintrust.dev/signin
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.braintrust.dev/sdks/typescript/quickstart
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://api.braintrust.dev`
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.braintrust.dev/reference
+- group: operate
   href: https://artifacts.apis.io/braintrust/rate-limits/braintrust-rate-limits.yml
   title: ''
   type: RateLimits
@@ -953,14 +1073,6 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.braintrust.dev/legal/privacy
-- group: other
-  title: ''
-  type: X
-  url: https://x.com/braintrustdata
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/braintrustdata
 - group: operate
   title: ''
   type: ChangeLog
@@ -981,6 +1093,273 @@ finops:
   slug: braintrust-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/braintrust.png
+json_schemas:
+- name: AclBatchUpdateRequest
+  property_count: 2
+  slug: braintrust-acl-batch-update-request
+- name: AclBatchUpdateResponse
+  property_count: 2
+  slug: braintrust-acl-batch-update-response
+- name: AclItem
+  property_count: 7
+  slug: braintrust-acl-item
+- name: Acl
+  property_count: 10
+  slug: braintrust-acl
+- name: Agent
+  property_count: 9
+  slug: braintrust-agent
+- name: AISecret
+  property_count: 10
+  slug: braintrust-aisecret
+- name: ApiKey
+  property_count: 9
+  slug: braintrust-api-key
+- name: CreateAgent
+  property_count: 4
+  slug: braintrust-create-agent
+- name: CreateAISecret
+  property_count: 5
+  slug: braintrust-create-aisecret
+- name: CreateCustomColumn
+  property_count: 6
+  slug: braintrust-create-custom-column
+- name: CreateDataset
+  property_count: 5
+  slug: braintrust-create-dataset
+- name: CreateDatasetSnapshot
+  property_count: 4
+  slug: braintrust-create-dataset-snapshot
+- name: CreateEnvironment
+  property_count: 4
+  slug: braintrust-create-environment
+- name: CreateExperiment
+  property_count: 14
+  slug: braintrust-create-experiment
+- name: CreateFunction
+  property_count: 10
+  slug: braintrust-create-function
+- name: CreateGroup
+  property_count: 5
+  slug: braintrust-create-group
+- name: CreateMCPServer
+  property_count: 4
+  slug: braintrust-create-mcpserver
+- name: CreateOrgAutomation
+  property_count: 4
+  slug: braintrust-create-org-automation
+- name: CreateProjectAutomation
+  property_count: 4
+  slug: braintrust-create-project-automation
+- name: CreateProjectGroup
+  property_count: 3
+  slug: braintrust-create-project-group
+- name: CreateProject
+  property_count: 3
+  slug: braintrust-create-project
+- name: CreateProjectScore
+  property_count: 6
+  slug: braintrust-create-project-score
+- name: CreateProjectTag
+  property_count: 4
+  slug: braintrust-create-project-tag
+- name: CreatePrompt
+  property_count: 7
+  slug: braintrust-create-prompt
+- name: CreateRole
+  property_count: 5
+  slug: braintrust-create-role
+- name: CreateSpanIFrame
+  property_count: 5
+  slug: braintrust-create-span-iframe
+- name: CrossObjectInsertRequest
+  property_count: 3
+  slug: braintrust-cross-object-insert-request
+- name: CrossObjectInsertResponse
+  property_count: 3
+  slug: braintrust-cross-object-insert-response
+- name: CustomColumn
+  property_count: 8
+  slug: braintrust-custom-column
+- name: Dataset
+  property_count: 10
+  slug: braintrust-dataset
+- name: DatasetSnapshot
+  property_count: 6
+  slug: braintrust-dataset-snapshot
+- name: DeleteAISecret
+  property_count: 2
+  slug: braintrust-delete-aisecret
+- name: DeleteServiceToken
+  property_count: 1
+  slug: braintrust-delete-service-token
+- name: EnvVar
+  property_count: 12
+  slug: braintrust-env-var
+- name: Environment
+  property_count: 7
+  slug: braintrust-environment
+- name: Experiment
+  property_count: 18
+  slug: braintrust-experiment
+- name: FeedbackProjectLogsEventRequest
+  property_count: 1
+  slug: braintrust-feedback-project-logs-event-request
+- name: FeedbackResponseSchema
+  property_count: 1
+  slug: braintrust-feedback-response-schema
+- name: FetchDatasetEventsResponse
+  property_count: 2
+  slug: braintrust-fetch-dataset-events-response
+- name: FetchEventsRequest
+  property_count: 5
+  slug: braintrust-fetch-events-request
+- name: FetchExperimentEventsResponse
+  property_count: 2
+  slug: braintrust-fetch-experiment-events-response
+- name: FetchProjectLogsEventsResponse
+  property_count: 2
+  slug: braintrust-fetch-project-logs-events-response
+- name: Function
+  property_count: 16
+  slug: braintrust-function
+- name: Group
+  property_count: 9
+  slug: braintrust-group
+- name: IngestKey
+  property_count: 6
+  slug: braintrust-ingest-key
+- name: InsertEventsResponse
+  property_count: 1
+  slug: braintrust-insert-events-response
+- name: InsertProjectLogsEventRequest
+  property_count: 1
+  slug: braintrust-insert-project-logs-event-request
+- name: InvokeApi
+  property_count: 12
+  slug: braintrust-invoke-api
+- name: MCPServer
+  property_count: 8
+  slug: braintrust-mcpserver
+- name: OrgAutomation
+  property_count: 7
+  slug: braintrust-org-automation
+- name: Organization
+  property_count: 9
+  slug: braintrust-organization
+- name: PatchAgent
+  property_count: 3
+  slug: braintrust-patch-agent
+- name: PatchAISecret
+  property_count: 4
+  slug: braintrust-patch-aisecret
+- name: PatchCustomColumn
+  property_count: 2
+  slug: braintrust-patch-custom-column
+- name: PatchDataset
+  property_count: 4
+  slug: braintrust-patch-dataset
+- name: PatchDatasetSnapshot
+  property_count: 2
+  slug: braintrust-patch-dataset-snapshot
+- name: PatchEnvironment
+  property_count: 3
+  slug: braintrust-patch-environment
+- name: PatchExperiment
+  property_count: 12
+  slug: braintrust-patch-experiment
+- name: PatchFunction
+  property_count: 5
+  slug: braintrust-patch-function
+- name: PatchGroup
+  property_count: 6
+  slug: braintrust-patch-group
+- name: PatchMCPServer
+  property_count: 3
+  slug: braintrust-patch-mcpserver
+- name: PatchOrgAutomation
+  property_count: 3
+  slug: braintrust-patch-org-automation
+- name: PatchOrganizationMembersOutput
+  property_count: 4
+  slug: braintrust-patch-organization-members-output
+- name: PatchOrganizationMembers
+  property_count: 4
+  slug: braintrust-patch-organization-members
+- name: PatchOrganization
+  property_count: 7
+  slug: braintrust-patch-organization
+- name: PatchProjectAutomation
+  property_count: 3
+  slug: braintrust-patch-project-automation
+- name: PatchProjectGroup
+  property_count: 4
+  slug: braintrust-patch-project-group
+- name: PatchProject
+  property_count: 4
+  slug: braintrust-patch-project
+- name: PatchProjectScore
+  property_count: 5
+  slug: braintrust-patch-project-score
+- name: PatchProjectTag
+  property_count: 3
+  slug: braintrust-patch-project-tag
+- name: PatchPrompt
+  property_count: 5
+  slug: braintrust-patch-prompt
+- name: PatchRole
+  property_count: 6
+  slug: braintrust-patch-role
+- name: PatchSpanIFrame
+  property_count: 4
+  slug: braintrust-patch-span-iframe
+- name: ProjectAutomation
+  property_count: 8
+  slug: braintrust-project-automation
+- name: ProjectGroup
+  property_count: 8
+  slug: braintrust-project-group
+- name: Project
+  property_count: 8
+  slug: braintrust-project
+- name: ProjectScore
+  property_count: 10
+  slug: braintrust-project-score
+- name: ProjectTag
+  property_count: 8
+  slug: braintrust-project-tag
+- name: Prompt
+  property_count: 13
+  slug: braintrust-prompt
+- name: Role
+  property_count: 9
+  slug: braintrust-role
+- name: RunEval
+  property_count: 24
+  slug: braintrust-run-eval
+- name: ServiceToken
+  property_count: 8
+  slug: braintrust-service-token
+- name: SpanIFrame
+  property_count: 9
+  slug: braintrust-span-iframe
+- name: SummarizeDatasetResponse
+  property_count: 5
+  slug: braintrust-summarize-dataset-response
+- name: SummarizeExperimentResponse
+  property_count: 7
+  slug: braintrust-summarize-experiment-response
+- name: User
+  property_count: 6
+  slug: braintrust-user
+- name: View
+  property_count: 10
+  slug: braintrust-view
+jsonld:
+- class_count: 120
+  name: Braintrust Context
+  property_count: 234
+  slug: braintrust-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at api.braintrust.dev over HTTP.
@@ -990,13 +1369,13 @@ modified: '2026-05-23'
 name: Braintrust
 nav: Providers
 network: true
-overview: 'Braintrust publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including AiSecrets API, CORS API, CrossObject API, and 29 more. Tagged areas include Artificial Intelligence, LLM, Observability, Evaluation, and Experiments.
+overview: 'Braintrust publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including AiSecrets API, CORS API, CrossObject API, and 31 more. Tagged areas include Artificial Intelligence, LLM, Observability, Evaluation, and Experiments.
 
 
-  The Braintrust catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Braintrust catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Braintrust''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, and 16 more developer resources.'
+  Braintrust''s developer surface includes support, sandbox, getting-started guide, API reference, authentication, documentation, engineering blog, and 35 more developer resources.'
 plans:
 - name: Braintrust Plans Pricing
   plan_count: 3
@@ -1011,30 +1390,30 @@ rate_limits:
   slug: braintrust-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 105
+  effective_rule_count: 107
   extends:
   - spectral:oas
   name: Braintrust API Rules
-  rule_count: 64
+  rule_count: 66
   severity_counts:
     error: 46
     hint: 0
-    info: 2
-    warn: 16
+    info: 3
+    warn: 17
   slug: braintrust-rules
 score:
-  band: developing
-  composite: 47.3
+  band: strong
+  composite: 65.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.86
+      contribution: -0.09
       facet: regulatory
       mean: 17.9
-      score: 5.5
+      score: 17.3
       weight: 0.15
     - against: base
-      contribution: -2.39
+      contribution: -4.19
       facet: open_source
       score: 25.0
       weight: 0.1
@@ -1044,24 +1423,24 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 48.89
+    base: 66.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.27
+    uncapped: 65.28
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 58.5
+    artifact_dirs: 39
+    catalog_earned: 79.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 56.5
+    catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 17.4
   facets:
-    access_clarity: 55.3
-    contract_governance: 13.6
-    contract_quality: 60.5
-    developer_ergonomics: 52.4
+    access_clarity: 72.3
+    contract_governance: 22.0
+    contract_quality: 81.3
+    developer_ergonomics: 85.3
     discoverability: 75.0
-    operational_transparency: 23.8
+    operational_transparency: 38.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -1071,24 +1450,26 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 47.3
+  previous_composite: 47.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 60
+      marker_coverage: 93.9
+      total: 33
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 5.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 33.3
@@ -1102,6 +1483,18 @@ security:
   name: Braintrust Domain Security
   slug: braintrust-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 5
+skills:
+- name: braintrust-create-and-invoke-function
+  slug: braintrust-create-and-invoke-function
+- name: braintrust-create-project
+  slug: braintrust-create-project
+- name: braintrust-dataset-create-and-populate
+  slug: braintrust-dataset-create-and-populate
+- name: braintrust-insert-and-fetch-logs
+  slug: braintrust-insert-and-fetch-logs
+- name: braintrust-service-token-management
+  slug: braintrust-service-token-management
 slug: braintrust
 tags:
 - Artificial Intelligence

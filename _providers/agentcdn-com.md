@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-28'
+  score: 32.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: AgentCDN account and public APIs for video management and AI access
@@ -163,6 +165,10 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/agentcdn-com-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://agentcdn.com/.well-known/agent-skills/index.json
 created: '2026-10-31'
 description: AgentCDN provides a platform that makes video libraries usable by AI assistants. Their solution enables AI applications like ChatGPT or Claude to retrieve and play specific video segments in response to user queries, enhancing content accessibility and interaction. The service offers tools for video understanding, geo-targeting, SEO, and integration via APIs, targeting creators, brands, and developers looking to embed video intelligence into their products.
 image: https://agentcdn.com/og/home.png
@@ -177,12 +183,12 @@ overview: 'AgentCDN is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The AgentCDN catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  AgentCDN''s developer surface includes authentication, API reference, documentation, pricing, getting-started guide, support, and 18 more developer resources.'
+  AgentCDN''s developer surface includes authentication, API reference, documentation, pricing, getting-started guide, support, and 19 more developer resources.'
 plans:
 - name: AgentCDN Plans Pricing
   plan_count: 3
   slug: agentcdn-com-plans-pricing
-random_paper: 4
+random_paper: 24
 score:
   band: developing
   composite: 47.2
@@ -194,11 +200,11 @@ score:
       mean: 15.1
       score: 28.2
       weight: 0.15
-    base: 45.19
+    base: 45.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.16
+    uncapped: 47.22
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -209,7 +215,7 @@ score:
     access_clarity: 66.0
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 54.8
+    developer_ergonomics: 55.1
     discoverability: 85.7
     operational_transparency: 16.7
   previous_composite: 47.2
@@ -222,13 +228,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/agentcdn-com/agentcdn-com-2026-12-08T091613.png
 security:
 - kind: authentication
   name: AgentCDN Authentication

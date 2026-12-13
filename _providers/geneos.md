@@ -16,13 +16,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-28'
+  score: 29.1
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'JSON over HTTP(S) service exposed by the Geneos Gateway so third-party applications can run commands, list available commands and command targets, resolve XPath targets, snapshot a dataview, read the '
@@ -65,6 +67,26 @@ apis:
   baseurl_source: declared
   description: REST API plug-in
   name: Geneos REST API
+  phrasing_intents:
+  - id: putManagedEntityByMeSampler{sampler}(type)DataviewByDataview
+    intent: Create or update a dataview
+    question: How do I create a dataview that outputs JSON from a REST API sampler?
+  - id: deleteManagedEntityByMeSampler{sampler}(type)DataviewByDataview
+    intent: Delete a dataview
+    question: How do I delete a dataview created by a REST API sampler?
+  - id: putManagedEntityByMeSampler{sampler}(type)DataviewByDataviewRowByRow
+    intent: Create or update a row in a dataview
+    question: How do I add a row of data to a dataview from a REST API sampler?
+  - id: deleteManagedEntityByMeSampler{sampler}(type)DataviewByDataviewRowByRow
+    intent: Delete a row from a dataview
+    question: How do I delete a row from a dataview created by a REST API sampler?
+  - id: putManagedEntityByMeSampler{sampler}(type)StreamByStream
+    intent: Publish data to a Netprobe stream
+    question: How do I send messages to a Netprobe stream from a REST API sampler?
+  - id: getHealthcheck
+    intent: Check the REST API server
+    question: Is the REST API server up and accepting messages?
+  phrasing_ops: 6
   slug: geneos-rest-api-api
 artifact_total: 16
 common:
@@ -309,7 +331,7 @@ plans:
 - name: Geneos Plans Pricing
   plan_count: 0
   slug: geneos-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 5
   name: Geneos Rate Limits
@@ -329,7 +351,7 @@ rules:
   slug: geneos-rules
 score:
   band: strong
-  composite: 63.2
+  composite: 63.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -344,9 +366,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 57.57
+    base: 57.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.22
+    uncapped: 63.3
   coverage:
     artifact_dirs: 38
     catalog_earned: 48.5
@@ -354,12 +376,12 @@ score:
     catalog_gap: 66.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 57.4
     contract_governance: 31.8
     contract_quality: 45.6
-    developer_ergonomics: 80.4
+    developer_ergonomics: 80.8
     discoverability: 64.3
     operational_transparency: 64.3
   previous_composite: 63.2
@@ -378,8 +400,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

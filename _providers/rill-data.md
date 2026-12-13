@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -44,14 +46,40 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.8
-  scored_at: '2026-11-28'
+  score: 42.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.rilldata.com
   baseurl_source: declared
   description: The Orgs API from Rill Data — 17 operation(s) for orgs.
   name: Rill Data Orgs API
+  phrasing_intents:
+  - id: AdminService_ListOrganizations
+    intent: List organizations
+    question: Which organizations does the admin currently manage?
+  - id: AdminService_CreateOrganization
+    intent: Create an organization
+    question: How do I create a new organization for my Rill Cloud account?
+  - id: AdminService_DeleteOrganization
+    intent: Delete an organization
+    question: How do I delete an organization?
+  - id: AdminService_GetOrganization
+    intent: Get an organization
+    question: What are the details of one organization?
+  - id: AdminService_UpdateOrganization
+    intent: Update an organization
+    question: How do I change an organization's billing email or default role?
+  - id: AdminService_ListOrganizationInvites
+    intent: List pending organization invites
+    question: Who has been invited to an organization but not accepted yet?
+  - id: AdminService_ListOrganizationMemberUsers
+    intent: List members of an organization
+    question: Which users are members of an organization?
+  - id: AdminService_AddOrganizationMemberUser
+    intent: Invite a user to an organization
+    question: How do I invite a user to an organization?
+  phrasing_ops: 33
   slug: rill-data-orgs-api
 artifact_total: 13
 collections:
@@ -200,6 +228,18 @@ common:
   title: ''
   type: Attestations
   url: compliance/rill-data-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/rilldata/agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/rilldata/claude-usage
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/rilldata/rill
 created: '2026-07-17'
 description: Rill Data builds Rill, an operational business-intelligence tool for fast, exploratory dashboards on large event and time-series data. Developers connect data sources, model last-mile transformations in SQL/YAML, define a governed metrics layer, and publish interactive dashboards — locally with the free Rill Developer app or hosted on Rill Cloud. Rill is open source (Go/TypeScript) and exposes a Protobuf-defined admin API over gRPC/Connect and JSON/HTTP at api.rilldata.com, a first-party CLI, embeddable dashboards, custom data APIs, and an official hosted Model Context Protocol (MCP) server that lets LLMs query its governed metrics views. Rill Data is a portfolio company of Bloomberg Beta, DCVC, and Sierra Ventures.
 finops:
@@ -226,7 +266,7 @@ overview: 'Rill Data publishes 1 API contract indexed on the [APIs.io](https://a
   The Rill Data catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Rill Data''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 24 more developer resources.'
+  Rill Data''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 27 more developer resources.'
 plans:
 - name: Rill Data Plans Pricing
   plan_count: 3
@@ -234,7 +274,7 @@ plans:
 - name: Rill Data Price Estimates
   plan_count: 0
   slug: rill-data-price-estimates
-random_paper: 6
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -255,7 +295,7 @@ scopes:
   summary_line: 1 scope · authorizationCode/deviceCode
 score:
   band: strong
-  composite: 56.2
+  composite: 55.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -270,9 +310,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.78
+    base: 54.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.22
+    uncapped: 55.46
   coverage:
     artifact_dirs: 38
     catalog_earned: 56.5
@@ -280,14 +320,14 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.7
   facets:
     access_clarity: 70.2
     contract_governance: 31.8
     contract_quality: 47.7
-    developer_ergonomics: 66.1
+    developer_ergonomics: 66.9
     discoverability: 68.3
-    operational_transparency: 38.1
+    operational_transparency: 31.0
   previous_composite: 56.2
   provenance:
     conformance: first-party
@@ -304,8 +344,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

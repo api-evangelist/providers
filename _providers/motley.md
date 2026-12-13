@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.3
-  scored_at: '2026-11-28'
+  score: 34.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: SLayer is Motley's open-core, agent-first semantic layer and query engine. Agents and applications describe measures, dimensions, and filters and SLayer compiles and runs the correct SQL across many d
@@ -221,6 +223,26 @@ common:
   title: ''
   type: DataLicense
   url: data-license/motley-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/motleyai/living-architecture
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/motleyai/motley-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/motleyai/motley-skills-directory
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/motleyai/claude-configs
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/motleyai/bird-agents
 created: '2026-07-17'
 description: 'Motley is a Zurich-based company building a governed semantic layer for AI agents and business intelligence. Its open-core product, SLayer (motley-slayer), is a lightweight, agent-first semantic layer and query engine: teams model measures, dimensions, and filters once, and SLayer generates and executes correct SQL across Postgres, MySQL, Snowflake, BigQuery, ClickHouse, DuckDB and more — exposed over MCP, a REST API, a CLI, a Python client, Apache Arrow Flight SQL, and a Postgres facade for BI tools. Motley Cloud adds the managed production layer on top: hosting, OAuth-based access control, row-level security, versioning, and a governed reporting engine that turns agent queries into reports, charts, documents, and presentations. Founded by Egor Kraev (ex-Head of AI at Wise), Artemy Belousov, and Yann Ranchere; backed by Seedcamp.'
 image: https://raw.githubusercontent.com/MotleyAI/slayer/main/docs/images/slayer-hero.png
@@ -236,8 +258,8 @@ network: true
 overview: 'Motley is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Semantic Layer, Business Intelligence, Analytics, and AI Agents.
 
 
-  Motley''s developer surface includes engineering blog, documentation, API reference, getting-started guide, pricing, signup flow, support, and 31 more developer resources.'
-random_paper: 16
+  Motley''s developer surface includes engineering blog, documentation, API reference, getting-started guide, pricing, signup flow, support, and 36 more developer resources.'
+random_paper: 22
 scopes:
 - name: Motley Scopes
   scope_count: 7
@@ -255,13 +277,13 @@ score:
       score: 28.4
       weight: 0.15
     - against: base
-      contribution: 1.47
+      contribution: 1.46
       facet: open_source
       score: 50.0
       weight: 0.1
-    base: 35.31
+    base: 35.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.77
+    uncapped: 38.83
   coverage:
     artifact_dirs: 23
     catalog_earned: 37.0
@@ -274,7 +296,7 @@ score:
     access_clarity: 38.3
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 85.7
+    developer_ergonomics: 86.0
     discoverability: 75.0
     operational_transparency: 19.0
   jurisdiction:
@@ -299,8 +321,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 71.5
-  scored_at: '2026-11-28'
+  score: 71.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -53,53 +55,161 @@ agentic_access:
   operation_count: 45
   slug: compabase-agentic-access
   summary_line: 45 operations · 2 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://compabase.com/api/v1/
   baseurl_source: declared
   description: The Companies API from Compabase — 14 operation(s) for companies.
   name: Compabase Companies API
+  phrasing_intents:
+  - id: getCompanies
+    intent: Search and list Polish companies
+    question: How do I find companies in Poland by name, KRS or NIP?
+  - id: getCompaniesCount
+    intent: Count companies matching filters
+    question: How many companies match my search filters?
+  - id: getCompaniesKrsByKrs
+    intent: Get a company's full profile by KRS
+    question: What is the full profile of a company with a KRS number?
+  - id: getCompaniesKrsByKrsStructurePeople
+    intent: Get a company's ownership and management
+    question: Who owns a company and who are its managers?
+  - id: getCompaniesKrsByKrsConnections
+    intent: Get a company's network connections
+    question: Which companies and people are connected to a company?
+  - id: getCompaniesKrsByKrsStatus
+    intent: Check a company's legal status
+    question: Is a company still active, in bankruptcy or liquidation?
+  - id: getCompaniesKrsByKrsGroup
+    intent: Get a company's corporate group
+    question: Which companies are in a company's corporate group?
+  - id: getCompaniesExport
+    intent: Export companies in bulk
+    question: Can I export a large list of companies with contact emails?
+  phrasing_ops: 9
   slug: compabase-companies-api
 - baseURL: https://compabase.com/api/v1/
   baseurl_source: declared
   conformant_ops: 1
   description: The Health API from Compabase — 1 operation(s) for health.
   name: Compabase Health API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check the API v1 health endpoint
+    question: Is the Compabase API v1 up right now?
+  phrasing_ops: 1
   slug: compabase-health-api
 - baseURL: https://compabase.com/api/v1/
   baseurl_source: declared
   description: The Persons API from Compabase — 2 operation(s) for persons.
   name: Compabase Persons API
+  phrasing_intents:
+  - id: getPersonsSearch
+    intent: Search people by name
+    question: Who owns a company I'm researching?
+  - id: getPersonsByPersonIdConnections
+    intent: List a person's company connections
+    question: Which companies is a person linked to?
+  phrasing_ops: 2
   slug: compabase-persons-api
 - baseURL: https://compabase.com/api/v1/
   baseurl_source: declared
   description: The Usage API from Compabase — 1 operation(s) for usage.
   name: Compabase Usage API
+  phrasing_intents:
+  - id: getUsage
+    intent: Check monthly API quota usage
+    question: How many requests has my API key used this month?
+  phrasing_ops: 1
   slug: compabase-usage-api
 - baseURL: https://compabase.com/api/v1/
   baseurl_source: declared
   description: The Watchlist API from Compabase — 2 operation(s) for watchlist.
   name: Compabase Watchlist API
+  phrasing_intents:
+  - id: getWatchlist
+    intent: List companies on my watchlist
+    question: Which companies am I watching on Compabase?
+  - id: postWatchlistKrsByKrs
+    intent: Add a KRS company to my watchlist
+    question: How do I start watching a Polish company by its KRS number?
+  - id: deleteWatchlistKrsByKrs
+    intent: Remove a KRS company from my watchlist
+    question: How do I stop watching a company I added to my watchlist?
+  phrasing_ops: 3
   slug: compabase-watchlist-api
 - baseURL: https://compabase.com/api/v1
   baseurl_source: declared
   description: Financial statements, original filings and financial statistics of one company.
   name: Compabase Financials API
+  phrasing_intents:
+  - id: getCompaniesKrsByKrsFinancialStatements
+    intent: Get a company's financial metrics by KRS
+    question: What revenue and EBITDA did a Polish company report in each year?
+  - id: getCompaniesKrsByKrsStatistics
+    intent: Get a company's peer statistics and rankings
+    question: Where does a company rank against its industry peers?
+  - id: getCompaniesKrsByKrsFinancialDocuments
+    intent: List a company's financial documents
+    question: Which financial statements are on file for a company?
+  phrasing_ops: 3
   slug: compabase-financials-api
 - baseURL: https://compabase.com/api/v1
   baseurl_source: declared
   description: The News API from Compabase — 2 operation(s) for news.
   name: Compabase News API
+  phrasing_intents:
+  - id: getCompaniesKrsByKrsNews
+    intent: Read a company's news and UGC
+    question: What news articles and claimed description does a company publish on its own website?
+  - id: getNews
+    intent: Read the latest company news feed
+    question: What is the latest news from Polish companies?
+  phrasing_ops: 2
   slug: compabase-news-api
 - baseURL: https://compabase.com/api/v1
   baseurl_source: declared
   description: Public-register data of one company (CRBR, MSiG, KRZ, URE, BDO, SUDOP, KNF, FE, FTS, BZP/TED, NFZ contracts and waiting lists, sanctions and PEP lists, Warsaw Stock Exchange, real estate, secured liab
   name: Compabase Registers API
+  phrasing_intents:
+  - id: getCompaniesKrsByKrsSanctions
+    intent: Screen a company for sanctions and PEPs
+    question: Is this company on any sanctions or PEP lists?
+  - id: getCompaniesKrsByKrsGpw
+    intent: Get a company's Warsaw Stock Exchange listing
+    question: Is this company listed on the Warsaw Stock Exchange?
+  - id: getCompaniesKrsByKrsNfzContracts
+    intent: Get a healthcare provider's NFZ contracts
+    question: How much has a healthcare provider been paid by the National Health Fund each year?
+  - id: getCompaniesKrsByKrsNfzQueues
+    intent: Get a healthcare provider's NFZ waiting lists
+    question: How long are people waiting for treatment at a hospital?
+  - id: getCompaniesKrsByKrsBeneficiaries
+    intent: List a company's beneficial owners
+    question: Who are the beneficial owners of a company?
+  - id: getCompaniesKrsByKrsCourtGazette
+    intent: Get court and commercial gazette notices
+    question: Has this company been called by creditors or dissolved?
+  - id: getCompaniesKrsByKrsEnergyLicenses
+    intent: List a company's energy concessions
+    question: Which electricity, gas and heat concessions does a company hold?
+  - id: getCompaniesKrsByKrsEuFunds
+    intent: List a company's EU cohesion fund projects
+    question: Which EU cohesion fund projects has a company received?
+  phrasing_ops: 35
   slug: compabase-registers-api
 - baseURL: https://compabase.com/api/v1
   baseurl_source: declared
   description: The Tenders API from Compabase — 2 operation(s) for tenders.
   name: Compabase Tenders API
+  phrasing_intents:
+  - id: getTenders
+    intent: Search public tenders in Poland
+    question: What tenders are open in a given industry in Poland?
+  - id: getTendersAwards
+    intent: List the largest recent contract awards
+    question: Which companies won the biggest public contracts recently?
+  phrasing_ops: 2
   slug: compabase-tenders-api
 artifact_total: 26
 asyncapis:
@@ -107,6 +217,11 @@ asyncapis:
   name: Compabase Webhooks
   slug: compabase-webhooks
 common:
+- group: build
+  href: https://artifacts.apis.io/compabase/mcp/compabase-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/compabase-tool-crosswalk.yml
 - group: commercial
   href: https://artifacts.apis.io/compabase/finops/compabase-finops.yml
   title: ''
@@ -326,6 +441,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/compabase-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://compabase.com/.well-known/skills/index.json
 created: '2026-10-08'
 description: Compabase provides smart data on Polish companies, offering current financial and registry information sourced from public Polish registries. Users can verify business partners, mitigate risk, and discover trusted partners through searchable company databases filtered by revenue, location, industry, and more. The platform includes AI assistance, detailed company profiles, industry insights, and tools for due diligence, prospecting, market monitoring, and data automation.
 finops:
@@ -363,17 +482,17 @@ mcp_servers:
 - description: Remote MCP server at compabase.com.
   name: Compabase MCP Server
   slug: compabase-mcp-yml
-modified: '2026-10-08'
+modified: '2026-12-02'
 name: Compabase
 nav: Providers
 network: true
-overview: 'Compabase publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Companies API, Health API, Persons API, and 6 more. Tagged areas include Company, Data, Polish, Business, and Finance.
+overview: 'Compabase publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Companies API, Health API, Persons API, and 6 more. Tagged areas include Company, Data, Polish, Business, and Finance.
 
 
   The Compabase catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Compabase''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 40 more developer resources.'
+  Compabase''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 42 more developer resources.'
 plans:
 - name: Compabase Plans Pricing
   plan_count: 4
@@ -381,23 +500,23 @@ plans:
 - name: Compabase Price Estimates
   plan_count: 0
   slug: compabase-price-estimates
-random_paper: 3
+random_paper: 15
 rules:
 - authorship: generated
-  effective_rule_count: 99
+  effective_rule_count: 101
   extends:
   - spectral:oas
   name: Compabase API Rules
-  rule_count: 58
+  rule_count: 60
   severity_counts:
     error: 43
     hint: 0
-    info: 1
-    warn: 14
+    info: 5
+    warn: 12
   slug: compabase-rules
 score:
   band: exemplar
-  composite: 69.3
+  composite: 69.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -412,25 +531,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 68.03
+    base: 67.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.29
+    uncapped: 69.03
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -0.3
   facets:
     access_clarity: 83.0
     contract_governance: 35.6
     contract_quality: 73.9
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 91.7
     operational_transparency: 59.5
-  previous_composite: 68.0
+  previous_composite: 69.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -451,8 +570,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

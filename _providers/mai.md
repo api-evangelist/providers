@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: The one public, callable API MAI publishes. A single unauthenticated write-only endpoint, POST /api/collect, that ingests first-party commerce events from a merchant's storefront — product views, cart
@@ -211,14 +210,14 @@ plans:
 - name: MAI Plans Pricing
   plan_count: 2
   slug: mai-plans-pricing
-random_paper: 25
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: MAI Rate Limits
   slug: mai-rate-limits
 score:
   band: thin
-  composite: 29.2
+  composite: 29.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -227,9 +226,9 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 28.82
+    base: 28.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.15
+    uncapped: 29.05
   coverage:
     artifact_dirs: 21
     catalog_earned: 46.5
@@ -241,11 +240,11 @@ score:
   facets:
     access_clarity: 68.1
     contract_governance: 0.0
-    contract_quality: 2.4
+    contract_quality: 2.0
     developer_ergonomics: 33.3
     discoverability: 73.2
     operational_transparency: 4.8
-  previous_composite: 29.2
+  previous_composite: 29.1
   provenance:
     conformance: derived
   regulatory:
@@ -254,8 +253,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

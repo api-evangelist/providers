@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.0
-  scored_at: '2026-11-28'
+  score: 18.1
+  scored_at: '2026-12-12'
 api_count: 9
 apis:
 - description: A hosted REST API that generates ready-to-broadcast calldata for every Pendle protocol action — swap (including tokens-to-PT, PT-to-tokens, YT swaps), add and remove liquidity, ZPI (zero-price-impact)
@@ -167,6 +169,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/pendle-finance-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/pendle-finance/pendle-ai
 created: '2026-05-24'
 description: Pendle Finance is a decentralized yield-trading protocol that tokenizes future yield by stripping yield-bearing assets into Principal Tokens (PT) and Yield Tokens (YT) wrapped in a Standardized Yield (SY) layer. PT trades at a discount and matures one-to-one for the underlying at expiry, giving buyers a fixed yield; YT entitles holders to the variable yield until expiry, letting them long, hedge, or speculate on yield itself. Pendle V2 pairs this with a purpose-built AMM for trading time-decaying assets, and Boros extends the design into a margin venue for trading yield as a perpetual rate. The protocol is live on Ethereum, Arbitrum, BNB Chain, Optimism, Base, Mantle, Sonic, Berachain, HyperEVM, Monad, Katana, and Ink. Developer surface includes the Pendle Hosted SDK (a REST API for generating Pendle transactions), a Backend Data API for market, asset, price, and governance data, Socket.IO real-time feeds, the Boros TypeScript SDK and Boros HTTP API, vePENDLE / sPENDLE governance,
   and audited open-source Solidity contracts for V2 cores, SY wrappers, and Boros core.
@@ -237,11 +243,11 @@ network: true
 overview: 'Pendle Finance is listed with 9 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include DeFi, Yield Trading, Yield Stripping, Principal Tokens, and Yield Tokens.
 
 
-  Pendle Finance''s developer surface includes documentation, API reference, engineering blog, code examples, and 19 more developer resources.'
-random_paper: 23
+  Pendle Finance''s developer surface includes documentation, API reference, engineering blog, code examples, and 20 more developer resources.'
+random_paper: 1
 score:
   band: thin
-  composite: 26.7
+  composite: 27.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -251,13 +257,13 @@ score:
       score: 11.8
       weight: 0.15
     - against: base
-      contribution: -3.03
+      contribution: -3.13
       facet: open_source
       score: 0.0
       weight: 0.1
-    base: 30.27
+    base: 31.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.75
+    uncapped: 27.68
   coverage:
     artifact_dirs: 7
     catalog_earned: 40.0
@@ -265,12 +271,12 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 2.1
     contract_governance: 0.0
     contract_quality: 46.2
-    developer_ergonomics: 42.9
+    developer_ergonomics: 48.1
     discoverability: 78.6
     operational_transparency: 14.3
   open_source:
@@ -284,8 +290,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

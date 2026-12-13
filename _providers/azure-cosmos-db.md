@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-28'
+  score: 30.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 131
   human_in_the_loop: 0
@@ -222,7 +224,52 @@ apis:
     question: Can I remove a private endpoint connection from my account?
   phrasing_ops: 4
   slug: azure-cosmos-db-private-endpoint-connections-api
-artifact_total: 55
+- baseURL: https://{databaseaccount}.documents.azure.com
+  baseurl_source: declared
+  description: Document collections (containers)
+  name: Azure Cosmos DB Collections API
+  slug: azure-cosmos-db-collections-api
+- baseURL: https://{databaseaccount}.documents.azure.com
+  baseurl_source: declared
+  description: Database resources
+  name: Azure Cosmos DB Databases API
+  slug: azure-cosmos-db-databases-api
+- baseURL: https://{databaseaccount}.documents.azure.com
+  baseurl_source: declared
+  description: Document items
+  name: Azure Cosmos DB Documents API
+  slug: azure-cosmos-db-documents-api
+- baseURL: https://{databaseaccount}.documents.azure.com
+  baseurl_source: declared
+  description: Throughput offers
+  name: Azure Cosmos DB Offers API
+  slug: azure-cosmos-db-offers-api
+- baseURL: https://{databaseaccount}.documents.azure.com
+  baseurl_source: declared
+  description: Permissions
+  name: Azure Cosmos DB Permissions API
+  slug: azure-cosmos-db-permissions-api
+- baseURL: https://{databaseaccount}.documents.azure.com
+  baseurl_source: declared
+  description: Stored procedures
+  name: Azure Cosmos DB Stored Procedures API
+  slug: azure-cosmos-db-stored-procedures-api
+- baseURL: https://{databaseaccount}.documents.azure.com
+  baseurl_source: declared
+  description: Triggers
+  name: Azure Cosmos DB Triggers API
+  slug: azure-cosmos-db-triggers-api
+- baseURL: https://{databaseaccount}.documents.azure.com
+  baseurl_source: declared
+  description: UDFs
+  name: Azure Cosmos DB User Defined Functions API
+  slug: azure-cosmos-db-user-defined-functions-api
+- baseURL: https://{databaseaccount}.documents.azure.com
+  baseurl_source: declared
+  description: Users
+  name: Azure Cosmos DB Users API
+  slug: azure-cosmos-db-users-api
+artifact_total: 64
 collections:
 - collection_type: open
   name: Azure Cosmos DB Data Plane REST Collections API
@@ -495,6 +542,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/azure-cosmos-db-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/azurecosmosdb/cosmosdb-agent-kit
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/azurecosmosdb/cosmosdb-claude-code-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/azurecosmosdb/gallery
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/azurecosmosdb/spring-ai
 created: '2026-05-11'
 description: Azure Cosmos DB is a fully managed, globally distributed, multi-model NoSQL and relational database service from Microsoft Azure that supports document, key-value, graph, column-family, and vector data models with turnkey global distribution, elastic scale, and SLA-backed latency, throughput, consistency, and availability. The Cosmos DB REST API exposes CRUD and query operations on databases, containers, items, stored procedures, triggers, and user-defined functions using master-key or resource-token authentication, alongside the Cosmos DB Resource Provider (Azure Resource Manager) using Microsoft Entra ID OAuth 2.0.
 finops:
@@ -578,18 +641,18 @@ modified: '2026-05-11'
 name: Azure Cosmos DB
 nav: Providers
 network: true
-overview: 'Azure Cosmos DB publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Data Transfer API, Fleets API, Graph API Compute API, and 10 more. Tagged areas include Database, NoSQL, Document Database, Vector Search, and Globally Distributed.
+overview: 'Azure Cosmos DB publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Data Transfer API, Fleets API, Graph API Compute API, and 19 more. Tagged areas include Database, NoSQL, Document Database, Vector Search, and Globally Distributed.
 
 
   The Azure Cosmos DB catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Azure Cosmos DB''s developer surface includes CLI, changelog, sandbox, getting-started guide, developer portal, support, authentication, and 44 more developer resources.'
+  Azure Cosmos DB''s developer surface includes CLI, changelog, sandbox, getting-started guide, developer portal, support, authentication, and 48 more developer resources.'
 plans:
 - name: Azure Cosmos DB Plans Pricing
   plan_count: 1
   slug: azure-cosmos-db-plans-pricing
-random_paper: 17
+random_paper: 15
 rate_limits:
 - limit_count: 3
   name: Azure Cosmos DB Rate Limits
@@ -614,7 +677,7 @@ scopes:
   summary_line: 2 scopes · clientCredentials/implicit
 score:
   band: exemplar
-  composite: 71.2
+  composite: 71.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -629,9 +692,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 65.96
+    base: 66.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.24
+    uncapped: 71.36
   coverage:
     artifact_dirs: 46
     catalog_earned: 82.8
@@ -639,12 +702,12 @@ score:
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
     contract_quality: 66.7
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 81.7
     operational_transparency: 78.6
   previous_composite: 71.2
@@ -655,7 +718,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 43
+      total: 20
     mcp: first-party
     skills: derived
   regulatory:
@@ -664,8 +727,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

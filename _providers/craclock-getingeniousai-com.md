@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.2
-  scored_at: '2026-11-28'
+  score: 19.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 1
@@ -57,17 +59,17 @@ api_count: 2
 apis:
 - baseURL: https://craclock.getingeniousai.com
   baseurl_source: declared
-  description: The Keys API from CRAClock (Ingenious AI) — 2 operation(s) for keys.
+  description: Manage CRAClock license and API keys for authenticating calls to the CRAClock EU Cyber Resilience Act reporting service.
   name: CRAClock (Ingenious AI) Keys API
   slug: craclock-getingeniousai-com-keys-api
 - baseURL: https://craclock.getingeniousai.com
   baseurl_source: declared
-  description: The Products API from CRAClock (Ingenious AI) — 5 operation(s) for products.
+  description: Register software products with CRAClock, generate CycloneDX SBOMs, run CVE scans and track EU CRA Article 14 reporting deadlines per product.
   name: CRAClock (Ingenious AI) Products API
   slug: craclock-getingeniousai-com-products-api
 - baseURL: https://craclock.getingeniousai.com
   baseurl_source: declared
-  description: The Usage API from CRAClock (Ingenious AI) — 2 operation(s) for usage.
+  description: Read CRAClock plan usage such as product and live CVE scan allowances consumed against the current tier.
   name: CRAClock (Ingenious AI) Usage API
   slug: craclock-getingeniousai-com-usage-api
 - description: Automated decision-making notice kit API.
@@ -78,6 +80,11 @@ apis:
   slug: agentblock-getingeniousai-com-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/craclock-getingeniousai-com/capabilities/craclock-getingeniousai-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/craclock-getingeniousai-com-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/craclock-getingeniousai-com/vocabulary/craclock-getingeniousai-com-vocabulary.yml
   title: ''
@@ -201,28 +208,28 @@ overview: 'CRAClock (Ingenious AI) publishes 2 API contracts, indexed on the [AP
   The CRAClock (Ingenious AI) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CRAClock (Ingenious AI)''s developer surface includes authentication, getting-started guide, documentation, pricing, and 19 more developer resources.'
+  CRAClock (Ingenious AI)''s developer surface includes authentication, getting-started guide, documentation, pricing, and 20 more developer resources.'
 plans:
 - name: CRAClock (Ingenious AI) Plans Pricing
   plan_count: 3
   slug: craclock-getingeniousai-com-plans-pricing
-random_paper: 12
+random_paper: 26
 rules:
 - authorship: generated
-  effective_rule_count: 80
+  effective_rule_count: 79
   extends:
   - spectral:oas
   name: CRAClock (Ingenious AI) API Rules
-  rule_count: 39
+  rule_count: 38
   severity_counts:
-    error: 37
+    error: 36
     hint: 0
     info: 1
     warn: 1
   slug: craclock-getingeniousai-com-rules
 score:
   band: developing
-  composite: 40.5
+  composite: 41.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -237,22 +244,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.99
+    base: 42.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.52
+    uncapped: 41.68
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 1.2
   facets:
     access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 47.3
-    developer_ergonomics: 35.1
+    contract_quality: 52.6
+    developer_ergonomics: 34.3
     discoverability: 83.9
     operational_transparency: 16.7
   jurisdiction:
@@ -266,14 +273,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 39.7
+  previous_composite: 40.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 3
     mcp: derived
     skills: derived
@@ -283,8 +290,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -297,7 +304,7 @@ security:
 - kind: domain-security
   name: CRAClock (Ingenious AI) Domain Security
   slug: craclock-getingeniousai-com-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: craclock-getingeniousai-com-create-and-scan-product

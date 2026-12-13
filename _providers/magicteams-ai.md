@@ -37,11 +37,10 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 10.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: ''
@@ -153,7 +152,7 @@ plans:
 - name: magicteams-ai Plans Pricing
   plan_count: 0
   slug: magicteams-ai-plans-pricing
-random_paper: 24
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: magicteams-ai Rate Limits
@@ -208,8 +207,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

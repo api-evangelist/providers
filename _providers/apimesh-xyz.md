@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-28'
+  score: 37.0
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: 'Live, free, unauthenticated endpoint behind the agentsmd wedge: POST /normalize accepts {source_format, content, targets} and returns {files, warnings, detected_formats}, converting between AGENTS.md,'
@@ -283,6 +285,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/apimesh-xyz-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://apimesh.xyz/.well-known/agent-skills/index.json
 created: '2026-09-19'
 description: 'APIMesh (apimesh.xyz) is a solo, MIT-licensed developer-tools project by Maximus Beato that launched in February 2026 as a pay-per-call web-analysis API marketplace — SEO audits, security headers, email verification, tech-stack detection and dozens of autonomously generated endpoints, each on its own subdomain and payable by x402 (USDC on Base), Stripe Machine Payments Protocol or prepaid API-key credits, with a 76-tool MCP server on npm. The marketplace was retired on 2026-05-11 and the domain now hosts two free "wedge" tools: agentsmd (normalize AGENTS.md, CLAUDE.md and other agent rules files via POST /normalize, a CLI and an MCP server) and stripesig (a webhook signature debugger for Stripe, GitHub, Slack and Shopify via POST /check). The A2A agent card, ai-plugin manifest, OpenAPI, llms.txt and x402/MPP discovery documents are still served and describe the retired surface.'
 finops:
@@ -309,12 +315,12 @@ overview: 'APIMesh publishes 2 API contracts, indexed on the [APIs.io](https://a
   The APIMesh catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  APIMesh''s developer surface includes documentation, API reference, getting-started guide, support, GitHub presence, pricing, signup flow, and 39 more developer resources.'
+  APIMesh''s developer surface includes documentation, API reference, getting-started guide, support, GitHub presence, pricing, signup flow, and 40 more developer resources.'
 plans:
 - name: APIMesh Plans Pricing
   plan_count: 2
   slug: apimesh-xyz-plans-pricing
-random_paper: 7
+random_paper: 3
 rate_limits:
 - limit_count: 4
   name: APIMesh Rate Limits
@@ -333,8 +339,8 @@ rules:
     warn: 1
   slug: apimesh-xyz-rules
 score:
-  band: strong
-  composite: 57.4
+  band: developing
+  composite: 53.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -343,9 +349,14 @@ score:
       mean: 15.1
       score: 26.5
       weight: 0.15
-    base: 55.72
+    - against: base
+      contribution: -5.71
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    base: 57.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.43
+    uncapped: 53.12
   coverage:
     artifact_dirs: 34
     catalog_earned: 56.5
@@ -353,14 +364,17 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -4.3
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
     contract_quality: 48.9
-    developer_ergonomics: 66.7
+    developer_ergonomics: 73.7
     discoverability: 63.3
     operational_transparency: 52.4
+  open_source:
+    applies: true
+    score: 0.0
   previous_composite: 57.4
   provenance:
     conformance: first-party
@@ -376,8 +390,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.2
-  scored_at: '2026-11-28'
+  score: 25.6
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Server-to-server ingest/tracking API for sending AI interactions, events, feedback signals, and user identity into Raindrop. Bearer write-key auth; authorized requests return 204. Project targeting vi
@@ -214,6 +216,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/raindrop-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/raindrop-ai/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/raindrop-ai/ai-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/raindrop-ai/workshop
 created: '2026-07-17'
 description: Raindrop is the monitoring and observability platform for AI agents — a "Sentry for AI agents" that discovers silent agent failures in production. AI engineering teams use Raindrop to detect when agents fail, loop, hallucinate, or misbehave; run semantic and keyword Deep Search across millions of agent events; define custom behaviors to track in natural language; get Slack, email, and webhook alerts; inspect step-by-step traces to root-cause issues; and A/B test prompts, models, tool calls, and feature flags with Experiments. Raindrop ships first-party SDKs (TypeScript, Python, Go, Rust beta, Java beta, browser), an ingest HTTP API, a read-only Query API, a hosted MCP server, open-source Agent Skills, and the open-source Workshop local agent debugger. Founded in 2023 and headquartered in San Francisco, Raindrop raised a $15M seed led by Lightspeed Venture Partners in December 2025.
 image: https://www.raindrop.ai/social.png
@@ -229,8 +243,8 @@ network: true
 overview: 'Raindrop is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Agents, Observability, and Monitoring.
 
 
-  Raindrop''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, engineering blog, support, and 28 more developer resources.'
-random_paper: 5
+  Raindrop''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, engineering blog, support, and 31 more developer resources.'
+random_paper: 23
 scopes:
 - name: Raindrop Scopes
   scope_count: 3
@@ -238,7 +252,7 @@ scopes:
   summary_line: 3 scopes · authorization_code
 score:
   band: developing
-  composite: 40.9
+  composite: 41.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -247,9 +261,9 @@ score:
       mean: 15.1
       score: 30.9
       weight: 0.15
-    base: 38.54
+    base: 38.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.91
+    uncapped: 41.01
   coverage:
     artifact_dirs: 26
     catalog_earned: 37.0
@@ -257,12 +271,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 78.6
+    developer_ergonomics: 79.1
     discoverability: 71.7
     operational_transparency: 11.9
   jurisdiction:
@@ -281,8 +295,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

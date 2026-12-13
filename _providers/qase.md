@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-28'
+  score: 32.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -192,6 +194,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/qase-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/qase-tms/qase-quality-supervisor
 created: '2026-07-11'
 description: Qase is a cloud test management platform (TestOps) for QA and engineering teams to author test cases, organize them into suites and plans, launch and complete test runs, publish automated results from CI pipelines, and track defects. The Qase TestOps API v1 is a token-authenticated REST API at https://api.qase.io/v1 covering Projects, Test Cases, Suites, Test Runs, Test Results, Defects, and Plans, with a machine-readable OpenAPI specification published on GitHub (qase-tms/specs) and pre-generated clients for PHP, Python, JavaScript/TypeScript, Java, and Go. Automation reporters use the bulk results endpoint to publish test run results directly from CI.
 finops:
@@ -214,12 +220,12 @@ overview: 'Qase publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The Qase catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Qase''s developer surface includes authentication, documentation, engineering blog, and 14 more developer resources.'
+  Qase''s developer surface includes authentication, documentation, engineering blog, and 15 more developer resources.'
 plans:
 - name: Qase Plans Pricing
   plan_count: 4
   slug: qase-plans-pricing
-random_paper: 10
+random_paper: 6
 rate_limits:
 - limit_count: 3
   name: Qase Rate Limits
@@ -239,7 +245,7 @@ rules:
   slug: qase-rules
 score:
   band: thin
-  composite: 30.3
+  composite: 31.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -249,7 +255,7 @@ score:
       score: 5.9
       weight: 0.15
     - against: base
-      contribution: -1.93
+      contribution: -2.04
       facet: open_source
       score: 15.0
       weight: 0.1
@@ -259,9 +265,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.3
+    base: 35.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.29
+    uncapped: 31.3
   coverage:
     artifact_dirs: 18
     catalog_earned: 47.5
@@ -269,12 +275,12 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 12.8
     contract_governance: 13.6
     contract_quality: 59.3
-    developer_ergonomics: 32.1
+    developer_ergonomics: 37.7
     discoverability: 73.2
     operational_transparency: 11.9
   open_source:
@@ -294,8 +300,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.2
-  scored_at: '2026-11-28'
+  score: 47.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 1
@@ -163,6 +165,11 @@ apis:
   slug: agentwebmap-com-validate-api
 artifact_total: 41
 common:
+- group: other
+  href: https://artifacts.apis.io/agentwebmap-com/capabilities/agentwebmap-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/agentwebmap-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/agentwebmap-com/agentic-access/agentwebmap-com-agentic-access.yml
   title: ''
@@ -270,6 +277,10 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/AgentWebMap
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/agentwebmap/mcp
 created: '2026-11-01'
 description: Agent Web Map provides a curated directory of llms.txt files for AI agents, offering tools to browse, search, and generate llms.txt documentation for websites. It includes a searchable map of sites, categories, and statistics, and offers free access without requiring an account or API key.
 image: https://agentwebmap.com/assets/social/default-v5.png
@@ -339,8 +350,8 @@ overview: 'Agent Web Map publishes 1 API contract, indexed on the [APIs.io](http
   The Agent Web Map catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Agent Web Map''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, and 17 more developer resources.'
-random_paper: 19
+  Agent Web Map''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, and 19 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -356,7 +367,7 @@ rules:
   slug: agentwebmap-com-rules
 score:
   band: developing
-  composite: 40.5
+  composite: 40.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -371,22 +382,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.74
+    base: 41.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.54
+    uncapped: 40.74
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 10.6
     contract_governance: 22.0
     contract_quality: 67.7
-    developer_ergonomics: 58.8
+    developer_ergonomics: 59.8
     discoverability: 76.7
     operational_transparency: 4.8
   needs_work:
@@ -412,12 +423,13 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/agentwebmap-com/agentwebmap-com-2026-12-08T091905.png
 security:
 - kind: authentication
   name: Agent Web Map Authentication

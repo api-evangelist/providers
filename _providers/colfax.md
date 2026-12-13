@@ -16,6 +16,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -30,6 +31,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,7 +41,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 0
 common:
@@ -108,7 +110,7 @@ press:
 - date: ''
   title: Untether AI Partners with Colfax International to Provide ...
   url: https://www.businesswire.com/news/home/20210204005099/en/Untether-AI-Partners-with-Colfax-International-to-Provide-Peak-Performance-in-AI-Edge-Servers
-random_paper: 13
+random_paper: 21
 score:
   band: minimal
   composite: 0.0
@@ -142,8 +144,8 @@ score:
     regime: Health
     regime_id: health
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

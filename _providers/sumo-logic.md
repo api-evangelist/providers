@@ -16,16 +16,17 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.5
-  scored_at: '2026-11-28'
+  score: 54.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 225
   human_in_the_loop: 9
@@ -1173,8 +1175,8 @@ apis:
     question: How do I fetch the actual log records from a search job?
   phrasing_ops: 5
   slug: sumo-logic-search-jobs-api
-- baseURL: https://api.au.sumologic.com/api
-  baseurl_source: contract
+- baseURL: https://api.au.sumologic.com/api/
+  baseurl_source: declared
   description: Account Management API. Manage the custom subdomain for the URL used to access your Sumo Logic account. For more information, see Manage Organization.
   name: Sumo Logic Account Management API
   phrasing_intents:
@@ -1204,8 +1206,8 @@ apis:
     question: Can I export my credit usage as a CSV?
   phrasing_ops: 12
   slug: sumo-logic-account-management-api
-- baseURL: https://api.au.sumologic.com/api
-  baseurl_source: contract
+- baseURL: https://api.au.sumologic.com/api/
+  baseurl_source: declared
   description: App installation API. View and install Sumo Logic Applications that deliver out-of-the-box dashboards, saved searches, and field extraction for popular data sources. For more information, see Sumo Log
   name: Sumo Logic App Management API
   phrasing_intents:
@@ -1223,8 +1225,8 @@ apis:
     question: Has my app install finished?
   phrasing_ops: 4
   slug: sumo-logic-app-management-api
-- baseURL: https://api.au.sumologic.com/api
-  baseurl_source: contract
+- baseURL: https://api.au.sumologic.com/api/
+  baseurl_source: declared
   description: Budget Management API.
   name: Sumo Logic budget management API
   phrasing_intents:
@@ -1251,8 +1253,8 @@ apis:
     question: What is the current usage of a single budget?
   phrasing_ops: 7
   slug: sumo-logic-budget-management-api
-- baseURL: https://api.au.sumologic.com/api
-  baseurl_source: contract
+- baseURL: https://api.au.sumologic.com/api/
+  baseurl_source: declared
   description: Connection management API. Set up connections to send alerts to other tools. For more information, see Connections and Integrations.
   name: Sumo Logic Connection Management API
   phrasing_intents:
@@ -1279,9 +1281,9 @@ apis:
     question: How do I delete a webhook connection?
   phrasing_ops: 7
   slug: sumo-logic-connection-management-api
-- baseURL: https://api.au.sumologic.com/api
-  baseurl_source: contract
-  description: Content management API.
+- baseURL: https://api.au.sumologic.com/api/
+  baseurl_source: declared
+  description: Content management API. You can export, import, delete and copy content in your organization’s Library. For more information, see Library. You can perform the request as a Content Administrator by usi
   name: Sumo Logic Content Management API
   phrasing_intents:
   - id: getItemByPath
@@ -1310,8 +1312,8 @@ apis:
     question: What did my import job actually create or update?
   phrasing_ops: 13
   slug: sumo-logic-content-management-api
-- baseURL: https://api.au.sumologic.com/api
-  baseurl_source: contract
+- baseURL: https://api.au.sumologic.com/api/
+  baseurl_source: declared
   description: Content permissions API. You can share your folders, searches, and dashboards with specific users or roles. For more information, see Share Content. You can perform the request as a Content Administra
   name: Sumo Logic Content Permissions API
   phrasing_intents:
@@ -1326,8 +1328,8 @@ apis:
     question: How do I stop a user from viewing a dashboard?
   phrasing_ops: 3
   slug: sumo-logic-content-permissions-api
-- baseURL: https://api.au.sumologic.com/api
-  baseurl_source: contract
+- baseURL: https://api.au.sumologic.com/api/
+  baseurl_source: declared
   description: Event Analytics (Beta) API. APIs for interacting with events in Sumo Logic.
   name: Sumo Logic event analytics API
   phrasing_intents:
@@ -1351,8 +1353,8 @@ apis:
     question: How do I remove an event extraction rule I no longer need?
   phrasing_ops: 6
   slug: sumo-logic-event-analytics-api
-- baseURL: https://api.au.sumologic.com/api
-  baseurl_source: contract
+- baseURL: https://api.au.sumologic.com/api/
+  baseurl_source: declared
   description: Password Policy Management API The password policy controls how user passwords are managed. The "Manage Password Policy" role capability is required to update the password policy. For more information
   name: Sumo Logic Password Policy API
   phrasing_intents:
@@ -1364,8 +1366,8 @@ apis:
     question: How do I require MFA for all users?
   phrasing_ops: 2
   slug: sumo-logic-password-policy-api
-- baseURL: https://api.au.sumologic.com/api
-  baseurl_source: contract
+- baseURL: https://api.au.sumologic.com/api/
+  baseurl_source: declared
   description: Role management API. Roles determine the functions that users are able to perform in Sumo Logic. To manage roles, you must have an administrator role or your role must have been assigned the manage us
   name: Sumo Logic Role Management API
   phrasing_intents:
@@ -1392,8 +1394,8 @@ apis:
     question: How do I take a role away from a user?
   phrasing_ops: 7
   slug: sumo-logic-role-management-api
-- baseURL: https://api.au.sumologic.com/api
-  baseurl_source: contract
+- baseURL: https://api.au.sumologic.com/api/
+  baseurl_source: declared
   description: APIs to manage scim based users.
   name: Sumo Logic SCIM User Management API
   phrasing_intents:
@@ -1417,8 +1419,8 @@ apis:
     question: Can I change just one attribute of a SCIM user without resending the rest?
   phrasing_ops: 6
   slug: sumo-logic-scim-user-management-api
-- baseURL: https://api.au.sumologic.com/api
-  baseurl_source: contract
+- baseURL: https://api.au.sumologic.com/api/
+  baseurl_source: declared
   description: User management API. To manage users, you must have the administrator role or your role must have been assigned the manage users and roles capability. For more information, see Manage Users.
   name: Sumo Logic User Management API
   phrasing_intents:
@@ -1448,7 +1450,7 @@ apis:
     question: How do I unlock a user who is locked out?
   phrasing_ops: 10
   slug: sumo-logic-user-management-api
-artifact_total: 138
+artifact_total: 258
 asyncapis:
 - description: 'AsyncAPI description of Sumo Logic''s outbound webhook surfaces. Sumo Logic delivers alert and recovery notifications via HTTP POST to user-configured webhook connections. Each connection type targets '
   name: Sumo Logic Webhook Connections
@@ -1644,6 +1646,137 @@ collections:
   name: Sumo Logic REST API
   slug: open-sumologic
 common:
+- group: design
+  href: https://artifacts.apis.io/sumo-logic/rules/sumo-logic-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sumo-logic-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sumo-logic/rules/sumo-logic-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sumo-logic-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sumo-logic/rules/sumo-logic-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sumo-logic-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sumo-logic/json-ld/sumo-logic-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/sumo-logic-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/sumo-logic/vocabulary/sumo-logic-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/sumo-logic-vocabulary.yml
+- group: docs
+  href: https://artifacts.apis.io/sumo-logic/asyncapi/sumo-logic-asyncapi.yml
+  title: ''
+  type: AsyncAPI
+  url: asyncapi/sumo-logic-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/sumo-logic/data-model/sumo-logic-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/sumo-logic-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/sumo-logic/changelog/sumo-logic-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/sumo-logic-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.sumologic.com/
+- group: design
+  href: https://artifacts.apis.io/sumo-logic/errors/sumo-logic-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/sumo-logic-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/sumo-logic/conformance/sumo-logic-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/sumo-logic-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/sumo-logic/overlays/sumo-logic-accesskeymanagement-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/sumo-logic-accesskeymanagement-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/sumo-logic/llms/sumo-logic-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/sumo-logic-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/sumo-logic/mcp/sumo-logic-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/sumo-logic-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/sumo-logic/well-known/sumo-logic-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/sumo-logic-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/sumo-logic/hosts/sumo-logic-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/sumo-logic-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/sumo-logic/integrations/sumo-logic-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/sumo-logic-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/sumo-logic/vendors/sumo-logic-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/sumo-logic-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/sumo-logic/packages/sumo-logic-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/sumo-logic-packages.yml
+- group: build
+  href: https://artifacts.apis.io/sumo-logic/packages/sumo-logic-packages.yml
+  title: ''
+  type: Packages
+  url: packages/sumo-logic-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.sumologic.com/legal/terms-conditions
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.sumologic.com/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.sumologic.com/sign-up
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.sumologic.com/platform/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.sumologic.com/legal/privacy-statement
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.sumologic.com/company/newsroom
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.sumologic.com/company/leadership
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.sumologic.com/help/docs/release-notes/
 - group: commercial
   title: ''
   type: Pricing
@@ -1737,6 +1870,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/sumo-logic-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sumologic/sumologic-ai-plugins
 created: '2025-01-08'
 description: Sumo Logic is a cloud-native, machine data analytics platform delivering real-time, continuous intelligence for operations, security, and business insights. It provides a comprehensive REST API with 289 endpoints spanning log analytics, dashboards, monitors, roles, users, metrics, traces, and more.
 examples:
@@ -1756,9 +1893,369 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/sumo-logic.png
 json_schemas:
+- name: AccessKeyCreateRequest
+  property_count: 3
+  slug: sumo-logic-access-key-create-request
+- name: AccessKeyPublic
+  property_count: 12
+  slug: sumo-logic-access-key-public
+- name: AccessKey
+  property_count: 13
+  slug: sumo-logic-access-key
+- name: AccessKeyUpdateRequest
+  property_count: 3
+  slug: sumo-logic-access-key-update-request
+- name: AccessKeysLifetimePolicy
+  property_count: 1
+  slug: sumo-logic-access-keys-lifetime-policy
+- name: ArchiveJob
+  property_count: 10
+  slug: sumo-logic-archive-job
+- name: AsyncInstallAppJobStatus
+  property_count: 5
+  slug: sumo-logic-async-install-app-job-status
+- name: AsyncInstallAppRequest
+  property_count: 2
+  slug: sumo-logic-async-install-app-request
+- name: AsyncJobStatus
+  property_count: 3
+  slug: sumo-logic-async-job-status
+- name: AsyncUninstallAppJobStatus
+  property_count: 2
+  slug: sumo-logic-async-uninstall-app-job-status
+- name: AsyncUpgradeAppJobStatus
+  property_count: 5
+  slug: sumo-logic-async-upgrade-app-job-status
+- name: AsyncUpgradeAppRequest
+  property_count: 2
+  slug: sumo-logic-async-upgrade-app-request
+- name: BaseDataMaskingRuleDefinition
+  property_count: 4
+  slug: sumo-logic-base-data-masking-rule-definition
+- name: BaseMacroRequest
+  property_count: 5
+  slug: sumo-logic-base-macro-request
+- name: BeginAsyncJobResponse
+  property_count: 1
+  slug: sumo-logic-begin-async-job-response
+- name: BucketDefinition
+  property_count: 16
+  slug: sumo-logic-bucket-definition
+- name: BuiltinField
+  property_count: 4
+  slug: sumo-logic-builtin-field
+- name: ChildUsageDetailsRequest
+  property_count: 2
+  slug: sumo-logic-child-usage-details-request
+- name: ChildUsageDetailsResponse
+  property_count: 1
+  slug: sumo-logic-child-usage-details-response
+- name: ContentCopyParams
+  property_count: 3
+  slug: sumo-logic-content-copy-params
+- name: ContentList
+  property_count: 1
+  slug: sumo-logic-content-list
+- name: CreateArchiveJobRequest
+  property_count: 3
+  slug: sumo-logic-create-archive-job-request
+- name: CreateDataForwardingRule
+  property_count: 6
+  slug: sumo-logic-create-data-forwarding-rule
+- name: CreateDeletionRuleRequest
+  property_count: 8
+  slug: sumo-logic-create-deletion-rule-request
+- name: CreatePartitionDefinition
+  property_count: 6
+  slug: sumo-logic-create-partition-definition
+- name: CustomField
+  property_count: 4
+  slug: sumo-logic-custom-field
+- name: DashboardMigrationResult
+  property_count: 5
+  slug: sumo-logic-dashboard-migration-result
+- name: DashboardRequest
+  property_count: 15
+  slug: sumo-logic-dashboard-request
+- name: Dashboard
+  property_count: 19
+  slug: sumo-logic-dashboard
+- name: DataMaskingRuleDefinition
+  property_count: 5
+  slug: sumo-logic-data-masking-rule-definition
+- name: DataMaskingRule
+  property_count: 10
+  slug: sumo-logic-data-masking-rule
+- name: DeletionRuleDefinition
+  property_count: 16
+  slug: sumo-logic-deletion-rule-definition
+- name: DisableMonitorResponse
+  property_count: 2
+  slug: sumo-logic-disable-monitor-response
+- name: DynamicRuleDefinition
+  property_count: 3
+  slug: sumo-logic-dynamic-rule-definition
+- name: DynamicRule
+  property_count: 9
+  slug: sumo-logic-dynamic-rule
+- name: ExtractionRuleDefinition
+  property_count: 4
+  slug: sumo-logic-extraction-rule-definition
+- name: ExtractionRule
+  property_count: 10
+  slug: sumo-logic-extraction-rule
+- name: FieldName
+  property_count: 1
+  slug: sumo-logic-field-name
+- name: FieldQuotaUsage
+  property_count: 2
+  slug: sumo-logic-field-quota-usage
+- name: FolderDefinition
+  property_count: 3
+  slug: sumo-logic-folder-definition
+- name: Folder
+  property_count: 12
+  slug: sumo-logic-folder
+- name: GenerateReportRequest
+  property_count: 4
+  slug: sumo-logic-generate-report-request
+- name: GetAppDetailsResponse
+  property_count: 7
+  slug: sumo-logic-get-app-details-response
+- name: GetDataForwardingDestinations
+  property_count: 2
+  slug: sumo-logic-get-data-forwarding-destinations
+- name: GetRulesAndBucketsResult
+  property_count: 2
+  slug: sumo-logic-get-rules-and-buckets-result
+- name: IngestBudgetDefinitionV2
+  property_count: 8
+  slug: sumo-logic-ingest-budget-definition-v2
+- name: IngestBudgetV2
+  property_count: 16
+  slug: sumo-logic-ingest-budget-v2
+- name: ListAccessKeysResult
+  property_count: 1
+  slug: sumo-logic-list-access-keys-result
+- name: ListArchiveJobsCount
+  property_count: 1
+  slug: sumo-logic-list-archive-jobs-count
+- name: ListArchiveJobsResponse
+  property_count: 2
+  slug: sumo-logic-list-archive-jobs-response
+- name: ListBuiltinFieldsResponse
+  property_count: 1
+  slug: sumo-logic-list-builtin-fields-response
+- name: ListDataMaskingRulesResponse
+  property_count: 2
+  slug: sumo-logic-list-data-masking-rules-response
+- name: ListDeletionRulesResponse
+  property_count: 2
+  slug: sumo-logic-list-deletion-rules-response
+- name: ListDroppedFieldsResponse
+  property_count: 1
+  slug: sumo-logic-list-dropped-fields-response
+- name: ListDynamicRulesResponse
+  property_count: 2
+  slug: sumo-logic-list-dynamic-rules-response
+- name: ListExtractionRulesResponse
+  property_count: 2
+  slug: sumo-logic-list-extraction-rules-response
+- name: ListHealthEventResponse
+  property_count: 2
+  slug: sumo-logic-list-health-event-response
+- name: ListIngestBudgetsResponseV2
+  property_count: 2
+  slug: sumo-logic-list-ingest-budgets-response-v2
+- name: ListPartitionsResponse
+  property_count: 2
+  slug: sumo-logic-list-partitions-response
+- name: LogSearchDefinition
+  property_count: 10
+  slug: sumo-logic-log-search-definition
+- name: LogSearchEstimatedUsageRequestV2
+  property_count: 6
+  slug: sumo-logic-log-search-estimated-usage-request-v2
+- name: LogSearchEstimatedUsageRequestV3
+  property_count: 7
+  slug: sumo-logic-log-search-estimated-usage-request-v3
+- name: LogSearch
+  property_count: 16
+  slug: sumo-logic-log-search
+- name: LookupAsyncJobStatus
+  property_count: 12
+  slug: sumo-logic-lookup-async-job-status
+- name: LookupTableDefinition
+  property_count: 7
+  slug: sumo-logic-lookup-table-definition
+- name: LookupTable
+  property_count: 14
+  slug: sumo-logic-lookup-table
+- name: LookupUpdateDefinition
+  property_count: 3
+  slug: sumo-logic-lookup-update-definition
+- name: MacroRequest
+  property_count: 7
+  slug: sumo-logic-macro-request
+- name: Macro
+  property_count: 10
+  slug: sumo-logic-macro
+- name: MaxUserSessionTimeoutPolicy
+  property_count: 1
+  slug: sumo-logic-max-user-session-timeout-policy
+- name: MetricsQueryRequest
+  property_count: 2
+  slug: sumo-logic-metrics-query-request
+- name: MetricsQueryResponse
+  property_count: 2
+  slug: sumo-logic-metrics-query-response
+- name: MetricsSearchInstance
+  property_count: 13
+  slug: sumo-logic-metrics-search-instance
+- name: MetricsSearchRequest
+  property_count: 6
+  slug: sumo-logic-metrics-search-request
+- name: MetricsSearchResponse
+  property_count: 7
+  slug: sumo-logic-metrics-search-response
+- name: MetricsSearchV1
+  property_count: 7
+  slug: sumo-logic-metrics-search-v1
 - name: Sumo Logic Monitor
   property_count: 13
   slug: sumo-logic-monitor
+- name: MonitorsLibraryBaseExport
+  property_count: 3
+  slug: sumo-logic-monitors-library-base-export
+- name: MonitorsLibraryBaseResponse
+  property_count: 14
+  slug: sumo-logic-monitors-library-base-response
+- name: MonitorsLibraryBase
+  property_count: 3
+  slug: sumo-logic-monitors-library-base
+- name: MonitorsLibraryBaseUpdate
+  property_count: 4
+  slug: sumo-logic-monitors-library-base-update
+- name: MonitorsLibraryFolderResponse
+  property_count: 15
+  slug: sumo-logic-monitors-library-folder-response
+- name: MutingSchedulesLibraryBaseExport
+  property_count: 3
+  slug: sumo-logic-muting-schedules-library-base-export
+- name: MutingSchedulesLibraryBaseResponse
+  property_count: 14
+  slug: sumo-logic-muting-schedules-library-base-response
+- name: MutingSchedulesLibraryBase
+  property_count: 3
+  slug: sumo-logic-muting-schedules-library-base
+- name: MutingSchedulesLibraryBaseUpdate
+  property_count: 4
+  slug: sumo-logic-muting-schedules-library-base-update
+- name: MutingSchedulesLibraryFolderResponse
+  property_count: 15
+  slug: sumo-logic-muting-schedules-library-folder-response
+- name: OAuthClientCreateRequest
+  property_count: 4
+  slug: sumo-logic-oauth-client-create-request
+- name: OAuthClient
+  property_count: 10
+  slug: sumo-logic-oauth-client
+- name: OAuthClientUpdateRequest
+  property_count: 5
+  slug: sumo-logic-oauth-client-update-request
+- name: OAuthClientWithSecret
+  property_count: 11
+  slug: sumo-logic-oauth-client-with-secret
+- name: OTCollectorCountResponse
+  property_count: 1
+  slug: sumo-logic-otcollector-count-response
+- name: OTCollectorListResponse
+  property_count: 1
+  slug: sumo-logic-otcollector-list-response
+- name: OTCollector
+  property_count: 18
+  slug: sumo-logic-otcollector
+- name: PaginatedListAccessKeysResult
+  property_count: 2
+  slug: sumo-logic-paginated-list-access-keys-result
+- name: PaginatedListOAuthClientsResult
+  property_count: 2
+  slug: sumo-logic-paginated-list-oauth-clients-result
+- name: PaginatedListOAuthConsentsResult
+  property_count: 2
+  slug: sumo-logic-paginated-list-oauth-consents-result
+- name: PaginatedLogSearches
+  property_count: 3
+  slug: sumo-logic-paginated-log-searches
+- name: PaginatedMacros
+  property_count: 2
+  slug: sumo-logic-paginated-macros
+- name: PaginatedMetricsSearches
+  property_count: 2
+  slug: sumo-logic-paginated-metrics-searches
+- name: PaginatedOTCollectorsRequest
+  property_count: 6
+  slug: sumo-logic-paginated-otcollectors-request
+- name: PaginatedOTCollectorsResponse
+  property_count: 3
+  slug: sumo-logic-paginated-otcollectors-response
+- name: ParsersLibraryBaseResponse
+  property_count: 14
+  slug: sumo-logic-parsers-library-base-response
+- name: ParsersLibraryBase
+  property_count: 4
+  slug: sumo-logic-parsers-library-base
+- name: ParsersLibraryBaseUpdate
+  property_count: 4
+  slug: sumo-logic-parsers-library-base-update
+- name: ParsersLibraryExportBase
+  property_count: 3
+  slug: sumo-logic-parsers-library-export-base
+- name: ParsersLibraryFolderResponse
+  property_count: 15
+  slug: sumo-logic-parsers-library-folder-response
+- name: Partition
+  property_count: 17
+  slug: sumo-logic-partition
+- name: PartitionsQuotaUsage
+  property_count: 2
+  slug: sumo-logic-partitions-quota-usage
+- name: ReportScheduleRequest
+  property_count: 9
+  slug: sumo-logic-report-schedule-request
+- name: ResourceIdentities
+  property_count: 1
+  slug: sumo-logic-resource-identities
+- name: RowDeleteDefinition
+  property_count: 1
+  slug: sumo-logic-row-delete-definition
+- name: RowUpdateDefinition
+  property_count: 1
+  slug: sumo-logic-row-update-definition
+- name: SaveLogSearchRequest
+  property_count: 11
+  slug: sumo-logic-save-log-search-request
+- name: SaveMetricsSearchRequest
+  property_count: 8
+  slug: sumo-logic-save-metrics-search-request
+- name: UpdateBucketDefinition
+  property_count: 9
+  slug: sumo-logic-update-bucket-definition
+- name: UpdateDataForwardingRule
+  property_count: 5
+  slug: sumo-logic-update-data-forwarding-rule
+- name: UpdateExtractionRuleDefinition
+  property_count: 4
+  slug: sumo-logic-update-extraction-rule-definition
+- name: UpdateFolderRequest
+  property_count: 2
+  slug: sumo-logic-update-folder-request
+- name: UpdatePartitionDefinition
+  property_count: 5
+  slug: sumo-logic-update-partition-definition
+- name: UserConcurrentSessionsLimitPolicy
+  property_count: 2
+  slug: sumo-logic-user-concurrent-sessions-limit-policy
 - name: Sumo Logic User
   property_count: 13
   slug: sumo-logic-user
@@ -1786,12 +2283,12 @@ overview: 'Sumo Logic publishes 1 API contract, indexed on the [APIs.io](https:/
   The Sumo Logic catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Sumo Logic''s developer surface includes pricing, authentication, developer portal, documentation, getting-started guide, engineering blog, GitHub presence, and 14 more developer resources.'
+  Sumo Logic''s developer surface includes changelog, support, signup flow, pricing, authentication, developer portal, documentation, and 43 more developer resources.'
 plans:
 - name: Sumo Logic Plans Pricing
   plan_count: 2
   slug: sumo-logic-plans-pricing
-random_paper: 9
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: Sumo Logic Rate Limits
@@ -1833,15 +2330,15 @@ rules:
     warn: 5
   slug: sumo-logic-rules
 score:
-  band: developing
-  composite: 46.1
+  band: strong
+  composite: 65.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.09
+      contribution: 2.14
       facet: regulatory
       mean: 15.1
-      score: 15.7
+      score: 29.4
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1849,24 +2346,24 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 45.58
+    base: 62.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.08
+    uncapped: 65.38
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 60.5
+    artifact_dirs: 39
+    catalog_earned: 74.0
     catalog_earned_first_party: 8.0
-    catalog_gap: 54.5
+    catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 19.3
   facets:
-    access_clarity: 27.7
-    contract_governance: 13.6
-    contract_quality: 68.1
-    developer_ergonomics: 52.4
-    discoverability: 75.0
-    operational_transparency: 26.2
+    access_clarity: 61.7
+    contract_governance: 31.8
+    contract_quality: 74.1
+    developer_ergonomics: 69.1
+    discoverability: 78.3
+    operational_transparency: 50.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -1876,6 +2373,7 @@ score:
   previous_composite: 46.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
@@ -1887,10 +2385,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 29.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 11.1

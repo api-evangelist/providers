@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -57,26 +59,87 @@ apis:
   baseurl_source: declared
   description: Discover and retrieve details about quantum devices
   name: Amazon Braket Devices API
+  phrasing_intents:
+  - id: GetDevice
+    intent: Get a quantum device
+    question: What are the details of a specific quantum device?
+  - id: SearchDevices
+    intent: Search quantum devices
+    question: Which quantum devices match a given filter?
+  phrasing_ops: 2
   slug: amazon-braket-devices-api
 - baseURL: https://braket.us-east-1.amazonaws.com
   baseurl_source: declared
   description: Manage hybrid quantum-classical jobs
   name: Amazon Braket Jobs API
+  phrasing_intents:
+  - id: SearchJobs
+    intent: Search hybrid quantum jobs
+    question: Which Amazon Braket hybrid jobs match a filter?
+  - id: CreateJob
+    intent: Create a hybrid quantum job
+    question: How do I run a hybrid quantum machine learning job on Amazon Braket?
+  - id: GetJob
+    intent: Get a hybrid quantum job
+    question: What is the status and progress of a hybrid job?
+  - id: CancelJob
+    intent: Cancel a hybrid quantum job
+    question: How do I stop a hybrid job that is still running?
+  phrasing_ops: 4
   slug: amazon-braket-jobs-api
 - baseURL: https://braket.us-east-1.amazonaws.com
   baseurl_source: declared
   description: Submit and manage quantum tasks on QPUs and simulators
   name: Amazon Braket Quantum Tasks API
+  phrasing_intents:
+  - id: CreateQuantumTask
+    intent: Run a quantum circuit on a device
+    question: How do I run a quantum circuit on a trapped-ion or superconducting device?
+  - id: GetQuantumTask
+    intent: Get a quantum task's status and results
+    question: Has my quantum task finished and where are the results?
+  - id: SearchQuantumTasks
+    intent: Search quantum tasks
+    question: Which of my quantum tasks failed or were cancelled?
+  - id: CancelQuantumTask
+    intent: Cancel a quantum task
+    question: How do I cancel a quantum task that's still running?
+  phrasing_ops: 4
   slug: amazon-braket-quantum-tasks-api
 - baseURL: https://braket.us-east-1.amazonaws.com
   baseurl_source: declared
   description: Control QPU and simulator spending
   name: Amazon Braket Spending Limits API
+  phrasing_intents:
+  - id: CreateSpendingLimit
+    intent: Set a spending limit on a quantum device
+    question: How do I cap how much I spend on a quantum computer each month?
+  - id: SearchSpendingLimits
+    intent: Search spending limits
+    question: Which spending limits are set on my quantum devices?
+  - id: UpdateSpendingLimit
+    intent: Change an existing spending limit
+    question: Can I raise the spending limit I already set on a device?
+  - id: DeleteSpendingLimit
+    intent: Delete a spending limit
+    question: How do I permanently remove a spending limit so my devices aren't spending capped?
+  phrasing_ops: 4
   slug: amazon-braket-spending-limits-api
 - baseURL: https://braket.us-east-1.amazonaws.com
   baseurl_source: declared
   description: Manage resource tags
   name: Amazon Braket Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a Braket resource
+    question: Which tags are attached to a Braket job or device?
+  - id: TagResource
+    intent: Add tags to a Braket resource
+    question: How do I tag a Braket job with custom metadata?
+  - id: UntagResource
+    intent: Remove tags from a Braket resource
+    question: How do I remove a tag from a Braket job?
+  phrasing_ops: 3
   slug: amazon-braket-tags-api
 artifact_total: 27
 collections:
@@ -369,7 +432,7 @@ plans:
 - name: Amazon Braket Plans Pricing
   plan_count: 14
   slug: amazon-braket-plans-pricing
-random_paper: 24
+random_paper: 8
 rate_limits:
 - limit_count: 14
   name: Amazon Braket Rate Limits
@@ -415,9 +478,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 71.39
+    base: 71.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.71
+    uncapped: 73.69
   coverage:
     artifact_dirs: 43
     catalog_earned: 89.2
@@ -429,8 +492,8 @@ score:
   facets:
     access_clarity: 95.7
     contract_governance: 22.0
-    contract_quality: 81.4
-    developer_ergonomics: 64.3
+    contract_quality: 82.5
+    developer_ergonomics: 62.8
     discoverability: 80.4
     operational_transparency: 64.3
   previous_composite: 73.7
@@ -440,8 +503,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 83.3
-      total: 6
+      marker_coverage: 100.0
+      total: 5
     mcp: derived
   regulatory:
     applies: true
@@ -449,8 +512,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

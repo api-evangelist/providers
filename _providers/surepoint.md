@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.2
-  scored_at: '2026-11-28'
+  score: 37.0
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Practice management software for law firms. Streamline operations, billing, and client relationships to boost productivity and profitability.
@@ -53,7 +55,7 @@ apis:
 - description: 'SurePoint Pro API as documented publicly: 17 operations. Contract generated from the documentation by API Evangelist (2026-10-28); not the provider''s own document.'
   name: SurePoint Pro API
   slug: surepoint-api
-artifact_total: 14
+artifact_total: 13
 common:
 - group: auth
   href: https://artifacts.apis.io/surepoint/well-known/surepoint-status-security.txt
@@ -165,6 +167,10 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/surepoint-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://surepoint.com/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-10-29'
   detail: MCP endpoint requires authentication (403/401), preventing access to contract.
@@ -211,8 +217,8 @@ overview: 'SurePoint Pro is listed with 2 APIs on the [APIs.io](https://apis.io/
   The SurePoint Pro catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SurePoint Pro''s developer surface includes support, engineering blog, and 22 more developer resources.'
-random_paper: 13
+  SurePoint Pro''s developer surface includes support, engineering blog, and 23 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 75
@@ -226,25 +232,20 @@ rules:
     info: 1
     warn: 1
   slug: surepoint-rules
-scopes:
-- name: SurePoint Pro Scopes
-  scope_count: 0
-  slug: surepoint-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 34.8
+  composite: 34.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.62
+      contribution: 2.14
       facet: regulatory
       mean: 15.1
-      score: 39.2
+      score: 29.4
       weight: 0.15
-    base: 31.14
+    base: 32.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.75
+    uncapped: 34.52
   coverage:
     artifact_dirs: 30
     catalog_earned: 57.8
@@ -252,12 +253,12 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
     contract_quality: 26.1
-    developer_ergonomics: 7.1
+    developer_ergonomics: 13.3
     discoverability: 76.8
     operational_transparency: 23.8
   needs_work:
@@ -280,9 +281,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 29.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -1,0 +1,300 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 14.5
+  scored_at: '2026-12-12'
+api_count: 2
+apis:
+- description: API for WPBay marketplace integration, as documented in the WPBay API Documentation page.
+  name: WPBay API
+  slug: wpbay-api
+- description: WPBay API as documented publicly. Contract generated from the documentation by API Evangelist (2026-11-28); not the provider's own document.
+  name: WPBay API
+  slug: wpbay-com-api
+artifact_total: 12
+common:
+- group: design
+  href: https://artifacts.apis.io/wpbay-com/rules/wpbay-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/wpbay-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/wpbay-com/json-ld/wpbay-com-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/wpbay-com-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/wpbay-com/vocabulary/wpbay-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/wpbay-com-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/wpbay-com/data-model/wpbay-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/wpbay-com-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/wpbay-com/changelog/wpbay-com-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/wpbay-com-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/wpbay-com/conformance/wpbay-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/wpbay-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/wpbay-com/llms/wpbay-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/wpbay-com-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/wpbay-com/well-known/wpbay-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/wpbay-com-security.txt
+- group: agent
+  href: https://artifacts.apis.io/wpbay-com/well-known/wpbay-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/wpbay-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/wpbay-com/hosts/wpbay-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/wpbay-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/wpbay-com/vendors/wpbay-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/wpbay-com-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://wpbay.com/product-category/plugins/security/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://wpbay.com/pricing/
+- group: start
+  title: ''
+  type: Login
+  url: https://wpbay.com/login/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/WPBay
+- group: company
+  title: ''
+  type: Blog
+  url: https://wpbay.com/blog/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://wpbay.com/product/wp-setup-wizard/
+- group: auth
+  href: https://artifacts.apis.io/wpbay-com/security/wpbay-com-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/wpbay-com-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/wpbay-com/security/wpbay-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/wpbay-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://wpbay.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://wpbay.com/wpbay-api-documentation/
+- group: operate
+  title: ''
+  type: Support
+  url: https://wpbay.com/support/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://wpbay.com/terms-and-conditions/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://wpbay.com/privacy-policy/
+coverage:
+  checked: '2026-11-28'
+  detail: API documentation page provides endpoint examples but no machine‑readable OpenAPI/AsyncAPI/GraphQL spec.
+  evidence:
+  - status: 200
+    url: https://wpbay.com/wpbay-api-documentation/
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-28'
+description: WPBay is a WordPress marketplace that puts developers first, offering a platform to sell plugins and themes with higher commissions, flexible licensing, and powerful tools. It provides an extensive catalog of extensions across categories such as e‑commerce, SEO, security, and performance, aiming to empower creators and simplify site management for users worldwide. The site also hosts API and SDK documentation for integration with its services.
+image: https://wpbay.com/wp-content/uploads/2025/08/main.jpg
+json_schemas:
+- name: PostApiContactV1SubmitRequest
+  property_count: 9
+  slug: wpbay-com-post-api-contact-v1-submit-request
+- name: PostApiFeedbackV1SubmitRequest
+  property_count: 9
+  slug: wpbay-com-post-api-feedback-v1-submit-request
+- name: PostApiPurchaseV1RegisterRequest
+  property_count: 8
+  slug: wpbay-com-post-api-purchase-v1-register-request
+- name: PostApiPurchaseV1VerifyResponse
+  property_count: 11
+  slug: wpbay-com-post-api-purchase-v1-verify-response
+- name: PostApiUpdateV1InfoRequest
+  property_count: 8
+  slug: wpbay-com-post-api-update-v1-info-request
+- name: PostApiUpdateV1UpdatesRequest
+  property_count: 9
+  slug: wpbay-com-post-api-update-v1-updates-request
+jsonld:
+- class_count: 20
+  name: Wpbay Com Context
+  property_count: 41
+  slug: wpbay-com-context
+layout: provider
+modified: '2026-11-28'
+name: WPBay
+nav: Providers
+network: true
+overview: 'WPBay is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Marketplace, WordPress, Plugins, Themes, and E-Commerce.
+
+
+  The WPBay catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  WPBay''s developer surface includes changelog, pricing, engineering blog, getting-started guide, documentation, support, and 18 more developer resources.'
+random_paper: 15
+rules:
+- authorship: generated
+  effective_rule_count: 81
+  extends:
+  - spectral:oas
+  name: WPBay API Rules
+  rule_count: 40
+  severity_counts:
+    error: 38
+    hint: 0
+    info: 1
+    warn: 1
+  slug: wpbay-com-rules
+score:
+  band: thin
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 33.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.61
+  coverage:
+    artifact_dirs: 18
+    catalog_earned: 57.8
+    catalog_earned_first_party: 0.0
+    catalog_gap: 57.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.2
+  facets:
+    access_clarity: 36.2
+    contract_governance: 22.0
+    contract_quality: 26.1
+    developer_ergonomics: 27.9
+    discoverability: 75.0
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 34.8
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 24.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: WPBay Domain Security
+  slug: wpbay-com-domain-security
+  summary_line: TLSv1.3 · DMARC
+- kind: vulnerability-disclosure
+  name: WPBay Vulnerability Disclosure
+  slug: wpbay-com-vulnerability-disclosure
+  summary_line: security.txt · contact published
+slug: wpbay-com
+tags:
+- Marketplace
+- WordPress
+- Plugins
+- Themes
+- E-Commerce
+website: https://wpbay.com/
+---

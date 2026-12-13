@@ -38,18 +38,17 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 45.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
-- acting_count: 77
+- acting_count: 4
   human_in_the_loop: 0
   name: maddegen-art Agentic Access
-  operation_count: 81
+  operation_count: 4
   slug: maddegen-art-agentic-access
-  summary_line: 81 operations · 77 acting
+  summary_line: 4 operations · 4 acting
 api_count: 2
 apis:
 - baseURL: https://augur-trade.com
@@ -59,52 +58,52 @@ apis:
   slug: maddegen-art-pump-cortex-api
 - baseURL: https://augur-trade.com
   baseurl_source: declared
-  description: The Chain Cortex API from maddegen-art, for chain cortex.
+  description: The Chain Cortex API from maddegen-art — 17 operation(s) for chain cortex.
   name: maddegen-art Chain Cortex API
   slug: maddegen-art-chain-cortex-api
 - baseURL: https://augur-trade.com
   baseurl_source: declared
-  description: The Forensics Lobe API from maddegen-art, for forensics lobe.
+  description: The Forensics Lobe API from maddegen-art — 4 operation(s) for forensics lobe.
   name: maddegen-art Forensics Lobe API
   slug: maddegen-art-forensics-lobe-api
 - baseURL: https://augur-trade.com
   baseurl_source: declared
-  description: The Hub API from maddegen-art, for hub.
+  description: The Hub API from maddegen-art — 5 operation(s) for hub.
   name: maddegen-art Hub API
   slug: maddegen-art-hub-api
 - baseURL: https://augur-trade.com
   baseurl_source: declared
-  description: The Knowledge Cortex API from maddegen-art, for knowledge cortex.
+  description: The Knowledge Cortex API from maddegen-art — 7 operation(s) for knowledge cortex.
   name: maddegen-art Knowledge Cortex API
   slug: maddegen-art-knowledge-cortex-api
 - baseURL: https://augur-trade.com
   baseurl_source: declared
-  description: The Liquidity Lobe API from maddegen-art, for liquidity lobe.
+  description: The Liquidity Lobe API from maddegen-art — 3 operation(s) for liquidity lobe.
   name: maddegen-art Liquidity Lobe API
   slug: maddegen-art-liquidity-lobe-api
 - baseURL: https://augur-trade.com
   baseurl_source: declared
-  description: The Market Stem API from maddegen-art, for market stem.
+  description: The Market Stem API from maddegen-art — 7 operation(s) for market stem.
   name: maddegen-art Market Stem API
   slug: maddegen-art-market-stem-api
 - baseURL: https://augur-trade.com
   baseurl_source: declared
-  description: The Risk Amygdala API from maddegen-art, for risk amygdala.
+  description: The Risk Amygdala API from maddegen-art — 6 operation(s) for risk amygdala.
   name: maddegen-art Risk Amygdala API
   slug: maddegen-art-risk-amygdala-api
 - baseURL: https://augur-trade.com
   baseurl_source: declared
-  description: The Utility Cerebellum API from maddegen-art, for utility cerebellum.
+  description: The Utility Cerebellum API from maddegen-art — 10 operation(s) for utility cerebellum.
   name: maddegen-art Utility Cerebellum API
   slug: maddegen-art-utility-cerebellum-api
 - baseURL: https://augur-trade.com
   baseurl_source: declared
-  description: The Web Senses API from maddegen-art, for web senses.
+  description: The Web Senses API from maddegen-art — 8 operation(s) for web senses.
   name: maddegen-art Web Senses API
   slug: maddegen-art-web-senses-api
 - baseURL: https://augur-trade.com
   baseurl_source: declared
-  description: The World Map API from maddegen-art, for world map.
+  description: The World Map API from maddegen-art — 8 operation(s) for world map.
   name: maddegen-art World Map API
   slug: maddegen-art-world-map-api
 artifact_total: 20
@@ -190,14 +189,14 @@ modified: '2026-10-29'
 name: maddegen-art
 nav: Providers
 network: true
-overview: 'maddegen-art publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Pump Cortex API, Chain Cortex API, Forensics Lobe API, and 8 more. Tagged areas include Company.
+overview: 'maddegen-art publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Pump Cortex API, Chain Cortex API, Forensics Lobe API, and 8 more. Tagged areas include Company.
 
 
   The maddegen-art catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   maddegen-art''s developer surface includes authentication, documentation, and 13 more developer resources.'
-random_paper: 23
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -218,7 +217,7 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 28.6
+  composite: 27.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -233,9 +232,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 28.48
+    base: 26.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.59
+    uncapped: 27.04
   coverage:
     artifact_dirs: 25
     catalog_earned: 32.8
@@ -247,7 +246,7 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 57.7
+    contract_quality: 51.5
     developer_ergonomics: 27.9
     discoverability: 58.3
     operational_transparency: 0.0
@@ -257,7 +256,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 28.6
+  previous_composite: 27.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -274,8 +273,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

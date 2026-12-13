@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-28'
+  score: 23.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: AImport provides import services via its platform, offering import statistics, tariffs, and AI‑driven insights.
@@ -186,7 +188,7 @@ overview: 'AImport is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
 
   AImport''s developer surface includes pricing, support, and 23 more developer resources.'
-random_paper: 6
+random_paper: 12
 score:
   band: emerging
   composite: 21.2
@@ -198,11 +200,11 @@ score:
       mean: 15.1
       score: 23.6
       weight: 0.15
-    base: 19.95
+    base: 19.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.22
+    uncapped: 21.16
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -213,7 +215,7 @@ score:
     access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.2
+    developer_ergonomics: 10.9
     discoverability: 83.9
     operational_transparency: 9.5
   jurisdiction:
@@ -239,13 +241,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/aimport-ar/aimport-ar-2026-12-08T092211.png
 security:
 - kind: domain-security
   name: AImport Domain Security

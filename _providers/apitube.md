@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -39,7 +40,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
-    pagination_ratio: false
+    oss_agent_tooling: true
+    pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 46.8
-  scored_at: '2026-11-28'
+  score: 49.1
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - baseURL: https://api.apitube.io
@@ -343,6 +345,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/apitube-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apitube/news-api-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://apitube.io/.well-known/agent-skills/index.json
 created: '2026-08-21'
 description: APITube is a news data API providing search and retrieval across news articles, top headlines, trends, companies, journalists, and fact-checks, with taxonomy resolution for entities, topics and locations. The public contract is an OpenAPI 3.1 document of 26 operations served from api.apitube.io, authenticated with an API key by header or query parameter. APITube also operates a first-party MCP server at mcp.apitube.io over streamable HTTP, whose tool list is readable anonymously, and publishes an RFC 9727 api-catalog linkset at the apex that names the specification, the documentation, the llms.txt and the MCP server card.
 finops:
@@ -371,7 +381,7 @@ overview: 'APITube publishes 2 API contracts, indexed on the [APIs.io](https://a
   The APITube catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  APITube''s developer surface includes authentication, changelog, sandbox, pricing, engineering blog, support, getting-started guide, and 29 more developer resources.'
+  APITube''s developer surface includes authentication, changelog, sandbox, pricing, engineering blog, support, getting-started guide, and 31 more developer resources.'
 plans:
 - name: APITube Plans Pricing
   plan_count: 8
@@ -399,7 +409,7 @@ rules:
   slug: apitube-rules
 score:
   band: strong
-  composite: 64.9
+  composite: 64.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -414,22 +424,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.05
+    base: 64.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.87
+    uncapped: 64.49
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 66.5
     catalog_earned_first_party: 24.0
     catalog_gap: 48.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 75.5
     contract_governance: 18.2
     contract_quality: 65.4
-    developer_ergonomics: 81.0
+    developer_ergonomics: 79.1
     discoverability: 71.7
     operational_transparency: 61.9
   previous_composite: 64.9
@@ -448,8 +458,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

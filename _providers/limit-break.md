@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.6
-  scored_at: '2026-11-28'
+  score: 10.4
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 27
 common:
@@ -184,6 +186,10 @@ common:
   title: ''
   type: Security
   url: security/limit-break-vulnerability-disclosure.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/limitbreakinc/apptoken-skills
 created: '2026-07-17'
 description: Limit Break Inc. is a gaming and onchain-economy company that builds the Apptoken protocol suite — a family of permissionlessly deployable EVM smart contract protocols for programmable digital economies. Its Creator Token Standards (ERC-20C, ERC-721C, ERC-1155C) route every transfer through an on-chain Transfer Validator so creators can bind modular rulesets, operator whitelists and blacklists without changing their token contract. Around that foundation Limit Break ships Payment Processor for royalty-enforced NFT trading, TokenMaster for backed fungible tokens with pool-based buy/sell/spend flows, the Limit Break AMM with a multi-tier hook system, PermitC for time-bound token approvals, Wrapped Native as a gas-efficient WETH9 replacement, and Trusted Forwarder for application attribution. Integration is documented at apptokens.com, distributed as Solidity via Foundry and npm, and supported by 25 first-party AI agent skills. Limit Break is backed by Paradigm.
 image: https://apptokens.com/img/social-card.png
@@ -195,11 +201,11 @@ network: true
 overview: 'Limit Break is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Gaming, Blockchain, Smart Contracts, and Ethereum.
 
 
-  Limit Break''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, CLI, sandbox, and 23 more developer resources.'
+  Limit Break''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, CLI, sandbox, and 24 more developer resources.'
 random_paper: 13
 score:
   band: thin
-  composite: 32.2
+  composite: 30.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -209,13 +215,13 @@ score:
       score: 22.5
       weight: 0.15
     - against: base
-      contribution: 0.43
+      contribution: 0.64
       facet: open_source
       score: 35.0
       weight: 0.1
-    base: 30.69
+    base: 28.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.23
+    uncapped: 30.39
   coverage:
     artifact_dirs: 19
     catalog_earned: 27.0
@@ -223,12 +229,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.8
   facets:
-    access_clarity: 10.6
+    access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 81.0
+    developer_ergonomics: 81.4
     discoverability: 55.4
     operational_transparency: 35.7
   open_source:
@@ -244,8 +250,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

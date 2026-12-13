@@ -7,17 +7,19 @@ access_model:
   public: false
   source:
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -27,21 +29,22 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-28'
+  score: 28.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -53,26 +56,65 @@ api_count: 1
 apis:
 - baseURL: https://tenmomo.com/api/v1
   baseurl_source: declared
-  description: The Activate API from Tenmomo — 1 operation(s) for activate.
+  description: Generate a cashback activation link for a store on behalf of a Tenmomo user, authenticated with the user's Tenmomo API key (bearer sk-tm-...).
   name: Tenmomo Activate API
   slug: tenmomo-com-activate-api
 - baseURL: https://tenmomo.com/api/v1
   baseurl_source: declared
-  description: The Categories API from Tenmomo — 2 operation(s) for categories.
+  description: List Tenmomo shopping categories and the cashback-eligible stores in each, read-only and with no authentication required.
   name: Tenmomo Categories API
   slug: tenmomo-com-categories-api
 - baseURL: https://tenmomo.com/api/v1
   baseurl_source: declared
-  description: The Deals API from Tenmomo — 1 operation(s) for deals.
+  description: Find active, checkout-tested coupon codes and deals, optionally filtered by store or keyword, read-only and with no authentication required.
   name: Tenmomo Deals API
   slug: tenmomo-com-deals-api
 - baseURL: https://tenmomo.com/api/v1
   baseurl_source: declared
-  description: The Stores API from Tenmomo — 2 operation(s) for stores.
+  description: Search cashback-eligible stores and read a store's cashback rates, tiers and active coupons, read-only and with no authentication required.
   name: Tenmomo Stores API
   slug: tenmomo-com-stores-api
-artifact_total: 17
+- description: Remote Model Context Protocol server (streamable HTTP) that lets AI agents search cashback stores, read live cashback rates and deals, list categories, and generate cashback activation links. Advertis
+  name: Tenmomo MCP Server
+  slug: tenmomo-com-mcp
+artifact_total: 20
 common:
+- group: operate
+  href: https://artifacts.apis.io/tenmomo-com/rate-limits/tenmomo-com-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/tenmomo-com-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/tenmomo-com/capabilities/tenmomo-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/tenmomo-com-capability-edges.yml
+- group: agent
+  href: https://artifacts.apis.io/tenmomo-com/well-known/tenmomo-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/tenmomo-com-well-known.yml
+- group: build
+  href: https://artifacts.apis.io/tenmomo-com/integrations/tenmomo-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/tenmomo-com-integration-edges.yml
+- group: company
+  title: ''
+  type: X-PressOpenData
+  url: https://tenmomo.com/press
+- group: agent
+  title: ''
+  type: LLMsTxt
+  url: https://tenmomo.com/llms.txt
+- group: build
+  title: ''
+  type: X-CheckoutTestedCodesFeed
+  url: https://tenmomo.com/ext/v1/codes.json
+- group: other
+  title: ''
+  type: X-StoresFeed
+  url: https://tenmomo.com/feed/stores.json
 - group: agent
   href: https://artifacts.apis.io/tenmomo-com/agentic-access/tenmomo-com-agentic-access.yml
   title: ''
@@ -158,8 +200,16 @@ common:
   title: ''
   type: Website
   url: https://tenmomo.com/
+- group: other
+  title: ''
+  type: APIsJSON
+  url: https://tenmomo.com/apis.json
+- group: other
+  title: ''
+  type: APICatalog
+  url: https://tenmomo.com/.well-known/api-catalog
 created: '2026-11-26'
-description: Tenmomo is a cashback and coupon aggregation platform that partners with online retailers to provide discount codes and cash-back offers at checkout. It curates a wide range of store categories, from software and financial services to health, beauty, and electronics, helping shoppers save money while earning cashback. Tenmomo operates as a consumer‑focused service, offering a searchable catalog of deals, a blog with shopping guides, and a loyalty program for repeat users.
+description: Tenmomo is a cashback site operated by Tenmomo LLC that offers shoppers discount codes and cash‑back at checkout across a wide range of online retailers. The platform curates deals in categories such as software, financial services, health, beauty, electronics, and more, allowing users to save money while earning 100% of the affiliate commission back as cashback. Tenmomo provides a searchable catalog, shopping guides, a blog, and a loyalty program for repeat users, emphasizing transparency and user‑centric value.
 image: https://tenmomo.com/frontend/img/open-graph.png
 json_schemas:
 - name: ActivationResult
@@ -186,34 +236,42 @@ jsonld:
   property_count: 25
   slug: tenmomo-com-context
 layout: provider
-modified: '2026-11-26'
+mcp_servers:
+- description: Remote MCP server at tenmomo.com over streamable HTTP; 7 tools listed.
+  name: Tenmomo MCP Server
+  slug: tenmomo-mcp-server
+modified: '2026-12-06'
 name: Tenmomo
 nav: Providers
 network: true
-overview: 'Tenmomo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Activate API, Categories API, Deals API, and 1 more. Tagged areas include Cashback, Coupons, Shopping, Deals, and E-Commerce.
+overview: 'Tenmomo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Activate API, Categories API, Deals API, and 2 more. Tagged areas include Cashback, Coupons, Shopping, Deals, and E-Commerce.
 
 
   The Tenmomo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Tenmomo''s developer surface includes engineering blog, authentication, and 16 more developer resources.'
-random_paper: 13
+  Tenmomo''s developer surface includes engineering blog, authentication, and 26 more developer resources.'
+random_paper: 11
+rate_limits:
+- limit_count: 1
+  name: Tenmomo Rate Limits
+  slug: tenmomo-com-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 92
+  effective_rule_count: 96
   extends:
   - spectral:oas
   name: Tenmomo API Rules
-  rule_count: 51
+  rule_count: 55
   severity_counts:
-    error: 49
+    error: 53
     hint: 0
     info: 1
     warn: 1
   slug: tenmomo-com-rules
 score:
-  band: thin
-  composite: 36.2
+  band: developing
+  composite: 42.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -228,34 +286,34 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.37
+    base: 42.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.19
+    uncapped: 42.0
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 62.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 52.3
+    artifact_dirs: 24
+    catalog_earned: 70.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 5.8
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 70.6
-    developer_ergonomics: 16.1
-    discoverability: 73.2
-    operational_transparency: 0.0
-  previous_composite: 35.3
+    contract_quality: 76.9
+    developer_ergonomics: 15.7
+    discoverability: 91.7
+    operational_transparency: 19.0
+  previous_composite: 36.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 4
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
@@ -263,9 +321,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

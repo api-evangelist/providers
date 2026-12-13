@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.0
-  scored_at: '2026-11-28'
+  score: 24.3
+  scored_at: '2026-12-12'
 api_count: 1
 artifact_total: 3
 asyncapis:
@@ -159,6 +161,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/ampersand-ai-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.ampersand.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.ampersand.ai/.well-known/skills/index.json
 created: '2026-10-24'
 description: Ampersand provides integration infrastructure for enterprise products, enabling engineering, solution, and revenue teams to connect and synchronize data across platforms such as Salesforce, NetSuite, HubSpot, Marketo, Zendesk, and Intercom. Their platform offers pre‑built integrations, a developer portal, comprehensive documentation, pricing details, and resources like case studies and a changelog. Ampersand aims to simplify complex integrations, accelerate time‑to‑value, and support scalable enterprise workflows.
 image: https://www.ampersand.ai/og/home.png
@@ -173,11 +183,11 @@ overview: 'Ampersand publishes 1 API contract indexed on the [APIs.io](https://a
   The Ampersand catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Ampersand''s developer surface includes changelog, API reference, CLI, sandbox, authentication, documentation, pricing, and 17 more developer resources.'
-random_paper: 6
+  Ampersand''s developer surface includes changelog, API reference, CLI, sandbox, authentication, documentation, pricing, and 19 more developer resources.'
+random_paper: 26
 score:
   band: thin
-  composite: 37.0
+  composite: 38.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -186,9 +196,9 @@ score:
       mean: 15.1
       score: 13.7
       weight: 0.15
-    base: 37.17
+    base: 38.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.96
+    uncapped: 38.48
   coverage:
     artifact_dirs: 21
     catalog_earned: 22.0
@@ -196,12 +206,12 @@ score:
     catalog_gap: 93.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.5
   facets:
     access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 39.0
-    developer_ergonomics: 45.2
+    developer_ergonomics: 52.8
     discoverability: 46.4
     operational_transparency: 50.0
   needs_work:
@@ -219,8 +229,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

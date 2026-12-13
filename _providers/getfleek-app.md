@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API for Fleek subscription and rewards platform
@@ -109,6 +111,7 @@ common:
   type: TermsOfService
   url: https://getfleek.app/terms-and-conditions
 - group: start
+  href: https://partners.getfleek.app/sign-up
   title: ''
   type: SignUp
   url: https://partners.getfleek.app/sign-up?utm_source=getfleek&utm_medium=website&utm_campaign=nav
@@ -188,7 +191,7 @@ plans:
 - name: getfleek-app Plans Pricing
   plan_count: 4
   slug: getfleek-app-plans-pricing
-random_paper: 9
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -213,9 +216,9 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 29.57
+    base: 29.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.21
+    uncapped: 29.15
   coverage:
     artifact_dirs: 24
     catalog_earned: 57.4
@@ -228,7 +231,7 @@ score:
     access_clarity: 66.0
     contract_governance: 19.7
     contract_quality: 21.2
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 63.3
     operational_transparency: 0.0
   previous_composite: 29.2
@@ -246,8 +249,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

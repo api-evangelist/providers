@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 8
 common:
@@ -169,7 +171,7 @@ press:
 - date: ''
   title: Sprague Resources LP Announces Cash Distribution for the First ...
   url: https://www.marketscreener.com/quote/stock/SPRAGUE-RESOURCES-LP-14670204/news/Sprague-Resources-LP-Announces-Cash-Distribution-for-the-First-Quarter-of-2022-and-Earnings-Conferen-40140081/
-random_paper: 23
+random_paper: 27
 rate_limits:
 - limit_count: 5
   name: Sprague Resources Rate Limits
@@ -197,9 +199,9 @@ score:
       mean: 13.2
       score: 4.1
       weight: 0.15
-    base: 13.5
+    base: 13.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.13
+    uncapped: 12.11
   coverage:
     artifact_dirs: 15
     catalog_earned: 48.8
@@ -212,7 +214,7 @@ score:
     access_clarity: 6.4
     contract_governance: 23.5
     contract_quality: 12.7
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 48.2
     operational_transparency: 7.1
   previous_composite: 12.1
@@ -223,8 +225,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 4.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

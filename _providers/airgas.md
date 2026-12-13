@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Airgas provides industrial, medical, and specialty gases and related products. The Airgas online platform supports B2B ordering, account management, order tracking, digital proof of delivery, and supp
@@ -259,7 +261,7 @@ press:
 - date: ''
   title: Air Liquide continues on its successful trajectory in Q1 2026
   url: https://www.webdisclosure.com/press-release/air-liquide-epa-ai-growth-performance-and-record-investments-air-liquide-continues-on-its-successful-trajectory-in-q1-2026-w7jxGDiQpbI
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Airgas Rate Limits
@@ -278,7 +280,7 @@ rules:
   slug: airgas-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 31.2
+  composite: 31.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -287,9 +289,9 @@ score:
       mean: 12.1
       score: 10.2
       weight: 0.15
-    base: 31.51
+    base: 31.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.22
+    uncapped: 31.04
   coverage:
     artifact_dirs: 24
     catalog_earned: 50.8
@@ -297,12 +299,12 @@ score:
     catalog_gap: 64.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 40.4
     contract_governance: 41.7
     contract_quality: 17.5
-    developer_ergonomics: 38.1
+    developer_ergonomics: 37.2
     discoverability: 64.3
     operational_transparency: 0.0
   previous_composite: 31.2
@@ -314,8 +316,8 @@ score:
     regime: Health
     regime_id: health
     score: 10.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

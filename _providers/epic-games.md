@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.0
-  scored_at: '2026-11-28'
+  score: 22.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 1
@@ -142,7 +144,7 @@ apis:
 - description: The EOS Voice Interface delivers in-game voice chat using Vivox backend infrastructure, with positional audio, room management, and moderation controls across platforms.
   name: Epic Online Services Voice API
   slug: eos-voice
-artifact_total: 43
+artifact_total: 44
 collections:
 - collection_type: open
   name: Epic Online Services Web Achievements API
@@ -175,6 +177,70 @@ collections:
   name: Epic Online Services Web API
   slug: open-epic-games
 common:
+- group: agent
+  href: https://artifacts.apis.io/epic-games/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/epic-games/changelog/epic-games-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/epic-games-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/epic-games/rules/epic-games-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/epic-games-rules.yml
+- group: design
+  href: https://artifacts.apis.io/epic-games/vocabulary/epic-games-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/epic-games-vocabulary.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://hackerone.com/epicgames
+- group: design
+  href: https://artifacts.apis.io/epic-games/conformance/epic-games-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/epic-games-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/epic-games/llms/epic-games-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/epic-games-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/epic-games/well-known/epic-games-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/epic-games-security.txt
+- group: auth
+  href: https://artifacts.apis.io/epic-games/well-known/epic-games-kidswebservices-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/epic-games-kidswebservices-security.txt
+- group: auth
+  href: https://artifacts.apis.io/epic-games/well-known/epic-games-api-kidswebservices-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/epic-games-api-kidswebservices-com-security.txt
+- group: agent
+  href: https://artifacts.apis.io/epic-games/well-known/epic-games-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/epic-games-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/epic-games/hosts/epic-games-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/epic-games-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/epic-games/vendors/epic-games-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/epic-games-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/epic-games/plans/epic-games-plans-pricing.yml
   title: ''
@@ -319,6 +385,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/epic-games-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/epicgames/unreal-engine-skills-for-claude-code-plugin
+coverage:
+  checked: '2026-12-09'
+  detail: EOS APIs require developer organization credentials and client secrets, blocking public access.
+  evidence:
+  - status: 200
+    url: https://dev.epicgames.com/docs/web-api-ref
+  reason: auth-required
+  state: gated
 created: '2024-01-01'
 description: Epic Games is the studio behind Fortnite, the Unreal Engine, the Epic Games Store, MetaHuman, RealityScan, Twinmotion, RAD Game Tools, and the Epic Online Services (EOS) backend. Epic operates a unified developer portal at dev.epicgames.com that hosts the EOS SDK and REST APIs (Auth, Connect, Friends, Presence, Lobby, Sessions, Achievements, Stats, Leaderboards, Player Data Storage, Title Storage, Voice, Sanctions, Anti-Cheat, Reports, P2P, Ecom, User Info), the Unreal Engine documentation, the Epic Games Store publishing tools, and the Kids Web Services (KWS) compliance platform. EOS is cross-platform and runs on Windows, macOS, Linux, PlayStation, Xbox, Switch, iOS, Android, and web. This profile rolls Epic's developer-facing surfaces into a single index; the Unreal Engine surface has its own dedicated profile.
 finops:
@@ -345,12 +423,12 @@ overview: 'Epic Games publishes 1 API contract, indexed on the [APIs.io](https:/
   The Epic Games catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Epic Games'' developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, status page, support, and 26 more developer resources.'
+  Epic Games'' developer surface includes changelog, authentication, developer portal, documentation, API reference, getting-started guide, status page, and 40 more developer resources.'
 plans:
 - name: Epic Games Plans Pricing
   plan_count: 1
   slug: epic-games-plans-pricing
-random_paper: 25
+random_paper: 7
 rate_limits:
 - limit_count: 2
   name: Epic Games Rate Limits
@@ -375,14 +453,14 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: developing
-  composite: 45.6
+  composite: 50.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.77
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 40.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -390,41 +468,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.26
+    base: 47.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.58
+    uncapped: 50.94
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 45.5
+    artifact_dirs: 35
+    catalog_earned: 46.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.5
+    catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.3
   facets:
     access_clarity: 34.0
-    contract_governance: 13.6
-    contract_quality: 48.7
-    developer_ergonomics: 64.3
-    discoverability: 73.2
-    operational_transparency: 19.0
+    contract_governance: 22.0
+    contract_quality: 51.3
+    developer_ergonomics: 64.5
+    discoverability: 83.9
+    operational_transparency: 33.3
   previous_composite: 45.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 9
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 40.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -442,6 +523,10 @@ security:
   name: Epic Games Vulnerability Disclosure
   slug: epic-games-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
+skill_count: 1
+skills:
+- name: achievements
+  slug: epic-games-achievements
 slug: epic-games
 tags:
 - Achievements

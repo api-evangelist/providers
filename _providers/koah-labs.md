@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.5
-  scored_at: '2026-11-28'
+  score: 14.1
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Beta REST API for Koah publisher team accounts. Resource-oriented URLs, JSON responses, standard HTTP verbs and status codes, Bearer token authentication. Covers publisher CRUD and daily reporting for
@@ -213,6 +215,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/koah-labs-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/koahlabs/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.koahlabs.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://koahlabs.com/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: 'Koah Labs operates Koah, an advertising network purpose-built for AI applications. It ships two products: an Ad SDK that lets publishers monetize chat and agent experiences with native, intent-matched ad formats (action card, image card, poll, expandable, catalog, side rail) across JavaScript, React, React Native, Flutter, iOS and Android; and Conversion Tracking, a pixel that lets advertisers measure ROI across nine standard event types. A beta REST API at app.koah.ai/api lets publisher teams create and manage publishers programmatically and pull daily performance reports (queries, fill rate, impressions, clicks, CTR, eCPC, eCPM, revenue). Koah publishes agent-native developer surfaces including llms.txt on both its marketing and docs hosts and a first-party Claude Agent Skill for integration.'
 image: https://www.koahlabs.com/opengraph-image
@@ -224,19 +238,19 @@ network: true
 overview: 'Koah Labs is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Advertising, Ad Network, and Monetization.
 
 
-  Koah Labs'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 28 more developer resources.'
+  Koah Labs'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 31 more developer resources.'
 plans:
 - name: Koah Labs Plans Pricing
   plan_count: 0
   slug: koah-labs-plans-pricing
-random_paper: 24
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Koah Labs Rate Limits
   slug: koah-labs-rate-limits
 score:
   band: thin
-  composite: 34.9
+  composite: 34.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -245,9 +259,9 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 34.59
+    base: 34.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.92
+    uncapped: 34.54
   coverage:
     artifact_dirs: 26
     catalog_earned: 37.0
@@ -255,12 +269,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 78.6
+    developer_ergonomics: 76.7
     discoverability: 73.2
     operational_transparency: 26.2
   previous_composite: 34.9
@@ -274,8 +288,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

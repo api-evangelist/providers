@@ -13,13 +13,13 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -34,7 +34,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
-    pagination_ratio: na
+    oss_agent_tooling: na
+    pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
@@ -42,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.5
-  scored_at: '2026-11-28'
+  score: 37.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 66
   human_in_the_loop: 4
@@ -252,6 +253,18 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/orderly-network-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/orderlynetwork/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/orderlynetwork/orderly-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://orderly.network/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: Orderly Network is an omnichain, orderbook-based trading infrastructure that provides perpetual-futures liquidity for decentralized exchanges and builders. It exposes a full EVM REST API and WebSocket streams for order management, account and sub-account handling, cross-chain deposits/withdrawals, positions, settlement, and market data, plus a Strategy Vault API and a zero-auth Public Info API aimed at AI agents and analytics. Authentication uses ed25519 request signing with registered Orderly Keys. Builders integrate via React component and hooks SDKs, a devkit CLI, a Builders Marketplace plugin system, and an official MCP server. Markets use the PERP_<TOKEN>_USDC symbol format across a public mainnet and testnet.
 image: https://raw.githubusercontent.com/OrderlyNetwork/documentation-public/main/logo/light.svg
@@ -270,8 +283,8 @@ overview: 'Orderly Network publishes 2 API contracts, indexed on the [APIs.io](h
   The Orderly Network catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Orderly Network''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, CLI, authentication, and 27 more developer resources.'
-random_paper: 6
+  Orderly Network''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, CLI, authentication, and 30 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -287,7 +300,7 @@ rules:
   slug: orderly-network-rules
 score:
   band: developing
-  composite: 46.4
+  composite: 46.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -302,9 +315,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.54
+    base: 47.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.38
+    uncapped: 46.46
   coverage:
     artifact_dirs: 36
     catalog_earned: 41.5
@@ -312,12 +325,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 51.3
-    developer_ergonomics: 80.4
+    developer_ergonomics: 80.8
     discoverability: 75.0
     operational_transparency: 26.2
   previous_composite: 46.4
@@ -337,8 +350,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

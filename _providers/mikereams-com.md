@@ -12,6 +12,6 @@ layout: provider
 name: mikereams-com
 nav: Providers
 network: true
-random_paper: 22
+random_paper: 6
 slug: mikereams-com
 ---

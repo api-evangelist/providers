@@ -18,12 +18,13 @@ agent_readiness:
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.4
-  scored_at: '2026-11-28'
+  score: 55.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -122,7 +124,7 @@ apis:
   description: The Trainers API from The Racing API — 7 operation(s) for trainers.
   name: The Racing API Trainers API
   slug: the-racing-api-trainers-api
-artifact_total: 422
+artifact_total: 423
 collections:
 - collection_type: open
   name: The Racing Australia API
@@ -179,6 +181,74 @@ collections:
   name: The Racing API
   slug: open-the-racing-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/the-racing-api/rate-limits/the-racing-api-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/the-racing-api-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/the-racing-api/rules/the-racing-api-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/the-racing-api-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/the-racing-api/rules/the-racing-api-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/the-racing-api-rules.yml
+- group: design
+  href: https://artifacts.apis.io/the-racing-api/rules/the-racing-api-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/the-racing-api-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/the-racing-api/data-model/the-racing-api-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/the-racing-api-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/the-racing-api/errors/the-racing-api-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/the-racing-api-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/the-racing-api/conformance/the-racing-api-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/the-racing-api-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/the-racing-api/llms/the-racing-api-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/the-racing-api-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/the-racing-api/mcp/the-racing-api-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/the-racing-api-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/the-racing-api/well-known/the-racing-api-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/the-racing-api-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/the-racing-api/hosts/the-racing-api-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/the-racing-api-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/the-racing-api/vendors/the-racing-api-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/the-racing-api-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.theracingapi.com/privacy-policy
+- group: start
+  title: ''
+  type: Login
+  url: https://www.theracingapi.com/login
 - group: other
   href: https://artifacts.apis.io/the-racing-api/capabilities/the-racing-api-capability-edges.yml
   title: ''
@@ -225,10 +295,6 @@ common:
   title: ''
   type: Documentation
   url: https://api.theracingapi.com/documentation
-- group: start
-  title: ''
-  type: Signup
-  url: https://www.theracingapi.com/register
 - group: other
   title: ''
   type: Dashboard
@@ -1425,15 +1491,15 @@ network: true
 overview: 'The Racing API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Australia API, Courses API, Dams API, and 11 more. Tagged areas include Horse Racing, Sports, Statistics, Betting, and Analytics.
 
 
-  The The Racing API catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The The Racing API catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  The Racing API''s developer surface includes authentication, documentation, signup flow, pricing, and 17 more developer resources.'
+  The Racing API''s developer surface includes authentication, documentation, pricing, and 31 more developer resources.'
 plans:
 - name: The Racing API Plans Pricing
   plan_count: 0
   slug: the-racing-api-plans-pricing
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 1
   name: The Racing API Rate Limits
@@ -1451,6 +1517,18 @@ rules:
     warn: 3
   slug: the-racing-api-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: The Racing API API Rules
+  rule_count: 60
+  severity_counts:
+    error: 49
+    hint: 0
+    info: 2
+    warn: 9
+  slug: the-racing-api-rules
+- authorship: generated
   effective_rule_count: 76
   extends:
   - spectral:oas
@@ -1464,50 +1542,51 @@ rules:
   slug: the-racing-api-spectral-rules
 score:
   band: developing
-  composite: 42.7
+  composite: 45.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 18.6
       weight: 0.15
-    base: 42.76
+    base: 44.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.7
+    uncapped: 45.42
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 32
     catalog_earned: 68.0
     catalog_earned_first_party: 0.0
     catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.7
   facets:
-    access_clarity: 36.2
-    contract_governance: 27.3
+    access_clarity: 44.7
+    contract_governance: 31.8
     contract_quality: 76.9
-    developer_ergonomics: 21.4
+    developer_ergonomics: 20.9
     discoverability: 75.0
     operational_transparency: 9.5
   previous_composite: 42.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 14
+      total: 15
     mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

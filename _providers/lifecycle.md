@@ -4,6 +4,6 @@ layout: provider
 name: lifecycle
 nav: Providers
 network: true
-random_paper: 8
+random_paper: 20
 slug: lifecycle
 ---

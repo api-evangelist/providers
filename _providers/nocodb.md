@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-28'
+  score: 32.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -362,6 +364,14 @@ common:
   title: ''
   type: Blog
   url: https://raw.githubusercontent.com/api-evangelist/nocodb/refs/heads/main/blogs/blogs.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nocodb/agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nocodb/assistant-skills
 created: '2026-06-12'
 description: NocoDB is an open-source, self-hostable alternative to Airtable that turns any relational database — MySQL, PostgreSQL, Microsoft SQL Server, or SQLite — into a collaborative smart spreadsheet. It exposes a versioned REST API (v2 and v3) with separate Data APIs for record CRUD operations and Meta APIs for managing workspaces, bases, tables, fields, views, and attachments. Authentication is handled via API tokens or session auth tokens, with Swagger UI bundled into every instance for live exploration. NocoDB is available as a free community self-hosted deployment or as a managed cloud service with tiered plans ranging from Free to Enterprise.
 examples:
@@ -403,7 +413,7 @@ overview: 'NocoDB publishes 2 API contracts, indexed on the [APIs.io](https://ap
   The NocoDB catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  NocoDB''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, and 17 more developer resources.'
+  NocoDB''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, and 19 more developer resources.'
 plans:
 - name: NocoDB Plans Pricing
   plan_count: 15
@@ -411,7 +421,7 @@ plans:
 - name: NocoDB Price Estimates
   plan_count: 0
   slug: nocodb-price-estimates
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 2
   name: NocoDB Rate Limits
@@ -430,7 +440,7 @@ rules:
   slug: nocodb-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 45.6
+  composite: 45.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -445,22 +455,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.94
+    base: 46.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.59
+    uncapped: 45.07
   coverage:
     artifact_dirs: 25
-    catalog_earned: 72.8
+    catalog_earned: 68.3
     catalog_earned_first_party: 12.0
-    catalog_gap: 42.3
+    catalog_gap: 46.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.5
   facets:
     access_clarity: 40.4
-    contract_governance: 23.5
+    contract_governance: 9.8
     contract_quality: 69.4
-    developer_ergonomics: 32.1
+    developer_ergonomics: 37.7
     discoverability: 73.2
     operational_transparency: 38.1
   previous_composite: 45.6
@@ -477,8 +487,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

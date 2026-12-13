@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 8.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 5
 common:
@@ -160,7 +162,7 @@ plans:
 - name: Whistic Plans Pricing
   plan_count: 3
   slug: whistic-plans-pricing
-random_paper: 9
+random_paper: 7
 score:
   band: thin
   composite: 29.3
@@ -172,9 +174,9 @@ score:
       mean: 15.1
       score: 27.3
       weight: 0.15
-    base: 27.47
+    base: 27.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.3
+    uncapped: 29.28
   coverage:
     artifact_dirs: 15
     catalog_earned: 39.0
@@ -187,7 +189,7 @@ score:
     access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 58.3
     operational_transparency: 14.3
   previous_composite: 29.3
@@ -200,8 +202,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

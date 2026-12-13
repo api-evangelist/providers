@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.7
-  scored_at: '2026-11-28'
+  score: 58.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 167
   human_in_the_loop: 2
@@ -2092,6 +2094,10 @@ common:
   title: ''
   type: DeprecationSchedule
   url: deprecation/thousandeyes-deprecation-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/thousandeyes/thousandeyes-ai-agents-toolkit
 created: '2026-08-19'
 description: ThousandEyes is Cisco's digital experience monitoring platform, acquired in 2020 and operated as part of Cisco Networking. It runs a global fleet of Cloud, Enterprise, Endpoint and Connected Device agents that measure network paths, BGP routing, DNS, application response and internet outages end to end, then exposes that telemetry through the ThousandEyes v7 REST API. The v7 API is documented on Cisco DevNet and publishes 26 downloadable OpenAPI 3.0 documents plus a unified document covering 326 operations across tests, instant tests, test results, agents, endpoint agents, alerts, event detection, dashboards, tags, templates, integrations, credentials, Internet Insights, Cloud Insights, usage and administration. Authentication is a bearer API token, with an OAuth 2.0 authorization-code and device-code flow advertised anonymously at /.well-known/oauth-authorization-server. Cisco also runs a remote MCP server at https://api.thousandeyes.com/mcp with about 51 documented tools,
   generated SDKs for Python, Java and Go, a Go CLI, a Terraform provider, a public Postman collection and a ThousandEyes for Government FedRAMP Moderate instance.
@@ -2836,12 +2842,12 @@ overview: 'ThousandEyes publishes 27 API contracts, indexed on the [APIs.io](htt
   The ThousandEyes catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  ThousandEyes'' developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, quickstart, support, and 77 more developer resources.'
+  ThousandEyes'' developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, quickstart, support, and 78 more developer resources.'
 plans:
 - name: ThousandEyes Plans Pricing
   plan_count: 7
   slug: thousandeyes-plans-pricing
-random_paper: 8
+random_paper: 20
 rate_limits:
 - limit_count: 4
   name: ThousandEyes Rate Limits
@@ -2866,7 +2872,7 @@ scopes:
   summary_line: 2 scopes · authorizationCode/deviceCode
 score:
   band: exemplar
-  composite: 78.5
+  composite: 78.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2881,9 +2887,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 71.41
+    base: 71.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.53
+    uncapped: 78.65
   coverage:
     artifact_dirs: 41
     catalog_earned: 89.8
@@ -2891,12 +2897,12 @@ score:
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.5
+  delta: 0.2
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
     contract_quality: 84.5
-    developer_ergonomics: 75.6
+    developer_ergonomics: 76.2
     discoverability: 80.0
     operational_transparency: 90.5
   jurisdiction:
@@ -2904,7 +2910,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 76.0
+  previous_composite: 78.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2921,8 +2927,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

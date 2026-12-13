@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-11-28'
+  score: 29.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 1
@@ -57,26 +59,84 @@ apis:
   baseurl_source: declared
   description: API-key and web integration token management.
   name: Truora Account API
+  phrasing_intents:
+  - id: createApiKey
+    intent: Issue an API key
+    question: How do I get a JWT to authenticate server-to-server calls?
+  - id: listApiKeys
+    intent: List my API keys
+    question: Which API keys are registered on my account?
+  - id: deleteApiKey
+    intent: Revoke an API key
+    question: How do I revoke an API key so it stops authenticating requests?
+  phrasing_ops: 3
   slug: truora-account-api
 - baseURL: https://api.checks.truora.com
   baseurl_source: declared
   description: Background checks on persons, vehicles, and companies across LatAm.
   name: Truora Checks API
+  phrasing_intents:
+  - id: createCheck
+    intent: Start a background check
+    question: How do I run a background check on a person, vehicle or company?
+  - id: listChecks
+    intent: List background checks
+    question: Which background checks have I created?
+  - id: getCheck
+    intent: Get a background check's status and results
+    question: Has my background check finished and what were the results?
+  - id: deleteCheck
+    intent: Delete a background check
+    question: Can I remove a background check record from my account?
+  - id: getCheckPdf
+    intent: Download a background check summary PDF
+    question: Can I get a PDF summarizing the background-check results?
+  - id: getCheckVariables
+    intent: List findings of a background check
+    question: What findings were discovered in a background check?
+  - id: getCheckAttachments
+    intent: Get supporting documents for a background check
+    question: Can I download the certificates and supporting documents found in a background check?
+  phrasing_ops: 7
   slug: truora-checks-api
 - baseURL: https://api.checks.truora.com
   baseurl_source: declared
   description: Recurring re-checks of previously verified subjects.
   name: Truora Continuous Monitoring API
+  phrasing_intents:
+  - id: createContinuousCheck
+    intent: Set up recurring background monitoring
+    question: How do I start recurring background monitoring for a subject?
+  - id: listContinuousChecks
+    intent: List active continuous checks
+    question: Which subjects am I currently monitoring for continuous checks?
+  phrasing_ops: 2
   slug: truora-continuous-monitoring-api
 - baseURL: https://api.checks.truora.com
   baseurl_source: declared
   description: Web and WhatsApp identity verification processes.
   name: Truora Digital Identity API
+  phrasing_intents:
+  - id: getProcess
+    intent: Check a digital identity verification process
+    question: Has the digital identity verification process I started finished?
+  - id: getProcessResult
+    intent: Get the result of an identity verification process
+    question: What was the final decision and supporting evidence for an identity verification process?
+  phrasing_ops: 2
   slug: truora-digital-identity-api
 - baseURL: https://api.checks.truora.com
   baseurl_source: declared
   description: Document, facial, email, and phone validation (KYC).
   name: Truora Validators API
+  phrasing_intents:
+  - id: createValidation
+    intent: Start a KYC validation
+    question: How do I verify a user's identity with a document and face scan?
+  - id: getValidation
+    intent: Get a validation's status and results
+    question: Has a user's document and face scan passed validation?
+  phrasing_ops: 2
   slug: truora-validators-api
 artifact_total: 29
 asyncapis:
@@ -353,7 +413,7 @@ plans:
 - name: Truora Plans Pricing
   plan_count: 1
   slug: truora-plans-pricing
-random_paper: 19
+random_paper: 25
 rate_limits:
 - limit_count: 2
   name: Truora Rate Limits
@@ -378,7 +438,7 @@ scopes:
   summary_line: 14 scopes · authorizationCode/ciba/refreshToken
 score:
   band: strong
-  composite: 59.1
+  composite: 58.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -393,9 +453,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.28
+    base: 54.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.07
+    uncapped: 58.75
   coverage:
     artifact_dirs: 39
     catalog_earned: 51.5
@@ -403,12 +463,12 @@ score:
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 63.8
     contract_governance: 31.8
     contract_quality: 57.1
-    developer_ergonomics: 68.5
+    developer_ergonomics: 66.9
     discoverability: 73.2
     operational_transparency: 26.2
   jurisdiction:
@@ -437,8 +497,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Beta documentation for the kvCORE Public API V2, which is currently invite‑only for partners.
@@ -50,7 +52,7 @@ apis:
 - description: 'Inside Real Estate (kvCORE / BoldTrail) API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-10-28); not the provider''s own document.'
   name: Inside Real Estate (kvCORE / BoldTrail) API
   slug: kvcore-api
-artifact_total: 9
+artifact_total: 8
 common:
 - group: auth
   href: https://artifacts.apis.io/kvcore/well-known/kvcore-status-security.txt
@@ -225,7 +227,7 @@ overview: 'Inside Real Estate (kvCORE / BoldTrail) is listed with 2 APIs on the 
 
 
   Inside Real Estate (kvCORE / BoldTrail)''s developer surface includes authentication, getting-started guide, documentation, support, engineering blog, signup flow, and 24 more developer resources.'
-random_paper: 0
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 69
@@ -239,25 +241,20 @@ rules:
     info: 1
     warn: 1
   slug: kvcore-rules
-scopes:
-- name: Inside Real Estate (kvCORE / BoldTrail) Scopes
-  scope_count: 0
-  slug: kvcore-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 39.1
+  composite: 36.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 30.4
       weight: 0.15
-    base: 35.3
+    base: 33.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.06
+    uncapped: 36.01
   coverage:
     artifact_dirs: 32
     catalog_earned: 48.2
@@ -265,12 +262,12 @@ score:
     catalog_gap: 66.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.1
   facets:
     access_clarity: 40.4
     contract_governance: 35.6
     contract_quality: 17.0
-    developer_ergonomics: 40.5
+    developer_ergonomics: 32.6
     discoverability: 75.0
     operational_transparency: 23.8
   needs_work:
@@ -293,9 +290,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

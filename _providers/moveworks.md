@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.2
-  scored_at: '2026-11-28'
+  score: 38.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -55,81 +57,224 @@ apis:
   baseurl_source: declared
   description: The authentication API from Moveworks — 2 operation(s) for authentication.
   name: Moveworks Authentication API
+  phrasing_intents:
+  - id: create-o-auth-token
+    intent: Get an access token for the Events API
+    question: How do I get an access token for the Events API using client credentials?
+  - id: test-auth
+    intent: Test an API key
+    question: How do I check that my API key works?
+  phrasing_ops: 2
   slug: moveworks-authentication-api
 - baseURL: https://api.moveworks.ai
   baseurl_source: declared
   description: The conversations API from Moveworks — 3 operation(s) for conversations.
   name: Moveworks Conversations API
+  phrasing_intents:
+  - id: list-conversations
+    intent: List conversation threads
+    question: Which conversation threads have been updated most recently?
+  - id: create-conversation
+    intent: Start a new conversation thread
+    question: How do I open a new conversation thread with an assistant?
+  - id: get-conversation
+    intent: Get a conversation thread
+    question: What is in a specific conversation thread?
+  - id: update-conversation
+    intent: Rename or archive a conversation
+    question: Can I rename an existing conversation thread?
+  - id: list-events
+    intent: List system messages in a conversation
+    question: What system-initiated messages went into a conversation?
+  phrasing_ops: 5
   slug: moveworks-conversations-api
 - baseURL: https://api.moveworks.ai
   baseurl_source: declared
   description: The deprecated API from Moveworks — 1 operation(s) for deprecated.
   name: Moveworks Deprecated API
+  phrasing_intents:
+  - id: send-message
+    intent: Send a message to employees (deprecated)
+    question: Can I still send messages to employees with the deprecated messages endpoint?
+  phrasing_ops: 1
   slug: moveworks-deprecated-api
 - baseURL: https://api.moveworks.ai
   baseurl_source: declared
   description: The events API from Moveworks — 1 operation(s) for events.
   name: Moveworks Events API
+  phrasing_intents:
+  - id: send-message-for-event
+    intent: Send a message to recipients about an event
+    question: How do I notify employees about an event through the Events Workspace?
+  phrasing_ops: 1
   slug: moveworks-events-api
 - baseURL: https://api.moveworks.ai
   baseurl_source: declared
   description: The messages API from Moveworks — 3 operation(s) for messages.
   name: Moveworks Messages API
+  phrasing_intents:
+  - id: list-conversation-messages
+    intent: List all messages in a conversation
+    question: How do I read every user and assistant message in a conversation?
+  - id: list-response-messages
+    intent: List messages for one response
+    question: What did the assistant say in a particular response?
+  - id: submit-feedback
+    intent: Rate an assistant message as helpful or unhelpful
+    question: How do I tell the assistant whether a reply was helpful?
+  phrasing_ops: 3
   slug: moveworks-messages-api
 - baseURL: https://api.moveworks.ai
   baseurl_source: declared
   description: The responses API from Moveworks — 3 operation(s) for responses.
   name: Moveworks Responses API
+  phrasing_intents:
+  - id: create-response
+    intent: Submit a response to a conversation
+    question: How do I send a response back to a user's conversation?
+  - id: create-response-stream
+    intent: Stream a response to a conversation in real time
+    question: Can I stream a conversation response as it's generated?
+  - id: get-response
+    intent: Check a conversation response's status
+    question: Has my conversation response finished yet?
+  phrasing_ops: 3
   slug: moveworks-responses-api
 - baseURL: https://api.moveworks.ai
   baseurl_source: declared
   description: The smartForms API from Moveworks — 3 operation(s) for smartforms.
   name: Moveworks Smart Forms API
+  phrasing_intents:
+  - id: list-forms
+    intent: List forms
+    question: Which forms are available for smart forms?
+  - id: get-form-by-id
+    intent: Get a form by ID
+    question: What fields does a particular form have?
+  - id: submit-form
+    intent: Submit a form
+    question: How do I submit a form so it can be processed?
+  phrasing_ops: 3
   slug: moveworks-smartforms-api
 - baseURL: https://api.moveworks.ai
   baseurl_source: declared
   description: The webhooks API from Moveworks — 1 operation(s) for webhooks.
   name: Moveworks Webhooks API
+  phrasing_intents:
+  - id: send-a-webhook-to-a-webhook-listener
+    intent: Send a webhook to a webhook listener
+    question: How do I fire a test webhook at a listener I built in Agent Studio?
+  phrasing_ops: 1
   slug: moveworks-webhooks-api
 - baseURL: https://api.moveworks.ai
   baseurl_source: declared
   description: The Articles API from Moveworks — 1 operation(s) for articles.
   name: Moveworks Articles API
+  phrasing_intents:
+  - id: list-articles
+    intent: List knowledge articles
+    question: How do I get the knowledge articles ingested into Moveworks?
+  phrasing_ops: 1
   slug: moveworks-articles-api
 - baseURL: https://api.moveworks.ai
   baseurl_source: declared
   description: The Files API from Moveworks — 5 operation(s) for files.
   name: Moveworks Files API
+  phrasing_intents:
+  - id: list-files
+    intent: List files in a node
+    question: Which files are in a particular node?
+  - id: get-file-metadata-and-html-content-body
+    intent: Get a file's metadata and HTML body
+    question: What are the metadata and HTML content of a file?
+  - id: download-file
+    intent: Download a file's raw bytes
+    question: How do I download the raw binary of a file?
+  - id: get-permission-model-metadata
+    intent: Get the permission model
+    question: What permission evaluation model is in use?
+  - id: get-content-permissions
+    intent: Get permissions on a file
+    question: Who has permissions on a file?
+  phrasing_ops: 5
   slug: moveworks-files-api
 - baseURL: https://api.moveworks.ai
   baseurl_source: declared
   description: The Groups API from Moveworks — 2 operation(s) for groups.
   name: Moveworks Groups API
+  phrasing_intents:
+  - id: list-groups
+    intent: List groups
+    question: Which groups exist in my workspace?
+  - id: list-group-members
+    intent: List a group's members
+    question: Who are the members of a group?
+  phrasing_ops: 2
   slug: moveworks-groups-api
 - baseURL: https://api.moveworks.ai
   baseurl_source: declared
   description: The Interactions API from Moveworks — 1 operation(s) for interactions.
   name: Moveworks Interactions API
+  phrasing_intents:
+  - id: list-interactions
+    intent: List AI assistant interactions
+    question: What has the AI assistant been asked and answered?
+  phrasing_ops: 1
   slug: moveworks-interactions-api
 - baseURL: https://api.moveworks.ai
   baseurl_source: declared
   description: The Plugin Calls API from Moveworks — 1 operation(s) for plugin calls.
   name: Moveworks Plugin Calls API
+  phrasing_intents:
+  - id: list-plugins-calls
+    intent: List plugins called by the AI Assistant
+    question: Which plugins did the AI Assistant call during an interaction?
+  phrasing_ops: 1
   slug: moveworks-plugin-calls-api
 - baseURL: https://api.moveworks.ai
   baseurl_source: declared
   description: The Plugin Resources API from Moveworks — 1 operation(s) for plugin resources.
   name: Moveworks Plugin Resources API
+  phrasing_intents:
+  - id: list-plugin-resources
+    intent: List resources used by the AI Assistant
+    question: Which resources does the AI Assistant use during an interaction?
+  phrasing_ops: 1
   slug: moveworks-plugin-resources-api
 - baseURL: https://api.moveworks.ai
   baseurl_source: declared
   description: Exported AI Assistant interaction records
   name: Moveworks Records API
+  phrasing_intents:
+  - id: listConversations
+    intent: List AI Assistant conversations
+    question: How do I get the conversation records between users and the AI Assistant?
+  - id: listInteractions
+    intent: List user and AI exchanges
+    question: What did the user and AI Assistant actually say to each other in a conversation?
+  - id: listPluginCalls
+    intent: List plugin invocations
+    question: Which plugins were called while resolving AI Assistant interactions?
+  - id: listPluginResources
+    intent: List resources used by plugins
+    question: What resources did plugins use during interactions?
+  - id: listUsers
+    intent: List ingested user roster data
+    question: Who are the users referenced in the interaction data?
+  phrasing_ops: 5
   slug: moveworks-records-api
 - baseURL: https://api.moveworks.ai
   baseurl_source: declared
   description: The Users API from Moveworks — 2 operation(s) for users.
   name: Moveworks Users API
+  phrasing_intents:
+  - id: list-users
+    intent: List users
+    question: Which users exist in the tenant?
+  - id: get-user-by-id
+    intent: Get a user by ID
+    question: How do I look up a single user's details?
+  phrasing_ops: 2
   slug: moveworks-users-api
 arazzos:
 - description: Create a conversation, request a response, then list the resulting messages.
@@ -187,6 +332,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/moveworks-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/moveworks/skills
 - group: company
   title: ''
   type: Website
@@ -425,12 +574,12 @@ overview: 'Moveworks publishes 9 API contracts, indexed on the [APIs.io](https:/
   The Moveworks catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Moveworks'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 42 more developer resources.'
+  Moveworks'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 43 more developer resources.'
 plans:
 - name: Moveworks Plans Pricing
   plan_count: 0
   slug: moveworks-plans-pricing
-random_paper: 17
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -446,7 +595,7 @@ rules:
   slug: moveworks-rules
 score:
   band: strong
-  composite: 58.9
+  composite: 58.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -461,22 +610,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.31
+    base: 56.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.92
+    uncapped: 58.66
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 42.6
     contract_governance: 31.8
     contract_quality: 62.1
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 80.0
     operational_transparency: 66.7
   jurisdiction:
@@ -507,8 +656,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 40.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

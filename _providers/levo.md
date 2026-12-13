@@ -14,10 +14,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-28'
+  score: 4.4
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -121,6 +123,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/levo-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/levoai/levo-agent-plugins
 created: '2026-10-21'
 description: Levo provides an AI‑powered API security platform that protects both traditional APIs and emerging AI‑driven services. The solution offers runtime visibility, threat detection, red‑teaming, and governance across the entire application stack, integrating with CI/CD pipelines and supporting compliance for industries such as banking, insurance, healthcare, and retail. Levo’s platform unifies API and AI security, delivering real‑time risk insights, automated policy enforcement, and detailed reporting to help organizations secure complex, dynamic micro‑service architectures and AI models.
 image: https://cdn.prod.website-files.com/68d0ca01084046ac052b0d8d/68e354afe74b7b9c68f91e54_d5889fa56eef309d6a1e006a97e83701_Levo%27s%20Open%20Graph%20Logo.svg
@@ -132,11 +138,11 @@ network: true
 overview: 'Levo is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Artificial Intelligence, and Platform.
 
 
-  Levo''s developer surface includes getting-started guide, changelog, authentication, documentation, engineering blog, pricing, and 11 more developer resources.'
-random_paper: 22
+  Levo''s developer surface includes getting-started guide, changelog, authentication, documentation, engineering blog, pricing, and 12 more developer resources.'
+random_paper: 18
 score:
   band: emerging
-  composite: 21.1
+  composite: 18.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -145,9 +151,9 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 21.49
+    base: 18.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.13
+    uncapped: 18.04
   coverage:
     artifact_dirs: 13
     catalog_earned: 22.0
@@ -155,14 +161,14 @@ score:
     catalog_gap: 93.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.1
   facets:
     access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 35.7
+    developer_ergonomics: 29.5
     discoverability: 46.4
-    operational_transparency: 19.0
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -177,8 +183,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -37,6 +37,11 @@ apis:
   slug: buffrota-com-mcp-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/buffrota-com/capabilities/buffrota-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/buffrota-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/buffrota-com/agentic-access/buffrota-com-agentic-access.yml
   title: ''
@@ -156,8 +161,8 @@ overview: 'Buffrota publishes 1 API contract, indexed on the [APIs.io](https://a
   The Buffrota catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Buffrota''s developer surface includes authentication and 20 more developer resources.'
-random_paper: 25
+  Buffrota''s developer surface includes authentication and 21 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 94

@@ -26,7 +26,7 @@ name: Masergy
 nav: Providers
 network: true
 overview: Masergy is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Networking, SD-WAN, SASE, and Managed Security.
-random_paper: 6
+random_paper: 4
 security:
 - kind: domain-security
   name: Masergy Domain Security

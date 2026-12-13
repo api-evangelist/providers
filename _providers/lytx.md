@@ -25,7 +25,7 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: verified
+    event_surface_described: true
     idempotency: false
     markdown_negotiation: na
     mcp_server: platform
@@ -38,11 +38,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 47.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 1
@@ -486,14 +485,14 @@ modified: '2026-10-06'
 name: Lytx
 nav: Providers
 network: true
-overview: 'Lytx publishes 42 API contracts, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Consent API, Devices (DriveCam) API, Devices (GO9) API, and 34 more. Tagged areas include Company, Fleet Management, Video Telematics, Vehicle Safety, and GPS Tracking.
+overview: 'Lytx publishes 37 API contracts indexed on the [APIs.io](https://apis.io/) network, including Consent API, Devices (DriveCam) API, Devices (GO9) API, and 34 more. Tagged areas include Company, Fleet Management, Video Telematics, Vehicle Safety, and GPS Tracking.
 
 
   The Lytx catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Lytx''s developer surface includes engineering blog, documentation, getting-started guide, authentication, API reference, support, and 20 more developer resources.'
-random_paper: 23
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -524,11 +523,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.68
+    base: 41.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.91
+    uncapped: 40.86
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 24
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -538,16 +537,10 @@ score:
   facets:
     access_clarity: 8.5
     contract_governance: 18.2
-    contract_quality: 59.0
+    contract_quality: 58.8
     developer_ergonomics: 61.3
     discoverability: 80.0
     operational_transparency: 21.4
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
   previous_composite: 40.9
   provenance:
     agentic_access: derived
@@ -565,8 +558,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

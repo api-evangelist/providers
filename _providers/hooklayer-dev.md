@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Hooklayer MCP provides 14 AI tools via a Model Context Protocol server.
@@ -53,7 +55,7 @@ apis:
 - description: 'hooklayer-dev API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: hooklayer-dev API
   slug: hooklayer-dev-api
-artifact_total: 12
+artifact_total: 11
 common:
 - group: design
   href: https://artifacts.apis.io/hooklayer-dev/rules/hooklayer-dev-rules.yml
@@ -220,7 +222,7 @@ plans:
 - name: hooklayer-dev Plans Pricing
   plan_count: 0
   slug: hooklayer-dev-plans-pricing
-random_paper: 12
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: hooklayer-dev Rate Limits
@@ -238,25 +240,20 @@ rules:
     info: 1
     warn: 1
   slug: hooklayer-dev-rules
-scopes:
-- name: hooklayer-dev Scopes
-  scope_count: 0
-  slug: hooklayer-dev-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 34.2
+  composite: 32.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 17.3
       weight: 0.15
-    base: 32.51
+    base: 32.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.21
+    uncapped: 32.68
   coverage:
     artifact_dirs: 35
     catalog_earned: 48.2
@@ -264,12 +261,12 @@ score:
     catalog_gap: 66.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 19.7
-    developer_ergonomics: 31.0
+    developer_ergonomics: 30.2
     discoverability: 66.7
     operational_transparency: 14.3
   needs_work:
@@ -292,9 +289,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

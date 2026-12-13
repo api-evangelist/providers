@@ -15,7 +15,7 @@ apis:
 - description: Term Dates API provides information about UK school term dates via various sources.
   name: Term Dates API
   slug: term-dates-api
-artifact_total: 8
+artifact_total: 7
 common:
 - group: agent
   href: https://artifacts.apis.io/termdatesapi-co-uk/skills/_index.yml
@@ -147,16 +147,11 @@ plans:
 - name: termdatesapi-co-uk Plans Pricing
   plan_count: 0
   slug: termdatesapi-co-uk-plans-pricing
-random_paper: 13
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: termdatesapi-co-uk Rate Limits
   slug: termdatesapi-co-uk-rate-limits
-scopes:
-- name: termdatesapi-co-uk Scopes
-  scope_count: 0
-  slug: termdatesapi-co-uk-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 screenshot: https://apis.io/screenshots/termdatesapi-co-uk/termdatesapi-co-uk-2026-11-03T144444.png
 security:
 - kind: authentication

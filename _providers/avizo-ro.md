@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-28'
+  score: 21.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -216,6 +218,10 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/avizo-ro-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://avizo.ro/.well-known/agent-skills/index.json
 created: '2026-11-02'
 description: Avizo provides automated alerts for expiration of company documents such as vehicle technical inspections (ITP), mandatory insurance (RCA), occupational health certificates, permits and other time‑sensitive authorizations. Users receive notifications via email, WhatsApp, SMS and push before deadlines, helping businesses avoid fines and administrative penalties.
 image: https://avizo.ro/_next/image?url=%2Favizo-logo.png&w=384&q=75
@@ -239,12 +245,12 @@ overview: 'Avizo is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Avizo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Avizo''s developer surface includes authentication, getting-started guide, documentation, API reference, support, pricing, signup flow, and 26 more developer resources.'
+  Avizo''s developer surface includes authentication, getting-started guide, documentation, API reference, support, pricing, signup flow, and 27 more developer resources.'
 plans:
 - name: Avizo Plans Pricing
   plan_count: 4
   slug: avizo-ro-plans-pricing
-random_paper: 17
+random_paper: 11
 rate_limits:
 - limit_count: 2
   name: Avizo Rate Limits
@@ -264,12 +270,12 @@ rules:
   slug: avizo-ro-rules
 scopes:
 - name: Avizo Scopes
-  scope_count: 0
+  scope_count: 3
   slug: avizo-ro-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+  summary_line: 3 scopes
 score:
   band: developing
-  composite: 44.7
+  composite: 44.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -278,22 +284,22 @@ score:
       mean: 15.1
       score: 28.4
       weight: 0.15
-    base: 42.73
+    base: 42.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.73
+    uncapped: 44.45
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 30
     catalog_earned: 67.8
     catalog_earned_first_party: 20.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 61.7
     contract_governance: 35.6
     contract_quality: 7.9
-    developer_ergonomics: 61.2
+    developer_ergonomics: 59.8
     discoverability: 85.0
     operational_transparency: 26.2
   jurisdiction:
@@ -320,13 +326,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/avizo-ro/avizo-ro-2026-12-08T193502.png
 security:
 - kind: authentication
   name: Avizo Authentication

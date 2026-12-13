@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.7
-  scored_at: '2026-11-28'
+  score: 22.8
+  scored_at: '2026-12-12'
 api_count: 6
 apis:
 - description: Kryptos provides a Crypto Tax, Portfolio Tracker & Finance API that connects to over 5,000 integrations across exchanges, wallets, and blockchains.
@@ -77,7 +79,7 @@ apis:
   description: 'kryptos-io reference API as documented publicly: 5 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: kryptos-io reference API
   slug: reference-api
-artifact_total: 30
+artifact_total: 29
 common:
 - group: design
   href: https://artifacts.apis.io/kryptos-io/rules/kryptos-io-rules.yml
@@ -249,6 +251,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/kryptos-io-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kryptoskatt/ai-plugin
 created: '2026-10-30'
 description: Kryptos provides a Crypto Tax, Portfolio Tracker and Finance API that connects to over 5,000 integrations across exchanges, wallets, and blockchains. It enables developers to pull holdings, transactions, DeFi, NFT and tax data through a unified endpoint, serving individuals, enterprises, and developers.
 image: https://cdn.sanity.io/images/69b8yewa/production/be302a2ed72e23acfcedc055c2b46c37ff2d79b8-1200x630.png?auto=format
@@ -323,8 +329,8 @@ overview: 'kryptos-io is listed with 6 APIs on the [APIs.io](https://apis.io/) n
   The kryptos-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  kryptos-io''s developer surface includes authentication, support, signup flow, changelog, getting-started guide, documentation, engineering blog, and 30 more developer resources.'
-random_paper: 17
+  kryptos-io''s developer surface includes authentication, support, signup flow, changelog, getting-started guide, documentation, engineering blog, and 31 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -338,25 +344,20 @@ rules:
     info: 1
     warn: 1
   slug: kryptos-io-rules
-scopes:
-- name: kryptos-io Scopes
-  scope_count: 0
-  slug: kryptos-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 50.8
+  composite: 44.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.62
+      contribution: 2.14
       facet: regulatory
       mean: 15.1
-      score: 39.2
+      score: 29.4
       weight: 0.15
-    base: 47.21
+    base: 42.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.82
+    uncapped: 44.45
   coverage:
     artifact_dirs: 35
     catalog_earned: 55.8
@@ -364,12 +365,12 @@ score:
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -6.3
   facets:
-    access_clarity: 68.1
+    access_clarity: 57.4
     contract_governance: 22.0
     contract_quality: 28.2
-    developer_ergonomics: 64.3
+    developer_ergonomics: 50.5
     discoverability: 73.2
     operational_transparency: 28.6
   needs_work:
@@ -392,10 +393,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 29.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

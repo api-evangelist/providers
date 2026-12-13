@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.agrology.ag/v2
@@ -199,6 +201,10 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/agrology-llms.txt
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/agrology/multi-review
 created: '2026-09-13'
 description: Agrology is a Delaware Public Benefit Corporation building a predictive agriculture platform for specialty crops, vineyards and regenerative row-crop operations. Its patented in-field sensor nodes capture ground-truth agronomic telemetry — soil moisture and tension, soil and air temperature, humidity, vapor pressure deficit, barometric pressure, total VOCs, CO2 and nitrous-oxide flux — and feed machine-learning models that produce microclimate predictions, synthetic metrics and threshold alerts for frost, extreme heat, irrigation and smoke taint. The company publishes a first-party Agrology Public API v2 (OpenAPI 3.0.1, 90 operations at https://api.agrology.ag/v2) from its own GitHub organization, covering site and node topology, GeoJSON geometry, historical ground-truth and weather data, microclimate and weather predictions, alerts, reports, dashboards, charts and field experiments.
 image: https://avatars.githubusercontent.com/u/55110899?v=4
@@ -213,12 +219,12 @@ overview: 'Agrology publishes 1 API contract, indexed on the [APIs.io](https://a
   The Agrology catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Agrology''s developer surface includes documentation, API reference, engineering blog, support, and 13 more developer resources.'
+  Agrology''s developer surface includes documentation, API reference, engineering blog, support, and 14 more developer resources.'
 plans:
 - name: Agrology Plans Pricing
   plan_count: 0
   slug: agrology-plans-pricing
-random_paper: 10
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Agrology Rate Limits
@@ -243,7 +249,7 @@ scopes:
   summary_line: 4 scopes
 score:
   band: thin
-  composite: 31.1
+  composite: 30.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -258,9 +264,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.17
+    base: 31.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.06
+    uncapped: 30.92
   coverage:
     artifact_dirs: 27
     catalog_earned: 41.5
@@ -268,12 +274,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 10.6
     contract_governance: 18.2
     contract_quality: 54.2
-    developer_ergonomics: 30.4
+    developer_ergonomics: 29.7
     discoverability: 66.1
     operational_transparency: 4.8
   previous_composite: 31.1
@@ -292,8 +298,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

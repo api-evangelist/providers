@@ -1,23 +1,25 @@
 ---
 access_model:
   confidence: low
-  label: Freemium
+  label: Freemium (free trial)
   onboarding: unknown
   pricing: freemium
   public: false
   source:
   - plans
   - security
-  trial: false
+  trial: true
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.0
-  scored_at: '2026-11-28'
+  score: 39.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Fitnito provides a developer portal with documentation for integrating scheduling and booking features.
@@ -124,6 +127,10 @@ common:
   title: ''
   type: SignUp
   url: https://fitnito.com/signup
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/fitnito/cursor-plugin
 coverage:
   checked: '2026-11-08'
   detail: Documentation is public but provides no machine‑readable OpenAPI or other contract.
@@ -146,15 +153,15 @@ overview: 'Fitnito is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Fitnito catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Fitnito''s developer surface includes getting-started guide, documentation, pricing, support, signup flow, and 11 more developer resources.'
+  Fitnito''s developer surface includes getting-started guide, documentation, pricing, support, signup flow, and 12 more developer resources.'
 plans:
 - name: Fitnito Plans Pricing
   plan_count: 3
   slug: fitnito-com-plans-pricing
-random_paper: 11
+random_paper: 9
 score:
   band: thin
-  composite: 34.3
+  composite: 35.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -163,9 +170,9 @@ score:
       mean: 19.5
       score: 12.5
       weight: 0.15
-    base: 35.31
+    base: 36.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.26
+    uncapped: 35.4
   coverage:
     artifact_dirs: 12
     catalog_earned: 44.0
@@ -173,12 +180,12 @@ score:
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 61.7
     contract_governance: 0.0
     contract_quality: 39.0
-    developer_ergonomics: 26.2
+    developer_ergonomics: 31.9
     discoverability: 64.3
     operational_transparency: 11.9
   needs_work:
@@ -197,8 +204,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 12.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

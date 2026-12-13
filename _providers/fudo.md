@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,106 +42,113 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-28'
-api_count: 1
+  score: 27.0
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 71
+  human_in_the_loop: 0
+  name: Fudo Agentic Access
+  operation_count: 141
+  slug: fudo-agentic-access
+  summary_line: 141 operations · 71 acting
+api_count: 2
 apis:
 - baseURL: https://api.fu.do/v1alpha1
   baseurl_source: declared
-  description: The Customers API from Fudo — 2 operation(s) for customers.
+  description: The Customers API from Fudo, for customers.
   name: Fudo Customers API
   slug: fudo-customers-api
 - baseURL: https://api.fu.do/v1alpha1
   baseurl_source: declared
-  description: The Discounts API from Fudo — 2 operation(s) for discounts.
+  description: The Discounts API from Fudo, for discounts.
   name: Fudo Discounts API
   slug: fudo-discounts-api
 - baseURL: https://api.fu.do/v1alpha1
   baseurl_source: declared
-  description: The Expense Categories API from Fudo — 2 operation(s) for expense categories.
+  description: The Expense Categories API from Fudo, for expense categories.
   name: Fudo Expense Categories API
   slug: fudo-expense-categories-api
 - baseURL: https://api.fu.do/v1alpha1
   baseurl_source: declared
-  description: The Expenses API from Fudo — 2 operation(s) for expenses.
+  description: The Expenses API from Fudo, for expenses.
   name: Fudo Expenses API
   slug: fudo-expenses-api
 - baseURL: https://api.fu.do/v1alpha1
   baseurl_source: declared
-  description: The Ingredients API from Fudo — 2 operation(s) for ingredients.
+  description: The Ingredients API from Fudo, for ingredients.
   name: Fudo Ingredients API
   slug: fudo-ingredients-api
 - baseURL: https://api.fu.do/v1alpha1
   baseurl_source: declared
-  description: The Items API from Fudo — 2 operation(s) for items.
+  description: The Items API from Fudo, for items.
   name: Fudo Items API
   slug: fudo-items-api
 - baseURL: https://api.fu.do/v1alpha1
   baseurl_source: declared
-  description: The Kitchens API from Fudo — 2 operation(s) for kitchens.
+  description: The Kitchens API from Fudo, for kitchens.
   name: Fudo Kitchens API
   slug: fudo-kitchens-api
 - baseURL: https://api.fu.do/v1alpha1
   baseurl_source: declared
-  description: The Payment Methods API from Fudo — 2 operation(s) for payment methods.
+  description: The Payment Methods API from Fudo, for payment methods.
   name: Fudo Payment Methods API
   slug: fudo-payment-methods-api
 - baseURL: https://api.fu.do/v1alpha1
   baseurl_source: declared
-  description: The Payments API from Fudo — 2 operation(s) for payments.
+  description: The Payments API from Fudo, for payments.
   name: Fudo Payments API
   slug: fudo-payments-api
 - baseURL: https://api.fu.do/v1alpha1
   baseurl_source: declared
-  description: The Product Categories API from Fudo — 2 operation(s) for product categories.
+  description: The Product Categories API from Fudo, for product categories.
   name: Fudo Product Categories API
   slug: fudo-product-categories-api
 - baseURL: https://api.fu.do/v1alpha1
   baseurl_source: declared
-  description: The Product Modifiers API from Fudo — 2 operation(s) for product modifiers.
+  description: The Product Modifiers API from Fudo, for product modifiers.
   name: Fudo Product Modifiers API
   slug: fudo-product-modifiers-api
 - baseURL: https://api.fu.do/v1alpha1
   baseurl_source: declared
-  description: The Products API from Fudo — 2 operation(s) for products.
+  description: The Products API from Fudo, for products.
   name: Fudo Products API
   slug: fudo-products-api
 - baseURL: https://api.fu.do/v1alpha1
   baseurl_source: declared
-  description: The Providers API from Fudo — 2 operation(s) for providers.
+  description: The Providers API from Fudo, for providers.
   name: Fudo Providers API
   slug: fudo-providers-api
 - baseURL: https://api.fu.do/v1alpha1
   baseurl_source: declared
-  description: The Roles API from Fudo — 2 operation(s) for roles.
+  description: The Roles API from Fudo, for roles.
   name: Fudo Roles API
   slug: fudo-roles-api
 - baseURL: https://api.fu.do/v1alpha1
   baseurl_source: declared
-  description: The Rooms API from Fudo — 2 operation(s) for rooms.
+  description: The Rooms API from Fudo, for rooms.
   name: Fudo Rooms API
   slug: fudo-rooms-api
 - baseURL: https://api.fu.do/v1alpha1
   baseurl_source: declared
-  description: The Sales API from Fudo — 2 operation(s) for sales.
+  description: The Sales API from Fudo, for sales.
   name: Fudo Sales API
   slug: fudo-sales-api
 - baseURL: https://api.fu.do/v1alpha1
   baseurl_source: declared
-  description: The Subitems API from Fudo — 1 operation(s) for subitems.
+  description: The Subitems API from Fudo, for subitems.
   name: Fudo Subitems API
   slug: fudo-subitems-api
 - baseURL: https://api.fu.do/v1alpha1
   baseurl_source: declared
-  description: The Tables API from Fudo — 2 operation(s) for tables.
+  description: The Tables API from Fudo, for tables.
   name: Fudo Tables API
   slug: fudo-tables-api
 - baseURL: https://api.fu.do/v1alpha1
   baseurl_source: declared
-  description: The Users API from Fudo — 2 operation(s) for users.
+  description: The Users API from Fudo, for users.
   name: Fudo Users API
   slug: fudo-users-api
-artifact_total: 41
+artifact_total: 47
 collections:
 - collection_type: open
   name: Fudo Customers API
@@ -199,6 +208,46 @@ collections:
   name: Fudo Customers Users API
   slug: open-fudo-users-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/fudo/agentic-access/fudo-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/fudo-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/fudo/rules/fudo-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fudo-rules.yml
+- group: design
+  href: https://artifacts.apis.io/fudo/json-ld/fudo-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/fudo-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/fudo/vocabulary/fudo-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/fudo-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/fudo/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/fudo/hosts/fudo-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/fudo-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/fudo/integrations/fudo-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/fudo-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/fudo/vendors/fudo-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/fudo-vendors.yml
 - group: other
   href: https://artifacts.apis.io/fudo/capabilities/fudo-capability-edges.yml
   title: ''
@@ -209,6 +258,10 @@ common:
   title: ''
   type: DomainSecurity
   url: security/fudo-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://dev.fu.do/
 - group: auth
   href: https://artifacts.apis.io/fudo/authentication/fudo-authentication.yml
   title: ''
@@ -326,35 +379,40 @@ common:
 created: '2026-07-17'
 description: Fudo is a cloud-based point-of-sale and restaurant management platform used by more than 25,000 restaurants, bars, and cafes across Latin America. The product covers on-premise and online sales, QR menus, kitchen display, inventory and purchasing, expenses, table and room management, staff roles, and delivery-app integrations (Uber Eats, Rappi, PedidosYa). Fudo publishes a general-purpose public REST API (OpenAPI 3.1, JSON:API style) that lets Pro-plan accounts read and write sales, payments, products, customers, expenses, ingredients, and system configuration for reporting, BI, ERP, and custom integrations. This profile was surfaced as an a16z portfolio company and enriched by the API Evangelist pipeline from Fudo's own developer surface.
 image: https://dev.fu.do/assets/images/fudo.svg
+jsonld:
+- class_count: 2
+  name: Fudo Context
+  property_count: 7
+  slug: fudo-context
 layout: provider
 modified: '2026-07-19'
 name: Fudo
 nav: Providers
 network: true
-overview: 'Fudo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Customers API, Discounts API, Expense Categories API, and 16 more. Tagged areas include Company, Restaurant, Point-of-Sale, Hospitality, and Food and Beverage.
+overview: 'Fudo publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Customers API, Discounts API, Expense Categories API, and 16 more. Tagged areas include Company, Restaurant, Point-of-Sale, Hospitality, and Food and Beverage.
 
 
-  The Fudo catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Fudo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Fudo''s developer surface includes authentication, documentation, API reference, support, engineering blog, pricing, signup flow, and 20 more developer resources.'
-random_paper: 14
+  Fudo''s developer surface includes authentication, documentation, API reference, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
-  effective_rule_count: 90
+  effective_rule_count: 92
   extends:
   - spectral:oas
   name: Fudo API Rules
-  rule_count: 49
+  rule_count: 51
   severity_counts:
-    error: 47
+    error: 48
     hint: 0
     info: 1
-    warn: 1
+    warn: 2
   slug: fudo-rules
 score:
   band: developing
-  composite: 43.1
+  composite: 44.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -369,22 +427,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 44.21
+    base: 45.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.13
+    uncapped: 44.65
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 41.5
+    artifact_dirs: 37
+    catalog_earned: 47.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.6
   facets:
     access_clarity: 51.1
-    contract_governance: 18.2
-    contract_quality: 61.8
-    developer_ergonomics: 45.2
+    contract_governance: 22.0
+    contract_quality: 65.5
+    developer_ergonomics: 45.9
     discoverability: 73.2
     operational_transparency: 0.0
   jurisdiction:
@@ -394,6 +452,7 @@ score:
     - latin-america
   previous_composite: 43.1
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
@@ -401,14 +460,15 @@ score:
       marker_coverage: 100.0
       total: 19
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
     score: 17.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -423,6 +483,16 @@ security:
   name: Fudo Domain Security
   slug: fudo-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 4
+skills:
+- name: fudo-create-and-retrieve-expense
+  slug: fudo-create-and-retrieve-expense
+- name: fudo-create-and-retrieve-sale
+  slug: fudo-create-and-retrieve-sale
+- name: fudo-create-retrieve-customer
+  slug: fudo-create-retrieve-customer
+- name: fudo-payments-create-and-retrieve
+  slug: fudo-payments-create-and-retrieve
 slug: fudo
 tags:
 - Company
@@ -434,5 +504,5 @@ tags:
 - Inventory
 - Latin America
 - Software-as-a-Service
-website: https://fu.do
+website: https://dev.fu.do/
 ---

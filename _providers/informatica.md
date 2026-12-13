@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -30,9 +31,10 @@ agent_readiness:
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    onboarding_descriptor: true
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.4
-  scored_at: '2026-11-28'
+  score: 28.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 2
@@ -146,6 +148,11 @@ collections:
   name: Informatica IICS Platform REST Authentication Schedules API
   slug: open-informatica-schedules-api
 common:
+- group: other
+  href: https://artifacts.apis.io/informatica/capabilities/informatica-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/informatica-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/informatica/well-known/informatica-apis-security.txt
   title: ''
@@ -277,14 +284,6 @@ common:
   title: ''
   type: TrustCenter
   url: https://trust.informatica.com/
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://apis.io/onboarding/
-- group: docs
-  title: ''
-  type: APIReference
-  url: https://apis.io/llms.txt
 - group: auth
   href: https://artifacts.apis.io/informatica/security/informatica-vulnerability-disclosure.yml
   title: ''
@@ -783,12 +782,12 @@ overview: 'Informatica publishes 2 API contracts, indexed on the [APIs.io](https
   The Informatica catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Informatica''s developer surface includes pricing, getting-started guide, API reference, authentication, developer portal, documentation, support, and 47 more developer resources.'
+  Informatica''s developer surface includes pricing, authentication, developer portal, documentation, support, engineering blog, signup flow, and 46 more developer resources.'
 plans:
 - name: Informatica Plans Pricing
   plan_count: 3
   slug: informatica-plans-pricing
-random_paper: 21
+random_paper: 17
 rate_limits:
 - limit_count: 2
   name: Informatica Rate Limits
@@ -831,14 +830,14 @@ rules:
   slug: informatica-spectral-rules
 score:
   band: strong
-  composite: 63.9
+  composite: 54.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 1.86
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 27.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -846,25 +845,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.58
+    base: 53.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.91
+    uncapped: 54.52
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 47
     catalog_earned: 63.0
     catalog_earned_first_party: 0.0
     catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: -9.4
   facets:
-    access_clarity: 74.5
+    access_clarity: 48.9
     contract_governance: 31.8
     contract_quality: 76.6
-    developer_ergonomics: 63.7
+    developer_ergonomics: 52.9
     discoverability: 57.1
-    operational_transparency: 40.5
-  previous_composite: 63.1
+    operational_transparency: 33.3
+  previous_composite: 63.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -880,10 +879,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 27.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 0.0

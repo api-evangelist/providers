@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Chubb Studio is Chubb's embedded insurance technology platform that enables digital partners (banks, retailers, travel platforms, fintechs, OEMs, and other distributors) to integrate Chubb's insurance
@@ -248,7 +250,7 @@ press:
 - date: ''
   title: Chubb Launches AI-Powered Embedded Insurance Engine
   url: https://www.prnewswire.com/news-releases/chubb-launches-ai-powered-embedded-insurance-engine-302611988.html
-random_paper: 22
+random_paper: 12
 rate_limits:
 - limit_count: 1
   name: Chubb Rate Limits
@@ -264,9 +266,9 @@ score:
       mean: 16.6
       score: 7.0
       weight: 0.15
-    base: 15.17
+    base: 15.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.73
+    uncapped: 13.71
   coverage:
     artifact_dirs: 16
     catalog_earned: 36.0
@@ -279,7 +281,7 @@ score:
     access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 58.9
     operational_transparency: 4.8
   previous_composite: 13.7
@@ -290,8 +292,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 7.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

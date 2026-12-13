@@ -1,0 +1,289 @@
+---
+access_model:
+  confidence: medium
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: bearer
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 19.7
+  scored_at: '2026-12-12'
+api_count: 2
+apis:
+- description: API for Flashgate platform operations, documented at Flashback docs. Production base URL is https://backend.flashback.tech.
+  name: Flashgate Platform API
+  slug: flashgate-platform-api
+- baseURL: https://backend.flashback.tech
+  baseurl_source: declared
+  description: Flashback API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-02); not the provider's own document.
+  name: Flashback API
+  slug: flashback-api
+artifact_total: 14
+common:
+- group: other
+  href: https://artifacts.apis.io/flashback/vendors/flashback-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/flashback-vendors.yml
+- group: commercial
+  href: https://artifacts.apis.io/flashback/plans/flashback-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/flashback-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/flashback/rules/flashback-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/flashback-rules.yml
+- group: design
+  href: https://artifacts.apis.io/flashback/json-ld/flashback-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/flashback-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/flashback/vocabulary/flashback-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/flashback-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/flashback/data-model/flashback-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/flashback-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/flashback/authentication/flashback-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/flashback-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/flashback/conformance/flashback-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/flashback-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/flashback/llms/flashback-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/flashback-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/flashback/well-known/flashback-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/flashback-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/flashback/hosts/flashback-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/flashback-hosts.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.flashback.tech/privacy-policy/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.flashback.tech/team/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.flashback.tech/getting-started/prerequisites
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.flashback.tech/
+- group: auth
+  href: https://artifacts.apis.io/flashback/security/flashback-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/flashback-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.flashback.tech/
+- group: operate
+  title: ''
+  type: Contact
+  url: https://www.flashback.tech/contact/
+- group: other
+  title: ''
+  type: Social
+  url: https://x.com/FlashbackSocial
+- group: other
+  title: ''
+  type: Social
+  url: https://www.linkedin.com/company/flashback-network
+coverage:
+  detail: the company publishes developer documentation but serves no machine-readable contract from it
+  evidence:
+  - status: 200
+    url: https://www.flashback.tech/
+  - status: 200
+    url: https://www.nasdaqprivatemarket.com/
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-12-02'
+description: Flashback is an AI‑focused consultancy that helps organisations adopt agentic transformation through consulting, training and development services. It guides enterprises in building, governing and operating AI agents, offering expertise in agentic workflows, cloud operations and human‑supervised AI execution. The company emphasizes responsible AI, custom engagement scopes and future audit capabilities.
+image: https://www.flashback.tech/images/Opengraph.png
+json_schemas:
+- name: GetSupportReferencePlatformApiReferenceMdResponse
+  property_count: 1
+  slug: flashback-get-support-reference-platform-api-reference-md-response
+- name: GetV2StatsAiBreakdownByResponse
+  property_count: 4
+  slug: flashback-get-v2-stats-ai-breakdown-by-response
+- name: GetV2StatsAiResponse
+  property_count: 3
+  slug: flashback-get-v2-stats-ai-response
+- name: GetV2StatsCreditsBreakdownByResponse
+  property_count: 4
+  slug: flashback-get-v2-stats-credits-breakdown-by-response
+- name: GetV2StatsPoliciesBreakdownByResponse
+  property_count: 4
+  slug: flashback-get-v2-stats-policies-breakdown-by-response
+- name: GetV2StatsStorageBreakdownByResponse
+  property_count: 4
+  slug: flashback-get-v2-stats-storage-breakdown-by-response
+- name: PostConversationResponse
+  property_count: 3
+  slug: flashback-post-conversation-response
+jsonld:
+- class_count: 12
+  name: Flashback Context
+  property_count: 10
+  slug: flashback-context
+layout: provider
+modified: '2026-12-02'
+name: Flashback
+nav: Providers
+network: true
+overview: 'Flashback is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Consulting, Agentic Transformation, and Training.
+
+
+  The Flashback catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Flashback''s developer surface includes authentication, getting-started guide, documentation, and 17 more developer resources.'
+plans:
+- name: Flashback Plans Pricing
+  plan_count: 8
+  slug: flashback-plans-pricing
+random_paper: 3
+rules:
+- authorship: generated
+  effective_rule_count: 86
+  extends:
+  - spectral:oas
+  name: Flashback API Rules
+  rule_count: 45
+  severity_counts:
+    error: 43
+    hint: 0
+    info: 1
+    warn: 1
+  slug: flashback-rules
+score:
+  band: thin
+  composite: 30.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 15.1
+      score: 13.6
+      weight: 0.15
+    base: 30.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.46
+  coverage:
+    artifact_dirs: 19
+    catalog_earned: 74.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 40.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.6
+  facets:
+    access_clarity: 34.0
+    contract_governance: 22.0
+    contract_quality: 28.9
+    developer_ergonomics: 32.6
+    discoverability: 75.0
+    operational_transparency: 0.0
+  previous_composite: 29.9
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 13.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: authentication
+  name: Flashback Authentication
+  slug: flashback-authentication
+  summary_line: 1 scheme
+- kind: domain-security
+  name: Flashback Domain Security
+  slug: flashback-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: flashback
+tags:
+- Company
+- Artificial Intelligence
+- Consulting
+- Agentic Transformation
+- Training
+website: https://www.flashback.tech/
+---

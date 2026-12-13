@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-11-28'
+  score: 31.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -83,7 +85,7 @@ apis:
   description: The Scan Details API from Answer Checkup — 1 operation(s) for scan details.
   name: Answer Checkup Scan Details API
   slug: answercheckup-com-scan-details-api
-artifact_total: 20
+artifact_total: 19
 common:
 - group: agent
   href: https://artifacts.apis.io/answercheckup-com/agentic-access/answercheckup-com-agentic-access.yml
@@ -274,7 +276,7 @@ plans:
 - name: Answer Checkup Plans Pricing
   plan_count: 4
   slug: answercheckup-com-plans-pricing
-random_paper: 17
+random_paper: 23
 rate_limits:
 - limit_count: 1
   name: Answer Checkup Rate Limits
@@ -292,21 +294,16 @@ rules:
     info: 1
     warn: 1
   slug: answercheckup-com-rules
-scopes:
-- name: Answer Checkup Scopes
-  scope_count: 0
-  slug: answercheckup-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 51.9
+  composite: 50.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.51
+      contribution: 1.14
       facet: regulatory
       mean: 15.1
-      score: 31.8
+      score: 22.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -314,22 +311,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.1
+    base: 49.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.9
+    uncapped: 50.41
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 40
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -1.5
   facets:
     access_clarity: 70.2
     contract_governance: 22.0
     contract_quality: 64.4
-    developer_ergonomics: 25.5
+    developer_ergonomics: 24.9
     discoverability: 85.0
     operational_transparency: 28.6
   needs_work:
@@ -338,7 +335,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.6
+  previous_composite: 51.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -354,13 +351,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 22.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/answercheckup-com/answercheckup-com-2026-12-08T192314.png
 security:
 - kind: authentication
   name: Answer Checkup Authentication

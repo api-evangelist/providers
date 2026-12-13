@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 17.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Federal Statistical Office Germany
@@ -79,6 +81,11 @@ apis:
   slug: genesis-profile-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/genesis/capabilities/genesis-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/genesis-capability-edges.yml
 - group: start
   title: ''
   type: SignUp
@@ -124,11 +131,11 @@ network: true
 overview: 'GENESIS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Catalogue API, Data API, Find API, and 4 more. Tagged areas include Open Data and Public APIs.
 
 
-  GENESIS''s developer surface includes signup flow, authentication, documentation, API reference, and 4 more developer resources.'
+  GENESIS''s developer surface includes signup flow, authentication, documentation, API reference, and 5 more developer resources.'
 random_paper: 22
 score:
   band: emerging
-  composite: 19.7
+  composite: 19.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -143,22 +150,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 21.53
+    base: 21.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.71
+    uncapped: 19.58
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 22.0
     catalog_earned_first_party: 0.0
     catalog_gap: 93.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.2
   facets:
-    access_clarity: 10.6
+    access_clarity: 5.3
     contract_governance: 0.0
-    contract_quality: 38.3
-    developer_ergonomics: 28.6
+    contract_quality: 42.6
+    developer_ergonomics: 27.9
     discoverability: 41.1
     operational_transparency: 0.0
   needs_work:
@@ -167,12 +174,12 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 19.7
+  previous_composite: 20.8
   provenance:
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 6
   regulatory:
     applies: true
@@ -180,8 +187,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

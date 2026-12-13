@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 1
@@ -381,7 +383,7 @@ plans:
 - name: BlueCart Plans Pricing
   plan_count: 3
   slug: bluecart-plans-pricing
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 3
   name: BlueCart Rate Limits
@@ -427,9 +429,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.3
+    base: 31.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.95
+    uncapped: 29.98
   coverage:
     artifact_dirs: 20
     catalog_earned: 61.0
@@ -441,15 +443,15 @@ score:
   facets:
     access_clarity: 17.0
     contract_governance: 27.3
-    contract_quality: 28.9
-    developer_ergonomics: 47.6
+    contract_quality: 29.9
+    developer_ergonomics: 46.5
     discoverability: 69.6
     operational_transparency: 7.1
   previous_composite: 30.0
   provenance:
     agentic_access: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 6
       marker_coverage: 100.0
       total: 6
@@ -459,8 +461,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

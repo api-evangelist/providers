@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-28'
+  score: 24.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -219,6 +221,11 @@ apis:
   slug: converso-work-widget-test-api
 artifact_total: 41
 common:
+- group: other
+  href: https://artifacts.apis.io/converso-work/capabilities/converso-work-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/converso-work-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/converso-work/agentic-access/converso-work-agentic-access.yml
   title: ''
@@ -336,12 +343,12 @@ overview: 'Converso publishes 2 API contracts, indexed on the [APIs.io](https://
   The Converso catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Converso''s developer surface includes pricing, FAQ, and 17 more developer resources.'
+  Converso''s developer surface includes pricing, FAQ, and 18 more developer resources.'
 plans:
 - name: Converso Plans Pricing
   plan_count: 3
   slug: converso-work-plans-pricing
-random_paper: 23
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Converso Rate Limits
@@ -376,11 +383,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.7
+    base: 33.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.04
+    uncapped: 30.98
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 68.2
     catalog_earned_first_party: 12.0
     catalog_gap: 46.9
@@ -391,7 +398,7 @@ score:
     access_clarity: 34.0
     contract_governance: 22.0
     contract_quality: 58.7
-    developer_ergonomics: 11.3
+    developer_ergonomics: 11.0
     discoverability: 73.2
     operational_transparency: 0.0
   jurisdiction:
@@ -424,8 +431,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.0
-  scored_at: '2026-11-28'
+  score: 44.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 2
@@ -64,36 +66,143 @@ apis:
   baseurl_source: declared
   description: The branches API from Ablo — 4 operation(s) for branches.
   name: Ablo Branches API
+  phrasing_intents:
+  - id: listBranches
+    intent: List branches in the project
+    question: What branches exist in my Ablo project?
+  - id: createBranch
+    intent: Create an isolated child branch
+    question: How do I create a new isolated branch for testing?
+  - id: getBranch
+    intent: Retrieve a branch by id
+    question: What are the details of a branch?
+  - id: deleteBranch
+    intent: Delete a non-root branch and revoke its credentials
+    question: How do I delete a branch and revoke its credentials?
+  - id: mintBranchCredential
+    intent: Mint an expiring test credential for a branch
+    question: How do I get a test credential for a branch?
+  - id: getBranchStatus
+    intent: Diagnose a branch's status
+    question: Is my branch ready to use?
+  phrasing_ops: 6
   slug: ablo-branches-api
 - baseURL: https://api.abloatai.com/api
   baseurl_source: declared
   description: The claims API from Ablo — 7 operation(s) for claims.
   name: Ablo Claims API
+  phrasing_intents:
+  - id: acquireModelClaim
+    intent: Claim a row in a model
+    question: How do I claim a row in a model so I can work on it?
+  - id: releaseModelClaim
+    intent: Release a claim on a model row
+    question: How do I give up a row claim so others can work on it?
+  - id: heartbeatModelClaim
+    intent: Extend a held model row claim
+    question: How do I keep a model row claim active while I work on it?
+  - id: reorderModelClaimQueue
+    intent: Reorder the wait list for a model row
+    question: How do I move waiters to the front of a model row's queue?
+  - id: listClaims
+    intent: List who holds or waits for a row
+    question: Who holds a particular row and who is waiting for it?
+  - id: acquireClaim
+    intent: Claim a row by target
+    question: How do I claim a row when I name it in the request body?
+  - id: heartbeatClaims
+    intent: Heartbeat all my held claims at once
+    question: How do I renew every row lease I hold in a single request?
+  - id: getClaim
+    intent: Poll a claim's state
+    question: Has my queued claim been granted yet?
+  phrasing_ops: 10
   slug: ablo-claims-api
 - baseURL: https://api.abloatai.com/api
   baseurl_source: declared
   description: The commits API from Ablo — 2 operation(s) for commits.
   name: Ablo Commits API
+  phrasing_intents:
+  - id: listCommits
+    intent: List commit records
+    question: Which commit records have been made on my schema?
+  - id: commit
+    intent: Commit a batch of operations atomically
+    question: How do I commit a batch of operations in one atomic transaction?
+  - id: getCommit
+    intent: Retrieve a commit record
+    question: What operations and reads were in a particular commit?
+  phrasing_ops: 3
   slug: ablo-commits-api
 - baseURL: https://api.abloatai.com/api
   baseurl_source: declared
   description: The credentials API from Ablo — 5 operation(s) for credentials.
   name: Ablo Credentials API
+  phrasing_intents:
+  - id: mintEphemeralKey
+    intent: Mint a short-lived session credential
+    question: How do I get a temporary credential to call other Ablo routes?
+  - id: mintBranchCredential
+    intent: Mint a test credential for a branch
+    question: Can I get a temporary credential scoped to a single branch for testing?
+  - id: mintCapability
+    intent: Mint a revocable capability for an agent
+    question: How do I grant an agent a scoped capability it can use?
+  - id: getCapability
+    intent: Inspect a capability
+    question: What operations and sync groups does a given capability cover?
+  - id: revokeCapability
+    intent: Revoke a capability
+    question: How do I immediately stop an agent from using a capability?
+  - id: rotateCapability
+    intent: Rotate a capability
+    question: Can I rotate a capability so the old one stops working but the grant stays?
+  phrasing_ops: 6
   slug: ablo-credentials-api
 - baseURL: https://api.abloatai.com/api
   baseurl_source: declared
   description: The logs API from Ablo — 2 operation(s) for logs.
   name: Ablo Logs API
+  phrasing_intents:
+  - id: listLogEntries
+    intent: Tail the change log
+    question: How do I see what my peers changed in Ablo?
+  - id: getLogDelivery
+    intent: Check log delivery results
+    question: How many changes were accepted versus unroutable in the log?
+  phrasing_ops: 2
   slug: ablo-logs-api
 - baseURL: https://api.abloatai.com/api
   baseurl_source: declared
   description: The models API from Ablo — 2 operation(s) for models.
   name: Ablo Models API
+  phrasing_intents:
+  - id: listModelRows
+    intent: List rows of a model
+    question: How do I read all the rows of a model?
+  - id: createModelRow
+    intent: Create a row in a model
+    question: How do I add a new row to a model?
+  - id: getModelRow
+    intent: Retrieve a row from a model
+    question: How do I fetch one row from a model?
+  - id: updateModelRow
+    intent: Update a row in a model
+    question: How do I edit a row in a model?
+  - id: deleteModelRow
+    intent: Delete a row from a model
+    question: How do I delete a row from a model?
+  phrasing_ops: 5
   slug: ablo-models-api
 - baseURL: https://api.abloatai.com/api
   baseurl_source: declared
   description: The schema API from Ablo — 1 operation(s) for schema.
   name: Ablo Schema API
+  phrasing_intents:
+  - id: getSchema
+    intent: Read the deployed schema
+    question: What fields and relations does my deployed schema have?
+  phrasing_ops: 1
   slug: ablo-schema-api
 artifact_total: 21
 asyncapis:
@@ -304,6 +413,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/abloatai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/abloatai/ablo
 created: '2026-08-19'
 description: 'Ablo is collaboration infrastructure for AI agents: one API that lets agents, apps and people claim, change and confirm the same database rows without clobbering each other. Rows stay in the customer''s own Postgres — Ablo holds only an ordered transaction log and the coordination state — while durable claims (leases with a wait-line, which make a second writer wait and then hand it the fresh row rather than lock), guarded idempotent writes with stale premises, atomic batch commits and signed webhook delivery turn concurrent multi-agent editing into something that serializes instead of racing. The surface is a 32-operation OpenAPI 3.1 REST API, a WSS realtime stream, a TypeScript SDK and CLI released in lockstep with the API, and two MCP servers.'
 finops:
@@ -330,7 +443,7 @@ overview: 'Ablo publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The Ablo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Ablo''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 37 more developer resources.'
+  Ablo''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 38 more developer resources.'
 plans:
 - name: Ablo Plans Pricing
   plan_count: 3
@@ -338,7 +451,7 @@ plans:
 - name: Ablo Price Estimates
   plan_count: 0
   slug: abloatai-price-estimates
-random_paper: 23
+random_paper: 17
 rate_limits:
 - limit_count: 6
   name: Ablo Rate Limits
@@ -358,7 +471,7 @@ rules:
   slug: abloatai-rules
 score:
   band: strong
-  composite: 65.3
+  composite: 65.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -373,9 +486,9 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 61.57
+    base: 61.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.28
+    uncapped: 65.4
   coverage:
     artifact_dirs: 39
     catalog_earned: 68.5
@@ -383,12 +496,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 75.5
     contract_governance: 18.2
     contract_quality: 59.4
-    developer_ergonomics: 75.6
+    developer_ergonomics: 76.2
     discoverability: 75.0
     operational_transparency: 52.4
   previous_composite: 65.3
@@ -408,8 +521,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

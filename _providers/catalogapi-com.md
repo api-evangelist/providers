@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: documented
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.1
-  scored_at: '2026-11-28'
+  score: 40.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -57,25 +59,101 @@ apis:
   baseurl_source: declared
   description: Cart management operations
   name: catalogapi-com Cart API
+  phrasing_intents:
+  - id: CatalogAPIWeb.Api.Controllers.CartController.view_cart
+    intent: View a user's cart contents
+    question: What is in the cart for this user?
+  - id: CatalogAPIWeb.Api.Controllers.CartController.add_item
+    intent: Add items to a cart
+    question: How do I add products to a user's cart?
+  - id: CatalogAPIWeb.Api.Controllers.CartController.empty_cart
+    intent: Empty a user's cart
+    question: How do I clear everything out of a cart?
+  - id: CatalogAPIWeb.Api.Controllers.CartController.remove_line_item
+    intent: Remove one item from a cart
+    question: How do I take a single product out of a cart?
+  - id: CatalogAPIWeb.Api.Controllers.CartController.update_line_item
+    intent: Update metadata on a cart line item
+    question: How do I change the metadata on one item in the cart?
+  - id: CatalogAPIWeb.Api.Controllers.CartController.revalidate_stock
+    intent: Revalidate stock on a cart item
+    question: How do I refresh the stock hold on one item in the cart?
+  - id: CatalogAPIWeb.Api.Controllers.CartController.get_metadata
+    intent: Get a cart's custom metadata
+    question: What custom metadata is stored on a cart?
+  - id: CatalogAPIWeb.Api.Controllers.CartController.update_metadata
+    intent: Set or replace a cart's metadata
+    question: How do I store custom key-value data on a cart?
+  phrasing_ops: 12
   slug: catalogapi-com-cart-api
 - baseURL: https://api.catalogapi.com/api/v2
   baseurl_source: declared
   description: Catalog browsing and search operations
   name: catalogapi-com Catalog API
+  phrasing_intents:
+  - id: CatalogAPIWeb.Api.Controllers.SocketsController.index
+    intent: List my catalog sockets
+    question: Which storefronts and catalogs can I access?
+  - id: CatalogAPIWeb.Api.Controllers.SocketsController.show
+    intent: Get a catalog socket's details
+    question: What inventory, pricing and localization settings does a socket have?
+  - id: CatalogAPIWeb.Api.Controllers.SocketsController.brands
+    intent: List brands in a catalog
+    question: Which brands are in my catalog and how many items each has?
+  - id: CatalogAPIWeb.Api.Controllers.SocketsController.categories
+    intent: Get a catalog's category tree
+    question: What is the full category hierarchy of my catalog?
+  - id: CatalogAPIWeb.Api.Controllers.SocketsController.categories_by_tag
+    intent: List categories tagged with a tag
+    question: Which categories contain items tagged with a specific tag?
+  - id: CatalogAPIWeb.Api.Controllers.SocketsController.item_types
+    intent: List item types in a catalog
+    question: What item types like apparel or electronics exist in my catalog?
+  - id: CatalogAPIWeb.Api.Controllers.SocketsController.items
+    intent: Search a catalog's items
+    question: How do I search my catalog for a product by name or price range?
+  - id: CatalogAPIWeb.Api.Controllers.SocketsController.items_search
+    intent: Search a catalog with a Filter DSL
+    question: Can I build complex boolean queries to search my catalog?
+  phrasing_ops: 12
   slug: catalogapi-com-catalog-api
 - baseURL: https://api.catalogapi.com/api/v2
   baseurl_source: declared
   conformant_ops: 1
   description: Server checks
   name: catalogapi-com Health API
+  phrasing_intents:
+  - id: CatalogAPIWeb.Api.Controllers.HealthController.ping
+    intent: Check the API server is up
+    question: Is the catalog API server running?
+  phrasing_ops: 1
   slug: catalogapi-com-health-api
 - baseURL: https://api.catalogapi.com/api/v2
   baseurl_source: declared
   description: Order management operations
   name: catalogapi-com Order API
+  phrasing_intents:
+  - id: CatalogAPIWeb.Api.Controllers.OrderController.get_orders
+    intent: List a user's orders
+    question: What orders has a particular external user placed?
+  - id: CatalogAPIWeb.Api.Controllers.OrderController.track_order
+    intent: Track an order's status
+    question: Where is a customer's order and is it fulfilled?
+  - id: CatalogAPIWeb.Api.Controllers.OrderController.redemption_active
+    intent: Check if redemption is active
+    question: Is the redemption system currently accepting orders?
+  - id: CatalogAPIWeb.Api.Controllers.OrderController.place_direct_order
+    intent: Place an order in one call
+    question: Can I place an order without going through a cart?
+  phrasing_ops: 4
   slug: catalogapi-com-order-api
 artifact_total: 22
 common:
+- group: other
+  href: https://artifacts.apis.io/catalogapi-com/capabilities/catalogapi-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/catalogapi-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/catalogapi-com/agentic-access/catalogapi-com-agentic-access.yml
   title: ''
@@ -207,6 +285,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/catalogapi-com-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://catalogapi.com/.well-known/agent-skills/index.json
 created: '2026-10-30'
 description: CatalogAPI provides a global rewards and gift card API that enables businesses to integrate a vast catalog of over 2 million reward options across 120+ countries. The platform simplifies vendor management, fulfillment, and multilingual, multi‑currency support, offering an easy, inexpensive solution for employee, customer, and partner incentive programs. With a single integration, users can search, browse, and order physical or digital rewards worldwide, backed by robust API documentation and pricing plans.
 image: https://catalogapi.com/images/catalogapi-og.png
@@ -252,8 +334,8 @@ overview: 'catalogapi-com publishes 1 API contract, indexed on the [APIs.io](htt
   The catalogapi-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  catalogapi-com''s developer surface includes sandbox, authentication, signup flow, documentation, pricing, and 23 more developer resources.'
-random_paper: 5
+  catalogapi-com''s developer surface includes sandbox, authentication, signup flow, documentation, pricing, and 25 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -269,7 +351,7 @@ rules:
   slug: catalogapi-com-rules
 score:
   band: developing
-  composite: 53.4
+  composite: 53.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -284,22 +366,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 51.64
+    base: 51.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.41
+    uncapped: 53.23
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 31
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 48.9
     contract_governance: 35.6
     contract_quality: 80.3
-    developer_ergonomics: 39.9
+    developer_ergonomics: 39.0
     discoverability: 76.7
     operational_transparency: 14.3
   jurisdiction:
@@ -338,8 +420,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 28.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

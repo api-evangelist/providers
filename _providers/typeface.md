@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.0
-  scored_at: '2026-11-28'
+  score: 49.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 0
@@ -58,76 +60,277 @@ apis:
   baseurl_source: declared
   description: The Audiences API from Typeface — 3 operation(s) for audiences.
   name: Typeface Audiences API
+  phrasing_intents:
+  - id: queryAudienceCatalogsInAccount
+    intent: List audience libraries in a team
+    question: Which audience libraries exist in my team?
+  - id: queryAudiencesInAccount
+    intent: List audience segments in a catalog
+    question: What audience segments are in a given audience catalog?
+  - id: createAudienceInAccount
+    intent: Create an audience segment
+    question: How do I create a new audience segment in an audience catalog?
+  - id: manageAudienceInAccount
+    intent: Update an audience segment
+    question: How do I change the age range or gender of an existing audience?
+  - id: deleteAudienceInAccount
+    intent: Delete an audience segment
+    question: How do I delete an audience segment I no longer need?
+  phrasing_ops: 5
   slug: typeface-audiences-api
 - baseURL: https://api-us.typeface.ai
   baseurl_source: declared
   description: The Authentication API from Typeface — 3 operation(s) for authentication.
   name: Typeface Authentication API
+  phrasing_intents:
+  - id: postOauth2Token
+    intent: Get an access token for the API
+    question: How do I get an access token to call the Typeface AI APIs?
+  - id: registerApplication
+    intent: Register a new application
+    question: How do I register a new application to use the API?
+  - id: rotateApplicationSecret
+    intent: Rotate an application's secret key
+    question: How do I rotate an application's secret key?
+  phrasing_ops: 3
   slug: typeface-authentication-api
 - baseURL: https://api-us.typeface.ai
   baseurl_source: declared
   description: The Basic Services API from Typeface — 1 operation(s) for basic services.
   name: Typeface Basic Services API
+  phrasing_intents:
+  - id: getDocumentPdf
+    intent: Get a document's content as a PDF
+    question: How do I download a document as a PDF?
+  phrasing_ops: 1
   slug: typeface-basic-services-api
 - baseURL: https://api-us.typeface.ai
   baseurl_source: declared
   description: The Brand Kits API from Typeface — 6 operation(s) for brand kits.
   name: Typeface Brand Kits API
+  phrasing_intents:
+  - id: queryBrandsInAccount
+    intent: List brand kits in a team
+    question: Which brand kits exist in my team?
+  - id: createBrandKitInAccount
+    intent: Create a brand kit
+    question: How do I create a new brand kit for my team?
+  - id: deleteBrandKitInAccount
+    intent: Delete a brand kit
+    question: How do I delete a brand kit from my team?
+  - id: getStyleinBrandkit
+    intent: Get styles in a brand kit
+    question: What image, text or logo styles exist in a brand kit?
+  - id: createStyleinBrandkit
+    intent: Add a style to a brand kit
+    question: How do I add a text style to a brand kit?
+  - id: uploadImageInBrandKitStyle
+    intent: Upload an image into a brand kit style
+    question: How do I add a logo image into an image-style brand kit?
+  - id: trainBrandKitImagestyle
+    intent: Train a brand kit image style
+    question: How do I train a brand kit image style before using it?
+  phrasing_ops: 7
   slug: typeface-brand-kits-api
 - baseURL: https://api-us.typeface.ai
   baseurl_source: declared
   description: The Content Generation API from Typeface — 3 operation(s) for content generation.
   name: Typeface Content Generation API
+  phrasing_intents:
+  - id: postBatchServiceAccountsByAccountIdProjectsByProjectIdGenerate
+    intent: Generate content for a project
+    question: Can I send several templates into one project for content generation?
+  - id: getBatchServiceAccountsByAccountIdProjectsByProjectIdBatchJobsByMonitorId
+    intent: Check a batch generation job
+    question: Has my batch generation job finished yet?
+  - id: getReadOnlyDocument
+    intent: Get generated content
+    question: How do I read the text or image a generation produced?
+  phrasing_ops: 3
   slug: typeface-content-generation-api
 - baseURL: https://api-us.typeface.ai
   baseurl_source: declared
   description: The Content Service API from Typeface — 3 operation(s) for content service.
   name: Typeface Content Service API
+  phrasing_intents:
+  - id: getDocumentAssignees
+    intent: List who a document is assigned to
+    question: Who is assigned to review a particular document?
+  - id: updateDocumentAssignees
+    intent: Add or remove assignees on a document
+    question: How do I assign a document to someone new?
+  - id: addDocumentWorkflow
+    intent: Attach a workflow to a document
+    question: How do I put a content workflow on a document?
+  - id: updateDocumentWorkflowStatusCopy
+    intent: Change a document's workflow and status
+    question: How do I move a document to a different workflow and status?
+  - id: createDocument
+    intent: Create a document with a workflow
+    question: How do I create a new document and attach a workflow to it?
+  phrasing_ops: 5
   slug: typeface-content-service-api
 - baseURL: https://api-us.typeface.ai
   baseurl_source: declared
   description: The Digital Assets API from Typeface — 7 operation(s) for digital assets.
   name: Typeface Digital Assets API
+  phrasing_intents:
+  - id: queryAssetsInProject
+    intent: List assets in a project
+    question: What assets are in one of my projects?
+  - id: createAssetInProject
+    intent: Add an asset to a project
+    question: How do I upload a file into a project?
+  - id: getAssetInProject
+    intent: Get an asset in a project
+    question: What are the details of one asset in a project?
+  - id: updateAssetInProject
+    intent: Update an asset in a project
+    question: How do I rename an asset already in a project?
+  - id: deleteAssetInProject
+    intent: Delete an asset from a project
+    question: How do I remove an asset from a project?
+  - id: getMetadataOfProjectAssets
+    intent: Get metadata of a project asset
+    question: What tags are on an asset in a project?
+  - id: patchMetadataOfProjectAssets
+    intent: Patch metadata of a project asset
+    question: How do I add a tag to an asset in a project?
+  - id: queryAssetsInAssetCatalog
+    intent: List assets in an asset catalog
+    question: What assets are in an asset catalog?
+  phrasing_ops: 15
   slug: typeface-digital-assets-api
 - baseURL: https://api-us.typeface.ai
   baseurl_source: declared
   description: The Discovery API from Typeface — 2 operation(s) for discovery.
   name: Typeface Discovery API
+  phrasing_intents:
+  - id: discoverIdentity
+    intent: List teams the app can access
+    question: Which teams does my app have access to?
+  - id: queryAccountsInOrg
+    intent: List teams in an organization
+    question: What teams exist in my organization?
+  phrasing_ops: 2
   slug: typeface-discovery-api
 - baseURL: https://api-us.typeface.ai
   baseurl_source: declared
   description: The Feeds API from Typeface — 4 operation(s) for feeds.
   name: Typeface Feeds API
+  phrasing_intents:
+  - id: queryFeedItems
+    intent: List feed items in a feed
+    question: What items are in a feed for a project?
+  - id: generateFeedItemsInFeed
+    intent: Generate an item in a feed
+    question: Can I generate a feed item on demand?
+  - id: patchFeed
+    intent: Update a feed
+    question: Can I change a feed's settings?
+  - id: getFeedItem
+    intent: Get a feed item
+    question: What is in a specific feed item?
+  - id: discardFeedItem
+    intent: Delete a feed item
+    question: Can I delete a feed item?
+  phrasing_ops: 5
   slug: typeface-feeds-api
 - baseURL: https://api-us.typeface.ai
   baseurl_source: declared
   description: The Profile Service API from Typeface — 2 operation(s) for profile service.
   name: Typeface Profile Service API
+  phrasing_intents:
+  - id: getWorkflows
+    intent: List workflows for an account
+    question: What workflows are configured for my account?
+  - id: getWorkflowsSteps
+    intent: List the steps of a workflow
+    question: What steps and statuses make up a workflow?
+  phrasing_ops: 2
   slug: typeface-profile-service-api
 - baseURL: https://api-us.typeface.ai
   baseurl_source: declared
   description: The Projects API from Typeface — 4 operation(s) for projects.
   name: Typeface Projects API
+  phrasing_intents:
+  - id: queryProjectsInAccount_1
+    intent: List projects in a team
+    question: Which projects exist in a team workspace?
+  - id: createProjectInAccount
+    intent: Create a project in a team
+    question: How do I create a new project for a team?
+  - id: getProjectInAccount
+    intent: Get a project in a team
+    question: What are the details of one project in a team?
+  - id: updateProjectInAccount
+    intent: Rename a project in a team
+    question: Can I rename an existing project in a team workspace?
+  - id: deleteProjectInAccount
+    intent: Delete a project in a team
+    question: How do I delete a project from a team workspace?
+  - id: queryLayoutManifestsInProject
+    intent: List layout manifests in a project
+    question: Which layout manifests exist in a project?
+  - id: getLayoutManifestsInProject
+    intent: Get one layout manifest in a project
+    question: What does a specific layout manifest in a project contain?
+  phrasing_ops: 7
   slug: typeface-projects-api
 - baseURL: https://api-us.typeface.ai
   baseurl_source: declared
   description: The Provisioning API from Typeface — 2 operation(s) for provisioning.
   name: Typeface Provisioning API
+  phrasing_intents:
+  - id: createAccount
+    intent: Create a team account
+    question: How do I create a new team account in Typeface?
+  - id: deleteAccountById
+    intent: Delete a team account
+    question: How do I delete a team account?
+  phrasing_ops: 2
   slug: typeface-provisioning-api
 - baseURL: https://api-us.typeface.ai
   baseurl_source: declared
   description: The Provisioning Service API from Typeface — 1 operation(s) for provisioning service.
   name: Typeface Provisioning Service API
+  phrasing_intents:
+  - id: getUsers
+    intent: List users on an account
+    question: Which users are provisioned on a given account?
+  phrasing_ops: 1
   slug: typeface-provisioning-service-api
 - baseURL: https://api-us.typeface.ai
   baseurl_source: declared
   description: The Search Service API from Typeface — 1 operation(s) for search service.
   name: Typeface Search Service API
+  phrasing_intents:
+  - id: searchDocuments
+    intent: Search documents in a project
+    question: How do I find documents in a project assigned to a particular person?
+  phrasing_ops: 1
   slug: typeface-search-service-api
 - baseURL: https://api-us.typeface.ai
   baseurl_source: declared
   description: The Tag Library API from Typeface — 3 operation(s) for tag library.
   name: Typeface Tag Library API
+  phrasing_intents:
+  - id: createTags
+    intent: Create tags in bulk
+    question: How do I create several tags in one request?
+  - id: searchTags
+    intent: Search an account's tag taxonomy
+    question: How do I find tags by name or display name?
+  - id: getTag
+    intent: Get a tag by ID
+    question: What is the name, display name and status of a tag?
+  - id: patchTag
+    intent: Rename, deactivate or approve a tag
+    question: Can I rename a tag or change its status?
+  - id: deleteTag
+    intent: Delete a tag and its children
+    question: How do I delete a tag and everything under it?
+  phrasing_ops: 5
   slug: typeface-tag-library-api
 artifact_total: 46
 asyncapis:
@@ -414,7 +617,7 @@ plans:
 - name: Typeface Plans Pricing
   plan_count: 0
   slug: typeface-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 4
   name: Typeface Rate Limits
@@ -439,7 +642,7 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: strong
-  composite: 58.2
+  composite: 57.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -454,9 +657,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.95
+    base: 55.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.16
+    uncapped: 57.88
   coverage:
     artifact_dirs: 41
     catalog_earned: 56.5
@@ -464,12 +667,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 53.2
     contract_governance: 31.8
     contract_quality: 54.0
-    developer_ergonomics: 61.3
+    developer_ergonomics: 59.9
     discoverability: 80.0
     operational_transparency: 59.5
   previous_composite: 58.2
@@ -489,8 +692,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

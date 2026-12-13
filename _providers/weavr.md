@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 70.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 175
   human_in_the_loop: 5
@@ -1394,6 +1396,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/weavr-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/weavr-io/skills
 created: '2026-07-17'
 description: Weavr is an embedded-finance ("banking-as-a-service") platform that lets software companies embed regulated financial products — managed accounts, IBANs, virtual and physical cards, transfers, sends and wire payments — directly inside their applications. Its Multi API issues accounts and cards to corporate and consumer end-users with full KYB/KYC onboarding, Strong Customer Authentication (SCA) step-up challenges, and client-side "Secure Components" that tokenize sensitive data so the embedder stays out of PCI scope. Weavr operates through regulated EMI partners (Paynetics AD in the EU, Paynetics UK in the UK) and exposes a Multi API, a BackOffice programme-operations API, an Embedded Payment Run API, a Webhooks event surface and a sandbox Simulator API, backed by SDKs for Web, iOS, Android and React Native and an official agent-skills pack.
 finops:
@@ -1495,7 +1501,7 @@ overview: 'Weavr publishes 5 API contracts, indexed on the [APIs.io](https://api
   The Weavr catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Weavr''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 48 more developer resources.'
+  Weavr''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 49 more developer resources.'
 plans:
 - name: Weavr Plans Pricing
   plan_count: 2
@@ -1503,7 +1509,7 @@ plans:
 - name: Weavr Price Estimates
   plan_count: 0
   slug: weavr-price-estimates
-random_paper: 3
+random_paper: 17
 rate_limits:
 - limit_count: 3
   name: Weavr Rate Limits
@@ -1523,7 +1529,7 @@ rules:
   slug: weavr-rules
 score:
   band: exemplar
-  composite: 72.1
+  composite: 71.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1538,9 +1544,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 70.69
+    base: 70.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.14
+    uncapped: 71.78
   coverage:
     artifact_dirs: 46
     catalog_earned: 88.8
@@ -1548,12 +1554,12 @@ score:
     catalog_gap: 26.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 72.3
     contract_governance: 35.6
     contract_quality: 78.3
-    developer_ergonomics: 76.2
+    developer_ergonomics: 74.4
     discoverability: 81.7
     operational_transparency: 69.0
   previous_composite: 72.1
@@ -1579,8 +1585,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 33.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

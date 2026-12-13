@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -83,6 +85,11 @@ apis:
   slug: desenmascara-me-threat-intel-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/desenmascara-me/capabilities/desenmascara-me-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/desenmascara-me-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/desenmascara-me/agentic-access/desenmascara-me-agentic-access.yml
   title: ''
@@ -222,12 +229,12 @@ overview: 'Desenmascara.me publishes 1 API contract, indexed on the [APIs.io](ht
   The Desenmascara.me catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Desenmascara.me''s developer surface includes authentication, documentation, API reference, pricing, support, signup flow, and 19 more developer resources.'
+  Desenmascara.me''s developer surface includes authentication, documentation, API reference, pricing, support, signup flow, and 20 more developer resources.'
 plans:
 - name: Desenmascara.me Plans Pricing
   plan_count: 4
   slug: desenmascara-me-plans-pricing
-random_paper: 2
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -243,7 +250,7 @@ rules:
   slug: desenmascara-me-rules
 score:
   band: developing
-  composite: 46.2
+  composite: 46.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -258,22 +265,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.37
+    base: 46.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.19
+    uncapped: 46.05
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 60.2
     catalog_earned_first_party: 12.0
     catalog_gap: 54.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
     contract_quality: 64.0
-    developer_ergonomics: 33.3
+    developer_ergonomics: 32.6
     discoverability: 66.1
     operational_transparency: 0.0
   previous_composite: 46.2
@@ -291,8 +298,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

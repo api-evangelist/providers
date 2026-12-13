@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 62.7
-  scored_at: '2026-11-28'
+  score: 63.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 270
   human_in_the_loop: 4
@@ -1475,6 +1477,34 @@ common:
   title: ''
   type: DataLicense
   url: data-license/elevenlabs-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/elevenlabs/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/elevenlabs/plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/elevenlabs/packages
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/elevenlabs/cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/elevenlabs/elevenlabs-swift-sdk
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.elevenlabs.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://elevenlabs.io/.well-known/agent-skills/index.json
 created: '2026-05-04'
 description: 'ElevenLabs is an AI research and product company building voice and audio models, founded in 2022 and launched publicly in January 2023 with the first human-like AI voice model. It sells across three platforms: ElevenCreative (text to speech, speech to text, voice cloning and design, music, sound effects, dubbing, Studio, image and video across 70+ languages), ElevenAgents (an enterprise platform for voice and chat agents with telephony, testing, evaluation and analytics), and ElevenAPI (direct developer access to the audio foundation models over HTTP and WebSocket). It publishes a single first-party OpenAPI 3.1.0 covering 390 operations, official SDKs for Python, JavaScript, React, React Native, Swift, Kotlin and Flutter, a Rust CLI, a hosted remote MCP server with four data-residency endpoints, and ten Agent Skills of its own.'
 features:
@@ -1723,7 +1753,7 @@ overview: 'ElevenLabs publishes 12 API contracts, indexed on the [APIs.io](https
   The ElevenLabs catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  ElevenLabs'' developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, pricing, and 55 more developer resources.'
+  ElevenLabs'' developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, pricing, and 62 more developer resources.'
 plans:
 - name: ElevenLabs Plans Pricing
   plan_count: 7
@@ -1731,7 +1761,7 @@ plans:
 - name: ElevenLabs Price Estimates
   plan_count: 0
   slug: elevenlabs-price-estimates
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 35
   name: ElevenLabs Rate Limits
@@ -1767,7 +1797,7 @@ scopes:
   summary_line: 7 scopes · authorization_code
 score:
   band: exemplar
-  composite: 84.0
+  composite: 84.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1782,22 +1812,22 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 77.82
+    base: 77.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 84.03
+    uncapped: 84.13
   coverage:
-    artifact_dirs: 47
+    artifact_dirs: 48
     catalog_earned: 84.0
     catalog_earned_first_party: 24.0
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 100.0
     contract_governance: 45.5
     contract_quality: 66.0
-    developer_ergonomics: 78.6
+    developer_ergonomics: 79.1
     discoverability: 90.0
     operational_transparency: 85.7
   previous_composite: 84.0
@@ -1817,8 +1847,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 41.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

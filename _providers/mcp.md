@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: near-conformant
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.1
-  scored_at: '2026-11-28'
+  score: 7.9
+  scored_at: '2026-12-12'
 api_count: 17
 apis:
 - description: The authoritative protocol definition for the Model Context Protocol, maintained at modelcontextprotocol.io and in the modelcontextprotocol/ specification GitHub repository. The TypeScript schema (sch
@@ -165,6 +167,14 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/mcp-context.jsonld
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://modelcontextprotocol.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://modelcontextprotocol.io/.well-known/skills/index.json
 created: '2026-05-22'
 description: Model Context Protocol is an open, JSON-RPC 2.0 protocol from Anthropic that standardizes how AI applications (hosts) connect to external systems via servers that expose tools, resources, and prompts. MCP is positioned as "a USB-C port for AI applications" and has become the de-facto integration layer for Claude, ChatGPT, Cursor, Visual Studio Code, and a growing ecosystem of agent runtimes. This topic repo catalogs the canonical specification, the official multi-language SDKs, the reference server collection, community registries (Smithery, Pulse MCP, Naftiko Sandbox), and major MCP-aware clients, plus the vocabulary, JSON Schema, JSON-LD, and example payloads needed to reason about the protocol.
 examples:
@@ -278,8 +288,8 @@ overview: 'Model Context Protocol (MCP) is listed with 17 APIs on the [APIs.io](
   The Model Context Protocol (MCP) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Model Context Protocol (MCP)''s developer surface includes engineering blog, developer portal, documentation, and 13 more developer resources.'
-random_paper: 8
+  Model Context Protocol (MCP)''s developer surface includes engineering blog, developer portal, documentation, and 15 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 6
@@ -294,7 +304,7 @@ rules:
   slug: mcp-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 28.5
+  composite: 30.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -303,22 +313,22 @@ score:
       mean: 15.1
       score: 16.7
       weight: 0.15
-    base: 28.23
+    base: 29.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.47
+    uncapped: 29.99
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 57.2
     catalog_earned_first_party: 0.0
     catalog_gap: 57.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.5
   facets:
     access_clarity: 0.0
     contract_governance: 23.5
     contract_quality: 26.0
-    developer_ergonomics: 42.9
+    developer_ergonomics: 50.5
     discoverability: 66.1
     operational_transparency: 28.6
   previous_composite: 28.5
@@ -329,8 +339,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

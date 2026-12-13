@@ -46,7 +46,7 @@ name: Kwest
 nav: Providers
 network: true
 overview: Kwest is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Acquired, Climate Tech, Renewable Energy, and Solar.
-random_paper: 12
+random_paper: 26
 screenshot: https://apis.io/screenshots/kwest/kwest-2026-07-25T224344.png
 slug: kwest
 tags:

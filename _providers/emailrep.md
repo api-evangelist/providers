@@ -16,13 +16,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-28'
+  score: 27.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 0
@@ -60,96 +62,341 @@ apis:
   baseurl_source: spec_template
   description: The BinExplode API from EmailRep — 2 operation(s) for binexplode.
   name: EmailRep Bin Explode API
+  phrasing_intents:
+  - id: postScan
+    intent: Explode a binary file
+    question: How do I start a binary explosion on a file?
+  - id: getScan
+    intent: Get a binary explosion's results
+    question: Where do I get the results of a binexplode?
+  phrasing_ops: 2
   slug: emailrep-binexplode-api
 - baseURL_template: '{scheme}://{server}'
   baseurl_source: spec_template
   description: The DLP release requests API from EmailRep — 4 operation(s) for dlp release requests.
   name: EmailRep DLP release requests API
+  phrasing_intents:
+  - id: v0ListDLPReleaseRequests
+    intent: List DLP release requests
+    question: Which blocked messages have DLP release requests awaiting review?
+  - id: v0GetDLPReleaseRequest
+    intent: Get one DLP release request
+    question: How do I look up a single DLP release request by ID?
+  - id: v0ApproveDLPReleaseRequest
+    intent: Approve a DLP release request
+    question: How do I release a blocked message that a sender asked about?
+  - id: v0DenyDLPReleaseRequest
+    intent: Deny a DLP release request
+    question: How do I decline a sender's request to release a blocked message?
+  phrasing_ops: 4
   slug: emailrep-dlp-release-requests-api
 - baseURL_template: '{scheme}://{server}'
   baseurl_source: spec_template
   description: The Email Bombs API from EmailRep — 3 operation(s) for email bombs.
   name: EmailRep Email Bombs API
+  phrasing_intents:
+  - id: listEmailBombs
+    intent: List email bombs
+    question: Which mailboxes are currently under an email bomb?
+  - id: createEmailBomb
+    intent: Mark a mailbox as an email bomb
+    question: How do I mark a time range on a mailbox as an email bomb?
+  - id: getEmailBomb
+    intent: Get an email bomb
+    question: What are the start and end times of a specific email bomb?
+  - id: dismissEmailBomb
+    intent: Dismiss an email bomb
+    question: How do I mark an email bomb as reviewed?
+  phrasing_ops: 4
   slug: emailrep-email-bombs-api
 - baseURL_template: '{scheme}://{server}'
   baseurl_source: spec_template
   description: The Enrichment API from EmailRep — 1 operation(s) for enrichment.
   name: EmailRep Enrichment API
+  phrasing_intents:
+  - id: linkAnalysisEvaluate
+    intent: Analyze a link for malicious content
+    question: Is this URL a phishing link?
+  phrasing_ops: 1
   slug: emailrep-enrichment-api
 - baseURL_template: '{scheme}://{server}'
   baseurl_source: spec_template
   description: The Events in the audit log API from EmailRep — 3 operation(s) for events in the audit log.
   name: EmailRep Events in the audit log API
+  phrasing_intents:
+  - id: listEventsInAuditLog
+    intent: List audit log events
+    question: Who changed what in the Sublime platform recently?
+  - id: listEventTypesForAuditLog
+    intent: List audit log event types
+    question: Which event types are recorded in the audit log?
+  - id: getEventFromAuditLog
+    intent: Get an audit log event
+    question: Can I look up one audit log event by its ID?
+  phrasing_ops: 3
   slug: emailrep-events-in-the-audit-log-api
 - baseURL_template: '{scheme}://{server}'
   baseurl_source: spec_template
   description: The Export API from EmailRep — 4 operation(s) for export.
   name: EmailRep Export API
+  phrasing_intents:
+  - id: v0ListMessageExportJobs
+    intent: List message export jobs
+    question: Which message export jobs have I run?
+  - id: v0ExportDashboardHandler
+    intent: Export a dashboard report
+    question: How do I export flagged messages as a CSV report?
+  - id: v0EstimateDashboardExportSize
+    intent: Estimate a dashboard export size
+    question: How big will my dashboard export be before I run it?
+  - id: v0DeleteMessageExportJob
+    intent: Delete a message export job
+    question: Can I delete an old message export job?
+  - id: v0GetMessageExportJob
+    intent: Get a message export job
+    question: Has my message export finished?
+  phrasing_ops: 5
   slug: emailrep-export-api
 - baseURL_template: '{scheme}://{server}'
   baseurl_source: spec_template
   description: The Hunt Jobs API from EmailRep — 3 operation(s) for hunt jobs.
   name: EmailRep Hunt Jobs API
+  phrasing_intents:
+  - id: startHuntJob
+    intent: Start a hunt job
+    question: How do I start a hunt job to find flagged messages in a time range?
+  - id: getHuntJob
+    intent: Get a hunt job
+    question: What status is a hunt job in?
+  - id: getHuntJobResults
+    intent: Get a hunt job's results
+    question: What messages did a hunt job find?
+  phrasing_ops: 3
   slug: emailrep-hunt-jobs-api
 - baseURL_template: '{scheme}://{server}'
   baseurl_source: spec_template
   description: The Lists API from EmailRep — 4 operation(s) for lists.
   name: EmailRep Lists API
+  phrasing_intents:
+  - id: getLists
+    intent: List lists of a given type
+    question: Which lists of a certain type exist in my account?
+  - id: createList
+    intent: Create a suppression list
+    question: How do I create a list to hold email addresses I never want to send to?
+  - id: deleteList
+    intent: Delete a suppression list
+    question: How do I drop a suppression list I no longer use?
+  - id: getList
+    intent: Get a list
+    question: What is the description of a specific list?
+  - id: patchList
+    intent: Update a list's description
+    question: Can I change the description of an existing list?
+  - id: getListEntries
+    intent: List all entries in a list
+    question: What entries are in a particular list?
+  - id: setListEntries
+    intent: Replace all entries in a list
+    question: How do I overwrite every entry in a list with a new set?
+  - id: deleteListEntry
+    intent: Remove a string from a list
+    question: How do I remove a string from a list?
+  phrasing_ops: 10
   slug: emailrep-lists-api
 - baseURL_template: '{scheme}://{server}'
   baseurl_source: spec_template
   description: The Live flow API from EmailRep — 1 operation(s) for live flow.
   name: EmailRep Live flow API
+  phrasing_intents:
+  - id: analyzeRawMessageLiveFlow
+    intent: Process a raw email message
+    question: How do I feed a raw eml into the live flow for analysis?
+  phrasing_ops: 1
   slug: emailrep-live-flow-api
 - baseURL_template: '{scheme}://{server}'
   baseurl_source: spec_template
   description: The Mailboxes API from EmailRep — 1 operation(s) for mailboxes.
   name: EmailRep Mailboxes API
+  phrasing_intents:
+  - id: listMailboxes
+    intent: List mailboxes
+    question: Which email mailboxes do I have access to?
+  phrasing_ops: 1
   slug: emailrep-mailboxes-api
 - baseURL_template: '{scheme}://{server}'
   baseurl_source: spec_template
   description: The Message Groups API from EmailRep — 18 operation(s) for message groups.
   name: EmailRep Message Groups API
+  phrasing_intents:
+  - id: listMessageGroups
+    intent: List flagged email message groups
+    question: Which email message groups have been flagged as phishing?
+  - id: dismissMultipleMessageGroups
+    intent: Dismiss several message groups
+    question: How do I dismiss a batch of flagged message groups?
+  - id: huntMessageGroups
+    intent: Hunt message groups with MQL (deprecated)
+    question: Can I still use MQL to hunt message groups?
+  - id: getHuntResults
+    intent: Get results of a hunt (deprecated)
+    question: Can I still fetch hunt results by task ID?
+  - id: graymailMultipleMessageGroups
+    intent: Move several message groups to graymail
+    question: How do I mark a batch of message groups as graymail?
+  - id: moveToSpamMultipleMessageGroups
+    intent: Move several message groups to spam
+    question: How do I send a batch of message groups to spam?
+  - id: quarantineMultipleMessageGroups
+    intent: Quarantine several message groups
+    question: How do I quarantine a batch of message groups?
+  - id: restoreMultipleMessageGroups
+    intent: Restore several message groups
+    question: How do I restore a batch of message groups from trash?
+  phrasing_ops: 18
   slug: emailrep-message-groups-api
 - baseURL_template: '{scheme}://{server}'
   baseurl_source: spec_template
   description: The Messages API from EmailRep — 19 operation(s) for messages.
   name: EmailRep Messages API
+  phrasing_intents:
+  - id: analyzeMessage
+    intent: Analyze a raw message with rules
+    question: Can I analyze an inbound email with my active detection rules?
+  - id: getMessageAttachmentImageRaw
+    intent: Render an attachment image from raw bytes
+    question: How do I render an attachment image from its raw base64 bytes?
+  - id: attackScoreForRawMessage
+    intent: Score an attack on a raw message
+    question: What attack score does a raw email message get?
+  - id: createMessage
+    intent: Create a message from a raw message
+    question: How do I import a raw email into Sublime as a message?
+  - id: getMessageCanonicalGroupActionState
+    intent: Get manual action state for a message group
+    question: What manual actions have been taken on a group of messages?
+  - id: getMessage
+    intent: Retrieve a message
+    question: How do I fetch a message by its ID?
+  - id: actionMessage
+    intent: Take an action on a single message
+    question: How do I move a single message to spam or quarantine?
+  - id: analyzeMessageByID
+    intent: Analyze a message for threats
+    question: Can I test a message against my detection rules?
+  phrasing_ops: 19
   slug: emailrep-messages-api
 - baseURL: https://emailrep.io
   baseurl_source: spec
   description: Report email addresses as malicious so the reputation graph picks up the signal.
   name: EmailRep Reports API
+  phrasing_intents:
+  - id: reportEmail
+    intent: Report a malicious email address
+    question: How do I flag an email address as phishing or spam?
+  phrasing_ops: 1
   slug: emailrep-reports-api
 - baseURL: https://emailrep.io
   baseurl_source: spec
   description: Query email address reputation and threat-intelligence signals.
   name: EmailRep Reputation API
+  phrasing_intents:
+  - id: queryEmailReputation
+    intent: Check an email address's reputation
+    question: Is this email address suspicious or a spam trap?
+  phrasing_ops: 1
   slug: emailrep-reputation-api
 - baseURL_template: '{scheme}://{server}'
   baseurl_source: spec_template
   description: The Roles API from EmailRep — 1 operation(s) for roles.
   name: EmailRep Roles API
+  phrasing_intents:
+  - id: assignRoleToUser
+    intent: Assign a role to a user
+    question: How do I give a user a role in the organization?
+  phrasing_ops: 1
   slug: emailrep-roles-api
 - baseURL_template: '{scheme}://{server}'
   baseurl_source: spec_template
   description: The Rules API from EmailRep — 7 operation(s) for rules.
   name: EmailRep Rules API
+  phrasing_intents:
+  - id: listRules
+    intent: List detection rules
+    question: Which detection rules are in my feed?
+  - id: createRule
+    intent: Create a detection rule
+    question: How do I create a new detection rule?
+  - id: listRuleHistory
+    intent: List rule history across the feed
+    question: What has happened to my rules across the feed over time?
+  - id: validateRule
+    intent: Validate a rule before creating it
+    question: Can I check a rule's MQL and YAML fields before saving it?
+  - id: deleteRule
+    intent: Delete a detection rule
+    question: How do I permanently remove a rule?
+  - id: getRule
+    intent: Get a detection rule
+    question: What source and severity does a specific rule have?
+  - id: updateRule
+    intent: Update a detection rule
+    question: How do I change the source of an existing rule?
+  - id: activateRule
+    intent: Activate a detection rule
+    question: How do I turn a rule on?
+  phrasing_ops: 10
   slug: emailrep-rules-api
 - baseURL_template: '{scheme}://{server}'
   baseurl_source: spec_template
   description: The SCIM API from EmailRep — 8 operation(s) for scim.
   name: EmailRep SCIM API
+  phrasing_intents:
+  - id: listSCIMResourceTypes
+    intent: List SCIM resource types
+    question: Which resource types does SCIM support for provisioning users and groups?
+  - id: getSCIMResourceType
+    intent: Get a SCIM resource type
+    question: What does one SCIM resource type definition contain?
+  - id: listSCIMSchemas
+    intent: List SCIM schemas
+    question: Which SCIM schemas are available for users and groups?
+  - id: getSCIMSchema
+    intent: Get a SCIM schema
+    question: What attributes does a particular SCIM schema define?
+  - id: getSCIMServiceProviderConfig
+    intent: Get SCIM service provider config
+    question: What SCIM capabilities does the service provider advertise?
+  - id: listSCIMUsers
+    intent: List SCIM users
+    question: How do I provision users into Sublime through SCIM?
+  - id: createSCIMUser
+    intent: Provision a user via SCIM
+    question: How do I provision a new user into Sublime through SCIM?
+  - id: deleteSCIMUser
+    intent: Delete a SCIM user
+    question: How do I deprovision a user from Sublime through SCIM?
+  phrasing_ops: 12
   slug: emailrep-scim-api
 - baseURL_template: '{scheme}://{server}'
   baseurl_source: spec_template
   description: The Tasks API from EmailRep — 1 operation(s) for tasks.
   name: EmailRep Tasks API
+  phrasing_intents:
+  - id: getTask
+    intent: Get a task
+    question: How do I look up a single task by its ID?
+  phrasing_ops: 1
   slug: emailrep-tasks-api
 - baseURL_template: '{scheme}://{server}'
   baseurl_source: spec_template
   description: The User Reports API from EmailRep — 1 operation(s) for user reports.
   name: EmailRep User Reports API
+  phrasing_intents:
+  - id: listUserReports
+    intent: List user reports
+    question: Which users have reported a message as spam?
+  phrasing_ops: 1
   slug: emailrep-user-reports-api
 arazzos:
 - description: Query an email's reputation and, when the signals show it is malicious, report it back into the reputation graph.
@@ -546,7 +793,7 @@ plans:
 - name: EmailRep Plans Pricing
   plan_count: 3
   slug: emailrep-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 5
   name: EmailRep Rate Limits
@@ -577,14 +824,14 @@ rules:
   slug: emailrep-spectral-rules
 score:
   band: strong
-  composite: 58.3
+  composite: 60.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.68
+      contribution: 1.26
       facet: regulatory
       mean: 15.1
-      score: 19.6
+      score: 23.5
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -592,9 +839,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 55.53
+    base: 57.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.27
+    uncapped: 60.91
   coverage:
     artifact_dirs: 36
     catalog_earned: 73.0
@@ -602,12 +849,12 @@ score:
     catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.6
   facets:
-    access_clarity: 50.0
+    access_clarity: 58.5
     contract_governance: 31.8
-    contract_quality: 66.2
-    developer_ergonomics: 70.8
+    contract_quality: 66.1
+    developer_ergonomics: 72.7
     discoverability: 66.7
     operational_transparency: 33.3
   previous_composite: 58.3
@@ -617,8 +864,8 @@ score:
     contracts:
       callable: 100.0
       derived: 3
-      marker_coverage: 87.0
-      total: 23
+      marker_coverage: 100.0
+      total: 20
     mcp: first-party
     skills: derived
   regulatory:
@@ -626,9 +873,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 23.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

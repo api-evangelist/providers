@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -146,7 +148,7 @@ apis:
     question: How do I get an embeddable player for a Podbean episode or show?
   phrasing_ops: 1
   slug: podbean-o-embed-api
-artifact_total: 22
+artifact_total: 28
 collections:
 - collection_type: open
   name: Podbean Analytics API
@@ -170,6 +172,86 @@ collections:
   name: Podbean API
   slug: open-podbean
 common:
+- group: design
+  href: https://artifacts.apis.io/podbean/rules/podbean-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/podbean-rules.yml
+- group: design
+  href: https://artifacts.apis.io/podbean/json-ld/podbean-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/podbean-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/podbean/vocabulary/podbean-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/podbean-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/podbean/data-model/podbean-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/podbean-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/podbean/errors/podbean-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/podbean-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/podbean/conformance/podbean-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/podbean-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/podbean/overlays/podbean-analytics-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/podbean-analytics-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/podbean/mcp/podbean-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/podbean-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/podbean/well-known/podbean-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/podbean-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/podbean/hosts/podbean-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/podbean-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/podbean/integrations/podbean-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/podbean-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/podbean/vendors/podbean-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/podbean-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.podbean.com
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.podbean.com/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.podbean.com/press
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developers.podbean.com
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.podbean.com/support/solutions/articles/25000004782-quick-start-guide
 - group: company
   title: ''
   type: BlogRSS
@@ -249,6 +331,27 @@ finops:
   slug: podbean-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/podbean.png
+json_schemas:
+- name: AccessToken
+  property_count: 5
+  slug: podbean-access-token
+- name: EpisodeInput
+  property_count: 10
+  slug: podbean-episode-input
+- name: Episode
+  property_count: 13
+  slug: podbean-episode
+- name: OEmbed
+  property_count: 9
+  slug: podbean-oembed
+- name: Podcast
+  property_count: 8
+  slug: podbean-podcast
+jsonld:
+- class_count: 6
+  name: Podbean Context
+  property_count: 36
+  slug: podbean-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.podbean.com over HTTP.
@@ -261,10 +364,10 @@ network: true
 overview: 'Podbean publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Analytics API, Authentication API, Episode API, and 3 more. Tagged areas include Podcasts, Podcast Hosting, Media, Audio, and Episodes.
 
 
-  The Podbean catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Podbean catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Podbean''s developer surface includes authentication, documentation, signup flow, engineering blog, and 11 more developer resources.'
+  Podbean''s developer surface includes support, getting-started guide, authentication, documentation, signup flow, engineering blog, and 26 more developer resources.'
 plans:
 - name: Podbean Plans Pricing
   plan_count: 5
@@ -276,13 +379,13 @@ rate_limits:
   slug: podbean-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 109
+  effective_rule_count: 110
   extends:
   - spectral:oas
   name: Podbean API Rules
-  rule_count: 68
+  rule_count: 69
   severity_counts:
-    error: 66
+    error: 67
     hint: 0
     info: 1
     warn: 1
@@ -293,15 +396,15 @@ scopes:
   slug: podbean-scopes
   summary_line: 3 scopes · authorizationCode/clientCredentials
 score:
-  band: thin
-  composite: 32.8
+  band: developing
+  composite: 49.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.09
+      contribution: 1.41
       facet: regulatory
       mean: 15.1
-      score: 15.7
+      score: 24.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -309,27 +412,28 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.38
+    base: 48.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.76
+    uncapped: 49.48
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 47.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    artifact_dirs: 30
+    catalog_earned: 77.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 16.7
   facets:
-    access_clarity: 17.0
-    contract_governance: 13.6
-    contract_quality: 54.2
-    developer_ergonomics: 32.1
-    discoverability: 68.3
+    access_clarity: 44.7
+    contract_governance: 22.0
+    contract_quality: 69.0
+    developer_ergonomics: 57.0
+    discoverability: 70.0
     operational_transparency: 11.9
   previous_composite: 32.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
@@ -341,10 +445,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 24.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

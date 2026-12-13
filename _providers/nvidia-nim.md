@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-11-28'
+  score: 30.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -157,10 +159,15 @@ apis:
     question: Can I convert a paragraph of text into a spoken WAV or MP3 file with Magpie-TTS or FastPitch?
   phrasing_ops: 1
   slug: nvidia-nim-tts-api
-- baseURL: https://integrate.api.nvidia.com/v1
+- baseURL: https://integrate.api.nvidia.com
   baseurl_source: declared
   description: OpenAI-compatible chat completion operations
   name: NVIDIA NIM Chat Completions API
+  phrasing_intents:
+  - id: createChatCompletion
+    intent: Generate a chat completion
+    question: How do I get a model to reply to a chat message?
+  phrasing_ops: 1
   slug: nvidia-nim-chat-completions-api
 arazzos:
 - description: Fold a protein from sequence, dock a ligand into the predicted structure, then generate optimized analog molecules.
@@ -184,7 +191,7 @@ arazzos:
 - description: Transcribe an audio clip with Riva ASR, answer the transcript with an LLM, then synthesize the reply with Riva TTS.
   name: NVIDIA NIM Voice Assistant Loop
   slug: nvidia-nim-voice-assistant-loop-workflow
-artifact_total: 96
+artifact_total: 104
 collections:
 - collection_type: postman
   name: NVIDIA NIM Biology (BioNeMo) API
@@ -259,6 +266,58 @@ collections:
   name: NVIDIA NIM Biology (BioNeMo) ASR Vision API
   slug: open-nvidia-nim-vision-api
 common:
+- group: design
+  href: https://artifacts.apis.io/nvidia-nim/rules/nvidia-nim-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/nvidia-nim-rules.yml
+- group: design
+  href: https://artifacts.apis.io/nvidia-nim/rules/nvidia-nim-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/nvidia-nim-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/nvidia-nim/vocabulary/nvidia-nim-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/nvidia-nim-vocabulary.yml
+- group: auth
+  href: https://artifacts.apis.io/nvidia-nim/security/nvidia-nim-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/nvidia-nim-vulnerability-disclosure.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.nvidia.com/nim/large-language-models/latest/release-notes.html
+- group: other
+  href: https://artifacts.apis.io/nvidia-nim/a2a/nvidia-nim-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/nvidia-nim-a2a.yml
+- group: other
+  href: https://artifacts.apis.io/nvidia-nim/hosts/nvidia-nim-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/nvidia-nim-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/nvidia-nim/integrations/nvidia-nim-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/nvidia-nim-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/nvidia-nim/vendors/nvidia-nim-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/nvidia-nim-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.nvidia.com/en-us/support/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://nvidianews.nvidia.com/news/nvidia-alpamayo-2-super-robotaxis
 - group: other
   href: https://artifacts.apis.io/nvidia-nim/capabilities/nvidia-nim-capability-edges.yml
   title: ''
@@ -367,10 +426,6 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/NVIDIA
-- group: build
-  title: ''
-  type: GitHubOrganization
-  url: https://github.com/NVIDIA-NIM-Agent-Blueprints
 - group: operate
   title: ''
   type: StatusPage
@@ -383,10 +438,6 @@ common:
   title: ''
   type: Blog
   url: https://blogs.nvidia.com/blog/category/generative-ai/
-- group: operate
-  title: ''
-  type: Forums
-  url: https://forums.developer.nvidia.com/c/ai-data-science/nemo-llm-service/
 - group: auth
   title: ''
   type: TrustCenter
@@ -455,10 +506,6 @@ common:
   title: ''
   type: KubernetesCRD
   url: https://github.com/NVIDIA/k8s-nim-operator/tree/main/api
-- group: operate
-  title: ''
-  type: RateLimits
-  url: https://docs.api.nvidia.com/nim/reference/limits
 - group: design
   title: ''
   type: Versioning
@@ -628,6 +675,42 @@ common:
   title: ''
   type: DataLicense
   url: data-license/nvidia-nim-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia-ai-blueprints/video-search-and-summarization
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/nim-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia-ai-blueprints/deep-researcher-agent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia-ai-blueprints/nemotron-voice-agent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia-ai-blueprints/retail-shopping-assistant
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia-ai-blueprints/Retail-Agentic-Commerce
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/TensorRT-LLM
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/GenerativeAIExamples
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia-ai-blueprints/docsfab
 created: '2026-05-25'
 description: NVIDIA NIM (NVIDIA Inference Microservices) is a catalog of GPU-accelerated, containerized AI inference microservices that package optimized model engines (TensorRT-LLM, vLLM, SGLang, Triton) behind industry-standard OpenAI-compatible REST APIs. NIM covers large language models, embeddings and reranking, vision-language models, speech (Riva), visual generative AI, and biology (BioNeMo) — exposed identically whether consumed from the hosted endpoint at integrate.api.nvidia.com or self-hosted via Docker containers and the Kubernetes-native NIM Operator. NIM ships with NVIDIA AI Enterprise for commercial deployment and is the inference layer underneath NVIDIA AI Blueprints, NeMo Retriever, NeMo Guardrails, and the broader NVIDIA developer stack.
 features:
@@ -663,9 +746,30 @@ json_schemas:
 - name: NVIDIA NIM Chat Completion
   property_count: 0
   slug: nvidia-nim-chat-completion
+- name: CompletionRequest
+  property_count: 13
+  slug: nvidia-nim-completion-request
+- name: CompletionResponse
+  property_count: 6
+  slug: nvidia-nim-completion-response
 - name: NVIDIA NIM Embedding
   property_count: 0
   slug: nvidia-nim-embedding
+- name: HealthStatus
+  property_count: 2
+  slug: nvidia-nim-health-status
+- name: ModelList
+  property_count: 2
+  slug: nvidia-nim-model-list
+- name: Model
+  property_count: 6
+  slug: nvidia-nim-model
+- name: RankingRequest
+  property_count: 4
+  slug: nvidia-nim-ranking-request
+- name: RankingResponse
+  property_count: 1
+  slug: nvidia-nim-ranking-response
 jsonld:
 - class_count: 40
   name: Nvidia Nim Context
@@ -683,17 +787,17 @@ network: true
 overview: 'NVIDIA NIM publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Completions API, Embeddings API, Reranking API, and 7 more. Tagged areas include Artificial Intelligence, Inference, Microservices, LLM, and Foundation Models.
 
 
-  The NVIDIA NIM catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The NVIDIA NIM catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  NVIDIA NIM''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, sandbox, pricing, and 74 more developer resources.'
+  NVIDIA NIM''s developer surface includes support, authentication, developer portal, documentation, getting-started guide, signup flow, sandbox, and 91 more developer resources.'
 plans:
 - name: NVIDIA NIM Plans Pricing
   plan_count: 0
   slug: nvidia-nim-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
-- limit_count: 6
+- limit_count: 0
   name: NVIDIA NIM Rate Limits
   slug: nvidia-nim-rate-limits
 rules:
@@ -708,9 +812,21 @@ rules:
     info: 1
     warn: 5
   slug: nvidia-nim-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: NVIDIA NIM API Rules
+  rule_count: 64
+  severity_counts:
+    error: 61
+    hint: 0
+    info: 1
+    warn: 2
+  slug: nvidia-nim-rules
 score:
   band: strong
-  composite: 61.9
+  composite: 64.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -725,23 +841,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.36
+    base: 63.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.87
+    uncapped: 64.87
   coverage:
-    artifact_dirs: 42
-    catalog_earned: 59.7
+    artifact_dirs: 48
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.4
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.0
   facets:
     access_clarity: 53.2
-    contract_governance: 20.5
-    contract_quality: 72.8
-    developer_ergonomics: 82.6
-    discoverability: 69.6
+    contract_governance: 28.0
+    contract_quality: 75.5
+    developer_ergonomics: 88.8
+    discoverability: 71.4
     operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -764,8 +880,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

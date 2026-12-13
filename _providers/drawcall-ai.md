@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-28'
+  score: 37.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Drawcall API as documented publicly: 3 operations. Contract generated from the documentation by API Evangelist (2026-11-06); not the provider''s own document.'
@@ -127,6 +129,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/drawcall-ai
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/drawcall-ai/game-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/drawcall-ai/claude-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/drawcall-ai/uikitml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/drawcall-ai/rig
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/drawcall-ai/praxis
 coverage:
   checked: '2026-11-06'
   detail: Documentation is publicly available but no machine‑readable OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL spec was found.
@@ -149,12 +171,12 @@ overview: 'Drawcall is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Drawcall catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Drawcall''s developer surface includes CLI, documentation, engineering blog, pricing, and 13 more developer resources.'
+  Drawcall''s developer surface includes CLI, documentation, engineering blog, pricing, and 18 more developer resources.'
 plans:
 - name: Drawcall Plans Pricing
   plan_count: 2
   slug: drawcall-ai-plans-pricing
-random_paper: 23
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 61
@@ -170,7 +192,7 @@ rules:
   slug: drawcall-ai-rules
 score:
   band: thin
-  composite: 26.7
+  composite: 27.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -179,9 +201,9 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 26.32
+    base: 27.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.65
+    uncapped: 27.43
   coverage:
     artifact_dirs: 17
     catalog_earned: 45.8
@@ -189,12 +211,12 @@ score:
     catalog_gap: 69.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
-    access_clarity: 42.6
+    access_clarity: 38.3
     contract_governance: 35.6
     contract_quality: 10.7
-    developer_ergonomics: 19.0
+    developer_ergonomics: 27.2
     discoverability: 64.3
     operational_transparency: 4.8
   previous_composite: 26.7
@@ -212,8 +234,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

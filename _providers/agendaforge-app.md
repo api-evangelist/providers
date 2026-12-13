@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 79.3
-  scored_at: '2026-11-28'
+  score: 74.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -58,21 +60,71 @@ apis:
   baseurl_source: declared
   description: Validate a key and identify the organization it is scoped to.
   name: agendaforge-app Connection API
+  phrasing_intents:
+  - id: getMe
+    intent: Test the API key and get its organization
+    question: How do I check that my AgendaForge API key is valid?
+  phrasing_ops: 1
   slug: agendaforge-app-connection-api
 - baseURL: https://api.agendaforge.app
   baseurl_source: declared
   description: 'Async work: 202 Accepted imports and the pollable job resource.'
   name: agendaforge-app Jobs API
+  phrasing_intents:
+  - id: importContacts
+    intent: Import up to 1,000 contacts
+    question: How do I bulk import contacts from my CRM into AgendaForge?
+  - id: importTickets
+    intent: Import tickets into an event
+    question: How do I sync tickets from my own ticketing system into an event?
+  - id: getJob
+    intent: Check an import job's status
+    question: Has my contact import finished?
+  phrasing_ops: 3
   slug: agendaforge-app-jobs-api
 - baseURL: https://api.agendaforge.app
   baseurl_source: declared
   description: Cursor-paginated lists, create actions, and batch create for contacts, sessions, and sponsors.
   name: agendaforge-app Records API
+  phrasing_intents:
+  - id: listContacts
+    intent: List contacts
+    question: Who are the contacts in my organization?
+  - id: createContact
+    intent: Create a contact
+    question: How do I add a new attendee to my event?
+  - id: createContactsBatch
+    intent: Create up to 100 contacts at once
+    question: Can I add many contacts in one request?
+  - id: listSessions
+    intent: List an event's sessions
+    question: What sessions are on a particular event?
+  - id: createSession
+    intent: Create a session on an event
+    question: How do I add a talk or workshop to an event?
+  - id: listSponsors
+    intent: List an event's sponsors
+    question: Who are the sponsors of a given event?
+  - id: createSponsor
+    intent: Create a sponsor on an event
+    question: How do I add a sponsor to an event?
+  phrasing_ops: 7
   slug: agendaforge-app-records-api
 - baseURL: https://api.agendaforge.app
   baseurl_source: declared
   description: REST Hook subscriptions for trigger events, plus sample records for field mapping.
   name: agendaforge-app Webhooks API
+  phrasing_intents:
+  - id: subscribeHook
+    intent: Subscribe a URL to a trigger event
+    question: How do I get AgendaForge events pushed to my own server?
+  - id: unsubscribeHook
+    intent: Unsubscribe a webhook URL
+    question: How do I stop AgendaForge from sending events to a URL?
+  - id: getTriggerSample
+    intent: Get sample records for a trigger event
+    question: What does a webhook payload look like for a given event?
+  phrasing_ops: 3
   slug: agendaforge-app-webhooks-api
 artifact_total: 24
 asyncapis:
@@ -80,6 +132,11 @@ asyncapis:
   name: Agendaforge App Webhooks
   slug: agendaforge-app-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/agendaforge-app/capabilities/agendaforge-app-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/agendaforge-app-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/agendaforge-app/mcp/agendaforge-app-hosted-mcp.yml
   title: ''
@@ -281,6 +338,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/agendaforge-app-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/agendaforge/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://agendaforge.app/.well-known/agent-skills/index.json
 created: '2026-10-29'
 description: AgendaForge is an AI-native event management platform that enables conferences to run call-for-papers, abstract review, agenda building, speaker and sponsor management, ticketing, door check-in, and event operations in a single workspace. It offers per-event pricing, white-glove onboarding, and integrates with Stripe and USDC for payments.
 finops:
@@ -327,12 +392,12 @@ overview: 'agendaforge-app publishes 1 API contract, indexed on the [APIs.io](ht
   The agendaforge-app catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  agendaforge-app''s developer surface includes authentication, documentation, changelog, API reference, getting-started guide, support, engineering blog, and 36 more developer resources.'
+  agendaforge-app''s developer surface includes authentication, documentation, changelog, API reference, getting-started guide, support, engineering blog, and 39 more developer resources.'
 plans:
 - name: agendaforge-app Plans Pricing
   plan_count: 2
   slug: agendaforge-app-plans-pricing
-random_paper: 23
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: agendaforge-app Rate Limits
@@ -357,7 +422,7 @@ scopes:
   summary_line: 4 scopes
 score:
   band: exemplar
-  composite: 67.5
+  composite: 67.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -372,22 +437,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.41
+    base: 64.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.47
+    uncapped: 67.17
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 46
     catalog_earned: 81.8
     catalog_earned_first_party: 16.0
     catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -0.3
   facets:
     access_clarity: 61.7
     contract_governance: 35.6
     contract_quality: 77.8
-    developer_ergonomics: 63.6
+    developer_ergonomics: 62.1
     discoverability: 85.0
     operational_transparency: 54.8
   needs_work:
@@ -396,7 +461,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 66.2
+  previous_composite: 67.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -413,8 +478,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

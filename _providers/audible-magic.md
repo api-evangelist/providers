@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.7
-  scored_at: '2026-11-28'
+  score: 8.7
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: 'The Audible Magic Content API is a lightweight method to obtain media files from Audible Magic''s Fulfillment services - an HTTP GET (with a cookie) taking a RetailerID, a ComponentID and an AssetType '
@@ -51,7 +53,7 @@ apis:
 - description: The Audible Magic Toolkit is a package of command-line programs (identify, analyze, identifyStream) for Linux, Windows and Mac that fingerprint unknown media files, package the fingerprints into an ID
   name: Audible Magic Identification Toolkit
   slug: identification-toolkit
-artifact_total: 7
+artifact_total: 6
 common:
 - group: operate
   href: https://artifacts.apis.io/audible-magic/rate-limits/audible-magic-rate-limits.yml
@@ -172,30 +174,25 @@ plans:
 - name: Audible Magic Plans Pricing
   plan_count: 0
   slug: audible-magic-plans-pricing
-random_paper: 10
+random_paper: 24
 rate_limits:
 - limit_count: 1
   name: Audible Magic Rate Limits
   slug: audible-magic-rate-limits
-scopes:
-- name: Audible Magic Scopes
-  scope_count: 0
-  slug: audible-magic-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 25.3
+  composite: 23.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.68
+      contribution: -0.79
       facet: regulatory
       mean: 15.1
-      score: 19.6
+      score: 9.8
       weight: 0.15
-    base: 24.6
+    base: 24.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.27
+    uncapped: 23.58
   coverage:
     artifact_dirs: 23
     catalog_earned: 40.0
@@ -203,12 +200,12 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 47.6
+    developer_ergonomics: 46.5
     discoverability: 60.7
     operational_transparency: 33.3
   needs_work:
@@ -226,9 +223,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 9.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

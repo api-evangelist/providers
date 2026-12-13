@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Aaly REST API as documented in the provider's reference.
@@ -52,7 +54,7 @@ apis:
   description: 'Aaly API as documented publicly: 12 operations. Contract generated from the documentation by API Evangelist (2026-10-31); not the provider''s own document.'
   name: Aaly API
   slug: aaly-io-api
-artifact_total: 14
+artifact_total: 13
 common:
 - group: design
   href: https://artifacts.apis.io/aaly-io/rules/aaly-io-rules.yml
@@ -216,7 +218,7 @@ overview: 'Aaly is listed with 2 APIs on the [APIs.io](https://apis.io/) network
 
 
   Aaly''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 17 more developer resources.'
-random_paper: 8
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -230,38 +232,33 @@ rules:
     info: 1
     warn: 1
   slug: aaly-io-rules
-scopes:
-- name: Aaly Scopes
-  scope_count: 0
-  slug: aaly-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 36.7
+  composite: 31.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.14
+      contribution: -0.22
       facet: regulatory
       mean: 15.1
-      score: 22.7
+      score: 13.6
       weight: 0.15
-    base: 35.6
+    base: 31.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.74
+    uncapped: 31.16
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -5.5
   facets:
-    access_clarity: 31.9
+    access_clarity: 21.3
     contract_governance: 22.0
     contract_quality: 28.9
-    developer_ergonomics: 50.0
+    developer_ergonomics: 39.5
     discoverability: 75.0
     operational_transparency: 14.3
   needs_work:
@@ -284,14 +281,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 13.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/aaly-io/aaly-io-2026-12-08T090759.png
 security:
 - kind: authentication
   name: Aaly Authentication

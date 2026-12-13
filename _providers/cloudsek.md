@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,13 +42,10 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.9
-  scored_at: '2026-11-28'
-api_count: 7
+  score: 18.6
+  scored_at: '2026-12-12'
+api_count: 6
 apis:
-- description: CloudSEK API provides endpoints for alerts, incidents, events, and related security data as documented in the API reference.
-  name: CloudSEK API
-  slug: cloudsek-api
 - description: The Bulk API from Cloudsek — 1 operation(s) for bulk.
   name: Cloudsek Bulk API
   slug: cloudsek-bulk-api
@@ -65,7 +64,7 @@ apis:
 - description: The Snapshot API from Cloudsek — 1 operation(s) for snapshot.
   name: Cloudsek Snapshot API
   slug: cloudsek-snapshot-api
-artifact_total: 19
+artifact_total: 18
 common:
 - group: design
   href: https://artifacts.apis.io/cloudsek/rules/cloudsek-rules.yml
@@ -220,14 +219,14 @@ modified: '2026-10-09'
 name: Cloudsek
 nav: Providers
 network: true
-overview: 'Cloudsek is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Bulk API, Comments API, and 5 more. Tagged areas include Security, Threat Intelligence, Attack Path, Predictive Analytics, and Cyber Risk.
+overview: 'Cloudsek is listed with 6 APIs on the [APIs.io](https://apis.io/) network, including Bulk API, Comments API, Events API, and 3 more. Tagged areas include Security, Threat Intelligence, Attack Path, Predictive Analytics, and Cyber Risk.
 
 
   The Cloudsek catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Cloudsek''s developer surface includes CLI, authentication, support, engineering blog, getting-started guide, and 18 more developer resources.'
-random_paper: 0
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -243,7 +242,7 @@ rules:
   slug: cloudsek-rules
 score:
   band: thin
-  composite: 31.2
+  composite: 31.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -258,9 +257,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.36
+    base: 30.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.21
+    uncapped: 31.52
   coverage:
     artifact_dirs: 22
     catalog_earned: 57.8
@@ -268,12 +267,12 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 25.9
-    developer_ergonomics: 38.1
+    contract_quality: 26.0
+    developer_ergonomics: 39.5
     discoverability: 64.3
     operational_transparency: 9.5
   previous_composite: 31.2
@@ -291,8 +290,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

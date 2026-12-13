@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,8 @@ access_model:
   source:
   - plans
   - authentication
+  - scopes
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -19,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.6
-  scored_at: '2026-11-28'
+  score: 53.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -281,7 +285,7 @@ arazzos:
 - description: Confirm the token's identity and scopes, then list the bases it can reach.
   name: Airtable Verify Token Access
   slug: airtable-verify-token-access-workflow
-artifact_total: 162
+artifact_total: 163
 asyncapis:
 - description: The Airtable Webhooks API delivers lightweight change notifications to a subscriber's notification URL whenever data within a base or table changes. Airtable sends a small "ping" via HTTP POST identif
   name: Airtable Webhooks API
@@ -351,6 +355,123 @@ collections:
   name: Airtable Audit Logs Workspaces API
   slug: open-airtable-workspaces-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/airtable/rate-limits/airtable-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/airtable-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/airtable/rules/airtable-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/airtable-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/airtable/rules/airtable-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/airtable-rules.yml
+- group: design
+  href: https://artifacts.apis.io/airtable/rules/airtable-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/airtable-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/airtable/rules/airtable-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/airtable-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/airtable/vocabulary/airtable-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/airtable-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/airtable/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/airtable/asyncapi/airtable-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/airtable-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/airtable/data-model/airtable-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/airtable-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/airtable/cli/airtable-cli.yml
+  title: ''
+  type: CLI
+  url: cli/airtable-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/airtable/changelog/airtable-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/airtable-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/airtable/scopes/airtable-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/airtable-scopes.yml
+- group: design
+  href: https://artifacts.apis.io/airtable/errors/airtable-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/airtable-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/airtable/conformance/airtable-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/airtable-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/airtable/overlays/airtable-bases-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/airtable-bases-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/airtable/llms/airtable-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/airtable-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/airtable/well-known/airtable-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/airtable-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/airtable/hosts/airtable-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/airtable-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/airtable/integrations/airtable-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/airtable-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/airtable/vendors/airtable-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/airtable-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/airtable/packages/airtable-packages.yml
+  title: ''
+  type: Packages
+  url: packages/airtable-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.airtable.com/security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.airtable.com/newsroom
+- group: start
+  title: ''
+  type: Login
+  url: https://airtable.com/login
 - group: commercial
   href: https://artifacts.apis.io/airtable/plans/airtable-plans-pricing.yml
   title: ''
@@ -410,11 +531,6 @@ common:
   type: Arazzo
   url: arazzo/airtable-audit-base-schemas-workflow.yml
 - group: design
-  href: https://artifacts.apis.io/airtable/arazzo/airtable-audit-enterprise-users-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/airtable-audit-enterprise-users-workflow.yml
-- group: design
   href: https://artifacts.apis.io/airtable/arazzo/airtable-bulk-import-records-workflow.yml
   title: ''
   type: Arazzo
@@ -459,16 +575,6 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/airtable-manage-share-links-workflow.yml
-- group: design
-  href: https://artifacts.apis.io/airtable/arazzo/airtable-offboard-enterprise-user-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/airtable-offboard-enterprise-user-workflow.yml
-- group: design
-  href: https://artifacts.apis.io/airtable/arazzo/airtable-onboard-enterprise-user-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/airtable-onboard-enterprise-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/airtable/arazzo/airtable-paginate-all-records-workflow.yml
   title: ''
@@ -720,8 +826,16 @@ common:
   title: ''
   type: DataLicense
   url: data-license/airtable-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/airtable/gemini-airtable-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/airtable/airtable-mcp-cli
 created: '2023-11-21T00:00:00.000Z'
-description: Airtable is a cloud-based collaboration service that combines the simplicity of a spreadsheet with the complexity of a database. It provides APIs for managing bases, tables, records, and more.
+description: Airtable provides a no‑code app‑building platform that enables teams to create AI‑powered workflows, automations, and agents using their data. The service includes databases, interfaces, reporting, and governance tools for enterprises and other organizations seeking to integrate data, tools, and AI without programming.
 examples:
 - key_count: 9
   name: Airtable Audit Log Event Example
@@ -987,10 +1101,10 @@ network: true
 overview: 'Airtable publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Bases API, Comments API, Fields API, and 5 more. Tagged areas include Application, Collaboration, Data, Database, and Low-Code.
 
 
-  The Airtable catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Airtable catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  Airtable''s developer surface includes authentication, developer portal, documentation, getting-started guide, changelog, engineering blog, support, and 76 more developer resources.'
+  Airtable''s developer surface includes CLI, changelog, authentication, developer portal, documentation, getting-started guide, engineering blog, and 99 more developer resources.'
 plans:
 - name: Airtable Plans Pricing
   plan_count: 4
@@ -998,9 +1112,9 @@ plans:
 - name: Airtable Price Estimates
   plan_count: 0
   slug: airtable-price-estimates
-random_paper: 4
+random_paper: 24
 rate_limits:
-- limit_count: 3
+- limit_count: 2
   name: Airtable Rate Limits
   slug: airtable-rate-limits
 rules:
@@ -1028,6 +1142,18 @@ rules:
     warn: 3
   slug: airtable-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 118
+  extends:
+  - spectral:oas
+  name: Airtable API Rules
+  rule_count: 77
+  severity_counts:
+    error: 69
+    hint: 0
+    info: 1
+    warn: 7
+  slug: airtable-rules
+- authorship: generated
   effective_rule_count: 79
   extends:
   - spectral:oas
@@ -1041,14 +1167,14 @@ rules:
   slug: airtable-spectral-rules
 score:
   band: exemplar
-  composite: 68.9
+  composite: 75.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 3.77
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 40.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1056,24 +1182,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 67.31
+    base: 72.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.9
+    uncapped: 75.66
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 79.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 36.0
+    artifact_dirs: 51
+    catalog_earned: 89.0
+    catalog_earned_first_party: 20.0
+    catalog_gap: 26.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.8
   facets:
     access_clarity: 83.0
-    contract_governance: 27.3
+    contract_governance: 31.8
     contract_quality: 80.2
-    developer_ergonomics: 71.9
-    discoverability: 65.0
-    operational_transparency: 50.0
+    developer_ergonomics: 75.0
+    discoverability: 81.7
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1082,21 +1208,23 @@ score:
   previous_composite: 68.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 12
+      total: 8
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 40.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 35.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API for Kijito memory service
@@ -56,6 +58,11 @@ apis:
   slug: kijito-ai-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/kijito-ai/capabilities/kijito-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/kijito-ai-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/kijito-ai/plans/kijito-ai-plans-pricing.yml
   title: ''
@@ -230,12 +237,12 @@ overview: 'Kijito is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Kijito catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Kijito''s developer surface includes changelog, authentication, pricing, documentation, engineering blog, getting-started guide, and 22 more developer resources.'
+  Kijito''s developer surface includes changelog, authentication, pricing, documentation, engineering blog, getting-started guide, and 23 more developer resources.'
 plans:
 - name: Kijito Plans Pricing
   plan_count: 2
   slug: kijito-ai-plans-pricing
-random_paper: 13
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -251,7 +258,7 @@ rules:
   slug: kijito-ai-rules
 score:
   band: developing
-  composite: 41.9
+  composite: 41.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -260,22 +267,22 @@ score:
       mean: 15.1
       score: 28.2
       weight: 0.15
-    base: 39.9
+    base: 39.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.87
+    uncapped: 41.71
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
     contract_quality: 27.4
-    developer_ergonomics: 35.7
+    developer_ergonomics: 34.9
     discoverability: 76.8
     operational_transparency: 38.1
   needs_work:
@@ -299,13 +306,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/kijito-ai/kijito-ai-2026-12-08T222747.png
 security:
 - kind: authentication
   name: Kijito Authentication

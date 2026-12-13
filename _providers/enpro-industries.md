@@ -14,10 +14,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-28'
+  score: 1.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The EnPro Industries API provides access to platform services and data for enterprise integration and automation.
@@ -49,6 +51,21 @@ apis:
   slug: enpro-industries-api
 artifact_total: 5
 common:
+- group: agent
+  href: https://artifacts.apis.io/enpro-industries/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/enpro-industries/hosts/enpro-industries-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/enpro-industries-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/enpro-industries/vendors/enpro-industries-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/enpro-industries-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/enpro-industries/plans/enpro-industries-plans-pricing.yml
   title: ''
@@ -77,6 +94,14 @@ common:
   title: ''
   type: Website
   url: https://www.enproindustries.com
+coverage:
+  checked: '2026-12-06'
+  detail: The provider’s documentation site does not expose any machine‑readable OpenAPI, AsyncAPI, GraphQL or other contract files.
+  evidence:
+  - status: null
+    url: https://developer.enproindustries.com/docs
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-04-19'
 description: EnPro Industries is a major US corporation and Fortune 1000 company. The EnPro Industries API provides programmatic access to its platform services, data, and integrations for enterprise customers and partners.
 finops:
@@ -93,19 +118,19 @@ modified: '2026-04-19'
 name: EnPro Industries
 nav: Providers
 network: true
-overview: EnPro Industries is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Industrial, Sealing, and Manufacturing.
+overview: EnPro Industries is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Industrial, Sealing, Manufacturing, Engineering, and Materials.
 plans:
 - name: EnPro Industries Plans Pricing
   plan_count: 1
   slug: enpro-industries-plans-pricing
-random_paper: 1
+random_paper: 11
 rate_limits:
 - limit_count: 1
   name: EnPro Industries Rate Limits
   slug: enpro-industries-rate-limits
 score:
   band: minimal
-  composite: 6.8
+  composite: 8.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -114,34 +139,36 @@ score:
       mean: 15.1
       score: 0.0
       weight: 0.15
-    base: 9.09
+    base: 11.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 6.83
+    uncapped: 8.95
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 36.0
+    artifact_dirs: 18
+    catalog_earned: 41.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 79.0
+    catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.1
   facets:
     access_clarity: 4.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
-    discoverability: 57.1
+    developer_ergonomics: 15.6
+    discoverability: 66.1
     operational_transparency: 4.8
   previous_composite: 6.8
-  provenance: null
+  provenance:
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -158,5 +185,7 @@ tags:
 - Industrial
 - Sealing
 - Manufacturing
+- Engineering
+- Materials
 website: https://www.enproindustries.com
 ---

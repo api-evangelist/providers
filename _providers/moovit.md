@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,16 +34,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 39.3
-  scored_at: '2026-11-28'
+  score: 42.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -87,12 +89,12 @@ apis:
   description: Stop metadata, lines served, reviews, and photos.
   name: Moovit Stops API
   slug: moovit-stops-api
-- baseURL: https://app5.moovitapp.com/services-app/services/
+- baseURL: https://app5.moovitapp.com/services-app/services
   baseurl_source: declared
   description: Metro service alerts and details.
   name: Moovit Service Alerts API
   slug: moovit-service-alerts-api
-- baseURL: https://app5.moovitapp.com/services-app/services/
+- baseURL: https://app5.moovitapp.com/services-app/services
   baseurl_source: declared
   description: Multimodal trip planning and itinerary details.
   name: Moovit Trip Plan API
@@ -130,6 +132,58 @@ collections:
   name: Moovit Public Transit APIs General TripPlan API
   slug: open-moovit-tripplan-api
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://moovit.com/legal/terms/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://moovit.com/pt/legal/privacy/
+- group: design
+  href: https://artifacts.apis.io/moovit/rules/moovit-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/moovit-rules.yml
+- group: design
+  href: https://artifacts.apis.io/moovit/vocabulary/moovit-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/moovit-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/moovit/conformance/moovit-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/moovit-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/moovit/llms/moovit-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/moovit-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/moovit/well-known/moovit-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/moovit-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/moovit/hosts/moovit-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/moovit-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/moovit/integrations/moovit-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/moovit-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/moovit/vendors/moovit-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/moovit-vendors.yml
+- group: other
+  title: ''
+  type: Leadership
+  url: https://moovit.com/team/
 - group: other
   href: https://artifacts.apis.io/moovit/capabilities/moovit-capability-edges.yml
   title: ''
@@ -222,22 +276,6 @@ common:
   title: ''
   type: ContactSupport
   url: mailto:helpdesk@moovit.com
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://moovit.com/privacy-policy/
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://moovit.com/legal/terms-and-conditions/
-- group: other
-  title: ''
-  type: CookiePolicy
-  url: https://moovit.com/cookies-policy/
-- group: other
-  title: ''
-  type: Accessibility
-  url: https://moovit.com/accessibility-statement/
 - group: other
   title: ''
   type: ParentCompany
@@ -270,10 +308,6 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/moovit/
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/user/MoovitApp
 - group: other
   title: ''
   type: AppStore
@@ -317,8 +351,8 @@ overview: 'Moovit publishes 1 API contract, indexed on the [APIs.io](https://api
   The Moovit catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Moovit''s developer surface includes authentication, developer portal, documentation, engineering blog, support, YouTube channel, and 32 more developer resources.'
-random_paper: 20
+  Moovit''s developer surface includes authentication, developer portal, documentation, engineering blog, support, and 39 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -334,49 +368,51 @@ rules:
   slug: moovit-rules
 score:
   band: thin
-  composite: 28.3
+  composite: 30.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: -0.64
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 10.8
       weight: 0.15
-    base: 29.67
+    base: 30.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.29
+    uncapped: 30.02
   coverage:
-    artifact_dirs: 14
-    catalog_earned: 41.5
+    artifact_dirs: 22
+    catalog_earned: 42.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.7
   facets:
     access_clarity: 0.0
-    contract_governance: 13.6
+    contract_governance: 22.0
     contract_quality: 52.0
-    developer_ergonomics: 38.1
-    discoverability: 67.9
+    developer_ergonomics: 37.2
+    discoverability: 69.6
     operational_transparency: 4.8
   previous_composite: 28.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 9
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 10.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.1
-  scored_at: '2026-11-28'
+  score: 39.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -59,66 +61,182 @@ apis:
   baseurl_source: declared
   description: The Dedalus API API from Dedalus Labs — 1 operation(s) for dedalus api.
   name: Dedalus Labs Dedalus API
+  phrasing_intents:
+  - id: root__get
+    intent: Get the API root
+    question: What is the root of the Dedalus API?
+  phrasing_ops: 1
   slug: dedaluslabs-dedalus-api-api
 - baseURL: https://api.dedaluslabs.ai
   baseurl_source: declared
   description: The Health API from Dedalus Labs — 1 operation(s) for health.
   name: Dedalus Labs Health API
+  phrasing_intents:
+  - id: health_check_health_get
+    intent: Check service health
+    question: Is the Dedalus service up right now?
+  phrasing_ops: 1
   slug: dedaluslabs-health-api
 - baseURL: https://dcs.dedaluslabs.ai
   baseurl_source: contract
   description: The Machine Lifecycle API from Dedalus Labs — 18 operation(s) for machine lifecycle.
   name: Dedalus Labs Machine Lifecycle API
+  phrasing_intents:
+  - id: listMachines
+    intent: List machines in an organization
+    question: Which machines exist in my organization?
+  - id: createMachine
+    intent: Create a machine
+    question: How do I spin up a new machine with a given memory, storage and vCPU count?
+  - id: deleteMachine
+    intent: Destroy a machine
+    question: How do I permanently destroy a machine?
+  - id: getMachine
+    intent: Get a machine
+    question: What are the current settings of a specific machine?
+  - id: patchMachine
+    intent: Update a machine's resources
+    question: Can I resize an existing machine's memory or storage?
+  - id: listMachineArtifacts
+    intent: List a machine's artifacts
+    question: What artifacts are attached to a machine?
+  - id: deleteMachineArtifact
+    intent: Delete a machine artifact
+    question: How do I remove an artifact from a machine?
+  - id: getMachineArtifact
+    intent: Get a machine artifact
+    question: Can I fetch one artifact from a machine?
+  phrasing_ops: 30
   slug: dedaluslabs-machine-lifecycle-api
 - baseURL: https://api.dedaluslabs.ai
   baseurl_source: declared
   description: The Marketplace API from Dedalus Labs — 6 operation(s) for marketplace.
   name: Dedalus Labs Marketplace API
+  phrasing_intents:
+  - id: start_onboarding_marketplace_connect_onboard_post
+    intent: Start Stripe Express onboarding
+    question: How do I create a Stripe Express account for my marketplace seller?
+  - id: get_status_marketplace_connect_status_get
+    intent: Check Stripe Connect onboarding status
+    question: Is my Stripe Connect account ready?
+  - id: get_dashboard_marketplace_connect_dashboard_post
+    intent: Get the Stripe Express dashboard link
+    question: Where do I log in to my Stripe Express account?
+  - id: get_payout_balance_marketplace_payouts_balance_get
+    intent: Check my payout balance and eligibility
+    question: How much can I payout right now?
+  - id: request_payout_marketplace_payouts_request_post
+    intent: Request an on-demand payout
+    question: Can I payout my matured earnings immediately?
+  - id: get_stripe_balance_marketplace_stripe_balance_get
+    intent: Get the real-time Stripe balance
+    question: What does Stripe actually hold in my connected account?
+  phrasing_ops: 6
   slug: dedaluslabs-marketplace-api
 - baseURL: https://api.dedaluslabs.ai
   baseurl_source: declared
   description: The private API from Dedalus Labs — 1 operation(s) for private.
   name: Dedalus Labs Private API
+  phrasing_intents:
+  - id: favicon_favicon_ico_get
+    intent: Get the browser favicon
+    question: Where is the browser favicon served from?
+  phrasing_ops: 1
   slug: dedaluslabs-private-api
 - baseURL: https://api.dedaluslabs.ai
   baseurl_source: declared
   description: The Webhooks API from Dedalus Labs — 1 operation(s) for webhooks.
   name: Dedalus Labs Webhooks API
+  phrasing_intents:
+  - id: handle_stripe_connect_webhook_v1_webhooks_stripe_connect_post
+    intent: Handle Stripe Connect webhooks
+    question: How do I verify and process Stripe Connect webhook events?
+  phrasing_ops: 1
   slug: dedaluslabs-webhooks-api
 - baseURL: https://api.dedaluslabs.ai
   baseurl_source: declared
   description: The Audio API from Dedalus Labs — 3 operation(s) for audio.
   name: Dedalus Labs Audio API
+  phrasing_intents:
+  - id: create_speech_v1_audio_speech_post
+    intent: Generate speech from text
+    question: How do I turn text into spoken audio?
+  - id: create_transcription_v1_audio_transcriptions_post
+    intent: Transcribe audio to text
+    question: How do I turn an audio recording into text?
+  - id: create_translation_v1_audio_translations_post
+    intent: Translate audio into English
+    question: How do I translate a non-English audio recording into English text?
+  phrasing_ops: 3
   slug: dedaluslabs-audio-api
 - baseURL: https://api.dedaluslabs.ai
   baseurl_source: declared
   description: The Embeddings API from Dedalus Labs — 1 operation(s) for embeddings.
   name: Dedalus Labs Embeddings API
+  phrasing_intents:
+  - id: create_embeddings_v1_embeddings_post
+    intent: Create text embeddings
+    question: How do I turn a sentence into vector embeddings?
+  phrasing_ops: 1
   slug: dedaluslabs-embeddings-api
 - baseURL: https://api.dedaluslabs.ai
   baseurl_source: declared
   description: The Images API from Dedalus Labs — 3 operation(s) for images.
   name: Dedalus Labs Images API
+  phrasing_intents:
+  - id: create_image_v1_images_generations_post
+    intent: Generate images from text prompts
+    question: How do I generate an image from a text prompt?
+  - id: edit_image_v1_images_edits_post
+    intent: Edit an image with inpainting
+    question: How do I change part of an image with a prompt?
+  - id: create_variation_v1_images_variations_post
+    intent: Create variations of an image
+    question: How do I generate new versions of an existing image?
+  phrasing_ops: 3
   slug: dedaluslabs-images-api
 - baseURL: https://api.dedaluslabs.ai
   baseurl_source: declared
   description: The Models API from Dedalus Labs — 2 operation(s) for models.
   name: Dedalus Labs Models API
+  phrasing_intents:
+  - id: list_models_v1_models_get
+    intent: List available models
+    question: Which models from OpenAI, Anthropic, Google and Mistral can my organization use?
+  - id: retrieve_model_v1_models__model_id__get
+    intent: Get a model's details
+    question: What capabilities does a specific model have?
+  phrasing_ops: 2
   slug: dedaluslabs-models-api
 - baseURL: https://api.dedaluslabs.ai
   baseurl_source: declared
   description: The OCR API from Dedalus Labs — 1 operation(s) for ocr.
   name: Dedalus Labs OCR API
+  phrasing_intents:
+  - id: process_ocr_v1_ocr_post
+    intent: Extract text from a PDF or image
+    question: How do I turn a scanned PDF into searchable text?
+  phrasing_ops: 1
   slug: dedaluslabs-ocr-api
 - baseURL: https://api.dedaluslabs.ai
   baseurl_source: declared
   description: The Responses API from Dedalus Labs — 1 operation(s) for responses.
   name: Dedalus Labs Responses API
+  phrasing_intents:
+  - id: create_response_v1_responses_post
+    intent: Create a chat response with MCP tools
+    question: How do I send a chat message to a model that can use MCP tools?
+  phrasing_ops: 1
   slug: dedaluslabs-responses-api
 - baseURL: https://api.dedaluslabs.ai
   baseurl_source: declared
   description: The Chat Completions API from Dedalus Labs — 1 operation(s) for chat completions.
   name: Dedalus Labs Chat Completions API
+  phrasing_intents:
+  - id: create_chat_completion_v1_chat_completions_post
+    intent: Send a chat completion request with tools
+    question: How do I send a chat message to an agent and get it to call a tool?
+  phrasing_ops: 1
   slug: dedaluslabs-chat-completions-api
 arazzos:
 - description: Provision a persistent Linux VM, execute a command, read the output, then sleep it to pause billing.
@@ -411,7 +529,7 @@ plans:
 - name: Dedalus Labs Price Estimates
   plan_count: 0
   slug: dedaluslabs-price-estimates
-random_paper: 12
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -427,7 +545,7 @@ rules:
   slug: dedaluslabs-rules
 score:
   band: strong
-  composite: 62.5
+  composite: 63.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -442,22 +560,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.24
+    base: 61.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.5
+    uncapped: 63.1
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
     access_clarity: 75.5
     contract_governance: 18.2
     contract_quality: 58.3
-    developer_ergonomics: 70.8
+    developer_ergonomics: 73.8
     discoverability: 71.7
     operational_transparency: 61.9
   needs_work:
@@ -483,8 +601,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.0
-  scored_at: '2026-11-28'
+  score: 23.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -72,6 +74,11 @@ apis:
   slug: soundiq-io-storefront-api
 artifact_total: 8
 common:
+- group: other
+  href: https://artifacts.apis.io/soundiq-io/capabilities/soundiq-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/soundiq-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/soundiq-io/agentic-access/soundiq-io-agentic-access.yml
   title: ''
@@ -156,8 +163,8 @@ overview: 'Blue Cap Technologies publishes 1 API contract, indexed on the [APIs.
   The Blue Cap Technologies catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Blue Cap Technologies'' developer surface includes documentation, getting-started guide, and 13 more developer resources.'
-random_paper: 18
+  Blue Cap Technologies'' developer surface includes documentation, getting-started guide, and 14 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 69
@@ -173,7 +180,7 @@ rules:
   slug: soundiq-io-rules
 score:
   band: thin
-  composite: 26.6
+  composite: 26.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -188,21 +195,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 27.78
+    base: 27.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.58
+    uncapped: 26.48
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.1
   facets:
     access_clarity: 17.0
     contract_governance: 18.2
     contract_quality: 44.5
-    developer_ergonomics: 23.2
+    developer_ergonomics: 22.7
     discoverability: 64.3
     operational_transparency: 0.0
   needs_work:
@@ -211,6 +219,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 26.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -227,8 +236,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

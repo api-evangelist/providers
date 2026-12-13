@@ -129,7 +129,7 @@ overview: 'Fire Alarm Servicing Cost publishes 1 API contract indexed on the [AP
 
 
   Fire Alarm Servicing Cost''s developer surface includes documentation and 19 more developer resources.'
-random_paper: 22
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 89

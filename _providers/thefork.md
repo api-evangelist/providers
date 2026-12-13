@@ -15,17 +15,18 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: documented
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-28'
+  score: 35.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 1
@@ -50,7 +52,7 @@ agentic_access:
   operation_count: 29
   slug: thefork-agentic-access
   summary_line: 29 operations · 14 acting · 1 human-in-the-loop
-api_count: 7
+api_count: 8
 apis:
 - baseURL: https://api.thefork.io
   baseurl_source: declared
@@ -102,7 +104,21 @@ apis:
   description: The Review flow API from TheFork — 3 operation(s) for review flow.
   name: TheFork Review flow API
   slug: thefork-review-flow-api
-artifact_total: 71
+- baseURL: https://api.thefork.io/manager
+  baseurl_source: declared
+  description: The -1 API from TheFork, for -1.
+  name: TheFork 1 API
+  slug: thefork-1-api
+- baseURL: https://api.thefork.io/manager
+  baseurl_source: declared
+  description: The Authentication API from TheFork, for authentication.
+  name: TheFork Authentication API
+  slug: thefork-authentication-api
+artifact_total: 76
+asyncapis:
+- description: ''
+  name: Thefork Webhooks
+  slug: thefork-webhooks
 collections:
 - collection_type: postman
   name: TheFork B2B Customers API
@@ -132,6 +148,71 @@ collections:
   name: TheFork B2B Customers Reservations API
   slug: open-thefork-reservations-api
 common:
+- group: design
+  href: https://artifacts.apis.io/thefork/rules/thefork-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/thefork-rules.yml
+- group: design
+  href: https://artifacts.apis.io/thefork/rules/thefork-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/thefork-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/thefork/json-ld/thefork-pos-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/thefork-pos-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/thefork/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/thefork/asyncapi/thefork-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/thefork-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/thefork/data-model/thefork-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/thefork-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/thefork/lifecycle/thefork-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/thefork-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/thefork/lifecycle/thefork-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/thefork-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/thefork/errors/thefork-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/thefork-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/thefork/conformance/thefork-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/thefork-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/thefork/overlays/thefork-data-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/thefork-data-api-certification-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/thefork/hosts/thefork-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/thefork-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/thefork/vendors/thefork-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/thefork-vendors.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -151,11 +232,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/thefork-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/thefork/scopes/thefork-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/thefork-scopes.yml
 - group: company
   title: ''
   type: Website
@@ -364,18 +440,18 @@ modified: '2026-06-03'
 name: TheFork
 nav: Providers
 network: true
-overview: 'TheFork publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Customers API, Orders API, Reservations API, and 7 more. Tagged areas include Restaurant, Reservations, Booking, Dining, and Point-of-Sale.
+overview: 'TheFork publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Customers API, Orders API, Reservations API, and 9 more. Tagged areas include Restaurant, Reservations, Booking, Dining, and Point-of-Sale.
 
 
-  The TheFork catalog on APIs.io includes 3 JSON-LD contexts and 2 Spectral governance rulesets.
+  The TheFork catalog on APIs.io includes 1 event-driven AsyncAPI specification, 3 JSON-LD contexts, and 2 Spectral governance rulesets.
 
 
-  TheFork''s developer surface includes authentication, documentation, developer portal, getting-started guide, signup flow, engineering blog, API reference, and 17 more developer resources.'
+  TheFork''s developer surface includes authentication, documentation, developer portal, getting-started guide, signup flow, engineering blog, API reference, and 29 more developer resources.'
 plans:
 - name: TheFork Plans Pricing
   plan_count: 1
   slug: thefork-plans-pricing
-random_paper: 1
+random_paper: 27
 rate_limits:
 - limit_count: 2
   name: TheFork Rate Limits
@@ -410,7 +486,7 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 41.1
+  composite: 44.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -420,49 +496,52 @@ score:
       score: 24.5
       weight: 0.15
     - against: peer mean
-      contribution: -0.71
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 0.0
+      score: 22.2
       weight: 0.1
-    base: 40.43
+    base: 41.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.13
+    uncapped: 43.99
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 43
     catalog_earned: 71.8
     catalog_earned_first_party: 0.0
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.9
   facets:
     access_clarity: 34.0
-    contract_governance: 23.5
-    contract_quality: 43.1
-    developer_ergonomics: 53.6
+    contract_governance: 28.0
+    contract_quality: 39.4
+    developer_ergonomics: 54.1
     discoverability: 71.4
-    operational_transparency: 16.7
+    operational_transparency: 23.8
   previous_composite: 41.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 7
-      marker_coverage: 70.0
-      total: 10
+      marker_coverage: 58.3
+      total: 12
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
-    score: 0.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/thefork/thefork-2026-06-20T195245.png
 security:
 - kind: authentication
@@ -473,6 +552,12 @@ security:
   name: TheFork Domain Security
   slug: thefork-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: thefork-booking-flow-create-reservation
+  slug: thefork-booking-flow-create-reservation
+- name: thefork-reservation-flow
+  slug: thefork-reservation-flow
 slug: thefork
 solutions:
 - description: B2B API for restaurants and groups to manage bookings and guests.

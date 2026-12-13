@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 64.4
-  scored_at: '2026-11-28'
+  score: 63.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -253,7 +255,7 @@ plans:
 - name: TempGuru Plans Pricing
   plan_count: 5
   slug: tempguru-co-plans-pricing
-random_paper: 0
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -269,7 +271,7 @@ rules:
   slug: tempguru-co-rules
 score:
   band: developing
-  composite: 45.6
+  composite: 43.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -284,25 +286,32 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 44.03
+    base: 42.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.62
+    uncapped: 43.66
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 17.5
+  delta: -1.9
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 69.1
-    developer_ergonomics: 20.8
+    developer_ergonomics: 11.0
     discoverability: 85.0
     operational_transparency: 9.5
-  previous_composite: 28.1
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - canada
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - north-america
+  previous_composite: 45.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -319,9 +328,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: rising
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

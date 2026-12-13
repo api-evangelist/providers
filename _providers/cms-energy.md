@@ -21,10 +21,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-28'
+  score: 33.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 1
@@ -65,41 +67,114 @@ apis:
   baseurl_source: declared
   description: The Authorizations API from CMS Energy — 2 operation(s) for authorizations.
   name: CMS Energy Authorizations API
+  phrasing_intents:
+  - id: listAuthorizations
+    intent: List data authorizations
+    question: Which customers have authorized third-party access to their energy data?
+  - id: getAuthorization
+    intent: Get one data authorization
+    question: What does a single customer authorization contain?
+  - id: deleteAuthorization
+    intent: Revoke a data authorization
+    question: How do I revoke a customer's authorization to share their energy data?
+  phrasing_ops: 3
   slug: cms-energy-authorizations-api
 - baseURL: https://utilityapi.com/api/v2
   baseurl_source: declared
   description: The Bills API from CMS Energy — 1 operation(s) for bills.
   name: CMS Energy Bills API
+  phrasing_intents:
+  - id: listBills
+    intent: List a customer's bills
+    question: What bills have been issued for my meters?
+  phrasing_ops: 1
   slug: cms-energy-bills-api
 - baseURL: https://utilityapi.com/DataCustodian/espi/1_1/resource
   baseurl_source: declared
   description: The GreenButton API from CMS Energy — 1 operation(s) for greenbutton.
   name: CMS Energy GreenButton API
+  phrasing_intents:
+  - id: getEspiBatch
+    intent: Get Green Button usage data as a batch
+    question: How do I download a Green Button batch of usage data for a meter?
+  phrasing_ops: 1
   slug: cms-energy-greenbutton-api
 - baseURL: https://utilityapi.com/api/v2
   baseurl_source: declared
   description: The Intervals API from CMS Energy — 1 operation(s) for intervals.
   name: CMS Energy Intervals API
+  phrasing_intents:
+  - id: listIntervals
+    intent: List interval usage data
+    question: How do I get my interval usage data for a meter?
+  phrasing_ops: 1
   slug: cms-energy-intervals-api
 - baseURL: https://utilityapi.com/api/v2
   baseurl_source: declared
   description: The Meters API from CMS Energy — 2 operation(s) for meters.
   name: CMS Energy Meters API
+  phrasing_intents:
+  - id: listMeters
+    intent: List meters
+    question: Which meters does a customer have?
+  - id: getMeter
+    intent: Get a meter
+    question: What is the reading and status of one meter?
+  phrasing_ops: 2
   slug: cms-energy-meters-api
 - baseURL: https://www.consumersenergy.com/arcgispublic/rest
   baseurl_source: declared
   description: Consumers Energy publishes its outage map data as an anonymous Esri ArcGIS Server 11.5 REST Services Directory on its own domain — no key, no account, no registration. CEOutageMap carries seven layers
   name: Consumers Energy Outage Map ArcGIS REST API
+  phrasing_intents:
+  - id: describeOutageMapService
+    intent: Describe the outage map service
+    question: What layers does the Consumers Energy outage map service expose?
+  - id: describeOutageMapLayer
+    intent: Describe an outage map layer
+    question: What does a specific outage map layer show, like the percentage of customers affected?
+  - id: queryOutageMapLayer
+    intent: Query the outage map layer
+    question: How many customers are affected by an outage in a given area?
+  phrasing_ops: 3
   slug: cms-energy-outage-map-api
 - baseURL: https://www.consumersenergy.com/arcgispublic/rest
   baseurl_source: contract
   description: Service discovery — folders, services and server version information.
   name: CMS Energy Catalog API
+  phrasing_intents:
+  - id: getServerInfo
+    intent: Get ArcGIS Server information
+    question: What version is the ArcGIS Server running?
+  - id: listServices
+    intent: List published services and folders
+    question: Which services and folders are published anonymously on the public map server?
+  - id: listFolderServices
+    intent: List services in a folder
+    question: What services are in a particular folder of the public map server?
+  phrasing_ops: 3
   slug: cms-energy-catalog-api
 - baseURL: https://www.consumersenergy.com/arcgispublic/rest
   baseurl_source: contract
   description: County- and city-level outage rollups published as map and feature layers.
   name: CMS Energy Service Dashboard API
+  phrasing_intents:
+  - id: describeServiceDashboardMapService
+    intent: Describe the ServiceDashboard map service
+    question: What capabilities does the ServiceDashboard map service expose?
+  - id: describeServiceDashboardLayer
+    intent: Describe one ServiceDashboard layer
+    question: What fields does a specific ServiceDashboard layer expose?
+  - id: queryServiceDashboardLayer
+    intent: Query a ServiceDashboard layer
+    question: How many customers are out in each county right now?
+  - id: describeServiceDashboardFeatureService
+    intent: Describe the ServiceDashboard feature service
+    question: What editing capabilities does the ServiceDashboard feature service advertise?
+  - id: queryServiceDashboardFeatureLayer
+    intent: Query a ServiceDashboard feature layer
+    question: Can I query the ServiceDashboard feature layer for city outages?
+  phrasing_ops: 5
   slug: cms-energy-service-dashboard-api
 artifact_total: 29
 asyncapis:
@@ -367,7 +442,7 @@ press:
 - date: ''
   title: CMS Energy Exceeds Earnings Guidance in 2025, Raises ...
   url: https://www.prnewswire.com/news-releases/cms-energy-exceeds-earnings-guidance-in-2025-raises-2026-adjusted-eps-guidance-302679615.html
-random_paper: 4
+random_paper: 10
 rate_limits:
 - limit_count: 4
   name: CMS Energy Rate Limits
@@ -392,7 +467,7 @@ scopes:
   summary_line: 10 scopes
 score:
   band: strong
-  composite: 57.4
+  composite: 57.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -401,9 +476,9 @@ score:
       mean: 13.2
       score: 54.1
       weight: 0.15
-    base: 51.31
+    base: 51.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.44
+    uncapped: 57.18
   coverage:
     artifact_dirs: 38
     catalog_earned: 61.5
@@ -411,12 +486,12 @@ score:
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 64.9
     contract_governance: 13.6
     contract_quality: 42.6
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 83.9
     operational_transparency: 45.2
   jurisdiction:
@@ -447,8 +522,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 54.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

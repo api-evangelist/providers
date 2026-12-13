@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.3
-  scored_at: '2026-11-28'
+  score: 16.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -71,7 +73,7 @@ apis:
   description: The Word API from Apache POI — 2 operation(s) for word.
   name: Apache POI Word API
   slug: apache-poi-word-api
-artifact_total: 80
+artifact_total: 82
 collections:
 - collection_type: open
   name: Apache POI Conversion API
@@ -86,6 +88,114 @@ collections:
   name: Apache POI Conversion Word API
   slug: open-apache-poi-word-api
 common:
+- group: other
+  href: https://artifacts.apis.io/apache-poi/overlays/apache-poi-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/apache-poi-api-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/apache-poi/well-known/apache-poi-apache-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/apache-poi-apache-security.txt
+- group: design
+  href: https://artifacts.apis.io/apache-poi/rules/apache-poi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apache-poi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apache-poi/rules/apache-poi-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apache-poi-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apache-poi/rules/apache-poi-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apache-poi-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apache-poi/vocabulary/apache-poi-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/apache-poi-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/apache-poi/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/apache-poi/data-model/apache-poi-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/apache-poi-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/apache-poi/conformance/apache-poi-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/apache-poi-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/apache-poi/llms/apache-poi-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/apache-poi-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/apache-poi/well-known/apache-poi-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/apache-poi-security.txt
+- group: agent
+  href: https://artifacts.apis.io/apache-poi/well-known/apache-poi-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/apache-poi-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/apache-poi/hosts/apache-poi-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/apache-poi-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/apache-poi/vendors/apache-poi-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/apache-poi-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/apache-poi/packages/apache-poi-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/apache-poi-packages.yml
+- group: build
+  href: https://artifacts.apis.io/apache-poi/packages/apache-poi-packages.yml
+  title: ''
+  type: Packages
+  url: packages/apache-poi-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.apache.org/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.apache.org/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://privacy.apache.org/policies/privacy-policy-public.html
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://apache.org/press/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://apache.org/foundation/leadership
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://projects.apache.org/releases
+- group: company
+  title: ''
+  type: Blog
+  url: https://security.apache.org/blog
 - group: commercial
   href: https://artifacts.apis.io/apache-poi/plans/apache-poi-plans-pricing.yml
   title: ''
@@ -143,6 +253,14 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/apache-poi-context.jsonld
+coverage:
+  checked: '2026-12-06'
+  detail: Documentation site provides HTML only, no machine-readable API contract.
+  evidence:
+  - status: 200
+    url: https://poi.apache.org
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-03-16'
 description: Apache POI is a Java API for manipulating various file formats based upon the Office Open XML standards (OOXML) and Microsoft's OLE2 Compound Document format (OLE2). It supports reading and writing Excel, Word, PowerPoint, Visio, and Outlook files.
 examples:
@@ -338,15 +456,15 @@ network: true
 overview: 'Apache POI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Conversion API, Excel API, PowerPoint API, and 1 more. Tagged areas include Document Processing, Excel, Java, Microsoft Office, and PowerPoint.
 
 
-  The Apache POI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Apache POI catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Apache POI''s developer surface includes documentation and 11 more developer resources.'
+  Apache POI''s developer surface includes changelog, engineering blog, documentation, and 32 more developer resources.'
 plans:
 - name: Apache POI Plans Pricing
   plan_count: 3
   slug: apache-poi-plans-pricing
-random_paper: 21
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: Apache POI Rate Limits
@@ -364,6 +482,18 @@ rules:
     warn: 3
   slug: apache-poi-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 98
+  extends:
+  - spectral:oas
+  name: Apache POI API Rules
+  rule_count: 57
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 1
+    warn: 1
+  slug: apache-poi-rules
+- authorship: generated
   effective_rule_count: 48
   extends:
   - spectral:oas
@@ -376,15 +506,15 @@ rules:
     warn: 5
   slug: apache-poi-spectral-rules
 score:
-  band: thin
-  composite: 27.6
+  band: developing
+  composite: 39.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.24
+      contribution: 0.83
       facet: regulatory
       mean: 15.1
-      score: 16.7
+      score: 20.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -392,41 +522,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 28.1
+    base: 39.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.63
+    uncapped: 39.44
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 58.0
+    artifact_dirs: 29
+    catalog_earned: 67.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.0
+    catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 11.8
   facets:
-    access_clarity: 6.4
-    contract_governance: 27.3
-    contract_quality: 52.6
-    developer_ergonomics: 9.5
-    discoverability: 57.1
-    operational_transparency: 21.4
+    access_clarity: 14.9
+    contract_governance: 31.8
+    contract_quality: 59.3
+    developer_ergonomics: 20.3
+    discoverability: 71.4
+    operational_transparency: 50.0
   previous_composite: 27.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 20.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -440,6 +573,10 @@ security:
   name: Apache POI Vulnerability Disclosure
   slug: apache-poi-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: apache-poi-create-and-get-presentation
+  slug: apache-poi-create-and-get-presentation
 slug: apache-poi
 tags:
 - Document Processing

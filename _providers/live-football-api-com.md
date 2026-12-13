@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Real-time football scores, lineups, standings and statistics via a simple REST API.
@@ -52,8 +54,13 @@ apis:
 - description: 'live-football-api-com API as documented publicly: 68 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: live-football-api-com API
   slug: live-football-api-com-api
-artifact_total: 16
+artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/live-football-api-com/capabilities/live-football-api-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/live-football-api-com-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/live-football-api-com/rate-limits/live-football-api-com-rate-limits.yml
   title: ''
@@ -262,12 +269,12 @@ overview: 'live-football-api-com is listed with 2 APIs on the [APIs.io](https://
   The live-football-api-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  live-football-api-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 26 more developer resources.'
+  live-football-api-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 27 more developer resources.'
 plans:
 - name: live-football-api-com Plans Pricing
   plan_count: 13
   slug: live-football-api-com-plans-pricing
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 5
   name: live-football-api-com Rate Limits
@@ -285,38 +292,33 @@ rules:
     info: 1
     warn: 1
   slug: live-football-api-com-rules
-scopes:
-- name: live-football-api-com Scopes
-  scope_count: 0
-  slug: live-football-api-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 49.3
+  composite: 47.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
-    base: 47.28
+    base: 47.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.28
+    uncapped: 47.55
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 76.8
     catalog_earned_first_party: 24.0
     catalog_gap: 38.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.8
   facets:
     access_clarity: 72.3
     contract_governance: 35.6
     contract_quality: 25.9
-    developer_ergonomics: 54.8
+    developer_ergonomics: 53.5
     discoverability: 55.4
     operational_transparency: 42.9
   needs_work:
@@ -339,9 +341,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

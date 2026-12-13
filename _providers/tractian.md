@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: REST API behind the Tractian platform, used for ERP, BI, and business-system integrations alongside native SQL access and prebuilt connectors. The API host is live (public health endpoint reporting v1
@@ -158,7 +160,7 @@ overview: 'Tractian is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   Tractian''s developer surface includes engineering blog, changelog, support, pricing, and 18 more developer resources.'
-random_paper: 22
+random_paper: 14
 score:
   band: thin
   composite: 26.7
@@ -170,9 +172,9 @@ score:
       mean: 13.2
       score: 14.8
       weight: 0.15
-    base: 26.43
+    base: 26.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.67
+    uncapped: 26.65
   coverage:
     artifact_dirs: 14
     catalog_earned: 37.0
@@ -185,7 +187,7 @@ score:
     access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 73.2
     operational_transparency: 31.0
   previous_composite: 26.7
@@ -197,8 +199,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 14.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

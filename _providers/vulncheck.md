@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,14 +47,40 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-28'
+  score: 36.1
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.vulncheck.com/v3
   baseurl_source: declared
   description: The endpoints API from VulnCheck — 13 operation(s) for endpoints.
   name: VulnCheck Endpoints API
+  phrasing_intents:
+  - id: getBackup
+    intent: List backup indexes and links
+    question: Which backup indexes and endpoint links do I have access to?
+  - id: getBackupByIndex
+    intent: Get backups for an index
+    question: What backup files exist for a given exploit, vulnerability or advisory index?
+  - id: getCpe
+    intent: List CVEs for a CPE
+    question: Which vulnerabilities affect a specific software package described by a CPE?
+  - id: getEntitlements
+    intent: Get my user entitlements
+    question: What entitlements does my current user have?
+  - id: getIndex
+    intent: List available indexes and links
+    question: What indexes are available to me and where are their endpoints?
+  - id: getOpenapi
+    intent: Get the OpenAPI specification
+    question: Where is the OpenAPI v3 specification for the VulnCheck API?
+  - id: getPdnsVulncheckC2
+    intent: List C2 hostnames
+    question: Which hostnames are identified as running command and control infrastructure?
+  - id: getPurl
+    intent: List CVEs for a PURL
+    question: Which vulnerabilities affect a software package identified by a PURL?
+  phrasing_ops: 13
   slug: vulncheck-endpoints-api
 - baseURL: https://api.vulncheck.com/v3
   baseurl_source: declared
@@ -230,6 +258,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/vulncheck-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vulncheck-oss/agent-tools
 created: '2026-09-04'
 description: VulnCheck is an exploit and vulnerability intelligence company that supplies machine-readable data on known exploited vulnerabilities, exploit maturity, threat-actor activity, initial-access exploitation, IP and target intelligence, CPE/PURL identity and vendor advisories. Its Exploit & Vulnerability Intelligence platform enriches CVE records ahead of NIST NVD, publishes the VulnCheck KEV catalog, and exposes everything through a 521-operation REST API at api.vulncheck.com/v3 covering 490+ named indices, alongside a Go SDK, Python SDK, a scripting/agent-oriented CLI, an MCP server and a published Claude Code agent skill. A free Community tier provides VulnCheck KEV and NVD++ data.
 finops:
@@ -256,12 +288,12 @@ overview: 'VulnCheck publishes 1 API contract, indexed on the [APIs.io](https://
   The VulnCheck catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  VulnCheck''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, changelog, and 30 more developer resources.'
+  VulnCheck''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, changelog, and 31 more developer resources.'
 plans:
 - name: VulnCheck Plans Pricing
   plan_count: 1
   slug: vulncheck-plans-pricing
-random_paper: 1
+random_paper: 11
 rate_limits:
 - limit_count: 1
   name: VulnCheck Rate Limits
@@ -281,7 +313,7 @@ rules:
   slug: vulncheck-rules
 score:
   band: strong
-  composite: 60.7
+  composite: 58.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -296,22 +328,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.08
+    base: 57.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.67
+    uncapped: 58.63
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 57.5
     catalog_earned_first_party: 16.0
     catalog_gap: 57.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.1
   facets:
-    access_clarity: 59.6
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 57.4
-    developer_ergonomics: 78.6
+    developer_ergonomics: 79.1
     discoverability: 71.7
     operational_transparency: 59.5
   jurisdiction:
@@ -335,8 +367,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

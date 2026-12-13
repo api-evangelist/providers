@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.0
-  scored_at: '2026-11-28'
+  score: 45.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -154,6 +156,18 @@ common:
   title: ''
   type: Blog
   url: https://www.holistics.io/blog/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/holistics/anfra
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/holistics/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/holistics/anfra-skills
 created: '2026-06-20'
 description: Holistics is a self-service business intelligence and analytics platform built around code-based data modeling (AML - Analytics Modeling Language), Git version control, and a SQL/dataset semantic layer. Its REST API lets teams query datasets and reports, export data to CSV/JSON/XLSX, trigger data imports and transforms, and poll ETL jobs, while a JWT-signed Embed API powers embedded, multi-tenant analytics inside customer applications.
 finops:
@@ -180,12 +194,12 @@ overview: 'Holistics publishes 1 API contract, indexed on the [APIs.io](https://
   The Holistics catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Holistics'' developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
+  Holistics'' developer surface includes authentication, documentation, engineering blog, and 12 more developer resources.'
 plans:
 - name: Holistics Plans Pricing
   plan_count: 5
   slug: holistics-plans-pricing
-random_paper: 16
+random_paper: 26
 rate_limits:
 - limit_count: 4
   name: Holistics Rate Limits
@@ -205,7 +219,7 @@ rules:
   slug: holistics-rules
 score:
   band: thin
-  composite: 29.3
+  composite: 30.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -220,9 +234,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.38
+    base: 32.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.29
+    uncapped: 30.41
   coverage:
     artifact_dirs: 19
     catalog_earned: 47.5
@@ -230,12 +244,12 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 6.4
     contract_governance: 13.6
     contract_quality: 52.0
-    developer_ergonomics: 32.1
+    developer_ergonomics: 37.7
     discoverability: 75.0
     operational_transparency: 11.9
   previous_composite: 29.3
@@ -253,8 +267,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

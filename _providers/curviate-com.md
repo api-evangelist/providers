@@ -16,45 +16,192 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    pagination_ratio: paginated
     protected_resource_metadata: verified
-    rate_limit_signal: false
+    rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.3
-  scored_at: '2026-11-28'
+  score: 59.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Agent-native LinkedIn infrastructure API.
   name: Curviate API
   slug: curviate-api
-artifact_total: 6
+- baseURL: https://api.curviate.com
+  baseurl_source: declared
+  description: Manage connected professional network accounts, list, inspect, update, and disconnect.
+  name: curviate-com Accounts API
+  slug: curviate-com-accounts-api
+- baseURL: https://api.curviate.com
+  baseurl_source: declared
+  description: Connect and re-authenticate professional network accounts, hosted links, direct credential/cookie sign-in, verification checkpoints, and connect-session status.
+  name: curviate-com Auth API
+  slug: curviate-com-auth-api
+- baseURL: https://api.curviate.com
+  baseurl_source: declared
+  description: Comment on posts and manage comments, comment on a post, reply to a comment, update or delete a comment, list a user's comments and a comment's replies, and list, add, or remove comment reactions.
+  name: curviate-com Comments API
+  slug: curviate-com-comments-api
+- baseURL: https://api.curviate.com
+  baseurl_source: declared
+  description: 'Read, search, and reply in a company page''s admin message inbox: list conversations, retrieve one, read a thread''s messages, filter by topic or unread, and reply to a conversation as the page.'
+  name: 'curviate-com Companies: Inbox API'
+  slug: curviate-com-companies-inbox-api
+- baseURL: https://api.curviate.com
+  baseurl_source: declared
+  description: Look up a company profile and its employees, posts, jobs, followers, and the connections invitable to follow it.
+  name: 'curviate-com Companies: Profile API'
+  slug: curviate-com-companies-profile-api
+- baseURL: https://api.curviate.com
+  baseurl_source: declared
+  description: 'Prepare posts before publishing: create, edit, list, move between accounts and delete Drafts with their media, publish one now, and list the publish records of posts published through Curviate.'
+  name: curviate-com Drafts API
+  slug: curviate-com-drafts-api
+- baseURL: https://api.curviate.com
+  baseurl_source: declared
+  description: Read the connected account's home feed as agent-actionable posts, ranked or reverse-chronological.
+  name: curviate-com Feed API
+  slug: curviate-com-feed-api
+- baseURL: https://api.curviate.com
+  baseurl_source: declared
+  description: Follow and unfollow professional-network users, and list a user's followers or who they follow.
+  name: curviate-com Following API
+  slug: curviate-com-following-api
+- baseURL: https://api.curviate.com
+  baseurl_source: declared
+  description: List the groups a member belongs to, look up a group's detail, and browse or search a group's members.
+  name: curviate-com Groups API
+  slug: curviate-com-groups-api
+- baseURL: https://api.curviate.com
+  baseurl_source: declared
+  description: Send, list, withdraw, accept, and decline connect-requests on the professional network.
+  name: curviate-com Invites API
+  slug: curviate-com-invites-api
+- baseURL: https://api.curviate.com
+  baseurl_source: declared
+  description: Retrieve a public job posting's full detail by id.
+  name: curviate-com Jobs API
+  slug: curviate-com-jobs-api
+- baseURL: https://api.curviate.com
+  baseurl_source: declared
+  description: Send messages, manage conversations, track message threads with connections, and search your inbox.
+  name: curviate-com Messaging API
+  slug: curviate-com-messaging-api
+- baseURL: https://api.curviate.com
+  baseurl_source: declared
+  description: Read the connected account's notifications, and delete or mute a notification card.
+  name: curviate-com Notifications API
+  slug: curviate-com-notifications-api
+- baseURL: https://api.curviate.com
+  baseurl_source: declared
+  description: 'Read, publish, and delete posts, and react to them: get a post, list a user''s posts (your own or another''s), create or delete a post, list and add reactions, list a user''s reactions, and remove a reac'
+  name: curviate-com Posts API
+  slug: curviate-com-posts-api
+- baseURL: https://api.curviate.com
+  baseurl_source: declared
+  description: Manage the full job-posting lifecycle and review talent-pool applicants.
+  name: 'curviate-com Recruiter: Jobs API'
+  slug: curviate-com-recruiter-jobs-api
+- baseURL: https://api.curviate.com
+  baseurl_source: declared
+  description: Start Recruiter InMail conversations.
+  name: 'curviate-com Recruiter: Messaging API'
+  slug: curviate-com-recruiter-messaging-api
+- baseURL: https://api.curviate.com
+  baseurl_source: declared
+  description: Manage hiring projects and their candidate pipeline.
+  name: 'curviate-com Recruiter: Projects API'
+  slug: curviate-com-recruiter-projects-api
+- baseURL: https://api.curviate.com
+  baseurl_source: declared
+  description: Resolve filter parameters and search people, the talent pool, or a pasted search URL.
+  name: 'curviate-com Recruiter: Search API'
+  slug: curviate-com-recruiter-search-api
+- baseURL: https://api.curviate.com
+  baseurl_source: declared
+  description: Look up a Recruiter-enriched member profile.
+  name: 'curviate-com Recruiter: User Profile API'
+  slug: curviate-com-recruiter-user-profile-api
+- baseURL: https://api.curviate.com
+  baseurl_source: declared
+  description: 'Read and configure an account''s safety limits: per-budget-row ceilings and bands, counting windows, enforcement posture, the activity window, warm-up state and character caps. Every number is seeded c'
+  name: curviate-com Safety API
+  slug: curviate-com-safety-api
+- baseURL: https://api.curviate.com
+  baseurl_source: declared
+  description: Manage saved account and lead lists, list, browse, and save into them.
+  name: 'curviate-com Sales Navigator: Lists API'
+  slug: curviate-com-sales-navigator-lists-api
+- baseURL: https://api.curviate.com
+  baseurl_source: declared
+  description: Start Sales Navigator InMail conversations.
+  name: 'curviate-com Sales Navigator: Messaging API'
+  slug: curviate-com-sales-navigator-messaging-api
+- baseURL: https://api.curviate.com
+  baseurl_source: declared
+  description: Resolve filter parameters and search people, companies, or a pasted search URL.
+  name: 'curviate-com Sales Navigator: Search API'
+  slug: curviate-com-sales-navigator-search-api
+- baseURL: https://api.curviate.com
+  baseurl_source: declared
+  description: Look up a Sales Navigator-enriched member profile.
+  name: 'curviate-com Sales Navigator: User Profile API'
+  slug: curviate-com-sales-navigator-user-profile-api
+- baseURL: https://api.curviate.com
+  baseurl_source: declared
+  description: Search for people, companies, posts, jobs, groups, and services across the professional network.
+  name: curviate-com Search API
+  slug: curviate-com-search-api
+- baseURL: https://api.curviate.com
+  baseurl_source: declared
+  description: 'Buy or manage the seats a workspace''s subscription holds: add seats, and schedule or revert a seat''s cancellation. Use GET /v1/accounts/seats to find a free seat to connect an account into.'
+  name: curviate-com Seats API
+  slug: curviate-com-seats-api
+- baseURL: https://api.curviate.com
+  baseurl_source: declared
+  description: 'Look up and manage professional-network user profiles, retrieve a profile, update your own, list connections, list the pages the account administers, check InMail credit balance, and endorse a skill; '
+  name: curviate-com Users API
+  slug: curviate-com-users-api
+- baseURL: https://api.curviate.com
+  baseurl_source: declared
+  description: Register and manage webhooks that deliver real-time account events, and read the events an account received in the last 24 hours whether or not any webhook was subscribed to them.
+  name: curviate-com Webhooks API
+  slug: curviate-com-webhooks-api
+artifact_total: 33
 asyncapis:
 - description: ''
   name: Curviate Com Webhooks
   slug: curviate-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/curviate-com/capabilities/curviate-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/curviate-com-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/curviate-com/plans/curviate-com-plans-pricing.yml
   title: ''
@@ -178,6 +325,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/curviate-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://curviate.com/.well-known/skills/index.json
 created: '2026-10-30'
 description: Curviate provides a LinkedIn API for AI agents, offering REST, CLI, MCP and SDK interfaces. It enables agents to access LinkedIn data such as profiles, companies, jobs, posts, and messaging, with built-in caching, rate limits, and webhooks for real‑time events. The platform includes a CLI tool, SDKs for multiple languages, and an MCP agent‑native interface, all documented with an OpenAPI spec. Curviate aims to simplify building AI‑driven LinkedIn integrations while ensuring safety and compliance.
 image: https://curviate.com/curviate-og-1200x630.png
@@ -186,33 +337,28 @@ modified: '2026-10-30'
 name: curviate-com
 nav: Providers
 network: true
-overview: 'curviate-com publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Curviate API. Tagged areas include Artificial Intelligence, LinkedIn, Automation, and Agents.
+overview: 'curviate-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Curviate API, Accounts API, Auth API, and 26 more. Tagged areas include Artificial Intelligence, LinkedIn, Automation, and Agents.
 
 
   The curviate-com catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  curviate-com''s developer surface includes authentication, changelog, getting-started guide, API reference, documentation, pricing, engineering blog, and 20 more developer resources.'
+  curviate-com''s developer surface includes authentication, changelog, getting-started guide, API reference, documentation, pricing, engineering blog, and 22 more developer resources.'
 plans:
 - name: curviate-com Plans Pricing
   plan_count: 2
   slug: curviate-com-plans-pricing
-random_paper: 9
-scopes:
-- name: curviate-com Scopes
-  scope_count: 0
-  slug: curviate-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+random_paper: 27
 score:
   band: developing
-  composite: 51.4
+  composite: 53.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 17.3
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -220,22 +366,22 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 47.62
+    base: 51.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.39
+    uncapped: 53.83
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 30
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.4
   facets:
     access_clarity: 57.4
     contract_governance: 18.2
-    contract_quality: 50.4
-    developer_ergonomics: 59.5
+    contract_quality: 61.7
+    developer_ergonomics: 64.4
     discoverability: 66.7
     operational_transparency: 21.4
   needs_work:
@@ -262,9 +408,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

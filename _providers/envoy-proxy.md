@@ -17,21 +17,23 @@ agent_readiness:
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.8
-  scored_at: '2026-11-28'
+  score: 27.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 4
@@ -162,7 +164,21 @@ apis:
   description: Statistics and metrics endpoints.
   name: Envoy Proxy Statistics API
   slug: envoy-proxy-statistics-api
-artifact_total: 56
+- description: 'The xDS (x Discovery Service) APIs provide dynamic configuration for Envoy proxies via a management server, including LDS, RDS, CDS, EDS, SDS, and ADS. xDS APIs are served over gRPC or REST and allow '
+  name: Envoy Proxy xDS APIs
+  slug: envoy-proxy-xds-api
+- description: The Envoy API v3 is the current stable protobuf-based configuration and extension API for Envoy proxy. It defines the configuration types for all Envoy subsystems including listeners, clusters, routes
+  name: Envoy Proxy API V3
+  slug: envoy-proxy-api-v3
+- description: Envoy Gateway manages Envoy Proxy as a standalone or Kubernetes-based application gateway, implementing and extending the Kubernetes Gateway API. It provides Gateway API extensions including BackendTr
+  name: Envoy Proxy Gateway API
+  slug: envoy-proxy-gateway-api
+- baseURL_template: https://{gateway-host}
+  baseurl_source: spec_template
+  description: Chat completions endpoints compatible with the OpenAI Chat API. Routes requests to configured AI backends based on AIGatewayRoute rules.
+  name: Envoy Proxy Chat Completions API
+  slug: envoy-proxy-chat-completions-api
+artifact_total: 60
 collections:
 - collection_type: open
   name: Envoy Proxy Admin API
@@ -383,7 +399,7 @@ modified: '2026-05-19'
 name: Envoy Proxy
 nav: Providers
 network: true
-overview: 'Envoy Proxy publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Certificates API, Cluster Discovery API, Clusters API, and 22 more. Tagged areas include Gateways and Proxies.
+overview: 'Envoy Proxy publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Certificates API, Cluster Discovery API, Clusters API, and 26 more. Tagged areas include Gateways, Proxies, Cloud-Native, Load Balancing, and Proxy.
 
 
   The Envoy Proxy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -394,7 +410,7 @@ plans:
 - name: Envoy Proxy Plans Pricing
   plan_count: 1
   slug: envoy-proxy-plans-pricing
-random_paper: 14
+random_paper: 8
 rate_limits:
 - limit_count: 2
   name: Envoy Proxy Rate Limits
@@ -413,7 +429,7 @@ rules:
   slug: envoy-proxy-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 37.8
+  composite: 38.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -423,7 +439,7 @@ score:
       score: 10.8
       weight: 0.15
     - against: base
-      contribution: 6.76
+      contribution: 6.67
       facet: open_source
       score: 100.0
       weight: 0.1
@@ -433,23 +449,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.41
+    base: 33.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.82
+    uncapped: 38.63
   coverage:
     artifact_dirs: 18
-    catalog_earned: 42.3
+    catalog_earned: 47.3
     catalog_earned_first_party: 0.0
-    catalog_gap: 72.8
+    catalog_gap: 67.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.8
   facets:
     access_clarity: 10.6
     contract_governance: 9.8
-    contract_quality: 51.3
-    developer_ergonomics: 35.7
-    discoverability: 48.2
+    contract_quality: 52.0
+    developer_ergonomics: 34.9
+    discoverability: 57.1
     operational_transparency: 33.3
   open_source:
     applies: true
@@ -461,15 +477,15 @@ score:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
-      total: 18
+      total: 19
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -484,5 +500,9 @@ slug: envoy-proxy
 tags:
 - Gateways
 - Proxies
+- Cloud-Native
+- Load Balancing
+- Proxy
+- Service Mesh
 website: https://www.envoyproxy.io/
 ---

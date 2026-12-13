@@ -36,15 +36,14 @@ agent_readiness:
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.3
-  scored_at: '2026-11-28'
+  score: 13.6
+  scored_at: '2026-11-21'
 api_count: 0
 artifact_total: 5
 common:
@@ -169,7 +168,7 @@ plans:
 - name: MadeThis Plans Pricing
   plan_count: 4
   slug: madethis-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: MadeThis Rate Limits
@@ -225,8 +224,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

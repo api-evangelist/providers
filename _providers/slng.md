@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-28'
+  score: 33.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 1
@@ -57,76 +59,235 @@ apis:
   baseurl_source: declared
   description: Inspect the authenticated account and organization.
   name: SLNG Account API
+  phrasing_intents:
+  - id: meGet
+    intent: Get the current account and organization
+    question: Which organization and plan tier is my current API key on?
+  phrasing_ops: 1
   slug: slng-account-api
 - baseURL: https://api.agents.slng.ai
   baseurl_source: contract
   description: Voice agent CRUD.
   name: SLNG Agents API
+  phrasing_intents:
+  - id: listAgents
+    intent: List voice agents
+    question: Which voice agents does my organisation have?
+  - id: createAgent
+    intent: Create a voice agent
+    question: How do I build a new outbound calling agent?
+  - id: getAgent
+    intent: Get a voice agent
+    question: What models and region is a particular agent running on?
+  - id: updateAgent
+    intent: Update an agent's settings
+    question: Can I change just an agent's language or models?
+  - id: replaceAgent
+    intent: Replace a voice agent
+    question: How do I overwrite an agent's full configuration?
+  - id: deleteAgent
+    intent: Delete a voice agent
+    question: How do I soft-delete a voice agent?
+  - id: duplicateAgent
+    intent: Copy a voice agent
+    question: How do I make a copy of an existing agent?
+  phrasing_ops: 7
   slug: slng-agents-api
 - baseURL: https://api.agents.slng.ai
   baseurl_source: contract
   description: Call dispatch and status.
   name: SLNG Calls API
+  phrasing_intents:
+  - id: dispatchCall
+    intent: Place an outbound call
+    question: How do I dial a number through a voice agent?
+  - id: listAgentCalls
+    intent: List a voice agent's calls
+    question: What calls has a voice agent made?
+  - id: getCall
+    intent: Get a call's details
+    question: What happened during one specific call?
+  - id: submitCallToolExecution
+    intent: Report a tool execution on a call
+    question: How do I report that a tool ran during a call?
+  phrasing_ops: 4
   slug: slng-calls-api
 - baseURL: https://api.slng.ai
   baseurl_source: declared
   description: Discover and inspect available models in the SLNG catalog.
   name: SLNG Catalog API
+  phrasing_intents:
+  - id: catalog-models-list
+    intent: List models in the SLNG catalog
+    question: Which models are available in the SLNG catalog?
+  - id: catalog-models-detail
+    intent: Get a model from the SLNG catalog
+    question: What are the details of a specific model in the catalog?
+  phrasing_ops: 2
   slug: slng-catalog-api
 - baseURL: https://api.slng.ai
   baseurl_source: declared
   description: Deepgram Aura 2 for conversational voice agents.
   name: SLNG Deepgram Aura 2 API
+  phrasing_intents:
+  - id: slng/deepgram/aura:2-en
+    intent: Synthesize English speech with Aura 2
+    question: Can I get a natural-sounding English voice with Aura 2?
+  - id: slng/deepgram/aura:2-es
+    intent: Synthesize Spanish speech with Aura 2
+    question: Can I generate Spanish speech with Aura 2?
+  phrasing_ops: 2
   slug: slng-deepgram-aura-2-api
 - baseURL: https://api.slng.ai
   baseurl_source: declared
   description: Deepgram Nova 3 with VAD and speaker diarization.
   name: SLNG Deepgram Nova 3 API
+  phrasing_intents:
+  - id: slng/deepgram/nova:3-en
+    intent: Transcribe English audio with Deepgram Nova 3
+    question: How do I transcribe an English audio file with Deepgram Nova 3?
+  - id: slng/deepgram/nova:3-es
+    intent: Transcribe Spanish audio with Deepgram Nova 3
+    question: How do I transcribe a Spanish audio file with Deepgram Nova 3?
+  - id: slng/deepgram/nova:3-hi
+    intent: Transcribe Hindi audio with Deepgram Nova 3
+    question: How do I transcribe a Hindi audio file with Deepgram Nova 3?
+  - id: slng/deepgram/nova:3-multi
+    intent: Transcribe multi-language audio with Deepgram Nova 3
+    question: How do I transcribe an audio file that switches between languages with Deepgram Nova 3?
+  phrasing_ops: 4
   slug: slng-deepgram-nova-3-api
 - baseURL: https://api.slng.ai
   baseurl_source: declared
   description: Inworld Max 1.5 for multilingual, expressive synthesis.
   name: SLNG Inworld Max 1.5 API
+  phrasing_intents:
+  - id: slng/inworld/max:1.5
+    intent: Synthesize speech with Inworld Max 1.5
+    question: How do I turn a script into natural-sounding speech with Inworld Max 1.5?
+  phrasing_ops: 1
   slug: slng-inworld-max-1-5-api
 - baseURL: https://api.slng.ai
   baseurl_source: declared
   description: Orpheus TTS with emotion control.
   name: SLNG Orpheus English API
+  phrasing_intents:
+  - id: slng/canopylabs/orpheus:en
+    intent: Synthesize speech with Orpheus (English)
+    question: Can I get Orpheus to speak text with a specific emotion?
+  phrasing_ops: 1
   slug: slng-orpheus-english-api
 - baseURL: https://api.slng.ai
   baseurl_source: declared
   description: Manage reusable pronunciation rewrite dictionaries for TTS.
   name: SLNG Pronunciation dictionaries API
+  phrasing_intents:
+  - id: pronunciation-dictionaries-create
+    intent: Create a pronunciation dictionary
+    question: How do I create a reusable pronunciation dictionary for TTS rewrite rules?
+  - id: pronunciation-dictionaries-list
+    intent: List pronunciation dictionaries
+    question: Which pronunciation dictionaries exist for my organization?
+  - id: pronunciation-dictionaries-get
+    intent: Get a pronunciation dictionary
+    question: How do I read the rules of one pronunciation dictionary?
+  - id: pronunciation-dictionaries-delete
+    intent: Delete a pronunciation dictionary
+    question: How do I delete a pronunciation dictionary?
+  phrasing_ops: 4
   slug: slng-pronunciation-dictionaries-api
 - baseURL: https://api.slng.ai
   baseurl_source: declared
   description: Rime Arcana v2 TTS with multi-language support.
   name: SLNG Rime Arcana v2 API
+  phrasing_intents:
+  - id: rime/arcana:ar
+    intent: Synthesize Arabic speech with Arcana v2
+    question: Can I get Arabic text-to-speech from the Arcana v2 model?
+  - id: rime/arcana:de
+    intent: Synthesize German speech with Arcana v2
+    question: How do I turn German text into speech with Arcana v2?
+  - id: rime/arcana:en
+    intent: Synthesize English speech with Arcana v2
+    question: Can I speak English text aloud with Arcana v2?
+  - id: rime/arcana:es
+    intent: Synthesize Spanish speech with Arcana v2
+    question: How do I get Spanish speech from Arcana v2?
+  - id: rime/arcana:fr
+    intent: Synthesize French speech with Arcana v2
+    question: Can I turn French text into speech with Arcana v2?
+  phrasing_ops: 5
   slug: slng-rime-arcana-v2-api
 - baseURL: https://api.slng.ai
   baseurl_source: declared
   description: Rime Arcana v3 TTS with multilingual support (English, Hindi).
   name: SLNG Rime Arcana v3 API
+  phrasing_intents:
+  - id: rime/arcana:3-en
+    intent: Synthesize English speech with Arcana v3
+    question: Can I get English narration from the Arcana v3 TTS model?
+  - id: rime/arcana:3-es
+    intent: Synthesize Spanish speech with Arcana v3
+    question: Can I generate Spanish narration with Arcana v3?
+  - id: rime/arcana:3-hi
+    intent: Synthesize Hindi speech with Arcana v3
+    question: Can I get Hindi narration from the Arcana v3 TTS model?
+  - id: rime/arcana:3-fr
+    intent: Synthesize French speech with Arcana v3
+    question: Can I generate French narration with Arcana v3?
+  phrasing_ops: 4
   slug: slng-rime-arcana-v3-api
 - baseURL: https://api.slng.ai
   baseurl_source: declared
   description: Rime Coda TTS for Bahasa Indonesian.
   name: SLNG Rime Coda API
+  phrasing_intents:
+  - id: rime/coda:0-id
+    intent: Synthesize Indonesian speech with Rime Coda
+    question: Can I get Bahasa Indonesia speech from Rime Coda?
+  phrasing_ops: 1
   slug: slng-rime-coda-api
 - baseURL: https://api.agents.slng.ai
   baseurl_source: contract
   description: Web (non-telephony) sessions.
   name: SLNG Sessions API
+  phrasing_intents:
+  - id: createWebSession
+    intent: Create a browser session for a voice agent
+    question: How do I test a voice agent in a browser without dialing a phone number?
+  phrasing_ops: 1
   slug: slng-sessions-api
 - baseURL: https://api.batch.slng.ai
   baseurl_source: contract
   description: Create and manage asynchronous transcription jobs.
   name: SLNG Speechmatics API
+  phrasing_intents:
+  - id: batchJobsCreate
+    intent: Submit audio for batch transcription
+    question: How do I send an audio file for transcription without waiting for it?
+  - id: batchJobsList
+    intent: List batch transcription jobs
+    question: Which of my batch jobs are still in progress?
+  - id: batchJobsGet
+    intent: Get a batch job's status and results
+    question: Has my batch job finished yet?
+  - id: batchJobsDelete
+    intent: Delete a completed or failed batch job
+    question: Can I delete a batch job that has already finished?
+  - id: batchJobsFiles
+    intent: Download a batch job's audio and transcripts
+    question: Where do I download the transcribed text after a batch job finishes?
+  phrasing_ops: 5
   slug: slng-speechmatics-api
 - baseURL: https://api.slng.ai
   baseurl_source: declared
   description: Whisper Large v3 with 99+ language support.
   name: SLNG Whisper Large v3 API
+  phrasing_intents:
+  - id: sttWhisperLargeV3Receive
+    intent: Transcribe audio with Whisper Large v3
+    question: Can I send an audio file to Whisper Large v3 for transcription?
+  phrasing_ops: 1
   slug: slng-whisper-large-v3-api
 artifact_total: 60
 asyncapis:
@@ -427,6 +588,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/slng-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/slng-ai/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/slng-ai/unmute
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/slng-ai/unmute-core
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/slng-ai/unmute-beat
 created: '2026-07-17'
 description: SLNG is a compliance-first speech AI gateway that gives developers a single, unified API for speech-to-text, text-to-speech, and LLM-driven voice agents across 30+ models from providers like Deepgram, Rime, Cartesia, ElevenLabs, and OpenAI Whisper. The platform acts as an execution layer between an orchestrator and the models, routing each request to in-region compute across 60+ regions and 11 sovereign hubs for low latency and local data residency (GDPR), with ISO 27001 certification and HIPAA compliance. Every model is reachable over HTTP or streaming WebSocket, with bring-your-own-key billing, batch transcription, pronunciation dictionaries, and per-minute pricing. Founded in Barcelona in 2025 and backed by a pre-seed round led by Earlybird.
 finops:
@@ -449,7 +626,7 @@ overview: 'SLNG publishes 7 API contracts, indexed on the [APIs.io](https://apis
   The SLNG catalog on APIs.io includes 3 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  SLNG''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, pricing, support, and 35 more developer resources.'
+  SLNG''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, pricing, support, and 39 more developer resources.'
 plans:
 - name: SLNG Plans Pricing
   plan_count: 9
@@ -457,7 +634,7 @@ plans:
 - name: SLNG Price Estimates
   plan_count: 0
   slug: slng-price-estimates
-random_paper: 20
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -473,14 +650,14 @@ rules:
   slug: slng-rules
 score:
   band: strong
-  composite: 62.7
+  composite: 56.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.59
+      contribution: -0.51
       facet: regulatory
       mean: 17.9
-      score: 21.8
+      score: 14.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -488,22 +665,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.83
+    base: 57.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.71
+    uncapped: 56.14
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -6.6
   facets:
-    access_clarity: 92.6
+    access_clarity: 67.0
     contract_governance: 18.2
     contract_quality: 62.0
-    developer_ergonomics: 81.5
+    developer_ergonomics: 79.7
     discoverability: 78.6
     operational_transparency: 19.0
   needs_work:
@@ -534,10 +711,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 14.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 0.0

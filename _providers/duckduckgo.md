@@ -1,23 +1,27 @@
 ---
 access_model:
   confidence: low
-  label: Freemium
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium (free trial) · Open access
+  onboarding: open
   pricing: freemium
-  public: false
+  public: true
   source:
   - plans
   - security
-  trial: false
-  try_now: false
+  trial: true
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +45,15 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.2
-  scored_at: '2026-11-28'
+  score: 22.2
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: DuckDuckGo Agentic Access
+  operation_count: 1
+  slug: duckduckgo-agentic-access
+  summary_line: 1 operation
 api_count: 1
 apis:
 - description: Duck.ai is DuckDuckGo's anonymizing proxy in front of third-party LLMs. Free tier currently includes Anthropic Claude 4.5 Haiku, Meta Llama 4 Scout, Mistral Small 3 24B, OpenAI GPT-4o mini / GPT-5 min
@@ -63,7 +75,7 @@ apis:
     question: What does DuckDuckGo show in the instant answer box for a query?
   phrasing_ops: 1
   slug: duckduckgo-instant-answers-api
-artifact_total: 21
+artifact_total: 23
 collections:
 - collection_type: open
   name: DuckDuckGo Instant Answer Bangs API
@@ -72,6 +84,86 @@ collections:
   name: DuckDuckGo Instant Answer Instant Answers API
   slug: open-duckduckgo-instant-answers-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/duckduckgo/agentic-access/duckduckgo-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/duckduckgo-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/duckduckgo/rules/instant-answer-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/instant-answer-rules.yml
+- group: design
+  href: https://artifacts.apis.io/duckduckgo/rules/duckduckgo-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/duckduckgo-rules.yml
+- group: design
+  href: https://artifacts.apis.io/duckduckgo/rules/duckduckgo-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/duckduckgo-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/duckduckgo/data-model/duckduckgo-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/duckduckgo-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/duckduckgo/conformance/duckduckgo-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/duckduckgo-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/duckduckgo/overlays/duckduckgo-instant-answers-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/duckduckgo-instant-answers-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/duckduckgo/hosts/duckduckgo-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/duckduckgo-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/duckduckgo/integrations/duckduckgo-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/duckduckgo-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/duckduckgo/vendors/duckduckgo-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/duckduckgo-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/duckduckgo/packages/duckduckgo-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/duckduckgo-packages.yml
+- group: build
+  href: https://artifacts.apis.io/duckduckgo/packages/duckduckgo-packages.yml
+  title: ''
+  type: Packages
+  url: packages/duckduckgo-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://duckduckgo.com/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.duckduckgo.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://duckduckgo.com/duckduckgo-help-pages/privacy-pro/vpn/security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://duckduckgo.com/press
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://duckduckgo.com/duckduckgo-help-pages/privacy-pro/getting-started
 - group: other
   href: https://artifacts.apis.io/duckduckgo/capabilities/duckduckgo-capability-edges.yml
   title: ''
@@ -173,6 +265,16 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/duckduckgo-privacy-policy.yml
+coverage:
+  checked: '2026-12-08'
+  detail: No OpenAPI or other machine‑readable contract is published for the Instant Answers API; attempts to fetch /openapi.json and /openapi.yaml return redirects.
+  evidence:
+  - status: 301
+    url: https://api.duckduckgo.com/openapi.json
+  - status: 301
+    url: https://api.duckduckgo.com/openapi.yaml
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-23'
 description: DuckDuckGo is an independent online-privacy company best known for its tracker-free search engine and the DuckDuckGo Browser (iOS, Android, macOS, Windows). It operates the public Instant Answer API at api.duckduckgo.com (free, JSON/XML), the Duck.ai anonymous AI-chat proxy at duck.ai (routes to Anthropic Claude, OpenAI GPT, Meta Llama, Mistral models without storing or training on prompts), the Tracker Radar open dataset (CC BY-NC-SA), Email Protection (@duck.com forwarding addresses), and Privacy Pro (VPN + Personal Information Removal + Identity Theft Restoration).
 examples:
@@ -221,15 +323,15 @@ network: true
 overview: 'DuckDuckGo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Instant Answers API, and 3 more. Tagged areas include Search, Privacy, Browser, AI Chat, and Email Protection.
 
 
-  The DuckDuckGo catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The DuckDuckGo catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  DuckDuckGo''s developer surface includes developer portal, engineering blog, and 21 more developer resources.'
+  DuckDuckGo''s developer surface includes support, getting-started guide, developer portal, engineering blog, and 36 more developer resources.'
 plans:
 - name: DuckDuckGo Plans Pricing
   plan_count: 6
   slug: duckduckgo-plans-pricing
-random_paper: 20
+random_paper: 24
 rate_limits:
 - limit_count: 3
   name: DuckDuckGo Rate Limits
@@ -246,6 +348,18 @@ rules:
     info: 2
     warn: 3
   slug: duckduckgo-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 91
+  extends:
+  - spectral:oas
+  name: DuckDuckGo API Rules
+  rule_count: 50
+  severity_counts:
+    error: 48
+    hint: 0
+    info: 1
+    warn: 1
+  slug: duckduckgo-rules
 - authorship: unmarked
   effective_rule_count: 48
   extends:
@@ -260,49 +374,52 @@ rules:
   slug: instant-answer-rules
 score:
   band: developing
-  composite: 40.7
+  composite: 46.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.83
+      contribution: 1.41
       facet: regulatory
       mean: 15.1
-      score: 20.6
+      score: 24.5
       weight: 0.15
-    base: 39.89
+    base: 45.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.72
+    uncapped: 46.58
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 35
     catalog_earned: 60.4
     catalog_earned_first_party: 0.0
     catalog_gap: 54.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.9
   facets:
     access_clarity: 27.7
-    contract_governance: 27.3
+    contract_governance: 31.8
     contract_quality: 62.9
-    developer_ergonomics: 21.4
-    discoverability: 64.3
+    developer_ergonomics: 44.2
+    discoverability: 66.1
     operational_transparency: 35.7
   previous_composite: 40.7
   provenance:
+    agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 24.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

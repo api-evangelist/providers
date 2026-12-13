@@ -12,13 +12,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-28'
+  score: 27.5
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: High-throughput read/stream API over the Injective chain and exchange data, exposed via gRPC, gRPC-web, and REST plus a Chain Stream WebSocket. Provides accounts, auctions, spot and derivative markets
@@ -198,6 +200,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/injective-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/injectivelabs/agent-skills
 created: '2026-07-17'
 description: Injective is a Layer 1 blockchain purpose-built for Web3 finance, enabling users, institutions, and AI agents to trade, tokenize, and transact on-chain with native financial primitives including an on-chain central-limit order book, derivatives (perpetuals, expiry and pre-launch futures, options), spot markets, real-world-asset tokenization, stablecoins, and near-zero-fee payments with instant finality. Developers integrate through the Injective Chain LCD/REST API, a high-throughput Indexer API (gRPC, gRPC-web, and REST), a Chain Stream WebSocket for real-time market and account events, first-party SDKs in TypeScript, Python, Go, Rust, and CosmWasm, the injectived CLI, an official Model Context Protocol (MCP) server, and a suite of packaged Agent Skills for AI-driven trading and integration.
 image: https://github.com/InjectiveLabs.png
@@ -216,11 +222,11 @@ overview: 'Injective is listed with 3 APIs on the [APIs.io](https://apis.io/) ne
   The Injective catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Injective''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, CLI, changelog, and 23 more developer resources.'
-random_paper: 25
+  Injective''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, CLI, changelog, and 24 more developer resources.'
+random_paper: 9
 score:
   band: developing
-  composite: 42.8
+  composite: 42.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -229,9 +235,9 @@ score:
       mean: 19.5
       score: 17.0
       weight: 0.15
-    base: 43.21
+    base: 43.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.83
+    uncapped: 42.89
   coverage:
     artifact_dirs: 25
     catalog_earned: 35.0
@@ -239,12 +245,12 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 27.7
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 85.7
+    developer_ergonomics: 86.0
     discoverability: 68.3
     operational_transparency: 26.2
   previous_composite: 42.8
@@ -258,8 +264,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 17.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

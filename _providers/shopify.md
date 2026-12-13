@@ -22,10 +22,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -40,6 +41,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -48,8 +50,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.8
-  scored_at: '2026-11-28'
+  score: 50.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1985
   human_in_the_loop: 18
@@ -3386,6 +3388,30 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/shopify-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/shopify/agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/shopify/liquid-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/shopify/Shopify-AI-Toolkit
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/shopify/ucp-cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/shopify/shop-cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/shopify/shop
 created: '2024-04-14'
 description: Shopify is a complete commerce platform that lets you start, grow, and manage a business, selling online, in person, on marketplaces, through social channels, and now inside AI chats. Its developer platform exposes GraphQL Admin, Storefront and Customer Account APIs, a legacy Admin REST surface, 206 webhook topics, Shopify Functions, Hydrogen and the Shopify CLI, so apps and integrations can extend Shopify for merchants and buyers alike. Shopify also runs four MCP servers bound to the Universal Commerce Protocol, letting AI agents search a cross-merchant catalog, build carts, complete checkouts and track orders.
 examples:
@@ -3476,7 +3502,7 @@ overview: 'Shopify publishes 3 API contracts, indexed on the [APIs.io](https://a
   The Shopify catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Shopify''s developer surface includes authentication, documentation, CLI, developer portal, changelog, support, signup flow, and 102 more developer resources.'
+  Shopify''s developer surface includes authentication, documentation, CLI, developer portal, changelog, support, signup flow, and 108 more developer resources.'
 plans:
 - name: Shopify Plans Pricing
   plan_count: 9
@@ -3484,7 +3510,7 @@ plans:
 - name: Shopify Price Estimates
   plan_count: 0
   slug: shopify-price-estimates
-random_paper: 16
+random_paper: 14
 rate_limits:
 - limit_count: 7
   name: Shopify Rate Limits
@@ -3547,9 +3573,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 81.25
+    base: 81.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 83.78
+    uncapped: 83.8
   coverage:
     artifact_dirs: 55
     catalog_earned: 91.5
@@ -3562,7 +3588,7 @@ score:
     access_clarity: 93.6
     contract_governance: 47.0
     contract_quality: 70.7
-    developer_ergonomics: 96.4
+    developer_ergonomics: 96.5
     discoverability: 81.7
     operational_transparency: 90.5
   jurisdiction:
@@ -3589,8 +3615,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 41.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

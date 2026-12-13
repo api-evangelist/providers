@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
+  score: 5.7
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -130,6 +132,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/fiberplane-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/fiberplane/claude-code-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/fiberplane/bs
 created: '2026-07-17'
 description: Fiberplane is an Amsterdam-founded developer-tools company, backed by Northzone, building agent-native tooling for the "software factory" era of AI coding agents. Its current lineup centers on fp (fp.dev), a local-first CLI for tracking work when coding with AI agents such as Claude Code; EV, an AI-powered code-review tool that turns diffs into narratives; and DRIFT, an open-source tool that binds specifications to code and lints for drift before stale docs reach production. Fiberplane also maintains a Model Context Protocol (MCP) toolchain — mcp-lite (a small, fetch-first SDK for building MCP servers), an MCP Gateway for intercepting and debugging MCP servers, and a Console for reviewing and evaluating MCP servers. Earlier work includes the Hono-native API Playground/Studio, the HONC.dev stack (create-honc-app), @fiberplane/agents for introspecting Cloudflare Agents SDK apps, and collaborative observability notebooks for incident response. The company ships its libraries on
   npm under the @fiberplane scope and distributes its CLI binaries via a Homebrew tap and an install script.
@@ -142,11 +152,11 @@ network: true
 overview: 'Fiberplane is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise, Developer Tools, Agents, and MCP.
 
 
-  Fiberplane''s developer surface includes documentation, getting-started guide, engineering blog, support, CLI, and 14 more developer resources.'
-random_paper: 8
+  Fiberplane''s developer surface includes documentation, getting-started guide, engineering blog, support, CLI, and 16 more developer resources.'
+random_paper: 12
 score:
   band: emerging
-  composite: 20.0
+  composite: 21.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -155,9 +165,9 @@ score:
       mean: 15.1
       score: 7.8
       weight: 0.15
-    base: 21.12
+    base: 22.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.03
+    uncapped: 21.55
   coverage:
     artifact_dirs: 14
     catalog_earned: 27.0
@@ -165,12 +175,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.5
   facets:
     access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 42.9
+    developer_ergonomics: 50.5
     discoverability: 55.4
     operational_transparency: 4.8
   previous_composite: 20.0
@@ -181,8 +191,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

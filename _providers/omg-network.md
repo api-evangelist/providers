@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -102,7 +104,7 @@ name: OMG Network
 nav: Providers
 network: true
 overview: OMG Network is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cryptocurrency, Blockchain, Ethereum, and Layer 2.
-random_paper: 2
+random_paper: 26
 score:
   band: minimal
   composite: 9.2
@@ -119,9 +121,9 @@ score:
       facet: open_source
       score: 25.0
       weight: 0.1
-    base: 9.99
+    base: 9.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.23
+    uncapped: 9.21
   coverage:
     artifact_dirs: 6
     catalog_earned: 27.0
@@ -134,7 +136,7 @@ score:
     access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 48.2
     operational_transparency: 19.0
   open_source:
@@ -148,8 +150,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

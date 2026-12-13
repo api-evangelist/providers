@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-28'
+  score: 31.6
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: DeepEval is an open-source Python framework for evaluating LLM applications as unit tests. It ships with research-backed metrics including GEval, AnswerRelevancyMetric, FaithfulnessMetric, TaskComplet
@@ -148,6 +150,22 @@ common:
   title: ''
   type: Attestations
   url: compliance/confident-ai-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/confident-ai/eval-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/confident-ai/confident-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.confident-ai.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://confident-ai.com/.well-known/agent-skills/index.json
 created: '2026-05-23'
 description: Confident AI is the company behind DeepEval, the widely adopted open-source LLM evaluation framework, and the Confident AI cloud platform that layers observability, dataset management, regression testing, and red teaming on top of the local framework. DeepEval treats LLM evaluation as unit testing with research-backed metrics such as GEval, AnswerRelevancy, and Faithfulness, while DeepTeam provides an open-source red teaming framework. The hosted platform is SOC 2 Type II, HIPAA, and GDPR compliant with self-hosting available for regulated customers.
 features:
@@ -215,19 +233,19 @@ network: true
 overview: 'Confident AI is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include LLM Evaluation, Open Source, Observability, Red Teaming, and Guardrails.
 
 
-  Confident AI''s developer surface includes documentation, engineering blog, pricing, and 19 more developer resources.'
+  Confident AI''s developer surface includes documentation, engineering blog, pricing, and 23 more developer resources.'
 plans:
 - name: Confident AI Plans Pricing
   plan_count: 1
   slug: confident-ai-plans-pricing
-random_paper: 5
+random_paper: 25
 rate_limits:
 - limit_count: 2
   name: Confident AI Rate Limits
   slug: confident-ai-rate-limits
 score:
   band: emerging
-  composite: 22.5
+  composite: 25.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -237,13 +255,13 @@ score:
       score: 0.0
       weight: 0.15
     - against: base
-      contribution: 2.8
+      contribution: 4.19
       facet: open_source
-      score: 50.0
+      score: 65.0
       weight: 0.1
-    base: 22.0
+    base: 23.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.54
+    uncapped: 25.03
   coverage:
     artifact_dirs: 11
     catalog_earned: 39.0
@@ -251,17 +269,17 @@ score:
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.5
   facets:
     access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 31.0
+    developer_ergonomics: 36.5
     discoverability: 71.7
     operational_transparency: 23.8
   open_source:
     applies: true
-    score: 50.0
+    score: 65.0
   previous_composite: 22.5
   provenance:
     mcp: first-party
@@ -271,8 +289,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 46.3
-  scored_at: '2026-11-28'
+  score: 45.8
+  scored_at: '2026-12-12'
 api_count: 6
 apis:
 - description: 'Anonymous, hosted Model Context Protocol server published by Umbra on the Canopy documentation host. Exposes six tools that let an agent enumerate the Canopy OpenAPI specs, list and search endpoints, '
@@ -56,71 +58,195 @@ apis:
   baseurl_source: contract
   description: The Client Credentials API from Umbra — 1 operation(s) for client credentials.
   name: Umbra Client Credentials API
+  phrasing_intents:
+  - id: get_token
+    intent: Get the M2M client credentials
+    question: Where do I find my organization's machine-to-machine client ID and secret?
+  - id: rotate_token
+    intent: Rotate the M2M client credentials
+    question: How do I rotate the client ID and secret for our machine-to-machine app?
+  - id: create_token
+    intent: Create the M2M application
+    question: How do I set up a machine-to-machine app for my organization?
+  - id: delete_token
+    intent: Delete the M2M application
+    question: How do I delete the machine-to-machine app?
+  phrasing_ops: 4
   slug: umbra-client-credentials-api
 - baseURL: https://api.canopy.umbra.space/v2/stac
   baseurl_source: contract
   description: The Collections API from Umbra — 4 operation(s) for collections.
   name: Umbra Collections API
+  phrasing_intents:
+  - id: Get_Item_collections__collection_id__items__item_id__get
+    intent: Get a single STAC item
+    question: How do I fetch one item from a collection by its item ID?
+  - id: Get_Collections_collections_get
+    intent: List all collections
+    question: What collections are available?
+  - id: Get_Collection_collections__collection_id__get
+    intent: Get a single collection
+    question: How do I look up one collection's metadata?
+  - id: Get_ItemCollection_collections__collection_id__items_get
+    intent: List items in a collection
+    question: How do I list every item in a collection?
+  phrasing_ops: 4
   slug: umbra-collections-api
 - baseURL: https://api.canopy.umbra.space/delivery
   baseurl_source: contract
   description: The CollectMetadata API from Umbra — 1 operation(s) for collectmetadata.
   name: Umbra Collect Metadata API
+  phrasing_intents:
+  - id: get_schema
+    intent: Get the metadata collection schema
+    question: What fields does Umbra collect for metadata?
+  phrasing_ops: 1
   slug: umbra-collectmetadata-api
 - baseURL: https://api.canopy.umbra.space/tasking
   baseurl_source: declared
   description: The Collects API from Umbra — 2 operation(s) for collects.
   name: Umbra Collects API
+  phrasing_intents:
+  - id: get_collect
+    intent: Get a collect
+    question: How do I look up one collect by id?
+  - id: post_search_collects
+    intent: Search collects
+    question: How do I find collects that match a query?
+  phrasing_ops: 2
   slug: umbra-collects-api
 - baseURL: https://api.canopy.umbra.space/delivery
   baseurl_source: contract
   description: The DeliveryConfig API from Umbra — 3 operation(s) for deliveryconfig.
   name: Umbra Delivery Config API
+  phrasing_intents:
+  - id: list_delivery_configs
+    intent: List delivery configurations
+    question: What delivery configurations exist for my organization?
+  - id: post_delivery_config
+    intent: Create a delivery configuration
+    question: How do I create a new delivery configuration for my organization?
+  - id: delete_delivery_config
+    intent: Delete a delivery configuration
+    question: How do I delete a delivery configuration?
+  - id: verify_delivery_config
+    intent: Verify a delivery configuration
+    question: How do I verify a delivery configuration?
+  phrasing_ops: 4
   slug: umbra-deliveryconfig-api
 - baseURL: https://api.canopy.umbra.space/tasking
   baseurl_source: declared
   description: The Feasibility API from Umbra — 2 operation(s) for feasibility.
   name: Umbra Feasibility API
+  phrasing_intents:
+  - id: create_feasibility
+    intent: Request tasking feasibility
+    question: Can I check whether a given tasking window is feasible before committing?
+  - id: get_feasibility
+    intent: Check a feasibility request
+    question: Has my feasibility request finished, and what opportunities were found?
+  phrasing_ops: 2
   slug: umbra-feasibility-api
 - baseURL: https://api.canopy.umbra.space/admin
   baseurl_source: contract
   description: The Organizations API from Umbra — 2 operation(s) for organizations.
   name: Umbra Organizations API
+  phrasing_intents:
+  - id: get_organization_settings
+    intent: Get my organization's settings
+    question: What settings are configured for my organization?
+  - id: list_all_product_constraints_for_logged_in_org
+    intent: List product constraints for my organization
+    question: Which products are constrained for my organization?
+  phrasing_ops: 2
   slug: umbra-organizations-api
 - baseURL: https://api.canopy.umbra.space/archive
   baseurl_source: contract
   description: The Preview API from Umbra — 1 operation(s) for preview.
   name: Umbra Preview API
+  phrasing_intents:
+  - id: get_thumbnail
+    intent: Get a thumbnail for an archive
+    question: Can I get a preview thumbnail for an archive?
+  phrasing_ops: 1
   slug: umbra-preview-api
 - baseURL: https://api.canopy.umbra.space/tiles
   baseurl_source: contract
   description: The Preview Image API from Umbra — 1 operation(s) for preview image.
   name: Umbra Preview Image API
+  phrasing_intents:
+  - id: preview_cog_preview_get
+    intent: Preview a COG dataset
+    question: Can I get a preview image of a COG dataset?
+  phrasing_ops: 1
   slug: umbra-preview-image-api
 - baseURL: https://api.canopy.umbra.space/admin
   baseurl_source: contract
   description: The Product Constraints API from Umbra — 1 operation(s) for product constraints.
   name: Umbra Product Constraints API
+  phrasing_intents:
+  - id: get_constraints_for_contract_or_org_default
+    intent: Get product constraints for a contract or org
+    question: What product constraints apply to a specific contract?
+  phrasing_ops: 1
   slug: umbra-product-constraints-api
 - baseURL: https://api.canopy.umbra.space/tasking
   baseurl_source: declared
   description: The Restricted Access Areas API from Umbra — 1 operation(s) for restricted access areas.
   name: Umbra Restricted Access Areas API
+  phrasing_intents:
+  - id: get_restricted_access_areas
+    intent: List restricted access areas
+    question: Where is tasking disallowed for my organization?
+  phrasing_ops: 1
   slug: umbra-restricted-access-areas-api
 - baseURL: https://api.canopy.umbra.space/v2/stac
   baseurl_source: contract
   description: The Search API from Umbra — 2 operation(s) for search.
   name: Umbra Search API
+  phrasing_intents:
+  - id: Landing_Page__get
+    intent: Open the Umbra Landing Page
+    question: Where is the Umbra search landing page?
+  - id: Search_search_post
+    intent: Search STAC items with a POST request
+    question: How do I search STAC items with a full POST search instead of a simple URL query?
+  - id: Search_search_get
+    intent: Search STAC items with simple filtering
+    question: How do I find satellite imagery for a bounding box with the simple search?
+  phrasing_ops: 3
   slug: umbra-search-api
 - baseURL: https://api.canopy.umbra.space/tasking
   baseurl_source: declared
   description: The Tasks API from Umbra — 5 operation(s) for tasks.
   name: Umbra Tasks API
+  phrasing_intents:
+  - id: create_task
+    intent: Create a task for a contract window
+    question: How do I create a task that must be submitted within a specific time window?
+  - id: cancel_task
+    intent: Cancel a submitted task
+    question: Can I cancel a task that has already been submitted?
+  - id: get_task
+    intent: Get a task's status
+    question: Has my submitted task been accepted yet?
+  - id: post_search_tasks
+    intent: Search tasks
+    question: Which tasks match a given search query?
+  - id: create_archive_tasks
+    intent: Archive tasks
+    question: How do I archive tasks for a different contract?
+  phrasing_ops: 5
   slug: umbra-tasks-api
 - baseURL: https://api.canopy.umbra.space/archive
   baseurl_source: contract
   description: The Thumbnail API from Umbra — 1 operation(s) for thumbnail.
   name: Umbra Thumbnail API
+  phrasing_intents:
+  - id: get_thumbnail
+    intent: Get a thumbnail for an archive
+    question: Can I get a preview thumbnail for a STAC archive?
+  phrasing_ops: 1
   slug: umbra-thumbnail-api
 artifact_total: 38
 collections:
@@ -386,7 +512,7 @@ plans:
 - name: Umbra Plans Pricing
   plan_count: 7
   slug: umbra-plans-pricing
-random_paper: 15
+random_paper: 3
 rate_limits:
 - limit_count: 6
   name: Umbra Rate Limits
@@ -411,7 +537,7 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 61.0
+  composite: 60.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -426,9 +552,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.7
+    base: 59.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.99
+    uncapped: 60.67
   coverage:
     artifact_dirs: 39
     catalog_earned: 71.5
@@ -436,12 +562,12 @@ score:
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 70.2
     contract_governance: 18.2
     contract_quality: 59.4
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 76.7
     operational_transparency: 59.5
   jurisdiction:
@@ -471,8 +597,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

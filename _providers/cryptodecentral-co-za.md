@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -27,11 +28,12 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-28'
+  score: 25.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -49,18 +51,8 @@ agentic_access:
   operation_count: 14
   slug: cryptodecentral-co-za-agentic-access
   summary_line: 14 operations · 1 acting
-api_count: 1
+api_count: 2
 apis:
-- baseURL: https://cryptodecentral.co.za
-  baseurl_source: declared
-  description: The content API from CryptoDecentral — 4 operation(s) for content.
-  name: CryptoDecentral Content API
-  slug: cryptodecentral-co-za-content-api
-- baseURL: https://cryptodecentral.co.za
-  baseurl_source: declared
-  description: The directory API from CryptoDecentral — 4 operation(s) for directory.
-  name: CryptoDecentral Directory API
-  slug: cryptodecentral-co-za-directory-api
 - baseURL: https://cryptodecentral.co.za
   baseurl_source: declared
   description: The discovery API from CryptoDecentral — 4 operation(s) for discovery.
@@ -71,8 +63,38 @@ apis:
   description: The meta API from CryptoDecentral — 2 operation(s) for meta.
   name: CryptoDecentral Meta API
   slug: cryptodecentral-co-za-meta-api
-artifact_total: 16
+- baseURL: https://cryptodecentral.co.za
+  baseurl_source: declared
+  description: The content API from CryptoDecentral, for content.
+  name: CryptoDecentral Content API
+  slug: cryptodecentral-co-za-content-api
+- baseURL: https://cryptodecentral.co.za
+  baseurl_source: declared
+  description: The directory API from CryptoDecentral, for directory.
+  name: CryptoDecentral Directory API
+  slug: cryptodecentral-co-za-directory-api
+artifact_total: 17
 common:
+- group: other
+  href: https://artifacts.apis.io/cryptodecentral-co-za/capabilities/cryptodecentral-co-za-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cryptodecentral-co-za-capability-edges.yml
+- group: build
+  href: https://artifacts.apis.io/cryptodecentral-co-za/mcp/cryptodecentral-co-za-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/cryptodecentral-co-za-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/cryptodecentral-co-za/mcp/cryptodecentral-co-za-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/cryptodecentral-co-za-mcp.yml
+- group: build
+  href: https://artifacts.apis.io/cryptodecentral-co-za/integrations/cryptodecentral-co-za-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/cryptodecentral-co-za-integration-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cryptodecentral-co-za/agentic-access/cryptodecentral-co-za-agentic-access.yml
   title: ''
@@ -176,6 +198,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://cryptodecentral.co.za/legal/privacy
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://cryptodecentral.co.za/.well-known/agent-skills/index.json
 created: '2026-11-04'
 description: CryptoDecentral provides education on self‑custody, privacy money, Nostr, Autonomi, permissionless markets, and decentralized AI. It offers tools for a sovereign internet without custody, swaps, or financial advice, aiming to empower users with knowledge and open‑source resources across privacy, decentralized finance, and emerging web technologies.
 json_schemas:
@@ -203,34 +229,38 @@ jsonld:
   property_count: 26
   slug: cryptodecentral-co-za-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at cryptodecentral.co.za over streamable HTTP; 18 tools listed.
+  name: CryptoDecentral Sovereign MCP
+  slug: cryptodecentral-sovereign-mcp
 modified: '2026-11-04'
 name: CryptoDecentral
 nav: Providers
 network: true
-overview: 'CryptoDecentral publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Content API, Directory API, Discovery API, and 1 more. Tagged areas include Cryptocurrency, Decentralization, Privacy, Education, and Sovereign Internet.
+overview: 'CryptoDecentral publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Discovery API, Meta API, Content API, and 1 more. Tagged areas include Cryptocurrency, Decentralization, Privacy, Education, and Sovereign Internet.
 
 
   The CryptoDecentral catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CryptoDecentral''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, and 16 more developer resources.'
-random_paper: 6
+  CryptoDecentral''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, and 21 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
-  effective_rule_count: 82
+  effective_rule_count: 78
   extends:
   - spectral:oas
   name: CryptoDecentral API Rules
-  rule_count: 41
+  rule_count: 37
   severity_counts:
-    error: 39
+    error: 35
     hint: 0
     info: 1
     warn: 1
   slug: cryptodecentral-co-za-rules
 score:
   band: thin
-  composite: 35.9
+  composite: 37.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -245,23 +275,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.21
+    base: 38.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.95
+    uncapped: 37.14
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 8.5
     contract_governance: 22.0
-    contract_quality: 58.6
-    developer_ergonomics: 47.0
-    discoverability: 69.6
+    contract_quality: 63.4
+    developer_ergonomics: 45.9
+    discoverability: 71.7
     operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -276,9 +306,9 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 4
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
@@ -286,8 +316,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

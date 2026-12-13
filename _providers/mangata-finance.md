@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 0
 artifact_total: 1
 common:
@@ -92,7 +91,7 @@ overview: 'Mangata Finance is profiled on the [APIs.io](https://apis.io/) networ
 
 
   Mangata Finance''s developer surface includes documentation, engineering blog, and 6 more developer resources.'
-random_paper: 16
+random_paper: 14
 score:
   band: minimal
   composite: 6.9
@@ -123,15 +122,14 @@ score:
     discoverability: 55.4
     operational_transparency: 4.8
   previous_composite: 6.9
-  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

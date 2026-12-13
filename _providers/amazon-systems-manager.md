@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.5
-  scored_at: '2026-11-28'
+  score: 44.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 109
   human_in_the_loop: 3
@@ -56,66 +58,230 @@ apis:
   baseurl_source: declared
   description: Operations for managing automation executions.
   name: Amazon Systems Manager Automation API
+  phrasing_intents:
+  - id: StartAutomationExecution
+    intent: Run an Automation runbook
+    question: How do I kick off a Systems Manager Automation runbook?
+  phrasing_ops: 1
   slug: amazon-systems-manager-automation-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: Operations for managing SSM documents.
   name: Amazon Systems Manager Documents API
+  phrasing_intents:
+  - id: CreateDocument
+    intent: Create an SSM document
+    question: How do I define a new Systems Manager document for running commands on managed nodes?
+  - id: DeleteDocument
+    intent: Delete an SSM document
+    question: How do I remove an SSM document and its associations from my account?
+  - id: DescribeDocument
+    intent: Describe an SSM document
+    question: What is the type and version of an SSM document?
+  - id: GetDocument
+    intent: Get an SSM document's content
+    question: How do I fetch the actual content of an SSM document?
+  - id: ListDocuments
+    intent: List SSM documents
+    question: Which SSM documents exist in my account and region?
+  - id: UpdateDocument
+    intent: Update an SSM document
+    question: How do I change the content of an existing SSM document?
+  phrasing_ops: 6
   slug: amazon-systems-manager-documents-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: Operations for managing instance information.
   name: Amazon Systems Manager Managed Instances API
+  phrasing_intents:
+  - id: DeregisterManagedInstance
+    intent: Deregister a managed instance
+    question: How do I remove an on-premises server from SSM managed instances?
+  - id: DescribeInstanceInformation
+    intent: Get information about managed instances
+    question: What is the SSM Agent version and association status of my managed nodes?
+  phrasing_ops: 2
   slug: amazon-systems-manager-managed-instances-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: Operations for managing parameters.
   name: Amazon Systems Manager Parameter Store API
+  phrasing_intents:
+  - id: GetParameter
+    intent: Get a parameter value
+    question: How do I read the value of a parameter stored in SSM Parameter Store?
+  - id: PutParameter
+    intent: Create or update a parameter
+    question: How do I store a configuration value in Parameter Store?
+  phrasing_ops: 2
   slug: amazon-systems-manager-parameter-store-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: Operations for running commands on managed instances.
   name: Amazon Systems Manager Run Command API
+  phrasing_intents:
+  - id: ListCommands
+    intent: List Run Command requests
+    question: Which Run Command requests have been issued against my managed nodes?
+  - id: SendCommand
+    intent: Run a command on managed nodes
+    question: How do I run a shell command on a managed node?
+  phrasing_ops: 2
   slug: amazon-systems-manager-run-command-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: The Systems Manager Activation API from Amazon Systems Manager — 3 operation(s) for systems manager activation.
   name: Amazon Systems Manager Systems Manager Activation API
+  phrasing_intents:
+  - id: CreateActivation
+    intent: Create an activation for on-premises nodes
+    question: How do I register on-premises servers with Systems Manager using an activation code?
+  - id: DeleteActivation
+    intent: Delete an activation
+    question: Can I delete an activation I no longer need?
+  - id: DescribeActivations
+    intent: Describe activations
+    question: Which activations exist and when do they expire?
+  phrasing_ops: 3
   slug: amazon-systems-manager-activation-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: The Systems Manager Association API from Amazon Systems Manager — 5 operation(s) for systems manager association.
   name: Amazon Systems Manager Systems Manager Association API
+  phrasing_intents:
+  - id: CreateAssociation
+    intent: Create a State Manager association
+    question: How do I make sure anti-virus software runs on my managed nodes?
+  - id: DeleteAssociation
+    intent: Delete a State Manager association
+    question: How do I stop a configuration document from running on a managed node?
+  - id: DescribeAssociation
+    intent: Describe a State Manager association
+    question: What document and schedule does a given association use?
+  - id: ListAssociations
+    intent: List State Manager associations
+    question: Which associations exist in my account?
+  - id: UpdateAssociation
+    intent: Update a State Manager association
+    question: How do I change the schedule of an existing association?
+  phrasing_ops: 5
   slug: amazon-systems-manager-association-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: The Systems Manager Automation Execution API from Amazon Systems Manager — 3 operation(s) for systems manager automation execution.
   name: Amazon Systems Manager Systems Manager Automation Execution API
+  phrasing_intents:
+  - id: DescribeAutomationExecutions
+    intent: List Automation executions
+    question: Which Systems Manager Automation runs have finished or are still running?
+  - id: GetAutomationExecution
+    intent: Get an Automation execution
+    question: What status is a particular Automation runbook execution in?
+  - id: StartAutomationExecution
+    intent: Run an Automation runbook
+    question: How do I kick off a Systems Manager Automation runbook?
+  - id: StopAutomationExecution
+    intent: Stop a running Automation
+    question: How do I stop an Automation run that is still in progress?
+  phrasing_ops: 4
   slug: amazon-systems-manager-automation-execution-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: The Systems Manager Cloud Connector API from Amazon Systems Manager — 6 operation(s) for systems manager cloud connector.
   name: Amazon Systems Manager Systems Manager Cloud Connector API
+  phrasing_intents:
+  - id: CreateCloudConnector
+    intent: Create a cloud connector
+    question: How do I connect Systems Manager to a third-party cloud environment?
+  - id: DeleteCloudConnector
+    intent: Delete a cloud connector
+    question: How do I remove a cloud connector I no longer use?
+  - id: GetCloudConnector
+    intent: Get a cloud connector's details
+    question: What configuration and status does a specific cloud connector have?
+  - id: ListCloudConnectors
+    intent: List cloud connectors
+    question: Which cloud connectors exist in my account and region?
+  - id: UpdateCloudConnector
+    intent: Update a cloud connector
+    question: How do I change the configuration of an existing cloud connector?
+  - id: ValidateCloudConnector
+    intent: Validate a cloud connector
+    question: Is my cloud connector's configuration and connectivity working?
+  phrasing_ops: 6
   slug: amazon-systems-manager-cloud-connector-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: The Systems Manager Inventory API from Amazon Systems Manager — 3 operation(s) for systems manager inventory.
   name: Amazon Systems Manager Systems Manager Inventory API
+  phrasing_intents:
+  - id: DeleteInventory
+    intent: Delete custom inventory data or schema
+    question: How do I remove all collected data for a custom inventory type?
+  - id: GetInventory
+    intent: Query inventory data for managed nodes
+    question: How do I see the inventory data for my managed instances?
+  - id: PutInventory
+    intent: Bulk update custom inventory items
+    question: How do I add or update custom inventory items on managed nodes?
+  phrasing_ops: 3
   slug: amazon-systems-manager-inventory-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: The Systems Manager Maintenance Window API from Amazon Systems Manager — 6 operation(s) for systems manager maintenance window.
   name: Amazon Systems Manager Systems Manager Maintenance Window API
+  phrasing_intents:
+  - id: CreateMaintenanceWindow
+    intent: Create a maintenance window
+    question: How do I schedule recurring maintenance tasks on my managed nodes?
+  - id: DeleteMaintenanceWindow
+    intent: Delete a maintenance window
+    question: How do I remove a maintenance window I no longer need?
+  - id: DescribeMaintenanceWindows
+    intent: List maintenance windows
+    question: Which maintenance windows exist in my account?
+  - id: DescribeMaintenanceWindowsForTarget
+    intent: Find maintenance windows a target belongs to
+    question: Which maintenance windows is a given managed node associated with?
+  - id: GetMaintenanceWindow
+    intent: Get a maintenance window
+    question: What schedule and cutoff does a specific maintenance window have?
+  - id: UpdateMaintenanceWindow
+    intent: Update a maintenance window
+    question: How do I change the schedule of an existing maintenance window?
+  phrasing_ops: 6
   slug: amazon-systems-manager-maintenance-window-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: The Systems Manager Maintenance Window Execution API from Amazon Systems Manager — 3 operation(s) for systems manager maintenance window execution.
   name: Amazon Systems Manager Systems Manager Maintenance Window Execution API
+  phrasing_intents:
+  - id: CancelMaintenanceWindowExecution
+    intent: Cancel a running maintenance window execution
+    question: How do I stop a maintenance window that is already in progress?
+  - id: DescribeMaintenanceWindowExecutions
+    intent: List executions of a maintenance window
+    question: Which executions have run for a maintenance window?
+  - id: GetMaintenanceWindowExecution
+    intent: Get a maintenance window execution
+    question: What happened during one specific maintenance window execution?
+  phrasing_ops: 3
   slug: amazon-systems-manager-maintenance-window-execution-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: The Systems Manager Maintenance Window Task API from Amazon Systems Manager — 3 operation(s) for systems manager maintenance window task.
   name: Amazon Systems Manager Systems Manager Maintenance Window Task API
+  phrasing_intents:
+  - id: DescribeMaintenanceWindowTasks
+    intent: List tasks in a maintenance window
+    question: Which tasks are scheduled in a given maintenance window?
+  - id: GetMaintenanceWindowTask
+    intent: Get one maintenance window task
+    question: What are the details of a single task in a maintenance window?
+  - id: UpdateMaintenanceWindowTask
+    intent: Update a maintenance window task
+    question: How do I change the targets or priority of a maintenance window task?
+  phrasing_ops: 3
   slug: amazon-systems-manager-maintenance-window-task-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
@@ -126,101 +292,432 @@ apis:
   baseurl_source: declared
   description: The Systems Manager Ops Item API from Amazon Systems Manager — 5 operation(s) for systems manager ops item.
   name: Amazon Systems Manager Systems Manager Ops Item API
+  phrasing_intents:
+  - id: CreateOpsItem
+    intent: Create an OpsItem for an incident
+    question: How do I open an OpsItem for a system outage in OpsCenter?
+  - id: DeleteOpsItem
+    intent: Delete an OpsItem
+    question: Can I delete an OpsItem I opened by mistake?
+  - id: DescribeOpsItems
+    intent: List OpsItems
+    question: Which OpsItems are open across my accounts?
+  - id: GetOpsItem
+    intent: Get an OpsItem
+    question: What is the status and description of a specific OpsItem?
+  - id: UpdateOpsItem
+    intent: Update an OpsItem
+    question: How do I change the status of an OpsItem?
+  phrasing_ops: 5
   slug: amazon-systems-manager-ops-item-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: The Systems Manager Ops Item Related Item API from Amazon Systems Manager — 3 operation(s) for systems manager ops item related item.
   name: Amazon Systems Manager Systems Manager Ops Item Related Item API
+  phrasing_intents:
+  - id: AssociateOpsItemRelatedItem
+    intent: Associate an incident or analysis with an OpsItem
+    question: How do I link an Incident Manager incident to an OpsItem?
+  - id: DisassociateOpsItemRelatedItem
+    intent: Remove a related item from an OpsItem
+    question: Can I unlink an incident from a Systems Manager OpsItem?
+  - id: ListOpsItemRelatedItems
+    intent: List related items on an OpsItem
+    question: What incidents or analyses are linked to an OpsItem?
+  phrasing_ops: 3
   slug: amazon-systems-manager-ops-item-related-item-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: The Systems Manager Ops Metadata API from Amazon Systems Manager — 5 operation(s) for systems manager ops metadata.
   name: Amazon Systems Manager Systems Manager Ops Metadata API
+  phrasing_intents:
+  - id: CreateOpsMetadata
+    intent: Create operational metadata for an application
+    question: How do I register a new application in Application Manager with its metadata?
+  - id: DeleteOpsMetadata
+    intent: Delete operational metadata for an application
+    question: How do I remove the operational metadata from an application?
+  - id: GetOpsMetadata
+    intent: Get operational metadata for an application
+    question: What operational metadata is stored for an application?
+  - id: ListOpsMetadata
+    intent: List operational metadata for applications
+    question: Which applications have operational metadata in Application Manager?
+  - id: UpdateOpsMetadata
+    intent: Update operational metadata for an application
+    question: How do I edit the operational metadata of an application?
+  phrasing_ops: 5
   slug: amazon-systems-manager-ops-metadata-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: The Systems Manager Parameter API from Amazon Systems Manager — 5 operation(s) for systems manager parameter.
   name: Amazon Systems Manager Systems Manager Parameter API
+  phrasing_intents:
+  - id: DeleteParameter
+    intent: Delete a single parameter
+    question: How do I delete one parameter from Parameter Store?
+  - id: DeleteParameters
+    intent: Delete several parameters at once
+    question: Can I delete a batch of parameters in one call?
+  - id: DescribeParameters
+    intent: List parameters in the account
+    question: Which parameters exist in my account?
+  - id: GetParameter
+    intent: Get one parameter's value
+    question: How do I read the value of a single parameter?
+  - id: GetParameters
+    intent: Get several parameters' values
+    question: Can I fetch the values of multiple parameters in one request?
+  - id: GetParametersByPath
+    intent: Get parameters under a path
+    question: How do I read all parameters under a hierarchy path?
+  - id: PutParameter
+    intent: Create or update a parameter
+    question: How do I store a configuration value in Parameter Store?
+  phrasing_ops: 7
   slug: amazon-systems-manager-parameter-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: The Systems Manager Patch Baseline API from Amazon Systems Manager — 8 operation(s) for systems manager patch baseline.
   name: Amazon Systems Manager Systems Manager Patch Baseline API
+  phrasing_intents:
+  - id: CreatePatchBaseline
+    intent: Create a patch baseline
+    question: How do I create a new patch baseline for Windows or Linux nodes?
+  - id: DeletePatchBaseline
+    intent: Delete a patch baseline
+    question: How do I delete a patch baseline I no longer use?
+  - id: DeregisterPatchBaselineForPatchGroup
+    intent: Remove a patch group from a baseline
+    question: How do I stop a patch group from using a particular baseline?
+  - id: DescribePatchBaselines
+    intent: List patch baselines
+    question: Which patch baselines exist in my account?
+  - id: GetPatchBaseline
+    intent: Get a patch baseline
+    question: What patches and approval rules does a specific baseline contain?
+  - id: GetPatchBaselineForPatchGroup
+    intent: Find the baseline a patch group uses
+    question: Which baseline is assigned to a given patch group?
+  - id: RegisterPatchBaselineForPatchGroup
+    intent: Assign a baseline to a patch group
+    question: How do I apply a baseline to a new patch group?
+  - id: UpdatePatchBaseline
+    intent: Update an existing patch baseline
+    question: How do I change the approved patches on a baseline I already created?
+  phrasing_ops: 8
   slug: amazon-systems-manager-patch-baseline-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: The Systems Manager Resource Data Sync API from Amazon Systems Manager — 4 operation(s) for systems manager resource data sync.
   name: Amazon Systems Manager Systems Manager Resource Data Sync API
+  phrasing_intents:
+  - id: CreateResourceDataSync
+    intent: Create a resource data sync
+    question: How do I sync Systems Manager Inventory data from many Regions into one S3 bucket?
+  - id: DeleteResourceDataSync
+    intent: Delete a resource data sync
+    question: How do I stop syncing data to an S3 bucket by deleting the sync configuration?
+  - id: ListResourceDataSync
+    intent: List resource data syncs
+    question: Which resource data syncs have I configured, and what was the last sync status?
+  - id: UpdateResourceDataSync
+    intent: Update a resource data sync
+    question: Can I change the source of a SyncFromSource resource data sync after it's created?
+  phrasing_ops: 4
   slug: amazon-systems-manager-resource-data-sync-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: The Systems Manager Resource Policy API from Amazon Systems Manager — 3 operation(s) for systems manager resource policy.
   name: Amazon Systems Manager Systems Manager Resource Policy API
+  phrasing_intents:
+  - id: DeleteResourcePolicy
+    intent: Delete a Systems Manager resource policy
+    question: How do I revoke a cross-account policy on an SSM parameter?
+  - id: GetResourcePolicies
+    intent: List Systems Manager resource policies
+    question: Which IAM accounts are allowed to manage my SSM parameter?
+  - id: PutResourcePolicy
+    intent: Create or update a Systems Manager resource policy
+    question: How do I share an SSM parameter with another AWS account?
+  phrasing_ops: 3
   slug: amazon-systems-manager-resource-policy-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: The Systems Manager Service Setting API from Amazon Systems Manager — 3 operation(s) for systems manager service setting.
   name: Amazon Systems Manager Systems Manager Service Setting API
+  phrasing_intents:
+  - id: GetServiceSetting
+    intent: Get an SSM service setting
+    question: Is a particular SSM service setting enabled in my account?
+  - id: ResetServiceSetting
+    intent: Reset an SSM service setting to default
+    question: How do I reset a service setting back to its default value?
+  - id: UpdateServiceSetting
+    intent: Update an SSM service setting
+    question: How do I turn on a paid SSM feature by changing its setting?
+  - id: GetServiceSettings
+    intent: List Quick Setup service settings
+    question: Which Quick Setup settings are configured in my account?
+  - id: UpdateServiceSettings
+    intent: Update Quick Setup settings
+    question: How do I change the Explorer enabling role for Quick Setup?
+  phrasing_ops: 5
   slug: amazon-systems-manager-service-setting-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: The Systems Manager Tag API from Amazon Systems Manager — 3 operation(s) for systems manager tag.
   name: Amazon Systems Manager Systems Manager Tag API
+  phrasing_intents:
+  - id: AddTagsToResource
+    intent: Add tags to a Systems Manager resource
+    question: How do I tag a maintenance window or parameter store parameter with owner and environment tags?
+  - id: ListTagsForResource
+    intent: List tags on a resource by type and ID
+    question: What tags are assigned to a specific maintenance window by its ID?
+  - id: RemoveTagsFromResource
+    intent: Remove tag keys from a resource
+    question: How do I remove the environment tag from a maintenance window?
+  - id: ListTagsForResource
+    intent: List tags on a resource by ARN
+    question: Which tags are assigned to an SAP HANA application registered in Systems Manager for SAP?
+  - id: TagResource
+    intent: Tag an AppConfig resource with key-value metadata
+    question: How do I tag an AppConfig application so I can group it by owner?
+  - id: UntagResource
+    intent: Remove tags from an AppConfig resource
+    question: How do I remove the owner tag from an AppConfig application?
+  - id: TagResource
+    intent: Tag a Systems Manager for SAP resource
+    question: How do I tag an SAP HANA application registered in Systems Manager for SAP?
+  - id: ListTagsForResource
+    intent: List tags on a Systems Manager for SAP resource
+    question: What tags are on an SAP HANA application registered in Systems Manager for SAP?
+  phrasing_ops: 10
   slug: amazon-systems-manager-tag-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: The Systems Manager Applications API from Amazon Systems Manager — 2 operation(s) for systems manager applications.
   name: Amazon Systems Manager Systems Manager Applications API
+  phrasing_intents:
+  - id: CreateApplication
+    intent: Create an AppConfig application
+    question: How do I create a folder-like application in AppConfig?
+  - id: ListApplications
+    intent: List AppConfig applications
+    question: Which applications exist in my AppConfig account?
+  - id: DeleteApplication
+    intent: Delete an AppConfig application
+    question: Can I delete an application I no longer use in AppConfig?
+  - id: GetApplication
+    intent: Get an AppConfig application
+    question: What is the name and description of a particular AppConfig application?
+  - id: UpdateApplication
+    intent: Update an AppConfig application
+    question: Can I rename an existing AppConfig application?
+  phrasing_ops: 5
   slug: amazon-systems-manager-applications-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: The Systems Manager Configurationmanager API from Amazon Systems Manager — 2 operation(s) for systems manager configurationmanager.
   name: Amazon Systems Manager Systems Manager Configurationmanager API
+  phrasing_intents:
+  - id: CreateConfigurationManager
+    intent: Create a Quick Setup configuration manager
+    question: How do I create a Quick Setup configuration manager for my desired state configurations?
+  - id: DeleteConfigurationManager
+    intent: Delete a Quick Setup configuration manager
+    question: How do I remove a Quick Setup configuration manager?
+  - id: GetConfigurationManager
+    intent: Get a Quick Setup configuration manager
+    question: What configuration definitions does a Quick Setup configuration manager deploy?
+  - id: UpdateConfigurationManager
+    intent: Update a Quick Setup configuration manager
+    question: How do I rename or redescribe an existing Quick Setup configuration manager?
+  phrasing_ops: 4
   slug: amazon-systems-manager-configurationmanager-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: The Systems Manager Configurationprofiles API from Amazon Systems Manager — 2 operation(s) for systems manager configurationprofiles.
   name: Amazon Systems Manager Systems Manager Configurationprofiles API
+  phrasing_intents:
+  - id: CreateConfigurationProfile
+    intent: Create a configuration profile
+    question: How do I tell AppConfig where to read my application's configuration from?
+  - id: ListConfigurationProfiles
+    intent: List an application's configuration profiles
+    question: Which configuration profiles exist for my AppConfig application?
+  - id: DeleteConfigurationProfile
+    intent: Delete a configuration profile
+    question: How do I delete a configuration profile from an application?
+  - id: GetConfigurationProfile
+    intent: Get a configuration profile
+    question: What location and retrieval role does a specific configuration profile use?
+  - id: UpdateConfigurationProfile
+    intent: Update a configuration profile
+    question: Can I change the validators on an existing configuration profile?
+  phrasing_ops: 5
   slug: amazon-systems-manager-configurationprofiles-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: The Systems Manager Deployments API from Amazon Systems Manager — 2 operation(s) for systems manager deployments.
   name: Amazon Systems Manager Systems Manager Deployments API
+  phrasing_intents:
+  - id: GetDeployment
+    intent: Get an AppConfig deployment
+    question: What configuration version was deployed in a particular AppConfig deployment?
+  - id: StopDeployment
+    intent: Stop or revert an AppConfig deployment
+    question: How do I stop a deployment that is still deploying?
+  - id: ListDeployments
+    intent: List deployments in an AppConfig environment
+    question: Which deployments have been made to an AppConfig environment?
+  - id: StartDeployment
+    intent: Start a new AppConfig deployment
+    question: How do I deploy a new configuration version to an AppConfig environment?
+  phrasing_ops: 4
   slug: amazon-systems-manager-deployments-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: The Systems Manager Deploymentstrategies API from Amazon Systems Manager — 2 operation(s) for systems manager deploymentstrategies.
   name: Amazon Systems Manager Systems Manager Deploymentstrategies API
+  phrasing_intents:
+  - id: CreateDeploymentStrategy
+    intent: Create a deployment strategy
+    question: How do I define a rolling deployment strategy that grows by a fixed percentage each interval?
+  - id: ListDeploymentStrategies
+    intent: List deployment strategies
+    question: Which deployment strategies are defined for rolling out configurations?
+  - id: GetDeploymentStrategy
+    intent: Get a deployment strategy
+    question: What growth factor and bake time does a specific deployment strategy use?
+  - id: UpdateDeploymentStrategy
+    intent: Update a deployment strategy
+    question: Can I change the growth factor of an existing deployment strategy?
+  phrasing_ops: 4
   slug: amazon-systems-manager-deploymentstrategies-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: The Systems Manager Environments API from Amazon Systems Manager — 2 operation(s) for systems manager environments.
   name: Amazon Systems Manager Systems Manager Environments API
+  phrasing_intents:
+  - id: CreateEnvironment
+    intent: Create an environment
+    question: How do I add a Production or Beta environment to an application?
+  - id: ListEnvironments
+    intent: List an application's environments
+    question: Which environments exist for my AppConfig application?
+  - id: DeleteEnvironment
+    intent: Delete an environment
+    question: How do I remove an environment I no longer use?
+  - id: GetEnvironment
+    intent: Get an environment
+    question: What monitors and description does an environment have?
+  - id: UpdateEnvironment
+    intent: Update an environment
+    question: Can I rename an environment or change its monitors?
+  phrasing_ops: 5
   slug: amazon-systems-manager-environments-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: The Systems Manager Experimentdefinitions API from Amazon Systems Manager — 3 operation(s) for systems manager experimentdefinitions.
   name: Amazon Systems Manager Systems Manager Experimentdefinitions API
+  phrasing_intents:
+  - id: CreateExperimentDefinition
+    intent: Create an experiment definition
+    question: How do I define a feature flag experiment in AppConfig?
+  - id: DeleteExperimentDefinition
+    intent: Delete or archive an experiment definition
+    question: How do I permanently delete an experiment definition?
+  - id: GetExperimentDefinition
+    intent: Get an experiment definition
+    question: What treatments and control does an experiment definition use?
+  - id: UpdateExperimentDefinition
+    intent: Update an experiment definition
+    question: Can I change the treatments on an experiment definition?
+  - id: ListExperimentDefinitions
+    intent: List experiment definitions
+    question: Which feature flag experiments exist in my account?
+  phrasing_ops: 5
   slug: amazon-systems-manager-experimentdefinitions-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: The Systems Manager Experimentruns API from Amazon Systems Manager — 2 operation(s) for systems manager experimentruns.
   name: Amazon Systems Manager Systems Manager Experimentruns API
+  phrasing_intents:
+  - id: GetExperimentRun
+    intent: Get an experiment run
+    question: What status is a particular experiment run in?
+  - id: ListExperimentRuns
+    intent: List experiment runs for a definition
+    question: Which experiment runs have been run for a given experiment definition?
+  - id: StartExperimentRun
+    intent: Start an experiment run
+    question: How do I start an experiment run that delivers treatments to my production users?
+  phrasing_ops: 3
   slug: amazon-systems-manager-experimentruns-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: The Systems Manager Extensionassociations API from Amazon Systems Manager — 2 operation(s) for systems manager extensionassociations.
   name: Amazon Systems Manager Systems Manager Extensionassociations API
+  phrasing_intents:
+  - id: CreateExtensionAssociation
+    intent: Associate an extension with an AppConfig resource
+    question: How do I get deployment events sent to an SNS topic when a configuration is deployed?
+  - id: ListExtensionAssociations
+    intent: List AppConfig extension associations
+    question: Which extensions are associated with my AppConfig application or environment?
+  - id: DeleteExtensionAssociation
+    intent: Delete an AppConfig extension association
+    question: How do I stop an extension from running on a resource without deleting the extension?
+  - id: GetExtensionAssociation
+    intent: Get an AppConfig extension association
+    question: What parameters are set on a specific extension association?
+  - id: UpdateExtensionAssociation
+    intent: Update an association between an extension and an instance
+    question: How do I change the parameters of an extension association on an instance?
+  phrasing_ops: 5
   slug: amazon-systems-manager-extensionassociations-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: The Systems Manager Extensions API from Amazon Systems Manager — 2 operation(s) for systems manager extensions.
   name: Amazon Systems Manager Systems Manager Extensions API
+  phrasing_intents:
+  - id: CreateExtension
+    intent: Create an AppConfig extension
+    question: How do I create a custom extension that runs logic during an AppConfig deployment?
+  - id: ListExtensions
+    intent: List AppConfig extensions
+    question: Which custom and AWS-authored AppConfig extensions exist in my account?
+  - id: DeleteExtension
+    intent: Delete an AppConfig extension
+    question: How do I delete an AppConfig extension I no longer use?
+  - id: GetExtension
+    intent: Get an AppConfig extension
+    question: What actions and parameters does a particular AppConfig extension define?
+  - id: UpdateExtension
+    intent: Update an AppConfig extension
+    question: Can I change the actions or parameters of an existing AppConfig extension?
+  phrasing_ops: 5
   slug: amazon-systems-manager-extensions-api
 - baseURL: https://ssm.amazonaws.com
   baseurl_source: declared
   description: The Systems Manager Hostedconfigurationversions API from Amazon Systems Manager — 2 operation(s) for systems manager hostedconfigurationversions.
   name: Amazon Systems Manager Systems Manager Hostedconfigurationversions API
+  phrasing_intents:
+  - id: CreateHostedConfigurationVersion
+    intent: Create a hosted configuration version
+    question: How do I upload a new configuration to AppConfig?
+  - id: ListHostedConfigurationVersions
+    intent: List hosted configuration versions
+    question: What versions of a configuration are stored in an AppConfig hosted store?
+  - id: DeleteHostedConfigurationVersion
+    intent: Delete a hosted configuration version
+    question: How do I remove an old version from an AppConfig hosted store?
+  - id: GetHostedConfigurationVersion
+    intent: Get a hosted configuration version
+    question: What content does a specific hosted configuration version contain?
+  phrasing_ops: 4
   slug: amazon-systems-manager-hostedconfigurationversions-api
 artifact_total: 248
 collections:
@@ -1101,7 +1598,7 @@ plans:
 - name: Amazon Systems Manager Price Estimates
   plan_count: 0
   slug: amazon-systems-manager-price-estimates
-random_paper: 23
+random_paper: 19
 rate_limits:
 - limit_count: 5
   name: Amazon Systems Manager Rate Limits
@@ -1144,7 +1641,7 @@ rules:
   slug: amazon-systems-manager-spectral-rules
 score:
   band: exemplar
-  composite: 74.3
+  composite: 74.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1159,22 +1656,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 70.87
+    base: 71.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.31
+    uncapped: 74.5
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 76.0
     catalog_earned_first_party: 12.0
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 95.7
     contract_governance: 31.8
-    contract_quality: 77.5
-    developer_ergonomics: 70.2
+    contract_quality: 77.7
+    developer_ergonomics: 70.9
     discoverability: 80.0
     operational_transparency: 50.0
   previous_composite: 74.3
@@ -1184,8 +1681,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 97.1
-      total: 35
+      marker_coverage: 100.0
+      total: 34
     mcp: first-party
   regulatory:
     applies: true
@@ -1193,8 +1690,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

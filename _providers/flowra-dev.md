@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-28'
+  score: 33.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 83
   human_in_the_loop: 2
@@ -147,6 +149,11 @@ apis:
   slug: flowra-dev-workflow-agent-api
 artifact_total: 95
 common:
+- group: other
+  href: https://artifacts.apis.io/flowra-dev/capabilities/flowra-dev-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/flowra-dev-capability-edges.yml
 - group: start
   title: ''
   type: GettingStarted
@@ -308,6 +315,18 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/flowradev
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/flowradev/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.flowra.dev/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.flowra.dev/.well-known/skills/index.json
 created: '2026-11-08'
 description: Flowra provides an AI‑driven platform that lets users create intelligent agents and automated workflows from a single natural‑language sentence. The service connects to over a thousand applications, enabling approval of risky steps, scheduling, and execution across messengers, websites, and custom integrations. Flowra’s low‑code environment empowers both technical and non‑technical teams to build, test, and deploy AI agents that streamline business processes, improve productivity, and reduce manual effort.
 image: https://flowra.dev/og.jpg
@@ -526,12 +545,12 @@ overview: 'Flowra publishes 1 API contract, indexed on the [APIs.io](https://api
   The Flowra catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Flowra''s developer surface includes getting-started guide, API reference, CLI, authentication, documentation, support, engineering blog, and 28 more developer resources.'
+  Flowra''s developer surface includes getting-started guide, API reference, CLI, authentication, documentation, support, engineering blog, and 32 more developer resources.'
 plans:
 - name: Flowra Plans Pricing
   plan_count: 3
   slug: flowra-dev-plans-pricing
-random_paper: 1
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -547,7 +566,7 @@ rules:
   slug: flowra-dev-rules
 score:
   band: strong
-  composite: 62.2
+  composite: 57.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -562,24 +581,24 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 58.73
+    base: 53.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.21
+    uncapped: 57.08
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -5.1
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 73.0
-    developer_ergonomics: 73.2
+    developer_ergonomics: 50.6
     discoverability: 83.9
-    operational_transparency: 19.0
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -603,12 +622,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 22.2
+screenshot: https://apis.io/screenshots/flowra-dev/flowra-dev-2026-12-08T210100.png
 security:
 - kind: authentication
   name: Flowra Authentication

@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.3
-  scored_at: '2026-11-28'
+  score: 25.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 350
   human_in_the_loop: 6
@@ -60,271 +62,1246 @@ apis:
   baseurl_source: declared
   description: The admin API from Windmill — 6 operation(s) for admin.
   name: Windmill Admin API
+  phrasing_intents:
+  - id: getUser
+    intent: Get a workspace user
+    question: How do I look up a user's profile in my workspace?
+  - id: updateUser
+    intent: Update a workspace user
+    question: How do I make a user an admin or disable them?
+  - id: deleteUser
+    intent: Delete a workspace user
+    question: How do I permanently remove a user from my workspace?
+  - id: offboardPreview
+    intent: Preview offboarding a user
+    question: What would happen to a user's objects if I offboard them?
+  - id: offboardWorkspaceUser
+    intent: Offboard a user and reassign their objects
+    question: How do I offboard a departing employee and reassign their objects?
+  - id: convertUserToGroup
+    intent: Convert a manual user to a group user
+    question: How do I turn a manual user into a group user?
+  phrasing_ops: 6
   slug: windmill-admin-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The agent_workers API from Windmill — 5 operation(s) for agent_workers.
   name: Windmill Agent Workers API
+  phrasing_intents:
+  - id: createAgentToken
+    intent: Create an agent worker token
+    question: How do I issue a new token for an agent worker group?
+  - id: blacklistAgentToken
+    intent: Blacklist an agent worker token
+    question: How do I revoke an agent worker token?
+  - id: removeBlacklistAgentToken
+    intent: Unblacklist an agent worker token
+    question: How do I lift the blacklist on an agent worker token?
+  - id: listBlacklistedAgentTokens
+    intent: List blacklisted agent worker tokens
+    question: Which agent worker tokens have been blacklisted?
+  - id: getMinVersion
+    intent: Get the minimum agent worker version
+    question: What is the oldest agent worker version across all workers?
+  phrasing_ops: 5
   slug: windmill-agent-workers-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The app API from Windmill — 30 operation(s) for app.
   name: Windmill App API
+  phrasing_intents:
+  - id: listHubApps
+    intent: List apps from the app hub
+    question: Which apps are available in the Windmill app hub?
+  - id: getHubAppById
+    intent: Get an app from the app hub
+    question: How do I fetch one app from the app hub by its ID?
+  - id: getHubRawAppById
+    intent: Get raw app data from the hub
+    question: Can I get the raw JavaScript and CSS of an app from the hub?
+  - id: getPublicAppByCustomPath
+    intent: Get a public app by its custom path
+    question: How do I open a public app using its custom path?
+  - id: getRawAppData
+    intent: Get raw app data by secret
+    question: How do I fetch the raw JavaScript and CSS of an app using its secret?
+  - id: listSearchApp
+    intent: List apps for the app search
+    question: Which apps are returned when I search for an app in a workspace?
+  - id: listApps
+    intent: List apps in a workspace
+    question: What apps exist in my workspace?
+  - id: createApp
+    intent: Create an app in a workspace
+    question: How do I create a new app in my workspace?
+  phrasing_ops: 30
   slug: windmill-app-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The asset API from Windmill — 3 operation(s) for asset.
   name: Windmill Asset API
+  phrasing_intents:
+  - id: listAssets
+    intent: List assets in a workspace
+    question: Which assets are stored in my workspace?
+  - id: listAssetsByUsage
+    intent: List assets used by given usage paths
+    question: Which assets are used by a given set of usage paths?
+  - id: listFavoriteAssets
+    intent: List my favorite assets
+    question: What assets have I marked as favorites?
+  phrasing_ops: 3
   slug: windmill-asset-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The audit API from Windmill — 2 operation(s) for audit.
   name: Windmill Audit API
+  phrasing_intents:
+  - id: getAuditLog
+    intent: Get one audit log entry
+    question: What happened in a specific audit log entry?
+  - id: listAuditLogs
+    intent: List audit log entries
+    question: Who changed what in my workspace recently?
+  phrasing_ops: 2
   slug: windmill-audit-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The azure_trigger API from Windmill — 13 operation(s) for azure_trigger.
   name: Windmill Azure Trigger API
+  phrasing_intents:
+  - id: createAzureTrigger
+    intent: Create an Azure Event Grid trigger
+    question: How do I get Azure Event Grid events delivered to a script running on Windmill?
+  - id: updateAzureTrigger
+    intent: Update an Azure Event Grid trigger
+    question: Can I change which script an existing Azure Event Grid trigger runs in response to events?
+  - id: deleteAzureTrigger
+    intent: Delete an Azure Event Grid trigger
+    question: How do I stop an Azure Event Grid trigger from running?
+  - id: getAzureTrigger
+    intent: Get an Azure Event Grid trigger
+    question: How do I read the configuration of an Azure Event Grid trigger?
+  - id: listAzureTriggers
+    intent: List Azure Event Grid triggers
+    question: Which Azure Event Grid triggers exist in my workspace?
+  - id: existsAzureTrigger
+    intent: Check if an Azure Event Grid trigger exists
+    question: Is there already an Azure Event Grid trigger at a given path?
+  - id: setAzureTriggerMode
+    intent: Set an Azure Event Grid trigger mode
+    question: Can I disable an Azure Event Grid trigger without deleting it?
+  - id: testAzureConnection
+    intent: Test the Azure service principal connection
+    question: How can I check my Azure service principal credentials work before creating a trigger?
+  phrasing_ops: 13
   slug: windmill-azure-trigger-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The capture API from Windmill — 6 operation(s) for capture.
   name: Windmill Capture API
+  phrasing_intents:
+  - id: setCaptureConfig
+    intent: Set a capture config for a script or flow
+    question: How do I capture a script's output when it runs?
+  - id: pingCaptureConfig
+    intent: Ping a capture config
+    question: Can I test a capture config before running the script?
+  - id: getCaptureConfigs
+    intent: Get capture configs for a script or flow
+    question: Which capture configs exist for a script or flow?
+  - id: listCaptures
+    intent: List captures for a script or flow
+    question: What captures have been taken for a script?
+  - id: moveCapturesAndConfigs
+    intent: Move captures and configs
+    question: How do I move a script's captures to another folder?
+  - id: getCapture
+    intent: Get a capture
+    question: Can I fetch one capture by its ID?
+  - id: deleteCapture
+    intent: Delete a capture
+    question: How do I delete a capture I no longer need?
+  phrasing_ops: 7
   slug: windmill-capture-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The concurrencyGroups API from Windmill — 4 operation(s) for concurrencygroups.
   name: Windmill Concurrency Groups API
+  phrasing_intents:
+  - id: listConcurrencyGroups
+    intent: List concurrency groups
+    question: Which concurrency groups are defined in my workspace?
+  - id: deleteConcurrencyGroup
+    intent: Delete a concurrency group
+    question: How do I remove a concurrency group?
+  - id: getConcurrencyKey
+    intent: Get the concurrency key for a job
+    question: What concurrency key does a job need to respect its concurrency limits?
+  - id: listExtendedJobs
+    intent: Get concurrency intervals for jobs
+    question: What was the runtime concurrency for my jobs over a time window?
+  phrasing_ops: 4
   slug: windmill-concurrencygroups-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The config API from Windmill — 9 operation(s) for config.
   name: Windmill Config API
+  phrasing_intents:
+  - id: listWorkerGroups
+    intent: List worker groups
+    question: Which worker groups are configured in my Windmill setup?
+  - id: getConfig
+    intent: Get a config value
+    question: How do I read the value of a named config key?
+  - id: updateConfig
+    intent: Update a config value
+    question: How do I change the value of an existing config key?
+  - id: deleteConfig
+    intent: Delete a config value
+    question: How do I remove a config key I no longer need?
+  - id: listConfigs
+    intent: List all config keys
+    question: Which config keys are defined in my workspace?
+  - id: listAutoscalingEvents
+    intent: List autoscaling events for a worker group
+    question: What autoscaling events happened for a worker group?
+  - id: nativeKubernetesAutoscalingHealthcheck
+    intent: Check Kubernetes autoscaling health
+    question: Is Kubernetes autoscaling working for my worker groups?
+  - id: listAvailablePythonVersions
+    intent: List Python versions available to UV
+    question: Which Python versions does UV provide?
+  phrasing_ops: 10
   slug: windmill-config-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The documentation API from Windmill — 1 operation(s) for documentation.
   name: Windmill Documentation API
+  phrasing_intents:
+  - id: queryDocumentation
+    intent: Ask the Windmill AI documentation assistant
+    question: Can my agent ask the Windmill AI assistant a question about the docs?
+  phrasing_ops: 1
   slug: windmill-documentation-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The draft API from Windmill — 2 operation(s) for draft.
   name: Windmill Draft API
+  phrasing_intents:
+  - id: createDraft
+    intent: Create a draft
+    question: How do I save a draft of a script or workflow before running it?
+  - id: deleteDraft
+    intent: Delete a draft
+    question: How do I remove a draft I saved earlier?
+  phrasing_ops: 2
   slug: windmill-draft-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The email_trigger API from Windmill — 8 operation(s) for email_trigger.
   name: Windmill Email Trigger API
+  phrasing_intents:
+  - id: createEmailTrigger
+    intent: Create an email-triggered job
+    question: How do I make an email trigger that runs a script when an email arrives?
+  - id: updateEmailTrigger
+    intent: Update an existing email trigger
+    question: Can I change the script an email trigger runs?
+  - id: deleteEmailTrigger
+    intent: Delete an email trigger
+    question: How do I stop an email trigger from running?
+  - id: getEmailTrigger
+    intent: Get an email trigger
+    question: What script and error handler does an email trigger use?
+  - id: listEmailTriggers
+    intent: List email triggers in a workspace
+    question: Which email triggers exist in my workspace?
+  - id: existsEmailTrigger
+    intent: Check whether an email trigger exists
+    question: Is there already an email trigger at this path?
+  - id: existsEmailLocalPart
+    intent: Check whether an email local part is taken
+    question: Is an email local part already used by another trigger?
+  - id: setEmailTriggerMode
+    intent: Enable or disable an email trigger
+    question: How do I pause an email trigger without deleting it?
+  phrasing_ops: 8
   slug: windmill-email-trigger-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The favorite API from Windmill — 2 operation(s) for favorite.
   name: Windmill Favorite API
+  phrasing_intents:
+  - id: star
+    intent: Star an item in a workspace
+    question: How do I star a script or folder in a workspace?
+  - id: unstar
+    intent: Unstar an item in a workspace
+    question: How do I remove a star from an item?
+  phrasing_ops: 2
   slug: windmill-favorite-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The flow API from Windmill — 21 operation(s) for flow.
   name: Windmill Flow API
+  phrasing_intents:
+  - id: listHubFlows
+    intent: List flows from the public hub
+    question: Which public flows are available in the Windmill hub?
+  - id: getHubFlowById
+    intent: Get a hub flow by id
+    question: How do I fetch a single public flow from the hub by its id?
+  - id: listFlowPaths
+    intent: List flow paths in a workspace
+    question: What flow paths exist in my workspace?
+  - id: listSearchFlow
+    intent: List flows for the search bar
+    question: Which flows show up in the workspace search bar?
+  - id: listFlows
+    intent: List flows in a workspace
+    question: How do I list all the flows in my workspace?
+  - id: getFlowHistory
+    intent: Get a flow's version history
+    question: How do I see the version history of a flow?
+  - id: getFlowLatestVersion
+    intent: Get the latest version of a flow
+    question: How do I get the most recent deployed version of a flow?
+  - id: listFlowPathsFromWorkspaceRunnable
+    intent: List flow paths under a workspace runnable
+    question: Which prompt runner paths exist under a flow in my workspace?
+  phrasing_ops: 21
   slug: windmill-flow-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The flow_conversations API from Windmill — 3 operation(s) for flow_conversations.
   name: Windmill Flow Conversations API
+  phrasing_intents:
+  - id: listFlowConversations
+    intent: List conversations in a flow workspace
+    question: Which conversations have been recorded in a flow workspace?
+  - id: deleteFlowConversation
+    intent: Delete a flow conversation
+    question: How do I delete a conversation from a flow workspace?
+  - id: listConversationMessages
+    intent: List messages in a flow conversation
+    question: What messages were exchanged in a flow conversation?
+  phrasing_ops: 3
   slug: windmill-flow-conversations-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The folder API from Windmill — 11 operation(s) for folder.
   name: Windmill Folder API
+  phrasing_intents:
+  - id: listFolders
+    intent: List folders in a workspace
+    question: Which folders exist in my Windmill workspace?
+  - id: listFolderNames
+    intent: List folder names in a workspace
+    question: What folder names are in my workspace?
+  - id: createFolder
+    intent: Create a folder
+    question: How do I create a new folder in a workspace?
+  - id: updateFolder
+    intent: Update a folder's settings
+    question: Can I change the owners or summary of an existing folder?
+  - id: deleteFolder
+    intent: Delete a folder
+    question: How do I delete a folder from a workspace?
+  - id: getFolder
+    intent: Get a folder's details
+    question: What are the details of a specific folder?
+  - id: existsFolder
+    intent: Check if a folder exists
+    question: Does a folder with a given name exist in my workspace?
+  - id: getFolderUsage
+    intent: Get a folder's usage
+    question: How many items are in a folder?
+  phrasing_ops: 11
   slug: windmill-folder-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The gcp_trigger API from Windmill — 11 operation(s) for gcp_trigger.
   name: Windmill Gcp Trigger API
+  phrasing_intents:
+  - id: createGcpTrigger
+    intent: Subscribe a script to a Pub/Sub topic
+    question: How do I run a Windmill script every time a Google Cloud Pub/Sub message arrives?
+  - id: updateGcpTrigger
+    intent: Update a GCP-triggered script
+    question: Can I change which script a Pub/Sub trigger runs?
+  - id: deleteGcpTrigger
+    intent: Delete a GCP-triggered script
+    question: How do I stop a script from running in response to Pub/Sub messages?
+  - id: getGcpTrigger
+    intent: Get a GCP-triggered script
+    question: What script and topic does a given trigger use?
+  - id: listGcpTriggers
+    intent: List GCP-triggered scripts
+    question: Which scripts are triggered by Pub/Sub topics in my workspace?
+  - id: existsGcpTrigger
+    intent: Check if a GCP trigger exists
+    question: Is there already a trigger at a given path?
+  - id: setGcpTriggerMode
+    intent: Enable or disable a GCP trigger
+    question: How do I pause a script that runs on Pub/Sub messages?
+  - id: testGcpConnection
+    intent: Test a GCP trigger connection
+    question: Can I verify my service account credentials work before creating a trigger?
+  phrasing_ops: 11
   slug: windmill-gcp-trigger-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The Git Sync API from Windmill — 7 operation(s) for git sync.
   name: Windmill Git Sync API
+  phrasing_intents:
+  - id: getGlobalConnectedRepositories
+    intent: List GitHub installations across the instance
+    question: Which GitHub installations are connected to my Windmill instance?
+  - id: installFromWorkspace
+    intent: Copy a GitHub installation from another workspace
+    question: How do I copy a GitHub installation from one workspace to another?
+  - id: deleteFromWorkspace
+    intent: Remove a GitHub installation from a workspace
+    question: How do I remove a GitHub installation from a workspace?
+  - id: exportInstallation
+    intent: Get a JWT token for a GitHub installation
+    question: How do I get a JWT token for a GitHub App installation in my workspace?
+  - id: importInstallation
+    intent: Import a GitHub installation from a JWT token
+    question: How do I import a GitHub App installation from a JWT token?
+  - id: ghesInstallationCallback
+    intent: Register a GHES installation callback
+    question: How do I register a self-managed GitHub Enterprise Server installation?
+  - id: getGhesConfig
+    intent: Get the GHES app configuration
+    question: What app configuration do I need to build the installation URL for a GHES app?
+  phrasing_ops: 7
   slug: windmill-git-sync-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The granular_acl API from Windmill — 3 operation(s) for granular_acl.
   name: Windmill Granular Acl API
+  phrasing_intents:
+  - id: getGranularAcls
+    intent: Get granular ACLs for a path
+    question: Who has access to a given path in my workspace?
+  - id: addGranularAcls
+    intent: Grant granular access to a path
+    question: How do I give someone owner access to a folder?
+  - id: removeGranularAcls
+    intent: Revoke granular access to a path
+    question: How do I revoke someone's access to a folder?
+  phrasing_ops: 3
   slug: windmill-granular-acl-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The group API from Windmill — 19 operation(s) for group.
   name: Windmill Group API
+  phrasing_intents:
+  - id: listInstanceGroups
+    intent: List instance groups
+    question: Which instance groups exist in my Windmill deployment?
+  - id: listInstanceGroupsWithWorkspaces
+    intent: List instance groups with workspace info
+    question: Which instance groups belong to which workspaces?
+  - id: getInstanceGroup
+    intent: Get an instance group
+    question: What is the summary of a particular instance group?
+  - id: createInstanceGroup
+    intent: Create an instance group
+    question: How do I create a new instance group?
+  - id: updateInstanceGroup
+    intent: Update an instance group's summary
+    question: How do I change the summary of an instance group?
+  - id: deleteInstanceGroup
+    intent: Delete an instance group
+    question: How do I delete an instance group?
+  - id: addUserToInstanceGroup
+    intent: Add a user to an instance group
+    question: How do I add a user to an instance group?
+  - id: removeUserFromInstanceGroup
+    intent: Remove a user from an instance group
+    question: How do I remove a user from an instance group?
+  phrasing_ops: 19
   slug: windmill-group-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The health API from Windmill — 2 operation(s) for health.
   name: Windmill Health API
+  phrasing_intents:
+  - id: getHealthStatus
+    intent: Check cached health status
+    question: Is the Windmill instance up and connected to the database?
+  - id: getHealthDetailed
+    intent: Get detailed health metrics
+    question: What are the database pool stats, worker counts and queue status right now?
+  phrasing_ops: 2
   slug: windmill-health-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The helpers API from Windmill — 22 operation(s) for helpers.
   name: Windmill Helpers API
+  phrasing_intents:
+  - id: duckdbConnectionSettings
+    intent: Generate DuckDB connection settings for an S3 path
+    question: How do I connect DuckDB to an S3 path so I can query it?
+  - id: duckdbConnectionSettingsV2
+    intent: Generate DuckDB connection settings for an S3 path (v2)
+    question: Can I get DuckDB connection settings for an S3 path using the v2 helper?
+  - id: polarsConnectionSettings
+    intent: Generate Polars connection arguments for an S3 path
+    question: How do I connect Polars to an S3 path so I can read it?
+  - id: polarsConnectionSettingsV2
+    intent: Get args to read an S3 file in Polars
+    question: How do I connect Polars to a file on S3?
+  - id: s3ResourceInfo
+    intent: Look up the S3 resource behind a path
+    question: Which S3 resource is a given path mapped to?
+  - id: datasetStorageTestConnection
+    intent: Test the workspace object storage connection
+    question: Is my workspace's object storage reachable?
+  - id: listStoredFiles
+    intent: List file keys in object storage
+    question: What files are stored in my workspace's object storage?
+  - id: loadFileMetadata
+    intent: Load metadata of a stored file
+    question: What is the size and last modified date of a stored file?
+  phrasing_ops: 22
   slug: windmill-helpers-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The http_trigger API from Windmill — 9 operation(s) for http_trigger.
   name: Windmill HTTP Trigger API
+  phrasing_intents:
+  - id: createHttpTriggers
+    intent: Create many HTTP triggers at once
+    question: Can I create several HTTP triggers in one request?
+  - id: createHttpTrigger
+    intent: Create an HTTP trigger
+    question: How do I expose a script or flow as an HTTP endpoint?
+  - id: updateHttpTrigger
+    intent: Update an existing HTTP trigger
+    question: Can I change the script a trigger runs after it's created?
+  - id: deleteHttpTrigger
+    intent: Delete an HTTP trigger
+    question: How do I remove an HTTP trigger I no longer need?
+  - id: getHttpTrigger
+    intent: Get an HTTP trigger's details
+    question: What script and method does a given trigger use?
+  - id: listHttpTriggers
+    intent: List HTTP triggers in a workspace
+    question: Which HTTP triggers exist in my workspace?
+  - id: existsHttpTrigger
+    intent: Check if an HTTP trigger exists
+    question: Is a particular HTTP trigger path already taken?
+  - id: existsRoute
+    intent: Check if a route path is taken
+    question: Is a given route path already taken by another trigger?
+  phrasing_ops: 9
   slug: windmill-http-trigger-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The indexSearch API from Windmill — 7 operation(s) for indexsearch.
   name: Windmill Index Search API
+  phrasing_intents:
+  - id: searchJobsIndex
+    intent: Search the job index
+    question: How do I search the job index for a keyword?
+  - id: searchLogsIndex
+    intent: Search the service log index
+    question: How do I search service logs for a keyword?
+  - id: countSearchLogsIndex
+    intent: Count log hits across hosts
+    question: How many log lines match a keyword across all hosts?
+  - id: getIndexDiskStorageSizes
+    intent: Get index disk storage sizes
+    question: How much disk space is used by the index?
+  - id: clearIndex
+    intent: Clear an index and restart the indexer
+    question: How do I clear an index and restart the indexer?
+  - id: getIndexStorageSizes
+    intent: Get index storage sizes
+    question: What are the index storage sizes on disk and S3?
+  - id: getIndexerStatus
+    intent: Get the indexer status
+    question: Is the indexer live and how much storage does it use?
+  phrasing_ops: 7
   slug: windmill-indexsearch-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The input API from Windmill — 6 operation(s) for input.
   name: Windmill Input API
+  phrasing_intents:
+  - id: getInputHistory
+    intent: List inputs used in past jobs
+    question: Which inputs did my completed jobs use?
+  - id: getArgsFromHistoryOrSavedInput
+    intent: Get the args of a job or saved input
+    question: What arguments did a past job pass?
+  - id: listInputs
+    intent: List saved inputs for a runnable
+    question: What saved inputs exist for a runnable?
+  - id: createInput
+    intent: Create a saved input
+    question: How do I save input args for reuse?
+  - id: updateInput
+    intent: Update an input's name and visibility
+    question: How do I rename an input in a workspace?
+  - id: deleteInput
+    intent: Delete a saved input
+    question: How do I delete a saved input?
+  phrasing_ops: 6
   slug: windmill-input-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The integration API from Windmill — 1 operation(s) for integration.
   name: Windmill Integration API
+  phrasing_intents:
+  - id: listHubIntegrations
+    intent: List integrations from the integration hub
+    question: Which integrations are available in the Windmill integration hub?
+  phrasing_ops: 1
   slug: windmill-integration-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The job API from Windmill — 77 operation(s) for job.
   name: Windmill Job API
+  phrasing_intents:
+  - id: listSelectedJobGroups
+    intent: List job groups by kind and path
+    question: Which job scripts and flows are grouped together by kind and path?
+  - id: runScriptByPath
+    intent: Run a script by path
+    question: How do I run a script by its path?
+  - id: runWaitResultScriptByPath
+    intent: Run a script and wait for its result
+    question: How do I run a script by path and wait for the result?
+  - id: runWaitResultScriptByPathGet
+    intent: Run a script by path and wait for its result
+    question: Can I run a script by path and wait for its result in a GET request?
+  - id: runWaitResultFlowByPath
+    intent: Run a flow by path and wait for its result
+    question: How do I run a flow by path and wait until it finishes?
+  - id: runWaitResultFlowByVersion
+    intent: Run a flow version and wait for completion
+    question: How do I invoke a flow version and block until it finishes?
+  - id: runWaitResultFlowByVersionGet
+    intent: Run a flow version with a GET request
+    question: Can I use a GET request to run a flow version and wait for completion?
+  - id: runAndStreamFlowByPath
+    intent: Run a flow by path and stream updates via SSE
+    question: How do I start a flow by path and stream its updates over SSE?
+  phrasing_ops: 86
   slug: windmill-job-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The kafka_trigger API from Windmill — 10 operation(s) for kafka_trigger.
   name: Windmill Kafka Trigger API
+  phrasing_intents:
+  - id: createKafkaTrigger
+    intent: Create a Kafka trigger
+    question: How do I start a flow every time a message arrives on a Kafka topic?
+  - id: updateKafkaTrigger
+    intent: Update a Kafka trigger
+    question: Can I change which topics a Kafka trigger listens to?
+  - id: deleteKafkaTrigger
+    intent: Delete a Kafka trigger
+    question: How do I stop a Kafka trigger from running?
+  - id: getKafkaTrigger
+    intent: Get a Kafka trigger
+    question: What topics and filters does a Kafka trigger use?
+  - id: listKafkaTriggers
+    intent: List Kafka triggers
+    question: Which Kafka triggers exist in my workspace?
+  - id: existsKafkaTrigger
+    intent: Check if a Kafka trigger exists
+    question: Does a Kafka trigger with this path already exist?
+  - id: setKafkaTriggerMode
+    intent: Enable or disable a Kafka trigger
+    question: How do I pause a Kafka trigger without deleting it?
+  - id: testKafkaConnection
+    intent: Test a Kafka connection
+    question: Can I check that a Kafka connection works before creating a trigger?
+  phrasing_ops: 10
   slug: windmill-kafka-trigger-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The mcp API from Windmill — 1 operation(s) for mcp.
   name: Windmill MCP API
+  phrasing_intents:
+  - id: listMcpTools
+    intent: List MCP tools available to a workspace
+    question: Which MCP tools are available to my workspace?
+  phrasing_ops: 1
   slug: windmill-mcp-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The mcp_oauth API from Windmill — 3 operation(s) for mcp_oauth.
   name: Windmill MCP OAUTH API
+  phrasing_intents:
+  - id: discoverMcpOAuth
+    intent: Discover an MCP server's OAuth metadata
+    question: What OAuth metadata does an MCP server advertise for login?
+  - id: startMcpOAuthPopup
+    intent: Start an MCP OAuth popup login
+    question: How do I open a popup that starts an MCP server OAuth flow?
+  - id: mcpOAuthCallback
+    intent: Complete an MCP OAuth callback
+    question: What happens after the user approves an MCP OAuth login?
+  phrasing_ops: 3
   slug: windmill-mcp-oauth-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The metrics API from Windmill — 3 operation(s) for metrics.
   name: Windmill Metrics API
+  phrasing_intents:
+  - id: getJobMetrics
+    intent: Get a job's metrics over time
+    question: Can I pull a job's metrics as a time series over a date range?
+  - id: setJobProgress
+    intent: Report a job's progress percentage
+    question: How do I report a job's progress as a percentage?
+  - id: getJobProgress
+    intent: Get a job's progress percentage
+    question: What percentage has a job completed?
+  phrasing_ops: 3
   slug: windmill-metrics-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The mqtt_trigger API from Windmill — 8 operation(s) for mqtt_trigger.
   name: Windmill Mqtt Trigger API
+  phrasing_intents:
+  - id: createMqttTrigger
+    intent: Subscribe a script to MQTT topics
+    question: How do I run a script every time a message arrives on an MQTT topic?
+  - id: updateMqttTrigger
+    intent: Change an existing MQTT trigger
+    question: How do I point an existing MQTT trigger at a different script?
+  - id: deleteMqttTrigger
+    intent: Delete an MQTT trigger
+    question: How do I stop a script from running on MQTT messages?
+  - id: getMqttTrigger
+    intent: Get an MQTT trigger's settings
+    question: What topics and QoS does a given MQTT trigger subscribe to?
+  - id: listMqttTriggers
+    intent: List MQTT triggers
+    question: Which MQTT triggers exist in my workspace?
+  - id: existsMqttTrigger
+    intent: Check if an MQTT trigger exists
+    question: Does an MQTT trigger with a given path exist?
+  - id: setMqttTriggerMode
+    intent: Enable or disable an MQTT trigger
+    question: How do I pause an MQTT trigger without deleting it?
+  - id: testMqttConnection
+    intent: Test an MQTT broker connection
+    question: How do I check that a broker connection works before creating an MQTT trigger?
+  phrasing_ops: 8
   slug: windmill-mqtt-trigger-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The native_trigger API from Windmill — 13 operation(s) for native_trigger.
   name: Windmill Native Trigger API
+  phrasing_intents:
+  - id: createNativeTrigger
+    intent: Create a native trigger for an external service
+    question: How do I set up a native trigger that runs a script when an external event happens?
+  - id: updateNativeTrigger
+    intent: Update an existing native trigger
+    question: Can I change the event types a native trigger listens for?
+  - id: getNativeTrigger
+    intent: Get a native trigger by external ID
+    question: What script and config does a given native trigger use?
+  - id: deleteNativeTrigger
+    intent: Delete a native trigger
+    question: How do I remove a native trigger I no longer need?
+  - id: listNativeTriggers
+    intent: List native triggers for an external service
+    question: Which native triggers are set up for a given service in my workspace?
+  - id: existsNativeTrigger
+    intent: Check whether a native trigger exists
+    question: Is a native trigger with a given external ID already set up?
+  - id: syncNativeTriggers
+    intent: Sync native triggers with an external service
+    question: How do I refresh my native triggers to match what the external service reports?
+  - id: listNextCloudEvents
+    intent: List NextCloud events available for triggers
+    question: Which NextCloud events can I trigger on?
+  phrasing_ops: 13
   slug: windmill-native-trigger-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The nats_trigger API from Windmill — 8 operation(s) for nats_trigger.
   name: Windmill Nats Trigger API
+  phrasing_intents:
+  - id: createNatsTrigger
+    intent: Create a NATS message trigger
+    question: How do I run a script automatically when a NATS message arrives?
+  - id: updateNatsTrigger
+    intent: Update an existing NATS trigger
+    question: Can I change which NATS subjects a trigger listens to?
+  - id: deleteNatsTrigger
+    intent: Delete a NATS trigger
+    question: How do I stop a script from running on NATS messages?
+  - id: getNatsTrigger
+    intent: Get a NATS trigger
+    question: What subjects and script does a NATS trigger use?
+  - id: listNatsTriggers
+    intent: List NATS triggers
+    question: Which NATS triggers exist in my workspace?
+  - id: existsNatsTrigger
+    intent: Check if a NATS trigger exists
+    question: Is there already a NATS trigger at a given path?
+  - id: setNatsTriggerMode
+    intent: Enable or disable a NATS trigger
+    question: How do I disable a NATS trigger so it stops running?
+  - id: testNatsConnection
+    intent: Test a NATS connection
+    question: Can I verify a NATS connection configuration works before using it?
+  phrasing_ops: 8
   slug: windmill-nats-trigger-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The npm_proxy API from Windmill — 4 operation(s) for npm_proxy.
   name: Windmill Npm Proxy API
+  phrasing_intents:
+  - id: getNpmPackageMetadata
+    intent: Get metadata for an npm package
+    question: What version and dependencies does a private npm package have?
+  - id: resolveNpmPackageVersion
+    intent: Resolve an npm package version
+    question: Which version does a tagged npm package resolve to?
+  - id: getNpmPackageFiletree
+    intent: Get the file tree of an npm package
+    question: What files does a private npm package contain?
+  - id: getNpmPackageFile
+    intent: Get a file from an npm package
+    question: Can I fetch a single file from a private npm package?
+  phrasing_ops: 4
   slug: windmill-npm-proxy-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The oidc API from Windmill — 1 operation(s) for oidc.
   name: Windmill Oidc API
+  phrasing_intents:
+  - id: getOidcToken
+    intent: Get an OIDC token for a workspace
+    question: How do I get an OIDC token for my Windmill workspace?
+  phrasing_ops: 1
   slug: windmill-oidc-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The path_autocomplete API from Windmill — 1 operation(s) for path_autocomplete.
   name: Windmill Path Autocomplete API
+  phrasing_intents:
+  - id: listPathAutocompletePaths
+    intent: List all paths for client autocomplete
+    question: How do I get every script, flow, app and resource path in a workspace for a client-side autocomplete?
+  phrasing_ops: 1
   slug: windmill-path-autocomplete-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The postgres_trigger API from Windmill — 20 operation(s) for postgres_trigger.
   name: Windmill Postgres Trigger API
+  phrasing_intents:
+  - id: getPostgresVersion
+    intent: Get the version of the connected PostgreSQL database
+    question: Which version of PostgreSQL is my Windmill workspace connected to?
+  - id: isValidPostgresConfiguration
+    intent: Check if the Postgres connection uses logical replication
+    question: Is my PostgreSQL connection configured for logical replication?
+  - id: createTemplateScript
+    intent: Generate a template script for Postgres triggers
+    question: How do I generate a starter script for a Postgres trigger?
+  - id: getTemplateScript
+    intent: Get a Postgres template script
+    question: What does a specific Postgres template script contain?
+  - id: listPostgresReplicationSlot
+    intent: List replication slots on a Postgres connection
+    question: Which replication slots exist on my PostgreSQL connection?
+  - id: createPostgresReplicationSlot
+    intent: Create a replication slot on a Postgres connection
+    question: How do I create a new replication slot on a PostgreSQL connection?
+  - id: deletePostgresReplicationSlot
+    intent: Delete a replication slot on a Postgres connection
+    question: How do I drop a replication slot from a PostgreSQL connection?
+  - id: listPostgresPublication
+    intent: List publications on a Postgres connection
+    question: Which publications exist on my PostgreSQL connection?
+  phrasing_ops: 20
   slug: windmill-postgres-trigger-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The raw_app API from Windmill — 1 operation(s) for raw_app.
   name: Windmill Raw App API
+  phrasing_intents:
+  - id: listRawApps
+    intent: List raw apps in a workspace
+    question: Which raw apps exist in my workspace?
+  phrasing_ops: 1
   slug: windmill-raw-app-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The resource API from Windmill — 23 operation(s) for resource.
   name: Windmill Resource API
+  phrasing_intents:
+  - id: createResource
+    intent: Create a resource
+    question: How do I add a JSON or scriptable value to a workspace?
+  - id: deleteResource
+    intent: Delete a resource
+    question: How do I delete one resource?
+  - id: deleteResourcesBulk
+    intent: Delete several resources at once
+    question: Can I delete many resources in one call?
+  - id: updateResource
+    intent: Update a resource's value and metadata
+    question: How do I change a resource's value and description?
+  - id: updateResourceValue
+    intent: Update only a resource's value
+    question: Can I change just a resource's value without touching its path or type?
+  - id: getResource
+    intent: Get a resource's metadata
+    question: What type and description does a resource have?
+  - id: getResourceValueInterpolated
+    intent: Get a resource's value with interpolation
+    question: Can I get a resource's value with variables and resources fully unrolled?
+  - id: getResourceValue
+    intent: Get a resource's raw value
+    question: What raw value is stored in a resource?
+  phrasing_ops: 23
   slug: windmill-resource-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The schedule API from Windmill — 10 operation(s) for schedule.
   name: Windmill Schedule API
+  phrasing_intents:
+  - id: previewSchedule
+    intent: Preview a cron schedule
+    question: How do I see what a cron schedule would run before I create it?
+  - id: createSchedule
+    intent: Schedule a script or flow to run on a cron
+    question: How do I run a script every night at midnight?
+  - id: updateSchedule
+    intent: Update an existing cron schedule
+    question: How do I change the cron expression of a schedule I already created?
+  - id: setScheduleEnabled
+    intent: Enable or disable a cron schedule
+    question: How do I pause a schedule without deleting it?
+  - id: deleteSchedule
+    intent: Delete a cron schedule
+    question: How do I remove a schedule I no longer need?
+  - id: getSchedule
+    intent: Get a cron schedule
+    question: What cron and timezone does a schedule use?
+  - id: existsSchedule
+    intent: Check whether a cron schedule exists
+    question: Does a schedule with this path already exist?
+  - id: listSchedules
+    intent: List cron schedules in a workspace
+    question: Which cron schedules are defined in my workspace?
+  phrasing_ops: 10
   slug: windmill-schedule-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The script API from Windmill — 34 operation(s) for script.
   name: Windmill Script API
+  phrasing_intents:
+  - id: getHubScriptContentByPath
+    intent: Get a script's content from the Hub
+    question: Can I read just the content of a script from the Windmill Hub?
+  - id: getHubScriptByPath
+    intent: Get a Hub script with its full record
+    question: How do I fetch a Hub script including its full record?
+  - id: pickHubScriptByPath
+    intent: Record a Hub script pick
+    question: Can I record that I picked a Hub script?
+  - id: getTopHubScripts
+    intent: List the top Hub scripts
+    question: Which Hub scripts are the most popular?
+  - id: queryHubScripts
+    intent: Find Hub scripts by similarity
+    question: Can I find Hub scripts similar to a text?
+  - id: listSearchScript
+    intent: List scripts for search
+    question: What scripts are available for search in a workspace?
+  - id: listScripts
+    intent: List scripts in a workspace
+    question: Which scripts exist in my workspace?
+  - id: listScriptPaths
+    intent: List script paths in a workspace
+    question: What script paths exist in my workspace?
+  phrasing_ops: 34
   slug: windmill-script-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The service_logs API from Windmill — 2 operation(s) for service_logs.
   name: Windmill Service Logs API
+  phrasing_intents:
+  - id: listLogFiles
+    intent: List service log files by time
+    question: Which service log files were created between two timestamps?
+  - id: getLogFile
+    intent: Get a service log file by path
+    question: How do I read the raw log file at a given path?
+  phrasing_ops: 2
   slug: windmill-service-logs-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The setting API from Windmill — 43 operation(s) for setting.
   name: Windmill Setting API
+  phrasing_intents:
+  - id: refreshCustomInstanceUserPwd
+    intent: Reset the custom instance user password
+    question: How do I rotate the password of the custom instance user?
+  - id: listCustomInstanceDbs
+    intent: List custom instance databases
+    question: Which custom instance databases exist?
+  - id: setupCustomInstanceDb
+    intent: Create a custom instance database
+    question: How do I create a new database for my custom instance?
+  - id: dropCustomInstanceDb
+    intent: Drop a custom instance database
+    question: How do I drop a custom instance database?
+  - id: getGlobal
+    intent: Get a global setting
+    question: What is the value of a global setting?
+  - id: setGlobal
+    intent: Set a global setting
+    question: How do I change a global setting?
+  - id: getRuffConfig
+    intent: Get the instance Ruff config
+    question: What is the instance-level Ruff config?
+  - id: getLocal
+    intent: Get local settings
+    question: What are my local settings?
+  phrasing_ops: 46
   slug: windmill-setting-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The settings API from Windmill — 4 operation(s) for settings.
   name: Windmill Settings API
+  phrasing_intents:
+  - id: backendVersion
+    intent: Get the Windmill backend version
+    question: Which version of the Windmill backend is running?
+  - id: backendUptodate
+    intent: Check whether the backend is up to date
+    question: Is my Windmill backend up to date with the latest release?
+  - id: getLicenseId
+    intent: Get the enterprise license ID
+    question: What is my Windmill enterprise license ID?
+  - id: getOpenApiYaml
+    intent: Download the OpenAPI spec
+    question: Where can I download the OpenAPI YAML specification for the backend?
+  phrasing_ops: 4
   slug: windmill-settings-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The sqs_trigger API from Windmill — 8 operation(s) for sqs_trigger.
   name: Windmill Sqs Trigger API
+  phrasing_intents:
+  - id: createSqsTrigger
+    intent: Poll an SQS queue and run a script on messages
+    question: How do I get Windmill to run a script every time a message arrives on an SQS queue?
+  - id: updateSqsTrigger
+    intent: Change an existing SQS trigger's settings
+    question: Can I point an existing SQS trigger at a different script or flow?
+  - id: deleteSqsTrigger
+    intent: Delete an SQS trigger
+    question: How do I stop an SQS trigger from polling a queue?
+  - id: getSqsTrigger
+    intent: Get an SQS trigger's details
+    question: Which AWS queue does a given SQS trigger poll?
+  - id: listSqsTriggers
+    intent: List SQS triggers in a workspace
+    question: Which SQS triggers exist in my workspace?
+  - id: existsSqsTrigger
+    intent: Check whether an SQS trigger exists
+    question: Is there already an SQS trigger at a given path?
+  - id: setSqsTriggerMode
+    intent: Enable or disable an SQS trigger
+    question: How do I temporarily disable an SQS trigger without deleting it?
+  - id: testSqsConnection
+    intent: Test an SQS trigger connection
+    question: Can I test that an SQS trigger can actually reach the queue?
+  phrasing_ops: 8
   slug: windmill-sqs-trigger-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The teams API from Windmill — 1 operation(s) for teams.
   name: Windmill Teams API
+  phrasing_intents:
+  - id: sendMessageToConversation
+    intent: Send a card back to a Teams activity
+    question: How do I reply to a Microsoft Teams activity with a card?
+  phrasing_ops: 1
   slug: windmill-teams-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The token API from Windmill — 1 operation(s) for token.
   name: Windmill Token API
+  phrasing_intents:
+  - id: ListAvailableScopes
+    intent: List the scopes available for tokens
+    question: Which scopes can I assign to a new token?
+  phrasing_ops: 1
   slug: windmill-token-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The trigger API from Windmill — 2 operation(s) for trigger.
   name: Windmill Trigger API
+  phrasing_intents:
+  - id: resumeSuspendedTriggerJobs
+    intent: Resume suspended jobs for a trigger
+    question: How do I restart the suspended jobs of a trigger?
+  - id: cancelSuspendedTriggerJobs
+    intent: Cancel suspended jobs for a trigger
+    question: How do I cancel the suspended jobs of a trigger?
+  phrasing_ops: 2
   slug: windmill-trigger-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The user API from Windmill — 53 operation(s) for user.
   name: Windmill User API
+  phrasing_intents:
+  - id: login
+    intent: Log in with email and password
+    question: How do I sign a user in with their email and password?
+  - id: logout
+    intent: Log out the current user
+    question: How do I sign out the user I'm logged in as?
+  - id: isSmtpConfigured
+    intent: Check if password reset emails can be sent
+    question: Is SMTP configured so password reset emails can go out?
+  - id: isPasswordLoginDisabled
+    intent: Check if password login is disabled for the instance
+    question: Is password login turned off for the whole instance?
+  - id: requestPasswordReset
+    intent: Request a password reset email
+    question: How do I send a user a password reset email?
+  - id: resetPassword
+    intent: Reset a password with a reset token
+    question: How do I set a new password using the token from a reset email?
+  - id: getUser
+    intent: Get a user's profile
+    question: How do I look up a user's profile by username?
+  - id: updateUser
+    intent: Update a user's admin status or operator
+    question: How do I make a user an admin or operator?
+  phrasing_ops: 54
   slug: windmill-user-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The variable API from Windmill — 10 operation(s) for variable.
   name: Windmill Variable API
+  phrasing_intents:
+  - id: createVariable
+    intent: Create a workspace variable
+    question: How do I store a secret value as a variable in my workspace?
+  - id: encryptValue
+    intent: Encrypt a variable's value
+    question: How do I encrypt a value that was already stored as plain text?
+  - id: deleteVariable
+    intent: Delete a variable
+    question: How do I delete one variable by its path?
+  - id: deleteVariablesBulk
+    intent: Delete several variables at once
+    question: Can I delete many variables in one request?
+  - id: updateVariable
+    intent: Update a variable's value or description
+    question: How do I change the value of an existing variable?
+  - id: getVariable
+    intent: Get a variable's details
+    question: What is stored in a given variable path?
+  - id: getVariableValue
+    intent: Get a variable's decrypted value
+    question: How do I read the decrypted value of a secret variable?
+  - id: existsVariable
+    intent: Check if a variable exists
+    question: Does a variable at this path exist?
+  phrasing_ops: 10
   slug: windmill-variable-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The volume API from Windmill — 4 operation(s) for volume.
   name: Windmill Volume API
+  phrasing_intents:
+  - id: listVolumes
+    intent: List volumes in a workspace
+    question: Which volumes exist in my workspace?
+  - id: getVolumeStorage
+    intent: Get a workspace's volume storage name
+    question: Which storage name is used for a workspace's volumes?
+  - id: createVolume
+    intent: Create a volume in a workspace
+    question: How do I create a new volume in a workspace?
+  - id: deleteVolume
+    intent: Delete a volume from a workspace
+    question: Can an admin delete a volume from a workspace?
+  phrasing_ops: 4
   slug: windmill-volume-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The websocket_trigger API from Windmill — 8 operation(s) for websocket_trigger.
   name: Windmill Websocket Trigger API
+  phrasing_intents:
+  - id: createWebsocketTrigger
+    intent: Connect a WebSocket URL to a script
+    question: How do I connect a WebSocket server to a script or flow?
+  - id: updateWebsocketTrigger
+    intent: Update a WebSocket trigger
+    question: How do I change the URL or filters of an existing WebSocket trigger?
+  - id: deleteWebsocketTrigger
+    intent: Delete a WebSocket trigger
+    question: How do I remove a WebSocket trigger?
+  - id: getWebsocketTrigger
+    intent: Get a WebSocket trigger
+    question: What URL and filters does a WebSocket trigger use?
+  - id: listWebsocketTriggers
+    intent: List WebSocket triggers
+    question: Which WebSocket triggers exist in my workspace?
+  - id: existsWebsocketTrigger
+    intent: Check if a WebSocket trigger exists
+    question: Does a WebSocket trigger with this path exist?
+  - id: setWebsocketTriggerMode
+    intent: Enable or disable a WebSocket trigger
+    question: How do I turn a WebSocket trigger on or off?
+  - id: testWebsocketConnection
+    intent: Test a WebSocket URL connection
+    question: Can I test a WebSocket URL before creating a trigger?
+  phrasing_ops: 8
   slug: windmill-websocket-trigger-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The worker API from Windmill — 9 operation(s) for worker.
   name: Windmill Worker API
+  phrasing_intents:
+  - id: getCustomTags
+    intent: List instance-wide custom tags
+    question: Which custom tags are available across the whole Windmill instance?
+  - id: getCustomTagsForWorkspace
+    intent: List custom tags for a workspace
+    question: What custom tags can I use in a specific workspace?
+  - id: geDefaultTags
+    intent: List instance-wide default tags
+    question: What default tags does the instance use?
+  - id: isDefaultTagsPerWorkspace
+    intent: Check whether default tags are per workspace
+    question: Are default tags scoped per workspace?
+  - id: listWorkers
+    intent: List workers
+    question: Which workers are registered and running?
+  - id: existsWorkersWithTags
+    intent: Check whether workers have certain tags
+    question: Are there any workers tagged with a given set of tags?
+  - id: getQueueMetrics
+    intent: Get worker queue metrics
+    question: How many jobs are waiting and running across all workers?
+  - id: getCountsOfJobsWaitingPerTag
+    intent: Count jobs queued by tag
+    question: How many jobs are waiting for an executor, grouped by tag?
+  phrasing_ops: 9
   slug: windmill-worker-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
@@ -335,21 +1312,98 @@ apis:
   baseurl_source: declared
   description: The workspace_dependencies API from Windmill — 5 operation(s) for workspace_dependencies.
   name: Windmill Workspace Dependencies API
+  phrasing_intents:
+  - id: createWorkspaceDependencies
+    intent: Create a workspace dependency
+    question: How do I add a new dependency to my workspace?
+  - id: archiveWorkspaceDependencies
+    intent: Archive a workspace dependency
+    question: How do I archive a workspace dependency?
+  - id: deleteWorkspaceDependencies
+    intent: Delete a workspace dependency
+    question: How do I delete a workspace dependency?
+  - id: listWorkspaceDependencies
+    intent: List all workspace dependencies
+    question: What dependencies exist in my workspace?
+  - id: getLatestWorkspaceDependencies
+    intent: Get the latest workspace dependency for a language
+    question: What is the latest version of a dependency in a language?
+  phrasing_ops: 5
   slug: windmill-workspace-dependencies-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The workspace_integration API from Windmill — 8 operation(s) for workspace_integration.
   name: Windmill Workspace Integration API
+  phrasing_intents:
+  - id: listNativeTriggerServices
+    intent: List native trigger integrations
+    question: Which OAuth services can I set up native triggers for?
+  - id: checkIfNativeTriggersServiceExists
+    intent: Check a trigger integration exists
+    question: Is there already a native trigger integration for a service?
+  - id: createNativeTriggerService
+    intent: Create a native trigger integration
+    question: How do I set up a native trigger integration for a service?
+  - id: generateNativeTriggerServiceConnectUrl
+    intent: Generate a connect URL for a trigger integration
+    question: How do I get a connect URL for a native trigger integration?
+  - id: checkInstanceSharingAvailable
+    intent: Check instance-level sharing for a trigger service
+    question: Can I share instance-level credentials for a trigger service?
+  - id: generateInstanceConnectUrl
+    intent: Generate an instance-level connect URL
+    question: How do I generate a connection link using instance-level credentials?
+  - id: deleteNativeTriggerService
+    intent: Delete a native trigger integration
+    question: How do I remove a native trigger integration?
+  - id: nativeTriggerServiceCallback
+    intent: Handle a trigger service OAuth callback
+    question: What happens when a user completes the OAuth flow for a trigger service?
+  phrasing_ops: 8
   slug: windmill-workspace-integration-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The oauth API from Windmill — 13 operation(s) for oauth.
   name: Windmill OAUTH API
+  phrasing_intents:
+  - id: connectSlackCallback
+    intent: Complete the OAuth callback for a workspace
+    question: How does a user finish the OAuth flow for a specific workspace after logging in?
+  - id: connectSlackCallbackInstance
+    intent: Complete the instance-level Slack OAuth callback
+    question: Can I finish the Slack OAuth callback from an instance without a workspace path?
+  - id: connectSlackInstance
+    intent: Connect a Slack workspace with a pre-minted bot token
+    question: Can I connect a Slack workspace using a bot token I already minted?
+  - id: connectCallback
+    intent: Exchange an OAuth code for the client's token
+    question: How do I turn an OAuth authorization code into a token for a connected OAuth app?
+  - id: createAccount
+    intent: Create an OAuth account for a workspace
+    question: How do I create an OAuth account for a workspace using a refresh token?
+  - id: connectClientCredentials
+    intent: Connect using client credentials
+    question: How do I connect a client using its client ID and secret?
+  - id: refreshToken
+    intent: Refresh an OAuth token
+    question: How do I refresh an OAuth token for a workspace?
+  - id: disconnectAccount
+    intent: Disconnect an OAuth account
+    question: How do I disconnect an OAuth account from a workspace?
+  phrasing_ops: 13
   slug: windmill-oauth-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
   description: The Open API API from Windmill — 2 operation(s) for open api.
   name: Windmill Open API
+  phrasing_intents:
+  - id: generateOpenapiSpec
+    intent: Generate an OpenAPI spec from routes or webhooks
+    question: Can I generate an OpenAPI spec from my workspace's HTTP routes?
+  - id: DownloadOpenapiSpec
+    intent: Download the OpenAPI spec as a file
+    question: Can I download the OpenAPI spec for my workspace as a file?
+  phrasing_ops: 2
   slug: windmill-open-api-api
 arazzos:
 - description: Create a workspace, confirm it exists, then read back its display name.
@@ -1081,7 +2135,7 @@ plans:
 - name: Windmill Price Estimates
   plan_count: 0
   slug: windmill-price-estimates
-random_paper: 6
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Windmill Rate Limits
@@ -1112,7 +2166,7 @@ rules:
   slug: windmill-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 59.2
+  composite: 59.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1127,22 +2181,22 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 53.26
+    base: 53.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.18
+    uncapped: 59.38
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 35
     catalog_earned: 67.5
     catalog_earned_first_party: 12.0
     catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 74.5
     contract_governance: 13.6
     contract_quality: 56.1
-    developer_ergonomics: 58.3
+    developer_ergonomics: 59.3
     discoverability: 73.2
     operational_transparency: 28.6
   previous_composite: 59.2
@@ -1159,8 +2213,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

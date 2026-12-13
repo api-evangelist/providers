@@ -12,13 +12,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-28'
+  score: 28.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.zeroentropy.dev/v1
@@ -238,6 +240,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/zeroentropy-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zeroentropy-ai/zemail
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zeroentropy-ai/probe
 created: '2026-07-17'
 description: ZeroEntropy builds specialized, lightweight AI models for information retrieval and retrieval-augmented generation (RAG). Its zerank rerankers and zembed embedding models improve the accuracy of any search pipeline, and its hosted retrieval API lets developers create collections, index documents, and run relevance queries (top documents, pages, and snippets) with metadata filtering. The API is a versioned (/v1) HTTP JSON service with US and EU data-center endpoints, official Python and TypeScript SDKs, and API-key bearer authentication. ZeroEntropy is a portfolio company of Initialized Capital operating in the enterprise AI / search sector.
 finops:
@@ -260,12 +270,12 @@ overview: 'ZeroEntropy publishes 1 API contract, indexed on the [APIs.io](https:
   The ZeroEntropy catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ZeroEntropy''s developer surface includes authentication, documentation, API reference, quickstart, signup flow, pricing, engineering blog, and 22 more developer resources.'
+  ZeroEntropy''s developer surface includes authentication, documentation, API reference, quickstart, signup flow, pricing, engineering blog, and 24 more developer resources.'
 plans:
 - name: ZeroEntropy Plans Pricing
   plan_count: 5
   slug: zeroentropy-plans-pricing
-random_paper: 11
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -280,8 +290,8 @@ rules:
     warn: 11
   slug: zeroentropy-rules
 score:
-  band: strong
-  composite: 55.1
+  band: developing
+  composite: 53.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -296,9 +306,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 53.7
+    base: 52.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.11
+    uncapped: 53.92
   coverage:
     artifact_dirs: 37
     catalog_earned: 56.5
@@ -306,19 +316,19 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.2
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 66.2
-    developer_ergonomics: 54.2
+    contract_quality: 62.5
+    developer_ergonomics: 52.9
     discoverability: 73.2
     operational_transparency: 4.8
   previous_composite: 55.1
   provenance:
     conformance: derived
     contracts:
-      callable: 100.0
+      callable: 0.0
       derived: 0
       marker_coverage: 100.0
       total: 7
@@ -330,8 +340,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

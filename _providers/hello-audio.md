@@ -1,8 +1,11 @@
 ---
 access_model:
   confidence: medium
-  label: Paid
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Paid · Self-serve signup
+  onboarding: self-serve
   pricing: paid
   public: false
   source:
@@ -19,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -41,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 14.6
-  scored_at: '2026-11-28'
+  score: 13.9
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: 'Hello Audio does not document a public REST API. Programmatic access is through its Zapier app (listener and feed triggers and actions), outbound generic webhooks, Make/Integromat webhooks and native '
@@ -51,7 +56,7 @@ apis:
 - description: Remote Model Context Protocol server that gives an AI assistant read-only access to the feeds on a signed-in Hello Audio account (downloads, listeners, retention and similar figures); it cannot upload
   name: Hello Audio MCP Server
   slug: hello-audio-mcp-server
-artifact_total: 10
+artifact_total: 9
 common:
 - group: other
   href: https://artifacts.apis.io/hello-audio/a2a/hello-audio-a2a.yml
@@ -282,25 +287,20 @@ rules:
     info: 1
     warn: 4
   slug: hello-audio-rules
-scopes:
-- name: Hello Audio Scopes
-  scope_count: 0
-  slug: hello-audio-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 45.1
+  composite: 43.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.88
+      contribution: 1.41
       facet: regulatory
       mean: 15.1
-      score: 34.3
+      score: 24.5
       weight: 0.15
-    base: 42.17
+    base: 41.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.05
+    uncapped: 43.36
   coverage:
     artifact_dirs: 39
     catalog_earned: 60.8
@@ -308,12 +308,12 @@ score:
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 19.4
-    developer_ergonomics: 47.6
+    developer_ergonomics: 46.5
     discoverability: 76.7
     operational_transparency: 16.7
   needs_work:
@@ -336,9 +336,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 24.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

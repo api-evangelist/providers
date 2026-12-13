@@ -31,6 +31,11 @@ apis:
   slug: forkliftcoursefinder-co-uk-mcp-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/forkliftcoursefinder-co-uk/capabilities/forkliftcoursefinder-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/forkliftcoursefinder-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/forkliftcoursefinder-co-uk/agentic-access/forkliftcoursefinder-co-uk-agentic-access.yml
   title: ''
@@ -140,8 +145,8 @@ overview: 'Forklift Course Finder publishes 1 API contract, indexed on the [APIs
   The Forklift Course Finder catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Forklift Course Finder''s developer surface includes authentication and 18 more developer resources.'
-random_paper: 0
+  Forklift Course Finder''s developer surface includes authentication and 19 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -155,6 +160,7 @@ rules:
     info: 4
     warn: 1
   slug: forkliftcoursefinder-co-uk-rules
+screenshot: https://apis.io/screenshots/forkliftcoursefinder-co-uk/forkliftcoursefinder-co-uk-2026-12-08T210447.png
 security:
 - kind: authentication
   name: Forklift Course Finder Authentication

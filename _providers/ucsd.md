@@ -12,13 +12,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-28'
+  score: 30.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -111,7 +113,7 @@ apis:
   description: Chat completion endpoints.
   name: University of California, San Diego Chat Completions API
   slug: ucsd-chat-completions-api
-artifact_total: 36
+artifact_total: 35
 collections:
 - collection_type: open
   name: TritonAI Developer API (LiteLLM Gateway) audio API
@@ -301,6 +303,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/ucsd-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/ucsd/decorator-kit
 created: '2026-06-03'
 description: 'University of California, San Diego is a public research university in La Jolla, California, and a campus of the University of California system. Its programmable footprint is real but almost entirely inward-facing, and the honest summary is that UC San Diego operates infrastructure rather than publishing products. Four surfaces are genuinely institution-operated: TritonAI, an OpenAI-compatible LLM gateway running on the campus Data Science and Machine Learning Platform at tritonai-api.ucsd.edu, which publishes a live OpenAPI document and a SCIM 2.0 provisioning surface; a WSO2 API Manager 4.1.0 gateway at api.ucsd.edu whose catalogue is closed to anonymous clients; a Shibboleth identity provider registered in InCommon as urn:mace:incommon:ucsd.edu, whose SAML metadata is the one fully public machine-readable contract the institution has; and the Library Digital Collections, a locally developed Fedora/Solr repository that answers undocumented but live JSON at library.ucsd.edu/dc.
   What is NOT UC San Diego''s own engineering is the campus API portal — collab.ucsd.edu redirects to an Atlassian Confluence Cloud tenant — and the DOI registration behind the repository, which runs on a California Digital Library DataCite account. There is no open, self-service, externally documented API; every campus API requires a UC San Diego Single Sign-On account or an issued credential, and the institution says so plainly.'
@@ -353,12 +359,12 @@ overview: 'University of California, San Diego publishes 3 API contracts, indexe
   The University of California, San Diego catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  University of California, San Diego''s developer surface includes documentation, API reference, GitHub presence, status page, support, engineering blog, authentication, and 31 more developer resources.'
+  University of California, San Diego''s developer surface includes documentation, API reference, GitHub presence, status page, support, engineering blog, authentication, and 32 more developer resources.'
 plans:
 - name: University of California, San Diego Plans Pricing
   plan_count: 2
   slug: ucsd-plans-pricing
-random_paper: 15
+random_paper: 11
 rate_limits:
 - limit_count: 1
   name: University of California, San Diego Rate Limits
@@ -386,21 +392,16 @@ rules:
     info: 2
     warn: 3
   slug: ucsd-rules
-scopes:
-- name: University of California, San Diego Scopes
-  scope_count: 0
-  slug: ucsd-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 46.8
+  composite: 46.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.2
+      contribution: -0.16
       facet: regulatory
       mean: 18.4
-      score: 26.4
+      score: 17.3
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -408,9 +409,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 43.51
+    base: 44.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.79
+    uncapped: 46.48
   coverage:
     artifact_dirs: 33
     catalog_earned: 50.3
@@ -418,12 +419,12 @@ score:
     catalog_gap: 64.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 46.8
     contract_governance: 9.8
     contract_quality: 65.8
-    developer_ergonomics: 45.2
+    developer_ergonomics: 50.5
     discoverability: 62.5
     operational_transparency: 9.5
   jurisdiction:
@@ -453,9 +454,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

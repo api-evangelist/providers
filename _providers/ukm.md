@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 4
 apis:
 - description: EPrints repository of journal articles published by UKM faculties, institutes and UKM Press, registered in OpenDOAR (record 2122) and ROAR as supporting OAI-PMH 2.0 via its EPrints oai2 interface. The
@@ -212,7 +214,7 @@ plans:
 - name: Universiti Kebangsaan Malaysia Plans Pricing
   plan_count: 2
   slug: ukm-plans-pricing
-random_paper: 21
+random_paper: 25
 rate_limits:
 - limit_count: 1
   name: Universiti Kebangsaan Malaysia Rate Limits
@@ -232,7 +234,7 @@ rules:
   slug: ukm-rules
 score:
   band: thin
-  composite: 26.8
+  composite: 27.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -241,9 +243,9 @@ score:
       mean: 18.4
       score: 10.8
       weight: 0.15
-    base: 27.96
+    base: 28.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.82
+    uncapped: 27.84
   coverage:
     artifact_dirs: 20
     catalog_earned: 62.5
@@ -251,12 +253,12 @@ score:
     catalog_gap: 52.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 4.3
     contract_governance: 28.8
-    contract_quality: 46.1
-    developer_ergonomics: 26.2
+    contract_quality: 47.0
+    developer_ergonomics: 30.2
     discoverability: 62.5
     operational_transparency: 4.8
   jurisdiction:
@@ -276,7 +278,7 @@ score:
   provenance:
     conformance: first-party
     contracts:
-      callable: 60.0
+      callable: 100.0
       derived: 1
       marker_coverage: 100.0
       total: 5
@@ -286,8 +288,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

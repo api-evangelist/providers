@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: platform
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.8
-  scored_at: '2026-11-28'
+  score: 42.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -58,76 +60,271 @@ apis:
   baseurl_source: declared
   description: The 3D Model Assets API from Leonardo.AI — 3 operation(s) for 3d model assets.
   name: Leonardo.AI 3D Model Assets API
+  phrasing_intents:
+  - id: uploadModelAsset
+    intent: Upload a 3D model
+    question: How do I upload a 3D model for use in Rodin?
+  - id: get3DModelsByUserId
+    intent: List a user's 3D models
+    question: Which 3D models does a given user own?
+  - id: get3DModelById
+    intent: Get a 3D model
+    question: What are the details of one 3D model?
+  - id: delete3DModelById
+    intent: Delete a 3D model
+    question: How do I delete a 3D model I no longer need?
+  phrasing_ops: 4
   slug: leonardo-ai-3d-model-assets-api
 - baseURL: https://cloud.leonardo.ai/api/rest/v1
   baseurl_source: declared
   description: The Blueprints API from Leonardo.AI — 6 operation(s) for blueprints.
   name: Leonardo.AI Blueprints API
+  phrasing_intents:
+  - id: listBlueprints
+    intent: List Leonardo Blueprints
+    question: Which Leonardo Blueprints are available for image and video workflows?
+  - id: getBlueprintById
+    intent: Get a Blueprint by ID
+    question: What are the details of one Blueprint?
+  - id: getBlueprintVersionsByBlueprintId
+    intent: List a Blueprint's versions
+    question: What versions exist for a Blueprint?
+  - id: executeBlueprint
+    intent: Run a Blueprint Version
+    question: How do I run a pre-packaged Leonardo Blueprint?
+  - id: getBlueprintExecution
+    intent: Get a Blueprint execution
+    question: Has my Blueprint execution finished?
+  - id: getBlueprintExecutionGenerations
+    intent: List a Blueprint execution's generations
+    question: What images or videos did a Blueprint execution produce?
+  phrasing_ops: 6
   slug: leonardo-ai-blueprints-api
 - baseURL: https://cloud.leonardo.ai/api/rest/v1
   baseurl_source: declared
   description: The Dataset API from Leonardo.AI — 4 operation(s) for dataset.
   name: Leonardo.AI Dataset API
+  phrasing_intents:
+  - id: createDataset
+    intent: Create a training dataset
+    question: How do I create a new dataset for training custom models?
+  - id: getDatasetById
+    intent: Get a training dataset
+    question: What are the details of a dataset I created?
+  - id: deleteDatasetById
+    intent: Delete a training dataset
+    question: How do I delete a dataset I no longer need?
+  - id: uploadDatasetImage
+    intent: Upload an image to a dataset
+    question: How do I upload my own image to a dataset?
+  - id: uploadDatasetImageFromGen
+    intent: Add a generated image to a dataset
+    question: How do I add a generated image to a dataset?
+  phrasing_ops: 5
   slug: leonardo-ai-dataset-api
 - baseURL: https://cloud.leonardo.ai/api/rest/v1
   baseurl_source: declared
   description: The Elements API from Leonardo.AI — 3 operation(s) for elements.
   name: Leonardo.AI Elements API
+  phrasing_intents:
+  - id: getElementById
+    intent: Get a custom element
+    question: How do I look up one custom element by its ID?
+  - id: deleteElementById
+    intent: Delete a custom element
+    question: How do I delete a custom element I no longer need?
+  - id: getCustomElementsByUserId
+    intent: List a user's custom elements
+    question: Which custom elements belong to a given user?
+  - id: createElement
+    intent: Train a custom element
+    question: How do I train a new custom element from my dataset?
+  - id: listElements
+    intent: List public custom elements
+    question: What public custom elements are available for image generations?
+  phrasing_ops: 5
   slug: leonardo-ai-elements-api
 - baseURL: https://cloud.leonardo.ai/api/rest/v1
   baseurl_source: declared
   description: The Image API from Leonardo.AI — 3 operation(s) for image.
   name: Leonardo.AI Image API
+  phrasing_intents:
+  - id: createGeneration
+    intent: Generate images from a prompt
+    question: How do I generate an image from a text prompt?
+  - id: getGenerationById
+    intent: Get one image generation
+    question: How do I check the status of a generation I started?
+  - id: deleteGenerationById
+    intent: Delete an image generation
+    question: How do I delete a generation I no longer need?
+  - id: getGenerationsByUserId
+    intent: List a user's image generations
+    question: Which generations has a particular user created?
+  phrasing_ops: 4
   slug: leonardo-ai-image-api
 - baseURL: https://cloud.leonardo.ai/api/rest/v1
   baseurl_source: declared
   description: The Init Images API from Leonardo.AI — 3 operation(s) for init images.
   name: Leonardo.AI Init Images API
+  phrasing_intents:
+  - id: uploadInitImage
+    intent: Upload an init image for image-to-image
+    question: How do I upload a base image for image-to-image generation?
+  - id: getInitImageById
+    intent: Get an init image
+    question: Can I retrieve an init image I uploaded?
+  - id: deleteInitImageById
+    intent: Delete an init image
+    question: How do I remove an init image?
+  - id: uploadCanvasInitImage
+    intent: Upload init and mask images for the Canvas Editor
+    question: How do I upload both an init image and a mask for the Canvas Editor?
+  phrasing_ops: 4
   slug: leonardo-ai-init-images-api
 - baseURL: https://cloud.leonardo.ai/api/rest/v1
   baseurl_source: declared
   description: The Media API from Leonardo.AI — 2 operation(s) for media.
   name: Leonardo.AI Media API
+  phrasing_intents:
+  - id: uploadMedia
+    intent: Get presigned upload details for media
+    question: How do I upload an image or video frame for generation?
+  - id: getUploadedMediaById
+    intent: Get an uploaded media record
+    question: What are the details of a media file I uploaded?
+  - id: deleteUploadedMediaById
+    intent: Delete uploaded media
+    question: How do I delete a media file I uploaded?
+  phrasing_ops: 3
   slug: leonardo-ai-media-api
 - baseURL: https://cloud.leonardo.ai/api/rest/v1
   baseurl_source: declared
   description: The Models API from Leonardo.AI — 4 operation(s) for models.
   name: Leonardo.AI Models API
+  phrasing_intents:
+  - id: createModel
+    intent: Train a custom model
+    question: How do I train a custom model from my own dataset?
+  - id: getModels
+    intent: List production API models
+    question: Which stable diffusion models can I call through the production API?
+  - id: getModelById
+    intent: Get a custom model by ID
+    question: How do I look up one custom model by its ID?
+  - id: deleteModelById
+    intent: Delete a custom model
+    question: How do I delete a custom model I no longer use?
+  - id: getCustomModelsByUserId
+    intent: List a user's custom models
+    question: Which custom models does a given user own?
+  - id: listPlatformModels
+    intent: List public platform models
+    question: Which public platform models can I use for generations?
+  phrasing_ops: 6
   slug: leonardo-ai-models-api
 - baseURL: https://cloud.leonardo.ai/api/rest/v1
   baseurl_source: declared
   description: The Motion API from Leonardo.AI — 3 operation(s) for motion.
   name: Leonardo.AI Motion API
+  phrasing_intents:
+  - id: createSVDMotionGeneration
+    intent: Generate a video from an image with Stable Video Diffusion
+    question: How do I turn an image into a video using Stable Video Diffusion?
+  - id: createImageToVideoGeneration
+    intent: Generate a video from an image prompt
+    question: How do I animate a generated image into a video?
+  - id: createTextToVideoGeneration
+    intent: Generate a video from a text prompt
+    question: How do I generate a video from a text description alone?
+  phrasing_ops: 3
   slug: leonardo-ai-motion-api
 - baseURL: https://cloud.leonardo.ai/api/rest/v1
   baseurl_source: declared
   description: The Pricing Calculator API from Leonardo.AI — 1 operation(s) for pricing calculator.
   name: Leonardo.AI Pricing Calculator API
+  phrasing_intents:
+  - id: pricingCalculator
+    intent: Estimate the credit cost of a generation
+    question: How many Leonardo credits will a generation cost before I submit it?
+  phrasing_ops: 1
   slug: leonardo-ai-pricing-calculator-api
 - baseURL: https://cloud.leonardo.ai/api/rest/v1
   baseurl_source: declared
   description: The Prompt API from Leonardo.AI — 2 operation(s) for prompt.
   name: Leonardo.AI Prompt API
+  phrasing_intents:
+  - id: promptRandom
+    intent: Generate a random prompt
+    question: Can I get a random prompt for inspiration?
+  - id: promptImprove
+    intent: Improve a prompt
+    question: Can I get a better version of a prompt?
+  phrasing_ops: 2
   slug: leonardo-ai-prompt-api
 - baseURL: https://cloud.leonardo.ai/api/rest/v1
   baseurl_source: declared
   description: The Realtime Canvas API from Leonardo.AI — 4 operation(s) for realtime canvas.
   name: Leonardo.AI Realtime Canvas API
+  phrasing_intents:
+  - id: createLCMGeneration
+    intent: Generate an image with LCM
+    question: How do I generate an image with Leonardo's Latent Consistency Model?
+  - id: performInstantRefine
+    intent: Instantly refine an LCM image
+    question: How do I instantly refine an existing LCM image?
+  - id: performInpaintingLCM
+    intent: Inpaint an LCM image
+    question: How do I inpaint a region of an LCM image?
+  - id: performAlchemyUpscaleLCM
+    intent: Upscale an LCM image with Alchemy
+    question: How do I upscale an LCM image with Alchemy?
+  phrasing_ops: 4
   slug: leonardo-ai-realtime-canvas-api
 - baseURL: https://cloud.leonardo.ai/api/rest/v1
   baseurl_source: declared
   description: The User API from Leonardo.AI — 1 operation(s) for user.
   name: Leonardo.AI User API
+  phrasing_intents:
+  - id: getUserSelf
+    intent: Get my user profile and token balance
+    question: How many Leonardo tokens do I have left on my account?
+  phrasing_ops: 1
   slug: leonardo-ai-user-api
 - baseURL: https://cloud.leonardo.ai/api/rest/v1
   baseurl_source: declared
   description: The Variation API from Leonardo.AI — 6 operation(s) for variation.
   name: Leonardo.AI Variation API
+  phrasing_intents:
+  - id: createVariationUnzoom
+    intent: Unzoom an image (outpainting)
+    question: How do I extend the canvas of an image by outpainting it?
+  - id: createVariationUpscale
+    intent: Upscale an image
+    question: How do I make a higher-resolution version of an image?
+  - id: createVariationNoBG
+    intent: Remove the background from an image
+    question: How do I remove the background from an image?
+  - id: CreateUniversalUpscalerJob
+    intent: Upscale with Universal Upscaler
+    question: How do I use the Universal Upscaler to get a higher-res image?
+  - id: getVariationById
+    intent: Get an image variation
+    question: What is the status of an image variation I created?
+  - id: getMotionVariationById
+    intent: Check a motion variation job
+    question: Has my motion variation finished?
+  phrasing_ops: 6
   slug: leonardo-ai-variation-api
 - baseURL: https://cloud.leonardo.ai/api/rest/v2
   baseurl_source: contract
   description: The Generations API from Leonardo.AI — 1 operation(s) for generations.
   name: Leonardo.AI Generations API
+  phrasing_intents:
+  - id: createSyncGeneration
+    intent: Generate an image in one response
+    question: Can I get a generated image back right away instead of polling?
+  phrasing_ops: 1
   slug: leonardo-ai-generations-api
 artifact_total: 107
 asyncapis:
@@ -765,7 +962,7 @@ rules:
   slug: leonardo-ai-rules
 score:
   band: strong
-  composite: 65.7
+  composite: 64.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -780,9 +977,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.72
+    base: 64.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.74
+    uncapped: 64.56
   coverage:
     artifact_dirs: 48
     catalog_earned: 79.0
@@ -790,12 +987,12 @@ score:
     catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.1
   facets:
-    access_clarity: 68.1
+    access_clarity: 63.8
     contract_governance: 31.8
     contract_quality: 66.1
-    developer_ergonomics: 69.6
+    developer_ergonomics: 68.0
     discoverability: 91.7
     operational_transparency: 66.7
   jurisdiction:
@@ -826,8 +1023,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

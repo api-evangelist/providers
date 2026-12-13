@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-28'
+  score: 27.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -59,161 +61,345 @@ apis:
   baseurl_source: declared
   description: The CreateGroup API from Amazon X-Ray — 1 operation(s) for creategroup.
   name: Amazon X-Ray CreateGroup API
+  phrasing_intents:
+  - id: CreateGroup
+    intent: Create a group for filtering traces
+    question: How do I create a group to filter traces by service or error rate?
+  phrasing_ops: 1
   slug: amazon-xray-creategroup-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The CreateSamplingRule API from Amazon X-Ray — 1 operation(s) for createsamplingrule.
   name: Amazon X-Ray CreateSamplingRule API
+  phrasing_intents:
+  - id: CreateSamplingRule
+    intent: Create a sampling rule
+    question: How do I control how often X-Ray traces are recorded for my app?
+  phrasing_ops: 1
   slug: amazon-xray-createsamplingrule-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The DeleteResourcePolicy API from Amazon X-Ray — 1 operation(s) for deleteresourcepolicy.
   name: Amazon X-Ray DeleteResourcePolicy API
+  phrasing_intents:
+  - id: DeleteResourcePolicy
+    intent: Delete a resource policy
+    question: How do I remove a resource policy from my account?
+  phrasing_ops: 1
   slug: amazon-xray-deleteresourcepolicy-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The DeleteSamplingRule API from Amazon X-Ray — 1 operation(s) for deletesamplingrule.
   name: Amazon X-Ray DeleteSamplingRule API
+  phrasing_intents:
+  - id: DeleteSamplingRule
+    intent: Delete a sampling rule
+    question: How do I remove a custom sampling rule from X-Ray?
+  phrasing_ops: 1
   slug: amazon-xray-deletesamplingrule-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The EncryptionConfig API from Amazon X-Ray — 1 operation(s) for encryptionconfig.
   name: Amazon X-Ray EncryptionConfig API
+  phrasing_intents:
+  - id: GetEncryptionConfig
+    intent: Get the X-Ray encryption configuration
+    question: Which KMS key is X-Ray using to encrypt its data?
+  phrasing_ops: 1
   slug: amazon-xray-encryptionconfig-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The GetSamplingRules API from Amazon X-Ray — 1 operation(s) for getsamplingrules.
   name: Amazon X-Ray GetSamplingRules API
+  phrasing_intents:
+  - id: GetSamplingRules
+    intent: Get all sampling rules
+    question: What sampling rules are configured for my services?
+  phrasing_ops: 1
   slug: amazon-xray-getsamplingrules-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The Groups API from Amazon X-Ray — 1 operation(s) for groups.
   name: Amazon X-Ray Groups API
+  phrasing_intents:
+  - id: GetGroups
+    intent: List active X-Ray groups
+    question: Which groups are active in my X-Ray account?
+  phrasing_ops: 1
   slug: amazon-xray-groups-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The Insight API from Amazon X-Ray — 1 operation(s) for insight.
   name: Amazon X-Ray Insight API
+  phrasing_intents:
+  - id: GetInsight
+    intent: Get a service insight summary
+    question: Which services are most impacted by a detected anomaly?
+  phrasing_ops: 1
   slug: amazon-xray-insight-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The InsightEvents API from Amazon X-Ray — 1 operation(s) for insightevents.
   name: Amazon X-Ray InsightEvents API
+  phrasing_intents:
+  - id: GetInsightEvents
+    intent: List events of an X-Ray insight
+    question: What happened in the impact timeline of an X-Ray insight?
+  phrasing_ops: 1
   slug: amazon-xray-insightevents-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The InsightImpactGraph API from Amazon X-Ray — 1 operation(s) for insightimpactgraph.
   name: Amazon X-Ray InsightImpactGraph API
+  phrasing_intents:
+  - id: GetInsightImpactGraph
+    intent: Get the impact graph for an insight
+    question: How do I see which services were affected by a specific trace insight?
+  phrasing_ops: 1
   slug: amazon-xray-insightimpactgraph-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The InsightSummaries API from Amazon X-Ray — 1 operation(s) for insightsummaries.
   name: Amazon X-Ray InsightSummaries API
+  phrasing_intents:
+  - id: GetInsightSummaries
+    intent: Summarize service insights over a time range
+    question: How do I get insight summaries for a service group?
+  phrasing_ops: 1
   slug: amazon-xray-insightsummaries-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The ListResourcePolicies API from Amazon X-Ray — 1 operation(s) for listresourcepolicies.
   name: Amazon X-Ray ListResourcePolicies API
+  phrasing_intents:
+  - id: ListResourcePolicies
+    intent: List resource policies in an account
+    question: Which resource policies are configured in my AWS account?
+  phrasing_ops: 1
   slug: amazon-xray-listresourcepolicies-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The PutEncryptionConfig API from Amazon X-Ray — 1 operation(s) for putencryptionconfig.
   name: Amazon X-Ray PutEncryptionConfig API
+  phrasing_intents:
+  - id: PutEncryptionConfig
+    intent: Update X-Ray encryption settings
+    question: How do I encrypt X-Ray trace data with my own KMS key?
+  phrasing_ops: 1
   slug: amazon-xray-putencryptionconfig-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The PutResourcePolicy API from Amazon X-Ray — 1 operation(s) for putresourcepolicy.
   name: Amazon X-Ray PutResourcePolicy API
+  phrasing_intents:
+  - id: PutResourcePolicy
+    intent: Grant services access to X-Ray
+    question: How do I let another AWS account read my X-Ray traces?
+  phrasing_ops: 1
   slug: amazon-xray-putresourcepolicy-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The Sampling API from Amazon X-Ray — 1 operation(s) for sampling.
   name: Amazon X-Ray Sampling API
+  phrasing_intents:
+  - id: GetSamplingRules
+    intent: Get sampling rules
+    question: What sampling rules are configured for my services?
+  phrasing_ops: 1
   slug: amazon-xray-sampling-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The SamplingStatisticSummaries API from Amazon X-Ray — 1 operation(s) for samplingstatisticsummaries.
   name: Amazon X-Ray SamplingStatisticSummaries API
+  phrasing_intents:
+  - id: GetSamplingStatisticSummaries
+    intent: Get recent sampling rule results
+    question: How has sampling been performing across all rules recently?
+  phrasing_ops: 1
   slug: amazon-xray-samplingstatisticsummaries-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The SamplingTargets API from Amazon X-Ray — 1 operation(s) for samplingtargets.
   name: Amazon X-Ray SamplingTargets API
+  phrasing_intents:
+  - id: GetSamplingTargets
+    intent: Request sampling quotas for rules
+    question: How do I get sampling quotas for the rules my service uses?
+  phrasing_ops: 1
   slug: amazon-xray-samplingtargets-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The Service Graph API from Amazon X-Ray — 1 operation(s) for service graph.
   name: Amazon X-Ray Service Graph API
+  phrasing_intents:
+  - id: GetServiceGraph
+    intent: Get a service graph for a time window
+    question: How do I see the service graph for a specific time range?
+  phrasing_ops: 1
   slug: amazon-xray-service-graph-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The TelemetryRecords API from Amazon X-Ray — 1 operation(s) for telemetryrecords.
   name: Amazon X-Ray TelemetryRecords API
+  phrasing_intents:
+  - id: PutTelemetryRecords
+    intent: Upload telemetry records
+    question: How does the X-Ray daemon send telemetry data?
+  phrasing_ops: 1
   slug: amazon-xray-telemetryrecords-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The TimeSeriesServiceStatistics API from Amazon X-Ray — 1 operation(s) for timeseriesservicestatistics.
   name: Amazon X-Ray TimeSeriesServiceStatistics API
+  phrasing_intents:
+  - id: GetTimeSeriesServiceStatistics
+    intent: Get time series service statistics
+    question: How do I get service statistics as a time series over a time range?
+  phrasing_ops: 1
   slug: amazon-xray-timeseriesservicestatistics-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The TraceGraph API from Amazon X-Ray — 1 operation(s) for tracegraph.
   name: Amazon X-Ray TraceGraph API
+  phrasing_intents:
+  - id: GetTraceGraph
+    intent: Get a service graph for trace IDs
+    question: Can I get a service graph for specific trace IDs?
+  phrasing_ops: 1
   slug: amazon-xray-tracegraph-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The Traces API from Amazon X-Ray — 2 operation(s) for traces.
   name: Amazon X-Ray Traces API
+  phrasing_intents:
+  - id: BatchGetTraces
+    intent: Get full trace documents by ID
+    question: Can I fetch the full segment documents for specific trace IDs?
+  - id: GetTraceSummaries
+    intent: List trace summaries for a time range
+    question: How do I get trace IDs for a time window before fetching the full traces?
+  phrasing_ops: 2
   slug: amazon-xray-traces-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The TraceSegments API from Amazon X-Ray — 1 operation(s) for tracesegments.
   name: Amazon X-Ray TraceSegments API
+  phrasing_intents:
+  - id: PutTraceSegments
+    intent: Upload trace segments to X-Ray
+    question: How do I send completed or in-progress segments to X-Ray for a trace?
+  phrasing_ops: 1
   slug: amazon-xray-tracesegments-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The TraceSummaries API from Amazon X-Ray — 1 operation(s) for tracesummaries.
   name: Amazon X-Ray TraceSummaries API
+  phrasing_intents:
+  - id: GetTraceSummaries
+    intent: Summarize traces over a time range
+    question: Can I get trace summaries for a time window instead of full traces?
+  phrasing_ops: 1
   slug: amazon-xray-tracesummaries-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The UpdateSamplingRule API from Amazon X-Ray — 1 operation(s) for updatesamplingrule.
   name: Amazon X-Ray UpdateSamplingRule API
+  phrasing_intents:
+  - id: UpdateSamplingRule
+    intent: Update a sampling rule
+    question: How do I change the configuration of an existing sampling rule?
+  phrasing_ops: 1
   slug: amazon-xray-updatesamplingrule-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The Xray Operations API from Amazon X-Ray — 8 operation(s) for xray operations.
   name: Amazon X-Ray Xray Operations API
+  phrasing_intents:
+  - id: CancelTraceRetrieval
+    intent: Cancel a trace retrieval job
+    question: How do I stop a trace retrieval that's still running?
+  - id: GetIndexingRules
+    intent: List indexing rules for trace sampling
+    question: Which indexing rules are set up for CloudWatch Logs trace sampling?
+  - id: GetRetrievedTracesGraph
+    intent: Get the service graph of retrieved traces
+    question: How do I see the service graph for traces I already retrieved?
+  - id: GetTraceSegmentDestination
+    intent: Get where trace segments are sent
+    question: Which destination is receiving trace segments sent to PutTraceSegments?
+  - id: ListRetrievedTraces
+    intent: List traces retrieved by a retrieval token
+    question: Can I pull the traces back from a trace retrieval I started, and in which format?
+  - id: StartTraceRetrieval
+    intent: Start retrieving traces from a log group
+    question: How do I retrieve traces from the CloudWatch log group generated by Transaction Search?
+  - id: UpdateIndexingRule
+    intent: Update an indexing rule
+    question: How do I change the sampling rule for spans from CloudWatch Logs?
+  - id: UpdateTraceSegmentDestination
+    intent: Change where trace segments are sent
+    question: How do I send trace segments to CloudWatch Logs for Transaction Search?
+  phrasing_ops: 8
   slug: amazon-xray-operations-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The Delete Group API from Amazon X-Ray — 1 operation(s) for delete group.
   name: Amazon X-Ray Delete Group API
+  phrasing_intents:
+  - id: DeleteGroup
+    intent: Delete a group resource
+    question: How do I delete a group I created in X-Ray?
+  phrasing_ops: 1
   slug: amazon-xray-delete-group-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The Get Group API from Amazon X-Ray — 1 operation(s) for get group.
   name: Amazon X-Ray Get Group API
+  phrasing_intents:
+  - id: GetGroup
+    intent: Get a group's details
+    question: How do I look up the details of a group in X-Ray?
+  phrasing_ops: 1
   slug: amazon-xray-get-group-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The List Tags For Resource API from Amazon X-Ray — 1 operation(s) for list tags for resource.
   name: Amazon X-Ray List Tags For Resource API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on an X-Ray group or sampling rule
+    question: Which tags are applied to an X-Ray group?
+  phrasing_ops: 1
   slug: amazon-xray-list-tags-for-resource-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The Tag Resource API from Amazon X-Ray — 1 operation(s) for tag resource.
   name: Amazon X-Ray Tag Resource API
+  phrasing_intents:
+  - id: TagResource
+    intent: Tag an X-Ray group or sampling rule
+    question: How do I tag an existing X-Ray group or sampling rule?
+  phrasing_ops: 1
   slug: amazon-xray-tag-resource-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The Untag Resource API from Amazon X-Ray — 1 operation(s) for untag resource.
   name: Amazon X-Ray Untag Resource API
+  phrasing_intents:
+  - id: UntagResource
+    intent: Remove tags from an X-Ray group or sampling rule
+    question: How do I remove tags from an X-Ray group?
+  phrasing_ops: 1
   slug: amazon-xray-untag-resource-api
 - baseURL: https://xray.amazonaws.com
   baseurl_source: declared
   description: The Update Group API from Amazon X-Ray — 1 operation(s) for update group.
   name: Amazon X-Ray Update Group API
+  phrasing_intents:
+  - id: UpdateGroup
+    intent: Update a trace group
+    question: How do I change the filter expression of a trace group?
+  phrasing_ops: 1
   slug: amazon-xray-update-group-api
 artifact_total: 763
 collections:
@@ -2650,7 +2836,7 @@ plans:
 - name: Amazon X-Ray Plans Pricing
   plan_count: 3
   slug: amazon-xray-plans-pricing
-random_paper: 25
+random_paper: 23
 rate_limits:
 - limit_count: 5
   name: Amazon X-Ray Rate Limits
@@ -2693,7 +2879,7 @@ rules:
   slug: amazon-xray-spectral-rules
 score:
   band: exemplar
-  composite: 73.5
+  composite: 73.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2708,22 +2894,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 71.18
+    base: 70.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.5
+    uncapped: 73.26
   coverage:
-    artifact_dirs: 46
+    artifact_dirs: 47
     catalog_earned: 75.0
     catalog_earned_first_party: 0.0
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 84.2
-    developer_ergonomics: 74.4
+    contract_quality: 84.6
+    developer_ergonomics: 72.7
     discoverability: 91.1
     operational_transparency: 57.1
   jurisdiction:
@@ -2738,8 +2924,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 94.1
-      total: 34
+      marker_coverage: 100.0
+      total: 32
     mcp: derived
     skills: derived
   regulatory:
@@ -2748,8 +2934,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

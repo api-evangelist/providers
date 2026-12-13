@@ -1,53 +1,100 @@
 ---
 access_model:
   confidence: low
-  label: Unknown
+  label: Free
   onboarding: unknown
-  pricing: unknown
+  pricing: free
   public: false
   source:
+  - plans
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
-    dry_run_mode: false
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: false
+    idempotency: na
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
-    spec_presence: false
+    reversibility_documented: na
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
+  score: 18.7
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: Jour Tempo Agentic Access
+  operation_count: 18
+  slug: jourtempo-agentic-access
+  summary_line: 18 operations
 api_count: 1
 apis:
-- description: Provides current, next‑day and historical EDF Tempo tariff colour data for France.
+- baseURL: https://jourtempo.fr/api/v1
+  baseurl_source: declared
+  description: Static JSON and CSV files giving the EDF Tempo tariff colour, EJP day and RTE peak-day (PP) signal for today and tomorrow, plus Tempo history and statistics, meter data and generation datasets; no key
   name: Tempo Colour API
   slug: tempo-colour-api
-artifact_total: 2
+artifact_total: 5
 common:
+- group: commercial
+  href: https://artifacts.apis.io/jourtempo/plans/jourtempo-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/jourtempo-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/jourtempo/conventions/jourtempo-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/jourtempo-conventions.yml
+- group: operate
+  href: https://artifacts.apis.io/jourtempo/lifecycle/jourtempo-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/jourtempo-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/jourtempo/lifecycle/jourtempo-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/jourtempo-lifecycle.yml
+- group: agent
+  href: https://artifacts.apis.io/jourtempo/agentic-access/jourtempo-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/jourtempo-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/jourtempo/rules/jourtempo-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/jourtempo-rules.yml
+- group: design
+  href: https://artifacts.apis.io/jourtempo/conformance/jourtempo-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/jourtempo-conformance.yml
 - group: agent
   href: https://artifacts.apis.io/jourtempo/llms/jourtempo-llms.txt
   title: ''
@@ -94,75 +141,106 @@ common:
   title: ''
   type: TermsOfService
   url: https://jourtempo.fr/mentions-legales/
-coverage:
-  checked: '2026-11-24'
-  detail: The provider offers a public API documentation page but no machine‑readable OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL contract is available.
-  evidence:
-  - status: 200
-    url: https://jourtempo.fr/api/#english
-  reason: no-machine-readable-spec
-  state: unreadable
 created: '2026-11-24'
 description: Jour Tempo provides a free public API delivering the daily and tomorrow Tempo electricity tariff colour in France, sourced from RTE official data. The service offers JSON and CSV endpoints for current, next‑day and historical colour data without requiring an API key or account, supporting home‑automation integrations and energy‑consumption analysis.
 image: https://jourtempo.fr/assets/partage.png
 layout: provider
-modified: '2026-11-24'
+modified: '2026-12-03'
 name: Jour Tempo
 nav: Providers
 network: true
-overview: 'Jour Tempo is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, France, and Electricity.
+overview: 'Jour Tempo publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Tempo Colour API. Tagged areas include Company, Energy, France, Electricity, and Open Data.
 
 
-  Jour Tempo''s developer surface includes documentation and 9 more developer resources.'
-random_paper: 9
+  The Jour Tempo catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  Jour Tempo''s developer surface includes documentation and 16 more developer resources.'
+plans:
+- name: Jour Tempo Plans Pricing
+  plan_count: 1
+  slug: jourtempo-plans-pricing
+random_paper: 17
+rules:
+- authorship: generated
+  effective_rule_count: 71
+  extends:
+  - spectral:oas
+  name: Jour Tempo API Rules
+  rule_count: 30
+  severity_counts:
+    error: 28
+    hint: 0
+    info: 1
+    warn: 1
+  slug: jourtempo-rules
 score:
-  band: emerging
-  composite: 12.2
+  band: thin
+  composite: 29.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.99
+      contribution: -0.38
       facet: regulatory
       mean: 13.2
-      score: 6.6
+      score: 10.7
       weight: 0.15
-    base: 13.17
+    base: 29.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.18
+    uncapped: 29.61
   coverage:
-    artifact_dirs: 9
-    catalog_earned: 32.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 83.0
+    artifact_dirs: 18
+    catalog_earned: 49.5
+    catalog_earned_first_party: 8.0
+    catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.1
   facets:
-    access_clarity: 17.0
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 16.7
-    discoverability: 64.3
-    operational_transparency: 0.0
+    access_clarity: 34.0
+    contract_governance: 18.2
+    contract_quality: 38.0
+    developer_ergonomics: 16.3
+    discoverability: 73.2
+    operational_transparency: 7.1
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - france
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - europe
+    - france-iberia
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 29.7
   provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 1
     mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 6.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 10.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
+screenshot: https://apis.io/screenshots/jourtempo/jourtempo-2026-12-08T222017.png
 security:
 - kind: domain-security
   name: Jour Tempo Domain Security
@@ -174,5 +252,6 @@ tags:
 - Energy
 - France
 - Electricity
+- Open Data
 website: https://jourtempo.fr/
 ---

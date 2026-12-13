@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.3
-  scored_at: '2026-11-28'
+  score: 44.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -60,14 +62,38 @@ apis:
   baseurl_source: declared
   description: The Organisations API from tenderapi-eu — 3 operation(s) for organisations.
   name: tenderapi-eu Organisations API
+  phrasing_intents:
+  - id: searchOrganisations
+    intent: Find buyers and suppliers by name
+    question: How do I find a company that bought a tender in a given country?
+  - id: getOrganisation
+    intent: Get an organisation by id
+    question: What happens if I look up an organisation with an old id?
+  - id: getOrganisationTenders
+    intent: List tenders an organisation is involved in
+    question: Which tenders has a company been a buyer or winner of?
+  phrasing_ops: 3
   slug: tenderapi-eu-organisations-api
 - baseURL: https://api.tenderapi.eu/api/v1
   baseurl_source: declared
   description: The Tenders API from tenderapi-eu — 2 operation(s) for tenders.
   name: tenderapi-eu Tenders API
+  phrasing_intents:
+  - id: searchTenders
+    intent: Search public tenders across Europe
+    question: Which public tenders are published in France or Germany?
+  - id: getTender
+    intent: Get a single tender and its awardees
+    question: Who was awarded a specific public tender?
+  phrasing_ops: 2
   slug: tenderapi-eu-tenders-api
-artifact_total: 23
+artifact_total: 22
 common:
+- group: other
+  href: https://artifacts.apis.io/tenderapi-eu/capabilities/tenderapi-eu-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/tenderapi-eu-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/tenderapi-eu/agentic-access/tenderapi-eu-agentic-access.yml
   title: ''
@@ -267,12 +293,12 @@ overview: 'tenderapi-eu publishes 1 API contract, indexed on the [APIs.io](https
   The tenderapi-eu catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  tenderapi-eu''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 25 more developer resources.'
+  tenderapi-eu''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 26 more developer resources.'
 plans:
 - name: tenderapi-eu Plans Pricing
   plan_count: 3
   slug: tenderapi-eu-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 6
   name: tenderapi-eu Rate Limits
@@ -290,38 +316,33 @@ rules:
     info: 1
     warn: 1
   slug: tenderapi-eu-rules
-scopes:
-- name: tenderapi-eu Scopes
-  scope_count: 0
-  slug: tenderapi-eu-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 61.0
+  composite: 55.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
-    base: 59.05
+    base: 54.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.05
+    uncapped: 55.32
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 40
     catalog_earned: 84.8
     catalog_earned_first_party: 24.0
     catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: -5.7
   facets:
-    access_clarity: 78.7
+    access_clarity: 68.1
     contract_governance: 22.0
     contract_quality: 74.1
-    developer_ergonomics: 58.8
+    developer_ergonomics: 48.1
     discoverability: 66.7
     operational_transparency: 28.6
   jurisdiction:
@@ -335,7 +356,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 59.8
+  previous_composite: 61.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -351,10 +372,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

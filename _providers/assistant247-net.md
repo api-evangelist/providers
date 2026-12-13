@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.7
-  scored_at: '2026-11-28'
+  score: 21.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -69,8 +71,13 @@ apis:
   description: The Pros API from AssistAnt 24/7 — 2 operation(s) for pros.
   name: AssistAnt 24/7 Pros API
   slug: assistant247-net-pros-api
-artifact_total: 15
+artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/assistant247-net/capabilities/assistant247-net-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/assistant247-net-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/assistant247-net/agentic-access/assistant247-net-agentic-access.yml
   title: ''
@@ -160,6 +167,10 @@ common:
   title: ''
   type: Pricing
   url: https://assistant247.net/#pricing
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://assistant247.net/.well-known/agent-skills/index.json
 created: '2026-11-02'
 description: AssistAnt 24/7 is a local services marketplace connecting consumers with independent professionals across a wide range of trades, including appliance repair, plumbing, electrical, roofing, landscaping, and more. The platform offers a free directory of over 823,000 businesses, allowing users to find and hire vetted local pros, with options for AI‑assisted service selection. It emphasizes no chain affiliations, no lead‑selling, and no paid ranking, aiming to support small businesses and freelancers nationwide.
 image: https://tnapplianceexchange.net/assistant-og.png
@@ -179,8 +190,8 @@ overview: 'AssistAnt 24/7 publishes 2 API contracts, indexed on the [APIs.io](ht
   The AssistAnt 24/7 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AssistAnt 24/7''s developer surface includes signup flow, authentication, pricing, terms of service, privacy policy, and 14 more developer resources.'
-random_paper: 7
+  AssistAnt 24/7''s developer surface includes signup flow, authentication, pricing, terms of service, privacy policy, and 16 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -194,21 +205,16 @@ rules:
     info: 2
     warn: 1
   slug: assistant247-net-rules
-scopes:
-- name: AssistAnt 24/7 Scopes
-  scope_count: 0
-  slug: assistant247-net-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 31.6
+  composite: 31.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: -0.06
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 14.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -216,22 +222,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.9
+    base: 32.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.6
+    uncapped: 31.33
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 30
     catalog_earned: 50.8
     catalog_earned_first_party: 0.0
     catalog_gap: 64.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 23.4
     contract_governance: 22.0
     contract_quality: 55.5
-    developer_ergonomics: 11.9
+    developer_ergonomics: 17.9
     discoverability: 73.2
     operational_transparency: 0.0
   previous_composite: 31.6
@@ -244,19 +250,20 @@ score:
       marker_coverage: 0.0
       total: 4
     mcp: unknown
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 14.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/assistant247-net/assistant247-net-2026-12-08T193049.png
 security:
 - kind: authentication
   name: AssistAnt 24/7 Authentication

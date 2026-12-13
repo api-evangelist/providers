@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,11 +32,12 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.0
-  scored_at: '2026-11-28'
+  score: 50.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3046
   human_in_the_loop: 224
@@ -542,6 +544,11 @@ apis:
   slug: ovh-zimbra-api
 artifact_total: 285
 common:
+- group: other
+  href: https://artifacts.apis.io/ovh/capabilities/ovh-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ovh-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/ovh/mcp/ovh-mcp.yml
   title: ''
@@ -742,6 +749,10 @@ common:
   title: ''
   type: ChangeLog
   url: https://developers.eu.ovhcloud.com/changelog/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/ovh/shai
 created: '2026-11-24'
 description: OVHcloud (OVH SAS, France) is a European cloud provider offering bare metal, public and private cloud, web hosting, domains, network, storage and telecom services. Everything in an OVHcloud account is exposed over one REST API in two coexisting versions (v1 and v2) across EU, CA and US regions, with a per-section OpenAPI 3 document, official Python, Go and TypeScript SDKs, the ovhcloud CLI, a Terraform provider and a remote MCP server per API section at mcp.eu.ovhcloud.com.
 image: https://developers.eu.ovhcloud.com/icon.svg
@@ -1294,12 +1305,12 @@ overview: 'OVHcloud publishes 89 API contracts, indexed on the [APIs.io](https:/
   The OVHcloud catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OVHcloud''s developer surface includes changelog, CLI, authentication, documentation, API reference, engineering blog, support, and 37 more developer resources.'
+  OVHcloud''s developer surface includes changelog, CLI, authentication, documentation, API reference, engineering blog, support, and 39 more developer resources.'
 plans:
 - name: OVHcloud Plans Pricing
   plan_count: 0
   slug: ovh-plans-pricing
-random_paper: 21
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: OVHcloud Rate Limits
@@ -1324,7 +1335,7 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: strong
-  composite: 60.6
+  composite: 60.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1339,21 +1350,22 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 54.49
+    base: 54.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.61
+    uncapped: 60.73
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 31
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.1
   facets:
     access_clarity: 25.5
     contract_governance: 22.0
     contract_quality: 71.0
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 81.7
     operational_transparency: 47.6
   needs_work:
@@ -1362,6 +1374,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 60.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1378,8 +1391,9 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 40.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 38.9

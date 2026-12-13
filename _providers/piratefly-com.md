@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.9
-  scored_at: '2026-11-28'
+  score: 11.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -59,7 +61,7 @@ apis:
 - description: 'Is today''s fare cheap? One endpoint compares the live cheapest fare on a route against that route''s own observed price history and returns a verdict, the best months to fly and how far ahead to book. '
   name: Flight Price Verdict API
   slug: price-verdict-api
-artifact_total: 15
+artifact_total: 14
 common:
 - group: agent
   href: https://artifacts.apis.io/piratefly-com/agentic-access/piratefly-com-agentic-access.yml
@@ -220,7 +222,7 @@ plans:
 - name: piratefly-com Plans Pricing
   plan_count: 2
   slug: piratefly-com-plans-pricing
-random_paper: 14
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: piratefly-com Rate Limits
@@ -238,25 +240,20 @@ rules:
     info: 1
     warn: 1
   slug: piratefly-com-rules
-scopes:
-- name: piratefly-com Scopes
-  scope_count: 0
-  slug: piratefly-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 37.2
+  composite: 35.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
-    base: 35.23
+    base: 34.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.22
+    uncapped: 35.51
   coverage:
     artifact_dirs: 33
     catalog_earned: 64.2
@@ -264,12 +261,12 @@ score:
     catalog_gap: 50.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
     contract_quality: 16.5
-    developer_ergonomics: 54.0
+    developer_ergonomics: 52.8
     discoverability: 66.7
     operational_transparency: 19.0
   needs_work:
@@ -289,9 +286,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

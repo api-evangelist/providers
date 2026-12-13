@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.2
-  scored_at: '2026-11-28'
+  score: 53.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 1
@@ -235,8 +237,13 @@ apis:
   description: The Undertow API from seiche-info — 10 operation(s) for undertow.
   name: seiche-info Undertow API
   slug: seiche-info-undertow-api
-artifact_total: 57
+artifact_total: 56
 common:
+- group: other
+  href: https://artifacts.apis.io/seiche-info/capabilities/seiche-info-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/seiche-info-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/seiche-info/well-known/seiche-info-liquilens-security.txt
   title: ''
@@ -453,7 +460,7 @@ overview: 'seiche-info publishes 2 API contracts, indexed on the [APIs.io](https
   The seiche-info catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  seiche-info''s developer surface includes getting-started guide, support, engineering blog, and 30 more developer resources.'
+  seiche-info''s developer surface includes getting-started guide, support, engineering blog, and 31 more developer resources.'
 random_paper: 6
 rules:
 - authorship: generated
@@ -468,21 +475,16 @@ rules:
     info: 1
     warn: 11
   slug: seiche-info-rules
-scopes:
-- name: seiche-info Scopes
-  scope_count: 0
-  slug: seiche-info-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 49.8
+  composite: 48.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.43
+      contribution: 2.05
       facet: regulatory
       mean: 20.6
-      score: 43.5
+      score: 34.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -490,22 +492,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.05
+    base: 46.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.78
+    uncapped: 48.12
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 29.8
     contract_governance: 35.6
     contract_quality: 58.8
-    developer_ergonomics: 58.8
+    developer_ergonomics: 57.4
     discoverability: 85.0
     operational_transparency: 14.3
   needs_work:
@@ -530,9 +532,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 43.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 34.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

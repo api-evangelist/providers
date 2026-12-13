@@ -1,25 +1,30 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
+  - plans
   - authentication
   - scopes
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.1
-  scored_at: '2026-11-28'
+  score: 51.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 172
   human_in_the_loop: 6
@@ -323,7 +329,7 @@ apis:
   description: The usage API from CoreStory — 1 operation(s) for usage.
   name: CoreStory Usage API
   slug: corestory-usage-api
-artifact_total: 109
+artifact_total: 278
 collections:
 - collection_type: open
   name: Crowdbotics API Documentation admin API
@@ -467,6 +473,73 @@ collections:
   name: Crowdbotics API Documentation admin workflows API
   slug: open-corestory-workflows-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/corestory/plans/corestory-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/corestory-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/corestory/rules/corestory-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/corestory-rules.yml
+- group: design
+  href: https://artifacts.apis.io/corestory/json-ld/corestory-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/corestory-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/corestory/vocabulary/corestory-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/corestory-vocabulary.yml
+- group: build
+  href: https://artifacts.apis.io/corestory/cli/corestory-cli.yml
+  title: ''
+  type: CLI
+  url: cli/corestory-cli.yml
+- group: design
+  href: https://artifacts.apis.io/corestory/conformance/corestory-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/corestory-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/corestory/a2a/corestory-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/corestory-a2a.yml
+- group: build
+  href: https://artifacts.apis.io/corestory/mcp/corestory-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/corestory-tool-crosswalk.yml
+- group: other
+  href: https://artifacts.apis.io/corestory/hosts/corestory-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/corestory-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/corestory/integrations/corestory-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/corestory-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/corestory/vendors/corestory-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/corestory-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.corestory.ai/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://corestory.ai/pricing
+- group: other
+  title: ''
+  type: Leadership
+  url: https://corestory.ai/leadership/chris-wood
 - group: other
   href: https://artifacts.apis.io/corestory/capabilities/corestory-capability-edges.yml
   title: ''
@@ -500,10 +573,6 @@ common:
   title: ''
   type: Support
   url: https://corestory.ai/contact
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://corestory.ai/terms-of-service
 - group: commercial
   title: ''
   type: PrivacyPolicy
@@ -594,9 +663,524 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/corestory-privacy-policy.yml
+coverage:
+  checked: '2026-12-08'
+  detail: OpenAPI spec at https://c2s.corestory.ai/openapi.json is unrelated to CoreStory, so no valid contract was found.
+  evidence:
+  - status: 200
+    url: https://c2s.corestory.ai/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: CoreStory is an AI code intelligence platform that ingests large brownfield and legacy codebases and reverse-engineers a persistent understanding of how they work — generating product requirements (PRDs), technical specifications, dependency graphs, and business-rule extractions directly from source. That intelligence is served to architects, product managers, engineers, and AI coding agents (Claude, Cursor, Copilot, Devin) to accelerate modernization, migration, maintenance, and developer onboarding. CoreStory exposes a REST API (Bearer/JWT via Clerk) and a hosted Model Context Protocol (MCP) server so agents can query project PRDs, tech specs, and codebase conversations directly. San Francisco based; raised a $32M Series A in October 2025.
 image: https://cdn.prod.website-files.com/68896c42739657d548061137/68b9a4d77efd01ea98d5c962_og_Image%20Generic.png
+json_schemas:
+- name: ActionCostsResponse
+  property_count: 1
+  slug: corestory-action-costs-response
+- name: ActionDispatchResult
+  property_count: 4
+  slug: corestory-action-dispatch-result
+- name: AdminMetricsResponse
+  property_count: 14
+  slug: corestory-admin-metrics-response
+- name: AdminOrganizationListResponse
+  property_count: 4
+  slug: corestory-admin-organization-list-response
+- name: AdminUserSummary
+  property_count: 7
+  slug: corestory-admin-user-summary
+- name: AllSectionsResponse
+  property_count: 24
+  slug: corestory-all-sections-response
+- name: ApiKeyCreateRequest
+  property_count: 5
+  slug: corestory-api-key-create-request
+- name: ApiKeyCreateResponse
+  property_count: 17
+  slug: corestory-api-key-create-response
+- name: ApiKeyListResponse
+  property_count: 4
+  slug: corestory-api-key-list-response
+- name: ApiKeyRefreshRequest
+  property_count: 3
+  slug: corestory-api-key-refresh-request
+- name: ApiKeyResponse
+  property_count: 15
+  slug: corestory-api-key-response
+- name: ApiKeyRevokeResponse
+  property_count: 5
+  slug: corestory-api-key-revoke-response
+- name: ArtifactItem
+  property_count: 9
+  slug: corestory-artifact-item
+- name: ArtifactUpdateRequest
+  property_count: 2
+  slug: corestory-artifact-update-request
+- name: BasicSuccessResponse
+  property_count: 1
+  slug: corestory-basic-success-response
+- name: BillingSessionResponse
+  property_count: 1
+  slug: corestory-billing-session-response
+- name: Body_clone_sample_project
+  property_count: 1
+  slug: corestory-body-clone-sample-project
+- name: Body_generate_quality_metrics
+  property_count: 2
+  slug: corestory-body-generate-quality-metrics
+- name: Body_update_marketplace_configuration
+  property_count: 1
+  slug: corestory-body-update-marketplace-configuration
+- name: Body_validate_document
+  property_count: 1
+  slug: corestory-body-validate-document
+- name: BranchesListResponse
+  property_count: 7
+  slug: corestory-branches-list-response
+- name: CacheSetRequest
+  property_count: 1
+  slug: corestory-cache-set-request
+- name: CacheTTLUpdate
+  property_count: 1
+  slug: corestory-cache-ttlupdate
+- name: CancelIngestionResponse
+  property_count: 4
+  slug: corestory-cancel-ingestion-response
+- name: CatalogDetail
+  property_count: 19
+  slug: corestory-catalog-detail
+- name: CatalogListResponse
+  property_count: 1
+  slug: corestory-catalog-list-response
+- name: CIUPlanResponse
+  property_count: 13
+  slug: corestory-ciuplan-response
+- name: ClonedSampleProjectResponse
+  property_count: 1
+  slug: corestory-cloned-sample-project-response
+- name: ConversationCreateRequest
+  property_count: 5
+  slug: corestory-conversation-create-request
+- name: ConversationResponse
+  property_count: 16
+  slug: corestory-conversation-response
+- name: ConversationSettingsResponse
+  property_count: 5
+  slug: corestory-conversation-settings-response
+- name: CreateArtifactRequest
+  property_count: 3
+  slug: corestory-create-artifact-request
+- name: CreateArtifactResponse
+  property_count: 2
+  slug: corestory-create-artifact-response
+- name: DispatchedActionRead
+  property_count: 5
+  slug: corestory-dispatched-action-read
+- name: DocumentAcrossProjectsRequest
+  property_count: 2
+  slug: corestory-document-across-projects-request
+- name: DocumentEvent
+  property_count: 9
+  slug: corestory-document-event
+- name: DocumentFormatResponse
+  property_count: 2
+  slug: corestory-document-format-response
+- name: DocumentGenerationRequest
+  property_count: 10
+  slug: corestory-document-generation-request-input
+- name: DocumentGenerationRequest
+  property_count: 10
+  slug: corestory-document-generation-request-output
+- name: DocumentMetadataSummary
+  property_count: 12
+  slug: corestory-document-metadata-summary
+- name: DocxOutputRequest
+  property_count: 2
+  slug: corestory-docx-output-request
+- name: EstimateIngestionResponse
+  property_count: 3
+  slug: corestory-estimate-ingestion-response
+- name: ExecutionResolveRequest
+  property_count: 3
+  slug: corestory-execution-resolve-request
+- name: ExportVectorsResponse
+  property_count: 4
+  slug: corestory-export-vectors-response
+- name: Feature
+  property_count: 3
+  slug: corestory-feature-output
+- name: FileContentMetadata
+  property_count: 16
+  slug: corestory-file-content-metadata
+- name: FileManifestResponse
+  property_count: 7
+  slug: corestory-file-manifest-response
+- name: GenerateAllRequest
+  property_count: 1
+  slug: corestory-generate-all-request
+- name: GeneratePRDSectionRequest
+  property_count: 2
+  slug: corestory-generate-prdsection-request
+- name: GenerateTechSpecRequest
+  property_count: 3
+  slug: corestory-generate-tech-spec-request
+- name: GeneratedDocumentResponse
+  property_count: 9
+  slug: corestory-generated-document-response
+- name: GetArtifactResponse
+  property_count: 10
+  slug: corestory-get-artifact-response
+- name: GitProviderListResponse
+  property_count: 1
+  slug: corestory-git-provider-list-response
+- name: GrantLOCResponse
+  property_count: 7
+  slug: corestory-grant-locresponse
+- name: ImportConversationResponse
+  property_count: 17
+  slug: corestory-import-conversation-response
+- name: ImportStepsRequest
+  property_count: 0
+  slug: corestory-import-steps-request
+- name: ImportStepsResponse
+  property_count: 2
+  slug: corestory-import-steps-response
+- name: ImportStreamResponse
+  property_count: 7
+  slug: corestory-import-stream-response
+- name: IngestRequest
+  property_count: 8
+  slug: corestory-ingest-request
+- name: IngestionConfigResponse
+  property_count: 5
+  slug: corestory-ingestion-config-response
+- name: InstallationStatusResponse
+  property_count: 4
+  slug: corestory-installation-status-response
+- name: InvoiceListResponse
+  property_count: 1
+  slug: corestory-invoice-list-response
+- name: JobStatusSummary
+  property_count: 5
+  slug: corestory-job-status-summary
+- name: LanguageListResponse
+  property_count: 1
+  slug: corestory-language-list-response
+- name: LedgerHistoryResponse
+  property_count: 2
+  slug: corestory-ledger-history-response
+- name: ListArtifactsResponse
+  property_count: 5
+  slug: corestory-list-artifacts-response
+- name: LOCLedgerHistoryResponse
+  property_count: 2
+  slug: corestory-locledger-history-response
+- name: MCPTokenCreateRequest
+  property_count: 3
+  slug: corestory-mcptoken-create-request
+- name: MCPTokenCreateResponse
+  property_count: 14
+  slug: corestory-mcptoken-create-response
+- name: MCPTokenLimitsResponse
+  property_count: 3
+  slug: corestory-mcptoken-limits-response
+- name: MCPTokenListResponse
+  property_count: 4
+  slug: corestory-mcptoken-list-response
+- name: MCPTokenResponse
+  property_count: 12
+  slug: corestory-mcptoken-response
+- name: MCPTokenRevokeResponse
+  property_count: 5
+  slug: corestory-mcptoken-revoke-response
+- name: MermaidFixRequest
+  property_count: 2
+  slug: corestory-mermaid-fix-request
+- name: MermaidFixResponse
+  property_count: 1
+  slug: corestory-mermaid-fix-response
+- name: MetadataIndexStatusResponse
+  property_count: 5
+  slug: corestory-metadata-index-status-response
+- name: OAuthStartResponse
+  property_count: 2
+  slug: corestory-oauth-start-response
+- name: OrganizationCIUBalanceResponse
+  property_count: 10
+  slug: corestory-organization-ciubalance-response
+- name: OrganizationCIUBalanceUpdate
+  property_count: 3
+  slug: corestory-organization-ciubalance-update
+- name: OrganizationWithMembers
+  property_count: 11
+  slug: corestory-organization-with-members
+- name: PaginatedDocumentListResponse
+  property_count: 4
+  slug: corestory-paginated-document-list-response
+- name: PaginatedPRDListResponse
+  property_count: 4
+  slug: corestory-paginated-prdlist-response
+- name: PaginatedPromptListResponse
+  property_count: 4
+  slug: corestory-paginated-prompt-list-response
+- name: PaginatedReposListResponse
+  property_count: 6
+  slug: corestory-paginated-repos-list-response
+- name: PaginatedResponse[IngestionEventResponse]
+  property_count: 2
+  slug: corestory-paginated-response-ingestion-event-response
+- name: PDFAsyncResponse
+  property_count: 5
+  slug: corestory-pdfasync-response
+- name: PDFOutputRequest
+  property_count: 2
+  slug: corestory-pdfoutput-request
+- name: PinWorkspaceRequest
+  property_count: 1
+  slug: corestory-pin-workspace-request
+- name: PinnedWorkspaceItem
+  property_count: 8
+  slug: corestory-pinned-workspace-item
+- name: PrdAcrossProjectsRequest
+  property_count: 3
+  slug: corestory-prd-across-projects-request
+- name: PRDContextRequest
+  property_count: 1
+  slug: corestory-prdcontext-request
+- name: PRDContextResponse
+  property_count: 2
+  slug: corestory-prdcontext-response
+- name: PRDGenerateResponse
+  property_count: 3
+  slug: corestory-prdgenerate-response
+- name: PRDGenerationStatus
+  property_count: 6
+  slug: corestory-prdgeneration-status
+- name: PRDRecordResponse
+  property_count: 9
+  slug: corestory-prdrecord-response
+- name: PRDSectionsResponse
+  property_count: 15
+  slug: corestory-prdsections-response
+- name: PRDSingleSectionResponse
+  property_count: 15
+  slug: corestory-prdsingle-section-response
+- name: PRDVersionItemListResponse
+  property_count: 2
+  slug: corestory-prdversion-item-list-response
+- name: PRDVersionItemResponse
+  property_count: 12
+  slug: corestory-prdversion-item-response
+- name: PRDVersionItemWithDiffListResponse
+  property_count: 2
+  slug: corestory-prdversion-item-with-diff-list-response
+- name: PRDVersionUpdateRequest
+  property_count: 1
+  slug: corestory-prdversion-update-request
+- name: PreIngestionCoverageResponse
+  property_count: 10
+  slug: corestory-pre-ingestion-coverage-response
+- name: PreIngestionResponse
+  property_count: 9
+  slug: corestory-pre-ingestion-response
+- name: PresetDocumentRequest
+  property_count: 7
+  slug: corestory-preset-document-request
+- name: ProjectDetailResponse
+  property_count: 15
+  slug: corestory-project-detail-response
+- name: ProjectSelectionRequest
+  property_count: 2
+  slug: corestory-project-selection-request
+- name: ProjectSelectionResponse
+  property_count: 5
+  slug: corestory-project-selection-response
+- name: PromptListResponse
+  property_count: 2
+  slug: corestory-prompt-list-response
+- name: PromptResponse
+  property_count: 7
+  slug: corestory-prompt-response
+- name: ProtectedResourceMetadata
+  property_count: 4
+  slug: corestory-protected-resource-metadata
+- name: PublicRepoBranchesResponse
+  property_count: 7
+  slug: corestory-public-repo-branches-response
+- name: QueryRequest
+  property_count: 7
+  slug: corestory-query-request
+- name: QuestionsResponse
+  property_count: 3
+  slug: corestory-questions-response
+- name: RecentConversationsResponse
+  property_count: 1
+  slug: corestory-recent-conversations-response
+- name: RegenerationEstimateResponse
+  property_count: 3
+  slug: corestory-regeneration-estimate-response
+- name: RegenerationTriggerResponse
+  property_count: 4
+  slug: corestory-regeneration-trigger-response
+- name: ReingestionAnalysisCoverageResponse
+  property_count: 11
+  slug: corestory-reingestion-analysis-coverage-response
+- name: ReingestionAnalysisResponse
+  property_count: 5
+  slug: corestory-reingestion-analysis-response
+- name: ReingestionTriggerRequest
+  property_count: 5
+  slug: corestory-reingestion-trigger-request
+- name: ReingestionTriggerResponse
+  property_count: 7
+  slug: corestory-reingestion-trigger-response
+- name: RemoveInstallationResponse
+  property_count: 2
+  slug: corestory-remove-installation-response
+- name: SalesPlanProvisionResponse
+  property_count: 9
+  slug: corestory-sales-plan-provision-response
+- name: SampleProjectCreate
+  property_count: 2
+  slug: corestory-sample-project-create
+- name: SampleProjectDetail
+  property_count: 3
+  slug: corestory-sample-project-detail
+- name: SampleProjectUpdate
+  property_count: 2
+  slug: corestory-sample-project-update
+- name: ScheduledIngestionListResponse
+  property_count: 4
+  slug: corestory-scheduled-ingestion-list-response
+- name: SectionResponse
+  property_count: 13
+  slug: corestory-section-response
+- name: SectionsAvailabilityResponse
+  property_count: 2
+  slug: corestory-sections-availability-response
+- name: SecurityActionDispatchRequest
+  property_count: 8
+  slug: corestory-security-action-dispatch-request
+- name: SharedConversationResponse
+  property_count: 7
+  slug: corestory-shared-conversation-response
+- name: SideLoadResponse
+  property_count: 5
+  slug: corestory-side-load-response
+- name: SourceReferenceResponse
+  property_count: 10
+  slug: corestory-source-reference-response
+- name: StartFromStorageRequest
+  property_count: 3
+  slug: corestory-start-from-storage-request
+- name: StartPreIngestionRequest
+  property_count: 5
+  slug: corestory-start-pre-ingestion-request
+- name: StoredSourceAuditResponse
+  property_count: 3
+  slug: corestory-stored-source-audit-response
+- name: StoredSourceRepairResponse
+  property_count: 3
+  slug: corestory-stored-source-repair-response
+- name: StripeWebhookResponse
+  property_count: 1
+  slug: corestory-stripe-webhook-response
+- name: SubscriptionStatusResponse
+  property_count: 15
+  slug: corestory-subscription-status-response
+- name: SubscriptionWebhookPayload
+  property_count: 6
+  slug: corestory-subscription-webhook-payload
+- name: SuggestedQuestionListResponse
+  property_count: 2
+  slug: corestory-suggested-question-list-response
+- name: SupportChatIdentityResponse
+  property_count: 5
+  slug: corestory-support-chat-identity-response
+- name: SyncStatusResponse
+  property_count: 3
+  slug: corestory-sync-status-response
+- name: SystemOverviewProcessingResponse
+  property_count: 2
+  slug: corestory-system-overview-processing-response
+- name: SystemOverviewResponse
+  property_count: 7
+  slug: corestory-system-overview-response
+- name: TableOfContentsRequest
+  property_count: 1
+  slug: corestory-table-of-contents-request
+- name: TechSpecSectionsResponse
+  property_count: 19
+  slug: corestory-tech-spec-sections-response
+- name: TechSpecSingleSectionResponse
+  property_count: 19
+  slug: corestory-tech-spec-single-section-response
+- name: TokenEvent
+  property_count: 11
+  slug: corestory-token-event
+- name: UpcomingInvoiceResponse
+  property_count: 1
+  slug: corestory-upcoming-invoice-response
+- name: UpdateScheduleResponse
+  property_count: 16
+  slug: corestory-update-schedule-response
+- name: UpdateScheduleUpsert
+  property_count: 5
+  slug: corestory-update-schedule-upsert
+- name: UploadUrlRequest
+  property_count: 3
+  slug: corestory-upload-url-request
+- name: UsageDataResponse
+  property_count: 10
+  slug: corestory-usage-data-response
+- name: UsageResponse
+  property_count: 4
+  slug: corestory-usage-response
+- name: UserActivityStatsResponse
+  property_count: 2
+  slug: corestory-user-activity-stats-response
+- name: UserOnboardingProfileResponse
+  property_count: 10
+  slug: corestory-user-onboarding-profile-response
+- name: UserOnboardingProfileUpsertRequest
+  property_count: 5
+  slug: corestory-user-onboarding-profile-upsert-request
+- name: User
+  property_count: 11
+  slug: corestory-user
+- name: VersionResponse
+  property_count: 4
+  slug: corestory-version-response
+- name: WebhookSuccessResponse
+  property_count: 3
+  slug: corestory-webhook-success-response
+- name: WhoAmIResponse
+  property_count: 2
+  slug: corestory-who-am-iresponse
+- name: WorkflowDefinition
+  property_count: 8
+  slug: corestory-workflow-definition
+- name: WorkflowDefinitionSummary
+  property_count: 6
+  slug: corestory-workflow-definition-summary
+- name: WorkflowDetailResponse
+  property_count: 13
+  slug: corestory-workflow-detail-response
+- name: WorkflowDocumentResponse
+  property_count: 7
+  slug: corestory-workflow-document-response
+- name: WorkflowMessageCreate
+  property_count: 3
+  slug: corestory-workflow-message-create
+- name: WorkflowResponse
+  property_count: 12
+  slug: corestory-workflow-response
+jsonld:
+- class_count: 120
+  name: Corestory Context
+  property_count: 296
+  slug: corestory-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at c2s.corestory.ai over HTTP; 8 tools listed.
@@ -609,11 +1193,15 @@ network: true
 overview: 'CoreStory publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 54 APIs, including Admin API, API Debugging API, API Key Management API, and 51 more. Tagged areas include Company, Artificial Intelligence, Code Intelligence, Legacy Modernization, and Developer Tools.
 
 
-  The CoreStory catalog on APIs.io includes 1 Spectral governance ruleset.
+  The CoreStory catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CoreStory''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, support, authentication, and 21 more developer resources.'
-random_paper: 14
+  CoreStory''s developer surface includes CLI, pricing, documentation, API reference, getting-started guide, engineering blog, signup flow, and 34 more developer resources.'
+plans:
+- name: CoreStory Plans Pricing
+  plan_count: 3
+  slug: corestory-plans-pricing
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -633,15 +1221,15 @@ scopes:
   slug: corestory-scopes
   summary_line: 7 scopes · authorizationCode
 score:
-  band: developing
-  composite: 46.5
+  band: strong
+  composite: 60.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 3.47
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 38.2
       weight: 0.15
     - against: peer mean
       contribution: 4.29
@@ -649,32 +1237,33 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 39.56
+    base: 52.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.49
+    uncapped: 60.45
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 41.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    artifact_dirs: 39
+    catalog_earned: 74.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 13.9
   facets:
-    access_clarity: 21.3
-    contract_governance: 13.6
-    contract_quality: 52.6
-    developer_ergonomics: 58.9
-    discoverability: 75.0
+    access_clarity: 53.2
+    contract_governance: 22.0
+    contract_quality: 68.5
+    developer_ergonomics: 66.9
+    discoverability: 76.7
     operational_transparency: 9.5
   previous_composite: 46.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 53.5
-      total: 101
+      marker_coverage: 100.0
+      total: 54
     mcp: first-party
     skills: derived
   regulatory:
@@ -682,10 +1271,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 38.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 50.0
@@ -705,7 +1294,7 @@ security:
   summary_line: no policy recorded
 skill_count: 1
 skills:
-- name: Query CoreStory code intelligence for a project
+- name: query-corestory-code-intelligence-for-a-project
   slug: corestory-query-code-intelligence
 slug: corestory
 tags:

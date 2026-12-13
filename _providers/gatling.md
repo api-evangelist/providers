@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.1
-  scored_at: '2026-11-28'
+  score: 6.3
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Gatling is an open source load and performance testing framework for web applications and APIs with a Scala-based DSL and detailed HTML reports.
@@ -126,6 +128,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/gatling-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/gatling/gatling-ai-extensions
 created: '2026-03-25'
 description: Gatling is an open source load and performance testing framework for web applications and APIs with a Scala-based DSL and detailed HTML reports. The Gatling Enterprise Edition exposes a public REST API for triggering runs and fetching run results and metrics.
 finops:
@@ -145,7 +151,7 @@ network: true
 overview: 'Gatling is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Load Testing, Performance Testing, and Testing.
 
 
-  Gatling''s developer surface includes engineering blog, documentation, and 15 more developer resources.'
+  Gatling''s developer surface includes engineering blog, documentation, and 16 more developer resources.'
 plans:
 - name: Gatling Plans Pricing
   plan_count: 3
@@ -157,7 +163,7 @@ rate_limits:
   slug: gatling-rate-limits
 score:
   band: emerging
-  composite: 15.6
+  composite: 19.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -167,13 +173,13 @@ score:
       score: 10.8
       weight: 0.15
     - against: base
-      contribution: 0.98
+      contribution: 3.36
       facet: open_source
-      score: 25.0
+      score: 50.0
       weight: 0.1
-    base: 15.25
+    base: 16.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.58
+    uncapped: 19.1
   coverage:
     artifact_dirs: 11
     catalog_earned: 33.0
@@ -181,17 +187,17 @@ score:
     catalog_gap: 82.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.5
   facets:
     access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 23.8
+    developer_ergonomics: 29.5
     discoverability: 55.4
     operational_transparency: 11.9
   open_source:
     applies: true
-    score: 25.0
+    score: 50.0
   previous_composite: 15.6
   provenance: null
   regulatory:
@@ -200,8 +206,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

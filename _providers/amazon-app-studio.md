@@ -12,13 +12,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,16 +34,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.9
-  scored_at: '2026-11-28'
+  score: 19.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -51,7 +53,13 @@ agentic_access:
   slug: amazon-app-studio-agentic-access
   summary_line: 2 operations
 api_count: 1
-artifact_total: 21
+apis:
+- baseURL_template: https://appstudio.{region}.amazonaws.com
+  baseurl_source: spec_template
+  description: The Apps API from Amazon App Studio, for apps.
+  name: Amazon App Studio Apps API
+  slug: amazon-app-studio-apps-api
+artifact_total: 22
 collections:
 - collection_type: open
   name: Amazon App Studio Apps API
@@ -255,7 +263,7 @@ modified: '2026-11-11'
 name: Amazon App Studio
 nav: Providers
 network: true
-overview: 'Amazon App Studio publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Amazon Web Services, Application Development, Generative AI, Internal Tools, and Low-Code.
+overview: 'Amazon App Studio publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Apps API. Tagged areas include Amazon Web Services, Application Development, Generative AI, Internal Tools, and Low-Code.
 
 
   The Amazon App Studio catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -269,7 +277,7 @@ plans:
 - name: Amazon App Studio Price Estimates
   plan_count: 0
   slug: amazon-app-studio-price-estimates
-random_paper: 5
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -296,7 +304,7 @@ rules:
   slug: amazon-app-studio-spectral-rules
 score:
   band: developing
-  composite: 39.8
+  composite: 48.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -305,9 +313,9 @@ score:
       mean: 17.9
       score: 27.3
       weight: 0.15
-    base: 38.37
+    base: 47.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.78
+    uncapped: 48.65
   coverage:
     artifact_dirs: 33
     catalog_earned: 47.5
@@ -315,12 +323,12 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.8
   facets:
     access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 15.1
-    developer_ergonomics: 33.3
+    contract_quality: 43.7
+    developer_ergonomics: 41.9
     discoverability: 57.1
     operational_transparency: 42.9
   previous_composite: 39.8
@@ -339,9 +347,9 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 27.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

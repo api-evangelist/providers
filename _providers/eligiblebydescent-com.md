@@ -36,6 +36,11 @@ apis:
   slug: eligiblebydescent-com-mcp-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/eligiblebydescent-com/capabilities/eligiblebydescent-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/eligiblebydescent-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/eligiblebydescent-com/agentic-access/eligiblebydescent-com-agentic-access.yml
   title: ''
@@ -149,8 +154,8 @@ overview: 'Eligible By Descent publishes 1 API contract, indexed on the [APIs.io
   The Eligible By Descent catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Eligible By Descent''s developer surface includes authentication, support, and 18 more developer resources.'
-random_paper: 22
+  Eligible By Descent''s developer surface includes authentication, support, and 19 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 90

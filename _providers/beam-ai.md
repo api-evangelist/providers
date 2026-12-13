@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-11-28'
+  score: 25.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -108,6 +110,11 @@ apis:
   slug: beam-ai-user-api
 artifact_total: 37
 common:
+- group: other
+  href: https://artifacts.apis.io/beam-ai/capabilities/beam-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/beam-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/beam-ai/agentic-access/beam-ai-agentic-access.yml
   title: ''
@@ -341,8 +348,8 @@ overview: 'Beam AI publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Beam AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Beam AI''s developer surface includes changelog, authentication, API reference, documentation, getting-started guide, support, engineering blog, and 27 more developer resources.'
-random_paper: 2
+  Beam AI''s developer surface includes changelog, authentication, API reference, documentation, getting-started guide, support, engineering blog, and 28 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -358,7 +365,7 @@ rules:
   slug: beam-ai-rules
 score:
   band: developing
-  composite: 51.8
+  composite: 50.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -373,22 +380,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.69
+    base: 49.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.81
+    uncapped: 50.85
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.9
   facets:
     access_clarity: 44.7
     contract_governance: 35.6
     contract_quality: 60.4
-    developer_ergonomics: 58.9
+    developer_ergonomics: 54.1
     discoverability: 75.0
     operational_transparency: 23.8
   previous_composite: 51.8
@@ -414,8 +421,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 4
 apis:
 - description: Netwrix provides a developer portal with documentation but no machine‑readable API contract was found.
@@ -248,7 +250,7 @@ overview: 'Netwrix is listed with 4 APIs on the [APIs.io](https://apis.io/) netw
 
 
   Netwrix''s developer surface includes authentication, getting-started guide, documentation, pricing, support, engineering blog, and 27 more developer resources.'
-random_paper: 5
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -264,7 +266,7 @@ rules:
   slug: netwrix-rules
 score:
   band: thin
-  composite: 36.6
+  composite: 36.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -279,9 +281,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.87
+    base: 34.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.61
+    uncapped: 36.41
   coverage:
     artifact_dirs: 20
     catalog_earned: 51.2
@@ -289,12 +291,12 @@ score:
     catalog_gap: 63.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 34.0
     contract_governance: 22.0
     contract_quality: 21.6
-    developer_ergonomics: 40.5
+    developer_ergonomics: 39.5
     discoverability: 82.1
     operational_transparency: 28.6
   previous_composite: 36.6
@@ -312,8 +314,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

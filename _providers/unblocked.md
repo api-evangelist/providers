@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.3
-  scored_at: '2026-11-28'
+  score: 55.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -56,16 +58,58 @@ apis:
   baseurl_source: declared
   description: Ask Unblocked questions and retrieve answers asynchronously. Submit a question using the PUT endpoint and poll for the response using the GET endpoint.
   name: Unblocked Answers API
+  phrasing_intents:
+  - id: listAnswers
+    intent: List my organization's questions and answers
+    question: Which questions have been asked in my organization and what were the answers?
+  - id: deleteAnswer
+    intent: Delete a question and its answer
+    question: Can I permanently delete a question and its answer?
+  - id: getAnswer
+    intent: Poll a pending question for its answer
+    question: Has my question been answered yet?
+  - id: askQuestion
+    intent: Ask a question and get an answer
+    question: How do I ask a question and get an answer back?
+  phrasing_ops: 4
   slug: unblocked-answers-api
 - baseURL: https://getunblocked.com/api/v1
   baseurl_source: declared
   description: A collection in Unblocked allows you to organize related documents from various data sources, such as customer support tools, knowledge bases, and internal wikis, which are not natively supported by U
   name: Unblocked Collections API
+  phrasing_intents:
+  - id: listCollections
+    intent: List my data collections
+    question: Which data collections have I created?
+  - id: createCollection
+    intent: Create a data collection
+    question: How do I group my documents into a collection?
+  - id: deleteCollection
+    intent: Delete a data collection
+    question: Does deleting a collection also remove its documents?
+  - id: getCollection
+    intent: Get a data collection
+    question: What is the name and description of one collection?
+  - id: saveCollection
+    intent: Update a data collection
+    question: Can I rename or redescribe an existing collection?
+  phrasing_ops: 5
   slug: unblocked-collections-api
 - baseURL: https://getunblocked.com/api/v1
   baseurl_source: declared
   description: A document contains content that Unblocked uses to answer questions. Each document is associated with a collection, so you must create a collection before adding documents. Documents used to provide a
   name: Unblocked Documents API
+  phrasing_intents:
+  - id: listDocuments
+    intent: List documents in a collection
+    question: Which documents have been added to my collection?
+  - id: putDocument
+    intent: Add or update a document
+    question: How do I add a new document to a collection?
+  - id: deleteDocument
+    intent: Delete a document
+    question: How do I remove a document from a collection?
+  phrasing_ops: 3
   slug: unblocked-documents-api
 artifact_total: 17
 collections:
@@ -269,6 +313,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/unblocked-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/unblocked/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/unblocked/repo-rules-agent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://getunblocked.com/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: Unblocked is an AI context engine for engineering teams that consolidates code, documentation, tickets, and conversations from sources like GitHub, Slack, Jira, Confluence, Notion, and Google Drive into grounded, cited answers for engineers and AI coding agents. The product spans developer Q&A, AI code review with risk assessment, a CI failure agent, an official MCP server (local via the Unblocked CLI and hosted remote), open-source Agent Skills, and a Public API for ingesting custom documents and asking questions programmatically. Built by Next Chapter Software Inc and backed by Amplify Partners.
 finops:
@@ -295,7 +351,7 @@ overview: 'Unblocked publishes 1 API contract, indexed on the [APIs.io](https://
   The Unblocked catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Unblocked''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 34 more developer resources.'
+  Unblocked''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 37 more developer resources.'
 plans:
 - name: Unblocked Plans Pricing
   plan_count: 2
@@ -303,7 +359,7 @@ plans:
 - name: Unblocked Price Estimates
   plan_count: 0
   slug: unblocked-price-estimates
-random_paper: 15
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -319,7 +375,7 @@ rules:
   slug: unblocked-rules
 score:
   band: strong
-  composite: 64.4
+  composite: 64.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -334,22 +390,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 63.03
+    base: 63.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.44
+    uncapped: 64.56
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 40
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 87.2
     contract_governance: 31.8
     contract_quality: 62.4
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 75.0
     operational_transparency: 31.0
   jurisdiction:
@@ -378,8 +434,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

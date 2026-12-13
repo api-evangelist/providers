@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 20.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -62,6 +64,11 @@ apis:
   slug: dispola-ca-places-api
 artifact_total: 5
 common:
+- group: other
+  href: https://artifacts.apis.io/dispola-ca/capabilities/dispola-ca-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/dispola-ca-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/dispola-ca/agentic-access/dispola-ca-agentic-access.yml
   title: ''
@@ -133,8 +140,8 @@ overview: 'Dispola publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Dispola catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Dispola''s developer surface includes API reference, documentation, and 10 more developer resources.'
-random_paper: 1
+  Dispola''s developer surface includes API reference, documentation, and 11 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 71
@@ -159,11 +166,11 @@ score:
       mean: 12.1
       score: 3.9
       weight: 0.15
-    base: 24.67
+    base: 24.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.44
+    uncapped: 23.36
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
@@ -174,7 +181,7 @@ score:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 47.3
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 73.2
     operational_transparency: 0.0
   needs_work:
@@ -199,8 +206,8 @@ score:
     regime: Health
     regime_id: health
     score: 3.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

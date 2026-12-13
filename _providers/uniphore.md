@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: 'The Business AI Cloud platform API. The publicly documented surface is the customer-deployed BAIC distribution: a machine-to-machine token exchange at POST /auth/m2m-token, a retrieval-augmented quest'
@@ -284,7 +286,7 @@ plans:
 - name: Uniphore Plans Pricing
   plan_count: 0
   slug: uniphore-plans-pricing
-random_paper: 16
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Uniphore Rate Limits
@@ -296,18 +298,18 @@ scopes:
   summary_line: 14 scopes · authorizationCode/clientCredentials/deviceCode
 score:
   band: developing
-  composite: 50.4
+  composite: 49.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.05
+      contribution: 2.36
       facet: regulatory
       mean: 17.9
-      score: 38.2
+      score: 33.6
       weight: 0.15
-    base: 47.33
+    base: 46.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.38
+    uncapped: 49.17
   coverage:
     artifact_dirs: 32
     catalog_earned: 35.0
@@ -315,12 +317,12 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.2
   facets:
-    access_clarity: 50.0
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 64.3
+    developer_ergonomics: 62.8
     discoverability: 69.6
     operational_transparency: 42.9
   jurisdiction:
@@ -347,9 +349,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 38.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 33.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

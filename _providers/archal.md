@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -28,11 +29,12 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
-    mcp_server: documented
+    mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-28'
+  score: 35.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 1
@@ -66,7 +68,7 @@ arazzos:
 - description: Provision a hosted clone session, POST a request into the cloned service through the runtime proxy, read the resulting trace, then stop the session.
   name: Create an Archal clone session, drive it, and read the trace
   slug: archal-create-and-evaluate
-artifact_total: 14
+artifact_total: 16
 collections:
 - collection_type: open
   name: Archal Auth API
@@ -84,6 +86,59 @@ collections:
   name: Archal Auth Sessions API
   slug: open-archal-sessions-api
 common:
+- group: design
+  href: https://artifacts.apis.io/archal/rules/archal-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/archal-rules.yml
+- group: design
+  href: https://artifacts.apis.io/archal/vocabulary/archal-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/archal-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/archal/a2a/archal-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/archal-a2a.yml
+- group: build
+  href: https://artifacts.apis.io/archal/mcp/archal-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/archal-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/archal/mcp/archal-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/archal-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/archal/hosts/archal-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/archal-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/archal/integrations/archal-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/archal-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/archal/vendors/archal-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/archal-vendors.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://archal.ai/sign-up?source=landing&cta=nav-api-key
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://docs.archal.ai/pricing-usage
+- group: other
+  href: https://artifacts.apis.io/archal/capabilities/archal-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/archal-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -197,6 +252,10 @@ created: '2026-07-17'
 description: Archal is a Y Combinator (S26) company building QA and an improvement loop for AI agents. It provisions hosted, service-shaped CLONES of real SaaS services — GitHub, Slack, Stripe, Jira, Linear, Supabase, Ramp, HubSpot, Datadog, Discord, Google Workspace and more — so an agent that can send emails, change code repositories, or call third-party APIs is tested and scored before it touches production. Clones hold state, enforce referential integrity, and return authentic error shapes, unlike traditional mocks. Its Autoloop turns real production agent traces into reproducible failures and can open a fix PR. Archal ships an npm CLI and Vitest SDK, a device-auth login, a runtime clone proxy, and per-session MCP endpoints.
 image: https://docs.archal.ai/logo/dark.svg
 layout: provider
+mcp_servers:
+- description: Remote MCP server over HTTP.
+  name: Archal MCP Server
+  slug: archal
 modified: '2026-07-18'
 name: Archal
 nav: Providers
@@ -207,24 +266,24 @@ overview: 'Archal publishes 1 API contract, indexed on the [APIs.io](https://api
   The Archal catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Archal''s developer surface includes authentication, documentation, API reference, getting-started guide, CLI, sandbox, and 17 more developer resources.'
-random_paper: 21
+  Archal''s developer surface includes signup flow, pricing, authentication, documentation, API reference, getting-started guide, CLI, and 27 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
-  effective_rule_count: 96
+  effective_rule_count: 93
   extends:
   - spectral:oas
   name: Archal API Rules
-  rule_count: 55
+  rule_count: 52
   severity_counts:
-    error: 50
+    error: 47
     hint: 0
     info: 1
     warn: 4
   slug: archal-rules
 score:
-  band: thin
-  composite: 36.5
+  band: developing
+  composite: 43.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -239,23 +298,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.82
+    base: 44.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.47
+    uncapped: 42.98
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 41.5
+    artifact_dirs: 32
+    catalog_earned: 42.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.5
   facets:
-    access_clarity: 0.0
-    contract_governance: 18.2
-    contract_quality: 52.8
-    developer_ergonomics: 73.2
-    discoverability: 71.7
+    access_clarity: 19.1
+    contract_governance: 22.0
+    contract_quality: 57.0
+    developer_ergonomics: 78.4
+    discoverability: 73.2
     operational_transparency: 4.8
   previous_composite: 36.5
   provenance:
@@ -264,19 +323,19 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 25.0
-      total: 8
+      marker_coverage: 100.0
+      total: 2
     mcp: first-party
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -289,12 +348,14 @@ security:
 - kind: domain-security
   name: Archal Domain Security
   slug: archal-domain-security
-  summary_line: TLSv1.3 · DMARC
-skill_count: 2
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 3
 skills:
-- name: Inspect Archal runs, traces, and results
+- name: environment
+  slug: archal-environment
+- name: inspect-archal-runs-traces-and-results
   slug: archal-inspect-results
-- name: Run an agent against an Archal clone session
+- name: run-an-agent-against-an-archal-clone-session
   slug: archal-run-clone-session
 slug: archal
 tags:

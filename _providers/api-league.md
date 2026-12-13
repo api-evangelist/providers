@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-28'
+  score: 29.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -61,61 +63,235 @@ apis:
   baseurl_source: declared
   description: The Art API from API League — 4 operation(s) for art.
   name: API League Art API
+  phrasing_intents:
+  - id: randomPoemAPI
+    intent: Get a random poem by famous authors
+    question: Can I get a random poem by a famous author?
+  - id: imageToAsciiArtByURLAPI
+    intent: Convert an image to ASCII art
+    question: How do I turn a photo into text-based ASCII art?
+  - id: artSearchAPI
+    intent: Search artworks by style, material or origin
+    question: Can I search artworks by style or subject?
+  - id: retrieveArtworkById
+    intent: Get one artwork by id
+    question: How do I look up a single artwork by its id?
+  phrasing_ops: 4
   slug: api-league-art-api
 - baseURL: https://api.apileague.com
   baseurl_source: declared
   description: The Books API from API League — 2 operation(s) for books.
   name: API League Books API
+  phrasing_intents:
+  - id: searchBooksAPI
+    intent: Search the book catalog
+    question: How do I find books on a given ISBN?
+  - id: findSimilarBooksAPI
+    intent: Find books similar to one
+    question: How do I recommend books similar to a reader's favorite?
+  phrasing_ops: 2
   slug: api-league-books-api
 - baseURL: https://api.apileague.com
   baseurl_source: declared
   description: The Food API from API League — 4 operation(s) for food.
   name: API League Food API
+  phrasing_intents:
+  - id: searchDrinksAPI
+    intent: Search drinks by name, ingredients or nutrition
+    question: Can I find drinks served in a coupe glass?
+  - id: searchRecipesAPI
+    intent: Search recipes by ingredients, diet or nutrition
+    question: Can I find recipes that use truffles but not mushrooms?
+  - id: retrieveRecipeInformationAPI
+    intent: Get detailed information about a recipe
+    question: What are the ingredients and amounts in a recipe?
+  - id: computeNutritionAPI
+    intent: Compute nutrition for a recipe from its ingredients
+    question: What are the total calories and sugar in a recipe made from these ingredients?
+  phrasing_ops: 4
   slug: api-league-food-api
 - baseURL: https://api.apileague.com
   baseurl_source: declared
   description: The Games API from API League — 3 operation(s) for games.
   name: API League Games API
+  phrasing_intents:
+  - id: searchGamesAPI
+    intent: Search the video game database
+    question: How do I find every game released on a given platform?
+  - id: retrieveGameById
+    intent: Get a game's details by ID
+    question: What are the release date, developer and platforms of a specific game?
+  - id: findSimilarGamesAPI
+    intent: Find games similar to one
+    question: Can I get AI-recommended games similar to a given title?
+  phrasing_ops: 3
   slug: api-league-games-api
 - baseURL: https://api.apileague.com
   baseurl_source: declared
   description: The Humor API from API League — 6 operation(s) for humor.
   name: API League Humor API
+  phrasing_intents:
+  - id: searchJokesAPI
+    intent: Search the joke database
+    question: How do I find a joke about cats that's rated above 0.8?
+  - id: randomJokeAPI
+    intent: Get a random joke
+    question: Can I get one random joke that isn't rated below 0.7?
+  - id: searchMemesAPI
+    intent: Search the meme library
+    question: Can I find videos as well as images in the meme database?
+  - id: randomMemeAPI
+    intent: Get a random meme
+    question: Can I get a random meme that's less than a week old?
+  - id: searchGifsAPI
+    intent: Search the GIF database
+    question: How do I find a GIF for a reaction like 'facepalm'?
+  - id: generateNonsenseWordAPI
+    intent: Generate a funny nonsense word
+    question: Can I get a made-up word that sounds funny?
+  phrasing_ops: 6
   slug: api-league-humor-api
 - baseURL: https://api.apileague.com
   baseurl_source: declared
   description: The Knowledge API from API League — 5 operation(s) for knowledge.
   name: API League Knowledge API
+  phrasing_intents:
+  - id: randomTriviaAPI
+    intent: Get a random trivia fact
+    question: Can I get a random trivia fact under a certain number of characters?
+  - id: randomLifeHackAPI
+    intent: Get a random life hack
+    question: Can I get a quick life hack to save time or money?
+  - id: randomAffirmationAPI
+    intent: Get a random affirmation
+    question: Can I get a confidence-boosting affirmation?
+  - id: randomQuoteAPI
+    intent: Get a random quote
+    question: Can I get a random quote between a minimum and maximum length?
+  - id: randomRiddleAPI
+    intent: Get a random riddle
+    question: Can I get a hard riddle to test my brain?
+  phrasing_ops: 5
   slug: api-league-knowledge-api
 - baseURL: https://api.apileague.com
   baseurl_source: declared
   description: The Math API from API League — 1 operation(s) for math.
   name: API League Math API
+  phrasing_intents:
+  - id: convertUnitsAPI
+    intent: Convert a quantity from one unit to another
+    question: How do I convert a length from meters to feet?
+  phrasing_ops: 1
   slug: api-league-math-api
 - baseURL: https://api.apileague.com
   baseurl_source: declared
   description: The Media API from API League — 6 operation(s) for media.
   name: API League Media API
+  phrasing_intents:
+  - id: screenshotAPI
+    intent: Take a screenshot of a web page
+    question: How do I capture a screenshot of a web page at a specific width and height?
+  - id: searchRoyaltyFreeImagesAPI
+    intent: Search royalty free images
+    question: How do I find royalty free images for a given topic?
+  - id: searchIconsAPI
+    intent: Search icons
+    question: How do I search for icons by keyword?
+  - id: rescaleImageAPI
+    intent: Resize an image to a size
+    question: How do I resize an image to a specific width and height?
+  - id: detectMainImageColorAPI
+    intent: Detect the main color of an image
+    question: What is the dominant color in an image?
+  - id: vectorSearchAPI
+    intent: Search vector icons
+    question: How do I search vector icons by keyword?
+  phrasing_ops: 6
   slug: api-league-media-api
 - baseURL: https://api.apileague.com
   baseurl_source: declared
   description: The News API from API League — 3 operation(s) for news.
   name: API League News API
+  phrasing_intents:
+  - id: searchNewsAPI
+    intent: Search news articles by text, date and location
+    question: How do I find news articles about a given text published in a certain country?
+  - id: topNewsAPI
+    intent: Get the top news for a country and date
+    question: What are the top stories in a country today?
+  - id: extractNewsAPI
+    intent: Extract a news article from a website
+    question: How do I pull the title, text and author out of a news article on a website?
+  phrasing_ops: 3
   slug: api-league-news-api
 - baseURL: https://api.apileague.com
   baseurl_source: declared
   description: The Storage API from API League — 2 operation(s) for storage.
   name: API League Storage API
+  phrasing_intents:
+  - id: readKeyValueFromStoreAPI
+    intent: Read a value from the key-value store
+    question: How do I read a stored value back by its key?
+  - id: storeKeyValueGETAPI
+    intent: Store a value in the key-value store
+    question: How do I store a value in the key-value store?
+  phrasing_ops: 2
   slug: api-league-storage-api
 - baseURL: https://api.apileague.com
   baseurl_source: declared
   description: The Text API from API League — 13 operation(s) for text.
   name: API League Text API
+  phrasing_intents:
+  - id: correctSpellingAPI
+    intent: Correct spelling mistakes in text
+    question: How do I fix typos in a sentence?
+  - id: detectLanguageAPI
+    intent: Detect the language of text
+    question: Which language is a piece of text written in?
+  - id: detectSentimentAPI
+    intent: Detect sentiment of text
+    question: Is a piece of text positive or negative overall?
+  - id: scoreTextAPI
+    intent: Score readability, skimmability and style
+    question: How readable and skimmable is a text, and how long does it take to read?
+  - id: scoreReadabilityAPI
+    intent: Score a text's readability
+    question: How easy is a text to read based on sentence and word length?
+  - id: extractDatesAPI
+    intent: Extract dates from text
+    question: What dates are mentioned in a document?
+  - id: detectGenderByNameAPI
+    intent: Guess a name's gender
+    question: Is a given name more likely to be male or female?
+  - id: listWordSynonymsAPI
+    intent: List synonyms of a word
+    question: What words mean the same as a given word?
+  phrasing_ops: 13
   slug: api-league-text-api
 - baseURL: https://api.apileague.com
   baseurl_source: declared
   description: The Web API from API League — 6 operation(s) for web.
   name: API League Web API
+  phrasing_intents:
+  - id: extractContentFromAWebPageAPI
+    intent: Extract the main content of a web page
+    question: How do I pull the headline and body text out of a news article?
+  - id: extractPublishDateAPI
+    intent: Get the publish date of an article
+    question: When was this blog post or news article published?
+  - id: extractAuthorsAPI
+    intent: Extract the authors of an article
+    question: Who wrote this blog post or news article?
+  - id: searchWebAPI
+    intent: Search the web for a query
+    question: How do I search the web for a term and get results back?
+  - id: retrievePageRankAPI
+    intent: Get a domain's page rank
+    question: What is the page rank of a domain?
+  - id: verifyEmailAddressAPI
+    intent: Check whether an email address is valid
+    question: Is this email address disposable or from a free provider?
+  phrasing_ops: 6
   slug: api-league-web-api
 artifact_total: 39
 common:
@@ -340,7 +516,7 @@ plans:
 - name: API League Price Estimates
   plan_count: 0
   slug: api-league-price-estimates
-random_paper: 24
+random_paper: 6
 rate_limits:
 - limit_count: 12
   name: API League Rate Limits
@@ -360,7 +536,7 @@ rules:
   slug: api-league-rules
 score:
   band: strong
-  composite: 61.7
+  composite: 61.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -369,9 +545,9 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 61.13
+    base: 60.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.65
+    uncapped: 61.29
   coverage:
     artifact_dirs: 37
     catalog_earned: 71.5
@@ -379,12 +555,12 @@ score:
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 52.7
-    developer_ergonomics: 75.6
+    developer_ergonomics: 73.8
     discoverability: 78.6
     operational_transparency: 47.6
   previous_composite: 61.7
@@ -404,8 +580,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

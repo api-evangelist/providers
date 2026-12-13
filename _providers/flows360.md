@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,7 +32,8 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,15 +42,10 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-28'
-api_count: 4
+  score: 33.6
+  scored_at: '2026-12-12'
+api_count: 3
 apis:
-- baseURL: https://your-metabase-instance.com
-  baseurl_source: spec
-  description: Integration documentation for Flows360 provides technical references and guides to implement connected workflows.
-  name: Flows360 API
-  slug: flows360-api
 - baseURL: https://your-metabase-instance.com
   baseurl_source: declared
   description: The Purchase Orders API from Flows360 — 1 operation(s) for purchase orders.
@@ -64,7 +61,7 @@ apis:
   description: The Suppliers API from Flows360 — 1 operation(s) for suppliers.
   name: Flows360 Suppliers API
   slug: flows360-suppliers-api
-artifact_total: 13
+artifact_total: 12
 common:
 - group: commercial
   href: https://artifacts.apis.io/flows360/plans/flows360-plans-pricing.yml
@@ -231,7 +228,7 @@ modified: '2026-10-16'
 name: Flows360
 nav: Providers
 network: true
-overview: 'Flows360 is listed with 4 APIs on the [APIs.io](https://apis.io/) network, including Purchase Orders API, Session API, and 2 more. Tagged areas include Company, Automation, Workflows, Integration, and Software-as-a-Service.
+overview: 'Flows360 is listed with 3 APIs on the [APIs.io](https://apis.io/) network: Purchase Orders API, Session API, and Suppliers API. Tagged areas include Company, Automation, Workflows, Integration, and Software-as-a-Service.
 
 
   The Flows360 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -245,7 +242,7 @@ plans:
 - name: Flows360 Price Estimates
   plan_count: 0
   slug: flows360-price-estimates
-random_paper: 6
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -261,7 +258,7 @@ rules:
   slug: flows360-rules
 score:
   band: developing
-  composite: 41.8
+  composite: 42.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -276,23 +273,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.24
+    base: 42.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.8
+    uncapped: 42.61
   coverage:
     artifact_dirs: 26
-    catalog_earned: 69.8
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.8
   facets:
     access_clarity: 87.2
     contract_governance: 22.0
-    contract_quality: 20.3
-    developer_ergonomics: 28.6
-    discoverability: 69.6
+    contract_quality: 20.5
+    developer_ergonomics: 27.9
+    discoverability: 78.6
     operational_transparency: 26.2
   previous_composite: 41.8
   provenance:
@@ -309,8 +306,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

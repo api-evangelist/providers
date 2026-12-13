@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,18 +36,19 @@ agent_readiness:
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: verified
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.3
-  scored_at: '2026-11-28'
+  score: 64.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -54,7 +56,7 @@ agentic_access:
   operation_count: 19
   slug: notion-agentic-access
   summary_line: 19 operations · 8 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.notion.com/v1
   baseurl_source: spec
@@ -155,6 +157,91 @@ apis:
     question: Which bot user owns the API token I'm using?
   phrasing_ops: 3
   slug: notion-users-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: Skill and plugin directory endpoints
+  name: Notion Agent Skills API
+  slug: notion-agent-skills-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: Agent endpoints
+  name: Notion Agents API
+  slug: notion-agents-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: Async task endpoints
+  name: Notion Async tasks API
+  slug: notion-async-tasks-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: The Comment webhooks API from Notion, for comment webhooks.
+  name: Notion Comment webhooks API
+  slug: notion-comment-webhooks-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: Custom block definition endpoints
+  name: Notion Custom block definitions API
+  slug: notion-custom-block-definitions-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: Custom emoji endpoints
+  name: Notion Custom emojis API
+  slug: notion-custom-emojis-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: The Data source webhooks API from Notion, for data source webhooks.
+  name: Notion Data source webhooks API
+  slug: notion-data-source-webhooks-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: Data source endpoints
+  name: Notion Data sources API
+  slug: notion-data-sources-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: The Database webhooks API from Notion, for database webhooks.
+  name: Notion Database webhooks API
+  slug: notion-database-webhooks-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: The File upload webhooks API from Notion, for file upload webhooks.
+  name: Notion File upload webhooks API
+  slug: notion-file-upload-webhooks-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: File upload endpoints
+  name: Notion File uploads API
+  slug: notion-file-uploads-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: Meeting notes endpoints
+  name: Notion Meeting notes API
+  slug: notion-meeting-notes-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: OAuth endpoints (basic authentication)
+  name: Notion OAuth API
+  slug: notion-oauth-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: The Page webhooks API from Notion, for page webhooks.
+  name: Notion Page webhooks API
+  slug: notion-page-webhooks-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: Session endpoints
+  name: Notion Sessions API
+  slug: notion-sessions-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: The View webhooks API from Notion, for view webhooks.
+  name: Notion View webhooks API
+  slug: notion-view-webhooks-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: View endpoints
+  name: Notion Views API
+  slug: notion-views-api
 arazzos:
 - description: List a page's blocks, update the first block's text, then optionally archive it based on a flag.
   name: Notion Edit and Optionally Delete a Page Block
@@ -189,11 +276,14 @@ arazzos:
 - description: Identify the integration bot, list workspace users, then retrieve the first user in detail.
   name: Notion Resolve a Workspace User Directory
   slug: notion-user-directory-resolve-workflow
-artifact_total: 70
+artifact_total: 93
 asyncapis:
 - description: AsyncAPI 2.6 description of the Notion webhooks surface. Notion delivers workspace events (page, database, data source, and comment changes) to a subscriber-hosted HTTPS endpoint via signed POST reque
   name: Notion Webhooks
   slug: notion-webhooks-asyncapi
+- description: ''
+  name: Notion Webhooks
+  slug: notion-webhooks
 collections:
 - collection_type: postman
   name: Notion API
@@ -220,6 +310,88 @@ collections:
   name: Notion API
   slug: open-notion
 common:
+- group: operate
+  href: https://artifacts.apis.io/notion/rate-limits/notion-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/notion-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/notion/rules/notion-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/notion-rules.yml
+- group: design
+  href: https://artifacts.apis.io/notion/rules/notion-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/notion-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/notion/rules/notion-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/notion-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/notion/vocabulary/notion-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/notion-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/notion/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/notion/asyncapi/notion-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/notion-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/notion/asyncapi/notion-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/notion-webhooks-asyncapi.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.notion.com/
+- group: operate
+  href: https://artifacts.apis.io/notion/lifecycle/notion-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/notion-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/notion/errors/notion-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/notion-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/notion/a2a/notion-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/notion-a2a.yml
+- group: other
+  href: https://artifacts.apis.io/notion/hosts/notion-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/notion-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/notion/integrations/notion-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/notion-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/notion/vendors/notion-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/notion-vendors.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://www.notion.com/login
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.notion.com/llms.txt
 - group: commercial
   href: https://artifacts.apis.io/notion/plans/notion-plans-pricing.yml
   title: ''
@@ -721,6 +893,18 @@ common:
   title: ''
   type: Attestations
   url: compliance/notion-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/makenotion/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/makenotion/claude-code-notion-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/makenotion/cursor-notion-plugin
 created: '2025-01-08'
 description: Notion is an all-in-one workspace that combines notes, tasks, wikis, and databases. The Notion API allows developers to integrate Notion with other tools and build custom applications on top of Notion's platform.
 features:
@@ -810,13 +994,13 @@ modified: '2026-06-20'
 name: Notion
 nav: Providers
 network: true
-overview: 'Notion publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Blocks API, Comments API, Databases API, and 3 more. Tagged areas include Collaboration, Database, Ideas, Notes, and Productivity.
+overview: 'Notion publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Blocks API, Comments API, Databases API, and 20 more. Tagged areas include Collaboration, Database, Ideas, Notes, and Productivity.
 
 
-  The Notion catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
+  The Notion catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Notion''s developer surface includes changelog, CLI, authentication, documentation, engineering blog, code examples, FAQ, and 110 more developer resources.'
+  Notion''s developer surface includes API reference, changelog, CLI, authentication, documentation, engineering blog, code examples, and 130 more developer resources.'
 plans:
 - name: Notion Plans Pricing
   plan_count: 6
@@ -824,7 +1008,7 @@ plans:
 - name: Notion Price Estimates
   plan_count: 0
   slug: notion-price-estimates
-random_paper: 13
+random_paper: 19
 rate_limits:
 - limit_count: 3
   name: Notion Rate Limits
@@ -853,9 +1037,21 @@ rules:
     info: 1
     warn: 5
   slug: notion-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 107
+  extends:
+  - spectral:oas
+  name: Notion API Rules
+  rule_count: 66
+  severity_counts:
+    error: 54
+    hint: 0
+    info: 5
+    warn: 7
+  slug: notion-rules
 score:
-  band: strong
-  composite: 66.1
+  band: exemplar
+  composite: 79.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -865,34 +1061,34 @@ score:
       score: 35.3
       weight: 0.15
     - against: base
-      contribution: -1.53
+      contribution: -0.59
       facet: open_source
-      score: 50.0
+      score: 67.4
       weight: 0.1
     - against: peer mean
-      contribution: -0.71
+      contribution: 3.18
       facet: upsert
       mean: 7.06
-      score: 0.0
+      score: 38.9
       weight: 0.1
-    base: 65.31
+    base: 73.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.1
+    uncapped: 78.95
   coverage:
-    artifact_dirs: 43
-    catalog_earned: 71.5
+    artifact_dirs: 50
+    catalog_earned: 76.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.5
+    catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 12.9
   facets:
-    access_clarity: 72.3
-    contract_governance: 18.2
-    contract_quality: 78.3
-    developer_ergonomics: 75.0
+    access_clarity: 89.4
+    contract_governance: 45.5
+    contract_quality: 72.4
+    developer_ergonomics: 84.3
     discoverability: 66.7
-    operational_transparency: 57.1
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -900,29 +1096,34 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
   open_source:
     applies: true
-    score: 50.0
+    score: 67.4
   previous_composite: 66.1
   provenance:
     agentic_access: derived
-    conformance: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 6
+      total: 23
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
-    score: 0.0
+    score: 38.9
 screenshot: https://apis.io/screenshots/notion/notion-2026-06-20T190428.png
 security:
 - kind: authentication
@@ -940,7 +1141,17 @@ security:
 - kind: trust-center
   name: Notion Trust Center
   slug: notion-trust-center
-  summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, HIPAA, GDPR
+  summary_line: SOC 2, ISO 27001
+skill_count: 4
+skills:
+- name: notion-comments-create-and-list
+  slug: notion-comments-create-and-list
+- name: notion-create-retrieve-update-page
+  slug: notion-create-retrieve-update-page
+- name: notion-create-view-and-query
+  slug: notion-create-view-and-query
+- name: notion-databases-create-and-query
+  slug: notion-databases-create-and-query
 slug: notion
 tags:
 - Collaboration

@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,53 +11,149 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: verified
-    idempotency: derived
+    idempotency: verified
     markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    pagination_ratio: paginated
     protected_resource_metadata: verified
-    rate_limit_signal: false
-    reversibility_documented: false
+    rate_limit_signal: verified
+    reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 46.4
-  scored_at: '2026-11-28'
+  score: 74.6
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 51
+  human_in_the_loop: 0
+  name: Dynamic Document API Agentic Access
+  operation_count: 87
+  slug: dynamicdocumentapi-com-agentic-access
+  summary_line: 87 operations · 51 acting
 api_count: 1
 apis:
-- description: Dynamic Document API provides a RESTful service for generating PDFs, images, and e‑invoices from HTML, Markdown, or JSON templates. Hosted in the EU by default, it offers versioned templates, signed w
-  name: Dynamic Document API
-  slug: dynamic-document-api
-artifact_total: 14
+- baseURL: https://api-eu.dynamicdocumentapi.com
+  baseurl_source: declared
+  description: Plan, renders, limits and usage.
+  name: Dynamic Document API Account API
+  slug: dynamicdocumentapi-com-account-api
+- baseURL: https://api-eu.dynamicdocumentapi.com
+  baseurl_source: declared
+  description: Render one template for many items (JSON or CSV), plus an optional ZIP / merged PDF.
+  name: Dynamic Document API Batches API
+  slug: dynamicdocumentapi-com-batches-api
+- baseURL: https://api-eu.dynamicdocumentapi.com
+  baseurl_source: declared
+  description: 'XRechnung, Factur-X / ZUGFeRD and EN 16931 invoices: standalone CII or UBL XML here; hybrid PDF/A-3b invoices through `output.einvoice` on any PDF render. Validated with KoSIT. `POST /v1/einvoices/val'
+  name: Dynamic Document API E Invoices API
+  slug: dynamicdocumentapi-com-e-invoices-api
+- baseURL: https://api-eu.dynamicdocumentapi.com
+  baseurl_source: declared
+  description: 'Email renders through your own provider account (Brevo, SMTP, Postmark, Resend, Amazon SES or Microsoft 365): connections, rules per template, previews, tests, sends, delivery events and resends. Grow'
+  name: Dynamic Document API Email API
+  slug: dynamicdocumentapi-com-email-api
+- baseURL: https://api-eu.dynamicdocumentapi.com
+  baseurl_source: declared
+  description: Merge, split, rotate, protect, unlock, inspect PDFs and convert them to PDF/A.
+  name: Dynamic Document API PDF tools API
+  slug: dynamicdocumentapi-com-pdf-tools-api
+- baseURL: https://api-eu.dynamicdocumentapi.com
+  baseurl_source: declared
+  description: Create and manage renders (PDFs, images, HTML).
+  name: Dynamic Document API Renders API
+  slug: dynamicdocumentapi-com-renders-api
+- baseURL: https://api-eu.dynamicdocumentapi.com
+  baseurl_source: declared
+  description: Image URLs rendered straight from a template.
+  name: Dynamic Document API Signed links API
+  slug: dynamicdocumentapi-com-signed-links-api
+- baseURL: https://api-eu.dynamicdocumentapi.com
+  baseurl_source: declared
+  description: Your own S3/Azure/GCS buckets for render output (BYOS).
+  name: Dynamic Document API Storage API
+  slug: dynamicdocumentapi-com-storage-api
+- baseURL: https://api-eu.dynamicdocumentapi.com
+  baseurl_source: declared
+  description: Read published templates, versions and data schemas; create, publish and roll back.
+  name: Dynamic Document API Templates API
+  slug: dynamicdocumentapi-com-templates-api
+- baseURL: https://api-eu.dynamicdocumentapi.com
+  baseurl_source: declared
+  description: Temporary files for PDF tools and batches.
+  name: Dynamic Document API Uploads API
+  slug: dynamicdocumentapi-com-uploads-api
+- baseURL: https://api-eu.dynamicdocumentapi.com
+  baseurl_source: declared
+  description: Webhook endpoints, the delivery log and replays.
+  name: Dynamic Document API Webhooks API
+  slug: dynamicdocumentapi-com-webhooks-api
+artifact_total: 33
 asyncapis:
 - description: ''
   name: Dynamicdocumentapi Com Webhooks
   slug: dynamicdocumentapi-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/dynamicdocumentapi-com/capabilities/dynamicdocumentapi-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/dynamicdocumentapi-com-capability-edges.yml
+- group: operate
+  href: https://artifacts.apis.io/dynamicdocumentapi-com/rate-limits/dynamicdocumentapi-com-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/dynamicdocumentapi-com-rate-limits.yml
+- group: agent
+  href: https://artifacts.apis.io/dynamicdocumentapi-com/agentic-access/dynamicdocumentapi-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/dynamicdocumentapi-com-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/dynamicdocumentapi-com/finops/dynamicdocumentapi-com-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/dynamicdocumentapi-com-finops.yml
+- group: agent
+  href: https://artifacts.apis.io/dynamicdocumentapi-com/mcp/dynamicdocumentapi-com-hosted-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/dynamicdocumentapi-com-hosted-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/dynamicdocumentapi-com/well-known/dynamicdocumentapi-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/dynamicdocumentapi-com-security.txt
+- group: build
+  href: https://artifacts.apis.io/dynamicdocumentapi-com/integrations/dynamicdocumentapi-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/dynamicdocumentapi-com-integration-edges.yml
 - group: agent
   href: https://artifacts.apis.io/dynamicdocumentapi-com/mcp/dynamicdocumentapi-com-hosted-mcp.yml
   title: ''
@@ -254,7 +350,7 @@ common:
   type: DataLicense
   url: data-license/dynamicdocumentapi-com-data-license.yml
 created: '2026-10-29'
-description: Dynamic Document API provides a RESTful service for generating PDFs, images, and e‑invoices from HTML, Markdown, or JSON templates. Hosted in the EU by default, it offers versioned templates, signed webhooks, and transparent credit‑based pricing. The API includes endpoints for single document rendering, batch processing, canvas‑based template design, and e‑invoicing compliance with Factur‑X and ZUGFeRD standards.
+description: Dynamic Document API provides a RESTful service for generating PDFs, rendered images, and e‑invoices (Factur-X, ZUGFeRD, XRechnung) from HTML, Markdown, or JSON templates. Hosted in the EU by default, it offers versioned templates, signed webhooks, and transparent credit‑based pricing. The API includes endpoints for single document rendering, batch processing, canvas‑based template design, and e‑invoicing compliance with Factur‑X and ZUGFeRD standards.
 finops:
 - has_sources: true
   method: derived
@@ -264,50 +360,77 @@ finops:
   slug: dynamicdocumentapi-com-finops
   template: false
 image: https://dynamicdocumentapi.com/assets/img/og-en.png
+json_schemas:
+- name: EmailConnection
+  property_count: 20
+  slug: dynamicdocumentapi-com-email-connection
+- name: EmailSend
+  property_count: 25
+  slug: dynamicdocumentapi-com-email-send
+- name: PdfOptions
+  property_count: 22
+  slug: dynamicdocumentapi-com-pdf-options
+- name: Render
+  property_count: 28
+  slug: dynamicdocumentapi-com-render
+- name: WebhookEndpoint
+  property_count: 14
+  slug: dynamicdocumentapi-com-webhook-endpoint
+- name: WebhookEndpointWithSecret
+  property_count: 15
+  slug: dynamicdocumentapi-com-webhook-endpoint-with-secret
 jsonld:
 - class_count: 120
   name: Dynamicdocumentapi Com Context
   property_count: 376
   slug: dynamicdocumentapi-com-context
 layout: provider
-modified: '2026-10-29'
+mcp_servers:
+- description: Remote MCP server at mcp.dynamicdocumentapi.com requiring OAuth.
+  name: Dynamic Document API MCP Server
+  slug: dynamicdocumentapi-com-hosted-mcp-yml
+modified: '2026-12-06'
 name: Dynamic Document API
 nav: Providers
 network: true
-overview: 'Dynamic Document API publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, PDF, Image Generation, E-Invoicing, and REST API.
+overview: 'Dynamic Document API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Account API, Batches API, E Invoices API, and 8 more. Tagged areas include Company, PDF, Document Rendering, Factur-X, and ZUGFeRD.
 
 
   The Dynamic Document API catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Dynamic Document API''s developer surface includes changelog, authentication, getting-started guide, documentation, API reference, pricing, signup flow, and 35 more developer resources.'
+  Dynamic Document API''s developer surface includes changelog, authentication, getting-started guide, documentation, API reference, pricing, signup flow, and 42 more developer resources.'
 plans:
 - name: Dynamic Document API Plans Pricing
-  plan_count: 6
+  plan_count: 5
   slug: dynamicdocumentapi-com-plans-pricing
-random_paper: 20
+random_paper: 14
+rate_limits:
+- limit_count: 21
+  name: Dynamic Document API Rate Limits
+  slug: dynamicdocumentapi-com-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 58
+  effective_rule_count: 100
   extends:
   - spectral:oas
   name: Dynamic Document API API Rules
-  rule_count: 17
+  rule_count: 59
   severity_counts:
-    error: 10
+    error: 40
     hint: 0
-    info: 3
-    warn: 4
+    info: 4
+    warn: 15
   slug: dynamicdocumentapi-com-rules
 score:
-  band: strong
-  composite: 63.3
+  band: exemplar
+  composite: 74.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.61
+      contribution: 3.03
       facet: regulatory
-      mean: 17.9
+      mean: 15.1
       score: 35.3
       weight: 0.15
     - against: peer mean
@@ -316,37 +439,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.36
+    base: 71.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.27
+    uncapped: 74.08
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 68.8
-    catalog_earned_first_party: 12.0
-    catalog_gap: 46.3
+    artifact_dirs: 39
+    catalog_earned: 89.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -2.5
   facets:
-    access_clarity: 93.6
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 53.2
-    developer_ergonomics: 58.9
-    discoverability: 75.0
-    operational_transparency: 57.1
-  previous_composite: 62.0
+    contract_quality: 85.5
+    developer_ergonomics: 62.1
+    discoverability: 85.0
+    operational_transparency: 78.6
+  previous_composite: 76.6
   provenance:
+    agentic_access: derived
     conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 100.0
+      total: 11
     mcp: first-party
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
-    matched_via: residual_tags
-    regime: AI & Biometrics
-    regime_id: ai_biometrics
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -360,11 +489,11 @@ security:
 - kind: domain-security
   name: Dynamic Document API Domain Security
   slug: dynamicdocumentapi-com-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Dynamic Document API Vulnerability Disclosure
   slug: dynamicdocumentapi-com-vulnerability-disclosure
-  summary_line: no policy recorded
+  summary_line: security.txt · contact published
 - kind: trust-center
   name: Dynamic Document API Trust Center
   slug: dynamicdocumentapi-com-trust-center
@@ -383,7 +512,10 @@ slug: dynamicdocumentapi-com
 tags:
 - Company
 - PDF
-- Image Generation
+- Document Rendering
+- Factur-X
+- ZUGFeRD
+- XRechnung
 - E-Invoicing
 - REST API
 website: https://dynamicdocumentapi.com

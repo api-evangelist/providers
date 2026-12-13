@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 70.1
-  scored_at: '2026-11-28'
+  score: 71.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 103
   human_in_the_loop: 0
@@ -1339,6 +1341,26 @@ common:
   title: ''
   type: DataLicense
   url: data-license/customer-io-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/customerio/ai-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/customerio/claude-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/customerio/cursor-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/customerio/openai-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://customer.io/.well-known/agent-skills/index.json
 created: '2024-01-01'
 description: Customer.io is a customer engagement platform that combines a customer data platform, marketing automation, and messaging delivery to send behavior-triggered email, push, SMS, and in-app messages. Its API surface includes the Track API for sending behavioral data and customer profile updates, the App API for managing workspace resources and sending transactional and broadcast messages, the Pipelines API which is a Segment-spec data ingestion interface, and outbound reporting webhooks that deliver message lifecycle events.
 finops:
@@ -1638,7 +1660,7 @@ overview: 'Customer.io publishes 5 API contracts, indexed on the [APIs.io](https
   The Customer.io catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Customer.io''s developer surface includes authentication, documentation, CLI, changelog, sandbox, API reference, getting-started guide, and 64 more developer resources.'
+  Customer.io''s developer surface includes authentication, documentation, CLI, changelog, sandbox, API reference, getting-started guide, and 69 more developer resources.'
 plans:
 - name: Customer.io Plans Pricing
   plan_count: 3
@@ -1646,7 +1668,7 @@ plans:
 - name: Customer.io Price Estimates
   plan_count: 0
   slug: customer-io-price-estimates
-random_paper: 25
+random_paper: 23
 rate_limits:
 - limit_count: 4
   name: Customer.io Rate Limits
@@ -1694,7 +1716,7 @@ scopes:
   summary_line: 5 scopes
 score:
   band: exemplar
-  composite: 85.6
+  composite: 86.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1709,9 +1731,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 76.66
+    base: 77.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 85.63
+    uncapped: 86.74
   coverage:
     artifact_dirs: 48
     catalog_earned: 89.8
@@ -1719,12 +1741,12 @@ score:
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 87.2
     contract_governance: 35.6
-    contract_quality: 74.9
-    developer_ergonomics: 80.4
+    contract_quality: 79.0
+    developer_ergonomics: 80.8
     discoverability: 90.0
     operational_transparency: 85.7
   needs_work:
@@ -1733,15 +1755,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 85.6
+  previous_composite: 86.6
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 25.5
-      total: 51
+      marker_coverage: 95.7
+      total: 47
     mcp: first-party
     skills: derived
   regulatory:
@@ -1750,8 +1772,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 44.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

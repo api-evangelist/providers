@@ -14,12 +14,13 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-11-28'
+  score: 35.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -66,11 +68,6 @@ apis:
   description: The AccountTransactionImages API from BMO — 3 operation(s) for accounttransactionimages.
   name: BMO Account Transaction Images API
   slug: bmo-accounttransactionimages-api
-- baseURL: https://sandbox-open-api.bmo.com/open-banking/commercial-sb
-  baseurl_source: declared
-  description: Receive payment inquiry request in CAMT.005 ISO from BMO Canada Partners/Customers and send payment status as response in PAIN.002 ISO.
-  name: BMO Get Payment Status API
-  slug: bmo-getpaymentstatus-api
 - baseURL: https://sandbox-open-api.bmo.com/open-banking/commercial-sb
   baseurl_source: declared
   description: Payment List which receives CAMT.005 ISO request as input and return PAIN.002 ISO as response.
@@ -106,11 +103,6 @@ apis:
   description: Receive Fedwire Drawdown request in PAIN.013 ISO from BMO Bank NA Partners/Customers to initiate payment request and send acknowledgement as response in PAIN.014 ISO.
   name: BMO Send Fedwire Drawdown Payment API
   slug: bmo-sendfedwiredrawdownpayment-api
-- baseURL: https://sandbox-open-api.bmo.com/open-banking/commercial-sb
-  baseurl_source: declared
-  description: Receive wire payment request in PAIN.001 ISO from BMO Canada partners/customers to initiate wire payment and send acknowledgement as response in PAIN.002 ISO.
-  name: BMO Send Payment API
-  slug: bmo-sendpayment-api
 - baseURL: https://open-api-sit.bmogc.net/open-banking2/commercial-sb
   baseurl_source: contract
   description: Request for Payment initiation
@@ -153,6 +145,11 @@ apis:
   slug: bmo-account-validation-api
 - baseURL: https://sandbox-open-api.bmo.com/open-banking/commercial-sb
   baseurl_source: declared
+  description: Receive payment inquiry request in CAMT.005 ISO from BMO Canada Partners/Customers and send payment status as response in PAIN.002 ISO.
+  name: BMO Get Payment Status API
+  slug: bmo-getpaymentstatus-api
+- baseURL: https://sandbox-open-api.bmo.com/open-banking/commercial-sb
+  baseurl_source: declared
   description: The OAuth 2.0 API from BMO — 2 operation(s) for oauth 2.0.
   name: BMO OAuth 2.0 API
   slug: bmo-oauth-2-0-api
@@ -166,7 +163,12 @@ apis:
   description: This is a tag for PaymentStatus which enquiry sends CAMT005 ISO JSON Request standard messages and enquires and responds back with PAIN002 message structure after querying matching backend.
   name: BMO Payment Status API
   slug: bmo-payment-status-api
-artifact_total: 43
+- baseURL: https://sandbox-open-api.bmo.com/open-banking/commercial-sb
+  baseurl_source: declared
+  description: Receive wire payment request in PAIN.001 ISO from BMO Canada partners/customers to initiate wire payment and send acknowledgement as response in PAIN.002 ISO.
+  name: BMO Send Payment API
+  slug: bmo-sendpayment-api
+artifact_total: 68
 asyncapis:
 - description: ''
   name: Bmo Push Notification Webhooks
@@ -206,6 +208,41 @@ collections:
   name: Wire Payments (U.S.)
   slug: open-bmo-wire-payments-us
 common:
+- group: design
+  href: https://artifacts.apis.io/bmo/rules/bmo-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bmo-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bmo/json-ld/bmo-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/bmo-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/bmo/vocabulary/bmo-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/bmo-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/bmo/well-known/bmo-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bmo-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bmo/hosts/bmo-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bmo-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/bmo/integrations/bmo-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/bmo-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/bmo/vendors/bmo-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bmo-vendors.yml
 - group: other
   href: https://artifacts.apis.io/bmo/capabilities/bmo-capability-edges.yml
   title: ''
@@ -267,11 +304,6 @@ common:
   type: Webhooks
   url: asyncapi/bmo-push-notification-webhooks.yml
 - group: agent
-  href: https://artifacts.apis.io/bmo/llms/bmo-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/bmo-llms.txt
-- group: agent
   href: https://artifacts.apis.io/bmo/skills/_index.yml
   title: ''
   type: AgentSkill
@@ -317,9 +349,95 @@ common:
   title: ''
   type: Blog
   url: https://newsroom.bmo.com/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.bmo.com/api/commercial/catalogue
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.bmo.com/api/commercial/getting-started
 created: '2026-07-23'
 description: BMO Bank N.A. is the U.S. banking subsidiary of Canada's Bank of Montreal (BMO Financial Group), a nationally chartered commercial bank supervised by the Office of the Comptroller of the Currency and headquartered in Chicago, Illinois. Operating roughly 1,000 branches across 22 states following its 2023 acquisition of Bank of the West, BMO is a super-regional bank serving personal, commercial, and capital-markets customers. Unlike UK or Australian banks, BMO is under no U.S. open-banking mandate, but it runs a genuine first-party commercial developer portal (developer.bmo.com) for its Online Banking for Business / Treasury and Payment Solutions customers, publishing downloadable OpenAPI 3.0 and Swagger 2.0 specifications for account validation, payments (ACH, wire, EFT, Interac), account information, image retrieval, and OAuth authorization on an IBM API Connect platform with FAPI-aligned headers.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: Accounts
+  property_count: 4
+  slug: bmo-accounts
+- name: cancelPaymentRequestBody
+  property_count: 1
+  slug: bmo-cancel-payment-request-body
+- name: CreditorPaymentActivationRequest
+  property_count: 1
+  slug: bmo-creditor-payment-activation-request
+- name: CustomerCreditTransferInitiationRequest
+  property_count: 1
+  slug: bmo-customer-credit-transfer-initiation-request
+- name: GetAccount
+  property_count: 4
+  slug: bmo-get-account
+- name: Accounts Entity
+  property_count: 3
+  slug: bmo-get-accounts
+- name: getPayOptionsRequestBody
+  property_count: 1
+  slug: bmo-get-pay-options-request-body
+- name: getTransactionImageSuccessResult
+  property_count: 3
+  slug: bmo-get-transaction-image-success-result
+- name: GetTransactionRequest
+  property_count: 1
+  slug: bmo-get-transaction-request
+- name: GPSRequestBody
+  property_count: 1
+  slug: bmo-gpsrequest-body
+- name: PaymentStatusUpdateRequest
+  property_count: 1
+  slug: bmo-payment-status-update-request
+- name: RequestPayload
+  property_count: 1
+  slug: bmo-request-payload
+- name: ResponsePayload
+  property_count: 2
+  slug: bmo-response-payload
+- name: RetrieveClientKeyRequest
+  property_count: 3
+  slug: bmo-retrieve-client-key-request
+- name: RetrieveClientKeyResponse
+  property_count: 2
+  slug: bmo-retrieve-client-key-response
+- name: RFPRequestBody
+  property_count: 1
+  slug: bmo-rfprequest-body
+- name: searchTransactionImageSuccessResult
+  property_count: 2
+  slug: bmo-search-transaction-image-success-result
+- name: searchTransactionImagesRequest
+  property_count: 12
+  slug: bmo-search-transaction-images-request
+- name: SECURE
+  property_count: 1
+  slug: bmo-secure
+- name: SPRequestBody
+  property_count: 1
+  slug: bmo-sprequest-body
+- name: Token
+  property_count: 5
+  slug: bmo-token
+- name: Transactions Entity
+  property_count: 3
+  slug: bmo-transactions
+- name: ValidateAccountsRequest
+  property_count: 3
+  slug: bmo-validate-accounts-request
+- name: ValidateAccountsResponse
+  property_count: 1
+  slug: bmo-validate-accounts-response
+jsonld:
+- class_count: 120
+  name: Bmo Context
+  property_count: 291
+  slug: bmo-context
 layout: provider
 modified: '2026-07-23'
 name: BMO
@@ -328,11 +446,11 @@ network: true
 overview: 'BMO publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Account Information API, Account Transactions API, Account Transaction Images API, and 20 more. Tagged areas include Financial Services, Banking, United States, Open Finance, and Payments.
 
 
-  The BMO catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The BMO catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  BMO''s developer surface includes authentication, sandbox, documentation, API reference, signup flow, support, engineering blog, and 17 more developer resources.'
-random_paper: 6
+  BMO''s developer surface includes authentication, sandbox, documentation, API reference, signup flow, support, engineering blog, and 25 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 111
@@ -353,7 +471,7 @@ scopes:
   summary_line: 15 scopes · authorizationCode
 score:
   band: developing
-  composite: 42.1
+  composite: 45.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -368,22 +486,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.0
+    base: 43.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.15
+    uncapped: 45.64
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 44.5
+    artifact_dirs: 35
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 70.5
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.5
   facets:
     access_clarity: 19.1
-    contract_governance: 18.2
-    contract_quality: 57.5
-    developer_ergonomics: 54.2
+    contract_governance: 22.0
+    contract_quality: 70.7
+    developer_ergonomics: 52.9
     discoverability: 78.6
     operational_transparency: 7.1
   jurisdiction:
@@ -408,6 +526,7 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 23
+    mcp: unknown
     skills: derived
   regulatory:
     applies: true
@@ -415,8 +534,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 39.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -433,11 +552,11 @@ security:
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
-- name: Initiate an ACH credit payment and track status
+- name: initiate-an-ach-credit-payment-and-track-status
   slug: bmo-initiate-ach-payment
-- name: Retrieve business account balances and transactions
+- name: retrieve-business-account-balances-and-transactions
   slug: bmo-retrieve-account-info
-- name: Validate a U.S. account before a transfer
+- name: validate-a-u-s-account-before-a-transfer
   slug: bmo-validate-us-account
 slug: bmo
 tags:
@@ -449,5 +568,10 @@ tags:
 - Commercial Banking
 - Treasury Management
 - Account Validation
+- Canada
+- Big Six
+- Treasury
+- Open Banking
+- Consumer-Driven Banking
 website: https://www.bmo.com/
 ---

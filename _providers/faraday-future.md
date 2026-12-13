@@ -1,0 +1,217 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: platform
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 4.4
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: FF EAI developer platform offering tools to build embodied AI skills for robots.
+  name: FF EAI Developer Platform
+  slug: ff-eai-developer-platform
+artifact_total: 3
+common:
+- group: other
+  href: https://artifacts.apis.io/faraday-future/vendors/faraday-future-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/faraday-future-vendors.yml
+- group: commercial
+  href: https://artifacts.apis.io/faraday-future/plans/faraday-future-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/faraday-future-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/faraday-future/llms/faraday-future-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/faraday-future-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/faraday-future/well-known/faraday-future-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/faraday-future-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/faraday-future/hosts/faraday-future-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/faraday-future-hosts.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.ff.com/us/terms-of-use/
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.ff.com/us/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.ff.com/us/privacy-policy/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://developer.ff.com/us/pricing/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.ff.com/us/press-room/media/
+- group: start
+  title: ''
+  type: Login
+  url: https://www.ff.com/us/account/login
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.ff.com/us/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.ff.com/onboarding/api/auth/login?next=%2Fen
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://api-docs.ff.com/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/forgeglobal
+- group: auth
+  href: https://artifacts.apis.io/faraday-future/security/faraday-future-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/faraday-future-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.ff.com/
+coverage:
+  checked: '2026-12-01'
+  detail: Developer portal pages are rendered via JavaScript, preventing machine‑readable spec discovery.
+  evidence:
+  - status: 200
+    url: https://developer.ff.com/us/
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-12-01'
+description: Faraday Future is an electric vehicle (EV) manufacturer focused on developing high‑performance, connected, and autonomous cars. Founded in 2014, the company aims to create a new species of vehicle that integrates cutting‑edge technology, sustainable design, and a user‑centric experience. Faraday Future operates globally with a presence in the United States, China, and other markets, offering a range of services from vehicle sales to digital mobility solutions.
+image: https://genesis-cdn.ff.com/BruceLee/neweb/0918/635f6fbebf6ddf51757a33cb5c08ac43-default.jpg
+layout: provider
+modified: '2026-12-01'
+name: Faraday Future
+nav: Providers
+network: true
+overview: 'Faraday Future is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Electric Vehicles, Automotive, Technology, and Mobility.
+
+
+  Faraday Future''s developer surface includes support, pricing, getting-started guide, documentation, and 13 more developer resources.'
+plans:
+- name: Faraday Future Plans Pricing
+  plan_count: 4
+  slug: faraday-future-plans-pricing
+random_paper: 12
+score:
+  band: emerging
+  composite: 20.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 21.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.8
+  coverage:
+    artifact_dirs: 10
+    catalog_earned: 44.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 71.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -4.8
+  facets:
+    access_clarity: 61.7
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 11.6
+    discoverability: 66.1
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 25.6
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 7.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Faraday Future Domain Security
+  slug: faraday-future-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: faraday-future
+tags:
+- Company
+- Electric Vehicles
+- Automotive
+- Technology
+- Mobility
+website: https://www.ff.com/
+---

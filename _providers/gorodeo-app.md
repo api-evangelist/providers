@@ -13,10 +13,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.4
-  scored_at: '2026-11-28'
+  score: 3.3
+  scored_at: '2026-12-12'
 api_count: 1
 artifact_total: 3
 common:
@@ -49,21 +51,6 @@ common:
   title: ''
   type: Spectral
   url: rules/gorodeo-app-rules.yml
-- group: design
-  href: https://artifacts.apis.io/gorodeo-app/json-ld/gorodeo-app-context.jsonld
-  title: ''
-  type: JSONLD
-  url: json-ld/gorodeo-app-context.jsonld
-- group: design
-  href: https://artifacts.apis.io/gorodeo-app/vocabulary/gorodeo-app-vocabulary.yml
-  title: ''
-  type: Vocabulary
-  url: vocabulary/gorodeo-app-vocabulary.yml
-- group: design
-  href: https://artifacts.apis.io/gorodeo-app/data-model/gorodeo-app-data-model.yml
-  title: ''
-  type: DataModel
-  url: data-model/gorodeo-app-data-model.yml
 - group: design
   href: https://artifacts.apis.io/gorodeo-app/errors/gorodeo-app-problem-types.yml
   title: ''
@@ -128,31 +115,14 @@ common:
   title: ''
   type: Website
   url: http://gorodeo.app
-- group: commercial
-  href: https://artifacts.apis.io/gorodeo-app/terms/gorodeo-app-terms-of-service.yml
+- group: agent
   title: ''
-  type: UsageTerms
-  url: terms/gorodeo-app-terms-of-service.yml
-- group: other
-  href: https://artifacts.apis.io/gorodeo-app/privacy/gorodeo-app-privacy-policy.yml
+  type: AgentSkills
+  url: https://docs.gorodeo.app/.well-known/agent-skills/index.json
+- group: agent
   title: ''
-  type: DataProcessing
-  url: privacy/gorodeo-app-privacy-policy.yml
-- group: other
-  href: https://artifacts.apis.io/gorodeo-app/eligibility/gorodeo-app-eligibility.yml
-  title: ''
-  type: Eligibility
-  url: eligibility/gorodeo-app-eligibility.yml
-- group: docs
-  href: https://artifacts.apis.io/gorodeo-app/ai-preferences/gorodeo-app-ai-preferences.yml
-  title: ''
-  type: AIPreferences
-  url: ai-preferences/gorodeo-app-ai-preferences.yml
-- group: commercial
-  href: https://artifacts.apis.io/gorodeo-app/data-license/gorodeo-app-data-license.yml
-  title: ''
-  type: DataLicense
-  url: data-license/gorodeo-app-data-license.yml
+  type: AgentSkills
+  url: https://docs.gorodeo.app/.well-known/skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -182,24 +152,24 @@ overview: 'Rodeo publishes 1 API contract indexed on the [APIs.io](https://apis.
   The Rodeo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Rodeo''s developer surface includes getting-started guide, documentation, and 21 more developer resources.'
+  Rodeo''s developer surface includes getting-started guide, documentation, and 15 more developer resources.'
 random_paper: 25
 rules:
 - authorship: generated
-  effective_rule_count: 77
+  effective_rule_count: 53
   extends:
   - spectral:oas
   name: Rodeo API Rules
-  rule_count: 36
+  rule_count: 12
   severity_counts:
-    error: 34
+    error: 10
     hint: 0
     info: 1
     warn: 1
   slug: gorodeo-app-rules
 score:
   band: emerging
-  composite: 20.0
+  composite: 17.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -214,22 +184,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 21.08
+    base: 18.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.01
+    uncapped: 17.74
   coverage:
     artifact_dirs: 25
-    catalog_earned: 35.8
+    catalog_earned: 34.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 79.3
+    catalog_gap: 80.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
-    access_clarity: 31.9
-    contract_governance: 22.0
+    access_clarity: 17.0
+    contract_governance: 18.2
     contract_quality: 7.9
-    developer_ergonomics: 21.4
+    developer_ergonomics: 27.2
     discoverability: 51.8
     operational_transparency: 4.8
   needs_work:
@@ -238,7 +208,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 20.0
+  previous_composite: 16.6
   provenance:
     conformance: derived
     mcp: derived
@@ -248,8 +218,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

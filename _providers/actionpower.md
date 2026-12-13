@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.3
-  scored_at: '2026-11-28'
+  score: 33.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -64,16 +66,46 @@ apis:
   baseurl_source: declared
   description: The NLP API from Actionpower — 7 operation(s) for nlp.
   name: Actionpower NLP API
+  phrasing_intents:
+  - id: post-nlp-v1-async-minutes
+    intent: Convert text into meeting minutes
+    question: How do I turn a transcript into meeting minutes?
+  - id: get-nlp-v1-async-minutes-rid
+    intent: Check a meeting minutes request
+    question: Has my meeting minutes request finished?
+  - id: post-nlp-v1-sync-paragraphs
+    intent: Split text into paragraphs
+    question: How do I group similar sentences into paragraphs?
+  phrasing_ops: 3
   slug: actionpower-nlp-api
 - baseURL: https://apis.daglo.ai
   baseurl_source: declared
   description: The STT API from Actionpower — 5 operation(s) for stt.
   name: Actionpower STT API
+  phrasing_intents:
+  - id: post-stt-v1-sync-transcripts
+    intent: Transcribe a short audio file
+    question: How do I get a quick transcription of a short audio clip?
+  - id: post-stt-v1-async-transcripts
+    intent: Transcribe long audio asynchronously
+    question: How do I transcribe an audio file longer than 30 seconds?
+  - id: get-stt-v1-async-transctips-rid
+    intent: Check a long audio transcription
+    question: Has my long audio transcription finished?
+  - id: get-stt-v1-async-transctips-rid-format
+    intent: Download a long audio transcription as a file
+    question: Can I download my long audio transcription as an SRT file?
+  phrasing_ops: 4
   slug: actionpower-stt-api
 - baseURL: https://apis.daglo.ai
   baseurl_source: declared
   description: The TTS API from Actionpower — 1 operation(s) for tts.
   name: Actionpower TTS API
+  phrasing_intents:
+  - id: post-tts-v1-sync-audios
+    intent: Convert text to short speech synchronously
+    question: How do I turn a short text into speech right away?
+  phrasing_ops: 1
   slug: actionpower-tts-api
 artifact_total: 16
 asyncapis:
@@ -312,7 +344,7 @@ plans:
 - name: Actionpower Plans Pricing
   plan_count: 9
   slug: actionpower-plans-pricing
-random_paper: 25
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: Actionpower Rate Limits
@@ -332,7 +364,7 @@ rules:
   slug: actionpower-rules
 score:
   band: strong
-  composite: 58.5
+  composite: 60.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -347,9 +379,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.67
+    base: 60.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.54
+    uncapped: 60.22
   coverage:
     artifact_dirs: 42
     catalog_earned: 64.5
@@ -357,12 +389,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 85.1
     contract_governance: 18.2
-    contract_quality: 54.1
-    developer_ergonomics: 63.7
+    contract_quality: 62.0
+    developer_ergonomics: 62.2
     discoverability: 73.2
     operational_transparency: 45.2
   jurisdiction:
@@ -378,15 +410,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 58.5
+  previous_composite: 58.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 9.1
-      derived: 1
-      marker_coverage: 9.1
-      total: 11
+      callable: 0.0
+      derived: 0
+      marker_coverage: 100.0
+      total: 3
     mcp: derived
     skills: derived
   regulatory:
@@ -395,8 +427,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

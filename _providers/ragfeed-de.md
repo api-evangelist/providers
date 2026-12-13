@@ -16,19 +16,21 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -36,17 +38,18 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-28'
+  score: 45.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -59,8 +62,63 @@ apis:
 - description: Turn websites into LLM-ready markdown and structured data via scraping, crawling, mapping, searching, and extraction.
   name: Ragfeed API
   slug: ragfeed-api
-artifact_total: 20
+- baseURL: https://api.ragfeed.de
+  baseurl_source: declared
+  description: The Batch API from ragfeed-de, for batch.
+  name: ragfeed-de Batch API
+  slug: ragfeed-de-batch-api
+- baseURL: https://api.ragfeed.de
+  baseurl_source: declared
+  description: The Crawl API from ragfeed-de, for crawl.
+  name: ragfeed-de Crawl API
+  slug: ragfeed-de-crawl-api
+- baseURL: https://api.ragfeed.de
+  baseurl_source: declared
+  description: The Extract API from ragfeed-de, for extract.
+  name: ragfeed-de Extract API
+  slug: ragfeed-de-extract-api
+- baseURL: https://api.ragfeed.de
+  baseurl_source: declared
+  description: The Map API from ragfeed-de, for map.
+  name: ragfeed-de Map API
+  slug: ragfeed-de-map-api
+- baseURL: https://api.ragfeed.de
+  baseurl_source: declared
+  description: The Monitor API from ragfeed-de, for monitor.
+  name: ragfeed-de Monitor API
+  slug: ragfeed-de-monitor-api
+- baseURL: https://api.ragfeed.de
+  baseurl_source: declared
+  description: The Parse API from ragfeed-de, for parse.
+  name: ragfeed-de Parse API
+  slug: ragfeed-de-parse-api
+- baseURL: https://api.ragfeed.de
+  baseurl_source: declared
+  description: The Scrape API from ragfeed-de, for scrape.
+  name: ragfeed-de Scrape API
+  slug: ragfeed-de-scrape-api
+- baseURL: https://api.ragfeed.de
+  baseurl_source: declared
+  description: The Search API from ragfeed-de, for search.
+  name: ragfeed-de Search API
+  slug: ragfeed-de-search-api
+- baseURL: https://api.ragfeed.de
+  baseurl_source: declared
+  description: The Team API from ragfeed-de, for team.
+  name: ragfeed-de Team API
+  slug: ragfeed-de-team-api
+- baseURL: https://api.ragfeed.de
+  baseurl_source: declared
+  description: The v1 (legacy) API from ragfeed-de, for v1 (legacy).
+  name: ragfeed-de v1 (legacy) API
+  slug: ragfeed-de-v1-legacy-api
+artifact_total: 29
 common:
+- group: other
+  href: https://artifacts.apis.io/ragfeed-de/capabilities/ragfeed-de-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ragfeed-de-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/ragfeed-de/security/ragfeed-de-vulnerability-disclosure.yml
   title: ''
@@ -232,18 +290,18 @@ modified: '2026-10-31'
 name: ragfeed-de
 nav: Providers
 network: true
-overview: 'ragfeed-de publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Web Scraping, Ai Data, EU Hosting, Compliance, and Software-as-a-Service.
+overview: 'ragfeed-de publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Batch API, Crawl API, Extract API, and 8 more. Tagged areas include Web Scraping, Ai Data, EU Hosting, Compliance, and Software-as-a-Service.
 
 
   The ragfeed-de catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ragfeed-de''s developer surface includes authentication, signup flow, documentation, API reference, getting-started guide, support, engineering blog, and 20 more developer resources.'
+  ragfeed-de''s developer surface includes authentication, signup flow, documentation, API reference, getting-started guide, support, engineering blog, and 21 more developer resources.'
 plans:
 - name: ragfeed-de Plans Pricing
   plan_count: 4
   slug: ragfeed-de-plans-pricing
-random_paper: 2
+random_paper: 12
 rate_limits:
 - limit_count: 4
   name: ragfeed-de Rate Limits
@@ -261,21 +319,16 @@ rules:
     info: 1
     warn: 2
   slug: ragfeed-de-rules
-scopes:
-- name: ragfeed-de Scopes
-  scope_count: 0
-  slug: ragfeed-de-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 49.7
+  band: strong
+  composite: 56.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -283,22 +336,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.6
+    base: 54.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.66
+    uncapped: 56.0
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 76.5
     catalog_earned_first_party: 24.0
     catalog_gap: 38.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.3
   facets:
     access_clarity: 74.5
     contract_governance: 18.2
-    contract_quality: 19.0
-    developer_ergonomics: 57.1
+    contract_quality: 51.3
+    developer_ergonomics: 55.8
     discoverability: 83.9
     operational_transparency: 38.1
   needs_work:
@@ -323,10 +376,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

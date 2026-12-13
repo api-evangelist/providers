@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.4
-  scored_at: '2026-11-28'
+  score: 19.3
+  scored_at: '2026-12-12'
 api_count: 12
 apis:
 - description: Server-side JSON API for the Learnosity platform. Endpoint families cover Item bank content (Items, Questions, Features, Activities, Tags, Pools, Templates, Workflows), learner sessions and responses,
@@ -301,6 +303,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/learnosity-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/learnosity/learnosity-antigravity-plugin-mcp
 created: '2026-07-17'
 description: 'Learnosity is an Irish-founded assessment infrastructure company whose APIs are embedded into other companies'' learning products rather than sold as a finished platform. The surface is split in two: a family of versioned client-side JavaScript APIs - Items, Assess, Questions, Question Editor, Author, Author Aide, Annotations, Events, Reports, Grading, Rubric Editor and Feedback Aide - that render assessment, authoring, grading and reporting experiences inside a host application, and a server-side Data API for Item bank content, learner sessions, responses, scoring, jobs, reports and consumer administration. Learnosity is explicitly not a REST API: every Data API call is an HTTP POST whose operation is chosen by an `action` parameter, and every request across every API carries an HMAC-SHA256 signed `security` object generated server-side by one of six official SDKs. Versions ship on a dated Long Term Support train (vYYYY.X.LTS) pinned in the URL, with regional endpoints in
   Virginia, Dublin, Sydney, California and Oregon.'
@@ -321,7 +327,7 @@ network: true
 overview: 'Learnosity is listed with 12 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Education, Assessment, EdTech, Learning, and Analytics.
 
 
-  Learnosity''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 41 more developer resources.'
+  Learnosity''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 42 more developer resources.'
 plans:
 - name: Learnosity Plans Pricing
   plan_count: 3
@@ -333,7 +339,7 @@ rate_limits:
   slug: learnosity-rate-limits
 score:
   band: strong
-  composite: 56.8
+  composite: 57.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -342,22 +348,22 @@ score:
       mean: 18.4
       score: 32.7
       weight: 0.15
-    base: 54.68
+    base: 55.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.83
+    uncapped: 57.75
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 30
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.9
   facets:
     access_clarity: 87.2
     contract_governance: 18.2
     contract_quality: 7.8
-    developer_ergonomics: 71.4
+    developer_ergonomics: 76.0
     discoverability: 80.0
     operational_transparency: 83.3
   previous_composite: 56.8
@@ -374,8 +380,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

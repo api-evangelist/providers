@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-28'
+  score: 29.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 1
@@ -57,21 +59,71 @@ apis:
   baseurl_source: declared
   description: API credential lifecycle management
   name: Veracode API Credentials API
+  phrasing_intents:
+  - id: generateApiCredentials
+    intent: Generate new API credentials
+    question: How do I get a fresh set of API credentials?
+  - id: getApiCredentialExpiration
+    intent: Check when my API credentials expire
+    question: When do my own API credentials expire?
+  - id: getApiCredentialById
+    intent: Get an API credential's expiration
+    question: When does a specific API credential expire?
+  - id: revokeApiCredentials
+    intent: Revoke an API credential
+    question: How do I revoke an API credential I no longer use?
+  phrasing_ops: 4
   slug: veracode-api-credentials-api
 - baseURL: https://api.veracode.com
   baseurl_source: declared
   description: Application profile management
   name: Veracode Applications API
+  phrasing_intents:
+  - id: listApplications
+    intent: List applications in the portfolio
+    question: Which applications are in my portfolio?
+  - id: createApplication
+    intent: Create an application profile
+    question: How do I add a new application to the portfolio?
+  - id: getApplication
+    intent: Get an application's details
+    question: What are the details of a specific application?
+  - id: updateApplication
+    intent: Update an application profile
+    question: How do I change an application's name or policy?
+  - id: deleteApplication
+    intent: Delete an application and its data
+    question: How do I permanently remove an application from the portfolio?
+  phrasing_ops: 5
   slug: veracode-applications-api
 - baseURL: https://api.veracode.com
   baseurl_source: declared
   description: Business unit management
   name: Veracode Business Units API
+  phrasing_intents:
+  - id: listBusinessUnits
+    intent: List business units
+    question: Which business units exist in my organization?
+  - id: createBusinessUnit
+    intent: Create a business unit
+    question: How do I create a new business unit?
+  phrasing_ops: 2
   slug: veracode-business-units-api
 - baseURL: https://api.veracode.com
   baseurl_source: declared
   description: Application security findings
   name: Veracode Findings API
+  phrasing_intents:
+  - id: listFindings
+    intent: List an application's security findings
+    question: What security findings does Veracode have for my application?
+  - id: getDynamicFlawInfo
+    intent: Get dynamic analysis flaw details
+    question: What details does Veracode have for a dynamic analysis finding?
+  - id: getStaticFlawInfo
+    intent: Get static analysis flaw details
+    question: What static analysis flaw data and code paths does Veracode have for a finding?
+  phrasing_ops: 3
   slug: veracode-findings-api
 - baseURL: https://api.veracode.com
   baseurl_source: declared
@@ -82,16 +134,34 @@ apis:
   baseurl_source: declared
   description: Application policy compliance evaluations
   name: Veracode Policy Evaluations API
+  phrasing_intents:
+  - id: getApplicationPolicyCompliance
+    intent: Get an application's policy compliance evaluation
+    question: Is my application passing its security policy evaluations?
+  phrasing_ops: 1
   slug: veracode-policy-evaluations-api
 - baseURL: https://api.veracode.com
   baseurl_source: declared
   description: Asynchronous report generation and retrieval
   name: Veracode Reports API
+  phrasing_intents:
+  - id: generateReport
+    intent: Generate a security findings or scan report
+    question: How do I pull a report of findings for a single application?
+  - id: getReport
+    intent: Get the results of a generated report
+    question: How do I download the findings from a report I requested?
+  phrasing_ops: 2
   slug: veracode-reports-api
 - baseURL: https://api.veracode.com
   baseurl_source: declared
   description: Role and permission management
   name: Veracode Roles API
+  phrasing_intents:
+  - id: listRoles
+    intent: List roles available to users
+    question: Which roles can users be assigned in Veracode Identity?
+  phrasing_ops: 1
   slug: veracode-roles-api
 - baseURL: https://api.veracode.com
   baseurl_source: declared
@@ -102,11 +172,48 @@ apis:
   baseurl_source: declared
   description: Team management
   name: Veracode Teams API
+  phrasing_intents:
+  - id: listTeams
+    intent: List teams in the organization
+    question: Which teams exist in my organization?
+  - id: createTeam
+    intent: Create a team
+    question: How do I create a new team?
+  - id: getTeam
+    intent: Get a team
+    question: What are the details of a specific team?
+  - id: updateTeam
+    intent: Update a team
+    question: How do I rename an existing team?
+  - id: deleteTeam
+    intent: Delete a team
+    question: How do I delete a team?
+  phrasing_ops: 5
   slug: veracode-teams-api
 - baseURL: https://api.veracode.com
   baseurl_source: declared
   description: User and API service account management
   name: Veracode Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List all users in the organization
+    question: Who are all the users in my Veracode organization?
+  - id: createUser
+    intent: Create a user or API service account
+    question: How do I add a new user to my organization?
+  - id: searchUsers
+    intent: Search users by name, role or SAML status
+    question: Which users have a particular role?
+  - id: getCurrentUser
+    intent: Get the current authenticated user
+    question: What principal am I authenticated as?
+  - id: updateUser
+    intent: Update a user account
+    question: How do I change a user's email or roles?
+  - id: deleteUser
+    intent: Delete a user account
+    question: How do I remove a user from the organization?
+  phrasing_ops: 6
   slug: veracode-users-api
 artifact_total: 69
 collections:
@@ -499,7 +606,7 @@ plans:
 - name: Veracode Plans Pricing
   plan_count: 1
   slug: veracode-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 2
   name: Veracode Rate Limits
@@ -530,7 +637,7 @@ rules:
   slug: veracode-rules
 score:
   band: strong
-  composite: 60.3
+  composite: 60.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -545,22 +652,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.55
+    base: 58.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.28
+    uncapped: 59.96
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 70.0
     catalog_earned_first_party: 0.0
     catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 44.7
     contract_governance: 31.8
     contract_quality: 75.8
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 92.9
     operational_transparency: 33.3
   jurisdiction:
@@ -585,8 +692,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

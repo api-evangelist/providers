@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.0
-  scored_at: '2026-11-28'
+  score: 12.2
+  scored_at: '2026-12-12'
 api_count: 9
 apis:
 - description: API for building Safari Web Extensions that extend and customize the browsing experience.
@@ -295,7 +297,7 @@ plans:
 - name: Apple Safari Price Estimates
   plan_count: 0
   slug: apple-safari-price-estimates
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 6
   name: Apple Safari Rate Limits
@@ -311,9 +313,9 @@ score:
       mean: 15.1
       score: 35.3
       weight: 0.15
-    base: 53.24
+    base: 53.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.27
+    uncapped: 56.35
   coverage:
     artifact_dirs: 27
     catalog_earned: 67.0
@@ -326,7 +328,7 @@ score:
     access_clarity: 85.1
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 80.4
+    developer_ergonomics: 80.8
     discoverability: 86.7
     operational_transparency: 71.4
   jurisdiction:
@@ -345,8 +347,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

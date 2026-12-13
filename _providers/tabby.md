@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 48.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -542,6 +544,14 @@ common:
   title: ''
   type: Contact
   url: mailto:help@tabby.ai
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.tabby.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.tabby.ai/.well-known/skills/index.json
 created: '2026-05-24'
 description: Tabby is the MENA region's largest buy-now-pay-later (BNPL) provider, founded in 2019 by Hosam Arab (ex-Namshi) and Daniil Barkalov, originally in Dubai and now headquartered in Riyadh ahead of a planned IPO. Tabby reached a $3.3B valuation in a February 2025 Series E ($160M co-led by Blue Pool Capital and Hassana Investment Company), making it the most valuable fintech in the Middle East, and reports 15M+ users, 40,000+ merchants, and $10B+ in annualized transaction volume across KSA, UAE, and Kuwait. The Tabby API powers split-purchase checkouts (Pay-in-4 interest-free, monthly plans up to 12 months), payment lifecycle management, webhooks, and dispute resolution, complemented by Tabby Card (Visa-enabled), Tabby Shop discovery, Tabby Care purchase protection, and the Tabby Plus loyalty programme. Public developer surface includes a versioned REST API across two regional hosts (api.tabby.ai for UAE/Kuwait, api.tabby.sa for KSA), an OpenAPI 3.1 specification, iOS / Android /
   Flutter / React Native SDKs, and certified Magento 2, Shopify, WooCommerce, Salla, Zid, OpenCart, ExpandCart, Matjrah, Salesforce, and Odoo plugins.
@@ -612,12 +622,12 @@ overview: 'Tabby publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Tabby catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Tabby''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, pricing, API reference, and 78 more developer resources.'
+  Tabby''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, pricing, API reference, and 80 more developer resources.'
 plans:
 - name: Tabby Plans Pricing
   plan_count: 3
   slug: tabby-plans-pricing
-random_paper: 10
+random_paper: 26
 rate_limits:
 - limit_count: 4
   name: Tabby Rate Limits
@@ -648,7 +658,7 @@ rules:
   slug: tabby-rules
 score:
   band: exemplar
-  composite: 71.8
+  composite: 71.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -663,9 +673,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 71.43
+    base: 70.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.82
+    uncapped: 71.38
   coverage:
     artifact_dirs: 41
     catalog_earned: 87.0
@@ -673,12 +683,12 @@ score:
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 68.1
     contract_governance: 45.5
     contract_quality: 75.9
-    developer_ergonomics: 92.9
+    developer_ergonomics: 90.7
     discoverability: 76.7
     operational_transparency: 54.8
   jurisdiction:
@@ -707,8 +717,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 26.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

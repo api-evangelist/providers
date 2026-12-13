@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-28'
+  score: 27.1
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: In-engine C# scripting API for Opsive's State Designer Unity asset. The StateMachine component is the main code entry point for a State Designer graph, used by other scripts to control execution, insp
@@ -56,7 +58,7 @@ apis:
   description: 'Opsive API as documented publicly: 2 operations. Contract generated from the documentation by API Evangelist (2026-10-18); not the provider''s own document.'
   name: Opsive API
   slug: opsive-api
-artifact_total: 8
+artifact_total: 7
 common:
 - group: commercial
   href: https://artifacts.apis.io/opsive/plans/opsive-plans-pricing.yml
@@ -210,7 +212,7 @@ plans:
 - name: Opsive Plans Pricing
   plan_count: 2
   slug: opsive-plans-pricing
-random_paper: 12
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Opsive Rate Limits
@@ -228,25 +230,20 @@ rules:
     info: 1
     warn: 1
   slug: opsive-rules
-scopes:
-- name: Opsive Scopes
-  scope_count: 0
-  slug: opsive-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 33.1
+  composite: 32.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.14
+      contribution: -0.22
       facet: regulatory
       mean: 15.1
-      score: 22.7
+      score: 13.6
       weight: 0.15
-    base: 31.92
+    base: 32.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.06
+    uncapped: 31.95
   coverage:
     artifact_dirs: 31
     catalog_earned: 45.8
@@ -254,12 +251,12 @@ score:
     catalog_gap: 69.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.1
   facets:
     access_clarity: 46.8
     contract_governance: 22.0
     contract_quality: 12.2
-    developer_ergonomics: 42.9
+    developer_ergonomics: 44.2
     discoverability: 64.3
     operational_transparency: 14.3
   needs_work:
@@ -282,9 +279,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 13.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

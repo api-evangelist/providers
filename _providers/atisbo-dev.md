@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-11-28'
+  score: 17.6
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Public, unauthenticated surface of the Atisbo API.
@@ -239,6 +241,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/atisbo-dev-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://atisbo.dev/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://app.atisbo.dev/.well-known/agent-skills/index.json
 created: '2026-10-29'
 description: 'Atisbo turns what a company says — support tickets, sales calls, meetings and its own strategy — into one ordered list of what to do next: evidence is grouped when it describes the same problem, ranked by how much of it there is and how urgent it sounds, and stays attached to the work. The team and its coding agents work from the same list.'
 image: https://www.atisbo.dev/brand/atisbo-logo.svg
@@ -254,19 +264,19 @@ network: true
 overview: 'atisbo-dev is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Product Management, Evidence, Decision Support, and Artificial Intelligence.
 
 
-  atisbo-dev''s developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 33 more developer resources.'
+  atisbo-dev''s developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 35 more developer resources.'
 plans:
 - name: atisbo-dev Plans Pricing
   plan_count: 2
   slug: atisbo-dev-plans-pricing
-random_paper: 18
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: atisbo-dev Rate Limits
   slug: atisbo-dev-rate-limits
 score:
   band: developing
-  composite: 46.3
+  composite: 46.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -275,9 +285,9 @@ score:
       mean: 15.1
       score: 32.7
       weight: 0.15
-    base: 43.71
+    base: 43.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.35
+    uncapped: 46.03
   coverage:
     artifact_dirs: 29
     catalog_earned: 45.0
@@ -285,12 +295,12 @@ score:
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 85.1
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 85.0
     operational_transparency: 21.4
   needs_work:
@@ -310,8 +320,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

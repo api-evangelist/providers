@@ -7,6 +7,7 @@ access_model:
   public: false
   source:
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -14,17 +15,18 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: documented
+    event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
     mcp_server: false
@@ -32,16 +34,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 40.9
-  scored_at: '2026-11-28'
+  score: 46.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 70
   human_in_the_loop: 1
@@ -49,7 +52,7 @@ agentic_access:
   operation_count: 203
   slug: neynar-agentic-access
   summary_line: 203 operations · 70 acting · 1 human-in-the-loop
-api_count: 2
+api_count: 3
 apis:
 - baseURL: https://api.neynar.com
   baseurl_source: declared
@@ -741,7 +744,7 @@ apis:
   phrasing_ops: 19
   slug: neynar-on-chain-api
 - baseURL: https://snapchain-api.neynar.com
-  baseurl_source: contract
+  baseurl_source: declared
   description: Operations related to user data.
   name: Neynar User Data API
   phrasing_intents:
@@ -750,7 +753,11 @@ apis:
     question: How do I fetch a Farcaster user's profile data by FID?
   phrasing_ops: 1
   slug: neynar-user-data-api
-artifact_total: 594
+artifact_total: 698
+asyncapis:
+- description: ''
+  name: Neynar Webhooks
+  slug: neynar-webhooks
 collections:
 - collection_type: open
   name: Neynar Action API
@@ -870,6 +877,121 @@ collections:
   name: Neynar Action Webhook API
   slug: open-neynar-webhook-api
 common:
+- group: other
+  href: https://artifacts.apis.io/neynar/vendors/neynar-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/neynar-vendors.yml
+- group: operate
+  href: https://artifacts.apis.io/neynar/rate-limits/neynar-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/neynar-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/neynar/rules/neynar-oas-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/neynar-oas-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/neynar/rules/neynar-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/neynar-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/neynar/json-ld/neynar-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/neynar-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/neynar/json-ld/hub-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/hub-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/neynar/vocabulary/neynar-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/neynar-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/neynar/asyncapi/neynar-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/neynar-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/neynar/data-model/neynar-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/neynar-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/neynar/conventions/neynar-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/neynar-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/neynar/conventions/neynar-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/neynar-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/neynar/errors/neynar-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/neynar-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/neynar/conformance/neynar-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/neynar-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/neynar/overlays/neynar-action-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/neynar-action-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/neynar/llms/neynar-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/neynar-llms.txt
+- group: other
+  href: https://artifacts.apis.io/neynar/a2a/neynar-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/neynar-a2a.yml
+- group: auth
+  href: https://artifacts.apis.io/neynar/well-known/neynar-dev-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/neynar-dev-security.txt
+- group: agent
+  href: https://artifacts.apis.io/neynar/well-known/neynar-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/neynar-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/neynar/hosts/neynar-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/neynar-hosts.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/neynarxyz
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://neynar.com/developer
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.neynar.com/docs/getting-started-with-neynar
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://dev.neynar.com/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.neynar.com/llms.txt
 - group: commercial
   href: https://artifacts.apis.io/neynar/plans/plans.yml
   title: ''
@@ -921,6 +1043,10 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/neynarxyz/OAS/blob/6c6307dbdbc26ee81647588ea0c385ea7a8efc88/.spectral.yaml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/neynarxyz/neynar-deploy
 created: '2026-06-13'
 description: Neynar is the complete Farcaster developer platform providing infrastructure REST APIs for querying casts, channels, user profiles, feeds, reactions, and building applications on the Farcaster decentralized social protocol. As of January 2026, Neynar acquired Farcaster from Merkle Manufactures, taking operational responsibility for the protocol, client, and related infrastructure.
 examples:
@@ -2080,6 +2206,309 @@ json_schemas:
 - name: NextCursor
   property_count: 1
   slug: nextcursor
+- name: AddVerificationReqBody
+  property_count: 6
+  slug: neynar-add-verification-req-body
+- name: AppHostGetEventResponse
+  property_count: 2
+  slug: neynar-app-host-get-event-response
+- name: AppHostPostEventReqBody
+  property_count: 0
+  slug: neynar-app-host-post-event-req-body
+- name: AppHostPostEventResponse
+  property_count: 2
+  slug: neynar-app-host-post-event-response
+- name: AppHostUserStateResponse
+  property_count: 1
+  slug: neynar-app-host-user-state-response
+- name: AuthorizationUrlResponse
+  property_count: 1
+  slug: neynar-authorization-url-response
+- name: BanListResponse
+  property_count: 2
+  slug: neynar-ban-list-response
+- name: BanReqBody
+  property_count: 1
+  slug: neynar-ban-req-body
+- name: BanResponse
+  property_count: 2
+  slug: neynar-ban-response
+- name: BlockListResponse
+  property_count: 2
+  slug: neynar-block-list-response
+- name: BlockReqBody
+  property_count: 2
+  slug: neynar-block-req-body
+- name: BulkCastsResponse
+  property_count: 1
+  slug: neynar-bulk-casts-response
+- name: BulkRelevantFungibleOwnersResponse
+  property_count: 0
+  slug: neynar-bulk-relevant-fungible-owners-response
+- name: BuyStorageReqBody
+  property_count: 3
+  slug: neynar-buy-storage-req-body
+- name: CastAdd
+  property_count: 6
+  slug: neynar-cast-add
+- name: Cast
+  property_count: 22
+  slug: neynar-cast
+- name: CastsMetricsResponse
+  property_count: 1
+  slug: neynar-casts-metrics-response
+- name: CastsSearchResponse
+  property_count: 1
+  slug: neynar-casts-search-response
+- name: ChannelMemberInviteListResponse
+  property_count: 2
+  slug: neynar-channel-member-invite-list-response
+- name: Conversation
+  property_count: 2
+  slug: neynar-conversation
+- name: ConversationSummary
+  property_count: 1
+  slug: neynar-conversation-summary
+- name: DeleteCastReqBody
+  property_count: 2
+  slug: neynar-delete-cast-req-body
+- name: DeployFungibleReqBody
+  property_count: 12
+  slug: neynar-deploy-fungible-req-body
+- name: DeployFungibleResponse
+  property_count: 1
+  slug: neynar-deploy-fungible-response
+- name: DeveloperManagedSigner
+  property_count: 4
+  slug: neynar-developer-managed-signer
+- name: EthAddress
+  property_count: 0
+  slug: neynar-eth-address
+- name: FarcasterActionReqBody
+  property_count: 3
+  slug: neynar-farcaster-action-req-body
+- name: FarcasterManifest
+  property_count: 3
+  slug: neynar-farcaster-manifest
+- name: FeedResponse
+  property_count: 2
+  slug: neynar-feed-response
+- name: Fid
+  property_count: 0
+  slug: neynar-fid
+- name: FidsResponse
+  property_count: 2
+  slug: neynar-fids-response
+- name: FnameAvailabilityResponse
+  property_count: 1
+  slug: neynar-fname-availability-response
+- name: FollowersResponse
+  property_count: 2
+  slug: neynar-followers-response
+- name: FramePayTransactionReqBody
+  property_count: 3
+  slug: neynar-frame-pay-transaction-req-body
+- name: HtmlMetadata
+  property_count: 50
+  slug: neynar-html-metadata
+- name: HubEvent
+  property_count: 0
+  slug: neynar-hub-event
+- name: Response Types for the Sync RPC Methods
+  property_count: 7
+  slug: neynar-hub-info-response
+- name: InviteChannelMemberReqBody
+  property_count: 4
+  slug: neynar-invite-channel-member-req-body
+- name: LinkAdd
+  property_count: 6
+  slug: neynar-link-add
+- name: MarkNotificationsAsSeenReqBody
+  property_count: 2
+  slug: neynar-mark-notifications-as-seen-req-body
+- name: Message
+  property_count: 6
+  slug: neynar-message
+- name: MuteListResponse
+  property_count: 2
+  slug: neynar-mute-list-response
+- name: MuteReqBody
+  property_count: 2
+  slug: neynar-mute-req-body
+- name: MuteResponse
+  property_count: 2
+  slug: neynar-mute-response
+- name: NextCursor
+  property_count: 1
+  slug: neynar-next-cursor
+- name: NonceResponse
+  property_count: 1
+  slug: neynar-nonce-response
+- name: NotificationCampaign
+  property_count: 8
+  slug: neynar-notification-campaign
+- name: Notification
+  property_count: 8
+  slug: neynar-notification
+- name: NotificationsResponse
+  property_count: 3
+  slug: neynar-notifications-response
+- name: OnChainEventIdRegister
+  property_count: 10
+  slug: neynar-on-chain-event-id-register
+- name: OnChainEvent
+  property_count: 0
+  slug: neynar-on-chain-event
+- name: OnChainEventSigner
+  property_count: 10
+  slug: neynar-on-chain-event-signer
+- name: OperationResponse
+  property_count: 2
+  slug: neynar-operation-response
+- name: PaginationResponse
+  property_count: 1
+  slug: neynar-pagination-response
+- name: PostCastReqBody
+  property_count: 7
+  slug: neynar-post-cast-req-body
+- name: PostCastResponse
+  property_count: 2
+  slug: neynar-post-cast-response
+- name: ReactionReqBody
+  property_count: 5
+  slug: neynar-reaction-req-body
+- name: Reaction
+  property_count: 6
+  slug: neynar-reaction
+- name: ReactionsCastResponse
+  property_count: 2
+  slug: neynar-reactions-cast-response
+- name: ReactionsResponse
+  property_count: 2
+  slug: neynar-reactions-response
+- name: ReciprocalFollower
+  property_count: 3
+  slug: neynar-reciprocal-follower
+- name: RegisterAuthAddressDeveloperManagedSignedKeyReqBody
+  property_count: 6
+  slug: neynar-register-auth-address-developer-managed-signed-key-req-body
+- name: RegisterDeveloperManagedSignedKeyReqBody
+  property_count: 6
+  slug: neynar-register-developer-managed-signed-key-req-body
+- name: RegisterSignerKeyReqBody
+  property_count: 6
+  slug: neynar-register-signer-key-req-body
+- name: RegisterUserOnChainReqBody
+  property_count: 5
+  slug: neynar-register-user-on-chain-req-body
+- name: RegisterUserReqBody
+  property_count: 7
+  slug: neynar-register-user-req-body
+- name: RegisterUserResponse
+  property_count: 5
+  slug: neynar-register-user-response
+- name: RelevantFollowersResponse
+  property_count: 2
+  slug: neynar-relevant-followers-response
+- name: RemoveChannelMemberReqBody
+  property_count: 4
+  slug: neynar-remove-channel-member-req-body
+- name: RemoveVerificationReqBody
+  property_count: 4
+  slug: neynar-remove-verification-req-body
+- name: RespondChannelInviteReqBody
+  property_count: 4
+  slug: neynar-respond-channel-invite-req-body
+- name: SendFrameNotificationsReqBody
+  property_count: 3
+  slug: neynar-send-frame-notifications-req-body
+- name: SendFrameNotificationsResponse
+  property_count: 5
+  slug: neynar-send-frame-notifications-response
+- name: SignerListResponse
+  property_count: 1
+  slug: neynar-signer-list-response
+- name: Signer
+  property_count: 7
+  slug: neynar-signer
+- name: SimulateNftMintResponse
+  property_count: 0
+  slug: neynar-simulate-nft-mint-response
+- name: StorageAllocationsResponse
+  property_count: 2
+  slug: neynar-storage-allocations-response
+- name: StorageLimitsResponse
+  property_count: 4
+  slug: neynar-storage-limits-response
+- name: StorageUsageResponse
+  property_count: 9
+  slug: neynar-storage-usage-response
+- name: SubscribedToResponse
+  property_count: 1
+  slug: neynar-subscribed-to-response
+- name: SubscribersResponse
+  property_count: 1
+  slug: neynar-subscribers-response
+- name: SubscriptionCheckResponse
+  property_count: 0
+  slug: neynar-subscription-check-response
+- name: SubscriptionsResponse
+  property_count: 1
+  slug: neynar-subscriptions-response
+- name: TransactionFrameResponse
+  property_count: 1
+  slug: neynar-transaction-frame-response
+- name: TransactionSendFungiblesReqBody
+  property_count: 3
+  slug: neynar-transaction-send-fungibles-req-body
+- name: TrendingChannelResponse
+  property_count: 2
+  slug: neynar-trending-channel-response
+- name: TrendingTopicsResponse
+  property_count: 2
+  slug: neynar-trending-topics-response
+- name: UpdateUserReqBody
+  property_count: 11
+  slug: neynar-update-user-req-body
+- name: UserDataAdd
+  property_count: 6
+  slug: neynar-user-data-add
+- name: UserNameProof
+  property_count: 6
+  slug: neynar-user-name-proof
+- name: User
+  property_count: 18
+  slug: neynar-user
+- name: UsernameProofsResponse
+  property_count: 1
+  slug: neynar-username-proofs-response
+- name: UsersResponse
+  property_count: 2
+  slug: neynar-users-response
+- name: ValidateMessageResponse
+  property_count: 2
+  slug: neynar-validate-message-response
+- name: Verification
+  property_count: 5
+  slug: neynar-verification
+- name: WebhookDeleteReqBody
+  property_count: 1
+  slug: neynar-webhook-delete-req-body
+- name: WebhookListResponse
+  property_count: 1
+  slug: neynar-webhook-list-response
+- name: WebhookPatchReqBody
+  property_count: 2
+  slug: neynar-webhook-patch-req-body
+- name: WebhookPostReqBody
+  property_count: 3
+  slug: neynar-webhook-post-req-body
+- name: WebhookPutReqBody
+  property_count: 4
+  slug: neynar-webhook-put-req-body
+- name: WebhookResponse
+  property_count: 3
+  slug: neynar-webhook-response
 - name: NonceResponse
   property_count: 1
   slug: nonceresponse
@@ -2452,6 +2881,10 @@ jsonld:
   name: Hub Context
   property_count: 5
   slug: hub-context
+- class_count: 120
+  name: Neynar Context
+  property_count: 266
+  slug: neynar-context
 - class_count: 0
   name: Notification Context
   property_count: 0
@@ -2473,20 +2906,23 @@ modified: '2026-09-16'
 name: Neynar
 nav: Providers
 network: true
-overview: 'Neynar publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 39 APIs, including Action API, Agents API, App Host API, and 36 more. Tagged areas include Farcaster, Social, Decentralized, Web3, and Blockchain.
+overview: 'Neynar publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 39 APIs, including Action API, Agents API, App Host API, and 36 more. Tagged areas include Farcaster, Social, Decentralized, Web3, and Blockchain.
 
 
-  The Neynar catalog on APIs.io includes 9 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Neynar catalog on APIs.io includes 1 event-driven AsyncAPI specification, 10 JSON-LD contexts, and 2 Spectral governance rulesets.
 
 
-  Neynar''s developer surface includes pricing, authentication, engineering blog, and 8 more developer resources.'
+  Neynar''s developer surface includes getting-started guide, documentation, API reference, pricing, authentication, engineering blog, and 30 more developer resources.'
 plans:
 - name: Plans
   plan_count: 0
   slug: plans
-random_paper: 3
+random_paper: 9
 rate_limits:
-- limit_count: 0
+- limit_count: 4
+  name: Neynar Rate Limits
+  slug: neynar-rate-limits
+- limit_count: 19
   name: Rate Limits
   slug: rate-limits
 rules:
@@ -2514,15 +2950,15 @@ rules:
     warn: 1
   slug: neynar-oas-spectral-rules
 score:
-  band: thin
-  composite: 33.2
+  band: developing
+  composite: 51.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: 0.24
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 16.7
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -2530,24 +2966,24 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 32.36
+    base: 49.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.22
+    uncapped: 50.98
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 49.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 65.5
+    artifact_dirs: 34
+    catalog_earned: 77.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 17.8
   facets:
     access_clarity: 8.5
-    contract_governance: 13.6
-    contract_quality: 57.4
-    developer_ergonomics: 35.7
-    discoverability: 66.1
-    operational_transparency: 7.1
+    contract_governance: 22.0
+    contract_quality: 71.9
+    developer_ergonomics: 57.4
+    discoverability: 89.3
+    operational_transparency: 50.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -2557,20 +2993,22 @@ score:
   previous_composite: 33.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 39
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 16.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 22.2

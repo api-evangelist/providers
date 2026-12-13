@@ -16,27 +16,30 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: verified
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: verified
-    idempotency: false
+    idempotency: documented
     markdown_negotiation: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: na
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,19 +48,99 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-28'
+  score: 45.0
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 28
+  human_in_the_loop: 0
+  name: Poptin Agentic Access
+  operation_count: 43
+  slug: poptin-agentic-access
+  summary_line: 43 operations · 28 acting
 api_count: 1
 apis:
+- baseURL: https://api.popt.in/v1
+  baseurl_source: declared
+  description: 'Poptin public REST API (v1) for automating a Poptin account: list and manage poptins (popups and embedded forms), contacts, conversions, email campaigns and background jobs. Authenticated with account'
+  name: Poptin REST API v1
+  slug: poptin-rest-api
+- description: 'Hosted remote MCP server (Streamable HTTP) that lets AI assistants explore and act on a Poptin account after an OAuth sign-in: popups and embedded forms, email campaigns, segments, contact properties '
+  name: Poptin MCP
+  slug: poptin-mcp
 - description: 'Poptin''s developer-facing surface. The hosted embed script renders popups, bars, sidebars, full-screen and mobile surfaces plus embedded forms into a host page, fires documented DOM CustomEvents with '
   name: Poptin Embed & Events
   slug: poptin-embed-events
-artifact_total: 9
+artifact_total: 21
 asyncapis:
 - description: ''
   name: Poptin Webhooks
   slug: poptin-webhooks
 common:
+- group: design
+  href: https://artifacts.apis.io/poptin/conventions/poptin-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/poptin-conventions.yml
+- group: agent
+  href: https://artifacts.apis.io/poptin/agentic-access/poptin-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/poptin-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/poptin/finops/poptin-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/poptin-finops.yml
+- group: design
+  href: https://artifacts.apis.io/poptin/rules/poptin-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/poptin-rules.yml
+- group: design
+  href: https://artifacts.apis.io/poptin/json-ld/poptin-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/poptin-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/poptin/vocabulary/poptin-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/poptin-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/poptin/data-model/poptin-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/poptin-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/poptin/conventions/poptin-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/poptin-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/poptin/errors/poptin-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/poptin-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/poptin/hosts/poptin-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/poptin-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/poptin/integrations/poptin-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/poptin-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/poptin/vendors/poptin-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/poptin-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/poptin/packages/poptin-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/poptin-packages.yml
 - group: company
   title: ''
   type: Website
@@ -179,9 +262,48 @@ common:
   title: ''
   type: DomainSecurity
   url: security/poptin-domain-security.yml
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developers.poptin.com/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.poptin.com/reference
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developers.poptin.com/docs
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.poptin.com/docs/quickstart
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.poptin.com/blog
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/Poptin-LTD
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.poptin.com/pricing
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.poptin.com/privacy-policy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.poptin.com/terms-of-service
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/poptin-ltd/Poptin-MCP
 created: '2026-08-12'
-description: 'Poptin is an Israeli-founded, no-code conversion and lifecycle marketing platform that bundles website popups, bars, embedded forms, coupons, email campaigns, email automation, contact management, audience segmentation and website tracking into a single SaaS product aimed at ecommerce stores, SaaS companies, agencies and small businesses. Delivery is a hosted embed script (cdn.popt.in/pixel.js) installed via first-party plugins for WordPress, Magento 2, Craft CMS, SilverStripe, TYPO3, OctoberCMS, Contao, Shopify, Wix and Google Tag Manager. Its developer surface is client-side and event-shaped rather than REST: documented DOM CustomEvents (poptinView, poptinClose, poptinSubmit, couponCopy) with a published event.detail field set, named global callbacks, and an outbound per-popup Webhooks integration that posts lead data to a subscriber URL. Poptin publishes no public API reference, no OpenAPI, and no developer portal; a Make/Zapier API key is issued from account settings for
-  its two automation connectors.'
+description: Poptin is an Israeli-founded, no-code conversion and lifecycle marketing platform that bundles website popups, bars, embedded forms, coupons, email campaigns, email automation, contact management, audience segmentation and website tracking into a single SaaS product for ecommerce stores, SaaS companies, agencies and small businesses. Delivery is a hosted embed script (cdn.popt.in/pixel.js) installed via first-party plugins for WordPress, Shopify, Wix, Magento 2 and other platforms. Developers get a public REST API v1 at api.popt.in/v1, documented on the developers.poptin.com portal, using account-scoped bearer API keys (pk_live_) to manage poptins, contacts, conversions, email campaigns and async jobs; a hosted remote MCP server at mcp.popt.in/mcp with OAuth sign-in for AI assistants; client-side DOM events and callbacks from the embed; and an outbound per-popup Webhooks integration.
 finops:
 - has_sources: true
   method: derived
@@ -191,18 +313,46 @@ finops:
   slug: poptin-finops
   template: false
 image: https://cdn.popt.in/poptin-website/images/common/header/site-logo-dark.svg
+json_schemas:
+- name: SendCampaignTestEmailRequest
+  property_count: 3
+  slug: poptin-send-campaign-test-email-request
+- name: SendTemplateEmailRequest
+  property_count: 9
+  slug: poptin-send-template-email-request
+- name: StoreFieldRequest
+  property_count: 6
+  slug: poptin-store-field-request
+- name: UpdateContactRequest
+  property_count: 4
+  slug: poptin-update-contact-request
+- name: UpdateFieldRequest
+  property_count: 3
+  slug: poptin-update-field-request
+- name: UpsertContactRequest
+  property_count: 5
+  slug: poptin-upsert-contact-request
+jsonld:
+- class_count: 77
+  name: Poptin Context
+  property_count: 111
+  slug: poptin-context
 layout: provider
-modified: '2026-08-12'
+mcp_servers:
+- description: Poptin's hosted remote MCP server (Streamable HTTP) for AI assistants. Users sign in to Poptin with OAuth and choose an account; the server can explore and act on popups and embedded forms, email camp
+  name: Poptin MCP
+  slug: poptin-mcp
+modified: '2026-12-03'
 name: Poptin
 nav: Providers
 network: true
-overview: 'Poptin is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Marketing, Email Marketing, Marketing Automation, and Lead Generation.
+overview: 'Poptin publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including REST API v1, and 2 more. Tagged areas include Company, Marketing, Email Marketing, Marketing Automation, and Lead Generation.
 
 
-  The Poptin catalog on APIs.io includes 1 event-driven AsyncAPI specification.
+  The Poptin catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Poptin''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, changelog, and 20 more developer resources.'
+  Poptin''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, changelog, and 43 more developer resources.'
 plans:
 - name: Poptin Plans Pricing
   plan_count: 6
@@ -210,14 +360,27 @@ plans:
 - name: Poptin Price Estimates
   plan_count: 0
   slug: poptin-price-estimates
-random_paper: 16
+random_paper: 22
 rate_limits:
-- limit_count: 0
+- limit_count: 2
   name: Poptin Rate Limits
   slug: poptin-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Poptin API Rules
+  rule_count: 59
+  severity_counts:
+    error: 49
+    hint: 0
+    info: 2
+    warn: 8
+  slug: poptin-rules
 score:
-  band: developing
-  composite: 48.2
+  band: exemplar
+  composite: 70.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -226,50 +389,62 @@ score:
       mean: 15.1
       score: 23.5
       weight: 0.15
-    base: 46.94
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 66.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.2
+    uncapped: 70.03
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 52.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 63.0
+    artifact_dirs: 34
+    catalog_earned: 85.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.9
   facets:
     access_clarity: 80.9
-    contract_governance: 18.2
-    contract_quality: 39.0
-    developer_ergonomics: 40.5
-    discoverability: 73.2
-    operational_transparency: 26.2
-  previous_composite: 48.2
+    contract_governance: 35.6
+    contract_quality: 85.2
+    developer_ergonomics: 55.1
+    discoverability: 75.0
+    operational_transparency: 45.2
+  previous_composite: 68.1
   provenance:
+    agentic_access: derived
     conformance: first-party
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 100.0
+      total: 1
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 33.3
 screenshot: https://apis.io/screenshots/poptin/poptin-2026-08-17T081328.png
 security:
 - kind: authentication
   name: Poptin Authentication
   slug: poptin-authentication
-  summary_line: 2 schemes
+  summary_line: 4 schemes
 - kind: domain-security
   name: Poptin Domain Security
   slug: poptin-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: Poptin Trust Center
   slug: poptin-trust-center

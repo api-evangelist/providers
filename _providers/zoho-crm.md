@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.0
-  scored_at: '2026-11-28'
+  score: 40.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 247
   human_in_the_loop: 1
@@ -571,7 +573,7 @@ apis:
   slug: zoho-crm-apis-api
 - baseURL: https://www.zohoapis.com/crm/v8
   baseurl_source: declared
-  description: The Actions API from Zoho CRM — 36 operation(s) for actions.
+  description: The Actions API from Zoho CRM, for actions.
   name: Zoho CRM Actions API
   phrasing_intents:
   - id: associateEmail
@@ -602,7 +604,7 @@ apis:
   slug: zoho-crm-actions-api
 - baseURL: https://www.zohoapis.com/crm/v8
   baseurl_source: declared
-  description: The Contacts API from Zoho CRM — 4 operation(s) for contacts.
+  description: The Contacts API from Zoho CRM, for contacts.
   name: Zoho CRM Contacts API
   phrasing_intents:
   - id: getContactRoles
@@ -633,7 +635,7 @@ apis:
   slug: zoho-crm-contacts-api
 - baseURL: https://www.zohoapis.com/crm/v8
   baseurl_source: declared
-  description: The Deleted API from Zoho CRM — 2 operation(s) for deleted.
+  description: The Deleted API from Zoho CRM, for deleted.
   name: Zoho CRM Deleted API
   phrasing_intents:
   - id: getDeletedRecords
@@ -646,7 +648,7 @@ apis:
   slug: zoho-crm-deleted-api
 - baseURL: https://www.zohoapis.com/crm/v8
   baseurl_source: declared
-  description: The Emails API from Zoho CRM — 2 operation(s) for emails.
+  description: The Emails API from Zoho CRM, for emails.
   name: Zoho CRM Emails API
   phrasing_intents:
   - id: downloadEmailAttachments
@@ -659,7 +661,7 @@ apis:
   slug: zoho-crm-emails-api
 - baseURL: https://www.zohoapis.com/crm/v8
   baseurl_source: declared
-  description: The Leads API from Zoho CRM — 3 operation(s) for leads.
+  description: The Leads API from Zoho CRM, for leads.
   name: Zoho CRM Leads API
   phrasing_intents:
   - id: convertLead
@@ -678,7 +680,7 @@ apis:
   slug: zoho-crm-leads-api
 - baseURL: https://www.zohoapis.com/crm/v8
   baseurl_source: declared
-  description: The Settings API from Zoho CRM — 107 operation(s) for settings.
+  description: The Settings API from Zoho CRM, for settings.
   name: Zoho CRM Settings API
   phrasing_intents:
   - id: getAppointmentPreference
@@ -1533,6 +1535,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/zoho-crm-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zoho/crm-skills
 coverage:
   checked: '2026-11-25'
   detail: The API itself is fully public (105 first-party OpenAPI files), but Zoho's hosted MCP server publishes no endpoint URL; the console at mcp.zoho.com 302s to /mcp-client behind a Zoho account sign-in, where each connector URL is minted per account.
@@ -1720,12 +1726,12 @@ overview: 'Zoho CRM publishes 105 API contracts, indexed on the [APIs.io](https:
   The Zoho CRM catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Zoho CRM''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 161 more developer resources.'
+  Zoho CRM''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 162 more developer resources.'
 plans:
 - name: Zoho CRM Plans Pricing
   plan_count: 5
   slug: zoho-crm-plans-pricing
-random_paper: 9
+random_paper: 3
 rate_limits:
 - limit_count: 12
   name: Zoho CRM Rate Limits
@@ -1762,7 +1768,7 @@ scopes:
   summary_line: 458 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 85.8
+  composite: 85.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1777,9 +1783,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 78.68
+    base: 78.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 85.8
+    uncapped: 85.88
   coverage:
     artifact_dirs: 48
     catalog_earned: 92.8
@@ -1787,12 +1793,12 @@ score:
     catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 97.9
     contract_governance: 35.6
     contract_quality: 75.4
-    developer_ergonomics: 82.7
+    developer_ergonomics: 83.1
     discoverability: 76.7
     operational_transparency: 90.5
   previous_composite: 85.8
@@ -1812,8 +1818,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

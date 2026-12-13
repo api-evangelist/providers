@@ -1,0 +1,164 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    cli: na
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 18.3
+  scored_at: '2026-12-12'
+api_count: 0
+artifact_total: 1
+common:
+- group: agent
+  href: https://artifacts.apis.io/inquisient/well-known/inquisient-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/inquisient-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/inquisient/hosts/inquisient-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/inquisient-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/inquisient/vendors/inquisient-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/inquisient-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://inquisient.com/privacy-policy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://inquisient.com/newsroom/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://inquisient.com/leadership/
+- group: auth
+  href: https://artifacts.apis.io/inquisient/security/inquisient-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/inquisient-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://inquisient.com/
+coverage:
+  checked: '2026-12-04'
+  detail: No OpenAPI, AsyncAPI, GraphQL, or other machine-readable contract was found after probing known hosts.
+  evidence:
+  - status: 0
+    url: https://api.inquisient.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-12-04'
+description: InQuisient provides an enterprise strategic planning and portfolio management platform that integrates data integration, metadata management, enterprise architecture, technology asset management, risk modeling, and process optimization. The platform is used by architects, directors, managers, and executives in federal agencies, transportation and logistics, higher education, and communication service providers. It supports agile business planning and digital transformation initiatives across large organizations.
+image: https://inquisient.com/wp-content/uploads/InQuisient-Featured-Image.jpg
+layout: provider
+modified: '2026-12-04'
+name: InQuisient
+nav: Providers
+network: true
+overview: InQuisient is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Strategic Planning, Portfolio Management, Enterprise Architecture, Data Management, and Risk Modeling.
+random_paper: 5
+score:
+  band: minimal
+  composite: 6.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 13.3
+      score: 9.8
+      weight: 0.15
+    base: 6.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.36
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 6.0
+  facets:
+    access_clarity: 8.5
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 51.8
+    operational_transparency: 0.0
+  previous_composite: 0.4
+  provenance: null
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Government & Public Sector
+    regime_id: government
+    score: 9.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+screenshot: https://apis.io/screenshots/inquisient/inquisient-2026-12-08T220704.png
+security:
+- kind: domain-security
+  name: InQuisient Domain Security
+  slug: inquisient-domain-security
+  summary_line: TLSv1.3
+slug: inquisient
+tags:
+- Strategic Planning
+- Portfolio Management
+- Enterprise Architecture
+- Data Management
+- Risk Modeling
+- Process Optimization
+- Agile Delivery
+- Federal Government
+website: https://inquisient.com/
+---

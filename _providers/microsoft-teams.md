@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Self-serve signup
+  label: Enterprise · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: enterprise
   public: false
   source:
   - plans
@@ -15,15 +15,17 @@ access_model:
   - security
   - sandbox
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.3
-  scored_at: '2026-11-28'
+  score: 41.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 549
   human_in_the_loop: 0
@@ -958,6 +961,46 @@ apis:
     question: How do I disassociate a team from a user?
   phrasing_ops: 23
   slug: microsoft-teams-users-userteamwork-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Operations for managing app installations in teams.
+  name: Microsoft Teams Apps API
+  slug: microsoft-teams-apps-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Operations for initiating and managing calls.
+  name: Microsoft Teams Calls API
+  slug: microsoft-teams-calls-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Operations for managing channels within teams.
+  name: Microsoft Teams Channels API
+  slug: microsoft-teams-channels-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Operations for managing team and channel members.
+  name: Microsoft Teams Members API
+  slug: microsoft-teams-members-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Operations for sending and receiving chat messages.
+  name: Microsoft Teams Messages API
+  slug: microsoft-teams-messages-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Operations for creating and managing online meetings.
+  name: Microsoft Teams Online Meetings API
+  slug: microsoft-teams-online-meetings-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Operations for managing tabs in channels.
+  name: Microsoft Teams Tabs API
+  slug: microsoft-teams-tabs-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Operations for managing teams.
+  name: Microsoft Teams Teams API
+  slug: microsoft-teams-teams-api
 arazzos:
 - description: Add a member to a team and post a welcome message to a chosen channel.
   name: Microsoft Teams Add Member and Welcome
@@ -1001,7 +1044,7 @@ arazzos:
 - description: List a team's channels and read the recent messages in a chosen channel.
   name: Microsoft Teams Review Channel Conversation
   slug: microsoft-teams-review-channel-conversation-workflow
-artifact_total: 200
+artifact_total: 208
 asyncapis:
 - description: 'AsyncAPI 2.6 description of the asynchronous event surface for Microsoft Teams. Two distinct delivery channels are modeled: 1. Microsoft Graph change notifications - HTTPS webhook deliveries that Micr'
   name: Microsoft Teams Event Surface
@@ -1379,6 +1422,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/microsoft-teams-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/teams-sdk
 created: '2024'
 description: Microsoft Teams is a collaboration platform that combines workplace chat, meetings, file storage, and application integration. It provides APIs for building custom integrations, managing teams and channels, sending messages, scheduling meetings, and initiating calls through Microsoft Graph.
 examples:
@@ -1723,18 +1770,18 @@ modified: '2026-09-16'
 name: Microsoft Teams
 nav: Providers
 network: true
-overview: 'Microsoft Teams publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 44 APIs, including Bot Framework API, Admin.teams Admin Root API, App Catalogs.teams App API, and 41 more. Tagged areas include Microsoft Teams, Chat, Collaboration, Communications, and Microsoft 365.
+overview: 'Microsoft Teams publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 52 APIs, including Bot Framework API, Admin.teams Admin Root API, App Catalogs.teams App API, and 49 more. Tagged areas include Microsoft Teams, Chat, Collaboration, Communications, and Microsoft 365.
 
 
   The Microsoft Teams catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Microsoft Teams'' developer surface includes documentation, authentication, changelog, CLI, sandbox, getting-started guide, engineering blog, and 65 more developer resources.'
+  Microsoft Teams'' developer surface includes documentation, authentication, changelog, CLI, sandbox, getting-started guide, engineering blog, and 66 more developer resources.'
 plans:
 - name: Microsoft Teams Plans Pricing
   plan_count: 3
   slug: microsoft-teams-plans-pricing
-random_paper: 5
+random_paper: 25
 rate_limits:
 - limit_count: 2
   name: Microsoft Teams Rate Limits
@@ -1794,7 +1841,7 @@ scopes:
   summary_line: 10 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 68.9
+  composite: 70.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1809,9 +1856,9 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 60.08
+    base: 61.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.88
+    uncapped: 70.22
   coverage:
     artifact_dirs: 50
     catalog_earned: 71.0
@@ -1819,12 +1866,12 @@ score:
     catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 51.1
     contract_governance: 31.8
     contract_quality: 65.1
-    developer_ergonomics: 79.8
+    developer_ergonomics: 86.5
     discoverability: 70.0
     operational_transparency: 52.4
   previous_composite: 68.9
@@ -1833,9 +1880,9 @@ score:
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 18
+      derived: 9
       marker_coverage: 18.4
-      total: 98
+      total: 49
     mcp: first-party
   regulatory:
     applies: true
@@ -1843,8 +1890,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

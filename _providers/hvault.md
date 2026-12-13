@@ -18,16 +18,17 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-28'
+  score: 21.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 74
   human_in_the_loop: 5
@@ -569,7 +571,7 @@ apis:
     question: How do I remove a userpass user?
   phrasing_ops: 4
   slug: hvault-userpass-api
-artifact_total: 74
+artifact_total: 108
 collections:
 - collection_type: open
   name: HashiCorp Vault Vault Auth Methods AppRole API
@@ -668,6 +670,60 @@ collections:
   name: HashiCorp Vault Vault Auth Methods AppRole Userpass API
   slug: open-hvault-userpass-api
 common:
+- group: other
+  href: https://artifacts.apis.io/hvault/vendors/hvault-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/hvault-vendors.yml
+- group: design
+  href: https://artifacts.apis.io/hvault/rules/hvault-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hvault-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hvault/rules/hvault-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hvault-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hvault/vocabulary/hvault-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/hvault-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/hvault/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/hvault/data-model/hvault-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/hvault-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/hvault/errors/hvault-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/hvault-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/hvault/conformance/hvault-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/hvault-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/hvault/overlays/hvault-approle-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/hvault-approle-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/hvault/hosts/hvault-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hvault-hosts.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.hashicorp.com/
 - group: commercial
   href: https://artifacts.apis.io/hvault/plans/hvault-plans-pricing.yml
   title: ''
@@ -709,7 +765,7 @@ common:
   url: https://www.linkedin.com/company/hashicorp
 - group: company
   title: ''
-  type: X-website
+  type: Website
   url: https://www.vaultproject.io/
 - group: docs
   title: ''
@@ -786,6 +842,16 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/hvault-group-schema.json
+coverage:
+  checked: '2026-12-09'
+  detail: Vault API docs are served as HTML pages without a discoverable OpenAPI/GraphQL spec; attempts to fetch common spec URLs returned 404.
+  evidence:
+  - status: 200
+    url: https://developer.hashicorp.com/vault/api-docs
+  - status: 404
+    url: https://developer.hashicorp.com/vault/api-docs/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2024-01-15'
 description: HashiCorp Vault secures, stores, and tightly controls access to tokens, passwords, certificates, API keys, and other secrets in modern computing. Vault handles leasing, key revocation, key rolling, and auditing. Through a unified API, users can access an encrypted Key/Value store and network encryption-as-a-service, or generate AWS IAM/STS credentials, SQL/NoSQL databases, X.509 certificates, SSH credentials, and more.
 finops:
@@ -798,24 +864,111 @@ finops:
   template: false
 image: https://www.vaultproject.io/img/logo-hashicorp.svg
 json_schemas:
+- name: AppRole
+  property_count: 14
+  slug: hvault-app-role
+- name: AuditDevice
+  property_count: 5
+  slug: hvault-audit-device
+- name: AuthMount
+  property_count: 8
+  slug: hvault-auth-mount
+- name: AuthResponse
+  property_count: 5
+  slug: hvault-auth-response
+- name: AwsCredentialsResponse
+  property_count: 4
+  slug: hvault-aws-credentials-response
+- name: AwsRole
+  property_count: 6
+  slug: hvault-aws-role
+- name: CertificateResponse
+  property_count: 1
+  slug: hvault-certificate-response
+- name: CreateTokenRequest
+  property_count: 14
+  slug: hvault-create-token-request
+- name: DatabaseCredentialsResponse
+  property_count: 4
+  slug: hvault-database-credentials-response
+- name: DatabaseRole
+  property_count: 5
+  slug: hvault-database-role
+- name: EntityAliasRequest
+  property_count: 4
+  slug: hvault-entity-alias-request
 - name: Vault Entity Alias
   property_count: 9
   slug: hvault-entity-alias
+- name: EntityRequest
+  property_count: 4
+  slug: hvault-entity-request
 - name: Vault Identity Entity
   property_count: 10
   slug: hvault-entity
+- name: GroupAliasRequest
+  property_count: 3
+  slug: hvault-group-alias-request
+- name: GroupAlias
+  property_count: 8
+  slug: hvault-group-alias
+- name: GroupRequest
+  property_count: 6
+  slug: hvault-group-request
 - name: Vault Identity Group
   property_count: 10
   slug: hvault-group
+- name: HealthResponse
+  property_count: 10
+  slug: hvault-health-response
+- name: InitResponse
+  property_count: 3
+  slug: hvault-init-response
+- name: KubernetesRole
+  property_count: 10
+  slug: hvault-kubernetes-role
+- name: KvV2Config
+  property_count: 3
+  slug: hvault-kv-v2-config
+- name: KvV2MetadataResponse
+  property_count: 1
+  slug: hvault-kv-v2-metadata-response
+- name: KvV2ReadResponse
+  property_count: 1
+  slug: hvault-kv-v2-read-response
+- name: KvV2VersionMetadata
+  property_count: 5
+  slug: hvault-kv-v2-version-metadata
+- name: LeaderResponse
+  property_count: 7
+  slug: hvault-leader-response
+- name: PkiRole
+  property_count: 9
+  slug: hvault-pki-role
 - name: Vault ACL Policy
   property_count: 2
   slug: hvault-policy
+- name: SealStatusResponse
+  property_count: 14
+  slug: hvault-seal-status-response
 - name: Vault Secret
   property_count: 2
   slug: hvault-secret
+- name: SecretsMount
+  property_count: 9
+  slug: hvault-secrets-mount
+- name: TokenLookupResponse
+  property_count: 1
+  slug: hvault-token-lookup-response
+- name: TokenRole
+  property_count: 9
+  slug: hvault-token-role
 - name: Vault Token
   property_count: 17
   slug: hvault-token
+- name: TransitKey
+  property_count: 1
+  slug: hvault-transit-key
 jsonld:
 - class_count: 0
   name: Hvault Context
@@ -829,15 +982,15 @@ network: true
 overview: 'HashiCorp Vault publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including AppRole API, Audit API, Auth API, and 25 more. Tagged areas include Encryption, Identity, Infrastructure, Secrets Management, and Security.
 
 
-  The HashiCorp Vault catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The HashiCorp Vault catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  HashiCorp Vault''s developer surface includes authentication and 25 more developer resources.'
+  HashiCorp Vault''s developer surface includes documentation, authentication, and 35 more developer resources.'
 plans:
 - name: HashiCorp Vault Plans Pricing
   plan_count: 4
   slug: hvault-plans-pricing
-random_paper: 10
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: HashiCorp Vault Rate Limits
@@ -854,9 +1007,21 @@ rules:
     info: 1
     warn: 4
   slug: hvault-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 110
+  extends:
+  - spectral:oas
+  name: HashiCorp Vault API Rules
+  rule_count: 69
+  severity_counts:
+    error: 57
+    hint: 0
+    info: 3
+    warn: 9
+  slug: hvault-rules
 score:
   band: thin
-  composite: 30.7
+  composite: 34.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -871,40 +1036,43 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 29.82
+    base: 33.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.69
+    uncapped: 34.09
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 57.3
+    artifact_dirs: 28
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.8
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.4
   facets:
     access_clarity: 6.4
-    contract_governance: 9.8
-    contract_quality: 60.1
-    developer_ergonomics: 21.4
+    contract_governance: 22.0
+    contract_quality: 66.8
+    developer_ergonomics: 22.7
     discoverability: 71.4
     operational_transparency: 7.1
   previous_composite: 30.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 28
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -919,6 +1087,16 @@ security:
   name: HashiCorp Vault Domain Security
   slug: hvault-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: hvault-create-and-revoke-token
+  slug: hvault-create-and-revoke-token
+- name: hvault-generate-database-credentials
+  slug: hvault-generate-database-credentials
+- name: hvault-read-kv-v2-secret
+  slug: hvault-read-kv-v2-secret
+- name: hvault-transit-encrypt-decrypt
+  slug: hvault-transit-encrypt-decrypt
 slug: hvault
 tags:
 - Encryption
@@ -927,5 +1105,5 @@ tags:
 - Secrets Management
 - Security
 - DevOps
-website: https://www.vaultproject.io/api-docs
+website: https://www.vaultproject.io/
 ---

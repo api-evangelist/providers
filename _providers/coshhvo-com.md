@@ -19,7 +19,7 @@ apis:
 - description: Free worksheets that size and price a firm's risk assessment and COSHH programme from its own activities and substances, plus a paid plan for record keeping.
   name: Coshhvo API
   slug: coshhvo-api
-artifact_total: 8
+artifact_total: 7
 common:
 - group: commercial
   href: https://artifacts.apis.io/coshhvo-com/plans/coshhvo-com-plans-pricing.yml
@@ -159,16 +159,11 @@ plans:
 - name: coshhvo-com Plans Pricing
   plan_count: 2
   slug: coshhvo-com-plans-pricing
-random_paper: 8
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: coshhvo-com Rate Limits
   slug: coshhvo-com-rate-limits
-scopes:
-- name: coshhvo-com Scopes
-  scope_count: 0
-  slug: coshhvo-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 screenshot: https://apis.io/screenshots/coshhvo-com/coshhvo-com-2026-11-03T125411.png
 security:
 - kind: authentication

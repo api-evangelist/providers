@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-28'
+  score: 27.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 130
   human_in_the_loop: 2
@@ -56,331 +58,1093 @@ apis:
   baseurl_source: declared
   description: The Accept Certificate Transfer API from Amazon IoT Device Management — 1 operation(s) for accept certificate transfer.
   name: Amazon IoT Device Management Accept Certificate Transfer API
+  phrasing_intents:
+  - id: AcceptCertificateTransfer
+    intent: Accept a pending certificate transfer
+    question: How do I accept a certificate transfer that's waiting on me?
+  phrasing_ops: 1
   slug: amazon-iot-device-management-accept-certificate-transfer-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Active Violations API from Amazon IoT Device Management — 1 operation(s) for active violations.
   name: Amazon IoT Device Management Active Violations API
+  phrasing_intents:
+  - id: ListActiveViolations
+    intent: List active security profile violations
+    question: Which security profiles are currently violating their rules?
+  phrasing_ops: 1
   slug: amazon-iot-device-management-active-violations-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Attached Policies API from Amazon IoT Device Management — 1 operation(s) for attached policies.
   name: Amazon IoT Device Management Attached Policies API
+  phrasing_intents:
+  - id: ListAttachedPolicies
+    intent: List policies attached to a thing group
+    question: Which IAM policies are attached to a thing group?
+  phrasing_ops: 1
   slug: amazon-iot-device-management-attached-policies-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Audit API from Amazon IoT Device Management — 19 operation(s) for audit.
   name: Amazon IoT Device Management Audit API
+  phrasing_intents:
+  - id: CancelAuditMitigationActionsTask
+    intent: Cancel an in-progress audit mitigation task
+    question: How do I stop a mitigation task that is already applying actions to findings?
+  - id: CancelAuditTask
+    intent: Cancel an in-progress audit
+    question: How do I stop an audit that is currently running?
+  - id: CreateAuditSuppression
+    intent: Suppress an audit finding
+    question: How do I tell IoT Device Defender to ignore a finding for a while?
+  - id: CreateScheduledAudit
+    intent: Create a scheduled audit
+    question: How do I schedule an audit to run automatically on a recurring basis?
+  - id: DeleteScheduledAudit
+    intent: Delete a scheduled audit
+    question: How do I stop a scheduled audit from running again?
+  - id: DescribeScheduledAudit
+    intent: Get a scheduled audit
+    question: When does a particular scheduled audit run and which checks does it cover?
+  - id: UpdateScheduledAudit
+    intent: Update a scheduled audit
+    question: How do I change the frequency or checks of an existing scheduled audit?
+  - id: DeleteAccountAuditConfiguration
+    intent: Reset account audit settings to defaults
+    question: How do I restore the default audit settings for my account?
+  phrasing_ops: 25
   slug: amazon-iot-device-management-audit-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Authorizer API from Amazon IoT Device Management — 2 operation(s) for authorizer.
   name: Amazon IoT Device Management Authorizer API
+  phrasing_intents:
+  - id: CreateAuthorizer
+    intent: Create an authorizer
+    question: How do I create a custom authorizer that validates device tokens?
+  - id: DeleteAuthorizer
+    intent: Delete an authorizer
+    question: How do I remove a custom authorizer?
+  - id: DescribeAuthorizer
+    intent: Describe an authorizer
+    question: What Lambda function and signing keys does an authorizer use?
+  - id: UpdateAuthorizer
+    intent: Update an authorizer
+    question: How do I change the Lambda function an authorizer calls?
+  - id: TestInvokeAuthorizer
+    intent: Test a custom authorizer
+    question: Can I test my custom authorizer's behavior before devices connect?
+  phrasing_ops: 5
   slug: amazon-iot-device-management-authorizer-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Authorizers API from Amazon IoT Device Management — 1 operation(s) for authorizers.
   name: Amazon IoT Device Management Authorizers API
+  phrasing_intents:
+  - id: ListAuthorizers
+    intent: List custom authorizers
+    question: Which custom authorizers are registered in my account?
+  phrasing_ops: 1
   slug: amazon-iot-device-management-authorizers-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Behavior Model Training API from Amazon IoT Device Management — 1 operation(s) for behavior model training.
   name: Amazon IoT Device Management Behavior Model Training API
+  phrasing_intents:
+  - id: GetBehaviorModelTrainingSummaries
+    intent: Get ML Detect training status for a security profile
+    question: Has the ML Detect model finished training for my security profile?
+  phrasing_ops: 1
   slug: amazon-iot-device-management-behavior-model-training-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Billing Groups API from Amazon IoT Device Management — 5 operation(s) for billing groups.
   name: Amazon IoT Device Management Billing Groups API
+  phrasing_intents:
+  - id: AddThingToBillingGroup
+    intent: Add a thing to a billing group
+    question: How do I put a device into a billing group?
+  - id: CreateBillingGroup
+    intent: Create a billing group
+    question: How do I create a billing group for grouping devices?
+  - id: DeleteBillingGroup
+    intent: Delete a billing group
+    question: How do I delete a billing group?
+  - id: DescribeBillingGroup
+    intent: Describe a billing group
+    question: What properties does a billing group have?
+  - id: UpdateBillingGroup
+    intent: Update a billing group
+    question: How do I change the description or tags of a billing group?
+  - id: ListBillingGroups
+    intent: List billing groups
+    question: Which billing groups have I created?
+  - id: ListThingsInBillingGroup
+    intent: List the things in a billing group
+    question: Which devices are in a particular billing group?
+  - id: RemoveThingFromBillingGroup
+    intent: Remove a thing from a billing group
+    question: How do I take a device out of a billing group?
+  phrasing_ops: 8
   slug: amazon-iot-device-management-billing-groups-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Cacertificate API from Amazon IoT Device Management — 2 operation(s) for cacertificate.
   name: Amazon IoT Device Management Cacertificate API
+  phrasing_intents:
+  - id: DeleteCACertificate
+    intent: Delete a registered CA certificate
+    question: How do I remove a CA certificate I no longer use?
+  - id: DescribeCACertificate
+    intent: Get a registered CA certificate
+    question: What status and expiry does a registered CA certificate have?
+  - id: UpdateCACertificate
+    intent: Update a registered CA certificate
+    question: How do I activate a CA certificate that is inactive?
+  - id: RegisterCACertificate
+    intent: Register a CA certificate
+    question: How do I register a certificate authority certificate with IoT Core?
+  phrasing_ops: 4
   slug: amazon-iot-device-management-cacertificate-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Cacertificates API from Amazon IoT Device Management — 1 operation(s) for cacertificates.
   name: Amazon IoT Device Management Cacertificates API
+  phrasing_intents:
+  - id: ListCACertificates
+    intent: List CA certificates
+    question: Which certificate authorities are registered for my account?
+  phrasing_ops: 1
   slug: amazon-iot-device-management-cacertificates-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Cancel Certificate Transfer API from Amazon IoT Device Management — 1 operation(s) for cancel certificate transfer.
   name: Amazon IoT Device Management Cancel Certificate Transfer API
+  phrasing_intents:
+  - id: CancelCertificateTransfer
+    intent: Cancel a pending certificate transfer
+    question: Can I stop a certificate transfer that hasn't finished yet?
+  phrasing_ops: 1
   slug: amazon-iot-device-management-cancel-certificate-transfer-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Certificate API from Amazon IoT Device Management — 2 operation(s) for certificate.
   name: Amazon IoT Device Management Certificate API
+  phrasing_intents:
+  - id: RegisterCertificate
+    intent: Register a certificate signed by a CA
+    question: How do I register a device certificate that was signed by a certificate authority?
+  - id: RegisterCertificateWithoutCA
+    intent: Register a certificate without a CA
+    question: Can I register a certificate that wasn't signed by a certificate authority?
+  phrasing_ops: 2
   slug: amazon-iot-device-management-certificate-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Certificates API from Amazon IoT Device Management — 3 operation(s) for certificates.
   name: Amazon IoT Device Management Certificates API
+  phrasing_intents:
+  - id: CreateCertificateFromCsr
+    intent: Create a certificate from a CSR
+    question: How do I register a new device certificate from a certificate signing request?
+  - id: ListCertificates
+    intent: List X.509 certificates
+    question: Which X.509 certificates are registered in my account?
+  - id: DeleteCertificate
+    intent: Delete a certificate
+    question: How do I remove a certificate I no longer use?
+  - id: DescribeCertificate
+    intent: Get a certificate's details
+    question: What status and expiry does a specific certificate have?
+  - id: UpdateCertificate
+    intent: Activate or deactivate a certificate
+    question: How do I deactivate a certificate so devices stop connecting?
+  phrasing_ops: 5
   slug: amazon-iot-device-management-certificates-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Certificates By Ca API from Amazon IoT Device Management — 1 operation(s) for certificates by ca.
   name: Amazon IoT Device Management Certificates By Ca API
+  phrasing_intents:
+  - id: ListCertificatesByCA
+    intent: List device certificates signed by a CA
+    question: Which IoT device certificates were issued by a particular CA certificate?
+  phrasing_ops: 1
   slug: amazon-iot-device-management-certificates-by-ca-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Certificates Out Going API from Amazon IoT Device Management — 1 operation(s) for certificates out going.
   name: Amazon IoT Device Management Certificates Out Going API
+  phrasing_intents:
+  - id: ListOutgoingCertificates
+    intent: List certificates awaiting transfer acceptance
+    question: Which certificates are being transferred but not yet accepted?
+  phrasing_ops: 1
   slug: amazon-iot-device-management-certificates-out-going-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Confirmdestination API from Amazon IoT Device Management — 1 operation(s) for confirmdestination.
   name: Amazon IoT Device Management Confirmdestination API
+  phrasing_intents:
+  - id: ConfirmTopicRuleDestination
+    intent: Confirm a topic rule destination
+    question: How do I confirm that I own the endpoint a topic rule destination points to?
+  phrasing_ops: 1
   slug: amazon-iot-device-management-confirmdestination-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Custom Metric API from Amazon IoT Device Management — 1 operation(s) for custom metric.
   name: Amazon IoT Device Management Custom Metric API
+  phrasing_intents:
+  - id: CreateCustomMetric
+    intent: Create a Device Defender custom metric
+    question: How do I define a custom metric my devices can report to Device Defender?
+  - id: DeleteCustomMetric
+    intent: Delete a Device Defender custom metric
+    question: How do I remove a custom metric from Device Defender?
+  - id: DescribeCustomMetric
+    intent: Get a Device Defender custom metric
+    question: What type is a custom metric I defined for Device Defender?
+  - id: UpdateCustomMetric
+    intent: Rename a Device Defender custom metric
+    question: Can I change the display name of a custom metric?
+  phrasing_ops: 4
   slug: amazon-iot-device-management-custom-metric-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Custom Metrics API from Amazon IoT Device Management — 1 operation(s) for custom metrics.
   name: Amazon IoT Device Management Custom Metrics API
+  phrasing_intents:
+  - id: ListCustomMetrics
+    intent: List custom metrics
+    question: Which custom metrics have I defined for Device Defender detect?
+  phrasing_ops: 1
   slug: amazon-iot-device-management-custom-metrics-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Default Authorizer API from Amazon IoT Device Management — 1 operation(s) for default authorizer.
   name: Amazon IoT Device Management Default Authorizer API
+  phrasing_intents:
+  - id: ClearDefaultAuthorizer
+    intent: Clear the default authorizer
+    question: How do I remove the default authorizer so every connection must name one?
+  - id: DescribeDefaultAuthorizer
+    intent: Get the current default authorizer
+    question: Which authorizer is used for MQTT connections that don't name one?
+  - id: SetDefaultAuthorizer
+    intent: Set the default authorizer
+    question: How do I make a particular authorizer the default for all connections?
+  phrasing_ops: 3
   slug: amazon-iot-device-management-default-authorizer-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Destinations API from Amazon IoT Device Management — 2 operation(s) for destinations.
   name: Amazon IoT Device Management Destinations API
+  phrasing_intents:
+  - id: CreateTopicRuleDestination
+    intent: Create a topic rule destination
+    question: How do I create a destination for IoT topic rules, like an HTTP endpoint?
+  - id: ListTopicRuleDestinations
+    intent: List topic rule destinations
+    question: Which topic rule destinations have I configured for IoT rules?
+  - id: UpdateTopicRuleDestination
+    intent: Update a topic rule destination
+    question: How do I confirm a topic rule destination so it can be used?
+  - id: DeleteTopicRuleDestination
+    intent: Delete a topic rule destination
+    question: How do I remove a topic rule destination I no longer use?
+  - id: GetTopicRuleDestination
+    intent: Get a topic rule destination
+    question: What endpoint and status does a particular topic rule destination have?
+  phrasing_ops: 5
   slug: amazon-iot-device-management-destinations-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Detect API from Amazon IoT Device Management — 4 operation(s) for detect.
   name: Amazon IoT Device Management Detect API
+  phrasing_intents:
+  - id: CancelDetectMitigationActionsTask
+    intent: Cancel a Device Defender ML Detect task
+    question: How do I stop a Device Defender ML Detect mitigation task I started?
+  - id: DescribeDetectMitigationActionsTask
+    intent: Get a Detect mitigation actions task
+    question: What is the status of a Device Defender ML Detect mitigation task?
+  - id: StartDetectMitigationActionsTask
+    intent: Start a Detect mitigation actions task
+    question: How do I have Device Defender ML Detect take actions on devices with unexpected behavior?
+  - id: ListDetectMitigationActionsExecutions
+    intent: List Detect mitigation actions executions
+    question: Which devices had Detect mitigation actions executed?
+  - id: ListDetectMitigationActionsTasks
+    intent: List Detect mitigation actions tasks
+    question: Which Device Defender ML Detect tasks ran in a time range?
+  phrasing_ops: 5
   slug: amazon-iot-device-management-detect-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Dimensions API from Amazon IoT Device Management — 2 operation(s) for dimensions.
   name: Amazon IoT Device Management Dimensions API
+  phrasing_intents:
+  - id: CreateDimension
+    intent: Create a dimension for security profiles
+    question: How do I create a dimension so I can limit a security profile metric to certain MQTT topics?
+  - id: DeleteDimension
+    intent: Delete a dimension
+    question: How do I remove a dimension I no longer use?
+  - id: DescribeDimension
+    intent: Get a dimension definition
+    question: What type and values does a given dimension have?
+  - id: UpdateDimension
+    intent: Update a dimension's values
+    question: How do I change the values of an existing dimension?
+  - id: ListDimensions
+    intent: List all dimensions
+    question: Which dimensions are defined in my account?
+  phrasing_ops: 5
   slug: amazon-iot-device-management-dimensions-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Dynamic Thing Groups API from Amazon IoT Device Management — 1 operation(s) for dynamic thing groups.
   name: Amazon IoT Device Management Dynamic Thing Groups API
+  phrasing_intents:
+  - id: CreateDynamicThingGroup
+    intent: Create a dynamic thing group
+    question: How do I group devices together with a query so they are added automatically?
+  - id: DeleteDynamicThingGroup
+    intent: Delete a dynamic thing group
+    question: How do I remove a dynamic thing group I no longer use?
+  - id: UpdateDynamicThingGroup
+    intent: Update a dynamic thing group
+    question: How do I change the query of a dynamic thing group?
+  phrasing_ops: 3
   slug: amazon-iot-device-management-dynamic-thing-groups-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Effective Policies API from Amazon IoT Device Management — 1 operation(s) for effective policies.
   name: Amazon IoT Device Management Effective Policies API
+  phrasing_intents:
+  - id: GetEffectivePolicies
+    intent: See which policies apply to a device
+    question: Which IoT policies actually apply to a device when it connects?
+  phrasing_ops: 1
   slug: amazon-iot-device-management-effective-policies-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Endpoint API from Amazon IoT Device Management — 1 operation(s) for endpoint.
   name: Amazon IoT Device Management Endpoint API
+  phrasing_intents:
+  - id: DescribeEndpoint
+    intent: Get the IoT data endpoint
+    question: What IoT data endpoint should my devices connect to?
+  phrasing_ops: 1
   slug: amazon-iot-device-management-endpoint-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Event Configurations API from Amazon IoT Device Management — 1 operation(s) for event configurations.
   name: Amazon IoT Device Management Event Configurations API
+  phrasing_intents:
+  - id: DescribeEventConfigurations
+    intent: Describe IoT event configurations
+    question: What event configurations are currently set up for my IoT devices?
+  - id: UpdateEventConfigurations
+    intent: Update IoT event configurations
+    question: How do I change the event configurations for my IoT devices?
+  phrasing_ops: 2
   slug: amazon-iot-device-management-event-configurations-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Fleet Metric API from Amazon IoT Device Management — 1 operation(s) for fleet metric.
   name: Amazon IoT Device Management Fleet Metric API
+  phrasing_intents:
+  - id: CreateFleetMetric
+    intent: Create a fleet metric
+    question: How do I create a fleet metric that runs every hour?
+  - id: DeleteFleetMetric
+    intent: Delete a fleet metric
+    question: How do I delete a fleet metric I no longer need?
+  - id: DescribeFleetMetric
+    intent: Get a fleet metric definition
+    question: What aggregation type and period does a given fleet metric use?
+  - id: UpdateFleetMetric
+    intent: Update a fleet metric
+    question: Can I change the aggregation field of an existing fleet metric?
+  phrasing_ops: 4
   slug: amazon-iot-device-management-fleet-metric-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Fleet Metrics API from Amazon IoT Device Management — 1 operation(s) for fleet metrics.
   name: Amazon IoT Device Management Fleet Metrics API
+  phrasing_intents:
+  - id: ListFleetMetrics
+    intent: List fleet metrics
+    question: What fleet metrics are available for my IoT devices?
+  phrasing_ops: 1
   slug: amazon-iot-device-management-fleet-metrics-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Indexing API from Amazon IoT Device Management — 1 operation(s) for indexing.
   name: Amazon IoT Device Management Indexing API
+  phrasing_intents:
+  - id: GetIndexingConfiguration
+    intent: Get the thing indexing configuration
+    question: Which thing attributes are currently being indexed?
+  - id: UpdateIndexingConfiguration
+    intent: Update thing indexing configuration
+    question: How do I start indexing thing attributes?
+  phrasing_ops: 2
   slug: amazon-iot-device-management-indexing-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Indices API from Amazon IoT Device Management — 7 operation(s) for indices.
   name: Amazon IoT Device Management Indices API
+  phrasing_intents:
+  - id: DescribeIndex
+    intent: Describe an IoT search index
+    question: What fields does a particular IoT search index contain?
+  - id: GetBucketsAggregation
+    intent: Bucket IoT index values into ranges
+    question: How do I group IoT device data into value ranges for a field?
+  - id: GetCardinality
+    intent: Count unique values in an IoT index
+    question: How many distinct values match a given IoT query?
+  - id: GetPercentiles
+    intent: Get percentile values for IoT index data
+    question: What value is at the 95th percentile of my IoT device data?
+  - id: GetStatistics
+    intent: Get statistics for IoT index data
+    question: What is the average, sum and standard deviation of an IoT field?
+  - id: ListIndices
+    intent: List IoT search indices
+    question: Which search indices exist in my IoT account?
+  - id: SearchIndex
+    intent: Search IoT device data in a search index
+    question: How do I find devices in a search index that match a query?
+  phrasing_ops: 7
   slug: amazon-iot-device-management-indices-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Job Templates API from Amazon IoT Device Management — 2 operation(s) for job templates.
   name: Amazon IoT Device Management Job Templates API
+  phrasing_intents:
+  - id: CreateJobTemplate
+    intent: Create a job template
+    question: How do I create a template for over-the-air firmware updates?
+  - id: DeleteJobTemplate
+    intent: Delete a job template
+    question: Can I delete a job template I no longer use?
+  - id: DescribeJobTemplate
+    intent: Get a job template
+    question: What does a particular job template contain?
+  - id: ListJobTemplates
+    intent: List job templates
+    question: Which job templates exist in my account?
+  phrasing_ops: 4
   slug: amazon-iot-device-management-job-templates-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Jobs API from Amazon IoT Device Management — 6 operation(s) for jobs.
   name: Amazon IoT Device Management Jobs API
+  phrasing_intents:
+  - id: AssociateTargetsWithJob
+    intent: Add thing groups to a continuous job
+    question: How do I add a thing group to a continuous job?
+  - id: CancelJob
+    intent: Cancel a job
+    question: How do I cancel a job that is still in progress?
+  - id: CreateJob
+    intent: Create a job for devices
+    question: How do I send a job document to a group of devices?
+  - id: DeleteJob
+    intent: Delete a job and its executions
+    question: How do I delete a job that is still in progress?
+  - id: DescribeJob
+    intent: Get a job's details
+    question: What is the status and description of a job?
+  - id: UpdateJob
+    intent: Update a job's settings
+    question: Can I change the rollout or timeout settings of an existing job?
+  - id: GetJobDocument
+    intent: Get a job's document
+    question: Where is the document a job is sending to devices?
+  - id: ListJobExecutionsForJob
+    intent: List executions of a job
+    question: Which devices have finished a job, and which are still running it?
+  phrasing_ops: 9
   slug: amazon-iot-device-management-jobs-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Keys And Certificate API from Amazon IoT Device Management — 1 operation(s) for keys and certificate.
   name: Amazon IoT Device Management Keys And Certificate API
+  phrasing_intents:
+  - id: CreateKeysAndCertificate
+    intent: Create a certificate and private key
+    question: How do I get a private key and certificate for a device to connect to IoT Core?
+  phrasing_ops: 1
   slug: amazon-iot-device-management-keys-and-certificate-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Managed Job Templates API from Amazon IoT Device Management — 2 operation(s) for managed job templates.
   name: Amazon IoT Device Management Managed Job Templates API
+  phrasing_intents:
+  - id: DescribeManagedJobTemplate
+    intent: Get a managed job template
+    question: What does a managed job template contain?
+  - id: ListManagedJobTemplates
+    intent: List managed job templates
+    question: Which managed job templates are available?
+  phrasing_ops: 2
   slug: amazon-iot-device-management-managed-job-templates-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Mitigationactions API from Amazon IoT Device Management — 2 operation(s) for mitigationactions.
   name: Amazon IoT Device Management Mitigationactions API
+  phrasing_intents:
+  - id: CreateMitigationAction
+    intent: Define a mitigation action
+    question: How do I define a mitigation action that IoT Core can apply to audit findings?
+  - id: DeleteMitigationAction
+    intent: Delete a mitigation action
+    question: How do I remove a mitigation action I no longer use?
+  - id: DescribeMitigationAction
+    intent: Get a defined mitigation action
+    question: What role and parameters does a particular mitigation action use?
+  - id: UpdateMitigationAction
+    intent: Update a mitigation action's definition
+    question: Can I change the role or parameters of an existing mitigation action?
+  - id: ListMitigationActions
+    intent: List mitigation actions
+    question: Which mitigation actions are defined in my account?
+  phrasing_ops: 5
   slug: amazon-iot-device-management-mitigationactions-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Policies API from Amazon IoT Device Management — 4 operation(s) for policies.
   name: Amazon IoT Device Management Policies API
+  phrasing_intents:
+  - id: CreatePolicy
+    intent: Create an IoT policy with a policy document
+    question: How do I create a new IoT policy that devices can be attached to?
+  - id: DeletePolicy
+    intent: Delete an IoT policy
+    question: Can I delete an IoT policy that is still attached to certificates?
+  - id: GetPolicy
+    intent: Get an IoT policy and its default version
+    question: What does a given IoT policy allow, and which version is its default?
+  - id: CreatePolicyVersion
+    intent: Create a new version of an IoT policy
+    question: How do I add a new version to an existing IoT policy?
+  - id: ListPolicyVersions
+    intent: List the versions of an IoT policy
+    question: Which versions exist for a given IoT policy?
+  - id: DeletePolicyVersion
+    intent: Delete a non-default IoT policy version
+    question: Can I delete the default version of a policy with this call?
+  - id: GetPolicyVersion
+    intent: Get one version of an IoT policy
+    question: What does a specific version of an IoT policy look like?
+  - id: SetDefaultPolicyVersion
+    intent: Make a policy version the default
+    question: How do I change which version of a policy is in effect?
+  phrasing_ops: 9
   slug: amazon-iot-device-management-policies-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Policy Targets API from Amazon IoT Device Management — 1 operation(s) for policy targets.
   name: Amazon IoT Device Management Policy Targets API
+  phrasing_intents:
+  - id: ListTargetsForPolicy
+    intent: List the targets of an IoT policy
+    question: Which things, like devices or jobs, are attached to a given IoT policy?
+  phrasing_ops: 1
   slug: amazon-iot-device-management-policy-targets-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Principal Policies API from Amazon IoT Device Management — 1 operation(s) for principal policies.
   name: Amazon IoT Device Management Principal Policies API
+  phrasing_intents:
+  - id: AttachPrincipalPolicy
+    intent: Attach a policy to a principal
+    question: How do I attach an IoT policy to a certificate or Cognito identity?
+  - id: DetachPrincipalPolicy
+    intent: Detach a policy from a principal
+    question: How do I detach an IoT policy from a certificate?
+  - id: ListPrincipalPolicies
+    intent: List policies attached to a principal
+    question: Which IoT policies are attached to a given certificate?
+  phrasing_ops: 3
   slug: amazon-iot-device-management-principal-policies-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Principals API from Amazon IoT Device Management — 1 operation(s) for principals.
   name: Amazon IoT Device Management Principals API
+  phrasing_intents:
+  - id: ListPrincipalThings
+    intent: List things associated with a principal
+    question: Which IoT devices are registered to a given X.509 certificate or IAM principal?
+  phrasing_ops: 1
   slug: amazon-iot-device-management-principals-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Provisioning Templates API from Amazon IoT Device Management — 5 operation(s) for provisioning templates.
   name: Amazon IoT Device Management Provisioning Templates API
+  phrasing_intents:
+  - id: CreateProvisioningClaim
+    intent: Create a claim for a device provisioning template
+    question: How do I get a temporary claim to provision a device using a provisioning template?
+  - id: CreateProvisioningTemplate
+    intent: Create a provisioning template
+    question: How do I create a template that provisions devices with a role and body?
+  - id: ListProvisioningTemplates
+    intent: List provisioning templates
+    question: Which provisioning templates exist in my account?
+  - id: CreateProvisioningTemplateVersion
+    intent: Create a version of a provisioning template
+    question: How do I add a new version to an existing provisioning template?
+  - id: ListProvisioningTemplateVersions
+    intent: List versions of a provisioning template
+    question: What versions exist for a provisioning template?
+  - id: DeleteProvisioningTemplate
+    intent: Delete a provisioning template
+    question: How do I delete a provisioning template I no longer need?
+  - id: DescribeProvisioningTemplate
+    intent: Get a provisioning template
+    question: What role and body does a provisioning template use?
+  - id: UpdateProvisioningTemplate
+    intent: Update a provisioning template
+    question: How do I change the role a provisioning template uses?
+  phrasing_ops: 10
   slug: amazon-iot-device-management-provisioning-templates-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Registrationcode API from Amazon IoT Device Management — 1 operation(s) for registrationcode.
   name: Amazon IoT Device Management Registrationcode API
+  phrasing_intents:
+  - id: DeleteRegistrationCode
+    intent: Delete a CA certificate registration code
+    question: Can I delete a CA certificate registration code I no longer need?
+  - id: GetRegistrationCode
+    intent: Get a CA certificate registration code
+    question: How do I get a registration code to register a CA certificate with IoT Core?
+  phrasing_ops: 2
   slug: amazon-iot-device-management-registrationcode-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Reject Certificate Transfer API from Amazon IoT Device Management — 1 operation(s) for reject certificate transfer.
   name: Amazon IoT Device Management Reject Certificate Transfer API
+  phrasing_intents:
+  - id: RejectCertificateTransfer
+    intent: Reject a pending certificate transfer
+    question: How do I reject a certificate transfer that was sent to me?
+  phrasing_ops: 1
   slug: amazon-iot-device-management-reject-certificate-transfer-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Role Aliases API from Amazon IoT Device Management — 2 operation(s) for role aliases.
   name: Amazon IoT Device Management Role Aliases API
+  phrasing_intents:
+  - id: CreateRoleAlias
+    intent: Create an IoT role alias
+    question: How do I create a role alias so my devices can assume a role without hardcoding the ARN?
+  - id: DeleteRoleAlias
+    intent: Delete an IoT role alias
+    question: How do I remove a role alias I no longer use?
+  - id: DescribeRoleAlias
+    intent: Describe an IoT role alias
+    question: Which IAM role does a given IoT role alias point to?
+  - id: UpdateRoleAlias
+    intent: Update an IoT role alias
+    question: How do I point an existing role alias at a different IAM role?
+  - id: ListRoleAliases
+    intent: List IoT role aliases
+    question: What role aliases exist in my account?
+  phrasing_ops: 5
   slug: amazon-iot-device-management-role-aliases-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Rules API from Amazon IoT Device Management — 4 operation(s) for rules.
   name: Amazon IoT Device Management Rules API
+  phrasing_intents:
+  - id: CreateTopicRule
+    intent: Create an IoT topic rule
+    question: How do I route incoming device messages to another service?
+  - id: DeleteTopicRule
+    intent: Delete an IoT topic rule
+    question: How do I remove a topic rule I no longer need?
+  - id: GetTopicRule
+    intent: Get an IoT topic rule
+    question: What does a particular IoT topic rule do and where is it routed?
+  - id: ReplaceTopicRule
+    intent: Replace an IoT topic rule
+    question: How do I change the actions of an existing topic rule?
+  - id: DisableTopicRule
+    intent: Disable an IoT topic rule
+    question: How do I stop a topic rule from running without deleting it?
+  - id: EnableTopicRule
+    intent: Enable an IoT topic rule
+    question: How do I turn an IoT rule back on after disabling it?
+  - id: ListTopicRules
+    intent: List IoT topic rules
+    question: Which topic rules are configured in my IoT account?
+  phrasing_ops: 7
   slug: amazon-iot-device-management-rules-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Security Profile Behaviors API from Amazon IoT Device Management — 1 operation(s) for security profile behaviors.
   name: Amazon IoT Device Management Security Profile Behaviors API
+  phrasing_intents:
+  - id: ValidateSecurityProfileBehaviors
+    intent: Validate a security profile's behaviors
+    question: Can I check a Device Defender security profile's behaviors before saving it?
+  phrasing_ops: 1
   slug: amazon-iot-device-management-security-profile-behaviors-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Security Profiles API from Amazon IoT Device Management — 4 operation(s) for security profiles.
   name: Amazon IoT Device Management Security Profiles API
+  phrasing_intents:
+  - id: AttachSecurityProfile
+    intent: Attach a security profile to a thing group
+    question: How do I attach a Device Defender security profile to a thing group?
+  - id: DetachSecurityProfile
+    intent: Detach a security profile from a thing group
+    question: How do I detach a security profile from a thing group?
+  - id: CreateSecurityProfile
+    intent: Create a Device Defender security profile
+    question: How do I create a security profile that alerts when a device violates a behavior?
+  - id: DeleteSecurityProfile
+    intent: Delete a security profile
+    question: How do I delete a Device Defender security profile?
+  - id: DescribeSecurityProfile
+    intent: Get a security profile's details
+    question: What behaviors and alert targets does a security profile have?
+  - id: UpdateSecurityProfile
+    intent: Update a security profile's behaviors or alert targets
+    question: How do I change the alert targets on an existing security profile?
+  - id: ListSecurityProfiles
+    intent: List security profiles
+    question: Which Device Defender security profiles have I created?
+  - id: ListTargetsForSecurityProfile
+    intent: List thing groups a security profile is attached to
+    question: Which thing groups carry a given security profile?
+  phrasing_ops: 8
   slug: amazon-iot-device-management-security-profiles-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Streams API from Amazon IoT Device Management — 2 operation(s) for streams.
   name: Amazon IoT Device Management Streams API
+  phrasing_intents:
+  - id: CreateStream
+    intent: Create a stream to deliver large files over MQTT
+    question: How do I stream large files from S3 to devices over MQTT?
+  - id: DeleteStream
+    intent: Delete a file stream
+    question: Can I delete a stream I no longer need?
+  - id: DescribeStream
+    intent: Get information about a file stream
+    question: What files and role are attached to a file stream?
+  - id: UpdateStream
+    intent: Update a file stream
+    question: Can I change the description or role of an existing stream?
+  - id: ListStreams
+    intent: List file streams
+    question: Which file streams exist in my account?
+  phrasing_ops: 5
   slug: amazon-iot-device-management-streams-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon IoT Device Management — 1 operation(s) for tags.
   name: Amazon IoT Device Management Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on an IoT resource
+    question: Which tags are attached to an IoT thing or policy?
+  - id: TagResource
+    intent: Add or change tags on an IoT resource
+    question: How do I add tags to an IoT thing or policy?
+  phrasing_ops: 2
   slug: amazon-iot-device-management-tags-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Target Policies API from Amazon IoT Device Management — 1 operation(s) for target policies.
   name: Amazon IoT Device Management Target Policies API
+  phrasing_intents:
+  - id: AttachPolicy
+    intent: Attach a target policy to a principal
+    question: How do I attach a policy to a certificate or thing group?
+  - id: DetachPolicy
+    intent: Detach a target policy from a principal
+    question: How do I detach a policy from a principal?
+  phrasing_ops: 2
   slug: amazon-iot-device-management-target-policies-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Test Authorization API from Amazon IoT Device Management — 1 operation(s) for test authorization.
   name: Amazon IoT Device Management Test Authorization API
+  phrasing_intents:
+  - id: TestAuthorization
+    intent: Test whether a principal is authorized to act on a resource
+    question: Can I check whether a certificate or thing group is allowed to publish to a topic?
+  phrasing_ops: 1
   slug: amazon-iot-device-management-test-authorization-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Thing Groups API from Amazon IoT Device Management — 6 operation(s) for thing groups.
   name: Amazon IoT Device Management Thing Groups API
+  phrasing_intents:
+  - id: AddThingToThingGroup
+    intent: Add a thing to a thing group
+    question: How do I put a device into a thing group?
+  - id: CreateThingGroup
+    intent: Create a thing group
+    question: How do I create a group to organize my IoT devices?
+  - id: DeleteThingGroup
+    intent: Delete a thing group
+    question: How do I remove a thing group I no longer use?
+  - id: DescribeThingGroup
+    intent: Describe a thing group
+    question: What properties does a thing group have?
+  - id: UpdateThingGroup
+    intent: Update a thing group's properties
+    question: How do I change the properties of an existing thing group?
+  - id: ListThingGroups
+    intent: List thing groups
+    question: Which thing groups exist in my account?
+  - id: ListThingsInThingGroup
+    intent: List the things in a thing group
+    question: Which devices are members of a particular thing group?
+  - id: RemoveThingFromThingGroup
+    intent: Remove a thing from a thing group
+    question: How do I take a device out of a thing group?
+  phrasing_ops: 9
   slug: amazon-iot-device-management-thing-groups-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Thing Registration Tasks API from Amazon IoT Device Management — 4 operation(s) for thing registration tasks.
   name: Amazon IoT Device Management Thing Registration Tasks API
+  phrasing_intents:
+  - id: DescribeThingRegistrationTask
+    intent: Get a bulk thing provisioning task
+    question: How do I check the status of a bulk thing provisioning task?
+  - id: ListThingRegistrationTaskReports
+    intent: Get a report for a provisioning task
+    question: Where can I see the success and failure counts for a bulk provisioning task?
+  - id: ListThingRegistrationTasks
+    intent: List bulk thing provisioning tasks
+    question: Which bulk provisioning tasks are still running?
+  - id: StartThingRegistrationTask
+    intent: Start a bulk thing provisioning task
+    question: How do I provision thousands of devices in one batch?
+  - id: StopThingRegistrationTask
+    intent: Cancel a bulk thing provisioning task
+    question: How do I stop a bulk provisioning task that's taking too long?
+  phrasing_ops: 5
   slug: amazon-iot-device-management-thing-registration-tasks-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Thing Types API from Amazon IoT Device Management — 3 operation(s) for thing types.
   name: Amazon IoT Device Management Thing Types API
+  phrasing_intents:
+  - id: CreateThingType
+    intent: Create a thing type
+    question: How do I define a new thing type for my IoT devices?
+  - id: DeleteThingType
+    intent: Delete a thing type
+    question: How do I remove a thing type I no longer use?
+  - id: DescribeThingType
+    intent: Get a thing type's properties
+    question: What does a particular thing type describe, such as its searchable attributes?
+  - id: DeprecateThingType
+    intent: Deprecate a thing type
+    question: How do I stop new things from being created with a thing type?
+  - id: ListThingTypes
+    intent: List thing types
+    question: Which thing types are defined in my IoT account?
+  phrasing_ops: 5
   slug: amazon-iot-device-management-thing-types-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Things API from Amazon IoT Device Management — 9 operation(s) for things.
   name: Amazon IoT Device Management Things API
+  phrasing_intents:
+  - id: AttachThingPrincipal
+    intent: Attach a principal to a thing
+    question: How do I attach a certificate to a thing so it can authenticate?
+  - id: DetachThingPrincipal
+    intent: Detach a principal from a thing
+    question: How do I detach a certificate from a thing?
+  - id: CancelJobExecution
+    intent: Cancel a job execution on a thing
+    question: How do I cancel a job that is still in progress on a device?
+  - id: CreateThing
+    intent: Create a thing in the registry
+    question: How do I register a new device as a thing?
+  - id: DeleteThing
+    intent: Delete a thing
+    question: How do I remove a device from the registry?
+  - id: DescribeThing
+    intent: Get information about a thing
+    question: What attributes and type does a thing have?
+  - id: UpdateThing
+    intent: Update a thing's attributes or type
+    question: How do I change the attributes of an existing thing?
+  - id: DeleteJobExecution
+    intent: Delete a job execution on a thing
+    question: How do I delete a job execution that is still in progress?
+  phrasing_ops: 14
   slug: amazon-iot-device-management-things-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Transfer Certificate API from Amazon IoT Device Management — 1 operation(s) for transfer certificate.
   name: Amazon IoT Device Management Transfer Certificate API
+  phrasing_intents:
+  - id: TransferCertificate
+    intent: Transfer a certificate to another AWS account
+    question: How do I hand over a certificate to a different AWS account?
+  phrasing_ops: 1
   slug: amazon-iot-device-management-transfer-certificate-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Untag API from Amazon IoT Device Management — 1 operation(s) for untag.
   name: Amazon IoT Device Management Untag API
+  phrasing_intents:
+  - id: UntagResource
+    intent: Remove tags from a resource
+    question: How do I remove tags from an IoT device or thing?
+  phrasing_ops: 1
   slug: amazon-iot-device-management-untag-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Violations API from Amazon IoT Device Management — 1 operation(s) for violations.
   name: Amazon IoT Device Management Violations API
+  phrasing_intents:
+  - id: PutVerificationStateOnViolation
+    intent: Mark a security violation as verified or ignored
+    question: How do I mark a detected security violation as verified?
+  phrasing_ops: 1
   slug: amazon-iot-device-management-violations-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Metric Values API from Amazon IoT Device Management — 1 operation(s) for metric values.
   name: Amazon IoT Device Management Metric Values API
+  phrasing_intents:
+  - id: ListMetricValues
+    intent: List metric values for a thing
+    question: How do I see the values a thing reported for a custom metric?
+  phrasing_ops: 1
   slug: amazon-iot-device-management-metric-values-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Policy Principals API from Amazon IoT Device Management — 1 operation(s) for policy principals.
   name: Amazon IoT Device Management Policy Principals API
+  phrasing_intents:
+  - id: ListPolicyPrincipals
+    intent: List principals attached to a policy
+    question: Which principals are attached to a given IoT policy?
+  phrasing_ops: 1
   slug: amazon-iot-device-management-policy-principals-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Security Profiles For Target API from Amazon IoT Device Management — 1 operation(s) for security profiles for target.
   name: Amazon IoT Device Management Security Profiles For Target API
+  phrasing_intents:
+  - id: ListSecurityProfilesForTarget
+    intent: List security profiles attached to a target
+    question: Which IoT Device Defender security profiles are attached to a thing group?
+  phrasing_ops: 1
   slug: amazon-iot-device-management-security-profiles-for-target-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Violation Events API from Amazon IoT Device Management — 1 operation(s) for violation events.
   name: Amazon IoT Device Management Violation Events API
+  phrasing_intents:
+  - id: ListViolationEvents
+    intent: List Device Defender security profile violations
+    question: Which devices violated their security profiles over a time period?
+  phrasing_ops: 1
   slug: amazon-iot-device-management-violation-events-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Domain Configurations API from Amazon IoT Device Management — 2 operation(s) for domain configurations.
   name: Amazon IoT Device Management Domain Configurations API
+  phrasing_intents:
+  - id: CreateDomainConfiguration
+    intent: Create a domain configuration
+    question: How do I create a domain configuration for a custom domain?
+  - id: DeleteDomainConfiguration
+    intent: Delete a domain configuration
+    question: How do I delete a domain configuration?
+  - id: DescribeDomainConfiguration
+    intent: Get a domain configuration
+    question: What authorizer and status does a domain configuration have?
+  - id: UpdateDomainConfiguration
+    intent: Update a domain configuration
+    question: How do I change the authorizer on a domain configuration?
+  - id: ListDomainConfigurations
+    intent: List domain configurations
+    question: Which domain configurations exist in my region?
+  phrasing_ops: 5
   slug: amazon-iot-device-management-domain-configurations-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The Logging Options API from Amazon IoT Device Management — 1 operation(s) for logging options.
   name: Amazon IoT Device Management Logging Options API
+  phrasing_intents:
+  - id: GetLoggingOptions
+    intent: Get the IoT logging options
+    question: What logging options are currently set for my IoT devices?
+  - id: SetLoggingOptions
+    intent: Set the IoT logging options
+    question: How do I turn on logging for my IoT devices?
+  phrasing_ops: 2
   slug: amazon-iot-device-management-logging-options-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The OTA Updates API from Amazon IoT Device Management — 2 operation(s) for ota updates.
   name: Amazon IoT Device Management OTA Updates API
+  phrasing_intents:
+  - id: CreateOTAUpdate
+    intent: Create an over-the-air update
+    question: How do I push a firmware update to a group of devices over the air?
+  - id: DeleteOTAUpdate
+    intent: Delete an over-the-air update
+    question: How do I remove an OTA update I no longer need?
+  - id: GetOTAUpdate
+    intent: Get an over-the-air update
+    question: How do I check the status of an OTA update?
+  - id: ListOTAUpdates
+    intent: List over-the-air updates
+    question: Which OTA updates have been created for my devices?
+  phrasing_ops: 4
   slug: amazon-iot-device-management-ota-updates-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The V2 Logging Level API from Amazon IoT Device Management — 2 operation(s) for v2 logging level.
   name: Amazon IoT Device Management V2 Logging Level API
+  phrasing_intents:
+  - id: DeleteV2LoggingLevel
+    intent: Delete a logging level
+    question: How do I turn off logging for a thing group?
+  - id: ListV2LoggingLevels
+    intent: List IoT Core logging levels
+    question: What logging level is configured for my IoT Things or ThingGroups?
+  - id: SetV2LoggingLevel
+    intent: Set a logging level
+    question: How do I turn on debug logging for a thing group?
+  phrasing_ops: 3
   slug: amazon-iot-device-management-v2-logging-level-api
 - baseURL: https://iot.{region}.amazonaws.com
   baseurl_source: declared
   description: The V2 Logging Options API from Amazon IoT Device Management — 1 operation(s) for v2 logging options.
   name: Amazon IoT Device Management V2 Logging Options API
+  phrasing_intents:
+  - id: GetV2LoggingOptions
+    intent: Get the IoT Core V2 logging options
+    question: Which role ARN and default log level are set for IoT Core logging?
+  - id: SetV2LoggingOptions
+    intent: Set the IoT Core V2 logging options
+    question: How do I turn off all IoT Core logs?
+  phrasing_ops: 2
   slug: amazon-iot-device-management-v2-logging-options-api
 artifact_total: 1000
 collections:
@@ -3420,7 +4184,7 @@ plans:
 - name: Amazon IoT Device Management Price Estimates
   plan_count: 0
   slug: amazon-iot-device-management-price-estimates
-random_paper: 8
+random_paper: 18
 rate_limits:
 - limit_count: 5
   name: Amazon IoT Device Management Rate Limits
@@ -3463,7 +4227,7 @@ rules:
   slug: amazon-iot-device-management-spectral-rules
 score:
   band: exemplar
-  composite: 71.9
+  composite: 72.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -3478,22 +4242,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 69.55
+    base: 69.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.88
+    uncapped: 72.02
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 84.0
     catalog_earned_first_party: 12.0
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
     contract_quality: 73.7
-    developer_ergonomics: 72.6
+    developer_ergonomics: 73.3
     discoverability: 85.7
     operational_transparency: 35.7
   jurisdiction:
@@ -3517,8 +4281,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

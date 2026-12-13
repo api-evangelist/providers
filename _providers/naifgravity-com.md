@@ -11,12 +11,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.4
-  scored_at: '2026-11-28'
+  score: 39.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -141,7 +144,7 @@ overview: 'naifgravity-com publishes 1 API contract indexed on the [APIs.io](htt
 
 
   The naifgravity-com catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 18
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -172,9 +175,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 27.63
+    base: 27.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.03
+    uncapped: 26.01
   coverage:
     artifact_dirs: 17
     catalog_earned: 36.5
@@ -187,7 +190,7 @@ score:
     access_clarity: 12.8
     contract_governance: 18.2
     contract_quality: 56.0
-    developer_ergonomics: 1.8
+    developer_ergonomics: 1.7
     discoverability: 66.7
     operational_transparency: 14.3
   needs_work:
@@ -213,8 +216,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 9.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

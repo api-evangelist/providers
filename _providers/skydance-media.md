@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-28'
+  score: 7.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 0
@@ -56,6 +58,11 @@ apis:
   slug: skydance-com-website-wordpress-rest
 artifact_total: 7
 common:
+- group: other
+  href: https://artifacts.apis.io/skydance-media/capabilities/skydance-media-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/skydance-media-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/skydance-media/overlays/skydance-media-content-overlay.yaml
   title: ''
@@ -227,35 +234,35 @@ network: true
 overview: 'Skydance Media is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Entertainment, Media, Film, and Television.
 
 
-  Skydance Media''s developer surface includes authentication, engineering blog, FAQ, YouTube channel, and 32 more developer resources.'
-random_paper: 3
+  Skydance Media''s developer surface includes authentication, engineering blog, FAQ, YouTube channel, and 33 more developer resources.'
+random_paper: 7
 score:
   band: emerging
-  composite: 17.5
+  composite: 13.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: -0.06
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 14.7
       weight: 0.15
-    base: 16.97
+    base: 13.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.5
+    uncapped: 13.23
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -4.3
   facets:
-    access_clarity: 25.5
+    access_clarity: 17.0
     contract_governance: 4.5
     contract_quality: 2.0
-    developer_ergonomics: 25.6
+    developer_ergonomics: 15.7
     discoverability: 57.1
     operational_transparency: 0.0
   previous_composite: 17.5
@@ -273,9 +280,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 14.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

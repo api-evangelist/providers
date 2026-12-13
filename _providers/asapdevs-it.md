@@ -18,7 +18,7 @@ apis:
 - description: ASAPDEVS provides a Machine Control Protocol (MCP) endpoint at https://asapdevs.it/api/mcp, but it requires authentication and the contract is not publicly accessible.
   name: ASAPDEVS API
   slug: asapdevs-api
-artifact_total: 4
+artifact_total: 3
 common:
 - group: agent
   href: https://artifacts.apis.io/asapdevs-it/llms/asapdevs-it-llms.txt
@@ -81,12 +81,8 @@ overview: 'ASAPDEVS sp. z o.o. is listed with 1 API on the [APIs.io](https://api
 
 
   ASAPDEVS sp. z o.o.''s developer surface includes engineering blog, support, and 7 more developer resources.'
-random_paper: 3
-scopes:
-- name: ASAPDEVS sp. z o.o. Scopes
-  scope_count: 0
-  slug: asapdevs-it-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+random_paper: 1
+screenshot: https://apis.io/screenshots/asapdevs-it/asapdevs-it-2026-12-08T192917.png
 security:
 - kind: authentication
   name: ASAPDEVS sp. z o.o. Authentication

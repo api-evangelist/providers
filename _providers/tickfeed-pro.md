@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.0
-  scored_at: '2026-11-28'
+  score: 54.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -54,15 +56,59 @@ api_count: 1
 apis:
 - description: The account API from tickfeed-pro — 2 operation(s) for account.
   name: tickfeed-pro Account API
+  phrasing_intents:
+  - id: public_pricing_pricing_get
+    intent: Get usage prices
+    question: How much does each unit of usage cost?
+  - id: usage_v1_usage_get
+    intent: Check usage balance and spend
+    question: How much have I spent on usage this month?
+  phrasing_ops: 2
   slug: tickfeed-pro-account-api
 - description: The market data API from tickfeed-pro — 6 operation(s) for market data.
   name: tickfeed-pro market data API
+  phrasing_intents:
+  - id: list_symbols_v1_symbols_get
+    intent: List supported symbols and trading sessions
+    question: Which currency pairs and commodities can I trade with TickFeed?
+  - id: get_price_v1_price__symbol__get
+    intent: Get the latest bid and ask for a symbol
+    question: What is the current bid and ask for EURUSD?
+  - id: get_prices_v1_prices_get
+    intent: Get latest prices for several symbols at once
+    question: Can I get the latest bid and ask for many currency pairs in one request?
+  - id: get_candles_v1_candles__symbol__get
+    intent: Get OHLC candles for a symbol
+    question: Can I pull hourly candles for GBPUSD?
+  - id: get_ticks_v1_ticks__symbol__get
+    intent: Get raw tick history for a symbol
+    question: Can I see every bid and ask change for a currency pair?
+  - id: get_gaps_v1_candles__symbol__gaps_get
+    intent: Find missing intervals in candle history
+    question: Where is the gap in the stored candle history for a symbol?
+  phrasing_ops: 6
   slug: tickfeed-pro-market-data-api
 - description: The system API from tickfeed-pro — 3 operation(s) for system.
   name: tickfeed-pro System API
+  phrasing_intents:
+  - id: health_health_get
+    intent: Check service health
+    question: Is the Tickfeed service up right now?
+  - id: status_status_get
+    intent: Get public service status
+    question: What is the overall service status and per-symbol freshness?
+  - id: status_json_status_json_get
+    intent: Get status as JSON
+    question: Can I get the status as JSON instead of the status page?
+  phrasing_ops: 3
   slug: tickfeed-pro-system-api
-artifact_total: 23
+artifact_total: 22
 common:
+- group: other
+  href: https://artifacts.apis.io/tickfeed-pro/capabilities/tickfeed-pro-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/tickfeed-pro-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/tickfeed-pro/agentic-access/tickfeed-pro-agentic-access.yml
   title: ''
@@ -290,12 +336,12 @@ overview: 'tickfeed-pro publishes 1 API contract, indexed on the [APIs.io](https
   The tickfeed-pro catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  tickfeed-pro''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 31 more developer resources.'
+  tickfeed-pro''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 32 more developer resources.'
 plans:
 - name: tickfeed-pro Plans Pricing
   plan_count: 1
   slug: tickfeed-pro-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: tickfeed-pro Rate Limits
@@ -313,40 +359,35 @@ rules:
     info: 1
     warn: 0
   slug: tickfeed-pro-rules
-scopes:
-- name: tickfeed-pro Scopes
-  scope_count: 0
-  slug: tickfeed-pro-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 62.6
+  composite: 60.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.43
+      contribution: 2.05
       facet: regulatory
       mean: 20.6
-      score: 43.5
+      score: 34.3
       weight: 0.15
-    base: 59.17
+    base: 57.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.6
+    uncapped: 60.0
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 65.0
     catalog_earned_first_party: 8.0
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.6
   facets:
     access_clarity: 68.1
     contract_governance: 33.3
     contract_quality: 63.9
-    developer_ergonomics: 63.6
+    developer_ergonomics: 62.1
     discoverability: 66.7
-    operational_transparency: 47.6
+    operational_transparency: 40.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -369,9 +410,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 43.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 34.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

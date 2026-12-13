@@ -41,11 +41,10 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -163,7 +162,7 @@ modified: '2026-05-19'
 name: Maileroo
 nav: Providers
 network: true
-overview: 'Maileroo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Emails API and Scheduled API. Tagged areas include Email, Email Delivery, Marketing Email, SMTP, and Transactional Email.
+overview: 'Maileroo publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Emails API and Scheduled API. Tagged areas include Email, Email Delivery, Marketing Email, SMTP, and Transactional Email.
 
 
   The Maileroo catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -174,7 +173,7 @@ plans:
 - name: Maileroo Plans Pricing
   plan_count: 3
   slug: maileroo-plans-pricing
-random_paper: 24
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: Maileroo Rate Limits
@@ -194,7 +193,7 @@ rules:
   slug: maileroo-rules
 score:
   band: thin
-  composite: 37.8
+  composite: 36.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -209,9 +208,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 39.87
+    base: 38.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.78
+    uncapped: 36.11
   coverage:
     artifact_dirs: 17
     catalog_earned: 47.5
@@ -223,11 +222,11 @@ score:
   facets:
     access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 59.0
+    contract_quality: 52.3
     developer_ergonomics: 47.6
     discoverability: 73.2
     operational_transparency: 11.9
-  previous_composite: 37.8
+  previous_composite: 36.1
   provenance:
     agentic_access: derived
     contracts:
@@ -241,8 +240,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

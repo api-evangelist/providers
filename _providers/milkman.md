@@ -1,14 +1,19 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
+  - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: human-only
   dimensions:
@@ -16,7 +21,8 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -39,15 +46,44 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-28'
+  score: 4.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Milkman is an extensible request/response workbench for various protocols like HTTP, gRPC, GraphQL, WebSocket, Socket.IO, JDBC/SQL, Cassandra, and MCP. The plugin-based desktop application supports wo
   name: Milkman
   slug: milkman
-artifact_total: 4
+artifact_total: 6
 common:
+- group: build
+  href: https://artifacts.apis.io/milkman/cli/milkman-cli.yml
+  title: ''
+  type: CLI
+  url: cli/milkman-cli.yml
+- group: auth
+  href: https://artifacts.apis.io/milkman/authentication/milkman-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/milkman-authentication.yml
+- group: other
+  href: https://artifacts.apis.io/milkman/hosts/milkman-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/milkman-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/milkman/vendors/milkman-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/milkman-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://milkman.dev/docs/development/setup
+- group: auth
+  href: https://artifacts.apis.io/milkman/security/milkman-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/milkman-domain-security.yml
 - group: commercial
   href: https://artifacts.apis.io/milkman/plans/milkman-plans-pricing.yml
   title: ''
@@ -65,12 +101,8 @@ common:
   url: finops/milkman-finops.yml
 - group: company
   title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/milkmantechnologies
-- group: company
-  title: ''
   type: Website
-  url: https://github.com/warmuuh/milkman
+  url: https://milkman.dev
 - group: docs
   title: ''
   type: Documentation
@@ -79,6 +111,14 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/warmuuh/milkman
+- group: company
+  title: ''
+  type: Blog
+  url: https://milkman.dev/blog/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://milkman.dev/privacy-policy
 - group: operate
   title: ''
   type: ReleaseNotes
@@ -96,13 +136,37 @@ common:
   title: ''
   type: UsageTerms
   url: terms/milkman-terms-of-service.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://milkman.dev/docs/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://milkman.dev/docs/
+- group: operate
+  title: ''
+  type: Support
+  url: https://milkman.dev/community/
+- group: company
+  title: ''
+  type: Blog
+  url: https://milkman.dev/blog/
 - group: commercial
   href: https://artifacts.apis.io/milkman/data-license/milkman-data-license.yml
   title: ''
   type: DataLicense
   url: data-license/milkman-data-license.yml
+coverage:
+  checked: '2026-12-10'
+  detail: No OpenAPI, AsyncAPI, GraphQL, or gRPC/WSDL contracts were found on the provider's documented hosts.
+  evidence:
+  - status: 0
+    url: https://api.milkman.dev/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-03-27'
-description: Milkman is an open-source, JavaFx-based, plugin-driven request/response workbench and desktop alternative to Postman and Insomnia. It supports multiple protocols including HTTP/REST, GraphQL, gRPC (with server reflection and streaming), WebSocket, Socket.IO, JDBC/SQL, Cassandra CQL, and Model Context Protocol (MCP).
+description: Milkman is a JavaFX‑based, open‑source request/response workbench that serves as a desktop alternative to tools like Postman and Insomnia. It offers a plugin‑driven architecture supporting a wide range of protocols such as HTTP/REST, GraphQL, gRPC (including server reflection and streaming), WebSocket, Socket.IO, JDBC/SQL, Cassandra CQL, and the Model Context Protocol (MCP). The application emphasizes low memory usage compared to Electron‑based clients and provides features like workspaces, environments, collections, OAuth handling, import from Postman/Insomnia, Git‑based team sync, a CLI for terminal usage, and a test runner for sequential request execution. The official site https://milkman.dev presents documentation, a blog, community links, and a privacy policy, highlighting its extensibility and active development.
 finops:
 - has_sources: false
   method: generated
@@ -120,7 +184,7 @@ network: true
 overview: 'Milkman is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include API Client, Cassandra, Desktop Application, GraphQL, and gRPC.
 
 
-  Milkman''s developer surface includes documentation, release notes, and 10 more developer resources.'
+  Milkman''s developer surface includes CLI, authentication, getting-started guide, documentation, engineering blog, release notes, API reference, and 16 more developer resources.'
 plans:
 - name: Milkman Plans Pricing
   plan_count: 3
@@ -132,49 +196,59 @@ rate_limits:
   slug: milkman-rate-limits
 score:
   band: emerging
-  composite: 14.4
+  composite: 23.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -0.79
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 9.8
       weight: 0.15
-    base: 16.68
+    base: 24.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.41
+    uncapped: 23.74
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 18
     catalog_earned: 38.0
     catalog_earned_first_party: 0.0
     catalog_gap: 77.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.3
   facets:
-    access_clarity: 12.8
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 21.4
-    discoverability: 64.3
+    developer_ergonomics: 55.8
+    discoverability: 57.1
     operational_transparency: 26.2
   previous_composite: 14.4
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 9.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/milkman/milkman-2026-06-20T185559.png
+security:
+- kind: authentication
+  name: Milkman Authentication
+  slug: milkman-authentication
+  summary_line: 1 scheme
+- kind: domain-security
+  name: Milkman Domain Security
+  slug: milkman-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC
 slug: milkman
 tags:
 - API Client
@@ -188,4 +262,5 @@ tags:
 - Open Source
 - Socket.IO
 - WebSocket
+website: https://milkman.dev
 ---

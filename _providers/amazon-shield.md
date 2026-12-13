@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-28'
+  score: 27.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 4
@@ -56,26 +58,114 @@ apis:
   baseurl_source: declared
   description: The Amazon Shield REST API API from Amazon Shield — 1 operation(s) for amazon shield rest api.
   name: Amazon Shield Amazon Shield REST API
+  phrasing_intents:
+  - id: CreateProtection
+    intent: Enable Shield Advanced for a resource
+    question: How do I enable Shield Advanced for a CloudFront distribution or load balancer?
+  - id: DescribeProtection
+    intent: Get details of a Shield Advanced protection
+    question: What are the details of a Shield Advanced protection on a resource?
+  - id: ListProtections
+    intent: List Shield Advanced protections
+    question: Which resources have Shield Advanced protection?
+  - id: CreateProtectionGroup
+    intent: Group protected resources for collective detection
+    question: How do I group protected resources so Shield Advanced detects attacks on them collectively?
+  - id: CreateSubscription
+    intent: Activate Shield Advanced for an account
+    question: How do I turn on Shield Advanced protection for my AWS account?
+  - id: DescribeSubscription
+    intent: View an account's Shield Advanced subscription
+    question: What are the details of my account's Shield Advanced subscription?
+  - id: DescribeAttack
+    intent: Get details of a DDoS attack
+    question: What happened during a DDoS attack on my Shield-protected resources?
+  phrasing_ops: 7
   slug: amazon-shield-amazon-shield-rest-api-api
 - baseURL: https://shield.amazonaws.com
   baseurl_source: declared
   description: The Shield Application Layer Automatic Response API from Amazon Shield — 3 operation(s) for shield application layer automatic response.
   name: Amazon Shield Shield Application Layer Automatic Response API
+  phrasing_intents:
+  - id: DisableApplicationLayerAutomaticResponse
+    intent: Turn off automatic DDoS protection
+    question: How do I stop Shield Advanced from creating WAF rules for a CloudFront distribution?
+  - id: EnableApplicationLayerAutomaticResponse
+    intent: Turn on automatic DDoS protection
+    question: How do I enable automatic WAF rule creation for a CloudFront distribution?
+  - id: UpdateApplicationLayerAutomaticResponse
+    intent: Update automatic DDoS protection settings
+    question: How do I change the automatic DDoS protection action on a resource?
+  phrasing_ops: 3
   slug: amazon-shield-application-layer-automatic-response-api
 - baseURL: https://shield.amazonaws.com
   baseurl_source: declared
   description: The Shield Operations API from Amazon Shield — 19 operation(s) for shield operations.
   name: Amazon Shield Shield Operations API
+  phrasing_intents:
+  - id: AssociateDRTLogBucket
+    intent: Authorize the SRT to read my logs
+    question: How do I let the Shield Response Team read my Application Load Balancer access logs?
+  - id: DisassociateDRTLogBucket
+    intent: Stop the SRT reading my logs
+    question: How do I revoke the SRT's access to an S3 bucket I shared?
+  - id: AssociateDRTRole
+    intent: Authorize the SRT to access my account
+    question: How do I let the Shield Response Team inspect my WAF rules during an attack?
+  - id: DisassociateDRTRole
+    intent: Remove Shield Response Team access to my account
+    question: How do I stop the Shield Response Team from accessing my account?
+  - id: AssociateHealthCheck
+    intent: Add health-based detection to a protection
+    question: How do I use Route 53 health checks to improve attack detection for a resource?
+  - id: DisassociateHealthCheck
+    intent: Remove health-based detection from a protection
+    question: How do I stop using a Route 53 health check for attack detection on a resource?
+  - id: AssociateProactiveEngagementDetails
+    intent: Set the SRT emergency contact list
+    question: How do I add emergency contacts so the Shield Response Team can reach me?
+  - id: DeleteProtection
+    intent: Delete a Shield Advanced protection
+    question: How do I remove Shield Advanced protection from a resource?
+  phrasing_ops: 19
   slug: amazon-shield-operations-api
 - baseURL: https://shield.amazonaws.com
   baseurl_source: declared
   description: The Shield Protection Group API from Amazon Shield — 4 operation(s) for shield protection group.
   name: Amazon Shield Shield Protection Group API
+  phrasing_intents:
+  - id: CreateProtectionGroup
+    intent: Group protected resources for detection
+    question: How do I group several protected resources so Shield detects attacks on them as one?
+  - id: DeleteProtectionGroup
+    intent: Delete a protection group
+    question: How do I remove a protection group I no longer need?
+  - id: DescribeProtectionGroup
+    intent: Describe a protection group
+    question: What aggregation, pattern and members does a protection group have?
+  - id: ListProtectionGroups
+    intent: List protection groups
+    question: Which protection groups exist in my account?
+  - id: UpdateProtectionGroup
+    intent: Update a protection group
+    question: How do I change the aggregation or pattern of an existing protection group?
+  phrasing_ops: 5
   slug: amazon-shield-protection-group-api
 - baseURL: https://shield.amazonaws.com
   baseurl_source: declared
   description: The Shield Resource API from Amazon Shield — 3 operation(s) for shield resource.
   name: Amazon Shield Shield Resource API
+  phrasing_intents:
+  - id: ListResourcesInProtectionGroup
+    intent: List resources in a Shield protection group
+    question: Which resources are protected by a Shield protection group?
+  - id: TagResource
+    intent: Tag a Shield resource
+    question: How do I tag a Shield resource for cost allocation?
+  - id: UntagResource
+    intent: Remove tags from a Shield resource
+    question: Can I remove tags from a Shield resource?
+  phrasing_ops: 3
   slug: amazon-shield-resource-api
 artifact_total: 108
 collections:
@@ -875,7 +965,7 @@ plans:
 - name: Amazon Shield Price Estimates
   plan_count: 0
   slug: amazon-shield-price-estimates
-random_paper: 24
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: Amazon Shield Rate Limits
@@ -918,7 +1008,7 @@ rules:
   slug: amazon-shield-spectral-rules
 score:
   band: exemplar
-  composite: 74.6
+  composite: 75.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -933,22 +1023,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 72.25
+    base: 72.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.57
+    uncapped: 74.99
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 82.0
     catalog_earned_first_party: 12.0
     catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
-    contract_quality: 84.1
-    developer_ergonomics: 70.2
+    contract_quality: 85.2
+    developer_ergonomics: 70.9
     discoverability: 82.1
     operational_transparency: 42.9
   previous_composite: 74.6
@@ -958,8 +1048,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 83.3
-      total: 6
+      marker_coverage: 100.0
+      total: 5
     mcp: derived
   regulatory:
     applies: true
@@ -967,8 +1057,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

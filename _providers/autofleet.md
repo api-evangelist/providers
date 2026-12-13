@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Autofleet''s public REST API and webhook surface for its fleet and mobility optimization platform — vehicles, drivers, tasks, rides, bookings, routes and dispatch — marketed on the integration page as '
@@ -153,7 +155,7 @@ overview: 'Autofleet is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   Autofleet''s developer surface includes engineering blog, support, and 14 more developer resources.'
-random_paper: 7
+random_paper: 17
 score:
   band: emerging
   composite: 19.0
@@ -165,9 +167,9 @@ score:
       mean: 15.1
       score: 16.4
       weight: 0.15
-    base: 18.79
+    base: 18.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.98
+    uncapped: 18.96
   coverage:
     artifact_dirs: 14
     catalog_earned: 37.0
@@ -180,7 +182,7 @@ score:
     access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 73.2
     operational_transparency: 4.8
   previous_composite: 19.0
@@ -198,8 +200,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

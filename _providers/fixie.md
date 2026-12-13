@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-28'
+  score: 27.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 56
   human_in_the_loop: 0
@@ -59,72 +61,352 @@ apis:
   baseurl_source: declared
   description: The accounts API from Fixie — 9 operation(s) for accounts.
   name: Fixie Accounts API
+  phrasing_intents:
+  - id: accounts_list
+    intent: List all accounts
+    question: Which accounts exist in the Ultravox system?
+  - id: accounts_me_retrieve
+    intent: Get my own account
+    question: What are my own account details?
+  - id: accounts_me_billing_retrieve
+    intent: Get my billing summary
+    question: What is my current billing status?
+  - id: accounts_me_billing_invoices_retrieve
+    intent: List my invoices
+    question: What invoices have been issued for my account?
+  - id: accounts_me_billing_usage_retrieve
+    intent: Get my usage for a period
+    question: How much have I used in a given period?
+  - id: accounts_me_telephony_config_retrieve
+    intent: Get my telephony config (deprecated)
+    question: Can I still read my telephony configuration through the deprecated account endpoint?
+  - id: accounts_me_telephony_config_partial_update
+    intent: 'Deprecated: Set your telephony provider config'
+    question: How do I set my own telephony provider account details through the REST API?
+  - id: accounts_me_tts_api_keys_retrieve
+    intent: List my TTS API keys
+    question: Which text-to-speech API keys are configured for my account?
+  phrasing_ops: 11
   slug: fixie-accounts-api
 - baseURL: https://api.ultravox.ai/api
   baseurl_source: declared
   description: The agents API from Fixie — 9 operation(s) for agents.
   name: Fixie Agents API
+  phrasing_intents:
+  - id: agents_list
+    intent: List agents
+    question: Which agents are available to make calls?
+  - id: agents_create
+    intent: Create an agent
+    question: How do I create a new agent that uses a published revision?
+  - id: agents_retrieve
+    intent: Get an agent
+    question: What published revision and call template does an agent use?
+  - id: agents_partial_update
+    intent: Update an agent
+    question: Can I rename an existing agent or change its call template?
+  - id: agents_destroy
+    intent: Delete an agent
+    question: How do I delete an agent I no longer use?
+  - id: agents_calls_list
+    intent: List an agent's calls
+    question: What calls has an agent made?
+  - id: agents_calls_create
+    intent: Make a call with an agent
+    question: How do I start a conversation with an agent over the phone?
+  - id: agents_scheduled_batches_list
+    intent: List an agent's scheduled call batches
+    question: Which scheduled call batches exist for an agent?
+  phrasing_ops: 16
   slug: fixie-agents-api
 - baseURL: https://api.ultravox.ai/api
   baseurl_source: declared
   description: The api_keys API from Fixie — 2 operation(s) for api_keys.
   name: Fixie API Keys API
+  phrasing_intents:
+  - id: api_keys_list
+    intent: List my API keys
+    question: Which API keys have I created?
+  - id: api_keys_create
+    intent: Create an API key
+    question: How do I generate a new API key?
+  - id: api_keys_retrieve
+    intent: Get an API key
+    question: What are the details of one of my API keys?
+  - id: api_keys_update
+    intent: Replace an API key
+    question: How do I overwrite an API key's name and expiry?
+  - id: api_keys_partial_update
+    intent: Rename or expire an API key
+    question: Can I rename an API key without resending the rest of its record?
+  - id: api_keys_destroy
+    intent: Delete an API key
+    question: How do I permanently delete an API key?
+  phrasing_ops: 6
   slug: fixie-api-keys-api
 - baseURL: https://api.ultravox.ai/api
   baseurl_source: declared
   description: The call_throttles API from Fixie — 2 operation(s) for call_throttles.
   name: Fixie Call Throttles API
+  phrasing_intents:
+  - id: call_throttles_list
+    intent: List call throttles
+    question: Which call throttles are configured for my account?
+  - id: call_throttles_create
+    intent: Create a call throttle
+    question: How do I cap how many calls a phone number can make?
+  - id: call_throttles_retrieve
+    intent: Get a call throttle
+    question: What rules does a specific call throttle have?
+  - id: call_throttles_update
+    intent: Replace a call throttle
+    question: How do I overwrite a call throttle's rules completely?
+  - id: call_throttles_partial_update
+    intent: Change some call throttle settings
+    question: Can I change just the name of a call throttle?
+  - id: call_throttles_destroy
+    intent: Delete a call throttle
+    question: How do I remove a call throttle I no longer need?
+  phrasing_ops: 6
   slug: fixie-call-throttles-api
 - baseURL: https://api.ultravox.ai/api
   baseurl_source: declared
   description: The calls API from Fixie — 13 operation(s) for calls.
   name: Fixie Calls API
+  phrasing_intents:
+  - id: calls_list
+    intent: List call recordings
+    question: Which calls have been recorded?
+  - id: calls_create
+    intent: Start a new call
+    question: How do I start a new call with a system prompt?
+  - id: calls_retrieve
+    intent: Get a call
+    question: What are the details of a specific call?
+  - id: calls_destroy
+    intent: End a call
+    question: How do I end a call?
+  - id: calls_events_list
+    intent: List a call's event log
+    question: What events happened during a call?
+  - id: calls_messages_list
+    intent: List messages from a call
+    question: What did the agent and user say in a call?
+  - id: calls_recording_retrieve
+    intent: Get a call's recording
+    question: Where is the audio recording of a call?
+  - id: send_data_message_to_call
+    intent: Send a data message to a call
+    question: How do I send a data message to an agent during a call?
+  phrasing_ops: 15
   slug: fixie-calls-api
 - baseURL: https://api.ultravox.ai/api
   baseurl_source: declared
   description: The corpora API from Fixie — 8 operation(s) for corpora.
   name: Fixie Corpora API
+  phrasing_intents:
+  - id: corpora_list
+    intent: List corpora
+    question: Which corpora have I created?
+  - id: corpora_create
+    intent: Create a corpus
+    question: How do I create a new corpus to store documents?
+  - id: corpora_retrieve
+    intent: Get a corpus
+    question: What are the details of one corpus?
+  - id: corpora_update
+    intent: Replace a corpus's details
+    question: How do I overwrite a corpus's name and description?
+  - id: corpora_partial_update
+    intent: Rename or redescribe a corpus
+    question: Can I rename a corpus without touching its other fields?
+  - id: corpora_destroy
+    intent: Delete a corpus
+    question: How do I delete a corpus I no longer need?
+  - id: corpora_query
+    intent: Query a corpus
+    question: How do I search the documents in a corpus?
+  - id: corpora_sources_list
+    intent: List a corpus's sources
+    question: Which sources feed a given corpus?
+  phrasing_ops: 16
   slug: fixie-corpora-api
 - baseURL: https://api.ultravox.ai/api
   baseurl_source: declared
   description: The deleted_calls API from Fixie — 2 operation(s) for deleted_calls.
   name: Fixie Deleted Calls API
+  phrasing_intents:
+  - id: deleted_calls_list
+    intent: List deleted calls
+    question: Which calls were deleted from my account?
+  - id: deleted_calls_retrieve
+    intent: Get a deleted call
+    question: How do I look up one deleted call?
+  phrasing_ops: 2
   slug: fixie-deleted-calls-api
 - baseURL: https://api.ultravox.ai/api
   baseurl_source: declared
   description: The models API from Fixie — 1 operation(s) for models.
   name: Fixie Models API
+  phrasing_intents:
+  - id: models_list
+    intent: List available Ultravox models
+    question: Which Ultravox models can I use for speech generation?
+  phrasing_ops: 1
   slug: fixie-models-api
 - baseURL: https://api.ultravox.ai/api
   baseurl_source: declared
   conformant_ops: 0
   description: The schema API from Fixie — 1 operation(s) for schema.
   name: Fixie Schema API
+  phrasing_intents:
+  - id: schema_retrieve
+    intent: Get the OpenAPI schema for Ultravox
+    question: Where can I download the OpenAPI schema for Ultravox?
+  phrasing_ops: 1
   slug: fixie-schema-api
 - baseURL: https://api.ultravox.ai/api
   baseurl_source: declared
   description: The sip API from Fixie — 3 operation(s) for sip.
   name: Fixie Sip API
+  phrasing_intents:
+  - id: sip_retrieve
+    intent: Get SIP registration settings
+    question: What SIP registration settings are configured for my account?
+  - id: sip_partial_update
+    intent: Update SIP registration settings
+    question: How do I change the SIP domain my account uses?
+  - id: sip_registrations_list
+    intent: List SIP registrations
+    question: Which SIP registrations are set up for my account?
+  - id: sip_registrations_create
+    intent: Create a SIP registration
+    question: How do I register a new SIP username and password?
+  - id: sip_registrations_retrieve
+    intent: Get a SIP registration
+    question: What proxy and password are set on a specific SIP registration?
+  - id: sip_registrations_partial_update
+    intent: Update a SIP registration
+    question: Can I change the password on an existing SIP registration?
+  - id: sip_registrations_destroy
+    intent: Delete a SIP registration
+    question: How do I remove a SIP registration?
+  phrasing_ops: 7
   slug: fixie-sip-api
 - baseURL: https://api.ultravox.ai/api
   baseurl_source: declared
   description: The telephony_configs API from Fixie — 3 operation(s) for telephony_configs.
   name: Fixie Telephony Configs API
+  phrasing_intents:
+  - id: telephony_configs_plivo_retrieve
+    intent: Get the Plivo telephony config
+    question: What Plivo credentials are configured for incoming calls?
+  - id: telephony_configs_plivo_create
+    intent: Set up Plivo telephony for incoming calls
+    question: How do I connect Plivo so agents can receive incoming calls?
+  - id: telephony_configs_plivo_partial_update
+    intent: Update the Plivo telephony config
+    question: Can I rotate the Plivo Auth Token without recreating the config?
+  - id: telephony_configs_plivo_destroy
+    intent: Remove the Plivo telephony config
+    question: How do I disconnect Plivo from incoming calls?
+  - id: telephony_configs_telnyx_retrieve
+    intent: Get the Telnyx telephony config
+    question: What Telnyx credentials are configured for incoming calls?
+  - id: telephony_configs_telnyx_create
+    intent: Set up Telnyx telephony for incoming calls
+    question: How do I connect Telnyx so agents can receive incoming calls?
+  - id: telephony_configs_telnyx_partial_update
+    intent: Update the Telnyx telephony config
+    question: Can I rotate the Telnyx API Key without recreating the config?
+  - id: telephony_configs_telnyx_destroy
+    intent: Remove the Telnyx telephony config
+    question: How do I disconnect Telnyx from incoming calls?
+  phrasing_ops: 12
   slug: fixie-telephony-configs-api
 - baseURL: https://api.ultravox.ai/api
   baseurl_source: declared
   description: The tools API from Fixie — 4 operation(s) for tools.
   name: Fixie Tools API
+  phrasing_intents:
+  - id: tools_list
+    intent: List the tools available to my account
+    question: Which tools have I created or shared with me?
+  - id: tools_create
+    intent: Create a new tool
+    question: How do I add a new tool to my account?
+  - id: tools_retrieve
+    intent: Get a tool's definition
+    question: What does a particular tool's definition look like?
+  - id: tools_update
+    intent: Update a tool's definition
+    question: How do I change a tool's definition?
+  - id: tools_destroy
+    intent: Delete a tool
+    question: How do I remove a tool I no longer use?
+  - id: tools_history_list
+    intent: List a tool's execution history
+    question: What has happened when a tool was run?
+  - id: tools_test_create
+    intent: Test a tool with parameters
+    question: How do I test a tool before using it?
+  phrasing_ops: 7
   slug: fixie-tools-api
 - baseURL: https://api.ultravox.ai/api
   baseurl_source: declared
   description: The voices API from Fixie — 4 operation(s) for voices.
   name: Fixie Voices API
+  phrasing_intents:
+  - id: preview_voice
+    intent: Preview a custom voice before adding it
+    question: Can I test a new custom voice before adding it to Ultravox Realtime?
+  - id: voices_list
+    intent: List cloned voices in my account
+    question: Which cloned voices have I created?
+  - id: voices_create
+    intent: Clone a voice from an audio sample
+    question: How do I clone a voice from a recording?
+  - id: voices_retrieve
+    intent: Get a cloned voice
+    question: What language and billing style does one of my cloned voices use?
+  - id: voices_update
+    intent: Replace a cloned voice's definition
+    question: Can I overwrite a cloned voice's definition with a new one?
+  - id: voices_partial_update
+    intent: Rename or relabel a cloned voice
+    question: Can I rename a cloned voice without resending its definition?
+  - id: voices_destroy
+    intent: Delete a cloned voice
+    question: Can I delete a cloned voice I no longer use?
+  - id: voices_preview_retrieve
+    intent: Get a sample of a cloned voice
+    question: Can I download a sample audio of a cloned voice?
+  phrasing_ops: 8
   slug: fixie-voices-api
 - baseURL: https://api.ultravox.ai/api
   baseurl_source: declared
   description: The webhooks API from Fixie — 2 operation(s) for webhooks.
   name: Fixie Webhooks API
+  phrasing_intents:
+  - id: webhooks_list
+    intent: List webhooks
+    question: Which webhooks are set up for my agent?
+  - id: webhooks_create
+    intent: Create a webhook
+    question: How do I send webhook events to my own endpoint?
+  - id: webhooks_retrieve
+    intent: Get a webhook
+    question: What URL and events does a specific webhook have?
+  - id: webhooks_update
+    intent: Replace a webhook's URL and events
+    question: How do I point an existing webhook at a new callback URL?
+  - id: webhooks_partial_update
+    intent: Change a webhook's URL or events
+    question: Can I change just a webhook's URL without resending its events?
+  - id: webhooks_destroy
+    intent: Delete a webhook
+    question: How do I stop a webhook from firing?
+  phrasing_ops: 6
   slug: fixie-webhooks-api
 artifact_total: 39
 asyncapis:
@@ -330,7 +612,7 @@ plans:
 - name: Fixie Price Estimates
   plan_count: 0
   slug: fixie-price-estimates
-random_paper: 13
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -346,7 +628,7 @@ rules:
   slug: fixie-rules
 score:
   band: strong
-  composite: 57.0
+  composite: 56.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -361,9 +643,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.13
+    base: 56.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.0
+    uncapped: 56.68
   coverage:
     artifact_dirs: 34
     catalog_earned: 56.5
@@ -371,12 +653,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 74.5
     contract_governance: 18.2
     contract_quality: 54.5
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 45.2
   previous_composite: 57.0
@@ -396,8 +678,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

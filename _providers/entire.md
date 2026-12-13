@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.7
-  scored_at: '2026-11-28'
+  score: 11.3
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 4
 common:
@@ -178,6 +180,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/entire-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/entireio/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/entireio/cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/entireio/external-agents
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/entireio/entire-graph
 created: '2026-07-17'
 description: 'Entire is a developer platform built for both humans and AI agents, founded by former GitHub CEO Thomas Dohmke and launched with a $60M seed round. It pairs fast, distributed, Git-compatible hosting with agent session management: the Entire CLI hooks into your Git workflow and captures every coding-agent session — prompts, tool calls, and decisions — as Checkpoints indexed alongside commits, creating a searchable record of how code was written. Features include session-to-commit pairing, secret detection and user-defined redaction, multi-agent parallel review, cross-agent work resumption, and a distributed Git mirroring network for fast, rate-limit-free clones.'
 image: https://entire.io/favicon.svg
@@ -189,11 +207,11 @@ network: true
 overview: 'Entire is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Developer Tools, Developer Platform, Version Control, and Git Hosting.
 
 
-  Entire''s developer surface includes documentation, getting-started guide, engineering blog, signup flow, authentication, CLI, changelog, and 22 more developer resources.'
-random_paper: 23
+  Entire''s developer surface includes documentation, getting-started guide, engineering blog, signup flow, authentication, CLI, changelog, and 26 more developer resources.'
+random_paper: 3
 score:
   band: thin
-  composite: 36.4
+  composite: 36.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -202,9 +220,9 @@ score:
       mean: 15.1
       score: 35.3
       weight: 0.15
-    base: 33.36
+    base: 33.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.39
+    uncapped: 36.59
   coverage:
     artifact_dirs: 20
     catalog_earned: 27.0
@@ -212,12 +230,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 59.5
+    developer_ergonomics: 60.5
     discoverability: 55.4
     operational_transparency: 23.8
   previous_composite: 36.4
@@ -238,8 +256,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

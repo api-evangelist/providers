@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-28'
+  score: 34.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -61,26 +63,69 @@ apis:
   baseurl_source: declared
   description: Product identity and scoring. GET /product-ids exchanges a TrustRadius product slug for the opaque product `_id` and owning `vendor._id` that every other TrustRadius operation requires, and called wit
   name: TrustRadius Product Data API
+  phrasing_intents:
+  - id: product_ids_get
+    intent: Look up product IDs by slug
+    question: How do I get a product ID from its slug for other API calls?
+  - id: product_scores
+    intent: Get TR Score and review counts for products
+    question: What is the TrustRadius score and star rating for a product?
+  phrasing_ops: 2
   slug: trustradius-product-data-api
 - baseURL: https://api.trustradius.com/v1
   baseurl_source: declared
   description: Downstream intent activity — which accounts are researching a vendor's products, competitor products, and software categories on TrustRadius. GET /intent returns account records with an activity strea
   name: TrustRadius Downstream Intent Data API
+  phrasing_intents:
+  - id: intent_data
+    intent: Get intent data for researching accounts
+    question: Which companies are researching a product or category on TrustRadius?
+  phrasing_ops: 1
   slug: trustradius-intent-data-api
 - baseURL: https://api.trustradius.com/v1
   baseurl_source: declared
   description: 'Licensed review-quote syndication. GET /trustquotes returns review excerpts with the quote text, a link and rating for the source review, reviewer identity and firmographics, an isAnonymous flag, and '
   name: TrustRadius TrustQuotes Content Syndication API
+  phrasing_intents:
+  - id: tqw_pages_get
+    intent: Get TrustQuotes for web performance
+    question: How do I get TrustQuotes for web performance?
+  - id: trustquotes_get
+    intent: Get TrustQuotes with tags
+    question: How do I get TrustQuotes that have a certain tag?
+  - id: tags_get
+    intent: Get tags used for TrustQuotes
+    question: How do I find the Tag Group ID by its name?
+  phrasing_ops: 3
   slug: trustradius-trustquotes-api
 - baseURL: https://api.trustradius.com/v1
   baseurl_source: declared
   description: Profile traffic reporting. GET /reports/traffic/products returns page views, visits and visitors per product per day alongside the matching category-level totals, so share-of-category is computable cl
   name: TrustRadius Traffic Data API
+  phrasing_intents:
+  - id: get_traffic_page_types
+    intent: Get page-level traffic for products
+    question: How many page views did each page of a product get?
+  - id: get_traffic_products
+    intent: Get aggregate traffic for products
+    question: What is the total page views and visits for a product?
+  phrasing_ops: 2
   slug: trustradius-traffic-data-api
 - baseURL: https://api.trustradius.com/v1
   baseurl_source: declared
   description: Identified-company reporting, tagged `Legacy` by TrustRadius in its own specification. GET /reports/visitor-insights/companies returns firmographics (name, SIC code, size, location, web and social han
   name: TrustRadius Legacy Visitor Insights API
+  phrasing_intents:
+  - id: visitor_insights_report
+    intent: Get aggregate visit counts for researching companies
+    question: How many companies researching a product on TrustRadius have a given number of employees?
+  - id: visitor_insights_report_pages_get
+    intent: Get page view detail for researching companies
+    question: Which pages did researching companies view while comparing products?
+  - id: account_details
+    intent: Get visitor activity for a company account
+    question: Which companies are researching my product on TrustRadius and how many visitors did they send?
+  phrasing_ops: 3
   slug: trustradius-legacy-visitor-insights-api
 artifact_total: 49
 common:
@@ -416,7 +461,7 @@ plans:
 - name: TrustRadius Price Estimates
   plan_count: 0
   slug: trustradius-price-estimates
-random_paper: 4
+random_paper: 22
 rate_limits:
 - limit_count: 1
   name: TrustRadius Rate Limits
@@ -447,7 +492,7 @@ rules:
   slug: trustradius-rules
 score:
   band: developing
-  composite: 54.0
+  composite: 53.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -456,9 +501,9 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 53.52
+    base: 53.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.04
+    uncapped: 53.73
   coverage:
     artifact_dirs: 37
     catalog_earned: 73.0
@@ -466,12 +511,12 @@ score:
     catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 53.2
     contract_governance: 31.8
     contract_quality: 63.6
-    developer_ergonomics: 67.3
+    developer_ergonomics: 65.7
     discoverability: 66.1
     operational_transparency: 23.8
   jurisdiction:
@@ -498,8 +543,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -1,29 +1,35 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Self-serve signup
+  onboarding: self-serve
   pricing: unknown
   public: false
   source:
+  - authentication
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -31,23 +37,86 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
-api_count: 1
+  score: 23.2
+  scored_at: '2026-12-12'
+api_count: 2
 apis:
-- description: MOIA provides mobility services; public API documentation is hosted on their help site but no machine‑readable contract was found.
-  name: MOIA API
-  slug: moia-api
-artifact_total: 3
+- description: gRPC API for operating a fleet of autonomous vehicles - listing fleets and vehicles, streaming vehicle telemetry and mission events, updating vehicle waypoints and service-break locations, sending rid
+  name: MOIA Fleet API
+  slug: moia-fleet-api
+- description: gRPC API for integrating MOIA mobility services into a partner's customer channel - managing customers and customer flags, requesting trip offers, ordering and cancelling trips, reading trip state, re
+  name: MOIA Trip API
+  slug: moia-trip-api
+artifact_total: 6
+asyncapis:
+- description: ''
+  name: Moia Webhooks
+  slug: moia-webhooks
 common:
+- group: design
+  href: https://artifacts.apis.io/moia/asyncapi/moia-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/moia-webhooks.yml
+- group: operate
+  href: https://artifacts.apis.io/moia/changelog/moia-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/moia-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/moia/conventions/moia-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/moia-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/moia/sandbox/moia-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/moia-sandbox.yml
+- group: auth
+  href: https://artifacts.apis.io/moia/authentication/moia-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/moia-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/moia/lifecycle/moia-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/moia-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/moia/grpc/moia-type-time-interval.proto
+  title: ''
+  type: Protobuf
+  url: grpc/moia-type-time-interval.proto
+- group: other
+  href: https://artifacts.apis.io/moia/grpc/moia-type-money.proto
+  title: ''
+  type: Protobuf
+  url: grpc/moia-type-money.proto
+- group: other
+  href: https://artifacts.apis.io/moia/grpc/moia-type-latlon.proto
+  title: ''
+  type: Protobuf
+  url: grpc/moia-type-latlon.proto
+- group: other
+  href: https://artifacts.apis.io/moia/grpc/moia-type-latlon-with-heading.proto
+  title: ''
+  type: Protobuf
+  url: grpc/moia-type-latlon-with-heading.proto
+- group: auth
+  href: https://artifacts.apis.io/moia/well-known/moia-ride-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/moia-ride-security.txt
 - group: other
   href: https://artifacts.apis.io/moia/vendors/moia-vendors.yml
   title: ''
@@ -73,10 +142,6 @@ common:
   title: ''
   type: Hosts
   url: hosts/moia-hosts.yml
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.moia.io/en-US/terms
 - group: operate
   title: ''
   type: Support
@@ -84,11 +149,15 @@ common:
 - group: commercial
   title: ''
   type: PrivacyPolicy
-  url: https://www.moia.io/en-US/privacy-statement
+  url: https://www.moia.io/de-DE/datenschutzerklaerung
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.moia.io/de-DE/blog
 - group: company
   title: ''
   type: Newsroom
-  url: https://www.moia.io/en-US/news
+  url: https://www.moia.io/de-DE/news
 - group: docs
   title: ''
   type: Documentation
@@ -136,56 +205,51 @@ common:
   title: ''
   type: DataLicense
   url: data-license/moia-data-license.yml
-coverage:
-  checked: '2026-11-17'
-  detail: The help.moia.io documentation site provides only HTML pages without an OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract.
-  evidence:
-  - status: 200
-    url: https://help.moia.io/hc/de
-  reason: no-machine-readable-spec
-  state: unreadable
 created: '2026-10-13'
 description: MOIA America is an autonomous mobility solutions provider that develops and operates self‑driving vehicle services for cities and businesses. Based in Belmont, California, MOIA offers a turnkey platform combining autonomous vehicle technology, mobility‑as‑a‑service software, and operational support to expand transportation access, improve community connectivity, and advance sustainable urban mobility. The company conducts on‑road testing in multiple U.S. markets, including Los Angeles, Austin, and Orlando, and partners with municipalities to shape the future of mobility.
 image: https://www.moia.io/dist/assets/images/sharing-image.jpg
 layout: provider
-modified: '2026-10-13'
+modified: '2026-12-03'
 name: MOIA
 nav: Providers
 network: true
-overview: 'MOIA is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Autonomous Mobility, Ridepooling, Transportation, Cities, and Software.
+overview: 'MOIA is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Autonomous Mobility, Ridepooling, Transportation, Cities, and Software.
 
 
-  MOIA''s developer surface includes support, documentation, and 17 more developer resources.'
-random_paper: 6
+  The MOIA catalog on APIs.io includes 1 event-driven AsyncAPI specification.
+
+
+  MOIA''s developer surface includes changelog, sandbox, authentication, support, engineering blog, documentation, and 24 more developer resources.'
+random_paper: 2
 score:
-  band: emerging
-  composite: 20.0
+  band: developing
+  composite: 39.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.68
+      contribution: 0.98
       facet: regulatory
       mean: 15.1
-      score: 19.6
+      score: 21.6
       weight: 0.15
-    base: 19.34
+    base: 38.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.01
+    uncapped: 39.4
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 32.0
+    artifact_dirs: 23
+    catalog_earned: 37.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 83.0
+    catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.8
   facets:
-    access_clarity: 31.9
+    access_clarity: 23.4
     contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 23.8
-    discoverability: 69.6
-    operational_transparency: 9.5
+    contract_quality: 39.0
+    developer_ergonomics: 60.5
+    discoverability: 78.6
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -193,7 +257,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 20.0
+  previous_composite: 40.2
   provenance:
     mcp: derived
   regulatory:
@@ -201,9 +265,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 21.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -211,6 +275,10 @@ score:
     reason: no_specs
 screenshot: https://apis.io/screenshots/moia/moia-2026-11-03T135804.png
 security:
+- kind: authentication
+  name: MOIA Authentication
+  slug: moia-authentication
+  summary_line: 2 schemes
 - kind: domain-security
   name: MOIA Domain Security
   slug: moia-domain-security

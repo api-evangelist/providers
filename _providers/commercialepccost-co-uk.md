@@ -37,6 +37,11 @@ apis:
   slug: commercialepccost-co-uk-mcp-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/commercialepccost-co-uk/capabilities/commercialepccost-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/commercialepccost-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/commercialepccost-co-uk/agentic-access/commercialepccost-co-uk-agentic-access.yml
   title: ''
@@ -213,12 +218,12 @@ overview: 'Commercial EPC Cost publishes 1 API contract, indexed on the [APIs.io
   The Commercial EPC Cost catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Commercial EPC Cost''s developer surface includes authentication, support, and 31 more developer resources.'
+  Commercial EPC Cost''s developer surface includes authentication, support, and 32 more developer resources.'
 plans:
 - name: Commercial EPC Cost Plans Pricing
   plan_count: 2
   slug: commercialepccost-co-uk-plans-pricing
-random_paper: 15
+random_paper: 5
 rate_limits:
 - limit_count: 1
   name: Commercial EPC Cost Rate Limits

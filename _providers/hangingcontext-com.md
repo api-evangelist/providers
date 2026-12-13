@@ -11,12 +11,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -39,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.5
-  scored_at: '2026-11-28'
+  score: 40.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -77,6 +80,11 @@ apis:
   slug: hangingcontext-com-stories-api
 artifact_total: 16
 common:
+- group: other
+  href: https://artifacts.apis.io/hangingcontext-com/capabilities/hangingcontext-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/hangingcontext-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/hangingcontext-com/agentic-access/hangingcontext-com-agentic-access.yml
   title: ''
@@ -171,6 +179,10 @@ common:
   title: ''
   type: Website
   url: https://hangingcontext.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://hangingcontext.com/.well-known/agent-skills/index.json
 created: '2026-11-10'
 description: Hanging Context provides fresh, AI‑generated stories that turn the latest Synorb manifests into readable narratives. Updated every 12 hours, each claim links back to its original source, ensuring provenance and traceability for agents and developers.
 image: https://hangingcontext.com/card.a2d60fe7.png
@@ -213,8 +225,8 @@ overview: 'Hanging Context publishes 1 API contract, indexed on the [APIs.io](ht
   The Hanging Context catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Hanging Context''s developer surface includes pricing, API reference, and 18 more developer resources.'
-random_paper: 23
+  Hanging Context''s developer surface includes pricing, API reference, and 20 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -230,7 +242,7 @@ rules:
   slug: hangingcontext-com-rules
 score:
   band: thin
-  composite: 34.4
+  composite: 34.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -245,22 +257,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.63
+    base: 35.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.43
+    uncapped: 33.97
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
-    access_clarity: 25.5
+    access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 71.2
-    developer_ergonomics: 7.1
+    developer_ergonomics: 13.3
     discoverability: 86.7
     operational_transparency: 0.0
   previous_composite: 34.4
@@ -279,12 +291,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/hangingcontext-com/hangingcontext-com-2026-12-08T213833.png
 security:
 - kind: domain-security
   name: Hanging Context Domain Security

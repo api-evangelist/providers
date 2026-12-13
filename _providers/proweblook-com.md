@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.1
-  scored_at: '2026-11-28'
+  score: 48.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -56,50 +58,160 @@ apis:
   baseurl_source: declared
   description: Account management and balance
   name: proweblook-com Account API
+  phrasing_intents:
+  - id: checkBalance
+    intent: Check my API credit balance
+    question: How many WhatsApp verification credits do I have left?
+  phrasing_ops: 1
   slug: proweblook-com-account-api
 - baseURL: https://proweblook.com/api/v1
   baseurl_source: declared
   description: AI/LLM brand visibility auditing
   name: proweblook-com AI Audit API
+  phrasing_intents:
+  - id: runAudit
+    intent: Run an AI visibility audit
+    question: How do I see how AI models like ChatGPT and Claude recommend my brand?
+  - id: getAudit
+    intent: Get full AI visibility audit results
+    question: Where can I read the full AI visibility audit results?
+  - id: getAuditSummary
+    intent: Get an AI visibility audit summary
+    question: Can I get a quick summary of my AI visibility audit?
+  phrasing_ops: 3
   slug: proweblook-com-ai-audit-api
 - baseURL: https://proweblook.com/api/v1
   baseurl_source: declared
   description: Email address verification
   name: proweblook-com Email API
+  phrasing_intents:
+  - id: verifyEmailLookup
+    intent: Check an email address for deliverability
+    question: Is this email address valid and deliverable?
+  - id: verifyEmail
+    intent: Legacy email deliverability check
+    question: Is there a legacy endpoint for checking an email address?
+  - id: verifyEmailCronCompatible
+    intent: Cron-compatible email verification
+    question: Is there a cron-friendly version of the email check?
+  phrasing_ops: 3
   slug: proweblook-com-email-api
 - baseURL: https://proweblook.com/api/v1
   baseurl_source: declared
   description: IP address geolocation
   name: proweblook-com IP API
+  phrasing_intents:
+  - id: checkGeoIP
+    intent: Look up geolocation for an IP address
+    question: What country, ISP and timezone is an IP address in?
+  - id: checkGeoIPCompatible
+    intent: Look up geolocation via the legacy path
+    question: Is there an older compatible endpoint for Geo IP lookups?
+  phrasing_ops: 2
   slug: proweblook-com-ip-api
 - baseURL: https://proweblook.com/api/v1
   baseurl_source: declared
   description: Phone number validation and caller identification
   name: proweblook-com Phone API
+  phrasing_intents:
+  - id: validatePhoneNumberGet
+    intent: Validate and enrich a phone number
+    question: How do I check whether a phone number is valid and get its country and carrier?
+  - id: validatePhoneNumberPost
+    intent: Validate a phone number with a JSON body
+    question: Can I send a phone number validation request in a JSON body instead of the query string?
+  - id: callerIdLookup
+    intent: Look up a caller ID by phone number
+    question: How do I find out who owns a phone number?
+  phrasing_ops: 3
   slug: proweblook-com-phone-api
 - baseURL: https://proweblook.com/api/v1
   baseurl_source: declared
   description: Social media scraping (Reddit, X/Twitter, LinkedIn), Google SERP, and URL scrape
   name: proweblook-com Scraping API
+  phrasing_intents:
+  - id: searchReddit
+    intent: Search public Reddit, X or LinkedIn posts
+    question: How do I search a subreddit for a keyword?
+  - id: scrapeRedditPost
+    intent: Extract a Reddit, X or LinkedIn post
+    question: How do I pull the full text and comments from a Reddit post?
+  - id: searchTwitter
+    intent: Search posts on X (Twitter)
+    question: Can I search posts on X for a keyword and get engagement metrics?
+  - id: scrapeTwitterPost
+    intent: Extract a full X (Twitter) post
+    question: How do I get the full text, author and engagement metrics of a single X post?
+  - id: scrapeTwitterComments
+    intent: Extract comments on an X (Twitter) post
+    question: How do I get the replies to a specific X post?
+  - id: scrapeUrl
+    intent: Scrape a URL for content and a screenshot
+    question: How do I scrape a webpage and get its markdown, HTML and links in one call?
+  - id: googleSerp
+    intent: Get Google Search results
+    question: How do I get Google's organic search results for a keyword?
+  phrasing_ops: 7
   slug: proweblook-com-scraping-api
 - baseURL: https://proweblook.com/api/v1
   baseurl_source: declared
   description: Blacklist and spam scoring
   name: proweblook-com Security API
+  phrasing_intents:
+  - id: checkBlacklistMonolith
+    intent: Check an IP, domain or URL against spam sources
+    question: Is this IP address on any spam blacklists?
+  - id: checkBlacklist
+    intent: Check if a phone or email is on a blacklist
+    question: Is this phone number on any blacklists?
+  - id: checkSpam
+    intent: Score an email subject or body for spam
+    question: How spammy is an email subject or body on a 0-100 scale?
+  phrasing_ops: 3
   slug: proweblook-com-security-api
 - baseURL: https://proweblook.com/api/v1
   baseurl_source: declared
   conformant_ops: 1
   description: System health and status
   name: proweblook-com System API
+  phrasing_intents:
+  - id: getStatus
+    intent: Check whether the ProWebLook API is up
+    question: Is the ProWebLook API currently running?
+  phrasing_ops: 1
   slug: proweblook-com-system-api
 - baseURL: https://proweblook.com/api/v1
   baseurl_source: declared
   description: WhatsApp number verification, including lookup-host validation and batch
   name: proweblook-com Whats App API
+  phrasing_intents:
+  - id: checkWhatsAppNumber
+    intent: Check WhatsApp presence without messaging
+    question: Does a WhatsApp number exist without sending it a message?
+  - id: sendWhatsAppMessage
+    intent: Send a WhatsApp message
+    question: How do I send a text message to a WhatsApp number?
+  - id: validateWhatsApp
+    intent: Check WhatsApp presence and business status
+    question: Is a phone number a WhatsApp user and does it have a business profile?
+  - id: validateWhatsAppPost
+    intent: Validate WhatsApp number with a POST body
+    question: Can I send a WhatsApp validation request in a JSON body?
+  - id: submitWhatsAppBatch
+    intent: Submit a batch of WhatsApp numbers for validation
+    question: How do I validate up to 1,000 WhatsApp numbers at once?
+  - id: pollWhatsAppBatch
+    intent: Poll a WhatsApp batch validation
+    question: How do I check the results of a WhatsApp batch validation?
+  phrasing_ops: 6
   slug: proweblook-com-whats-app-api
-artifact_total: 25
+artifact_total: 24
 common:
+- group: other
+  href: https://artifacts.apis.io/proweblook-com/capabilities/proweblook-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/proweblook-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/proweblook-com/agentic-access/proweblook-com-agentic-access.yml
   title: ''
@@ -257,6 +369,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/proweblook-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.proweblook.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.proweblook.com/.well-known/skills/index.json
 created: '2026-10-31'
 description: ProWebLook provides a versatile API toolkit for real-time verification of phone numbers, WhatsApp contacts, caller ID, email addresses, and IP/geolocation data. Their platform offers flexible pricing, extensive documentation, and developer tools to enhance communication security and user experience across global markets.
 image: https://proweblook.com/upload/7c772ed5ff95dc565c4a884ff0173b2e.png
@@ -302,7 +422,7 @@ overview: 'proweblook-com publishes 1 API contract, indexed on the [APIs.io](htt
   The proweblook-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  proweblook-com''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 27 more developer resources.'
+  proweblook-com''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 30 more developer resources.'
 random_paper: 0
 rate_limits:
 - limit_count: 0
@@ -321,21 +441,16 @@ rules:
     info: 3
     warn: 7
   slug: proweblook-com-rules
-scopes:
-- name: proweblook-com Scopes
-  scope_count: 0
-  slug: proweblook-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 52.7
+  composite: 50.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -343,22 +458,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.42
+    base: 51.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.71
+    uncapped: 50.86
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 43
     catalog_earned: 54.2
     catalog_earned_first_party: 0.0
     catalog_gap: 60.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.8
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
     contract_quality: 64.5
-    developer_ergonomics: 77.9
+    developer_ergonomics: 76.0
     discoverability: 66.7
     operational_transparency: 4.8
   needs_work:
@@ -383,9 +498,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

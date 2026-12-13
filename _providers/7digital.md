@@ -12,20 +12,21 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -33,16 +34,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-28'
+  score: 34.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -167,7 +169,11 @@ apis:
   description: Resolve an end-user's country from an IP address.
   name: 7digital IP Lookup API
   slug: 7digital-ip-lookup-api
-artifact_total: 309
+artifact_total: 315
+asyncapis:
+- description: ''
+  name: 7Digital Webhooks
+  slug: 7digital-webhooks
 collections:
 - collection_type: postman
   name: 7digital Artists API
@@ -314,6 +320,80 @@ collections:
   name: 7digital Artists Users API
   slug: open-7digital-users-api
 common:
+- group: design
+  href: https://artifacts.apis.io/7digital/rules/7digital-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/7digital-rules.yml
+- group: design
+  href: https://artifacts.apis.io/7digital/rules/7digital-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/7digital-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/7digital/json-ld/7digital-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/7digital-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/7digital/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/7digital/asyncapi/7digital-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/7digital-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/7digital/data-model/7digital-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/7digital-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/7digital/changelog/7digital-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/7digital-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/7digital/errors/7digital-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/7digital-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/7digital/conformance/7digital-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/7digital-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/7digital/llms/7digital-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/7digital-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/7digital/well-known/7digital-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/7digital-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/7digital/hosts/7digital-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/7digital-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/7digital/vendors/7digital-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/7digital-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/7digital/packages/7digital-packages.yml
+  title: ''
+  type: Packages
+  url: packages/7digital-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://uk.7digital.com/signup?return=
 - group: operate
   title: ''
   type: IssueTracker
@@ -426,6 +506,14 @@ common:
   title: ''
   type: FinOps
   url: finops/7digital-finops.yml
+coverage:
+  checked: '2026-12-06'
+  detail: 7digital provides music download services and does not expose a public API; attempts to fetch specs from api.7digital.com and developer subdomains returned no contract.
+  evidence:
+  - status: 200
+    url: https://api.7digital.com
+  reason: not-a-software-company
+  state: none
 created: '2026-05-28'
 description: 7digital (now operating as MassiveMusic following a corporate pivot toward Songtradr-affiliated business music services) is a B2B music platform that licenses a 100M+ track music catalogue and provides the streaming, download-delivery, royalty-reporting, and content-ingestion infrastructure that powers music services for fitness apps, social-media platforms, background-music providers, interactive-radio products, music stores, and subscription streaming services. The API surface is split into a classic REST API (v1.2) and a modern MassiveMusic Streaming Platform API, both signed with OAuth 1.0 and gated behind a commercial agreement.
 examples:
@@ -1060,6 +1148,10 @@ jsonld:
   name: 7Digital Api Context
   property_count: 69
   slug: 7digital-api-context
+- class_count: 56
+  name: 7Digital Context
+  property_count: 100
+  slug: 7digital-context
 - class_count: 35
   name: 7Digital Streaming Platform Context
   property_count: 75
@@ -1072,15 +1164,15 @@ network: true
 overview: '7digital is listed with 23 APIs on the [APIs.io](https://apis.io/) network, including Artists API, Basket API, Catalogue API, and 20 more. Tagged areas include Music, Streaming, Licensing, Catalogue, and B2B.
 
 
-  The 7digital catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
+  The 7digital catalog on APIs.io includes 1 event-driven AsyncAPI specification, 3 JSON-LD contexts, and 2 Spectral governance rulesets.
 
 
-  7digital''s developer surface includes authentication, documentation, getting-started guide, API reference, changelog, FAQ, support, and 19 more developer resources.'
+  7digital''s developer surface includes changelog, signup flow, authentication, documentation, getting-started guide, API reference, FAQ, and 34 more developer resources.'
 plans:
 - name: 7digital Plans Pricing
   plan_count: 1
   slug: 7digital-plans-pricing
-random_paper: 9
+random_paper: 5
 rate_limits:
 - limit_count: 7
   name: 7digital Rate Limits
@@ -1110,8 +1202,8 @@ rules:
     warn: 15
   slug: 7digital-rules
 score:
-  band: thin
-  composite: 38.7
+  band: developing
+  composite: 39.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1120,52 +1212,63 @@ score:
       mean: 15.1
       score: 14.7
       weight: 0.15
+    - against: base
+      contribution: -4.51
+      facet: open_source
+      score: 0.0
+      weight: 0.1
     - against: peer mean
       contribution: -0.71
       facet: upsert
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 39.51
+    base: 45.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.74
+    uncapped: 39.85
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 37
     catalog_earned: 70.4
     catalog_earned_first_party: 0.0
     catalog_gap: 44.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
-    access_clarity: 12.8
-    contract_governance: 27.3
-    contract_quality: 31.7
-    developer_ergonomics: 66.7
-    discoverability: 71.4
-    operational_transparency: 40.5
+    access_clarity: 23.4
+    contract_governance: 31.8
+    contract_quality: 36.8
+    developer_ergonomics: 66.9
+    discoverability: 78.6
+    operational_transparency: 47.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
+  open_source:
+    applies: true
+    score: 0.0
   previous_composite: 38.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 25
       marker_coverage: 100.0
       total: 25
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -1180,6 +1283,16 @@ security:
   name: 7digital Domain Security
   slug: 7digital-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: 7digital-basket-checkout
+  slug: 7digital-basket-checkout
+- name: 7digital-create-playlist-with-tracks
+  slug: 7digital-create-playlist-with-tracks
+- name: 7digital-search-and-fetch-release
+  slug: 7digital-search-and-fetch-release
+- name: 7digital-user-signup-and-authenticate
+  slug: 7digital-user-signup-and-authenticate
 slug: 7digital
 solutions:
 - description: End-to-end recipe for a lean-back retail / hospitality music product.

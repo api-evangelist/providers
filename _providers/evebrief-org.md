@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,87 +48,97 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.2
-  scored_at: '2026-11-28'
+  score: 43.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
-  name: EveBrief Agentic Access
+  name: EveBrief Risk Oracle Agentic Access
   operation_count: 30
   slug: evebrief-org-agentic-access
   summary_line: 30 operations · 13 acting
 api_count: 2
 apis:
-- description: 'Agent2Agent (A2A) protocol surface: an agent card at https://oracle.evebrief.org/.well-known/agent-card.json (protocolVersion 0.3.0, JSONRPC transport, version 0.1.0, provider "openclaw / evm-lab") ad'
-  name: onchain-risk-oracle A2A Agent
+- description: 'Agent2Agent (A2A) surface of EveBrief Risk Oracle: an agent card at https://oracle.evebrief.org/.well-known/agent-card.json (provider EveBrief Risk Oracle, https://evebrief.org) advertising the on-cha'
+  name: EveBrief Risk Oracle A2A Agent
   slug: onchain-risk-oracle-a2a-agent
 - baseURL: https://oracle.evebrief.org
   baseurl_source: declared
-  description: The Healthz API from openclaw / evm-lab — 1 operation(s) for healthz.
-  name: openclaw / evm-lab Healthz API
+  description: The Healthz API from EveBrief Risk Oracle, for healthz.
+  name: EveBrief Risk Oracle Healthz API
   slug: evebrief-org-healthz-api
 - baseURL: https://oracle.evebrief.org
   baseurl_source: declared
-  description: The .well Known API from openclaw / evm-lab — 3 operation(s) for .well known.
-  name: openclaw / evm-lab .well Known API
+  description: The .well Known API from EveBrief Risk Oracle, for .well known.
+  name: EveBrief Risk Oracle .well Known API
   slug: evebrief-org-well-known-api
 - baseURL: https://oracle.evebrief.org
   baseurl_source: declared
-  description: The Base API from EveBrief — 1 operation(s) for base.
-  name: EveBrief Base API
+  description: The Base API from EveBrief, for base.
+  name: EveBrief Risk Oracle Base API
   slug: evebrief-org-base-api
 - baseURL: https://oracle.evebrief.org
   baseurl_source: declared
-  description: The Changelog API from EveBrief — 1 operation(s) for changelog.
-  name: EveBrief Changelog API
+  description: The Changelog API from EveBrief, for changelog.
+  name: EveBrief Risk Oracle Changelog API
   slug: evebrief-org-changelog-api
 - baseURL: https://oracle.evebrief.org
   baseurl_source: declared
-  description: The Check API from EveBrief — 1 operation(s) for check.
-  name: EveBrief Check API
+  description: The Check API from EveBrief, for check.
+  name: EveBrief Risk Oracle Check API
   slug: evebrief-org-check-api
 - baseURL: https://oracle.evebrief.org
   baseurl_source: declared
-  description: The EveBrief Risk Oracle (ERO) API from EveBrief — 1 operation(s) for evebrief risk oracle (ero).
-  name: EveBrief EveBrief Risk Oracle (ERO) API
+  description: The EveBrief Risk Oracle (ERO) API from EveBrief, for evebrief risk oracle (ero).
+  name: EveBrief Risk Oracle (ERO) API
   slug: evebrief-org-evebrief-risk-oracle-ero-api
 - baseURL: https://oracle.evebrief.org
   baseurl_source: declared
-  description: The Mcp API from EveBrief — 1 operation(s) for mcp.
-  name: EveBrief MCP API
+  description: Remote MCP server (Streamable HTTP, JSON-RPC) at https://oracle.evebrief.org/mcp, registered in the official MCP Registry as org.evebrief.oracle/risk-check. Exposes check_address (paid per call via x4
+  name: EveBrief Risk Oracle MCP Server
   slug: evebrief-org-mcp-api
 - baseURL: https://oracle.evebrief.org
   baseurl_source: declared
-  description: The Preview API from EveBrief — 1 operation(s) for preview.
-  name: EveBrief Preview API
+  description: The Preview API from EveBrief, for preview.
+  name: EveBrief Risk Oracle Preview API
   slug: evebrief-org-preview-api
 - baseURL: https://oracle.evebrief.org
   baseurl_source: declared
-  description: The Privacy API from EveBrief — 1 operation(s) for privacy.
-  name: EveBrief Privacy API
+  description: The Privacy API from EveBrief, for privacy.
+  name: EveBrief Risk Oracle Privacy API
   slug: evebrief-org-privacy-api
 - baseURL: https://oracle.evebrief.org
   baseurl_source: declared
-  description: The Solana API from EveBrief — 1 operation(s) for solana.
-  name: EveBrief Solana API
+  description: The Solana API from EveBrief, for solana.
+  name: EveBrief Risk Oracle Solana API
   slug: evebrief-org-solana-api
 - baseURL: https://oracle.evebrief.org
   baseurl_source: declared
-  description: The Terms API from EveBrief — 1 operation(s) for terms.
-  name: EveBrief Terms API
+  description: The Terms API from EveBrief, for terms.
+  name: EveBrief Risk Oracle Terms API
   slug: evebrief-org-terms-api
 - baseURL: https://oracle.evebrief.org
   baseurl_source: declared
-  description: The Xrpl API from EveBrief — 7 operation(s) for xrpl.
-  name: EveBrief Xrpl API
+  description: The Xrpl API from EveBrief, for xrpl.
+  name: EveBrief Risk Oracle Xrpl API
   slug: evebrief-org-xrpl-api
 - baseURL: https://oracle.evebrief.org/
   baseurl_source: declared
   description: The Onchain Risk Oracle API from EveBrief, for onchain risk oracle.
-  name: EveBrief Onchain Risk Oracle API
+  name: EveBrief Risk Oracle Onchain Risk Oracle API
   slug: evebrief-org-onchain-risk-oracle-api
-artifact_total: 25
+- baseURL: https://oracle.evebrief.org
+  baseurl_source: declared
+  description: The Stats API from EveBrief Risk Oracle, for stats.
+  name: EveBrief Risk Oracle Stats API
+  slug: evebrief-org-stats-api
+artifact_total: 26
 common:
+- group: other
+  href: https://artifacts.apis.io/evebrief-org/capabilities/evebrief-org-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/evebrief-org-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/evebrief-org/rules/evebrief-org-rules.yml
   title: ''
@@ -216,6 +228,10 @@ common:
   title: ''
   type: Website
   url: https://evebrief.org/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/evebriefriskoracle
 - group: company
   title: ''
   type: Blog
@@ -283,9 +299,17 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://evebrief.org/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://oracle.evebrief.org/.well-known/agent-skills/index.json
 created: '2026-09-19'
-description: 'openclaw / evm-lab is the operator name on an A2A agent card served from oracle.evebrief.org, a subdomain of evebrief.org. The apex site is EveBrief, a waitlist-stage market and competitor intelligence briefing product for boutique agencies and independent consultants (indicative tiers Free / $19 / $39 a month; no API of its own). The oracle subdomain runs onchain-risk-oracle: a pay-per-task agent that checks an EVM address (eth, base, bsc, arb, op, polygon) against a curated rug-pull feed (114,110 records at probe time) and returns a none / low / high / critical risk verdict with labels, reasons and evidence. It is published as an A2A 0.3.0 JSON-RPC agent at https://oracle.evebrief.org/ (agent card at /.well-known/agent-card.json and the legacy /.well-known/agent.json), gated by x402 v2 payment of 0.01 RLUSD on the XRP Ledger mainnet through the t54 facilitator, and described by a FastAPI-generated OpenAPI 3.1.0 at /openapi.json with Swagger UI at /docs and ReDoc at /redoc.
-  The card''s provider.url credits the OpenClaw open-source agent framework (github.com/openclaw/openclaw); that organization is the software the agent runs on, not this operator.'
+description: 'EveBrief Risk Oracle (ERO) is a pay-per-call on-chain risk check for EVM and Solana tokens and wallets, built for AI agents and served from oracle.evebrief.org. Given a token, deployer or wallet address it returns a none / low / high / critical verdict with reasons and evidence, separating findings confirmed on-chain (rug pulls with the buyers'' loss, liquidity pulls to the deployer, linked transactions) from heuristic signals such as rug-factory networks, linked wallets, possible fakes and copycats of known tokens, and, with deep=true, live contract red flags. Each check is paid per call over x402 v2: RLUSD on the XRP Ledger, USDC on Base, or USDC/USDT on Solana; an unpaid request returns HTTP 402 with the payment terms. The service publishes an OpenAPI 3.1 contract at https://oracle.evebrief.org/openapi.json, an x402 discovery document at /.well-known/x402, an A2A agent card, and a remote MCP server at https://oracle.evebrief.org/mcp listed in the official MCP Registry as
+  org.evebrief.oracle/risk-check. The apex evebrief.org site is the landing page of the risk oracle.'
 image: https://evebrief.org/og.png
 jsonld:
 - class_count: 2
@@ -294,45 +318,45 @@ jsonld:
   slug: evebrief-org-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at oracle.evebrief.org.
-  name: EveBrief MCP Server
-  slug: evebrief-org-hosted-mcp-yml
-modified: '2026-09-19'
-name: EveBrief
+- description: Remote MCP server at oracle.evebrief.org; 3 tools listed.
+  name: EveBrief Risk Oracle (ERO) MCP server
+  slug: evebrief-risk-oracle-ero-mcp-server
+modified: '2026-12-06'
+name: EveBrief Risk Oracle
 nav: Providers
 network: true
-overview: 'EveBrief publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including openclaw / evm-lab Healthz API, openclaw / evm-lab .well Known API, Base API, and 11 more. Tagged areas include Agents, A2A, x402, XRPL, and Blockchain.
+overview: 'EveBrief Risk Oracle publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Healthz API, .well Known API, Base API, and 12 more. Tagged areas include Agents, A2A, x402, XRPL, and Blockchain.
 
 
-  The EveBrief catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The EveBrief Risk Oracle catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  EveBrief''s developer surface includes changelog, pricing, engineering blog, documentation, API reference, and 28 more developer resources.'
+  EveBrief Risk Oracle''s developer surface includes changelog, pricing, engineering blog, documentation, API reference, and 32 more developer resources.'
 plans:
-- name: EveBrief Plans Pricing
-  plan_count: 1
+- name: EveBrief Risk Oracle Plans Pricing
+  plan_count: 3
   slug: evebrief-org-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: EveBrief Rate Limits
+  name: EveBrief Risk Oracle Rate Limits
   slug: evebrief-org-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 79
+  effective_rule_count: 88
   extends:
   - spectral:oas
-  name: EveBrief API Rules
-  rule_count: 38
+  name: EveBrief Risk Oracle API Rules
+  rule_count: 47
   severity_counts:
-    error: 35
+    error: 39
     hint: 0
     info: 1
-    warn: 2
+    warn: 7
   slug: evebrief-org-rules
 score:
   band: developing
-  composite: 42.0
+  composite: 44.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -347,33 +371,33 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.32
+    base: 43.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.02
+    uncapped: 44.29
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 55.8
-    catalog_earned_first_party: 8.0
-    catalog_gap: 59.3
+    artifact_dirs: 32
+    catalog_earned: 59.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.8
+  delta: 0.5
   facets:
-    access_clarity: 42.6
+    access_clarity: 51.1
     contract_governance: 35.6
-    contract_quality: 52.4
-    developer_ergonomics: 20.8
+    contract_quality: 52.6
+    developer_ergonomics: 20.3
     discoverability: 81.7
-    operational_transparency: 23.8
-  previous_composite: 33.2
+    operational_transparency: 28.6
+  previous_composite: 43.8
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 92.3
+      callable: 92.9
       derived: 0
-      marker_coverage: 7.7
-      total: 13
+      marker_coverage: 14.3
+      total: 14
     mcp: first-party
     skills: derived
   regulatory:
@@ -382,29 +406,29 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: rising
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/evebrief-org/evebrief-org-2026-10-11T104312.png
 security:
 - kind: authentication
-  name: EveBrief Authentication
+  name: EveBrief Risk Oracle Authentication
   slug: evebrief-org-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: EveBrief Domain Security
+  name: EveBrief Risk Oracle Domain Security
   slug: evebrief-org-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: EveBrief Vulnerability Disclosure
+  name: EveBrief Risk Oracle Vulnerability Disclosure
   slug: evebrief-org-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2
 skills:
-- name: check-an-evm-address-for-rug-pull-risk-paid-a2a-x402-on-xrpl
+- name: check-an-address-for-on-chain-risk-with-ero
   slug: evebrief-org-onchain-risk-check
 - name: risk-check
   slug: evebrief-org-risk-check
@@ -421,6 +445,8 @@ tags:
 - Fraud Prevention
 - Risk Management
 - Agent-Native
-- Market Intelligence
+- MCP
+- Solana
+- Base
 website: https://evebrief.org/
 ---

@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.7
-  scored_at: '2026-11-28'
+  score: 59.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 5
@@ -56,72 +58,328 @@ apis:
   baseurl_source: declared
   description: The Account API from Ads Lighthouse — 6 operation(s) for account.
   name: Ads Lighthouse Account API
+  phrasing_intents:
+  - id: get_account
+    intent: Check plan, usage and rate limit
+    question: How much check allowance do I have left this month?
+  - id: get_time_zone
+    intent: Get my personal time zone
+    question: Which time zone does the app show dates and times in for me?
+  - id: update_time_zone
+    intent: Change my personal time zone
+    question: How do I change the time zone my dates and times are shown in?
+  - id: get_theme
+    intent: Get my personal theme
+    question: Is my app appearance set to light, dark or system?
+  - id: update_theme
+    intent: Change my personal theme
+    question: How do I switch the app appearance to dark mode?
+  - id: list_accounts
+    intent: List accounts this credential can use
+    question: Which accounts can this API key access?
+  - id: get_account_overview
+    intent: Get plan limits, subscription and forecast
+    question: What is my plan's subscription status and when does it end?
+  - id: get_email_preferences
+    intent: Get my email preferences
+    question: Which product emails and the newsletter am I subscribed to?
+  phrasing_ops: 9
   slug: adslighthouse-account-api
 - baseURL: https://adslighthouse.com/api/v1
   baseurl_source: declared
   description: The Alerts API from Ads Lighthouse — 6 operation(s) for alerts.
   name: Ads Lighthouse Alerts API
+  phrasing_intents:
+  - id: list_alert_events
+    intent: List alerts fired across the account
+    question: Which competitor ads have been detected across my account this week?
+  - id: list_alert_rules
+    intent: List alert rules configured in the account
+    question: What alert rules are set up for my account?
+  - id: create_alert_rule
+    intent: Create an alert rule
+    question: How do I get a Slack notification when a competitor starts advertising?
+  - id: get_alert_rule
+    intent: Get one alert rule
+    question: Where is a particular alert rule sending its notifications?
+  - id: update_alert_rule
+    intent: Enable, disable or change an alert rule
+    question: How do I pause an alert rule without deleting it?
+  - id: delete_alert_rule
+    intent: Delete an alert rule and its history
+    question: How do I permanently remove an alert rule?
+  - id: send_test_alert
+    intent: Send a test alert through an alert rule
+    question: How do I check that my webhook endpoint receives alerts correctly?
+  - id: rotate_webhook_secret
+    intent: Replace a webhook rule's signing secret
+    question: How do I rotate the signing secret on a webhook alert rule?
+  phrasing_ops: 9
   slug: adslighthouse-alerts-api
 - baseURL: https://adslighthouse.com/api/v1
   baseurl_source: declared
   description: The Checks API from Ads Lighthouse — 2 operation(s) for checks.
   name: Ads Lighthouse Checks API
+  phrasing_intents:
+  - id: run_realtime_check
+    intent: Run an on-demand check of keywords
+    question: How do I check my brand's keywords on demand across devices and locations?
+  - id: list_check_activity
+    intent: List a project's recent checks
+    question: What background checks and queued searches has my project run recently?
+  - id: get_check_status
+    intent: Check progress of an on-demand run
+    question: How many searches of my on-demand check have completed?
+  phrasing_ops: 3
   slug: adslighthouse-checks-api
 - baseURL: https://adslighthouse.com/api/v1
   baseurl_source: declared
   description: The Google API from Ads Lighthouse — 4 operation(s) for google.
   name: Ads Lighthouse Google API
+  phrasing_intents:
+  - id: list_google_connections
+    intent: List Google Ads and Search Console connections
+    question: Which Google Ads or Search Console connections exist in my project?
+  - id: list_google_accounts
+    intent: List Google accounts a connection can read
+    question: Which Google Ads accounts or Search Console sites can a connection read?
+  - id: run_google_ads_report
+    intent: Run a Google Ads keyword or search terms report
+    question: How do I get keyword performance from Google Ads for a date range?
+  - id: run_search_console_report
+    intent: Run a Search Console report
+    question: How do I get organic search clicks and impressions for a site?
+  phrasing_ops: 4
   slug: adslighthouse-google-api
 - baseURL: https://adslighthouse.com/api/v1
   baseurl_source: declared
   description: The Keywords API from Ads Lighthouse — 4 operation(s) for keywords.
   name: Ads Lighthouse Keywords API
+  phrasing_intents:
+  - id: list_keywords
+    intent: List keywords monitored in a project
+    question: Which keywords is my project tracking and how many ads have shown for each?
+  - id: add_keywords
+    intent: Add keywords to a project
+    question: How do I add new keywords to a project?
+  - id: remove_keywords
+    intent: Stop monitoring several keywords
+    question: How do I stop tracking up to 100 keywords at once?
+  - id: remove_keyword
+    intent: Stop monitoring one keyword
+    question: How do I stop tracking a single keyword?
+  - id: get_keyword_report
+    intent: Get a keyword's ad and check report
+    question: How many ads and checks has one keyword had?
+  - id: list_keyword_ads
+    intent: List advertisers or ads for a keyword
+    question: Who is advertising for a keyword and how many times?
+  phrasing_ops: 6
   slug: adslighthouse-keywords-api
 - baseURL: https://fastgpu.co
   baseurl_source: contract
   description: Match an AI workload to the cheapest live GPU that can run it. No key required.
   name: Ads Lighthouse Matching API
+  phrasing_intents:
+  - id: match_workload
+    intent: Find the cheapest GPU to run a job
+    question: What is the cheapest GPU setup to serve Llama 3 70B?
+  phrasing_ops: 1
   slug: adslighthouse-matching-api
 - baseURL: https://adslighthouse.com/api/v1
   baseurl_source: declared
   description: The Observations API from Ads Lighthouse — 2 operation(s) for observations.
   name: Ads Lighthouse Observations API
+  phrasing_intents:
+  - id: list_observations
+    intent: List paid ads found in monitoring checks
+    question: Which paid ads did my monitoring checks find for a keyword?
+  - id: list_organic_observations
+    intent: List organic search results
+    question: What organic results did my monitoring checks capture?
+  phrasing_ops: 2
   slug: adslighthouse-observations-api
 - baseURL: https://adslighthouse.com/api/v1
   baseurl_source: declared
   description: The Policy API from Ads Lighthouse — 8 operation(s) for policy.
   name: Ads Lighthouse Policy API
+  phrasing_intents:
+  - id: list_policy_rules
+    intent: List a project's policy rules
+    question: Which forbidden terms, promo codes and position limits are set up in my policy rules?
+  - id: create_policy_rule
+    intent: Create a policy rule
+    question: How do I block ads that mention certain forbidden terms?
+  - id: get_policy_rule
+    intent: Get one policy rule
+    question: What parameters does a specific policy rule use?
+  - id: update_policy_rule
+    intent: Rename, pause or reconfigure a policy rule
+    question: How do I pause a policy rule without deleting it?
+  - id: delete_policy_rule
+    intent: Delete a policy rule
+    question: How do I remove a policy rule I no longer use?
+  - id: preview_policy_rule
+    intent: Preview a draft rule against saved checks
+    question: Will a draft policy rule catch any ads before I save it?
+  - id: evaluate_policy_rules
+    intent: Re-run policy rules against saved checks
+    question: How do I re-evaluate every enabled policy rule against older saved checks?
+  - id: list_policy_cases
+    intent: List policy cases
+    question: Which policy cases are open or assigned to me?
+  phrasing_ops: 12
   slug: adslighthouse-policy-api
 - baseURL: https://fastgpu.co
   baseurl_source: contract
   conformant_ops: 2
   description: Live GPU rental prices, cheapest first. /api/v1/gpus needs no key.
   name: Ads Lighthouse Prices API
+  phrasing_intents:
+  - id: list_gpu_prices
+    intent: Compare cheapest live GPU prices
+    question: Which cloud provider rents an H100 for the least per GPU-hour right now?
+  - id: list_gpu_fixings
+    intent: List daily GPU price fixings
+    question: What did GPU prices fix at each day this week?
+  - id: list_gpu_availability
+    intent: Check how often a GPU is actually rentable
+    question: How often could a B200 be rented over the last 30 days?
+  - id: get_gpu_price_risk
+    intent: Get GPU price volatility and spread
+    question: How volatile are GPU prices over the last 30 days?
+  - id: list_aws_capacity_blocks
+    intent: List AWS Capacity Block offers
+    question: When can I start a block of H100s and what would it cost?
+  - id: list_price_changes
+    intent: List GPU price changes
+    question: Has a provider changed its GPU price recently?
+  - id: get_gpu_offers
+    intent: Get every live GPU offer
+    question: Can I get the full live feed of GPU offers for a dashboard?
+  phrasing_ops: 7
   slug: adslighthouse-prices-api
 - baseURL: https://adslighthouse.com/api/v1
   baseurl_source: declared
   description: The Projects API from Ads Lighthouse — 5 operation(s) for projects.
   name: Ads Lighthouse Projects API
+  phrasing_intents:
+  - id: list_projects
+    intent: List the account's projects
+    question: Which brands am I monitoring across my account?
+  - id: create_project
+    intent: Create a project and start its first checks
+    question: How do I start monitoring a brand for the first time?
+  - id: get_project_details
+    intent: Get a project's configuration and data coverage
+    question: What default market and locations does a project use?
+  - id: update_project
+    intent: Change a project's monitoring settings
+    question: Can I change the keywords a project monitors?
+  - id: delete_project
+    intent: Permanently delete a project and its data
+    question: How do I delete a project and its saved observations?
+  - id: preview_check_demand
+    intent: Forecast checks and allowance for a proposed change
+    question: Will a proposed project configuration fit my plan's limits?
+  - id: get_monitoring_options
+    intent: List markets, engines and schedules available for projects
+    question: Which markets and search engines can I configure a project with?
+  - id: search_locations
+    intent: Find cities and regions available for monitoring
+    question: Which cities can I monitor in a given country?
+  phrasing_ops: 8
   slug: adslighthouse-projects-api
 - baseURL: https://adslighthouse.com/api/v1
   baseurl_source: declared
   description: The Redirect chains API from Ads Lighthouse — 2 operation(s) for redirect chains.
   name: Ads Lighthouse Redirect chains API
+  phrasing_intents:
+  - id: trace_redirects
+    intent: Trace a saved ad destination
+    question: How do I inspect the redirect path of a saved ad destination?
+  - id: list_redirect_chains
+    intent: List redirect chains for a project
+    question: Which redirect chains did my ads follow in the last 30 days?
+  - id: get_redirect_chain
+    intent: Get one redirect chain
+    question: What happened on each hop of a specific redirect chain?
+  phrasing_ops: 3
   slug: adslighthouse-redirect-chains-api
 - baseURL: https://adslighthouse.com/api/v1
   baseurl_source: declared
   description: The Reports API from Ads Lighthouse — 25 operation(s) for reports.
   name: Ads Lighthouse Reports API
+  phrasing_intents:
+  - id: list_advertisers
+    intent: List domains seen advertising on monitored searches
+    question: Which domains have shown ads on my brand's monitored keywords?
+  - id: list_affiliate_findings
+    intent: List affiliate IDs found behind brand-using ads
+    question: Which affiliate IDs have been found behind ads that use my brand?
+  - id: get_analytics
+    intent: Get chart-ready paid-search and Shopping aggregates
+    question: What are the paid-search and Shopping aggregates for my project?
+  - id: get_summary
+    intent: Get headline numbers for a project
+    question: What are the headline numbers for my project over a window?
+  - id: get_timeseries
+    intent: Chart advertiser visibility over time
+    question: How has visibility of a particular advertiser changed over time?
+  - id: get_advertiser
+    intent: Get metrics for one advertiser
+    question: What are the metrics for a specific advertiser on my monitored searches?
+  - id: list_competitors
+    intent: List competitors in a project's ad results
+    question: Who ranks ahead of me as an advertiser on my project's monitored keywords?
+  - id: set_advertiser_classification
+    intent: Classify an advertiser as a competitor or other
+    question: How do I mark an advertiser as a competitor?
+  phrasing_ops: 26
   slug: adslighthouse-reports-api
 - baseURL: https://fastgpu.co
   baseurl_source: contract
   description: Launch and manage GPUs through FastGPU (API key required).
   name: Ads Lighthouse Router API
+  phrasing_intents:
+  - id: router_launch
+    intent: Route and provision a GPU instance
+    question: How do I launch a GPU instance that runs my training job?
+  - id: router_list_instances
+    intent: List my GPU instances and wallet balance
+    question: Which GPU instances am I running and how much is left in my wallet?
+  - id: router_get_instance
+    intent: Get one GPU instance's status and connection
+    question: Where do I get the connection URL for a GPU instance once it's running?
+  - id: router_terminate
+    intent: Terminate a GPU instance
+    question: How do I stop a GPU instance and settle the wallet?
+  phrasing_ops: 4
   slug: adslighthouse-router-api
 - baseURL: https://adslighthouse.com/api/v1
   baseurl_source: declared
   description: The Team API from Ads Lighthouse — 5 operation(s) for team.
   name: Ads Lighthouse Team API
+  phrasing_intents:
+  - id: list_team
+    intent: List team members and invitations
+    question: Who are the members of my account and what roles do they hold?
+  - id: invite_team_member
+    intent: Invite someone to the account
+    question: How do I invite a colleague to join my account?
+  - id: resend_invitation
+    intent: Resend an open invitation
+    question: How do I send an invitation link again to someone who hasn't accepted?
+  - id: cancel_invitation
+    intent: Revoke an open invitation
+    question: How do I cancel an invitation that hasn't been accepted yet?
+  - id: change_member_role
+    intent: Promote or demote a team member
+    question: How do I make a member an admin?
+  - id: remove_team_member
+    intent: Remove someone from the account
+    question: How do I remove a colleague from my account?
+  phrasing_ops: 6
   slug: adslighthouse-team-api
 artifact_total: 27
 common:
@@ -357,7 +615,7 @@ plans:
 - name: Ads Lighthouse Price Estimates
   plan_count: 0
   slug: adslighthouse-price-estimates
-random_paper: 18
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -373,7 +631,7 @@ rules:
   slug: adslighthouse-rules
 score:
   band: strong
-  composite: 62.7
+  composite: 60.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -388,9 +646,9 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 56.44
+    base: 53.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.65
+    uncapped: 60.09
   coverage:
     artifact_dirs: 35
     catalog_earned: 57.0
@@ -398,12 +656,12 @@ score:
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.6
   facets:
     access_clarity: 93.6
     contract_governance: 19.7
     contract_quality: 59.1
-    developer_ergonomics: 49.4
+    developer_ergonomics: 36.6
     discoverability: 66.7
     operational_transparency: 31.0
   needs_work:
@@ -429,8 +687,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

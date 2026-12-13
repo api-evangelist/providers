@@ -46,7 +46,7 @@ overview: 'mcp.json is profiled on the [APIs.io](https://apis.io/) network. Tagg
 
 
   mcp.json''s developer surface includes engineering blog, documentation, and 3 more developer resources.'
-random_paper: 1
+random_paper: 23
 screenshot: https://apis.io/screenshots/mcp-json/mcp-json-2026-06-20T185109.png
 security:
 - kind: domain-security

@@ -35,6 +35,11 @@ apis:
   slug: exitvo-com-mcp-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/exitvo-com/capabilities/exitvo-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/exitvo-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/exitvo-com/agentic-access/exitvo-com-agentic-access.yml
   title: ''
@@ -167,12 +172,12 @@ overview: 'Exitvo publishes 1 API contract, indexed on the [APIs.io](https://api
   The Exitvo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Exitvo''s developer surface includes support, pricing, authentication, and 21 more developer resources.'
+  Exitvo''s developer surface includes support, pricing, authentication, and 22 more developer resources.'
 plans:
 - name: Exitvo Plans Pricing
   plan_count: 2
   slug: exitvo-com-plans-pricing
-random_paper: 21
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 90

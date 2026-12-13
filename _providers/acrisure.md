@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 13.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Hosted Model Context Protocol server operated by Acrisure at https://api.acrisure.com/v1/mcp. Production and live, protected by Microsoft Entra ID via an authorization-code + PKCE flow carrying the si
@@ -188,7 +190,7 @@ overview: 'Acrisure is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   Acrisure''s developer surface includes engineering blog, product news, support, signup flow, authentication, and 17 more developer resources.'
-random_paper: 4
+random_paper: 22
 scopes:
 - name: Acrisure Scopes
   scope_count: 2
@@ -205,9 +207,9 @@ score:
       mean: 16.6
       score: 42.1
       weight: 0.15
-    base: 19.82
+    base: 19.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.64
+    uncapped: 23.56
   coverage:
     artifact_dirs: 14
     catalog_earned: 37.0
@@ -220,7 +222,7 @@ score:
     access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 76.7
     operational_transparency: 4.8
   jurisdiction:
@@ -240,8 +242,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 42.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

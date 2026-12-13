@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.2
-  scored_at: '2026-11-28'
+  score: 22.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 2
@@ -356,7 +358,7 @@ apis:
     question: What lab samples were taken in a soil sampling set?
   phrasing_ops: 6
   slug: soiloptix-v3-sets-api
-artifact_total: 42
+artifact_total: 41
 common:
 - group: other
   href: https://artifacts.apis.io/soiloptix/capabilities/soiloptix-capability-edges.yml
@@ -546,7 +548,7 @@ overview: 'SoilOptix publishes 1 API contract, indexed on the [APIs.io](https://
 
 
   SoilOptix''s developer surface includes signup flow and 21 more developer resources.'
-random_paper: 15
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -560,21 +562,16 @@ rules:
     info: 1
     warn: 2
   slug: soiloptix-rules
-scopes:
-- name: SoilOptix Scopes
-  scope_count: 0
-  slug: soiloptix-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 37.2
+  composite: 35.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: -0.36
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 12.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -582,9 +579,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.75
+    base: 36.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.15
+    uncapped: 35.62
   coverage:
     artifact_dirs: 33
     catalog_earned: 62.8
@@ -592,12 +589,12 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 38.3
     contract_governance: 22.0
     contract_quality: 67.1
-    developer_ergonomics: 11.3
+    developer_ergonomics: 11.0
     discoverability: 67.9
     operational_transparency: 4.8
   needs_work:
@@ -622,9 +619,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 12.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: served
+    cli: na
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 57.6
-  scored_at: '2026-11-28'
+  score: 57.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -77,8 +79,18 @@ apis:
   description: Health and uptime evidence
   name: Agent Nexus Reliability API
   slug: agentnexus-app-reliability-api
-artifact_total: 15
+artifact_total: 16
 common:
+- group: other
+  href: https://artifacts.apis.io/agentnexus-app/capabilities/agentnexus-app-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/agentnexus-app-capability-edges.yml
+- group: build
+  href: https://artifacts.apis.io/agentnexus-app/integrations/agentnexus-app-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/agentnexus-app-integration-edges.yml
 - group: agent
   href: https://artifacts.apis.io/agentnexus-app/agentic-access/agentnexus-app-agentic-access.yml
   title: ''
@@ -273,6 +285,9 @@ json_schemas:
 - name: Entry
   property_count: 16
   slug: agentnexus-app-entry
+- name: HealthReceiptResult
+  property_count: 11
+  slug: agentnexus-app-health-receipt-result
 jsonld:
 - class_count: 5
   name: Agentnexus App Context
@@ -283,7 +298,7 @@ mcp_servers:
 - description: Remote MCP server at agentnexus.app.
   name: Agent Nexus MCP Server
   slug: agentnexus-app-mcp-yml
-modified: '2026-11-01'
+modified: '2026-12-02'
 name: Agent Nexus
 nav: Providers
 network: true
@@ -293,7 +308,7 @@ overview: 'Agent Nexus publishes 1 API contract, indexed on the [APIs.io](https:
   The Agent Nexus catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Agent Nexus'' developer surface includes authentication, documentation, sandbox, API reference, pricing, getting-started guide, signup flow, and 32 more developer resources.'
+  Agent Nexus'' developer surface includes authentication, documentation, sandbox, API reference, pricing, getting-started guide, signup flow, and 34 more developer resources.'
 plans:
 - name: Agent Nexus Plans Pricing
   plan_count: 3
@@ -301,20 +316,20 @@ plans:
 random_paper: 0
 rules:
 - authorship: generated
-  effective_rule_count: 102
+  effective_rule_count: 103
   extends:
   - spectral:oas
   name: Agent Nexus API Rules
-  rule_count: 61
+  rule_count: 62
   severity_counts:
-    error: 59
+    error: 58
     hint: 0
     info: 1
-    warn: 1
+    warn: 3
   slug: agentnexus-app-rules
 score:
   band: strong
-  composite: 59.6
+  composite: 60.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -329,22 +344,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.36
+    base: 59.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.62
+    uncapped: 60.93
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 30
     catalog_earned: 71.2
     catalog_earned_first_party: 12.0
     catalog_gap: 43.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 68.1
-    developer_ergonomics: 58.9
+    contract_quality: 74.4
+    developer_ergonomics: 57.6
     discoverability: 85.0
     operational_transparency: 23.8
   needs_work:
@@ -353,14 +368,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 59.6
+  previous_composite: 61.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 4
     mcp: first-party
     skills: derived
@@ -370,12 +385,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/agentnexus-app/agentnexus-app-2026-12-08T091745.png
 security:
 - kind: authentication
   name: Agent Nexus Authentication

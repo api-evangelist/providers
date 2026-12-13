@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.9
-  scored_at: '2026-11-28'
+  score: 32.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -59,41 +61,81 @@ apis:
   baseurl_source: declared
   description: The Auth API from feedico-io — 1 operation(s) for auth.
   name: feedico-io Auth API
+  phrasing_intents:
+  - id: authLogin
+    intent: Log in and get a session JWT
+    question: How do I get a session token to call the authenticated API?
+  phrasing_ops: 1
   slug: feedico-io-auth-api
 - baseURL: https://partner.feedico.io
   baseurl_source: declared
   description: The Catalog API from feedico-io — 1 operation(s) for catalog.
   name: feedico-io Catalog API
+  phrasing_intents:
+  - id: listPartnerCoupons
+    intent: List partner coupons with tracked links
+    question: Where do I get tracked coupon links to share with my users?
+  phrasing_ops: 1
   slug: feedico-io-catalog-api
 - baseURL: https://api.feedico.io
   baseurl_source: declared
   description: Your account coupons (`POST /api/v1/me/coupons`).
   name: feedico-io Coupons API
+  phrasing_intents:
+  - id: meCoupons
+    intent: List my coupons
+    question: Which coupons are available to me?
+  phrasing_ops: 1
   slug: feedico-io-coupons-api
 - baseURL: https://api.feedico.io
   baseurl_source: declared
   description: Your connected merchant programmes (`POST /api/v1/me/networks`).
   name: feedico-io Firms API
+  phrasing_intents:
+  - id: meNetworks
+    intent: List my connected firms
+    question: Which firms am I connected to?
+  phrasing_ops: 1
   slug: feedico-io-firms-api
 - baseURL: https://api.feedico.io
   baseurl_source: declared
   description: Cross-tenant aggregated firms, coupons, and products (`POST /api/v1/catalog/*`). No `offerUrl`.
   name: feedico-io Global catalogue API
+  phrasing_intents:
+  - id: catalogProducts
+    intent: List products from the global catalogue
+    question: Which products are in the global catalogue?
+  phrasing_ops: 1
   slug: feedico-io-global-catalogue-api
 - baseURL: https://api.feedico.io
   baseurl_source: declared
   description: The Health API from feedico-io — 1 operation(s) for health.
   name: feedico-io Health API
+  phrasing_intents:
+  - id: health
+    intent: Check the proxy health
+    question: Is the Feedico proxy up?
+  phrasing_ops: 1
   slug: feedico-io-health-api
 - baseURL: https://api.feedico.io
   baseurl_source: declared
   description: Your account product feed (`POST /api/v1/me/products`). Includes `images[]`.
   name: feedico-io Products API
+  phrasing_intents:
+  - id: meProducts
+    intent: List my products
+    question: Which products are available to me?
+  phrasing_ops: 1
   slug: feedico-io-products-api
 - baseURL: https://api.feedico.io
   baseurl_source: declared
   description: The User API from feedico-io — 1 operation(s) for user.
   name: feedico-io User API
+  phrasing_intents:
+  - id: me
+    intent: Get the user behind an API token
+    question: How do I authenticate a request to Feedico with my API token?
+  phrasing_ops: 1
   slug: feedico-io-user-api
 artifact_total: 27
 common:
@@ -299,7 +341,7 @@ plans:
 - name: feedico-io Plans Pricing
   plan_count: 5
   slug: feedico-io-plans-pricing
-random_paper: 18
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: feedico-io Rate Limits
@@ -319,7 +361,7 @@ rules:
   slug: feedico-io-rules
 score:
   band: developing
-  composite: 50.7
+  composite: 50.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -334,22 +376,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.9
+    base: 50.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.71
+    uncapped: 50.43
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 61.8
     catalog_earned_first_party: 12.0
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 54.1
-    developer_ergonomics: 61.2
+    developer_ergonomics: 59.8
     discoverability: 71.7
     operational_transparency: 0.0
   needs_work:
@@ -375,8 +417,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

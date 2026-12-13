@@ -25,24 +25,23 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: verified
+    event_surface_described: true
     idempotency: verified
     markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 59.2
-  scored_at: '2026-11-28'
+  score: 55.4
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 55
   human_in_the_loop: 0
@@ -339,7 +338,7 @@ modified: '2026-11-18'
 name: Mailrith
 nav: Providers
 network: true
-overview: 'Mailrith publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Analytics API, Automations API, Broadcasts API, and 17 more. Tagged areas include Email Marketing, Automation, Software-as-a-Service, Marketing, and Platform.
+overview: 'Mailrith publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Automations API, Broadcasts API, and 17 more. Tagged areas include Email Marketing, Automation, Software-as-a-Service, Marketing, and Platform.
 
 
   The Mailrith catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -350,7 +349,7 @@ plans:
 - name: Mailrith Plans Pricing
   plan_count: 11
   slug: mailrith-com-plans-pricing
-random_paper: 0
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -365,8 +364,8 @@ rules:
     warn: 11
   slug: mailrith-com-rules
 score:
-  band: strong
-  composite: 58.4
+  band: developing
+  composite: 54.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -375,15 +374,9 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    - against: peer mean
-      contribution: 2.62
-      facet: upsert
-      mean: 7.06
-      score: 33.3
-      weight: 0.1
-    base: 53.52
+    base: 51.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.44
+    uncapped: 54.16
   coverage:
     artifact_dirs: 23
     catalog_earned: 74.8
@@ -391,15 +384,13 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 76.1
+    contract_quality: 70.8
     developer_ergonomics: 54.8
-    discoverability: 85.0
+    discoverability: 81.7
     operational_transparency: 16.7
-  previous_composite: 58.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -415,12 +406,12 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   upsert:
-    applies: true
-    score: 33.3
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 security:
 - kind: authentication
   name: Mailrith Authentication

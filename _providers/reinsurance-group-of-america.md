@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -30,8 +31,9 @@ agent_readiness:
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: documented
+    openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.8
-  scored_at: '2026-11-28'
+  score: 0.6
+  scored_at: '2026-12-12'
 api_count: 4
 apis:
 - description: AURA NEXT is RGA's SaaS-based automated underwriting decision management platform powered by 40+ years of underwriting expertise. The API enables insurance carriers to integrate real-time underwriting
@@ -58,6 +60,47 @@ apis:
   slug: rga-central-portal
 artifact_total: 15
 common:
+- group: design
+  href: https://artifacts.apis.io/reinsurance-group-of-america/rules/reinsurance-group-of-america-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/reinsurance-group-of-america-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/reinsurance-group-of-america/json-ld/reinsurance-group-of-america-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/reinsurance-group-of-america-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/reinsurance-group-of-america/vocabulary/reinsurance-group-of-america-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/reinsurance-group-of-america-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/reinsurance-group-of-america/hosts/reinsurance-group-of-america-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/reinsurance-group-of-america-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/reinsurance-group-of-america/vendors/reinsurance-group-of-america-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/reinsurance-group-of-america-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.rgare.com/our-company/responsibility/policies-and-governance-center/policy-and-rights/legal-notice-and-terms-of-use
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.rgare.com/our-company/responsibility/policies-and-governance-center/policy-and-rights/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.rgare.com/our-company/media
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.rgare.com/our-company/leadership
 - group: commercial
   href: https://artifacts.apis.io/reinsurance-group-of-america/plans/reinsurance-group-of-america-plans-pricing.yml
   title: ''
@@ -110,34 +153,6 @@ common:
   title: ''
   type: Website
   url: https://en.wikipedia.org/wiki/Reinsurance_Group_of_America
-- group: docs
-  title: ''
-  type: JSONSchema
-  url: https://raw.githubusercontent.com/api-evangelist/reinsurance-group-of-america/refs/heads/main/json-schema/reinsurance-group-of-america-underwriting-decision-schema.json
-- group: docs
-  title: ''
-  type: JSONSchema
-  url: https://raw.githubusercontent.com/api-evangelist/reinsurance-group-of-america/refs/heads/main/json-schema/reinsurance-group-of-america-health-score-schema.json
-- group: design
-  title: ''
-  type: JSONStructure
-  url: https://raw.githubusercontent.com/api-evangelist/reinsurance-group-of-america/refs/heads/main/json-structure/reinsurance-group-of-america-underwriting-decision-structure.json
-- group: design
-  title: ''
-  type: JSONLD
-  url: https://raw.githubusercontent.com/api-evangelist/reinsurance-group-of-america/refs/heads/main/json-ld/reinsurance-group-of-america-context.jsonld
-- group: design
-  title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/reinsurance-group-of-america/refs/heads/main/vocabulary/reinsurance-group-of-america-vocabulary.yml
-- group: build
-  title: ''
-  type: Examples
-  url: https://raw.githubusercontent.com/api-evangelist/reinsurance-group-of-america/refs/heads/main/examples/reinsurance-group-of-america-underwriting-decision-example.json
-- group: build
-  title: ''
-  type: Examples
-  url: https://raw.githubusercontent.com/api-evangelist/reinsurance-group-of-america/refs/heads/main/examples/reinsurance-group-of-america-health-score-example.json
 - group: auth
   href: https://artifacts.apis.io/reinsurance-group-of-america/security/reinsurance-group-of-america-domain-security.yml
   title: ''
@@ -168,6 +183,14 @@ common:
   title: ''
   type: DomainSecurity
   url: security/reinsurance-group-of-america-domain-security.yml
+coverage:
+  checked: '2026-12-11'
+  detail: OpenAPI spec endpoints on api.rgare.com returned no response, and no other contract formats were found.
+  evidence:
+  - status: no response
+    url: https://api.rgare.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2025-01-01'
 description: Reinsurance Group of America (RGA) is a leading global provider of life and health reinsurance and financial solutions, serving clients in more than 70 countries. RGA is the only global reinsurance company focused exclusively on life and health solutions. The company provides reinsurance, automated underwriting platforms, digital health data scoring, and financial risk management solutions to insurance carriers worldwide.
 examples:
@@ -213,7 +236,7 @@ overview: 'Reinsurance Group of America is listed with 4 APIs on the [APIs.io](h
   The Reinsurance Group of America catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Reinsurance Group of America''s developer surface includes documentation, code examples, and 24 more developer resources.'
+  Reinsurance Group of America''s developer surface includes documentation and 27 more developer resources.'
 plans:
 - name: Reinsurance Group of America Plans Pricing
   plan_count: 1
@@ -234,7 +257,7 @@ press:
 - date: ''
   title: Reinsurance Group of America Reports Fourth Quarter Results
   url: https://investor.rgare.com/news-releases/news-release-details/reinsurance-group-america-reports-fourth-quarter-results-16?mobile=1
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: Reinsurance Group of America Rate Limits
@@ -253,43 +276,44 @@ rules:
   slug: reinsurance-group-of-america-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 15.2
+  composite: 18.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.83
+      contribution: -0.78
       facet: regulatory
       mean: 16.6
-      score: 4.4
+      score: 11.4
       weight: 0.15
-    base: 16.99
+    base: 18.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.16
+    uncapped: 17.98
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 21
     catalog_earned: 51.8
     catalog_earned_first_party: 0.0
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.8
   facets:
-    access_clarity: 4.3
+    access_clarity: 21.3
     contract_governance: 23.5
-    contract_quality: 15.7
-    developer_ergonomics: 9.5
-    discoverability: 62.5
+    contract_quality: 7.9
+    developer_ergonomics: 9.3
+    discoverability: 66.1
     operational_transparency: 9.5
   previous_composite: 15.2
-  provenance: null
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 4.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 11.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -300,7 +324,7 @@ security:
 - kind: domain-security
   name: Reinsurance Group of America Domain Security
   slug: reinsurance-group-of-america-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: reinsurance-group-of-america
 tags:
 - Financial Services

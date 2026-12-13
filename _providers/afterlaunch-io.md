@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-28'
+  score: 37.8
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Public API for AfterLaunch product automation
@@ -192,6 +194,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/afterlaunch-io-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://afterlaunch.io/.well-known/skills/index.json
 created: '2026-10-31'
 description: AfterLaunch offers an organic growth engine for AI search and SEO that scans a website and returns ranked growth moves to improve visibility on Google and leading AI search engines. The service connects to a user’s AI agent and provides free scans, recommendations, and tools such as an AI crawlability checker and entity check. It is aimed at founders and businesses that want to increase AI‑driven discovery of their products.
 image: https://afterlaunch.io/opengraph-image-pwu6ef/v3?2bfc49a6cb33939a
@@ -215,12 +221,12 @@ overview: 'AfterLaunch publishes 1 API contract, indexed on the [APIs.io](https:
   The AfterLaunch catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AfterLaunch''s developer surface includes pricing, documentation, API reference, and 26 more developer resources.'
+  AfterLaunch''s developer surface includes pricing, documentation, API reference, and 27 more developer resources.'
 plans:
 - name: AfterLaunch Plans Pricing
   plan_count: 2
   slug: afterlaunch-io-plans-pricing
-random_paper: 22
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -236,7 +242,7 @@ rules:
   slug: afterlaunch-io-rules
 score:
   band: thin
-  composite: 37.5
+  composite: 38.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -251,22 +257,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.65
+    base: 38.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.46
+    uncapped: 38.6
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 55.8
     catalog_earned_first_party: 8.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
     contract_quality: 36.5
-    developer_ergonomics: 23.8
+    developer_ergonomics: 29.5
     discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
@@ -285,12 +291,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/afterlaunch-io/afterlaunch-io-2026-12-08T091511.png
 security:
 - kind: domain-security
   name: AfterLaunch Domain Security

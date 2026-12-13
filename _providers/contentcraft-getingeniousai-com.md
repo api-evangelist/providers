@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,17 +36,18 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.1
-  scored_at: '2026-11-28'
+  score: 20.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -53,15 +55,14 @@ agentic_access:
   operation_count: 3
   slug: contentcraft-getingeniousai-com-agentic-access
   summary_line: 3 operations · 1 acting
-api_count: 2
+api_count: 1
 apis:
-- description: API for ContentCraft AI platform
+- baseURL: https://contentcraft.getingeniousai.com
+  baseurl_source: declared
+  description: 'REST API for ContentCraft AI, Ingenious AI''s content production platform: compose a content-production prompt from a real prompt template, check service health and read API usage for the calling key. '
   name: ContentCraft API
   slug: contentcraft-api
-- description: Automated decision-making notice kit API
-  name: ADMT API
-  slug: admt-api
-artifact_total: 9
+artifact_total: 8
 common:
 - group: agent
   href: https://artifacts.apis.io/contentcraft-getingeniousai-com/skills/_index.yml
@@ -166,7 +167,7 @@ common:
 - group: docs
   title: ''
   type: Documentation
-  url: https://contentcraft.getingeniousai.com/openapi.json
+  url: https://contentcraft.getingeniousai.com/docs
 - group: commercial
   title: ''
   type: Pricing
@@ -187,11 +188,11 @@ created: '2026-11-17'
 description: ContentCraft AI, operating under the Ingenious AI brand, provides an AI‑powered content generation platform for creators. It offers tools for keyword research, hook generation, viral autopsy, continuity management, and compliance assistance, helping users produce and publish content efficiently while meeting emerging AI regulations.
 image: https://contentcraft.getingeniousai.com/static/hub-master.jpg
 layout: provider
-modified: '2026-11-17'
+modified: '2026-12-04'
 name: ContentCraft AI (Ingenious AI)
 nav: Providers
 network: true
-overview: 'ContentCraft AI (Ingenious AI) is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include AI Content Generation, Keyword Research, Content Production, Marketing Tools, and Compliance.
+overview: 'ContentCraft AI (Ingenious AI) publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: ContentCraft API. Tagged areas include AI Content Generation, Keyword Research, Content Production, Marketing Tools, and Compliance.
 
 
   The ContentCraft AI (Ingenious AI) catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -202,23 +203,23 @@ plans:
 - name: ContentCraft AI (Ingenious AI) Plans Pricing
   plan_count: 5
   slug: contentcraft-getingeniousai-com-plans-pricing
-random_paper: 1
+random_paper: 7
 rules:
 - authorship: generated
-  effective_rule_count: 79
+  effective_rule_count: 82
   extends:
   - spectral:oas
   name: ContentCraft AI (Ingenious AI) API Rules
-  rule_count: 38
+  rule_count: 41
   severity_counts:
-    error: 36
+    error: 39
     hint: 0
     info: 1
     warn: 1
   slug: contentcraft-getingeniousai-com-rules
 score:
-  band: thin
-  composite: 35.8
+  band: developing
+  composite: 47.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -227,22 +228,28 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 33.53
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.82
+    uncapped: 47.87
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.5
+  delta: -0.9
   facets:
     access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 0.0
-    developer_ergonomics: 46.9
+    contract_quality: 51.9
+    developer_ergonomics: 45.8
     discoverability: 83.9
     operational_transparency: 9.5
   needs_work:
@@ -251,10 +258,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 31.3
+  previous_composite: 48.8
   provenance:
     agentic_access: derived
     conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 100.0
+      total: 1
     mcp: derived
     skills: unknown
   regulatory:
@@ -263,13 +275,12 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
   name: ContentCraft AI (Ingenious AI) Authentication

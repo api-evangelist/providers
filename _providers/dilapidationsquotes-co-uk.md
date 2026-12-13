@@ -33,6 +33,11 @@ apis:
   slug: dilapidationsquotes-co-uk-mcp-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/dilapidationsquotes-co-uk/capabilities/dilapidationsquotes-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/dilapidationsquotes-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/dilapidationsquotes-co-uk/agentic-access/dilapidationsquotes-co-uk-agentic-access.yml
   title: ''
@@ -186,12 +191,12 @@ overview: 'Dilapidations Quotes publishes 1 API contract, indexed on the [APIs.i
   The Dilapidations Quotes catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Dilapidations Quotes'' developer surface includes authentication, support, and 26 more developer resources.'
+  Dilapidations Quotes'' developer surface includes authentication, support, and 27 more developer resources.'
 plans:
 - name: Dilapidations Quotes Plans Pricing
   plan_count: 0
   slug: dilapidationsquotes-co-uk-plans-pricing
-random_paper: 4
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Dilapidations Quotes Rate Limits

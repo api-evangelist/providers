@@ -119,7 +119,7 @@ plans:
 - name: SMTP Plans Pricing
   plan_count: 3
   slug: smtp-plans-pricing
-random_paper: 10
+random_paper: 4
 rate_limits:
 - limit_count: 5
   name: SMTP Rate Limits

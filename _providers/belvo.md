@@ -15,13 +15,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,7 +37,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: false
+    oss_agent_tooling: na
+    pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.6
-  scored_at: '2026-11-28'
+  score: 41.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 0
@@ -370,7 +372,7 @@ plans:
 - name: Belvo Price Estimates
   plan_count: 0
   slug: belvo-price-estimates
-random_paper: 16
+random_paper: 4
 rate_limits:
 - limit_count: 3
   name: Belvo Rate Limits
@@ -390,7 +392,7 @@ rules:
   slug: belvo-rules
 score:
   band: developing
-  composite: 43.1
+  composite: 43.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -405,9 +407,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 41.92
+    base: 42.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.07
+    uncapped: 43.3
   coverage:
     artifact_dirs: 21
     catalog_earned: 59.5
@@ -415,12 +417,12 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.2
   facets:
     access_clarity: 40.4
     contract_governance: 13.6
-    contract_quality: 65.6
-    developer_ergonomics: 32.1
+    contract_quality: 67.1
+    developer_ergonomics: 31.4
     discoverability: 66.1
     operational_transparency: 21.4
   jurisdiction:
@@ -428,22 +430,22 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 41.8
+  previous_composite: 43.1
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 77.1
-      total: 48
+      marker_coverage: 100.0
+      total: 37
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 14.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

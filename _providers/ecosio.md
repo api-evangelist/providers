@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: platform
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-28'
+  score: 33.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -60,54 +62,175 @@ apis:
   baseurl_source: declared
   description: Methods for retrieving approval request statuses
   name: ecosio Approval Request Status API
+  phrasing_intents:
+  - id: getStatus
+    intent: Check a management approval request
+    question: Has my management approval request been approved?
+  phrasing_ops: 1
   slug: ecosio-approval-request-status-api
 - baseURL: https://api.test.ecosio-hub.com
   baseurl_source: declared
   description: The Archive messages API from ecosio — 3 operation(s) for archive messages.
   name: ecosio Archive messages API
+  phrasing_intents:
+  - id: create-archive
+    intent: Archive EDI messages matching a pattern
+    question: How do I archive all EDI messages sent to the Integration Hub?
+  - id: getApiV1ArchivesByArchiveId
+    intent: Check an archive request's status
+    question: Has my archive request finished processing?
+  - id: getApiV1DownloadsByArchiveId
+    intent: Download an archived archive
+    question: How do I download the archived files once the archive request is done?
+  phrasing_ops: 3
   slug: ecosio-archive-messages-api
 - baseURL: https://api.test.ecosio-hub.com
   baseurl_source: declared
   description: The Check user credentials API from ecosio — 1 operation(s) for check user credentials.
   name: ecosio Check user credentials API
+  phrasing_intents:
+  - id: securityCredentials
+    intent: Check user credentials
+    question: Are my user ID, user key and app key valid?
+  phrasing_ops: 1
   slug: ecosio-check-user-credentials-api
 - baseURL: https://api.test.ecosio-hub.com
   baseurl_source: declared
   description: Methods for managing companies
   name: ecosio Companies API
+  phrasing_intents:
+  - id: getCompany
+    intent: Get a management company
+    question: How do I look up a management company by its ID?
+  - id: updateCompany
+    intent: Rename or reassign a management company
+    question: How do I rename a management company?
+  - id: findCompanies
+    intent: List management companies
+    question: Which management companies exist in the platform?
+  - id: createCompany
+    intent: Create a management company
+    question: How do I add a new management company?
+  phrasing_ops: 4
   slug: ecosio-companies-api
 - baseURL: https://api.test.ecosio-hub.com
   baseurl_source: declared
   description: Methods for managing messaging connectors
   name: ecosio Connectors API
+  phrasing_intents:
+  - id: getConnector
+    intent: Get a connector
+    question: How do I look up a connector by its ID?
+  - id: updateConnector
+    intent: Update a connector
+    question: How do I change the settings of an existing connector?
+  - id: replaceCompanies
+    intent: Replace a connector's companies
+    question: How do I set exactly which companies a connector is linked to?
+  - id: findConnectors
+    intent: List connectors
+    question: Which connectors exist in my account?
+  - id: createConnector
+    intent: Create a connector
+    question: How do I create a new connector?
+  - id: regenerateCredentials
+    intent: Regenerate a connector's credentials
+    question: How do I rotate a connector's credentials?
+  phrasing_ops: 6
   slug: ecosio-connectors-api
 - baseURL: https://api.test.ecosio-hub.com
   baseurl_source: declared
   description: The Deliver messages to the Hub API from ecosio — 3 operation(s) for deliver messages to the hub.
   name: ecosio Deliver messages to the Hub API
+  phrasing_intents:
+  - id: deliverMessage
+    intent: Send a structured message to the Integration Hub
+    question: How do I send an invoice or other structured document from my ERP to ecosio?
+  - id: getStatusOfDeliveredMessage
+    intent: Check the status of a delivered message
+    question: Has my delivered message been processed by the Integration Hub?
+  - id: getAcknowledgement
+    intent: Get the government acknowledgment for an e-invoice
+    question: Did the government accept the e-invoice I sent, and where is the acknowledgment?
+  phrasing_ops: 3
   slug: ecosio-deliver-messages-to-the-hub-api
 - baseURL: https://api.test.ecosio-hub.com
   baseurl_source: declared
   description: The Fetch messages from the Hub API from ecosio — 3 operation(s) for fetch messages from the hub.
   name: ecosio Fetch messages from the Hub API
+  phrasing_intents:
+  - id: getMessageList
+    intent: List messages received from the Integration Hub
+    question: Which messages has the Integration Hub received that I haven't fetched yet?
+  - id: getReceivedMessage
+    intent: Get one message from the Integration Hub
+    question: How do I read the content of a message the Integration Hub received?
+  - id: callback
+    intent: Acknowledge a fetched message
+    question: How do I tell the Integration Hub my message was processed successfully?
+  phrasing_ops: 3
   slug: ecosio-fetch-messages-from-the-hub-api
 - baseURL: https://api.test.ecosio-hub.com
   baseurl_source: declared
   description: The message-controller API from ecosio — 4 operation(s) for message-controller.
   name: ecosio Message Controller API
+  phrasing_intents:
+  - id: getMessageList
+    intent: List messages ready for retrieval
+    question: Which messages are waiting for me to download on Vertex?
+  - id: sendMessage
+    intent: Send a message to the message queue
+    question: How do I send a message to the Vertex message queue?
+  - id: getMessage
+    intent: Retrieve a message's body or status
+    question: What is the status of a message I received?
+  - id: confirm
+    intent: Confirm a message was processed
+    question: How do I confirm a message was processed successfully?
+  - id: getDocuments
+    intent: Download a message's invoice and receipt ZIP
+    question: Where do I download the original invoice and receipt for a message?
+  phrasing_ops: 5
   slug: ecosio-message-controller-api
 - baseURL: https://api.test.ecosio-hub.com
   baseurl_source: declared
   description: The Request the documents for an e-invoice API from ecosio — 1 operation(s) for request the documents for an e-invoice.
   name: ecosio Request the documents for an e-invoice API
+  phrasing_intents:
+  - id: getApiV1DocumentsByMessageId
+    intent: Download documents for an e-invoice
+    question: Where do I get the original invoice and acknowledgment for an e-invoice?
+  phrasing_ops: 1
   slug: ecosio-request-the-documents-for-an-e-invoice-api
 - baseURL: https://api.test.ecosio-hub.com
   baseurl_source: declared
   description: Methods for managing scenarios
   name: ecosio Scenarios API
+  phrasing_intents:
+  - id: getScenarioById
+    intent: Get an applied scenario
+    question: What does a scenario I already applied contain?
+  - id: updateScenario
+    intent: Update an applied scenario
+    question: Can I change an applied scenario after it's been set up?
+  - id: listAppliedScenarios
+    intent: List scenarios applied to a company
+    question: Which scenarios are applied to a company?
+  - id: createScenario
+    intent: Apply a scenario to a company
+    question: How do I apply a scenario to a company?
+  - id: listAvailableScenarios
+    intent: List scenarios available to apply
+    question: Which scenarios can I apply to my companies?
+  phrasing_ops: 5
   slug: ecosio-scenarios-api
 artifact_total: 38
 common:
+- group: other
+  href: https://artifacts.apis.io/ecosio/capabilities/ecosio-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ecosio-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/ecosio/agentic-access/ecosio-agentic-access.yml
   title: ''
@@ -353,12 +476,12 @@ overview: 'ecosio publishes 5 API contracts, indexed on the [APIs.io](https://ap
   The ecosio catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ecosio''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, engineering blog, and 32 more developer resources.'
+  ecosio''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, engineering blog, and 33 more developer resources.'
 plans:
 - name: ecosio Plans Pricing
   plan_count: 0
   slug: ecosio-plans-pricing
-random_paper: 18
+random_paper: 26
 rate_limits:
 - limit_count: 1
   name: ecosio Rate Limits
@@ -382,8 +505,8 @@ scopes:
   slug: ecosio-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 57.7
+  band: developing
+  composite: 53.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -398,24 +521,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.52
+    base: 49.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.73
+    uncapped: 53.02
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 73.8
     catalog_earned_first_party: 8.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -4.7
   facets:
     access_clarity: 23.4
     contract_governance: 35.6
-    contract_quality: 73.5
-    developer_ergonomics: 51.8
+    contract_quality: 74.2
+    developer_ergonomics: 41.3
     discoverability: 78.6
-    operational_transparency: 69.0
+    operational_transparency: 47.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -427,7 +550,7 @@ score:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 80.0
+      callable: 100.0
       derived: 0
       marker_coverage: 10.0
       total: 10
@@ -439,8 +562,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

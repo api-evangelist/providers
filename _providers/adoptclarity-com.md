@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.1
-  scored_at: '2026-11-28'
+  score: 5.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API for Clarity meeting transcription platform
@@ -115,6 +117,14 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://app.adoptclarity.com/static/privacy_policy.html
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.adoptclarity.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.adoptclarity.com/.well-known/skills/index.json
 created: '2026-10-29'
 description: Clarity provides AI‑powered meeting transcription and note‑taking software that captures every detail of conversations, automatically generates follow‑up emails, action items, and insights. The platform integrates with popular CRMs, Slack, and email, offering customizable templates to extract targeted information from calls. Designed for sales, product, fundraising, recruiting, and other teams, Clarity helps users stay engaged during meetings while the AI records and organizes content, ensuring no important point is missed.
 image: https://cdn.prod.website-files.com/66142105e0d1a597f45aef05/679abaa3b59ab6a385ccaef0_Clariry%20thumbnail.png
@@ -130,11 +140,11 @@ network: true
 overview: 'Clarity is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Meeting-Transcription, Productivity, and Sales.
 
 
-  Clarity''s developer surface includes engineering blog, getting-started guide, API reference, documentation, pricing, and 10 more developer resources.'
-random_paper: 22
+  Clarity''s developer surface includes engineering blog, getting-started guide, API reference, documentation, pricing, and 12 more developer resources.'
+random_paper: 8
 score:
   band: emerging
-  composite: 16.8
+  composite: 15.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -143,9 +153,9 @@ score:
       mean: 15.1
       score: 7.3
       weight: 0.15
-    base: 17.97
+    base: 17.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.8
+    uncapped: 15.9
   coverage:
     artifact_dirs: 12
     catalog_earned: 32.0
@@ -153,12 +163,12 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.9
   facets:
-    access_clarity: 25.5
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 31.0
+    developer_ergonomics: 30.7
     discoverability: 66.7
     operational_transparency: 0.0
   needs_work:
@@ -176,8 +186,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

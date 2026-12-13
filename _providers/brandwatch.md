@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.2
-  scored_at: '2026-11-28'
+  score: 38.7
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: 'Query Brandwatch''s content library or imported data to return aggregated statistics and computed analysis. Enables programmatic access to brand mention analytics, sentiment scores, volume trends, and '
@@ -65,36 +67,95 @@ apis:
   baseurl_source: declared
   description: The Client API from Brandwatch — 1 operation(s) for client.
   name: Brandwatch Client API
+  phrasing_intents:
+  - id: retrieving-the-current-client
+    intent: Get information about my client
+    question: Which client am I logged in as?
+  phrasing_ops: 1
   slug: brandwatch-client-api
 - baseURL: https://api.brandwatch.com
   baseurl_source: declared
   description: The Data API from Brandwatch — 2 operation(s) for data.
   name: Brandwatch Data API
+  phrasing_intents:
+  - id: basic-charts-1
+    intent: Chart mentions by two dimensions
+    question: Can I chart Brandwatch mentions over time by country and language?
+  - id: twitter-insights-1
+    intent: Break down Twitter hashtag use
+    question: Which hashtags are trending in my Brandwatch data?
+  phrasing_ops: 2
   slug: brandwatch-data-api
 - baseURL: https://api.brandwatch.com
   baseurl_source: declared
   description: The Me API from Brandwatch — 1 operation(s) for me.
   name: Brandwatch Me API
+  phrasing_intents:
+  - id: the-me-call-1
+    intent: Get my user and client info in one call
+    question: How do I see both my user profile and client details in one Brandwatch Me call?
+  phrasing_ops: 1
   slug: brandwatch-me-api
 - baseURL: https://api.brandwatch.com
   baseurl_source: declared
   description: The Project API from Brandwatch — 1 operation(s) for project.
   name: Brandwatch Project API
+  phrasing_intents:
+  - id: creating-location-lists-1
+    intent: Create a location list
+    question: How do I group a set of countries into a location list?
+  phrasing_ops: 1
   slug: brandwatch-project-api
 - baseURL: https://api.brandwatch.com
   baseurl_source: declared
   description: The Projects API from Brandwatch — 26 operation(s) for projects.
   name: Brandwatch Projects API
+  phrasing_intents:
+  - id: retrieving-project-summary
+    intent: List all projects
+    question: Which projects do I have in Brandwatch Consumer Research?
+  - id: retrieving-specific-project-summary
+    intent: Get a project's information
+    question: What are the details of one project?
+  - id: retrieving-queries-1
+    intent: List query summaries in a project
+    question: What queries are in a project, as a quick list?
+  - id: retrieving-detailed-summary-all-queries
+    intent: Get detailed summaries of all queries
+    question: Can I see the full details of every query in a project?
+  - id: retrieve-details-specific-query
+    intent: Get one query's details
+    question: What are the details of a single query?
+  - id: deleting-queries-1
+    intent: Delete a query
+    question: Can I delete a query from a project?
+  - id: retrieving-query-groups-1
+    intent: List query groups in a project
+    question: What query groups have I created?
+  - id: deleting-query-groups-1
+    intent: Delete a query group
+    question: Can I delete a query group?
+  phrasing_ops: 29
   slug: brandwatch-projects-api
 - baseURL: https://api.brandwatch.com
   baseurl_source: declared
   description: The User API from Brandwatch — 1 operation(s) for user.
   name: Brandwatch User API
+  phrasing_intents:
+  - id: retrieving-the-current-user
+    intent: Get the logged-in user
+    question: Who am I logged in as?
+  phrasing_ops: 1
   slug: brandwatch-user-api
 - baseURL: https://api.brandwatch.com
   baseurl_source: declared
   description: The Oauth API from Brandwatch — 1 operation(s) for oauth.
   name: Brandwatch OAUTH API
+  phrasing_intents:
+  - id: authentication
+    intent: Get an API token for Consumer Research
+    question: How do I get an access token to call the Consumer Research API?
+  phrasing_ops: 1
   slug: brandwatch-oauth-api
 artifact_total: 27
 collections:
@@ -336,7 +397,7 @@ plans:
 - name: Brandwatch Plans Pricing
   plan_count: 0
   slug: brandwatch-plans-pricing
-random_paper: 14
+random_paper: 18
 rate_limits:
 - limit_count: 1
   name: Brandwatch Rate Limits
@@ -361,7 +422,7 @@ scopes:
   summary_line: 3 scopes · password
 score:
   band: strong
-  composite: 59.1
+  composite: 60.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -376,9 +437,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.35
+    base: 56.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.14
+    uncapped: 60.04
   coverage:
     artifact_dirs: 36
     catalog_earned: 44.5
@@ -386,12 +447,12 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.9
   facets:
     access_clarity: 57.4
     contract_governance: 31.8
     contract_quality: 57.4
-    developer_ergonomics: 55.4
+    developer_ergonomics: 59.9
     discoverability: 75.0
     operational_transparency: 54.8
   previous_composite: 59.1
@@ -410,8 +471,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Our scaled based platform meets all your business requirements in the fields of mobility and energy. Explore the powerful solutions or consult one of our experts for advice. Together, we are building '
@@ -119,7 +121,7 @@ plans:
 - name: MoveYou Plans Pricing
   plan_count: 3
   slug: moveyou-plans-pricing
-random_paper: 8
+random_paper: 4
 rate_limits:
 - limit_count: 5
   name: MoveYou Rate Limits
@@ -135,9 +137,9 @@ score:
       mean: 13.2
       score: 4.1
       weight: 0.15
-    base: 10.34
+    base: 10.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.98
+    uncapped: 8.96
   coverage:
     artifact_dirs: 10
     catalog_earned: 33.0
@@ -150,7 +152,7 @@ score:
     access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 55.4
     operational_transparency: 7.1
   previous_composite: 9.0
@@ -161,8 +163,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 4.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

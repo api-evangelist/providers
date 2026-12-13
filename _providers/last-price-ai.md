@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: platform
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 71.3
-  scored_at: '2026-11-28'
+  score: 71.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 630
   human_in_the_loop: 30
@@ -302,6 +304,11 @@ asyncapis:
   name: Last Price Ai Webhooks
   slug: last-price-ai-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/last-price-ai/capabilities/last-price-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/last-price-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/last-price-ai/agentic-access/last-price-ai-agentic-access.yml
   title: ''
@@ -449,6 +456,14 @@ common:
   title: ''
   type: TermsOfService
   url: https://last-price.ai/terms
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://last-price.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.last-price.ai/.well-known/agent-skills/index.json
 created: '2026-11-14'
 description: Last Price provides price computation as a service for SaaS, commerce, marketplaces and AI APIs. Agents or applications send product context and receive a computed price, with support for custom routing, signals, experiments, cost tracing, webhooks and price intelligence. The platform offers a public demo endpoint, API keys, JWT auth, and a marketplace for custom pricing functions.
 image: https://last-price.ai/og/site.png
@@ -487,8 +502,8 @@ overview: 'Last Price publishes 1 API contract, indexed on the [APIs.io](https:/
   The Last Price catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Last Price''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, pricing, engineering blog, and 25 more developer resources.'
-random_paper: 11
+  Last Price''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, pricing, engineering blog, and 28 more developer resources.'
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -509,7 +524,7 @@ scopes:
   summary_line: 34 scopes · clientCredentials
 score:
   band: strong
-  composite: 59.6
+  composite: 59.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -524,22 +539,22 @@ score:
       mean: 7.06
       score: 77.8
       weight: 0.1
-    base: 49.99
+    base: 49.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.56
+    uncapped: 59.34
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
     contract_quality: 75.5
-    developer_ergonomics: 49.4
+    developer_ergonomics: 48.3
     discoverability: 73.2
     operational_transparency: 31.0
   needs_work:
@@ -565,12 +580,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 77.8
+screenshot: https://apis.io/screenshots/last-price-ai/last-price-ai-2026-12-08T223953.png
 security:
 - kind: authentication
   name: Last Price Authentication

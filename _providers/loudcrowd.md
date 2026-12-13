@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -42,49 +44,89 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-28'
+  score: 35.7
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - baseURL: https://api.loudcrowd.com
   baseurl_source: declared
   description: The Attribution Events API API from LoudCrowd — 1 operation(s) for attribution events api.
   name: LoudCrowd Attribution Events API
+  phrasing_intents:
+  - id: submit_order_event
+    intent: Submit an order event for attribution
+    question: How do I send a new order to LoudCrowd for commission attribution?
+  phrasing_ops: 1
   slug: loudcrowd-attribution-events-api-api
 - baseURL: https://api.loudcrowd.com
   baseurl_source: declared
   description: The Brand API API from LoudCrowd — 1 operation(s) for brand api.
   name: LoudCrowd Brand API
+  phrasing_intents:
+  - id: list_program_orders
+    intent: List orders attributed to a program
+    question: Which orders have been attributed to a program member?
+  phrasing_ops: 1
   slug: loudcrowd-brand-api-api
 - baseURL: https://api.loudcrowd.com
   baseurl_source: declared
   description: The Product Data API from LoudCrowd — 1 operation(s) for product data.
   name: LoudCrowd Product Data API
+  phrasing_intents:
+  - id: send_product_data
+    intent: Upsert or delete product catalog records
+    question: How do I load my product catalog into LoudCrowd?
+  phrasing_ops: 1
   slug: loudcrowd-product-data-api
 - baseURL: https://api.loudcrowd.com
   baseurl_source: declared
   description: The StorefrontAmbassador API from LoudCrowd — 1 operation(s) for storefrontambassador.
   name: LoudCrowd Storefront Ambassador API
+  phrasing_intents:
+  - id: getStorefrontAmbassador
+    intent: Get an ambassador's storefront information
+    question: How do I get the storefront details for a specific ambassador?
+  phrasing_ops: 1
   slug: loudcrowd-storefrontambassador-api
 - baseURL: https://api.loudcrowd.com
   baseurl_source: declared
   description: The StorefrontFeedItems API from LoudCrowd — 1 operation(s) for storefrontfeeditems.
   name: LoudCrowd Storefront Feed Items API
+  phrasing_intents:
+  - id: getStorefrontFeedItems
+    intent: List an ambassador's collection feed items
+    question: How do I see the products and media an ambassador has posted to their collection?
+  phrasing_ops: 1
   slug: loudcrowd-storefrontfeeditems-api
 - baseURL: https://api.loudcrowd.com
   baseurl_source: declared
   description: The StorefrontMediaDetails API from LoudCrowd — 1 operation(s) for storefrontmediadetails.
   name: LoudCrowd Storefront Media Details API
+  phrasing_intents:
+  - id: getStorefrontMediaDetails
+    intent: Get media details for a shoppable item
+    question: What product details are shown on a shoppable media item?
+  phrasing_ops: 1
   slug: loudcrowd-storefrontmediadetails-api
 - baseURL: https://api.loudcrowd.com
   baseurl_source: declared
   description: The StorefrontProductDetails API from LoudCrowd — 1 operation(s) for storefrontproductdetails.
   name: LoudCrowd Storefront Product Details API
+  phrasing_intents:
+  - id: getStorefrontProductDetails
+    intent: Get details of a picked product
+    question: What does a product look like in the social storefront?
+  phrasing_ops: 1
   slug: loudcrowd-storefrontproductdetails-api
 - baseURL: https://api.loudcrowd.com
   baseurl_source: declared
   description: The Storefront Collections API from LoudCrowd — 1 operation(s) for storefront collections.
   name: LoudCrowd Storefront Collections API
+  phrasing_intents:
+  - id: getStorefrontCollections
+    intent: List collections an ambassador is in
+    question: Which collections is a given ambassador part of?
+  phrasing_ops: 1
   slug: loudcrowd-storefront-collections-api
 artifact_total: 21
 asyncapis:
@@ -322,7 +364,7 @@ plans:
 - name: LoudCrowd Price Estimates
   plan_count: 0
   slug: loudcrowd-price-estimates
-random_paper: 17
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: LoudCrowd Rate Limits
@@ -342,7 +384,7 @@ rules:
   slug: loudcrowd-rules
 score:
   band: strong
-  composite: 58.4
+  composite: 57.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -357,9 +399,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 56.78
+    base: 55.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.44
+    uncapped: 57.01
   coverage:
     artifact_dirs: 38
     catalog_earned: 56.5
@@ -367,19 +409,19 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.4
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 54.8
-    developer_ergonomics: 66.1
+    contract_quality: 57.8
+    developer_ergonomics: 55.2
     discoverability: 73.2
     operational_transparency: 0.0
   previous_composite: 58.4
   provenance:
     conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 8
@@ -395,8 +437,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

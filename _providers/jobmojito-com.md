@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 56.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 0
@@ -282,6 +284,14 @@ common:
   title: ''
   type: Website
   url: https://jobmojito.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://developer.jobmojito.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://developer.jobmojito.com/.well-known/skills/index.json
 created: '2026-11-12'
 description: JobMojito provides an AI-driven interview platform that offers real-time avatar and voice interviews across 32 languages. It enables recruiters to automate candidate screening, integrate with ATS systems via APIs and webhooks, and customize interview flows. The service includes features such as API & webhooks, MCP integration, white‑label avatars, credit‑based pricing, and compliance tools, targeting enterprises, recruitment agencies, and assessment providers.
 image: https://jobmojito.com/og-jobmojito.com.png
@@ -324,12 +334,12 @@ overview: 'JobMojito publishes 1 API contract, indexed on the [APIs.io](https://
   The JobMojito catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  JobMojito''s developer surface includes sandbox, authentication, support, pricing, documentation, API reference, and 28 more developer resources.'
+  JobMojito''s developer surface includes sandbox, authentication, support, pricing, documentation, API reference, and 30 more developer resources.'
 plans:
 - name: JobMojito Plans Pricing
   plan_count: 7
   slug: jobmojito-com-plans-pricing
-random_paper: 11
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -345,7 +355,7 @@ rules:
   slug: jobmojito-com-rules
 score:
   band: strong
-  composite: 66.0
+  composite: 64.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -360,22 +370,22 @@ score:
       mean: 7.06
       score: 88.9
       weight: 0.1
-    base: 56.86
+    base: 55.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.05
+    uncapped: 64.85
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.2
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
     contract_quality: 72.6
-    developer_ergonomics: 58.9
+    developer_ergonomics: 52.9
     discoverability: 75.0
     operational_transparency: 31.0
   needs_work:
@@ -401,12 +411,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 88.9
+screenshot: https://apis.io/screenshots/jobmojito-com/jobmojito-com-2026-12-08T221919.png
 security:
 - kind: authentication
   name: JobMojito Authentication

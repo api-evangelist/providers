@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.2
-  scored_at: '2026-11-28'
+  score: 40.3
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API reference for SealGate authentication platform.
@@ -61,6 +63,11 @@ apis:
   slug: sealgate-jp-api
 artifact_total: 16
 common:
+- group: other
+  href: https://artifacts.apis.io/sealgate-jp/capabilities/sealgate-jp-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/sealgate-jp-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/sealgate-jp/rate-limits/sealgate-jp-rate-limits.yml
   title: ''
@@ -249,7 +256,7 @@ overview: 'sealgate-jp is listed with 2 APIs on the [APIs.io](https://apis.io/) 
   The sealgate-jp catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  sealgate-jp''s developer surface includes authentication, signup flow, documentation, engineering blog, support, and 24 more developer resources.'
+  sealgate-jp''s developer surface includes authentication, signup flow, documentation, engineering blog, support, and 25 more developer resources.'
 plans:
 - name: sealgate-jp Plans Pricing
   plan_count: 5
@@ -274,7 +281,7 @@ rules:
   slug: sealgate-jp-rules
 score:
   band: developing
-  composite: 43.3
+  composite: 43.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -283,22 +290,22 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 42.79
+    base: 42.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.31
+    uncapped: 43.13
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 81.0
     catalog_earned_first_party: 24.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 63.8
     contract_governance: 33.3
     contract_quality: 28.9
-    developer_ergonomics: 42.1
+    developer_ergonomics: 41.2
     discoverability: 66.7
     operational_transparency: 28.6
   jurisdiction:
@@ -330,8 +337,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

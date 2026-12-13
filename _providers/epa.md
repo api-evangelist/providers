@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-28'
+  score: 26.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 145
   human_in_the_loop: 0
@@ -83,6 +85,11 @@ apis:
   baseurl_source: contract
   description: The Account Type Codes API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for account type codes.
   name: EPA — U.S. Environmental Protection Agency Account Type Codes API
+  phrasing_intents:
+  - id: AccountTypeController_getAccountTypeCodes
+    intent: List account type codes
+    question: What account type codes are available for reporting?
+  phrasing_ops: 1
   slug: epa-account-type-codes-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
@@ -93,628 +100,2106 @@ apis:
   baseurl_source: declared
   description: The Analysis Services API from EPA — U.S. Environmental Protection Agency — 5 operation(s) for analysis services.
   name: EPA — U.S. Environmental Protection Agency Analysis Services API
+  phrasing_intents:
+  - id: navigate
+    intent: Navigate the NHDPlus network upstream or downstream
+    question: How do I trace a stream upstream from a point to its headwaters?
+  - id: delineate
+    intent: Delineate a catchment upstream or downstream
+    question: How do I delineate the upstream catchment for a stream reach?
+  - id: pointindexing
+    intent: Index a point to a stream reach
+    question: How do I find the nearest stream reach to a given point?
+  - id: upstreamdownstream
+    intent: Find upstream and downstream features between points
+    question: How do I find the upstream and downstream features between two points in a linked data program?
+  - id: flow_accumulation
+    intent: Compute flow accumulation over an area
+    question: How do I compute flow accumulation for a region of interest?
+  phrasing_ops: 5
   slug: epa-analysis-services-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Analyzer Ranges API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for analyzer ranges.
   name: EPA — U.S. Environmental Protection Agency Analyzer Ranges API
+  phrasing_intents:
+  - id: AnalyzerRangeController_getAnalyzerRanges
+    intent: List analyzer ranges for a component
+    question: What analyzer ranges are configured for a component at a location?
+  phrasing_ops: 1
   slug: epa-analyzer-ranges-api
 - baseURL: https://aqs.epa.gov/data/api
   baseurl_source: declared
   description: Annual aggregated values.
   name: EPA — U.S. Environmental Protection Agency Annual Data API
+  phrasing_intents:
+  - id: annualDataBySite
+    intent: Get annual air quality data for one site
+    question: How do I get annual PM2.5 data for a single monitor site?
+  - id: annualDataByCounty
+    intent: Get annual air quality data for a county
+    question: How do I download annual PM2.5 data for a county?
+  - id: annualDataByState
+    intent: Get annual air quality data for a whole state
+    question: How do I get annual air quality data for an entire state?
+  - id: annualDataByBox
+    intent: Get annual air quality data for a bounding box
+    question: Can I get annual air quality data for a region defined by latitude and longitude bounds?
+  - id: annualDataByCBSA
+    intent: Get annual air quality data for a CBSA
+    question: Can I get annual air quality data for a metropolitan area?
+  phrasing_ops: 5
   slug: epa-annual-data-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Appendix E Correlation Test Run API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for appendix e correlation test run.
   name: EPA — U.S. Environmental Protection Agency Appendix E Correlation Test Run API
+  phrasing_intents:
+  - id: AppECorrelationTestRunController_getAppECorrelationTestRuns
+    intent: List correlation test runs for a test summary
+    question: What correlation test runs were run under an Appendix E summary?
+  - id: AppECorrelationTestRunController_getAppECorrelationTestRun
+    intent: Get one correlation test run
+    question: What were the results of a single correlation test run?
+  phrasing_ops: 2
   slug: epa-appendix-e-correlation-test-run-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Appendix E Correlation Test Summary API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for appendix e correlation test summary.
   name: EPA — U.S. Environmental Protection Agency Appendix E Correlation Test Summary API
+  phrasing_intents:
+  - id: AppendixETestSummaryController_getAppECorrelations
+    intent: List Appendix E correlation test summaries
+    question: What Appendix E correlation test summaries exist for a test summary?
+  - id: AppendixETestSummaryController_getAppECorrelation
+    intent: Get an Appendix E correlation test summary
+    question: What does one Appendix E correlation test result say for a test summary?
+  phrasing_ops: 2
   slug: epa-appendix-e-correlation-test-summary-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Appendix E Heat Input From Gas API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for appendix e heat input from gas.
   name: EPA — U.S. Environmental Protection Agency Appendix E Heat Input From Gas API
+  phrasing_intents:
+  - id: AppEHeatInputFromGasController_getAppEHeatInputFromGases
+    intent: List heat input from gas for an Appendix E run
+    question: What heat input from gas values were recorded for an Appendix E correlation test run?
+  - id: AppEHeatInputFromGasController_getAppEHeatInputFromGas
+    intent: Get one heat input from gas for an Appendix E test run
+    question: What heat input from gas was used in an Appendix E correlation test run?
+  phrasing_ops: 2
   slug: epa-appendix-e-heat-input-from-gas-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Appendix E Heat Input From Oil API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for appendix e heat input from oil.
   name: EPA — U.S. Environmental Protection Agency Appendix E Heat Input From Oil API
+  phrasing_intents:
+  - id: AppEHeatInputFromOilController_getAppEHeatInputFromOilRecords
+    intent: List heat input from oil records for a test run
+    question: What oil heat input values were recorded for an Appendix E test run?
+  - id: AppEHeatInputFromOilController_getAppEHeatInputFromOilRecord
+    intent: Get one heat input from oil record
+    question: How do I read a single oil heat input value from a test run?
+  phrasing_ops: 2
   slug: epa-appendix-e-heat-input-from-oil-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Apportioned Emissions API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for apportioned emissions.
   name: EPA — U.S. Environmental Protection Agency Apportioned Emissions API
+  phrasing_intents:
+  - id: ApportionedEmissionsController_getApplicableApportionedEmissionsAttributes
+    intent: List attributes available for apportioned emissions
+    question: Which attributes can I request for apportioned emissions in a given year?
+  phrasing_ops: 1
   slug: epa-apportioned-emissions-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Apportioned MATS Emissions API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for apportioned mats emissions.
   name: EPA — U.S. Environmental Protection Agency Apportioned MATS Emissions API
+  phrasing_intents:
+  - id: MatsApportionedEmissionsController_getApplicableEmissions
+    intent: Get apportioned emissions attributes for a year
+    question: Which emissions attributes apply to a given year under MATS?
+  phrasing_ops: 1
   slug: epa-apportioned-mats-emissions-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Attributes API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for attributes.
   name: EPA — U.S. Environmental Protection Agency Attributes API
+  phrasing_intents:
+  - id: MonitorAttributeController_getAttributes
+    intent: Get monitor plan attributes for a location
+    question: What attributes are configured for a monitor location?
+  phrasing_ops: 1
   slug: epa-attributes-api
 - baseURL: https://aqs.epa.gov/data/api
   baseurl_source: declared
   description: The Bap API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for bap.
   name: EPA — U.S. Environmental Protection Agency Bap API
+  phrasing_intents:
+  - id: getApiBapSam
+    intent: Get my SAM.gov data for BAP
+    question: How do I pull my SAM.gov data into the BAP?
+  - id: getApiBapSubmissions
+    intent: Check my form submission statuses
+    question: Which of my BAP rebate form submissions are still pending?
+  phrasing_ops: 2
   slug: epa-bap-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Bulk Files API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for bulk files.
   name: EPA — U.S. Environmental Protection Agency Bulk Files API
+  phrasing_intents:
+  - id: BulkFileController_getBulkFiles
+    intent: List bulk data files
+    question: Which bulk files have been uploaded to CAMD?
+  phrasing_ops: 1
   slug: epa-bulk-files-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Calibration Injection API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for calibration injection.
   name: EPA — U.S. Environmental Protection Agency Calibration Injection API
+  phrasing_intents:
+  - id: CalibrationInjectionController_getCalibrationInjections
+    intent: List calibration injections for a test summary
+    question: What calibration injections were recorded for a test summary?
+  - id: CalibrationInjectionController_getCalibrationInjection
+    intent: Get a calibration injection
+    question: How do I read one calibration injection from a QA test summary?
+  phrasing_ops: 2
   slug: epa-calibration-injection-api
 - baseURL: https://echodata.epa.gov/echo
   baseurl_source: contract
   description: The Case Enforcement API from EPA — U.S. Environmental Protection Agency — 9 operation(s) for case enforcement.
   name: EPA — U.S. Environmental Protection Agency Case Enforcement API
+  phrasing_intents:
+  - id: getCaseRestServicesGetCaseInfo
+    intent: Search civil and criminal enforcement cases
+    question: Which EPA civil enforcement cases were filed in a given fiscal year?
+  - id: postCaseRestServicesGetCaseInfo
+    intent: Search compliance and enforcement cases
+    question: Which civil or criminal enforcement cases has EPA entered?
+  - id: getCaseRestServicesGetCaseReport
+    intent: Get a civil case summary
+    question: What are the details of a civil enforcement case?
+  - id: postCaseRestServicesGetCaseReport
+    intent: Get a civil enforcement case report via POST
+    question: Can I retrieve a civil enforcement case report by posting its case number?
+  - id: getCaseRestServicesGetCases
+    intent: Search civil and criminal enforcement cases
+    question: How do I find civil and criminal environmental cases filed against a facility?
+  - id: postCaseRestServicesGetCases
+    intent: Search cases with a POST body
+    question: Can I send a POST body to search enforcement cases instead of query parameters?
+  - id: getCaseRestServicesGetCasesFromFacility
+    intent: List cases against a facility
+    question: What civil and criminal cases have been filed against a specific facility?
+  - id: postCaseRestServicesGetCasesFromFacility
+    intent: List cases filed against a facility
+    question: Which enforcement cases have been filed against a particular facility?
+  phrasing_ops: 18
   slug: epa-case-enforcement-api
 - baseURL: https://aqs.epa.gov/data/api
   baseurl_source: declared
   description: The CIP Indexing Services API from EPA — U.S. Environmental Protection Agency — 3 operation(s) for cip indexing services.
   name: EPA — U.S. Environmental Protection Agency CIP Indexing Services API
+  phrasing_intents:
+  - id: cipsrv_index
+    intent: Index points, lines or areas against NHDPlus
+    question: How do I find which NHDPlus catchments a set of points fall into?
+  - id: cipsrv_domains
+    intent: List the indexing domains available
+    question: What indexing domains does CIP-service support?
+  - id: cipsrv_registry
+    intent: Summarize CIP-service components and data versions
+    question: Which CIP-service components and data versions are currently available?
+  phrasing_ops: 3
   slug: epa-cip-indexing-services-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Codes & Descriptions API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for codes & descriptions.
   name: EPA — U.S. Environmental Protection Agency Codes & Descriptions API
+  phrasing_intents:
+  - id: MasterDataController_listCodeTables
+    intent: List master data code tables
+    question: Which master data code tables are available for CAMD applications?
+  - id: MasterDataController_getCodeTable
+    intent: Look up codes and descriptions for a master data table
+    question: What codes and descriptions are in a given master data table?
+  phrasing_ops: 2
   slug: epa-codes-descriptions-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Comments API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for comments.
   name: EPA — U.S. Environmental Protection Agency Comments API
+  phrasing_intents:
+  - id: MonitorPlanCommentController_getComments
+    intent: List comments on a monitor plan
+    question: What comments have been left on a monitor plan?
+  phrasing_ops: 1
   slug: epa-comments-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Components API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for components.
   name: EPA — U.S. Environmental Protection Agency Components API
+  phrasing_intents:
+  - id: ComponentController_getComponents
+    intent: List monitoring components at a location
+    question: What components are installed at a monitoring location?
+  phrasing_ops: 1
   slug: epa-components-api
 - baseURL: https://aqs.epa.gov/data/api
   baseurl_source: declared
   description: The Config API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for config.
   name: EPA — U.S. Environmental Protection Agency Config API
+  phrasing_intents:
+  - id: getApiConfigPublic
+    intent: Get public CSB app configuration
+    question: Is the CSB application currently open for enrollment?
+  - id: getApiConfigPrivate
+    intent: Get private CSB app configuration
+    question: Is the CSB application currently accepting applications?
+  phrasing_ops: 2
   slug: epa-config-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Configurations API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for configurations.
   name: EPA — U.S. Environmental Protection Agency Configurations API
+  phrasing_intents:
+  - id: MonitorConfigurationsController_getConfigurations
+    intent: List monitor configurations
+    question: Which monitor plans cover a set of ORIS codes?
+  - id: MonitorConfigurationsController_getLastUpdated
+    intent: Get when the monitor configurations were last updated
+    question: When were the monitor configurations last updated, according to the plan management system?
+  phrasing_ops: 2
   slug: epa-configurations-api
 - baseURL: https://aqs.epa.gov/data/api
   baseurl_source: declared
   description: The Contact API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for contact.
   name: EPA — U.S. Environmental Protection Agency Contact API
+  phrasing_intents:
+  - id: getApiContact
+    intent: Get the WaterSense contact form
+    question: Where do I send questions about the WaterSense program?
+  phrasing_ops: 1
   slug: epa-contact-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Control Codes API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for control codes.
   name: EPA — U.S. Environmental Protection Agency Control Codes API
+  phrasing_intents:
+  - id: ControlTechnologyController_getControlTechnologies
+    intent: List control technology codes and descriptions
+    question: What control technology codes are available for stack emissions?
+  phrasing_ops: 1
   slug: epa-control-codes-api
 - baseURL: https://aqs.epa.gov/data/api
   baseurl_source: declared
   description: The Custom Search API from EPA — U.S. Environmental Protection Agency — 3 operation(s) for custom search.
   name: EPA — U.S. Environmental Protection Agency Custom Search API
+  phrasing_intents:
+  - id: getApiMultiCriteriaSearchCriteria
+    intent: List criteria for multi-criteria searches
+    question: What categories and pollutants can I filter point sources by in a multi-criteria search?
+  - id: getApiMultiCriteriaSearch
+    intent: Search point sources by category, pollutant or treatment
+    question: How do I find point sources that treat a particular pollutant with a given technology?
+  - id: getApiKeywordSearch
+    intent: Search point sources by keyword
+    question: Can I search point sources by keyword instead of by pollutant or treatment?
+  phrasing_ops: 3
   slug: epa-custom-search-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Cycle Time Injection API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for cycle time injection.
   name: EPA — U.S. Environmental Protection Agency Cycle Time Injection API
+  phrasing_intents:
+  - id: CycleTimeInjectionController_getCycleTimeInjections
+    intent: List cycle time injections for a test summary
+    question: What cycle time injections were recorded for a test summary?
+  - id: CycleTimeInjectionController_getCycleTimeInjection
+    intent: Get one cycle time injection
+    question: How do I read a single cycle time injection?
+  phrasing_ops: 2
   slug: epa-cycle-time-injection-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Cycle Time Summary API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for cycle time summary.
   name: EPA — U.S. Environmental Protection Agency Cycle Time Summary API
+  phrasing_intents:
+  - id: CycleTimeSummaryController_getCycleTimeSummaries
+    intent: List cycle time summaries for a test summary
+    question: What is the average cycle time for each test in a test summary?
+  - id: CycleTimeSummaryController_getCycleTimeSummary
+    intent: Get one cycle time summary
+    question: How long did one specific cycle take in a test summary?
+  phrasing_ops: 2
   slug: epa-cycle-time-summary-api
 - baseURL: https://aqs.epa.gov/data/api
   baseurl_source: declared
   description: Daily aggregated values.
   name: EPA — U.S. Environmental Protection Agency Daily Data API
+  phrasing_intents:
+  - id: dailyDataBySite
+    intent: Get daily air quality data for one monitor site
+    question: How do I get daily PM2.5 readings from a single monitor site?
+  - id: dailyDataByCounty
+    intent: Get daily air quality data for a county
+    question: What were the daily PM2.5 levels in Cook County, Illinois, over a year?
+  - id: dailyDataByState
+    intent: Get daily air quality data for a state
+    question: How do I pull daily pollution data across an entire state for a parameter?
+  - id: dailyDataByBox
+    intent: Get daily air quality data within a bounding box
+    question: Can I get daily air quality data for a rectangular area defined by latitude and longitude?
+  - id: dailyDataByCBSA
+    intent: Get daily air quality data for a CBSA
+    question: Can I get daily air quality data for a metropolitan area?
+  phrasing_ops: 5
   slug: epa-daily-data-api
 - baseURL: https://data.epa.gov
   baseurl_source: contract
   description: Generic Envirofacts REST data service supporting any program.table.
   name: EPA — U.S. Environmental Protection Agency Data Service API
+  phrasing_intents:
+  - id: efserviceQueryTable
+    intent: Query an Envirofacts table
+    question: How do I read data from an Envirofacts table like RCRA facilities?
+  - id: efserviceQueryTableFiltered
+    intent: Query an Envirofacts table with a filter
+    question: Can I filter Envirofacts records by a column value?
+  - id: efserviceQueryTablePaginated
+    intent: Query an Envirofacts table with filter and range
+    question: Can I page through large Envirofacts tables with a first-last range?
+  phrasing_ops: 3
   slug: epa-data-service-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Defaults API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for defaults.
   name: EPA — U.S. Environmental Protection Agency Defaults API
+  phrasing_intents:
+  - id: MonitorDefaultController_getDefaults
+    intent: Get monitor plan defaults for a location
+    question: What default monitor plan settings apply to a location?
+  phrasing_ops: 1
   slug: epa-defaults-api
 - baseURL: https://echodata.epa.gov/echo
   baseurl_source: contract
   description: The Detailed Facility Report API from EPA — U.S. Environmental Protection Agency — 47 operation(s) for detailed facility report.
   name: EPA — U.S. Environmental Protection Agency Detailed Facility Report API
+  phrasing_intents:
+  - id: getDfrRestServicesAir3YrDownload
+    intent: Download air compliance history as CSV
+    question: Can I export a facility's air quarterly and monthly compliance history for the last three years as CSV?
+  - id: postDfrRestServicesAir3YrDownload
+    intent: Download air compliance history as CSV via POST
+    question: Is there a POST form for downloading the air history section of the DFR?
+  - id: getDfrRestServicesCwa3YrEffluentDownload
+    intent: Download NPDES effluent violation data as CSV
+    question: Can I pull a facility's NPDES effluent violations month by month for three years as CSV?
+  - id: postDfrRestServicesCwa3YrEffluentDownload
+    intent: Download NPDES effluent violations as CSV via POST
+    question: Is there a POST form for downloading NPDES effluent violation data?
+  - id: getDfrRestServicesCwa3YrSepscsDownload
+    intent: Download NPDES permit and compliance schedule data as CSV
+    question: Can I export a facility's NPDES compliance and permit schedule violations for three years as CSV?
+  - id: postDfrRestServicesCwa3YrSepscsDownload
+    intent: Download NPDES schedule violations as CSV via POST
+    question: Is there a POST form for the NPDES compliance schedule and permit schedule violations?
+  - id: getDfrRestServicesGetAirCompliance
+    intent: Get a facility's air compliance data
+    question: What does the air compliance history look like for a facility?
+  - id: postDfrRestServicesGetAirCompliance
+    intent: Get air compliance data for a facility
+    question: What does the air compliance section of a facility's DFR report show?
+  phrasing_ops: 94
   slug: epa-detailed-facility-report-api
+- baseURL: https://echodata.epa.gov/echo
+  baseurl_source: declared
+  description: 'ECHO Clean Water Act (CWA) Rest Services from the U.S. EPA Office of Enforcement and Compliance Assurance: search and retrieve compliance, inspection, violation and enforcement data on wastewater, sto'
+  name: EPA ECHO Clean Water Act (CWA) Wastewater Facility Search API
+  phrasing_intents:
+  - id: getCwaGetFacilities
+    intent: Search facilities regulated under the Clean Water Act
+    question: Which industrial facilities in a given state discharge pollutants into impaired waters?
+  - id: postCwaGetFacilities
+    intent: Search facilities regulated under the Clean Water Act
+    question: Which industrial facilities in a given state have active NPDES permits?
+  - id: getCwaGetFacilityInfo
+    intent: Search facilities regulated under the Clean Water Act
+    question: Which facilities are discharging pollutants into impaired waters?
+  - id: postCwaGetFacilityInfo
+    intent: Search facilities under the Clean Water Act
+    question: Which facilities in a city discharge pollutants into a watershed?
+  - id: getCwaGetQid
+    intent: Get the next page of a facility search
+    question: How do I fetch the next page of a large facility search result set?
+  - id: postCwaGetQid
+    intent: Fetch facility results by query ID
+    question: Can I retrieve the full list of facilities from a facility search using its query ID?
+  - id: getCwaGetMap
+    intent: Map facilities from a facility search
+    question: How do I display the facilities from a facility search on a map?
+  - id: postCwaGetMap
+    intent: Get facility coordinates for a CWA query
+    question: How do I get the map coordinates of facilities from a CWA query?
+  phrasing_ops: 38
+  slug: epa-echo-clean-water-act-api
 - baseURL: https://echodata.epa.gov/echo
   baseurl_source: contract
   description: The Effluent Charts API from EPA — U.S. Environmental Protection Agency — 3 operation(s) for effluent charts.
   name: EPA — U.S. Environmental Protection Agency Effluent Charts API
+  phrasing_intents:
+  - id: getEffRestServicesDownloadEffluentChart
+    intent: Download effluent DMR data as CSV
+    question: How do I download Discharge Monitoring Report data for a permit as a CSV file?
+  - id: postEffRestServicesDownloadEffluentChart
+    intent: Download effluent DMR data as CSV
+    question: Can I POST effluent data for a permit as a CSV download?
+  - id: getEffRestServicesGetEffluentChart
+    intent: Get effluent chart data for a permit
+    question: How do I get effluent chart data for a permit as JSON?
+  - id: postEffRestServicesGetEffluentChart
+    intent: Get effluent chart data for a permit
+    question: Can I POST effluent chart data for a permit?
+  - id: getEffRestServicesGetSummaryChart
+    intent: Get a summary of effluent compliance status
+    question: What is the current compliance status for each effluent outfall?
+  - id: postEffRestServicesGetSummaryChart
+    intent: Summarize NPDES permit compliance by parameter
+    question: Has each effluent parameter on a discharge permit been in compliance this year?
+  phrasing_ops: 6
   slug: epa-effluent-charts-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Emissions Views API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for emissions views.
   name: EPA — U.S. Environmental Protection Agency Emissions Views API
+  phrasing_intents:
+  - id: EmissionsViewController_getAvailableViews
+    intent: List emissions data views
+    question: What types of emissions data views are available?
+  - id: EmissionsViewController_getView
+    intent: Get emissions data for a view
+    question: How do I get emissions data for a monitor plan over a reporting period?
+  phrasing_ops: 2
   slug: epa-emissions-views-api
 - baseURL: https://echodata.epa.gov/echo
   baseurl_source: contract
   description: The Facility Info API from EPA — U.S. Environmental Protection Agency — 7 operation(s) for facility info.
   name: EPA — U.S. Environmental Protection Agency Facility Info API
+  phrasing_intents:
+  - id: getEchoRestServicesGetDownload
+    intent: Download facilities from a saved query
+    question: How do I download the facilities from a query I already ran?
+  - id: postEchoRestServicesGetDownload
+    intent: Download a batch of facilities from a saved query
+    question: How do I download all facilities from a query ID as CSV?
+  - id: getEchoRestServicesGetFacilities
+    intent: Search facilities
+    question: How do I find facilities in a city or state?
+  - id: postEchoRestServicesGetFacilities
+    intent: Search facilities
+    question: How do I search facilities by address or by latitude and longitude?
+  - id: getEchoRestServicesGetFacilityInfo
+    intent: Search facilities with the enhanced facility info service
+    question: How do I find facilities by name, city or state using the enhanced facility info service?
+  - id: postEchoRestServicesGetFacilityInfo
+    intent: Search facilities by name, address or permit
+    question: Can I look up facilities in a city by name and state?
+  - id: getEchoRestServicesGetGeojson
+    intent: Get GeoJSON of facilities from a query
+    question: How do I get the facilities from a query as GeoJSON?
+  - id: postEchoRestServicesGetGeojson
+    intent: Get GeoJSON of facilities from a query (POST)
+    question: Can I post a query ID to get its facilities as GeoJSON?
+  phrasing_ops: 14
   slug: epa-facility-info-api
 - baseURL: https://echodata.epa.gov/echo
   baseurl_source: contract
   description: The Facility Information API from EPA — U.S. Environmental Protection Agency — 7 operation(s) for facility information.
   name: EPA — U.S. Environmental Protection Agency Facility Information API
+  phrasing_intents:
+  - id: getCwaRestServicesGetDownload
+    intent: Download a facility query result as CSV
+    question: How do I download the facilities from a facility search as a CSV file?
+  - id: postCwaRestServicesGetDownload
+    intent: Download a facility query result as CSV (POST)
+    question: Can I POST a facility query ID to download the results as CSV?
+  - id: getCwaRestServicesGetFacilities
+    intent: Search facilities regulated under the Clean Water Act
+    question: How do I find facilities regulated under the Clean Water Act?
+  - id: postCwaRestServicesGetFacilities
+    intent: Search facilities regulated under the Clean Water Act
+    question: Which facilities in a given state discharge pollutants into impaired waters?
+  - id: getCwaRestServicesGetFacilityInfo
+    intent: Search facilities regulated under the Clean Water Act
+    question: Which facilities have noncompliance violations under CWA NPDES permits?
+  - id: postCwaRestServicesGetFacilityInfo
+    intent: Search facilities regulated under the Clean Water Act
+    question: Which industrial facilities in a given state have been in violation of their Clean Water Act permit?
+  - id: getCwaRestServicesGetGeojson
+    intent: Download facility GeoJSON from a query
+    question: How do I get the facility locations from a previous search as a GeoJSON file?
+  - id: postCwaRestServicesGetGeojson
+    intent: Get a map of facilities returned by a search
+    question: Can I get the facilities from a previous search as a GeoJSON map layer?
+  phrasing_ops: 14
   slug: epa-facility-information-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Flow Rata Run API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for flow rata run.
   name: EPA — U.S. Environmental Protection Agency Flow Rata Run API
+  phrasing_intents:
+  - id: FlowRataRunController_getFlowRataRuns
+    intent: List flow rata runs in a run
+    question: What flow rata runs were run in a particular rata run?
+  - id: FlowRataRunController_getFlowRataRun
+    intent: Get one flow rata run
+    question: How do I read a single flow rata run?
+  phrasing_ops: 2
   slug: epa-flow-rata-run-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Flow To Load Check API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for flow to load check.
   name: EPA — U.S. Environmental Protection Agency Flow To Load Check API
+  phrasing_intents:
+  - id: FlowToLoadCheckController_getFlowToLoadChecks
+    intent: List flow-to-load checks for a test summary
+    question: What flow-to-load checks were recorded for a test summary?
+  - id: FlowToLoadCheckController_getFlowToLoadCheck
+    intent: Get one flow-to-load check
+    question: How do I read a single flow-to-load check entry for a test summary?
+  phrasing_ops: 2
   slug: epa-flow-to-load-check-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Flow To Load Reference API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for flow to load reference.
   name: EPA — U.S. Environmental Protection Agency Flow To Load Reference API
+  phrasing_intents:
+  - id: FlowToLoadReferenceController_getFlowToLoadReferences
+    intent: List flow-to-load references for a test summary
+    question: What flow-to-load references are on file for a test summary?
+  - id: FlowToLoadReferenceController_getFlowToLoadReference
+    intent: Get a flow-to-load reference
+    question: Where do I find a specific flow-to-load reference for a QA test summary location?
+  phrasing_ops: 2
   slug: epa-flow-to-load-reference-api
 - baseURL: https://aqs.epa.gov/data/api
   baseurl_source: declared
   description: The Formio API from EPA — U.S. Environmental Protection Agency — 43 operation(s) for formio.
   name: EPA — U.S. Environmental Protection Agency Formio API
+  phrasing_intents:
+  - id: getApiFormio2022DistrictByRebateId
+    intent: Get the school district for a rebate
+    question: Which school district is a given CSB rebate ID tied to?
+  - id: getApiFormio2022S3ByFormTypeByMongoIdByComboKeyStorageS3
+    intent: Download a 2022 form attachment from S3
+    question: How do I download a file attachment for a 2022 rebate form submission?
+  - id: postApiFormio2022S3ByFormTypeByMongoIdByComboKeyStorageS3
+    intent: Upload a 2022 form attachment to S3
+    question: How do I upload a file attachment for a 2022 rebate form into S3?
+  - id: deleteApiFormio2022S3ByFormTypeByMongoIdByComboKeyStorageS3
+    intent: Remove a 2022 form attachment from S3
+    question: How do I delete a file attachment for a 2022 rebate form from S3?
+  - id: getApiFormio2022PdfByFormTypeByMongoId
+    intent: Download a 2022 form as a PDF
+    question: How do I download a 2022 form submission as a PDF?
+  - id: getApiFormio2022FrfSubmissions
+    intent: List my 2022 FRF submissions
+    question: Which FRF submissions have I made in the 2022 program?
+  - id: postApiFormio2022FrfSubmission
+    intent: Submit a new 2022 FRF
+    question: How do I submit a new 2022 FRF application?
+  - id: getApiFormio2022FrfSubmissionByMongoId
+    intent: Get an existing 2022 FRF submission
+    question: What are the answers on an FRF submission I already started?
+  phrasing_ops: 58
   slug: epa-formio-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Formulas API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for formulas.
   name: EPA — U.S. Environmental Protection Agency Formulas API
+  phrasing_intents:
+  - id: MonitorFormulaController_getFormulas
+    intent: List formulas for a location
+    question: What formulas are defined for a monitoring location?
+  phrasing_ops: 1
   slug: epa-formulas-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Fuel Flow To Load Baseline API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for fuel flow to load baseline.
   name: EPA — U.S. Environmental Protection Agency Fuel Flow To Load Baseline API
+  phrasing_intents:
+  - id: FuelFlowToLoadBaselineController_getFuelFlowToLoadBaselines
+    intent: List fuel flow to load baselines for a test
+    question: What fuel flow to load baselines exist for a test summary?
+  - id: FuelFlowToLoadBaselineController_getFuelFlowToLoadBaseline
+    intent: Get one fuel flow to load baseline
+    question: How do I read a single fuel flow to load baseline?
+  phrasing_ops: 2
   slug: epa-fuel-flow-to-load-baseline-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Fuel Flow To Load Test API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for fuel flow to load test.
   name: EPA — U.S. Environmental Protection Agency Fuel Flow To Load Test API
+  phrasing_intents:
+  - id: FuelFlowToLoadTestController_getFuelFlowToLoadTests
+    intent: List fuel flow to load tests for a test summary
+    question: What fuel flow to load tests were recorded for a test summary?
+  - id: FuelFlowToLoadTestController_getFuelFlowToLoadTest
+    intent: Get a fuel flow to load test
+    question: Can I get a specific fuel flow to load test instance from a test summary?
+  phrasing_ops: 2
   slug: epa-fuel-flow-to-load-test-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Fuel Flowmeter Accuracy API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for fuel flowmeter accuracy.
   name: EPA — U.S. Environmental Protection Agency Fuel Flowmeter Accuracy API
+  phrasing_intents:
+  - id: FuelFlowmeterAccuracyController_getFuelFlowmeterAccuracies
+    intent: List fuel flowmeter accuracy results
+    question: What accuracy results were found for each fuel flowmeter in a test summary?
+  - id: FuelFlowmeterAccuracyController_getFuelFlowmeterAccuracy
+    intent: Get one fuel flowmeter accuracy result
+    question: What was the accuracy reading for one specific flowmeter in a test?
+  phrasing_ops: 2
   slug: epa-fuel-flowmeter-accuracy-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Fuel Type Codes API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for fuel type codes.
   name: EPA — U.S. Environmental Protection Agency Fuel Type Codes API
+  phrasing_intents:
+  - id: FuelTypeController_getFuelTypeCodes
+    intent: List fuel type codes and descriptions
+    question: What fuel type codes are available for reporting in CAMD?
+  phrasing_ops: 1
   slug: epa-fuel-type-codes-api
 - baseURL: https://aqs.epa.gov/data/api
   baseurl_source: declared
   description: The Glossary API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for glossary.
   name: EPA — U.S. Environmental Protection Agency Glossary API
+  phrasing_intents:
+  - id: getApiGlossary
+    intent: Get the WaterSense glossary
+    question: What does WaterSense mean?
+  phrasing_ops: 1
   slug: epa-glossary-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Hg Injection API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for hg injection.
   name: EPA — U.S. Environmental Protection Agency Hg Injection API
+  phrasing_intents:
+  - id: HgInjectionController_getHgInjections
+    intent: List mercury injection results for a test summary
+    question: What mercury injection results were recorded for a test summary?
+  - id: HgInjectionController_getHgInjection
+    intent: Get one mercury injection result
+    question: What were the details of one mercury injection result?
+  phrasing_ops: 2
   slug: epa-hg-injection-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Hg Summary API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for hg summary.
   name: EPA — U.S. Environmental Protection Agency Hg Summary API
+  phrasing_intents:
+  - id: HgSummaryController_getHgSummaries
+    intent: List mercury summaries for a test summary
+    question: What mercury (Hg) results are on file for a test summary?
+  - id: HgSummaryController_getHgSummary
+    intent: Get one mercury summary
+    question: How do I read a single mercury summary?
+  phrasing_ops: 2
   slug: epa-hg-summary-api
 - baseURL: https://aqs.epa.gov/data/api
   baseurl_source: declared
   description: The How's My Waterway API from EPA — U.S. Environmental Protection Agency — 3 operation(s) for how's my waterway.
   name: EPA — U.S. Environmental Protection Agency How's My Waterway API
+  phrasing_intents:
+  - id: getApiConfigFiles
+    intent: Get the API configuration files
+    question: Where can I download the configuration files used by the API?
+  - id: getApiHealth
+    intent: Check the API health
+    question: Is the API up and responding?
+  - id: getApiSupportedBrowsers
+    intent: List browsers the API supports
+    question: Which web browsers are supported by the API?
+  phrasing_ops: 3
   slug: epa-how-s-my-waterway-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The LEE Qualifications API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for lee qualifications.
   name: EPA — U.S. Environmental Protection Agency LEE Qualifications API
+  phrasing_intents:
+  - id: LEEQualificationController_getLEEQualifications
+    intent: Get a location's LEE qualification
+    question: What does a specific location's LEE qualification contain?
+  phrasing_ops: 1
   slug: epa-lee-qualifications-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Linearity Injection API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for linearity injection.
   name: EPA — U.S. Environmental Protection Agency Linearity Injection API
+  phrasing_intents:
+  - id: LinearityInjectionController_getInjections
+    intent: List linearity injection results
+    question: What injection results were recorded for a linearity test summary?
+  - id: LinearityInjectionController_getInjection
+    intent: Get one linearity injection result
+    question: How do I read a single injection result from a linearities summary?
+  phrasing_ops: 2
   slug: epa-linearity-injection-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Linearity Summary API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for linearity summary.
   name: EPA — U.S. Environmental Protection Agency Linearity Summary API
+  phrasing_intents:
+  - id: LinearitySummaryController_getLinearitySummaries
+    intent: List linearity summaries for a test summary
+    question: What linearity data was collected for a QA test summary?
+  - id: LinearitySummaryController_getLinearitySummary
+    intent: Get a linearity summary
+    question: What does a specific linearity summary contain?
+  phrasing_ops: 2
   slug: epa-linearity-summary-api
 - baseURL: https://aqs.epa.gov/data/api
   baseurl_source: declared
   description: Reference lookups (states, counties, sites, CBSAs, parameter classes, agencies).
   name: EPA — U.S. Environmental Protection Agency Lists API
+  phrasing_intents:
+  - id: listStates
+    intent: List states for monitoring data
+    question: Which states can I get air quality data for?
+  - id: listCountiesByState
+    intent: List counties in a state
+    question: Which counties are in a given state?
+  - id: listSitesByCounty
+    intent: List monitoring sites in a county
+    question: Which air quality monitoring sites are in a county?
+  - id: listCbsas
+    intent: List core based statistical areas
+    question: What core based statistical areas (CBSAs) are available?
+  - id: listClasses
+    intent: List parameter classes
+    question: What parameter classes are there for air quality parameters?
+  - id: listParametersByClass
+    intent: List parameters in a parameter class
+    question: Which pollutants are in a given parameter class?
+  - id: listPqaos
+    intent: List primary quality assurance organizations
+    question: Which primary quality assurance organizations are listed?
+  - id: listMas
+    intent: List monitoring agencies
+    question: Which monitoring agencies can I request data from?
+  phrasing_ops: 8
   slug: epa-lists-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The LME Qualifications API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for lme qualifications.
   name: EPA — U.S. Environmental Protection Agency LME Qualifications API
+  phrasing_intents:
+  - id: LMEQualificationController_getLMEQualifications
+    intent: Get an LME qualification
+    question: What does a specific LME qualification contain?
+  phrasing_ops: 1
   slug: epa-lme-qualifications-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Loads API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for loads.
   name: EPA — U.S. Environmental Protection Agency Loads API
+  phrasing_intents:
+  - id: MonitorLoadController_getLoads
+    intent: List monitor loads for a location
+    question: What loads are recorded for a monitor location?
+  phrasing_ops: 1
   slug: epa-loads-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Locations API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for locations.
   name: EPA — U.S. Environmental Protection Agency Locations API
+  phrasing_intents:
+  - id: MonitorLocationController_getLocation
+    intent: Get a monitor location
+    question: What details are stored for one monitor location?
+  - id: MonitorLocationController_getLocationRelationships
+    intent: List relationships of a monitor location
+    question: Which plans and reports reference a given monitor location?
+  phrasing_ops: 2
   slug: epa-locations-api
 - baseURL: https://aqs.epa.gov/data/api
   baseurl_source: declared
   description: The Login API from EPA — U.S. Environmental Protection Agency — 3 operation(s) for login.
   name: EPA — U.S. Environmental Protection Agency Login API
+  phrasing_intents:
+  - id: getLogin
+    intent: Get the login page
+    question: Where do I get the login page for the CSB rebate forms?
+  - id: postLoginAssert
+    intent: Assert a login assertion
+    question: How do I submit a login assertion for the rebate forms?
+  - id: getLoginFail
+    intent: Get the login failure endpoint
+    question: Where is the login fail endpoint for the EPA CSB rebate application?
+  phrasing_ops: 3
   slug: epa-login-api
 - baseURL: https://aqs.epa.gov/data/api
   baseurl_source: declared
   description: The Logout API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for logout.
   name: EPA — U.S. Environmental Protection Agency Logout API
+  phrasing_intents:
+  - id: getLogout
+    intent: Log out of the CSB rebate application
+    question: How do I log out of the CSB rebate forms application?
+  - id: getLogoutCallback
+    intent: Handle the logout callback
+    question: What does the logout callback do after I log out?
+  - id: postLogoutCallback
+    intent: Confirm the logout callback
+    question: Can I send a confirmation back after the logout callback?
+  phrasing_ops: 3
   slug: epa-logout-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The MATS Methods API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for mats methods.
   name: EPA — U.S. Environmental Protection Agency MATS Methods API
+  phrasing_intents:
+  - id: MatsMethodController_getMethods
+    intent: List MATS methods for a location
+    question: Which MATS methods are available for a monitor location?
+  phrasing_ops: 1
   slug: epa-mats-methods-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Methods API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for methods.
   name: EPA — U.S. Environmental Protection Agency Methods API
+  phrasing_intents:
+  - id: MonitorMethodController_getMethods
+    intent: List monitoring methods for a location
+    question: Which monitoring methods are configured for a given location?
+  phrasing_ops: 1
   slug: epa-methods-api
 - baseURL: https://aqs.epa.gov/data/api
   baseurl_source: declared
   description: Monitor metadata filtered by site, county, state, bounding box, or CBSA.
   name: EPA — U.S. Environmental Protection Agency Monitors API
+  phrasing_intents:
+  - id: monitorsBySite
+    intent: List monitors at one site
+    question: Which monitors are reporting in a specific site?
+  - id: monitorsByCounty
+    intent: List monitors in a county
+    question: Which monitors were measuring a pollutant in one county over a period?
+  - id: monitorsByState
+    intent: List monitors by state
+    question: Can I list all monitors for one state?
+  - id: monitorsByBox
+    intent: List monitors in a bounding box
+    question: What monitors fall within a latitude and longitude box?
+  - id: monitorsByCBSA
+    intent: List monitors in a CBSA
+    question: Which monitors are in a particular metropolitan area?
+  phrasing_ops: 5
   slug: epa-monitors-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Online Offline Calibration API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for online offline calibration.
   name: EPA — U.S. Environmental Protection Agency Online Offline Calibration API
+  phrasing_intents:
+  - id: OnlineOfflineCalibrationController_getOnlineOfflineCalibrations
+    intent: List online-offline calibrations for a test summary
+    question: What online and offline calibrations have been recorded for a test summary?
+  - id: OnlineOfflineCalibrationController_getOnlineOfflineCalibration
+    intent: Get one online-offline calibration
+    question: How do I read a single online-offline calibration record?
+  phrasing_ops: 2
   slug: epa-online-offline-calibration-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The PCT Qualifications API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for pct qualifications.
   name: EPA — U.S. Environmental Protection Agency PCT Qualifications API
+  phrasing_intents:
+  - id: PCTQualificationController_getPCTQualifications
+    intent: Get a PCT qualification
+    question: What does a specific PCT qualification contain?
+  phrasing_ops: 1
   slug: epa-pct-qualifications-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Plans API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for plans.
   name: EPA — U.S. Environmental Protection Agency Plans API
+  phrasing_intents:
+  - id: MonitorPlanController_exportMonitorPlan
+    intent: Export a monitor plan's data
+    question: How do I export the data for one monitor plan?
+  - id: MonitorPlanController_getMonitorPlan
+    intent: Get a monitor plan
+    question: How do I look up a monitor plan by its ID?
+  phrasing_ops: 2
   slug: epa-plans-api
 - baseURL: https://aqs.epa.gov/data/api
   baseurl_source: declared
   description: The Point Source Categories API from EPA — U.S. Environmental Protection Agency — 7 operation(s) for point source categories.
   name: EPA — U.S. Environmental Protection Agency Point Source Categories API
+  phrasing_intents:
+  - id: getApiPointSourceCategories
+    intent: List point source categories
+    question: What point source categories are on the EPA's point source list?
+  - id: getApiPointSourceCategoryById
+    intent: Get a point source category by ID
+    question: How do I look up one point source category by its ID?
+  - id: getApiPointSourceCategoryCfrById
+    intent: Get a point source category by CFR ID
+    question: Can I look up a point source category using its CFR citation ID?
+  - id: getApiPointSourceCategoryDefinitionsById
+    intent: Get point source category definitions
+    question: Where do I find the definitions behind a point source category?
+  - id: getApiPointSourceCategoryCitationHistoryById
+    intent: Get point source category citation history
+    question: What is the citation history of a point source category?
+  - id: getApiPointSourceSubcategoryById
+    intent: Get a point source subcategory
+    question: How do I look up a subcategory of a point source category?
+  - id: getApiWastestreamProcessLimitations
+    intent: Get wastestream process limitations
+    question: What process limitations apply to a wastestream?
+  phrasing_ops: 7
   slug: epa-point-source-categories-api
 - baseURL: https://aqs.epa.gov/data/api
   baseurl_source: declared
   description: The Pollutants API from EPA — U.S. Environmental Protection Agency — 6 operation(s) for pollutants.
   name: EPA — U.S. Environmental Protection Agency Pollutants API
+  phrasing_intents:
+  - id: getApiPollutants
+    intent: List pollutants
+    question: What pollutants are on the EPA's list?
+  - id: getApiPollutantCategories
+    intent: List pollutant categories
+    question: What categories are pollutants grouped into?
+  - id: getApiPollutant
+    intent: Get a pollutant
+    question: What are the details of a specific pollutant?
+  - id: getApiPollutantCategory
+    intent: Get a pollutant category
+    question: What does one pollutant category cover?
+  - id: getApiPollutantLimitations
+    intent: List limitations for a pollutant
+    question: What limitations apply to a pollutant?
+  - id: getApiLimitation
+    intent: Get a pollutant limitation
+    question: What does a specific limitation say?
+  phrasing_ops: 6
   slug: epa-pollutants-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Program Codes API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for program codes.
   name: EPA — U.S. Environmental Protection Agency Program Codes API
+  phrasing_intents:
+  - id: ProgramController_getProgramCodes
+    intent: List program codes and descriptions
+    question: What program codes are available for emissions and allowance tracking?
+  phrasing_ops: 1
   slug: epa-program-codes-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Protocol Gas API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for protocol gas.
   name: EPA — U.S. Environmental Protection Agency Protocol Gas API
+  phrasing_intents:
+  - id: ProtocolGasController_getProtocolGases
+    intent: List protocol gases for a test summary
+    question: Which protocol gases were used in a test summary?
+  - id: ProtocolGasController_getProtocolGas
+    intent: Get one protocol gas from a test summary
+    question: How do I look up a single gas tested in a QA summary?
+  phrasing_ops: 2
   slug: epa-protocol-gas-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The QA Certification API from EPA — U.S. Environmental Protection Agency — 4 operation(s) for qa certification.
   name: EPA — U.S. Environmental Protection Agency QA Certification API
+  phrasing_intents:
+  - id: QACertificationController_export
+    intent: Export QA certification data
+    question: Can I export QA certification data for a facility over a date range?
+  - id: QACertificationController_getFilteredCerts
+    intent: List QA certification events
+    question: Which QA certification events were issued for a facility?
+  - id: QACertificationController_getFilteredTestSums
+    intent: List QA test summaries
+    question: What QA test summaries exist for a facility?
+  - id: QACertificationController_getFilteredTee
+    intent: List test extension and exemption records
+    question: Which test extensions or exemptions were granted for a facility?
+  phrasing_ops: 4
   slug: epa-qa-certification-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The QA Certification Event API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for qa certification event.
   name: EPA — U.S. Environmental Protection Agency QA Certification Event API
+  phrasing_intents:
+  - id: QaCertificationEventController_getQACertEvents
+    intent: List QA certification events at a location
+    question: What QA certification events have been recorded for a facility?
+  - id: QaCertificationEventController_getQACertEvent
+    intent: Get one QA certification event
+    question: How do I look up a single QA certification event?
+  phrasing_ops: 2
   slug: epa-qa-certification-event-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Qualifications API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for qualifications.
   name: EPA — U.S. Environmental Protection Agency Qualifications API
+  phrasing_intents:
+  - id: MonitorQualificationController_getQualifications
+    intent: List monitor qualifications for a location
+    question: What qualifications are on file for a monitor location?
+  phrasing_ops: 1
   slug: epa-qualifications-api
 - baseURL: https://aqs.epa.gov/data/api
   baseurl_source: declared
   description: QA performance evaluations, blanks, audits, collocated assessments.
   name: EPA — U.S. Environmental Protection Agency Quality Assurance API
+  phrasing_intents:
+  - id: qaAnnualBySite
+    intent: Get QA annual performance evaluations for a site
+    question: How do I get annual QA performance evaluations for one monitor site?
+  - id: qaAnnualByCounty
+    intent: Get annual QA performance by county
+    question: How is a given county performing in annual QA evaluations?
+  - id: qaAnnualByState
+    intent: Get annual QA evaluations for an entire state
+    question: How is a whole state doing in annual QA performance evaluations?
+  - id: qaAnnualByPQAO
+    intent: Get QA annual performance evaluations by PQAO
+    question: How do I get annual QA performance evaluations for a Primary Quality Assurance Organization?
+  - id: qaAnnualByMA
+    intent: Get QA annual performance evaluations by monitoring agency
+    question: How do I get annual QA performance evaluations for a monitoring agency?
+  - id: qaBlanksBySite
+    intent: Get QA blank results for a site
+    question: How do I get QA blank results for one monitor site?
+  - id: qaBlanksByState
+    intent: Get QA blank results for a state
+    question: How do I get QA blank results for an entire state?
+  - id: qaCollocatedBySite
+    intent: Get collocated assessments for an air monitor site
+    question: How do collocated assessments compare at a specific monitor site?
+  phrasing_ops: 12
   slug: epa-quality-assurance-api
 - baseURL: https://aqs.epa.gov/data/api
   baseurl_source: declared
   description: Quarterly aggregated values.
   name: EPA — U.S. Environmental Protection Agency Quarterly Data API
+  phrasing_intents:
+  - id: quarterlyDataBySite
+    intent: Get quarterly air quality data for one site
+    question: How do I get quarterly PM2.5 data for a single monitor site?
+  - id: quarterlyDataByCounty
+    intent: Get quarterly air quality data for one county
+    question: How do I get quarterly PM2.5 data for a county over a quarter?
+  - id: quarterlyDataByState
+    intent: Get quarterly air quality data for a state
+    question: How do I get quarterly PM2.5 data for a whole state?
+  - id: quarterlyDataByBox
+    intent: Get quarterly air quality data in a bounding box
+    question: Can I get quarterly PM2.5 data for a rectangular area?
+  - id: quarterlyDataByCBSA
+    intent: Get quarterly air quality data for a CBSA
+    question: Can I get quarterly PM2.5 data for a metropolitan area?
+  phrasing_ops: 5
   slug: epa-quarterly-data-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Rata API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for rata.
   name: EPA — U.S. Environmental Protection Agency Rata API
+  phrasing_intents:
+  - id: RataController_getRatas
+    intent: List RATAs for a test summary
+    question: What RATAs have been recorded for a test summary?
+  - id: RataController_getRata
+    intent: Get one Rata
+    question: How do I look up a single Rata by ID?
+  phrasing_ops: 2
   slug: epa-rata-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Rata Run API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for rata run.
   name: EPA — U.S. Environmental Protection Agency Rata Run API
+  phrasing_intents:
+  - id: RataRunController_getRataRuns
+    intent: List Rata runs for a Rata run summary
+    question: What Rata runs were run under a Rata run summary?
+  - id: RataRunController_getRataRun
+    intent: Get one Rata run
+    question: What were the results of a specific Rata run?
+  phrasing_ops: 2
   slug: epa-rata-run-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Rata Summary API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for rata summary.
   name: EPA — U.S. Environmental Protection Agency Rata Summary API
+  phrasing_intents:
+  - id: RataSummaryController_etRataSummaries
+    intent: List Rata summaries for a test summary
+    question: What Rata summaries exist for a test summary?
+  - id: RataSummaryController_getRataSummary
+    intent: Get a Rata summary
+    question: Can I read one Rata summary for a test certification event?
+  phrasing_ops: 2
   slug: epa-rata-summary-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Rata Traverse API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for rata traverse.
   name: EPA — U.S. Environmental Protection Agency Rata Traverse API
+  phrasing_intents:
+  - id: RataTraverseController_getRataTraverses
+    intent: List rata traverses in a flow run
+    question: Which rata traverses were run in a flow of a rata run?
+  - id: RataTraverseController_getRataTraverse
+    intent: Get one rata traverse
+    question: How do I read a single rata traverse in a flow run?
+  phrasing_ops: 2
   slug: epa-rata-traverse-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Rectangular Duct WAF API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for rectangular duct waf.
   name: EPA — U.S. Environmental Protection Agency Rectangular Duct WAF API
+  phrasing_intents:
+  - id: DuctWafController_getDuctWafs
+    intent: List duct wafers for a location
+    question: What wafers are installed on the duct at a location?
+  phrasing_ops: 1
   slug: epa-rectangular-duct-waf-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Relationships API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for relationships.
   name: EPA — U.S. Environmental Protection Agency Relationships API
+  phrasing_intents:
+  - id: RelationshipsController_listRelationships
+    intent: List master data relationships
+    question: Which master data relationships are available?
+  - id: RelationshipsController_getRelationships
+    intent: Get relationships for a dataset
+    question: What relationships belong to a particular dataset code?
+  phrasing_ops: 2
   slug: epa-relationships-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Reporting Frequencies API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for reporting frequencies.
   name: EPA — U.S. Environmental Protection Agency Reporting Frequencies API
+  phrasing_intents:
+  - id: MonitorPlanReportingFrequencyController_getReportingFreqs
+    intent: List a monitor plan's reporting frequencies
+    question: How often does a monitor plan require reporting?
+  phrasing_ops: 1
   slug: epa-reporting-frequencies-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Reporting Periods API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for reporting periods.
   name: EPA — U.S. Environmental Protection Agency Reporting Periods API
+  phrasing_intents:
+  - id: ReportingPeriodController_getReportingPeriods
+    intent: List reporting periods
+    question: What reporting periods are available for my CAMD data?
+  phrasing_ops: 1
   slug: epa-reporting-periods-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Reports API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for reports.
   name: EPA — U.S. Environmental Protection Agency Reports API
+  phrasing_intents:
+  - id: ReportController_getAvailableReports
+    intent: List official CAMD reports
+    question: Which official reports are available to download?
+  - id: ReportController_getReport
+    intent: Get official data for a report
+    question: How do I get the official data for a report code at a facility?
+  phrasing_ops: 2
   slug: epa-reports-api
 - baseURL: https://echodata.epa.gov/echo
   baseurl_source: contract
   description: The Resource Conservation and Recovery Act API from EPA — U.S. Environmental Protection Agency — 7 operation(s) for resource conservation and recovery act.
   name: EPA — U.S. Environmental Protection Agency Resource Conservation and Recovery Act API
+  phrasing_intents:
+  - id: getRcraRestServicesGetDownload
+    intent: Download RCRA facility results as CSV
+    question: How do I download the CSV of facilities found in an RCRA search?
+  - id: postRcraRestServicesGetDownload
+    intent: Download RCRA facility results as CSV (POST)
+    question: Can I POST a facility search query ID to get a CSV download?
+  - id: getRcraRestServicesGetFacilities
+    intent: Search RCRA hazardous waste facilities
+    question: Which hazardous waste facilities are in a given city or state?
+  - id: postRcraRestServicesGetFacilities
+    intent: Search hazardous waste facilities under RCRA
+    question: Which hazardous waste facilities are located within a 100-mile radius of the US-Mexico border?
+  - id: getRcraRestServicesGetFacilityInfo
+    intent: Search hazardous waste facilities by name, city or zip
+    question: Which hazardous waste facilities are named after a city or state?
+  - id: postRcraRestServicesGetFacilityInfo
+    intent: Find hazardous waste facilities
+    question: Where are RCRA facilities located in a city or state?
+  - id: getRcraRestServicesGetGeojson
+    intent: Get GeoJSON of facilities from a query
+    question: How do I get the facility coordinates from a previous facility search as GeoJSON?
+  - id: postRcraRestServicesGetGeojson
+    intent: Get a GeoJSON map of facilities
+    question: How do I turn facility search results into a GeoJSON map?
+  phrasing_ops: 14
   slug: epa-resource-conservation-and-recovery-act-api
 - baseURL: https://echodata.epa.gov/echo
   baseurl_source: contract
   description: The Safe Drinking Water API from EPA — U.S. Environmental Protection Agency — 3 operation(s) for safe drinking water.
   name: EPA — U.S. Environmental Protection Agency Safe Drinking Water API
+  phrasing_intents:
+  - id: getSdwRestServicesGetDownload
+    intent: Download a water systems query as CSV
+    question: How do I download the facilities found by a water systems query as a CSV file?
+  - id: postSdwRestServicesGetDownload
+    intent: Download a water systems query as CSV (POST)
+    question: Can I POST a water systems query ID and get the results as a CSV download?
+  - id: getSdwRestServicesGetQid
+    intent: Get the next page of a water systems query
+    question: How do I fetch the next page of a water systems query result?
+  - id: postSdwRestServicesGetQid
+    intent: Get the next page of a water systems query (POST)
+    question: Can I POST a water systems query ID to get the next page of results?
+  - id: getSdwRestServicesGetSystems
+    intent: Search public water systems
+    question: Which public water systems serve a given city or state?
+  - id: postSdwRestServicesGetSystems
+    intent: Search public water systems (POST)
+    question: Can I POST a city and state to search public water systems?
+  phrasing_ops: 6
   slug: epa-safe-drinking-water-api
 - baseURL: https://aqs.epa.gov/data/api
   baseurl_source: declared
   description: Raw sample observations.
   name: EPA — U.S. Environmental Protection Agency Sample Data API
+  phrasing_intents:
+  - id: sampleDataBySite
+    intent: Get sample data for one monitor site
+    question: How do I pull raw air quality samples from a single monitor site?
+  - id: sampleDataByCounty
+    intent: Get sample data for a county
+    question: How do I get air quality samples for every monitor in a county?
+  - id: sampleDataByState
+    intent: Download raw air sample data for a state
+    question: How do I download hourly pollution samples for a state?
+  - id: sampleDataByBox
+    intent: Get sample data within a bounding box
+    question: How do I get air quality samples within a latitude/longitude box?
+  - id: sampleDataByCBSA
+    intent: Get sample data for a CBSA
+    question: How do I get air quality samples for a metropolitan area?
+  phrasing_ops: 5
   slug: epa-sample-data-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Spans API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for spans.
   name: EPA — U.S. Environmental Protection Agency Spans API
+  phrasing_intents:
+  - id: MonitorSpanController_getSpans
+    intent: List monitor spans for a location
+    question: What monitor spans are set up for a location?
+  phrasing_ops: 1
   slug: epa-spans-api
 - baseURL: https://aqs.epa.gov/data/api
   baseurl_source: declared
   description: The Status API from EPA — U.S. Environmental Protection Agency — 12 operation(s) for status.
   name: EPA — U.S. Environmental Protection Agency Status API
+  phrasing_intents:
+  - id: getApiStatusApp
+    intent: Check the CSB application health
+    question: Is the CSB application up and responding?
+  - id: getApiStatusBapSam
+    intent: Check the SAM.gov connection
+    question: Is the CSB application connected to SAM.gov?
+  - id: getApiStatusFormio2022Frf
+    intent: Check the 2022 FRF form schema
+    question: Is the 2022 FRF form schema valid?
+  - id: getApiStatusFormio2022Prf
+    intent: Check the 2022 PRF form schema
+    question: Is the 2022 PRF form schema valid?
+  - id: getApiStatusFormio2022Crf
+    intent: Check the 2022 CRF form schema
+    question: Is the 2022 CRF form schema valid?
+  - id: getApiStatusFormio2022Change
+    intent: Check the 2022 change request form schema
+    question: Is the 2022 change request form schema valid?
+  - id: getApiStatusFormio2023Frf
+    intent: Check the 2023 FRF form schema
+    question: Is the 2023 FRF form schema valid?
+  - id: getApiStatusFormio2023Prf
+    intent: Check the 2023 PRF form schema
+    question: Is the 2023 PRF form schema valid?
+  phrasing_ops: 12
   slug: epa-status-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Support API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for support.
   name: EPA — U.S. Environmental Protection Agency Support API
+  phrasing_intents:
+  - id: MailController_getEmailRecipientList
+    intent: Get email recipients for a plant
+    question: Who gets the email for a particular plant?
+  phrasing_ops: 1
   slug: epa-support-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The System Components API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for system components.
   name: EPA — U.S. Environmental Protection Agency System Components API
+  phrasing_intents:
+  - id: SystemComponentController_getComponents
+    intent: List components of a system
+    question: What components make up a monitoring system?
+  phrasing_ops: 1
   slug: epa-system-components-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The System Fuel Flows API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for system fuel flows.
   name: EPA — U.S. Environmental Protection Agency System Fuel Flows API
+  phrasing_intents:
+  - id: SystemFuelFlowController_getFuelFlows
+    intent: List fuel flows for a system
+    question: What fuel flows have been recorded for a system?
+  phrasing_ops: 1
   slug: epa-system-fuel-flows-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Systems API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for systems.
   name: EPA — U.S. Environmental Protection Agency Systems API
+  phrasing_intents:
+  - id: MonitorSystemController_getSystems
+    intent: List monitor systems at a location
+    question: Which monitor systems are installed at a location?
+  phrasing_ops: 1
   slug: epa-systems-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Test Extension Exemption API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for test extension exemption.
   name: EPA — U.S. Environmental Protection Agency Test Extension Exemption API
+  phrasing_intents:
+  - id: TestExtensionExemptionsController_getTestExtensionExemptions
+    intent: List test extension exemptions for a location
+    question: Which test extension exemptions apply to a location?
+  - id: TestExtensionExemptionsController_getTestExtensionExemption
+    intent: Get one test extension exemption
+    question: What are the details of a single test extension exemption?
+  phrasing_ops: 2
   slug: epa-test-extension-exemption-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Test Qualification API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for test qualification.
   name: EPA — U.S. Environmental Protection Agency Test Qualification API
+  phrasing_intents:
+  - id: TestQualificationController_getTestQualifications
+    intent: List test qualifications for a test summary
+    question: What test qualifications have been recorded for a test summary?
+  - id: TestQualificationController_getTestQualification
+    intent: Get one test qualification for a test summary
+    question: What is the status of one specific qualification on a test summary?
+  phrasing_ops: 2
   slug: epa-test-qualification-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Test Summary API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for test summary.
   name: EPA — U.S. Environmental Protection Agency Test Summary API
+  phrasing_intents:
+  - id: TestSummaryController_getTestSummaries
+    intent: List test summaries for a location
+    question: What test summaries have been recorded for a facility?
+  - id: TestSummaryController_getTestSummary
+    intent: Get one test summary
+    question: How do I look up a single test summary by ID?
+  phrasing_ops: 2
   slug: epa-test-summary-api
 - baseURL: https://aqs.epa.gov/data/api
   baseurl_source: declared
   description: Raw transaction-format exports.
   name: EPA — U.S. Environmental Protection Agency Transactions API
+  phrasing_intents:
+  - id: txSampleBySite
+    intent: Download sample data for one site
+    question: Can I pull raw air quality samples for a single monitor site?
+  - id: txSampleByState
+    intent: Download sample data for a state
+    question: Can I get air quality samples for every site in a state?
+  - id: txQaAnnualByState
+    intent: Download annual QA performance for a state
+    question: Can I get annual quality assurance performance evaluations for a state?
+  phrasing_ops: 3
   slug: epa-transactions-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Transmitter Transducer Accuracy API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for transmitter transducer accuracy.
   name: EPA — U.S. Environmental Protection Agency Transmitter Transducer Accuracy API
+  phrasing_intents:
+  - id: TransmitterTransducerAccuracyController_getTransmitterTransducerAccuracies
+    intent: Get transmitter and transducer accuracy results
+    question: What transmitter and transducer accuracy results were recorded for a test summary?
+  - id: TransmitterTransducerAccuracyController_getTransmitterTransducerAccuracy
+    intent: Get one transmitter transducer accuracy result
+    question: Can I fetch a single transmitter and transducer accuracy reading?
+  phrasing_ops: 2
   slug: epa-transmitter-transducer-accuracy-api
 - baseURL: https://aqs.epa.gov/data/api
   baseurl_source: declared
   description: The Treatment Technologies API from EPA — U.S. Environmental Protection Agency — 6 operation(s) for treatment technologies.
   name: EPA — U.S. Environmental Protection Agency Treatment Technologies API
+  phrasing_intents:
+  - id: getApiTreatmentTechnologies
+    intent: List water treatment technologies
+    question: Which water treatment technologies are available for point source pollution?
+  - id: getApiTreatmentTechnologyCategories
+    intent: List treatment technology categories
+    question: What categories group water treatment technologies?
+  - id: getApiTreatmentTechnologyById
+    intent: Get a treatment technology
+    question: How do I look up one water treatment technology by ID?
+  - id: getApiTreatmentTechnologyCategoryById
+    intent: Get a treatment technology category
+    question: How do I look up one treatment technology category by ID?
+  - id: getApiTreatmentTechnologyLimitations
+    intent: List limitations of a treatment technology
+    question: What limitations apply to a particular treatment technology?
+  - id: getApiTreatmentTechnologyCategoryLimitations
+    intent: List limitations of a treatment technology category
+    question: What limitations apply to a treatment technology category?
+  phrasing_ops: 6
   slug: epa-treatment-technologies-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Unit Capacities API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for unit capacities.
   name: EPA — U.S. Environmental Protection Agency Unit Capacities API
+  phrasing_intents:
+  - id: UnitCapacityController_getUnitCapacities
+    intent: Get a unit's capacity settings
+    question: What capacity settings are configured for a unit?
+  phrasing_ops: 1
   slug: epa-unit-capacities-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Unit Controls API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for unit controls.
   name: EPA — U.S. Environmental Protection Agency Unit Controls API
+  phrasing_intents:
+  - id: UnitControlController_getUnitControls
+    intent: Get a unit's control settings
+    question: What control settings are configured for a unit?
+  phrasing_ops: 1
   slug: epa-unit-controls-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Unit Default Test API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for unit default test.
   name: EPA — U.S. Environmental Protection Agency Unit Default Test API
+  phrasing_intents:
+  - id: UnitDefaultTestController_getUnitDefaultTests
+    intent: List unit default tests for a test summary
+    question: What unit default tests are defined for a test summary?
+  - id: UnitDefaultTestController_getUnitDefaultTest
+    intent: Get one unit default test
+    question: How do I read a single unit default test?
+  phrasing_ops: 2
   slug: epa-unit-default-test-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Unit Default Test Run API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for unit default test run.
   name: EPA — U.S. Environmental Protection Agency Unit Default Test Run API
+  phrasing_intents:
+  - id: UnitDefaultTestRunController_getUnitDefaultTestRuns
+    intent: List runs of a unit default test
+    question: What results have been recorded for a unit's default test?
+  - id: UnitDefaultTestRunController_getUnitDefaultTestRun
+    intent: Get one run of a unit default test
+    question: How do I read a single result of a unit default test?
+  phrasing_ops: 2
   slug: epa-unit-default-test-run-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Unit Fuels API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for unit fuels.
   name: EPA — U.S. Environmental Protection Agency Unit Fuels API
+  phrasing_intents:
+  - id: UnitFuelController_getUnitFuels
+    intent: List a unit's fuel data
+    question: What fuel data is recorded for a unit?
+  phrasing_ops: 1
   slug: epa-unit-fuels-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Unit Programs API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for unit programs.
   name: EPA — U.S. Environmental Protection Agency Unit Programs API
+  phrasing_intents:
+  - id: UnitProgramController_getUnitProgramsByUnitRecordId
+    intent: List unit programs for a unit
+    question: What programs are assigned to a unit?
+  phrasing_ops: 1
   slug: epa-unit-programs-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Unit Type Codes API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for unit type codes.
   name: EPA — U.S. Environmental Protection Agency Unit Type Codes API
+  phrasing_intents:
+  - id: UnitTypeController_getUnitTypeCodes
+    intent: List unit type codes and descriptions
+    question: What unit type codes are available for stack units?
+  phrasing_ops: 1
   slug: epa-unit-type-codes-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: contract
   description: The Units API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for units.
   name: EPA — U.S. Environmental Protection Agency Units API
+  phrasing_intents:
+  - id: UnitController_getUnit
+    intent: Get a monitoring unit
+    question: What does a specific monitoring unit record contain?
+  phrasing_ops: 1
   slug: epa-units-api
 - baseURL: https://aqs.epa.gov/data/api
   baseurl_source: declared
   description: The User API from EPA — U.S. Environmental Protection Agency — 1 operation(s) for user.
   name: EPA — U.S. Environmental Protection Agency User API
+  phrasing_intents:
+  - id: getApiUser
+    intent: Get my user data from Login.gov
+    question: How do I see my user profile data from the EPA Gateway?
+  phrasing_ops: 1
   slug: epa-user-api
 - baseURL: https://aqs.epa.gov/data/api
   baseurl_source: declared
   description: The Utility Services API from EPA — U.S. Environmental Protection Agency — 5 operation(s) for utility services.
   name: EPA — U.S. Environmental Protection Agency Utility Services API
+  phrasing_intents:
+  - id: randomcatchment
+    intent: Get a random catchment location
+    question: Can I get a random point inside a catchment for a test?
+  - id: randomhuc12
+    intent: Get a random HUC12 watershed location
+    question: Can I get a random point within a HUC12 watershed?
+  - id: randomnav
+    intent: Get a random point on the NHDPlus network
+    question: Can I get a random point on the NHDPlus flow network?
+  - id: randompoint
+    intent: Get a random point in the NHDPlus coverage area
+    question: Can I get a random point anywhere in the NHDPlus coverage area?
+  - id: randomppnav
+    intent: Find random points for navigation along NHDPlus flowlines
+    question: Can CIP-service pick random points along NHDPlus flowlines for navigation?
+  phrasing_ops: 5
   slug: epa-utility-services-api
 - baseURL: https://data.epa.gov
   baseurl_source: contract
   description: UV index hourly and daily forecast endpoints.
   name: EPA — U.S. Environmental Protection Agency UV Index API
+  phrasing_intents:
+  - id: uvHourlyByZip
+    intent: Get hourly UV forecast for a ZIP
+    question: What is the hourly UV index forecast for a ZIP code?
+  - id: uvHourlyByCity
+    intent: Get the hourly UV index forecast for a city
+    question: What is the hourly UV index forecast for a city in a given state?
+  - id: uvDailyByZip
+    intent: Get daily UV forecast for a ZIP
+    question: What is the daily UV index forecast for a ZIP code?
+  - id: uvDailyByCity
+    intent: Get the daily UV index forecast for a city
+    question: What is the daily UV index forecast for a city?
+  phrasing_ops: 4
   slug: epa-uv-index-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: declared
   description: The Accounts API from EPA — U.S. Environmental Protection Agency — 5 operation(s) for accounts.
   name: EPA — U.S. Environmental Protection Agency Accounts API
+  phrasing_intents:
+  - id: AccountController_getAllAccounts
+    intent: List all allowance accounts
+    question: Which allowance accounts exist in the EPA's account management system?
+  - id: AccountController_getAllAccountAttributes
+    intent: List attributes of allowance accounts
+    question: What attributes are stored for each allowance account?
+  - id: AccountController_getAllApplicableAccountAttributes
+    intent: List attributes applicable to an account
+    question: Which attributes are applicable to my account?
+  - id: AccountController_getAllOwnerOperators
+    intent: List companies that own or operate accounts
+    question: Which companies own or operate allowance accounts?
+  - id: AccountController_streamAllAccountAttributes
+    intent: Stream account attributes
+    question: Can I stream allowance account attributes for a facility?
+  phrasing_ops: 5
   slug: epa-accounts-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: declared
   description: The Allowance Compliance API from EPA — U.S. Environmental Protection Agency — 4 operation(s) for allowance compliance.
   name: EPA — U.S. Environmental Protection Agency Allowance Compliance API
+  phrasing_intents:
+  - id: AllowanceComplianceController_getAllowanceCompliance
+    intent: Get allowance compliance for a year
+    question: How much allowance compliance do I have in a given year?
+  - id: AllowanceComplianceController_getAllApplicableAllowanceComplianceAttributes
+    intent: List attributes for allowance compliance
+    question: Which attributes can I use to filter allowance compliance?
+  - id: AllowanceComplianceController_getAllOwnerOperators
+    intent: List owner operators of allowance accounts
+    question: Which companies own or operate allowance accounts?
+  - id: AllowanceComplianceController_streamAllowanceCompliance
+    intent: Stream allowance compliance data
+    question: Can I stream allowance compliance data for a year?
+  phrasing_ops: 4
   slug: epa-allowance-compliance-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: declared
   description: The Allowance Holdings API from EPA — U.S. Environmental Protection Agency — 4 operation(s) for allowance holdings.
   name: EPA — U.S. Environmental Protection Agency Allowance Holdings API
+  phrasing_intents:
+  - id: AllowanceHoldingsController_getAllowanceHoldings
+    intent: List allowance holdings
+    question: How many allowances does a facility hold in a given state?
+  - id: AllowanceHoldingsController_getAllApplicableAllowanceHoldingsAttributes
+    intent: List attributes for allowance holdings
+    question: What attributes can I use to filter allowance holdings?
+  - id: AllowanceHoldingsController_getAllOwnerOperators
+    intent: List companies that own allowance accounts
+    question: Which companies hold allowance accounts?
+  - id: AllowanceHoldingsController_streamAllowanceHoldings
+    intent: Stream allowance holdings
+    question: Can I stream allowance holdings for a facility?
+  phrasing_ops: 4
   slug: epa-allowance-holdings-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: declared
   description: The Allowance Transactions API from EPA — U.S. Environmental Protection Agency — 4 operation(s) for allowance transactions.
   name: EPA — U.S. Environmental Protection Agency Allowance Transactions API
+  phrasing_intents:
+  - id: AllowanceTransactionsController_getAllowanceTransactions
+    intent: List allowance transactions
+    question: How do I pull a facility's allowance transactions for a date range?
+  - id: AllowanceTransactionsController_getAllApplicableAllowanceTransactionsAttributes
+    intent: List filterable allowance transaction attributes
+    question: Which transaction types and vintage years can I filter allowance transactions by?
+  - id: AllowanceTransactionsController_getAllOwnerOperators
+    intent: List owner operators
+    question: Who owns the allowance accounts in a given state?
+  - id: AllowanceTransactionsController_streamAllowanceTransactions
+    intent: Stream allowance transactions
+    question: Can I stream allowance transactions as they happen?
+  phrasing_ops: 4
   slug: epa-allowance-transactions-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: declared
   description: The Apportioned Annual Emissions API from EPA — U.S. Environmental Protection Agency — 8 operation(s) for apportioned annual emissions.
   name: EPA — U.S. Environmental Protection Agency Apportioned Annual Emissions API
+  phrasing_intents:
+  - id: AnnualApportionedEmissionsController_getEmissions
+    intent: Get annual apportioned emissions
+    question: What annual emissions did a power plant report for a given year?
+  - id: AnnualApportionedEmissionsController_getEmissionsFacilityAggregation
+    intent: Get annual emissions per facility
+    question: How much did each facility in a state emit annually?
+  - id: AnnualApportionedEmissionsController_getEmissionsStateAggregation
+    intent: Get annual emissions per state
+    question: What were the total annual emissions for each state?
+  - id: AnnualApportionedEmissionsController_getEmissionsNationalAggregation
+    intent: Get national annual emissions
+    question: What were the total annual emissions for the whole country?
+  - id: AnnualApportionedEmissionsController_streamEmissions
+    intent: Stream annual apportioned emissions
+    question: Can I stream annual apportioned emissions as they come in?
+  - id: AnnualApportionedEmissionsController_streamEmissionsFacilityAggregation
+    intent: Stream annual facility emissions
+    question: Can I stream annual facility-level emissions for a year?
+  - id: AnnualApportionedEmissionsController_streamEmissionsStateAggregation
+    intent: Stream annual state emissions
+    question: Can I stream annual state-level emissions for a year?
+  - id: AnnualApportionedEmissionsController_streamEmissionsNationalAggregation
+    intent: Stream national annual emissions
+    question: Can I stream national annual emissions for a year?
+  phrasing_ops: 8
   slug: epa-apportioned-annual-emissions-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: declared
   description: The Apportioned Daily Emissions API from EPA — U.S. Environmental Protection Agency — 8 operation(s) for apportioned daily emissions.
   name: EPA — U.S. Environmental Protection Agency Apportioned Daily Emissions API
+  phrasing_intents:
+  - id: DailyApportionedEmissionsController_getEmissions
+    intent: Get daily apportioned emissions for a facility
+    question: How much SO2 did a coal-fired unit at a specific facility emitted each day last year?
+  - id: DailyApportionedEmissionsController_getEmissionsFacilityAggregation
+    intent: Get daily emissions for a facility as an aggregation
+    question: What is the total daily apportioned emissions for one facility over a date range?
+  - id: DailyApportionedEmissionsController_getEmissionsStateAggregation
+    intent: Get daily emissions for a state as an aggregation
+    question: How do I get daily apportioned emissions for every facility in one state?
+  - id: DailyApportionedEmissionsController_getEmissionsNationalAggregation
+    intent: Get national daily emissions as an aggregation
+    question: What are the national daily apportioned emissions for a given period?
+  - id: DailyApportionedEmissionsController_streamEmissions
+    intent: Stream daily apportioned emissions for a facility
+    question: Can I stream daily apportioned emissions for a facility in real time?
+  - id: DailyApportionedEmissionsController_streamEmissionsFacilityAggregation
+    intent: Stream daily emissions rolled up by facility
+    question: Which facilities emitted the most each day across a date range, with one rolled-up total per facility?
+  - id: DailyApportionedEmissionsController_streamEmissionsStateAggregation
+    intent: Stream daily emissions for a state as an aggregation
+    question: Can I stream the daily emissions aggregation for a state?
+  - id: DailyApportionedEmissionsController_streamEmissionsNationalAggregation
+    intent: Stream national daily emissions as an aggregation
+    question: Can I stream the national daily emissions aggregation?
+  phrasing_ops: 8
   slug: epa-apportioned-daily-emissions-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: declared
   description: The Apportioned Hourly Emissions API from EPA — U.S. Environmental Protection Agency — 8 operation(s) for apportioned hourly emissions.
   name: EPA — U.S. Environmental Protection Agency Apportioned Hourly Emissions API
+  phrasing_intents:
+  - id: HourlyApportionedEmissionsController_getEmissions
+    intent: Get hourly apportioned emissions for a facility
+    question: How much sulfur dioxide did a power plant emitted per hour over a date range?
+  - id: HourlyApportionedEmissionsController_getEmissionsFacilityAggregation
+    intent: Get hourly emissions for a facility as a single row
+    question: Can I get one aggregated hourly emissions row for a facility?
+  - id: HourlyApportionedEmissionsController_getEmissionsStateAggregation
+    intent: Get hourly emissions for a state as a single row
+    question: Can I get one aggregated hourly emissions row for a state?
+  - id: HourlyApportionedEmissionsController_getEmissionsNationalAggregation
+    intent: Get hourly emissions for the nation as a single row
+    question: Can I get one aggregated hourly emissions row for the whole country?
+  - id: HourlyApportionedEmissionsController_streamEmissions
+    intent: Stream hourly apportioned emissions
+    question: Can I stream hourly emissions for a facility as it comes in?
+  - id: HourlyApportionedEmissionsController_streamEmissionsFacilityAggregation
+    intent: Stream hourly emissions for a facility as a single row
+    question: Can I stream a facility's hourly emissions as one aggregated row?
+  - id: HourlyApportionedEmissionsController_streamEmissionsStateAggregation
+    intent: Stream hourly emissions for a state as a single row
+    question: Can I stream a state's hourly emissions as one aggregated row?
+  - id: HourlyApportionedEmissionsController_streamEmissionsNationalAggregation
+    intent: Stream hourly emissions for the nation as a single row
+    question: Can I stream the nation's hourly emissions as one aggregated row?
+  phrasing_ops: 8
   slug: epa-apportioned-hourly-emissions-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: declared
   description: The Apportioned Hourly MATS Emissions API from EPA — U.S. Environmental Protection Agency — 2 operation(s) for apportioned hourly mats emissions.
   name: EPA — U.S. Environmental Protection Agency Apportioned Hourly MATS Emissions API
+  phrasing_intents:
+  - id: HourlyMatsApportionedEmissionsController_getEmissions
+    intent: Get hourly MATS apportioned emissions
+    question: How much mercury and nitrogen oxides did a coal plant emitted per hour?
+  - id: HourlyMatsApportionedEmissionsController_streamEmissions
+    intent: Stream hourly MATS apportioned emissions
+    question: Can I stream hourly MATS emissions for a facility?
+  phrasing_ops: 2
   slug: epa-apportioned-hourly-mats-emissions-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: declared
   description: The Apportioned Monthly Emissions API from EPA — U.S. Environmental Protection Agency — 8 operation(s) for apportioned monthly emissions.
   name: EPA — U.S. Environmental Protection Agency Apportioned Monthly Emissions API
+  phrasing_intents:
+  - id: MonthlyApportionedEmissionsController_getEmissions
+    intent: Get monthly apportioned emissions
+    question: How much mercury, nitrogen oxides and particulates did a power plant emit each month?
+  - id: MonthlyApportionedEmissionsController_getEmissionsFacilityAggregation
+    intent: Sum monthly emissions by facility
+    question: What is the total monthly emissions for one facility?
+  - id: MonthlyApportionedEmissionsController_getEmissionsStateAggregation
+    intent: Sum monthly emissions by state
+    question: What are a state's total monthly emissions?
+  - id: MonthlyApportionedEmissionsController_getEmissionsNationalAggregation
+    intent: Sum monthly emissions nationally
+    question: What are the national monthly emissions totals?
+  - id: MonthlyApportionedEmissionsController_streamEmissions
+    intent: Stream monthly emissions
+    question: Can I stream monthly emissions records as they arrive?
+  - id: MonthlyApportionedEmissionsController_streamEmissionsFacilityAggregation
+    intent: Stream facility-level monthly emissions
+    question: Can I stream facility-level monthly emissions totals?
+  - id: MonthlyApportionedEmissionsController_streamEmissionsStateAggregation
+    intent: Stream state-level monthly emissions
+    question: Can I stream state-level monthly emissions totals?
+  - id: MonthlyApportionedEmissionsController_streamEmissionsNationalAggregation
+    intent: Stream national monthly emissions
+    question: Can I stream national monthly emissions totals?
+  phrasing_ops: 8
   slug: epa-apportioned-monthly-emissions-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: declared
   description: The Apportioned Ozone Emissions API from EPA — U.S. Environmental Protection Agency — 8 operation(s) for apportioned ozone emissions.
   name: EPA — U.S. Environmental Protection Agency Apportioned Ozone Emissions API
+  phrasing_intents:
+  - id: OzoneApportionedEmissionsController_getEmissions
+    intent: List apportioned ozone emissions by facility
+    question: How much ozone-forming emissions did a power plant reported in a given year?
+  - id: OzoneApportionedEmissionsController_getEmissionsFacilityAggregation
+    intent: Summarize ozone emissions by facility
+    question: What is the total apportioned ozone emissions for each facility in a state?
+  - id: OzoneApportionedEmissionsController_getEmissionsStateAggregation
+    intent: Summarize ozone emissions by state
+    question: What are the apportioned ozone emissions totals for each state?
+  - id: OzoneApportionedEmissionsController_getEmissionsNationalAggregation
+    intent: Summarize ozone emissions nationally
+    question: What are the national totals for apportioned ozone emissions?
+  - id: OzoneApportionedEmissionsController_streamEmissions
+    intent: Stream apportioned ozone emissions
+    question: Can I stream apportioned ozone emissions for a facility year by year?
+  - id: OzoneApportionedEmissionsController_streamEmissionsFacilityAggregation
+    intent: Stream facility-level ozone emissions
+    question: Can I stream facility-level ozone emissions totals for a year?
+  - id: OzoneApportionedEmissionsController_streamEmissionsStateAggregation
+    intent: Stream state-level ozone emissions
+    question: Can I stream state-level ozone emissions totals for a year?
+  - id: OzoneApportionedEmissionsController_streamEmissionsNationalAggregation
+    intent: Stream national ozone emissions
+    question: Can I stream national ozone emissions totals for a year?
+  phrasing_ops: 8
   slug: epa-apportioned-ozone-emissions-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: declared
   description: The Apportioned Quarterly Emissions API from EPA — U.S. Environmental Protection Agency — 9 operation(s) for apportioned quarterly emissions.
   name: EPA — U.S. Environmental Protection Agency Apportioned Quarterly Emissions API
+  phrasing_intents:
+  - id: QuarterlyApportionedEmissionsController_getEmissions
+    intent: Get quarterly apportioned emissions
+    question: How much sulfur dioxide did a power plant emit in Q1 of 2023?
+  - id: QuarterlyApportionedEmissionsController_getEmissionsFacilityAggregation
+    intent: Get quarterly emissions per facility
+    question: What is the total quarterly apportioned emissions for each facility in a state?
+  - id: QuarterlyApportionedEmissionsController_getEmissionsStateAggregation
+    intent: Get quarterly emissions per state
+    question: What are the quarterly emissions totals for each state?
+  - id: QuarterlyApportionedEmissionsController_getEmissionsNationalAggregation
+    intent: Get national quarterly emissions
+    question: What are the national quarterly emissions totals?
+  - id: QuarterlyApportionedEmissionsController_streamEmissions
+    intent: Stream quarterly apportioned emissions
+    question: Can I stream quarterly emissions records as they arrive?
+  - id: QuarterlyApportionedEmissionsController_streamLastUpdatedEmissions
+    intent: Stream recently updated quarterly emissions
+    question: Which quarterly emissions records were updated most recently?
+  - id: QuarterlyApportionedEmissionsController_streamEmissionsFacilityAggregation
+    intent: Stream facility-aggregated quarterly emissions
+    question: Can I stream facility-level quarterly emissions totals?
+  - id: QuarterlyApportionedEmissionsController_streamEmissionsStateAggregation
+    intent: Stream state-aggregated quarterly emissions
+    question: Can I stream state-level quarterly emissions totals?
+  phrasing_ops: 9
   slug: epa-apportioned-quarterly-emissions-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: declared
   description: The Emissions API from EPA — U.S. Environmental Protection Agency — 7 operation(s) for emissions.
   name: EPA — U.S. Environmental Protection Agency Emissions API
+  phrasing_intents:
+  - id: EmissionsController_export
+    intent: Export emissions data for a monitor plan
+    question: How do I export emissions data for a monitor plan and quarter?
+  - id: EmissionsController_submissionProgress
+    intent: Check emissions submission progress
+    question: Has my emissions submission been processed yet?
+  - id: EmissionsController_getEmissions
+    intent: Get emissions for ORIS codes
+    question: What are the emissions for a set of ORIS codes?
+  - id: SummaryValueController_summaryValueStream
+    intent: Stream emissions summary values
+    question: Can I stream emissions summary values for a time range?
+  - id: SupplementalOperatingController_supplementalOperatingStream
+    intent: Stream supplemental operating values
+    question: Can I stream supplemental operating values for a time range?
+  - id: DerivedHourlyController_derivedHourlyStream
+    intent: Stream derived hourly emissions values
+    question: Can I stream derived hourly emissions values for a date range?
+  - id: HourlyOperatingController_hourlyOperatingStream
+    intent: Stream hourly operating values
+    question: Can I stream hourly operating values for a date range?
+  phrasing_ops: 7
   slug: epa-emissions-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: declared
   description: The Emissions Compliance API from EPA — U.S. Environmental Protection Agency — 4 operation(s) for emissions compliance.
   name: EPA — U.S. Environmental Protection Agency Emissions Compliance API
+  phrasing_intents:
+  - id: EmissionsComplianceController_getEmissionsCompliance
+    intent: Get emissions compliance data
+    question: What does my facility's emissions compliance look like for a given year?
+  - id: EmissionsComplianceController_getAllApplicableEmissionsComplianceAttributes
+    intent: List emissions compliance attributes
+    question: Which emissions compliance attributes can I filter by?
+  - id: EmissionsComplianceController_getAllOwnerOperators
+    intent: List owner operators
+    question: Who are the owner operators of allowance accounts?
+  - id: EmissionsComplianceController_streamEmissionsCompliance
+    intent: Stream emissions compliance data
+    question: Can I stream emissions compliance data for a year?
+  phrasing_ops: 4
   slug: epa-emissions-compliance-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: declared
   description: The Facilities API from EPA — U.S. Environmental Protection Agency — 12 operation(s) for facilities.
   name: EPA — U.S. Environmental Protection Agency Facilities API
+  phrasing_intents:
+  - id: FacilitiesController_getFacilities
+    intent: List power plant facilities
+    question: Which power plants are in a given state?
+  - id: FacilitiesController_getAllFacilityAttributes
+    intent: Get facility attributes for a year
+    question: What unit types and fuels did a plant use in a given year?
+  - id: FacilitiesController_getApplicableFacilityAttributes
+    intent: List attributes applicable to a year
+    question: Which facility attributes are available for a given year?
+  - id: FacilitiesController_getFacilityById
+    intent: Get a facility by ID
+    question: What are the details of one power plant?
+  - id: FacilitiesController_streamAttributes
+    intent: Stream facility attributes as CSV
+    question: Can I stream facility attributes as a CSV file?
+  - id: getAirRestServicesGetDownload
+    intent: Download facility search results as CSV
+    question: How do I download the facilities found in a search as a CSV file?
+  - id: postAirRestServicesGetDownload
+    intent: Download facility search results from a form
+    question: Can I post a facility search query and download the results?
+  - id: getAirRestServicesGetFacilities
+    intent: Search facilities by name, city or zip
+    question: How do I find power plants by name or city?
+  phrasing_ops: 19
   slug: epa-facilities-api
 - baseURL: https://data.epa.gov
   baseurl_source: declared
   description: GraphQL endpoint for complex queries beyond REST capabilities.
   name: EPA — U.S. Environmental Protection Agency Graph QL API
+  phrasing_intents:
+  - id: envirofactsGraphQL
+    intent: Run an Envirofacts GraphQL query
+    question: How do I query the Envirofacts warehouse for hazardous waste facilities?
+  phrasing_ops: 1
   slug: epa-graph-ql-api
 - baseURL: https://api.epa.gov/easey
   baseurl_source: declared
   description: The Health API from EPA — U.S. Environmental Protection Agency — 8 operation(s) for health.
   name: EPA — U.S. Environmental Protection Agency Health API
+  phrasing_intents:
+  - id: HealthController_check
+    intent: Check the account management service health
+    question: Is the account management service up?
+  - id: HealthController_check
+    intent: Check the CAMD services health
+    question: Is the CAMD services health check passing?
+  - id: HealthController_check
+    intent: Check the emissions management service health
+    question: Is the emissions management service up?
+  - id: HealthController_check
+    intent: Check the facilities management service health
+    question: Is the facilities management service up?
+  - id: HealthController_check
+    intent: Check the master data management service health
+    question: Is the master data management service up?
+  - id: HealthController_check
+    intent: Check the monitor plan management service health
+    question: Is the monitor plan management service up?
+  - id: HealthController_check
+    intent: Check the QA certification management service health
+    question: Is the QA certification management service up?
+  - id: HealthController_check
+    intent: Check the health of streaming services
+    question: Are the EPA's streaming services up and responding?
+  phrasing_ops: 8
   slug: epa-health-api
 - baseURL: https://frsqueryprd-api.epa.gov/facilityiptqueryprd
   baseurl_source: declared
   description: The Help API from EPA — U.S. Environmental Protection Agency — 5 operation(s) for help.
   name: EPA — U.S. Environmental Protection Agency Help API
+  phrasing_intents:
+  - id: getApiHelpFormioS3ByRebateYearByFormTypeStorageS3
+    intent: Download a rebate form attachment from S3
+    question: How do I download a Formio attachment for a rebate submission from S3?
+  - id: getApiHelpFormioSubmissionByRebateYearByFormTypeById
+    intent: Get a rebate submission's Formio data
+    question: What answers did a school bus applicant give on a rebate form?
+  - id: postApiHelpFormioSubmissionByRebateYearByFormTypeById
+    intent: Update a rebate submission
+    question: How do I correct an applicant's answers on a rebate form?
+  - id: getApiHelpFormioActionsByFormIdByMongoId
+    intent: List actions on a rebate submission
+    question: What actions have been taken on a rebate submission?
+  - id: getApiHelpFormioPdfByFormIdByMongoId
+    intent: Get a rebate submission as a PDF
+    question: How do I get a printable PDF of a rebate submission?
+  - id: getApiHelp
+    intent: Get help for the rebate application
+    question: Where can I find help for the Clean School Bus Rebate application?
+  phrasing_ops: 6
   slug: epa-help-api
 - baseURL: https://echodata.epa.gov/echo
   baseurl_source: declared
   description: The Lookups API from EPA — U.S. Environmental Protection Agency — 10 operation(s) for lookups.
   name: EPA — U.S. Environmental Protection Agency Lookups API
+  phrasing_intents:
+  - id: getRestLookupsBpTribes
+    intent: Look up Indian tribes and villages
+    question: Which Indian tribes and Native Alaskan villages are in the EPA database?
+  - id: postRestLookupsBpTribes
+    intent: Look up Indian tribes and villages (POST)
+    question: Can I POST a tribal lookup search term?
+  - id: getRestLookupsCwaParameters
+    intent: Look up Clean Water Act parameter codes
+    question: What do the CWA parameter codes mean?
+  - id: postRestLookupsCwaParameters
+    intent: Look up Clean Water Act parameter codes (POST)
+    question: Can I POST a CWA parameter search?
+  - id: getRestLookupsCwaPollutants
+    intent: Look up Clean Water Act pollutants
+    question: Which pollutants are regulated under the Clean Water Act?
+  - id: postRestLookupsCwaPollutants
+    intent: Look up Clean Water Act pollutants (POST)
+    question: Can I POST a CWA pollutant search?
+  - id: getRestLookupsFederalAgencies
+    intent: Look up federal agency codes
+    question: What federal agency codes are in the database?
+  - id: postRestLookupsFederalAgencies
+    intent: Look up federal agency codes (POST)
+    question: Can I POST a federal agency lookup?
+  phrasing_ops: 20
   slug: epa-lookups-api
 - baseURL: https://frsqueryprd-api.epa.gov/facilityiptqueryprd
   baseurl_source: declared
   description: The Metadata API from EPA — U.S. Environmental Protection Agency — 11 operation(s) for metadata.
   name: EPA — U.S. Environmental Protection Agency Metadata API
+  phrasing_intents:
+  - id: getMetadata
+    intent: Get the API metadata root
+    question: What does the root metadata endpoint return for the EPA CSB rebate API?
+  - id: metaDataIsAvailable
+    intent: Check whether the API is available
+    question: Is the EPA CSB rebate API up and accepting requests right now?
+  - id: metaDataRevisionHistory
+    intent: Get the revision history of the API metadata
+    question: Who changed the API metadata and when?
+  - id: metaDataFieldsByService
+    intent: List metadata fields for a service
+    question: What fields does the CSB rebate API expose for a given service?
+  - id: metaDataIssues
+    intent: List known issues with the API
+    question: What known issues are there with the CSB rebate API?
+  - id: getEchoRestServicesMetadata
+    intent: Get ECHO REST service metadata
+    question: What column IDs does the ECHO REST service use for its qcolumns parameter?
+  - id: postEchoRestServicesMetadata
+    intent: Post to the ECHO REST service metadata endpoint
+    question: Is there a POST form for the ECHO REST service metadata?
+  - id: getAirRestServicesMetadata
+    intent: Get Clean Air Act REST service metadata
+    question: What column IDs does the Clean Air Act REST service use for its qcolumns parameter?
+  phrasing_ops: 17
   slug: epa-metadata-api
 - baseURL: https://aqs.epa.gov/data/api
   baseurl_source: declared
   description: Account registration.
   name: EPA — U.S. Environmental Protection Agency Signup API
+  phrasing_intents:
+  - id: signup
+    intent: Register for an API key
+    question: How do I get an API key to access air quality data?
+  phrasing_ops: 1
   slug: epa-signup-api
-artifact_total: 2291
+artifact_total: 2298
 collections:
 - collection_type: postman
   name: EPA Air Quality System (AQS) Account Type Codes API
@@ -5539,6 +7024,24 @@ json_schemas:
 - name: UvHourly
   property_count: 5
   slug: envirofacts-uv-hourly
+- name: cwa04
+  property_count: 19
+  slug: epa-cwa04
+- name: cwa08
+  property_count: 22
+  slug: epa-cwa08
+- name: cwa12
+  property_count: 4
+  slug: epa-cwa12
+- name: cwa13
+  property_count: 5
+  slug: epa-cwa13
+- name: meta1
+  property_count: 2
+  slug: epa-meta1
+- name: rlup20
+  property_count: 2
+  slug: epa-rlup20
 - name: generic
   property_count: 1
   slug: mywaterway-generic
@@ -7504,7 +9007,7 @@ modified: '2026-05-29'
 name: EPA — U.S. Environmental Protection Agency
 nav: Providers
 network: true
-overview: 'EPA — U.S. Environmental Protection Agency publishes 22 API contracts, indexed on the [APIs.io](https://apis.io/) network as 136 APIs, including Account Type Codes API, Air Emission Testing API, Analysis Services API, and 133 more. Tagged areas include Government, Environmental, Open Data, Air Quality, and Water Quality.
+overview: 'EPA — U.S. Environmental Protection Agency publishes 22 API contracts, indexed on the [APIs.io](https://apis.io/) network as 137 APIs, including Account Type Codes API, Air Emission Testing API, Analysis Services API, and 134 more. Tagged areas include Government, Environmental, Open Data, Air Quality, and Water Quality.
 
 
   The EPA — U.S. Environmental Protection Agency catalog on APIs.io includes 23 JSON-LD contexts and 2 Spectral governance rulesets.
@@ -7515,7 +9018,7 @@ plans:
 - name: EPA — U.S. Environmental Protection Agency Plans Pricing
   plan_count: 0
   slug: epa-plans-pricing
-random_paper: 24
+random_paper: 2
 rate_limits:
 - limit_count: 11
   name: EPA — U.S. Environmental Protection Agency Rate Limits
@@ -7546,7 +9049,7 @@ rules:
   slug: epa-rules
 score:
   band: strong
-  composite: 59.3
+  composite: 57.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -7561,22 +9064,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.48
+    base: 56.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.3
+    uncapped: 57.73
   coverage:
     artifact_dirs: 44
-    catalog_earned: 68.4
+    catalog_earned: 65.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 46.6
+    catalog_gap: 49.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 44.7
-    contract_governance: 45.5
+    contract_governance: 35.6
     contract_quality: 67.0
-    developer_ergonomics: 83.9
+    developer_ergonomics: 82.0
     discoverability: 71.4
     operational_transparency: 26.2
   jurisdiction:
@@ -7590,15 +9093,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 59.3
+  previous_composite: 58.1
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 92.7
+      callable: 92.8
       derived: 0
       marker_coverage: 0.0
-      total: 127
+      total: 128
     mcp: unknown
     skills: derived
   regulatory:
@@ -7607,8 +9110,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

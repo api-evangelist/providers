@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-28'
+  score: 30.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -62,6 +64,32 @@ apis:
   baseurl_source: declared
   description: The Pdf API from pdfbroker-io — 16 operation(s) for pdf.
   name: pdfbroker-io PDF API
+  phrasing_intents:
+  - id: getApiPdf
+    intent: Ping the PDF API
+    question: Is the PDF API up and running?
+  - id: getApiV1Pdf
+    intent: Ping the v1 PDF API
+    question: Is the v1 PDF API responding?
+  - id: postApiPdfXslfo
+    intent: Render a PDF from an XSL-FO document
+    question: How do I turn an XSL-FO document into a PDF?
+  - id: postApiV1PdfXslfo
+    intent: Render a v1 PDF from an XSL-FO document
+    question: Can I render an XSL-FO document into a PDF with the v1 API?
+  - id: postApiPdfXslfowithtransform
+    intent: Render a PDF from XML transformed with FO
+    question: How do I generate a PDF by applying an XSL-FO transform to XML?
+  - id: postApiV1PdfXslfowithtransform
+    intent: Render an XML document to PDF with an XSL-FO transform
+    question: How do I convert an XML data file into a PDF using an XSL-FO transform?
+  - id: postApiPdfPdftoimage
+    intent: Render a PDF page as an image
+    question: How do I turn a PDF page into a bitmap image?
+  - id: postApiV1PdfPdftoimage
+    intent: Generate an image of a PDF page
+    question: How do I turn a PDF page into a raster image?
+  phrasing_ops: 16
   slug: pdfbroker-io-pdf-api
 artifact_total: 11
 common:
@@ -230,7 +258,7 @@ plans:
 - name: pdfbroker-io Plans Pricing
   plan_count: 4
   slug: pdfbroker-io-plans-pricing
-random_paper: 24
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -251,7 +279,7 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: developing
-  composite: 52.6
+  composite: 52.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -266,22 +294,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.84
+    base: 50.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.58
+    uncapped: 52.28
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 65.8
     catalog_earned_first_party: 12.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
     contract_quality: 54.8
-    developer_ergonomics: 63.6
+    developer_ergonomics: 62.1
     discoverability: 73.2
     operational_transparency: 0.0
   needs_work:
@@ -307,8 +335,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 29.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

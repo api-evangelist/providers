@@ -38,11 +38,10 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
-    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 62.0
-  scored_at: '2026-11-28'
+  score: 61.4
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -294,7 +293,7 @@ modified: '2026-06-02'
 name: MarginEdge
 nav: Providers
 network: true
-overview: 'MarginEdge publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Categories API, Orders API, Products API, and 2 more. Tagged areas include Restaurant, Back Office, Invoices, Inventory, and Accounting.
+overview: 'MarginEdge publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Categories API, Orders API, Products API, and 2 more. Tagged areas include Restaurant, Back Office, Invoices, Inventory, and Accounting.
 
 
   The MarginEdge catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -305,7 +304,7 @@ plans:
 - name: MarginEdge Plans Pricing
   plan_count: 3
   slug: marginedge-plans-pricing
-random_paper: 3
+random_paper: 7
 rate_limits:
 - limit_count: 2
   name: MarginEdge Rate Limits
@@ -335,8 +334,8 @@ rules:
     warn: 22
   slug: marginedge-spectral-rules
 score:
-  band: developing
-  composite: 39.5
+  band: thin
+  composite: 38.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -345,11 +344,11 @@ score:
       mean: 15.1
       score: 15.7
       weight: 0.15
-    base: 39.45
+    base: 38.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.54
+    uncapped: 38.19
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 23
     catalog_earned: 65.0
     catalog_earned_first_party: 0.0
     catalog_gap: 50.0
@@ -359,11 +358,11 @@ score:
   facets:
     access_clarity: 31.9
     contract_governance: 27.3
-    contract_quality: 65.5
+    contract_quality: 60.1
     developer_ergonomics: 29.8
     discoverability: 68.3
     operational_transparency: 4.8
-  previous_composite: 39.5
+  previous_composite: 38.2
   provenance:
     agentic_access: derived
     contracts:
@@ -378,8 +377,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

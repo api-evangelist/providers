@@ -13,10 +13,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,11 +41,34 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
-api_count: 0
-artifact_total: 1
+  score: 1.3
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: Aramya provides a shopping surface but does not publish a public developer API. The llms.txt describes its shopping capabilities for AI assistants.
+  name: Aramya Shopping API
+  slug: aramya-shopping-api
+artifact_total: 2
 common:
+- group: agent
+  href: https://artifacts.apis.io/aramya/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: agent
+  href: https://artifacts.apis.io/aramya/well-known/aramya-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/aramya-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/aramya/hosts/aramya-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/aramya-hosts.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://aramya.in/login
 - group: auth
   href: https://artifacts.apis.io/aramya/security/aramya-domain-security.yml
   title: ''
@@ -94,6 +119,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/aramya-data-license.yml
+coverage:
+  checked: '2026-12-08'
+  detail: No OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract is published; only human‑readable docs and an llms.txt exist.
+  evidence:
+  - status: 0
+    url: https://api.aramya.in/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: Aramya is a direct-to-consumer (D2C) women's ethnic wear brand from India, operated by DSLR Technologies Pvt. Ltd. and based in Jaipur, Rajasthan. Founded by Ankush Goyal, Aramya sells premium cotton kurtas, kurta sets, bottoms, dresses, co-ord sets, and dupattas with a strong focus on inclusive sizing (XS to 10XL) and affordable, comfortable everyday, office, and occasion wear. The brand runs on a Shopify-based storefront at aramya.in with weekly launches, cash on delivery, and free returns, and has raised multiple rounds (seed, pre-Series A, and an ~INR 80 Cr Series A) co-led by Accel India and Z47 (formerly Matrix Partners India). Aramya is a consumer retail brand and does not publish a public developer API; it does publish an llms.txt describing its shopping surface for AI assistants.
 image: https://assets.aramya.in/next-assets/production/images/website_link_banner.png
@@ -102,14 +135,14 @@ modified: '2026-09-16'
 name: Aramya
 nav: Providers
 network: true
-overview: 'Aramya is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Fashion, E-Commerce, and Retail.
+overview: 'Aramya is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Fashion, E-Commerce, and Retail.
 
 
-  Aramya''s developer surface includes engineering blog, support, and 9 more developer resources.'
-random_paper: 11
+  Aramya''s developer surface includes engineering blog, support, and 13 more developer resources.'
+random_paper: 19
 score:
   band: emerging
-  composite: 11.8
+  composite: 16.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -118,23 +151,23 @@ score:
       mean: 15.1
       score: 7.8
       weight: 0.15
-    base: 12.92
+    base: 17.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.83
+    uncapped: 16.08
   coverage:
-    artifact_dirs: 12
-    catalog_earned: 27.0
+    artifact_dirs: 17
+    catalog_earned: 32.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 88.0
+    catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.3
   facets:
-    access_clarity: 29.8
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
-    discoverability: 55.4
+    developer_ergonomics: 13.3
+    discoverability: 64.3
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -144,15 +177,17 @@ score:
     regions:
     - india-south-asia
   previous_composite: 11.8
-  provenance: null
+  provenance:
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -38,11 +38,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - baseURL: https://api.makeswift.com
@@ -220,7 +219,7 @@ modified: '2026-07-20'
 name: Makeswift
 nav: Providers
 network: true
-overview: 'Makeswift publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Locale API, Page API, Site API, and 3 more. Tagged areas include Company, Visual-Page-Builder, Website Builder, Next.js, and Headless CMS.
+overview: 'Makeswift publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Locale API, Page API, Site API, and 3 more. Tagged areas include Company, Visual-Page-Builder, Website Builder, Next.js, and Headless CMS.
 
 
   The Makeswift catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -234,7 +233,7 @@ plans:
 - name: Makeswift Price Estimates
   plan_count: 0
   slug: makeswift-price-estimates
-random_paper: 9
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -250,7 +249,7 @@ rules:
   slug: makeswift-rules
 score:
   band: developing
-  composite: 52.6
+  composite: 50.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -265,11 +264,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.93
+    base: 52.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.58
+    uncapped: 50.75
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 28
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -279,11 +278,11 @@ score:
   facets:
     access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 65.3
+    contract_quality: 58.0
     developer_ergonomics: 68.5
     discoverability: 71.7
     operational_transparency: 33.3
-  previous_composite: 52.6
+  previous_composite: 50.8
   provenance:
     conformance: derived
     contracts:
@@ -299,8 +298,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

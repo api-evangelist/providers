@@ -35,13 +35,12 @@ agent_readiness:
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.3
-  scored_at: '2026-11-28'
+  score: 35.7
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -215,7 +214,7 @@ modified: '2026-11-17'
 name: MarketPilot
 nav: Providers
 network: true
-overview: 'MarketPilot publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Orders API, Point API, Press API, and 5 more. Tagged areas include Marketing, Artificial Intelligence, E-Commerce, Small Business, and South Korea.
+overview: 'MarketPilot publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Orders API, Point API, Press API, and 5 more. Tagged areas include Marketing, Artificial Intelligence, E-Commerce, Small Business, and South Korea.
 
 
   The MarketPilot catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -237,8 +236,8 @@ rules:
     warn: 4
   slug: marketpilot-it-rules
 score:
-  band: developing
-  composite: 39.7
+  band: thin
+  composite: 38.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -247,44 +246,23 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    - against: peer mean
-      contribution: -0.71
-      facet: upsert
-      mean: 7.06
-      score: 0.0
-      weight: 0.1
-    base: 40.06
+    base: 37.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.68
+    uncapped: 38.03
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 19
     catalog_earned: 56.2
     catalog_earned_first_party: 0.0
     catalog_gap: 58.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 58.8
+    contract_quality: 52.2
     developer_ergonomics: 39.9
-    discoverability: 75.0
+    discoverability: 67.9
     operational_transparency: 0.0
-  jurisdiction:
-    basis: provider tags (build_countries.py / build_regions.py)
-    countries:
-    - south-korea
-    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-    regions:
-    - japan-korea
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 39.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -301,12 +279,12 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 security:
 - kind: authentication
   name: MarketPilot Authentication

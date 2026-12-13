@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.0
-  scored_at: '2026-11-28'
+  score: 29.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 93
   human_in_the_loop: 1
@@ -110,6 +112,121 @@ apis:
   description: The Users API from Teradata — 1 operation(s) for users.
   name: Teradata Users API
   slug: teradata-users-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Manage bridges used for routing QueryGrid communication between systems without direct connectivity
+  name: Teradata Config - Bridges API
+  slug: teradata-config-bridges-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Manage communication policies that define how data is transferred between systems
+  name: Teradata Config - Communication Policies API
+  slug: teradata-config-communication-policies-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Manage connectors that connect data sources to the QueryGrid Fabric
+  name: Teradata Config - Connectors API
+  slug: teradata-config-connectors-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Manage data centers (a.k.a regions) where QueryGrid software is deployed
+  name: Teradata Config - Data Centers API
+  slug: teradata-config-data-centers-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Manage fabrics responsible for QueryGrid inter-node communication
+  name: Teradata Config - Fabrics API
+  slug: teradata-config-fabrics-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Manage links that enable connectivity between connectors
+  name: Teradata Config - Links API
+  slug: teradata-config-links-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Manage network rules that determine the network interfaces to use for communications
+  name: Teradata Config - Networks API
+  slug: teradata-config-networks-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Manage virtual IPs associated with nodes
+  name: Teradata Config - Node Virtual IPs API
+  slug: teradata-config-node-virtual-ips-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Manage the systems or platforms associated with QueryGrid connectors
+  name: Teradata Config - Systems API
+  slug: teradata-config-systems-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Map initiator user and roles to target user and roles
+  name: Teradata Config - User/Role Mappings API
+  slug: teradata-config-user-role-mappings-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Register a new data source to QueryGrid Manager
+  name: Teradata Operations - Add Data Source API
+  slug: teradata-operations-add-data-source-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Bulk delete nodes or issues
+  name: Teradata Operations - Bulk Delete API
+  slug: teradata-operations-bulk-delete-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Create a foreign server for a given link
+  name: Teradata Operations - Create Foreign Server API
+  slug: teradata-operations-create-foreign-server-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Generate node registration zip file for a given datasource
+  name: Teradata Operations - Data Source Registration File API
+  slug: teradata-operations-data-source-registration-file-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Start and monitor diagnostic check and connector install operations
+  name: Teradata Operations - Diagnostic Checks / Connector Install API
+  slug: teradata-operations-diagnostic-checks-connector-install-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Disable system alerts for a specific system and issue type
+  name: Teradata Operations - Disable System Alerts API
+  slug: teradata-operations-disable-system-alerts-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Import a system from a different QueryGrid Manager cluster
+  name: Teradata Operations - Import System API
+  slug: teradata-operations-import-system-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Automate install and registration of nodes with QueryGrid Manager
+  name: Teradata Operations - Nodes Auto Install API
+  slug: teradata-operations-nodes-auto-install-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Download config file needed for manual install and registration of nodes with QueryGrid Manager
+  name: Teradata Operations - Nodes Manual Install API
+  slug: teradata-operations-nodes-manual-install-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Generate private link template file for a given cloud platform
+  name: Teradata Operations - Private Link Template API
+  slug: teradata-operations-private-link-template-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Register current system nodes to remote lake system
+  name: Teradata Operations - Register Remote Lake System API
+  slug: teradata-operations-register-remote-lake-system-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Estimate memory needed for QueryGrid operations
+  name: Teradata Operations - Shared Memory Estimator API
+  slug: teradata-operations-shared-memory-estimator-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Generate support archive for a Manager, System, Node, Query, or Bandwidth Tests issues
+  name: Teradata Support Archive API
+  slug: teradata-support-archive-api
 arazzos:
 - description: Pick a software version, trigger an automated node install, then verify the nodes.
   name: Teradata Auto-Install Node Software
@@ -144,7 +261,7 @@ arazzos:
 - description: Create a query session, verify it is active, then close it.
   name: Teradata Session Lifecycle
   slug: teradata-session-lifecycle-workflow
-artifact_total: 110
+artifact_total: 133
 collections:
 - collection_type: postman
   name: Teradata Query Service API
@@ -393,6 +510,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/teradata-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/teradata/teradata-mcp-server
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/teradata/ai-native-data-products
 created: '2026-04-18'
 description: Teradata provides enterprise analytics and data management solutions. The Teradata VantageCloud platform delivers connected multi-cloud data analytics with capabilities for data warehousing, advanced analytics, and machine learning at scale. Teradata offers REST APIs for managing QueryGrid data fabric connections, running SQL queries, and administering platform resources.
 examples:
@@ -580,13 +705,13 @@ modified: '2026-05-19'
 name: Teradata
 nav: Providers
 network: true
-overview: 'Teradata publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including API Info API, Configuration API, Issues API, and 8 more. Tagged areas include Analytics, Cloud, Data Management, Data Warehousing, and Database.
+overview: 'Teradata publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including API Info API, Configuration API, Issues API, and 31 more. Tagged areas include Analytics, Cloud, Data Management, Data Warehousing, and Database.
 
 
   The Teradata catalog on APIs.io includes 3 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Teradata''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, engineering blog, training material, and 39 more developer resources.'
+  Teradata''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, engineering blog, training material, and 41 more developer resources.'
 plans:
 - name: Teradata Plans Pricing
   plan_count: 3
@@ -616,7 +741,7 @@ press:
 - date: ''
   title: Teradata Accelerates AI Innovation with More than 150 Enterprise AI Engagements in 2025
   url: https://www.teradata.com/press-releases/2026/teradata-accelerates-150-enterprise-ai-engage
-random_paper: 6
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: Teradata Rate Limits
@@ -715,8 +840,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

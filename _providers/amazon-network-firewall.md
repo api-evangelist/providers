@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-28'
+  score: 27.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 71
   human_in_the_loop: 0
@@ -61,46 +63,190 @@ apis:
   baseurl_source: declared
   description: The Network Firewall Network Firewall Transit Gateway Attachment API from Amazon Network Firewall — 3 operation(s) for network firewall network firewall transit gateway attachment.
   name: Amazon Network Firewall Network Firewall Network Firewall Transit Gateway Attachment API
+  phrasing_intents:
+  - id: AcceptNetworkFirewallTransitGatewayAttachment
+    intent: Accept a transit gateway attachment to a firewall
+    question: How do I accept a transit gateway attachment request so traffic flows through my firewall?
+  - id: DeleteNetworkFirewallTransitGatewayAttachment
+    intent: Delete a transit gateway attachment from a firewall
+    question: How do I remove a transit gateway attachment from my firewall?
+  - id: RejectNetworkFirewallTransitGatewayAttachment
+    intent: Reject a transit gateway attachment to a firewall
+    question: How do I reject a transit gateway attachment request for a firewall?
+  phrasing_ops: 3
   slug: amazon-network-firewall-network-firewall-transit-gateway-attachment-api
 - baseURL: https://network-firewall.amazonaws.com
   baseurl_source: declared
   description: The Network Firewall Container Association API from Amazon Network Firewall — 5 operation(s) for network firewall container association.
   name: Amazon Network Firewall Network Firewall Container Association API
+  phrasing_intents:
+  - id: CreateContainerAssociation
+    intent: Monitor containers for firewall rules
+    question: How do I get Network Firewall to monitor my Amazon ECS or EKS containers?
+  - id: DeleteContainerAssociation
+    intent: Delete a container association
+    question: How do I stop monitoring a container association?
+  - id: DescribeContainerAssociation
+    intent: Get a container association's status
+    question: Is my container association still monitoring containers?
+  - id: ListContainerAssociations
+    intent: List container associations
+    question: Which container associations exist in my account?
+  - id: UpdateContainerAssociation
+    intent: Update a container association's monitoring
+    question: How do I change which clusters a container association monitors?
+  phrasing_ops: 5
   slug: amazon-network-firewall-container-association-api
 - baseURL: https://network-firewall.amazonaws.com
   baseurl_source: declared
   description: The Network Firewall Operations API from Amazon Network Firewall — 19 operation(s) for network firewall operations.
   name: Amazon Network Firewall Network Firewall Operations API
+  phrasing_intents:
+  - id: AssociateAvailabilityZones
+    intent: Add Availability Zones to a transit gateway firewall
+    question: How do I deploy a Network Firewall into new Availability Zones on my transit gateway?
+  - id: DisassociateAvailabilityZones
+    intent: Remove Availability Zones from a transit gateway firewall
+    question: How do I take a transit gateway firewall out of an Availability Zone?
+  - id: AttachRuleGroupsToProxyConfiguration
+    intent: Attach rule groups to a proxy configuration
+    question: How do I add proxy rule groups to a proxy configuration?
+  - id: DetachRuleGroupsFromProxyConfiguration
+    intent: Detach rule groups from a proxy configuration
+    question: How do I remove proxy rule groups from a proxy configuration?
+  - id: DescribeFirewallMetadata
+    intent: Get a firewall's metadata and AZ usage
+    question: Which Availability Zones is my Network Firewall currently deployed in?
+  - id: DescribeFlowOperation
+    intent: Describe a flow operation
+    question: What is the status of a flow operation I started?
+  - id: ListFlowOperations
+    intent: List flow operations on a firewall
+    question: What flow operations have been run on my firewall recently?
+  - id: DescribeRuleGroupSummary
+    intent: Summarize a stateful rule group
+    question: What protections does a stateful rule group enable?
+  phrasing_ops: 20
   slug: amazon-network-firewall-operations-api
 - baseURL: https://network-firewall.amazonaws.com
   baseurl_source: declared
   description: The Network Firewall Proxy API from Amazon Network Firewall — 5 operation(s) for network firewall proxy.
   name: Amazon Network Firewall Network Firewall Proxy API
+  phrasing_intents:
+  - id: CreateProxy
+    intent: Attach a proxy configuration to a NAT gateway
+    question: How do I attach a proxy configuration to a NAT gateway?
+  - id: DeleteProxy
+    intent: Detach a proxy from a NAT gateway
+    question: How do I detach a proxy configuration from a NAT gateway?
+  - id: DescribeProxy
+    intent: Get a proxy's configuration
+    question: What TLS intercept and listener settings does a proxy have?
+  - id: ListProxies
+    intent: List proxies
+    question: What proxies have I set up in Network Firewall?
+  - id: UpdateProxy
+    intent: Update a proxy's settings
+    question: How do I change the TLS intercept settings of an existing proxy?
+  phrasing_ops: 5
   slug: amazon-network-firewall-proxy-api
 - baseURL: https://network-firewall.amazonaws.com
   baseurl_source: declared
   description: The Network Firewall Proxy Configuration API from Amazon Network Firewall — 5 operation(s) for network firewall proxy configuration.
   name: Amazon Network Firewall Network Firewall Proxy Configuration API
+  phrasing_intents:
+  - id: CreateProxyConfiguration
+    intent: Create a proxy configuration
+    question: How do I define monitoring and protection behavior for a proxy?
+  - id: DeleteProxyConfiguration
+    intent: Delete a proxy configuration
+    question: How do I remove a proxy configuration?
+  - id: DescribeProxyConfiguration
+    intent: Describe a proxy configuration
+    question: What rule groups and actions are in a proxy configuration?
+  - id: ListProxyConfigurations
+    intent: List proxy configurations
+    question: Which proxy configurations have I defined?
+  - id: UpdateProxyConfiguration
+    intent: Update a proxy configuration
+    question: How do I change the default actions on a proxy configuration?
+  phrasing_ops: 5
   slug: amazon-network-firewall-proxy-configuration-api
 - baseURL: https://network-firewall.amazonaws.com
   baseurl_source: declared
   description: The Network Firewall Proxy Rule API from Amazon Network Firewall — 4 operation(s) for network firewall proxy rule.
   name: Amazon Network Firewall Network Firewall Proxy Rule API
+  phrasing_intents:
+  - id: CreateProxyRules
+    intent: Add proxy rules to a proxy rule group
+    question: How do I add new proxy rules to a proxy rule group?
+  - id: DeleteProxyRules
+    intent: Remove proxy rules from a proxy rule group
+    question: How do I remove proxy rules from a proxy rule group?
+  - id: DescribeProxyRule
+    intent: Get a proxy rule in a proxy rule group
+    question: What action and conditions does a specific proxy rule have?
+  - id: UpdateProxyRule
+    intent: Update a proxy rule's action or conditions
+    question: How do I change the action or conditions of an existing proxy rule?
+  phrasing_ops: 4
   slug: amazon-network-firewall-proxy-rule-api
 - baseURL: https://network-firewall.amazonaws.com
   baseurl_source: declared
   description: The Network Firewall Proxy Rule Group API from Amazon Network Firewall — 4 operation(s) for network firewall proxy rule group.
   name: Amazon Network Firewall Network Firewall Proxy Rule Group API
+  phrasing_intents:
+  - id: CreateProxyRuleGroup
+    intent: Create a proxy rule group
+    question: How do I group proxy filtering rules together for reuse?
+  - id: DeleteProxyRuleGroup
+    intent: Delete a proxy rule group
+    question: How do I delete a proxy rule group?
+  - id: DescribeProxyRuleGroup
+    intent: Describe a proxy rule group
+    question: What rules are in a proxy rule group?
+  - id: ListProxyRuleGroups
+    intent: List proxy rule groups
+    question: Which proxy rule groups have I defined?
+  phrasing_ops: 4
   slug: amazon-network-firewall-proxy-rule-group-api
 - baseURL: https://network-firewall.amazonaws.com
   baseurl_source: declared
   description: The Network Firewall Vpc Endpoint Association API from Amazon Network Firewall — 4 operation(s) for network firewall vpc endpoint association.
   name: Amazon Network Firewall Network Firewall Vpc Endpoint Association API
+  phrasing_intents:
+  - id: CreateVpcEndpointAssociation
+    intent: Associate a VPC with a firewall endpoint
+    question: How do I attach a VPC to a Network Firewall for traffic inspection?
+  - id: DeleteVpcEndpointAssociation
+    intent: Delete a VPC endpoint association
+    question: How do I remove a VPC endpoint association from a firewall?
+  - id: DescribeVpcEndpointAssociation
+    intent: Get a VPC endpoint association
+    question: What subnets and VPC does a given endpoint association use?
+  - id: ListVpcEndpointAssociations
+    intent: List VPC endpoint associations
+    question: Which VPCs have endpoint associations with my firewall?
+  phrasing_ops: 4
   slug: amazon-network-firewall-vpc-endpoint-association-api
 - baseURL: https://network-firewall.amazonaws.com
   baseurl_source: declared
   description: The Network Firewall Firewall Policy V2 API from Amazon Network Firewall — 4 operation(s) for network firewall firewall policy v2.
   name: Amazon Network Firewall Network Firewall Firewall Policy V2 API
+  phrasing_intents:
+  - id: CreateFirewallPolicyV2
+    intent: Create a Next Generation firewall policy
+    question: How do I create a Next Generation firewall policy with engine and IPS rule groups?
+  - id: DeleteFirewallPolicyV2
+    intent: Delete a Next Generation firewall policy
+    question: How do I delete a Next Generation firewall policy I no longer use?
+  - id: DescribeFirewallPolicyV2
+    intent: Describe a Next Generation firewall policy
+    question: What rule groups and settings make up a Next Generation firewall policy?
+  - id: UpdateFirewallPolicyV2
+    intent: Update a Next Generation firewall policy
+    question: How do I change the rule groups in a Next Generation firewall policy?
+  phrasing_ops: 4
   slug: amazon-network-firewall-firewall-policy-v2-api
 artifact_total: 846
 collections:
@@ -2884,7 +3030,7 @@ plans:
 - name: Amazon Network Firewall Plans Pricing
   plan_count: 6
   slug: amazon-network-firewall-plans-pricing
-random_paper: 2
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: Amazon Network Firewall Rate Limits
@@ -2927,7 +3073,7 @@ rules:
   slug: amazon-network-firewall-spectral-rules
 score:
   band: exemplar
-  composite: 74.6
+  composite: 74.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2942,22 +3088,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 72.25
+    base: 72.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.58
+    uncapped: 74.85
   coverage:
-    artifact_dirs: 47
+    artifact_dirs: 48
     catalog_earned: 87.0
     catalog_earned_first_party: 12.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
-    contract_quality: 80.9
-    developer_ergonomics: 74.4
+    contract_quality: 81.5
+    developer_ergonomics: 75.0
     discoverability: 91.1
     operational_transparency: 35.7
   previous_composite: 74.6
@@ -2967,8 +3113,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 90.9
-      total: 11
+      marker_coverage: 100.0
+      total: 10
     mcp: derived
     skills: derived
   regulatory:
@@ -2977,8 +3123,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

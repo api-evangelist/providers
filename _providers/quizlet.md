@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,10 +42,35 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 9.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
+- group: agent
+  href: https://artifacts.apis.io/quizlet/llms/quizlet-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/quizlet-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/quizlet/well-known/quizlet-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/quizlet-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/quizlet/hosts/quizlet-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/quizlet-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/quizlet/integrations/quizlet-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/quizlet-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/quizlet/vendors/quizlet-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/quizlet-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/quizlet/security/quizlet-domain-security.yml
   title: ''
@@ -153,35 +180,35 @@ network: true
 overview: 'Quizlet is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Education, EdTech, Learning, Study Tools, and Flashcards.
 
 
-  Quizlet''s developer surface includes engineering blog, privacy policy, GitHub presence, YouTube channel, and 20 more developer resources.'
-random_paper: 2
+  Quizlet''s developer surface includes engineering blog, privacy policy, GitHub presence, YouTube channel, and 25 more developer resources.'
+random_paper: 26
 score:
   band: emerging
-  composite: 11.6
+  composite: 12.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.85
+      contribution: 0.03
       facet: regulatory
       mean: 18.4
-      score: 12.7
+      score: 18.6
       weight: 0.15
-    base: 12.43
+    base: 12.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.58
+    uncapped: 12.44
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.8
   facets:
     access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 57.1
     operational_transparency: 4.8
   jurisdiction:
@@ -198,9 +225,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -35,6 +35,11 @@ apis:
   slug: energyauditcost-co-uk-mcp-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/energyauditcost-co-uk/capabilities/energyauditcost-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/energyauditcost-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/energyauditcost-co-uk/agentic-access/energyauditcost-co-uk-agentic-access.yml
   title: ''
@@ -173,8 +178,8 @@ overview: 'Energy Audit Cost publishes 1 API contract, indexed on the [APIs.io](
   The Energy Audit Cost catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Energy Audit Cost''s developer surface includes authentication, support, and 23 more developer resources.'
-random_paper: 18
+  Energy Audit Cost''s developer surface includes authentication, support, and 24 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 89

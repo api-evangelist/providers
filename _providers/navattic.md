@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.9
-  scored_at: '2026-11-28'
+  score: 60.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Navattic's hosted, remote Model Context Protocol server — the company's primary machine-readable product surface. Agents authenticate with an OAuth 2.1 authorization-code flow (PKCE, dynamic client re
@@ -58,6 +60,11 @@ apis:
   conformant_ops: 1
   description: The Health API from Navattic — 1 operation(s) for health.
   name: Navattic Health API
+  phrasing_intents:
+  - id: health
+    intent: Check the API health
+    question: Is the Navattic API up and responding?
+  phrasing_ops: 1
   slug: navattic-health-api
 artifact_total: 15
 asyncapis:
@@ -288,6 +295,14 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/navattic-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.navattic.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://navattic.com/.well-known/agent-skills/index.json
 created: 2026-06-13
 description: Navattic is an interactive product demo platform that enables marketing and sales teams to create, manage, and embed no-code product demos without engineering involvement. The platform provides a REST API and webhook integration for automating demo workflows and syncing engagement data with CRM, marketing automation, and analytics tools. Navattic supports integrations with HubSpot, Salesforce, Marketo, Segment, Gong, and dozens of other go-to-market platforms. Teams use Navattic to accelerate sales cycles, improve lead qualification, and deliver personalized demo experiences across their entire funnel.
 finops:
@@ -319,12 +334,12 @@ overview: 'Navattic publishes 1 API contract, indexed on the [APIs.io](https://a
   The Navattic catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Navattic''s developer surface includes documentation, engineering blog, pricing, authentication, changelog, getting-started guide, support, and 41 more developer resources.'
+  Navattic''s developer surface includes documentation, engineering blog, pricing, authentication, changelog, getting-started guide, support, and 43 more developer resources.'
 plans:
 - name: Navattic Plans Pricing
   plan_count: 5
   slug: navattic-plans-pricing
-random_paper: 0
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Navattic Rate Limits
@@ -349,7 +364,7 @@ scopes:
   summary_line: 11 scopes · authorizationCode
 score:
   band: strong
-  composite: 62.9
+  composite: 62.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -358,9 +373,9 @@ score:
       mean: 15.1
       score: 45.1
       weight: 0.15
-    base: 58.39
+    base: 58.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.89
+    uncapped: 62.67
   coverage:
     artifact_dirs: 41
     catalog_earned: 61.5
@@ -368,12 +383,12 @@ score:
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
     contract_quality: 57.0
-    developer_ergonomics: 47.6
+    developer_ergonomics: 46.5
     discoverability: 75.0
     operational_transparency: 54.8
   previous_composite: 62.9
@@ -392,8 +407,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

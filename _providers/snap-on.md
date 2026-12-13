@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 4
 apis:
 - description: The Snap-on Electronic Parts Catalog (EPC) provides dealer management system (DMS) integration for parts lookup, pricing, and ordering. The EPC integration supports file-writer, Launch EPC, and advanc
@@ -158,14 +160,14 @@ press:
 - date: ''
   title: Snap-on Incorporated (SNA) Q1 2026 Earnings Call ...
   url: https://seekingalpha.com/article/4893513-snap-on-incorporated-sna-q1-2026-earnings-call-transcript
-random_paper: 24
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Snap-on Rate Limits
   slug: snap-on-rate-limits
 score:
   band: emerging
-  composite: 13.3
+  composite: 13.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -174,9 +176,9 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    base: 14.8
+    base: 14.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.27
+    uncapped: 13.23
   coverage:
     artifact_dirs: 11
     catalog_earned: 50.0
@@ -184,12 +186,12 @@ score:
     catalog_gap: 65.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 4.3
     contract_governance: 0.0
     contract_quality: 17.5
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 64.3
     operational_transparency: 9.5
   previous_composite: 13.3
@@ -200,8 +202,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

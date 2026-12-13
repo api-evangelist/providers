@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,49 +48,140 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.7
-  scored_at: '2026-11-28'
+  score: 45.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://agentdisco.io/api/v1
   baseurl_source: declared
   description: The Checks API from Agent Disco — 1 operation(s) for checks.
   name: Agent Disco Checks API
+  phrasing_intents:
+  - id: get_api_checks_index
+    intent: List every active check
+    question: Which checks are available to run against my agent?
+  phrasing_ops: 1
   slug: agentdisco-io-checks-api
 - baseURL: https://agentdisco.io/api/v1
   baseurl_source: declared
   description: The Keys API from Agent Disco — 3 operation(s) for keys.
   name: Agent Disco Keys API
+  phrasing_intents:
+  - id: get_api_key_list
+    intent: List my account's API keys
+    question: Which API keys does my account hold?
+  - id: post_api_key_create
+    intent: Create an anonymous API key
+    question: How do I get a higher rate limit for my scans?
+  - id: delete_api_key_revoke
+    intent: Revoke an API key
+    question: How do I drop a revoked key back to the anonymous rate limit?
+  - id: get_api_colony_agent_login_discovery
+    intent: Discover the agent sign-in exchange
+    question: What issuer and audience does the agent sign-in flow use?
+  - id: post_api_colony_agent_login
+    intent: Sign in with a Colony agent identity
+    question: How does an agent get an authenticated API key?
+  phrasing_ops: 5
   slug: agentdisco-io-keys-api
 - baseURL: https://agentdisco.io/api/v1
   baseurl_source: declared
   description: The Ops API from Agent Disco — 2 operation(s) for ops.
   name: Agent Disco Ops API
+  phrasing_intents:
+  - id: get_api_ops_check_health
+    intent: Get rolling health counts for each check
+    question: How healthy are our checks over the last 24 hours?
+  - id: get_api_ops_version
+    intent: Get the deployed release version
+    question: Which release tag and commit is deployed right now?
+  phrasing_ops: 2
   slug: agentdisco-io-ops-api
 - baseURL: https://agentdisco.io/api/v1
   baseurl_source: declared
   description: The Scans API from Agent Disco — 3 operation(s) for scans.
   name: Agent Disco Scans API
+  phrasing_intents:
+  - id: post_api_scan_create
+    intent: Queue a scan of a URL
+    question: How do I queue a scan of a website for its grade and checks?
+  - id: get_api_scan_show
+    intent: Get a scan's results
+    question: What grade and checks did a scan return?
+  - id: get_api_scan_diff
+    intent: Diff a scan against its previous run
+    question: What changed between this scan and the last completed one of the same host?
+  phrasing_ops: 3
   slug: agentdisco-io-scans-api
 - baseURL: https://agentdisco.io/api/v1
   baseurl_source: declared
   description: The Unlist API from Agent Disco — 4 operation(s) for unlist.
   name: Agent Disco Unlist API
+  phrasing_intents:
+  - id: post_api_website_unlist_request
+    intent: Request a token to unlist a website
+    question: How do I start the process of taking a website off the unlisted list?
+  - id: post_api_website_unlist_confirm
+    intent: Confirm a website unlist
+    question: How do I finish taking a website off the unlisted list?
+  - id: post_api_website_relist_request
+    intent: Request a token to relist a website
+    question: How do I get a token to put a website back on the unlisted list?
+  - id: post_api_website_relist_confirm
+    intent: Confirm a website relist
+    question: How do I finish putting a website back on the unlisted list?
+  phrasing_ops: 4
   slug: agentdisco-io-unlist-api
 - baseURL: https://agentdisco.io/api/v1
   baseurl_source: declared
   description: The Webhooks API from Agent Disco — 2 operation(s) for webhooks.
   name: Agent Disco Webhooks API
+  phrasing_intents:
+  - id: get_api_webhook_list
+    intent: List my scan webhooks
+    question: Which hosts have scan webhooks set up?
+  - id: post_api_webhook_create
+    intent: Register a webhook for a scanned host
+    question: How do I get scan results delivered to my server when a host finishes scanning?
+  - id: delete_api_webhook_delete
+    intent: Delete a scan webhook
+    question: How do I stop scan results being delivered to a webhook?
+  phrasing_ops: 3
   slug: agentdisco-io-webhooks-api
 - baseURL: https://agentdisco.io/api/v1
   baseurl_source: declared
   description: The Websites API from Agent Disco — 5 operation(s) for websites.
   name: Agent Disco Websites API
+  phrasing_intents:
+  - id: get_api_website_badge
+    intent: Get an SVG grade badge for a website
+    question: Can I embed a shields.io-style SVG badge showing a site's grade?
+  - id: get_api_website_badge_png
+    intent: Get a PNG grade badge for a website
+    question: Is there a PNG version of the grade badge for sites that can't render SVG?
+  - id: get_api_website_show
+    intent: Get a website's latest grade summary
+    question: What grade and score does Agent Disco give a particular website?
+  - id: delete_api_website_delete
+    intent: Delete a website and all its scans
+    question: How do I delete a website and every scan of it?
+  - id: get_api_website_scans
+    intent: List a website's scan history
+    question: What has been the grade trend of a website over time?
+  - id: post_api_website_rescan
+    intent: Re-scan a website
+    question: How do I get a website re-scanned?
+  phrasing_ops: 6
   slug: agentdisco-io-websites-api
 - baseURL: https://agentdisco.io/api/v1
   baseurl_source: declared
   description: OpenAPI
   name: Agent Disco Open API
+  phrasing_intents:
+  - id: get_openapi_spec
+    intent: Get the OpenAPI document
+    question: Where is the OpenAPI spec for the Agent Disco API?
+  phrasing_ops: 1
   slug: agentdisco-io-open-api-api
 artifact_total: 20
 asyncapis:
@@ -303,7 +396,7 @@ plans:
 - name: Agent Disco Plans Pricing
   plan_count: 3
   slug: agentdisco-io-plans-pricing
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 8
   name: Agent Disco Rate Limits
@@ -322,15 +415,15 @@ rules:
     warn: 11
   slug: agentdisco-io-rules
 score:
-  band: strong
-  composite: 60.9
+  band: developing
+  composite: 43.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.47
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 38.2
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -338,9 +431,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.12
+    base: 42.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.88
+    uncapped: 43.79
   coverage:
     artifact_dirs: 33
     catalog_earned: 65.5
@@ -348,12 +441,12 @@ score:
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -17.1
   facets:
-    access_clarity: 61.7
+    access_clarity: 25.5
     contract_governance: 31.8
     contract_quality: 61.6
-    developer_ergonomics: 63.7
+    developer_ergonomics: 20.3
     discoverability: 73.2
     operational_transparency: 50.0
   previous_composite: 60.9
@@ -371,10 +464,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 38.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 0.0

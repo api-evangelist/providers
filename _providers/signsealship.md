@@ -1,12 +1,9 @@
 ---
 access_model:
   confidence: high
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
-  pricing: freemium
+  label: Paid
+  onboarding: unknown
+  pricing: paid
   public: false
   source:
   - plans
@@ -15,15 +12,16 @@ access_model:
   - security
   - sandbox
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,21 +31,22 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_server: verified
     mcp_tool_quality: full
     onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 48.9
-  scored_at: '2026-11-28'
+  score: 54.4
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Statute-cited remote online notarization requirements for all 50 U.S. states and the District of Columbia: effective date, notary fee cap, identity-verification standard, record-retention period, sign'
@@ -389,7 +388,7 @@ plans:
 - name: SignSealShip Partner API Price Estimates
   plan_count: 0
   slug: signsealship-price-estimates
-random_paper: 16
+random_paper: 2
 rate_limits:
 - limit_count: 5
   name: SignSealShip Partner API Rate Limits
@@ -408,15 +407,15 @@ rules:
     warn: 11
   slug: signsealship-rules
 score:
-  band: strong
-  composite: 66.2
+  band: developing
+  composite: 52.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 1.86
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 27.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -424,9 +423,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.91
+    base: 51.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.24
+    uncapped: 52.87
   coverage:
     artifact_dirs: 32
     catalog_earned: 57.5
@@ -434,14 +433,14 @@ score:
     catalog_gap: 57.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -13.3
   facets:
-    access_clarity: 68.1
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 69.6
-    developer_ergonomics: 68.3
+    developer_ergonomics: 52.8
     discoverability: 68.3
-    operational_transparency: 78.6
+    operational_transparency: 64.3
   previous_composite: 66.2
   provenance:
     conformance: derived
@@ -457,10 +456,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 27.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 0.0

@@ -12,13 +12,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-28'
+  score: 28.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 434
   human_in_the_loop: 18
@@ -50,7 +52,7 @@ agentic_access:
   operation_count: 659
   slug: getstream-agentic-access
   summary_line: 659 operations · 434 acting · 18 human-in-the-loop
-api_count: 5
+api_count: 7
 apis:
 - description: 'Build scalable activity feeds and timelines - add activities to feeds, follow and unfollow feeds, aggregate and rank activities, and fan out to followers. Powers social timelines, notification feeds, '
   name: Stream Activity Feeds API
@@ -138,7 +140,12 @@ apis:
   description: Upsert, query, update, deactivate, and reactivate users.
   name: Stream Users API
   slug: getstream-users-api
-artifact_total: 43
+- baseURL: https://chat.stream-io-api.com
+  baseurl_source: declared
+  description: The product:chat API from Stream, for product:chat.
+  name: Stream Product:chat API
+  slug: getstream-product-chat-api
+artifact_total: 79
 asyncapis:
 - description: AsyncAPI 2.6 description of Stream (GetStream.io) Chat's **real-time WebSocket** surface. Unlike the request/response server-side REST API (`https://chat.stream-io-api.com`, modeled in `openapi/getstr
   name: Stream Chat Realtime WebSocket API
@@ -187,6 +194,112 @@ collections:
   name: Stream Chat API (Server-side REST)
   slug: open-getstream
 common:
+- group: operate
+  href: https://artifacts.apis.io/getstream/changelog/getstream-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/getstream-changelog.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://getstream.io/signin/
+- group: design
+  href: https://artifacts.apis.io/getstream/rules/getstream-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/getstream-rules.yml
+- group: design
+  href: https://artifacts.apis.io/getstream/rules/getstream-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/getstream-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/getstream/json-ld/getstream-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/getstream-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/getstream/vocabulary/getstream-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/getstream-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/getstream/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: docs
+  href: https://artifacts.apis.io/getstream/asyncapi/getstream-asyncapi.yml
+  title: ''
+  type: AsyncAPI
+  url: asyncapi/getstream-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/getstream/data-model/getstream-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/getstream-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/getstream/errors/getstream-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/getstream-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/getstream/conformance/getstream-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/getstream-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/getstream/llms/getstream-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/getstream-llms.txt
+- group: other
+  href: https://artifacts.apis.io/getstream/hosts/getstream-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/getstream-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/getstream/vendors/getstream-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/getstream-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/getstream/packages/getstream-packages.yml
+  title: ''
+  type: Packages
+  url: packages/getstream-packages.yml
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://getstream.io/glossary/webhook/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.getstream.io/
+- group: auth
+  title: ''
+  type: Security
+  url: https://getstream.io/security/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://getstream.io/legal/privacy/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://getstream.io/chat/pricing/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://getstream.io/press/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://getstream.io/blog/changelog/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://getstream.io/activity-feeds/docs/javascript
 - group: other
   href: https://artifacts.apis.io/getstream/capabilities/getstream-capability-edges.yml
   title: ''
@@ -257,6 +370,62 @@ common:
   title: ''
   type: Attestations
   url: compliance/getstream-compliance.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://getstream.io/docs/
+- group: company
+  title: ''
+  type: Blog
+  url: https://getstream.io/blog/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/getstream/agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/getstream/video-audit-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/getstream/stream-ios-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/getstream/universal-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/getstream/Agents
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/getstream/stream-chat-flutter
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/getstream/stream-agents-android
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/getstream/stream-agents-swift
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/getstream/gemini-demo-frontend
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/getstream/stream-chat-flutter-ai
+coverage:
+  checked: '2026-12-09'
+  detail: API documentation pages (e.g., https://getstream.io/activity-feeds/docs/) present a signup link and do not expose an OpenAPI spec without authentication.
+  evidence:
+  - status: 200
+    url: https://getstream.io/activity-feeds/docs/
+  reason: auth-required
+  state: gated
 created: '2026-07-03'
 description: Stream (GetStream.io) provides scalable, API-first infrastructure for in-app chat messaging, activity feeds, audio/video calling and livestreaming, and AI moderation. The server-side platform is a documented REST API (base https://chat.stream-io-api.com for Chat) with JWT authentication, complemented by client SDKs that open a persistent WebSocket connection to receive real-time events - message.new, typing.start, user.presence.changed, reaction.new, notification.* and periodic health.check heartbeats. Products are metered on monthly active users (Chat) and participant minutes (Video), with Free/Maker, Standard (Startup) and Enterprise tiers.
 finops:
@@ -268,18 +437,114 @@ finops:
   slug: getstream-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/getstream.png
+json_schemas:
+- name: Activity Request
+  property_count: 26
+  slug: getstream-add-activity-request
+- name: Add Comment Request
+  property_count: 15
+  slug: getstream-add-comment-request
+- name: ChannelsResponse
+  property_count: 2
+  slug: getstream-channels-response
+- name: CheckPushRequest
+  property_count: 10
+  slug: getstream-check-push-request
+- name: CheckRequest
+  property_count: 12
+  slug: getstream-check-request
+- name: Create Poll Request
+  property_count: 13
+  slug: getstream-create-poll-request
+- name: DeleteUsersRequest
+  property_count: 8
+  slug: getstream-delete-users-request
+- name: Device
+  property_count: 4
+  slug: getstream-device
+- name: Follow Request
+  property_count: 11
+  slug: getstream-follow-request
+- name: Get OG Attachment
+  property_count: 23
+  slug: getstream-get-ogresponse
+- name: Message
+  property_count: 9
+  slug: getstream-message
+- name: QueryCallMembersRequest
+  property_count: 7
+  slug: getstream-query-call-members-request
+- name: QueryCallsRequest
+  property_count: 5
+  slug: getstream-query-calls-request
+- name: QueryChannelsRequest
+  property_count: 7
+  slug: getstream-query-channels-request
+- name: QueryModerationRulesResponse
+  property_count: 10
+  slug: getstream-query-moderation-rules-response
+- name: SendMessageRequest
+  property_count: 1
+  slug: getstream-send-message-request
+- name: SharedLocationResponse
+  property_count: 12
+  slug: getstream-shared-location-response
+- name: SIPInboundRoutingRuleRequest
+  property_count: 9
+  slug: getstream-sipinbound-routing-rule-request
+- name: SIPInboundRoutingRuleResponse
+  property_count: 13
+  slug: getstream-sipinbound-routing-rule-response-2
+- name: SIPInboundRoutingRuleResponse
+  property_count: 13
+  slug: getstream-sipinbound-routing-rule-response
+- name: SubmitActionRequest
+  property_count: 22
+  slug: getstream-submit-action-request
+- name: SubmitModerationFeedbackRequest
+  property_count: 9
+  slug: getstream-submit-moderation-feedback-request
+- name: UpdateActivityPartialRequest
+  property_count: 9
+  slug: getstream-update-activity-partial-request
+- name: UpdateActivityRequest
+  property_count: 23
+  slug: getstream-update-activity-request
+- name: UpdateAppRequest
+  property_count: 51
+  slug: getstream-update-app-request
+- name: Update Follow Request
+  property_count: 12
+  slug: getstream-update-follow-request
+- name: UpdateSIPInboundRoutingRuleRequest
+  property_count: 9
+  slug: getstream-update-sipinbound-routing-rule-request
+- name: UpsertConfigRequest
+  property_count: 19
+  slug: getstream-upsert-config-request
+- name: UpsertModerationRuleRequest
+  property_count: 14
+  slug: getstream-upsert-moderation-rule-request
+- name: User
+  property_count: 7
+  slug: getstream-user
+jsonld:
+- class_count: 120
+  name: Getstream Context
+  property_count: 452
+  slug: getstream-context
 layout: provider
 modified: '2026-07-03'
 name: Stream
 nav: Providers
 network: true
-overview: 'Stream publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Product:common API, Product:feeds API, Product:moderation API, and 15 more. Tagged areas include Chat, Messaging, Activity Feeds, Video, and Audio.
+overview: 'Stream publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Product:common API, Product:feeds API, Product:moderation API, and 16 more. Tagged areas include Chat, Messaging, Activity Feeds, Video, and Audio.
 
 
-  The Stream catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
+  The Stream catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Stream''s developer surface includes authentication, documentation, engineering blog, and 12 more developer resources.'
+  Stream''s developer surface includes changelog, pricing, getting-started guide, authentication, documentation, engineering blog, and 44 more developer resources.'
 plans:
 - name: Stream Plans Pricing
   plan_count: 4
@@ -287,7 +552,7 @@ plans:
 - name: Stream Price Estimates
   plan_count: 0
   slug: getstream-price-estimates
-random_paper: 10
+random_paper: 20
 rate_limits:
 - limit_count: 4
   name: Stream Rate Limits
@@ -305,67 +570,82 @@ rules:
     info: 0
     warn: 7
   slug: getstream-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Stream API Rules
+  rule_count: 63
+  severity_counts:
+    error: 45
+    hint: 0
+    info: 2
+    warn: 16
+  slug: getstream-rules
 score:
-  band: developing
-  composite: 51.0
+  band: exemplar
+  composite: 73.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 2.44
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 31.4
       weight: 0.15
     - against: peer mean
-      contribution: 6.51
+      contribution: 9.29
       facet: upsert
       mean: 7.06
-      score: 72.2
+      score: 100.0
       weight: 0.1
-    base: 43.43
+    base: 61.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.05
+    uncapped: 73.7
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 61.8
+    artifact_dirs: 38
+    catalog_earned: 83.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 53.3
+    catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 21.7
   facets:
-    access_clarity: 42.6
-    contract_governance: 11.4
-    contract_quality: 61.1
-    developer_ergonomics: 38.1
-    discoverability: 78.6
-    operational_transparency: 21.4
+    access_clarity: 70.2
+    contract_governance: 22.0
+    contract_quality: 78.8
+    developer_ergonomics: 50.6
+    discoverability: 80.4
+    operational_transparency: 57.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.0
+  previous_composite: 52.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 19
+      marker_coverage: 70.6
+      total: 17
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 31.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
-    score: 72.2
+    score: 100.0
 screenshot: https://apis.io/screenshots/getstream/getstream-2026-07-25T215745.png
 security:
 - kind: authentication
@@ -383,7 +663,15 @@ security:
 - kind: trust-center
   name: Stream Trust Center
   slug: getstream-trust-center
-  summary_line: SOC 2, ISO 27001, HIPAA, GDPR
+  summary_line: trust center published
+skill_count: 3
+skills:
+- name: getstream-add-activity-and-query
+  slug: getstream-add-activity-and-query
+- name: getstream-create-or-update-channel
+  slug: getstream-create-or-update-channel
+- name: getstream-send-and-retrieve-message
+  slug: getstream-send-and-retrieve-message
 slug: getstream
 tags:
 - Chat
@@ -394,5 +682,6 @@ tags:
 - Moderation
 - WebSocket
 - Real-Time
+- SDK
 website: https://getstream.io
 ---

@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 10
 apis:
 - description: Unified lease and loan management platform delivering originations, servicing, and remarketing on a single asset-level data model with an API-first integration framework, low-code configuration toolin
@@ -75,6 +77,29 @@ apis:
   slug: odessa-ai
 artifact_total: 11
 common:
+- group: agent
+  href: https://artifacts.apis.io/odessa-technologies/well-known/odessa-technologies-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/odessa-technologies-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/odessa-technologies/hosts/odessa-technologies-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/odessa-technologies-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/odessa-technologies/vendors/odessa-technologies-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/odessa-technologies-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.odessainc.com/terms-of-use/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.odessainc.com/leadership/
 - group: auth
   href: https://artifacts.apis.io/odessa-technologies/security/odessa-technologies-domain-security.yml
   title: ''
@@ -84,6 +109,10 @@ common:
   title: ''
   type: Website
   url: https://www.odessainc.com/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://www.odessainc.com/developer-tools/
 - group: other
   title: ''
   type: Company
@@ -128,14 +157,22 @@ common:
   title: ''
   type: GitHub
   url: https://github.com/odessainc
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/odessa-technologies-inc-/
 - group: other
   title: ''
   type: Sitemap
   url: https://www.odessainc.com/sitemap.xml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.odessainc.com/privacy-policy/
+coverage:
+  checked: '2026-12-10'
+  detail: Public documentation pages exist but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts are published.
+  evidence:
+  - status: 200
+    url: https://www.odessainc.com/developer-tools/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-23'
 description: Odessa is a Philadelphia-headquartered lease and loan management software company founded in 1998 that powers asset finance for banks, captive finance companies, and independent lenders. The Odessa Platform manages roughly $200B in assets across equipment finance and auto finance, covering the full asset lifecycle from origination through servicing and remarketing on a modern, API-first, Microsoft Azure-hosted SaaS stack with low-code developer tools, packaged integrations, and an Odessa AI layer for agentic asset-finance workflows. The platform's APIs and developer tooling are delivered to licensed customers (no public developer portal, no OpenAPI, no public SDK or GitHub org); profiling here captures the surface visible from the marketing site, integrations catalog, and engineering blog.
 image: https://kinlane-productions2.s3.amazonaws.com/api-evangelist-master/logos/odessa-technologies.png
@@ -147,36 +184,36 @@ network: true
 overview: 'Odessa Technologies is listed with 10 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Asset Finance, Lease Management, Loan Management, Equipment Finance, and Auto Finance.
 
 
-  Odessa Technologies'' developer surface includes engineering blog, GitHub presence, and 13 more developer resources.'
-random_paper: 18
+  Odessa Technologies'' developer surface includes engineering blog, GitHub presence, and 19 more developer resources.'
+random_paper: 8
 score:
-  band: minimal
-  composite: 7.2
+  band: emerging
+  composite: 14.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -0.21
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 13.7
       weight: 0.15
-    base: 9.43
+    base: 14.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.17
+    uncapped: 14.6
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 11
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.4
   facets:
-    access_clarity: 0.0
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
-    discoverability: 64.3
+    developer_ergonomics: 20.9
+    discoverability: 66.1
     operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -186,16 +223,17 @@ score:
     regions:
     - north-america
   previous_composite: 7.2
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 13.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

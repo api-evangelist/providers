@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,15 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-28'
+  score: 21.7
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 3
+  human_in_the_loop: 0
+  name: Advance Intelligence Group Agentic Access
+  operation_count: 5
+  slug: advance-intelligence-group-agentic-access
+  summary_line: 5 operations · 3 acting
 api_count: 1
 apis:
 - baseURL: https://api.advance.ai
@@ -64,7 +73,7 @@ apis:
   description: Optical character recognition for identity documents.
   name: Advance Intelligence Group OCR API
   slug: advance-intelligence-group-ocr-api
-artifact_total: 13
+artifact_total: 25
 collections:
 - collection_type: open
   name: ADVANCE.AI Open Authentication API
@@ -79,6 +88,40 @@ collections:
   name: ADVANCE.AI Open Authentication OCR API
   slug: open-advance-intelligence-group-ocr-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/advance-intelligence-group/agentic-access/advance-intelligence-group-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/advance-intelligence-group-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/advance-intelligence-group/rules/advance-intelligence-group-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/advance-intelligence-group-rules.yml
+- group: design
+  href: https://artifacts.apis.io/advance-intelligence-group/json-ld/advance-intelligence-group-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/advance-intelligence-group-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/advance-intelligence-group/vocabulary/advance-intelligence-group-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/advance-intelligence-group-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/advance-intelligence-group/hosts/advance-intelligence-group-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/advance-intelligence-group-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/advance-intelligence-group/vendors/advance-intelligence-group-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/advance-intelligence-group-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://advancegroup.com/media
 - group: other
   href: https://artifacts.apis.io/advance-intelligence-group/overlays/advance-intelligence-group-advance-ai-overlay.yaml
   title: ''
@@ -165,11 +208,6 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/advance-intelligence-group-mcp.yml
-- group: agent
-  href: https://artifacts.apis.io/advance-intelligence-group/llms/advance-intelligence-group-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/advance-intelligence-group-llms.txt
 - group: design
   href: https://artifacts.apis.io/advance-intelligence-group/data-model/advance-intelligence-group-data-model.yml
   title: ''
@@ -193,6 +231,42 @@ common:
 created: '2026-07-17'
 description: 'Advance Intelligence Group is an AI-driven technology company headquartered in Singapore, founded in 2016 and backed by SoftBank Vision Fund, Warburg Pincus and others. It operates three core business lines: ADVANCE.AI (Southeast Asia''s leading provider of digital identity verification, KYC/KYB, AML, compliance and risk-management solutions, serving 500+ enterprise clients), Atome Financial (buy-now-pay-later and digital lending) and Ginee (e-commerce enablement). The ADVANCE.AI business unit exposes a public Open API for eKYC — token authentication, global document verification, OCR field extraction, face comparison and liveness detection — used across banking, fintech, payments, retail and e-commerce in emerging markets. This API Evangelist profile was enriched from the public developer documentation at doc.advance.ai.'
 image: https://advance.ai/wp-content/uploads/2025/09/top-header-right-image.webp
+json_schemas:
+- name: AuthLicenseRequest
+  property_count: 2
+  slug: advance-intelligence-group-auth-license-request
+- name: AuthLicenseResponse
+  property_count: 6
+  slug: advance-intelligence-group-auth-license-response
+- name: DocumentVerificationQueryRequest
+  property_count: 2
+  slug: advance-intelligence-group-document-verification-query-request
+- name: DocumentVerificationQueryResponse
+  property_count: 6
+  slug: advance-intelligence-group-document-verification-query-response
+- name: FaceComparisonRequest
+  property_count: 2
+  slug: advance-intelligence-group-face-comparison-request
+- name: FaceComparisonResponse
+  property_count: 6
+  slug: advance-intelligence-group-face-comparison-response
+- name: GenerateTokenRequest
+  property_count: 4
+  slug: advance-intelligence-group-generate-token-request
+- name: GenerateTokenResponse
+  property_count: 6
+  slug: advance-intelligence-group-generate-token-response
+- name: OcrKtpRequest
+  property_count: 1
+  slug: advance-intelligence-group-ocr-ktp-request
+- name: OcrKtpResponse
+  property_count: 6
+  slug: advance-intelligence-group-ocr-ktp-response
+jsonld:
+- class_count: 6
+  name: Advance Intelligence Group Context
+  property_count: 16
+  slug: advance-intelligence-group-context
 layout: provider
 modified: '2026-07-17'
 name: Advance Intelligence Group
@@ -201,11 +275,11 @@ network: true
 overview: 'Advance Intelligence Group publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Authentication API, Document Verification API, Face Recognition API, and 1 more. Tagged areas include Company, Fintech, Identity Verification, KYC, and AML.
 
 
-  The Advance Intelligence Group catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Advance Intelligence Group catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Advance Intelligence Group''s developer surface includes documentation, API reference, support, engineering blog, authentication, and 19 more developer resources.'
-random_paper: 10
+  Advance Intelligence Group''s developer surface includes documentation, API reference, support, engineering blog, authentication, and 25 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -221,14 +295,14 @@ rules:
   slug: advance-intelligence-group-rules
 score:
   band: developing
-  composite: 41.3
+  composite: 44.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.48
+      contribution: 0.21
       facet: regulatory
       mean: 17.9
-      score: 21.1
+      score: 19.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -236,23 +310,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.48
+    base: 44.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.26
+    uncapped: 44.22
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 41.5
+    artifact_dirs: 34
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.9
   facets:
-    access_clarity: 31.9
-    contract_governance: 31.8
-    contract_quality: 52.5
-    developer_ergonomics: 54.2
-    discoverability: 73.2
+    access_clarity: 27.7
+    contract_governance: 35.6
+    contract_quality: 67.3
+    developer_ergonomics: 52.9
+    discoverability: 75.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -263,6 +337,7 @@ score:
     - southeast-asia
   previous_composite: 41.3
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
@@ -276,9 +351,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 21.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 19.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -295,9 +370,9 @@ security:
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
-- name: OCR an ID and match the holder's face
+- name: ocr-an-id-and-match-the-holder-s-face
   slug: advance-intelligence-group-face-and-ocr-check
-- name: Verify an identity document (eKYC)
+- name: verify-an-identity-document-ekyc
   slug: advance-intelligence-group-verify-identity-document
 slug: advance-intelligence-group
 tags:

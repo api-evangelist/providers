@@ -47,6 +47,11 @@ apis:
   slug: bagsthatpay-com-mcp-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/bagsthatpay-com/capabilities/bagsthatpay-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/bagsthatpay-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/bagsthatpay-com/agentic-access/bagsthatpay-com-agentic-access.yml
   title: ''
@@ -188,12 +193,12 @@ overview: 'Bags That Pay publishes 1 API contract, indexed on the [APIs.io](http
   The Bags That Pay catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bags That Pay''s developer surface includes authentication, documentation, API reference, support, and 22 more developer resources.'
+  Bags That Pay''s developer surface includes authentication, documentation, API reference, support, and 23 more developer resources.'
 plans:
 - name: Bags That Pay Plans Pricing
   plan_count: 0
   slug: bagsthatpay-com-plans-pricing
-random_paper: 6
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Bags That Pay Rate Limits

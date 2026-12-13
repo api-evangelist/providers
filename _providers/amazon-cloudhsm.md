@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-28'
+  score: 33.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
@@ -510,7 +512,7 @@ overview: 'Amazon CloudHSM is listed with 9 APIs on the [APIs.io](https://apis.i
 
 
   Amazon CloudHSM''s developer surface includes getting-started guide, authentication, developer portal, documentation, support, engineering blog, developer console, and 42 more developer resources.'
-random_paper: 20
+random_paper: 14
 rate_limits:
 - limit_count: 5
   name: Amazon CloudHSM Rate Limits
@@ -541,7 +543,7 @@ rules:
   slug: amazon-cloudhsm-spectral-rules
 score:
   band: exemplar
-  composite: 74.6
+  composite: 74.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -556,9 +558,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 69.51
+    base: 69.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.61
+    uncapped: 74.71
   coverage:
     artifact_dirs: 36
     catalog_earned: 81.0
@@ -566,12 +568,12 @@ score:
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
     contract_quality: 81.5
-    developer_ergonomics: 78.6
+    developer_ergonomics: 79.1
     discoverability: 80.4
     operational_transparency: 64.3
   previous_composite: 74.6
@@ -590,8 +592,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

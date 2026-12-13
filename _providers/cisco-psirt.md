@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.1
-  scored_at: '2026-11-28'
+  score: 42.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -57,16 +59,85 @@ apis:
   baseurl_source: declared
   description: Current supported API endpoints.
   name: Cisco PSIRT openVuln API Current Endpoints API
+  phrasing_intents:
+  - id: getAll
+    intent: List all published security advisories
+    question: What security advisories has Cisco published overall?
+  - id: getAllFirstpublished
+    intent: List advisories first published in a date range
+    question: Which advisories were first published between two dates?
+  - id: getAllLastpublished
+    intent: List advisories last published in a date range
+    question: Which advisories were last published between two dates?
+  - id: getAdvisoryByAdvisoryId
+    intent: Get a security advisory by ID
+    question: How do I look up a security advisory by its advisory ID?
+  - id: getCveByCveId
+    intent: Get advisories by CVE ID
+    question: Which advisories cover a given CVE?
+  - id: getBugidByBugId
+    intent: Get advisories by bug ID
+    question: Which advisories are referenced by a specific bug ID?
+  - id: getLatestByNumber
+    intent: Get the latest security advisories
+    question: What are the most recently published security advisories?
+  - id: getSeverityBySeverity
+    intent: List advisories by severity
+    question: Which advisories have a critical or high severity rating?
+  phrasing_ops: 15
   slug: cisco-psirt-current-endpoints-api
 - baseURL: https://apix.cisco.com/security/advisories
   baseurl_source: declared
   description: These API endpoints are no longer available. Migrate to current version calls.
   name: Cisco PSIRT openVuln API Obsolete Endpoints API
+  phrasing_intents:
+  - id: getCvrfAdvisoryByAdvisoryId
+    intent: Get a CVRF advisory by ID
+    question: Can I fetch a CVRF advisory using its advisory ID?
+  - id: getCvrfAll
+    intent: List all CVRF advisories
+    question: What security advisories have been published?
+  - id: getCvrfAllFirstpublished
+    intent: List advisories first published in a date range
+    question: Which advisories were first published between two dates?
+  - id: getCvrfAllLastpublished
+    intent: List advisories last published in a date range
+    question: Which advisories were last updated between two dates?
+  - id: getCvrfCveByCveId
+    intent: Get a CVRF advisory by CVE ID
+    question: What does the full CVRF advisory look like for a given CVE?
+  - id: getCvrfProduct
+    intent: List advisories affecting a product
+    question: Which advisories affect a particular product?
+  - id: getCvrfSeverityBySeverity
+    intent: List advisories by severity
+    question: Can I see only critical or high-severity advisories?
+  - id: getCvrfSeverityBySeverityLastpublished
+    intent: List advisories for a severity level by last published date
+    question: How many critical or high advisories were published last month?
+  phrasing_ops: 10
   slug: cisco-psirt-obsolete-endpoints-api
 - baseURL: https://apix.cisco.com/security/advisories
   baseurl_source: declared
   description: The "security/advisories" basepath will be deprecated in the future. These API endpoints have changed with the introduction of v2 basepath. Migrate the below endpoints to current endpoint calls. The b
   name: Cisco PSIRT openVuln API Sunset Endpoints API
+  phrasing_intents:
+  - id: getIos
+    intent: List advisories for an IOS version
+    question: Which IOS versions have security advisories?
+  - id: getIosxe
+    intent: List advisories for an IOS-XE version
+    question: Which IOS-XE versions are affected by advisories?
+  - id: getAci
+    intent: List advisories for an ACI version
+    question: Which ACI versions have security advisories?
+  - id: getNxos
+    intent: List advisories for an NX-OS version
+    question: Which NX-OS versions are affected by advisories?
+  - id: getNosVersionNosData
+    intent: List network operating system versions
+    question: What versions exist for each network operating system?
+  phrasing_ops: 5
   slug: cisco-psirt-sunset-endpoints-api
 artifact_total: 22
 common:
@@ -352,7 +423,7 @@ plans:
 - name: Cisco PSIRT openVuln API Plans Pricing
   plan_count: 0
   slug: cisco-psirt-plans-pricing
-random_paper: 18
+random_paper: 16
 rate_limits:
 - limit_count: 3
   name: Cisco PSIRT openVuln API Rate Limits
@@ -377,7 +448,7 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 66.7
+  composite: 66.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -386,9 +457,9 @@ score:
       mean: 15.1
       score: 45.1
       weight: 0.15
-    base: 62.18
+    base: 62.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.68
+    uncapped: 66.8
   coverage:
     artifact_dirs: 42
     catalog_earned: 74.8
@@ -396,15 +467,15 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.2
+  delta: 0.1
   facets:
     access_clarity: 51.1
     contract_governance: 35.6
     contract_quality: 76.9
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 73.2
     operational_transparency: 50.0
-  previous_composite: 62.5
+  previous_composite: 66.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -421,8 +492,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

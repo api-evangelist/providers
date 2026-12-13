@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 19
 apis:
 - description: A suite of APIs published by the OIT Integrations Team over the University's Common Data Layer — person, class, employee, student academic, organization, HR and term information. Served from a Univers
@@ -105,7 +107,7 @@ apis:
   description: The Co P API from University of Minnesota — 1 operation(s) for co p.
   name: University of Minnesota Co P API
   slug: university-of-minnesota-co-p-api
-artifact_total: 29
+artifact_total: 28
 common:
 - group: company
   title: ''
@@ -299,7 +301,7 @@ plans:
 - name: University of Minnesota Plans Pricing
   plan_count: 2
   slug: university-of-minnesota-plans-pricing
-random_paper: 7
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: University of Minnesota Rate Limits
@@ -316,21 +318,16 @@ rules:
     info: 0
     warn: 0
   slug: university-of-minnesota-rules
-scopes:
-- name: University of Minnesota Scopes
-  scope_count: 0
-  slug: university-of-minnesota-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 42.5
+  composite: 40.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.5
+      contribution: 0.03
       facet: regulatory
       mean: 18.4
-      score: 28.4
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -338,9 +335,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.75
+    base: 41.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.55
+    uncapped: 40.88
   coverage:
     artifact_dirs: 25
     catalog_earned: 62.3
@@ -348,12 +345,12 @@ score:
     catalog_gap: 52.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 36.2
     contract_governance: 3.8
     contract_quality: 68.4
-    developer_ergonomics: 42.9
+    developer_ergonomics: 41.9
     discoverability: 71.4
     operational_transparency: 9.5
   jurisdiction:
@@ -376,9 +373,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

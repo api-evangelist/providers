@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-28'
+  score: 35.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -86,7 +88,7 @@ apis:
   description: Live and historical exchange rate data
   name: Open Exchange Rates API
   slug: openexchangerates-rates-api
-artifact_total: 38
+artifact_total: 47
 collections:
 - collection_type: postman
   name: Open Exchange Rates Convert API
@@ -134,6 +136,80 @@ collections:
   name: Open Exchange Rates API
   slug: open-openexchangerates
 common:
+- group: agent
+  href: https://artifacts.apis.io/openexchangerates/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/openexchangerates/rules/openexchangerates-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/openexchangerates-rules.yml
+- group: design
+  href: https://artifacts.apis.io/openexchangerates/rules/openexchangerates-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/openexchangerates-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/openexchangerates/json-ld/openexchangerates-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/openexchangerates-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/openexchangerates/vocabulary/openexchangerates-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/openexchangerates-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/openexchangerates/data-model/openexchangerates-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/openexchangerates-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/openexchangerates/errors/openexchangerates-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/openexchangerates-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/openexchangerates/conformance/openexchangerates-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/openexchangerates-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/openexchangerates/llms/openexchangerates-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/openexchangerates-llms.txt
+- group: other
+  href: https://artifacts.apis.io/openexchangerates/hosts/openexchangerates-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/openexchangerates-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/openexchangerates/integrations/openexchangerates-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/openexchangerates-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/openexchangerates/vendors/openexchangerates-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/openexchangerates-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/openexchangerates/packages/openexchangerates-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/openexchangerates-packages.yml
+- group: build
+  href: https://artifacts.apis.io/openexchangerates/packages/openexchangerates-packages.yml
+  title: ''
+  type: Packages
+  url: packages/openexchangerates-packages.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://openexchangerates.org/login
 - group: other
   href: https://artifacts.apis.io/openexchangerates/capabilities/openexchangerates-capability-edges.yml
   title: ''
@@ -237,6 +313,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/openexchangerates-data-license.yml
+coverage:
+  checked: '2026-12-11'
+  detail: Docs are served via a JavaScript‑rendered ReadMe site, preventing machine‑readable spec discovery.
+  evidence:
+  - status: 200
+    url: https://docs.openexchangerates.org/reference/api-introduction
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-11'
 description: Open Exchange Rates provides a simple, reliable REST API for live and historical foreign exchange (forex) rates covering 200+ world currencies, with end-of-day historical data back to January 1st, 1999. The JSON API delivers latest rates, historical snapshots, bulk time-series, currency conversion, and OHLC data, authenticated with a per-account App ID and priced in published monthly tiers that start with a free plan.
 examples:
@@ -274,11 +358,33 @@ json_schemas:
 - name: OHLCResponse
   property_count: 6
   slug: ohlc-response
+- name: ConvertResponse
+  property_count: 5
+  slug: openexchangerates-convert-response
+- name: CurrenciesResponse
+  property_count: 0
+  slug: openexchangerates-currencies-response
+- name: ExchangeRatesResponse
+  property_count: 5
+  slug: openexchangerates-exchange-rates-response
+- name: OHLCResponse
+  property_count: 6
+  slug: openexchangerates-ohlcresponse
+- name: TimeSeriesResponse
+  property_count: 6
+  slug: openexchangerates-time-series-response
+- name: UsageResponse
+  property_count: 2
+  slug: openexchangerates-usage-response
 jsonld:
 - class_count: 3
   name: Open Exchange Rates Context
   property_count: 24
   slug: open-exchange-rates
+- class_count: 11
+  name: Openexchangerates Context
+  property_count: 39
+  slug: openexchangerates-context
 layout: provider
 modified: '2026-09-16'
 name: Open Exchange Rates
@@ -287,10 +393,10 @@ network: true
 overview: 'Open Exchange Rates publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Convert API, Currencies API, OHLC API, and 3 more. Tagged areas include Foreign Exchange, Currency, Exchange Rates, Currency Conversion, and Financial Data.
 
 
-  The Open Exchange Rates catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Open Exchange Rates catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Open Exchange Rates'' developer surface includes authentication, documentation, pricing, support, and 19 more developer resources.'
+  Open Exchange Rates'' developer surface includes authentication, documentation, pricing, support, and 34 more developer resources.'
 plans:
 - name: Open Exchange Rates Plans Pricing
   plan_count: 5
@@ -298,7 +404,7 @@ plans:
 - name: Open Exchange Rates Price Estimates
   plan_count: 0
   slug: openexchangerates-price-estimates
-random_paper: 18
+random_paper: 20
 rate_limits:
 - limit_count: 6
   name: Open Exchange Rates Rate Limits
@@ -315,9 +421,21 @@ rules:
     info: 1
     warn: 4
   slug: openexchangerates-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 116
+  extends:
+  - spectral:oas
+  name: Open Exchange Rates API Rules
+  rule_count: 75
+  severity_counts:
+    error: 70
+    hint: 0
+    info: 3
+    warn: 2
+  slug: openexchangerates-rules
 score:
-  band: developing
-  composite: 47.9
+  band: strong
+  composite: 56.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -326,41 +444,44 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 47.41
+    base: 55.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.93
+    uncapped: 56.32
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 66.3
+    artifact_dirs: 40
+    catalog_earned: 77.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 48.8
+    catalog_gap: 37.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.4
   facets:
-    access_clarity: 70.2
-    contract_governance: 9.8
-    contract_quality: 61.1
-    developer_ergonomics: 34.5
-    discoverability: 66.1
+    access_clarity: 80.9
+    contract_governance: 22.0
+    contract_quality: 67.4
+    developer_ergonomics: 47.0
+    discoverability: 73.2
     operational_transparency: 26.2
   previous_composite: 47.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -375,6 +496,10 @@ security:
   name: Open Exchange Rates Domain Security
   slug: openexchangerates-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: convert-currency
+  slug: openexchangerates-convert
 slug: openexchangerates
 tags:
 - Foreign Exchange

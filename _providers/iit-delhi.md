@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: IIT Delhi runs its own Shibboleth identity provider at idp.iitd.ac.in and self-publishes its SAML 2.0 metadata as a machine-readable EntityDescriptor. The document names the institute as the organisat
@@ -273,7 +275,7 @@ plans:
 - name: Indian Institute of Technology Delhi Plans Pricing
   plan_count: 2
   slug: iit-delhi-plans-pricing
-random_paper: 5
+random_paper: 21
 rate_limits:
 - limit_count: 1
   name: Indian Institute of Technology Delhi Rate Limits
@@ -293,7 +295,7 @@ rules:
   slug: iit-delhi-rules
 score:
   band: emerging
-  composite: 19.8
+  composite: 19.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -302,9 +304,9 @@ score:
       mean: 18.4
       score: 10.8
       weight: 0.15
-    base: 20.94
+    base: 20.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.8
+    uncapped: 19.7
   coverage:
     artifact_dirs: 19
     catalog_earned: 50.0
@@ -312,12 +314,12 @@ score:
     catalog_gap: 65.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 6.4
     contract_governance: 13.6
     contract_quality: 27.2
-    developer_ergonomics: 21.4
+    developer_ergonomics: 20.9
     discoverability: 57.1
     operational_transparency: 9.5
   jurisdiction:
@@ -341,8 +343,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

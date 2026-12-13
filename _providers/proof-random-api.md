@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.4
-  scored_at: '2026-11-28'
+  score: 17.6
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://proof-random-api.pn-26f.workers.dev
@@ -92,6 +94,10 @@ common:
   title: ''
   type: llms.txt
   url: https://proof-random-api.pn-26f.workers.dev/llms.txt
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://proof-random-api.pn-26f.workers.dev/.well-known/agent-skills/index.json
 created: '2026-09-27'
 description: Proof Random API (Kepler Ops) provides a free public randomness service by relaying the drand quicknet beacon. It offers a simple endpoint to derive reproducible integers from the latest beacon using a user‑supplied nonce. The API returns the sampled value, beacon round, signature digest verification, and indicates that no BLS verification or x402 billing is performed. This service is intended for non‑adversarial use cases such as testing, demos, or low‑stakes applications.
 image: https://proof-random-api.pn-26f.workers.dev/logo.png
@@ -106,8 +112,8 @@ overview: 'Proof Random API (Kepler Ops) publishes 1 API contract indexed on the
   The Proof Random API (Kepler Ops) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Proof Random API (Kepler Ops)''s developer surface includes API reference and 8 more developer resources.'
-random_paper: 9
+  Proof Random API (Kepler Ops)''s developer surface includes API reference and 9 more developer resources.'
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -123,7 +129,7 @@ rules:
   slug: proof-random-api-rules
 score:
   band: emerging
-  composite: 18.4
+  composite: 19.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -132,9 +138,9 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    base: 19.92
+    base: 21.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.39
+    uncapped: 19.63
   coverage:
     artifact_dirs: 12
     catalog_earned: 26.5
@@ -142,12 +148,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 46.7
-    developer_ergonomics: 7.1
+    developer_ergonomics: 13.3
     discoverability: 46.4
     operational_transparency: 0.0
   previous_composite: 18.4
@@ -165,8 +171,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

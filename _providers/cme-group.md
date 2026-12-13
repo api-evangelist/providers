@@ -24,6 +24,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 7
 apis:
 - description: A set of JSON RESTful web service APIs that provide access to product and instrument reference data for CME Group, BrokerTec, EBS, hosted partners, and CME Group-cleared markets. Supports OAuth-secure
@@ -73,6 +75,21 @@ apis:
   slug: cme-clearport-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/cme-group/hosts/cme-group-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cme-group-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/cme-group/integrations/cme-group-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/cme-group-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/cme-group/vendors/cme-group-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cme-group-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/cme-group/plans/cme-group-plans-pricing.yml
   title: ''
@@ -152,11 +169,6 @@ common:
   title: ''
   type: Conformance
   url: conformance/cme-group-conformance.yml
-- group: agent
-  href: https://artifacts.apis.io/cme-group/llms/cme-group-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/cme-group-llms.txt
 - group: auth
   href: https://artifacts.apis.io/cme-group/security/cme-group-vulnerability-disclosure.yml
   title: ''
@@ -245,7 +257,7 @@ network: true
 overview: 'CME Group is listed with 7 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Capital Markets, Derivatives, Exchange, Financial Markets, and Futures.
 
 
-  CME Group''s developer surface includes authentication, changelog, sandbox, API reference, signup flow, developer portal, documentation, and 27 more developer resources.'
+  CME Group''s developer surface includes authentication, changelog, sandbox, API reference, signup flow, developer portal, documentation, and 29 more developer resources.'
 plans:
 - name: CME Group Plans Pricing
   plan_count: 3
@@ -266,7 +278,7 @@ press:
 - date: ''
   title: CME Group and Silicon Data Partner to Launch First ...
   url: https://www.prnewswire.com/news-releases/cme-group-and-silicon-data-partner-to-launch-first-compute-futures-302769215.html
-random_paper: 1
+random_paper: 15
 rate_limits:
 - limit_count: 3
   name: CME Group Rate Limits
@@ -278,7 +290,7 @@ scopes:
   summary_line: 5 scopes · clientCredentials
 score:
   band: thin
-  composite: 38.7
+  composite: 38.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -287,35 +299,36 @@ score:
       mean: 20.6
       score: 50.9
       weight: 0.15
-    base: 34.16
+    base: 33.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.7
+    uncapped: 38.38
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 34.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 71.4
+    developer_ergonomics: 69.8
     discoverability: 62.5
     operational_transparency: 35.7
   previous_composite: 38.7
   provenance:
     conformance: first-party
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 50.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

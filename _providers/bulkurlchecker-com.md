@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.8
-  scored_at: '2026-11-28'
+  score: 39.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 88
   human_in_the_loop: 5
@@ -229,6 +231,11 @@ apis:
   slug: bulkurlchecker-com-webhooks-api
 artifact_total: 76
 common:
+- group: other
+  href: https://artifacts.apis.io/bulkurlchecker-com/capabilities/bulkurlchecker-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/bulkurlchecker-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/bulkurlchecker-com/agentic-access/bulkurlchecker-com-agentic-access.yml
   title: ''
@@ -485,8 +492,8 @@ overview: 'Bulk URL Checker publishes 1 API contract, indexed on the [APIs.io](h
   The Bulk URL Checker catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bulk URL Checker''s developer surface includes documentation, engineering blog, API reference, and 28 more developer resources.'
-random_paper: 12
+  Bulk URL Checker''s developer surface includes documentation, engineering blog, API reference, and 29 more developer resources.'
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: Bulk URL Checker Rate Limits
@@ -506,7 +513,7 @@ rules:
   slug: bulkurlchecker-com-rules
 score:
   band: developing
-  composite: 49.1
+  composite: 48.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -521,22 +528,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 45.63
+    base: 45.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.07
+    uncapped: 48.93
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 44.7
     contract_governance: 35.6
     contract_quality: 55.7
-    developer_ergonomics: 28.0
+    developer_ergonomics: 27.3
     discoverability: 73.2
     operational_transparency: 42.9
   previous_composite: 49.1
@@ -562,8 +569,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

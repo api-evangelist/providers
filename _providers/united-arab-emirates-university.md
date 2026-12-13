@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 4
 apis:
 - description: The university's own single sign-on service, running on UAEU's registrable domain under a certificate issued to *.uaeu.ac.ae. It is the login point for UAEU applications — Banner Self-Service at ssb.u
@@ -238,7 +240,7 @@ plans:
 - name: United Arab Emirates University Plans Pricing
   plan_count: 2
   slug: united-arab-emirates-university-plans-pricing
-random_paper: 24
+random_paper: 6
 rate_limits:
 - limit_count: 1
   name: United Arab Emirates University Rate Limits
@@ -250,7 +252,7 @@ scopes:
   summary_line: 10 scopes
 score:
   band: thin
-  composite: 27.1
+  composite: 26.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -259,9 +261,9 @@ score:
       mean: 18.4
       score: 28.4
       weight: 0.15
-    base: 25.58
+    base: 25.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.08
+    uncapped: 26.92
   coverage:
     artifact_dirs: 15
     catalog_earned: 52.0
@@ -269,12 +271,12 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 16.8
-    developer_ergonomics: 31.0
+    developer_ergonomics: 30.2
     discoverability: 71.4
     operational_transparency: 9.5
   jurisdiction:
@@ -294,8 +296,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

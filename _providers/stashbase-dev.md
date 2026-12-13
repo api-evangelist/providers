@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.0
-  scored_at: '2026-11-28'
+  score: 22.5
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Stashbase public REST API allows programmatic interaction with projects, environments, secrets, and more.
@@ -190,7 +192,7 @@ plans:
 - name: Stashbase Plans Pricing
   plan_count: 3
   slug: stashbase-dev-plans-pricing
-random_paper: 22
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 69
@@ -206,7 +208,7 @@ rules:
   slug: stashbase-dev-rules
 score:
   band: developing
-  composite: 42.7
+  composite: 42.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -215,21 +217,22 @@ score:
       mean: 15.1
       score: 22.7
       weight: 0.15
-    base: 41.58
+    base: 41.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.72
+    uncapped: 42.92
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.2
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 20.3
-    developer_ergonomics: 57.1
+    developer_ergonomics: 58.1
     discoverability: 73.2
     operational_transparency: 21.4
   needs_work:
@@ -238,6 +241,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 42.7
   provenance:
     conformance: derived
     contracts:
@@ -252,8 +256,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

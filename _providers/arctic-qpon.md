@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-28'
+  score: 28.3
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Arctic provides an OpenAI‑compatible API for accessing AI models and blockchain‑linked data.
@@ -55,8 +57,13 @@ apis:
 - description: 'Arctic API as documented publicly: 16 operations. Contract generated from the documentation by API Evangelist (2026-11-01); not the provider''s own document.'
   name: Arctic API
   slug: arctic-qpon-api
-artifact_total: 14
+artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/arctic-qpon/capabilities/arctic-qpon-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/arctic-qpon-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/arctic-qpon/rate-limits/arctic-qpon-rate-limits.yml
   title: ''
@@ -206,12 +213,12 @@ overview: 'Arctic is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Arctic catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Arctic''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, and 18 more developer resources.'
+  Arctic''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, and 19 more developer resources.'
 plans:
 - name: Arctic Plans Pricing
   plan_count: 4
   slug: arctic-qpon-plans-pricing
-random_paper: 3
+random_paper: 1
 rate_limits:
 - limit_count: 4
   name: Arctic Rate Limits
@@ -229,38 +236,33 @@ rules:
     info: 1
     warn: 1
   slug: arctic-qpon-rules
-scopes:
-- name: Arctic Scopes
-  scope_count: 0
-  slug: arctic-qpon-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 35.3
+  composite: 34.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.6
+      contribution: -0.76
       facet: regulatory
       mean: 15.1
-      score: 19.1
+      score: 10.0
       weight: 0.15
-    base: 34.7
+    base: 34.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.3
+    uncapped: 34.15
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 30
     catalog_earned: 78.8
     catalog_earned_first_party: 24.0
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.1
   facets:
     access_clarity: 25.5
     contract_governance: 22.0
     contract_quality: 24.6
-    developer_ergonomics: 52.4
+    developer_ergonomics: 53.5
     discoverability: 60.0
     operational_transparency: 33.3
   needs_work:
@@ -283,14 +285,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 10.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/arctic-qpon/arctic-qpon-2026-12-08T192800.png
 security:
 - kind: authentication
   name: Arctic Authentication

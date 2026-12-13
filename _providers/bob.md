@@ -7,41 +7,52 @@ access_model:
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 19.3
-  scored_at: '2026-11-28'
+  score: 47.1
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 15
+  human_in_the_loop: 0
+  name: HiBob Agentic Access
+  operation_count: 28
+  slug: bob-agentic-access
+  summary_line: 28 operations · 15 acting
 api_count: 8
 apis:
 - description: REST API for managing employee data, time off, tasks, documents, and lifecycle events in HiBob. Authentication uses HTTP Basic with an API service user ID and token (Base64-encoded).
@@ -190,8 +201,126 @@ apis:
     question: How do I create a task for an attendance project?
   phrasing_ops: 3
   slug: bob-projects-api
-artifact_total: 15
+artifact_total: 27
+asyncapis:
+- description: ''
+  name: Bob Webhooks
+  slug: bob-webhooks
 common:
+- group: design
+  href: https://artifacts.apis.io/bob/asyncapi/bob-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/bob-webhooks.yml
+- group: agent
+  href: https://artifacts.apis.io/bob/mcp/bob-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/bob-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/bob/agentic-access/bob-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/bob-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/bob/rules/bob-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bob-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bob/json-ld/bob-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/bob-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/bob/vocabulary/bob-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/bob-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/bob/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/bob/data-model/bob-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/bob-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/bob/conformance/bob-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/bob-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/bob/overlays/bob-attendance-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/bob-attendance-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/bob/llms/bob-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/bob-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/bob/well-known/bob-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bob-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bob/hosts/bob-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bob-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/bob/integrations/bob-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/bob-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/bob/vendors/bob-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bob-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/bob/packages/bob-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/bob-packages.yml
+- group: build
+  href: https://artifacts.apis.io/bob/packages/bob-packages.yml
+  title: ''
+  type: Packages
+  url: packages/bob-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.hibob.com/hc/en-us/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.hibob.com/privacy/security/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.hibob.com/news/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://apidocs.hibob.com/changelog
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://apidocs.hibob.com/reference
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://apidocs.hibob.com/marketplace/getting-started/llms.txt
+- group: auth
+  href: https://artifacts.apis.io/bob/authentication/bob-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/bob-authentication.yml
 - group: other
   href: https://artifacts.apis.io/bob/capabilities/bob-capability-edges.yml
   title: ''
@@ -249,8 +378,16 @@ common:
   title: ''
   type: FinOps
   url: finops/bob-finops.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.hibob.com/privacy/privacy-policy/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.hibob.com/privacy/terms-and-conditions/
 created: '2026-06-13'
-description: HiBob is a modern HR platform (known as Bob) offering a REST API for managing employee profiles, onboarding, time off, attendance, payroll integration, goals, documents, workforce planning, and company culture data. The API supports service user authentication and webhooks for event-driven integrations across HR workflows.
+description: HiBob provides an all‑in‑one human resources platform that helps companies manage employee data, onboarding, time‑off, attendance, payroll integration, goals, documents, workforce planning, and company culture. Its public REST API enables developers to integrate HR workflows, retrieve and update employee records, automate onboarding, manage time‑off requests, and receive webhook notifications for lifecycle events, supporting secure service‑user authentication.
 finops:
 - has_sources: false
   method: generated
@@ -260,7 +397,26 @@ finops:
   slug: bob-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bob.png
+json_schemas:
+- name: AttendanceEntry
+  property_count: 4
+  slug: bob-attendance-entry
+- name: Employee
+  property_count: 5
+  slug: bob-employee
+- name: Goal
+  property_count: 6
+  slug: bob-goal
+jsonld:
+- class_count: 3
+  name: Bob Context
+  property_count: 14
+  slug: bob-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at apidocs.hibob.com.
+  name: HiBob MCP Server
+  slug: bob-mcp-yml
 modified: '2026-06-13'
 name: HiBob
 nav: Providers
@@ -268,15 +424,15 @@ network: true
 overview: 'HiBob publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Attendance API, Documents API, Employee Tables API, and 7 more. Tagged areas include Human Resources, HRIS, Employee Management, Time Off, and Attendance.
 
 
-  The HiBob catalog on APIs.io includes 1 Spectral governance ruleset.
+  The HiBob catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  HiBob''s developer surface includes documentation, engineering blog, pricing, and 10 more developer resources.'
+  HiBob''s developer surface includes support, changelog, API reference, getting-started guide, authentication, documentation, engineering blog, and 32 more developer resources.'
 plans:
 - name: HiBob Plans Pricing
   plan_count: 5
   slug: bob-plans-pricing
-random_paper: 21
+random_paper: 27
 rate_limits:
 - limit_count: 2
   name: HiBob Rate Limits
@@ -295,15 +451,15 @@ rules:
     warn: 1
   slug: bob-rules
 score:
-  band: thin
-  composite: 31.6
+  band: developing
+  composite: 51.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.94
+      contribution: 0.85
       facet: regulatory
       mean: 18.8
-      score: 5.9
+      score: 24.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -311,49 +467,67 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.24
+    base: 51.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.6
+    uncapped: 51.23
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 49.5
+    artifact_dirs: 31
+    catalog_earned: 64.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 65.5
+    catalog_gap: 50.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 19.6
   facets:
-    access_clarity: 14.9
-    contract_governance: 13.6
-    contract_quality: 54.7
-    developer_ergonomics: 25.0
-    discoverability: 78.6
-    operational_transparency: 23.8
+    access_clarity: 31.9
+    contract_governance: 22.0
+    contract_quality: 66.6
+    developer_ergonomics: 50.6
+    discoverability: 81.7
+    operational_transparency: 54.8
   previous_composite: 31.6
   provenance:
+    agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 8
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 24.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/bob/bob-2026-06-20T173550.png
 security:
+- kind: authentication
+  name: HiBob Authentication
+  slug: bob-authentication
+  summary_line: http · 1 scheme
 - kind: domain-security
   name: HiBob Domain Security
   slug: bob-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: bob-create-and-read-employee
+  slug: bob-create-and-read-employee
+- name: bob-get-employee-data
+  slug: bob-get-employee-data
+- name: bob-manage-confidential-documents
+  slug: bob-manage-confidential-documents
+- name: bob-projects-workflow
+  slug: bob-projects-workflow
 slug: bob
 tags:
 - Human Resources

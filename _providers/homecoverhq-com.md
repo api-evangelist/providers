@@ -35,8 +35,13 @@ apis:
   description: The mcp API from homecoverhq-com — 1 operation(s) for mcp.
   name: homecoverhq-com MCP API
   slug: homecoverhq-com-mcp-api
-artifact_total: 14
+artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/homecoverhq-com/capabilities/homecoverhq-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/homecoverhq-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/homecoverhq-com/agentic-access/homecoverhq-com-agentic-access.yml
   title: ''
@@ -193,12 +198,12 @@ overview: 'homecoverhq-com publishes 1 API contract, indexed on the [APIs.io](ht
   The homecoverhq-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  homecoverhq-com''s developer surface includes authentication, API reference, signup flow, support, and 25 more developer resources.'
+  homecoverhq-com''s developer surface includes authentication, API reference, signup flow, support, and 26 more developer resources.'
 plans:
 - name: homecoverhq-com Plans Pricing
   plan_count: 0
   slug: homecoverhq-com-plans-pricing
-random_paper: 15
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: homecoverhq-com Rate Limits
@@ -216,11 +221,6 @@ rules:
     info: 4
     warn: 1
   slug: homecoverhq-com-rules
-scopes:
-- name: homecoverhq-com Scopes
-  scope_count: 0
-  slug: homecoverhq-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 screenshot: https://apis.io/screenshots/homecoverhq-com/homecoverhq-com-2026-11-03T133437.png
 security:
 - kind: authentication

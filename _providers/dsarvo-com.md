@@ -164,7 +164,7 @@ plans:
 - name: Dsarvo Plans Pricing
   plan_count: 2
   slug: dsarvo-com-plans-pricing
-random_paper: 5
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 91

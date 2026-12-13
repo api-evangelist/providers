@@ -38,11 +38,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: African data infrastructure for developers and AI agents. Live market data, NGX equities, ETFs, indices, location data, and identity reference data.
@@ -207,7 +206,7 @@ modified: '2026-10-30'
 name: mansaapi-com
 nav: Providers
 network: true
-overview: 'mansaapi-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Mansa API API, and 1 more. Tagged areas include Company, Fintech, African Data, Markets, and Location.
+overview: 'mansaapi-com publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Mansa API API, and 1 more. Tagged areas include Company, Fintech, African Data, Markets, and Location.
 
 
   The mansaapi-com catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -218,7 +217,7 @@ plans:
 - name: mansaapi-com Plans Pricing
   plan_count: 8
   slug: mansaapi-com-plans-pricing
-random_paper: 10
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -234,7 +233,7 @@ rules:
   slug: mansaapi-com-rules
 score:
   band: developing
-  composite: 44.7
+  composite: 43.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -249,9 +248,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 44.9
+    base: 43.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.71
+    uncapped: 43.23
   coverage:
     artifact_dirs: 23
     catalog_earned: 54.8
@@ -259,15 +258,15 @@ score:
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 28.6
+    contract_quality: 24.0
     developer_ergonomics: 50.0
-    discoverability: 75.0
+    discoverability: 71.7
     operational_transparency: 40.5
-  previous_composite: 44.7
+  previous_composite: 42.6
   provenance:
     conformance: derived
     mcp: first-party
@@ -277,8 +276,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API documented in the tool reference pages.
@@ -51,6 +53,11 @@ apis:
   slug: alphabridge-mcp-com-api
 artifact_total: 4
 common:
+- group: other
+  href: https://artifacts.apis.io/alphabridge-mcp-com/capabilities/alphabridge-mcp-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/alphabridge-mcp-com-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/alphabridge-mcp-com/rules/alphabridge-mcp-com-rules.yml
   title: ''
@@ -159,8 +166,8 @@ overview: 'AlphaBridge MCP is listed with 2 APIs on the [APIs.io](https://apis.i
   The AlphaBridge MCP catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AlphaBridge MCP''s developer surface includes documentation, support, and 16 more developer resources.'
-random_paper: 22
+  AlphaBridge MCP''s developer surface includes documentation, support, and 17 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 49
@@ -185,11 +192,11 @@ score:
       mean: 15.1
       score: 22.7
       weight: 0.15
-    base: 21.8
+    base: 21.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.94
+    uncapped: 22.88
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
     catalog_gap: 77.3
@@ -200,7 +207,7 @@ score:
     access_clarity: 29.8
     contract_governance: 22.0
     contract_quality: 10.7
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 64.3
     operational_transparency: 9.5
   needs_work:
@@ -224,13 +231,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/alphabridge-mcp-com/alphabridge-mcp-com-2026-12-08T192020.png
 security:
 - kind: domain-security
   name: AlphaBridge MCP Domain Security

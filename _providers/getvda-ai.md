@@ -19,13 +19,13 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -40,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -48,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.7
-  scored_at: '2026-11-28'
+  score: 38.4
+  scored_at: '2026-12-12'
 api_count: 6
 apis:
 - description: 'Admission authority for the suite — an A2A agent (6 skills) that runs holder-binding (DID-auth), intake and gap analysis for a candidate agent and issues a Witness-sealed admission credential against '
@@ -397,6 +398,14 @@ common:
   title: ''
   type: X-Demo
   url: https://getvda.ai/demo
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/getvda-ai/rssa
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/getvda-ai/mcp-drift-guard
 created: '2026-09-19'
 description: 'Verified Digital Agents (VDA, getvda.ai) sells governance for AI agents that can be proved after the fact: Witness seals every governed decision into an Ed25519-signed, hash-chained record (anchored to Sigstore Rekor and RFC 3161 TSAs on the paid tier) and produces EU AI Act Article 12 evidence; C2MD turns EU AI Act, GDPR, NIST SP 800-53 and ISO 42001 controls into governance Markdown agents can follow; ACP versions, tests, approves and signs that governance in git and serves it as signed bundles; Onboarding admits agents and issues Witness-sealed admission credentials against did:web identities; HITL routes what exceeds an agent''s authority to a human and seals the decision. Every block publishes a signed A2A agent card, Witness/C2MD/HITL run remote MCP servers, and Witness/HITL/ACP publish OpenAPI 3.1. The same operator runs GOSCE, a 98-server fleet of templated, x402-metered MCP/A2A agents under *.getvda.ai — the "VDA / GOSCE" author that a2aregistry.org counted as 98 agents.'
 finops:
@@ -432,7 +441,7 @@ overview: 'Verified Digital Agents (VDA) publishes 6 API contracts, indexed on t
   The Verified Digital Agents (VDA) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Verified Digital Agents (VDA)''s developer surface includes engineering blog, documentation, getting-started guide, authentication, sandbox, pricing, and 38 more developer resources.'
+  Verified Digital Agents (VDA)''s developer surface includes engineering blog, documentation, getting-started guide, authentication, sandbox, pricing, and 40 more developer resources.'
 plans:
 - name: Verified Digital Agents (VDA) Plans Pricing
   plan_count: 2
@@ -440,7 +449,7 @@ plans:
 - name: Verified Digital Agents (VDA) Price Estimates
   plan_count: 0
   slug: getvda-ai-price-estimates
-random_paper: 24
+random_paper: 14
 rate_limits:
 - limit_count: 7
   name: Verified Digital Agents (VDA) Rate Limits
@@ -465,7 +474,7 @@ scopes:
   summary_line: 6 scopes
 score:
   band: developing
-  composite: 46.6
+  composite: 46.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -480,9 +489,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.93
+    base: 45.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.63
+    uncapped: 46.37
   coverage:
     artifact_dirs: 34
     catalog_earned: 67.5
@@ -490,12 +499,12 @@ score:
     catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 31.9
     contract_governance: 31.8
     contract_quality: 46.5
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 80.0
     operational_transparency: 33.3
   needs_work:
@@ -520,8 +529,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

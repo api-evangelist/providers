@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: A REST API for programmatically sending letters, postcards, checks, and self-mailers. Handles printing, postage, and delivery with support for templates, contacts, tracking, webhooks, and both test an
@@ -155,7 +157,7 @@ plans:
 - name: PostGrid Plans Pricing
   plan_count: 13
   slug: postgrid-plans-pricing
-random_paper: 18
+random_paper: 8
 rate_limits:
 - limit_count: 3
   name: PostGrid Rate Limits
@@ -171,9 +173,9 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    base: 28.35
+    base: 28.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.82
+    uncapped: 26.76
   coverage:
     artifact_dirs: 12
     catalog_earned: 54.0
@@ -186,7 +188,7 @@ score:
     access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 49.0
-    developer_ergonomics: 13.1
+    developer_ergonomics: 12.8
     discoverability: 73.3
     operational_transparency: 31.0
   previous_composite: 26.8
@@ -198,8 +200,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

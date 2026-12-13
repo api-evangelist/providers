@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.6
-  scored_at: '2026-11-28'
+  score: 3.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Public design tools API providing fonts, icons, colors, palettes, code, SVG and dev utilities. No authentication required for most endpoints, 60 requests per minute per IP.
@@ -137,10 +139,10 @@ overview: 'Jinero is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   Jinero''s developer surface includes changelog, engineering blog, API reference, authentication, and 13 more developer resources.'
-random_paper: 11
+random_paper: 21
 score:
   band: emerging
-  composite: 25.0
+  composite: 24.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -149,22 +151,22 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 22.7
+    base: 22.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.99
+    uncapped: 24.85
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 27.7
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 27.9
+    developer_ergonomics: 27.2
     discoverability: 73.2
     operational_transparency: 28.6
   needs_work:
@@ -184,13 +186,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/jinero-online/jinero-online-2026-12-08T221815.png
 security:
 - kind: authentication
   name: Jinero Authentication

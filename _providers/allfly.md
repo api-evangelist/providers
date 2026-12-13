@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: The Connect API from AllFly — 4 operation(s) for connect.
@@ -187,7 +189,7 @@ overview: 'AllFly is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
 
 
   AllFly''s developer surface includes authentication, pricing, documentation, engineering blog, support, and 13 more developer resources.'
-random_paper: 20
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -203,7 +205,7 @@ rules:
   slug: allfly-rules
 score:
   band: thin
-  composite: 27.8
+  composite: 27.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -218,9 +220,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 27.66
+    base: 27.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.78
+    uncapped: 27.64
   coverage:
     artifact_dirs: 22
     catalog_earned: 52.8
@@ -228,12 +230,12 @@ score:
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 21.3
     contract_governance: 22.0
     contract_quality: 29.5
-    developer_ergonomics: 28.6
+    developer_ergonomics: 27.9
     discoverability: 64.3
     operational_transparency: 9.5
   previous_composite: 27.8
@@ -251,8 +253,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

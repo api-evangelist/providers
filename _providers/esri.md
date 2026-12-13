@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 51.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -155,7 +157,10 @@ apis:
     question: Can I search across the whole portal for feature services owned by a certain person?
   phrasing_ops: 5
   slug: esri-portal-api
-artifact_total: 42
+- description: REST service (UtilityNetworkServer) published with an ArcGIS Enterprise utility network for utility network asset management - tracing, network topology validation and enable/disable, subnetwork updat
+  name: ArcGIS Utility Network Service
+  slug: esri-utility-network-service
+artifact_total: 43
 asyncapis:
 - description: ''
   name: Esri Webhooks
@@ -448,6 +453,22 @@ common:
   title: ''
   type: Attestations
   url: compliance/esri-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/esri/esri-developer-agent-skills
+coverage:
+  checked: '2026-12-02'
+  detail: The ArcGIS Utility Network Service (UtilityNetworkServer) is documented as HTML reference pages on developers.arcgis.com with templated https://<root>/<serviceName>/UtilityNetworkServer/<operation> URLs, Esri publishes no OpenAPI for it, and the Esri sample server's UtilityNetwork folder answers 499 Token Required.
+  evidence:
+  - status: 200
+    url: https://developers.arcgis.com/rest/services-reference/enterprise/utility-network-service/
+  - status: 200
+    url: https://developers.arcgis.com/rest/services-reference/enterprise/trace-utility-network-server/
+  - status: 200
+    url: https://sampleserver7.arcgisonline.com/server/rest/services/UtilityNetwork?f=json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2025-01-14'
 description: 'Esri is a global leader in geographic information system (GIS) technology, offering innovative solutions for mapping and spatial analysis. The company provides software, data, and services to help organizations make better decisions based on location intelligence. Esri''s technology is used across a wide range of industries, including government, natural resources, utilities, and public safety. NOTE: This repository is an alias for the canonical Esri ArcGIS profile maintained at api-evangelist/esri-arcgis, which contains the full set of API definitions, OpenAPI artifacts, and developer resources.'
 finops:
@@ -504,13 +525,13 @@ modified: '2026-09-07'
 name: Esri
 nav: Providers
 network: true
-overview: 'Esri publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Auth API, Geocoding API, Routing API, and 8 more. Tagged areas include Geographic, Geospatial, GIS, Location, and Mapping.
+overview: 'Esri publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Auth API, Geocoding API, Routing API, and 9 more. Tagged areas include Geographic, Geospatial, GIS, Location, and Mapping.
 
 
   The Esri catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Esri''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 52 more developer resources.'
+  Esri''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 53 more developer resources.'
 plans:
 - name: Esri Plans Pricing
   plan_count: 35
@@ -518,7 +539,7 @@ plans:
 - name: Esri Price Estimates
   plan_count: 0
   slug: esri-price-estimates
-random_paper: 19
+random_paper: 15
 rate_limits:
 - limit_count: 6
   name: Esri Rate Limits
@@ -543,7 +564,7 @@ scopes:
   summary_line: 2 scopes · clientCredentials/authorizationCode
 score:
   band: exemplar
-  composite: 75.4
+  composite: 75.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -558,9 +579,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 71.62
+    base: 71.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.41
+    uncapped: 75.09
   coverage:
     artifact_dirs: 47
     catalog_earned: 89.8
@@ -568,12 +589,12 @@ score:
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 89.4
     contract_governance: 35.6
     contract_quality: 71.5
-    developer_ergonomics: 68.5
+    developer_ergonomics: 66.9
     discoverability: 76.7
     operational_transparency: 78.6
   jurisdiction:
@@ -604,8 +625,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

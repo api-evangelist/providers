@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 67.3
-  scored_at: '2026-11-28'
+  score: 65.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -53,7 +55,7 @@ agentic_access:
   summary_line: 21 operations · 11 acting
 api_count: 1
 apis:
-- description: Read-only MCP server over Streamable HTTP (stateless JSON mode), workspace-key bearer auth, exposing 5 GET-derived tools (list_contacts, list_sequences, brain_claims_current, brain_contact_dossier, br
+- description: MCP server over Streamable HTTP (stateless JSON mode), workspace-key bearer auth. CRM reads only; the few write tools are approval-bound and need their own scopes -- Social checklist tools submit draf
   name: SAGARIS MCP Server
   slug: sagaris-mcp-server
 - baseURL: https://www.sagaris.ai/api/v1
@@ -96,12 +98,17 @@ apis:
   description: The Linked In API from SAGARIS — 1 operation(s) for linked in.
   name: SAGARIS Linked In API
   slug: sagaris-linked-in-api
-artifact_total: 28
+artifact_total: 34
 asyncapis:
 - description: ''
   name: Sagaris Webhooks
   slug: sagaris-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/sagaris/capabilities/sagaris-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/sagaris-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/sagaris/agentic-access/sagaris-agentic-access.yml
   title: ''
@@ -256,6 +263,10 @@ common:
   title: ''
   type: Website
   url: https://www.sagaris.ai/
+- group: other
+  title: ''
+  type: APIsJSON
+  url: https://www.sagaris.ai/apis.json
 - group: docs
   title: ''
   type: Documentation
@@ -265,9 +276,12 @@ common:
   type: MCPServer
   url: https://www.sagaris.ai/mcp
 created: '2026-08-24'
-description: SAGARIS is an agentic revenue operating system for B2B sales teams — CRM, dialer, inbox, SMS, social, an AI receptionist and an AI coach in one system, where AI agents act on the pipeline under approval gates and an audit trail rather than only reporting on it. Pricing is public at 499 USD per founding seat per month, with a custom Enterprise plan. SAGARIS describes a Model Context Protocol endpoint that lets an AI client read the CRM, sequences and workspace with a workspace API key, read-only and scoped to the workspace.
+description: 'SAGARIS is an agentic revenue operating system for B2B sales teams — CRM, dialer, inbox, SMS, an AI receptionist and an AI coach in one system, where AI agents act on the pipeline under approval gates and an audit trail rather than only reporting on it. Pricing is public per founding seat per month, with a custom Enterprise plan. SAGARIS serves a Model Context Protocol endpoint authenticated with a workspace API key: CRM access is read-only, and a few scoped write tools submit Social checklist drafts for a person to approve or coordinate approval-gated LinkedIn actions, each behind its own API key scope. Social publishing itself is not live yet.'
 image: https://www.sagaris.ai/img/og/sagaris-card-v2-1200x630.jpg
 json_schemas:
+- name: Activity
+  property_count: 8
+  slug: sagaris-activity
 - name: CallDetail
   property_count: 18
   slug: sagaris-call-detail
@@ -277,6 +291,18 @@ json_schemas:
 - name: Contact
   property_count: 14
   slug: sagaris-contact
+- name: Deal
+  property_count: 10
+  slug: sagaris-deal
+- name: ListMeta
+  property_count: 4
+  slug: sagaris-list-meta
+- name: SequenceEnrollment
+  property_count: 7
+  slug: sagaris-sequence-enrollment
+- name: Sequence
+  property_count: 6
+  slug: sagaris-sequence
 - name: SocialChecklistItemContext
   property_count: 5
   slug: sagaris-social-checklist-item-context
@@ -286,6 +312,9 @@ json_schemas:
 - name: SocialChecklistListMeta
   property_count: 8
   slug: sagaris-social-checklist-list-meta
+- name: Suppression
+  property_count: 6
+  slug: sagaris-suppression
 jsonld:
 - class_count: 16
   name: Sagaris Context
@@ -299,7 +328,7 @@ mcp_servers:
 - description: ''
   name: SAGARIS MCP Server
   slug: mcp-2
-modified: '2026-10-06'
+modified: '2026-12-03'
 name: SAGARIS
 nav: Providers
 network: true
@@ -309,7 +338,7 @@ overview: 'SAGARIS publishes 1 API contract, indexed on the [APIs.io](https://ap
   The SAGARIS catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  SAGARIS''s developer surface includes authentication, getting-started guide, engineering blog, pricing, documentation, and 30 more developer resources.'
+  SAGARIS''s developer surface includes authentication, getting-started guide, engineering blog, pricing, documentation, and 32 more developer resources.'
 plans:
 - name: SAGARIS Plans Pricing
   plan_count: 2
@@ -321,20 +350,20 @@ rate_limits:
   slug: sagaris-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 112
+  effective_rule_count: 114
   extends:
   - spectral:oas
   name: SAGARIS API Rules
-  rule_count: 71
+  rule_count: 73
   severity_counts:
-    error: 58
+    error: 62
     hint: 0
     info: 3
-    warn: 10
+    warn: 8
   slug: sagaris-rules
 score:
   band: strong
-  composite: 62.9
+  composite: 64.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -349,32 +378,32 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 59.51
+    base: 60.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.95
+    uncapped: 64.22
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 31
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 47.8
+  delta: -0.2
   facets:
     access_clarity: 66.0
     contract_governance: 35.6
-    contract_quality: 74.3
-    developer_ergonomics: 42.1
+    contract_quality: 80.1
+    developer_ergonomics: 41.2
     discoverability: 91.7
     operational_transparency: 45.2
-  previous_composite: 15.1
+  previous_composite: 64.4
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 8
     mcp: first-party
     skills: unknown
@@ -388,9 +417,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: rising
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 11.1

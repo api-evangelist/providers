@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,7 +33,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: false
+    oss_agent_tooling: na
+    pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-28'
+  score: 30.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://bloodhoundenterprise.io/api/v2
@@ -567,6 +569,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/specterops-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/specterops/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/specterops/Blacklight
 created: '2026-07-17'
 description: SpecterOps is a cybersecurity company specializing in identity attack path management and offensive security. Its flagship BloodHound platform continuously maps identity relationships and permissions across Active Directory, Entra ID, and cloud/SaaS environments to reveal and eliminate hidden attack paths before they are exploited. Offerings include BloodHound Enterprise (SaaS), BloodHound Community Edition (open source), OpenGraph for custom data sources, Privilege Zones, and the SharpHound/AzureHound collectors, alongside adversary-focused services (red team, penetration testing, attack path assessments) and training. The BloodHound API is a documented REST API (OpenAPI 3.0.3, v2) covering 270+ operations for data ingest, Cypher graph queries, analysis, attack-path findings, and administration.
 image: https://specterops.io/wp-content/uploads/sites/3/2022/04/SO-Icon-Color.png
@@ -581,7 +591,7 @@ overview: 'SpecterOps publishes 1 API contract, indexed on the [APIs.io](https:/
   The SpecterOps catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  SpecterOps'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 30 more developer resources.'
+  SpecterOps'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 32 more developer resources.'
 random_paper: 4
 rules:
 - authorship: generated
@@ -598,7 +608,7 @@ rules:
   slug: specterops-rules
 score:
   band: strong
-  composite: 57.5
+  composite: 57.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -613,9 +623,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 52.98
+    base: 52.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.52
+    uncapped: 57.2
   coverage:
     artifact_dirs: 38
     catalog_earned: 41.5
@@ -623,12 +633,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 58.2
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 35.7
   previous_composite: 57.5
@@ -647,8 +657,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

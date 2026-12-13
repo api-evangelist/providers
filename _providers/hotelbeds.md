@@ -15,19 +15,20 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.3
-  scored_at: '2026-11-28'
+  score: 29.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -53,7 +55,7 @@ agentic_access:
   operation_count: 13
   slug: hotelbeds-agentic-access
   summary_line: 13 operations · 3 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.hotelbeds.com/hotel-api/1.0
   baseurl_source: declared
@@ -80,7 +82,12 @@ apis:
   description: The Transfers API from Hotelbeds — 1 operation(s) for transfers.
   name: Hotelbeds Transfers API
   slug: hotelbeds-transfers-api
-artifact_total: 18
+- baseURL: https://api.test.hotelbeds.com/activity-cache-api/1.0
+  baseurl_source: declared
+  description: Portfolio Controller
+  name: Hotelbeds Activities portfolio API
+  slug: hotelbeds-activities-portfolio-api
+artifact_total: 29
 collections:
 - collection_type: open
   name: Hotelbeds APItude Activities API
@@ -101,6 +108,72 @@ collections:
   name: Hotelbeds APItude API
   slug: open-hotelbeds
 common:
+- group: agent
+  href: https://artifacts.apis.io/hotelbeds/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/hotelbeds/rules/hotelbeds-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hotelbeds-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hotelbeds/json-ld/hotelbeds-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/hotelbeds-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/hotelbeds/vocabulary/hotelbeds-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/hotelbeds-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/hotelbeds/data-model/hotelbeds-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/hotelbeds-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/hotelbeds/errors/hotelbeds-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/hotelbeds-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/hotelbeds/conformance/hotelbeds-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/hotelbeds-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/hotelbeds/hosts/hotelbeds-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hotelbeds-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/hotelbeds/integrations/hotelbeds-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/hotelbeds-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/hotelbeds/vendors/hotelbeds-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/hotelbeds-vendors.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://discover.hotelbeds.com/sign-up
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://discover.hotelbeds.com/privacy-policy
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.hotelbeds.com/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.hotelbeds.com/documentation/activities/cache-api/api-reference/
 - group: company
   title: ''
   type: Blog
@@ -127,7 +200,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.hotelbeds.com
+  url: https://discover.hotelbeds.com
 - group: docs
   title: ''
   type: Documentation
@@ -158,50 +231,80 @@ finops:
   slug: hotelbeds-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/hotelbeds.png
+json_schemas:
+- name: Activity
+  property_count: 6
+  slug: hotelbeds-activity
+- name: AvailabilityRequest
+  property_count: 3
+  slug: hotelbeds-availability-request
+- name: AvailabilityResponse
+  property_count: 2
+  slug: hotelbeds-availability-response
+- name: BookingRequest
+  property_count: 3
+  slug: hotelbeds-booking-request
+- name: Booking
+  property_count: 5
+  slug: hotelbeds-booking
+- name: CheckRateRequest
+  property_count: 1
+  slug: hotelbeds-check-rate-request
+- name: HotelContentResponse
+  property_count: 4
+  slug: hotelbeds-hotel-content-response
+- name: Status
+  property_count: 1
+  slug: hotelbeds-status
+jsonld:
+- class_count: 12
+  name: Hotelbeds Context
+  property_count: 36
+  slug: hotelbeds-context
 layout: provider
 modified: '2026-10-06'
 name: Hotelbeds
 nav: Providers
 network: true
-overview: 'Hotelbeds publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Activities API, Booking API, Cache API, and 2 more. Tagged areas include Travel, Hotels, Bedbank, Accommodation, and Booking.
+overview: 'Hotelbeds publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Activities API, Booking API, Cache API, and 3 more. Tagged areas include Travel, Hotels, Bedbank, Accommodation, and Booking.
 
 
-  The Hotelbeds catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Hotelbeds catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Hotelbeds'' developer surface includes engineering blog, authentication, documentation, and 7 more developer resources.'
+  Hotelbeds'' developer surface includes signup flow, API reference, engineering blog, authentication, documentation, and 19 more developer resources.'
 plans:
 - name: Hotelbeds Plans Pricing
   plan_count: 2
   slug: hotelbeds-plans-pricing
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 4
   name: Hotelbeds Rate Limits
   slug: hotelbeds-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 102
+  effective_rule_count: 103
   extends:
   - spectral:oas
   name: Hotelbeds API Rules
-  rule_count: 61
+  rule_count: 62
   severity_counts:
-    error: 59
+    error: 60
     hint: 0
     info: 1
     warn: 1
   slug: hotelbeds-rules
 score:
-  band: thin
-  composite: 27.5
+  band: developing
+  composite: 39.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: -0.06
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 14.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -209,41 +312,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 29.57
+    base: 40.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.48
+    uncapped: 39.72
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 46.5
+    artifact_dirs: 28
+    catalog_earned: 67.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.5
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 12.2
   facets:
-    access_clarity: 4.3
-    contract_governance: 13.6
-    contract_quality: 52.5
-    developer_ergonomics: 32.1
+    access_clarity: 23.4
+    contract_governance: 22.0
+    contract_quality: 68.6
+    developer_ergonomics: 42.4
     discoverability: 66.1
     operational_transparency: 7.1
   previous_composite: 27.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 5
+      marker_coverage: 16.7
+      total: 6
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 14.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -256,7 +362,11 @@ security:
 - kind: domain-security
   name: Hotelbeds Domain Security
   slug: hotelbeds-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: hotelbeds-book-hotel
+  slug: hotelbeds-book-hotel
 slug: hotelbeds
 tags:
 - Travel
@@ -264,5 +374,5 @@ tags:
 - Bedbank
 - Accommodation
 - Booking
-website: https://www.hotelbeds.com
+website: https://discover.hotelbeds.com
 ---

@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-11-28'
+  score: 30.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -49,7 +51,7 @@ agentic_access:
   operation_count: 23
   slug: hopper-com-agentic-access
   summary_line: 23 operations · 18 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://airlines-api.hopper.com/airline/v1.1
   baseurl_source: declared
@@ -98,7 +100,10 @@ apis:
 - description: Agentic AI built specifically for airline and travel customer service, delivering end-to-end autonomous resolutions via voice and chat. Sold to airlines and travel partners; integration is sales-led.
   name: HTS Assist (Agentic AI Customer Service)
   slug: hts-assist
-artifact_total: 22
+- description: Developer documentation and reference for Hopper's B2B APIs, including authentication and API reference pages.
+  name: Hopper Developer Portal
+  slug: hopper-com-developer-portal
+artifact_total: 38
 collections:
 - collection_type: open
   name: Airline API
@@ -119,6 +124,82 @@ collections:
   name: Airline Analytics Sessions API
   slug: open-hopper-com-sessions-api
 common:
+- group: build
+  href: https://artifacts.apis.io/hopper-com/packages/hopper-com-packages.yml
+  title: ''
+  type: Packages
+  url: packages/hopper-com-packages.yml
+- group: design
+  href: https://artifacts.apis.io/hopper-com/rules/hopper-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hopper-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hopper-com/json-ld/hopper-com-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/hopper-com-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/hopper-com/vocabulary/hopper-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/hopper-com-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/hopper-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/hopper-com/data-model/hopper-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/hopper-com-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/hopper-com/errors/hopper-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/hopper-com-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/hopper-com/conformance/hopper-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/hopper-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/hopper-com/llms/hopper-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/hopper-com-llms.txt
+- group: other
+  href: https://artifacts.apis.io/hopper-com/hosts/hopper-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hopper-com-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/hopper-com/integrations/hopper-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/hopper-com-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/hopper-com/vendors/hopper-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/hopper-com-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://hopper.com/legal/terms-and-conditions
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.hopper.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://hopper.com/legal/privacy-policy
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://help.hopper.com/
 - group: other
   href: https://artifacts.apis.io/hopper-com/capabilities/hopper-com-capability-edges.yml
   title: ''
@@ -207,22 +288,72 @@ common:
   title: ''
   type: Blog
   url: https://hts.hopper.com/newsroom
+coverage:
+  checked: '2026-12-10'
+  detail: Developer portal renders via JavaScript and provides no machine‑readable OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://developer.hopper.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-25'
 description: Hopper is a Boston- and Montreal-based travel booking platform and B2B travel fintech provider serving more than 120 million travelers globally. Its consumer app aggregates flights, hotels, rental cars, and homes alongside proprietary price prediction and a family of "for any reason" fintech ancillaries — Price Freeze, Cancel For Any Reason (CFAR), Change For Any Reason, Leave For Any Reason, and Disruption Guarantee. Through its B2B division, Hopper Technology Solutions (HTS), the company licenses those same fintech ancillaries, agentic AI customer service (HTS Assist), white-label travel agency products (HTS Stays, HTS Cars, HTS Packages), and travel loyalty portals to airlines, banks, and travel providers. HTS exposes a documented OAuth2-secured REST API — the HTS Airline API v1.1 — for embedding CFAR and Disruption Guarantee contracts in airline booking flows, with OpenAPI-generated SDKs for Java, .NET, Angular, and iOS, plus a JavaScript SDK for hotel price-freeze integration.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/hopper-com.png
+json_schemas:
+- name: airline_session
+  property_count: 1
+  slug: hopper-com-airline-session
+- name: cfar_contract
+  property_count: 16
+  slug: hopper-com-cfar-contract
+- name: cfar_offer
+  property_count: 20
+  slug: hopper-com-cfar-offer
+- name: create_airline_session_request
+  property_count: 7
+  slug: hopper-com-create-airline-session-request
+- name: create_dg_contract_exercise_request
+  property_count: 7
+  slug: hopper-com-create-dg-contract-exercise-request
+- name: create_dg_offer_item_response
+  property_count: 23
+  slug: hopper-com-create-dg-offer-item-response
+- name: create_external_cfar_offer_request
+  property_count: 14
+  slug: hopper-com-create-external-cfar-offer-request
+- name: dg_contract
+  property_count: 19
+  slug: hopper-com-dg-contract
+- name: dg_itinerary_slice
+  property_count: 3
+  slug: hopper-com-dg-itinerary-slice
+- name: process_dg_payment_request
+  property_count: 12
+  slug: hopper-com-process-dg-payment-request
+- name: update_cfar_contract_request
+  property_count: 18
+  slug: hopper-com-update-cfar-contract-request
+- name: update_dg_contract_status_request
+  property_count: 17
+  slug: hopper-com-update-dg-contract-status-request
+jsonld:
+- class_count: 101
+  name: Hopper Com Context
+  property_count: 164
+  slug: hopper-com-context
 layout: provider
 modified: '2026-05-25'
 name: Hopper
 nav: Providers
 network: true
-overview: 'Hopper publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Analytics API, Authentication API, and Cancel For Any Reason (CFAR) API. Tagged areas include Travel, Travel Fintech, Price Prediction, Cancel For Any Reason, and Disruption Guarantee.
+overview: 'Hopper publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Analytics API, Authentication API, and Cancel For Any Reason (CFAR) API. Tagged areas include Travel, Travel Fintech, Price Prediction, Cancel For Any Reason, and Disruption Guarantee.
 
 
-  The Hopper catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Hopper catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Hopper''s developer surface includes authentication, GitHub presence, engineering blog, and 18 more developer resources.'
-random_paper: 4
+  Hopper''s developer surface includes documentation, authentication, GitHub presence, engineering blog, and 33 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -237,15 +368,15 @@ rules:
     warn: 11
   slug: hopper-com-rules
 score:
-  band: thin
-  composite: 30.8
+  band: developing
+  composite: 44.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -253,24 +384,24 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 30.12
+    base: 41.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.82
+    uncapped: 44.45
   coverage:
-    artifact_dirs: 14
-    catalog_earned: 36.5
+    artifact_dirs: 28
+    catalog_earned: 57.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 78.5
+    catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 13.7
   facets:
-    access_clarity: 0.0
-    contract_governance: 13.6
-    contract_quality: 55.5
-    developer_ergonomics: 40.5
-    discoverability: 58.9
-    operational_transparency: 4.8
+    access_clarity: 17.0
+    contract_governance: 22.0
+    contract_quality: 70.3
+    developer_ergonomics: 45.8
+    discoverability: 66.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -281,20 +412,23 @@ score:
   previous_composite: 30.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 27.8
@@ -307,7 +441,13 @@ security:
 - kind: domain-security
   name: Hopper Domain Security
   slug: hopper-com-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 2
+skills:
+- name: hopper-com-create-cfar-contract
+  slug: hopper-com-create-cfar-contract
+- name: hopper-com-create-dg-contract
+  slug: hopper-com-create-dg-contract
 slug: hopper-com
 tags:
 - Travel

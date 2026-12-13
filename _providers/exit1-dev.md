@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Open access
-  onboarding: open
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
-  public: true
+  public: false
   source:
   - plans
   - authentication
@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 62.6
-  scored_at: '2026-11-28'
+  score: 60.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://us-central1-exit1-dev.cloudfunctions.net/publicApi
@@ -70,6 +72,11 @@ asyncapis:
   name: Exit1 Dev Webhooks
   slug: exit1-dev-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/exit1-dev/capabilities/exit1-dev-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/exit1-dev-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/exit1-dev/rate-limits/exit1-dev-rate-limits.yml
   title: ''
@@ -184,43 +191,43 @@ overview: 'Exit1.dev publishes 1 API contract, indexed on the [APIs.io](https://
   The Exit1.dev catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Exit1.dev''s developer surface includes authentication, pricing, engineering blog, API reference, getting-started guide, documentation, and 16 more developer resources.'
+  Exit1.dev''s developer surface includes authentication, pricing, engineering blog, API reference, getting-started guide, documentation, and 17 more developer resources.'
 plans:
 - name: Exit1.dev Plans Pricing
   plan_count: 4
   slug: exit1-dev-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 11
   name: Exit1.dev Rate Limits
   slug: exit1-dev-rate-limits
 score:
   band: developing
-  composite: 48.1
+  composite: 45.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.21
+      contribution: -0.79
       facet: regulatory
       mean: 15.1
-      score: 13.7
+      score: 9.8
       weight: 0.15
-    base: 48.29
+    base: 46.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.08
+    uncapped: 45.55
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 56.0
     catalog_earned_first_party: 24.0
     catalog_gap: 59.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.5
   facets:
-    access_clarity: 51.1
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 63.6
-    developer_ergonomics: 49.3
+    developer_ergonomics: 48.1
     discoverability: 64.3
     operational_transparency: 45.2
   previous_composite: 48.1
@@ -237,9 +244,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 9.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

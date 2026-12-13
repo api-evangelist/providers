@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -56,21 +58,71 @@ apis:
   baseurl_source: declared
   description: The Associations API from Amazon CodeGuru Reviewer — 2 operation(s) for associations.
   name: Amazon CodeGuru Reviewer Associations API
+  phrasing_intents:
+  - id: AssociateRepository
+    intent: Associate a repository with CodeGuru Reviewer
+    question: How do I connect a CodeCommit repository so CodeGuru Reviewer reviews its pull requests?
+  - id: ListRepositoryAssociations
+    intent: List repositories associated with CodeGuru Reviewer
+    question: Which CodeCommit or CodeStar Connections repositories are associated with CodeGuru Reviewer?
+  - id: DescribeRepositoryAssociation
+    intent: Get a repository association
+    question: What state is a particular repository association in?
+  - id: DisassociateRepository
+    intent: Remove a repository association
+    question: How do I stop CodeGuru Reviewer from reviewing a repository?
+  phrasing_ops: 4
   slug: amazon-codeguru-reviewer-associations-api
 - baseURL: https://codeguru-reviewer.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Codereviews API from Amazon CodeGuru Reviewer — 3 operation(s) for codereviews.
   name: Amazon CodeGuru Reviewer Codereviews API
+  phrasing_intents:
+  - id: CreateCodeReview
+    intent: Start a repository analysis code review
+    question: How do I analyze all the code in a branch with CodeGuru Reviewer?
+  - id: ListCodeReviews
+    intent: List CodeGuru Reviewer code reviews
+    question: Which code reviews have I created in the last 90 days?
+  - id: DescribeCodeReview
+    intent: Get a code review's status and metadata
+    question: What is the status of a code review I started?
+  - id: ListRecommendations
+    intent: List recommendations for a completed code review
+    question: What recommendations did CodeGuru Reviewer find in a completed code review?
+  phrasing_ops: 4
   slug: amazon-codeguru-reviewer-codereviews-api
 - baseURL: https://codeguru-reviewer.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Feedback API from Amazon CodeGuru Reviewer — 3 operation(s) for feedback.
   name: Amazon CodeGuru Reviewer Feedback API
+  phrasing_intents:
+  - id: DescribeRecommendationFeedback
+    intent: Get one reviewer's feedback on a recommendation
+    question: Did a reviewer like or dislike a specific recommendation?
+  - id: PutRecommendationFeedback
+    intent: Record a reviewer's feedback on a recommendation
+    question: How do I tell CodeGuru Reviewer whether a recommendation was helpful?
+  - id: ListRecommendationFeedback
+    intent: List feedback on recommendations across users
+    question: What feedback have different reviewers given on recommendations in a code review?
+  phrasing_ops: 3
   slug: amazon-codeguru-reviewer-feedback-api
 - baseURL: https://codeguru-reviewer.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon CodeGuru Reviewer — 2 operation(s) for tags.
   name: Amazon CodeGuru Reviewer Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a repository association
+    question: Which tags are attached to my CodeGuru Reviewer repository association?
+  - id: TagResource
+    intent: Tag a repository association
+    question: How do I label a repository association in CodeGuru Reviewer?
+  - id: UntagResource
+    intent: Remove tags from a repository association
+    question: How do I remove a tag from a repository association?
+  phrasing_ops: 3
   slug: amazon-codeguru-reviewer-tags-api
 artifact_total: 333
 collections:
@@ -1255,7 +1307,7 @@ plans:
 - name: Amazon CodeGuru Reviewer Plans Pricing
   plan_count: 0
   slug: amazon-codeguru-reviewer-plans-pricing
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 4
   name: Amazon CodeGuru Reviewer Rate Limits
@@ -1297,8 +1349,8 @@ rules:
     warn: 10
   slug: amazon-codeguru-reviewer-spectral-rules
 score:
-  band: strong
-  composite: 62.1
+  band: exemplar
+  composite: 69.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1313,9 +1365,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.2
+    base: 67.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.14
+    uncapped: 69.59
   coverage:
     artifact_dirs: 42
     catalog_earned: 81.0
@@ -1323,12 +1375,12 @@ score:
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.5
   facets:
-    access_clarity: 57.4
+    access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 80.1
-    developer_ergonomics: 47.1
+    contract_quality: 81.5
+    developer_ergonomics: 74.0
     discoverability: 80.4
     operational_transparency: 57.1
   previous_composite: 62.1
@@ -1338,8 +1390,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 80.0
-      total: 5
+      marker_coverage: 100.0
+      total: 4
     mcp: derived
   regulatory:
     applies: true
@@ -1347,9 +1399,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

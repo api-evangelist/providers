@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-28'
+  score: 23.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Callback API for TPAs, carriers, brokers and other Aclaimant partners working claims on behalf of an Aclaimant customer. Base URL https://api.aclaimant.com/partner, bearer-token authorization issued b
@@ -303,7 +305,7 @@ plans:
 - name: Aclaimant Plans Pricing
   plan_count: 3
   slug: aclaimant-plans-pricing
-random_paper: 2
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Aclaimant Rate Limits
@@ -323,7 +325,7 @@ rules:
   slug: aclaimant-rules
 score:
   band: strong
-  composite: 59.2
+  composite: 59.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -338,9 +340,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 55.46
+    base: 55.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.22
+    uncapped: 58.96
   coverage:
     artifact_dirs: 38
     catalog_earned: 53.5
@@ -348,12 +350,12 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 91.5
     contract_governance: 18.2
     contract_quality: 42.5
-    developer_ergonomics: 54.2
+    developer_ergonomics: 52.9
     discoverability: 73.2
     operational_transparency: 47.6
   jurisdiction:
@@ -379,8 +381,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 31.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

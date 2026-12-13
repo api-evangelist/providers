@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.5
-  scored_at: '2026-11-28'
+  score: 49.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 66
   human_in_the_loop: 1
@@ -139,6 +141,11 @@ asyncapis:
   name: Ocapi Shop Webhooks
   slug: ocapi-shop-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/ocapi-shop/capabilities/ocapi-shop-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ocapi-shop-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/ocapi-shop/agentic-access/ocapi-shop-agentic-access.yml
   title: ''
@@ -272,12 +279,12 @@ overview: 'ocapi-shop publishes 1 API contract, indexed on the [APIs.io](https:/
   The ocapi-shop catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  ocapi-shop''s developer surface includes engineering blog, authentication, and 18 more developer resources.'
+  ocapi-shop''s developer surface includes engineering blog, authentication, and 19 more developer resources.'
 plans:
 - name: ocapi-shop Plans Pricing
   plan_count: 1
   slug: ocapi-shop-plans-pricing
-random_paper: 23
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -293,7 +300,7 @@ rules:
   slug: ocapi-shop-rules
 score:
   band: thin
-  composite: 38.8
+  composite: 38.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -308,22 +315,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 38.94
+    base: 38.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.76
+    uncapped: 38.68
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 60.8
     catalog_earned_first_party: 8.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 44.7
     contract_governance: 22.0
     contract_quality: 73.6
-    developer_ergonomics: 16.1
+    developer_ergonomics: 15.7
     discoverability: 48.2
     operational_transparency: 7.1
   needs_work:
@@ -349,8 +356,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

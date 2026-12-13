@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.7
-  scored_at: '2026-11-28'
+  score: 13.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'REST API for programmatically managing FlutterFlow projects: list projects, list and export partitioned project YAML files, validate YAML before applying, and update a project by YAML. Used to automat'
@@ -214,6 +216,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/flutterflow-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/flutterflow/shadertoy_to_flutter_skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/flutterflow/flutterflow-codex
 created: '2026-07-17'
 description: FlutterFlow is a visual, low-code development platform for building native mobile, web, and desktop applications on Flutter without sacrificing app quality or features. Beyond the visual builder, FlutterFlow exposes Project APIs — a REST surface at api.flutterflow.io/v2 for programmatically listing projects and reading, validating, and updating project YAML configuration to automate CI/CD and bulk changes. It ships an official command-line client (flutterflow_cli on pub.dev) for exporting Flutter code and driving FlutterFlow AI, and an official AI MCP server that lets agents such as Claude Code, Gemini CLI, and Codex read and modify FlutterFlow projects using real project context. Authentication across the API, CLI, and MCP server is via a Bearer FlutterFlow API token.
 image: https://docs.flutterflow.io/img/social-card-docs.png
@@ -229,22 +239,22 @@ network: true
 overview: 'FlutterFlow is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Developer Tools, Low-Code, No-Code, and App Builder.
 
 
-  FlutterFlow''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
-random_paper: 18
+  FlutterFlow''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
+random_paper: 10
 score:
   band: thin
-  composite: 38.8
+  composite: 32.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 18.6
       weight: 0.15
-    base: 37.54
+    base: 32.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.8
+    uncapped: 32.67
   coverage:
     artifact_dirs: 24
     catalog_earned: 37.0
@@ -252,12 +262,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -6.1
   facets:
-    access_clarity: 57.4
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 61.9
+    developer_ergonomics: 41.2
     discoverability: 71.7
     operational_transparency: 33.3
   previous_composite: 38.8
@@ -269,10 +279,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

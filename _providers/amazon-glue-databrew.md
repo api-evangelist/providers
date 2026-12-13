@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.5
-  scored_at: '2026-11-28'
+  score: 27.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 1
@@ -59,51 +61,206 @@ apis:
   baseurl_source: declared
   description: The Datasets API from Amazon Glue DataBrew — 2 operation(s) for datasets.
   name: Amazon Glue DataBrew Datasets API
+  phrasing_intents:
+  - id: CreateDataset
+    intent: Create a DataBrew dataset
+    question: How do I create a dataset from an S3 file in DataBrew?
+  - id: ListDatasets
+    intent: List DataBrew datasets
+    question: Which datasets exist in my DataBrew project?
+  - id: DeleteDataset
+    intent: Delete a DataBrew dataset
+    question: How do I delete a dataset I no longer need?
+  - id: DescribeDataset
+    intent: Describe a DataBrew dataset
+    question: What input and format does a particular dataset use?
+  - id: UpdateDataset
+    intent: Update a DataBrew dataset
+    question: How do I change the input of an existing dataset?
+  phrasing_ops: 5
   slug: amazon-glue-databrew-datasets-api
 - baseURL: https://databrew.amazonaws.com
   baseurl_source: declared
   description: The Jobs API from Amazon Glue DataBrew — 6 operation(s) for jobs.
   name: Amazon Glue DataBrew Jobs API
+  phrasing_intents:
+  - id: DeleteJob
+    intent: Delete a DataBrew job
+    question: How do I delete a DataBrew job I no longer need?
+  - id: DescribeJob
+    intent: Get a DataBrew job definition
+    question: What does a specific DataBrew job do and what recipe does it use?
+  - id: ListJobs
+    intent: List DataBrew jobs
+    question: Which DataBrew jobs are defined in my project?
+  - id: DescribeJobRun
+    intent: Get a DataBrew job run
+    question: What happened during a particular run of a DataBrew job?
+  - id: ListJobRuns
+    intent: List previous runs of a job
+    question: What runs have been done for a DataBrew job in the past?
+  - id: StartJobRun
+    intent: Run a DataBrew job
+    question: How do I kick off a DataBrew job to process a dataset?
+  - id: StopJobRun
+    intent: Stop a running DataBrew job run
+    question: How do I stop a DataBrew job run that is still running?
+  phrasing_ops: 7
   slug: amazon-glue-databrew-jobs-api
 - baseURL: https://databrew.amazonaws.com
   baseurl_source: declared
   description: The Projects API from Amazon Glue DataBrew — 4 operation(s) for projects.
   name: Amazon Glue DataBrew Projects API
+  phrasing_intents:
+  - id: CreateProject
+    intent: Create a DataBrew project
+    question: How do I create a DataBrew project from an existing dataset?
+  - id: ListProjects
+    intent: List DataBrew projects
+    question: Which DataBrew projects have I created?
+  - id: DeleteProject
+    intent: Delete a DataBrew project
+    question: How do I delete a DataBrew project I no longer need?
+  - id: DescribeProject
+    intent: Describe a DataBrew project
+    question: What dataset and recipe is a DataBrew project using?
+  - id: UpdateProject
+    intent: Update a DataBrew project
+    question: Can I change the sample size of an existing DataBrew project?
+  - id: SendProjectSessionAction
+    intent: Apply a recipe step in a session
+    question: Can I apply a single recipe step to a project in an open session?
+  - id: StartProjectSession
+    intent: Start an interactive DataBrew session
+    question: How do I open an interactive session on a DataBrew project?
+  phrasing_ops: 7
   slug: amazon-glue-databrew-projects-api
 - baseURL: https://databrew.amazonaws.com
   baseurl_source: declared
   description: The Recipes API from Amazon Glue DataBrew — 5 operation(s) for recipes.
   name: Amazon Glue DataBrew Recipes API
+  phrasing_intents:
+  - id: CreateRecipe
+    intent: Create a DataBrew recipe
+    question: How do I create a recipe that cleans my dataset?
+  - id: ListRecipes
+    intent: List DataBrew recipes
+    question: Which DataBrew recipes have I defined?
+  - id: DescribeRecipe
+    intent: Describe a recipe version
+    question: What steps does a specific recipe version contain?
+  - id: UpdateRecipe
+    intent: Update a recipe's latest working version
+    question: How do I change the steps in a recipe I'm still working on?
+  - id: BatchDeleteRecipeVersion
+    intent: Delete several recipe versions at once
+    question: Can I remove multiple old recipe versions in one request?
+  - id: DeleteRecipeVersion
+    intent: Delete one recipe version
+    question: How do I delete a single old version of a recipe?
+  - id: PublishRecipe
+    intent: Publish a recipe version
+    question: How do I publish my latest working recipe so others can use it?
+  phrasing_ops: 7
   slug: amazon-glue-databrew-recipes-api
 - baseURL: https://databrew.amazonaws.com
   baseurl_source: declared
   description: The Rulesets API from Amazon Glue DataBrew — 2 operation(s) for rulesets.
   name: Amazon Glue DataBrew Rulesets API
+  phrasing_intents:
+  - id: CreateRuleset
+    intent: Create a data quality ruleset
+    question: How do I create a ruleset to validate a dataset's data quality?
+  - id: ListRulesets
+    intent: List data quality rulesets
+    question: Which data quality rulesets exist in my account?
+  - id: DeleteRuleset
+    intent: Delete a ruleset
+    question: How do I delete a ruleset I no longer need?
+  - id: DescribeRuleset
+    intent: Get a ruleset's details
+    question: What rules are in a particular ruleset?
+  - id: UpdateRuleset
+    intent: Update a ruleset's rules
+    question: How do I change the rules in an existing ruleset?
+  phrasing_ops: 5
   slug: amazon-glue-databrew-rulesets-api
 - baseURL: https://databrew.amazonaws.com
   baseurl_source: declared
   description: The Schedules API from Amazon Glue DataBrew — 2 operation(s) for schedules.
   name: Amazon Glue DataBrew Schedules API
+  phrasing_intents:
+  - id: CreateSchedule
+    intent: Schedule DataBrew jobs to run
+    question: How do I run a DataBrew job on a recurring schedule?
+  - id: ListSchedules
+    intent: List DataBrew schedules
+    question: Which DataBrew jobs are scheduled to run?
+  - id: DeleteSchedule
+    intent: Delete a DataBrew schedule
+    question: How do I stop a scheduled job from running?
+  - id: DescribeSchedule
+    intent: Get a DataBrew schedule
+    question: What jobs and cron expression does a given schedule use?
+  - id: UpdateSchedule
+    intent: Change a DataBrew schedule
+    question: Can I change the cron expression of an existing schedule?
+  phrasing_ops: 5
   slug: amazon-glue-databrew-schedules-api
 - baseURL: https://databrew.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon Glue DataBrew — 2 operation(s) for tags.
   name: Amazon Glue DataBrew Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a DataBrew resource
+    question: Which tags are attached to a DataBrew dataset or job?
+  - id: TagResource
+    intent: Add tags to a DataBrew resource
+    question: How do I add tags to a DataBrew dataset or job?
+  - id: UntagResource
+    intent: Remove tags from a DataBrew resource
+    question: How do I remove tags from a DataBrew dataset or job?
+  phrasing_ops: 3
   slug: amazon-glue-databrew-tags-api
 - baseURL: https://databrew.amazonaws.com
   baseurl_source: declared
   description: The RecipeVersions API from Amazon Glue DataBrew — 1 operation(s) for recipeversions.
   name: Amazon Glue DataBrew Recipe Versions API
+  phrasing_intents:
+  - id: DeleteRecipeVersion
+    intent: Delete a recipe version
+    question: How do I delete an old version of a DataBrew recipe?
+  - id: ListRecipeVersions
+    intent: List a recipe's versions
+    question: What versions exist for a DataBrew recipe?
+  phrasing_ops: 2
   slug: amazon-glue-databrew-recipeversions-api
 - baseURL: https://databrew.amazonaws.com
   baseurl_source: declared
   description: The Profile Jobs API from Amazon Glue DataBrew — 2 operation(s) for profile jobs.
   name: Amazon Glue DataBrew Profile Jobs API
+  phrasing_intents:
+  - id: CreateProfileJob
+    intent: Create a profile job
+    question: How do I profile a dataset to get its data profile?
+  - id: UpdateProfileJob
+    intent: Update a profile job
+    question: How do I change the output location of an existing profile job?
+  phrasing_ops: 2
   slug: amazon-glue-databrew-profile-jobs-api
 - baseURL: https://databrew.amazonaws.com
   baseurl_source: declared
   description: The Recipe Jobs API from Amazon Glue DataBrew — 2 operation(s) for recipe jobs.
   name: Amazon Glue DataBrew Recipe Jobs API
+  phrasing_intents:
+  - id: CreateRecipeJob
+    intent: Create a recipe job
+    question: How do I run a DataBrew recipe on a dataset?
+  - id: UpdateRecipeJob
+    intent: Update a recipe job
+    question: How do I change the role a recipe job runs under?
+  phrasing_ops: 2
   slug: amazon-glue-databrew-recipe-jobs-api
 artifact_total: 783
 collections:
@@ -2626,7 +2783,7 @@ plans:
 - name: Amazon Glue DataBrew Plans Pricing
   plan_count: 10
   slug: amazon-glue-databrew-plans-pricing
-random_paper: 5
+random_paper: 19
 rate_limits:
 - limit_count: 5
   name: Amazon Glue DataBrew Rate Limits
@@ -2669,7 +2826,7 @@ rules:
   slug: amazon-glue-databrew-spectral-rules
 score:
   band: exemplar
-  composite: 75.5
+  composite: 75.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2684,22 +2841,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 72.5
+    base: 72.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.54
+    uncapped: 75.79
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 87.0
     catalog_earned_first_party: 12.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 91.5
     contract_governance: 31.8
-    contract_quality: 84.6
-    developer_ergonomics: 77.4
+    contract_quality: 85.2
+    developer_ergonomics: 77.9
     discoverability: 91.1
     operational_transparency: 35.7
   jurisdiction:
@@ -2714,8 +2871,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 90.9
-      total: 11
+      marker_coverage: 100.0
+      total: 10
     mcp: derived
   regulatory:
     applies: true
@@ -2723,8 +2880,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

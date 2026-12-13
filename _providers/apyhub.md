@@ -1,34 +1,32 @@
 ---
 access_model:
   confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
-  pricing: freemium
+  label: Paid
+  onboarding: unknown
+  pricing: paid
   public: false
   source:
   - plans
   - authentication
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -37,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -45,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.4
-  scored_at: '2026-11-28'
+  score: 44.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 498
   human_in_the_loop: 0
@@ -781,49 +780,9 @@ apis:
   slug: se-ranking-website-audit
 - baseURL: https://api.apyhub.com
   baseurl_source: spec
-  description: The Artificial Intelligence API from ApyHub — 98 operation(s) for artificial intelligence.
-  name: ApyHub Artificial Intelligence API
-  slug: apyhub-artificial-intelligence-api
-- baseURL: https://api.apyhub.com
-  baseurl_source: spec
-  description: The Audio Processing API from ApyHub — 23 operation(s) for audio processing.
-  name: ApyHub Audio Processing API
-  slug: apyhub-audio-processing-api
-- baseURL: https://api.apyhub.com
-  baseurl_source: spec
-  description: The Communications API from ApyHub — 3 operation(s) for communications.
-  name: ApyHub Communications API
-  slug: apyhub-communications-api
-- baseURL: https://api.apyhub.com
-  baseurl_source: spec
-  description: The Data Extraction API from ApyHub — 50 operation(s) for data extraction.
-  name: ApyHub Data Extraction API
-  slug: apyhub-data-extraction-api
-- baseURL: https://api.apyhub.com
-  baseurl_source: spec
-  description: The Data Validation API from ApyHub — 10 operation(s) for data validation.
-  name: ApyHub Data Validation API
-  slug: apyhub-data-validation-api
-- baseURL: https://api.apyhub.com
-  baseurl_source: spec
-  description: The Developer Tools API from ApyHub — 120 operation(s) for developer tools.
-  name: ApyHub Developer Tools API
-  slug: apyhub-developer-tools-api
-- baseURL: https://api.apyhub.com
-  baseurl_source: spec
   description: The E-commerce Quick Tools API from ApyHub — 1 operation(s) for e-commerce quick tools.
   name: ApyHub E-commerce Quick Tools API
   slug: apyhub-e-commerce-quick-tools-api
-- baseURL: https://api.apyhub.com
-  baseurl_source: spec
-  description: The File Conversion API from ApyHub — 145 operation(s) for file conversion.
-  name: ApyHub File Conversion API
-  slug: apyhub-file-conversion-api
-- baseURL: https://api.apyhub.com
-  baseurl_source: spec
-  description: The File Manipulation API from ApyHub — 40 operation(s) for file manipulation.
-  name: ApyHub File Manipulation API
-  slug: apyhub-file-manipulation-api
 - baseURL: https://api.apyhub.com
   baseurl_source: spec
   description: The File Security API from ApyHub — 4 operation(s) for file security.
@@ -831,49 +790,9 @@ apis:
   slug: apyhub-file-security-api
 - baseURL: https://api.apyhub.com
   baseurl_source: spec
-  description: The Finance API from ApyHub — 2 operation(s) for finance.
-  name: ApyHub Finance API
-  slug: apyhub-finance-api
-- baseURL: https://api.apyhub.com
-  baseurl_source: spec
-  description: The Geolocation API from ApyHub — 2 operation(s) for geolocation.
-  name: ApyHub Geolocation API
-  slug: apyhub-geolocation-api
-- baseURL: https://api.apyhub.com
-  baseurl_source: spec
-  description: The HR API from ApyHub — 10 operation(s) for hr.
-  name: ApyHub HR API
-  slug: apyhub-hr-api
-- baseURL: https://api.apyhub.com
-  baseurl_source: spec
-  description: The Marketing API from ApyHub — 10 operation(s) for marketing.
-  name: ApyHub Marketing API
-  slug: apyhub-marketing-api
-- baseURL: https://api.apyhub.com
-  baseurl_source: spec
-  description: The Security & Privacy API from ApyHub — 3 operation(s) for security & privacy.
-  name: ApyHub Security & Privacy API
-  slug: apyhub-security-privacy-api
-- baseURL: https://api.apyhub.com
-  baseurl_source: spec
-  description: The SEO API from ApyHub — 7 operation(s) for seo.
-  name: ApyHub SEO API
-  slug: apyhub-seo-api
-- baseURL: https://api.apyhub.com
-  baseurl_source: spec
-  description: The Smart Generation API from ApyHub — 6 operation(s) for smart generation.
-  name: ApyHub Smart Generation API
-  slug: apyhub-smart-generation-api
-- baseURL: https://api.apyhub.com
-  baseurl_source: spec
   description: The Standard Data API from ApyHub — 1 operation(s) for standard data.
   name: ApyHub Standard Data API
   slug: apyhub-standard-data-api
-- baseURL: https://api.apyhub.com
-  baseurl_source: spec
-  description: The Uncategorized API from ApyHub — 14 operation(s) for uncategorized.
-  name: ApyHub Uncategorized API
-  slug: apyhub-uncategorized-api
 - baseURL: https://api.apyhub.com
   baseurl_source: spec
   description: Document conversion utilities
@@ -894,7 +813,87 @@ apis:
   description: Document generation utilities
   name: ApyHub Generate API
   slug: apyhub-generate-api
-artifact_total: 281
+- baseURL: https://api.apyhub.com
+  baseurl_source: declared
+  description: The Artificial Intelligence API from ApyHub — 98 operation(s) for artificial intelligence.
+  name: ApyHub Artificial Intelligence API
+  slug: apyhub-artificial-intelligence-api
+- baseURL: https://api.apyhub.com
+  baseurl_source: declared
+  description: The Audio Processing API from ApyHub — 23 operation(s) for audio processing.
+  name: ApyHub Audio Processing API
+  slug: apyhub-audio-processing-api
+- baseURL: https://api.apyhub.com
+  baseurl_source: declared
+  description: The Communications API from ApyHub — 3 operation(s) for communications.
+  name: ApyHub Communications API
+  slug: apyhub-communications-api
+- baseURL: https://api.apyhub.com
+  baseurl_source: declared
+  description: The Data Extraction API from ApyHub — 50 operation(s) for data extraction.
+  name: ApyHub Data Extraction API
+  slug: apyhub-data-extraction-api
+- baseURL: https://api.apyhub.com
+  baseurl_source: declared
+  description: The Data Validation API from ApyHub — 10 operation(s) for data validation.
+  name: ApyHub Data Validation API
+  slug: apyhub-data-validation-api
+- baseURL: https://api.apyhub.com
+  baseurl_source: declared
+  description: The Developer Tools API from ApyHub — 120 operation(s) for developer tools.
+  name: ApyHub Developer Tools API
+  slug: apyhub-developer-tools-api
+- baseURL: https://api.apyhub.com
+  baseurl_source: declared
+  description: The File Conversion API from ApyHub — 145 operation(s) for file conversion.
+  name: ApyHub File Conversion API
+  slug: apyhub-file-conversion-api
+- baseURL: https://api.apyhub.com
+  baseurl_source: declared
+  description: The File Manipulation API from ApyHub — 40 operation(s) for file manipulation.
+  name: ApyHub File Manipulation API
+  slug: apyhub-file-manipulation-api
+- baseURL: https://api.apyhub.com
+  baseurl_source: declared
+  description: The Finance API from ApyHub — 2 operation(s) for finance.
+  name: ApyHub Finance API
+  slug: apyhub-finance-api
+- baseURL: https://api.apyhub.com
+  baseurl_source: declared
+  description: The Geolocation API from ApyHub — 2 operation(s) for geolocation.
+  name: ApyHub Geolocation API
+  slug: apyhub-geolocation-api
+- baseURL: https://api.apyhub.com
+  baseurl_source: declared
+  description: The HR API from ApyHub — 10 operation(s) for hr.
+  name: ApyHub HR API
+  slug: apyhub-hr-api
+- baseURL: https://api.apyhub.com
+  baseurl_source: declared
+  description: The Marketing API from ApyHub — 10 operation(s) for marketing.
+  name: ApyHub Marketing API
+  slug: apyhub-marketing-api
+- baseURL: https://api.apyhub.com
+  baseurl_source: declared
+  description: The Security & Privacy API from ApyHub — 3 operation(s) for security & privacy.
+  name: ApyHub Security & Privacy API
+  slug: apyhub-security-privacy-api
+- baseURL: https://api.apyhub.com
+  baseurl_source: declared
+  description: The SEO API from ApyHub — 7 operation(s) for seo.
+  name: ApyHub SEO API
+  slug: apyhub-seo-api
+- baseURL: https://api.apyhub.com
+  baseurl_source: declared
+  description: The Smart Generation API from ApyHub — 6 operation(s) for smart generation.
+  name: ApyHub Smart Generation API
+  slug: apyhub-smart-generation-api
+- baseURL: https://api.apyhub.com
+  baseurl_source: declared
+  description: The Uncategorized API from ApyHub — 14 operation(s) for uncategorized.
+  name: ApyHub Uncategorized API
+  slug: apyhub-uncategorized-api
+artifact_total: 286
 collections:
 - collection_type: open
   name: ApyHub Convert API
@@ -909,6 +908,122 @@ collections:
   name: ApyHub Convert Generate API
   slug: open-apyhub-generate-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/apyhub/agentic-access/apyhub-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/apyhub-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/apyhub/rules/apyhub-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apyhub-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apyhub/rules/apyhub-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apyhub-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apyhub/rules/apyhub-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apyhub-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apyhub/json-ld/apyhub-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/apyhub-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/apyhub/vocabulary/apyhub-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/apyhub-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/apyhub/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/apyhub/data-model/apyhub-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/apyhub-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/apyhub/authentication/apyhub-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/apyhub-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/apyhub/errors/apyhub-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/apyhub-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/apyhub/conformance/apyhub-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/apyhub-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/apyhub/llms/apyhub-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/apyhub-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/apyhub/mcp/apyhub-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/apyhub-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/apyhub/well-known/apyhub-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/apyhub-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/apyhub/hosts/apyhub-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/apyhub-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/apyhub/integrations/apyhub-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/apyhub-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/apyhub/vendors/apyhub-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/apyhub-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/apyhub/packages/apyhub-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/apyhub-packages.yml
+- group: build
+  href: https://artifacts.apis.io/apyhub/packages/apyhub-packages.yml
+  title: ''
+  type: Packages
+  url: packages/apyhub-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.apyhub.com/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://apyhub.com/signup
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://apyhub.com/catalog/media
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/apyhub
+- group: auth
+  href: https://artifacts.apis.io/apyhub/security/apyhub-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/apyhub-domain-security.yml
 - group: commercial
   title: ''
   type: Pricing
@@ -937,8 +1052,16 @@ common:
   title: ''
   type: Website
   url: https://apyhub.com
+coverage:
+  checked: '2026-12-07'
+  detail: OpenAPI discovery URLs on api.apyhub.com returned 404, and the provider’s documentation pages are HTML without a published spec.
+  evidence:
+  - status: 404
+    url: https://api.apyhub.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2025-01-08'
-description: ApyHub is a marketplace of certified, production-ready HTTP APIs. One API key and one subscription work across every service in the catalog, metered in 'atoms' (a per-call credit unit). The catalog spans 451 services from 19 providers across 21 categories - AI, file conversion and manipulation, data extraction and validation, SEO, geolocation, finance, HR and more - and is MCP-ready by default. Every page is available as Markdown by appending .md to its path.
+description: ApyHub is a comprehensive API marketplace that offers a curated catalog of certified, production‑ready HTTP APIs across a wide range of domains including artificial intelligence, file conversion, data extraction, validation, SEO, geolocation, finance, and human resources. With a single API key and subscription, developers can access any service in the catalog, with usage metered in “atoms” – a per‑call credit unit that simplifies billing. The platform emphasizes MCP readiness, providing consistent authentication and rate‑limit handling, and all documentation pages are available as Markdown by appending .md to the URL, ensuring easy integration and automation.
 examples:
 - key_count: 7
   name: Conversion Request Example
@@ -953,6 +1076,12 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/apyhub.png
 json_schemas:
+- name: ConversionResult
+  property_count: 4
+  slug: apyhub-conversion-result
+- name: CurrencyConversionResult
+  property_count: 5
+  slug: apyhub-currency-conversion-result
 - name: ConversionRequest
   property_count: 7
   slug: conversion-request
@@ -974,18 +1103,18 @@ modified: '2026-09-16'
 name: ApyHub
 nav: Providers
 network: true
-overview: 'ApyHub publishes 215 API contracts, indexed on the [APIs.io](https://apis.io/) network as 264 APIs, including Artificial Intelligence API, Audio Processing API, Communications API, and 261 more. Tagged areas include API Marketplace, API Platform, Utility APIs, Document Conversion, and Data Processing.
+overview: 'ApyHub publishes 215 API contracts, indexed on the [APIs.io](https://apis.io/) network as 264 APIs, including E-commerce Quick Tools API, File Security API, Standard Data API, and 261 more. Tagged areas include API Marketplace, API Platform, Utility APIs, Document Conversion, and Data Processing.
 
 
-  The ApyHub catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The ApyHub catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  ApyHub''s developer surface includes pricing and 5 more developer resources.'
+  ApyHub''s developer surface includes authentication, signup flow, pricing, and 27 more developer resources.'
 plans:
 - name: ApyHub Plans Pricing
   plan_count: 3
   slug: apyhub-plans-pricing
-random_paper: 25
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: ApyHub Rate Limits
@@ -1003,6 +1132,18 @@ rules:
     warn: 3
   slug: apyhub-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: ApyHub API Rules
+  rule_count: 64
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 4
+  slug: apyhub-rules
+- authorship: generated
   effective_rule_count: 63
   extends:
   - spectral:oas
@@ -1015,8 +1156,8 @@ rules:
     warn: 13
   slug: apyhub-spectral-rules
 score:
-  band: thin
-  composite: 32.0
+  band: developing
+  composite: 45.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1031,42 +1172,48 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.38
+    base: 46.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.96
+    uncapped: 45.09
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 59.5
+    artifact_dirs: 34
+    catalog_earned: 64.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 55.5
+    catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 13.1
   facets:
-    access_clarity: 34.0
-    contract_governance: 13.6
-    contract_quality: 61.8
-    developer_ergonomics: 9.5
-    discoverability: 66.7
-    operational_transparency: 7.1
+    access_clarity: 44.7
+    contract_governance: 45.5
+    contract_quality: 63.7
+    developer_ergonomics: 29.7
+    discoverability: 68.3
+    operational_transparency: 26.2
   previous_composite: 32.0
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 23
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 8.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -1080,6 +1227,12 @@ security:
   name: ApyHub Domain Security
   slug: apyhub-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: apyhub-communicaitons-generate-thank-you-email
+  slug: apyhub-communicaitons-generate-thank-you-email
+- name: apyhub-convert-currency
+  slug: apyhub-convert-currency
 slug: apyhub
 tags:
 - API Marketplace

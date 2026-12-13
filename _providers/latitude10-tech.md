@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-11-28'
+  score: 34.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -61,16 +63,73 @@ apis:
   baseurl_source: declared
   description: How well AI agents will use an API, from its OpenAPI spec.
   name: latitude10-tech Agent readiness API
+  phrasing_intents:
+  - id: getAgentReadinessReport
+    intent: Score an OpenAPI spec for AI agents
+    question: How well would AI agents use my OpenAPI spec?
+  phrasing_ops: 1
   slug: latitude10-tech-agent-readiness-api
 - baseURL: https://latitude10.tech
   baseurl_source: declared
   description: Design systems in the DESIGN.md format, delivered as a download link.
   name: latitude10-tech Design packs API
+  phrasing_intents:
+  - id: buyDesignPackLedger
+    intent: Buy the Ledger design pack (unlimited projects)
+    question: Can I buy the Ledger design pack for use across all my projects?
+  - id: buyDesignPackLedgerProject
+    intent: Buy the Ledger design pack for one project
+    question: How do I license Ledger for a single project?
+  - id: buyDesignPackTerminal
+    intent: Buy the Terminal design pack (unlimited projects)
+    question: Can I buy the Terminal design pack for every project I build?
+  - id: buyDesignPackTerminalProject
+    intent: Buy the Terminal design pack for one project
+    question: How do I license Terminal for a single project?
+  - id: buyDesignPackAtelier
+    intent: Buy the Atelier design pack
+    question: What does the Atelier design pack contain for portfolios and newsletters?
+  - id: buyDesignPackAtelierProject
+    intent: Buy the Atelier design pack for one project
+    question: How do I license Atelier for a single project?
+  - id: buyDesignPackMeridian
+    intent: Buy the Meridian design pack (unlimited projects)
+    question: Can I buy the Meridian design pack for every project I build?
+  - id: buyDesignPacksBundle
+    intent: Buy all three design packs
+    question: Can I buy the Ledger, Terminal and Atelier packs together?
+  phrasing_ops: 8
   slug: latitude10-tech-design-packs-api
 - baseURL: https://latitude10.tech
   baseurl_source: declared
   description: Source-code kits for building and running AI agents, delivered as a download link.
   name: latitude10-tech Developer kits API
+  phrasing_intents:
+  - id: buyStarterKit
+    intent: Buy the Ruby on Rails starter kit
+    question: Can I get a Rails scaffold with a Next.js frontend and Supabase database?
+  - id: buyAgentPaymentsKit
+    intent: Buy the Node.js agent payments kit
+    question: How do I let AI agents pay for my API or MCP server?
+  - id: buyAgentProductionKit
+    intent: Buy the Node.js agent production kit
+    question: What do I need to run my agent in production?
+  - id: buyMcpServerKit
+    intent: Buy the Node.js MCP server kit
+    question: Can I turn my existing API into an MCP server?
+  - id: buyAgentGateway
+    intent: Buy the Node.js agent gateway
+    question: Can I gate every tool call an agent makes through one YAML policy file?
+  - id: buyAgentSpendGuard
+    intent: Buy the Node.js agent spend guard
+    question: How do I stop my agents from spending my wallet?
+  - id: buyAgentTraceKit
+    intent: Buy the Node.js agent trace kit
+    question: Can I see every step an agent took, what it cost and why it stopped?
+  - id: buyAgentEvalKit
+    intent: Buy the Node.js agent eval kit
+    question: Can I test what my agent does, not just what it says?
+  phrasing_ops: 15
   slug: latitude10-tech-developer-kits-api
 artifact_total: 15
 common:
@@ -309,7 +368,7 @@ plans:
 - name: latitude10-tech Plans Pricing
   plan_count: 4
   slug: latitude10-tech-plans-pricing
-random_paper: 18
+random_paper: 22
 rate_limits:
 - limit_count: 1
   name: latitude10-tech Rate Limits
@@ -328,8 +387,8 @@ rules:
     warn: 1
   slug: latitude10-tech-rules
 score:
-  band: exemplar
-  composite: 66.6
+  band: strong
+  composite: 66.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -344,22 +403,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.18
+    base: 64.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.62
+    uncapped: 66.38
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 73.8
     catalog_earned_first_party: 20.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: -0.2
   facets:
     access_clarity: 95.7
     contract_governance: 22.0
     contract_quality: 59.7
-    developer_ergonomics: 54.0
+    developer_ergonomics: 52.8
     discoverability: 90.0
     operational_transparency: 66.7
   needs_work:
@@ -368,7 +427,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 65.4
+  previous_composite: 66.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -385,8 +444,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

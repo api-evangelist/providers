@@ -37,6 +37,11 @@ apis:
   slug: corptaxcalculator-co-uk-mcp-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/corptaxcalculator-co-uk/capabilities/corptaxcalculator-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/corptaxcalculator-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/corptaxcalculator-co-uk/agentic-access/corptaxcalculator-co-uk-agentic-access.yml
   title: ''
@@ -178,12 +183,12 @@ overview: 'Corp Tax Calculator publishes 1 API contract, indexed on the [APIs.io
   The Corp Tax Calculator catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Corp Tax Calculator''s developer surface includes authentication, support, and 24 more developer resources.'
+  Corp Tax Calculator''s developer surface includes authentication, support, and 25 more developer resources.'
 plans:
 - name: Corp Tax Calculator Plans Pricing
   plan_count: 0
   slug: corptaxcalculator-co-uk-plans-pricing
-random_paper: 19
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Corp Tax Calculator Rate Limits

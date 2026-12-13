@@ -145,7 +145,7 @@ overview: 'Altair AI is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   Altair AI''s developer surface includes documentation, getting-started guide, support, and 19 more developer resources.'
-random_paper: 19
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -159,6 +159,7 @@ rules:
     info: 1
     warn: 1
   slug: altairworld-com-rules
+screenshot: https://apis.io/screenshots/altairworld-com/altairworld-com-2026-12-08T192027.png
 security:
 - kind: domain-security
   name: Altair AI Domain Security

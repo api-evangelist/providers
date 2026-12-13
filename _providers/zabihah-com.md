@@ -1,0 +1,190 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 3.5
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: API documentation is provided at the developer portal but no machine‑readable contract (OpenAPI/GraphQL/etc.) was found.
+  name: Zabihah API
+  slug: zabihah-api
+artifact_total: 2
+common:
+- group: agent
+  href: https://artifacts.apis.io/zabihah-com/well-known/zabihah-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/zabihah-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/zabihah-com/hosts/zabihah-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/zabihah-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/zabihah-com/vendors/zabihah-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/zabihah-com-vendors.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://www.zabihah.com/login
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/zabihah
+- group: auth
+  href: https://artifacts.apis.io/zabihah-com/security/zabihah-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/zabihah-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.zabihah.com/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://www.zabihah.com/developers
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.zabihah.com/developers
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.zabihah.com/blog
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.zabihah.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.zabihah.com/privacy
+coverage:
+  checked: '2026-11-29'
+  detail: The developer portal provides documentation but no OpenAPI, GraphQL, AsyncAPI, gRPC, or WSDL contract was found.
+  evidence:
+  - status: 200
+    url: https://www.zabihah.com/developers
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-28'
+description: Zabihah is the world’s largest halal food guide, founded in 1998 to help Muslim travelers and diners find verified halal restaurants, grocery stores, and prayer spaces worldwide. With over 57,000 listings across 100+ countries, the platform offers a community‑curated directory, mobile apps for iOS and Android, and tools for businesses to reach a global Muslim audience. Zabihah continues to grow its user base and supports halal‑focused services and partnerships.
+image: https://www.zabihah.com/og-default.png
+layout: provider
+modified: '2026-11-28'
+name: Zabihah
+nav: Providers
+network: true
+overview: 'Zabihah is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Halal, Food Guide, Directory, Mobile App, and Community.
+
+
+  Zabihah''s developer surface includes documentation, engineering blog, and 10 more developer resources.'
+random_paper: 27
+score:
+  band: emerging
+  composite: 15.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 16.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.96
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.1
+  facets:
+    access_clarity: 27.7
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 20.9
+    discoverability: 57.1
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 15.1
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 7.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Zabihah Domain Security
+  slug: zabihah-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: zabihah-com
+tags:
+- Halal
+- Food Guide
+- Directory
+- Mobile App
+- Community
+website: https://www.zabihah.com/
+---

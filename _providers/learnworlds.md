@@ -16,17 +16,18 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -34,16 +35,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 45.3
-  scored_at: '2026-11-28'
+  score: 50.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -88,7 +90,7 @@ apis:
   description: Manage webhook subscriptions for school events.
   name: LearnWorlds Webhooks API
   slug: learnworlds-webhooks-api
-artifact_total: 23
+artifact_total: 40
 collections:
 - collection_type: open
   name: LearnWorlds Courses API
@@ -115,6 +117,97 @@ collections:
   name: LearnWorlds API
   slug: open-learnworlds
 common:
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.learnworlds.com/docs/lms-for-hr/
+- group: design
+  href: https://artifacts.apis.io/learnworlds/rules/learnworlds-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/learnworlds-rules.yml
+- group: design
+  href: https://artifacts.apis.io/learnworlds/json-ld/learnworlds-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/learnworlds-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/learnworlds/vocabulary/learnworlds-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/learnworlds-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/learnworlds/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/learnworlds/data-model/learnworlds-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/learnworlds-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/learnworlds/errors/learnworlds-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/learnworlds-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/learnworlds/conformance/learnworlds-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/learnworlds-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/learnworlds/well-known/learnworlds-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/learnworlds-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/learnworlds/hosts/learnworlds-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/learnworlds-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/learnworlds/integrations/learnworlds-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/learnworlds-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/learnworlds/vendors/learnworlds-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/learnworlds-vendors.yml
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://www.learnworlds.com/product/integrations/webhooks/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.learnworlds.com/terms/
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.learnworlds.com/support/home
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.learnworlds.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.learnworlds.com/privacy-policy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.learnworlds.com/company/press/
+- group: start
+  title: ''
+  type: Login
+  url: https://account.learnworlds.com/login
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.learnworlds.com/whats-new/
 - group: company
   title: ''
   type: BlogRSS
@@ -143,11 +236,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/learnworlds-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/learnworlds/scopes/learnworlds-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/learnworlds-scopes.yml
 - group: company
   title: ''
   type: LinkedIn
@@ -156,10 +244,6 @@ common:
   title: ''
   type: Website
   url: https://www.learnworlds.com
-- group: docs
-  title: ''
-  type: Documentation
-  url: https://www.learnworlds.dev/docs/api
 - group: commercial
   href: https://artifacts.apis.io/learnworlds/plans/learnworlds-plans-pricing.yml
   title: ''
@@ -179,8 +263,28 @@ common:
   title: ''
   type: Blog
   url: https://www.learnworlds.com/blog/
+- group: company
+  title: ''
+  type: Website
+  url: https://www.learnworlds.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.learnworlds.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.learnworlds.com/.well-known/skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://learnworlds.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://learnworlds.com/.well-known/skills/index.json
 created: '2026-07-05'
-description: LearnWorlds is an online course and learning management (LMS) platform that lets creators, trainers, and businesses build, sell, and run branded online schools. Its REST API (v2) is served per-school from https://{school}.learnworlds.com/admin/api/v2 and exposes school entities - users, courses, enrollments, subscriptions, payments, course progress, tags, bundles, and certificates - plus webhooks for real-time events. Requests are authenticated with OAuth2 client credentials (a bearer access token) together with an Lw-Client header identifying the client application. API and webhook access is a plan-gated feature available on the Learning Center and High Volume & Corporate plans.
+description: LearnWorlds provides a comprehensive Learning Management System (LMS) that enables creators, trainers, and businesses to build, brand, and sell online schools. The platform offers flexible course creation, website building, marketing tools, AI features, mobile app support, SCORM compliance, interactive video, and robust analytics. It supports subscriptions, bundles, certifications, custom user roles, and white‑label solutions. LearnWorlds also supplies a REST API (v2) per school for managing users, courses, enrollments, payments, progress, tags, and webhooks, secured via OAuth2 client credentials. The service is offered as a SaaS solution with plan‑gated API access for Learning Center and High Volume customers.
 finops:
 - has_sources: true
   method: generated
@@ -190,6 +294,57 @@ finops:
   slug: learnworlds-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/learnworlds.png
+json_schemas:
+- name: CourseList
+  property_count: 2
+  slug: learnworlds-course-list
+- name: Course
+  property_count: 7
+  slug: learnworlds-course
+- name: EnrollmentInput
+  property_count: 5
+  slug: learnworlds-enrollment-input
+- name: EnrollmentList
+  property_count: 2
+  slug: learnworlds-enrollment-list
+- name: Enrollment
+  property_count: 5
+  slug: learnworlds-enrollment
+- name: GenericSuccess
+  property_count: 1
+  slug: learnworlds-generic-success
+- name: PaymentList
+  property_count: 2
+  slug: learnworlds-payment-list
+- name: ProgressList
+  property_count: 2
+  slug: learnworlds-progress-list
+- name: SubscriptionList
+  property_count: 2
+  slug: learnworlds-subscription-list
+- name: TagInput
+  property_count: 1
+  slug: learnworlds-tag-input
+- name: UserInput
+  property_count: 7
+  slug: learnworlds-user-input
+- name: UserList
+  property_count: 2
+  slug: learnworlds-user-list
+- name: User
+  property_count: 10
+  slug: learnworlds-user
+- name: WebhookInput
+  property_count: 2
+  slug: learnworlds-webhook-input
+- name: Webhook
+  property_count: 4
+  slug: learnworlds-webhook
+jsonld:
+- class_count: 18
+  name: Learnworlds Context
+  property_count: 41
+  slug: learnworlds-context
 layout: provider
 modified: '2026-10-06'
 name: LearnWorlds
@@ -198,15 +353,15 @@ network: true
 overview: 'LearnWorlds publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Courses API, Enrollments API, Payments API, and 4 more. Tagged areas include Online Courses, LMS, E-Learning, Education, and Course Platform.
 
 
-  The LearnWorlds catalog on APIs.io includes 1 Spectral governance ruleset.
+  The LearnWorlds catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  LearnWorlds'' developer surface includes pricing, authentication, documentation, engineering blog, and 10 more developer resources.'
+  LearnWorlds'' developer surface includes documentation, support, changelog, pricing, authentication, engineering blog, and 31 more developer resources.'
 plans:
 - name: LearnWorlds Plans Pricing
   plan_count: 7
   slug: learnworlds-plans-pricing
-random_paper: 1
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: LearnWorlds Rate Limits
@@ -230,15 +385,15 @@ scopes:
   slug: learnworlds-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 32.0
+  band: developing
+  composite: 48.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.4
+      contribution: 1.5
       facet: regulatory
       mean: 18.4
-      score: 15.7
+      score: 28.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -246,41 +401,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.11
+    base: 47.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.0
+    uncapped: 48.73
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 55.5
+    artifact_dirs: 30
+    catalog_earned: 76.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 59.5
+    catalog_gap: 38.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 16.7
   facets:
-    access_clarity: 34.0
-    contract_governance: 13.6
-    contract_quality: 55.5
-    developer_ergonomics: 14.3
-    discoverability: 73.2
-    operational_transparency: 4.8
+    access_clarity: 61.7
+    contract_governance: 22.0
+    contract_quality: 63.7
+    developer_ergonomics: 24.9
+    discoverability: 67.9
+    operational_transparency: 40.5
   previous_composite: 32.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 28.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -294,6 +452,10 @@ security:
   name: LearnWorlds Domain Security
   slug: learnworlds-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: enrollment
+  slug: learnworlds-enrollment-skill
 slug: learnworlds
 tags:
 - Online Courses

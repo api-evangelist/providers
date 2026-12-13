@@ -13,13 +13,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-28'
+  score: 29.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
@@ -303,7 +305,7 @@ apis:
     question: How do I remove a screenshot from a vulnerability?
   phrasing_ops: 2
   slug: kondukto-screenshots-api
-artifact_total: 48
+artifact_total: 49
 asyncapis:
 - description: ''
   name: Kondukto Webhooks
@@ -376,6 +378,46 @@ collections:
   name: Invicti ASPM (Kondukto) REST API v2 Authorization Managers Vulnerabilities API
   slug: open-kondukto-vulnerabilities-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/kondukto/finops/kondukto-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/kondukto-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/kondukto/plans/kondukto-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/kondukto-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/kondukto/rules/kondukto-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kondukto-rules.yml
+- group: design
+  href: https://artifacts.apis.io/kondukto/vocabulary/kondukto-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/kondukto-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/kondukto/lifecycle/kondukto-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/kondukto-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/kondukto/hosts/kondukto-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/kondukto-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/kondukto/integrations/kondukto-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/kondukto-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/kondukto/vendors/kondukto-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/kondukto-vendors.yml
 - group: other
   href: https://artifacts.apis.io/kondukto/capabilities/kondukto-capability-edges.yml
   title: ''
@@ -393,7 +435,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://kondukto.io
+  url: https://www.invicti.com
 - group: start
   title: ''
   type: DeveloperPortal
@@ -577,28 +619,31 @@ overview: 'Kondukto publishes 2 API contracts, indexed on the [APIs.io](https://
   The Kondukto catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Kondukto''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 32 more developer resources.'
+  Kondukto''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 40 more developer resources.'
 plans:
+- name: Kondukto Plans Pricing
+  plan_count: 1
+  slug: kondukto-plans-pricing
 - name: Kondukto Plans
   plan_count: 4
   slug: kondukto-plans
-random_paper: 21
+random_paper: 11
 rules:
 - authorship: generated
-  effective_rule_count: 102
+  effective_rule_count: 97
   extends:
   - spectral:oas
   name: Kondukto API Rules
-  rule_count: 61
+  rule_count: 56
   severity_counts:
     error: 46
     hint: 0
-    info: 6
+    info: 1
     warn: 9
   slug: kondukto-rules
 score:
   band: strong
-  composite: 63.3
+  composite: 64.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -613,22 +658,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.01
+    base: 62.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.34
+    uncapped: 64.86
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 56.5
+    artifact_dirs: 39
+    catalog_earned: 57.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.5
   facets:
     access_clarity: 80.9
-    contract_governance: 18.2
-    contract_quality: 55.8
-    developer_ergonomics: 74.4
+    contract_governance: 22.0
+    contract_quality: 59.6
+    developer_ergonomics: 75.0
     discoverability: 73.2
     operational_transparency: 50.0
   needs_work:
@@ -637,15 +682,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 63.3
+  previous_composite: 63.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 25
+      marker_coverage: 15.4
+      total: 13
     mcp: derived
     skills: derived
   regulatory:
@@ -654,8 +699,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -677,16 +722,16 @@ security:
 - kind: trust-center
   name: Kondukto Trust Center
   slug: kondukto-trust-center
-  summary_line: SOC 2 Type 2, ISO 27001:2025
+  summary_line: SOC 2 Type 2 – Our SOC 2 Type 2 report validates internal controls and systems related to security availability, processing integrity, confidentiality, and data privacy. (invicti.com/compliance), ISO 27001:2025 – Our Information Security Management Systems meet international security standards in data protection. (invicti.com/compliance)
 skill_count: 4
 skills:
-- name: Gate a release on security criteria
+- name: gate-a-release-on-security-criteria
   slug: kondukto-gate-release-on-security-criteria
-- name: Manage teams, products and finding ownership
+- name: manage-teams-products-and-finding-ownership
   slug: kondukto-manage-teams-and-ownership
-- name: Onboard a project and run its first scan
+- name: onboard-a-project-and-run-its-first-scan
   slug: kondukto-onboard-project-and-scan
-- name: Search and triage vulnerabilities
+- name: search-and-triage-vulnerabilities
   slug: kondukto-triage-vulnerabilities
 slug: kondukto
 tags:
@@ -705,5 +750,5 @@ tags:
 - CI/CD
 - Security
 - Developer Tools
-website: https://kondukto.io
+website: https://www.invicti.com
 ---

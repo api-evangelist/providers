@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Pintu Pro's institutional/partner trading API. A unified message format is used over both an HTTP endpoint and a WebSocket transport, authenticated with an HMAC-SHA256 signature computed from an API k
@@ -212,10 +214,10 @@ overview: 'Pintu is listed with 1 API on the [APIs.io](https://apis.io/) network
 
 
   Pintu''s developer surface includes engineering blog, documentation, support, authentication, sandbox, and 26 more developer resources.'
-random_paper: 14
+random_paper: 0
 score:
   band: developing
-  composite: 40.7
+  composite: 40.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -224,9 +226,9 @@ score:
       mean: 20.6
       score: 33.3
       weight: 0.15
-    base: 38.84
+    base: 38.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.74
+    uncapped: 40.56
   coverage:
     artifact_dirs: 19
     catalog_earned: 37.0
@@ -234,12 +236,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 39.3
+    developer_ergonomics: 38.4
     discoverability: 73.2
     operational_transparency: 21.4
   jurisdiction:
@@ -258,8 +260,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

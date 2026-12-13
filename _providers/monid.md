@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.4
-  scored_at: '2026-11-28'
+  score: 56.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 4
@@ -58,57 +60,217 @@ apis:
   baseurl_source: declared
   description: The API Keys API from Monid — 2 operation(s) for api keys.
   name: Monid API Keys API
+  phrasing_intents:
+  - id: getV1ApiKeysScopes
+    intent: List the API key scope catalog
+    question: Which scopes can an API key hold, and what does each action require?
+  - id: getV1ApiKeys
+    intent: List the workspace's API keys
+    question: Which API keys exist in my workspace?
+  - id: getV1ApiKeysByLabel
+    intent: Get an API key's metadata
+    question: What scopes and expiry does a given API key have?
+  - id: patchV1ApiKeysByLabel
+    intent: Rename an API key
+    question: Can I change an API key's label?
+  - id: postV1ApiKeysByLabelRevoke
+    intent: Revoke an API key
+    question: How do I stop an API key from authenticating?
+  phrasing_ops: 5
   slug: monid-api-keys-api
 - baseURL: https://api.monid.ai
   baseurl_source: declared
   description: The Auth API from Monid — 2 operation(s) for auth.
   name: Monid Auth API
+  phrasing_intents:
+  - id: getV1AuthWhoami
+    intent: Get the authenticated user and workspace
+    question: Which user and workspace does my API key belong to?
+  - id: getV1AuthWorkspaces
+    intent: List the workspaces I can act in
+    question: Which workspaces can my API key act in?
+  phrasing_ops: 2
   slug: monid-auth-api
 - baseURL: https://api.monid.ai
   baseurl_source: declared
   description: The Controls API from Monid — 6 operation(s) for controls.
   name: Monid Controls API
+  phrasing_intents:
+  - id: getV1ControlsWorkspaceBudgets
+    intent: List budget controls with live usage
+    question: Which budget controls exist in my workspace and how much have they spent?
+  - id: getV1ControlsWorkspaceBudgetsByBudgetControlId
+    intent: Get a budget control
+    question: What is the limit and status of one budget control?
+  - id: patchV1ControlsWorkspaceBudgetsByBudgetControlId
+    intent: Update a budget control
+    question: How do I raise the spending limit on a budget control?
+  - id: getV1ControlsWorkspaceBudgetsByBudgetControlIdRuns
+    intent: List runs linked to a budget control
+    question: Which runs used a particular budget control?
+  - id: getV1ControlsWorkspaceRunCaps
+    intent: List per-execution spending caps
+    question: What per-run spending caps are set on my workspace?
+  - id: getV1ControlsWorkspaceRunCapsByRunCapControlId
+    intent: Get a per-execution spending cap
+    question: What is the limit of one run cap control?
+  - id: patchV1ControlsWorkspaceRunCapsByRunCapControlId
+    intent: Update a per-execution spending cap
+    question: How do I change the per-run spending cap?
+  - id: getV1ControlsWorkspaceRunCapsByRunCapControlIdRuns
+    intent: List runs linked to a per-execution cap
+    question: Which runs were capped by a particular per-execution spending cap?
+  phrasing_ops: 8
   slug: monid-controls-api
 - baseURL: https://api.monid.ai
   baseurl_source: declared
   description: The Discover API from Monid — 1 operation(s) for discover.
   name: Monid Discover API
+  phrasing_intents:
+  - id: postV1DiscoverEndpoints
+    intent: Search endpoints as ranked cards
+    question: How do I find the most relevant endpoints for a natural-language data request?
+  - id: postV1DiscoverCategories
+    intent: Group endpoint matches into categories
+    question: Can I see how many endpoints match my search in each category?
+  - id: postV1DiscoverProviders
+    intent: Group endpoint matches by provider
+    question: Which providers offer endpoints that match my search?
+  - id: postV1DiscoverResources
+    intent: List provider resources and prices
+    question: What resources does a provider offer, and what do they cost?
+  - id: postV1Discover
+    intent: Search endpoints (deprecated)
+    question: Is the older /discover endpoint still supported for CLI and MCP callers?
+  phrasing_ops: 5
   slug: monid-discover-api
 - baseURL: https://api.monid.ai
   baseurl_source: declared
   description: The Endpoints API from Monid — 1 operation(s) for endpoints.
   name: Monid Endpoints API
+  phrasing_intents:
+  - id: getV1Endpoints
+    intent: Browse the endpoint catalog
+    question: What endpoints are available to run on Monid?
+  phrasing_ops: 1
   slug: monid-endpoints-api
 - baseURL: https://api.monid.ai
   baseurl_source: declared
   description: The Inspect API from Monid — 1 operation(s) for inspect.
   name: Monid Inspect API
+  phrasing_intents:
+  - id: postV1Inspect
+    intent: Get full details of a provider endpoint
+    question: What does a given provider endpoint expect as input and how much does it cost?
+  phrasing_ops: 1
   slug: monid-inspect-api
 - baseURL: https://api.monid.ai
   baseurl_source: declared
   conformant_ops: 4
   description: The Public Registry API from Monid — 5 operation(s) for public registry.
   name: Monid Public Registry API
+  phrasing_intents:
+  - id: getPublicV1Stats
+    intent: Get public catalog aggregate counts
+    question: How many enabled endpoints and providers are in the public catalog?
+  - id: getPublicV1Categories
+    intent: List public catalog categories
+    question: Which categories in the public catalog have endpoints that can create or update my workspace?
+  - id: getPublicV1Endpoints
+    intent: List or search public endpoints
+    question: What endpoints does a particular provider offer in the public catalog?
+  - id: getPublicV1Providers
+    intent: List public providers
+    question: Which providers in the public catalog offer endpoints I can run without changing my workspace?
+  - id: getPublicV1Resources
+    intent: List resources offered by providers
+    question: What machine, inbox or phone number resources can I rent from public providers?
+  - id: getPublicV1ProvidersByProviderEndpointsByEndpoint
+    intent: Get a public endpoint card
+    question: How do I look up a provider's public endpoint card by path?
+  phrasing_ops: 6
   slug: monid-public-registry-api
 - baseURL: https://api.monid.ai
   baseurl_source: declared
   description: The Resources API from Monid — 5 operation(s) for resources.
   name: Monid Resources API
+  phrasing_intents:
+  - id: getV1Resources
+    intent: List workspace provider resources
+    question: Which phone numbers and other provider resources does my workspace own?
+  - id: getV1ResourcesByResourceIdExternalByKind
+    intent: Get live external detail for a resource
+    question: What is the current live detail of an external resource, fetched fresh from its provider?
+  - id: getV1ResourcesByResourceIdEvents
+    intent: List a resource's lifecycle events
+    question: What has happened to a resource over time, oldest first?
+  - id: getV1ResourcesByResourceIdFilesDownloadUrl
+    intent: Get a file download URL
+    question: How do I download a file from my workspace file system?
+  - id: getV1ResourcesByResourceIdFiles
+    intent: List a workspace file system
+    question: What files and directories are in my workspace file system?
+  - id: getV1ResourcesByResourceIdMintAssetsDownloadUrl
+    intent: Get a minted asset file download URL
+    question: How do I download one file of a library asset?
+  - id: getV1ResourcesByResourceIdMintAssetsFiles
+    intent: List downloadable files of an asset
+    question: Which files of a library asset can I download right now?
+  - id: getV1ResourcesByResourceIdMintAssets
+    intent: List an asset library
+    question: What models and other assets are in my workspace's asset library?
+  phrasing_ops: 11
   slug: monid-resources-api
 - baseURL: https://api.monid.ai
   baseurl_source: declared
   description: The Runs API from Monid — 5 operation(s) for runs.
   name: Monid Runs API
+  phrasing_intents:
+  - id: postV1Run
+    intent: Start an endpoint execution
+    question: How do I kick off a data endpoint run on a provider?
+  - id: getV1Runs
+    intent: List endpoint runs
+    question: Which runs have I started in my workspace?
+  - id: getV1RunsByRunId
+    intent: Get a run's status and output
+    question: What was the result of a run I started?
+  - id: getV1RunsByRunIdControls
+    intent: List a run's control records
+    question: Which budget and cap controls were applied to a run?
+  - id: postV1RunsByRunIdStop
+    intent: Stop a running endpoint run
+    question: Can I stop a run that is still in progress?
+  phrasing_ops: 5
   slug: monid-runs-api
 - baseURL: https://api.monid.ai
   baseurl_source: declared
   description: The Wallet API from Monid — 2 operation(s) for wallet.
   name: Monid Wallet API
+  phrasing_intents:
+  - id: getV1WalletBalance
+    intent: Get the live wallet balance
+    question: How much money is spendable in my wallet right now?
+  - id: getV1WalletTopup
+    intent: Get wallet top-up configuration
+    question: What are the fees and limits for topping up my wallet?
+  - id: postV1WalletTopupSessions
+    intent: Create a hosted top-up checkout
+    question: How do I fund my wallet through a hosted checkout session?
+  phrasing_ops: 3
   slug: monid-wallet-api
 - baseURL: https://api.monid.ai
   baseurl_source: declared
   description: The Identities API from Monid — 2 operation(s) for identities.
   name: Monid Identities API
+  phrasing_intents:
+  - id: postV1IdentitiesByProviderLinkComplete
+    intent: Link an external identity
+    question: How do I finish linking my Google or Apple ID to my account?
+  - id: postV1IdentitiesByProviderLink
+    intent: Start linking an external identity
+    question: How do I begin linking my Google or Apple ID to my account?
+  phrasing_ops: 2
   slug: monid-identities-api
 - description: Pay-per-run execution surface on x402.monid.ai — POST /v1/run answers HTTP 402 with an accepts[] array of CAIP-2 networks (Base eip155:8453, Monad eip155:143), the client signs a USDC authorization an
   name: Monid x402 Run API
@@ -319,6 +481,26 @@ common:
   title: ''
   type: DataLicense
   url: data-license/monid-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/monid-ai/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/monid-ai/monid
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/monid-ai/hermes-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/monid-ai/plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/monid-ai/cursor-plugin
 created: '2026-07-23'
 description: Monid is a San Francisco-based data-access and agent-tool integration platform that gives developers and AI agents on-demand, pay-per-use access to hundreds of web data endpoints and 1,300+ tools across 13+ providers (Semrush, Apollo, ElevenLabs, web scrapers, and more) through a single integration. Agents discover, inspect, compare, and execute tools at runtime and pay only for actual usage, with a unified balance and no per-tool API key management or subscriptions. Monid exposes its catalog through four connection methods — an MCP (Model Context Protocol) server for Claude and other AI assistants, a Skill integration for Claude Code and Cursor, a CLI for shell access, and an HTTP API for programmatic integration — with OAuth, proxy, and master API key options for embedded use.
 finops:
@@ -474,12 +656,12 @@ overview: 'Monid publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Monid catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Monid''s developer surface includes authentication, CLI, documentation, API reference, getting-started guide, engineering blog, signup flow, and 36 more developer resources.'
+  Monid''s developer surface includes authentication, CLI, documentation, API reference, getting-started guide, engineering blog, signup flow, and 41 more developer resources.'
 plans:
 - name: Monid Plans Pricing
   plan_count: 1
   slug: monid-plans-pricing
-random_paper: 15
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Monid Rate Limits
@@ -504,7 +686,7 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: strong
-  composite: 61.3
+  composite: 61.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -519,22 +701,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.0
+    base: 60.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.29
+    uncapped: 61.43
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 57.4
     contract_governance: 35.6
     contract_quality: 80.5
-    developer_ergonomics: 71.4
+    developer_ergonomics: 72.1
     discoverability: 76.7
     operational_transparency: 16.7
   jurisdiction:
@@ -561,8 +743,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

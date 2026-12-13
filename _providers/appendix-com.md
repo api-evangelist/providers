@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.0
-  scored_at: '2026-11-28'
+  score: 24.1
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - baseURL: https://api.appendix.com
@@ -191,6 +193,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/appendix-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/appendixhealth/skills
 created: '2026-11-01'
 description: Appendix provides a physician‑review API that lets AI agents and applications submit health queries for board‑certified doctor evaluation, including e‑prescribing when appropriate. The service offers a human‑in‑the‑loop experience, handling patient consent, identity verification, and delivering clinical assessments via webhooks, enabling developers to build health‑focused AI products with real medical oversight.
 image: https://appendix.com/images/og-image.jpg
@@ -247,12 +253,12 @@ overview: 'Appendix is listed with 3 APIs on the [APIs.io](https://apis.io/) net
   The Appendix catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Appendix''s developer surface includes authentication, pricing, documentation, API reference, getting-started guide, and 21 more developer resources.'
+  Appendix''s developer surface includes authentication, pricing, documentation, API reference, getting-started guide, and 22 more developer resources.'
 plans:
 - name: Appendix Plans Pricing
   plan_count: 3
   slug: appendix-com-plans-pricing
-random_paper: 25
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -268,7 +274,7 @@ rules:
   slug: appendix-com-rules
 score:
   band: developing
-  composite: 43.2
+  composite: 44.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -277,22 +283,22 @@ score:
       mean: 12.1
       score: 14.0
       weight: 0.15
-    base: 42.87
+    base: 43.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.16
+    uncapped: 44.18
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 66.0
     contract_governance: 22.0
     contract_quality: 34.1
-    developer_ergonomics: 50.0
+    developer_ergonomics: 55.1
     discoverability: 69.6
     operational_transparency: 11.9
   needs_work:
@@ -316,13 +322,14 @@ score:
     regime: Health
     regime_id: health
     score: 14.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/appendix-com/appendix-com-2026-12-08T192503.png
 security:
 - kind: authentication
   name: Appendix Authentication

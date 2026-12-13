@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-28'
+  score: 24.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 2
@@ -56,158 +58,158 @@ agentic_access:
 api_count: 2
 apis:
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The About API from EInvoice (Ingenious AI) — 1 operation(s) for about.
+  baseurl_source: declared
+  description: The About API from EInvoice (Ingenious AI), for about on the EInvoice Translator service.
   name: EInvoice (Ingenious AI) About API
   slug: einvoice-getingeniousai-com-main-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The Bulk API from EInvoice (Ingenious AI) — 1 operation(s) for bulk.
+  baseurl_source: declared
+  description: The Bulk API from EInvoice (Ingenious AI), for bulk on the EInvoice Translator service.
   name: EInvoice (Ingenious AI) Bulk API
   slug: einvoice-getingeniousai-com-bulk-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The Buy API from EInvoice (Ingenious AI) — 1 operation(s) for buy.
+  baseurl_source: declared
+  description: The Buy API from EInvoice (Ingenious AI), for buy on the EInvoice Translator service.
   name: EInvoice (Ingenious AI) Buy API
   slug: einvoice-getingeniousai-com-buy-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The C0ce97bcb117f87d1277cc2ee3af47ef.txt API from EInvoice (Ingenious AI) — 1 operation(s) for c0ce97bcb117f87d1277cc2ee3af47ef.txt.
+  baseurl_source: declared
+  description: The C0ce97bcb117f87d1277cc2ee3af47ef.txt API from EInvoice (Ingenious AI), for c0ce97bcb117f87d1277cc2ee3af47ef on the EInvoice Translator service.txt.
   name: EInvoice (Ingenious AI) C0ce97bcb117f87d1277cc2ee3af47ef.txt API
   slug: einvoice-getingeniousai-com-c0ce97bcb117f87d1277cc2ee3af47ef-txt-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The Check API from EInvoice (Ingenious AI) — 1 operation(s) for check.
+  baseurl_source: declared
+  description: The Check API from EInvoice (Ingenious AI), for check on the EInvoice Translator service.
   name: EInvoice (Ingenious AI) Check API
   slug: einvoice-getingeniousai-com-check-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The Clients API from EInvoice (Ingenious AI) — 1 operation(s) for clients.
+  baseurl_source: declared
+  description: The Clients API from EInvoice (Ingenious AI), for clients on the EInvoice Translator service.
   name: EInvoice (Ingenious AI) Clients API
   slug: einvoice-getingeniousai-com-clients-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The Contact API from EInvoice (Ingenious AI) — 1 operation(s) for contact.
+  baseurl_source: declared
+  description: The Contact API from EInvoice (Ingenious AI), for contact on the EInvoice Translator service.
   name: EInvoice (Ingenious AI) Contact API
   slug: einvoice-getingeniousai-com-contact-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The Convert API from EInvoice (Ingenious AI) — 1 operation(s) for convert.
+  baseurl_source: declared
+  description: The Convert API from EInvoice (Ingenious AI), for convert on the EInvoice Translator service.
   name: EInvoice (Ingenious AI) Convert API
   slug: einvoice-getingeniousai-com-convert-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The Crypto Checkout API from EInvoice (Ingenious AI) — 1 operation(s) for crypto checkout.
+  baseurl_source: declared
+  description: The Crypto Checkout API from EInvoice (Ingenious AI), for crypto checkout on the EInvoice Translator service.
   name: EInvoice (Ingenious AI) Crypto Checkout API
   slug: einvoice-getingeniousai-com-crypto-checkout-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The Download API from EInvoice (Ingenious AI) — 2 operation(s) for download.
+  baseurl_source: declared
+  description: The Download API from EInvoice (Ingenious AI), for download on the EInvoice Translator service.
   name: EInvoice (Ingenious AI) Download API
   slug: einvoice-getingeniousai-com-download-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The EInvoice Translator API from EInvoice (Ingenious AI) — 1 operation(s) for einvoice translator.
+  baseurl_source: declared
+  description: The EInvoice Translator API from EInvoice (Ingenious AI), for einvoice translator on the EInvoice Translator service.
   name: EInvoice (Ingenious AI) EInvoice Translator API
   slug: einvoice-getingeniousai-com-einvoice-translator-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The Exceptions API from EInvoice (Ingenious AI) — 4 operation(s) for exceptions.
+  baseurl_source: declared
+  description: The Exceptions API from EInvoice (Ingenious AI), for exceptions on the EInvoice Translator service.
   name: EInvoice (Ingenious AI) Exceptions API
   slug: einvoice-getingeniousai-com-exceptions-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The Export API from EInvoice (Ingenious AI) — 1 operation(s) for export.
+  baseurl_source: declared
+  description: The Export API from EInvoice (Ingenious AI), for export on the EInvoice Translator service.
   name: EInvoice (Ingenious AI) Export API
   slug: einvoice-getingeniousai-com-export-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The Guides API from EInvoice (Ingenious AI) — 2 operation(s) for guides.
+  baseurl_source: declared
+  description: The Guides API from EInvoice (Ingenious AI), for guides on the EInvoice Translator service.
   name: EInvoice (Ingenious AI) Guides API
   slug: einvoice-getingeniousai-com-guides-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The Healthz API from EInvoice (Ingenious AI) — 1 operation(s) for healthz.
+  baseurl_source: declared
+  description: The Healthz API from EInvoice (Ingenious AI), for healthz on the EInvoice Translator service.
   name: EInvoice (Ingenious AI) Healthz API
   slug: einvoice-getingeniousai-com-healthz-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The Key Status API from EInvoice (Ingenious AI) — 1 operation(s) for key status.
+  baseurl_source: declared
+  description: The Key Status API from EInvoice (Ingenious AI), for key status on the EInvoice Translator service.
   name: EInvoice (Ingenious AI) Key Status API
   slug: einvoice-getingeniousai-com-key-status-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The Llms.txt API from EInvoice (Ingenious AI) — 1 operation(s) for llms.txt.
+  baseurl_source: declared
+  description: The Llms.txt API from EInvoice (Ingenious AI), for llms on the EInvoice Translator service.txt.
   name: EInvoice (Ingenious AI) Llms.txt API
   slug: einvoice-getingeniousai-com-llms-txt-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The Mandates API from EInvoice (Ingenious AI) — 1 operation(s) for mandates.
+  baseurl_source: declared
+  description: The Mandates API from EInvoice (Ingenious AI), for mandates on the EInvoice Translator service.
   name: EInvoice (Ingenious AI) Mandates API
   slug: einvoice-getingeniousai-com-mandates-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The Owner API from EInvoice (Ingenious AI) — 12 operation(s) for owner.
+  baseurl_source: declared
+  description: The Owner API from EInvoice (Ingenious AI), for owner on the EInvoice Translator service.
   name: EInvoice (Ingenious AI) Owner API
   slug: einvoice-getingeniousai-com-owner-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The Paypal Manual Confirm API from EInvoice (Ingenious AI) — 1 operation(s) for paypal manual confirm.
+  baseurl_source: declared
+  description: The Paypal Manual Confirm API from EInvoice (Ingenious AI), for paypal manual confirm on the EInvoice Translator service.
   name: EInvoice (Ingenious AI) Paypal Manual Confirm API
   slug: einvoice-getingeniousai-com-paypal-manual-confirm-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The Paypal Manual Info API from EInvoice (Ingenious AI) — 1 operation(s) for paypal manual info.
+  baseurl_source: declared
+  description: The Paypal Manual Info API from EInvoice (Ingenious AI), for paypal manual info on the EInvoice Translator service.
   name: EInvoice (Ingenious AI) Paypal Manual Info API
   slug: einvoice-getingeniousai-com-paypal-manual-info-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The Peppol API from EInvoice (Ingenious AI) — 2 operation(s) for peppol.
+  baseurl_source: declared
+  description: The Peppol API from EInvoice (Ingenious AI), for peppol on the EInvoice Translator service.
   name: EInvoice (Ingenious AI) Peppol API
   slug: einvoice-getingeniousai-com-peppol-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The Pricing API from EInvoice (Ingenious AI) — 1 operation(s) for pricing.
+  baseurl_source: declared
+  description: The Pricing API from EInvoice (Ingenious AI), for pricing on the EInvoice Translator service.
   name: EInvoice (Ingenious AI) Pricing API
   slug: einvoice-getingeniousai-com-pricing-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The Privacy API from EInvoice (Ingenious AI) — 1 operation(s) for privacy.
+  baseurl_source: declared
+  description: The Privacy API from EInvoice (Ingenious AI), for privacy on the EInvoice Translator service.
   name: EInvoice (Ingenious AI) Privacy API
   slug: einvoice-getingeniousai-com-privacy-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The Rail Webhook API from EInvoice (Ingenious AI) — 1 operation(s) for rail webhook.
+  baseurl_source: declared
+  description: The Rail Webhook API from EInvoice (Ingenious AI), for rail webhook on the EInvoice Translator service.
   name: EInvoice (Ingenious AI) Rail Webhook API
   slug: einvoice-getingeniousai-com-rail-webhook-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The Robots.txt API from EInvoice (Ingenious AI) — 1 operation(s) for robots.txt.
+  baseurl_source: declared
+  description: The Robots.txt API from EInvoice (Ingenious AI), for robots on the EInvoice Translator service.txt.
   name: EInvoice (Ingenious AI) Robots.txt API
   slug: einvoice-getingeniousai-com-robots-txt-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The Second Visit API from EInvoice (Ingenious AI) — 1 operation(s) for second visit.
+  baseurl_source: declared
+  description: The Second Visit API from EInvoice (Ingenious AI), for second visit on the EInvoice Translator service.
   name: EInvoice (Ingenious AI) Second Visit API
   slug: einvoice-getingeniousai-com-second-visit-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The Sitemap.xml API from EInvoice (Ingenious AI) — 1 operation(s) for sitemap.xml.
+  baseurl_source: declared
+  description: The Sitemap.xml API from EInvoice (Ingenious AI), for sitemap on the EInvoice Translator service.xml.
   name: EInvoice (Ingenious AI) Sitemap.xml API
   slug: einvoice-getingeniousai-com-sitemap-xml-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The Terms API from EInvoice (Ingenious AI) — 1 operation(s) for terms.
+  baseurl_source: declared
+  description: The Terms API from EInvoice (Ingenious AI), for terms on the EInvoice Translator service.
   name: EInvoice (Ingenious AI) Terms API
   slug: einvoice-getingeniousai-com-terms-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The Unlock API from EInvoice (Ingenious AI) — 1 operation(s) for unlock.
+  baseurl_source: declared
+  description: The Unlock API from EInvoice (Ingenious AI), for unlock on the EInvoice Translator service.
   name: EInvoice (Ingenious AI) Unlock API
   slug: einvoice-getingeniousai-com-unlock-api
 - baseURL: https://einvoice.getingeniousai.com
-  baseurl_source: spec
-  description: The Usage API from EInvoice (Ingenious AI) — 1 operation(s) for usage.
+  baseurl_source: declared
+  description: The Usage API from EInvoice (Ingenious AI), for usage on the EInvoice Translator service.
   name: EInvoice (Ingenious AI) Usage API
   slug: einvoice-getingeniousai-com-usage-api
 - baseURL: https://einvoice.getingeniousai.com
@@ -222,6 +224,11 @@ apis:
   slug: einvoice-getingeniousai-com-login-api
 artifact_total: 43
 common:
+- group: other
+  href: https://artifacts.apis.io/einvoice-getingeniousai-com/capabilities/einvoice-getingeniousai-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/einvoice-getingeniousai-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/einvoice-getingeniousai-com/skills/_index.yml
   title: ''
@@ -356,7 +363,7 @@ jsonld:
   property_count: 6
   slug: einvoice-getingeniousai-com-context
 layout: provider
-modified: '2026-11-17'
+modified: '2026-12-04'
 name: EInvoice (Ingenious AI)
 nav: Providers
 network: true
@@ -366,28 +373,28 @@ overview: 'EInvoice (Ingenious AI) publishes 2 API contracts, indexed on the [AP
   The EInvoice (Ingenious AI) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  EInvoice (Ingenious AI)''s developer surface includes getting-started guide, authentication, documentation, pricing, and 23 more developer resources.'
+  EInvoice (Ingenious AI)''s developer surface includes getting-started guide, authentication, documentation, pricing, and 24 more developer resources.'
 plans:
 - name: EInvoice (Ingenious AI) Plans Pricing
   plan_count: 3
   slug: einvoice-getingeniousai-com-plans-pricing
-random_paper: 2
+random_paper: 14
 rules:
 - authorship: generated
-  effective_rule_count: 91
+  effective_rule_count: 101
   extends:
   - spectral:oas
   name: EInvoice (Ingenious AI) API Rules
-  rule_count: 50
+  rule_count: 60
   severity_counts:
-    error: 45
+    error: 54
     hint: 0
     info: 2
-    warn: 3
+    warn: 4
   slug: einvoice-getingeniousai-com-rules
 score:
   band: developing
-  composite: 44.2
+  composite: 46.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -402,23 +409,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.49
+    base: 46.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.19
+    uncapped: 46.94
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 54.8
+    artifact_dirs: 21
+    catalog_earned: 59.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 60.3
+    catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: -0.2
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 51.0
-    developer_ergonomics: 35.1
-    discoverability: 75.0
+    contract_quality: 59.1
+    developer_ergonomics: 34.3
+    discoverability: 83.9
     operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -431,14 +438,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.8
+  previous_composite: 47.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 33
     mcp: derived
     skills: derived
@@ -448,8 +455,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

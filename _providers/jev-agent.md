@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Jev Agent (Jagent) API as documented publicly: 13 operations. Contract generated from the documentation by API Evangelist (2026-10-18); not the provider''s own document.'
@@ -51,6 +53,11 @@ apis:
   slug: jev-agent-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/jev-agent/capabilities/jev-agent-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/jev-agent-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/jev-agent/mcp/jev-agent-hosted-mcp.yml
   title: ''
@@ -219,12 +226,12 @@ overview: 'Jev Agent (Jagent) is listed with 1 API on the [APIs.io](https://apis
   The Jev Agent (Jagent) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Jev Agent (Jagent)''s developer surface includes authentication, sandbox, getting-started guide, documentation, API reference, pricing, and 20 more developer resources.'
+  Jev Agent (Jagent)''s developer surface includes authentication, sandbox, getting-started guide, documentation, API reference, pricing, and 21 more developer resources.'
 plans:
 - name: Jev Agent (Jagent) Plans Pricing
   plan_count: 5
   slug: jev-agent-plans-pricing
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 2
   name: Jev Agent (Jagent) Rate Limits
@@ -244,7 +251,7 @@ rules:
   slug: jev-agent-rules
 score:
   band: developing
-  composite: 40.6
+  composite: 40.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -253,22 +260,22 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 40.07
+    base: 39.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.6
+    uncapped: 40.38
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 72.8
     catalog_earned_first_party: 20.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
     contract_quality: 27.4
-    developer_ergonomics: 47.6
+    developer_ergonomics: 46.5
     discoverability: 58.3
     operational_transparency: 19.0
   previous_composite: 40.6
@@ -286,8 +293,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

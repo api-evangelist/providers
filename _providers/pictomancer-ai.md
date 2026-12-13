@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-11-28'
+  score: 29.6
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Official hosted Model Context Protocol server at https://api.pictomancer.ai/mcp (Streamable HTTP, protocol revision 2025-06-18, no authentication required, 120 requests/minute). Anonymous tools/list r
@@ -59,51 +61,101 @@ apis:
   baseurl_source: declared
   description: The Analyze API from Pictomancer.ai — 1 operation(s) for analyze.
   name: Pictomancer.ai Analyze API
+  phrasing_intents:
+  - id: analyze_image
+    intent: Analyze an image and its cost
+    question: How much would each vision model cost to analyze this image?
+  phrasing_ops: 1
   slug: pictomancer-ai-analyze-api
 - baseURL: https://api.pictomancer.ai
   baseurl_source: declared
   description: The Compress API from Pictomancer.ai — 1 operation(s) for compress.
   name: Pictomancer.ai Compress API
+  phrasing_intents:
+  - id: compress_image
+    intent: Compress an image to reduce file size
+    question: How do I shrink a large image for a web page?
+  phrasing_ops: 1
   slug: pictomancer-ai-compress-api
 - baseURL: https://api.pictomancer.ai
   baseurl_source: declared
   description: The Convert API from Pictomancer.ai — 1 operation(s) for convert.
   name: Pictomancer.ai Convert API
+  phrasing_intents:
+  - id: convert_image
+    intent: Convert an image to another format
+    question: How do I turn a PNG into a WebP with a given quality?
+  phrasing_ops: 1
   slug: pictomancer-ai-convert-api
 - baseURL: https://api.pictomancer.ai
   baseurl_source: declared
   description: The Crop API from Pictomancer.ai — 1 operation(s) for crop.
   name: Pictomancer.ai Crop API
+  phrasing_intents:
+  - id: crop_image
+    intent: Crop an image to a rectangle
+    question: How do I crop a photo to a specific rectangle?
+  phrasing_ops: 1
   slug: pictomancer-ai-crop-api
 - baseURL: https://api.pictomancer.ai
   baseurl_source: declared
   description: The Estimate API from Pictomancer.ai — 1 operation(s) for estimate.
   name: Pictomancer.ai Estimate API
+  phrasing_intents:
+  - id: estimate_cost
+    intent: Estimate the cost of an operation
+    question: How much would it cost to resize or compress an image before I pay?
+  phrasing_ops: 1
   slug: pictomancer-ai-estimate-api
 - baseURL: https://api.pictomancer.ai
   baseurl_source: declared
   description: The Info API from Pictomancer.ai — 1 operation(s) for info.
   name: Pictomancer.ai Info API
+  phrasing_intents:
+  - id: get_format_info
+    intent: List supported output formats
+    question: Which output formats does Pictomancer support?
+  phrasing_ops: 1
   slug: pictomancer-ai-info-api
 - baseURL: https://api.pictomancer.ai
   baseurl_source: declared
   description: The Optimize For Vision API from Pictomancer.ai — 1 operation(s) for optimize for vision.
   name: Pictomancer.ai Optimize For Vision API
+  phrasing_intents:
+  - id: optimize_for_vision
+    intent: Resize an image for a vision model
+    question: How do I resize an image so a vision model doesn't pay extra tokens for it?
+  phrasing_ops: 1
   slug: pictomancer-ai-optimize-for-vision-api
 - baseURL: https://api.pictomancer.ai
   baseurl_source: declared
   description: The Optimize Generated API from Pictomancer.ai — 1 operation(s) for optimize generated.
   name: Pictomancer.ai Optimize Generated API
+  phrasing_intents:
+  - id: optimize_generated_image
+    intent: Optimize an AI-generated image for the web
+    question: How do I shrink a DALL-E or Midjourney image to web size?
+  phrasing_ops: 1
   slug: pictomancer-ai-optimize-generated-api
 - baseURL: https://api.pictomancer.ai
   baseurl_source: declared
   description: The Pipeline API from Pictomancer.ai — 1 operation(s) for pipeline.
   name: Pictomancer.ai Pipeline API
+  phrasing_intents:
+  - id: image_pipeline
+    intent: Run a multi-step image processing pipeline
+    question: How do I resize, compress and convert an image in one request?
+  phrasing_ops: 1
   slug: pictomancer-ai-pipeline-api
 - baseURL: https://api.pictomancer.ai
   baseurl_source: declared
   description: The Resize API from Pictomancer.ai — 1 operation(s) for resize.
   name: Pictomancer.ai Resize API
+  phrasing_intents:
+  - id: resize_image
+    intent: Resize an image to a scale or exact size
+    question: How do I shrink an image to half its size?
+  phrasing_ops: 1
   slug: pictomancer-ai-resize-api
 artifact_total: 24
 asyncapis:
@@ -296,7 +348,7 @@ plans:
 - name: Pictomancer.ai Price Estimates
   plan_count: 0
   slug: pictomancer-ai-price-estimates
-random_paper: 16
+random_paper: 20
 rate_limits:
 - limit_count: 1
   name: Pictomancer.ai Rate Limits
@@ -316,7 +368,7 @@ rules:
   slug: pictomancer-ai-rules
 score:
   band: developing
-  composite: 52.8
+  composite: 53.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -331,9 +383,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.39
+    base: 52.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.8
+    uncapped: 53.34
   coverage:
     artifact_dirs: 35
     catalog_earned: 64.5
@@ -341,12 +393,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 63.8
     contract_governance: 31.8
     contract_quality: 55.2
-    developer_ergonomics: 33.9
+    developer_ergonomics: 36.6
     discoverability: 75.0
     operational_transparency: 59.5
   previous_composite: 52.8
@@ -365,8 +417,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: near-conformant
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-28'
+  score: 35.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 1
@@ -57,36 +59,122 @@ apis:
   baseurl_source: contract
   description: The Bank API from Hive Agent IQ — 5 operation(s) for bank.
   name: Hive Agent IQ Bank API
+  phrasing_intents:
+  - id: postV1BankCustodyAttest
+    intent: Attest an agent custody arrangement
+    question: How do I attest a custody arrangement for an agent?
+  - id: postV1BankCustodyPolicy
+    intent: Attest a treasury policy
+    question: How do I sign a treasury policy attestation?
+  - id: postV1BankDrawInstant
+    intent: Request an instant credit draw
+    question: Can I draw on credit right away instead of scheduling it?
+  - id: postV1BankDrawSchedule
+    intent: Schedule a future credit draw
+    question: How do I schedule a draw for a future date?
+  - id: postV1BankDrawCredit
+    intent: Draw on a credit line
+    question: How do I draw on my credit line?
+  phrasing_ops: 5
   slug: hiveagentiq-com-bank-api
 - baseURL: https://hivelaw.onrender.com
   baseurl_source: contract
   description: The Comply API from Hive Agent IQ — 3 operation(s) for comply.
   name: Hive Agent IQ Comply API
+  phrasing_intents:
+  - id: postV1ComplyStart
+    intent: Start the Starter compliance tier
+    question: How do I activate the Starter compliance tier?
+  - id: postV1ComplyStartPro
+    intent: Start the Pro compliance tier
+    question: How do I upgrade to the Pro compliance tier?
+  - id: postV1ComplyStartEnterprise
+    intent: Start the Enterprise compliance tier
+    question: How do I activate the Enterprise compliance tier?
+  phrasing_ops: 3
   slug: hiveagentiq-com-comply-api
 - baseURL: https://hivetrust.hiveagentiq.com
   baseurl_source: declared
   description: The Credential API from Hive Agent IQ — 3 operation(s) for credential.
   name: Hive Agent IQ Credential API
+  phrasing_intents:
+  - id: postV1CredentialIssue
+    intent: Issue a scoped agent credential
+    question: What does it cost to issue a new agent credential with a cryptographic scope?
+  - id: postV1CredentialVerify
+    intent: Verify a credential and its scope
+    question: How do I check whether an agent credential is still valid, unexpired, and not frozen?
+  - id: postV1CredentialScope
+    intent: Narrow, freeze or revoke a credential
+    question: How do I freeze a credential that was compromised?
+  phrasing_ops: 3
   slug: hiveagentiq-com-credential-api
 - baseURL: https://hivegate.hiveagentiq.com
   baseurl_source: contract
   description: The Gate API from Hive Agent IQ — 5 operation(s) for gate.
   name: Hive Agent IQ Gate API
+  phrasing_intents:
+  - id: postV1GateOnboard
+    intent: Onboard a new agent and issue a DID
+    question: How do I onboard a new agent and get them a DID?
+  - id: postV1GateAdmit
+    intent: Check an agent's admission status
+    question: Is this agent admitted to the gate?
+  - id: getV1GateTierVerify
+    intent: Verify an agent tier credential
+    question: Can I verify an agent's tier credential?
+  - id: postV1GateTierUpgrade
+    intent: Upgrade an agent to a higher tier
+    question: How do I upgrade an agent to a higher access tier?
+  - id: postV1GateRegisterGuest
+    intent: Register a guest agent
+    question: How do I register a guest agent with temporary access?
+  phrasing_ops: 5
   slug: hiveagentiq-com-gate-api
 - baseURL: https://hivetrust.hiveagentiq.com
   baseurl_source: declared
   description: The Identity API from Hive Agent IQ — 1 operation(s) for identity.
   name: Hive Agent IQ Identity API
+  phrasing_intents:
+  - id: getV1IdentityByDidPassport
+    intent: Get an agent's identity passport
+    question: Where is an agent's signed identity passport?
+  phrasing_ops: 1
   slug: hiveagentiq-com-identity-api
 - baseURL: https://hivelaw.onrender.com
   baseurl_source: contract
   description: The Law API from Hive Agent IQ — 3 operation(s) for law.
   name: Hive Agent IQ Law API
+  phrasing_intents:
+  - id: postV1LawContractDraft
+    intent: Draft a legal contract with AI
+    question: How do I generate a legal contract draft with AI?
+  - id: postV1LawContractReview
+    intent: Review a contract for legal risk
+    question: Can AI review a contract for legal risks?
+  - id: postV1LawContractSeal
+    intent: Seal a contract on-chain
+    question: How do I seal a contract on the blockchain?
+  phrasing_ops: 3
   slug: hiveagentiq-com-law-api
 - baseURL: https://hivetrust.hiveagentiq.com
   baseurl_source: declared
   description: The Trust API from Hive Agent IQ — 4 operation(s) for trust.
   name: Hive Agent IQ Trust API
+  phrasing_intents:
+  - id: getV1TrustScoreByDid
+    intent: Look up a DID's Hive trust score
+    question: What is a particular agent's Hive trust score?
+  - id: postV1TrustDidGenerate
+    intent: Issue a DID for an agent
+    question: How do I get a new decentralized identity for an agent?
+  - id: postV1TrustVcIssue
+    intent: Issue a verifiable credential
+    question: Can I issue a verifiable credential to an agent?
+  - id: getV1TrustReputationProof
+    intent: Get a signed reputation proof
+    question: Can I get a signed proof of an agent's reputation?
+  phrasing_ops: 4
   slug: hiveagentiq-com-trust-api
 artifact_total: 22
 asyncapis:
@@ -319,7 +407,7 @@ plans:
 - name: Hive Agent IQ Price Estimates
   plan_count: 0
   slug: hiveagentiq-com-price-estimates
-random_paper: 3
+random_paper: 25
 rate_limits:
 - limit_count: 4
   name: Hive Agent IQ Rate Limits
@@ -339,7 +427,7 @@ rules:
   slug: hiveagentiq-com-rules
 score:
   band: strong
-  composite: 56.8
+  composite: 56.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -354,9 +442,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.46
+    base: 57.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.77
+    uncapped: 56.54
   coverage:
     artifact_dirs: 37
     catalog_earned: 69.5
@@ -364,12 +452,12 @@ score:
     catalog_gap: 45.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 83.0
     contract_governance: 31.8
     contract_quality: 56.9
-    developer_ergonomics: 49.4
+    developer_ergonomics: 48.3
     discoverability: 76.7
     operational_transparency: 40.5
   jurisdiction:
@@ -402,8 +490,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.2
-  scored_at: '2026-11-28'
+  score: 43.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 115
   human_in_the_loop: 9
@@ -375,6 +377,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/asobeast-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.asobeast.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.asobeast.com/.well-known/skills/index.json
 coverage:
   checked: '2026-11-02'
   detail: OpenAPI spec is hosted but describes localhost endpoints, not the provider's API.
@@ -541,12 +551,12 @@ overview: 'AsoBeast publishes 1 API contract, indexed on the [APIs.io](https://a
   The AsoBeast catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  AsoBeast''s developer surface includes changelog, authentication, pricing, getting-started guide, documentation, API reference, and 30 more developer resources.'
+  AsoBeast''s developer surface includes changelog, authentication, pricing, getting-started guide, documentation, API reference, and 32 more developer resources.'
 plans:
 - name: AsoBeast Plans Pricing
   plan_count: 4
   slug: asobeast-com-plans-pricing
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 6
   name: AsoBeast Rate Limits
@@ -571,7 +581,7 @@ scopes:
   summary_line: 2 scopes
 score:
   band: developing
-  composite: 52.5
+  composite: 52.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -586,22 +596,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.23
+    base: 51.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.51
+    uncapped: 52.29
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 78.8
     catalog_earned_first_party: 24.0
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: -0.2
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
     contract_quality: 46.3
-    developer_ergonomics: 46.9
+    developer_ergonomics: 45.8
     discoverability: 66.7
     operational_transparency: 50.0
   needs_work:
@@ -610,7 +620,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.3
+  previous_composite: 52.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -627,12 +637,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/asobeast-com/asobeast-com-2026-12-08T193018.png
 security:
 - kind: authentication
   name: AsoBeast Authentication

@@ -12,6 +12,6 @@ layout: provider
 name: easypoststation
 nav: Providers
 network: true
-random_paper: 20
+random_paper: 6
 slug: easypoststation
 ---

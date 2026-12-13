@@ -25,24 +25,23 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: verified
+    event_surface_described: true
     idempotency: verified
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: verified
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.7
-  scored_at: '2026-11-28'
+  score: 50.9
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 1
@@ -284,7 +283,7 @@ modified: '2026-11-17'
 name: MailInApp
 nav: Providers
 network: true
-overview: 'MailInApp publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Contacts API, Courses API, Deals API, and 6 more. Tagged areas include Email, Marketing, Interactive, and Software-as-a-Service.
+overview: 'MailInApp publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Contacts API, Courses API, Deals API, and 6 more. Tagged areas include Email, Marketing, Interactive, and Software-as-a-Service.
 
 
   The MailInApp catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -295,7 +294,7 @@ plans:
 - name: MailInApp Plans Pricing
   plan_count: 6
   slug: mailinapp-com-plans-pricing
-random_paper: 19
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -311,7 +310,7 @@ rules:
   slug: mailinapp-com-rules
 score:
   band: strong
-  composite: 65.9
+  composite: 59.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -320,15 +319,9 @@ score:
       mean: 15.1
       score: 35.3
       weight: 0.15
-    - against: peer mean
-      contribution: 6.51
-      facet: upsert
-      mean: 7.06
-      score: 72.2
-      weight: 0.1
-    base: 56.38
+    base: 56.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.92
+    uncapped: 59.03
   coverage:
     artifact_dirs: 23
     catalog_earned: 69.8
@@ -336,28 +329,20 @@ score:
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 75.4
+    contract_quality: 76.7
     developer_ergonomics: 42.3
-    discoverability: 75.0
+    discoverability: 67.9
     operational_transparency: 31.0
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 65.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 9
     mcp: derived
     skills: derived
@@ -367,12 +352,12 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   upsert:
-    applies: true
-    score: 72.2
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 security:
 - kind: authentication
   name: MailInApp Authentication

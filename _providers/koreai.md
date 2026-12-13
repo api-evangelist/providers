@@ -16,13 +16,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.8
-  scored_at: '2026-11-28'
+  score: 37.6
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: The AI for Service REST estate — Automation AI (bot lifecycle, NLP training, analytics, admin, data tables), Search AI (answer generation, content and chunk management, ingestion, connectors), Contact
@@ -59,16 +61,58 @@ apis:
   baseurl_source: declared
   description: The Chat API from Kore.ai — 5 operation(s) for chat.
   name: Kore.ai Chat API
+  phrasing_intents:
+  - id: runtime.legacyChat.agent
+    intent: Chat with an agent through the legacy endpoint
+    question: Can I send a message to an agent through the older agent chat endpoint?
+  - id: runtime.legacyChat.stream
+    intent: Stream agent chat tokens via SSE (legacy)
+    question: Can I stream an agent's response token by token over Server-Sent Events with the legacy endpoint?
+  - id: runtime.legacyChat.complete
+    intent: Get a non-streaming chat completion (legacy)
+    question: Can I get a full chat completion without streaming tokens through the legacy endpoint?
+  - id: runtime.legacyChat.createSession
+    intent: Create a chat session (legacy)
+    question: Can I create a chat session with metadata through the legacy session endpoint?
+  - id: runtime.legacyChat.getUsage
+    intent: Get chat usage metrics (legacy)
+    question: How much chat usage has my project racked up?
+  phrasing_ops: 5
   slug: koreai-chat-api
 - baseURL: https://agents.kore.ai
   baseurl_source: declared
   description: The Conversation API from Kore.ai — 3 operation(s) for conversation.
   name: Kore.ai Conversation API
+  phrasing_intents:
+  - id: runtime.agent.chat
+    intent: Chat with a deployed agent
+    question: How do I send a message to a deployed agent and keep the conversation going?
+  - id: runtime.agent.complete
+    intent: Get a one-shot completion from an agent
+    question: Can I get a single LLM completion from a deployed agent without starting a chat?
+  - id: runtime.agent.stream
+    intent: Stream a deployed agent's response
+    question: How do I stream token deltas and trace events from a deployed agent?
+  phrasing_ops: 3
   slug: koreai-conversation-api
 - baseURL: https://agents.kore.ai
   baseurl_source: declared
   description: The Workflows API from Kore.ai — 4 operation(s) for workflows.
   name: Kore.ai Workflows API
+  phrasing_intents:
+  - id: runtime.workflow.invoke
+    intent: Invoke a deployed workflow by slug
+    question: How do I trigger a deployed workflow in a project environment by its slug?
+  - id: runtime.workflow.execute
+    intent: Execute a workflow by id
+    question: Can I execute a workflow by its id instead of its slug?
+  - id: runtime.workflow.getExecution
+    intent: Check an async workflow execution
+    question: How do I poll the status of an asynchronous workflow execution?
+  - id: runtime.workflow.executeVersion
+    intent: Execute a pinned workflow version
+    question: Can I pin a workflow to a specific version and execute it?
+  phrasing_ops: 4
   slug: koreai-workflows-api
 artifact_total: 17
 asyncapis:
@@ -312,7 +356,7 @@ plans:
 - name: Kore.ai Plans Pricing
   plan_count: 0
   slug: koreai-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Kore.ai Rate Limits
@@ -332,7 +376,7 @@ rules:
   slug: koreai-rules
 score:
   band: strong
-  composite: 58.2
+  composite: 57.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -347,22 +391,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.32
+    base: 57.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.2
+    uncapped: 57.82
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 53.2
     contract_governance: 31.8
     contract_quality: 53.4
-    developer_ergonomics: 83.3
+    developer_ergonomics: 81.4
     discoverability: 76.7
     operational_transparency: 47.6
   jurisdiction:
@@ -388,8 +432,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Read‑only public feed of opportunities across East Africa.
@@ -195,7 +197,7 @@ plans:
 - name: opportunityradar-africa Plans Pricing
   plan_count: 0
   slug: opportunityradar-africa-plans-pricing
-random_paper: 8
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: opportunityradar-africa Rate Limits
@@ -224,9 +226,9 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 32.88
+    base: 32.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.4
+    uncapped: 33.37
   coverage:
     artifact_dirs: 28
     catalog_earned: 51.2
@@ -238,8 +240,8 @@ score:
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 20.3
-    developer_ergonomics: 57.1
+    contract_quality: 21.2
+    developer_ergonomics: 55.8
     discoverability: 65.0
     operational_transparency: 0.0
   jurisdiction:
@@ -257,7 +259,7 @@ score:
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 1
       marker_coverage: 100.0
       total: 1
@@ -268,8 +270,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

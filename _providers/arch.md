@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.2
-  scored_at: '2026-11-28'
+  score: 37.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -127,7 +129,7 @@ apis:
   description: The Users API from Arch — 2 operation(s) for users.
   name: Arch Users API
   slug: arch-users-api
-artifact_total: 39
+artifact_total: 74
 collections:
 - collection_type: open
   name: Arch Client Accounts API
@@ -175,6 +177,54 @@ collections:
   name: Arch Client Accounts Users API
   slug: open-arch-users-api
 common:
+- group: design
+  href: https://artifacts.apis.io/arch/rules/arch-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/arch-rules.yml
+- group: design
+  href: https://artifacts.apis.io/arch/json-ld/arch-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/arch-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/arch/vocabulary/arch-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/arch-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/arch/lifecycle/arch-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/arch-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/arch/hosts/arch-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/arch-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/arch/vendors/arch-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/arch-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/arch/packages/arch-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/arch-packages.yml
+- group: build
+  href: https://artifacts.apis.io/arch/packages/arch-packages.yml
+  title: ''
+  type: Packages
+  url: packages/arch-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://arch.com/security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://arch.com/newsroom
 - group: operate
   href: https://artifacts.apis.io/arch/rate-limits/arch-rate-limits.yml
   title: ''
@@ -210,11 +260,6 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/arch-mcp.yml
-- group: agent
-  href: https://artifacts.apis.io/arch/llms/arch-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/arch-llms.txt
 - group: other
   href: https://artifacts.apis.io/arch/overlays/arch-client-api-overlay.yaml
   title: ''
@@ -311,6 +356,114 @@ common:
 created: '2026-07-17'
 description: Arch (Arch Labs, Inc.) is the digital administration platform for private markets and alternative investments. It aggregates statements, capital calls, tax documents, and data from hundreds of funds and sources into one secure portal, then uses automation and AI to extract data, summarize documents, surface insights, and coordinate workflows for limited partners, advisors, accountants, family offices, and fund service providers. The Arch Client API is a JSON HTTP REST API that lets customers programmatically access holdings, cash flows, investing/issuing entities, activities, tasks, files, and tax documents on the platform, authenticating with client-credential JWT bearer tokens. Founded in 2018, Arch is backed by Oak HC/FT, Menlo Ventures, Craft Ventures, Uncork Capital, Citi Ventures, and others.
 image: https://archlabs.com/images/arch-logo.svg
+json_schemas:
+- name: Account
+  property_count: 5
+  slug: arch-account
+- name: ActivityFileList
+  property_count: 2
+  slug: arch-activity-file-list
+- name: ActivityList
+  property_count: 5
+  slug: arch-activity-list
+- name: Activity
+  property_count: 38
+  slug: arch-activity
+- name: AddeparExportResult
+  property_count: 3
+  slug: arch-addepar-export-result
+- name: CashFlowList
+  property_count: 5
+  slug: arch-cash-flow-list
+- name: CashFlow
+  property_count: 17
+  slug: arch-cash-flow
+- name: Comment
+  property_count: 6
+  slug: arch-comment
+- name: File
+  property_count: 7
+  slug: arch-file
+- name: FirmList
+  property_count: 5
+  slug: arch-firm-list
+- name: Firm
+  property_count: 4
+  slug: arch-firm
+- name: HoldingList
+  property_count: 6
+  slug: arch-holding-list
+- name: Holding
+  property_count: 32
+  slug: arch-holding
+- name: InvestingEntityList
+  property_count: 3
+  slug: arch-investing-entity-list
+- name: InvestingEntity
+  property_count: 20
+  slug: arch-investing-entity
+- name: InvestmentTypeEnum
+  property_count: 0
+  slug: arch-investment-type-enum
+- name: IssuingEntityList
+  property_count: 5
+  slug: arch-issuing-entity-list
+- name: IssuingEntity
+  property_count: 14
+  slug: arch-issuing-entity
+- name: Lookthrough
+  property_count: 9
+  slug: arch-lookthrough
+- name: NewCashFlow
+  property_count: 7
+  slug: arch-new-cash-flow
+- name: NewHolding
+  property_count: 7
+  slug: arch-new-holding
+- name: NewInvestingEntity
+  property_count: 14
+  slug: arch-new-investing-entity
+- name: OfferingPage
+  property_count: 5
+  slug: arch-offering-page
+- name: Offering
+  property_count: 5
+  slug: arch-offering
+- name: RequestUserRole
+  property_count: 3
+  slug: arch-request-user-role
+- name: TaskList
+  property_count: 5
+  slug: arch-task-list
+- name: Task
+  property_count: 16
+  slug: arch-task
+- name: TaxDocFileList
+  property_count: 2
+  slug: arch-tax-doc-file-list
+- name: TaxDocumentList
+  property_count: 5
+  slug: arch-tax-document-list
+- name: TaxDocument
+  property_count: 15
+  slug: arch-tax-document
+- name: TaxDocumentTypeEnum
+  property_count: 0
+  slug: arch-tax-document-type-enum
+- name: TransferInfoInput
+  property_count: 3
+  slug: arch-transfer-info-input
+- name: UserRoleList
+  property_count: 5
+  slug: arch-user-role-list
+- name: User
+  property_count: 7
+  slug: arch-user
+jsonld:
+- class_count: 65
+  name: Arch Context
+  property_count: 187
+  slug: arch-context
 layout: provider
 modified: '2026-07-18'
 name: Arch
@@ -319,13 +472,13 @@ network: true
 overview: 'Arch publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Accounts API, Activities API, Addepar API, and 12 more. Tagged areas include Company, Private Markets, Alternative Investments, Fintech, and Wealth Management.
 
 
-  The Arch catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Arch catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Arch''s developer surface includes authentication, documentation, API reference, getting-started guide, support, signup flow, and 23 more developer resources.'
-random_paper: 24
+  Arch''s developer surface includes authentication, documentation, API reference, getting-started guide, support, signup flow, and 32 more developer resources.'
+random_paper: 22
 rate_limits:
-- limit_count: 0
+- limit_count: 1
   name: Arch Rate Limits
   slug: arch-rate-limits
 rules:
@@ -342,15 +495,15 @@ rules:
     warn: 7
   slug: arch-rules
 score:
-  band: developing
-  composite: 47.8
+  band: strong
+  composite: 60.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 2.14
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 29.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -358,28 +511,28 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.21
+    base: 58.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.76
+    uncapped: 60.4
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 41.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    artifact_dirs: 38
+    catalog_earned: 70.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 12.6
   facets:
     access_clarity: 59.6
-    contract_governance: 18.2
-    contract_quality: 50.5
-    developer_ergonomics: 56.5
-    discoverability: 73.2
-    operational_transparency: 14.3
+    contract_governance: 35.6
+    contract_quality: 65.3
+    developer_ergonomics: 62.2
+    discoverability: 75.0
+    operational_transparency: 50.0
   previous_composite: 47.8
   provenance:
     agentic_access: derived
-    conformance: derived
+    conformance: first-party
     contracts:
       callable: 0.0
       derived: 0
@@ -396,10 +549,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 29.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -419,11 +572,11 @@ security:
   summary_line: trust center published
 skill_count: 3
 skills:
-- name: Add a holding and upload its statement
+- name: add-a-holding-and-upload-its-statement
   slug: arch-add-holding-and-upload-statement
-- name: Authenticate and pull private-market investment data
+- name: authenticate-and-pull-private-market-investment-data
   slug: arch-authenticate-and-pull-investments
-- name: Triage tasks and retrieve tax documents
+- name: triage-tasks-and-retrieve-tax-documents
   slug: arch-triage-tasks-and-tax-documents
 slug: arch
 tags:

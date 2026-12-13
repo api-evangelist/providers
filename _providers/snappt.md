@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-28'
+  score: 25.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 3
@@ -57,36 +59,170 @@ apis:
   baseurl_source: declared
   description: The Account API from Snappt — 1 operation(s) for account.
   name: Snappt Account API
+  phrasing_intents:
+  - id: getAccount
+    intent: Get the account behind my API key
+    question: Which account is my API key authenticated against?
+  phrasing_ops: 1
   slug: snappt-account-api
 - baseURL: https://enterprise-api.snappt.com
   baseurl_source: declared
   description: The Applicant Sessions API from Snappt — 8 operation(s) for applicant sessions.
   name: Snappt Applicant Sessions API
+  phrasing_intents:
+  - id: postSessionPublic
+    intent: Start an applicant session with a property
+    question: How do I start a new rental applicant session for a property?
+  - id: getSessionProperty
+    intent: Get the property the applicant is applying to
+    question: What address and unit is the applicant applying for?
+  - id: getSessionApplication
+    intent: Get the applicant's application data
+    question: What applicant information has been collected so far?
+  - id: putSessionApplication
+    intent: Update the applicant's application data
+    question: How do I add the applicant's phone number to the application?
+  - id: getSessionDocuments
+    intent: List uploaded application documents
+    question: Which documents has the applicant uploaded so far?
+  - id: postSessionDocuments
+    intent: Upload an application document
+    question: How do I upload a pay stub as a PDF?
+  - id: putSessionDocumentsById
+    intent: Change an application document's type
+    question: Can I relabel an uploaded document as a different type?
+  - id: getSessionDocumentsById
+    intent: Get one application document
+    question: Can I fetch a single uploaded document by its ID?
+  phrasing_ops: 12
   slug: snappt-applicant-sessions-api
 - baseURL: https://enterprise-api.snappt.com
   baseurl_source: declared
   description: The Applicants API from Snappt — 7 operation(s) for applicants.
   name: Snappt Applicants API
+  phrasing_intents:
+  - id: getApplicants
+    intent: List applicants
+    question: Which applicants have been submitted to Snappt?
+  - id: getApplicantsByApplicantIdDocumentByDocumentIdPdf
+    intent: Download a document PDF from an applicant's report
+    question: How do I download one document from an applicant's report as a PDF?
+  - id: getApplicantsByApplicantIdDocumentByDocumentProofIdThumbnail
+    intent: Get a document thumbnail from an applicant's report
+    question: Can I get a thumbnail of a document proof in an applicant's report?
+  - id: getApplicantsByApplicantIdReport
+    intent: Get an applicant's full report
+    question: How do I get the full report for one applicant?
+  - id: getApplicantsByApplicantIdReferenceCheck
+    intent: Download an applicant's reference check form
+    question: How do I download the reference check form for an applicant?
+  - id: getApplicantsByApplicantIdDocumentsZip
+    intent: Download an applicant's documents as a zip
+    question: Can I download all of an applicant's documents as a zip file?
+  - id: getApplicantsByApplicantId
+    intent: Get one applicant's profile
+    question: What are the details of a single applicant?
+  - id: putApplicantsByApplicantId
+    intent: Update an applicant's information
+    question: How do I update an applicant's name, email or phone?
+  phrasing_ops: 8
   slug: snappt-applicants-api
 - baseURL: https://enterprise-api.snappt.com
   baseurl_source: declared
   description: The ID Verification API from Snappt — 8 operation(s) for id verification.
   name: Snappt ID Verification API
+  phrasing_intents:
+  - id: postIdVerificationPublicByPropertyShortId
+    intent: Redirect to the ID verification provider
+    question: How do I start an ID verification session that redirects to the provider?
+  - id: getIdVerificationPublicByPropertyShortId
+    intent: Get a static ID verification link
+    question: How do I get a static identity verification link for a property?
+  - id: postIdVerificationSendIdentityUploadEmail
+    intent: Email an applicant an identity upload link
+    question: How do I email an applicant a link to upload their ID?
+  - id: postIdVerificationGenerateIdentityUploadLink
+    intent: Generate an identity upload link
+    question: How do I generate a shareable link for an applicant to upload their ID?
+  - id: getIdVerificationByPropertyShortIdLink
+    intent: Get a static ID link for a property
+    question: Can I get a static URL for applicants to verify ID at a property?
+  - id: getIdVerificationByPropertyShortIdQrCode
+    intent: Get a QR code for ID verification
+    question: How do I get a QR code for an applicant to verify their ID at a property?
+  - id: getIdVerificationApplicants
+    intent: List ID verification records
+    question: Which applicants have started ID verification at my properties?
+  - id: getIdVerificationApplicantsByIdVerificationId
+    intent: Get an ID verification record
+    question: What are the details of one ID verification session?
+  phrasing_ops: 9
   slug: snappt-id-verification-api
 - baseURL: https://enterprise-api.snappt.com
   baseurl_source: declared
   description: The Internal IDV API from Snappt — 1 operation(s) for internal idv.
   name: Snappt Internal IDV API
+  phrasing_intents:
+  - id: getIdentityApplicantsClearImagesByClearIdByImageType
+    intent: Get a Clear ID verification image
+    question: Can I fetch a face or document image from a Clear identity verification?
+  phrasing_ops: 1
   slug: snappt-internal-idv-api
 - baseURL: https://enterprise-api.snappt.com
   baseurl_source: declared
   description: The Properties API from Snappt — 8 operation(s) for properties.
   name: Snappt Properties API
+  phrasing_intents:
+  - id: getProperties
+    intent: List my properties
+    question: Which properties have I added to my Snappt account?
+  - id: postProperties
+    intent: Add a property to my account
+    question: How do I add a new property to my Snappt account?
+  - id: getPropertiesByPropertyId
+    intent: Retrieve a property
+    question: What are the details of one property in my account?
+  - id: putPropertiesByPropertyId
+    intent: Update a property
+    question: Can I change the address or phone of a property I already added?
+  - id: postPropertiesByPropertyIdSendDocumentUploadEmail
+    intent: Email an applicant a document upload link
+    question: How do I email an applicant a link to upload their documents?
+  - id: postPropertiesByPropertyIdGenerateApplicantLink
+    intent: Generate an applicant document upload link
+    question: How do I generate a link so an applicant can upload documents?
+  - id: postPropertiesByPropertyIdIdentityVerification
+    intent: Turn identity verification on or off
+    question: How do I enable or disable identity verification for a property?
+  - id: postPropertiesByPropertyIdIncomeVerification
+    intent: Turn income verification on or off
+    question: How do I enable or disable income verification for a property?
+  phrasing_ops: 11
   slug: snappt-properties-api
 - baseURL: https://enterprise-api.snappt.com
   baseurl_source: declared
   description: The Webhooks API from Snappt — 3 operation(s) for webhooks.
   name: Snappt Webhooks API
+  phrasing_intents:
+  - id: postWebhooks
+    intent: Create a webhook
+    question: How do I send a webhook when a report is ready?
+  - id: getWebhooks
+    intent: List webhooks
+    question: Which webhooks are configured for my Snappt account?
+  - id: getWebhooksById
+    intent: Retrieve a webhook
+    question: What URL and events does a specific webhook use?
+  - id: putWebhooksById
+    intent: Update a webhook
+    question: How do I change the URL of an existing webhook?
+  - id: deleteWebhooksById
+    intent: Delete a webhook
+    question: How do I remove a webhook I no longer need?
+  - id: getWebhooksByIdSigningSecret
+    intent: Get a webhook signing secret
+    question: Where do I find the signing secret for a webhook?
+  phrasing_ops: 6
   slug: snappt-webhooks-api
 artifact_total: 26
 asyncapis:
@@ -343,7 +479,7 @@ plans:
 - name: Snappt Plans Pricing
   plan_count: 3
   slug: snappt-plans-pricing
-random_paper: 12
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -359,7 +495,7 @@ rules:
   slug: snappt-rules
 score:
   band: strong
-  composite: 62.6
+  composite: 62.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -374,9 +510,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 59.22
+    base: 58.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.55
+    uncapped: 62.23
   coverage:
     artifact_dirs: 40
     catalog_earned: 53.5
@@ -384,12 +520,12 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 74.5
     contract_governance: 31.8
     contract_quality: 55.1
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 47.6
   jurisdiction:
@@ -416,8 +552,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

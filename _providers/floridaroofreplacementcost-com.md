@@ -31,6 +31,11 @@ apis:
   slug: floridaroofreplacementcost-com-mcp-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/floridaroofreplacementcost-com/capabilities/floridaroofreplacementcost-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/floridaroofreplacementcost-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/floridaroofreplacementcost-com/agentic-access/floridaroofreplacementcost-com-agentic-access.yml
   title: ''
@@ -145,8 +150,8 @@ overview: 'floridaroofreplacementcost-com publishes 1 API contract, indexed on t
   The floridaroofreplacementcost-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  floridaroofreplacementcost-com''s developer surface includes authentication and 19 more developer resources.'
-random_paper: 2
+  floridaroofreplacementcost-com''s developer surface includes authentication and 20 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -160,6 +165,7 @@ rules:
     info: 4
     warn: 1
   slug: floridaroofreplacementcost-com-rules
+screenshot: https://apis.io/screenshots/floridaroofreplacementcost-com/floridaroofreplacementcost-com-2026-12-08T210015.png
 security:
 - kind: authentication
   name: floridaroofreplacementcost-com Authentication

@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 48.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -194,6 +196,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/blvkware-dev-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://blvkware.dev/.well-known/agent-skills/index.json
 created: '2026-11-02'
 description: BlvkWare designs AI agents that do real work and sells each as a downloadable kit. The kits include the agent's instructions, tool definitions for OpenAI, Anthropic and MCP formats, workflows, record schemas, autonomy policies, and acceptance tests, all generated from the buyer's answers. Pricing starts at $79 for a single‑job kit and $199 for a full‑function kit.
 image: https://blvkware.dev/assets/og/home.png
@@ -226,12 +232,12 @@ overview: 'BlvkWare publishes 1 API contract, indexed on the [APIs.io](https://a
   The BlvkWare catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BlvkWare''s developer surface includes documentation, pricing, and 23 more developer resources.'
+  BlvkWare''s developer surface includes documentation, pricing, and 24 more developer resources.'
 plans:
 - name: BlvkWare Plans Pricing
   plan_count: 7
   slug: blvkware-dev-plans-pricing
-random_paper: 4
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -262,9 +268,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.54
+    base: 43.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.34
+    uncapped: 42.28
   coverage:
     artifact_dirs: 26
     catalog_earned: 74.8
@@ -277,7 +283,7 @@ score:
     access_clarity: 66.0
     contract_governance: 22.0
     contract_quality: 70.0
-    developer_ergonomics: 11.3
+    developer_ergonomics: 11.0
     discoverability: 73.2
     operational_transparency: 4.8
   needs_work:
@@ -303,8 +309,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

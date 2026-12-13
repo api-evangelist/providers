@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.2
-  scored_at: '2026-11-28'
+  score: 48.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -60,21 +62,80 @@ apis:
   baseurl_source: declared
   description: Generate an APIMatic developer portal from a build input, synchronously (POST /portal) or asynchronously (POST /portal/v2 with status polling and download) — 4 operations, read from the reference data
   name: APIMatic Portals API
+  phrasing_intents:
+  - id: generateOnPremPortalViaBuildInput
+    intent: Generate an on-premise documentation portal
+    question: How do I package SDKs, docs and specs into a zip for an on-premise portal?
+  phrasing_ops: 1
   slug: apimatic-portals-api
 - baseURL: https://api.apimatic.io
   baseurl_source: declared
   description: Generate SDKs from an API definition uploaded as a file or given by URL, list, fetch, download and delete code generations, and run asynchronous SDK generation from a build input — 10 operations, read
   name: APIMatic SDK Generation API
+  phrasing_intents:
+  - id: generateSdkViaFile
+    intent: Generate an SDK from an uploaded API spec
+    question: How do I generate an SDK from an API specification file I upload?
+  - id: generateSdkViaUrl
+    intent: Generate an SDK from a public API spec URL
+    question: Can I generate an SDK from an API specification hosted at a public URL?
+  - id: downloadSdk
+    intent: Download a generated SDK
+    question: Where do I download the SDK my code generation produced?
+  - id: listAllCodeGenerations
+    intent: List all external API code generations
+    question: Which SDK generations have I run on external APIs?
+  - id: downloadInputFile
+    intent: Download the input API spec for a generation
+    question: What API specification file did a particular SDK generation use?
+  - id: getACodeGeneration
+    intent: Get details of an external API code generation
+    question: What are the details of one SDK generation for an external API?
+  - id: deleteCodeGenerationForExternalApis
+    intent: Delete an external API code generation
+    question: Can I delete an SDK generation I no longer need?
+  phrasing_ops: 7
   slug: apimatic-sdk-generation-api
 - baseURL: https://api.apimatic.io
   baseurl_source: declared
   description: Transform an API definition from one specification format to another, by file or by URL, then list, fetch, download and delete transformations — 7 operations, read from the reference data APIMatic ser
   name: APIMatic Transformation API
+  phrasing_intents:
+  - id: transformViaFile
+    intent: Transform an API spec file into another format
+    question: How do I convert an uploaded API specification into a different format?
+  - id: transformViaUrl
+    intent: Transform an API spec from a URL into another format
+    question: Can I transform an API specification by pointing to its URL instead of uploading it?
+  - id: downloadTransformedFile
+    intent: Download a transformed API spec
+    question: Where do I download the converted API specification after a transformation?
+  - id: downloadInputFile
+    intent: Download the original API spec used in a transformation
+    question: Can I download the original API specification file that was transformed?
+  - id: listAllTransformations
+    intent: List all API transformations performed
+    question: Which API transformations have I run so far?
+  - id: getATransformation
+    intent: Get details of one API transformation
+    question: What are the details of a specific API transformation?
+  - id: deleteTransformation
+    intent: Delete an API transformation
+    question: Can I delete an API transformation I no longer need?
+  phrasing_ops: 7
   slug: apimatic-transformation-api
 - baseURL: https://api.apimatic.io
   baseurl_source: declared
   description: Validate an API definition by file or by URL, in the original and V2 validation endpoints — 4 operations, read from the reference data APIMatic serves for its own Platform API portal.
   name: APIMatic Validation API
+  phrasing_intents:
+  - id: validateApiViaFile
+    intent: Validate an API by uploading its spec file
+    question: How do I validate an API when I have the spec file on my computer?
+  - id: validateApiViaUrl
+    intent: Validate an API from a public spec URL
+    question: Can I validate an API by pointing to its spec file on a public URL?
+  phrasing_ops: 2
   slug: apimatic-validation-api
 artifact_total: 43
 common:
@@ -362,6 +423,18 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/apimatic-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apimatic/plugin-marketplace
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apimatic/context-plugins-installer
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apimatic/areach-plugin
 created: '2025-01-08'
 description: APIMatic is a developer experience platform for APIs that specializes in automated SDK generation, API documentation portal creation, specification validation and linting, and API format transformation. It supports 15+ API specification formats and generates idiomatic SDKs in 7+ programming languages with CI/CD integration for automating the developer experience suite.
 features:
@@ -440,7 +513,7 @@ overview: 'APIMatic is listed with 5 APIs on the [APIs.io](https://apis.io/) net
   The APIMatic catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  APIMatic''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, signup flow, changelog, and 55 more developer resources.'
+  APIMatic''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, signup flow, changelog, and 58 more developer resources.'
 plans:
 - name: APIMatic Plans Pricing
   plan_count: 3
@@ -448,7 +521,7 @@ plans:
 - name: APIMatic Price Estimates
   plan_count: 0
   slug: apimatic-price-estimates
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 7
   name: APIMatic Rate Limits
@@ -488,11 +561,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.0
+    base: 63.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.29
+    uncapped: 64.31
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 46
     catalog_earned: 92.0
     catalog_earned_first_party: 24.0
     catalog_gap: 23.0
@@ -503,7 +576,7 @@ score:
     access_clarity: 80.9
     contract_governance: 33.3
     contract_quality: 32.2
-    developer_ergonomics: 95.2
+    developer_ergonomics: 95.3
     discoverability: 80.0
     operational_transparency: 59.5
   previous_composite: 64.3
@@ -523,8 +596,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

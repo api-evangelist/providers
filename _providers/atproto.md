@@ -16,17 +16,19 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
@@ -36,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-28'
+  score: 42.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -118,7 +121,7 @@ apis:
 - description: 'Identity in AT Protocol is anchored in DIDs (did:plc or did:web), with human-readable handles resolved through DNS TXT records or well-known HTTP endpoints. The protocol specifies how DIDs map to PDS '
   name: AT Protocol Identity (DID & Handles)
   slug: identity-did
-artifact_total: 38
+artifact_total: 58
 collections:
 - collection_type: open
   name: Bluesky Application API (app.bsky) actor API
@@ -145,6 +148,71 @@ collections:
   name: Bluesky Application API (app.bsky) actor sync API
   slug: open-atproto-sync-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/atproto/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/atproto/rules/atproto-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/atproto-rules.yml
+- group: design
+  href: https://artifacts.apis.io/atproto/rules/atproto-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/atproto-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/atproto/json-ld/atproto-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/atproto-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/atproto/vocabulary/atproto-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/atproto-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/atproto/data-model/atproto-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/atproto-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/atproto/errors/atproto-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/atproto-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/atproto/conformance/atproto-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/atproto-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/atproto/overlays/atproto-feed-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/atproto-feed-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/atproto/well-known/atproto-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/atproto-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/atproto/hosts/atproto-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/atproto-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/atproto/vendors/atproto-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/atproto-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/atproto/packages/atproto-packages.yml
+  title: ''
+  type: Packages
+  url: packages/atproto-packages.yml
 - group: agent
   href: https://artifacts.apis.io/atproto/agentic-access/atproto-agentic-access.yml
   title: ''
@@ -236,12 +304,66 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/atproto.png
 json_schemas:
+- name: AccountStatus
+  property_count: 9
+  slug: atproto-account-status
+- name: BlobRef
+  property_count: 4
+  slug: atproto-blob-ref
+- name: CreateAccountInput
+  property_count: 8
+  slug: atproto-create-account-input
+- name: CreateRecordInput
+  property_count: 6
+  slug: atproto-create-record-input
+- name: CreateSessionInput
+  property_count: 4
+  slug: atproto-create-session-input
+- name: FeedViewPost
+  property_count: 4
+  slug: atproto-feed-view-post
+- name: Like
+  property_count: 3
+  slug: atproto-like
+- name: Notification
+  property_count: 9
+  slug: atproto-notification
 - name: Bluesky Post (app.bsky.feed.post)
   property_count: 9
   slug: atproto-post
+- name: PostView
+  property_count: 13
+  slug: atproto-post-view
 - name: Bluesky Profile View Detailed (app.bsky.actor.defs#profileViewDetailed)
   property_count: 14
   slug: atproto-profile
+- name: ProfileViewDetailed
+  property_count: 14
+  slug: atproto-profile-view-detailed
+- name: ProfileView
+  property_count: 10
+  slug: atproto-profile-view
+- name: PutRecordInput
+  property_count: 7
+  slug: atproto-put-record-input
+- name: RecordRef
+  property_count: 4
+  slug: atproto-record-ref
+- name: RepoDescription
+  property_count: 5
+  slug: atproto-repo-description
+- name: RepoRecord
+  property_count: 3
+  slug: atproto-repo-record
+- name: RepoRef
+  property_count: 5
+  slug: atproto-repo-ref
+- name: ServerDescription
+  property_count: 6
+  slug: atproto-server-description
+- name: SessionInfo
+  property_count: 8
+  slug: atproto-session-info
 - name: AT Protocol Session
   property_count: 10
   slug: atproto-session
@@ -258,15 +380,15 @@ network: true
 overview: 'AT Protocol publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Actor API, Feed API, Graph API, and 12 more. Tagged areas include Social Network, Decentralized, Federated, Open Source, and Bluesky.
 
 
-  The AT Protocol catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The AT Protocol catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  AT Protocol''s developer surface includes authentication, documentation, engineering blog, and 12 more developer resources.'
+  AT Protocol''s developer surface includes authentication, documentation, engineering blog, and 25 more developer resources.'
 plans:
 - name: AT Protocol Plans Pricing
   plan_count: 3
   slug: atproto-plans-pricing
-random_paper: 23
+random_paper: 21
 rate_limits:
 - limit_count: 17
   name: AT Protocol Rate Limits
@@ -283,9 +405,21 @@ rules:
     info: 2
     warn: 3
   slug: atproto-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 110
+  extends:
+  - spectral:oas
+  name: AT Protocol API Rules
+  rule_count: 69
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 2
+    warn: 7
+  slug: atproto-rules
 score:
   band: thin
-  composite: 35.4
+  composite: 38.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -300,24 +434,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.74
+    base: 40.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.39
+    uncapped: 38.92
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 57.3
+    artifact_dirs: 31
+    catalog_earned: 72.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.8
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.5
   facets:
     access_clarity: 6.4
-    contract_governance: 9.8
-    contract_quality: 64.1
-    developer_ergonomics: 38.1
+    contract_governance: 31.8
+    contract_quality: 70.7
+    developer_ergonomics: 39.0
     discoverability: 66.1
-    operational_transparency: 31.0
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -327,19 +461,22 @@ score:
   previous_composite: 35.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 8
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -353,7 +490,11 @@ security:
 - kind: domain-security
   name: AT Protocol Domain Security
   slug: atproto-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: atproto-server-manage-session
+  slug: atproto-server-manage-session
 slug: atproto
 tags:
 - Social Network

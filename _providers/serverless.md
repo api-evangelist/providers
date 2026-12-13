@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.1
-  scored_at: '2026-11-28'
+  score: 9.5
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 4
 common:
@@ -183,6 +185,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/serverless-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/serverless/agent-plugins
 created: '2026-07-17'
 description: Serverless, Inc. builds the Serverless Framework, the original and most widely adopted open-source tool for building, deploying and operating serverless applications on AWS Lambda and other managed cloud services. It pairs a YAML-configured, multi-language command-line interface with a Dashboard for monitoring and CI/CD, a large plugin ecosystem, and an MCP server that gives AI assistants access to infrastructure metrics, configuration and logs across Serverless Framework, AWS CloudFormation and SAM stacks. The company is based in San Francisco and backed by Lightspeed Venture Partners and Trinity Ventures.
 image: https://www.serverless.com/framework/docs/assets/serverless-framework-logo.png
@@ -198,11 +204,11 @@ network: true
 overview: 'Serverless is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Serverless, Infrastructure as Code, Developer Tools, and AWS Lambda.
 
 
-  Serverless'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 24 more developer resources.'
+  Serverless'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 25 more developer resources.'
 random_paper: 10
 score:
   band: thin
-  composite: 36.6
+  composite: 38.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -211,9 +217,9 @@ score:
       mean: 15.1
       score: 29.4
       weight: 0.15
-    base: 34.49
+    base: 35.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.63
+    uncapped: 38.11
   coverage:
     artifact_dirs: 19
     catalog_earned: 27.0
@@ -221,12 +227,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.5
   facets:
     access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 52.4
+    developer_ergonomics: 59.8
     discoverability: 55.0
     operational_transparency: 40.5
   jurisdiction:
@@ -250,8 +256,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

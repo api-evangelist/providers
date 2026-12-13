@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 56.2
-  scored_at: '2026-11-28'
+  score: 51.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 1
@@ -59,46 +61,175 @@ apis:
   baseurl_source: declared
   description: Verify that DNS records resolve to the expected values.
   name: domainee-dev DNS API
+  phrasing_intents:
+  - id: checkDnsRecordsExist
+    intent: Check that DNS records resolve to expected values
+    question: How do I confirm that a TXT or MX record has the right value?
+  - id: checkDnsRecordsMatchExactly
+    intent: Check that DNS records match exactly
+    question: How do I catch a stale A record that should be unique?
+  phrasing_ops: 2
   slug: domainee-dev-dns-api
 - baseURL: https://api.domainee.dev
   baseurl_source: declared
   description: Search, register, renew, and manage domains bought through Domainee.
   name: domainee-dev Domain purchases API
+  phrasing_intents:
+  - id: checkDomainAvailability
+    intent: Check a domain's availability and price
+    question: Is a domain still available to buy?
+  - id: listDomainPurchases
+    intent: List registered domains
+    question: Which domains has my workspace registered?
+  - id: purchaseDomain
+    intent: Register a domain
+    question: How do I register a domain and pay for it in one call?
+  - id: getDomainPurchase
+    intent: Get a domain purchase
+    question: What are the details of one domain purchase?
+  - id: setDomainPurchaseAutoRenew
+    intent: Turn auto-renew on or off
+    question: How do I stop a domain from auto-renewing?
+  - id: getDomainPurchaseDetails
+    intent: Get live registrar state of a domain
+    question: What is the current expiry, lock and nameserver state of a domain?
+  - id: listDomainPurchaseDnsRecords
+    intent: List a domain's DNS records
+    question: What DNS records does the registrar hold for my domain?
+  - id: replaceDomainPurchaseDnsRecords
+    intent: Replace a domain's DNS records
+    question: How do I replace all DNS records for a registered domain?
+  phrasing_ops: 12
   slug: domainee-dev-domain-purchases-api
 - baseURL: https://api.domainee.dev
   baseurl_source: declared
   description: Connect and verify your customers' custom domains.
   name: domainee-dev Domains API
+  phrasing_intents:
+  - id: listDomains
+    intent: List connected custom domains
+    question: Which custom domains have I connected to my account?
+  - id: createDomain
+    intent: Connect a custom domain
+    question: How do I connect a customer's own domain to my account?
+  - id: getDomain
+    intent: Get a connected domain
+    question: What is the current status of one of my connected domains?
+  - id: updateDomain
+    intent: Change a domain's origin or routing
+    question: Can I point an existing custom domain at a different origin URL?
+  - id: deleteDomain
+    intent: Disconnect a custom domain
+    question: How do I disconnect a customer's domain from my account?
+  - id: checkDomain
+    intent: Re-run DNS and SSL checks
+    question: Can I force a DNS and SSL check on a custom domain right away?
+  - id: getConnectInstructions
+    intent: Get DNS setup steps for a domain
+    question: What DNS records does a customer need to add for my connected domain?
+  - id: createConnectSession
+    intent: Mint a token for the embeddable widget
+    question: How do I generate a browser-safe token for the domain connection widget?
+  phrasing_ops: 9
   slug: domainee-dev-domains-api
 - baseURL: https://api.domainee.dev
   baseurl_source: declared
   conformant_ops: 17
   description: Keyless diagnostic lookups. No Authorization header required.
   name: domainee-dev Free tools API
+  phrasing_intents:
+  - id: toolSslCheck
+    intent: Check a hostname's TLS certificate
+    question: What subject, issuer and validity does a hostname's TLS certificate have?
+  - id: toolDnsRecordLookup
+    intent: Look up DNS records for a domain
+    question: What A, AAAA, CNAME and MX records does a domain have?
+  - id: toolWhoisLookup
+    intent: Look up a domain's WHOIS record
+    question: When does a domain expire and who is its registrar?
+  - id: toolCnameLookup
+    intent: Resolve a hostname's CNAME chain
+    question: Where does a hostname's CNAME chain point, and does it point at the apex?
+  - id: toolDnsProviderLookup
+    intent: Fingerprint a domain's DNS provider
+    question: Which DNS provider serves a domain and can it point the zone apex?
+  - id: toolDomainConnectChecker
+    intent: Check a domain's DNS provider for Domain Connect
+    question: Does my DNS provider support the Domain Connect protocol?
+  - id: toolHttpHeaderChecker
+    intent: Check a URL's response headers and security grade
+    question: What security headers does a URL send, and what grade does it get?
+  - id: toolDnsPropagationChecker
+    intent: Check DNS propagation across public resolvers
+    question: Has my DNS change propagated across the world?
+  phrasing_ops: 18
   slug: domainee-dev-free-tools-api
 - baseURL: https://api.domainee.dev
   baseurl_source: declared
   description: Prove to your origin that a request came through Domainee.
   name: domainee-dev Origin secret API
+  phrasing_intents:
+  - id: getOriginSecret
+    intent: Check whether the origin secret is on
+    question: Is the origin secret currently turned on for my workspace?
+  - id: rotateOriginSecret
+    intent: Turn on or rotate the origin secret
+    question: How do I turn on the origin secret so proxied requests carry it?
+  - id: disableOriginSecret
+    intent: Turn off the origin secret
+    question: How do I stop proxied requests from carrying the origin secret?
+  phrasing_ops: 3
   slug: domainee-dev-origin-secret-api
 - baseURL: https://api.domainee.dev
   baseurl_source: declared
   description: Generic workspace-scoped objects.
   name: domainee-dev Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List my projects
+    question: Which projects do I have in Domainee?
+  - id: createProject
+    intent: Create a project
+    question: How do I create a new project?
+  - id: getProject
+    intent: Retrieve a project
+    question: How do I look up one project by ID?
+  phrasing_ops: 3
   slug: domainee-dev-projects-api
 - baseURL: https://api.domainee.dev
   baseurl_source: declared
   conformant_ops: 1
   description: Health and discovery endpoints.
   name: domainee-dev Service API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check the service is up
+    question: Is the Domainee service up right now?
+  phrasing_ops: 1
   slug: domainee-dev-service-api
 - baseURL: https://api.domainee.dev
   baseurl_source: declared
   description: Subscribe to domain lifecycle events.
   name: domainee-dev Webhooks API
+  phrasing_intents:
+  - id: listWebhookEndpoints
+    intent: List webhook endpoints
+    question: Which webhook endpoints are configured for my workspace?
+  - id: createWebhookEndpoint
+    intent: Create a webhook endpoint
+    question: How do I start receiving domain events at my own URL?
+  - id: deleteWebhookEndpoint
+    intent: Delete a webhook endpoint
+    question: How do I stop domain events from being delivered to an endpoint?
+  phrasing_ops: 3
   slug: domainee-dev-webhooks-api
-artifact_total: 26
+artifact_total: 25
 common:
+- group: other
+  href: https://artifacts.apis.io/domainee-dev/capabilities/domainee-dev-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/domainee-dev-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/domainee-dev/agentic-access/domainee-dev-agentic-access.yml
   title: ''
@@ -308,12 +439,12 @@ overview: 'domainee-dev publishes 1 API contract, indexed on the [APIs.io](https
   The domainee-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  domainee-dev''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 27 more developer resources.'
+  domainee-dev''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 28 more developer resources.'
 plans:
 - name: domainee-dev Plans Pricing
   plan_count: 2
   slug: domainee-dev-plans-pricing
-random_paper: 2
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: domainee-dev Rate Limits
@@ -331,21 +462,16 @@ rules:
     info: 2
     warn: 1
   slug: domainee-dev-rules
-scopes:
-- name: domainee-dev Scopes
-  scope_count: 0
-  slug: domainee-dev-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 55.2
+  band: developing
+  composite: 53.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -353,22 +479,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.88
+    base: 53.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.17
+    uncapped: 53.4
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 45
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.8
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
     contract_quality: 67.7
-    developer_ergonomics: 63.6
+    developer_ergonomics: 62.1
     discoverability: 64.3
     operational_transparency: 11.9
   needs_work:
@@ -393,9 +519,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

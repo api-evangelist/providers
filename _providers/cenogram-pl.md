@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -93,7 +95,28 @@ apis:
   description: Search and filter transactions
   name: Cenogram Transactions API
   slug: cenogram-pl-transactions-api
-artifact_total: 15
+- description: The Districts API from Cenogram, for districts.
+  name: Cenogram Districts API
+  slug: cenogram-pl-districts-api
+- description: The Infrastructure Signals API from Cenogram, for infrastructure signals.
+  name: Cenogram Infrastructure Signals API
+  slug: cenogram-pl-infrastructure-signals-api
+- description: The Permits API from Cenogram, for permits.
+  name: Cenogram Permits API
+  slug: cenogram-pl-permits-api
+- description: The Price Per M2 API from Cenogram, for price per m2.
+  name: Cenogram Price Per M2 API
+  slug: cenogram-pl-price-per-m2-api
+- description: The Stats API from Cenogram, for stats.
+  name: Cenogram Stats API
+  slug: cenogram-pl-stats-api
+- description: The Streets API from Cenogram, for streets.
+  name: Cenogram Streets API
+  slug: cenogram-pl-streets-api
+- description: The Valuations API from Cenogram, for valuations.
+  name: Cenogram Valuations API
+  slug: cenogram-pl-valuations-api
+artifact_total: 22
 common:
 - group: other
   href: https://artifacts.apis.io/cenogram-pl/capabilities/cenogram-pl-capability-edges.yml
@@ -225,7 +248,7 @@ modified: '2026-11-04'
 name: Cenogram
 nav: Providers
 network: true
-overview: 'Cenogram publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Demographics API, Infrastructure API, Locations API, and 4 more. Tagged areas include Company, Real Estate, Data, Analytics, and Poland.
+overview: 'Cenogram publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Demographics API, Infrastructure API, Locations API, and 11 more. Tagged areas include Company, Real Estate, Data, Analytics, and Poland.
 
 
   The Cenogram catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -252,7 +275,7 @@ rules:
   slug: cenogram-pl-rules
 score:
   band: thin
-  composite: 34.3
+  composite: 33.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -267,23 +290,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.61
+    base: 34.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.26
+    uncapped: 33.23
   coverage:
     artifact_dirs: 28
-    catalog_earned: 59.8
+    catalog_earned: 54.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 55.3
+    catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.1
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
     contract_quality: 38.1
-    developer_ergonomics: 28.6
-    discoverability: 73.2
+    developer_ergonomics: 27.9
+    discoverability: 64.3
     operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -309,8 +332,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

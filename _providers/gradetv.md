@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.3
-  scored_at: '2026-11-28'
+  score: 57.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 4
@@ -344,7 +346,13 @@ apis:
   description: The Vitrine API from Grade — 4 operation(s) for vitrine.
   name: Grade Vitrine API
   slug: gradetv-vitrine-api
-artifact_total: 66
+- baseURL: https://gradetv.net
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The GradeTV API from Grade, for gradetv.
+  name: Grade Grade TV API
+  slug: gradetv-gradetv-api
+artifact_total: 67
 common:
 - group: other
   href: https://artifacts.apis.io/gradetv/capabilities/gradetv-capability-edges.yml
@@ -490,6 +498,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/gradetv-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://gradetv.net/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://gradetv.net/.well-known/skills/index.json
 created: '2026-09-05'
 description: A searchable directory of public/free-to-air TV and radio broadcasts (sourced from iptv-org) plus a personal, URL-addressable media library with exportable feeds (M3U, M3U8, JSON, XSPF), EPG guide, per-channel health scores, and live chat. Exposes a REST API with OpenAPI 3.1, a hosted MCP server, and llms.txt agent docs.
 finops:
@@ -510,13 +526,13 @@ modified: '2026-09-05'
 name: Grade
 nav: Providers
 network: true
-overview: 'Grade publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 54 APIs, including Admin API, Apis.json API, Auth API, and 51 more. Tagged areas include IPTV, Streaming, Live TV, Live Radio, and Media Catalog.
+overview: 'Grade publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 55 APIs, including Admin API, Apis.json API, Auth API, and 52 more. Tagged areas include IPTV, Streaming, Live TV, Live Radio, and Media Catalog.
 
 
   The Grade catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Grade''s developer surface includes pricing, getting-started guide, authentication, and 27 more developer resources.'
+  Grade''s developer surface includes pricing, getting-started guide, authentication, and 29 more developer resources.'
 plans:
 - name: Grade Plans Pricing
   plan_count: 2
@@ -541,7 +557,7 @@ rules:
   slug: gradetv-rules
 score:
   band: strong
-  composite: 59.8
+  composite: 60.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -556,9 +572,9 @@ score:
       mean: 7.06
       score: 72.2
       weight: 0.1
-    base: 50.94
+    base: 51.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.75
+    uncapped: 60.73
   coverage:
     artifact_dirs: 33
     catalog_earned: 59.5
@@ -566,12 +582,12 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 54.5
-    developer_ergonomics: 42.3
+    contract_quality: 59.2
+    developer_ergonomics: 41.3
     discoverability: 73.3
     operational_transparency: 38.1
   jurisdiction:
@@ -587,15 +603,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 59.8
+  previous_composite: 60.4
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 98
+      marker_coverage: 78.2
+      total: 55
     mcp: first-party
     skills: derived
   regulatory:
@@ -604,8 +620,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

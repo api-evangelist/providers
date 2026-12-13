@@ -15,20 +15,22 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -36,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
-    reversibility_documented: false
+    rate_limit_signal: verified
+    reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-28'
+  score: 40.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 0
@@ -53,7 +56,7 @@ agentic_access:
   operation_count: 88
   slug: censys-agentic-access
   summary_line: 88 operations · 36 acting
-api_count: 2
+api_count: 3
 apis:
 - baseURL: https://api.platform.censys.io
   baseurl_source: declared
@@ -360,7 +363,21 @@ apis:
     question: When were threats detected on a host?
   phrasing_ops: 13
   slug: censys-threat-hunting-api
-artifact_total: 3545
+- baseURL: https://api.platform.censys.io
+  baseurl_source: declared
+  description: Endpoints related to the Exposure Management product
+  name: Censys Exposure Management API
+  slug: censys-exposure-management-api
+- baseURL: https://api.platform.censys.io
+  baseurl_source: declared
+  description: Endpoints related to the Supplier Risk product
+  name: Censys Supplier Risk API
+  slug: censys-supplier-risk-api
+artifact_total: 3600
+asyncapis:
+- description: ''
+  name: Censys Webhooks
+  slug: censys-webhooks
 collections:
 - collection_type: postman
   name: Asset Graph Account Management API
@@ -459,6 +476,115 @@ collections:
   name: Asset Graph Account Management Threat Hunting API
   slug: open-censys-threat-hunting-api
 common:
+- group: design
+  href: https://artifacts.apis.io/censys/rules/censys-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/censys-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/censys/rules/censys-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/censys-rules.yml
+- group: design
+  href: https://artifacts.apis.io/censys/rules/censys-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/censys-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/censys/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/censys/asyncapi/censys-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/censys-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/censys/data-model/censys-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/censys-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/censys/cli/censys-cli.yml
+  title: ''
+  type: CLI
+  url: cli/censys-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/censys/changelog/censys-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/censys-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/censys/security/censys-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/censys-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/censys/errors/censys-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/censys-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/censys/conformance/censys-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/censys-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/censys/overlays/censys-account-management-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/censys-account-management-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/censys/llms/censys-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/censys-llms.txt
+- group: other
+  href: https://artifacts.apis.io/censys/hosts/censys-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/censys-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/censys/integrations/censys-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/censys-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/censys/vendors/censys-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/censys-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/censys/packages/censys-packages.yml
+  title: ''
+  type: Packages
+  url: packages/censys-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://censys.com/register-a-deal/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://censys.com/newsroom/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://censys.com/leadership/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.censys.com/docs/platform-quickstart-guide
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.censys.com/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.censys.com/reference/get-started
 - group: other
   href: https://artifacts.apis.io/censys/capabilities/censys-capability-edges.yml
   title: ''
@@ -627,6 +753,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/censys-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/censys/censys-ai-skills
 created: '2026-05-28'
 description: Censys is an internet intelligence and attack surface management platform that continuously scans the public IPv4 space, IPv6 announced ranges, and the global certificate transparency ecosystem to produce a comprehensive public dataset of internet-connected hosts, services, certificates, and web properties. The Censys Platform exposes this data through a unified REST API supporting host/web/certificate search, collections, threat hunting, adversary investigation, asset graph traversal, and supply-chain intelligence — making it a primary alternative to Shodan for security researchers, SOC teams, threat hunters, and attack-surface management programs.
 examples:
@@ -5646,6 +5776,144 @@ json_schemas:
 - name: ZLint
   property_count: 7
   slug: asset-graph-zlint
+- name: AssetCertificateListInputBody
+  property_count: 1
+  slug: censys-asset-certificate-list-input-body
+- name: AssetGraph
+  property_count: 8
+  slug: censys-asset-graph
+- name: AssetHostListInputBody
+  property_count: 2
+  slug: censys-asset-host-list-input-body
+- name: AssetRef
+  property_count: 11
+  slug: censys-asset-ref
+- name: AssetResponse
+  property_count: 7
+  slug: censys-asset-response
+- name: AssetWebpropertyListInputBody
+  property_count: 2
+  slug: censys-asset-webproperty-list-input-body
+- name: CreateAssetGraphInputBody
+  property_count: 3
+  slug: censys-create-asset-graph-input-body
+- name: CreateCenseyeJobInputBody
+  property_count: 1
+  slug: censys-create-censeye-job-input-body
+- name: CreateCommentInputBody
+  property_count: 2
+  slug: censys-create-comment-input-body
+- name: CreateTagAssignmentInputBody
+  property_count: 1
+  slug: censys-create-tag-assignment-input-body
+- name: CreateTagInputBody
+  property_count: 3
+  slug: censys-create-tag-input-body
+- name: CrudCreateInputBody
+  property_count: 3
+  slug: censys-crud-create-input-body
+- name: CrudUpdateInputBody
+  property_count: 3
+  slug: censys-crud-update-input-body
+- name: ExcludedAsset
+  property_count: 12
+  slug: censys-excluded-asset
+- name: GraphExecution
+  property_count: 6
+  slug: censys-graph-execution
+- name: InviteMemberInputBody
+  property_count: 1
+  slug: censys-invite-member-input-body
+- name: ListAssetGraphsOutputBody
+  property_count: 3
+  slug: censys-list-asset-graphs-output-body
+- name: ListAssetsOutputBody
+  property_count: 3
+  slug: censys-list-assets-output-body
+- name: ListExcludedAssetsOutputBody
+  property_count: 3
+  slug: censys-list-excluded-assets-output-body
+- name: ListGraphExecutionsOutputBody
+  property_count: 3
+  slug: censys-list-graph-executions-output-body
+- name: ListSeedsOutputBody
+  property_count: 3
+  slug: censys-list-seeds-output-body
+- name: ListShardsOutputBody
+  property_count: 3
+  slug: censys-list-shards-output-body
+- name: ResponseEnvelopeAuditLogEventsResponse
+  property_count: 1
+  slug: censys-response-envelope-audit-log-events-response
+- name: ResponseEnvelopeCenseyeJobsListResponse
+  property_count: 1
+  slug: censys-response-envelope-censeye-jobs-list-response
+- name: ResponseEnvelopeCenseyeResultsResponse
+  property_count: 1
+  slug: censys-response-envelope-censeye-results-response
+- name: ResponseEnvelopeCollectionEventsResponse
+  property_count: 1
+  slug: censys-response-envelope-collection-events-response
+- name: ResponseEnvelopeHashObservationsOnHostResponse
+  property_count: 1
+  slug: censys-response-envelope-hash-observations-on-host-response
+- name: ResponseEnvelopeHostObservationResponse
+  property_count: 1
+  slug: censys-response-envelope-host-observation-response
+- name: ResponseEnvelopeListCollectionsResponseV1
+  property_count: 1
+  slug: censys-response-envelope-list-collections-response-v1
+- name: ResponseEnvelopeOrganizationCredits
+  property_count: 1
+  slug: censys-response-envelope-organization-credits
+- name: ResponseEnvelopeOrganizationDetails
+  property_count: 1
+  slug: censys-response-envelope-organization-details
+- name: ResponseEnvelopeOrganizationMembersList
+  property_count: 1
+  slug: censys-response-envelope-organization-members-list
+- name: ResponseEnvelopeSupplyChainSearchSuppliersPayload
+  property_count: 1
+  slug: censys-response-envelope-supply-chain-search-suppliers-payload
+- name: ResponseEnvelopeSupplyChainsListPayload
+  property_count: 1
+  slug: censys-response-envelope-supply-chains-list-payload
+- name: ResponseEnvelopeTagAssignmentsList
+  property_count: 1
+  slug: censys-response-envelope-tag-assignments-list
+- name: RiskMetadata
+  property_count: 5
+  slug: censys-risk-metadata
+- name: ScansDiscoveryInputBody
+  property_count: 1
+  slug: censys-scans-discovery-input-body
+- name: ScansRescanInputBody
+  property_count: 1
+  slug: censys-scans-rescan-input-body
+- name: SearchAggregateInputBody
+  property_count: 5
+  slug: censys-search-aggregate-input-body
+- name: SearchQueryInputBody
+  property_count: 4
+  slug: censys-search-query-input-body
+- name: SearchValueCountsInputBody
+  property_count: 2
+  slug: censys-search-value-counts-input-body
+- name: Seed
+  property_count: 12
+  slug: censys-seed
+- name: SupplyChainAddSuppliersBody
+  property_count: 2
+  slug: censys-supply-chain-add-suppliers-body
+- name: UpdateCommentInputBody
+  property_count: 1
+  slug: censys-update-comment-input-body
+- name: UpdateMemberRoleInputBody
+  property_count: 1
+  slug: censys-update-member-role-input-body
+- name: UpdateTagInputBody
+  property_count: 3
+  slug: censys-update-tag-input-body
 - name: Activemq
   property_count: 12
   slug: platform-activemq
@@ -11062,18 +11330,18 @@ modified: '2026-05-29'
 name: Censys
 nav: Providers
 network: true
-overview: 'Censys publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Account Management API, Adversary Investigation API, Asset Graphs API, and 11 more. Tagged areas include Security, Internet Intelligence, Attack Surface Management, Threat Hunting, and Threat Intelligence.
+overview: 'Censys publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Account Management API, Adversary Investigation API, Asset Graphs API, and 13 more. Tagged areas include Security, Internet Intelligence, Attack Surface Management, Threat Hunting, and Threat Intelligence.
 
 
-  The Censys catalog on APIs.io includes 3 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Censys catalog on APIs.io includes 1 event-driven AsyncAPI specification, 3 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Censys'' developer surface includes authentication, developer portal, signup flow, pricing, engineering blog, support, CLI, and 31 more developer resources.'
+  Censys'' developer surface includes CLI, changelog, signup flow, getting-started guide, documentation, API reference, authentication, and 55 more developer resources.'
 plans:
 - name: Censys Plans Pricing
   plan_count: 5
   slug: censys-plans-pricing
-random_paper: 11
+random_paper: 17
 rate_limits:
 - limit_count: 8
   name: Censys Rate Limits
@@ -11091,6 +11359,18 @@ rules:
     warn: 4
   slug: censys-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 107
+  extends:
+  - spectral:oas
+  name: Censys API Rules
+  rule_count: 66
+  severity_counts:
+    error: 50
+    hint: 0
+    info: 1
+    warn: 15
+  slug: censys-rules
+- authorship: generated
   effective_rule_count: 80
   extends:
   - spectral:oas
@@ -11104,7 +11384,7 @@ rules:
   slug: censys-spectral-rules
 score:
   band: exemplar
-  composite: 68.7
+  composite: 73.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -11119,24 +11399,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 67.11
+    base: 71.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.7
+    uncapped: 73.35
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 75.0
+    artifact_dirs: 48
+    catalog_earned: 87.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.0
+    catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.7
   facets:
     access_clarity: 83.0
-    contract_governance: 27.3
-    contract_quality: 77.5
-    developer_ergonomics: 70.2
-    discoverability: 73.2
-    operational_transparency: 50.0
+    contract_governance: 31.8
+    contract_quality: 84.7
+    developer_ergonomics: 72.7
+    discoverability: 82.1
+    operational_transparency: 57.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -11146,19 +11426,22 @@ score:
   previous_composite: 68.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 50.0
-      total: 14
+      marker_coverage: 43.8
+      total: 16
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -11172,11 +11455,23 @@ security:
 - kind: domain-security
   name: Censys Domain Security
   slug: censys-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Censys Vulnerability Disclosure
   slug: censys-vulnerability-disclosure
   summary_line: no policy recorded
+skill_count: 5
+skills:
+- name: censys-collections-run-search
+  slug: censys-collections-run-search
+- name: censys-create-attack-surface-and-add-assets
+  slug: censys-create-attack-surface-and-add-assets
+- name: censys-invite-and-list-org-members
+  slug: censys-invite-and-list-org-members
+- name: censys-supply-chain-add-supplier
+  slug: censys-supply-chain-add-supplier
+- name: censys-threat-hunting-censeye-job-workflow
+  slug: censys-threat-hunting-censeye-job-workflow
 slug: censys
 solutions:
 - description: Unified next-gen Censys interface for search, collections, threat hunting, and asset graph traversal.

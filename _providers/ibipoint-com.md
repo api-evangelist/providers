@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 23.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -188,7 +190,7 @@ overview: 'ibiPoint is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   ibiPoint''s developer surface includes support, engineering blog, and 19 more developer resources.'
-random_paper: 4
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -219,11 +221,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 24.22
+    base: 24.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.92
+    uncapped: 24.9
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
@@ -234,7 +236,7 @@ score:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 29.6
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 75.0
     operational_transparency: 14.3
   jurisdiction:
@@ -264,12 +266,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/ibipoint-com/ibipoint-com-2026-12-08T215745.png
 security:
 - kind: domain-security
   name: ibiPoint Domain Security

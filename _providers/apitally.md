@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.1
-  scored_at: '2026-11-28'
+  score: 9.5
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -150,6 +152,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/apitally-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apitally/cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.apitally.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.apitally.io/.well-known/skills/index.json
 created: '2026-10-20'
 description: Apitally provides API monitoring and analytics solutions that simplify tracking usage, performance, and errors across your APIs. By integrating a lightweight SDK into your services, developers gain real‑time visibility, customizable dashboards, and alerting without the complexity of traditional monitoring platforms. The platform supports popular frameworks such as FastAPI, Django, Flask, Express, and more, offering a unified view of traffic, errors, performance metrics, and consumer data. Apitally aims to help teams quickly diagnose issues, improve reliability, and make data‑driven decisions for their API products.
 image: https://apitally.io/opengraph-image.png?opengraph-image.16t1c5fun8n6k.png
@@ -165,11 +179,11 @@ network: true
 overview: 'Apitally is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, API Monitoring, Analytics, SDK, and Observability.
 
 
-  Apitally''s developer surface includes CLI, documentation, API reference, getting-started guide, support, engineering blog, and 17 more developer resources.'
-random_paper: 6
+  Apitally''s developer surface includes CLI, documentation, API reference, getting-started guide, support, engineering blog, and 20 more developer resources.'
+random_paper: 24
 score:
   band: emerging
-  composite: 21.3
+  composite: 22.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -178,9 +192,9 @@ score:
       mean: 15.1
       score: 7.8
       weight: 0.15
-    base: 22.41
+    base: 23.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.32
+    uncapped: 22.8
   coverage:
     artifact_dirs: 18
     catalog_earned: 27.0
@@ -188,12 +202,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.5
   facets:
     access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 50.0
+    developer_ergonomics: 57.4
     discoverability: 58.3
     operational_transparency: 4.8
   needs_work:
@@ -211,8 +225,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

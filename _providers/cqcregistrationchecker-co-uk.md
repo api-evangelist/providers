@@ -37,6 +37,11 @@ apis:
   slug: cqcregistrationchecker-co-uk-mcp-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/cqcregistrationchecker-co-uk/capabilities/cqcregistrationchecker-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cqcregistrationchecker-co-uk-capability-edges.yml
 - group: auth
   title: ''
   type: Security
@@ -204,12 +209,12 @@ overview: 'CQC Registration Checker publishes 1 API contract, indexed on the [AP
   The CQC Registration Checker catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CQC Registration Checker''s developer surface includes authentication, support, and 29 more developer resources.'
+  CQC Registration Checker''s developer surface includes authentication, support, and 30 more developer resources.'
 plans:
 - name: CQC Registration Checker Plans Pricing
   plan_count: 0
   slug: cqcregistrationchecker-co-uk-plans-pricing
-random_paper: 7
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: CQC Registration Checker Rate Limits

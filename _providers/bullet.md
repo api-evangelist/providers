@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -290,6 +292,14 @@ common:
   title: ''
   type: Telegram
   url: https://t.me/bullet_xyz
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/bulletxyz/bullet-agent-starter
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/bulletxyz/bullet-bot-starter
 created: '2026-07-17'
 description: Bullet is Solana's high-performance trading layer — a decentralized exchange offering perpetual futures (derivatives), spot, and lending under one unified margin engine. The Bullet Trading API is a Binance USD-M Futures (FAPI) compatible REST and WebSocket interface for market data, account and position management, and order placement via ed25519-signed transactions, with official Rust and WASM/TypeScript SDKs. Bullet runs as a sovereign rollup settling to Solana mainnet-beta, with a testnet environment for building and testing against mock assets.
 image: https://tradingapi.bullet.xyz/docs/favicon-de23e50b.svg
@@ -304,8 +314,8 @@ overview: 'Bullet publishes 1 API contract, indexed on the [APIs.io](https://api
   The Bullet catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bullet''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, support, pricing, and 27 more developer resources.'
-random_paper: 24
+  Bullet''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, support, pricing, and 29 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -321,7 +331,7 @@ rules:
   slug: bullet-rules
 score:
   band: developing
-  composite: 45.1
+  composite: 44.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -336,9 +346,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.23
+    base: 45.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.07
+    uncapped: 44.75
   coverage:
     artifact_dirs: 31
     catalog_earned: 41.5
@@ -346,12 +356,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 52.6
-    developer_ergonomics: 70.8
+    developer_ergonomics: 69.2
     discoverability: 73.2
     operational_transparency: 16.7
   previous_composite: 45.1
@@ -371,8 +381,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

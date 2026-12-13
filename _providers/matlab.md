@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-28'
+  score: 34.4
+  scored_at: '2026-12-12'
 api_count: 13
 apis:
 - description: Call MATLAB from Python, allowing Python programs to start MATLAB, execute MATLAB functions, and exchange data between Python and MATLAB.
@@ -327,14 +329,14 @@ plans:
 - name: MATLAB Plans Pricing
   plan_count: 12
   slug: matlab-plans-pricing
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 11
   name: MATLAB Rate Limits
   slug: matlab-rate-limits
 score:
   band: exemplar
-  composite: 68.1
+  composite: 68.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -343,9 +345,9 @@ score:
       mean: 15.1
       score: 32.7
       weight: 0.15
-    base: 65.48
+    base: 65.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.12
+    uncapped: 68.18
   coverage:
     artifact_dirs: 28
     catalog_earned: 67.0
@@ -353,12 +355,12 @@ score:
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 80.9
     contract_governance: 4.5
     contract_quality: 45.3
-    developer_ergonomics: 88.1
+    developer_ergonomics: 88.4
     discoverability: 86.7
     operational_transparency: 85.7
   previous_composite: 68.1
@@ -372,8 +374,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

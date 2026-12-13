@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.4
-  scored_at: '2026-11-28'
+  score: 53.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 57
   human_in_the_loop: 8
@@ -61,55 +63,246 @@ apis:
   baseurl_source: declared
   description: The Access requests API from anpheros-com — 1 operation(s) for access requests.
   name: anpheros-com Access requests API
+  phrasing_intents:
+  - id: bc_authorize_oauth_bc_authorize_post
+    intent: Ask a patient to grant access to their records
+    question: How do I ask a patient to share their records with my app?
+  phrasing_ops: 1
   slug: anpheros-com-access-requests-api
 - baseURL: https://platform.anpheros.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Admin API from anpheros-com — 28 operation(s) for admin.
   name: anpheros-com Admin API
+  phrasing_intents:
+  - id: create_organization_admin_organizations_post
+    intent: Create an organization
+    question: How do I set up a new organization for my app?
+  - id: list_organizations_admin_organizations_get
+    intent: List organizations I belong to
+    question: Which organizations does my API key have access to?
+  - id: read_organization_admin_organizations__org_id__get
+    intent: Read an organization
+    question: What are the details of a specific organization?
+  - id: set_sso_admin_organizations__org_id__sso_put
+    intent: Link an organization to an SSO provider
+    question: How do I connect an organization to its SAML or OIDC single sign-on provider?
+  - id: sso_discover_admin_sso_discover_get
+    intent: Discover which SSO provider an email uses
+    question: Which single sign-on provider does a work email address belong to?
+  - id: verify_organization_admin_organizations__org_id__verify_post
+    intent: Mark an organization verified or DPA signed
+    question: How do I mark an organization as verified?
+  - id: create_project_admin_organizations__org_id__projects_post
+    intent: Create a project
+    question: How do I create a new project for my organization?
+  - id: list_projects_admin_organizations__org_id__projects_get
+    intent: List projects in an organization
+    question: What projects exist under an organization?
+  phrasing_ops: 35
   slug: anpheros-com-admin-api
 - baseURL: https://platform.anpheros.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Anpheros Search API from anpheros-com — 8 operation(s) for anpheros search.
   name: anpheros-com Anpheros Search API
+  phrasing_intents:
+  - id: health_search_v1_search_get
+    intent: Search symptoms, conditions and treatments
+    question: How do I find a condition or treatment by name, synonym or ICD-10 code?
+  - id: search_rare_v1_search_rare_get
+    intent: Check whether a condition is rare
+    question: Is a condition considered rare under EU rules?
+  - id: search_popular_v1_search_popular_get
+    intent: See popular and trending searches
+    question: What are the most popular health searches this week?
+  - id: health_term_v1_search__concept_id__get
+    intent: Look up one symptom, condition or treatment
+    question: How do I get the MedlinePlus summary for a condition?
+  - id: condition_terms_v1_terminology_conditions_get
+    intent: List conditions and their symptoms and treatments
+    question: Which symptoms and treatments are linked to a given condition?
+  - id: condition_term_v1_terminology_conditions__concept_id__get
+    intent: Look up a condition by concept ID
+    question: What does a specific condition concept ID mean in the terminology?
+  - id: treatment_terms_v1_terminology_treatments_get
+    intent: List treatments and their indications
+    question: Which indications are quoted from EMA and FDA labels for a treatment?
+  - id: treatment_term_v1_terminology_treatments__concept_id__get
+    intent: Look up a treatment by concept ID
+    question: What does a specific treatment concept ID mean in the terminology?
+  phrasing_ops: 8
   slug: anpheros-com-anpheros-search-api
 - baseURL: https://platform.anpheros.com
   baseurl_source: declared
   conformant_ops: 0
   description: The FHIR R4 API from anpheros-com — 18 operation(s) for fhir r4.
   name: anpheros-com FHIR R4 API
+  phrasing_intents:
+  - id: metadata_fhir_R4_metadata_get
+    intent: Get the FHIR R4 CapabilityStatement
+    question: What FHIR R4 resources and interactions does the Anpheros platform support?
+  - id: codesystem_lookup_fhir_R4_CodeSystem__lookup_get
+    intent: Look up a code in a FHIR CodeSystem
+    question: How do I get the display text for a code in a terminology system?
+  - id: conceptmap_translate_fhir_R4_ConceptMap__translate_get
+    intent: Translate a code between terminology systems
+    question: How do I map an ICD-10 code to its ICD-11 equivalent?
+  - id: valueset_expand_by_url_fhir_R4_ValueSet__expand_get
+    intent: Expand a value set by URL
+    question: How do I get all the codes included in a value set?
+  - id: search_fhir_R4_CodeSystem_get
+    intent: Search FHIR CodeSystem resources
+    question: Which terminology systems are available in the FHIR server?
+  - id: read_fhir_R4_CodeSystem__rid__get
+    intent: Read a FHIR CodeSystem resource
+    question: What is in a specific terminology system?
+  - id: search_fhir_R4_ValueSet_get
+    intent: Search FHIR ValueSet resources
+    question: Which value sets are available in the FHIR server?
+  - id: read_fhir_R4_ValueSet__rid__get
+    intent: Read a FHIR ValueSet resource
+    question: What codes does a specific value set include?
+  phrasing_ops: 21
   slug: anpheros-com-fhir-r4-api
 - baseURL: https://platform.anpheros.com
   baseurl_source: declared
   description: The ICD-10 to ICD-11 API from anpheros-com — 3 operation(s) for icd-10 to icd-11.
   name: anpheros-com ICD-10 to ICD-11 API
+  phrasing_intents:
+  - id: convert_v1_icd_10_to_11__code__get
+    intent: Translate an ICD-10 code to ICD-11
+    question: What ICD-11 code corresponds to a given ICD-10 code?
+  - id: search11_v1_icd_11_search_get
+    intent: Search ICD-11 codes and terms
+    question: How do I find ICD-11 codes by keyword?
+  - id: lookup11_v1_icd_11__code__get
+    intent: Look up one ICD-11 code
+    question: What does a specific ICD-11 code mean?
+  phrasing_ops: 3
   slug: anpheros-com-icd-10-to-icd-11-api
 - baseURL: https://platform.anpheros.com
   baseurl_source: declared
   description: The OAuth API from anpheros-com — 3 operation(s) for oauth.
   name: anpheros-com OAuth API
+  phrasing_intents:
+  - id: authorize_oauth_authorize_get
+    intent: Start an OAuth consent flow
+    question: How do I send a patient to the Anpheros consent screen?
+  - id: token_oauth_token_post
+    intent: Exchange an authorization code for tokens
+    question: How do I trade an authorization code for an access token?
+  - id: revoke_oauth_revoke_post
+    intent: Revoke an access or refresh token
+    question: How do I revoke a patient's access token?
+  phrasing_ops: 3
   slug: anpheros-com-oauth-api
 - baseURL: https://platform.anpheros.com
   baseurl_source: declared
   description: The Patient (me) API from anpheros-com — 16 operation(s) for patient (me).
   name: anpheros-com Patient (me) API
+  phrasing_intents:
+  - id: my_specialties_me_patients__patient_id__specialties_get
+    intent: List my records grouped by specialty
+    question: Which specialties are my records grouped under?
+  - id: my_patients_me_patients_get
+    intent: List my records and dependents'
+    question: Which records are linked to my patient account?
+  - id: my_grants_me_patients__patient_id__grants_get
+    intent: List who has access to a record
+    question: Who currently has access to a specific patient record?
+  - id: my_revoke_me_patients__patient_id__grants__grant_id__revoke_post
+    intent: Revoke an app's access to a record
+    question: How do I cut off an app's access to a patient record?
+  - id: my_access_log_me_patients__patient_id__grants__grant_id__access_log_get
+    intent: See what an app read or wrote
+    question: What did a specific app read or write to a record?
+  - id: create_link_me_patients__patient_id__shl_post
+    intent: Create a SMART Health Link (QR)
+    question: How do I generate a QR code that shares my summary with a clinic?
+  - id: list_links_me_patients__patient_id__shl_get
+    intent: List my SMART Health Links
+    question: Which SMART Health Links have I created for my record?
+  - id: revoke_link_me_patients__patient_id__shl__link_id__revoke_post
+    intent: Switch a SMART Health Link off
+    question: How do I deactivate a health link I created?
+  phrasing_ops: 18
   slug: anpheros-com-patient-me-api
 - baseURL: https://platform.anpheros.com
   baseurl_source: declared
   conformant_ops: 0
   description: The REST v1 API from anpheros-com — 36 operation(s) for rest v1.
   name: anpheros-com REST v1 API
+  phrasing_intents:
+  - id: list_patients_v1_patients_get
+    intent: List patients in a project
+    question: Which patients can my project see?
+  - id: create_patient_v1_patients_post
+    intent: Create a patient
+    question: How do I add a new patient to my project?
+  - id: read_patient_v1_patients__patient_id__get
+    intent: Read a patient
+    question: What demographics are stored for a patient?
+  - id: update_patient_v1_patients__patient_id__put
+    intent: Update a patient's demographics
+    question: How do I correct a patient's name or birth date?
+  - id: list_observations_v1_patients__patient_id__observations_get
+    intent: List a patient's observations
+    question: What vital signs or lab results are on file for a patient?
+  - id: create_observations_v1_patients__patient_id__observations_post
+    intent: Record an observation
+    question: How do I add a blood pressure reading for a patient?
+  - id: read_observations_v1_observations__item_id__get
+    intent: Read an observation
+    question: What value and date does a specific observation have?
+  - id: delete_observations_v1_observations__item_id__delete
+    intent: Delete an observation
+    question: How do I remove an erroneous observation?
+  phrasing_ops: 46
   slug: anpheros-com-rest-v1-api
 - baseURL: https://platform.anpheros.com
   baseurl_source: declared
   description: The SMART Health Links API from anpheros-com — 2 operation(s) for smart health links.
   name: anpheros-com SMART Health Links API
+  phrasing_intents:
+  - id: manifest_shl__link_id__post
+    intent: Send a SMART Health Link
+    question: How do I send a patient's records as a SMART Health Link?
+  - id: link_file_shl__link_id__file__token__get
+    intent: Download one document from a SMART Health Link
+    question: How do I download a single document from a SMART Health Link?
+  phrasing_ops: 2
   slug: anpheros-com-smart-health-links-api
 - baseURL: https://platform.anpheros.com
   baseurl_source: declared
   description: The Webhooks API from anpheros-com — 8 operation(s) for webhooks.
   name: anpheros-com Webhooks API
+  phrasing_intents:
+  - id: create_endpoint_v1_webhooks_post
+    intent: Register a webhook endpoint
+    question: How do I register a URL to receive Anpheros events?
+  - id: list_endpoints_v1_webhooks_get
+    intent: List webhook endpoints
+    question: Which webhook endpoints have I registered?
+  - id: event_types_v1_webhooks_event_types_get
+    intent: List webhook event types
+    question: What events can I subscribe to for webhooks?
+  - id: get_endpoint_v1_webhooks__endpoint_id__get
+    intent: Get a webhook endpoint
+    question: What URL and events does one webhook endpoint have?
+  - id: update_endpoint_v1_webhooks__endpoint_id__patch
+    intent: Update a webhook endpoint
+    question: Can I change the URL or events of an existing webhook?
+  - id: delete_endpoint_v1_webhooks__endpoint_id__delete
+    intent: Remove a webhook endpoint
+    question: How do I stop receiving events by removing a webhook?
+  - id: rotate_secret_v1_webhooks__endpoint_id__rotate_post
+    intent: Rotate a webhook endpoint's signing secret
+    question: How do I rotate the signing secret of a webhook endpoint?
+  - id: ping_v1_webhooks__endpoint_id__ping_post
+    intent: Send a test event to a webhook
+    question: Can I send a test event to my webhook endpoint?
+  phrasing_ops: 11
   slug: anpheros-com-webhooks-api
 artifact_total: 38
 common:
@@ -302,6 +495,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/anpheros-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/anpheros/agent-skills
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -397,12 +594,12 @@ overview: 'anpheros-com publishes 1 API contract, indexed on the [APIs.io](https
   The anpheros-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  anpheros-com''s developer surface includes sandbox, pricing, getting-started guide, documentation, authentication, support, API reference, and 33 more developer resources.'
+  anpheros-com''s developer surface includes sandbox, pricing, getting-started guide, documentation, authentication, support, API reference, and 34 more developer resources.'
 plans:
 - name: anpheros-com Plans Pricing
   plan_count: 4
   slug: anpheros-com-plans-pricing
-random_paper: 6
+random_paper: 24
 rate_limits:
 - limit_count: 5
   name: anpheros-com Rate Limits
@@ -427,7 +624,7 @@ scopes:
   summary_line: 11 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 62.1
+  composite: 61.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -442,9 +639,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.45
+    base: 59.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.14
+    uncapped: 61.08
   coverage:
     artifact_dirs: 44
     catalog_earned: 84.8
@@ -452,12 +649,12 @@ score:
     catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: -1.0
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
     contract_quality: 69.0
-    developer_ergonomics: 75.5
+    developer_ergonomics: 70.2
     discoverability: 66.7
     operational_transparency: 33.3
   needs_work:
@@ -466,7 +663,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 60.9
+  previous_composite: 62.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -483,8 +680,8 @@ score:
     regime: Health
     regime_id: health
     score: 28.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

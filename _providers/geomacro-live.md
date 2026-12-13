@@ -1,0 +1,294 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  dimensions:
+    agent_card: conformant
+    agent_skills: partial
+    agentic_access: derived
+    agentic_commerce: self
+    auth_clarity: false
+    cli: na
+    consent_identity: signal
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: derived
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: partial
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 32.6
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 1
+  human_in_the_loop: 0
+  name: Geomacro Agentic Access
+  operation_count: 5
+  slug: geomacro-live-agentic-access
+  summary_line: 5 operations · 1 acting
+api_count: 1
+apis:
+- baseURL: https://geomacro.live
+  baseurl_source: declared
+  description: The Finds API from Geomacro, for finds.
+  name: Geomacro Finds API
+  slug: geomacro-live-finds-api
+- baseURL: https://geomacro.live
+  baseurl_source: declared
+  description: The Health API from Geomacro, for health.
+  name: Geomacro Health API
+  slug: geomacro-live-health-api
+- baseURL: https://geomacro.live
+  baseurl_source: declared
+  description: The Payments API from Geomacro, for payments.
+  name: Geomacro Payments API
+  slug: geomacro-live-payments-api
+- baseURL: https://geomacro.live
+  baseurl_source: declared
+  description: The Risk Stream API from Geomacro, for risk stream.
+  name: Geomacro Risk Stream API
+  slug: geomacro-live-risk-stream-api
+artifact_total: 10
+common:
+- group: agent
+  href: https://artifacts.apis.io/geomacro-live/agentic-access/geomacro-live-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/geomacro-live-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/geomacro-live/plans/geomacro-live-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/geomacro-live-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/geomacro-live/rules/geomacro-live-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/geomacro-live-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/geomacro-live/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://geomacro.live/about#product-use
+- group: design
+  href: https://artifacts.apis.io/geomacro-live/errors/geomacro-live-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/geomacro-live-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/geomacro-live/conformance/geomacro-live-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/geomacro-live-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/geomacro-live/llms/geomacro-live-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/geomacro-live-llms.txt
+- group: other
+  href: https://artifacts.apis.io/geomacro-live/a2a/geomacro-live-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/geomacro-live-a2a.yml
+- group: auth
+  href: https://artifacts.apis.io/geomacro-live/well-known/geomacro-live-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/geomacro-live-security.txt
+- group: agent
+  href: https://artifacts.apis.io/geomacro-live/well-known/geomacro-live-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/geomacro-live-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/geomacro-live/hosts/geomacro-live-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/geomacro-live-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/geomacro-live/vendors/geomacro-live-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/geomacro-live-vendors.yml
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://geomacro.live/roadmap
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://geomacro.live/pricing
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://geomacro.live/llms.txt
+- group: auth
+  href: https://artifacts.apis.io/geomacro-live/security/geomacro-live-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/geomacro-live-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/geomacro-live/security/geomacro-live-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/geomacro-live-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://geomacro.live
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://geomacro.live/docs
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://geomacro.live/.well-known/agent-skills/index.json
+created: '2026-12-02'
+description: Geomacro is a global intelligence platform delivering geopolitical, macroeconomic, foreign‑exchange and critical‑minerals risk insights. It provides structured data and analysis for human decision‑making and AI agents, enabling users to explore trends, ask questions and integrate findings into applications. The service aims to surface what changed in the world and why it matters, supporting risk‑aware strategies across finance, policy and industry.
+image: https://geomacro.live/og-image-v2.png
+layout: provider
+modified: '2026-12-02'
+name: Geomacro
+nav: Providers
+network: true
+overview: 'Geomacro publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Finds API, Health API, Payments API, and 1 more. Tagged areas include Company, Geopolitics, Macroeconomics, Critical Minerals, and Risk Intelligence.
+
+
+  The Geomacro catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  Geomacro''s developer surface includes pricing, API reference, documentation, and 18 more developer resources.'
+plans:
+- name: Geomacro Plans Pricing
+  plan_count: 3
+  slug: geomacro-live-plans-pricing
+random_paper: 6
+rules:
+- authorship: generated
+  effective_rule_count: 80
+  extends:
+  - spectral:oas
+  name: Geomacro API Rules
+  rule_count: 39
+  severity_counts:
+    error: 37
+    hint: 0
+    info: 1
+    warn: 1
+  slug: geomacro-live-rules
+score:
+  band: thin
+  composite: 34.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.37
+  coverage:
+    artifact_dirs: 16
+    catalog_earned: 53.5
+    catalog_earned_first_party: 12.0
+    catalog_gap: 61.5
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.8
+  facets:
+    access_clarity: 34.0
+    contract_governance: 18.2
+    contract_quality: 48.0
+    developer_ergonomics: 18.0
+    discoverability: 83.9
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.2
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 4
+    skills: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 16.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/geomacro-live/geomacro-live-2026-12-08T211804.png
+security:
+- kind: domain-security
+  name: Geomacro Domain Security
+  slug: geomacro-live-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Geomacro Vulnerability Disclosure
+  slug: geomacro-live-vulnerability-disclosure
+  summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: geomacro-live-evaluate-usdc-risk-gate
+  slug: geomacro-live-evaluate-usdc-risk-gate
+slug: geomacro-live
+tags:
+- Company
+- Geopolitics
+- Macroeconomics
+- Critical Minerals
+- Risk Intelligence
+website: https://geomacro.live
+---

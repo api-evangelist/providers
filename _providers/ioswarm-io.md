@@ -16,8 +16,9 @@ agent_readiness:
     agent_card: near-conformant
     agent_skills: false
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-28'
+  score: 35.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 1
@@ -103,6 +105,11 @@ apis:
   slug: ioswarm-io-x402-api
 artifact_total: 19
 common:
+- group: other
+  href: https://artifacts.apis.io/ioswarm-io/capabilities/ioswarm-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ioswarm-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/ioswarm-io/agentic-access/ioswarm-io-agentic-access.yml
   title: ''
@@ -223,8 +230,8 @@ overview: 'Swarmio publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Swarmio catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Swarmio''s developer surface includes authentication and 17 more developer resources.'
-random_paper: 17
+  Swarmio''s developer surface includes authentication and 18 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -255,11 +262,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.82
+    base: 31.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.64
+    uncapped: 31.58
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 59.2
     catalog_earned_first_party: 0.0
     catalog_gap: 55.9
@@ -270,7 +277,7 @@ score:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 63.6
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 75.0
     operational_transparency: 0.0
   previous_composite: 31.6
@@ -289,12 +296,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/ioswarm-io/ioswarm-io-2026-12-08T221156.png
 security:
 - kind: authentication
   name: Swarmio Authentication

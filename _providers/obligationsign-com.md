@@ -1,9 +1,9 @@
 ---
 access_model:
   confidence: medium
-  label: Free
+  label: Free trial
   onboarding: unknown
-  pricing: free
+  pricing: free-trial
   public: false
   source:
   - plans
@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.3
-  scored_at: '2026-11-28'
+  score: 43.1
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API for Obligationsign platform as described in documentation.
@@ -186,6 +188,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/obligationsign-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://obligationsign.com/.well-known/agent-skills/index.json
 created: '2026-10-30'
 description: ObligationSign provides governance infrastructure for autonomous AI systems, offering cryptographic accountability and immutable proof of decisions. Their platform includes hardware-backed signing, consensus protocols, and a dashboard for real-time risk monitoring, targeting sectors like supply chain, finance, cybersecurity, and infrastructure.
 json_schemas:
@@ -214,12 +220,12 @@ overview: 'obligationsign-com is listed with 2 APIs on the [APIs.io](https://api
   The obligationsign-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  obligationsign-com''s developer surface includes changelog, authentication, documentation, getting-started guide, pricing, and 23 more developer resources.'
+  obligationsign-com''s developer surface includes changelog, authentication, documentation, getting-started guide, pricing, and 24 more developer resources.'
 plans:
 - name: obligationsign-com Plans Pricing
   plan_count: 6
   slug: obligationsign-com-plans-pricing
-random_paper: 15
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -235,7 +241,7 @@ rules:
   slug: obligationsign-com-rules
 score:
   band: developing
-  composite: 42.9
+  composite: 44.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -244,9 +250,9 @@ score:
       mean: 15.1
       score: 29.1
       weight: 0.15
-    base: 40.76
+    base: 42.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.86
+    uncapped: 44.12
   coverage:
     artifact_dirs: 22
     catalog_earned: 61.0
@@ -254,12 +260,12 @@ score:
     catalog_gap: 54.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 63.8
     contract_governance: 33.3
-    contract_quality: 20.8
-    developer_ergonomics: 40.5
+    contract_quality: 21.6
+    developer_ergonomics: 45.8
     discoverability: 66.7
     operational_transparency: 31.0
   needs_work:
@@ -272,7 +278,7 @@ score:
   provenance:
     conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 1
       marker_coverage: 100.0
       total: 1
@@ -283,8 +289,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

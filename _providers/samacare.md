@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The private integration API behind the SamaCare prior authorization platform, used for two-way exchange of patient demographic data, clinical documentation and prior authorization status between SamaC
@@ -179,7 +181,7 @@ plans:
 - name: SamaCare Plans Pricing
   plan_count: 0
   slug: samacare-plans-pricing
-random_paper: 23
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: SamaCare Rate Limits
@@ -195,9 +197,9 @@ score:
       mean: 12.1
       score: 17.6
       weight: 0.15
-    base: 21.52
+    base: 21.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.35
+    uncapped: 22.27
   coverage:
     artifact_dirs: 19
     catalog_earned: 37.0
@@ -210,7 +212,7 @@ score:
     access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 73.2
     operational_transparency: 4.8
   previous_composite: 22.3
@@ -227,8 +229,8 @@ score:
     regime: Health
     regime_id: health
     score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

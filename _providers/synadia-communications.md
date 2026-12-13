@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.4
-  scored_at: '2026-11-28'
+  score: 36.2
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - baseURL: https://cloud.synadia.com/api
@@ -1099,6 +1101,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/synadia-communications-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.synadia.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://synadia.com/.well-known/agent-skills/index.json
 created: '2026-08-29'
 description: 'Synadia Communications, Inc. is the creator and primary maintainer of NATS.io, the CNCF connectivity and messaging system, and sells the commercial platform built on it. Its products are Synadia Cloud (fully managed, globally distributed NATS with a REST control-plane API and an HTTP Gateway that exposes NATS key-value, object store, publish, request and subscribe over plain HTTP), Synadia Platform / Control Plane (self-hosted management, security and observability for NATS deployments on Kubernetes or Docker), Synadia Connect (managed connectors bridging NATS to external data systems), Synadia Insights (NATS monitoring and 143 automated audit checks), and Synadia Protect (a policy-enforcing security gateway for NATS traffic). The company positions NATS as the connectivity fabric for agentic AI, edge and distributed systems, and publishes an unusually complete machine-readable surface for agents: an llms.txt site index, Markdown twins of every page, an RFC 9727 API catalog,
   and a registry of provider-authored Agent Skills.'
@@ -1122,7 +1132,7 @@ overview: 'Synadia Communications publishes 2 API contracts, indexed on the [API
   The Synadia Communications catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Synadia Communications'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 36 more developer resources.'
+  Synadia Communications'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 38 more developer resources.'
 plans:
 - name: Synadia Communications Plans Pricing
   plan_count: 5
@@ -1130,7 +1140,7 @@ plans:
 - name: Synadia Communications Price Estimates
   plan_count: 0
   slug: synadia-communications-price-estimates
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Synadia Communications Rate Limits
@@ -1165,9 +1175,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 67.71
+    base: 67.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.25
+    uncapped: 72.31
   coverage:
     artifact_dirs: 38
     catalog_earned: 56.5
@@ -1180,7 +1190,7 @@ score:
     access_clarity: 93.6
     contract_governance: 31.8
     contract_quality: 63.7
-    developer_ergonomics: 85.7
+    developer_ergonomics: 86.0
     discoverability: 83.9
     operational_transparency: 28.6
   previous_composite: 72.3
@@ -1199,8 +1209,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

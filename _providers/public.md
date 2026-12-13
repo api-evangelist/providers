@@ -12,13 +12,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-11-28'
+  score: 30.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: REST API for programmatic trading on Public — manage brokerage accounts, pull portfolio and transaction history, retrieve market data (quotes, bars, option chains, greeks), and place, replace, and can
@@ -188,6 +190,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/public-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/publicdotcom/claw-skill-public-dot-com
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/publicdotcom/publicdotcom-perplexity-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/publicdotcom/publicdotcom-agent-skill
 created: '2026-07-17'
 description: Public (Public Holdings, Inc.) is a multi-asset investing platform where people can trade stocks, ETFs, options, index options, crypto, bonds, and treasuries, and hold IRAs, direct indexing, high-yield cash, and margin in one account. Public positions itself as an "agentic brokerage" and ships a public Trading API (api.public.com) that lets developers programmatically manage accounts, pull market data, and place equity, crypto, and options orders with commission-free execution and options rebates. It also operates a hosted, OAuth-secured MCP server (mcp.public.com) so AI assistants like Claude and ChatGPT can query portfolios and trade on a user's behalf, alongside an official Python SDK, command-line interface, and Postman collection. Backed by Accel.
 image: https://public.com/favicon.ico
@@ -203,16 +217,16 @@ network: true
 overview: 'Public is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Investing, Brokerage, and Trading.
 
 
-  Public''s developer surface includes documentation, getting-started guide, changelog, signup flow, pricing, support, engineering blog, and 23 more developer resources.'
-random_paper: 15
+  Public''s developer surface includes documentation, getting-started guide, changelog, signup flow, pricing, support, engineering blog, and 26 more developer resources.'
+random_paper: 23
 scopes:
 - name: Public Scopes
   scope_count: 4
   slug: public-scopes
   summary_line: 4 scopes
 score:
-  band: thin
-  composite: 37.9
+  band: developing
+  composite: 39.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -221,9 +235,9 @@ score:
       mean: 20.6
       score: 32.4
       weight: 0.15
-    base: 36.17
+    base: 37.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.94
+    uncapped: 39.34
   coverage:
     artifact_dirs: 22
     catalog_earned: 37.0
@@ -231,12 +245,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.4
   facets:
     access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 69.0
+    developer_ergonomics: 76.0
     discoverability: 75.0
     operational_transparency: 19.0
   previous_composite: 37.9
@@ -249,8 +263,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 32.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Instrumentl's authenticated remote Model Context Protocol (MCP) server, exposing the grant-management platform to AI agents. Access is gated by OAuth 2.0 (authorization code + PKCE, dynamic client reg
@@ -185,7 +187,7 @@ overview: 'Instrumentl is listed with 1 API on the [APIs.io](https://apis.io/) n
 
 
   Instrumentl''s developer surface includes authentication, support, engineering blog, pricing, signup flow, and 21 more developer resources.'
-random_paper: 25
+random_paper: 17
 scopes:
 - name: Instrumentl Scopes
   scope_count: 2
@@ -202,9 +204,9 @@ score:
       mean: 15.1
       score: 35.3
       weight: 0.15
-    base: 24.3
+    base: 24.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.33
+    uncapped: 27.25
   coverage:
     artifact_dirs: 19
     catalog_earned: 37.0
@@ -217,7 +219,7 @@ score:
     access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 75.0
     operational_transparency: 21.4
   previous_composite: 27.3
@@ -229,8 +231,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

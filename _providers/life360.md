@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-28'
+  score: 29.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -62,6 +64,11 @@ apis:
   slug: life360-product-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/life360/capabilities/life360-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/life360-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/life360/skills/_index.yml
   title: ''
@@ -234,6 +241,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/life360-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://life360.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.life360.com/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: Life360 is a family safety platform built around a location-sharing mobile app for iOS and Android, offering real-time member location, Place Alerts, location history, driving safety scores and trip history, crash detection, SOS alerts and emergency dispatch, plus digital safety features such as identity theft protection and dark web monitoring. Its hardware line, following the acquisitions of Tile and Jiobit, spans Tile Mate, Pro, Slim and Sticker Bluetooth item trackers and a cellular GPS pet tracker, sold direct and through Amazon, Best Buy, Target and Walmart. The service is sold as Free, Silver, Gold and Platinum membership tiers. Life360 publishes no developer portal, no SDKs and no partner/location API — its only machine-readable surface is an agent-facing one (llms.txt, an ai-plugin manifest whose advertised OpenAPI (a 4-operation product-catalog spec at www.life360.com/openapi-spec.json) resolves, and Content-Signal directives in robots.txt). This profile is maintained
   in the API Evangelist network for company discovery and monitoring.
@@ -266,12 +281,12 @@ overview: 'Life360 publishes 2 API contracts, indexed on the [APIs.io](https://a
   The Life360 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Life360''s developer surface includes support, engineering blog, pricing, signup flow, and 33 more developer resources.'
+  Life360''s developer surface includes support, engineering blog, pricing, signup flow, and 36 more developer resources.'
 plans:
 - name: Life360 Plans Pricing
   plan_count: 4
   slug: life360-plans-pricing
-random_paper: 23
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Life360 Rate Limits
@@ -291,7 +306,7 @@ rules:
   slug: life360-rules
 score:
   band: developing
-  composite: 48.2
+  composite: 48.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -300,25 +315,25 @@ score:
       mean: 15.1
       score: 24.5
       weight: 0.15
-    base: 46.76
+    base: 46.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.17
+    uncapped: 48.13
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 40
     catalog_earned: 73.4
     catalog_earned_first_party: 12.0
     catalog_gap: 41.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -0.1
   facets:
     access_clarity: 80.9
     contract_governance: 33.3
     contract_quality: 56.1
-    developer_ergonomics: 8.9
+    developer_ergonomics: 8.7
     discoverability: 76.8
     operational_transparency: 23.8
-  previous_composite: 46.9
+  previous_composite: 48.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -335,8 +350,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

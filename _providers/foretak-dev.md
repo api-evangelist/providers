@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-11-28'
+  score: 39.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -62,6 +64,11 @@ apis:
   slug: foretak-dev-meta-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/foretak-dev/capabilities/foretak-dev-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/foretak-dev-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/foretak-dev/agentic-access/foretak-dev-agentic-access.yml
   title: ''
@@ -179,7 +186,7 @@ overview: 'Foretak.dev publishes 1 API contract, indexed on the [APIs.io](https:
   The Foretak.dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Foretak.dev''s developer surface includes documentation and 16 more developer resources.'
+  Foretak.dev''s developer surface includes documentation and 17 more developer resources.'
 random_paper: 20
 rules:
 - authorship: generated
@@ -205,11 +212,11 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 39.8
+    base: 39.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.44
+    uncapped: 39.4
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 37.3
@@ -220,7 +227,7 @@ score:
     access_clarity: 34.8
     contract_governance: 35.6
     contract_quality: 67.5
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 73.2
     operational_transparency: 19.0
   jurisdiction:
@@ -260,13 +267,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/foretak-dev/foretak-dev-2026-12-08T210427.png
 security:
 - kind: domain-security
   name: Foretak.dev Domain Security

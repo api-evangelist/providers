@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.9
-  scored_at: '2026-11-28'
+  score: 20.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://http.ingest.getuserfeedback.com
@@ -52,6 +54,11 @@ apis:
   slug: getuserfeedback-com-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/getuserfeedback-com/capabilities/getuserfeedback-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/getuserfeedback-com-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/getuserfeedback-com/plans/getuserfeedback-com-plans-pricing.yml
   title: ''
@@ -142,6 +149,10 @@ common:
   title: ''
   type: Website
   url: https://getuserfeedback.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/getuserfeedback/agent-plugin
 coverage:
   checked: '2026-11-10'
   detail: Documentation pages are rendered via JavaScript and no machine‑readable OpenAPI spec is available.
@@ -182,12 +193,12 @@ overview: 'GetUserFeedback is listed with 1 API on the [APIs.io](https://apis.io
   The GetUserFeedback catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  GetUserFeedback''s developer surface includes authentication, pricing, getting-started guide, documentation, engineering blog, API reference, and 14 more developer resources.'
+  GetUserFeedback''s developer surface includes authentication, pricing, getting-started guide, documentation, engineering blog, API reference, and 16 more developer resources.'
 plans:
 - name: GetUserFeedback Plans Pricing
   plan_count: 3
   slug: getuserfeedback-com-plans-pricing
-random_paper: 12
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -203,7 +214,7 @@ rules:
   slug: getuserfeedback-com-rules
 score:
   band: thin
-  composite: 37.3
+  composite: 38.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -212,22 +223,22 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 36.77
+    base: 37.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.29
+    uncapped: 38.33
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 68.8
     catalog_earned_first_party: 12.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 23.9
-    developer_ergonomics: 42.9
+    developer_ergonomics: 48.1
     discoverability: 66.1
     operational_transparency: 4.8
   previous_composite: 37.3
@@ -245,13 +256,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/getuserfeedback-com/getuserfeedback-com-2026-12-08T212235.png
 security:
 - kind: authentication
   name: GetUserFeedback Authentication

@@ -35,6 +35,11 @@ apis:
   slug: drawscheduleworks-com-mcp-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/drawscheduleworks-com/capabilities/drawscheduleworks-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/drawscheduleworks-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/drawscheduleworks-com/agentic-access/drawscheduleworks-com-agentic-access.yml
   title: ''
@@ -167,7 +172,7 @@ overview: 'DrawScheduleWorks publishes 1 API contract, indexed on the [APIs.io](
   The DrawScheduleWorks catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  DrawScheduleWorks'' developer surface includes support, pricing, authentication, and 21 more developer resources.'
+  DrawScheduleWorks'' developer surface includes support, pricing, authentication, and 22 more developer resources.'
 plans:
 - name: DrawScheduleWorks Plans Pricing
   plan_count: 2

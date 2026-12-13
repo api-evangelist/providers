@@ -4,7 +4,7 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  generated: '2026-11-28'
+  generated: '2026-12-11'
   label: Freemium · Open access
   method: derived
   onboarding: open
@@ -28,7 +28,7 @@ modified: '2026-08-27'
 name: Haystack
 nav: Providers
 network: true
-random_paper: 23
+random_paper: 3
 slug: haystack-archived
 tags:
 - Company

@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 2
@@ -221,6 +223,10 @@ common:
   title: ''
   type: Portal
   url: https://developer.ford.com/
+- group: start
+  title: ''
+  type: Portal
+  url: https://developerportal.ford.com/
 - group: commercial
   title: ''
   type: TermsOfService
@@ -327,12 +333,12 @@ overview: 'Ford publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The Ford catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ford''s developer surface includes engineering blog, authentication, developer portal, documentation, support, and 22 more developer resources.'
+  Ford''s developer surface includes engineering blog, authentication, developer portal, documentation, support, and 23 more developer resources.'
 plans:
 - name: Ford Plans Pricing
   plan_count: 0
   slug: ford-plans-pricing
-random_paper: 11
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Ford Rate Limits
@@ -357,14 +363,14 @@ scopes:
   summary_line: 14 scopes
 score:
   band: thin
-  composite: 29.1
+  composite: 29.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.59
+      contribution: 2.94
       facet: regulatory
-      mean: 15.1
-      score: 32.4
+      mean: 13.2
+      score: 32.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -372,9 +378,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 27.24
+    base: 27.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.13
+    uncapped: 29.3
   coverage:
     artifact_dirs: 30
     catalog_earned: 41.5
@@ -382,12 +388,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 10.6
     contract_governance: 47.0
     contract_quality: 14.3
-    developer_ergonomics: 38.1
+    developer_ergonomics: 37.2
     discoverability: 64.3
     operational_transparency: 14.3
   previous_composite: 29.1
@@ -402,12 +408,12 @@ score:
     mcp: derived
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 32.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    matched_via: tags
+    regime: Energy & Utilities
+    regime_id: energy_utilities
+    score: 32.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -436,5 +442,16 @@ tags:
 - Telematics
 - Electric Vehicles
 - Fleet Management
+- Vehicle Data
+- Vehicle Health
+- Remote Commands
+- OEM
+- Mobility
+- Ford Pro
+- Ford Connect
+- Blue Cruise
+- EV Charging
+- Phone As A Key
+- Sync
 website: https://www.ford.com/
 ---

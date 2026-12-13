@@ -4,6 +4,6 @@ layout: provider
 name: driveniq
 nav: Providers
 network: true
-random_paper: 8
+random_paper: 26
 slug: driveniq
 ---

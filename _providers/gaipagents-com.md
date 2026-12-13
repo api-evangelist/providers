@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: deployed
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.3
-  scored_at: '2026-11-28'
+  score: 32.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 0
@@ -95,8 +97,13 @@ apis:
   description: Answers read from GAIP's dated record of what was published, as indexed, each with a receipt.
   name: gaipagents-com The record API
   slug: gaipagents-com-the-record-api
-artifact_total: 17
+artifact_total: 16
 common:
+- group: other
+  href: https://artifacts.apis.io/gaipagents-com/capabilities/gaipagents-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/gaipagents-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/gaipagents-com/agentic-access/gaipagents-com-agentic-access.yml
   title: ''
@@ -247,6 +254,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/gaipagents-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://gaipagents.com/.well-known/agent-skills/index.json
 created: '2026-10-29'
 description: GAIP (Governed Agentic Intelligence Platform) provides a public, read‑only API that records and serves dated evidence of AI agents, MCP servers, and online shops. It offers OpenAPI 3.1 specification, MCP and A2A JSON‑RPC endpoints, and a suite of discovery documents (agent‑card, AI catalog, llms.txt). The service is free, requires no authentication, and returns signed receipts for queries, enabling transparent verification of published data. Operated by GAIP, the platform aims to foster trustworthy AI interoperability.
 image: https://www.gaipagents.com/erc8004/images/gaip.svg
@@ -266,12 +277,12 @@ overview: 'gaipagents-com publishes 1 API contract, indexed on the [APIs.io](htt
   The gaipagents-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  gaipagents-com''s developer surface includes changelog, pricing, getting-started guide, documentation, API reference, and 27 more developer resources.'
+  gaipagents-com''s developer surface includes changelog, pricing, getting-started guide, documentation, API reference, and 29 more developer resources.'
 plans:
 - name: gaipagents-com Plans Pricing
   plan_count: 0
   slug: gaipagents-com-plans-pricing
-random_paper: 19
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: gaipagents-com Rate Limits
@@ -289,21 +300,16 @@ rules:
     info: 1
     warn: 1
   slug: gaipagents-com-rules
-scopes:
-- name: gaipagents-com Scopes
-  scope_count: 0
-  slug: gaipagents-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 45.3
+  composite: 43.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.51
+      contribution: 1.14
       facet: regulatory
       mean: 15.1
-      score: 31.8
+      score: 22.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -311,22 +317,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.54
+    base: 43.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.34
+    uncapped: 43.79
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 47.8
     catalog_earned_first_party: 0.0
     catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
     access_clarity: 38.3
     contract_governance: 22.0
     contract_quality: 55.1
-    developer_ergonomics: 39.9
+    developer_ergonomics: 39.0
     discoverability: 83.9
     operational_transparency: 23.8
   needs_work:
@@ -350,9 +356,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 22.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

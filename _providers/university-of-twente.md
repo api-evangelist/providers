@@ -11,19 +11,20 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: documented
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,15 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-28'
+  score: 35.8
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: University of Twente Agentic Access
+  operation_count: 6
+  slug: university-of-twente-agentic-access
+  summary_line: 6 operations
 api_count: 1
 apis:
 - baseURL: https://energyapi.utwente.nl
@@ -78,8 +87,72 @@ apis:
   description: The Dashboard API from University of Twente — 1 operation(s) for dashboard.
   name: University of Twente Dashboard API
   slug: university-of-twente-dashboard-api
-artifact_total: 30
+artifact_total: 32
 common:
+- group: agent
+  href: https://artifacts.apis.io/university-of-twente/agentic-access/university-of-twente-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/university-of-twente-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/university-of-twente/rules/university-of-twente-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/university-of-twente-rules.yml
+- group: design
+  href: https://artifacts.apis.io/university-of-twente/rules/university-of-twente-openapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/university-of-twente-openapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/university-of-twente/json-ld/university-of-twente-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/university-of-twente-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/university-of-twente/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/university-of-twente/data-model/university-of-twente-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/university-of-twente-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/university-of-twente/errors/university-of-twente-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/university-of-twente-problem-types.yml
+- group: auth
+  href: https://artifacts.apis.io/university-of-twente/well-known/university-of-twente-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/university-of-twente-security.txt
+- group: agent
+  href: https://artifacts.apis.io/university-of-twente/well-known/university-of-twente-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/university-of-twente-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-twente/hosts/university-of-twente-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/university-of-twente-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/university-of-twente/integrations/university-of-twente-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/university-of-twente-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-twente/vendors/university-of-twente-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/university-of-twente-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.utwente.nl/en/News
 - group: company
   title: ''
   type: Website
@@ -254,6 +327,9 @@ json_schemas:
 - name: Saving
   property_count: 5
   slug: saving
+- name: Dashboard
+  property_count: 3
+  slug: university-of-twente-dashboard
 jsonld:
 - class_count: 16
   name: University Of Twente Context
@@ -267,15 +343,15 @@ network: true
 overview: 'University of Twente publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Energy API, Dashboard API, and 8 more. Tagged areas include University, Higher Education, Education, Technical University, and Netherlands.
 
 
-  The University of Twente catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The University of Twente catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  University of Twente''s developer surface includes API reference, documentation, support, engineering blog, and 25 more developer resources.'
+  University of Twente''s developer surface includes API reference, documentation, support, engineering blog, and 38 more developer resources.'
 plans:
 - name: University of Twente Plans Pricing
   plan_count: 2
   slug: university-of-twente-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 1
   name: University of Twente Rate Limits
@@ -292,39 +368,46 @@ rules:
     info: 4
     warn: 6
   slug: university-of-twente-openapi-spectral-rules
-scopes:
-- name: University of Twente Scopes
-  scope_count: 0
-  slug: university-of-twente-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+- authorship: generated
+  effective_rule_count: 77
+  extends:
+  - spectral:oas
+  name: University of Twente API Rules
+  rule_count: 36
+  severity_counts:
+    error: 34
+    hint: 0
+    info: 1
+    warn: 1
+  slug: university-of-twente-rules
 score:
   band: developing
-  composite: 46.5
+  composite: 47.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.44
+      contribution: 2.97
       facet: regulatory
       mean: 18.4
-      score: 48.0
+      score: 38.2
       weight: 0.15
-    base: 42.07
+    base: 44.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.51
+    uncapped: 47.85
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 53.9
+    artifact_dirs: 38
+    catalog_earned: 55.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 61.1
+    catalog_gap: 59.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 36.2
-    contract_governance: 31.8
+    contract_governance: 35.6
     contract_quality: 59.9
-    developer_ergonomics: 35.7
-    discoverability: 64.3
+    developer_ergonomics: 41.2
+    discoverability: 76.8
     operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -336,20 +419,23 @@ score:
     - europe
   previous_composite: 46.5
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 100.0
       total: 2
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 48.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 38.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

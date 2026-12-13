@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: The Solaris REST API for embedded banking, cards, payments (SEPA), KYC/KYB identity, and lending. OAuth2 client-credentials auth; HMAC-signed webhooks.
@@ -216,7 +218,7 @@ overview: 'Solaris is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
 
 
   Solaris'' developer surface includes engineering blog, documentation, API reference, getting-started guide, support, changelog, authentication, and 24 more developer resources.'
-random_paper: 11
+random_paper: 9
 scopes:
 - name: Solaris Scopes
   scope_count: 1
@@ -224,7 +226,7 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: developing
-  composite: 49.5
+  composite: 49.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -233,9 +235,9 @@ score:
       mean: 19.5
       score: 39.3
       weight: 0.15
-    base: 46.51
+    base: 46.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.48
+    uncapped: 49.18
   coverage:
     artifact_dirs: 23
     catalog_earned: 46.0
@@ -243,12 +245,12 @@ score:
     catalog_gap: 69.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 23.4
     contract_governance: 18.2
     contract_quality: 50.6
-    developer_ergonomics: 64.3
+    developer_ergonomics: 62.8
     discoverability: 73.2
     operational_transparency: 52.4
   jurisdiction:
@@ -277,8 +279,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 39.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

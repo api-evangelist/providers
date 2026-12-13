@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.1
-  scored_at: '2026-11-28'
+  score: 41.3
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Octocrawl REST API for scraping, mapping, crawling and batch jobs.
@@ -55,8 +57,13 @@ apis:
   description: 'octocrawl-dev API as documented publicly: 31 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: octocrawl-dev API
   slug: octocrawl-dev-api
-artifact_total: 16
+artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/octocrawl-dev/capabilities/octocrawl-dev-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/octocrawl-dev-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/octocrawl-dev/rate-limits/octocrawl-dev-rate-limits.yml
   title: ''
@@ -272,12 +279,12 @@ overview: 'octocrawl-dev is listed with 2 APIs on the [APIs.io](https://apis.io/
   The octocrawl-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  octocrawl-dev''s developer surface includes CLI, changelog, authentication, documentation, engineering blog, API reference, and 29 more developer resources.'
+  octocrawl-dev''s developer surface includes CLI, changelog, authentication, documentation, engineering blog, API reference, and 30 more developer resources.'
 plans:
 - name: octocrawl-dev Plans Pricing
   plan_count: 0
   slug: octocrawl-dev-plans-pricing
-random_paper: 12
+random_paper: 22
 rate_limits:
 - limit_count: 3
   name: octocrawl-dev Rate Limits
@@ -295,40 +302,35 @@ rules:
     info: 1
     warn: 1
   slug: octocrawl-dev-rules
-scopes:
-- name: octocrawl-dev Scopes
-  scope_count: 0
-  slug: octocrawl-dev-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 45.7
+  band: thin
+  composite: 38.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: -0.06
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 14.7
       weight: 0.15
-    base: 43.7
+    base: 38.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.7
+    uncapped: 38.37
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -7.3
   facets:
-    access_clarity: 42.6
+    access_clarity: 34.0
     contract_governance: 22.0
     contract_quality: 28.9
-    developer_ergonomics: 61.2
+    developer_ergonomics: 48.1
     discoverability: 75.0
-    operational_transparency: 42.9
+    operational_transparency: 35.7
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -350,10 +352,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 14.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

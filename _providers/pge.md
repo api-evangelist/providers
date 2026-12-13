@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.7
-  scored_at: '2026-11-28'
+  score: 37.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -61,31 +63,76 @@ apis:
   baseurl_source: declared
   description: Application Information endpoints
   name: Pacific Gas and Electric Application Information API
+  phrasing_intents:
+  - id: findApplicationInformations
+    intent: List application information records
+    question: What application information records have been published recently?
+  - id: getApplicationInformation
+    intent: Get an application information record
+    question: How do I look up one application information record by its ID?
+  phrasing_ops: 2
   slug: pge-applicationinformation-api
 - baseURL: https://api.pge.com/GreenButtonConnect/espi/1_1/resource
   baseurl_source: declared
   description: Authorization endpoints
   name: Pacific Gas and Electric Authorization API
+  phrasing_intents:
+  - id: findAuthorizations
+    intent: List data access authorizations
+    question: Which customers have granted me data access through Green Button?
+  - id: getAuthorization
+    intent: Get one data access authorization
+    question: How do I look up a single authorization by ID?
+  phrasing_ops: 2
   slug: pge-authorization-api
 - baseURL: https://api.pge.com/GreenButtonConnect/espi/1_1/resource
   baseurl_source: declared
   description: Batch data transfer endpoints
   name: Pacific Gas and Electric Batch API
+  phrasing_intents:
+  - id: downloadBulkData
+    intent: Download a bulk transfer of Green Button data
+    question: How do I download a bulk transfer of energy data from PG&E?
+  phrasing_ops: 1
   slug: pge-batch-api
 - baseURL: https://api.pge.com/GreenButtonConnect/espi/1_1/resource
   baseurl_source: declared
   description: Usage Point endpoints
   name: Pacific Gas and Electric Usage Point API
+  phrasing_intents:
+  - id: findUsagePoints
+    intent: List usage points
+    question: Which meters or usage points does a customer have?
+  - id: getUsagePoint
+    intent: Get a usage point
+    question: How do I look up one usage point by ID?
+  phrasing_ops: 2
   slug: pge-usagepoint-api
 - baseURL: https://api.pge.com/datacustodian/oauth/v2
   baseurl_source: declared
   description: Manage data subscriptions for customer accounts.
   name: Pacific Gas and Electric Subscriptions API
+  phrasing_intents:
+  - id: listSubscriptions
+    intent: List Green Button data subscriptions
+    question: Which data subscriptions have I authorized for Green Button data access?
+  phrasing_ops: 1
   slug: pge-subscriptions-api
 - baseURL: https://api.pge.com/datacustodian/oauth/v2
   baseurl_source: declared
   description: Retrieve energy usage interval data.
   name: Pacific Gas and Electric Usage API
+  phrasing_intents:
+  - id: listUsagePoints
+    intent: List a customer's usage points
+    question: Which meters or gas points does a customer have?
+  - id: listMeterReadings
+    intent: List meter readings for a usage point
+    question: What electricity or gas usage readings are available for a meter?
+  - id: listIntervalBlocks
+    intent: List interval blocks of a meter reading
+    question: What interval-by-interval energy consumption does a meter reading contain?
+  phrasing_ops: 3
   slug: pge-usage-api
 artifact_total: 21
 asyncapis:
@@ -307,7 +354,7 @@ overview: 'Pacific Gas and Electric publishes 3 API contracts, indexed on the [A
 
 
   Pacific Gas and Electric''s developer surface includes authentication, documentation, engineering blog, API reference, getting-started guide, support, signup flow, and 35 more developer resources.'
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 3
   name: Pacific Gas and Electric Rate Limits
@@ -336,7 +383,7 @@ scopes:
   summary_line: 21 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 57.8
+  composite: 57.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -345,9 +392,9 @@ score:
       mean: 13.2
       score: 50.0
       weight: 0.15
-    base: 52.32
+    base: 52.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.83
+    uncapped: 57.73
   coverage:
     artifact_dirs: 34
     catalog_earned: 56.5
@@ -355,12 +402,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 38.3
     contract_governance: 31.8
-    contract_quality: 35.2
-    developer_ergonomics: 82.7
+    contract_quality: 36.3
+    developer_ergonomics: 80.8
     discoverability: 71.4
     operational_transparency: 64.3
   jurisdiction:
@@ -375,7 +422,7 @@ score:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 33.3
+      callable: 100.0
       derived: 4
       marker_coverage: 66.7
       total: 6
@@ -386,8 +433,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 50.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

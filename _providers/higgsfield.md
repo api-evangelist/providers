@@ -7,6 +7,7 @@ access_model:
   public: false
   source:
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -14,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,24 +34,25 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-28'
+  score: 34.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 55
   human_in_the_loop: 0
-  name: Higgsfield Agentic Access
+  name: Higgsfield AI Agentic Access
   operation_count: 58
   slug: higgsfield-agentic-access
   summary_line: 58 operations · 55 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://platform.higgsfield.ai
   baseurl_source: declared
@@ -71,7 +74,7 @@ apis:
   description: The Soul API from Higgsfield — 1 operation(s) for soul.
   name: Higgsfield Soul API
   slug: higgsfield-soul-api
-artifact_total: 14
+artifact_total: 18
 asyncapis:
 - description: ''
   name: Higgsfield Webhooks
@@ -81,6 +84,49 @@ collections:
   name: API Reference
   slug: open-higgsfield-openapi-original
 common:
+- group: operate
+  href: https://artifacts.apis.io/higgsfield/rate-limits/higgsfield-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/higgsfield-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/higgsfield/rules/higgsfield-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/higgsfield-rules.yml
+- group: design
+  href: https://artifacts.apis.io/higgsfield/json-ld/higgsfield-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/higgsfield-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/higgsfield/vocabulary/higgsfield-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/higgsfield-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/higgsfield/hosts/higgsfield-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/higgsfield-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/higgsfield/integrations/higgsfield-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/higgsfield-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/higgsfield/vendors/higgsfield-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/higgsfield-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.higgsfield.ai/
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://open.higgsfield.ai/models/ideogram/v4.0/playground
 - group: other
   href: https://artifacts.apis.io/higgsfield/capabilities/higgsfield-capability-edges.yml
   title: ''
@@ -266,32 +312,60 @@ common:
   title: ''
   type: DataLicense
   url: data-license/higgsfield-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/higgsfield-ai/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/higgsfield-ai/higgsfield-video-engineer
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/higgsfield-ai/omagotchi
 created: '2026-07-17'
 description: 'Higgsfield is a multi-model generative AI platform for video, image, editing, storyboarding, and commercial content creation. Its public developer API (platform.higgsfield.ai) exposes 100+ generative models — Sora 2, Veo 3.1, Kling, Seedance, Hailuo, FLUX, Nano Banana, Reve, and Higgsfield''s own Soul / DoP / Popcorn models — behind a single asynchronous request/response contract: POST a model endpoint to enqueue a generation, then poll the request status or receive a webhook when it completes. The platform ships an official Python SDK (higgsfield-client), a Node.js/TypeScript SDK (@higgsfield/client), a cross-platform CLI (@higgsfield/cli), a remote MCP server (mcp.higgsfield.ai) for agent access, and a public set of Agent Skills for Claude, Cursor, and Codex. Backed by Accel and Menlo Ventures.'
 image: https://higgsfield.ai/favicon.ico
+json_schemas:
+- name: DeletedRequest
+  property_count: 2
+  slug: higgsfield-deleted-request
+- name: Request
+  property_count: 9
+  slug: higgsfield-request-status
+jsonld:
+- class_count: 4
+  name: Higgsfield Context
+  property_count: 11
+  slug: higgsfield-context
 layout: provider
 mcp_servers:
 - description: Official hosted (remote) Higgsfield MCP server. Exposes the full Higgsfield generation platform (30+ video and image models — Veo 3.1, Sora 2, Kling 3.0, Seedance 2.0, and more) to MCP-capable agents.
-  name: Higgsfield MCP Server
+  name: Higgsfield AI MCP Server
   slug: higgsfield
 modified: '2026-10-06'
-name: Higgsfield
+name: Higgsfield AI
 nav: Providers
 network: true
-overview: 'Higgsfield publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Kling Video API, Minimax API, Requests API, and 1 more. Tagged areas include Company, Artificial Intelligence, Generative AI, Video Generation, and Image Generation.
+overview: 'Higgsfield AI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Higgsfield Kling Video API, Higgsfield Minimax API, Higgsfield Requests API, and 1 more. Tagged areas include Company, Artificial Intelligence, Generative AI, Video Generation, and Image Generation.
 
 
-  The Higgsfield catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Higgsfield AI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Higgsfield''s developer surface includes documentation, getting-started guide, API reference, engineering blog, support, pricing, signup flow, and 33 more developer resources.'
-random_paper: 6
+  Higgsfield AI''s developer surface includes sandbox, documentation, getting-started guide, API reference, engineering blog, support, pricing, and 45 more developer resources.'
+random_paper: 10
+rate_limits:
+- limit_count: 3
+  name: Higgsfield AI Rate Limits
+  slug: higgsfield-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 96
   extends:
   - spectral:oas
-  name: Higgsfield API Rules
+  name: Higgsfield AI API Rules
   rule_count: 55
   severity_counts:
     error: 52
@@ -301,14 +375,14 @@ rules:
   slug: higgsfield-rules
 score:
   band: strong
-  composite: 55.8
+  composite: 65.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.55
+      contribution: 2.22
       facet: regulatory
       mean: 17.9
-      score: 28.2
+      score: 32.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -316,24 +390,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.97
+    base: 63.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.81
+    uncapped: 65.34
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 41.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    artifact_dirs: 44
+    catalog_earned: 68.2
+    catalog_earned_first_party: 12.0
+    catalog_gap: 46.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.5
   facets:
-    access_clarity: 51.1
-    contract_governance: 18.2
-    contract_quality: 65.1
-    developer_ergonomics: 73.2
+    access_clarity: 57.4
+    contract_governance: 22.0
+    contract_quality: 72.7
+    developer_ergonomics: 80.8
     discoverability: 73.2
-    operational_transparency: 33.3
+    operational_transparency: 61.9
   previous_composite: 55.8
   provenance:
     agentic_access: derived
@@ -341,7 +415,7 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 75.0
       total: 4
     mcp: first-party
     skills: derived
@@ -350,32 +424,32 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 32.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/higgsfield/higgsfield-2026-07-25T221304.png
 security:
 - kind: authentication
-  name: Higgsfield Authentication
+  name: Higgsfield AI Authentication
   slug: higgsfield-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Higgsfield Domain Security
+  name: Higgsfield AI Domain Security
   slug: higgsfield-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Higgsfield Vulnerability Disclosure
+  name: Higgsfield AI Vulnerability Disclosure
   slug: higgsfield-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2
 skills:
-- name: Generate an image from a text prompt
+- name: generate-an-image-from-a-text-prompt
   slug: higgsfield-generate-image
-- name: Generate a video and receive it via webhook
+- name: generate-a-video-and-receive-it-via-webhook
   slug: higgsfield-generate-video
 slug: higgsfield
 tags:

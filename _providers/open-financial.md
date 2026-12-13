@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 46.9
-  scored_at: '2026-11-28'
+  score: 49.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -279,6 +281,14 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/open-financial-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/bankopen/finance-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://open.money/.well-known/agent-skills/index.json
 created: '2026-05-24'
 description: Open is one of India's leading SMB neobanks, pioneering "connected banking" - a unified business finance platform that layers payments, automated reconciliation, accounting, payroll, expense management, vendor payouts, and GST-compliant invoicing on top of partner-bank current accounts (ICICI, SBI, Axis Bank, Yes Bank and 20+ others). Beyond its SMB application, Open also ships an embedded-finance / Banking-as-a-Service stack branded as Zwitch (zwitch.io), which exposes the same connected-banking primitives - virtual accounts, payouts via NEFT/IMPS/RTGS, UPI collect and intent flows, the Layer hosted payment gateway, beneficiary management, PAN/bank/VPA verification, webhooks, and split settlements - as REST APIs for fintechs and platforms that want to embed account-to-account payments and Indian payment rails into their own products. Open's broader portfolio also includes BankingStack (white-label connected banking for partner banks), the Open Capital lending product, and a
   suite of e-commerce plugins (WooCommerce, Magento, OpenCart, PrestaShop, CS-Cart, WHMCS) plus PHP, Java, Node.js, iOS, and Android SDKs for the Layer payment gateway.
@@ -302,12 +312,12 @@ overview: 'Open (open.money) publishes 12 API contracts, indexed on the [APIs.io
   The Open (open.money) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Open (open.money)''s developer surface includes support, authentication, documentation, getting-started guide, developer console, signup flow, GitHub presence, and 25 more developer resources.'
+  Open (open.money)''s developer surface includes support, authentication, documentation, getting-started guide, developer console, signup flow, GitHub presence, and 27 more developer resources.'
 plans:
 - name: Open (open.money) Plans Pricing
   plan_count: 5
   slug: open-financial-plans-pricing
-random_paper: 8
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -323,14 +333,14 @@ rules:
   slug: open-financial-rules
 score:
   band: developing
-  composite: 53.7
+  composite: 53.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.81
+      contribution: -1.29
       facet: regulatory
       mean: 20.4
-      score: 15.0
+      score: 11.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -338,9 +348,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.26
+    base: 55.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.74
+    uncapped: 53.9
   coverage:
     artifact_dirs: 26
     catalog_earned: 56.5
@@ -348,12 +358,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 72.3
+    access_clarity: 63.8
     contract_governance: 18.2
     contract_quality: 63.6
-    developer_ergonomics: 66.7
+    developer_ergonomics: 78.4
     discoverability: 87.5
     operational_transparency: 4.8
   jurisdiction:
@@ -378,9 +388,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 15.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 11.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

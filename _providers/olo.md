@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-28'
+  score: 36.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -83,33 +85,81 @@ apis:
   baseurl_source: spec_template
   description: Loyalty account creation and lookup
   name: Olo Accounts API
+  phrasing_intents:
+  - id: createAccount
+    intent: Create a guest's loyalty account
+    question: How do I create a loyalty account for a guest in the promotions system?
+  - id: findAccounts
+    intent: Find a guest's loyalty account
+    question: How do I find a guest's loyalty account by membership number?
+  - id: getAccount
+    intent: Get a loyalty account
+    question: How do I retrieve a guest's loyalty account by its ID?
+  phrasing_ops: 3
   slug: olo-accounts-api
 - baseURL_template: https://{providerHost}
   baseurl_source: spec_template
   description: Loyalty point accrual and void
   name: Olo Accruals API
+  phrasing_intents:
+  - id: accruePoints
+    intent: Accrue loyalty points for an order
+    question: How do I give a guest loyalty points for a purchase?
+  - id: voidAccrual
+    intent: Void a loyalty point accrual
+    question: Can I undo loyalty points I already accrued?
+  phrasing_ops: 2
   slug: olo-accruals-api
 - baseURL: https://ordering.api.olosandbox.com
   baseurl_source: spec
   description: Brand-level configuration and metadata
   name: Olo Brand API
+  phrasing_intents:
+  - id: getBrand
+    intent: Get the authenticated brand's configuration
+    question: Which brand am I authenticated as?
+  phrasing_ops: 1
   slug: olo-brand-api
 - baseURL_template: https://{providerHost}
   baseurl_source: spec_template
   description: Validation and redemption of coupons and loyalty rewards
   name: Olo Promotions API
+  phrasing_intents:
+  - id: validatePromotions
+    intent: Validate coupons and loyalty rewards on a basket
+    question: How do I check whether a customer's coupon or loyalty reward will apply to their order?
+  - id: redeemPromotions
+    intent: Redeem coupons and loyalty rewards on a placed order
+    question: How do I finalize the discounts a customer's coupon earned once the order is placed?
+  - id: voidRedemption
+    intent: Void a redeemed set of coupons and rewards
+    question: How do I undo the discounts a customer's coupon earned after the order was placed?
+  phrasing_ops: 3
   slug: olo-promotions-api
 - baseURL: https://ordering.api.olosandbox.com
   baseurl_source: spec
   description: Marketplace Rails partner export and order injection operations
   name: Olo Rails API
+  phrasing_intents:
+  - id: getVendorExportStatus
+    intent: Check the Rails vendor export status
+    question: Has the Rails export of my restaurant vendors finished?
+  - id: createBasket
+    intent: Create a basket for a vendor location
+    question: How do I start building an order for a restaurant location?
+  phrasing_ops: 2
   slug: olo-rails-api
 - baseURL: https://ordering.api.olosandbox.com
   baseurl_source: spec
   description: Guest account lookups
   name: Olo Users API
+  phrasing_intents:
+  - id: checkUserExists
+    intent: Check whether a guest account exists
+    question: Does a guest account already exist for this email address?
+  phrasing_ops: 1
   slug: olo-users-api
-artifact_total: 97
+artifact_total: 100
 asyncapis:
 - description: Olo emits outbound HTTP webhooks to partner-registered endpoints for order lifecycle, loyalty, gift-card, tender, and marketplace status events. Each delivery includes an X-Olo-Message-Id header (a un
   name: Olo Webhooks
@@ -158,6 +208,99 @@ collections:
   name: Olo Ordering Accounts Users API
   slug: open-olo-users-api
 common:
+- group: other
+  href: https://artifacts.apis.io/olo/overlays/olo-accounts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/olo-accounts-api-phrasing-overlay.yaml
+- group: design
+  href: https://artifacts.apis.io/olo/rules/olo-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/olo-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/olo/rules/olo-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/olo-rules.yml
+- group: design
+  href: https://artifacts.apis.io/olo/rules/olo-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/olo-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/olo/rules/olo-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/olo-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/olo/vocabulary/olo-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/olo-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/olo/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/olo/asyncapi/olo-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/olo-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/olo/data-model/olo-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/olo-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.olo.com/
+- group: design
+  href: https://artifacts.apis.io/olo/errors/olo-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/olo-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/olo/conformance/olo-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/olo-conformance.yml
+- group: build
+  href: https://artifacts.apis.io/olo/mcp/olo-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/olo-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/olo/mcp/olo-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/olo-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/olo/well-known/olo-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/olo-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/olo/hosts/olo-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/olo-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/olo/integrations/olo-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/olo-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/olo/vendors/olo-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/olo-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.olo.com/newsroom
 - group: commercial
   href: https://artifacts.apis.io/olo/finops/olo-finops.yml
   title: ''
@@ -281,14 +424,6 @@ common:
   title: ''
   type: X
   url: https://twitter.com/olo
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/@OloRestaurantTech
-- group: auth
-  title: ''
-  type: Security
-  url: https://www.olo.com/security/
 - group: auth
   title: ''
   type: TrustCenter
@@ -366,6 +501,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/olo-data-license.yml
+coverage:
+  checked: '2026-12-10'
+  detail: Developer portal at https://developer.olo.com blocks automated GETs with bot challenges, preventing access to OpenAPI spec.
+  evidence:
+  - status: 302
+    url: https://developer.olo.com/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-25'
 description: Olo is a leading on-demand commerce platform powering the digital experience for restaurant brands, serving approximately 750+ enterprise and emerging chains across 90,000+ restaurant locations. The Olo platform combines online ordering, delivery dispatch, marketplace integration (Rails), payments (Olo Pay), guest data (GDP / Marketing), loyalty, and POS connectivity (Omnivore) into a single restaurant commerce stack. Developers and certified Olo Connect partners build against the Ordering API (custom order injection), Rails API (third-party marketplace order delivery), Dispatch API (delivery orchestration), the POS Interface (OloCloud) for direct POS integrations, the Omnivore API (multi-POS abstraction), the Olo Pay SDKs (iOS, Android, Flutter, Digital Wallets), and a webhook surface that fires order, loyalty, gift-card, and tender events. APIs use signature-based request authorization (HMAC) for ordering/rails plus webhook signature validation; sample code is published for
   C#, Java, PHP, Ruby, JavaScript, and Python. Olo (NYSE - OLO) is headquartered in New York City and went public in March 2021.
@@ -491,15 +634,15 @@ network: true
 overview: 'Olo publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Webhooks, Accounts API, Accruals API, and 12 more. Tagged areas include Food Service, Restaurant, Online Ordering, Delivery, and Point-of-Sale.
 
 
-  The Olo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Olo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  Olo''s developer surface includes authentication, developer portal, signup flow, documentation, support, engineering blog, YouTube channel, and 41 more developer resources.'
+  Olo''s developer surface includes authentication, developer portal, signup flow, documentation, support, engineering blog, code examples, and 58 more developer resources.'
 plans:
 - name: Olo Plans Pricing
   plan_count: 4
   slug: olo-plans-pricing
-random_paper: 18
+random_paper: 22
 rate_limits:
 - limit_count: 4
   name: Olo Rate Limits
@@ -529,6 +672,18 @@ rules:
     warn: 3
   slug: olo-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 112
+  extends:
+  - spectral:oas
+  name: Olo API Rules
+  rule_count: 71
+  severity_counts:
+    error: 67
+    hint: 0
+    info: 1
+    warn: 3
+  slug: olo-rules
+- authorship: generated
   effective_rule_count: 77
   extends:
   - spectral:oas
@@ -542,14 +697,14 @@ rules:
   slug: olo-spectral-rules
 score:
   band: strong
-  composite: 56.0
+  composite: 57.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.1
+      contribution: 0.28
       facet: regulatory
       mean: 19.5
-      score: 26.8
+      score: 21.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -557,23 +712,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.63
+    base: 57.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.02
+    uncapped: 57.28
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 43
     catalog_earned: 64.0
     catalog_earned_first_party: 0.0
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
-    access_clarity: 55.3
-    contract_governance: 27.3
+    access_clarity: 61.7
+    contract_governance: 31.8
     contract_quality: 75.3
-    developer_ergonomics: 56.0
-    discoverability: 60.0
+    developer_ergonomics: 56.4
+    discoverability: 61.7
     operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -585,20 +740,22 @@ score:
   previous_composite: 56.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 21.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -617,6 +774,12 @@ security:
   name: Olo Trust Center
   slug: olo-trust-center
   summary_line: SOC 2, PCI DSS
+skill_count: 2
+skills:
+- name: olo-accrue-and-void
+  slug: olo-accrue-and-void
+- name: olo-promotions-redeem
+  slug: olo-promotions-redeem
 slug: olo
 solutions:
 - description: Ordering, Serve, Dispatch, Rails, Catering+, Loyalty, Order with Google, Switchboard, and Olo Network.

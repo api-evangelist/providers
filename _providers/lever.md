@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.0
-  scored_at: '2026-11-28'
+  score: 37.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 64
   human_in_the_loop: 0
@@ -53,7 +55,7 @@ agentic_access:
   operation_count: 133
   slug: lever-agentic-access
   summary_line: 133 operations · 64 acting
-api_count: 24
+api_count: 30
 apis:
 - baseURL: https://api.lever.co/v1
   baseurl_source: declared
@@ -169,7 +171,37 @@ apis:
   description: The Surveys API from Lever — 1 operation(s) for surveys.
   name: Lever Surveys API
   slug: lever-surveys-api
-artifact_total: 99
+- baseURL: https://api.lever.co/v1
+  baseurl_source: declared
+  description: The Feedback API from Lever, for feedback.
+  name: Lever Feedback API
+  slug: lever-feedback-api
+- baseURL: https://api.lever.co/v1
+  baseurl_source: declared
+  description: The Forms API from Lever, for forms.
+  name: Lever Forms API
+  slug: lever-forms-api
+- baseURL: https://api.lever.co/v1
+  baseurl_source: declared
+  description: The Interviews API from Lever, for interviews.
+  name: Lever Interviews API
+  slug: lever-interviews-api
+- baseURL: https://api.lever.co/v1
+  baseurl_source: declared
+  description: The Notes API from Lever, for notes.
+  name: Lever Notes API
+  slug: lever-notes-api
+- baseURL: https://api.lever.co/v1
+  baseurl_source: declared
+  description: The Offers API from Lever, for offers.
+  name: Lever Offers API
+  slug: lever-offers-api
+- baseURL: https://api.lever.co/v1
+  baseurl_source: declared
+  description: The Resumes API from Lever, for resumes.
+  name: Lever Resumes API
+  slug: lever-resumes-api
+artifact_total: 105
 asyncapis:
 - description: ''
   name: Lever Webhooks
@@ -602,7 +634,7 @@ modified: '2026-05-19'
 name: Lever
 nav: Providers
 network: true
-overview: 'Lever is listed with 24 APIs on the [APIs.io](https://apis.io/) network, including Candidates API, Feedback Templates API, Webhooks API, and 21 more. Tagged areas include Human Resources, Applicant Tracking, Recruiting, Talent Acquisition, and Software-as-a-Service.
+overview: 'Lever is listed with 30 APIs on the [APIs.io](https://apis.io/) network, including Candidates API, Feedback Templates API, Webhooks API, and 27 more. Tagged areas include Human Resources, Applicant Tracking, Recruiting, Talent Acquisition, and Software-as-a-Service.
 
 
   The Lever catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -613,7 +645,7 @@ plans:
 - name: Lever Plans Pricing
   plan_count: 0
   slug: lever-plans-pricing
-random_paper: 22
+random_paper: 10
 rate_limits:
 - limit_count: 2
   name: Lever Rate Limits
@@ -637,8 +669,8 @@ scopes:
   slug: lever-scopes
   summary_line: 51 scopes
 score:
-  band: strong
-  composite: 55.8
+  band: developing
+  composite: 52.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -653,9 +685,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.35
+    base: 48.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.76
+    uncapped: 52.78
   coverage:
     artifact_dirs: 44
     catalog_earned: 73.8
@@ -663,14 +695,14 @@ score:
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.0
   facets:
     access_clarity: 61.7
     contract_governance: 35.6
     contract_quality: 47.6
-    developer_ergonomics: 37.5
+    developer_ergonomics: 27.3
     discoverability: 82.1
-    operational_transparency: 54.8
+    operational_transparency: 47.6
   previous_composite: 55.8
   provenance:
     agentic_access: derived
@@ -694,8 +726,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 52.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

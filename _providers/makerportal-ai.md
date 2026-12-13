@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,11 +20,11 @@ agent_readiness:
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
-    dry_run_mode: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: na
+    idempotency: false
     markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
@@ -34,13 +34,12 @@ agent_readiness:
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-11-28'
+  score: 28.0
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -210,14 +209,14 @@ modified: '2026-11-18'
 name: MakerPortal
 nav: Providers
 network: true
-overview: 'MakerPortal publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Biquad Design API, Gaussian Beam API, Llm Vram Fit API, and 5 more. Tagged areas include Audio Tools, On-Device AI, and iOS Apps.
+overview: 'MakerPortal publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Biquad Design API, Gaussian Beam API, Llm Vram Fit API, and 5 more. Tagged areas include Audio Tools, On-Device AI, and iOS Apps.
 
 
   The MakerPortal catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   MakerPortal''s developer surface includes sandbox, engineering blog, and 19 more developer resources.'
-random_paper: 3
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -233,7 +232,7 @@ rules:
   slug: makerportal-ai-rules
 score:
   band: thin
-  composite: 33.9
+  composite: 28.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -242,25 +241,23 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 34.22
+    base: 28.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.86
+    uncapped: 28.21
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 18
     catalog_earned: 43.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 56.9
-    catalog_max: 100.0
+    catalog_gap: 71.9
+    catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
   facets:
-    access_clarity: 34.8
+    access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 63.7
+    contract_quality: 56.7
     developer_ergonomics: 9.5
-    discoverability: 61.7
+    discoverability: 58.3
     operational_transparency: 4.8
-  previous_composite: 33.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -276,13 +273,12 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 security:
 - kind: domain-security
   name: MakerPortal Domain Security

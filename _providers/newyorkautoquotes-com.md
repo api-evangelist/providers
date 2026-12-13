@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-11-28'
+  score: 29.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Indicative US personal auto insurance prices for AI agents acting on behalf of a consumer in New York.
@@ -128,6 +130,10 @@ common:
   title: ''
   type: SignUp
   url: https://newyorkautoquotes.com/join
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://newyorkautoquotes.com/.well-known/agent-skills/index.json
 created: '2026-10-30'
 description: New York Auto Quotes provides auto insurance quotes in New York from licensed agents without requiring a phone number. Users can obtain price estimates by entering vehicle and driver information, and the service connects them with up to four licensed agents who confirm the quotes. The platform emphasizes privacy, allowing users to withdraw requests and ensuring no personal data is sold without consent. It is operated by TheChattyAI under the CoverIntent brand.
 layout: provider
@@ -145,8 +151,8 @@ overview: 'newyorkautoquotes-com publishes 1 API contract, indexed on the [APIs.
   The newyorkautoquotes-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  newyorkautoquotes-com''s developer surface includes API reference, getting-started guide, support, pricing, signup flow, and 11 more developer resources.'
-random_paper: 25
+  newyorkautoquotes-com''s developer surface includes API reference, getting-started guide, support, pricing, signup flow, and 12 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -162,7 +168,7 @@ rules:
   slug: newyorkautoquotes-com-rules
 score:
   band: thin
-  composite: 26.5
+  composite: 27.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -177,9 +183,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 29.11
+    base: 30.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.53
+    uncapped: 27.67
   coverage:
     artifact_dirs: 16
     catalog_earned: 39.5
@@ -187,12 +193,12 @@ score:
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 19.1
     contract_governance: 18.2
     contract_quality: 40.7
-    developer_ergonomics: 23.8
+    developer_ergonomics: 29.5
     discoverability: 81.7
     operational_transparency: 0.0
   needs_work:
@@ -211,8 +217,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 4.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

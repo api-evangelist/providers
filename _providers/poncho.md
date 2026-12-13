@@ -22,7 +22,7 @@ name: Poncho
 nav: Providers
 network: true
 overview: Poncho is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Weather, Chatbots, Messaging, and Conversational AI.
-random_paper: 23
+random_paper: 3
 slug: poncho
 tags:
 - Company

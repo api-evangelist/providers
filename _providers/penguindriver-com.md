@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 11.8
-  scored_at: '2026-11-28'
+  score: 9.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -66,7 +68,7 @@ apis:
 - description: Data site API for cryptocurrency data aggregation.
   name: Data API
   slug: data-api
-artifact_total: 16
+artifact_total: 15
 common:
 - group: agent
   href: https://artifacts.apis.io/penguindriver-com/agentic-access/penguindriver-com-agentic-access.yml
@@ -159,6 +161,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/penguindriver-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://penguindriver.com/.well-known/agent-skills/index.json
 created: '2026-10-29'
 description: PenguinDriver (企鵝司機) is a Taiwanese AI‑agent portal that aggregates 21 free public websites into a single entry point, offering price comparison, movie showtimes, daily meals, fuel receipts, holiday calendars, sports scores, game releases, US‑Taiwan stock topics and health information. The service provides a searchable interface and APIs that let developers query these data sources programmatically.
 image: https://penguindriver.com/brand/og.jpg
@@ -177,12 +183,12 @@ overview: 'penguindriver-com is listed with 4 APIs on the [APIs.io](https://apis
   The penguindriver-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  penguindriver-com''s developer surface includes documentation, API reference, and 17 more developer resources.'
+  penguindriver-com''s developer surface includes documentation, API reference, and 18 more developer resources.'
 plans:
 - name: penguindriver-com Plans Pricing
   plan_count: 0
   slug: penguindriver-com-plans-pricing
-random_paper: 6
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: penguindriver-com Rate Limits
@@ -200,25 +206,20 @@ rules:
     info: 1
     warn: 1
   slug: penguindriver-com-rules
-scopes:
-- name: penguindriver-com Scopes
-  scope_count: 0
-  slug: penguindriver-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 19.0
+  composite: 17.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: -1.04
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 8.2
       weight: 0.15
-    base: 18.66
+    base: 18.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.99
+    uncapped: 17.53
   coverage:
     artifact_dirs: 29
     catalog_earned: 45.8
@@ -226,12 +227,12 @@ score:
     catalog_gap: 69.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 0.0
-    developer_ergonomics: 23.1
+    developer_ergonomics: 22.6
     discoverability: 80.0
     operational_transparency: 0.0
   jurisdiction:
@@ -258,9 +259,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 8.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -59,41 +61,177 @@ apis:
   baseurl_source: declared
   description: Twitter/X Community tweets, members, and community search
   name: Sorsa Community API
+  phrasing_intents:
+  - id: postCommunityMembers
+    intent: List members of a Twitter/X Community
+    question: Who are the members of a Twitter/X Community?
+  - id: postCommunitySearchTweets
+    intent: Search tweets in a Twitter/X Community
+    question: Can I search a Twitter/X Community's tweets for a keyword?
+  - id: postCommunityTweets
+    intent: List tweets from a Twitter/X Community
+    question: What tweets have been posted inside a Twitter/X Community?
+  phrasing_ops: 3
   slug: sorsa-community-api
 - baseURL: https://api.sorsa.io/v3
   baseurl_source: declared
   description: Twitter/X List tweets, members, and followers
   name: Sorsa Lists API
+  phrasing_intents:
+  - id: getListFollowers
+    intent: List who follows a Twitter/X list
+    question: Who subscribes to a particular Twitter/X list?
+  - id: getListMembers
+    intent: List members of a Twitter/X list
+    question: Which accounts are included in a Twitter/X list?
+  - id: getListTweets
+    intent: List tweets from a Twitter/X list's members
+    question: What are members of a Twitter/X list currently tweeting?
+  phrasing_ops: 3
   slug: sorsa-lists-api
 - baseURL: https://api.sorsa.io/v3
   baseurl_source: declared
   description: Search tweets, users, mentions, and Twitter Spaces (Places)
   name: Sorsa Search API
+  phrasing_intents:
+  - id: postMentions
+    intent: Search tweets that mention a user
+    question: Which tweets mention a particular handle?
+  - id: getPlace
+    intent: Get information about a Space
+    question: What are the details of a Twitter Space?
+  - id: postSearchTweets
+    intent: Search tweets with a text query
+    question: How do I search tweets with the same syntax as X Advanced Search?
+  - id: postSearchUsers
+    intent: Search Twitter/X accounts
+    question: How do I find Twitter accounts by keyword?
+  phrasing_ops: 4
   slug: sorsa-search-api
 - baseURL: https://api.sorsa.io/v3
   baseurl_source: declared
   description: The Sorsa Info Crypto Related API from Sorsa — 7 operation(s) for sorsa info crypto related.
   name: Sorsa Info Crypto Related API
+  phrasing_intents:
+  - id: getFollowersStats
+    intent: Break down an account's followers by category
+    question: Which of an account's followers are influencers, projects and VCs?
+  - id: getNewFollowers7d
+    intent: List new followers in the last 7 days
+    question: Who started following an account in the last week?
+  - id: getNewFollowing7d
+    intent: List accounts a user started following in 7 days
+    question: Which accounts has a user started following recently?
+  - id: getScore
+    intent: Get an account's Sorsa Score
+    question: What is the Sorsa Score of a crypto-related account?
+  - id: getScoreChanges
+    intent: Track Sorsa Score changes over time
+    question: Has an account's Sorsa Score gone up or down in the last 30 days?
+  - id: getTopFollowers
+    intent: List the most influential followers
+    question: Who are the top 20 followers of an account by Sorsa Score?
+  - id: getTopFollowing
+    intent: List the most influential accounts a user follows
+    question: Which accounts does a user follow that have the highest Sorsa Score?
+  phrasing_ops: 7
   slug: sorsa-sorsa-info-crypto-related-api
 - baseURL: https://api.sorsa.io/v3
   baseurl_source: declared
   description: The Technical Endpoints API from Sorsa — 4 operation(s) for technical endpoints.
   name: Sorsa Technical Endpoints API
+  phrasing_intents:
+  - id: getIdToUsernameByUserId
+    intent: Convert a user ID to a username
+    question: How do I turn a Twitter user ID back into a handle?
+  - id: getKeyUsageInfo
+    intent: Check API key usage and quota
+    question: How many requests are left on my API key?
+  - id: getLinkToId
+    intent: Extract a user ID from a profile link
+    question: Can I get a stable user ID from a profile URL?
+  - id: getUsernameToIdByUserHandle
+    intent: Convert a username to a user ID
+    question: How do I get a persistent user ID for a Twitter handle?
+  phrasing_ops: 4
   slug: sorsa-technical-endpoints-api
 - baseURL: https://api.sorsa.io/v3
   baseurl_source: declared
   description: Tweet data (single and batch), articles, user timelines, quotes, retweets, comments, trends
   name: Sorsa Tweets API
+  phrasing_intents:
+  - id: postArticle
+    intent: Get a long-form article from a tweet
+    question: How do I get the full text of a long-form article a user posted on X?
+  - id: postComments
+    intent: List replies to a tweet
+    question: Who replied to a particular tweet and what did they say?
+  - id: postQuotes
+    intent: List tweets that quoted a tweet
+    question: Which tweets quoted a specific post?
+  - id: postRetweeters
+    intent: List users who retweeted a tweet
+    question: Who retweeted a particular tweet?
+  - id: getTrends
+    intent: List trending topics for a location
+    question: What topics are trending in a given city or country?
+  - id: postTweetInfo
+    intent: Get full data for one tweet
+    question: How do I get the full text, likes and retweets of a single tweet?
+  - id: postTweetInfoBulk
+    intent: Get full data for up to 100 tweets
+    question: How do I fetch the full data for a batch of tweets by URL?
+  - id: postUserTweets
+    intent: List a user's tweets
+    question: How do I list all the tweets a user has posted?
+  phrasing_ops: 8
   slug: sorsa-tweets-api
 - baseURL: https://api.sorsa.io/v3
   baseurl_source: declared
   description: User profile, followers, following, verified followers, About metadata
   name: Sorsa Users Data API
+  phrasing_intents:
+  - id: getAbout
+    intent: Get an account's About section
+    question: What country is a user's profile listed in and how many username changes have they made?
+  - id: getFollowers
+    intent: List who follows an account
+    question: Who follows a particular Twitter account?
+  - id: getFollows
+    intent: List who an account follows
+    question: Which accounts does a user follow?
+  - id: getInfo
+    intent: Get a user's public profile
+    question: What is a Twitter user's display name, bio and follower count?
+  - id: getInfoBatch
+    intent: Get public profiles for many accounts
+    question: Can I fetch the public profiles of up to 100 Twitter accounts in one request?
+  - id: getVerifiedFollowers
+    intent: List verified followers of a profile
+    question: Which verified users follow a given X profile?
+  phrasing_ops: 6
   slug: sorsa-users-data-api
 - baseURL: https://api.sorsa.io/v3
   baseurl_source: declared
   description: Verify follow, comment, retweet, quote and community-membership relationships
   name: Sorsa Verification API
+  phrasing_intents:
+  - id: getCheckComment
+    intent: Check if a user replied to a tweet
+    question: Has a particular user replied to a given tweet?
+  - id: postCheckCommunityMember
+    intent: Check if a user belongs to a community
+    question: Is a specific user a member of a Twitter community?
+  - id: postCheckFollow
+    intent: Check if one user follows another
+    question: Does user A follow user B?
+  - id: postCheckQuoted
+    intent: Check if a user quoted or retweeted a tweet
+    question: Has a user quoted or retweeted a given tweet?
+  - id: postCheckRetweet
+    intent: Check if a user retweeted a tweet
+    question: Has a user retweeted a given tweet?
+  phrasing_ops: 5
   slug: sorsa-verification-api
 artifact_total: 97
 collections:
@@ -433,7 +571,7 @@ plans:
 - name: Sorsa Price Estimates
   plan_count: 0
   slug: sorsa-price-estimates
-random_paper: 6
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Sorsa Rate Limits
@@ -464,7 +602,7 @@ rules:
   slug: sorsa-rules
 score:
   band: strong
-  composite: 57.0
+  composite: 56.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -479,22 +617,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.36
+    base: 58.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.01
+    uncapped: 56.71
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 81.0
     catalog_earned_first_party: 12.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 51.1
     contract_governance: 27.3
     contract_quality: 89.8
-    developer_ergonomics: 63.1
+    developer_ergonomics: 61.6
     discoverability: 73.2
     operational_transparency: 19.0
   previous_composite: 57.0
@@ -511,8 +649,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

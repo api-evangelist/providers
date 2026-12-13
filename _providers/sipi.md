@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: flavored
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-28'
+  score: 26.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -59,36 +61,92 @@ apis:
   baseurl_source: spec
   description: Register agents and issue API keys
   name: GitDealFlow Agents API
+  phrasing_intents:
+  - id: listAgents
+    intent: List registered AI agents
+    question: Which AI agents are registered with sipi?
+  - id: registerAgent
+    intent: Register a new AI agent
+    question: How do I register a new AI agent?
+  phrasing_ops: 2
   slug: sipi-agents-api
 - baseURL: https://sipi.bot
   baseurl_source: spec
   description: Human-in-the-loop approval queue for FLAGGED transactions
   name: GitDealFlow Approvals API
+  phrasing_intents:
+  - id: listApprovals
+    intent: List pending human approvals
+    question: Which FLAGGED transactions are waiting on a human?
+  - id: resolveApproval
+    intent: Approve or deny a pending approval
+    question: How do I approve a FLAGGED transaction?
+  phrasing_ops: 2
   slug: sipi-approvals-api
 - baseURL: https://sipi.bot
   baseurl_source: spec
   conformant_ops: 0
   description: Live spend activity, budget status, and dashboard aggregates
   name: GitDealFlow Budget API
+  phrasing_intents:
+  - id: listTransactions
+    intent: List recent spend firewall decisions
+    question: What did my AI agent spend recently, and was each transaction approved?
+  - id: getStats
+    intent: Get spend firewall dashboard totals
+    question: How many transactions has my spend firewall approved, blocked or flagged today?
+  - id: billingStatus
+    intent: Check spend firewall billing status
+    question: Is spend firewall billing enabled for my account?
+  phrasing_ops: 3
   slug: sipi-budget-api
 - baseURL: https://sipi.bot
   baseurl_source: spec
   description: The core spend-decision call an agent makes
   name: GitDealFlow Evaluate API
+  phrasing_intents:
+  - id: evaluateTransaction
+    intent: Evaluate a proposed agent spend before it happens
+    question: Will sipi.bot approve a proposed transaction before the agent spends money?
+  phrasing_ops: 1
   slug: sipi-evaluate-api
 - baseURL: https://sipi.bot
   baseurl_source: spec
   description: Create, list, and delete spend-policy rules
   name: GitDealFlow Rules API
+  phrasing_intents:
+  - id: listRules
+    intent: List spend rules
+    question: What spend rules are configured for my agents?
+  - id: addRule
+    intent: Add a spend rule
+    question: How do I cap how much an agent can spend in one transaction?
+  - id: deleteRule
+    intent: Delete a spend rule
+    question: How do I remove a spend rule?
+  phrasing_ops: 3
   slug: sipi-rules-api
 - baseURL: https://sipi.bot
   baseurl_source: spec
   conformant_ops: 1
   description: Service health and metadata
   name: GitDealFlow System API
+  phrasing_intents:
+  - id: health
+    intent: Check the service health
+    question: Is the sipi service up right now?
+  - id: agentCard
+    intent: Get the agent card for A2A discovery
+    question: What skills and endpoints does an agent advertise for agent-to-agent discovery?
+  phrasing_ops: 2
   slug: sipi-system-api
 artifact_total: 25
 common:
+- group: other
+  href: https://artifacts.apis.io/sipi/capabilities/sipi-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/sipi-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/sipi/agentic-access/sipi-agentic-access.yml
   title: ''
@@ -320,12 +378,12 @@ overview: 'GitDealFlow publishes 1 API contract, indexed on the [APIs.io](https:
   The GitDealFlow catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  GitDealFlow''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 31 more developer resources.'
+  GitDealFlow''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 32 more developer resources.'
 plans:
 - name: GitDealFlow Plans Pricing
   plan_count: 2
   slug: sipi-plans-pricing
-random_paper: 21
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -341,7 +399,7 @@ rules:
   slug: sipi-rules
 score:
   band: strong
-  composite: 60.2
+  composite: 59.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -356,25 +414,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.31
+    base: 57.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.24
+    uncapped: 59.46
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 68.0
     catalog_earned_first_party: 8.0
     catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: -0.7
   facets:
     access_clarity: 80.9
     contract_governance: 19.7
     contract_quality: 66.3
-    developer_ergonomics: 68.3
+    developer_ergonomics: 64.4
     discoverability: 76.7
     operational_transparency: 14.3
-  previous_composite: 59.0
+  previous_composite: 60.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -391,8 +449,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

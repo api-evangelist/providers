@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -28,29 +29,34 @@ agent_readiness:
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
-    idempotency: documented
+    idempotency: verified
     markdown_negotiation: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.3
-  scored_at: '2026-11-28'
-api_count: 1
+  score: 62.8
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 104
+  human_in_the_loop: 4
+  name: Improvado Agentic Access
+  operation_count: 190
+  slug: improvado-agentic-access
+  summary_line: 190 operations · 104 acting · 4 human-in-the-loop
+api_count: 2
 apis:
-- description: Workspace-scoped REST API for embedding Improvado's data extraction, transformation, and load pipeline into agency and platform products. Manages data sources, connections, accounts, extraction templa
-  name: Improvado Embedded API v3
-  slug: improvado-embedded-api-v3
-- description: Hosted, remote Model Context Protocol server exposing Improvado's marketing data platform to any MCP client (Claude, ChatGPT/Codex, Gemini CLI, Antigravity, Cursor) as 83 published tools across twelve
+- description: Hosted, remote Model Context Protocol server exposing Improvado's marketing data platform to any MCP client (Claude, ChatGPT/Codex, Gemini CLI, Antigravity, Cursor) as published tools across categorie
   name: Improvado Customer MCP
   slug: improvado-customer-mcp
 - baseURL: https://embedded.improvado.io
@@ -411,12 +417,75 @@ apis:
     question: Which dashboards are available in a workspace?
   phrasing_ops: 5
   slug: improvado-workspaces-api
-artifact_total: 32
+- baseURL: https://embedded.improvado.io
+  baseurl_source: declared
+  description: 'List published Dashboard templates, create Dashboards from them in a workspace, and issue temporary, read-only URLs for embedding Dashboards on external HTTPS sites. To automate setup, list templates '
+  name: Improvado Dashboards API
+  slug: improvado-dashboards-api
+artifact_total: 92
 asyncapis:
 - description: ''
   name: Improvado Webhooks
   slug: improvado-webhooks
 common:
+- group: build
+  href: https://artifacts.apis.io/improvado/mcp/improvado-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/improvado-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/improvado/agentic-access/improvado-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/improvado-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/improvado/finops/improvado-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/improvado-finops.yml
+- group: design
+  href: https://artifacts.apis.io/improvado/rules/improvado-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/improvado-rules.yml
+- group: design
+  href: https://artifacts.apis.io/improvado/json-ld/improvado-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/improvado-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/improvado/vocabulary/improvado-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/improvado-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/improvado/errors/improvado-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/improvado-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/improvado/hosts/improvado-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/improvado-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/improvado/integrations/improvado-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/improvado-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/improvado/vendors/improvado-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/improvado-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://improvado.io/news
+- group: other
+  title: ''
+  type: Leadership
+  url: https://improvado.io/solutions/leadership
 - group: other
   href: https://artifacts.apis.io/improvado/capabilities/improvado-capability-edges.yml
   title: ''
@@ -570,21 +639,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
-- group: docs
-  href: https://artifacts.apis.io/improvado/openapi/_original/improvado-agent-ask-openapi.json
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/improvado-agent-ask-openapi.json
 - group: other
   href: https://artifacts.apis.io/improvado/overlays/improvado-agent-ask-overlay.yaml
   title: ''
   type: Overlay
   url: overlays/improvado-agent-ask-overlay.yaml
-- group: build
-  href: https://artifacts.apis.io/improvado/mcp/improvado-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/improvado-tool-crosswalk.yml
 - group: auth
   href: https://artifacts.apis.io/improvado/scopes/improvado-scopes.yml
   title: ''
@@ -655,22 +714,202 @@ finops:
   slug: improvado-finops
   template: false
 image: https://improvado.io/-/astro/logo.png
+json_schemas:
+- name: Account
+  property_count: 11
+  slug: improvado-account
+- name: AutomatedRecipeCreateResponse
+  property_count: 5
+  slug: improvado-automated-recipe-create-response
+- name: AutomatedRecipeDetail
+  property_count: 13
+  slug: improvado-automated-recipe-detail
+- name: AutomatedRecipeExtractions
+  property_count: 2
+  slug: improvado-automated-recipe-extractions
+- name: AutomatedRecipeTemplateDetail
+  property_count: 10
+  slug: improvado-automated-recipe-template-detail
+- name: AutomatedRecipeUpdateRequest
+  property_count: 3
+  slug: improvado-automated-recipe-update-request
+- name: ConnectionAccountPageV31
+  property_count: 4
+  slug: improvado-connection-account-page-v31
+- name: Connection
+  property_count: 12
+  slug: improvado-connection
+- name: CustomSettingOptionsRequest
+  property_count: 7
+  slug: improvado-custom-setting-options-request
+- name: DashboardEmbedSessionRequest
+  property_count: 1
+  slug: improvado-dashboard-embed-session-request
+- name: DashboardEmbedSessionResponse
+  property_count: 2
+  slug: improvado-dashboard-embed-session-response
+- name: DashboardFromTemplateRequest
+  property_count: 3
+  slug: improvado-dashboard-from-template-request
+- name: DashboardFromTemplateResponse
+  property_count: 4
+  slug: improvado-dashboard-from-template-response
+- name: Dashboard
+  property_count: 3
+  slug: improvado-dashboard
+- name: DashboardTemplateList
+  property_count: 2
+  slug: improvado-dashboard-template-list
+- name: DataTableDetail
+  property_count: 9
+  slug: improvado-data-table-detail
+- name: DeleteRoleResponse
+  property_count: 1
+  slug: improvado-delete-role-response
+- name: DestinationConnection
+  property_count: 8
+  slug: improvado-destination-connection
+- name: EmbeddableDashboardList
+  property_count: 2
+  slug: improvado-embeddable-dashboard-list
+- name: ExternalAuthLinkListItem
+  property_count: 9
+  slug: improvado-external-auth-link-list-item
+- name: ExternalAuthLinksCreateRequest
+  property_count: 3
+  slug: improvado-external-auth-links-create-request
+- name: ExternalAuthLinksCreateResponse
+  property_count: 2
+  slug: improvado-external-auth-links-create-response
+- name: Extract
+  property_count: 19
+  slug: improvado-extract
+- name: ExtractTemplateCreateRequest
+  property_count: 9
+  slug: improvado-extract-template-create-request
+- name: ExtractTemplatePreviewRequest
+  property_count: 6
+  slug: improvado-extract-template-preview-request
+- name: ExtractTemplate
+  property_count: 10
+  slug: improvado-extract-template
+- name: ExtractTemplateValidationRequest
+  property_count: 2
+  slug: improvado-extract-template-validation-request
+- name: Load
+  property_count: 10
+  slug: improvado-load
+- name: MigrateWideExtractRequest
+  property_count: 5
+  slug: improvado-migrate-wide-extract-request
+- name: PaginatedAccountList
+  property_count: 4
+  slug: improvado-paginated-account-list
+- name: PaginatedAutomatedRecipeTemplateList
+  property_count: 4
+  slug: improvado-paginated-automated-recipe-template-list
+- name: PaginatedConnectionsList
+  property_count: 4
+  slug: improvado-paginated-connections-list
+- name: PaginatedDataSourceList
+  property_count: 4
+  slug: improvado-paginated-data-source-list
+- name: PaginatedDataTableList
+  property_count: 4
+  slug: improvado-paginated-data-table-list
+- name: PaginatedDestinationConnectionList
+  property_count: 4
+  slug: improvado-paginated-destination-connection-list
+- name: PaginatedDestinationList
+  property_count: 4
+  slug: improvado-paginated-destination-list
+- name: PaginatedExternalAuthLinkList
+  property_count: 4
+  slug: improvado-paginated-external-auth-link-list
+- name: PaginatedExtractList
+  property_count: 4
+  slug: improvado-paginated-extract-list
+- name: PaginatedExtractTemplateList
+  property_count: 4
+  slug: improvado-paginated-extract-template-list
+- name: PaginatedLoadList
+  property_count: 4
+  slug: improvado-paginated-load-list
+- name: PaginatedWebhookEndpointList
+  property_count: 4
+  slug: improvado-paginated-webhook-endpoint-list
+- name: PaginatedWorkspaceList
+  property_count: 4
+  slug: improvado-paginated-workspace-list
+- name: PermissionsCatalogResponse
+  property_count: 1
+  slug: improvado-permissions-catalog-response
+- name: RecipeExtractionTablesV31
+  property_count: 2
+  slug: improvado-recipe-extraction-tables-v31
+- name: RecipePageV31
+  property_count: 4
+  slug: improvado-recipe-page-v31
+- name: RecipeTemplateDetailV31
+  property_count: 13
+  slug: improvado-recipe-template-detail-v31
+- name: RecipeTemplatePageV31
+  property_count: 4
+  slug: improvado-recipe-template-page-v31
+- name: RecipeV31
+  property_count: 18
+  slug: improvado-recipe-v31
+- name: RoleListResponse
+  property_count: 1
+  slug: improvado-role-list-response
+- name: Role
+  property_count: 7
+  slug: improvado-role
+- name: RoleUsersResponse
+  property_count: 1
+  slug: improvado-role-users-response
+- name: RoleWriteRequest
+  property_count: 3
+  slug: improvado-role-write-request
+- name: Scheduling
+  property_count: 7
+  slug: improvado-scheduling
+- name: WebhookEndpointCreateRequest
+  property_count: 2
+  slug: improvado-webhook-endpoint-create-request
+- name: WebhookEndpointDetail
+  property_count: 8
+  slug: improvado-webhook-endpoint-detail
+- name: WebhookEndpointUpdateRequest
+  property_count: 2
+  slug: improvado-webhook-endpoint-update-request
+- name: WebhookEventType
+  property_count: 1
+  slug: improvado-webhook-event-type
+- name: Workspace
+  property_count: 2
+  slug: improvado-workspace
+jsonld:
+- class_count: 113
+  name: Improvado Context
+  property_count: 184
+  slug: improvado-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server over HTTP; 83 tools listed.
+- description: Remote MCP server at ai.improvado.io over HTTP requiring OAuth; 83 tools listed.
   name: Improvado MCP Server
   slug: improvado-customer
 modified: '2026-10-06'
 name: Improvado
 nav: Providers
 network: true
-overview: 'Improvado publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Accounts API, Authentication API, Automated Recipes API, and 15 more. Tagged areas include Company, Marketing, Marketing Intelligence, Marketing Analytics, and Data Pipeline.
+overview: 'Improvado publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Accounts API, Authentication API, Automated Recipes API, and 15 more. Tagged areas include Company, Marketing, Marketing Intelligence, Marketing Analytics, and Data Pipeline.
 
 
-  The Improvado catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Improvado catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Improvado''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 42 more developer resources.'
+  Improvado''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 52 more developer resources.'
 plans:
 - name: Improvado Plans Pricing
   plan_count: 6
@@ -678,23 +917,23 @@ plans:
 - name: Improvado Price Estimates
   plan_count: 0
   slug: improvado-price-estimates
-random_paper: 15
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Improvado Rate Limits
   slug: improvado-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 105
+  effective_rule_count: 102
   extends:
   - spectral:oas
   name: Improvado API Rules
-  rule_count: 64
+  rule_count: 61
   severity_counts:
-    error: 49
+    error: 42
     hint: 0
-    info: 3
-    warn: 12
+    info: 2
+    warn: 17
   slug: improvado-rules
 scopes:
 - name: Improvado Scopes
@@ -703,7 +942,7 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 71.6
+  composite: 75.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -718,23 +957,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 67.77
+    base: 71.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.57
+    uncapped: 75.74
   coverage:
-    artifact_dirs: 39
-    catalog_earned: 56.5
+    artifact_dirs: 46
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.1
   facets:
     access_clarity: 93.6
-    contract_governance: 31.8
-    contract_quality: 69.8
-    developer_ergonomics: 71.4
-    discoverability: 73.2
+    contract_governance: 35.6
+    contract_quality: 83.9
+    developer_ergonomics: 69.8
+    discoverability: 78.3
     operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -743,12 +982,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
   previous_composite: 71.6
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 88.9
-      total: 18
+      marker_coverage: 100.0
+      total: 17
     mcp: first-party
     skills: first-party
   regulatory:
@@ -765,8 +1005,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -791,9 +1031,9 @@ security:
   summary_line: SOC 2, HIPAA, GDPR
 skill_count: 2
 skills:
-- name: Connect a data source and run an extract
+- name: connect-a-data-source-and-run-an-extract
   slug: improvado-connect-and-extract
-- name: Register and verify a webhook endpoint
+- name: register-and-verify-a-webhook-endpoint
   slug: improvado-register-webhook
 slug: improvado
 tags:

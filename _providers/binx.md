@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API for Binx Health platform providing access to STI testing services and integration points.
@@ -117,7 +119,7 @@ overview: 'Binx is listed with 1 API on the [APIs.io](https://apis.io/) network.
 
 
   Binx''s developer surface includes support, documentation, and 9 more developer resources.'
-random_paper: 17
+random_paper: 13
 score:
   band: minimal
   composite: 10.8
@@ -129,9 +131,9 @@ score:
       mean: 12.1
       score: 7.8
       weight: 0.15
-    base: 11.49
+    base: 11.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.85
+    uncapped: 10.79
   coverage:
     artifact_dirs: 8
     catalog_earned: 32.0
@@ -144,7 +146,7 @@ score:
     access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 60.7
     operational_transparency: 0.0
   previous_composite: 10.8
@@ -156,8 +158,8 @@ score:
     regime: Health
     regime_id: health
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

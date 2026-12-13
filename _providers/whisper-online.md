@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.5
-  scored_at: '2026-11-28'
+  score: 59.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -72,50 +74,107 @@ apis:
   baseurl_source: declared
   description: The A2a API from Whisper Security — 1 operation(s) for a2a.
   name: Whisper Security A2a API
+  phrasing_intents:
+  - id: a2aSendMessage
+    intent: Send a message to an agent over A2A
+    question: How do I send a JSON-RPC message to an agent over A2A?
+  phrasing_ops: 1
   slug: whisper-online-a2a-api
 - baseURL: https://graph.whisper.online
   baseurl_source: declared
   conformant_ops: 0
   description: The Checkpoint API from Whisper Security — 4 operation(s) for checkpoint.
   name: Whisper Security Checkpoint API
+  phrasing_intents:
+  - id: ledgerCheckpoint
+    intent: Get a signed checkpoint of the ledger
+    question: Is there a signed note of the identity transparency ledger?
+  - id: ledgerCheckpointKey
+    intent: Get the public key for verifying checkpoints
+    question: Which public key signs the ledger checkpoints?
+  - id: ledgerStatusList
+    intent: Get revocation status of issued identities
+    question: Which issued identities have been revoked?
+  - id: ledgerOtsLatestConfirmed
+    intent: Get the latest OpenTimestamps-confirmed checkpoint
+    question: When was the ledger last anchored in an external timestamp?
+  phrasing_ops: 4
   slug: whisper-online-checkpoint-api
 - baseURL: https://graph.whisper.online
   baseurl_source: declared
   description: The Consistency API from Whisper Security — 1 operation(s) for consistency.
   name: Whisper Security Consistency API
+  phrasing_intents:
+  - id: ledgerConsistency
+    intent: Prove the ledger is append-only
+    question: Can I prove that an earlier ledger checkpoint is a prefix of a later one?
+  phrasing_ops: 1
   slug: whisper-online-consistency-api
 - baseURL: https://graph.whisper.online
   baseurl_source: declared
   conformant_ops: 0
   description: The Inclusion API from Whisper Security — 1 operation(s) for inclusion.
   name: Whisper Security Inclusion API
+  phrasing_intents:
+  - id: ledgerInclusion
+    intent: Prove an identity statement is in a ledger
+    question: Is a specific statement included in the ledger?
+  phrasing_ops: 1
   slug: whisper-online-inclusion-api
 - baseURL: https://graph.whisper.online
   baseurl_source: declared
   description: The Menu API from Whisper Security — 1 operation(s) for menu.
   name: Whisper Security Menu API
+  phrasing_intents:
+  - id: menu
+    intent: List live services
+    question: Which services are live right now?
+  phrasing_ops: 1
   slug: whisper-online-menu-api
 - baseURL: https://graph.whisper.online
   baseurl_source: declared
   description: The Query API from Whisper Security — 1 operation(s) for query.
   name: Whisper Security Query API
+  phrasing_intents:
+  - id: query
+    intent: Run a graph read or control command
+    question: How do I run a Cypher query against the graph without an API key?
+  phrasing_ops: 1
   slug: whisper-online-query-api
 - baseURL: https://graph.whisper.online
   baseurl_source: declared
   description: The Tile API from Whisper Security — 1 operation(s) for tile.
   name: Whisper Security Tile API
+  phrasing_intents:
+  - id: ledgerTile
+    intent: Get a Merkle ledger tile
+    question: Can I fetch a single Merkle tree tile from the ledger?
+  phrasing_ops: 1
   slug: whisper-online-tile-api
 - baseURL: https://graph.whisper.online
   baseurl_source: declared
   conformant_ops: 1
   description: The Verify Identity API from Whisper Security — 1 operation(s) for verify identity.
   name: Whisper Security Verify Identity API
+  phrasing_intents:
+  - id: verifyIdentity
+    intent: Check whether an address is a real Whisper agent identity
+    question: Is this address still a real Whisper agent identity?
+  phrasing_ops: 1
   slug: whisper-online-verify-identity-api
 - baseURL: https://graph.whisper.online
   baseurl_source: declared
   conformant_ops: 0
   description: The .well Known API from Whisper Security — 2 operation(s) for .well known.
   name: Whisper Security .well Known API
+  phrasing_intents:
+  - id: agentCard
+    intent: Get the agent card
+    question: Which skills does my agent card list?
+  - id: agentOnboarding
+    intent: Get the agent onboarding manifest
+    question: How do I turn an email into a routable agent identity?
+  phrasing_ops: 2
   slug: whisper-online-well-known-api
 artifact_total: 26
 common:
@@ -389,6 +448,26 @@ common:
   title: ''
   type: DataLicense
   url: data-license/whisper-online-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/whisper-sec/whisper-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/whisper-sec/whisper-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/whisper-sec/whisper-cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/whisper-sec/whisper-adapters
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://whisper.online/.well-known/skills/index.json
 created: '2026-09-19'
 description: Whisper Security (viaGraph B.V., Amsterdam; AS219419) gives AI agents a real, routable IPv6 /128 address as their identity — allocated from its own 2a04:2a01::/32, published in reverse DNS, RDAP/WHOIS and an RFC 6962 transparency log, and DANE-pinned in DNSSEC-signed DNS so anyone can verify an agent with dig, whois and curl and no Whisper account. One Cypher endpoint (POST /api/query) carries both the keyless WhisperGraph — an internet-infrastructure and threat-intelligence graph answering who runs a host and whether it is safe, with the evidence chain — and the keyed control plane CALL whisper.agents (register, connect, policy, logs, revoke). The same surface is published as an OpenAPI 3.1 contract, an A2A 1.0 agent card with 37 skills, a hosted OAuth MCP server, a stdio MCP server inside the MIT whisper CLI, npm/PyPI SDKs, and llms.txt.
 finops:
@@ -415,7 +494,7 @@ overview: 'Whisper Security publishes 1 API contract, indexed on the [APIs.io](h
   The Whisper Security catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Whisper Security''s developer surface includes documentation, API reference, getting-started guide, signup flow, engineering blog, changelog, support, and 52 more developer resources.'
+  Whisper Security''s developer surface includes documentation, API reference, getting-started guide, signup flow, engineering blog, changelog, support, and 57 more developer resources.'
 plans:
 - name: Whisper Security Plans Pricing
   plan_count: 0
@@ -445,7 +524,7 @@ scopes:
   summary_line: 4 scopes
 score:
   band: exemplar
-  composite: 66.9
+  composite: 67.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -460,22 +539,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.27
+    base: 60.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.85
+    uncapped: 66.95
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 29.8
     contract_governance: 31.8
     contract_quality: 62.2
-    developer_ergonomics: 76.2
+    developer_ergonomics: 76.7
     discoverability: 91.7
     operational_transparency: 81.0
   jurisdiction:
@@ -507,8 +586,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 63.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

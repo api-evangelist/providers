@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.7
-  scored_at: '2026-11-28'
+  score: 54.8
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: A live remote MCP server over streamable HTTP that gives an AI assistant operator-level control of a Revnu store — 49 documented tools across store, products, coupons, analytics, purchases, affiliates
@@ -245,6 +247,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/revnu-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/revnu-app/revnu-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/revnu-app/cursor-plugin
 created: '2026-07-17'
 description: 'Revnu is an AI growth-automation platform for early-stage and technical founders, positioning itself as an "AI growth hire" that runs marketing work across channels so builders can stay in the codebase. The platform finds and qualifies leads from real signals, drafts cold outbound and partnership pitches, writes SEO content, runs paid ad experiments across Meta, LinkedIn, Reddit, and TikTok, turns product wins into short-form video and social posts, and tests pricing and landing-page copy. Founded in 2026 out of the Y Combinator Spring 2026 batch and based in San Francisco, Revnu is agent-first rather than API-first: it publishes no OpenAPI, but it does ship a live remote MCP server with a documented 49-tool surface, a first-party CLI, an authentication SDK for a customer''s own app, an HMAC-signed webhook catalog, an RFC 9727 api-catalog, and machine-readable llms.txt context files across its hosts.'
 finops:
@@ -271,7 +281,7 @@ overview: 'Revnu is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The Revnu catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Revnu''s developer surface includes pricing, engineering blog, support, signup flow, documentation, API reference, getting-started guide, and 33 more developer resources.'
+  Revnu''s developer surface includes pricing, engineering blog, support, signup flow, documentation, API reference, getting-started guide, and 35 more developer resources.'
 plans:
 - name: Revnu Plans Pricing
   plan_count: 2
@@ -279,14 +289,14 @@ plans:
 - name: Revnu Price Estimates
   plan_count: 0
   slug: revnu-price-estimates
-random_paper: 14
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Revnu Rate Limits
   slug: revnu-rate-limits
 score:
   band: developing
-  composite: 50.2
+  composite: 48.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -295,9 +305,9 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 49.84
+    base: 48.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.17
+    uncapped: 48.47
   coverage:
     artifact_dirs: 32
     catalog_earned: 48.0
@@ -305,12 +315,12 @@ score:
     catalog_gap: 67.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 74.5
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 63.7
+    developer_ergonomics: 55.2
     discoverability: 85.0
     operational_transparency: 26.2
   jurisdiction:
@@ -329,8 +339,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

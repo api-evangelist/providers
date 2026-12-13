@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 60.8
-  scored_at: '2026-11-28'
+  score: 60.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 1
@@ -392,8 +394,16 @@ common:
   title: ''
   type: DataLicense
   url: data-license/zillapi-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.zillapi.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://zillapi.com/.well-known/agent-skills/index.json
 created: '2026-07-13'
-description: Independent third-party provider of Zillow-sourced U.S. residential property data via a REST API, hosted MCP server, and agent skills. Returns ~300+ fields per property including price, Zestimate, rent Zestimate, photos, schools, taxes, and full price history, plus listing search, building extraction, async batch jobs, and signed webhooks.
+description: Independent third-party provider of Zillow-sourced U.S. residential property data via a REST API, hosted MCP server, and agent skills. Returns ~300+ fields per property including price, Zestimate, rent Zestimate, photos, schools, taxes, and full price history, plus listing search, building extraction, async batch jobs, and signed webhooks. ZillAPI is run by Zero Point Studio d.o.o., headquartered in Zagreb, Croatia; its data covers the US market.
 finops:
 - has_sources: true
   method: derived
@@ -421,7 +431,7 @@ overview: 'Zillapi publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Zillapi catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Zillapi''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 33 more developer resources.'
+  Zillapi''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 35 more developer resources.'
 plans:
 - name: Zillapi Plans
   plan_count: 9
@@ -429,7 +439,7 @@ plans:
 - name: Zillapi Price Estimates
   plan_count: 0
   slug: zillapi-price-estimates
-random_paper: 3
+random_paper: 1
 rate_limits:
 - limit_count: 3
   name: Zillapi Rate Limits
@@ -454,7 +464,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 68.4
+  composite: 68.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -469,22 +479,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.38
+    base: 65.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.44
+    uncapped: 68.13
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 83.0
     contract_governance: 31.8
     contract_quality: 68.4
-    developer_ergonomics: 64.3
+    developer_ergonomics: 62.8
     discoverability: 85.0
     operational_transparency: 50.0
   previous_composite: 68.4
@@ -504,8 +514,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

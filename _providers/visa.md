@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.1
-  scored_at: '2026-11-28'
+  score: 58.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 85
   human_in_the_loop: 6
@@ -1198,6 +1200,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/visa-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/visa/ai
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/visa/visa-vulnerability-agentic-harness
 created: '2024-11-15T00:00:00.000Z'
 description: Visa is a global payment technology company that facilitates electronic funds transfers by providing consumers, businesses, and governments with secure, convenient, and reliable payment solutions. Through its network of financial institutions and partners, Visa enables individuals to make purchases, transfer money, and access other financial services in over 200 countries and territories worldwide. The Visa Developer platform provides APIs for money movement (Visa Direct), merchant intelligence, account validation, transaction controls, foreign exchange, digital wallets, tokenization, and more.
 examples:
@@ -1265,7 +1275,7 @@ overview: 'Visa publishes 22 API contracts, indexed on the [APIs.io](https://api
   The Visa catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Visa''s developer surface includes pricing, authentication, getting-started guide, support, and 20 more developer resources.'
+  Visa''s developer surface includes pricing, authentication, getting-started guide, support, and 22 more developer resources.'
 plans:
 - name: Visa Plans Pricing
   plan_count: 4
@@ -1289,7 +1299,7 @@ press:
 - date: ''
   title: Visa's 30-Year AI Legacy Fuels Launch of New Global AI ...
   url: https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.20076.html
-random_paper: 19
+random_paper: 15
 rate_limits:
 - limit_count: 1
   name: Visa Rate Limits
@@ -1320,7 +1330,7 @@ rules:
   slug: visa-rules
 score:
   band: developing
-  composite: 44.9
+  composite: 45.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1335,9 +1345,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.94
+    base: 46.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.86
+    uncapped: 45.9
   coverage:
     artifact_dirs: 30
     catalog_earned: 66.0
@@ -1345,12 +1355,12 @@ score:
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 55.3
     contract_governance: 27.3
     contract_quality: 58.4
-    developer_ergonomics: 47.6
+    developer_ergonomics: 52.8
     discoverability: 62.5
     operational_transparency: 9.5
   previous_composite: 44.9
@@ -1367,8 +1377,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 17.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

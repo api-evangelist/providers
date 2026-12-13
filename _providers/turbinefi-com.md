@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API for Turbine Studio platform providing strategy building, backtesting, and running.
@@ -172,7 +174,7 @@ plans:
 - name: TurbineFi Plans Pricing
   plan_count: 1
   slug: turbinefi-com-plans-pricing
-random_paper: 6
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 73
@@ -197,21 +199,22 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 26.1
+    base: 26.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.63
+    uncapped: 26.57
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 59.8
     catalog_earned_first_party: 8.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
     contract_quality: 22.6
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 64.3
     operational_transparency: 0.0
   needs_work:
@@ -220,6 +223,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 26.6
   provenance:
     conformance: derived
     contracts:
@@ -234,8 +238,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

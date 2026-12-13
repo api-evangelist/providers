@@ -13,10 +13,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
+  score: 3.2
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -97,6 +99,62 @@ common:
   title: ''
   type: Careers
   url: https://imbue.com/careers/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/imbue-ai/latchkey
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/imbue-ai/imbue-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/imbue-ai/enskill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/imbue-ai/vet
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/imbue-ai/mngr
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/imbue-ai/sculptor
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/imbue-ai/blueprint
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/imbue-ai/keystone
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/imbue-ai/datalib
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/imbue-ai/default-workspace-template
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/imbue-ai/code-guardian
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/imbue-ai/rust-bucket
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/imbue-ai/simple_mind
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/imbue-ai/daily-digest-mind-template
 created: '2026-05-23'
 description: Imbue is a San Francisco AI research lab building agentic foundation models for reasoning and the human tooling around them, with a stated mission of AI that is loyal to its user. The team trains large reasoning models in-house (including a 70B model trained from scratch with open-sourced tooling and evaluation datasets) and publishes research on agent and reasoning architectures, reinforcement learning, data generation, and the scientific theory of deep learning. Imbue ships practical tools that emerge from the research, including Sculptor and mngr for orchestrating parallel coding agents, Bouncer for filtering social feeds, and Blueprint and Vet. There is no public commercial inference API; integration happens through open-sourced repositories, model artifacts on Hugging Face, and research releases.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/imbue.png
@@ -108,11 +166,11 @@ network: true
 overview: 'Imbue is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Research, Foundation Models, Agents, and Reasoning.
 
 
-  Imbue''s developer surface includes engineering blog and 12 more developer resources.'
-random_paper: 10
+  Imbue''s developer surface includes engineering blog and 26 more developer resources.'
+random_paper: 26
 score:
   band: minimal
-  composite: 3.2
+  composite: 4.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -121,9 +179,9 @@ score:
       mean: 17.9
       score: 0.0
       weight: 0.15
-    base: 5.92
+    base: 7.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 3.24
+    uncapped: 4.48
   coverage:
     artifact_dirs: 6
     catalog_earned: 27.0
@@ -131,12 +189,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 8.6
     discoverability: 48.2
     operational_transparency: 4.8
   previous_composite: 3.2
@@ -147,8 +205,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

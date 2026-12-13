@@ -37,6 +37,11 @@ apis:
   slug: comparecallanswering-com-mcp-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/comparecallanswering-com/capabilities/comparecallanswering-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/comparecallanswering-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/comparecallanswering-com/agentic-access/comparecallanswering-com-agentic-access.yml
   title: ''
@@ -180,12 +185,12 @@ overview: 'Compare Call Answering publishes 1 API contract, indexed on the [APIs
   The Compare Call Answering catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Compare Call Answering''s developer surface includes authentication, support, and 24 more developer resources.'
+  Compare Call Answering''s developer surface includes authentication, support, and 25 more developer resources.'
 plans:
 - name: Compare Call Answering Plans Pricing
   plan_count: 0
   slug: comparecallanswering-com-plans-pricing
-random_paper: 23
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Compare Call Answering Rate Limits

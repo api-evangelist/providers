@@ -11,8 +11,8 @@
 # All weights and point values are tunable. Keep this file the single source
 # of truth for the rubric — code that scores providers should read from here.
 
-schema_version: 0.30.0
-last_updated: '2026-11-26'
+schema_version: 0.35.0
+last_updated: '2026-12-08'
 maintainer: kin@apievangelist.com
 
 # The public "what changed" note. The apis.io /rating/ page renders this rather than
@@ -22,43 +22,19 @@ maintainer: kin@apievangelist.com
 # checked against schema_version by test_rubric_record.py: a rubric cannot reach a
 # rebuild carrying the previous release's story.
 release_note:
-  version: 0.30.0
+  version: 0.35.0
   body: |
-    Which OAuth discovery document decides, where it may come from, and one new agent readiness dimension
-    (roadmap#1185, #1186, #1187, #1188). No facet, check or composite weight changes: every number that moves
-    is agent readiness.
+    Agent skills are graded by shape, the way MCP servers are. Until now the Agent Skills dimension paid its five
+    points for any skills artifact, whoever wrote it and however it was written. On 2026-12-10 we read every
+    SKILL.md the providers publish: in the catalog, at /.well-known/agent-skills/index.json on 61,028 of their own
+    hosts, and in their own GitHub organizations. 4,385 providers now carry a grade from that sweep. A repository
+    under a family organization (apache, microsoft, azure) counts only for the listing it belongs to, not every product.
 
-    The document that protects the API decides (roadmap#1187). Dynamic Client Registration, Delegated Identity
-    and Auth Clarity read the FIRST saved discovery document in file order, so a provider was graded on
-    whichever file sorted first. They now read a selection: an issuer the API's own Protected Resource Metadata
-    names in authorization_servers, else a document on an API host, else one on the provider's own domain, else
-    any. A Salesforce Experience Cloud portal (/services/oauth2/) is not API onboarding and is never selected:
-    157 providers whose only discovery document was a support or community portal lose the credit, and 8 more
-    whose only registering document was one lose Dynamic Client Registration (Xero, Databricks). Amazon's
-    workforce SSO (midway-auth.amazon.com) is likewise not API onboarding: 131 AWS providers whose profiles saved
-    it lose the Delegated Identity and Auth Clarity credit it gave them (mean -8.0).
-
-    The documents the census found count (roadmap#1185). The weekly standards census finds Protected Resource
-    Metadata, RFC 8414 and OIDC documents on provider websites that the provider's own profile never saved
-    (47% of PRM servers). network/_qc/onboarding_documents.json now keeps the fields the rubric reads, and the
-    scorer reads them beside the profile, under the same own-domain rule. Where a served PRM names an
-    authorization server, that server's own metadata is fetched and kept only when its issuer names itself
-    (roadmap#1186, RFC 8414 s3.3): tldraw's MCP resource points at Clerk, and Clerk's document is what grades it.
-    1,235 providers gain Protected Resource Metadata (verified).
-
-    Unattended Agent Grants (roadmap#1188, new, 2 points, additive). A selected discovery document advertising
-    a device authorization endpoint, CIBA, token exchange or an ID-JAG grant profile is `served`; an OpenAPI
-    oauth2 deviceAuthorization flow is `documented` at half credit. Absent is n/a, not a zero, so no provider is
-    rescaled for not offering it. Only a document the provider operates counts -- one the API's PRM names, on an
-    API host, or on its own domain -- so a profile that saved Google's or another platform's IdP does not inherit
-    that platform's grants. 973 providers serve one.
-
-    Modelled 2026-11-26 on 43,905 providers, same pages and the same onboarding documents under both rubrics.
-    Composite: no provider moves. Agent readiness: 3,012 move, 2,713 up and 299 down (168 portal, 131 Midway),
-    median mover +7.7, at most +21.2 and -14.8; mean 13.20 -> 13.72. 1,334 agent band changes, 1,133 upward
-    (human-only -> agent-aware 872). Dynamic Client Registration 1,688 gain and 166 lose; Delegated Identity
-    1,434 gain, 244 lose; Auth Clarity served 1,424 gain, 288 lose. No band is re-cut: the new dimension leaves
-    the denominator when absent, and no band empties or swells (agent-native 1,364 -> 1,331).
+    Full credit goes to a provider's own skills when at least nine in ten pass every required check in the Agent
+    Skills specification and at least half say when an agent should use them. Own skills that miss either bar earn
+    0.6. A provider whose only skills come from its docs platform or a shared template (ReadMe generates one
+    identical skill for 131 providers' docs sites) earns 0.25, as a platform-built MCP server
+    does. A catalog skills artifact the sweep did not read earns 0.4. Skills API Evangelist wrote still earn nothing.
 
 aliases:
   # 0.13 (roadmap#71) — the Examples family. A provider publishing a separate example
@@ -286,6 +262,7 @@ attribution:
   blog_present: index
   change_log_present: index
   cli_present: index
+  cli: index                   # 0.33.0 agent readiness; unprobed = n/a
   compliance_published: index
   console_or_sandbox: index
   deprecation_policy: index
@@ -333,6 +310,10 @@ attribution:
   os_contribution_guide: harvest
   os_releases: harvest
   os_code_of_conduct: harvest
+  os_install_verified_share: harvest
+  os_current_share: harvest
+  os_license_machine_readable: harvest
+  os_standalone_present: harvest
   agentic_access: harvest
   asyncapi_3_x: harvest
   asyncapi_present: harvest
@@ -383,6 +364,7 @@ attribution:
   apis_json_self_hosted: frontier
   consent_identity: frontier
   unattended_agent_grants: frontier
+  oss_agent_tooling: frontier
   dry_run_mode: frontier
   llms_txt_published: frontier
   mcp_server: frontier
@@ -1218,6 +1200,12 @@ industry_regulatory:
       authentication, and a security + disclosure posture.
     tags: [payments, payment, card, cards, acquiring, issuing, pci, pci-dss,
            merchant, checkout, wallet, payment gateway]
+    # 0.34.0 (roadmap#1249): `card` is a bare head noun in the strong tier. A provider tag CONTAINING
+    # one of these compounds (whole words, singularised) does not lend its words to THIS regime;
+    # whole-tag matches are unaffected. Measured from the catalog's own word-only `card` matches.
+    not_within: [trading card, card game, greeting card, business card, green card, sports card,
+                 handwritten card, christmas card, playing card, card database, card search,
+                 card price, card recognition]
     standards: [pci-dss, 3-d-secure, iso-20022, confirmation-of-payee, emv,
                 psd2-sca, open-payments]
   insurance:
@@ -2440,7 +2428,7 @@ artifacts:
         label: Rate limits documented
         facet: operational_transparency
         points: 8
-        rule: 'rate_limits[0].limit_count >= 1'
+        rule: 'max(rate_limits[].limit_count) >= 1 (0.32: every rate-limit artifact, not the first)'
         description: >
           Rate limits are published as machine-readable data. The heaviest award in this
           facet — undocumented limits are the most common cause of an integration that
@@ -2449,7 +2437,7 @@ artifacts:
         label: Rate limits detailed
         facet: operational_transparency
         points: 4
-        rule: 'rate_limits[0].limit_count >= 3'
+        rule: 'max(rate_limits[].limit_count) >= 3 (0.32: every rate-limit artifact, not the first)'
         description: >
           Three or more distinct limits, reflecting how the API actually tiers and
           throttles rather than a single blanket number.
@@ -2598,10 +2586,12 @@ artifacts:
       - id: cli_present
         label: Command-line interface
         facet: developer_ergonomics
-        points: 3
-        rule: 'common[].type includes "CLI"'
+        points: 4
+        rule: 'common[].type includes "CLI", or (0.33.0) a cli/ capture whose method is not none/derived'
         description: >
-          A CLI, which is how the API gets used in scripts, CI, and exploration.
+          A CLI, which is how the API gets used in scripts, CI, exploration -- and, increasingly,
+          by agents with a shell. 0.33.0 raised it 3 -> 4, level with mcp_server_present, and
+          credits a real cli/ capture as well as the pointer.
       - id: console_or_sandbox
         label: Console or sandbox
         facet: developer_ergonomics
@@ -2673,7 +2663,7 @@ artifacts:
         label: Plans published
         facet: access_clarity
         points: 8
-        rule: 'plans[0].plan_count >= 1'
+        rule: 'max(plans[].plan_count) >= 1 (0.32: every plan artifact, not the first)'
         description: >
           Access plans exist as structured, machine-readable data rather than a pricing
           page a human has to interpret. The heaviest award in this facet.
@@ -2681,7 +2671,7 @@ artifacts:
         label: Multiple plans
         facet: access_clarity
         points: 4
-        rule: 'plans[0].plan_count >= 3'
+        rule: 'max(plans[].plan_count) >= 3 (0.32: every plan artifact, not the first)'
         description: >
           Three or more plans, describing a real tiering model — typically a free or
           trial tier through to production volume.
@@ -3247,6 +3237,48 @@ artifacts:
           being rarer than releases at 49.6%: it is the most template-prone
           signal in the set, frequently dropped in wholesale, and so says the
           least about the project that holds it.
+      # 0.32.0 -- THE PORTFOLIO SUB-GROUP (roadmap#1224-#1226, #1228, #1232). Read from the open-source
+      # portfolio artifact (open-source-portfolio skill), not the one product repo. EVERY check here is N/A
+      # without a current assessment (assessed within 90 days): ~41 providers on 2026-12-06, so a zero for
+      # "not assessed" would measure our backlog. Same open-source-delivery gate as the facet (#219).
+      # Points are provisional until a calibration cohort exists (#1228).
+      - id: os_install_verified_share
+        label: Install strings resolve
+        facet: open_source
+        points: 8
+        rule: 'share of checkable install strings on consumer repos that the registry they name confirms (verified / verified + NOT-FOUND), from the open-source portfolio artifact; N/A without a current assessment'
+        description: >
+          roadmap#1225. Agents take install strings literally. A README that names a package nobody
+          published, a module path that moved, or a name now held by another owner sends an agent
+          somewhere the provider never meant. README-labelled, source-only, api and agent-skill refs
+          cannot be checked and stay out of the denominator. Explain output gives counts only: an
+          unregistered name the provider tells people to install is a supply-chain finding and goes
+          to the provider privately.
+      - id: os_current_share
+        label: Consumer repos current
+        facet: open_source
+        points: 8
+        rule: 'current consumer repos / all consumer repos, from the open-source portfolio artifact; N/A without a current assessment'
+        description: >
+          roadmap#1226. An org full of stale, unarchived consumer repos is not neutral: a human skims
+          past them, an agent recommends them. Archiving is honest and costs nothing here; the explain
+          text names how many stale repos to archive or label deprecated.
+      - id: os_license_machine_readable
+        label: Licences machine-readable
+        facet: open_source
+        points: 6
+        rule: 'share of consumer repos with an SPDX-identifiable licence (none, other and NOASSERTION fail), from the open-source portfolio artifact; N/A without a current assessment'
+        description: >
+          roadmap#1232. An agent deciding whether it may install and depend on something has to read
+          the licence. Which licence is never judged (Elastic and BSL are valid choices), only whether
+          a machine can tell. Adding a LICENSE file is the cheapest score-moving fix in the facet.
+      - id: os_standalone_present
+        label: Usable without the platform
+        facet: open_source
+        points: 4
+        rule: 'at least one consumer repo is standalone, from the open-source portfolio artifact; N/A without a current assessment'
+        description: >
+          roadmap#1224. Something a consumer can run without buying the platform it came from.
 
   upsert:
     label: Create-or-Update Ergonomics
@@ -3797,10 +3829,11 @@ agent_readiness:
       graded: true
       credit:
         bound: 1.00
+        open: 1.00
         served: 0.90
         negotiable: 0.75
         bearer: 0.35
-      signal: 'a served openid-configuration/oauth-authorization-server carrying `issuer` (served), else the securitySchemes class in the provider OpenAPIs — bound (mutualTLS, DPoP, Signature) > negotiable (oauth2 authorizationCode/clientCredentials, openIdConnect) > bearer (http bearer, apiKey)'
+      signal: 'a served openid-configuration/oauth-authorization-server carrying `issuer` (served), else the securitySchemes class in the provider OpenAPIs — bound (mutualTLS, DPoP, Signature) > negotiable (oauth2 authorizationCode/clientCredentials, openIdConnect) > bearer (http bearer, apiKey); (0.31.0) open when no spec declares a scheme and the authentication artifact declares every scheme `type: none` — no credentials are needed, so nothing is left for an agent to obtain'
       description: >
         Can an agent authenticate in a way that is bound to it, or only bear a
         secret? Graded in 0.12.2 (roadmap#97): this credited presence and stopped,
@@ -3972,7 +4005,20 @@ agent_readiness:
       label: Agent Skills
       points: 5
       provenance: skills
-      signal: 'skills artifact present, graded by who authored it'
+      graded: true
+      credit: {verified: 1.0, partial: 0.6, documented: 0.4, platform: 0.25}
+      # 0.35.0 -- GRADED BY SHAPE, like mcp_server. The 2026-12-10 Agent Skills market sweep
+      # (research/agent-skills) read every SKILL.md the provider publishes -- in the catalog, at
+      # /.well-known/agent-skills/index.json on their own hosts, and in their own GitHub org -- and
+      # snapshotted one grade per provider in _data/agent-skills-shape.json:
+      #   verified  1.0   their own skills: >=90% pass every required spec check (frontmatter, name,
+      #                   description, links resolve, no secrets) and >=50% say WHEN to use the skill
+      #   partial   0.6   their own skills that miss either bar
+      #   documented 0.4  a skills artifact the catalog holds that the sweep did not read
+      #   platform  0.25  only skills a docs platform or shared template serves for them (ReadMe
+      #                   generates one identical skill for 131 providers' docs sites)
+      # The provenance multiplier still applies on top: a derived (API Evangelist-authored) set earns nothing.
+      signal: '(0.35.0) graded from the Agent Skills sweep snapshot: verified = own skills passing the spec checks and saying when to use them; partial = own skills that do not; platform = only platform/template-served skills; documented = a catalog skills artifact the sweep did not read'
       description: >
         Packaged operating instructions an agent should follow when using the API,
         rather than leaving usage to be inferred from the spec. PROVENANCE-GRADED
@@ -3982,7 +4028,7 @@ agent_readiness:
     - id: well_known_catalog
       label: Well-Known Catalog
       points: 4
-      signal: 'a served RFC 9727 api-catalog, an AAuth resource document, or (0.28.1) a served AI Catalog (/.well-known/ai-catalog.json with an entries list) or MCP Server Card (/.well-known/mcp/server-card.json); a WellKnown/APICatalog pointer counts only for a never-probed provider'
+      signal: 'a served RFC 9727 api-catalog, an AAuth resource document, or (0.28.1) a served AI Catalog (/.well-known/ai-catalog.json with an entries list) or MCP Server Card (/.well-known/mcp/server-card.json), or (0.31.0) an APIs.json at /.well-known/apis.json on a host that does not answer every path, whose saved body carries an apis list; a WellKnown/APICatalog pointer counts only for a never-probed provider'
       description: >
         A /.well-known/api-catalog (RFC 9727) linkset — the canonical machine
         entrypoint an agent hits first to discover the provider's APIs and MCP
@@ -4097,7 +4143,10 @@ agent_readiness:
     - id: dynamic_client_registration
       label: Registration Without a Human
       points: 6
-      signal: 'a `registration_endpoint` in the served RFC 8414 / OIDC discovery document'
+      graded: true
+      credit:
+        documented: 0.50
+      signal: 'a `registration_endpoint` in the served RFC 8414 / OIDC discovery document (full credit), else (0.32) a credential-issuing POST (api-keys, keys, credentials, register, signup; never login/token/session) declaring `security: []` in the provider''s own OpenAPI (documented)'
       description: >
         RFC 7591. Section 10.9.3 — if every new agent needs a developer to fill in a
         portal form and paste a key, the provider has no agent onboarding path
@@ -4120,7 +4169,7 @@ agent_readiness:
       credit:
         self: 1.00
         platform: 0.25
-      signal: 'a parsing /.well-known/ucp (the IANA-registered path, probed first) or ucp.json / acp.json declaring a version and at least one service, OR (0.27) a live x402 payment challenge from _data/x402-adoption.json — `self` when its endpoints are on the provider''s own domain, `platform` when they are on a vendor''s'
+      signal: 'a parsing /.well-known/ucp (the IANA-registered path, probed first) or ucp.json / acp.json declaring a version and at least one service, OR (0.27) a live x402 payment challenge from _data/x402-adoption.json, OR (0.32) a live x402 or Machine Payments Protocol (`WWW-Authenticate: Payment`) challenge in the newest weekly engine/probe-payment-challenges.py run (paid operations the provider''s own OpenAPI declares, negative control, nothing paid) — `self` when its endpoints are on the provider''s own domain, `platform` when they are on a vendor''s'
       description: >
         197 providers hold a real, parsing `/.well-known/ucp.json` and every one scored
         zero before this: `well_known_catalog` credits only api-catalog, security.txt
@@ -4159,7 +4208,7 @@ agent_readiness:
       credit:
         paginated: 1.0
         partial: 0.5
-      signal: 'share of collection GETs (an array, or one wrapped in data/items/results ...) that declare a page/limit/offset/cursor parameter, a Link header or a next/cursor field; na with no collection GETs'
+      signal: 'share of collection GETs (an array, or one wrapped in data/items/results ..., read through allOf parts from 0.31.0) that declare a page/limit/offset/cursor parameter, a Link header or a next/cursor field; na with no collection GETs'
       description: >
         0.25.0 (roadmap#982). An agent that cannot page a collection either truncates silently or pulls
         everything. Paginated at 90% of collection GETs, partial at 50%. Measured on a 1,000-provider
@@ -4252,6 +4301,51 @@ agent_readiness:
         frontier signal: a publisher gains, and nobody is rescaled down by a dimension that did not exist
         yesterday. Same fields, same document as delegated_identity: no new probe. APPENDED; not drawn in the
         glyph.
+    - id: oss_agent_tooling
+      label: Open-Source Agent Tooling
+      points: 2
+      signal: '(0.32.0) the open-source portfolio artifact holds a consumer repo at agent_ready 3 that ships an agent skill (installed from the repo itself; a NOT-FOUND ref never counts), or is a CLI, operator or IaC repo with an install string the registry it names confirms; MCP-server installs excluded (the MCP layer reads those). ADDITIVE ONLY: absence, and an assessed provider without such a repo, is na'
+      description: >
+        roadmap#1227. The agent readiness layer reads what a provider HOSTS. Much agent tooling ships as
+        open source instead: Gravitee's operator and Terraform providers, Zuplo's agent skills, CLIs with
+        machine output. It applies to closed platforms too (Postman, Speakeasy), which the open_source
+        facet's delivery gate keeps out. Additive: assessed providers must never lose points for having
+        been assessed. APPENDED at glyph slot 27.
+    - id: cli
+      label: Agent-Drivable CLI
+      points: 8
+      graded: true
+      unprobed: na
+      credit:
+        full: 1.0
+        three_quarters: 0.75
+        half: 0.5
+        quarter: 0.25
+      signal: '(0.33.0) graded from all/<slug>/cli/*.yml (method not none/derived), structured v2 fields first (install_verified, auth.non_interactive/env_vars, output_formats/json_flag, agent.mcp_mode/skills/agent_docs), text matching where a field is absent; five sub-checks rounded to the nearest quarter, floor quarter for a CLI known to exist (incl. an apis.yml CLI pointer alone); a method:none capture is false; no capture and no pointer is na. The open-source portfolio is not read (oss_agent_tooling credits it)'
+      subchecks:
+        - id: installable
+          points: 2
+          rule: 'a verified install_verified entry, or an install entry/command for a package manager (brew, npm, pip/pipx, cargo, go, scoop, winget, apt, choco, gem, docker, nuget)'
+        - id: headless_auth
+          points: 2
+          rule: 'auth.non_interactive true or auth.env_vars; else a token/key env var (FOO_API_KEY) or an --api-key/--token flag in the capture'
+        - id: json_output
+          points: 2
+          rule: 'output_formats includes json or a json_flag; else --json, -o json, --output/--format json in the capture'
+        - id: surface
+          points: 1
+          rule: '>= 5 documented commands or command groups'
+        - id: agent_mode
+          points: 1
+          rule: 'agent.mcp_mode, agent.skills or agent.agent_docs; else an MCP mode, agent skills, or a CLI stated as designed for agents'
+      description: >
+        0.33.0. An agent with a shell drives a CLI the way an MCP client drives a server, and for many
+        providers the CLI is the better-tested surface. Weighted 8: below mcp_server (12), because a CLI
+        needs a sandboxed shell and a local install where MCP is a protocol an agent speaks natively; above
+        agent_skills (5), because a CLI executes where a skill only instructs. No provenance discount: the
+        cli/ capture records the provider's own tool. Absent a capture the dimension is n/a -- cli/ exists
+        for ~3,500 of ~27,900 repos and an unprobed zero is not a finding. APPENDED at slot 28, after
+        oss_agent_tooling; not drawn in the glyph.
   # Cut points calibrated against the real distribution (re-cut 2026-07-28,
   # 25,573 providers) — re-derive with band_distribution.rb after any change to
   # dimensions or points. The spread is deliberately bimodal: a large floor at

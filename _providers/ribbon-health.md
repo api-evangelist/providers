@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,7 +34,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: partial
+    oss_agent_tooling: na
+    pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-28'
+  score: 30.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -56,56 +58,264 @@ apis:
   baseurl_source: declared
   description: The Cost Estimates API from Ribbon Health — 4 operation(s) for cost estimates.
   name: Ribbon Health Cost Estimates API
+  phrasing_intents:
+  - id: getEligibility
+    intent: Check a member's insurance coverage and benefits
+    question: How far along is a member toward their deductible and out-of-pocket maximum?
+  - id: getEligibilityInsurancePartners
+    intent: List insurance partners with eligibility
+    question: Which insurance plans does eligibility coverage support?
+  - id: getEligibilityInsurancePartner
+    intent: Get one eligibility insurance partner
+    question: What does eligibility coverage look like for a specific insurance partner?
+  - id: getProcedureCostEstimate
+    intent: Estimate a procedure's cost at a zip code
+    question: How much will a knee replacement cost in Boston for a member with a plan?
+  phrasing_ops: 4
   slug: ribbon-health-cost-estimates-api
 - baseURL: https://api.ribbonhealth.com/v1
   baseurl_source: declared
   description: The Filters API from Ribbon Health — 4 operation(s) for filters.
   name: Ribbon Health Filters API
+  phrasing_intents:
+  - id: getCustomProviderFilters
+    intent: List my custom provider filters
+    question: Which custom filters have I saved for searching providers?
+  - id: createCustomProviderFilter
+    intent: Create a custom filter for providers
+    question: How do I make a new custom field searchable when searching providers?
+  - id: editCustomProviderFilter
+    intent: Edit a custom provider filter
+    question: Can I change the field or value type of a provider filter I already made?
+  - id: deleteCustomProviderFilter
+    intent: Delete a provider filter
+    question: How do I remove a custom filter I no longer use for provider searches?
+  - id: getCustomLocationFilters
+    intent: List my custom location filters
+    question: What custom filters have I saved for searching locations?
+  - id: createCustomLocationFilter
+    intent: Create a custom filter for locations
+    question: How do I make a new custom field searchable when searching locations?
+  - id: editCustomLocationFilter
+    intent: Edit a saved location filter
+    question: How do I change the field or value type on a location filter I already made?
+  - id: deleteCustomLocationFilter
+    intent: Delete a saved location filter
+    question: How do I remove a custom location filter?
+  phrasing_ops: 8
   slug: ribbon-health-filters-api
 - baseURL: https://api.ribbonhealth.com/v1
   baseurl_source: declared
   description: The Focus Area Endpoints API from Ribbon Health — 6 operation(s) for focus area endpoints.
   name: Ribbon Health Focus Area Endpoints API
+  phrasing_intents:
+  - id: getClinicalAreas
+    intent: List clinical areas
+    question: What clinical areas exist for a given specialty?
+  - id: getClinicalArea
+    intent: Get a clinical area
+    question: What does a specific clinical area contain?
+  - id: getConditions
+    intent: List conditions
+    question: Which conditions are available in the API?
+  - id: getCondition
+    intent: Get a condition
+    question: What does a specific condition include?
+  - id: getTreatments
+    intent: List treatments
+    question: What treatments exist for a given specialty?
+  - id: getTreatment
+    intent: Get a treatment
+    question: What does a specific treatment include?
+  phrasing_ops: 6
   slug: ribbon-health-focus-area-endpoints-api
 - baseURL: https://api.ribbonhealth.com/v1
   baseurl_source: declared
   description: The Locations API from Ribbon Health — 5 operation(s) for locations.
   name: Ribbon Health Locations API
+  phrasing_intents:
+  - id: getCustomLocations
+    intent: Search custom service locations
+    question: How do I find urgent care centers or labs in a zip code?
+  - id: postCustomLocations
+    intent: Add a custom location
+    question: How do I add an urgent care center not in the Ribbon listings?
+  - id: getCustomLocation
+    intent: Get a custom location
+    question: What are the details of one custom location?
+  - id: putCustomLocation
+    intent: Edit a custom location
+    question: How do I update custom fields on a custom location?
+  - id: deleteCustomLocation
+    intent: Delete a custom location
+    question: How do I delete a custom location?
+  - id: putCustomLocationInsurances
+    intent: Add or remove insurances on a custom location
+    question: How do I add a new insurance to a custom location?
+  - id: putCustomLocationOrganizations
+    intent: Add or remove organizations on a custom location
+    question: How do I link a custom location to an organization?
+  - id: putCustomLocationClinicalAreas
+    intent: Add or remove clinical areas on a custom location
+    question: How do I add a clinical area to a custom location?
+  phrasing_ops: 8
   slug: ribbon-health-locations-api
 - baseURL: https://api.ribbonhealth.com/v1
   baseurl_source: declared
   description: The Networks API from Ribbon Health — 1 operation(s) for networks.
   name: Ribbon Health Networks API
+  phrasing_intents:
+  - id: getNetworkAnalysis
+    intent: Analyze a provider network across counties
+    question: How many providers are in a network across several counties?
+  phrasing_ops: 1
   slug: ribbon-health-networks-api
 - baseURL: https://api.ribbonhealth.com/v1
   baseurl_source: declared
   description: The Organizations API from Ribbon Health — 2 operation(s) for organizations.
   name: Ribbon Health Organizations API
+  phrasing_intents:
+  - id: getOrganizations
+    intent: Search health systems and care centers
+    question: How do I find health systems near a patient's address?
+  - id: getOrganization
+    intent: Get a health system's details
+    question: What is the full profile of one health system?
+  phrasing_ops: 2
   slug: ribbon-health-organizations-api
 - baseURL: https://api.ribbonhealth.com/v1
   baseurl_source: declared
   description: The Price Transparency API from Ribbon Health — 8 operation(s) for price transparency.
   name: Ribbon Health Price Transparency API
+  phrasing_intents:
+  - id: getPricingProviders
+    intent: Find the lowest price for a procedure by insurance
+    question: What is the cheapest price my insurance pays for a Leg MRI near me?
+  - id: getPricingProviderProcedures
+    intent: List procedures a provider performs with prices
+    question: Which procedures does a given provider perform, and what are the lowest prices for my insurance?
+  - id: getPricingProviderProcedure
+    intent: Compare a provider's prices for a procedure at each location
+    question: How much does a provider charge for a procedure at each of their practice locations?
+  - id: getPricingProviderProcedureLocation
+    intent: Get a procedure price at one provider location
+    question: What does a specific procedure cost at one particular facility of a provider?
+  - id: getPricingCarriers
+    intent: List carriers with pricing data
+    question: Which insurance carriers have pricing data in the price transparency database?
+  - id: getPricingCarrier
+    intent: Get recency of pricing data for a carrier
+    question: When was the pricing data last updated for a specific carrier?
+  - id: getPricingCarrierNames
+    intent: List carriers we have pricing data for
+    question: Which insurance carriers does pricing data cover?
+  - id: getPricingVersionCarrier
+    intent: Get pricing recency for a carrier
+    question: How current is price data for a particular carrier?
+  phrasing_ops: 8
   slug: ribbon-health-price-transparency-api
 - baseURL: https://api.ribbonhealth.com/v1
   baseurl_source: declared
   description: The Providers API from Ribbon Health — 10 operation(s) for providers.
   name: Ribbon Health Providers API
+  phrasing_intents:
+  - id: getCustomProviders
+    intent: Search providers by name, specialty or location
+    question: How do I find doctors named Smith who accept a particular insurance?
+  - id: getCustomProvider
+    intent: Get a provider's profile by NPI
+    question: What are the education and contact details for a provider with a given NPI?
+  - id: putCustomProvider
+    intent: Edit a provider's custom fields
+    question: How do I remove custom fields from a provider's profile?
+  - id: putCustomProviderLocations
+    intent: Add or remove a provider's practice locations
+    question: How do I add a new location to a provider's practice?
+  - id: putCustomProviderLocation
+    intent: Edit a provider's details at one location
+    question: How do I update a provider's notes for a single practice location?
+  - id: putCustomProviderSpecialties
+    intent: Add or remove a provider's specialties
+    question: How do I add a new specialty to a provider?
+  - id: putCustomProviderPrimarySpecialties
+    intent: Mark a specialty as primary for a provider
+    question: How do I make a provider's primary specialty?
+  - id: putCustomProviderProcedures
+    intent: Add or remove procedures a provider performs
+    question: How do I add a procedure to a provider's profile?
+  phrasing_ops: 11
   slug: ribbon-health-providers-api
 - baseURL: https://api.ribbonhealth.com/v1
   baseurl_source: declared
   description: The Reference Endpoints API from Ribbon Health — 13 operation(s) for reference endpoints.
   name: Ribbon Health Reference Endpoints API
+  phrasing_intents:
+  - id: getInsurances
+    intent: Search custom insurance plans
+    question: Can I search custom insurance plans by carrier name or plan name?
+  - id: postCustomInsurance
+    intent: Create a custom insurance plan
+    question: How do I add a custom insurance plan with my own carrier and plan name?
+  - id: getCustomInsurance
+    intent: Get a custom insurance plan
+    question: What carrier and plan type does a custom insurance plan have?
+  - id: putCustomInsurance
+    intent: Edit a custom insurance plan
+    question: Can I change the plan type of a custom insurance plan?
+  - id: deleteCustomInsurance
+    intent: Delete a custom insurance plan
+    question: What happens to doctors who reference a custom insurance plan I delete?
+  - id: getSpecialties
+    intent: Search custom specialties
+    question: Can I search custom specialties by provider type?
+  - id: postCustomSpecialty
+    intent: Create a custom specialty
+    question: How do I create a custom specialty with a taxonomy code?
+  - id: getCustomSpecialty
+    intent: Get a custom specialty
+    question: What board specialty does a custom specialty have?
+  phrasing_ops: 23
   slug: ribbon-health-reference-endpoints-api
 - baseURL: https://api.ribbonhealth.com/v1
   baseurl_source: declared
   description: The TINs API from Ribbon Health — 2 operation(s) for tins.
   name: Ribbon Health TINs API
+  phrasing_intents:
+  - id: getTins
+    intent: Search TINs
+    question: How do I find a TIN by name or address?
+  - id: getCustomTin
+    intent: Get a TIN
+    question: What is the legal name and address behind a TIN?
+  phrasing_ops: 2
   slug: ribbon-health-tins-api
 - baseURL: https://api.ribbonhealth.com/v2
   baseurl_source: declared
   description: The Price Transparency v2 API from H1 (Ribbon Health) — 7 location-first operations for negotiated-rate shopping. Prices are scoped to a facility rather than to a provider, carriers use string busines
   name: Ribbon Health Price Transparency v2 API
+  phrasing_intents:
+  - id: getV2Procedures
+    intent: Browse the procedure code dictionary
+    question: What does CPT code 27447 cover, and which care cluster is it in?
+  - id: getV2CareClusters
+    intent: Browse care cluster definitions
+    question: Which procedures are included in a joint replacement care cluster?
+  - id: getV2Carriers
+    intent: List carriers in the pricing data
+    question: Which carriers are available for price transparency pricing?
+  - id: getV2LocationProcedurePricing
+    intent: Get procedure prices at a location
+    question: What does a given procedure cost at a specific facility?
+  - id: getV2LocationCareClusterPricing
+    intent: Get care cluster prices at a location
+    question: How much does a care cluster cost at a specific facility?
+  - id: getV2PricingLocationProcedures
+    intent: Shop around for procedure prices near an address
+    question: What is the lowest price for a procedure near my ZIP code?
+  - id: getV2PricingLocationCareClusters
+    intent: Find care bundle prices near a location
+    question: How much does a care bundle cost at a clinic near an address?
+  phrasing_ops: 7
   slug: ribbon-health-price-transparency-v2-api
 arazzos:
 - description: Find a practice location by address and name, read its detail record, then list the insurances accepted in that state.
@@ -532,7 +742,7 @@ plans:
 - name: Ribbon Health Plans Pricing
   plan_count: 0
   slug: ribbon-health-plans-pricing
-random_paper: 11
+random_paper: 23
 rate_limits:
 - limit_count: 9
   name: Ribbon Health Rate Limits
@@ -551,7 +761,7 @@ rules:
   slug: ribbon-health-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 53.3
+  composite: 51.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -566,22 +776,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.66
+    base: 50.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.31
+    uncapped: 51.42
   coverage:
     artifact_dirs: 35
-    catalog_earned: 73.8
+    catalog_earned: 69.3
     catalog_earned_first_party: 12.0
-    catalog_gap: 41.3
+    catalog_gap: 45.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.9
   facets:
     access_clarity: 27.7
-    contract_governance: 28.0
+    contract_governance: 14.4
     contract_quality: 73.9
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 47.6
   previous_composite: 53.3
@@ -601,8 +811,8 @@ score:
     regime: Health
     regime_id: health
     score: 21.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

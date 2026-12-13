@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-28'
+  score: 20.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -97,6 +99,11 @@ apis:
   slug: electionindex-org-pollsters-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/electionindex-org/capabilities/electionindex-org-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/electionindex-org-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/electionindex-org/agentic-access/electionindex-org-agentic-access.yml
   title: ''
@@ -177,8 +184,8 @@ overview: 'Global Election Index publishes 1 API contract, indexed on the [APIs.
   The Global Election Index catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Global Election Index''s developer surface includes API reference and 13 more developer resources.'
-random_paper: 18
+  Global Election Index''s developer surface includes API reference and 14 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -209,11 +216,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 25.64
+    base: 25.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.85
+    uncapped: 24.81
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -224,7 +231,7 @@ score:
     access_clarity: 17.0
     contract_governance: 18.2
     contract_quality: 47.4
-    developer_ergonomics: 8.9
+    developer_ergonomics: 8.7
     discoverability: 64.3
     operational_transparency: 0.0
   needs_work:
@@ -250,8 +257,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

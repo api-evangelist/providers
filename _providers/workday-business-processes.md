@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-28'
+  score: 31.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 77
   human_in_the_loop: 0
@@ -64,146 +66,567 @@ apis:
   baseurl_source: declared
   description: Changes for v2023.10
   name: Workday Business Processes 03/11/2023 API
+  phrasing_intents:
+  - id: post202310EventStepsByIDToDo
+    intent: Submit or save a to-do step
+    question: How do I submit a to-do step in Adaptive Planning?
+  phrasing_ops: 1
   slug: workday-business-processes-03-11-2023-api
 - baseURL: https://{tenantHostname}/businessProcess/v1
   baseurl_source: declared
   description: Changes for v2021.13
   name: Workday Business Processes 03/15/2021 API
+  phrasing_intents:
+  - id: get202113Events
+    intent: List business process events
+    question: Which business process events were initiated after a certain date?
+  phrasing_ops: 1
   slug: workday-business-processes-03-15-2021-api
 - baseURL: https://{tenantHostname}/businessProcess/v1
   baseurl_source: declared
   description: Changes for v2026.11
   name: Workday Business Processes 03/18/2026 API
+  phrasing_intents:
+  - id: post202611EventStepsByIDReassign
+    intent: Reassign a business process event step
+    question: How do I reassign a step in a business process to someone else?
+  - id: get202611TypesByIDAttachmentCategories
+    intent: List attachment categories for a business process type
+    question: Which attachment categories can be selected for a business process type?
+  - id: post202611EventsByIDRescind
+    intent: Rescind a business process event
+    question: How do I revoke a business process event I already created?
+  - id: post202611EventsByIDCancel
+    intent: Cancel a business process event
+    question: Can I cancel a business process event that's still in progress?
+  - id: post202611EventStepsByIDDeny
+    intent: Deny a business process event step
+    question: How do I reject an assignment in a business process?
+  - id: post202611EventStepsByIDToDo
+    intent: Post a to-do action on a business process step
+    question: How do I record a to-do action on a business process step?
+  - id: post202611EventStepsByIDSendBack
+    intent: Send a business process step back
+    question: Can I return a business process step to the sender with a reason?
+  - id: post202611EventStepsByIDApprove
+    intent: Approve a business process event step
+    question: How do I approve a business process step I've received?
+  phrasing_ops: 18
   slug: workday-business-processes-03-18-2026-api
 - baseURL: https://{tenantHostname}/businessProcess/v1
   baseurl_source: declared
   description: Changes for v2023.13
   name: Workday Business Processes 04/01/2023 API
+  phrasing_intents:
+  - id: post202313EventStepsByIDToDo
+    intent: Approve or save a business process To Do step
+    question: Can a business process worker submit or save a To Do action in a process step?
+  phrasing_ops: 1
   slug: workday-business-processes-04-01-2023-api
 - baseURL: https://{tenantHostname}/businessProcess/v1
   baseurl_source: declared
   description: Changes for v2022.14
   name: Workday Business Processes 04/02/2022 API
+  phrasing_intents:
+  - id: post202214EventStepsByIDSubmit
+    intent: Submit a business process event step
+    question: How do I submit a business process event step in Workday?
+  phrasing_ops: 1
   slug: workday-business-processes-04-02-2022-api
 - baseURL: https://{tenantHostname}/businessProcess/v1
   baseurl_source: declared
   description: Changes for v2023.16
   name: Workday Business Processes 04/24/2023 API
+  phrasing_intents:
+  - id: post202316EventStepsByIDQuestionnaire
+    intent: Answer a questionnaire step in a business process
+    question: How do I submit answers to a questionnaire step in a business process?
+  phrasing_ops: 1
   slug: workday-business-processes-04-24-2023-api
 - baseURL: https://{tenantHostname}/businessProcess/v1
   baseurl_source: declared
   description: Changes for v2025.20
   name: Workday Business Processes 05/17/2025 API
+  phrasing_intents:
+  - id: post202520EventsByIDRescind
+    intent: Rescind a business process event
+    question: How do I cancel a business process event by its ID?
+  phrasing_ops: 1
   slug: workday-business-processes-05-17-2025-api
 - baseURL: https://{tenantHostname}/businessProcess/v1
   baseurl_source: declared
   description: Changes for v2026.23
   name: Workday Business Processes 06/08/2026 API
+  phrasing_intents:
+  - id: post202623EventStepsByIDApprove
+    intent: Approve a business process event step
+    question: How do I approve a business process event step in Workday?
+  - id: get202623EventSteps
+    intent: List business process event steps
+    question: Which steps in business processes am I waiting on?
+  phrasing_ops: 2
   slug: workday-business-processes-06-08-2026-api
 - baseURL: https://{tenantHostname}/businessProcess/v1
   baseurl_source: declared
   description: Changes for v2024.24
   name: Workday Business Processes 06/15/2024 API
+  phrasing_intents:
+  - id: get202424Types
+    intent: List business process types
+    question: What business process types are available for my tenant?
+  - id: get202424TypesByID
+    intent: Get a business process type
+    question: What are the details of one business process type?
+  - id: get202424TypesByIDAttachmentCategories
+    intent: List attachment categories for a process type
+    question: Which attachment categories can I attach to a process type?
+  - id: post202424EventStepsByIDToDo
+    intent: Submit or save a business process step
+    question: How do I submit a business process step?
+  - id: get202424Events
+    intent: List business process events
+    question: Which business process events are waiting for me?
+  - id: get202424EventsByIDAttachments
+    intent: List attachments on a process event
+    question: What attachments are on a business process event?
+  - id: get202424EventsByIDComments
+    intent: List comments on a process event
+    question: What comments have been left on a business process event?
+  - id: get202424EventsByIDInProgressSteps
+    intent: List steps in progress on a process event
+    question: Which steps of a business process event are still in progress?
+  phrasing_ops: 17
   slug: workday-business-processes-06-15-2024-api
 - baseURL: https://{tenantHostname}/businessProcess/v1
   baseurl_source: declared
   description: Changes for v2026.24
   name: Workday Business Processes 06/15/2026 API
+  phrasing_intents:
+  - id: post202624EventsByIDRescind
+    intent: Rescind a business process event
+    question: How do I rescind a business process event I started by mistake?
+  - id: post202624EventsByIDCancel
+    intent: Cancel a business process event
+    question: How do I cancel a business process event that is still in progress?
+  - id: get202624Types
+    intent: List business process types
+    question: What business process types exist in Adaptive Planning?
+  - id: get202624TypesByID
+    intent: Get a business process type
+    question: What are the details of one business process type?
+  - id: get202624TypesByIDAttachmentCategories
+    intent: List an event type's attachment categories
+    question: Which attachment categories can I attach to a given business process type?
+  - id: post202624EventStepsByIDReassign
+    intent: Reassign a business process event step
+    question: How do I reassign a business process step to someone else?
+  - id: post202624EventStepsByIDDeny
+    intent: Deny a business process event step
+    question: How do I reject a step in a business process?
+  - id: post202624EventStepsByIDApprove
+    intent: Approve a business process event step
+    question: How do I approve a pending step in my business process?
+  phrasing_ops: 21
   slug: workday-business-processes-06-15-2026-api
 - baseURL: https://{tenantHostname}/businessProcess/v1
   baseurl_source: declared
   description: Changes for v2026.26
   name: Workday Business Processes 06/30/2026 API
+  phrasing_intents:
+  - id: get202626Types
+    intent: List business process types
+    question: What types of business processes can I create events for?
+  - id: get202626TypesByID
+    intent: Get a business process type
+    question: What are the details of one business process type?
+  - id: get202626TypesByIDAttachmentCategories
+    intent: List attachment categories for a process type
+    question: Which attachments can I add to events of a given business process type?
+  - id: post202626EventsByIDRescind
+    intent: Rescind a business process event
+    question: How do I rescind a business process event I started?
+  - id: post202626EventsByIDCancel
+    intent: Cancel a business process event
+    question: How do I cancel a business process event?
+  - id: post202626EventStepsByIDReassign
+    intent: Reassign a business process event step
+    question: Can I reassign a step in a business process to someone else?
+  - id: post202626EventStepsByIDDeny
+    intent: Deny a business process event step
+    question: How do I reject a specific step in a business process?
+  - id: post202626EventStepsByIDApprove
+    intent: Approve a business process event step
+    question: How do I approve a pending step in a business process?
+  phrasing_ops: 20
   slug: workday-business-processes-06-30-2026-api
 - baseURL: https://{tenantHostname}/businessProcess/v1
   baseurl_source: declared
   description: Changes for v2023.28
   name: Workday Business Processes 07/15/2023 API
+  phrasing_intents:
+  - id: get202328TypesByIDAttachmentCategories
+    intent: List attachment categories for a type
+    question: What attachment categories are defined for a business process type?
+  - id: get202328EventsByIDAttachments
+    intent: List attachments on a business process event
+    question: Which attachments are on a business process event?
+  - id: get202328EventsByIDComments
+    intent: List comments on a business process event
+    question: What comments have been left on a business process event?
+  - id: post202328EventStepsByIDSendBack
+    intent: Send a business process step back
+    question: How do I send a business process step back to the previous approver?
+  phrasing_ops: 4
   slug: workday-business-processes-07-15-2023-api
 - baseURL: https://{tenantHostname}/businessProcess/v1
   baseurl_source: declared
   description: Changes for v2022.32
   name: Workday Business Processes 08/06/2022 API
+  phrasing_intents:
+  - id: get202232Types
+    intent: List business process types
+    question: Which business process types are available for adaptive planning?
+  - id: get202232TypesByID
+    intent: Get a business process type
+    question: What are the details of one business process type?
+  - id: get202232TypesByIDAttachmentCategories
+    intent: List attachment categories for a process type
+    question: Which attachment categories apply to a given business process type?
+  - id: get202232Events
+    intent: List business process events
+    question: What business process events are in progress?
+  - id: get202232EventsByIDAttachments
+    intent: List attachments on a process event
+    question: What documents are attached to a business process event?
+  - id: get202232EventsByIDComments
+    intent: List comments on a process event
+    question: What comments have been left on a business process event?
+  - id: get202232EventsByIDInProgressSteps
+    intent: List steps in progress on a process event
+    question: Which steps of a business process event are still in progress?
+  - id: post202232EventStepsByIDDeny
+    intent: Deny a step in a process event
+    question: How do I reject a step in a business process event?
+  phrasing_ops: 15
   slug: workday-business-processes-08-06-2022-api
 - baseURL: https://{tenantHostname}/businessProcess/v1
   baseurl_source: declared
   description: Changes for v2026.33
   name: Workday Business Processes 08/17/2026 API
+  phrasing_intents:
+  - id: get202633TypesByID
+    intent: Look up a business process type
+    question: What are the details of a business process type?
+  - id: get202633TypesByIDAttachmentCategories
+    intent: List attachment categories for a process type
+    question: Which attachment categories can a business process type have?
+  - id: post202633EventsByIDRescind
+    intent: Rescind a business process event
+    question: How do I cancel a business process event entirely?
+  - id: post202633EventsByIDCancel
+    intent: Cancel a business process event
+    question: Can I cancel a business process event that is still in progress?
+  - id: get202633EventsByIDRemainingSteps
+    intent: List steps left on a process event
+    question: Which steps remain on a business process event?
+  - id: get202633EventsByIDComments
+    intent: List comments on a process event
+    question: What comments have been left on a business process event?
+  - id: get202633EventsByID
+    intent: Get a business process event
+    question: What are the details of a business process event?
+  - id: get202633EventsByIDInProgressSteps
+    intent: List steps in progress on a process event
+    question: Which steps of a business process event are currently in progress?
+  phrasing_ops: 17
   slug: workday-business-processes-08-17-2026-api
 - baseURL: https://{tenantHostname}/businessProcess/v1
   baseurl_source: declared
   description: Changes for v2021.37
   name: Workday Business Processes 09/01/2021 API
+  phrasing_intents:
+  - id: get202137EventsByIDComments
+    intent: List comments on a business process event
+    question: What comments have been left on a business process event?
+  - id: get202137Types
+    intent: List business process types
+    question: What business process types exist in Adaptive Planning?
+  - id: get202137TypesByID
+    intent: Get a business process type
+    question: What are the details of one business process type?
+  - id: get202137TypesByIDAttachmentCategories
+    intent: List attachment categories for a process type
+    question: Which attachment categories can I attach to a process type?
+  - id: get202137Events
+    intent: List business process events
+    question: Which business process events are waiting for me?
+  - id: get202137EventsByIDAttachments
+    intent: List attachments on a business process event
+    question: What files are attached to a business process event?
+  - id: get202137EventsByIDInProgressSteps
+    intent: List in-progress steps of a business process event
+    question: Which steps of a business process event are still in progress?
+  - id: post202137EventStepsByIDDeny
+    intent: Deny a business process event step
+    question: How do I reject a step in a business process event?
+  phrasing_ops: 16
   slug: workday-business-processes-09-01-2021-api
 - baseURL: https://{tenantHostname}/businessProcess/v1
   baseurl_source: declared
   description: Changes for v2021.38
   name: Workday Business Processes 09/09/2021 API
+  phrasing_intents:
+  - id: get202138EventSteps
+    intent: List steps of a business process event
+    question: What steps make up a business process event?
+  phrasing_ops: 1
   slug: workday-business-processes-09-09-2021-api
 - baseURL: https://{tenantHostname}/businessProcess/v1
   baseurl_source: declared
   description: Changes for v2022.38
   name: Workday Business Processes 09/19/2022 API
+  phrasing_intents:
+  - id: get202238Events
+    intent: List business process events
+    question: Which business process events were completed by a given date?
+  - id: get202238EventSteps
+    intent: List steps of business process events
+    question: What steps are pending on a business process event?
+  phrasing_ops: 2
   slug: workday-business-processes-09-19-2022-api
 - baseURL: https://{tenantHostname}/businessProcess/v1
   baseurl_source: declared
   description: Changes for v2024.39
   name: Workday Business Processes 09/28/2024 API
+  phrasing_intents:
+  - id: post202439EventsByIDCancel
+    intent: Cancel a business process event
+    question: How do I cancel a business process event that's still running?
+  phrasing_ops: 1
   slug: workday-business-processes-09-28-2024-api
 - baseURL: https://{tenantHostname}/businessProcess/v1
   baseurl_source: declared
   description: Changes for v2025.49
   name: Workday Business Processes 12/06/2025 API
+  phrasing_intents:
+  - id: get202549ValuesSendBackTo
+    intent: List values for send-back parameters
+    question: Which values can I send back to another endpoint parameter?
+  phrasing_ops: 1
   slug: workday-business-processes-12-06-2025-api
 - baseURL: https://{tenantHostname}/businessProcess/v1
   baseurl_source: declared
   description: Changes for v2025.50
   name: Workday Business Processes 12/15/2025 API
+  phrasing_intents:
+  - id: get202550Types
+    intent: List business process types
+    question: What business process types are available in Workday?
+  - id: post202550EventsByIDRescind
+    intent: Rescind a business process event
+    question: How do I cancel a business process event that was sent by mistake?
+  - id: get202550TypesByID
+    intent: Get a business process type
+    question: What are the details of one business process type?
+  - id: post202550EventsByIDCancel
+    intent: Cancel a business process event
+    question: How do I cancel a business process event that hasn't completed yet?
+  - id: get202550TypesByIDAttachmentCategories
+    intent: List attachment categories for a process type
+    question: Which attachment categories can I attach to a business process type?
+  - id: post202550EventStepsByIDToDo
+    intent: Mark a process step as to do
+    question: How do I mark a business process step as to do?
+  - id: get202550Events
+    intent: List business process events
+    question: Which business process events have been completed?
+  - id: get202550EventsByIDAttachments
+    intent: List attachments on a process event
+    question: What attachments are attached to a business process event?
+  phrasing_ops: 19
   slug: workday-business-processes-12-15-2025-api
 - baseURL: https://{tenantHostname}/businessProcess/v1
   baseurl_source: declared
   description: Manage approval steps and approval chains
   name: Workday Business Processes Approvals API
+  phrasing_intents:
+  - id: approveInboxItem
+    intent: Approve an inbox item
+    question: How do I approve an inbox item so the process moves forward?
+  - id: denyInboxItem
+    intent: Deny an inbox item
+    question: How do I reject an inbox item in my Workday inbox?
+  phrasing_ops: 2
   slug: workday-business-processes-approvals-api
 - baseURL: https://{tenantHostname}/businessProcess/v1
   baseurl_source: declared
   description: Retrieve and manage business process type definitions
   name: Workday Business Processes Business Process Definitions API
+  phrasing_intents:
+  - id: listBusinessProcessDefinitions
+    intent: List business process definitions
+    question: Which business process types are available in my tenant?
+  - id: getBusinessProcessDefinition
+    intent: Get a business process definition
+    question: What does a particular business process type definition contain?
+  phrasing_ops: 2
   slug: workday-business-processes-business-process-definitions-api
 - baseURL: https://{tenantHostname}/businessProcess/v1
   baseurl_source: declared
   description: A collection of Event Task Definitions for custom business process defined in Workday.
   name: Workday Business Processes Event Task Definitions API
+  phrasing_intents:
+  - id: createEventTaskDefinition
+    intent: Create an event task definition
+    question: How do I create a new event task definition for a VPS route?
+  - id: getEventTaskDefinition
+    intent: List event task definitions
+    question: What event task definitions are configured in Workday?
+  - id: viewEventTaskDefinition
+    intent: Get an event task definition
+    question: What application and site does a given event task definition point to?
+  - id: updateEventTaskDefinition
+    intent: Replace an event task definition
+    question: How do I replace an event task definition's name and application?
+  - id: patchEventTaskDefinition
+    intent: Patch an event task definition
+    question: Can I change just the description of an event task definition?
+  - id: deleteEventTaskDefinition
+    intent: Delete an event task definition
+    question: How do I delete an event task definition?
+  phrasing_ops: 6
   slug: workday-business-processes-event-task-definitions-api
 - baseURL: https://{tenantHostname}/businessProcess/v1
   baseurl_source: declared
   description: Returns a collection of events based on the specified parameters. You must specify either the worker or initiating worker query parameter. If you did not specify the worker nor the initiating worker p
   name: Workday Business Processes Events API
+  phrasing_intents:
+  - id: getEvents
+    intent: List business process events
+    question: Which business process events were initiated by a given worker?
+  - id: getEventsByIDRemainingSteps
+    intent: List steps left on a business process event
+    question: What steps remain on a business process event I'm tracking?
+  - id: postEventsByIDRescind
+    intent: Rescind a business process event
+    question: Can I rescind a business process event I started by mistake?
+  - id: getEventsByIDComments
+    intent: List comments on a business process event
+    question: What comments have been left on a business process event?
+  - id: getEventsByID
+    intent: Get a business process event
+    question: What is the current status of a specific business process event?
+  - id: getEventsByIDInProgressSteps
+    intent: List steps in progress on a business process event
+    question: Which steps of a business process event are currently in progress?
+  - id: postEventsByIDCancel
+    intent: Cancel a business process event
+    question: Can I cancel a business process event that is still running?
+  - id: getEventsByIDAttachments
+    intent: List attachments on a business process event
+    question: Which documents are attached to a business process event?
+  phrasing_ops: 9
   slug: workday-business-processes-events-api
 - baseURL: https://{tenantHostname}/businessProcess/v1
   baseurl_source: declared
   description: Returns a collection of business process event steps based on the specified parameters. Only event steps that are awaiting action from the processing person are returned.
   name: Workday Business Processes Event Steps API
+  phrasing_intents:
+  - id: getEventSteps
+    intent: List business process event steps
+    question: Which steps are in a business process event, like approvals or questionnaires?
+  - id: postEventStepsByIDQuestionnaire
+    intent: Answer a questionnaire step
+    question: How do I submit the answers on a questionnaire step?
+  - id: postEventStepsByIDReassign
+    intent: Reassign a business process step
+    question: Can I reassign a step to someone else?
+  - id: postEventStepsByIDDeny
+    intent: Deny a business process step
+    question: How do I deny a step in a business process?
+  - id: getEventStepsByID
+    intent: Get a business process event step
+    question: What are the details of one business process step?
+  - id: postEventStepsByIDToDo
+    intent: Complete a To Do step
+    question: How do I mark a To Do step as done?
+  - id: postEventStepsByIDApprove
+    intent: Approve a business process step
+    question: How do I approve a step in a business process?
+  - id: postEventStepsByIDSendBack
+    intent: Send a step back for changes
+    question: How do I send a step back to the originator?
+  phrasing_ops: 8
   slug: workday-business-processes-eventsteps-api
 - baseURL: https://{tenantHostname}/businessProcess/v1
   baseurl_source: declared
   description: Manage user inbox items requiring action
   name: Workday Business Processes Inbox Items API
+  phrasing_intents:
+  - id: listInboxItems
+    intent: List pending business process inbox items
+    question: What approval tasks are waiting for me in Workday?
+  phrasing_ops: 1
   slug: workday-business-processes-inbox-items-api
 - baseURL: https://{tenantHostname}/businessProcess/v1
   baseurl_source: declared
   description: Manage running business process instances
   name: Workday Business Processes Process Instances API
+  phrasing_intents:
+  - id: listProcessInstances
+    intent: List business process instances
+    question: Which approval workflows are running right now?
+  - id: initiateProcess
+    intent: Start a business process
+    question: How do I kick off a new approval workflow?
+  - id: getProcessInstance
+    intent: Get a business process instance
+    question: What is the current status of a specific workflow?
+  - id: cancelProcessInstance
+    intent: Cancel a running business process
+    question: How do I stop an approval workflow that is still running?
+  - id: listProcessSteps
+    intent: List steps of a business process
+    question: What steps has a workflow completed so far?
+  phrasing_ops: 5
   slug: workday-business-processes-process-instances-api
 - baseURL: https://{tenantHostname}/businessProcess/v1
   baseurl_source: declared
   description: Retrieves instances that can be used as values for other endpoint parameters in this service.
   name: Workday Business Processes Prompt Values API
+  phrasing_intents:
+  - id: getValuesSendBackTo
+    intent: Get values send back to an event step
+    question: Which values can I send back to a Workday event step?
+  phrasing_ops: 1
   slug: workday-business-processes-prompt-values-api
 - baseURL: https://{tenantHostname}/businessProcess/v1
   baseurl_source: declared
   description: Returns all business process types. Secured by Public Business Processes.
   name: Workday Business Processes Types API
+  phrasing_intents:
+  - id: getTypes
+    intent: List business process types
+    question: What business process types are available in Workday?
+  - id: create
+    intent: Create a custom business process type
+    question: How do I create a custom business process type with initiating actions?
+  - id: getTypesByID
+    intent: Get a business process type by ID
+    question: How do I look up one business process type by its ID?
+  - id: getTypesByIDAttachmentCategories
+    intent: List attachment categories for a business process type
+    question: Which attachment categories can be added to a business process type?
+  - id: view
+    intent: Look up a custom business process type
+    question: Can I view a custom business process type I created in Workday?
+  - id: update
+    intent: Update a custom business process type
+    question: How do I rename an existing custom business process type?
+  - id: delete
+    intent: Delete a custom business process type
+    question: How do I delete a custom business process type?
+  phrasing_ops: 7
   slug: workday-business-processes-types-api
 artifact_total: 74
 collections:
@@ -567,7 +990,7 @@ plans:
 - name: Workday Business Processes Plans Pricing
   plan_count: 0
   slug: workday-business-processes-plans-pricing
-random_paper: 14
+random_paper: 2
 rate_limits:
 - limit_count: 7
   name: Workday Business Processes Rate Limits
@@ -603,7 +1026,7 @@ scopes:
   summary_line: 2 scopes · implicit
 score:
   band: strong
-  composite: 63.5
+  composite: 63.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -618,9 +1041,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 60.89
+    base: 61.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.47
+    uncapped: 63.63
   coverage:
     artifact_dirs: 46
     catalog_earned: 81.0
@@ -628,12 +1051,12 @@ score:
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 59.6
     contract_governance: 45.5
-    contract_quality: 52.8
-    developer_ergonomics: 72.0
+    contract_quality: 52.9
+    developer_ergonomics: 72.7
     discoverability: 78.6
     operational_transparency: 61.9
   jurisdiction:
@@ -646,7 +1069,7 @@ score:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 35.5
+      callable: 41.2
       derived: 9
       marker_coverage: 26.5
       total: 34
@@ -658,8 +1081,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

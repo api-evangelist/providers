@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.9
-  scored_at: '2026-11-28'
+  score: 44.3
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - baseURL: https://myapp.t.pipehero.app
@@ -60,7 +62,7 @@ apis:
   description: The Webhooks API from pipehero-app — 10 operation(s) for webhooks.
   name: pipehero-app Webhooks API
   slug: pipehero-app-webhooks-api
-artifact_total: 10
+artifact_total: 9
 common:
 - group: design
   href: https://artifacts.apis.io/pipehero-app/rules/pipehero-app-rules.yml
@@ -193,7 +195,7 @@ plans:
 - name: pipehero-app Plans Pricing
   plan_count: 0
   slug: pipehero-app-plans-pricing
-random_paper: 4
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: pipehero-app Rate Limits
@@ -211,25 +213,20 @@ rules:
     info: 1
     warn: 0
   slug: pipehero-app-rules
-scopes:
-- name: pipehero-app Scopes
-  scope_count: 0
-  slug: pipehero-app-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 33.0
+  composite: 31.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
-    base: 30.98
+    base: 31.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.97
+    uncapped: 31.7
   coverage:
     artifact_dirs: 29
     catalog_earned: 45.0
@@ -237,12 +234,12 @@ score:
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.3
   facets:
     access_clarity: 31.9
     contract_governance: 19.7
     contract_quality: 13.1
-    developer_ergonomics: 54.8
+    developer_ergonomics: 55.8
     discoverability: 80.0
     operational_transparency: 0.0
   needs_work:
@@ -265,9 +262,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

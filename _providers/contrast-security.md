@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.8
-  scored_at: '2026-11-28'
+  score: 63.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -62,21 +64,53 @@ apis:
   baseurl_source: declared
   description: An application represents an executable unit of code that can be instrumented at runtime by an agent in Contrast. This can be a web app, microservice, or other runnable code and any dependencies inclu
   name: Contrast Security Applications API
+  phrasing_intents:
+  - id: getApplications
+    intent: List applications in an organization
+    question: Which applications does my organization have in Contrast Assess?
+  - id: getApplication
+    intent: Get one application
+    question: How do I look up a single application by ID?
+  phrasing_ops: 2
   slug: contrast-security-applications-api
 - baseURL: https://app.contrastsecurity.com/Contrast/api/ng
   baseurl_source: declared
   description: An organization represents a grouping of user accounts in Contrast.
   name: Contrast Security Organizations API
+  phrasing_intents:
+  - id: getOrganization
+    intent: Get an organization
+    question: How do I look up an organization by its ID?
+  phrasing_ops: 1
   slug: contrast-security-organizations-api
 - baseURL: https://app.contrastsecurity.com/Contrast/api/ng
   baseurl_source: declared
   description: A rule defines a data flow pattern used to categorize vulnerability and attack types. Some common rules are sql-injection, ssrf, and reflected-xss.
   name: Contrast Security Rules API
+  phrasing_intents:
+  - id: getRuleByRuleName
+    intent: Get a rule by its name
+    question: How do I look up a specific rule by name in Assess?
+  phrasing_ops: 1
   slug: contrast-security-rules-api
 - baseURL: https://app.contrastsecurity.com/Contrast/api/ng
   baseurl_source: declared
   description: Vulnerabilities detected in runtime by Contrast Assess are weaknesses in the application code that allow an attacker to cause harm.
   name: Contrast Security Vulnerabilities API
+  phrasing_intents:
+  - id: getVulnerabilities
+    intent: List an organization's vulnerabilities
+    question: What vulnerabilities exist across all my applications in an organization?
+  - id: getVulnerability
+    intent: Get one vulnerability
+    question: How do I look up a single vulnerability by ID?
+  - id: getVulnerabilitiesForApplication
+    intent: List an application's vulnerabilities
+    question: Which vulnerabilities are found in one application?
+  - id: getVulnerabilityForApplication
+    intent: Get one vulnerability in an application
+    question: How do I fetch a single vulnerability within one application?
+  phrasing_ops: 4
   slug: contrast-security-vulnerabilities-api
 artifact_total: 27
 asyncapis:
@@ -295,6 +329,14 @@ common:
   title: ''
   type: Attestations
   url: compliance/contrast-security-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/contrast-security-oss/contrast-security-mcp-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/contrast-security-oss/mcp-contrast
 coverage:
   checked: '2026-10-04'
   detail: No OpenAPI or other machine‑readable contract found on the API host despite probing common spec endpoints.
@@ -353,7 +395,7 @@ overview: 'Contrast Security publishes 1 API contract, indexed on the [APIs.io](
   The Contrast Security catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Contrast Security''s developer surface includes pricing, changelog, support, getting-started guide, authentication, documentation, engineering blog, and 36 more developer resources.'
+  Contrast Security''s developer surface includes pricing, changelog, support, getting-started guide, authentication, documentation, engineering blog, and 38 more developer resources.'
 plans:
 - name: Contrast Security Plans Pricing
   plan_count: 3
@@ -361,7 +403,7 @@ plans:
 - name: Contrast Security Price Estimates
   plan_count: 0
   slug: contrast-security-price-estimates
-random_paper: 17
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -377,7 +419,7 @@ rules:
   slug: contrast-security-rules
 score:
   band: strong
-  composite: 61.2
+  composite: 62.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -386,9 +428,9 @@ score:
       mean: 15.1
       score: 27.5
       weight: 0.15
-    base: 59.32
+    base: 61.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.18
+    uncapped: 62.93
   coverage:
     artifact_dirs: 37
     catalog_earned: 77.8
@@ -396,12 +438,12 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.7
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 71.0
-    developer_ergonomics: 57.1
+    contract_quality: 74.0
+    developer_ergonomics: 62.1
     discoverability: 86.7
     operational_transparency: 50.0
   previous_composite: 61.2
@@ -409,7 +451,7 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
@@ -420,8 +462,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.4
-  scored_at: '2026-11-28'
+  score: 35.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The self-hosted administrative REST API for the new LucidLink platform, delivered as the lucidlink/lucidlink-api Docker image and run on customer infrastructure so that LucidLink's zero-knowledge mode
@@ -58,16 +60,64 @@ apis:
   baseurl_source: declared
   description: Billing operations.
   name: LucidLink Billing API
+  phrasing_intents:
+  - id: setPaymentDetails
+    intent: Update my payment details
+    question: How do I add a new card for billing?
+  - id: getPaymentDetails
+    intent: Get my payment details
+    question: Which card is on file for billing?
+  - id: getCurrentPeriod
+    intent: Get the current billing period
+    question: What is the current billing period?
+  - id: getInvoices
+    intent: List my invoices
+    question: Which invoices have been issued?
+  - id: getInvoiceBreakdownPerFilespace
+    intent: Break down an invoice by filespace
+    question: How much did each filespace cost on an invoice?
+  phrasing_ops: 5
   slug: lucidlink-billing-api
 - baseURL: https://api.lucidlink.com/api/v1
   baseurl_source: declared
   description: Domain operations.
   name: LucidLink Domain API
+  phrasing_intents:
+  - id: createDomain
+    intent: Create a LucidLink domain
+    question: How do I create a new LucidLink domain?
+  - id: getDomains
+    intent: List LucidLink domains
+    question: Which LucidLink domains do I have?
+  - id: getDomain
+    intent: Retrieve a LucidLink domain
+    question: How do I look up one LucidLink domain?
+  - id: deleteDomain
+    intent: Delete a LucidLink domain
+    question: How do I delete a LucidLink domain?
+  - id: updateDomain
+    intent: Rename a LucidLink domain
+    question: Can I rename an existing LucidLink domain?
+  phrasing_ops: 5
   slug: lucidlink-domain-api
 - baseURL: https://api.lucidlink.com/api/v1
   baseurl_source: declared
   description: Filespace operations.
   name: LucidLink Filespace API
+  phrasing_intents:
+  - id: createFilespace
+    intent: Create a filespace
+    question: How do I create a new filespace in a domain?
+  - id: getFilespaces
+    intent: List filespaces
+    question: Which filespaces exist in my domain?
+  - id: getFilespace
+    intent: Get a filespace
+    question: What are the details of one filespace?
+  - id: deleteFilespace
+    intent: Delete a filespace
+    question: How do I delete a filespace?
+  phrasing_ops: 4
   slug: lucidlink-filespace-api
 artifact_total: 18
 common:
@@ -255,6 +305,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/lucidlink-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/lucidlink/lucidlink-skills
 created: '2026-08-25'
 description: 'LucidLink Corp. is a cloud file-streaming company whose product is a "filespace" — a shared, cloud-native filesystem that mounts on macOS, Windows, Linux, iOS and Android and streams only the bytes an application actually asks for, so distributed teams can open multi-gigabyte media, design and AEC files directly from S3 object storage without syncing or downloading them first. LucidLink is built around a zero-knowledge encryption model in which the customer holds the keys, which shapes its developer surface: the LucidLink Developer Platform ships a public cloud Service API for domain, filespace and billing management (OAuth2 client-credentials, Swagger 2.0 reference published at api.lucidlink.com), a self-hosted Management API delivered as a Docker container so administrative calls never traverse LucidLink infrastructure, a beta Python SDK on PyPI, LucidLink Connect for linking external S3 objects into a filespace, and a beta MCP server that exposes filespace read, write, search,
   locking and audit operations as tools for MCP-compatible agents.'
@@ -286,7 +340,7 @@ overview: 'LucidLink publishes 1 API contract, indexed on the [APIs.io](https://
   The LucidLink catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  LucidLink''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 33 more developer resources.'
+  LucidLink''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 34 more developer resources.'
 plans:
 - name: LucidLink Plans Pricing
   plan_count: 3
@@ -294,7 +348,7 @@ plans:
 - name: LucidLink Price Estimates
   plan_count: 0
   slug: lucidlink-price-estimates
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: LucidLink Rate Limits
@@ -319,7 +373,7 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 60.6
+  composite: 56.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -334,22 +388,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.34
+    base: 55.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.62
+    uncapped: 56.52
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -4.1
   facets:
     access_clarity: 78.7
     contract_governance: 31.8
     contract_quality: 48.8
-    developer_ergonomics: 80.4
+    developer_ergonomics: 59.9
     discoverability: 71.7
     operational_transparency: 33.3
   previous_composite: 60.6
@@ -368,8 +422,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 17.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -74,6 +76,84 @@ collections:
   name: ELSA Speech Assessment API
   slug: open-elsa
 common:
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.elsaspeak.com/en/collections/1467874-getting-started
+- group: design
+  href: https://artifacts.apis.io/elsa/rules/elsa-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/elsa-rules.yml
+- group: design
+  href: https://artifacts.apis.io/elsa/vocabulary/elsa-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/elsa-vocabulary.yml
+- group: auth
+  href: https://artifacts.apis.io/elsa/security/elsa-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/elsa-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/elsa/conformance/elsa-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/elsa-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/elsa/well-known/elsa-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/elsa-help-security.txt
+- group: auth
+  href: https://artifacts.apis.io/elsa/well-known/elsa-business-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/elsa-business-help-security.txt
+- group: agent
+  href: https://artifacts.apis.io/elsa/well-known/elsa-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/elsa-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/elsa/hosts/elsa-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/elsa-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/elsa/integrations/elsa-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/elsa-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/elsa/vendors/elsa-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/elsa-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.elsaspeak.com/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://elsaspeak.com/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.elsaspeak.com/vi/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.elsaspeak.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://elsaspeak.com/privacy
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://dev.elsaspeak.com/en
 - group: commercial
   title: ''
   type: Pricing
@@ -112,10 +192,6 @@ common:
   url: https://github.com/elsa
 - group: company
   title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/elsacorp
-- group: company
-  title: ''
   type: Website
   url: https://www.elsaspeak.com
 - group: docs
@@ -137,6 +213,14 @@ common:
   title: ''
   type: FinOps
   url: finops/elsa-finops.yml
+coverage:
+  checked: '2026-12-08'
+  detail: Documentation is served via Docusaurus and contains no machine‑readable OpenAPI/AsyncAPI spec.
+  evidence:
+  - status: 200
+    url: https://api-external-doc.elsanow.co/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-06-21'
 description: ELSA (English Language Speech Assistant) builds AI speech-recognition and pronunciation-assessment technology for non-native English speakers, powering the ELSA Speak consumer app. The ELSA API is a partner/B2B speech-assessment service that scores recorded or streamed English audio across pronunciation, fluency, intonation, grammar, and vocabulary, returning sentence, word, and phoneme-level feedback.
 finops:
@@ -159,12 +243,12 @@ overview: 'ELSA publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The ELSA catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ELSA''s developer surface includes pricing, engineering blog, authentication, documentation, and 10 more developer resources.'
+  ELSA''s developer surface includes getting-started guide, support, pricing, engineering blog, authentication, documentation, and 24 more developer resources.'
 plans:
 - name: ELSA Plans Pricing
   plan_count: 3
   slug: elsa-plans-pricing
-random_paper: 5
+random_paper: 1
 rate_limits:
 - limit_count: 4
   name: ELSA Rate Limits
@@ -183,15 +267,15 @@ rules:
     warn: 1
   slug: elsa-rules
 score:
-  band: thin
-  composite: 36.5
+  band: developing
+  composite: 52.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.19
+      contribution: 2.64
       facet: regulatory
       mean: 15.1
-      score: 16.4
+      score: 32.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -199,41 +283,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.02
+    base: 50.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.51
+    uncapped: 52.54
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 56.5
+    artifact_dirs: 23
+    catalog_earned: 57.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 16.0
   facets:
-    access_clarity: 34.0
-    contract_governance: 13.6
+    access_clarity: 57.4
+    contract_governance: 22.0
     contract_quality: 52.0
-    developer_ergonomics: 31.0
-    discoverability: 66.1
-    operational_transparency: 21.4
+    developer_ergonomics: 55.8
+    discoverability: 76.8
+    operational_transparency: 35.7
   previous_composite: 36.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 2
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 32.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

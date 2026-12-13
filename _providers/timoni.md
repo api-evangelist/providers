@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-28'
+  score: 33.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -182,6 +184,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/timoni-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://timoni.sh/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://timoni.sh/.well-known/skills/index.json
 created: '2026-03-26'
 description: Timoni is a package manager for Kubernetes powered by CUE that provides a type-safe alternative to Helm charts. It enables software vendors to define complex application deployments packaged as Modules using CUE definitions, distributed as OCI artifacts in container registries with semantic versioning and cryptographic signing.
 examples:
@@ -221,12 +231,12 @@ overview: 'Timoni publishes 1 API contract, indexed on the [APIs.io](https://api
   The Timoni catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Timoni''s developer surface includes authentication, documentation, getting-started guide, and 21 more developer resources.'
+  Timoni''s developer surface includes authentication, documentation, getting-started guide, and 23 more developer resources.'
 plans:
 - name: Timoni Plans Pricing
   plan_count: 3
   slug: timoni-plans-pricing
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: Timoni Rate Limits
@@ -245,7 +255,7 @@ rules:
   slug: timoni-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 45.1
+  composite: 44.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -255,26 +265,26 @@ score:
       score: 16.7
       weight: 0.15
     - against: base
-      contribution: 6.12
+      contribution: 6.18
       facet: open_source
       score: 100.0
       weight: 0.1
-    base: 38.76
+    base: 38.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.12
+    uncapped: 44.64
   coverage:
     artifact_dirs: 24
-    catalog_earned: 59.2
+    catalog_earned: 54.7
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.9
+    catalog_gap: 60.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.5
   facets:
     access_clarity: 12.8
-    contract_governance: 23.5
+    contract_governance: 9.8
     contract_quality: 62.6
-    developer_ergonomics: 33.3
+    developer_ergonomics: 38.8
     discoverability: 64.3
     operational_transparency: 35.7
   open_source:
@@ -294,8 +304,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

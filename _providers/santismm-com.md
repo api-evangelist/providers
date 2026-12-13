@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -205,7 +207,7 @@ overview: 'Santiago Santa María Morales publishes 1 API contract, indexed on th
 
 
   Santiago Santa María Morales'' developer surface includes documentation, engineering blog, and 17 more developer resources.'
-random_paper: 18
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -221,7 +223,7 @@ rules:
   slug: santismm-com-rules
 score:
   band: thin
-  composite: 33.6
+  composite: 32.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -230,29 +232,31 @@ score:
       mean: 15.1
       score: 19.1
       weight: 0.15
-    base: 33.05
+    base: 31.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.65
+    uncapped: 32.31
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -1.3
   facets:
     access_clarity: 17.4
     contract_governance: 22.0
     contract_quality: 49.6
-    developer_ergonomics: 21.4
+    developer_ergonomics: 20.9
     discoverability: 83.9
-    operational_transparency: 14.3
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 33.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -268,8 +272,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

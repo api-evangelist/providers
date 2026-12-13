@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-28'
+  score: 22.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -60,7 +62,7 @@ apis:
   description: API for developers to integrate Monerium payments, wallets, and user onboarding functionalities.
   name: Monerium API
   slug: monerium-api
-artifact_total: 21
+artifact_total: 20
 asyncapis:
 - description: ''
   name: Monerium Webhooks
@@ -199,7 +201,7 @@ overview: 'Monerium publishes 2 API contracts, indexed on the [APIs.io](https://
 
 
   Monerium''s developer surface includes changelog, sandbox, authentication, support, documentation, API reference, engineering blog, and 14 more developer resources.'
-random_paper: 18
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -213,21 +215,16 @@ rules:
     info: 2
     warn: 5
   slug: monerium-rules
-scopes:
-- name: Monerium Scopes
-  scope_count: 0
-  slug: monerium-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 43.3
+  composite: 41.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.42
+      contribution: -0.91
       facet: regulatory
       mean: 19.5
-      score: 22.3
+      score: 13.4
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -235,9 +232,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 40.8
+    base: 40.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.29
+    uncapped: 41.68
   coverage:
     artifact_dirs: 33
     catalog_earned: 52.5
@@ -245,12 +242,12 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 12.8
     contract_governance: 18.2
     contract_quality: 58.9
-    developer_ergonomics: 59.5
+    developer_ergonomics: 58.1
     discoverability: 69.6
     operational_transparency: 19.0
   previous_composite: 43.3
@@ -269,9 +266,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 13.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

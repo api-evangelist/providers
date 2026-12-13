@@ -14,10 +14,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-28'
+  score: 3.8
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Multi-agent orchestration system that routes tasks across frontier foundation models (OpenAI, Anthropic, Google). OpenAI-compatible API surface. Two variants - Fugu Mini (low-latency) and Fugu Ultra (
@@ -90,6 +92,14 @@ common:
   title: ''
   type: FinOps
   url: finops/sakana-ai-finops.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sakanaai/AutoSim
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sakanaai/AI-Scientist-v3
 created: '2026-05-08'
 description: Sakana AI is a Tokyo-based AI R&D company founded by ex-Google researchers focused on collective intelligence, evolutionary optimization, and nature-inspired AI methods. The company's first commercial product is Sakana Fugu - a multi-agent orchestration system with an OpenAI-compatible API (currently in beta). Sakana also publishes Sakana Chat (consumer) and Sakana Marlin (beta).
 finops:
@@ -109,19 +119,19 @@ network: true
 overview: 'Sakana AI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, LLM, Research, Foundation Models, and Multi-Agent.
 
 
-  Sakana AI''s developer surface includes GitHub presence and 8 more developer resources.'
+  Sakana AI''s developer surface includes GitHub presence and 10 more developer resources.'
 plans:
 - name: Sakana AI Plans Pricing
   plan_count: 2
   slug: sakana-ai-plans-pricing
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 1
   name: Sakana AI Rate Limits
   slug: sakana-ai-rate-limits
 score:
   band: minimal
-  composite: 9.4
+  composite: 10.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -130,9 +140,9 @@ score:
       mean: 17.9
       score: 10.9
       weight: 0.15
-    base: 10.42
+    base: 11.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.37
+    uncapped: 10.61
   coverage:
     artifact_dirs: 9
     catalog_earned: 41.0
@@ -140,12 +150,12 @@ score:
     catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 4.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 8.6
     discoverability: 66.1
     operational_transparency: 19.0
   jurisdiction:
@@ -163,8 +173,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 10.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

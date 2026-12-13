@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-28'
+  score: 32.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 4
@@ -535,7 +537,7 @@ plans:
 - name: AWS CodeBuild Plans Pricing
   plan_count: 4
   slug: aws-codebuild-plans-pricing
-random_paper: 15
+random_paper: 27
 rate_limits:
 - limit_count: 5
   name: AWS CodeBuild Rate Limits
@@ -555,7 +557,7 @@ rules:
   slug: aws-codebuild-rules
 score:
   band: exemplar
-  composite: 74.5
+  composite: 75.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -570,9 +572,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 72.22
+    base: 73.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.54
+    uncapped: 75.92
   coverage:
     artifact_dirs: 40
     catalog_earned: 92.8
@@ -580,12 +582,12 @@ score:
     catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.4
   facets:
     access_clarity: 85.1
     contract_governance: 22.0
-    contract_quality: 75.7
-    developer_ergonomics: 76.2
+    contract_quality: 80.8
+    developer_ergonomics: 76.7
     discoverability: 91.1
     operational_transparency: 71.4
   previous_composite: 74.5
@@ -595,8 +597,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 22.6
-      total: 62
+      marker_coverage: 100.0
+      total: 14
     mcp: derived
   regulatory:
     applies: true
@@ -604,8 +606,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 6.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Amazon-FBA calculator via MCP for ChatGPT & Claude
@@ -121,7 +123,7 @@ overview: 'Arbitragex is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
 
   Arbitragex''s developer surface includes signup flow and 10 more developer resources.'
-random_paper: 11
+random_paper: 23
 score:
   band: minimal
   composite: 10.5
@@ -137,7 +139,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 10.53
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -166,13 +168,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/arbitragex-de/arbitragex-de-2026-12-08T192717.png
 security:
 - kind: domain-security
   name: Arbitragex Domain Security

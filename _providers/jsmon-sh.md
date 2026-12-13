@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-28'
+  score: 36.1
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Jsmon API provides endpoints for scanning and managing external attack surface data as documented in the API reference.
@@ -205,6 +207,14 @@ common:
   title: ''
   type: TermsOfService
   url: https://jsmon.sh/terms-of-use
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.jsmon.sh/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.jsmon.sh/.well-known/skills/index.json
 coverage:
   detail: Docs at https://docs.jsmon.sh/ are rendered via JavaScript and no machine‑readable OpenAPI spec was found.
   evidence:
@@ -235,12 +245,12 @@ overview: 'Jsmon is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The Jsmon catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Jsmon''s developer surface includes CLI, authentication, signup flow, changelog, documentation, pricing, engineering blog, and 25 more developer resources.'
+  Jsmon''s developer surface includes CLI, authentication, signup flow, changelog, documentation, pricing, engineering blog, and 27 more developer resources.'
 plans:
 - name: Jsmon Plans Pricing
   plan_count: 4
   slug: jsmon-sh-plans-pricing
-random_paper: 9
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 76
@@ -256,7 +266,7 @@ rules:
   slug: jsmon-sh-rules
 score:
   band: developing
-  composite: 41.6
+  composite: 41.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -265,22 +275,22 @@ score:
       mean: 15.1
       score: 28.2
       weight: 0.15
-    base: 39.6
+    base: 39.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.56
+    uncapped: 41.22
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 60.2
     catalog_earned_first_party: 12.0
     catalog_gap: 54.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 21.2
-    developer_ergonomics: 40.5
+    developer_ergonomics: 38.8
     discoverability: 75.0
     operational_transparency: 28.6
   previous_composite: 41.6
@@ -298,13 +308,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/jsmon-sh/jsmon-sh-2026-12-08T222037.png
 security:
 - kind: authentication
   name: Jsmon Authentication

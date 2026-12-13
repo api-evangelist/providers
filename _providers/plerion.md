@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,74 +43,202 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.0
-  scored_at: '2026-11-28'
+  score: 30.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://au.api.plerion.com
   baseurl_source: declared
   description: The Plerion Risk Score (PRS) Engine has calculated Alerts that are the highest priority items based on the available information across Identity, Configuration, and Vulnerability Management. Alerts of
   name: Plerion Alerts API
+  phrasing_intents:
+  - id: listTenantAlerts
+    intent: List tenant alerts
+    question: Which alerts are raised for my tenant?
+  phrasing_ops: 1
   slug: plerion-alerts-api
 - baseURL: https://au.api.plerion.com
   baseurl_source: declared
   description: Asset Group is classifying assets into specific group based on the different criteria such as integration, asset tag, resource type and resource name. This helps users to manage, organize, and analyze
   name: Plerion Asset groups API
+  phrasing_intents:
+  - id: listTenantAssetGroups
+    intent: List asset groups
+    question: Which asset groups exist in my tenant?
+  - id: createAssetGroups
+    intent: Create an asset group
+    question: How do I group assets together with rules?
+  - id: getSingleAssetGroup
+    intent: Get an asset group
+    question: What rules does a particular asset group use?
+  - id: updateAssetGroups
+    intent: Update an asset group
+    question: Can I change the rules of an existing asset group?
+  - id: deleteAssetGroups
+    intent: Delete an asset group
+    question: How do I remove an asset group I no longer use?
+  phrasing_ops: 5
   slug: plerion-asset-groups-api
 - baseURL: https://au.api.plerion.com
   baseurl_source: declared
   description: Plerion Assets form the basis upon which all Plerion contextual security is reported. Every unique cloud resource on which Plerion collects information is classified as a single asset on the Plerion p
   name: Plerion Assets API
+  phrasing_intents:
+  - id: listTenantAssets
+    intent: List a tenant's assets
+    question: Which assets does Plerion see across my tenant?
+  - id: getTenantAsset
+    intent: Get a tenant asset
+    question: What are the details of one asset in my tenant?
+  - id: getAssetSbom
+    intent: Get an asset's SBOM
+    question: Where do I download the Software Bill of Materials for an asset?
+  phrasing_ops: 3
   slug: plerion-assets-api
 - baseURL: https://au.api.plerion.com
   baseurl_source: declared
   description: 'Audit logs provide a comprehensive trail of user activities and system operations within a tenant. These logs capture important events such as user logins, API calls, configuration changes, and other '
   name: Plerion Audit logs API
+  phrasing_intents:
+  - id: listTenantAuditLogs
+    intent: List tenant audit trail entries
+    question: Who logged in to my tenant last week?
+  phrasing_ops: 1
   slug: plerion-audit-logs-api
 - baseURL: https://au.api.plerion.com
   baseurl_source: declared
   description: In order to connect your AWS account to Plerion or update existing account, you will need, <ol> <li> <b>CloudFormation Template URL</b>. Retrieve the template from <a href="#tag/AWS-Integration/operat
   name: Plerion AWS integration API
+  phrasing_intents:
+  - id: getExternalId
+    intent: Get the tenant's external ID
+    question: What external ID does Plerion use for cross-account access to my AWS role?
+  - id: createTemporaryToken
+    intent: Generate a temporary token for AWS integration
+    question: How do I get a temporary token to create an AWS integration?
+  - id: getCloudformationTemplate
+    intent: Get the CloudFormation template for AWS integration
+    question: Where do I get the CloudFormation template to create an AWS integration?
+  phrasing_ops: 3
   slug: plerion-aws-integration-api
 - baseURL: https://au.api.plerion.com
   baseurl_source: declared
   description: The Code security API from Plerion — 4 operation(s) for code security.
   name: Plerion Code security API
+  phrasing_intents:
+  - id: postIaCScan
+    intent: Upload IaC for security scanning
+    question: How do I scan my Terraform or CloudFormation files for security issues?
+  - id: listIaCScansByTenant
+    intent: List IaC scans
+    question: Which infrastructure-as-code scans have run for my tenant?
+  - id: getIaCFindingsByScanId
+    intent: List findings from an IaC scan
+    question: What security findings did a specific IaC scan produce?
+  - id: getIaCVulnerabilitiesByScanId
+    intent: List vulnerabilities found in an IaC scan
+    question: Which known vulnerabilities were found in an IaC scan?
+  phrasing_ops: 4
   slug: plerion-code-security-api
 - baseURL: https://au.api.plerion.com
   baseurl_source: declared
   description: Compliance Frameworks help our customers meet their regulatory and compliance obligations, and reduce compliance risk, enabling them to achieve their strategic objectives. Plerion offers customers hun
   name: Plerion Compliance frameworks API
+  phrasing_intents:
+  - id: listTenantComplianceFrameworks
+    intent: List compliance frameworks and posture
+    question: Which compliance frameworks exist across my tenant and what is the overall compliance posture?
+  - id: downloadComplianceFramework
+    intent: Download a compliance report
+    question: How do I download a compliance framework summary report for an integration?
+  - id: requestComplianceFrameworkReport
+    intent: Request a compliance framework report
+    question: How do I generate a compliance report for an integration?
+  phrasing_ops: 3
   slug: plerion-compliance-frameworks-api
 - baseURL: https://au.api.plerion.com
   baseurl_source: declared
   description: Findings are the results of the Plerion Detection Engine (PDE) Detection reporting a finding and rating the severity of the finding as it relates to best practices or a relevant compliance standard. P
   name: Plerion Findings API
+  phrasing_intents:
+  - id: listTenantFindings
+    intent: List findings across the tenant
+    question: Which findings across my tenant are failing?
+  phrasing_ops: 1
   slug: plerion-findings-api
 - baseURL: https://au.api.plerion.com
   baseurl_source: declared
   description: Integrations enable customers to connect their own cloud environments to the Plerion platform. Integrations allow for the collection of data from the integrated environment, e.g. Connecting Plerion to
   name: Plerion Integrations API
+  phrasing_intents:
+  - id: listTenantIntegrations
+    intent: List inbound integrations
+    question: Which inbound integrations have I added across the tenant?
+  phrasing_ops: 1
   slug: plerion-integrations-api
 - baseURL: https://au.api.plerion.com
   baseurl_source: declared
   description: In a cloud environment there are usually many hundreds or thousands of misconfigurations, but which of those pose a clear and present danger of a breach? That’s what the Plerion risk is about.
   name: Plerion Risks API
+  phrasing_intents:
+  - id: listTenantRisks
+    intent: List risks across the tenant
+    question: What risks are open across my tenant?
+  phrasing_ops: 1
   slug: plerion-risks-api
 - baseURL: https://au.api.plerion.com
   baseurl_source: declared
   description: The Plerion platform caters for multi-tenancy. Multi-tenancy within the Plerion platform delivers isolation for the integrations supported by Plerion. Each Tenancy (Tenant) allows for multiple inbound
   name: Plerion Tenant API
+  phrasing_intents:
+  - id: getTenantDetails
+    intent: Get my tenant's risk score and details
+    question: What is my tenant's current risk score?
+  - id: getTenantUsage
+    intent: Get my tenant's unit usage
+    question: How many Plerion units has my tenant consumed this period?
+  phrasing_ops: 2
   slug: plerion-tenant-api
 - baseURL: https://au.api.plerion.com
   baseurl_source: declared
   description: The Vulnerabilities API from Plerion — 3 operation(s) for vulnerabilities.
   name: Plerion Vulnerabilities API
+  phrasing_intents:
+  - id: listTenantVulnerabilities
+    intent: List vulnerabilities across the tenant
+    question: Which vulnerabilities does Plerion find across my tenant?
+  - id: createVulnerabilityExemptionInProfile
+    intent: Exempt a vulnerability in a profile
+    question: How do I suppress a vulnerability in a profile for a business reason?
+  - id: listVulnerabilityExemptionsInProfile
+    intent: List a profile's vulnerability exemptions
+    question: What vulnerability exemptions are defined in a given profile?
+  - id: getVulnerabilityExemption
+    intent: Get a vulnerability exemption
+    question: What conditions does a specific vulnerability exemption cover?
+  - id: deleteVulnerabilityExemption
+    intent: Delete a vulnerability exemption
+    question: How do I remove a vulnerability exemption from a profile?
+  - id: updateVulnerabilityExemption
+    intent: Update a vulnerability exemption
+    question: Can I change the reason on an existing vulnerability exemption?
+  phrasing_ops: 6
   slug: plerion-vulnerabilities-api
 - baseURL: https://au.api.plerion.com
   baseurl_source: declared
   description: The AWS Well-Architected Framework helps customers design secure, high-performing, resilient, and efficient cloud infrastructure. Plerion continuously assesses your environment against the AWS Well-Ar
   name: Plerion Well-Architected frameworks API
+  phrasing_intents:
+  - id: listTenantWellArchitectedFrameworks
+    intent: List Well-Architected frameworks
+    question: Which AWS Well-Architected frameworks does my tenant have?
+  - id: downloadWellArchitectedFramework
+    intent: Get a Well-Architected report download URL
+    question: How do I download a Well-Architected framework summary report for an integration?
+  - id: requestWellArchitectedFrameworkReport
+    intent: Request a Well-Architected report
+    question: How do I generate a Well-Architected report for an integration?
+  phrasing_ops: 3
   slug: plerion-well-architected-frameworks-api
 artifact_total: 37
 collections:
@@ -342,7 +472,7 @@ plans:
 - name: Plerion Price Estimates
   plan_count: 0
   slug: plerion-price-estimates
-random_paper: 7
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 116
@@ -358,7 +488,7 @@ rules:
   slug: plerion-rules
 score:
   band: strong
-  composite: 56.6
+  composite: 56.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -373,9 +503,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.88
+    base: 55.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.62
+    uncapped: 56.8
   coverage:
     artifact_dirs: 34
     catalog_earned: 52.5
@@ -383,12 +513,12 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 64.8
-    developer_ergonomics: 61.3
+    developer_ergonomics: 62.2
     discoverability: 73.2
     operational_transparency: 28.6
   previous_composite: 56.6
@@ -407,8 +537,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

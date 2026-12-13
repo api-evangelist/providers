@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: LotsInvoice offers an invoicing API, but no machine‑readable contract was found.
@@ -52,6 +54,11 @@ apis:
   slug: lotsinvoice-com-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/lotsinvoice-com/capabilities/lotsinvoice-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/lotsinvoice-com-capability-edges.yml
 - group: docs
   title: ''
   type: Documentation
@@ -218,12 +225,12 @@ overview: 'LotsInvoice is listed with 2 APIs on the [APIs.io](https://apis.io/) 
   The LotsInvoice catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  LotsInvoice''s developer surface includes documentation, changelog, support, engineering blog, pricing, and 21 more developer resources.'
+  LotsInvoice''s developer surface includes documentation, changelog, support, engineering blog, pricing, and 22 more developer resources.'
 plans:
 - name: LotsInvoice Plans Pricing
   plan_count: 4
   slug: lotsinvoice-com-plans-pricing
-random_paper: 3
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -248,11 +255,11 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 36.14
+    base: 36.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.43
+    uncapped: 38.35
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
@@ -263,7 +270,7 @@ score:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 28.9
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 75.0
     operational_transparency: 23.8
   needs_work:
@@ -287,13 +294,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/lotsinvoice-com/lotsinvoice-com-2026-12-08T225353.png
 security:
 - kind: domain-security
   name: LotsInvoice Domain Security

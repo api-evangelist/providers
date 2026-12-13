@@ -1,0 +1,335 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: documented
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: bearer
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: derived
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: partial
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 26.5
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: Landytech Agentic Access
+  operation_count: 4
+  slug: landytech-agentic-access
+  summary_line: 4 operations
+api_count: 1
+apis:
+- baseURL: https://data.api.landytech.net
+  baseurl_source: declared
+  description: The Analytics API from Landytech — 1 operation(s) for analytics.
+  name: Landytech Analytics API
+  slug: landytech-analytics-api
+- baseURL: https://data.api.landytech.net
+  baseurl_source: declared
+  description: The Entity API from Landytech — 1 operation(s) for entity.
+  name: Landytech Entity API
+  slug: landytech-entity-api
+- baseURL: https://data.api.landytech.net
+  baseurl_source: declared
+  description: The Position API from Landytech — 1 operation(s) for position.
+  name: Landytech Position API
+  slug: landytech-position-api
+- baseURL: https://data.api.landytech.net
+  baseurl_source: declared
+  description: The Transaction API from Landytech — 1 operation(s) for transaction.
+  name: Landytech Transaction API
+  slug: landytech-transaction-api
+artifact_total: 16
+common:
+- group: agent
+  href: https://artifacts.apis.io/landytech/agentic-access/landytech-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/landytech-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/landytech/rules/landytech-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/landytech-rules.yml
+- group: design
+  href: https://artifacts.apis.io/landytech/json-ld/landytech-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/landytech-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/landytech/vocabulary/landytech-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/landytech-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/landytech/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/landytech/data-model/landytech-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/landytech-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/landytech/conventions/landytech-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/landytech-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.landytech.com/security
+- group: auth
+  href: https://artifacts.apis.io/landytech/authentication/landytech-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/landytech-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/landytech/errors/landytech-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/landytech-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/landytech/conformance/landytech-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/landytech-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/landytech/llms/landytech-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/landytech-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/landytech/well-known/landytech-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/landytech-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/landytech/hosts/landytech-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/landytech-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/landytech/vendors/landytech-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/landytech-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.landytech.com/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.landytech.com/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.landytech.com/news
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.landytech.com/blog
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/Landytech
+- group: auth
+  href: https://artifacts.apis.io/landytech/security/landytech-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/landytech-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/landytech/security/landytech-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/landytech-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.landytech.com
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.landytech.com
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.landytech.com
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.landytech.com/api-endpoints
+created: '2026-12-05'
+description: Landytech provides an investment management platform focused on asset aggregation and multigenerational wealth solutions. Their suite includes tools for family offices, private banks, fiduciaries, and asset managers, offering data aggregation, analytics, reporting, and AI‑powered portfolio insights. The platform aims to streamline decision‑making, compliance, and client experience across the wealth management ecosystem.
+image: https://www.landytech.com/hubfs/Landytech%20Feature.png
+json_schemas:
+- name: AnalyticsDataBody
+  property_count: 6
+  slug: landytech-analytics-data-body
+- name: AnalyticsResponse
+  property_count: 3
+  slug: landytech-analytics-response
+- name: EntityResponse
+  property_count: 1
+  slug: landytech-entity-response
+- name: PositionResponse
+  property_count: 3
+  slug: landytech-position-response
+- name: TransactionResponse
+  property_count: 3
+  slug: landytech-transaction-response
+jsonld:
+- class_count: 20
+  name: Landytech Context
+  property_count: 119
+  slug: landytech-context
+layout: provider
+modified: '2026-12-05'
+name: Landytech
+nav: Providers
+network: true
+overview: 'Landytech publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Analytics API, Entity API, Position API, and 1 more. Tagged areas include Company, Investment, Wealth Management, Asset Aggregation, and Financial Technology.
+
+
+  The Landytech catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Landytech''s developer surface includes authentication, engineering blog, documentation, API reference, and 22 more developer resources.'
+random_paper: 4
+rules:
+- authorship: generated
+  effective_rule_count: 90
+  extends:
+  - spectral:oas
+  name: Landytech API Rules
+  rule_count: 49
+  severity_counts:
+    error: 45
+    hint: 0
+    info: 1
+    warn: 3
+  slug: landytech-rules
+score:
+  band: developing
+  composite: 43.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.4
+  coverage:
+    artifact_dirs: 24
+    catalog_earned: 62.8
+    catalog_earned_first_party: 0.0
+    catalog_gap: 52.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 21.3
+    contract_governance: 22.0
+    contract_quality: 72.1
+    developer_ergonomics: 41.3
+    discoverability: 75.0
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 4
+    mcp: derived
+    skills: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 25.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  upsert:
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/landytech/landytech-2026-12-08T223916.png
+security:
+- kind: authentication
+  name: Landytech Authentication
+  slug: landytech-authentication
+  summary_line: 1 scheme
+- kind: domain-security
+  name: Landytech Domain Security
+  slug: landytech-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: trust-center
+  name: Landytech Trust Center
+  slug: landytech-trust-center
+  summary_line: SOC 2, ISO 27001, GDPR
+skill_count: 1
+skills:
+- name: analytics
+  slug: landytech-analytics-skill
+slug: landytech
+tags:
+- Company
+- Investment
+- Wealth Management
+- Asset Aggregation
+- Financial Technology
+website: https://www.landytech.com
+---

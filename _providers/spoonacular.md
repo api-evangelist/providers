@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -59,36 +61,206 @@ apis:
   baseurl_source: declared
   description: The Ingredients API from Spoonacular — 9 operation(s) for ingredients.
   name: Spoonacular Ingredients API
+  phrasing_intents:
+  - id: ingredientsByIDImage
+    intent: Get a recipe's ingredient list as an image
+    question: Can I get a visual ingredient list for a recipe as a PNG?
+  - id: visualizeIngredients
+    intent: Visualize a recipe's ingredients
+    question: Can I turn a recipe's ingredient list into a grid or list view?
+  - id: getIngredientInformation
+    intent: Get information about an ingredient
+    question: Where is a given ingredient usually sold in the supermarket?
+  - id: computeIngredientAmount
+    intent: Compute how much of an ingredient you need
+    question: How much pineapple do I need to eat to get 10 grams of protein?
+  - id: autocompleteIngredientSearch
+    intent: Autocomplete an ingredient search
+    question: What ingredients match the word 'chicken' as I type?
+  - id: ingredientSearch
+    intent: Search for whole foods
+    question: Which fruits, vegetables and grains match my search?
+  - id: getIngredientSubstitutes
+    intent: Find substitutes for an ingredient
+    question: What can I use instead of butter in a recipe?
+  - id: getIngredientSubstitutesByID
+    intent: Find substitutes for an ingredient by ID
+    question: Can I get ingredient substitutes using an ingredient ID?
+  phrasing_ops: 9
   slug: spoonacular-ingredients-api
 - baseURL: https://api.spoonacular.com
   baseurl_source: declared
   description: The Meal Planning API from Spoonacular — 12 operation(s) for meal planning.
   name: Spoonacular Meal Planning API
+  phrasing_intents:
+  - id: generateMealPlan
+    intent: Generate a meal plan for a week
+    question: Can I generate a meal plan that fits a specific calorie target?
+  - id: getMealPlanWeek
+    intent: Get a user's meal plan for a week
+    question: Can I retrieve a meal plan for a whole week?
+  - id: clearMealPlanDay
+    intent: Clear a meal plan day
+    question: How do I clear all planned meals for one day?
+  - id: addToMealPlan
+    intent: Add a meal to a user's meal plan
+    question: How do I add a recipe to a meal slot on a specific day?
+  - id: deleteFromMealPlan
+    intent: Remove a meal from a user's meal plan
+    question: How do I remove a planned meal from a user's meal plan?
+  - id: getMealPlanTemplates
+    intent: List a user's meal plan templates
+    question: What meal plan templates have I saved?
+  - id: addMealPlanTemplate
+    intent: Save a meal plan template
+    question: How do I save a meal plan as a template?
+  - id: getMealPlanTemplate
+    intent: Get a meal plan template
+    question: What meals are in one of my saved meal plan templates?
+  phrasing_ops: 14
   slug: spoonacular-meal-planning-api
 - baseURL: https://api.spoonacular.com
   baseurl_source: declared
   description: The Menu Items API from Spoonacular — 8 operation(s) for menu items.
   name: Spoonacular Menu Items API
+  phrasing_intents:
+  - id: autocompleteMenuItemSearch
+    intent: Suggest menu items from a partial name
+    question: What menu items match a partial name like 'Big Mac'?
+  - id: searchMenuItems
+    intent: Search menu items by name and nutrition
+    question: Can I find a menu item by name and filter it by calories or protein?
+  - id: getMenuItemInformation
+    intent: Get full information about a menu item
+    question: What are the full details of a menu item by its ID?
+  - id: visualizeMenuItemNutritionByID
+    intent: Render a menu item's nutrition as HTML
+    question: Can I get a styled HTML page showing a menu item's nutrition?
+  - id: menuItemNutritionByIDImage
+    intent: Get a menu item's nutrition as an image
+    question: Can I download a nutrition facts image for a menu item?
+  - id: menuItemNutritionLabelWidget
+    intent: Render a menu item's nutrition label as HTML
+    question: Can I get a printable HTML nutrition label for a menu item?
+  - id: menuItemNutritionLabelImage
+    intent: Get a menu item's nutrition label as an image
+    question: Can I download a nutrition label image for a menu item?
+  - id: searchRestaurants
+    intent: Find restaurants by location and cuisine
+    question: Which restaurants near me serve a particular cuisine?
+  phrasing_ops: 8
   slug: spoonacular-menu-items-api
 - baseURL: https://api.spoonacular.com
   baseurl_source: declared
   description: The Misc API from Spoonacular — 11 operation(s) for misc.
   name: Spoonacular Misc API
+  phrasing_intents:
+  - id: searchCustomFoods
+    intent: Search a user's custom foods
+    question: How do I find the custom foods I've saved in my account?
+  - id: imageClassificationByURL
+    intent: Classify a food image
+    question: Can I tell what food is in a picture with Spoonacular?
+  - id: imageAnalysisByURL
+    intent: Analyze a food image
+    question: Can I upload a photo of a meal and get its recipe and nutrition?
+  - id: detectFoodInText
+    intent: Find food mentions in text
+    question: Can I pull out every food mention from a recipe or article?
+  - id: searchSiteContent
+    intent: Search the site's content
+    question: How do I search spoonacular for recipes and articles with a partial query?
+  - id: searchAllFood
+    intent: Search recipes, products, menu items and videos
+    question: Can I search recipes, grocery products and menu items in one call?
+  - id: searchFoodVideos
+    intent: Search food and recipe videos
+    question: Can I find recipe videos in a specific cuisine or diet?
+  - id: getARandomFoodJoke
+    intent: Get a random adult food joke
+    question: Can I get a funny food joke for a chatbot?
+  phrasing_ops: 11
   slug: spoonacular-misc-api
 - baseURL: https://api.spoonacular.com
   baseurl_source: declared
   description: The Products API from Spoonacular — 11 operation(s) for products.
   name: Spoonacular Products API
+  phrasing_intents:
+  - id: searchGroceryProducts
+    intent: Search packaged grocery products
+    question: Is there a frozen pizza with under 300 calories and less than 20g of fat?
+  - id: searchGroceryProductsByUPC
+    intent: Get a packaged product by UPC
+    question: What does a product with this UPC actually contain?
+  - id: getProductInformation
+    intent: Get full information about a packaged product
+    question: What are the ingredients and nutrition facts for a packaged product?
+  - id: getComparableProducts
+    intent: Find products similar to one
+    question: What else is similar to a product I already have?
+  - id: autocompleteProductSearch
+    intent: Suggest grocery products as I type
+    question: Can I get grocery product suggestions while typing a partial name?
+  - id: visualizeProductNutritionByID
+    intent: Render a product's nutrition as HTML
+    question: Can I see a product's nutrition facts rendered as HTML with CSS?
+  - id: productNutritionByIDImage
+    intent: Render a product's nutrition as an image
+    question: Can I get a product's nutrition facts as a PNG image?
+  - id: productNutritionLabelWidget
+    intent: Render a product's nutrition label as HTML
+    question: Can I get a product's nutrition label as an HTML widget?
+  phrasing_ops: 11
   slug: spoonacular-products-api
 - baseURL: https://api.spoonacular.com
   baseurl_source: declared
   description: The Recipes API from Spoonacular — 42 operation(s) for recipes.
   name: Spoonacular Recipes API
+  phrasing_intents:
+  - id: searchRecipes
+    intent: Search recipes with advanced filters
+    question: How do I find recipes that fit a specific diet or cuisine?
+  - id: searchRecipesByIngredients
+    intent: Find recipes for ingredients on hand
+    question: What can I cook with the ingredients in my pantry?
+  - id: searchRecipesByNutrients
+    intent: Find recipes within nutrient limits
+    question: Can I find recipes that keep my protein under a certain amount?
+  - id: getRecipeInformation
+    intent: Get full information about one recipe
+    question: Where can I see the ingredients, nutrition and allergens for a recipe?
+  - id: getRecipeInformationBulk
+    intent: Get information for many recipes at once
+    question: Can I fetch nutrition and ingredients for a list of recipes in one call?
+  - id: getSimilarRecipes
+    intent: Find recipes similar to one
+    question: What other recipes are similar to the one I like?
+  - id: getRandomRecipes
+    intent: Get random recipes
+    question: Can I get a random recipe that fits a diet or cuisine?
+  - id: autocompleteRecipeSearch
+    intent: Autocomplete a recipe search
+    question: How do I autocomplete a partial recipe name?
+  phrasing_ops: 42
   slug: spoonacular-recipes-api
 - baseURL: https://api.spoonacular.com
   baseurl_source: declared
   description: The Wine API from Spoonacular — 4 operation(s) for wine.
   name: Spoonacular Wine API
+  phrasing_intents:
+  - id: getDishPairingForWine
+    intent: Suggest a dish to pair with a wine
+    question: What dish goes well with a merlot?
+  - id: getWinePairing
+    intent: Suggest a wine for a food
+    question: What wine pairs with salmon?
+  - id: getWineDescription
+    intent: Describe a wine
+    question: What does malbec taste like?
+  - id: getWineRecommendation
+    intent: Recommend a specific wine product
+    question: Which merlot is recommended under $50?
+  phrasing_ops: 4
   slug: spoonacular-wine-api
 artifact_total: 71
 collections:
@@ -385,7 +557,7 @@ plans:
 - name: Spoonacular Price Estimates
   plan_count: 0
   slug: spoonacular-price-estimates
-random_paper: 21
+random_paper: 15
 rate_limits:
 - limit_count: 6
   name: Spoonacular Rate Limits
@@ -416,7 +588,7 @@ rules:
   slug: spoonacular-spectral-rules
 score:
   band: developing
-  composite: 51.0
+  composite: 50.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -426,7 +598,7 @@ score:
       score: 10.8
       weight: 0.15
     - against: base
-      contribution: -5.82
+      contribution: -5.79
       facet: open_source
       score: 0.0
       weight: 0.1
@@ -436,22 +608,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.22
+    base: 57.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.05
+    uncapped: 50.72
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 84.0
     catalog_earned_first_party: 12.0
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 51.1
     contract_governance: 27.3
     contract_quality: 81.5
-    developer_ergonomics: 77.4
+    developer_ergonomics: 75.6
     discoverability: 73.2
     operational_transparency: 11.9
   open_source:
@@ -471,8 +643,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

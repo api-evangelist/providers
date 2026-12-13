@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 51.8
-  scored_at: '2026-11-28'
+  score: 48.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -60,19 +62,60 @@ apis:
   baseurl_source: declared
   description: The DocsBot Chat API API from docsbot-ai — 1 operation(s) for docsbot chat api.
   name: docsbot-ai DocsBot Chat API
+  phrasing_intents:
+  - id: get__get
+    intent: Open the DocsBot chat interface
+    question: How do I open the DocsBot chat window?
+  phrasing_ops: 1
   slug: docsbot-ai-docsbot-chat-api-api
 - baseURL: https://api.docsbot.ai
   baseurl_source: declared
   description: The Libraries API from docsbot-ai — 1 operation(s) for libraries.
   name: docsbot-ai Libraries API
+  phrasing_intents:
+  - id: List_libraries_that_can_be_searched_libraries_get
+    intent: List libraries searchable in the chat
+    question: Which documentation libraries can I search in the DocsBot chat?
+  phrasing_ops: 1
   slug: docsbot-ai-libraries-api
 - baseURL: https://api.docsbot.ai
   baseurl_source: declared
   description: The Teams API from docsbot-ai — 16 operation(s) for teams.
   name: docsbot-ai Teams API
+  phrasing_intents:
+  - id: Create_Widget_Voice_WebRTC_Session_teams__team_id__bots__bot_id__voice_post
+    intent: Start a browser voice call with a bot
+    question: How do I start a WebRTC voice call from a browser to a DocsBot bot?
+  - id: Get_Widget_Voice_Tool_Result_teams__team_id__bots__bot_id__voice__call_id__tool_result_get
+    intent: Get a completed voice tool's result
+    question: How do I get the sanitized result of a tool called during a browser voice call?
+  - id: Question_and_Answer__legacy__teams__team_id__bots__bot_id__ask_post
+    intent: Ask a bot a question (legacy endpoint)
+    question: Can I ask a bot a question using the older ask endpoint?
+  - id: Chat_or_Question_and_Answer_teams__team_id__bots__bot_id__chat_post
+    intent: Chat with a bot
+    question: How do I start a chat conversation with a bot?
+  - id: Rate_an_answer_teams__team_id__bots__bot_id__rate__answer_id__put
+    intent: Rate a bot's answer
+    question: How do I rate an answer a bot gave me?
+  - id: Log_a_support_request_teams__team_id__bots__bot_id__support__answer_id__put
+    intent: Log a support request for an answer
+    question: How do I log a support request for a bot's answer?
+  - id: Semantic_Search_teams__team_id__bots__bot_id__search_post
+    intent: Search a bot's knowledge base semantically
+    question: How do I search a bot's knowledge base with a keyword?
+  - id: Fetch_Document_teams__team_id__bots__bot_id__fetch_post
+    intent: Fetch a reconstructed document
+    question: How do I get the full reconstructed document behind a file ID?
+  phrasing_ops: 18
   slug: docsbot-ai-teams-api
-artifact_total: 23
+artifact_total: 22
 common:
+- group: other
+  href: https://artifacts.apis.io/docsbot-ai/capabilities/docsbot-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/docsbot-ai-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/docsbot-ai/well-known/docsbot-ai-blog-security.txt
   title: ''
@@ -245,6 +288,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/docsbot-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docsbot.ai/.well-known/agent-skills/index.json
 created: '2026-10-30'
 description: DocsBot provides AI agents that integrate trusted knowledge bases with real-time actions, enabling businesses to automate customer support, internal knowledge retrieval, and workflow automation. Users can create, train, test, and launch agents that ingest content from over 37 sources, including documentation, websites, and cloud services. The platform offers a free tier and paid plans with AI credits, supports multiple AI models, and integrates with tools like Zapier and Make. DocsBot’s API allows programmatic access to its AI capabilities, and its documentation details usage, pricing, and security.
 finops:
@@ -297,12 +344,12 @@ overview: 'docsbot-ai publishes 1 API contract, indexed on the [APIs.io](https:/
   The docsbot-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  docsbot-ai''s developer surface includes authentication, support, engineering blog, documentation, API reference, pricing, and 31 more developer resources.'
+  docsbot-ai''s developer surface includes authentication, support, engineering blog, documentation, API reference, pricing, and 33 more developer resources.'
 plans:
 - name: docsbot-ai Plans Pricing
   plan_count: 5
   slug: docsbot-ai-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: docsbot-ai Rate Limits
@@ -320,21 +367,16 @@ rules:
     info: 1
     warn: 1
   slug: docsbot-ai-rules
-scopes:
-- name: docsbot-ai Scopes
-  scope_count: 0
-  slug: docsbot-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 55.3
+  band: developing
+  composite: 53.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.58
+      contribution: 2.22
       facet: regulatory
       mean: 17.9
-      score: 41.8
+      score: 32.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -342,22 +384,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.38
+    base: 52.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.26
+    uncapped: 53.71
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 46
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 93.6
     contract_governance: 22.0
     contract_quality: 55.2
-    developer_ergonomics: 37.5
+    developer_ergonomics: 36.6
     discoverability: 78.6
     operational_transparency: 14.3
   needs_work:
@@ -382,9 +424,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 41.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 32.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

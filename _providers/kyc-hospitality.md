@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 6.9
-  scored_at: '2026-11-28'
+  score: 10.0
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -113,6 +115,14 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/kyc-hospitality-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://api-docs.kychospitality.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://api-docs.kychospitality.com/.well-known/skills/index.json
 coverage:
   checked: '2026-10-22'
   detail: The provider's website is a static Webflow page with no machine‑readable API documentation.
@@ -132,11 +142,11 @@ network: true
 overview: 'KYC Hospitality is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Hospitality, Compliance, Identity Verification, and Software-as-a-Service.
 
 
-  KYC Hospitality''s developer surface includes authentication, getting-started guide, documentation, API reference, and 11 more developer resources.'
-random_paper: 22
+  KYC Hospitality''s developer surface includes authentication, getting-started guide, documentation, API reference, and 13 more developer resources.'
+random_paper: 14
 score:
   band: emerging
-  composite: 18.5
+  composite: 19.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -145,9 +155,9 @@ score:
       mean: 15.1
       score: 15.7
       weight: 0.15
-    base: 18.37
+    base: 19.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.46
+    uncapped: 19.52
   coverage:
     artifact_dirs: 10
     catalog_earned: 27.0
@@ -155,12 +165,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 40.5
+    developer_ergonomics: 45.8
     discoverability: 55.4
     operational_transparency: 16.7
   needs_work:
@@ -177,8 +187,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

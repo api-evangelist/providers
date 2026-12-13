@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.6
-  scored_at: '2026-11-28'
+  score: 53.1
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Fullcast''s remote Model Context Protocol server, exposing go-to-market planning, territory and team hierarchy, coverage, targets, reporting, commissions and document operations to external AI clients '
@@ -55,21 +57,80 @@ apis:
   baseurl_source: declared
   description: The Copilot Api API from Fullcast — 10 operation(s) for copilot api.
   name: Fullcast Copilot API
+  phrasing_intents:
+  - id: chat_copilot_api_v1_chat_post
+    intent: Chat with the assistant
+    question: How do I send a message to the assistant and get a reply?
+  - id: get_messages_copilot_api_v1_chat_messages_get
+    intent: Get chat messages
+    question: What messages have been exchanged in a chat session?
+  - id: submit_feedback_copilot_api_v1_chat_feedback_post
+    intent: Submit feedback on a chat message
+    question: How do I rate a specific assistant message?
+  - id: stop_chat_copilot_api_v1_chat_stop_post
+    intent: Stop an ongoing chat stream
+    question: How do I cancel a chat that is still streaming?
+  - id: create_session_copilot_api_v1_chat_session_post
+    intent: Create or update a chat session
+    question: How do I start a new chat session?
+  - id: list_sessions_copilot_api_v1_chat_sessions_get
+    intent: List active chat sessions
+    question: Which chat sessions are currently active?
+  - id: get_session_copilot_api_v1_chat_session__session_id__get
+    intent: Get a chat session
+    question: What are the details of a specific chat session?
+  - id: delete_session_copilot_api_v1_chat_session__session_id__delete
+    intent: Delete a chat session
+    question: How do I delete a chat session?
+  phrasing_ops: 15
   slug: fullcast-copilot-api-api
 - baseURL: https://assistant.fullcast.io
   baseurl_source: declared
   description: The Mcp Info API from Fullcast — 1 operation(s) for mcp info.
   name: Fullcast Mcp Info API
+  phrasing_intents:
+  - id: mcp_info_mcp_info_get
+    intent: Get MCP server information
+    question: What version and build is the MCP server running?
+  phrasing_ops: 1
   slug: fullcast-mcp-info-api
 - baseURL: https://assistant.fullcast.io
   baseurl_source: declared
   description: The .well Known API from Fullcast — 2 operation(s) for .well known.
   name: Fullcast .well Known API
+  phrasing_intents:
+  - id: discovery__well_known_oauth_authorization_server_get
+    intent: Get the OAuth authorization server metadata
+    question: Where is the OAuth authorization server endpoint for Fullcast?
+  - id: protected_resource_metadata__well_known_oauth_protected_resource_get
+    intent: Get the OAuth protected resource metadata
+    question: Which scopes and claims does the protected resource accept?
+  phrasing_ops: 2
   slug: fullcast-well-known-api
 - baseURL: https://app.fullcast.io/mcp
   baseurl_source: declared
   description: The oauth API from Fullcast — 5 operation(s) for oauth.
   name: Fullcast OAUTH API
+  phrasing_intents:
+  - id: register_client_oauth_register_post
+    intent: Register an OAuth client dynamically
+    question: How do I register a new OAuth client with redirect URIs?
+  - id: authorize_oauth_authorize_get
+    intent: Start the OAuth authorization flow
+    question: How do I send a user to the authorization page?
+  - id: oauth_callback_options_oauth_callback_options
+    intent: Preflight the OAuth callback
+    question: What CORS preflight does the OAuth callback accept?
+  - id: oauth_callback_oauth_callback_get
+    intent: Complete the OAuth flow and exchange the code
+    question: How do I finish OAuth login with the code from the callback?
+  - id: token_exchange_oauth_token_post
+    intent: Exchange an authorization code for tokens
+    question: How do I turn an OAuth authorization code into access and refresh tokens?
+  - id: userinfo_oauth_userinfo_get
+    intent: Get the signed-in user's profile
+    question: How do I get the user's profile from the session token?
+  phrasing_ops: 6
   slug: fullcast-oauth-api
 artifact_total: 20
 asyncapis:
@@ -303,7 +364,7 @@ plans:
 - name: Fullcast Plans Pricing
   plan_count: 3
   slug: fullcast-plans-pricing
-random_paper: 4
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Fullcast Rate Limits
@@ -328,7 +389,7 @@ scopes:
   summary_line: 7 scopes · authorizationCode
 score:
   band: strong
-  composite: 55.9
+  composite: 55.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -343,9 +404,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.74
+    base: 55.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.86
+    uncapped: 55.56
   coverage:
     artifact_dirs: 39
     catalog_earned: 53.5
@@ -353,12 +414,12 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
     contract_quality: 58.0
-    developer_ergonomics: 63.7
+    developer_ergonomics: 62.2
     discoverability: 75.0
     operational_transparency: 40.5
   previous_composite: 55.9
@@ -381,8 +442,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

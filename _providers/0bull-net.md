@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-28'
+  score: 34.9
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Manage TikTok, Instagram and YouTube accounts, publish videos, and control phones directly over HTTP.
@@ -205,6 +207,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/0bull-net-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/0bull/agent-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/0bull/claude-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/0bull/openclaw-skills
 coverage:
   checked: '2026-10-31'
   detail: API requires a bearer token for all endpoints, with no public onboarding.
@@ -251,12 +265,12 @@ overview: '0bull is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The 0bull catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  0bull''s developer surface includes authentication, documentation, API reference, pricing, support, signup flow, and 26 more developer resources.'
+  0bull''s developer surface includes authentication, documentation, API reference, pricing, support, signup flow, and 29 more developer resources.'
 plans:
 - name: 0bull Plans Pricing
   plan_count: 1
   slug: 0bull-net-plans-pricing
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 2
   name: 0bull Rate Limits
@@ -281,7 +295,7 @@ scopes:
   summary_line: 5 scopes
 score:
   band: developing
-  composite: 44.1
+  composite: 45.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -290,22 +304,22 @@ score:
       mean: 15.1
       score: 28.4
       weight: 0.15
-    base: 42.12
+    base: 43.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.11
+    uncapped: 45.13
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 68.8
     catalog_earned_first_party: 16.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
     contract_quality: 28.9
-    developer_ergonomics: 50.0
+    developer_ergonomics: 55.1
     discoverability: 55.4
     operational_transparency: 23.8
   needs_work:
@@ -329,13 +343,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/0bull-net/0bull-net-2026-12-08T090351.png
 security:
 - kind: authentication
   name: 0bull Authentication

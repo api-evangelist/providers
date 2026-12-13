@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-28'
+  score: 32.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 89
   human_in_the_loop: 12
@@ -119,6 +121,11 @@ apis:
   slug: nerdit-ai-security-api
 artifact_total: 30
 common:
+- group: other
+  href: https://artifacts.apis.io/nerdit-ai/capabilities/nerdit-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/nerdit-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/nerdit-ai/agentic-access/nerdit-ai-agentic-access.yml
   title: ''
@@ -278,12 +285,12 @@ overview: 'Nerdit publishes 1 API contract, indexed on the [APIs.io](https://api
   The Nerdit catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Nerdit''s developer surface includes authentication, getting-started guide, documentation, pricing, engineering blog, and 21 more developer resources.'
+  Nerdit''s developer surface includes authentication, getting-started guide, documentation, pricing, engineering blog, and 22 more developer resources.'
 plans:
 - name: Nerdit Plans Pricing
   plan_count: 2
   slug: nerdit-ai-plans-pricing
-random_paper: 9
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -299,7 +306,7 @@ rules:
   slug: nerdit-ai-rules
 score:
   band: developing
-  composite: 47.3
+  composite: 47.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -314,22 +321,22 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 42.99
+    base: 42.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.31
+    uncapped: 47.13
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
     contract_quality: 60.6
-    developer_ergonomics: 37.5
+    developer_ergonomics: 36.6
     discoverability: 73.2
     operational_transparency: 14.3
   needs_work:
@@ -355,8 +362,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

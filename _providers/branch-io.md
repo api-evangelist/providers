@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Branch API reference—create deep links and QR codes, track events, and export attribution data.
@@ -48,6 +50,11 @@ apis:
   slug: branch-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/branch-io/capabilities/branch-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/branch-io-capability-edges.yml
 - group: auth
   title: ''
   type: Compliance
@@ -197,8 +204,8 @@ overview: 'Branch is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Branch catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Branch''s developer surface includes support, pricing, getting-started guide, engineering blog, API reference, documentation, and 18 more developer resources.'
-random_paper: 25
+  Branch''s developer surface includes support, pricing, getting-started guide, engineering blog, API reference, documentation, and 19 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -214,31 +221,31 @@ rules:
   slug: branch-io-rules
 score:
   band: thin
-  composite: 34.5
+  composite: 30.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.56
+      contribution: 0.83
       facet: regulatory
       mean: 15.1
-      score: 25.5
+      score: 20.6
       weight: 0.15
-    base: 32.98
+    base: 29.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.54
+    uncapped: 30.46
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 40.5
     catalog_earned_first_party: 0.0
     catalog_gap: 74.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -4.0
   facets:
-    access_clarity: 38.3
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 19.4
-    developer_ergonomics: 42.9
+    developer_ergonomics: 32.6
     discoverability: 66.1
     operational_transparency: 23.8
   previous_composite: 34.5
@@ -255,9 +262,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 20.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

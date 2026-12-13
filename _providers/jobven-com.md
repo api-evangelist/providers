@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Jobven provides a REST API for accessing real-time job posting data as described in the documentation.
@@ -58,6 +60,11 @@ asyncapis:
   name: Jobven Com Webhooks
   slug: jobven-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/jobven-com/capabilities/jobven-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/jobven-com-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/jobven-com/rate-limits/jobven-com-rate-limits.yml
   title: ''
@@ -239,12 +246,12 @@ overview: 'Jobven is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Jobven catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Jobven''s developer surface includes changelog, authentication, API reference, getting-started guide, documentation, pricing, engineering blog, and 22 more developer resources.'
+  Jobven''s developer surface includes changelog, authentication, API reference, getting-started guide, documentation, pricing, engineering blog, and 23 more developer resources.'
 plans:
 - name: Jobven Plans Pricing
   plan_count: 1
   slug: jobven-com-plans-pricing
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Jobven Rate Limits
@@ -264,7 +271,7 @@ rules:
   slug: jobven-com-rules
 score:
   band: developing
-  composite: 41.3
+  composite: 41.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -273,22 +280,22 @@ score:
       mean: 18.8
       score: 18.6
       weight: 0.15
-    base: 41.31
+    base: 41.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.28
+    uncapped: 41.08
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 26
     catalog_earned: 65.8
     catalog_earned_first_party: 16.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
     contract_quality: 30.9
-    developer_ergonomics: 42.9
+    developer_ergonomics: 41.9
     discoverability: 55.4
     operational_transparency: 47.6
   previous_composite: 41.3
@@ -306,13 +313,14 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/jobven-com/jobven-com-2026-12-08T221926.png
 security:
 - kind: authentication
   name: Jobven Authentication

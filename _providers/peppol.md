@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Peppol provides a lookup service and testbed for electronic invoicing. Documentation is available at the Peppol documentation site. No machine‑readable API contract was found.
@@ -112,7 +114,7 @@ plans:
 - name: Peppol network (OpenPeppol) Plans Pricing
   plan_count: 40
   slug: peppol-plans-pricing
-random_paper: 6
+random_paper: 12
 score:
   band: emerging
   composite: 16.4
@@ -124,9 +126,9 @@ score:
       mean: 15.1
       score: 8.8
       weight: 0.15
-    base: 17.38
+    base: 17.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.44
+    uncapped: 16.38
   coverage:
     artifact_dirs: 11
     catalog_earned: 42.0
@@ -139,7 +141,7 @@ score:
     access_clarity: 34.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 55.4
     operational_transparency: 0.0
   previous_composite: 16.4
@@ -156,8 +158,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 8.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

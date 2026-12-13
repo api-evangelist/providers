@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
-    agentic_access: false
+    agent_skills: verified
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -30,35 +31,45 @@ agent_readiness:
     mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
+    openapi_examples: verified
+    operation_distinctiveness: false
+    oss_agent_tooling: na
+    pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 22.8
-  scored_at: '2026-11-28'
-api_count: 2
+  score: 29.2
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 337
+  human_in_the_loop: 6
+  name: Nominal Agentic Access
+  operation_count: 561
+  slug: nominal-agentic-access
+  summary_line: 561 operations · 337 acting · 6 human-in-the-loop
+api_count: 63
 apis:
-- description: The Nominal Core REST API (Conjure-generated) for test data storage, ingest, streaming, compute, and asset/run/checklist management.
+- baseURL: https://api.gov.nominal.io/api
+  baseurl_source: declared
+  description: The Nominal Core REST API for hardware test and evaluation data — runs, assets, datasets and channels, ingest and streaming, compute, checklists and data review, procedures and their executions, event
   name: Nominal Core API
   slug: nominal-core-api
-- baseURL: https://api.gov.nominal.io
-  baseurl_source: declared
-  description: 'Nominal API as documented publicly: 52 operations. Contract generated from the documentation by API Evangelist (2026-11-09); not the provider''s own document.'
-  name: Nominal API
-  slug: nominal-api
-artifact_total: 18
+artifact_total: 26
 common:
 - group: agent
   href: https://artifacts.apis.io/nominal/skills/_index.yml
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: agent
+  href: https://artifacts.apis.io/nominal/agentic-access/nominal-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/nominal-agentic-access.yml
 - group: design
   href: https://artifacts.apis.io/nominal/rules/nominal-rules.yml
   title: ''
@@ -221,18 +232,26 @@ common:
   title: ''
   type: Attestations
   url: compliance/nominal-compliance.yml
-coverage:
-  checked: '2026-11-09'
-  detail: Documentation pages require login via Okta, blocking access to API specs.
-  evidence:
-  - status: 200
-    url: https://docs.nominal.io/api-reference
-  reason: auth-required
-  state: gated
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nominal-io/skills
 created: '2026-07-17'
 description: Nominal is the unified software suite for testing and operating advanced hardware — flight systems, satellites, robotics, energy, and other mission-critical engineering programs. Nominal Core is a collaborative workspace that captures, monitors, and analyzes multimodal test data (telemetry, logs, video, and simulation results) across datasets, runs, assets, channels, workbooks, and checklists, while Nominal Connect runs at the edge to read from and write to instruments in real time from Python. Nominal exposes an open Conjure-based REST API at api.gov.nominal.io/api, with first-party SDKs for Python, Rust (and the nom CLI), Go, and LabVIEW, plus a documentation MCP server for AI clients. Backed by Founders Fund, General Catalyst, Lightspeed Venture Partners, and Lux Capital.
 image: https://nominal.io/favicon.ico
 json_schemas:
+- name: ComputeNodeResponse
+  property_count: 36
+  slug: nominal-compute-node-response
+- name: CreateAssetRequest
+  property_count: 13
+  slug: nominal-create-asset-request
+- name: CreateDataset
+  property_count: 15
+  slug: nominal-create-dataset
+- name: EnrichedDataset
+  property_count: 28
+  slug: nominal-enriched-dataset
 - name: PostApiComputeV2ComputeBatchRequest
   property_count: 1
   slug: nominal-post-api-compute-v2-compute-batch-request
@@ -251,6 +270,12 @@ json_schemas:
 - name: PutApiDataSourceConnectionV1ConnectionRidRequest
   property_count: 9
   slug: nominal-put-api-data-source-connection-v1-connection-rid-request
+- name: SearchCheckAlertsRequest
+  property_count: 18
+  slug: nominal-search-check-alerts-request
+- name: SearchFilteredChannelsRequest
+  property_count: 10
+  slug: nominal-search-filtered-channels-request
 jsonld:
 - class_count: 53
   name: Nominal Context
@@ -261,34 +286,34 @@ mcp_servers:
 - description: Nominal's hosted documentation MCP server for AI clients (Claude Code, Cursor, etc.). Serves the Nominal docs corpus over MCP so agents can retrieve product, SDK, and API-reference guidance. This is a
   name: Nominal MCP Server
   slug: nominal-docs
-modified: '2026-07-20'
+modified: '2026-12-03'
 name: Nominal
 nav: Providers
 network: true
-overview: 'Nominal is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Deep Tech, Test and Measurement, Hardware, and Aerospace.
+overview: 'Nominal publishes 63 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Core API. Tagged areas include Company, Deep Tech, Test and Measurement, Hardware, and Aerospace.
 
 
   The Nominal catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Nominal''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, CLI, authentication, and 29 more developer resources.'
+  Nominal''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, CLI, authentication, and 31 more developer resources.'
 random_paper: 22
 rules:
 - authorship: generated
-  effective_rule_count: 86
+  effective_rule_count: 94
   extends:
   - spectral:oas
   name: Nominal API Rules
-  rule_count: 45
+  rule_count: 53
   severity_counts:
-    error: 39
+    error: 36
     hint: 0
-    info: 1
-    warn: 5
+    info: 2
+    warn: 15
   slug: nominal-rules
 score:
-  band: developing
-  composite: 46.9
+  band: strong
+  composite: 61.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -297,32 +322,39 @@ score:
       mean: 15.1
       score: 25.5
       weight: 0.15
-    base: 45.3
+    - against: peer mean
+      contribution: 9.29
+      facet: upsert
+      mean: 7.06
+      score: 100.0
+      weight: 0.1
+    base: 50.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.86
+    uncapped: 61.26
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 62.8
+    artifact_dirs: 29
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 52.3
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.6
   facets:
     access_clarity: 36.2
     contract_governance: 35.6
-    contract_quality: 30.1
-    developer_ergonomics: 61.3
-    discoverability: 75.0
+    contract_quality: 47.8
+    developer_ergonomics: 62.2
+    discoverability: 80.0
     operational_transparency: 50.0
-  previous_composite: 46.9
+  previous_composite: 51.7
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 1
-      marker_coverage: 100.0
-      total: 1
+      marker_coverage: 50.0
+      total: 2
     mcp: first-party
     skills: derived
   regulatory:
@@ -335,13 +367,12 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 100.0
 screenshot: https://apis.io/screenshots/nominal/nominal-2026-08-07T185449.png
 security:
 - kind: authentication
@@ -356,7 +387,7 @@ security:
   name: Nominal Trust Center
   slug: nominal-trust-center
   summary_line: SOC 2 Type II, CMMC Level 1, CMMC Level 2 Self-Assessment, NIST 800-171 (SPRS submission)
-skill_count: 4
+skill_count: 6
 skills:
 - name: nominal-compute-graph-with-units
   slug: nominal-compute-graph-with-units
@@ -364,6 +395,10 @@ skills:
   slug: nominal-create-and-retrieve-connection
 - name: nominal-create-and-retrieve-extractor
   slug: nominal-create-and-retrieve-extractor
+- name: nominal-record-test-run
+  slug: nominal-record-test-run
+- name: nominal-review-test-data
+  slug: nominal-review-test-data
 - name: nominal-submit-and-retrieve-compute
   slug: nominal-submit-and-retrieve-compute
 slug: nominal

@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 4
 common:
@@ -113,7 +115,7 @@ press:
 - date: ''
   title: 2024-April-Report-and-Recommendations-of-the-Task- ...
   url: https://nysba.org/wp-content/uploads/2022/03/2024-April-Report-and-Recommendations-of-the-Task-Force-on-Artificial-Intelligence.pdf?srsltid=AfmBOoq_4FkgcXCrzUgvch379a_WyTvhOtROIDI9lFhLCSDedX0DkDJv
-random_paper: 13
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -128,7 +130,7 @@ rules:
   slug: rpc-jsonschema-spectral-rules
 score:
   band: minimal
-  composite: 9.9
+  composite: 8.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -137,22 +139,22 @@ score:
       mean: 13.2
       score: 4.1
       weight: 0.15
-    base: 11.3
+    base: 9.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.93
+    uncapped: 8.27
   coverage:
     artifact_dirs: 11
-    catalog_earned: 42.8
+    catalog_earned: 38.3
     catalog_earned_first_party: 0.0
-    catalog_gap: 72.3
+    catalog_gap: 76.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 0.0
-    contract_governance: 23.5
+    contract_governance: 9.8
     contract_quality: 12.7
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 48.2
     operational_transparency: 0.0
   previous_composite: 9.9
@@ -163,8 +165,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 4.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

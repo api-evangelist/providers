@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: US Foods MOXe is a comprehensive foodservice eCommerce platform enabling restaurants, healthcare facilities, and institutional customers to place orders, manage inventory, track deliveries, and pay in
@@ -144,7 +146,7 @@ press:
 - date: ''
   title: US Foods Reports First Quarter Fiscal Year 2026 Earnings
   url: https://ir.usfoods.com/newsroom/news/news-details/2026/US-Foods-Reports-First-Quarter-Fiscal-Year-2026-Earnings/default.aspx
-random_paper: 10
+random_paper: 4
 rate_limits:
 - limit_count: 1
   name: US Foods Rate Limits
@@ -172,9 +174,9 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    base: 14.17
+    base: 14.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.64
+    uncapped: 12.6
   coverage:
     artifact_dirs: 16
     catalog_earned: 47.3
@@ -187,7 +189,7 @@ score:
     access_clarity: 4.3
     contract_governance: 9.8
     contract_quality: 12.7
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 64.3
     operational_transparency: 4.8
   previous_composite: 12.6
@@ -198,8 +200,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.9
-  scored_at: '2026-11-28'
+  score: 50.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -182,7 +184,7 @@ apis:
     question: What has been a submarket's RevPAR over the last year?
   phrasing_ops: 12
   slug: airdna-submarket-data-api
-artifact_total: 20
+artifact_total: 25
 collections:
 - collection_type: open
   name: AirDNA Enterprise Market Data API
@@ -203,6 +205,103 @@ collections:
   name: AirDNA Enterprise API
   slug: open-airdna
 common:
+- group: agent
+  href: https://artifacts.apis.io/airdna/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/airdna/rules/airdna-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/airdna-rules.yml
+- group: design
+  href: https://artifacts.apis.io/airdna/json-ld/airdna-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/airdna-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/airdna/vocabulary/airdna-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/airdna-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/airdna/data-model/airdna-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/airdna-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/airdna/errors/airdna-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/airdna-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/airdna/conformance/airdna-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/airdna-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/airdna/overlays/airdna-listing-data-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/airdna-listing-data-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/airdna/llms/airdna-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/airdna-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/airdna/mcp/airdna-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/airdna-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/airdna/well-known/airdna-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/airdna-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/airdna/hosts/airdna-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/airdna-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/airdna/vendors/airdna-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/airdna-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.airdna.co/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.airdna.co/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.airdna.co/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.airdna.co/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.airdna.co/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.airdna.co/press
+- group: start
+  title: ''
+  type: Login
+  url: https://app.airdna.co/data/login
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.airdna.co/en/collections/5007561-getting-started-with-airdna
 - group: other
   href: https://artifacts.apis.io/airdna/capabilities/airdna-capability-edges.yml
   title: ''
@@ -255,7 +354,7 @@ common:
   type: FinOps
   url: finops/airdna-finops.yml
 created: '2026-06-21'
-description: AirDNA provides short-term rental market data and analytics for Airbnb and Vrbo, tracking over 10 million listings across 120,000+ markets. The AirDNA Enterprise API exposes market metrics, STR listing data, comparable property sets, Rentalizer revenue estimates, and Smart Rates pricing through a Bearer-authenticated REST interface.
+description: AirDNA delivers comprehensive short‑term rental market data, analytics, and pricing tools for Airbnb, Vrbo, and Booking.com. Covering over 10 million listings in more than 120 000 markets, its Enterprise API provides market metrics, listing‑level data, comparable property sets, Rentalizer revenue estimates, and Smart Rates pricing via a secure Bearer‑authenticated REST interface. The platform also offers free access to explore markets, view historical data, and benchmark performance, with paid plans unlocking full history and advanced insights.
 finops:
 - has_sources: true
   method: generated
@@ -265,6 +364,11 @@ finops:
   slug: airdna-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/airdna.png
+jsonld:
+- class_count: 94
+  name: Airdna Context
+  property_count: 160
+  slug: airdna-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.airdna.co over HTTP.
@@ -277,42 +381,42 @@ network: true
 overview: 'AirDNA publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Market Data API, Smart Rates API, Listing Data API, and 3 more. Tagged areas include Short-Term Rental, Vacation Rentals, Market Data, Real Estate, and Analytics.
 
 
-  The AirDNA catalog on APIs.io includes 1 Spectral governance ruleset.
+  The AirDNA catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AirDNA''s developer surface includes engineering blog, authentication, documentation, and 8 more developer resources.'
+  AirDNA''s developer surface includes support, pricing, getting-started guide, engineering blog, authentication, documentation, and 26 more developer resources.'
 plans:
 - name: AirDNA Plans Pricing
   plan_count: 1
   slug: airdna-plans-pricing
-random_paper: 25
+random_paper: 7
 rate_limits:
 - limit_count: 2
   name: AirDNA Rate Limits
   slug: airdna-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 101
+  effective_rule_count: 102
   extends:
   - spectral:oas
   name: AirDNA API Rules
-  rule_count: 60
+  rule_count: 61
   severity_counts:
-    error: 50
+    error: 51
     hint: 0
     info: 2
     warn: 8
   slug: airdna-rules
 score:
-  band: thin
-  composite: 31.2
+  band: developing
+  composite: 49.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.43
+      contribution: 0.38
       facet: regulatory
       mean: 20.6
-      score: 11.1
+      score: 23.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -320,42 +424,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.34
+    base: 49.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.21
+    uncapped: 49.64
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 45.5
+    artifact_dirs: 31
+    catalog_earned: 57.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.5
+    catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 18.4
   facets:
-    access_clarity: 4.3
-    contract_governance: 13.6
-    contract_quality: 66.1
-    developer_ergonomics: 31.0
-    discoverability: 75.0
-    operational_transparency: 4.8
+    access_clarity: 40.4
+    contract_governance: 22.0
+    contract_quality: 77.8
+    developer_ergonomics: 48.3
+    discoverability: 76.7
+    operational_transparency: 19.0
   previous_composite: 31.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 50.0
-      total: 12
+      marker_coverage: 100.0
+      total: 6
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 11.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 23.1
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -369,6 +475,16 @@ security:
   name: AirDNA Domain Security
   slug: airdna-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: airdna-fetch-complete-listing-data
+  slug: airdna-fetch-complete-listing-data
+- name: airdna-market-data-fetch
+  slug: airdna-market-data-fetch
+- name: airdna-smart-rates-fetch
+  slug: airdna-smart-rates-fetch
+- name: airdna-submarket-data-fetch
+  slug: airdna-submarket-data-fetch
 slug: airdna
 tags:
 - Short-Term Rental

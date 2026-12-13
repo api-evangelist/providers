@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 15.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Provides endpoints for backtesting quantitative trading strategies, including data retrieval, execution, and result analysis.
@@ -183,7 +185,7 @@ overview: 'EmidLabs is listed with 2 APIs on the [APIs.io](https://apis.io/) net
 
 
   EmidLabs'' developer surface includes authentication, support, documentation, API reference, getting-started guide, pricing, signup flow, and 13 more developer resources.'
-random_paper: 1
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -199,7 +201,7 @@ rules:
   slug: emidlabs-com-rules
 score:
   band: thin
-  composite: 33.7
+  composite: 33.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -208,9 +210,9 @@ score:
       mean: 20.6
       score: 17.6
       weight: 0.15
-    base: 34.15
+    base: 33.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.7
+    uncapped: 33.5
   coverage:
     artifact_dirs: 18
     catalog_earned: 55.8
@@ -218,12 +220,12 @@ score:
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 36.2
     contract_governance: 35.6
     contract_quality: 30.1
-    developer_ergonomics: 45.2
+    developer_ergonomics: 44.2
     discoverability: 60.7
     operational_transparency: 0.0
   needs_work:
@@ -251,8 +253,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

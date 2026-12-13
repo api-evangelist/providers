@@ -16,18 +16,19 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: documented
     error_semantics: derived
     event_surface_described: verified
     idempotency: false
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-28'
+  score: 29.6
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.tryoto.com/rest/v2
@@ -410,7 +412,7 @@ plans:
 - name: OTO Global Plans Pricing
   plan_count: 5
   slug: oto-global-plans-pricing
-random_paper: 20
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -425,8 +427,8 @@ rules:
     warn: 2
   slug: oto-global-rules
 score:
-  band: strong
-  composite: 54.5
+  band: developing
+  composite: 51.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -441,9 +443,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 54.83
+    base: 51.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.55
+    uncapped: 51.59
   coverage:
     artifact_dirs: 37
     catalog_earned: 56.5
@@ -451,12 +453,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.9
   facets:
-    access_clarity: 72.3
+    access_clarity: 63.8
     contract_governance: 18.2
     contract_quality: 58.5
-    developer_ergonomics: 67.3
+    developer_ergonomics: 61.0
     discoverability: 73.2
     operational_transparency: 21.4
   jurisdiction:
@@ -483,8 +485,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 15.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

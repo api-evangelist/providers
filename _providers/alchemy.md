@@ -16,18 +16,20 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
@@ -36,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-28'
+  score: 61.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -53,7 +56,7 @@ agentic_access:
   operation_count: 23
   slug: alchemy-agentic-access
   summary_line: 23 operations · 5 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://{network}.g.alchemy.com/v2/{apiKey}
   baseurl_source: declared
@@ -134,11 +137,78 @@ apis:
     question: What name, symbol and decimals does a token contract have?
   phrasing_ops: 1
   slug: alchemy-token-metadata-api
-artifact_total: 80
+- baseURL: https://www.alchemy.com
+  baseurl_source: declared
+  description: Markdown twins and machine-readable indexes of the site's content.
+  name: Alchemy Content API
+  phrasing_intents:
+  - id: getHomepageMarkdown
+    intent: Get the homepage as markdown
+    question: What does the homepage say about Alchemy, its products and chains?
+  - id: getBlogMarkdown
+    intent: Get a blog post as markdown
+    question: Can I read a blog post as markdown?
+  - id: getOverviewsMarkdown
+    intent: Get an overview page as markdown
+    question: Can I read an overview page as markdown?
+  - id: getCaseStudiesMarkdown
+    intent: Get a case study as markdown
+    question: Can I read a case study as markdown?
+  - id: getSupportMarkdown
+    intent: Get a support page as markdown
+    question: Can I read a support page as markdown?
+  - id: getTermsConditionsMarkdown
+    intent: Get a terms or conditions page as markdown
+    question: Can I read the terms of service as markdown?
+  - id: getRpcMarkdown
+    intent: Get an RPC reference page as markdown
+    question: Can I read the RPC reference pages as markdown?
+  - id: getLlmsTxt
+    intent: List every page on the site
+    question: What pages are on the Alchemy site, grouped by section?
+  phrasing_ops: 10
+  slug: alchemy-content-api
+- baseURL: https://www.alchemy.com
+  baseurl_source: declared
+  description: 'Testnet faucet: request funds and follow the resulting transaction.'
+  name: Alchemy Faucets API
+  phrasing_intents:
+  - id: sendFaucetFunds
+    intent: Request testnet funds
+    question: How do I get testnet ETH for a wallet address?
+  - id: getFaucetTransactionStatus
+    intent: Check a faucet transaction
+    question: Has my faucet transaction been mined?
+  phrasing_ops: 2
+  slug: alchemy-faucets-api
+- baseURL: https://www.alchemy.com
+  baseurl_source: declared
+  conformant_ops: 1
+  description: Endpoints backing the website itself.
+  name: Alchemy Site API
+  phrasing_intents:
+  - id: getSiteSearchIndex
+    intent: Search the site's blog, guides and case studies
+    question: How do I search the Alchemy blog, guides and case studies from my app?
+  - id: getClientIp
+    intent: Get the caller's IP address
+    question: What IP address did the CDN see for my request?
+  - id: getOpenApiDocument
+    intent: Get the site API's OpenAPI document
+    question: Where is the OpenAPI description of the site API?
+  - id: getUnmatchedApiPath
+    intent: Handle an unknown API endpoint
+    question: What does a 404 on an API path return?
+  phrasing_ops: 4
+  slug: alchemy-site-api
+artifact_total: 101
 asyncapis:
 - description: AsyncAPI definition for Alchemy's JSON-RPC WebSocket subscription API. Clients open a `wss://` connection to a per-network Alchemy endpoint and use the standard Ethereum `eth_subscribe` / `eth_unsubsc
   name: Alchemy WebSocket Subscription API
   slug: alchemy-asyncapi
+- description: ''
+  name: Alchemy Webhooks
+  slug: alchemy-webhooks
 collections:
 - collection_type: open
   name: Alchemy Gas Manager API
@@ -162,6 +232,178 @@ collections:
   name: Alchemy Gas Manager Paymaster Transfers API
   slug: open-alchemy-transfers-api
 common:
+- group: design
+  href: https://artifacts.apis.io/alchemy/rules/alchemy-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/alchemy-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/alchemy/rules/alchemy-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/alchemy-rules.yml
+- group: design
+  href: https://artifacts.apis.io/alchemy/rules/alchemy-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/alchemy-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/alchemy/rules/alchemy-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/alchemy-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/alchemy/json-ld/alchemy-transfers-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/alchemy-transfers-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/alchemy/json-ld/alchemy-token-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/alchemy-token-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/alchemy/json-ld/alchemy-gas-manager-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/alchemy-gas-manager-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/alchemy/json-ld/alchemy-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/alchemy-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/alchemy/vocabulary/alchemy-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/alchemy-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/alchemy/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/alchemy/asyncapi/alchemy-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/alchemy-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/alchemy/data-model/alchemy-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/alchemy-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/alchemy/changelog/alchemy-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/alchemy-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.alchemy.com/security
+- group: design
+  href: https://artifacts.apis.io/alchemy/errors/alchemy-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/alchemy-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/alchemy/conformance/alchemy-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/alchemy-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/alchemy/overlays/alchemy-content-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/alchemy-content-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/alchemy/llms/alchemy-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/alchemy-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/alchemy/mcp/alchemy-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/alchemy-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/alchemy/well-known/alchemy-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/alchemy-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/alchemy/hosts/alchemy-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/alchemy-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/alchemy/integrations/alchemy-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/alchemy-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/alchemy/vendors/alchemy-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/alchemy-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/alchemy/packages/alchemy-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/alchemy-packages.yml
+- group: build
+  href: https://artifacts.apis.io/alchemy/packages/alchemy-packages.yml
+  title: ''
+  type: Packages
+  url: packages/alchemy-packages.yml
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://www.alchemy.com/webhooks
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.alchemy.com/docs/wallets/resources/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.alchemy.com/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.alchemy.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.alchemy.com/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://www.alchemy.com/sandbox
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.alchemy.com/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.alchemy.com/newsroom
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.alchemy.com/docs/changelog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.alchemy.com/docs/reference/trace-api-quickstart
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.alchemy.com\
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.alchemy.com/llms.txt
 - group: other
   href: https://artifacts.apis.io/alchemy/capabilities/alchemy-capability-edges.yml
   title: ''
@@ -182,6 +424,10 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/alchemy-vulnerability-disclosure.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.alchemy.com
 - group: auth
   href: https://artifacts.apis.io/alchemy/security/alchemy-domain-security.yml
   title: ''
@@ -231,6 +477,18 @@ common:
   title: ''
   type: LlmsText
   url: https://alchemy.com/llms.txt
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/alchemyplatform/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/alchemyplatform/alchemy-agent-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/alchemyplatform/pinata-openclaw-agent-template
 created: '2026-05-08'
 description: Alchemy is a Web3 developer platform offering blockchain JSON-RPC, Data APIs (NFT, Token, Transfers, Portfolio, Prices, Webhooks/Notify, Simulation), Smart Wallets / Account Abstraction (Bundler, Gas Manager), and dedicated Rollup infrastructure across 50+ chains including Ethereum, Polygon, Arbitrum, Optimism, Base, and Solana.
 examples:
@@ -289,6 +547,21 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/alchemy.png
 json_schemas:
+- name: Asset Transfers Response
+  property_count: 3
+  slug: alchemy-asset-transfers-response
+- name: Create Policy Request
+  property_count: 4
+  slug: alchemy-create-policy-request
+- name: FaucetSendRequest
+  property_count: 2
+  slug: alchemy-faucet-send-request
+- name: FaucetSendSuccess
+  property_count: 6
+  slug: alchemy-faucet-send-success
+- name: FaucetTransactionStatus
+  property_count: 7
+  slug: alchemy-faucet-transaction-status
 - name: Create Policy Request
   property_count: 4
   slug: alchemy-gas-manager-api-create-policy-request
@@ -307,6 +580,24 @@ json_schemas:
 - name: Sponsor User Operation Result
   property_count: 4
   slug: alchemy-gas-manager-api-sponsor-user-operation-result
+- name: JSON-RPC Request
+  property_count: 4
+  slug: alchemy-json-rpc-request
+- name: Policy List Response
+  property_count: 1
+  slug: alchemy-policy-list-response
+- name: Gas Manager Policy
+  property_count: 6
+  slug: alchemy-policy
+- name: SearchGroup
+  property_count: 2
+  slug: alchemy-search-group
+- name: Sponsor User Operation Request
+  property_count: 4
+  slug: alchemy-sponsor-user-operation-request
+- name: Sponsor User Operation Response
+  property_count: 3
+  slug: alchemy-sponsor-user-operation-response
 - name: Token Balance
   property_count: 3
   slug: alchemy-token-api-token-balance
@@ -322,6 +613,12 @@ json_schemas:
 - name: Token Metadata
   property_count: 4
   slug: alchemy-token-api-token-metadata
+- name: Token Balances Response
+  property_count: 3
+  slug: alchemy-token-balances-response
+- name: Token Metadata Response
+  property_count: 3
+  slug: alchemy-token-metadata-response
 - name: Asset Transfer
   property_count: 8
   slug: alchemy-transfers-api-asset-transfer
@@ -381,6 +678,10 @@ json_structures:
   property_count: 1
   slug: alchemy-transfers-api-transfer-metadata-structure
 jsonld:
+- class_count: 26
+  name: Alchemy Context
+  property_count: 58
+  slug: alchemy-context
 - class_count: 7
   name: Alchemy Gas Manager Api Context
   property_count: 15
@@ -402,13 +703,13 @@ modified: '2026-08-07'
 name: Alchemy
 nav: Providers
 network: true
-overview: 'Alchemy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Node API (JSON-RPC), Transfers API, Paymaster API, and 9 more. Tagged areas include Web3, Blockchain, RPC, NFT, and Indexing.
+overview: 'Alchemy publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Node API (JSON-RPC), Transfers API, Paymaster API, and 12 more. Tagged areas include Web3, Blockchain, RPC, NFT, and Indexing.
 
 
-  The Alchemy catalog on APIs.io includes 1 event-driven AsyncAPI specification, 3 JSON-LD contexts, and 3 Spectral governance rulesets.
+  The Alchemy catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 4 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Alchemy''s developer surface includes authentication, engineering blog, documentation, and 12 more developer resources.'
+  Alchemy''s developer surface includes changelog, support, sandbox, pricing, getting-started guide, API reference, authentication, and 49 more developer resources.'
 plans:
 - name: Alchemy Plans Pricing
   plan_count: 4
@@ -443,6 +744,18 @@ rules:
     warn: 3
   slug: alchemy-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Alchemy API Rules
+  rule_count: 64
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 3
+  slug: alchemy-rules
+- authorship: generated
   effective_rule_count: 78
   extends:
   - spectral:oas
@@ -455,15 +768,15 @@ rules:
     warn: 19
   slug: alchemy-spectral-rules
 score:
-  band: thin
-  composite: 31.7
+  band: strong
+  composite: 57.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.86
+      contribution: 2.44
       facet: regulatory
       mean: 15.1
-      score: 27.5
+      score: 31.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -471,42 +784,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.53
+    base: 55.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.69
+    uncapped: 57.33
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 58.5
+    artifact_dirs: 35
+    catalog_earned: 72.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 56.5
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 25.2
   facets:
-    access_clarity: 12.8
-    contract_governance: 13.6
-    contract_quality: 45.2
-    developer_ergonomics: 23.8
-    discoverability: 75.0
-    operational_transparency: 21.4
-  previous_composite: 31.7
+    access_clarity: 36.2
+    contract_governance: 45.5
+    contract_quality: 50.4
+    developer_ergonomics: 76.0
+    discoverability: 76.7
+    operational_transparency: 57.1
+  previous_composite: 32.1
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 7
-      marker_coverage: 70.0
+      marker_coverage: 100.0
       total: 10
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 31.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -528,6 +843,12 @@ security:
   name: Alchemy Trust Center
   slug: alchemy-trust-center
   summary_line: SOC 2
+skill_count: 2
+skills:
+- name: alchemy-create-get-list-policies
+  slug: alchemy-create-get-list-policies
+- name: alchemy-request-faucet-funds
+  slug: alchemy-request-faucet-funds
 slug: alchemy
 tags:
 - Web3
@@ -538,5 +859,5 @@ tags:
 - Account Abstraction
 - Real-Time
 - Ethereum
-website: https://www.alchemy.com/
+website: https://www.alchemy.com
 ---

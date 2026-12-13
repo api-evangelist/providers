@@ -14,10 +14,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-28'
+  score: 3.8
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: NestJS is a progressive Node.js framework for building efficient, reliable, and scalable server-side applications. Built with TypeScript and inspired by Angular, it provides an out-of-the-box applicat
@@ -143,6 +145,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/nestjs-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nestjs/agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nestjs/example-mcp-server
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nestjs/example-background-jobs
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nestjs/example-ai-chat-backend
 created: '2026-03-26'
 description: NestJS is a progressive Node.js framework for building efficient, reliable, and scalable server-side applications. Built with TypeScript and inspired by Angular, it provides an out-of-the-box application architecture with support for REST APIs, GraphQL, WebSockets, microservices, and CLI tooling, using decorators and dependency injection.
 finops:
@@ -173,12 +191,12 @@ overview: 'NestJS is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The NestJS catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  NestJS''s developer surface includes documentation, getting-started guide, engineering blog, and 19 more developer resources.'
+  NestJS''s developer surface includes documentation, getting-started guide, engineering blog, and 23 more developer resources.'
 plans:
 - name: NestJS Plans Pricing
   plan_count: 3
   slug: nestjs-plans-pricing
-random_paper: 13
+random_paper: 19
 rate_limits:
 - limit_count: 5
   name: NestJS Rate Limits
@@ -196,8 +214,8 @@ rules:
     warn: 3
   slug: nestjs-jsonschema-spectral-rules
 score:
-  band: emerging
-  composite: 25.2
+  band: thin
+  composite: 30.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -207,13 +225,13 @@ score:
       score: 5.9
       weight: 0.15
     - against: base
-      contribution: 8.16
+      contribution: 7.62
       facet: open_source
       score: 100.0
       weight: 0.1
-    base: 18.38
+    base: 23.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.16
+    uncapped: 30.04
   coverage:
     artifact_dirs: 15
     catalog_earned: 46.7
@@ -221,12 +239,12 @@ score:
     catalog_gap: 68.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.8
   facets:
     access_clarity: 12.8
     contract_governance: 9.8
     contract_quality: 8.6
-    developer_ergonomics: 7.1
+    developer_ergonomics: 34.2
     discoverability: 64.3
     operational_transparency: 35.7
   open_source:
@@ -240,8 +258,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

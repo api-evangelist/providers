@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-11-28'
+  generated: '2026-07-22'
   label: Unknown
   method: derived
   onboarding: unknown
@@ -17,11 +17,11 @@ description: Costanoa Ventures is an early-stage venture capital firm founded in
   and Muon Space.
 image: https://www.costanoa.vc/favicon.ico
 layout: provider
-modified: '2026-07-17'
+modified: '2026-12-06'
 name: Costanoa Ventures
 nav: Providers
 network: true
-random_paper: 25
+random_paper: 1
 slug: costanoa-ventures
 tags:
 - Venture Capital

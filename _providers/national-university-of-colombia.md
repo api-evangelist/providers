@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -225,7 +227,7 @@ plans:
 - name: National University of Colombia Plans Pricing
   plan_count: 2
   slug: national-university-of-colombia-plans-pricing
-random_paper: 16
+random_paper: 26
 rate_limits:
 - limit_count: 1
   name: National University of Colombia Rate Limits
@@ -264,9 +266,9 @@ score:
       mean: 18.4
       score: 4.9
       weight: 0.15
-    base: 26.73
+    base: 26.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.71
+    uncapped: 24.67
   coverage:
     artifact_dirs: 19
     catalog_earned: 61.3
@@ -279,7 +281,7 @@ score:
     access_clarity: 4.3
     contract_governance: 9.8
     contract_quality: 59.8
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 66.1
     operational_transparency: 9.5
   jurisdiction:
@@ -310,8 +312,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

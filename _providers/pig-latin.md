@@ -4,6 +4,6 @@ layout: provider
 name: pig-latin
 nav: Providers
 network: true
-random_paper: 17
+random_paper: 5
 slug: pig-latin
 ---

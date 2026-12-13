@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: 'Amwell''s Converge platform REST APIs, which Amwell states leverage HL7 FHIR and single sign-on, let partners embed and orchestrate virtual care — urgent, scheduled, behavioral, and specialty visits — '
@@ -57,6 +59,25 @@ apis:
   slug: amwell-ehr-integration
 artifact_total: 7
 common:
+- group: other
+  href: https://artifacts.apis.io/amwell/hosts/amwell-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amwell-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amwell/vendors/amwell-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amwell-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amwell/packages/amwell-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amwell-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://business.amwell.com/about-us/news
 - group: auth
   href: https://artifacts.apis.io/amwell/security/amwell-domain-security.yml
   title: ''
@@ -128,11 +149,6 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/amwell-rate-limits.yml
-- group: agent
-  href: https://artifacts.apis.io/amwell/llms/amwell-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/amwell-llms.txt
 - group: commercial
   href: https://artifacts.apis.io/amwell/terms/amwell-terms-of-service.yml
   title: ''
@@ -189,19 +205,19 @@ network: true
 overview: 'Amwell is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Healthcare, United States, Telehealth, Virtual Care, and FHIR.
 
 
-  Amwell''s developer surface includes documentation, engineering blog, support, authentication, and 19 more developer resources.'
+  Amwell''s developer surface includes documentation, engineering blog, support, authentication, and 22 more developer resources.'
 plans:
 - name: Amwell Plans Pricing
   plan_count: 0
   slug: amwell-plans-pricing
-random_paper: 18
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: Amwell Rate Limits
   slug: amwell-rate-limits
 score:
   band: thin
-  composite: 26.9
+  composite: 28.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -210,23 +226,23 @@ score:
       mean: 12.1
       score: 29.7
       weight: 0.15
-    base: 24.31
+    base: 25.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.95
+    uncapped: 28.39
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.5
   facets:
     access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 28.6
-    discoverability: 69.6
+    developer_ergonomics: 34.9
+    discoverability: 71.4
     operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -238,6 +254,7 @@ score:
   previous_composite: 26.9
   provenance:
     conformance: first-party
+    mcp: derived
   regulatory:
     applies: true
     jurisdictions:
@@ -248,8 +265,8 @@ score:
     regime: Health
     regime_id: health
     score: 29.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 2
@@ -57,21 +59,98 @@ apis:
   baseurl_source: declared
   description: Operations for managing pipeline executions
   name: Amazon CodePipeline Executions API
+  phrasing_intents:
+  - id: GetPipelineExecution
+    intent: Get a pipeline execution
+    question: What artifacts were processed in a pipeline execution?
+  - id: StartPipelineExecution
+    intent: Start a pipeline execution
+    question: How do I kick off a new run of my pipeline?
+  phrasing_ops: 2
   slug: amazon-codepipeline-executions-api
 - baseURL: https://codepipeline.us-east-1.amazonaws.com
   baseurl_source: declared
   description: Operations for managing CodePipeline pipelines
   name: Amazon CodePipeline Pipelines API
+  phrasing_intents:
+  - id: CreatePipeline
+    intent: Create a CodePipeline
+    question: How do I create a new CI/CD pipeline in CodePipeline?
+  - id: DeletePipeline
+    intent: Delete a pipeline
+    question: How do I delete a pipeline I no longer use?
+  - id: GetPipeline
+    intent: Get a pipeline's structure
+    question: What stages and actions make up a pipeline?
+  - id: ListPipelines
+    intent: List my pipelines
+    question: Which pipelines exist in my account?
+  - id: UpdatePipeline
+    intent: Update a pipeline's structure
+    question: How do I change the stages of an existing pipeline?
+  phrasing_ops: 5
   slug: amazon-codepipeline-pipelines-api
 - baseURL: https://codepipeline.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The AWS CodePipeline API from Amazon CodePipeline — 39 operation(s) for aws codepipeline.
   name: Amazon CodePipeline AWS CodePipeline API
+  phrasing_intents:
+  - id: AcknowledgeJob
+    intent: Confirm a custom action job was received
+    question: How do I tell CodePipeline a custom action job was received?
+  - id: AcknowledgeThirdPartyJob
+    intent: Confirm a partner action job was received
+    question: How does a partner action worker confirm it received a job?
+  - id: PollForJobs
+    intent: Poll for custom action jobs
+    question: What jobs are waiting for my custom action worker?
+  - id: PollForThirdPartyJobs
+    intent: Poll for partner action jobs
+    question: What partner action jobs are waiting for my worker?
+  - id: RetryStageExecution
+    intent: Retry a failed stage in a pipeline
+    question: How do I retry a stage that failed in a pipeline?
+  - id: CreateCustomActionType
+    intent: Create a custom action type
+    question: How do I create a custom action type for my own tools?
+  - id: DeleteCustomActionType
+    intent: Delete a custom action type
+    question: How do I delete a custom action type I no longer use?
+  - id: CreatePipeline
+    intent: Create a pipeline
+    question: How do I create a new pipeline with a structure?
+  phrasing_ops: 39
   slug: amazon-codepipeline-aws-codepipeline-api
 - baseURL: https://codepipeline.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Codepipeline Operations API from Amazon CodePipeline — 5 operation(s) for codepipeline operations.
   name: Amazon CodePipeline Codepipeline Operations API
+  phrasing_intents:
+  - id: AcknowledgeJob
+    intent: Confirm receipt of a custom action job
+    question: What does acknowledging a custom action job return?
+  - id: AcknowledgeThirdPartyJob
+    intent: Confirm a partner action job
+    question: Can a partner worker confirm a partner action job?
+  - id: OverrideStageCondition
+    intent: Override a stage's condition
+    question: How do I override a stage's entry condition so a pipeline can proceed?
+  - id: PollForJobs
+    intent: Poll for custom action jobs
+    question: How do I fetch jobs for a custom action type?
+  - id: PollForThirdPartyJobs
+    intent: Poll for partner action jobs
+    question: How does a partner action worker poll for jobs?
+  - id: RetryStageExecution
+    intent: Retry a failed stage
+    question: How do I retry a stage that failed without rerunning the whole pipeline?
+  - id: RollbackStage
+    intent: Roll back a stage execution
+    question: How do I roll back a stage to an earlier execution?
+  - id: ListDeployActionExecutionTargets
+    intent: List targets of a deploy action
+    question: Which targets did a deploy action run against?
+  phrasing_ops: 10
   slug: amazon-codepipeline-operations-api
 artifact_total: 857
 collections:
@@ -2857,7 +2936,7 @@ plans:
 - name: Amazon CodePipeline Price Estimates
   plan_count: 0
   slug: amazon-codepipeline-price-estimates
-random_paper: 6
+random_paper: 24
 rate_limits:
 - limit_count: 4
   name: Amazon CodePipeline Rate Limits
@@ -2900,7 +2979,7 @@ rules:
   slug: amazon-codepipeline-spectral-rules
 score:
   band: exemplar
-  composite: 73.7
+  composite: 74.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2915,9 +2994,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 71.35
+    base: 71.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.68
+    uncapped: 74.04
   coverage:
     artifact_dirs: 44
     catalog_earned: 92.0
@@ -2925,12 +3004,12 @@ score:
     catalog_gap: 23.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 78.7
-    developer_ergonomics: 72.6
+    contract_quality: 81.5
+    developer_ergonomics: 70.9
     discoverability: 80.4
     operational_transparency: 57.1
   previous_composite: 73.7
@@ -2938,10 +3017,10 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 83.3
+      callable: 100.0
       derived: 0
-      marker_coverage: 66.7
-      total: 6
+      marker_coverage: 100.0
+      total: 4
     mcp: derived
   regulatory:
     applies: true
@@ -2949,8 +3028,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

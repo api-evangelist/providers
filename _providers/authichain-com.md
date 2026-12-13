@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: deployed
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.8
-  scored_at: '2026-11-28'
+  score: 14.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -193,7 +195,7 @@ plans:
 - name: AuthiChain Plans Pricing
   plan_count: 5
   slug: authichain-com-plans-pricing
-random_paper: 14
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 74
@@ -218,11 +220,11 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 26.1
+    base: 26.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.74
+    uncapped: 25.66
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -233,7 +235,7 @@ score:
     access_clarity: 63.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 18.3
+    developer_ergonomics: 17.9
     discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
@@ -254,13 +256,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/authichain-com/authichain-com-2026-12-08T193338.png
 security:
 - kind: domain-security
   name: AuthiChain Domain Security

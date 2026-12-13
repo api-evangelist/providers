@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.9
-  scored_at: '2026-11-28'
+  score: 52.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 91
   human_in_the_loop: 3
@@ -1122,6 +1124,30 @@ common:
   title: ''
   type: DataLicense
   url: data-license/prisma-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/prisma/cursor-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/prisma/prisma-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/prisma/codex-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/prisma/prisma-ai-test
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.prisma.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://prisma.io/.well-known/agent-skills/index.json
 created: '2024-01-01'
 description: Prisma gives TypeScript and Node.js teams a type-safe ORM, managed serverless Postgres, and Compute for deploying apps and AI agents next to their database. The product line is Prisma ORM, Prisma Postgres, Prisma Compute, Prisma Composer, Prisma Studio, Object Store buckets and Query Insights, wired together by one CLI, a REST Management API at api.prisma.io/v1, and a hosted MCP server at mcp.prisma.io. Accelerate, Pulse and Optimize have left the advertised line.
 finops:
@@ -1341,7 +1367,7 @@ overview: 'Prisma publishes 7 API contracts, indexed on the [APIs.io](https://ap
   The Prisma catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Prisma''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, pricing, and 77 more developer resources.'
+  Prisma''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, pricing, and 83 more developer resources.'
 plans:
 - name: Prisma Plans Pricing
   plan_count: 5
@@ -1349,7 +1375,7 @@ plans:
 - name: Prisma Price Estimates
   plan_count: 0
   slug: prisma-price-estimates
-random_paper: 2
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Prisma Rate Limits
@@ -1388,9 +1414,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 69.16
+    base: 69.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.28
+    uncapped: 76.32
   coverage:
     artifact_dirs: 50
     catalog_earned: 59.3
@@ -1403,7 +1429,7 @@ score:
     access_clarity: 89.4
     contract_governance: 28.0
     contract_quality: 68.6
-    developer_ergonomics: 89.3
+    developer_ergonomics: 89.5
     discoverability: 73.3
     operational_transparency: 42.9
   jurisdiction:
@@ -1428,8 +1454,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.3
-  scored_at: '2026-11-28'
+  score: 33.7
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - baseURL: https://api.dimensionlabs.io
@@ -263,7 +265,7 @@ rules:
   slug: dashbot-rules
 score:
   band: developing
-  composite: 52.8
+  composite: 52.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -272,9 +274,9 @@ score:
       mean: 17.9
       score: 21.8
       weight: 0.15
-    base: 52.23
+    base: 51.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.81
+    uncapped: 52.49
   coverage:
     artifact_dirs: 30
     catalog_earned: 56.5
@@ -282,12 +284,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 78.7
     contract_governance: 31.8
     contract_quality: 45.3
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 75.0
     operational_transparency: 4.8
   previous_composite: 52.8
@@ -306,8 +308,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

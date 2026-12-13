@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 61.1
-  scored_at: '2026-11-28'
+  score: 58.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -253,8 +255,13 @@ apis:
     question: What does the Climate Prediction Center say about temperature and precipitation for a US location?
   phrasing_ops: 6
   slug: smarterweather-com-weather-api
-artifact_total: 51
+artifact_total: 50
 common:
+- group: other
+  href: https://artifacts.apis.io/smarterweather-com/capabilities/smarterweather-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/smarterweather-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/smarterweather-com/agentic-access/smarterweather-com-agentic-access.yml
   title: ''
@@ -453,6 +460,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/smarterweather-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://smarterweather.com/.well-known/skills/index.json
 created: '2026-10-30'
 description: Smarter Weather LLC provides weather data and forecasting services built on NOAA and National Weather Service observations. Their mission is to understand the impact of weather on every person and organization, delivering proactive, personalized, and trusted guidance. They turn raw weather data into clear, actionable insights through products such as a weather app, a meteorologist agent, and a developer platform offering APIs for agents. Based in Chicago, Illinois, they also publish forecast accuracy scores and operate a status page.
 finops:
@@ -563,12 +574,12 @@ overview: 'smarterweather-com publishes 1 API contract, indexed on the [APIs.io]
   The smarterweather-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  smarterweather-com''s developer surface includes authentication, changelog, API reference, documentation, getting-started guide, support, pricing, and 35 more developer resources.'
+  smarterweather-com''s developer surface includes authentication, changelog, API reference, documentation, getting-started guide, support, pricing, and 37 more developer resources.'
 plans:
 - name: smarterweather-com Plans Pricing
   plan_count: 5
   slug: smarterweather-com-plans-pricing
-random_paper: 10
+random_paper: 6
 rate_limits:
 - limit_count: 6
   name: smarterweather-com Rate Limits
@@ -586,21 +597,16 @@ rules:
     info: 2
     warn: 1
   slug: smarterweather-com-rules
-scopes:
-- name: smarterweather-com Scopes
-  scope_count: 0
-  slug: smarterweather-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 70.7
+  composite: 68.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -608,22 +614,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 67.63
+    base: 67.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.69
+    uncapped: 68.9
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -1.8
   facets:
     access_clarity: 70.2
     contract_governance: 22.0
     contract_quality: 76.8
-    developer_ergonomics: 68.3
+    developer_ergonomics: 66.7
     discoverability: 85.0
     operational_transparency: 73.8
   jurisdiction:
@@ -639,7 +645,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 69.4
+  previous_composite: 70.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -655,9 +661,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

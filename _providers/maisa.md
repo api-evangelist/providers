@@ -37,11 +37,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: 'Maisa''s developer REST API. Key-authenticated (X-API-Key), base URL https://api.maisa.ai, all operations under /v1. Surfaces: capabilities (compare/extract/summarize over text and media), models (embe'
@@ -168,7 +167,7 @@ overview: 'Maisa is listed with 1 API on the [APIs.io](https://apis.io/) network
 
 
   Maisa''s developer surface includes authentication, API reference, documentation, engineering blog, support, and 18 more developer resources.'
-random_paper: 3
+random_paper: 19
 score:
   band: emerging
   composite: 18.8
@@ -207,8 +206,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 11.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

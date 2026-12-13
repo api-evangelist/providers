@@ -15,37 +15,40 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
-    agentic_commerce: false
-    auth_clarity: bearer
+    agentic_commerce: platform
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: na
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 16.8
-  scored_at: '2026-11-28'
+  score: 47.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -53,7 +56,7 @@ agentic_access:
   operation_count: 1
   slug: dronedeploy-agentic-access
   summary_line: 1 operation · 1 acting
-api_count: 7
+api_count: 8
 apis:
 - baseURL: https://www.dronedeploy.com/graphql
   baseurl_source: declared
@@ -90,12 +93,107 @@ apis:
   description: 'Register outbound webhooks so DroneDeploy notifies your endpoint when long-running work finishes. Confirmed on the export flow, where a `webhook.url` set inside CreateExportInput parameters is called '
   name: DroneDeploy Webhooks API
   slug: dronedeploy-webhooks-api
-artifact_total: 16
+- baseURL: https://www.dronedeploy.com
+  baseurl_source: declared
+  description: DroneDeploy API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-08); not the provider's own document.
+  name: DroneDeploy API
+  slug: dronedeploy-api
+artifact_total: 22
 collections:
 - collection_type: open
   name: DroneDeploy GraphQL API
   slug: open-dronedeploy
 common:
+- group: design
+  href: https://artifacts.apis.io/dronedeploy/conventions/dronedeploy-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/dronedeploy-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/dronedeploy/rules/dronedeploy-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/dronedeploy-rules.yml
+- group: design
+  href: https://artifacts.apis.io/dronedeploy/json-ld/dronedeploy-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/dronedeploy-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/dronedeploy/vocabulary/dronedeploy-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/dronedeploy-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/dronedeploy/data-model/dronedeploy-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/dronedeploy-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/dronedeploy/conformance/dronedeploy-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/dronedeploy-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/dronedeploy/llms/dronedeploy-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/dronedeploy-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/dronedeploy/mcp/dronedeploy-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/dronedeploy-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/dronedeploy/well-known/dronedeploy-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/dronedeploy-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/dronedeploy/hosts/dronedeploy-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/dronedeploy-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/dronedeploy/integrations/dronedeploy-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/dronedeploy-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/dronedeploy/vendors/dronedeploy-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/dronedeploy-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/dronedeploy/packages/dronedeploy-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/dronedeploy-packages.yml
+- group: build
+  href: https://artifacts.apis.io/dronedeploy/packages/dronedeploy-packages.yml
+  title: ''
+  type: Packages
+  url: packages/dronedeploy-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.dronedeploy.com/product/security
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.dronedeploy.com/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.dronedeploy.com/news
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.dronedeploy.com/resources/videos/getting-started
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.dronedeploy.com/resources/collections/releases
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -162,10 +260,6 @@ common:
   title: ''
   type: X
   url: https://twitter.com/dronedeploy
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/c/DroneDeploy
 - group: start
   title: ''
   type: Trial
@@ -226,8 +320,16 @@ common:
   title: ''
   type: DataLicense
   url: data-license/dronedeploy-data-license.yml
+coverage:
+  checked: '2026-12-08'
+  detail: GraphQL endpoint https://api.dronedeploy.com/graphql returns 403 Forbidden without authentication, blocking schema retrieval.
+  evidence:
+  - status: 403
+    url: https://api.dronedeploy.com/graphql
+  reason: auth-required
+  state: gated
 created: '2026-07-04'
-description: DroneDeploy is a drone mapping, reality capture, and aerial analytics platform for construction, energy, agriculture, and inspection. Its developer platform is a GraphQL API (endpoint https://www.dronedeploy.com/graphql) that lets Enterprise and Developer Partner accounts query and mutate DroneDeploy data - organizations, projects, map plans, exports, annotations/issues, images, and webhooks - using a single strongly typed, Relay-style (cursor-paginated) schema rooted at the `viewer` object. A set of legacy REST APIs (Map Processing / Map Engine as a Service, Plan API, Export API) also remains available, but DroneDeploy recommends the GraphQL API for most integrations.
+description: DroneDeploy provides a comprehensive drone mapping, reality capture, and aerial analytics platform serving industries such as construction, energy, agriculture, and inspection. Their developer platform offers a GraphQL API at https://www.dronedeploy.com/graphql, enabling Enterprise and Developer Partner accounts to query and mutate data including organizations, projects, map plans, exports, annotations, issues, images, and webhooks. The API follows a Relay‑style schema with cursor‑based pagination rooted at the `viewer` object, and is complemented by legacy REST endpoints for map processing, plan management, and export handling, though the GraphQL interface is the recommended integration point for most use cases.
 finops:
 - has_sources: true
   method: generated
@@ -241,6 +343,21 @@ graphqls:
   name: DroneDeploy GraphQL API
   slug: dronedeploy-graphql
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/dronedeploy.png
+json_schemas:
+- name: PostGraphqlRequest
+  property_count: 1
+  slug: dronedeploy-post-graphql-request
+- name: PostGraphqlResponse
+  property_count: 1
+  slug: dronedeploy-post-graphql-response
+- name: PostLearnQueriesTheRequest
+  property_count: 1
+  slug: dronedeploy-post-learn-queries-the-request
+jsonld:
+- class_count: 3
+  name: Dronedeploy Context
+  property_count: 2
+  slug: dronedeploy-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.dronedeploy.com over HTTP.
@@ -250,61 +367,83 @@ modified: '2026-07-04'
 name: DroneDeploy
 nav: Providers
 network: true
-overview: 'DroneDeploy is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Projects and Plans API, Maps and Exports API, Annotations and Issues API, and 4 more. Tagged areas include Drone Mapping, Reality Capture, Aerial Analytics, Geospatial, and GraphQL.
+overview: 'DroneDeploy is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including Projects and Plans API, Maps and Exports API, Annotations and Issues API, and 5 more. Tagged areas include Drone Mapping, Reality Capture, Aerial Analytics, Geospatial, and GraphQL.
 
 
-  DroneDeploy''s developer surface includes authentication, developer portal, sandbox, signup flow, support, engineering blog, YouTube channel, and 23 more developer resources.'
+  The DroneDeploy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  DroneDeploy''s developer surface includes pricing, getting-started guide, changelog, authentication, developer portal, sandbox, signup flow, and 41 more developer resources.'
 plans:
 - name: DroneDeploy Plans Pricing
   plan_count: 3
   slug: dronedeploy-plans-pricing
-random_paper: 19
+random_paper: 13
 rate_limits:
 - limit_count: 4
   name: DroneDeploy Rate Limits
   slug: dronedeploy-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 76
+  extends:
+  - spectral:oas
+  name: DroneDeploy API Rules
+  rule_count: 35
+  severity_counts:
+    error: 33
+    hint: 0
+    info: 1
+    warn: 1
+  slug: dronedeploy-rules
 score:
-  band: thin
-  composite: 31.9
+  band: developing
+  composite: 50.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.21
+      contribution: 1.41
       facet: regulatory
       mean: 15.1
-      score: 13.7
+      score: 24.5
       weight: 0.15
-    base: 32.11
+    base: 49.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.9
+    uncapped: 50.56
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 46.0
+    artifact_dirs: 34
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.0
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 18.7
   facets:
-    access_clarity: 46.8
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 56.7
-    discoverability: 80.0
-    operational_transparency: 26.2
+    access_clarity: 55.3
+    contract_governance: 22.0
+    contract_quality: 23.9
+    developer_ergonomics: 74.0
+    discoverability: 81.7
+    operational_transparency: 50.0
   previous_composite: 31.9
   provenance:
     agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
     mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 24.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

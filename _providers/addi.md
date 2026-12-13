@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Open access
-  onboarding: open
+  label: Self-serve signup
+  onboarding: self-serve
   pricing: unknown
-  public: true
+  public: false
   source:
   - authentication
   - security
@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: REST API that lets e-commerce merchants create Addi buy-now-pay-later credit applications at checkout. Authentication is handled through Auth0 using the OAuth2 client-credentials flow (client_id + cli
@@ -53,18 +55,28 @@ apis:
   slug: addi-credit-checkout-api
 artifact_total: 3
 common:
-- group: start
-  title: ''
-  type: DeveloperPortal
-  url: https://api-docs-sandbox.addi.com/auth/
 - group: docs
   title: ''
   type: Documentation
-  url: https://api-docs-sandbox.addi.com/auth/
+  url: https://help.addi.com/
 - group: company
   title: ''
   type: Website
   url: https://co.addi.com/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://portal.addi.com/
+- group: build
+  href: https://artifacts.apis.io/addi/integrations/addi-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/addi-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/addi/vendors/addi-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/addi-vendors.yml
 - group: company
   title: ''
   type: Blog
@@ -73,32 +85,6 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/AdelanteFinancialHoldings
-- group: operate
-  title: ''
-  type: Support
-  url: https://co.addi.com/preguntas-frecuentes
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://co.addi.com/tyc-links-addi
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://co.addi.com/pp
-- group: start
-  title: ''
-  type: SignUp
-  url: https://co.addi.com/
-- group: build
-  href: https://artifacts.apis.io/addi/packages/addi-packages.yml
-  title: ''
-  type: Packages
-  url: packages/addi-packages.yml
-- group: build
-  href: https://artifacts.apis.io/addi/packages/addi-packages.yml
-  title: ''
-  type: SDKs
-  url: packages/addi-packages.yml
 - group: auth
   href: https://artifacts.apis.io/addi/authentication/addi-authentication.yml
   title: ''
@@ -114,11 +100,6 @@ common:
   title: ''
   type: Conformance
   url: conformance/addi-conformance.yml
-- group: agent
-  href: https://artifacts.apis.io/addi/llms/addi-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/addi-llms.txt
 - group: auth
   href: https://artifacts.apis.io/addi/security/addi-domain-security.yml
   title: ''
@@ -134,6 +115,16 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/addi-privacy-policy.yml
+coverage:
+  checked: '2026-12-07'
+  detail: No OpenAPI, AsyncAPI, GraphQL, or other machine-readable contract was found on any discovered host.
+  evidence:
+  - status: 404
+    url: https://api.addi.com/openapi.json
+  - status: 404
+    url: https://api-docs-sandbox.addi.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: Addi is a Colombian financial technology company founded in 2018 that provides buy-now-pay-later (BNPL) credit at the point of sale across Latin America. Consumers split purchases into installments using only a national ID — no credit card required — while merchants integrate Addi as a checkout payment method through first-party e-commerce plugins (VTEX IO, Magento 2, PrestaShop) and a REST API secured with Auth0 OAuth2 client-credentials. Addi serves more than two million customers and tens of thousands of merchants in Colombia and Brazil, and is regulated by the Superintendencia Financiera de Colombia.
 image: https://framerusercontent.com/assets/8Hhy9sRJUr3NC5YbnftP6MrFAOQ.jpg
@@ -145,35 +136,35 @@ network: true
 overview: 'Addi is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Payments, Buy Now Pay Later, and Credit.
 
 
-  Addi''s developer surface includes documentation, engineering blog, support, signup flow, authentication, sandbox, and 12 more developer resources.'
-random_paper: 12
+  Addi''s developer surface includes documentation, engineering blog, authentication, sandbox, and 9 more developer resources.'
+random_paper: 10
 score:
   band: emerging
-  composite: 25.8
+  composite: 16.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: -1.45
       facet: regulatory
       mean: 19.5
-      score: 17.0
+      score: 9.8
       weight: 0.15
-    base: 26.2
+    base: 18.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.83
+    uncapped: 16.63
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -9.2
   facets:
-    access_clarity: 36.2
+    access_clarity: 8.5
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 52.4
+    developer_ergonomics: 39.5
     discoverability: 73.2
     operational_transparency: 4.8
   jurisdiction:
@@ -186,15 +177,16 @@ score:
   previous_composite: 25.8
   provenance:
     conformance: derived
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 9.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

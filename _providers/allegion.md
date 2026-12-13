@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-28'
+  score: 34.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -56,28 +58,95 @@ apis:
   baseurl_source: declared
   description: Create, schedule, update, and delete numeric access codes per device
   name: Allegion Access Codes API
+  phrasing_intents:
+  - id: listAccessCodes
+    intent: List access codes on a lock
+    question: Which numeric access codes are stored on a Schlage lock?
+  - id: createAccessCode
+    intent: Create a numeric access code on a lock
+    question: How do I give a guest a temporary code to a Schlage lock?
+  - id: getAccessCode
+    intent: Get one access code on a lock
+    question: What schedule is a specific code on a lock set to?
+  - id: updateAccessCode
+    intent: Change an access code's name or schedule
+    question: Can I rename a guest code without changing its number?
+  - id: deleteAccessCode
+    intent: Delete an access code from a lock
+    question: How do I revoke a guest's code from a Schlage lock?
+  phrasing_ops: 5
   slug: allegion-access-codes-api
 - baseURL: https://api.allegion.com/schlage-home
   baseurl_source: declared
   description: Track the asynchronous status of lock / unlock and configuration commands
   name: Allegion Commands API
+  phrasing_intents:
+  - id: getCommand
+    intent: Check a command issued to a lock
+    question: Has the command I sent to a Schlage lock finished?
+  phrasing_ops: 1
   slug: allegion-commands-api
-- baseURL: https://api.allegion.com/engage
-  baseurl_source: contract
-  description: ENGAGE hardware discovery and commissioning (Allegion Device Communication SDK)
-  name: Allegion Devices API
-  slug: allegion-devices-api
 - baseURL: https://api.allegion.com/engage
   baseurl_source: contract
   description: Upload, delete, and list BLE Mobile Credentials for end users
   name: Allegion Mobile Credentials API
+  phrasing_intents:
+  - id: listCredentials
+    intent: List active mobile credentials
+    question: Which mobile credentials are currently active in my tenant?
+  - id: uploadCredential
+    intent: Issue a mobile credential to a user
+    question: How do I issue a new mobile credential to a user?
+  - id: getCredential
+    intent: Get a mobile credential
+    question: What access profile and validity does a specific mobile credential have?
+  - id: deleteCredential
+    intent: Revoke a mobile credential
+    question: How do I revoke a mobile credential so it can no longer unlock doors?
+  phrasing_ops: 4
   slug: allegion-mobile-credentials-api
 - baseURL: https://api.allegion.com/schlage-home
   baseurl_source: declared
   description: Subscribe partner endpoints to device, command, access code, and account events
   name: Allegion Webhook Subscriptions API
+  phrasing_intents:
+  - id: listWebhookSubscriptions
+    intent: List webhook subscriptions
+    question: Which callback URLs am I currently subscribed to for lock events?
+  - id: createWebhookSubscription
+    intent: Subscribe a URL to lock events
+    question: How do I get lock events pushed to my server when a door is locked or unlocked?
+  - id: getWebhookSubscription
+    intent: Get a webhook subscription
+    question: What event types does a specific webhook subscription cover?
+  - id: deleteWebhookSubscription
+    intent: Unsubscribe a callback URL
+    question: How do I stop lock events from being sent to a callback URL?
+  phrasing_ops: 4
   slug: allegion-webhook-subscriptions-api
-artifact_total: 55
+- baseURL: https://api.allegion.com/engage
+  baseurl_source: declared
+  description: ENGAGE hardware discovery and commissioning (Allegion Device Communication SDK)
+  name: Allegion Devices API
+  phrasing_intents:
+  - id: listEngageDevices
+    intent: List enrolled ENGAGE devices
+    question: Which Schlage Home and Von Duprin RU/RM devices are enrolled in my tenant?
+  - id: getDevice
+    intent: Get an ENGAGE device's state
+    question: What is the battery level and WiFi signal strength of a Schlage Home device?
+  - id: updateDevice
+    intent: Rename or reconfigure an ENGAGE device
+    question: How do I rename a Schlage Home device?
+  - id: lockDevice
+    intent: Lock an ENGAGE device
+    question: How do I lock a Schlage Home device remotely?
+  - id: unlockDevice
+    intent: Unlock an ENGAGE device
+    question: How do I unlock a Von Duprin RU/RM exit device?
+  phrasing_ops: 5
+  slug: allegion-devices-api
+artifact_total: 63
 collections:
 - collection_type: postman
   name: ENGAGE Cloud Credentialing Access Codes API
@@ -116,6 +185,108 @@ collections:
   name: Schlage Home API
   slug: open-schlage-home
 common:
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://developer.allegion.com/en/privacy-policy.html
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.allegion.com/
+- group: design
+  href: https://artifacts.apis.io/allegion/rules/schlage-home-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/schlage-home-rules.yml
+- group: design
+  href: https://artifacts.apis.io/allegion/rules/engage-credentialing-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/engage-credentialing-rules.yml
+- group: design
+  href: https://artifacts.apis.io/allegion/rules/allegion-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/allegion-rules.yml
+- group: design
+  href: https://artifacts.apis.io/allegion/rules/allegion-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/allegion-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/allegion/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/allegion/data-model/allegion-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/allegion-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.allegion.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://trust.allegion.com/
+- group: design
+  href: https://artifacts.apis.io/allegion/errors/allegion-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/allegion-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/allegion/conformance/allegion-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/allegion-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/allegion/well-known/allegion-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/allegion-www-security.txt
+- group: auth
+  href: https://artifacts.apis.io/allegion/well-known/allegion-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/allegion-security.txt
+- group: agent
+  href: https://artifacts.apis.io/allegion/well-known/allegion-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/allegion-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/allegion/hosts/allegion-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/allegion-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/allegion/integrations/allegion-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/allegion-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/allegion/vendors/allegion-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/allegion-vendors.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.allegion.com/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.allegion.com/corp/en/news/blog.html
+- group: other
+  title: ''
+  type: Leadership
+  url: https://investor.allegion.com/corporate-governance/leadership
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.allegion.com/en/getting-started.html
 - group: other
   href: https://artifacts.apis.io/allegion/capabilities/allegion-capability-edges.yml
   title: ''
@@ -167,18 +338,6 @@ common:
   title: ''
   type: Portal
   url: https://developerapi.allegion.com
-- group: start
-  title: ''
-  type: Login
-  url: https://developerapi.allegion.com/signin/
-- group: docs
-  title: ''
-  type: Documentation
-  url: https://developer.allegion.com/en/documentation.html
-- group: other
-  title: ''
-  type: Overview
-  url: https://developer.allegion.com/en/index.html
 - group: operate
   title: ''
   type: ReleaseNotes
@@ -195,10 +354,6 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/Allegion
-- group: build
-  title: ''
-  type: GitHubOrganization
-  url: https://github.com/Allegion-Public
 - group: build
   title: ''
   type: SDKs
@@ -241,10 +396,6 @@ common:
   url: https://www.yonomi.com
 - group: company
   title: ''
-  type: Partners
-  url: https://www.allegion.com/corp/en/partners.html
-- group: company
-  title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/allegion
 - group: other
@@ -259,10 +410,6 @@ common:
   title: ''
   type: TermsOfService
   url: https://developer.allegion.com/en/products/schlage-mobile-credentials/how-to-integrate-schlage-ble-mobile-credentials-with-an-access-control-system.html
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.allegion.com/corp/en/privacy-policy.html
 - group: other
   title: ''
   type: Scale
@@ -296,6 +443,14 @@ common:
   title: ''
   type: FinOps
   url: finops/allegion-finops.yml
+coverage:
+  checked: '2026-12-07'
+  detail: Developer documentation is served as a JavaScript‑rendered site, preventing machine‑readable contract discovery.
+  evidence:
+  - status: 200
+    url: https://developer.allegion.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-23'
 description: Allegion plc is a global security products company with $3.8B in 2024 revenue, 13,000+ employees, and 30+ brands across 120 countries (Schlage, Von Duprin, LCN, CISA, Steelcraft, Interflex, SimonsVoss, Yonomi). The Allegion Developer Portal exposes two documented integration surfaces - the Schlage Home API V2 (residential WiFi smart locks) and the ENGAGE Cloud Credentialing API (commercial BLE mobile credentials), plus iOS and Android Device Communication and BLE Mobile Access SDKs gated behind an Allegion Security Token Agreement.
 examples:
@@ -339,6 +494,15 @@ finops:
   template: false
 image: https://www.allegion.com/content/dam/allegion-corporate/logos/allegion-logo.svg
 json_schemas:
+- name: Device
+  property_count: 9
+  slug: allegion-device
+- name: DeviceUpdate
+  property_count: 3
+  slug: allegion-device-update
+- name: EngageDevice
+  property_count: 5
+  slug: allegion-engage-device
 - name: ENGAGE Mobile Credential
   property_count: 10
   slug: engage-credential
@@ -368,18 +532,18 @@ modified: '2026-05-23'
 name: Allegion
 nav: Providers
 network: true
-overview: 'Allegion publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Access Codes API, Commands API, Devices API, and 2 more. Tagged areas include Access Control, Smart Lock, Smart Home, Mobile Credentials, and Bluetooth.
+overview: 'Allegion publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Access Codes API, Commands API, Mobile Credentials API, and 2 more. Tagged areas include Access Control, Smart Lock, Smart Home, Mobile Credentials, and Bluetooth.
 
 
-  The Allegion catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
+  The Allegion catalog on APIs.io includes 1 JSON-LD context and 4 Spectral governance rulesets.
 
 
-  Allegion''s developer surface includes authentication, developer portal, documentation, release notes, support, engineering blog, and 34 more developer resources.'
+  Allegion''s developer surface includes documentation, getting-started guide, authentication, developer portal, release notes, support, engineering blog, and 49 more developer resources.'
 plans:
 - name: Allegion Plans Pricing
   plan_count: 3
   slug: allegion-plans-pricing
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 7
   name: Allegion Rate Limits
@@ -396,6 +560,18 @@ rules:
     info: 2
     warn: 3
   slug: allegion-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 108
+  extends:
+  - spectral:oas
+  name: Allegion API Rules
+  rule_count: 67
+  severity_counts:
+    error: 64
+    hint: 0
+    info: 1
+    warn: 2
+  slug: allegion-rules
 - authorship: unmarked
   effective_rule_count: 47
   extends:
@@ -426,8 +602,8 @@ scopes:
   slug: allegion-scopes
   summary_line: 5 scopes · authorizationCode
 score:
-  band: developing
-  composite: 52.4
+  band: strong
+  composite: 56.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -442,24 +618,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.23
+    base: 53.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.44
+    uncapped: 56.41
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 37
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.0
   facets:
-    access_clarity: 31.9
-    contract_governance: 27.3
+    access_clarity: 27.7
+    contract_governance: 31.8
     contract_quality: 62.9
-    developer_ergonomics: 58.3
-    discoverability: 66.1
-    operational_transparency: 42.9
+    developer_ergonomics: 63.3
+    discoverability: 80.4
+    operational_transparency: 57.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -469,19 +645,22 @@ score:
   previous_composite: 52.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -495,7 +674,7 @@ security:
 - kind: domain-security
   name: Allegion Domain Security
   slug: allegion-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Allegion Vulnerability Disclosure
   slug: allegion-vulnerability-disclosure
@@ -504,6 +683,16 @@ security:
   name: Allegion Trust Center
   slug: allegion-trust-center
   summary_line: SOC 2
+skill_count: 4
+skills:
+- name: allegion-lock-device
+  slug: allegion-lock-device
+- name: allegion-manage-access-codes
+  slug: allegion-manage-access-codes
+- name: allegion-manage-mobile-credentials
+  slug: allegion-manage-mobile-credentials
+- name: allegion-manage-webhook-subscription
+  slug: allegion-manage-webhook-subscription
 slug: allegion
 tags:
 - Access Control

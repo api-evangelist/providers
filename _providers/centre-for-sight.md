@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 21.1
-  scored_at: '2026-11-28'
+  score: 24.3
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -110,6 +112,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/centre-for-sight-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://centreforsight.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://centreforsight.com/.well-known/skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.centreforsight.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.centreforsight.com/.well-known/skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -131,15 +149,15 @@ network: true
 overview: 'Centre for Sight is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Healthcare, Ophthalmology, Eye Care, Medical, and United Kingdom.
 
 
-  Centre for Sight''s developer surface includes pricing, engineering blog, and 12 more developer resources.'
+  Centre for Sight''s developer surface includes pricing, engineering blog, and 16 more developer resources.'
 plans:
 - name: Centre for Sight Plans Pricing
   plan_count: 17
   slug: centre-for-sight-plans-pricing
-random_paper: 15
+random_paper: 5
 score:
   band: emerging
-  composite: 17.8
+  composite: 19.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -148,9 +166,9 @@ score:
       mean: 12.1
       score: 10.9
       weight: 0.15
-    base: 18.0
+    base: 19.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.82
+    uncapped: 19.06
   coverage:
     artifact_dirs: 13
     catalog_earned: 37.0
@@ -158,12 +176,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 61.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 8.6
     discoverability: 51.8
     operational_transparency: 0.0
   jurisdiction:
@@ -183,8 +201,8 @@ score:
     regime: Health
     regime_id: health
     score: 10.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

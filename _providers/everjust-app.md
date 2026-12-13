@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Read and write a workspace's data from another system. Every workspace exposes the same data through four transports, all at your workspace URL and all authenticated by a per-user API key.
@@ -53,7 +55,7 @@ apis:
   description: 'EVERJUST.APP API as documented publicly: 11 operations. Contract generated from the documentation by API Evangelist (2026-11-07); not the provider''s own document.'
   name: EVERJUST.APP API
   slug: everjust-app-api
-artifact_total: 16
+artifact_total: 15
 common:
 - group: commercial
   href: https://artifacts.apis.io/everjust-app/plans/everjust-app-plans-pricing.yml
@@ -225,7 +227,7 @@ plans:
 - name: EVERJUST.APP Plans Pricing
   plan_count: 3
   slug: everjust-app-plans-pricing
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: EVERJUST.APP Rate Limits
@@ -243,25 +245,20 @@ rules:
     info: 1
     warn: 1
   slug: everjust-app-rules
-scopes:
-- name: EVERJUST.APP Scopes
-  scope_count: 0
-  slug: everjust-app-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 44.4
+  composite: 42.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.21
+      contribution: 1.74
       facet: regulatory
       mean: 18.8
-      score: 40.2
+      score: 30.4
       weight: 0.15
-    base: 41.22
+    base: 41.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.43
+    uncapped: 42.76
   coverage:
     artifact_dirs: 31
     catalog_earned: 69.8
@@ -269,12 +266,12 @@ score:
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 70.2
     contract_governance: 22.0
     contract_quality: 28.9
-    developer_ergonomics: 42.9
+    developer_ergonomics: 41.9
     discoverability: 75.0
     operational_transparency: 9.5
   needs_work:
@@ -297,9 +294,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

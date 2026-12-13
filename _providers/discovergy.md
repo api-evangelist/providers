@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -92,6 +94,11 @@ apis:
   slug: discovergy-virtual-api
 artifact_total: 18
 common:
+- group: other
+  href: https://artifacts.apis.io/discovergy/capabilities/discovergy-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/discovergy-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/discovergy/agentic-access/discovergy-agentic-access.yml
   title: ''
@@ -203,8 +210,8 @@ overview: 'inexogy publishes 1 API contract, indexed on the [APIs.io](https://ap
   The inexogy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  inexogy''s developer surface includes engineering blog, documentation, and 14 more developer resources.'
-random_paper: 21
+  inexogy''s developer surface includes engineering blog, documentation, and 15 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 71
@@ -220,7 +227,7 @@ rules:
   slug: discovergy-rules
 score:
   band: thin
-  composite: 30.6
+  composite: 30.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -235,22 +242,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.66
+    base: 31.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.58
+    uncapped: 30.48
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 51.5
-    developer_ergonomics: 21.4
+    developer_ergonomics: 20.9
     discoverability: 66.1
     operational_transparency: 14.3
   jurisdiction:
@@ -277,8 +284,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 10.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

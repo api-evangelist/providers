@@ -4,6 +4,6 @@ layout: provider
 name: fashion-ai
 nav: Providers
 network: true
-random_paper: 3
+random_paper: 11
 slug: fashion-ai
 ---

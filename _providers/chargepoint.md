@@ -11,15 +11,16 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
@@ -32,16 +33,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.1
-  scored_at: '2026-11-28'
+  score: 12.4
+  scored_at: '2026-12-12'
 api_count: 7
 apis:
 - description: Retrieve detailed information about ChargePoint charging stations, including location, address, GPS coordinates, power specifications, port counts, pricing, and station model details. Supports filteri
@@ -67,6 +69,46 @@ apis:
   slug: chargepoint-fleet-management-api
 artifact_total: 24
 common:
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.chargepoint.com/
+- group: agent
+  href: https://artifacts.apis.io/chargepoint/well-known/chargepoint-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/chargepoint-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/chargepoint/hosts/chargepoint-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/chargepoint-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/chargepoint/integrations/chargepoint-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/chargepoint-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/chargepoint/vendors/chargepoint-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/chargepoint-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://na.chargepoint.com/privacy_policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.chargepoint.com/about/media
+- group: start
+  title: ''
+  type: Login
+  url: https://partner.chargepoint.com/s/login/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.chargepoint.com/about/leadership
 - group: commercial
   href: https://artifacts.apis.io/chargepoint/plans/chargepoint-plans.yml
   title: ''
@@ -179,6 +221,15 @@ common:
   title: ''
   type: DataLicense
   url: data-license/chargepoint-data-license.yml
+coverage:
+  detail: the company publishes developer documentation but serves no machine-readable contract from it
+  evidence:
+  - status: 401
+    url: https://api.statuspage.io/mcp
+  - status: 200
+    url: https://www.chargepoint.com
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-06-13'
 description: ChargePoint operates one of the world's largest EV charging networks, providing a Web Services API for finding stations, checking real-time availability, managing load, initiating and monitoring charging sessions, and accessing usage data for fleet and home charging deployments. The platform supports enterprise fleet electrification through open APIs and 40+ integrations.
 features:
@@ -211,56 +262,57 @@ network: true
 overview: 'ChargePoint is listed with 7 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include EV Charging, Electric Vehicles, Fleet Management, Energy Management, and Transportation.
 
 
-  ChargePoint''s developer surface includes documentation, API reference, getting-started guide, engineering blog, developer portal, authentication, support, and 19 more developer resources.'
+  ChargePoint''s developer surface includes documentation, API reference, getting-started guide, engineering blog, developer portal, authentication, support, and 28 more developer resources.'
 plans:
 - name: ChargePoint Plans
   plan_count: 3
   slug: chargepoint-plans
-random_paper: 2
+random_paper: 24
 rate_limits:
 - limit_count: 1
   name: ChargePoint Rate Limits
   slug: chargepoint-rate-limits
 score:
   band: thin
-  composite: 27.1
+  composite: 32.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.13
+      contribution: 0.36
       facet: regulatory
       mean: 13.2
-      score: 12.3
+      score: 15.6
       weight: 0.15
-    base: 27.27
+    base: 32.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.14
+    uncapped: 32.78
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.7
   facets:
-    access_clarity: 29.8
+    access_clarity: 55.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 64.3
-    discoverability: 53.6
+    developer_ergonomics: 62.8
+    discoverability: 57.1
     operational_transparency: 23.8
   previous_composite: 27.1
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 12.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 15.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

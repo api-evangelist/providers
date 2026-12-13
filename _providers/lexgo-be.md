@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 31.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -73,6 +75,11 @@ apis:
   slug: lexgo-be-taxonomies-api
 artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/lexgo-be/capabilities/lexgo-be-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/lexgo-be-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/lexgo-be/agentic-access/lexgo-be-agentic-access.yml
   title: ''
@@ -202,8 +209,8 @@ overview: 'lexgo-be publishes 1 API contract, indexed on the [APIs.io](https://a
   The lexgo-be catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  lexgo-be''s developer surface includes API reference and 18 more developer resources.'
-random_paper: 7
+  lexgo-be''s developer surface includes API reference and 19 more developer resources.'
+random_paper: 3
 rate_limits:
 - limit_count: 2
   name: lexgo-be Rate Limits
@@ -232,11 +239,11 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 35.16
+    base: 35.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.8
+    uncapped: 34.78
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
@@ -247,7 +254,7 @@ score:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 63.6
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 83.9
     operational_transparency: 26.2
   needs_work:
@@ -272,13 +279,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/lexgo-be/lexgo-be-2026-12-08T224518.png
 security:
 - kind: domain-security
   name: lexgo-be Domain Security

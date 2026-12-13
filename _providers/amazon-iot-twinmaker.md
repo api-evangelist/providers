@@ -16,13 +16,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-28'
+  score: 28.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -60,41 +62,129 @@ apis:
   baseurl_source: declared
   description: The Pricingplan API from Amazon IoT TwinMaker — 1 operation(s) for pricingplan.
   name: Amazon IoT TwinMaker Pricingplan API
+  phrasing_intents:
+  - id: GetPricingPlan
+    intent: Get the pricing plan
+    question: What pricing mode is my workspace on?
+  - id: UpdatePricingPlan
+    intent: Change the pricing mode
+    question: How do I switch my workspace to a different pricing mode?
+  phrasing_ops: 2
   slug: amazon-iot-twinmaker-pricingplan-api
 - baseURL: https://iottwinmaker.amazonaws.com
   baseurl_source: declared
   description: The Queries API from Amazon IoT TwinMaker — 1 operation(s) for queries.
   name: Amazon IoT TwinMaker Queries API
+  phrasing_intents:
+  - id: ExecuteQuery
+    intent: Run a query against a workspace
+    question: How do I query the knowledge graph of a TwinMaker workspace?
+  phrasing_ops: 1
   slug: amazon-iot-twinmaker-queries-api
 - baseURL: https://iottwinmaker.amazonaws.com
   baseurl_source: declared
   description: The Sync Jobs API from Amazon IoT TwinMaker — 1 operation(s) for sync jobs.
   name: Amazon IoT TwinMaker Sync Jobs API
+  phrasing_intents:
+  - id: CreateSyncJob
+    intent: Start a sync job for a data source
+    question: How do I sync my SiteWise assets into a workspace?
+  - id: DeleteSyncJob
+    intent: Delete a sync job
+    question: How do I stop and remove a sync job?
+  - id: GetSyncJob
+    intent: Get a sync job's status
+    question: Is my sync job running or finished?
+  phrasing_ops: 3
   slug: amazon-iot-twinmaker-sync-jobs-api
 - baseURL: https://iottwinmaker.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon IoT TwinMaker — 1 operation(s) for tags.
   name: Amazon IoT TwinMaker Tags API
+  phrasing_intents:
+  - id: TagResource
+    intent: Add tags to a resource
+    question: How do I tag an IoT TwinMaker entity or workspace?
+  - id: UntagResource
+    intent: Remove tags from a resource
+    question: How do I remove tags from an IoT TwinMaker entity?
+  phrasing_ops: 2
   slug: amazon-iot-twinmaker-tags-api
 - baseURL: https://iottwinmaker.amazonaws.com
   baseurl_source: declared
   description: The Tags List API from Amazon IoT TwinMaker — 1 operation(s) for tags list.
   name: Amazon IoT TwinMaker Tags List API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on an IoT TwinMaker resource
+    question: Which tags are attached to a workspace or entity in IoT TwinMaker?
+  phrasing_ops: 1
   slug: amazon-iot-twinmaker-tags-list-api
 - baseURL: https://iottwinmaker.amazonaws.com
   baseurl_source: declared
   description: The Workspaces API from Amazon IoT TwinMaker — 15 operation(s) for workspaces.
   name: Amazon IoT TwinMaker Workspaces API
+  phrasing_intents:
+  - id: CreateWorkspace
+    intent: Create a workspace
+    question: How do I create a new workspace for my digital twins?
+  - id: DeleteWorkspace
+    intent: Delete a workspace
+    question: How do I delete a workspace I no longer use?
+  - id: GetWorkspace
+    intent: Get a workspace
+    question: What role and S3 location does a workspace use?
+  - id: UpdateWorkspace
+    intent: Update a workspace's role or S3 location
+    question: How do I change the execution role on a workspace?
+  - id: BatchPutPropertyValues
+    intent: Set many time series property values at once
+    question: How do I set values for several time series properties in one call?
+  - id: GetPropertyValue
+    intent: Get property values for an entity or component
+    question: What are the current values of selected properties on an entity?
+  - id: GetPropertyValueHistory
+    intent: Get property value history for a time series
+    question: How has a time series property changed over time?
+  - id: CreateComponentType
+    intent: Create a component type
+    question: How do I define a new component type with properties and functions?
+  phrasing_ops: 26
   slug: amazon-iot-twinmaker-workspaces-api
 - baseURL: https://iottwinmaker.amazonaws.com
   baseurl_source: declared
   description: The Workspaces List API from Amazon IoT TwinMaker — 1 operation(s) for workspaces list.
   name: Amazon IoT TwinMaker Workspaces List API
+  phrasing_intents:
+  - id: ListWorkspaces
+    intent: List IoT TwinMaker workspaces
+    question: Which IoT TwinMaker workspaces exist in my account?
+  phrasing_ops: 1
   slug: amazon-iot-twinmaker-workspaces-list-api
 - baseURL: https://iottwinmaker.amazonaws.com
   baseurl_source: declared
   description: The Iot Twinmaker Operations API from Amazon IoT TwinMaker — 11 operation(s) for iot twinmaker operations.
   name: Amazon IoT TwinMaker Iot Twinmaker Operations API
+  phrasing_intents:
+  - id: CancelMetadataTransferJob
+    intent: Cancel a metadata transfer job
+    question: How do I stop a metadata transfer job that is still running?
+  - id: CreateMetadataTransferJob
+    intent: Create a metadata transfer job
+    question: How do I transfer metadata from my source to a destination in IoT TwinMaker?
+  - id: GetMetadataTransferJob
+    intent: Get a metadata transfer job
+    question: What is the status of a metadata transfer job?
+  - id: ListComponents
+    intent: List components of an entity
+    question: Which components are attached to a TwinMaker entity?
+  - id: ListMetadataTransferJobs
+    intent: List metadata transfer jobs
+    question: Which metadata transfer jobs have run between two data sources?
+  - id: ListProperties
+    intent: List properties of a component
+    question: What properties does a component on an entity have?
+  phrasing_ops: 6
   slug: amazon-iot-twinmaker-operations-api
 artifact_total: 647
 collections:
@@ -2230,7 +2320,7 @@ plans:
 - name: Amazon IoT TwinMaker Price Estimates
   plan_count: 0
   slug: amazon-iot-twinmaker-price-estimates
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 2
   name: Amazon IoT TwinMaker Rate Limits
@@ -2273,7 +2363,7 @@ rules:
   slug: amazon-iot-twinmaker-spectral-rules
 score:
   band: exemplar
-  composite: 77.2
+  composite: 77.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2288,22 +2378,22 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 72.06
+    base: 72.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.16
+    uncapped: 77.48
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 92.0
     catalog_earned_first_party: 20.0
     catalog_gap: 23.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 91.5
     contract_governance: 31.8
-    contract_quality: 80.5
-    developer_ergonomics: 72.6
+    contract_quality: 81.2
+    developer_ergonomics: 73.3
     discoverability: 91.1
     operational_transparency: 47.6
   jurisdiction:
@@ -2318,8 +2408,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 88.9
-      total: 9
+      marker_coverage: 100.0
+      total: 8
     mcp: derived
   regulatory:
     applies: true
@@ -2327,8 +2417,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

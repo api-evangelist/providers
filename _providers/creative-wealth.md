@@ -12,6 +12,6 @@ layout: provider
 name: creative-wealth
 nav: Providers
 network: true
-random_paper: 7
+random_paper: 1
 slug: creative-wealth
 ---

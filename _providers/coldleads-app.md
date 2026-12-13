@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.7
-  scored_at: '2026-11-28'
+  score: 42.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -97,6 +99,11 @@ apis:
   slug: coldleads-app-verify-api
 artifact_total: 25
 common:
+- group: other
+  href: https://artifacts.apis.io/coldleads-app/capabilities/coldleads-app-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/coldleads-app-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/coldleads-app/agentic-access/coldleads-app-agentic-access.yml
   title: ''
@@ -306,12 +313,12 @@ overview: 'Cold Leads publishes 1 API contract, indexed on the [APIs.io](https:/
   The Cold Leads catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cold Leads'' developer surface includes support, pricing, getting-started guide, engineering blog, API reference, authentication, and 30 more developer resources.'
+  Cold Leads'' developer surface includes support, pricing, getting-started guide, engineering blog, API reference, authentication, and 31 more developer resources.'
 plans:
 - name: Cold Leads Plans Pricing
   plan_count: 4
   slug: coldleads-app-plans-pricing
-random_paper: 5
+random_paper: 17
 rate_limits:
 - limit_count: 3
   name: Cold Leads Rate Limits
@@ -331,7 +338,7 @@ rules:
   slug: coldleads-app-rules
 score:
   band: strong
-  composite: 64.4
+  composite: 64.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -346,25 +353,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.1
+    base: 61.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.42
+    uncapped: 64.2
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 83.2
     catalog_earned_first_party: 24.0
     catalog_gap: 31.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.1
+  delta: -0.2
   facets:
     access_clarity: 100.0
     contract_governance: 35.6
     contract_quality: 59.9
-    developer_ergonomics: 47.0
+    developer_ergonomics: 45.9
     discoverability: 85.0
     operational_transparency: 38.1
-  previous_composite: 54.3
+  previous_composite: 64.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -381,9 +388,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: rising
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

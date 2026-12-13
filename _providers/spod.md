@@ -9,7 +9,6 @@ access_model:
   - plans
   - authentication
   - security
-  - '{''url'': ''https://www.spod.com'', ''status'': 301, ''note'': ''declared website redirects to https://www.spreadshop.com/spreadconnect/ — a different registrable domain (spod.com -> spreadshop.com), possible rename or acquisition (probed 2026-09-03, roadmap#169)''}'
   trial: false
   try_now: false
 agent_readiness:
@@ -20,12 +19,13 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -34,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-28'
+  score: 21.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -88,7 +89,7 @@ apis:
   description: The Subscriptions API from SPOD — 5 operation(s) for subscriptions.
   name: SPOD Subscriptions API
   slug: spod-subscriptions-api
-artifact_total: 23
+artifact_total: 27
 collections:
 - collection_type: open
   name: SPOD (Spreadconnect) Fulfillment REST Articles API
@@ -115,6 +116,74 @@ collections:
   name: SPOD (Spreadconnect) Fulfillment REST API
   slug: open-spod
 common:
+- group: design
+  href: https://artifacts.apis.io/spod/rules/spod-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/spod-rules.yml
+- group: design
+  href: https://artifacts.apis.io/spod/json-ld/spod-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/spod-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/spod/vocabulary/spod-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/spod-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/spod/data-model/spod-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/spod-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/spod/security/spod-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/spod-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/spod/errors/spod-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/spod-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/spod/conformance/spod-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/spod-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/spod/llms/spod-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/spod-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/spod/well-known/spod-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/spod-security.txt
+- group: agent
+  href: https://artifacts.apis.io/spod/well-known/spod-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/spod-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/spod/hosts/spod-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/spod-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/spod/vendors/spod-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/spod-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.spreadshop.com/privacy-policy/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.spreadshop.com/helpcenter/getting-started/
 - group: other
   href: https://artifacts.apis.io/spod/capabilities/spod-capability-edges.yml
   title: ''
@@ -171,6 +240,14 @@ common:
   title: ''
   type: FinOps
   url: finops/spod-finops.yml
+coverage:
+  checked: '2026-12-11'
+  detail: 'Identity guard (roadmap#1203): the record names SPOD, but the body the pass wrote describes a different business -- the recorded name ''SPOD'' was replaced with ''Spreadconnect'', which shares nothing with it; the Website spreadshop.com resembles neither the slug ''spod'' nor the name ''SPOD'''
+  evidence:
+  - status: 200
+    url: https://www.spreadshop.com/spreadconnect/
+  reason: domain-reassigned
+  state: none
 created: '2026-07-11'
 description: SPOD (Spreadshirt Print-On-Demand), now branded Spreadconnect, is the print-on-demand and dropshipping fulfillment service from Spreadshirt. Its REST API (base https://rest.spod.com) lets any shop system create customizable articles from designs, place and manage orders, choose shipping types and track shipments, browse the catalog of 250+ product types, check stock, and subscribe to webhook notifications for article, order, and shipment events. Authentication is a per-account API access token sent in the X-SPOD-ACCESS-TOKEN header. There are no setup or monthly fees; sellers are invoiced per fulfilled order (base product price plus print and shipping costs).
 finops:
@@ -182,6 +259,21 @@ finops:
   slug: spod-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/spod.png
+json_schemas:
+- name: ArticleRequest
+  property_count: 4
+  slug: spod-article-request
+- name: OrderRequest
+  property_count: 4
+  slug: spod-order-request
+- name: SubscriptionRequest
+  property_count: 3
+  slug: spod-subscription-request
+jsonld:
+- class_count: 3
+  name: Spod Context
+  property_count: 11
+  slug: spod-context
 layout: provider
 modified: '2026-07-11'
 name: SPOD
@@ -190,15 +282,15 @@ network: true
 overview: 'SPOD publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Articles API, Common API, Orders API, and 4 more. Tagged areas include Print on Demand, Dropshipping, Fulfillment, E-Commerce, and Merchandise.
 
 
-  The SPOD catalog on APIs.io includes 1 Spectral governance ruleset.
+  The SPOD catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SPOD''s developer surface includes authentication, documentation, and 10 more developer resources.'
+  SPOD''s developer surface includes getting-started guide, authentication, documentation, and 23 more developer resources.'
 plans:
 - name: SPOD Plans Pricing
   plan_count: 1
   slug: spod-plans-pricing
-random_paper: 22
+random_paper: 18
 rate_limits:
 - limit_count: 2
   name: SPOD Rate Limits
@@ -217,15 +309,15 @@ rules:
     warn: 3
   slug: spod-rules
 score:
-  band: thin
-  composite: 29.9
+  band: developing
+  composite: 40.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: 1.71
       facet: regulatory
       mean: 15.1
-      score: 17.6
+      score: 26.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -233,41 +325,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.26
+    base: 39.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.93
+    uncapped: 40.4
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 45.5
+    artifact_dirs: 27
+    catalog_earned: 60.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.5
+    catalog_gap: 54.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.5
   facets:
-    access_clarity: 4.3
-    contract_governance: 13.6
-    contract_quality: 50.9
-    developer_ergonomics: 29.8
-    discoverability: 66.1
+    access_clarity: 12.8
+    contract_governance: 22.0
+    contract_quality: 60.8
+    developer_ergonomics: 40.7
+    discoverability: 83.9
     operational_transparency: 19.0
   previous_composite: 29.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 26.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

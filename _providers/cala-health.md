@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -114,7 +116,7 @@ overview: 'Cala Health is profiled on the [APIs.io](https://apis.io/) network. T
 
 
   Cala Health''s developer surface includes support, engineering blog, and 11 more developer resources.'
-random_paper: 10
+random_paper: 12
 score:
   band: emerging
   composite: 16.8
@@ -126,9 +128,9 @@ score:
       mean: 12.1
       score: 15.6
       weight: 0.15
-    base: 16.28
+    base: 16.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.8
+    uncapped: 16.78
   coverage:
     artifact_dirs: 9
     catalog_earned: 27.0
@@ -141,7 +143,7 @@ score:
     access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 55.4
     operational_transparency: 9.5
   previous_composite: 16.8
@@ -152,8 +154,8 @@ score:
     regime: Health
     regime_id: health
     score: 15.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -15,7 +15,7 @@ apis:
 - description: A bank statement converter is the fallback, not the first answer. Six routes to machine-readable transactions compared on accuracy, coverage and where the file goes.
   name: Bank Convert API
   slug: bankconvert-api
-artifact_total: 14
+artifact_total: 13
 common:
 - group: design
   href: https://artifacts.apis.io/bankconvert-uk/rules/bankconvert-uk-rules.yml
@@ -158,7 +158,7 @@ plans:
 - name: Bank Convert Plans Pricing
   plan_count: 0
   slug: bankconvert-uk-plans-pricing
-random_paper: 20
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -172,11 +172,6 @@ rules:
     info: 5
     warn: 1
   slug: bankconvert-uk-rules
-scopes:
-- name: Bank Convert Scopes
-  scope_count: 0
-  slug: bankconvert-uk-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 security:
 - kind: authentication
   name: Bank Convert Authentication

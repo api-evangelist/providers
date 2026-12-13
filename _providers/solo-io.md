@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,84 +42,303 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-11-28'
+  score: 33.7
+  scored_at: '2026-12-12'
 api_count: 5
 apis:
 - baseURL: https://portal.example.com/v1
   baseurl_source: declared
   description: API key management endpoints
   name: Solo.io API Keys API
+  phrasing_intents:
+  - id: ListAppApiKeys
+    intent: List an application's API keys
+    question: Which API keys have been issued for my application?
+  - id: CreateAppApiKey
+    intent: Create an API key for an application
+    question: How do I issue a new API key for my application?
+  - id: DeleteAppApiKey
+    intent: Delete an API key from an application
+    question: How do I revoke an API key from one application?
+  - id: DeleteApiKey
+    intent: Delete an API key by ID
+    question: Can I delete an API key without knowing which application owns it?
+  phrasing_ops: 4
   slug: solo-io-api-keys-api
 - baseURL: https://portal.example.com/v1
   baseurl_source: declared
   description: API product catalog endpoints
   name: Solo.io API Products API
+  phrasing_intents:
+  - id: ListApiProducts
+    intent: List API products
+    question: Which API products am I allowed to access?
+  - id: GetApiProduct
+    intent: Get an API product
+    question: What are the details of a specific API product?
+  - id: ListApiProductVersions
+    intent: List versions of an API product
+    question: Which versions exist for an API product?
+  - id: GetApiProductById
+    intent: Retrieve an API product by its ID
+    question: Can I pull up the record for a single API product if I know its productId?
+  - id: ListProductVersions
+    intent: List versions of an API product
+    question: What versions have been released for an API product?
+  phrasing_ops: 5
   slug: solo-io-api-products-api
 - baseURL: https://portal.example.com/v1
   baseurl_source: declared
   description: The Applications API from Solo.io — 8 operation(s) for applications.
   name: Solo.io Applications API
+  phrasing_intents:
+  - id: CreateOAuthApplication
+    intent: Create an OAuth2 client for an app
+    question: How do I create an OAuth2 client for my application so it can call protected APIs?
+  - id: DeleteOAuthApplication
+    intent: Delete an OAuth2 client
+    question: How do I remove an OAuth2 client from my OIDC provider?
+  - id: DeleteAPIKey
+    intent: Delete an API key
+    question: How do I revoke an API key I no longer use?
+  - id: DeleteApplication
+    intent: Delete an application
+    question: How do I delete an application?
+  - id: GetApplicationById
+    intent: Get an application
+    question: What are the details of a specific application?
+  - id: UpdateApplication
+    intent: Update an application
+    question: How do I rename an application or change its description?
+  - id: ListApplicationAPIKeys
+    intent: List an application's API keys
+    question: What API keys have been issued for my application?
+  - id: CreateApplicationAPIKey
+    intent: Create an API key for an application
+    question: How do I generate a new API key for my application?
+  phrasing_ops: 13
   slug: solo-io-applications-api
 - baseURL: https://portal.example.com/v1
   baseurl_source: declared
   description: Application management endpoints
   name: Solo.io Apps API
+  phrasing_intents:
+  - id: ListTeamApps
+    intent: List an organization's applications
+    question: Which applications belong to my team?
+  - id: CreateTeamApp
+    intent: Create an application for a team
+    question: How do I create a new app for my organization?
+  - id: GetApp
+    intent: Get an application's details
+    question: What are the details of a specific application?
+  - id: UpdateApp
+    intent: Update an application's name and description
+    question: How do I rename an existing application?
+  - id: DeleteApp
+    intent: Delete an application and its resources
+    question: How do I delete an application and everything tied to it?
+  - id: SetAppMetadata
+    intent: Set rate limits and metadata on an app
+    question: Can I cap how many requests an application can make?
+  - id: ListAppSubscriptions
+    intent: List an application's subscriptions
+    question: Which API products has an application subscribed to?
+  - id: CreateAppSubscription
+    intent: Subscribe an application to an API product
+    question: How do I give an application access to a new API product?
+  phrasing_ops: 14
   slug: solo-io-apps-api
 - baseURL: https://portal.example.com/v1
   baseurl_source: declared
   description: Authentication redirect endpoints
   name: Solo.io Auth API
+  phrasing_intents:
+  - id: LoginRedirect
+    intent: Redirect to the app root after OIDC login
+    question: After I log in through OIDC, where does the app send me?
+  - id: LogoutRedirect
+    intent: Redirect to the app root after logout
+    question: Where does the app send me after I log out?
+  phrasing_ops: 2
   slug: solo-io-auth-api
 - baseURL: https://portal.example.com/v1
   baseurl_source: declared
   description: Health check endpoints
   name: Solo.io Health API
+  phrasing_intents:
+  - id: HealthCheck
+    intent: Check the server health
+    question: Is the server up and responding?
+  - id: ReadinessCheck
+    intent: Check readiness to accept requests
+    question: Is the server ready to start accepting traffic?
+  phrasing_ops: 2
   slug: solo-io-health-api
 - baseURL: https://portal.example.com/v1
   baseurl_source: declared
   description: The Me API from Solo.io — 1 operation(s) for me.
   name: Solo.io Me API
+  phrasing_intents:
+  - id: GetCurrentUser
+    intent: Get the current user
+    question: Who am I logged in as on the developer portal?
+  - id: UpsertCurrentUser
+    intent: Update the current user's profile
+    question: How do I refresh my user profile after logging in?
+  phrasing_ops: 2
   slug: solo-io-me-api
 - baseURL: https://portal.example.com/v1
   baseurl_source: declared
   description: Internal credential metadata endpoints
   name: Solo.io Metadata API
+  phrasing_intents:
+  - id: GetCredentialMetadata
+    intent: Check an API key or token against a product
+    question: Is a given API key allowed to call a particular product?
+  phrasing_ops: 1
   slug: solo-io-metadata-api
 - baseURL: https://portal.example.com/v1
   baseurl_source: declared
   description: OAuth credential management endpoints
   name: Solo.io OAUTH Credentials API
+  phrasing_intents:
+  - id: GetAppOAuthCredential
+    intent: Get an app's OAuth credential
+    question: What client ID and secret does an application have for OAuth?
+  - id: CreateAppOAuthCredential
+    intent: Create an app's OAuth credential
+    question: How do I generate a new OAuth credential for an application?
+  - id: DeleteOAuthCredential
+    intent: Delete an OAuth credential
+    question: How do I revoke an OAuth credential?
+  phrasing_ops: 3
   slug: solo-io-oauth-credentials-api
 - baseURL: https://portal.example.com/v1
   baseurl_source: declared
   description: Subscription management endpoints
   name: Solo.io Subscriptions API
+  phrasing_intents:
+  - id: ListAppSubscriptions
+    intent: List a single application's subscriptions
+    question: Which API products has a particular application subscribed to?
+  - id: CreateAppSubscription
+    intent: Subscribe an application to an API product
+    question: How do I give an application access to a new API product?
+  - id: DeleteAppSubscription
+    intent: Remove an application's subscription to a product
+    question: Can I revoke an application's access to one API product by deleting its subscription?
+  - id: ListSubscriptions
+    intent: List all subscriptions across apps
+    question: Which subscriptions across all applications are still pending?
+  - id: DeleteSubscription
+    intent: Delete a subscription by ID
+    question: Can I delete a subscription by its ID without knowing which app it belongs to?
+  - id: SetSubscriptionMetadata
+    intent: Set rate limits and metadata on a subscription
+    question: Can I cap how many requests a subscription is allowed?
+  - id: SubscriptionAction
+    intent: Approve or reject a pending subscription
+    question: How do I approve a pending subscription so the app can start using the API?
+  - id: DeleteApplicationProductSubscription
+    intent: Revoke an application's access to an API product
+    question: How do I cut off an application's access to an API product in the portal?
+  phrasing_ops: 8
   slug: solo-io-subscriptions-api
 - baseURL: https://portal.example.com/v1
   baseurl_source: declared
   description: Team management endpoints
   name: Solo.io Teams API
+  phrasing_intents:
+  - id: ListTeams
+    intent: List all teams
+    question: Which teams exist in my organization?
+  - id: CreateTeam
+    intent: Create a team
+    question: How do I create a new team?
+  - id: GetTeam
+    intent: Get a team's details
+    question: Who are the members of a particular team?
+  - id: UpdateTeam
+    intent: Update a team's name and description
+    question: Can I rename a team or change its description?
+  - id: DeleteTeam
+    intent: Delete a team
+    question: How do I delete a team?
+  - id: ListTeamApps
+    intent: List a team's applications
+    question: Which applications belong to a team?
+  - id: CreateTeamApp
+    intent: Create an application for a team
+    question: How do I add a new application to a team?
+  - id: ListTeamMembers
+    intent: List a team's members with user details
+    question: Can I see each team member's user details in one call?
+  phrasing_ops: 18
   slug: solo-io-teams-api
 - baseURL: https://portal.example.com/v1
   baseurl_source: declared
   description: The User API from Solo.io — 1 operation(s) for user.
   name: Solo.io User API
+  phrasing_intents:
+  - id: GetCurrentUser
+    intent: Get the current user
+    question: Who am I logged in as on the Gloo Platform portal?
+  phrasing_ops: 1
   slug: solo-io-user-api
 - baseURL: https://portal.example.com/v1
   baseurl_source: declared
   description: User management endpoints
   name: Solo.io Users API
+  phrasing_intents:
+  - id: GetCurrentUser
+    intent: Get the current user
+    question: Who am I logged in as?
+  - id: UpdateCurrentUser
+    intent: Update the current user
+    question: How do I change my own user profile?
+  - id: ListUsers
+    intent: List all registered users
+    question: Who are all the users registered in the portal?
+  phrasing_ops: 3
   slug: solo-io-users-api
 - baseURL: https://portal.example.com/v1
   baseurl_source: declared
   description: The Webhooks API from Solo.io — 2 operation(s) for webhooks.
   name: Solo.io Webhooks API
+  phrasing_intents:
+  - id: process_prompts_request_post
+    intent: Screen a prompt before it reaches the LLM
+    question: How do I block or mask sensitive content in prompts before an LLM sees them?
+  - id: process_responses_response_post
+    intent: Screen an LLM response before the user sees it
+    question: Can I scrub sensitive content out of LLM responses before users get them?
+  phrasing_ops: 2
   slug: solo-io-webhooks-api
 - baseURL: https://portal.example.com/v1
   baseurl_source: declared
   description: The APIs API from Solo.io — 5 operation(s) for apis.
   name: Solo.io APIs API
+  phrasing_intents:
+  - id: ListAPIs
+    intent: List the APIs exposed in the developer portal
+    question: Which APIs does the developer portal expose to me?
+  - id: GetApiSchema
+    intent: Get an API's schema
+    question: How do I get the schema details for one API?
+  - id: GetUsagePlans
+    intent: List usage plans in the developer portal
+    question: What usage plans are available in the developer portal?
+  - id: ListAPIKeys
+    intent: List my API keys
+    question: Which API keys have I created?
+  - id: CreateAPIKey
+    intent: Create an API key for an API and usage plan
+    question: How do I generate an API key for a specific API and usage plan?
+  - id: DeleteAPIKey
+    intent: Delete my API key
+    question: How do I revoke an API key I no longer need?
+  phrasing_ops: 6
   slug: solo-io-apis-api
 artifact_total: 77
 asyncapis:
@@ -473,6 +694,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/solo-io-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/solo-io/fe-enterprise-agentgateway-workshop
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/solo-io/platform-portal-backstage-plugin-backend
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/solo-io/fe-enterprise-standalone-agentgateway-workshop
 crds:
 - name: solo io agentgateway agentgatewaybackends
   url: https://artifacts.apis.io/solo-io/crd/solo-io-agentgateway-agentgatewaybackends.yaml
@@ -613,12 +846,12 @@ overview: 'Solo.io publishes 5 API contracts, indexed on the [APIs.io](https://a
   The Solo.io catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Solo.io''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 60 more developer resources.'
+  Solo.io''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 63 more developer resources.'
 plans:
 - name: Solo.io Plans Pricing
   plan_count: 0
   slug: solo-io-plans-pricing
-random_paper: 4
+random_paper: 6
 rate_limits:
 - limit_count: 5
   name: Solo.io Rate Limits
@@ -637,7 +870,7 @@ rules:
   slug: solo-io-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 62.3
+  composite: 62.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -647,7 +880,7 @@ score:
       score: 31.4
       weight: 0.15
     - against: base
-      contribution: -3.71
+      contribution: -3.72
       facet: open_source
       score: 25.0
       weight: 0.1
@@ -657,9 +890,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 62.09
+    base: 62.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.34
+    uncapped: 62.43
   coverage:
     artifact_dirs: 47
     catalog_earned: 55.8
@@ -667,12 +900,12 @@ score:
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 59.6
     contract_governance: 28.0
     contract_quality: 65.2
-    developer_ergonomics: 78.6
+    developer_ergonomics: 79.1
     discoverability: 76.7
     operational_transparency: 54.8
   open_source:
@@ -694,8 +927,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

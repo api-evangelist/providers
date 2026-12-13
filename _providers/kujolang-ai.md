@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.5
-  scored_at: '2026-11-28'
+  score: 17.6
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Kujo provides a language and developer toolchain for building AI‑native software, with a reference API documented at the Kujo Docs reference page.
@@ -122,6 +124,54 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/kujolang
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kujolang/kujo-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kujolang/kujo-kiro
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kujolang/kujo-agents
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kujolang/paperclip
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kujolang/kujo-opencode
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kujolang/kujo-openclaw
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kujolang/kujo-hermes
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kujolang/kujo
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kujolang/mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kujolang/kujo-pi
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kujolang/kujo-gemini-cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kujolang/kujo-openai
 coverage:
   checked: '2026-11-14'
   detail: The only discovered OpenAPI spec is hosted at a localhost URL and does not belong to Kujo, and no other machine‑readable contract was found.
@@ -144,7 +194,7 @@ overview: 'Kujo is listed with 2 APIs on the [APIs.io](https://apis.io/) network
   The Kujo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Kujo''s developer surface includes changelog, getting-started guide, documentation, API reference, and 11 more developer resources.'
+  Kujo''s developer surface includes changelog, getting-started guide, documentation, API reference, and 23 more developer resources.'
 random_paper: 14
 rules:
 - authorship: generated
@@ -161,7 +211,7 @@ rules:
   slug: kujolang-ai-rules
 score:
   band: emerging
-  composite: 20.1
+  composite: 21.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -170,22 +220,22 @@ score:
       mean: 15.1
       score: 4.5
       weight: 0.15
-    base: 21.73
+    base: 22.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.14
+    uncapped: 21.24
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 12.2
-    developer_ergonomics: 35.7
+    developer_ergonomics: 41.2
     discoverability: 64.3
     operational_transparency: 19.0
   needs_work:
@@ -209,13 +259,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/kujolang-ai/kujolang-ai-2026-12-08T223550.png
 security:
 - kind: domain-security
   name: Kujo Domain Security

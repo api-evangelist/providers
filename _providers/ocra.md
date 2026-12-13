@@ -4,6 +4,6 @@ layout: provider
 name: ocra
 nav: Providers
 network: true
-random_paper: 5
+random_paper: 1
 slug: ocra
 ---

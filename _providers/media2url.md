@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-28'
+  score: 35.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -261,7 +263,7 @@ plans:
 - name: Media2URL Direct Media Delivery API Price Estimates
   plan_count: 0
   slug: media2url-price-estimates
-random_paper: 17
+random_paper: 5
 rate_limits:
 - limit_count: 32
   name: Media2URL Direct Media Delivery API Rate Limits
@@ -281,7 +283,7 @@ rules:
   slug: media2url-rules
 score:
   band: strong
-  composite: 55.8
+  composite: 56.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -290,9 +292,9 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 53.47
+    base: 53.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.77
+    uncapped: 55.97
   coverage:
     artifact_dirs: 29
     catalog_earned: 63.5
@@ -300,12 +302,12 @@ score:
     catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 59.5
+    developer_ergonomics: 60.5
     discoverability: 69.6
     operational_transparency: 50.0
   previous_composite: 55.8
@@ -319,8 +321,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

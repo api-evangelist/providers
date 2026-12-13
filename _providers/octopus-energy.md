@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,7 +37,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.5
-  scored_at: '2026-11-28'
+  score: 26.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -178,6 +180,88 @@ collections:
   name: Octopus Energy Public API
   slug: open-octopus-energy-public-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/octopus-energy/changelog/octopus-energy-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/octopus-energy-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/octopus-energy/rules/octopus-energy-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/octopus-energy-rules.yml
+- group: design
+  href: https://artifacts.apis.io/octopus-energy/rules/octopus-energy-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/octopus-energy-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/octopus-energy/vocabulary/octopus-energy-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/octopus-energy-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/octopus-energy/data-model/octopus-energy-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/octopus-energy-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/octopus-energy/conformance/octopus-energy-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/octopus-energy-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/octopus-energy/overlays/octopus-energy-consumption-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/octopus-energy-consumption-api-phrasing-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/octopus-energy/well-known/octopus-energy-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/octopus-energy-www-security.txt
+- group: auth
+  href: https://artifacts.apis.io/octopus-energy/well-known/octopus-energy-kraken-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/octopus-energy-kraken-security.txt
+- group: agent
+  href: https://artifacts.apis.io/octopus-energy/well-known/octopus-energy-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/octopus-energy-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/octopus-energy/hosts/octopus-energy-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/octopus-energy-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/octopus-energy/integrations/octopus-energy-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/octopus-energy-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/octopus-energy/vendors/octopus-energy-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/octopus-energy-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/octopus-energy/packages/octopus-energy-packages.yml
+  title: ''
+  type: Packages
+  url: packages/octopus-energy-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://octopus.energy/policies/terms-of-use/
+- group: start
+  title: ''
+  type: Login
+  url: https://octopus.energy/login/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://octopus.energy/blog/intelligent-go-faqs/octopus-charge-setup/
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -463,7 +547,7 @@ overview: 'Octopus Energy publishes 1 API contract, indexed on the [APIs.io](htt
   The Octopus Energy catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Octopus Energy''s developer surface includes authentication, developer portal, documentation, changelog, signup flow, support, engineering blog, and 45 more developer resources.'
+  Octopus Energy''s developer surface includes changelog, getting-started guide, authentication, developer portal, documentation, signup flow, support, and 62 more developer resources.'
 plans:
 - name: Octopus Energy Plans Pricing
   plan_count: 2
@@ -499,32 +583,32 @@ rules:
   slug: octopus-energy-rules
 score:
   band: developing
-  composite: 45.5
+  composite: 49.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.34
+      contribution: 1.83
       facet: regulatory
       mean: 13.2
-      score: 22.1
+      score: 25.4
       weight: 0.15
-    base: 44.16
+    base: 47.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.5
+    uncapped: 49.57
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 58.5
+    artifact_dirs: 36
+    catalog_earned: 63.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 56.5
+    catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.1
   facets:
-    access_clarity: 27.7
-    contract_governance: 13.6
+    access_clarity: 36.2
+    contract_governance: 31.8
     contract_quality: 66.8
-    developer_ergonomics: 48.8
-    discoverability: 58.9
+    developer_ergonomics: 41.9
+    discoverability: 69.6
     operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -537,19 +621,21 @@ score:
   previous_composite: 45.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 22.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 25.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

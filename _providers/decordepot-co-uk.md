@@ -125,7 +125,7 @@ overview: 'Decor Depot is listed with 1 API on the [APIs.io](https://apis.io/) n
 
 
   Decor Depot''s developer surface includes authentication, documentation, API reference, and 17 more developer resources.'
-random_paper: 3
+random_paper: 21
 security:
 - kind: authentication
   name: Decor Depot Authentication

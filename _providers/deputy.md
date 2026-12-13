@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-28'
+  score: 35.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 878
   human_in_the_loop: 10
@@ -4330,8 +4332,36 @@ apis:
     question: What type and API name does a custom field have?
   phrasing_ops: 16
   slug: deputy-custom-field-api
-artifact_total: 307
+artifact_total: 547
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.deputy.com/terms
+- group: commercial
+  href: https://artifacts.apis.io/deputy/finops/deputy-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/deputy-finops.yml
+- group: agent
+  href: https://artifacts.apis.io/deputy/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/deputy/conventions/deputy-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/deputy-conventions.yml
+- group: other
+  href: https://artifacts.apis.io/deputy/overlays/deputy-access-management-employee-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/deputy-access-management-employee-api-phrasing-overlay.yaml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.deputy.com/
 - group: commercial
   href: https://artifacts.apis.io/deputy/plans/deputy-plans-pricing.yml
   title: ''
@@ -4493,10 +4523,6 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.deputy.com/privacy-policy
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.deputy.com/terms-of-service
 - group: build
   title: ''
   type: GitHubOrganization
@@ -4599,6 +4625,9 @@ json_schemas:
 - name: Audit pay recalculation response
   property_count: 2
   slug: deputy-audit-pay-recalculation-pay-recalculation-response
+- name: AuthorizationCodeGenerateAuthorizationCodeForPartnerUserResponse
+  property_count: 2
+  slug: deputy-authorization-code-generate-authorization-code-for-partner-user-response
 - name: AvailabilityDeleteResponse
   property_count: 1
   slug: deputy-availability-delete-response
@@ -4617,6 +4646,27 @@ json_schemas:
 - name: BusinessDetailsUpdateBusinessDetailsResponse
   property_count: 2
   slug: deputy-business-details-update-business-details-response
+- name: BusinessSettingGetAllVisibleEmployeeRolesIncludeAdvisorResponse
+  property_count: 2
+  slug: deputy-business-setting-get-all-visible-employee-roles-include-advisor-response
+- name: BusinessSettingGetAllVisibleEmployeeRolesResponse
+  property_count: 2
+  slug: deputy-business-setting-get-all-visible-employee-roles-response
+- name: BusinessSettingGetEmployeeRoleIdsForPrivilegeNameResponse
+  property_count: 2
+  slug: deputy-business-setting-get-employee-role-ids-for-privilege-name-response
+- name: BusinessSettingGetEmployeeRoleIDsWithTwoFAEnforcedResponse
+  property_count: 2
+  slug: deputy-business-setting-get-employee-role-ids-with-two-faenforced-response
+- name: BusinessSettingGetSettingResponse
+  property_count: 2
+  slug: deputy-business-setting-get-setting-response
+- name: BusinessSettingSaveSettingResponse
+  property_count: 1
+  slug: deputy-business-setting-save-setting-response
+- name: BusinessSettingTemplateResponse
+  property_count: 2
+  slug: deputy-business-setting-template-response
 - name: Category
   property_count: 9
   slug: deputy-category
@@ -4650,6 +4700,12 @@ json_schemas:
 - name: Country
   property_count: 12
   slug: deputy-country
+- name: CreateFileRequestCreateFileRequestBody
+  property_count: 5
+  slug: deputy-create-file-request-create-file-request-body
+- name: CreateFileResponse
+  property_count: 2
+  slug: deputy-create-file-response
 - name: CreateaDepartmentRequest
   property_count: 7
   slug: deputy-createa-department-request
@@ -4665,21 +4721,192 @@ json_schemas:
 - name: CustomFieldsGetResponse
   property_count: 2
   slug: deputy-custom-fields-get-response
+- name: EmbeddedReportsGetUsersByPermissionResponse
+  property_count: 2
+  slug: deputy-embedded-reports-get-users-by-permission-response
+- name: EmbeddedReportsListHomeFolderWorkbooksResponse
+  property_count: 2
+  slug: deputy-embedded-reports-list-home-folder-workbooks-response
+- name: EmbeddedReportsListSharedWithMeWorkbooksResponse
+  property_count: 2
+  slug: deputy-embedded-reports-list-shared-with-me-workbooks-response
+- name: EmbeddedReportsRemoveSharedWorkbookAccessRequest
+  property_count: 2
+  slug: deputy-embedded-reports-remove-shared-workbook-access-request
+- name: EmbeddedReportsUpdateTenantDataOnSigmaResponse
+  property_count: 2
+  slug: deputy-embedded-reports-update-tenant-data-on-sigma-response
+- name: EmployeeAgreementAreaRate
+  property_count: 11
+  slug: deputy-employee-agreement-area-rate
+- name: Create an employee agreement response
+  property_count: 2
+  slug: deputy-employee-agreement-create-response
+- name: Delete an employee agreement response
+  property_count: 1
+  slug: deputy-employee-agreement-delete-response
+- name: Get an employee agreement response
+  property_count: 2
+  slug: deputy-employee-agreement-get-response
+- name: EmployeeAgreementHistory
+  property_count: 20
+  slug: deputy-employee-agreement-history
+- name: Get list of employee agreement response
+  property_count: 3
+  slug: deputy-employee-agreement-list-response
 - name: EmployeeAgreement
   property_count: 32
   slug: deputy-employee-agreement
+- name: Update an employee agreement response
+  property_count: 2
+  slug: deputy-employee-agreement-update-response
+- name: EmployeeAppraisal
+  property_count: 13
+  slug: deputy-employee-appraisal
+- name: EmployeeAvailability
+  property_count: 14
+  slug: deputy-employee-availability
+- name: EmployeeContractedHours
+  property_count: 12
+  slug: deputy-employee-contracted-hours
+- name: EmployeeContractedHoursShift
+  property_count: 16
+  slug: deputy-employee-contracted-hours-shift
+- name: EmployeeDataFixDataSetEffectiveDateRequest
+  property_count: 1
+  slug: deputy-employee-data-fix-data-set-effective-date-request
+- name: EmployeeDataFixDataSetEffectiveDateResponse
+  property_count: 1
+  slug: deputy-employee-data-fix-data-set-effective-date-response
+- name: EmployeeDataFixDataSyncEmployeeAgreementCompanyRequest
+  property_count: 1
+  slug: deputy-employee-data-fix-data-sync-employee-agreement-company-request
+- name: input/output messages for workplace agreement sync
+  property_count: 1
+  slug: deputy-employee-data-fix-data-sync-workplace-agreement-request
+- name: EmployeeDataFixDataUpdateWorkplaceAgreementRequest
+  property_count: 1
+  slug: deputy-employee-data-fix-data-update-workplace-agreement-request
+- name: EmployeeDataFixDataUpdateWorkplaceAgreementResponse
+  property_count: 2
+  slug: deputy-employee-data-fix-data-update-workplace-agreement-response
+- name: EmployeeHistory
+  property_count: 24
+  slug: deputy-employee-history
+- name: EmployeeOnboardingCallbackStoreOnboardingIdRequestData
+  property_count: 1
+  slug: deputy-employee-onboarding-callback-store-onboarding-id-request-data
+- name: EmployeeOnboardingCallbackStoreOnboardingIdResponse
+  property_count: 2
+  slug: deputy-employee-onboarding-callback-store-onboarding-id-response
+- name: EmployeeOnboardingExportListEmployeesByDateRangeRequestData
+  property_count: 3
+  slug: deputy-employee-onboarding-export-list-employees-by-date-range-request-data
+- name: EmployeeOnboardingExportListEmployeesByDateRangeResponse
+  property_count: 2
+  slug: deputy-employee-onboarding-export-list-employees-by-date-range-response
+- name: EmployeeOnboardingExportOnboardingExportResponse
+  property_count: 3
+  slug: deputy-employee-onboarding-export-onboarding-export-response
+- name: EmployeeOnboardingListOnboardingStatusResponse
+  property_count: 2
+  slug: deputy-employee-onboarding-list-onboarding-status-response
+- name: EmployeeOnboardingUsageGetCountRemainingPromoUsagesResponse
+  property_count: 2
+  slug: deputy-employee-onboarding-usage-get-count-remaining-promo-usages-response
+- name: EmployeePaycycleReturn
+  property_count: 13
+  slug: deputy-employee-paycycle-return
+- name: EmployeePaycycle
+  property_count: 22
+  slug: deputy-employee-paycycle
+- name: Get list of employee preferences response
+  property_count: 3
+  slug: deputy-employee-preferences-list-response
+- name: Get employee profile response
+  property_count: 2
+  slug: deputy-employee-profile-get-response
+- name: EmployeeProfileHistoryGetResponse
+  property_count: 4
+  slug: deputy-employee-profile-history-get-response
+- name: Get list of employee profile response
+  property_count: 3
+  slug: deputy-employee-profile-list-response
+- name: EmployeeProfileRetrieveEmployeeProfileByIdsAndCustomFiltersRequest
+  property_count: 7
+  slug: deputy-employee-profile-retrieve-employee-profile-by-ids-and-custom-filters-request
+- name: EmployeeProfileRetrieveEmployeeProfileByIdsAndCustomFiltersResponse
+  property_count: 3
+  slug: deputy-employee-profile-retrieve-employee-profile-by-ids-and-custom-filters-response
 - name: EmployeeRateGetEmployeeRateByContractResponse
   property_count: 3
   slug: deputy-employee-rate-get-employee-rate-by-contract-response
+- name: EmployeeRole
+  property_count: 10
+  slug: deputy-employee-role
+- name: EmployeeSalaryOpunitCosting
+  property_count: 15
+  slug: deputy-employee-salary-opunit-costing
 - name: Employee
   property_count: 49
   slug: deputy-employee
+- name: AggregateResponse
+  property_count: 2
+  slug: deputy-employee-sentiment-aggregate-response
+- name: CheckResponse
+  property_count: 2
+  slug: deputy-employee-sentiment-check-response
+- name: Create an employee sentiment response
+  property_count: 2
+  slug: deputy-employee-sentiment-create-response
+- name: GetSettingsResponse is the response for getting shift pulse settings
+  property_count: 2
+  slug: deputy-employee-sentiment-get-settings-response
+- name: Get weekly employee sentiment aggregated response
+  property_count: 2
+  slug: deputy-employee-sentiment-get-weekly-aggregated-response
+- name: Get an employee standard day hours response
+  property_count: 2
+  slug: deputy-employee-standard-day-get-response
+- name: EmployeeWorkplace
+  property_count: 15
+  slug: deputy-employee-workplace
 - name: List of employee IDs to get shift statuses for
   property_count: 1
   slug: deputy-employees-shift-status-get-statuses-request-data
 - name: Represents the response object displayed to the client
   property_count: 2
   slug: deputy-employees-shift-status-get-statuses-response
+- name: Get employment condition response
+  property_count: 2
+  slug: deputy-employment-condition-get-response
+- name: Get list of employment conditions response
+  property_count: 2
+  slug: deputy-employment-condition-list-response
+- name: EmploymentCondition
+  property_count: 19
+  slug: deputy-employment-condition
+- name: EmploymentContractConfig
+  property_count: 10
+  slug: deputy-employment-contract-config
+- name: EmploymentContractLeaveRules
+  property_count: 16
+  slug: deputy-employment-contract-leave-rules
+- name: EmploymentContract
+  property_count: 26
+  slug: deputy-employment-contract
+- name: Event
+  property_count: 11
+  slug: deputy-event
+- name: FlagRecordGetResponse
+  property_count: 2
+  slug: deputy-flag-record-get-response
+- name: FlagRecordListResponse
+  property_count: 2
+  slug: deputy-flag-record-list-response
+- name: FlagRecordToggleByTagResponse
+  property_count: 2
+  slug: deputy-flag-record-toggle-by-tag-response
 - name: GenericReportCreateRequestData
   property_count: 5
   slug: deputy-generic-report-create-request-data
@@ -4692,6 +4919,21 @@ json_schemas:
 - name: GenericReportUrlResponse
   property_count: 2
   slug: deputy-generic-report-url-response
+- name: Geo
+  property_count: 16
+  slug: deputy-geo
+- name: GetEmployeeIdsWithPrivilegeResponse
+  property_count: 2
+  slug: deputy-get-employee-ids-with-privilege-response
+- name: GetPermissionResponse
+  property_count: 2
+  slug: deputy-get-permission-response
+- name: GetProductSubscriptionResponse
+  property_count: 3
+  slug: deputy-get-product-subscription-response
+- name: GetUserIdsWithPrivilegeResponse
+  property_count: 2
+  slug: deputy-get-user-ids-with-privilege-response
 - name: HrExportExportHrBulkDataResponse
   property_count: 3
   slug: deputy-hr-export-export-hr-bulk-data-response
@@ -4701,12 +4943,291 @@ json_schemas:
 - name: HrExportExportHrPayDetailsDataResponse
   property_count: 2
   slug: deputy-hr-export-export-hr-pay-details-data-response
+- name: Journal
+  property_count: 9
+  slug: deputy-journal
+- name: Kiosk
+  property_count: 15
+  slug: deputy-kiosk
+- name: LaborModelRuleBulkDeleteRequest
+  property_count: 2
+  slug: deputy-labor-model-rule-bulk-delete-request
+- name: LaborModelRuleCopyToLocationsRequest
+  property_count: 4
+  slug: deputy-labor-model-rule-copy-to-locations-request
+- name: LaborModelRuleCreateRequest
+  property_count: 2
+  slug: deputy-labor-model-rule-create-request
+- name: LaborModelRuleCreateResponse
+  property_count: 2
+  slug: deputy-labor-model-rule-create-response
+- name: LaborModelRuleEditRequest
+  property_count: 3
+  slug: deputy-labor-model-rule-edit-request
+- name: LaborModelRunRequest
+  property_count: 3
+  slug: deputy-labor-model-run-request
+- name: LeaveAbsenceValidateLeaveAbsenceRequest
+  property_count: 2
+  slug: deputy-leave-absence-validate-leave-absence-request
+- name: LeaveAbsenceValidateLeaveAbsenceResponse
+  property_count: 2
+  slug: deputy-leave-absence-validate-leave-absence-response
+- name: LeaveAccrualAgreedHoursRecalculationPreviewRequest
+  property_count: 1
+  slug: deputy-leave-accrual-agreed-hours-recalculation-preview-request
+- name: LeaveAccrualAgreedHoursRecalculationPreviewResponse
+  property_count: 2
+  slug: deputy-leave-accrual-agreed-hours-recalculation-preview-response
+- name: ReleaseForHireDate response
+  property_count: 1
+  slug: deputy-leave-accrual-release-for-hire-date-response
+- name: LeaveAccrual
+  property_count: 16
+  slug: deputy-leave-accrual
+- name: LeaveAuditLogListAuditLogsResponse
+  property_count: 3
+  slug: deputy-leave-audit-log-list-audit-logs-response
+- name: LeaveBalanceCreateLeaveBalanceRequest
+  property_count: 1
+  slug: deputy-leave-balance-create-leave-balance-request
+- name: LeaveBalanceCreateLeaveBalanceResponse
+  property_count: 1
+  slug: deputy-leave-balance-create-leave-balance-response
+- name: LeaveBalanceGetLeaveBalancesResponse
+  property_count: 11
+  slug: deputy-leave-balance-get-leave-balances-response
+- name: LeaveBalanceListLeaveBalancesForEmployeeResponse
+  property_count: 1
+  slug: deputy-leave-balance-list-leave-balances-for-employee-response
+- name: Get leaveConfig response
+  property_count: 2
+  slug: deputy-leave-config-get-leave-config-response
+- name: Set leave config request
+  property_count: 2
+  slug: deputy-leave-config-set-leave-config-request
+- name: Set leave config response
+  property_count: 2
+  slug: deputy-leave-config-set-leave-config-response
 - name: Bulk assigning leave rule to employees response
   property_count: 1
   slug: deputy-leave-entitlements-add-leave-entitlement-to-employees-response
+- name: Get employee entitlements by employeeIDs response
+  property_count: 2
+  slug: deputy-leave-entitlements-get-employee-entitlements-by-employees-response
+- name: Get employee leave entitlements response
+  property_count: 2
+  slug: deputy-leave-entitlements-get-employee-leave-entitlements-response
+- name: LeaveEntitlementsGetEntitledEmployeesByLeaveRuleResponse
+  property_count: 2
+  slug: deputy-leave-entitlements-get-entitled-employees-by-leave-rule-response
+- name: LeaveEntitlementsLeaveEntitlementsBulkActionResponse
+  property_count: 2
+  slug: deputy-leave-entitlements-leave-entitlements-bulk-action-response
+- name: LeaveEntitlementsRemediationEntitlementRemediationAction
+  property_count: 1
+  slug: deputy-leave-entitlements-remediation-entitlement-remediation-action
+- name: LeaveEntitlementsRemediationGetEntitlementRemediationFileDownloadLinkResponse
+  property_count: 2
+  slug: deputy-leave-entitlements-remediation-get-entitlement-remediation-file-download-link-response
+- name: LeaveEntitlementsRemediationGetEntitlementRemediationStatusResponse
+  property_count: 2
+  slug: deputy-leave-entitlements-remediation-get-entitlement-remediation-status-response
+- name: LeaveEntitlementsRemediationSetEntitlementRemediationActionTypeResponse
+  property_count: 1
+  slug: deputy-leave-entitlements-remediation-set-entitlement-remediation-action-type-response
+- name: SoftDeletedLeaveExtension response
+  property_count: 2
+  slug: deputy-leave-extension-soft-deleted-leave-extensions-response
+- name: Get Adoption Status response
+  property_count: 2
+  slug: deputy-leave-feature-set-get-adoption-status-response
+- name: Get leave feature set status response
+  property_count: 2
+  slug: deputy-leave-feature-set-get-leave-feature-set-status-response
+- name: Set Adoption Status request
+  property_count: 1
+  slug: deputy-leave-feature-set-set-leave-adoption-status-request
+- name: Set Adoption Status response
+  property_count: 1
+  slug: deputy-leave-feature-set-set-leave-adoption-status-response
+- name: Set leave feature set suggestion status request
+  property_count: 2
+  slug: deputy-leave-feature-set-set-suggestion-status-request
+- name: Set leave feature set suggestion status response
+  property_count: 2
+  slug: deputy-leave-feature-set-set-suggestion-status-response
+- name: Get LeaveLocationSettings response
+  property_count: 3
+  slug: deputy-leave-location-settings-get-leave-location-settings-response
+- name: ExportLeaveBalances response
+  property_count: 2
+  slug: deputy-leave-migration-export-leave-balances-response
+- name: ExportLeaveRules response
+  property_count: 2
+  slug: deputy-leave-migration-export-leave-rules-response
+- name: GetSoftDeletedLeaveExtension response
+  property_count: 2
+  slug: deputy-leave-migration-get-soft-deleted-leave-extensions-response
+- name: GetStatus response
+  property_count: 2
+  slug: deputy-leave-migration-get-status-response
+- name: SetStatus response
+  property_count: 1
+  slug: deputy-leave-migration-set-status-response
+- name: Start response
+  property_count: 1
+  slug: deputy-leave-migration-start-response
+- name: GetLeaveNonWorkingDays response
+  property_count: 3
+  slug: deputy-leave-non-working-days-get-leave-non-working-days-response
+- name: LeavePayLine
+  property_count: 19
+  slug: deputy-leave-pay-line
+- name: LeavePayRuleCountPayRulesByLeaveRuleIdResponse
+  property_count: 2
+  slug: deputy-leave-pay-rule-count-pay-rules-by-leave-rule-id-response
+- name: LeaveReferencePeriodLeaveReferencePeriodResponse
+  property_count: 5
+  slug: deputy-leave-reference-period-leave-reference-period-response
+- name: LeaveRulesListToilLeaveRulesResponse
+  property_count: 2
+  slug: deputy-leave-rules-list-toil-leave-rules-response
+- name: LeaveRules
+  property_count: 33
+  slug: deputy-leave-rules
+- name: Leave
+  property_count: 25
+  slug: deputy-leave
+- name: Endpoint responsible for updating a list of Levels, including creating/editing/deleting levels
+  property_count: 3
+  slug: deputy-level-batch-save-request
+- name: LevelBatchSaveResponse
+  property_count: 2
+  slug: deputy-level-batch-save-response
+- name: LevelCreateResponse
+  property_count: 2
+  slug: deputy-level-create-response
+- name: LevelGetByIdResponse
+  property_count: 2
+  slug: deputy-level-get-by-id-response
+- name: LevelGetEmployeesByLevelIdResponse
+  property_count: 2
+  slug: deputy-level-get-employees-by-level-id-response
+- name: LevelUpdateDetail
+  property_count: 4
+  slug: deputy-level-update-detail
+- name: Get location profile response
+  property_count: 2
+  slug: deputy-location-profile-get-response
+- name: Get list of location profile response
+  property_count: 3
+  slug: deputy-location-profile-list-response
+- name: Unarchive location request
+  property_count: 1
+  slug: deputy-location-profile-unarchive-request
+- name: Unarchive location response
+  property_count: 2
+  slug: deputy-location-profile-unarchive-response
+- name: Update business number of location profile response
+  property_count: 2
+  slug: deputy-location-profile-update-address-response
+- name: Update business number of location profile response
+  property_count: 2
+  slug: deputy-location-profile-update-business-number-response
+- name: LocationSettingFetchRequestData
+  property_count: 3
+  slug: deputy-location-setting-fetch-request-data
+- name: Get list of location setting response
+  property_count: 2
+  slug: deputy-location-setting-fetch-response
+- name: LocationSettingKeyValueFetchRequestData
+  property_count: 2
+  slug: deputy-location-setting-key-value-fetch-request-data
+- name: Get list of location setting response
+  property_count: 2
+  slug: deputy-location-setting-key-value-fetch-response
+- name: Memo
+  property_count: 16
+  slug: deputy-memo
+- name: MetricsBudgetStatusRequest
+  property_count: 3
+  slug: deputy-metrics-budget-status-request
+- name: MetricsBudgetStatusResponse
+  property_count: 3
+  slug: deputy-metrics-budget-status-response
+- name: MetricsDeleteRequest
+  property_count: 4
+  slug: deputy-metrics-delete-request
+- name: MetricsDownloadResponse
+  property_count: 2
+  slug: deputy-metrics-download-response
+- name: MetricsUpsertRequest
+  property_count: 1
+  slug: deputy-metrics-upsert-request
+- name: MetricsUpsertResponse
+  property_count: 2
+  slug: deputy-metrics-upsert-response
+- name: modelLoadTemplatePayload
+  property_count: 6
+  slug: deputy-model-load-template-payload
+- name: modelPublishingStatus
+  property_count: 8
+  slug: deputy-model-publishing-status
+- name: modelSigmaTenantData
+  property_count: 2
+  slug: deputy-model-sigma-tenant-data
+- name: OnboardingDashboardGetEmbedOnboardingStatusResponse
+  property_count: 2
+  slug: deputy-onboarding-dashboard-get-embed-onboarding-status-response
+- name: OnboardingDashboardGetOnboardingDashboardResponse
+  property_count: 3
+  slug: deputy-onboarding-dashboard-get-onboarding-dashboard-response
+- name: OnboardingDashboardPerformEmbedOnboardingActionResponse
+  property_count: 2
+  slug: deputy-onboarding-dashboard-perform-embed-onboarding-action-response
+- name: OnboardingDashboardUpdateOnboardingDashboardResponse
+  property_count: 2
+  slug: deputy-onboarding-dashboard-update-onboarding-dashboard-response
+- name: OnboardingDashboardUpdateOnboardingRouteResponse
+  property_count: 2
+  slug: deputy-onboarding-dashboard-update-onboarding-route-response
+- name: OnboardingGamificationCompleteGamificationTaskResponse
+  property_count: 2
+  slug: deputy-onboarding-gamification-complete-gamification-task-response
+- name: OnboardingGamificationGetGamificationStatusResponse
+  property_count: 2
+  slug: deputy-onboarding-gamification-get-gamification-status-response
+- name: OperationalUnit
+  property_count: 23
+  slug: deputy-operational-unit
+- name: PartnerEmployeesImportTrackerResponse
+  property_count: 2
+  slug: deputy-partner-employees-import-tracker-response
+- name: PartnerEmployeesListResponse
+  property_count: 3
+  slug: deputy-partner-employees-list-response
+- name: PayCalendarsAssignEmployeesRequest
+  property_count: 4
+  slug: deputy-pay-calendars-assign-employees-request
+- name: PayCalendarsListAssignedEmployeesResponse
+  property_count: 4
+  slug: deputy-pay-calendars-list-assigned-employees-response
+- name: PayCalendarsListPayPeriodsResponse
+  property_count: 2
+  slug: deputy-pay-calendars-list-pay-periods-response
+- name: PayCalendarsListResponse
+  property_count: 3
+  slug: deputy-pay-calendars-list-response
+- name: PayCalendarsSearchAssignedEmployeesResponse
+  property_count: 3
+  slug: deputy-pay-calendars-search-assigned-employees-response
 - name: PayComparisonSubmitReportRequest
   property_count: 14
   slug: deputy-pay-comparison-submit-report-request
+- name: PayPeriod
+  property_count: 8
+  slug: deputy-pay-period
 - name: Get latest active version of pay policy response
   property_count: 2
   slug: deputy-pay-policy-latest-version-get-latest-version-response
@@ -4716,18 +5237,138 @@ json_schemas:
 - name: PayRules
   property_count: 38
   slug: deputy-pay-rules
+- name: Create Template response
+  property_count: 2
+  slug: deputy-payroll-export-templates-create-response
+- name: Delete Template response
+  property_count: 1
+  slug: deputy-payroll-export-templates-delete-response
+- name: Get Template response
+  property_count: 2
+  slug: deputy-payroll-export-templates-get-response
+- name: Get all Templates response
+  property_count: 3
+  slug: deputy-payroll-export-templates-list-response
+- name: Update Template response
+  property_count: 2
+  slug: deputy-payroll-export-templates-update-response
+- name: PeopleListCompaniesResponse
+  property_count: 1
+  slug: deputy-people-list-companies-response
+- name: PeopleListContractsResponse
+  property_count: 1
+  slug: deputy-people-list-contracts-response
+- name: GetAddOnProductsResponse
+  property_count: 3
+  slug: deputy-product-add-ons-get-add-on-products-response
+- name: ProductAddOnsSubscribeAddOnProductRequestData
+  property_count: 3
+  slug: deputy-product-add-ons-subscribe-add-on-product-request-data
+- name: SubscribeAddOnProduct response
+  property_count: 1
+  slug: deputy-product-add-ons-subscribe-add-on-product-response
+- name: ProductSubscriptionDowngradeJobRequest
+  property_count: 1
+  slug: deputy-product-subscription-downgrade-job-request
+- name: PublicHoliday
+  property_count: 7
+  slug: deputy-public-holiday
+- name: PublishPreviewPreviewRequest
+  property_count: 5
+  slug: deputy-publish-preview-preview-request
+- name: PublishPreviewPublishPreviewResponse
+  property_count: 2
+  slug: deputy-publish-preview-publish-preview-response
 - name: QueryRequest
   property_count: 5
   slug: deputy-query-request
+- name: Create Reaction response
+  property_count: 2
+  slug: deputy-reaction-create-response
+- name: ReactionDeleteResponse
+  property_count: 1
+  slug: deputy-reaction-delete-response
+- name: Get widget data response
+  property_count: 2
+  slug: deputy-recent-payslips-widget-get-recent-payslip-widget-response
+- name: ReferralGetResponse
+  property_count: 2
+  slug: deputy-referral-get-response
+- name: RemediationRemediationResponse
+  property_count: 1
+  slug: deputy-remediation-remediation-response
 - name: Export ScheduleTimesheetSales report request
   property_count: 4
   slug: deputy-report-export-schedule-timesheet-sales-request
 - name: Export ScheduleTimesheetSales report response
   property_count: 2
   slug: deputy-report-export-schedule-timesheet-sales-response
+- name: RosterOpen
+  property_count: 13
+  slug: deputy-roster-open
 - name: Roster
   property_count: 39
   slug: deputy-roster
+- name: RosterSwap
+  property_count: 13
+  slug: deputy-roster-swap
+- name: RosterTemplate
+  property_count: 12
+  slug: deputy-roster-template
+- name: SalesData
+  property_count: 15
+  slug: deputy-sales-data
+- name: Response for getLate endpoint
+  property_count: 3
+  slug: deputy-schedule-agent-get-late-response
+- name: ScheduleAgentUpsertShiftsRequestUpsertData
+  property_count: 2
+  slug: deputy-schedule-agent-upsert-shifts-request-upsert-data
+- name: ScheduleAgentUpsertShiftsResponse
+  property_count: 3
+  slug: deputy-schedule-agent-upsert-shifts-response
+- name: ScheduleConsentCreateBulkConsentsRequestData
+  property_count: 1
+  slug: deputy-schedule-consent-create-bulk-consents-request-data
+- name: ScheduleConsentCreateBulkConsentsResponse
+  property_count: 2
+  slug: deputy-schedule-consent-create-bulk-consents-response
+- name: ScheduleFiltersRequest
+  property_count: 2
+  slug: deputy-schedule-filters-request
+- name: ScheduleFiltersResponse
+  property_count: 2
+  slug: deputy-schedule-filters-response
+- name: Schedule
+  property_count: 18
+  slug: deputy-schedule
+- name: ScheduleShiftCheckConsentRequestData
+  property_count: 2
+  slug: deputy-schedule-shift-check-consent-request-data
+- name: ScheduleShiftCheckConsentResponse
+  property_count: 2
+  slug: deputy-schedule-shift-check-consent-response
+- name: ScheduleShiftToggleMicroSchedulingRequestData
+  property_count: 1
+  slug: deputy-schedule-shift-toggle-micro-scheduling-request-data
+- name: ScheduleShiftToggleMicroSchedulingResponse
+  property_count: 1
+  slug: deputy-schedule-shift-toggle-micro-scheduling-response
+- name: ScheduleTemplateBulkDeleteTemplateRequestData
+  property_count: 1
+  slug: deputy-schedule-template-bulk-delete-template-request-data
+- name: ScheduleTemplateBulkDeleteTemplateResponse
+  property_count: 2
+  slug: deputy-schedule-template-bulk-delete-template-response
+- name: ScheduleTemplateCreateTemplateRequestData
+  property_count: 10
+  slug: deputy-schedule-template-create-template-request-data
+- name: ScheduleTemplateCreateTemplateResponse
+  property_count: 1
+  slug: deputy-schedule-template-create-template-response
+- name: ScheduleTemplateLoadTemplateResponse
+  property_count: 2
+  slug: deputy-schedule-template-load-template-response
 - name: SearchforEmploymentContractLeaveRulesRequest
   property_count: 1
   slug: deputy-searchfor-employment-contract-leave-rules-request
@@ -4746,6 +5387,12 @@ json_schemas:
 - name: SearchforanEmploymentContractRequest
   property_count: 1
   slug: deputy-searchforan-employment-contract-request
+- name: List session history a.k.a system log response
+  property_count: 3
+  slug: deputy-session-history-list-response
+- name: Session
+  property_count: 10
+  slug: deputy-session
 - name: SetawardforemployeeRequest
   property_count: 3
   slug: deputy-setawardforemployee-request
@@ -4758,6 +5405,78 @@ json_schemas:
 - name: ShiftBidBidApproveResponse
   property_count: 2
   slug: deputy-shift-bid-bid-approve-response
+- name: ShiftOffersResetOfferRequestData
+  property_count: 3
+  slug: deputy-shift-offers-reset-offer-request-data
+- name: ShiftOffersResetOfferResponse
+  property_count: 2
+  slug: deputy-shift-offers-reset-offer-response
+- name: ShiftOffersSendOfferRequestData
+  property_count: 5
+  slug: deputy-shift-offers-send-offer-request-data
+- name: ShiftOffersSendOfferResponse
+  property_count: 3
+  slug: deputy-shift-offers-send-offer-response
+- name: ShiftSuggestionRequestData
+  property_count: 9
+  slug: deputy-shift-suggestion-request-data
+- name: ShiftSuggestionResponse
+  property_count: 3
+  slug: deputy-shift-suggestion-response
+- name: ShiftSwapSwapConfirmRequestData
+  property_count: 5
+  slug: deputy-shift-swap-swap-confirm-request-data
+- name: ShiftSwapSwapDeclineRequestData
+  property_count: 4
+  slug: deputy-shift-swap-swap-decline-request-data
+- name: ShiftSwapSwapPendingApprovalRequestData
+  property_count: 4
+  slug: deputy-shift-swap-swap-pending-approval-request-data
+- name: ShiftSwapSwapPendingResponse
+  property_count: 3
+  slug: deputy-shift-swap-swap-pending-response
+- name: ShiftSwapSwapRecommendationRequestData
+  property_count: 5
+  slug: deputy-shift-swap-swap-recommendation-request-data
+- name: ShiftSwapSwapRecommendationResponse
+  property_count: 3
+  slug: deputy-shift-swap-swap-recommendation-response
+- name: ShiftTemplate
+  property_count: 16
+  slug: deputy-shift-template
+- name: SmsLog
+  property_count: 9
+  slug: deputy-sms-log
+- name: State
+  property_count: 10
+  slug: deputy-state
+- name: StressProfile
+  property_count: 11
+  slug: deputy-stress-profile
+- name: SystemUsageBalance
+  property_count: 8
+  slug: deputy-system-usage-balance
+- name: SystemUsageTracking
+  property_count: 14
+  slug: deputy-system-usage-tracking
+- name: TaskGroup
+  property_count: 17
+  slug: deputy-task-group
+- name: TaskGroupSetup
+  property_count: 15
+  slug: deputy-task-group-setup
+- name: TaskOpunitConfig
+  property_count: 16
+  slug: deputy-task-opunit-config
+- name: Task
+  property_count: 29
+  slug: deputy-task
+- name: TaskSetup
+  property_count: 28
+  slug: deputy-task-setup
+- name: Team
+  property_count: 7
+  slug: deputy-team
 - name: Timesheet model
   property_count: 50
   slug: deputy-tenanttimesheetv2model-timesheet
@@ -4773,6 +5492,12 @@ json_schemas:
 - name: Response for updating an employee role
   property_count: 3
   slug: deputy-v2-access-management-update-role-response
+- name: v2AlsoWorkingResponse
+  property_count: 2
+  slug: deputy-v2-also-working-response
+- name: v2GetIncommingOfferResponse
+  property_count: 2
+  slug: deputy-v2-get-incomming-offer-response
 - name: Area profile
   property_count: 18
   slug: deputy-v2model-area-profile
@@ -4785,6 +5510,15 @@ json_schemas:
 - name: Leave Request
   property_count: 19
   slug: deputy-v2model-leave-request
+- name: v2modelPayCalendar
+  property_count: 14
+  slug: deputy-v2model-pay-calendar
+- name: Payroll Export Templates
+  property_count: 8
+  slug: deputy-v2model-payroll-export-templates
+- name: Reaction
+  property_count: 7
+  slug: deputy-v2model-reaction
 jsonld:
 - class_count: 120
   name: Deputy Context
@@ -4801,7 +5535,7 @@ overview: 'Deputy publishes 8 API contracts, indexed on the [APIs.io](https://ap
   The Deputy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Deputy''s developer surface includes authentication, getting-started guide, pricing, support, engineering blog, and 34 more developer resources.'
+  Deputy''s developer surface includes documentation, authentication, getting-started guide, pricing, support, engineering blog, and 38 more developer resources.'
 plans:
 - name: Deputy Plans Pricing
   plan_count: 8
@@ -4809,19 +5543,19 @@ plans:
 - name: Deputy Price Estimates
   plan_count: 0
   slug: deputy-price-estimates
-random_paper: 17
+random_paper: 23
 rules:
 - authorship: generated
-  effective_rule_count: 51
+  effective_rule_count: 98
   extends:
   - spectral:oas
   name: Deputy API Rules
-  rule_count: 10
+  rule_count: 57
   severity_counts:
-    error: 7
+    error: 44
     hint: 0
-    info: 1
-    warn: 2
+    info: 2
+    warn: 11
   slug: deputy-rules
 scopes:
 - name: Deputy Scopes
@@ -4830,7 +5564,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 68.5
+  composite: 69.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -4845,22 +5579,22 @@ score:
       mean: 7.06
       score: 100.0
       weight: 0.1
-    base: 55.83
+    base: 56.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.49
+    uncapped: 69.62
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 35
     catalog_earned: 80.8
     catalog_earned_first_party: 12.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 70.5
-    developer_ergonomics: 40.5
+    contract_quality: 70.8
+    developer_ergonomics: 45.8
     discoverability: 92.9
     operational_transparency: 28.6
   jurisdiction:
@@ -4876,24 +5610,25 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 68.5
+  previous_composite: 68.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 90.4
-      total: 219
+      marker_coverage: 96.1
+      total: 207
     mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 41.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -4916,6 +5651,16 @@ security:
   name: Deputy Trust Center
   slug: deputy-trust-center
   summary_line: SOC 2, ISO 27001
+skill_count: 4
+skills:
+- name: deputy-create-and-get-webhook
+  slug: deputy-create-and-get-webhook
+- name: deputy-create-and-retrieve-employee
+  slug: deputy-create-and-retrieve-employee
+- name: deputy-create-contact-with-comment
+  slug: deputy-create-contact-with-comment
+- name: deputy-start-pause-stop-timesheet
+  slug: deputy-start-pause-stop-timesheet
 slug: deputy
 tags:
 - Workforce Management

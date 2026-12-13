@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -29,21 +30,22 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: served
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 57.5
-  scored_at: '2026-11-28'
+  score: 67.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 236
   human_in_the_loop: 6
@@ -51,52 +53,27 @@ agentic_access:
   operation_count: 263
   slug: dropbox-agentic-access
   summary_line: 263 operations · 236 acting · 6 human-in-the-loop
-api_count: 2
+api_count: 4
 apis:
-- baseURL: https://api.dropboxapi.com
-  baseurl_source: declared
-  description: The Account API from Dropbox — 4 operation(s) for account.
-  name: Dropbox Account API
-  phrasing_intents:
-  - id: post2AccountSetProfilePhoto
-    intent: Set a user's profile photo
-    question: How do I upload a profile photo for my Dropbox account?
-  - id: account_get
-    intent: Get my account properties and settings
-    question: What are my account's properties and settings?
-  - id: account_update
-    intent: Update my account's callback URL and locale
-    question: Can I change the callback URL my account posts events to?
-  - id: account_create
-    intent: Create a new Dropbox Sign account
-    question: How do I create a new Dropbox Sign account for an email address?
-  - id: account_verify
-    intent: Check whether a Dropbox Sign account exists for an email
-    question: Does a Dropbox Sign account already exist for this email address?
-  phrasing_ops: 5
-  slug: dropbox-account-api
 - baseURL: https://api.dropboxapi.com
   baseurl_source: declared
   description: The Auth API from Dropbox — 2 operation(s) for auth.
   name: Dropbox Auth API
   phrasing_intents:
-  - id: post2AuthTokenFromOauth1
-    intent: Convert an OAuth 1.0 token to OAuth 2.0
-    question: How do I turn an old OAuth 1.0 access token into an OAuth 2.0 token?
-  - id: post2AuthTokenRevoke
+  - id: authTokenRevoke
     intent: Revoke the current access token
     question: How do I revoke the access token my app is using?
-  phrasing_ops: 2
+  phrasing_ops: 1
   slug: dropbox-auth-api
 - baseURL: https://api.dropboxapi.com
   baseurl_source: declared
   description: The Check API from Dropbox — 2 operation(s) for check.
   name: Dropbox Check API
   phrasing_intents:
-  - id: post2CheckApp
+  - id: checkApp
     intent: Test app authentication credentials
     question: How do I check that my app key and secret work before making other calls?
-  - id: post2CheckUser
+  - id: checkUser
     intent: Test user access token
     question: How can I verify that a user access token is still valid?
   phrasing_ops: 2
@@ -106,10 +83,10 @@ apis:
   description: The Contacts API from Dropbox — 2 operation(s) for contacts.
   name: Dropbox Contacts API
   phrasing_intents:
-  - id: post2ContactsDeleteManualContacts
+  - id: contactsDeleteManualContacts
     intent: Remove all my manually added contacts
     question: How do I clear every contact I added myself from my Dropbox account?
-  - id: post2ContactsDeleteManualContactsBatch
+  - id: contactsDeleteManualContactsBatch
     intent: Remove several manually added contacts
     question: Can I remove a list of contacts I added myself in one request?
   phrasing_ops: 2
@@ -129,96 +106,34 @@ apis:
   slug: dropbox-embedded-api
 - baseURL: https://api.dropboxapi.com
   baseurl_source: declared
-  description: 'This namespace contains helpers for property and template metadata endpoints. These endpoints enable you to tag arbitrary key/value data to Dropbox files. The most basic unit in this namespace is the '
-  name: Dropbox File_properties API
-  phrasing_intents:
-  - id: post2FilePropertiesPropertiesAdd
-    intent: Add property groups to a file
-    question: How do I attach property groups to a file?
-  - id: post2FilePropertiesPropertiesOverwrite
-    intent: Replace a file's property groups
-    question: How do I replace all property groups on a file in one call?
-  - id: post2FilePropertiesPropertiesRemove
-    intent: Remove a property group from a file
-    question: How do I permanently remove a property group from a file?
-  - id: post2FilePropertiesPropertiesSearch
-    intent: Search files by property field values
-    question: How do I find files that have a particular property field value?
-  - id: post2FilePropertiesPropertiesSearchContinue
-    intent: Continue a property search with a cursor
-    question: How do I fetch the rest of a property search after the first page?
-  - id: post2FilePropertiesPropertiesUpdate
-    intent: Add, update or remove properties on a file
-    question: How do I change a few property values on a file without replacing the rest?
-  - id: post2FilePropertiesTemplatesAddForTeam
-    intent: Add a team-owned property template
-    question: How do I add a property template that all team members can use?
-  - id: post2FilePropertiesTemplatesAddForUser
-    intent: Add a user property template
-    question: How do I create a property template for my own files?
-  phrasing_ops: 16
-  slug: dropbox-file-properties-api
-- baseURL: https://api.dropboxapi.com
-  baseurl_source: declared
-  description: This namespace contains endpoints and data types for file request operations.
-  name: Dropbox File_requests API
-  phrasing_intents:
-  - id: post2FileRequestsCount
-    intent: Count my file requests
-    question: How many file requests have I created?
-  - id: post2FileRequestsCreate
-    intent: Create a file request
-    question: How do I ask people to send files to me?
-  - id: post2FileRequestsDelete
-    intent: Delete closed file requests
-    question: Can I delete several closed file requests at once?
-  - id: post2FileRequestsDeleteAllClosed
-    intent: Delete all closed file requests
-    question: How do I clear out every closed file request?
-  - id: post2FileRequestsGet
-    intent: Get a file request
-    question: How do I look up one file request by ID?
-  - id: post2FileRequestsListV2
-    intent: List my file requests
-    question: Which file requests have I created?
-  - id: post2FileRequestsListContinue
-    intent: Continue listing file requests
-    question: How do I page through all my file requests?
-  - id: post2FileRequestsUpdate
-    intent: Update a file request
-    question: How do I change the details of an existing file request?
-  phrasing_ops: 8
-  slug: dropbox-file-requests-api
-- baseURL: https://api.dropboxapi.com
-  baseurl_source: declared
   description: This namespace contains endpoints and data types for basic file operations.
   name: Dropbox Files API
   phrasing_intents:
-  - id: post2FilesCopyV2
-    intent: Copy a file or folder
-    question: How do I copy a folder and everything in it to another location?
-  - id: post2FilesCopyBatchV2
-    intent: Copy many files or folders at once
-    question: Can I copy a whole list of files and folders to different places in one request?
-  - id: post2FilesCopyBatchCheckV2
+  - id: filesCopyBatchCheckV2
     intent: Check a batch copy job
     question: Has my batch copy job finished yet?
-  - id: post2FilesCopyReferenceGet
+  - id: filesCopyBatchV2
+    intent: Copy many files or folders at once
+    question: Can I copy a whole list of files and folders to different places in one request?
+  - id: filesCopyReferenceGet
     intent: Get a copy reference to a file
     question: How can I share a file with someone else by giving them a copy reference?
-  - id: post2FilesCopyReferenceSave
+  - id: filesCopyReferenceSave
     intent: Save a copy reference
     question: How do I save a copy reference into my own Dropbox?
-  - id: post2FilesCreateFolderV2
-    intent: Create a folder
-    question: How do I create a new folder in my Dropbox?
-  - id: post2FilesCreateFolderBatch
+  - id: filesCopyV2
+    intent: Copy a file or folder
+    question: How do I copy a folder and everything in it to another location?
+  - id: filesCreateFolderBatch
     intent: Create many folders at once
     question: Can I create a whole list of folders in one request?
-  - id: post2FilesCreateFolderBatchCheck
+  - id: filesCreateFolderBatchCheck
     intent: Check a batch folder creation job
     question: Has my batch folder creation job finished?
-  phrasing_ops: 43
+  - id: filesCreateFolderV2
+    intent: Create a folder
+    question: How do I create a new folder in my Dropbox?
+  phrasing_ops: 42
   slug: dropbox-files-api
 - baseURL: https://api.hellosign.com/v3
   baseurl_source: declared
@@ -235,295 +150,32 @@ apis:
   description: This namespace contains endpoints and data types for creating and managing shared links and shared folders.
   name: Dropbox Sharing API
   phrasing_intents:
-  - id: post2SharingAddFileMember
+  - id: sharingAddFileMember
     intent: Add members to a shared file
     question: How do I invite someone to a file I shared?
-  - id: post2SharingAddFolderMember
+  - id: sharingAddFolderMember
     intent: Add members to a shared folder
     question: How do I add a teammate to a shared folder?
-  - id: post2SharingCheckJobStatus
+  - id: sharingCheckJobStatus
     intent: Check a sharing job
     question: Has my folder sharing job finished?
-  - id: post2SharingCheckRemoveMemberJobStatus
+  - id: sharingCheckRemoveMemberJobStatus
     intent: Check a remove-member job
     question: Has the job removing a member from a folder finished?
-  - id: post2SharingCheckShareJobStatus
+  - id: sharingCheckShareJobStatus
     intent: Check the status of a folder share job
     question: Has my asynchronous folder share finished yet?
-  - id: post2SharingGetFileMetadata
+  - id: sharingGetFileMetadata
     intent: Get metadata of a shared file
     question: Who has access to a shared file and what permissions do they have?
-  - id: post2SharingGetFileMetadataBatch
+  - id: sharingGetFileMetadataBatch
     intent: Get metadata of several shared files
     question: Can I fetch metadata for many shared files at once?
-  - id: post2SharingGetFolderMetadata
+  - id: sharingGetFolderMetadata
     intent: Get metadata of a shared folder
     question: What permissions do members have on a shared folder?
   phrasing_ops: 37
   slug: dropbox-sharing-api
-- baseURL: https://api.dropboxapi.com
-  baseurl_source: declared
-  description: The Team API from Dropbox — 12 operation(s) for team.
-  name: Dropbox Team API
-  phrasing_intents:
-  - id: post2TeamFeaturesGetValues
-    intent: Check a team's feature values
-    question: Which features is my team allowed to use?
-  - id: post2TeamGetInfo
-    intent: Get information about my team
-    question: What information is available about the team I belong to?
-  - id: post2TeamTokenGetAuthenticatedAdmin
-    intent: Get the admin who issued a team token
-    question: Which admin generated the team access token I'm using?
-  - id: team_get
-    intent: Get team info and members
-    question: What is the name of my team and who are its members?
-  - id: team_update
-    intent: Rename my team
-    question: How do I rename the team I belong to?
-  - id: team_info
-    intent: Get info about a team
-    question: Can I get information about a team by its ID?
-  - id: team_members
-    intent: List a team's members
-    question: Who are the members of a given team?
-  - id: team_subTeams
-    intent: List sub-teams of a team
-    question: Which sub-teams belong to a parent team?
-  phrasing_ops: 13
-  slug: dropbox-team-api
-- baseURL: https://api.dropboxapi.com
-  baseurl_source: declared
-  description: The Team > Devices API from Dropbox — 4 operation(s) for team > devices.
-  name: Dropbox Team > Devices API
-  phrasing_intents:
-  - id: post2TeamDevicesListMemberDevices
-    intent: List one team member's device sessions
-    question: Which devices has a team member signed in on?
-  - id: post2TeamDevicesListMembersDevices
-    intent: List device sessions for all team members
-    question: Can I see every device session across the whole team?
-  - id: post2TeamDevicesRevokeDeviceSession
-    intent: Revoke one team member's device session
-    question: How do I sign a team member out of one device?
-  - id: post2TeamDevicesRevokeDeviceSessionBatch
-    intent: Revoke several team member device sessions at once
-    question: Can I revoke many team device sessions in one request?
-  phrasing_ops: 4
-  slug: dropbox-team-devices-api
-- baseURL: https://api.dropboxapi.com
-  baseurl_source: declared
-  description: The Team > Groups API from Dropbox — 12 operation(s) for team > groups.
-  name: Dropbox Team > Groups API
-  phrasing_intents:
-  - id: post2TeamGroupsCreate
-    intent: Create a team group
-    question: How do I create a new group for my team?
-  - id: post2TeamGroupsDelete
-    intent: Delete a team group
-    question: How do I delete a group from my team?
-  - id: post2TeamGroupsGetInfo
-    intent: Get information about a group
-    question: What details are stored for a team group?
-  - id: post2TeamGroupsJobStatusGet
-    intent: Check a group job's status
-    question: Has the revoking of group-owned resources finished?
-  - id: post2TeamGroupsList
-    intent: List team groups
-    question: Which groups exist on my team?
-  - id: post2TeamGroupsListContinue
-    intent: List more team groups
-    question: How do I fetch the next page of team groups?
-  - id: post2TeamGroupsMembersAdd
-    intent: Add members to a group
-    question: How do I add people to a team group?
-  - id: post2TeamGroupsMembersList
-    intent: List members of a group
-    question: Who belongs to a particular group?
-  phrasing_ops: 12
-  slug: dropbox-team-groups-api
-- baseURL: https://api.dropboxapi.com
-  baseurl_source: declared
-  description: The Team > Legal_holds API from Dropbox — 7 operation(s) for team > legal_holds.
-  name: Dropbox Team > Legal_holds API
-  phrasing_intents:
-  - id: post2TeamLegalHoldsCreatePolicy
-    intent: Create a legal hold policy
-    question: How do I place a legal hold on files for a team member?
-  - id: post2TeamLegalHoldsGetPolicy
-    intent: Look up a team legal hold by its ID
-    question: How do I check the details of one specific legal hold on my Dropbox team?
-  - id: post2TeamLegalHoldsListHeldRevisions
-    intent: List file revisions under a legal hold
-    question: Which file revisions are currently preserved under a given legal hold?
-  - id: post2TeamLegalHoldsListHeldRevisionsContinue
-    intent: Get the next page of held file revisions
-    question: How do I fetch the next page of held revisions after my first listing?
-  - id: post2TeamLegalHoldsListPolicies
-    intent: List legal hold policies
-    question: What legal hold policies exist on my team?
-  - id: post2TeamLegalHoldsReleasePolicy
-    intent: Release a team legal hold
-    question: How do I release a legal hold so its files are no longer preserved?
-  - id: post2TeamLegalHoldsUpdatePolicy
-    intent: Update an existing team legal hold
-    question: How do I edit a legal hold I already created?
-  phrasing_ops: 7
-  slug: dropbox-team-legal-holds-api
-- baseURL: https://api.dropboxapi.com
-  baseurl_source: declared
-  description: The Team > Linked_apps API from Dropbox — 4 operation(s) for team > linked_apps.
-  name: Dropbox Team > Linked_apps API
-  phrasing_intents:
-  - id: post2TeamLinkedAppsListMemberLinkedApps
-    intent: List a member's linked apps
-    question: Which third-party apps have a specific team member linked to their account?
-  - id: post2TeamLinkedAppsListMembersLinkedApps
-    intent: List linked apps across members
-    question: Which apps have been linked across the whole team?
-  - id: post2TeamLinkedAppsRevokeLinkedApp
-    intent: Revoke one member's linked app
-    question: How do I revoke a linked app for one team member?
-  - id: post2TeamLinkedAppsRevokeLinkedAppBatch
-    intent: Revoke several members' linked apps
-    question: Can I revoke linked apps for a batch of team members at once?
-  phrasing_ops: 4
-  slug: dropbox-team-linked-apps-api
-- baseURL: https://api.dropboxapi.com
-  baseurl_source: declared
-  description: The Team_log API from Dropbox — 2 operation(s) for team_log.
-  name: Dropbox Team_log API
-  phrasing_intents:
-  - id: post2TeamLogGetEvents
-    intent: Retrieve team audit events
-    question: How do I pull the team's activity log for auditing in Dropbox?
-  - id: post2TeamLogGetEventsContinue
-    intent: Page through more team audit events
-    question: How do I get the next page of team events after my first request returns has_more?
-  phrasing_ops: 2
-  slug: dropbox-team-log-api
-- baseURL: https://api.dropboxapi.com
-  baseurl_source: declared
-  description: The Team > Member_space_limits API from Dropbox — 7 operation(s) for team > member_space_limits.
-  name: Dropbox Team > Member_space_limits API
-  phrasing_intents:
-  - id: post2TeamMemberSpaceLimitsExcludedUsersAdd
-    intent: Add users to the space limits excluded list
-    question: How do I exempt certain users from team member space limits?
-  - id: post2TeamMemberSpaceLimitsExcludedUsersList
-    intent: List users excluded from space limits
-    question: Which users are currently excluded from member space limits?
-  - id: post2TeamMemberSpaceLimitsExcludedUsersListContinue
-    intent: Continue listing excluded users
-    question: How do I fetch the next page of users on the excluded list?
-  - id: post2TeamMemberSpaceLimitsExcludedUsersRemove
-    intent: Remove users from the space limits excluded list
-    question: How do I stop excluding users from member space limits?
-  - id: post2TeamMemberSpaceLimitsGetCustomQuota
-    intent: Get custom quotas for users
-    question: What custom quotas have been set for team members?
-  - id: post2TeamMemberSpaceLimitsRemoveCustomQuota
-    intent: Remove custom quotas for users
-    question: How do I reset custom quotas back to the default?
-  - id: post2TeamMemberSpaceLimitsSetCustomQuota
-    intent: Set custom quotas for users
-    question: How do I give certain users a custom storage quota?
-  phrasing_ops: 7
-  slug: dropbox-team-member-space-limits-api
-- baseURL: https://api.dropboxapi.com
-  baseurl_source: declared
-  description: The Team > Members API from Dropbox — 20 operation(s) for team > members.
-  name: Dropbox Team > Members API
-  phrasing_intents:
-  - id: post2TeamMembersAdd
-    intent: Add new members to the team
-    question: How do I invite several new employees to join our Dropbox team at once?
-  - id: post2TeamMembersAddJobStatusGet
-    intent: Check a bulk add job's status
-    question: Has the bulk invite of new members finished?
-  - id: post2TeamMembersDeleteProfilePhoto
-    intent: Remove a team member's profile photo
-    question: Can I remove a team member's profile photo?
-  - id: post2TeamMembersGetInfo
-    intent: Look up several team members
-    question: Can I fetch information about several team members by their IDs?
-  - id: post2TeamMembersList
-    intent: List all team members
-    question: Who are the members of our team?
-  - id: post2TeamMembersListContinue
-    intent: Continue paginating team members
-    question: How do I fetch the rest of the team members after the first page?
-  - id: post2TeamMembersMoveFormerMemberFiles
-    intent: Move files of a removed member
-    question: How do I move the files of a former team member to someone else?
-  - id: post2TeamMembersMoveFormerMemberFilesJobStatusCheck
-    intent: Check a former-member file move job
-    question: Has the transfer of a former member's files finished?
-  phrasing_ops: 20
-  slug: dropbox-team-members-api
-- baseURL: https://api.dropboxapi.com
-  baseurl_source: declared
-  description: The Team > Namespaces API from Dropbox — 2 operation(s) for team > namespaces.
-  name: Dropbox Team > Namespaces API
-  phrasing_intents:
-  - id: post2TeamNamespacesList
-    intent: List team-accessible namespaces
-    question: Which team folders, shared folders and home namespaces can admins see?
-  - id: post2TeamNamespacesListContinue
-    intent: Get the next page of team namespaces
-    question: How do I page through all team-accessible namespaces after the first list call?
-  phrasing_ops: 2
-  slug: dropbox-team-namespaces-api
-- baseURL: https://api.dropboxapi.com
-  baseurl_source: declared
-  description: The Team > Reports API from Dropbox — 4 operation(s) for team > reports.
-  name: Dropbox Team > Reports API
-  phrasing_intents:
-  - id: post2TeamReportsGetActivity
-    intent: Get team user activity reports
-    question: How active are my team members across the whole company?
-  - id: post2TeamReportsGetDevices
-    intent: Get team device reports
-    question: Which devices are linked to my team?
-  - id: post2TeamReportsGetMembership
-    intent: Get team membership reports
-    question: Who is on my team right now?
-  - id: post2TeamReportsGetStorage
-    intent: Get team storage usage reports
-    question: How much storage is my team using?
-  phrasing_ops: 4
-  slug: dropbox-team-reports-api
-- baseURL: https://api.dropboxapi.com
-  baseurl_source: declared
-  description: The Team > Team_folder API from Dropbox — 10 operation(s) for team > team_folder.
-  name: Dropbox Team > Team_folder API
-  phrasing_intents:
-  - id: post2TeamTeamFolderActivate
-    intent: Activate an archived team folder
-    question: How do I bring an archived team folder back into use?
-  - id: post2TeamTeamFolderArchive
-    intent: Archive a team folder
-    question: How do I archive a team folder so no one can add members to it?
-  - id: post2TeamTeamFolderArchiveCheck
-    intent: Check an archived team folder job
-    question: Has the asynchronous job to archive a team folder finished?
-  - id: post2TeamTeamFolderCreate
-    intent: Create a new team folder
-    question: How do I create a new team folder with no members?
-  - id: post2TeamTeamFolderGetInfo
-    intent: Get team folder metadata
-    question: How do I look up the metadata of a team folder?
-  - id: post2TeamTeamFolderList
-    intent: List all team folders
-    question: Which team folders exist in our account?
-  - id: post2TeamTeamFolderListContinue
-    intent: Continue listing team folders
-    question: How do I page through the rest of the team folder list?
-  - id: post2TeamTeamFolderPermanentlyDelete
-    intent: Permanently delete an archived team folder
-    question: How do I permanently delete an archived team folder?
-  phrasing_ops: 10
-  slug: dropbox-team-team-folder-api
 - baseURL: https://api.hellosign.com/v3
   baseurl_source: declared
   description: _md__OpenApi::TAG::TEMPLATE::DESCRIPTION
@@ -560,19 +212,19 @@ apis:
   description: This namespace contains endpoints and data types for user management.
   name: Dropbox Users API
   phrasing_intents:
-  - id: post2UsersFeaturesGetValues
+  - id: usersFeaturesGetValues
     intent: Get feature values configured on an account
     question: Which account features are enabled on my Dropbox account?
-  - id: post2UsersGetAccount
+  - id: usersGetAccount
     intent: Get information about a user's account
     question: How do I get the account details for a specific user?
-  - id: post2UsersGetAccountBatch
+  - id: usersGetAccountBatch
     intent: Look up several user accounts at once
     question: Can I fetch information for up to 300 user accounts in one request?
-  - id: post2UsersGetCurrentAccount
+  - id: usersGetCurrentAccount
     intent: Get information about the current user's account
     question: How much space does the current user have on their account?
-  - id: post2UsersGetSpaceUsage
+  - id: usersGetSpaceUsage
     intent: Get space usage for the current user
     question: How much space is the current user using on their account?
   phrasing_ops: 5
@@ -582,11 +234,6 @@ apis:
   description: The Callbacks and Events API from Dropbox — 0 operation(s) for callbacks and events.
   name: Dropbox Callbacks and Events API
   slug: dropbox-callbacks-and-events-api
-- baseURL: https://api.hellosign.com/v3
-  baseurl_source: declared
-  description: The API Reference API from Dropbox — 0 operation(s) for api reference.
-  name: Dropbox API Reference API
-  slug: dropbox-api-reference-api
 - baseURL: https://api.hellosign.com/v3
   baseurl_source: declared
   description: The apiApp API from Dropbox — 3 operation(s) for apiapp.
@@ -732,7 +379,423 @@ apis:
     question: How do I edit an embedded draft before sending it to recipients?
   phrasing_ops: 4
   slug: dropbox-unclaimeddraft-api
-artifact_total: 416
+- baseURL: https://api.dropboxapi.com
+  baseurl_source: declared
+  description: The authDeprecated API from Dropbox, for authdeprecated.
+  name: Dropbox Auth Deprecated API
+  slug: dropbox-authdeprecated-api
+- baseURL: https://api.dropboxapi.com
+  baseurl_source: declared
+  description: 'This namespace contains helpers for property and template metadata endpoints. These endpoints enable you to tag arbitrary key/value data to Dropbox files. The most basic unit in this namespace is the '
+  name: Dropbox File Properties API
+  slug: dropbox-fileproperties-api
+- baseURL: https://api.dropboxapi.com
+  baseurl_source: declared
+  description: The filePropertiesTeam API from Dropbox, for filepropertiesteam.
+  name: Dropbox File Properties Team API
+  slug: dropbox-filepropertiesteam-api
+- baseURL: https://api.dropboxapi.com
+  baseurl_source: declared
+  description: This namespace contains endpoints and data types for file request operations.
+  name: Dropbox File Requests API
+  slug: dropbox-filerequests-api
+- baseURL: https://api.dropboxapi.com
+  baseurl_source: declared
+  description: The filesDeprecated API from Dropbox, for filesdeprecated.
+  name: Dropbox Files Deprecated API
+  slug: dropbox-filesdeprecated-api
+- baseURL: https://api.dropboxapi.com
+  baseurl_source: declared
+  description: The openid API from Dropbox, for openid.
+  name: Dropbox OpenID API
+  slug: dropbox-openid-api
+- baseURL: https://api.dropboxapi.com
+  baseurl_source: declared
+  description: This namespace contains endpoints and data types for managing docs and folders in Dropbox Paper. New Paper users will see docs they create in their filesystem as '.paper' files alongside their other D
+  name: Dropbox Paper API
+  slug: dropbox-paper-api
+- baseURL: https://api.dropboxapi.com
+  baseurl_source: declared
+  description: The paperDeprecated API from Dropbox, for paperdeprecated.
+  name: Dropbox Paper Deprecated API
+  slug: dropbox-paperdeprecated-api
+- baseURL: https://api.dropboxapi.com
+  baseurl_source: declared
+  description: The sharingDeprecated API from Dropbox, for sharingdeprecated.
+  name: Dropbox Sharing Deprecated API
+  slug: dropbox-sharingdeprecated-api
+- baseURL: https://api.dropboxapi.com
+  baseurl_source: declared
+  description: The teamLogTeam API from Dropbox, for teamlogteam.
+  name: Dropbox Team Log Team API
+  slug: dropbox-teamlogteam-api
+- baseURL: https://api.dropboxapi.com
+  baseurl_source: declared
+  description: The teamTeam API from Dropbox, for teamteam.
+  name: Dropbox Team Team API
+  slug: dropbox-teamteam-api
+- baseURL: https://api.dropboxapi.com
+  baseurl_source: declared
+  description: The teamTeamDeprecated API from Dropbox, for teamteamdeprecated.
+  name: Dropbox Team Team Deprecated API
+  slug: dropbox-teamteamdeprecated-api
+- baseURL: https://api.hellosign.com/v3
+  baseurl_source: declared
+  description: The Account API from Dropbox, for account.
+  name: Dropbox Account API
+  phrasing_intents:
+  - id: accountSetProfilePhoto
+    intent: Set a user's profile photo
+    question: How do I upload a profile photo for my Dropbox account?
+  - id: account_get
+    intent: Get my account properties and settings
+    question: What are my account's properties and settings?
+  - id: account_update
+    intent: Update my account's callback URL and locale
+    question: Can I change the callback URL my account posts events to?
+  - id: account_create
+    intent: Create a new Dropbox Sign account
+    question: How do I create a new Dropbox Sign account for an email address?
+  - id: account_verify
+    intent: Check whether a Dropbox Sign account exists for an email
+    question: Does a Dropbox Sign account already exist for this email address?
+  phrasing_ops: 5
+  slug: dropbox-account-api
+- baseURL: https://api.hellosign.com/v3
+  baseurl_source: declared
+  description: The Team API from Dropbox, for team.
+  name: Dropbox Team API
+  phrasing_intents:
+  - id: team_get
+    intent: Get team info and members
+    question: What is the name of my team and who are its members?
+  - id: team_update
+    intent: Rename my team
+    question: How do I rename the team I belong to?
+  - id: team_info
+    intent: Get info about a team
+    question: Can I get information about a team by its ID?
+  - id: team_members
+    intent: List a team's members
+    question: Who are the members of a given team?
+  - id: team_subTeams
+    intent: List sub-teams of a team
+    question: Which sub-teams belong to a parent team?
+  - id: team_create
+    intent: Create a new team
+    question: How do I create a new team?
+  - id: team_delete
+    intent: Delete my team
+    question: How do I delete my team?
+  - id: team_addMember
+    intent: Invite a user to my team
+    question: How do I invite a colleague to my team?
+  phrasing_ops: 10
+  slug: dropbox-team-api
+- baseURL: https://api.hellosign.com/v3
+  baseurl_source: declared
+  description: The API Reference API from Dropbox, for api reference.
+  name: Dropbox API Reference API
+  slug: dropbox-api-reference-api
+- baseURL: https://api.dropbox.com
+  baseurl_source: declared
+  description: 'This namespace contains helpers for property and template metadata endpoints. These endpoints enable you to tag arbitrary key/value data to Dropbox files. The most basic unit in this namespace is the '
+  name: Dropbox File Properties API
+  phrasing_intents:
+  - id: post2FilePropertiesPropertiesAdd
+    intent: Add property groups to a file
+    question: How do I attach property groups to a file?
+  - id: post2FilePropertiesPropertiesOverwrite
+    intent: Replace a file's property groups
+    question: How do I replace all property groups on a file in one call?
+  - id: post2FilePropertiesPropertiesRemove
+    intent: Remove a property group from a file
+    question: How do I permanently remove a property group from a file?
+  - id: post2FilePropertiesPropertiesSearch
+    intent: Search files by property field values
+    question: How do I find files that have a particular property field value?
+  - id: post2FilePropertiesPropertiesSearchContinue
+    intent: Continue a property search with a cursor
+    question: How do I fetch the rest of a property search after the first page?
+  - id: post2FilePropertiesPropertiesUpdate
+    intent: Add, update or remove properties on a file
+    question: How do I change a few property values on a file without replacing the rest?
+  - id: post2FilePropertiesTemplatesAddForTeam
+    intent: Add a team-owned property template
+    question: How do I add a property template that all team members can use?
+  - id: post2FilePropertiesTemplatesAddForUser
+    intent: Add a user property template
+    question: How do I create a property template for my own files?
+  phrasing_ops: 16
+  slug: dropbox-file-properties-api
+- baseURL: https://api.dropbox.com
+  baseurl_source: declared
+  description: This namespace contains endpoints and data types for file request operations.
+  name: Dropbox File Requests API
+  phrasing_intents:
+  - id: post2FileRequestsCount
+    intent: Count my file requests
+    question: How many file requests have I created?
+  - id: post2FileRequestsCreate
+    intent: Create a file request
+    question: How do I ask people to send files to me?
+  - id: post2FileRequestsDelete
+    intent: Delete closed file requests
+    question: Can I delete several closed file requests at once?
+  - id: post2FileRequestsDeleteAllClosed
+    intent: Delete all closed file requests
+    question: How do I clear out every closed file request?
+  - id: post2FileRequestsGet
+    intent: Get a file request
+    question: How do I look up one file request by ID?
+  - id: post2FileRequestsListV2
+    intent: List my file requests
+    question: Which file requests have I created?
+  - id: post2FileRequestsListContinue
+    intent: Continue listing file requests
+    question: How do I page through all my file requests?
+  - id: post2FileRequestsUpdate
+    intent: Update a file request
+    question: How do I change the details of an existing file request?
+  phrasing_ops: 8
+  slug: dropbox-file-requests-api
+- baseURL: https://api.dropbox.com
+  baseurl_source: declared
+  description: The Team > Devices API from Dropbox, for team > devices.
+  name: Dropbox Team > Devices API
+  phrasing_intents:
+  - id: post2TeamDevicesListMemberDevices
+    intent: List one team member's device sessions
+    question: Which devices has a team member signed in on?
+  - id: post2TeamDevicesListMembersDevices
+    intent: List device sessions for all team members
+    question: Can I see every device session across the whole team?
+  - id: post2TeamDevicesRevokeDeviceSession
+    intent: Revoke one team member's device session
+    question: How do I sign a team member out of one device?
+  - id: post2TeamDevicesRevokeDeviceSessionBatch
+    intent: Revoke several team member device sessions at once
+    question: Can I revoke many team device sessions in one request?
+  phrasing_ops: 4
+  slug: dropbox-team-devices-api
+- baseURL: https://api.dropbox.com
+  baseurl_source: declared
+  description: The Team > Groups API from Dropbox, for team > groups.
+  name: Dropbox Team > Groups API
+  phrasing_intents:
+  - id: post2TeamGroupsCreate
+    intent: Create a team group
+    question: How do I create a new group for my team?
+  - id: post2TeamGroupsDelete
+    intent: Delete a team group
+    question: How do I delete a group from my team?
+  - id: post2TeamGroupsGetInfo
+    intent: Get information about a group
+    question: What details are stored for a team group?
+  - id: post2TeamGroupsJobStatusGet
+    intent: Check a group job's status
+    question: Has the revoking of group-owned resources finished?
+  - id: post2TeamGroupsList
+    intent: List team groups
+    question: Which groups exist on my team?
+  - id: post2TeamGroupsListContinue
+    intent: List more team groups
+    question: How do I fetch the next page of team groups?
+  - id: post2TeamGroupsMembersAdd
+    intent: Add members to a group
+    question: How do I add people to a team group?
+  - id: post2TeamGroupsMembersList
+    intent: List members of a group
+    question: Who belongs to a particular group?
+  phrasing_ops: 12
+  slug: dropbox-team-groups-api
+- baseURL: https://api.dropbox.com
+  baseurl_source: declared
+  description: The Team > Legal_holds API from Dropbox, for team > legal_holds.
+  name: Dropbox Team > Legal_holds API
+  phrasing_intents:
+  - id: post2TeamLegalHoldsCreatePolicy
+    intent: Create a legal hold policy
+    question: How do I place a legal hold on files for a team member?
+  - id: post2TeamLegalHoldsGetPolicy
+    intent: Look up a team legal hold by its ID
+    question: How do I check the details of one specific legal hold on my Dropbox team?
+  - id: post2TeamLegalHoldsListHeldRevisions
+    intent: List file revisions under a legal hold
+    question: Which file revisions are currently preserved under a given legal hold?
+  - id: post2TeamLegalHoldsListHeldRevisionsContinue
+    intent: Get the next page of held file revisions
+    question: How do I fetch the next page of held revisions after my first listing?
+  - id: post2TeamLegalHoldsListPolicies
+    intent: List legal hold policies
+    question: What legal hold policies exist on my team?
+  - id: post2TeamLegalHoldsReleasePolicy
+    intent: Release a team legal hold
+    question: How do I release a legal hold so its files are no longer preserved?
+  - id: post2TeamLegalHoldsUpdatePolicy
+    intent: Update an existing team legal hold
+    question: How do I edit a legal hold I already created?
+  phrasing_ops: 7
+  slug: dropbox-team-legal-holds-api
+- baseURL: https://api.dropbox.com
+  baseurl_source: declared
+  description: The Team > Linked_apps API from Dropbox, for team > linked_apps.
+  name: Dropbox Team > Linked_apps API
+  phrasing_intents:
+  - id: post2TeamLinkedAppsListMemberLinkedApps
+    intent: List a member's linked apps
+    question: Which third-party apps have a specific team member linked to their account?
+  - id: post2TeamLinkedAppsListMembersLinkedApps
+    intent: List linked apps across members
+    question: Which apps have been linked across the whole team?
+  - id: post2TeamLinkedAppsRevokeLinkedApp
+    intent: Revoke one member's linked app
+    question: How do I revoke a linked app for one team member?
+  - id: post2TeamLinkedAppsRevokeLinkedAppBatch
+    intent: Revoke several members' linked apps
+    question: Can I revoke linked apps for a batch of team members at once?
+  phrasing_ops: 4
+  slug: dropbox-team-linked-apps-api
+- baseURL: https://api.dropbox.com
+  baseurl_source: declared
+  description: The Team_log API from Dropbox, for team_log.
+  name: Dropbox Team Log API
+  phrasing_intents:
+  - id: post2TeamLogGetEvents
+    intent: Retrieve team audit events
+    question: How do I pull the team's activity log for auditing in Dropbox?
+  - id: post2TeamLogGetEventsContinue
+    intent: Page through more team audit events
+    question: How do I get the next page of team events after my first request returns has_more?
+  phrasing_ops: 2
+  slug: dropbox-team-log-api
+- baseURL: https://api.dropbox.com
+  baseurl_source: declared
+  description: The Team > Member_space_limits API from Dropbox, for team > member_space_limits.
+  name: Dropbox Team > Member_space_limits API
+  phrasing_intents:
+  - id: post2TeamMemberSpaceLimitsExcludedUsersAdd
+    intent: Add users to the space limits excluded list
+    question: How do I exempt certain users from team member space limits?
+  - id: post2TeamMemberSpaceLimitsExcludedUsersList
+    intent: List users excluded from space limits
+    question: Which users are currently excluded from member space limits?
+  - id: post2TeamMemberSpaceLimitsExcludedUsersListContinue
+    intent: Continue listing excluded users
+    question: How do I fetch the next page of users on the excluded list?
+  - id: post2TeamMemberSpaceLimitsExcludedUsersRemove
+    intent: Remove users from the space limits excluded list
+    question: How do I stop excluding users from member space limits?
+  - id: post2TeamMemberSpaceLimitsGetCustomQuota
+    intent: Get custom quotas for users
+    question: What custom quotas have been set for team members?
+  - id: post2TeamMemberSpaceLimitsRemoveCustomQuota
+    intent: Remove custom quotas for users
+    question: How do I reset custom quotas back to the default?
+  - id: post2TeamMemberSpaceLimitsSetCustomQuota
+    intent: Set custom quotas for users
+    question: How do I give certain users a custom storage quota?
+  phrasing_ops: 7
+  slug: dropbox-team-member-space-limits-api
+- baseURL: https://api.dropbox.com
+  baseurl_source: declared
+  description: The Team Members API from Dropbox, for team members.
+  name: Dropbox Team Members API
+  phrasing_intents:
+  - id: post2TeamMembersAdd
+    intent: Add new members to the team
+    question: How do I invite several new employees to join our Dropbox team at once?
+  - id: post2TeamMembersAddJobStatusGet
+    intent: Check a bulk add job's status
+    question: Has the bulk invite of new members finished?
+  - id: post2TeamMembersDeleteProfilePhoto
+    intent: Remove a team member's profile photo
+    question: Can I remove a team member's profile photo?
+  - id: post2TeamMembersGetInfo
+    intent: Look up several team members
+    question: Can I fetch information about several team members by their IDs?
+  - id: post2TeamMembersList
+    intent: List all team members
+    question: Who are the members of our team?
+  - id: post2TeamMembersListContinue
+    intent: Continue paginating team members
+    question: How do I fetch the rest of the team members after the first page?
+  - id: post2TeamMembersMoveFormerMemberFiles
+    intent: Move files of a removed member
+    question: How do I move the files of a former team member to someone else?
+  - id: post2TeamMembersMoveFormerMemberFilesJobStatusCheck
+    intent: Check a former-member file move job
+    question: Has the transfer of a former member's files finished?
+  phrasing_ops: 20
+  slug: dropbox-team-members-api
+- baseURL: https://api.dropbox.com
+  baseurl_source: declared
+  description: The Team > Namespaces API from Dropbox, for team > namespaces.
+  name: Dropbox Team > Namespaces API
+  phrasing_intents:
+  - id: post2TeamNamespacesList
+    intent: List team-accessible namespaces
+    question: Which team folders, shared folders and home namespaces can admins see?
+  - id: post2TeamNamespacesListContinue
+    intent: Get the next page of team namespaces
+    question: How do I page through all team-accessible namespaces after the first list call?
+  phrasing_ops: 2
+  slug: dropbox-team-namespaces-api
+- baseURL: https://api.dropbox.com
+  baseurl_source: declared
+  description: The Team > Reports API from Dropbox, for team > reports.
+  name: Dropbox Team > Reports API
+  phrasing_intents:
+  - id: post2TeamReportsGetActivity
+    intent: Get team user activity reports
+    question: How active are my team members across the whole company?
+  - id: post2TeamReportsGetDevices
+    intent: Get team device reports
+    question: Which devices are linked to my team?
+  - id: post2TeamReportsGetMembership
+    intent: Get team membership reports
+    question: Who is on my team right now?
+  - id: post2TeamReportsGetStorage
+    intent: Get team storage usage reports
+    question: How much storage is my team using?
+  phrasing_ops: 4
+  slug: dropbox-team-reports-api
+- baseURL: https://api.dropbox.com
+  baseurl_source: declared
+  description: The Team > Team_folder API from Dropbox, for team > team_folder.
+  name: Dropbox Team > Team_folder API
+  phrasing_intents:
+  - id: post2TeamTeamFolderActivate
+    intent: Activate an archived team folder
+    question: How do I bring an archived team folder back into use?
+  - id: post2TeamTeamFolderArchive
+    intent: Archive a team folder
+    question: How do I archive a team folder so no one can add members to it?
+  - id: post2TeamTeamFolderArchiveCheck
+    intent: Check an archived team folder job
+    question: Has the asynchronous job to archive a team folder finished?
+  - id: post2TeamTeamFolderCreate
+    intent: Create a new team folder
+    question: How do I create a new team folder with no members?
+  - id: post2TeamTeamFolderGetInfo
+    intent: Get team folder metadata
+    question: How do I look up the metadata of a team folder?
+  - id: post2TeamTeamFolderList
+    intent: List all team folders
+    question: Which team folders exist in our account?
+  - id: post2TeamTeamFolderListContinue
+    intent: Continue listing team folders
+    question: How do I page through the rest of the team folder list?
+  - id: post2TeamTeamFolderPermanentlyDelete
+    intent: Permanently delete an archived team folder
+    question: How do I permanently delete an archived team folder?
+  phrasing_ops: 10
+  slug: dropbox-team-team-folder-api
+artifact_total: 545
+asyncapis:
+- description: ''
+  name: Dropbox Webhooks
+  slug: dropbox-webhooks
 collections:
 - collection_type: open
   name: Dropbox API Reference Account API
@@ -819,6 +882,141 @@ collections:
   name: Dropbox API Reference Account Users API
   slug: open-dropbox-users-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/dropbox/mcp/dropbox-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/dropbox-mcp.yml
+- group: design
+  href: https://artifacts.apis.io/dropbox/rules/dropbox-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/dropbox-rules.yml
+- group: design
+  href: https://artifacts.apis.io/dropbox/rules/dropbox-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/dropbox-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/dropbox/json-ld/dropbox-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/dropbox-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/dropbox/vocabulary/dropbox-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/dropbox-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/dropbox/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/dropbox/asyncapi/dropbox-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/dropbox-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/dropbox/data-model/dropbox-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/dropbox-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.dropbox.com/
+- group: design
+  href: https://artifacts.apis.io/dropbox/errors/dropbox-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/dropbox-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/dropbox/conformance/dropbox-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/dropbox-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/dropbox/overlays/dropbox-account-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/dropbox-account-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/dropbox/llms/dropbox-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/dropbox-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/dropbox/well-known/dropbox-docs-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/dropbox-docs-security.txt
+- group: agent
+  href: https://artifacts.apis.io/dropbox/well-known/dropbox-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/dropbox-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/dropbox/hosts/dropbox-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/dropbox-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/dropbox/integrations/dropbox-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/dropbox-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/dropbox/vendors/dropbox-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/dropbox-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/dropbox/packages/dropbox-packages.yml
+  title: ''
+  type: Packages
+  url: packages/dropbox-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.dropbox.com/terms
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.dropbox.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://help.dropbox.com/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.dropbox.com/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.dropbox.com/plans
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.dropbox.com/business/solutions/media
+- group: start
+  title: ''
+  type: Login
+  url: https://www.dropbox.com/login
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://dash.dropbox.com/resources/dash-chat-quick-start-guide
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://help.dropbox.com/
+- group: auth
+  href: https://artifacts.apis.io/dropbox/scopes/dropbox-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/dropbox-scopes.yml
 - group: commercial
   href: https://artifacts.apis.io/dropbox/plans/dropbox-plans-pricing.yml
   title: ''
@@ -908,6 +1106,18 @@ common:
   title: ''
   type: Attestations
   url: compliance/dropbox-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/dropbox/dropbox-ai-plugins
+coverage:
+  checked: '2026-12-08'
+  detail: Fetched OpenAPI file from Dropbox GitHub repo is not a valid OpenAPI document for the provider.
+  evidence:
+  - status: 200
+    url: https://raw.githubusercontent.com/dropbox/dropbox-api-spec/main/openapi/openapi.yaml
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2024-06-07T00:00:00.000Z'
 description: Dropbox is a file hosting service operated by the American company Dropbox, Inc., headquartered in San Francisco, California, U.S. that offers cloud storage, file synchronization, personal cloud, and client software.
 examples:
@@ -1405,6 +1615,24 @@ image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/dropbox.pn
 json_schemas:
 - name: AccountCreateRequest
   property_count: 4
+  slug: dropbox-account-create-request
+- name: AccountCreateResponse
+  property_count: 3
+  slug: dropbox-account-create-response
+- name: AccountGetResponse
+  property_count: 2
+  slug: dropbox-account-get-response
+- name: AccountUpdateRequest
+  property_count: 3
+  slug: dropbox-account-update-request
+- name: AccountVerifyRequest
+  property_count: 1
+  slug: dropbox-account-verify-request
+- name: AccountVerifyResponse
+  property_count: 2
+  slug: dropbox-account-verify-response
+- name: AccountCreateRequest
+  property_count: 4
   slug: dropbox-accountcreaterequest
 - name: AccountCreateResponse
   property_count: 3
@@ -1432,6 +1660,18 @@ json_schemas:
   slug: dropbox-accountverifyresponseaccount
 - name: ApiAppCreateRequest
   property_count: 7
+  slug: dropbox-api-app-create-request
+- name: ApiAppGetResponse
+  property_count: 2
+  slug: dropbox-api-app-get-response
+- name: ApiAppListResponse
+  property_count: 3
+  slug: dropbox-api-app-list-response
+- name: ApiAppUpdateRequest
+  property_count: 7
+  slug: dropbox-api-app-update-request
+- name: ApiAppCreateRequest
+  property_count: 7
   slug: dropbox-apiappcreaterequest
 - name: ApiAppGetResponse
   property_count: 2
@@ -1457,6 +1697,18 @@ json_schemas:
 - name: ApiAppUpdateRequest
   property_count: 7
   slug: dropbox-apiappupdaterequest
+- name: auth_apiv2.TokenFromOAuth1Arg
+  property_count: 2
+  slug: dropbox-auth-apiv2-token-from-oauth1-arg
+- name: auth_apiv2.TokenFromOAuth1Result
+  property_count: 1
+  slug: dropbox-auth-apiv2-token-from-oauth1-result
+- name: BulkSendJobGetResponse
+  property_count: 4
+  slug: dropbox-bulk-send-job-get-response
+- name: BulkSendJobListResponse
+  property_count: 3
+  slug: dropbox-bulk-send-job-list-response
 - name: BulkSendJobGetResponse
   property_count: 4
   slug: dropbox-bulksendjobgetresponse
@@ -1472,6 +1724,21 @@ json_schemas:
 - name: BulkSendJobSendResponse
   property_count: 2
   slug: dropbox-bulksendjobsendresponse
+- name: DocumentFieldDetectionRequest
+  property_count: 4
+  slug: dropbox-document-field-detection-request
+- name: DocumentFieldDetectionResponse
+  property_count: 2
+  slug: dropbox-document-field-detection-response
+- name: EmbeddedEditUrlRequest
+  property_count: 10
+  slug: dropbox-embedded-edit-url-request
+- name: EmbeddedEditUrlResponse
+  property_count: 2
+  slug: dropbox-embedded-edit-url-response
+- name: EmbeddedSignUrlResponse
+  property_count: 2
+  slug: dropbox-embedded-sign-url-response
 - name: EmbeddedEditUrlRequest
   property_count: 10
   slug: dropbox-embeddedediturlrequest
@@ -1502,12 +1769,123 @@ json_schemas:
 - name: EventCallbackRequestEventMetadata
   property_count: 4
   slug: dropbox-eventcallbackrequesteventmetadata
+- name: FaxGetResponse
+  property_count: 2
+  slug: dropbox-fax-get-response
+- name: FaxLineAddUserRequest
+  property_count: 3
+  slug: dropbox-fax-line-add-user-request
+- name: FaxLineAreaCodeGetResponse
+  property_count: 1
+  slug: dropbox-fax-line-area-code-get-response
+- name: FaxLineCreateRequest
+  property_count: 4
+  slug: dropbox-fax-line-create-request
+- name: FaxLineListResponse
+  property_count: 3
+  slug: dropbox-fax-line-list-response
+- name: FaxLineRemoveUserRequest
+  property_count: 3
+  slug: dropbox-fax-line-remove-user-request
+- name: FaxLineResponse
+  property_count: 2
+  slug: dropbox-fax-line-response
+- name: FaxListResponse
+  property_count: 2
+  slug: dropbox-fax-list-response
+- name: FaxSendRequest
+  property_count: 9
+  slug: dropbox-fax-send-request
+- name: file_properties.AddPropertiesArg
+  property_count: 2
+  slug: dropbox-file-properties-add-properties-arg
+- name: file_properties.AddTemplateArg
+  property_count: 3
+  slug: dropbox-file-properties-add-template-arg
+- name: file_properties.AddTemplateResult
+  property_count: 1
+  slug: dropbox-file-properties-add-template-result
+- name: file_properties.GetTemplateArg
+  property_count: 1
+  slug: dropbox-file-properties-get-template-arg
+- name: file_properties.ListTemplateResult
+  property_count: 1
+  slug: dropbox-file-properties-list-template-result
+- name: file_properties.OverwritePropertyGroupArg
+  property_count: 2
+  slug: dropbox-file-properties-overwrite-property-group-arg
+- name: file_properties.PropertiesSearchArg
+  property_count: 2
+  slug: dropbox-file-properties-properties-search-arg
+- name: file_properties.PropertiesSearchResult
+  property_count: 2
+  slug: dropbox-file-properties-properties-search-result
+- name: file_properties.RemovePropertiesArg
+  property_count: 2
+  slug: dropbox-file-properties-remove-properties-arg
+- name: file_properties.UpdateTemplateArg
+  property_count: 4
+  slug: dropbox-file-properties-update-template-arg
+- name: file_properties.UpdateTemplateResult
+  property_count: 1
+  slug: dropbox-file-properties-update-template-result
+- name: file_requests_apiv2.CreateFileRequestArgs
+  property_count: 6
+  slug: dropbox-file-requests-apiv2-create-file-request-args
+- name: file_requests_apiv2.DeleteAllClosedFileRequestsResult
+  property_count: 1
+  slug: dropbox-file-requests-apiv2-delete-all-closed-file-requests-result
+- name: file_requests_apiv2.FileRequest
+  property_count: 10
+  slug: dropbox-file-requests-apiv2-file-request
+- name: file_requests_apiv2.ListFileRequestsResult
+  property_count: 1
+  slug: dropbox-file-requests-apiv2-list-file-requests-result
+- name: file_requests_apiv2.ListFileRequestsV2Result
+  property_count: 3
+  slug: dropbox-file-requests-apiv2-list-file-requests-v2-result
+- name: file_requests_apiv2.UpdateFileRequestArgs
+  property_count: 6
+  slug: dropbox-file-requests-apiv2-update-file-request-args
 - name: FileResponse
   property_count: 2
   slug: dropbox-fileresponse
 - name: FileResponseDataUri
   property_count: 1
   slug: dropbox-fileresponsedatauri
+- name: files.FileMetadata
+  property_count: 20
+  slug: dropbox-files-file-metadata
+- name: files.FolderMetadata
+  property_count: 9
+  slug: dropbox-files-folder-metadata
+- name: files.Metadata
+  property_count: 0
+  slug: dropbox-files-metadata
+- name: files.PaperCreateResult
+  property_count: 4
+  slug: dropbox-files-paper-create-result
+- name: files.RelocationBatchLaunch
+  property_count: 0
+  slug: dropbox-files-relocation-batch-launch
+- name: files.SearchResult
+  property_count: 3
+  slug: dropbox-files-search-result
+- name: files.UploadSessionFinishBatchArg
+  property_count: 1
+  slug: dropbox-files-upload-session-finish-batch-arg
+- name: files.UploadSessionFinishBatchLaunch
+  property_count: 0
+  slug: dropbox-files-upload-session-finish-batch-launch
+- name: files.UploadSessionFinishBatchResult
+  property_count: 1
+  slug: dropbox-files-upload-session-finish-batch-result
+- name: files.UploadSessionStartBatchArg
+  property_count: 2
+  slug: dropbox-files-upload-session-start-batch-arg
+- name: files.UploadSessionStartBatchResult
+  property_count: 1
+  slug: dropbox-files-upload-session-start-batch-result
 - name: ListInfoResponse
   property_count: 4
   slug: dropbox-listinforesponse
@@ -1520,6 +1898,42 @@ json_schemas:
 - name: OAuthTokenResponse
   property_count: 5
   slug: dropbox-oauthtokenresponse
+- name: openid.UserInfoArgs
+  property_count: 0
+  slug: dropbox-openid-user-info-args
+- name: openid.UserInfoResult
+  property_count: 6
+  slug: dropbox-openid-user-info-result
+- name: paper_apiv2.AddPaperDocUser
+  property_count: 4
+  slug: dropbox-paper-apiv2-add-paper-doc-user
+- name: paper_apiv2.GetDocMetadataArg
+  property_count: 2
+  slug: dropbox-paper-apiv2-get-doc-metadata-arg
+- name: paper_apiv2.ListPaperDocsArgs
+  property_count: 5
+  slug: dropbox-paper-apiv2-list-paper-docs-args
+- name: paper_apiv2.ListPaperDocsResponse
+  property_count: 3
+  slug: dropbox-paper-apiv2-list-paper-docs-response
+- name: paper_apiv2.ListUsersOnFolderResponse
+  property_count: 4
+  slug: dropbox-paper-apiv2-list-users-on-folder-response
+- name: paper_apiv2.ListUsersOnPaperDocResponse
+  property_count: 5
+  slug: dropbox-paper-apiv2-list-users-on-paper-doc-response
+- name: paper_apiv2.PaperDocGetMetadataResult
+  property_count: 8
+  slug: dropbox-paper-apiv2-paper-doc-get-metadata-result
+- name: paper_apiv2.PaperFolderCreateArg
+  property_count: 3
+  slug: dropbox-paper-apiv2-paper-folder-create-arg
+- name: ReportCreateRequest
+  property_count: 3
+  slug: dropbox-report-create-request
+- name: ReportCreateResponse
+  property_count: 2
+  slug: dropbox-report-create-response
 - name: ReportCreateRequest
   property_count: 3
   slug: dropbox-reportcreaterequest
@@ -1529,6 +1943,54 @@ json_schemas:
 - name: ReportResponse
   property_count: 4
   slug: dropbox-reportresponse
+- name: sharing_apiv2.CreateSharedLinkArg
+  property_count: 3
+  slug: dropbox-sharing-apiv2-create-shared-link-arg
+- name: sharing_apiv2.CreateSharedLinkWithSettingsArg
+  property_count: 2
+  slug: dropbox-sharing-apiv2-create-shared-link-with-settings-arg
+- name: sharing_apiv2.GetSharedLinksArg
+  property_count: 1
+  slug: dropbox-sharing-apiv2-get-shared-links-arg
+- name: sharing_apiv2.GetSharedLinksResult
+  property_count: 1
+  slug: dropbox-sharing-apiv2-get-shared-links-result
+- name: sharing_apiv2.ListFolderMembersArgs
+  property_count: 4
+  slug: dropbox-sharing-apiv2-list-folder-members-args
+- name: sharing_apiv2.PathLinkMetadata
+  property_count: 4
+  slug: dropbox-sharing-apiv2-path-link-metadata
+- name: sharing_apiv2.SharedFileMetadata
+  property_count: 14
+  slug: dropbox-sharing-apiv2-shared-file-metadata
+- name: sharing_apiv2.SharedFolderMembers
+  property_count: 4
+  slug: dropbox-sharing-apiv2-shared-folder-members
+- name: sharing_apiv2.SharedLinkMetadata
+  property_count: 0
+  slug: dropbox-sharing-apiv2-shared-link-metadata
+- name: sharing_apiv2.UpdateFilePolicyArg
+  property_count: 4
+  slug: dropbox-sharing-apiv2-update-file-policy-arg
+- name: SignatureRequestBulkCreateEmbeddedWithTemplateRequest
+  property_count: 14
+  slug: dropbox-signature-request-bulk-create-embedded-with-template-request
+- name: SignatureRequestBulkSendWithTemplateRequest
+  property_count: 14
+  slug: dropbox-signature-request-bulk-send-with-template-request
+- name: SignatureRequestCreateEmbeddedRequest
+  property_count: 25
+  slug: dropbox-signature-request-create-embedded-request
+- name: SignatureRequestEditEmbeddedRequest
+  property_count: 25
+  slug: dropbox-signature-request-edit-embedded-request
+- name: SignatureRequestEditRequest
+  property_count: 26
+  slug: dropbox-signature-request-edit-request
+- name: SignatureRequestSendRequest
+  property_count: 26
+  slug: dropbox-signature-request-send-request
 - name: SignatureRequestBulkCreateEmbeddedWithTemplateRequest
   property_count: 13
   slug: dropbox-signaturerequestbulkcreateembeddedwithtemplaterequest
@@ -1735,6 +2197,54 @@ json_schemas:
   slug: dropbox-subwhitelabelingoptions
 - name: TeamAddMemberRequest
   property_count: 3
+  slug: dropbox-team-add-member-request
+- name: team_apiv2.GroupFullInfo
+  property_count: 7
+  slug: dropbox-team-apiv2-group-full-info
+- name: team_apiv2.GroupMembersChangeResult
+  property_count: 2
+  slug: dropbox-team-apiv2-group-members-change-result
+- name: TeamGetInfoResponse
+  property_count: 2
+  slug: dropbox-team-get-info-response
+- name: TeamInvitesResponse
+  property_count: 2
+  slug: dropbox-team-invites-response
+- name: team_log_apiv2.GetTeamEventsArg
+  property_count: 5
+  slug: dropbox-team-log-apiv2-get-team-events-arg
+- name: team_log_apiv2.GetTeamEventsContinueArg
+  property_count: 1
+  slug: dropbox-team-log-apiv2-get-team-events-continue-arg
+- name: team_log_apiv2.GetTeamEventsResult
+  property_count: 3
+  slug: dropbox-team-log-apiv2-get-team-events-result
+- name: team.MembersListResult
+  property_count: 3
+  slug: dropbox-team-members-list-result
+- name: team.MembersListV2Result
+  property_count: 3
+  slug: dropbox-team-members-list-v2-result
+- name: team.MembersRemoveArg
+  property_count: 7
+  slug: dropbox-team-members-remove-arg
+- name: TeamMembersResponse
+  property_count: 3
+  slug: dropbox-team-members-response
+- name: TeamRemoveMemberRequest
+  property_count: 5
+  slug: dropbox-team-remove-member-request
+- name: team_reports_apiv2.GetActivityReport
+  property_count: 15
+  slug: dropbox-team-reports-apiv2-get-activity-report
+- name: TeamSubTeamsResponse
+  property_count: 3
+  slug: dropbox-team-sub-teams-response
+- name: team.TeamGetInfoResult
+  property_count: 6
+  slug: dropbox-team-team-get-info-result
+- name: TeamAddMemberRequest
+  property_count: 3
   slug: dropbox-teamaddmemberrequest
 - name: TeamCreateRequest
   property_count: 1
@@ -1775,6 +2285,24 @@ json_schemas:
 - name: TeamUpdateRequest
   property_count: 1
   slug: dropbox-teamupdaterequest
+- name: TemplateAddUserRequest
+  property_count: 3
+  slug: dropbox-template-add-user-request
+- name: TemplateCreateEmbeddedDraftRequest
+  property_count: 26
+  slug: dropbox-template-create-embedded-draft-request
+- name: TemplateCreateRequest
+  property_count: 19
+  slug: dropbox-template-create-request
+- name: TemplateListResponse
+  property_count: 3
+  slug: dropbox-template-list-response
+- name: TemplateRemoveUserRequest
+  property_count: 2
+  slug: dropbox-template-remove-user-request
+- name: TemplateUpdateFilesRequest
+  property_count: 6
+  slug: dropbox-template-update-files-request
 - name: TemplateAddUserRequest
   property_count: 3
   slug: dropbox-templateadduserrequest
@@ -1908,6 +2436,21 @@ json_schemas:
   property_count: 2
   slug: dropbox-templateupdatefilesresponsetemplate
 - name: UnclaimedDraftCreateEmbeddedRequest
+  property_count: 37
+  slug: dropbox-unclaimed-draft-create-embedded-request
+- name: UnclaimedDraftCreateEmbeddedWithTemplateRequest
+  property_count: 30
+  slug: dropbox-unclaimed-draft-create-embedded-with-template-request
+- name: UnclaimedDraftCreateRequest
+  property_count: 25
+  slug: dropbox-unclaimed-draft-create-request
+- name: UnclaimedDraftCreateResponse
+  property_count: 2
+  slug: dropbox-unclaimed-draft-create-response
+- name: UnclaimedDraftEditAndResendRequest
+  property_count: 8
+  slug: dropbox-unclaimed-draft-edit-and-resend-request
+- name: UnclaimedDraftCreateEmbeddedRequest
   property_count: 36
   slug: dropbox-unclaimeddraftcreateembeddedrequest
 - name: UnclaimedDraftCreateEmbeddedWithTemplateRequest
@@ -1932,18 +2475,27 @@ json_structures:
 - name: Dropbox Structure
   property_count: 0
   slug: dropbox-structure
+jsonld:
+- class_count: 120
+  name: Dropbox Context
+  property_count: 119
+  slug: dropbox-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at docs.dropboxapi.com.
+  name: Dropbox MCP Server
+  slug: dropbox-mcp-yml
 modified: '2026-05-19'
 name: Dropbox
 nav: Providers
 network: true
-overview: 'Dropbox publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Account API, Auth API, Check API, and 29 more. Tagged areas include Documents, Collaboration, Storage, Cloud Storage, and File Sharing.
+overview: 'Dropbox publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 44 APIs, including Auth API, Check API, Contacts API, and 41 more. Tagged areas include Documents, Collaboration, Storage, Cloud Storage, and File Sharing.
 
 
-  The Dropbox catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Dropbox catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Dropbox''s developer surface includes authentication, developer portal, support, signup flow, changelog, engineering blog, and 14 more developer resources.'
+  Dropbox''s developer surface includes pricing, getting-started guide, documentation, authentication, developer portal, support, signup flow, and 43 more developer resources.'
 plans:
 - name: Dropbox Plans Pricing
   plan_count: 5
@@ -1951,7 +2503,7 @@ plans:
 - name: Dropbox Price Estimates
   plan_count: 0
   slug: dropbox-price-estimates
-random_paper: 12
+random_paper: 10
 rate_limits:
 - limit_count: 3
   name: Dropbox Rate Limits
@@ -1968,41 +2520,58 @@ rules:
     info: 1
     warn: 4
   slug: dropbox-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Dropbox API Rules
+  rule_count: 63
+  severity_counts:
+    error: 41
+    hint: 0
+    info: 8
+    warn: 14
+  slug: dropbox-rules
+scopes:
+- name: Dropbox Scopes
+  scope_count: 29
+  slug: dropbox-scopes
+  summary_line: 29 scopes · clientCredentials/authorizationCode
 score:
-  band: developing
-  composite: 47.1
+  band: exemplar
+  composite: 73.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: 3.62
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 39.2
       weight: 0.15
     - against: peer mean
-      contribution: -0.71
+      contribution: 2.07
       facet: upsert
       mean: 7.06
-      score: 0.0
+      score: 27.8
       weight: 0.1
-    base: 48.41
+    base: 68.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.06
+    uncapped: 73.71
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 58.3
+    artifact_dirs: 41
+    catalog_earned: 87.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 56.8
+    catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 26.6
   facets:
-    access_clarity: 53.2
-    contract_governance: 9.8
-    contract_quality: 57.8
-    developer_ergonomics: 57.1
-    discoverability: 73.2
-    operational_transparency: 26.2
+    access_clarity: 85.1
+    contract_governance: 31.8
+    contract_quality: 76.3
+    developer_ergonomics: 57.6
+    discoverability: 91.7
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -2013,23 +2582,26 @@ score:
   previous_composite: 47.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 24.4
-      total: 41
+      marker_coverage: 22.7
+      total: 44
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 39.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
-    score: 0.0
+    score: 27.8
 screenshot: https://apis.io/screenshots/dropbox/dropbox-2026-06-20T180244.png
 security:
 - kind: authentication
@@ -2043,7 +2615,11 @@ security:
 - kind: trust-center
   name: Dropbox Trust Center
   slug: dropbox-trust-center
-  summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, GDPR, CSA STAR
+  summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR, CSA STAR
+skill_count: 1
+skills:
+- name: dropbox-download-file
+  slug: dropbox-download-file
 slug: dropbox
 tags:
 - Documents

@@ -31,6 +31,11 @@ apis:
   slug: epcupgradecost-co-uk-mcp-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/epcupgradecost-co-uk/capabilities/epcupgradecost-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/epcupgradecost-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/epcupgradecost-co-uk/agentic-access/epcupgradecost-co-uk-agentic-access.yml
   title: ''
@@ -145,8 +150,8 @@ overview: 'EPC Upgrade Cost publishes 1 API contract, indexed on the [APIs.io](h
   The EPC Upgrade Cost catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  EPC Upgrade Cost''s developer surface includes authentication and 19 more developer resources.'
-random_paper: 19
+  EPC Upgrade Cost''s developer surface includes authentication and 20 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 89

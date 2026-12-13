@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 3
@@ -57,46 +59,196 @@ apis:
   baseurl_source: declared
   description: Operations for creating and managing organizations
   name: Amazon Organizations API
+  phrasing_intents:
+  - id: CreateOrganization
+    intent: Create an organization
+    question: How do I create a new AWS organization?
+  - id: DeleteOrganization
+    intent: Delete the organization
+    question: How do I delete my AWS organization once all member accounts are gone?
+  - id: DescribeOrganization
+    intent: Describe the organization my account belongs to
+    question: How do I look up details about the organization my account belongs to?
+  phrasing_ops: 3
   slug: amazon-organizations-organizations-api
 - baseURL: https://organizations.amazonaws.com
   baseurl_source: declared
   description: The Organizations Account API from Amazon Organizations — 6 operation(s) for organizations account.
   name: Amazon Organizations Organizations Account API
+  phrasing_intents:
+  - id: CreateAccount
+    intent: Create a new member account
+    question: How do I create a new AWS account that joins my organization automatically?
+  - id: DescribeAccount
+    intent: Get details about an account
+    question: What are the details of a specific account in my organization?
+  - id: ListAccounts
+    intent: List all accounts in the organization
+    question: Which accounts are in my organization?
+  - id: ListAccountsForParent
+    intent: List accounts in a root or OU
+    question: Which accounts are in a particular root or organizational unit?
+  - id: ListAccountsWithInvalidEffectivePolicy
+    intent: Find accounts with invalid effective policies
+    question: Which accounts in my organization have effective policies that fail validation?
+  - id: RemoveAccountFromOrganization
+    intent: Remove an account from the organization
+    question: How do I pull an account out of my organization?
+  phrasing_ops: 6
   slug: amazon-organizations-account-api
 - baseURL: https://organizations.amazonaws.com
   baseurl_source: declared
   description: The Organizations Aws Service Access API from Amazon Organizations — 3 operation(s) for organizations aws service access.
   name: Amazon Organizations Organizations Aws Service Access API
+  phrasing_intents:
+  - id: DisableAWSServiceAccess
+    intent: Disable a service's integration with Organizations
+    question: How do I stop a service from creating roles in new accounts?
+  - id: EnableAWSServiceAccess
+    intent: Enable a service's integration with Organizations
+    question: How do I let a service view my organization structure?
+  - id: ListAWSServiceAccessForOrganization
+    intent: List services integrated with Organizations
+    question: Which services are integrated with my organization?
+  phrasing_ops: 3
   slug: amazon-organizations-aws-service-access-api
 - baseURL: https://organizations.amazonaws.com
   baseurl_source: declared
   description: The Organizations Delegated Administrator API from Amazon Organizations — 3 operation(s) for organizations delegated administrator.
   name: Amazon Organizations Organizations Delegated Administrator API
+  phrasing_intents:
+  - id: DeregisterDelegatedAdministrator
+    intent: Remove a delegated administrator for a service
+    question: How do I stop a member account from administering a service for the whole organization?
+  - id: ListDelegatedAdministrators
+    intent: List delegated administrators for a service
+    question: Which member accounts are delegated administrators for a given service?
+  - id: RegisterDelegatedAdministrator
+    intent: Make a member account a delegated administrator
+    question: How do I let a member account administer a service for the whole organization?
+  phrasing_ops: 3
   slug: amazon-organizations-delegated-administrator-api
 - baseURL: https://organizations.amazonaws.com
   baseurl_source: declared
   description: The Organizations Handshake API from Amazon Organizations — 5 operation(s) for organizations handshake.
   name: Amazon Organizations Organizations Handshake API
+  phrasing_intents:
+  - id: AcceptHandshake
+    intent: Accept a handshake
+    question: How do I accept an invitation to join an organization?
+  - id: CancelHandshake
+    intent: Cancel a handshake
+    question: Can I cancel a handshake I sent?
+  - id: DescribeHandshake
+    intent: Describe a handshake
+    question: What are the details of a handshake?
+  - id: ListHandshakesForAccount
+    intent: List handshakes received by an account
+    question: Which handshakes have I received?
+  - id: ListHandshakesForOrganization
+    intent: List handshakes sent by the organization
+    question: Which handshakes have I sent?
+  phrasing_ops: 5
   slug: amazon-organizations-handshake-api
 - baseURL: https://organizations.amazonaws.com
   baseurl_source: declared
   description: The Organizations Operations API from Amazon Organizations — 27 operation(s) for organizations operations.
   name: Amazon Organizations Organizations Operations API
+  phrasing_intents:
+  - id: CloseAccount
+    intent: Close a member account
+    question: How do I close a member account in my organization?
+  - id: DeclineHandshake
+    intent: Decline an invitation handshake
+    question: How do I decline an invitation to join an organization?
+  - id: InviteAccountToOrganization
+    intent: Invite an account to join
+    question: How do I invite another account to join my organization?
+  - id: InviteOrganizationToTransferResponsibility
+    intent: Invite another org to manage my responsibilities
+    question: How do I hand over billing responsibility to another organization?
+  - id: LeaveOrganization
+    intent: Leave the organization as a member account
+    question: How can a member account leave its parent organization on its own?
+  - id: MoveAccount
+    intent: Move an account between roots or OUs
+    question: How do I move an account from one OU to another?
+  - id: TerminateResponsibilityTransfer
+    intent: End a responsibility transfer
+    question: How do I end a transfer of responsibility between organizations?
+  - id: CreateGovCloudAccount
+    intent: Create a GovCloud account
+    question: How do I create a new account in the GovCloud region?
+  phrasing_ops: 27
   slug: amazon-organizations-operations-api
 - baseURL: https://organizations.amazonaws.com
   baseurl_source: declared
   description: The Organizations Organizational Unit API from Amazon Organizations — 5 operation(s) for organizations organizational unit.
   name: Amazon Organizations Organizations Organizational Unit API
+  phrasing_intents:
+  - id: CreateOrganizationalUnit
+    intent: Create an organizational unit
+    question: How do I create a new OU to group accounts?
+  - id: DeleteOrganizationalUnit
+    intent: Delete an organizational unit
+    question: How do I remove an OU I no longer need?
+  - id: DescribeOrganizationalUnit
+    intent: Describe an organizational unit
+    question: What are the details of a specific OU?
+  - id: ListOrganizationalUnitsForParent
+    intent: List OUs under a parent
+    question: Which OUs are in a root or parent OU?
+  - id: UpdateOrganizationalUnit
+    intent: Rename an organizational unit
+    question: How do I rename an OU without changing its ID?
+  phrasing_ops: 5
   slug: amazon-organizations-organizational-unit-api
 - baseURL: https://organizations.amazonaws.com
   baseurl_source: declared
   description: The Organizations Policy API from Amazon Organizations — 8 operation(s) for organizations policy.
   name: Amazon Organizations Organizations Policy API
+  phrasing_intents:
+  - id: AttachPolicy
+    intent: Attach a policy to an account or OU
+    question: How do I apply a service control policy to an AWS account?
+  - id: CreatePolicy
+    intent: Create a policy
+    question: How do I create a new service control policy?
+  - id: DeletePolicy
+    intent: Delete a policy
+    question: How do I remove a policy from my organization?
+  - id: DescribePolicy
+    intent: Get details of a policy
+    question: What type and content does a given policy have?
+  - id: DetachPolicy
+    intent: Detach a policy from an account or OU
+    question: How do I remove a service control policy from an account?
+  - id: ListPolicies
+    intent: List policies of a type
+    question: Which service control policies exist in my organization?
+  - id: ListPoliciesForTarget
+    intent: List policies attached to a target
+    question: Which policies are attached to a particular account?
+  - id: UpdatePolicy
+    intent: Update a policy's name, description or content
+    question: How do I change the description of an existing policy?
+  phrasing_ops: 8
   slug: amazon-organizations-policy-api
 - baseURL: https://organizations.amazonaws.com
   baseurl_source: declared
   description: The Organizations Resource Policy API from Amazon Organizations — 3 operation(s) for organizations resource policy.
   name: Amazon Organizations Organizations Resource Policy API
+  phrasing_intents:
+  - id: DeleteResourcePolicy
+    intent: Delete the organization resource policy
+    question: Can I remove the resource policy from my organization?
+  - id: DescribeResourcePolicy
+    intent: Get the organization resource policy
+    question: What does the organization's resource policy currently allow?
+  - id: PutResourcePolicy
+    intent: Create or update the organization resource policy
+    question: How do I set a resource policy on my organization?
+  phrasing_ops: 3
   slug: amazon-organizations-resource-policy-api
 arazzos:
 - description: Create an organization with a caller-chosen feature set and branch on the result.
@@ -652,7 +804,7 @@ plans:
 - name: Amazon Organizations Plans Pricing
   plan_count: 1
   slug: amazon-organizations-plans-pricing
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 9
   name: Amazon Organizations Rate Limits
@@ -695,7 +847,7 @@ rules:
   slug: amazon-organizations-spectral-rules
 score:
   band: exemplar
-  composite: 71.0
+  composite: 70.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -710,22 +862,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 68.68
+    base: 68.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.01
+    uncapped: 70.84
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 81.0
     catalog_earned_first_party: 20.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 80.1
-    developer_ergonomics: 72.6
+    contract_quality: 80.8
+    developer_ergonomics: 70.9
     discoverability: 80.0
     operational_transparency: 57.1
   previous_composite: 71.0
@@ -735,8 +887,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 90.0
-      total: 10
+      marker_coverage: 100.0
+      total: 9
     mcp: first-party
   regulatory:
     applies: true
@@ -744,8 +896,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

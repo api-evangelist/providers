@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 20.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 5
 common:
@@ -195,7 +197,7 @@ plans:
 - name: ianacare Plans Pricing
   plan_count: 0
   slug: ianacare-plans-pricing
-random_paper: 14
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: ianacare Rate Limits
@@ -216,9 +218,9 @@ score:
       mean: 12.1
       score: 26.6
       weight: 0.15
-    base: 16.16
+    base: 16.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.34
+    uncapped: 18.26
   coverage:
     artifact_dirs: 21
     catalog_earned: 27.0
@@ -231,7 +233,7 @@ score:
     access_clarity: 25.5
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
@@ -251,8 +253,8 @@ score:
     regime: Health
     regime_id: health
     score: 26.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

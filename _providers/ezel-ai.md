@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.2
-  scored_at: '2026-11-28'
+  score: 41.0
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: 'The Ezel REST API and MCP server: matters, documents, cited Q&A over your files, U.S. case law search, and review tables.'
@@ -267,7 +269,7 @@ plans:
 - name: Ezel Plans Pricing
   plan_count: 2
   slug: ezel-ai-plans-pricing
-random_paper: 3
+random_paper: 7
 rate_limits:
 - limit_count: 4
   name: Ezel Rate Limits
@@ -292,7 +294,7 @@ scopes:
   summary_line: 2 scopes
 score:
   band: developing
-  composite: 49.9
+  composite: 48.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -301,9 +303,9 @@ score:
       mean: 15.1
       score: 26.4
       weight: 0.15
-    base: 48.21
+    base: 47.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.91
+    uncapped: 48.73
   coverage:
     artifact_dirs: 35
     catalog_earned: 82.8
@@ -311,14 +313,14 @@ score:
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.2
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
     contract_quality: 28.9
-    developer_ergonomics: 52.4
+    developer_ergonomics: 51.2
     discoverability: 86.7
-    operational_transparency: 42.9
+    operational_transparency: 35.7
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -340,8 +342,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.3
-  scored_at: '2026-11-28'
+  score: 55.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -57,8 +59,13 @@ apis:
   description: The Agent Lifecycle API from QVeris — 2 operation(s) for agent lifecycle.
   name: QVeris Agent Lifecycle API
   slug: qveris-agent-lifecycle-api
-artifact_total: 14
+artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/qveris/capabilities/qveris-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/qveris-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/qveris/data-model/qveris-data-model.yml
   title: ''
@@ -225,6 +232,26 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/qveris-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/qverisai/open-qveris-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/qverisai/qveris-agent-toolkit
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/qverisai/open-qveris-agents
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/qverisai/qveris-claude-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/qverisai/qveris-capability-benchmarks
 created: '2026-10-30'
 description: QVeris AI, LLC provides a unified platform that aggregates professional data services and tools, enabling AI applications to discover, inspect, and invoke data sources directly within their existing workflows. The platform offers a Model Connectivity Protocol (MCP) server, CLI, SDKs, and a sandboxed execution environment, delivering structured JSON results, usage tracking, and credit‑based billing. By connecting to finance, research, product, and other data providers, QVeris empowers developers to enrich AI models with reliable, up‑to‑date information.
 image: https://qveris.ai/logo-color.png
@@ -256,12 +283,12 @@ overview: 'QVeris publishes 1 API contract indexed on the [APIs.io](https://apis
   The QVeris catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  QVeris'' developer surface includes CLI, authentication, sandbox, changelog, API reference, documentation, getting-started guide, and 29 more developer resources.'
+  QVeris'' developer surface includes CLI, authentication, sandbox, changelog, API reference, documentation, getting-started guide, and 35 more developer resources.'
 plans:
 - name: QVeris Plans Pricing
   plan_count: 0
   slug: qveris-plans-pricing
-random_paper: 16
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: QVeris Rate Limits
@@ -279,21 +306,16 @@ rules:
     info: 1
     warn: 1
   slug: qveris-rules
-scopes:
-- name: QVeris Scopes
-  scope_count: 0
-  slug: qveris-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
   composite: 54.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 1.97
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 28.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -301,11 +323,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.03
+    base: 53.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.65
+    uncapped: 54.69
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 51.8
     catalog_earned_first_party: 0.0
     catalog_gap: 63.3
@@ -316,7 +338,7 @@ score:
     access_clarity: 36.2
     contract_governance: 35.6
     contract_quality: 62.0
-    developer_ergonomics: 69.0
+    developer_ergonomics: 76.0
     discoverability: 75.0
     operational_transparency: 28.6
   needs_work:
@@ -340,9 +362,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 28.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

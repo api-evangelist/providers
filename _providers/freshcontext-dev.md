@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 17.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'FreshContext API as documented publicly: 10 operations. Contract generated from the documentation by API Evangelist (2026-11-09); not the provider''s own document.'
@@ -149,7 +151,7 @@ plans:
 - name: FreshContext Plans Pricing
   plan_count: 1
   slug: freshcontext-dev-plans-pricing
-random_paper: 9
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 69
@@ -174,11 +176,11 @@ score:
       mean: 15.1
       score: 24.5
       weight: 0.15
-    base: 22.8
+    base: 22.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.21
+    uncapped: 24.17
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 40.8
     catalog_earned_first_party: 8.0
     catalog_gap: 74.3
@@ -189,7 +191,7 @@ score:
     access_clarity: 42.6
     contract_governance: 22.0
     contract_quality: 10.7
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 58.3
     operational_transparency: 9.5
   previous_composite: 24.2
@@ -207,13 +209,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/freshcontext-dev/freshcontext-dev-2026-12-08T210829.png
 security:
 - kind: domain-security
   name: FreshContext Domain Security

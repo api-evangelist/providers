@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 31.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 1
@@ -57,41 +59,108 @@ apis:
   baseurl_source: declared
   description: The Artifacts API from Gameye — 1 operation(s) for artifacts.
   name: Gameye Artifacts API
+  phrasing_intents:
+  - id: artifacts
+    intent: Download a file or folder from a session container
+    question: How do I download a log file from a finished game session?
+  phrasing_ops: 1
   slug: gameye-artifacts-api
 - baseURL: https://api.production-gameye.gameye.net
   baseurl_source: declared
   description: The Available Location API from Gameye — 1 operation(s) for available location.
   name: Gameye Available Location API
+  phrasing_intents:
+  - id: get-available-locations
+    intent: List locations available to host an image
+    question: Which server locations can host my game image right now?
+  phrasing_ops: 1
   slug: gameye-available-location-api
 - baseURL: https://api.production-gameye.gameye.net
   baseurl_source: declared
   description: The Logs API from Gameye — 1 operation(s) for logs.
   name: Gameye Logs API
+  phrasing_intents:
+  - id: stream-logs
+    intent: Stream a game server's output logs
+    question: How do I see what a game server is printing in real time?
+  phrasing_ops: 1
   slug: gameye-logs-api
 - baseURL: https://api.production-gameye.gameye.net
   baseurl_source: declared
   description: The Session API from Gameye — 4 operation(s) for session.
   name: Gameye Session API
+  phrasing_intents:
+  - id: session-run
+    intent: Allocate a new game session
+    question: How do I start a new game server in a region?
+  - id: session-list
+    intent: List active game sessions
+    question: Which game sessions am I running right now?
+  - id: describe-session
+    intent: Describe a game session
+    question: What are the details of one game session?
+  - id: session-stop
+    intent: Stop a game session
+    question: How do I stop a game server I started?
+  - id: join-session
+    intent: Add players to a game session
+    question: How do I add players to a running game session?
+  - id: leave-session
+    intent: Remove players from a game session
+    question: How do I remove players from a game session?
+  phrasing_ops: 6
   slug: gameye-session-api
 - baseURL: https://api.production-gameye.gameye.net
   baseurl_source: declared
   description: The Tag API from Gameye — 1 operation(s) for tag.
   name: Gameye Tag API
+  phrasing_intents:
+  - id: tag-exists
+    intent: Check whether a container image tag exists
+    question: Is a particular Docker image tag available in a region?
+  phrasing_ops: 1
   slug: gameye-tag-api
 - baseURL: https://api.production-gameye.gameye.net
   baseurl_source: declared
   description: The Application API from Gameye — 4 operation(s) for application.
   name: Gameye Application API
+  phrasing_intents:
+  - id: create-application
+    intent: Host a new game application
+    question: How do I host a Dockerized multiplayer game server?
+  - id: list-applications
+    intent: List hosted game applications
+    question: Which game applications have I hosted on Gameye?
+  - id: enable-tag
+    intent: Preload a Docker tag for an application
+    question: How do I preload a Docker tag so sessions start faster?
+  - id: list-application-tags-upstream
+    intent: List upstream Docker tags for an application
+    question: What Docker tags are available upstream for my application?
+  - id: edit-application
+    intent: Update a hosted game application
+    question: How do I change the ports or limits of an existing application?
+  phrasing_ops: 5
   slug: gameye-application-api
 - baseURL: https://api.production-gameye.gameye.net
   baseurl_source: declared
   description: The Region API from Gameye — 1 operation(s) for region.
   name: Gameye Region API
+  phrasing_intents:
+  - id: list-regions
+    intent: List hosting regions
+    question: Which regions can I host my game server in?
+  phrasing_ops: 1
   slug: gameye-region-api
 - baseURL: https://api.production-gameye.gameye.net
   baseurl_source: declared
   description: The Token API from Gameye — 1 operation(s) for token.
   name: Gameye Token API
+  phrasing_intents:
+  - id: create-token
+    intent: Create a scoped API token
+    question: How do I generate a new API token for my Gameye account?
+  phrasing_ops: 1
   slug: gameye-token-api
 arazzos:
 - description: Pick an available region for an image, start a session, and read its host/ports.
@@ -311,6 +380,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/gameye-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/gameye/gameye-skills
 created: '2026-07-17'
 description: Gameye is a managed game server orchestration platform for multiplayer game studios, founded in 2017 in Rotterdam (Gameye B.V.). It runs dedicated, containerized game servers across bare metal, cloud, and edge providers behind a single REST API — the Session API. Studios call POST /session with a region and a Docker image; Gameye selects the best available location, starts a container in about half a second, and returns the host IP and mapped ports players connect to. Capacity-based pricing carries no egress fees, and the platform is matchmaker-agnostic (Pragma Engine, Nakama, PlayFab, FlexMatch). Gameye has orchestrated 120M+ sessions with a 99.99% uptime SLA and serves studios including Torn Banner Studios (Chivalry 2) and Remedy Entertainment.
 finops:
@@ -333,12 +406,12 @@ overview: 'Gameye publishes 1 API contract, indexed on the [APIs.io](https://api
   The Gameye catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Gameye''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 34 more developer resources.'
+  Gameye''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 35 more developer resources.'
 plans:
 - name: Gameye Plans Pricing
   plan_count: 5
   slug: gameye-plans-pricing
-random_paper: 8
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -354,7 +427,7 @@ rules:
   slug: gameye-rules
 score:
   band: strong
-  composite: 61.5
+  composite: 61.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -369,9 +442,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 58.94
+    base: 59.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.54
+    uncapped: 61.7
   coverage:
     artifact_dirs: 38
     catalog_earned: 56.5
@@ -379,12 +452,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 78.7
     contract_governance: 18.2
-    contract_quality: 53.9
-    developer_ergonomics: 73.2
+    contract_quality: 55.9
+    developer_ergonomics: 71.5
     discoverability: 73.2
     operational_transparency: 42.9
   previous_composite: 61.5
@@ -394,8 +467,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 64.3
-      total: 14
+      marker_coverage: 100.0
+      total: 8
     mcp: derived
     skills: derived
   regulatory:
@@ -404,8 +477,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

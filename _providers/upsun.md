@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.4
-  scored_at: '2026-11-28'
+  score: 58.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.upsun.com
@@ -1560,6 +1562,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/upsun-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/upsun/opencode-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/upsun/ai
 created: '2026-07-17'
 description: Upsun is the cloud application platform from Platform.sh that automatically builds, deploys, and scales applications with git-driven workflows, preview environments per branch, managed services, and usage-based pricing. Its REST API at api.upsun.com covers projects, environments, deployments, backups, domains, certificates, variables, teams, organizations, subscriptions, and observability, secured with OAuth2 API-token exchange, and is complemented by a full-featured CLI, Node.js and PHP SDKs, activity webhooks, and an official hosted MCP server at mcp.upsun.com.
 finops:
@@ -1586,7 +1596,7 @@ overview: 'Upsun publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Upsun catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Upsun''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, changelog, developer console, and 41 more developer resources.'
+  Upsun''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, changelog, developer console, and 43 more developer resources.'
 plans:
 - name: Upsun Plans Pricing
   plan_count: 26
@@ -1594,7 +1604,7 @@ plans:
 - name: Upsun Price Estimates
   plan_count: 0
   slug: upsun-price-estimates
-random_paper: 25
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Upsun Rate Limits
@@ -1634,11 +1644,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.52
+    base: 62.53
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 66.32
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -1648,8 +1658,8 @@ score:
   facets:
     access_clarity: 89.4
     contract_governance: 18.2
-    contract_quality: 58.0
-    developer_ergonomics: 74.4
+    contract_quality: 61.3
+    developer_ergonomics: 70.3
     discoverability: 75.0
     operational_transparency: 42.9
   jurisdiction:
@@ -1661,7 +1671,7 @@ score:
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 50
@@ -1673,8 +1683,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

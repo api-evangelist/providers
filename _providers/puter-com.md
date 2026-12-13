@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.0
-  scored_at: '2026-11-28'
+  score: 24.7
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Developer API for Puter offering cloud storage, AI services, and other platform features.
@@ -198,7 +200,7 @@ overview: 'Puter Technologies Inc. is listed with 2 APIs on the [APIs.io](https:
 
 
   Puter Technologies Inc.''s developer surface includes CLI, authentication, support, pricing, changelog, getting-started guide, documentation, and 17 more developer resources.'
-random_paper: 14
+random_paper: 0
 rate_limits:
 - limit_count: 3
   name: Puter Technologies Inc. Rate Limits
@@ -218,7 +220,7 @@ rules:
   slug: puter-com-rules
 score:
   band: developing
-  composite: 41.1
+  composite: 41.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -227,9 +229,9 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 40.78
+    base: 40.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.11
+    uncapped: 41.31
   coverage:
     artifact_dirs: 21
     catalog_earned: 68.8
@@ -237,11 +239,12 @@ score:
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.2
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
     contract_quality: 23.9
-    developer_ergonomics: 57.1
+    developer_ergonomics: 58.1
     discoverability: 73.2
     operational_transparency: 47.6
   needs_work:
@@ -250,6 +253,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 41.1
   provenance:
     conformance: derived
     contracts:
@@ -264,8 +268,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

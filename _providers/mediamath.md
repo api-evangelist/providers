@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.8
-  scored_at: '2026-11-28'
+  score: 48.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 145
   human_in_the_loop: 0
@@ -1155,6 +1157,29 @@ apis:
   baseurl_source: declared
   description: Place Lists
   name: MediaMath Place Lists API
+  phrasing_intents:
+  - id: list-place-lists
+    intent: List place lists
+    question: Which place lists exist in my organization?
+  - id: create-place-list
+    intent: Create a place list from coordinates
+    question: How do I create a place list from latitude and longitude circles?
+  - id: upload-create-place-list
+    intent: Create a place list from a CSV
+    question: Can I upload a CSV file to create a new place list?
+  - id: get-place-list
+    intent: Get a place list and its places
+    question: What places are in a given place list?
+  - id: update-place-list
+    intent: Update a place list's places
+    question: How do I replace the places in an existing place list?
+  - id: upload-update-place-list
+    intent: Sync a place list from an uploaded CSV file
+    question: Can I sync an existing place list to match a CSV file I upload?
+  - id: place-list-audit-log
+    intent: View a place list's change history
+    question: Who changed a place list and when?
+  phrasing_ops: 7
   slug: mediamath-place-lists-api
 artifact_total: 434
 asyncapis:
@@ -2524,7 +2549,7 @@ plans:
 - name: MediaMath Plans
   plan_count: 2
   slug: mediamath-plans
-random_paper: 2
+random_paper: 14
 rate_limits:
 - limit_count: 7
   name: MediaMath Rate Limits
@@ -2547,8 +2572,8 @@ scopes:
   slug: mediamath-scopes
   summary_line: 2 scopes · authorizationCode/password/clientCredentials
 score:
-  band: strong
-  composite: 65.8
+  band: exemplar
+  composite: 66.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2563,9 +2588,9 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 57.78
+    base: 58.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.84
+    uncapped: 66.52
   coverage:
     artifact_dirs: 40
     catalog_earned: 63.3
@@ -2573,12 +2598,12 @@ score:
     catalog_gap: 51.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 51.1
     contract_governance: 14.4
-    contract_quality: 65.0
-    developer_ergonomics: 70.8
+    contract_quality: 69.0
+    developer_ergonomics: 69.2
     discoverability: 80.0
     operational_transparency: 57.1
   jurisdiction:
@@ -2592,15 +2617,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 65.8
+  previous_composite: 66.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 96.9
+      callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 97
+      marker_coverage: 69.2
+      total: 52
     mcp: first-party
     skills: derived
   regulatory:
@@ -2609,8 +2634,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

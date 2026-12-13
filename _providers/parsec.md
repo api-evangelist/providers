@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-28'
+  score: 28.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -57,41 +59,171 @@ apis:
   baseurl_source: declared
   description: The App Rule API from Parsec — 3 operation(s) for app rule.
   name: Parsec App Rule API
+  phrasing_intents:
+  - id: getAppRules
+    intent: List app rules for a team
+    question: Which applications are allowed or blocked on my team's machines?
+  - id: assignAppRule
+    intent: Assign an app rule to members and machines
+    question: How do I allow a specific application on team machines?
+  - id: unassignAppRule
+    intent: Remove an app rule from members and machines
+    question: How do I stop blocking an application on team machines?
+  phrasing_ops: 3
   slug: parsec-app-rule-api
 - baseURL: https://api.parsec.app
   baseurl_source: declared
   description: The Audit Log API from Parsec — 2 operation(s) for audit log.
   name: Parsec Audit Log API
+  phrasing_intents:
+  - id: getAuditLogEvents
+    intent: List audit log events (v1)
+    question: Who changed team settings in Parsec recently?
+  - id: listAuditLogEvents
+    intent: List audit log events (v2, cursor-paginated)
+    question: Can I page through the audit log with a cursor?
+  phrasing_ops: 2
   slug: parsec-audit-log-api
 - baseURL: https://api.parsec.app
   baseurl_source: declared
   description: The Group API from Parsec — 7 operation(s) for group.
   name: Parsec Group API
+  phrasing_intents:
+  - id: getTeamGroups
+    intent: List a team's groups
+    question: Which groups exist in my Parsec team?
+  - id: createTeamGroup
+    intent: Create a team group
+    question: How do I create a new group for my team?
+  - id: getTeamGroup
+    intent: Get a team group
+    question: What are the details of one team group?
+  - id: updateTeamGroup
+    intent: Update a team group
+    question: Can I rename or edit a team group?
+  - id: deleteTeamGroup
+    intent: Delete a team group
+    question: How do I remove a team group?
+  - id: getTeamGroupMembers
+    intent: List a team group's members
+    question: Who belongs to a particular team group?
+  - id: assignTeamGroupMembers
+    intent: Add members to a team group
+    question: How do I add users to a team group?
+  - id: removeTeamGroupMembers
+    intent: Remove members from a team group
+    question: How do I take users out of a team group?
+  phrasing_ops: 12
   slug: parsec-group-api
 - baseURL: https://api.parsec.app
   baseurl_source: declared
   description: The Guest Access Invite API from Parsec — 4 operation(s) for guest access invite.
   name: Parsec Guest Access Invite API
+  phrasing_intents:
+  - id: getGuestAccessInvites
+    intent: List guest access invites
+    question: Which guest access invites have been issued to external guests?
+  - id: createGuestAccessInvite
+    intent: Create a guest access invite
+    question: How do I send a time-limited invite for a guest to access a team machine?
+  - id: getGuestAccessInvite
+    intent: Get a guest access invite
+    question: What are the details of one guest access invite?
+  - id: updateGuestAccessInvite
+    intent: Update a guest access invite
+    question: Can I change the expiry of an existing guest access invite?
+  - id: cancelGuestAccessInvite
+    intent: Cancel a guest access invite
+    question: How do I revoke a guest access invite before it's used?
+  - id: kickGuestAccessGuest
+    intent: Disconnect a guest from their machine
+    question: Can I kick a guest off their host machine right away?
+  - id: getGuestAccessInviteCredits
+    intent: Check remaining guest invite credits
+    question: How many guest access invites does my team have left?
+  phrasing_ops: 7
   slug: parsec-guest-access-invite-api
 - baseURL: https://api.parsec.app
   baseurl_source: declared
   description: The Machine API from Parsec — 4 operation(s) for machine.
   name: Parsec Machine API
+  phrasing_intents:
+  - id: getTeamMachines
+    intent: List team computers
+    question: Which computers are in my Parsec team?
+  - id: getTeamMachine
+    intent: Get a team computer
+    question: What is the status of one computer in my team?
+  - id: updateTeamMachine
+    intent: Update a team computer
+    question: Can I rename or reconfigure a computer in my team?
+  - id: deleteTeamMachine
+    intent: Delete a team computer
+    question: How do I remove a computer from my team?
+  - id: setTeamMachineAssignment
+    intent: Assign a computer to a user or group
+    question: How do I assign a team computer to a user?
+  - id: removeTeamMachineAssignment
+    intent: Unassign a computer
+    question: How do I unassign a computer from a user?
+  - id: createTeamMachineAssignment
+    intent: Assign a computer to a user or group (deprecated)
+    question: Is the old create-assignment call still supported?
+  - id: kickUserFromMachine
+    intent: Kick a user off a computer
+    question: How do I disconnect a user from a team computer?
+  phrasing_ops: 8
   slug: parsec-machine-api
 - baseURL: https://api.parsec.app
   baseurl_source: declared
   description: The Member API from Parsec — 2 operation(s) for member.
   name: Parsec Member API
+  phrasing_intents:
+  - id: getTeamMembers
+    intent: List team members
+    question: Who are the members of my Parsec team?
+  - id: getTeamMember
+    intent: Get a team member
+    question: What are the details of one team member?
+  - id: removeTeamMember
+    intent: Remove a team member
+    question: How do I remove someone from my team?
+  phrasing_ops: 3
   slug: parsec-member-api
 - baseURL: https://api.parsec.app
   baseurl_source: declared
   description: The Member Invite API from Parsec — 3 operation(s) for member invite.
   name: Parsec Member Invite API
+  phrasing_intents:
+  - id: getTeamInvites
+    intent: List team member invites
+    question: Which team member invites have been sent out?
+  - id: createTeamInvites
+    intent: Invite members to a team
+    question: How do I invite new people to my Parsec for Teams team?
+  - id: updateTeamInvites
+    intent: Update team member invites
+    question: Can I change the details of existing team invites?
+  - id: cancelTeamInvites
+    intent: Cancel outstanding team invites
+    question: Can I withdraw invites that haven't been accepted yet?
+  - id: resendTeamInvites
+    intent: Resend all pending member invites
+    question: How do I resend invites to everyone who hasn't accepted their team membership?
+  phrasing_ops: 5
   slug: parsec-member-invite-api
 - baseURL: https://api.parsec.app
   baseurl_source: declared
   description: The Relay API from Parsec — 2 operation(s) for relay.
   name: Parsec Relay API
+  phrasing_intents:
+  - id: getRelays
+    intent: List a team's relays
+    question: Which relays are connected to my Parsec team?
+  - id: updateRelay
+    intent: Update a team relay
+    question: How do I rename or reconfigure a relay on my team?
+  phrasing_ops: 2
   slug: parsec-relay-api
 artifact_total: 30
 collections:
@@ -317,7 +449,7 @@ plans:
 - name: Parsec Price Estimates
   plan_count: 0
   slug: parsec-price-estimates
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 1
   name: Parsec Rate Limits
@@ -337,7 +469,7 @@ rules:
   slug: parsec-rules
 score:
   band: strong
-  composite: 62.8
+  composite: 62.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -352,9 +484,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.43
+    base: 60.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.75
+    uncapped: 62.53
   coverage:
     artifact_dirs: 32
     catalog_earned: 64.5
@@ -362,12 +494,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
     contract_quality: 59.3
-    developer_ergonomics: 47.0
+    developer_ergonomics: 45.9
     discoverability: 73.2
     operational_transparency: 61.9
   previous_composite: 62.8
@@ -387,8 +519,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

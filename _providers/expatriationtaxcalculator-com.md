@@ -118,7 +118,7 @@ overview: 'Expatriation Tax Calculator publishes 1 API contract, indexed on the 
 
 
   The Expatriation Tax Calculator catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 25
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 90

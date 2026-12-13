@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -123,6 +125,47 @@ collections:
   name: NHL Web API
   slug: open-national-hockey-league
 common:
+- group: design
+  href: https://artifacts.apis.io/national-hockey-league/rules/national-hockey-league-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/national-hockey-league-rules.yml
+- group: design
+  href: https://artifacts.apis.io/national-hockey-league/vocabulary/national-hockey-league-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/national-hockey-league-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/national-hockey-league/conformance/national-hockey-league-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/national-hockey-league-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/national-hockey-league/hosts/national-hockey-league-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/national-hockey-league-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/national-hockey-league/vendors/national-hockey-league-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/national-hockey-league-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.nhl.com/info/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.nhl.com/info/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.nhl.com/news
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/nhl
 - group: other
   href: https://artifacts.apis.io/national-hockey-league/capabilities/national-hockey-league-capability-edges.yml
   title: ''
@@ -158,6 +201,16 @@ common:
   title: ''
   type: NHLEdge
   url: https://edge.nhl.com/
+coverage:
+  checked: '2026-12-10'
+  detail: No OpenAPI, AsyncAPI, GraphQL, or other machine-readable contract found on documented API hosts.
+  evidence:
+  - status: 404
+    url: https://api.nhle.com/openapi.json
+  - status: 404
+    url: https://api-web.nhle.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-05'
 description: The National Hockey League (NHL) is the premier professional ice hockey league in North America, comprised of 32 franchises across the United States and Canada. The NHL produces the Stanley Cup playoffs and is one of the major North American professional sports leagues. The NHL does not publish an officially documented developer portal; the league operates undocumented JSON endpoints used by its first-party web and mobile apps (api-web.nhle.com) and provides advanced statistics through NHL EDGE. Commercial data feeds are licensed through SMT, Sportradar, and other approved partners.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/national-hockey-league.png
@@ -166,14 +219,14 @@ modified: '2026-10-06'
 name: National Hockey League
 nav: Providers
 network: true
-overview: 'National Hockey League publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Game Center API, Players API, Schedule API, and 6 more. Tagged areas include Sports, Hockey, Entertainment, and Professional League.
+overview: 'National Hockey League publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Game Center API, Players API, Schedule API, and 6 more. Tagged areas include Sports, Hockey, Entertainment, Professional League, and Tickets.
 
 
   The National Hockey League catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  National Hockey League''s developer surface includes engineering blog and 7 more developer resources.'
-random_paper: 4
+  National Hockey League''s developer surface includes engineering blog and 16 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -188,51 +241,53 @@ rules:
     warn: 1
   slug: national-hockey-league-rules
 score:
-  band: emerging
-  composite: 17.5
+  band: thin
+  composite: 29.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -0.36
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 12.7
       weight: 0.15
-    base: 19.77
+    base: 29.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.51
+    uncapped: 29.06
   coverage:
-    artifact_dirs: 12
-    catalog_earned: 36.5
+    artifact_dirs: 21
+    catalog_earned: 42.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 63.5
+    catalog_gap: 57.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 11.6
   facets:
-    access_clarity: 0.0
-    contract_governance: 13.6
+    access_clarity: 34.8
+    contract_governance: 22.0
     contract_quality: 47.8
-    developer_ergonomics: 2.4
-    discoverability: 57.1
-    operational_transparency: 0.0
+    developer_ergonomics: 2.3
+    discoverability: 67.9
+    operational_transparency: 4.8
   previous_composite: 17.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 12.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -249,5 +304,7 @@ tags:
 - Hockey
 - Entertainment
 - Professional League
+- Tickets
+- Fantasy - Sports - Hockey - Entertainment - Professional League
 website: https://www.nhl.com/
 ---

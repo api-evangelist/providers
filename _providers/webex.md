@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Self-serve signup
+  label: Enterprise · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: enterprise
   public: false
   source:
   - plans
@@ -14,16 +14,17 @@ access_model:
   - rate-limits
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.8
-  scored_at: '2026-11-28'
+  score: 48.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1071
   human_in_the_loop: 131
@@ -5482,14 +5484,6 @@ common:
   title: ''
   type: Vendors
   url: vendors/webex-vendors.yml
-- group: docs
-  title: ''
-  type: Documentation
-  url: https://developer.apis.io/
-- group: docs
-  title: ''
-  type: APIReference
-  url: https://apis.io/llms.txt
 - group: company
   title: ''
   type: Website
@@ -5657,6 +5651,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/webex-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/webex/webex-skills
 created: '2025-02-06'
 description: Cisco Webex is a comprehensive collaboration platform offering APIs for messaging, meetings, calling, devices, and contact center workflows. The Webex Developer Platform enables developers to build integrations, bots, embedded apps, and automations using REST APIs, SDKs, and webhooks. Webex supports OAuth 2.0 authentication and provides separate API surfaces for messaging, video conferencing, cloud calling, admin management, and more.
 examples:
@@ -18707,12 +18705,12 @@ overview: 'Webex publishes 10 API contracts, indexed on the [APIs.io](https://ap
   The Webex catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 10 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Webex''s developer surface includes changelog, documentation, API reference, authentication, developer portal, getting-started guide, engineering blog, and 63 more developer resources.'
+  Webex''s developer surface includes changelog, authentication, developer portal, getting-started guide, engineering blog, support, and 63 more developer resources.'
 plans:
 - name: Webex Plans Pricing
   plan_count: 3
   slug: webex-plans-pricing
-random_paper: 19
+random_paper: 7
 rate_limits:
 - limit_count: 1
   name: Webex Rate Limits
@@ -18760,7 +18758,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 68.9
+  composite: 67.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -18775,22 +18773,22 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 60.6
+    base: 59.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.88
+    uncapped: 67.52
   coverage:
-    artifact_dirs: 47
+    artifact_dirs: 49
     catalog_earned: 71.8
     catalog_earned_first_party: 8.0
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.8
   facets:
     access_clarity: 34.0
     contract_governance: 22.0
-    contract_quality: 71.4
-    developer_ergonomics: 76.8
+    contract_quality: 73.0
+    developer_ergonomics: 68.0
     discoverability: 80.4
     operational_transparency: 76.2
   jurisdiction:
@@ -18798,14 +18796,14 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 68.9
+  previous_composite: 69.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
       derived: 7
-      marker_coverage: 66.2
+      marker_coverage: 99.5
       total: 198
     mcp: derived
     skills: derived
@@ -18815,8 +18813,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

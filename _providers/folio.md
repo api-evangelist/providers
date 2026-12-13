@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.4
-  scored_at: '2026-11-28'
+  score: 38.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 648
   human_in_the_loop: 12
@@ -1794,6 +1796,10 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/folio-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/folio-org/folio-eureka-ai-dev
 created: '2026-10-09'
 description: FOLIO (Future of Libraries is Open) is an open source library services platform (LSP) built by a community of libraries, developers and vendors. Developer documentation and an API reference are published on the FOLIO developer portal (dev.folio.org), user documentation at docs.folio.org, and source code in the folio-org GitHub organization.
 finops:
@@ -2353,12 +2359,12 @@ overview: 'FOLIO publishes 101 API contracts, indexed on the [APIs.io](https://a
   The FOLIO catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  FOLIO''s developer surface includes CLI, changelog, sandbox, authentication, documentation, API reference, getting-started guide, and 38 more developer resources.'
+  FOLIO''s developer surface includes CLI, changelog, sandbox, authentication, documentation, API reference, getting-started guide, and 39 more developer resources.'
 plans:
 - name: FOLIO Plans Pricing
   plan_count: 0
   slug: folio-plans-pricing
-random_paper: 17
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: FOLIO Rate Limits
@@ -2390,7 +2396,7 @@ rules:
   slug: folio-rules
 score:
   band: strong
-  composite: 60.0
+  composite: 59.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2405,9 +2411,9 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 55.33
+    base: 55.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.95
+    uncapped: 59.88
   coverage:
     artifact_dirs: 37
     catalog_earned: 65.3
@@ -2415,12 +2421,12 @@ score:
     catalog_gap: 49.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 12.8
     contract_governance: 76.5
-    contract_quality: 60.9
-    developer_ergonomics: 78.0
+    contract_quality: 60.2
+    developer_ergonomics: 78.5
     discoverability: 75.0
     operational_transparency: 40.5
   previous_composite: 60.0
@@ -2428,7 +2434,7 @@ score:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 28.6
+      callable: 7.5
       derived: 0
       marker_coverage: 0.0
       total: 301
@@ -2440,8 +2446,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 20.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

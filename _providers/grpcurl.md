@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: grpcurl is an open source command-line tool for interacting with gRPC servers, like curl for gRPC with support for service reflection and JSON encoding.
@@ -116,7 +118,7 @@ plans:
 - name: Grpcurl Plans Pricing
   plan_count: 3
   slug: grpcurl-plans-pricing
-random_paper: 13
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: Grpcurl Rate Limits
@@ -137,9 +139,9 @@ score:
       facet: open_source
       score: 25.0
       weight: 0.1
-    base: 11.65
+    base: 11.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.72
+    uncapped: 10.68
   coverage:
     artifact_dirs: 7
     catalog_earned: 28.0
@@ -152,7 +154,7 @@ score:
     access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 46.4
     operational_transparency: 26.2
   open_source:
@@ -166,8 +168,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

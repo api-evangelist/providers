@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 115
   human_in_the_loop: 7
@@ -56,187 +58,828 @@ apis:
   baseurl_source: declared
   description: Import and export GGSA artifacts
   name: Oracle GoldenGate Artifacts API
+  phrasing_intents:
+  - id: importArtifacts
+    intent: Import GGSA pipelines and artifacts
+    question: How do I promote a Stream Analytics pipeline from test to production?
+  phrasing_ops: 1
   slug: oracle-goldengate-artifacts-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Manage SSL certificates for deployments
   name: Oracle GoldenGate Certificates API
+  phrasing_intents:
+  - id: listCertificateTypes
+    intent: List available certificate types
+    question: What certificate types can I use in GoldenGate?
+  - id: listCertificates
+    intent: List certificate names of a type
+    question: Which certificate names exist for a given certificate type?
+  - id: getCertificate
+    intent: Get a certificate's details
+    question: What are the details of a specific certificate?
+  - id: listCertificates
+    intent: List SSL certificates on a deployment
+    question: Which SSL certificates are installed on my GoldenGate deployment?
+  - id: createCertificate
+    intent: Add a trusted SSL certificate to a deployment
+    question: How do I add a new trusted certificate to a GoldenGate deployment?
+  phrasing_ops: 5
   slug: oracle-goldengate-certificates-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Execute GoldenGate commands
   name: Oracle GoldenGate Commands API
+  phrasing_intents:
+  - id: executeCommand
+    intent: Run a GGSCI-style command on the Big Data Admin Server
+    question: How do I run a GGSCI command against the Big Data Admin Server?
+  phrasing_ops: 1
   slug: oracle-goldengate-commands-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Manage compare pairs within groups
   name: Oracle GoldenGate Compare Pairs API
+  phrasing_intents:
+  - id: createComparePairs
+    intent: Add compare pairs to a group
+    question: How do I add a new compare pair to an existing compare group?
+  - id: getComparePair
+    intent: Get a compare pair's configuration
+    question: What source and target tables does a given compare pair map?
+  - id: replaceComparePair
+    intent: Replace a compare pair's configuration
+    question: How do I change the target table a compare pair maps to?
+  - id: deleteComparePair
+    intent: Delete a compare pair
+    question: How do I remove a compare pair from its group?
+  - id: generateColumnMappings
+    intent: Auto-generate column mappings for a pair
+    question: Can Veridata automatically map columns between the source and target tables of a compare pair?
+  - id: generateMappingObjects
+    intent: Create compare pairs from mapping rules
+    question: How do I generate compare pairs automatically from mapping rules?
+  phrasing_ops: 6
   slug: oracle-goldengate-compare-pairs-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Configuration files and settings for big data handlers
   name: Oracle GoldenGate Configuration API
+  phrasing_intents:
+  - id: getApiVersions
+    intent: List supported REST API versions
+    question: Which REST API versions does this GoldenGate instance support?
+  - id: describeApiVersion
+    intent: Describe the v2 REST API
+    question: What resources and metadata does the v2 REST API expose?
+  - id: getConfigSummary
+    intent: Get a service configuration summary
+    question: What does the current service configuration summary look like?
+  - id: listConfigTypes
+    intent: List configuration data types
+    question: What configuration data types are available?
+  - id: listConfigFiles
+    intent: List configuration files
+    question: Which configuration files are available for big data targets?
+  - id: getConfigFile
+    intent: Get a configuration file's content
+    question: How do I read the content of a Kafka handler properties file?
+  - id: createConfigFile
+    intent: Create a configuration file
+    question: How do I create a Kafka handler properties file?
+  - id: replaceConfigFile
+    intent: Replace a configuration file
+    question: How do I overwrite an existing configuration file?
+  phrasing_ops: 11
   slug: oracle-goldengate-configuration-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Manage connection-to-deployment assignments
   name: Oracle GoldenGate Connection Assignments API
+  phrasing_intents:
+  - id: listConnectionAssignments
+    intent: List connection-to-deployment assignments
+    question: Which connections are assigned to which deployments?
+  - id: createConnectionAssignment
+    intent: Assign a connection to a deployment
+    question: How do I assign a connection to a deployment for replication?
+  - id: getConnectionAssignment
+    intent: Get a connection assignment
+    question: What deployment is a given connection assigned to?
+  - id: deleteConnectionAssignment
+    intent: Remove a connection assignment
+    question: How do I detach a connection from a deployment?
+  phrasing_ops: 4
   slug: oracle-goldengate-connection-assignments-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Manage database and service connections
   name: Oracle GoldenGate Connections API
+  phrasing_intents:
+  - id: listConnections
+    intent: List database connections (v2)
+    question: What database connections are configured through the v2 API?
+  - id: getConnection
+    intent: Get a database connection (v2)
+    question: What does the v2 API return for one database connection?
+  - id: createConnection
+    intent: Create a database connection (v2)
+    question: How do I create a new database connection through the v2 API?
+  - id: replaceConnection
+    intent: Replace a database connection (v2)
+    question: How do I overwrite an existing database connection's credentials?
+  - id: deleteConnection
+    intent: Delete a database connection (v2)
+    question: How do I delete a database connection through the v2 API?
+  - id: manageTableSupplementalLogging
+    intent: Add or remove supplemental logging on a table
+    question: How do I enable supplemental logging on a single table for change capture?
+  - id: manageSchemaSupplementalLogging
+    intent: Add or remove supplemental logging on a schema
+    question: How do I enable supplemental logging on every table in a schema?
+  - id: getDatabaseNames
+    intent: List databases available on a connection
+    question: Which databases can I connect to from a given connection?
+  phrasing_ops: 16
   slug: oracle-goldengate-connections-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Manage credential store for big data target connections
   name: Oracle GoldenGate Credentials API
+  phrasing_intents:
+  - id: listCredentialDomains
+    intent: List credential domains
+    question: Which credential store domains exist for big data target authentication?
+  - id: listDomainAliases
+    intent: List aliases in a credential domain
+    question: Which credential aliases are stored in a given domain?
+  - id: getCredentialAlias
+    intent: Get a credential alias
+    question: How do I read the user ID and password stored in a credential alias?
+  - id: createCredentialAlias
+    intent: Create a credential alias
+    question: How do I add a new credential alias for a big data target?
+  - id: replaceCredentialAlias
+    intent: Replace a credential alias
+    question: How do I change the password stored in an existing credential alias?
+  - id: deleteCredentialAlias
+    intent: Delete a credential alias
+    question: How do I remove a credential alias from a domain?
+  - id: validateCredentialAlias
+    intent: Validate a credential alias
+    question: Can I test that a credential alias can actually connect to its target?
+  phrasing_ops: 7
   slug: oracle-goldengate-credentials-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Manage data stream configurations
   name: Oracle GoldenGate Data Streams API
+  phrasing_intents:
+  - id: listDataStreams
+    intent: List data stream configurations
+    question: Which data streams are configured for distributing trail data?
+  - id: getDataStream
+    intent: Get a data stream configuration
+    question: What source and target does a particular data stream use?
+  - id: createDataStream
+    intent: Create a data stream
+    question: How do I distribute trail data to Kafka or OCI Streaming?
+  - id: updateDataStream
+    intent: Update a data stream
+    question: Can I change the target of an existing data stream?
+  - id: deleteDataStream
+    intent: Delete a data stream
+    question: Can I remove a data stream configuration?
+  phrasing_ops: 5
   slug: oracle-goldengate-data-streams-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Manage big data target type configurations
   name: Oracle GoldenGate Data Targets API
+  phrasing_intents:
+  - id: listDataTargetTypes
+    intent: List big data target types
+    question: Which big data targets can I replicate to, like Kafka, HDFS or Elasticsearch?
+  - id: getDataTargetTypeSchema
+    intent: Get the config schema for a data target type
+    question: What configuration fields does a specific big data target type expect?
+  phrasing_ops: 2
   slug: oracle-goldengate-data-targets-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Manage registered source and target databases
   name: Oracle GoldenGate Database Registrations API
+  phrasing_intents:
+  - id: listDatabaseRegistrations
+    intent: List registered databases
+    question: Which databases are registered for GoldenGate in my compartment?
+  - id: createDatabaseRegistration
+    intent: Register a database for GoldenGate
+    question: How do I register an Oracle database for GoldenGate replication?
+  - id: getDatabaseRegistration
+    intent: Get a database registration
+    question: What are the details of one registered database?
+  - id: updateDatabaseRegistration
+    intent: Update a database registration
+    question: Can I change the connection string on an existing database registration?
+  - id: deleteDatabaseRegistration
+    intent: Delete a database registration
+    question: How do I unregister a database from GoldenGate?
+  phrasing_ops: 5
   slug: oracle-goldengate-database-registrations-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Manage deployment backups
   name: Oracle GoldenGate Deployment Backups API
+  phrasing_intents:
+  - id: listDeploymentBackups
+    intent: List backups of GoldenGate deployments
+    question: Which backups exist of my GoldenGate deployments in a compartment?
+  - id: createDeploymentBackup
+    intent: Back up a GoldenGate deployment
+    question: How do I back up a GoldenGate deployment to an object storage bucket?
+  - id: getDeploymentBackup
+    intent: Get a deployment backup
+    question: What are the details of one deployment backup?
+  - id: deleteDeploymentBackup
+    intent: Delete a deployment backup
+    question: How do I delete a backup of a GoldenGate deployment?
+  - id: restoreDeployment
+    intent: Restore a deployment from a backup
+    question: How do I restore a GoldenGate deployment from a backup?
+  phrasing_ops: 5
   slug: oracle-goldengate-deployment-backups-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Query available deployment versions
   name: Oracle GoldenGate Deployment Versions API
+  phrasing_intents:
+  - id: listDeploymentVersions
+    intent: List available GoldenGate deployment versions
+    question: Which Oracle GoldenGate deployment versions are available in my compartment?
+  phrasing_ops: 1
   slug: oracle-goldengate-deployment-versions-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Manage GoldenGate deployment instances
   name: Oracle GoldenGate Deployments API
+  phrasing_intents:
+  - id: listDeployments
+    intent: List all deployments via the Service Manager
+    question: Which GoldenGate deployments does the Service Manager manage?
+  - id: getDeployment
+    intent: Get a deployment via the Service Manager
+    question: What does the Service Manager know about one deployment?
+  - id: createDeployment
+    intent: Create a deployment via the Service Manager
+    question: How do I create a deployment through the Service Manager?
+  - id: updateDeployment
+    intent: Update a deployment via the Service Manager
+    question: How do I change environment variables on a deployment the Service Manager manages?
+  - id: deleteDeployment
+    intent: Remove a deployment via the Service Manager
+    question: How do I remove a deployment from the Service Manager?
+  - id: listDeployments
+    intent: List GoldenGate deployments in a compartment
+    question: Which Oracle GoldenGate deployments exist in my compartment?
+  - id: createDeployment
+    intent: Create a GoldenGate deployment
+    question: How do I create a new Oracle GoldenGate deployment?
+  - id: getDeployment
+    intent: Get a GoldenGate deployment
+    question: What are the details of one GoldenGate deployment?
+  phrasing_ops: 15
   slug: oracle-goldengate-deployments-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Distribution paths for trail data delivery
   name: Oracle GoldenGate Distribution API
+  phrasing_intents:
+  - id: listDistributionPaths
+    intent: List distribution paths for big data
+    question: Which distribution paths are configured for my big data deployment?
+  - id: getDistributionPath
+    intent: Get a big data distribution path
+    question: How do I view the source and target of one distribution path?
+  - id: createDistributionPath
+    intent: Create a big data distribution path
+    question: How do I deliver trail data to a big data target?
+  - id: updateDistributionPath
+    intent: Update a big data distribution path
+    question: How do I change the source of an existing distribution path?
+  - id: deleteDistributionPath
+    intent: Delete a big data distribution path
+    question: How do I remove a distribution path I no longer use?
+  - id: getDistributionPathStats
+    intent: Get performance stats for a big data path
+    question: How is a big data distribution path performing?
+  - id: listExtractTrails
+    intent: List extracts with trail files
+    question: Which extracts on the distribution server have trail files?
+  phrasing_ops: 7
   slug: oracle-goldengate-distribution-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Manage encryption keys and profiles
   name: Oracle GoldenGate Encryption API
+  phrasing_intents:
+  - id: listEncryptionKeys
+    intent: List wallet encryption keys
+    question: Which encryption keys are in the wallet?
+  - id: getEncryptionKey
+    intent: Get an encryption key
+    question: What are the details of one encryption key?
+  - id: createEncryptionKey
+    intent: Create an encryption key in the wallet
+    question: How do I create an encryption key for secure data transfer in GoldenGate?
+  - id: deleteEncryptionKey
+    intent: Delete an encryption key
+    question: Can I remove an encryption key from the wallet?
+  - id: listMasterKeyVersions
+    intent: List master key versions
+    question: What versions of the master encryption key exist?
+  - id: createMasterKeyVersion
+    intent: Rotate the master key
+    question: How do I rotate the master encryption key?
+  phrasing_ops: 6
   slug: oracle-goldengate-encryption-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Run and stop comparison jobs
   name: Oracle GoldenGate Execution API
+  phrasing_intents:
+  - id: runJob
+    intent: Run a Veridata comparison job
+    question: How do I start a data comparison between my source and target databases?
+  - id: stopJob
+    intent: Stop a running comparison job
+    question: Can I stop a Veridata job that is still running?
+  phrasing_ops: 2
   slug: oracle-goldengate-execution-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Manage Extract processes for source data capture
   name: Oracle GoldenGate Extracts API
+  phrasing_intents:
+  - id: listExtracts
+    intent: List all extract processes
+    question: Which extract processes are configured for source capture?
+  - id: getExtract
+    intent: Get an extract process
+    question: What is the configuration and status of one extract process?
+  - id: createExtract
+    intent: Create an extract process
+    question: How do I create a new extract process for source capture?
+  - id: updateExtract
+    intent: Update an extract process
+    question: Can I change the configuration of an existing extract process?
+  - id: deleteExtract
+    intent: Delete an extract process
+    question: How do I delete an extract process?
+  - id: issueExtractCommand
+    intent: Start, stop or kill an extract
+    question: How do I start or stop an extract process?
+  - id: getExtractStatus
+    intent: Get an extract's lag and position
+    question: How far behind is an extract process?
+  - id: getExtractCheckpoints
+    intent: Get an extract's checkpoint info
+    question: Where are the checkpoints of an extract process?
+  phrasing_ops: 12
   slug: oracle-goldengate-extracts-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Manage compare groups
   name: Oracle GoldenGate Groups API
+  phrasing_intents:
+  - id: listGroups
+    intent: List compare groups
+    question: Which compare groups are configured for data comparison?
+  - id: createGroup
+    intent: Create a compare group
+    question: How do I compare data between a source and target connection?
+  - id: getGroup
+    intent: Get a compare group
+    question: Which source and target connections does a compare group use?
+  - id: updateGroup
+    intent: Update a compare group
+    question: Can I change the profile on an existing compare group?
+  - id: deleteGroup
+    intent: Delete a compare group
+    question: How do I remove a compare group and its pairs?
+  - id: cloneGroup
+    intent: Clone a compare group
+    question: How do I copy a compare group with all its pairs?
+  phrasing_ops: 6
   slug: oracle-goldengate-groups-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Manage heartbeat tables for lag monitoring
   name: Oracle GoldenGate Heartbeat API
+  phrasing_intents:
+  - id: getHeartbeatTable
+    intent: Get a connection's heartbeat table config
+    question: Which owner and retention time does a database connection's heartbeat table have?
+  - id: createHeartbeatTable
+    intent: Create a heartbeat table in a connection
+    question: How do I create a heartbeat table in a target database for lag monitoring?
+  - id: updateHeartbeatTable
+    intent: Update a connection's heartbeat table
+    question: How do I change how often a heartbeat table is purged?
+  - id: deleteHeartbeatTable
+    intent: Delete a connection's heartbeat table
+    question: How do I drop the heartbeat table from a database connection?
+  - id: getHeartbeatEntries
+    intent: List heartbeat lag entries for a connection
+    question: What is the current lag across all processes for a connection?
+  phrasing_ops: 5
   slug: oracle-goldengate-heartbeat-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Import and export Veridata configurations
   name: Oracle GoldenGate Import/Export API
+  phrasing_intents:
+  - id: exportConfiguration
+    intent: Export Veridata configurations to XML
+    question: Can I export all Veridata connections, compare groups and jobs as XML?
+  - id: importConfiguration
+    intent: Import Veridata configurations from XML
+    question: How do I restore Veridata connections and compare groups from an XML file?
+  - id: importGoldenGateParameterFile
+    intent: Import a GoldenGate parameter file to create compare pairs
+    question: Can I create compare pairs automatically from a GoldenGate parameter file?
+  phrasing_ops: 3
   slug: oracle-goldengate-import-export-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Manage and execute comparison jobs
   name: Oracle GoldenGate Jobs API
+  phrasing_intents:
+  - id: listJobs
+    intent: List comparison jobs
+    question: Which comparison jobs are configured in Veridata?
+  - id: createJob
+    intent: Create a comparison job
+    question: How do I schedule a data comparison by creating a job?
+  - id: getJob
+    intent: Get a comparison job
+    question: What groups and profile does a specific job use?
+  - id: replaceJob
+    intent: Replace a comparison job
+    question: Can I change the compare groups or profile on an existing job?
+  - id: deleteJob
+    intent: Delete a comparison job
+    question: How do I remove a comparison job I no longer need?
+  phrasing_ops: 5
   slug: oracle-goldengate-jobs-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Access service and process logs
   name: Oracle GoldenGate Logs API
+  phrasing_intents:
+  - id: listLogs
+    intent: List available service log files
+    question: Which service log files are available to download?
+  - id: getLog
+    intent: Download a service log file
+    question: How do I download the content of a specific service log file?
+  - id: modifyLogProperties
+    intent: Change a log's level
+    question: Can I change the log level of a service log file?
+  - id: getCriticalEvents
+    intent: Get critical event log entries
+    question: Where can I see the critical event log entries?
+  - id: getServerLogs
+    intent: Get server log entries
+    question: How do I read the server logs for a specific log type?
+  phrasing_ops: 5
   slug: oracle-goldengate-logs-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Performance metrics and process monitoring
   name: Oracle GoldenGate Monitoring API
+  phrasing_intents:
+  - id: getServiceHealthDetails
+    intent: Get detailed health of the Big Data service
+    question: How healthy is my GoldenGate for Big Data service right now?
+  - id: getServiceHealthCheck
+    intent: Get a quick health summary of the service
+    question: Is the GoldenGate service up and running overall?
+  - id: listProcessMetrics
+    intent: List performance metrics for all processes
+    question: What performance metrics are available for every running process?
+  - id: getProcessMetrics
+    intent: Get performance metrics for one process
+    question: What performance metrics does a specific GoldenGate process report?
+  - id: getExtractDatabaseStats
+    intent: Get database-level statistics for an Extract
+    question: What database-level statistics does an Extract process report?
+  - id: getReplicatDatabaseStats
+    intent: Get handler-level statistics for a Replicat
+    question: How many records has a Big Data Replicat written to the target?
+  - id: getHeartbeatMetrics
+    intent: Get heartbeat timing for a process
+    question: How much replication lag is a process showing?
+  - id: getCacheStatistics
+    intent: Get cache manager statistics for a process
+    question: What cache manager statistics does a process report?
+  phrasing_ops: 21
   slug: oracle-goldengate-monitoring-api
-- baseURL: https://<goldengate-host>:<port>/services/v2
-  baseurl_source: declared
-  description: Manage data replication pipelines
-  name: Oracle GoldenGate Pipelines API
-  slug: oracle-goldengate-pipelines-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Manage comparison profiles
   name: Oracle GoldenGate Profiles API
+  phrasing_intents:
+  - id: listProfiles
+    intent: List comparison profiles
+    question: Which comparison profiles are defined for my Veridata jobs?
+  - id: createProfile
+    intent: Create a comparison profile
+    question: How do I define a new comparison profile with a custom method?
+  - id: getProfile
+    intent: Get a comparison profile
+    question: What settings does one comparison profile have?
+  - id: updateProfile
+    intent: Update a comparison profile
+    question: Can I change the description of an existing comparison profile?
+  - id: deleteProfile
+    intent: Delete a comparison profile
+    question: How do I remove a comparison profile I no longer use?
+  - id: resetProfile
+    intent: Reset a comparison profile to defaults
+    question: How do I restore a comparison profile to its default settings?
+  phrasing_ops: 6
   slug: oracle-goldengate-profiles-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Manage receiver/collector paths
   name: Oracle GoldenGate Receiver API
+  phrasing_intents:
+  - id: listCollectorPaths
+    intent: List receiver collector paths
+    question: Which collector paths are receiving trail data on my receiver server?
+  - id: getCollectorPath
+    intent: Get a receiver collector path
+    question: What trail and port settings does a specific receiver collector path use?
+  - id: createCollectorPath
+    intent: Create a receiver collector path
+    question: How do I set up a new collector path to receive trail data from a remote source?
+  - id: updateCollectorPath
+    intent: Update a receiver collector path
+    question: Can I change the port a collector path listens on?
+  - id: deleteCollectorPath
+    intent: Delete a receiver collector path
+    question: How do I stop receiving trail data by removing a collector path?
+  phrasing_ops: 5
   slug: oracle-goldengate-receiver-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Repair out-of-sync data
   name: Oracle GoldenGate Repair API
+  phrasing_intents:
+  - id: repairJob
+    intent: Repair out-of-sync rows
+    question: How do I fix rows that were found out of sync in a comparison?
+  - id: stopRepairJob
+    intent: Stop a running repair job
+    question: How do I halt a repair operation that is still running?
+  - id: getRepairStatistics
+    intent: Get repair job statistics
+    question: What repair statistics are available for my repair runs?
+  - id: getRepairedRowDetails
+    intent: Get rows repaired in a run
+    question: Which rows were actually changed during a repair run?
+  - id: getRepairReport
+    intent: Get a repair run's report
+    question: Where can I read the full report for a repair run?
+  phrasing_ops: 5
   slug: oracle-goldengate-repair-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Manage Replicat processes targeting big data systems
   name: Oracle GoldenGate Replicats API
+  phrasing_intents:
+  - id: listReplicats
+    intent: List big data replicat processes
+    question: Which replicat processes are configured for Kafka, HDFS, HBase and other big data targets?
+  - id: getReplicat
+    intent: Get a big data replicat's config and status
+    question: What is the current status of a replicat targeting a big data system?
+  - id: createReplicat
+    intent: Create a replicat for a big data target
+    question: How do I create a replicat that writes to Kafka or HDFS?
+  - id: updateReplicat
+    intent: Update a big data replicat's config
+    question: Can I change the configuration of an existing big data replicat?
+  - id: deleteReplicat
+    intent: Delete a big data replicat
+    question: How do I remove a replicat that targets a big data system?
+  - id: issueReplicatCommand
+    intent: Issue a command to a big data replicat
+    question: How do I pause, resume or restart a big data replicat?
+  - id: getReplicatStatus
+    intent: Get a big data replicat's runtime status
+    question: Is my big data replicat running or stopped right now?
+  - id: getReplicatCheckpoints
+    intent: Get a big data replicat's checkpoints
+    question: Where is a big data replicat currently checkpointed?
+  phrasing_ops: 10
   slug: oracle-goldengate-replicats-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Server information and configuration
   name: Oracle GoldenGate Server API
+  phrasing_intents:
+  - id: getServerInfo
+    intent: Get Veridata server version and uptime
+    question: Which version of Veridata is running on my server?
+  - id: getServerConfiguration
+    intent: Get Veridata server configuration
+    question: What are the current server configuration settings?
+  - id: updateServerConfiguration
+    intent: Change Veridata server configuration
+    question: How do I raise the maximum number of concurrent Veridata jobs?
+  - id: resetServerConfiguration
+    intent: Reset Veridata server to factory defaults
+    question: How do I restore Veridata server settings to their defaults?
+  - id: login
+    intent: Log in to Veridata
+    question: How do I authenticate to Veridata and start a session?
+  - id: extendSession
+    intent: Extend the user session timeout
+    question: How do I keep my Veridata session alive without logging in again?
+  - id: invalidateSession
+    intent: Log out of Veridata
+    question: How do I log out of Veridata and end my session?
+  phrasing_ops: 7
   slug: oracle-goldengate-server-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: The Services API from Oracle GoldenGate — 2 operation(s) for services.
   name: Oracle GoldenGate Services API
+  phrasing_intents:
+  - id: listServices
+    intent: List services in a deployment
+    question: Which services are configured in my GoldenGate deployment?
+  - id: getService
+    intent: Get a service's status and configuration
+    question: What is the current status of a service in my deployment?
+  - id: createService
+    intent: Create a service in a deployment
+    question: How do I add a new service to a deployment?
+  - id: updateService
+    intent: Update a service's properties
+    question: Can I change the port or secure setting of an existing service?
+  - id: deleteService
+    intent: Remove a service from a deployment
+    question: Can I remove a service I no longer need from a deployment?
+  phrasing_ops: 5
   slug: oracle-goldengate-services-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Manage automated tasks
   name: Oracle GoldenGate Tasks API
+  phrasing_intents:
+  - id: listTasks
+    intent: List automated tasks
+    question: Which automated tasks are configured for scheduled operations?
+  - id: getTask
+    intent: Get an automated task
+    question: How do I see the schedule and action of one automated task?
+  - id: createTask
+    intent: Create an automated task
+    question: How do I schedule a recurring operation with an automated task?
+  - id: updateTask
+    intent: Update an automated task
+    question: How do I change the schedule of an existing automated task?
+  - id: deleteTask
+    intent: Delete an automated task
+    question: How do I remove an automated task?
+  phrasing_ops: 5
   slug: oracle-goldengate-tasks-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Trail file management
   name: Oracle GoldenGate Trails API
+  phrasing_intents:
+  - id: listTrails
+    intent: List trail files used by big data replicats
+    question: Which trail files are used by my big data replicats?
+  phrasing_ops: 1
   slug: oracle-goldengate-trails-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: User management and authorization
   name: Oracle GoldenGate Users API
+  phrasing_intents:
+  - id: listUserRoles
+    intent: List the authorization roles available
+    question: Which authorization roles can I assign to users?
+  - id: listUsers
+    intent: List users assigned to a role
+    question: Who are the users assigned to a particular role?
+  - id: bulkCreateUsers
+    intent: Bulk create users with a role
+    question: Can I add many users to a role in one call?
+  - id: getUser
+    intent: Get a user's role and details
+    question: What role is a specific user assigned to?
+  - id: createUser
+    intent: Create a user with a role and password
+    question: How do I create a new user with a password?
+  - id: updateUser
+    intent: Update a user's password or description
+    question: Can I change an existing user's password?
+  - id: deleteUser
+    intent: Delete a user
+    question: How do I remove a user from the system?
+  - id: getCurrentUser
+    intent: Get the current user's information
+    question: Who am I logged in as?
+  phrasing_ops: 19
   slug: oracle-goldengate-users-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Validate connections and configurations
   name: Oracle GoldenGate Validation API
+  phrasing_intents:
+  - id: validateGroup
+    intent: Validate a compare group configuration
+    question: Is my compare group's source and target connection configured correctly?
+  - id: validateComparePair
+    intent: Validate a compare pair configuration
+    question: Can I verify a compare pair's table and column accessibility?
+  - id: validateAgentConnection
+    intent: Test connectivity to a Veridata agent
+    question: Can I test that a Veridata agent is reachable before sending jobs?
+  - id: validateDatabaseConnection
+    intent: Test database connectivity through a Veridata agent
+    question: Can I test a database connection through a Veridata agent without a compare group?
+  phrasing_ops: 4
   slug: oracle-goldengate-validation-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Track asynchronous operations
   name: Oracle GoldenGate Work Requests API
+  phrasing_intents:
+  - id: listWorkRequests
+    intent: List asynchronous work requests
+    question: Which long-running GoldenGate work requests are still in progress in my compartment?
+  - id: getWorkRequest
+    intent: Get a work request
+    question: What is the status of a particular GoldenGate work request?
+  - id: listWorkRequestLogs
+    intent: List logs for a work request
+    question: Where can I read the log output of a failed GoldenGate work request?
+  - id: listWorkRequestErrors
+    intent: List errors for a work request
+    question: Which steps failed in a GoldenGate work request?
+  phrasing_ops: 4
   slug: oracle-goldengate-work-requests-api
 - baseURL: https://<goldengate-host>:<port>/services/v2
   baseurl_source: declared
   description: Manage AsyncAPI specifications for data streams
   name: Oracle GoldenGate Async API
+  phrasing_intents:
+  - id: getAsyncApiSpec
+    intent: Get a stream's AsyncAPI specification
+    question: Where can I download the AsyncAPI YAML for a data stream?
+  - id: updateAsyncApiSpec
+    intent: Update a stream's AsyncAPI specification
+    question: Can I change the AsyncAPI metadata consumers see for a stream?
+  phrasing_ops: 2
   slug: oracle-goldengate-async-api-api
+- baseURL: https://<goldengate-host>:<port>/services/v2
+  baseurl_source: declared
+  description: Manage data replication pipelines
+  name: Oracle GoldenGate Pipelines API
+  phrasing_intents:
+  - id: listPipelines
+    intent: List Goldengate data replication pipelines
+    question: Which data replication pipelines exist in my compartment?
+  - id: createPipeline
+    intent: Create a data replication pipeline
+    question: How do I set up a new data replication pipeline?
+  - id: getPipeline
+    intent: Get a data replication pipeline
+    question: What are the details of one Goldengate replication pipeline?
+  - id: updatePipeline
+    intent: Update a data replication pipeline
+    question: How do I rename an existing replication pipeline?
+  - id: deletePipeline
+    intent: Delete a data replication pipeline
+    question: How do I remove a data replication pipeline?
+  - id: startPipeline
+    intent: Start a stopped pipeline
+    question: How do I start a pipeline that is currently stopped?
+  - id: stopPipeline
+    intent: Stop a running pipeline
+    question: How do I pause a pipeline that is currently running?
+  - id: listPipelines
+    intent: List all GGSA pipelines
+    question: What pipelines exist in the Stream Analytics service, published and unpublished?
+  phrasing_ops: 11
+  slug: oracle-goldengate-pipelines-api
 arazzos:
 - description: Create a credential alias, create a Replicat with a checkpoint table, and start it.
   name: Oracle GoldenGate Create and Start Replicat With Checkpoint
@@ -280,7 +923,7 @@ arazzos:
 - description: Stop an Extract, wait until it is stopped, then delete it.
   name: Oracle GoldenGate Tear Down Extract
   slug: oracle-goldengate-teardown-extract-workflow
-artifact_total: 1327
+artifact_total: 1459
 collections:
 - collection_type: postman
   name: Oracle GoldenGate for Big Data REST API
@@ -430,6 +1073,109 @@ collections:
   name: Oracle GoldenGate for Big Data REST Artifacts Work Requests API
   slug: open-oracle-goldengate-work-requests-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/oracle-goldengate/llms/oracle-goldengate-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/oracle-goldengate-llms.txt
+- group: build
+  href: https://artifacts.apis.io/oracle-goldengate/packages/oracle-goldengate-packages.yml
+  title: ''
+  type: Packages
+  url: packages/oracle-goldengate-packages.yml
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://www.oracle.com/cloud/console/
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://www.oracle.com/mysql/roadmap/
+- group: design
+  href: https://artifacts.apis.io/oracle-goldengate/rules/oracle-goldengate-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/oracle-goldengate-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-goldengate/rules/oracle-goldengate-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/oracle-goldengate-rules.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-goldengate/rules/oracle-goldengate-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/oracle-goldengate-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-goldengate/json-ld/oracle-goldengate-veridata-rest-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/oracle-goldengate-veridata-rest-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/oracle-goldengate/json-ld/oracle-goldengate-stream-analytics-rest-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/oracle-goldengate-stream-analytics-rest-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/oracle-goldengate/json-ld/oracle-goldengate-rest-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/oracle-goldengate-rest-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/oracle-goldengate/json-ld/oracle-goldengate-data-streams-rest-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/oracle-goldengate-data-streams-rest-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/oracle-goldengate/json-ld/oracle-goldengate-cloud-service-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/oracle-goldengate-cloud-service-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/oracle-goldengate/json-ld/oracle-goldengate-big-data-rest-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/oracle-goldengate-big-data-rest-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/oracle-goldengate/vocabulary/oracle-goldengate-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/oracle-goldengate-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/oracle-goldengate/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-goldengate/data-model/oracle-goldengate-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/oracle-goldengate-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-goldengate/errors/oracle-goldengate-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/oracle-goldengate-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-goldengate/conformance/oracle-goldengate-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/oracle-goldengate-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-goldengate/overlays/oracle-goldengate-artifacts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/oracle-goldengate-artifacts-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/oracle-goldengate/hosts/oracle-goldengate-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/oracle-goldengate-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-goldengate/vendors/oracle-goldengate-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/oracle-goldengate-vendors.yml
 - group: operate
   href: https://artifacts.apis.io/oracle-goldengate/rate-limits/oracle-goldengate-rate-limits.yml
   title: ''
@@ -448,7 +1194,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://oracle.com
+  url: https://www.oracle.com/integration/goldengate/
 - group: other
   href: https://artifacts.apis.io/oracle-goldengate/capabilities/oracle-goldengate-capability-edges.yml
   title: ''
@@ -661,8 +1407,16 @@ common:
   title: ''
   type: DataLicense
   url: data-license/oracle-goldengate-data-license.yml
+coverage:
+  checked: '2026-12-10'
+  detail: Oracle GoldenGate documentation pages are JavaScript‑rendered SPAs, returning only an HTML shell without a machine‑readable OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://docs.oracle.com/en-us/iaas/api/#/en/goldengate/latest/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2024-01-15'
-description: Oracle GoldenGate enables real-time data integration and replication in heterogeneous IT environments. These APIs provide programmatic access to manage and monitor GoldenGate deployments, processes, and configurations.
+description: Oracle GoldenGate is a comprehensive real-time data integration and replication solution that enables seamless data movement across heterogeneous environments, supporting databases, cloud services, and big data platforms. The APIs provide programmatic access to configure, monitor, and manage GoldenGate deployments, processes, and configurations, facilitating high‑availability, low‑latency data pipelines for enterprise workloads.
 examples:
 - key_count: 1
   name: Oracle GoldenGate Big Data Rest Command Response Example
@@ -2063,10 +2817,19 @@ integrations:
 json_schemas:
 - name: ApiVersionDetails
   property_count: 4
+  slug: oracle-goldengate-api-version-details
+- name: ApiVersionList
+  property_count: 1
+  slug: oracle-goldengate-api-version-list
+- name: ApiVersionDetails
+  property_count: 4
   slug: oracle-goldengate-apiversiondetails
 - name: ApiVersionList
   property_count: 1
   slug: oracle-goldengate-apiversionlist
+- name: ArtifactImport
+  property_count: 3
+  slug: oracle-goldengate-artifact-import
 - name: ArtifactImport
   property_count: 3
   slug: oracle-goldengate-artifactimport
@@ -2169,9 +2932,21 @@ json_schemas:
 - name: CacheStatistics
   property_count: 4
   slug: oracle-goldengate-cachestatistics
+- name: Certificate_2
+  property_count: 6
+  slug: oracle-goldengate-certificate-2
+- name: CertificateCollection
+  property_count: 1
+  slug: oracle-goldengate-certificate-collection
+- name: CertificateNameList
+  property_count: 1
+  slug: oracle-goldengate-certificate-name-list
 - name: Certificate
   property_count: 13
   slug: oracle-goldengate-certificate
+- name: CertificateTypeList
+  property_count: 1
+  slug: oracle-goldengate-certificate-type-list
 - name: CertificateCollection
   property_count: 1
   slug: oracle-goldengate-certificatecollection
@@ -2190,6 +2965,9 @@ json_schemas:
 - name: Checkpoints
   property_count: 3
   slug: oracle-goldengate-checkpoints
+- name: CloneGroupRequest
+  property_count: 1
+  slug: oracle-goldengate-clone-group-request
 - name: CloneGroupRequest
   property_count: 1
   slug: oracle-goldengate-clonegrouprequest
@@ -2330,7 +3108,16 @@ json_schemas:
   slug: oracle-goldengate-cloud-service-work-request-summary
 - name: CollectDiagnosticsDetails
   property_count: 3
+  slug: oracle-goldengate-collect-diagnostics-details
+- name: CollectDiagnosticsDetails
+  property_count: 3
   slug: oracle-goldengate-collectdiagnosticsdetails
+- name: CollectorPathList
+  property_count: 1
+  slug: oracle-goldengate-collector-path-list
+- name: CollectorPath
+  property_count: 4
+  slug: oracle-goldengate-collector-path
 - name: CollectorPath
   property_count: 4
   slug: oracle-goldengate-collectorpath
@@ -2348,7 +3135,19 @@ json_schemas:
   slug: oracle-goldengate-columnmappinglist
 - name: CommandResponse
   property_count: 1
+  slug: oracle-goldengate-command-response
+- name: CommandResponse
+  property_count: 1
   slug: oracle-goldengate-commandresponse
+- name: ComparePairList
+  property_count: 1
+  slug: oracle-goldengate-compare-pair-list
+- name: ComparePair
+  property_count: 8
+  slug: oracle-goldengate-compare-pair
+- name: ComparePairStatisticsList
+  property_count: 1
+  slug: oracle-goldengate-compare-pair-statistics-list
 - name: ComparePair
   property_count: 8
   slug: oracle-goldengate-comparepair
@@ -2360,7 +3159,19 @@ json_schemas:
   slug: oracle-goldengate-comparepairstatisticslist
 - name: ComparisonReport
   property_count: 6
+  slug: oracle-goldengate-comparison-report
+- name: ComparisonReport
+  property_count: 6
   slug: oracle-goldengate-comparisonreport
+- name: ConfigFileList
+  property_count: 1
+  slug: oracle-goldengate-config-file-list
+- name: ConfigFile
+  property_count: 2
+  slug: oracle-goldengate-config-file
+- name: ConfigSummary
+  property_count: 5
+  slug: oracle-goldengate-config-summary
 - name: ConfigFile
   property_count: 2
   slug: oracle-goldengate-configfile
@@ -2376,6 +3187,18 @@ json_schemas:
 - name: ConfigTypeList
   property_count: 1
   slug: oracle-goldengate-configtypelist
+- name: Connection_2
+  property_count: 10
+  slug: oracle-goldengate-connection-2
+- name: ConnectionAssignmentCollection
+  property_count: 1
+  slug: oracle-goldengate-connection-assignment-collection
+- name: ConnectionAssignment
+  property_count: 7
+  slug: oracle-goldengate-connection-assignment
+- name: ConnectionMetadata
+  property_count: 1
+  slug: oracle-goldengate-connection-metadata
 - name: Connection
   property_count: 10
   slug: oracle-goldengate-connection
@@ -2403,6 +3226,75 @@ json_schemas:
 - name: ConnectionSummary
   property_count: 5
   slug: oracle-goldengate-connectionsummary
+- name: CreateCertificateDetails
+  property_count: 2
+  slug: oracle-goldengate-create-certificate-details
+- name: CreateCollectorPathRequest
+  property_count: 2
+  slug: oracle-goldengate-create-collector-path-request
+- name: CreateComparePairsRequest
+  property_count: 1
+  slug: oracle-goldengate-create-compare-pairs-request
+- name: CreateConnectionAssignmentDetails
+  property_count: 2
+  slug: oracle-goldengate-create-connection-assignment-details
+- name: CreateConnectionDetails
+  property_count: 6
+  slug: oracle-goldengate-create-connection-details
+- name: CreateConnectionRequest_2
+  property_count: 11
+  slug: oracle-goldengate-create-connection-request-2
+- name: CreateCredentialRequest
+  property_count: 2
+  slug: oracle-goldengate-create-credential-request
+- name: CreateDataStreamRequest
+  property_count: 4
+  slug: oracle-goldengate-create-data-stream-request
+- name: CreateDatabaseRegistrationDetails
+  property_count: 8
+  slug: oracle-goldengate-create-database-registration-details
+- name: CreateDeploymentBackupDetails
+  property_count: 6
+  slug: oracle-goldengate-create-deployment-backup-details
+- name: CreateDeploymentDetails
+  property_count: 12
+  slug: oracle-goldengate-create-deployment-details
+- name: CreateDeploymentRequest
+  property_count: 4
+  slug: oracle-goldengate-create-deployment-request
+- name: CreateExtractRequest
+  property_count: 4
+  slug: oracle-goldengate-create-extract-request
+- name: CreateGroupRequest
+  property_count: 5
+  slug: oracle-goldengate-create-group-request
+- name: CreateHeartbeatTableRequest
+  property_count: 4
+  slug: oracle-goldengate-create-heartbeat-table-request
+- name: CreateJobRequest
+  property_count: 4
+  slug: oracle-goldengate-create-job-request
+- name: CreatePipelineDetails
+  property_count: 5
+  slug: oracle-goldengate-create-pipeline-details
+- name: CreateProfileRequest
+  property_count: 5
+  slug: oracle-goldengate-create-profile-request
+- name: CreateReplicatRequest
+  property_count: 5
+  slug: oracle-goldengate-create-replicat-request
+- name: CreateServiceRequest
+  property_count: 3
+  slug: oracle-goldengate-create-service-request
+- name: CreateTaskRequest
+  property_count: 3
+  slug: oracle-goldengate-create-task-request
+- name: CreateUserGroupRequest
+  property_count: 3
+  slug: oracle-goldengate-create-user-group-request
+- name: CreateUserRequest
+  property_count: 2
+  slug: oracle-goldengate-create-user-request
 - name: CreateCertificateDetails
   property_count: 2
   slug: oracle-goldengate-createcertificatedetails
@@ -2478,6 +3370,15 @@ json_schemas:
 - name: CreateUserRequest
   property_count: 2
   slug: oracle-goldengate-createuserrequest
+- name: CredentialAliasList
+  property_count: 1
+  slug: oracle-goldengate-credential-alias-list
+- name: CredentialAlias
+  property_count: 3
+  slug: oracle-goldengate-credential-alias
+- name: CredentialDomainList
+  property_count: 1
+  slug: oracle-goldengate-credential-domain-list
 - name: CredentialAlias
   property_count: 3
   slug: oracle-goldengate-credentialalias
@@ -2487,6 +3388,12 @@ json_schemas:
 - name: CredentialDomainList
   property_count: 1
   slug: oracle-goldengate-credentialdomainlist
+- name: DataStreamList
+  property_count: 1
+  slug: oracle-goldengate-data-stream-list
+- name: DataStream
+  property_count: 9
+  slug: oracle-goldengate-data-stream
 - name: CreateDataStreamRequest
   property_count: 4
   slug: oracle-goldengate-data-streams-rest-create-data-stream-request
@@ -2505,6 +3412,21 @@ json_schemas:
 - name: UpdateDataStreamRequest
   property_count: 4
   slug: oracle-goldengate-data-streams-rest-update-data-stream-request
+- name: DataTargetTypeList
+  property_count: 1
+  slug: oracle-goldengate-data-target-type-list
+- name: DataTargetTypeSchema
+  property_count: 2
+  slug: oracle-goldengate-data-target-type-schema
+- name: DatabaseConnection
+  property_count: 4
+  slug: oracle-goldengate-database-connection
+- name: DatabaseRegistrationCollection
+  property_count: 1
+  slug: oracle-goldengate-database-registration-collection
+- name: DatabaseRegistration
+  property_count: 10
+  slug: oracle-goldengate-database-registration
 - name: DatabaseConnection
   property_count: 4
   slug: oracle-goldengate-databaseconnection
@@ -2538,9 +3460,21 @@ json_schemas:
 - name: DataTargetTypeSchema
   property_count: 2
   slug: oracle-goldengate-datatargettypeschema
+- name: Deployment_2
+  property_count: 7
+  slug: oracle-goldengate-deployment-2
+- name: DeploymentBackupCollection
+  property_count: 1
+  slug: oracle-goldengate-deployment-backup-collection
+- name: DeploymentBackup
+  property_count: 9
+  slug: oracle-goldengate-deployment-backup
 - name: Oracle GoldenGate Deployment
   property_count: 10
   slug: oracle-goldengate-deployment
+- name: DeploymentVersionCollection
+  property_count: 1
+  slug: oracle-goldengate-deployment-version-collection
 - name: DeploymentBackup
   property_count: 9
   slug: oracle-goldengate-deploymentbackup
@@ -2562,6 +3496,12 @@ json_schemas:
 - name: DeploymentVersionCollection
   property_count: 1
   slug: oracle-goldengate-deploymentversioncollection
+- name: DistributionPath_2
+  property_count: 6
+  slug: oracle-goldengate-distribution-path-2
+- name: DistributionPath
+  property_count: 4
+  slug: oracle-goldengate-distribution-path
 - name: DistributionPath
   property_count: 4
   slug: oracle-goldengate-distributionpath
@@ -2571,6 +3511,12 @@ json_schemas:
 - name: DistributionPathSummary
   property_count: 4
   slug: oracle-goldengate-distributionpathsummary
+- name: EncryptionKeyList
+  property_count: 1
+  slug: oracle-goldengate-encryption-key-list
+- name: EncryptionKey
+  property_count: 3
+  slug: oracle-goldengate-encryption-key
 - name: EncryptionKey
   property_count: 3
   slug: oracle-goldengate-encryptionkey
@@ -2585,7 +3531,13 @@ json_schemas:
   slug: oracle-goldengate-errorresponse
 - name: EventList
   property_count: 1
+  slug: oracle-goldengate-event-list
+- name: EventList
+  property_count: 1
   slug: oracle-goldengate-eventlist
+- name: ExecuteCommandRequest
+  property_count: 1
+  slug: oracle-goldengate-execute-command-request
 - name: ExecuteCommandRequest
   property_count: 1
   slug: oracle-goldengate-executecommandrequest
@@ -2601,6 +3553,9 @@ json_schemas:
 - name: ExtractTrailList
   property_count: 1
   slug: oracle-goldengate-extracttraillist
+- name: GroupList
+  property_count: 1
+  slug: oracle-goldengate-group-list
 - name: Group
   property_count: 7
   slug: oracle-goldengate-group
@@ -2612,6 +3567,12 @@ json_schemas:
   slug: oracle-goldengate-healthchecksummary
 - name: HeartbeatEntries
   property_count: 1
+  slug: oracle-goldengate-heartbeat-entries
+- name: HeartbeatTable
+  property_count: 5
+  slug: oracle-goldengate-heartbeat-table
+- name: HeartbeatEntries
+  property_count: 1
   slug: oracle-goldengate-heartbeatentries
 - name: HeartbeatMetrics
   property_count: 3
@@ -2621,10 +3582,22 @@ json_schemas:
   slug: oracle-goldengate-heartbeattable
 - name: ImportResult
   property_count: 3
+  slug: oracle-goldengate-import-result
+- name: ImportResult
+  property_count: 3
   slug: oracle-goldengate-importresult
+- name: JobExecution
+  property_count: 5
+  slug: oracle-goldengate-job-execution
+- name: JobList
+  property_count: 1
+  slug: oracle-goldengate-job-list
 - name: Job
   property_count: 6
   slug: oracle-goldengate-job
+- name: JobStatisticsList
+  property_count: 1
+  slug: oracle-goldengate-job-statistics-list
 - name: JobExecution
   property_count: 5
   slug: oracle-goldengate-jobexecution
@@ -2639,6 +3612,12 @@ json_schemas:
   slug: oracle-goldengate-link
 - name: LogContent
   property_count: 3
+  slug: oracle-goldengate-log-content
+- name: LogList
+  property_count: 1
+  slug: oracle-goldengate-log-list
+- name: LogContent
+  property_count: 3
   slug: oracle-goldengate-logcontent
 - name: LoginResponse
   property_count: 3
@@ -2648,10 +3627,22 @@ json_schemas:
   slug: oracle-goldengate-loglist
 - name: MappingObjectList
   property_count: 1
+  slug: oracle-goldengate-mapping-object-list
+- name: MappingRulesRequest
+  property_count: 3
+  slug: oracle-goldengate-mapping-rules-request
+- name: MappingObjectList
+  property_count: 1
   slug: oracle-goldengate-mappingobjectlist
 - name: MappingRulesRequest
   property_count: 3
   slug: oracle-goldengate-mappingrulesrequest
+- name: MasterKeyVersionList
+  property_count: 1
+  slug: oracle-goldengate-master-key-version-list
+- name: MasterKeyVersion
+  property_count: 3
+  slug: oracle-goldengate-master-key-version
 - name: MasterKeyVersion
   property_count: 3
   slug: oracle-goldengate-masterkeyversion
@@ -2672,13 +3663,22 @@ json_schemas:
   slug: oracle-goldengate-metadatarequest
 - name: ModifyLogRequest
   property_count: 1
+  slug: oracle-goldengate-modify-log-request
+- name: ModifyLogRequest
+  property_count: 1
   slug: oracle-goldengate-modifylogrequest
 - name: MonitoringMessageList
   property_count: 1
   slug: oracle-goldengate-monitoringmessagelist
 - name: OutOfSyncData
   property_count: 2
+  slug: oracle-goldengate-out-of-sync-data
+- name: OutOfSyncData
+  property_count: 2
   slug: oracle-goldengate-outofsyncdata
+- name: ParameterInfo
+  property_count: 5
+  slug: oracle-goldengate-parameter-info
 - name: ParameterInfo
   property_count: 5
   slug: oracle-goldengate-parameterinfo
@@ -2687,7 +3687,16 @@ json_schemas:
   slug: oracle-goldengate-parameternamelist
 - name: PathStatistics
   property_count: 4
+  slug: oracle-goldengate-path-statistics
+- name: PathStatistics
+  property_count: 4
   slug: oracle-goldengate-pathstatistics
+- name: Pipeline_2
+  property_count: 10
+  slug: oracle-goldengate-pipeline-2
+- name: PipelineExport
+  property_count: 4
+  slug: oracle-goldengate-pipeline-export
 - name: Pipeline
   property_count: 9
   slug: oracle-goldengate-pipeline
@@ -2712,6 +3721,15 @@ json_schemas:
 - name: PipelineTarget
   property_count: 4
   slug: oracle-goldengate-pipelinetarget
+- name: ProcessHistory
+  property_count: 2
+  slug: oracle-goldengate-process-history
+- name: ProcessMetrics
+  property_count: 8
+  slug: oracle-goldengate-process-metrics
+- name: ProcessStatus
+  property_count: 5
+  slug: oracle-goldengate-process-status
 - name: ProcessCommand
   property_count: 1
   slug: oracle-goldengate-processcommand
@@ -2730,6 +3748,9 @@ json_schemas:
 - name: ProcessStatus
   property_count: 4
   slug: oracle-goldengate-processstatus
+- name: ProfileList
+  property_count: 1
+  slug: oracle-goldengate-profile-list
 - name: Profile
   property_count: 7
   slug: oracle-goldengate-profile
@@ -2738,7 +3759,25 @@ json_schemas:
   slug: oracle-goldengate-profilelist
 - name: PublishPipelineRequest
   property_count: 1
+  slug: oracle-goldengate-publish-pipeline-request
+- name: PublishPipelineRequest
+  property_count: 1
   slug: oracle-goldengate-publishpipelinerequest
+- name: RepairExecution
+  property_count: 3
+  slug: oracle-goldengate-repair-execution
+- name: RepairJobRequest
+  property_count: 1
+  slug: oracle-goldengate-repair-job-request
+- name: RepairReport
+  property_count: 6
+  slug: oracle-goldengate-repair-report
+- name: RepairStatisticsList
+  property_count: 1
+  slug: oracle-goldengate-repair-statistics-list
+- name: RepairedRowDetails
+  property_count: 2
+  slug: oracle-goldengate-repaired-row-details
 - name: RepairedRowDetails
   property_count: 2
   slug: oracle-goldengate-repairedrowdetails
@@ -2756,6 +3795,18 @@ json_schemas:
   slug: oracle-goldengate-repairstatisticslist
 - name: ReplaceComparePairRequest
   property_count: 5
+  slug: oracle-goldengate-replace-compare-pair-request
+- name: ReplaceJobRequest
+  property_count: 4
+  slug: oracle-goldengate-replace-job-request
+- name: ReplaceUserGroupRequest
+  property_count: 3
+  slug: oracle-goldengate-replace-user-group-request
+- name: ReplaceUserRequest
+  property_count: 5
+  slug: oracle-goldengate-replace-user-request
+- name: ReplaceComparePairRequest
+  property_count: 5
   slug: oracle-goldengate-replacecomparepairrequest
 - name: ReplaceJobRequest
   property_count: 4
@@ -2769,6 +3820,9 @@ json_schemas:
 - name: Replicat
   property_count: 7
   slug: oracle-goldengate-replicat
+- name: ReplicatStatistics
+  property_count: 6
+  slug: oracle-goldengate-replicat-statistics
 - name: ReplicatList
   property_count: 1
   slug: oracle-goldengate-replicatlist
@@ -2778,6 +3832,9 @@ json_schemas:
 - name: ReplicatSummary
   property_count: 4
   slug: oracle-goldengate-replicatsummary
+- name: ReportList
+  property_count: 1
+  slug: oracle-goldengate-report-list
 - name: Report
   property_count: 2
   slug: oracle-goldengate-report
@@ -3107,13 +4164,28 @@ json_schemas:
   slug: oracle-goldengate-rest-validation-result
 - name: RestoreDeploymentDetails
   property_count: 1
+  slug: oracle-goldengate-restore-deployment-details
+- name: RestoreDeploymentDetails
+  property_count: 1
   slug: oracle-goldengate-restoredeploymentdetails
 - name: RoleList
   property_count: 1
   slug: oracle-goldengate-rolelist
 - name: RunJobRequest
   property_count: 1
+  slug: oracle-goldengate-run-job-request
+- name: RunJobRequest
+  property_count: 1
   slug: oracle-goldengate-runjobrequest
+- name: ServerConfiguration
+  property_count: 4
+  slug: oracle-goldengate-server-configuration
+- name: ServerInfo
+  property_count: 4
+  slug: oracle-goldengate-server-info
+- name: ServerLogs
+  property_count: 1
+  slug: oracle-goldengate-server-logs
 - name: ServerConfiguration
   property_count: 4
   slug: oracle-goldengate-serverconfiguration
@@ -3123,6 +4195,9 @@ json_schemas:
 - name: ServerLogs
   property_count: 1
   slug: oracle-goldengate-serverlogs
+- name: ServiceList
+  property_count: 1
+  slug: oracle-goldengate-service-list
 - name: Service
   property_count: 5
   slug: oracle-goldengate-service
@@ -3192,6 +4267,9 @@ json_schemas:
 - name: TableList
   property_count: 1
   slug: oracle-goldengate-tablelist
+- name: TaskList
+  property_count: 1
+  slug: oracle-goldengate-task-list
 - name: Task
   property_count: 5
   slug: oracle-goldengate-task
@@ -3203,6 +4281,9 @@ json_schemas:
   slug: oracle-goldengate-tasksummary
 - name: TrailList
   property_count: 1
+  slug: oracle-goldengate-trail-list
+- name: TrailList
+  property_count: 1
   slug: oracle-goldengate-traillist
 - name: TrandataRequest
   property_count: 2
@@ -3210,6 +4291,36 @@ json_schemas:
 - name: TrandataResponse
   property_count: 2
   slug: oracle-goldengate-trandataresponse
+- name: UpdateCollectorPathRequest
+  property_count: 3
+  slug: oracle-goldengate-update-collector-path-request
+- name: UpdateDataStreamRequest
+  property_count: 4
+  slug: oracle-goldengate-update-data-stream-request
+- name: UpdateDatabaseRegistrationDetails
+  property_count: 6
+  slug: oracle-goldengate-update-database-registration-details
+- name: UpdateDeploymentDetails
+  property_count: 7
+  slug: oracle-goldengate-update-deployment-details
+- name: UpdateGroupRequest
+  property_count: 3
+  slug: oracle-goldengate-update-group-request
+- name: UpdateHeartbeatTableRequest
+  property_count: 3
+  slug: oracle-goldengate-update-heartbeat-table-request
+- name: UpdatePipelineDetails
+  property_count: 2
+  slug: oracle-goldengate-update-pipeline-details
+- name: UpdateProfileRequest
+  property_count: 4
+  slug: oracle-goldengate-update-profile-request
+- name: UpdateServiceRequest
+  property_count: 3
+  slug: oracle-goldengate-update-service-request
+- name: UpdateTaskRequest
+  property_count: 3
+  slug: oracle-goldengate-update-task-request
 - name: UpdateCollectorPathRequest
   property_count: 3
   slug: oracle-goldengate-updatecollectorpathrequest
@@ -3267,6 +4378,9 @@ json_schemas:
 - name: UpgradeDeploymentDetails
   property_count: 2
   slug: oracle-goldengate-upgradedeploymentdetails
+- name: UserGroup
+  property_count: 4
+  slug: oracle-goldengate-user-group
 - name: User
   property_count: 3
   slug: oracle-goldengate-user
@@ -3281,10 +4395,19 @@ json_schemas:
   slug: oracle-goldengate-userlist
 - name: ValidateConnectionRequest
   property_count: 2
+  slug: oracle-goldengate-validate-connection-request
+- name: ValidateDatabaseRequest
+  property_count: 6
+  slug: oracle-goldengate-validate-database-request
+- name: ValidateConnectionRequest
+  property_count: 2
   slug: oracle-goldengate-validateconnectionrequest
 - name: ValidateDatabaseRequest
   property_count: 6
   slug: oracle-goldengate-validatedatabaserequest
+- name: ValidationResult
+  property_count: 2
+  slug: oracle-goldengate-validation-result
 - name: ValidationResult
   property_count: 2
   slug: oracle-goldengate-validationresult
@@ -3459,6 +4582,18 @@ json_schemas:
 - name: ValidationResult
   property_count: 2
   slug: oracle-goldengate-veridata-rest-validation-result
+- name: WorkRequestCollection
+  property_count: 1
+  slug: oracle-goldengate-work-request-collection
+- name: WorkRequestErrorCollection
+  property_count: 1
+  slug: oracle-goldengate-work-request-error-collection
+- name: WorkRequestLogEntryCollection
+  property_count: 1
+  slug: oracle-goldengate-work-request-log-entry-collection
+- name: WorkRequest
+  property_count: 8
+  slug: oracle-goldengate-work-request
 - name: WorkRequest
   property_count: 8
   slug: oracle-goldengate-workrequest
@@ -4289,15 +5424,15 @@ network: true
 overview: 'Oracle GoldenGate publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Artifacts API, Certificates API, Commands API, and 34 more. Tagged areas include Change Data Capture, Data Integration, Data Synchronization, Database, and Enterprise.
 
 
-  The Oracle GoldenGate catalog on APIs.io includes 7 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Oracle GoldenGate catalog on APIs.io includes 7 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Oracle GoldenGate''s developer surface includes authentication, developer portal, engineering blog, pricing, getting-started guide, documentation, signup flow, and 44 more developer resources.'
+  Oracle GoldenGate''s developer surface includes sandbox, authentication, developer portal, engineering blog, pricing, getting-started guide, documentation, and 65 more developer resources.'
 plans:
 - name: Oracle GoldenGate Plans Pricing
   plan_count: 8
   slug: oracle-goldengate-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 3
   name: Oracle GoldenGate Rate Limits
@@ -4315,6 +5450,18 @@ rules:
     warn: 3
   slug: oracle-goldengate-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 112
+  extends:
+  - spectral:oas
+  name: Oracle GoldenGate API Rules
+  rule_count: 71
+  severity_counts:
+    error: 54
+    hint: 0
+    info: 4
+    warn: 13
+  slug: oracle-goldengate-rules
+- authorship: generated
   effective_rule_count: 58
   extends:
   - spectral:oas
@@ -4327,8 +5474,8 @@ rules:
     warn: 7
   slug: oracle-goldengate-spectral-rules
 score:
-  band: strong
-  composite: 63.4
+  band: exemplar
+  composite: 69.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -4338,7 +5485,7 @@ score:
       score: 24.5
       weight: 0.15
     - against: base
-      contribution: 1.37
+      contribution: 0.67
       facet: open_source
       score: 75.0
       weight: 0.1
@@ -4348,44 +5495,47 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.34
+    base: 68.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.41
+    uncapped: 69.69
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 70.5
+    artifact_dirs: 43
+    catalog_earned: 84.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 44.5
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.3
   facets:
     access_clarity: 68.1
-    contract_governance: 13.6
-    contract_quality: 71.7
-    developer_ergonomics: 72.6
-    discoverability: 71.4
-    operational_transparency: 50.0
+    contract_governance: 31.8
+    contract_quality: 78.0
+    developer_ergonomics: 82.0
+    discoverability: 78.6
+    operational_transparency: 54.8
   open_source:
     applies: true
     score: 75.0
   previous_composite: 63.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 37
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -4399,6 +5549,16 @@ security:
   name: Oracle GoldenGate Domain Security
   slug: oracle-goldengate-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: oracle-goldengate-create-and-start-pipeline
+  slug: oracle-goldengate-create-and-start-pipeline
+- name: oracle-goldengate-create-data-stream
+  slug: oracle-goldengate-create-data-stream
+- name: oracle-goldengate-create-replicat-and-check-status
+  slug: oracle-goldengate-create-replicat-and-check-status
+- name: oracle-goldengate-manage-extracts
+  slug: oracle-goldengate-manage-extracts
 slug: oracle-goldengate
 tags:
 - Change Data Capture
@@ -4415,5 +5575,5 @@ use_cases:
 - Cloud migration from on-premises Oracle databases to OCI
 - Data verification and compliance auditing
 - Real-time analytics pipeline construction
-website: https://oracle.com
+website: https://www.oracle.com/integration/goldengate/
 ---

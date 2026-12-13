@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,10 +42,72 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
-artifact_total: 1
+artifact_total: 2
 common:
+- group: operate
+  href: https://artifacts.apis.io/fomo/changelog/fomo-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/fomo-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/fomo/security/fomo-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/fomo-vulnerability-disclosure.yml
+- group: agent
+  href: https://artifacts.apis.io/fomo/llms/fomo-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/fomo-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/fomo/well-known/fomo-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/fomo-security.txt
+- group: auth
+  href: https://artifacts.apis.io/fomo/well-known/fomo-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/fomo-help-security.txt
+- group: agent
+  href: https://artifacts.apis.io/fomo/well-known/fomo-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/fomo-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/fomo/hosts/fomo-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/fomo-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/fomo/integrations/fomo-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/fomo-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/fomo/vendors/fomo-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/fomo-vendors.yml
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://fomo.family/release-notes
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.fomo.family/en/collections/19289956-getting-started
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://help.fomo.family/
+- group: auth
+  href: https://artifacts.apis.io/fomo/security/fomo-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/fomo-vulnerability-disclosure.yml
 - group: auth
   href: https://artifacts.apis.io/fomo/security/fomo-domain-security.yml
   title: ''
@@ -93,60 +157,69 @@ common:
   title: ''
   type: DataLicense
   url: data-license/fomo-data-license.yml
+coverage:
+  checked: '2026-12-09'
+  detail: fomo does not publish a public developer API, SDKs, or API documentation.
+  evidence:
+  - status: 200
+    url: https://fomo.family
+  reason: no-developer-program
+  state: none
 created: '2026-07-17'
 description: fomo (FOMO Labs Inc.) is a social-first cryptocurrency trading platform available as a mobile app and web platform. It lets mainstream retail investors trade memecoins, altcoins, and stablecoins across multiple blockchains without managing wallets, paying gas fees, or transferring assets manually, wrapping on-chain trading in a social layer where users discover tokens, follow top traders, view real-time buy alerts, copy trades, and compete on leaderboards. Onboarding is quick with Apple Pay funding, and trading is multichain and gasless. Founded in 2025 by former Deutsche Bank and dYdX team members (CEO Paul Erlanger, Se Yong Park, Prashan Dharmasena), the New York company reports 500,000+ active traders, 625,000+ total users, and $4B+ in trading volume. In June 2026 it raised a $75M Series B led by Index Ventures with Union Square Ventures and Benchmark at a $550M valuation. fomo is a consumer-facing product and does not publish a public developer API, SDKs, or API documentation;
   this API Evangelist profile captures its company identity and domain-security posture.
 image: https://fomo.family/images/og-image.png
 layout: provider
 modified: '2026-07-19'
-name: fomo
+name: FOMO Labs Inc.
 nav: Providers
 network: true
-overview: 'fomo is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Cryptocurrency, Trading, and Social Trading.
+overview: 'FOMO Labs Inc. is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Cryptocurrency, Trading, and Social Trading.
 
 
-  fomo''s developer surface includes engineering blog, support, signup flow, and 8 more developer resources.'
-random_paper: 17
+  FOMO Labs Inc.''s developer surface includes changelog, getting-started guide, documentation, engineering blog, support, signup flow, and 18 more developer resources.'
+random_paper: 13
 score:
   band: emerging
-  composite: 13.2
+  composite: 23.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.14
+      contribution: 0.53
       facet: regulatory
       mean: 20.6
-      score: 13.0
+      score: 24.1
       weight: 0.15
-    base: 14.32
+    base: 23.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.18
+    uncapped: 23.89
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 18
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.7
   facets:
     access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
-    discoverability: 48.2
-    operational_transparency: 0.0
+    developer_ergonomics: 27.9
+    discoverability: 66.1
+    operational_transparency: 23.8
   previous_composite: 13.2
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 13.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 24.1
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -154,9 +227,13 @@ score:
 screenshot: https://apis.io/screenshots/fomo/fomo-2026-07-25T214911.png
 security:
 - kind: domain-security
-  name: fomo Domain Security
+  name: FOMO Labs Inc. Domain Security
   slug: fomo-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: FOMO Labs Inc. Vulnerability Disclosure
+  slug: fomo-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: fomo
 tags:
 - Company

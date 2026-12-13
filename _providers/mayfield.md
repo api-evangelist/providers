@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-11-28'
+  generated: '2026-07-22'
   label: Unknown
   method: derived
   onboarding: unknown
@@ -17,11 +17,11 @@ description: Mayfield Fund is an early-stage venture capital firm founded in 196
   Compaq. In 2023 the firm raised $955M across two new funds dedicated to early-stage investing.
 image: https://www.mayfield.com/wp-content/uploads/2023/01/mayfield-logo.png
 layout: provider
-modified: '2026-10-06'
+modified: '2026-12-06'
 name: Mayfield Fund
 nav: Providers
 network: true
-random_paper: 11
+random_paper: 3
 slug: mayfield
 tags:
 - Venture Capital

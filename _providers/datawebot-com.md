@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Freemium
   onboarding: unknown
   pricing: freemium
@@ -8,48 +8,107 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
-    agentic_access: false
+    agent_skills: verified
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: documented
+    idempotency: verified
     markdown_negotiation: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    pagination_ratio: paginated
     protected_resource_metadata: verified
-    rate_limit_signal: false
+    rate_limit_signal: verified
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-28'
+  score: 59.1
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 2
+  human_in_the_loop: 0
+  name: datawebot Agentic Access
+  operation_count: 12
+  slug: datawebot-com-agentic-access
+  summary_line: 12 operations · 2 acting
 api_count: 1
 apis:
-- description: Ecommerce extraction Jobs API for searching products and extracting data.
+- baseURL: https://api.datawebot.com
+  baseurl_source: declared
+  description: 'REST API for ecommerce extraction Jobs and intent requests: discover store blueprints, submit one public URL as a Job, poll status and read structured results, or ask by intent (keyword search on one '
   name: datawebot Jobs API
   slug: datawebot-jobs-api
-artifact_total: 5
+- description: 'Hosted remote MCP server (streamable HTTP) exposing product search, seller price comparison, product reads and extraction Jobs as tools for AI agents; OAuth sign-in or a Bearer API key. Listed in the '
+  name: datawebot MCP Server
+  slug: datawebot-mcp-server
+artifact_total: 17
 common:
+- group: agent
+  href: https://artifacts.apis.io/datawebot-com/agentic-access/datawebot-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/datawebot-com-agentic-access.yml
+- group: operate
+  href: https://artifacts.apis.io/datawebot-com/rate-limits/datawebot-com-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/datawebot-com-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/datawebot-com/rules/datawebot-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/datawebot-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/datawebot-com/json-ld/datawebot-com-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/datawebot-com-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/datawebot-com/vocabulary/datawebot-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/datawebot-com-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/datawebot-com/data-model/datawebot-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/datawebot-com-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/datawebot-com/errors/datawebot-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/datawebot-com-problem-types.yml
+- group: build
+  href: https://artifacts.apis.io/datawebot-com/integrations/datawebot-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/datawebot-com-integration-edges.yml
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://api.datawebot.com
 - group: commercial
   href: https://artifacts.apis.io/datawebot-com/plans/datawebot-com-plans-pricing.yml
   title: ''
@@ -137,10 +196,6 @@ common:
   title: ''
   type: Pricing
   url: https://www.datawebot.com/pricing
-- group: start
-  title: ''
-  type: DeveloperPortal
-  url: https://api.datawebot.com
 - group: docs
   title: ''
   type: APIReference
@@ -154,43 +209,86 @@ common:
   title: ''
   type: Website
   url: https://datawebot.com/
-coverage:
-  detail: the company serves an API surface but requires credentials before any description of it can be read
-  evidence:
-  - status: null
-    url: https://datawebot.com/openapi.json
-  - status: null
-    url: https://www.datawebot.com/openapi.json
-  - status: null
-    url: https://api.datawebot.com/openapi.json
-  - status: 401
-    url: https://mcp.datawebot.com/mcp
-  - status: 401
-    url: https://api.datawebot.com/graphql
-  - status: 401
-    url: https://api.datawebot.com/mcp
-  reason: partner-login
-  state: gated
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.datawebot.com/docs/api/quickstart
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/datawebot
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/datawebot/datawebot-mcp
 created: '2026-11-05'
-description: datawebot provides an ecommerce MCP server and API that enables AI agents to search products across worldwide online shops, compare seller prices, and extract detailed product data from platforms such as Amazon, eBay, Walmart, and Zalando. The service offers 200 free credits with no subscription required, targeting developers and AI applications seeking comprehensive ecommerce data.
+description: 'datawebot is an ecommerce product-data API and hosted MCP server, operated by Revenue Scaler Pte. Ltd. (Singapore), that lets applications and AI agents search products on one shop or across online shops worldwide, compare every seller''s price for a product, and run extraction Jobs on public store pages such as Amazon, Mercado Libre, eBay, Walmart and Zalando. Results are aggregated into common product fields, adding cross-shop comparison over the source shops. Pay-per-request credits: 200 free, then one-time packs from $10.'
 image: https://www.datawebot.com/opengraph-image
+json_schemas:
+- name: Account
+  property_count: 8
+  slug: datawebot-com-account
+- name: JobList
+  property_count: 2
+  slug: datawebot-com-job-list
+- name: JobResults
+  property_count: 14
+  slug: datawebot-com-job-results
+- name: Job
+  property_count: 10
+  slug: datawebot-com-job
+- name: RequestAnswer
+  property_count: 14
+  slug: datawebot-com-request-answer
+- name: Usage
+  property_count: 6
+  slug: datawebot-com-usage
+jsonld:
+- class_count: 42
+  name: Datawebot Com Context
+  property_count: 193
+  slug: datawebot-com-context
 layout: provider
-modified: '2026-11-05'
+mcp_servers:
+- description: Remote MCP server at mcp.datawebot.com requiring OAuth; 9 tools listed.
+  name: datawebot MCP server
+  slug: datawebot-mcp-server
+modified: '2026-12-07'
 name: datawebot
 nav: Providers
 network: true
-overview: 'datawebot is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include E-Commerce, Artificial Intelligence, Data, and Marketplace.
+overview: 'datawebot publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Jobs API, and 1 more. Tagged areas include E-Commerce, Artificial Intelligence, Data, Marketplace, and Price Comparison.
 
 
-  datawebot''s developer surface includes CLI, authentication, support, sandbox, documentation, changelog, engineering blog, and 16 more developer resources.'
+  The datawebot catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  datawebot''s developer surface includes CLI, authentication, support, sandbox, documentation, changelog, engineering blog, and 27 more developer resources.'
 plans:
 - name: datawebot Plans Pricing
   plan_count: 5
   slug: datawebot-com-plans-pricing
-random_paper: 19
+random_paper: 3
+rate_limits:
+- limit_count: 5
+  name: datawebot Rate Limits
+  slug: datawebot-com-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 94
+  extends:
+  - spectral:oas
+  name: datawebot API Rules
+  rule_count: 53
+  severity_counts:
+    error: 47
+    hint: 0
+    info: 2
+    warn: 4
+  slug: datawebot-com-rules
 score:
-  band: thin
-  composite: 32.6
+  band: strong
+  composite: 58.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -199,24 +297,30 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 32.25
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.58
+    uncapped: 58.69
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 44.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 71.0
+    artifact_dirs: 26
+    catalog_earned: 86.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 26.1
   facets:
     access_clarity: 51.1
-    contract_governance: 4.5
-    contract_quality: 0.0
-    developer_ergonomics: 66.0
-    discoverability: 64.3
-    operational_transparency: 14.3
+    contract_governance: 22.0
+    contract_quality: 71.1
+    developer_ergonomics: 73.7
+    discoverability: 75.0
+    operational_transparency: 47.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -225,8 +329,14 @@ score:
       reason: not_a_repo
   previous_composite: 32.6
   provenance:
+    agentic_access: derived
     conformance: derived
-    mcp: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 100.0
+      total: 1
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
@@ -234,13 +344,12 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
   name: datawebot Authentication
@@ -260,5 +369,8 @@ tags:
 - Artificial Intelligence
 - Data
 - Marketplace
+- Price Comparison
+- Web Scraping
+- MCP
 website: https://datawebot.com/
 ---

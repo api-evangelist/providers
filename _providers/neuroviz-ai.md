@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://app.neuroviz.ai
@@ -52,6 +54,11 @@ apis:
   slug: neuroviz-ai-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/neuroviz-ai/capabilities/neuroviz-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/neuroviz-ai-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/neuroviz-ai/plans/neuroviz-ai-plans-pricing.yml
   title: ''
@@ -209,12 +216,12 @@ overview: 'NeuroViz is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The NeuroViz catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  NeuroViz''s developer surface includes authentication, support, pricing, documentation, engineering blog, API reference, getting-started guide, and 17 more developer resources.'
+  NeuroViz''s developer surface includes authentication, support, pricing, documentation, engineering blog, API reference, getting-started guide, and 18 more developer resources.'
 plans:
 - name: NeuroViz Plans Pricing
   plan_count: 6
   slug: neuroviz-ai-plans-pricing
-random_paper: 1
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -230,7 +237,7 @@ rules:
   slug: neuroviz-ai-rules
 score:
   band: developing
-  composite: 41.2
+  composite: 41.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -239,22 +246,22 @@ score:
       mean: 15.1
       score: 28.2
       weight: 0.15
-    base: 39.23
+    base: 39.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.19
+    uncapped: 40.97
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 28.9
-    developer_ergonomics: 47.6
+    developer_ergonomics: 46.5
     discoverability: 83.9
     operational_transparency: 9.5
   previous_composite: 41.2
@@ -272,8 +279,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

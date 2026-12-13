@@ -36,6 +36,11 @@ apis:
   slug: deflectvo-com-mcp-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/deflectvo-com/capabilities/deflectvo-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/deflectvo-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/deflectvo-com/agentic-access/deflectvo-com-agentic-access.yml
   title: ''
@@ -218,12 +223,12 @@ overview: 'Deflectvo publishes 1 API contract, indexed on the [APIs.io](https://
   The Deflectvo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Deflectvo''s developer surface includes authentication, documentation, pricing, support, and 29 more developer resources.'
+  Deflectvo''s developer surface includes authentication, documentation, pricing, support, and 30 more developer resources.'
 plans:
 - name: Deflectvo Plans Pricing
   plan_count: 2
   slug: deflectvo-com-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Deflectvo Rate Limits

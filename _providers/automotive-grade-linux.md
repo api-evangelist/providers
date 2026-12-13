@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 17.0
-  scored_at: '2026-11-28'
+  score: 15.6
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: The AGL Application Framework provides APIs for managing applications on the AGL platform including installation, lifecycle management, permission enforcement, and inter-application communication. App
@@ -260,6 +262,14 @@ common:
   title: ''
   type: GitHubRepository
   url: https://github.com/automotive-grade-linux/meta-agl-monorepo
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.automotivelinux.org/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://automotivelinux.org/.well-known/agent-skills/index.json
 created: '2026-03-16'
 description: Automotive Grade Linux (AGL) is a collaborative open source project under the Linux Foundation that develops a unified software platform for connected vehicles. AGL brings together automakers (Toyota, Honda, Mercedes-Benz), suppliers, and technology companies to build an open Linux-based software stack for in-vehicle infotainment, instrument clusters, telematics, and software-defined vehicle (SoDeV) architectures. The platform decouples software from hardware enabling rapid automotive application development.
 features:
@@ -303,19 +313,19 @@ network: true
 overview: 'Automotive Grade Linux publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs. Tagged areas include Automotive, Connected Vehicles, Embedded Linux, In-Vehicle Infotainment, and IoT.
 
 
-  Automotive Grade Linux''s developer surface includes changelog, API reference, getting-started guide, support, documentation, YouTube channel, authentication, and 35 more developer resources.'
+  Automotive Grade Linux''s developer surface includes changelog, API reference, getting-started guide, support, documentation, YouTube channel, authentication, and 37 more developer resources.'
 plans:
 - name: Automotive Grade Linux Plans Pricing
   plan_count: 0
   slug: automotive-grade-linux-plans-pricing
-random_paper: 4
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: Automotive Grade Linux Rate Limits
   slug: automotive-grade-linux-rate-limits
 score:
   band: thin
-  composite: 32.0
+  composite: 31.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -325,7 +335,7 @@ score:
       score: 30.4
       weight: 0.15
     - against: base
-      contribution: 2.18
+      contribution: 2.21
       facet: open_source
       score: 50.0
       weight: 0.1
@@ -335,9 +345,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 28.18
+    base: 27.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.95
+    uncapped: 31.7
   coverage:
     artifact_dirs: 24
     catalog_earned: 27.0
@@ -345,12 +355,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 17.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 61.9
+    developer_ergonomics: 60.5
     discoverability: 65.0
     operational_transparency: 28.6
   open_source:
@@ -367,8 +377,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

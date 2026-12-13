@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,17 +33,18 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.7
-  scored_at: '2026-11-28'
-api_count: 6
+  score: 16.8
+  scored_at: '2026-12-12'
+api_count: 7
 apis:
 - description: The Lens API is a hosted GraphQL endpoint that indexes the Lens Chain contracts and exposes queries and mutations for accounts, posts (publications), feeds, follows, groups, apps, notifications, and s
   name: Lens API (GraphQL)
@@ -62,8 +64,81 @@ apis:
 - description: Lens content (post body, media, profile metadata) is stored as JSON following the Lens Metadata Standards and pinned to decentralized storage (IPFS, Arweave, or Lens-hosted storage). The metadata stan
   name: Lens Storage & Metadata
   slug: lens-storage
-artifact_total: 11
+- description: Lens Protocol API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-10); not the provider's own document.
+  name: Lens Protocol API
+  slug: lens-protocol-api
+artifact_total: 15
 common:
+- group: design
+  href: https://artifacts.apis.io/lens-protocol/rules/lens-protocol-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/lens-protocol-rules.yml
+- group: design
+  href: https://artifacts.apis.io/lens-protocol/json-ld/lens-protocol-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/lens-protocol-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/lens-protocol/vocabulary/lens-protocol-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/lens-protocol-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/lens-protocol/data-model/lens-protocol-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/lens-protocol-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/lens-protocol/changelog/lens-protocol-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/lens-protocol-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/lens-protocol/conformance/lens-protocol-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/lens-protocol-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/lens-protocol/hosts/lens-protocol-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/lens-protocol-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/lens-protocol/vendors/lens-protocol-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/lens-protocol-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/lens-protocol/packages/lens-protocol-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/lens-protocol-packages.yml
+- group: build
+  href: https://artifacts.apis.io/lens-protocol/packages/lens-protocol-packages.yml
+  title: ''
+  type: Packages
+  url: packages/lens-protocol-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://lens.xyz/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://lens.xyz/privacy
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.lens.xyz/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://lens.xyz/docs/chain/resources/changelog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://lens.xyz/docs/chain/tools/bigquery/setup
 - group: commercial
   href: https://artifacts.apis.io/lens-protocol/plans/lens-protocol-plans-pricing.yml
   title: ''
@@ -102,14 +177,6 @@ common:
   url: https://lens.xyz/docs
 - group: other
   title: ''
-  type: API
-  url: https://lens.xyz/docs/api
-- group: build
-  title: ''
-  type: SDKs
-  url: https://lens.xyz/docs/sdk
-- group: other
-  title: ''
   type: Protocol
   url: https://lens.xyz/docs/protocol
 - group: build
@@ -132,6 +199,19 @@ common:
   title: ''
   type: Discord
   url: https://discord.gg/lensprotocol
+coverage:
+  detail: the company serves an API surface but requires credentials before any description of it can be read
+  evidence:
+  - status: null
+    url: https://api.lens.xyz/graphql
+  - status: 403
+    url: https://www.npmjs.com/mcp
+  - status: 403
+    url: https://api.lens.xyz/mcp
+  - status: 200
+    url: https://lens.xyz/
+  reason: partner-login
+  state: gated
 created: '2026-05-23'
 description: Lens Protocol is an onchain social graph and a developer platform for building social applications where users own their profile, content, and relationships. Originally launched on Polygon PoS, Lens has since evolved into Lens Chain — an L2 zkEVM rollup purpose-built for social — with the Lens v3 contracts redesigned around primitives like Accounts, Apps, Feeds, Groups, Graphs, and Actions. Developers integrate Lens through the Lens API (a GraphQL gateway over the indexed chain state), the Lens TypeScript SDK and React SDK, the underlying smart contracts, and an authentication layer that issues short-lived auth tokens after a SIWE-style signature. Lens powers social clients (Hey, Orb, Tape, Buttrfly), creator tools, and composable mini-apps that share the same onchain social graph.
 finops:
@@ -147,64 +227,104 @@ graphqls:
   name: Lens Protocol GraphQL API
   slug: lens-protocol-graphql
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/lens-protocol.png
+json_schemas:
+- name: PostBigqueryV2ProjectsLensPublicDataQueriesRequest
+  property_count: 1
+  slug: lens-protocol-post-bigquery-v2-projects-lens-public-data-queries-request
+jsonld:
+- class_count: 1
+  name: Lens Protocol Context
+  property_count: 1
+  slug: lens-protocol-context
 layout: provider
 modified: '2026-05-23'
 name: Lens Protocol
 nav: Providers
 network: true
-overview: 'Lens Protocol is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Lens Protocol, Onchain Social, Web3, Social Graph, and Polygon.
+overview: 'Lens Protocol is listed with 7 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Lens Protocol, Onchain Social, Web3, Social Graph, and Polygon.
 
 
-  Lens Protocol''s developer surface includes documentation, engineering blog, and 14 more developer resources.'
+  The Lens Protocol catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Lens Protocol''s developer surface includes changelog, getting-started guide, documentation, engineering blog, and 25 more developer resources.'
 plans:
 - name: Lens Protocol Plans Pricing
   plan_count: 1
   slug: lens-protocol-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 2
   name: Lens Protocol Rate Limits
   slug: lens-protocol-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 74
+  extends:
+  - spectral:oas
+  name: Lens Protocol API Rules
+  rule_count: 33
+  severity_counts:
+    error: 31
+    hint: 0
+    info: 1
+    warn: 1
+  slug: lens-protocol-rules
 score:
-  band: emerging
-  composite: 11.7
+  band: thin
+  composite: 26.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -0.36
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 12.7
       weight: 0.15
-    base: 14.0
+    - against: base
+      contribution: -3.0
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    base: 30.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.73
+    uncapped: 26.65
   coverage:
-    artifact_dirs: 9
-    catalog_earned: 44.0
+    artifact_dirs: 25
+    catalog_earned: 55.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 71.0
+    catalog_gap: 59.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 14.9
   facets:
-    access_clarity: 4.3
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 23.8
-    discoverability: 71.4
-    operational_transparency: 9.5
+    access_clarity: 21.3
+    contract_governance: 22.0
+    contract_quality: 19.7
+    developer_ergonomics: 44.2
+    discoverability: 62.5
+    operational_transparency: 23.8
+  open_source:
+    applies: true
+    score: 0.0
   previous_composite: 11.7
-  provenance: null
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 12.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

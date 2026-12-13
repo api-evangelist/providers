@@ -28,7 +28,7 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: verified
+    event_surface_described: derived
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -41,11 +41,10 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -529,7 +528,7 @@ modified: '2026-09-16'
 name: Magento
 nav: Providers
 network: true
-overview: 'Magento publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Adobe Commerce Webhooks, Adobe Commerce Eventing, Authentication API, and 13 more. Tagged areas include E-Commerce, Catalog, Headless Commerce, and Magento.
+overview: 'Magento publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Adobe Commerce Webhooks, Adobe Commerce Eventing, Authentication API, and 13 more. Tagged areas include E-Commerce, Catalog, Headless Commerce, and Magento.
 
 
   The Magento catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 2 Spectral governance rulesets.
@@ -571,7 +570,7 @@ rules:
   slug: magento-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 30.7
+  composite: 30.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -586,9 +585,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.34
+    base: 29.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.74
+    uncapped: 30.34
   coverage:
     artifact_dirs: 24
     catalog_earned: 39.5
@@ -600,11 +599,11 @@ score:
   facets:
     access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 64.3
+    contract_quality: 62.7
     developer_ergonomics: 21.4
     discoverability: 42.9
     operational_transparency: 21.4
-  previous_composite: 30.7
+  previous_composite: 30.3
   provenance:
     agentic_access: derived
     contracts:
@@ -618,8 +617,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

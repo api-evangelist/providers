@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.0
-  scored_at: '2026-11-28'
+  score: 9.1
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Backend API for the Tolmo cloud security platform, consumed through the Tolmo CLI (SQL/Cypher queries over the infrastructure graph, security findings management, and a secure server-side proxy for co
@@ -159,6 +161,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/tolmo-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/tolmohq/pq-posture
 created: '2026-07-17'
 description: 'Tolmo builds AI-native cybersecurity for engineering teams. Its platform pairs automated cloud and SaaS discovery (AWS, GitHub, Datadog, Linear, Cloudflare, and more) with event-driven agents that run continuous pentesting, threat modeling, finding generation, and verified remediation against the customer''s real infrastructure graph. The primary developer surface is the Tolmo CLI: SQL and Cypher queries over the infrastructure graph, full-lifecycle security findings management, and a secure server-side proxy for GitHub/AWS/Linear/ Sentry/Datadog requests, plus a first-party agent skill for Claude Code and other AI agents. Backed by Accel and Y Combinator.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/tolmo.png
@@ -170,11 +176,11 @@ network: true
 overview: 'Tolmo is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Cybersecurity, Cloud Security, and Vulnerability Management.
 
 
-  Tolmo''s developer surface includes documentation, getting-started guide, authentication, CLI, changelog, engineering blog, support, and 17 more developer resources.'
-random_paper: 9
+  Tolmo''s developer surface includes documentation, getting-started guide, authentication, CLI, changelog, engineering blog, support, and 18 more developer resources.'
+random_paper: 23
 score:
   band: thin
-  composite: 27.6
+  composite: 27.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -183,9 +189,9 @@ score:
       mean: 15.1
       score: 22.5
       weight: 0.15
-    base: 26.49
+    base: 26.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.6
+    uncapped: 27.8
   coverage:
     artifact_dirs: 17
     catalog_earned: 37.0
@@ -193,12 +199,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 58.9
+    developer_ergonomics: 59.9
     discoverability: 73.2
     operational_transparency: 40.5
   previous_composite: 27.6
@@ -210,8 +216,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: true
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.4
-  scored_at: '2026-11-28'
+  score: 52.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -103,6 +105,11 @@ asyncapis:
   name: Scribe Mail Com Webhooks
   slug: scribe-mail-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/scribe-mail-com/capabilities/scribe-mail-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/scribe-mail-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/scribe-mail-com/agentic-access/scribe-mail-com-agentic-access.yml
   title: ''
@@ -263,6 +270,30 @@ common:
   title: ''
   type: Webhooks
   url: https://www.scribe-mail.com/en-US/webhooks
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/scribemail/claude-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/scribemail/gemini-cli-extension
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/scribemail/cursor-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://scribe-mail.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://help.scribe-mail.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://help.scribe-mail.com/.well-known/skills/index.json
 created: '2026-11-23'
 description: Scribe Mail provides an email signature management platform that enables organizations to create, deploy, and maintain consistent email signatures across all employee communications. Founded in 2020 by Scribe SAS, the service offers centralized control, analytics, and AI‑assisted signature generation, ensuring brand compliance and measurable impact. The platform integrates with major email providers, supports dynamic variables, and includes security certifications and compliance features for enterprise use.
 image: https://www.scribe-mail.com/opengraph-image
@@ -301,7 +332,7 @@ overview: 'Scribe Mail publishes 1 API contract, indexed on the [APIs.io](https:
   The Scribe Mail catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Scribe Mail''s developer surface includes CLI, changelog, authentication, getting-started guide, documentation, API reference, engineering blog, and 28 more developer resources.'
+  Scribe Mail''s developer surface includes CLI, changelog, authentication, getting-started guide, documentation, API reference, engineering blog, and 35 more developer resources.'
 plans:
 - name: Scribe Mail Plans Pricing
   plan_count: 2
@@ -322,7 +353,7 @@ rules:
   slug: scribe-mail-com-rules
 score:
   band: strong
-  composite: 59.2
+  composite: 60.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -331,21 +362,22 @@ score:
       mean: 15.1
       score: 27.3
       weight: 0.15
-    base: 57.41
+    base: 58.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.24
+    uncapped: 60.7
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 67.8
     catalog_earned_first_party: 8.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.5
   facets:
     access_clarity: 66.0
     contract_governance: 35.6
     contract_quality: 63.8
-    developer_ergonomics: 54.8
+    developer_ergonomics: 62.1
     discoverability: 83.9
     operational_transparency: 35.7
   needs_work:
@@ -354,6 +386,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 59.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -373,8 +406,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

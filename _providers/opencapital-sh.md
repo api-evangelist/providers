@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.8
-  scored_at: '2026-11-28'
+  score: 42.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -88,6 +90,11 @@ apis:
   slug: opencapital-sh-screening-api
 artifact_total: 20
 common:
+- group: other
+  href: https://artifacts.apis.io/opencapital-sh/capabilities/opencapital-sh-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/opencapital-sh-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/opencapital-sh/agentic-access/opencapital-sh-agentic-access.yml
   title: ''
@@ -208,12 +215,12 @@ overview: 'OpenCapital publishes 1 API contract, indexed on the [APIs.io](https:
   The OpenCapital catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OpenCapital''s developer surface includes authentication, pricing, and 15 more developer resources.'
+  OpenCapital''s developer surface includes authentication, pricing, and 16 more developer resources.'
 plans:
 - name: OpenCapital Plans Pricing
   plan_count: 2
   slug: opencapital-sh-plans-pricing
-random_paper: 2
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -244,11 +251,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.18
+    base: 32.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.73
+    uncapped: 30.67
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 63.8
     catalog_earned_first_party: 8.0
     catalog_gap: 51.3
@@ -259,7 +266,7 @@ score:
     access_clarity: 25.5
     contract_governance: 22.0
     contract_quality: 62.5
-    developer_ergonomics: 13.7
+    developer_ergonomics: 13.4
     discoverability: 60.7
     operational_transparency: 0.0
   needs_work:
@@ -285,8 +292,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

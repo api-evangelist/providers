@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 70.4
-  scored_at: '2026-11-28'
+  score: 69.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 75
   human_in_the_loop: 0
@@ -861,6 +863,11 @@ collections:
   name: Razorpay Bills X Transactions API
   slug: open-curlec-x-transactions-api
 common:
+- group: build
+  href: https://artifacts.apis.io/curlec/cli/curlec-cli.yml
+  title: ''
+  type: CLI
+  url: cli/curlec-cli.yml
 - group: commercial
   href: https://artifacts.apis.io/curlec/finops/curlec-finops.yml
   title: ''
@@ -1053,11 +1060,6 @@ common:
   title: ''
   type: DataModel
   url: data-model/curlec-data-model.yml
-- group: operate
-  href: https://artifacts.apis.io/curlec/changelog/curlec-changelog.yml
-  title: ''
-  type: ChangeLog
-  url: changelog/curlec-changelog.yml
 - group: agent
   href: https://artifacts.apis.io/curlec/skills/_index.yml
   title: ''
@@ -1106,6 +1108,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/curlec-eligibility.yml
+coverage:
+  checked: '2026-12-09'
+  detail: OpenAPI spec belongs to Razorpay, so Curlec has no owned contract.
+  evidence:
+  - status: 200
+    url: https://curlec.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: Curlec (Razorpay Curlec) is a Malaysian online payment solution and part of Razorpay, the RBI-authorised full-stack payment platform. Curlec lets businesses in Malaysia accept one-time and recurring payments through a Payment Gateway, Payment Links, Payment Pages, Payment Buttons, hosted Checkout, DuitNow real-time payments, FPX online banking, cards and e-wallets, plus Subscriptions and direct-debit recurring billing. It runs on the shared Razorpay REST API (https://api.razorpay.com/v1) — a RESTful, JSON, Basic-Auth API covering Orders, Payments, Refunds, Settlements, Disputes, Customers, Invoices, Plans, Subscriptions, Payment Links, QR Codes, Virtual Accounts, Transfers/Route, and the RazorpayX business-banking and payouts suite. Curlec exposes official server SDKs, webhooks, a sandbox test mode, a public Postman workspace, and an official hosted MCP server for AI-agent access.
 finops:
@@ -1249,12 +1259,12 @@ overview: 'Curlec publishes 1 API contract, indexed on the [APIs.io](https://api
   The Curlec catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Curlec''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, pricing, and 46 more developer resources.'
+  Curlec''s developer surface includes CLI, documentation, API reference, getting-started guide, authentication, support, engineering blog, and 46 more developer resources.'
 plans:
 - name: Curlec Plans Pricing
   plan_count: 3
   slug: curlec-plans-pricing
-random_paper: 14
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 118
@@ -1275,7 +1285,7 @@ scopes:
   summary_line: 1 scope · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 70.9
+  composite: 72.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1290,22 +1300,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 68.87
+    base: 70.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.86
+    uncapped: 72.36
   coverage:
-    artifact_dirs: 46
+    artifact_dirs: 49
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.5
   facets:
     access_clarity: 79.8
     contract_governance: 35.6
     contract_quality: 79.3
-    developer_ergonomics: 75.6
+    developer_ergonomics: 83.1
     discoverability: 75.0
     operational_transparency: 47.6
   jurisdiction:
@@ -1332,8 +1342,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 37.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -1350,11 +1360,11 @@ security:
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
-- name: Accept a payment with Razorpay Curlec
+- name: accept-a-payment-with-razorpay-curlec
   slug: curlec-accept-payment
-- name: Issue and track a refund
+- name: issue-and-track-a-refund
   slug: curlec-issue-refund
-- name: Set up a recurring subscription
+- name: set-up-a-recurring-subscription
   slug: curlec-recurring-subscription
 slug: curlec
 tags:

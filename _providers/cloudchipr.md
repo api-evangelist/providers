@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.3
-  scored_at: '2026-11-28'
+  score: 57.8
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Hosted, fully remote Model Context Protocol server at https://mcp.cloudchipr.com/mcp exposing 25 read-only tools across five categories - cloud accounts and organizations, Billing Explorer, savings op
@@ -57,56 +59,156 @@ apis:
   baseurl_source: declared
   description: Everything about accounts
   name: CloudChipr Accounts API
+  phrasing_intents:
+  - id: get-accounts-accountId
+    intent: Get an account by ID
+    question: How do I look up one account by its ID?
+  - id: get-accounts
+    intent: List accounts
+    question: Which accounts are connected to my CloudChipr Enterprise tenant?
+  phrasing_ops: 2
   slug: cloudchipr-accounts-api
 - baseURL: https://api.cloudchipr.com
   baseurl_source: declared
   description: Everything about budgets
   name: CloudChipr Budgets API
+  phrasing_intents:
+  - id: listBudgets
+    intent: List budgets
+    question: What budgets exist for my organisation?
+  - id: getBudget
+    intent: Get a budget
+    question: What amount and scope does one budget have?
+  - id: getBudgetHistory
+    intent: Get a budget's history
+    question: How did a budget's amount change over time?
+  phrasing_ops: 3
   slug: cloudchipr-budgets-api
 - baseURL: https://api.cloudchipr.com
   baseurl_source: declared
   description: Everything about categories
   name: CloudChipr Categories API
+  phrasing_intents:
+  - id: listDimensions
+    intent: List cost dimensions and categories
+    question: Which cost dimensions and categories does my organisation have?
+  - id: updateCategoryStructure
+    intent: Update the organisation's category structure
+    question: How do I change how costs are attributed to teams?
+  phrasing_ops: 2
   slug: cloudchipr-categories-api
 - baseURL: https://api.cloudchipr.com
   baseurl_source: declared
   description: Everything about custom data sources
   name: CloudChipr Custom Data API
+  phrasing_intents:
+  - id: createDataSource
+    intent: Create a custom data source
+    question: How do I add a custom data source for my own data?
+  - id: listTelemetries
+    intent: List telemetry data sources
+    question: Which telemetry sources are available?
+  - id: listCustomSources
+    intent: List custom data sources
+    question: What custom sources have I created?
+  - id: ingestCustomData
+    intent: Ingest custom data into a destination
+    question: How do I load my own JSON data into a telemetry source?
+  phrasing_ops: 4
   slug: cloudchipr-custom-data-api
 - baseURL: https://api.cloudchipr.com
   baseurl_source: declared
   description: Everything about dashboards
   name: CloudChipr Dashboards API
+  phrasing_intents:
+  - id: get-dashboard-dashboardId
+    intent: Get a dashboard
+    question: How do I fetch one dashboard by its ID?
+  phrasing_ops: 1
   slug: cloudchipr-dashboards-api
 - baseURL: https://api.cloudchipr.com
   baseurl_source: declared
   description: Everything about filters
   name: CloudChipr Filters API
+  phrasing_intents:
+  - id: get-filters
+    intent: Get filters for a cloud provider
+    question: What filters are available for a given cloud provider?
+  phrasing_ops: 1
   slug: cloudchipr-filters-api
 - baseURL: https://api.cloudchipr.com
   baseurl_source: declared
   description: The Regions API from CloudChipr — 1 operation(s) for regions.
   name: CloudChipr Regions API
+  phrasing_intents:
+  - id: get-regions
+    intent: List regions available for a cloud provider
+    question: Which regions can I deploy into for AWS or Azure?
+  phrasing_ops: 1
   slug: cloudchipr-regions-api
 - baseURL: https://api.cloudchipr.com
   baseurl_source: declared
   description: Everything about Resource Explorer
   name: CloudChipr Resource Explorer API
+  phrasing_intents:
+  - id: billingDataByOrganisation
+    intent: Run a billing explorer aggregation
+    question: How do I get a cost trend for one cloud account?
+  - id: get-resource-explorer-possible-groupings
+    intent: List resource explorer groupings
+    question: What can I group resources by in the resource explorer?
+  - id: get-billing-explorer-report-billing-data
+    intent: Get saved billing explorer report data
+    question: How do I pull the cost data from a saved billing explorer report?
+  - id: get-resource-explorer-possible-filters
+    intent: List resource explorer filter types
+    question: Which filter types are available in the resource explorer?
+  - id: get-resource-explorer-filter-values
+    intent: Get values for a resource explorer filter
+    question: What values can I pick for a resource filter like tag key?
+  - id: validate-billing-explorer
+    intent: Validate a billing explorer request
+    question: Can I check a billing explorer request body for errors without running it?
+  phrasing_ops: 6
   slug: cloudchipr-resource-explorer-api
 - baseURL: https://api.cloudchipr.com
   baseurl_source: declared
   description: Endpoints for resources
   name: CloudChipr Resources API
+  phrasing_intents:
+  - id: lookupResource
+    intent: Look up a live cloud resource by ID
+    question: How do I get the full details of a live EC2 instance or RDS instance by its ID?
+  - id: get-resources
+    intent: List resources in an account
+    question: How do I list all resources in one of my connected cloud accounts?
+  phrasing_ops: 2
   slug: cloudchipr-resources-api
 - baseURL: https://api.cloudchipr.com
   baseurl_source: declared
   description: Everything about savings opportunities
   name: CloudChipr Savings Opportunities API
+  phrasing_intents:
+  - id: filterSavingsOpportunities
+    intent: Find cloud cost savings opportunities
+    question: Which underutilised resources could save my cloud spend?
+  phrasing_ops: 1
   slug: cloudchipr-savings-opportunities-api
 - baseURL: https://api.cloudchipr.com
   baseurl_source: declared
   description: Everything about widgets
   name: CloudChipr Widgets API
+  phrasing_intents:
+  - id: get-users-me-organisations-current-widgets-largest-cost-changes
+    intent: Get the largest cost changes widget
+    question: Which resources had the biggest cost changes over a period?
+  - id: get-widgets-cost-and-usage-summary
+    intent: Get a cost and usage summary widget
+    question: What does the cost and usage summary widget show?
+  - id: get-users-me-organisations-current-widgets-cost-breakdown
+    intent: Get a cost breakdown widget
+    question: How is a widget's cost broken down by category?
+  phrasing_ops: 3
   slug: cloudchipr-widgets-api
 artifact_total: 27
 asyncapis:
@@ -389,7 +491,7 @@ plans:
 - name: CloudChipr Price Estimates
   plan_count: 0
   slug: cloudchipr-price-estimates
-random_paper: 3
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: CloudChipr Rate Limits
@@ -414,7 +516,7 @@ scopes:
   summary_line: 4 scopes
 score:
   band: strong
-  composite: 62.7
+  composite: 62.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -429,9 +531,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.7
+    base: 60.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.72
+    uncapped: 62.4
   coverage:
     artifact_dirs: 39
     catalog_earned: 56.5
@@ -439,12 +541,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
     contract_quality: 59.5
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 75.0
     operational_transparency: 26.2
   previous_composite: 62.7
@@ -463,8 +565,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

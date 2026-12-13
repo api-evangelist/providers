@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'KlipTools API as documented publicly: 10 operations. Contract generated from the documentation by API Evangelist (2026-11-13); not the provider''s own document.'
@@ -169,7 +171,7 @@ overview: 'KlipTools is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   KlipTools'' developer surface includes engineering blog, API reference, and 15 more developer resources.'
-random_paper: 5
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 68
@@ -194,11 +196,11 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 22.03
+    base: 21.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.55
+    uncapped: 22.51
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 51.8
     catalog_earned_first_party: 0.0
     catalog_gap: 63.3
@@ -209,7 +211,7 @@ score:
     access_clarity: 27.7
     contract_governance: 22.0
     contract_quality: 21.1
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 66.7
     operational_transparency: 0.0
   needs_work:
@@ -233,13 +235,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/kliptools-com/kliptools-com-2026-12-08T223022.png
 security:
 - kind: domain-security
   name: KlipTools Domain Security

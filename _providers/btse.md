@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 1
@@ -415,7 +417,7 @@ overview: 'BTSE publishes 8 API contracts indexed on the [APIs.io](https://apis.
 
 
   BTSE''s developer surface includes changelog, sandbox, authentication, documentation, getting-started guide, API reference, support, and 28 more developer resources.'
-random_paper: 14
+random_paper: 10
 rate_limits:
 - limit_count: 4
   name: BTSE Rate Limits
@@ -434,15 +436,15 @@ rules:
     warn: 2
   slug: btse-rules
 score:
-  band: strong
-  composite: 56.1
+  band: developing
+  composite: 48.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: -0.74
       facet: regulatory
       mean: 20.6
-      score: 23.1
+      score: 15.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -450,9 +452,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.47
+    base: 49.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.14
+    uncapped: 48.49
   coverage:
     artifact_dirs: 32
     catalog_earned: 77.8
@@ -460,22 +462,22 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -7.8
   facets:
-    access_clarity: 40.4
+    access_clarity: 12.8
     contract_governance: 22.0
-    contract_quality: 77.3
-    developer_ergonomics: 61.9
+    contract_quality: 78.1
+    developer_ergonomics: 55.8
     discoverability: 78.6
     operational_transparency: 47.6
-  previous_composite: 56.1
+  previous_composite: 56.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 12.5
       total: 8
     mcp: derived
   regulatory:
@@ -483,10 +485,10 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 23.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 15.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 0.0

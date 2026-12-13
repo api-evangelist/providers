@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 55.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 114
   human_in_the_loop: 12
@@ -1085,21 +1087,74 @@ apis:
   baseurl_source: declared
   description: The auth0-proxy API from Drata — 5 operation(s) for auth0-proxy.
   name: Drata Auth0 Proxy API
+  phrasing_intents:
+  - id: get_openid_configuration_auth0_proxy__well_known_openid_configuration_get
+    intent: Get the Auth0 OpenID configuration
+    question: Where is the OpenID configuration for Auth0's proxy?
+  - id: getAuth0ProxyWellKnownOpenidConfiguration
+    intent: Get Auth0's OpenID discovery document
+    question: Where can I fetch the OpenID Connect discovery document for Auth0?
+  - id: get_oauth_authorization_server_auth0_proxy__well_known_oauth_authorization_server_get
+    intent: Get the OAuth authorization server document
+    question: What does the OAuth authorization server document point to for Auth0?
+  - id: getAuth0ProxyWellKnownOauthAuthorizationServer
+    intent: Get the OAuth authorization server document
+    question: Does the OAuth client expect an authorization server document at a different path?
+  - id: authorize_auth0_proxy_authorize_get
+    intent: Authorize through the Auth0 proxy
+    question: How do I send an authorization request through the Auth0 proxy?
+  phrasing_ops: 5
   slug: drata-auth0-proxy-api
 - baseURL: https://mcp.drata.com/mcp/
   baseurl_source: declared
   description: The Health API from Drata — 1 operation(s) for health.
   name: Drata Health API
+  phrasing_intents:
+  - id: health_health_get
+    intent: Check the service health
+    question: Is the Drata service up right now?
+  phrasing_ops: 1
   slug: drata-health-api
 - baseURL: https://mcp.drata.com/mcp/
   baseurl_source: declared
   description: The Ready API from Drata — 1 operation(s) for ready.
   name: Drata Ready API
+  phrasing_intents:
+  - id: ready_ready_get
+    intent: Check the readiness of the API
+    question: Is the Drata Ready API up and responding?
+  phrasing_ops: 1
   slug: drata-ready-api
 - baseURL: https://mcp.drata.com/mcp/
   baseurl_source: declared
   description: The .well Known API from Drata — 4 operation(s) for .well known.
   name: Drata .well Known API
+  phrasing_intents:
+  - id: oauth_authorization_server__well_known_openid_configuration_get
+    intent: Get the OpenID configuration
+    question: Where is the OpenID configuration for my MCP client?
+  - id: options_handler__well_known_openid_configuration_options
+    intent: Preflight CORS for OpenID config
+    question: What CORS preflight does the root-level OIDC config accept?
+  - id: oauth_authorization_server__well_known_oauth_authorization_server_mcp_get
+    intent: Get MCP authorization server metadata
+    question: Where is the MCP authorization server metadata?
+  - id: options_handler__well_known_oauth_authorization_server_mcp_options
+    intent: Preflight CORS for MCP auth server
+    question: What CORS preflight does the MCP authorization server accept?
+  - id: oauth_authorization_server__well_known_oauth_authorization_server_get
+    intent: Get root OAuth authorization server metadata
+    question: What does the root-level OAuth authorization server metadata document contain for MCP clients?
+  - id: options_handler__well_known_oauth_authorization_server_options
+    intent: Preflight CORS for root auth server
+    question: What CORS preflight does the root authorization server accept?
+  - id: oauth_protected_resource__well_known_oauth_protected_resource_get
+    intent: Get OAuth protected resource metadata
+    question: Where is the OAuth protected resource metadata?
+  - id: options_handler__well_known_oauth_protected_resource_options
+    intent: Preflight CORS for protected resource metadata
+    question: What CORS preflight does the protected resource metadata accept?
+  phrasing_ops: 8
   slug: drata-well-known-api
 artifact_total: 72
 common:
@@ -1321,6 +1376,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/drata-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/drata/drata-claude-plugin
 created: '2026-05-08'
 description: Drata is a continuous security and compliance automation platform supporting SOC 2, ISO 27001, HIPAA, PCI DSS, GDPR, and more, with policies, evidence, and trust center. Drata exposes a public REST API plus the SafeBase Trust API (acquired) and a Custom Connections framework for evidence collection.
 finops:
@@ -1347,12 +1406,12 @@ overview: 'Drata publishes 3 API contracts, indexed on the [APIs.io](https://api
   The Drata catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Drata''s developer surface includes authentication, changelog, code examples, documentation, API reference, getting-started guide, support, and 40 more developer resources.'
+  Drata''s developer surface includes authentication, changelog, code examples, documentation, API reference, getting-started guide, support, and 41 more developer resources.'
 plans:
 - name: Drata Plans Pricing
   plan_count: 1
   slug: drata-plans-pricing
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 1
   name: Drata Rate Limits
@@ -1377,7 +1436,7 @@ scopes:
   summary_line: 34 scopes
 score:
   band: exemplar
-  composite: 72.4
+  composite: 72.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1392,9 +1451,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 62.52
+    base: 62.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.42
+    uncapped: 72.19
   coverage:
     artifact_dirs: 39
     catalog_earned: 60.5
@@ -1402,12 +1461,12 @@ score:
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 65.3
-    developer_ergonomics: 58.9
+    contract_quality: 65.4
+    developer_ergonomics: 57.6
     discoverability: 80.0
     operational_transparency: 61.9
   needs_work:
@@ -1421,10 +1480,10 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 92.9
+      callable: 92.7
       derived: 0
-      marker_coverage: 7.1
-      total: 56
+      marker_coverage: 7.3
+      total: 55
     mcp: first-party
     skills: derived
   regulatory:
@@ -1433,8 +1492,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

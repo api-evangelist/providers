@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Fastify is a fast and low-overhead web framework for Node.js, designed for building high-performance APIs and microservices. It features a powerful plugin architecture, JSON Schema-based request and r
@@ -177,7 +179,7 @@ plans:
 - name: Fastify Plans Pricing
   plan_count: 3
   slug: fastify-plans-pricing
-random_paper: 4
+random_paper: 2
 rate_limits:
 - limit_count: 5
   name: Fastify Rate Limits
@@ -206,13 +208,13 @@ score:
       score: 5.9
       weight: 0.15
     - against: base
-      contribution: 7.69
+      contribution: 7.7
       facet: open_source
       score: 100.0
       weight: 0.1
-    base: 23.14
+    base: 23.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.45
+    uncapped: 29.36
   coverage:
     artifact_dirs: 14
     catalog_earned: 50.3
@@ -225,7 +227,7 @@ score:
     access_clarity: 12.8
     contract_governance: 9.8
     contract_quality: 14.3
-    developer_ergonomics: 23.8
+    developer_ergonomics: 23.3
     discoverability: 64.3
     operational_transparency: 35.7
   open_source:
@@ -239,8 +241,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

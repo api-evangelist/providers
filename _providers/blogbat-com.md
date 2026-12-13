@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 17.8
-  scored_at: '2026-11-28'
+  score: 19.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -136,6 +138,10 @@ common:
   title: ''
   type: Website
   url: https://blogbat.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://blogbat.com/.well-known/agent-skills/index.json
 created: '2026-11-02'
 description: BlogBat is a fast, multitenant blog platform on Cloudflare’s edge, offering AI‑assisted writing, SEO‑ready publishing, and custom‑domain support. Users can create blogs at yourname.blogbat.com or map their own domains, leveraging built‑in AI from Anthropic, OpenAI or Google, with no‑code editor and automatic sitemap and RSS generation.
 image: https://blogbat.com/opengraph-image?ca4352566297ed70
@@ -154,7 +160,7 @@ overview: 'BlogBat is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The BlogBat catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  BlogBat''s developer surface includes support, engineering blog, getting-started guide, authentication, and 13 more developer resources.'
+  BlogBat''s developer surface includes support, engineering blog, getting-started guide, authentication, and 14 more developer resources.'
 random_paper: 3
 rules:
 - authorship: generated
@@ -171,7 +177,7 @@ rules:
   slug: blogbat-com-rules
 score:
   band: emerging
-  composite: 18.2
+  composite: 19.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -180,9 +186,9 @@ score:
       mean: 15.1
       score: 10.0
       weight: 0.15
-    base: 19.0
+    base: 20.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.24
+    uncapped: 19.34
   coverage:
     artifact_dirs: 15
     catalog_earned: 41.5
@@ -190,12 +196,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 10.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 31.0
+    developer_ergonomics: 36.5
     discoverability: 85.0
     operational_transparency: 0.0
   needs_work:
@@ -215,8 +221,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

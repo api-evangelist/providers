@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-28'
+  score: 34.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -61,86 +63,315 @@ apis:
   baseurl_source: declared
   description: OAuth 2 client-credentials JWT issuance.
   name: Particle Health Authentication API
+  phrasing_intents:
+  - id: getAuthToken
+    intent: Generate a JSON Web Token
+    question: How do I get a bearer token to call the Particle Health API?
+  phrasing_ops: 1
   slug: particle-health-authentication-api
 - baseURL: https://api.particlehealth.com
   baseurl_source: declared
   description: Batch query orchestration over patient cohorts.
   name: Particle Health Batches API
+  phrasing_intents:
+  - id: listBatches
+    intent: List data export batches
+    question: Which data export batches have I started?
+  - id: createBatch
+    intent: Start a data export batch
+    question: How do I export CCDA or FHIR records for a group of patients?
+  - id: getBatch
+    intent: Get a data export batch's progress
+    question: How far along is a patient data export batch?
+  phrasing_ops: 3
   slug: particle-health-batches-api
 - baseURL: https://api.particlehealth.com
   baseurl_source: declared
   description: C-CDA clinical document retrieval.
   name: Particle Health CCDA API
+  phrasing_intents:
+  - id: getCcdaFiles
+    intent: Download a patient's CCDA documents
+    question: Can I download a patient's clinical summary documents as a zip?
+  phrasing_ops: 1
   slug: particle-health-ccda-api
 - baseURL: https://api.particlehealth.com
   baseurl_source: declared
   description: Incremental change retrieval since a previous query.
   name: Particle Health Deltas API
+  phrasing_intents:
+  - id: submitDeltasQuery
+    intent: Start an incremental patient data query
+    question: How do I pull only the patient data that changed since my last sync?
+  - id: getDeltasQueryStatus
+    intent: Check an incremental query's status
+    question: Has my incremental deltas query finished?
+  - id: collectDeltasFhirEverything
+    intent: Get changed FHIR resources since last sync
+    question: Can I get every FHIR resource changed for a patient since my last sync?
+  - id: searchDeltasFhirResources
+    intent: Search for new or changed FHIR records
+    question: What changed in a patient's FHIR records since my last sync?
+  - id: readDeltasFhirResource
+    intent: Read one changed FHIR resource
+    question: Can I read a single changed encounter or condition by its ID?
+  - id: collectDeltasFlatDatasets
+    intent: Get flat datasets changed since a timestamp
+    question: Can I get flat datasets changed since a given timestamp?
+  - id: getDeltasFlatResource
+    intent: Get one flat dataset resource
+    question: Can I read one flat dataset resource by its ID?
+  phrasing_ops: 7
   slug: particle-health-deltas-api
 - baseURL: https://api.particlehealth.com
   baseurl_source: declared
   description: Document upload, retrieval, and deletion.
   name: Particle Health Documents API
+  phrasing_intents:
+  - id: submitDocument
+    intent: Upload a discharge summary or CCDA
+    question: How do I upload a patient discharge summary for ingestion?
+  - id: getDocument
+    intent: Get a submitted document
+    question: How do I retrieve a document I submitted?
+  - id: deleteDocument
+    intent: Delete a submitted document
+    question: How do I delete a document I uploaded?
+  - id: getPatientDocuments
+    intent: List documents for a patient
+    question: What documents have been submitted for a patient?
+  phrasing_ops: 4
   slug: particle-health-documents-api
 - baseURL: https://api.particlehealth.com
   baseurl_source: declared
   description: FHIR R4 resource search and read.
   name: Particle Health FHIR API
+  phrasing_intents:
+  - id: collectDeltasFhirEverything
+    intent: Get changed FHIR resources for a patient
+    question: How do I get only the FHIR resources that changed for a patient since my last sync?
+  - id: searchDeltasFhirResources
+    intent: Search FHIR resource changes
+    question: Which FHIR resources changed for a patient in the last sync?
+  - id: readDeltasFhirResource
+    intent: Read a changed FHIR resource
+    question: What changed in a patient's record since my last sync?
+  - id: createFhirPatient
+    intent: Create a FHIR Patient resource
+    question: How do I create a new FHIR Patient resource?
+  - id: getFhirPatientEverything
+    intent: Get all resources for a patient
+    question: How do I get every FHIR resource related to a patient?
+  - id: getFhirPatientQueryStatus
+    intent: Check a patient query status
+    question: Has my query for a patient's FHIR resources finished?
+  - id: createFhirPatientQuery
+    intent: Start a query for a patient's resources
+    question: How do I start a query to get a patient's FHIR resources?
+  - id: searchFhirResources
+    intent: Search a FHIR resource type for a patient
+    question: How do I search a FHIR resource type for a specific patient?
+  phrasing_ops: 10
   slug: particle-health-fhir-api
 - baseURL: https://api.particlehealth.com
   baseurl_source: declared
   description: Query result file download.
   name: Particle Health Files API
+  phrasing_intents:
+  - id: downloadFile
+    intent: Download one file from a query
+    question: How do I download a single file returned by a patient data query?
+  - id: downloadQueryZip
+    intent: Download all files from a query as a zip
+    question: Can I download every file returned by a query in one zipped archive?
+  phrasing_ops: 2
   slug: particle-health-files-api
 - baseURL: https://api.particlehealth.com
   baseurl_source: declared
   description: Flat (normalized columnar) clinical data domains.
   name: Particle Health Flat API
+  phrasing_intents:
+  - id: collectDeltasFlatDatasets
+    intent: Get flat datasets changed since a timestamp
+    question: Which flat datasets changed since a given timestamp for a patient?
+  - id: getDeltasFlatResource
+    intent: Get a changed flat resource
+    question: How do I fetch one changed flat resource for a patient?
+  - id: submitFlatPatient
+    intent: Start a flat query for a patient
+    question: How do I request flat clinical data for a patient by demographics?
+  - id: getFlatPatient
+    intent: Get a flat patient record
+    question: How do I retrieve a flat patient record by ID?
+  - id: collectFlatDatasets
+    intent: Collect flat datasets for a patient
+    question: How do I collect flat clinical datasets for a patient?
+  - id: getFlatResource
+    intent: Get a flat FHIR resource for a patient
+    question: How do I pull a single patient record from an HIE into my practice?
+  - id: collectV2FlatDatasets
+    intent: Collect flat datasets via v2
+    question: How do I collect flat datasets using the v2 endpoint?
+  phrasing_ops: 7
   slug: particle-health-flat-api
 - baseURL: https://api.particlehealth.com
   baseurl_source: declared
   description: HL7v2 ADT messages.
   name: Particle Health HL7v2 API
+  phrasing_intents:
+  - id: getHl7v2Message
+    intent: Get one HL7v2 ADT message
+    question: Can I fetch a single HL7v2 admission message by ID?
+  - id: getHl7v2Messages
+    intent: List HL7v2 messages for a patient
+    question: What HL7v2 messages have been sent for a patient?
+  phrasing_ops: 2
   slug: particle-health-hl7v2-api
 - baseURL: https://api.particlehealth.com
   baseurl_source: declared
   description: Directory search over connected network organizations.
   name: Particle Health NetworkParticipants API
+  phrasing_intents:
+  - id: searchNetworkParticipants
+    intent: Find healthcare organizations on the network
+    question: Which healthcare organizations participate in Particle's connected networks?
+  - id: searchNetworkParticipantsByState
+    intent: Find network participants in a state
+    question: Which network participants are located in a given state?
+  - id: searchNetworkParticipantsByZipcode
+    intent: Find network participants in a zip code
+    question: Which network participants serve a particular zip code?
+  phrasing_ops: 3
   slug: particle-health-networkparticipants-api
 - baseURL: https://api.particlehealth.com
   baseurl_source: declared
   description: Project-level webhook notification configuration.
   name: Particle Health Notifications API
+  phrasing_intents:
+  - id: listProjectNotifications
+    intent: List a project's notifications
+    question: What notifications have been sent for a project?
+  - id: createProjectNotification
+    intent: Create a webhook notification for a project
+    question: How do I set up a webhook notification for a project?
+  phrasing_ops: 2
   slug: particle-health-notifications-api
 - baseURL: https://api.particlehealth.com
   baseurl_source: declared
   description: Patient demographic registration and lookup.
   name: Particle Health Patients API
+  phrasing_intents:
+  - id: listPatients
+    intent: List patients registered to my project
+    question: Which patients are registered under my current project?
+  - id: submitPatient
+    intent: Register a patient's demographics
+    question: How do I register a new patient's demographics and get a Patient ID?
+  - id: getPatient
+    intent: Get a patient's demographics
+    question: What demographics are stored for a patient?
+  - id: deletePatient
+    intent: Delete a patient from my project
+    question: Can I remove a patient from my project?
+  - id: searchPatient
+    intent: Search patients by demographic identifiers
+    question: How do I find a patient by name and birth date?
+  - id: createFhirPatient
+    intent: Create a FHIR Patient resource
+    question: Can I create a FHIR Patient resource from a patient?
+  phrasing_ops: 6
   slug: particle-health-patients-api
 - baseURL: https://api.particlehealth.com
   baseurl_source: declared
   description: Project and service-account management.
   name: Particle Health Projects API
+  phrasing_intents:
+  - id: searchProjects
+    intent: Search data projects
+    question: How do I find projects that match a name or description?
+  - id: searchServiceAccounts
+    intent: Search service accounts
+    question: Which service accounts exist in my Particle Health account?
+  phrasing_ops: 2
   slug: particle-health-projects-api
 - baseURL: https://api.particlehealth.com
   baseurl_source: declared
   description: Patient provider mapping across the network.
   name: Particle Health ProviderMap API
+  phrasing_intents:
+  - id: getPatientProviderMap
+    intent: Get a patient's healthcare organizations
+    question: Which healthcare organizations has a patient been treated at across the network?
+  phrasing_ops: 1
   slug: particle-health-providermap-api
 - baseURL: https://api.particlehealth.com
   baseurl_source: declared
   description: One-time network query orchestration.
   name: Particle Health Queries API
+  phrasing_intents:
+  - id: getPatientQueryStatus
+    intent: Check a patient's query status
+    question: Has the query for a patient's records finished yet?
+  - id: createPatientQuery
+    intent: Start a query for a patient
+    question: How do I request a patient's records from the network?
+  - id: listQueries
+    intent: List my queries
+    question: Which queries have I started?
+  - id: createQuery
+    intent: Start a network query by demographics
+    question: Can I start a query using only a patient's demographics?
+  - id: getQuery
+    intent: Get a query's status and results
+    question: Where are the results of a query I started?
+  - id: getFhirPatientQueryStatus
+    intent: Check a patient's FHIR query status
+    question: Has FHIR data been queried for a patient yet?
+  - id: createFhirPatientQuery
+    intent: Start a FHIR patient query
+    question: How do I start a query for a patient using their FHIR patient ID?
+  phrasing_ops: 7
   slug: particle-health-queries-api
 - baseURL: https://api.particlehealth.com
   baseurl_source: declared
   description: Real-time encounter, transition, and ADT alerts.
   name: Particle Health Signal API
+  phrasing_intents:
+  - id: getNetworkAlerts
+    intent: List network alerts for Signal patients
+    question: What network alerts have been generated for patients in my Signal project?
+  - id: getNetworkAlert
+    intent: Get one network alert
+    question: How do I read a single network alert by its ID?
+  - id: getPatientSignals
+    intent: Get a patient's Signal alert history
+    question: What signals has a patient triggered over time?
+  - id: getPatientSignalsCohort
+    intent: List patients in Signal monitoring
+    question: Which patients are currently enrolled in Signal monitoring?
+  phrasing_ops: 4
   slug: particle-health-signal-api
 - baseURL: https://api.particlehealth.com
   baseurl_source: declared
   description: Patient subscription management for Signal.
   name: Particle Health Subscriptions API
+  phrasing_intents:
+  - id: listPatientSubscriptions
+    intent: List a patient's subscriptions
+    question: What subscriptions are currently active for a given patient?
+  - id: createPatientSubscriptions
+    intent: Subscribe a patient to Signal
+    question: How do I subscribe a patient to Signal monitoring?
+  - id: deletePatientSubscriptions
+    intent: Remove a patient's subscriptions
+    question: Can I unsubscribe a patient from Signal?
+  - id: createCohortSubscriptions
+    intent: Subscribe many patients to Signal at once
+    question: Can I subscribe a whole group of patients to Signal in one call?
+  - id: triggerSandboxWorkflow
+    intent: Send test webhook events for a patient
+    question: How do I test the Signal webhook for a patient?
+  phrasing_ops: 5
   slug: particle-health-subscriptions-api
 arazzos:
 - description: Register a patient, subscribe to encounter (ADT) notifications, trigger a sandbox event, and retrieve the resulting HL7 v2 messages.
@@ -587,7 +818,7 @@ plans:
 - name: Particle Health Plans Pricing
   plan_count: 3
   slug: particle-health-plans-pricing
-random_paper: 19
+random_paper: 15
 rate_limits:
 - limit_count: 4
   name: Particle Health Rate Limits
@@ -606,14 +837,14 @@ rules:
   slug: particle-health-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 64.9
+  composite: 66.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.4
+      contribution: 3.34
       facet: regulatory
       mean: 12.1
-      score: 28.1
+      score: 34.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -621,9 +852,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.16
+    base: 63.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.85
+    uncapped: 66.19
   coverage:
     artifact_dirs: 44
     catalog_earned: 64.8
@@ -631,12 +862,12 @@ score:
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 55.3
     contract_governance: 23.5
-    contract_quality: 57.7
-    developer_ergonomics: 80.2
+    contract_quality: 60.7
+    developer_ergonomics: 78.4
     discoverability: 76.7
     operational_transparency: 85.7
   previous_composite: 64.9
@@ -644,7 +875,7 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 17
@@ -655,9 +886,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 34.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

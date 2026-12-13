@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: flavored
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-28'
+  score: 30.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://your-instance.c15t.dev
@@ -54,12 +56,25 @@ apis:
   conformant_ops: 1
   description: Search the public c15t documentation corpus.
   name: Inth Documentation API
+  phrasing_intents:
+  - id: searchC15tDocumentation
+    intent: Search c15t documentation with a question
+    question: How do I find the c15t documentation for a given question?
+  - id: searchC15tDocumentationWithJson
+    intent: Search c15t documentation with a JSON query
+    question: Can an agent call the c15t documentation search with a JSON body?
+  phrasing_ops: 2
   slug: inth-documentation-api
 - baseURL: https://your-instance.c15t.dev
   baseurl_source: declared
   conformant_ops: 1
   description: Check whether the c15t documentation application is available.
   name: Inth Operations API
+  phrasing_intents:
+  - id: getC15tDocsStatus
+    intent: Check c15t documentation availability
+    question: Is the c15t documentation site up right now?
+  phrasing_ops: 1
   slug: inth-operations-api
 artifact_total: 14
 collections:
@@ -268,7 +283,7 @@ plans:
 - name: Inth Price Estimates
   plan_count: 0
   slug: inth-price-estimates
-random_paper: 19
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -284,7 +299,7 @@ rules:
   slug: inth-rules
 score:
   band: strong
-  composite: 59.5
+  composite: 60.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -293,9 +308,9 @@ score:
       mean: 15.1
       score: 15.7
       weight: 0.15
-    base: 59.43
+    base: 60.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.52
+    uncapped: 60.68
   coverage:
     artifact_dirs: 34
     catalog_earned: 56.5
@@ -303,12 +318,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 55.2
-    developer_ergonomics: 85.7
+    contract_quality: 59.6
+    developer_ergonomics: 86.0
     discoverability: 73.2
     operational_transparency: 45.2
   previous_composite: 59.5
@@ -317,8 +332,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 25.0
-      total: 8
+      marker_coverage: 100.0
+      total: 2
     mcp: derived
     skills: first-party
   regulatory:
@@ -335,8 +350,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

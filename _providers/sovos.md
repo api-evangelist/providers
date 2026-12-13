@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: false
@@ -40,14 +42,9 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.6
-  scored_at: '2026-11-28'
-api_count: 6
+  scored_at: '2026-12-12'
+api_count: 5
 apis:
-- baseURL: https://api.sovos.com
-  baseurl_source: declared
-  description: Sovos provides tax compliance, e‑invoicing, and filing APIs.
-  name: Sovos API
-  slug: sovos-api
 - baseURL: https://api.sovos.com
   baseurl_source: declared
   description: The Configurations API from Sovos — 24 operation(s) for configurations.
@@ -73,7 +70,7 @@ apis:
   description: The Taxid Checks API from Sovos — 1 operation(s) for taxid checks.
   name: Sovos Taxid Checks API
   slug: sovos-taxid-checks-api
-artifact_total: 15
+artifact_total: 14
 common:
 - group: design
   href: https://artifacts.apis.io/sovos/rules/sovos-rules.yml
@@ -187,14 +184,14 @@ modified: '2026-10-13'
 name: Sovos
 nav: Providers
 network: true
-overview: 'Sovos is listed with 6 APIs on the [APIs.io](https://apis.io/) network, including Configurations API, Documents API, and 4 more. Tagged areas include Tax, Compliance, Cloud, and Global.
+overview: 'Sovos is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Configurations API, Documents API, Notifications API, and 2 more. Tagged areas include Tax, Compliance, Cloud, and Global.
 
 
   The Sovos catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Sovos'' developer surface includes signup flow, changelog, engineering blog, documentation, and 12 more developer resources.'
-random_paper: 24
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -225,9 +222,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 27.63
+    base: 27.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.98
+    uncapped: 26.02
   coverage:
     artifact_dirs: 19
     catalog_earned: 60.8
@@ -239,8 +236,8 @@ score:
   facets:
     access_clarity: 23.4
     contract_governance: 22.0
-    contract_quality: 29.0
-    developer_ergonomics: 11.9
+    contract_quality: 29.4
+    developer_ergonomics: 11.6
     discoverability: 69.6
     operational_transparency: 28.6
   jurisdiction:
@@ -263,8 +260,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 8.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

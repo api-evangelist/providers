@@ -30,7 +30,7 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: verified
+    event_surface_described: derived
     idempotency: false
     markdown_negotiation: true
     mcp_server: verified
@@ -43,11 +43,10 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 53.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -64,26 +63,6 @@ apis:
   baseurl_source: declared
   description: The webhook API from MailerLite — 3 operation(s) for webhook.
   name: MailerLite Webhook API
-  phrasing_intents:
-  - id: createWebhook
-    intent: List webhooks
-    question: Which webhooks are set up for my account?
-  - id: postWebhooks
-    intent: Create a webhook
-    question: How do I send MailerLite events to my own server?
-  - id: showWebhookById
-    intent: Get a webhook
-    question: What URL and event does a specific webhook use?
-  - id: updateWebhook
-    intent: Update a webhook
-    question: Can I change the URL of an existing webhook?
-  - id: deleteWebhook
-    intent: Delete a webhook
-    question: How do I stop a webhook from firing?
-  - id: getCountOfWebhooks
-    intent: Count webhooks
-    question: How many webhooks do I have set up?
-  phrasing_ops: 6
   slug: mailerlite-webhook-api
 artifact_total: 24
 asyncapis:
@@ -412,7 +391,7 @@ modified: '2026-08-13'
 name: MailerLite
 nav: Providers
 network: true
-overview: 'MailerLite publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Webhook API, and 1 more. Tagged areas include Email Marketing, Automation, Newsletters, Subscribers, and Campaigns.
+overview: 'MailerLite publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhook API, and 1 more. Tagged areas include Email Marketing, Automation, Newsletters, Subscribers, and Campaigns.
 
 
   The MailerLite catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -426,7 +405,7 @@ plans:
 - name: MailerLite Price Estimates
   plan_count: 0
   slug: mailerlite-price-estimates
-random_paper: 24
+random_paper: 0
 rate_limits:
 - limit_count: 2
   name: MailerLite Rate Limits
@@ -465,7 +444,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 71.4
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 36
     catalog_earned: 63.8
     catalog_earned_first_party: 20.0
     catalog_gap: 51.3
@@ -505,8 +484,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 35.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

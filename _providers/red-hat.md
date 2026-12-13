@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.9
-  scored_at: '2026-11-28'
+  score: 41.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -181,171 +183,470 @@ apis:
   baseurl_source: spec
   description: Operations for managing cluster add-ons that extend OpenShift cluster functionality.
   name: Red Hat Add-Ons API
+  phrasing_intents:
+  - id: listAddons
+    intent: List add-ons available for OpenShift clusters
+    question: Which add-ons can I install on my OpenShift cluster?
+  phrasing_ops: 1
   slug: red-hat-add-ons-api
 - baseURL: https://keycloak.example.com
   baseurl_source: spec
   description: Operations for managing client applications registered in a realm for authentication and authorization.
   name: Red Hat Clients API
+  phrasing_intents:
+  - id: listClients
+    intent: List clients registered in a realm
+    question: Which client applications are registered in my Keycloak realm?
+  - id: createClient
+    intent: Register a new client application
+    question: How do I register a new client application in a realm?
+  phrasing_ops: 2
   slug: red-hat-clients-api
 - baseURL: https://api.openshift.com
   baseurl_source: spec
   description: Operations for listing available cloud providers and their regions for cluster deployment.
   name: Red Hat Cloud Providers API
+  phrasing_intents:
+  - id: listCloudProviders
+    intent: List cloud providers for OpenShift clusters
+    question: Which cloud providers can I deploy OpenShift clusters on?
+  - id: listCloudProviderRegions
+    intent: List regions for a cloud provider
+    question: Which regions can I deploy an OpenShift cluster in on a given cloud provider?
+  phrasing_ops: 2
   slug: red-hat-cloud-providers-api
 - baseURL: https://api.openshift.com
   baseurl_source: spec
   description: Operations for provisioning, managing, and retrieving OpenShift clusters across cloud providers.
   name: Red Hat Clusters API
+  phrasing_intents:
+  - id: listClusters
+    intent: List OpenShift clusters
+    question: Which OpenShift clusters does my account manage?
+  - id: createCluster
+    intent: Provision an OpenShift cluster
+    question: How do I provision a new ROSA cluster?
+  - id: getCluster
+    intent: Get an OpenShift cluster's details
+    question: What is the status and configuration of one cluster?
+  - id: updateCluster
+    intent: Update an OpenShift cluster's configuration
+    question: Can I change the number of nodes on an existing cluster?
+  - id: deleteCluster
+    intent: Delete an OpenShift cluster
+    question: How do I tear down an OpenShift cluster?
+  phrasing_ops: 5
   slug: red-hat-clusters-api
 - baseURL: https://satellite.example.com
   baseurl_source: spec
   description: Operations for managing content views that define curated snapshots of software repositories for controlled content delivery.
   name: Red Hat Content Views API
+  phrasing_intents:
+  - id: listContentViews
+    intent: List content views
+    question: Which content views exist for curating software delivery?
+  - id: createContentView
+    intent: Create a content view
+    question: How do I create a content view to include specific repositories?
+  phrasing_ops: 2
   slug: red-hat-content-views-api
 - baseURL: https://ansible-platform.example.com
   baseurl_source: spec
   description: Operations for managing credentials used by automation jobs to authenticate with managed hosts and external services.
   name: Red Hat Credentials API
+  phrasing_intents:
+  - id: listCredentials
+    intent: List credentials for automation jobs
+    question: Which credentials are configured for Ansible jobs?
+  phrasing_ops: 1
   slug: red-hat-credentials-api
 - baseURL: https://satellite.example.com
   baseurl_source: spec
   description: Operations for managing lifecycle environments that define the promotion path for content from development to production.
   name: Red Hat Environments API
+  phrasing_intents:
+  - id: listEnvironments
+    intent: List lifecycle environments
+    question: What lifecycle environments exist in my organization?
+  phrasing_ops: 1
   slug: red-hat-environments-api
 - baseURL: https://satellite.example.com
   baseurl_source: spec
   description: Operations for listing and managing errata (security advisories, bug fixes, and enhancements) applicable to registered hosts.
   name: Red Hat Errata API
+  phrasing_intents:
+  - id: listHostErrata
+    intent: List errata applicable to a host
+    question: Which security advisories and bug fixes apply to a specific host?
+  - id: listErrata
+    intent: List available errata
+    question: What security advisories and bug fixes are available across my hosts?
+  phrasing_ops: 2
   slug: red-hat-errata-api
 - baseURL: https://keycloak.example.com
   baseurl_source: spec
   description: Operations for managing user groups that enable bulk role and attribute assignment.
   name: Red Hat Groups API
+  phrasing_intents:
+  - id: listGroups
+    intent: List groups in a realm
+    question: Which groups exist in my realm?
+  phrasing_ops: 1
   slug: red-hat-groups-api
 - baseURL: https://satellite.example.com
   baseurl_source: spec
   description: Operations for managing host groups that provide shared configuration templates for provisioning and management.
   name: Red Hat Host Groups API
+  phrasing_intents:
+  - id: listHostGroups
+    intent: List host groups
+    question: Which host groups exist in Satellite for provisioning templates?
+  phrasing_ops: 1
   slug: red-hat-host-groups-api
 - baseURL: https://satellite.example.com
   baseurl_source: spec
   description: Operations for managing hosts registered with Satellite, including provisioning, facts, and power management.
   name: Red Hat Hosts API
+  phrasing_intents:
+  - id: listHosts
+    intent: List managed hosts
+    question: Which hosts are managed by Satellite?
+  - id: getHost
+    intent: Get a host's details
+    question: What operating system and content view does a host report?
+  - id: updateHost
+    intent: Update a managed host
+    question: Can I change the configuration of a host Satellite manages?
+  - id: deleteHost
+    intent: Delete a managed host record
+    question: How do I remove a host from Satellite?
+  phrasing_ops: 4
   slug: red-hat-hosts-api
 - baseURL: https://keycloak.example.com
   baseurl_source: spec
   description: Operations for managing external identity providers for federated authentication such as SAML and OIDC.
   name: Red Hat Identity Providers API
+  phrasing_intents:
+  - id: listIdentityProviders
+    intent: List identity providers in a realm
+    question: Which SAML, OIDC and social identity providers are configured in my Keycloak realm?
+  - id: getApiClustersMgmtV1ClustersByClusterIdIdentityProviders
+    intent: List identity providers for a cluster
+    question: How do I see which identity providers authenticate users on an OpenShift cluster?
+  - id: createIdentityProvider
+    intent: Configure a cluster identity provider
+    question: How do I add GitHub login to an OpenShift cluster?
+  phrasing_ops: 3
   slug: red-hat-identity-providers-api
 - baseURL: https://ansible-platform.example.com
   baseurl_source: spec
   description: Operations for managing inventories that define collections of hosts and groups for automation targeting.
   name: Red Hat Inventories API
+  phrasing_intents:
+  - id: listInventories
+    intent: List inventories
+    question: What inventories exist in my Automation Hub organization?
+  - id: createInventory
+    intent: Create an inventory
+    question: How do I create a new inventory for my hosts?
+  phrasing_ops: 2
   slug: red-hat-inventories-api
 - baseURL: https://ansible-platform.example.com
   baseurl_source: spec
   description: Operations for managing job templates that define parameterized playbook runs against inventories of managed hosts.
   name: Red Hat Job Templates API
+  phrasing_intents:
+  - id: listJobTemplates
+    intent: List job templates
+    question: Which job templates are defined in my Automation Hub?
+  - id: createJobTemplate
+    intent: Create a job template
+    question: How do I define a new job template that runs a playbook against an inventory?
+  - id: getJobTemplate
+    intent: Get a job template
+    question: What inventory and playbook does a particular job template use?
+  - id: updateJobTemplate
+    intent: Update a job template
+    question: Can I change the playbook or inventory on an existing job template?
+  - id: deleteJobTemplate
+    intent: Delete a job template
+    question: How do I remove a job template I no longer need?
+  - id: launchJobTemplate
+    intent: Launch a job from a template
+    question: How do I run a playbook defined in a job template?
+  phrasing_ops: 6
   slug: red-hat-job-templates-api
 - baseURL: https://ansible-platform.example.com
   baseurl_source: spec
   description: Operations for launching, monitoring, and managing automation job executions and their output.
   name: Red Hat Jobs API
+  phrasing_intents:
+  - id: listJobs
+    intent: List job executions
+    question: Which job runs have been executed on my Automation Controller?
+  - id: getJob
+    intent: Get a job execution
+    question: What status and timing does a specific job run have?
+  - id: cancelJob
+    intent: Cancel a running job
+    question: Can I stop a job that is still pending or running?
+  phrasing_ops: 3
   slug: red-hat-jobs-api
 - baseURL: https://api.openshift.com
   baseurl_source: spec
   description: Operations for managing machine pools that define groups of compute nodes within a cluster.
   name: Red Hat Machine Pools API
+  phrasing_intents:
+  - id: listMachinePools
+    intent: List a cluster's machine pools
+    question: Which machine pools are configured on my OpenShift cluster?
+  - id: createMachinePool
+    intent: Add a machine pool to a cluster
+    question: How do I add a new pool of worker nodes to an OpenShift cluster?
+  phrasing_ops: 2
   slug: red-hat-machine-pools-api
 - baseURL: https://quay.io/api/v1
   baseurl_source: spec
   description: Operations for retrieving manifest information and security scan results for container images.
   name: Red Hat Manifests API
+  phrasing_intents:
+  - id: getManifestSecurity
+    intent: Get security scan results for an image manifest
+    question: What vulnerabilities were found in a specific image digest?
+  phrasing_ops: 1
   slug: red-hat-manifests-api
 - baseURL: https://ansible-platform.example.com
   baseurl_source: spec
   description: Operations for managing organizations that provide multi-tenancy and access control boundaries.
   name: Red Hat Organizations API
+  phrasing_intents:
+  - id: listOrganizations
+    intent: List organizations in Ansible Automation Platform
+    question: Which organizations exist in Ansible Automation Platform?
+  - id: getOrganization
+    intent: Get an organization in Satellite
+    question: How many members does a Satellite organization have?
+  - id: getApiV2Organizations
+    intent: List organizations in Satellite
+    question: What Satellite organizations provide multi-tenancy isolation?
+  phrasing_ops: 3
   slug: red-hat-organizations-api
 - baseURL: https://ansible-platform.example.com
   baseurl_source: spec
   description: Operations for managing projects that represent collections of Ansible playbooks sourced from version control.
   name: Red Hat Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List source control projects
+    question: Which projects contain my Ansible playbooks?
+  phrasing_ops: 1
   slug: red-hat-projects-api
 - baseURL: https://keycloak.example.com
   baseurl_source: spec
   description: Operations for managing Keycloak realms that serve as tenants for isolating identity configurations.
   name: Red Hat Realms API
+  phrasing_intents:
+  - id: listRealms
+    intent: List Keycloak realms
+    question: Which realms exist in my Keycloak admin console?
+  - id: getRealm
+    intent: Get a realm's configuration
+    question: What login settings and token policies does a realm have?
+  - id: updateRealm
+    intent: Update a realm's configuration
+    question: How do I disable self-registration on a realm?
+  phrasing_ops: 3
   slug: red-hat-realms-api
 - baseURL: https://quay.io/api/v1
   baseurl_source: spec
   description: Operations for managing container image repositories, including creation, listing, and deletion.
   name: Red Hat Repositories API
+  phrasing_intents:
+  - id: listRepositories
+    intent: List container image repositories
+    question: Which container image repositories do I have access to?
+  - id: createRepository
+    intent: Create a container image repository
+    question: How do I create a new container image repository?
+  - id: getRepository
+    intent: Get a container image repository
+    question: What tags and visibility does a repository have?
+  - id: deleteRepository
+    intent: Delete a container image repository
+    question: How do I delete a repository and all its images?
+  - id: getKatelloApiV2Repositories
+    intent: List Satellite-managed repositories
+    question: Which RPM and container repositories does Satellite manage?
+  phrasing_ops: 5
   slug: red-hat-repositories-api
 - baseURL: https://quay.io/api/v1
   baseurl_source: spec
   description: The Repository API from Red Hat — 2 operation(s) for repository.
   name: Red Hat Repository API
+  phrasing_intents:
+  - id: listRepositoryTags
+    intent: List tags on a repository
+    question: Which tags exist on my container repository?
+  - id: changeTag
+    intent: Point a tag at a manifest digest
+    question: How do I retag an image so a tag points at a different manifest digest?
+  - id: deleteTag
+    intent: Delete a tag from a repository
+    question: How do I remove a tag from a container repository?
+  phrasing_ops: 3
   slug: red-hat-repository-api
 - baseURL: https://quay.io/api/v1
   baseurl_source: spec
   description: Operations for managing robot accounts that provide automated access to repositories.
   name: Red Hat Robot Accounts API
+  phrasing_intents:
+  - id: getOrgRobot
+    intent: Get an organization robot account
+    question: How do I get the token of a robot account in my organization?
+  - id: createOrgRobot
+    intent: Create an organization robot account
+    question: How do I create a robot account for automated registry access?
+  phrasing_ops: 2
   slug: red-hat-robot-accounts-api
 - baseURL: https://keycloak.example.com
   baseurl_source: spec
   description: Operations for managing realm-level and client-level roles for authorization.
   name: Red Hat Roles API
+  phrasing_intents:
+  - id: listRealmRoles
+    intent: List realm-level roles
+    question: Which roles can be assigned to users in a realm?
+  - id: createRealmRole
+    intent: Create a realm-level role
+    question: How do I add a new role that users can be assigned?
+  phrasing_ops: 2
   slug: red-hat-roles-api
 - baseURL: https://console.redhat.com/api
   baseurl_source: spec
   description: Operations for listing and retrieving Advisor rules that define the detection logic for system issues.
   name: Red Hat Rules API
+  phrasing_intents:
+  - id: listRules
+    intent: List Advisor rules
+    question: Which Advisor rules detect configuration issues on my RHEL systems?
+  - id: getRule
+    intent: Get an Advisor rule
+    question: What does a specific Advisor rule recommend and how many systems are affected?
+  - id: listRuleSystems
+    intent: List systems affected by a rule
+    question: Which systems are currently affected by a particular Advisor rule?
+  phrasing_ops: 3
   slug: red-hat-rules-api
 - baseURL: https://keycloak.example.com
   baseurl_source: spec
   description: Operations for viewing and managing active user sessions across a realm.
   name: Red Hat Sessions API
+  phrasing_intents:
+  - id: deleteSession
+    intent: Log a user out of a client by session ID
+    question: How do I terminate a single user session so they are logged out of a client?
+  phrasing_ops: 1
   slug: red-hat-sessions-api
 - baseURL: https://console.redhat.com/api
   baseurl_source: spec
   description: Operations for retrieving aggregate statistics about system health and recommendation coverage.
   name: Red Hat Stats API
+  phrasing_intents:
+  - id: getSystemStats
+    intent: Get system statistics
+    question: How many RHEL systems are registered with Red Hat Insights?
+  - id: getRuleStats
+    intent: Get rule statistics
+    question: How many Advisor rules exist, and how are they distributed by category and severity?
+  phrasing_ops: 2
   slug: red-hat-stats-api
 - baseURL: https://api.openshift.com
   baseurl_source: spec
   description: Operations for managing OpenShift cluster subscriptions and entitlements.
   name: Red Hat Subscriptions API
+  phrasing_intents:
+  - id: listSubscriptions
+    intent: List OpenShift subscriptions
+    question: Which OpenShift subscriptions does my account have?
+  phrasing_ops: 1
   slug: red-hat-subscriptions-api
 - baseURL: https://console.redhat.com/api
   baseurl_source: spec
   description: Operations for retrieving registered systems and their Insights status.
   name: Red Hat Systems API
+  phrasing_intents:
+  - id: listSystems
+    intent: List registered systems
+    question: Which RHEL systems are registered with Red Hat Insights?
+  - id: getSystem
+    intent: Get a registered system's details
+    question: What is the last check-in time of a registered system?
+  phrasing_ops: 2
   slug: red-hat-systems-api
 - baseURL: https://quay.io/api/v1
   baseurl_source: spec
   description: Operations for managing teams within organizations and their repository permissions.
   name: Red Hat Teams API
+  phrasing_intents:
+  - id: createOrUpdateTeam
+    intent: Create or update a team in an organization
+    question: How do I create a team of developers in an organization?
+  phrasing_ops: 1
   slug: red-hat-teams-api
 - baseURL: https://console.redhat.com/api
   baseurl_source: spec
   description: Operations for retrieving curated topics that group related recommendations by technology area or risk category.
   name: Red Hat Topics API
+  phrasing_intents:
+  - id: listTopics
+    intent: List Advisor topics
+    question: Which Advisor topics group related rules and recommendations?
+  phrasing_ops: 1
   slug: red-hat-topics-api
 - baseURL: https://keycloak.example.com
   baseurl_source: spec
   description: Operations for managing user accounts, credentials, and profile attributes within a realm.
   name: Red Hat Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users in a realm
+    question: How do I list all users in a Keycloak realm?
+  - id: createUser
+    intent: Create a user in a realm
+    question: How do I add a new user to a Keycloak realm?
+  - id: getUser
+    intent: Get a user in a realm
+    question: How do I look up one user's profile in a realm?
+  - id: updateUser
+    intent: Update a user in a realm
+    question: How do I change a user's email or name in a realm?
+  - id: deleteUser
+    intent: Delete a user from a realm
+    question: How do I remove a user from a realm?
+  - id: getLoggedInUser
+    intent: Get the current user
+    question: How do I get my own user profile?
+  phrasing_ops: 6
   slug: red-hat-users-api
 - baseURL: https://api.openshift.com
   baseurl_source: spec
   description: Operations for listing available OpenShift versions for cluster provisioning and upgrades.
   name: Red Hat Versions API
+  phrasing_intents:
+  - id: listVersions
+    intent: List OpenShift versions available for clusters
+    question: Which OpenShift versions can I provision clusters with?
+  phrasing_ops: 1
   slug: red-hat-versions-api
 - baseURL: https://ansible-platform.example.com
   baseurl_source: spec
   description: Operations for managing workflow job templates that chain multiple job templates into orchestrated automation workflows.
   name: Red Hat Workflow Job Templates API
+  phrasing_intents:
+  - id: listWorkflowJobTemplates
+    intent: List workflow job templates
+    question: Which workflow job templates exist in my Automation Controller?
+  phrasing_ops: 1
   slug: red-hat-workflow-job-templates-api
 arazzos:
 - description: Resolve an organization, create an inventory, build a job template on it, and launch a first run.
@@ -1750,7 +2051,7 @@ plans:
 - name: Red Hat Plans Pricing
   plan_count: 3
   slug: red-hat-plans-pricing
-random_paper: 1
+random_paper: 5
 rate_limits:
 - limit_count: 1
   name: Red Hat Rate Limits
@@ -1805,7 +2106,7 @@ rules:
   slug: red-hat-spectral-rules
 score:
   band: exemplar
-  composite: 67.0
+  composite: 67.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1820,9 +2121,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 62.5
+    base: 62.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.04
+    uncapped: 67.16
   coverage:
     artifact_dirs: 53
     catalog_earned: 64.0
@@ -1830,12 +2131,12 @@ score:
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
     contract_quality: 35.2
-    developer_ergonomics: 74.4
+    developer_ergonomics: 75.0
     discoverability: 63.3
     operational_transparency: 66.7
   previous_composite: 67.0
@@ -1855,8 +2156,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

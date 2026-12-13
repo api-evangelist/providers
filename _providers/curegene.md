@@ -12,6 +12,6 @@ layout: provider
 name: curegene
 nav: Providers
 network: true
-random_paper: 14
+random_paper: 6
 slug: curegene
 ---

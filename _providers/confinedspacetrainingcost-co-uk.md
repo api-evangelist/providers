@@ -32,6 +32,11 @@ apis:
   slug: confinedspacetrainingcost-co-uk-mcp-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/confinedspacetrainingcost-co-uk/capabilities/confinedspacetrainingcost-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/confinedspacetrainingcost-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/confinedspacetrainingcost-co-uk/agentic-access/confinedspacetrainingcost-co-uk-agentic-access.yml
   title: ''
@@ -188,12 +193,12 @@ overview: 'Confined Space Training Cost publishes 1 API contract, indexed on the
   The Confined Space Training Cost catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Confined Space Training Cost''s developer surface includes authentication, support, and 27 more developer resources.'
+  Confined Space Training Cost''s developer surface includes authentication, support, and 28 more developer resources.'
 plans:
 - name: Confined Space Training Cost Plans Pricing
   plan_count: 0
   slug: confinedspacetrainingcost-co-uk-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Confined Space Training Cost Rate Limits

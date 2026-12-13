@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.8
-  scored_at: '2026-11-28'
+  score: 55.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
@@ -299,7 +301,7 @@ apis:
   description: 'Snov.io API as documented publicly: 65 operations. Contract generated from the documentation by API Evangelist (2026-11-19); not the provider''s own document.'
   name: Snov.io API
   slug: snov-io-api
-artifact_total: 58
+artifact_total: 84
 asyncapis:
 - description: ''
   name: Snov Io Webhooks
@@ -354,6 +356,11 @@ collections:
   name: Snov.io API
   slug: open-snov
 common:
+- group: other
+  href: https://artifacts.apis.io/snov-io/overlays/snov-io-authentication-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/snov-io-authentication-api-overlay.yaml
 - group: design
   href: https://artifacts.apis.io/snov-io/rules/snov-io-rules.yml
   title: ''
@@ -626,6 +633,42 @@ graphqls:
   slug: snov-io-graphql
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/snov-io.png
 json_schemas:
+- name: AccessToken
+  property_count: 3
+  slug: snov-io-access-token
+- name: CampaignAnalytics
+  property_count: 11
+  slug: snov-io-campaign-analytics
+- name: CampaignCreate
+  property_count: 5
+  slug: snov-io-campaign-create
+- name: Campaign
+  property_count: 5
+  slug: snov-io-campaign
+- name: DomainSearchResult
+  property_count: 2
+  slug: snov-io-domain-search-result
+- name: EmailAccountCreate
+  property_count: 12
+  slug: snov-io-email-account-create
+- name: EmailAccount
+  property_count: 7
+  slug: snov-io-email-account
+- name: EmailAccountUpdate
+  property_count: 9
+  slug: snov-io-email-account-update
+- name: EmailFinderResult
+  property_count: 2
+  slug: snov-io-email-finder-result
+- name: EmailListResult
+  property_count: 2
+  slug: snov-io-email-list-result
+- name: EmailReply
+  property_count: 5
+  slug: snov-io-email-reply
+- name: EmailVerificationResult
+  property_count: 6
+  slug: snov-io-email-verification-result
 - name: GetV2CampaignsCampaignidResponse
   property_count: 18
   slug: snov-io-get-v2-campaigns-campaignid-response
@@ -635,6 +678,12 @@ json_schemas:
 - name: PatchV2CampaignsCampaignidResponse
   property_count: 18
   slug: snov-io-patch-v2-campaigns-campaignid-response
+- name: Pipeline
+  property_count: 3
+  slug: snov-io-pipeline
+- name: PipelineStage
+  property_count: 4
+  slug: snov-io-pipeline-stage
 - name: PostV1AddProspectToListRequest
   property_count: 14
   slug: snov-io-post-v1-add-prospect-to-list-request
@@ -644,6 +693,42 @@ json_schemas:
 - name: PostV2DatabaseSearchProspectsStartRequest
   property_count: 27
   slug: snov-io-post-v2-database-search-prospects-start-request
+- name: ProspectCreate
+  property_count: 11
+  slug: snov-io-prospect-create
+- name: ProspectListResult
+  property_count: 2
+  slug: snov-io-prospect-list-result
+- name: ProspectList
+  property_count: 4
+  slug: snov-io-prospect-list
+- name: ProspectProfile
+  property_count: 10
+  slug: snov-io-prospect-profile
+- name: Prospect
+  property_count: 8
+  slug: snov-io-prospect
+- name: RecipientActivity
+  property_count: 8
+  slug: snov-io-recipient-activity
+- name: TaskStarted
+  property_count: 2
+  slug: snov-io-task-started
+- name: WarmUpCampaignCreate
+  property_count: 16
+  slug: snov-io-warm-up-campaign-create
+- name: WarmUpCampaign
+  property_count: 8
+  slug: snov-io-warm-up-campaign
+- name: WarmUpCampaignUpdate
+  property_count: 12
+  slug: snov-io-warm-up-campaign-update
+- name: WebhookCreate
+  property_count: 3
+  slug: snov-io-webhook-create
+- name: Webhook
+  property_count: 5
+  slug: snov-io-webhook
 jsonld:
 - class_count: 11
   name: Snov Io Context
@@ -664,7 +749,7 @@ overview: 'Snov.io publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Snov.io catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Snov.io''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, API reference, getting-started guide, and 48 more developer resources.'
+  Snov.io''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, API reference, getting-started guide, and 49 more developer resources.'
 plans:
 - name: Snov.io Plans Pricing
   plan_count: 13
@@ -672,23 +757,23 @@ plans:
 - name: Snov.io Price Estimates
   plan_count: 0
   slug: snov-io-price-estimates
-random_paper: 13
+random_paper: 15
 rate_limits:
 - limit_count: 3
   name: Snov.io Rate Limits
   slug: snov-io-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 84
+  effective_rule_count: 113
   extends:
   - spectral:oas
   name: Snov.io API Rules
-  rule_count: 43
+  rule_count: 72
   severity_counts:
-    error: 40
+    error: 60
     hint: 0
-    info: 1
-    warn: 2
+    info: 3
+    warn: 9
   slug: snov-io-rules
 scopes:
 - name: Snov.io Scopes
@@ -697,7 +782,7 @@ scopes:
   summary_line: 1 scope · clientCredentials/authorizationCode
 score:
   band: exemplar
-  composite: 71.3
+  composite: 70.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -712,9 +797,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 69.25
+    base: 68.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.28
+    uncapped: 70.58
   coverage:
     artifact_dirs: 45
     catalog_earned: 89.8
@@ -722,23 +807,23 @@ score:
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: -0.7
   facets:
     access_clarity: 97.9
     contract_governance: 35.6
-    contract_quality: 72.9
-    developer_ergonomics: 66.1
+    contract_quality: 71.4
+    developer_ergonomics: 64.5
     discoverability: 68.3
     operational_transparency: 54.8
-  previous_composite: 71.4
+  previous_composite: 71.3
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 1
-      marker_coverage: 3.6
-      total: 28
+      marker_coverage: 8.3
+      total: 12
     mcp: first-party
     skills: derived
   regulatory:
@@ -747,8 +832,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -37,11 +37,10 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 15.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: The Graph subgraph that indexes the Hifi fixed-rate, fixed-term lending protocol — vaults, collateral and debt positions, listed bonds and collaterals, AMM pools and swaps — and serves them over Graph
@@ -120,14 +119,14 @@ plans:
 - name: Mainframe Plans Pricing
   plan_count: 0
   slug: mainframe-plans-pricing
-random_paper: 8
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Mainframe Rate Limits
   slug: mainframe-rate-limits
 score:
   band: emerging
-  composite: 18.5
+  composite: 17.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -136,9 +135,9 @@ score:
       mean: 15.1
       score: 0.0
       weight: 0.15
-    base: 20.78
+    base: 19.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.52
+    uncapped: 17.27
   coverage:
     artifact_dirs: 11
     catalog_earned: 37.0
@@ -150,20 +149,19 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
-    contract_quality: 39.0
+    contract_quality: 34.0
     developer_ergonomics: 19.0
     discoverability: 66.1
     operational_transparency: 4.8
-  previous_composite: 18.5
-  provenance: null
+  previous_composite: 17.3
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 27
 apis:
 - description: API endpoint discovered via preflight probes.
@@ -213,7 +215,7 @@ overview: 'Dataverse is listed with 27 APIs on the [APIs.io](https://apis.io/) n
 
 
   The Dataverse catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 23
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 76
@@ -244,9 +246,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 18.09
+    base: 18.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.12
+    uncapped: 15.1
   coverage:
     artifact_dirs: 10
     catalog_earned: 27.5
@@ -259,7 +261,7 @@ score:
     access_clarity: 0.0
     contract_governance: 13.6
     contract_quality: 43.7
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 41.1
     operational_transparency: 0.0
   previous_composite: 15.1
@@ -275,8 +277,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

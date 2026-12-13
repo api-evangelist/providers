@@ -12,6 +12,6 @@ layout: provider
 name: cruciblerisk
 nav: Providers
 network: true
-random_paper: 8
+random_paper: 22
 slug: cruciblerisk
 ---

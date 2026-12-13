@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-28'
+  score: 22.4
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -96,10 +98,10 @@ overview: 'Contendeo is profiled on the [APIs.io](https://apis.io/) network. Tag
 
 
   Contendeo''s developer surface includes getting-started guide, pricing, and 7 more developer resources.'
-random_paper: 25
+random_paper: 9
 score:
   band: emerging
-  composite: 11.9
+  composite: 11.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -108,9 +110,9 @@ score:
       mean: 17.9
       score: 12.7
       weight: 0.15
-    base: 12.69
+    base: 11.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.91
+    uncapped: 10.99
   coverage:
     artifact_dirs: 8
     catalog_earned: 22.0
@@ -118,12 +120,12 @@ score:
     catalog_gap: 93.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.9
   facets:
-    access_clarity: 25.5
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 18.3
+    developer_ergonomics: 17.9
     discoverability: 39.3
     operational_transparency: 0.0
   needs_work:
@@ -142,8 +144,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

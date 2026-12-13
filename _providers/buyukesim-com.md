@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: flavored
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-11-28'
+  score: 28.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -231,6 +233,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/buyukesim-com-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://buyukesim.com/.well-known/agent-skills/index.json
 created: '2026-11-03'
 description: BuyUKeSIM provides UK virtual phone numbers and eSIM data plans without KYC, enabling anonymous verification for services worldwide. Users can purchase a UK +44 number instantly via crypto, receive SMS or calls, and access travel data eSIMs covering 190+ countries. The platform emphasizes privacy, crypto payments, and instant QR activation, catering to travelers and privacy‑focused users.
 image: https://buyukesim.com/og-default.webp
@@ -245,8 +251,8 @@ overview: 'BuyUKeSIM publishes 1 API contract, indexed on the [APIs.io](https://
   The BuyUKeSIM catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  BuyUKeSIM''s developer surface includes authentication, signup flow, documentation, engineering blog, getting-started guide, API reference, and 22 more developer resources.'
-random_paper: 2
+  BuyUKeSIM''s developer surface includes authentication, signup flow, documentation, engineering blog, getting-started guide, API reference, and 23 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 64
@@ -262,7 +268,7 @@ rules:
   slug: buyukesim-com-rules
 score:
   band: developing
-  composite: 41.9
+  composite: 42.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -271,9 +277,9 @@ score:
       mean: 20.4
       score: 25.8
       weight: 0.15
-    base: 41.05
+    base: 42.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.86
+    uncapped: 42.86
   coverage:
     artifact_dirs: 23
     catalog_earned: 41.5
@@ -281,12 +287,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 44.4
-    developer_ergonomics: 52.4
+    developer_ergonomics: 57.4
     discoverability: 83.9
     operational_transparency: 9.5
   needs_work:
@@ -311,8 +317,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 25.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

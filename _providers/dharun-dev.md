@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-11-28'
+  score: 25.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 0
@@ -273,6 +275,11 @@ apis:
   slug: dharun-dev-working-days-api
 artifact_total: 51
 common:
+- group: other
+  href: https://artifacts.apis.io/dharun-dev/capabilities/dharun-dev-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/dharun-dev-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/dharun-dev/agentic-access/dharun-dev-agentic-access.yml
   title: ''
@@ -368,6 +375,18 @@ common:
   title: ''
   type: Website
   url: https://dharun.dev/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/dharunashokkumar/api.dharun.dev
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/dharunashokkumar/indie-market-analyst
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://api.dharun.dev/.well-known/agent-skills/index.json
 created: '2026-11-05'
 description: Dharun Ashokkumar is a systems and Linux open‑source enthusiast based in India. From Arduino experiments to building cloud infrastructure, he contributes to open‑source projects, maintains Linux‑related tools, and shares reflections on software engineering, backtesting, and cost‑aware development. His personal site showcases projects, blog posts, and a portfolio of work in infrastructure, web development, and Python/JavaScript ecosystems.
 image: https://dharun.dev/img/main.webp
@@ -391,8 +410,8 @@ overview: 'Dharun Ashokkumar publishes 1 API contract, indexed on the [APIs.io](
   The Dharun Ashokkumar catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Dharun Ashokkumar''s developer surface includes sandbox, API reference, and 18 more developer resources.'
-random_paper: 18
+  Dharun Ashokkumar''s developer surface includes sandbox, API reference, and 22 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -423,11 +442,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.71
+    base: 32.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.94
+    uncapped: 31.86
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 53.2
     catalog_earned_first_party: 0.0
     catalog_gap: 61.9
@@ -438,7 +457,7 @@ score:
     access_clarity: 8.5
     contract_governance: 22.0
     contract_quality: 59.6
-    developer_ergonomics: 16.1
+    developer_ergonomics: 15.7
     discoverability: 83.9
     operational_transparency: 14.3
   jurisdiction:
@@ -469,8 +488,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

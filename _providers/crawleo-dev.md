@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -61,19 +63,39 @@ apis:
   baseurl_source: declared
   description: The Crawl API from crawleo-dev — 1 operation(s) for crawl.
   name: crawleo-dev Crawl API
+  phrasing_intents:
+  - id: postCrawl
+    intent: Crawl a list of URLs
+    question: How do I extract data from a list of websites in one request?
+  phrasing_ops: 1
   slug: crawleo-dev-crawl-api
 - baseURL: https://api.crawleo.dev
   baseurl_source: declared
   description: The Google Maps API from crawleo-dev — 1 operation(s) for google maps.
   name: crawleo-dev Google Maps API
+  phrasing_intents:
+  - id: getGoogleMaps
+    intent: Search Google Maps places
+    question: How do I find places on Google Maps by keyword?
+  phrasing_ops: 1
   slug: crawleo-dev-google-maps-api
 - baseURL: https://api.crawleo.dev
   baseurl_source: declared
   description: The Search API from crawleo-dev — 1 operation(s) for search.
   name: crawleo-dev Search API
+  phrasing_intents:
+  - id: getSearch
+    intent: Search the web with Bing and Google
+    question: How do I search the web with Bing and Google?
+  phrasing_ops: 1
   slug: crawleo-dev-search-api
 artifact_total: 16
 common:
+- group: other
+  href: https://artifacts.apis.io/crawleo-dev/capabilities/crawleo-dev-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/crawleo-dev-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/crawleo-dev/agentic-access/crawleo-dev-agentic-access.yml
   title: ''
@@ -240,6 +262,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/crawleo-dev-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/crawleo/openclaw-skill
 created: '2026-10-30'
 description: Crawleo provides a unified Search and Crawl API designed for AI and LLM applications. It aggregates results from Bing, Google Search, Google Maps, and performs web crawling with an anti-bot headful browser. The platform delivers clean Markdown output, supports native Model Context Protocol (MCP), and offers flexible credit‑based pricing. Developers can integrate search, crawling, and data extraction in a single endpoint, simplifying RAG pipelines and AI data workflows.
 finops:
@@ -281,7 +307,7 @@ overview: 'crawleo-dev publishes 1 API contract, indexed on the [APIs.io](https:
   The crawleo-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  crawleo-dev''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, signup flow, support, and 29 more developer resources.'
+  crawleo-dev''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, signup flow, support, and 31 more developer resources.'
 plans:
 - name: crawleo-dev Plans Pricing
   plan_count: 4
@@ -306,7 +332,7 @@ rules:
   slug: crawleo-dev-rules
 score:
   band: strong
-  composite: 58.1
+  composite: 57.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -321,22 +347,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.44
+    base: 58.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.07
+    uncapped: 57.75
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 40
     catalog_earned: 72.2
     catalog_earned_first_party: 24.0
     catalog_gap: 42.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
     contract_quality: 66.1
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 68.3
     operational_transparency: 33.3
   needs_work:
@@ -362,8 +388,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

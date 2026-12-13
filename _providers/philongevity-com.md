@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 17.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Official Model Context Protocol server for the PRISM biomarker-analysis engine. Hosted Streamable HTTP at https://philongevity.com/mcp (6 tools — analyze_biomarkers, list_supported_biomarkers, quick_c
@@ -242,6 +244,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/philongevity-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/philongevity/claude-plugin-prism
 created: '2026-09-19'
 description: 'Phi Longevity is a US health-data intelligence company whose PRISM engine consolidates a person''s lab reports, wearable data and clinical notes into one scored, guideline-cited health report, with condition tracks for type-2 diabetes, lupus, cancer survivorship and general wellness. Its public developer surface is agent-native rather than REST: an official MCP server (hosted Streamable HTTP endpoint plus an npm stdio package, six tools, no key required, synthetic or de-identified values only), a signed A2A 1.0 agent card with an AP2/x402 pay-per-use extension, an llms.txt, and a $4.99 USDC per-call paid report settled via x402 on Base. Real medical records are analyzed only inside the authenticated app under a Google Cloud HIPAA BAA — PHI never transits the agent surfaces.'
 finops:
@@ -265,7 +271,7 @@ network: true
 overview: 'Phi Longevity is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Health Data, Lab Results, and Biomarkers.
 
 
-  Phi Longevity''s developer surface includes documentation, getting-started guide, engineering blog, FAQ, pricing, signup flow, authentication, and 33 more developer resources.'
+  Phi Longevity''s developer surface includes documentation, getting-started guide, engineering blog, FAQ, pricing, signup flow, authentication, and 34 more developer resources.'
 plans:
 - name: Phi Longevity Plans Pricing
   plan_count: 3
@@ -273,14 +279,14 @@ plans:
 - name: Phi Longevity Price Estimates
   plan_count: 0
   slug: philongevity-com-price-estimates
-random_paper: 14
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: Phi Longevity Rate Limits
   slug: philongevity-com-rate-limits
 score:
   band: developing
-  composite: 43.5
+  composite: 43.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -289,9 +295,9 @@ score:
       mean: 12.1
       score: 29.4
       weight: 0.15
-    base: 40.87
+    base: 40.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.47
+    uncapped: 43.21
   coverage:
     artifact_dirs: 29
     catalog_earned: 49.0
@@ -299,12 +305,12 @@ score:
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 54.2
+    developer_ergonomics: 52.9
     discoverability: 75.0
     operational_transparency: 19.0
   previous_composite: 43.5
@@ -322,8 +328,8 @@ score:
     regime: Health
     regime_id: health
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

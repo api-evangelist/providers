@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.8
-  scored_at: '2026-11-28'
+  score: 42.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -233,7 +235,7 @@ apis:
     question: How do I withdraw funds from my account to a bank account?
   phrasing_ops: 7
   slug: helcim-payment-api
-artifact_total: 20
+artifact_total: 46
 asyncapis:
 - description: ''
   name: Helcim Webhooks
@@ -246,6 +248,31 @@ collections:
   name: The Helcim API
   slug: open-helcim-api
 common:
+- group: design
+  href: https://artifacts.apis.io/helcim/rules/helcim-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/helcim-rules.yml
+- group: design
+  href: https://artifacts.apis.io/helcim/json-ld/helcim-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/helcim-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/helcim/vocabulary/helcim-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/helcim-vocabulary.yml
+- group: build
+  href: https://artifacts.apis.io/helcim/integrations/helcim-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/helcim-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/helcim/vendors/helcim-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/helcim-vendors.yml
 - group: company
   title: ''
   type: Blog
@@ -377,21 +404,11 @@ common:
   title: ''
   type: Compliance
   url: https://devdocs.helcim.com/docs/pci-compliance-scope
-- group: build
-  href: https://artifacts.apis.io/helcim/packages/helcim-packages.yml
-  title: ''
-  type: Packages
-  url: packages/helcim-packages.yml
 - group: agent
   href: https://artifacts.apis.io/helcim/mcp/helcim-mcp.yml
   title: ''
   type: X-MCPServerCandidate
   url: mcp/helcim-mcp.yml
-- group: build
-  href: https://artifacts.apis.io/helcim/mcp/helcim-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/helcim-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/helcim/llms/helcim-llms.txt
   title: ''
@@ -464,6 +481,87 @@ common:
 created: '2026-07-24'
 description: 'Helcim is a Calgary, Canada based payment processor and merchant services provider serving small and medium-sized businesses across Canada and the United States with interchange-plus pricing and no monthly fees. Beyond its merchant dashboard, Smart Terminal hardware, and online store, Helcim ships a genuine developer surface: the versioned Helcim API (v2) for taking card and ACH payments, managing customers, cards, bank accounts and pre-authorized debits (PADs), issuing invoices, settling card and ACH batches, and driving in-person Card Terminal devices, alongside HelcimPay.js hosted checkout and connected-account webhooks. Authentication is a permissioned API access token passed in an api-token header, and the public developer portal publishes a downloadable OpenAPI 3.0 definition. In Canada''s small, concentrated payments market, Helcim is one of the API-native SMB money-movement fintechs building above the incumbent acquiring and Interac rails.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: ACH Batch
+  property_count: 14
+  slug: helcim-ach-batch
+- name: BankAccount
+  property_count: 16
+  slug: helcim-bank-account-response
+- name: Capture Request
+  property_count: 4
+  slug: helcim-capture-request
+- name: CardBatch
+  property_count: 15
+  slug: helcim-card-batch
+- name: Card
+  property_count: 8
+  slug: helcim-card-response
+- name: Terminal
+  property_count: 5
+  slug: helcim-card-terminal
+- name: Customer Request
+  property_count: 6
+  slug: helcim-customer-request
+- name: Customer
+  property_count: 8
+  slug: helcim-customer
+- name: Device
+  property_count: 2
+  slug: helcim-device
+- name: InvoiceResponse
+  property_count: 27
+  slug: helcim-invoice-response
+- name: InvoiceCreateRequest
+  property_count: 14
+  slug: helcim-invoice-upsert-request
+- name: PaymentRequest
+  property_count: 4
+  slug: helcim-payment-request-2
+- name: PaymentRequest
+  property_count: 10
+  slug: helcim-payment-request
+- name: PreauthRequest
+  property_count: 10
+  slug: helcim-preauth-request
+- name: RefundRequest
+  property_count: 2
+  slug: helcim-refund-request
+- name: Update Pre-Authorized Debit Agreement
+  property_count: 4
+  slug: helcim-req-2
+- name: ACH Withdraw Request Payload
+  property_count: 5
+  slug: helcim-req-3
+- name: ACH Refund Request Payload
+  property_count: 1
+  slug: helcim-req-4
+- name: Create Bank Account Request Payload
+  property_count: 14
+  slug: helcim-req
+- name: ACH Refund Response Payload
+  property_count: 1
+  slug: helcim-res-5
+- name: ACH Void Response Payload
+  property_count: 1
+  slug: helcim-res-6
+- name: Ach Transaction Response
+  property_count: 12
+  slug: helcim-successful-ach-transaction-response
+- name: Payment Response
+  property_count: 18
+  slug: helcim-successful-payment-response
+- name: ACH Transaction
+  property_count: 20
+  slug: helcim-transaction-eft
+- name: Verify Request
+  property_count: 9
+  slug: helcim-verify-request
+jsonld:
+- class_count: 50
+  name: Helcim Context
+  property_count: 147
+  slug: helcim-context
 layout: provider
 modified: '2026-10-06'
 name: Helcim
@@ -472,11 +570,11 @@ network: true
 overview: 'Helcim publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including ACH Payment API, Card Batch API, Card Terminal API, and 6 more. Tagged areas include Payments, Canada, Payment Gateway, Payment Processing, and Acquiring.
 
 
-  The Helcim catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Helcim catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Helcim''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, sandbox, changelog, and 40 more developer resources.'
-random_paper: 2
+  Helcim''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, sandbox, changelog, and 43 more developer resources.'
+random_paper: 10
 rate_limits:
 - limit_count: 3
   name: Helcim Rate Limits
@@ -496,7 +594,7 @@ rules:
   slug: helcim-rules
 score:
   band: strong
-  composite: 60.8
+  composite: 64.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -511,22 +609,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.13
+    base: 63.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.79
+    uncapped: 64.26
   coverage:
-    artifact_dirs: 39
-    catalog_earned: 53.5
+    artifact_dirs: 44
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 61.5
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.5
   facets:
     access_clarity: 55.3
-    contract_governance: 31.8
-    contract_quality: 53.3
-    developer_ergonomics: 70.4
+    contract_governance: 35.6
+    contract_quality: 66.7
+    developer_ergonomics: 68.7
     discoverability: 73.2
     operational_transparency: 81.0
   jurisdiction:
@@ -553,8 +651,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 28.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -571,11 +669,11 @@ security:
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
-- name: Refund or reverse a Helcim payment
+- name: refund-or-reverse-a-helcim-payment
   slug: helcim-refund-a-payment
-- name: Save a customer and charge a stored card
+- name: save-a-customer-and-charge-a-stored-card
   slug: helcim-save-customer-and-charge
-- name: Take a card payment with Helcim
+- name: take-a-card-payment-with-helcim
   slug: helcim-take-a-card-payment
 slug: helcim
 tags:

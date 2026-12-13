@@ -1,30 +1,33 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
   label: Paid
   onboarding: unknown
   pricing: paid
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: documented
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -32,16 +35,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-28'
+  score: 54.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 150
   human_in_the_loop: 1
@@ -64,376 +68,1141 @@ apis:
   baseurl_source: declared
   description: The Account notes API from Mews — 4 operation(s) for account notes.
   name: Mews Account notes API
+  phrasing_intents:
+  - id: accountNotes_getAll
+    intent: List account notes
+    question: What notes have been added to a guest's account?
+  - id: accountNotes_add
+    intent: Add notes to a guest account
+    question: How do I add notes to a guest account in Mews?
+  - id: accountNotes_update
+    intent: Update account notes
+    question: Can I edit the text of an existing account note?
+  - id: accountNotes_delete
+    intent: Delete account notes
+    question: How do I remove notes from a guest account?
+  phrasing_ops: 4
   slug: mews-com-account-notes-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Accounting categories API from Mews — 1 operation(s) for accounting categories.
   name: Mews Accounting categories API
+  phrasing_intents:
+  - id: accountingCategories_getAll
+    intent: List accounting categories
+    question: What accounting categories exist in my enterprise?
+  phrasing_ops: 1
   slug: mews-com-accounting-categories-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Accounting items API from Mews — 2 operation(s) for accounting items.
   name: Mews Accounting items API
+  phrasing_intents:
+  - id: accountingItems_update
+    intent: Move accounting items to a different account or bill
+    question: How do I reassign an open order item to another account?
+  - id: accountingItems_getAll
+    intent: Get accounting items by ID or state
+    question: How do I fetch specific accounting items by ID?
+  phrasing_ops: 2
   slug: mews-com-accounting-items-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Accounts API from Mews — 3 operation(s) for accounts.
   name: Mews Accounts API
+  phrasing_intents:
+  - id: accounts_update
+    intent: Update existing accounts
+    question: How do I update a guest's account details in Mews?
+  - id: accounts_addFile
+    intent: Upload and link a file to an account
+    question: How do I attach a PDF to a guest account?
+  - id: accounts_merge
+    intent: Merge duplicate accounts
+    question: How do I merge two guest accounts into one?
+  phrasing_ops: 3
   slug: mews-com-accounts-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Addresses API from Mews — 4 operation(s) for addresses.
   name: Mews Addresses API
+  phrasing_intents:
+  - id: addresses_getAll
+    intent: List addresses across accounts
+    question: Which addresses are stored for my accounts?
+  - id: addresses_add
+    intent: Add addresses to accounts
+    question: How do I add new addresses to my accounts?
+  - id: addresses_update
+    intent: Update existing addresses
+    question: How do I correct an address on an account?
+  - id: addresses_delete
+    intent: Delete addresses
+    question: How do I remove an address from an account?
+  phrasing_ops: 4
   slug: mews-com-addresses-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Age categories API from Mews — 1 operation(s) for age categories.
   name: Mews Age categories API
+  phrasing_intents:
+  - id: ageCategories_getAll
+    intent: List age categories
+    question: What age categories are configured for a service?
+  phrasing_ops: 1
   slug: mews-com-age-categories-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Availability adjustments API from Mews — 1 operation(s) for availability adjustments.
   name: Mews Availability adjustments API
+  phrasing_intents:
+  - id: availabilityAdjustments_getAll
+    intent: List availability adjustments
+    question: Which availability adjustments have been made across my properties?
+  phrasing_ops: 1
   slug: mews-com-availability-adjustments-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Availability blocks API from Mews — 4 operation(s) for availability blocks.
   name: Mews Availability blocks API
+  phrasing_intents:
+  - id: availabilityBlocks_delete
+    intent: Delete availability blocks
+    question: Can I delete an availability block that still has active reservations?
+  - id: availabilityBlocks_getAll
+    intent: List availability blocks
+    question: Which availability blocks are set on a property?
+  - id: availabilityBlocks_add
+    intent: Add availability blocks
+    question: How do I group related availability updates into an availability block?
+  - id: availabilityBlocks_update
+    intent: Update availability blocks
+    question: Can I change the details of an existing availability block?
+  phrasing_ops: 4
   slug: mews-com-availability-blocks-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Billing automations API from Mews — 5 operation(s) for billing automations.
   name: Mews Billing automations API
+  phrasing_intents:
+  - id: billingAutomations_getAll
+    intent: List billing automations
+    question: Which billing automations are set up for my properties?
+  - id: billingAutomations_add
+    intent: Create billing automations
+    question: How do I set up a new billing automation for a company?
+  - id: billingAutomations_update
+    intent: Update billing automations
+    question: Can I change an existing billing automation's settings?
+  - id: billingAutomations_updateAssignments
+    intent: Add, update or remove billing automation assignments
+    question: How do I assign a billing automation to a company?
+  - id: billingAutomations_delete
+    intent: Delete billing automations
+    question: How do I delete a billing automation?
+  phrasing_ops: 5
   slug: mews-com-billing-automations-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Bills API from Mews — 6 operation(s) for bills.
   name: Mews Bills API
+  phrasing_intents:
+  - id: bills_update
+    intent: Update existing bills
+    question: Can I change the amounts on bills that have already been issued?
+  - id: bills_getAll
+    intent: List all bills
+    question: Which bills have been issued to a particular customer?
+  - id: bills_getPdf
+    intent: Get a PDF of a bill
+    question: How do I print a copy of a bill for a guest?
+  - id: bills_add
+    intent: Create empty bills
+    question: How do I create a blank bill for a guest account?
+  - id: bills_delete
+    intent: Delete empty bills
+    question: Can I delete a bill that still has charges on it?
+  - id: bills_close
+    intent: Close a bill and set its type
+    question: How do I mark a bill as paid and close it?
+  phrasing_ops: 6
   slug: mews-com-bills-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The BookingEngineApi API from Mews — 21 operation(s) for bookingengineapi.
   name: Mews BookingEngineApi API
+  phrasing_intents:
+  - id: postApiBookingEngineV1ServicesGetAvailability
+    intent: Check a service's availability (POST)
+    question: How do I check if a spa treatment is still available for a date range?
+  - id: optionsApiBookingEngineV1ServicesGetAvailability
+    intent: Describe the service availability endpoint
+    question: What does the service availability endpoint accept for a language code?
+  - id: getApiBookingEngineV1ServicesGetAvailability
+    intent: Check a service's availability (GET)
+    question: Can I check a service's availability for a date range with a GET request?
+  - id: postApiBookingEngineV1ReservationsGetPricing
+    intent: Get pricing for a reservation
+    question: How much will a booking for a room category cost for a given stay?
+  - id: optionsApiBookingEngineV1ReservationsGetPricing
+    intent: Describe the reservation pricing endpoint
+    question: What does the reservation pricing endpoint accept for a culture code?
+  - id: postApiBookingEngineV1AvailabilityBlocksGetAll
+    intent: Get availability blocks (POST)
+    question: How do I fetch a batch of availability blocks by id?
+  - id: optionsApiBookingEngineV1AvailabilityBlocksGetAll
+    intent: Describe the availability block batch endpoint
+    question: What does the availability block batch endpoint accept for a language code?
+  - id: getApiBookingEngineV1AvailabilityBlocksGetAll
+    intent: Get availability blocks (GET)
+    question: Can I fetch several availability blocks by id with a GET?
+  phrasing_ops: 55
   slug: mews-com-bookingengineapi-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Business segments API from Mews — 1 operation(s) for business segments.
   name: Mews Business segments API
+  phrasing_intents:
+  - id: businessSegments_getAll
+    intent: List business segments
+    question: Which business segments exist in my portfolio?
+  phrasing_ops: 1
   slug: mews-com-business-segments-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Cancellation policies API from Mews — 3 operation(s) for cancellation policies.
   name: Mews Cancellation policies API
+  phrasing_intents:
+  - id: cancellationPolicies_getAll
+    intent: List cancellation policies
+    question: Which cancellation policies apply to a given service?
+  - id: cancellationPolicies_getByReservations
+    intent: Get cancellation policies for reservations
+    question: What cancellation policy applies to a specific reservation?
+  - id: cancellationPolicies_getByRates
+    intent: Get cancellation policies for rates
+    question: What cancellation policy applies to a rate over a date range?
+  phrasing_ops: 3
   slug: mews-com-cancellation-policies-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Cashier transactions API from Mews — 1 operation(s) for cashier transactions.
   name: Mews Cashier transactions API
+  phrasing_intents:
+  - id: cashierTransactions_getAll
+    intent: List cash register transactions
+    question: How do I pull all cash register transactions from Mews?
+  phrasing_ops: 1
   slug: mews-com-cashier-transactions-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Cashiers API from Mews — 1 operation(s) for cashiers.
   name: Mews Cashiers API
+  phrasing_intents:
+  - id: cashiers_getAll
+    intent: List cashiers
+    question: Which cashiers are set up in my Mews account?
+  phrasing_ops: 1
   slug: mews-com-cashiers-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Commands API from Mews — 7 operation(s) for commands.
   name: Mews Commands API
+  phrasing_intents:
+  - id: commands_getAllByIds
+    intent: Get several connector commands by id
+    question: How do I fetch a batch of connector commands when I know their ids?
+  - id: commands_getAllActive
+    intent: List connector commands still pending
+    question: Which connector commands are still pending or received from my client's point of view?
+  - id: commands_addPrinter
+    intent: Queue a document to print on a printer
+    question: How do I send a PDF to a printer device for printing?
+  - id: commands_addKeyCutter
+    intent: Cut keys for a reservation
+    question: How do I cut keys for a guest's reservation on a key cutter?
+  - id: commands_addPaymentTerminal
+    intent: Take a payment on a payment terminal
+    question: How do I take a customer's payment on a payment terminal?
+  - id: commands_update
+    intent: Update a connector command's state
+    question: How do I mark a connector command as processed or cancelled?
+  - id: fiscalMachineCommands_getAll
+    intent: List fiscal machine commands
+    question: What fiscal machine commands have been issued?
+  phrasing_ops: 7
   slug: mews-com-commands-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Companies API from Mews — 4 operation(s) for companies.
   name: Mews Companies API
+  phrasing_intents:
+  - id: companies_add
+    intent: Add a company profile
+    question: How do I add a new company profile to the enterprise?
+  - id: companies_update
+    intent: Update a company profile
+    question: How do I change a company's invoicing email or billing code?
+  - id: companies_getAll
+    intent: List company profiles
+    question: Which companies are in my enterprise?
+  - id: companies_delete
+    intent: Delete company profiles
+    question: How do I delete companies from the enterprise?
+  phrasing_ops: 4
   slug: mews-com-companies-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Companionships API from Mews — 1 operation(s) for companionships.
   name: Mews Companionships API
+  phrasing_intents:
+  - id: companionships_getAll
+    intent: List companionships for customers, reservations or groups
+    question: Which guests are linked to a particular reservation or reservation group?
+  phrasing_ops: 1
   slug: mews-com-companionships-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Company contracts API from Mews — 4 operation(s) for company contracts.
   name: Mews Company contracts API
+  phrasing_intents:
+  - id: companyContracts_getAll
+    intent: List travel agency contracts
+    question: Which travel agency contracts exist between my enterprise and other companies?
+  - id: companyContracts_add
+    intent: Add travel agency contracts
+    question: How do I add new contracts with travel agencies?
+  - id: companyContracts_update
+    intent: Update travel agency contracts
+    question: Can I change the terms of an existing travel agency contract?
+  - id: companyContracts_delete
+    intent: Delete travel agency contracts
+    question: How do I delete travel agency contracts?
+  phrasing_ops: 4
   slug: mews-com-company-contracts-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Configuration API from Mews — 1 operation(s) for configuration.
   name: Mews Configuration API
+  phrasing_intents:
+  - id: configuration_get
+    intent: Get an enterprise's configuration
+    question: What configuration is set up for my enterprise?
+  phrasing_ops: 1
   slug: mews-com-configuration-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Counters API from Mews — 1 operation(s) for counters.
   name: Mews Counters API
+  phrasing_intents:
+  - id: counters_getAll
+    intent: List counters
+    question: Which counters exist in my enterprise?
+  phrasing_ops: 1
   slug: mews-com-counters-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Countries API from Mews — 1 operation(s) for countries.
   name: Mews Countries API
+  phrasing_intents:
+  - id: countries_getAll
+    intent: List all supported countries
+    question: Which countries does the connector API support?
+  phrasing_ops: 1
   slug: mews-com-countries-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Credit cards API from Mews — 4 operation(s) for credit cards.
   name: Mews Credit cards API
+  phrasing_intents:
+  - id: creditCards_getAll
+    intent: List credit cards
+    question: Which credit cards are stored for my customers?
+  - id: creditCards_addTokenized
+    intent: Add a tokenized credit card
+    question: How do I add a guest's card to their profile?
+  - id: creditCards_charge
+    intent: Charge a credit card
+    question: How do I charge a guest's card for a reservation?
+  - id: creditCards_disable
+    intent: Disable a gateway credit card
+    question: Can I disable a card that was added to a customer?
+  phrasing_ops: 4
   slug: mews-com-credit-cards-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Currencies API from Mews — 1 operation(s) for currencies.
   name: Mews Currencies API
+  phrasing_intents:
+  - id: currencies_getAll
+    intent: List all supported currencies
+    question: Which currencies does the connector API support?
+  phrasing_ops: 1
   slug: mews-com-currencies-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Customers API from Mews — 8 operation(s) for customers.
   name: Mews Customers API
+  phrasing_intents:
+  - id: customers_getAll
+    intent: List all customers
+    question: How do I pull every customer profile from Mews?
+  - id: customers_search
+    intent: Search customers active in the enterprise
+    question: Which guests are companions of checked-in reservations?
+  - id: customers_getOpenItems
+    intent: Get a customer's open items
+    question: What does a guest owe on their account?
+  - id: customers_add
+    intent: Add a customer
+    question: How do I add a new guest profile?
+  - id: customers_update
+    intent: Update a customer's profile
+    question: Can I change a guest's email address?
+  - id: customers_merge
+    intent: Merge customer profiles
+    question: How do I merge duplicate guest profiles?
+  - id: customers_addFile
+    intent: Attach a file to a customer profile
+    question: How do I attach a passport or ID to a guest profile?
+  - id: customers_getRelationships
+    intent: Get relationships between customers
+    question: Which guests are spouses or friends of each other?
+  phrasing_ops: 8
   slug: mews-com-customers-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Departments API from Mews — 1 operation(s) for departments.
   name: Mews Departments API
+  phrasing_intents:
+  - id: departments_getAll
+    intent: List departments across enterprises
+    question: Which departments exist across my connected enterprises?
+  phrasing_ops: 1
   slug: mews-com-departments-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Devices API from Mews — 1 operation(s) for devices.
   name: Mews Devices API
+  phrasing_intents:
+  - id: devices_getAll
+    intent: List all devices in the enterprise
+    question: Which devices are registered in my enterprise?
+  phrasing_ops: 1
   slug: mews-com-devices-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The DistributorApi API from Mews — 20 operation(s) for distributorapi.
   name: Mews DistributorApi API
+  phrasing_intents:
+  - id: postApiDistributorV1HotelsGetAvailability
+    intent: Check hotel room availability
+    question: Is a hotel room available for my dates?
+  - id: optionsApiDistributorV1HotelsGetAvailability
+    intent: Describe the hotel availability endpoint
+    question: What does the hotel availability endpoint accept?
+  - id: postApiDistributorV1ServicesGetAvailability
+    intent: Check service availability
+    question: Is a spa or activity available on my dates?
+  - id: optionsApiDistributorV1ServicesGetAvailability
+    intent: Describe the service availability endpoint
+    question: What does the service availability endpoint accept?
+  - id: postApiDistributorV1ReservationsGetPricing
+    intent: Get pricing for a hotel reservation
+    question: How much does a hotel stay cost?
+  - id: optionsApiDistributorV1ReservationsGetPricing
+    intent: Describe the reservation pricing endpoint
+    question: What does the reservation pricing endpoint accept?
+  - id: postApiDistributorV1AvailabilityBlocksGetAll
+    intent: Get availability blocks for an enterprise
+    question: What availability blocks exist for an enterprise?
+  - id: optionsApiDistributorV1AvailabilityBlocksGetAll
+    intent: Describe the availability blocks endpoint
+    question: What does the availability blocks endpoint accept?
+  phrasing_ops: 39
   slug: mews-com-distributorapi-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Enterprises API from Mews — 1 operation(s) for enterprises.
   name: Mews Enterprises API
+  phrasing_intents:
+  - id: enterprises_getAll
+    intent: List connector enterprises
+    question: Which enterprises are connected to my app?
+  phrasing_ops: 1
   slug: mews-com-enterprises-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Exchange rates API from Mews — 1 operation(s) for exchange rates.
   name: Mews Exchange rates API
+  phrasing_intents:
+  - id: exchangeRates_getAll
+    intent: Get currency exchange rates
+    question: What exchange rates are available for my enterprise?
+  phrasing_ops: 1
   slug: mews-com-exchange-rates-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Exports API from Mews — 2 operation(s) for exports.
   name: Mews Exports API
+  phrasing_intents:
+  - id: exports_add
+    intent: Request an export of entities
+    question: How do I export all reservations or payments from Mews?
+  - id: exports_getAll
+    intent: Get the status of exports
+    question: Which exports have finished downloading?
+  phrasing_ops: 2
   slug: mews-com-exports-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Identity documents API from Mews — 5 operation(s) for identity documents.
   name: Mews Identity documents API
+  phrasing_intents:
+  - id: identityDocuments_getAll
+    intent: List identity documents for customers
+    question: Which identity documents have been uploaded for a set of guests?
+  - id: identityDocuments_delete
+    intent: Delete identity documents
+    question: How do I remove specific identity documents from a guest?
+  - id: identityDocuments_clear
+    intent: Clear all identity documents for customers
+    question: Can I wipe every identity document on a guest's file?
+  - id: identityDocuments_update
+    intent: Update identity documents
+    question: How do I correct the details on an existing identity document?
+  - id: identityDocuments_add
+    intent: Add identity documents
+    question: How do I upload a new passport or ID for a guest?
+  phrasing_ops: 5
   slug: mews-com-identity-documents-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Images API from Mews — 1 operation(s) for images.
   name: Mews Images API
+  phrasing_intents:
+  - id: images_getUrls
+    intent: Get URLs for images
+    question: How do I get download links for images stored in Mews?
+  phrasing_ops: 1
   slug: mews-com-images-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Languages API from Mews — 2 operation(s) for languages.
   name: Mews Languages API
+  phrasing_intents:
+  - id: languages_getAll
+    intent: List all supported languages
+    question: Which languages does the connector API support?
+  - id: languages_getTexts
+    intent: Get translated texts for languages
+    question: How do I get the translated texts for a set of languages?
+  phrasing_ops: 2
   slug: mews-com-languages-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Ledger balances API from Mews — 1 operation(s) for ledger balances.
   name: Mews Ledger balances API
+  phrasing_intents:
+  - id: ledgerBalances_getAll
+    intent: Get daily ledger balances for a date range
+    question: What were the opening and closing balances of my ledgers each day last month?
+  phrasing_ops: 1
   slug: mews-com-ledger-balances-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Loyalty memberships API from Mews — 4 operation(s) for loyalty memberships.
   name: Mews Loyalty memberships API
+  phrasing_intents:
+  - id: loyaltyMemberships_getAll
+    intent: List loyalty memberships
+    question: Which loyalty memberships exist across my enterprise?
+  - id: loyaltyMemberships_add
+    intent: Add loyalty memberships
+    question: How do I add new loyalty memberships to the enterprise?
+  - id: loyaltyMemberships_update
+    intent: Update loyalty memberships
+    question: How do I change details of existing loyalty memberships?
+  - id: loyaltyMemberships_delete
+    intent: Delete loyalty memberships
+    question: How do I delete loyalty memberships?
+  phrasing_ops: 4
   slug: mews-com-loyalty-memberships-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Loyalty programs API from Mews — 4 operation(s) for loyalty programs.
   name: Mews Loyalty programs API
+  phrasing_intents:
+  - id: loyaltyPrograms_getAll
+    intent: List loyalty programs
+    question: Which loyalty programs exist in my enterprise?
+  - id: loyaltyPrograms_add
+    intent: Add loyalty programs
+    question: How do I add a new loyalty program to my enterprise?
+  - id: loyaltyPrograms_update
+    intent: Update loyalty programs
+    question: Can I change the details of an existing loyalty program?
+  - id: loyaltyPrograms_delete
+    intent: Delete loyalty programs
+    question: How do I delete loyalty programs that are no longer used?
+  phrasing_ops: 4
   slug: mews-com-loyalty-programs-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Loyalty tiers API from Mews — 4 operation(s) for loyalty tiers.
   name: Mews Loyalty tiers API
+  phrasing_intents:
+  - id: loyaltyTiers_getAll
+    intent: List loyalty tiers
+    question: What loyalty tiers exist in my loyalty program?
+  - id: loyaltyTiers_add
+    intent: Add loyalty tiers to a program
+    question: How do I add new loyalty tiers to a loyalty program?
+  - id: loyaltyTiers_update
+    intent: Update loyalty tiers
+    question: How do I change the details of an existing loyalty tier?
+  - id: loyaltyTiers_delete
+    intent: Delete loyalty tiers
+    question: How do I remove loyalty tiers I no longer offer?
+  phrasing_ops: 4
   slug: mews-com-loyalty-tiers-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Message threads API from Mews — 2 operation(s) for message threads.
   name: Mews Message threads API
+  phrasing_intents:
+  - id: messageThreads_getAll
+    intent: List message threads
+    question: Which message threads have been created in a date range?
+  - id: messageThreads_add
+    intent: Start a message thread
+    question: How do I start a new message thread on behalf of a customer?
+  phrasing_ops: 2
   slug: mews-com-message-threads-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Messages API from Mews — 2 operation(s) for messages.
   name: Mews Messages API
+  phrasing_intents:
+  - id: messages_getAll
+    intent: Get messages from message threads
+    question: How do I read the messages inside message threads I created?
+  - id: messages_add
+    intent: Add messages to message threads
+    question: How do I post a reply into a message thread I created?
+  phrasing_ops: 2
   slug: mews-com-messages-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Order items API from Mews — 2 operation(s) for order items.
   name: Mews Order items API
+  phrasing_intents:
+  - id: orderItems_cancel
+    intent: Cancel order items
+    question: How do I cancel several order items at once?
+  - id: orderItems_getAll
+    intent: List order items
+    question: Which order items have been consumed or canceled?
+  phrasing_ops: 2
   slug: mews-com-order-items-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Orders API from Mews — 1 operation(s) for orders.
   name: Mews Orders API
+  phrasing_intents:
+  - id: orders_add
+    intent: Add a product order to a customer
+    question: How do I charge a guest for a product they bought in the hotel?
+  phrasing_ops: 1
   slug: mews-com-orders-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Outlet bills API from Mews — 1 operation(s) for outlet bills.
   name: Mews Outlet bills API
+  phrasing_intents:
+  - id: outletBills_add
+    intent: Add outlet bills with items
+    question: How do I post new outlet bills from my POS to Mews?
+  phrasing_ops: 1
   slug: mews-com-outlet-bills-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Outlet items API from Mews — 1 operation(s) for outlet items.
   name: Mews Outlet items API
+  phrasing_intents:
+  - id: outletItems_getAll
+    intent: List outlet items consumed in a period
+    question: Which outlet items were consumed by restaurants in a date range?
+  phrasing_ops: 1
   slug: mews-com-outlet-items-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Outlets API from Mews — 1 operation(s) for outlets.
   name: Mews Outlets API
+  phrasing_intents:
+  - id: outlets_getAll
+    intent: List outlets in an enterprise
+    question: Which outlets exist in my enterprise?
+  phrasing_ops: 1
   slug: mews-com-outlets-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Payment method requests API from Mews — 1 operation(s) for payment method requests.
   name: Mews Payment method requests API
+  phrasing_intents:
+  - id: paymentMethodRequests_add
+    intent: Request a guest's payment method
+    question: How do I collect a guest's card without charging them right away?
+  phrasing_ops: 1
   slug: mews-com-payment-method-requests-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Payment plans API from Mews — 1 operation(s) for payment plans.
   name: Mews Payment plans API
+  phrasing_intents:
+  - id: billingAutomationPaymentPlans_add
+    intent: Add a billing automation payment plan
+    question: How do I set up a recurring payment plan tied to a billing automation?
+  phrasing_ops: 1
   slug: mews-com-payment-plans-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Payment requests API from Mews — 3 operation(s) for payment requests.
   name: Mews Payment requests API
+  phrasing_intents:
+  - id: paymentRequests_getAll
+    intent: List payment requests
+    question: Which payment requests have been issued to a customer?
+  - id: paymentRequests_add
+    intent: Issue a payment request
+    question: How do I send a payment request to a hotel guest?
+  - id: paymentRequests_cancel
+    intent: Cancel pending payment requests
+    question: Can I cancel a payment request that hasn't been paid yet?
+  phrasing_ops: 3
   slug: mews-com-payment-requests-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Payments API from Mews — 5 operation(s) for payments.
   name: Mews Payments API
+  phrasing_intents:
+  - id: payments_getAll
+    intent: List payments across properties
+    question: How do I pull all payments from every property I have access to?
+  - id: payments_refund
+    intent: Refund a payment
+    question: How do I refund a guest's card payment?
+  - id: payments_addCreditCard
+    intent: Record a credit card payment
+    question: How do I record a card payment taken outside Mews?
+  - id: payments_addExternal
+    intent: Record an external payment
+    question: How do I track a payment made outside Mews, like cash or a check?
+  - id: payments_addAlternative
+    intent: Record an alternative payment
+    question: How do I record a payment made through a third-party alternative payment method?
+  phrasing_ops: 5
   slug: mews-com-payments-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Preauthorizations API from Mews — 1 operation(s) for preauthorizations.
   name: Mews Preauthorizations API
+  phrasing_intents:
+  - id: preauthorizations_getAllByCustomers
+    intent: Get preauthorizations for customers
+    question: Which preauthorizations have been taken out against my guests?
+  phrasing_ops: 1
   slug: mews-com-preauthorizations-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Product categories API from Mews — 1 operation(s) for product categories.
   name: Mews Product categories API
+  phrasing_intents:
+  - id: productCategories_getAll
+    intent: List product categories for services
+    question: Which product categories exist for a set of services?
+  phrasing_ops: 1
   slug: mews-com-product-categories-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Product service orders API from Mews — 1 operation(s) for product service orders.
   name: Mews Product service orders API
+  phrasing_intents:
+  - id: productServiceOrders_getAll
+    intent: List product service orders
+    question: How do I pull product service orders for a set of service IDs?
+  phrasing_ops: 1
   slug: mews-com-product-service-orders-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Products API from Mews — 4 operation(s) for products.
   name: Mews Products API
+  phrasing_intents:
+  - id: products_getPricing
+    intent: Get a product's price over time
+    question: What is the price of a product for a given date range?
+  - id: products_updatePrice
+    intent: Update a product's price
+    question: How do I change the price of a product?
+  - id: products_getAll
+    intent: List products offered with a service
+    question: Which products are offered together with a service?
+  - id: products_delete
+    intent: Delete products
+    question: How do I remove products from a property?
+  phrasing_ops: 4
   slug: mews-com-products-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Rate groups API from Mews — 1 operation(s) for rate groups.
   name: Mews Rate groups API
+  phrasing_intents:
+  - id: rateGroups_getAll
+    intent: List rate groups
+    question: Which rate groups are available for my connector?
+  phrasing_ops: 1
   slug: mews-com-rate-groups-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Rates API from Mews — 7 operation(s) for rates.
   name: Mews Rates API
+  phrasing_intents:
+  - id: rates_updateCapacityOffset
+    intent: Update capacity offset pricing for rates
+    question: How do I change the capacity offset pricing on a rate?
+  - id: rates_getAll
+    intent: List all rates for services
+    question: What pricing setups exist for my enterprise's services?
+  - id: rates_add
+    intent: Create rates for an enterprise
+    question: How do I add new rates to an enterprise?
+  - id: rates_set
+    intent: Create or update rates
+    question: Can I create a rate if it doesn't exist yet, or update it if it does?
+  - id: rates_delete
+    intent: Delete rates
+    question: How do I remove rates from an enterprise?
+  - id: rates_getPricing
+    intent: Get price for a rate over a time interval
+    question: What price does a rate charge over a given date range?
+  - id: rates_updatePrice
+    intent: Update a rate's price over time
+    question: How do I change a rate's price for a specific period?
+  phrasing_ops: 7
   slug: mews-com-rates-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Reservation groups API from Mews — 1 operation(s) for reservation groups.
   name: Mews Reservation groups API
+  phrasing_intents:
+  - id: reservationGroups_getAll
+    intent: List reservation groups
+    question: Which reservation groups exist in my portfolio?
+  phrasing_ops: 1
   slug: mews-com-reservation-groups-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Reservations API from Mews — 16 operation(s) for reservations.
   name: Mews Reservations API
+  phrasing_intents:
+  - id: reservations_getChannelManagerDetails
+    intent: Get channel manager details for reservations
+    question: Which channel manager details are stored for a set of reservations?
+  - id: reservations_getAll_2023-06-06
+    intent: List reservations (2023-06-06)
+    question: How do I list all reservations for a date range using the 2023-06-06 version?
+  - id: reservations_getAll
+    intent: List reservations (2017-04-12)
+    question: How do I list reservations from the older 2017-04-12 version?
+  - id: reservations_price
+    intent: Price reservations
+    question: How do I get the price of a reservation before booking it?
+  - id: reservations_add
+    intent: Book a group of reservations
+    question: How do I book several reservations as one group?
+  - id: reservations_update
+    intent: Update a reservation
+    question: How do I change a reservation's dates or rate?
+  - id: reservations_confirm
+    intent: Confirm a reservation
+    question: How do I confirm a reservation that's still optional?
+  - id: reservations_start
+    intent: Check a guest in
+    question: How do I mark a reservation as checked in?
+  phrasing_ops: 16
   slug: mews-com-reservations-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Resource access tokens API from Mews — 4 operation(s) for resource access tokens.
   name: Mews Resource access tokens API
+  phrasing_intents:
+  - id: resourceAccessTokens_getAll
+    intent: List resource access tokens
+    question: Which connector resource access tokens have been issued to my app?
+  - id: resourceAccessTokens_add
+    intent: Create resource access tokens
+    question: How do I issue new resource access tokens for my connector?
+  - id: resourceAccessTokens_update
+    intent: Update a resource access token
+    question: Can I extend the validity of a resource access token?
+  - id: resourceAccessTokens_delete
+    intent: Delete a resource access token
+    question: How do I revoke a resource access token?
+  phrasing_ops: 4
   slug: mews-com-resource-access-tokens-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Resource blocks API from Mews — 3 operation(s) for resource blocks.
   name: Mews Resource blocks API
+  phrasing_intents:
+  - id: resourceBlocks_getAll
+    intent: List resource blocks
+    question: Which out-of-order or internal-use resource blocks exist on a resource?
+  - id: resourceBlocks_add
+    intent: Add a resource block
+    question: How do I block a resource for a period of time?
+  - id: resourceBlocks_delete
+    intent: Delete resource blocks
+    question: How do I remove resource blocks from a resource?
+  phrasing_ops: 3
   slug: mews-com-resource-blocks-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Resource categories API from Mews — 3 operation(s) for resource categories.
   name: Mews Resource categories API
+  phrasing_intents:
+  - id: resourceCategories_getAll
+    intent: List resource categories
+    question: What resource categories are available for my services?
+  - id: resourceCategoryAssignments_getAll
+    intent: List resource category assignments
+    question: Which resources are assigned to which categories?
+  - id: resourceCategoryImageAssignments_getAll
+    intent: List image assignments for resource categories
+    question: Which images are assigned to each resource category?
+  phrasing_ops: 3
   slug: mews-com-resource-categories-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Resource features API from Mews — 2 operation(s) for resource features.
   name: Mews Resource features API
+  phrasing_intents:
+  - id: resourceFeatureAssignments_getAll
+    intent: List resource feature assignments
+    question: Which rooms or resources have a given feature assigned to them?
+  - id: resourceFeatures_getAll
+    intent: List resource features for a service
+    question: What features are available on a particular service?
+  phrasing_ops: 2
   slug: mews-com-resource-features-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Resources API from Mews — 3 operation(s) for resources.
   name: Mews Resources API
+  phrasing_intents:
+  - id: resources_getAll
+    intent: List resources across enterprises
+    question: How do I get every resource across all my connected enterprises?
+  - id: resources_update
+    intent: Update resources
+    question: How do I update the details of several resources at once?
+  - id: resources_getOccupancyState
+    intent: Get the current occupancy state of resources
+    question: What is the occupancy state of a resource category today?
+  phrasing_ops: 3
   slug: mews-com-resources-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Restrictions API from Mews — 3 operation(s) for restrictions.
   name: Mews Restrictions API
+  phrasing_intents:
+  - id: restrictions_set
+    intent: Set restrictions on a service
+    question: How do I block a rate on a service for a date range?
+  - id: restrictions_clear
+    intent: Clear restrictions on a service
+    question: How do I remove restrictions that exactly match a time interval?
+  - id: restrictions_getAll
+    intent: List restrictions on a service
+    question: What restrictions are currently blocking a rate on a service?
+  phrasing_ops: 3
   slug: mews-com-restrictions-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Routing rules API from Mews — 4 operation(s) for routing rules.
   name: Mews Routing rules API
+  phrasing_intents:
+  - id: routingRules_getAll
+    intent: List routing rules
+    question: Which routing rules are set up for my billing automations?
+  - id: routingRules_add
+    intent: Add routing rules
+    question: How do I add new routing rules for billing automations?
+  - id: routingRules_update
+    intent: Update routing rules
+    question: Can I change existing routing rules?
+  - id: routingRules_delete
+    intent: Delete routing rules
+    question: How do I remove routing rules?
+  phrasing_ops: 4
   slug: mews-com-routing-rules-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Rules API from Mews — 1 operation(s) for rules.
   name: Mews Rules API
+  phrasing_intents:
+  - id: rules_getAll
+    intent: List rules applied to reservations
+    question: Which rules are applied to a property's reservations?
+  phrasing_ops: 1
   slug: mews-com-rules-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Service order notes API from Mews — 4 operation(s) for service order notes.
   name: Mews Service order notes API
+  phrasing_intents:
+  - id: serviceOrderNotes_add
+    intent: Add notes to a service order
+    question: Can I leave a note on a guest's reservation?
+  - id: serviceOrderNotes_update
+    intent: Update service order notes
+    question: Can I edit a note I already left on a service order?
+  - id: serviceOrderNotes_getAll
+    intent: List notes on service orders
+    question: What notes are on a reservation or product order?
+  - id: serviceOrderNotes_delete
+    intent: Delete service order notes
+    question: Can I remove notes from a service order?
+  phrasing_ops: 4
   slug: mews-com-service-order-notes-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Service overbooking limits API from Mews — 3 operation(s) for service overbooking limits.
   name: Mews Service overbooking limits API
+  phrasing_intents:
+  - id: serviceOverbookingLimits_getAll
+    intent: List service overbooking limits
+    question: What is the overbooking limit for a spa service?
+  - id: serviceOverbookingLimits_set
+    intent: Set service overbooking limits
+    question: How do I allow a spa service to be overbooked by a set number of guests?
+  - id: serviceOverbookingLimits_clear
+    intent: Clear service overbooking limits
+    question: How do I remove an overbooking limit for a spa service?
+  phrasing_ops: 3
   slug: mews-com-service-overbooking-limits-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Services API from Mews — 4 operation(s) for services.
   name: Mews Services API
+  phrasing_intents:
+  - id: services_getAll
+    intent: List bookable services
+    question: Which bookable services does my enterprise offer?
+  - id: services_updateAvailability
+    intent: Adjust bookable service availability
+    question: How do I add or remove resources from a bookable service?
+  - id: services_getAvailability
+    intent: Get bookable service availability
+    question: How many resources of a bookable service are still available?
+  - id: services_getAvailability_2024-01-22
+    intent: Get bookable service metrics (2024-01-22)
+    question: Can I get occupancy metrics for a bookable service?
+  phrasing_ops: 4
   slug: mews-com-services-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Source assignments API from Mews — 2 operation(s) for source assignments.
   name: Mews Source assignments API
+  phrasing_intents:
+  - id: sourceAssignments_getAll
+    intent: List sources assigned to reservation groups
+    question: Which sources are assigned to a reservation group?
+  - id: sourceAssignments_getAll_2024-09-20
+    intent: Get source assignments for reservations
+    question: Which sources are assigned to a booking?
+  phrasing_ops: 2
   slug: mews-com-source-assignments-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Sources API from Mews — 1 operation(s) for sources.
   name: Mews Sources API
+  phrasing_intents:
+  - id: sources_getAll
+    intent: List sources reservations come from
+    question: Which sources can reservations originate from?
+  phrasing_ops: 1
   slug: mews-com-sources-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Tasks API from Mews — 3 operation(s) for tasks.
   name: Mews Tasks API
+  phrasing_intents:
+  - id: tasks_getAll
+    intent: List tasks across the enterprise
+    question: How do I pull every task across my enterprise?
+  - id: tasks_add
+    intent: Add a task to a department
+    question: How do I create a new task for a department?
+  - id: tasks_close
+    intent: Close tasks
+    question: How do I mark tasks as completed?
+  phrasing_ops: 3
   slug: mews-com-tasks-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Tax environments API from Mews — 1 operation(s) for tax environments.
   name: Mews Tax environments API
+  phrasing_intents:
+  - id: taxEnvironments_getAll
+    intent: List tax environments
+    question: Which tax environments does the connector API support?
+  phrasing_ops: 1
   slug: mews-com-tax-environments-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Taxations API from Mews — 1 operation(s) for taxations.
   name: Mews Taxations API
+  phrasing_intents:
+  - id: taxations_getAll
+    intent: List supported tax environments
+    question: Which tax environments and rates does the connector support?
+  phrasing_ops: 1
   slug: mews-com-taxations-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Voucher codes API from Mews — 3 operation(s) for voucher codes.
   name: Mews Voucher codes API
+  phrasing_intents:
+  - id: voucherCodes_add
+    intent: Add voucher codes to a voucher
+    question: How do I load new discount codes onto a voucher?
+  - id: voucherCodes_delete
+    intent: Delete voucher codes
+    question: How do I remove voucher codes from a voucher?
+  - id: voucherCodes_getAll
+    intent: List voucher codes
+    question: Which codes are still active on a voucher?
+  phrasing_ops: 3
   slug: mews-com-voucher-codes-api
 - baseURL: https://api.mews.com/api/connector/v1
   baseurl_source: declared
   description: The Vouchers API from Mews — 4 operation(s) for vouchers.
   name: Mews Vouchers API
+  phrasing_intents:
+  - id: vouchers_getAll
+    intent: List rate vouchers
+    question: Which rate vouchers are set up for a service?
+  - id: vouchers_add
+    intent: Add vouchers to a service
+    question: How do I add digital gift vouchers to an enterprise's services?
+  - id: vouchers_update
+    intent: Update existing service vouchers
+    question: How do I change the details of vouchers I already added?
+  - id: vouchers_delete
+    intent: Delete rate vouchers
+    question: How do I remove rate vouchers I no longer use?
+  phrasing_ops: 4
   slug: mews-com-vouchers-api
 arazzos:
 - description: Create a companion guest profile and attach it to a reservation.
@@ -496,7 +1265,11 @@ arazzos:
 - description: Resolve a rate, update its price for a range, then re-read to verify.
   name: Mews Update Rate Pricing
   slug: mews-com-update-rate-pricing-workflow
-artifact_total: 210
+artifact_total: 216
+asyncapis:
+- description: ''
+  name: Mews Com Webhooks
+  slug: mews-com-webhooks
 collections:
 - collection_type: postman
   name: BookingEngineApi
@@ -742,6 +1515,117 @@ collections:
   name: DistributorApi
   slug: open-mews-distributor-api
 common:
+- group: design
+  href: https://artifacts.apis.io/mews-com/rules/mews-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mews-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mews-com/rules/mews-com-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mews-com-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/mews-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/mews-com/asyncapi/mews-com-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/mews-com-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/mews-com/data-model/mews-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/mews-com-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/mews-com/conventions/mews-com-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/mews-com-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.mews.com/en/legal/platform-documentation
+- group: auth
+  href: https://artifacts.apis.io/mews-com/security/mews-com-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/mews-com-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/mews-com/authentication/mews-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/mews-com-authentication.yml
+- group: operate
+  href: https://artifacts.apis.io/mews-com/lifecycle/mews-com-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/mews-com-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/mews-com/lifecycle/mews-com-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/mews-com-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/mews-com/errors/mews-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/mews-com-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/mews-com/conformance/mews-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/mews-com-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/mews-com/overlays/mews-com-account-notes-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/mews-com-account-notes-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/mews-com/llms/mews-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/mews-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/mews-com/well-known/mews-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/mews-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/mews-com/hosts/mews-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/mews-com-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/mews-com/integrations/mews-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/mews-com-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/mews-com/vendors/mews-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/mews-com-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.mews.com/en/press
+- group: start
+  title: ''
+  type: Login
+  url: https://app.mews.com/Commander/Home/SignIn
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.mews.com/getting-started/llms.txt
+- group: auth
+  href: https://artifacts.apis.io/mews-com/security/mews-com-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/mews-com-vulnerability-disclosure.yml
 - group: company
   title: ''
   type: Website
@@ -934,10 +1818,6 @@ common:
   title: ''
   type: TrustCenter
   url: https://trust.mews.com/
-- group: design
-  title: ''
-  type: Webhooks
-  url: https://docs.mews.com/connector-api/api-events
 - group: operate
   title: ''
   type: RateLimits
@@ -970,18 +1850,10 @@ common:
   title: ''
   type: Tools
   url: https://github.com/MewsSystems/developers
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/mews-systems/
 - group: other
   title: ''
   type: X
   url: https://x.com/mewssystems
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/@MewsSystems
 - group: company
   title: ''
   type: Careers
@@ -1098,15 +1970,15 @@ network: true
 overview: 'Mews publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 78 APIs, including Account notes API, Accounting categories API, Accounting items API, and 75 more. Tagged areas include Hospitality, Hotels, PMS, Property Management, and Travel.
 
 
-  The Mews catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Mews catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Mews'' developer surface includes developer portal, documentation, signup flow, support, engineering blog, pricing, changelog, and 59 more developer resources.'
+  Mews'' developer surface includes authentication, getting-started guide, developer portal, documentation, signup flow, support, engineering blog, and 79 more developer resources.'
 plans:
 - name: Mews Plans Pricing
   plan_count: 3
   slug: mews-com-plans-pricing
-random_paper: 2
+random_paper: 24
 rate_limits:
 - limit_count: 3
   name: Mews Rate Limits
@@ -1136,15 +2008,15 @@ rules:
     warn: 5
   slug: mews-com-rules
 score:
-  band: strong
-  composite: 55.0
+  band: exemplar
+  composite: 70.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: 3.03
       facet: regulatory
       mean: 15.1
-      score: 17.6
+      score: 35.3
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1152,54 +2024,77 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 54.17
+    base: 67.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.95
+    uncapped: 70.94
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 44
     catalog_earned: 73.0
     catalog_earned_first_party: 12.0
     catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 15.9
   facets:
-    access_clarity: 78.7
-    contract_governance: 27.3
-    contract_quality: 61.2
-    developer_ergonomics: 41.7
-    discoverability: 62.5
-    operational_transparency: 40.5
+    access_clarity: 85.1
+    contract_governance: 45.5
+    contract_quality: 69.3
+    developer_ergonomics: 65.7
+    discoverability: 71.4
+    operational_transparency: 57.1
   previous_composite: 55.0
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 75
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 11.1
 screenshot: https://apis.io/screenshots/mews-com/mews-com-2026-06-20T185312.png
 security:
+- kind: authentication
+  name: Mews Authentication
+  slug: mews-com-authentication
+  summary_line: 4 schemes
 - kind: domain-security
   name: Mews Domain Security
   slug: mews-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: Mews Vulnerability Disclosure
+  slug: mews-com-vulnerability-disclosure
+  summary_line: no policy recorded
 - kind: trust-center
   name: Mews Trust Center
   slug: mews-com-trust-center
-  summary_line: SOC 2, ISO 27001, PCI DSS, GDPR
+  summary_line: SOC 2, PCI DSS
+skill_count: 3
+skills:
+- name: mews-com-add-and-list-customers
+  slug: mews-com-add-and-list-customers
+- name: mews-com-add-credit-card-payment
+  slug: mews-com-add-credit-card-payment
+- name: mews-com-update-merge-account
+  slug: mews-com-update-merge-account
 slug: mews-com
 tags:
 - Hospitality

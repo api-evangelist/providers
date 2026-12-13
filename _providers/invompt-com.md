@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-11-28'
+  score: 36.6
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Public REST API for creating and managing invoices, clients, and settings.
@@ -52,6 +54,11 @@ apis:
   slug: invompt-com-api
 artifact_total: 7
 common:
+- group: other
+  href: https://artifacts.apis.io/invompt-com/capabilities/invompt-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/invompt-com-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/invompt-com/rules/invompt-com-rules.yml
   title: ''
@@ -135,6 +142,14 @@ common:
   title: ''
   type: Website
   url: https://invompt.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/invompt/invompt-mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/invompt/invompt-plugin
 coverage:
   checked: '2026-11-12'
   detail: API documentation is rendered as HTML with no machine‑readable OpenAPI spec available.
@@ -157,8 +172,8 @@ overview: 'Invompt is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The Invompt catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Invompt''s developer surface includes authentication, documentation, and 16 more developer resources.'
-random_paper: 1
+  Invompt''s developer surface includes authentication, documentation, and 19 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 74
@@ -174,33 +189,33 @@ rules:
   slug: invompt-com-rules
 score:
   band: emerging
-  composite: 25.4
+  composite: 21.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 1.76
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 26.8
       weight: 0.15
-    base: 22.74
+    base: 20.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.38
+    uncapped: 21.77
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 27.8
     catalog_earned_first_party: 0.0
     catalog_gap: 87.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.6
   facets:
-    access_clarity: 29.8
+    access_clarity: 18.1
     contract_governance: 22.0
     contract_quality: 12.0
-    developer_ergonomics: 21.4
+    developer_ergonomics: 22.6
     discoverability: 50.0
-    operational_transparency: 14.3
+    operational_transparency: 9.5
   previous_composite: 25.4
   provenance:
     conformance: derived
@@ -215,9 +230,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 26.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

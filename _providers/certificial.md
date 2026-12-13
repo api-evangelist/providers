@@ -1,16 +1,20 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
+  gated: none
   gated_conflict: 'x-api-posture: private but 2 published API entries'
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
+  - plans
   - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: human-only
   dimensions:
@@ -19,6 +23,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Bi-directional API for technology platforms to request insurance coverage for their customers' suppliers and receive real-time, source-verified policy data, PDF certificates of insurance and endorseme
@@ -51,8 +57,35 @@ apis:
 - description: API for InsurTech platforms and agency-management systems to automate certificate of insurance distribution — generating ACORD 24, 25, 27, 28 and 101 forms, automatically reissuing certificates when t
   name: Certificial COI Issuance API
   slug: certificial-coi-issuance-api
-artifact_total: 4
+artifact_total: 5
 common:
+- group: commercial
+  href: https://artifacts.apis.io/certificial/plans/certificial-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/certificial-plans-pricing.yml
+- group: other
+  href: https://artifacts.apis.io/certificial/hosts/certificial-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/certificial-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/certificial/vendors/certificial-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/certificial-vendors.yml
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.certificial.com/team/pete-teresi
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.certificial.com/blog-post/how-to-streamline-supplier-onboarding-without-sacrificing-compliance
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://dev.certificial.com/
 - group: company
   title: ''
   type: Website
@@ -96,11 +129,6 @@ common:
   title: ''
   type: DomainSecurity
   url: security/certificial-domain-security.yml
-- group: agent
-  href: https://artifacts.apis.io/certificial/llms/certificial-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/certificial-llms.txt
 - group: commercial
   href: https://artifacts.apis.io/certificial/terms/certificial-terms-of-service.yml
   title: ''
@@ -141,11 +169,15 @@ network: true
 overview: 'Certificial is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Insurtech, Certificate of Insurance, Risk Management, and Compliance.
 
 
-  Certificial''s developer surface includes pricing, signup flow, support, engineering blog, authentication, and 9 more developer resources.'
-random_paper: 7
+  Certificial''s developer surface includes getting-started guide, documentation, pricing, signup flow, support, engineering blog, authentication, and 12 more developer resources.'
+plans:
+- name: Certificial Plans Pricing
+  plan_count: 5
+  slug: certificial-plans-pricing
+random_paper: 3
 score:
-  band: emerging
-  composite: 20.6
+  band: thin
+  composite: 29.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -154,36 +186,37 @@ score:
       mean: 16.6
       score: 16.7
       weight: 0.15
-    base: 20.54
+    base: 29.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.56
+    uncapped: 29.94
   coverage:
-    artifact_dirs: 11
-    catalog_earned: 37.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 78.0
+    artifact_dirs: 17
+    catalog_earned: 49.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.3
   facets:
-    access_clarity: 36.2
+    access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
-    discoverability: 73.2
+    developer_ergonomics: 39.5
+    discoverability: 75.0
     operational_transparency: 0.0
   previous_composite: 20.6
   provenance:
     conformance: first-party
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
     score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -12,13 +12,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,7 +34,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.9
-  scored_at: '2026-11-28'
+  score: 29.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 3
@@ -56,31 +58,139 @@ apis:
   baseurl_source: declared
   description: Cashflow models composed from a fitted development model and tail model.
   name: Ledger Investing Cashflow Models API
+  phrasing_intents:
+  - id: listCashflowModels
+    intent: List cashflow models
+    question: Which cashflow models have I saved?
+  - id: createCashflowModel
+    intent: Compose a cashflow model
+    question: How do I combine a fitted development model and a fitted tail model into a cashflow model?
+  - id: listCashflowModelTypes
+    intent: List cashflow model types
+    question: What types of cashflow models can I create?
+  - id: getCashflowModel
+    intent: Retrieve a cashflow model
+    question: How do I look up one cashflow model by id?
+  - id: deleteCashflowModel
+    intent: Delete a cashflow model
+    question: How do I delete a cashflow model?
+  - id: predictCashflowModel
+    intent: Predict cashflows from a model
+    question: How do I project future cashflows from a cashflow model?
+  phrasing_ops: 6
   slug: ledger-investing-cashflow-models-api
 - baseURL: https://api.korra.com/analytics/
   baseurl_source: declared
   description: Bayesian loss development models (ChainLadder, TraditionalChainLadder, ManualATA, MeyersCRC, GMCL).
   name: Ledger Investing Development Models API
+  phrasing_intents:
+  - id: listDevelopmentModels
+    intent: List fitted loss development models
+    question: Which Bayesian loss development models have I fitted?
+  - id: fitDevelopmentModel
+    intent: Fit a Bayesian loss development model
+    question: How do I fit a Bayesian model to a loss triangle?
+  - id: listDevelopmentModelTypes
+    intent: List available development model types
+    question: What model types can I fit against a triangle?
+  - id: getDevelopmentModel
+    intent: Retrieve a fitted development model
+    question: How do I inspect a fitted development model?
+  - id: deleteDevelopmentModel
+    intent: Delete a fitted development model
+    question: How do I delete a fitted development model?
+  - id: predictDevelopmentModel
+    intent: Predict from a fitted development model
+    question: How do I run predictions with a fitted development model?
+  - id: terminateDevelopmentModel
+    intent: Terminate a running development model task
+    question: How do I stop a development model task that is still running?
+  phrasing_ops: 7
   slug: ledger-investing-development-models-api
 - baseURL: https://api.korra.com/analytics/
   baseurl_source: declared
   description: Forecasting models (AR1, SSM, TraditionalGCC).
   name: Ledger Investing Forecast Models API
+  phrasing_intents:
+  - id: listForecastModels
+    intent: List fitted forecast models
+    question: Which Bayesian loss models have I fitted?
+  - id: fitForecastModel
+    intent: Fit a Bayesian loss model
+    question: How do I fit a Bayesian model to a loss triangle?
+  - id: listForecastModelTypes
+    intent: List available forecast model types
+    question: What model types can I fit?
+  - id: getForecastModel
+    intent: Retrieve a fitted forecast model
+    question: How do I inspect a fitted loss model?
+  - id: deleteForecastModel
+    intent: Delete a fitted forecast model
+    question: How do I delete a fitted loss model?
+  - id: predictForecastModel
+    intent: Predict from a fitted forecast model
+    question: How do I predict losses with a fitted model?
+  - id: terminateForecastModel
+    intent: Cancel a running forecast model task
+    question: How do I stop a forecast model that is still running?
+  phrasing_ops: 7
   slug: ledger-investing-forecast-models-api
 - baseURL: https://api.korra.com/analytics/
   baseurl_source: declared
   description: Tail development models (GeneralizedBondy, Sherman, ClassicalPowerTransformTail).
   name: Ledger Investing Tail Models API
+  phrasing_intents:
+  - id: listTailModels
+    intent: List fitted tail models
+    question: Which fitted tail models do I have?
+  - id: fitTailModel
+    intent: Fit a tail model to a triangle
+    question: How do I fit a Bayesian tail model to a loss triangle?
+  - id: listTailModelTypes
+    intent: List available tail model types
+    question: What tail model types can I fit?
+  - id: getTailModel
+    intent: Retrieve a fitted tail model
+    question: How do I look up one fitted tail model?
+  - id: deleteTailModel
+    intent: Delete a fitted tail model
+    question: How do I delete a fitted tail model?
+  - id: predictTailModel
+    intent: Predict from a fitted tail model
+    question: How do I predict future losses from a fitted tail model?
+  - id: terminateTailModel
+    intent: Terminate a running tail model task
+    question: How do I stop a tail model task that is still running?
+  phrasing_ops: 7
   slug: ledger-investing-tail-models-api
 - baseURL: https://api.korra.com/analytics/
   baseurl_source: declared
   description: Poll the status of asynchronous fit and predict tasks.
   name: Ledger Investing Tasks API
+  phrasing_intents:
+  - id: getTask
+    intent: Check the status of a remote task
+    question: Has my remote Bayesian fit or predict task finished?
+  phrasing_ops: 1
   slug: ledger-investing-tasks-api
 - baseURL: https://api.korra.com/analytics/
   baseurl_source: declared
   description: Upload, list, retrieve and delete insurance loss triangles.
   name: Ledger Investing Triangles API
+  phrasing_intents:
+  - id: listTriangles
+    intent: List loss triangles
+    question: Which loss triangles does my account have?
+  - id: createTriangle
+    intent: Upload a loss triangle
+    question: How do I upload a loss triangle from my data?
+  - id: getTriangle
+    intent: Download a loss triangle
+    question: How do I download a triangle's data?
+  - id: deleteTriangle
+    intent: Delete a loss triangle
+    question: How do I delete a triangle I no longer need?
+  phrasing_ops: 4
   slug: ledger-investing-triangles-api
 artifact_total: 23
 collections:
@@ -330,7 +440,7 @@ plans:
 - name: Ledger Investing Plans Pricing
   plan_count: 1
   slug: ledger-investing-plans-pricing
-random_paper: 17
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -346,7 +456,7 @@ rules:
   slug: ledger-investing-rules
 score:
   band: strong
-  composite: 56.7
+  composite: 56.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -356,7 +466,7 @@ score:
       score: 31.6
       weight: 0.15
     - against: base
-      contribution: -3.22
+      contribution: -3.19
       facet: open_source
       score: 25.0
       weight: 0.1
@@ -366,9 +476,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 57.24
+    base: 56.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.67
+    uncapped: 56.39
   coverage:
     artifact_dirs: 35
     catalog_earned: 49.5
@@ -376,12 +486,12 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 78.7
     contract_governance: 31.8
     contract_quality: 55.6
-    developer_ergonomics: 67.3
+    developer_ergonomics: 65.7
     discoverability: 66.1
     operational_transparency: 28.6
   jurisdiction:
@@ -411,8 +521,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 31.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

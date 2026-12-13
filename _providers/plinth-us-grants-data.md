@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 58.5
-  scored_at: '2026-11-28'
+  score: 58.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -62,11 +64,42 @@ apis:
   baseurl_source: declared
   description: Plain-English questions answered with SQL the service writes itself. As of 2026-11-08 the developer docs describe plain-English analysis as a site feature (Ask-the-data chat), not a callable endpoint,
   name: Plinth US Grants Data Analyze API
+  phrasing_intents:
+  - id: askQuestion
+    intent: Ask a plain-English question about the grant corpus
+    question: Can I ask a plain-English question about the US grant corpus?
+  phrasing_ops: 1
   slug: plinth-us-grants-data-analyze-api
 - baseURL: https://data.useplinth.com
   baseurl_source: declared
   description: 'The funder-grantee graph: grants, funders, recipients and aggregates.'
   name: Plinth US Grants Data Grants API
+  phrasing_intents:
+  - id: listGrants
+    intent: List individual grants
+    question: Which foundations gave grants to a particular nonprofit?
+  - id: listFunders
+    intent: Rank funders by giving
+    question: Which funders gave the most money in a given year?
+  - id: listRecipients
+    intent: Rank recipients by what they received
+    question: Which nonprofits received the most funding from a funder?
+  - id: getGrantsSummary
+    intent: Summarize grants for a filter
+    question: What are the total dollars and grant count for a filter?
+  - id: getApiV1GrantsTransactions
+    intent: List individual grants (v1)
+    question: Can I list every grant row with funder, recipient, amount and purpose?
+  - id: getApiV1GrantsFunders
+    intent: Rank funders by giving (v1)
+    question: Can I rank funders by total dollars received in a year?
+  - id: getApiV1GrantsRecipients
+    intent: Rank grant recipients by dollars received
+    question: Which nonprofits received the most from a philanthropy?
+  - id: getApiV1GrantsSummary
+    intent: Summarize grants for a filter (v1)
+    question: Can I get total dollars, grant count and year-by-year totals for a filter?
+  phrasing_ops: 8
   slug: plinth-us-grants-data-grants-api
 - baseURL: https://data.useplinth.com
   baseurl_source: declared
@@ -77,34 +110,106 @@ apis:
   baseurl_source: declared
   description: Turn an organization name into an EIN and a canonical URL. No key required.
   name: Plinth US Grants Data Resolve API
+  phrasing_intents:
+  - id: searchOrganizations
+    intent: Resolve a grantee name to an EIN
+    question: How do I find the EIN of a nonprofit from its name?
+  - id: getApiV1Search
+    intent: Resolve an organization name to an EIN and URL
+    question: Can I resolve an EIN directly instead of a name?
+  phrasing_ops: 2
   slug: plinth-us-grants-data-resolve-api
 - baseURL: https://data.useplinth.com
   baseurl_source: declared
   description: Ad-hoc read-only SQL over the warehouse. Paid keys only.
   name: Plinth US Grants Data SQL API
+  phrasing_intents:
+  - id: runSql
+    intent: Run a read-only SQL query over the warehouse
+    question: Can I run a raw SQL query against the grants warehouse when the fixed endpoints fall short?
+  - id: postApiV1Sql
+    intent: Run a read-only SQL query over the warehouse
+    question: Can I run a raw SQL query over the warehouse using the v1 endpoint?
+  phrasing_ops: 2
   slug: plinth-us-grants-data-sql-api
 - baseURL: https://data.useplinth.com
   baseurl_source: declared
   description: Saved grant-monitoring subscriptions (create, update, delete, run on demand) and their run history.
   name: Plinth US Grants Data Pulse API
+  phrasing_intents:
+  - id: listPulse
+    intent: List my monitoring subscriptions
+    question: Which organizations am I currently monitoring for changes?
+  - id: createPulse
+    intent: Start monitoring organizations for changes
+    question: How do I watch a nonprofit's filings, grants and people for changes?
+  - id: getPulse
+    intent: Get one monitoring subscription
+    question: What is the latest run summary for one of my subscriptions?
+  - id: updatePulse
+    intent: Change a monitoring subscription
+    question: Can I pause a subscription without deleting it?
+  - id: deletePulse
+    intent: Delete a monitoring subscription
+    question: How do I stop monitoring organizations and delete the subscription?
+  - id: runPulse
+    intent: Run a subscription now and return the digest
+    question: Can I trigger a subscription run right now instead of waiting for its schedule?
+  - id: getPulseLatest
+    intent: Get the most recent digest of a subscription
+    question: What did my subscription find in its most recent run?
+  - id: listPulseRuns
+    intent: List a subscription's run history
+    question: What runs has a subscription run so far?
+  phrasing_ops: 9
   slug: plinth-us-grants-data-pulse-api
 - baseURL: https://data.useplinth.com
   baseurl_source: declared
   conformant_ops: 0
   description: Bulk lookup of many organizations in one request, with a discoverable list of selectable fields.
   name: Plinth US Grants Data Batch API
+  phrasing_intents:
+  - id: listBatchFields
+    intent: List the fields available for batch lookups
+    question: Which fields can I look up for organizations in one batch call?
+  - id: batchLookup
+    intent: Look up a field across many organizations in one call
+    question: How do I get a field value for up to 500 organizations in a single request?
+  phrasing_ops: 2
   slug: plinth-us-grants-data-batch-api
 - baseURL: https://data.useplinth.com
   baseurl_source: declared
   conformant_ops: 0
   description: Getting a key, including the one an agent can mint for itself.
   name: Plinth US Grants Data Credentials API
+  phrasing_intents:
+  - id: describeAgentKey
+    intent: Read how to mint a trial key
+    question: How do I get a trial API key without an account?
+  - id: mintAgentKey
+    intent: Mint a trial API key
+    question: Can I get a free trial key without an account or card?
+  - id: takeChallenge
+    intent: Take a new challenge on a trial key
+    question: Can I get more calls on a trial key after its grant runs out?
+  - id: describeChallenge
+    intent: Read the challenge loop
+    question: How does the trial key challenge loop work?
+  - id: answerChallenge
+    intent: Answer a trial key challenge
+    question: How do I unlock a trial key after answering its questions?
+  phrasing_ops: 5
   slug: plinth-us-grants-data-credentials-api
 - baseURL: https://data.useplinth.com
   baseurl_source: declared
   conformant_ops: 1
   description: Dataset scope, source freshness, and which Candid parameters this API honors. No key required.
   name: Plinth US Grants Data Meta API
+  phrasing_intents:
+  - id: getMeta
+    intent: Get the dataset scope and freshness
+    question: When was the grant corpus last rebuilt?
+  phrasing_ops: 1
   slug: plinth-us-grants-data-meta-api
 artifact_total: 47
 common:
@@ -412,7 +517,7 @@ plans:
 - name: Plinth US Grants Data Price Estimates
   plan_count: 0
   slug: plinth-us-grants-data-price-estimates
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: Plinth US Grants Data Rate Limits
@@ -449,7 +554,7 @@ scopes:
   summary_line: 1 scope
 score:
   band: exemplar
-  composite: 71.5
+  composite: 71.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -464,9 +569,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 68.15
+    base: 67.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.47
+    uncapped: 71.21
   coverage:
     artifact_dirs: 40
     catalog_earned: 93.5
@@ -474,12 +579,12 @@ score:
     catalog_gap: 21.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 83.0
     contract_governance: 47.0
     contract_quality: 77.6
-    developer_ergonomics: 56.5
+    developer_ergonomics: 55.2
     discoverability: 93.3
     operational_transparency: 45.2
   previous_composite: 71.5
@@ -499,8 +604,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

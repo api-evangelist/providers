@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The Graco Inc API provides access to platform services and data for enterprise integration and automation.
@@ -49,6 +51,45 @@ apis:
   slug: graco-api
 artifact_total: 5
 common:
+- group: other
+  href: https://artifacts.apis.io/graco/hosts/graco-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/graco-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/graco/integrations/graco-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/graco-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/graco/vendors/graco-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/graco-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.graco.com/us/en/terms-of-service.html
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.graco.com/en.html
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.graco.com/us/en/privacy-policy.html
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.graco.com/au/en/about-graco/news/media-inquiries.html
+- group: other
+  title: ''
+  type: Leadership
+  url: https://investors.graco.com/corporate-governance/management
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://help.graco.com/
 - group: commercial
   href: https://artifacts.apis.io/graco/plans/graco-plans-pricing.yml
   title: ''
@@ -77,8 +118,16 @@ common:
   title: ''
   type: Website
   url: https://www.graco.com
+coverage:
+  checked: '2026-12-06'
+  detail: Documentation pages exist but no machine‑readable OpenAPI/AsyncAPI/GraphQL spec was found.
+  evidence:
+  - status: null
+    url: https://developer.graco.com/docs
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-04-19'
-description: Graco Inc is a major US corporation and Fortune 1000 company. The Graco Inc API provides programmatic access to its platform services, data, and integrations for enterprise customers and partners.
+description: Graco Inc, a leading global manufacturer of fluid handling equipment, offers a suite of solutions for industrial, commercial, and residential applications. The Graco API enables programmatic access to product data, distributor information, service resources, and integration points for enterprise customers, partners, and developers seeking to automate workflows, retrieve specifications, and manage orders across Graco’s extensive portfolio.
 finops:
 - has_sources: true
   method: generated
@@ -93,56 +142,60 @@ modified: '2026-04-19'
 name: Graco
 nav: Providers
 network: true
-overview: Graco is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Fluid Handling, Manufacturing, and Industrial.
+overview: 'Graco is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Fluid Handling, Manufacturing, Industrial, Equipment, and Automation.
+
+
+  Graco''s developer surface includes support, documentation, and 13 more developer resources.'
 plans:
 - name: Graco Plans Pricing
   plan_count: 1
   slug: graco-plans-pricing
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 1
   name: Graco Rate Limits
   slug: graco-rate-limits
 score:
-  band: minimal
-  composite: 5.9
+  band: emerging
+  composite: 13.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.1
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 7.8
       weight: 0.15
-    base: 8.2
+    base: 14.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 5.94
+    uncapped: 13.55
   coverage:
-    artifact_dirs: 7
-    catalog_earned: 31.0
+    artifact_dirs: 15
+    catalog_earned: 41.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 84.0
+    catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.6
   facets:
-    access_clarity: 4.3
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
-    discoverability: 48.2
+    developer_ergonomics: 14.0
+    discoverability: 69.6
     operational_transparency: 4.8
   previous_composite: 5.9
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 7.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -158,5 +211,7 @@ tags:
 - Fluid Handling
 - Manufacturing
 - Industrial
+- Equipment
+- Automation
 website: https://www.graco.com
 ---

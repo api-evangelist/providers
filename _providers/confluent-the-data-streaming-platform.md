@@ -22,10 +22,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: full
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -40,6 +41,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -48,8 +50,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.8
-  scored_at: '2026-11-28'
+  score: 54.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 258
   human_in_the_loop: 5
@@ -2617,7 +2619,7 @@ plans:
 - name: Confluent | the Data Streaming Platform Price Estimates
   plan_count: 0
   slug: confluent-the-data-streaming-platform-price-estimates
-random_paper: 6
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Confluent | the Data Streaming Platform Rate Limits
@@ -2657,9 +2659,9 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 73.68
+    base: 73.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 82.47
+    uncapped: 82.53
   coverage:
     artifact_dirs: 42
     catalog_earned: 56.5
@@ -2672,7 +2674,7 @@ score:
     access_clarity: 100.0
     contract_governance: 31.8
     contract_quality: 68.7
-    developer_ergonomics: 85.7
+    developer_ergonomics: 86.0
     discoverability: 75.0
     operational_transparency: 61.9
   jurisdiction:
@@ -2697,8 +2699,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

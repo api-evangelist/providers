@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-28'
+  score: 31.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -327,6 +329,22 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/opsmill-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/opsmill/infrahub-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/opsmill/infrahub-mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/opsmill/nornir-infrahub
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/opsmill/infrahub-solution-ai-dc
 created: '2026-07-17'
 description: OpsMill is the company behind Infrahub, an open-source, graph-based infrastructure data management platform that unifies a source of truth for network, data center, and cloud automation. Infrahub combines a flexible, extensible schema, native version control with branching and merging, and unified Git + graph-database storage, then exposes that data through a GraphQL API, a REST API, a Python SDK, the infrahubctl CLI, a web UI, and a Model Context Protocol (MCP) server so both automation pipelines and AI agents can query, propose, and review infrastructure changes with peer review and CI workflows built in.
 finops:
@@ -353,7 +371,7 @@ overview: 'OpsMill publishes 1 API contract, indexed on the [APIs.io](https://ap
   The OpsMill catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  OpsMill''s developer surface includes authentication, documentation, API reference, getting-started guide, sandbox, engineering blog, support, and 25 more developer resources.'
+  OpsMill''s developer surface includes authentication, documentation, API reference, getting-started guide, sandbox, engineering blog, support, and 29 more developer resources.'
 plans:
 - name: OpsMill Plans Pricing
   plan_count: 2
@@ -361,7 +379,7 @@ plans:
 - name: OpsMill Price Estimates
   plan_count: 0
   slug: opsmill-price-estimates
-random_paper: 14
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -377,7 +395,7 @@ rules:
   slug: opsmill-rules
 score:
   band: developing
-  composite: 53.0
+  composite: 53.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -392,9 +410,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.2
+    base: 53.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.02
+    uncapped: 53.12
   coverage:
     artifact_dirs: 32
     catalog_earned: 52.5
@@ -402,12 +420,12 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 63.8
     contract_governance: 18.2
     contract_quality: 51.6
-    developer_ergonomics: 78.6
+    developer_ergonomics: 79.1
     discoverability: 71.7
     operational_transparency: 19.0
   previous_composite: 53.0
@@ -427,8 +445,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

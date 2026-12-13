@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.3
-  scored_at: '2026-11-28'
+  score: 37.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 65
   human_in_the_loop: 2
@@ -56,61 +58,214 @@ apis:
   baseurl_source: declared
   description: The Ec2 Auto Scaling Auto Scaling Group API from Amazon EC2 Auto Scaling — 4 operation(s) for ec2 auto scaling auto scaling group.
   name: Amazon EC2 Auto Scaling Ec2 Auto Scaling Auto Scaling Group API
+  phrasing_intents:
+  - id: CreateAutoScalingGroup
+    intent: Create an Auto Scaling group
+    question: How do I create an Auto Scaling group that launches instances from a launch template?
+  - id: DeleteAutoScalingGroup
+    intent: Delete an Auto Scaling group
+    question: How do I delete an Auto Scaling group that still has instances running?
+  - id: DescribeAutoScalingGroups
+    intent: Describe Auto Scaling groups
+    question: What is the current desired capacity of my Auto Scaling groups?
+  - id: UpdateAutoScalingGroup
+    intent: Update an Auto Scaling group
+    question: How do I change the launch template on an existing Auto Scaling group?
+  phrasing_ops: 4
   slug: amazon-ec2-auto-scaling-auto-scaling-group-api
 - baseURL: https://autoscaling.amazonaws.com
   baseurl_source: declared
   description: The Ec2 Auto Scaling Launch Configuration API from Amazon EC2 Auto Scaling — 3 operation(s) for ec2 auto scaling launch configuration.
   name: Amazon EC2 Auto Scaling Ec2 Auto Scaling Launch Configuration API
+  phrasing_intents:
+  - id: CreateLaunchConfiguration
+    intent: Create a launch configuration
+    question: How do I create a launch configuration for an Auto Scaling group?
+  - id: DeleteLaunchConfiguration
+    intent: Delete a launch configuration
+    question: How do I delete a launch configuration that an Auto Scaling group still uses?
+  - id: DescribeLaunchConfigurations
+    intent: List launch configurations
+    question: Which launch configurations exist in my account?
+  phrasing_ops: 3
   slug: amazon-ec2-auto-scaling-launch-configuration-api
 - baseURL: https://autoscaling.amazonaws.com
   baseurl_source: declared
   description: The Ec2 Auto Scaling Lifecycle Hook API from Amazon EC2 Auto Scaling — 3 operation(s) for ec2 auto scaling lifecycle hook.
   name: Amazon EC2 Auto Scaling Ec2 Auto Scaling Lifecycle Hook API
+  phrasing_intents:
+  - id: DeleteLifecycleHook
+    intent: Delete a lifecycle hook
+    question: How do I remove a lifecycle hook from an Auto Scaling group?
+  - id: DescribeLifecycleHooks
+    intent: List lifecycle hooks on a group
+    question: Which lifecycle hooks are configured on my Auto Scaling group?
+  - id: PutLifecycleHook
+    intent: Create or update a lifecycle hook
+    question: How do I pause instances when they launch or terminate for custom setup?
+  phrasing_ops: 3
   slug: amazon-ec2-auto-scaling-lifecycle-hook-api
 - baseURL: https://autoscaling.amazonaws.com
   baseurl_source: declared
   description: The Ec2 Auto Scaling Load Balancer API from Amazon EC2 Auto Scaling — 3 operation(s) for ec2 auto scaling load balancer.
   name: Amazon EC2 Auto Scaling Ec2 Auto Scaling Load Balancer API
+  phrasing_intents:
+  - id: AttachLoadBalancers
+    intent: Attach Classic Load Balancers to an Auto Scaling group
+    question: How do I register my Auto Scaling group's instances with Classic Load Balancers?
+  - id: DescribeLoadBalancers
+    intent: List Classic Load Balancers for a group
+    question: Which Classic Load Balancers are attached to my Auto Scaling group?
+  - id: DetachLoadBalancers
+    intent: Detach Classic Load Balancers from an Auto Scaling group
+    question: How do I stop Auto Scaling from registering instances with certain Classic Load Balancers?
+  phrasing_ops: 3
   slug: amazon-ec2-auto-scaling-load-balancer-api
 - baseURL: https://autoscaling.amazonaws.com
   baseurl_source: declared
   description: The Ec2 Auto Scaling Load Balancer Target Group API from Amazon EC2 Auto Scaling — 3 operation(s) for ec2 auto scaling load balancer target group.
   name: Amazon EC2 Auto Scaling Ec2 Auto Scaling Load Balancer Target Group API
+  phrasing_intents:
+  - id: AttachLoadBalancerTargetGroups
+    intent: Attach target groups to an Auto Scaling group
+    question: How do I attach an Application Load Balancer target group to an Auto Scaling group?
+  - id: DescribeLoadBalancerTargetGroups
+    intent: Describe target groups attached to an Auto Scaling group
+    question: Which target groups are attached to my Auto Scaling group?
+  - id: DetachLoadBalancerTargetGroups
+    intent: Detach target groups from an Auto Scaling group
+    question: How do I detach a target group from an Auto Scaling group?
+  phrasing_ops: 3
   slug: amazon-ec2-auto-scaling-load-balancer-target-group-api
 - baseURL: https://autoscaling.amazonaws.com
   baseurl_source: declared
   description: The Ec2 Auto Scaling Notification Configuration API from Amazon EC2 Auto Scaling — 3 operation(s) for ec2 auto scaling notification configuration.
   name: Amazon EC2 Auto Scaling Ec2 Auto Scaling Notification Configuration API
+  phrasing_intents:
+  - id: DeleteNotificationConfiguration
+    intent: Remove an SNS topic from an Auto Scaling group
+    question: How do I stop an Auto Scaling group from sending notifications to an SNS topic?
+  - id: DescribeNotificationConfigurations
+    intent: List SNS notification configurations for Auto Scaling groups
+    question: Which Auto Scaling groups are sending notifications to a given SNS topic?
+  - id: PutNotificationConfiguration
+    intent: Configure an Auto Scaling group to send SNS notifications
+    question: How do I get an Auto Scaling group to notify an SNS topic when it scales?
+  phrasing_ops: 3
   slug: amazon-ec2-auto-scaling-notification-configuration-api
 - baseURL: https://autoscaling.amazonaws.com
   baseurl_source: declared
   description: The Ec2 Auto Scaling Operations API from Amazon EC2 Auto Scaling — 39 operation(s) for ec2 auto scaling operations.
   name: Amazon EC2 Auto Scaling Ec2 Auto Scaling Operations API
+  phrasing_intents:
+  - id: CompleteLifecycleAction
+    intent: Complete a lifecycle hook action
+    question: How do I tell Auto Scaling to continue or abandon an instance waiting on a lifecycle hook?
+  - id: EnterStandby
+    intent: Move instances into standby
+    question: How do I temporarily remove instances from an Auto Scaling group without terminating them?
+  - id: ExitStandby
+    intent: Bring instances back from standby
+    question: How do I bring instances back into service after they were put into standby?
+  - id: LaunchInstances
+    intent: Launch instances into a group
+    question: How do I launch a specific number of new instances into an Auto Scaling group?
+  - id: RecordLifecycleActionHeartbeat
+    intent: Record a heartbeat for a lifecycle action
+    question: How do I keep a lifecycle hook from timing out while an instance is waiting?
+  - id: ResumeProcesses
+    intent: Resume suspended Auto Scaling processes
+    question: How do I restart processes that were suspended on an Auto Scaling group?
+  - id: RollbackInstanceRefresh
+    intent: Roll back an in-progress instance refresh
+    question: How do I undo an instance refresh that is in progress?
+  - id: SuspendProcesses
+    intent: Suspend Auto Scaling processes
+    question: How do I temporarily stop scaling processes on an Auto Scaling group?
+  phrasing_ops: 39
   slug: amazon-ec2-auto-scaling-operations-api
 - baseURL: https://autoscaling.amazonaws.com
   baseurl_source: declared
   description: The Ec2 Auto Scaling Policy API from Amazon EC2 Auto Scaling — 3 operation(s) for ec2 auto scaling policy.
   name: Amazon EC2 Auto Scaling Ec2 Auto Scaling Policy API
+  phrasing_intents:
+  - id: DeletePolicy
+    intent: Delete a scaling policy
+    question: How do I remove a scaling policy from an Auto Scaling group?
+  - id: DescribePolicies
+    intent: List scaling policies
+    question: What scaling policies exist in my account?
+  - id: ExecutePolicy
+    intent: Run a scaling policy immediately
+    question: Can I test a scaling policy by running it right away?
+  phrasing_ops: 3
   slug: amazon-ec2-auto-scaling-policy-api
 - baseURL: https://autoscaling.amazonaws.com
   baseurl_source: declared
   description: The Ec2 Auto Scaling Scaling Plan API from Amazon EC2 Auto Scaling — 4 operation(s) for ec2 auto scaling scaling plan.
   name: Amazon EC2 Auto Scaling Ec2 Auto Scaling Scaling Plan API
+  phrasing_intents:
+  - id: CreateScalingPlan
+    intent: Create a scaling plan
+    question: How do I create an Auto Scaling scaling plan for my application?
+  - id: DeleteScalingPlan
+    intent: Delete a scaling plan
+    question: How do I delete a scaling plan I no longer use?
+  - id: DescribeScalingPlans
+    intent: Describe scaling plans
+    question: What scaling plans exist for my application?
+  - id: UpdateScalingPlan
+    intent: Update a scaling plan
+    question: How do I change the scaling instructions on an existing plan?
+  phrasing_ops: 4
   slug: amazon-ec2-auto-scaling-scaling-plan-api
 - baseURL: https://autoscaling.amazonaws.com
   baseurl_source: declared
   description: The Ec2 Auto Scaling Scheduled Action API from Amazon EC2 Auto Scaling — 3 operation(s) for ec2 auto scaling scheduled action.
   name: Amazon EC2 Auto Scaling Ec2 Auto Scaling Scheduled Action API
+  phrasing_intents:
+  - id: BatchDeleteScheduledAction
+    intent: Delete several scheduled actions at once
+    question: How do I remove multiple scheduled actions from an Auto Scaling group in one call?
+  - id: DeleteScheduledAction
+    intent: Delete one scheduled action
+    question: Can I delete a single scheduled scaling action by name?
+  - id: DescribeScheduledActions
+    intent: List scheduled actions
+    question: Which scheduled actions are waiting to run on my Auto Scaling group?
+  phrasing_ops: 3
   slug: amazon-ec2-auto-scaling-scheduled-action-api
 - baseURL: https://autoscaling.amazonaws.com
   baseurl_source: declared
   description: The Ec2 Auto Scaling Traffic Source API from Amazon EC2 Auto Scaling — 3 operation(s) for ec2 auto scaling traffic source.
   name: Amazon EC2 Auto Scaling Ec2 Auto Scaling Traffic Source API
+  phrasing_intents:
+  - id: AttachTrafficSources
+    intent: Attach load balancers to an Auto Scaling group
+    question: How do I attach an Application Load Balancer to an Auto Scaling group?
+  - id: DescribeTrafficSources
+    intent: Describe traffic sources on an Auto Scaling group
+    question: Which load balancers are attached to my Auto Scaling group?
+  - id: DetachTrafficSources
+    intent: Detach load balancers from an Auto Scaling group
+    question: How do I detach a load balancer from an Auto Scaling group?
+  phrasing_ops: 3
   slug: amazon-ec2-auto-scaling-traffic-source-api
 - baseURL: https://autoscaling.amazonaws.com
   baseurl_source: declared
   description: The Ec2 Auto Scaling Warm Pool API from Amazon EC2 Auto Scaling — 3 operation(s) for ec2 auto scaling warm pool.
   name: Amazon EC2 Auto Scaling Ec2 Auto Scaling Warm Pool API
+  phrasing_intents:
+  - id: DeleteWarmPool
+    intent: Delete an Auto Scaling warm pool
+    question: How do I remove the warm pool from an Auto Scaling group?
+  - id: DescribeWarmPool
+    intent: Describe an Auto Scaling warm pool
+    question: What instances are in my Auto Scaling warm pool?
+  - id: PutWarmPool
+    intent: Create or update an Auto Scaling warm pool
+    question: How do I pre-warm instances for an Auto Scaling group?
+  phrasing_ops: 3
   slug: amazon-ec2-auto-scaling-warm-pool-api
 arazzos:
 - description: Resolve a launch configuration, then describe the group using it to audit its policies.
@@ -4493,7 +4648,7 @@ rules:
   slug: amazon-ec2-auto-scaling-spectral-rules
 score:
   band: exemplar
-  composite: 77.8
+  composite: 78.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -4508,22 +4663,22 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 72.11
+    base: 72.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.76
+    uncapped: 78.09
   coverage:
-    artifact_dirs: 48
+    artifact_dirs: 49
     catalog_earned: 80.0
     catalog_earned_first_party: 8.0
     catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 82.4
-    developer_ergonomics: 84.6
+    contract_quality: 83.4
+    developer_ergonomics: 85.0
     discoverability: 91.1
     operational_transparency: 35.7
   jurisdiction:
@@ -4538,8 +4693,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 85.7
-      total: 14
+      marker_coverage: 100.0
+      total: 12
     mcp: derived
     skills: derived
   regulatory:
@@ -4548,8 +4703,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

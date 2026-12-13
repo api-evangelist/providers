@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: platform
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.4
-  scored_at: '2026-11-28'
+  score: 46.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Infyicon API as documented publicly: 3 operations. Contract generated from the documentation by API Evangelist (2026-11-12); not the provider''s own document.'
@@ -205,7 +207,7 @@ plans:
 - name: Infyicon Plans Pricing
   plan_count: 3
   slug: infyicon-com-plans-pricing
-random_paper: 5
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 72
@@ -230,11 +232,11 @@ score:
       mean: 15.1
       score: 24.5
       weight: 0.15
-    base: 35.51
+    base: 35.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.92
+    uncapped: 36.86
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 61.8
     catalog_earned_first_party: 12.0
     catalog_gap: 53.3
@@ -245,7 +247,7 @@ score:
     access_clarity: 61.7
     contract_governance: 35.6
     contract_quality: 21.1
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 76.7
     operational_transparency: 23.8
   needs_work:
@@ -273,13 +275,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/infyicon-com/infyicon-com-2026-12-08T220539.png
 security:
 - kind: domain-security
   name: Infyicon Domain Security

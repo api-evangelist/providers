@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 24.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: AdRadar MCP provides tools to search the public Meta Ad Library and TikTok Creative Center, classify ads, and check credit balance.
@@ -131,7 +133,7 @@ plans:
 - name: AdRadar Plans Pricing
   plan_count: 6
   slug: adradarmcp-cloud-plans-pricing
-random_paper: 7
+random_paper: 23
 score:
   band: emerging
   composite: 18.3
@@ -143,11 +145,11 @@ score:
       mean: 15.1
       score: 9.1
       weight: 0.15
-    base: 19.24
+    base: 19.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.34
+    uncapped: 18.28
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -158,7 +160,7 @@ score:
     access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
@@ -177,13 +179,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 9.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/adradarmcp-cloud/adradarmcp-cloud-2026-12-08T091215.png
 security:
 - kind: authentication
   name: AdRadar Authentication

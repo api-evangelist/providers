@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 6.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: APIs offered through the ARTE developer portal; documentation and keys are behind a GitHub sign-in, and no public contract was found.
@@ -105,10 +107,10 @@ name: ARTE
 nav: Providers
 network: true
 overview: ARTE is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Media, Television, Streaming, and Video.
-random_paper: 12
+random_paper: 8
 score:
   band: minimal
-  composite: 10.0
+  composite: 9.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -117,21 +119,22 @@ score:
       mean: 15.1
       score: 9.8
       weight: 0.15
-    base: 10.83
+    base: 9.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.04
+    uncapped: 9.08
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.9
   facets:
     access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 4.7
     discoverability: 66.1
     operational_transparency: 4.8
   needs_work:
@@ -140,6 +143,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 10.0
   provenance: null
   regulatory:
     applies: true
@@ -147,12 +151,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 9.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/arte/arte-2026-12-08T192952.png
 security:
 - kind: domain-security
   name: ARTE Domain Security

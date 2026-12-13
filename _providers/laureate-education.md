@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Laureate Education does not expose a public developer API, OpenAPI specification, SDK, CLI, webhook, GraphQL endpoint, status page or changelog. This entry documents the company's public corporate sur
@@ -109,7 +111,7 @@ overview: 'Laureate Education is listed with 2 APIs on the [APIs.io](https://api
 
 
   Laureate Education''s developer surface includes developer portal and 10 more developer resources.'
-random_paper: 6
+random_paper: 4
 score:
   band: minimal
   composite: 7.0
@@ -121,9 +123,9 @@ score:
       mean: 18.4
       score: 4.9
       weight: 0.15
-    base: 9.07
+    base: 9.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.05
+    uncapped: 7.01
   coverage:
     artifact_dirs: 3
     catalog_earned: 32.0
@@ -136,7 +138,7 @@ score:
     access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 58.9
     operational_transparency: 0.0
   jurisdiction:
@@ -155,8 +157,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

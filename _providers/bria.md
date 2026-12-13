@@ -22,10 +22,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -40,6 +41,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -48,8 +50,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 62.8
-  scored_at: '2026-11-28'
+  score: 62.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 82
   human_in_the_loop: 1
@@ -634,6 +636,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/bria-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/bria-ai/bria-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/bria-ai/cursor-plugin
 created: '2026-08-08'
 description: 'Bria is an enterprise visual generative AI platform that exposes image generation, image editing, video editing, product-shot and automotive imagery, tailored (fine-tuned) model training, ads generation and content attribution as production REST APIs on engine.prod.bria-api.com. Its models are trained exclusively on licensed data from partners such as Getty Images, Alamy and Envato, and outputs carry commercial licensing and IP indemnification. The v2 API is asynchronous by default: endpoints return a request_id plus a status_url for polling, with signed webhook delivery as the production alternative. Bria publishes ten OpenAPI 3.0 descriptions, a hosted MCP server at mcp.prod.bria-api.com, first-party Agent Skills for coding agents, a Python SDK, ComfyUI/Photoshop/Figma/Nuke/Houdini/OBS integrations, and an llms.txt index on both its documentation and platform hosts.'
 finops:
@@ -660,7 +670,7 @@ overview: 'Bria publishes 11 API contracts, indexed on the [APIs.io](https://api
   The Bria catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Bria''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, support, engineering blog, and 38 more developer resources.'
+  Bria''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, support, engineering blog, and 40 more developer resources.'
 plans:
 - name: Bria Plans Pricing
   plan_count: 12
@@ -668,7 +678,7 @@ plans:
 - name: Bria Price Estimates
   plan_count: 0
   slug: bria-price-estimates
-random_paper: 24
+random_paper: 22
 rate_limits:
 - limit_count: 3
   name: Bria Rate Limits
@@ -693,7 +703,7 @@ scopes:
   summary_line: 3 scopes · authorizationCode/deviceCode
 score:
   band: exemplar
-  composite: 67.4
+  composite: 67.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -708,22 +718,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.03
+    base: 65.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.37
+    uncapped: 67.47
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 71.5
     catalog_earned_first_party: 24.0
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 54.7
-    developer_ergonomics: 76.2
+    developer_ergonomics: 76.7
     discoverability: 80.0
     operational_transparency: 61.9
   needs_work:
@@ -749,8 +759,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 38.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

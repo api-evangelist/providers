@@ -16,12 +16,14 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -36,7 +38,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: false
+    oss_agent_tooling: na
+    pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
@@ -44,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-28'
+  score: 39.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 0
@@ -606,6 +609,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/spotify-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/spotify/portal-ai-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/spotify/ads-agentic-tools
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/spotify/confidence-ai-plugins
 created: '2023-11-15'
 description: Spotify is the world's leading music streaming platform with 600M+ users and 100M+ tracks. The Spotify Web API enables developers to discover music and podcasts, manage Spotify libraries, control audio playback, access audio analysis, and build personalized music experiences. Authentication uses OAuth 2.0 with scopes for user-authorized access. The API underwent significant changes in February 2026 with new generic library endpoints and streamlined playlist management.
 examples:
@@ -651,12 +666,12 @@ overview: 'Spotify publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Spotify catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Spotify''s developer surface includes authentication, getting-started guide, changelog, engineering blog, and 25 more developer resources.'
+  Spotify''s developer surface includes authentication, getting-started guide, changelog, engineering blog, and 28 more developer resources.'
 plans:
 - name: Spotify Plans Pricing
   plan_count: 3
   slug: spotify-plans-pricing
-random_paper: 2
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: Spotify Rate Limits
@@ -692,7 +707,7 @@ scopes:
   summary_line: 19 scopes · authorizationCode
 score:
   band: developing
-  composite: 52.8
+  composite: 53.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -707,9 +722,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.29
+    base: 51.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.77
+    uncapped: 53.83
   coverage:
     artifact_dirs: 32
     catalog_earned: 69.0
@@ -717,12 +732,12 @@ score:
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 36.2
     contract_governance: 27.3
     contract_quality: 77.9
-    developer_ergonomics: 41.7
+    developer_ergonomics: 47.0
     discoverability: 73.2
     operational_transparency: 35.7
   previous_composite: 52.8
@@ -739,8 +754,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

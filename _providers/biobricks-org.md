@@ -38,8 +38,13 @@ apis:
   description: The mcp API from biobricks-org — 1 operation(s) for mcp.
   name: biobricks-org MCP API
   slug: biobricks-org-mcp-api
-artifact_total: 13
+artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/biobricks-org/capabilities/biobricks-org-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/biobricks-org-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/biobricks-org/agentic-access/biobricks-org-agentic-access.yml
   title: ''
@@ -170,12 +175,12 @@ overview: 'biobricks-org publishes 1 API contract, indexed on the [APIs.io](http
   The biobricks-org catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  biobricks-org''s developer surface includes API reference, getting-started guide, support, pricing, and 20 more developer resources.'
+  biobricks-org''s developer surface includes API reference, getting-started guide, support, pricing, and 21 more developer resources.'
 plans:
 - name: biobricks-org Plans Pricing
   plan_count: 0
   slug: biobricks-org-plans-pricing
-random_paper: 25
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: biobricks-org Rate Limits
@@ -193,11 +198,6 @@ rules:
     info: 4
     warn: 1
   slug: biobricks-org-rules
-scopes:
-- name: biobricks-org Scopes
-  scope_count: 0
-  slug: biobricks-org-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 screenshot: https://apis.io/screenshots/biobricks-org/biobricks-org-2026-11-03T121734.png
 security:
 - kind: authentication

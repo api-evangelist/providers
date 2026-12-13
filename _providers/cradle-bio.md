@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The Cradle Platform API is an enterprise REST API for programmatic access to Cradle's AI-driven protein engineering platform. It is organized under per-workspace v2 endpoints and exposes resource grou
@@ -142,7 +144,7 @@ overview: 'Cradle is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   Cradle''s developer surface includes documentation, API reference, engineering blog, and 17 more developer resources.'
-random_paper: 16
+random_paper: 26
 score:
   band: emerging
   composite: 11.3
@@ -154,9 +156,9 @@ score:
       mean: 12.1
       score: 4.4
       weight: 0.15
-    base: 12.49
+    base: 12.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.33
+    uncapped: 11.29
   coverage:
     artifact_dirs: 7
     catalog_earned: 37.0
@@ -169,7 +171,7 @@ score:
     access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 66.1
     operational_transparency: 14.3
   previous_composite: 11.3
@@ -180,8 +182,8 @@ score:
     regime: Health
     regime_id: health
     score: 4.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

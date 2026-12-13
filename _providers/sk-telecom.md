@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.5
-  scored_at: '2026-11-28'
+  score: 42.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -196,7 +198,7 @@ apis:
   description: The Voice API from SK Telecom — 1 operation(s) for voice.
   name: SK Telecom Voice API
   slug: sk-telecom-voice-api
-artifact_total: 48
+artifact_total: 74
 collections:
 - collection_type: open
   name: A.X tts
@@ -217,6 +219,36 @@ collections:
   name: 주거 생활
   slug: open-sk-telecom-puzzle-residence
 common:
+- group: design
+  href: https://artifacts.apis.io/sk-telecom/rules/sk-telecom-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sk-telecom-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sk-telecom/json-ld/sk-telecom-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/sk-telecom-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/sk-telecom/vocabulary/sk-telecom-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/sk-telecom-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/sk-telecom/hosts/sk-telecom-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/sk-telecom-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/sk-telecom/integrations/sk-telecom-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/sk-telecom-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/sk-telecom/vendors/sk-telecom-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/sk-telecom-vendors.yml
 - group: other
   href: https://artifacts.apis.io/sk-telecom/capabilities/sk-telecom-capability-edges.yml
   title: ''
@@ -420,11 +452,6 @@ common:
   title: ''
   type: DataModel
   url: data-model/sk-telecom-data-model.yml
-- group: build
-  href: https://artifacts.apis.io/sk-telecom/packages/sk-telecom-packages.yml
-  title: ''
-  type: Packages
-  url: packages/sk-telecom-packages.yml
 - group: start
   href: https://artifacts.apis.io/sk-telecom/sandbox/sk-telecom-sandbox.yml
   title: ''
@@ -440,16 +467,6 @@ common:
   title: ''
   type: MCPServer
   url: mcp/sk-telecom-mcp.yml
-- group: build
-  href: https://artifacts.apis.io/sk-telecom/mcp/sk-telecom-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/sk-telecom-tool-crosswalk.yml
-- group: agent
-  href: https://artifacts.apis.io/sk-telecom/llms/sk-telecom-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/sk-telecom-llms.txt
 - group: agent
   href: https://artifacts.apis.io/sk-telecom/skills/_index.yml
   title: ''
@@ -460,11 +477,102 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/sk-telecom-privacy-policy.yml
+coverage:
+  checked: '2026-12-11'
+  detail: SK open API portal returns HTML error pages and no machine‑readable OpenAPI spec.
+  evidence:
+  - status: 404
+    url: https://openapi.sk.com/openapi.json
+  - status: 403
+    url: https://apis.openapi.sk.com/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-25'
 description: 'SK Telecom Co., Ltd. is South Korea''s largest mobile network operator, headquartered at SK T-Tower in Jung-gu, Seoul, and the telecom arm of SK Group. It runs the country''s largest 5G and LTE network, sells fixed broadband and IPTV through subsidiary SK Broadband, operates the T world retail and care channel, and has repositioned itself as an "AI company" around its A.X sovereign Korean LLM family, the NUGU voice assistant, and the A. (A dot) assistant. Its position in the telecom value chain is that of a facilities-based incumbent carrier: it owns the radio access network, spectrum, SIM base, and identity rails that the rest of the Korean digital economy authenticates against. Its API posture is split in an unusual way. SK Telecom does run a genuine, self-serve public developer portal — SK open API at openapi.sk.com, operated by SK Telecom Co., Ltd. — but what it publishes there is AI, big-data and mobility product APIs (speech synthesis, face recognition, congestion and
   floating-population analytics, video analysis), not network APIs. The legacy T developers subdomains developer.sktelecom.com and developers.sktelecom.com both resolve in DNS to 211.188.149.18 and refuse connections on port 443 — a dead developer programme with dangling hostnames. On the network-API side SK Telecom is a named CAMARA participant and appears in the CAMARA landscape as an operator, has an organisation page in GSMA''s Open Gateway directory, signed a domestic MoU with KT and LG Uplus in October 2024 to standardise six network APIs through Korea''s TTA, endorsed the Bridge Alliance API Exchange, and signed an MoU with Aduna through subsidiary SK telink in September 2025 — but no CAMARA endpoint (Number Verification, SIM Swap, KYC Match, Quality on Demand) is callable from any SK Telecom-operated developer portal. Developers who want SK Telecom network capability reach it through aggregators — Bridge Alliance BAEx on Singtel''s Paragon platform, surfaced through Nokia''s Network
   as Code developer portal, or Aduna — not from SK Telecom directly.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: AptMoveStatMonthly
+  property_count: 6
+  slug: sk-telecom-apt-move-stat-monthly
+- name: AptPoiRateStatMonthly
+  property_count: 6
+  slug: sk-telecom-apt-poi-rate-stat-monthly
+- name: AptResidentDemoStatMonthly
+  property_count: 6
+  slug: sk-telecom-apt-resident-demo-stat-monthly
+- name: AptResidentFeatureStatMonthly
+  property_count: 6
+  slug: sk-telecom-apt-resident-feature-stat-monthly
+- name: Apt
+  property_count: 2
+  slug: sk-telecom-apt
+- name: AptSchoolStatMonthly
+  property_count: 7
+  slug: sk-telecom-apt-school-stat-monthly
+- name: AptSubwayStationStatMonthly
+  property_count: 8
+  slug: sk-telecom-apt-subway-station-stat-monthly
+- name: AptSubwayUseRateStatMonthly
+  property_count: 6
+  slug: sk-telecom-apt-subway-use-rate-stat-monthly
+- name: AptWorkplaceStatMonthly
+  property_count: 6
+  slug: sk-telecom-apt-workplace-stat-monthly
+- name: AptYpRateStatMonthly
+  property_count: 6
+  slug: sk-telecom-apt-yp-rate-stat-monthly
+- name: AreaBizCategory
+  property_count: 6
+  slug: sk-telecom-area-biz-category
+- name: AreaCongestionRawHourly
+  property_count: 3
+  slug: sk-telecom-area-congestion-raw-hourly
+- name: AreaCongestionRltm
+  property_count: 3
+  slug: sk-telecom-area-congestion-rltm
+- name: AreaCongestionStatHourly
+  property_count: 5
+  slug: sk-telecom-area-congestion-stat-hourly
+- name: Area
+  property_count: 2
+  slug: sk-telecom-area
+- name: AreaVisitorCountRawDaily
+  property_count: 5
+  slug: sk-telecom-area-visitor-count-raw-daily
+- name: AreaVisitorDistance
+  property_count: 5
+  slug: sk-telecom-area-visitor-distance
+- name: AreaVisitorSeg
+  property_count: 5
+  slug: sk-telecom-area-visitor-seg
+- name: AreaVisitorType
+  property_count: 5
+  slug: sk-telecom-area-visitor-type
+- name: PoiCongestionRltm
+  property_count: 3
+  slug: sk-telecom-poi-congestion-rltm
+- name: PoiCongestionStatHourly
+  property_count: 5
+  slug: sk-telecom-poi-congestion-stat-hourly
+- name: Poi
+  property_count: 2
+  slug: sk-telecom-poi
+- name: PoiVisitorCountRawDaily
+  property_count: 5
+  slug: sk-telecom-poi-visitor-count-raw-daily
+- name: PoiVisitorDistance
+  property_count: 5
+  slug: sk-telecom-poi-visitor-distance
+- name: ResponseStatus
+  property_count: 3
+  slug: sk-telecom-response-status
+jsonld:
+- class_count: 42
+  name: Sk Telecom Context
+  property_count: 43
+  slug: sk-telecom-context
 layout: provider
 mcp_servers:
 - description: SK Telecom does not author or operate an MCP server for its APIs. It does, however, publish every API reference on the ReadMe documentation platform, and each of the five SK open API documentation hub
@@ -477,31 +585,31 @@ network: true
 overview: 'SK Telecom publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Apartment API, Area Info API, Company API, and 29 more. Tagged areas include Telecommunications, South Korea, Mobile Network Operator, Network APIs, and CAMARA.
 
 
-  The SK Telecom catalog on APIs.io includes 1 Spectral governance ruleset.
+  The SK Telecom catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SK Telecom''s developer surface includes authentication, signup flow, support, FAQ, engineering blog, documentation, changelog, and 46 more developer resources.'
-random_paper: 24
+  SK Telecom''s developer surface includes authentication, signup flow, support, FAQ, engineering blog, documentation, changelog, and 49 more developer resources.'
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: SK Telecom Rate Limits
   slug: sk-telecom-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 89
+  effective_rule_count: 90
   extends:
   - spectral:oas
   name: SK Telecom API Rules
-  rule_count: 48
+  rule_count: 49
   severity_counts:
-    error: 33
+    error: 35
     hint: 0
     info: 2
-    warn: 13
+    warn: 12
   slug: sk-telecom-rules
 score:
   band: developing
-  composite: 45.4
+  composite: 49.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -516,22 +624,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.29
+    base: 50.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.44
+    uncapped: 49.28
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 39.5
+    artifact_dirs: 37
+    catalog_earned: 60.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 75.5
+    catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.9
   facets:
     access_clarity: 31.9
-    contract_governance: 18.2
-    contract_quality: 55.7
-    developer_ergonomics: 66.1
+    contract_governance: 22.0
+    contract_quality: 70.5
+    developer_ergonomics: 64.5
     discoverability: 71.7
     operational_transparency: 26.2
   jurisdiction:
@@ -564,8 +672,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 19.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -579,16 +687,16 @@ security:
 - kind: domain-security
   name: SK Telecom Domain Security
   slug: sk-telecom-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4
 skills:
-- name: Analyze video and images with SK Telecom META
+- name: analyze-video-and-images-with-sk-telecom-meta
   slug: sk-telecom-analyze-video-with-meta
-- name: Enroll and recognize a face with SK Telecom A. facecan
+- name: enroll-and-recognize-a-face-with-sk-telecom-a-facecan
   slug: sk-telecom-enroll-and-recognize-a-face
-- name: Read place and commercial-area congestion from SK Telecom Geovision Puzzle
+- name: read-place-and-commercial-area-congestion-from-sk-telecom-geovis
   slug: sk-telecom-read-place-congestion
-- name: Synthesize Korean speech with SK Telecom A.X TTS
+- name: synthesize-korean-speech-with-sk-telecom-a-x-tts
   slug: sk-telecom-synthesize-korean-speech
 slug: sk-telecom
 tags:

@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: platform
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.2
-  scored_at: '2026-11-28'
+  score: 50.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 183
   human_in_the_loop: 7
@@ -58,75 +60,336 @@ apis:
   baseurl_source: declared
   description: The Account credentials API from communicate-so — 4 operation(s) for account credentials.
   name: communicate-so Account credentials API
+  phrasing_intents:
+  - id: bootstrapAccountCredential
+    intent: Issue a new account credential from email and password
+    question: How do I get an account credential without cookies or an Origin?
+  - id: createAccountCredential
+    intent: Create an application credential for a user
+    question: How do I create an API credential scoped to my own user account?
+  - id: listAccountCredentials
+    intent: List my account credential metadata
+    question: Which credentials have I issued for my account?
+  - id: editAccountCredential
+    intent: Rename or narrow an active credential
+    question: Can I rename a credential I already issued?
+  - id: revokeAccountCredential
+    intent: Revoke an owned credential
+    question: How do I revoke a credential I issued?
+  - id: rotateAccountCredential
+    intent: Rotate a credential without expanding its authority
+    question: How do I rotate a credential so it keeps the same authority?
+  phrasing_ops: 6
   slug: communicate-so-account-credentials-api
 - baseURL: https://app.communicate.so/api/v1
   baseurl_source: declared
   description: The Account preferences API from communicate-so — 1 operation(s) for account preferences.
   name: communicate-so Account preferences API
+  phrasing_intents:
+  - id: getAccountPreferences
+    intent: Read account preferences
+    question: What inbox view does the signed-in user prefer across workspaces?
+  - id: updateAccountPreferences
+    intent: Set account preferences
+    question: How do I change the inbox view the user sees everywhere?
+  phrasing_ops: 2
   slug: communicate-so-account-preferences-api
 - baseURL: https://app.communicate.so/api/v1
   baseurl_source: declared
   description: The Agents API from communicate-so — 73 operation(s) for agents.
   name: communicate-so Agents API
+  phrasing_intents:
+  - id: readMemberAgentAccess
+    intent: Read a member's agent allow-list
+    question: Which agents is a particular member allowed to use?
+  - id: updateMemberAgentAccess
+    intent: Replace a member's agent allow-list
+    question: How do I restrict which agents a member can use?
+  - id: readAgentAnalytics
+    intent: Read an agent's analytics for recent days
+    question: How has my agent performed over the last 30 days?
+  - id: readAgentAnalyticsSummary
+    intent: Read an agent's analytics summary
+    question: What is the overall analytics summary for one agent?
+  - id: readAgentAnalyticsSurface
+    intent: List an agent's available analytics views
+    question: Which analytics views can I see for an agent?
+  - id: readAgentAnalyticsReport
+    intent: Read one analytics report for an agent
+    question: Can I pull a specific analytics report for an agent?
+  - id: readAgentClassificationPolicy
+    intent: Read an agent's topic classification policy
+    question: How are conversations classified for an agent's analytics?
+  - id: setClassificationPolicy
+    intent: Set how conversations are classified for analytics
+    question: How do I change how conversations are classified for analytics?
+  phrasing_ops: 94
   slug: communicate-so-agents-api
 - baseURL: https://app.communicate.so/api/v1
   baseurl_source: declared
   description: The Authentication API from communicate-so — 1 operation(s) for authentication.
   name: communicate-so Authentication API
+  phrasing_intents:
+  - id: createAccessToken
+    intent: Exchange an API key for an access token
+    question: How do I get an access token for the Communicate So API?
+  phrasing_ops: 1
   slug: communicate-so-authentication-api
 - baseURL: https://app.communicate.so/api/v1
   baseurl_source: declared
   description: The Chat API from communicate-so — 1 operation(s) for chat.
   name: communicate-so Chat API
+  phrasing_intents:
+  - id: chatWithAgent
+    intent: Send a chat turn to an agent
+    question: How do I send a prompt to an agent and get one full response back?
+  phrasing_ops: 1
   slug: communicate-so-chat-api
 - baseURL: https://app.communicate.so/api/v1
   baseurl_source: declared
   conformant_ops: 1
   description: The Discovery API from communicate-so — 1 operation(s) for discovery.
   name: communicate-so Discovery API
+  phrasing_intents:
+  - id: listCapabilities
+    intent: List registered contracts and adapters
+    question: Which shared contracts and schemas are registered?
+  phrasing_ops: 1
   slug: communicate-so-discovery-api
 - baseURL: https://app.communicate.so/api/v1
   baseurl_source: declared
   description: The Grill API from communicate-so — 8 operation(s) for grill.
   name: communicate-so Grill API
+  phrasing_intents:
+  - id: readActiveGrillRound
+    intent: Resume the active training round
+    question: Is there an active training round I can resume?
+  - id: createGrillRound
+    intent: Start a new training round
+    question: How do I start a new training round for an agent?
+  - id: readGrillRound
+    intent: Read a training round and its questions
+    question: What questions are in a training round?
+  - id: answerGrillQuestion
+    intent: Answer a training question
+    question: How do I answer a training question?
+  - id: draftGrillAnswer
+    intent: Draft an answer from live retrieval
+    question: Can I draft an answer without saving it?
+  - id: skipGrillQuestion
+    intent: Skip a training question
+    question: How do I skip a training question?
+  - id: regenerateGrillQuestion
+    intent: Replace an unanswered training question
+    question: How do I get a new training question when I skip one?
+  - id: finishGrillRound
+    intent: Publish a training round as Q&A knowledge
+    question: How do I publish answered training pairs as Q&A knowledge?
+  phrasing_ops: 8
   slug: communicate-so-grill-api
 - baseURL: https://app.communicate.so/api/v1
   baseurl_source: declared
   description: The Inbox API from communicate-so — 16 operation(s) for inbox.
   name: communicate-so Inbox API
+  phrasing_intents:
+  - id: listInboxLiveSupportRequests
+    intent: List support requests still live on a conversation
+    question: Which support requests on a conversation still need a disposition?
+  - id: requestInboxCopilotSuggestion
+    intent: Draft, summarize, answer or translate a reply draft
+    question: Can Copilot draft a reply to a customer message without sending it?
+  - id: endorseInboxCopilotLearning
+    intent: Record a teammate's use of a Copilot suggestion
+    question: How do I tell the system a teammate used a Copilot suggestion?
+  - id: presignInboxAttachment
+    intent: Stage an attachment for a reply
+    question: How do I get a short-lived upload URL for a reply attachment?
+  - id: confirmInboxAttachment
+    intent: Verify and scan an uploaded attachment
+    question: How do I verify an attachment I uploaded so it can be included in a reply?
+  - id: readInboxAttachmentUrl
+    intent: Get a download URL for a conversation attachment
+    question: How do I download an attachment that's already on a conversation?
+  - id: retryInboxReply
+    intent: Re-queue a failed or uncertain reply
+    question: How do I resend a reply that failed or was uncertain?
+  - id: attachInboxLabel
+    intent: Add a label to a conversation
+    question: How do I label a conversation in the inbox?
+  phrasing_ops: 18
   slug: communicate-so-inbox-api
 - baseURL: https://app.communicate.so/api/v1
   baseurl_source: declared
   description: The Learnings API from communicate-so — 3 operation(s) for learnings.
   name: communicate-so Learnings API
+  phrasing_intents:
+  - id: listLearnings
+    intent: Review an agent's captured learnings
+    question: What knowledge has my agent captured so far?
+  - id: approveLearning
+    intent: Approve a captured learning
+    question: How do I publish an agent's captured knowledge?
+  - id: rejectLearning
+    intent: Reject a captured learning
+    question: How do I discard an agent's captured knowledge?
+  phrasing_ops: 3
   slug: communicate-so-learnings-api
 - baseURL: https://app.communicate.so/api/v1
   baseurl_source: declared
   description: The Notifications API from communicate-so — 9 operation(s) for notifications.
   name: communicate-so Notifications API
+  phrasing_intents:
+  - id: readNotificationPublicKey
+    intent: Get the VAPID public key for push notifications
+    question: Where do I get the VAPID public key my browser push subscription needs?
+  - id: listNotificationDevices
+    intent: List my push notification devices
+    question: Which devices have I registered for push notifications?
+  - id: registerNotificationDevice
+    intent: Register a push subscription for notifications
+    question: How do I register a browser push subscription so I get notifications?
+  - id: readNotificationBadge
+    intent: Get my unread notification count
+    question: How many unread notifications do I have?
+  - id: renameNotificationDevice
+    intent: Rename a notification device
+    question: Can I rename a push subscription I registered?
+  - id: deleteNotificationDevice
+    intent: Remove a notification device
+    question: How do I stop push notifications on a device I no longer use?
+  - id: readNotificationSettings
+    intent: Get my notification settings for a workspace
+    question: What notifications am I set up to receive in a workspace?
+  - id: updateNotificationSettings
+    intent: Update my notification preferences
+    question: How do I turn off push notifications for new messages?
+  phrasing_ops: 11
   slug: communicate-so-notifications-api
 - baseURL: https://app.communicate.so/api/v1
   baseurl_source: declared
   description: The Sources API from communicate-so — 11 operation(s) for sources.
   name: communicate-so Sources API
+  phrasing_intents:
+  - id: createSource
+    intent: Add a text or Q&A source to an agent
+    question: How do I train an agent on a new text or Q&A source?
+  - id: listSources
+    intent: List an agent's knowledge sources
+    question: Which sources are ready and how many chunks does each have?
+  - id: readSourceContent
+    intent: Read an agent's source content
+    question: What text is in a particular source on my agent?
+  - id: updateSourceContent
+    intent: Replace a source's title or content
+    question: How do I change the title of an existing source?
+  - id: deleteSource
+    intent: Remove a source and its indexed knowledge
+    question: How do I delete a source and everything indexed from it?
+  - id: uploadSourceFile
+    intent: Upload and extract a knowledge document
+    question: How do I upload a PDF or Word document for an agent to read?
+  - id: recrawlSource
+    intent: Queue a website source for a fresh crawl
+    question: How do I force a website source to be crawled again?
+  - id: updateSourceRefresh
+    intent: Turn scheduled refresh on or off for a source
+    question: How do I stop a website source from refreshing automatically?
+  phrasing_ops: 15
   slug: communicate-so-sources-api
 - baseURL: https://app.communicate.so/api/v1
   baseurl_source: declared
   description: The Teams API from communicate-so — 4 operation(s) for teams.
   name: communicate-so Teams API
+  phrasing_intents:
+  - id: listTeams
+    intent: List teams in a workspace
+    question: Which teams exist in my workspace and who belongs to each?
+  - id: createTeam
+    intent: Create a team in a workspace
+    question: How do I create a new team for a workspace?
+  - id: updateTeam
+    intent: Rename a team
+    question: Can I rename an existing team?
+  - id: deleteTeam
+    intent: Delete a team from a workspace
+    question: How do I delete a team from a workspace?
+  - id: addTeamMember
+    intent: Add a member to a team
+    question: How do I add a workspace member to a team?
+  - id: removeTeamMember
+    intent: Remove a member from a team
+    question: How do I take a member off a team?
+  phrasing_ops: 6
   slug: communicate-so-teams-api
 - baseURL: https://app.communicate.so/api/v1
   baseurl_source: declared
   description: The Workspace members API from communicate-so — 6 operation(s) for workspace members.
   name: communicate-so Workspace members API
+  phrasing_intents:
+  - id: listWorkspaceMembers
+    intent: List members and identities in a workspace
+    question: Who are the members of my workspace and what roles do they hold?
+  - id: addWorkspaceMember
+    intent: Add a user to a workspace
+    question: How do I invite a teammate to my workspace?
+  - id: updateWorkspaceMemberRole
+    intent: Change a member's role in a workspace
+    question: Can I promote or demote a teammate's role?
+  - id: removeWorkspaceMember
+    intent: Remove a non-owner member from a workspace
+    question: How do I remove someone from my workspace?
+  - id: listWorkspaceInvites
+    intent: List pending workspace invitations
+    question: Which invitations are still waiting to be accepted in my workspace?
+  - id: createWorkspaceInvite
+    intent: Invite someone to a workspace
+    question: How do I invite a new person to my workspace?
+  - id: resendWorkspaceInvite
+    intent: Resend or reactivate a workspace invitation
+    question: How do I resend an invitation that never went through?
+  - id: cancelWorkspaceInvite
+    intent: Cancel a workspace invitation
+    question: How do I withdraw an invitation I sent by mistake?
+  phrasing_ops: 9
   slug: communicate-so-workspace-members-api
 - baseURL: https://app.communicate.so/api/v1
   baseurl_source: declared
   description: The Workspaces API from communicate-so — 79 operation(s) for workspaces.
   name: communicate-so Workspaces API
+  phrasing_intents:
+  - id: listWorkspaces
+    intent: List workspaces I own
+    question: Which workspaces does my account have access to?
+  - id: createWorkspace
+    intent: Create a new workspace
+    question: How do I create a new workspace for my account?
+  - id: createContact
+    intent: Add a contact to a workspace
+    question: How do I add a person as a contact in a workspace?
+  - id: listContacts
+    intent: Search contacts in a workspace
+    question: How do I find a contact in a workspace by name?
+  - id: removeContact
+    intent: Remove a contact from a workspace
+    question: How do I remove a contact from a workspace without deleting their conversations?
+  - id: readContactProfile
+    intent: Read a contact's profile
+    question: How do I look up one contact's profile in a workspace?
+  - id: updateContactProfile
+    intent: Edit a contact's profile
+    question: How do I change a contact's email or company in a workspace?
+  - id: mergeSupportRequests
+    intent: Merge duplicate support requests
+    question: How do I merge several duplicate support requests into one?
+  phrasing_ops: 95
   slug: communicate-so-workspaces-api
 artifact_total: 83
 common:
+- group: other
+  href: https://artifacts.apis.io/communicate-so/capabilities/communicate-so-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/communicate-so-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/communicate-so/agentic-access/communicate-so-agentic-access.yml
   title: ''
@@ -548,12 +811,12 @@ overview: 'communicate-so publishes 1 API contract, indexed on the [APIs.io](htt
   The communicate-so catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  communicate-so''s developer surface includes changelog, authentication, getting-started guide, documentation, API reference, pricing, support, and 37 more developer resources.'
+  communicate-so''s developer surface includes changelog, authentication, getting-started guide, documentation, API reference, pricing, support, and 38 more developer resources.'
 plans:
 - name: communicate-so Plans Pricing
   plan_count: 2
   slug: communicate-so-plans-pricing
-random_paper: 14
+random_paper: 16
 rate_limits:
 - limit_count: 3
   name: communicate-so Rate Limits
@@ -578,7 +841,7 @@ scopes:
   summary_line: 2 scopes
 score:
   band: exemplar
-  composite: 69.3
+  composite: 70.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -593,22 +856,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 66.38
+    base: 68.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.26
+    uncapped: 70.88
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 46
     catalog_earned: 85.8
     catalog_earned_first_party: 20.0
     catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 1.6
   facets:
     access_clarity: 87.2
     contract_governance: 22.0
     contract_quality: 78.3
-    developer_ergonomics: 54.0
+    developer_ergonomics: 62.1
     discoverability: 85.0
     operational_transparency: 57.1
   needs_work:
@@ -617,7 +880,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 68.0
+  previous_composite: 69.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -634,8 +897,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 41.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

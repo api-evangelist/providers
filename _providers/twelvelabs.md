@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-28'
+  score: 28.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -164,6 +166,18 @@ common:
   title: ''
   type: FinOps
   url: finops/twelvelabs-finops.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/twelvelabs-io/twelve-labs-claude-code-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.twelvelabs.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://twelvelabs.io/.well-known/agent-skills/index.json
 created: '2026-06-20'
 description: TwelveLabs builds video-understanding foundation models (Marengo for search and embeddings, Pegasus for analyzing video and generating text). The TwelveLabs API lets developers upload and index video, run any-to-video semantic search, generate text from video (titles, topics, hashtags, summaries, chapters, highlights, and open-ended analysis), and create multimodal embeddings over a REST interface authenticated with an x-api-key header.
 finops:
@@ -186,12 +200,12 @@ overview: 'TwelveLabs publishes 1 API contract, indexed on the [APIs.io](https:/
   The TwelveLabs catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  TwelveLabs'' developer surface includes pricing, authentication, documentation, and 8 more developer resources.'
+  TwelveLabs'' developer surface includes pricing, authentication, documentation, and 11 more developer resources.'
 plans:
 - name: TwelveLabs Plans Pricing
   plan_count: 13
   slug: twelvelabs-plans-pricing
-random_paper: 15
+random_paper: 17
 rate_limits:
 - limit_count: 9
   name: TwelveLabs Rate Limits
@@ -211,7 +225,7 @@ rules:
   slug: twelvelabs-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 36.0
+  composite: 37.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -226,9 +240,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 38.53
+    base: 40.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.96
+    uncapped: 37.81
   coverage:
     artifact_dirs: 16
     catalog_earned: 64.8
@@ -236,19 +250,19 @@ score:
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.8
   facets:
     access_clarity: 34.0
     contract_governance: 11.4
-    contract_quality: 51.0
-    developer_ergonomics: 29.8
+    contract_quality: 54.0
+    developer_ergonomics: 35.3
     discoverability: 73.2
     operational_transparency: 33.3
   previous_composite: 36.0
   provenance:
     agentic_access: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
@@ -258,8 +272,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 5.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

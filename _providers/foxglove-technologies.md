@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,7 +39,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
-    pagination_ratio: partial
+    oss_agent_tooling: na
+    pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.0
-  scored_at: '2026-11-28'
+  score: 35.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 39
   human_in_the_loop: 0
@@ -61,101 +63,369 @@ apis:
   baseurl_source: declared
   description: Coverage provides the ability to see which time spans are available within Foxglove.
   name: Foxglove Technologies Coverage API
+  phrasing_intents:
+  - id: getDataCoverage
+    intent: List data coverage ranges
+    question: Which time ranges does Foxglove have data for a device?
+  phrasing_ops: 1
   slug: foxglove-technologies-coverage-api
 - baseURL: https://api.foxglove.dev/v1
   baseurl_source: declared
   description: Custom properties are typed metadata which you can assign to devices. For example, you can create a device custom property identified with a key `locationId` and a type of `string`. This enables you t
   name: Foxglove Technologies Custom Properties API
+  phrasing_intents:
+  - id: getCustomProperties
+    intent: List custom properties
+    question: What custom properties have I defined for my resources?
+  - id: postCustomProperties
+    intent: Create a custom property
+    question: How do I add a custom property to a resource type?
+  - id: getCustomPropertiesById
+    intent: Get a custom property
+    question: What type and label does a given custom property have?
+  - id: patchCustomPropertiesById
+    intent: Edit a custom property
+    question: Can I rename a custom property's label?
+  - id: deleteCustomPropertiesById
+    intent: Delete a custom property
+    question: How do I remove a custom property from a device?
+  phrasing_ops: 5
   slug: foxglove-technologies-custom-properties-api
 - baseURL: https://api.foxglove.dev/v1
   baseurl_source: declared
   description: Device tokens authenticate a device to the API.
   name: Foxglove Technologies Device Tokens API
+  phrasing_intents:
+  - id: getDeviceTokens
+    intent: List device tokens
+    question: Which device tokens have been issued for a device?
+  - id: postDeviceTokens
+    intent: Create a device token
+    question: How do I issue a token that a device can use to connect?
+  - id: getDeviceTokensById
+    intent: Get a device token
+    question: What are the details of one device token?
+  - id: patchDeviceTokensById
+    intent: Enable or disable a device token
+    question: How do I temporarily disable a device token without deleting it?
+  - id: deleteDeviceTokensById
+    intent: Delete a device token
+    question: How do I revoke a device token?
+  phrasing_ops: 5
   slug: foxglove-technologies-device-tokens-api
 - baseURL: https://api.foxglove.dev/v1
   baseurl_source: declared
   description: Devices represent robots in your organization. It is common to have devices for both physical and virtual robots. Devices are referenced by other resources like recordings and events. A device may hav
   name: Foxglove Technologies Devices API
+  phrasing_intents:
+  - id: getDevices
+    intent: List devices
+    question: Which Foxglove devices are registered in my project?
+  - id: postDevices
+    intent: Create a device
+    question: How do I register a new Foxglove device?
+  - id: postActionsDevicesByNameOrIdUpdatePropertyTimeInterval
+    intent: Record a property value over a past time range
+    question: How do I correct a property value for a past time interval?
+  - id: getDevicesByNameOrId
+    intent: Get a device
+    question: What are the details of a specific Foxglove device?
+  - id: deleteDevicesByNameOrId
+    intent: Delete a device
+    question: How do I delete a Foxglove device?
+  - id: patchDevicesByNameOrId
+    intent: Update a device
+    question: How do I rename a Foxglove device?
+  - id: getDevicesByNameOrIdPropertyTimeIntervals
+    intent: List a device's property time intervals
+    question: When was a property value valid on a device?
+  - id: getDevicesByNameOrIdPropertyTimeIntervalsById
+    intent: Get one property time interval
+    question: What value and time range does a specific property interval cover?
+  phrasing_ops: 8
   slug: foxglove-technologies-devices-api
 - baseURL: https://api.foxglove.dev/v1
   baseurl_source: declared
   description: Event types help ensure data quality through validation, enable better filtering and analytics, and provide visual distinctions between categories of events.
   name: Foxglove Technologies Event Types API
+  phrasing_intents:
+  - id: getEventTypes
+    intent: List event types
+    question: What event types are defined for my Foxglove account?
+  - id: postEventTypes
+    intent: Create an event type
+    question: How do I define a new event type with its own color and custom properties?
+  - id: getEventTypesById
+    intent: Get an event type
+    question: What color and custom properties does a particular event type have?
+  - id: patchEventTypesById
+    intent: Update an event type
+    question: Can I change the color of an existing event type?
+  - id: deleteEventTypesById
+    intent: Delete an event type
+    question: How do I remove an event type I no longer use?
+  phrasing_ops: 5
   slug: foxglove-technologies-event-types-api
 - baseURL: https://api.foxglove.dev/v1
   baseurl_source: declared
   description: 'Adding events can help you quickly identify, categorize, and search for points of interest in your data. Each event is tied to a device and time span, and can contain metadata. You can list events by '
   name: Foxglove Technologies Events API
+  phrasing_intents:
+  - id: getEvents
+    intent: List events
+    question: How do I list events from a device?
+  - id: postEvents
+    intent: Create an event
+    question: How do I record a new event for a device?
+  - id: getEventsById
+    intent: Get an event
+    question: How do I look up one event by ID?
+  - id: deleteEventsById
+    intent: Delete an event
+    question: How do I delete an event?
+  - id: patchEventsById
+    intent: Update an event
+    question: How do I change an event's start and end times?
+  phrasing_ops: 5
   slug: foxglove-technologies-events-api
 - baseURL: https://api.foxglove.dev/v1
   baseurl_source: declared
   description: The Extensions API from Foxglove Technologies — 3 operation(s) for extensions.
   name: Foxglove Technologies Extensions API
+  phrasing_intents:
+  - id: postExtensionUpload
+    intent: Publish a Foxglove extension
+    question: How do I publish a new Foxglove extension?
+  - id: getExtensions
+    intent: List Foxglove extensions
+    question: Which Foxglove extensions are available in my organization?
+  - id: getExtensionsById
+    intent: Get a Foxglove extension
+    question: What is the current version of a particular Foxglove extension?
+  - id: deleteExtensionsById
+    intent: Delete a Foxglove extension
+    question: How do I remove a Foxglove extension from my organization?
+  phrasing_ops: 4
   slug: foxglove-technologies-extensions-api
 - baseURL: https://api.foxglove.dev/v1
   baseurl_source: declared
   description: '**The Imports endpoints are deprecated. Use the [Recordings](#tag/Recordings) endpoints instead.** Imports are recordings that are available at a Primary Site.'
   name: Foxglove Technologies Imports API
+  phrasing_intents:
+  - id: getDataImports
+    intent: List data imports (deprecated)
+    question: Can I still list data imports by device or time range?
+  - id: deleteDataImports
+    intent: Delete several data imports
+    question: Can I delete multiple data imports in one request?
+  - id: deleteDataImportsByImportId
+    intent: Delete a data import (deprecated)
+    question: Is deleting a single data import permanent?
+  phrasing_ops: 3
   slug: foxglove-technologies-imports-api
 - baseURL: https://api.foxglove.dev/v1
   baseurl_source: declared
   description: MCAP files stored in the lake bucket of a [self-hosted Primary Site](https://docs.foxglove.dev/docs/primary-sites#self-hosted). You must have an Enterprise account to use lake file endpoints.
   name: Foxglove Technologies Lake files API
+  phrasing_intents:
+  - id: getLakeFiles
+    intent: List imported MCAP files in the lake
+    question: Which MCAP files were imported for a recording?
+  phrasing_ops: 1
   slug: foxglove-technologies-lake-files-api
 - baseURL: https://api.foxglove.dev/v1
   baseurl_source: declared
   description: The Layouts API from Foxglove Technologies — 3 operation(s) for layouts.
   name: Foxglove Technologies Layouts API
+  phrasing_intents:
+  - id: getLayouts
+    intent: List shared layouts
+    question: Which Foxglove layouts has my organization shared?
+  - id: postLayouts
+    intent: Create a shared layout
+    question: How do I create a new shared layout for my organization?
+  - id: getLayoutsById
+    intent: Get a layout
+    question: What does a particular shared layout contain?
+  - id: deleteLayoutsById
+    intent: Delete a layout
+    question: How do I soft-delete a shared layout?
+  - id: patchLayoutsById
+    intent: Update a layout
+    question: Can I rename a shared layout or change its folder?
+  - id: postLayoutsByIdRestore
+    intent: Restore a deleted layout
+    question: How do I bring back a layout I soft-deleted?
+  phrasing_ops: 6
   slug: foxglove-technologies-layouts-api
 - baseURL: https://api.foxglove.dev/v1
   baseurl_source: declared
   description: '[Projects](https://docs.foxglove.dev/docs/projects) are a container for organizing data and resources in Foxglove. Your plan must support managing projects.'
   name: Foxglove Technologies Projects API
+  phrasing_intents:
+  - id: getProjects
+    intent: List my projects
+    question: Which Foxglove projects do I have access to?
+  phrasing_ops: 1
   slug: foxglove-technologies-projects-api
 - baseURL: https://api.foxglove.dev/v1
   baseurl_source: declared
   description: The Properties API from Foxglove Technologies — 3 operation(s) for properties.
   name: Foxglove Technologies Properties API
+  phrasing_intents:
+  - id: postActionsDevicesByNameOrIdUpdatePropertyTimeInterval
+    intent: Record a property value over a past time range
+    question: How do I backfill a custom property value for a device over a past time interval?
+  - id: getDevicesByNameOrIdPropertyTimeIntervals
+    intent: List a device's property time intervals
+    question: What values has a custom property had over time on a device?
+  - id: getDevicesByNameOrIdPropertyTimeIntervalsById
+    intent: Get one device property time interval
+    question: What value and time range does a specific property interval cover?
+  phrasing_ops: 3
   slug: foxglove-technologies-properties-api
 - baseURL: https://api.foxglove.dev/v1
   baseurl_source: declared
   description: A recording attachment resource represents information about an MCAP attachment imported to Foxglove. Attachments are available for individual download or with their recording.
   name: Foxglove Technologies Recording Attachments API
+  phrasing_intents:
+  - id: getRecordingAttachments
+    intent: List recording attachments
+    question: Which attachments are attached to a recording?
+  - id: getRecordingAttachmentsById
+    intent: Get a recording attachment
+    question: What are the details of one recording attachment?
+  - id: getRecordingAttachmentsByIdDownload
+    intent: Download a recording attachment
+    question: How do I download a recording attachment?
+  phrasing_ops: 3
   slug: foxglove-technologies-recording-attachments-api
 - baseURL: https://api.foxglove.dev/v1
   baseurl_source: declared
   description: A recording is a resource representing the content of an MCAP file or ROS bag managed by Data Platform.
   name: Foxglove Technologies Recordings API
+  phrasing_intents:
+  - id: getRecordings
+    intent: List recordings
+    question: Which recordings were captured by a device between two times?
+  - id: getRecordingsByKeyOrId
+    intent: Get a recording
+    question: How do I see the details of one recording?
+  - id: deleteRecordingsByKeyOrId
+    intent: Delete a recording
+    question: How do I delete a recording and its messages and metadata?
+  - id: postRecordingsByKeyOrIdImport
+    intent: Import a recording from an Edge Site
+    question: How do I import a recording from an Edge Site into the Primary Site?
+  - id: getDataPendingImports
+    intent: List pending imports
+    question: Which recordings are still importing?
+  - id: getDataImportErrors
+    intent: List import errors
+    question: Which recordings failed to import?
+  - id: postDataUpload
+    intent: Upload a recording
+    question: How do I upload a recording file to my Foxglove site?
+  phrasing_ops: 7
   slug: foxglove-technologies-recordings-api
 - baseURL: https://api.foxglove.dev/v1
   baseurl_source: declared
   description: Sessions are logical groupings of recordings from a single device. They allow you to manage and interact with recording data independent of how the recordings are stored.
   name: Foxglove Technologies Sessions API
+  phrasing_intents:
+  - id: getSessions
+    intent: List recording sessions
+    question: Which recording sessions were captured by a particular device?
+  - id: postSessions
+    intent: Create a recording session
+    question: How do I create a session for a device that has recordings?
+  - id: getSessionsByKeyOrId
+    intent: Get a recording session
+    question: What recordings are in a session?
+  - id: patchSessionsByKeyOrId
+    intent: Add or remove recordings in a session
+    question: Can I add recordings to an existing session?
+  - id: deleteSessionsByKeyOrId
+    intent: Delete a recording session
+    question: How do I unlink recordings from a session without deleting the recordings?
+  phrasing_ops: 5
   slug: foxglove-technologies-sessions-api
 - baseURL: https://api.foxglove.dev/v1
   baseurl_source: declared
   description: Site inbox notification tokens are credentials used to authenticate bucket notifications for a [Primary Site](https://docs.foxglove.dev/docs/primary-sites) (self-managed or BYOS) to the Foxglove API.
   name: Foxglove Technologies Site Inbox Notification Tokens API
+  phrasing_intents:
+  - id: getSiteInboxNotificationTokens
+    intent: List inbox notification tokens
+    question: Which bucket notification tokens exist for my site?
+  - id: postSiteInboxNotificationTokens
+    intent: Create a bucket notification token
+    question: How do I get a token that can authenticate bucket notifications for my Primary Site?
+  - id: deleteSiteInboxNotificationTokensById
+    intent: Delete an inbox notification token
+    question: Can I revoke a bucket notification token?
+  phrasing_ops: 3
   slug: foxglove-technologies-site-inbox-notification-tokens-api
 - baseURL: https://api.foxglove.dev/v1
   baseurl_source: declared
   description: Site tokens are credentials a [self-hosted Primary Site](https://docs.foxglove.dev/docs/primary-sites#self-hosted) or [Edge Site](https://docs.foxglove.dev/docs/edge-sites) use to communicate with the
   name: Foxglove Technologies Site Tokens API
+  phrasing_intents:
+  - id: getSiteTokens
+    intent: List site tokens
+    question: Which site tokens exist for a site?
+  - id: postSiteTokens
+    intent: Create a site token
+    question: How do I generate a token for a site?
+  - id: deleteSiteTokensById
+    intent: Delete a site token
+    question: How do I revoke a site token?
+  phrasing_ops: 3
   slug: foxglove-technologies-site-tokens-api
 - baseURL: https://api.foxglove.dev/v1
   baseurl_source: declared
   description: A site is a logical grouping of storage and compute for storing Recording data.
   name: Foxglove Technologies Sites API
+  phrasing_intents:
+  - id: getSites
+    intent: List sites
+    question: Which Foxglove sites do I have?
+  - id: postSites
+    intent: Create a site
+    question: How do I create a new site?
+  - id: getSitesById
+    intent: Get a site's details
+    question: What type and retention does a site have?
+  - id: patchSitesById
+    intent: Update a site's name or retention
+    question: Can I rename a site?
+  - id: deleteSitesById
+    intent: Delete a site
+    question: How do I delete a site?
+  - id: postSiteBucketNotifications
+    intent: Notify a primary site of a new recording
+    question: How do I tell my primary site about a recording in a bucket?
+  phrasing_ops: 6
   slug: foxglove-technologies-sites-api
 - baseURL: https://api.foxglove.dev/v1
   baseurl_source: declared
   description: The Stream data API from Foxglove Technologies — 1 operation(s) for stream data.
   name: Foxglove Technologies Stream data API
+  phrasing_intents:
+  - id: postDataStream
+    intent: Download streamed data as a bag or mcap file
+    question: How do I download a recording as a .bag file?
+  phrasing_ops: 1
   slug: foxglove-technologies-stream-data-api
 - baseURL: https://api.foxglove.dev/v1
   baseurl_source: declared
   description: Topics provide schema information for messages in the data source.
   name: Foxglove Technologies Topics API
+  phrasing_intents:
+  - id: getDataTopics
+    intent: List topics in a recording
+    question: Which topics are available in a Foxglove recording?
+  phrasing_ops: 1
   slug: foxglove-technologies-topics-api
 artifact_total: 85
 asyncapis:
@@ -575,7 +845,7 @@ rules:
   slug: foxglove-technologies-rules
 score:
   band: strong
-  composite: 63.2
+  composite: 63.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -590,9 +860,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.69
+    base: 62.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.25
+    uncapped: 63.33
   coverage:
     artifact_dirs: 44
     catalog_earned: 56.5
@@ -600,12 +870,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 57.7
-    developer_ergonomics: 80.4
+    developer_ergonomics: 80.8
     discoverability: 71.7
     operational_transparency: 38.1
   previous_composite: 63.2
@@ -629,8 +899,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

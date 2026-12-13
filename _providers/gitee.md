@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.9
-  scored_at: '2026-11-28'
+  score: 34.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -241,7 +243,7 @@ apis:
     question: Can I check that my webhook endpoint is receiving events?
   phrasing_ops: 3
   slug: gitee-webhooks-api
-artifact_total: 27
+artifact_total: 44
 collections:
 - collection_type: open
   name: Gitee Open API v5 (core subset) Enterprises API
@@ -274,6 +276,103 @@ collections:
   name: Gitee Open API v5 (core subset)
   slug: open-gitee
 common:
+- group: agent
+  href: https://artifacts.apis.io/gitee/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: build
+  href: https://artifacts.apis.io/gitee/mcp/gitee-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/gitee-tool-crosswalk.yml
+- group: other
+  href: https://artifacts.apis.io/gitee/vendors/gitee-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/gitee-vendors.yml
+- group: design
+  href: https://artifacts.apis.io/gitee/rules/gitee-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/gitee-rules.yml
+- group: design
+  href: https://artifacts.apis.io/gitee/json-ld/gitee-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/gitee-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/gitee/vocabulary/gitee-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/gitee-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/gitee/data-model/gitee-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/gitee-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/gitee/errors/gitee-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/gitee-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/gitee/conformance/gitee-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/gitee-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/gitee/overlays/gitee-enterprises-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/gitee-enterprises-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/gitee/llms/gitee-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/gitee-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/gitee/mcp/gitee-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/gitee-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/gitee/hosts/gitee-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/gitee-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/gitee/integrations/gitee-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/gitee-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/gitee/packages/gitee-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/gitee-packages.yml
+- group: build
+  href: https://artifacts.apis.io/gitee/packages/gitee-packages.yml
+  title: ''
+  type: Packages
+  url: packages/gitee-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://gitee.com/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.gitee.com/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.gitee.com/enterprise/quickstart/%E4%B8%AA%E4%BA%BA%E8%B4%A6%E5%8F%B7%E5%8D%87%E7%BA%A7%E4%B8%BA%E4%BC%81%E4%B8%9A%E8%B4%A6%E6%88%B7
+- group: auth
+  href: https://artifacts.apis.io/gitee/scopes/gitee-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/gitee-scopes.yml
 - group: company
   title: ''
   type: Blog
@@ -329,10 +428,14 @@ common:
   title: ''
   type: FinOps
   url: finops/gitee-finops.yml
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/gitee
+coverage:
+  checked: '2026-12-09'
+  detail: OpenAPI endpoint redirects (302) and no spec is published; docs lack machine-readable spec.
+  evidence:
+  - status: 302
+    url: https://api.gitee.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-12'
 description: Gitee (码云) is a major China-based Git hosting and DevOps platform operated by OSChina / Shenzhen Oschina (开源中国). It provides code hosting, pull requests, issue tracking, gists, organizations, and enterprise DevOps workflows for millions of developers and repositories. Gitee exposes a documented REST API v5 at https://gitee.com/api/v5 (live Swagger at https://gitee.com/api/v5/swagger) covering repositories, issues, pull requests, users, organizations, gists, enterprises, webhooks, and search. Requests authenticate with a personal access token (access_token query parameter or Authorization header) or via OAuth2. Gitee offers a free personal tier plus paid Enterprise editions.
 finops:
@@ -344,6 +447,48 @@ finops:
   slug: gitee-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/gitee.png
+json_schemas:
+- name: Branch
+  property_count: 3
+  slug: gitee-branch
+- name: Gist
+  property_count: 6
+  slug: gitee-gist
+- name: Issue
+  property_count: 7
+  slug: gitee-issue
+- name: Organization
+  property_count: 4
+  slug: gitee-organization
+- name: PullRequest
+  property_count: 9
+  slug: gitee-pull-request
+- name: RepositoryInput
+  property_count: 5
+  slug: gitee-repository-input
+- name: Repository
+  property_count: 11
+  slug: gitee-repository
+- name: SshKeyInput
+  property_count: 2
+  slug: gitee-ssh-key-input
+- name: SshKey
+  property_count: 4
+  slug: gitee-ssh-key
+- name: User
+  property_count: 6
+  slug: gitee-user
+- name: WebhookInput
+  property_count: 5
+  slug: gitee-webhook-input
+- name: Webhook
+  property_count: 7
+  slug: gitee-webhook
+jsonld:
+- class_count: 11
+  name: Gitee Context
+  property_count: 36
+  slug: gitee-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at api.gitee.com over HTTP; 25 tools listed.
@@ -356,15 +501,15 @@ network: true
 overview: 'Gitee publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Enterprises API, Gists API, Issues API, and 6 more. Tagged areas include Code Hosting, Version Control, Git Hosting, Repositories, and Pull Requests.
 
 
-  The Gitee catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Gitee catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Gitee''s developer surface includes engineering blog, authentication, documentation, signup flow, and 9 more developer resources.'
+  Gitee''s developer surface includes support, getting-started guide, engineering blog, authentication, documentation, signup flow, and 26 more developer resources.'
 plans:
 - name: Gitee Plans Pricing
   plan_count: 4
   slug: gitee-plans-pricing
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Gitee Rate Limits
@@ -382,16 +527,21 @@ rules:
     info: 2
     warn: 5
   slug: gitee-rules
+scopes:
+- name: Gitee Scopes
+  scope_count: 11
+  slug: gitee-scopes
+  summary_line: 11 scopes · authorizationCode
 score:
-  band: thin
-  composite: 27.8
+  band: developing
+  composite: 42.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: 1.41
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 24.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -399,23 +549,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 29.92
+    base: 41.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.84
+    uncapped: 42.56
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 46.5
+    artifact_dirs: 32
+    catalog_earned: 67.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.5
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 14.8
   facets:
-    access_clarity: 11.7
-    contract_governance: 13.6
-    contract_quality: 48.3
-    developer_ergonomics: 32.1
-    discoverability: 68.3
+    access_clarity: 20.2
+    contract_governance: 22.0
+    contract_quality: 63.1
+    developer_ergonomics: 56.4
+    discoverability: 75.0
     operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -427,21 +577,23 @@ score:
   previous_composite: 27.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 9
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 24.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -454,7 +606,15 @@ security:
 - kind: domain-security
   name: Gitee Domain Security
   slug: gitee-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: DNSSEC · DMARC
+skill_count: 3
+skills:
+- name: gitee-create-issue-with-comment
+  slug: gitee-create-issue-with-comment
+- name: gitee-create-repo-and-list-branches
+  slug: gitee-create-repo-and-list-branches
+- name: gitee-webhooks-setup
+  slug: gitee-webhooks-setup
 slug: gitee
 tags:
 - Code Hosting

@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -105,7 +107,7 @@ apis:
   description: Faceted classification across FRED — tag listings, related tags, and tag-matched series.
   name: FRED Tags API
   slug: fred-tags-api
-artifact_total: 95
+artifact_total: 107
 collections:
 - collection_type: open
   name: FRED Maps API (GeoFRED) Categories API
@@ -144,6 +146,56 @@ collections:
   name: FRED API
   slug: open-fred
 common:
+- group: design
+  href: https://artifacts.apis.io/fred/rules/fred-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fred-rules.yml
+- group: design
+  href: https://artifacts.apis.io/fred/rules/fred-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fred-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/fred/data-model/fred-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/fred-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/fred/errors/fred-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/fred-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/fred/conformance/fred-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/fred-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/fred/llms/fred-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/fred-llms.txt
+- group: other
+  href: https://artifacts.apis.io/fred/hosts/fred-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/fred-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/fred/integrations/fred-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/fred-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/fred/vendors/fred-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/fred-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/fred/packages/fred-packages.yml
+  title: ''
+  type: Packages
+  url: packages/fred-packages.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -179,10 +231,6 @@ common:
   title: ''
   type: TermsOfService
   url: https://fred.stlouisfed.org/legal/
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.stlouisfed.org/privacy-notice-and-terms-of-use
 - group: other
   title: ''
   type: PublicAPIsListing
@@ -195,10 +243,6 @@ common:
   title: ''
   type: Twitter
   url: https://twitter.com/stlouisfed
-- group: build
-  title: ''
-  type: GitHub
-  url: https://github.com/stlouisfed
 - group: build
   title: MCP Server (stefanoamorelli)
   type: Tools
@@ -337,6 +381,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/fred-data-license.yml
+coverage:
+  checked: '2026-12-09'
+  detail: Documentation is HTML only and no OpenAPI/GraphQL/AsyncAPI spec was found.
+  evidence:
+  - status: 200
+    url: https://fred.stlouisfed.org/docs/api/fred/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-28'
 description: The Federal Reserve Economic Data (FRED) API is a public web service operated by the Research Division of the Federal Reserve Bank of St. Louis. It provides programmatic access to more than 800,000 economic time series drawn from 100+ data sources (BLS, BEA, OECD, World Bank, Census, Treasury, Eurostat, Federal Reserve Board, and others). The API exposes five primary endpoint families — Categories, Releases, Series, Sources, and Tags — plus an Observations endpoint that returns the underlying data values for any series, with optional frequency aggregation, unit transformations, and real-time / ALFRED vintage support. A companion Maps (GeoFRED) API surfaces regional data and GeoJSON shape files. All endpoints are HTTPS, return XML or JSON (CSV / Excel for observations), and require a free API key.
 examples:
@@ -453,6 +505,42 @@ json_schemas:
 - name: VintageDateList
   property_count: 8
   slug: api-vintage-date-list
+- name: CategoryList
+  property_count: 1
+  slug: fred-category-list
+- name: ObservationList
+  property_count: 13
+  slug: fred-observation-list
+- name: RegionalDataResult
+  property_count: 1
+  slug: fred-regional-data-result
+- name: ReleaseDateList
+  property_count: 8
+  slug: fred-release-date-list
+- name: ReleaseList
+  property_count: 8
+  slug: fred-release-list
+- name: ReleaseTable
+  property_count: 4
+  slug: fred-release-table
+- name: SeriesGroup
+  property_count: 8
+  slug: fred-series-group
+- name: SeriesList
+  property_count: 8
+  slug: fred-series-list
+- name: ShapeCollection
+  property_count: 2
+  slug: fred-shape-collection
+- name: SourceList
+  property_count: 8
+  slug: fred-source-list
+- name: TagList
+  property_count: 8
+  slug: fred-tag-list
+- name: VintageDateList
+  property_count: 8
+  slug: fred-vintage-date-list
 - name: RegionalDataResult
   property_count: 1
   slug: geofred-api-regional-data-result
@@ -556,12 +644,12 @@ overview: 'FRED is listed with 10 APIs on the [APIs.io](https://apis.io/) networ
   The FRED catalog on APIs.io includes 3 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  FRED''s developer surface includes authentication, documentation, engineering blog, GitHub presence, tooling, code examples, and 38 more developer resources.'
+  FRED''s developer surface includes authentication, documentation, engineering blog, tooling, code examples, and 47 more developer resources.'
 plans:
 - name: FRED Plans Pricing
   plan_count: 1
   slug: fred-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 3
   name: FRED Rate Limits
@@ -592,7 +680,7 @@ rules:
   slug: fred-rules
 score:
   band: thin
-  composite: 32.1
+  composite: 33.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -601,24 +689,24 @@ score:
       mean: 13.3
       score: 14.7
       weight: 0.15
-    base: 31.93
+    base: 33.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.14
+    uncapped: 33.77
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 65.0
+    artifact_dirs: 34
+    catalog_earned: 74.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 50.0
+    catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.7
   facets:
     access_clarity: 23.4
-    contract_governance: 27.3
-    contract_quality: 27.8
-    developer_ergonomics: 41.7
-    discoverability: 71.4
-    operational_transparency: 11.9
+    contract_governance: 31.8
+    contract_quality: 34.4
+    developer_ergonomics: 38.4
+    discoverability: 78.6
+    operational_transparency: 7.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -628,19 +716,21 @@ score:
   previous_composite: 32.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 12
       marker_coverage: 100.0
       total: 12
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

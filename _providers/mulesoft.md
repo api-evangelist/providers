@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,9 +33,10 @@ agent_readiness:
     markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    onboarding_descriptor: true
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.8
-  scored_at: '2026-11-28'
+  score: 43.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -76,16 +78,67 @@ apis:
   baseurl_source: declared
   description: Manage Mule applications deployed to CloudHub, Runtime Fabric, or hybrid targets. Includes operations for deploying, starting, stopping, and monitoring application instances.
   name: MuleSoft Applications API
+  phrasing_intents:
+  - id: listApplications
+    intent: List CloudHub applications
+    question: Which Mule applications are deployed to CloudHub in my environment?
+  - id: createApplication
+    intent: Deploy a new Mule app to CloudHub
+    question: How do I deploy a new Mule application to CloudHub?
+  - id: getApplication
+    intent: Get a CloudHub app's details
+    question: What runtime version and worker configuration does a CloudHub app have?
+  - id: updateApplication
+    intent: Update a CloudHub app's configuration
+    question: Can I change the runtime version of an app already deployed to CloudHub?
+  - id: deleteApplication
+    intent: Delete a CloudHub app
+    question: How do I delete a Mule application from CloudHub?
+  - id: getApplicationStatus
+    intent: Get a CloudHub app's worker status
+    question: Are all the workers of my CloudHub app running?
+  phrasing_ops: 6
   slug: mulesoft-applications-api
 - baseURL: https://anypoint.mulesoft.com
   baseurl_source: declared
   description: Manage deployment environments within an organization. Environments provide isolated contexts for deploying and running Mule applications, such as Design, Sandbox, and Production.
   name: MuleSoft Environments API
+  phrasing_intents:
+  - id: listEnvironments
+    intent: List environments in an organization
+    question: What environments exist in my Anypoint Platform organization?
+  - id: createEnvironment
+    intent: Create an environment
+    question: How do I add a new sandbox or production environment to an organization?
+  - id: getEnvironment
+    intent: Get an environment's details
+    question: What type and client ID does a specific environment have?
+  - id: updateEnvironment
+    intent: Rename or retag an environment
+    question: Can I rename an existing environment?
+  - id: deleteEnvironment
+    intent: Delete an environment and its resources
+    question: How do I delete an environment and everything deployed in it?
+  phrasing_ops: 5
   slug: mulesoft-environments-api
 - baseURL: https://anypoint.mulesoft.com
   baseurl_source: declared
   description: Manage organizations and business groups within the Anypoint Platform. Organizations are the top-level containers for all platform resources including environments, users, and applications.
   name: MuleSoft Organizations API
+  phrasing_intents:
+  - id: listOrganizations
+    intent: List organizations and business groups
+    question: Which organizations and business groups can I see?
+  - id: getOrganization
+    intent: Get an organization's details
+    question: Who owns an organization and what entitlements does it have?
+  - id: updateOrganization
+    intent: Update an organization's settings
+    question: Can I change an organization's session timeout or MFA requirement?
+  - id: deleteOrganization
+    intent: Delete a business group
+    question: Can I delete a business group and its environments?
+  phrasing_ops: 4
   slug: mulesoft-organizations-api
 arazzos:
 - description: Walk from organization to environment to the applications running in it.
@@ -731,7 +784,7 @@ plans:
 - name: MuleSoft Plans Pricing
   plan_count: 4
   slug: mulesoft-plans-pricing
-random_paper: 21
+random_paper: 11
 rate_limits:
 - limit_count: 3
   name: MuleSoft Rate Limits
@@ -779,7 +832,7 @@ scopes:
   summary_line: 14 scopes
 score:
   band: strong
-  composite: 59.7
+  composite: 59.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -794,25 +847,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.37
+    base: 57.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.7
+    uncapped: 59.84
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 52.4
     catalog_earned_first_party: 0.0
     catalog_gap: 62.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.6
+  delta: 0.1
   facets:
     access_clarity: 44.7
     contract_governance: 31.8
     contract_quality: 73.4
-    developer_ergonomics: 72.6
+    developer_ergonomics: 73.3
     discoverability: 61.7
     operational_transparency: 42.9
-  previous_composite: 55.1
+  previous_composite: 59.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -828,8 +881,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

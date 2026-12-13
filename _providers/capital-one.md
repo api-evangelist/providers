@@ -16,13 +16,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,17 +38,18 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.1
-  scored_at: '2026-11-28'
-api_count: 14
+  score: 17.7
+  scored_at: '2026-12-12'
+api_count: 15
 apis:
 - description: The Capital One Account Lookup API is a DevExchange product that lets approved partners resolve and retrieve consumer account information such as balances, transaction history, and account status. Int
   name: Capital One Account Lookup API
@@ -91,8 +93,57 @@ apis:
 - description: The Capital One Shop with Rewards API lets partners integrate Capital One credit card reward points and benefits into online shopping experiences, so cardholders can unlock deals and redeem accumulate
   name: Capital One Shop with Rewards API
   slug: shop-with-rewards-api
-artifact_total: 20
+- baseURL: https://api-it.cloud.capitalone.com
+  baseurl_source: declared
+  description: Capital One API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-08); not the provider's own document.
+  name: Capital One API
+  slug: capital-one-api
+artifact_total: 24
 common:
+- group: design
+  href: https://artifacts.apis.io/capital-one/rules/capital-one-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/capital-one-rules.yml
+- group: design
+  href: https://artifacts.apis.io/capital-one/json-ld/capital-one-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/capital-one-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/capital-one/vocabulary/capital-one-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/capital-one-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/capital-one/data-model/capital-one-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/capital-one-data-model.yml
+- group: start
+  href: https://artifacts.apis.io/capital-one/sandbox/capital-one-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/capital-one-sandbox.yml
+- group: other
+  href: https://artifacts.apis.io/capital-one/hosts/capital-one-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/capital-one-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/capital-one/integrations/capital-one-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/capital-one-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/capital-one/vendors/capital-one-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/capital-one-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.capitalone.com/about/newsroom
 - group: start
   title: ''
   type: Login
@@ -188,11 +239,6 @@ common:
   title: ''
   type: Conventions
   url: conventions/capital-one-conventions.yml
-- group: agent
-  href: https://artifacts.apis.io/capital-one/llms/capital-one-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/capital-one-llms.txt
 - group: commercial
   href: https://artifacts.apis.io/capital-one/plans/capital-one-plans-pricing.yml
   title: ''
@@ -223,6 +269,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/capital-one-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/capitalone/VulnHunter
+coverage:
+  checked: '2026-12-08'
+  detail: Capital One provides only HTML documentation on its DevExchange portal with no downloadable OpenAPI or other machine‑readable contract.
+  evidence:
+  - status: 200
+    url: https://developer.capitalone.com
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2024-11-15'
 description: Capital One is a US money-center bank and financial services company offering credit cards, checking and savings accounts, loans, and auto financing. Through the Capital One DevExchange developer program the bank publishes a catalog of partner-facing production APIs for account lookup, transaction authorizations, credit offers, customer transactions, credit card applications, auto financing, proactive prescreen, partner account summary, shop with rewards, and public key sharing for client authentication. Access is secured with OAuth 2.0 and a public sandbox supports pre-production integration, with production access gated behind partner approval. Developer documentation is HTML-only (the portal is a single-page app); Capital One does not publish downloadable OpenAPI specifications. As an FDX member, Capital One also supports consumer-permissioned open-finance data access through aggregators in the US voluntary open-banking context.
 finops:
@@ -234,15 +292,27 @@ finops:
   slug: capital-one-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/capital-one.png
+json_schemas:
+- name: GetCreditCardsECommerceFraudPreventionAdditionalTransactionD
+  property_count: 6
+  slug: capital-one-get-credit-cards-ecommerce-fraud-prevention-additional-transaction-d
+jsonld:
+- class_count: 1
+  name: Capital One Context
+  property_count: 6
+  slug: capital-one-context
 layout: provider
 modified: '2026-07-23'
 name: Capital One
 nav: Providers
 network: true
-overview: 'Capital One is listed with 14 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Auto Finance, Authorization, Banking, Credit Cards, and Credit Offers.
+overview: 'Capital One is listed with 15 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Auto Finance, Authorization, Banking, Credit Cards, and Credit Offers.
 
 
-  Capital One''s developer surface includes documentation, getting-started guide, sandbox, FAQ, support, engineering blog, authentication, and 22 more developer resources.'
+  The Capital One catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Capital One''s developer surface includes sandbox, documentation, getting-started guide, FAQ, support, engineering blog, authentication, and 31 more developer resources.'
 plans:
 - name: Capital One Plans Pricing
   plan_count: 1
@@ -268,34 +338,47 @@ rate_limits:
 - limit_count: 1
   name: Capital One Rate Limits
   slug: capital-one-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 86
+  extends:
+  - spectral:oas
+  name: Capital One API Rules
+  rule_count: 45
+  severity_counts:
+    error: 43
+    hint: 0
+    info: 1
+    warn: 1
+  slug: capital-one-rules
 score:
   band: thin
-  composite: 34.0
+  composite: 35.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.55
+      contribution: 2.49
       facet: regulatory
       mean: 20.4
-      score: 30.7
+      score: 37.0
       weight: 0.15
-    base: 32.45
+    base: 32.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.0
+    uncapped: 35.41
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 44.0
+    artifact_dirs: 31
+    catalog_earned: 60.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 71.0
+    catalog_gap: 54.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.4
   facets:
     access_clarity: 42.6
-    contract_governance: 18.2
-    contract_quality: 0.0
-    developer_ergonomics: 57.1
-    discoverability: 78.6
+    contract_governance: 35.6
+    contract_quality: 22.3
+    developer_ergonomics: 20.2
+    discoverability: 80.4
     operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -307,6 +390,12 @@ score:
   previous_composite: 34.0
   provenance:
     conformance: first-party
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: unknown
   regulatory:
     applies: true
     jurisdictions:
@@ -316,9 +405,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 30.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 37.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -333,11 +422,11 @@ security:
 - kind: domain-security
   name: Capital One Domain Security
   slug: capital-one-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Capital One Vulnerability Disclosure
   slug: capital-one-vulnerability-disclosure
-  summary_line: Hackerone · security.txt · contact published
+  summary_line: security.txt · contact published
 slug: capital-one
 tags:
 - Auto Finance

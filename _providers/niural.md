@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-28'
+  score: 33.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -58,21 +60,74 @@ apis:
   baseurl_source: declared
   description: The Authentication API from Niural — 1 operation(s) for authentication.
   name: Niural Authentication API
+  phrasing_intents:
+  - id: postAuthenticate
+    intent: Get an auth token for the API
+    question: How do I get an access token to call the Niural API?
+  phrasing_ops: 1
   slug: niural-authentication-api
 - baseURL: https://api-live.niural.com
   baseurl_source: declared
   description: The Contracts API from Niural — 4 operation(s) for contracts.
   name: Niural Contracts API
+  phrasing_intents:
+  - id: getContractsByContractId
+    intent: Get a contract
+    question: What are the details of a specific contract?
+  - id: postContracts
+    intent: Create a contract
+    question: How do I create a new contract through the API?
+  - id: getContracts
+    intent: List contracts
+    question: Which contracts have been issued to a particular contractor?
+  - id: patchContractsByContractIdInviteContractor
+    intent: Invite a contractor to sign a contract
+    question: How do I invite a contractor to sign a contract?
+  - id: patchContractsByContractIdSign
+    intent: Sign a contract as employer
+    question: How does an employer sign a contract?
+  phrasing_ops: 5
   slug: niural-contracts-api
 - baseURL: https://api-live.niural.com
   baseurl_source: declared
   description: The Invoices API from Niural — 2 operation(s) for invoices.
   name: Niural Invoices API
+  phrasing_intents:
+  - id: createInvoice
+    intent: Create an invoice
+    question: How do I bill a customer for a service?
+  - id: listInvoices
+    intent: List invoices
+    question: Which invoices have been issued to a contract?
+  - id: getInvoice
+    intent: Get an invoice
+    question: What are the details of one invoice?
+  phrasing_ops: 3
   slug: niural-invoices-api
 - baseURL: https://api-live.niural.com
   baseurl_source: declared
   description: The Transactions API from Niural — 4 operation(s) for transactions.
   name: Niural Transactions API
+  phrasing_intents:
+  - id: getPaymentMethods
+    intent: List a user's payment methods
+    question: Which payment methods are saved on my account?
+  - id: getTransactionsByTransactionId
+    intent: Get a pay by hash transaction
+    question: How do I look up a pay by hash transaction by contract ID?
+  - id: patchTransactionsByTransactionId
+    intent: Record a pay by hash payment
+    question: How do I record a payment hash on a pay by hash transaction?
+  - id: postTransactions
+    intent: Pay invoices with a transfer
+    question: How do I pay a set of invoices with a transfer?
+  - id: getTransactions
+    intent: List transactions
+    question: What transactions have been processed on my account?
+  - id: postTransactionEstimates
+    intent: Estimate a transfer's fees
+    question: What will a transfer cost me before I send it?
+  phrasing_ops: 6
   slug: niural-transactions-api
 artifact_total: 22
 asyncapis:
@@ -319,7 +374,7 @@ plans:
 - name: Niural Price Estimates
   plan_count: 0
   slug: niural-price-estimates
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 1
   name: Niural Rate Limits
@@ -339,7 +394,7 @@ rules:
   slug: niural-rules
 score:
   band: strong
-  composite: 62.1
+  composite: 61.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -354,9 +409,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.11
+    base: 60.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.14
+    uncapped: 61.82
   coverage:
     artifact_dirs: 40
     catalog_earned: 64.5
@@ -364,12 +419,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 88.3
     contract_governance: 18.2
     contract_quality: 54.4
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 54.8
   previous_composite: 62.1
@@ -389,8 +444,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 0
@@ -362,7 +364,7 @@ overview: 'Google Chat Integrations for Workspace publishes 1 API contract, inde
 
 
   Google Chat Integrations for Workspace''s developer surface includes changelog, sandbox, API reference, authentication, documentation, pricing, signup flow, and 32 more developer resources.'
-random_paper: 16
+random_paper: 2
 rate_limits:
 - limit_count: 18
   name: Google Chat Integrations for Workspace Rate Limits
@@ -387,7 +389,7 @@ scopes:
   summary_line: 41 scopes · authorizationCode
 score:
   band: strong
-  composite: 61.1
+  composite: 61.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -402,9 +404,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.09
+    base: 58.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.15
+    uncapped: 61.8
   coverage:
     artifact_dirs: 30
     catalog_earned: 74.8
@@ -412,12 +414,12 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 79.1
-    developer_ergonomics: 66.7
+    contract_quality: 83.0
+    developer_ergonomics: 65.1
     discoverability: 76.7
     operational_transparency: 57.1
   previous_composite: 61.1
@@ -427,8 +429,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 40.0
-      total: 10
+      marker_coverage: 100.0
+      total: 4
     mcp: first-party
   regulatory:
     applies: true
@@ -436,8 +438,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

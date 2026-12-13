@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 31.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: QUT's self-hosted Shibboleth SAML 2.0 identity provider. Publishes per-entity metadata that dereferences from its own entityID, asserts shibmd:Scope qut.edu.au, and is registered in the Australian Acc
@@ -106,7 +108,7 @@ apis:
   description: Token issuance, inspection and revocation.
   name: Queensland University of Technology Token API
   slug: qut-token-api
-artifact_total: 28
+artifact_total: 27
 common:
 - group: company
   title: ''
@@ -262,7 +264,7 @@ plans:
 - name: Queensland University of Technology Plans Pricing
   plan_count: 2
   slug: qut-plans-pricing
-random_paper: 8
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: Queensland University of Technology Rate Limits
@@ -279,21 +281,16 @@ rules:
     info: 0
     warn: 4
   slug: qut-openapi-rules
-scopes:
-- name: Queensland University of Technology Scopes
-  scope_count: 0
-  slug: qut-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 22.9
+  composite: 21.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: -1.14
       facet: regulatory
       mean: 18.4
-      score: 20.6
+      score: 10.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -301,9 +298,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 23.25
+    base: 23.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.88
+    uncapped: 21.31
   coverage:
     artifact_dirs: 22
     catalog_earned: 64.8
@@ -311,12 +308,12 @@ score:
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 4.3
     contract_governance: 11.4
     contract_quality: 29.2
-    developer_ergonomics: 21.4
+    developer_ergonomics: 20.9
     discoverability: 82.1
     operational_transparency: 9.5
   jurisdiction:
@@ -340,9 +337,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 20.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 10.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

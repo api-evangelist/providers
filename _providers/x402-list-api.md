@@ -17,13 +17,13 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,72 +47,163 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.8
-  scored_at: '2026-11-28'
+  score: 38.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://x402-list.com/api/v1
   baseurl_source: declared
   description: On-demand paid AI assessment of a service shortlist (x402)
   name: x402 List API Assess API
+  phrasing_intents:
+  - id: postAssess
+    intent: Get a fresh AI assessment of a shortlist
+    question: How do I get a fresh AI comparison of services I already shortlisted?
+  phrasing_ops: 1
   slug: x402-list-api-assess-api
 - baseURL: https://x402-list.com/api/v1
   baseurl_source: declared
   conformant_ops: 1
   description: 'Change events detected on the live x402 wire: payTo rotations, price moves, and schema changes'
   name: x402 List API Changes API
+  phrasing_intents:
+  - id: listServiceChanges
+    intent: List service change events
+    question: Has a service changed its settlement address or price recently?
+  phrasing_ops: 1
   slug: x402-list-api-changes-api
 - baseURL: https://x402-list.com/api/v1
   baseurl_source: declared
   conformant_ops: 1
   description: Access monitoring check logs - the raw heartbeat of the x402 ecosystem
   name: x402 List API Checks API
+  phrasing_intents:
+  - id: getGlobalChecks
+    intent: Get the latest x402 checks
+    question: What checks are failing across the x402 ecosystem right now?
+  phrasing_ops: 1
   slug: x402-list-api-checks-api
 - baseURL: https://x402-list.com/api/v1
   baseurl_source: declared
   conformant_ops: 1
   description: Independently on-chain-verified USDC settlement volume per x402 facilitator (multi-chain)
   name: x402 List API Facilitators API
+  phrasing_intents:
+  - id: listFacilitators
+    intent: List x402 facilitators by verified volume
+    question: Which x402 facilitators settle the most USDC across all chains?
+  - id: getFacilitator
+    intent: Get a single facilitator's detail
+    question: How many distinct buyers does a facilitator have?
+  phrasing_ops: 2
   slug: x402-list-api-facilitators-api
 - baseURL: https://x402-list.com/api/v1
   baseurl_source: declared
   conformant_ops: 1
   description: Rank the best x402 service(s) for a need (the public HTTP recommender)
   name: x402 List API Recommender API
+  phrasing_intents:
+  - id: getBestServices
+    intent: Recommend the best x402 services for a need
+    question: Which x402 services are best for a given need?
+  phrasing_ops: 1
   slug: x402-list-api-recommender-api
 - baseURL: https://x402-list.com/api/v1
   baseurl_source: declared
   conformant_ops: 2
   description: 'Reference data: supported networks, categories, and service tags'
   name: x402 List API Reference API
+  phrasing_intents:
+  - id: getNetworks
+    intent: List blockchains services accept
+    question: Which blockchains accept x402 payments?
+  - id: getCategories
+    intent: List service categories
+    question: What categories are used by x402 services?
+  phrasing_ops: 2
   slug: x402-list-api-reference-api
 - baseURL: https://x402-list.com/api/v1
   baseurl_source: declared
   conformant_ops: 8
   description: Browse and query x402 services, their endpoints, uptime, and pricing
   name: x402 List API Services API
+  phrasing_intents:
+  - id: listServices
+    intent: List x402 payment services
+    question: Which x402 services are up and paying?
+  - id: getService
+    intent: Get an x402 service's details
+    question: What does a specific x402 service charge and how reliable is it?
+  - id: getServiceUptime
+    intent: Get an x402 service's uptime history
+    question: How has an x402 service's uptime trended over time?
+  - id: getServicePriceHistory
+    intent: Get an x402 service's price history
+    question: Has an x402 service's price changed over time?
+  - id: getServiceScores
+    intent: Get an x402 service's assessment scores
+    question: How has an x402 service's compliance and reliability scores changed?
+  - id: getServiceVolume
+    intent: Get an x402 service's settlement volume
+    question: How much on-chain settlement volume has an x402 service seen?
+  - id: getServiceBuyers
+    intent: Get an x402 service's distinct buyer count
+    question: How many distinct on-chain buyers has an x402 service had?
+  - id: getServiceChecks
+    intent: Get an x402 service's check logs
+    question: What did the monitoring checks for an x402 service return recently?
+  phrasing_ops: 8
   slug: x402-list-api-services-api
 - baseURL: https://x402-list.com/api/v1
   baseurl_source: declared
   conformant_ops: 1
   description: Aggregate statistics about the x402 ecosystem
   name: x402 List API Stats API
+  phrasing_intents:
+  - id: getStats
+    intent: Get x402 ecosystem statistics
+    question: How many services and endpoints use the x402 payment required protocol?
+  phrasing_ops: 1
   slug: x402-list-api-stats-api
 - baseURL: https://x402-list.com/api/v1
   baseurl_source: declared
   conformant_ops: 1
   description: Get a quick health overview of all monitored services
   name: x402 List API Status API
+  phrasing_intents:
+  - id: getStatus
+    intent: Get the global status of the x402 ecosystem
+    question: Is the x402 ecosystem up right now?
+  phrasing_ops: 1
   slug: x402-list-api-status-api
 - baseURL: https://x402-list.com/api/v1
   baseurl_source: declared
   description: Submit new x402 services or facilitators for review and listing
   name: x402 List API Submissions API
+  phrasing_intents:
+  - id: submitService
+    intent: Submit a service or facilitator for the x402 directory
+    question: How do I get my x402-compatible service listed in the directory?
+  - id: requestServiceUpdate
+    intent: Request an owner update to a listed service
+    question: How do I change the name or website of a service already listed?
+  - id: reissueOwnershipToken
+    intent: Re-issue a lost ownership token
+    question: I lost the ownership token for my update request, can I get a new one?
+  - id: verifyServiceOwnership
+    intent: Verify domain ownership for an update request
+    question: How do I prove I own the domain of a service listing?
+  phrasing_ops: 4
   slug: x402-list-api-submissions-api
 - baseURL: https://x402-list.com/api/v1
   baseurl_source: declared
   description: Post paid suggestions for the directory (feedback in x402)
   name: x402 List API Suggestions API
+  phrasing_intents:
+  - id: postSuggestion
+    intent: Suggest a change to the x402 List directory
+    question: How do I suggest a feature or bug fix for the x402 List directory?
+  phrasing_ops: 1
   slug: x402-list-api-suggestions-api
 artifact_total: 22
 common:
@@ -259,7 +351,7 @@ plans:
 - name: x402 List API Plans Pricing
   plan_count: 6
   slug: x402-list-api-plans-pricing
-random_paper: 0
+random_paper: 26
 rate_limits:
 - limit_count: 2
   name: x402 List API Rate Limits
@@ -279,7 +371,7 @@ rules:
   slug: x402-list-api-spectral
 score:
   band: strong
-  composite: 60.7
+  composite: 60.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -294,9 +386,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.21
+    base: 59.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.73
+    uncapped: 60.47
   coverage:
     artifact_dirs: 31
     catalog_earned: 63.8
@@ -304,12 +396,12 @@ score:
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 66.0
     contract_governance: 15.9
     contract_quality: 64.4
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 91.7
     operational_transparency: 61.9
   previous_composite: 60.7
@@ -328,8 +420,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

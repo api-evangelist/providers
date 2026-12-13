@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.3
-  scored_at: '2026-11-28'
+  score: 48.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -81,6 +83,11 @@ apis:
   slug: logokit-com-stock-logo-api-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/logokit-com/capabilities/logokit-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/logokit-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/logokit-com/agentic-access/logokit-com-agentic-access.yml
   title: ''
@@ -218,6 +225,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/logokit-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.logokit.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.logokit.com/.well-known/skills/index.json
 created: '2026-10-30'
 description: LogiKit provides a comprehensive Logo API that delivers company logos, stock symbols, and brand assets. It enables developers to integrate brand visuals, retrieve logo images for public companies, and access brand data across various industries. The service includes endpoints for company logos, stock logos, crypto logos, and brand data, supporting use cases in marketing, analytics, and product development. Documentation, pricing, and quick-start guides are available to help users get started quickly.
 image: https://cdn.logokit.com/logokit.png
@@ -232,12 +247,12 @@ overview: 'logokit-com publishes 1 API contract, indexed on the [APIs.io](https:
   The logokit-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  logokit-com''s developer surface includes authentication, API reference, documentation, getting-started guide, pricing, signup flow, engineering blog, and 23 more developer resources.'
+  logokit-com''s developer surface includes authentication, API reference, documentation, getting-started guide, pricing, signup flow, engineering blog, and 26 more developer resources.'
 plans:
 - name: logokit-com Plans Pricing
   plan_count: 7
   slug: logokit-com-plans-pricing
-random_paper: 7
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -253,7 +268,7 @@ rules:
   slug: logokit-com-rules
 score:
   band: developing
-  composite: 48.4
+  composite: 48.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -262,24 +277,24 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 47.91
+    base: 47.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.43
+    uncapped: 48.09
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 49.8
     catalog_earned_first_party: 12.0
     catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
     contract_quality: 47.8
-    developer_ergonomics: 47.6
+    developer_ergonomics: 50.5
     discoverability: 64.3
-    operational_transparency: 19.0
+    operational_transparency: 11.9
   previous_composite: 48.4
   provenance:
     agentic_access: derived
@@ -296,8 +311,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

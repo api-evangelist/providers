@@ -1,0 +1,139 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-12'
+api_count: 0
+artifact_total: 1
+common:
+- group: other
+  href: https://artifacts.apis.io/knowrefed4/hosts/knowrefed4-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/knowrefed4-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/knowrefed4/vendors/knowrefed4-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/knowrefed4-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/knowrefed4/security/knowrefed4-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/knowrefed4-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://equityzen.com/company/knowrefed4
+created: '2026-12-05'
+description: Knowrefed4 is a registered entity that appears in secondary-market listings but provides no publicly accessible website, documentation, or detailed corporate information. Attempts to locate an official domain or company page resulted in bot challenges or redirects without revealing verifiable content. Consequently, the provider’s public presence is minimal, and no concrete details about its services, products, or API offerings are available from open sources.
+layout: provider
+modified: '2026-12-05'
+name: Knowrefed4
+nav: Providers
+network: true
+overview: Knowrefed4 is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data, Integration, and Technology.
+random_paper: 9
+score:
+  band: minimal
+  composite: 1.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 3.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 1.31
+  coverage:
+    artifact_dirs: 6
+    catalog_earned: 20.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 95.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 0.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 35.7
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+    - owner: catalog
+      reason: venue_as_website
+  provenance: null
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 0.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+screenshot: https://apis.io/screenshots/knowrefed4/knowrefed4-2026-12-08T223148.png
+security:
+- kind: domain-security
+  name: Knowrefed4 Domain Security
+  slug: knowrefed4-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: knowrefed4
+tags:
+- Company
+- Data
+- Integration
+- Technology
+website: https://equityzen.com/company/knowrefed4
+---

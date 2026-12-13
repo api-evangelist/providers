@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.7
-  scored_at: '2026-11-28'
+  score: 13.3
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Provides public and management REST APIs for Exchange, Merchant Backend, Wallet Core, Core Bank, and other components.
@@ -55,7 +57,7 @@ apis:
   description: 'GNU Taler API as documented publicly: 176 operations. Contract generated from the documentation by API Evangelist (2026-10-28); not the provider''s own document.'
   name: GNU Taler API
   slug: gnu-taler-api
-artifact_total: 14
+artifact_total: 13
 common:
 - group: design
   href: https://artifacts.apis.io/gnu-taler/rules/gnu-taler-rules.yml
@@ -207,7 +209,7 @@ overview: 'GNU Taler is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
 
 
   GNU Taler''s developer surface includes CLI, documentation, API reference, getting-started guide, support, engineering blog, and 16 more developer resources.'
-random_paper: 1
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -221,25 +223,20 @@ rules:
     info: 1
     warn: 1
   slug: gnu-taler-rules
-scopes:
-- name: GNU Taler Scopes
-  scope_count: 0
-  slug: gnu-taler-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 28.8
+  composite: 28.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.69
+      contribution: -0.65
       facet: regulatory
       mean: 19.5
-      score: 24.1
+      score: 15.2
       weight: 0.15
-    base: 28.06
+    base: 28.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.75
+    uncapped: 27.96
   coverage:
     artifact_dirs: 28
     catalog_earned: 57.8
@@ -247,12 +244,12 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.8
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 28.9
-    developer_ergonomics: 50.0
+    contract_quality: 30.1
+    developer_ergonomics: 51.2
     discoverability: 69.6
     operational_transparency: 9.5
   needs_work:
@@ -265,7 +262,7 @@ score:
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 1
       marker_coverage: 100.0
       total: 1
@@ -275,9 +272,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 24.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 15.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

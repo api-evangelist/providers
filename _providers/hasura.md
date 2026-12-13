@@ -18,34 +18,36 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 23.2
-  scored_at: '2026-11-28'
+  score: 24.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -55,9 +57,6 @@ agentic_access:
   summary_line: 10 operations · 6 acting
 api_count: 1
 apis:
-- description: The Hasura GraphQL Engine v2 provides instant realtime GraphQL APIs on your data with fine-grained access control. Supports GraphQL queries, mutations, and subscriptions at the /v1/graphql endpoint, a
-  name: Hasura GraphQL API
-  slug: hasura-graphql-api
 - description: The Hasura Data Delivery Network (DDN) is a metadata-driven API platform that generates instant GraphQL APIs on any data source. It provides queries, mutations, and subscriptions as root-level fields,
   name: Hasura DDN GraphQL API
   slug: hasura-ddn-graphql-api
@@ -71,43 +70,89 @@ apis:
   baseurl_source: spec
   description: The Healthz API from Hasura — 1 operation(s) for healthz.
   name: Hasura Healthz API
+  phrasing_intents:
+  - id: health
+    intent: Check the server health
+    question: Is the GraphQL server up and responding?
+  phrasing_ops: 1
   slug: hasura-healthz-api
 - baseURL: https://my-graphql-engine.example.com
   baseurl_source: spec
   description: The Hasura Metadata API allows programmatic management of Hasura GraphQL Engine configuration. All requests are POST requests to the /v1/metadata endpoint, supporting operations for managing data sour
   name: Hasura Metadata API
+  phrasing_intents:
+  - id: metadata
+    intent: Manage Hasura metadata
+    question: How do I track a table in Hasura?
+  phrasing_ops: 1
   slug: hasura-metadata-api
 - baseURL: https://my-graphql-engine.example.com
   baseurl_source: spec
   description: The Query API from Hasura — 1 operation(s) for query.
   name: Hasura Query API
+  phrasing_intents:
+  - id: schemaQuery
+    intent: Run SQL or manage schema-level operations
+    question: How do I run raw SQL against my Hasura database?
+  phrasing_ops: 1
   slug: hasura-query-api
 - baseURL: https://my-graphql-engine.example.com
   baseurl_source: spec
   description: The Source Health API from Hasura — 1 operation(s) for source health.
   name: Hasura Source Health API
+  phrasing_intents:
+  - id: sourceHealth
+    intent: Check health of configured data sources
+    question: Are all my configured data sources healthy?
+  phrasing_ops: 1
   slug: hasura-source-health-api
 - baseURL: https://my-graphql-engine.example.com
   baseurl_source: spec
   description: The V1alpha1 API from Hasura — 2 operation(s) for v1alpha1.
   name: Hasura V1alpha1 API
+  phrasing_intents:
+  - id: pgDump
+    intent: Dump a Postgres source
+    question: How do I export the schema and data of a Postgres source?
+  - id: getConfig
+    intent: Get the server configuration
+    question: What server configuration is Hasura running with?
+  phrasing_ops: 2
   slug: hasura-v1alpha1-api
 - baseURL: https://my-graphql-engine.example.com
   baseurl_source: spec
   description: The V1beta1 API from Hasura — 1 operation(s) for v1beta1.
   name: Hasura V1beta1 API
+  phrasing_intents:
+  - id: relayGraphql
+    intent: Run a Relay-compatible GraphQL query
+    question: How do I run a GraphQL query that a Relay client would accept?
+  phrasing_ops: 1
   slug: hasura-v1beta1-api
 - baseURL: https://my-graphql-engine.example.com
   baseurl_source: spec
   description: The Version API from Hasura — 1 operation(s) for version.
   name: Hasura Version API
+  phrasing_intents:
+  - id: getVersion
+    intent: Get the server version
+    question: Which version of the Hasura server is running?
+  phrasing_ops: 1
   slug: hasura-version-api
 - baseURL: https://my-graphql-engine.example.com
   baseurl_source: spec
-  description: The Graph QL API from Hasura — 2 operation(s) for graph ql.
+  description: The Graph QL API from Hasura, for graph ql.
   name: Hasura Graph QL API
+  phrasing_intents:
+  - id: graphql
+    intent: Run a GraphQL query or mutation
+    question: How do I run a GraphQL query against Hasura?
+  - id: explain
+    intent: Explain the SQL behind a GraphQL query
+    question: How can I see the SQL Hasura generates for a GraphQL query?
+  phrasing_ops: 2
   slug: hasura-graph-ql-api
-artifact_total: 45
+artifact_total: 51
 asyncapis:
 - description: AsyncAPI definition for Hasura GraphQL Engine real-time subscriptions delivered over WebSocket at the `/v1/graphql` endpoint. Hasura supports two WebSocket subprotocols, negotiated via the `Sec-WebSoc
   name: Hasura GraphQL Subscriptions over WebSocket
@@ -165,6 +210,90 @@ collections:
   name: Hasura GraphQL Engine HTTP APIs
   slug: open-hasura
 common:
+- group: agent
+  href: https://artifacts.apis.io/hasura/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/hasura/rules/hasura-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hasura-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hasura/rules/hasura-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hasura-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hasura/json-ld/hasura-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/hasura-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/hasura/vocabulary/hasura-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/hasura-vocabulary.yml
+- group: docs
+  href: https://artifacts.apis.io/hasura/asyncapi/hasura-asyncapi.yml
+  title: ''
+  type: AsyncAPI
+  url: asyncapi/hasura-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/hasura/data-model/hasura-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/hasura-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://hasura.io/security
+- group: design
+  href: https://artifacts.apis.io/hasura/errors/hasura-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/hasura-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/hasura/conformance/hasura-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/hasura-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/hasura/overlays/hasura-graph-ql-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/hasura-graph-ql-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/hasura/well-known/hasura-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/hasura-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/hasura/hosts/hasura-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hasura-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/hasura/integrations/hasura-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/hasura-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/hasura/vendors/hasura-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/hasura-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/hasura/packages/hasura-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/hasura-packages.yml
+- group: build
+  href: https://artifacts.apis.io/hasura/packages/hasura-packages.yml
+  title: ''
+  type: Packages
+  url: packages/hasura-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/hasura/plans/hasura-plans-pricing.yml
   title: ''
@@ -439,6 +568,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/hasura-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hasura/founder-ops-pack
+coverage:
+  checked: '2026-12-09'
+  detail: Hasura provides API documentation but no publicly accessible OpenAPI or other machine‑readable contract.
+  evidence:
+  - status: 200
+    url: https://hasura.io/docs/2.0/api-reference/overview/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2025-06-10T00:00:00.000Z'
 description: We've spent years perfecting products that make it effortless to access and use data.PromptQL for AIAccurate AI by continuously learning the unique context of your business.
 features:
@@ -459,6 +600,24 @@ graphqls:
   name: Hasura GraphQL API
   slug: hasura-graphql
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/hasura.png
+json_schemas:
+- name: GraphQLRequest
+  property_count: 3
+  slug: hasura-graph-qlrequest
+- name: GraphQLResponse
+  property_count: 3
+  slug: hasura-graph-qlresponse
+- name: MetadataRequest
+  property_count: 3
+  slug: hasura-metadata-request
+- name: SchemaRequest
+  property_count: 2
+  slug: hasura-schema-request
+jsonld:
+- class_count: 4
+  name: Hasura Context
+  property_count: 9
+  slug: hasura-context
 layout: provider
 mcp_servers:
 - description: ''
@@ -468,18 +627,18 @@ modified: '2026-08-03'
 name: Hasura
 nav: Providers
 network: true
-overview: 'Hasura publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including GraphQL API, Healthz API, Metadata API, and 9 more. Tagged areas include Data Access, GraphQL, and Real-Time.
+overview: 'Hasura publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Healthz API, Metadata API, Query API, and 8 more. Tagged areas include Data Access, GraphQL, Real-Time, and Artificial Intelligence.
 
 
-  The Hasura catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Hasura catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Hasura''s developer surface includes authentication, getting-started guide, CLI, support, FAQ, engineering blog, pricing, and 58 more developer resources.'
+  Hasura''s developer surface includes authentication, getting-started guide, CLI, support, FAQ, engineering blog, pricing, and 76 more developer resources.'
 plans:
 - name: Hasura Plans Pricing
   plan_count: 4
   slug: hasura-plans-pricing
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 5
   name: Hasura Rate Limits
@@ -497,16 +656,28 @@ rules:
     info: 0
     warn: 5
   slug: hasura-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 94
+  extends:
+  - spectral:oas
+  name: Hasura API Rules
+  rule_count: 53
+  severity_counts:
+    error: 51
+    hint: 0
+    info: 1
+    warn: 1
+  slug: hasura-rules
 score:
   band: strong
-  composite: 58.3
+  composite: 66.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.64
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -514,41 +685,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.76
+    base: 64.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.35
+    uncapped: 66.32
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 43.8
+    artifact_dirs: 45
+    catalog_earned: 59.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 71.3
+    catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.0
   facets:
-    access_clarity: 93.6
-    contract_governance: 11.4
-    contract_quality: 54.7
-    developer_ergonomics: 56.0
-    discoverability: 46.7
+    access_clarity: 100.0
+    contract_governance: 22.0
+    contract_quality: 63.1
+    developer_ergonomics: 65.7
+    discoverability: 57.1
     operational_transparency: 54.8
   previous_composite: 58.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 8
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 32.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -570,10 +744,15 @@ security:
   name: Hasura Trust Center
   slug: hasura-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
+skill_count: 1
+skills:
+- name: graphql
+  slug: hasura-graphql
 slug: hasura
 tags:
 - Data Access
 - GraphQL
 - Real-Time
+- Artificial Intelligence
 website: https://hasura.io/
 ---

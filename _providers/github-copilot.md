@@ -24,6 +24,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.0
-  scored_at: '2026-11-28'
+  score: 55.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 43
   human_in_the_loop: 1
@@ -152,6 +154,36 @@ apis:
     question: How do I ask Copilot to review a pull request?
   phrasing_ops: 1
   slug: github-copilot-pulls-api
+- baseURL: https://api.github.com
+  baseurl_source: declared
+  description: Organization-level Copilot billing and subscription information
+  name: GitHub Copilot Copilot Billing API
+  slug: github-copilot-copilot-billing-api
+- baseURL: https://api.github.com
+  baseurl_source: declared
+  description: Manage content exclusion path rules for organizations
+  name: GitHub Copilot Copilot Content Exclusion API
+  slug: github-copilot-copilot-content-exclusion-api
+- baseURL: https://api.github.com
+  baseurl_source: declared
+  description: Aggregated Copilot usage metrics by organization and team
+  name: GitHub Copilot Copilot Metrics API
+  slug: github-copilot-copilot-metrics-api
+- baseURL: https://api.github.com
+  baseurl_source: declared
+  description: Seat assignment management for organizations
+  name: GitHub Copilot Copilot Seats API
+  slug: github-copilot-copilot-seats-api
+- baseURL: https://api.github.com
+  baseurl_source: declared
+  description: Downloadable usage metrics reports for enterprises and organizations
+  name: GitHub Copilot Copilot Usage Reports API
+  slug: github-copilot-copilot-usage-reports-api
+- baseURL: https://api.github.com
+  baseurl_source: declared
+  description: Add and remove individual users and teams from Copilot subscriptions
+  name: GitHub Copilot Copilot User Management API
+  slug: github-copilot-copilot-user-management-api
 arazzos:
 - description: List all Copilot seat assignments for an organization and drill into the first seat's details.
   name: GitHub Copilot Audit Seat Assignments
@@ -174,7 +206,7 @@ arazzos:
 - description: Pull organization-wide Copilot metrics, then drill into a specific team's aggregated metrics.
   name: GitHub Copilot Team Metrics Report
   slug: github-copilot-team-metrics-report-workflow
-artifact_total: 202
+artifact_total: 208
 asyncapis:
 - description: ''
   name: Github Copilot Webhooks
@@ -1009,7 +1041,7 @@ modified: '2026-09-16'
 name: GitHub Copilot
 nav: Providers
 network: true
-overview: 'GitHub Copilot publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Copilot API, Copilot Spaces API, Merge Queue API, and 7 more. Tagged areas include Agents, Artificial Intelligence, Code Generation, Code Review, and Coding Agents.
+overview: 'GitHub Copilot publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Copilot API, Copilot Spaces API, Merge Queue API, and 13 more. Tagged areas include Agents, Artificial Intelligence, Code Generation, Code Review, and Coding Agents.
 
 
   The GitHub Copilot catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
@@ -1023,7 +1055,7 @@ plans:
 - name: GitHub Copilot Price Estimates
   plan_count: 0
   slug: github-copilot-price-estimates
-random_paper: 20
+random_paper: 22
 rate_limits:
 - limit_count: 11
   name: GitHub Copilot Rate Limits
@@ -1071,7 +1103,7 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 74.0
+  composite: 74.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1081,7 +1113,7 @@ score:
       score: 41.8
       weight: 0.15
     - against: base
-      contribution: 3.26
+      contribution: 3.24
       facet: open_source
       score: 100.0
       weight: 0.1
@@ -1091,9 +1123,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 67.43
+    base: 67.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.98
+    uncapped: 74.13
   coverage:
     artifact_dirs: 49
     catalog_earned: 68.0
@@ -1101,12 +1133,12 @@ score:
     catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
     contract_quality: 70.4
-    developer_ergonomics: 65.5
+    developer_ergonomics: 66.3
     discoverability: 58.3
     operational_transparency: 64.3
   open_source:
@@ -1120,7 +1152,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 21
+      total: 10
     mcp: first-party
   regulatory:
     applies: true
@@ -1128,8 +1160,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

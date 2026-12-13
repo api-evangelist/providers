@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.7
-  scored_at: '2026-11-28'
+  score: 40.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -61,31 +63,82 @@ apis:
   baseurl_source: declared
   description: The Account API from RevenueBase — 2 operation(s) for account.
   name: RevenueBase Account API
+  phrasing_intents:
+  - id: get_usage_v2_account_balance_get
+    intent: Check my remaining validation credits
+    question: How many validation credits are left on my account?
+  - id: rotate_api_key_v2_account_api_keys_rotate_post
+    intent: Rotate my API key
+    question: How do I rotate my API key and invalidate the old one?
+  phrasing_ops: 2
   slug: revenuebase-account-api
 - baseURL: https://api.revenuebase.ai
   baseurl_source: declared
   description: The Email API from RevenueBase — 2 operation(s) for email.
   name: RevenueBase Email API
+  phrasing_intents:
+  - id: verify_email_v2_email_verify_post
+    intent: Verify one email address
+    question: Is this email address valid, and how many credits does it cost?
+  - id: verify_email_batch_v2_email_verify_batch_post
+    intent: Verify a batch of email addresses
+    question: How do I verify a whole list of email addresses at once?
+  phrasing_ops: 2
   slug: revenuebase-email-api
 - baseURL: https://api.revenuebase.ai
   baseurl_source: declared
   description: The Jobs API from RevenueBase — 4 operation(s) for jobs.
   name: RevenueBase Jobs API
+  phrasing_intents:
+  - id: list_jobs_v2_jobs_get
+    intent: List active batch jobs
+    question: Which batch jobs are still queued or processing on my account?
+  - id: get_job_v2_jobs__process_id__get
+    intent: Check a batch job's status
+    question: Has my batch job finished processing yet?
+  - id: cancel_job_v2_jobs__process_id__cancel_post
+    intent: Cancel a batch job
+    question: How do I stop a batch job that is still processing?
+  - id: download_job_v2_jobs__process_id__download_get
+    intent: Download a batch job's results
+    question: Where do I download the output file from a completed batch job?
+  phrasing_ops: 4
   slug: revenuebase-jobs-api
 - baseURL: https://api.revenuebase.ai
   baseurl_source: declared
   description: The Organization API from RevenueBase — 2 operation(s) for organization.
   name: RevenueBase Organization API
+  phrasing_intents:
+  - id: resolve_company_v2_organization_resolve_post
+    intent: Match a company name to a verified record
+    question: How do I find the verified company record for a name like Acme Inc.?
+  - id: discover_company_v2_organization_discover_post
+    intent: Discover organizations by keyword
+    question: How do I find companies that match a keyword like software or healthcare?
+  phrasing_ops: 2
   slug: revenuebase-organization-api
 - baseURL: https://api.revenuebase.ai
   baseurl_source: declared
   description: The health API from RevenueBase — 2 operation(s) for health.
   name: RevenueBase Health API
+  phrasing_intents:
+  - id: health_health_get
+    intent: Check liveness
+    question: Is the contact refresh service up?
+  - id: health_ready_health_ready_get
+    intent: Check readiness
+    question: Is the service ready to handle contact refresh requests?
+  phrasing_ops: 2
   slug: revenuebase-health-api
 - baseURL: https://api.revenuebase.ai
   baseurl_source: declared
   description: The Contact API from RevenueBase — 1 operation(s) for contact.
   name: RevenueBase Contact API
+  phrasing_intents:
+  - id: refresh_email_v2_contact_refresh_email_post
+    intent: Resolve an email to a person's contacts
+    question: Which contact record belongs to a given email address?
+  phrasing_ops: 1
   slug: revenuebase-contact-api
 artifact_total: 22
 collections:
@@ -357,7 +410,7 @@ plans:
 - name: RevenueBase Price Estimates
   plan_count: 0
   slug: revenuebase-price-estimates
-random_paper: 3
+random_paper: 25
 rate_limits:
 - limit_count: 2
   name: RevenueBase Rate Limits
@@ -377,7 +430,7 @@ rules:
   slug: revenuebase-rules
 score:
   band: strong
-  composite: 60.5
+  composite: 60.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -392,9 +445,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.71
+    base: 60.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.53
+    uncapped: 60.21
   coverage:
     artifact_dirs: 41
     catalog_earned: 64.5
@@ -402,12 +455,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 75.5
     contract_governance: 31.8
     contract_quality: 52.8
-    developer_ergonomics: 71.4
+    developer_ergonomics: 69.8
     discoverability: 75.0
     operational_transparency: 52.4
   previous_composite: 60.5
@@ -427,8 +480,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

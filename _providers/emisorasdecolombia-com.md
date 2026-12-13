@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-28'
+  score: 34.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -65,6 +67,11 @@ apis:
   slug: emisorasdecolombia-com-escuchar-api
 artifact_total: 6
 common:
+- group: other
+  href: https://artifacts.apis.io/emisorasdecolombia-com/capabilities/emisorasdecolombia-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/emisorasdecolombia-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/emisorasdecolombia-com/agentic-access/emisorasdecolombia-com-agentic-access.yml
   title: ''
@@ -127,6 +134,10 @@ common:
   title: ''
   type: llms.txt
   url: https://emisorasdecolombia.com/llms.txt
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://emisorasdecolombia.com/.well-known/agent-skills/index.json
 created: '2026-11-06'
 description: Emisoras de Colombia is a platform that streams over 400 Colombian radio stations live for free, without registration. It offers stations across 20 cities and 11 genres, providing searchable access and a user-friendly web player. The service is operated by AMAW S.A.S., founded in March 2026, and includes detailed station information, live streaming, and no advertisements.
 image: https://emisorasdecolombia.com/img/og-default.png
@@ -145,8 +156,8 @@ overview: 'Emisoras de Colombia publishes 1 API contract, indexed on the [APIs.i
   The Emisoras de Colombia catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Emisoras de Colombia''s developer surface includes API reference and 12 more developer resources.'
-random_paper: 8
+  Emisoras de Colombia''s developer surface includes API reference and 14 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 72
@@ -162,7 +173,7 @@ rules:
   slug: emisorasdecolombia-com-rules
 score:
   band: emerging
-  composite: 22.4
+  composite: 23.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -171,22 +182,22 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    base: 23.93
+    base: 25.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.4
+    uncapped: 23.64
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 47.3
-    developer_ergonomics: 7.1
+    developer_ergonomics: 13.3
     discoverability: 85.0
     operational_transparency: 0.0
   jurisdiction:
@@ -218,8 +229,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

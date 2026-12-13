@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-28'
+  score: 29.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 1
@@ -57,71 +59,297 @@ apis:
   baseurl_source: declared
   description: The Clusters API from Amazon MSK — 18 operation(s) for clusters.
   name: Amazon MSK Clusters API
+  phrasing_intents:
+  - id: CreateCluster
+    intent: Create an MSK cluster (v1)
+    question: How do I create a provisioned MSK cluster with a specific Kafka version?
+  - id: ListClusters
+    intent: List MSK clusters (v1)
+    question: Which Apache Kafka clusters exist in my current AWS region?
+  - id: DeleteCluster
+    intent: Delete an MSK cluster (v1)
+    question: How do I delete a provisioned MSK cluster?
+  - id: DescribeCluster
+    intent: Describe an MSK cluster (v1)
+    question: What is the status and bootstrap brokers of a provisioned MSK cluster?
+  - id: BatchAssociateScramSecret
+    intent: Associate SCRAM secrets with an MSK cluster
+    question: How do I attach several SCRAM secrets to an MSK cluster at once?
+  - id: BatchDisassociateScramSecret
+    intent: Disassociate SCRAM secrets from an MSK cluster
+    question: How do I detach SCRAM secrets from an MSK cluster?
+  - id: ListScramSecrets
+    intent: List SCRAM secrets on an MSK cluster
+    question: Which SCRAM secrets are attached to my MSK cluster?
+  - id: CreateClusterV2
+    intent: Create an MSK cluster (v2)
+    question: How do I create a provisioned or serverless MSK cluster with the v2 API?
+  phrasing_ops: 23
   slug: amazon-msk-clusters-api
 - baseURL: https://kafka.{region}.amazonaws.com
   baseurl_source: declared
   description: The Compatible Kafka Versions API from Amazon MSK — 1 operation(s) for compatible kafka versions.
   name: Amazon MSK Compatible Kafka Versions API
+  phrasing_intents:
+  - id: GetCompatibleKafkaVersions
+    intent: List Kafka versions a cluster can upgrade to
+    question: Which Apache Kafka versions can I upgrade my MSK cluster to?
+  phrasing_ops: 1
   slug: amazon-msk-compatible-kafka-versions-api
 - baseURL: https://kafka.{region}.amazonaws.com
   baseurl_source: declared
   description: The Configurations API from Amazon MSK — 4 operation(s) for configurations.
   name: Amazon MSK Configurations API
+  phrasing_intents:
+  - id: CreateConfiguration
+    intent: Create an MSK configuration
+    question: How do I create a new configuration for my MSK clusters?
+  - id: ListConfigurations
+    intent: List all MSK configurations
+    question: Which Apache Kafka configurations exist in my region?
+  - id: DeleteConfiguration
+    intent: Delete an MSK configuration
+    question: How do I delete an MSK configuration I no longer use?
+  - id: DescribeConfiguration
+    intent: Describe an MSK configuration
+    question: What does a particular MSK configuration contain?
+  - id: UpdateConfiguration
+    intent: Update an MSK configuration
+    question: How do I change the server properties of an existing MSK configuration?
+  - id: UpdateClusterConfiguration
+    intent: Point a cluster at a configuration
+    question: How do I attach a configuration to an existing MSK cluster?
+  - id: DescribeConfigurationRevision
+    intent: Describe one revision of a configuration
+    question: What changed in a specific revision of an MSK configuration?
+  - id: ListConfigurationRevisions
+    intent: List revisions of a configuration
+    question: Which revisions exist for an MSK configuration?
+  phrasing_ops: 8
   slug: amazon-msk-configurations-api
 - baseURL: https://kafka.{region}.amazonaws.com
   baseurl_source: declared
   description: The Kafka Versions API from Amazon MSK — 1 operation(s) for kafka versions.
   name: Amazon MSK Kafka Versions API
+  phrasing_intents:
+  - id: ListKafkaVersions
+    intent: List Apache Kafka versions
+    question: Which Apache Kafka versions can I use with MSK?
+  phrasing_ops: 1
   slug: amazon-msk-kafka-versions-api
 - baseURL: https://kafka.{region}.amazonaws.com
   baseurl_source: declared
   description: The Operations API from Amazon MSK — 1 operation(s) for operations.
   name: Amazon MSK Operations API
+  phrasing_intents:
+  - id: DescribeClusterOperation
+    intent: Describe an MSK cluster operation
+    question: What is the status of a cluster operation I started?
+  - id: ListClusterOperations
+    intent: List operations on an MSK cluster (v1)
+    question: What operations have been performed on my MSK cluster?
+  - id: ListClusterOperationsV2
+    intent: List operations on an MSK cluster (v2)
+    question: Can I list a cluster's operations with the v2 API?
+  - id: ListConnectorOperations
+    intent: List operations on an MSK connector
+    question: What operations have been run on my MSK connector?
+  - id: DescribeClusterOperationV2
+    intent: Get details of a cluster operation by ARN (v2)
+    question: How can I check the progress of an MSK cluster operation using the v2 describe API?
+  - id: ListVpcConnections
+    intent: List VPC connections in the region
+    question: Which VPC connections exist in my AWS Region?
+  - id: DescribeTopicPartitions
+    intent: Describe partitions of a topic on an MSK cluster
+    question: Which brokers host each partition of a topic on my MSK cluster?
+  - id: ListClientVpcConnections
+    intent: List VPC connections to an MSK cluster
+    question: Which VPC connections are attached to my MSK cluster?
+  phrasing_ops: 15
   slug: amazon-msk-operations-api
 - baseURL: https://kafka.{region}.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon MSK — 2 operation(s) for tags.
   name: Amazon MSK Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on an MSK resource
+    question: Which tags are attached to my MSK cluster?
+  - id: TagResource
+    intent: Tag an MSK resource
+    question: How do I add tags to an MSK cluster?
+  - id: UntagResource
+    intent: Remove tags from an MSK resource
+    question: How do I remove a tag from an MSK cluster?
+  - id: ListTagsForResource
+    intent: List the tags on a resource
+    question: Which tags are attached to a Kafka cluster ARN?
+  - id: TagResource
+    intent: Attach tags to a resource
+    question: How do I label a Kafka cluster with tags?
+  - id: UntagResource
+    intent: Remove tags from a resource
+    question: How do I remove a tag from a Kafka cluster?
+  phrasing_ops: 6
   slug: amazon-msk-tags-api
 - baseURL: https://kafka.{region}.amazonaws.com
   baseurl_source: declared
   description: The Msk Channels API from Amazon MSK — 2 operation(s) for msk channels.
   name: Amazon MSK Msk Channels API
+  phrasing_intents:
+  - id: CreateChannel
+    intent: Stream a cluster topic to S3 or Iceberg
+    question: How do I stream records from an MSK Express topic to S3?
+  - id: ListChannels
+    intent: List channels in an MSK Express cluster
+    question: Which channels are streaming records from my MSK Express cluster?
+  - id: DeleteChannel
+    intent: Delete a channel from a cluster
+    question: How do I stop a channel from streaming and remove it from a cluster?
+  - id: DescribeChannel
+    intent: Get a channel's configuration and state
+    question: What is the current state of a channel in my MSK Express cluster?
+  - id: UpdateChannel
+    intent: Change a channel's destination
+    question: How do I change where an existing channel streams its records?
+  phrasing_ops: 5
   slug: amazon-msk-channels-api
 - baseURL: https://kafka.{region}.amazonaws.com
   baseurl_source: declared
   description: The Msk Policy API from Amazon MSK — 1 operation(s) for msk policy.
   name: Amazon MSK Msk Policy API
+  phrasing_intents:
+  - id: DeleteClusterPolicy
+    intent: Remove a cluster's access policy
+    question: How do I remove the access policy from an MSK cluster?
+  - id: GetClusterPolicy
+    intent: Get a cluster's access policy
+    question: What access policy is attached to my MSK cluster?
+  - id: PutClusterPolicy
+    intent: Set or update a cluster's access policy
+    question: How do I attach a resource-based policy to an MSK cluster?
+  phrasing_ops: 3
   slug: amazon-msk-policy-api
 - baseURL: https://kafka.{region}.amazonaws.com
   baseurl_source: declared
   description: The Msk Replication API from Amazon MSK — 2 operation(s) for msk replication.
   name: Amazon MSK Msk Replication API
+  phrasing_intents:
+  - id: CreateReplicator
+    intent: Create a replication cluster
+    question: How do I set up a replication cluster between two MSK clusters?
+  - id: ListReplicators
+    intent: List MSK replication clusters
+    question: Which replication clusters are set up for cross-cluster replication?
+  - id: DeleteReplicator
+    intent: Delete a replication cluster
+    question: How do I remove a replication cluster I no longer need?
+  - id: DescribeReplicator
+    intent: Describe a replication cluster
+    question: What are the settings of a specific replication cluster?
+  phrasing_ops: 4
   slug: amazon-msk-replication-api
 - baseURL: https://kafka.{region}.amazonaws.com
   baseurl_source: declared
   description: The Msk Topics API from Amazon MSK — 2 operation(s) for msk topics.
   name: Amazon MSK Msk Topics API
+  phrasing_intents:
+  - id: CreateTopic
+    intent: Create a topic in an MSK cluster
+    question: How do I create a new topic in an Amazon MSK cluster?
+  - id: ListTopics
+    intent: List topics in an MSK cluster
+    question: Which topics exist in my Amazon MSK cluster?
+  - id: DeleteTopic
+    intent: Delete a topic from an MSK cluster
+    question: How do I delete a topic from my Amazon MSK cluster?
+  - id: DescribeTopic
+    intent: Describe an MSK topic
+    question: What are the details of a topic in my MSK cluster?
+  - id: UpdateTopic
+    intent: Update an MSK topic's configuration
+    question: Can I change the number of partitions on an existing topic?
+  phrasing_ops: 5
   slug: amazon-msk-topics-api
 - baseURL: https://kafka.{region}.amazonaws.com
   baseurl_source: declared
   description: The Msk Vpc Connection API from Amazon MSK — 2 operation(s) for msk vpc connection.
   name: Amazon MSK Msk Vpc Connection API
+  phrasing_intents:
+  - id: CreateVpcConnection
+    intent: Create an MSK VPC connection
+    question: How do I let an MSK cluster reach a VPC I control?
+  - id: DeleteVpcConnection
+    intent: Delete an MSK VPC connection
+    question: How do I remove a VPC connection I no longer use?
+  - id: DescribeVpcConnection
+    intent: Describe an MSK VPC connection
+    question: What subnets and security groups does a VPC connection use?
+  - id: ListVpcConnections
+    intent: List MSK VPC connections
+    question: Which VPC connections exist in my Region?
+  phrasing_ops: 4
   slug: amazon-msk-vpc-connection-api
 - baseURL: https://kafkaconnect.{region}.amazonaws.com
   baseurl_source: declared
   description: The Msk Connectors API from Amazon MSK — 2 operation(s) for msk connectors.
   name: Amazon MSK Msk Connectors API
+  phrasing_intents:
+  - id: CreateConnector
+    intent: Create an MSK Connect connector
+    question: How do I create a Kafka Connect connector that reads from an MSK cluster?
+  - id: ListConnectors
+    intent: List MSK Connect connectors
+    question: Which Kafka Connect connectors exist in my account?
+  - id: DeleteConnector
+    intent: Delete an MSK Connect connector
+    question: How do I remove a Kafka Connect connector I no longer use?
+  - id: DescribeConnector
+    intent: Describe an MSK Connect connector
+    question: What are the current settings of a Kafka Connect connector?
+  - id: UpdateConnector
+    intent: Update an MSK Connect connector
+    question: How do I change a connector's worker configuration without touching its settings?
+  phrasing_ops: 5
   slug: amazon-msk-connectors-api
 - baseURL: https://kafkaconnect.{region}.amazonaws.com
   baseurl_source: declared
   description: The Msk Custom Plugins API from Amazon MSK — 2 operation(s) for msk custom plugins.
   name: Amazon MSK Msk Custom Plugins API
+  phrasing_intents:
+  - id: CreateCustomPlugin
+    intent: Create a custom plugin
+    question: How do I upload a custom plugin for my MSK cluster?
+  - id: ListCustomPlugins
+    intent: List custom plugins
+    question: Which custom plugins have I uploaded to MSK?
+  - id: DeleteCustomPlugin
+    intent: Delete a custom plugin
+    question: How do I remove a custom plugin I no longer use?
+  - id: DescribeCustomPlugin
+    intent: Describe a custom plugin
+    question: What is the description and location of a custom plugin?
+  phrasing_ops: 4
   slug: amazon-msk-custom-plugins-api
 - baseURL: https://kafkaconnect.{region}.amazonaws.com
   baseurl_source: declared
   description: The Msk Worker Configurations API from Amazon MSK — 2 operation(s) for msk worker configurations.
   name: Amazon MSK Msk Worker Configurations API
+  phrasing_intents:
+  - id: CreateWorkerConfiguration
+    intent: Create a worker configuration
+    question: How do I create a worker configuration for a Kafka cluster?
+  - id: ListWorkerConfigurations
+    intent: List worker configurations
+    question: Which worker configurations exist in my account and Region?
+  - id: DeleteWorkerConfiguration
+    intent: Delete a worker configuration
+    question: How do I delete a worker configuration I no longer need?
+  - id: DescribeWorkerConfiguration
+    intent: Get a worker configuration
+    question: What properties does a worker configuration have?
+  phrasing_ops: 4
   slug: amazon-msk-worker-configurations-api
 artifact_total: 528
 collections:
@@ -1921,7 +2149,7 @@ plans:
 - name: Amazon MSK Plans Pricing
   plan_count: 20
   slug: amazon-msk-plans-pricing
-random_paper: 8
+random_paper: 14
 rate_limits:
 - limit_count: 6
   name: Amazon MSK Rate Limits
@@ -1964,7 +2192,7 @@ rules:
   slug: amazon-msk-spectral-rules
 score:
   band: exemplar
-  composite: 80.1
+  composite: 80.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1979,22 +2207,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 77.76
+    base: 78.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 80.09
+    uncapped: 80.41
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 96.0
     catalog_earned_first_party: 24.0
     catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 91.5
     contract_governance: 31.8
-    contract_quality: 83.2
-    developer_ergonomics: 79.0
+    contract_quality: 84.1
+    developer_ergonomics: 79.5
     discoverability: 88.3
     operational_transparency: 78.6
   jurisdiction:
@@ -2009,8 +2237,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 87.5
-      total: 16
+      marker_coverage: 100.0
+      total: 14
     mcp: first-party
   regulatory:
     applies: true
@@ -2018,8 +2246,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

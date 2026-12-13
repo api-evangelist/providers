@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,11 +32,12 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.7
-  scored_at: '2026-11-28'
+  score: 48.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Hosted remote MCP server at https://mcp.samaya.ai/mcp that connects ChatGPT, Claude and other AI applications to Samaya''s expert financial research capabilities. Live and reachable: an anonymous tools'
@@ -69,7 +71,7 @@ apis:
   description: The Users API from Samaya AI — 1 operation(s) for users.
   name: Samaya AI Users API
   slug: samaya-ai-users-api
-artifact_total: 15
+artifact_total: 14
 common:
 - group: company
   title: ''
@@ -213,6 +215,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/samaya-ai-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/samaya-ai/samaya-finance-skills
 created: '2026-08-26'
 description: 'Samaya AI builds domain-trained "Expert AI Agents" for financial services — investment research, client advisory and deal diligence — deployed across 10,000+ seats at bulge-bracket banks including Morgan Stanley. The platform ingests filings, broker research and a firm''s own proprietary documents, reconciles figures across them, and cites every number it returns. Founded in 2022 by Maithra Raghu (formerly Google Brain) and Fabio Petroni, it raised a $43.5M Series A led by NEA with NVentures (NVIDIA), Databricks Ventures, Eric Schmidt and Yann LeCun participating. Its machine surface is agent-first: a live OAuth-protected remote MCP server at mcp.samaya.ai that connects ChatGPT, Claude and other AI applications to Samaya''s research capabilities, plus a small "Samaya Public API" for org/team/user provisioning and an authenticated GraphQL endpoint behind the app.'
 image: https://cdn.prod.website-files.com/68d859e7b33c148e692a2d17/68e48e3a26edcad357d09fa9_open-graph-image.png
@@ -231,12 +237,12 @@ overview: 'Samaya AI publishes 1 API contract, indexed on the [APIs.io](https://
   The Samaya AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Samaya AI''s developer surface includes API reference, engineering blog, signup flow, support, authentication, and 26 more developer resources.'
+  Samaya AI''s developer surface includes API reference, engineering blog, signup flow, support, authentication, and 27 more developer resources.'
 plans:
 - name: Samaya AI Plans Pricing
   plan_count: 0
   slug: samaya-ai-plans-pricing
-random_paper: 25
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Samaya AI Rate Limits
@@ -254,14 +260,9 @@ rules:
     info: 1
     warn: 1
   slug: samaya-ai-rules
-scopes:
-- name: Samaya AI Scopes
-  scope_count: 0
-  slug: samaya-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 38.3
+  composite: 38.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -276,9 +277,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.15
+    base: 37.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.27
+    uncapped: 38.13
   coverage:
     artifact_dirs: 28
     catalog_earned: 41.5
@@ -286,12 +287,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 29.8
     contract_governance: 31.8
     contract_quality: 44.7
-    developer_ergonomics: 28.0
+    developer_ergonomics: 27.3
     discoverability: 75.0
     operational_transparency: 23.8
   previous_composite: 38.3
@@ -310,8 +311,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

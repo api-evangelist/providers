@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-28'
+  score: 31.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://develocity.example.com/api
@@ -316,6 +318,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/gradle-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/gradle/gradle-skills
 created: '2026-07-17'
 description: Gradle Inc. (Gradle Technologies) is the company behind the open-source Gradle Build Tool, downloaded more than 25 million times a month across the Java, JVM, Android, Kotlin, C/C++, and native ecosystems, and Develocity (formerly Gradle Enterprise), its commercial Developer Productivity Engineering platform. Develocity adds Build Scan, Build Cache, Predictive Test Selection, and Test Distribution to accelerate and stabilize builds and tests. The Develocity API is a JSON REST API, described with OpenAPI, that provides programmatic access to build data, failures, tests, projects, project groups, Build Cache node configuration, Test Distribution agent pools, and short-lived access tokens on a self-hosted Develocity instance. Founded in 2009 and headquartered in San Francisco with offices in Berlin and Melbourne, Gradle raised a $27M Series C led by Triangle Peak Partners.
 image: https://assets.gradle.com/logo/develocity-logo.svg
@@ -334,8 +340,8 @@ overview: 'Gradle publishes 1 API contract, indexed on the [APIs.io](https://api
   The Gradle catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Gradle''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 34 more developer resources.'
-random_paper: 25
+  Gradle''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 35 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 114
@@ -351,7 +357,7 @@ rules:
   slug: gradle-rules
 score:
   band: strong
-  composite: 62.6
+  composite: 62.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -366,22 +372,22 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 58.09
+    base: 58.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.64
+    uncapped: 62.76
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 65.2
-    developer_ergonomics: 74.4
+    developer_ergonomics: 75.0
     discoverability: 71.7
     operational_transparency: 50.0
   jurisdiction:
@@ -411,8 +417,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

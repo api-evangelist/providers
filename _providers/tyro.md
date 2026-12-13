@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.4
-  scored_at: '2026-11-28'
+  score: 40.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -56,106 +58,319 @@ apis:
   baseurl_source: declared
   description: The Bookings API from Tyro Payments — 2 operation(s) for bookings.
   name: Tyro Payments Bookings API
+  phrasing_intents:
+  - id: create-booking-request
+    intent: Create a booking
+    question: How do I create a booking in the POS from my app?
+  - id: get-booking
+    intent: Get a booking
+    question: What are the details of a booking I created?
+  - id: patch-booking
+    intent: Update a booking
+    question: Can I change the number of guests on an existing booking?
+  phrasing_ops: 3
   slug: tyro-bookings-api
 - baseURL: https://api.tyro.com/connect
   baseurl_source: declared
   description: The Connections API from Tyro Payments — 1 operation(s) for connections.
   name: Tyro Payments Connections API
+  phrasing_intents:
+  - id: create-embedded-payments-connection
+    intent: Connect to an Embedded Payments reader
+    question: How do I connect my app to an Embedded Payments reader?
+  phrasing_ops: 1
   slug: tyro-connections-api
 - baseURL: https://api.tyro.com/connect
   baseurl_source: declared
   description: The Locations API from Tyro Payments — 2 operation(s) for locations.
   name: Tyro Payments Locations API
+  phrasing_intents:
+  - id: get-online-status
+    intent: Check a POS's online or offline status
+    question: Is my point-of-sale terminal online right now?
+  - id: list-embedded-payments-locations
+    intent: List Tap to Pay locations for a merchant
+    question: Which Tap to Pay locations are attached to my merchant?
+  phrasing_ops: 2
   slug: tyro-locations-api
 - baseURL: https://api.tyro.com/connect
   baseurl_source: declared
   description: The Loyalty API from Tyro Payments — 1 operation(s) for loyalty.
   name: Tyro Payments Loyalty API
+  phrasing_intents:
+  - id: get-loyalty-activity-by-id
+    intent: Get a loyalty activity
+    question: Can I look up one loyalty activity by its ID?
+  phrasing_ops: 1
   slug: tyro-loyalty-api
 - baseURL: https://api.tyro.com/connect
   baseurl_source: declared
   description: The Member API from Tyro Payments — 1 operation(s) for member.
   name: Tyro Payments Member API
+  phrasing_intents:
+  - id: get-payment-by-id
+    intent: Register a member for loyalty
+    question: How do I register a member so I get loyalty notifications for their payments?
+  - id: deregister-member
+    intent: Deregister a member from loyalty
+    question: How do I stop receiving loyalty notifications for a member?
+  phrasing_ops: 2
   slug: tyro-member-api
 - baseURL: https://api.tyro.com/connect
   baseurl_source: declared
   description: The Menus API from Tyro Payments — 2 operation(s) for menus.
   name: Tyro Payments Menus API
+  phrasing_intents:
+  - id: request-latest-menu
+    intent: Start generating the latest menu
+    question: How do I kick off the latest menu generation for a location?
+  - id: fetch-latest-menu
+    intent: Fetch the latest published menu
+    question: How do I download the latest published menu for a location?
+  phrasing_ops: 2
   slug: tyro-menus-api
 - baseURL: https://api.tyro.com/connect
   baseurl_source: declared
   description: The Merchants API from Tyro Payments — 7 operation(s) for merchants.
   name: Tyro Payments Merchants API
+  phrasing_intents:
+  - id: authorise-embedded-payments-mid-test
+    intent: Authorise a merchant for Tap-to-Pay testing
+    question: How do I authorise a merchant for Tap-to-Pay sandbox testing?
+  - id: list-embedded-payments-merchants
+    intent: List merchants with Tap-to-Pay access
+    question: Which merchants can my Tap-to-Pay device connect to?
+  - id: fetch-embedded-payments-merchant
+    intent: Get a Tap-to-Pay merchant
+    question: What details are stored for a Tap-to-Pay merchant?
+  - id: list-pay-terminal-merchants
+    intent: List merchants with pay terminals
+    question: Which merchants have pay terminals I can use?
+  - id: fetch-pay-terminal-merchant
+    intent: Get a pay terminal merchant
+    question: What are the details of a pay terminal merchant?
+  - id: authorise-pay-terminal-mid-test
+    intent: Authorise a merchant for pay terminal testing
+    question: How do I authorise a merchant for pay terminal sandbox testing?
+  - id: list-pay-terminal-merchants-terminals
+    intent: List terminals for a merchant
+    question: Which pay terminals does a merchant have?
+  phrasing_ops: 7
   slug: tyro-merchants-api
 - baseURL: https://api.tyro.com/connect
   baseurl_source: declared
   description: The Onboarding API from Tyro Payments — 1 operation(s) for onboarding.
   name: Tyro Payments Onboarding API
+  phrasing_intents:
+  - id: get-merchant-onboarding-request-by-reference
+    intent: Review a merchant's loyalty onboarding request
+    question: What business and location details are on a merchant's loyalty onboarding request?
+  - id: submit-merchant-onboarding-decision
+    intent: Approve or reject a merchant's loyalty onboarding request
+    question: How does a loyalty partner accept a merchant's loyalty onboarding request?
+  phrasing_ops: 2
   slug: tyro-onboarding-api
 - baseURL: https://api.tyro.com/connect
   baseurl_source: declared
   description: The Orders API from Tyro Payments — 2 operation(s) for orders.
   name: Tyro Payments Orders API
+  phrasing_intents:
+  - id: create-order
+    intent: Create a food order for a POS
+    question: How do I send an order from my app to a restaurant's POS?
+  - id: get-order
+    intent: Get an order's details
+    question: What is the status of a specific order?
+  - id: update-order
+    intent: Update an order's status
+    question: How do I mark an order as fulfilled?
+  phrasing_ops: 3
   slug: tyro-orders-api
 - baseURL: https://api.tyro.com/connect
   baseurl_source: declared
   description: The Pay Methods API from Tyro Payments — 2 operation(s) for pay methods.
   name: Tyro Payments Pay Methods API
+  phrasing_intents:
+  - id: list-pay-methods
+    intent: List a customer's pay methods
+    question: Which pay methods are saved for a customer?
+  - id: get-pay-method
+    intent: Retrieve a pay method
+    question: How do I look up one saved pay method?
+  - id: delete-pay-method
+    intent: Remove a saved pay method
+    question: How do I remove a card from a customer's account?
+  phrasing_ops: 3
   slug: tyro-pay-methods-api
 - baseURL: https://api.tyro.com/connect
   baseurl_source: declared
   description: The Pay Refunds API from Tyro Payments — 2 operation(s) for pay refunds.
   name: Tyro Payments Pay Refunds API
+  phrasing_intents:
+  - id: create-refund-request
+    intent: Refund a Pay Request
+    question: How do I refund a Pay Request?
+  - id: list-all-refunds
+    intent: List refund requests
+    question: Which refund requests have been made on my Pay Requests?
+  - id: get-refund-request
+    intent: Get a refund request
+    question: What is the status of a refund request?
+  phrasing_ops: 3
   slug: tyro-pay-refunds-api
 - baseURL: https://api.tyro.com/connect
   baseurl_source: declared
   description: The Pay Requests API from Tyro Payments — 4 operation(s) for pay requests.
   name: Tyro Payments Pay Requests API
+  phrasing_intents:
+  - id: create-pay-request
+    intent: Create a pay request from my server
+    question: How do I create a pay request on my server once I know the total?
+  - id: get-pay-request
+    intent: Retrieve a pay request
+    question: How do I fetch a pay request by its ID?
+  - id: patch-pay-request
+    intent: Update or execute a pay request
+    question: How do I change the amount of a pay request?
+  - id: create-pay-terminal-request
+    intent: Create a pay request on a terminal
+    question: How do I create a pay request that starts on a terminal?
+  - id: get-pay-terminal-request
+    intent: Retrieve a terminal pay request
+    question: How do I fetch a pay request that was created on a terminal?
+  - id: answer-pay-terminal-prompt
+    intent: Answer a prompt on a terminal
+    question: How do I answer a decision prompt that a terminal is waiting on?
+  - id: cancel-pay-terminal-request
+    intent: Cancel a terminal pay request
+    question: How do I cancel a pay request that's still pending on a terminal?
+  phrasing_ops: 7
   slug: tyro-pay-requests-api
 - baseURL: https://api.tyro.com/connect
   baseurl_source: declared
   description: The Payments API from Tyro Payments — 1 operation(s) for payments.
   name: Tyro Payments API
+  phrasing_intents:
+  - id: create-test-payment
+    intent: Create a test payment for integration testing
+    question: How do I create a fake payment to test my integration?
+  phrasing_ops: 1
   slug: tyro-payments-api
 - baseURL: https://api.tyro.com/connect
   baseurl_source: declared
   description: The Readers API from Tyro Payments — 2 operation(s) for readers.
   name: Tyro Payments Readers API
+  phrasing_intents:
+  - id: list-reader
+    intent: List Tap-to-Pay readers
+    question: Which Tap-to-Pay readers does my merchant have?
+  - id: create-reader
+    intent: Register a Tap-to-Pay reader
+    question: How do I register a new Tap-to-Pay reader?
+  - id: get-reader
+    intent: Get a Tap-to-Pay reader
+    question: What are the details of one Tap-to-Pay reader?
+  phrasing_ops: 3
   slug: tyro-readers-api
 - baseURL: https://api.tyro.com/connect
   baseurl_source: declared
   description: The Referrals API from Tyro Payments — 2 operation(s) for referrals.
   name: Tyro Payments Referrals API
+  phrasing_intents:
+  - id: create-referral-request
+    intent: Create a referral
+    question: How do I create a referral for a new lead?
+  - id: get-referral
+    intent: Get a referral
+    question: What are the details of a referral I created?
+  phrasing_ops: 2
   slug: tyro-referrals-api
 - baseURL: https://api.tyro.com/connect
   baseurl_source: declared
   description: The Refunds API from Tyro Payments — 1 operation(s) for refunds.
   name: Tyro Payments Refunds API
+  phrasing_intents:
+  - id: search-and-refund
+    intent: Refund a transaction
+    question: How do I refund a customer's payment without their card?
+  phrasing_ops: 1
   slug: tyro-refunds-api
 - baseURL: https://api.tyro.com/connect
   baseurl_source: declared
   description: The Registered Card API from Tyro Payments — 1 operation(s) for registered card.
   name: Tyro Payments Registered Card API
+  phrasing_intents:
+  - id: get-loyalty-card-by-id
+    intent: Get a registered loyalty card
+    question: How do I look up a member's registered card?
+  - id: deregister-member-card
+    intent: Remove a registered loyalty card
+    question: How do I remove a member's registered card?
+  phrasing_ops: 2
   slug: tyro-registered-card-api
 - baseURL: https://api.tyro.com/connect
   baseurl_source: declared
   description: The Reporting API from Tyro Payments — 2 operation(s) for reporting.
   name: Tyro Payments Reporting API
+  phrasing_intents:
+  - id: get-reporting-settlements
+    intent: Get a merchant's settlements for a date
+    question: How do I pull the BECs-cleared settlements for one merchant on a specific day?
+  - id: get-reporting-transactions
+    intent: Get a merchant's transactions for a terminal day
+    question: What card transactions did a merchant take on a terminal business day?
+  phrasing_ops: 2
   slug: tyro-reporting-api
 - baseURL: https://api.tyro.com/connect
   baseurl_source: declared
   description: The Sales API from Tyro Payments — 2 operation(s) for sales.
   name: Tyro Payments Sales API
+  phrasing_intents:
+  - id: list-sales-1.1
+    intent: List a location's sales
+    question: How do I see all the sales at one of my locations?
+  - id: get-sale-1.1
+    intent: Get a sale's details
+    question: How do I look up one sale by its ID?
+  - id: update-sale-1.1
+    intent: Update a sale
+    question: How do I change the status of a sale?
+  phrasing_ops: 3
   slug: tyro-sales-api
 - baseURL: https://api.tyro.com/connect
   baseurl_source: declared
   description: The Tables API from Tyro Payments — 2 operation(s) for tables.
   name: Tyro Payments Tables API
+  phrasing_intents:
+  - id: create-table-request
+    intent: Create a table
+    question: How do I add a new table to a location?
+  - id: list-tables
+    intent: List tables at a location
+    question: Which tables are set up at a venue location?
+  - id: get-table
+    intent: Get a table's details
+    question: What are the details of a specific table?
+  - id: patch-table
+    intent: Update a table
+    question: Can I move an existing table to a different section?
+  - id: delete-table
+    intent: Delete a table
+    question: Can I delete a table that still has open sales?
+  phrasing_ops: 5
   slug: tyro-tables-api
 - baseURL: https://api.tyro.com/connect
   baseurl_source: declared
   description: The Transactions API from Tyro Payments — 2 operation(s) for transactions.
   name: Tyro Payments Transactions API
+  phrasing_intents:
+  - id: get-embedded-payments-transaction
+    intent: Get an embedded payments transaction
+    question: Can I fetch a single embedded payments transaction by id?
+  - id: list-embedded-payments-transactions
+    intent: List Tap to Pay transactions
+    question: Which Tap to Pay transactions have been processed at a location?
+  phrasing_ops: 2
   slug: tyro-transactions-api
 artifact_total: 46
 asyncapis:
@@ -463,7 +678,7 @@ plans:
 - name: Tyro Payments Price Estimates
   plan_count: 0
   slug: tyro-price-estimates
-random_paper: 20
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -478,15 +693,15 @@ rules:
     warn: 16
   slug: tyro-rules
 score:
-  band: strong
-  composite: 56.5
+  band: developing
+  composite: 49.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.5
+      contribution: 0.42
       facet: regulatory
       mean: 19.5
-      score: 29.5
+      score: 22.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -494,9 +709,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.69
+    base: 49.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.49
+    uncapped: 49.13
   coverage:
     artifact_dirs: 36
     catalog_earned: 59.5
@@ -504,14 +719,14 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -7.4
   facets:
-    access_clarity: 53.2
+    access_clarity: 36.2
     contract_governance: 31.8
     contract_quality: 62.3
-    developer_ergonomics: 56.5
+    developer_ergonomics: 48.3
     discoverability: 78.6
-    operational_transparency: 50.0
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -535,10 +750,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 29.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 22.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 0.0

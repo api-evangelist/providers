@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-28'
+  score: 34.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Single task-based endpoint for image, video, audio, 3D, and text inference across 400K+ models, reachable over HTTP, WebSocket, and Server-Sent Events.
@@ -226,6 +228,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/runware-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/runware/runware-skills
 created: '2026-07-17'
 description: Runware is a unified AI inference platform — "one API for all AI" — that gives developers a single endpoint for image, video, audio, 3D, and text (LLM) generation across 400K+ open and closed-source models. Every request is a task object (taskType, taskUUID, model identifier, and modality parameters) posted to a single HTTP endpoint, with WebSocket and Server-Sent Events transports for low-latency and streaming workloads. Models are addressed by a creator:family@version identifier and billed pay-per-request with no subscriptions — serverless open models bill on optimized compute time while closed partner models use fixed per-request rates. Runware ships official TypeScript and Python SDKs, a static-binary CLI, a hosted Model Context Protocol (MCP) server, published Agent Skills, a Vercel AI SDK provider, and an OpenAI-compatibility layer, so the same inference surface is reachable from code, terminal, and agents.
 finops:
@@ -249,7 +255,7 @@ network: true
 overview: 'Runware is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Machine Learning, Inference, and Image Generation.
 
 
-  Runware''s developer surface includes documentation, API reference, getting-started guide, engineering blog, changelog, pricing, signup flow, and 31 more developer resources.'
+  Runware''s developer surface includes documentation, API reference, getting-started guide, engineering blog, changelog, pricing, signup flow, and 32 more developer resources.'
 plans:
 - name: Runware Plans Pricing
   plan_count: 10
@@ -257,10 +263,10 @@ plans:
 - name: Runware Price Estimates
   plan_count: 0
   slug: runware-price-estimates
-random_paper: 18
+random_paper: 16
 score:
   band: developing
-  composite: 51.0
+  composite: 53.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -269,9 +275,9 @@ score:
       mean: 17.9
       score: 32.7
       weight: 0.15
-    base: 48.79
+    base: 51.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.01
+    uncapped: 53.49
   coverage:
     artifact_dirs: 29
     catalog_earned: 52.0
@@ -279,12 +285,12 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.5
   facets:
     access_clarity: 97.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 66.7
+    developer_ergonomics: 79.1
     discoverability: 75.0
     operational_transparency: 47.6
   previous_composite: 51.0
@@ -302,8 +308,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

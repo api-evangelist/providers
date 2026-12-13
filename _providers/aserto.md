@@ -18,16 +18,17 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -55,11 +57,9 @@ agentic_access:
   summary_line: 36 operations · 19 acting
 api_count: 3
 apis:
-- baseURL: https://console.aserto.com
-  baseurl_source: declared
-  description: 'Collects and surfaces a complete audit trail of authorization decisions made by connected Authorizer instances. Supports compliance, debugging, and analytics use cases by recording who was authorized '
+- description: 'Collects and surfaces a complete audit trail of authorization decisions made by connected Authorizer instances. Supports compliance, debugging, and analytics use cases by recording who was authorized '
   name: Aserto Decision Logs API
-  slug: aserto-decision-logs-api
+  slug: aserto-decision-logs-api-2
 - description: Management API for the Aserto SaaS control plane (wound down May 2025, succeeded by the open-source Topaz project). Provided lifecycle management of policies, Edge Authorizer instances, tenants, and c
   name: Aserto Control Plane API
   slug: aserto-control-plane-api
@@ -93,7 +93,7 @@ apis:
   description: The Auth ZEN API from Aserto — 5 operation(s) for auth zen.
   name: Aserto Auth ZEN API
   slug: aserto-auth-zen-api
-artifact_total: 132
+artifact_total: 163
 collections:
 - collection_type: open
   name: aserto//v2/.proto Authorizer API
@@ -114,6 +114,80 @@ collections:
   name: aserto//v2/.proto Authorizer Policy API
   slug: open-aserto-policy-api
 common:
+- group: build
+  href: https://artifacts.apis.io/aserto/cli/aserto-cli.yml
+  title: ''
+  type: CLI
+  url: cli/aserto-cli.yml
+- group: design
+  href: https://artifacts.apis.io/aserto/rules/aserto-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aserto-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aserto/rules/aserto-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aserto-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aserto/json-ld/aserto-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aserto-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aserto/vocabulary/aserto-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/aserto-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/aserto/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/aserto/data-model/aserto-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/aserto-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/aserto/errors/aserto-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/aserto-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/aserto/conformance/aserto-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/aserto-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/aserto/hosts/aserto-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/aserto-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/aserto/integrations/aserto-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/aserto-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/aserto/vendors/aserto-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/aserto-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/aserto/packages/aserto-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/aserto-packages.yml
+- group: build
+  href: https://artifacts.apis.io/aserto/packages/aserto-packages.yml
+  title: ''
+  type: Packages
+  url: packages/aserto-packages.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aserto.com/docs/getting-started/peoplefinder/peoplefinder-overview
 - group: other
   href: https://artifacts.apis.io/aserto/capabilities/aserto-capability-edges.yml
   title: ''
@@ -158,6 +232,26 @@ common:
   title: ''
   type: Blog
   url: https://www.aserto.com/blog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aserto.com/docs/quickstarts/overview
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.aserto.com/contact-engineer
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.aserto.com/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.aserto.com/privacy-policy
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.aserto.com
 - group: commercial
   title: ''
   type: Pricing
@@ -182,7 +276,7 @@ common:
   type: FinOps
   url: finops/aserto-finops.yml
 created: '2026-06-13'
-description: Aserto is a cloud-native authorization platform providing fine-grained, policy-based access control for applications and APIs. Built on Open Policy Agent (OPA) and a Google Zanzibar-inspired directory, Aserto exposes REST and gRPC APIs for the Authorizer (real-time authorization decisions), Directory (managing users, groups, objects, and relations), and Decision Logs (audit trails of authorization events). The open-source Topaz engine carries the technology forward after the commercial SaaS control plane was wound down in May 2025.
+description: Aserto provides cloud‑native authorization as a service for developers, delivering fine‑grained, policy‑based access control across applications and APIs. Built on the Open Policy Agent (OPA) and inspired by Google Zanzibar, Aserto offers REST and gRPC endpoints for real‑time authorization decisions, directory management of users, groups, objects, and relations, as well as comprehensive decision‑logs for audit and compliance. The platform supports RBAC, ABAC, and ReBAC models, enabling developers to add robust security in under a day. After winding down its commercial SaaS control plane in May 2025, the open‑source Topaz engine continues the core functionality for self‑hosted deployments.
 examples:
 - key_count: 4
   name: Aserto Authorizer Examples
@@ -524,6 +618,87 @@ json_schemas:
 - name: v3SetRelationResponse
   property_count: 1
   slug: aserto-directory-v3setrelationresponse
+- name: rpcStatus
+  property_count: 3
+  slug: aserto-rpc-status
+- name: https://openid.github.io/authzen/#name-the-action-search-api-reque
+  property_count: 5
+  slug: aserto-v1-action-search-request
+- name: https://openid.github.io/authzen/#name-the-access-evaluation-api-r
+  property_count: 4
+  slug: aserto-v1-evaluation-request
+- name: https://openid.github.io/authzen/#name-the-access-evaluations-api-
+  property_count: 6
+  slug: aserto-v1-evaluations-request
+- name: https://openid.github.io/authzen/#name-the-resource-search-api-req
+  property_count: 5
+  slug: aserto-v1-resource-search-request
+- name: https://openid.github.io/authzen/#name-the-resource-search-api-res
+  property_count: 2
+  slug: aserto-v1-resource-search-response
+- name: https://openid.github.io/authzen/#name-the-subject-search-api-requ
+  property_count: 5
+  slug: aserto-v1-subject-search-request
+- name: v2CompileRequest
+  property_count: 9
+  slug: aserto-v2-compile-request
+- name: v2CompileResponse
+  property_count: 4
+  slug: aserto-v2-compile-response
+- name: v2DecisionTreeRequest
+  property_count: 5
+  slug: aserto-v2-decision-tree-request
+- name: v2ExecuteQueryRequest
+  property_count: 4
+  slug: aserto-v2-execute-query-request
+- name: v2ExecuteQueryResponse
+  property_count: 2
+  slug: aserto-v2-execute-query-response
+- name: v2GetDecisionsResponse
+  property_count: 1
+  slug: aserto-v2-get-decisions-response
+- name: v2GetPolicyResponse
+  property_count: 1
+  slug: aserto-v2-get-policy-response
+- name: v2InfoResponse
+  property_count: 5
+  slug: aserto-v2-info-response
+- name: v2IsRequest
+  property_count: 4
+  slug: aserto-v2-is-request
+- name: v2ListDecisionLogsResponse
+  property_count: 2
+  slug: aserto-v2-list-decision-logs-response
+- name: v2ListPoliciesResponse
+  property_count: 1
+  slug: aserto-v2-list-policies-response
+- name: v2ListUsersResponse
+  property_count: 2
+  slug: aserto-v2-list-users-response
+- name: v2QueryRequest
+  property_count: 7
+  slug: aserto-v2-query-request
+- name: v2QueryResponse
+  property_count: 4
+  slug: aserto-v2-query-response
+- name: v3CheckPermissionRequest
+  property_count: 6
+  slug: aserto-v3-check-permission-request
+- name: v3CheckRelationRequest
+  property_count: 6
+  slug: aserto-v3-check-relation-request
+- name: v3CheckRequest
+  property_count: 6
+  slug: aserto-v3-check-request
+- name: v3GetGraphResponse
+  property_count: 3
+  slug: aserto-v3-get-graph-response
+- name: v3GetObjectResponse
+  property_count: 3
+  slug: aserto-v3-get-object-response
+- name: v3GetRelationsResponse
+  property_count: 3
+  slug: aserto-v3-get-relations-response
 jsonld:
 - class_count: 52
   name: Aserto Context
@@ -534,20 +709,20 @@ modified: '2026-06-13'
 name: Aserto
 nav: Providers
 network: true
-overview: 'Aserto publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Decision Logs API, Authorizer API, and 6 more. Tagged areas include Authorization, Fine-Grained Access Control, RBAC, ABAC, and ReBAC.
+overview: 'Aserto publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Authorizer API, Decision Logs API, Directory API, and 5 more. Tagged areas include Authorization, Fine-Grained Access Control, RBAC, ABAC, and ReBAC.
 
 
-  The Aserto catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Aserto catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Aserto''s developer surface includes authentication, documentation, engineering blog, pricing, and 11 more developer resources.'
+  Aserto''s developer surface includes CLI, getting-started guide, authentication, documentation, engineering blog, support, pricing, and 28 more developer resources.'
 plans:
 - name: Aserto Plans Pricing
   plan_count: 3
   slug: aserto-plans-pricing
-random_paper: 4
+random_paper: 10
 rate_limits:
-- limit_count: 0
+- limit_count: 4
   name: Aserto Rate Limits
   slug: aserto-rate-limits
 rules:
@@ -562,14 +737,26 @@ rules:
     info: 1
     warn: 4
   slug: aserto-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 94
+  extends:
+  - spectral:oas
+  name: Aserto API Rules
+  rule_count: 53
+  severity_counts:
+    error: 46
+    hint: 0
+    info: 2
+    warn: 5
+  slug: aserto-rules
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 54.3
+    artifact_dirs: 31
+    catalog_earned: 72.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.8
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
@@ -584,19 +771,22 @@ score:
   previous_composite: 0.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -611,6 +801,14 @@ security:
   name: Aserto Domain Security
   slug: aserto-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 3
+skills:
+- name: aserto-authorize-check
+  slug: aserto-authorize-check
+- name: aserto-decision-logs-fetch
+  slug: aserto-decision-logs-fetch
+- name: aserto-directory-create-object-and-set-relation
+  slug: aserto-directory-create-object-and-set-relation
 slug: aserto
 tags:
 - Authorization

@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.2
-  scored_at: '2026-11-28'
+  score: 43.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -83,7 +85,7 @@ apis:
   description: Holdings and positions.
   name: Groww Portfolio API
   slug: groww-portfolio-api
-artifact_total: 29
+artifact_total: 48
 collections:
 - collection_type: postman
   name: Groww Trading Authentication API
@@ -122,6 +124,54 @@ collections:
   name: Groww Trading Authentication Portfolio API
   slug: open-groww-portfolio-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/groww/finops/groww-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/groww-finops.yml
+- group: design
+  href: https://artifacts.apis.io/groww/rules/groww-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/groww-rules.yml
+- group: design
+  href: https://artifacts.apis.io/groww/json-ld/groww-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/groww-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/groww/vocabulary/groww-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/groww-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/groww/changelog/groww-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/groww-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/groww/hosts/groww-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/groww-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/groww/integrations/groww-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/groww-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/groww/vendors/groww-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/groww-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://groww.in/p/security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://groww.in/press
 - group: other
   href: https://artifacts.apis.io/groww/capabilities/groww-capability-edges.yml
   title: ''
@@ -186,11 +236,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/groww-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/groww/scopes/groww-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/groww-scopes.yml
 - group: design
   href: https://artifacts.apis.io/groww/conventions/groww-conventions.yml
   title: ''
@@ -261,11 +306,6 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/groww-mcp.yml
-- group: agent
-  href: https://artifacts.apis.io/groww/llms/groww-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/groww-llms.txt
 - group: other
   href: https://artifacts.apis.io/groww/overlays/groww-trade-api-overlay.yaml
   title: ''
@@ -306,6 +346,66 @@ finops:
   slug: groww-finops
   template: true
 image: https://groww.in/favicon.ico
+json_schemas:
+- name: AccessTokenRequest
+  property_count: 4
+  slug: groww-access-token-request
+- name: AccessTokenResponse
+  property_count: 2
+  slug: groww-access-token-response
+- name: CandleResponse
+  property_count: 2
+  slug: groww-candle-response
+- name: EnvelopeObject
+  property_count: 2
+  slug: groww-envelope-object
+- name: HoldingsResponse
+  property_count: 2
+  slug: groww-holdings-response
+- name: ModifyOrderRequest
+  property_count: 6
+  slug: groww-modify-order-request
+- name: OhlcResponse
+  property_count: 2
+  slug: groww-ohlc-response
+- name: OrderListResponse
+  property_count: 2
+  slug: groww-order-list-response
+- name: OrderMarginRequest
+  property_count: 7
+  slug: groww-order-margin-request
+- name: OrderMarginResponse
+  property_count: 2
+  slug: groww-order-margin-response
+- name: OrderStatusResponse
+  property_count: 2
+  slug: groww-order-status-response
+- name: PlaceOrderRequest
+  property_count: 11
+  slug: groww-place-order-request
+- name: PlaceOrderResponse
+  property_count: 5
+  slug: groww-place-order-response
+- name: PositionsResponse
+  property_count: 2
+  slug: groww-positions-response
+- name: PriceMapResponse
+  property_count: 2
+  slug: groww-price-map-response
+- name: QuoteResponse
+  property_count: 2
+  slug: groww-quote-response
+- name: TradeListResponse
+  property_count: 2
+  slug: groww-trade-list-response
+- name: UserMarginResponse
+  property_count: 2
+  slug: groww-user-margin-response
+jsonld:
+- class_count: 33
+  name: Groww Context
+  property_count: 47
+  slug: groww-context
 layout: provider
 modified: '2026-07-19'
 name: Groww
@@ -314,15 +414,15 @@ network: true
 overview: 'Groww publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Authentication API, Historical Data API, Live Data API, and 3 more. Tagged areas include Company, Fintech, Trading, Investing, and Stock Broking.
 
 
-  The Groww catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Groww catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Groww''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, engineering blog, and 30 more developer resources.'
+  Groww''s developer surface includes changelog, documentation, API reference, getting-started guide, pricing, signup flow, support, and 38 more developer resources.'
 plans:
 - name: Groww Plans
   plan_count: 1
   slug: groww-plans
-random_paper: 20
+random_paper: 6
 rate_limits:
 - limit_count: 7
   name: Groww Rate Limits
@@ -347,14 +447,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 54.6
+  composite: 62.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.77
+      contribution: 2.61
       facet: regulatory
       mean: 20.6
-      score: 32.4
+      score: 38.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -362,24 +462,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.52
+    base: 60.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.58
+    uncapped: 62.53
   coverage:
-    artifact_dirs: 39
-    catalog_earned: 61.5
+    artifact_dirs: 45
+    catalog_earned: 82.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 53.5
+    catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.9
   facets:
     access_clarity: 61.7
-    contract_governance: 18.2
-    contract_quality: 54.3
-    developer_ergonomics: 67.3
-    discoverability: 73.2
-    operational_transparency: 35.7
+    contract_governance: 22.0
+    contract_quality: 69.1
+    developer_ergonomics: 65.7
+    discoverability: 75.0
+    operational_transparency: 59.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -403,10 +503,10 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 32.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 38.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -422,11 +522,11 @@ security:
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3
 skills:
-- name: Fetch Groww live and historical market data
+- name: fetch-groww-live-and-historical-market-data
   slug: groww-market-data
-- name: Place and track a Groww order
+- name: place-and-track-a-groww-order
   slug: groww-place-and-track-order
-- name: Pull a Groww portfolio snapshot
+- name: pull-a-groww-portfolio-snapshot
   slug: groww-portfolio-snapshot
 slug: groww
 tags:

@@ -31,6 +31,11 @@ apis:
   slug: findacopacker-co-uk-mcp-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/findacopacker-co-uk/capabilities/findacopacker-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/findacopacker-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/findacopacker-co-uk/agentic-access/findacopacker-co-uk-agentic-access.yml
   title: ''
@@ -157,8 +162,8 @@ overview: 'Find A Co-Packer publishes 1 API contract, indexed on the [APIs.io](h
   The Find A Co-Packer catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Find A Co-Packer''s developer surface includes authentication, getting-started guide, and 21 more developer resources.'
-random_paper: 6
+  Find A Co-Packer''s developer surface includes authentication, getting-started guide, and 22 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 89

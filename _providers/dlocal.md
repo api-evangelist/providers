@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Enterprise
   onboarding: unknown
   pricing: enterprise
@@ -9,6 +9,7 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
@@ -16,34 +17,36 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
-    markdown_negotiation: na
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: quarter
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-28'
+  score: 45.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -53,11 +56,9 @@ agentic_access:
   summary_line: 34 operations · 18 acting
 api_count: 4
 apis:
-- baseURL: https://api.dlocal.com
-  baseurl_source: declared
-  description: Distribute funds globally with multi-currency support and local compliance across 60+ emerging market countries. Includes payout submission and retrieval, balance checking, quote generation for curren
+- description: Distribute funds globally with multi-currency support and local compliance across 60+ emerging market countries. Includes payout submission and retrieval, balance checking, quote generation for curren
   name: dLocal Payouts API
-  slug: dlocal-payouts-api
+  slug: dlocal-payouts-api-2
 - description: Complete solution for marketplaces and platforms with automated account onboarding, KYC information handling, bank account management, transfer operations, and account status and balance queries.
   name: dLocal Platforms API
   slug: dlocal-platforms-api
@@ -84,11 +85,6 @@ apis:
   description: Manage chargeback disputes
   name: dLocal Chargebacks API
   slug: dlocal-chargebacks-api
-- baseURL: https://api.dlocal.com
-  baseurl_source: declared
-  description: Foreign exchange rate queries
-  name: dLocal Currency API
-  slug: dlocal-currency-api
 - baseURL: https://api.dlocal.com
   baseurl_source: declared
   description: Document upload and management
@@ -134,6 +130,11 @@ apis:
   description: Identity verification requests
   name: dLocal Verifications API
   slug: dlocal-verifications-api
+- baseURL: https://api.dlocal.com
+  baseurl_source: declared
+  description: Foreign exchange rate queries
+  name: dLocal Currency API
+  slug: dlocal-currency-api
 arazzos:
 - description: Authorize a card transaction, confirm the authorization, then capture the funds.
   name: dLocal Authorize and Capture Payment
@@ -180,7 +181,11 @@ arazzos:
 - description: Tokenize a card, then charge the token in a card payment.
   name: dLocal Tokenize Card and Charge
   slug: dlocal-tokenize-card-and-charge-workflow
-artifact_total: 60
+artifact_total: 89
+asyncapis:
+- description: ''
+  name: Dlocal Webhooks
+  slug: dlocal-webhooks
 collections:
 - collection_type: open
   name: dLocal Payins Accounts API
@@ -225,6 +230,119 @@ collections:
   name: dLocal Payins Accounts Verifications API
   slug: open-dlocal-verifications-api
 common:
+- group: build
+  href: https://artifacts.apis.io/dlocal/errors/dlocal-decline-codes.yml
+  title: ''
+  type: DeclineCodes
+  url: errors/dlocal-decline-codes.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.dlocal.com/legal/terms-and-conditions/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.dlocal.com/legal/privacy-notice/
+- group: design
+  href: https://artifacts.apis.io/dlocal/rules/dlocal-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/dlocal-rules.yml
+- group: design
+  href: https://artifacts.apis.io/dlocal/rules/dlocal-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/dlocal-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/dlocal/json-ld/dlocal-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/dlocal-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/dlocal/vocabulary/dlocal-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/dlocal-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/dlocal/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/dlocal/asyncapi/dlocal-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/dlocal-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/dlocal/data-model/dlocal-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/dlocal-data-model.yml
+- group: start
+  href: https://artifacts.apis.io/dlocal/sandbox/dlocal-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/dlocal-sandbox.yml
+- group: design
+  href: https://artifacts.apis.io/dlocal/errors/dlocal-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/dlocal-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/dlocal/conformance/dlocal-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/dlocal-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/dlocal/llms/dlocal-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/dlocal-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/dlocal/mcp/dlocal-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/dlocal-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/dlocal/well-known/dlocal-support-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/dlocal-support-security.txt
+- group: auth
+  href: https://artifacts.apis.io/dlocal/well-known/dlocal-intercom-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/dlocal-intercom-security.txt
+- group: auth
+  href: https://artifacts.apis.io/dlocal/well-known/dlocal-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/dlocal-help-security.txt
+- group: auth
+  href: https://artifacts.apis.io/dlocal/well-known/dlocal-api-intercom-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/dlocal-api-intercom-help-security.txt
+- group: agent
+  href: https://artifacts.apis.io/dlocal/well-known/dlocal-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/dlocal-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/dlocal/hosts/dlocal-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/dlocal-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/dlocal/integrations/dlocal-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/dlocal-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/dlocal/vendors/dlocal-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/dlocal-vendors.yml
 - group: other
   href: https://artifacts.apis.io/dlocal/capabilities/dlocal-capability-edges.yml
   title: ''
@@ -317,14 +435,6 @@ common:
   title: ''
   type: Resources
   url: https://investor.dlocal.com/
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://dlocal.com/terms-and-conditions/
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://dlocal.com/privacy-policy/
 - group: operate
   title: ''
   type: Support
@@ -453,10 +563,6 @@ common:
   title: ''
   type: Blog
   url: https://www.dlocal.com/blog/
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://www.dlocal.com/faqs/faqs-solutions/
 - group: operate
   title: ''
   type: StatusPage
@@ -474,11 +580,6 @@ common:
   title: ''
   type: Plans
   url: plans/dlocal-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/dlocal/rate-limits/dlocal-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/dlocal-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/dlocal/finops/dlocal-finops.yml
   title: ''
@@ -489,7 +590,15 @@ common:
   title: ''
   type: Attestations
   url: compliance/dlocal-compliance.yml
-created: 2026-06-13
+coverage:
+  checked: '2026-12-08'
+  detail: Docs require JavaScript challenge and no machine‑readable OpenAPI spec is accessible.
+  evidence:
+  - status: rendered bot‑challenge
+    url: https://docs.dlocal.com/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-06-13'
 description: dLocal is an emerging markets payment platform that enables global merchants to accept and disburse local payment methods and currencies through a single REST API. The platform covers 60+ countries across Africa, Asia, and Latin America, providing payins, payouts, and platform-as-a-service capabilities with 1,000+ local payment methods including cards, cash, bank transfers, mobile money, and eWallets.
 examples:
 - key_count: 4
@@ -508,6 +617,72 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/dlocal.png
 json_schemas:
+- name: Account
+  property_count: 9
+  slug: dlocal-account
+- name: Balance
+  property_count: 4
+  slug: dlocal-balance
+- name: BankAccountRecord
+  property_count: 9
+  slug: dlocal-bank-account-record
+- name: BankAccountRequest
+  property_count: 6
+  slug: dlocal-bank-account-request
+- name: Chargeback
+  property_count: 10
+  slug: dlocal-chargeback
+- name: CreateAccountRequest
+  property_count: 8
+  slug: dlocal-create-account-request
+- name: CreatePaymentRequest
+  property_count: 23
+  slug: dlocal-create-payment-request
+- name: CreatePayoutRequest
+  property_count: 13
+  slug: dlocal-create-payout-request
+- name: CreateRefundRequest
+  property_count: 10
+  slug: dlocal-create-refund-request
+- name: CreateTransferRequest
+  property_count: 5
+  slug: dlocal-create-transfer-request
+- name: CreateVerificationRequest
+  property_count: 6
+  slug: dlocal-create-verification-request
+- name: DocumentRecord
+  property_count: 7
+  slug: dlocal-document-record
+- name: DocumentUploadRequest
+  property_count: 4
+  slug: dlocal-document-upload-request
+- name: FxQuote
+  property_count: 7
+  slug: dlocal-fx-quote
+- name: KycRequest
+  property_count: 2
+  slug: dlocal-kyc-request
+- name: KycStatus
+  property_count: 3
+  slug: dlocal-kyc-status
+- name: PaymentMethod
+  property_count: 5
+  slug: dlocal-payment-method
+- name: Payment
+  property_count: 18
+  slug: dlocal-payment
+- name: Payout
+  property_count: 13
+  slug: dlocal-payout
+- name: Refund
+  property_count: 12
+  slug: dlocal-refund
+- name: Transfer
+  property_count: 8
+  slug: dlocal-transfer
+- name: Verification
+  property_count: 11
+  slug: dlocal-verification
 - name: dLocal Payment
   property_count: 16
   slug: payment
@@ -528,18 +703,18 @@ modified: '2026-06-13'
 name: dLocal
 nav: Providers
 network: true
-overview: 'dLocal publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Payouts API, Accounts API, Balance API, and 14 more. Tagged areas include Payments, Emerging Markets, Pay-In, Payouts, and Fintech.
+overview: 'dLocal publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Accounts API, Balance API, Bank Accounts API, and 14 more. Tagged areas include Payments, Emerging Markets, Pay-In, Payouts, and Fintech.
 
 
-  The dLocal catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The dLocal catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  dLocal''s developer surface includes developer portal, API reference, signup flow, support, code examples, authentication, documentation, and 54 more developer resources.'
+  dLocal''s developer surface includes sandbox, developer portal, API reference, signup flow, support, code examples, authentication, and 73 more developer resources.'
 plans:
 - name: dLocal Plans Pricing
   plan_count: 1
   slug: dlocal-plans-pricing
-random_paper: 25
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: dLocal Rate Limits
@@ -563,21 +738,21 @@ rules:
   name: dLocal API Rules
   rule_count: 6
   severity_counts:
-    error: 0
+    error: 5
     hint: 2
     info: 0
-    warn: 4
+    warn: 6
   slug: dlocal-rules
 score:
-  band: developing
-  composite: 46.6
+  band: strong
+  composite: 57.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.78
+      contribution: 1.1
       facet: regulatory
       mean: 19.5
-      score: 14.3
+      score: 26.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -585,24 +760,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.07
+    base: 56.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.58
+    uncapped: 57.23
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 54.5
+    artifact_dirs: 39
+    catalog_earned: 68.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.5
+    catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.6
   facets:
-    access_clarity: 34.0
-    contract_governance: 13.6
-    contract_quality: 63.3
-    developer_ergonomics: 66.7
-    discoverability: 80.0
-    operational_transparency: 19.0
+    access_clarity: 25.5
+    contract_governance: 45.5
+    contract_quality: 71.5
+    developer_ergonomics: 73.8
+    discoverability: 90.0
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -612,21 +787,23 @@ score:
   previous_composite: 46.6
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 14
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 14.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 26.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -639,7 +816,21 @@ security:
 - kind: domain-security
   name: dLocal Domain Security
   slug: dlocal-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 6
+skills:
+- name: dlocal-chargeback-dispute
+  slug: dlocal-chargeback-dispute
+- name: dlocal-create-account-and-check-balance
+  slug: dlocal-create-account-and-check-balance
+- name: dlocal-create-retrieve-cancel-payment
+  slug: dlocal-create-retrieve-cancel-payment
+- name: make-payment
+  slug: dlocal-make-payment
+- name: dlocal-payout-create-and-retrieve
+  slug: dlocal-payout-create-and-retrieve
+- name: dlocal-refunds-create-and-retrieve
+  slug: dlocal-refunds-create-and-retrieve
 slug: dlocal
 tags:
 - Payments

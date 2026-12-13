@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 67.7
-  scored_at: '2026-11-28'
+  score: 65.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 73
   human_in_the_loop: 1
@@ -134,12 +136,17 @@ apis:
   description: 'Get a signed HTTP call when something happens: a reply, a positive reply, a bounce, an export that is ready. Included from the Pro plan.'
   name: Argorant Webhooks API
   slug: argorant-com-webhooks-api
-artifact_total: 46
+artifact_total: 45
 asyncapis:
 - description: ''
   name: Argorant Com Webhooks
   slug: argorant-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/argorant-com/capabilities/argorant-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/argorant-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/argorant-com/agentic-access/argorant-com-agentic-access.yml
   title: ''
@@ -334,6 +341,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/argorant-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/argorant/argorant-mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/argorant/argorant-plugins
 created: '2026-11-01'
 description: Argorant provides B2B outreach powered by AI, offering verified contact data, email verification, and campaign automation. The platform lets users find the right people, check every email, set up mailboxes, and run campaigns directly from the app or via Claude and ChatGPT. It offers a free trial, flexible pricing plans, and detailed documentation for developers.
 finops:
@@ -419,12 +434,12 @@ overview: 'Argorant publishes 1 API contract, indexed on the [APIs.io](https://a
   The Argorant catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Argorant''s developer surface includes CLI, authentication, changelog, documentation, API reference, getting-started guide, support, and 35 more developer resources.'
+  Argorant''s developer surface includes CLI, authentication, changelog, documentation, API reference, getting-started guide, support, and 38 more developer resources.'
 plans:
 - name: Argorant Plans Pricing
   plan_count: 5
   slug: argorant-com-plans-pricing
-random_paper: 4
+random_paper: 22
 rate_limits:
 - limit_count: 4
   name: Argorant Rate Limits
@@ -442,21 +457,16 @@ rules:
     info: 1
     warn: 7
   slug: argorant-com-rules
-scopes:
-- name: Argorant Scopes
-  scope_count: 0
-  slug: argorant-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 74.0
+  composite: 72.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 17.3
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -464,22 +474,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 71.89
+    base: 71.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.99
+    uncapped: 72.72
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 47
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.3
   facets:
     access_clarity: 76.6
     contract_governance: 35.6
     contract_quality: 79.2
-    developer_ergonomics: 77.9
+    developer_ergonomics: 78.4
     discoverability: 73.2
     operational_transparency: 73.8
   needs_work:
@@ -504,13 +514,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 11.1
+screenshot: https://apis.io/screenshots/argorant-com/argorant-com-2026-12-08T192815.png
 security:
 - kind: authentication
   name: Argorant Authentication

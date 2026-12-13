@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 12.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Miter exposes a REST API used to build custom integrations between the Miter HCM platform and construction ERPs, accounting, and workforce systems — syncing projects, cost codes, accounts, employees, '
@@ -146,7 +148,7 @@ overview: 'Miter is listed with 1 API on the [APIs.io](https://apis.io/) network
 
 
   Miter''s developer surface includes support, engineering blog, and 16 more developer resources.'
-random_paper: 25
+random_paper: 13
 score:
   band: emerging
   composite: 20.8
@@ -158,9 +160,9 @@ score:
       mean: 18.8
       score: 12.7
       weight: 0.15
-    base: 21.76
+    base: 21.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.84
+    uncapped: 20.82
   coverage:
     artifact_dirs: 14
     catalog_earned: 37.0
@@ -173,7 +175,7 @@ score:
     access_clarity: 59.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 75.0
     operational_transparency: 14.3
   previous_composite: 20.8
@@ -185,8 +187,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

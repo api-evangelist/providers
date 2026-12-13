@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: JSON-over-REST front end to the HIPAA X12 EDI transaction set — 270/271 eligibility, 276/277 claim status, 837P/837I claim submission and validation, 835/277 claims responses and reports, 278 prior au
@@ -50,6 +52,38 @@ apis:
   slug: change-healthcare-api
 artifact_total: 5
 common:
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://developer.optum.com/eligibilityandclaims/docs/api-urls
+- group: agent
+  href: https://artifacts.apis.io/change-healthcare/well-known/change-healthcare-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/change-healthcare-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/change-healthcare/hosts/change-healthcare-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/change-healthcare-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/change-healthcare/integrations/change-healthcare-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/change-healthcare-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/change-healthcare/vendors/change-healthcare-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/change-healthcare-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://business.optum.com/en/support/portals.html
+- group: company
+  title: ''
+  type: Website
+  url: https://www.changehealthcare.com
 - group: commercial
   href: https://artifacts.apis.io/change-healthcare/plans/change-healthcare-plans-pricing.yml
   title: ''
@@ -65,10 +99,6 @@ common:
   title: ''
   type: FinOps
   url: finops/change-healthcare-finops.yml
-- group: company
-  title: ''
-  type: Website
-  url: https://www.changehealthcare.com
 - group: start
   title: ''
   type: DeveloperPortal
@@ -100,11 +130,6 @@ common:
   title: ''
   type: Conformance
   url: conformance/change-healthcare-conformance.yml
-- group: build
-  href: https://artifacts.apis.io/change-healthcare/packages/change-healthcare-packages.yml
-  title: ''
-  type: Packages
-  url: packages/change-healthcare-packages.yml
 - group: auth
   href: https://artifacts.apis.io/change-healthcare/security/change-healthcare-domain-security.yml
   title: ''
@@ -146,19 +171,22 @@ modified: '2026-08-15'
 name: Change Healthcare
 nav: Providers
 network: true
-overview: 'Change Healthcare is listed with 1 API on the [APIs.io](https://apis.io/) network: Medical Network API. Tagged areas include Healthcare, Technology, Analytics, EDI, and Claims.'
+overview: 'Change Healthcare is listed with 1 API on the [APIs.io](https://apis.io/) network: Medical Network API. Tagged areas include Healthcare, Technology, Analytics, EDI, and Claims.
+
+
+  Change Healthcare''s developer surface includes support and 18 more developer resources.'
 plans:
 - name: Change Healthcare Plans Pricing
   plan_count: 0
   slug: change-healthcare-plans-pricing
-random_paper: 10
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Change Healthcare Rate Limits
   slug: change-healthcare-rate-limits
 score:
   band: thin
-  composite: 26.6
+  composite: 28.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -167,35 +195,36 @@ score:
       mean: 16.6
       score: 11.4
       weight: 0.15
-    base: 27.34
+    base: 28.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.56
+    uncapped: 28.21
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.6
   facets:
     access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 42.9
+    developer_ergonomics: 46.5
     discoverability: 73.2
-    operational_transparency: 28.6
+    operational_transparency: 35.7
   previous_composite: 26.6
   provenance:
     conformance: first-party
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
     score: 11.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -19,16 +19,17 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: half
     consent_identity: signal
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: true
     dry_run_mode: na
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: derived
     event_surface_described: verified
     idempotency: na
     markdown_negotiation: true
@@ -37,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 47.4
-  scored_at: '2026-11-28'
+  score: 68.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -54,7 +56,7 @@ agentic_access:
   operation_count: 121
   slug: coingecko-agentic-access
   summary_line: 121 operations
-api_count: 4
+api_count: 5
 apis:
 - baseURL: https://api.coingecko.com/api/v3
   baseurl_source: declared
@@ -303,6 +305,11 @@ apis:
     question: What is the market cap and volume for a tokenized asset issuer?
   phrasing_ops: 7
   slug: coingecko-rwas-api
+- baseURL: https://pro-api.coingecko.com
+  baseurl_source: declared
+  description: The X402 API from CoinGecko, for x402.
+  name: CoinGecko X402 API
+  slug: coingecko-x402-api
 - baseURL: https://api.coingecko.com/api/v3
   baseurl_source: declared
   conformant_ops: 0
@@ -520,11 +527,14 @@ apis:
     question: Can I get USD prices for several tokens on a single blockchain by contract address?
   phrasing_ops: 4
   slug: coingecko-simple-api
-artifact_total: 93
+artifact_total: 145
 asyncapis:
 - description: 'Real-time cryptocurrency price streaming via WebSocket. ## Authentication Required To use this WebSocket, you need a CoinGecko Pro API key.'
   name: CoinGecko WebSocket API
   slug: coingecko-asyncapi
+- description: ''
+  name: Coingecko Webhooks
+  slug: coingecko-webhooks
 collections:
 - collection_type: postman
   name: CoinGecko Crypto Market Data Asset Platforms API
@@ -668,6 +678,119 @@ collections:
   name: CoinGecko Crypto Market Data Asset Platforms Trending Pools API
   slug: open-coingecko-trending-pools-api
 common:
+- group: design
+  href: https://artifacts.apis.io/coingecko/asyncapi/coingecko-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/coingecko-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/coingecko/rules/coingecko-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/coingecko-rules.yml
+- group: design
+  href: https://artifacts.apis.io/coingecko/rules/coingecko-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/coingecko-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/coingecko/rules/coingecko-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/coingecko-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/coingecko/vocabulary/coingecko-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/coingecko-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/coingecko/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/coingecko/data-model/coingecko-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/coingecko-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/coingecko/cli/coingecko-cli.yml
+  title: ''
+  type: CLI
+  url: cli/coingecko-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/coingecko/changelog/coingecko-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/coingecko-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/coingecko/errors/coingecko-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/coingecko-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/coingecko/conformance/coingecko-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/coingecko-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/coingecko/overlays/coingecko-asset-platforms-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/coingecko-asset-platforms-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/coingecko/llms/coingecko-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/coingecko-llms.txt
+- group: other
+  href: https://artifacts.apis.io/coingecko/a2a/coingecko-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/coingecko-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/coingecko/mcp/coingecko-coingecko-typescript-api-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/coingecko-coingecko-typescript-api-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/coingecko/well-known/coingecko-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/coingecko-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/coingecko/hosts/coingecko-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/coingecko-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/coingecko/integrations/coingecko-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/coingecko-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/coingecko/vendors/coingecko-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/coingecko-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/coingecko/packages/coingecko-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/coingecko-packages.yml
+- group: build
+  href: https://artifacts.apis.io/coingecko/packages/coingecko-packages.yml
+  title: ''
+  type: Packages
+  url: packages/coingecko-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.coingecko.com/en/news
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.coingecko.com/changelog
 - group: other
   href: https://artifacts.apis.io/coingecko/capabilities/coingecko-capability-edges.yml
   title: ''
@@ -794,6 +917,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/coingecko-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/coingecko/skills
 created: '2026-03-20'
 description: 'CoinGecko is a cryptocurrency data aggregator providing market data, analytics, and information on thousands of crypto assets, exchanges, derivatives, NFTs, and on-chain decentralized markets worldwide. The CoinGecko Developer Platform exposes three primary APIs: the public Crypto Market Data API (Demo plan and free tier), the commercial Pro API for higher rate limits and exclusive endpoints, and the Onchain DEX API powered by GeckoTerminal for decentralized exchange data across 250+ networks. Authentication uses x-cg-demo-api-key (Demo) or x-cg-pro-api-key (Pro) headers, with rate limits ranging from 30 calls per minute on Demo to 1,000 calls per minute on top Pro tiers.'
 finops:
@@ -806,12 +933,162 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/coingecko.png
 json_schemas:
+- name: ApiUsage
+  property_count: 8
+  slug: coingecko-api-usage
+- name: AssetPlatform
+  property_count: 5
+  slug: coingecko-asset-platform
+- name: CategoriesPools
+  property_count: 2
+  slug: coingecko-categories-pools
+- name: Categories
+  property_count: 0
+  slug: coingecko-categories
+- name: Category
+  property_count: 8
+  slug: coingecko-category
+- name: CoinData
+  property_count: 15
+  slug: coingecko-coin-data
+- name: CoinMarket
+  property_count: 25
+  slug: coingecko-coin-market
 - name: CoinGecko Coin
   property_count: 17
   slug: coingecko-coin
+- name: CoinSupplyBreakdown
+  property_count: 5
+  slug: coingecko-coin-supply-breakdown
+- name: CoinsContractAddress
+  property_count: 30
+  slug: coingecko-coins-contract-address
+- name: CompanyHolding
+  property_count: 7
+  slug: coingecko-company-holding
+- name: DerivativeExchange
+  property_count: 11
+  slug: coingecko-derivative-exchange
+- name: DerivativeTicker
+  property_count: 14
+  slug: coingecko-derivative-ticker
+- name: DEX
+  property_count: 3
+  slug: coingecko-dex
+- name: EntitiesList
+  property_count: 0
+  slug: coingecko-entities-list
+- name: ExchangeData
+  property_count: 22
+  slug: coingecko-exchange-data
+- name: ExchangeRate
+  property_count: 4
+  slug: coingecko-exchange-rate
+- name: Exchange
+  property_count: 12
+  slug: coingecko-exchange
+- name: ExchangeVolumeChart
+  property_count: 0
+  slug: coingecko-exchange-volume-chart
+- name: GlobalData
+  property_count: 10
+  slug: coingecko-global-data
+- name: GlobalDeFiData
+  property_count: 7
+  slug: coingecko-global-de-fi-data
+- name: GlobalMarketCapChart
+  property_count: 1
+  slug: coingecko-global-market-cap-chart
+- name: Insights
+  property_count: 0
+  slug: coingecko-insights
+- name: MarketChart
+  property_count: 3
+  slug: coingecko-market-chart
+- name: MultiNetworkTokenData
+  property_count: 2
+  slug: coingecko-multi-network-token-data
+- name: MultiTokenData
+  property_count: 2
+  slug: coingecko-multi-token-data
+- name: Network
+  property_count: 3
+  slug: coingecko-network
+- name: News
+  property_count: 0
+  slug: coingecko-news
+- name: NFTData
+  property_count: 16
+  slug: coingecko-nftdata
+- name: NFTListItem
+  property_count: 5
+  slug: coingecko-nftlist-item
+- name: NFTMarketChart
+  property_count: 6
+  slug: coingecko-nftmarket-chart
+- name: NFTsMarkets
+  property_count: 0
+  slug: coingecko-nfts-markets
+- name: NFTTickers
+  property_count: 1
+  slug: coingecko-nfttickers
 - name: CoinGecko Onchain Liquidity Pool
   property_count: 4
   slug: coingecko-pool
+- name: PoolSearch
+  property_count: 2
+  slug: coingecko-pool-search
+- name: PublicTreasuryEntityChart
+  property_count: 2
+  slug: coingecko-public-treasury-entity-chart
+- name: PublicTreasuryEntity
+  property_count: 12
+  slug: coingecko-public-treasury-entity
+- name: PublicTreasury
+  property_count: 0
+  slug: coingecko-public-treasury
+- name: PublicTreasuryTransactionHistory
+  property_count: 1
+  slug: coingecko-public-treasury-transaction-history
+- name: RwasIdMarketChart
+  property_count: 3
+  slug: coingecko-rwas-id-market-chart
+- name: RwasID
+  property_count: 10
+  slug: coingecko-rwas-id
+- name: RwasIdTickers
+  property_count: 2
+  slug: coingecko-rwas-id-tickers
+- name: RwasIssuersID
+  property_count: 8
+  slug: coingecko-rwas-issuers-id
+- name: RwasList
+  property_count: 0
+  slug: coingecko-rwas-list
+- name: RwasMarkets
+  property_count: 0
+  slug: coingecko-rwas-markets
+- name: Ticker
+  property_count: 17
+  slug: coingecko-ticker
+- name: TokenData
+  property_count: 2
+  slug: coingecko-token-data
+- name: TokenInfo
+  property_count: 3
+  slug: coingecko-token-info
+- name: TokenLists
+  property_count: 6
+  slug: coingecko-token-lists
+- name: Token
+  property_count: 3
+  slug: coingecko-token
+- name: Trade
+  property_count: 3
+  slug: coingecko-trade
+- name: TrendingSearch
+  property_count: 3
+  slug: coingecko-trending-search
 jsonld:
 - class_count: 0
   name: Coingecko Context
@@ -832,13 +1109,13 @@ modified: '2026-05-29'
 name: CoinGecko
 nav: Providers
 network: true
-overview: 'CoinGecko publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Categories API, Companies API, Contract API, and 26 more. Tagged areas include CoinGecko, Aggregator, Blockchain, Cryptocurrency, and Decentralized Exchanges.
+overview: 'CoinGecko publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Categories API, Companies API, Contract API, and 27 more. Tagged areas include CoinGecko, Aggregator, Blockchain, Cryptocurrency, and Decentralized Exchanges.
 
 
-  The CoinGecko catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The CoinGecko catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  CoinGecko''s developer surface includes authentication, developer portal, documentation, pricing, engineering blog, support, and 22 more developer resources.'
+  CoinGecko''s developer surface includes CLI, changelog, authentication, developer portal, documentation, pricing, engineering blog, and 45 more developer resources.'
 plans:
 - name: CoinGecko Plans Pricing
   plan_count: 10
@@ -846,7 +1123,7 @@ plans:
 - name: CoinGecko Price Estimates
   plan_count: 0
   slug: coingecko-price-estimates
-random_paper: 10
+random_paper: 22
 rate_limits:
 - limit_count: 9
   name: CoinGecko Rate Limits
@@ -888,8 +1165,8 @@ rules:
     warn: 5
   slug: coingecko-rules
 score:
-  band: developing
-  composite: 51.7
+  band: strong
+  composite: 63.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -898,48 +1175,50 @@ score:
       mean: 20.6
       score: 23.1
       weight: 0.15
-    base: 51.36
+    base: 63.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.73
+    uncapped: 63.76
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 67.5
+    artifact_dirs: 44
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 47.5
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 11.4
   facets:
     access_clarity: 78.7
-    contract_governance: 13.6
-    contract_quality: 60.8
-    developer_ergonomics: 36.9
-    discoverability: 80.0
-    operational_transparency: 26.2
+    contract_governance: 22.0
+    contract_quality: 71.7
+    developer_ergonomics: 58.6
+    discoverability: 91.7
+    operational_transparency: 47.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.7
+  previous_composite: 52.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 54
+      marker_coverage: 93.3
+      total: 30
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -953,7 +1232,7 @@ security:
 - kind: domain-security
   name: CoinGecko Domain Security
   slug: coingecko-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: coingecko
 tags:
 - CoinGecko

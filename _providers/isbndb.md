@@ -1,48 +1,53 @@
 ---
 access_model:
   confidence: medium
-  label: Paid
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Paid (free trial) · Self-serve signup
+  onboarding: self-serve
   pricing: paid
   public: false
   source:
   - plans
   - authentication
   - security
-  trial: false
-  try_now: false
+  trial: true
+  try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: false
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-28'
+  score: 37.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -50,13 +55,8 @@ agentic_access:
   operation_count: 16
   slug: isbndb-agentic-access
   summary_line: 16 operations
-api_count: 2
+api_count: 3
 apis:
-- baseURL: https://api2.isbndb.com
-  baseurl_source: declared
-  description: Author endpoints
-  name: ISBNdb Author API
-  slug: isbndb-author-api
 - baseURL: https://api2.isbndb.com
   baseurl_source: declared
   description: Book endpoints
@@ -67,11 +67,6 @@ apis:
   description: Feed endpoints for incremental sync
   name: ISBNdb Feed API
   slug: isbndb-feed-api
-- baseURL: https://api2.isbndb.com
-  baseurl_source: declared
-  description: API key management
-  name: ISBNdb Key API
-  slug: isbndb-key-api
 - baseURL: https://api2.isbndb.com
   baseurl_source: declared
   description: Publisher endpoints
@@ -92,7 +87,27 @@ apis:
   description: Subject endpoints
   name: ISBNdb Subject API
   slug: isbndb-subject-api
-artifact_total: 29
+- baseURL: https://api2.isbndb.com
+  baseurl_source: declared
+  description: The plan behind your API key and how much of today's quota it has spent.
+  name: ISBNdb Account API
+  slug: isbndb-account-api
+- baseURL: https://api2.isbndb.com
+  baseurl_source: declared
+  description: Author endpoints
+  name: ISBNdb Author API
+  slug: isbndb-author-api
+- baseURL: https://api2.isbndb.com
+  baseurl_source: declared
+  description: 'Thema, the international book subject scheme maintained by EDItEUR. Every code has a type: `subject` codes say what a book is about, and qualifier codes (`place`, `language`, `time`, `education`, `int'
+  name: ISBNdb Thema API
+  slug: isbndb-thema-api
+- baseURL: https://api2.isbndb.com
+  baseurl_source: declared
+  description: API key management
+  name: ISBNdb Key API
+  slug: isbndb-key-api
+artifact_total: 47
 collections:
 - collection_type: open
   name: ISBNdb API v2 Author API
@@ -119,6 +134,71 @@ collections:
   name: ISBNdb API v2 Subject API
   slug: open-isbndb-subject-api
 common:
+- group: design
+  href: https://artifacts.apis.io/isbndb/rules/isbndb-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/isbndb-rules.yml
+- group: design
+  href: https://artifacts.apis.io/isbndb/rules/isbndb-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/isbndb-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/isbndb/json-ld/isbndb-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/isbndb-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/isbndb/vocabulary/isbndb-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/isbndb-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/isbndb/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/isbndb/data-model/isbndb-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/isbndb-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/isbndb/errors/isbndb-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/isbndb-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/isbndb/conformance/isbndb-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/isbndb-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/isbndb/hosts/isbndb-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/isbndb-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/isbndb/integrations/isbndb-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/isbndb-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/isbndb/vendors/isbndb-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/isbndb-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/isbndb/packages/isbndb-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/isbndb-packages.yml
+- group: build
+  href: https://artifacts.apis.io/isbndb/packages/isbndb-packages.yml
+  title: ''
+  type: Packages
+  url: packages/isbndb-packages.yml
 - group: other
   href: https://artifacts.apis.io/isbndb/capabilities/isbndb-capability-edges.yml
   title: ''
@@ -183,7 +263,7 @@ common:
   type: FinOps
   url: finops/isbndb-finops.yml
 created: '2026-06-13'
-description: ISBNdb is the world's largest book database REST API providing access to metadata for over 110 million books and publications. Search by ISBN (ISBN-10 or ISBN-13), title, author, publisher, or subject to retrieve up to 19 data points per book including cover images, publication dates, descriptions, and real-time pricing. The API supports bulk lookups of up to 1,000 ISBNs per request on eligible plans.
+description: ISBNdb is the world’s largest book database and API, offering comprehensive metadata for over 110 million unique ISBNs. Developers can query by ISBN‑10, ISBN‑13, title, author, publisher, or subject to obtain up to 19 data points per title, including cover images, publication dates, summaries, and real‑time pricing information. The service also provides bulk lookup capabilities for up to 1,000 ISBNs in a single request, making it suitable for large‑scale applications and data enrichment workflows.
 examples:
 - key_count: 6
   name: Author Details Response
@@ -210,6 +290,48 @@ json_schemas:
 - name: Book
   property_count: 25
   slug: book
+- name: AuthorDetailsResponse
+  property_count: 6
+  slug: isbndb-author-details-response
+- name: BaseStatsResponse
+  property_count: 4
+  slug: isbndb-base-stats-response
+- name: DetailsResponse
+  property_count: 5
+  slug: isbndb-details-response
+- name: GetBookResponse
+  property_count: 1
+  slug: isbndb-get-book-response
+- name: GetBooksMultipleRequest
+  property_count: 1
+  slug: isbndb-get-books-multiple-request
+- name: GetBooksMultipleResponse
+  property_count: 3
+  slug: isbndb-get-books-multiple-response
+- name: KeyResponse
+  property_count: 2
+  slug: isbndb-key-response
+- name: SearchBaseResponse
+  property_count: 5
+  slug: isbndb-search-base-response
+- name: SearchBookResponse
+  property_count: 4
+  slug: isbndb-search-book-response
+- name: SearchPublishersResponse
+  property_count: 5
+  slug: isbndb-search-publishers-response
+- name: SearchSubjectResponse
+  property_count: 5
+  slug: isbndb-search-subject-response
+- name: SubjectDetailsResponse
+  property_count: 6
+  slug: isbndb-subject-details-response
+- name: ThemaDetailsResponse
+  property_count: 7
+  slug: isbndb-thema-details-response
+- name: UpdatedBooksResponse
+  property_count: 3
+  slug: isbndb-updated-books-response
 jsonld:
 - class_count: 2
   name: Isbndb Context
@@ -220,18 +342,18 @@ modified: '2026-06-13'
 name: ISBNdb
 nav: Providers
 network: true
-overview: 'ISBNdb publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Author API, Books API, Feed API, and 5 more. Tagged areas include Books, ISBN, Publishing, Metadata, and Library.
+overview: 'ISBNdb publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Books API, Feed API, Publisher API, and 7 more. Tagged areas include Books, ISBN, Publishing, Metadata, and Library.
 
 
-  The ISBNdb catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The ISBNdb catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  ISBNdb''s developer surface includes authentication, documentation, pricing, engineering blog, and 10 more developer resources.'
+  ISBNdb''s developer surface includes authentication, documentation, pricing, engineering blog, and 23 more developer resources.'
 plans:
 - name: ISBNdb Plans Pricing
   plan_count: 5
   slug: isbndb-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 10
   name: ISBNdb Rate Limits
@@ -248,9 +370,21 @@ rules:
     info: 1
     warn: 4
   slug: isbndb-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: ISBNdb API Rules
+  rule_count: 61
+  severity_counts:
+    error: 51
+    hint: 0
+    info: 2
+    warn: 8
+  slug: isbndb-rules
 score:
   band: thin
-  composite: 29.7
+  composite: 36.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -265,41 +399,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.53
+    base: 37.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.69
+    uncapped: 36.13
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 54.3
+    artifact_dirs: 30
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.8
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.4
   facets:
     access_clarity: 14.9
-    contract_governance: 9.8
-    contract_quality: 56.5
-    developer_ergonomics: 28.6
-    discoverability: 66.1
+    contract_governance: 22.0
+    contract_quality: 67.9
+    developer_ergonomics: 36.6
+    discoverability: 71.4
     operational_transparency: 7.1
   previous_composite: 29.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 8
+      total: 10
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -313,6 +450,10 @@ security:
   name: ISBNdb Domain Security
   slug: isbndb-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 1
+skills:
+- name: isbndb-get-multiple-books
+  slug: isbndb-get-multiple-books
 slug: isbndb
 tags:
 - Books

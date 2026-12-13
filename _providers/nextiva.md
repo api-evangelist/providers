@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,59 +43,169 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-28'
+  score: 29.3
+  scored_at: '2026-12-12'
 api_count: 5
 apis:
 - baseURL: https://api.nextiva.com
   baseurl_source: declared
   description: User login and token management operations.
   name: Nextiva Authentication API
+  phrasing_intents:
+  - id: generateTokenWithAuthorities
+    intent: Log in a user and return a full JWT
+    question: How do I log in a user with a username and password and get their authorities?
+  - id: refreshToken
+    intent: Refresh an existing authentication token
+    question: How do I get a new token when my current one is about to expire?
+  - id: getTokenWithAuthorities
+    intent: Generate a test token with authorities
+    question: Is there a test endpoint that returns a token with authorities?
+  - id: generateToken
+    intent: Generate a basic token without authorities
+    question: Can I get a lightweight JWT without authorities?
+  - id: authenticate
+    intent: Authenticate and redirect to the users service
+    question: How do I authenticate a user and send them to the tenant login portal?
+  - id: generatePortalToken
+    intent: Generate a 3-hour portal access token
+    question: How do I get a time-limited token for portal access?
+  phrasing_ops: 6
   slug: nextiva-authentication-api
 - baseURL: https://api.nextiva.com
   baseurl_source: declared
   description: Actions specific to managing calls within workitems
   name: Nextiva Call Management API
+  phrasing_intents:
+  - id: activeWorkitemCall
+    intent: Bridge a call on a workitem
+    question: How do I bridge a call for a workitem?
+  - id: holdWorkitemCall
+    intent: Put a workitem call on hold
+    question: How do I put a workitem call on hold?
+  - id: hangUpWorkitemCall
+    intent: End a workitem call
+    question: How do I end a call on a workitem?
+  - id: muteWorkitemCall
+    intent: Mute a workitem call
+    question: How do I mute a call on a workitem?
+  - id: unMuteWorkitemCall
+    intent: Unmute a call on a workitem
+    question: How do I unmute a call that a contact is on?
+  phrasing_ops: 5
   slug: nextiva-call-management-api
 - baseURL: https://api.nextiva.com
   baseurl_source: declared
   description: The Campaigns API from Nextiva — 1 operation(s) for campaigns.
   name: Nextiva Campaigns API
+  phrasing_intents:
+  - id: fetchConversationByCampaignId
+    intent: List recent conversations for a campaign
+    question: What recent conversations are open in a campaign?
+  phrasing_ops: 1
   slug: nextiva-campaigns-api
 - baseURL: https://api.nextiva.com
   baseurl_source: declared
   description: Operations related to conversations
   name: Nextiva Conversations API
+  phrasing_intents:
+  - id: fetchConversations
+    intent: List all conversations
+    question: How do I pull every conversation in my account?
+  - id: fetchConversationById
+    intent: Get a conversation with its workitems
+    question: How do I see every message in one conversation?
+  - id: fetchConversationWorkItemsByStatus
+    intent: List a conversation's workitems by status
+    question: How do I see only the draft messages in a conversation?
+  - id: fetchConversationByCampaignId
+    intent: List a campaign's recent conversations
+    question: How do I see the latest conversations from a campaign?
+  - id: fetchRecentConversationWorkitemEngagements
+    intent: List recent conversation workitem engagements
+    question: What are the most recent conversation engagements across my account?
+  - id: fetchConversationHistoryByParticipantId
+    intent: Get messages with one participant
+    question: How do I see all messages between me and a specific contact?
+  - id: fetchTicketConversations
+    intent: List conversations on a ticket
+    question: How do I see every conversation attached to a support ticket?
+  - id: fetchUnreadCounts
+    intent: Get unread conversation counts
+    question: How many unread conversations, mentions and voicemails do I have?
+  phrasing_ops: 10
   slug: nextiva-conversations-api
 - baseURL: https://api.nextiva.com
   baseurl_source: declared
   description: DTMF tone sending for calls
   name: Nextiva DTMF API
+  phrasing_intents:
+  - id: sendDtmfTones
+    intent: Send DTMF tones during a call
+    question: How do I send digits to an IVR during a call?
+  phrasing_ops: 1
   slug: nextiva-dtmf-api
 - baseURL: https://api.nextiva.com
   baseurl_source: declared
   description: Email-related workitem operations
   name: Nextiva Email API
+  phrasing_intents:
+  - id: sendEmailResponse
+    intent: Send an email reply to a workitem
+    question: How do I reply to an email-based workitem with a structured message?
+  phrasing_ops: 1
   slug: nextiva-email-api
 - baseURL: https://api.nextiva.com
   baseurl_source: declared
   description: Operations for sending and managing SMS messages.
   name: Nextiva SMS Messaging API
+  phrasing_intents:
+  - id: sendSmsMessage
+    intent: Send an SMS message to a contact
+    question: How do I send a text message to a customer's phone number?
+  phrasing_ops: 1
   slug: nextiva-sms-messaging-api
 - baseURL: https://api.nextiva.com
   baseurl_source: declared
   description: The Tickets API from Nextiva — 1 operation(s) for tickets.
   name: Nextiva Tickets API
+  phrasing_intents:
+  - id: fetchTicketConversations
+    intent: List conversations on a ticket
+    question: What conversations have been logged on a support ticket?
+  phrasing_ops: 1
   slug: nextiva-tickets-api
 - baseURL: https://api.nextiva.com
   baseurl_source: declared
   description: Operations for transferring workitems
   name: Nextiva Transfers API
+  phrasing_intents:
+  - id: transferWorkitemToAgent
+    intent: Transfer a workitem to an agent
+    question: How do I hand an active call over to another agent?
+  - id: transferWorkitemToInbox
+    intent: Transfer a workitem to a queue
+    question: How do I send an active call to a queue instead of an agent?
+  phrasing_ops: 2
   slug: nextiva-transfers-api
 - baseURL: https://api.nextiva.com
   baseurl_source: declared
   description: The Work Items API from Nextiva — 4 operation(s) for work items.
   name: Nextiva Work Items API
+  phrasing_intents:
+  - id: fetchTranscriptionsAndRecordings
+    intent: Get transcriptions and recordings for a workitem
+    question: Can I pull the transcription and recording for one workitem in a conversation?
+  - id: fetchWorkitems
+    intent: List workitems
+    question: What workitems are in my account?
+  - id: fetchWorkitemById
+    intent: Get a workitem
+    question: How do I look up one workitem by its ID?
+  - id: changeWorkitemPriority
+    intent: Change a workitem's priority
+    question: Can I bump a workitem's priority in the ACD queue?
+  phrasing_ops: 4
   slug: nextiva-work-items-api
 artifact_total: 27
 asyncapis:
@@ -336,7 +448,7 @@ plans:
 - name: Nextiva Price Estimates
   plan_count: 0
   slug: nextiva-price-estimates
-random_paper: 13
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -352,7 +464,7 @@ rules:
   slug: nextiva-rules
 score:
   band: strong
-  composite: 59.4
+  composite: 59.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -367,9 +479,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.0
+    base: 57.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.36
+    uncapped: 59.08
   coverage:
     artifact_dirs: 35
     catalog_earned: 59.5
@@ -377,12 +489,12 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 52.7
-    developer_ergonomics: 61.3
+    developer_ergonomics: 59.9
     discoverability: 78.6
     operational_transparency: 35.7
   previous_composite: 59.4
@@ -401,8 +513,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 34.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

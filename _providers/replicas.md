@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.5
-  scored_at: '2026-11-28'
+  score: 37.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 56
   human_in_the_loop: 2
@@ -59,66 +61,257 @@ apis:
   baseurl_source: declared
   description: 'Read aggregated activity and usage metrics for your organization: compute minutes, workspaces created by source, and pull request throughput over a time range.'
   name: Replicas Analytics API
+  phrasing_intents:
+  - id: getAnalyticsOverview
+    intent: Get an organization activity overview
+    question: How many workspaces were created and pull requests opened, merged and closed in my organization this month?
+  phrasing_ops: 1
   slug: replicas-analytics-api
 - baseURL: https://api.tryreplicas.com
   baseurl_source: declared
   description: The API Keys API from Replicas — 2 operation(s) for api keys.
   name: Replicas API Keys API
+  phrasing_intents:
+  - id: createPersonalApiKey
+    intent: Create a personal API key
+    question: How do I generate a personal API key for my own use?
+  - id: listPersonalApiKeys
+    intent: List my personal API keys
+    question: Which personal API keys have I created?
+  - id: deletePersonalApiKey
+    intent: Delete a personal API key
+    question: Can I revoke a personal API key I no longer use?
+  phrasing_ops: 3
   slug: replicas-api-keys-api
 - baseURL: https://api.tryreplicas.com
   baseurl_source: declared
   description: Create and manage automations that trigger replicas on a schedule or in response to events
   name: Replicas Automation API
+  phrasing_intents:
+  - id: listAutomations
+    intent: List automations
+    question: Which automations are set up in my organization?
+  - id: createAutomation
+    intent: Create an automation
+    question: How do I set up an automation that runs on a cron schedule?
+  - id: getAutomation
+    intent: Get an automation
+    question: What triggers and prompt does a specific automation use?
+  - id: updateAutomation
+    intent: Update an automation
+    question: Can I change the triggers or prompt of an existing automation?
+  - id: deleteAutomation
+    intent: Delete an automation
+    question: How do I remove an automation I no longer need?
+  - id: triggerAutomation
+    intent: Manually trigger an automation
+    question: How do I run an automation on demand instead of waiting for its trigger?
+  - id: listAutomationExecutions
+    intent: List an automation's execution history
+    question: What has happened in past runs of an automation?
+  - id: fireCustomWebhookAutomation
+    intent: Fire a custom webhook automation
+    question: How do I trigger an automation from a custom webhook URL?
+  phrasing_ops: 8
   slug: replicas-automation-api
 - baseURL: https://api.tryreplicas.com
   baseurl_source: declared
   description: Manage coding-agent credentials for an organization or the authenticated user
   name: Replicas Credentials API
+  phrasing_intents:
+  - id: getOpenCodeGoOrganizationCredentials
+    intent: Check the OpenCode Go API key status for my org
+    question: Has my organization already set an OpenCode Go API key?
+  - id: setOpenCodeGoOrganizationCredentials
+    intent: Set the organization's OpenCode Go API key
+    question: How do I give my organization an OpenCode Go API key?
+  - id: deleteOpenCodeGoOrganizationCredentials
+    intent: Delete the organization's OpenCode Go API key
+    question: How do I remove the OpenCode Go API key from my organization?
+  - id: getOpenCodeGoUserCredentials
+    intent: Check the OpenCode Go API key status for my user
+    question: Has my personal account already set an OpenCode Go API key?
+  - id: setOpenCodeGoUserCredentials
+    intent: Set my personal OpenCode Go API key
+    question: How do I set my own OpenCode Go API key?
+  - id: deleteOpenCodeGoUserCredentials
+    intent: Delete my personal OpenCode Go API key
+    question: How do I remove the OpenCode Go API key from my user account?
+  phrasing_ops: 6
   slug: replicas-credentials-api
 - baseURL: https://api.tryreplicas.com
   baseurl_source: declared
   description: Download Replicas applications
   name: Replicas Downloads API
+  phrasing_intents:
+  - id: downloadMacDesktopApp
+    intent: Download the macOS Replicas app
+    question: Where do I download the signed macOS DMG for Replicas?
+  - id: getMacDesktopUpdate
+    intent: Check for a macOS Replicas update
+    question: Is there a newer macOS version of Replicas than the one I have?
+  phrasing_ops: 2
   slug: replicas-downloads-api
 - baseURL: https://api.tryreplicas.com
   baseurl_source: declared
   description: Manage environments — the primitive that workspaces are created from. Variables, files, skills, MCPs, warm-hooks, and warm-pools are all scoped to an environment. Every organization has a singleton Gl
   name: Replicas Environments API
+  phrasing_intents:
+  - id: listEnvironments
+    intent: List environments in an org
+    question: Which team and personal environments exist in my organization?
+  - id: createEnvironment
+    intent: Create a team or personal environment
+    question: How do I create a new team environment for my agents?
+  - id: getEnvironment
+    intent: Get an environment
+    question: What variables, files and skills are attached to a given environment?
+  - id: updateEnvironment
+    intent: Update an environment's settings
+    question: Can I change the system prompt on an environment?
+  - id: deleteEnvironment
+    intent: Delete an environment
+    question: How do I delete an environment I no longer use?
+  - id: listEnvironmentVariables
+    intent: List an environment's variables
+    question: What environment variables are set on an environment?
+  - id: createEnvironmentVariable
+    intent: Add a variable to an environment
+    question: How do I add a new environment variable to an environment?
+  - id: updateEnvironmentVariable
+    intent: Update an environment variable
+    question: Can I change the value of an existing environment variable?
+  phrasing_ops: 36
   slug: replicas-environments-api
 - baseURL: https://api.tryreplicas.com
   baseurl_source: declared
   description: Read Search Console properties, performance, sitemaps, and URL inspection results through a connected Google account
   name: Replicas Google Search Console API
+  phrasing_intents:
+  - id: listSearchConsoleSites
+    intent: List Search Console properties
+    question: Which Google Search Console properties does my connected account have access to?
+  - id: getSearchConsoleSite
+    intent: Check my Search Console permission level
+    question: What permission level do I have for a given Search Console property?
+  - id: querySearchConsoleAnalytics
+    intent: Query Search Console performance
+    question: How many clicks and impressions did my site get in Search Console?
+  - id: listSearchConsoleSitemaps
+    intent: List sitemaps submitted to Search Console
+    question: Which sitemaps have I submitted for a site?
+  - id: getSearchConsoleSitemap
+    intent: Get a sitemap's status and counts
+    question: How many URLs does a submitted sitemap contain?
+  - id: inspectSearchConsoleUrl
+    intent: Inspect a URL in the index
+    question: Is a particular page on my site actually in Google's index?
+  phrasing_ops: 6
   slug: replicas-google-search-console-api
 - baseURL: https://api.tryreplicas.com
   baseurl_source: declared
   description: Manage public preview URLs for workspace ports
   name: Replicas Preview API
+  phrasing_intents:
+  - id: deleteAgentPreview
+    intent: Unregister an agent preview port
+    question: How do I free up an agent preview port?
+  - id: deleteWorkspacePreview
+    intent: Unregister a workspace preview port
+    question: How do I stop a preview on a workspace in my organization?
+  phrasing_ops: 2
   slug: replicas-preview-api
 - baseURL: https://api.tryreplicas.com
   baseurl_source: declared
   description: Read and update the authenticated user's profile
   name: Replicas Profile API
+  phrasing_intents:
+  - id: getUserProfile
+    intent: Get my user profile
+    question: What display name and email are on my Replica account?
+  - id: updateUserProfile
+    intent: Update my user profile
+    question: How do I change my display name on Replica?
+  phrasing_ops: 2
   slug: replicas-profile-api
 - baseURL: https://api.tryreplicas.com
   baseurl_source: declared
   description: Manage replicas (workspaces) for AI agents
   name: Replicas Replica API
+  phrasing_intents:
+  - id: createReplica
+    intent: Create a coding agent replica
+    question: How do I spin up a new AI coding agent replica?
+  - id: listReplicas
+    intent: List all coding agent replicas
+    question: Which AI coding agent replicas exist in my organization?
+  - id: getReplica
+    intent: Get a coding agent replica
+    question: What are the details of one coding agent replica?
+  - id: deleteReplica
+    intent: Delete a coding agent replica
+    question: How do I delete a coding agent replica?
+  - id: sendReplicaMessage
+    intent: Send a message to a coding agent replica
+    question: How do I ask a coding agent replica a question?
+  - id: listReplicaChats
+    intent: List chats on a coding agent replica
+    question: What chat sessions exist on a coding agent replica?
+  - id: createReplicaChat
+    intent: Create a chat on a coding agent replica
+    question: How do I start a new chat session on a coding agent replica?
+  - id: deleteReplicaChat
+    intent: Delete a chat from a coding agent replica
+    question: How do I delete a chat session from a coding agent replica?
+  phrasing_ops: 24
   slug: replicas-replica-api
 - baseURL: https://api.tryreplicas.com
   baseurl_source: declared
   description: Read repositories and repository sets connected to your organization. Repositories are the underlying GitHub-connection layer; bind them to an environment to use them in workspaces.
   name: Replicas Repository API
+  phrasing_intents:
+  - id: listRepositories
+    intent: List repositories available to my org
+    question: Which repositories can my organization access?
+  - id: listRepositorySets
+    intent: List repository sets
+    question: Which repository sets are available to my organization?
+  phrasing_ops: 2
   slug: replicas-repository-api
 - baseURL: https://api.tryreplicas.com
   baseurl_source: declared
   description: Route Slack threads to Replicas workspaces
   name: Replicas Slack API
+  phrasing_intents:
+  - id: attachSlackThread
+    intent: Route a Slack thread to a workspace
+    question: How do I bring a Slack thread into my Replica workspace?
+  phrasing_ops: 1
   slug: replicas-slack-api
 - baseURL: https://api.tryreplicas.com
   baseurl_source: declared
   description: Manage interactive terminal sessions in active workspaces
   name: Replicas Terminal API
+  phrasing_intents:
+  - id: listWorkspaceTerminalSessions
+    intent: List a workspace's terminal sessions
+    question: Which terminal sessions are running in my workspace?
+  - id: createWorkspaceTerminalSession
+    intent: Open a terminal session in a workspace
+    question: How do I open a new terminal in my workspace?
+  - id: writeWorkspaceTerminalSession
+    intent: Send input to a running terminal session
+    question: How do I type a command into a terminal that's already open?
+  - id: resizeWorkspaceTerminalSession
+    intent: Resize a running terminal session
+    question: How do I change the size of a terminal I already opened?
+  - id: deleteWorkspaceTerminalSession
+    intent: Close and delete a terminal session
+    question: How do I close a terminal session I no longer need?
+  - id: streamWorkspaceTerminalSession
+    intent: Stream output from a terminal session
+    question: How do I see the output of a terminal session in real time?
+  phrasing_ops: 6
   slug: replicas-terminal-api
 artifact_total: 38
 asyncapis:
@@ -364,7 +557,7 @@ plans:
 - name: Replicas Price Estimates
   plan_count: 0
   slug: replicas-price-estimates
-random_paper: 19
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -380,7 +573,7 @@ rules:
   slug: replicas-rules
 score:
   band: strong
-  composite: 60.2
+  composite: 60.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -395,9 +588,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.98
+    base: 59.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.23
+    uncapped: 60.39
   coverage:
     artifact_dirs: 36
     catalog_earned: 56.5
@@ -405,12 +598,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 61.0
-    developer_ergonomics: 66.1
+    developer_ergonomics: 66.9
     discoverability: 75.0
     operational_transparency: 35.7
   previous_composite: 60.2
@@ -430,8 +623,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

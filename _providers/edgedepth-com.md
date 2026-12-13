@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: EdgeDepth provides market data APIs as described on the developer portal. No machine‑readable contract was found.
@@ -200,7 +202,7 @@ plans:
 - name: EdgeDepth Plans Pricing
   plan_count: 2
   slug: edgedepth-com-plans-pricing
-random_paper: 2
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -225,11 +227,11 @@ score:
       mean: 20.6
       score: 23.1
       weight: 0.15
-    base: 29.94
+    base: 29.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.31
+    uncapped: 30.25
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
@@ -240,7 +242,7 @@ score:
     access_clarity: 53.2
     contract_governance: 22.0
     contract_quality: 28.9
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 64.3
     operational_transparency: 4.8
   needs_work:
@@ -264,13 +266,14 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/edgedepth-com/edgedepth-com-2026-12-08T203242.png
 security:
 - kind: domain-security
   name: EdgeDepth Domain Security

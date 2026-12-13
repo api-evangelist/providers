@@ -27,7 +27,7 @@ agent_readiness:
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: verified
+    event_surface_described: derived
     idempotency: na
     markdown_negotiation: na
     mcp_server: verified
@@ -40,11 +40,10 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 58.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -1518,7 +1517,7 @@ plans:
 - name: Polygon Plans Pricing
   plan_count: 7
   slug: polygon-plans-pricing
-random_paper: 6
+random_paper: 4
 rate_limits:
 - limit_count: 6
   name: Polygon Rate Limits
@@ -1566,7 +1565,7 @@ scopes:
   summary_line: 6 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 57.6
+  composite: 58.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1575,11 +1574,11 @@ score:
       mean: 20.6
       score: 32.4
       weight: 0.15
-    base: 55.85
+    base: 56.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.61
+    uncapped: 58.32
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 39
     catalog_earned: 75.0
     catalog_earned_first_party: 0.0
     catalog_gap: 40.0
@@ -1589,7 +1588,7 @@ score:
   facets:
     access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 74.8
+    contract_quality: 77.6
     developer_ergonomics: 56.1
     discoverability: 80.0
     operational_transparency: 33.3
@@ -1598,14 +1597,14 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 57.6
+  previous_composite: 58.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 98.4
       total: 63
     mcp: first-party
     skills: derived
@@ -1615,8 +1614,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 32.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-28'
+  score: 21.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 86
   human_in_the_loop: 0
@@ -166,7 +168,17 @@ apis:
   description: The Topics API from Azure Event Grid — 13 operation(s) for topics.
   name: Azure Event Grid Topics API
   slug: azure-event-grid-topics-api
-artifact_total: 115
+- baseURL: https://{topic-endpoint}.{region}.eventgrid.azure.net
+  baseurl_source: declared
+  description: Namespace topic publish, receive, acknowledge
+  name: Azure Event Grid Namespace Topics API
+  slug: azure-event-grid-namespace-topics-api
+- baseURL: https://{topic-endpoint}.{region}.eventgrid.azure.net
+  baseurl_source: declared
+  description: Publish events to a topic
+  name: Azure Event Grid Publish API
+  slug: azure-event-grid-publish-api
+artifact_total: 117
 collections:
 - collection_type: open
   name: Azure Event Grid Publisher Namespace Topics API
@@ -178,6 +190,11 @@ collections:
   name: Azure Event Grid Publisher API
   slug: open-azure-event-grid
 common:
+- group: other
+  href: https://artifacts.apis.io/azure-event-grid/capabilities/azure-event-grid-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/azure-event-grid-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/azure-event-grid/finops/azure-event-grid-finops.yml
   title: ''
@@ -637,18 +654,18 @@ modified: '2026-05-11'
 name: Azure Event Grid
 nav: Providers
 network: true
-overview: 'Azure Event Grid publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Operations API, Ca Certificates API, Channels API, and 20 more. Tagged areas include Eventing, Event-Driven, Pub/Sub, Messaging, and Webhook.
+overview: 'Azure Event Grid publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Operations API, Ca Certificates API, Channels API, and 22 more. Tagged areas include Eventing, Event-Driven, Pub/Sub, Messaging, and Webhook.
 
 
   The Azure Event Grid catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Azure Event Grid''s developer surface includes CLI, changelog, engineering blog, getting-started guide, developer portal, support, authentication, and 37 more developer resources.'
+  Azure Event Grid''s developer surface includes CLI, changelog, engineering blog, getting-started guide, developer portal, support, authentication, and 38 more developer resources.'
 plans:
 - name: Azure Event Grid Plans Pricing
   plan_count: 2
   slug: azure-event-grid-plans-pricing
-random_paper: 23
+random_paper: 13
 rate_limits:
 - limit_count: 10
   name: Azure Event Grid Rate Limits
@@ -673,7 +690,7 @@ scopes:
   summary_line: 2 scopes · implicit/clientCredentials
 score:
   band: exemplar
-  composite: 68.2
+  composite: 68.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -688,22 +705,22 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 62.91
+    base: 63.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.19
+    uncapped: 68.4
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 85.8
     catalog_earned_first_party: 20.0
     catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 64.3
-    developer_ergonomics: 66.1
+    contract_quality: 64.5
+    developer_ergonomics: 66.9
     discoverability: 89.3
     operational_transparency: 71.4
   previous_composite: 68.2
@@ -711,10 +728,10 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 91.5
+      callable: 95.8
       derived: 0
       marker_coverage: 0.0
-      total: 52
+      total: 24
     mcp: derived
     skills: derived
   regulatory:
@@ -723,8 +740,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

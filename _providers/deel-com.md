@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -9,21 +9,23 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: half
     consent_identity: signal
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
     idempotency: verified
@@ -33,16 +35,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 49.7
-  scored_at: '2026-11-28'
+  score: 66.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 261
   human_in_the_loop: 1
@@ -52,37 +55,6 @@ agentic_access:
   summary_line: 551 operations · 261 acting · 1 human-in-the-loop
 api_count: 9
 apis:
-- baseURL: https://api.letsdeel.com/rest
-  baseurl_source: contract
-  description: Gross-to-net payroll adjustments — bonuses, deductions, one-time payments
-  name: Deel Adjustments API
-  phrasing_intents:
-  - id: adjustments_createContractAdjustment
-    intent: Add an adjustment to a contract
-    question: How do I add a one-off adjustment to a contractor's upcoming payment?
-  - id: adjustments_deleteContractAdjustment
-    intent: Delete a contract adjustment
-    question: Can I remove an adjustment from a contract?
-  - id: adjustments_getContractAdjustment
-    intent: Get a contract adjustment
-    question: Has my contract adjustment been approved yet?
-  - id: adjustments_updateContractAdjustment
-    intent: Correct a contract adjustment
-    question: Can I fix the amount on an adjustment that's already been created?
-  - id: adjustments_getContractAdjustments
-    intent: List a contract's adjustments
-    question: What adjustments have been made to a contract?
-  - id: adjustments_getAdjustmentCategories
-    intent: List adjustment categories
-    question: Which adjustment categories are available for a contract type?
-  - id: getAdjustments
-    intent: List payroll adjustments
-    question: Which payroll adjustments exist for a worker?
-  - id: createAdjustment
-    intent: Add a gross-to-net adjustment
-    question: How do I add a gross-to-net adjustment to a worker's pay?
-  phrasing_ops: 8
-  slug: deel-com-adjustments-api
 - baseURL: https://api.letsdeel.com/rest
   baseurl_source: contract
   description: Candidate records and resume attachments
@@ -160,37 +132,6 @@ apis:
     question: How do I hire a contractor as a direct employee on a legal entity?
   phrasing_ops: 1
   slug: deel-com-gp-hiring-api
-- baseURL: https://api.letsdeel.com/rest
-  baseurl_source: contract
-  description: Visas, work permits, immigration case management
-  name: Deel Immigration API
-  phrasing_intents:
-  - id: immigration_approveVisaApplicationQuote-v2026-10-14
-    intent: Approve a visa application quote
-    question: How do I open a visa application case after a quote is approved?
-  - id: immigration_createClientCase
-    intent: Create an immigration case for a worker
-    question: How do I start an immigration case for a new worker?
-  - id: immigration_getClientCases
-    intent: List immigration cases
-    question: Which of my organization's immigration cases are on hold?
-  - id: immigration_getBusinessVisaRequirement
-    intent: Check business visa options for a trip
-    question: Which business visas can a worker get for a trip to Canada?
-  - id: immigration_getCaseTimeline-v2026-10-14
-    intent: Get the timeline of an immigration case
-    question: What steps and client actions make up an immigration case?
-  - id: immigration_getClientCase
-    intent: Get an immigration case
-    question: What visa type and status does a specific immigration case have?
-  - id: immigration_getWorkerCase
-    intent: Get a worker's immigration case
-    question: What is the status of a worker's immigration case?
-  - id: immigration_getDocument
-    intent: Get an immigration document
-    question: What are the details of an immigration case document?
-  phrasing_ops: 21
-  slug: deel-com-immigration-api
 - baseURL: https://api.letsdeel.com/rest
   baseurl_source: contract
   description: Countries, currencies, job titles, seniority levels, time-off types
@@ -282,19 +223,6 @@ apis:
     question: Which teams exist in my organization?
   phrasing_ops: 11
   slug: deel-com-organizations-api
-- baseURL: https://api.letsdeel.com/rest
-  baseurl_source: contract
-  description: Employee payslips
-  name: Deel Payslips API
-  phrasing_intents:
-  - id: payslips_getGPWorkerPayslips
-    intent: List a contractor's payslips
-    question: Can I see the payslip history for a contractor?
-  - id: getPayslips
-    intent: List payslips
-    question: Which payslips have been issued to a worker?
-  phrasing_ops: 2
-  slug: deel-com-payslips-api
 - baseURL: https://api.letsdeel.com/rest/v2
   baseurl_source: declared
   description: US paystubs
@@ -330,37 +258,6 @@ apis:
     question: How do I record where an employee works?
   phrasing_ops: 6
   slug: deel-com-people-api
-- baseURL: https://api.letsdeel.com/rest
-  baseurl_source: contract
-  description: KYC and AML background screenings
-  name: Deel Screenings API
-  phrasing_intents:
-  - id: screenings_createManualVerification
-    intent: Submit a manual identity verification
-    question: What do I do when automated identity verification keeps failing?
-  - id: screenings_createVeriffSession
-    intent: Start a Veriff identity verification session
-    question: How do I send a worker to Veriff for identity verification?
-  - id: screenings_getAMLDetails
-    intent: Get an entity's AML screening result
-    question: Has this worker passed their AML screening?
-  - id: screenings_getVerificationMethod
-    intent: Check the KYC method for a country and document
-    question: Which KYC method does a given country and document type support?
-  - id: screenings_getKYCDetails
-    intent: Get a worker's KYC verification details
-    question: Has this worker passed identity verification?
-  - id: screenings_submitExternalKyc-v2026-01-01
-    intent: Submit an external KYC record
-    question: How do I submit an external KYC record combining live ID and manual review?
-  - id: getScreenings
-    intent: List background screenings
-    question: Which background screenings exist for a person?
-  - id: createScreening
-    intent: Create a background screening
-    question: How do I order a background screening for a person?
-  phrasing_ops: 9
-  slug: deel-com-screenings-api
 - baseURL: https://api.letsdeel.com/rest/v2
   baseurl_source: declared
   description: Time tracking shifts for Global Payroll employees
@@ -949,11 +846,6 @@ apis:
     question: Which additional information fields must I collect for an Employer of Record worker in Spain?
   phrasing_ops: 1
   slug: deel-com-employeeinformation-api
-- baseURL: https://api.letsdeel.com/rest
-  baseurl_source: contract
-  description: The Endpoints API from Deel — 0 operation(s) for endpoints.
-  name: Deel Endpoints API
-  slug: deel-com-endpoints-api
 - baseURL: https://api.letsdeel.com/rest
   baseurl_source: contract
   description: The eor API from Deel — 6 operation(s) for eor.
@@ -2191,8 +2083,70 @@ apis:
     question: How do I immediately revoke a worker's API access token?
   phrasing_ops: 2
   slug: deel-com-workersession-api
+- baseURL: https://api.letsdeel.com/rest/v2
+  baseurl_source: declared
+  description: API endpoints related to Adjustments.
+  name: Deel Adjustments API
+  phrasing_intents:
+  - id: getAdjustments
+    intent: List payroll adjustments
+    question: Which payroll adjustments exist for a worker?
+  - id: createAdjustment
+    intent: Add a gross-to-net adjustment
+    question: How do I add a gross-to-net adjustment to a worker's pay?
+  - id: adjustments_createContractAdjustment
+    intent: Add an adjustment to a contract
+    question: How do I add a one-off adjustment to a contractor's upcoming payment?
+  - id: adjustments_deleteContractAdjustment
+    intent: Delete a contract adjustment
+    question: Can I remove an adjustment from a contract?
+  - id: adjustments_getContractAdjustment
+    intent: Get a contract adjustment
+    question: Has my contract adjustment been approved yet?
+  - id: adjustments_updateContractAdjustment
+    intent: Correct a contract adjustment
+    question: Can I fix the amount on an adjustment that's already been created?
+  - id: adjustments_getContractAdjustments
+    intent: List a contract's adjustments
+    question: What adjustments have been made to a contract?
+  - id: adjustments_getAdjustmentCategories
+    intent: List adjustment categories
+    question: Which adjustment categories are available for a contract type?
+  phrasing_ops: 8
+  slug: deel-com-adjustments-api
+- baseURL: https://api.letsdeel.com/rest/v2
+  baseurl_source: declared
+  description: The immigration API from Deel — 20 operation(s) for immigration.
+  name: Deel Immigration API
+  phrasing_intents:
+  - id: getVisaTypes
+    intent: List visa types, optionally for one country
+    question: Which visa types can Deel handle in a particular country?
+  - id: getBusinessVisaRequirement
+    intent: Get business visa eligibility for a country
+    question: What documents does a business traveler need to enter a country?
+  - id: getImmigrationCases
+    intent: List immigration cases
+    question: What immigration cases does my organization have?
+  - id: getImmigrationCase
+    intent: Get a single immigration case by case ID
+    question: Where does one specific immigration case stand right now, given its case ID?
+  - id: uploadRequiredDocument
+    intent: Upload a required immigration document
+    question: How do I upload a document the immigration case needs?
+  - id: immigration_approveVisaApplicationQuote-v2026-10-14
+    intent: Approve a visa application quote
+    question: How do I open a visa application case after a quote is approved?
+  - id: immigration_createClientCase
+    intent: Create an immigration case for a worker
+    question: How do I start an immigration case for a new worker?
+  - id: immigration_getClientCases
+    intent: List immigration cases
+    question: Which of my organization's immigration cases are on hold?
+  phrasing_ops: 21
+  slug: deel-com-immigration-api
 - baseURL: https://api.letsdeel.com/rest
-  baseurl_source: contract
+  baseurl_source: declared
   description: The Legal Entities API from Deel — 10 operation(s) for legal entities.
   name: Deel Legal Entities API
   phrasing_intents:
@@ -2223,7 +2177,7 @@ apis:
   phrasing_ops: 13
   slug: deel-com-legal-entities-api
 - baseURL: https://api.letsdeel.com/rest
-  baseurl_source: contract
+  baseurl_source: declared
   description: The Magic Link API from Deel — 1 operation(s) for magic link.
   name: Deel Magic Link API
   phrasing_intents:
@@ -2232,8 +2186,60 @@ apis:
     question: How do I let a worker sign in without a password?
   phrasing_ops: 1
   slug: deel-com-magic-link-api
-artifact_total: 208
+- baseURL: https://api.letsdeel.com/rest/v2
+  baseurl_source: declared
+  description: The payslips API from Deel — 2 operation(s) for payslips.
+  name: Deel Payslips API
+  phrasing_intents:
+  - id: getPayslips
+    intent: List payslips
+    question: Which payslips have been issued to a worker?
+  - id: payslips_getGPWorkerPayslips
+    intent: List a contractor's payslips
+    question: Can I see the payslip history for a contractor?
+  phrasing_ops: 2
+  slug: deel-com-payslips-api
+- baseURL: https://api.letsdeel.com/rest/v2
+  baseurl_source: declared
+  description: API endpoints related to Screenings.
+  name: Deel Screenings API
+  phrasing_intents:
+  - id: getScreenings
+    intent: List background screenings
+    question: Which background screenings exist for a person?
+  - id: createScreening
+    intent: Create a background screening
+    question: How do I order a background screening for a person?
+  - id: getScreening
+    intent: Retrieve a background screening
+    question: What are the details of a background screening?
+  - id: screenings_createManualVerification
+    intent: Submit a manual identity verification
+    question: What do I do when automated identity verification keeps failing?
+  - id: screenings_createVeriffSession
+    intent: Start a Veriff identity verification session
+    question: How do I send a worker to Veriff for identity verification?
+  - id: screenings_getAMLDetails
+    intent: Get an entity's AML screening result
+    question: Has this worker passed their AML screening?
+  - id: screenings_getVerificationMethod
+    intent: Check the KYC method for a country and document
+    question: Which KYC method does a given country and document type support?
+  - id: screenings_getKYCDetails
+    intent: Get a worker's KYC verification details
+    question: Has this worker passed identity verification?
+  phrasing_ops: 9
+  slug: deel-com-screenings-api
+- baseURL: https://api.letsdeel.com/rest
+  baseurl_source: declared
+  description: The Endpoints API from Deel, for endpoints.
+  name: Deel Endpoints API
+  slug: deel-com-endpoints-api
+artifact_total: 258
 asyncapis:
+- description: ''
+  name: Deel Com Webhooks
+  slug: deel-com-webhooks
 - description: AsyncAPI definition for Deel's webhook surface. Deel webhooks are HTTP POST deliveries from Deel to a subscriber-controlled `url` registered via the Deel Webhooks API (`POST /rest/v2/webhooks`). A sub
   name: Deel Webhooks
   slug: deel-webhooks-asyncapi
@@ -2380,6 +2386,179 @@ collections:
   name: Deel Webhooks API
   slug: open-deel-webhooks-api
 common:
+- group: build
+  href: https://artifacts.apis.io/deel-com/cli/deel-com-cli.yml
+  title: ''
+  type: CLI
+  url: cli/deel-com-cli.yml
+- group: design
+  href: https://artifacts.apis.io/deel-com/rules/deel-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/deel-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/deel-com/rules/deel-com-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/deel-com-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/deel-com/vocabulary/deel-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/deel-com-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/deel-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/deel-com/asyncapi/deel-webhooks-asyncapi.yaml
+  title: ''
+  type: Webhooks
+  url: asyncapi/deel-webhooks-asyncapi.yaml
+- group: design
+  href: https://artifacts.apis.io/deel-com/asyncapi/deel-com-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/deel-com-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/deel-com/data-model/deel-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/deel-com-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/deel-com/changelog/deel-com-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/deel-com-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/deel-com/conventions/deel-com-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/deel-com-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/deel-com/conventions/deel-com-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/deel-com-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/deel-com/sandbox/deel-com-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/deel-com-sandbox.yml
+- group: operate
+  href: https://artifacts.apis.io/deel-com/lifecycle/deel-com-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/deel-com-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/deel-com/lifecycle/deel-com-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/deel-com-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/deel-com/errors/deel-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/deel-com-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/deel-com/conformance/deel-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/deel-com-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/deel-com/overlays/deel-com-accounting-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/deel-com-accounting-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/deel-com/llms/deel-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/deel-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/deel-com/mcp/deel-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/deel-com-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/deel-com/well-known/deel-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/deel-com-security.txt
+- group: auth
+  href: https://artifacts.apis.io/deel-com/well-known/deel-com-developer-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/deel-com-developer-security.txt
+- group: auth
+  href: https://artifacts.apis.io/deel-com/well-known/deel-com-deel-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/deel-com-deel-security.txt
+- group: agent
+  href: https://artifacts.apis.io/deel-com/well-known/deel-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/deel-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/deel-com/hosts/deel-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/deel-com-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/deel-com/integrations/deel-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/deel-com-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/deel-com/vendors/deel-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/deel-com-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/deel-com/packages/deel-com-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/deel-com-packages.yml
+- group: build
+  href: https://artifacts.apis.io/deel-com/packages/deel-com-packages.yml
+  title: ''
+  type: Packages
+  url: packages/deel-com-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.deel.com/legal/terms-of-service/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://app.deel.com/signup
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.deel.com/security/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.deel.com/legal/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.deel.com/press/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://developer.deel.com/api/changelog
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.deel.com/api/reference
+- group: auth
+  href: https://artifacts.apis.io/deel-com/security/deel-com-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/deel-com-vulnerability-disclosure.yml
 - group: company
   title: ''
   type: Website
@@ -2496,10 +2675,6 @@ common:
   title: ''
   type: HelpCenter
   url: https://help.letsdeel.com/
-- group: operate
-  title: ''
-  type: ContactUs
-  url: https://www.deel.com/contact-us/
 - group: company
   title: ''
   type: LinkedIn
@@ -2565,6 +2740,138 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/deel-com.png
 json_schemas:
+- name: adjustments_getAdjustmentCategories_Response_200
+  property_count: 1
+  slug: deel-com-adjustments-get-adjustment-categories-response-200
+- name: adjustments_getContractAdjustments_Response_200
+  property_count: 1
+  slug: deel-com-adjustments-get-contract-adjustments-response-200
+- name: AdjustmentsIdPatchRequestBodyContentMultipartFormDataSchemaData
+  property_count: 9
+  slug: deel-com-adjustments-id-patch-request-body-content-multipart-form-data-schema-data
+- name: AdjustmentsPostRequestBodyContentApplicationJsonSchemaData
+  property_count: 12
+  slug: deel-com-adjustments-post-request-body-content-application-json-schema-data
+- name: BenefitsLegalEntitiesLegalEntityIdContractsContractIdPlansPlanIdPostRequestBodyContentApplicationJsonSchemaContributionType
+  property_count: 0
+  slug: deel-com-benefits-legal-entities-legal-entity-id-contracts-contract-id-plans-plan-id-post-request-body-content-application-json-schema-contribution-type
+- name: BenefitsLegalEntitiesLegalEntityIdContractsContractIdPlansPlanIdPostRequestBodyContentApplicationJsonSchemaDetails
+  property_count: 1
+  slug: deel-com-benefits-legal-entities-legal-entity-id-contracts-contract-id-plans-plan-id-post-request-body-content-application-json-schema-details
+- name: BenefitsLegalEntitiesLegalEntityIdContractsContractIdPlansPlanIdPostRequestBodyContentApplicationJsonSchemaType
+  property_count: 0
+  slug: deel-com-benefits-legal-entities-legal-entity-id-contracts-contract-id-plans-plan-id-post-request-body-content-application-json-schema-type
+- name: BenefitsLegalEntitiesLegalEntityId401KPlansPlanIdPutRequestBodyContentApplicationJsonSchemaData
+  property_count: 7
+  slug: deel-com-benefits-legal-entities-legal-entity-id401-kplans-plan-id-put-request-body-content-application-json-schema-data
+- name: BenefitsLegalEntitiesLegalEntityId401KPlansPostRequestBodyContentApplicationJsonSchemaContributionType
+  property_count: 0
+  slug: deel-com-benefits-legal-entities-legal-entity-id401-kplans-post-request-body-content-application-json-schema-contribution-type
+- name: BenefitsLegalEntitiesLegalEntityId401KPlansPostRequestBodyContentApplicationJsonSchemaContributionValueForMatchRateItems
+  property_count: 2
+  slug: deel-com-benefits-legal-entities-legal-entity-id401-kplans-post-request-body-content-application-json-schema-contribution-value-for-match-rate-items
+- name: BenefitsLegalEntitiesLegalEntityId401KPlansPostRequestBodyContentApplicationJsonSchemaDetails
+  property_count: 1
+  slug: deel-com-benefits-legal-entities-legal-entity-id401-kplans-post-request-body-content-application-json-schema-details
+- name: Employees_getEmployeeFromOrganizationIntegratedWithExternalBenefitsVendor-v2026-01-01_Response_200
+  property_count: 16
+  slug: deel-com-employees-get-employee-from-organization-integrated-with-external-benefits-vendor-v2026-01-01-response-200
+- name: Enrollments_enrollAnEmployeeInA401KPlan-v2026-01-01_Response_200
+  property_count: 1
+  slug: deel-com-enrollments-enroll-an-employee-in-a401-kplan-v2026-01-01-response-200
+- name: Enrollments_getEnrollmentSettingsFromAnEmployeeInA401KPlan-v2026-01-01_Response_200
+  property_count: 1
+  slug: deel-com-enrollments-get-enrollment-settings-from-an-employee-in-a401-kplan-v2026-01-01-response-200
+- name: ImmigrationCase
+  property_count: 8
+  slug: deel-com-immigration-case
+- name: ImmigrationClientCasesPostRequestBodyContentApplicationJsonSchemaData
+  property_count: 0
+  slug: deel-com-immigration-client-cases-post-request-body-content-application-json-schema-data
+- name: immigration_getClientCases_Response_200
+  property_count: 4
+  slug: deel-com-immigration-get-client-cases-response-200
+- name: immigration_getWorkerCases_Response_200
+  property_count: 4
+  slug: deel-com-immigration-get-worker-cases-response-200
+- name: Immigration_listCaseInvoices-v2026-10-14_Response_200
+  property_count: 4
+  slug: deel-com-immigration-list-case-invoices-v2026-10-14-response-200
+- name: Immigration_listCaseNotes-v2026-08-10_Response_200
+  property_count: 4
+  slug: deel-com-immigration-list-case-notes-v2026-08-10-response-200
+- name: legal-entities_getIndustries_Response_200
+  property_count: 4
+  slug: deel-com-legal-entities-get-industries-response-200
+- name: LegalEntitiesIdPatchRequestBodyContentApplicationJsonSchemaData
+  property_count: 8
+  slug: deel-com-legal-entities-id-patch-request-body-content-application-json-schema-data
+- name: LegalEntitiesLegalEntityIdKybDocumentsPostRequestBodyContentMultipartFormDataSchemaData
+  property_count: 2
+  slug: deel-com-legal-entities-legal-entity-id-kyb-documents-post-request-body-content-multipart-form-data-schema-data
+- name: LegalEntitiesLegalEntityIdKybPostRequestBodyContentApplicationJsonSchemaData
+  property_count: 8
+  slug: deel-com-legal-entities-legal-entity-id-kyb-post-request-body-content-application-json-schema-data
+- name: LegalEntitiesLegalEntityIdSettingsPostRequestBodyContentApplicationJsonSchemaData
+  property_count: 2
+  slug: deel-com-legal-entities-legal-entity-id-settings-post-request-body-content-application-json-schema-data
+- name: LegalEntitiesPostRequestBodyContentApplicationJsonSchemaData
+  property_count: 6
+  slug: deel-com-legal-entities-post-request-body-content-application-json-schema-data
+- name: magic-link_createMagicLink_Response_201
+  property_count: 1
+  slug: deel-com-magic-link-create-magic-link-response-201
+- name: MagicLinkPostRequestBodyContentApplicationJsonSchemaData
+  property_count: 1
+  slug: deel-com-magic-link-post-request-body-content-application-json-schema-data
+- name: PayrollAdjustmentCreate
+  property_count: 7
+  slug: deel-com-payroll-adjustment-create
+- name: PayrollAdjustment
+  property_count: 9
+  slug: deel-com-payroll-adjustment
+- name: Payroll_getPayStubFromEmployeesFromOrganizationIntegratedWithExternalBenefitsVendor-v2026-01-01_Response_200
+  property_count: 2
+  slug: deel-com-payroll-get-pay-stub-from-employees-from-organization-integrated-with-external-benefits-vendor-v2026-01-01-response-200
+- name: Payroll_getYearToDatePay_Response_200
+  property_count: 3
+  slug: deel-com-payroll-get-year-to-date-pay-response-200
+- name: Payslip
+  property_count: 8
+  slug: deel-com-payslip
+- name: payslips_getGPWorkerPayslips_Response_200
+  property_count: 1
+  slug: deel-com-payslips-get-gpworker-payslips-response-200
+- name: Paystubs_getPaystubsFromLegalEntityIntegratedWithExternalBenefitsVendor-v2026-01-01_Response_200
+  property_count: 1
+  slug: deel-com-paystubs-get-paystubs-from-legal-entity-integrated-with-external-benefits-vendor-v2026-01-01-response-200
+- name: Plans 401K_get401KPlansForLegalEntity-v2026-01-01_Response_200
+  property_count: 1
+  slug: deel-com-plans-401-k-get401-kplans-for-legal-entity-v2026-01-01-response-200
+- name: Plans 401K_update401KPlan-v2026-01-01_Response_200
+  property_count: 1
+  slug: deel-com-plans-401-k-update401-kplan-v2026-01-01-response-200
+- name: ScreeningCreate
+  property_count: 4
+  slug: deel-com-screening-create
+- name: Screening
+  property_count: 9
+  slug: deel-com-screening
+- name: screenings_getAMLDetails_Response_200
+  property_count: 4
+  slug: deel-com-screenings-get-amldetails-response-200
+- name: ScreeningsKycExternalPostRequestBodyContentMultipartFormDataSchemaData
+  property_count: 10
+  slug: deel-com-screenings-kyc-external-post-request-body-content-multipart-form-data-schema-data
+- name: ScreeningsManualVerificationPostRequestBodyContentMultipartFormDataSchemaOperationType
+  property_count: 0
+  slug: deel-com-screenings-manual-verification-post-request-body-content-multipart-form-data-schema-operation-type
+- name: ServiceProviderConfig
+  property_count: 9
+  slug: deel-com-service-provider-config
+- name: VeriffSessionPostRequestBodyContentApplicationJsonSchemaData
+  property_count: 2
+  slug: deel-com-veriff-session-post-request-body-content-application-json-schema-data
 - name: Deel Contract
   property_count: 15
   slug: deel-contract
@@ -2594,18 +2901,18 @@ modified: '2026-09-16'
 name: Deel
 nav: Providers
 network: true
-overview: 'Deel publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 121 APIs, including Adjustments API, Candidates API, Contracts API, and 118 more. Tagged areas include Human Resources, Payroll, Global Payroll, Employer of Record, and Contractors.
+overview: 'Deel publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 121 APIs, including Candidates API, Contracts API, IT API, and 118 more. Tagged areas include Human Resources, Payroll, Global Payroll, Employer of Record, and Contractors.
 
 
-  The Deel catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+  The Deel catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Deel''s developer surface includes authentication, developer portal, documentation, getting-started guide, sandbox, engineering blog, pricing, and 28 more developer resources.'
+  Deel''s developer surface includes CLI, changelog, sandbox, signup flow, API reference, authentication, developer portal, and 63 more developer resources.'
 plans:
 - name: Deel Plans Pricing
   plan_count: 5
   slug: deel-com-plans-pricing
-random_paper: 20
+random_paper: 18
 rate_limits:
 - limit_count: 1
   name: Deel Rate Limits
@@ -2622,16 +2929,28 @@ rules:
     info: 1
     warn: 4
   slug: deel-com-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Deel API Rules
+  rule_count: 62
+  severity_counts:
+    error: 34
+    hint: 0
+    info: 1
+    warn: 27
+  slug: deel-com-rules
 score:
-  band: strong
-  composite: 61.4
+  band: exemplar
+  composite: 77.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.2
+      contribution: 1.74
       facet: regulatory
       mean: 18.8
-      score: 10.8
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: 7.07
@@ -2639,24 +2958,24 @@ score:
       mean: 7.06
       score: 77.8
       weight: 0.1
-    base: 55.52
+    base: 68.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.39
+    uncapped: 77.43
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 74.3
+    artifact_dirs: 41
+    catalog_earned: 76.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.8
+    catalog_gap: 38.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 16.0
   facets:
-    access_clarity: 40.4
-    contract_governance: 9.8
-    contract_quality: 78.1
-    developer_ergonomics: 64.3
-    discoverability: 80.0
-    operational_transparency: 45.2
+    access_clarity: 68.1
+    contract_governance: 22.0
+    contract_quality: 81.5
+    developer_ergonomics: 73.8
+    discoverability: 91.7
+    operational_transparency: 61.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -2666,21 +2985,23 @@ score:
   previous_composite: 61.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 32.3
-      total: 325
+      marker_coverage: 86.8
+      total: 121
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 77.8
@@ -2694,6 +3015,18 @@ security:
   name: Deel Domain Security
   slug: deel-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: Deel Vulnerability Disclosure
+  slug: deel-com-vulnerability-disclosure
+  summary_line: security.txt · contact published
+skill_count: 3
+skills:
+- name: deel-com-create-and-retrieve-contract
+  slug: deel-com-create-and-retrieve-contract
+- name: deel-com-manage-employee-bank-details
+  slug: deel-com-manage-employee-bank-details
+- name: deel-com-manage-webhooks
+  slug: deel-com-manage-webhooks
 slug: deel-com
 tags:
 - Human Resources
@@ -2709,5 +3042,11 @@ tags:
 - Background Checks
 - Webhook
 - IT
+- Legal
+- Work Visas
+- Legal Services
+- Employment
+- Global Mobility
+- Professional Services
 website: https://www.deel.com/
 ---

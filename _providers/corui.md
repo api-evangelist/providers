@@ -4,6 +4,6 @@ layout: provider
 name: corui
 nav: Providers
 network: true
-random_paper: 0
+random_paper: 14
 slug: corui
 ---

@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Taizen's remote Model Context Protocol server — the company's only machine-callable surface. Per the provider's own manifest it lets an agent connect once instead of wiring fifteen-plus individual MCP
@@ -164,6 +166,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/taizen-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/taizen-ai/taizen-claude-plugins
 created: '2026-07-17'
 description: 'Taizen is a managed agentic AI platform for go-to-market teams that automates win/loss analysis, competitive intelligence and sales-asset production. Its agents continuously read recorded sales calls (Gong, Fireflies, tl;dv, Granola, Genesys Cloud), CRM deal data (Salesforce, HubSpot, Attio, Clari), survey and review signal (Typeform, SurveyMonkey, G2) and existing collateral (Google Drive, SharePoint) to detect recurring objections and competitor moves, then auto-generate battlecards, rep-training drills and AI-roleplay scenarios, and deliver them into Slack. Taizen also books and runs AI-led interviews with lost buyers. Its machine surface is not a REST API but an agent surface: a remote, OAuth-protected MCP server at eu.mcp.usetaizen.com positioned as one connection in place of fifteen-plus individual MCP connectors, and a first-party open-source Claude plugin of thirty GTM Agent Skills. Backed by Techstars, the company emphasizes built-in governance, no model-vendor lock-in,
   SOC 2 / ISO 27001 / GDPR posture with an EU data region, and open sources supporting retrieval tooling on GitHub.'
@@ -180,19 +186,19 @@ network: true
 overview: 'Taizen is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Win-Loss Analysis, Competitive Intelligence, Sales Enablement, and Revenue Intelligence.
 
 
-  Taizen''s developer surface includes documentation, getting-started guide, signup flow, and 22 more developer resources.'
+  Taizen''s developer surface includes documentation, getting-started guide, signup flow, and 23 more developer resources.'
 plans:
 - name: Taizen Plans Pricing
   plan_count: 0
   slug: taizen-plans-pricing
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Taizen Rate Limits
   slug: taizen-rate-limits
 score:
   band: thin
-  composite: 31.6
+  composite: 31.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -201,9 +207,9 @@ score:
       mean: 15.1
       score: 23.5
       weight: 0.15
-    base: 30.33
+    base: 30.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.59
+    uncapped: 31.39
   coverage:
     artifact_dirs: 21
     catalog_earned: 37.0
@@ -211,12 +217,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 40.5
+    developer_ergonomics: 39.5
     discoverability: 75.0
     operational_transparency: 4.8
   previous_composite: 31.6
@@ -230,8 +236,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

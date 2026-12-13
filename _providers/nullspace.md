@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-28'
+  score: 26.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.13-215-85-171.sslip.io
@@ -156,6 +158,14 @@ common:
   title: ''
   type: Website
   url: https://ns.rocks
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.ns.rocks/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.ns.rocks/.well-known/skills/index.json
 coverage:
   checked: '2026-10-24'
   detail: The homepage renders a JavaScript SPA, preventing machine‑readable spec discovery.
@@ -202,12 +212,12 @@ overview: 'Nullspace is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Nullspace catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Nullspace''s developer surface includes changelog, authentication, pricing, getting-started guide, documentation, API reference, and 15 more developer resources.'
+  Nullspace''s developer surface includes changelog, authentication, pricing, getting-started guide, documentation, API reference, and 17 more developer resources.'
 plans:
 - name: Nullspace Plans Pricing
   plan_count: 1
   slug: nullspace-plans-pricing
-random_paper: 5
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -223,7 +233,7 @@ rules:
   slug: nullspace-rules
 score:
   band: thin
-  composite: 33.0
+  composite: 34.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -232,9 +242,9 @@ score:
       mean: 15.1
       score: 10.8
       weight: 0.15
-    base: 33.6
+    base: 34.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.96
+    uncapped: 34.02
   coverage:
     artifact_dirs: 21
     catalog_earned: 65.8
@@ -242,12 +252,12 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 25.5
     contract_governance: 22.0
     contract_quality: 34.2
-    developer_ergonomics: 40.5
+    developer_ergonomics: 45.8
     discoverability: 64.3
     operational_transparency: 21.4
   needs_work:
@@ -270,8 +280,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

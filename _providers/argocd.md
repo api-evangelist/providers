@@ -18,16 +18,17 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-28'
+  score: 23.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 47
   human_in_the_loop: 1
@@ -369,7 +371,7 @@ apis:
     question: Which notification triggers are set up?
   phrasing_ops: 3
   slug: argocd-notification-service-api
-artifact_total: 48
+artifact_total: 101
 collections:
 - collection_type: open
   name: Consolidate Services AccountService API
@@ -414,6 +416,61 @@ collections:
   name: Consolidate Services AccountService VersionService API
   slug: open-argocd-versionservice-api
 common:
+- group: design
+  href: https://artifacts.apis.io/argocd/rules/argocd-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/argocd-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/argocd/rules/argocd-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/argocd-rules.yml
+- group: design
+  href: https://artifacts.apis.io/argocd/json-ld/argocd-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/argocd-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/argocd/vocabulary/argocd-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/argocd-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/argocd/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/argocd/data-model/argocd-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/argocd-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/argocd/errors/argocd-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/argocd-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/argocd/conformance/argocd-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/argocd-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/argocd/overlays/argocd-accountservice-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/argocd-accountservice-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/argocd/hosts/argocd-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/argocd-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/argocd/vendors/argocd-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/argocd-vendors.yml
 - group: other
   href: https://artifacts.apis.io/argocd/capabilities/argocd-capability-edges.yml
   title: ''
@@ -524,10 +581,6 @@ common:
   title: ''
   type: X (Twitter)
   url: https://x.com/argoproj
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/@ArgoProj
 - group: operate
   title: ''
   type: ReleaseNotes
@@ -536,10 +589,6 @@ common:
   title: ''
   type: RoadMap
   url: https://github.com/argoproj/argo-cd/blob/master/docs/roadmap.md
-- group: docs
-  title: ''
-  type: Contribution Guide
-  url: https://argo-cd.readthedocs.io/en/stable/developer-guide/contributors-quickstart-guide/
 - group: docs
   title: ''
   type: Operator Manual
@@ -563,6 +612,14 @@ common:
   title: ''
   type: FinOps
   url: finops/argocd-finops.yml
+coverage:
+  checked: '2026-12-07'
+  detail: Only a generic swagger.json was found, but its info.title 'Consolidate Services' indicates it is not the Argo CD API spec.
+  evidence:
+  - status: 200
+    url: https://raw.githubusercontent.com/argoproj/argo-cd/master/assets/swagger.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-08'
 description: Argo CD is a declarative GitOps continuous-delivery tool for Kubernetes, part of the CNCF Graduated Argo project. The argocd-server component exposes a gRPC and REST API used by the Web UI, the argocd CLI, and CI/CD systems. APIs cover applications, projects, clusters, repositories, accounts, certificates, GPG keys, sessions, settings, and notifications. Argo CD is also a Kubernetes operator that defines first-class CRDs (Application, ApplicationSet, AppProject) — those CRDs are themselves a Kubernetes-native API. Argo CD is open-source under the Apache 2.0 license; commercial offerings are provided by third parties (notably Akuity, founded by the Argo project's creators) rather than the Argo CD project itself.
 finops:
@@ -574,6 +631,211 @@ finops:
   slug: argocd-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/argocd.png
+json_schemas:
+- name: accountAccount
+  property_count: 4
+  slug: argocd-account-account
+- name: accountAccountsList
+  property_count: 1
+  slug: argocd-account-accounts-list
+- name: accountCanIResponse
+  property_count: 1
+  slug: argocd-account-can-iresponse
+- name: accountCreateTokenRequest
+  property_count: 3
+  slug: argocd-account-create-token-request
+- name: accountCreateTokenResponse
+  property_count: 1
+  slug: argocd-account-create-token-response
+- name: accountUpdatePasswordRequest
+  property_count: 3
+  slug: argocd-account-update-password-request
+- name: ApplicationSyncRequest is a request to apply the config state to live state
+  property_count: 14
+  slug: argocd-application-application-sync-request
+- name: clusterClusterResponse
+  property_count: 0
+  slug: argocd-cluster-cluster-response
+- name: clusterSettingsPluginsResponse
+  property_count: 1
+  slug: argocd-cluster-settings-plugins-response
+- name: clusterSettings
+  property_count: 29
+  slug: argocd-cluster-settings
+- name: Response to a public key creation request
+  property_count: 2
+  slug: argocd-gpgkey-gnu-pgpublic-key-create-response
+- name: Generic (empty) response for GPG public key CRUD requests
+  property_count: 0
+  slug: argocd-gpgkey-gnu-pgpublic-key-response
+- name: notificationServiceList
+  property_count: 1
+  slug: argocd-notification-service-list
+- name: notificationTemplateList
+  property_count: 1
+  slug: argocd-notification-template-list
+- name: notificationTriggerList
+  property_count: 1
+  slug: argocd-notification-trigger-list
+- name: projectDetailedProjectsResponse
+  property_count: 4
+  slug: argocd-project-detailed-projects-response
+- name: projectProjectCreateRequest
+  property_count: 2
+  slug: argocd-project-project-create-request
+- name: projectProjectTokenCreateRequest
+  property_count: 5
+  slug: argocd-project-project-token-create-request
+- name: RepoCredsResponse is a response to most repository credentials requests
+  property_count: 0
+  slug: argocd-repocreds-repo-creds-response
+- name: repositoryManifestResponse
+  property_count: 8
+  slug: argocd-repository-manifest-response
+- name: A subset of the repository's named refs
+  property_count: 2
+  slug: argocd-repository-refs
+- name: RepoAppDetailsQuery contains query information for app details request
+  property_count: 5
+  slug: argocd-repository-repo-app-details-query
+- name: RepoAppDetailsResponse application details
+  property_count: 5
+  slug: argocd-repository-repo-app-details-response
+- name: RepoAppsResponse contains applications of specified repository
+  property_count: 1
+  slug: argocd-repository-repo-apps-response
+- name: runtimeStreamError
+  property_count: 5
+  slug: argocd-runtime-stream-error
+- name: The current user's userInfo info
+  property_count: 4
+  slug: argocd-session-get-user-info-response
+- name: sessionSessionCreateRequest
+  property_count: 3
+  slug: argocd-session-session-create-request
+- name: sessionSessionResponse
+  property_count: 1
+  slug: argocd-session-session-response
+- name: v1EventList
+  property_count: 2
+  slug: argocd-v1-event-list
+- name: 'AppProjectList is list of AppProject resources
+
+    +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object'
+  property_count: 2
+  slug: argocd-v1alpha1-app-project-list
+- name: 'AppProject provides a logical grouping of applications, providing controls for:
+
+    * where the apps may deploy to (cluster whitelist)
+
+    * what may be deployed (repository whitelist, resource whitelist/blacklist)
+
+    * who can access these applications (roles, OIDC group claims bindings)
+
+    * and what they can do (RBAC policies)
+
+    * automation access to these roles (JWT tokens)
+
+    +genclient
+
+    +genclient:noStatus
+
+    +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+    +kubebuilder:resource:path=appprojects,shortName=appproj;appprojs'
+  property_count: 3
+  slug: argocd-v1alpha1-app-project
+- name: 'Application is a definition of Application resource.
+
+    +genclient
+
+    +genclient:noStatus
+
+    +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+    +kubebuilder:resource:path=applications,shortName=app;apps
+
+    +kubebuilder:printcolumn:name="Sync Status",type=string,JSONPath=`.status.sync.status`
+
+    +kubebuilder:printcolumn:name="Health Status",type=string,JSONPath=`.status.health.status`
+
+    +kubebuilder:printcolumn:name="Revision",type=string,JSONPath=`.status.sync.revision`,priority=10
+
+    +kubebuilder:printcolumn:name="Project",type=string,JSONPath=`.spec.project`,priority=10'
+  property_count: 4
+  slug: argocd-v1alpha1-application
+- name: 'ApplicationSetList contains a list of ApplicationSet
+
+    +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+    +kubebuilder:object:root=true'
+  property_count: 2
+  slug: argocd-v1alpha1-application-set-list
+- name: 'ApplicationSet is a set of Application resources.
+
+    +genclient
+
+    +genclient:noStatus
+
+    +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+    +kubebuilder:resource:path=applicationsets,shortName=appset;appsets
+
+    +kubebuilder:subresource:status'
+  property_count: 3
+  slug: argocd-v1alpha1-application-set
+- name: 'ApplicationSetTree holds nodes which belongs to the application
+
+    Used to build a tree of an ApplicationSet and its children'
+  property_count: 1
+  slug: argocd-v1alpha1-application-set-tree
+- name: v1alpha1ApplicationSetWatchEvent
+  property_count: 2
+  slug: argocd-v1alpha1-application-set-watch-event
+- name: v1alpha1ApplicationSpec
+  property_count: 9
+  slug: argocd-v1alpha1-application-spec
+- name: v1alpha1ApplicationTree
+  property_count: 4
+  slug: argocd-v1alpha1-application-tree
+- name: v1alpha1ClusterList
+  property_count: 2
+  slug: argocd-v1alpha1-cluster-list
+- name: Cluster is the definition of a cluster resource
+  property_count: 13
+  slug: argocd-v1alpha1-cluster
+- name: GnuPGPublicKeyList is a collection of GnuPGPublicKey objects
+  property_count: 2
+  slug: argocd-v1alpha1-gnu-pgpublic-key-list
+- name: GnuPGPublicKey is a representation of a GnuPG public key
+  property_count: 6
+  slug: argocd-v1alpha1-gnu-pgpublic-key
+- name: v1alpha1RepoCredsList
+  property_count: 2
+  slug: argocd-v1alpha1-repo-creds-list
+- name: RepoCreds holds the definition for repository credentials
+  property_count: 23
+  slug: argocd-v1alpha1-repo-creds
+- name: RepositoryCertificateList is a collection of RepositoryCertificates
+  property_count: 2
+  slug: argocd-v1alpha1-repository-certificate-list
+- name: v1alpha1RepositoryList
+  property_count: 2
+  slug: argocd-v1alpha1-repository-list
+- name: Repository is a repository holding application configurations
+  property_count: 32
+  slug: argocd-v1alpha1-repository
+- name: v1alpha1RevisionMetadata
+  property_count: 7
+  slug: argocd-v1alpha1-revision-metadata
+- name: VersionMessage represents version of the Argo CD API server
+  property_count: 13
+  slug: argocd-version-version-message
+jsonld:
+- class_count: 120
+  name: Argocd Context
+  property_count: 297
+  slug: argocd-context
 layout: provider
 modified: '2026-05-19'
 name: Argo CD
@@ -582,20 +844,32 @@ network: true
 overview: 'Argo CD publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including AccountService API, ApplicationService API, ApplicationSetService API, and 24 more. Tagged areas include ArgoCD, DevOps, GitOps, Kubernetes, and Continuous Delivery.
 
 
-  The Argo CD catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Argo CD catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Argo CD''s developer surface includes authentication, changelog, CLI, support, documentation, API reference, getting-started guide, and 28 more developer resources.'
+  Argo CD''s developer surface includes authentication, changelog, CLI, support, documentation, API reference, getting-started guide, and 37 more developer resources.'
 plans:
 - name: Argo CD Plans Pricing
   plan_count: 2
   slug: argocd-plans-pricing
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 4
   name: Argo CD Rate Limits
   slug: argocd-rate-limits
 rules:
+- authorship: generated
+  effective_rule_count: 83
+  extends:
+  - spectral:oas
+  name: Argo CD API Rules
+  rule_count: 42
+  severity_counts:
+    error: 31
+    hint: 0
+    info: 1
+    warn: 10
+  slug: argocd-rules
 - authorship: generated
   effective_rule_count: 62
   extends:
@@ -610,7 +884,7 @@ rules:
   slug: argocd-spectral-rules
 score:
   band: developing
-  composite: 39.5
+  composite: 48.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -619,47 +893,58 @@ score:
       mean: 15.1
       score: 16.7
       weight: 0.15
+    - against: base
+      contribution: 4.14
+      facet: open_source
+      score: 85.0
+      weight: 0.1
     - against: peer mean
       contribution: 0.4
       facet: upsert
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 38.87
+    base: 43.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.51
+    uncapped: 48.41
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 47.0
+    artifact_dirs: 29
+    catalog_earned: 67.0
     catalog_earned_first_party: 8.0
-    catalog_gap: 68.0
+    catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.9
   facets:
     access_clarity: 17.0
-    contract_governance: 27.3
-    contract_quality: 38.9
-    developer_ergonomics: 61.9
+    contract_governance: 31.8
+    contract_quality: 53.7
+    developer_ergonomics: 64.5
     discoverability: 48.2
     operational_transparency: 40.5
+  open_source:
+    applies: true
+    score: 85.0
   previous_composite: 39.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 13
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 11.1
@@ -673,6 +958,12 @@ security:
   name: Argo CD Domain Security
   slug: argocd-domain-security
   summary_line: TLSv1.3 · HSTS
+skill_count: 2
+skills:
+- name: argocd-create-project
+  slug: argocd-create-project
+- name: argocd-create-repository
+  slug: argocd-create-repository
 slug: argocd
 tags:
 - ArgoCD

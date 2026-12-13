@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.5
-  scored_at: '2026-11-28'
+  score: 41.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 1
@@ -66,26 +68,108 @@ apis:
   baseurl_source: declared
   description: The Apps API from Mendix — 2 operation(s) for apps.
   name: Mendix Apps API
+  phrasing_intents:
+  - id: getApps
+    intent: List apps on Mendix Cloud
+    question: Which Mendix Cloud apps can I see?
+  - id: postApps
+    intent: Create a Free App
+    question: How do I spin up a new Free App environment?
+  - id: getAppsByAppId
+    intent: Get an app's details
+    question: What are the details of a specific app?
+  - id: createEnvironment
+    intent: Create an environment for an app
+    question: How do I create a new environment with its own cluster and storage?
+  - id: getEnvironments
+    intent: List an app's environments
+    question: What environments does an app have?
+  - id: getEnvironment
+    intent: Get an environment's status
+    question: Is my environment up and what is its status?
+  - id: deleteEnvironment
+    intent: Delete an environment
+    question: How do I delete an environment I no longer need?
+  - id: updateConfigurations
+    intent: Update an environment's settings
+    question: How do I change an environment's display name or replicas?
+  phrasing_ops: 12
   slug: mendix-apps-api
 - baseURL: https://deploy.mendix.com/api/1
   baseurl_source: declared
   description: The Environments API from Mendix — 8 operation(s) for environments.
   name: Mendix Environments API
+  phrasing_intents:
+  - id: getAppsByAppIdEnvironments
+    intent: List an app's environments
+    question: Which environments does my Mendix app have?
+  - id: getAppsByAppIdEnvironmentsByMode
+    intent: Get an environment's details
+    question: What is the state of my staging environment?
+  - id: postAppsByAppIdEnvironmentsByModeStart
+    intent: Start an environment
+    question: How do I start a stopped staging environment?
+  - id: getAppsByAppIdEnvironmentsByModeStartByJobId
+    intent: Check an environment start job
+    question: Did my environment start job succeed?
+  - id: postAppsByAppIdEnvironmentsByModeStop
+    intent: Stop an environment
+    question: How do I stop a staging environment?
+  - id: postAppsByAppIdEnvironmentsByModeClean
+    intent: Clean an environment's data
+    question: How do I wipe all data from a staging environment?
+  - id: getAppsByAppIdEnvironmentsByModeSettings
+    intent: Get an environment's settings
+    question: What settings are configured on my staging environment?
+  - id: postAppsByAppIdEnvironmentsByModeSettings
+    intent: Update an environment's settings
+    question: How do I change the settings of a staging environment?
+  phrasing_ops: 9
   slug: mendix-environments-api
 - baseURL: https://deploy.mendix.com/api/1
   baseurl_source: declared
   description: The Logs API from Mendix — 2 operation(s) for logs.
   name: Mendix Logs API
+  phrasing_intents:
+  - id: getAppsByAppIdEnvironmentsByModeLogsByDate
+    intent: Download app logs for a date
+    question: How do I download the app logs for a specific day?
+  - id: getAppsByAppIdEnvironmentsByModeAccessLogsByDate
+    intent: Download access logs for one date
+    question: Can I download the access logs for a single day?
+  phrasing_ops: 2
   slug: mendix-logs-api
 - baseURL: https://deploy.mendix.com/api/1
   baseurl_source: declared
   description: The Packages API from Mendix — 3 operation(s) for packages.
   name: Mendix Packages API
+  phrasing_intents:
+  - id: getAppsByAppIdEnvironmentsByModePackage
+    intent: Get the deployed package of an app environment
+    question: Which package is currently deployed to my app's production environment?
+  - id: postAppsByAppIdPackagesUpload
+    intent: Upload a deployment package
+    question: How do I upload a new deployment package for my app?
+  - id: postAppsByAppIdEnvironmentsByModeTransport
+    intent: Transport a package to an environment
+    question: How do I move a package from staging to production?
+  phrasing_ops: 3
   slug: mendix-packages-api
 - baseURL: https://deploy.mendix.com/api/1
   baseurl_source: declared
   description: The Tags API from Mendix — 1 operation(s) for tags.
   name: Mendix Tags API
+  phrasing_intents:
+  - id: getAppsByAppIdEnvironmentsByModeTags
+    intent: List tags on an app environment
+    question: What tags are applied to my production environment?
+  - id: postAppsByAppIdEnvironmentsByModeTags
+    intent: Add tags to an app environment
+    question: How do I tag a production environment?
+  - id: deleteAppsByAppIdEnvironmentsByModeTags
+    intent: Remove tags from an app environment
+    question: How do I remove tags from an environment?
+  phrasing_ops: 3
   slug: mendix-tags-api
 artifact_total: 30
 collections:
@@ -365,7 +449,7 @@ plans:
 - name: Mendix Price Estimates
   plan_count: 0
   slug: mendix-price-estimates
-random_paper: 21
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -381,7 +465,7 @@ rules:
   slug: mendix-rules
 score:
   band: strong
-  composite: 61.3
+  composite: 61.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -396,9 +480,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.01
+    base: 58.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.33
+    uncapped: 61.13
   coverage:
     artifact_dirs: 38
     catalog_earned: 68.0
@@ -406,12 +490,12 @@ score:
     catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 91.5
     contract_governance: 19.7
     contract_quality: 61.1
-    developer_ergonomics: 44.6
+    developer_ergonomics: 43.6
     discoverability: 85.7
     operational_transparency: 42.9
   jurisdiction:
@@ -436,8 +520,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.0
-  scored_at: '2026-11-28'
+  score: 38.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 83
   human_in_the_loop: 4
@@ -53,7 +55,7 @@ agentic_access:
   operation_count: 188
   slug: lichess-agentic-access
   summary_line: 188 operations · 83 acting · 4 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://lichess.org
   baseurl_source: declared
@@ -180,7 +182,7 @@ apis:
   description: Obtaining and revoking OAuth tokens. [Read about the Lichess API authentication methods and code examples](https://github.com/lichess-org/api/blob/master/example/README.md).
   name: Lichess O Auth API
   slug: lichess-oauth-api
-artifact_total: 110
+artifact_total: 113
 asyncapis:
 - description: AsyncAPI description of Lichess's streaming surface. Lichess does NOT expose its public real-time API over WebSocket; instead, streams are delivered over plain HTTPS using chunked transfer encoding, w
   name: Lichess Streaming API
@@ -328,6 +330,106 @@ collections:
   name: Lichess.org API reference
   slug: open-lichess
 common:
+- group: design
+  href: https://artifacts.apis.io/lichess/rules/lichess-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/lichess-rules.yml
+- group: design
+  href: https://artifacts.apis.io/lichess/rules/lichess-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/lichess-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/lichess/rules/lichess-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/lichess-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/lichess/vocabulary/lichess-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/lichess-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/lichess/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/lichess/data-model/lichess-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/lichess-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://github.com/lichess-org/lila/security/policy
+- group: design
+  href: https://artifacts.apis.io/lichess/errors/lichess-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/lichess-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/lichess/conformance/lichess-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/lichess-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/lichess/overlays/lichess-puzzles-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/lichess-puzzles-api-certification-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/lichess/well-known/lichess-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/lichess-www-security.txt
+- group: auth
+  href: https://artifacts.apis.io/lichess/well-known/lichess-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/lichess-security.txt
+- group: agent
+  href: https://artifacts.apis.io/lichess/well-known/lichess-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/lichess-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/lichess/hosts/lichess-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/lichess-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/lichess/integrations/lichess-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/lichess-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/lichess/vendors/lichess-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/lichess-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/lichess/packages/lichess-packages.yml
+  title: ''
+  type: Packages
+  url: packages/lichess-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://lichess.org/help/contribute
+- group: start
+  title: ''
+  type: SignUp
+  url: https://lichess.org/signup
+- group: other
+  title: ''
+  type: Leadership
+  url: https://lichess.org/team
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://lichess.org/changelog
 - group: company
   title: ''
   type: Website
@@ -607,13 +709,13 @@ modified: '2026-05-25'
 name: Lichess
 nav: Providers
 network: true
-overview: 'Lichess publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Account API, Analysis API, Board API, and 20 more. Tagged areas include Chess, Games, Open Source, Non-Profit, and Tournaments.
+overview: 'Lichess publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Account API, Analysis API, Board API, and 20 more. Tagged areas include Chess, Games, Open Source, Non-Profit, and Tournaments.
 
 
   The Lichess catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Lichess'' developer surface includes authentication, developer portal, documentation, sandbox, tooling, code examples, engineering blog, and 48 more developer resources.'
+  Lichess'' developer surface includes support, signup flow, changelog, authentication, developer portal, documentation, sandbox, and 69 more developer resources.'
 plans:
 - name: Lichess Plans Pricing
   plan_count: 2
@@ -665,7 +767,7 @@ scopes:
   summary_line: 23 scopes · authorizationCode
 score:
   band: strong
-  composite: 56.5
+  composite: 64.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -680,41 +782,48 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.44
+    base: 61.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.5
+    uncapped: 64.43
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 66.5
+    artifact_dirs: 42
+    catalog_earned: 67.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 48.5
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.9
   facets:
-    access_clarity: 36.2
-    contract_governance: 13.6
+    access_clarity: 46.8
+    contract_governance: 35.6
     contract_quality: 82.8
-    developer_ergonomics: 63.1
-    discoverability: 66.1
-    operational_transparency: 35.7
+    developer_ergonomics: 63.4
+    discoverability: 78.6
+    operational_transparency: 50.0
   previous_composite: 56.5
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 23
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -732,6 +841,14 @@ security:
   name: Lichess Vulnerability Disclosure
   slug: lichess-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 3
+skills:
+- name: lichess-create-and-join-arena-tournament
+  slug: lichess-create-and-join-arena-tournament
+- name: lichess-create-and-manage-swiss-tournament
+  slug: lichess-create-and-manage-swiss-tournament
+- name: lichess-get-user-profile
+  slug: lichess-get-user-profile
 slug: lichess
 tags:
 - Chess

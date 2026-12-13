@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -18,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -30,22 +32,23 @@ agent_readiness:
     error_semantics: verified
     event_surface_described: false
     idempotency: na
-    markdown_negotiation: true
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.5
-  scored_at: '2026-11-28'
+  score: 62.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -55,6 +58,12 @@ agentic_access:
   summary_line: 13 operations · 4 acting
 api_count: 8
 apis:
+- description: Detects VPNs, proxies and residential proxies live in the browser at the moment a user acts, using a lightweight client-side script authorized by registered origin (no API key in the script), with the
+  name: IPGeolocation.io Real-Time Proxy & VPN Detection
+  slug: ipgeolocation-real-time-proxy-and-vpn-detection
+- description: Official Model Context Protocol server, offered hosted at https://mcp.ipgeolocation.io/mcp over Streamable HTTP with an X-IPGeolocation-API-Key header, and as the local stdio npm package ipgeolocation
+  name: IPGeolocation.io MCP Server
+  slug: ipgeolocation-mcp-server
 - baseURL: https://api.ipgeolocation.io
   baseurl_source: declared
   description: API endpoint for retrieving Autonomous System Number (ASN) information associated with IPv4 addresses, IPv6 addresses, or specific ASN numbers. The response includes ASN metadata such as the ASN numbe
@@ -143,13 +152,13 @@ apis:
     question: Can I parse up to 50,000 user agent strings in one request?
   phrasing_ops: 3
   slug: ipgeolocation-user-agent-api
-artifact_total: 192
+artifact_total: 195
 collections:
 - collection_type: open
   name: 'IPGeolocation.io: Abuse Contact API'
   slug: open-ipgeolocation-abuse
 - collection_type: open
-  name: 'IPGeolocation.io: API'
+  name: 'IPGeolocation.io: ASN Lookup API'
   slug: open-ipgeolocation-asn-lookup-api
 - collection_type: open
   name: 'IPGeolocation.io: ASN Lookup API'
@@ -188,6 +197,11 @@ collections:
   name: 'IPGeolocation.io: User Agent API'
   slug: open-ipgeolocation-user-agent
 common:
+- group: other
+  href: https://artifacts.apis.io/ipgeolocation/vendors/ipgeolocation-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ipgeolocation-vendors.yml
 - group: agent
   href: https://artifacts.apis.io/ipgeolocation/skills/_index.yml
   title: ''
@@ -430,10 +444,9 @@ common:
   type: Plans
   url: plans/ipgeolocation-plans-pricing.yml
 - group: operate
-  href: https://artifacts.apis.io/ipgeolocation/rate-limits/ipgeolocation-rate-limits.yml
   title: ''
   type: RateLimits
-  url: rate-limits/ipgeolocation-rate-limits.yml
+  url: https://ipgeolocation.io/help/ipgeolocation-io-rate-limits
 - group: commercial
   href: https://artifacts.apis.io/ipgeolocation/finops/ipgeolocation-finops.yml
   title: ''
@@ -958,17 +971,21 @@ jsonld:
   property_count: 11
   slug: ipgeolocation-user-agent-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at mcp.ipgeolocation.io requiring an API key; 17 tools listed.
+  name: IPGeolocation.io MCP Server
+  slug: ipgeolocation-io-mcp-server
 modified: '2026-05-29'
 name: IPGeolocation.io
 nav: Providers
 network: true
-overview: 'IPGeolocation.io publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including ASN Lookup API, Astronomy API, IP Abuse Contact API, and 4 more. Tagged areas include IP Geolocation, IP Intelligence, IP Security, ASN Lookup, and Abuse Contact.
+overview: 'IPGeolocation.io publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including ASN Lookup API, Astronomy API, IP Abuse Contact API, and 6 more. Tagged areas include IP Geolocation, IP Intelligence, IP Security, ASN Lookup, and Abuse Contact.
 
 
   The IPGeolocation.io catalog on APIs.io includes 8 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  IPGeolocation.io''s developer surface includes CLI, support, getting-started guide, authentication, engineering blog, documentation, pricing, and 52 more developer resources.'
+  IPGeolocation.io''s developer surface includes CLI, support, getting-started guide, authentication, engineering blog, documentation, pricing, and 53 more developer resources.'
 plans:
 - name: IPGeolocation.io Plans Pricing
   plan_count: 12
@@ -976,9 +993,9 @@ plans:
 - name: IPGeolocation.io Price Estimates
   plan_count: 0
   slug: ipgeolocation-price-estimates
-random_paper: 11
+random_paper: 17
 rate_limits:
-- limit_count: 4
+- limit_count: 2
   name: IPGeolocation.io Rate Limits
   slug: ipgeolocation-rate-limits
 rules:
@@ -1006,7 +1023,7 @@ rules:
   slug: ipgeolocation-rules
 score:
   band: strong
-  composite: 64.7
+  composite: 64.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1015,34 +1032,34 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 64.15
+    base: 64.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.68
+    uncapped: 64.89
   coverage:
-    artifact_dirs: 39
-    catalog_earned: 87.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 28.0
+    artifact_dirs: 40
+    catalog_earned: 88.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 26.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.3
+  delta: -0.1
   facets:
     access_clarity: 68.1
-    contract_governance: 45.5
-    contract_quality: 69.5
-    developer_ergonomics: 76.8
-    discoverability: 89.3
-    operational_transparency: 26.2
-  previous_composite: 62.4
+    contract_governance: 35.6
+    contract_quality: 75.6
+    developer_ergonomics: 72.7
+    discoverability: 90.0
+    operational_transparency: 31.0
+  previous_composite: 65.0
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 7
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
@@ -1054,8 +1071,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

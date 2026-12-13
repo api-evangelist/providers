@@ -16,12 +16,12 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: false
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.8
-  scored_at: '2026-11-28'
+  score: 6.9
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: A simple API for adding long-term memory to your LLM stack. Structured storage, semantic recall, and persistent context, not another vector database.
@@ -146,7 +145,7 @@ overview: 'maindex-io is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
 
   maindex-io''s developer surface includes support, documentation, pricing, and 13 more developer resources.'
-random_paper: 15
+random_paper: 23
 score:
   band: emerging
   composite: 19.7
@@ -191,8 +190,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

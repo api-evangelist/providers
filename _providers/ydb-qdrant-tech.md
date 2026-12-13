@@ -14,15 +14,16 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: documented
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: verified
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 60.9
-  scored_at: '2026-11-28'
+  score: 63.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -104,8 +106,13 @@ apis:
   description: Public pet pack submission workflow.
   name: ydb-qdrant-tech Submissions API
   slug: ydb-qdrant-tech-submissions-api
-artifact_total: 45
+artifact_total: 44
 common:
+- group: other
+  href: https://artifacts.apis.io/ydb-qdrant-tech/capabilities/ydb-qdrant-tech-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ydb-qdrant-tech-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/ydb-qdrant-tech/agentic-access/ydb-qdrant-tech-agentic-access.yml
   title: ''
@@ -252,6 +259,10 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/ydb-qdrant-tech-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://ydb-qdrant.tech/.well-known/agent-skills/index.json
 created: '2026-10-30'
 description: YDB-Qdrant provides a Qdrant‑compatible vector search API built on YDB, offering exact top‑k search over a single‑table layout via a REST interface and a Node.js library. It enables developers to store and query high‑dimensional vectors without managing a separate vector database cluster, includes free self‑hosted packages, and integrates with YDB’s scalable storage. The service features open‑source SDKs, Docker images, and comprehensive documentation for quick integration.
 image: https://ydb-qdrant.tech/assets/preview.png
@@ -351,7 +362,7 @@ overview: 'ydb-qdrant-tech publishes 3 API contracts, indexed on the [APIs.io](h
   The ydb-qdrant-tech catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ydb-qdrant-tech''s developer surface includes authentication, documentation, API reference, support, pricing, and 26 more developer resources.'
+  ydb-qdrant-tech''s developer surface includes authentication, documentation, API reference, support, pricing, and 28 more developer resources.'
 plans:
 - name: ydb-qdrant-tech Plans Pricing
   plan_count: 0
@@ -374,21 +385,16 @@ rules:
     info: 2
     warn: 1
   slug: ydb-qdrant-tech-rules
-scopes:
-- name: ydb-qdrant-tech Scopes
-  scope_count: 0
-  slug: ydb-qdrant-tech-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 50.8
+  composite: 49.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: -0.06
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 14.7
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -396,22 +402,22 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 47.86
+    base: 47.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.79
+    uncapped: 49.06
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 21.3
     contract_governance: 22.0
     contract_quality: 69.1
-    developer_ergonomics: 56.4
+    developer_ergonomics: 55.1
     discoverability: 90.0
     operational_transparency: 26.2
   needs_work:
@@ -436,9 +442,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 14.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

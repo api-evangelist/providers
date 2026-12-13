@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 38.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'OptionsBell API as documented publicly: 30 operations. Contract generated from the documentation by API Evangelist (2026-11-20); not the provider''s own document.'
@@ -52,6 +54,11 @@ asyncapis:
   name: Optionsbell Com Webhooks
   slug: optionsbell-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/optionsbell-com/capabilities/optionsbell-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/optionsbell-com-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/optionsbell-com/rules/optionsbell-com-rules.yml
   title: ''
@@ -159,8 +166,8 @@ overview: 'OptionsBell is listed with 1 API on the [APIs.io](https://apis.io/) n
   The OptionsBell catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  OptionsBell''s developer surface includes engineering blog, API reference, and 14 more developer resources.'
-random_paper: 25
+  OptionsBell''s developer surface includes engineering blog, API reference, and 15 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -185,11 +192,11 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 25.67
+    base: 25.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.2
+    uncapped: 26.16
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 54.8
     catalog_earned_first_party: 0.0
     catalog_gap: 60.3
@@ -200,7 +207,7 @@ score:
     access_clarity: 17.0
     contract_governance: 35.6
     contract_quality: 30.7
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 75.0
     operational_transparency: 7.1
   needs_work:
@@ -227,8 +234,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-28'
+  score: 29.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 0
@@ -57,91 +59,340 @@ apis:
   baseurl_source: declared
   description: The Accounts API from Xflow — 4 operation(s) for accounts.
   name: Xflow Accounts API
+  phrasing_intents:
+  - id: ListAccounts
+    intent: List accounts
+    question: Which accounts have been created in the last month?
+  - id: CreateAccount
+    intent: Create an account
+    question: How do I create a new user account?
+  - id: RetrieveAccount
+    intent: Get an account
+    question: What are the details of a specific account?
+  - id: UpdateAccount
+    intent: Update an account
+    question: How do I change the nickname on an existing account?
+  - id: ActivateAccount
+    intent: Activate an account
+    question: How do I activate a deactivated account?
+  - id: DeactivateAccount
+    intent: Deactivate an account
+    question: How do I deactivate an account?
+  phrasing_ops: 6
   slug: xflow-accounts-api
 - baseURL: https://api.xflowpay.com
   baseurl_source: declared
   description: The Addresses API from Xflow — 2 operation(s) for addresses.
   name: Xflow Addresses API
+  phrasing_intents:
+  - id: ListAddresses
+    intent: List payout addresses
+    question: Which payout addresses have I created?
+  - id: CreateAddress
+    intent: Create a payout address
+    question: How do I add a bank account as a payout address?
+  - id: RetrieveAddress
+    intent: Get a payout address
+    question: What are the details of one payout address?
+  - id: UpdateAddress
+    intent: Update a payout address
+    question: How do I change the metadata on an address?
+  phrasing_ops: 4
   slug: xflow-addresses-api
 - baseURL: https://api.xflowpay.com
   baseurl_source: declared
   description: The Balance API from Xflow — 2 operation(s) for balance.
   name: Xflow Balance API
+  phrasing_intents:
+  - id: RetrieveBalance
+    intent: Get a single account's balance
+    question: What is the current balance of one account?
+  - id: RetrieveAggregateBalance
+    intent: Get the total balance across accounts
+    question: What is the combined balance across all my accounts?
+  phrasing_ops: 2
   slug: xflow-balance-api
 - baseURL: https://api.xflowpay.com
   baseurl_source: declared
   description: The Deposits API from Xflow — 2 operation(s) for deposits.
   name: Xflow Deposits API
+  phrasing_intents:
+  - id: ListDeposits
+    intent: List deposits
+    question: Which deposits have been made into my account?
+  - id: CreateDeposit
+    intent: Record a deposit
+    question: How do I record a deposit into an account?
+  - id: RetrieveDeposit
+    intent: Get a deposit
+    question: What are the details of one deposit?
+  - id: UpdateDeposit
+    intent: Update a deposit
+    question: Can I change the metadata on a deposit?
+  phrasing_ops: 4
   slug: xflow-deposits-api
 - baseURL: https://api.xflowpay.com
   baseurl_source: declared
   description: The Events API from Xflow — 2 operation(s) for events.
   name: Xflow Events API
+  phrasing_intents:
+  - id: ListEvents
+    intent: List events
+    question: What happened in my account last week?
+  - id: RetrieveEvent
+    intent: Get an event
+    question: What exactly happened in a particular event?
+  phrasing_ops: 2
   slug: xflow-events-api
 - baseURL: https://api.xflowpay.com
   baseurl_source: declared
   description: The Files API from Xflow — 3 operation(s) for files.
   name: Xflow Files API
+  phrasing_intents:
+  - id: ListFiles
+    intent: List uploaded files
+    question: Which files have I uploaded to Xflow?
+  - id: CreateFile
+    intent: Upload a file
+    question: How do I upload a document to Xflow?
+  - id: RetrieveFile
+    intent: Get a file's details
+    question: What are the details of a specific file?
+  - id: UpdateFile
+    intent: Update a file's metadata
+    question: Can I add metadata to a file I already uploaded?
+  - id: DownloadFile
+    intent: Download a file
+    question: How do I download an uploaded file?
+  phrasing_ops: 5
   slug: xflow-files-api
 - baseURL: https://api.xflowpay.com
   baseurl_source: declared
   description: The Payments API from Xflow — 2 operation(s) for payments.
   name: Xflow Payments API
+  phrasing_intents:
+  - id: ListPayments
+    intent: List payments
+    question: Which payments have been made in a given currency?
+  - id: RetrievePayment
+    intent: Get a payment
+    question: What are the details of one payment?
+  phrasing_ops: 2
   slug: xflow-payments-api
 - baseURL: https://api.xflowpay.com
   baseurl_source: declared
   description: The Payouts API from Xflow — 2 operation(s) for payouts.
   name: Xflow Payouts API
+  phrasing_intents:
+  - id: ListPayouts
+    intent: List payouts
+    question: Which payouts have been sent to a particular account?
+  - id: RetrievePayout
+    intent: Get a payout
+    question: What are the details of one payout?
+  - id: UpdatePayout
+    intent: Update a payout's metadata
+    question: Can I add metadata to an existing payout?
+  phrasing_ops: 3
   slug: xflow-payouts-api
 - baseURL: https://api.xflowpay.com
   baseurl_source: declared
   description: The Persons API from Xflow — 2 operation(s) for persons.
   name: Xflow Persons API
+  phrasing_intents:
+  - id: ListPersons
+    intent: List persons on an account
+    question: Who are the people on my account?
+  - id: CreatePerson
+    intent: Add a person to an account
+    question: How do I add a director to my account?
+  - id: RetrievePerson
+    intent: Get a person's details
+    question: What are the details of a specific person?
+  - id: UpdatePerson
+    intent: Update a person's details
+    question: Can I change a person's name or relationship?
+  - id: DeletePerson
+    intent: Delete a person
+    question: Is there a way to delete a person record?
+  phrasing_ops: 5
   slug: xflow-persons-api
 - baseURL: https://api.xflowpay.com
   baseurl_source: declared
   description: The Quotes API from Xflow — 1 operation(s) for quotes.
   name: Xflow Quotes API
+  phrasing_intents:
+  - id: RetrieveQuote
+    intent: Get a supporting quote for a transfer
+    question: What price does Xflow give me for a currency transfer?
+  phrasing_ops: 1
   slug: xflow-quotes-api
 - baseURL: https://api.xflowpay.com
   baseurl_source: declared
   description: The Receivables API from Xflow — 5 operation(s) for receivables.
   name: Xflow Receivables API
+  phrasing_intents:
+  - id: ListReceivables
+    intent: List receivables
+    question: Which receivables are outstanding in my account?
+  - id: CreateReceivable
+    intent: Create a receivable
+    question: How do I create a receivable for a customer?
+  - id: RetrieveReceivable
+    intent: Get a receivable
+    question: What are the details of one receivable?
+  - id: UpdateReceivable
+    intent: Update a receivable
+    question: Can I change the amount or currency of an existing receivable?
+  - id: ConfirmReceivable
+    intent: Confirm a receivable
+    question: How do I confirm the details of a receivable?
+  - id: CancelReceivable
+    intent: Cancel a receivable
+    question: Can I cancel a receivable that hasn't been confirmed yet?
+  - id: ReconcileReceivable
+    intent: Reconcile a receivable
+    question: How do I reconcile a receivable once payment is received?
+  phrasing_ops: 7
   slug: xflow-receivables-api
 - baseURL: https://api.xflowpay.com
   baseurl_source: declared
   description: The Transfers API from Xflow — 2 operation(s) for transfers.
   name: Xflow Transfers API
+  phrasing_intents:
+  - id: ListTransfers
+    intent: List transfers
+    question: Which transfers have been made to a particular account?
+  - id: CreateTransfer
+    intent: Send a transfer
+    question: How do I send money from one account to another?
+  - id: RetrieveTransfer
+    intent: Get a transfer
+    question: What are the details of a specific transfer?
+  - id: UpdateTransfer
+    intent: Update a transfer
+    question: Can I change the description of a transfer after creating it?
+  phrasing_ops: 4
   slug: xflow-transfers-api
 - baseURL: https://api.xflowpay.com
   baseurl_source: declared
   description: The Account Settings API from Xflow — 3 operation(s) for account settings.
   name: Xflow Account Settings API
+  phrasing_intents:
+  - id: ListAccountSettings
+    intent: List account settings for a user or platform
+    question: Which payout settings are configured for my user account?
+  - id: ListAccountSettingsConnected
+    intent: List account settings for connected users
+    question: What account settings do the connected users of my platform have?
+  - id: RetrieveAccountSetting
+    intent: Get one account setting
+    question: What are the details of a specific account setting?
+  - id: UpdateAccountSetting
+    intent: Update an account setting
+    question: How do I change the payout settings on an account?
+  phrasing_ops: 4
   slug: xflow-account-settings-api
 - baseURL: https://api.xflowpay.com
   baseurl_source: declared
   description: The Balance Transactions API from Xflow — 2 operation(s) for balance transactions.
   name: Xflow Balance Transactions API
+  phrasing_intents:
+  - id: ListBalanceTransactions
+    intent: List balance transactions
+    question: How do I see all my balance transactions?
+  - id: RetrieveBalanceTransaction
+    intent: Get a balance transaction
+    question: How do I look up one balance transaction?
+  phrasing_ops: 2
   slug: xflow-balance-transactions-api
 - baseURL: https://api.xflowpay.com
   baseurl_source: declared
   description: The Exchange Rates API from Xflow — 2 operation(s) for exchange rates.
   name: Xflow Exchange Rates API
+  phrasing_intents:
+  - id: ListExchangeRates
+    intent: List currency exchange rates
+    question: What is the exchange rate between two currencies?
+  - id: RetrieveExchangeRate
+    intent: Get one exchange rate
+    question: How do I check a single exchange rate?
+  phrasing_ops: 2
   slug: xflow-exchange-rates-api
 - baseURL: https://api.xflowpay.com
   baseurl_source: declared
   description: The Fee Plans API from Xflow — 2 operation(s) for fee plans.
   name: Xflow Fee Plans API
+  phrasing_intents:
+  - id: ListFeePlans
+    intent: List fee plans
+    question: Which fee plans apply to a given account?
+  - id: CreateFeePlan
+    intent: Create a fee plan
+    question: How do I set a deposit fee for an account?
+  - id: RetrieveFeePlan
+    intent: Get a fee plan
+    question: What deposit and payout fees are on a specific plan?
+  - id: UpdateFeePlan
+    intent: Update a fee plan
+    question: Can I change the metadata on an existing fee plan?
+  phrasing_ops: 4
   slug: xflow-fee-plans-api
 - baseURL: https://api.xflowpay.com
   baseurl_source: declared
   description: The Payment Links API from Xflow — 6 operation(s) for payment links.
   name: Xflow Payment Links API
+  phrasing_intents:
+  - id: ListPaymentLinks
+    intent: List payment links
+    question: Which payment links have I created?
+  - id: CreatePaymentLink
+    intent: Create a payment link
+    question: How do I create a payment link for a receivable?
+  - id: RetrievePaymentLink
+    intent: Get a payment link
+    question: What is the status of a payment link?
+  - id: UpdatePaymentLink
+    intent: Update a payment link
+    question: Can I change the metadata on an existing payment link?
+  - id: ActivatePaymentLink
+    intent: Activate a payment link
+    question: How do I make a payment link active?
+  - id: DeactivatePaymentLink
+    intent: Deactivate a payment link
+    question: Can I deactivate a payment link I no longer need?
+  - id: ExpirePaymentLink
+    intent: Expire a payment link
+    question: How do I make a payment link expire before its date?
+  - id: ExtendPaymentLink
+    intent: Extend a payment link's expiry
+    question: Can I extend the expiry date of a payment link?
+  phrasing_ops: 8
   slug: xflow-payment-links-api
 - baseURL: https://api.xflowpay.com
   baseurl_source: declared
   description: The Webhook Endpoints API from Xflow — 4 operation(s) for webhook endpoints.
   name: Xflow Webhook Endpoints API
+  phrasing_intents:
+  - id: ListWebhookEndpoints
+    intent: List webhook endpoints
+    question: Which webhook endpoints have I set up?
+  - id: CreateWebhookEndpoint
+    intent: Create a webhook endpoint
+    question: How do I receive payment events at my own URL?
+  - id: RetrieveWebhookEndpoint
+    intent: Get a webhook endpoint
+    question: What URL and events does a specific webhook endpoint use?
+  - id: UpdateWebhookEndpoint
+    intent: Update a webhook endpoint
+    question: Can I change the URL of an existing webhook endpoint?
+  - id: ActivateWebhookEndpoint
+    intent: Activate a webhook endpoint
+    question: How do I turn a deactivated webhook endpoint back on?
+  - id: DeactivateWebhookEndpoint
+    intent: Deactivate a webhook endpoint
+    question: How do I stop a webhook from sending events?
+  phrasing_ops: 6
   slug: xflow-webhook-endpoints-api
 artifact_total: 47
 asyncapis:
@@ -425,7 +676,7 @@ plans:
 - name: Xflow Price Estimates
   plan_count: 0
   slug: xflow-price-estimates
-random_paper: 14
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 111
@@ -441,7 +692,7 @@ rules:
   slug: xflow-rules
 score:
   band: strong
-  composite: 58.9
+  composite: 58.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -456,9 +707,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.33
+    base: 58.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.91
+    uncapped: 58.55
   coverage:
     artifact_dirs: 38
     catalog_earned: 56.5
@@ -466,12 +717,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
     contract_quality: 61.4
-    developer_ergonomics: 75.6
+    developer_ergonomics: 73.8
     discoverability: 73.2
     operational_transparency: 11.9
   jurisdiction:
@@ -498,8 +749,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 21.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.0
-  scored_at: '2026-11-28'
+  score: 9.2
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 4
 common:
@@ -115,6 +117,7 @@ common:
   type: Blog
   url: https://zornade.com/blog
 - group: docs
+  href: https://app.zornade.com/api/?ref=footer_developer-api_reference
   title: ''
   type: APIReference
   url: https://app.zornade.com/api/?utm_source=zornade.com&utm_medium=internal_nav&utm_campaign=footer_developer&utm_content=api_reference&ref=footer_developer-api_reference
@@ -157,6 +160,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/zornade-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zornade/zornade-mcp
 created: '2026-10-31'
 description: Zornade is an Italian provider of territorial data, offering access to cadastral information and a suite of 19 data blocks sourced from over 15 official registries. Through its APIs and ready-to-use maps, it serves approximately 85 million parcels, enabling developers to integrate comprehensive land and property data into applications for analytics, visualization, and services across Italy.
 image: https://zornade.com/ogimage.jpg
@@ -168,15 +175,15 @@ network: true
 overview: 'zornade-com is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data, GIS, Italy, and Land Registry.
 
 
-  zornade-com''s developer surface includes authentication, pricing, documentation, engineering blog, API reference, and 19 more developer resources.'
+  zornade-com''s developer surface includes authentication, pricing, documentation, engineering blog, API reference, and 20 more developer resources.'
 plans:
 - name: zornade-com Plans Pricing
   plan_count: 4
   slug: zornade-com-plans-pricing
-random_paper: 1
+random_paper: 27
 score:
   band: thin
-  composite: 30.4
+  composite: 31.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -185,9 +192,9 @@ score:
       mean: 15.1
       score: 25.5
       weight: 0.15
-    base: 28.81
+    base: 29.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.37
+    uncapped: 31.47
   coverage:
     artifact_dirs: 17
     catalog_earned: 39.0
@@ -195,12 +202,12 @@ score:
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 35.7
+    developer_ergonomics: 41.2
     discoverability: 66.1
     operational_transparency: 14.3
   jurisdiction:
@@ -226,8 +233,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
+  score: 1.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The Mailchimp Open Commerce (Reaction Commerce) GraphQL API — a modular, plugin-based headless commerce API covering carts, orders, catalogs, shops, accounts, surcharges and more. Self-hosted; a local
@@ -161,10 +163,10 @@ overview: 'Reaction Commerce is listed with 1 API on the [APIs.io](https://apis.
 
 
   Reaction Commerce''s developer surface includes documentation, API reference, getting-started guide, sandbox, CLI, and 18 more developer resources.'
-random_paper: 25
+random_paper: 5
 score:
-  band: thin
-  composite: 28.4
+  band: emerging
+  composite: 22.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -174,13 +176,13 @@ score:
       score: 11.8
       weight: 0.15
     - against: base
-      contribution: 7.9
+      contribution: 8.57
       facet: open_source
       score: 100.0
       weight: 0.1
-    base: 21.04
+    base: 14.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.44
+    uncapped: 22.37
   coverage:
     artifact_dirs: 11
     catalog_earned: 37.0
@@ -188,12 +190,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -6.0
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 50.0
+    developer_ergonomics: 16.3
     discoverability: 73.2
     operational_transparency: 28.6
   open_source:
@@ -207,9 +209,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

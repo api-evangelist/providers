@@ -17,12 +17,14 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.4
-  scored_at: '2026-11-28'
+  score: 38.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -60,63 +63,225 @@ apis:
   baseurl_source: declared
   description: Cards saved against a customer for recurring or one-click charges.
   name: Culqi Cards API
+  phrasing_intents:
+  - id: createCard
+    intent: Save a card to a customer
+    question: How do I store a card token so I can charge the card later?
+  - id: listCards
+    intent: List stored cards
+    question: Which cards have I stored for my customers?
+  - id: getCard
+    intent: Retrieve a saved card
+    question: What card details are stored for a customer?
+  - id: updateCard
+    intent: Replace a saved card's token
+    question: Can I swap the card token on a saved card?
+  - id: deleteCard
+    intent: Remove a saved card
+    question: How do I remove a card from a customer's saved cards?
+  phrasing_ops: 5
   slug: culqi-cards-api
 - baseURL: https://secure.culqi.com/v2
   baseurl_source: declared
   description: One-time charges (cargos) against a token or saved card.
   name: Culqi Charges API
+  phrasing_intents:
+  - id: createCharge
+    intent: Charge a card or Yape
+    question: How do I charge a customer's card or Yape payment?
+  - id: listCharges
+    intent: List charges
+    question: Which charges have been processed on my account?
+  - id: getCharge
+    intent: Retrieve a charge
+    question: What are the details of a specific charge?
+  - id: updateCharge
+    intent: Update a charge's metadata
+    question: Can I attach extra metadata to a charge?
+  - id: captureCharge
+    intent: Capture a pre-authorized charge
+    question: How do I capture a charge that was authorized but not yet captured?
+  phrasing_ops: 5
   slug: culqi-charges-api
 - baseURL: https://secure.culqi.com/v2
   baseurl_source: declared
   description: Stored customer (cliente) profiles.
   name: Culqi Customers API
+  phrasing_intents:
+  - id: createCustomer
+    intent: Create a customer
+    question: How do I add a new customer to my store?
+  - id: listCustomers
+    intent: List customers
+    question: How do I see all my customers?
+  - id: getCustomer
+    intent: Retrieve a customer
+    question: How do I look up a customer by ID?
+  - id: updateCustomer
+    intent: Update a customer
+    question: How do I change a customer's address or phone number?
+  - id: deleteCustomer
+    intent: Delete a customer
+    question: How do I remove a customer from my store?
+  phrasing_ops: 5
   slug: culqi-customers-api
 - baseURL: https://secure.culqi.com/v2
   baseurl_source: declared
   description: Webhook event objects representing account activity.
   name: Culqi Events API
+  phrasing_intents:
+  - id: listEvents
+    intent: List account events
+    question: Which events like charge creation or order status changes have been delivered to my webhooks?
+  - id: getEvent
+    intent: Retrieve a webhook event
+    question: What happened in a specific event that was delivered to my webhook?
+  phrasing_ops: 2
   slug: culqi-events-api
 - baseURL: https://secure.culqi.com/v2
   baseurl_source: declared
   description: Card BIN / IIN metadata lookup.
   name: Culqi Iins API
+  phrasing_intents:
+  - id: getIin
+    intent: Look up card IIN metadata
+    question: Which card brand, type and country does a BIN belong to?
+  phrasing_ops: 1
   slug: culqi-iins-api
 - baseURL: https://secure.culqi.com/v2
   baseurl_source: declared
   description: Payment orders for PagoEfectivo (CIP) and bank-transfer / cash-agent flows.
   name: Culqi Orders API
+  phrasing_intents:
+  - id: createOrder
+    intent: Create a payment order
+    question: How do I create an order for a customer to pay later by bank transfer?
+  - id: listOrders
+    intent: List payment orders
+    question: Which payment orders have I created?
+  - id: getOrder
+    intent: Retrieve a payment order
+    question: What are the details of one of my payment orders?
+  - id: updateOrder
+    intent: Update an order's metadata
+    question: Can I attach extra metadata to an order?
+  - id: deleteOrder
+    intent: Delete a payment order
+    question: How do I cancel a payment order before it is paid?
+  - id: confirmOrder
+    intent: Confirm an order and generate its payment instrument
+    question: How do I generate a PagoEfectivo CIP for an order?
+  phrasing_ops: 6
   slug: culqi-orders-api
 - baseURL: https://secure.culqi.com/v2
   baseurl_source: declared
   description: Recurring-billing plan definitions.
   name: Culqi Plans API
+  phrasing_intents:
+  - id: createPlan
+    intent: Create a billing plan
+    question: How do I set up a monthly subscription plan?
+  - id: listPlans
+    intent: List billing plans
+    question: Which billing plans have I defined?
+  - id: getPlan
+    intent: Retrieve a billing plan
+    question: What interval and amount does a plan charge?
+  - id: updatePlan
+    intent: Update a billing plan
+    question: Can I change the amount or interval of an existing plan?
+  - id: deletePlan
+    intent: Delete a billing plan
+    question: How do I remove a billing plan?
+  phrasing_ops: 5
   slug: culqi-plans-api
 - baseURL: https://secure.culqi.com/v2
   baseurl_source: declared
   description: Full or partial refunds (devoluciones) of a charge.
   name: Culqi Refunds API
+  phrasing_intents:
+  - id: createRefund
+    intent: Refund a charge
+    question: How do I refund part of a customer's charge?
+  - id: listRefunds
+    intent: List refunds
+    question: Which refunds have I issued?
+  - id: getRefund
+    intent: Get a refund
+    question: What is the status of a refund I issued?
+  - id: updateRefund
+    intent: Update a refund's metadata
+    question: Can I add notes to a refund after issuing it?
+  phrasing_ops: 4
   slug: culqi-refunds-api
 - baseURL: https://secure.culqi.com/v2
   baseurl_source: declared
   description: Subscriptions linking a saved card to a plan.
   name: Culqi Subscriptions API
+  phrasing_intents:
+  - id: createSubscription
+    intent: Subscribe a card to a plan
+    question: How do I charge a customer's saved card on a recurring plan?
+  - id: listSubscriptions
+    intent: List subscriptions
+    question: Which subscriptions are active on my account?
+  - id: getSubscription
+    intent: Retrieve a subscription
+    question: What are the details of one subscription?
+  - id: updateSubscription
+    intent: Update a subscription
+    question: Can I change metadata on an existing subscription?
+  - id: deleteSubscription
+    intent: Cancel a subscription
+    question: How do I cancel a customer's subscription?
+  phrasing_ops: 5
   slug: culqi-subscriptions-api
 - baseURL: https://secure.culqi.com/v2
   baseurl_source: declared
   description: Client-side tokenization of card and Yape credentials on the secure host.
   name: Culqi Tokens API
+  phrasing_intents:
+  - id: createToken
+    intent: Tokenize a card
+    question: How do I turn a card number into a token for charging?
+  - id: listTokens
+    intent: List stored tokens
+    question: Which card and Yape tokens have I stored?
+  - id: createYapeToken
+    intent: Tokenize a Yape payment
+    question: Can I tokenize a Yape approval code for a charge?
+  - id: getToken
+    intent: Retrieve a token
+    question: What card or Yape token is this?
+  - id: updateToken
+    intent: Update a token's metadata
+    question: Can I attach metadata to an existing token?
+  phrasing_ops: 5
   slug: culqi-tokens-api
 - baseURL: https://secure.culqi.com/v2
   baseurl_source: declared
   description: Settlement transfers (abonos) paid out to the merchant.
   name: Culqi Transfers API
+  phrasing_intents:
+  - id: listTransfers
+    intent: List settlement transfers
+    question: Which settlement transfers have been paid out to my bank account?
+  - id: getTransfer
+    intent: Retrieve a settlement transfer
+    question: What are the details of one settlement transfer?
+  phrasing_ops: 2
   slug: culqi-transfers-api
-- baseURL: https://secure.culqi.com/v2
+- baseURL: https://api.culqi.com/v2
   baseurl_source: declared
   description: 3-D Secure charge confirmation on the secure host.
   name: Culqi 3 DS API
+  phrasing_intents:
+  - id: confirmCharge
+    intent: Confirm a 3D Secure charge
+    question: How do I confirm a cardholder's 3D Secure authentication?
+  phrasing_ops: 1
   slug: culqi-3-ds-api
-artifact_total: 51
+artifact_total: 87
 asyncapis:
 - description: ''
   name: Culqi Events Webhooks
@@ -195,6 +360,36 @@ collections:
   name: Culqi API v2 3DS Transfers API
   slug: open-culqi-transfers-api
 common:
+- group: design
+  href: https://artifacts.apis.io/culqi/rules/culqi-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/culqi-rules.yml
+- group: design
+  href: https://artifacts.apis.io/culqi/json-ld/culqi-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/culqi-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/culqi/vocabulary/culqi-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/culqi-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/culqi/hosts/culqi-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/culqi-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/culqi/integrations/culqi-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/culqi-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/culqi/vendors/culqi-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/culqi-vendors.yml
 - group: other
   href: https://artifacts.apis.io/culqi/capabilities/culqi-capability-edges.yml
   title: ''
@@ -345,11 +540,6 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/culqi-mcp.yml
-- group: agent
-  href: https://artifacts.apis.io/culqi/llms/culqi-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/culqi-llms.txt
 - group: other
   href: https://artifacts.apis.io/culqi/overlays/culqi-openapi-overlay.yaml
   title: ''
@@ -421,6 +611,117 @@ finops:
   slug: culqi-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/culqi.png
+json_schemas:
+- name: CardList
+  property_count: 3
+  slug: culqi-card-list
+- name: Card
+  property_count: 6
+  slug: culqi-card
+- name: ChargeList
+  property_count: 3
+  slug: culqi-charge-list
+- name: Charge
+  property_count: 12
+  slug: culqi-charge
+- name: ConfirmOrderRequest
+  property_count: 1
+  slug: culqi-confirm-order-request
+- name: ConfirmRequest
+  property_count: 2
+  slug: culqi-confirm-request
+- name: CreateCardRequest
+  property_count: 4
+  slug: culqi-create-card-request
+- name: CreateChargeRequest
+  property_count: 9
+  slug: culqi-create-charge-request
+- name: CreateCustomerRequest
+  property_count: 8
+  slug: culqi-create-customer-request
+- name: CreateOrderRequest
+  property_count: 8
+  slug: culqi-create-order-request
+- name: CreatePlanRequest
+  property_count: 7
+  slug: culqi-create-plan-request
+- name: CreateRefundRequest
+  property_count: 4
+  slug: culqi-create-refund-request
+- name: CreateSubscriptionRequest
+  property_count: 4
+  slug: culqi-create-subscription-request
+- name: CreateTokenRequest
+  property_count: 6
+  slug: culqi-create-token-request
+- name: CreateYapeTokenRequest
+  property_count: 4
+  slug: culqi-create-yape-token-request
+- name: CustomerList
+  property_count: 3
+  slug: culqi-customer-list
+- name: Customer
+  property_count: 8
+  slug: culqi-customer
+- name: Deleted
+  property_count: 3
+  slug: culqi-deleted
+- name: EventList
+  property_count: 3
+  slug: culqi-event-list
+- name: Event
+  property_count: 5
+  slug: culqi-event
+- name: Iin
+  property_count: 7
+  slug: culqi-iin
+- name: MetadataUpdate
+  property_count: 1
+  slug: culqi-metadata-update
+- name: OrderList
+  property_count: 3
+  slug: culqi-order-list
+- name: Order
+  property_count: 10
+  slug: culqi-order
+- name: PlanList
+  property_count: 3
+  slug: culqi-plan-list
+- name: Plan
+  property_count: 9
+  slug: culqi-plan
+- name: RefundList
+  property_count: 3
+  slug: culqi-refund-list
+- name: Refund
+  property_count: 7
+  slug: culqi-refund
+- name: SubscriptionList
+  property_count: 3
+  slug: culqi-subscription-list
+- name: Subscription
+  property_count: 8
+  slug: culqi-subscription
+- name: TokenList
+  property_count: 3
+  slug: culqi-token-list
+- name: Token
+  property_count: 11
+  slug: culqi-token
+- name: TransferList
+  property_count: 3
+  slug: culqi-transfer-list
+- name: Transfer
+  property_count: 6
+  slug: culqi-transfer
+- name: UpdateCardRequest
+  property_count: 2
+  slug: culqi-update-card-request
+jsonld:
+- class_count: 28
+  name: Culqi Context
+  property_count: 68
+  slug: culqi-context
 layout: provider
 modified: '2026-07-17'
 name: Culqi
@@ -429,10 +730,10 @@ network: true
 overview: 'Culqi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Cards API, Charges API, Customers API, and 9 more. Tagged areas include Payments, Payment Gateway, Fintech, Peru, and Latin America.
 
 
-  The Culqi catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Culqi catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Culqi''s developer surface includes authentication, documentation, engineering blog, API reference, getting-started guide, support, pricing, and 39 more developer resources.'
+  Culqi''s developer surface includes authentication, documentation, engineering blog, API reference, getting-started guide, support, pricing, and 44 more developer resources.'
 plans:
 - name: Culqi Plans Pricing
   plan_count: 11
@@ -440,7 +741,7 @@ plans:
 - name: Culqi Price Estimates
   plan_count: 0
   slug: culqi-price-estimates
-random_paper: 22
+random_paper: 10
 rate_limits:
 - limit_count: 2
   name: Culqi Rate Limits
@@ -460,7 +761,7 @@ rules:
   slug: culqi-rules
 score:
   band: developing
-  composite: 49.4
+  composite: 53.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -475,22 +776,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.38
+    base: 51.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.37
+    uncapped: 53.9
   coverage:
-    artifact_dirs: 39
-    catalog_earned: 58.5
+    artifact_dirs: 45
+    catalog_earned: 79.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 56.5
+    catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.5
   facets:
     access_clarity: 55.3
-    contract_governance: 18.2
-    contract_quality: 59.9
-    developer_ergonomics: 41.1
+    contract_governance: 22.0
+    contract_quality: 73.3
+    developer_ergonomics: 44.7
     discoverability: 66.1
     operational_transparency: 33.3
   jurisdiction:
@@ -510,15 +811,15 @@ score:
       marker_coverage: 0.0
       total: 12
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
     score: 37.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -532,7 +833,7 @@ security:
 - kind: domain-security
   name: Culqi Domain Security
   slug: culqi-domain-security
-  summary_line: DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: Culqi Vulnerability Disclosure
   slug: culqi-vulnerability-disclosure
@@ -543,13 +844,13 @@ security:
   summary_line: PCI DSS Level 1
 skill_count: 4
 skills:
-- name: Create and confirm a PagoEfectivo order
+- name: create-and-confirm-a-pagoefectivo-order
   slug: culqi-pagoefectivo-order
-- name: Refund a charge
+- name: refund-a-charge
   slug: culqi-refund-a-charge
-- name: Save a card to a customer and subscribe to a plan
+- name: save-a-card-to-a-customer-and-subscribe-to-a-plan
   slug: culqi-save-card-and-subscribe
-- name: Tokenize a card and create a charge
+- name: tokenize-a-card-and-create-a-charge
   slug: culqi-tokenize-and-charge
 slug: culqi
 tags:

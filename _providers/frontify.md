@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.3
-  scored_at: '2026-11-28'
+  score: 36.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Per-instance GraphQL API for the Frontify brand management / DAM platform — discover brands, search and retrieve assets, manage metadata, collaborate on comments/annotations, browse guidelines, export
@@ -265,6 +267,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/frontify-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/frontify/buildforfrontify
 created: '2026-07-17'
 description: Frontify is a brand management and digital asset management (DAM) platform that gives teams a single, governed home for brand guidelines, logos, images, video, templates, and creative workflows. Its public developer surface is a per-instance GraphQL API (https://{instance}.frontify.com/graphql) for discovering brands, searching and retrieving assets, managing metadata, collaborating, browsing guidelines, exporting creative templates, and automating creative workflows, plus a Brand SDK (App Bridge, Frontify Finder, Frontify CLI) for building Content Blocks and Platform Apps, project-scoped webhooks across a 24-event vocabulary, an official hosted MCP server (54 tools in 10 role-scoped packs) for AI assistants, and a curated Agent Skills catalog. GraphQL introspection is open and unauthenticated, so the full schema is captured in this repository as the machine-readable contract; Frontify publishes no OpenAPI. Frontify was added to the API Evangelist network as a portfolio company
   of EQT Ventures and enriched here from its public developer, package, event, and trust surfaces.
@@ -292,12 +298,12 @@ overview: 'Frontify is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Frontify catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Frontify''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, CLI, and 38 more developer resources.'
+  Frontify''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, CLI, and 39 more developer resources.'
 plans:
 - name: Frontify Plans Pricing
   plan_count: 0
   slug: frontify-plans-pricing
-random_paper: 23
+random_paper: 13
 rate_limits:
 - limit_count: 0
   name: Frontify Rate Limits
@@ -309,7 +315,7 @@ scopes:
   summary_line: 8 scopes
 score:
   band: strong
-  composite: 61.1
+  composite: 57.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -318,22 +324,22 @@ score:
       mean: 15.1
       score: 40.2
       weight: 0.15
-    base: 57.32
+    base: 53.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.08
+    uncapped: 57.46
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.6
   facets:
     access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 51.0
-    developer_ergonomics: 78.6
+    developer_ergonomics: 60.5
     discoverability: 73.2
     operational_transparency: 57.1
   previous_composite: 61.1
@@ -353,8 +359,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

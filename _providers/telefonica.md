@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-28'
+  score: 33.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -215,6 +217,14 @@ common:
   title: ''
   type: Blog
   url: https://www.telefonica.com/en/feed/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/telefonica/mistica-web
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/telefonica/mistica-design
 created: '2025-03-01'
 description: Telefónica is one of the world's leading telecommunications companies, operating in Europe and Latin America. Through its Open Gateway initiative, Telefónica exposes standardized network capabilities as APIs following the CAMARA (Cloud and Edge for Mobile Access and Real-time Execution) open standards developed by the GSMA. The Open Gateway APIs enable developers and enterprises to build applications leveraging Telefónica's network infrastructure for authentication, fraud prevention, location services, quality of service, and device management. APIs are available in Spain, Germany, Brazil, and the United Kingdom through the Telefónica Open Gateway sandbox and partner program.
 examples:
@@ -311,12 +321,12 @@ overview: 'Telefónica publishes 6 API contracts, indexed on the [APIs.io](https
   The Telefónica catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Telefónica''s developer surface includes authentication, documentation, GitHub presence, signup flow, engineering blog, and 13 more developer resources.'
+  Telefónica''s developer surface includes authentication, documentation, GitHub presence, signup flow, engineering blog, and 15 more developer resources.'
 plans:
 - name: Telefónica Plans Pricing
   plan_count: 2
   slug: telefonica-plans-pricing
-random_paper: 10
+random_paper: 14
 rate_limits:
 - limit_count: 2
   name: Telefónica Rate Limits
@@ -347,7 +357,7 @@ rules:
   slug: telefonica-rules
 score:
   band: thin
-  composite: 34.2
+  composite: 35.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -362,9 +372,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.62
+    base: 37.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.23
+    uncapped: 35.33
   coverage:
     artifact_dirs: 22
     catalog_earned: 60.5
@@ -372,12 +382,12 @@ score:
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 14.9
     contract_governance: 13.6
     contract_quality: 68.6
-    developer_ergonomics: 33.3
+    developer_ergonomics: 38.8
     discoverability: 69.6
     operational_transparency: 9.5
   previous_composite: 34.2
@@ -394,8 +404,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 9.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

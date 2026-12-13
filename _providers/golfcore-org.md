@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: served
+    cli: na
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: true
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-28'
+  score: 33.1
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Read-only public data for golf courses in the GolfCore library.
@@ -115,6 +117,14 @@ common:
   title: ''
   type: Website
   url: https://www.golfcore.org/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://golfcore.org/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.golfcore.org/.well-known/agent-skills/index.json
 created: '2026-11-10'
 description: GolfCore is a golf GPS app with green maps, wind modeled over each hole, a free scorecard and Shot Tracer, plus club software for tee sheets, tournaments and caddie programs. It offers yardages to every green, contour maps showing breaks, and wind data for players, available on iOS, Android, Apple Watch and Wear OS.
 image: https://www.golfcore.org/images/og.jpg?v=5
@@ -126,15 +136,15 @@ network: true
 overview: 'GolfCore is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Golf, GPS, Sports, and Mobile App.
 
 
-  GolfCore''s developer surface includes authentication, API reference, and 12 more developer resources.'
+  GolfCore''s developer surface includes authentication, API reference, and 14 more developer resources.'
 plans:
 - name: GolfCore Plans Pricing
   plan_count: 7
   slug: golfcore-org-plans-pricing
-random_paper: 0
+random_paper: 18
 score:
   band: emerging
-  composite: 22.8
+  composite: 23.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -143,22 +153,22 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 22.28
+    base: 23.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.81
+    uncapped: 23.92
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 42.6
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 28.6
+    developer_ergonomics: 34.2
     discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
@@ -177,13 +187,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/golfcore-org/golfcore-org-2026-12-08T212818.png
 security:
 - kind: authentication
   name: GolfCore Authentication

@@ -4,7 +4,7 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Self-serve signup
+  label: Freemium (free trial) · Self-serve signup
   onboarding: self-serve
   pricing: freemium
   public: false
@@ -13,17 +13,18 @@ access_model:
   - authentication
   - rate-limits
   - security
-  trial: false
+  trial: true
   try_now: true
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: documented
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.9
-  scored_at: '2026-11-28'
+  score: 46.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -96,6 +98,11 @@ apis:
   slug: cosmicjs-com-status-api
 artifact_total: 33
 common:
+- group: other
+  href: https://artifacts.apis.io/cosmicjs-com/capabilities/cosmicjs-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cosmicjs-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cosmicjs-com/agentic-access/cosmicjs-com-agentic-access.yml
   title: ''
@@ -342,6 +349,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/cosmicjs-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cosmicjs/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cosmicjs/cosmic-agent-plugin
 created: '2026-11-04'
 description: Cosmic (cosmicjs.com) is an AI-native managed headless CMS for content teams. Editors publish without developer tickets while developers deliver content to any site, brand or locale through the Cosmic REST API, SDKs and CLI. The platform adds AI agents and workflows, an MCP server that gives AI clients CMS access, webhooks, a plugin and agent marketplace, and framework guides for Next.js, React, Astro, Nuxt, Vue, Svelte and Remix, with a free plan and paid tiers.
 image: https://imgix.cosmicjs.com/e68365e0-5705-11f1-97f1-6d8ebd88a07e-og.png?w=1200&h=630&fit=crop&fm=jpg&q=80
@@ -402,12 +417,12 @@ overview: 'Cosmic publishes 1 API contract, indexed on the [APIs.io](https://api
   The Cosmic catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cosmic''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, engineering blog, and 46 more developer resources.'
+  Cosmic''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, engineering blog, and 49 more developer resources.'
 plans:
 - name: Cosmic Plans Pricing
   plan_count: 7
   slug: cosmicjs-com-plans-pricing
-random_paper: 1
+random_paper: 19
 rate_limits:
 - limit_count: 4
   name: Cosmic Rate Limits
@@ -427,7 +442,7 @@ rules:
   slug: cosmicjs-com-rules
 score:
   band: exemplar
-  composite: 69.5
+  composite: 67.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -442,22 +457,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 68.08
+    base: 66.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.52
+    uncapped: 67.54
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.0
   facets:
-    access_clarity: 89.4
+    access_clarity: 78.7
     contract_governance: 22.0
     contract_quality: 67.4
-    developer_ergonomics: 63.7
+    developer_ergonomics: 64.5
     discoverability: 68.3
     operational_transparency: 85.7
   previous_composite: 69.5
@@ -477,8 +492,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

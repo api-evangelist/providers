@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.8
-  scored_at: '2026-11-28'
+  score: 56.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 227
   human_in_the_loop: 4
@@ -1158,6 +1160,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/scalar-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://scalar.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://guides.scalar.com/.well-known/agent-skills/index.json
 created: '2025-01-08'
 description: Scalar is an open-source API platform built around the OpenAPI standard. It provides API documentation (API References), an offline-first API client, a centralized API registry for managing OpenAPI documents, JSON schemas and Spectral rules, and automated SDK generation for TypeScript, Python, Go, PHP, Java, and Ruby. Used by teams at SmartBear, Microsoft ASP.NET, and 30+ framework ecosystems including Express, FastAPI, NestJS, and Spring Boot. The platform has 14.9k GitHub stars and is MIT licensed. Scalar is backed by a strong open-source community and positions itself as the modern, open alternative to Swagger UI and Postman.
 examples:
@@ -1357,7 +1367,7 @@ overview: 'Scalar publishes 2 API contracts indexed on the [APIs.io](https://api
   The Scalar catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Scalar''s developer surface includes CLI, changelog, getting-started guide, API reference, authentication, documentation, pricing, and 53 more developer resources.'
+  Scalar''s developer surface includes CLI, changelog, getting-started guide, API reference, authentication, documentation, pricing, and 55 more developer resources.'
 plans:
 - name: Scalar Plans Pricing
   plan_count: 6
@@ -1365,7 +1375,7 @@ plans:
 - name: Scalar Price Estimates
   plan_count: 0
   slug: scalar-price-estimates
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 5
   name: Scalar Rate Limits
@@ -1408,7 +1418,7 @@ rules:
   slug: scalar-scalar-spectral-rules
 score:
   band: exemplar
-  composite: 77.0
+  composite: 77.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1423,22 +1433,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 74.65
+    base: 74.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.98
+    uncapped: 77.1
   coverage:
-    artifact_dirs: 49
+    artifact_dirs: 50
     catalog_earned: 76.0
     catalog_earned_first_party: 12.0
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 100.0
     contract_governance: 45.5
     contract_quality: 77.2
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 78.3
     operational_transparency: 57.1
   previous_composite: 77.0
@@ -1462,8 +1472,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

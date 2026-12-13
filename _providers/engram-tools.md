@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 33.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Engram API as documented publicly: 19 operations. Contract generated from the documentation by API Evangelist (2026-11-06); not the provider''s own document.'
@@ -49,6 +51,11 @@ apis:
   slug: engram-tools-api
 artifact_total: 6
 common:
+- group: other
+  href: https://artifacts.apis.io/engram-tools/capabilities/engram-tools-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/engram-tools-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/engram-tools/plans/engram-tools-plans-pricing.yml
   title: ''
@@ -169,12 +176,12 @@ overview: 'Engram is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Engram catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Engram''s developer surface includes documentation, pricing, support, and 16 more developer resources.'
+  Engram''s developer surface includes documentation, pricing, support, and 17 more developer resources.'
 plans:
 - name: Engram Plans Pricing
   plan_count: 4
   slug: engram-tools-plans-pricing
-random_paper: 18
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 70
@@ -189,32 +196,32 @@ rules:
     warn: 1
   slug: engram-tools-rules
 score:
-  band: thin
-  composite: 28.2
+  band: emerging
+  composite: 25.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.22
+      contribution: -0.76
       facet: regulatory
       mean: 15.1
-      score: 13.6
+      score: 10.0
       weight: 0.15
-    base: 28.39
+    base: 26.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.17
+    uncapped: 25.74
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 60.2
     catalog_earned_first_party: 12.0
     catalog_gap: 54.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.5
   facets:
-    access_clarity: 42.6
+    access_clarity: 34.0
     contract_governance: 22.0
     contract_quality: 18.4
-    developer_ergonomics: 31.0
+    developer_ergonomics: 30.2
     discoverability: 64.3
     operational_transparency: 0.0
   needs_work:
@@ -237,9 +244,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 10.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

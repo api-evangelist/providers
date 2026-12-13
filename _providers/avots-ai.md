@@ -14,13 +14,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,14 +45,14 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-28'
+  score: 28.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Drop-in OpenAI API offering 40+ models via a single base URL and av_mcp_ key.
   name: OpenAI-compatible API
   slug: openai-compatible-api
-artifact_total: 6
+artifact_total: 5
 common:
 - group: agent
   href: https://artifacts.apis.io/avots-ai/llms/avots-ai-llms.txt
@@ -142,38 +144,33 @@ plans:
 - name: avots.ai Plans Pricing
   plan_count: 0
   slug: avots-ai-plans-pricing
-random_paper: 24
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: avots.ai Rate Limits
   slug: avots-ai-rate-limits
-scopes:
-- name: avots.ai Scopes
-  scope_count: 0
-  slug: avots-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 23.1
+  composite: 21.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.59
+      contribution: -0.78
       facet: regulatory
       mean: 17.9
-      score: 21.8
+      score: 12.7
       weight: 0.15
     base: 22.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.14
+    uncapped: 21.77
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.3
   facets:
     access_clarity: 40.4
     contract_governance: 0.0
@@ -196,14 +193,15 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 12.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/avots-ai/avots-ai-2026-12-08T193515.png
 security:
 - kind: authentication
   name: avots.ai Authentication

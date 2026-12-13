@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,19 +43,59 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.8
-  scored_at: '2026-11-28'
+  score: 37.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://backend.blockadelabs.com/api/v1
   baseurl_source: declared
   description: The Skybox Exports API from Blockade Games — 2 operation(s) for skybox exports.
   name: Blockade Games Skybox Exports API
+  phrasing_intents:
+  - id: getExportTypes
+    intent: List available Skybox export types
+    question: Which export types can I download a completed Skybox as?
+  - id: requestExport
+    intent: Export a completed Skybox
+    question: How do I download a finished Skybox as a file?
+  - id: getExportRequest
+    intent: Check a Skybox export's status
+    question: Has my Skybox export finished yet?
+  - id: cancelExportRequest
+    intent: Cancel a Skybox export
+    question: Can I cancel a Skybox export I no longer need?
+  phrasing_ops: 4
   slug: blockade-games-skybox-exports-api
 - baseURL: https://backend.blockadelabs.com/api/v1
   baseurl_source: declared
   description: The Skyboxes API from Blockade Games — 8 operation(s) for skyboxes.
   name: Blockade Games Skyboxes API
+  phrasing_intents:
+  - id: generateSkybox
+    intent: Generate a skybox from a prompt
+    question: How do I generate a skybox of a floating city over a neon ocean?
+  - id: getSkyboxStyles
+    intent: List skybox styles
+    question: What predefined styles are available for skybox generation?
+  - id: getSkyboxStyleFamilies
+    intent: List skybox styles grouped by family
+    question: How are the skybox styles grouped into families?
+  - id: getSkyboxById
+    intent: Get a skybox by its ID
+    question: How do I check the status of a skybox generation I started?
+  - id: cancelGeneration
+    intent: Cancel a skybox generation
+    question: How do I stop a skybox generation that is still pending?
+  - id: getSkyboxByObfuscatedId
+    intent: Get an image request by its obfuscated ID
+    question: How do I fetch an image generation request using its obfuscated ID?
+  - id: getHistory
+    intent: List my skybox generations
+    question: Which skybox generations have I started recently?
+  - id: cancelAllPendingGenerations
+    intent: Cancel all pending skybox generations
+    question: How do I cancel every skybox generation that is still pending?
+  phrasing_ops: 9
   slug: blockade-games-skyboxes-api
 artifact_total: 13
 asyncapis:
@@ -281,7 +323,7 @@ plans:
 - name: Blockade Games Price Estimates
   plan_count: 0
   slug: blockade-games-price-estimates
-random_paper: 13
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -297,7 +339,7 @@ rules:
   slug: blockade-games-rules
 score:
   band: strong
-  composite: 55.1
+  composite: 54.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -312,9 +354,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.93
+    base: 55.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.13
+    uncapped: 54.83
   coverage:
     artifact_dirs: 37
     catalog_earned: 56.5
@@ -322,12 +364,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 51.5
-    developer_ergonomics: 63.7
+    developer_ergonomics: 62.2
     discoverability: 75.0
     operational_transparency: 31.0
   previous_composite: 55.1
@@ -346,8 +388,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

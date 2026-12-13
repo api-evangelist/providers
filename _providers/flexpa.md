@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.0
-  scored_at: '2026-11-28'
+  score: 58.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 2
@@ -63,7 +65,7 @@ apis:
   slug: flexpa-api
 - baseURL: https://api.flexpa.com
   baseurl_source: declared
-  description: The Access Tokens API from Flexpa — 1 operation(s) for access tokens.
+  description: Exchanges a Flexpa Consent authorization code (OAuth 2.0 with PKCE) or application credentials for patient and application access tokens used to call the Flexpa FHIR R4 API.
   name: Flexpa Access Tokens API
   phrasing_intents:
   - id: token
@@ -73,7 +75,7 @@ apis:
   slug: flexpa-access-tokens-api
 - baseURL: https://api.flexpa.com
   baseurl_source: declared
-  description: The Claims Data API from Flexpa — 5 operation(s) for claims data.
+  description: Reads patient-consented claims and coverage (ExplanationOfBenefit, Coverage and related resources) from health plans connected through CMS Patient Access APIs, returned as FHIR R4.
   name: Flexpa Claims Data API
   phrasing_intents:
   - id: patientEverything
@@ -96,7 +98,7 @@ apis:
 - baseURL: https://api.flexpa.com
   baseurl_source: declared
   conformant_ops: 0
-  description: The FHIR API from Flexpa — 8 operation(s) for fhir.
+  description: Reads a patient's consented records from health plans (CMS Patient Access), EHR patient portals (ONC (g)(10)) and TEFCA Individual Access Services as FHIR R4 resources at https://api.flexpa.com/fhir.
   name: Flexpa FHIR API
   phrasing_intents:
   - id: getCapabilityStatement
@@ -127,8 +129,8 @@ apis:
   slug: flexpa-fhir-api
 - baseURL: https://api.flexpa.com
   baseurl_source: declared
-  description: The Link API from Flexpa — 1 operation(s) for link.
-  name: Flexpa Link API
+  description: Starts the Flexpa Consent OAuth 2.0 with PKCE authorization flow, in which the patient selects a health plan, provider or TEFCA exchange and authorizes access. Flexpa Consent replaces Flexpa Link, whi
+  name: Flexpa Consent Authorization API
   phrasing_intents:
   - id: authorize
     intent: Start a patient's health plan authorization
@@ -415,8 +417,24 @@ common:
   title: ''
   type: DataLicense
   url: data-license/flexpa-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/flexpa/trophe
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/flexpa/kinbook
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://flexpa.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.flexpa.com/.well-known/agent-skills/index.json
 created: '2026-06-21'
-description: Flexpa connects patient-consented health records (claims, coverage, labs, notes and medications from health plans, EHR patient portals and TEFCA Individual Access Services) to apps, AI agents and assistants through FHIR R4 APIs and hosted MCP servers. Patients authorize access through Flexpa Consent.
+description: Flexpa connects patient-consented health records (claims, coverage, labs, notes and medications from health plans, EHRs and TEFCA Individual Access Services) to apps, AI agents and assistants through FHIR R4 APIs and MCP servers. Patients authorize access through Flexpa Consent.
 finops:
 - has_sources: true
   method: derived
@@ -455,10 +473,10 @@ jsonld:
   slug: flexpa-context
 layout: provider
 mcp_servers:
-- description: 'Flexpa ships two first-party remote MCP servers on api.flexpa.com. The patient MCP server (/mcp) is OAuth-protected and exposes a patient''s claims and clinical record as tools; the Endpoint Directory '
+- description: 'Flexpa runs two first-party remote MCP servers on api.flexpa.com, both listed in the official MCP Registry. com.flexpa/registry (https://api.flexpa.com/mcp) is public with no authentication: a registr'
   name: Flexpa MCP Server
   slug: flexpa-mcp-yml
-modified: '2026-11-27'
+modified: '2026-12-03'
 name: Flexpa
 nav: Providers
 network: true
@@ -468,7 +486,7 @@ overview: 'Flexpa publishes 2 API contracts, indexed on the [APIs.io](https://ap
   The Flexpa catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Flexpa''s developer surface includes authentication, documentation, engineering blog, changelog, sandbox, API reference, getting-started guide, and 48 more developer resources.'
+  Flexpa''s developer surface includes authentication, documentation, engineering blog, changelog, sandbox, API reference, getting-started guide, and 52 more developer resources.'
 plans:
 - name: Flexpa Plans Pricing
   plan_count: 7
@@ -476,7 +494,7 @@ plans:
 - name: Flexpa Price Estimates
   plan_count: 0
   slug: flexpa-price-estimates
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 6
   name: Flexpa Rate Limits
@@ -501,7 +519,7 @@ scopes:
   summary_line: 2 scopes · authorizationCode/clientCredentials/refreshToken
 score:
   band: exemplar
-  composite: 78.9
+  composite: 78.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -516,25 +534,25 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 70.75
+    base: 70.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.85
+    uncapped: 78.51
   coverage:
-    artifact_dirs: 48
+    artifact_dirs: 49
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.4
+  delta: -0.4
   facets:
     access_clarity: 89.4
     contract_governance: 35.6
     contract_quality: 66.2
-    developer_ergonomics: 73.2
+    developer_ergonomics: 71.5
     discoverability: 75.0
     operational_transparency: 76.2
-  previous_composite: 76.5
+  previous_composite: 78.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -551,8 +569,8 @@ score:
     regime: Health
     regime_id: health
     score: 52.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

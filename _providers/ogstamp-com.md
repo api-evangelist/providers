@@ -13,13 +13,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.8
-  scored_at: '2026-11-28'
+  score: 26.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -89,8 +91,13 @@ apis:
   description: The Recover API from ogstamp-com — 1 operation(s) for recover.
   name: ogstamp-com Recover API
   slug: ogstamp-com-recover-api
-artifact_total: 16
+artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/ogstamp-com/capabilities/ogstamp-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ogstamp-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/ogstamp-com/agentic-access/ogstamp-com-agentic-access.yml
   title: ''
@@ -214,12 +221,12 @@ overview: 'ogstamp-com publishes 1 API contract, indexed on the [APIs.io](https:
   The ogstamp-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ogstamp-com''s developer surface includes authentication, documentation, pricing, and 19 more developer resources.'
+  ogstamp-com''s developer surface includes authentication, documentation, pricing, and 20 more developer resources.'
 plans:
 - name: ogstamp-com Plans Pricing
   plan_count: 3
   slug: ogstamp-com-plans-pricing
-random_paper: 9
+random_paper: 7
 rate_limits:
 - limit_count: 1
   name: ogstamp-com Rate Limits
@@ -237,21 +244,16 @@ rules:
     info: 1
     warn: 1
   slug: ogstamp-com-rules
-scopes:
-- name: ogstamp-com Scopes
-  scope_count: 0
-  slug: ogstamp-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 43.2
+  composite: 41.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.58
+      contribution: 0.11
       facet: regulatory
       mean: 17.9
-      score: 28.4
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -259,22 +261,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.34
+    base: 42.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.21
+    uncapped: 41.6
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 56.5
     catalog_earned_first_party: 20.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 52.4
-    developer_ergonomics: 27.9
+    developer_ergonomics: 27.2
     discoverability: 66.7
     operational_transparency: 19.0
   needs_work:
@@ -299,9 +301,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

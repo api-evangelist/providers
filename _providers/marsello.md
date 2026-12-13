@@ -42,11 +42,10 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 9.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 0
@@ -203,7 +202,7 @@ modified: '2026-10-27'
 name: Marsello
 nav: Providers
 network: true
-overview: 'Marsello publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API. Tagged areas include Company, Loyalty, Marketing, Retail, and Hospitality.
+overview: 'Marsello publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Loyalty, Marketing, Retail, and Hospitality.
 
 
   The Marsello catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -214,7 +213,7 @@ plans:
 - name: Marsello Plans Pricing
   plan_count: 3
   slug: marsello-plans-pricing
-random_paper: 5
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Marsello Rate Limits
@@ -239,7 +238,7 @@ scopes:
   summary_line: 2 scopes
 score:
   band: developing
-  composite: 48.4
+  composite: 47.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -254,9 +253,9 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 42.3
+    base: 41.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.45
+    uncapped: 47.47
   coverage:
     artifact_dirs: 38
     catalog_earned: 60.5
@@ -268,11 +267,11 @@ score:
   facets:
     access_clarity: 87.2
     contract_governance: 31.8
-    contract_quality: 24.6
+    contract_quality: 20.7
     developer_ergonomics: 35.7
     discoverability: 58.9
     operational_transparency: 14.3
-  previous_composite: 48.4
+  previous_composite: 47.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -295,8 +294,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

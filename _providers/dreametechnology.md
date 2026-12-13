@@ -4,6 +4,6 @@ layout: provider
 name: dreametechnology
 nav: Providers
 network: true
-random_paper: 16
+random_paper: 26
 slug: dreametechnology
 ---

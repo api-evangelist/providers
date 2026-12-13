@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: SpecCapture API provides endpoints for extracting data from engineering drawings. Documentation at the API reference page.
@@ -197,7 +199,7 @@ plans:
 - name: SpecCapture Plans Pricing
   plan_count: 5
   slug: speccapture-com-plans-pricing
-random_paper: 13
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -213,7 +215,7 @@ rules:
   slug: speccapture-com-rules
 score:
   band: thin
-  composite: 38.5
+  composite: 37.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -222,9 +224,9 @@ score:
       mean: 15.1
       score: 23.5
       weight: 0.15
-    base: 37.2
+    base: 36.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.46
+    uncapped: 37.32
   coverage:
     artifact_dirs: 20
     catalog_earned: 63.2
@@ -232,11 +234,12 @@ score:
     catalog_gap: 51.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -1.2
   facets:
     access_clarity: 57.4
     contract_governance: 22.0
     contract_quality: 28.6
-    developer_ergonomics: 42.9
+    developer_ergonomics: 37.2
     discoverability: 64.3
     operational_transparency: 7.1
   needs_work:
@@ -245,6 +248,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 38.5
   provenance:
     conformance: derived
     contracts:
@@ -259,8 +263,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

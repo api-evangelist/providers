@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API documentation for Dreambooth Studio platform, covering photobooth features, hardware integration, and platform setup.
@@ -103,7 +105,7 @@ overview: 'Dreambooth is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
 
   Dreambooth''s developer surface includes support and 8 more developer resources.'
-random_paper: 9
+random_paper: 17
 score:
   band: minimal
   composite: 8.1
@@ -115,9 +117,9 @@ score:
       mean: 19.5
       score: 16.1
       weight: 0.15
-    base: 8.63
+    base: 8.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.12
+    uncapped: 8.1
   coverage:
     artifact_dirs: 7
     catalog_earned: 32.0
@@ -130,7 +132,7 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 64.3
     operational_transparency: 9.5
   previous_composite: 8.1
@@ -142,8 +144,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 16.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 96
   human_in_the_loop: 0
@@ -1071,6 +1073,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/mx-technologies-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.mx.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.mx.com/.well-known/skills/index.json
 created: '2026-06-12'
 description: MX Technologies is a financial data connectivity platform that provides REST APIs for account aggregation, data cleansing, transaction categorization, and open banking connectivity across more than 16,000 financial institutions. The platform powers money experiences for over 2,000 banks, credit unions, and fintechs by turning raw, unstructured financial data into actionable intelligence. MX offers a suite of APIs including the Platform API for core aggregation and data services, the Atrium legacy API, SSO and authentication APIs, and a Data Access API built to FDX standards for permissioned open banking data sharing. Developers have access to OpenAPI specifications, SDKs in Node.js, Python, Java, Ruby, and Go, plus a hosted Connect Widget for rapid integration.
 examples:
@@ -1106,12 +1116,12 @@ overview: 'MX Technologies publishes 2 API contracts, indexed on the [APIs.io](h
   The MX Technologies catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  MX Technologies'' developer surface includes API reference, support, changelog, sandbox, signup flow, authentication, documentation, and 53 more developer resources.'
+  MX Technologies'' developer surface includes API reference, support, changelog, sandbox, signup flow, authentication, documentation, and 55 more developer resources.'
 plans:
 - name: MX Technologies Plans Pricing
   plan_count: 2
   slug: mx-technologies-plans-pricing
-random_paper: 24
+random_paper: 18
 rate_limits:
 - limit_count: 8
   name: MX Technologies Rate Limits
@@ -1142,7 +1152,7 @@ rules:
   slug: mx-technologies-rules
 score:
   band: exemplar
-  composite: 67.1
+  composite: 66.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1157,9 +1167,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.83
+    base: 64.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.1
+    uncapped: 66.84
   coverage:
     artifact_dirs: 47
     catalog_earned: 64.2
@@ -1167,12 +1177,12 @@ score:
     catalog_gap: 50.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 70.2
     contract_governance: 35.6
     contract_quality: 77.8
-    developer_ergonomics: 53.0
+    developer_ergonomics: 51.7
     discoverability: 75.0
     operational_transparency: 69.0
   jurisdiction:
@@ -1197,8 +1207,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

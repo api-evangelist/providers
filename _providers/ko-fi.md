@@ -17,7 +17,8 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.4
-  scored_at: '2026-11-28'
+  score: 21.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Outbound webhook that Ko-fi HTTP POSTs to a URL you configure whenever a payment happens on your Ko-fi page. The single POST body is form-encoded with a "data" field containing a JSON payload; a "type
@@ -53,6 +55,47 @@ asyncapis:
   name: Ko-fi Payment Webhook (Outbound HTTP POST)
   slug: ko-fi-asyncapi
 common:
+- group: design
+  href: https://artifacts.apis.io/ko-fi/rules/ko-fi-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ko-fi-asyncapi-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/ko-fi/well-known/ko-fi-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ko-fi-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ko-fi/hosts/ko-fi-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ko-fi-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/ko-fi/integrations/ko-fi-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/ko-fi-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/ko-fi/vendors/ko-fi-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ko-fi-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.ko-fi.com/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://ko-fi.com/pricing
+- group: start
+  title: ''
+  type: Login
+  url: https://ko-fi.com/account/login
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/Ko-fi
 - group: auth
   href: https://artifacts.apis.io/ko-fi/security/ko-fi-domain-security.yml
   title: ''
@@ -89,6 +132,22 @@ common:
   title: ''
   type: Blog
   url: https://blog.ko-fi.com
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://ko-fi.com/home/tandcs
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://ko-fi.com/home/privacy
+coverage:
+  checked: '2026-12-10'
+  detail: Documentation is publicly accessible but provides no machine‑readable contract such as OpenAPI or AsyncAPI.
+  evidence:
+  - status: 200
+    url: https://help.ko-fi.com/hc/en-us/articles/360004162298-Does-Ko-fi-have-an-API-or-webhook
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-05'
 description: 'Ko-fi is a creator monetization platform where fans support creators through one-off tips ("buy me a coffee"), recurring memberships, digital and physical shop products, and paid commissions. Ko-fi charges 0% platform fee on tips and donations. Its developer surface is intentionally narrow and integration-only: Ko-fi does not publish a public REST API. Instead it offers an outbound WEBHOOK that HTTP POSTs payment notifications (donations, subscription / membership payments, shop orders, and commissions) to a URL you configure on your Ko-fi webhooks page. Each POST is application/x-www-form-urlencoded with a single "data" field carrying a JSON payload, and includes a verification_token so you can confirm the request originated from Ko-fi. The webhook is one-way (Ko-fi to your endpoint) and fires only when a payment happens - there is no request/response API to read, create, or manage donations, members, or orders.'
 finops:
@@ -111,12 +170,12 @@ overview: 'Ko-fi is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Ko-fi catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Ko-fi''s developer surface includes documentation, engineering blog, and 6 more developer resources.'
+  Ko-fi''s developer surface includes support, pricing, documentation, engineering blog, and 15 more developer resources.'
 plans:
 - name: Ko-fi Plans Pricing
   plan_count: 2
   slug: ko-fi-plans-pricing
-random_paper: 2
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Ko-fi Rate Limits
@@ -135,45 +194,46 @@ rules:
     warn: 5
   slug: ko-fi-asyncapi-spectral-rules
 score:
-  band: emerging
-  composite: 19.6
+  band: thin
+  composite: 30.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.93
+      contribution: -1.05
       facet: regulatory
       mean: 19.5
-      score: 0.0
+      score: 12.5
       weight: 0.15
-    base: 22.51
+    base: 31.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.59
+    uncapped: 30.15
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 39.8
     catalog_earned_first_party: 0.0
     catalog_gap: 75.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.6
   facets:
-    access_clarity: 4.3
+    access_clarity: 40.4
     contract_governance: 11.4
     contract_quality: 40.6
-    developer_ergonomics: 19.0
+    developer_ergonomics: 23.3
     discoverability: 57.1
-    operational_transparency: 4.8
+    operational_transparency: 9.5
   previous_composite: 19.6
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 12.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

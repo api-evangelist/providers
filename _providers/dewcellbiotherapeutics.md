@@ -4,6 +4,6 @@ layout: provider
 name: dewcellbiotherapeutics
 nav: Providers
 network: true
-random_paper: 7
+random_paper: 23
 slug: dewcellbiotherapeutics
 ---

@@ -17,12 +17,13 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-28'
+  score: 31.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -82,6 +84,85 @@ collections:
   name: Lund University Publications (LUP) Search Publication API
   slug: open-lund-publication-api
 common:
+- group: design
+  href: https://artifacts.apis.io/lund/rules/lund-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/lund-rules.yml
+- group: design
+  href: https://artifacts.apis.io/lund/rules/lund-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/lund-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/lund/json-ld/lund-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/lund-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/lund/vocabulary/lund-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/lund-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/lund/data-model/lund-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/lund-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/lund/security/lund-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/lund-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/lund/errors/lund-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/lund-problem-types.yml
+- group: auth
+  href: https://artifacts.apis.io/lund/well-known/lund-www-staff-lu-se-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/lund-www-staff-lu-se-security.txt
+- group: auth
+  href: https://artifacts.apis.io/lund/well-known/lund-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/lund-www-security.txt
+- group: auth
+  href: https://artifacts.apis.io/lund/well-known/lund-www-lunarc-lu-se-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/lund-www-lunarc-lu-se-security.txt
+- group: auth
+  href: https://artifacts.apis.io/lund/well-known/lund-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/lund-security.txt
+- group: auth
+  href: https://artifacts.apis.io/lund/well-known/lund-lunduniversity-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/lund-lunduniversity-security.txt
+- group: agent
+  href: https://artifacts.apis.io/lund/well-known/lund-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/lund-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/lund/hosts/lund-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/lund-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/lund/integrations/lund-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/lund-integration-edges.yml
+- group: build
+  title: ''
+  type: SDKs
+  url: https://www.lunduniversity.lu.se/current-students/student-services-and-support/literature-and-libraries/libraries
 - group: company
   title: ''
   type: Website
@@ -210,6 +291,14 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/lund-ai-preferences.yml
+coverage:
+  checked: '2026-12-10'
+  detail: API host https://api.lu.se returned no OpenAPI/Swagger files and other spec locations were empty or blocked.
+  evidence:
+  - status: 0
+    url: https://api.lu.se/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-06-03'
 description: 'Lund University is a public research university in Lund, Sweden, founded in 1666, with roughly 46,000 students across nine faculties and the MAX IV and ESS research infrastructures on its doorstep. Its programmable footprint is narrow, real, and almost entirely library-operated: Lund University Libraries run two self-hosted publication repositories on the university''s own host — Lund University Publications (LUP) for research output and LUP Student Papers for theses and degree projects — and each exposes the same open, keyless stack of a JSON(P) search API, an OAI-PMH 2.0 repository, an SRU 1.1/CQL search service, a unAPI 1 discovery service, RSS feeds and a bulk bibliographic export. Lund also operates its own Shibboleth Identity Provider, registered in the Swedish national federation SWAMID and interfederated through eduGAIN, which is a genuinely institution-operated machine-readable surface. Outside those, there is no central developer portal, no self-service API key, no
   open data portal at data.lu.se, and no public JSON endpoint behind the course finder — the education search at lunduniversity.lu.se is server-rendered with nothing machine-readable underneath. The research portal at portal.research.lu.se is the LUCRIS research information system running on Elsevier Pure: the data is Lund''s, the contract is Elsevier''s, and its web service refuses anonymous callers. Library discovery (LUBcat, LUBsearch) and the timetable (TimeEdit) are likewise vendor platforms carrying Lund''s name.'
@@ -253,12 +342,12 @@ overview: 'Lund University publishes 2 API contracts, indexed on the [APIs.io](h
   The Lund University catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Lund University''s developer surface includes documentation, API reference, support, engineering blog, GitHub presence, authentication, and 23 more developer resources.'
+  Lund University''s developer surface includes documentation, API reference, support, engineering blog, GitHub presence, authentication, and 39 more developer resources.'
 plans:
 - name: Lund University Plans Pricing
   plan_count: 2
   slug: lund-plans-pricing
-random_paper: 19
+random_paper: 15
 rate_limits:
 - limit_count: 1
   name: Lund University Rate Limits
@@ -288,7 +377,7 @@ rules:
   slug: lund-rules
 score:
   band: developing
-  composite: 43.2
+  composite: 47.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -297,23 +386,23 @@ score:
       mean: 18.4
       score: 34.3
       weight: 0.15
-    base: 40.83
+    base: 44.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.21
+    uncapped: 47.13
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 56.3
+    artifact_dirs: 35
+    catalog_earned: 60.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 58.8
+    catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.9
   facets:
     access_clarity: 19.1
-    contract_governance: 28.0
+    contract_governance: 41.7
     contract_quality: 65.7
-    developer_ergonomics: 45.2
-    discoverability: 57.1
+    developer_ergonomics: 51.2
+    discoverability: 67.9
     operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -332,14 +421,19 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 1
+    mcp: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Education & Research
     regime_id: education
     score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -354,7 +448,7 @@ security:
 - kind: domain-security
   name: Lund University Domain Security
   slug: lund-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Lund University Vulnerability Disclosure
   slug: lund-vulnerability-disclosure

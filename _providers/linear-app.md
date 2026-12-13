@@ -1,47 +1,51 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
   label: Free
   onboarding: unknown
   pricing: free
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: documented
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-28'
+  score: 50.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -49,7 +53,7 @@ agentic_access:
   operation_count: 2
   slug: linear-app-agentic-access
   summary_line: 2 operations · 2 acting
-api_count: 4
+api_count: 5
 apis:
 - description: 'Single GraphQL endpoint exposing Linear''s full data model - issues, projects, initiatives, cycles, teams, users, comments, documents, customers, customer requests, and more. Auth via OAuth 2.0 Bearer '
   name: Linear GraphQL API
@@ -63,8 +67,128 @@ apis:
 - description: Capabilities for AI agents to operate as first-class actors inside Linear - Agent Interaction Guidelines (AIG), signals, and best-practice patterns for interacting with users and issues.
   name: Linear Agents API
   slug: linear-agents-api
-artifact_total: 27
+- baseURL: https://api.linear.app
+  baseurl_source: declared
+  description: Linear API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-10); not the provider's own document.
+  name: Linear API
+  slug: linear-app-api
+artifact_total: 38
+asyncapis:
+- description: ''
+  name: Linear App Webhooks
+  slug: linear-app-webhooks
 common:
+- group: design
+  href: https://artifacts.apis.io/linear-app/rules/linear-app-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/linear-app-rules.yml
+- group: design
+  href: https://artifacts.apis.io/linear-app/json-ld/linear-app-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/linear-app-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/linear-app/vocabulary/linear-app-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/linear-app-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/linear-app/data-model/linear-app-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/linear-app-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/linear-app/rate-limits/linear-app-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/linear-app-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/linear-app/asyncapi/linear-app-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/linear-app-webhooks.yml
+- group: operate
+  href: https://artifacts.apis.io/linear-app/changelog/linear-app-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/linear-app-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/linear-app/conventions/linear-app-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/linear-app-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://linear.app/security
+- group: auth
+  href: https://artifacts.apis.io/linear-app/authentication/linear-app-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/linear-app-authentication.yml
+- group: operate
+  href: https://artifacts.apis.io/linear-app/lifecycle/linear-app-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/linear-app-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/linear-app/lifecycle/linear-app-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/linear-app-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/linear-app/conformance/linear-app-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/linear-app-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/linear-app/llms/linear-app-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/linear-app-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/linear-app/mcp/linear-app-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/linear-app-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/linear-app/well-known/linear-app-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/linear-app-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/linear-app/hosts/linear-app-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/linear-app-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/linear-app/integrations/linear-app-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/linear-app-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/linear-app/vendors/linear-app-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/linear-app-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/linear-app/packages/linear-app-packages.yml
+  title: ''
+  type: Packages
+  url: packages/linear-app-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://linear.app/contact/support
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://linear.app/developers
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://linear.app/developers/graphql
 - group: commercial
   href: https://artifacts.apis.io/linear-app/plans/linear-app-plans-pricing.yml
   title: ''
@@ -271,10 +395,34 @@ finops:
   slug: linear-app-finops
   template: true
 graphqls:
-- description: 'Single GraphQL endpoint exposing Linear''s full data model - issues, projects, initiatives, cycles, teams, users, comments, documents, customers, customer requests, and more. Auth via OAuth 2.0 Bearer '
-  name: Linear GraphQL API
+- description: The GraphQL introspection result is saved in `linear-app-graphql.json`.
+  name: Linear GraphQL Schema
   slug: linear-app-graphql
 image: https://linear.app/static/og/homepage.jpg
+json_schemas:
+- name: GetOauthAuthorizeResponse
+  property_count: 2
+  slug: linear-app-get-oauth-authorize-response
+- name: PostGraphqlRequest
+  property_count: 1
+  slug: linear-app-post-graphql-request
+- name: PostOauthRevokeRequest
+  property_count: 2
+  slug: linear-app-post-oauth-revoke-request
+- name: PostOauthRevokeResponse
+  property_count: 1
+  slug: linear-app-post-oauth-revoke-response
+- name: PostOauthTokenRequest
+  property_count: 8
+  slug: linear-app-post-oauth-token-request
+- name: PostOauthTokenResponse
+  property_count: 5
+  slug: linear-app-post-oauth-token-response
+jsonld:
+- class_count: 6
+  name: Linear App Context
+  property_count: 16
+  slug: linear-app-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.linear.app over HTTP.
@@ -284,72 +432,104 @@ modified: '2026-05-23'
 name: Linear
 nav: Providers
 network: true
-overview: 'Linear is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Project Management, Issue Tracking, Productivity, Software-as-a-Service, and GraphQL.
+overview: 'Linear is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Project Management, Issue Tracking, Productivity, Software-as-a-Service, and GraphQL.
 
 
-  Linear''s developer surface includes signup flow, documentation, API reference, authentication, pricing, changelog, engineering blog, and 35 more developer resources.'
+  The Linear catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+
+
+  Linear''s developer surface includes changelog, authentication, support, getting-started guide, signup flow, documentation, API reference, and 58 more developer resources.'
 plans:
 - name: Linear Plans Pricing
   plan_count: 1
   slug: linear-app-plans-pricing
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: Linear Rate Limits
   slug: linear-app-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 88
+  extends:
+  - spectral:oas
+  name: Linear API Rules
+  rule_count: 47
+  severity_counts:
+    error: 45
+    hint: 0
+    info: 1
+    warn: 1
+  slug: linear-app-rules
 scopes:
 - name: Linear Scopes
   scope_count: 4
   slug: linear-app-scopes
   summary_line: 4 scopes · authorizationCode
 score:
-  band: developing
-  composite: 39.6
+  band: strong
+  composite: 59.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 4.5
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 45.1
       weight: 0.15
-    base: 35.85
+    base: 54.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.61
+    uncapped: 59.34
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 34.0
+    artifact_dirs: 39
+    catalog_earned: 59.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 81.0
+    catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 19.7
   facets:
-    access_clarity: 66.0
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 42.9
+    access_clarity: 72.3
+    contract_governance: 35.6
+    contract_quality: 34.2
+    developer_ergonomics: 62.8
     discoverability: 63.3
-    operational_transparency: 59.5
+    operational_transparency: 66.7
   previous_composite: 39.6
   provenance:
     agentic_access: derived
+    conformance: first-party
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
     mcp: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 45.1
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/linear-app/linear-app-2026-06-20T184548.png
 security:
+- kind: authentication
+  name: Linear Authentication
+  slug: linear-app-authentication
+  summary_line: 1 scheme
 - kind: domain-security
   name: Linear Domain Security
   slug: linear-app-domain-security

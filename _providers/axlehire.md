@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,34 +44,86 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-11-28'
+  score: 31.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.gojitsu.com
   baseurl_source: declared
   description: Assignment specific calls
   name: AxleHire (Jitsu) Assignment Information API
+  phrasing_intents:
+  - id: retrieve
+    intent: Get an assignment
+    question: How do I look up an assignment by its id?
+  - id: retrieveShipments
+    intent: List shipments for an assignment
+    question: Which shipments belong to an assignment?
+  phrasing_ops: 2
   slug: axlehire-assignment-information-api
 - baseURL: https://api.gojitsu.com
   baseurl_source: declared
   description: Driver specific calls
   name: AxleHire (Jitsu) Driver Information API
+  phrasing_intents:
+  - id: reportTip
+    intent: Tip a driver for a shipment
+    question: How do I tip a driver for a delivery I just completed?
+  phrasing_ops: 1
   slug: axlehire-driver-information-api
 - baseURL: https://api.gojitsu.com
   baseurl_source: declared
   description: The Partner Information API from AxleHire (Jitsu) — 1 operation(s) for partner information.
   name: AxleHire (Jitsu) Partner Information API
+  phrasing_intents:
+  - id: retrieveEvents
+    intent: Track a partner shipment
+    question: What tracking events have happened on a partner shipment?
+  phrasing_ops: 1
   slug: axlehire-partner-information-api
 - baseURL: https://api.gojitsu.com
   baseurl_source: declared
   description: Shipment specific calls
   name: AxleHire (Jitsu) Shipping Information API
+  phrasing_intents:
+  - id: create
+    intent: Submit a new shipment
+    question: How do I submit a new shipment with a pickup and dropoff address?
+  - id: label
+    intent: Get a shipment's label
+    question: How do I print the shipping label for a shipment?
+  - id: retrieve_1
+    intent: Get a shipment's details
+    question: What are the current details of a shipment?
+  - id: updateShipment
+    intent: Update a shipment's details
+    question: How do I change the dropoff address or time on an existing shipment?
+  - id: updateParcel
+    intent: Update one parcel on a shipment
+    question: How do I change the dimensions or weight of a single parcel?
+  - id: deleteParcel
+    intent: Delete one parcel from a shipment
+    question: How do I remove a single parcel from a shipment?
+  - id: getParcelsByShipmentId
+    intent: List the parcels on a shipment
+    question: What parcels are on a shipment?
+  - id: updateAndAddParcels
+    intent: Add parcels to a shipment
+    question: How do I add new parcels to an existing shipment?
+  phrasing_ops: 28
   slug: axlehire-shipping-information-api
 - baseURL: https://api.gojitsu.com
   baseurl_source: declared
   description: Tracking specific calls
   name: AxleHire (Jitsu) Tracking Information API
+  phrasing_intents:
+  - id: retrieveEvents
+    intent: Track a shipment's events
+    question: What events has a tracked shipment gone through?
+  - id: retrieveHistory_1
+    intent: Get a shipment's tracking history
+    question: Where is a tracked shipment right now?
+  phrasing_ops: 2
   slug: axlehire-tracking-information-api
 artifact_total: 26
 asyncapis:
@@ -283,7 +337,7 @@ overview: 'AxleHire (Jitsu) publishes 1 API contract, indexed on the [APIs.io](h
 
 
   AxleHire (Jitsu)''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, support, engineering blog, and 28 more developer resources.'
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: AxleHire (Jitsu) Rate Limits
@@ -303,7 +357,7 @@ rules:
   slug: axlehire-rules
 score:
   band: developing
-  composite: 49.6
+  composite: 49.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -318,9 +372,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.28
+    base: 47.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.6
+    uncapped: 49.44
   coverage:
     artifact_dirs: 31
     catalog_earned: 49.5
@@ -328,12 +382,12 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 40.4
     contract_governance: 31.8
     contract_quality: 61.0
-    developer_ergonomics: 35.1
+    developer_ergonomics: 34.3
     discoverability: 66.1
     operational_transparency: 50.0
   previous_composite: 49.6
@@ -351,8 +405,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

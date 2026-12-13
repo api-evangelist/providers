@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.5
-  scored_at: '2026-11-28'
+  score: 25.8
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 4
 common:
@@ -175,6 +177,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/baz-technologies-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://baz.ai/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: Baz Technologies (Baz) is a Tel Aviv-based engineering review platform that uses purpose-built AI agents — code review, spec review, advanced security, SRE, and an automated fixer — to review implementation plans, pull requests, security findings, and merge decisions across the whole software development lifecycle. Baz reads the entire codebase alongside production telemetry to catch bugs and vulnerabilities before they ship, integrating with GitHub, GitLab, and Azure DevOps and issue/observability tools (Jira, Linear, Datadog, Sentry). It exposes its context-aware reviews to AI-native IDEs and CLIs (Cursor, Claude, VS Code) through a hosted Model Context Protocol (MCP) server, an npm-distributed CLI, and a coding-agent plugin. Backed by Battery Ventures and boldstart ventures with $17M in seed funding.
 image: https://baz.ai/seo.jpg
@@ -190,11 +196,11 @@ network: true
 overview: 'Baz Technologies is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Code Review, Developer Tools, AI Agents, and Application Security.
 
 
-  Baz Technologies'' developer surface includes documentation, getting-started guide, engineering blog, pricing, signup flow, support, changelog, and 22 more developer resources.'
-random_paper: 8
+  Baz Technologies'' developer surface includes documentation, getting-started guide, engineering blog, pricing, signup flow, support, changelog, and 23 more developer resources.'
+random_paper: 22
 score:
   band: thin
-  composite: 34.8
+  composite: 35.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -203,9 +209,9 @@ score:
       mean: 15.1
       score: 24.5
       weight: 0.15
-    base: 33.36
+    base: 33.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.77
+    uncapped: 34.99
   coverage:
     artifact_dirs: 18
     catalog_earned: 27.0
@@ -213,12 +219,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 68.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 52.4
+    developer_ergonomics: 53.5
     discoverability: 55.4
     operational_transparency: 28.6
   jurisdiction:
@@ -239,8 +245,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

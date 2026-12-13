@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.5
-  scored_at: '2026-11-28'
+  score: 49.0
+  scored_at: '2026-12-12'
 api_count: 10
 apis:
 - description: Remote Model Context Protocol server operated by IRONSCALES at mcp.ironscales.com, served over streamable HTTP at /mcp/. Access is OAuth 2.0 protected — an unauthenticated tools/list returns an RFC 67
@@ -54,46 +56,190 @@ apis:
   baseurl_source: declared
   description: The Authorization API from IRONSCALES — 1 operation(s) for authorization.
   name: IRONSCALES Authorization API
+  phrasing_intents:
+  - id: getJWTToken
+    intent: Get a JWT token for the AppAPI
+    question: How do I get a JWT token to call the AppAPI endpoints?
+  phrasing_ops: 1
   slug: ironscales-authorization-api
 - baseURL: https://appapi.ironscales.com/appapi
   baseurl_source: declared
   description: The Campaigns API from IRONSCALES — 3 operation(s) for campaigns.
   name: IRONSCALES Campaigns API
+  phrasing_intents:
+  - id: GetCampaignsDetails
+    intent: List phishing campaigns
+    question: Which phishing campaigns have been run against my company?
+  - id: PerformParticipantsAction
+    intent: Report or train campaign participants
+    question: How do I mark a phishing participant as reported?
+  - id: GetCampaignParticipantsDetails
+    intent: List participants of a campaign
+    question: Who opened or reported a phishing email?
+  phrasing_ops: 3
   slug: ironscales-campaigns-api
 - baseURL: https://appapi.ironscales.com/appapi
   baseurl_source: declared
   description: The Deepfake API from IRONSCALES — 1 operation(s) for deepfake.
   name: IRONSCALES Deepfake API
+  phrasing_intents:
+  - id: GetListOfDeepfakeSIEMEvents
+    intent: List deepfake lifecycle events
+    question: What happened to the suspicious emails flagged as deepfakes?
+  phrasing_ops: 1
   slug: ironscales-deepfake-api
 - baseURL: https://appapi.ironscales.com/appapi
   baseurl_source: declared
   description: The Emails API from IRONSCALES — 1 operation(s) for emails.
   name: IRONSCALES Emails API
+  phrasing_intents:
+  - id: ListOfEscalatedEmails
+    intent: List escalated emails
+    question: Which emails were escalated to the security team?
+  phrasing_ops: 1
   slug: ironscales-emails-api
 - baseURL: https://appapi.ironscales.com/appapi
   baseurl_source: declared
   description: The Incident API from IRONSCALES — 10 operation(s) for incident.
   name: IRONSCALES Incident API
+  phrasing_intents:
+  - id: GetAccountTakeoverIncidentDetails
+    intent: Get details of an account takeover incident
+    question: What happened in a specific account takeover incident?
+  - id: CreateAccountTakeoverRemediation
+    intent: Mark an account takeover incident and remediate
+    question: How do I mark a compromised mailbox as safe?
+  - id: ClassifySpecificIncident
+    intent: Classify an incident
+    question: How do I classify an incident as phishing or spam?
+  - id: GetDetailsOfSpecificIncident
+    intent: Get details of an incident
+    question: What is the classification and state of a specific incident?
+  - id: GetListOfIncidents
+    intent: List incidents
+    question: Which phishing and spam incidents need my attention?
+  - id: ReclusterIncident
+    intent: Move mitigations back to their original incident
+    question: How do I undo an uncluster and put mitigations back?
+  - id: GetListOfScanbackIncidents
+    intent: List scanback incidents
+    question: Which scanback incidents are still open?
+  - id: RemediationStatusesStats
+    intent: Get remediation status stats
+    question: What percentage of incidents were remediated within a date range?
+  phrasing_ops: 10
   slug: ironscales-incident-api
 - baseURL: https://appapi.ironscales.com/appapi
   baseurl_source: declared
   description: The Mailboxes API from IRONSCALES — 3 operation(s) for mailboxes.
   name: IRONSCALES Mailboxes API
+  phrasing_intents:
+  - id: GetComplianceReport
+    intent: Get a company's mailbox compliance report
+    question: How has each mailbox performed against phishing awareness over the last year?
+  - id: ListOfACompanyMailboxes
+    intent: List a company's mailboxes
+    question: Which mailboxes are protected and enabled in a company?
+  - id: BulkEditOfACompanyMailboxes
+    intent: Bulk edit a company's mailboxes
+    question: How do I enable or disable several mailboxes at once?
+  - id: GetUserCampaignPerformance
+    intent: Get user performance on campaigns
+    question: How do I see how users in a country performed on phishing campaigns?
+  phrasing_ops: 4
   slug: ironscales-mailboxes-api
 - baseURL: https://appapi.ironscales.com/appapi
   baseurl_source: declared
   description: The Mitigation API from IRONSCALES — 8 operation(s) for mitigation.
   name: IRONSCALES Mitigation API
+  phrasing_intents:
+  - id: GetDetailsOfMitigationsPerMailbox
+    intent: Get mitigation activity per mailbox
+    question: How many phishing attempts were mitigated per mailbox in the last 30 days?
+  - id: GetTheLatestCompanyImpersonationIncidents
+    intent: List latest impersonation incidents
+    question: What impersonation attempts have been reported recently?
+  - id: GetTheLatestCompanyImpersonationPaginatedIncidents
+    intent: Paginate impersonation incidents
+    question: Can I page through impersonation incidents for a period?
+  - id: GetACompanyMitigationDetails
+    intent: Get company-wide mitigation details
+    question: What is the overall mitigation activity for a company?
+  - id: GetACompanyMitigationStatistics
+    intent: Get company mitigation statistics
+    question: How many phishing incidents has a company mitigated overall?
+  - id: GetEmailsStats
+    intent: Get email phishing statistics
+    question: How many phishing emails were sent to a company's users over a date range?
+  - id: MostTargetedDepartments
+    intent: Find most targeted departments
+    question: Which departments received the most phishing attempts?
+  - id: MostTargetedEmployees
+    intent: Find most targeted employees
+    question: Who are the most targeted employees in a company?
+  phrasing_ops: 9
   slug: ironscales-mitigation-api
 - baseURL: https://appapi.ironscales.com/appapi
   baseurl_source: declared
   description: The SAT API from IRONSCALES — 15 operation(s) for sat.
   name: IRONSCALES SAT API
+  phrasing_intents:
+  - id: GetCampaignsList
+    intent: List security awareness campaigns
+    question: Which phishing and training campaigns exist in my company?
+  - id: CreateDraftCampaign
+    intent: Create a draft security awareness campaign
+    question: How do I create a new phishing training campaign that starts later?
+  - id: GetCampaignsLookup
+    intent: Look up campaign IDs by name
+    question: What campaign IDs match a name I'm thinking of?
+  - id: GetCampaignDetails
+    intent: Get a campaign's details
+    question: What are the settings of a specific campaign?
+  - id: DeleteCampaign
+    intent: Delete a campaign
+    question: How do I delete a campaign I no longer need?
+  - id: ApproveCampaign
+    intent: Approve a draft campaign
+    question: How do I approve a draft campaign so it can run?
+  - id: StopCampaign
+    intent: Stop an active campaign
+    question: How do I stop a phishing campaign that is still running?
+  - id: GetCallForActionPages
+    intent: List call for action pages
+    question: Which call for action pages are available for my campaigns?
+  phrasing_ops: 18
   slug: ironscales-sat-api
 - baseURL: https://appapi.ironscales.com/appapi
   baseurl_source: declared
   description: The Settings API from IRONSCALES — 4 operation(s) for settings.
   name: IRONSCALES Settings API
+  phrasing_intents:
+  - id: GetAccountTakeoverSensitivitySettings
+    intent: Get account takeover sensitivity settings
+    question: What account takeover sensitivity level is my company set to?
+  - id: UpdateAccountTakeoverSensitivitySettings
+    intent: Set account takeover sensitivity
+    question: How do I make account takeover detection more sensitive?
+  - id: GetAllowListSettings
+    intent: List the allow list
+    question: Which IP addresses, domains and sender addresses are on our allow list?
+  - id: CreateAllowListSettings
+    intent: Add an entry to the allow list
+    question: How do I allowlist a sender address or domain?
+  - id: UpdateAllowListEntry
+    intent: Update an allow list entry
+    question: How do I change an existing allow list entry?
+  - id: DeleteAllowListEntries
+    intent: Remove allow list entries
+    question: How do I remove several allow list entries at once?
+  - id: GetChallengedNotificationSettings
+    intent: Get challenged alert recipients
+    question: Who receives challenged alert notifications?
+  - id: CreateChallengedNotificationSettings
+    intent: Set challenged alert recipients
+    question: How do I replace the challenged alert recipients?
+  phrasing_ops: 14
   slug: ironscales-settings-api
 artifact_total: 34
 collections:
@@ -348,7 +494,7 @@ plans:
 - name: IRONSCALES Plans Pricing
   plan_count: 7
   slug: ironscales-plans-pricing
-random_paper: 9
+random_paper: 11
 rate_limits:
 - limit_count: 1
   name: IRONSCALES Rate Limits
@@ -368,7 +514,7 @@ rules:
   slug: ironscales-rules
 score:
   band: strong
-  composite: 63.7
+  composite: 63.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -383,9 +529,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 60.9
+    base: 60.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.72
+    uncapped: 63.46
   coverage:
     artifact_dirs: 36
     catalog_earned: 64.5
@@ -393,12 +539,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 87.2
     contract_governance: 18.2
     contract_quality: 56.3
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 80.0
     operational_transparency: 57.1
   previous_composite: 63.7
@@ -421,8 +567,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 34.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

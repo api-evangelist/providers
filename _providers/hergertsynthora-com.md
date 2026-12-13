@@ -4,7 +4,7 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Paid · Open access
+  label: Paid (free trial) · Open access
   onboarding: open
   pricing: paid
   public: true
@@ -14,17 +14,18 @@ access_model:
   - rate-limits
   - security
   - sandbox
-  trial: false
-  try_now: false
+  trial: true
+  try_now: true
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.1
-  scored_at: '2026-11-28'
+  score: 40.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 2
@@ -395,7 +397,7 @@ plans:
 - name: Hergert Synthora Price Estimates
   plan_count: 0
   slug: hergertsynthora-com-price-estimates
-random_paper: 3
+random_paper: 17
 rate_limits:
 - limit_count: 2
   name: Hergert Synthora Rate Limits
@@ -415,7 +417,7 @@ rules:
   slug: hergertsynthora-com-rules
 score:
   band: strong
-  composite: 56.4
+  composite: 56.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -430,9 +432,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.2
+    base: 54.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.38
+    uncapped: 56.2
   coverage:
     artifact_dirs: 44
     catalog_earned: 76.2
@@ -440,12 +442,12 @@ score:
     catalog_gap: 38.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 61.7
     contract_governance: 35.6
     contract_quality: 69.3
-    developer_ergonomics: 37.5
+    developer_ergonomics: 36.6
     discoverability: 75.0
     operational_transparency: 40.5
   jurisdiction:
@@ -473,8 +475,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

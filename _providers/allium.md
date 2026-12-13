@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.7
-  scored_at: '2026-11-28'
+  score: 39.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -57,16 +59,46 @@ apis:
   baseurl_source: declared
   description: The Explorer API from Allium — 6 operation(s) for explorer.
   name: Allium Explorer API
+  phrasing_intents:
+  - id: execute_query_api_v1_explorer_queries__query_id__run_post
+    intent: Run an explorer query
+    question: Can I execute a saved query through the explorer?
+  - id: execute_query_async_api_v1_explorer_queries__query_id__run_async_post
+    intent: Run a saved query in the background
+    question: Can I kick off a long-running query and check back later?
+  - id: get_latest_query_run_handler_api_v1_explorer_query_runs_get
+    intent: Get the latest query run for a query
+    question: What was the most recent run of a saved query?
+  - id: get_query_run_status_api_v1_explorer_query_runs__run_id__status_get
+    intent: Check the status of a query run
+    question: Has my query run finished yet?
+  - id: get_query_run_results_api_v1_explorer_query_runs__run_id__results_get
+    intent: Get the results of a query run
+    question: What did my query return when it ran?
+  - id: cancel_query_run_api_v1_explorer_query_runs__run_id__cancel_post
+    intent: Cancel a running query run
+    question: How do I stop a query that is still running?
+  phrasing_ops: 6
   slug: allium-explorer-api
 - baseURL: https://api.allium.so
   baseurl_source: declared
   description: The ping API from Allium — 1 operation(s) for ping.
   name: Allium Ping API
+  phrasing_intents:
+  - id: ping_ping_get
+    intent: Ping the Allium service
+    question: Is the Allium service up and responding?
+  phrasing_ops: 1
   slug: allium-ping-api
 - baseURL: https://api.allium.so
   baseurl_source: declared
   description: The Polygon API from Allium — 1 operation(s) for polygon.
   name: Allium Polygon API
+  phrasing_intents:
+  - id: get_polygon_nfts_api_v1_polygon_nfts__get
+    intent: List Polygon NFTs minted in a time range
+    question: Which Polygon NFTs were minted between two timestamps?
+  phrasing_ops: 1
   slug: allium-polygon-api
 artifact_total: 16
 asyncapis:
@@ -300,7 +332,7 @@ plans:
 - name: Allium Plans Pricing
   plan_count: 8
   slug: allium-plans-pricing
-random_paper: 20
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -316,7 +348,7 @@ rules:
   slug: allium-rules
 score:
   band: strong
-  composite: 61.3
+  composite: 61.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -331,9 +363,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.69
+    base: 61.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.27
+    uncapped: 60.97
   coverage:
     artifact_dirs: 39
     catalog_earned: 56.5
@@ -341,12 +373,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
     contract_quality: 51.5
-    developer_ergonomics: 64.3
+    developer_ergonomics: 62.8
     discoverability: 75.0
     operational_transparency: 35.7
   previous_composite: 61.3
@@ -366,8 +398,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 21.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

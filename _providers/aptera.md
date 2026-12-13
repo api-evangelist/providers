@@ -30,7 +30,7 @@ name: Aptera
 nav: Providers
 network: true
 overview: Aptera is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Software Development, Consulting, Application Modernization, and Microsoft.
-random_paper: 13
+random_paper: 21
 screenshot: https://apis.io/screenshots/aptera/aptera-2026-07-25T200928.png
 slug: aptera
 tags:

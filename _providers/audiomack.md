@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-28'
+  score: 21.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -91,7 +93,7 @@ apis:
   description: OAuth 1.0a request-token and access-token exchanges.
   name: Audiomack O Auth API
   slug: audiomack-oauth-api
-artifact_total: 37
+artifact_total: 40
 collections:
 - collection_type: open
   name: Audiomack Data Artist API
@@ -121,6 +123,46 @@ collections:
   name: Audiomack Data Artist User API
   slug: open-audiomack-user-api
 common:
+- group: design
+  href: https://artifacts.apis.io/audiomack/rules/audiomack-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/audiomack-rules.yml
+- group: design
+  href: https://artifacts.apis.io/audiomack/vocabulary/audiomack-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/audiomack-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/audiomack/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  href: https://artifacts.apis.io/audiomack/security/audiomack-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/audiomack-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/audiomack/conformance/audiomack-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/audiomack-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/audiomack/hosts/audiomack-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/audiomack-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/audiomack/integrations/audiomack-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/audiomack-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/audiomack/vendors/audiomack-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/audiomack-vendors.yml
 - group: company
   title: ''
   type: Blog
@@ -201,10 +243,6 @@ common:
 - group: docs
   title: ''
   type: Documentation
-  url: https://guide.audiomack.com
-- group: docs
-  title: ''
-  type: Documentation
   url: https://styleguide.audiomack.com
 - group: other
   title: ''
@@ -230,10 +268,6 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/audiomack
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/audiomack
 - group: other
   title: ''
   type: TikTok
@@ -242,10 +276,6 @@ common:
   title: ''
   type: Twitch
   url: https://www.twitch.tv/audiomack
-- group: other
-  title: ''
-  type: Apps
-  url: https://apps.apple.com/us/app/audiomack-music-downloader/id669528610
 - group: other
   title: ''
   type: Apps
@@ -301,8 +331,8 @@ overview: 'Audiomack publishes 1 API contract, indexed on the [APIs.io](https://
   The Audiomack catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Audiomack''s developer surface includes engineering blog, authentication, developer portal, documentation, getting-started guide, code examples, support, and 28 more developer resources.'
-random_paper: 6
+  Audiomack''s developer surface includes engineering blog, authentication, developer portal, documentation, getting-started guide, code examples, support, and 33 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -318,14 +348,14 @@ rules:
   slug: audiomack-rules
 score:
   band: developing
-  composite: 42.8
+  composite: 45.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.56
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 25.5
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -333,40 +363,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.93
+    base: 43.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.79
+    uncapped: 45.55
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 41.5
+    artifact_dirs: 30
+    catalog_earned: 42.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.7
   facets:
     access_clarity: 40.4
-    contract_governance: 13.6
+    contract_governance: 22.0
     contract_quality: 55.0
-    developer_ergonomics: 50.0
+    developer_ergonomics: 55.1
     discoverability: 66.1
     operational_transparency: 14.3
   previous_composite: 42.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 8
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -385,6 +418,14 @@ security:
   name: Audiomack Vulnerability Disclosure
   slug: audiomack-vulnerability-disclosure
   summary_line: no policy recorded
+skill_count: 3
+skills:
+- name: audiomack-follow-artist
+  slug: audiomack-follow-artist
+- name: audiomack-play-music
+  slug: audiomack-play-music
+- name: audiomack-stats-record
+  slug: audiomack-stats-record
 slug: audiomack
 tags:
 - Music

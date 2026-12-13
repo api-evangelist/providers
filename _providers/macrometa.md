@@ -38,11 +38,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 240
   human_in_the_loop: 9
@@ -704,7 +703,7 @@ modified: '2026-07-20'
 name: Macrometa
 nav: Providers
 network: true
-overview: 'Macrometa publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 63 APIs, including Activity Metrics API, Administration API, API key API, and 60 more. Tagged areas include Company, Infrastructure, Edge Computing, Database, and NoSQL.
+overview: 'Macrometa publishes 63 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity Metrics API, Administration API, API key API, and 60 more. Tagged areas include Company, Infrastructure, Edge Computing, Database, and NoSQL.
 
 
   The Macrometa catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -715,7 +714,7 @@ plans:
 - name: Macrometa Plans Pricing
   plan_count: 1
   slug: macrometa-plans-pricing
-random_paper: 17
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -731,7 +730,7 @@ rules:
   slug: macrometa-rules
 score:
   band: developing
-  composite: 46.7
+  composite: 45.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -746,11 +745,11 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 47.07
+    base: 45.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.7
+    uncapped: 45.53
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 28
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
@@ -760,11 +759,11 @@ score:
   facets:
     access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 55.5
+    contract_quality: 50.8
     developer_ergonomics: 73.2
     discoverability: 78.6
     operational_transparency: 26.2
-  previous_composite: 46.7
+  previous_composite: 45.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -781,8 +780,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

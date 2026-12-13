@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 8
 apis:
 - description: api.ui.ac.id is a Kong Enterprise 3.3.1.0 API gateway operated by the university on its own network. Every probed path — /, /v1, /status, /docs, /openapi.json, /oauth2/token, /.well-known/openid-confi
@@ -206,7 +208,7 @@ plans:
 - name: University of Indonesia Plans Pricing
   plan_count: 2
   slug: university-of-indonesia-plans-pricing
-random_paper: 13
+random_paper: 27
 rate_limits:
 - limit_count: 1
   name: University of Indonesia Rate Limits
@@ -222,9 +224,9 @@ score:
       mean: 18.4
       score: 18.6
       weight: 0.15
-    base: 16.02
+    base: 15.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.05
+    uncapped: 16.01
   coverage:
     artifact_dirs: 9
     catalog_earned: 47.0
@@ -237,7 +239,7 @@ score:
     access_clarity: 4.3
     contract_governance: 18.2
     contract_quality: 16.8
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 62.5
     operational_transparency: 4.8
   jurisdiction:
@@ -256,8 +258,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

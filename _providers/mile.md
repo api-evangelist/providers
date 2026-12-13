@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://lastmile.milenow.com/index.php
@@ -321,6 +323,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/mile-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://milenow.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://milenow.com/.well-known/skills/index.json
 created: '2026-07-17'
 description: Mile is an AI-native supply chain execution platform for brands and distributors that own their inventory and fulfill orders directly to customers. It unifies Order Management (OMS), Warehouse Management (WMS), and Transportation / last-mile delivery (TMS) in a single system, with MAC, an AI agent that acts on exceptions rather than only flagging them. Mile exposes a partner REST API at lastmile.milenow.com covering orders, customers, products, categories and brands, promotion bundles, routes, drivers, vehicles, warehouse inbound orders, Aramex shipping, order optimization, and configurable webhooks for order-status, order-creation, settlement, and inventory-transfer events.
 finops:
@@ -343,12 +353,12 @@ overview: 'Mile publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The Mile catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Mile''s developer surface includes documentation, API reference, engineering blog, signup flow, support, pricing, authentication, and 20 more developer resources.'
+  Mile''s developer surface includes documentation, API reference, engineering blog, signup flow, support, pricing, authentication, and 22 more developer resources.'
 plans:
 - name: Mile Plans Pricing
   plan_count: 0
   slug: mile-plans-pricing
-random_paper: 7
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -364,7 +374,7 @@ rules:
   slug: mile-rules
 score:
   band: developing
-  composite: 44.7
+  composite: 42.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -379,9 +389,9 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 40.46
+    base: 38.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.7
+    uncapped: 42.78
   coverage:
     artifact_dirs: 33
     catalog_earned: 41.5
@@ -389,12 +399,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.9
   facets:
-    access_clarity: 38.3
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 51.9
-    developer_ergonomics: 47.0
+    developer_ergonomics: 45.9
     discoverability: 73.2
     operational_transparency: 7.1
   previous_composite: 44.7
@@ -413,8 +423,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -6,17 +6,19 @@ access_model:
   pricing: unknown
   public: false
   source:
+  - authentication
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -24,30 +26,96 @@ agent_readiness:
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: false
+    idempotency: derived
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
-api_count: 1
+  score: 17.8
+  scored_at: '2026-12-12'
+api_count: 3
 apis:
 - description: Dework runs a public GraphQL API (Apollo Server) at api.dework.xyz/graphql that powers the Dework web app, plus a NestJS health endpoint at api.dework.xyz/health. The endpoint is live but undocumented
   name: Dework GraphQL API
   slug: dework-graphql-api
-artifact_total: 2
+- description: Dework's public REST API is documented on Paragraph's developer docs. The OpenAPI specification is available at https://docs.paragraph.com/openapi.json but is hosted on Paragraph's domain, not Dework'
+  name: Dework REST API
+  slug: dework-rest-api
+- description: Dework API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-09); not the provider's own document.
+  name: Dework API
+  slug: dework-api
+artifact_total: 13
 common:
+- group: design
+  href: https://artifacts.apis.io/dework/rules/dework-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/dework-rules.yml
+- group: design
+  href: https://artifacts.apis.io/dework/json-ld/dework-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/dework-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/dework/vocabulary/dework-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/dework-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/dework/data-model/dework-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/dework-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/dework/cli/dework-cli.yml
+  title: ''
+  type: CLI
+  url: cli/dework-cli.yml
+- group: design
+  href: https://artifacts.apis.io/dework/conventions/dework-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/dework-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/dework/conventions/dework-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/dework-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/dework/authentication/dework-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/dework-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/dework/conformance/dework-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/dework-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/dework/hosts/dework-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/dework-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/dework/vendors/dework-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/dework-vendors.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.paragraph.com/llms-full.txt
 - group: company
   title: ''
   type: Website
@@ -80,84 +148,133 @@ common:
   title: ''
   type: Twitter
   url: https://twitter.com/deworkxyz
-- group: agent
-  href: https://artifacts.apis.io/dework/llms/dework-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/dework-llms.txt
-- group: build
-  href: https://artifacts.apis.io/dework/packages/dework-packages.yml
-  title: ''
-  type: Packages
-  url: packages/dework-packages.yml
 - group: auth
   href: https://artifacts.apis.io/dework/security/dework-domain-security.yml
   title: ''
   type: DomainSecurity
   url: security/dework-domain-security.yml
+coverage:
+  checked: '2026-12-09'
+  detail: OpenAPI spec is hosted on Paragraph domain and cannot be verified as Dework's.
+  evidence:
+  - status: 200
+    url: https://docs.paragraph.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: Dework is a Web3-native task-management and bounty platform for DAOs and decentralized teams. Organizations create bounties, projects, and task boards; contributors build an on-chain reputation profile, claim or apply to tasks, and get paid in the DAO's own token or stablecoins from supported wallets (Gnosis/Safe, MetaMask, Phantom, WalletConnect). Dework offers token- and Discord-role gating, two-way Discord and GitHub sync, Notion and Coordinape integrations, batch payments, reputation staking, roadmaps, and leaderboards. It aggregates bounties and grants from hundreds of DAOs. The app is backed by an Apollo GraphQL API at api.dework.xyz; product documentation lives on GitBook. Backed by Paradigm.
 image: https://app.dework.xyz/logo.png
+json_schemas:
+- name: GetV1AgentsResponse
+  property_count: 7
+  slug: dework-get-v1-agents-response
+- name: GetV1AgentsStringResponse
+  property_count: 7
+  slug: dework-get-v1-agents-string-response
+- name: GetV1ContentResponse
+  property_count: 14
+  slug: dework-get-v1-content-response
+- name: GetV1MeResponse
+  property_count: 21
+  slug: dework-get-v1-me-response
+- name: GetV1PostsTagStringResponse
+  property_count: 2
+  slug: dework-get-v1-posts-tag-string-response
+- name: PutV1AgentsStringResponse
+  property_count: 7
+  slug: dework-put-v1-agents-string-response
+jsonld:
+- class_count: 36
+  name: Dework Context
+  property_count: 70
+  slug: dework-context
 layout: provider
 modified: '2026-07-18'
 name: Dework
 nav: Providers
 network: true
-overview: 'Dework is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Crypto Tools, Web3, DAO, and Task Management.
+overview: 'Dework is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Crypto Tools, Web3, DAO, and Task Management.
 
 
-  Dework''s developer surface includes documentation, getting-started guide, signup flow, support, engineering blog, and 6 more developer resources.'
-random_paper: 2
+  The Dework catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Dework''s developer surface includes CLI, authentication, API reference, documentation, getting-started guide, signup flow, support, and 14 more developer resources.'
+random_paper: 8
+rules:
+- authorship: generated
+  effective_rule_count: 84
+  extends:
+  - spectral:oas
+  name: Dework API Rules
+  rule_count: 43
+  severity_counts:
+    error: 40
+    hint: 0
+    info: 2
+    warn: 1
+  slug: dework-rules
 score:
-  band: emerging
-  composite: 13.0
+  band: thin
+  composite: 29.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -0.64
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 10.8
       weight: 0.15
-    base: 15.3
+    base: 30.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.04
+    uncapped: 29.62
   coverage:
-    artifact_dirs: 7
-    catalog_earned: 37.0
+    artifact_dirs: 23
+    catalog_earned: 60.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 78.0
+    catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 16.6
   facets:
     access_clarity: 10.6
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 26.2
-    discoverability: 73.2
+    contract_governance: 22.0
+    contract_quality: 28.9
+    developer_ergonomics: 53.5
+    discoverability: 69.6
     operational_transparency: 4.8
   previous_composite: 13.0
-  provenance: null
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 10.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/dework/dework-2026-07-25T211828.png
 security:
+- kind: authentication
+  name: Dework Authentication
+  slug: dework-authentication
+  summary_line: 1 scheme
 - kind: domain-security
   name: Dework Domain Security
   slug: dework-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: dework
 tags:
 - Company

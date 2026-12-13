@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.9
-  scored_at: '2026-11-28'
+  score: 43.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -95,12 +97,17 @@ apis:
   description: The User API from Astra — 11 operation(s) for user.
   name: Astra User API
   slug: astra-user-api
-artifact_total: 16
+artifact_total: 20
 asyncapis:
 - description: ''
   name: Astra Webhooks
   slug: astra-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/astra/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: other
   href: https://artifacts.apis.io/astra/capabilities/astra-capability-edges.yml
   title: ''
@@ -311,24 +318,24 @@ overview: 'Astra publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Astra catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Astra''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 33 more developer resources.'
-random_paper: 19
+  Astra''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 34 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
-  effective_rule_count: 55
+  effective_rule_count: 99
   extends:
   - spectral:oas
   name: Astra API Rules
-  rule_count: 14
+  rule_count: 58
   severity_counts:
-    error: 9
+    error: 43
     hint: 0
-    info: 4
-    warn: 1
+    info: 6
+    warn: 9
   slug: astra-rules
 score:
   band: developing
-  composite: 53.8
+  composite: 53.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -343,22 +350,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.15
+    base: 53.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.81
+    uncapped: 53.89
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 39
     catalog_earned: 59.2
     catalog_earned_first_party: 0.0
     catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 42.6
     contract_governance: 35.6
     contract_quality: 77.1
-    developer_ergonomics: 59.5
+    developer_ergonomics: 59.9
     discoverability: 73.2
     operational_transparency: 14.3
   previous_composite: 53.8
@@ -371,6 +378,7 @@ score:
       marker_coverage: 100.0
       total: 8
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     jurisdictions:
@@ -383,8 +391,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 28.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -403,6 +411,16 @@ security:
   name: Astra Trust Center
   slug: astra-trust-center
   summary_line: SOC 2, PCI DSS, GDPR, CCPA/CPRA
+skill_count: 4
+skills:
+- name: astra-cancel-transfer
+  slug: astra-cancel-transfer
+- name: astra-create-and-approve-card
+  slug: astra-create-and-approve-card
+- name: astra-create-and-retrieve-account
+  slug: astra-create-and-retrieve-account
+- name: astra-create-routine
+  slug: astra-create-routine
 slug: astra
 tags:
 - Company

@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.0
-  scored_at: '2026-11-28'
+  score: 42.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -57,24 +59,76 @@ apis:
   conformant_ops: 0
   description: Market indicators, points of interest and location lookups.
   name: stream-estate Indicators API
+  phrasing_intents:
+  - id: getPricePerMeter
+    intent: Get price per square meter evolution
+    question: How has the price per square meter changed in Paris over the last year?
+  - id: getPointsOfInterest
+    intent: Find points of interest near a location
+    question: What schools and parks are within a 500-meter radius of a property?
+  - id: locationAutocomplete
+    intent: Autocomplete a city or department name
+    question: How do I find the IRI for a city to use in filters?
+  - id: getCities
+    intent: List cities matching a name or zipcode
+    question: Which cities match a given name or zipcode?
+  phrasing_ops: 4
   slug: stream-estate-indicators-api
 - baseURL: https://api.stream.estate
   baseurl_source: declared
   description: Query aggregated real estate properties and their adverts.
   name: stream-estate Properties API
+  phrasing_intents:
+  - id: getProperties
+    intent: List properties matching criteria
+    question: Which properties cost under a given budget and have a surface above a minimum?
+  - id: getProperty
+    intent: Get one property
+    question: What are the details of a specific property?
+  - id: getSimilarProperties
+    intent: List properties similar to one
+    question: Which properties are similar to a given property?
+  phrasing_ops: 3
   slug: stream-estate-properties-api
 - baseURL: https://api.stream.estate
   baseurl_source: declared
   description: Saved searches with webhook or email notifications.
   name: stream-estate Searches API
+  phrasing_intents:
+  - id: getSearches
+    intent: List saved property searches
+    question: Which saved property searches do I have?
+  - id: createSearch
+    intent: Save a new property search
+    question: How do I save a new search for properties in a city?
+  - id: getSearch
+    intent: Get one saved search
+    question: What are the criteria of a specific saved search?
+  - id: updateSearch
+    intent: Update a saved search
+    question: How do I change the budget range on an existing search?
+  - id: deleteSearch
+    intent: Delete a saved search
+    question: How do I remove a saved search?
+  phrasing_ops: 5
   slug: stream-estate-searches-api
 - baseURL: https://api.stream.estate
   baseurl_source: declared
   description: Tools to test webhook integrations.
   name: stream-estate Webhooks API
+  phrasing_intents:
+  - id: simulateWebhook
+    intent: Send a test webhook to my endpoint
+    question: How do I test that my server receives a match webhook?
+  phrasing_ops: 1
   slug: stream-estate-webhooks-api
 artifact_total: 17
 common:
+- group: other
+  href: https://artifacts.apis.io/stream-estate/capabilities/stream-estate-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/stream-estate-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/stream-estate/agentic-access/stream-estate-agentic-access.yml
   title: ''
@@ -242,6 +296,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/stream-estate-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://stream.estate/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.stream.estate/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.stream.estate/.well-known/skills/index.json
 created: '2026-10-31'
 description: Stream.Estate provides a real-time real estate data API for PropTech companies, delivering over 50 million deduplicated property listings sourced from more than 1,500 data providers across France. The platform offers comprehensive market analytics, property insights, and live updates, enabling developers to build valuation tools, lead generation widgets, portfolio analysis, and market monitoring solutions. With robust API endpoints, webhook notifications, and flexible pricing plans, Stream.Estate empowers businesses to integrate accurate property data quickly and reliably.
 image: https://stream.estate/img/logo-dark.png
@@ -284,8 +350,8 @@ overview: 'stream-estate publishes 1 API contract, indexed on the [APIs.io](http
   The stream-estate catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  stream-estate''s developer surface includes changelog, authentication, signup flow, documentation, API reference, getting-started guide, support, and 29 more developer resources.'
-random_paper: 17
+  stream-estate''s developer surface includes changelog, authentication, signup flow, documentation, API reference, getting-started guide, support, and 33 more developer resources.'
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -301,7 +367,7 @@ rules:
   slug: stream-estate-rules
 score:
   band: strong
-  composite: 55.3
+  composite: 55.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -316,22 +382,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.55
+    base: 54.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.26
+    uncapped: 55.02
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 36
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 74.7
-    developer_ergonomics: 54.0
+    developer_ergonomics: 52.8
     discoverability: 85.0
     operational_transparency: 28.6
   needs_work:
@@ -357,8 +423,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

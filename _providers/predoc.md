@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-28'
+  score: 27.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -56,36 +58,119 @@ apis:
   baseurl_source: declared
   description: The Authentication API from Predoc — 1 operation(s) for authentication.
   name: Predoc Authentication API
+  phrasing_intents:
+  - id: AuthController_signIn_v1
+    intent: Get an access token for the partner API
+    question: How do I authenticate my partner application to the Predoc API?
+  phrasing_ops: 1
   slug: predoc-authentication-api
 - baseURL: https://partner-sandbox.predoc.ai/api/v1
   baseurl_source: declared
   description: The Documents API from Predoc — 1 operation(s) for documents.
   name: Predoc Documents API
+  phrasing_intents:
+  - id: DocumentController_getPatientClinicalSummary_v1
+    intent: Check a patient summary request
+    question: Has my patient clinical summary finished generating?
+  phrasing_ops: 1
   slug: predoc-documents-api
 - baseURL: https://partner-sandbox.predoc.ai/api/v1
   baseurl_source: declared
   description: The Events API from Predoc — 2 operation(s) for events.
   name: Predoc Events API
+  phrasing_intents:
+  - id: WebhookConfigurationController_createWebhookConfiguration_v1
+    intent: Subscribe a webhook to an event
+    question: How do I get notified by webhook when a patient record is created?
+  - id: WebhookConfigurationController_listWebhookConfigurations_v1
+    intent: List my webhook configurations
+    question: Which webhook configurations have I set up for event notifications?
+  - id: WebhookConfigurationController_updateWebhookConfiguration_v1
+    intent: Update an events webhook configuration
+    question: How do I change the email or URI of an events webhook I already set up?
+  - id: WebhookConfigurationController_deleteWebhookConfiguration_v1
+    intent: Delete a webhook configuration
+    question: How do I stop event notifications going to a webhook?
+  phrasing_ops: 4
   slug: predoc-events-api
 - baseURL: https://partner-sandbox.predoc.ai/api/v1
   baseurl_source: declared
   description: The Patient API from Predoc — 23 operation(s) for patient.
   name: Predoc Patient API
+  phrasing_intents:
+  - id: PatientController_searchPatientsByInformation_v1
+    intent: Search patients by demographic info
+    question: How do I find a patient by first and last name?
+  - id: PatientController_getPatientInformation_v1
+    intent: Get a patient's full profile
+    question: How do I get the complete demographic and contact details for a patient?
+  - id: PatientController_updatePatientInformation_v1
+    intent: Update a patient's demographic info
+    question: Can I change a patient's phone number or email while their requests are still open?
+  - id: PatientDocumentsController_getPatientAdditionalRecords_v1
+    intent: List a patient's additional records
+    question: Where are a patient's additional records stored and how do I download them?
+  - id: CuratedPatientDataController_getCuratedPatientData_v1
+    intent: Get curated patient data for a classification group
+    question: How do I get structured clinical data for a patient, like vitals or medications?
+  - id: PatientDocumentsController_getPatientDocuments_v1
+    intent: List a patient's documents
+    question: Which documents are available for a patient, and where do I download them?
+  - id: PatientDocumentsController_getPatientDrugAllergies_v1
+    intent: List a patient's drug allergies
+    question: What drug allergies are on file for a patient?
+  - id: PatientDocumentsController_getPatientFacesheets_v1
+    intent: List a patient's facesheets
+    question: Which facesheets exist for a patient, and where do I get the answers?
+  phrasing_ops: 25
   slug: predoc-patient-api
 - baseURL: https://partner-sandbox.predoc.ai/api/v1
   baseurl_source: declared
   description: The Record Request API from Predoc — 3 operation(s) for record request.
   name: Predoc Record Request API
+  phrasing_intents:
+  - id: RequestController_facesheetConfigs_v1
+    intent: List facesheet configurations for record requests
+    question: Which facesheet templates can I choose from when requesting a patient's records?
+  - id: RequestController_updateExistingRecordRequest_v1
+    intent: Update an existing patient record request
+    question: Can I change the provider a patient record is being released to on a request that hasn't started processing?
+  - id: RequestController_createRecordRequestV2_v2
+    intent: Create a patient and record request
+    question: How do I create a new patient and request their records in one step?
+  - id: RequestController_getListOfRecordRequests_v2
+    intent: List all patient record requests
+    question: How do I see every patient record request my organization has made?
+  phrasing_ops: 4
   slug: predoc-record-request-api
 - baseURL: https://partner-sandbox.predoc.ai/api/v1
   baseurl_source: declared
   description: The Record Upload API from Predoc — 3 operation(s) for record upload.
   name: Predoc Record Upload API
+  phrasing_intents:
+  - id: RecordUploadController_uploadAnonymousRecord_v1
+    intent: Upload a PDF record without a patient
+    question: How do I upload a PDF record when I don't have a patient profile yet?
+  - id: RecordUploadController_getAnonymousRecordUploadStatus_v1
+    intent: Check an anonymous record upload
+    question: Has my anonymous record upload finished processing?
+  - id: RecordUploadController_uploadRecordV2_v2
+    intent: Upload patient records with PII
+    question: How do I upload patient records that include personal information?
+  phrasing_ops: 3
   slug: predoc-record-upload-api
 - baseURL: https://partner-sandbox.predoc.ai/api/v1
   baseurl_source: declared
   description: The Retrieval API from Predoc — 2 operation(s) for retrieval.
   name: Predoc Retrieval API
+  phrasing_intents:
+  - id: RetrievalController_getRetrieval_v1
+    intent: Check a previous-provider retrieval
+    question: Has my previous-provider retrieval finished?
+  - id: RetrievalController_closeRetrieval_v1
+    intent: Close a previous-provider retrieval
+    question: How do I close a previous-provider retrieval I started?
+  phrasing_ops: 2
   slug: predoc-retrieval-api
 artifact_total: 34
 asyncapis:
@@ -341,7 +426,7 @@ overview: 'Predoc publishes 1 API contract, indexed on the [APIs.io](https://api
 
 
   Predoc''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, authentication, and 31 more developer resources.'
-random_paper: 13
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -357,7 +442,7 @@ rules:
   slug: predoc-rules
 score:
   band: strong
-  composite: 60.2
+  composite: 59.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -372,22 +457,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.17
+    base: 58.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.18
+    uncapped: 59.86
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 48.9
     contract_governance: 35.6
     contract_quality: 75.3
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 75.0
     operational_transparency: 42.9
   previous_composite: 60.2
@@ -411,8 +496,8 @@ score:
     regime: Health
     regime_id: health
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

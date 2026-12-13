@@ -40,6 +40,11 @@ apis:
   slug: eorcompass-com-mcp-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/eorcompass-com/capabilities/eorcompass-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/eorcompass-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/eorcompass-com/agentic-access/eorcompass-com-agentic-access.yml
   title: ''
@@ -185,8 +190,8 @@ overview: 'eorcompass-com publishes 1 API contract, indexed on the [APIs.io](htt
   The eorcompass-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  eorcompass-com''s developer surface includes signup flow, authentication, getting-started guide, support, pricing, and 22 more developer resources.'
-random_paper: 18
+  eorcompass-com''s developer surface includes signup flow, authentication, getting-started guide, support, pricing, and 23 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 57

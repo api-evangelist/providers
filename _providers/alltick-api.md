@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-11-28'
+  score: 31.8
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Token-authenticated WebSocket streaming API for real-time market data. Two endpoints — wss://quote.alltick.co/quote-stock-b-ws-api for equities and wss://quote.alltick.co/quote-b-ws-api for forex, cry
@@ -57,16 +59,58 @@ apis:
   baseurl_source: declared
   description: The Quote B Api API from AllTick API — 4 operation(s) for quote b api.
   name: AllTick API Quote B API
+  phrasing_intents:
+  - id: getForexKline
+    intent: Get historical K-line data for forex and crypto
+    question: How do I get 1-minute candlesticks for Bitcoin over the last month?
+  - id: postForexBatchKline
+    intent: Get the latest 2 K-lines for several products
+    question: Can I get the latest two candles for BTC/USD and ETH/USD in one request?
+  - id: getForexDepthTick
+    intent: Get the latest order book for forex and crypto
+    question: What is the best bid and ask for a currency pair right now?
+  - id: getForexTradeTick
+    intent: Get the latest trade price for forex and crypto
+    question: What was the most recent trade price for a currency pair?
+  phrasing_ops: 4
   slug: alltick-api-quote-b-api-api
 - baseURL: https://quote.alltick.co
   baseurl_source: declared
   description: The Quote Stock B Api API from AllTick API — 5 operation(s) for quote stock b api.
   name: AllTick API Quote Stock B API
+  phrasing_intents:
+  - id: getStockKline
+    intent: Get historical candlestick data for stocks
+    question: How do I pull OHLCV candlestick data for a stock over a time range?
+  - id: postStockBatchKline
+    intent: Get the latest two K-lines for several stocks
+    question: Can I get the latest two candlesticks for a list of stock products in one request?
+  - id: getStockDepthTick
+    intent: Get the latest order book depth for stocks
+    question: What are the best bid and ask prices for a stock right now?
+  - id: getStockTradeTick
+    intent: Get the latest trade price for stocks
+    question: What is the most recent traded price for a stock?
+  - id: getStockStaticInfo
+    intent: Get basic info for stock products
+    question: What is the full name and current price of a stock?
+  phrasing_ops: 5
   slug: alltick-api-quote-stock-b-api-api
 - baseURL: https://quote.alltick.co
   baseurl_source: declared
   description: The Suspension API from AllTick API — 3 operation(s) for suspension.
   name: AllTick API Suspension API
+  phrasing_intents:
+  - id: getSseSuspension
+    intent: Get Shanghai Stock Exchange suspensions
+    question: Which stocks are suspended or resumed on the Shanghai Stock Exchange?
+  - id: getNyseSuspension
+    intent: Get New York Stock Exchange suspensions
+    question: What stocks are suspended on the New York Stock Exchange?
+  - id: getNasdaqSuspension
+    intent: Get NASDAQ suspension data
+    question: Which NASDAQ stocks are suspended?
+  phrasing_ops: 3
   slug: alltick-api-suspension-api
 artifact_total: 15
 asyncapis:
@@ -286,7 +330,7 @@ rules:
   slug: alltick-api-rules
 score:
   band: strong
-  composite: 59.9
+  composite: 56.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -301,9 +345,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.1
+    base: 56.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.91
+    uncapped: 56.34
   coverage:
     artifact_dirs: 36
     catalog_earned: 65.5
@@ -311,15 +355,15 @@ score:
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.8
+  delta: -3.6
   facets:
     access_clarity: 74.5
     contract_governance: 18.2
     contract_quality: 55.2
-    developer_ergonomics: 66.1
+    developer_ergonomics: 52.9
     discoverability: 73.2
-    operational_transparency: 66.7
-  previous_composite: 58.1
+    operational_transparency: 59.5
+  previous_composite: 59.9
   provenance:
     conformance: derived
     contracts:
@@ -335,8 +379,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

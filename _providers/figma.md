@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.7
-  scored_at: '2026-11-28'
+  score: 61.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -383,6 +385,16 @@ apis:
     question: Can I embed a Figma file or published Make site in my page with oEmbed?
   phrasing_ops: 1
   slug: figma-o-embed-api
+- baseURL: https://api.figma.com
+  baseurl_source: declared
+  description: Operations that use unique style keys for identification
+  name: Figma Keys API
+  phrasing_intents:
+  - id: getStyle
+    intent: Get a style by key
+    question: How do I look up a style's metadata by its key?
+  phrasing_ops: 1
+  slug: figma-keys-api
 arazzos:
 - description: Confirm a file and node exist, then attach a code or doc link to that node.
   name: Figma Attach Dev Resource to Node
@@ -420,7 +432,7 @@ arazzos:
 - description: Walk a team to its first project, list that project's files, and read one file's version history.
   name: Figma Snapshot Team Project Versions
   slug: figma-snapshot-team-project-versions-workflow
-artifact_total: 581
+artifact_total: 582
 asyncapis:
 - description: Figma Webhooks allow applications to receive real-time notifications when events occur in Figma files and projects. Webhooks are configured at the team level and send HTTP POST requests with JSON payl
   name: Figma Webhooks
@@ -2454,7 +2466,7 @@ modified: '2026-11-12'
 name: Figma
 nav: Providers
 network: true
-overview: 'Figma publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Files API, Projects API, Component Sets API, and 16 more. Tagged areas include Collaboration, Design, Graphics, Interfaces, and Prototypes.
+overview: 'Figma publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Files API, Projects API, Component Sets API, and 17 more. Tagged areas include Collaboration, Design, Graphics, Interfaces, and Prototypes.
 
 
   The Figma catalog on APIs.io includes 1 event-driven AsyncAPI specification, 13 JSON-LD contexts, and 4 Spectral governance rulesets.
@@ -2468,7 +2480,7 @@ plans:
 - name: Figma Price Estimates
   plan_count: 0
   slug: figma-price-estimates
-random_paper: 22
+random_paper: 12
 rate_limits:
 - limit_count: 13
   name: Figma Rate Limits
@@ -2528,19 +2540,19 @@ scopes:
   summary_line: 31 scopes
 score:
   band: exemplar
-  composite: 74.6
+  composite: 76.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 3.77
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 40.2
       weight: 0.15
     - against: base
-      contribution: -5.09
+      contribution: -2.22
       facet: open_source
-      score: 25.0
+      score: 53.8
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -2548,22 +2560,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 75.86
+    base: 76.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.57
+    uncapped: 76.86
   coverage:
-    artifact_dirs: 52
+    artifact_dirs: 53
     catalog_earned: 90.0
     catalog_earned_first_party: 24.0
     catalog_gap: 25.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.5
   facets:
-    access_clarity: 97.9
+    access_clarity: 91.5
     contract_governance: 31.8
-    contract_quality: 73.1
-    developer_ergonomics: 74.4
+    contract_quality: 78.4
+    developer_ergonomics: 75.0
     discoverability: 81.7
     operational_transparency: 85.7
   jurisdiction:
@@ -2579,16 +2591,16 @@ score:
       reason: not_a_repo
   open_source:
     applies: true
-    score: 25.0
-  previous_composite: 74.6
+    score: 53.8
+  previous_composite: 75.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 29
+      marker_coverage: 90.0
+      total: 20
     mcp: first-party
     skills: derived
   regulatory:
@@ -2596,9 +2608,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 40.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

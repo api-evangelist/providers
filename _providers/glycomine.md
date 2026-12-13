@@ -1,0 +1,168 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-12'
+api_count: 0
+artifact_total: 1
+common:
+- group: agent
+  href: https://artifacts.apis.io/glycomine/llms/glycomine-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/glycomine-llms.txt
+- group: other
+  href: https://artifacts.apis.io/glycomine/hosts/glycomine-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/glycomine-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/glycomine/vendors/glycomine-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/glycomine-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.glycomine.com/terms-of-use/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.glycomine.com/privacy-policy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.glycomine.com/news/
+- group: auth
+  href: https://artifacts.apis.io/glycomine/security/glycomine-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/glycomine-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.glycomine.com/
+coverage:
+  checked: '2026-12-02'
+  detail: No OpenAPI, AsyncAPI, GraphQL, or other machine-readable contract found at the API host.
+  evidence:
+  - status: error
+    url: https://api.glycomine.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-12-02'
+description: Glycomine is a biotechnology company developing replacement therapies for rare genetic diseases, focusing on PMM2‑CDG. The firm has received FDA clearance for an IND for its lead candidate GLM101 and is conducting a global Phase 2b trial (POLAR) to assess safety and efficacy. Glycomine aims to improve quality of life for patients, caregivers, and families affected by these conditions, and provides detailed information about its mission, clinical programs, and regulatory status on its website.
+image: https://www.glycomine.com/wp-content/uploads/2021/12/glycomine.jpg
+layout: provider
+modified: '2026-12-02'
+name: Glycomine
+nav: Providers
+network: true
+overview: Glycomine is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Biotechnology, Rare Disease, Therapeutics, Clinical Trials, and PMM2-CDG.
+random_paper: 15
+score:
+  band: minimal
+  composite: 8.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 9.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.24
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 57.1
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 8.2
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 6.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+screenshot: https://apis.io/screenshots/glycomine/glycomine-2026-12-08T212557.png
+security:
+- kind: domain-security
+  name: Glycomine Domain Security
+  slug: glycomine-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: glycomine
+tags:
+- Biotechnology
+- Rare Disease
+- Therapeutics
+- Clinical Trials
+- PMM2-CDG
+website: https://www.glycomine.com/
+---

@@ -16,7 +16,7 @@
      "slug": "postman",
      "description": "Postman is the world's leading API platform, used by 35+ million developers to design, build, test, document, mock, monitor, and govern APIs across the entire API lifecycle. The platform spans Collections, Workspaces, the API Client, Spec Hub, Mock Servers, Monitors, the Postman CLI, Newman, Flows, AI Agent Builder, the Postman MCP Server and MCP Generator, API Governance, the Private API Network, Live Collections, Insights, and a public Postman API Network with millions of public workspaces.",
      "screenshot": "https://artifacts.apis.io/postman/screenshots/postman-2026-06-20T192015.png",
-     "score": 82.9,
+     "score": 81.1,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
@@ -24,11 +24,11 @@
       "contract_quality": 79.1,
       "contract_governance": 45.5,
       "operational_transparency": 57.1,
-      "developer_ergonomics": 78.0,
+      "developer_ergonomics": 69.2,
       "access_clarity": 89.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -47,7 +47,7 @@
        }
       ]
      },
-     "agent_score": 54.5,
+     "agent_score": 53.6,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -60,7 +60,7 @@
       "openapi_examples": "partial",
       "rate_limit_signal": "documented",
       "event_surface_described": "verified",
-      "agent_skills": "derived",
+      "agent_skills": "verified",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -75,7 +75,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": true,
+      "cli": "quarter"
      },
      "tier": "Client Platforms",
      "rank": 1
@@ -96,7 +98,7 @@
      "slug": "insomnia",
      "description": "Insomnia is an open-source, cross-platform API development platform by Kong for designing, debugging, and testing HTTP, REST, GraphQL, gRPC, SOAP, WebSockets, SSE, and Socket.IO APIs. It includes an Inso CLI for CI/CD integration, cloud-hosted and self-hosted mock servers, OpenAPI spec design tools, and collaborative features with cloud sync, local vault, and Git storage options.",
      "screenshot": "https://artifacts.apis.io/insomnia/screenshots/insomnia-2026-06-20T183403.png",
-     "score": 59.4,
+     "score": 59.5,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -104,11 +106,11 @@
       "contract_quality": 70.1,
       "contract_governance": 35.6,
       "operational_transparency": 26.2,
-      "developer_ergonomics": 60.1,
+      "developer_ergonomics": 61.0,
       "access_clarity": 83.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -116,7 +118,7 @@
       "score": 18.6,
       "matched_via": "fallback"
      },
-     "agent_score": 20.6,
+     "agent_score": 21.6,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -129,7 +131,7 @@
       "openapi_examples": false,
       "rate_limit_signal": "derived",
       "event_surface_described": false,
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -144,7 +146,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "half"
      },
      "tier": "Client Platforms",
      "rank": 2
@@ -157,15 +161,15 @@
    "label": "Developing",
    "range": "39.3 – 54.2",
    "blurb": "Real signal across most facets with visible, nameable gaps.",
-   "count": 2,
-   "shown": 2,
+   "count": 3,
+   "shown": 3,
    "providers": [
     {
      "name": "API Dash",
      "slug": "api-dash",
      "description": "API Dash is a beautiful AI-powered open-source cross-platform API client built with Flutter, available on Desktop (macOS, Windows, Linux) and Mobile. It provides HTTP and GraphQL request creation, response visualization, folder and collection organization, code generation for multiple languages, and support for 40+ MIME types including image, audio, and PDF preview. Developed by the foss42 organization, API Dash is a lightweight alternative to Postman and Insomnia with an active open source community.",
      "screenshot": "https://artifacts.apis.io/api-dash/screenshots/api-dash-2026-06-20T172202.png",
-     "score": 49.3,
+     "score": 49.1,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -173,11 +177,11 @@
       "contract_quality": 42.7,
       "contract_governance": 13.6,
       "operational_transparency": 33.3,
-      "developer_ergonomics": 58.9,
+      "developer_ergonomics": 57.6,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -185,7 +189,7 @@
       "score": 40.2,
       "matched_via": "fallback"
      },
-     "agent_score": 31.0,
+     "agent_score": 30.5,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -198,7 +202,7 @@
       "openapi_examples": "partial",
       "rate_limit_signal": "documented",
       "event_surface_described": false,
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": "signal",
       "agent_card": false,
@@ -213,7 +217,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Local-First & Offline-First Clients",
      "rank": 3
@@ -223,7 +229,7 @@
      "slug": "fiddler",
      "description": "Fiddler by Telerik (Progress Software) is a family of HTTP debugging proxy tools for capturing, inspecting, modifying, and replaying HTTP and HTTPS traffic between a machine and the internet. The line comprises Fiddler Everywhere (the cross-platform flagship), Fiddler Classic (the original Windows proxy, licensed for non-commercial use only as of 2026-08-03), Fiddler Everywhere Reporter (a free capture-and-report companion) and FiddlerCore (an embeddable proxy engine for .NET). Fiddler publishes no hosted REST API; its programmatic surface is a first-party Model Context Protocol server hosted by the Fiddler Everywhere desktop app on the loopback interface, exposing 20 documented tools that let a coding agent start captures, read sessions and request/response details, apply filters, create traffic-rewriting rules, run a reverse proxy and cache LLM agent calls. Progress also publishes three official Agent Skills for it. Fiddler Jam was retired by Progress on 2024-07-01.",
      "screenshot": "https://artifacts.apis.io/fiddler/screenshots/fiddler-2026-06-20T181148.png",
-     "score": 47.0,
+     "score": 46.7,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -231,11 +237,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 59.5,
-      "developer_ergonomics": 61.9,
+      "developer_ergonomics": 60.5,
       "access_clarity": 85.1
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -243,7 +249,7 @@
       "score": 35.3,
       "matched_via": "fallback"
      },
-     "agent_score": 20.5,
+     "agent_score": 18.4,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": false,
@@ -256,7 +262,7 @@
       "openapi_examples": false,
       "rate_limit_signal": "documented",
       "event_surface_described": false,
-      "agent_skills": true,
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -271,10 +277,72 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Local-First & Offline-First Clients",
      "rank": 4
+    },
+    {
+     "name": "Hoppscotch",
+     "slug": "hoppscotch",
+     "description": "Hoppscotch is an open-source API development ecosystem that provides a lightweight, browser-based client for testing and debugging REST, GraphQL, WebSockets, Server‑Sent Events, and MQTT APIs. It offers real‑time collaboration, environment variables, collections, and test scripting across web, desktop, and CLI clients, helping developers create, explore, and share API requests efficiently while saving development time.",
+     "screenshot": "https://artifacts.apis.io/hoppscotch/screenshots/hoppscotch-2026-06-20T182832.png",
+     "score": 45.0,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 66.7,
+      "contract_quality": 19.6,
+      "contract_governance": 22.0,
+      "operational_transparency": 47.6,
+      "developer_ergonomics": 65.1,
+      "access_clarity": 51.1
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 24.5,
+      "matched_via": "fallback"
+     },
+     "agent_score": 35.2,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "verified",
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "full",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": true,
+      "cli": "three_quarters"
+     },
+     "tier": "Client Platforms",
+     "rank": 5
     }
    ]
   },
@@ -287,11 +355,198 @@
    "shown": 5,
    "providers": [
     {
+     "name": "JetBrains HTTP Client",
+     "slug": "http-client",
+     "description": "HTTP Client is JetBrains' built-in tool for creating, editing, and executing HTTP requests directly from the IDE. Requests are stored in .http and .rest files alongside source code, with code highlighting, completion for hosts and methods, code folding, inline documentation, and live templates accelerating composition. The client supports HTTP/1.1 and HTTP/2 requests, gRPC unary and server-streaming calls, WebSocket connections, GraphQL operations, server-sent events, and imports from cURL and Postman collections. Environment files define reusable variables across global, request, and secured scopes; the cookie jar, request history, run/debug configurations, and Services tool window response viewer round out a workflow tightly integrated with the IntelliJ-based IDE family.",
+     "screenshot": "https://artifacts.apis.io/http-client/screenshots/http-client-2026-06-20T182910.png",
+     "score": 34.7,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 75.0,
+      "contract_quality": 19.9,
+      "contract_governance": 35.6,
+      "operational_transparency": 35.7,
+      "developer_ergonomics": 32.6,
+      "access_clarity": 25.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 26.5,
+      "matched_via": "fallback",
+      "jurisdictions_satisfied": 1,
+      "jurisdictions": [
+       {
+        "standard": "gdpr",
+        "jurisdiction": "EU"
+       }
+      ]
+     },
+     "agent_score": 19.2,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": false,
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "tier": "Local-First & Offline-First Clients",
+     "rank": 6
+    },
+    {
+     "name": "Voiden",
+     "slug": "voiden",
+     "description": "Voiden is an offline-first, Git-native API workspace that unifies API design, testing, and documentation in plain Markdown .void files stored alongside your codebase. It uses composable, reusable blocks (endpoints, auth, headers, params, bodies) that behave like code — inheritable, versionable, and composable — eliminating copy-paste drift across API definitions. Supports REST, GraphQL, WebSocket, and gRPC. Built on Electron (TypeScript), Apache 2.0 licensed.",
+     "screenshot": "https://artifacts.apis.io/voiden/screenshots/voiden-2026-06-20T201127.png",
+     "score": 31.5,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 21.3,
+      "contract_governance": 23.5,
+      "operational_transparency": 35.7,
+      "developer_ergonomics": 17.9,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 10.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 2.5,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": "partial",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "tier": "Local-First & Offline-First Clients",
+     "rank": 7
+    },
+    {
+     "name": "Firecamp",
+     "slug": "firecamp",
+     "description": "Firecamp is an open-source API development platform for designing, testing, and documenting REST, GraphQL, and WebSocket APIs. It provides multi-protocol playgrounds (REST, GraphQL, WebSocket, SocketIO), team collaboration in shared workspaces, API collection management, a test runner, and CLI/CI-CD integration. Firecamp does not expose a public consumer API; it is a tooling product for working with other APIs.",
+     "screenshot": "https://artifacts.apis.io/firecamp/screenshots/firecamp-2026-06-20T181227.png",
+     "score": 31.4,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 19.0,
+      "developer_ergonomics": 37.2,
+      "access_clarity": 74.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 3.7,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "quarter"
+     },
+     "tier": "Client Platforms",
+     "rank": 8
+    },
+    {
      "name": "HTTPie",
      "slug": "httpie",
      "description": "HTTPie is a user-friendly command-line and web-based HTTP client designed for testing, debugging, and interacting with APIs and HTTP services. It provides expressive syntax that mirrors actual HTTP requests, formatted and syntax-highlighted output, native JSON support, file uploads, form submissions, persistent sessions, multiple authentication schemes (basic, digest, bearer, .netrc, and an extensible plugin system covering OAuth, AWS, NTLM, and more), download mode similar to wget, HTTPS and proxy support, and cross-platform installation across Linux, macOS, Windows, and FreeBSD. The companion HTTPie web app and Desktop client layer a graphical interface over the same request and response model that the CLI exposes.",
      "screenshot": "https://artifacts.apis.io/httpie/screenshots/httpie-2026-06-20T182915.png",
-     "score": 30.5,
+     "score": 30.4,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -299,11 +554,11 @@
       "contract_quality": 61.9,
       "contract_governance": 9.8,
       "operational_transparency": 11.9,
-      "developer_ergonomics": 23.8,
+      "developer_ergonomics": 23.3,
       "access_clarity": 17.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -339,44 +594,46 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Client Platforms",
-     "rank": 5
+     "rank": 9
     },
     {
-     "name": "Voiden",
-     "slug": "voiden",
-     "description": "Voiden is an offline-first, Git-native API workspace that unifies API design, testing, and documentation in plain Markdown .void files stored alongside your codebase. It uses composable, reusable blocks (endpoints, auth, headers, params, bodies) that behave like code — inheritable, versionable, and composable — eliminating copy-paste drift across API definitions. Supports REST, GraphQL, WebSocket, and gRPC. Built on Electron (TypeScript), Apache 2.0 licensed.",
-     "screenshot": "https://artifacts.apis.io/voiden/screenshots/voiden-2026-06-20T201127.png",
-     "score": 30.4,
+     "name": "Kreya",
+     "slug": "kreya",
+     "description": "Kreya is a privacy‑first desktop client that lets developers explore, test, and automate APIs built with gRPC, REST, GraphQL, WebSocket, and Server‑Sent Events. It stores all request definitions and test scripts in git‑diffable files, making version control and code review straightforward. The tool supports full gRPC streaming modes, flexible environment configurations, automated snapshot testing, and scripting capabilities, helping teams ensure API reliability and consistency across development cycles.",
+     "screenshot": "https://artifacts.apis.io/kreya/screenshots/kreya-2026-06-20T184156.png",
+     "score": 28.9,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
-      "discoverability": 57.1,
-      "contract_quality": 21.3,
-      "contract_governance": 23.5,
-      "operational_transparency": 35.7,
-      "developer_ergonomics": 11.9,
-      "access_clarity": 12.8
+      "discoverability": 64.3,
+      "contract_quality": 12.0,
+      "contract_governance": 22.0,
+      "operational_transparency": 26.2,
+      "developer_ergonomics": 32.6,
+      "access_clarity": 31.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 10.8,
+      "score": 18.6,
       "matched_via": "fallback"
      },
-     "agent_score": 0.6,
-     "agent_band": "human-only",
+     "agent_score": 26.4,
+     "agent_band": "agent-aware",
      "agent_dims": {
-      "spec_presence": false,
+      "spec_presence": true,
       "agentic_access": false,
       "reversibility_documented": false,
       "mcp_server": false,
-      "auth_clarity": false,
+      "auth_clarity": "served",
       "idempotency": false,
       "error_semantics": false,
       "openapi_examples": false,
@@ -387,155 +644,51 @@
       "consent_identity": false,
       "agent_card": false,
       "dry_run_mode": false,
-      "delegated_identity": false,
+      "delegated_identity": "served",
       "protected_resource_metadata": false,
       "dynamic_client_registration": false,
       "agentic_commerce": false,
       "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
+      "operation_distinctiveness": "distinct",
       "mcp_tool_quality": "na",
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "served",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Local-First & Offline-First Clients",
-     "rank": 6
-    },
-    {
-     "name": "Firecamp",
-     "slug": "firecamp",
-     "description": "Firecamp is an open-source API development platform for designing, testing, and documenting REST, GraphQL, and WebSocket APIs. It provides multi-protocol playgrounds (REST, GraphQL, WebSocket, SocketIO), team collaboration in shared workspaces, API collection management, a test runner, and CLI/CI-CD integration. Firecamp does not expose a public consumer API; it is a tooling product for working with other APIs.",
-     "screenshot": "https://artifacts.apis.io/firecamp/screenshots/firecamp-2026-06-20T181227.png",
-     "score": 29.8,
-     "band": "thin",
-     "band_label": "Thin",
-     "facets": {
-      "discoverability": 57.1,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 19.0,
-      "developer_ergonomics": 28.6,
-      "access_clarity": 74.5
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 7.8,
-      "matched_via": "fallback"
-     },
-     "agent_score": 2.5,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": "documented",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "tier": "Client Platforms",
-     "rank": 7
-    },
-    {
-     "name": "Hoppscotch",
-     "slug": "hoppscotch",
-     "description": "Hoppscotch is a lightweight open-source browser-based API client supporting REST, GraphQL, WebSockets, SSE, and MQTT.",
-     "screenshot": "https://artifacts.apis.io/hoppscotch/screenshots/hoppscotch-2026-06-20T182832.png",
-     "score": 29.2,
-     "band": "thin",
-     "band_label": "Thin",
-     "facets": {
-      "discoverability": 58.3,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 47.6,
-      "developer_ergonomics": 35.7,
-      "access_clarity": 51.1
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 13.7,
-      "matched_via": "fallback"
-     },
-     "agent_score": 15.1,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": "verified",
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": "documented",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "full",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
-     },
-     "tier": "Client Platforms",
-     "rank": 8
-    },
+     "rank": 10
+    }
+   ]
+  },
+  {
+   "band": "emerging",
+   "label": "Emerging",
+   "range": "11 – 26.1",
+   "blurb": "More than an index entry but still mostly links rather than artifacts.",
+   "count": 17,
+   "shown": 17,
+   "providers": [
     {
      "name": "REST Client",
      "slug": "rest-client",
      "description": "REST Client is a Visual Studio Code extension developed by Huachao Mao that enables developers to send HTTP requests and view responses directly within the VS Code editor. It supports RFC 2616 HTTP request format using .http and .rest files, GraphQL queries, cURL commands, multiple authentication schemes (Basic, Digest, SSL Client Certificates, Azure AD, AWS Signature v4, AWS Cognito), environment and file variables, request chaining, cookie management, code generation to multiple languages, and response saving. The extension is installed via the VS Code Marketplace under the identifier humao.rest-client and is widely used as a lightweight alternative to dedicated API clients like Postman and Insomnia.",
      "screenshot": "https://artifacts.apis.io/rest-client/screenshots/rest-client-2026-06-20T193111.png",
-     "score": 26.2,
-     "band": "thin",
-     "band_label": "Thin",
+     "score": 26.1,
+     "band": "emerging",
+     "band_label": "Emerging",
      "facets": {
       "discoverability": 57.1,
       "contract_quality": 33.8,
       "contract_governance": 23.5,
       "operational_transparency": 26.2,
-      "developer_ergonomics": 21.4,
+      "developer_ergonomics": 20.9,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -571,27 +724,79 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Local-First & Offline-First Clients",
-     "rank": 9
-    }
-   ]
-  },
-  {
-   "band": "emerging",
-   "label": "Emerging",
-   "range": "11 – 26.1",
-   "blurb": "More than an index entry but still mostly links rather than artifacts.",
-   "count": 17,
-   "shown": 17,
-   "providers": [
+     "rank": 11
+    },
+    {
+     "name": "Milkman",
+     "slug": "milkman",
+     "description": "Milkman is a JavaFX‑based, open‑source request/response workbench that serves as a desktop alternative to tools like Postman and Insomnia. It offers a plugin‑driven architecture supporting a wide range of protocols such as HTTP/REST, GraphQL, gRPC (including server reflection and streaming), WebSocket, Socket.IO, JDBC/SQL, Cassandra CQL, and the Model Context Protocol (MCP). The application emphasizes low memory usage compared to Electron‑based clients and provides features like workspaces, environments, collections, OAuth handling, import from Postman/Insomnia, Git‑based team sync, a CLI for terminal usage, and a test runner for sequential request execution. The official site https://milkman.dev presents documentation, a blog, community links, and a privacy policy, highlighting its extensibility and active development.",
+     "screenshot": "https://artifacts.apis.io/milkman/screenshots/milkman-2026-06-20T185559.png",
+     "score": 23.7,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 26.2,
+      "developer_ergonomics": 55.8,
+      "access_clarity": 21.3
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 9.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 4.3,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "quarter"
+     },
+     "tier": "Local-First & Offline-First Clients",
+     "rank": 12
+    },
     {
      "name": "Requests",
      "slug": "requests",
      "description": "Requests is a simple and elegant HTTP library for Python, designed for human beings. Published under the Apache2 license by the Python Software Foundation (PSF), it is one of the most downloaded Python packages with approximately 300 million weekly downloads and over 4 million dependent repositories. Requests abstracts urllib3 to provide idiomatic HTTP method functions (get, post, put, patch, delete, head, options), persistent Sessions with connection pooling, automatic content decompression, TLS/SSL verification, Basic and Digest authentication, cookie persistence, streaming downloads, multipart file uploads, SOCKS proxy support, and configurable timeouts. Current stable version: 2.33.1 (March 2026). Supports Python 3.10+.",
      "screenshot": "https://artifacts.apis.io/requests/screenshots/requests-2026-06-20T192923.png",
-     "score": 23.2,
+     "score": 23.1,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -599,11 +804,11 @@
       "contract_quality": 25.2,
       "contract_governance": 23.5,
       "operational_transparency": 26.2,
-      "developer_ergonomics": 28.6,
+      "developer_ergonomics": 27.9,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Education & Research",
@@ -639,17 +844,19 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "CLI Clients & HTTP Libraries",
-     "rank": 10
+     "rank": 13
     },
     {
      "name": "Axios",
      "slug": "axios",
      "description": "Axios is a promise-based HTTP client for the browser and Node.js with automatic JSON data transformation and request/response interceptors.",
      "screenshot": "https://artifacts.apis.io/axios/screenshots/axios-2026-06-20T172811.png",
-     "score": 23.0,
+     "score": 22.9,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -657,11 +864,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 35.7,
-      "developer_ergonomics": 28.6,
+      "developer_ergonomics": 27.9,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -697,17 +904,19 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "CLI Clients & HTTP Libraries",
-     "rank": 11
+     "rank": 14
     },
     {
      "name": "Node-Fetch",
      "slug": "node-fetch",
      "description": "node-fetch is a lightweight module that brings the Fetch API to Node.js for making HTTP requests. It is a client library, not an API service, and provides a window.fetch-compatible interface for server-side JavaScript.",
      "screenshot": "https://artifacts.apis.io/node-fetch/screenshots/node-fetch-2026-06-20T190351.png",
-     "score": 22.8,
+     "score": 22.7,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -715,11 +924,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 35.7,
-      "developer_ergonomics": 21.4,
+      "developer_ergonomics": 20.9,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -755,75 +964,19 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "CLI Clients & HTTP Libraries",
-     "rank": 12
-    },
-    {
-     "name": "Thunder Client",
-     "slug": "thunder-client",
-     "description": "Thunder Client is a lightweight REST API client extension for Visual Studio Code created by Ranga Vadhineni, providing a clean interface for sending HTTP requests, managing collections, and testing APIs without leaving the editor. With nearly 7 million installs, it pioneered GUI-based API testing in VS Code with 100% local storage, scriptless testing, Git Sync for team collaboration, GraphQL support, and an advanced CLI for CI/CD integration. Thunder Client supports importing collections from Postman, Insomnia, Hoppscotch, and OpenAPI 3.0, and offers pre/post-request scripting and environment variables.",
-     "screenshot": "https://artifacts.apis.io/thunder-client/screenshots/thunder-client-2026-06-20T195320.png",
-     "score": 22.5,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 57.1,
-      "contract_quality": 17.5,
-      "contract_governance": 23.5,
-      "operational_transparency": 26.2,
-      "developer_ergonomics": 23.8,
-      "access_clarity": 14.9
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 4.9,
-      "matched_via": "fallback"
-     },
-     "agent_score": 0.6,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "tier": "Client Platforms",
-     "rank": 13
+     "rank": 15
     },
     {
      "name": "Wget",
      "slug": "wget",
      "description": "GNU Wget is a free, open-source command-line utility for non-interactive downloading of files from the web using HTTP, HTTPS, FTP, and FTPS protocols. It supports recursive downloading, resuming aborted downloads, mirroring websites, proxy support, and can be run from scripts and cron jobs. Wget2 is the next-generation successor, written from scratch with multi-threading, HTTP/2, and a plugin API via libwget.",
      "screenshot": "https://artifacts.apis.io/wget/screenshots/wget-2026-06-20T201415.png",
-     "score": 21.5,
+     "score": 21.4,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -831,11 +984,11 @@
       "contract_quality": 27.0,
       "contract_governance": 23.5,
       "operational_transparency": 19.0,
-      "developer_ergonomics": 15.5,
+      "developer_ergonomics": 15.1,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -871,29 +1024,31 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "CLI Clients & HTTP Libraries",
-     "rank": 14
+     "rank": 16
     },
     {
-     "name": "Restfox",
-     "slug": "restfox",
-     "description": "Restfox is an offline-first, minimalistic HTTP and socket testing client for the web and desktop. It is an open-source alternative to Postman, supporting HTTP/REST, WebSocket, and GraphQL testing with environment variables, response history, a plugin system, and cross-platform deployment as a web app, desktop client, or Docker container.",
-     "screenshot": "https://artifacts.apis.io/restfox/screenshots/restfox-2026-06-20T193021.png",
-     "score": 20.5,
+     "name": "Thunder Client",
+     "slug": "thunder-client",
+     "description": "Thunder Client is a lightweight REST API client extension for Visual Studio Code created by Ranga Vadhineni, providing a clean interface for sending HTTP requests, managing collections, and testing APIs without leaving the editor. With nearly 7 million installs, it pioneered GUI-based API testing in VS Code with 100% local storage, scriptless testing, Git Sync for team collaboration, GraphQL support, and an advanced CLI for CI/CD integration. Thunder Client supports importing collections from Postman, Insomnia, Hoppscotch, and OpenAPI 3.0, and offers pre/post-request scripting and environment variables.",
+     "screenshot": "https://artifacts.apis.io/thunder-client/screenshots/thunder-client-2026-06-20T195320.png",
+     "score": 20.8,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
       "discoverability": 57.1,
-      "contract_quality": 21.3,
-      "contract_governance": 23.5,
+      "contract_quality": 17.5,
+      "contract_governance": 9.8,
       "operational_transparency": 26.2,
-      "developer_ergonomics": 9.5,
-      "access_clarity": 12.8
+      "developer_ergonomics": 23.3,
+      "access_clarity": 14.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -929,17 +1084,19 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "tier": "Local-First & Offline-First Clients",
-     "rank": 15
+     "tier": "Client Platforms",
+     "rank": 17
     },
     {
      "name": "RestSharp",
      "slug": "restsharp",
      "description": "RestSharp is a simple REST and HTTP API client library for .NET that wraps HttpClient with a fluent API for making HTTP requests with automatic serialization and deserialization of request and response bodies. Supports JSON, XML, and CSV formats, OAuth1/OAuth2 authentication, async operations, and multi-part form uploads. Available on NuGet as RestSharp (9,800+ GitHub stars, Apache-2.0 license, .NET Foundation project).",
      "screenshot": "https://artifacts.apis.io/restsharp/screenshots/restsharp-2026-06-20T193032.png",
-     "score": 20.2,
+     "score": 20.1,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -947,11 +1104,11 @@
       "contract_quality": 12.7,
       "contract_governance": 9.8,
       "operational_transparency": 26.2,
-      "developer_ergonomics": 28.6,
+      "developer_ergonomics": 27.9,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -987,17 +1144,19 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "CLI Clients & HTTP Libraries",
-     "rank": 16
+     "rank": 18
     },
     {
      "name": "cURL",
      "slug": "curl",
      "description": "cURL is a command-line tool and library for transferring data with URLs. Originally released in 1997 by Daniel Stenberg, cURL is the de facto standard tool used by developers for testing, automating, and scripting interactions with HTTP, HTTPS, FTP, and many other URL-based protocols. It ships in two primary forms - the curl command-line binary used directly in shells and scripts, and libcurl, a portable C library that powers data transfer features inside thousands of applications, operating systems, devices, and programming languages.",
      "screenshot": "https://artifacts.apis.io/curl/screenshots/curl-2026-06-20T175333.png",
-     "score": 20.1,
+     "score": 19.9,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1005,11 +1164,11 @@
       "contract_quality": 7.8,
       "contract_governance": 0.0,
       "operational_transparency": 35.7,
-      "developer_ergonomics": 31.0,
+      "developer_ergonomics": 30.2,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Education & Research",
@@ -1045,35 +1204,37 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "CLI Clients & HTTP Libraries",
-     "rank": 17
+     "rank": 19
     },
     {
-     "name": "Retrofit",
-     "slug": "retrofit",
-     "description": "Retrofit is a type-safe HTTP client for Android and the JVM (Java and Kotlin) built by Square, turning HTTP API interfaces into callable Java objects with annotation-based configuration and pluggable serialization. Retrofit is built on top of OkHttp and supports synchronous/asynchronous execution, JSON/XML/Protobuf converters, RxJava adapters, and Kotlin coroutines. Current stable version is 3.0.0.",
-     "screenshot": "https://artifacts.apis.io/retrofit/screenshots/retrofit-2026-06-20T193038.png",
-     "score": 18.3,
+     "name": "Restfox",
+     "slug": "restfox",
+     "description": "Restfox is an offline-first, minimalistic HTTP and socket testing client for the web and desktop. It is an open-source alternative to Postman, supporting HTTP/REST, WebSocket, and GraphQL testing with environment variables, response history, a plugin system, and cross-platform deployment as a web app, desktop client, or Docker container.",
+     "screenshot": "https://artifacts.apis.io/restfox/screenshots/restfox-2026-06-20T193021.png",
+     "score": 19.0,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
-      "discoverability": 62.5,
+      "discoverability": 57.1,
       "contract_quality": 21.3,
-      "contract_governance": 23.5,
+      "contract_governance": 9.8,
       "operational_transparency": 26.2,
-      "developer_ergonomics": 0.0,
+      "developer_ergonomics": 9.3,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
-      "regime": "Education & Research",
-      "regime_id": "education",
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
       "score": 4.9,
-      "matched_via": "tags"
+      "matched_via": "fallback"
      },
      "agent_score": 0.6,
      "agent_band": "human-only",
@@ -1103,10 +1264,12 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "tier": "CLI Clients & HTTP Libraries",
-     "rank": 18
+     "tier": "Local-First & Offline-First Clients",
+     "rank": 20
     },
     {
      "name": "HTTPX",
@@ -1121,11 +1284,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 26.2,
-      "developer_ergonomics": 21.4,
+      "developer_ergonomics": 20.9,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Education & Research",
@@ -1161,17 +1324,79 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "CLI Clients & HTTP Libraries",
-     "rank": 19
+     "rank": 21
+    },
+    {
+     "name": "Retrofit",
+     "slug": "retrofit",
+     "description": "Retrofit is a type-safe HTTP client for Android and the JVM (Java and Kotlin) built by Square, turning HTTP API interfaces into callable Java objects with annotation-based configuration and pluggable serialization. Retrofit is built on top of OkHttp and supports synchronous/asynchronous execution, JSON/XML/Protobuf converters, RxJava adapters, and Kotlin coroutines. Current stable version is 3.0.0.",
+     "screenshot": "https://artifacts.apis.io/retrofit/screenshots/retrofit-2026-06-20T193038.png",
+     "score": 16.7,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 62.5,
+      "contract_quality": 21.3,
+      "contract_governance": 9.8,
+      "operational_transparency": 26.2,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Education & Research",
+      "regime_id": "education",
+      "score": 4.9,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.6,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "tier": "CLI Clients & HTTP Libraries",
+     "rank": 22
     },
     {
      "name": "Charles Proxy",
      "slug": "charles-proxy",
      "description": "Charles Proxy is an HTTP proxy and HTTP monitor that enables developers to view all HTTP and SSL/HTTPS traffic between their machine and the Internet, including requests, responses, and HTTP headers. It supports SSL proxying, bandwidth throttling, AJAX debugging, AMF inspection, breakpoints, content rewriting, and traffic recording for API debugging, testing, and development workflows on Windows, macOS, and Linux.",
      "screenshot": "https://artifacts.apis.io/charles-proxy/screenshots/charles-proxy-2026-06-20T174225.png",
-     "score": 15.7,
+     "score": 15.6,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1179,11 +1404,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 7.1,
-      "developer_ergonomics": 26.2,
+      "developer_ergonomics": 25.6,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1219,17 +1444,19 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Local-First & Offline-First Clients",
-     "rank": 20
+     "rank": 23
     },
     {
      "name": "Mitmproxy",
      "slug": "mitmproxy",
      "description": "mitmproxy is a free and open source interactive HTTPS proxy that allows developers and security researchers to intercept, inspect, modify, and replay HTTP and HTTPS traffic flows. It includes mitmproxy (interactive console), mitmweb (web-based interface), and mitmdump (command-line tool), providing powerful capabilities for debugging, testing, and analyzing API traffic and web applications.",
      "screenshot": "https://artifacts.apis.io/mitmproxy/screenshots/mitmproxy-2026-06-20T185616.png",
-     "score": 14.7,
+     "score": 14.6,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1237,11 +1464,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 26.2,
-      "developer_ergonomics": 23.8,
+      "developer_ergonomics": 23.3,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1277,10 +1504,12 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Local-First & Offline-First Clients",
-     "rank": 21
+     "rank": 24
     },
     {
      "name": "Hurl",
@@ -1295,11 +1524,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 26.2,
-      "developer_ergonomics": 11.9,
+      "developer_ergonomics": 11.6,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1335,126 +1564,12 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "CLI Clients & HTTP Libraries",
-     "rank": 22
-    },
-    {
-     "name": "Milkman",
-     "slug": "milkman",
-     "description": "Milkman is an open-source, JavaFx-based, plugin-driven request/response workbench and desktop alternative to Postman and Insomnia. It supports multiple protocols including HTTP/REST, GraphQL, gRPC (with server reflection and streaming), WebSocket, Socket.IO, JDBC/SQL, Cassandra CQL, and Model Context Protocol (MCP).",
-     "screenshot": "https://artifacts.apis.io/milkman/screenshots/milkman-2026-06-20T185559.png",
-     "score": 14.4,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 64.3,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 26.2,
-      "developer_ergonomics": 21.4,
-      "access_clarity": 12.8
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 0.0,
-      "matched_via": "fallback"
-     },
-     "agent_score": 0.6,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "tier": "Local-First & Offline-First Clients",
-     "rank": 23
-    },
-    {
-     "name": "HTTP Client",
-     "slug": "http-client",
-     "description": "HTTP Client is JetBrains' built-in tool for creating, editing, and executing HTTP requests directly from the IDE. Requests are stored in .http and .rest files alongside source code, with code highlighting, completion for hosts and methods, code folding, inline documentation, and live templates accelerating composition. The client supports HTTP/1.1 and HTTP/2 requests, gRPC unary and server-streaming calls, WebSocket connections, GraphQL operations, server-sent events, and imports from cURL and Postman collections. Environment files define reusable variables across global, request, and secured scopes; the cookie jar, request history, run/debug configurations, and Services tool window response viewer round out a workflow tightly integrated with the IntelliJ-based IDE family.",
-     "screenshot": "https://artifacts.apis.io/http-client/screenshots/http-client-2026-06-20T182910.png",
-     "score": 14.0,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 57.1,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 21.4,
-      "developer_ergonomics": 23.8,
-      "access_clarity": 6.4
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 11.8,
-      "matched_via": "fallback"
-     },
-     "agent_score": 0.6,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "tier": "Local-First & Offline-First Clients",
-     "rank": 24
+     "rank": 25
     },
     {
      "name": "Xh",
@@ -1469,11 +1584,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 26.2,
-      "developer_ergonomics": 9.5,
+      "developer_ergonomics": 9.3,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1509,17 +1624,19 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "CLI Clients & HTTP Libraries",
-     "rank": 25
+     "rank": 26
     },
     {
      "name": "Yaak",
      "slug": "yaak",
      "description": "Yaak is an open-source desktop API client for organizing and executing REST, GraphQL, WebSockets, Server Sent Events, and gRPC requests. Built with Tauri, Rust, and React, it is a privacy-first, fast desktop client with no telemetry and no cloud lock-in.",
      "screenshot": "https://artifacts.apis.io/yaak/screenshots/yaak-2026-06-20T201717.png",
-     "score": 12.9,
+     "score": 12.8,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1527,11 +1644,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 11.9,
-      "developer_ergonomics": 23.8,
+      "developer_ergonomics": 23.3,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1567,10 +1684,12 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Local-First & Offline-First Clients",
-     "rank": 26
+     "rank": 27
     }
    ]
   },
@@ -1579,15 +1698,15 @@
    "label": "Minimal",
    "range": "0 – 10.9",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 8,
-   "shown": 8,
+   "count": 7,
+   "shown": 7,
    "providers": [
     {
      "name": "Got",
      "slug": "got",
      "description": "Got is a human-friendly and powerful HTTP request library for Node.js with support for streams, retries, and pagination.",
      "screenshot": "https://artifacts.apis.io/got/screenshots/got-2026-06-20T182254.png",
-     "score": 10.9,
+     "score": 10.7,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -1595,11 +1714,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 11.9,
-      "developer_ergonomics": 26.2,
+      "developer_ergonomics": 25.6,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1635,10 +1754,12 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "CLI Clients & HTTP Libraries",
-     "rank": 27
+     "rank": 28
     },
     {
      "name": "Grpcurl",
@@ -1653,11 +1774,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 26.2,
-      "developer_ergonomics": 9.5,
+      "developer_ergonomics": 9.3,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1693,67 +1814,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "CLI Clients & HTTP Libraries",
-     "rank": 28
-    },
-    {
-     "name": "Kreya",
-     "slug": "kreya",
-     "description": "Kreya is a GUI client for gRPC, REST, GraphQL, WebSocket, and Server-Sent Events APIs. All data is stored in git-diffable files for easy reviews and versioning. Kreya provides automated snapshot and scripted tests, flexible environments, and support for all gRPC streaming modes.",
-     "screenshot": "https://artifacts.apis.io/kreya/screenshots/kreya-2026-06-20T184156.png",
-     "score": 9.0,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 55.4,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 11.9,
-      "developer_ergonomics": 14.3,
-      "access_clarity": 6.4
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 0.0,
-      "matched_via": "fallback"
-     },
-     "agent_score": 0.6,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "tier": "Local-First & Offline-First Clients",
      "rank": 29
     },
     {
@@ -1761,7 +1826,7 @@
      "slug": "paw",
      "description": "Paw (now RapidAPI for Mac) is a full-featured HTTP client that lets you test and describe the APIs you build or consume. It provides a native macOS API testing experience with collaboration features.",
      "screenshot": "https://artifacts.apis.io/paw/screenshots/paw-2026-06-20T191447.png",
-     "score": 7.8,
+     "score": 7.7,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -1769,11 +1834,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 11.9,
-      "developer_ergonomics": 11.9,
+      "developer_ergonomics": 11.6,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1809,7 +1874,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Local-First & Offline-First Clients",
      "rank": 30
@@ -1819,7 +1886,7 @@
      "slug": "nightingale",
      "description": "Nightingale REST Client is a modern, resource-friendly REST API client for Windows.",
      "screenshot": "https://artifacts.apis.io/nightingale/screenshots/nightingale-2026-06-20T190322.png",
-     "score": 6.9,
+     "score": 6.8,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -1827,11 +1894,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 11.9,
-      "developer_ergonomics": 11.9,
+      "developer_ergonomics": 11.6,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1867,7 +1934,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Local-First & Offline-First Clients",
      "rank": 31
@@ -1888,8 +1957,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1925,7 +1994,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Local-First & Offline-First Clients",
      "rank": 32
@@ -1946,8 +2017,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1983,7 +2054,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "Local-First & Offline-First Clients",
      "rank": 33
@@ -2004,8 +2077,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2041,7 +2114,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "tier": "CLI Clients & HTTP Libraries",
      "rank": 34

@@ -1,27 +1,25 @@
 ---
 access_model:
   confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
-  pricing: freemium
+  label: Paid
+  onboarding: unknown
+  pricing: paid
   public: false
   source:
   - plans
   - authentication
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -36,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-28'
+  score: 32.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 87
   human_in_the_loop: 2
@@ -98,103 +97,446 @@ apis:
   baseurl_source: declared
   description: The aca API from Axway — 2 operation(s) for aca.
   name: Axway Aca API
+  phrasing_intents:
+  - id: aca_setMetadata
+    intent: Set metadata on a crash record
+    question: How do I attach a custom metadata field to a crash report?
+  - id: aca_findOne
+    intent: Get a crash record
+    question: How do I look up one crash report by its ID?
+  phrasing_ops: 2
   slug: axway-aca-api
 - baseURL: https://platform.axway.com/api/v1
   baseurl_source: declared
   description: The activity API from Axway — 2 operation(s) for activity.
   name: Axway Activity API
+  phrasing_intents:
+  - id: activity_findEvents
+    intent: List known activity event names
+    question: Which activity event names are known?
+  - id: activity_find
+    intent: Search user activity events
+    question: What has a user done in the platform recently?
+  phrasing_ops: 2
   slug: axway-activity-api
 - baseURL: https://platform.axway.com/api/v1
   baseurl_source: declared
   description: The analytics API from Axway — 6 operation(s) for analytics.
   name: Axway Analytics API
+  phrasing_intents:
+  - id: analytics_query
+    intent: Run a Lexus analytics query
+    question: How do I run a Lexus query against my organization's analytics?
+  - id: analytics_error
+    intent: Report an error to analytics
+    question: How do I report a runtime error to platform analytics?
+  - id: analytics_customCreate
+    intent: Save a custom analytics query
+    question: How do I save a custom query for an organization-wide analytics dashboard?
+  - id: analytics_customFind
+    intent: List custom analytics queries
+    question: What custom queries have I saved for my organization?
+  - id: analytics_customRemove
+    intent: Delete a custom analytics query
+    question: How do I delete a custom query I saved on my organization?
+  - id: analytics_customUpdate
+    intent: Update a custom analytics query
+    question: How do I change the filters on a custom query?
+  - id: analytics_customFindOne
+    intent: Get one custom analytics query
+    question: How do I view the filters and field of one custom query?
+  phrasing_ops: 7
   slug: axway-analytics-api
 - baseURL: https://platform.axway.com/api/v1
   baseurl_source: declared
   description: The app API from Axway — 2 operation(s) for app.
   name: Axway App API
+  phrasing_intents:
+  - id: app_create
+    intent: Register a new application
+    question: How do I register a new application on the platform?
+  - id: app_find
+    intent: List my applications
+    question: Which applications have I registered on the platform?
+  - id: app_findOne
+    intent: Get one application
+    question: What are the details of a single application I registered?
+  - id: app_remove
+    intent: Delete an application
+    question: How do I delete an app from the platform?
+  - id: app_update
+    intent: Rename an application
+    question: How do I rename an application I already registered?
+  phrasing_ops: 5
   slug: axway-app-api
 - baseURL: https://platform.axway.com/api/v1
   baseurl_source: declared
   conformant_ops: 1
   description: The auth API from Axway — 26 operation(s) for auth.
   name: Axway Auth API
+  phrasing_intents:
+  - id: auth_validatePassword
+    intent: Validate a user's password
+    question: How do I check that a password is valid for the signed-in user?
+  - id: auth_acceptTerms
+    intent: Accept the Terms & Conditions
+    question: How do I accept the Terms & Conditions after logging in?
+  - id: auth_sessionSwitchOrg
+    intent: Switch the signed-in organization
+    question: How do I switch my session to a different organization I can access?
+  - id: auth_signup
+    intent: Sign up an organization and admin user
+    question: How do I sign up a new organization with an administrator?
+  - id: auth_findPasswordPolicy
+    intent: Get the effective password policy
+    question: What are the password requirements for my user or provider?
+  - id: auth_onboarding
+    intent: Capture onboarding data
+    question: How do I capture onboarding data before a session is created?
+  - id: auth_mfaVerify
+    intent: Verify an MFA authorization code
+    question: How do I verify a one-time code from my authenticator app?
+  - id: auth_mfaSend
+    intent: Send an MFA authorization code
+    question: How do I send a one-time code to a user's authenticator app?
+  phrasing_ops: 28
   slug: axway-auth-api
 - baseURL: https://platform.axway.com/api/v1
   baseurl_source: declared
   description: The client API from Axway — 3 operation(s) for client.
   name: Axway Client API
+  phrasing_intents:
+  - id: client_create
+    intent: Register a service account
+    question: How do I register a new service account for my organization?
+  - id: client_find
+    intent: List service accounts
+    question: Which service accounts exist in my organization?
+  - id: client_download
+    intent: Download a service account as JSON
+    question: Can I export a service account as a JSON file?
+  - id: client_findOne
+    intent: Get a service account
+    question: What roles and teams does a specific service account have?
+  - id: client_remove
+    intent: Delete a service account
+    question: Is deleting a service account permanent?
+  - id: client_update
+    intent: Update a service account
+    question: How do I rotate the secret of an existing service account?
+  phrasing_ops: 6
   slug: axway-client-api
 - baseURL: https://platform.axway.com/api/v1
   baseurl_source: declared
   description: The domain API from Axway — 8 operation(s) for domain.
   name: Axway Domain API
+  phrasing_intents:
+  - id: org_domainAssociate
+    intent: Send a domain association verification email
+    question: How do I verify an identity provider owns a domain for my organization?
+  - id: org_domainAssociateSubdomain
+    intent: Associate a subdomain with its parent's IdP
+    question: How do I add a subdomain so users can sign in with the parent domain's identity provider?
+  - id: org_domainEnable
+    intent: Enable an IdP for a domain
+    question: How do I require everyone on a specific domain to sign in with an identity provider?
+  - id: org_domainDissociate
+    intent: Remove a domain from its identity provider
+    question: How do I disconnect a domain from its identity provider?
+  - id: org_domainConsolidate
+    intent: Add unaffiliated users of a domain to an organization
+    question: How do I bring every user on a domain into my organization?
+  - id: org_domainConfirm
+    intent: Confirm domain ownership via DNS TXT record
+    question: How do I confirm my organization owns a domain by checking its DNS TXT record?
+  - id: org_domainRemove
+    intent: Remove a domain association from an organization
+    question: How do I remove a domain from my organization's IdP associations?
+  - id: org_domainAssociateConfirm
+    intent: Confirm a domain IdP association
+    question: How do I confirm an email domain is associated with an identity provider?
+  phrasing_ops: 10
   slug: axway-domain-api
 - baseURL: https://platform.axway.com/api/v1
   baseurl_source: declared
   description: The entitlement API from Axway — 1 operation(s) for entitlement.
   name: Axway Entitlement API
+  phrasing_intents:
+  - id: entitlement_find
+    intent: Get entitlement definitions
+    question: What entitlement definitions are available for my account?
+  phrasing_ops: 1
   slug: axway-entitlement-api
 - baseURL: https://platform.axway.com/api/v1
   baseurl_source: declared
   description: The env API from Axway — 2 operation(s) for env.
   name: Axway Env API
+  phrasing_intents:
+  - id: env_create
+    intent: Create an environment
+    question: How do I create a new environment for my applications?
+  - id: env_find
+    intent: List environments
+    question: What environments exist in my organization?
+  - id: env_findOne
+    intent: Get an environment
+    question: What governance and URL does a specific environment have?
+  - id: env_remove
+    intent: Delete an environment
+    question: How do I delete an environment I no longer use?
+  - id: env_update
+    intent: Update an environment
+    question: How do I change the URL of an existing environment?
+  phrasing_ops: 5
   slug: axway-env-api
 - baseURL: https://platform.axway.com/api/v1
   baseurl_source: declared
   description: The export API from Axway — 3 operation(s) for export.
   name: Axway Export API
+  phrasing_intents:
+  - id: export_create
+    intent: Export data for an organization
+    question: How do I export all the activity data for an organization?
+  - id: export_findAll
+    intent: List my data exports
+    question: Which data exports have I created?
+  - id: export_download
+    intent: Get a download link for an export
+    question: Where do I download a data export I requested?
+  - id: export_remove
+    intent: Delete a data export
+    question: Can I delete an old data export?
+  phrasing_ops: 4
   slug: axway-export-api
 - baseURL: https://platform.axway.com/api/v1
   baseurl_source: declared
   description: The idp API from Axway — 10 operation(s) for idp.
   name: Axway Idp API
+  phrasing_intents:
+  - id: provider_idpCreateSAML
+    intent: Create a SAML identity provider for consumer orgs
+    question: How do I set up SAML single sign-on for my marketplace's consumer organizations?
+  - id: provider_idpCreateOIDC
+    intent: Create an OIDC identity provider for consumer orgs
+    question: How do I federate my marketplace's consumer organizations with an OpenID Connect identity provider?
+  - id: provider_idpFind
+    intent: Get the consumer identity provider configuration
+    question: What SAML or OIDC identity provider is configured for my marketplace's consumer organizations?
+  - id: provider_idpRemove
+    intent: Remove the consumer identity provider
+    question: How do I remove the SAML or OIDC identity provider from my marketplace's consumer organizations?
+  - id: provider_idpUpdate
+    intent: Update the consumer identity provider
+    question: How do I change the SSO URL of my existing consumer identity provider?
+  - id: org_idpCreateSAML
+    intent: Configure a SAML identity provider
+    question: How do I set up a SAML IdP for my organization?
+  - id: org_idpCreateOIDC
+    intent: Configure an OIDC identity provider
+    question: How do I connect an OIDC IdP to my organization?
+  - id: org_idpReloadKeys
+    intent: Reload SAML validating certificates
+    question: How do I refresh the SAML IdP certificates from the descriptor URL?
+  phrasing_ops: 15
   slug: axway-idp-api
 - baseURL: https://platform.axway.com/api/v1
   baseurl_source: declared
   description: The org API from Axway — 6 operation(s) for org.
   name: Axway Org API
+  phrasing_intents:
+  - id: org_findEnvs
+    intent: List environments in my organization
+    question: Which environments are available to me in my organization?
+  - id: org_userPrimary
+    intent: Set a user as the organization's primary contact
+    question: How do I make a user the primary contact for my organization?
+  - id: org_userFindOne
+    intent: Get one user in my organization
+    question: How do I look up a single user in my organization?
+  - id: org_userRemove
+    intent: Remove a user from my organization
+    question: How do I remove a user from my organization?
+  - id: org_userUpdate
+    intent: Change a user's roles or identity provider
+    question: Can I change a user's roles or identity provider in my organization?
+  - id: org_userCreate
+    intent: Add a user to my organization
+    question: How do I add a new user to my organization?
+  - id: org_userFind
+    intent: Find users in my organization
+    question: How do I find users in my organization by email or role?
+  - id: org_stats
+    intent: Get usage stats for my organization
+    question: How much usage has my organization consumed?
+  phrasing_ops: 11
   slug: axway-org-api
 - baseURL: https://platform.axway.com/api/v1
   baseurl_source: declared
   description: The provider API from Axway — 13 operation(s) for provider.
   name: Axway Provider API
+  phrasing_intents:
+  - id: provider_create
+    intent: Create a provider marketplace
+    question: How do I create a provider marketplace for my organization?
+  - id: provider_find
+    intent: List provider marketplaces
+    question: Which provider marketplaces exist in my organization?
+  - id: provider_findOnboarding
+    intent: Get a provider marketplace's onboarding settings
+    question: What onboarding settings does my provider marketplace use?
+  - id: provider_oauthConfirm
+    intent: Finish an OAuth signup confirmation
+    question: How do I confirm a user's signup through the OAuth 2.0 flow?
+  - id: provider_oauthCallback
+    intent: Complete an OAuth callback
+    question: What completes an OAuth 2.0 authorization flow once I have the auth code?
+  - id: provider_oauthAuthorize
+    intent: Start an OAuth 2.0 authorization
+    question: How do I start an OAuth 2.0 login for a consumer organization?
+  - id: provider_idpCreateSAML
+    intent: Configure a SAML IdP for consumers
+    question: How do I let consumer organizations log in with their own SAML identity provider?
+  - id: provider_idpCreateOIDC
+    intent: Register an OIDC identity provider
+    question: How do I add an external OIDC identity provider to Amplify?
+  phrasing_ops: 19
   slug: axway-provider-api
 - baseURL: https://platform.axway.com/api/v1
   baseurl_source: declared
   conformant_ops: 1
   description: The role API from Axway — 2 operation(s) for role.
   name: Axway Role API
+  phrasing_intents:
+  - id: role_find
+    intent: List roles in an organization
+    question: Which roles are defined in my organization?
+  - id: role_findOne
+    intent: Get a role
+    question: What does a specific role include?
+  phrasing_ops: 2
   slug: axway-role-api
 - baseURL: https://platform.axway.com/api/v1
   baseurl_source: declared
   description: The session API from Axway — 3 operation(s) for session.
   name: Axway Session API
+  phrasing_intents:
+  - id: session_query
+    intent: Find sessions by criteria
+    question: How do I find sessions created by a user within a date range?
+  - id: session_find
+    intent: Get the active session
+    question: What is my current active session?
+  - id: session_remove
+    intent: Delete a session
+    question: How do I end a session I no longer need?
+  phrasing_ops: 3
   slug: axway-session-api
 - baseURL: https://platform.axway.com/api/v1
   baseurl_source: declared
   description: The subscription API from Axway — 2 operation(s) for subscription.
   name: Axway Subscription API
+  phrasing_intents:
+  - id: org_findOneSubscription
+    intent: Get one subscription
+    question: How do I look up a single subscription for my organization?
+  - id: org_findSubscriptions
+    intent: List an organization's subscriptions
+    question: Which subscriptions does my organization have?
+  phrasing_ops: 2
   slug: axway-subscription-api
 - baseURL: https://platform.axway.com/api/v1
   baseurl_source: declared
   description: The team API from Axway — 4 operation(s) for team.
   name: Axway Team API
+  phrasing_intents:
+  - id: team_create
+    intent: Create a team
+    question: How do I create a new team for my organization?
+  - id: team_find
+    intent: List teams I can access
+    question: Which teams can I see in my organization?
+  - id: team_userAdd
+    intent: Add a user to a team
+    question: How do I add a new person to a team?
+  - id: team_userRemove
+    intent: Remove a user from a team
+    question: How do I remove someone from a team?
+  - id: team_userUpdateRole
+    intent: Change a team member's role
+    question: How do I promote a member to admin on a team?
+  - id: team_userFind
+    intent: List members of a team
+    question: Who are the members of a particular team?
+  - id: team_findOne
+    intent: Get a team
+    question: What are the details of one team?
+  - id: team_remove
+    intent: Delete a team
+    question: How do I delete a team I no longer need?
+  phrasing_ops: 9
   slug: axway-team-api
 - baseURL: https://platform.axway.com/api/v1
   baseurl_source: declared
   description: The telemetry API from Axway — 1 operation(s) for telemetry.
   name: Axway Telemetry API
+  phrasing_intents:
+  - id: analytics_create
+    intent: Send analytics events
+    question: How do I send analytics events to Amplify?
+  phrasing_ops: 1
   slug: axway-telemetry-api
 - baseURL: https://platform.axway.com/api/v1
   baseurl_source: declared
   description: The usage API from Axway — 4 operation(s) for usage.
   name: Axway Usage API
+  phrasing_intents:
+  - id: usage_uploadAutomatic
+    intent: Upload an automatic usage report
+    question: How do I upload an automatic usage report for my organization?
+  - id: usage_find
+    intent: List usage reports
+    question: Which usage reports have been received for my organization?
+  - id: usage_upload
+    intent: Upload a usage report
+    question: How do I upload a usage report for my organization?
+  - id: usage_download
+    intent: Download a usage report
+    question: How do I download a usage report for my organization?
+  - id: org_findUsage
+    intent: Get an organization's usage
+    question: How much has my organization used this month?
+  phrasing_ops: 5
   slug: axway-usage-api
 - baseURL: https://platform.axway.com/api/v1
   baseurl_source: declared
   description: The user API from Axway — 7 operation(s) for user.
   name: Axway User API
+  phrasing_intents:
+  - id: user_updatePref
+    intent: Save a user preference
+    question: How do I save a preference setting on my user record?
+  - id: user_findOrgs
+    intent: List organizations a user belongs to
+    question: Which organizations does the signed-in user belong to?
+  - id: user_updateCredentials
+    intent: Set a password for tooling access
+    question: How do I set a password for a user who is provisioned externally?
+  - id: user_update
+    intent: Update a user's profile
+    question: How do I change a user's timezone or preferred language?
+  - id: user_findDomain
+    intent: Find users on a domain not in the org
+    question: Which users on a given domain are not members of my organization?
+  - id: user_findAttribute
+    intent: Get an IDP mapped attribute for a user
+    question: What value does an identity provider mapped attribute have for a user?
+  - id: user_findOne
+    intent: Get a user's profile
+    question: How do I look up a user's profile by ID?
+  - id: user_remove
+    intent: Remove a user and their data
+    question: How do I permanently remove a user and their data from the platform?
+  phrasing_ops: 8
   slug: axway-user-api
 artifact_total: 922
 collections:
@@ -3045,7 +3387,7 @@ plans:
 - name: Axway Plans Pricing
   plan_count: 3
   slug: axway-plans-pricing
-random_paper: 8
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Axway Rate Limits
@@ -3092,8 +3434,8 @@ scopes:
   slug: axway-scopes
   summary_line: 1 scope · clientCredentials/authorizationCode/implicit
 score:
-  band: strong
-  composite: 55.3
+  band: developing
+  composite: 45.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -3108,24 +3450,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.49
+    base: 44.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.35
+    uncapped: 45.72
   coverage:
     artifact_dirs: 40
-    catalog_earned: 66.0
+    catalog_earned: 61.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 49.0
+    catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -9.6
   facets:
     access_clarity: 27.7
-    contract_governance: 31.8
+    contract_governance: 18.2
     contract_quality: 76.7
-    developer_ergonomics: 72.0
+    developer_ergonomics: 41.3
     discoverability: 66.1
-    operational_transparency: 38.1
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -3148,9 +3490,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 0.0

@@ -1,23 +1,29 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,24 +38,25 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 59.8
-  scored_at: '2026-11-28'
+  score: 67.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: brapi Agentic Access
+  name: ASL Tecnologia LTDA Agentic Access
   operation_count: 102
   slug: brapi-agentic-access
   summary_line: 102 operations
-api_count: 1
+api_count: 2
 apis:
 - description: Access structured financial statement data for Brazilian listed companies including balance sheets (BP), income statements (DRE), cash flow (DFC), and value added statements (DVA). Historical data ava
   name: brapi Fundamentals API
@@ -103,37 +110,14 @@ apis:
   slug: brapi-taxa-basica-de-juros-api
 - baseURL: https://brapi.dev
   baseurl_source: spec
-  conformant_ops: 11
-  description: The Ações API from brapi — 12 operation(s) for ações.
-  name: brapi Ações API
-  slug: brapi-a-es-api
-- baseURL: https://brapi.dev
-  baseurl_source: spec
-  description: Monitore taxas de câmbio entre moedas fiduciárias de todo o mundo, com atualizações frequentes e dados históricos.
-  name: brapi Câmbio API
-  slug: brapi-c-mbio-api
-- baseURL: https://brapi.dev
-  baseurl_source: spec
   description: Dados da conta autenticada, como plano atual e uso da janela vigente.
   name: brapi Conta API
   slug: brapi-conta-api
 - baseURL: https://brapi.dev
   baseurl_source: spec
-  conformant_ops: 1
-  description: Consulte informações detalhadas sobre ações, BDRs, ETFs e índices brasileiros. Obtenha preços em tempo real, dados fundamentalistas, históricos e dividendos.
-  name: brapi Cotações API
-  slug: brapi-cota-es-api
-- baseURL: https://brapi.dev
-  baseurl_source: spec
   description: Descubra e consulte fundos brasileiros listados e estruturados, incluindo FIIs, FIAGROs, FI-Infra/FIFs, FIDCs e FIPs.
   name: brapi Fundos API
   slug: brapi-fundos-api
-- baseURL: https://brapi.dev
-  baseurl_source: spec
-  conformant_ops: 1
-  description: 'Acesse dados completos de FIIs: cotações, indicadores fundamentalistas (P/VP, DY), relatórios gerenciais e histórico de proventos.'
-  name: brapi Fundos Imobiliários API
-  slug: brapi-fundos-imobili-rios-api
 - baseURL: https://brapi.dev
   baseurl_source: spec
   description: The Futuros API from brapi — 5 operation(s) for futuros.
@@ -151,16 +135,6 @@ apis:
   slug: brapi-macroeconomia-api
 - baseURL: https://brapi.dev
   baseurl_source: spec
-  description: Consulte contratos, cadeias EOD negociadas e histórico de opções.
-  name: brapi Opções API
-  slug: brapi-op-es-api
-- baseURL: https://brapi.dev
-  baseurl_source: spec
-  description: The Opções sobre Futuros API from brapi — 8 operation(s) for opções sobre futuros.
-  name: brapi Opções sobre Futuros API
-  slug: brapi-op-es-sobre-futuros-api
-- baseURL: https://brapi.dev
-  baseurl_source: spec
   description: Consulte dados de títulos públicos e outros instrumentos de renda fixa brasileira.
   name: brapi Renda Fixa API
   slug: brapi-renda-fixa-api
@@ -170,11 +144,84 @@ apis:
   name: brapi Tickers API
   slug: brapi-tickers-api
 - baseURL: https://brapi.dev
-  baseurl_source: spec
+  baseurl_source: declared
+  description: The Ações API from ASL Tecnologia LTDA, for ações.
+  name: ASL Tecnologia LTDA Ações API
+  slug: brapi-acoes-api
+- baseURL: https://brapi.dev
+  baseurl_source: declared
+  description: The Arquivos completos API from ASL Tecnologia LTDA, for arquivos completos.
+  name: ASL Tecnologia LTDA Arquivos completos API
+  slug: brapi-arquivos-completos-api
+- baseURL: https://brapi.dev
+  baseurl_source: declared
+  description: Monitore taxas de câmbio entre moedas fiduciárias de todo o mundo, com atualizações frequentes e dados históricos.
+  name: ASL Tecnologia LTDA Câmbio API
+  slug: brapi-cambio-api
+- baseURL: https://brapi.dev
+  baseurl_source: declared
+  description: Consulte informações detalhadas sobre ações, BDRs, ETFs e índices brasileiros. Obtenha preços em tempo real, dados fundamentalistas, históricos e dividendos.
+  name: ASL Tecnologia LTDA Cotações API
+  slug: brapi-cotacoes-api
+- baseURL: https://brapi.dev
+  baseurl_source: declared
+  description: 'Acesse dados completos de FIIs: cotações, indicadores fundamentalistas (P/VP, DY), relatórios gerenciais e histórico de proventos.'
+  name: ASL Tecnologia LTDA Fundos Imobiliários API
+  slug: brapi-fundos-imobiliarios-api
+- baseURL: https://brapi.dev
+  baseurl_source: declared
+  description: Notícias de empresas da B3 e do mercado, com resumo, sentimento, importância e ativos citados.
+  name: ASL Tecnologia LTDA Notícias API
+  slug: brapi-noticias-api
+- baseURL: https://brapi.dev
+  baseurl_source: declared
+  description: The Opções sobre Futuros API from ASL Tecnologia LTDA, for opções sobre futuros.
+  name: ASL Tecnologia LTDA Opções sobre Futuros API
+  slug: brapi-opcoes-sobre-futuros-api
+- baseURL: https://brapi.dev
+  baseurl_source: declared
   description: Ferramentas auxiliares para descobrir ativos disponíveis e verificar a saúde da API.
-  name: brapi Utilitários API
+  name: ASL Tecnologia LTDA Utilitários API
+  slug: brapi-utilitarios-api
+- baseURL: https://brapi.dev
+  baseurl_source: declared
+  conformant_ops: 11
+  description: The Ações API from ASL Tecnologia LTDA, for ações.
+  name: ASL Tecnologia LTDA Ações API
+  slug: brapi-a-es-api
+- baseURL: https://brapi.dev
+  baseurl_source: declared
+  description: Monitore taxas de câmbio entre moedas fiduciárias de todo o mundo, com atualizações frequentes e dados históricos.
+  name: ASL Tecnologia LTDA Câmbio API
+  slug: brapi-c-mbio-api
+- baseURL: https://brapi.dev
+  baseurl_source: declared
+  conformant_ops: 1
+  description: Consulte informações detalhadas sobre ações, BDRs, ETFs e índices brasileiros. Obtenha preços em tempo real, dados fundamentalistas, históricos e dividendos.
+  name: ASL Tecnologia LTDA Cotações API
+  slug: brapi-cota-es-api
+- baseURL: https://brapi.dev
+  baseurl_source: declared
+  conformant_ops: 1
+  description: 'Acesse dados completos de FIIs: cotações, indicadores fundamentalistas (P/VP, DY), relatórios gerenciais e histórico de proventos.'
+  name: ASL Tecnologia LTDA Fundos Imobiliários API
+  slug: brapi-fundos-imobili-rios-api
+- baseURL: https://brapi.dev
+  baseurl_source: declared
+  description: Consulte contratos, cadeias EOD negociadas e histórico de opções.
+  name: ASL Tecnologia LTDA Opções API
+  slug: brapi-op-es-api
+- baseURL: https://brapi.dev
+  baseurl_source: declared
+  description: The Opções sobre Futuros API from ASL Tecnologia LTDA, for opções sobre futuros.
+  name: ASL Tecnologia LTDA Opções sobre Futuros API
+  slug: brapi-op-es-sobre-futuros-api
+- baseURL: https://brapi.dev
+  baseurl_source: declared
+  description: Ferramentas auxiliares para descobrir ativos disponíveis e verificar a saúde da API.
+  name: ASL Tecnologia LTDA Utilitários API
   slug: brapi-utilit-rios-api
-artifact_total: 42
+artifact_total: 113
 collections:
 - collection_type: open
   name: brapi Criptomoedas API
@@ -201,6 +248,120 @@ collections:
   name: brapi API
   slug: open-brapi
 common:
+- group: agent
+  href: https://artifacts.apis.io/brapi/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://brapi.dev/versioning.md
+- group: design
+  href: https://artifacts.apis.io/brapi/lifecycle/brapi-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/brapi-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/brapi/rules/brapi-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/brapi-rules.yml
+- group: design
+  href: https://artifacts.apis.io/brapi/json-ld/brapi-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/brapi-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/brapi/vocabulary/brapi-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/brapi-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/brapi/data-model/brapi-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/brapi-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/brapi/security/brapi-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/brapi-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/brapi/errors/brapi-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/brapi-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/brapi/conformance/brapi-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/brapi-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/brapi/overlays/brapi-a-es-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/brapi-a-es-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/brapi/llms/brapi-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/brapi-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/brapi/mcp/brapi-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/brapi-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/brapi/well-known/brapi-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/brapi-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/brapi/hosts/brapi-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/brapi-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/brapi/vendors/brapi-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/brapi-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/brapi/packages/brapi-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/brapi-packages.yml
+- group: build
+  href: https://artifacts.apis.io/brapi/packages/brapi-packages.yml
+  title: ''
+  type: Packages
+  url: packages/brapi-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://brapi.dev/legal/terms-of-use
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://brapi.dev/legal/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://brapi.dev/news
+- group: start
+  title: ''
+  type: Login
+  url: https://brapi.dev/login
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://brapi.dev/developers
+- group: auth
+  href: https://artifacts.apis.io/brapi/authentication/brapi-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/brapi-authentication.yml
 - group: other
   href: https://artifacts.apis.io/brapi/capabilities/brapi-capability-edges.yml
   title: ''
@@ -256,10 +417,6 @@ common:
   title: ''
   type: Authentication
   url: https://brapi.dev/docs
-- group: start
-  title: ''
-  type: Signup
-  url: https://brapi.dev/register
 - group: agent
   title: ''
   type: LlmsText
@@ -268,106 +425,297 @@ common:
   title: ''
   type: Blog
   url: https://brapi.dev/blog
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/brapi-dev/brapi-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://brapi.dev/.well-known/agent-skills/index.json
 created: '2025-03-01'
-description: brapi.dev is a Brazilian financial data REST API aggregating public market data from B3 (stock exchange), CVM (securities commission), and Banco Central (central bank). It provides real-time and historical stock quotes, fundamentals, dividends, cryptocurrency prices in BRL, foreign exchange rates, and economic indicators such as IPCA, IGPM, and SELIC. With over 20,000 active developers, brapi.dev offers tiered subscription plans from free to Pro, with up to 500,000 requests per month and data updated every 5 minutes.
+description: ASL Tecnologia LTDA operates brapi.dev, a Brazilian financial data REST API that aggregates public market information from B3 (stock exchange), CVM (securities commission), and Banco Central (central bank). It delivers delayed and historical stock quotes, fundamentals, dividends, cryptocurrency prices in BRL, foreign exchange rates, and macroeconomic indicators such as IPCA, IGPM, and SELIC. Data updates every 30 minutes on the Free tier, 15 minutes on Startup, and 5 minutes on Pro, with subscription plans ranging from Free to Business, providing developers with reliable, open-source‑style access to Brazil’s financial markets.
 finops:
 - has_sources: false
   method: generated
-  name: brapi Finops
+  name: ASL Tecnologia LTDA Finops
   primary_unit: request
   service_category: API
   slug: brapi-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/brapi.png
+json_schemas:
+- name: CryptoAvailableResponse
+  property_count: 1
+  slug: brapi-crypto-available-response
+- name: CryptoResponseSimple
+  property_count: 3
+  slug: brapi-crypto-response-simple
+- name: CurrencyAvailableResponse
+  property_count: 1
+  slug: brapi-currency-available-response
+- name: CurrencyHistoricalResponse
+  property_count: 4
+  slug: brapi-currency-historical-response
+- name: CurrencyResponseSimple
+  property_count: 3
+  slug: brapi-currency-response-simple
+- name: DictionaryResponse
+  property_count: 3
+  slug: brapi-dictionary-response
+- name: FiagroReport
+  property_count: 21
+  slug: brapi-fiagro-report
+- name: FidcPortfolio
+  property_count: 10
+  slug: brapi-fidc-portfolio
+- name: FiiIndicatorsResponse
+  property_count: 3
+  slug: brapi-fii-indicators-response
+- name: FiiListResponse
+  property_count: 4
+  slug: brapi-fii-list-response
+- name: FiiPortfolioHistoryResponse
+  property_count: 3
+  slug: brapi-fii-portfolio-history-response
+- name: FiiPortfolioResponse
+  property_count: 3
+  slug: brapi-fii-portfolio-response
+- name: FiiPropertiesResponse
+  property_count: 3
+  slug: brapi-fii-properties-response
+- name: FiiReportsResponse
+  property_count: 4
+  slug: brapi-fii-reports-response
+- name: FipReport
+  property_count: 13
+  slug: brapi-fip-report
+- name: FundIndicator
+  property_count: 17
+  slug: brapi-fund-indicator
+- name: FundListItem
+  property_count: 23
+  slug: brapi-fund-list-item
+- name: FundPortfolio
+  property_count: 12
+  slug: brapi-fund-portfolio
+- name: FutureHistoricalResponse
+  property_count: 3
+  slug: brapi-future-historical-response
+- name: FutureListResponse
+  property_count: 4
+  slug: brapi-future-list-response
+- name: FutureOptionAnalyticsHistoryResponse
+  property_count: 3
+  slug: brapi-future-option-analytics-history-response
+- name: FutureOptionAnalyticsResponse
+  property_count: 6
+  slug: brapi-future-option-analytics-response
+- name: FutureOptionChainResponse
+  property_count: 6
+  slug: brapi-future-option-chain-response
+- name: FutureOptionHistoricalResponse
+  property_count: 3
+  slug: brapi-future-option-historical-response
+- name: FutureOptionPositionsHistoryResponse
+  property_count: 3
+  slug: brapi-future-option-positions-history-response
+- name: FutureOptionPositionsResponse
+  property_count: 6
+  slug: brapi-future-option-positions-response
+- name: FutureQuoteResponse
+  property_count: 3
+  slug: brapi-future-quote-response
+- name: FutureSpecsResponse
+  property_count: 3
+  slug: brapi-future-specs-response
+- name: FutureTermStructureResponse
+  property_count: 4
+  slug: brapi-future-term-structure-response
+- name: GenericResponse
+  property_count: 0
+  slug: brapi-generic-response
+- name: InflationAvailableResponse
+  property_count: 3
+  slug: brapi-inflation-available-response
+- name: InflationResponseSimple
+  property_count: 3
+  slug: brapi-inflation-response-simple
+- name: InsiderTransactionResponse
+  property_count: 3
+  slug: brapi-insider-transaction-response
+- name: MacroAvailableResponse
+  property_count: 5
+  slug: brapi-macro-available-response
+- name: MacroSeriesDataResponse
+  property_count: 5
+  slug: brapi-macro-series-data-response
+- name: MacroSeriesLatestResponse
+  property_count: 5
+  slug: brapi-macro-series-latest-response
+- name: OptionAnalyticsHistoryResponse
+  property_count: 3
+  slug: brapi-option-analytics-history-response
+- name: OptionAnalyticsResponse
+  property_count: 6
+  slug: brapi-option-analytics-response
+- name: OptionPositionsHistoryResponse
+  property_count: 3
+  slug: brapi-option-positions-history-response
+- name: OptionPositionsResponse
+  property_count: 6
+  slug: brapi-option-positions-response
+- name: OptionSeriesResponse
+  property_count: 7
+  slug: brapi-option-series-response
+- name: OptionStrikesResponse
+  property_count: 7
+  slug: brapi-option-strikes-response
+- name: PrimeRateAvailableResponse
+  property_count: 3
+  slug: brapi-prime-rate-available-response
+- name: PrimeRateResponseSimple
+  property_count: 3
+  slug: brapi-prime-rate-response-simple
+- name: QuoteListResponse
+  property_count: 11
+  slug: brapi-quote-list-response
+- name: QuoteTickersResponse
+  property_count: 4
+  slug: brapi-quote-tickers-response
+- name: SdkLinks
+  property_count: 2
+  slug: brapi-sdk-links
+- name: StockBalanceSheetResponse
+  property_count: 3
+  slug: brapi-stock-balance-sheet-response
+- name: StockIncomeStatementResponse
+  property_count: 3
+  slug: brapi-stock-income-statement-response
+- name: StockProfileResponse
+  property_count: 3
+  slug: brapi-stock-profile-response
+- name: StockStatisticsResponse
+  property_count: 3
+  slug: brapi-stock-statistics-response
+- name: StockValueAddedResponse
+  property_count: 3
+  slug: brapi-stock-value-added-response
+- name: TickerCoverageResponse
+  property_count: 3
+  slug: brapi-ticker-coverage-response
+- name: TickerListResponse
+  property_count: 6
+  slug: brapi-ticker-list-response
+- name: TickerRenamesResponse
+  property_count: 4
+  slug: brapi-ticker-renames-response
+- name: TickerResolveResponse
+  property_count: 3
+  slug: brapi-ticker-resolve-response
+- name: TreasuryIndicatorsHistoryResponse
+  property_count: 3
+  slug: brapi-treasury-indicators-history-response
+- name: TreasuryIndicatorsResponse
+  property_count: 3
+  slug: brapi-treasury-indicators-response
+- name: TreasuryListResponse
+  property_count: 4
+  slug: brapi-treasury-list-response
+- name: UserUsageResponse
+  property_count: 3
+  slug: brapi-user-usage-response
+jsonld:
+- class_count: 120
+  name: Brapi Context
+  property_count: 438
+  slug: brapi-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at brapi.dev over HTTP; 77 tools listed.
-  name: brapi MCP Server
+  name: ASL Tecnologia LTDA MCP Server
   slug: brapi
 modified: '2026-05-19'
-name: brapi
+name: ASL Tecnologia LTDA
 nav: Providers
 network: true
-overview: 'brapi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Criptomoedas API, Fiis API, Inflacao API, and 23 more. Tagged areas include Finance, Brazilian Financial Data, Stock Market, Investment, and Economic Indicators.
+overview: 'ASL Tecnologia LTDA publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including brapi Criptomoedas API, brapi Fiis API, brapi Inflacao API, and 31 more. Tagged areas include Finance, Brazilian Financial Data, Stock Market, Investment, and Economic Indicators.
 
 
-  The brapi catalog on APIs.io includes 1 Spectral governance ruleset.
+  The ASL Tecnologia LTDA catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  brapi''s developer surface includes documentation, pricing, authentication, signup flow, engineering blog, and 10 more developer resources.'
+  ASL Tecnologia LTDA''s developer surface includes authentication, documentation, pricing, engineering blog, and 36 more developer resources.'
 plans:
-- name: brapi Plans Pricing
-  plan_count: 3
+- name: ASL Tecnologia LTDA Plans Pricing
+  plan_count: 4
   slug: brapi-plans-pricing
-random_paper: 6
+random_paper: 22
 rate_limits:
-- limit_count: 5
-  name: brapi Rate Limits
+- limit_count: 6
+  name: ASL Tecnologia LTDA Rate Limits
   slug: brapi-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 104
+  effective_rule_count: 105
   extends:
   - spectral:oas
-  name: brapi API Rules
-  rule_count: 63
+  name: ASL Tecnologia LTDA API Rules
+  rule_count: 64
   severity_counts:
-    error: 49
+    error: 48
     hint: 0
-    info: 4
-    warn: 10
+    info: 2
+    warn: 14
   slug: brapi-rules
 score:
-  band: thin
-  composite: 36.0
+  band: strong
+  composite: 59.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 17.6
+      score: 30.4
       weight: 0.15
-    base: 35.67
+    base: 57.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.04
+    uncapped: 59.52
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 42.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 72.5
+    artifact_dirs: 35
+    catalog_earned: 81.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 25.5
-    contract_governance: 13.6
-    contract_quality: 58.9
-    developer_ergonomics: 23.8
-    discoverability: 66.7
-    operational_transparency: 21.4
-  jurisdiction:
-    basis: provider tags (build_countries.py / build_regions.py)
-    countries:
-    - brazil
-    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 36.0
+    access_clarity: 61.7
+    contract_governance: 22.0
+    contract_quality: 75.0
+    developer_ergonomics: 45.8
+    discoverability: 78.3
+    operational_transparency: 50.0
+  previous_composite: 59.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 63.6
-      total: 22
+      marker_coverage: 53.3
+      total: 30
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -375,14 +723,22 @@ score:
     reason: read_only
 screenshot: https://apis.io/screenshots/brapi/brapi-2026-06-20T173642.png
 security:
+- kind: authentication
+  name: ASL Tecnologia LTDA Authentication
+  slug: brapi-authentication
+  summary_line: http · 1 scheme
 - kind: domain-security
-  name: brapi Domain Security
+  name: ASL Tecnologia LTDA Domain Security
   slug: brapi-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: brapi Vulnerability Disclosure
+  name: ASL Tecnologia LTDA Vulnerability Disclosure
   slug: brapi-vulnerability-disclosure
   summary_line: no policy recorded
+skill_count: 1
+skills:
+- name: get-tickers
+  slug: brapi-get-tickers
 slug: brapi
 tags:
 - Finance

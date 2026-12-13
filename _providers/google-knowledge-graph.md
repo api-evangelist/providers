@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -69,6 +71,11 @@ collections:
   name: Google Knowledge Graph Search API
   slug: open-openapi
 common:
+- group: other
+  href: https://artifacts.apis.io/google-knowledge-graph/capabilities/google-knowledge-graph-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/google-knowledge-graph-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/google-knowledge-graph/rules/google-knowledge-graph-spectral-rules.yml
   title: ''
@@ -289,12 +296,12 @@ overview: 'Google Knowledge Graph Search is listed with 1 API on the [APIs.io](h
   The Google Knowledge Graph Search catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Google Knowledge Graph Search''s developer surface includes sandbox, authentication, developer portal, getting-started guide, documentation, and 34 more developer resources.'
+  Google Knowledge Graph Search''s developer surface includes sandbox, authentication, developer portal, getting-started guide, documentation, and 35 more developer resources.'
 plans:
 - name: Google Knowledge Graph Search Plans Pricing
   plan_count: 0
   slug: google-knowledge-graph-plans-pricing
-random_paper: 7
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Google Knowledge Graph Search Rate Limits
@@ -337,7 +344,7 @@ rules:
   slug: google-knowledge-graph-spectral-rules
 score:
   band: strong
-  composite: 55.0
+  composite: 56.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -346,33 +353,33 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 52.68
+    base: 54.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.97
+    uncapped: 56.41
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 40
     catalog_earned: 56.2
     catalog_earned_first_party: 0.0
     catalog_gap: 58.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.8
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 71.5
-    developer_ergonomics: 58.3
+    contract_quality: 75.9
+    developer_ergonomics: 60.0
     discoverability: 83.9
     operational_transparency: 31.0
-  previous_composite: 55.0
+  previous_composite: 55.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 33.3
-      total: 3
+      marker_coverage: 100.0
+      total: 1
     mcp: derived
   regulatory:
     applies: true
@@ -380,8 +387,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

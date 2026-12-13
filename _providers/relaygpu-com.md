@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-28'
+  score: 35.9
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: RelayGPU provides a unified AI compute API that routes workloads across direct and decentralized GPU infrastructure.
@@ -50,8 +52,13 @@ apis:
 - description: 'relaygpu-com API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-10-31); not the provider''s own document.'
   name: relaygpu-com API
   slug: relaygpu-com-api
-artifact_total: 9
+artifact_total: 8
 common:
+- group: other
+  href: https://artifacts.apis.io/relaygpu-com/capabilities/relaygpu-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/relaygpu-com-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/relaygpu-com/rules/relaygpu-com-rules.yml
   title: ''
@@ -187,6 +194,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/relaygpu-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://relaygpu.com/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-10-31'
   detail: MCP endpoint https://dashboard.relaygpu.com/mcp returns an HTML login page, indicating authentication is required.
@@ -218,8 +229,8 @@ overview: 'relaygpu-com is listed with 2 APIs on the [APIs.io](https://apis.io/)
   The relaygpu-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  relaygpu-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 23 more developer resources.'
-random_paper: 15
+  relaygpu-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 25 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -233,38 +244,33 @@ rules:
     info: 1
     warn: 1
   slug: relaygpu-com-rules
-scopes:
-- name: relaygpu-com Scopes
-  scope_count: 0
-  slug: relaygpu-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 37.4
+  composite: 37.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 1.97
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 28.2
       weight: 0.15
-    base: 34.04
+    base: 35.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.37
+    uncapped: 37.07
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 31
     catalog_earned: 48.2
     catalog_earned_first_party: 0.0
     catalog_gap: 66.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
     contract_quality: 19.7
-    developer_ergonomics: 45.2
+    developer_ergonomics: 50.5
     discoverability: 75.0
     operational_transparency: 14.3
   needs_work:
@@ -287,9 +293,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 28.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -59,36 +61,125 @@ apis:
   baseurl_source: declared
   description: 'Look up one email and its stored attachments with their fetch counts, or delete it after processing. Looking up requires the `logs:read` API key scope, which includes stored message content. Deleting '
   name: EmailConnect by XADI API v1 - Emails API
+  phrasing_intents:
+  - id: getApiV1EmailsByMessageId
+    intent: Get one email's delivery log
+    question: Did a specific email get delivered, and what was the last error?
+  - id: deleteApiV1EmailsByMessageId
+    intent: Delete an email and its attachments
+    question: Can I permanently delete an email and all its attachments?
+  - id: getApiV1EmailsByMessageIdAttachments
+    intent: List an email's stored attachments
+    question: Which attachments were stored for an email?
+  - id: getApiV1AttachmentsByFileId
+    intent: Get one stored attachment
+    question: Where is a stored attachment and how many times was its link fetched?
+  phrasing_ops: 4
   slug: emailconnect-api-v1-emails-api
 - baseURL: https://app.emailconnect.eu
   baseurl_source: declared
   description: Programmatic access to email processing logs with filtering and retry capabilities. Requires `logs:read` or `logs:retry` API key scope. `logs:read` reads delivery logs, including stored message conten
   name: EmailConnect by XADI API v1 - Logs API
+  phrasing_intents:
+  - id: getApiV1Logs
+    intent: List email delivery logs
+    question: Which emails were rejected by an alias rule or spam score?
+  - id: postApiV1LogsByMessageIdRetry
+    intent: Retry or replay a webhook delivery
+    question: How do I resend a webhook that failed or expired?
+  phrasing_ops: 2
   slug: emailconnect-api-v1-logs-api
 - baseURL: https://app.emailconnect.eu
   baseurl_source: declared
   description: Programmatic access to usage metrics and statistics. Requires `metrics:read` API key scope.
   name: EmailConnect by XADI API v1 - Metrics API
+  phrasing_intents:
+  - id: getApiV1Metrics
+    intent: Get email usage metrics
+    question: How many emails has my account processed this month?
+  phrasing_ops: 1
   slug: emailconnect-api-v1-metrics-api
 - baseURL: https://app.emailconnect.eu
   baseurl_source: declared
   description: Create and manage email aliases for your verified domains. Route specific email addresses to different webhooks.
   name: EmailConnect by XADI User Aliases API
+  phrasing_intents:
+  - id: getApiAliases
+    intent: List email aliases for a domain
+    question: Which email aliases are set up for one of my domains?
+  - id: postApiAliases
+    intent: Create an email alias
+    question: How do I create a new email alias for a domain?
+  - id: getApiAliasesByAliasId
+    intent: Get an email alias's details
+    question: What destination and settings does a specific alias have?
+  - id: putApiAliasesByAliasId
+    intent: Update an email alias
+    question: How do I change where an existing alias forwards mail?
+  - id: deleteApiAliasesByAliasId
+    intent: Delete an email alias
+    question: How do I delete an email alias I no longer need?
+  phrasing_ops: 5
   slug: emailconnect-user-aliases-api
 - baseURL: https://app.emailconnect.eu
   baseurl_source: declared
   description: Manage your email domains. Add domains, verify ownership, and configure email routing.
   name: EmailConnect by XADI User Domains API
+  phrasing_intents:
+  - id: getApiDomains
+    intent: List domains on my account
+    question: Which domains do I own on EmailConnect?
+  - id: postApiDomains
+    intent: Add a new domain to my account
+    question: How do I add a new domain to my account?
+  - id: getApiDomainsByDomainId
+    intent: Get a domain's details and verification status
+    question: Has my domain been verified yet?
+  - id: deleteApiDomainsByDomainId
+    intent: Delete a domain and its aliases
+    question: How do I remove a domain and all its aliases?
+  - id: putApiDomainsByDomainIdStatus
+    intent: Turn a domain on or off
+    question: Can I pause a domain without deleting it?
+  - id: postApiDomainsByDomainIdVerify
+    intent: Trigger verification of a domain
+    question: My domain's DNS records are set, how do I verify it?
+  - id: putApiDomainsByDomainIdWebhook
+    intent: Change a domain's webhook
+    question: Can I point a domain's webhook at a different URL?
+  phrasing_ops: 7
   slug: emailconnect-user-domains-api
 - baseURL: https://app.emailconnect.eu
   baseurl_source: declared
   description: Configure webhook endpoints to receive email data. Set up multiple webhooks per domain for different processing needs.
   name: EmailConnect by XADI User Webhooks API
+  phrasing_intents:
+  - id: getApiWebhooks
+    intent: List my email data webhooks
+    question: Which webhooks have I set up to receive email data?
+  - id: postApiWebhooks
+    intent: Create a webhook to receive email data
+    question: How do I get email data pushed to my own server?
+  - id: getApiWebhooksByWebhookId
+    intent: Get one email data webhook
+    question: What URL and description does one of my webhooks have?
+  - id: putApiWebhooksByWebhookId
+    intent: Update a webhook's URL or description
+    question: Can I change the URL a webhook posts to?
+  - id: deleteApiWebhooksByWebhookId
+    intent: Delete an email data webhook
+    question: How do I stop receiving email data by deleting a webhook?
+  phrasing_ops: 5
   slug: emailconnect-user-webhooks-api
 - baseURL: https://app.emailconnect.eu
   baseurl_source: declared
   description: Atomic operations for creating webhooks and aliases together. Ideal for n8n integrations and simplified setup workflows.
   name: EmailConnect by XADI Webhook Alias API
+  phrasing_intents:
+  - id: postApiWebhooksAlias
+    intent: Create a catch-all or specific alias with a webhook
+    question: How do I get every email sent to a domain delivered to my webhook?
+  phrasing_ops: 1
   slug: emailconnect-webhook-alias-api
 artifact_total: 24
 asyncapis:
@@ -301,7 +392,7 @@ plans:
 - name: EmailConnect by XADI Price Estimates
   plan_count: 0
   slug: emailconnect-price-estimates
-random_paper: 18
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -317,7 +408,7 @@ rules:
   slug: emailconnect-rules
 score:
   band: strong
-  composite: 61.7
+  composite: 61.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -332,22 +423,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.69
+    base: 60.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.7
+    uncapped: 61.48
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 63.8
     contract_governance: 35.6
     contract_quality: 77.0
-    developer_ergonomics: 47.6
+    developer_ergonomics: 46.5
     discoverability: 83.9
     operational_transparency: 50.0
   jurisdiction:
@@ -375,8 +466,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

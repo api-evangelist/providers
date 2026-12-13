@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 71.7
-  scored_at: '2026-11-28'
+  score: 72.1
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - baseURL: https://api.mollie.com
@@ -317,6 +319,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/mollie-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mollie/ai
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mollie/Shopware6
 created: '2026-08-01'
 description: Mollie B.V. is a Dutch payment service provider headquartered in Amsterdam that lets businesses across Europe accept online, point-of-sale and recurring payments through a single REST API and hosted checkout. The Mollie API is an HTTP+HAL (application/hal+json) interface at api.mollie.com covering Payments, Payment Links, Refunds, Chargebacks, Captures, Customers, Mandates, Subscriptions, Methods, Sessions, Terminals, Balances, Settlements, Payouts, Invoices, Sales Invoices, Business Accounts, Transfers, Onboarding, Capabilities, Clients, Client Links, Profiles, Organizations, Permissions, Delayed Routing, Verify Payee, Wallets, Webhooks and Webhook Events. Mollie supports European payment methods including iDEAL, Bancontact, SEPA Direct Debit, Klarna, PayPal, Apple Pay, Google Pay, BLIK, Przelewy24, TWINT, Vipps, MobilePay, Swish and cards. Mollie publishes an OpenAPI 3.1 specification, official SDKs for PHP, Node/TypeScript, Python, Ruby, Go, Java and C#/.NET, an OAuth 2.0
   Connect platform for marketplaces, next-gen webhook subscriptions, and a hosted Model Context Protocol server plus an official agent toolkit and Agent Skill for AI-driven integrations.
@@ -344,7 +354,7 @@ overview: 'Mollie is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Mollie catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Mollie''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 42 more developer resources.'
+  Mollie''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 44 more developer resources.'
 plans:
 - name: Mollie Plans Pricing
   plan_count: 10
@@ -352,7 +362,7 @@ plans:
 - name: Mollie Price Estimates
   plan_count: 0
   slug: mollie-price-estimates
-random_paper: 18
+random_paper: 26
 scopes:
 - name: Mollie Scopes
   scope_count: 61
@@ -360,7 +370,7 @@ scopes:
   summary_line: 61 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 68.8
+  composite: 68.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -375,22 +385,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.35
+    base: 64.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.76
+    uncapped: 68.48
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 54.0
     catalog_earned_first_party: 12.0
     catalog_gap: 61.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 95.7
     contract_governance: 24.2
     contract_quality: 63.4
-    developer_ergonomics: 61.9
+    developer_ergonomics: 60.5
     discoverability: 85.0
     operational_transparency: 42.9
   jurisdiction:
@@ -423,8 +433,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 53.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

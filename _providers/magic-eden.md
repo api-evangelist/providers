@@ -41,11 +41,10 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -439,7 +438,7 @@ modified: '2026-08-08'
 name: Magic Eden
 nav: Providers
 network: true
-overview: 'Magic Eden publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Activity API, Assets API, Blocks API, and 16 more. Tagged areas include NFT, Web3, Blockchain, Marketplace, and Solana.
+overview: 'Magic Eden publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, Assets API, Blocks API, and 16 more. Tagged areas include NFT, Web3, Blockchain, Marketplace, and Solana.
 
 
   The Magic Eden catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
@@ -453,7 +452,7 @@ plans:
 - name: Magic Eden Plans
   plan_count: 2
   slug: magic-eden-plans
-random_paper: 8
+random_paper: 18
 rate_limits:
 - limit_count: 4
   name: Magic Eden Rate Limits
@@ -472,7 +471,7 @@ rules:
   slug: magic-eden-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 41.1
+  composite: 40.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -487,9 +486,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.11
+    base: 39.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.12
+    uncapped: 40.04
   coverage:
     artifact_dirs: 23
     catalog_earned: 56.3
@@ -501,17 +500,11 @@ score:
   facets:
     access_clarity: 23.4
     contract_governance: 9.8
-    contract_quality: 52.7
+    contract_quality: 48.4
     developer_ergonomics: 42.9
     discoverability: 78.6
     operational_transparency: 35.7
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 41.1
+  previous_composite: 40.0
   provenance:
     agentic_access: derived
     contracts:
@@ -525,8 +518,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

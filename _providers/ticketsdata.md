@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Unified API providing real-time event and ticketing data across major marketplaces. Documentation is at https://ticketsdata.com/docs.
@@ -59,6 +61,11 @@ apis:
   slug: ticketsdata-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/ticketsdata/capabilities/ticketsdata-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ticketsdata-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/ticketsdata/mcp/ticketsdata-hosted-mcp.yml
   title: ''
@@ -229,12 +236,12 @@ overview: 'TicketsData is listed with 2 APIs on the [APIs.io](https://apis.io/) 
   The TicketsData catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  TicketsData''s developer surface includes authentication, getting-started guide, documentation, pricing, engineering blog, and 24 more developer resources.'
+  TicketsData''s developer surface includes authentication, getting-started guide, documentation, pricing, engineering blog, and 25 more developer resources.'
 plans:
 - name: TicketsData Plans Pricing
   plan_count: 4
   slug: ticketsdata-plans-pricing
-random_paper: 25
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: TicketsData Rate Limits
@@ -263,11 +270,11 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 41.45
+    base: 41.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.98
+    uncapped: 42.0
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 69.8
     catalog_earned_first_party: 20.0
     catalog_gap: 45.3
@@ -277,15 +284,15 @@ score:
   facets:
     access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 25.0
-    developer_ergonomics: 42.9
+    contract_quality: 25.9
+    developer_ergonomics: 41.9
     discoverability: 58.3
     operational_transparency: 38.1
   previous_composite: 42.0
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 1
       marker_coverage: 100.0
       total: 1
@@ -296,8 +303,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

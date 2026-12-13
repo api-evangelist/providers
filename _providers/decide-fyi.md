@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 46.9
-  scored_at: '2026-11-28'
+  score: 46.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -56,76 +58,194 @@ apis:
   baseurl_source: declared
   description: Record target-system neutral receipts proving whether the action authorized by a Decision Record was executed, skipped, failed, blocked, or reverted.
   name: decide-fyi Action Execution API
+  phrasing_intents:
+  - id: recordDecisionExecution
+    intent: Record an action execution receipt
+    question: How do I record that an action was executed against a decision?
+  - id: listDecisionExecutions
+    intent: List action execution receipts for a decision
+    question: What action receipts were recorded for a decision?
+  phrasing_ops: 2
   slug: decide-fyi-action-execution-api
 - baseURL: https://www.decide.fyi
   baseurl_source: declared
   description: Explainable outcome-based anomaly reports scoped to the caller API key.
   name: decide-fyi Anomalies API
+  phrasing_intents:
+  - id: getPolicyAnomalies
+    intent: Read outcome-based anomalies for a policy
+    question: Are there outcome-based anomalies in my policy's decisions?
+  phrasing_ops: 1
   slug: decide-fyi-anomalies-api
 - baseURL: https://www.decide.fyi
   baseurl_source: declared
   description: Caller-scoped cryptographic audit trails with rolling Merkle roots and retained-link verification.
   name: decide-fyi Audit Chain API
+  phrasing_intents:
+  - id: getDecisionChain
+    intent: Read a decision audit chain
+    question: Can I read the audit chain of a decision I made?
+  phrasing_ops: 1
   slug: decide-fyi-audit-chain-api
 - baseURL: https://www.decide.fyi
   baseurl_source: declared
   description: Opt-in anonymized cross-customer benchmarks with minimum privacy thresholds.
   name: decide-fyi Benchmarks API
+  phrasing_intents:
+  - id: getPolicyBenchmarks
+    intent: Read anonymized policy benchmarks
+    question: How well is a policy performing compared with anonymized peers?
+  phrasing_ops: 1
   slug: decide-fyi-benchmarks-api
 - baseURL: https://www.decide.fyi
   baseurl_source: declared
   description: Predictive decision confidence from caller-scoped Outcome Records.
   name: decide-fyi Confidence API
+  phrasing_intents:
+  - id: getPolicyConfidence
+    intent: Read predictive confidence for a policy verdict
+    question: How confident is the policy in a given verdict?
+  phrasing_ops: 1
   slug: decide-fyi-confidence-api
 - baseURL: https://www.decide.fyi
   baseurl_source: declared
   description: Simulation-only what-if analysis for stored Decision Records.
   name: decide-fyi Counterfactuals API
+  phrasing_intents:
+  - id: createDecisionCounterfactuals
+    intent: Run what-if scenarios against a decision
+    question: What would happen to a decision if I changed its input or policy?
+  phrasing_ops: 1
   slug: decide-fyi-counterfactuals-api
 - baseURL: https://www.decide.fyi
   baseurl_source: declared
   description: Record CRM write-back and inbound sync receipts linked to Decision Records.
   name: decide-fyi CRM Sync API
+  phrasing_intents:
+  - id: recordDecisionCrmSync
+    intent: Record a CRM sync receipt for a decision
+    question: How do I record that a decision was synced to my CRM?
+  - id: listDecisionCrmSyncs
+    intent: List CRM sync receipts for a decision
+    question: Which CRM sync receipts have been recorded for a decision?
+  phrasing_ops: 2
   slug: decide-fyi-crm-sync-api
 - baseURL: https://www.decide.fyi
   baseurl_source: declared
   conformant_ops: 0
   description: Portable Decision Packet v1 exports that bundle a Decision Record with execution, outcome, intelligence, and audit-chain proof material.
   name: decide-fyi Decision Packets API
+  phrasing_intents:
+  - id: describeDecisionPacketVerification
+    intent: Describe how Decision Packet verification works
+    question: What does Decision Packet verification check for?
+  - id: verifyDecisionPacket
+    intent: Verify an exported Decision Packet
+    question: How do I verify a Decision Packet I exported?
+  - id: getDecisionPacket
+    intent: Export a Decision Packet for a decision
+    question: Can I export a Decision Packet for a decision I made?
+  phrasing_ops: 3
   slug: decide-fyi-decision-packets-api
 - baseURL: https://www.decide.fyi
   baseurl_source: declared
   conformant_ops: 0
   description: Core decide, replay, diff, verification, readiness, and registry endpoints.
   name: decide-fyi Decision Protocol API
+  phrasing_intents:
+  - id: createDecision
+    intent: Ask Decide a question and get a Decision Record
+    question: How do I get a decision on a question before my agent or product acts?
+  - id: getDecisionStatus
+    intent: Check Decision API readiness
+    question: Is the Decision API up and accepting requests?
+  - id: getDecision
+    intent: Fetch a stored Decision Record
+    question: How do I read back a Decision Record I stored earlier?
+  - id: replayDecision
+    intent: Replay a stored Decision Record
+    question: How do I replay a stored decision against its original inputs?
+  - id: diffDecision
+    intent: Compare a stored decision to the current mode
+    question: How do I see what changed between a stored decision and the current runtime?
+  phrasing_ops: 5
   slug: decide-fyi-decision-protocol-api
 - baseURL: https://www.decide.fyi
   baseurl_source: declared
   description: Outcome-based policy effectiveness scoring scoped to the caller API key.
   name: decide-fyi Effectiveness API
+  phrasing_intents:
+  - id: getPolicyEffectiveness
+    intent: Read outcome-based policy effectiveness
+    question: How effective is a policy at reducing false positives and false negatives?
+  phrasing_ops: 1
   slug: decide-fyi-effectiveness-api
 - baseURL: https://www.decide.fyi
   baseurl_source: declared
   description: Report and read what happened after a Decision Record authorized or routed an action.
   name: decide-fyi Outcome Tracking API
+  phrasing_intents:
+  - id: recordDecisionOutcome
+    intent: Record the outcome of a decision
+    question: How do I record that a decision led to a particular outcome?
+  - id: listDecisionOutcomes
+    intent: List outcomes recorded for a decision
+    question: What outcomes have been recorded for a decision?
+  phrasing_ops: 2
   slug: decide-fyi-outcome-tracking-api
 - baseURL: https://www.decide.fyi
   baseurl_source: declared
   conformant_ops: 1
   description: First-party Decision API pattern templates for common state-changing integrations.
   name: decide-fyi Policy Patterns API
+  phrasing_intents:
+  - id: listPolicyPatterns
+    intent: Read the policy pattern registry
+    question: Which first-party Decision API policy patterns exist?
+  phrasing_ops: 1
   slug: decide-fyi-policy-patterns-api
 - baseURL: https://www.decide.fyi
   baseurl_source: declared
   conformant_ops: 2
   description: Receipt key and policy bundle registries.
   name: decide-fyi Registries API
+  phrasing_intents:
+  - id: listPolicyBundles
+    intent: Read the policy bundle registry
+    question: Which policy bundles are registered?
+  - id: getRulebookMetadata
+    intent: Get metadata for a rulebook snapshot
+    question: What does a particular rulebook snapshot contain?
+  - id: listReceiptKeys
+    intent: Read the public receipt key registry
+    question: Which public receipt keys are registered?
+  phrasing_ops: 3
   slug: decide-fyi-registries-api
 - baseURL: https://www.decide.fyi
   baseurl_source: declared
   conformant_ops: 0
   description: Hosted and exported Decision Record verification.
   name: decide-fyi Verification API
+  phrasing_intents:
+  - id: describeRecordVerification
+    intent: Describe how to verify an exported Decision Record
+    question: What does it mean when an exported Decision Record's authenticity check returns true?
+  - id: verifyExportedDecisionRecord
+    intent: Verify an exported Decision Record
+    question: How do I check that an exported Decision Record is authentic?
+  - id: describeDecisionPacketVerification
+    intent: Describe how to verify a Decision Packet
+    question: What does it mean when a Decision Packet's authenticity check returns true?
+  - id: verifyDecisionPacket
+    intent: Verify a Decision Packet
+    question: Can I verify a Decision Packet exported from my agent or CRM?
+  - id: verifyStoredDecision
+    intent: Verify a stored decision
+    question: How do I verify a decision that is already stored in Decide?
+  - id: verifyStoredOrSuppliedDecision
+    intent: Verify a stored decision against a supplied record
+    question: How do I verify a stored decision using a Decision Record I supply?
+  phrasing_ops: 6
   slug: decide-fyi-verification-api
 artifact_total: 40
 common:
@@ -401,7 +521,7 @@ plans:
 - name: decide-fyi Plans Pricing
   plan_count: 4
   slug: decide-fyi-plans-pricing
-random_paper: 17
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: decide-fyi Rate Limits
@@ -421,7 +541,7 @@ rules:
   slug: decide-fyi-rules
 score:
   band: strong
-  composite: 61.4
+  composite: 61.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -436,22 +556,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.96
+    base: 59.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.4
+    uncapped: 61.14
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 40
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 78.7
     contract_governance: 22.0
     contract_quality: 69.4
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 75.0
     operational_transparency: 38.1
   needs_work:
@@ -477,8 +597,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

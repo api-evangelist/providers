@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,64 +46,200 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-28'
+  score: 27.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.thecarapi.com
   baseurl_source: declared
   description: Retrieve source-aware listing detail, galleries, price changes, and VIN history. A running openlane or ecarstrade auction has its bid read from the auction house at the moment you request the detail —
   name: TheCarApi Auctions & history API
+  phrasing_intents:
+  - id: get_api_auction_site_slug_auction_id
+    intent: Get an auction listing's details
+    question: What are the details of an auction listing from a specific site?
+  - id: get_api_auction_site_slug_auction_id_price_history
+    intent: Get a listing's price history
+    question: How has a listing's price changed over time?
+  - id: get_api_auction_images_site_slug_auction_id
+    intent: Get an auction listing's image gallery
+    question: Where are the photos for an auction listing?
+  - id: get_api_vin_vin_history
+    intent: Look up a VIN across auctions
+    question: Has this car been through auction more than once?
+  phrasing_ops: 4
   slug: thecarapi-auctions-history-api
 - baseURL: https://api.thecarapi.com
   baseurl_source: declared
   description: Build slug-addressable manufacturer and model-group navigation. All catalog list routes paginate with a default limit of 50 and are capped at offset 5000 — a deeper page is a 400 naming the limit. The
   name: TheCarApi Catalog API
+  phrasing_intents:
+  - id: get_api_catalog_manufacturers
+    intent: List car manufacturers with inventory counts
+    question: Which car manufacturers have the most vehicles in stock?
+  - id: get_api_catalog_manufacturers_slug
+    intent: Look up a car manufacturer by slug
+    question: How do I resolve a manufacturer slug to its name and counts?
+  - id: get_api_catalog_manufacturers_stats
+    intent: Get aggregate manufacturer statistics
+    question: What are the aggregate stats for car manufacturers in a country?
+  - id: get_api_catalog_model_groups
+    intent: List model groups for a manufacturer
+    question: What model groups does a car manufacturer offer?
+  - id: get_api_catalog_model_groups_slug
+    intent: Look up a model group by slug
+    question: How do I resolve a model group slug to its details?
+  phrasing_ops: 5
   slug: thecarapi-catalog-api
 - baseURL: https://api.thecarapi.com
   baseurl_source: declared
   description: 'A retail price surface of roughly 9.8M live listings gathered from 681 origin portals — national classifieds sites, dealer groups and manufacturer stock pages — across 39 European countries: mobile.de'
   name: TheCarApi European classifieds API
+  phrasing_intents:
+  - id: get_api_theparking_listings
+    intent: Search retail classified car listings across Europe
+    question: Which used cars are for sale on European classifieds portals?
+  - id: get_api_theparking_facets
+    intent: Get filter vocabulary for classifieds listings
+    question: What brands, models and fuels are available in the classifieds feed?
+  - id: get_api_theparking_models
+    intent: List models for a car brand
+    question: Which models does a particular car brand offer?
+  phrasing_ops: 3
   slug: thecarapi-european-classifieds-api
 - baseURL: https://api.thecarapi.com
   baseurl_source: declared
   description: Discover live filter values and counts. Every facet endpoint accepts the search filters, so a facet describes whatever slice of inventory you are looking at rather than the whole of it — each dimensio
   name: TheCarApi Filter facets API
+  phrasing_intents:
+  - id: get_api_facets
+    intent: Get all filter facets in one request
+    question: Can I get every brand, year and fuel count in a single request?
+  - id: get_api_brands
+    intent: List car brands with counts
+    question: Which car brands have inventory in my price range?
+  - id: get_api_models
+    intent: List models for one brand
+    question: What models does a particular brand offer?
+  - id: get_api_years
+    intent: List registration years in inventory
+    question: Which model years are available for a brand?
+  - id: get_api_fuels
+    intent: List fuel types in inventory
+    question: Which fuel types are available for a model?
+  - id: get_api_gearboxes
+    intent: List gearbox types in inventory
+    question: Which gearbox types are available for a model?
+  - id: get_api_countries
+    intent: List vehicle origin countries
+    question: Which countries do the vehicles in my search come from?
+  - id: get_api_sites
+    intent: Count live inventory per auction site
+    question: How many cars are live on each auction site?
+  phrasing_ops: 9
   slug: thecarapi-filter-facets-api
 - baseURL: https://api.thecarapi.com
   baseurl_source: declared
   description: Check service dependencies and inspect the API index.
   name: TheCarApi Health & contract API
+  phrasing_intents:
+  - id: get_api_health_live
+    intent: Check whether the process is up
+    question: Is the process behind the API up right now?
+  - id: get_api_health_ready
+    intent: Check whether the data layer is reachable
+    question: Is the service able to reach its database yet?
+  - id: get_api_health
+    intent: Check service, feed and schema health
+    question: Is the service healthy or degraded right now?
+  - id: get_api_contract
+    intent: Read the schema catalog and live-price capability
+    question: Which sources support live prices in this deployment?
+  - id: get_
+    intent: Open the human-readable API index
+    question: What does the human-readable API index look like?
+  phrasing_ops: 5
   slug: thecarapi-health-contract-api
 - baseURL: https://api.thecarapi.com
   baseurl_source: declared
   description: Estimate the landed cost of importing a vehicle. These are estimates, not a binding quote.
   name: TheCarApi Import calculator API
+  phrasing_intents:
+  - id: get_api_calculator_countries
+    intent: List countries and VAT rates for import
+    question: Which countries and VAT rates does the import calculator support?
+  - id: post_api_calculator_calculate
+    intent: Estimate duty, VAT and landed cost for a car
+    question: How much will duty, VAT and fees add up to for a car imported from Korea to Bulgaria?
+  phrasing_ops: 2
   slug: thecarapi-import-calculator-api
 - baseURL: https://api.thecarapi.com
   baseurl_source: declared
   description: 'Precomputed price snapshots for a brand, model, and year window — one for the Bulgarian retail market, one for our own auction inventory. Scope: market. Neither is enabled on a new key by default; ask'
   name: TheCarApi Market intelligence API
+  phrasing_intents:
+  - id: get_api_cars_bg_market
+    intent: See what buyers ask for in Bulgaria
+    question: What are Bulgarian private buyers asking for a car like my model?
+  - id: get_api_auction_market
+    intent: See what a car sold for at auction
+    question: What did a car like mine actually sell for at auction?
+  phrasing_ops: 2
   slug: thecarapi-market-intelligence-api
 - baseURL: https://api.thecarapi.com
   baseurl_source: declared
   description: Build popular landing pages and resolve brand/model URL slugs.
   name: TheCarApi SEO helpers API
+  phrasing_intents:
+  - id: get_api_seo_popular_searches
+    intent: List the most common live brand/model searches
+    question: Which car brand and model combinations are people searching for most right now?
+  - id: get_api_seo_brand_model_from_slug
+    intent: Resolve brand and model slugs to display names
+    question: What is the canonical display name for a brand and model slug pair?
+  phrasing_ops: 2
   slug: thecarapi-seo-helpers-api
 - baseURL: https://api.thecarapi.com
   baseurl_source: declared
   description: Live auctions our pipeline judged to be priced below their market reference. Same deals as /api/search?sort=top_offers, but each card additionally carries the reference the verdict was made against.
   name: TheCarApi Top offers API
+  phrasing_intents:
+  - id: get_api_top_offers
+    intent: List auctions priced below market
+    question: Which used cars are selling below their market reference price?
+  phrasing_ops: 1
   slug: thecarapi-top-offers-api
 - baseURL: https://api.thecarapi.com
   baseurl_source: declared
   description: Fetch a full source payload from cache or, when needed, from the upstream source.
   name: TheCarApi Vehicle details API
+  phrasing_intents:
+  - id: get_api_car_details
+    intent: Get full vehicle details by source and ID
+    question: How do I fetch the full vehicle details for a listing on a specific auction site?
+  - id: post_api_car_details
+    intent: Get vehicle details by source and ID in a POST body
+    question: Can I send the source and listing identifier in a JSON body to fetch vehicle details?
+  - id: get_api_listVehicles
+    intent: List vehicles with a compatibility alias for search
+    question: Is there a GET endpoint that returns a catalog-shaped vehicle feed for older integrations?
+  - id: post_api_listVehicles
+    intent: List vehicles with a compatibility alias for search
+    question: Can I POST a vehicle feed request for older integrations that still use the compatibility alias?
+  phrasing_ops: 4
   slug: thecarapi-vehicle-details-api
 - baseURL: https://api.thecarapi.com
   baseurl_source: declared
   description: Search live auction inventory, then resolve lightweight full-text matches. Ended lots are hidden by default; is_active=false / include_ended=true shows them as well as live ones.
   name: TheCarApi Search and Discovery API
+  phrasing_intents:
+  - id: get_api_search
+    intent: Search live vehicle auction inventory
+    question: Which used cars are for sale at live auctions across Europe?
+  - id: get_api_search_auction_ids
+    intent: Resolve a text search to auction IDs only
+    question: Can I get just the auction IDs that match a keyword, without full vehicle records?
+  phrasing_ops: 2
   slug: thecarapi-search-and-discovery-api
 artifact_total: 23
 common:
@@ -290,7 +428,7 @@ plans:
 - name: TheCarApi Price Estimates
   plan_count: 0
   slug: thecarapi-price-estimates
-random_paper: 9
+random_paper: 21
 rate_limits:
 - limit_count: 3
   name: TheCarApi Rate Limits
@@ -315,7 +453,7 @@ scopes:
   summary_line: 10 scopes
 score:
   band: strong
-  composite: 60.1
+  composite: 60.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -330,9 +468,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.82
+    base: 59.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.11
+    uncapped: 60.63
   coverage:
     artifact_dirs: 37
     catalog_earned: 69.8
@@ -340,12 +478,12 @@ score:
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 60.3
-    developer_ergonomics: 63.7
+    contract_quality: 63.6
+    developer_ergonomics: 62.2
     discoverability: 73.2
     operational_transparency: 57.1
   jurisdiction:
@@ -360,7 +498,7 @@ score:
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 11
@@ -372,8 +510,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

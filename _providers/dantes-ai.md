@@ -11,6 +11,6 @@ layout: provider
 name: dantes-ai
 nav: Providers
 network: true
-random_paper: 2
+random_paper: 18
 slug: dantes-ai
 ---

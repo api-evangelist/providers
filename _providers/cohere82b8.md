@@ -12,6 +12,6 @@ layout: provider
 name: cohere82b8
 nav: Providers
 network: true
-random_paper: 6
+random_paper: 22
 slug: cohere82b8
 ---

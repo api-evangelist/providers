@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.7
-  scored_at: '2026-11-28'
+  score: 35.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://mcp.lnkdrp.com
@@ -208,7 +210,7 @@ plans:
 - name: LNKDRP Technologies LLC Plans Pricing
   plan_count: 2
   slug: lnkdrp-com-plans-pricing
-random_paper: 1
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 69
@@ -224,7 +226,7 @@ rules:
   slug: lnkdrp-com-rules
 score:
   band: developing
-  composite: 42.7
+  composite: 43.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -233,22 +235,22 @@ score:
       mean: 15.1
       score: 35.3
       weight: 0.15
-    base: 39.71
+    base: 39.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.74
+    uncapped: 43.02
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 45.8
     catalog_earned_first_party: 8.0
     catalog_gap: 69.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 66.0
     contract_governance: 35.6
     contract_quality: 13.5
-    developer_ergonomics: 40.5
+    developer_ergonomics: 41.9
     discoverability: 76.7
     operational_transparency: 23.8
   previous_composite: 42.7
@@ -270,13 +272,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/lnkdrp-com/lnkdrp-com-2026-12-08T225250.png
 security:
 - kind: domain-security
   name: LNKDRP Technologies LLC Domain Security

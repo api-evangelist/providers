@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 70.8
-  scored_at: '2026-11-28'
+  score: 69.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 81
   human_in_the_loop: 1
@@ -192,6 +194,11 @@ apis:
   slug: frihet-io-webhooks-api
 artifact_total: 88
 common:
+- group: other
+  href: https://artifacts.apis.io/frihet-io/capabilities/frihet-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/frihet-io-capability-edges.yml
 - group: operate
   title: ''
   type: Support
@@ -311,6 +318,7 @@ common:
   type: Packages
   url: packages/frihet-io-packages.yml
 - group: start
+  href: https://app.frihet.io/register?ref=header
   title: ''
   type: SignUp
   url: https://app.frihet.io/register?ref=header&utm_source=frihet_io&utm_medium=nav&utm_campaign=header
@@ -368,6 +376,18 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.frihet.io/en/privacy
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/frihet-io/frihet-mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/frihet-io/hermes-frihet
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.frihet.io/.well-known/skills/index.json
 created: '2026-11-08'
 description: Frihet provides an all‑in‑one business management platform for invoicing, expense tracking, tax handling, banking integration, CRM and more. It targets freelancers, self‑employed professionals and small‑to‑medium companies, offering a free forever tier and paid plans starting at €9 per month, all without requiring a credit card. The service is available in multiple languages and emphasizes simplicity and automation.
 image: https://www.frihet.io/og-default.jpg
@@ -535,12 +555,12 @@ overview: 'Frihet publishes 1 API contract, indexed on the [APIs.io](https://api
   The Frihet catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Frihet''s developer surface includes support, documentation, CLI, authentication, signup flow, API reference, pricing, and 31 more developer resources.'
+  Frihet''s developer surface includes support, documentation, CLI, authentication, signup flow, API reference, pricing, and 35 more developer resources.'
 plans:
 - name: Frihet Plans Pricing
   plan_count: 4
   slug: frihet-io-plans-pricing
-random_paper: 19
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -556,7 +576,7 @@ rules:
   slug: frihet-io-rules
 score:
   band: strong
-  composite: 60.6
+  composite: 58.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -571,22 +591,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.98
+    base: 57.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.57
+    uncapped: 58.63
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.0
   facets:
-    access_clarity: 61.7
+    access_clarity: 51.1
     contract_governance: 35.6
     contract_quality: 78.7
-    developer_ergonomics: 61.3
+    developer_ergonomics: 62.2
     discoverability: 85.7
     operational_transparency: 14.3
   needs_work:
@@ -612,12 +632,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/frihet-io/frihet-io-2026-12-08T210848.png
 security:
 - kind: authentication
   name: Frihet Authentication

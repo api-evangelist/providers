@@ -6,6 +6,7 @@ access_model:
   pricing: unknown
   public: false
   source:
+  - plans
   - authentication
   - security
   - sandbox
@@ -16,9 +17,10 @@ agent_readiness:
   dimensions:
     agent_card: false
     agent_skills: false
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +44,15 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-28'
+  score: 27.1
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 1
+  human_in_the_loop: 0
+  name: Authorize.net Agentic Access
+  operation_count: 1
+  slug: authorizenet-agentic-access
+  summary_line: 1 operation · 1 acting
 api_count: 1
 apis:
 - description: Payment gateway API for accepting credit card and eCheck.Net payments, storing customer payment profiles (CIM), recurring billing (ARB), hosted/tokenized card capture (Accept.js / Accept Hosted), tran
@@ -70,12 +80,66 @@ apis:
     question: How do I send an API request to Authorize.Net?
   phrasing_ops: 1
   slug: authorizenet-transactions-api
-artifact_total: 10
+artifact_total: 15
 asyncapis:
 - description: ''
   name: Authorizenet Webhooks
   slug: authorizenet-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/authorizenet/agentic-access/authorizenet-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/authorizenet-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/authorizenet/plans/authorizenet-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/authorizenet-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/authorizenet/rules/authorizenet-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/authorizenet-rules.yml
+- group: design
+  href: https://artifacts.apis.io/authorizenet/json-ld/authorizenet-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/authorizenet-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/authorizenet/vocabulary/authorizenet-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/authorizenet-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/authorizenet/data-model/authorizenet-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/authorizenet-data-model.yml
+- group: other
+  href: https://artifacts.apis.io/authorizenet/overlays/authorizenet-transactions-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/authorizenet-transactions-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/authorizenet/hosts/authorizenet-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/authorizenet-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/authorizenet/integrations/authorizenet-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/authorizenet-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/authorizenet/vendors/authorizenet-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/authorizenet-vendors.yml
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.authorize.net/blog/features.html
 - group: other
   href: https://artifacts.apis.io/authorizenet/capabilities/authorizenet-capability-edges.yml
   title: ''
@@ -217,10 +281,32 @@ common:
   title: ''
   type: DataLicense
   url: data-license/authorizenet-data-license.yml
+coverage:
+  checked: '2026-12-08'
+  detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were discoverable on any documented host.
+  evidence:
+  - status: 404
+    url: https://api.authorize.net/openapi.json
+  - status: 301
+    url: https://developer.authorize.net/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: Authorize.net is a payment gateway operated by Visa (Visa Acceptance Solutions) that lets merchants and platforms accept credit card and eCheck.Net payments online, in person, and through mobile apps. Its developer platform exposes a transaction API (the XML/JSON gateway at /xml/v1 and a REST surface at /rest/v1) for one-time and recurring payments, the Customer Information Manager (CIM) for stored payment profiles, Accept.js and Accept Hosted for tokenized/hosted card capture, Automated Recurring Billing (ARB), transaction reporting, fraud detection (Advanced Fraud Detection Suite), and webhooks for asynchronous event notifications. Official server SDKs ship for PHP, .NET, Java, Python, Node.js, and Ruby, plus Accept mobile SDKs for iOS and Android. Authentication uses merchant API Login ID + Transaction Key, with OAuth 2.0 available for partner/Accept integrations. Added to the API Evangelist network from an Insight Partners portfolio lead and enriched from Authorize.net's
   public developer surface.
 image: https://www.authorize.net/content/dam/authorize/images/logos/anet-logo.png
+json_schemas:
+- name: AnetApiRequest
+  property_count: 0
+  slug: authorizenet-anet-api-request
+- name: AnetApiResponse
+  property_count: 1
+  slug: authorizenet-anet-api-response
+jsonld:
+- class_count: 4
+  name: Authorizenet Context
+  property_count: 10
+  slug: authorizenet-context
 layout: provider
 modified: '2026-07-18'
 name: Authorize.net
@@ -229,11 +315,15 @@ network: true
 overview: 'Authorize.net publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Transactions API, and 5 more. Tagged areas include Company, Payments, Payment Gateway, Credit Cards, and E-Commerce.
 
 
-  The Authorize.net catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Authorize.net catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Authorize.net''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, pricing, sandbox, and 24 more developer resources.'
-random_paper: 14
+  Authorize.net''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, signup flow, pricing, and 35 more developer resources.'
+plans:
+- name: Authorize.net Plans Pricing
+  plan_count: 2
+  slug: authorizenet-plans-pricing
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -248,8 +338,8 @@ rules:
     warn: 1
   slug: authorizenet-rules
 score:
-  band: thin
-  composite: 35.5
+  band: developing
+  composite: 42.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -264,26 +354,27 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.55
+    base: 42.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.53
+    uncapped: 42.42
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 41.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    artifact_dirs: 34
+    catalog_earned: 67.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.9
   facets:
-    access_clarity: 44.7
-    contract_governance: 18.2
-    contract_quality: 8.1
-    developer_ergonomics: 61.9
+    access_clarity: 61.7
+    contract_governance: 22.0
+    contract_quality: 19.5
+    developer_ergonomics: 62.8
     discoverability: 66.1
     operational_transparency: 26.2
   previous_composite: 35.5
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
@@ -297,9 +388,9 @@ score:
     regime: Payments
     regime_id: payments
     score: 24.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

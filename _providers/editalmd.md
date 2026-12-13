@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 58.4
-  scored_at: '2026-11-28'
+  score: 58.1
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://editalmd.com/api/
@@ -403,6 +405,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/editalmd-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://editalmd.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://editalmd.com/.well-known/skills/index.json
 created: '2026-09-05'
 description: Agent-native data API over Brazil's public-procurement portal PNCP (Portal Nacional de Contratações Públicas). Provides full-text tender search, proposal and challenge deadlines, editais rendered as markdown with provenance and SHA-256 hashes, new-tender alerts by keyword or CNPJ, tender change-watchers, and extracted eligibility (habilitação) checklists. Search is free; other routes are paid per request (x402) or via prepaid credit with no signup.
 finops:
@@ -429,7 +439,7 @@ overview: 'EditalMD publishes 1 API contract, indexed on the [APIs.io](https://a
   The EditalMD catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  EditalMD''s developer surface includes pricing and 21 more developer resources.'
+  EditalMD''s developer surface includes pricing and 23 more developer resources.'
 plans:
 - name: EditalMD Plans Pricing
   plan_count: 5
@@ -437,7 +447,7 @@ plans:
 - name: EditalMD Price Estimates
   plan_count: 0
   slug: editalmd-price-estimates
-random_paper: 4
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: EditalMD Rate Limits
@@ -457,7 +467,7 @@ rules:
   slug: editalmd-rules
 score:
   band: developing
-  composite: 52.2
+  composite: 52.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -472,9 +482,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.33
+    base: 50.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.19
+    uncapped: 52.6
   coverage:
     artifact_dirs: 35
     catalog_earned: 64.5
@@ -486,8 +496,8 @@ score:
   facets:
     access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 56.0
-    developer_ergonomics: 30.4
+    contract_quality: 58.2
+    developer_ergonomics: 29.7
     discoverability: 81.7
     operational_transparency: 35.7
   jurisdiction:
@@ -503,14 +513,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.2
+  previous_composite: 52.6
   provenance:
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 65
+      marker_coverage: 42.2
+      total: 45
     mcp: first-party
     skills: derived
   regulatory:
@@ -519,8 +529,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

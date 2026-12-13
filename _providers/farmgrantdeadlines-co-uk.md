@@ -113,7 +113,7 @@ overview: 'Farm Grant Deadlines publishes 1 API contract, indexed on the [APIs.i
 
 
   The Farm Grant Deadlines catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 5
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 90

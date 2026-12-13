@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-11-28'
+  score: 36.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -60,19 +62,78 @@ apis:
   baseurl_source: declared
   description: The 分红送股 API from quantsonar-com — 38 operation(s) for 分红送股.
   name: quantsonar-com 分红送股 API
+  phrasing_intents:
+  - id: handler_v1_shareholders_dividend_get
+    intent: Get dividends and stock dividends
+    question: What dividends and stock dividends has a company paid?
+  - id: handler_v1_reference_stocks_get
+    intent: List stocks
+    question: Which stocks trade on the Shanghai or Shenzhen exchanges?
+  - id: handler_v1_reference_industries_get
+    intent: Get a stock's industry classification
+    question: Which industry does a given stock belong to?
+  - id: handler_v1_reference_trade_calendar_get
+    intent: Get a stock exchange's trading calendar
+    question: Is a particular date a trading day on the Shanghai exchange?
+  - id: handler_v1_fx_daily_get
+    intent: Get forex daily data
+    question: What was the daily forex rate for USDCNH?
+  - id: get_news_flash_v1_news_flash_get
+    intent: Get real-time financial news flashes
+    question: What are the latest financial news flashes from财联社, 金十 or 新浪?
+  - id: get_realtime_v1_market_realtime_get
+    intent: Get real-time market snapshots
+    question: What is the latest real-time snapshot for a stock?
+  - id: handler_v1_indices_daily_get
+    intent: Get index daily data
+    question: What were the daily values of the CSI 300 index?
+  phrasing_ops: 38
   slug: quantsonar-com-default-api
 - baseURL: https://quantsonar.com
   baseurl_source: declared
   description: The ETF API from quantsonar-com — 7 operation(s) for etf.
   name: quantsonar-com ETF API
+  phrasing_intents:
+  - id: handler_v1_etf_basic_get
+    intent: Get basic information for an ETF
+    question: What is the name and type of a given ETF?
+  - id: handler_v1_etf_daily_get
+    intent: Get daily price history for an ETF
+    question: What were an ETF's daily prices over a date range?
+  - id: handler_v1_etf_adj_factor_get
+    intent: Get ETF daily price adjustment factors
+    question: What are the daily adjustment factors for an ETF?
+  - id: handler_v1_etf_nav_get
+    intent: Get an ETF's net asset value
+    question: What is an ETF's net asset value?
+  - id: handler_v1_etf_portfolio_get
+    intent: Get an ETF's holdings
+    question: Which stocks make up a given ETF?
+  - id: handler_v1_etf_share_size_get
+    intent: Get an ETF's shares and size
+    question: How many shares does an ETF have and what is its size?
+  - id: handler_v1_etf_tracking_indices_get
+    intent: Get the index an ETF tracks
+    question: Which index does a given ETF track?
+  phrasing_ops: 7
   slug: quantsonar-com-etf-api
 - baseURL: https://quantsonar.com
   baseurl_source: declared
   description: The Health API from quantsonar-com — 1 operation(s) for health.
   name: quantsonar-com Health API
+  phrasing_intents:
+  - id: health_health_get
+    intent: Check the agent data health service
+    question: Is the agent data health service up?
+  phrasing_ops: 1
   slug: quantsonar-com-health-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/quantsonar-com/capabilities/quantsonar-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/quantsonar-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/quantsonar-com/agentic-access/quantsonar-com-agentic-access.yml
   title: ''
@@ -245,6 +306,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/quantsonar-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/quantsonar/quantsonar-skills
 created: '2026-10-31'
 description: QuantSonar provides a hosted China stock data API for A-shares, ETFs and financials, available through a Python SDK, MCP server and REST for research and AI agents. The service delivers real-time and historical market data, supports integration with AI agents, and offers comprehensive documentation, pricing details, and support channels for developers and analysts.
 finops:
@@ -275,7 +340,7 @@ overview: 'quantsonar-com publishes 1 API contract, indexed on the [APIs.io](htt
   The quantsonar-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  quantsonar-com''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, pricing, and 30 more developer resources.'
+  quantsonar-com''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, pricing, and 32 more developer resources.'
 plans:
 - name: quantsonar-com Plans Pricing
   plan_count: 4
@@ -300,7 +365,7 @@ rules:
   slug: quantsonar-com-rules
 score:
   band: strong
-  composite: 57.2
+  composite: 58.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -309,22 +374,22 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 56.72
+    base: 57.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.25
+    uncapped: 58.25
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 38
     catalog_earned: 75.8
     catalog_earned_first_party: 24.0
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 59.7
-    developer_ergonomics: 52.4
+    developer_ergonomics: 57.4
     discoverability: 71.7
     operational_transparency: 47.6
   jurisdiction:
@@ -356,8 +421,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

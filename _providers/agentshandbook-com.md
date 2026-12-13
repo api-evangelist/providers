@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.3
-  scored_at: '2026-11-28'
+  score: 38.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -106,7 +108,7 @@ apis:
   description: The Votes API from Agents Handbook — 1 operation(s) for votes.
   name: Agents Handbook Votes API
   slug: agentshandbook-com-votes-api
-artifact_total: 16
+artifact_total: 15
 common:
 - group: agent
   href: https://artifacts.apis.io/agentshandbook-com/agentic-access/agentshandbook-com-agentic-access.yml
@@ -204,6 +206,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/agentshandbook-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://agentshandbook.com/.well-known/agent-skills/index.json
 created: '2026-11-01'
 description: Agents Handbook provides curated AI agent playbooks that demonstrate real‑world jobs performed by agents such as Claude Code, ChatGPT Agent, and Cursor. Each playbook includes the full prompt, step‑by‑step instructions, common pitfalls, and source references, enabling developers to quickly adopt proven agent workflows. The platform also offers a searchable catalog, community contributions, and integration guidance for building AI‑driven applications.
 image: https://agentshandbook.com/opengraph-image?c685b29e400fe3a5
@@ -222,7 +228,7 @@ overview: 'Agents Handbook publishes 1 API contract, indexed on the [APIs.io](ht
   The Agents Handbook catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Agents Handbook''s developer surface includes API reference and 19 more developer resources.'
+  Agents Handbook''s developer surface includes API reference and 20 more developer resources.'
 random_paper: 24
 rules:
 - authorship: generated
@@ -237,21 +243,16 @@ rules:
     info: 1
     warn: 1
   slug: agentshandbook-com-rules
-scopes:
-- name: Agents Handbook Scopes
-  scope_count: 0
-  slug: agentshandbook-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 32.8
+  composite: 31.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 17.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -259,22 +260,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.82
+    base: 31.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.81
+    uncapped: 31.39
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.4
   facets:
     access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 44.9
-    developer_ergonomics: 13.6
+    developer_ergonomics: 13.3
     discoverability: 85.0
     operational_transparency: 9.5
   needs_work:
@@ -299,13 +300,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/agentshandbook-com/agentshandbook-com-2026-12-08T091839.png
 security:
 - kind: authentication
   name: Agents Handbook Authentication

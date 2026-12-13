@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: open
+    cli: na
     consent_identity: deployed
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.3
-  scored_at: '2026-11-28'
+  score: 49.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -255,6 +257,10 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/caspar-manufaktur-de-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/casparmanufaktur/caspar-agent-kit
 created: '2026-11-03'
 description: 'Caspar Manufaktur (legal entity Caspar GmbH, Haan-Gruiten, Germany) is a German B2B manufacturer of custom-size digitally printed wallpaper, producing since 1886 for architecture, hotels, retail fit-out and trade-fair construction, with no minimum order quantity, white-label production and neutral drop-shipping. It publishes a keyless public developer surface for agents: a read-only REST API (/api/v1) for company data, materials and material recommendations, an OpenAPI 3.1 contract, an MCP server, llms.txt indexes and an API policy. Prices are quoted per project and no autonomous ordering is offered.'
 image: https://www.caspar-manufaktur.de/wp-content/uploads/2026/10/caspar-og-flachs.jpg
@@ -297,12 +303,12 @@ overview: 'Caspar Manufaktur publishes 1 API contract, indexed on the [APIs.io](
   The Caspar Manufaktur catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Caspar Manufaktur''s developer surface includes authentication, documentation, pricing, engineering blog, support, and 34 more developer resources.'
+  Caspar Manufaktur''s developer surface includes authentication, documentation, pricing, engineering blog, support, and 35 more developer resources.'
 plans:
 - name: Caspar Manufaktur Plans Pricing
   plan_count: 0
   slug: caspar-manufaktur-de-plans-pricing
-random_paper: 9
+random_paper: 23
 rate_limits:
 - limit_count: 1
   name: Caspar Manufaktur Rate Limits
@@ -322,7 +328,7 @@ rules:
   slug: caspar-manufaktur-de-rules
 score:
   band: thin
-  composite: 34.1
+  composite: 33.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -337,9 +343,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.89
+    base: 34.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.12
+    uncapped: 33.92
   coverage:
     artifact_dirs: 31
     catalog_earned: 65.8
@@ -347,12 +353,12 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 21.3
     contract_governance: 22.0
     contract_quality: 29.0
-    developer_ergonomics: 45.2
+    developer_ergonomics: 44.2
     discoverability: 76.7
     operational_transparency: 31.0
   jurisdiction:
@@ -386,8 +392,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

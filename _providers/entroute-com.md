@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'EntRoute API as documented publicly: 6 operations. Contract generated from the documentation by API Evangelist (2026-11-06); not the provider''s own document.'
@@ -49,6 +51,11 @@ apis:
   slug: entroute-com-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/entroute-com/capabilities/entroute-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/entroute-com-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/entroute-com/rules/entroute-com-rules.yml
   title: ''
@@ -184,8 +191,8 @@ overview: 'EntRoute is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The EntRoute catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  EntRoute''s developer surface includes authentication, documentation, engineering blog, getting-started guide, and 14 more developer resources.'
-random_paper: 2
+  EntRoute''s developer surface includes authentication, documentation, engineering blog, getting-started guide, and 15 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 73
@@ -201,7 +208,7 @@ rules:
   slug: entroute-com-rules
 score:
   band: emerging
-  composite: 23.6
+  composite: 22.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -210,22 +217,22 @@ score:
       mean: 19.5
       score: 9.2
       weight: 0.15
-    base: 25.15
+    base: 23.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.6
+    uncapped: 22.42
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 52.8
     catalog_earned_first_party: 0.0
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.2
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 26.1
-    developer_ergonomics: 52.4
+    developer_ergonomics: 46.5
     discoverability: 55.0
     operational_transparency: 0.0
   needs_work:
@@ -249,8 +256,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 9.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

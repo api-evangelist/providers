@@ -1,0 +1,160 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: true
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.7
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: AI‑powered tools for law‑enforcement agencies
+  name: Abel Police API
+  slug: abel-police-api
+artifact_total: 2
+common:
+- group: other
+  href: https://artifacts.apis.io/abel-police/hosts/abel-police-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/abel-police-hosts.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.abelpolice.com/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://abelpolice.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://abelpolice.com/privacy
+- group: company
+  title: ''
+  type: Blog
+  url: https://abelpolice.com/blog
+- group: auth
+  href: https://artifacts.apis.io/abel-police/security/abel-police-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/abel-police-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://abelpolice.com
+coverage:
+  checked: '2026-12-07'
+  detail: No OpenAPI, AsyncAPI, GraphQL, or other contract discovered despite probing API host and docs.
+  evidence:
+  - status: 403
+    url: https://api.abelpolice.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-12-06'
+description: Abel Police provides AI‑powered tools for law‑enforcement agencies, including automated report writing, CJIS‑compliant chat, and citizen online reporting. Their platform aims to modernize police workflows with secure, scalable AI solutions, supporting innovative agencies in improving efficiency and public service.
+image: https://framerusercontent.com/images/aPsYuiZNHV7Ksm9ayS7OZKEVwGk.png
+layout: provider
+modified: '2026-12-06'
+name: Abel Police
+nav: Providers
+network: true
+overview: 'Abel Police is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Law Enforcement, Reporting, and Chatbots.
+
+
+  Abel Police''s developer surface includes engineering blog and 6 more developer resources.'
+random_paper: 21
+score:
+  band: minimal
+  composite: 9.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.91
+      facet: regulatory
+      mean: 17.9
+      score: 11.8
+      weight: 0.15
+    base: 10.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.94
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 23.4
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 2.3
+    discoverability: 57.1
+    operational_transparency: 0.0
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: residual_tags
+    regime: AI & Biometrics
+    regime_id: ai_biometrics
+    score: 11.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+screenshot: https://apis.io/screenshots/abel-police/abel-police-2026-12-08T090816.png
+security:
+- kind: domain-security
+  name: Abel Police Domain Security
+  slug: abel-police-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: abel-police
+tags:
+- Company
+- Artificial Intelligence
+- Law Enforcement
+- Reporting
+- Chatbots
+website: https://abelpolice.com
+---

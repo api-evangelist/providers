@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -44,13 +46,13 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Public API (gated behind authentication) for Armbrain AI memory platform.
   name: Armbrain API
   slug: armbrain-api
-artifact_total: 5
+artifact_total: 4
 common:
 - group: agent
   href: https://artifacts.apis.io/armbrain-io/llms/armbrain-io-llms.txt
@@ -181,38 +183,33 @@ overview: 'Armbrain is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
   Armbrain''s developer surface includes documentation, changelog, getting-started guide, support, engineering blog, pricing, signup flow, and 17 more developer resources.'
 random_paper: 13
-scopes:
-- name: Armbrain Scopes
-  scope_count: 0
-  slug: armbrain-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 30.2
+  composite: 28.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 1.28
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 23.6
       weight: 0.15
-    base: 27.53
+    base: 27.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.17
+    uncapped: 28.67
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
     access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 28.6
+    developer_ergonomics: 27.9
     discoverability: 75.0
     operational_transparency: 38.1
   needs_work:
@@ -230,14 +227,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 23.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/armbrain-io/armbrain-io-2026-12-08T192839.png
 security:
 - kind: authentication
   name: Armbrain Authentication

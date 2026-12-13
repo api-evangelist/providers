@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://app.usewarble.com
@@ -51,6 +53,11 @@ apis:
   slug: usewarble-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/usewarble/capabilities/usewarble-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/usewarble-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/usewarble/plans/usewarble-plans-pricing.yml
   title: ''
@@ -213,12 +220,12 @@ overview: 'Warble is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Warble catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Warble''s developer surface includes signup flow, documentation, pricing, engineering blog, and 21 more developer resources.'
+  Warble''s developer surface includes signup flow, documentation, pricing, engineering blog, and 22 more developer resources.'
 plans:
 - name: Warble Plans Pricing
   plan_count: 3
   slug: usewarble-plans-pricing
-random_paper: 8
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -243,11 +250,11 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 34.89
+    base: 34.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.21
+    uncapped: 35.16
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
@@ -258,7 +265,7 @@ score:
     access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 28.9
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 73.2
     operational_transparency: 0.0
   needs_work:
@@ -282,8 +289,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

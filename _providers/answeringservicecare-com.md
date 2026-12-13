@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 59.5
-  scored_at: '2026-11-28'
+  score: 58.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -160,6 +162,10 @@ common:
   title: ''
   type: APIReference
   url: https://answeringservicecare.com/docs
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://answeringservicecare.com/.well-known/agent-skills/index.json
 created: '2026-11-01'
 description: Answering Service Care provides virtual answering, call handling, and customer support solutions for businesses. The company operates a website at answeringservicecare.com and hosts documentation at https://answeringservicecare.com/docs, indicating a focus on telephony and communication services.
 image: https://answeringservicecare.com/docs/~gitbook/image?url=https%3A%2F%2F4087100661-files.gitbook.io%2F~%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252F4Hhj7GAvWHgdfaC9Z56e%252Fuploads%252FpR6dNDs5YJgn3WhkY9wf%252FASC%20Twitter%20Cover%20Banner.png%3Falt%3Dmedia%26token%3D446a9203-2e6c-491c-b81b-68cdce0d529c
@@ -198,8 +204,8 @@ overview: 'answeringservicecare-com publishes 1 API contract, indexed on the [AP
   The answeringservicecare-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  answeringservicecare-com''s developer surface includes documentation, API reference, and 16 more developer resources.'
-random_paper: 6
+  answeringservicecare-com''s developer surface includes documentation, API reference, and 17 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -215,7 +221,7 @@ rules:
   slug: answeringservicecare-com-rules
 score:
   band: thin
-  composite: 32.5
+  composite: 32.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -230,22 +236,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.84
+    base: 33.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.49
+    uncapped: 32.35
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 62.0
     catalog_earned_first_party: 0.0
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 0.0
     contract_governance: 19.7
     contract_quality: 69.1
-    developer_ergonomics: 32.6
+    developer_ergonomics: 31.9
     discoverability: 76.8
     operational_transparency: 0.0
   needs_work:
@@ -271,12 +277,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/answeringservicecare-com/answeringservicecare-com-2026-12-08T192316.png
 security:
 - kind: domain-security
   name: answeringservicecare-com Domain Security

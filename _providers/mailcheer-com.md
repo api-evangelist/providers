@@ -25,24 +25,23 @@ agent_readiness:
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: verified
+    event_surface_described: true
     idempotency: verified
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: verified
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 63.8
-  scored_at: '2026-11-28'
+  score: 61.5
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -83,7 +82,7 @@ apis:
   description: Who the key belongs to.
   name: mailcheer-com Workspace API
   slug: mailcheer-com-workspace-api
-artifact_total: 33
+artifact_total: 32
 asyncapis:
 - description: ''
   name: Mailcheer Com Webhooks
@@ -246,14 +245,6 @@ common:
   url: data-license/mailcheer-com-data-license.yml
 created: '2026-10-30'
 description: Mailcheer provides free newsletter software with a robust API and MCP server, enabling developers and marketers to create, manage, and send AI‑enhanced newsletters. The platform offers campaign editors, templates, deliverability analytics, subscriber segmentation, and integrations for e‑commerce, real‑estate, and SaaS businesses. With AI writing assistance and a comprehensive developer portal, Mailcheer supports automated newsletter workflows and custom applications via its RESTful API.
-finops:
-- has_sources: true
-  method: derived
-  name: mailcheer-com Finops
-  primary_unit: seat
-  service_category: ''
-  slug: mailcheer-com-finops
-  template: false
 image: https://mailcheer.com/og-en.png
 json_schemas:
 - name: Account
@@ -314,7 +305,7 @@ modified: '2026-10-30'
 name: mailcheer-com
 nav: Providers
 network: true
-overview: 'mailcheer-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Campaigns API, Emails API, Subscribers API, and 3 more. Tagged areas include Company, Newsletters, Marketing, and Artificial Intelligence.
+overview: 'mailcheer-com publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Campaigns API, Emails API, Subscribers API, and 3 more. Tagged areas include Company, Newsletters, Marketing, and Artificial Intelligence.
 
 
   The mailcheer-com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -325,7 +316,7 @@ plans:
 - name: mailcheer-com Plans Pricing
   plan_count: 4
   slug: mailcheer-com-plans-pricing
-random_paper: 2
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -341,7 +332,7 @@ rules:
   slug: mailcheer-com-rules
 score:
   band: strong
-  composite: 60.4
+  composite: 57.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -356,25 +347,25 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 56.62
+    base: 53.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.38
+    uncapped: 57.65
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 72.8
+    artifact_dirs: 28
+    catalog_earned: 69.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 42.3
+    catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.8
   facets:
-    access_clarity: 83.0
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 79.6
+    contract_quality: 73.8
     developer_ergonomics: 35.1
     discoverability: 64.3
     operational_transparency: 31.0
-  previous_composite: 59.1
+  previous_composite: 56.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -390,8 +381,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

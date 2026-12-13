@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.4
-  scored_at: '2026-11-28'
+  score: 57.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -61,46 +63,130 @@ apis:
   baseurl_source: declared
   description: The brand-templates API from OpusClip — 1 operation(s) for brand-templates.
   name: OpusClip Brand Templates API
+  phrasing_intents:
+  - id: BrandTemplateController_getTemplates
+    intent: Search brand templates
+    question: How do I find brand templates by keyword?
+  phrasing_ops: 1
   slug: opusclip-brand-templates-api
 - baseURL: https://api.opus.pro
   baseurl_source: declared
   description: The censor-jobs API from OpusClip — 2 operation(s) for censor-jobs.
   name: OpusClip Censor Jobs API
+  phrasing_intents:
+  - id: CensorJobController_createCensorJob
+    intent: Start censoring a clip
+    question: How do I censor a video clip for a project?
+  - id: CensorJobController_getCensorJob
+    intent: Check a censor job's status
+    question: Has my clip censoring finished?
+  phrasing_ops: 2
   slug: opusclip-censor-jobs-api
 - baseURL: https://api.opus.pro
   baseurl_source: declared
   description: The clip-project API from OpusClip — 3 operation(s) for clip-project.
   name: OpusClip Clip Project API
+  phrasing_intents:
+  - id: ClipProjectController_createClipProject
+    intent: Create a clip project from a video
+    question: How do I start a clip project from a YouTube or Google Drive video?
+  - id: ClipProjectController_getClipProjectDetail
+    intent: Get a clip project's details
+    question: What are the details of a clip project I created?
+  - id: ClipProjectController_updateClipProjectVisibility
+    intent: Change a clip project's visibility
+    question: How do I make a clip project public so anyone can edit it?
+  phrasing_ops: 3
   slug: opusclip-clip-project-api
 - baseURL: https://api.opus.pro
   baseurl_source: declared
   description: The collection API from OpusClip — 3 operation(s) for collection.
   name: OpusClip Collection API
+  phrasing_intents:
+  - id: CollectionController_delete
+    intent: Delete a collection
+    question: How do I delete a collection I no longer need?
+  - id: CollectionController_create
+    intent: Create a collection
+    question: How do I create a new collection?
+  - id: CollectionController_list
+    intent: List my collections
+    question: Which collections belong to my account?
+  - id: CollectionController_export
+    intent: Export a collection
+    question: How do I export all the clips in a collection?
+  phrasing_ops: 4
   slug: opusclip-collection-api
 - baseURL: https://api.opus.pro
   baseurl_source: declared
   description: The collection-content API from OpusClip — 2 operation(s) for collection-content.
   name: OpusClip Collection Content API
+  phrasing_intents:
+  - id: CollectionContentController_deleteCollectionContents
+    intent: Remove a clip from a collection
+    question: How do I take a clip out of a collection?
+  - id: CollectionContentController_createCollectionContent
+    intent: Add a clip to a collection
+    question: How do I add a clip to a collection?
+  phrasing_ops: 2
   slug: opusclip-collection-content-api
 - baseURL: https://api.opus.pro
   baseurl_source: declared
   description: The ExportableClip API from OpusClip — 1 operation(s) for exportableclip.
   name: OpusClip ExportableClip API
+  phrasing_intents:
+  - id: ExportableClipController_queryExportableClips
+    intent: Search exportable clips
+    question: Which clips can I export from a project?
+  phrasing_ops: 1
   slug: opusclip-exportableclip-api
 - baseURL: https://api.opus.pro
   baseurl_source: declared
   description: The generative-jobs API from OpusClip — 2 operation(s) for generative-jobs.
   name: OpusClip Generative Jobs API
+  phrasing_intents:
+  - id: GenerativeJobController_createGenerativeJob
+    intent: Generate thumbnails from a video
+    question: How do I generate thumbnails from a video URL?
+  - id: GenerativeJobController_getGenerativeJob
+    intent: Check a thumbnail generation job
+    question: Has my thumbnail generation job finished?
+  phrasing_ops: 2
   slug: opusclip-generative-jobs-api
 - baseURL: https://api.opus.pro
   baseurl_source: declared
   description: The social-posting API from OpusClip — 6 operation(s) for social-posting.
   name: OpusClip Social Posting API
+  phrasing_intents:
+  - id: SocialAccountController_getSocialAccounts
+    intent: List connected social accounts
+    question: Which social accounts are connected for posting clips?
+  - id: SocialCopyJobController_createSocialCopyJob
+    intent: Generate social copy for a clip
+    question: Can I get a social media caption generated for a clip?
+  - id: SocialCopyJobController_getSocialCopyJob
+    intent: Get generated social copy
+    question: What caption was generated for my social copy job?
+  - id: PostTaskController_createPostTask
+    intent: Post a clip to social media now
+    question: Can I publish a clip to a social account right away?
+  - id: PublishScheduleController_createPublishSchedule
+    intent: Schedule a clip for later posting
+    question: Can I schedule a clip to go out at a specific time?
+  - id: PublishScheduleController_cancelPublishSchedule
+    intent: Cancel a scheduled post
+    question: Can I cancel a scheduled social post before it publishes?
+  phrasing_ops: 6
   slug: opusclip-social-posting-api
 - baseURL: https://api.opus.pro
   baseurl_source: declared
   description: The transcripts API from OpusClip — 1 operation(s) for transcripts.
   name: OpusClip Transcripts API
+  phrasing_intents:
+  - id: TranscriptController_getTranscript
+    intent: Get a trimmed source-video transcript
+    question: How do I get the trimmed transcript of a source video?
+  phrasing_ops: 1
   slug: opusclip-transcripts-api
 artifact_total: 31
 asyncapis:
@@ -375,7 +461,7 @@ plans:
 - name: OpusClip Price Estimates
   plan_count: 0
   slug: opusclip-price-estimates
-random_paper: 21
+random_paper: 11
 rate_limits:
 - limit_count: 1
   name: OpusClip Rate Limits
@@ -395,7 +481,7 @@ rules:
   slug: opusclip-rules
 score:
   band: strong
-  composite: 63.8
+  composite: 64.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -410,22 +496,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.59
+    base: 62.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.84
+    uncapped: 63.98
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 53.4
-    developer_ergonomics: 71.4
+    developer_ergonomics: 72.1
     discoverability: 75.0
     operational_transparency: 66.7
   jurisdiction:
@@ -450,8 +536,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

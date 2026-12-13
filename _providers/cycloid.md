@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,11 +32,12 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: distinct
+    operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.2
-  scored_at: '2026-11-28'
+  score: 33.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 182
   human_in_the_loop: 4
@@ -53,7 +55,7 @@ agentic_access:
   operation_count: 365
   slug: cycloid-agentic-access
   summary_line: 365 operations · 182 acting · 4 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://http-api.cycloid.io
   baseurl_source: declared
@@ -358,7 +360,7 @@ apis:
   description: Operations for the authenticated user.
   name: Cycloid User API
   slug: cycloid-user-api
-artifact_total: 91
+artifact_total: 253
 collections:
 - collection_type: postman
   name: Cycloid HTTP CloudCost API
@@ -412,6 +414,91 @@ collections:
   name: Cycloid HTTP CloudCost ServiceCatalogs API
   slug: open-cycloid-servicecatalogs-api
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.cycloid.io/legal-notice/
+- group: design
+  href: https://artifacts.apis.io/cycloid/rules/cycloid-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cycloid-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cycloid/rules/cycloid-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cycloid-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cycloid/rules/cycloid-api-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cycloid-api-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/cycloid/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/cycloid/data-model/cycloid-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/cycloid-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/cycloid/cli/cycloid-cli.yml
+  title: ''
+  type: CLI
+  url: cli/cycloid-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://app.drata.com/trust/20399cf5-666d-4f4f-ac08-2ed667c26bde
+- group: design
+  href: https://artifacts.apis.io/cycloid/errors/cycloid-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/cycloid-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/cycloid/conformance/cycloid-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/cycloid-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/cycloid/overlays/cycloid-user-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/cycloid-user-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/cycloid/llms/cycloid-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/cycloid-llms.txt
+- group: other
+  href: https://artifacts.apis.io/cycloid/hosts/cycloid-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cycloid-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/cycloid/integrations/cycloid-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/cycloid-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/cycloid/vendors/cycloid-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cycloid-vendors.yml
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://www.cycloid.io/solutions/developer-portal/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.cycloid.io/reference
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.cycloid.io/reference/credentials/quickstart
 - group: commercial
   href: https://artifacts.apis.io/cycloid/plans/cycloid-plans-pricing.yml
   title: ''
@@ -481,10 +568,6 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/cycloidio
-- group: company
-  title: ''
-  type: Blog
-  url: https://www.cycloid.io/blog
 - group: operate
   title: ''
   type: StatusPage
@@ -493,14 +576,6 @@ common:
   title: ''
   type: Login
   url: https://console.cycloid.io
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.cycloid.io/legal/terms-and-conditions
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.cycloid.io/legal/privacy-policy
 - group: operate
   title: ''
   type: Contact
@@ -550,12 +625,480 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cycloid.png
 json_schemas:
+- name: User of the instance
+  property_count: 6
+  slug: cycloid-admin-user
+- name: API key
+  property_count: 9
+  slug: cycloid-apikey
+- name: AppConfiguration
+  property_count: 4
+  slug: cycloid-app-configuration
+- name: AppVersion
+  property_count: 3
+  slug: cycloid-app-version
+- name: Appearance
+  property_count: 11
+  slug: cycloid-appearance
+- name: AuthenticationWrapper
+  property_count: 1
+  slug: cycloid-authentication
+- name: AWS Infrastructure Instance Resource
+  property_count: 0
+  slug: cycloid-awsinfrastructure-resource-instance
+- name: AWS Infrastructure security group Resource
+  property_count: 0
+  slug: cycloid-awsinfrastructure-resource-security-group
+- name: AWS Infrastructure snapshot Resource
+  property_count: 0
+  slug: cycloid-awsinfrastructure-resource-snapshot
+- name: AWS Infrastructure subnet Resource
+  property_count: 0
+  slug: cycloid-awsinfrastructure-resource-subnet
+- name: AWS Infrastructure volume Resource
+  property_count: 0
+  slug: cycloid-awsinfrastructure-resource-volume
+- name: AWS Infrastructure Resources Aggregation
+  property_count: 12
+  slug: cycloid-awsinfrastructure-resources-aggregation
+- name: Bare Credential
+  property_count: 6
+  slug: cycloid-bare-credential
+- name: BuildInputsOutputs
+  property_count: 2
+  slug: cycloid-build-inputs-outputs
+- name: Build
+  property_count: 12
+  slug: cycloid-build
+- name: CheckReport
+  property_count: 4
+  slug: cycloid-check-report
+- name: CIVersion
+  property_count: 0
+  slug: cycloid-civersion
+- name: ClearTaskCache
+  property_count: 1
+  slug: cycloid-clear-task-cache
+- name: CliVersion
+  property_count: 2
+  slug: cycloid-cli-version
+- name: Cloud Account Detail
+  property_count: 12
+  slug: cycloid-cloud-account-detail
+- name: Cloud Account
+  property_count: 9
+  slug: cycloid-cloud-account
+- name: CloudCostManagementDashboard
+  property_count: 7
+  slug: cycloid-cloud-cost-management-dashboard
+- name: CloudCostManagementFilterValues
+  property_count: 15
+  slug: cycloid-cloud-cost-management-filter-values
+- name: CloudCostManagementHistogram
+  property_count: 4
+  slug: cycloid-cloud-cost-management-histogram
+- name: CloudCostManagementLinkedAccount
+  property_count: 4
+  slug: cycloid-cloud-cost-management-linked-account
+- name: CloudCostManagementProjectsDashboard
+  property_count: 2
+  slug: cycloid-cloud-cost-management-projects-dashboard
+- name: CloudCostManagementProviderDetails
+  property_count: 2
+  slug: cycloid-cloud-cost-management-provider-details
+- name: CloudCostManagementProviders
+  property_count: 1
+  slug: cycloid-cloud-cost-management-providers
+- name: CloudCostManagementTagMapping
+  property_count: 10
+  slug: cycloid-cloud-cost-management-tag-mapping
+- name: Cloud Provider
+  property_count: 7
+  slug: cycloid-cloud-provider
+- name: Component
+  property_count: 16
+  slug: cycloid-component
+- name: ConfigRepository
+  property_count: 9
+  slug: cycloid-config-repository
+- name: Configure Component
+  property_count: 4
+  slug: cycloid-configure-component
+- name: CostEstimationResult
+  property_count: 8
+  slug: cycloid-cost-estimation-result
+- name: Create or Update Subscription
+  property_count: 4
+  slug: cycloid-create-or-update-subscription
+- name: Credential
+  property_count: 12
+  slug: cycloid-credential
+- name: Credential Simple
+  property_count: 11
+  slug: cycloid-credential-simple
+- name: Environment
+  property_count: 13
+  slug: cycloid-environment
+- name: Environment Type
+  property_count: 9
+  slug: cycloid-environment-type
+- name: An event
+  property_count: 9
+  slug: cycloid-event
+- name: Events Actions and Entities
+  property_count: 2
+  slug: cycloid-events-actions-and-entities
+- name: External backend
+  property_count: 11
+  slug: cycloid-external-backend
+- name: FormVariables
+  property_count: 0
+  slug: cycloid-form-variables
+- name: FormsValidationResult
+  property_count: 2
+  slug: cycloid-forms-validation-result
+- name: Forms validation
+  property_count: 1
+  slug: cycloid-forms-validation
+- name: Forms values ref
+  property_count: 3
+  slug: cycloid-forms-values-ref
+- name: GeneralStatus
+  property_count: 3
+  slug: cycloid-general-status
+- name: Infra policies validation results.
+  property_count: 3
+  slug: cycloid-infra-policies-validation-result
+- name: InfraPolicy
+  property_count: 10
+  slug: cycloid-infra-policy
+- name: Output of inventory terraform states
+  property_count: 7
+  slug: cycloid-inventory-output
+- name: Inventory Resource Label
+  property_count: 4
+  slug: cycloid-inventory-resource-label
+- name: Inventory Resource
+  property_count: 20
+  slug: cycloid-inventory-resource
+- name: Job
+  property_count: 15
+  slug: cycloid-job
+- name: KPI
+  property_count: 17
+  slug: cycloid-kpi
+- name: Label Selector
+  property_count: 2
+  slug: cycloid-label-selector
+- name: Licence
+  property_count: 10
+  slug: cycloid-licence
+- name: Log entry
+  property_count: 3
+  slug: cycloid-log-source-entry
+- name: A log source
+  property_count: 1
+  slug: cycloid-log-source
+- name: Member assignation
+  property_count: 1
+  slug: cycloid-member-assignation
+- name: Member of an organization
+  property_count: 17
+  slug: cycloid-member-org
+- name: Member of a team
+  property_count: 10
+  slug: cycloid-member-team
+- name: New And Configured Component
+  property_count: 9
+  slug: cycloid-new-and-configured-component
+- name: Create API key
+  property_count: 5
+  slug: cycloid-new-apikey
+- name: Appearance
+  property_count: 7
+  slug: cycloid-new-appearance
+- name: Create Cloud Account
+  property_count: 6
+  slug: cycloid-new-cloud-account
+- name: Create Cloud Account With Credentials
+  property_count: 9
+  slug: cycloid-new-cloud-account-with-credentials
+- name: NewConfigRepository
+  property_count: 6
+  slug: cycloid-new-config-repository
+- name: Credential
+  property_count: 7
+  slug: cycloid-new-credential
+- name: NewEnvironment
+  property_count: 7
+  slug: cycloid-new-environment
+- name: New Environment Type
+  property_count: 3
+  slug: cycloid-new-environment-type
+- name: A new event
+  property_count: 7
+  slug: cycloid-new-event
+- name: New External backend
+  property_count: 7
+  slug: cycloid-new-external-backend
+- name: Create InfraPolicy
+  property_count: 7
+  slug: cycloid-new-infra-policy
+- name: New Inventory Resource
+  property_count: 8
+  slug: cycloid-new-inventory-resource
+- name: New KPI
+  property_count: 8
+  slug: cycloid-new-kpi
+- name: Licence
+  property_count: 1
+  slug: cycloid-new-licence
+- name: Invite user
+  property_count: 2
+  slug: cycloid-new-member-invitation
+- name: User's OAuth information
+  property_count: 9
+  slug: cycloid-new-oauth-user
+- name: NewOIDCGroupMapping
+  property_count: 2
+  slug: cycloid-new-oidcgroup-mapping
+- name: Create Organization
+  property_count: 2
+  slug: cycloid-new-organization
+- name: Create Pipeline
+  property_count: 4
+  slug: cycloid-new-pipeline
+- name: New Plugin Manager Invite
+  property_count: 3
+  slug: cycloid-new-plugin-manager
+- name: Create Project
+  property_count: 7
+  slug: cycloid-new-project
+- name: New role access control
+  property_count: 4
+  slug: cycloid-new-role
+- name: NewServiceCatalogFromTemplate
+  property_count: 7
+  slug: cycloid-new-service-catalog-from-template
+- name: NewServiceCatalogSource
+  property_count: 8
+  slug: cycloid-new-service-catalog-source
+- name: New Subscription
+  property_count: 1
+  slug: cycloid-new-subscription
+- name: Assign user
+  property_count: 2
+  slug: cycloid-new-team-member-assignation
+- name: Create Team
+  property_count: 4
+  slug: cycloid-new-team
+- name: Sign up
+  property_count: 7
+  slug: cycloid-new-user-account
+- name: OIDCGroupMapping
+  property_count: 5
+  slug: cycloid-oidcgroup-mapping
+- name: OIDCOrganizationSettings
+  property_count: 4
+  slug: cycloid-oidcorganization-settings
 - name: Organization
   property_count: 5
   slug: cycloid-organization
+- name: PaginationConcourse
+  property_count: 2
+  slug: cycloid-pagination-concourse
+- name: Pagination
+  property_count: 3
+  slug: cycloid-pagination
+- name: PendingMemberInvitation
+  property_count: 1
+  slug: cycloid-pending-member-invitation
+- name: PinComment
+  property_count: 1
+  slug: cycloid-pin-comment
+- name: PipelineDiffs
+  property_count: 4
+  slug: cycloid-pipeline-diffs
+- name: Pipeline
+  property_count: 15
+  slug: cycloid-pipeline
+- name: PipelineStatus
+  property_count: 3
+  slug: cycloid-pipeline-status
+- name: Pipeline variables
+  property_count: 2
+  slug: cycloid-pipeline-variables
+- name: Plugin Install
+  property_count: 14
+  slug: cycloid-plugin-install
+- name: Plugin Manager
+  property_count: 7
+  slug: cycloid-plugin-manager
+- name: Plugin
+  property_count: 8
+  slug: cycloid-plugin
+- name: Plugin
+  property_count: 13
+  slug: cycloid-plugin-version
+- name: Plugin Widget
+  property_count: 8
+  slug: cycloid-plugin-widget
+- name: Plugin Widget View
+  property_count: 8
+  slug: cycloid-plugin-widget-view
+- name: Policy
+  property_count: 6
+  slug: cycloid-policy
+- name: Preparation
+  property_count: 7
+  slug: cycloid-preparation
+- name: Project Environment
+  property_count: 11
+  slug: cycloid-project-environment
+- name: Project
+  property_count: 13
+  slug: cycloid-project
+- name: PublicPlan
+  property_count: 2
+  slug: cycloid-public-plan
+- name: Resource
+  property_count: 11
+  slug: cycloid-resource
+- name: ResourceVersion
+  property_count: 4
+  slug: cycloid-resource-version
+- name: Role access control
+  property_count: 8
+  slug: cycloid-role
+- name: SC Config
+  property_count: 1
+  slug: cycloid-scconfig
+- name: ServiceCatalogChanges
+  property_count: 5
+  slug: cycloid-service-catalog-changes
+- name: Use Case Configuration
+  property_count: 8
+  slug: cycloid-service-catalog-config
+- name: ServiceCatalogDependenciesValidationResult
+  property_count: 1
+  slug: cycloid-service-catalog-dependencies-validation-result
+- name: Service Catalog
+  property_count: 27
+  slug: cycloid-service-catalog
+- name: ServiceCatalogSource
+  property_count: 13
+  slug: cycloid-service-catalog-source
+- name: Version
+  property_count: 7
+  slug: cycloid-service-catalog-source-version
 - name: Stack
   property_count: 8
   slug: cycloid-stack
+- name: State Lock
+  property_count: 6
+  slug: cycloid-state-lock
+- name: Subscription
+  property_count: 4
+  slug: cycloid-subscription
+- name: Summary of the organization
+  property_count: 9
+  slug: cycloid-summary
+- name: Team
+  property_count: 9
+  slug: cycloid-team
+- name: TerraformPlanInput
+  property_count: 1
+  slug: cycloid-terraform-plan-input
+- name: Resource
+  property_count: 10
+  slug: cycloid-terraform-provider-resource
+- name: ResourceSimple
+  property_count: 9
+  slug: cycloid-terraform-provider-resource-simple
+- name: Provider
+  property_count: 5
+  slug: cycloid-terraform-provider
+- name: TerraformProviderSimple
+  property_count: 4
+  slug: cycloid-terraform-provider-simple
+- name: TerraformValidationResult
+  property_count: 1
+  slug: cycloid-terraform-validation-result
+- name: Test External Backend Connection Input
+  property_count: 3
+  slug: cycloid-test-external-backend-connection-input
+- name: Update API key
+  property_count: 3
+  slug: cycloid-update-apikey
+- name: Update Cloud Account FinOps
+  property_count: 3
+  slug: cycloid-update-cloud-account-finops
+- name: Update Cloud Account
+  property_count: 4
+  slug: cycloid-update-cloud-account
+- name: Update CloudCostManagementLinkedAccount
+  property_count: 1
+  slug: cycloid-update-cloud-cost-management-linked-account
+- name: Create or Update CloudCostManagementTagMapping
+  property_count: 6
+  slug: cycloid-update-cloud-cost-management-tag-mapping
+- name: UpdateConfigRepository
+  property_count: 5
+  slug: cycloid-update-config-repository
+- name: Credential
+  property_count: 7
+  slug: cycloid-update-credential
+- name: Update Environment
+  property_count: 6
+  slug: cycloid-update-environment
+- name: Update Environment Type
+  property_count: 2
+  slug: cycloid-update-environment-type
+- name: Update External backend
+  property_count: 8
+  slug: cycloid-update-external-backend
+- name: Update InfraPolicy
+  property_count: 6
+  slug: cycloid-update-infra-policy
+- name: UpdateOIDCOrganizationSettings
+  property_count: 3
+  slug: cycloid-update-oidcorganization-settings
+- name: UpdateOrganizationNamingRules
+  property_count: 6
+  slug: cycloid-update-organization-naming-rules
+- name: Update Organization
+  property_count: 15
+  slug: cycloid-update-organization
+- name: Update Pipeline
+  property_count: 4
+  slug: cycloid-update-pipeline
+- name: Update Plugin Install
+  property_count: 3
+  slug: cycloid-update-plugin-install
+- name: Update Plugin Manager instance
+  property_count: 1
+  slug: cycloid-update-plugin-manager
+- name: Update Project
+  property_count: 7
+  slug: cycloid-update-project
+- name: UpdateServiceCatalogSource
+  property_count: 5
+  slug: cycloid-update-service-catalog-source
+- name: Update Team
+  property_count: 4
+  slug: cycloid-update-team
+- name: Update user's account
+  property_count: 8
+  slug: cycloid-update-user-account
+- name: User's account
+  property_count: 11
+  slug: cycloid-user-account
+- name: Watch rule
+  property_count: 9
+  slug: cycloid-watch-rule
+- name: Worker
+  property_count: 10
+  slug: cycloid-worker
 jsonld:
 - class_count: 20
   name: Cycloid Context
@@ -570,13 +1113,13 @@ modified: '2026-05-19'
 name: Cycloid
 nav: Providers
 network: true
-overview: 'Cycloid publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 60 APIs, including Organizations API, Admin API, Appearance API, and 57 more. Tagged areas include Asset Inventory, CI/CD, Cloud Cost Management, Cloud Management, and Developer Experience.
+overview: 'Cycloid publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 60 APIs, including Organizations API, Admin API, Appearance API, and 57 more. Tagged areas include Asset Inventory, CI/CD, Cloud Cost Management, Cloud Management, and Developer Experience.
 
 
-  The Cycloid catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Cycloid catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Cycloid''s developer surface includes authentication, documentation, pricing, engineering blog, and 24 more developer resources.'
+  Cycloid''s developer surface includes CLI, API reference, getting-started guide, authentication, documentation, pricing, and 37 more developer resources.'
 plans:
 - name: Cycloid Plans Pricing
   plan_count: 3
@@ -610,6 +1153,18 @@ rules:
     info: 1
     warn: 4
   slug: cycloid-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 112
+  extends:
+  - spectral:oas
+  name: Cycloid API Rules
+  rule_count: 71
+  severity_counts:
+    error: 44
+    hint: 0
+    info: 4
+    warn: 23
+  slug: cycloid-rules
 scopes:
 - name: Cycloid Scopes
   scope_count: 2
@@ -617,7 +1172,7 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: developing
-  composite: 42.7
+  composite: 51.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -632,23 +1187,23 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 38.48
+    base: 47.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.66
+    uncapped: 51.38
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 60.0
+    artifact_dirs: 37
+    catalog_earned: 69.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.0
+    catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.4
   facets:
-    access_clarity: 31.9
-    contract_governance: 27.3
-    contract_quality: 62.5
-    developer_ergonomics: 13.1
-    discoverability: 71.7
+    access_clarity: 29.8
+    contract_governance: 31.8
+    contract_quality: 74.7
+    developer_ergonomics: 40.1
+    discoverability: 73.2
     operational_transparency: 26.2
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -656,23 +1211,26 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 42.7
+  previous_composite: 44.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 69
+      marker_coverage: 91.7
+      total: 60
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 33.3
@@ -689,7 +1247,19 @@ security:
 - kind: trust-center
   name: Cycloid Trust Center
   slug: cycloid-trust-center
-  summary_line: SOC 2, ISO 27001
+  summary_line: trust center published
+skill_count: 5
+skills:
+- name: cycloid-create-and-configure-component
+  slug: cycloid-create-and-configure-component
+- name: cycloid-create-and-retrieve-cloud-account
+  slug: cycloid-create-and-retrieve-cloud-account
+- name: cycloid-create-project-and-link-environment
+  slug: cycloid-create-project-and-link-environment
+- name: cycloid-create-validate-refresh-service-catalog-source
+  slug: cycloid-create-validate-refresh-service-catalog-source
+- name: cycloid-invite-and-verify-member
+  slug: cycloid-invite-and-verify-member
 slug: cycloid
 tags:
 - Asset Inventory

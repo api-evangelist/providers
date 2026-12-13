@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -12,16 +12,18 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: true
 agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -36,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-28'
+  score: 35.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -60,11 +63,6 @@ apis:
   description: Manage assets within albums
   name: Adobe Lightroom Album Assets API
   slug: lightroom-album-assets-api
-- baseURL: https://lr.adobe.io/v2
-  baseurl_source: spec
-  description: CRUD operations on albums
-  name: Adobe Lightroom Albums API
-  slug: lightroom-albums-api
 - baseURL: https://lr.adobe.io/v2
   baseurl_source: spec
   description: CRUD operations on photo and video assets
@@ -105,7 +103,12 @@ apis:
   description: Retrieve generated renditions (previews and thumbnails)
   name: Adobe Lightroom Renditions API
   slug: lightroom-renditions-api
-artifact_total: 176
+- baseURL: https://lr.adobe.io/v2
+  baseurl_source: declared
+  description: CRUD operations on albums
+  name: Adobe Lightroom Albums API
+  slug: lightroom-albums-api
+artifact_total: 191
 collections:
 - collection_type: postman
   name: Adobe Lightroom Lightroom Albums Album Assets API
@@ -195,6 +198,129 @@ collections:
   name: Adobe Lightroom Lightroom Albums Album Assets XMP API
   slug: open-lightroom-xmp-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/lightroom/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/lightroom/changelog/lightroom-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/lightroom-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/lightroom/conventions/lightroom-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/lightroom-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/lightroom/well-known/lightroom-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/lightroom-www-security.txt
+- group: design
+  href: https://artifacts.apis.io/lightroom/rules/lightroom-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/lightroom-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/lightroom/rules/lightroom-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/lightroom-rules.yml
+- group: design
+  href: https://artifacts.apis.io/lightroom/rules/lightroom-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/lightroom-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/lightroom/json-ld/lightroom-services-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/lightroom-services-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/lightroom/json-ld/lightroom-firefly-services-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/lightroom-firefly-services-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/lightroom/json-ld/lightroom-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/lightroom-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/lightroom/json-ld/lightroom-catalog-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/lightroom-catalog-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/lightroom/json-ld/lightroom-assets-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/lightroom-assets-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/lightroom/json-ld/lightroom-albums-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/lightroom-albums-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/lightroom/vocabulary/lightroom-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/lightroom-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/lightroom/data-model/lightroom-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/lightroom-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://helpx.adobe.com/security.html/security/policy.ug.html
+- group: design
+  href: https://artifacts.apis.io/lightroom/errors/lightroom-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/lightroom-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/lightroom/conformance/lightroom-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/lightroom-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/lightroom/overlays/lightroom-health-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/lightroom-health-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/lightroom/llms/lightroom-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/lightroom-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/lightroom/well-known/lightroom-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/lightroom-security.txt
+- group: agent
+  href: https://artifacts.apis.io/lightroom/well-known/lightroom-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/lightroom-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/lightroom/hosts/lightroom-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/lightroom-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/lightroom/vendors/lightroom-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/lightroom-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://experienceleague.adobe.com/en/docs/analytics/admin/admin-tools/manage-report-suites/c-new-report-suite/new-report-suite
 - group: commercial
   href: https://artifacts.apis.io/lightroom/plans/lightroom-plans-pricing.yml
   title: ''
@@ -213,7 +339,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.adobe.com/
+  url: https://developer.adobe.com/lightroom/
 - group: other
   href: https://artifacts.apis.io/lightroom/capabilities/lightroom-capability-edges.yml
   title: ''
@@ -296,8 +422,16 @@ common:
   title: ''
   type: SDKs
   url: https://developer.adobe.com/firefly-services/docs/lightroom/
+coverage:
+  checked: '2026-12-10'
+  detail: Documentation pages are JavaScript-rendered and no machine‑readable OpenAPI spec was found despite probing known paths.
+  evidence:
+  - status: 404
+    url: https://developer.adobe.com/lightroom/lightroom-api-docs/api/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2024-01-01'
-description: APIs for Adobe Lightroom cloud services, enabling developers to access and manipulate photos, albums, and metadata programmatically. The Lightroom APIs are also available as part of Adobe Firefly Services for AI-powered image editing operations such as auto tone, auto straighten, and preset application.
+description: Adobe Lightroom provides cloud-based photo storage and editing capabilities, allowing developers to programmatically access, manage, and manipulate user assets, albums, and associated metadata. The APIs enable operations such as creating, updating, and deleting albums, uploading and retrieving photo and video assets, applying automatic tone and straighten adjustments, and integrating AI-powered editing features via Adobe Firefly Services. Comprehensive documentation includes getting‑started guides, authentication details, change logs, and SDK resources to help build applications that enhance photographers' workflows.
 examples:
 - key_count: 1
   name: Adobe Lightroom Albums Album Assets Request Example
@@ -426,6 +560,15 @@ finops:
   template: true
 image: /assets/icons/lightroom.png
 json_schemas:
+- name: AlbumAssetsRequest
+  property_count: 1
+  slug: lightroom-album-assets-request
+- name: AlbumCreateRequest
+  property_count: 2
+  slug: lightroom-album-create-request
+- name: AlbumResponse
+  property_count: 8
+  slug: lightroom-album-response
 - name: Lightroom Album
   property_count: 7
   slug: lightroom-album
@@ -456,6 +599,18 @@ json_schemas:
 - name: Links
   property_count: 0
   slug: lightroom-albums-links
+- name: AlbumsListResponse
+  property_count: 3
+  slug: lightroom-albums-list-response
+- name: ApplyPresetsRequest
+  property_count: 2
+  slug: lightroom-apply-presets-request
+- name: AssetResponse
+  property_count: 8
+  slug: lightroom-asset-response
+- name: AssetRevisionRequest
+  property_count: 2
+  slug: lightroom-asset-revision-request
 - name: Lightroom Asset
   property_count: 8
   slug: lightroom-asset
@@ -480,15 +635,30 @@ json_schemas:
 - name: Links
   property_count: 0
   slug: lightroom-assets-links
+- name: AssetsListResponse
+  property_count: 3
+  slug: lightroom-assets-list-response
+- name: AutoStraightenRequest
+  property_count: 2
+  slug: lightroom-auto-straighten-request
+- name: AutoToneRequest
+  property_count: 2
+  slug: lightroom-auto-tone-request
 - name: CatalogResponse
   property_count: 7
   slug: lightroom-catalog-catalog-response
 - name: ErrorResponse
   property_count: 2
   slug: lightroom-catalog-error-response
+- name: CatalogResponse
+  property_count: 7
+  slug: lightroom-catalog-response
 - name: Lightroom Catalog
   property_count: 6
   slug: lightroom-catalog
+- name: EditImageRequest
+  property_count: 3
+  slug: lightroom-edit-image-request
 - name: ApplyPresetsRequest
   property_count: 2
   slug: lightroom-firefly-services-apply-presets-request
@@ -513,6 +683,12 @@ json_schemas:
 - name: StorageOutput
   property_count: 5
   slug: lightroom-firefly-services-storage-output
+- name: HealthResponse
+  property_count: 1
+  slug: lightroom-health-response
+- name: JobResponse
+  property_count: 5
+  slug: lightroom-job-response
 - name: Lightroom Rendition
   property_count: 11
   slug: lightroom-rendition
@@ -703,18 +879,18 @@ modified: '2026-05-19'
 name: Adobe Lightroom
 nav: Providers
 network: true
-overview: 'Adobe Lightroom publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Album Assets API, Albums API, Assets API, and 7 more. Tagged areas include Cloud Storage, Image Editing, Metadata, Photo Management, and Photography.
+overview: 'Adobe Lightroom publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Album Assets API, Assets API, Auto Straighten API, and 7 more. Tagged areas include Cloud Storage, Image Editing, Metadata, Photo Management, and Photography.
 
 
-  The Adobe Lightroom catalog on APIs.io includes 6 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Adobe Lightroom catalog on APIs.io includes 6 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Adobe Lightroom''s developer surface includes authentication, documentation, developer console, signup flow, engineering blog, changelog, and 17 more developer resources.'
+  Adobe Lightroom''s developer surface includes changelog, getting-started guide, authentication, documentation, developer console, signup flow, engineering blog, and 41 more developer resources.'
 plans:
 - name: Adobe Lightroom Plans Pricing
   plan_count: 3
   slug: lightroom-plans-pricing
-random_paper: 19
+random_paper: 1
 rate_limits:
 - limit_count: 5
   name: Adobe Lightroom Rate Limits
@@ -731,6 +907,18 @@ rules:
     info: 2
     warn: 4
   slug: lightroom-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 115
+  extends:
+  - spectral:oas
+  name: Adobe Lightroom API Rules
+  rule_count: 74
+  severity_counts:
+    error: 65
+    hint: 0
+    info: 1
+    warn: 8
+  slug: lightroom-rules
 - authorship: generated
   effective_rule_count: 58
   extends:
@@ -750,7 +938,7 @@ scopes:
   summary_line: 3 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 54.8
+  composite: 60.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -765,41 +953,44 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 48.46
+    base: 54.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.85
+    uncapped: 60.81
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 50.5
+    artifact_dirs: 41
+    catalog_earned: 64.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 64.5
+    catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.0
   facets:
     access_clarity: 34.0
-    contract_governance: 13.6
-    contract_quality: 65.3
-    developer_ergonomics: 51.2
-    discoverability: 69.6
+    contract_governance: 31.8
+    contract_quality: 72.0
+    developer_ergonomics: 56.3
+    discoverability: 80.4
     operational_transparency: 50.0
   previous_composite: 54.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 10
+    mcp: unknown
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 33.3
@@ -812,11 +1003,11 @@ security:
 - kind: domain-security
   name: Adobe Lightroom Domain Security
   slug: lightroom-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Adobe Lightroom Vulnerability Disclosure
   slug: lightroom-vulnerability-disclosure
-  summary_line: Hackerone · security.txt · contact published
+  summary_line: Intigriti · security.txt · contact published
 slug: lightroom
 tags:
 - Cloud Storage
@@ -824,5 +1015,5 @@ tags:
 - Metadata
 - Photo Management
 - Photography
-website: https://www.adobe.com/
+website: https://developer.adobe.com/lightroom/
 ---

@@ -14,10 +14,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-28'
+  score: 3.8
+  scored_at: '2026-12-12'
 api_count: 4
 apis:
 - description: The Apache Camel Java DSL provides a fluent API for defining integration routes using Enterprise Integration Patterns. Developers define RouteBuilder subclasses to connect Camel components via endpoin
@@ -152,6 +154,10 @@ common:
   title: ''
   type: Blog
   url: https://camel.apache.org/blog/index.xml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apache/camel-kit
 created: '2025-06-05'
 description: Apache Camel is an open-source integration framework developed by the Apache Software Foundation that implements Enterprise Integration Patterns (EIPs) for connecting systems, services, and data. It provides a domain-specific language (DSL) in Java, XML, YAML, and Kotlin for defining routes between components. Camel ships with over 300 components for connecting to messaging systems, databases, cloud services, APIs, and file formats. Camel K extends this with a Kubernetes-native integration runtime and operator with a REST management API.
 features:
@@ -207,19 +213,19 @@ network: true
 overview: 'Apache Camel is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Apache, Enterprise Integration, Integration, Messaging, and Open Source.
 
 
-  Apache Camel''s developer surface includes documentation, getting-started guide, support, changelog, FAQ, engineering blog, and 16 more developer resources.'
+  Apache Camel''s developer surface includes documentation, getting-started guide, support, changelog, FAQ, engineering blog, and 17 more developer resources.'
 plans:
 - name: Apache Camel Plans Pricing
   plan_count: 3
   slug: apache-camel-plans-pricing
-random_paper: 25
+random_paper: 21
 rate_limits:
 - limit_count: 5
   name: Apache Camel Rate Limits
   slug: apache-camel-rate-limits
 score:
   band: thin
-  composite: 30.0
+  composite: 30.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -229,13 +235,13 @@ score:
       score: 20.6
       weight: 0.15
     - against: base
-      contribution: 5.09
+      contribution: 4.99
       facet: open_source
       score: 75.0
       weight: 0.1
-    base: 24.08
+    base: 25.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.0
+    uncapped: 30.94
   coverage:
     artifact_dirs: 10
     catalog_earned: 45.5
@@ -243,12 +249,12 @@ score:
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.9
   facets:
     access_clarity: 14.9
     contract_governance: 13.6
     contract_quality: 0.0
-    developer_ergonomics: 42.9
+    developer_ergonomics: 48.1
     discoverability: 62.5
     operational_transparency: 35.7
   open_source:
@@ -262,8 +268,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

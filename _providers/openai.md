@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.5
-  scored_at: '2026-11-28'
+  score: 58.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 207
   human_in_the_loop: 0
@@ -994,11 +996,6 @@ apis:
   slug: openai-live-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
-  description: The OpenAI API API from OpenAI — 0 operation(s) for openai api.
-  name: OpenAI OpenAI API
-  slug: openai-openai-api-api
-- baseURL: https://api.openai.com
-  baseurl_source: declared
   description: The Safety API from OpenAI — 2 operation(s) for safety.
   name: OpenAI Safety API
   phrasing_intents:
@@ -1122,7 +1119,7 @@ apis:
     question: How do I ask a model several classification questions about the same text or image?
   phrasing_ops: 1
   slug: openai-decisions-api
-- baseURL: https://api.openai.com
+- baseURL: https://api.openai.com/v1
   baseurl_source: declared
   conformant_ops: 0
   description: Given a list of messages comprising a conversation, the model will return a response.
@@ -1200,7 +1197,7 @@ arazzos:
 - description: Attach a file to a vector store, wait until it is indexed, then run a semantic search.
   name: OpenAI Vector Store Search
   slug: openai-vector-store-search-workflow
-artifact_total: 309
+artifact_total: 308
 asyncapis:
 - description: The OpenAI Realtime API provides low-latency, bidirectional, event-driven communication with multimodal models that natively support speech-to-speech, text, and audio in a single conversation. This As
   name: OpenAI Realtime API
@@ -2102,6 +2099,50 @@ common:
   title: ''
   type: DataLicense
   url: data-license/openai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/openai/codex-plugin-cc
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/openai/codex-security
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/openai/plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/openai/tunnel-client
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/openai/openai-codemod
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/openai/openai-developers-for-claude
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/openai/community-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/openai/openai-developers-for-cursor
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/openai/symphony
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/openai/mcp-extensions
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/openai/redcard
 created: '2024-04-14'
 description: OpenAI publishes a single unversioned REST API at https://api.openai.com/v1 covering text and reasoning (Responses, Chat Completions), embeddings, images, audio and speech, video, moderation, file storage, vector stores and file search, containers, batch inference at half price, fine-tuning, evals, ChatKit, agent skills, and a full organization administration plane for projects, users, groups, roles, API keys, certificates, usage and audit logs. The contract is OpenAPI 3.1.0 with 242 operations, published by OpenAI itself under MIT at github.com/openai/openai-openapi. Realtime is a separate WebSocket surface at wss://api.openai.com/v1/realtime. Authentication is a project-scoped bearer API key; OAuth 2.0 / OIDC at auth.openai.com grants user identity only, not API authority. First-party SDKs ship for Python, JavaScript, Go, Java, .NET and Ruby, alongside the Codex CLI and an anonymous documentation MCP server at developers.openai.com/mcp.
 examples:
@@ -2509,18 +2550,18 @@ modified: '2026-09-16'
 name: OpenAI
 nav: Providers
 network: true
-overview: 'OpenAI publishes 16 API contracts, indexed on the [APIs.io](https://apis.io/) network as 51 APIs, including Responses API, Moderations API, Batch API, and 48 more. Tagged areas include LLM, OpenAI, Artificial Intelligence, Generative AI, and Chatbots.
+overview: 'OpenAI publishes 16 API contracts, indexed on the [APIs.io](https://apis.io/) network as 50 APIs, including Responses API, Moderations API, Batch API, and 47 more. Tagged areas include LLM, OpenAI, Artificial Intelligence, Generative AI, and Chatbots.
 
 
   The OpenAI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 5 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  OpenAI''s developer surface includes pricing, authentication, developer portal, getting-started guide, documentation, support, signup flow, and 155 more developer resources.'
+  OpenAI''s developer surface includes pricing, authentication, developer portal, getting-started guide, documentation, support, signup flow, and 166 more developer resources.'
 plans:
 - name: OpenAI Plans Pricing
   plan_count: 27
   slug: openai-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 6
   name: OpenAI Rate Limits
@@ -2580,7 +2621,7 @@ scopes:
   summary_line: 4 scopes
 score:
   band: exemplar
-  composite: 85.1
+  composite: 82.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2595,9 +2636,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 82.23
+    base: 79.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 85.11
+    uncapped: 82.38
   coverage:
     artifact_dirs: 56
     catalog_earned: 74.0
@@ -2605,12 +2646,12 @@ score:
     catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: -1.4
   facets:
     access_clarity: 95.7
     contract_governance: 45.5
-    contract_quality: 77.9
-    developer_ergonomics: 96.4
+    contract_quality: 72.5
+    developer_ergonomics: 89.5
     discoverability: 65.0
     operational_transparency: 95.2
   jurisdiction:
@@ -2618,15 +2659,15 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 83.9
+  previous_composite: 83.8
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 91.8
-      total: 49
+      marker_coverage: 0.0
+      total: 48
     mcp: first-party
     skills: first-party
   regulatory:
@@ -2641,8 +2682,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 41.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

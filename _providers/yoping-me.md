@@ -1,0 +1,215 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: signal
+    delegated_identity: false
+    dns_aid_index: true
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: true
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 5.9
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: YoPingMe provides uptime monitoring APIs as described in the documentation.
+  name: YoPingMe API
+  slug: yopingme-api
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/yoping-me/plans/yoping-me-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/yoping-me-plans-pricing.yml
+- group: operate
+  href: https://artifacts.apis.io/yoping-me/changelog/yoping-me-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/yoping-me-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/yoping-me/lifecycle/yoping-me-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/yoping-me-lifecycle.yml
+- group: agent
+  href: https://artifacts.apis.io/yoping-me/llms/yoping-me-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/yoping-me-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/yoping-me/well-known/yoping-me-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/yoping-me-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/yoping-me/hosts/yoping-me-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/yoping-me-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/yoping-me/vendors/yoping-me-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/yoping-me-vendors.yml
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://yoping.me/changelog
+- group: auth
+  href: https://artifacts.apis.io/yoping-me/security/yoping-me-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/yoping-me-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://yoping.me/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://yoping.me/guides
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://yoping.me/pricing
+- group: company
+  title: ''
+  type: Blog
+  url: https://yoping.me/blog
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://yoping.me/status
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://yoping.me/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://yoping.me/terms
+coverage:
+  checked: '2026-11-29'
+  detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found on the provider's hosts.
+  evidence:
+  - status: 200
+    url: https://yoping.me/guides
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-28'
+description: YoPingMe provides free uptime monitoring for websites, checking availability every five minutes from multiple global regions. It offers HTTP, keyword, SSL, ping, and TCP checks, alerting via email, Slack, or webhook. The service includes a free tier with ten monitors and raw history, no credit card required, and detailed status pages and guides for users.
+image: https://yoping.me/og/home.png
+layout: provider
+modified: '2026-11-28'
+name: YoPingMe
+nav: Providers
+network: true
+overview: 'YoPingMe is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Monitoring, Uptime, Free, Web, and Software-as-a-Service.
+
+
+  YoPingMe''s developer surface includes changelog, documentation, pricing, engineering blog, and 12 more developer resources.'
+plans:
+- name: YoPingMe Plans Pricing
+  plan_count: 3
+  slug: yoping-me-plans-pricing
+random_paper: 21
+score:
+  band: emerging
+  composite: 22.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 23.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.66
+  coverage:
+    artifact_dirs: 12
+    catalog_earned: 44.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 71.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 51.1
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 11.6
+    discoverability: 75.0
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 22.7
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 7.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: YoPingMe Domain Security
+  slug: yoping-me-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+slug: yoping-me
+tags:
+- Monitoring
+- Uptime
+- Free
+- Web
+- Software-as-a-Service
+website: https://yoping.me/
+---

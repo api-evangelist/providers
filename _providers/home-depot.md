@@ -17,14 +17,15 @@ agent_readiness:
     agent_card: false
     agent_skills: false
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.2
-  scored_at: '2026-11-28'
+  score: 25.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -71,6 +73,51 @@ collections:
   name: Home Depot Retail API
   slug: open-home-depot-retail-api
 common:
+- group: design
+  href: https://artifacts.apis.io/home-depot/rules/home-depot-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/home-depot-rules.yml
+- group: design
+  href: https://artifacts.apis.io/home-depot/vocabulary/home-depot-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/home-depot-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/home-depot/errors/home-depot-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/home-depot-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/home-depot/conformance/home-depot-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/home-depot-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/home-depot/overlays/home-depot-retail-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/home-depot-retail-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/home-depot/well-known/home-depot-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/home-depot-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/home-depot/hosts/home-depot-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/home-depot-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/home-depot/integrations/home-depot-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/home-depot-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/home-depot/vendors/home-depot-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/home-depot-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/home-depot/plans/home-depot-plans-pricing.yml
   title: ''
@@ -113,7 +160,15 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/the-home-depot
-description: The Home Depot is the world's largest home improvement retailer, offering tools, construction products, appliances, and services through stores, websites, and apps in the United States, Canada, and Mexico.
+coverage:
+  checked: '2026-12-09'
+  detail: API endpoints such as https://api.homedepot.com/graphql return 403, indicating authentication required
+  evidence:
+  - status: 403
+    url: https://api.homedepot.com/graphql
+  reason: auth-required
+  state: gated
+description: The Home Depot is the world's largest home improvement retailer, offering a vast selection of tools, building materials, appliances, garden supplies, and professional services. It operates thousands of stores across the United States, Canada, and Mexico, and provides robust e‑commerce platforms, mobile apps, and in‑store experiences for DIY enthusiasts, contractors, and homeowners alike, emphasizing quality, convenience, and customer service.
 finops:
 - has_sources: true
   method: generated
@@ -128,13 +183,13 @@ modified: '2026-09-16'
 name: The Home Depot
 nav: Providers
 network: true
-overview: 'The Home Depot publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: home-depot Retail API. Tagged areas include Fortune 100.
+overview: 'The Home Depot publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: home-depot Retail API. Tagged areas include Fortune 100, Retail, Home Improvement, DIY, and Construction.
 
 
   The The Home Depot catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  The Home Depot''s developer surface includes authentication and 8 more developer resources.'
+  The Home Depot''s developer surface includes authentication and 17 more developer resources.'
 plans:
 - name: The Home Depot Plans Pricing
   plan_count: 1
@@ -155,7 +210,7 @@ press:
 - date: ''
   title: The Home Depot Introduces Magic Apron, a Suite of ...
   url: https://ir.homedepot.com/news-releases/2025/03-06-2025-130241718
-random_paper: 22
+random_paper: 2
 rate_limits:
 - limit_count: 1
   name: The Home Depot Rate Limits
@@ -175,49 +230,51 @@ rules:
   slug: home-depot-rules
 score:
   band: thin
-  composite: 26.6
+  composite: 29.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: -0.64
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 10.8
       weight: 0.15
-    base: 28.01
+    base: 29.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.63
+    uncapped: 29.18
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 40.5
+    artifact_dirs: 26
+    catalog_earned: 46.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 74.5
+    catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.6
   facets:
     access_clarity: 10.6
-    contract_governance: 13.6
+    contract_governance: 22.0
     contract_quality: 58.0
-    developer_ergonomics: 16.7
-    discoverability: 51.8
+    developer_ergonomics: 16.3
+    discoverability: 60.7
     operational_transparency: 9.5
   previous_composite: 26.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 10.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -236,5 +293,10 @@ security:
 slug: home-depot
 tags:
 - Fortune 100
+- Retail
+- Home Improvement
+- DIY
+- Construction
+- E-Commerce
 website: https://homedepot.com
 ---

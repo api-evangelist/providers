@@ -1,34 +1,36 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Enterprise (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: enterprise
   public: false
   source:
   - plans
   - authentication
   - security
+  - sandbox
   trial: true
   try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: false
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
     mcp_server: false
@@ -36,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-28'
+  score: 27.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 491
   human_in_the_loop: 3
@@ -53,7 +56,7 @@ agentic_access:
   operation_count: 835
   slug: endor-labs-agentic-access
   summary_line: 835 operations · 491 acting · 3 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.endorlabs.com
   baseurl_source: declared
@@ -1180,7 +1183,46 @@ apis:
   description: The Query Service API from Endor Labs — 1 operation(s) for query service.
   name: Endor Labs Query Service API
   slug: endor-labs-query-service-api
-artifact_total: 240
+- baseURL: https://api.endorlabs.com/v1
+  baseurl_source: declared
+  description: Exchange API key and secret for a bearer access token.
+  name: Endor Labs Authentication API
+  slug: endor-labs-authentication-api
+- baseURL: https://api.endorlabs.com/v1
+  baseurl_source: declared
+  description: Detected problems requiring remediation.
+  name: Endor Labs Findings API
+  slug: endor-labs-findings-api
+- baseURL: https://api.endorlabs.com/v1
+  baseurl_source: declared
+  description: Tenants and child namespaces a token may access.
+  name: Endor Labs Namespaces API
+  slug: endor-labs-namespaces-api
+- baseURL: https://api.endorlabs.com/v1
+  baseurl_source: declared
+  description: PackageVersion and dependency resources.
+  name: Endor Labs Packages API
+  slug: endor-labs-packages-api
+- baseURL: https://api.endorlabs.com/v1
+  baseurl_source: declared
+  description: Governance rules over resources.
+  name: Endor Labs Policies API
+  slug: endor-labs-policies-api
+- baseURL: https://api.endorlabs.com/v1
+  baseurl_source: declared
+  description: Project resources - the root of scanned source code.
+  name: Endor Labs Projects API
+  slug: endor-labs-projects-api
+- baseURL: https://api.endorlabs.com/v1
+  baseurl_source: declared
+  description: Scan execution results and metrics.
+  name: Endor Labs Scan Results API
+  slug: endor-labs-scan-results-api
+artifact_total: 551
+asyncapis:
+- description: ''
+  name: Endor Labs Webhooks
+  slug: endor-labs-webhooks
 collections:
 - collection_type: open
   name: Endor Labs REST Authentication API
@@ -1207,6 +1249,127 @@ collections:
   name: Endor Labs REST API
   slug: open-endor-labs
 common:
+- group: design
+  href: https://artifacts.apis.io/endor-labs/rules/endor-labs-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/endor-labs-rules.yml
+- group: design
+  href: https://artifacts.apis.io/endor-labs/json-ld/endor-labs-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/endor-labs-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/endor-labs/vocabulary/endor-labs-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/endor-labs-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/endor-labs/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/endor-labs/asyncapi/endor-labs-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/endor-labs-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/endor-labs/data-model/endor-labs-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/endor-labs-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/endor-labs/errors/endor-labs-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/endor-labs-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/endor-labs/conformance/endor-labs-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/endor-labs-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/endor-labs/overlays/endor-labs-githubtokenservice-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/endor-labs-githubtokenservice-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/endor-labs/llms/endor-labs-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/endor-labs-llms.txt
+- group: other
+  href: https://artifacts.apis.io/endor-labs/a2a/endor-labs-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/endor-labs-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/endor-labs/well-known/endor-labs-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/endor-labs-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/endor-labs/hosts/endor-labs-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/endor-labs-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/endor-labs/integrations/endor-labs-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/endor-labs-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/endor-labs/vendors/endor-labs-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/endor-labs-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/endor-labs/packages/endor-labs-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/endor-labs-packages.yml
+- group: build
+  href: https://artifacts.apis.io/endor-labs/packages/endor-labs-packages.yml
+  title: ''
+  type: Packages
+  url: packages/endor-labs-packages.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.endorlabs.com
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.endorlabs.com/legal/terms-of-use
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.endorlabs.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.endorlabs.com/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.endorlabs.com/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.endorlabs.com/news
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.endorlabs.com/introduction/getting-started
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://www.endorlabs.com/platform/developer
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.endorlabs.com/developers-api/rest-api
 - group: other
   href: https://artifacts.apis.io/endor-labs/capabilities/endor-labs-capability-edges.yml
   title: ''
@@ -1231,10 +1394,6 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/endorlabs
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/endor-labs
 - group: company
   title: ''
   type: Website
@@ -1262,8 +1421,32 @@ common:
   title: ''
   type: Blog
   url: https://www.endorlabs.com/learn/rss.xml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/endorlabs/skills-ideas
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/endorlabs/endor-labs-agent-kit
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/endorlabs/ai-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/endorlabs/endorlabs-sdk
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/endorlabs/copilot-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/endorlabs/bazel-helper
 created: '2026-06-20'
-description: Endor Labs is a software supply chain security and application security platform built around reachability-based Software Composition Analysis (SCA), SBOM/VEX, secrets and SAST scanning, CI/CD discovery, and AI security. Its public REST API at https://api.endorlabs.com/v1 is a uniform resource API over namespaces, exposing projects, packages, findings, policies, scan results, and more, driven by the endorctl CLI.
+description: Endor Labs is an agentic application security platform that secures the software supply chain and modern codebases. It offers reachability‑based Software Composition Analysis (SCA), SBOM and VEX generation, secret detection, and static analysis (SAST) across CI/CD pipelines. The service also provides AI‑assisted risk prioritization and policy enforcement via its public REST API at https://api.endorlabs.com/v1, which supports managing projects, packages, findings, policies, and scan results. Endor Labs helps development teams identify and remediate real vulnerabilities early in the software development lifecycle, integrating with popular tooling and offering a self‑serve freemium model for quick onboarding.
 finops:
 - has_sources: true
   method: generated
@@ -1273,50 +1456,956 @@ finops:
   slug: endor-labs-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/endor-labs.png
+json_schemas:
+- name: AgentAuditLogServiceCreateAgentAuditLogBody
+  property_count: 4
+  slug: endor-labs-agent-audit-log-service-create-agent-audit-log-body
+- name: AgentConfigServiceCreateAgentConfigBody
+  property_count: 5
+  slug: endor-labs-agent-config-service-create-agent-config-body
+- name: AgentConfigServiceUpdateAgentConfigBody
+  property_count: 2
+  slug: endor-labs-agent-config-service-update-agent-config-body
+- name: AgentDirectoryEntryServiceCreateAgentDirectoryEntryBody
+  property_count: 4
+  slug: endor-labs-agent-directory-entry-service-create-agent-directory-entry-body
+- name: AgentDirectoryEntryServiceUpdateAgentDirectoryEntryBody
+  property_count: 2
+  slug: endor-labs-agent-directory-entry-service-update-agent-directory-entry-body
+- name: AgentHookEventServiceCreateAgentHookEventBody
+  property_count: 6
+  slug: endor-labs-agent-hook-event-service-create-agent-hook-event-body
+- name: AgentHookEventServiceUpdateAgentHookEventBody
+  property_count: 2
+  slug: endor-labs-agent-hook-event-service-update-agent-hook-event-body
+- name: AgentHookPolicyDefinitionServiceCreateAgentHookPolicyDefinitionBody
+  property_count: 5
+  slug: endor-labs-agent-hook-policy-definition-service-create-agent-hook-policy-definition-body
+- name: AgentHookPolicyDefinitionServiceUpdateAgentHookPolicyDefinitionBody
+  property_count: 2
+  slug: endor-labs-agent-hook-policy-definition-service-update-agent-hook-policy-definition-body
+- name: AgentSessionCountQueryServiceCreateAgentSessionCountQueryBody
+  property_count: 4
+  slug: endor-labs-agent-session-count-query-service-create-agent-session-count-query-body
+- name: AgentSessionServiceCreateAgentSessionBody
+  property_count: 4
+  slug: endor-labs-agent-session-service-create-agent-session-body
+- name: AgentSessionServiceUpdateAgentSessionBody
+  property_count: 2
+  slug: endor-labs-agent-session-service-update-agent-session-body
+- name: AgentToolServiceCreateAgentToolBody
+  property_count: 4
+  slug: endor-labs-agent-tool-service-create-agent-tool-body
+- name: AgentWorkflowServiceCreateAgentWorkflowBody
+  property_count: 5
+  slug: endor-labs-agent-workflow-service-create-agent-workflow-body
+- name: AgentWorkflowServiceUpdateAgentWorkflowBody
+  property_count: 2
+  slug: endor-labs-agent-workflow-service-update-agent-workflow-body
+- name: AgenticInventoryServiceUpdateAgenticInventoryBody
+  property_count: 2
+  slug: endor-labs-agentic-inventory-service-update-agentic-inventory-body
+- name: AIEmbeddingsRequestServiceCreateAIEmbeddingsRequestBody
+  property_count: 4
+  slug: endor-labs-aiembeddings-request-service-create-aiembeddings-request-body
+- name: AIProviderKeyServiceCreateAIProviderKeyBody
+  property_count: 4
+  slug: endor-labs-aiprovider-key-service-create-aiprovider-key-body
+- name: AIProviderKeyServiceUpdateAIProviderKeyBody
+  property_count: 2
+  slug: endor-labs-aiprovider-key-service-update-aiprovider-key-body
+- name: AIQueryServiceCreateAIQueryBody
+  property_count: 4
+  slug: endor-labs-aiquery-service-create-aiquery-body
+- name: AIRequestServiceCreateAIRequestBody
+  property_count: 4
+  slug: endor-labs-airequest-service-create-airequest-body
+- name: AISastContextSummaryServiceCreateAISastContextSummaryBody
+  property_count: 4
+  slug: endor-labs-aisast-context-summary-service-create-aisast-context-summary-body
+- name: AISastContextSummaryServiceUpdateAISastContextSummaryBody
+  property_count: 2
+  slug: endor-labs-aisast-context-summary-service-update-aisast-context-summary-body
+- name: AISastCustomerContextServiceCreateAISastCustomerContextBody
+  property_count: 5
+  slug: endor-labs-aisast-customer-context-service-create-aisast-customer-context-body
+- name: AISastCustomerContextServiceUpdateAISastCustomerContextBody
+  property_count: 2
+  slug: endor-labs-aisast-customer-context-service-update-aisast-customer-context-body
+- name: AISASTScanCacheServiceCreateAISASTScanCacheBody
+  property_count: 4
+  slug: endor-labs-aisastscan-cache-service-create-aisastscan-cache-body
+- name: AISASTScanCacheServiceUpdateAISASTScanCacheBody
+  property_count: 2
+  slug: endor-labs-aisastscan-cache-service-update-aisastscan-cache-body
+- name: AnalyticsExecutionRecordServiceCreateAnalyticsExecutionRecordBody
+  property_count: 5
+  slug: endor-labs-analytics-execution-record-service-create-analytics-execution-record-body
+- name: AnalyticsExecutionRecordServiceUpdateAnalyticsExecutionRecordBody
+  property_count: 2
+  slug: endor-labs-analytics-execution-record-service-update-analytics-execution-record-body
+- name: ApproveServiceRequestServiceCreateApproveServiceRequestBody
+  property_count: 4
+  slug: endor-labs-approve-service-request-service-create-approve-service-request-body
+- name: ArtifactLogServiceCreateArtifactLogBody
+  property_count: 4
+  slug: endor-labs-artifact-log-service-create-artifact-log-body
+- name: ArtifactOperationServiceCreateArtifactOperationBody
+  property_count: 5
+  slug: endor-labs-artifact-operation-service-create-artifact-operation-body
+- name: ArtifactSignatureServiceCreateArtifactSignatureBody
+  property_count: 4
+  slug: endor-labs-artifact-signature-service-create-artifact-signature-body
+- name: ArtifactSignatureServiceUpdateArtifactSignatureBody
+  property_count: 2
+  slug: endor-labs-artifact-signature-service-update-artifact-signature-body
+- name: AssuredPackageVersionServiceCreateAssuredPackageVersionBody
+  property_count: 6
+  slug: endor-labs-assured-package-version-service-create-assured-package-version-body
+- name: AssuredPackageVersionServiceUpdateAssuredPackageVersionBody
+  property_count: 2
+  slug: endor-labs-assured-package-version-service-update-assured-package-version-body
+- name: AsyncJobServiceCreateAsyncJobBody
+  property_count: 4
+  slug: endor-labs-async-job-service-create-async-job-body
+- name: AuditLogServiceCreateAuditLogBody
+  property_count: 4
+  slug: endor-labs-audit-log-service-create-audit-log-body
+- name: AuthenticationLogServiceCreateAuthenticationLogBody
+  property_count: 4
+  slug: endor-labs-authentication-log-service-create-authentication-log-body
+- name: AuthorizationPolicyServiceCreateAuthorizationPolicyBody
+  property_count: 5
+  slug: endor-labs-authorization-policy-service-create-authorization-policy-body
+- name: AuthorizationPolicyServiceUpdateAuthorizationPolicyBody
+  property_count: 2
+  slug: endor-labs-authorization-policy-service-update-authorization-policy-body
+- name: BatchDependencyMetadataServiceCreateBatchDependencyMetadataBody
+  property_count: 4
+  slug: endor-labs-batch-dependency-metadata-service-create-batch-dependency-metadata-body
+- name: BatchFileSegmentsServiceCreateBatchFileSegmentsBody
+  property_count: 4
+  slug: endor-labs-batch-file-segments-service-create-batch-file-segments-body
+- name: BatchNotificationServiceCreateBatchNotificationBody
+  property_count: 4
+  slug: endor-labs-batch-notification-service-create-batch-notification-body
+- name: BatchPackageLicenseQueryServiceCreateBatchPackageLicenseQueryBody
+  property_count: 4
+  slug: endor-labs-batch-package-license-query-service-create-batch-package-license-query-body
+- name: CallGraphDataServiceCreateCallGraphDataBody
+  property_count: 8
+  slug: endor-labs-call-graph-data-service-create-call-graph-data-body
+- name: CallGraphDataServiceUpdateCallGraphDataBody
+  property_count: 2
+  slug: endor-labs-call-graph-data-service-update-call-graph-data-body
+- name: CertificateRequestServiceCreateCertificateBody
+  property_count: 4
+  slug: endor-labs-certificate-request-service-create-certificate-body
+- name: ChangeImpactServiceCreateVersionDiffBody
+  property_count: 4
+  slug: endor-labs-change-impact-service-create-version-diff-body
+- name: CIRunServiceCreateCIRunBody
+  property_count: 5
+  slug: endor-labs-cirun-service-create-cirun-body
+- name: CIRunServiceUpdateCIRunBody
+  property_count: 2
+  slug: endor-labs-cirun-service-update-cirun-body
+- name: ClientLogServiceCreateClientLogBody
+  property_count: 4
+  slug: endor-labs-client-log-service-create-client-log-body
+- name: CodeOwnersServiceCreateCodeOwnersBody
+  property_count: 4
+  slug: endor-labs-code-owners-service-create-code-owners-body
+- name: CodeOwnersServiceUpdateCodeOwnersBody
+  property_count: 2
+  slug: endor-labs-code-owners-service-update-code-owners-body
+- name: ComplianceEnrollmentServiceCreateComplianceEnrollmentBody
+  property_count: 4
+  slug: endor-labs-compliance-enrollment-service-create-compliance-enrollment-body
+- name: ComplianceEnrollmentServiceUpdateComplianceEnrollmentBody
+  property_count: 2
+  slug: endor-labs-compliance-enrollment-service-update-compliance-enrollment-body
+- name: ContainerBaseImageUpdateImpactQueryServiceCreateContainerBaseImageUpdateImpactQueryBody
+  property_count: 4
+  slug: endor-labs-container-base-image-update-impact-query-service-create-container-base-image-update-impact-query-body
+- name: ContainerBaseImageUpdateImpactRecordsQueryServiceCreateContainerBaseImageUpdateImpactRecordsQueryBody
+  property_count: 4
+  slug: endor-labs-container-base-image-update-impact-records-query-service-create-container-base-image-update-impact-records-query-body
+- name: ContainerContextDiffQueryServiceCreateContainerContextDiffQueryBody
+  property_count: 4
+  slug: endor-labs-container-context-diff-query-service-create-container-context-diff-query-body
+- name: ContainerContextDiffRecordsQueryServiceCreateContainerContextDiffRecordsQueryBody
+  property_count: 4
+  slug: endor-labs-container-context-diff-records-query-service-create-container-context-diff-records-query-body
+- name: ContributorActivityQueryServiceCreateContributorActivityQueryBody
+  property_count: 4
+  slug: endor-labs-contributor-activity-query-service-create-contributor-activity-query-body
+- name: ContributorHistoryServiceCreateContributorHistoryBody
+  property_count: 4
+  slug: endor-labs-contributor-history-service-create-contributor-history-body
+- name: ContributorHistoryServiceUpdateContributorHistoryBody
+  property_count: 2
+  slug: endor-labs-contributor-history-service-update-contributor-history-body
+- name: ContributorIdentityMappingServiceCreateContributorIdentityMappingBody
+  property_count: 4
+  slug: endor-labs-contributor-identity-mapping-service-create-contributor-identity-mapping-body
+- name: ContributorIdentityMappingServiceUpdateContributorIdentityMappingBody
+  property_count: 2
+  slug: endor-labs-contributor-identity-mapping-service-update-contributor-identity-mapping-body
+- name: ContributorServiceCreateContributorBody
+  property_count: 4
+  slug: endor-labs-contributor-service-create-contributor-body
+- name: DashboardConfigServiceCreateDashboardConfigBody
+  property_count: 5
+  slug: endor-labs-dashboard-config-service-create-dashboard-config-body
+- name: DashboardConfigServiceUpdateDashboardConfigBody
+  property_count: 2
+  slug: endor-labs-dashboard-config-service-update-dashboard-config-body
+- name: DashboardSummaryQueryServiceCreateDashboardSummaryQueryBody
+  property_count: 4
+  slug: endor-labs-dashboard-summary-query-service-create-dashboard-summary-query-body
+- name: DemoServiceCreateDemoBody
+  property_count: 4
+  slug: endor-labs-demo-service-create-demo-body
+- name: DemoServiceUpdateDemoBody
+  property_count: 2
+  slug: endor-labs-demo-service-update-demo-body
+- name: DependencyMetadataServiceCreateDependencyMetadataBody
+  property_count: 5
+  slug: endor-labs-dependency-metadata-service-create-dependency-metadata-body
+- name: DependencyMetadataServiceUpdateDependencyMetadataBody
+  property_count: 2
+  slug: endor-labs-dependency-metadata-service-update-dependency-metadata-body
+- name: DepsDevPackageServiceCreateDepsDevPackageBody
+  property_count: 4
+  slug: endor-labs-deps-dev-package-service-create-deps-dev-package-body
+- name: DetectLicenseQuery
+  property_count: 4
+  slug: endor-labs-detect-license-query-service-create-detect-license-query-body
+- name: EndorIgnoreEntryServiceCreateEndorIgnoreEntryBody
+  property_count: 5
+  slug: endor-labs-endor-ignore-entry-service-create-endor-ignore-entry-body
+- name: EndorIgnoreEntryServiceUpdateEndorIgnoreEntryBody
+  property_count: 2
+  slug: endor-labs-endor-ignore-entry-service-update-endor-ignore-entry-body
+- name: EndorLicenseServiceCreateEndorLicenseBody
+  property_count: 4
+  slug: endor-labs-endor-license-service-create-endor-license-body
+- name: EndorLicenseServiceUpdateEndorLicenseBody
+  property_count: 2
+  slug: endor-labs-endor-license-service-update-endor-license-body
+- name: endorv1License
+  property_count: 5
+  slug: endor-labs-endorv1-license
+- name: ErrorParsingRuleServiceCreateErrorParsingRuleBody
+  property_count: 5
+  slug: endor-labs-error-parsing-rule-service-create-error-parsing-rule-body
+- name: ErrorParsingRuleServiceUpdateErrorParsingRuleBody
+  property_count: 2
+  slug: endor-labs-error-parsing-rule-service-update-error-parsing-rule-body
+- name: EvaluationMethodServiceCreateEvaluationMethodBody
+  property_count: 5
+  slug: endor-labs-evaluation-method-service-create-evaluation-method-body
+- name: EvaluationMethodServiceUpdateEvaluationMethodBody
+  property_count: 2
+  slug: endor-labs-evaluation-method-service-update-evaluation-method-body
+- name: EvaluationParameterServiceCreateEvaluationParameterBody
+  property_count: 5
+  slug: endor-labs-evaluation-parameter-service-create-evaluation-parameter-body
+- name: EvaluationParameterServiceUpdateEvaluationParameterBody
+  property_count: 2
+  slug: endor-labs-evaluation-parameter-service-update-evaluation-parameter-body
+- name: ExporterServiceCreateExporterBody
+  property_count: 5
+  slug: endor-labs-exporter-service-create-exporter-body
+- name: ExporterServiceUpdateExporterBody
+  property_count: 2
+  slug: endor-labs-exporter-service-update-exporter-body
+- name: ExternalProviderModelServiceCreateExternalProviderModelBody
+  property_count: 4
+  slug: endor-labs-external-provider-model-service-create-external-provider-model-body
+- name: FeedbackServiceCreateFeedbackBody
+  property_count: 5
+  slug: endor-labs-feedback-service-create-feedback-body
+- name: FeedbackServiceUpdateFeedbackBody
+  property_count: 2
+  slug: endor-labs-feedback-service-update-feedback-body
+- name: FileHashQueryRequestServiceCreateFileHashQueryRequestBody
+  property_count: 4
+  slug: endor-labs-file-hash-query-request-service-create-file-hash-query-request-body
+- name: FileSegmentsServiceCreateFileSegmentsBody
+  property_count: 5
+  slug: endor-labs-file-segments-service-create-file-segments-body
+- name: FileSegmentsServiceUpdateFileSegmentsBody
+  property_count: 2
+  slug: endor-labs-file-segments-service-update-file-segments-body
+- name: FindingLogServiceCreateFindingLogBody
+  property_count: 5
+  slug: endor-labs-finding-log-service-create-finding-log-body
+- name: FindingServiceCreateFindingBody
+  property_count: 5
+  slug: endor-labs-finding-service-create-finding-body
+- name: FindingServiceUpdateFindingBody
+  property_count: 2
+  slug: endor-labs-finding-service-update-finding-body
+- name: FunctionGraphDataServiceCreateFunctionGraphDataBody
+  property_count: 8
+  slug: endor-labs-function-graph-data-service-create-function-graph-data-body
+- name: FunctionGraphDataServiceUpdateFunctionGraphDataBody
+  property_count: 2
+  slug: endor-labs-function-graph-data-service-update-function-graph-data-body
+- name: FunctionSummaryHashesQueryServiceCreateFunctionSummaryHashesQueryBody
+  property_count: 4
+  slug: endor-labs-function-summary-hashes-query-service-create-function-summary-hashes-query-body
+- name: FunctionSummaryQueryServiceCreateFunctionSummaryQueryBody
+  property_count: 6
+  slug: endor-labs-function-summary-query-service-create-function-summary-query-body
+- name: GHEAppRegistrationServiceCreateGHEAppRegistrationBody
+  property_count: 5
+  slug: endor-labs-gheapp-registration-service-create-gheapp-registration-body
+- name: HuggingFaceModelServiceCreateHuggingFaceModelBody
+  property_count: 4
+  slug: endor-labs-hugging-face-model-service-create-hugging-face-model-body
+- name: HuggingFaceOrganizationServiceCreateHuggingFaceOrganizationBody
+  property_count: 4
+  slug: endor-labs-hugging-face-organization-service-create-hugging-face-organization-body
+- name: IdentityProviderServiceCreateIdentityProviderBody
+  property_count: 5
+  slug: endor-labs-identity-provider-service-create-identity-provider-body
+- name: IdentityProviderServiceUpdateIdentityProviderBody
+  property_count: 2
+  slug: endor-labs-identity-provider-service-update-identity-provider-body
+- name: IngestionStateServiceCreateIngestionStateBody
+  property_count: 4
+  slug: endor-labs-ingestion-state-service-create-ingestion-state-body
+- name: IngestionStateServiceUpdateIngestionStateBody
+  property_count: 2
+  slug: endor-labs-ingestion-state-service-update-ingestion-state-body
+- name: InstallationServiceCreateInstallationBody
+  property_count: 6
+  slug: endor-labs-installation-service-create-installation-body
+- name: InstallationServiceUpdateInstallationBody
+  property_count: 2
+  slug: endor-labs-installation-service-update-installation-body
+- name: InvitationServiceCreateInvitationBody
+  property_count: 4
+  slug: endor-labs-invitation-service-create-invitation-body
+- name: InvitationServiceUpdateInvitationBody
+  property_count: 2
+  slug: endor-labs-invitation-service-update-invitation-body
+- name: IPAddressPolicyServiceCreateIPAddressPolicyBody
+  property_count: 5
+  slug: endor-labs-ipaddress-policy-service-create-ipaddress-policy-body
+- name: IPAddressPolicyServiceUpdateIPAddressPolicyBody
+  property_count: 2
+  slug: endor-labs-ipaddress-policy-service-update-ipaddress-policy-body
+- name: JVMClassMetadataServiceCreateJVMClassMetadataBody
+  property_count: 4
+  slug: endor-labs-jvmclass-metadata-service-create-jvmclass-metadata-body
+- name: JVMClassMetadataServiceUpdateJVMClassMetadataBody
+  property_count: 2
+  slug: endor-labs-jvmclass-metadata-service-update-jvmclass-metadata-body
+- name: LicenseDependencyServiceCreateLicenseDependencyBody
+  property_count: 4
+  slug: endor-labs-license-dependency-service-create-license-dependency-body
+- name: LicenseDependencyServiceUpdateLicenseDependencyBody
+  property_count: 2
+  slug: endor-labs-license-dependency-service-update-license-dependency-body
+- name: LicenseNoticesReportServiceCreateLicenseNoticesReportBody
+  property_count: 5
+  slug: endor-labs-license-notices-report-service-create-license-notices-report-body
+- name: LicenseServiceCreateLicenseBody
+  property_count: 5
+  slug: endor-labs-license-service-create-license-body
+- name: LicenseServiceUpdateLicenseBody
+  property_count: 2
+  slug: endor-labs-license-service-update-license-body
+- name: LicenseSummaryServiceCreateLicenseSummaryBody
+  property_count: 4
+  slug: endor-labs-license-summary-service-create-license-summary-body
+- name: LicenseSummaryServiceUpdateLicenseSummaryBody
+  property_count: 2
+  slug: endor-labs-license-summary-service-update-license-summary-body
+- name: LinterResultServiceCreateLinterResultBody
+  property_count: 5
+  slug: endor-labs-linter-result-service-create-linter-result-body
+- name: LinterResultServiceUpdateLinterResultBody
+  property_count: 2
+  slug: endor-labs-linter-result-service-update-linter-result-body
+- name: MalwareDetectionAnalysisTaskServiceCreateMalwareDetectionAnalysisTaskBody
+  property_count: 4
+  slug: endor-labs-malware-detection-analysis-task-service-create-malware-detection-analysis-task-body
+- name: MalwareDetectionAnalysisTaskServiceUpdateMalwareDetectionAnalysisTaskBody
+  property_count: 2
+  slug: endor-labs-malware-detection-analysis-task-service-update-malware-detection-analysis-task-body
+- name: MalwareDetectionArtifactDownloadStatusServiceCreateMalwareDetectionArtifactDownloadStatusBody
+  property_count: 4
+  slug: endor-labs-malware-detection-artifact-download-status-service-create-malware-detection-artifact-download-status-body
+- name: MalwareDetectionArtifactDownloadStatusServiceUpdateMalwareDetectionArtifactDownloadStatusBody
+  property_count: 2
+  slug: endor-labs-malware-detection-artifact-download-status-service-update-malware-detection-artifact-download-status-body
+- name: MalwareDetectionAssessmentPromotionServiceCreateMalwareDetectionAssessmentPromotionBody
+  property_count: 4
+  slug: endor-labs-malware-detection-assessment-promotion-service-create-malware-detection-assessment-promotion-body
+- name: MalwareDetectionAssessmentServiceCreateMalwareDetectionAssessmentBody
+  property_count: 4
+  slug: endor-labs-malware-detection-assessment-service-create-malware-detection-assessment-body
+- name: MalwareDetectionAssessmentServiceUpdateMalwareDetectionAssessmentBody
+  property_count: 2
+  slug: endor-labs-malware-detection-assessment-service-update-malware-detection-assessment-body
+- name: MalwareDetectionIoCServiceCreateMalwareDetectionIoCBody
+  property_count: 4
+  slug: endor-labs-malware-detection-io-cservice-create-malware-detection-io-cbody
+- name: MalwareDetectionIoCServiceUpdateMalwareDetectionIoCBody
+  property_count: 2
+  slug: endor-labs-malware-detection-io-cservice-update-malware-detection-io-cbody
+- name: MalwareDetectionPackageIoCServiceCreateMalwareDetectionPackageIoCBody
+  property_count: 4
+  slug: endor-labs-malware-detection-package-io-cservice-create-malware-detection-package-io-cbody
+- name: MalwareDetectionPackageIoCServiceUpdateMalwareDetectionPackageIoCBody
+  property_count: 2
+  slug: endor-labs-malware-detection-package-io-cservice-update-malware-detection-package-io-cbody
+- name: v1AgentAuditLog
+  property_count: 4
+  slug: endor-labs-v1-agent-audit-log
+- name: v1AgentConfig
+  property_count: 5
+  slug: endor-labs-v1-agent-config
+- name: v1AgentDirectoryEntry
+  property_count: 4
+  slug: endor-labs-v1-agent-directory-entry
+- name: v1AgentHookEvent
+  property_count: 6
+  slug: endor-labs-v1-agent-hook-event
+- name: v1AgentHookPolicyDefinition
+  property_count: 5
+  slug: endor-labs-v1-agent-hook-policy-definition
+- name: v1AgentSessionCountQuery
+  property_count: 4
+  slug: endor-labs-v1-agent-session-count-query
+- name: v1AgentSession
+  property_count: 4
+  slug: endor-labs-v1-agent-session
+- name: v1AgentTool
+  property_count: 4
+  slug: endor-labs-v1-agent-tool
+- name: v1AgentWorkflow
+  property_count: 5
+  slug: endor-labs-v1-agent-workflow
+- name: v1AgenticAggregate
+  property_count: 4
+  slug: endor-labs-v1-agentic-aggregate
+- name: v1AgenticInventory
+  property_count: 4
+  slug: endor-labs-v1-agentic-inventory
+- name: v1AICreditMetric
+  property_count: 4
+  slug: endor-labs-v1-aicredit-metric
+- name: v1AIEmbeddingsRequest
+  property_count: 4
+  slug: endor-labs-v1-aiembeddings-request
+- name: v1AIProviderKey
+  property_count: 4
+  slug: endor-labs-v1-aiprovider-key
+- name: v1AIQuery
+  property_count: 4
+  slug: endor-labs-v1-aiquery
+- name: v1AIRequestFailure
+  property_count: 4
+  slug: endor-labs-v1-airequest-failure
+- name: v1AIRequest
+  property_count: 4
+  slug: endor-labs-v1-airequest
+- name: v1AISastContextSummary
+  property_count: 4
+  slug: endor-labs-v1-aisast-context-summary
+- name: v1AISastCustomerContext
+  property_count: 5
+  slug: endor-labs-v1-aisast-customer-context
+- name: v1AISASTScanCache
+  property_count: 4
+  slug: endor-labs-v1-aisastscan-cache
+- name: v1AnalyticsExecutionRecord
+  property_count: 5
+  slug: endor-labs-v1-analytics-execution-record
+- name: v1ApproveServiceRequest
+  property_count: 4
+  slug: endor-labs-v1-approve-service-request
+- name: v1ArtifactLog
+  property_count: 4
+  slug: endor-labs-v1-artifact-log
+- name: v1ArtifactOperation
+  property_count: 5
+  slug: endor-labs-v1-artifact-operation
+- name: v1ArtifactSignature
+  property_count: 4
+  slug: endor-labs-v1-artifact-signature
+- name: v1AssuredPackageVersion
+  property_count: 6
+  slug: endor-labs-v1-assured-package-version
+- name: v1AsyncJob
+  property_count: 4
+  slug: endor-labs-v1-async-job
+- name: v1AuditLog
+  property_count: 4
+  slug: endor-labs-v1-audit-log
+- name: v1AuthenticationLog
+  property_count: 4
+  slug: endor-labs-v1-authentication-log
+- name: v1AuthorizationPolicy
+  property_count: 5
+  slug: endor-labs-v1-authorization-policy
+- name: v1BatchDependencyMetadata
+  property_count: 4
+  slug: endor-labs-v1-batch-dependency-metadata
+- name: v1BatchFileSegments
+  property_count: 4
+  slug: endor-labs-v1-batch-file-segments
+- name: v1BatchNotification
+  property_count: 4
+  slug: endor-labs-v1-batch-notification
+- name: v1BatchPackageLicenseQuery
+  property_count: 4
+  slug: endor-labs-v1-batch-package-license-query
+- name: v1CallGraphData
+  property_count: 8
+  slug: endor-labs-v1-call-graph-data
+- name: v1CertificateRequest
+  property_count: 4
+  slug: endor-labs-v1-certificate-request
+- name: v1ClientLog
+  property_count: 4
+  slug: endor-labs-v1-client-log
+- name: v1CodeOwners
+  property_count: 4
+  slug: endor-labs-v1-code-owners
+- name: v1ComplianceEnrollment
+  property_count: 4
+  slug: endor-labs-v1-compliance-enrollment
+- name: v1ContainerBaseImageUpdateImpactQuery
+  property_count: 4
+  slug: endor-labs-v1-container-base-image-update-impact-query
+- name: v1ContainerBaseImageUpdateImpactRecordsQuery
+  property_count: 4
+  slug: endor-labs-v1-container-base-image-update-impact-records-query
+- name: v1ContainerContextDiffQuery
+  property_count: 4
+  slug: endor-labs-v1-container-context-diff-query
+- name: v1ContainerContextDiffRecordsQuery
+  property_count: 4
+  slug: endor-labs-v1-container-context-diff-records-query
+- name: v1ContributorActivityQuery
+  property_count: 4
+  slug: endor-labs-v1-contributor-activity-query
+- name: v1ContributorHistory
+  property_count: 4
+  slug: endor-labs-v1-contributor-history
+- name: v1ContributorIdentityMapping
+  property_count: 4
+  slug: endor-labs-v1-contributor-identity-mapping
+- name: v1Contributor
+  property_count: 4
+  slug: endor-labs-v1-contributor
+- name: v1CustomTemplate
+  property_count: 5
+  slug: endor-labs-v1-custom-template
+- name: v1DashboardConfig
+  property_count: 5
+  slug: endor-labs-v1-dashboard-config
+- name: v1DashboardSummaryQuery
+  property_count: 4
+  slug: endor-labs-v1-dashboard-summary-query
+- name: v1Demo
+  property_count: 4
+  slug: endor-labs-v1-demo
+- name: v1DependencyMetadata
+  property_count: 5
+  slug: endor-labs-v1-dependency-metadata
+- name: v1DepsDevPackage
+  property_count: 4
+  slug: endor-labs-v1-deps-dev-package
+- name: DetectLicenseQuery
+  property_count: 4
+  slug: endor-labs-v1-detect-license-query
+- name: v1DistinctEntry
+  property_count: 4
+  slug: endor-labs-v1-distinct-entry
+- name: v1EndorAgent
+  property_count: 4
+  slug: endor-labs-v1-endor-agent
+- name: v1EndorIgnoreEntry
+  property_count: 5
+  slug: endor-labs-v1-endor-ignore-entry
+- name: v1EndorLicense
+  property_count: 4
+  slug: endor-labs-v1-endor-license
+- name: v1ErrorParsingRule
+  property_count: 5
+  slug: endor-labs-v1-error-parsing-rule
+- name: v1EvaluationMethod
+  property_count: 5
+  slug: endor-labs-v1-evaluation-method
+- name: v1EvaluationParameter
+  property_count: 5
+  slug: endor-labs-v1-evaluation-parameter
+- name: v1Exporter
+  property_count: 5
+  slug: endor-labs-v1-exporter
+- name: v1ExternalProviderModel
+  property_count: 4
+  slug: endor-labs-v1-external-provider-model
+- name: v1FaroPayload
+  property_count: 1
+  slug: endor-labs-v1-faro-payload
+- name: v1Feedback
+  property_count: 5
+  slug: endor-labs-v1-feedback
+- name: v1FileHashQueryRequest
+  property_count: 4
+  slug: endor-labs-v1-file-hash-query-request
+- name: v1FileSegments
+  property_count: 5
+  slug: endor-labs-v1-file-segments
+- name: v1FindingLogAggregate
+  property_count: 4
+  slug: endor-labs-v1-finding-log-aggregate
+- name: v1FindingLog
+  property_count: 5
+  slug: endor-labs-v1-finding-log
+- name: v1Finding
+  property_count: 5
+  slug: endor-labs-v1-finding
+- name: v1FunctionGraphData
+  property_count: 8
+  slug: endor-labs-v1-function-graph-data
+- name: v1FunctionSummaryHashesQuery
+  property_count: 4
+  slug: endor-labs-v1-function-summary-hashes-query
+- name: v1FunctionSummaryQuery
+  property_count: 6
+  slug: endor-labs-v1-function-summary-query
+- name: v1GHEAppRegistration
+  property_count: 5
+  slug: endor-labs-v1-gheapp-registration
+- name: v1HuggingFaceModel
+  property_count: 4
+  slug: endor-labs-v1-hugging-face-model
+- name: v1HuggingFaceOrganization
+  property_count: 4
+  slug: endor-labs-v1-hugging-face-organization
+- name: v1IdentityProvider
+  property_count: 5
+  slug: endor-labs-v1-identity-provider
+- name: v1IngestionState
+  property_count: 4
+  slug: endor-labs-v1-ingestion-state
+- name: v1Installation
+  property_count: 6
+  slug: endor-labs-v1-installation
+- name: v1Invitation
+  property_count: 4
+  slug: endor-labs-v1-invitation
+- name: v1IPAddressPolicy
+  property_count: 5
+  slug: endor-labs-v1-ipaddress-policy
+- name: v1JVMClassMetadata
+  property_count: 4
+  slug: endor-labs-v1-jvmclass-metadata
+- name: v1LicenseDependency
+  property_count: 4
+  slug: endor-labs-v1-license-dependency
+- name: v1LicenseNoticesReport
+  property_count: 5
+  slug: endor-labs-v1-license-notices-report
+- name: v1LicenseSummary
+  property_count: 4
+  slug: endor-labs-v1-license-summary
+- name: v1LinterResult
+  property_count: 5
+  slug: endor-labs-v1-linter-result
+- name: v1ListAgentActivityResponse
+  property_count: 5
+  slug: endor-labs-v1-list-agent-activity-response
+- name: v1ListAgentAuditLogsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-agent-audit-logs-response
+- name: v1ListAgentCallsResponse
+  property_count: 5
+  slug: endor-labs-v1-list-agent-calls-response
+- name: v1ListAgentConfigsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-agent-configs-response
+- name: v1ListAgentDirectoryEntriesResponse
+  property_count: 3
+  slug: endor-labs-v1-list-agent-directory-entries-response
+- name: v1ListAgentHookEventsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-agent-hook-events-response
+- name: v1ListAgentHookPolicyDefinitionsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-agent-hook-policy-definitions-response
+- name: v1ListAgentSessionsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-agent-sessions-response
+- name: v1ListAgentToolsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-agent-tools-response
+- name: v1ListAgentWorkflowsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-agent-workflows-response
+- name: v1ListAgenticAggregateResponse
+  property_count: 3
+  slug: endor-labs-v1-list-agentic-aggregate-response
+- name: v1ListAgenticInventoryResponse
+  property_count: 3
+  slug: endor-labs-v1-list-agentic-inventory-response
+- name: v1ListAICreditMetricsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-aicredit-metrics-response
+- name: v1ListAIProviderKeysResponse
+  property_count: 3
+  slug: endor-labs-v1-list-aiprovider-keys-response
+- name: v1ListAIRequestFailuresResponse
+  property_count: 3
+  slug: endor-labs-v1-list-airequest-failures-response
+- name: v1ListAIRequestsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-airequests-response
+- name: v1ListAISastContextSummariesResponse
+  property_count: 3
+  slug: endor-labs-v1-list-aisast-context-summaries-response
+- name: v1ListAISastCustomerContextsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-aisast-customer-contexts-response
+- name: v1ListAISASTScanCachesResponse
+  property_count: 3
+  slug: endor-labs-v1-list-aisastscan-caches-response
+- name: v1ListAnalyticsExecutionRecordResponse
+  property_count: 3
+  slug: endor-labs-v1-list-analytics-execution-record-response
+- name: v1ListApproveServiceRequestsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-approve-service-requests-response
+- name: v1ListArtifactLogsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-artifact-logs-response
+- name: v1ListArtifactSignaturesResponse
+  property_count: 3
+  slug: endor-labs-v1-list-artifact-signatures-response
+- name: v1ListAssuredPackageVersionsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-assured-package-versions-response
+- name: v1ListAuditLogsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-audit-logs-response
+- name: v1ListAuthenticationLogsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-authentication-logs-response
+- name: v1ListAuthorizationPoliciesResponse
+  property_count: 3
+  slug: endor-labs-v1-list-authorization-policies-response
+- name: v1ListCallGraphDataResponse
+  property_count: 3
+  slug: endor-labs-v1-list-call-graph-data-response
+- name: v1ListCodeOwnersResponse
+  property_count: 3
+  slug: endor-labs-v1-list-code-owners-response
+- name: v1ListComplianceEnrollmentsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-compliance-enrollments-response
+- name: v1ListContributorHistoryResponse
+  property_count: 3
+  slug: endor-labs-v1-list-contributor-history-response
+- name: v1ListContributorIdentityMappingsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-contributor-identity-mappings-response
+- name: v1ListContributorsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-contributors-response
+- name: v1ListDashboardConfigResponse
+  property_count: 3
+  slug: endor-labs-v1-list-dashboard-config-response
+- name: v1ListDemosResponse
+  property_count: 3
+  slug: endor-labs-v1-list-demos-response
+- name: v1ListDependencyMetadataResponse
+  property_count: 3
+  slug: endor-labs-v1-list-dependency-metadata-response
+- name: v1ListDepsDevPackageResponse
+  property_count: 3
+  slug: endor-labs-v1-list-deps-dev-package-response
+- name: v1ListDistinctEntryResponse
+  property_count: 3
+  slug: endor-labs-v1-list-distinct-entry-response
+- name: v1ListEndorAgentsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-endor-agents-response
+- name: v1ListEndorIgnoreEntriesResponse
+  property_count: 3
+  slug: endor-labs-v1-list-endor-ignore-entries-response
+- name: v1ListErrorParsingRulesResponse
+  property_count: 3
+  slug: endor-labs-v1-list-error-parsing-rules-response
+- name: v1ListEvaluationMethodsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-evaluation-methods-response
+- name: v1ListEvaluationParametersResponse
+  property_count: 3
+  slug: endor-labs-v1-list-evaluation-parameters-response
+- name: v1ListExportersResponse
+  property_count: 3
+  slug: endor-labs-v1-list-exporters-response
+- name: v1ListExternalProviderModelsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-external-provider-models-response
+- name: v1ListFeedbacksResponse
+  property_count: 3
+  slug: endor-labs-v1-list-feedbacks-response
+- name: v1ListFileSegmentsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-file-segments-response
+- name: v1ListFindingLogAggregateResponse
+  property_count: 3
+  slug: endor-labs-v1-list-finding-log-aggregate-response
+- name: v1ListFindingLogsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-finding-logs-response
+- name: v1ListFindingsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-findings-response
+- name: v1ListFunctionGraphDataResponse
+  property_count: 3
+  slug: endor-labs-v1-list-function-graph-data-response
+- name: v1ListGithubTokensResponse
+  property_count: 3
+  slug: endor-labs-v1-list-github-tokens-response
+- name: v1ListHuggingFaceModelsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-hugging-face-models-response
+- name: v1ListHuggingFaceOrganizationsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-hugging-face-organizations-response
+- name: v1ListIdentityProvidersResponse
+  property_count: 3
+  slug: endor-labs-v1-list-identity-providers-response
+- name: v1ListIngestionStateResponse
+  property_count: 3
+  slug: endor-labs-v1-list-ingestion-state-response
+- name: v1ListInstallationsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-installations-response
+- name: v1ListInvitationsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-invitations-response
+- name: v1ListIPAddressPoliciesResponse
+  property_count: 3
+  slug: endor-labs-v1-list-ipaddress-policies-response
+- name: v1ListJVMClassMetadataResponse
+  property_count: 3
+  slug: endor-labs-v1-list-jvmclass-metadata-response
+- name: v1ListLicenseDependenciesResponse
+  property_count: 3
+  slug: endor-labs-v1-list-license-dependencies-response
+- name: v1ListLicenseResponse
+  property_count: 3
+  slug: endor-labs-v1-list-license-response
+- name: v1ListLicenseSummariesResponse
+  property_count: 3
+  slug: endor-labs-v1-list-license-summaries-response
+- name: v1ListLinterResultsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-linter-results-response
+- name: v1ListMalwareDetectionAnalysisTasksResponse
+  property_count: 3
+  slug: endor-labs-v1-list-malware-detection-analysis-tasks-response
+- name: v1ListMalwareDetectionArtifactDownloadStatusResponse
+  property_count: 3
+  slug: endor-labs-v1-list-malware-detection-artifact-download-status-response
+- name: v1ListMalwareDetectionAssessmentsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-malware-detection-assessments-response
+- name: v1ListMalwareDetectionIoCsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-malware-detection-io-cs-response
+- name: v1ListMalwareDetectionPackageIoCsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-malware-detection-package-io-cs-response
+- name: v1ListVersionDiffsResponse
+  property_count: 3
+  slug: endor-labs-v1-list-version-diffs-response
+- name: v1MalwareDetectionAnalysisTask
+  property_count: 4
+  slug: endor-labs-v1-malware-detection-analysis-task
+- name: v1MalwareDetectionArtifactDownloadStatus
+  property_count: 4
+  slug: endor-labs-v1-malware-detection-artifact-download-status
+- name: v1MalwareDetectionAssessmentPromotion
+  property_count: 4
+  slug: endor-labs-v1-malware-detection-assessment-promotion
+- name: v1MalwareDetectionAssessment
+  property_count: 4
+  slug: endor-labs-v1-malware-detection-assessment
+- name: v1MalwareDetectionIoC
+  property_count: 4
+  slug: endor-labs-v1-malware-detection-io-c
+- name: v1MalwareDetectionPackageIoC
+  property_count: 4
+  slug: endor-labs-v1-malware-detection-package-io-c
+- name: v1ValidateAPIKeyReq
+  property_count: 5
+  slug: endor-labs-v1-validate-apikey-req
+- name: v1VersionDiff
+  property_count: 4
+  slug: endor-labs-v1-version-diff
+jsonld:
+- class_count: 120
+  name: Endor Labs Context
+  property_count: 297
+  slug: endor-labs-context
 layout: provider
 modified: '2026-06-20'
 name: Endor Labs
 nav: Providers
 network: true
-overview: 'Endor Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 225 APIs, including Agent Audit Log Service API, Agent Catalog Service API, Agent Config Service API, and 222 more. Tagged areas include Security, Software Supply Chain, Software Composition Analysis, Reachability, and AppSec.
+overview: 'Endor Labs publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 232 APIs, including Agent Audit Log Service API, Agent Catalog Service API, Agent Config Service API, and 229 more. Tagged areas include Security, Software Supply Chain, Software Composition Analysis, Reachability, and AppSec.
 
 
-  The Endor Labs catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Endor Labs catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Endor Labs'' developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
+  Endor Labs'' developer surface includes pricing, getting-started guide, API reference, authentication, documentation, engineering blog, and 37 more developer resources.'
 plans:
 - name: Endor Labs Plans Pricing
   plan_count: 2
   slug: endor-labs-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: Endor Labs Rate Limits
   slug: endor-labs-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 103
+  effective_rule_count: 91
   extends:
   - spectral:oas
   name: Endor Labs API Rules
-  rule_count: 62
+  rule_count: 50
   severity_counts:
-    error: 48
+    error: 37
     hint: 0
-    info: 4
+    info: 3
     warn: 10
   slug: endor-labs-rules
 score:
-  band: thin
-  composite: 33.7
+  band: strong
+  composite: 57.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: 1.26
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 23.5
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -1324,47 +2413,50 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 29.67
+    base: 50.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.7
+    uncapped: 57.07
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 45.5
+    artifact_dirs: 36
+    catalog_earned: 66.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.5
+    catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 22.0
   facets:
-    access_clarity: 4.3
-    contract_governance: 13.6
-    contract_quality: 54.5
-    developer_ergonomics: 25.0
-    discoverability: 73.2
-    operational_transparency: 9.5
+    access_clarity: 36.2
+    contract_governance: 22.0
+    contract_quality: 69.1
+    developer_ergonomics: 58.6
+    discoverability: 75.0
+    operational_transparency: 31.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 33.7
+  previous_composite: 35.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 233
+      marker_coverage: 97.0
+      total: 232
+    mcp: unknown
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 23.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 61.1
@@ -1378,6 +2470,12 @@ security:
   name: Endor Labs Domain Security
   slug: endor-labs-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 2
+skills:
+- name: endor-labs-project-lifecycle
+  slug: endor-labs-project-lifecycle
+- name: endor-labs-repository-lifecycle
+  slug: endor-labs-repository-lifecycle
 slug: endor-labs
 tags:
 - Security

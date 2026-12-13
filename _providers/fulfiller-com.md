@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 4.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 artifact_total: 1
 common:
@@ -98,7 +100,7 @@ name: Fulfiller
 nav: Providers
 network: true
 overview: Fulfiller publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Printing, E-Commerce, Marketing, France, and Small Business.
-random_paper: 3
+random_paper: 13
 score:
   band: minimal
   composite: 7.7
@@ -114,7 +116,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 7.74
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -152,13 +154,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/fulfiller-com/fulfiller-com-2026-12-08T211005.png
 security:
 - kind: domain-security
   name: Fulfiller Domain Security

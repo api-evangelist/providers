@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-28'
+  score: 33.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 66
   human_in_the_loop: 0
@@ -56,111 +58,470 @@ apis:
   baseurl_source: declared
   description: Operations for managing render farms
   name: Amazon Deadline Cloud Farms API
+  phrasing_intents:
+  - id: CreateFarm
+    intent: Create a Deadline Cloud farm
+    question: How do I create a farm to organize my render queues and fleets?
+  - id: ListFarms
+    intent: List Deadline Cloud farms
+    question: Which Deadline Cloud farms exist in my account?
+  - id: GetFarm
+    intent: Get a Deadline Cloud farm
+    question: What are the details of one Deadline Cloud farm?
+  - id: UpdateFarm
+    intent: Update a Deadline Cloud farm
+    question: Can I rename an existing farm or change its cost scale factor?
+  - id: DeleteFarm
+    intent: Delete a Deadline Cloud farm
+    question: How do I delete a farm I no longer need?
+  phrasing_ops: 5
   slug: amazon-deadline-cloud-farms-api
 - baseURL: https://deadline.amazonaws.com
   baseurl_source: declared
   description: Operations for managing compute fleets
   name: Amazon Deadline Cloud Fleets API
+  phrasing_intents:
+  - id: CreateFleet
+    intent: Create a fleet
+    question: How do I create a fleet of workers for my farm?
+  - id: ListFleets
+    intent: List fleets in a farm
+    question: Which fleets exist in my Deadline Cloud farm?
+  - id: GetFleet
+    intent: Get a fleet
+    question: What are the details of one fleet in my farm?
+  - id: UpdateFleet
+    intent: Update a fleet
+    question: How do I change the maximum number of workers in a fleet?
+  - id: DeleteFleet
+    intent: Delete a fleet
+    question: How do I delete a fleet I no longer need?
+  phrasing_ops: 5
   slug: amazon-deadline-cloud-fleets-api
 - baseURL: https://deadline.amazonaws.com
   baseurl_source: declared
   description: Operations for managing rendering jobs
   name: Amazon Deadline Cloud Jobs API
+  phrasing_intents:
+  - id: CreateJob
+    intent: Submit a job to a queue
+    question: How do I submit a render job to a Deadline Cloud queue?
+  - id: ListJobs
+    intent: List jobs in a queue
+    question: Which jobs are running in my Deadline Cloud queue?
+  - id: GetJob
+    intent: Get a job's status and details
+    question: What is the current status of a job I submitted?
+  - id: UpdateJob
+    intent: Update a job's priority or lifecycle status
+    question: Can I change a job's priority after it's created?
+  phrasing_ops: 4
   slug: amazon-deadline-cloud-jobs-api
 - baseURL: https://deadline.amazonaws.com
   baseurl_source: declared
   description: Operations for managing job queues within farms
   name: Amazon Deadline Cloud Queues API
+  phrasing_intents:
+  - id: CreateQueue
+    intent: Create a queue on a farm
+    question: How do I create a queue to order jobs on a farm?
+  - id: ListQueues
+    intent: List queues on a farm
+    question: Which queues exist on my Deadline farm?
+  - id: GetQueue
+    intent: Get a queue on a farm
+    question: What are the settings of one queue on my farm?
+  - id: UpdateQueue
+    intent: Update a queue on a farm
+    question: How do I change the scheduling configuration of an existing queue?
+  - id: DeleteQueue
+    intent: Delete a queue and its jobs
+    question: What happens to the jobs in a queue when I delete it?
+  phrasing_ops: 5
   slug: amazon-deadline-cloud-queues-api
 - baseURL: https://deadline.amazonaws.com
   baseurl_source: declared
   description: Operations for managing farm workers
   name: Amazon Deadline Cloud Workers API
+  phrasing_intents:
+  - id: CreateWorker
+    intent: Create a worker in a fleet
+    question: How do I add a new worker to a Deadline Cloud fleet?
+  - id: ListWorkers
+    intent: List workers in a fleet
+    question: Which workers are running in my Deadline Cloud fleet?
+  - id: GetWorker
+    intent: Get a worker
+    question: What host properties and status does a specific worker have?
+  - id: UpdateWorker
+    intent: Update a worker
+    question: Can I change a worker's status or capabilities?
+  - id: DeleteWorker
+    intent: Delete a worker
+    question: How do I remove a worker from a fleet?
+  phrasing_ops: 5
   slug: amazon-deadline-cloud-workers-api
 - baseURL: https://deadline.amazonaws.com
   baseurl_source: declared
   description: The Deadline Cloud Budgets API from Amazon Deadline Cloud — 2 operation(s) for deadline cloud budgets.
   name: Amazon Deadline Cloud Deadline Cloud Budgets API
+  phrasing_intents:
+  - id: CreateBudget
+    intent: Create a farm budget
+    question: How do I cap spending on a Deadline farm?
+  - id: ListBudgets
+    intent: List a farm's budgets
+    question: Which budgets are set on my Deadline farm?
+  - id: GetBudget
+    intent: Get a farm budget
+    question: What are the settings of one budget?
+  - id: UpdateBudget
+    intent: Update a farm budget
+    question: Can I raise the spending limit on an existing budget?
+  - id: DeleteBudget
+    intent: Delete a farm budget
+    question: How do I remove a budget from a farm?
+  phrasing_ops: 5
   slug: amazon-deadline-cloud-budgets-api
 - baseURL: https://deadline.amazonaws.com
   baseurl_source: declared
   description: The Deadline Cloud Environments API from Amazon Deadline Cloud — 2 operation(s) for deadline cloud environments.
   name: Amazon Deadline Cloud Deadline Cloud Environments API
+  phrasing_intents:
+  - id: CreateQueueEnvironment
+    intent: Create an environment for a queue
+    question: How do I define how jobs in a queue run by creating an environment?
+  - id: ListQueueEnvironments
+    intent: List the environments a queue runs on
+    question: Which environments is a Deadline queue configured to run on?
+  - id: DeleteQueueEnvironment
+    intent: Delete a queue environment
+    question: How do I remove an environment from a queue?
+  - id: GetQueueEnvironment
+    intent: Get a queue environment
+    question: What priority and template does a specific queue environment have?
+  - id: UpdateQueueEnvironment
+    intent: Update a queue environment
+    question: Can I change the priority of an existing queue environment?
+  phrasing_ops: 5
   slug: amazon-deadline-cloud-environments-api
 - baseURL: https://deadline.amazonaws.com
   baseurl_source: declared
   description: The Deadline Cloud License Endpoints API from Amazon Deadline Cloud — 2 operation(s) for deadline cloud license endpoints.
   name: Amazon Deadline Cloud Deadline Cloud License Endpoints API
+  phrasing_intents:
+  - id: CreateLicenseEndpoint
+    intent: Create a license endpoint
+    question: How do I integrate a licensed software license into Deadline Cloud?
+  - id: ListLicenseEndpoints
+    intent: List license endpoints
+    question: Which license endpoints exist in my Deadline Cloud account?
+  - id: GetLicenseEndpoint
+    intent: Get a license endpoint
+    question: What VPC, subnets and security groups does a specific license endpoint use?
+  - id: DeleteLicenseEndpoint
+    intent: Delete a license endpoint
+    question: How do I remove a license endpoint I no longer use?
+  phrasing_ops: 4
   slug: amazon-deadline-cloud-license-endpoints-api
 - baseURL: https://deadline.amazonaws.com
   baseurl_source: declared
   description: The Deadline Cloud Limits API from Amazon Deadline Cloud — 2 operation(s) for deadline cloud limits.
   name: Amazon Deadline Cloud Deadline Cloud Limits API
+  phrasing_intents:
+  - id: CreateLimit
+    intent: Create a resource limit
+    question: How do I cap how many floating licenses a farm can use?
+  - id: ListLimits
+    intent: List resource limits on a farm
+    question: What resource limits are defined on my Deadline farm?
+  - id: DeleteLimit
+    intent: Delete a farm limit
+    question: How do I remove a limit from a Deadline farm?
+  - id: GetLimit
+    intent: Get a resource limit
+    question: What is the maximum count of a specific limit?
+  - id: UpdateLimit
+    intent: Update a resource limit
+    question: Can I raise the maximum count of an existing limit?
+  phrasing_ops: 5
   slug: amazon-deadline-cloud-limits-api
 - baseURL: https://deadline.amazonaws.com
   baseurl_source: declared
   description: The Deadline Cloud Members API from Amazon Deadline Cloud — 8 operation(s) for deadline cloud members.
   name: Amazon Deadline Cloud Deadline Cloud Members API
+  phrasing_intents:
+  - id: AssociateMemberToFarm
+    intent: Assign a membership level to a farm member
+    question: How do I give a user a membership level on a Deadline farm?
+  - id: DisassociateMemberFromFarm
+    intent: Remove a member from a farm
+    question: How do I take a user off a Deadline farm?
+  - id: ListFarmMembers
+    intent: List the members of a farm
+    question: Who are the members of a Deadline farm?
+  - id: AssociateMemberToFleet
+    intent: Assign a membership level to a fleet member
+    question: How do I give a user a membership level on a fleet?
+  - id: DisassociateMemberFromFleet
+    intent: Remove a member from a fleet
+    question: How do I take a user off a fleet?
+  - id: ListFleetMembers
+    intent: List the members of a fleet
+    question: Who are the members of a fleet?
+  - id: AssociateMemberToQueue
+    intent: Assign a membership level to a queue member
+    question: How do I give a user a membership level on a queue?
+  - id: DisassociateMemberFromQueue
+    intent: Remove a member from a queue
+    question: How do I take a user off a queue?
+  phrasing_ops: 12
   slug: amazon-deadline-cloud-members-api
 - baseURL: https://deadline.amazonaws.com
   baseurl_source: declared
   description: The Deadline Cloud Metered Products API from Amazon Deadline Cloud — 3 operation(s) for deadline cloud metered products.
   name: Amazon Deadline Cloud Deadline Cloud Metered Products API
+  phrasing_intents:
+  - id: ListAvailableMeteredProducts
+    intent: List metered products available for licensing
+    question: Which metered products can I license against a license endpoint?
+  - id: DeleteMeteredProduct
+    intent: Remove a metered product from a license endpoint
+    question: How do I stop a license endpoint from billing for a metered product?
+  - id: PutMeteredProduct
+    intent: Add a metered product to a license endpoint
+    question: How do I make a metered product available to a license endpoint?
+  - id: ListMeteredProducts
+    intent: List metered products on a license endpoint
+    question: Which metered products are attached to a license endpoint?
+  phrasing_ops: 4
   slug: amazon-deadline-cloud-metered-products-api
 - baseURL: https://deadline.amazonaws.com
   baseurl_source: declared
   description: The Deadline Cloud Monitors API from Amazon Deadline Cloud — 2 operation(s) for deadline cloud monitors.
   name: Amazon Deadline Cloud Deadline Cloud Monitors API
+  phrasing_intents:
+  - id: CreateMonitor
+    intent: Create a Deadline Cloud monitor
+    question: How do I create a monitor to track my Deadline Cloud farms and queues?
+  - id: ListMonitors
+    intent: List Deadline Cloud monitors
+    question: Which Deadline Cloud monitors have I created?
+  - id: GetMonitor
+    intent: Get a Deadline Cloud monitor
+    question: What subdomain and role does a particular monitor use?
+  - id: UpdateMonitor
+    intent: Update a Deadline Cloud monitor
+    question: Can I change the subdomain of an existing monitor?
+  - id: DeleteMonitor
+    intent: Delete a Deadline Cloud monitor
+    question: How do I remove a monitor I no longer need?
+  phrasing_ops: 5
   slug: amazon-deadline-cloud-monitors-api
 - baseURL: https://deadline.amazonaws.com
   baseurl_source: declared
   description: The Deadline Cloud Operations API from Amazon Deadline Cloud — 24 operation(s) for deadline cloud operations.
   name: Amazon Deadline Cloud Deadline Cloud Operations API
+  phrasing_intents:
+  - id: BatchGetJob
+    intent: Get several jobs in one request
+    question: Can I fetch a batch of jobs with one call instead of one per job?
+  - id: BatchGetSession
+    intent: Get several sessions in one request
+    question: Is there a batch call to fetch multiple sessions together?
+  - id: BatchGetSessionAction
+    intent: Get several session actions in one request
+    question: Can I fetch a batch of session actions in a single call?
+  - id: BatchGetStep
+    intent: Get several steps in one request
+    question: Can I fetch multiple steps in a single batch request?
+  - id: BatchGetTask
+    intent: Get several tasks in one request
+    question: Can I fetch a batch of tasks with one call?
+  - id: BatchGetWorker
+    intent: Look up several workers at once
+    question: How do I fetch details for a batch of workers in one request?
+  - id: BatchUpdateJob
+    intent: Update several jobs in one request
+    question: Can I update multiple jobs in a single request?
+  - id: BatchUpdateTask
+    intent: Update several tasks in one request
+    question: Can I update multiple tasks in a single request?
+  phrasing_ops: 26
   slug: amazon-deadline-cloud-operations-api
 - baseURL: https://deadline.amazonaws.com
   baseurl_source: declared
   description: The Deadline Cloud Queue Fleet Associations API from Amazon Deadline Cloud — 2 operation(s) for deadline cloud queue fleet associations.
   name: Amazon Deadline Cloud Deadline Cloud Queue Fleet Associations API
+  phrasing_intents:
+  - id: CreateQueueFleetAssociation
+    intent: Attach a fleet to a queue
+    question: How do I attach a fleet to a Deadline queue?
+  - id: ListQueueFleetAssociations
+    intent: List which fleets a queue is associated with
+    question: Which fleets are attached to a Deadline queue?
+  - id: DeleteQueueFleetAssociation
+    intent: Detach a fleet from a queue
+    question: How do I detach a fleet from a Deadline queue?
+  - id: GetQueueFleetAssociation
+    intent: Get a queue-fleet association
+    question: Is a particular fleet attached to a queue?
+  - id: UpdateQueueFleetAssociation
+    intent: Change a queue-fleet association's status
+    question: Can I change the status of a queue-fleet association?
+  phrasing_ops: 5
   slug: amazon-deadline-cloud-queue-fleet-associations-api
 - baseURL: https://deadline.amazonaws.com
   baseurl_source: declared
   description: The Deadline Cloud Queue Limit Associations API from Amazon Deadline Cloud — 2 operation(s) for deadline cloud queue limit associations.
   name: Amazon Deadline Cloud Deadline Cloud Queue Limit Associations API
+  phrasing_intents:
+  - id: CreateQueueLimitAssociation
+    intent: Associate a limit with a queue
+    question: How do I cap the number of workers a queue can use?
+  - id: ListQueueLimitAssociations
+    intent: List queue-to-limit associations in a farm
+    question: Which limits are associated with each queue in my Deadline farm?
+  - id: DeleteQueueLimitAssociation
+    intent: Remove a queue-to-limit association
+    question: How do I stop a limit from applying to a queue?
+  - id: GetQueueLimitAssociation
+    intent: Get a queue-to-limit association
+    question: What status is a particular queue's limit association in?
+  - id: UpdateQueueLimitAssociation
+    intent: Stop a queue's limit usage
+    question: How do I stop a limit from being used on a queue?
+  phrasing_ops: 5
   slug: amazon-deadline-cloud-queue-limit-associations-api
 - baseURL: https://deadline.amazonaws.com
   baseurl_source: declared
   description: The Deadline Cloud Search API from Amazon Deadline Cloud — 4 operation(s) for deadline cloud search.
   name: Amazon Deadline Cloud Deadline Cloud Search API
+  phrasing_intents:
+  - id: SearchJobs
+    intent: Search jobs in a Deadline farm
+    question: How do I find jobs in a Deadline farm that match a queue?
+  - id: SearchSteps
+    intent: Search steps in a Deadline farm
+    question: How do I find steps for a particular job in a farm?
+  - id: SearchTasks
+    intent: Search tasks in a Deadline farm
+    question: How do I find tasks in a Deadline farm?
+  - id: SearchWorkers
+    intent: Search workers in a Deadline farm
+    question: How do I find workers in a Deadline farm?
+  phrasing_ops: 4
   slug: amazon-deadline-cloud-search-api
 - baseURL: https://deadline.amazonaws.com
   baseurl_source: declared
   description: The Deadline Cloud Sessions API from Amazon Deadline Cloud — 3 operation(s) for deadline cloud sessions.
   name: Amazon Deadline Cloud Deadline Cloud Sessions API
+  phrasing_intents:
+  - id: ListSessionsForWorker
+    intent: List a worker's sessions
+    question: Which sessions has a particular worker run on a farm?
+  - id: GetSession
+    intent: Get a job session
+    question: What is the status of a specific session on a job?
+  - id: UpdateSession
+    intent: Change a session's lifecycle status
+    question: How do I change the lifecycle status of a session?
+  - id: ListSessions
+    intent: List a job's sessions
+    question: Which sessions belong to a particular job?
+  phrasing_ops: 4
   slug: amazon-deadline-cloud-sessions-api
 - baseURL: https://deadline.amazonaws.com
   baseurl_source: declared
   description: The Deadline Cloud Steps API from Amazon Deadline Cloud — 2 operation(s) for deadline cloud steps.
   name: Amazon Deadline Cloud Deadline Cloud Steps API
+  phrasing_intents:
+  - id: GetStep
+    intent: Get one step of a job
+    question: What is the status of a single step in a Deadline job?
+  - id: UpdateStep
+    intent: Set all tasks of a step to a status
+    question: How do I mark every task in a step as succeeded or failed?
+  - id: ListSteps
+    intent: List steps of a job
+    question: Which steps make up a Deadline job?
+  phrasing_ops: 3
   slug: amazon-deadline-cloud-steps-api
 - baseURL: https://deadline.amazonaws.com
   baseurl_source: declared
   description: The Deadline Cloud Storage Profiles API from Amazon Deadline Cloud — 4 operation(s) for deadline cloud storage profiles.
   name: Amazon Deadline Cloud Deadline Cloud Storage Profiles API
+  phrasing_intents:
+  - id: CreateStorageProfile
+    intent: Create a storage profile for a farm
+    question: How do I add a storage profile that maps file paths to a farm?
+  - id: ListStorageProfiles
+    intent: List storage profiles on a farm
+    question: Which storage profiles are configured on my Deadline farm?
+  - id: DeleteStorageProfile
+    intent: Delete a storage profile
+    question: How do I remove a storage profile from a farm?
+  - id: GetStorageProfile
+    intent: Get a storage profile
+    question: What OS family and file paths does a storage profile use?
+  - id: UpdateStorageProfile
+    intent: Update a storage profile
+    question: Can I change the OS family of an existing storage profile?
+  - id: GetStorageProfileForQueue
+    intent: Get a storage profile assigned to a queue
+    question: Which storage profile is attached to a specific queue?
+  - id: ListStorageProfilesForQueue
+    intent: List storage profiles assigned to a queue
+    question: What storage profiles are attached to a queue?
+  phrasing_ops: 7
   slug: amazon-deadline-cloud-storage-profiles-api
 - baseURL: https://deadline.amazonaws.com
   baseurl_source: declared
   description: The Deadline Cloud Tags API from Amazon Deadline Cloud — 1 operation(s) for deadline cloud tags.
   name: Amazon Deadline Cloud Deadline Cloud Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a Deadline resource
+    question: What tags are applied to a Deadline Cloud resource?
+  - id: TagResource
+    intent: Tag a Deadline resource
+    question: How do I add tags to a Deadline Cloud resource?
+  - id: UntagResource
+    intent: Remove tags from a Deadline resource
+    question: How do I remove a tag from a Deadline Cloud resource?
+  phrasing_ops: 3
   slug: amazon-deadline-cloud-tags-api
 - baseURL: https://deadline.amazonaws.com
   baseurl_source: declared
   description: The Deadline Cloud Tasks API from Amazon Deadline Cloud — 2 operation(s) for deadline cloud tasks.
   name: Amazon Deadline Cloud Deadline Cloud Tasks API
+  phrasing_intents:
+  - id: GetTask
+    intent: Get a task in a step
+    question: What is the status of a specific task in a Deadline job step?
+  - id: UpdateTask
+    intent: Set a task's run status
+    question: How do I mark a task as running or failed?
+  - id: ListTasks
+    intent: List tasks in a step
+    question: Which tasks are in a particular step of a job?
+  phrasing_ops: 3
   slug: amazon-deadline-cloud-tasks-api
 - baseURL: https://deadline.amazonaws.com
   baseurl_source: declared
   description: The Deadline Cloud Volumes API from Amazon Deadline Cloud — 2 operation(s) for deadline cloud volumes.
   name: Amazon Deadline Cloud Deadline Cloud Volumes API
+  phrasing_intents:
+  - id: GetVolume
+    intent: Get a persistent volume
+    question: How do I look up one persistent volume in a Deadline fleet?
+  - id: DeleteVolume
+    intent: Delete a persistent volume
+    question: How do I remove a persistent volume from a Deadline fleet?
+  - id: ListVolumes
+    intent: List persistent volumes in a fleet
+    question: Which persistent volumes exist in a Deadline fleet?
+  phrasing_ops: 3
   slug: amazon-deadline-cloud-volumes-api
 artifact_total: 232
 collections:
@@ -430,6 +791,18 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/amazon-deadline-cloud-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/aws-deadline/deadline-cloud-worker-agent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/aws-deadline/deadline-cloud
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/aws-deadline/deadline-cloud-samples
 created: '2026-03-16'
 description: Amazon Deadline Cloud is a fully managed render farm service that makes it easy to set up, deploy, and scale rendering workloads in AWS. It supports popular rendering and simulation applications, providing tools to submit, track, and manage rendering jobs at scale without managing infrastructure.
 examples:
@@ -1022,12 +1395,12 @@ overview: 'Amazon Deadline Cloud is listed with 22 APIs on the [APIs.io](https:/
   The Amazon Deadline Cloud catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Deadline Cloud''s developer surface includes getting-started guide, CLI, sandbox, pricing, authentication, developer portal, documentation, and 43 more developer resources.'
+  Amazon Deadline Cloud''s developer surface includes getting-started guide, CLI, sandbox, pricing, authentication, developer portal, documentation, and 46 more developer resources.'
 plans:
 - name: Amazon Deadline Cloud Plans Pricing
   plan_count: 6
   slug: amazon-deadline-cloud-plans-pricing
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 5
   name: Amazon Deadline Cloud Rate Limits
@@ -1070,7 +1443,7 @@ rules:
   slug: amazon-deadline-cloud-spectral-rules
 score:
   band: exemplar
-  composite: 69.8
+  composite: 73.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1085,22 +1458,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 67.48
+    base: 71.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.81
+    uncapped: 73.45
   coverage:
-    artifact_dirs: 44
-    catalog_earned: 84.0
+    artifact_dirs: 45
+    catalog_earned: 79.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 31.0
+    catalog_gap: 35.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.6
   facets:
     access_clarity: 97.9
-    contract_governance: 31.8
-    contract_quality: 81.5
-    developer_ergonomics: 51.2
+    contract_governance: 18.2
+    contract_quality: 81.8
+    developer_ergonomics: 77.2
     discoverability: 88.3
     operational_transparency: 35.7
   previous_composite: 69.8
@@ -1110,8 +1483,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 95.7
-      total: 23
+      marker_coverage: 100.0
+      total: 22
     mcp: first-party
   regulatory:
     applies: true
@@ -1119,8 +1492,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

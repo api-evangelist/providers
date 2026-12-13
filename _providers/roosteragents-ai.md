@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-28'
+  score: 33.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -75,6 +77,11 @@ apis:
   slug: roosteragents-ai-scan-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/roosteragents-ai/capabilities/roosteragents-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/roosteragents-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/roosteragents-ai/agentic-access/roosteragents-ai-agentic-access.yml
   title: ''
@@ -223,6 +230,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/roosteragents-ai-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://roosteragents.ai/.well-known/agent-skills/index.json
 created: '2026-10-29'
 description: 'Rooster Agents builds and runs the AI marketing machine behind MON$TER MONEY ambassadors and the Data Kings & Queens, enabling businesses to become the #1 name in their market for monetizing data. The platform automates, optimizes, and outperforms marketing efforts through 25 AI agents managed by Rudy, requiring no dashboard interaction.'
 image: https://roosteragents.ai/uploads/og-card-v1.png
@@ -241,12 +252,12 @@ overview: 'roosteragents-ai publishes 1 API contract, indexed on the [APIs.io](h
   The roosteragents-ai catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  roosteragents-ai''s developer surface includes support, pricing, authentication, documentation, API reference, getting-started guide, engineering blog, and 25 more developer resources.'
+  roosteragents-ai''s developer surface includes support, pricing, authentication, documentation, API reference, getting-started guide, engineering blog, and 27 more developer resources.'
 plans:
 - name: roosteragents-ai Plans Pricing
   plan_count: 2
   slug: roosteragents-ai-plans-pricing
-random_paper: 7
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -262,7 +273,7 @@ rules:
   slug: roosteragents-ai-rules
 score:
   band: developing
-  composite: 50.5
+  composite: 50.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -277,22 +288,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.27
+    base: 48.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.53
+    uncapped: 50.23
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 55.3
-    developer_ergonomics: 63.6
+    developer_ergonomics: 62.1
     discoverability: 86.7
     operational_transparency: 9.5
   needs_work:
@@ -318,8 +329,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

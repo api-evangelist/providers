@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 40.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API documentation for Immopix AI services
@@ -54,6 +56,11 @@ apis:
   slug: immopix-ai-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/immopix-ai/capabilities/immopix-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/immopix-ai-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/immopix-ai/rate-limits/immopix-ai-rate-limits.yml
   title: ''
@@ -192,12 +199,12 @@ overview: 'Immopix is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The Immopix catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Immopix''s developer surface includes pricing, documentation, engineering blog, and 17 more developer resources.'
+  Immopix''s developer surface includes pricing, documentation, engineering blog, and 18 more developer resources.'
 plans:
 - name: Immopix Plans Pricing
   plan_count: 4
   slug: immopix-ai-plans-pricing
-random_paper: 4
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: Immopix Rate Limits
@@ -226,11 +233,11 @@ score:
       mean: 15.1
       score: 24.5
       weight: 0.15
-    base: 33.64
+    base: 33.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.05
+    uncapped: 34.99
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 67.8
     catalog_earned_first_party: 20.0
     catalog_gap: 47.3
@@ -241,7 +248,7 @@ score:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 27.4
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 57.1
     operational_transparency: 28.6
   previous_composite: 35.0
@@ -259,13 +266,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/immopix-ai/immopix-ai-2026-12-08T220149.png
 security:
 - kind: domain-security
   name: Immopix Domain Security

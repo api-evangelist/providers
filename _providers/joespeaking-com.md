@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: platform
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 11.4
-  scored_at: '2026-11-28'
+  score: 10.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -153,7 +155,7 @@ overview: 'Joe Speaking is listed with 1 API on the [APIs.io](https://apis.io/) 
 
 
   Joe Speaking''s developer surface includes support, changelog, and 16 more developer resources.'
-random_paper: 24
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -178,11 +180,11 @@ score:
       mean: 18.4
       score: 11.8
       weight: 0.15
-    base: 21.69
+    base: 21.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.7
+    uncapped: 20.68
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
@@ -193,7 +195,7 @@ score:
     access_clarity: 17.0
     contract_governance: 35.6
     contract_quality: 0.0
-    developer_ergonomics: 6.5
+    developer_ergonomics: 6.4
     discoverability: 83.9
     operational_transparency: 33.3
   previous_composite: 20.7
@@ -214,13 +216,14 @@ score:
     regime: Education & Research
     regime_id: education
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/joespeaking-com/joespeaking-com-2026-12-08T221938.png
 security:
 - kind: domain-security
   name: Joe Speaking Domain Security

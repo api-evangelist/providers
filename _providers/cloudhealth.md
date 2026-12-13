@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.5
-  scored_at: '2026-11-28'
+  score: 43.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -65,26 +67,66 @@ apis:
   baseurl_source: declared
   description: AWS account configuration management.
   name: CloudHealth AWS Accounts API
+  phrasing_intents:
+  - id: listAwsAccounts
+    intent: List enabled AWS accounts
+    question: Which AWS accounts are connected to CloudHealth?
+  - id: enableAwsAccount
+    intent: Enable an AWS account
+    question: How do I connect a new AWS account to CloudHealth?
+  - id: getAwsAccount
+    intent: Get an AWS account
+    question: What are the details of one AWS account?
+  - id: updateAwsAccount
+    intent: Update an AWS account
+    question: Can I change the settings of an existing AWS account?
+  - id: deleteAwsAccount
+    intent: Remove an AWS account
+    question: How do I disconnect an AWS account from CloudHealth?
+  phrasing_ops: 5
   slug: cloudhealth-aws-accounts-api
 - baseURL: https://chapi.cloudhealthtech.com
   baseurl_source: declared
   description: Perspective (grouping) management.
   name: CloudHealth Perspectives API
+  phrasing_intents:
+  - id: listPerspectives
+    intent: List my perspectives
+    question: Which perspectives have I created?
+  - id: createPerspective
+    intent: Create a perspective
+    question: How do I create a new perspective?
+  phrasing_ops: 2
   slug: cloudhealth-perspectives-api
 - baseURL: https://chapi.cloudhealthtech.com
   baseurl_source: declared
   description: OLAP cost and usage reports.
   name: CloudHealth Reports API
+  phrasing_intents:
+  - id: costHistoryReport
+    intent: Get cost history over time
+    question: How has my cloud spend trended over time?
+  phrasing_ops: 1
   slug: cloudhealth-reports-api
 - baseURL: https://chapi.cloudhealthtech.com
   baseurl_source: declared
   description: Asset search.
   name: CloudHealth Search API
+  phrasing_intents:
+  - id: searchAssets
+    intent: Search cloud assets
+    question: How do I find cloud assets by name?
+  phrasing_ops: 1
   slug: cloudhealth-search-api
 - baseURL: https://chapi.cloudhealthtech.com
   baseurl_source: declared
   description: Single sign-on configuration.
   name: CloudHealth SSO API
+  phrasing_intents:
+  - id: getSsoConfiguration
+    intent: Get the SSO configuration
+    question: What SSO settings are configured for single sign-on?
+  phrasing_ops: 1
   slug: cloudhealth-sso-api
 - description: The CloudHealth Platform REST API programmatically retrieves and manages data from the CloudHealth Platform — AWS/Azure/GCP accounts, assets, perspectives, billing rules, metrics, OLAP reports, polici
   name: CloudHealth Platform API
@@ -353,7 +395,7 @@ plans:
 - name: CloudHealth Price Estimates
   plan_count: 0
   slug: cloudhealth-price-estimates
-random_paper: 21
+random_paper: 17
 rate_limits:
 - limit_count: 4
   name: CloudHealth Rate Limits
@@ -378,7 +420,7 @@ scopes:
   summary_line: 4 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 61.7
+  composite: 61.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -393,9 +435,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.56
+    base: 59.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.73
+    uncapped: 61.55
   coverage:
     artifact_dirs: 39
     catalog_earned: 86.0
@@ -403,15 +445,15 @@ score:
     catalog_gap: 29.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: -0.1
   facets:
     access_clarity: 68.1
     contract_governance: 33.3
     contract_quality: 72.9
-    developer_ergonomics: 39.3
+    developer_ergonomics: 38.4
     discoverability: 75.0
     operational_transparency: 64.3
-  previous_composite: 62.1
+  previous_composite: 61.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -428,8 +470,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.6
-  scored_at: '2026-11-28'
+  score: 34.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -67,97 +69,192 @@ apis:
   baseurl_source: declared
   description: The cited-availability API from MERCURY — 1 operation(s) for cited-availability.
   name: MERCURY Cited Availability API
+  phrasing_intents:
+  - id: buy_cited_availability
+    intent: Probe an endpoint for uptime and response time
+    question: Is a given URL up and responding right now?
+  phrasing_ops: 1
   slug: mercury-hq-com-cited-availability-api
 - baseURL: https://network.mercury-hq.com
   baseurl_source: declared
   description: The cited-batch API from MERCURY — 1 operation(s) for cited-batch.
   name: MERCURY Cited Batch API
+  phrasing_intents:
+  - id: buy_cited_batch
+    intent: Buy a cited batch snapshot
+    question: How do I get a tamper-evident snapshot of a set of web pages?
+  phrasing_ops: 1
   slug: mercury-hq-com-cited-batch-api
 - baseURL: https://network.mercury-hq.com
   baseurl_source: declared
   description: The cited-diff API from MERCURY — 1 operation(s) for cited-diff.
   name: MERCURY Cited Diff API
+  phrasing_intents:
+  - id: buy_cited_diff
+    intent: Get a signed change proof for a web page
+    question: Has a page changed since my last fetch?
+  phrasing_ops: 1
   slug: mercury-hq-com-cited-diff-api
 - baseURL: https://network.mercury-hq.com
   baseurl_source: declared
   description: The cited-dns API from MERCURY — 1 operation(s) for cited-dns.
   name: MERCURY Cited Dns API
+  phrasing_intents:
+  - id: buy_cited_dns
+    intent: Buy a cited DNS snapshot
+    question: Can I get a timestamped DNS snapshot of a domain?
+  phrasing_ops: 1
   slug: mercury-hq-com-cited-dns-api
 - baseURL: https://network.mercury-hq.com
   baseurl_source: declared
   description: The cited-feed API from MERCURY — 1 operation(s) for cited-feed.
   name: MERCURY Cited Feed API
+  phrasing_intents:
+  - id: buy_cited_feed
+    intent: Get a normalized feed of cited items
+    question: How do I get a normalized list of cited items from an RSS or Atom feed?
+  phrasing_ops: 1
   slug: mercury-hq-com-cited-feed-api
 - baseURL: https://network.mercury-hq.com
   baseurl_source: declared
   description: The cited-headers API from MERCURY — 1 operation(s) for cited-headers.
   name: MERCURY Cited Headers API
+  phrasing_intents:
+  - id: buy_cited_headers
+    intent: Audit a page's security headers
+    question: Does my site pass the security headers audit?
+  phrasing_ops: 1
   slug: mercury-hq-com-cited-headers-api
 - baseURL: https://network.mercury-hq.com
   baseurl_source: declared
   description: The cited-links API from MERCURY — 1 operation(s) for cited-links.
   name: MERCURY Cited Links API
+  phrasing_intents:
+  - id: buy_cited_links
+    intent: Map the cited links on a page
+    question: Which links does a page cite, and are they internal or external?
+  phrasing_ops: 1
   slug: mercury-hq-com-cited-links-api
 - baseURL: https://network.mercury-hq.com
   baseurl_source: declared
   description: The cited-markdown API from MERCURY — 1 operation(s) for cited-markdown.
   name: MERCURY Cited Markdown API
+  phrasing_intents:
+  - id: buy_cited_markdown
+    intent: Get clean markdown with a provenance receipt
+    question: Can I turn a web page into clean markdown with a signed receipt?
+  phrasing_ops: 1
   slug: mercury-hq-com-cited-markdown-api
 - baseURL: https://network.mercury-hq.com
   baseurl_source: declared
   description: The cited-metadata API from MERCURY — 1 operation(s) for cited-metadata.
   name: MERCURY Cited Metadata API
+  phrasing_intents:
+  - id: buy_cited_metadata
+    intent: Get the cited metadata record for a URL
+    question: What social and SEO metadata does a page cite?
+  phrasing_ops: 1
   slug: mercury-hq-com-cited-metadata-api
 - baseURL: https://network.mercury-hq.com
   baseurl_source: declared
   description: The cited-readability API from MERCURY — 1 operation(s) for cited-readability.
   name: MERCURY Cited Readability API
+  phrasing_intents:
+  - id: buy_cited_readability
+    intent: Clean and cite an article
+    question: How do I get a clean version of a web article with its provenance pin?
+  phrasing_ops: 1
   slug: mercury-hq-com-cited-readability-api
 - baseURL: https://network.mercury-hq.com
   baseurl_source: declared
   description: The cited-redirect API from MERCURY — 1 operation(s) for cited-redirect.
   name: MERCURY Cited Redirect API
+  phrasing_intents:
+  - id: buy_cited_redirect
+    intent: Resolve a link's redirect chain
+    question: Where does a shortlink actually land after all its redirects?
+  phrasing_ops: 1
   slug: mercury-hq-com-cited-redirect-api
 - baseURL: https://network.mercury-hq.com
   baseurl_source: declared
   description: The cited-sitemap API from MERCURY — 1 operation(s) for cited-sitemap.
   name: MERCURY Cited Sitemap API
+  phrasing_intents:
+  - id: buy_cited_sitemap
+    intent: Get a signed snapshot of a site's published sitemap
+    question: How do I get a signed list of every published URL on a site?
+  phrasing_ops: 1
   slug: mercury-hq-com-cited-sitemap-api
 - baseURL: https://network.mercury-hq.com
   baseurl_source: declared
   conformant_ops: 0
   description: The data API from MERCURY — 1 operation(s) for data.
   name: MERCURY Data API
+  phrasing_intents:
+  - id: buy_signal
+    intent: Read a sample MERCURY signal
+    question: Can I read a sample MERCURY signal without paying?
+  phrasing_ops: 1
   slug: mercury-hq-com-data-api
 - baseURL: https://network.mercury-hq.com
   baseurl_source: declared
   description: The html-table-extraction API from MERCURY — 1 operation(s) for html-table-extraction.
   name: MERCURY Html Table Extraction API
+  phrasing_intents:
+  - id: buy_cited_table
+    intent: Extract tables from a web page into JSON and CSV
+    question: How do I turn a page's HTML table into typed JSON rows?
+  phrasing_ops: 1
   slug: mercury-hq-com-html-table-extraction-api
 - baseURL: https://network.mercury-hq.com
   baseurl_source: declared
   description: The json-schema-validation API from MERCURY — 1 operation(s) for json-schema-validation.
   name: MERCURY JSON Schema Validation API
+  phrasing_intents:
+  - id: buy_cited_validate
+    intent: Validate an API response against a JSON Schema
+    question: How do I check whether an API's JSON response matches a schema?
+  phrasing_ops: 1
   slug: mercury-hq-com-json-schema-validation-api
 - baseURL: https://network.mercury-hq.com
   baseurl_source: declared
   description: The notarize API from MERCURY — 1 operation(s) for notarize.
   name: MERCURY Notarize API
+  phrasing_intents:
+  - id: buy_cited_notarize
+    intent: Notarize content with a signed timestamp receipt
+    question: How do I get a signed receipt proving a document existed at a certain time?
+  phrasing_ops: 1
   slug: mercury-hq-com-notarize-api
 - baseURL: https://network.mercury-hq.com
   baseurl_source: declared
   description: The robots-txt API from MERCURY — 1 operation(s) for robots-txt.
   name: MERCURY Robots Txt API
+  phrasing_intents:
+  - id: buy_cited_robots
+    intent: Audit a domain's AI crawler policy
+    question: Is this site allowing GPTBot or ClaudeBot to crawl it?
+  phrasing_ops: 1
   slug: mercury-hq-com-robots-txt-api
 - baseURL: https://network.mercury-hq.com
   baseurl_source: declared
   description: The structured-data-extraction API from MERCURY — 1 operation(s) for structured-data-extraction.
   name: MERCURY Structured Data Extraction API
+  phrasing_intents:
+  - id: buy_extract
+    intent: Extract structured data from a web page
+    question: How do I turn a product page into typed JSON for an agent?
+  phrasing_ops: 1
   slug: mercury-hq-com-structured-data-extraction-api
 - baseURL: https://network.mercury-hq.com
   baseurl_source: declared
   description: The verifiable-web-fetch API from MERCURY — 1 operation(s) for verifiable-web-fetch.
   name: MERCURY Verifiable Web Fetch API
+  phrasing_intents:
+  - id: buy_web_fetch
+    intent: Read a web page with a signed provenance receipt
+    question: Can my agent read a web page and prove it came from the right URL?
+  phrasing_ops: 1
   slug: mercury-hq-com-verifiable-web-fetch-api
 artifact_total: 36
 common:
@@ -380,7 +477,7 @@ plans:
 - name: MERCURY Price Estimates
   plan_count: 0
   slug: mercury-hq-com-price-estimates
-random_paper: 23
+random_paper: 1
 rate_limits:
 - limit_count: 6
   name: MERCURY Rate Limits
@@ -400,18 +497,18 @@ rules:
   slug: mercury-hq-com-rules
 score:
   band: strong
-  composite: 63.9
+  composite: 54.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.58
+      contribution: 1.08
       facet: regulatory
       mean: 19.5
-      score: 30.0
+      score: 26.7
       weight: 0.15
-    base: 62.37
+    base: 53.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.95
+    uncapped: 54.3
   coverage:
     artifact_dirs: 37
     catalog_earned: 68.5
@@ -419,20 +516,20 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -9.6
   facets:
-    access_clarity: 87.2
+    access_clarity: 69.1
     contract_governance: 31.8
-    contract_quality: 56.1
-    developer_ergonomics: 58.9
+    contract_quality: 52.4
+    developer_ergonomics: 39.0
     discoverability: 85.0
-    operational_transparency: 52.4
+    operational_transparency: 47.6
   previous_composite: 63.9
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 100.0
+      callable: 0.0
       derived: 0
       marker_coverage: 100.0
       total: 19
@@ -443,10 +540,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 30.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 26.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

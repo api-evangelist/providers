@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,69 +46,219 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.8
-  scored_at: '2026-11-28'
+  score: 50.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.introvoke.com/api/v1
   baseurl_source: declared
   description: The Analytics API from Sequel — 2 operation(s) for analytics.
   name: Sequel Analytics API
+  phrasing_intents:
+  - id: live-video-watched-over-time
+    intent: Get concurrent viewers per minute of a live event
+    question: How many people watched a live event at each minute?
+  - id: participant-list-with-engaged-minutes
+    intent: List participants by engaged minutes
+    question: Who engaged the most with a live event?
+  phrasing_ops: 2
   slug: sequel-analytics-api
 - baseURL: https://api.introvoke.com/api/v1
   baseurl_source: declared
   description: The Client API from Sequel — 2 operation(s) for client.
   name: Sequel Client API
+  phrasing_intents:
+  - id: remove-simulive-event
+    intent: Remove Simulive from an event
+    question: How do I take the Simulive video off an event?
+  - id: set-event-simulive
+    intent: Set Simulive for an event
+    question: How do I make an event go live with Simulive?
+  phrasing_ops: 2
   slug: sequel-client-api
 - baseURL: https://api.introvoke.com/api/v1
   baseurl_source: declared
   description: Calls to managing companies
   name: Sequel Company API
+  phrasing_intents:
+  - id: getcompanyById
+    intent: Get a company by ID
+    question: How do I look up a company's details from its ID?
+  - id: updatecompanyWithJson
+    intent: Rename or relabel a company
+    question: Can I change a company's name or logo?
+  - id: getCompanyCircleRecordings
+    intent: List a company's circle recordings
+    question: Which circle recordings exist for a company?
+  - id: addCompanyToParent
+    intent: Create a company under a parent
+    question: How do I create a subsidiary company under a parent?
+  - id: listCompanyEvents
+    intent: List events under a company
+    question: What events are scheduled under a company?
+  - id: listChildCompanies
+    intent: List companies under a parent
+    question: Which companies sit under a parent company?
+  - id: updateCompanyMetadata
+    intent: Update a company's metadata
+    question: Can I attach custom metadata to a company?
+  phrasing_ops: 7
   slug: sequel-company-api
 - baseURL: https://api.introvoke.com/api/v1
   baseurl_source: declared
   description: The company theme API from Sequel — 1 operation(s) for company theme.
   name: Sequel company theme API
+  phrasing_intents:
+  - id: getV3CompaniesByCompanyIdTheme
+    intent: Get a company's event theme
+    question: What theme is set for all events of a company?
+  phrasing_ops: 1
   slug: sequel-company-theme-api
 - baseURL: https://api.introvoke.com/api/v1
   baseurl_source: declared
   description: The company theme fonts API from Sequel — 2 operation(s) for company theme fonts.
   name: Sequel company theme fonts API
+  phrasing_intents:
+  - id: getCustomizationsEventsCompanyByCompanyIdFonts
+    intent: List a company's custom fonts
+    question: Which fonts has a company customized for its events?
+  - id: postCustomizationsEventsCompanyByCompanyIdFonts
+    intent: Add or update a company event font
+    question: How do I add a custom font for a company's events?
+  - id: deleteCustomizationsEventsCompanyByCompanyIdFontsFontByFontId
+    intent: Remove a company event font
+    question: How do I remove a font a company registered for events?
+  phrasing_ops: 3
   slug: sequel-company-theme-fonts-api
 - baseURL: https://api.introvoke.com/api/v1
   baseurl_source: declared
   description: The company theme overrides API from Sequel — 1 operation(s) for company theme overrides.
   name: Sequel company theme overrides API
+  phrasing_intents:
+  - id: deleteCustomizationsEventsCompanyByCompanyIdAllEvents
+    intent: Remove a company's theme overrides for all events
+    question: What happens to events when I delete a company's all-events theme?
+  - id: getCustomizationsEventsCompanyByCompanyIdAllEvents
+    intent: Get a company's theme overrides for all events
+    question: What theme overrides apply to every event a company runs?
+  - id: postCustomizationsEventsCompanyByCompanyIdAllEvents
+    intent: Set theme overrides for all events of a company
+    question: How do I give every event a company-wide theme?
+  phrasing_ops: 3
   slug: sequel-company-theme-overrides-api
 - baseURL: https://api.introvoke.com/api/v1
   baseurl_source: declared
   description: Calls to managing events
   name: Sequel Event API
+  phrasing_intents:
+  - id: addEvent
+    intent: Create an event for a company
+    question: How do I create a new event for a company?
+  - id: deleteevent
+    intent: Delete an event
+    question: How do I delete an event?
+  - id: geteventById
+    intent: Get an event by ID
+    question: What are the details of a specific event?
+  - id: updateEventWithJsonData
+    intent: Update an existing event
+    question: How do I change the start date of an event I already created?
+  - id: getEventByEventIdAvailableReplays
+    intent: List an event's replays
+    question: Where can I find the recorded replays of an event?
+  - id: cloneEvent
+    intent: Clone an event
+    question: How do I duplicate an existing event?
+  - id: getEmbedEventById
+    intent: Get an event's embed code
+    question: How do I embed an event on my website?
+  - id: putHostById
+    intent: Add an organizer to an event
+    question: How do I add an organizer to an event?
+  phrasing_ops: 14
   slug: sequel-event-api
 - baseURL: https://api.introvoke.com/api/v1
   baseurl_source: declared
   description: The event theme API from Sequel — 1 operation(s) for event theme.
   name: Sequel event theme API
+  phrasing_intents:
+  - id: getV3EventsByEventIdTheme
+    intent: Get an event's theme
+    question: What theme is set for an event?
+  phrasing_ops: 1
   slug: sequel-event-theme-api
 - baseURL: https://api.introvoke.com/api/v1
   baseurl_source: declared
   description: The event theme overrides API from Sequel — 1 operation(s) for event theme overrides.
   name: Sequel event theme overrides API
+  phrasing_intents:
+  - id: deleteCustomizationsEventsEventByEventId
+    intent: Reset an event's theme overrides
+    question: How do I remove an event's custom theme and fall back to the company theme?
+  - id: getCustomizationsEventsEventByEventId
+    intent: Get an event's theme overrides
+    question: What theme overrides are set for a specific event?
+  - id: postCustomizationsEventsEventByEventId
+    intent: Set theme overrides for an event
+    question: How do I change the theme colors and fonts for an event?
+  phrasing_ops: 3
   slug: sequel-event-theme-overrides-api
 - baseURL: https://api.introvoke.com/api/v1
   baseurl_source: declared
   description: The Media API from Sequel — 2 operation(s) for media.
   name: Sequel Media API
+  phrasing_intents:
+  - id: get_apimediacreate-asset
+    intent: Get the media asset creation form
+    question: Where do I get the form to create a media asset?
+  - id: get_apimediaupload-asset
+    intent: Get the media asset upload form
+    question: Where do I get the form to upload a media asset?
+  phrasing_ops: 2
   slug: sequel-media-api
 - baseURL: https://api.introvoke.com/api/v1
   baseurl_source: declared
   description: Calls to managing networking hubs
   name: Sequel Networking API
+  phrasing_intents:
+  - id: addNetworkingHub
+    intent: Create a networking hub
+    question: How do I create a networking hub for my event?
+  - id: getNetworkingHubById
+    intent: Get a networking hub
+    question: What are the details of a networking hub?
+  - id: updateNetworkingHub
+    intent: Update a networking hub
+    question: How do I rename or reorganize an existing networking hub?
+  - id: getNetworkingHubCircleRecordingDownloadUrl
+    intent: Get a circle recording download URL
+    question: How do I download a recorded networking circle?
+  - id: postClearChat
+    intent: Clear a networking hub's chat
+    question: How do I clear all chat messages in a networking hub?
+  - id: getEmbedNetworkingHubById
+    intent: Get a hub's embed code
+    question: How do I embed a networking hub on my event website?
+  - id: inviteUser
+    intent: Invite a user to a hub conversation
+    question: How do I invite someone to a networking hub conversation?
+  - id: returnNetworkingHubParticipants
+    intent: List a hub's participants
+    question: Who is registered in a networking hub?
+  phrasing_ops: 11
   slug: sequel-networking-api
 - baseURL: https://api.introvoke.com/api/v1
   baseurl_source: declared
   description: The platform API from Sequel — 2 operation(s) for platform.
   name: Sequel Platform API
+  phrasing_intents:
+  - id: getCustomizationsEventsDefault
+    intent: Get the default event theme
+    question: What colors does the default event theme use?
+  - id: getCustomizationsEventsSuggestedColorPallets
+    intent: List suggested event color palettes
+    question: Which color palettes does the event editor suggest?
+  phrasing_ops: 2
   slug: sequel-platform-api
 artifact_total: 37
 asyncapis:
@@ -379,7 +531,7 @@ plans:
 - name: Sequel Price Estimates
   plan_count: 0
   slug: sequel-price-estimates
-random_paper: 5
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Sequel Rate Limits
@@ -404,7 +556,7 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 63.1
+  composite: 63.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -419,9 +571,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 59.99
+    base: 60.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.12
+    uncapped: 63.57
   coverage:
     artifact_dirs: 39
     catalog_earned: 56.5
@@ -429,19 +581,19 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 95.7
     contract_governance: 18.2
-    contract_quality: 53.6
-    developer_ergonomics: 62.5
+    contract_quality: 56.6
+    developer_ergonomics: 61.0
     discoverability: 75.0
     operational_transparency: 40.5
   previous_composite: 63.1
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 12
@@ -453,8 +605,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

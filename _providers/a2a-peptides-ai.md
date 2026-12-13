@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-28'
+  score: 20.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -57,7 +59,7 @@ apis:
 - description: Product facts on this hub are served live from gtinfetch.ai, the GTIN resolver for AI agents; every answer carries its source page, date read and gtinfetch’s signature.
   name: A2A Peptides API
   slug: a2a-peptides-api
-artifact_total: 8
+artifact_total: 7
 common:
 - group: agent
   href: https://artifacts.apis.io/a2a-peptides-ai/agentic-access/a2a-peptides-ai-agentic-access.yml
@@ -189,6 +191,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/a2a-peptides-ai-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://a2a-peptides.ai/.well-known/agent-skills/index.json
 created: '2026-10-31'
 description: A2A Peptides provides an agentic commerce hub enabling licensed peptide trade via the Model Context Protocol (MCP). It connects AI agents directly to peptide suppliers across 35 countries, offering real-time clearance checks, pricing, and automated ordering without human browsers.
 image: https://a2a-peptides.ai/icon-512.png
@@ -207,8 +213,8 @@ overview: 'A2A Peptides is listed with 1 API on the [APIs.io](https://apis.io/) 
   The A2A Peptides catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  A2A Peptides'' developer surface includes documentation, API reference, getting-started guide, support, and 24 more developer resources.'
-random_paper: 20
+  A2A Peptides'' developer surface includes documentation, API reference, getting-started guide, support, and 25 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 48
@@ -222,38 +228,33 @@ rules:
     info: 1
     warn: 1
   slug: a2a-peptides-ai-rules
-scopes:
-- name: A2A Peptides Scopes
-  scope_count: 0
-  slug: a2a-peptides-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 30.8
+  composite: 29.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.51
+      contribution: 1.14
       facet: regulatory
       mean: 15.1
-      score: 31.8
+      score: 22.7
       weight: 0.15
-    base: 28.32
+    base: 28.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.83
+    uncapped: 29.26
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
     access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 39.8
+    developer_ergonomics: 38.8
     discoverability: 85.0
     operational_transparency: 28.6
   needs_work:
@@ -273,14 +274,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 22.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/a2a-peptides-ai/a2a-peptides-ai-2026-12-08T090744.png
 security:
 - kind: authentication
   name: A2A Peptides Authentication

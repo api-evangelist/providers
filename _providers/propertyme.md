@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 0
@@ -93,12 +95,47 @@ arazzos:
 - description: The maintenance work-order flow, using the v2 job-task shape for create and read and the shared v1 sub-resources for quotations, transitions and attachments. Requires activity:read and activity:write,
   name: Raise, quote, approve and complete a PropertyMe maintenance job
   slug: propertyme-maintenance-job
-artifact_total: 23
+artifact_total: 45
 collections:
 - collection_type: open
   name: PropertyMe
   slug: open-propertyme
 common:
+- group: commercial
+  href: https://artifacts.apis.io/propertyme/finops/propertyme-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/propertyme-finops.yml
+- group: design
+  href: https://artifacts.apis.io/propertyme/rules/propertyme-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/propertyme-rules.yml
+- group: design
+  href: https://artifacts.apis.io/propertyme/json-ld/propertyme-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/propertyme-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/propertyme/vocabulary/propertyme-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/propertyme-vocabulary.yml
+- group: build
+  href: https://artifacts.apis.io/propertyme/integrations/propertyme-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/propertyme-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/propertyme/vendors/propertyme-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/propertyme-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/propertyme/packages/propertyme-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/propertyme-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/propertyme/plans/propertyme-plans-pricing.yml
   title: ''
@@ -249,16 +286,6 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/propertyme-mcp.yml
-- group: build
-  href: https://artifacts.apis.io/propertyme/mcp/propertyme-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/propertyme-tool-crosswalk.yml
-- group: agent
-  href: https://artifacts.apis.io/propertyme/llms/propertyme-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/propertyme-llms.txt
 - group: other
   href: https://artifacts.apis.io/propertyme/overlays/propertyme-openapi-overlay.yaml
   title: ''
@@ -314,6 +341,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/propertyme-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/propertyme/ai-skills
+coverage:
+  checked: '2026-12-10'
+  detail: Documentation pages exist but no machine‑readable OpenAPI, AsyncAPI, or GraphQL spec was found
+  evidence:
+  - status: 200
+    url: https://www.propertyme.com.au/docs/mcp-server
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-26'
 description: PropertyMe is an Australian cloud property management and trust accounting platform for residential real estate agencies, founded in 2013 and operated by MePay Holdings Pty Ltd (AFCA member ID 81095, AFS licence no. 528836), with roughly 1.7 million properties under management across Australia and New Zealand. In the Australian property value chain it sits on the PROPERTY MANAGEMENT rail rather than the listing or settlement rails — it does not operate a portal like REA Group's realestate.com.au or Domain, and it is not a PEXA conveyancing participant; it is the system of record for the rental portfolio, holding lots, tenancies, owners, tenants, suppliers, trust transactions, inspections, maintenance jobs and documents, plus its own MePay payments product and the Grow CRM and AiMe assistant products. Its API posture is unusually honest for this sector — the machine-readable contract is genuinely open while the credentials are not. A Swagger 2.0 document describing 75 paths,
   86 operations and 296 definitions is served anonymously with no login at https://app.propertyme.com/api/openapi.json, rendered by a public Swagger UI at https://app.propertyme.com/api/swagger-ui/, and the OpenID Connect discovery document at https://login.propertyme.com is also served anonymously and advertises the full scope list. But no self-serve developer signup, app registration route or public client-credential issuance path exists anywhere on propertyme.com.au, app.propertyme.com or any developer/developers/docs/api subdomain (none of which resolve); a developer must approach PropertyMe to be issued an OAuth client_id and client_secret, and every call is additionally scoped to one customer's portfolio that the agency itself connects and can disconnect. RESO is absent — PropertyMe does not appear in the RESO certification directory, there is no OData service, no $metadata document and no Universal Property Identifier, which is the expected Australian answer because RESO is a North
@@ -327,6 +366,75 @@ finops:
   slug: propertyme-finops
   template: false
 image: https://www.propertyme.com.au/wp-content/themes/PropertyMe/assets/dist/favicons/android-icon-192x192.png
+json_schemas:
+- name: ChangedInspectionData
+  property_count: 41
+  slug: propertyme-changed-inspection-data
+- name: ContactGridData
+  property_count: 16
+  slug: propertyme-contact-grid-data
+- name: CustomerMemberData
+  property_count: 23
+  slug: propertyme-customer-member-data
+- name: DashboardResponse
+  property_count: 5
+  slug: propertyme-dashboard-response
+- name: DisconnectResponse
+  property_count: 1
+  slug: propertyme-disconnect-response
+- name: FinancialResponse
+  property_count: 3
+  slug: propertyme-financial-response
+- name: IntegratorJobTaskV2QueryData
+  property_count: 36
+  slug: propertyme-integrator-job-task-v2-query-data
+- name: JobTaskQueryData
+  property_count: 73
+  slug: propertyme-job-task-query-data
+- name: JobTaskV2QueryData
+  property_count: 74
+  slug: propertyme-job-task-v2-query-data
+- name: LotsQueryData
+  property_count: 70
+  slug: propertyme-lots-query-data
+- name: MobContactData
+  property_count: 39
+  slug: propertyme-mob-contact-data
+- name: MobJobTaskQueryData
+  property_count: 35
+  slug: propertyme-mob-job-task-query-data
+- name: MobLotGridData
+  property_count: 72
+  slug: propertyme-mob-lot-grid-data
+- name: OwnerQueryData
+  property_count: 16
+  slug: propertyme-owner-query-data
+- name: QueryDocumentData
+  property_count: 26
+  slug: propertyme-query-document-data
+- name: QuerySuppliersResponse
+  property_count: 18
+  slug: propertyme-query-suppliers-response
+- name: RentalLotQueryData
+  property_count: 66
+  slug: propertyme-rental-lot-query-data
+- name: SalePropertyQueryData
+  property_count: 62
+  slug: propertyme-sale-property-query-data
+- name: TaskQueryData
+  property_count: 55
+  slug: propertyme-task-query-data
+- name: TenancyApiData
+  property_count: 61
+  slug: propertyme-tenancy-api-data
+- name: TenancyBalanceData
+  property_count: 89
+  slug: propertyme-tenancy-balance-data
+jsonld:
+- class_count: 86
+  name: Propertyme Context
+  property_count: 487
+  slug: propertyme-context
 layout: provider
 modified: '2026-07-26'
 name: PropertyMe
@@ -335,10 +443,10 @@ network: true
 overview: 'PropertyMe publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Connection API, Scope: Activities API, Scope: Bills API, and 3 more. Tagged areas include Real Estate, Australia, Property Management, Rentals, and PropTech.
 
 
-  The PropertyMe catalog on APIs.io includes 1 Spectral governance ruleset.
+  The PropertyMe catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  PropertyMe''s developer surface includes authentication, documentation, API reference, signup flow, pricing, support, engineering blog, and 40 more developer resources.'
+  PropertyMe''s developer surface includes authentication, documentation, API reference, signup flow, pricing, support, engineering blog, and 46 more developer resources.'
 plans:
 - name: PropertyMe Plans Pricing
   plan_count: 12
@@ -366,8 +474,8 @@ scopes:
   slug: propertyme-scopes
   summary_line: 20 scopes · authorizationCode/clientCredentials/deviceCode/ciba
 score:
-  band: developing
-  composite: 53.2
+  band: strong
+  composite: 58.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -382,22 +490,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.12
+    base: 57.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.19
+    uncapped: 58.56
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 56.5
+    artifact_dirs: 43
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.4
   facets:
     access_clarity: 83.0
-    contract_governance: 18.2
-    contract_quality: 59.2
-    developer_ergonomics: 37.5
+    contract_governance: 22.0
+    contract_quality: 74.0
+    developer_ergonomics: 43.6
     discoverability: 73.2
     operational_transparency: 28.6
   jurisdiction:
@@ -425,9 +533,9 @@ score:
     regime: Payments
     regime_id: payments
     score: 31.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -440,18 +548,18 @@ security:
 - kind: domain-security
   name: PropertyMe Domain Security
   slug: propertyme-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 5
 skills:
-- name: Connect a PropertyMe portfolio and keep it in sync
+- name: connect-a-propertyme-portfolio-and-keep-it-in-sync
   slug: propertyme-connect-and-sync-portfolio
-- name: Schedule, conduct and close a PropertyMe inspection
+- name: schedule-conduct-and-close-a-propertyme-inspection
   slug: propertyme-inspection-lifecycle
-- name: Run a PropertyMe maintenance job end to end
+- name: run-a-propertyme-maintenance-job-end-to-end
   slug: propertyme-maintenance-job-lifecycle
-- name: Post a supplier bill to the PropertyMe trust ledger
+- name: post-a-supplier-bill-to-the-propertyme-trust-ledger
   slug: propertyme-post-supplier-bill
-- name: Review PropertyMe tenancies and arrears
+- name: review-propertyme-tenancies-and-arrears
   slug: propertyme-tenancy-arrears-review
 slug: propertyme
 tags:

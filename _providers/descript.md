@@ -16,17 +16,19 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: half
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
@@ -36,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 38.0
-  scored_at: '2026-11-28'
+  score: 55.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -53,24 +56,60 @@ agentic_access:
   operation_count: 11
   slug: descript-agentic-access
   summary_line: 11 operations · 5 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://descriptapi.com/v1
   baseurl_source: declared
   description: Import media, edit projects with AI, and query jobs and projects.
   name: Descript API Endpoints API
+  phrasing_intents:
+  - id: importProjectMedia
+    intent: Import media into a project
+    question: How do I import a video into a Descript project from a URL?
+  - id: importDriveMedia
+    intent: Import media into the drive library
+    question: How do I add a video to the shared drive media library?
+  - id: agentEditJob
+    intent: Edit a project with a natural language prompt
+    question: Can I ask the agent to remove filler words from my video?
+  - id: listAgentModels
+    intent: List available editing agent models
+    question: Which AI models can I use for editing projects?
+  - id: publishJob
+    intent: Publish a project composition
+    question: How do I get a shareable link for a published video?
+  - id: exportTranscript
+    intent: Export a project composition's transcript
+    question: How do I download the transcript of a composition as SRT subtitles?
+  - id: listJobs
+    intent: List recent import and edit jobs
+    question: Which media import jobs have run recently?
+  - id: getJob
+    intent: Check a job's status
+    question: Did my media import job finish successfully?
+  phrasing_ops: 13
   slug: descript-api-endpoints-api
 - baseURL: https://descriptapi.com/v1
   baseurl_source: declared
   description: '> **Note:** The Edit in Descript integration requires contacting Descript for access. [Reach out to us](https://descript.com/api) to get started. Edit in Descript API enables partners to give their us'
   name: Descript Edit in Descript API
+  phrasing_intents:
+  - id: postEditInDescriptSchema
+    intent: Create an import URL for Descript
+    question: How do I send a project schema from my backend to Descript?
+  phrasing_ops: 1
   slug: descript-edit-in-descript-api
 - baseURL: https://descriptapi.com/v1
   baseurl_source: declared
   description: Users of Descript currently have three options to export their edited content. They can export files in various formats, share a Descript link, or use our [one-click cloud export](https://help.descrip
   name: Descript Export from Descript API
+  phrasing_intents:
+  - id: getPublishedProjectMetadata
+    intent: Get metadata for a published project
+    question: How long is a published project and who published it?
+  phrasing_ops: 1
   slug: descript-export-from-descript-api
-artifact_total: 33
+artifact_total: 39
 collections:
 - collection_type: open
   name: Descript API Endpoints API
@@ -85,6 +124,117 @@ collections:
   name: Descript API
   slug: open-descript
 common:
+- group: design
+  href: https://artifacts.apis.io/descript/rules/descript-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/descript-rules.yml
+- group: design
+  href: https://artifacts.apis.io/descript/json-ld/descript-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/descript-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/descript/vocabulary/descript-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/descript-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/descript/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/descript/data-model/descript-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/descript-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/descript/cli/descript-cli.yml
+  title: ''
+  type: CLI
+  url: cli/descript-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/descript/changelog/descript-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/descript-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/descript/errors/descript-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/descript-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/descript/conformance/descript-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/descript-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/descript/llms/descript-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/descript-llms.txt
+- group: other
+  href: https://artifacts.apis.io/descript/a2a/descript-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/descript-a2a.yml
+- group: auth
+  href: https://artifacts.apis.io/descript/well-known/descript-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/descript-security.txt
+- group: auth
+  href: https://artifacts.apis.io/descript/well-known/descript-descript-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/descript-descript-security.txt
+- group: agent
+  href: https://artifacts.apis.io/descript/well-known/descript-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/descript-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/descript/hosts/descript-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/descript-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/descript/integrations/descript-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/descript-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/descript/vendors/descript-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/descript-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/descript/packages/descript-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/descript-packages.yml
+- group: build
+  href: https://artifacts.apis.io/descript/packages/descript-packages.yml
+  title: ''
+  type: Packages
+  url: packages/descript-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.descript.com
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.descript.com/teams/media
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://feedback.descript.com/changelog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.descript.com/developers/get-started/quickstart
 - group: commercial
   href: https://artifacts.apis.io/descript/finops/descript-finops.yml
   title: ''
@@ -183,10 +333,6 @@ common:
   title: ''
   type: Blog
   url: https://www.descript.com/blog
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/@descriptapp
 - group: commercial
   title: ''
   type: TermsOfService
@@ -237,6 +383,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/descript-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/descriptinc/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/descriptinc/descript-mcp
 created: '2026-05-06'
 description: Descript is an AI-powered video and audio editing platform. Descript's API lets you programmatically create projects, import media, run AI ("Underlord") edits, publish compositions, and export transcripts — all without opening the desktop app. The API surfaces the same job model that backs the desktop editor and is currently in early access.
 features:
@@ -269,18 +423,36 @@ finops:
   slug: descript-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/descript.png
+json_schemas:
+- name: EditInDescriptSchemaPostBody
+  property_count: 2
+  slug: descript-edit-in-descript-schema-post-body
+- name: EditInDescriptSchemaPostResponse
+  property_count: 1
+  slug: descript-edit-in-descript-schema-post-response
+- name: JobStatus
+  property_count: 0
+  slug: descript-job-status
+- name: PublishedProjectMetadata
+  property_count: 7
+  slug: descript-published-project-metadata
+jsonld:
+- class_count: 29
+  name: Descript Context
+  property_count: 44
+  slug: descript-context
 layout: provider
 modified: '2026-05-19'
 name: Descript
 nav: Providers
 network: true
-overview: 'Descript publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: API Endpoints API, Edit in Descript API, and Export from Descript API. Tagged areas include Artificial Intelligence, Audio Editing, Captions, Media, and Podcasts.
+overview: 'Descript publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: API Endpoints API, Edit in Descript API, and Export from Descript API. Tagged areas include Artificial Intelligence, Audio Editing, Captions, Media, and Podcasts.
 
 
-  The Descript catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Descript catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Descript''s developer surface includes authentication, developer portal, documentation, API reference, signup flow, pricing, CLI, and 26 more developer resources.'
+  Descript''s developer surface includes CLI, changelog, getting-started guide, authentication, developer portal, documentation, API reference, and 50 more developer resources.'
 plans:
 - name: Descript Plans Pricing
   plan_count: 5
@@ -288,34 +460,34 @@ plans:
 - name: Descript Price Estimates
   plan_count: 0
   slug: descript-price-estimates
-random_paper: 4
+random_paper: 22
 rate_limits:
 - limit_count: 5
   name: Descript Rate Limits
   slug: descript-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 105
+  effective_rule_count: 108
   extends:
   - spectral:oas
   name: Descript API Rules
-  rule_count: 64
+  rule_count: 67
   severity_counts:
     error: 57
     hint: 0
-    info: 1
-    warn: 6
+    info: 3
+    warn: 7
   slug: descript-rules
 score:
-  band: strong
-  composite: 57.5
+  band: exemplar
+  composite: 71.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.97
+      contribution: 2.64
       facet: regulatory
       mean: 15.1
-      score: 28.2
+      score: 32.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -323,47 +495,50 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.21
+    base: 69.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.47
+    uncapped: 71.33
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 59.5
+    artifact_dirs: 45
+    catalog_earned: 80.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 55.5
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 13.2
   facets:
     access_clarity: 100.0
-    contract_governance: 13.6
-    contract_quality: 56.0
-    developer_ergonomics: 52.4
-    discoverability: 73.2
-    operational_transparency: 21.4
+    contract_governance: 22.0
+    contract_quality: 77.0
+    developer_ergonomics: 62.2
+    discoverability: 85.7
+    operational_transparency: 50.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 57.5
+  previous_composite: 58.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 7
+      marker_coverage: 100.0
+      total: 3
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 32.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -380,11 +555,15 @@ security:
 - kind: vulnerability-disclosure
   name: Descript Vulnerability Disclosure
   slug: descript-vulnerability-disclosure
-  summary_line: no policy recorded
+  summary_line: security.txt · contact published
 - kind: trust-center
   name: Descript Trust Center
   slug: descript-trust-center
   summary_line: SOC 2, GDPR
+skill_count: 1
+skills:
+- name: descript-import-and-publish
+  slug: descript-import-and-publish
 slug: descript
 tags:
 - Artificial Intelligence

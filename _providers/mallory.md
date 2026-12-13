@@ -25,7 +25,7 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: verified
+    event_surface_described: true
     idempotency: false
     markdown_negotiation: true
     mcp_server: false
@@ -38,11 +38,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: Public API - Threat intelligence platform API (private endpoints excluded)
@@ -230,7 +229,7 @@ plans:
 - name: Mallory Plans Pricing
   plan_count: 2
   slug: mallory-plans-pricing
-random_paper: 14
+random_paper: 12
 score:
   band: developing
   composite: 51.5
@@ -276,8 +275,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

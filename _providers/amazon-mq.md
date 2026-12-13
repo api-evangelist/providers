@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-28'
+  score: 31.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 1
@@ -60,36 +62,140 @@ apis:
   baseurl_source: declared
   description: The Broker Engine Types API from Amazon MQ — 1 operation(s) for broker engine types.
   name: Amazon MQ Broker Engine Types API
+  phrasing_intents:
+  - id: DescribeBrokerEngineTypes
+    intent: List broker engine types and versions
+    question: Which broker engines and versions does Amazon MQ support?
+  phrasing_ops: 1
   slug: amazon-mq-broker-engine-types-api
 - baseURL: https://mq.{region}.amazonaws.com
   baseurl_source: declared
   description: The Broker Instance Options API from Amazon MQ — 1 operation(s) for broker instance options.
   name: Amazon MQ Broker Instance Options API
+  phrasing_intents:
+  - id: DescribeBrokerInstanceOptions
+    intent: List available broker instance types
+    question: Which broker instance types are available for my broker engine?
+  phrasing_ops: 1
   slug: amazon-mq-broker-instance-options-api
 - baseURL: https://mq.{region}.amazonaws.com
   baseurl_source: declared
   description: The Brokers API from Amazon MQ — 5 operation(s) for brokers.
   name: Amazon MQ Brokers API
+  phrasing_intents:
+  - id: CreateBroker
+    intent: Create a message broker
+    question: How do I spin up a new ActiveMQ or RabbitMQ broker?
+  - id: ListBrokers
+    intent: List all message brokers
+    question: Which message brokers exist in my Amazon MQ account?
+  - id: DeleteBroker
+    intent: Delete a message broker
+    question: How do I tear down a message broker I no longer need?
+  - id: DescribeBroker
+    intent: Get details of one broker
+    question: What are the details of a specific message broker?
+  - id: UpdateBroker
+    intent: Apply a pending configuration change to a broker
+    question: How do I change a broker's configuration without restarting it?
+  - id: CreateUser
+    intent: Add an ActiveMQ user to a broker
+    question: How do I create a new ActiveMQ user with a password?
+  - id: DeleteUser
+    intent: Delete an ActiveMQ user
+    question: How do I remove a user from a message broker?
+  - id: DescribeUser
+    intent: Get an ActiveMQ user
+    question: What groups and console access does a specific ActiveMQ user have?
+  phrasing_ops: 11
   slug: amazon-mq-brokers-api
 - baseURL: https://mq.{region}.amazonaws.com
   baseurl_source: declared
   description: The Configurations API from Amazon MQ — 4 operation(s) for configurations.
   name: Amazon MQ Configurations API
+  phrasing_intents:
+  - id: CreateConfiguration
+    intent: Create a broker configuration
+    question: How do I create a new configuration for my broker?
+  - id: ListConfigurations
+    intent: List broker configurations
+    question: Which broker configurations exist in my Amazon MQ account?
+  - id: DeleteConfiguration
+    intent: Delete a broker configuration
+    question: How do I delete a configuration I no longer use?
+  - id: DescribeConfiguration
+    intent: Get a broker configuration
+    question: What engine type and version does a given configuration use?
+  - id: UpdateConfiguration
+    intent: Update a broker configuration
+    question: How do I change the broker configuration XML after it's created?
+  - id: DescribeConfigurationRevision
+    intent: Get a broker configuration revision
+    question: What did a configuration look like at a specific revision?
+  - id: ListConfigurationRevisions
+    intent: List a broker configuration's revisions
+    question: What revisions exist for a configuration?
+  phrasing_ops: 7
   slug: amazon-mq-configurations-api
 - baseURL: https://mq.{region}.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon MQ — 2 operation(s) for tags.
   name: Amazon MQ Tags API
+  phrasing_intents:
+  - id: CreateTags
+    intent: Add tags to a broker
+    question: How do I tag an Amazon MQ broker for cost allocation?
+  - id: DeleteTags
+    intent: Remove tags from a broker
+    question: Can I remove a tag key from my Amazon MQ broker?
+  - id: ListTags
+    intent: List tags on a broker
+    question: Which tags are on my Amazon MQ broker?
+  phrasing_ops: 3
   slug: amazon-mq-tags-api
 - baseURL: https://mq.{region}.amazonaws.com
   baseurl_source: declared
   description: The Mq Operations API from Amazon MQ — 5 operation(s) for mq operations.
   name: Amazon MQ Mq Operations API
+  phrasing_intents:
+  - id: RebootBroker
+    intent: Reboot a broker
+    question: How do I reboot a broker that's acting up?
+  - id: DescribeConfigurationRevision
+    intent: Describe a configuration revision
+    question: What does a specific configuration revision contain?
+  - id: ListConfigurationRevisions
+    intent: List a configuration's revisions
+    question: Which revisions exist for a configuration?
+  - id: DescribeSharedResources
+    intent: List resources shared to a broker
+    question: Which resources are shared with a broker?
+  - id: Promote
+    intent: Promote a replica to primary broker
+    question: How do I promote a data replication replica to primary?
+  phrasing_ops: 5
   slug: amazon-mq-operations-api
 - baseURL: https://mq.{region}.amazonaws.com
   baseurl_source: declared
   description: The Mq Users API from Amazon MQ — 2 operation(s) for mq users.
   name: Amazon MQ Mq Users API
+  phrasing_intents:
+  - id: CreateUser
+    intent: Create an ActiveMQ user
+    question: How do I add a new ActiveMQ user to a broker?
+  - id: DeleteUser
+    intent: Delete an ActiveMQ user
+    question: How do I remove an ActiveMQ user from a broker?
+  - id: DescribeUser
+    intent: Get an ActiveMQ user on a broker
+    question: What groups and console access does a particular ActiveMQ user have?
+  - id: UpdateUser
+    intent: Update an ActiveMQ user
+    question: How do I change an existing ActiveMQ user's password or groups?
+  - id: ListUsers
+    intent: List ActiveMQ users on a broker
+    question: Which ActiveMQ users exist on my broker?
+  phrasing_ops: 5
   slug: amazon-mq-users-api
 artifact_total: 298
 collections:
@@ -1205,7 +1311,7 @@ plans:
 - name: Amazon MQ Plans Pricing
   plan_count: 3
   slug: amazon-mq-plans-pricing
-random_paper: 3
+random_paper: 17
 rate_limits:
 - limit_count: 3
   name: Amazon MQ Rate Limits
@@ -1247,8 +1353,8 @@ rules:
     warn: 13
   slug: amazon-mq-spectral-rules
 score:
-  band: strong
-  composite: 65.9
+  band: exemplar
+  composite: 73.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1263,22 +1369,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.59
+    base: 71.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.91
+    uncapped: 73.79
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 84.0
     catalog_earned_first_party: 12.0
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.9
   facets:
-    access_clarity: 55.3
+    access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 83.7
-    developer_ergonomics: 53.0
+    contract_quality: 85.2
+    developer_ergonomics: 82.0
     discoverability: 88.3
     operational_transparency: 64.3
   previous_composite: 65.9
@@ -1288,8 +1394,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 77.8
-      total: 9
+      marker_coverage: 100.0
+      total: 7
     mcp: first-party
     skills: derived
   regulatory:
@@ -1298,9 +1404,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

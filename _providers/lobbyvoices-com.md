@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -152,7 +154,7 @@ plans:
 - name: Lobby Plans Pricing
   plan_count: 4
   slug: lobbyvoices-com-plans-pricing
-random_paper: 15
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 66
@@ -177,11 +179,11 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 26.42
+    base: 26.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.75
+    uncapped: 26.67
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -192,7 +194,7 @@ score:
     access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 73.2
     operational_transparency: 9.5
   previous_composite: 26.7
@@ -206,13 +208,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/lobbyvoices-com/lobbyvoices-com-2026-12-08T225107.png
 security:
 - kind: domain-security
   name: Lobby Domain Security

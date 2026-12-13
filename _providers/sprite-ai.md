@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,14 +44,9 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 29.6
-  scored_at: '2026-11-28'
-api_count: 5
+  scored_at: '2026-12-12'
+api_count: 4
 apis:
-- baseURL: https://www.sprite-ai.art
-  baseurl_source: declared
-  description: Sprite AI provides a REST API for generating pixel‑art sprites, with endpoints such as /api/me, /api/sprites, and MCP server for AI generation.
-  name: Sprite AI API
-  slug: sprite-ai-api
 - description: The Cancel API from Sprite AI — 1 operation(s) for cancel.
   name: Sprite AI Cancel API
   slug: sprite-ai-cancel-api
@@ -62,7 +59,7 @@ apis:
 - description: The Sprites API from Sprite AI — 1 operation(s) for sprites.
   name: Sprite AI Sprites API
   slug: sprite-ai-sprites-api
-artifact_total: 19
+artifact_total: 18
 common:
 - group: agent
   href: https://artifacts.apis.io/sprite-ai/mcp/sprite-ai-hosted-mcp.yml
@@ -248,7 +245,7 @@ modified: '2026-10-11'
 name: Sprite AI
 nav: Providers
 network: true
-overview: 'Sprite AI is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Cancel API, Palettes API, and 3 more. Tagged areas include Company, Artificial Intelligence, Gaming, Graphics, and REST API.
+overview: 'Sprite AI is listed with 4 APIs on the [APIs.io](https://apis.io/) network, including Cancel API, Palettes API, Sprite AI API, and 1 more. Tagged areas include Company, Artificial Intelligence, Gaming, Graphics, and REST API.
 
 
   The Sprite AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -262,7 +259,7 @@ plans:
 - name: Sprite AI Price Estimates
   plan_count: 0
   slug: sprite-ai-price-estimates
-random_paper: 0
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -278,7 +275,7 @@ rules:
   slug: sprite-ai-rules
 score:
   band: developing
-  composite: 44.0
+  composite: 43.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -293,9 +290,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 44.39
+    base: 44.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.01
+    uncapped: 43.8
   coverage:
     artifact_dirs: 26
     catalog_earned: 75.8
@@ -303,12 +300,12 @@ score:
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 27.9
-    developer_ergonomics: 57.1
+    contract_quality: 28.1
+    developer_ergonomics: 55.8
     discoverability: 71.7
     operational_transparency: 0.0
   previous_composite: 44.0
@@ -326,8 +323,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-28'
+  score: 15.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'LQWDClaw API as documented publicly: 2 operations. Contract generated from the documentation by API Evangelist (2026-11-17); not the provider''s own document.'
@@ -145,7 +147,7 @@ overview: 'LQWDClaw is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   The LQWDClaw catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 11
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 67
@@ -170,11 +172,11 @@ score:
       mean: 15.1
       score: 15.5
       weight: 0.15
-    base: 16.19
+    base: 16.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.24
+    uncapped: 16.22
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 46.2
     catalog_earned_first_party: 0.0
     catalog_gap: 68.9
@@ -185,7 +187,7 @@ score:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 18.4
-    developer_ergonomics: 6.4
+    developer_ergonomics: 6.3
     discoverability: 64.3
     operational_transparency: 9.5
   needs_work:
@@ -210,13 +212,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/lqwdclaw-bot/lqwdclaw-bot-2026-12-08T225436.png
 security:
 - kind: domain-security
   name: LQWDClaw Domain Security

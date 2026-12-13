@@ -18,17 +18,18 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: documented
     idempotency: na
     markdown_negotiation: na
     mcp_server: false
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,12 +46,12 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-28'
+  score: 35.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Ambee Agentic Access
+  name: Ambee Inc. Agentic Access
   operation_count: 19
   slug: ambee-agentic-access
   summary_line: 19 operations
@@ -85,7 +87,7 @@ apis:
   description: The Weather API from Ambee — 3 operation(s) for weather.
   name: Ambee Weather API
   slug: ambee-weather-api
-artifact_total: 20
+artifact_total: 27
 collections:
 - collection_type: open
   name: Ambee Air Quality API
@@ -109,6 +111,104 @@ collections:
   name: Ambee API
   slug: open-ambee
 common:
+- group: design
+  href: https://artifacts.apis.io/ambee/rules/ambee-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ambee-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ambee/json-ld/ambee-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ambee-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ambee/vocabulary/ambee-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ambee-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/ambee/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/ambee/data-model/ambee-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/ambee-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/ambee/changelog/ambee-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/ambee-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/ambee/errors/ambee-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ambee-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/ambee/conformance/ambee-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ambee-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/ambee/llms/ambee-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/ambee-llms.txt
+- group: other
+  href: https://artifacts.apis.io/ambee/hosts/ambee-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ambee-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/ambee/integrations/ambee-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/ambee-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/ambee/vendors/ambee-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ambee-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/ambee/packages/ambee-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/ambee-packages.yml
+- group: build
+  href: https://artifacts.apis.io/ambee/packages/ambee-packages.yml
+  title: ''
+  type: Packages
+  url: packages/ambee-packages.yml
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://www.getambee.com/tags/webhooks
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.getambee.com/terms-and-conditions
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.getambee.com/portal/en/home
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.getambee.com/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.getambee.com/pricing
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.ambeedata.com/webhooks/setup-alert
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.ambeedata.com
 - group: agent
   href: https://artifacts.apis.io/ambee/agentic-access/ambee-agentic-access.yml
   title: ''
@@ -159,44 +259,76 @@ common:
   title: ''
   type: FinOps
   url: finops/ambee-finops.yml
+coverage:
+  checked: '2026-12-07'
+  detail: OpenAPI spec endpoints return 401 Unauthorized, requiring API keys.
+  evidence:
+  - status: 401
+    url: https://api.ambeexisting.com/openapi.json
+  reason: auth-required
+  state: gated
 created: '2026-06-21'
-description: Ambee is an environmental-intelligence company that aggregates satellite, sensor, and ground-station data into a unified REST API. The Ambee API delivers hyperlocal air quality, pollen, weather, wildfire, soil, and NDVI/vegetation data worldwide via simple lat/lng, postal-code, and place lookups secured with an x-api-key header.
+description: Ambee Inc. provides hyperlocal environmental intelligence data through a unified REST API. Leveraging satellite, sensor, and ground‑station sources, it offers air quality, pollen, weather, wildfire, soil, and NDVI/vegetation information worldwide via simple latitude/longitude, postal‑code, or place lookups. The platform helps businesses turn climate complexity into measurable ROI, supporting use cases across pharma, advertising, automotive, finance, and more.
 finops:
 - has_sources: true
   method: generated
-  name: Ambee Finops
+  name: Ambee Inc. Finops
   primary_unit: ''
   service_category: Analytics and Data
   slug: ambee-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/ambee.png
+json_schemas:
+- name: AirQualityResponse
+  property_count: 2
+  slug: ambee-air-quality-response
+- name: FireResponse
+  property_count: 2
+  slug: ambee-fire-response
+- name: NdviResponse
+  property_count: 4
+  slug: ambee-ndvi-response
+- name: PollenResponse
+  property_count: 4
+  slug: ambee-pollen-response
+- name: SoilResponse
+  property_count: 4
+  slug: ambee-soil-response
+- name: WeatherResponse
+  property_count: 4
+  slug: ambee-weather-response
+jsonld:
+- class_count: 15
+  name: Ambee Context
+  property_count: 48
+  slug: ambee-context
 layout: provider
 modified: '2026-06-21'
-name: Ambee
+name: Ambee Inc.
 nav: Providers
 network: true
-overview: 'Ambee publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Air Quality API, Fire API, NDVI API, and 3 more. Tagged areas include Environmental Intelligence, Air Quality, Weather, Pollen, and Geospatial.
+overview: 'Ambee Inc. publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Ambee Air Quality API, Ambee Fire API, Ambee NDVI API, and 3 more. Tagged areas include Environmental Intelligence, Air Quality, Weather, Pollen, and Geospatial.
 
 
-  The Ambee catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Ambee Inc. catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Ambee''s developer surface includes authentication, engineering blog, documentation, and 8 more developer resources.'
+  Ambee Inc.''s developer surface includes changelog, support, pricing, getting-started guide, authentication, engineering blog, documentation, and 25 more developer resources.'
 plans:
-- name: Ambee Plans Pricing
+- name: Ambee Inc. Plans Pricing
   plan_count: 2
   slug: ambee-plans-pricing
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 3
-  name: Ambee Rate Limits
+  name: Ambee Inc. Rate Limits
   slug: ambee-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 99
   extends:
   - spectral:oas
-  name: Ambee API Rules
+  name: Ambee Inc. API Rules
   rule_count: 58
   severity_counts:
     error: 55
@@ -205,51 +337,54 @@ rules:
     warn: 1
   slug: ambee-rules
 score:
-  band: thin
-  composite: 29.8
+  band: developing
+  composite: 49.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 18.6
       weight: 0.15
-    base: 31.2
+    base: 49.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.82
+    uncapped: 49.71
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 46.5
+    artifact_dirs: 30
+    catalog_earned: 64.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.5
+    catalog_gap: 50.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 19.9
   facets:
-    access_clarity: 4.3
-    contract_governance: 13.6
-    contract_quality: 53.7
-    developer_ergonomics: 32.1
+    access_clarity: 29.8
+    contract_governance: 22.0
+    contract_quality: 59.6
+    developer_ergonomics: 70.2
     discoverability: 73.2
-    operational_transparency: 11.9
+    operational_transparency: 33.3
   previous_composite: 29.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -257,11 +392,11 @@ score:
 screenshot: https://apis.io/screenshots/ambee/ambee-2026-07-25T200014.png
 security:
 - kind: authentication
-  name: Ambee Authentication
+  name: Ambee Inc. Authentication
   slug: ambee-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Ambee Domain Security
+  name: Ambee Inc. Domain Security
   slug: ambee-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ambee

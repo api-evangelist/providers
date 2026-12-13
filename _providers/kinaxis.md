@@ -1,14 +1,14 @@
 ---
 access_model:
   confidence: low
-  label: Enterprise
+  label: Enterprise (free trial)
   onboarding: unknown
   pricing: enterprise
   public: false
   source:
   - plans
   - security
-  trial: false
+  trial: true
   try_now: false
 agent_readiness:
   band: human-only
@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: REST-based interface exposing the Kinaxis Maestro (RapidResponse) supply chain planning platform for data integration, process orchestration, and insight embedding. Enables reading and writing plannin
@@ -55,6 +57,16 @@ apis:
   slug: mcp-server
 artifact_total: 9
 common:
+- group: build
+  href: https://artifacts.apis.io/kinaxis/packages/kinaxis-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/kinaxis-packages.yml
+- group: build
+  href: https://artifacts.apis.io/kinaxis/packages/kinaxis-packages.yml
+  title: ''
+  type: Packages
+  url: packages/kinaxis-packages.yml
 - group: auth
   href: https://artifacts.apis.io/kinaxis/well-known/kinaxis-aws-security.txt
   title: ''
@@ -238,19 +250,19 @@ network: true
 overview: 'Kinaxis is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Supply Chain, Supply Chain Planning, Demand Sensing, Scenario Modeling, and Supply Planning.
 
 
-  Kinaxis'' developer surface includes support, signup flow, documentation, engineering blog, pricing, and 28 more developer resources.'
+  Kinaxis'' developer surface includes support, signup flow, documentation, engineering blog, pricing, and 30 more developer resources.'
 plans:
 - name: Kinaxis Plans Pricing
   plan_count: 1
   slug: kinaxis-plans-pricing
-random_paper: 5
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Kinaxis Rate Limits
   slug: kinaxis-rate-limits
 score:
   band: thin
-  composite: 34.0
+  composite: 36.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -259,22 +271,22 @@ score:
       mean: 15.1
       score: 28.2
       weight: 0.15
-    base: 32.01
+    base: 34.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.97
+    uncapped: 36.57
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 42.0
     catalog_earned_first_party: 0.0
     catalog_gap: 73.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.6
   facets:
     access_clarity: 63.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 40.5
+    developer_ergonomics: 53.5
     discoverability: 92.9
     operational_transparency: 14.3
   jurisdiction:
@@ -285,15 +297,16 @@ score:
     regions:
     - north-america
   previous_composite: 34.0
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

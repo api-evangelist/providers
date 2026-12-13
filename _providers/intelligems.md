@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.6
-  scored_at: '2026-11-28'
+  score: 52.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -60,46 +62,112 @@ apis:
   baseurl_source: declared
   description: 'The following custom event types are supported by the Intelligems Custom Events API: - `clickEvent` — Fires when a visitor clicks an element matching one or more CSS selectors - `scrollDepth` — Fires '
   name: Intelligems Create Custom Event API
+  phrasing_intents:
+  - id: putV2510BetaCustomEvents
+    intent: Create or replace custom events
+    question: How do I define a custom event like a scroll depth trigger?
+  phrasing_ops: 1
   slug: intelligems-create-custom-event-api
 - baseURL: https://api.intelligems.io
   baseurl_source: declared
   description: 'The following experience types are supported by the Intelligems Experiments API: - `content/advanced` — Advanced content test (custom CSS/JS injection) - `content/onsiteEdits` — Onsite edits (visual e'
   name: Intelligems Create Experience API
+  phrasing_intents:
+  - id: postV2510BetaExperiences
+    intent: Create a v25 10 beta experience
+    question: How do I create a new experience with the v25 10 beta API?
+  phrasing_ops: 1
   slug: intelligems-create-experience-api
 - baseURL: https://api.intelligems.io
   baseurl_source: declared
   description: The Fetch Experience Data API from Intelligems — 3 operation(s) for fetch experience data.
   name: Intelligems Fetch Experience Data API
+  phrasing_intents:
+  - id: postV2510BetaAnalyticsExperienceByExperienceIdTimeseries
+    intent: Get per-variant time series for an A/B test
+    question: How has each variation of my A/B test performed over time?
+  - id: getV2510BetaAnalyticsResourceByExperienceId
+    intent: Get experience analytics (legacy GET)
+    question: Is the legacy GET analytics endpoint still supported for my experience?
+  - id: postV2510BetaAnalyticsResourceByExperienceId
+    intent: Analyze an experience's metrics and audience
+    question: How do I analyze an experience's variation-level metrics and audience breakdown?
+  - id: getV2510BetaExperiencesByExperienceId
+    intent: Get one experience with full details
+    question: What are the full details of a single experience, including its integrations and shipping methods?
+  phrasing_ops: 4
   slug: intelligems-fetch-experience-data-api
 - baseURL: https://api.intelligems.io
   baseurl_source: declared
   description: The Fetch Experience List API from Intelligems — 1 operation(s) for fetch experience list.
   name: Intelligems Fetch Experience List API
+  phrasing_intents:
+  - id: getV2510BetaExperiencesList
+    intent: List experiences (v25-10-beta)
+    question: Which A/B tests and personalizations are running on my store?
+  phrasing_ops: 1
   slug: intelligems-fetch-experience-list-api
 - baseURL: https://api.intelligems.io
   baseurl_source: declared
   description: The Fetch Sitewide Analytics API from Intelligems — 4 operation(s) for fetch sitewide analytics.
   name: Intelligems Fetch Sitewide Analytics API
+  phrasing_intents:
+  - id: postV2510BetaAnalyticsSitewideConversionFunnel
+    intent: Get the sitewide conversion funnel
+    question: How do I see the conversion funnel as a Sankey graph?
+  - id: postV2510BetaAnalyticsSitewideOrderDistribution
+    intent: Get order value distribution and unit mix
+    question: What is the distribution of order values and unit mix?
+  - id: postV2510BetaAnalyticsSitewideSnapshot
+    intent: Get a sitewide snapshot of KPIs
+    question: What are the sitewide KPIs for a period?
+  - id: postV2510BetaAnalyticsSitewideTimeseries
+    intent: Get sitewide KPI time series
+    question: Can I get a time series of sitewide KPIs?
+  phrasing_ops: 4
   slug: intelligems-fetch-sitewide-analytics-api
 - baseURL: https://api.intelligems.io
   baseurl_source: declared
   description: The Get Experience Export API from Intelligems — 1 operation(s) for get experience export.
   name: Intelligems Get Experience Export API
+  phrasing_intents:
+  - id: postV2510BetaAnalyticsExperienceByExperienceIdExport
+    intent: Export order or line-item data for an experience
+    question: Can I export order-level data for an A/B test as a CSV?
+  phrasing_ops: 1
   slug: intelligems-get-experience-export-api
 - baseURL: https://api.intelligems.io
   baseurl_source: declared
   description: The Get Holiday Benchmark Data API from Intelligems — 2 operation(s) for get holiday benchmark data.
   name: Intelligems Get Holiday Benchmark Data API
+  phrasing_intents:
+  - id: postV2510BetaAnalyticsEventSnapshot
+    intent: Get a seasonal event benchmark snapshot
+    question: How did my brand perform against the Holiday Index for Black Friday this year?
+  - id: postV2510BetaAnalyticsEventTimeseries
+    intent: Get seasonal event benchmark timeseries
+    question: What does the Holiday Index trend look like day by day for a holiday event?
+  phrasing_ops: 2
   slug: intelligems-get-holiday-benchmark-data-api
 - baseURL: https://api.intelligems.io
   baseurl_source: declared
   description: Lifecycle actions for managing experience state transitions (start, pause, end).
   name: Intelligems Perform Experience Action API
+  phrasing_intents:
+  - id: postV2510BetaExperiencesByExperienceIdActionsByAction
+    intent: Perform a lifecycle action on an experience
+    question: How do I start an experience so it begins serving to visitors?
+  phrasing_ops: 1
   slug: intelligems-perform-experience-action-api
 - baseURL: https://api.intelligems.io
   baseurl_source: declared
   description: Updates an existing experience. This is a full PUT replacement — the entire experience configuration is replaced with the provided data. All required fields must be included in every request. Any opti
   name: Intelligems Update Experience API
+  phrasing_intents:
+  - id: putV2510BetaExperiencesByExperienceId
+    intent: Replace an experience by ID
+    question: How do I overwrite an existing experience configuration by its ID?
+  phrasing_ops: 1
   slug: intelligems-update-experience-api
 artifact_total: 28
 asyncapis:
@@ -352,7 +420,7 @@ plans:
 - name: Intelligems Price Estimates
   plan_count: 0
   slug: intelligems-price-estimates
-random_paper: 11
+random_paper: 5
 rate_limits:
 - limit_count: 3
   name: Intelligems Rate Limits
@@ -377,7 +445,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 65.8
+  composite: 65.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -392,9 +460,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 63.37
+    base: 63.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.77
+    uncapped: 65.43
   coverage:
     artifact_dirs: 42
     catalog_earned: 68.5
@@ -402,12 +470,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 63.8
-    developer_ergonomics: 73.2
+    developer_ergonomics: 71.5
     discoverability: 75.0
     operational_transparency: 50.0
   previous_composite: 65.8
@@ -427,8 +495,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

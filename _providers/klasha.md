@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-28'
+  score: 23.6
+  scored_at: '2026-12-12'
 api_count: 5
 apis:
 - description: Collect payments from customers in Africa via card, bank transfer, USSD, M-Pesa, mobile money and the Klasha wallet, including charge validation, refunds and exchange rates.
@@ -275,10 +277,10 @@ plans:
 - name: Klasha Price Estimates
   plan_count: 0
   slug: klasha-price-estimates
-random_paper: 4
+random_paper: 12
 score:
   band: strong
-  composite: 58.3
+  composite: 57.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -287,9 +289,9 @@ score:
       mean: 19.5
       score: 39.3
       weight: 0.15
-    base: 55.3
+    base: 54.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.27
+    uncapped: 57.91
   coverage:
     artifact_dirs: 30
     catalog_earned: 55.0
@@ -297,12 +299,12 @@ score:
     catalog_gap: 60.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 75.6
+    developer_ergonomics: 73.8
     discoverability: 78.6
     operational_transparency: 35.7
   jurisdiction:
@@ -321,8 +323,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 39.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

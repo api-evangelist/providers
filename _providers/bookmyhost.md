@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: true
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,7 +38,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: verified
@@ -45,33 +47,38 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 72.3
-  scored_at: '2026-11-28'
+  score: 67.2
+  scored_at: '2026-12-12'
 agentic_access:
-- acting_count: 476
-  human_in_the_loop: 7
+- acting_count: 5
+  human_in_the_loop: 0
   name: Blazing Bullet Private Limited Agentic Access
-  operation_count: 825
+  operation_count: 6
   slug: bookmyhost-agentic-access
-  summary_line: 825 operations · 476 acting · 7 human-in-the-loop
-api_count: 2
+  summary_line: 6 operations · 5 acting
+api_count: 3
 apis:
 - baseURL: https://my.bookmyhost.com/api/v1
   baseurl_source: spec
   description: API for BookMyHost cloud services, as described in the developer portal.
   name: BookMyHost API
   slug: bookmyhost-api
-- baseURL: https://api.bookmyhost.com
+- baseURL: https://api.bookmyhost.com/v1
   baseurl_source: declared
-  description: BookMyHost's AI APIs are served by a hosted LiteLLM proxy at api.bookmyhost.com. The contract is LiteLLM's, as served there.
-  name: BookMyHost AI API (LiteLLM proxy)
+  description: OpenAI-compatible inference API for open-weight language, embedding, image and speech models running on GPUs operated in India, billed in rupees from a prepaid balance with a GST invoice. Authenticate
+  name: BookMyHost AI Inference API
   slug: bookmyhost-ai-api
-artifact_total: 187
+artifact_total: 197
 asyncapis:
 - description: ''
   name: Bookmyhost Webhooks
   slug: bookmyhost-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/bookmyhost/capabilities/bookmyhost-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/bookmyhost-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/bookmyhost/agentic-access/bookmyhost-agentic-access.yml
   title: ''
@@ -131,11 +138,6 @@ common:
   title: ''
   type: AICatalog
   url: well-known/bookmyhost-ai-catalog.json
-- group: other
-  href: https://artifacts.apis.io/bookmyhost/capabilities/bookmyhost-capability-edges.yml
-  title: ''
-  type: CapabilityMap
-  url: capabilities/bookmyhost-capability-edges.yml
 - group: docs
   title: ''
   type: Documentation
@@ -166,11 +168,6 @@ common:
   type: AgentSkill
   url: skills/_index.yml
 - group: design
-  href: https://artifacts.apis.io/bookmyhost/asyncapi/bookmyhost-webhooks.yml
-  title: ''
-  type: Webhooks
-  url: asyncapi/bookmyhost-webhooks.yml
-- group: design
   href: https://artifacts.apis.io/bookmyhost/data-model/bookmyhost-data-model.yml
   title: ''
   type: DataModel
@@ -185,11 +182,6 @@ common:
   title: ''
   type: Conformance
   url: conformance/bookmyhost-conformance.yml
-- group: other
-  href: https://artifacts.apis.io/bookmyhost/overlays/bookmyhost-openapi-overlay.yaml
-  title: ''
-  type: Overlay
-  url: overlays/bookmyhost-openapi-overlay.yaml
 - group: agent
   href: https://artifacts.apis.io/bookmyhost/llms/bookmyhost-llms.txt
   title: ''
@@ -411,6 +403,12 @@ json_schemas:
 - name: ChatCompletionFunctionMessage
   property_count: 4
   slug: bookmyhost-chat-completion-function-message
+- name: ChatCompletionRequest
+  property_count: 11
+  slug: bookmyhost-chat-completion-request
+- name: ChatCompletion
+  property_count: 6
+  slug: bookmyhost-chat-completion
 - name: ChatCompletionSystemMessage
   property_count: 4
   slug: bookmyhost-chat-completion-system-message
@@ -486,6 +484,9 @@ json_schemas:
 - name: EmailEventSettingsUpdateRequest
   property_count: 1
   slug: bookmyhost-email-event-settings-update-request
+- name: EmbeddingResponse
+  property_count: 4
+  slug: bookmyhost-embedding-response
 - name: EnrichTemplateRequest
   property_count: 5
   slug: bookmyhost-enrich-template-request
@@ -513,6 +514,9 @@ json_schemas:
 - name: GuardrailSubmissionItem
   property_count: 13
   slug: bookmyhost-guardrail-submission-item
+- name: ImageRequest
+  property_count: 5
+  slug: bookmyhost-image-request
 - name: InternalUserSettingsResponse
   property_count: 2
   slug: bookmyhost-internal-user-settings-response
@@ -588,6 +592,9 @@ json_schemas:
 - name: ModelGroupInfoProxy
   property_count: 24
   slug: bookmyhost-model-group-info-proxy
+- name: ModelList
+  property_count: 2
+  slug: bookmyhost-model-list
 - name: NewCustomerRequest
   property_count: 16
   slug: bookmyhost-new-customer-request
@@ -768,6 +775,9 @@ json_schemas:
 - name: TokenCountResponse
   property_count: 8
   slug: bookmyhost-token-count-response
+- name: TranscriptionRequest
+  property_count: 5
+  slug: bookmyhost-transcription-request
 - name: TransformRequestBody
   property_count: 2
   slug: bookmyhost-transform-request-body
@@ -814,26 +824,26 @@ json_schemas:
   property_count: 5
   slug: bookmyhost-user-list-response
 jsonld:
-- class_count: 120
+- class_count: 13
   name: Bookmyhost Context
-  property_count: 268
+  property_count: 32
   slug: bookmyhost-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at bookmyhost.com.
   name: Blazing Bullet Private Limited MCP Server
   slug: bookmyhost-mcp-yml
-modified: '2026-10-16'
+modified: '2026-12-02'
 name: Blazing Bullet Private Limited
 nav: Providers
 network: true
-overview: 'Blazing Bullet Private Limited publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: BookMyHost API and BookMyHost AI API (LiteLLM proxy). Tagged areas include Company, Cloud, Hosting, VPS, and India.
+overview: 'Blazing Bullet Private Limited publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: BookMyHost API and BookMyHost AI Inference API. Tagged areas include Company, Cloud, Hosting, VPS, and India.
 
 
   The Blazing Bullet Private Limited catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Blazing Bullet Private Limited''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 37 more developer resources.'
+  Blazing Bullet Private Limited''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 35 more developer resources.'
 plans:
 - name: Blazing Bullet Private Limited Plans Pricing
   plan_count: 10
@@ -844,20 +854,20 @@ plans:
 random_paper: 11
 rules:
 - authorship: generated
-  effective_rule_count: 103
+  effective_rule_count: 98
   extends:
   - spectral:oas
   name: Blazing Bullet Private Limited API Rules
-  rule_count: 62
+  rule_count: 57
   severity_counts:
-    error: 40
+    error: 54
     hint: 0
-    info: 5
-    warn: 17
+    info: 2
+    warn: 1
   slug: bookmyhost-rules
 score:
   band: strong
-  composite: 59.5
+  composite: 59.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -872,24 +882,24 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 53.54
+    base: 53.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.47
+    uncapped: 59.73
   coverage:
     artifact_dirs: 40
-    catalog_earned: 63.8
+    catalog_earned: 75.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 51.3
+    catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: -0.2
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 62.8
-    developer_ergonomics: 54.0
-    discoverability: 66.7
-    operational_transparency: 11.9
+    contract_quality: 70.1
+    developer_ergonomics: 48.3
+    discoverability: 71.7
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -897,25 +907,25 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 59.3
+  previous_composite: 59.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.9
+      callable: 1.8
       derived: 0
       marker_coverage: 0.0
-      total: 110
+      total: 111
     mcp: unknown
-    skills: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -925,15 +935,23 @@ security:
 - kind: authentication
   name: Blazing Bullet Private Limited Authentication
   slug: bookmyhost-authentication
-  summary_line: apiKey · 1 scheme
+  summary_line: http · 1 scheme
 - kind: domain-security
   name: Blazing Bullet Private Limited Domain Security
   slug: bookmyhost-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
-skill_count: 1
+skill_count: 5
 skills:
+- name: chat-completion
+  slug: bookmyhost-chat-completion
+- name: embeddings
+  slug: bookmyhost-embeddings
+- name: image-generation
+  slug: bookmyhost-image-generation
 - name: model-list
   slug: bookmyhost-model-list
+- name: speech
+  slug: bookmyhost-speech
 slug: bookmyhost
 tags:
 - Company

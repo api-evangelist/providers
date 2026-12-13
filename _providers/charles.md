@@ -13,16 +13,17 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.6
-  scored_at: '2026-11-28'
+  score: 22.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -122,7 +124,7 @@ apis:
 - description: cuni.figshare.com is a Figshare tenancy for Charles University; DNS resolves it by CNAME to figshare.com. The host answered an AWS WAF bot challenge (HTTP 202, empty body) on 2026-09-01, so the tenanc
   name: Charles University Figshare — Figshare tenancy
   slug: figshare-repository
-artifact_total: 41
+artifact_total: 56
 collections:
 - collection_type: open
   name: LINDAT Translation languages API
@@ -134,6 +136,105 @@ collections:
   name: LINDAT Translation languages root API
   slug: open-charles-root-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/charles/well-known/charles-csirt-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/charles-csirt-security.txt
+- group: design
+  href: https://artifacts.apis.io/charles/rules/charles-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/charles-rules.yml
+- group: design
+  href: https://artifacts.apis.io/charles/rules/charles-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/charles-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/charles/json-ld/charles-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/charles-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/charles/vocabulary/charles-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/charles-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/charles/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/charles/data-model/charles-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/charles-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://csirt.cuni.cz/en/incident_reporting
+- group: design
+  href: https://artifacts.apis.io/charles/errors/charles-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/charles-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/charles/conformance/charles-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/charles-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/charles/well-known/charles-uvt-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/charles-uvt-security.txt
+- group: auth
+  href: https://artifacts.apis.io/charles/well-known/charles-is-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/charles-is-security.txt
+- group: auth
+  href: https://artifacts.apis.io/charles/well-known/charles-centrumcarolina-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/charles-centrumcarolina-security.txt
+- group: auth
+  href: https://artifacts.apis.io/charles/well-known/charles-cczv-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/charles-cczv-security.txt
+- group: auth
+  href: https://artifacts.apis.io/charles/well-known/charles-bezpecnostni-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/charles-bezpecnostni-security.txt
+- group: auth
+  href: https://artifacts.apis.io/charles/well-known/charles-ai-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/charles-ai-security.txt
+- group: agent
+  href: https://artifacts.apis.io/charles/well-known/charles-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/charles-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/charles/hosts/charles-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/charles-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/charles/integrations/charles-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/charles-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/charles/vendors/charles-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/charles-vendors.yml
 - group: company
   title: ''
   type: Website
@@ -291,12 +392,48 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/charles.png
 json_schemas:
+- name: CorrectResponse
+  property_count: 3
+  slug: charles-correct-response
+- name: LanguageResource
+  property_count: 3
+  slug: charles-language-resource
 - name: LanguageResource
   property_count: 3
   slug: charles-language
+- name: LanguagesResource
+  property_count: 2
+  slug: charles-languages-resource
+- name: ModelList
+  property_count: 2
+  slug: charles-model-list
+- name: ModelResource
+  property_count: 6
+  slug: charles-model-resource
 - name: ModelResource
   property_count: 6
   slug: charles-model
+- name: ModelsResource
+  property_count: 2
+  slug: charles-models-resource
+- name: ProcessRequest
+  property_count: 7
+  slug: charles-process-request
+- name: RecognizeRequest
+  property_count: 4
+  slug: charles-recognize-request
+- name: RootResource
+  property_count: 1
+  slug: charles-root-resource
+- name: ServiceResponse
+  property_count: 3
+  slug: charles-service-response
+- name: SuggestionsResponse
+  property_count: 3
+  slug: charles-suggestions-response
+- name: TokenizeRequest
+  property_count: 3
+  slug: charles-tokenize-request
 json_structures:
 - name: Charles University Language Structure
   property_count: 2
@@ -320,7 +457,7 @@ overview: 'Charles University publishes 5 API contracts, indexed on the [APIs.io
   The Charles University catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Charles University''s developer surface includes documentation, API reference, support, GitHub presence, authentication, and 22 more developer resources.'
+  Charles University''s developer surface includes documentation, API reference, support, GitHub presence, authentication, and 42 more developer resources.'
 plans:
 - name: Charles University Plans Pricing
   plan_count: 2
@@ -354,8 +491,8 @@ rules:
     warn: 3
   slug: charles-rules
 score:
-  band: thin
-  composite: 37.0
+  band: developing
+  composite: 41.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -370,22 +507,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.53
+    base: 40.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.04
+    uncapped: 41.02
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 55.3
+    artifact_dirs: 31
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 59.8
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.0
   facets:
     access_clarity: 21.3
-    contract_governance: 9.8
-    contract_quality: 55.0
-    developer_ergonomics: 33.3
+    contract_governance: 28.0
+    contract_quality: 61.4
+    developer_ergonomics: 34.3
     discoverability: 82.1
     operational_transparency: 19.0
   jurisdiction:
@@ -397,20 +534,22 @@ score:
   previous_composite: 37.0
   provenance:
     agentic_access: derived
-    conformance: first-party
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 42.9
       total: 7
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
     score: 26.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -425,6 +564,14 @@ security:
   name: Charles University Vulnerability Disclosure
   slug: charles-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 3
+skills:
+- name: charles-nametag-recognize-entities
+  slug: charles-nametag-recognize-entities
+- name: charles-process-text-with-model
+  slug: charles-process-text-with-model
+- name: charles-translate-text
+  slug: charles-translate-text
 slug: charles
 tags:
 - University

@@ -13,10 +13,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
+  score: 3.2
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -108,6 +110,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/lilith-games-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/lilithgames/a2wave
 created: '2026-07-17'
 description: 'Lilith Games (上海莉莉丝网络科技有限公司) is a Shanghai-headquartered video game developer and publisher founded in 2013, known for globally distributed mobile and PC titles including Rise of Kingdoms (万国觉醒), AFK Arena (剑与远征), AFK Journey (剑与远征：启程), Farlight 84 (远光84), Warpath (战火勋章), Art of Conquest (剑与家园) and a portfolio of indie games. The company operates as a consumer game publisher rather than an API platform: it publishes no public developer portal, API documentation, or partner API program. Its public engineering surface is the LilithGames GitHub organization, which open-sources backend and build infrastructure (Go networking and reverse-proxy tooling, build caching, Perforce virtual file system work) rather than client SDKs for a Lilith API. Surfaced as a portfolio company of IDG Capital.'
 image: https://lilithimage.lilithcdn.com/allgames-official-web/lilith/pc/cn/favicon.ico
@@ -119,11 +125,11 @@ network: true
 overview: 'Lilith Games is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Video Games, Game Development, and Game Publishing.
 
 
-  Lilith Games'' developer surface includes engineering blog and 13 more developer resources.'
-random_paper: 20
+  Lilith Games'' developer surface includes engineering blog and 14 more developer resources.'
+random_paper: 12
 score:
   band: emerging
-  composite: 11.9
+  composite: 13.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -132,9 +138,9 @@ score:
       mean: 15.1
       score: 7.8
       weight: 0.15
-    base: 13.02
+    base: 14.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.93
+    uncapped: 13.17
   coverage:
     artifact_dirs: 12
     catalog_earned: 27.0
@@ -142,12 +148,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 8.6
     discoverability: 55.4
     operational_transparency: 4.8
   jurisdiction:
@@ -165,8 +171,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

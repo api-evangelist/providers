@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-28'
+  score: 30.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Auto-generated RESTful and GraphQL APIs derived from user-defined content type definitions, enabling full CRUD operations on content objects with OpenAPI schema support.
@@ -92,6 +94,18 @@ common:
   title: ''
   type: Blog
   url: https://flotiq.com/blog/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/flotiq/flotiq-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/flotiq/flotiq-ui-plugin-templates-plain-js
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/flotiq/flotiq-ui-plugin-data-model-diagram
 created: 2026-06-14
 description: Open-source headless CMS with auto-generated GraphQL and REST APIs from content type definitions, hosting both self-managed and cloud deployments.
 graphqls:
@@ -111,11 +125,11 @@ network: true
 overview: 'Flotiq is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include GraphQL, Headless CMS, Content Management, REST, and API-First.
 
 
-  Flotiq''s developer surface includes documentation, pricing, engineering blog, and 7 more developer resources.'
-random_paper: 5
+  Flotiq''s developer surface includes documentation, pricing, engineering blog, and 10 more developer resources.'
+random_paper: 11
 score:
   band: emerging
-  composite: 18.5
+  composite: 19.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -124,9 +138,9 @@ score:
       mean: 15.1
       score: 0.0
       weight: 0.15
-    base: 20.75
+    base: 21.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.49
+    uncapped: 19.69
   coverage:
     artifact_dirs: 11
     catalog_earned: 32.0
@@ -134,12 +148,12 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 40.2
-    developer_ergonomics: 11.9
+    developer_ergonomics: 17.9
     discoverability: 60.0
     operational_transparency: 4.8
   previous_composite: 18.5
@@ -151,8 +165,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

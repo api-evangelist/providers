@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -650,7 +652,7 @@ plans:
 - name: Ambassador Plans Pricing
   plan_count: 4
   slug: ambassador-plans-pricing
-random_paper: 13
+random_paper: 17
 rate_limits:
 - limit_count: 2
   name: Ambassador Rate Limits
@@ -691,7 +693,7 @@ score:
       score: 10.8
       weight: 0.15
     - against: base
-      contribution: -1.09
+      contribution: -1.08
       facet: open_source
       score: 25.0
       weight: 0.1
@@ -701,9 +703,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.87
+    base: 35.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.43
+    uncapped: 33.36
   coverage:
     artifact_dirs: 19
     catalog_earned: 41.5
@@ -716,7 +718,7 @@ score:
     access_clarity: 25.5
     contract_governance: 13.6
     contract_quality: 61.3
-    developer_ergonomics: 20.2
+    developer_ergonomics: 19.8
     discoverability: 48.2
     operational_transparency: 38.1
   open_source:
@@ -736,8 +738,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

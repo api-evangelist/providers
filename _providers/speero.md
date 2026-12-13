@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 20.3
-  scored_at: '2026-11-28'
+  score: 22.2
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -126,6 +128,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/speero-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://speero.net/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: Speero (سبيرو) is Saudi Arabia's online marketplace for authentic automotive spare parts, accessories, and professional vehicle services. The platform helps car owners find OEM and aftermarket parts for their specific make and model across all major categories (engine, brakes, suspension, lighting, AC, exhaust, and more) and book maintenance, detailing, paint and dent repair, tinting, and tire care at trusted workshops across the Kingdom. It supports browse-by-vehicle, installment payment options, and WhatsApp-based customer support. Speero is a 500 Global portfolio company. It is a consumer marketplace and publishes no public developer API, but it does expose a machine-discovery surface (llms.txt, RFC 9116 security.txt, and an RFC 9727 api-catalog linkset).
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/speero.png
@@ -137,11 +143,11 @@ network: true
 overview: 'Speero is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Automotive, Marketplace, E-Commerce, and Spare Parts.
 
 
-  Speero''s developer surface includes engineering blog, support, and 16 more developer resources.'
-random_paper: 4
+  Speero''s developer surface includes engineering blog, support, and 17 more developer resources.'
+random_paper: 10
 score:
   band: emerging
-  composite: 16.5
+  composite: 17.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -150,9 +156,9 @@ score:
       mean: 15.1
       score: 19.6
       weight: 0.15
-    base: 15.86
+    base: 17.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.53
+    uncapped: 17.77
   coverage:
     artifact_dirs: 10
     catalog_earned: 27.0
@@ -160,12 +166,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 13.3
     discoverability: 55.4
     operational_transparency: 9.5
   jurisdiction:
@@ -184,8 +190,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

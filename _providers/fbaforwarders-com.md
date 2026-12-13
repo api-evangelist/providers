@@ -36,6 +36,11 @@ apis:
   slug: fbaforwarders-com-mcp-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/fbaforwarders-com/capabilities/fbaforwarders-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/fbaforwarders-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/fbaforwarders-com/agentic-access/fbaforwarders-com-agentic-access.yml
   title: ''
@@ -150,8 +155,8 @@ overview: 'FBA Forwarders publishes 1 API contract, indexed on the [APIs.io](htt
   The FBA Forwarders catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  FBA Forwarders'' developer surface includes authentication and 19 more developer resources.'
-random_paper: 6
+  FBA Forwarders'' developer surface includes authentication and 20 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 90

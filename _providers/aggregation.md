@@ -4,6 +4,6 @@ layout: provider
 name: aggregation
 nav: Providers
 network: true
-random_paper: 16
+random_paper: 12
 slug: aggregation
 ---

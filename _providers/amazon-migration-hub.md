@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.1
-  scored_at: '2026-11-28'
+  score: 35.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 60
   human_in_the_loop: 5
@@ -59,71 +61,297 @@ apis:
   baseurl_source: declared
   description: The AWS Migration Hub API from Amazon Migration Hub — 17 operation(s) for aws migration hub.
   name: Amazon Migration Hub AWS Migration Hub API
+  phrasing_intents:
+  - id: AssociateCreatedArtifact
+    intent: Associate a created artifact with a migration task
+    question: How does a migration tool link a new AMI or EC2 instance to a migration task?
+  - id: DisassociateCreatedArtifact
+    intent: Disassociate a created artifact from a migration task
+    question: How do I unlink a created AMI from a migration task?
+  - id: ListCreatedArtifacts
+    intent: List artifacts created by a migration task
+    question: Which AMIs or EC2 instances did a migration tool create for a task?
+  - id: AssociateDiscoveredResource
+    intent: Associate a discovered resource with a migration task
+    question: How do I link a discovered server to a migration task?
+  - id: DisassociateDiscoveredResource
+    intent: Disassociate a discovered resource from a migration task
+    question: How do I unlink a discovered resource from a migration task?
+  - id: ListDiscoveredResources
+    intent: List discovered resources for a migration task
+    question: Which discovered resources are linked to a migration task?
+  - id: CreateProgressUpdateStream
+    intent: Create a progress update stream
+    question: How do I create a progress update stream for my migration tool?
+  - id: DeleteProgressUpdateStream
+    intent: Delete a progress update stream
+    question: How do I delete a progress update stream and its tasks?
+  phrasing_ops: 17
   slug: amazon-migration-hub-aws-migration-hub-api
 - baseURL: http://mgh.{region}.amazonaws.com
   baseurl_source: declared
   description: The Migration Hub Operations API from Amazon Migration Hub — 1 operation(s) for migration hub operations.
   name: Amazon Migration Hub Migration Hub Operations API
+  phrasing_intents:
+  - id: NotifyApplicationState
+    intent: Notify an application's migration state
+    question: How do I tell Migration Hub that an application is still in progress?
+  - id: NotifyMigrationTaskState
+    intent: Report a migration task's progress
+    question: How do I report progress on a migration task to Migration Hub?
+  - id: ListMigrationTaskUpdates
+    intent: List a migration task's progress updates
+    question: What progress updates have been sent for a migration task?
+  - id: ListEnvironmentVpcs
+    intent: List VPCs in a Refactor Spaces environment
+    question: Which VPCs belong to a Refactor Spaces environment?
+  - id: GetHomeRegion
+    intent: Get my account's Migration Hub home region
+    question: Which region is my account set as the home region for Migration Hub?
+  - id: StartWorkflow
+    intent: Start a migration workflow
+    question: How do I kick off a migration workflow?
+  - id: StopWorkflow
+    intent: Stop an ongoing migration workflow
+    question: How do I halt a migration workflow that is still running?
+  - id: ListWorkflows
+    intent: List migration workflows
+    question: What migration workflows are available?
+  phrasing_ops: 41
   slug: amazon-migration-hub-operations-api
 - baseURL: http://mgh.{region}.amazonaws.com
   baseurl_source: declared
   description: The Migration Hub Source Resource API from Amazon Migration Hub — 3 operation(s) for migration hub source resource.
   name: Amazon Migration Hub Migration Hub Source Resource API
+  phrasing_intents:
+  - id: AssociateSourceResource
+    intent: Associate a source resource with a migration task
+    question: How do I link a source server or application to a migration task?
+  - id: DisassociateSourceResource
+    intent: Remove a source resource from a migration task
+    question: How do I unlink a source resource from a migration task?
+  - id: ListSourceResources
+    intent: List source resources on a migration task
+    question: Which source resources are linked to a migration task?
+  phrasing_ops: 3
   slug: amazon-migration-hub-source-resource-api
 - baseURL: http://mgh.{region}.amazonaws.com
   baseurl_source: declared
   description: The Migration Hub Applications API from Amazon Migration Hub — 2 operation(s) for migration hub applications.
   name: Amazon Migration Hub Migration Hub Applications API
+  phrasing_intents:
+  - id: CreateApplication
+    intent: Create a Refactor Spaces application
+    question: How do I create a Refactor Spaces application in an environment?
+  - id: ListApplications
+    intent: List Refactor Spaces applications in an environment
+    question: Which Refactor Spaces applications exist in my environment?
+  - id: DeleteApplication
+    intent: Delete a Refactor Spaces application
+    question: How do I delete a Refactor Spaces application?
+  - id: GetApplication
+    intent: Get a Refactor Spaces application
+    question: What proxy type and VPC does a Refactor Spaces application use?
+  phrasing_ops: 4
   slug: amazon-migration-hub-applications-api
 - baseURL: http://mgh.{region}.amazonaws.com
   baseurl_source: declared
   description: The Migration Hub Environments API from Amazon Migration Hub — 2 operation(s) for migration hub environments.
   name: Amazon Migration Hub Migration Hub Environments API
+  phrasing_intents:
+  - id: CreateEnvironment
+    intent: Create a Refactor Spaces environment
+    question: How do I create a Refactor Spaces environment?
+  - id: ListEnvironments
+    intent: List Refactor Spaces environments
+    question: Which Refactor Spaces environments do I own or share?
+  - id: DeleteEnvironment
+    intent: Delete a Refactor Spaces environment
+    question: How do I delete a Refactor Spaces environment?
+  - id: GetEnvironment
+    intent: Get a Refactor Spaces environment
+    question: What are the details of one Refactor Spaces environment?
+  phrasing_ops: 4
   slug: amazon-migration-hub-environments-api
 - baseURL: http://mgh.{region}.amazonaws.com
   baseurl_source: declared
   description: The Migration Hub Home Region Control API from Amazon Migration Hub — 3 operation(s) for migration hub home region control.
   name: Amazon Migration Hub Migration Hub Home Region Control API
+  phrasing_intents:
+  - id: CreateHomeRegionControl
+    intent: Set the home region for the account
+    question: How do I choose which region is my account's home region?
+  - id: DeleteHomeRegionControl
+    intent: Delete the home region control
+    question: How do I remove the home region configuration from my account?
+  - id: DescribeHomeRegionControls
+    intent: Describe home region controls
+    question: Which home region control does my account have?
+  phrasing_ops: 3
   slug: amazon-migration-hub-home-region-control-api
 - baseURL: http://mgh.{region}.amazonaws.com
   baseurl_source: declared
   description: The Migration Hub Migrationworkflow API from Amazon Migration Hub — 2 operation(s) for migration hub migrationworkflow.
   name: Amazon Migration Hub Migration Hub Migrationworkflow API
+  phrasing_intents:
+  - id: CreateWorkflow
+    intent: Create a migration workflow
+    question: How do I orchestrate a migration with a template in Migration Hub?
+  - id: GetWorkflow
+    intent: Get a migration workflow
+    question: What input parameters and status does a workflow have?
+  - id: UpdateWorkflow
+    intent: Update a migration workflow
+    question: Can I change the input parameters of a workflow I already created?
+  - id: DeleteWorkflow
+    intent: Delete a migration workflow
+    question: How do I delete a migration workflow?
+  - id: ListWorkflows
+    intent: List migration workflows
+    question: Which migration workflows exist for a given template?
+  phrasing_ops: 5
   slug: amazon-migration-hub-migrationworkflow-api
 - baseURL: http://mgh.{region}.amazonaws.com
   baseurl_source: declared
   description: The Migration Hub Routes API from Amazon Migration Hub — 2 operation(s) for migration hub routes.
   name: Amazon Migration Hub Migration Hub Routes API
+  phrasing_intents:
+  - id: CreateRoute
+    intent: Create a Refactor Spaces route
+    question: How do I send traffic to a service in a Refactor Spaces application?
+  - id: ListRoutes
+    intent: List Refactor Spaces routes in an application
+    question: Which Refactor Spaces routes are configured in my application?
+  - id: DeleteRoute
+    intent: Delete a Refactor Spaces route
+    question: How do I remove a Refactor Spaces route from an application?
+  - id: GetRoute
+    intent: Get a Refactor Spaces route
+    question: What service does a particular Refactor Spaces route point to?
+  - id: UpdateRoute
+    intent: Activate or deactivate a Refactor Spaces route
+    question: How do I turn a Refactor Spaces route on or off?
+  phrasing_ops: 5
   slug: amazon-migration-hub-routes-api
 - baseURL: http://mgh.{region}.amazonaws.com
   baseurl_source: declared
   description: The Migration Hub Services API from Amazon Migration Hub — 2 operation(s) for migration hub services.
   name: Amazon Migration Hub Migration Hub Services API
+  phrasing_intents:
+  - id: CreateService
+    intent: Create a Refactor Spaces service
+    question: How do I create a Refactor Spaces service with a VPC endpoint?
+  - id: ListServices
+    intent: List Refactor Spaces services in an application
+    question: Which Refactor Spaces services are in my application?
+  - id: DeleteService
+    intent: Delete a Refactor Spaces service
+    question: How do I delete a Refactor Spaces service?
+  - id: GetService
+    intent: Get a Refactor Spaces service
+    question: What endpoint type does a Refactor Spaces service have?
+  phrasing_ops: 4
   slug: amazon-migration-hub-services-api
 - baseURL: http://mgh.{region}.amazonaws.com
   baseurl_source: declared
   description: The Migration Hub Tags API from Amazon Migration Hub — 2 operation(s) for migration hub tags.
   name: Amazon Migration Hub Migration Hub Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a Migration Hub resource
+    question: What tags are attached to my Migration Hub resource?
+  - id: TagResource
+    intent: Tag a Migration Hub resource
+    question: How do I tag a Migration Hub resource with key-value pairs?
+  - id: UntagResource
+    intent: Remove tags from a Migration Hub resource
+    question: How do I remove tags from a Migration Hub resource?
+  - id: ListTagsForResource
+    intent: List the tags on a resource
+    question: Which labels are currently applied to my Migration Hub resource?
+  - id: TagResource
+    intent: Add tags to a resource
+    question: How do I attach key:value labels to a Migration Hub resource?
+  - id: UntagResource
+    intent: Remove tags from a resource
+    question: How do I remove a tag from a Migration Hub resource?
+  phrasing_ops: 6
   slug: amazon-migration-hub-tags-api
 - baseURL: http://mgh.{region}.amazonaws.com
   baseurl_source: declared
   description: The Migration Hub Template API from Amazon Migration Hub — 2 operation(s) for migration hub template.
   name: Amazon Migration Hub Migration Hub Template API
+  phrasing_intents:
+  - id: CreateTemplate
+    intent: Create a migration workflow template
+    question: How do I define a reusable workflow for migrating applications?
+  - id: UpdateTemplate
+    intent: Update a migration workflow template
+    question: How do I rename or redescribe an existing migration template?
+  - id: DeleteTemplate
+    intent: Delete a migration workflow template
+    question: How do I remove a migration workflow template I no longer use?
+  phrasing_ops: 3
   slug: amazon-migration-hub-template-api
 - baseURL: http://mgh.{region}.amazonaws.com
   baseurl_source: declared
   description: The Migration Hub Workflowstep API from Amazon Migration Hub — 2 operation(s) for migration hub workflowstep.
   name: Amazon Migration Hub Migration Hub Workflowstep API
+  phrasing_intents:
+  - id: CreateWorkflowStep
+    intent: Add a step to a migration workflow
+    question: How do I add a new step to a migration workflow?
+  - id: GetWorkflowStep
+    intent: Get a step in a migration workflow
+    question: What action type and status does a particular workflow step have?
+  - id: UpdateWorkflowStep
+    intent: Update a step in a migration workflow
+    question: How do I change the status of a workflow step?
+  - id: DeleteWorkflowStep
+    intent: Delete a step from a migration workflow
+    question: How do I remove a step from a migration workflow?
+  - id: ListWorkflowSteps
+    intent: List steps in a workflow step group
+    question: Which steps are in a particular step group of a workflow?
+  phrasing_ops: 5
   slug: amazon-migration-hub-workflowstep-api
 - baseURL: http://mgh.{region}.amazonaws.com
   baseurl_source: declared
   description: The Migration Hub Workflowstepgroup API from Amazon Migration Hub — 1 operation(s) for migration hub workflowstepgroup.
   name: Amazon Migration Hub Migration Hub Workflowstepgroup API
+  phrasing_intents:
+  - id: CreateWorkflowStepGroup
+    intent: Add a step group to a workflow
+    question: How do I add a step to a migration workflow?
+  - id: ListWorkflowStepGroups
+    intent: List step groups in a migration workflow
+    question: What steps are in a migration workflow?
+  - id: GetWorkflowStepGroup
+    intent: Get a step group in a workflow
+    question: What steps make up a workflow?
+  - id: UpdateWorkflowStepGroup
+    intent: Update a step group in a workflow
+    question: How do I change the name of a step in a workflow?
+  - id: DeleteWorkflowStepGroup
+    intent: Delete a step group from a workflow
+    question: How do I remove a step from a migration workflow?
+  phrasing_ops: 5
   slug: amazon-migration-hub-workflowstepgroup-api
 - baseURL: http://mgh.{region}.amazonaws.com
   baseurl_source: declared
   description: The Resource Policy API from Amazon Migration Hub — 2 operation(s) for resource policy.
   name: Amazon Migration Hub Resource Policy API
+  phrasing_intents:
+  - id: DeleteResourcePolicy
+    intent: Delete the resource policy on an environment
+    question: How do I remove the resource policy from an environment?
+  - id: GetResourcePolicy
+    intent: Get the resource policy on an environment
+    question: What resource-based permission policy is set on my Refactor Spaces environment?
+  - id: PutResourcePolicy
+    intent: Attach a resource policy to an environment
+    question: How do I attach a resource-based permission policy to a Refactor Spaces environment?
+  phrasing_ops: 3
   slug: amazon-migration-hub-resource-policy-api
 artifact_total: 388
 collections:
@@ -1454,7 +1682,7 @@ plans:
 - name: Amazon Migration Hub Plans Pricing
   plan_count: 3
   slug: amazon-migration-hub-plans-pricing
-random_paper: 23
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Amazon Migration Hub Rate Limits
@@ -1496,8 +1724,8 @@ rules:
     warn: 12
   slug: amazon-migration-hub-spectral-rules
 score:
-  band: strong
-  composite: 64.5
+  band: exemplar
+  composite: 66.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1512,22 +1740,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.13
+    base: 64.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.45
+    uncapped: 66.63
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 70.0
     catalog_earned_first_party: 0.0
     catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.1
   facets:
     access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 81.4
-    developer_ergonomics: 51.9
+    contract_quality: 81.8
+    developer_ergonomics: 62.3
     discoverability: 80.4
     operational_transparency: 35.7
   previous_composite: 64.5
@@ -1537,8 +1765,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 93.3
-      total: 15
+      marker_coverage: 100.0
+      total: 14
     mcp: derived
   regulatory:
     applies: true
@@ -1546,8 +1774,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

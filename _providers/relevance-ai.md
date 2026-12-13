@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 64.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: First-party hosted MCP server exposing a Relevance AI project's agents, tools, workforces, knowledge tables, evals, analytics, folders and triggers to any MCP-compatible client (Claude, ChatGPT, Curso
@@ -774,7 +776,7 @@ apis:
     question: How do I pause warmup for an email address?
   phrasing_ops: 4
   slug: relevance-ai-warmup-api
-artifact_total: 53
+artifact_total: 52
 asyncapis:
 - description: ''
   name: Relevance Ai Events
@@ -1008,6 +1010,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/relevance-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/relevanceai/agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/relevanceai/cc-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/relevanceai/relevance-builder-kit
 created: '2026-03-27'
 description: 'Relevance AI is an agent platform for building, testing and running specialist AI agents and multi-agent "workforces" — teams of agents that coordinate on a shared goal. Domain experts build agents in a no-code visual builder, hold them to pass/fail quality bars with a built-in evals system, and connect them to 1,000+ integrations across sales, marketing, customer success, operations and HR. Developers reach the same platform three ways: a 566-operation REST API served from regional hosts in the US, EU and Australia; a first-party JavaScript/TypeScript SDK on npm and JSR; and a hosted, OAuth-protected MCP server at mcp.relevanceai.com that exposes agents, tools, workforces, knowledge tables, evals and analytics to any MCP client. Enterprise governance covers RBAC, human-in-the-loop approvals, SSO/SAML, PII masking, version control with rollback, multi-region data residency, and OpenTelemetry audit-log and trace streaming to the customer''s own S3 bucket. Operated by OnSearch
   Pty Ltd T/A Relevance AI; SOC 2 Type II and GDPR compliant.'
@@ -1035,12 +1049,12 @@ overview: 'Relevance AI publishes 1 API contract, indexed on the [APIs.io](https
   The Relevance AI catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Relevance AI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 42 more developer resources.'
+  Relevance AI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 45 more developer resources.'
 plans:
 - name: Relevance AI Plans Pricing
   plan_count: 4
   slug: relevance-ai-plans-pricing
-random_paper: 0
+random_paper: 20
 rate_limits:
 - limit_count: 10
   name: Relevance AI Rate Limits
@@ -1058,14 +1072,9 @@ rules:
     info: 2
     warn: 6
   slug: relevance-ai-rules
-scopes:
-- name: Relevance AI Scopes
-  scope_count: 0
-  slug: relevance-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 81.9
+  composite: 81.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1080,9 +1089,9 @@ score:
       mean: 7.06
       score: 100.0
       weight: 0.1
-    base: 69.92
+    base: 69.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 81.94
+    uncapped: 81.62
   coverage:
     artifact_dirs: 42
     catalog_earned: 68.5
@@ -1090,12 +1099,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
     contract_quality: 62.6
-    developer_ergonomics: 71.4
+    developer_ergonomics: 69.8
     discoverability: 75.0
     operational_transparency: 66.7
   previous_composite: 81.9
@@ -1118,8 +1127,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

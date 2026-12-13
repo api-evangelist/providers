@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-28'
+  score: 32.8
+  scored_at: '2026-12-12'
 api_count: 14
 apis:
 - baseURL: https://content.coorpacademy.com/api/v2
@@ -526,6 +528,10 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/coorpacademy-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/coorpacademy/claude-workshop
 created: '2026-08-17'
 description: 'Coorpacademy is a Swiss-French corporate digital-learning platform, founded in 2013 and acquired by Australian edtech Go1 in April 2022, now marketed as "Coorpacademy by Go1". It sells a B2B SaaS learning experience platform built on inverted-pedagogy, gamified micro-learning: brand-scoped learning portals, a course and certification catalogue, skills taxonomies, learner progression and adaptive review, battles/leaderboards, and HR analytics. The platform is fronted by a public Swagger UI at api.coorpacademy.com that indexes fourteen internal-but-publicly-documented REST services — content, platform/brand management, progression, progression aggregations, SCIM 2.0 user provisioning, SCORM and SCORM-content players, H5P, transactional email, mobile, review mode, media, external upload and PDF rendering. Access to every service is key-gated; there is no self-serve developer signup, no published pricing, and no partner developer portal, so the specifications are the only machine-readable
   public surface.'
@@ -549,12 +555,12 @@ overview: 'Coorpacademy publishes 14 API contracts, indexed on the [APIs.io](htt
   The Coorpacademy catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Coorpacademy''s developer surface includes API reference, documentation, support, engineering blog, authentication, and 29 more developer resources.'
+  Coorpacademy''s developer surface includes API reference, documentation, support, engineering blog, authentication, and 30 more developer resources.'
 plans:
 - name: Coorpacademy Plans Pricing
   plan_count: 0
   slug: coorpacademy-plans-pricing
-random_paper: 23
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Coorpacademy Rate Limits
@@ -574,7 +580,7 @@ rules:
   slug: coorpacademy-rules
 score:
   band: developing
-  composite: 46.7
+  composite: 46.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -589,9 +595,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 43.3
+    base: 43.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.68
+    uncapped: 46.5
   coverage:
     artifact_dirs: 36
     catalog_earned: 44.5
@@ -599,12 +605,12 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 42.6
     contract_governance: 31.8
     contract_quality: 52.9
-    developer_ergonomics: 37.5
+    developer_ergonomics: 36.6
     discoverability: 71.4
     operational_transparency: 23.8
   jurisdiction:
@@ -633,8 +639,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

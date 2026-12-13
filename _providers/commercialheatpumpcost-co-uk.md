@@ -32,6 +32,11 @@ apis:
   slug: commercialheatpumpcost-co-uk-mcp-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/commercialheatpumpcost-co-uk/capabilities/commercialheatpumpcost-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/commercialheatpumpcost-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/commercialheatpumpcost-co-uk/agentic-access/commercialheatpumpcost-co-uk-agentic-access.yml
   title: ''
@@ -188,12 +193,12 @@ overview: 'Commercial Heat Pump Cost publishes 1 API contract, indexed on the [A
   The Commercial Heat Pump Cost catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Commercial Heat Pump Cost''s developer surface includes authentication, support, and 27 more developer resources.'
+  Commercial Heat Pump Cost''s developer surface includes authentication, support, and 28 more developer resources.'
 plans:
 - name: Commercial Heat Pump Cost Plans Pricing
   plan_count: 0
   slug: commercialheatpumpcost-co-uk-plans-pricing
-random_paper: 25
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Commercial Heat Pump Cost Rate Limits

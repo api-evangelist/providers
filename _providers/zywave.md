@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -27,11 +28,12 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.5
-  scored_at: '2026-11-28'
+  score: 54.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 152
   human_in_the_loop: 0
@@ -643,6 +645,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/zywave-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zywave/AI-Skill-Plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zywave/claude-plugin-zywave
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -1036,8 +1046,8 @@ overview: 'Zywave publishes 15 API contracts, indexed on the [APIs.io](https://a
   The Zywave catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Zywave''s developer surface includes authentication, documentation, getting-started guide, engineering blog, signup flow, support, and 31 more developer resources.'
-random_paper: 2
+  Zywave''s developer surface includes authentication, documentation, getting-started guide, engineering blog, signup flow, support, and 33 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -1058,7 +1068,7 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: developing
-  composite: 52.3
+  composite: 53.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1073,9 +1083,9 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 46.84
+    base: 47.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.27
+    uncapped: 53.33
   coverage:
     artifact_dirs: 30
     catalog_earned: 65.8
@@ -1083,12 +1093,12 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
     contract_quality: 72.2
-    developer_ergonomics: 40.5
+    developer_ergonomics: 45.8
     discoverability: 75.0
     operational_transparency: 19.0
   previous_composite: 52.3
@@ -1107,8 +1117,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 31.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

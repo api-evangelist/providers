@@ -4,24 +4,26 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Self-serve signup
+  label: Enterprise · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: enterprise
   public: false
   source:
   - plans
   - authentication
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-28'
+  score: 39.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -187,7 +190,7 @@ apis:
     question: Which builds has a particular beta tester been assigned to?
   phrasing_ops: 6
   slug: apple-builds-api
-artifact_total: 164
+artifact_total: 166
 collections:
 - collection_type: postman
   name: Apple App Store Connect Apps API
@@ -211,6 +214,70 @@ collections:
   name: Apple App Store Connect Apps Builds API
   slug: open-apple-builds-api
 common:
+- group: design
+  href: https://artifacts.apis.io/apple/rules/apple-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apple-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apple/rules/apple-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apple-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apple/rules/apple-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apple-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apple/vocabulary/apple-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/apple-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/apple/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/apple/data-model/apple-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/apple-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://security.apple.com/bounty/guidelines/
+- group: design
+  href: https://artifacts.apis.io/apple/errors/apple-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/apple-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/apple/conformance/apple-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/apple-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/apple/overlays/apple-apps-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/apple-apps-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/apple/hosts/apple-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/apple-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/apple/integrations/apple-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/apple-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/apple/vendors/apple-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/apple-vendors.yml
 - group: other
   href: https://artifacts.apis.io/apple/capabilities/apple-capability-edges.yml
   title: ''
@@ -311,10 +378,6 @@ common:
   title: ''
   type: Authentication
   url: https://developer.apple.com/documentation/appstoreconnectapi/generating-tokens-for-api-requests
-- group: learn
-  title: ''
-  type: Tutorials
-  url: https://developer.apple.com/tutorials/
 - group: build
   title: ''
   type: CodeExamples
@@ -341,6 +404,22 @@ common:
   title: ''
   type: MCPServer
   url: https://github.com/apple/ml-mcp-repo-level-coding
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.apple.com/documentation/applemusicapi
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apple/coreai-models
+coverage:
+  checked: '2026-12-07'
+  detail: OpenAPI spec endpoints on api.appstoreconnect.apple.com returned 401 Unauthorized, requiring authentication.
+  evidence:
+  - status: 401
+    url: https://api.appstoreconnect.apple.com/openapi.json
+  reason: auth-required
+  state: gated
 created: '2024-01-15'
 description: Collection of Apple's public APIs and developer resources.
 examples:
@@ -707,10 +786,10 @@ network: true
 overview: 'Apple publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Apps API, Beta Testers API, Builds API, and 18 more. Tagged areas include Apple, Developers, iOS, macOS, and Mobile.
 
 
-  The Apple catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Apple catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Apple''s developer surface includes authentication, support, engineering blog, signup flow, pricing, YouTube channel, changelog, and 23 more developer resources.'
+  Apple''s developer surface includes authentication, support, engineering blog, signup flow, pricing, YouTube channel, changelog, and 37 more developer resources.'
 plans:
 - name: Apple Plans Pricing
   plan_count: 3
@@ -731,7 +810,7 @@ press:
 - date: ''
   title: Joint statement from Google and Apple
   url: https://blog.google/company-news/inside-google/company-announcements/joint-statement-google-apple/
-random_paper: 10
+random_paper: 26
 rate_limits:
 - limit_count: 2
   name: Apple Rate Limits
@@ -749,6 +828,18 @@ rules:
     warn: 4
   slug: apple-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 118
+  extends:
+  - spectral:oas
+  name: Apple API Rules
+  rule_count: 77
+  severity_counts:
+    error: 71
+    hint: 0
+    info: 1
+    warn: 5
+  slug: apple-rules
+- authorship: generated
   effective_rule_count: 59
   extends:
   - spectral:oas
@@ -762,13 +853,13 @@ rules:
   slug: apple-spectral-rules
 score:
   band: strong
-  composite: 54.3
+  composite: 57.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 1.8
       facet: regulatory
-      mean: 15.1
+      mean: 18.4
       score: 30.4
       weight: 0.15
     - against: peer mean
@@ -777,40 +868,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.76
+    base: 56.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.34
+    uncapped: 57.37
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 50.5
+    artifact_dirs: 38
+    catalog_earned: 55.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 64.5
+    catalog_gap: 60.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.1
   facets:
     access_clarity: 42.6
-    contract_governance: 13.6
+    contract_governance: 31.8
     contract_quality: 79.7
-    developer_ergonomics: 58.3
-    discoverability: 48.3
+    developer_ergonomics: 63.3
+    discoverability: 51.7
     operational_transparency: 47.6
   previous_composite: 54.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
+    matched_via: tags
+    regime: Education & Research
+    regime_id: education
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -829,6 +923,10 @@ security:
   name: Apple Vulnerability Disclosure
   slug: apple-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: apple-add-beta-testers-to-group
+  slug: apple-add-beta-testers-to-group
 slug: apple
 tags:
 - Apple
@@ -838,6 +936,12 @@ tags:
 - Mobile
 - Technology
 - Fortune 100
+- Music
+- Streaming
+- Music Kit
+- Catalog
+- Library
+- Audio
 use_cases:
 - description: Automate app submissions, manage TestFlight beta testing, and handle app metadata at scale.
   name: App Distribution

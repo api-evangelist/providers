@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,12 +47,12 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-28'
+  score: 35.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 122
   human_in_the_loop: 6
-  name: WSO2 Agentic Access
+  name: Choreo Labs (formerly WSO2) Agentic Access
   operation_count: 268
   slug: wso2-agentic-access
   summary_line: 268 operations · 122 acting · 6 human-in-the-loop
@@ -2167,6 +2169,10 @@ common:
 - group: company
   title: ''
   type: Website
+  url: https://choreolabs.com/
+- group: company
+  title: ''
+  type: Website
   url: https://wso2.com/api-manager/
 - group: docs
   title: ''
@@ -2266,8 +2272,48 @@ common:
   title: ''
   type: DataLicense
   url: data-license/wso2-data-license.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://wso2.com/choreo/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://devportal.choreo.dev/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://wso2.com/choreo/docs/
+- group: company
+  title: ''
+  type: Blog
+  url: https://medium.com/choreo-tech-blog
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/wso2/agent-manager
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/wso2/labs-agentic-engineer
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/wso2/agent-flavored-markdown
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/wso2/docs-agent-platform
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/wso2/api-platform
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/wso2/reference-implementations-afm
 created: '2026-03-03'
-description: WSO2 API Manager is an open-source API management platform supporting REST, SOAP, and GraphQL with flexible hybrid deployment. It provides a unified control plane for managing APIs, AI models, and agents across on-premises, hybrid, and cloud environments. WSO2 is recognized as a Leader in the Forrester Wave API Management Q3 2024 report.
+description: Choreo Labs (formerly WSO2; wso2.com now redirects to choreolabs.com, observed 2026-12-05) makes WSO2 API Manager, an open-source API management platform supporting REST, SOAP, and GraphQL with flexible hybrid deployment. It provides a unified control plane for managing APIs, AI models, and agents across on-premises, hybrid, and cloud environments. WSO2 is recognized as a Leader in the Forrester Wave API Management Q3 2024 report.
 features:
 - description: Design, publish, deprecate, and retire APIs across the full lifecycle.
   name: Full API Lifecycle Management
@@ -2296,7 +2342,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: WSO2 Finops
+  name: Choreo Labs (formerly WSO2) Finops
   primary_unit: subscription
   service_category: ''
   slug: wso2-finops
@@ -5413,37 +5459,37 @@ jsonld:
 layout: provider
 mcp_servers:
 - description: Remote MCP server at apis.wso2.com requiring OAuth.
-  name: WSO2 MCP Server
+  name: Choreo Labs (formerly WSO2) MCP Server
   slug: wso2-mcp-yml
 modified: '2026-09-16'
-name: WSO2
+name: Choreo Labs (formerly WSO2)
 nav: Providers
 network: true
-overview: 'WSO2 publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 90 APIs, including Advanced Policy (Collection) API, Advanced Policy (Individual) API, AIServiceProvider API, and 87 more. Tagged areas include API Management, Gateways, Open Source, API Lifecycle, and GraphQL.
+overview: 'Choreo Labs (formerly WSO2) publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 90 APIs, including WSO2 Advanced Policy (Collection) API, WSO2 Advanced Policy (Individual) API, WSO2 AIServiceProvider API, and 87 more. Tagged areas include API Management, Gateways, Open Source, API Lifecycle, and GraphQL.
 
 
-  The WSO2 catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
+  The Choreo Labs (formerly WSO2) catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  WSO2''s developer surface includes CLI, API reference, signup flow, authentication, documentation, getting-started guide, engineering blog, and 58 more developer resources.'
+  Choreo Labs (formerly WSO2)''s developer surface includes CLI, API reference, signup flow, authentication, documentation, getting-started guide, engineering blog, and 69 more developer resources.'
 plans:
-- name: WSO2 Plans Pricing
+- name: Choreo Labs (formerly WSO2) Plans Pricing
   plan_count: 3
   slug: wso2-plans-pricing
-- name: WSO2 Price Estimates
+- name: Choreo Labs (formerly WSO2) Price Estimates
   plan_count: 0
   slug: wso2-price-estimates
-random_paper: 5
+random_paper: 3
 rate_limits:
 - limit_count: 6
-  name: WSO2 Rate Limits
+  name: Choreo Labs (formerly WSO2) Rate Limits
   slug: wso2-rate-limits
 rules:
 - authorship: provider
   effective_rule_count: 110
   extends:
   - spectral:oas
-  name: WSO2 — agent skills rules
+  name: Choreo Labs (formerly WSO2) — agent skills rules
   rule_count: 69
   severity_counts:
     error: 0
@@ -5454,7 +5500,7 @@ rules:
 - authorship: generated
   effective_rule_count: 5
   extends: []
-  name: WSO2 — jsonschema rules
+  name: Choreo Labs (formerly WSO2) — jsonschema rules
   rule_count: 5
   severity_counts:
     error: 0
@@ -5466,7 +5512,7 @@ rules:
   effective_rule_count: 58
   extends:
   - spectral:oas
-  name: WSO2 API Rules
+  name: Choreo Labs (formerly WSO2) API Rules
   rule_count: 17
   severity_counts:
     error: 8
@@ -5475,13 +5521,13 @@ rules:
     warn: 7
   slug: wso2-rules
 scopes:
-- name: WSO2 Scopes
+- name: Choreo Labs (formerly WSO2) Scopes
   scope_count: 51
   slug: wso2-scopes
   summary_line: 51 scopes · password
 score:
   band: exemplar
-  composite: 84.8
+  composite: 86.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -5491,9 +5537,9 @@ score:
       score: 45.1
       weight: 0.15
     - against: base
-      contribution: 2.48
+      contribution: 1.75
       facet: open_source
-      score: 100.0
+      score: 94.8
       weight: 0.1
     - against: peer mean
       contribution: 2.62
@@ -5501,22 +5547,22 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 75.24
+    base: 77.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 84.84
+    uncapped: 86.17
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 48
     catalog_earned: 106.3
     catalog_earned_first_party: 42.0
     catalog_gap: 8.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.4
   facets:
     access_clarity: 100.0
     contract_governance: 62.9
     contract_quality: 70.4
-    developer_ergonomics: 57.7
+    developer_ergonomics: 68.0
     discoverability: 83.3
     operational_transparency: 78.6
   jurisdiction:
@@ -5526,7 +5572,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
   open_source:
     applies: true
-    score: 100.0
+    score: 94.8
   previous_composite: 84.8
   provenance:
     agentic_access: derived
@@ -5544,8 +5590,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -5553,19 +5599,19 @@ score:
 screenshot: https://apis.io/screenshots/wso2/wso2-2026-06-20T201634.png
 security:
 - kind: authentication
-  name: WSO2 Authentication
+  name: Choreo Labs (formerly WSO2) Authentication
   slug: wso2-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: WSO2 Domain Security
+  name: Choreo Labs (formerly WSO2) Domain Security
   slug: wso2-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: WSO2 Vulnerability Disclosure
+  name: Choreo Labs (formerly WSO2) Vulnerability Disclosure
   slug: wso2-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: WSO2 Trust Center
+  name: Choreo Labs (formerly WSO2) Trust Center
   slug: wso2-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR
 skill_count: 4
@@ -5589,6 +5635,23 @@ tags:
 - REST
 - Identity Federation
 - API Gateway
+- Ai Apps
+- CI/CD
+- Cloud-Native
+- DevOps
+- Developer Portal
+- FinOps
+- IDE
+- Internal Developer Platform
+- Kubernetes
+- Lifecycle
+- Observability
+- Orchestration
+- Platform Engineering
+- Pro-Code-API-Composition
+- Unified
+- WSO2
+- Workflows
 use_cases:
 - description: Centrally manage the full lifecycle of all enterprise APIs.
   name: API Program Management
@@ -5602,5 +5665,5 @@ use_cases:
   name: Compliance and Governance
 - description: Define subscription tiers and billing for API usage-based monetization.
   name: B2B API Monetization
-website: https://wso2.com/api-manager/
+website: https://choreolabs.com/
 ---

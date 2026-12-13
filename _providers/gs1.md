@@ -16,6 +16,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -30,6 +31,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,7 +41,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'GS1 AISBL''s own live, unauthenticated GS1-Conformant Resolver, implementing the GS1-Conformant Resolver Standard 1.2.0. It takes a GS1 Digital Link URI built from a GS1 identification key and returns '
@@ -214,7 +216,7 @@ overview: 'GS1 publishes 1 API contract, indexed on the [APIs.io](https://apis.i
 
 
   GS1''s developer surface includes documentation, tooling, and 22 more developer resources.'
-random_paper: 7
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -230,7 +232,7 @@ rules:
   slug: gs1-rules
 score:
   band: emerging
-  composite: 25.5
+  composite: 25.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -245,9 +247,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 27.71
+    base: 27.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.48
+    uncapped: 25.44
   coverage:
     artifact_dirs: 15
     catalog_earned: 60.0
@@ -255,12 +257,12 @@ score:
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 6.4
     contract_governance: 27.3
     contract_quality: 56.1
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 66.1
     operational_transparency: 4.8
   jurisdiction:
@@ -284,8 +286,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

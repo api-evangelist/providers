@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-11-28'
+  generated: '2026-07-22'
   label: Unknown
   method: derived
   onboarding: unknown
@@ -17,11 +17,11 @@ description: Bessemer Venture Partners (BVP) is one of the oldest and largest ve
   its Atlas research roadmaps, and its cloud/state-of-the-industry benchmark reports. Investing out of its 12th early-stage fund (a $3.85B vehicle), Bessemer was ranked among the largest venture firms by five-year fundraising. This profile tracks Bessemer's identity and its portfolio graph across the API Evangelist network.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bessemer-venture-partners.png
 layout: provider
-modified: '2026-07-17'
+modified: '2026-12-06'
 name: Bessemer Venture Partners
 nav: Providers
 network: true
-random_paper: 0
+random_paper: 24
 slug: bessemer-venture-partners
 tags:
 - Venture Capital

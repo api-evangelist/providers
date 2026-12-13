@@ -15,15 +15,16 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-28'
+  score: 35.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -152,7 +154,7 @@ apis:
     question: How do I change the temperature settings on my thermostats?
   phrasing_ops: 1
   slug: ecobee-thermostat-update-api
-artifact_total: 22
+artifact_total: 38
 collections:
 - collection_type: open
   name: ecobee Authorization API
@@ -179,6 +181,94 @@ collections:
   name: ecobee API
   slug: open-ecobee
 common:
+- group: design
+  href: https://artifacts.apis.io/ecobee/rules/ecobee-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ecobee-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ecobee/json-ld/ecobee-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ecobee-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ecobee/vocabulary/ecobee-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ecobee-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/ecobee/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/ecobee/data-model/ecobee-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/ecobee-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/ecobee/errors/ecobee-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ecobee-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/ecobee/conformance/ecobee-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ecobee-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/ecobee/overlays/ecobee-authorization-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/ecobee-authorization-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/ecobee/well-known/ecobee-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ecobee-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ecobee/hosts/ecobee-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ecobee-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/ecobee/integrations/ecobee-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/ecobee-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/ecobee/vendors/ecobee-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ecobee-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.ecobee.com/en-us/terms-of-sale/
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.ecobee.com/s/?language=en_US
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.ecobee.com/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.ecobee.com/en-us/register/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.ecobee.com/en-us/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.ecobee.com/en-us/newsroom/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.ecobee.com/home/developer/api/introduction/index.shtml
 - group: other
   href: https://artifacts.apis.io/ecobee/capabilities/ecobee-capability-edges.yml
   title: ''
@@ -230,6 +320,14 @@ common:
   title: ''
   type: FinOps
   url: finops/ecobee-finops.yml
+coverage:
+  checked: '2026-12-08'
+  detail: API requires OAuth 2.0 PIN or authorization-code flow, no public contract accessible without authentication.
+  evidence:
+  - status: 200
+    url: https://developer.ecobee.com/home/developer/api/introduction/index.shtml
+  reason: auth-required
+  state: gated
 created: '2026-07-03'
 description: ecobee makes smart Wi-Fi thermostats, room sensors, cameras, and other connected home devices. The ecobee API is a REST-like JSON interface, based at https://api.ecobee.com/1/, that lets authorized third-party applications read and control registered ecobee thermostats - retrieving live runtime state, settings, sensors, and equipment status, updating programs and comfort settings via thermostat functions, pulling historical runtime and meter reports, grouping thermostats, and (for EMS and Utility accounts) organizing thermostats in a management-set hierarchy and issuing demand response events. Authorization uses OAuth 2.0 with an ecobee PIN flow or the standard authorization-code flow, plus refresh tokens. NOTE - as of late 2024 ecobee closed its developer program to new API-key registrations; existing keys continue to function.
 finops:
@@ -241,6 +339,51 @@ finops:
   slug: ecobee-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/ecobee.png
+json_schemas:
+- name: DemandResponseRequest
+  property_count: 3
+  slug: ecobee-demand-response-request
+- name: GroupRequest
+  property_count: 2
+  slug: ecobee-group-request
+- name: GroupResponse
+  property_count: 2
+  slug: ecobee-group-response
+- name: HierarchySetRequest
+  property_count: 4
+  slug: ecobee-hierarchy-set-request
+- name: HierarchyThermostatRequest
+  property_count: 3
+  slug: ecobee-hierarchy-thermostat-request
+- name: HierarchyUserRequest
+  property_count: 4
+  slug: ecobee-hierarchy-user-request
+- name: PinResponse
+  property_count: 5
+  slug: ecobee-pin-response
+- name: RuntimeReportResponse
+  property_count: 5
+  slug: ecobee-runtime-report-response
+- name: StatusResponse
+  property_count: 1
+  slug: ecobee-status-response
+- name: ThermostatResponse
+  property_count: 3
+  slug: ecobee-thermostat-response
+- name: ThermostatSummaryResponse
+  property_count: 4
+  slug: ecobee-thermostat-summary-response
+- name: TokenResponse
+  property_count: 5
+  slug: ecobee-token-response
+- name: UpdateThermostatRequest
+  property_count: 3
+  slug: ecobee-update-thermostat-request
+jsonld:
+- class_count: 20
+  name: Ecobee Context
+  property_count: 63
+  slug: ecobee-context
 layout: provider
 modified: '2026-07-03'
 name: ecobee
@@ -249,15 +392,15 @@ network: true
 overview: 'ecobee publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Authorization API, Demand Response API, Group API, and 4 more. Tagged areas include Smart Home, Thermostat, IoT, HVAC, and Energy.
 
 
-  The ecobee catalog on APIs.io includes 1 Spectral governance ruleset.
+  The ecobee catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ecobee''s developer surface includes authentication, documentation, and 9 more developer resources.'
+  ecobee''s developer surface includes support, signup flow, getting-started guide, authentication, documentation, and 25 more developer resources.'
 plans:
 - name: ecobee Plans Pricing
   plan_count: 2
   slug: ecobee-plans-pricing
-random_paper: 13
+random_paper: 23
 rate_limits:
 - limit_count: 4
   name: ecobee Rate Limits
@@ -276,15 +419,15 @@ rules:
     warn: 3
   slug: ecobee-rules
 score:
-  band: thin
-  composite: 28.6
+  band: developing
+  composite: 45.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.24
+      contribution: 0.36
       facet: regulatory
       mean: 13.2
-      score: 4.9
+      score: 15.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -292,41 +435,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.56
+    base: 46.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.61
+    uncapped: 45.94
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 46.5
+    artifact_dirs: 29
+    catalog_earned: 67.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.5
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 17.3
   facets:
-    access_clarity: 4.3
-    contract_governance: 13.6
-    contract_quality: 55.8
-    developer_ergonomics: 29.8
-    discoverability: 66.1
-    operational_transparency: 11.9
+    access_clarity: 31.9
+    contract_governance: 22.0
+    contract_quality: 70.6
+    developer_ergonomics: 47.1
+    discoverability: 67.9
+    operational_transparency: 26.2
   previous_composite: 28.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 15.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -340,6 +486,12 @@ security:
   name: ecobee Domain Security
   slug: ecobee-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: ecobee-authorization-flow
+  slug: ecobee-authorization-flow
+- name: ecobee-demand-response-issue
+  slug: ecobee-demand-response-issue
 slug: ecobee
 tags:
 - Smart Home

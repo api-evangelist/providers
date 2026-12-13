@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -30,7 +31,8 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,15 +41,10 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.7
-  scored_at: '2026-11-28'
-api_count: 3
+  score: 15.3
+  scored_at: '2026-12-12'
+api_count: 2
 apis:
-- baseURL: https://cli.formbio.com
-  baseurl_source: spec
-  description: API documentation is provided at the Form Bio developer docs site.
-  name: Form Bio API
-  slug: form-bio-api
 - baseURL: https://cli.formbio.com
   baseurl_source: declared
   description: The Form Bio API API from Form Bio — 1 operation(s) for form bio api.
@@ -58,7 +55,7 @@ apis:
   description: The Public API from Form Bio — 1 operation(s) for public.
   name: Form Bio Public API
   slug: form-bio-public-api
-artifact_total: 6
+artifact_total: 5
 common:
 - group: design
   href: https://artifacts.apis.io/form-bio/rules/form-bio-rules.yml
@@ -168,14 +165,14 @@ modified: '2026-10-12'
 name: Form Bio
 nav: Providers
 network: true
-overview: 'Form Bio is listed with 3 APIs on the [APIs.io](https://apis.io/) network, including Form Bio API, Public API, and 1 more. Tagged areas include Company, Biotechnology, Artificial Intelligence, Genetic Medicine, and Genome Engineering.
+overview: 'Form Bio is listed with 2 APIs on the [APIs.io](https://apis.io/) network: Form Bio API and Public API. Tagged areas include Company, Biotechnology, Artificial Intelligence, Genetic Medicine, and Genome Engineering.
 
 
   The Form Bio catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Form Bio''s developer surface includes CLI, documentation, and 18 more developer resources.'
-random_paper: 15
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -191,32 +188,32 @@ rules:
   slug: form-bio-rules
 score:
   band: thin
-  composite: 36.1
+  composite: 32.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.19
+      contribution: -0.36
       facet: regulatory
       mean: 15.1
-      score: 16.4
+      score: 12.7
       weight: 0.15
-    base: 35.94
+    base: 32.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.13
+    uncapped: 31.95
   coverage:
     artifact_dirs: 18
-    catalog_earned: 39.5
+    catalog_earned: 41.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.5
+    catalog_gap: 58.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -4.1
   facets:
-    access_clarity: 91.3
+    access_clarity: 73.9
     contract_governance: 18.2
-    contract_quality: 12.8
-    developer_ergonomics: 26.2
-    discoverability: 64.3
+    contract_quality: 13.1
+    developer_ergonomics: 23.3
+    discoverability: 67.9
     operational_transparency: 4.8
   previous_composite: 36.1
   provenance:
@@ -232,9 +229,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 12.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

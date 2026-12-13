@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -412,7 +414,7 @@ plans:
 - name: CharmHealth Plans Pricing
   plan_count: 3
   slug: charmhealth-plans-pricing
-random_paper: 9
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: CharmHealth Rate Limits
@@ -445,9 +447,9 @@ score:
       mean: 12.1
       score: 37.5
       weight: 0.15
-    base: 36.0
+    base: 35.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.81
+    uncapped: 39.77
   coverage:
     artifact_dirs: 26
     catalog_earned: 51.3
@@ -460,7 +462,7 @@ score:
     access_clarity: 46.8
     contract_governance: 9.8
     contract_quality: 55.0
-    developer_ergonomics: 10.7
+    developer_ergonomics: 10.5
     discoverability: 67.9
     operational_transparency: 21.4
   previous_composite: 39.8
@@ -477,8 +479,8 @@ score:
     regime: Health
     regime_id: health
     score: 37.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

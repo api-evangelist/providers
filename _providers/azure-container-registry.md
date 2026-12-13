@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-28'
+  score: 29.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 59
   human_in_the_loop: 0
@@ -57,93 +59,408 @@ apis:
   baseurl_source: spec
   description: The Registries API from Azure Container Registry — 7 operation(s) for registries.
   name: Azure Container Registry Registries API
+  phrasing_intents:
+  - id: Registries_CheckNameAvailability
+    intent: Check if a registry name is available
+    question: Is a container registry name globally unique and available to use?
+  - id: Registries_List
+    intent: List all container registries in a subscription
+    question: Which container registries exist across my whole subscription?
+  - id: Registries_ListByResourceGroup
+    intent: List container registries in a resource group
+    question: What container registries live in one resource group?
+  - id: Registries_Get
+    intent: Get a container registry's properties
+    question: What are the SKU, location and settings of one container registry?
+  - id: Registries_Create
+    intent: Create a container registry
+    question: How do I create a new container registry with a SKU and location?
+  - id: Registries_Update
+    intent: Update a container registry's settings
+    question: Can I change the SKU or tags of an existing registry?
+  - id: Registries_Delete
+    intent: Delete a container registry
+    question: How do I delete a container registry I no longer need?
+  - id: Registries_GenerateCredentials
+    intent: Generate a token for a registry
+    question: How do I generate a new token for a container registry?
+  phrasing_ops: 14
   slug: azure-container-registry-registries-api
 - baseURL: https://management.azure.com
   baseurl_source: spec
   description: The Replications API from Azure Container Registry — 2 operation(s) for replications.
   name: Azure Container Registry Replications API
+  phrasing_intents:
+  - id: Replications_List
+    intent: List replications of a container registry
+    question: Which geo-replications exist for my container registry?
+  - id: Replications_Get
+    intent: Get a container registry replication
+    question: What location and status does one replication of my registry have?
+  - id: Replications_Create
+    intent: Create a container registry replication
+    question: How do I geo-replicate my container registry to a new region?
+  - id: Replications_Update
+    intent: Update a container registry replication
+    question: Can I change the tags on an existing replication?
+  - id: Replications_Delete
+    intent: Delete a container registry replication
+    question: Can I remove a geo-replication from my registry?
+  phrasing_ops: 5
   slug: azure-container-registry-replications-api
 - baseURL: https://management.azure.com
   baseurl_source: spec
   description: The Webhooks API from Azure Container Registry — 5 operation(s) for webhooks.
   name: Azure Container Registry Webhooks API
+  phrasing_intents:
+  - id: Webhooks_List
+    intent: List webhooks on a container registry
+    question: Which webhooks are registered on my ACR registry?
+  - id: Webhooks_Get
+    intent: Get a webhook's configuration
+    question: What URL and settings does a specific webhook use?
+  - id: Webhooks_Create
+    intent: Create a webhook on a container registry
+    question: How do I get a webhook to notify my endpoint when a container image is pushed?
+  - id: Webhooks_Update
+    intent: Update a webhook's settings
+    question: Can I change the URL a webhook posts to?
+  - id: Webhooks_Delete
+    intent: Delete a webhook from a registry
+    question: Can I remove a webhook that's no longer needed?
+  - id: Webhooks_GetCallbackConfig
+    intent: Get a webhook's service URI and headers
+    question: Which service URI and custom headers does a webhook use?
+  - id: Webhooks_ListEvents
+    intent: List recent events for a webhook
+    question: What events has a webhook received recently?
+  - id: Webhooks_Ping
+    intent: Send a test ping to a webhook
+    question: Can I test that a webhook endpoint is reachable by sending a ping?
+  phrasing_ops: 8
   slug: azure-container-registry-webhooks-api
 - baseURL: https://{registry}.azurecr.io/
   baseurl_source: declared
   description: The Blobs API from microsoft-azure-container-registry — 1 operation(s) for blobs.
   name: Azure Container Registry Blobs API
+  phrasing_intents:
+  - id: ContainerRegistryBlob_GetBlob
+    intent: Get a blob by digest
+    question: How do I download a blob from my container registry using its digest?
+  - id: ContainerRegistryBlob_DeleteBlob
+    intent: Delete a blob from a repository
+    question: How do I remove an uploaded blob from my repository?
+  - id: ContainerRegistryBlob_CheckBlobExists
+    intent: Check a blob exists by digest
+    question: Does a blob with a given digest already exist in my repository?
+  - id: ContainerRegistryBlob_MountBlob
+    intent: Mount a blob from another repository
+    question: How do I reuse a blob from another repository without uploading it again?
+  phrasing_ops: 4
   slug: microsoft-azure-container-registry-blobs-api
 - baseURL: https://{registry}.azurecr.io/
   baseurl_source: declared
   description: The Manifests API from microsoft-azure-container-registry — 1 operation(s) for manifests.
   name: Azure Container Registry Manifests API
+  phrasing_intents:
+  - id: ContainerRegistry_GetManifest
+    intent: Get a manifest by tag or digest
+    question: How do I fetch the manifest for an image tag?
+  - id: ContainerRegistry_CreateManifest
+    intent: Create or overwrite a manifest
+    question: How do I push a new manifest for an image?
+  - id: ContainerRegistry_DeleteManifest
+    intent: Delete a manifest by digest
+    question: How do I delete an image manifest?
+  phrasing_ops: 3
   slug: microsoft-azure-container-registry-manifests-api
 - baseURL: https://{registry}.azurecr.io/
   baseurl_source: declared
   description: The Acr API from Azure Container Registry — 6 operation(s) for acr.
   name: Azure Container Registry Acr API
+  phrasing_intents:
+  - id: ContainerRegistry_GetProperties
+    intent: Get a repository's attributes
+    question: What attributes are set on a repository in my container registry?
+  - id: ContainerRegistry_UpdateProperties
+    intent: Update a repository's attributes
+    question: Can I disable deletion on a repository?
+  - id: ContainerRegistry_DeleteRepository
+    intent: Delete a repository
+    question: How do I delete a whole repository from my container registry?
+  - id: ContainerRegistry_GetManifests
+    intent: List a repository's manifests
+    question: Which manifests exist in a repository?
+  - id: ContainerRegistry_GetManifestProperties
+    intent: Get a manifest's attributes
+    question: What attributes does a specific manifest have?
+  - id: ContainerRegistry_UpdateManifestProperties
+    intent: Update a manifest's attributes
+    question: Can I disable deletion on a manifest?
+  - id: ContainerRegistry_GetTags
+    intent: List a repository's tags
+    question: Which tags point to manifests in a repository?
+  - id: ContainerRegistry_GetTagProperties
+    intent: Get a tag's attributes
+    question: What attributes does a specific tag have?
+  phrasing_ops: 11
   slug: azure-container-registry-acr-api
 - baseURL: https://{registry}.azurecr.io/
   baseurl_source: declared
   description: The Azure Container Registry API from Azure Container Registry — 2 operation(s) for azure container registry.
   name: Azure Container Registry Azure Container Registry API
+  phrasing_intents:
+  - id: ContainerRegistryBlob_GetUploadStatus
+    intent: Check the status of a blob upload
+    question: Is my blob upload still in progress or has it finished?
+  - id: ContainerRegistryBlob_CompleteUpload
+    intent: Complete a blob upload
+    question: How do I finish a blob upload and provide the digest?
+  - id: ContainerRegistryBlob_UploadChunk
+    intent: Upload a chunk of a blob
+    question: How do I upload a chunk of a blob without finishing it?
+  - id: ContainerRegistryBlob_CancelUpload
+    intent: Cancel an unfinished blob upload
+    question: How do I cancel a blob upload that's still in progress?
+  - id: ContainerRegistry_CheckDockerV2Support
+    intent: Check Docker v2 API support
+    question: Does this container registry support the Docker Registry HTTP API v2?
+  phrasing_ops: 5
   slug: azure-container-registry-azure-container-registry-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The CacheRules API from Azure Container Registry — 2 operation(s) for cacherules.
   name: Azure Container Registry Cache Rules API
+  phrasing_intents:
+  - id: CacheRules_List
+    intent: List cache rules for a registry
+    question: Which cache rules are configured on my container registry?
+  - id: CacheRules_Get
+    intent: Get a cache rule
+    question: What does a specific cache rule on my registry do?
+  - id: CacheRules_Create
+    intent: Create a cache rule
+    question: How do I add a new cache rule to a registry?
+  - id: CacheRules_Update
+    intent: Update a cache rule
+    question: Can I change the settings of an existing cache rule?
+  - id: CacheRules_Delete
+    intent: Delete a cache rule
+    question: Can I remove a cache rule from my registry?
+  phrasing_ops: 5
   slug: azure-container-registry-cacherules-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The ConnectedRegistries API from Azure Container Registry — 3 operation(s) for connectedregistries.
   name: Azure Container Registry Connected Registries API
+  phrasing_intents:
+  - id: ConnectedRegistries_List
+    intent: List connected registries
+    question: Which registries are connected to my container registry?
+  - id: ConnectedRegistries_Get
+    intent: Get a connected registry
+    question: What are the properties of one connected registry?
+  - id: ConnectedRegistries_Create
+    intent: Connect a registry to my registry
+    question: How do I connect another registry to my container registry?
+  - id: ConnectedRegistries_Update
+    intent: Update a connected registry
+    question: Can I change the properties of an existing connected registry?
+  - id: ConnectedRegistries_Delete
+    intent: Disconnect a registry from my registry
+    question: How do I disconnect a registry from my container registry?
+  - id: ConnectedRegistries_Deactivate
+    intent: Deactivate a connected registry
+    question: How do I deactivate a connected registry without deleting it?
+  phrasing_ops: 6
   slug: azure-container-registry-connectedregistries-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The CredentialSets API from Azure Container Registry — 2 operation(s) for credentialsets.
   name: Azure Container Registry Credential Sets API
+  phrasing_intents:
+  - id: CredentialSets_List
+    intent: List credential sets for a registry
+    question: Which credential sets are configured on my container registry?
+  - id: CredentialSets_Get
+    intent: Get a credential set
+    question: What are the properties of one credential set?
+  - id: CredentialSets_Create
+    intent: Create a credential set
+    question: How do I create a credential set for a registry?
+  - id: CredentialSets_Update
+    intent: Update a credential set
+    question: Can I change the properties of an existing credential set?
+  - id: CredentialSets_Delete
+    intent: Delete a credential set
+    question: How do I remove a credential set from a registry?
+  phrasing_ops: 5
   slug: azure-container-registry-credentialsets-api
 - baseURL: https://{registry}.azurecr.io/
   baseurl_source: declared
   description: The Oauth2 API from Azure Container Registry — 2 operation(s) for oauth2.
   name: Azure Container Registry Oauth2 API
+  phrasing_intents:
+  - id: Authentication_ExchangeAadAccessTokenForAcrRefreshToken
+    intent: Exchange an Azure AD access token for an ACR refresh token
+    question: How do I trade an Azure AD access token for a refresh token for my container registry?
+  - id: Authentication_GetAcrAccessTokenFromLogin
+    intent: Get an ACR access token from username and password
+    question: How do I get an access token for my container registry using a username and password?
+  - id: Authentication_ExchangeAcrRefreshTokenForAcrAccessToken
+    intent: Exchange an ACR refresh token for an access token
+    question: How do I turn an ACR refresh token into an access token?
+  phrasing_ops: 3
   slug: azure-container-registry-oauth2-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Operations API from Azure Container Registry — 1 operation(s) for operations.
   name: Azure Container Registry Operations API
+  phrasing_intents:
+  - id: Operations_List
+    intent: List Container Registry provider operations
+    question: Which operations does the Container Registry resource provider support?
+  phrasing_ops: 1
   slug: azure-container-registry-operations-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The PrivateLinkResources API from Azure Container Registry — 2 operation(s) for privatelinkresources.
   name: Azure Container Registry Private Link Resources API
+  phrasing_intents:
+  - id: Registries_ListPrivateLinkResources
+    intent: List private link resources for a registry
+    question: Which private link groups are configured on my container registry?
+  - id: Registries_GetPrivateLinkResource
+    intent: Get one private link resource group
+    question: What does a single private link group on my registry contain?
+  phrasing_ops: 2
   slug: azure-container-registry-privatelinkresources-api
 - baseURL: https://management.azure.com/
   baseurl_source: declared
   description: The Runs API from Azure Container Registry — 4 operation(s) for runs.
   name: Azure Container Registry Runs API
+  phrasing_intents:
+  - id: Runs_List
+    intent: List runs in a container registry
+    question: Which runs have been executed in my ACR registry?
+  - id: Runs_Get
+    intent: Get a registry run
+    question: What was the outcome of a specific run in my registry?
+  - id: Runs_Update
+    intent: Enable archiving on a registry run
+    question: Can I turn on archiving for a run that already finished?
+  - id: Runs_GetLogSasUrl
+    intent: Get a download link for a run's logs
+    question: Where can I download the logs of a completed run?
+  - id: Runs_Cancel
+    intent: Cancel a running registry run
+    question: Can I stop a build or run that is still in progress?
+  phrasing_ops: 5
   slug: azure-container-registry-runs-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The ScopeMaps API from Azure Container Registry — 2 operation(s) for scopemaps.
   name: Azure Container Registry Scope Maps API
+  phrasing_intents:
+  - id: ScopeMaps_List
+    intent: List scope maps in a registry
+    question: Which scope maps exist in my ACR registry?
+  - id: ScopeMaps_Get
+    intent: Get a scope map's properties
+    question: What scopes does a particular scope map grant?
+  - id: ScopeMaps_Create
+    intent: Create a scope map
+    question: How do I define a new scope map for my registry?
+  - id: ScopeMaps_Update
+    intent: Update a scope map
+    question: Can I change the scopes on an existing scope map?
+  - id: ScopeMaps_Delete
+    intent: Delete a scope map
+    question: Can I remove a scope map from my registry?
+  phrasing_ops: 5
   slug: azure-container-registry-scopemaps-api
 - baseURL: https://management.azure.com/
   baseurl_source: declared
   description: The Tasks API from Azure Container Registry — 3 operation(s) for tasks.
   name: Azure Container Registry Tasks API
+  phrasing_intents:
+  - id: Tasks_List
+    intent: List tasks in a container registry
+    question: What tasks are defined in my ACR registry?
+  - id: Tasks_Get
+    intent: Get a container registry task
+    question: How do I view the definition of one ACR task?
+  - id: Tasks_Create
+    intent: Create a container registry task
+    question: How do I create a new build task in my ACR registry?
+  - id: Tasks_Delete
+    intent: Delete a container registry task
+    question: How do I remove a task from my ACR registry?
+  - id: Tasks_Update
+    intent: Update a container registry task
+    question: How do I change the schedule of an existing ACR task?
+  - id: Tasks_GetDetails
+    intent: Get extended details of a task
+    question: Can I see extended details including secrets for a task in my ACR?
+  phrasing_ops: 6
   slug: azure-container-registry-tasks-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Tokens API from Azure Container Registry — 2 operation(s) for tokens.
   name: Azure Container Registry Tokens API
+  phrasing_intents:
+  - id: Tokens_List
+    intent: List tokens in a container registry
+    question: Which tokens exist in my Azure Container Registry?
+  - id: Tokens_Get
+    intent: Get a container registry token
+    question: What scopes and permissions does a specific registry token have?
+  - id: Tokens_Create
+    intent: Create a token in a container registry
+    question: How do I create a new token for a container registry?
+  - id: Tokens_Update
+    intent: Update a container registry token
+    question: Can I change the scopes of an existing registry token?
+  - id: Tokens_Delete
+    intent: Delete a container registry token
+    question: Can I delete a token from my container registry?
+  phrasing_ops: 5
   slug: azure-container-registry-tokens-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Private Endpoint Connections API from Azure Container Registry — 2 operation(s) for private endpoint connections.
   name: Azure Container Registry Private Endpoint Connections API
+  phrasing_intents:
+  - id: PrivateEndpointConnections_List
+    intent: List private endpoint connections on a registry
+    question: Which private endpoint connections are attached to my container registry?
+  - id: PrivateEndpointConnections_Get
+    intent: Get a private endpoint connection on a registry
+    question: What state is a specific private endpoint connection on my registry in?
+  - id: PrivateEndpointConnections_CreateOrUpdate
+    intent: Approve or reject a private endpoint connection
+    question: How do I approve a private endpoint connection request on my registry?
+  - id: PrivateEndpointConnections_Delete
+    intent: Delete a private endpoint connection from a registry
+    question: Can I remove a private endpoint connection from my registry?
+  phrasing_ops: 4
   slug: azure-container-registry-private-endpoint-connections-api
-artifact_total: 170
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Operation API from Azure Container Registry, for operation.
+  name: Azure Container Registry Operation API
+  slug: azure-container-registry-operation-api
+- baseURL: https://{registry}.azurecr.io/
+  baseurl_source: declared
+  description: The Repositories API from Azure Container Registry, for repositories.
+  name: Azure Container Registry Repositories API
+  slug: azure-container-registry-repositories-api
+- baseURL: https://{registry}.azurecr.io/
+  baseurl_source: declared
+  description: The Tags API from Azure Container Registry, for tags.
+  name: Azure Container Registry Tags API
+  slug: azure-container-registry-tags-api
+artifact_total: 173
 collections:
 - collection_type: open
   name: ContainerRegistryManagementClient Operation API
@@ -818,7 +1135,7 @@ modified: '2026-05-19'
 name: Azure Container Registry
 nav: Providers
 network: true
-overview: 'Azure Container Registry publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Registries API, Replications API, Webhooks API, and 15 more. Tagged areas include Microsoft Azure, Container Images, Containers, Docker, and Registry.
+overview: 'Azure Container Registry publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Registries API, Replications API, Webhooks API, and 18 more. Tagged areas include Microsoft Azure, Container Images, Containers, Docker, and Registry.
 
 
   The Azure Container Registry catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
@@ -829,7 +1146,7 @@ plans:
 - name: Azure Container Registry Plans Pricing
   plan_count: 3
   slug: azure-container-registry-plans-pricing
-random_paper: 23
+random_paper: 1
 rate_limits:
 - limit_count: 22
   name: Azure Container Registry Rate Limits
@@ -877,7 +1194,7 @@ scopes:
   summary_line: 2 scopes · implicit
 score:
   band: exemplar
-  composite: 69.7
+  composite: 70.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -892,33 +1209,33 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 64.42
+    base: 64.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.7
+    uncapped: 70.11
   coverage:
-    artifact_dirs: 46
+    artifact_dirs: 47
     catalog_earned: 88.0
     catalog_earned_first_party: 24.0
     catalog_gap: 27.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 76.6
     contract_governance: 31.8
-    contract_quality: 59.8
-    developer_ergonomics: 66.1
+    contract_quality: 60.8
+    developer_ergonomics: 66.9
     discoverability: 78.3
     operational_transparency: 71.4
-  previous_composite: 69.7
+  previous_composite: 69.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 75.0
+      callable: 76.2
       derived: 0
-      marker_coverage: 2.3
-      total: 44
+      marker_coverage: 19.0
+      total: 21
     mcp: first-party
     skills: derived
   regulatory:
@@ -927,8 +1244,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

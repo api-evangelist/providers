@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 64
   human_in_the_loop: 2
@@ -876,6 +878,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/streamelements-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/streamelements/obs-streamelements-core
 created: '2026-07-17'
 description: StreamElements is a cloud-based platform for live streamers and content creators on Twitch, YouTube, Kick and Facebook, offering 100% free customizable overlays and alerts, a chatbot, tipping and donations, loyalty points, giveaways and contests, song requests, a media/merch store, brand sponsorships, and analytics — all managed from the StreamElements dashboard. Developers integrate through a public REST API at api.streamelements.com (kappa v2/v3) authenticated with JWT, overlay API keys, or OAuth2, plus the Astro real-time WebSocket gateway (wss://astro.streamelements.com) for live event topics.
 image: https://streamelements.com/logo.png
@@ -890,8 +896,8 @@ overview: 'StreamElements publishes 1 API contract, indexed on the [APIs.io](htt
   The StreamElements catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  StreamElements'' developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 29 more developer resources.'
-random_paper: 5
+  StreamElements'' developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 30 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 108
@@ -912,7 +918,7 @@ scopes:
   summary_line: 20 scopes · authorizationCode
 score:
   band: developing
-  composite: 46.8
+  composite: 45.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -927,9 +933,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.9
+    base: 44.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.77
+    uncapped: 45.65
   coverage:
     artifact_dirs: 36
     catalog_earned: 41.5
@@ -937,14 +943,14 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.1
   facets:
     access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 62.2
-    developer_ergonomics: 37.5
+    developer_ergonomics: 36.6
     discoverability: 73.2
-    operational_transparency: 40.5
+    operational_transparency: 33.3
   previous_composite: 46.8
   provenance:
     agentic_access: derived
@@ -962,8 +968,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

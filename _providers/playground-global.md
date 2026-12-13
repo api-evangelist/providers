@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-11-28'
+  generated: '2026-07-22'
   label: Unknown
   method: derived
   onboarding: unknown
@@ -17,11 +17,11 @@ description: 'Playground Global is an early-stage deep tech venture capital firm
   portfolio companies include PsiQuantum, Relativity Space, Ultima Genomics, d-Matrix, Velo3D (NYSE), and MosaicML (acquired by Databricks).'
 image: https://cdn.prod.website-files.com/67a0cf547fd16e142c2fba80/67a313441369d4566db3b44e_playground-logo-symbol.svg
 layout: provider
-modified: '2026-07-17'
+modified: '2026-12-06'
 name: Playground Global
 nav: Providers
 network: true
-random_paper: 21
+random_paper: 27
 slug: playground-global
 tags:
 - Venture Capital

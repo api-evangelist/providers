@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: On-chain market data API providing asset, token, and price information across multiple chains.
@@ -194,6 +196,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/serialized-xyz-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.serialized.xyz/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.serialized.xyz/.well-known/skills/index.json
 created: '2026-10-28'
 description: Serialized provides on‑chain market data and token security APIs. It offers real‑time price, metadata, wallet activity, and AI‑driven token code analysis across multiple EVM and Solana chains. The platform serves trading apps, terminals, and wallets with high‑performance REST and WebSocket endpoints, detailed documentation, and flexible pricing plans for developers and enterprises.
 finops:
@@ -221,7 +231,7 @@ overview: 'Serialized publishes 1 API contract indexed on the [APIs.io](https://
   The Serialized catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Serialized''s developer surface includes authentication, signup flow, pricing, documentation, API reference, getting-started guide, support, and 23 more developer resources.'
+  Serialized''s developer surface includes authentication, signup flow, pricing, documentation, API reference, getting-started guide, support, and 25 more developer resources.'
 plans:
 - name: Serialized Plans Pricing
   plan_count: 5
@@ -242,7 +252,7 @@ rules:
   slug: serialized-xyz-rules
 score:
   band: developing
-  composite: 50.1
+  composite: 49.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -257,9 +267,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.38
+    base: 50.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.05
+    uncapped: 49.79
   coverage:
     artifact_dirs: 32
     catalog_earned: 65.8
@@ -267,12 +277,12 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
     contract_quality: 53.2
-    developer_ergonomics: 56.5
+    developer_ergonomics: 55.2
     discoverability: 73.2
     operational_transparency: 7.1
   previous_composite: 50.1
@@ -286,8 +296,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

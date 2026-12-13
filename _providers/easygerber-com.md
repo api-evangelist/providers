@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.7
-  scored_at: '2026-11-28'
+  score: 24.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: EasyGerber provides a manufacturing API accessed via MCP endpoint, but no public OpenAPI or other machine‑readable contract is available.
@@ -103,6 +105,10 @@ common:
   title: ''
   type: Website
   url: https://easygerber.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/easygerber/easygerber-agent-plugin
 coverage:
   checked: '2026-11-06'
   detail: Pricing page https://www.easygerber.com/pricing returns HTML but no OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL contracts are published.
@@ -125,15 +131,15 @@ network: true
 overview: 'EasyGerber is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include PCB Design, AI Design, Parts Library, and Manufacturing files.
 
 
-  EasyGerber''s developer surface includes pricing, engineering blog, and 10 more developer resources.'
+  EasyGerber''s developer surface includes pricing, engineering blog, and 11 more developer resources.'
 plans:
 - name: EasyGerber Plans Pricing
   plan_count: 2
   slug: easygerber-com-plans-pricing
-random_paper: 25
+random_paper: 1
 score:
   band: emerging
-  composite: 12.9
+  composite: 14.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -142,9 +148,9 @@ score:
       mean: 18.4
       score: 13.7
       weight: 0.15
-    base: 13.62
+    base: 14.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.92
+    uncapped: 14.16
   coverage:
     artifact_dirs: 9
     catalog_earned: 28.0
@@ -152,12 +158,12 @@ score:
     catalog_gap: 87.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 8.6
     discoverability: 40.0
     operational_transparency: 4.8
   needs_work:
@@ -175,8 +181,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 13.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

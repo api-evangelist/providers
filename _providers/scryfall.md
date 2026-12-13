@@ -18,9 +18,10 @@ agent_readiness:
   dimensions:
     agent_card: false
     agent_skills: false
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -43,8 +45,15 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-28'
+  score: 25.1
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: Scryfall Agentic Access
+  operation_count: 46
+  slug: scryfall-agentic-access
+  summary_line: 46 operations
 api_count: 1
 apis:
 - baseURL: https://api.scryfall.com
@@ -88,7 +97,7 @@ apis:
   description: All card symbols and their semantics.
   name: Scryfall Symbology API
   slug: scryfall-symbology-api
-artifact_total: 81
+artifact_total: 82
 collections:
 - collection_type: open
   name: Scryfall Bulk Data API
@@ -112,6 +121,78 @@ collections:
   name: Scryfall Symbology API
   slug: open-scryfall-symbology-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/scryfall/agentic-access/scryfall-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/scryfall-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/scryfall/rules/scryfall-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/scryfall-rules.yml
+- group: design
+  href: https://artifacts.apis.io/scryfall/rules/scryfall-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/scryfall-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/scryfall/data-model/scryfall-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/scryfall-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/scryfall/errors/scryfall-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/scryfall-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/scryfall/conformance/scryfall-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/scryfall-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/scryfall/well-known/scryfall-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/scryfall-security.txt
+- group: auth
+  href: https://artifacts.apis.io/scryfall/well-known/scryfall-api-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/scryfall-api-security.txt
+- group: agent
+  href: https://artifacts.apis.io/scryfall/well-known/scryfall-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/scryfall-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/scryfall/hosts/scryfall-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/scryfall-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/scryfall/integrations/scryfall-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/scryfall-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/scryfall/vendors/scryfall-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/scryfall-vendors.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://scryfall.com/register
+- group: auth
+  title: ''
+  type: Security
+  url: https://scryfall.com/settings/security
+- group: other
+  title: ''
+  type: Leadership
+  url: https://scryfall.com/team
 - group: operate
   title: ''
   type: IssueTracker
@@ -303,6 +384,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/scryfall-data-license.yml
+coverage:
+  checked: '2026-12-11'
+  detail: Scryfall provides API documentation at https://scryfall.com/docs/api but no OpenAPI/GraphQL/AsyncAPI spec is publicly available.
+  evidence:
+  - status: 200
+    url: https://scryfall.com/docs/api
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-28'
 description: Scryfall is the most comprehensive free Magic - The Gathering card database. The Scryfall API exposes Cards (search, autocomplete, named, random, collection, by various IDs), Sets, Rulings, Symbology, Catalogs, Bulk Data downloads, and card-object Migrations. The service is community-funded (Patreon / Ko-fi) and offered free of charge under the Wizards of the Coast Fan Content Policy for community software, research, and content. The API is HTTPS-only, requires a descriptive User-Agent and Accept header on every request, and asks that clients keep sustained traffic under 10 requests per second.
 examples:
@@ -455,12 +544,12 @@ overview: 'Scryfall publishes 1 API contract, indexed on the [APIs.io](https://a
   The Scryfall catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Scryfall''s developer surface includes documentation, API reference, getting-started guide, engineering blog, changelog, support, tooling, and 38 more developer resources.'
+  Scryfall''s developer surface includes signup flow, documentation, API reference, getting-started guide, engineering blog, changelog, support, and 53 more developer resources.'
 plans:
 - name: Scryfall Plans Pricing
   plan_count: 2
   slug: scryfall-plans-pricing
-random_paper: 6
+random_paper: 24
 rate_limits:
 - limit_count: 5
   name: Scryfall Rate Limits
@@ -489,8 +578,8 @@ rules:
     warn: 7
   slug: scryfall-rules
 score:
-  band: developing
-  composite: 50.3
+  band: strong
+  composite: 55.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -500,7 +589,7 @@ score:
       score: 30.4
       weight: 0.15
     - against: base
-      contribution: -2.61
+      contribution: -3.13
       facet: open_source
       score: 25.0
       weight: 0.1
@@ -510,42 +599,45 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.09
+    base: 56.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.34
+    uncapped: 55.07
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 35
     catalog_earned: 63.8
     catalog_earned_first_party: 0.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.8
   facets:
-    access_clarity: 42.6
-    contract_governance: 23.5
+    access_clarity: 53.2
+    contract_governance: 41.7
     contract_quality: 61.6
-    developer_ergonomics: 65.5
-    discoverability: 66.1
+    developer_ergonomics: 64.0
+    discoverability: 78.6
     operational_transparency: 35.7
   open_source:
     applies: true
     score: 25.0
   previous_composite: 50.3
   provenance:
+    agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

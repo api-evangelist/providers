@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.8
-  scored_at: '2026-11-28'
+  score: 57.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 1
@@ -52,7 +54,7 @@ agentic_access:
   operation_count: 93
   slug: huntress-agentic-access
   summary_line: 93 operations · 37 acting · 1 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.huntress.io/v1
   baseurl_source: declared
@@ -338,7 +340,32 @@ apis:
     question: Can I change the permissions granted to a membership?
   phrasing_ops: 5
   slug: huntress-users-api
-artifact_total: 49
+- baseURL: https://api.huntress.io
+  baseurl_source: declared
+  description: Operations about PDF Reports
+  name: Huntress PDF Reports API
+  slug: huntress-pdf-reports-api
+- baseURL: https://api.huntress.io
+  baseurl_source: declared
+  description: Operations about Posture Assessments
+  name: Huntress Posture Assessments API
+  slug: huntress-posture-assessments-api
+- baseURL: https://api.huntress.io
+  baseurl_source: declared
+  description: Our SOC monitors some third-party remote access tool activity (like ScreenConnect) in the background for suspicious signals.
+  name: Huntress Remote Access API
+  slug: huntress-remote-access-api
+- baseURL: https://api.huntress.io
+  baseurl_source: declared
+  description: Operations about Security Controls
+  name: Huntress Security Controls API
+  slug: huntress-security-controls-api
+- baseURL: https://api.huntress.io
+  baseurl_source: declared
+  description: Operations about Trials
+  name: Huntress Trials API
+  slug: huntress-trials-api
+artifact_total: 90
 asyncapis:
 - description: ''
   name: Huntress Webhooks
@@ -399,6 +426,41 @@ collections:
   name: Huntress Webhooks
   slug: open-huntress-webhooks
 common:
+- group: commercial
+  href: https://artifacts.apis.io/huntress/finops/huntress-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/huntress-finops.yml
+- group: design
+  href: https://artifacts.apis.io/huntress/rules/huntress-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/huntress-rules.yml
+- group: design
+  href: https://artifacts.apis.io/huntress/json-ld/huntress-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/huntress-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/huntress/vocabulary/huntress-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/huntress-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/huntress/hosts/huntress-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/huntress-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/huntress/integrations/huntress-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/huntress-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/huntress/vendors/huntress-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/huntress-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/huntress/plans/huntress-plans-pricing.yml
   title: ''
@@ -595,6 +657,117 @@ finops:
   slug: huntress-finops
   template: false
 image: https://huntresscdn.com/portal/assets/huntress_logo_wide_teal_small-34bc9ba6.png
+json_schemas:
+- name: AccountCreationParameters
+  property_count: 11
+  slug: huntress-account-creation-parameters
+- name: Account
+  property_count: 8
+  slug: huntress-account
+- name: Actor
+  property_count: 3
+  slug: huntress-actor
+- name: Agent
+  property_count: 33
+  slug: huntress-agent
+- name: EscalationResolutionParameters
+  property_count: 2
+  slug: huntress-escalation-resolution-parameters
+- name: EscalationResolution
+  property_count: 2
+  slug: huntress-escalation-resolution
+- name: Escalation
+  property_count: 11
+  slug: huntress-escalation
+- name: EscalationWithEntities
+  property_count: 12
+  slug: huntress-escalation-with-entities
+- name: ExternalPort
+  property_count: 9
+  slug: huntress-external-port
+- name: Identity
+  property_count: 19
+  slug: huntress-identity
+- name: IncidentReport
+  property_count: 17
+  slug: huntress-incident-report
+- name: Invoice
+  property_count: 10
+  slug: huntress-invoice
+- name: IsolateAgent
+  property_count: 2
+  slug: huntress-isolate-agent
+- name: KnownVpn
+  property_count: 2
+  slug: huntress-known-vpn
+- name: MemberInvitation
+  property_count: 4
+  slug: huntress-member-invitation
+- name: MembershipCreationParameters
+  property_count: 5
+  slug: huntress-membership-creation-parameters
+- name: Membership
+  property_count: 7
+  slug: huntress-membership
+- name: MembershipUpdateParameters
+  property_count: 1
+  slug: huntress-membership-update-parameters
+- name: OrganizationCreationParameters
+  property_count: 2
+  slug: huntress-organization-creation-parameters
+- name: Organization
+  property_count: 13
+  slug: huntress-organization
+- name: OrganizationUpdateParameters
+  property_count: 3
+  slug: huntress-organization-update-parameters
+- name: OrganizationWithActualProductUsages
+  property_count: 14
+  slug: huntress-organization-with-actual-product-usages
+- name: Pagination
+  property_count: 2
+  slug: huntress-pagination
+- name: PlatformAction
+  property_count: 11
+  slug: huntress-platform-action
+- name: PlatformActionWithEntities
+  property_count: 12
+  slug: huntress-platform-action-with-entities
+- name: postV1SiemQuery
+  property_count: 4
+  slug: huntress-post-v1-siem-query
+- name: RemediationBulkRejectionParameters
+  property_count: 5
+  slug: huntress-remediation-bulk-rejection-parameters
+- name: Remediation
+  property_count: 8
+  slug: huntress-remediation
+- name: SiemQueryResult
+  property_count: 2
+  slug: huntress-siem-query-result
+- name: Signal
+  property_count: 11
+  slug: huntress-signal
+- name: SummaryReport
+  property_count: 80
+  slug: huntress-summary-report
+- name: UnwantedAccessRuleCreationParameters
+  property_count: 10
+  slug: huntress-unwanted-access-rule-creation-parameters
+- name: UnwantedAccessRule
+  property_count: 15
+  slug: huntress-unwanted-access-rule
+- name: UnwantedAccessRuleUpdateParameters
+  property_count: 3
+  slug: huntress-unwanted-access-rule-update-parameters
+- name: UpdateAgent
+  property_count: 2
+  slug: huntress-update-agent
+jsonld:
+- class_count: 49
+  name: Huntress Context
+  property_count: 247
+  slug: huntress-context
 layout: provider
 mcp_servers:
 - description: Huntress operates an official remote MCP server fronting the Huntress API, discoverable via RFC 8414 OAuth Authorization Server metadata and RFC 9728 OAuth Protected Resource metadata at api.huntress.
@@ -604,13 +777,13 @@ modified: '2026-10-06'
 name: Huntress
 nav: Providers
 network: true
-overview: 'Huntress publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Accounts API, Actor API, Agents API, and 14 more. Tagged areas include Company, Security, Cybersecurity, Managed Detection and Response, and Endpoint Security.
+overview: 'Huntress publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Accounts API, Actor API, Agents API, and 19 more. Tagged areas include Company, Security, Cybersecurity, Managed Detection and Response, and Endpoint Security.
 
 
-  The Huntress catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Huntress catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Huntress'' developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, changelog, and 33 more developer resources.'
+  Huntress'' developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, changelog, and 40 more developer resources.'
 plans:
 - name: Huntress Plans Pricing
   plan_count: 5
@@ -618,19 +791,19 @@ plans:
 - name: Huntress Price Estimates
   plan_count: 0
   slug: huntress-price-estimates
-random_paper: 8
+random_paper: 24
 rules:
 - authorship: generated
-  effective_rule_count: 97
+  effective_rule_count: 96
   extends:
   - spectral:oas
   name: Huntress API Rules
-  rule_count: 56
+  rule_count: 55
   severity_counts:
-    error: 46
+    error: 44
     hint: 0
-    info: 4
-    warn: 6
+    info: 3
+    warn: 8
   slug: huntress-rules
 scopes:
 - name: Huntress Scopes
@@ -638,8 +811,8 @@ scopes:
   slug: huntress-scopes
   summary_line: 1 scope · authorizationCode/clientCredentials
 score:
-  band: strong
-  composite: 65.4
+  band: exemplar
+  composite: 68.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -654,22 +827,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.61
+    base: 64.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.4
+    uncapped: 68.39
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 56.5
+    artifact_dirs: 44
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.0
   facets:
     access_clarity: 93.6
-    contract_governance: 18.2
-    contract_quality: 72.9
-    developer_ergonomics: 47.0
+    contract_governance: 22.0
+    contract_quality: 83.9
+    developer_ergonomics: 45.9
     discoverability: 75.0
     operational_transparency: 42.9
   previous_composite: 65.4
@@ -679,8 +852,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 94.4
-      total: 18
+      marker_coverage: 60.9
+      total: 23
     mcp: first-party
     skills: derived
   regulatory:
@@ -695,8 +868,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -710,7 +883,7 @@ security:
 - kind: domain-security
   name: Huntress Domain Security
   slug: huntress-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Huntress Vulnerability Disclosure
   slug: huntress-vulnerability-disclosure
@@ -721,9 +894,9 @@ security:
   summary_line: SOC 2, GDPR
 skill_count: 2
 skills:
-- name: Isolate and release a compromised endpoint
+- name: isolate-and-release-a-compromised-endpoint
   slug: huntress-isolate-endpoint
-- name: Triage and resolve a Huntress incident report
+- name: triage-and-resolve-a-huntress-incident-report
   slug: huntress-triage-incident-report
 slug: huntress
 tags:

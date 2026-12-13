@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-28'
+  score: 18.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 173
   human_in_the_loop: 3
@@ -53,9 +55,11 @@ agentic_access:
   operation_count: 337
   slug: keycloak-agentic-access
   summary_line: 337 operations · 173 acting · 3 human-in-the-loop
-api_count: 2
+api_count: 3
 apis:
-- description: Manage OAuth/OIDC clients within a realm
+- baseURL_template: https://{host}/admin/realms
+  baseurl_source: spec_template
+  description: Manage OAuth/OIDC clients within a realm
   name: Keycloak Clients API
   phrasing_intents:
   - id: getAdminRealmsByRealmClients
@@ -84,7 +88,9 @@ apis:
     question: What is the rotated secret of a client?
   phrasing_ops: 35
   slug: keycloak-clients-api
-- description: Manage user groups within a realm
+- baseURL_template: https://{host}/admin/realms
+  baseurl_source: spec_template
+  description: Manage user groups within a realm
   name: Keycloak Groups API
   phrasing_intents:
   - id: getAdminRealmsByRealmGroups
@@ -113,7 +119,9 @@ apis:
     question: How do I add a subgroup under an existing group?
   phrasing_ops: 11
   slug: keycloak-groups-api
-- description: Manage identity providers for federated authentication
+- baseURL_template: https://{host}/admin/realms
+  baseurl_source: spec_template
+  description: Manage identity providers for federated authentication
   name: Keycloak Identity Providers API
   phrasing_intents:
   - id: postAdminRealmsByRealmIdentityProviderImportConfig
@@ -142,7 +150,9 @@ apis:
     question: Are client authorization permissions enabled for an identity provider?
   phrasing_ops: 17
   slug: keycloak-identity-providers-api
-- description: Manage realm-level and client-level roles
+- baseURL_template: https://{host}/admin/realms
+  baseurl_source: spec_template
+  description: Manage realm-level and client-level roles
   name: Keycloak Roles API
   phrasing_intents:
   - id: getAdminRealmsByRealmClientsByClientUuidRoles
@@ -171,7 +181,9 @@ apis:
     question: How do I stop a client role from inheriting certain roles?
   phrasing_ops: 28
   slug: keycloak-roles-api
-- description: Manage users within a realm
+- baseURL_template: https://{host}/admin/realms
+  baseurl_source: spec_template
+  description: Manage users within a realm
   name: Keycloak Users API
   phrasing_intents:
   - id: getAdminRealmsByRealmUsers
@@ -612,6 +624,28 @@ apis:
     question: How do I kick off a workflow for a user or client?
   phrasing_ops: 9
   slug: keycloak-workflows-api
+- description: The Clients (v2) API from Keycloak, for clients (v2).
+  name: Keycloak Clients (v2) API
+  slug: keycloak-clients-v2-api
+- baseURL_template: https://{host}/admin/realms
+  baseurl_source: spec_template
+  description: Manage Keycloak realms
+  name: Keycloak Realms API
+  phrasing_intents:
+  - id: getRealms
+    intent: List all realms
+    question: Which Keycloak realms exist in my deployment?
+  - id: getRealm
+    intent: Get a realm's configuration
+    question: What are the settings of one specific realm?
+  - id: updateRealm
+    intent: Update a realm's settings
+    question: How do I disable registration on a realm?
+  - id: deleteRealm
+    intent: Delete a realm and its data
+    question: Can I permanently delete a realm and everything in it?
+  phrasing_ops: 4
+  slug: keycloak-realms-api
 arazzos:
 - description: Resolve a user and a group by name, add the membership, and verify it landed.
   name: Keycloak Assign a User to a Group
@@ -652,7 +686,7 @@ arazzos:
 - description: Create a realm-level role if it is missing, update it if it already exists, then read it back.
   name: Keycloak Upsert a Realm Role
   slug: keycloak-upsert-realm-role-workflow
-artifact_total: 50
+artifact_total: 61
 collections:
 - collection_type: open
   name: Keycloak Admin REST API
@@ -676,6 +710,67 @@ collections:
   name: Keycloak Admin REST Clients Users API
   slug: open-keycloak-users-api
 common:
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.keycloak.org/2017/03/how-to-setup-ms-ad-fs-30-as-brokered
+- group: design
+  href: https://artifacts.apis.io/keycloak/rules/keycloak-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/keycloak-rules.yml
+- group: design
+  href: https://artifacts.apis.io/keycloak/rules/keycloak-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/keycloak-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/keycloak/json-ld/keycloak-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/keycloak-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/keycloak/vocabulary/keycloak-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/keycloak-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/keycloak/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://www.keycloak.org/docs/latest/upgrading/
+- group: other
+  href: https://artifacts.apis.io/keycloak/hosts/keycloak-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/keycloak-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/keycloak/integrations/keycloak-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/keycloak-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/keycloak/vendors/keycloak-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/keycloak-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/keycloak/packages/keycloak-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/keycloak-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.keycloak.org/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://www.keycloak.org/server/logging/console
 - group: commercial
   href: https://artifacts.apis.io/keycloak/plans/keycloak-plans-pricing.yml
   title: ''
@@ -796,11 +891,6 @@ common:
   title: ''
   type: SecurityTxt
   url: well-known/keycloak-security.txt
-- group: agent
-  href: https://artifacts.apis.io/keycloak/llms/keycloak-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/keycloak-llms.txt
 - group: design
   href: https://artifacts.apis.io/keycloak/conformance/keycloak-conformance.yml
   title: ''
@@ -849,10 +939,6 @@ common:
   title: ''
   type: Documentation
   url: https://www.keycloak.org/documentation
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://www.keycloak.org/getting-started
 - group: build
   title: ''
   type: GitHubOrganization
@@ -866,7 +952,7 @@ common:
   type: Community
   url: https://www.keycloak.org/community
 created: '2025-01-01'
-description: Keycloak is an open source identity and access management solution for modern applications and services, providing single sign-on, identity brokering, user federation, and fine-grained authorization using OAuth 2.0 and OpenID Connect.
+description: Keycloak is an open source identity and access management platform that enables organizations to secure applications and services with modern authentication protocols. It offers single sign‑on, identity brokering, user federation across LDAP and Active Directory, and fine‑grained authorization using OAuth 2.0, OpenID Connect, SAML, and Kerberos. The solution is cloud‑native, extensible via custom providers, and supports multi‑realm deployments, making it suitable for enterprises, SaaS providers, and developers seeking a flexible IAM foundation.
 finops:
 - has_sources: false
   method: generated
@@ -876,23 +962,35 @@ finops:
   slug: keycloak-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/keycloak.png
+json_schemas:
+- name: BaseClientRepresentation
+  property_count: 11
+  slug: keycloak-base-client-representation
+- name: RealmRepresentation
+  property_count: 55
+  slug: keycloak-realm-representation
+jsonld:
+- class_count: 120
+  name: Keycloak Context
+  property_count: 521
+  slug: keycloak-context
 layout: provider
 modified: '2026-06-20'
 name: Keycloak
 nav: Providers
 network: true
-overview: 'Keycloak publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Clients API, Groups API, Identity Providers API, and 19 more. Tagged areas include Authentication, Authorization, Identity and Access Management, OAuth, and OpenID Connect.
+overview: 'Keycloak publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Clients API, Groups API, Identity Providers API, and 21 more. Tagged areas include Authentication, Authorization, Identity and Access Management, OAuth, and OpenID Connect.
 
 
-  The Keycloak catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Keycloak catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Keycloak''s developer surface includes changelog, CLI, authentication, documentation, getting-started guide, engineering blog, and 33 more developer resources.'
+  Keycloak''s developer surface includes getting-started guide, sandbox, changelog, CLI, authentication, documentation, engineering blog, and 43 more developer resources.'
 plans:
 - name: Keycloak Plans Pricing
   plan_count: 3
   slug: keycloak-plans-pricing
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: Keycloak Rate Limits
@@ -909,9 +1007,21 @@ rules:
     info: 2
     warn: 3
   slug: keycloak-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: Keycloak API Rules
+  rule_count: 60
+  severity_counts:
+    error: 48
+    hint: 0
+    info: 2
+    warn: 10
+  slug: keycloak-rules
 score:
-  band: thin
-  composite: 35.9
+  band: developing
+  composite: 48.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -921,57 +1031,58 @@ score:
       score: 22.5
       weight: 0.15
     - against: peer mean
-      contribution: -0.71
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 0.0
+      score: 22.2
       weight: 0.1
-    base: 35.52
+    base: 45.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.93
+    uncapped: 48.13
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 50.3
+    artifact_dirs: 38
+    catalog_earned: 66.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 64.8
+    catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 11.8
   facets:
     access_clarity: 6.4
-    contract_governance: 28.0
-    contract_quality: 47.8
-    developer_ergonomics: 42.9
-    discoverability: 57.1
-    operational_transparency: 35.7
+    contract_governance: 35.6
+    contract_quality: 64.6
+    developer_ergonomics: 59.9
+    discoverability: 62.5
+    operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 35.9
+  previous_composite: 36.3
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 0.0
-      total: 30
+      marker_coverage: 75.0
+      total: 24
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
-    score: 0.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/keycloak/keycloak-2026-06-20T184004.png
 security:
 - kind: authentication
@@ -986,6 +1097,18 @@ security:
   name: Keycloak Vulnerability Disclosure
   slug: keycloak-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 5
+skills:
+- name: keycloak-create-and-retrieve-realm
+  slug: keycloak-create-and-retrieve-realm
+- name: keycloak-create-and-retrieve-user
+  slug: keycloak-create-and-retrieve-user
+- name: keycloak-create-client-and-retrieve-secret
+  slug: keycloak-create-client-and-retrieve-secret
+- name: keycloak-create-realm-role-with-composites
+  slug: keycloak-create-realm-role-with-composites
+- name: keycloak-groups-create-and-manage
+  slug: keycloak-groups-create-and-manage
 slug: keycloak
 tags:
 - Authentication

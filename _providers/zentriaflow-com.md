@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,17 +11,20 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: true
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,11 +34,12 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.8
-  scored_at: '2026-11-28'
+  score: 39.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 1
@@ -60,13 +64,53 @@ apis:
   description: 'No API key. Tariff check: 60 requests an hour per IP address. HTS search and tariff calendar: 600 requests an hour per IP address, shared by the two. Both are counted over a rolling 60 minutes (bulk: '
   name: Zentria Flow Free tools API
   slug: zentriaflow-com-free-tools-api
-- baseURL: https://zentriaflow.com
+- baseURL: https://api.zentriaflow.com/api/v1
   baseurl_source: declared
   description: 'API key in `X-API-Key` or `Authorization: Bearer`. Quota per plan, see `x-rate-limits`.'
   name: Zentria Flow Keyed API
   slug: zentriaflow-com-keyed-api-api
-artifact_total: 17
+artifact_total: 19
 common:
+- group: other
+  href: https://artifacts.apis.io/zentriaflow-com/capabilities/zentriaflow-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/zentriaflow-com-capability-edges.yml
+- group: operate
+  href: https://artifacts.apis.io/zentriaflow-com/rate-limits/zentriaflow-com-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/zentriaflow-com-rate-limits.yml
+- group: operate
+  href: https://artifacts.apis.io/zentriaflow-com/changelog/zentriaflow-com-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/zentriaflow-com-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/zentriaflow-com/conventions/zentriaflow-com-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/zentriaflow-com-conventions.yml
+- group: agent
+  href: https://artifacts.apis.io/zentriaflow-com/mcp/zentriaflow-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/zentriaflow-com-mcp.yml
+- group: build
+  href: https://artifacts.apis.io/zentriaflow-com/integrations/zentriaflow-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/zentriaflow-com-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/zentriaflow-com/packages/zentriaflow-com-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/zentriaflow-com-packages.yml
+- group: build
+  href: https://artifacts.apis.io/zentriaflow-com/packages/zentriaflow-com-packages.yml
+  title: ''
+  type: Packages
+  url: packages/zentriaflow-com-packages.yml
 - group: auth
   href: https://artifacts.apis.io/zentriaflow-com/well-known/zentriaflow-com-security.txt
   title: ''
@@ -225,6 +269,10 @@ common:
   title: ''
   type: Pricing
   url: https://zentriaflow.com/pricing
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://zentriaflow.com/developers#quickstart
 created: '2026-11-16'
 description: Zentria Flow provides a cloud‑based platform that helps importers calculate landed cost, tariffs, duties and HS codes for products shipped to the United States and other markets. The service offers a REST API for programmatic access to tariff lookup, bulk HS‑code classification, duty‑rate calculations and trade‑compliance data, as well as web tools for manual cost estimation. It supports integrations with e‑commerce platforms such as Shopify and WooCommerce, and offers a developer hub with API keys, OpenAPI documentation, pricing plans, and a blog with trade‑policy guidance.
 image: https://zentriaflow.com/zentria-og.png?v=2
@@ -253,7 +301,11 @@ jsonld:
   property_count: 208
   slug: zentriaflow-com-context
 layout: provider
-modified: '2026-11-16'
+mcp_servers:
+- description: Remote MCP server at zentriaflow.com; 5 tools listed.
+  name: Zentria Flow MCP server
+  slug: zentria-flow-mcp-server
+modified: '2026-12-03'
 name: Zentria Flow
 nav: Providers
 network: true
@@ -263,28 +315,32 @@ overview: 'Zentria Flow publishes 2 API contracts indexed on the [APIs.io](https
   The Zentria Flow catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Zentria Flow''s developer surface includes SDKs, CLI, support, authentication, documentation, API reference, engineering blog, and 28 more developer resources.'
+  Zentria Flow''s developer surface includes changelog, SDKs, CLI, support, authentication, documentation, API reference, and 37 more developer resources.'
 plans:
 - name: Zentria Flow Plans Pricing
   plan_count: 9
   slug: zentriaflow-com-plans-pricing
-random_paper: 9
+random_paper: 1
+rate_limits:
+- limit_count: 9
+  name: Zentria Flow Rate Limits
+  slug: zentriaflow-com-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 112
+  effective_rule_count: 111
   extends:
   - spectral:oas
   name: Zentria Flow API Rules
-  rule_count: 71
+  rule_count: 70
   severity_counts:
-    error: 66
+    error: 65
     hint: 0
     info: 1
     warn: 4
   slug: zentriaflow-com-rules
 score:
-  band: strong
-  composite: 62.3
+  band: exemplar
+  composite: 70.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -299,31 +355,31 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 56.13
+    base: 63.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.35
+    uncapped: 70.01
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 69.8
-    catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    artifact_dirs: 26
+    catalog_earned: 81.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.2
+  delta: -0.3
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
     contract_quality: 75.5
-    developer_ergonomics: 51.8
-    discoverability: 75.0
-    operational_transparency: 14.3
+    developer_ergonomics: 64.5
+    discoverability: 76.7
+    operational_transparency: 52.4
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.1
+  previous_composite: 70.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -332,7 +388,7 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 2
-    mcp: unknown
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
@@ -340,9 +396,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: rising
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 38.9

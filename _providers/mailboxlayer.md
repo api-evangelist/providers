@@ -43,11 +43,10 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -390,7 +389,7 @@ modified: '2026-08-14'
 name: Mailboxlayer
 nav: Providers
 network: true
-overview: 'Mailboxlayer publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Bulk Check API, Check API, and 1 more. Tagged areas include Email, Email Verification, SMTP, MX Records, and Catch-All Detection.
+overview: 'Mailboxlayer publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bulk Check API, Check API, and 1 more. Tagged areas include Email, Email Verification, SMTP, MX Records, and Catch-All Detection.
 
 
   The Mailboxlayer catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -404,7 +403,7 @@ plans:
 - name: Mailboxlayer Price Estimates
   plan_count: 0
   slug: mailboxlayer-price-estimates
-random_paper: 15
+random_paper: 1
 rate_limits:
 - limit_count: 4
   name: Mailboxlayer Rate Limits
@@ -435,7 +434,7 @@ rules:
   slug: mailboxlayer-rules
 score:
   band: exemplar
-  composite: 68.3
+  composite: 67.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -444,11 +443,11 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 67.79
+    base: 67.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.31
+    uncapped: 67.78
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 36
     catalog_earned: 81.0
     catalog_earned_first_party: 24.0
     catalog_gap: 34.0
@@ -458,11 +457,11 @@ score:
   facets:
     access_clarity: 80.9
     contract_governance: 45.5
-    contract_quality: 61.9
+    contract_quality: 56.9
     developer_ergonomics: 82.7
-    discoverability: 73.2
+    discoverability: 80.4
     operational_transparency: 52.4
-  previous_composite: 68.3
+  previous_composite: 67.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -479,8 +478,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

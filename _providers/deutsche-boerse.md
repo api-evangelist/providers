@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -40,9 +42,16 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-28'
-api_count: 12
+  score: 30.7
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 7
+  human_in_the_loop: 0
+  name: Deutsche Börse Agentic Access
+  operation_count: 96
+  slug: deutsche-boerse-agentic-access
+  summary_line: 96 operations · 7 acting
+api_count: 13
 apis:
 - baseURL: https://a7.deutsche-boerse.com/api/v1
   baseurl_source: declared
@@ -193,37 +202,6 @@ apis:
   slug: a7-algo-management-api
 - baseURL: https://a7.deutsche-boerse.com/api/v1
   baseurl_source: declared
-  description: Manage customer datasets on the A7 Analytics Platform (versions 1 and 2 of the Dataset API).
-  name: A7 Analytics Platform - Dataset API
-  phrasing_intents:
-  - id: getOwners
-    intent: List the owners of datasets I can access
-    question: Which dataset owners do I have access to?
-  - id: getAvailableDatasets
-    intent: List datasets assigned to an owner
-    question: What datasets does a particular owner have assigned?
-  - id: getDatasetSpecs
-    intent: Get the schema of an owner's dataset
-    question: What columns and types does a dataset have?
-  - id: deleteDataset
-    intent: Delete a dataset
-    question: How do I delete a dataset I no longer need?
-  - id: getDatasetResults
-    intent: Query an owner's dataset
-    question: Can I filter and sort an owner's dataset results?
-  - id: getDatasetByProvider
-    intent: List datasets from one provider
-    question: Which datasets does a single provider publish?
-  - id: getDatasetByProviderByDataset
-    intent: Get a dataset's schema
-    question: What does the schema of a dataset look like?
-  - id: getDatasetResultsForDate
-    intent: Query a provider's dataset for a date
-    question: Can I get a provider's dataset results for a specific date?
-  phrasing_ops: 10
-  slug: a7-dataset-api
-- baseURL: https://a7.deutsche-boerse.com/api/v1
-  baseurl_source: declared
   description: Off-the-shelf market data insights and analytics derived from A7 granular historical order book data.
   name: A7 Analytics Platform - Market Data Insights API
   phrasing_intents:
@@ -303,7 +281,38 @@ apis:
   description: Cloud-delivered real-time market data streaming over WebSocket (host md.deutsche-boerse.com) with Protocol Buffers or JSON message encoding and API-key authentication - the published sample client sub
   name: Deutsche Börse Cloud Stream Market Data API
   slug: cloud-stream-market-data-api
-artifact_total: 39
+- baseURL: https://a7.deutsche-boerse.com/api/v1
+  baseurl_source: declared
+  description: The Dataset API API from Deutsche Börse, for dataset api.
+  name: Deutsche Börse Dataset API
+  phrasing_intents:
+  - id: getOwners
+    intent: List the owners of datasets I can access
+    question: Which dataset owners do I have access to?
+  - id: getAvailableDatasets
+    intent: List datasets assigned to an owner
+    question: What datasets does a particular owner have assigned?
+  - id: getDatasetSpecs
+    intent: Get the schema of an owner's dataset
+    question: What columns and types does a dataset have?
+  - id: deleteDataset
+    intent: Delete a dataset
+    question: How do I delete a dataset I no longer need?
+  - id: getDatasetResults
+    intent: Query an owner's dataset
+    question: Can I filter and sort an owner's dataset results?
+  - id: getAvailableDatasets
+    intent: List datasets from one provider
+    question: Which datasets does a single provider publish?
+  - id: getDatasetSpecs
+    intent: Get a dataset's schema
+    question: What does the schema of a dataset look like?
+  - id: getDatasetResultsForDate
+    intent: Query a provider's dataset for a date
+    question: Can I get a provider's dataset results for a specific date?
+  phrasing_ops: 10
+  slug: deutsche-boerse-dataset-api-api
+artifact_total: 79
 asyncapis:
 - description: 'Real-time market data streaming over WebSocket from Deutsche Börse Cloud Stream. Clients connect to md.deutsche-boerse.com with an API key generated in the GUI (passed as a token; the official Python '
   name: Deutsche Börse Cloud Stream Market Data
@@ -365,6 +374,50 @@ collections:
   slug: open-deutsche-boerse-symbols-api
 common:
 - group: other
+  href: https://artifacts.apis.io/deutsche-boerse/overlays/deutsche-boerse-dataset-api-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/deutsche-boerse-dataset-api-api-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/deutsche-boerse/agentic-access/deutsche-boerse-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/deutsche-boerse-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/deutsche-boerse/rules/deutsche-boerse-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/deutsche-boerse-rules.yml
+- group: design
+  href: https://artifacts.apis.io/deutsche-boerse/json-ld/deutsche-boerse-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/deutsche-boerse-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/deutsche-boerse/vocabulary/deutsche-boerse-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/deutsche-boerse-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/deutsche-boerse/hosts/deutsche-boerse-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/deutsche-boerse-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/deutsche-boerse/integrations/deutsche-boerse-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/deutsche-boerse-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/deutsche-boerse/vendors/deutsche-boerse-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/deutsche-boerse-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.deutsche-boerse.com/dbg-en/media
+- group: other
   href: https://artifacts.apis.io/deutsche-boerse/capabilities/deutsche-boerse-capability-edges.yml
   title: ''
   type: CapabilityMap
@@ -394,16 +447,6 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/deutsche-boerse-mcp.yml
-- group: build
-  href: https://artifacts.apis.io/deutsche-boerse/mcp/deutsche-boerse-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/deutsche-boerse-tool-crosswalk.yml
-- group: agent
-  href: https://artifacts.apis.io/deutsche-boerse/llms/deutsche-boerse-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/deutsche-boerse-llms.txt
 - group: design
   href: https://artifacts.apis.io/deutsche-boerse/conformance/deutsche-boerse-conformance.yml
   title: ''
@@ -551,35 +594,155 @@ common:
 created: '2026-07-21'
 description: Deutsche Börse AG is the Frankfurt-based, publicly listed (FWB DB1) exchange organization behind the Frankfurt Stock Exchange and Xetra cash market, the Eurex derivatives exchange, EEX, 360T, Clearstream post-trade services, and the ISS STOXX index and analytics business. Its Market Data + Services arm sells real-time, historical, and reference market data, delivered through a self-serve Group API platform (developer.deutsche-boerse.com, API-key gated REST and GraphQL), the A7 Analytics Platform cloud REST API for nanosecond order-by-order Eurex/Xetra/EEX/CME history, a Cloud Stream WebSocket feed, licensed low-latency feeds, and the Datashop for commercial data purchases.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/deutsche-boerse.png
+json_schemas:
+- name: AlgoConfiguration
+  property_count: 0
+  slug: deutsche-boerse-algo-configuration
+- name: AlgoSourceCode
+  property_count: 0
+  slug: deutsche-boerse-algo-source-code
+- name: AlgosCompact
+  property_count: 1
+  slug: deutsche-boerse-algos-compact
+- name: AlgosDetailed
+  property_count: 1
+  slug: deutsche-boerse-algos-detailed
+- name: assets
+  property_count: 1
+  slug: deutsche-boerse-assets
+- name: auction
+  property_count: 13
+  slug: deutsche-boerse-auction
+- name: auctionType
+  property_count: 0
+  slug: deutsche-boerse-auction-type
+- name: CMEOrderbook
+  property_count: 9
+  slug: deutsche-boerse-cmeorderbook
+- name: CMEOrderbooks
+  property_count: 0
+  slug: deutsche-boerse-cmeorderbooks
+- name: DataJson
+  property_count: 2
+  slug: deutsche-boerse-data-json
+- name: DatasetResults
+  property_count: 1
+  slug: deutsche-boerse-dataset-results
+- name: DatasetResultsWithMeta
+  property_count: 2
+  slug: deutsche-boerse-dataset-results-with-meta
+- name: DatasetSpecs_2
+  property_count: 2
+  slug: deutsche-boerse-dataset-specs-2
+- name: DatasetSpecs
+  property_count: 4
+  slug: deutsche-boerse-dataset-specs
+- name: Datasets_2
+  property_count: 1
+  slug: deutsche-boerse-datasets-2
+- name: dates
+  property_count: 1
+  slug: deutsche-boerse-dates
+- name: exchanges
+  property_count: 1
+  slug: deutsche-boerse-exchanges
+- name: InternalError
+  property_count: 2
+  slug: deutsche-boerse-internal-error
+- name: JobDefinition
+  property_count: 4
+  slug: deutsche-boerse-job-definition
+- name: Jobs
+  property_count: 1
+  slug: deutsche-boerse-jobs
+- name: LatenciesInsightsResultsCsv
+  property_count: 0
+  slug: deutsche-boerse-latencies-insights-results-csv
+- name: LatenciesInsightsResultsJson
+  property_count: 1
+  slug: deutsche-boerse-latencies-insights-results-json
+- name: MarketSegmentDetails
+  property_count: 0
+  slug: deutsche-boerse-market-segment-details
+- name: MarketSegmentsOverview
+  property_count: 0
+  slug: deutsche-boerse-market-segments-overview
+- name: MessageDetails
+  property_count: 1
+  slug: deutsche-boerse-message-details
+- name: Messages
+  property_count: 1
+  slug: deutsche-boerse-messages
+- name: OwnerTablesList
+  property_count: 1
+  slug: deutsche-boerse-owner-tables-list
+- name: Owners
+  property_count: 1
+  slug: deutsche-boerse-owners
+- name: Packets
+  property_count: 1
+  slug: deutsche-boerse-packets
+- name: prices
+  property_count: 0
+  slug: deutsche-boerse-prices
+- name: Results
+  property_count: 1
+  slug: deutsche-boerse-results
+- name: Securities
+  property_count: 0
+  slug: deutsche-boerse-securities
+- name: SecurityDetails
+  property_count: 0
+  slug: deutsche-boerse-security-details
+- name: SecurityIDs
+  property_count: 1
+  slug: deutsche-boerse-security-ids
+- name: SuccessMessage
+  property_count: 2
+  slug: deutsche-boerse-success-message
+- name: T7Orderbook
+  property_count: 10
+  slug: deutsche-boerse-t7-orderbook
+- name: T7Orderbooks
+  property_count: 0
+  slug: deutsche-boerse-t7-orderbooks
+- name: TransactTimes
+  property_count: 1
+  slug: deutsche-boerse-transact-times
+jsonld:
+- class_count: 55
+  name: Deutsche Boerse Context
+  property_count: 84
+  slug: deutsche-boerse-context
 layout: provider
 modified: '2026-07-22'
 name: Deutsche Börse
 nav: Providers
 network: true
-overview: 'Deutsche Börse publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including A7 Analytics Platform - Order Book API, A7 Analytics Platform - Market Data API (EOBI), A7 Analytics Platform - CME Market Data API (MDP), and 10 more. Tagged areas include Finance, Market Data, Stocks, Derivatives, and Trading.
+overview: 'Deutsche Börse publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including A7 Analytics Platform - Order Book API, A7 Analytics Platform - Market Data API (EOBI), A7 Analytics Platform - CME Market Data API (MDP), and 10 more. Tagged areas include Finance, Market Data, Stocks, Derivatives, and Trading.
 
 
-  The Deutsche Börse catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Deutsche Börse catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Deutsche Börse''s developer surface includes changelog, API reference, getting-started guide, support, authentication, developer portal, documentation, and 33 more developer resources.'
-random_paper: 4
+  Deutsche Börse''s developer surface includes changelog, API reference, getting-started guide, support, authentication, developer portal, documentation, and 40 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
-  effective_rule_count: 95
+  effective_rule_count: 100
   extends:
   - spectral:oas
   name: Deutsche Börse API Rules
-  rule_count: 54
+  rule_count: 59
   severity_counts:
-    error: 49
+    error: 54
     hint: 0
     info: 2
     warn: 3
   slug: deutsche-boerse-rules
 score:
-  band: developing
-  composite: 53.3
+  band: strong
+  composite: 56.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -594,23 +757,23 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 50.83
+    base: 53.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.29
+    uncapped: 56.3
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 44.5
+    artifact_dirs: 42
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 70.5
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.0
   facets:
     access_clarity: 40.4
-    contract_governance: 18.2
-    contract_quality: 58.5
-    developer_ergonomics: 66.1
-    discoverability: 71.4
+    contract_governance: 22.0
+    contract_quality: 69.3
+    developer_ergonomics: 64.5
+    discoverability: 73.2
     operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -622,6 +785,7 @@ score:
     - europe
   previous_composite: 53.3
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
@@ -636,8 +800,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -658,11 +822,11 @@ security:
   summary_line: security.txt · contact published
 skill_count: 3
 skills:
-- name: Look up a historical T7 order book on A7
+- name: look-up-a-historical-t7-order-book-on-a7
   slug: deutsche-boerse-a7-orderbook-lookup
-- name: Upload and run a custom algo on A7
+- name: upload-and-run-a-custom-algo-on-a7
   slug: deutsche-boerse-a7-run-algo
-- name: Query free Eurex T7 reference data over GraphQL
+- name: query-free-eurex-t7-reference-data-over-graphql
   slug: deutsche-boerse-eurex-reference-data-graphql
 slug: deutsche-boerse
 tags:

@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-28'
+  score: 24.3
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 4
 common:
@@ -179,6 +181,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/valon-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/valon-technologies/mine-best-practices
 created: '2026-07-17'
 description: Valon is a technology-first residential mortgage servicing platform founded in 2019 and headquartered in New York. Built on its own servicing system of record, Valon gives homeowners a modern app for payments, escrow, insurance, and mortgage assistance while offering lending (HELOC/HELOAN, refinance, purchase) and insurance products. Backed by Andreessen Horowitz and Westcap, Valon raised a $100M Series C in October 2024 and was approved as a Ginnie Mae issuer in December 2024. Its engineering arm, Valon Technologies, also publishes Gestalt (gestaltd.ai) — an Apache-2.0, self-hostable platform for managing agentic tools and services that unifies REST/OpenAPI, GraphQL, MCP, and executable code behind one operation model with an HTTP API, CLI, SDKs, and an MCP endpoint.
 image: https://valon.com/wp-content/uploads/2023/03/brandmark-light-1.svg
@@ -194,11 +200,11 @@ network: true
 overview: 'Valon is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Mortgage, Loan Servicing, Lending, and Fintech.
 
 
-  Valon''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, CLI, and 22 more developer resources.'
-random_paper: 24
+  Valon''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, CLI, and 23 more developer resources.'
+random_paper: 12
 score:
   band: developing
-  composite: 41.9
+  composite: 43.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -207,9 +213,9 @@ score:
       mean: 16.6
       score: 21.1
       weight: 0.15
-    base: 41.27
+    base: 42.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.95
+    uncapped: 43.35
   coverage:
     artifact_dirs: 24
     catalog_earned: 27.0
@@ -217,12 +223,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.4
   facets:
     access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 28.6
-    developer_ergonomics: 71.4
+    developer_ergonomics: 78.4
     discoverability: 58.3
     operational_transparency: 19.0
   jurisdiction:
@@ -240,8 +246,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 21.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

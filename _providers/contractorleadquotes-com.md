@@ -38,6 +38,11 @@ apis:
   slug: contractorleadquotes-com-mcp-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/contractorleadquotes-com/capabilities/contractorleadquotes-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/contractorleadquotes-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/contractorleadquotes-com/agentic-access/contractorleadquotes-com-agentic-access.yml
   title: ''
@@ -180,12 +185,12 @@ overview: 'Contractor Lead Quotes publishes 1 API contract, indexed on the [APIs
   The Contractor Lead Quotes catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Contractor Lead Quotes'' developer surface includes authentication, support, and 24 more developer resources.'
+  Contractor Lead Quotes'' developer surface includes authentication, support, and 25 more developer resources.'
 plans:
 - name: Contractor Lead Quotes Plans Pricing
   plan_count: 0
   slug: contractorleadquotes-com-plans-pricing
-random_paper: 8
+random_paper: 10
 rate_limits:
 - limit_count: 2
   name: Contractor Lead Quotes Rate Limits

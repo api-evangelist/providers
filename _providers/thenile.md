@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-28'
+  score: 31.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 78
   human_in_the_loop: 3
@@ -59,6 +61,32 @@ apis:
   baseurl_source: declared
   description: The auth API from Nile — 10 operation(s) for auth.
   name: Nile Auth API
+  phrasing_intents:
+  - id: postV2DatabasesByDatabaseAuthSignin
+    intent: Sign a user in to a database
+    question: How do I authenticate a user and create a session on a database?
+  - id: postV2DatabasesByDatabaseAuthSignout
+    intent: Sign a user out of a database
+    question: How do I end a user's session on a database?
+  - id: getV2DatabasesByDatabaseAuthSession
+    intent: Get the current session on a database
+    question: Is the user still signed in to a database?
+  - id: getV2DatabasesByDatabaseAuthCsrf
+    intent: Get a CSRF token for a database
+    question: Where do I get a CSRF token for a database?
+  - id: getV2DatabasesByDatabaseAuthProviders
+    intent: List authentication providers for a database
+    question: Which sign-in providers does a database support?
+  - id: postV2DatabasesByDatabaseAuthCallbackByProvider
+    intent: Handle a provider callback after sign-in
+    question: How do I finish the sign-in flow after an OAuth callback?
+  - id: postV2DatabasesByDatabaseAuthSessionToken
+    intent: Refresh a database session token
+    question: Can I extend the duration of a user's session on a database?
+  - id: verifyMfaChallenge
+    intent: Complete an MFA challenge
+    question: How do I confirm a second-factor code during login?
+  phrasing_ops: 15
   slug: thenile-auth-api
 - baseURL: https://global.thenile.dev
   baseurl_source: declared
@@ -69,42 +97,208 @@ apis:
   baseurl_source: declared
   description: The compute API from Nile — 2 operation(s) for compute.
   name: Nile Compute API
+  phrasing_intents:
+  - id: listComputeForDatabase
+    intent: List dedicated compute instances for a database
+    question: Which dedicated compute instances are running on my database?
+  - id: createComputeInstance
+    intent: Create a dedicated compute instance
+    question: How do I add a dedicated compute instance to a database?
+  - id: describeComputeInstance
+    intent: Describe a dedicated compute instance
+    question: What size and status is a specific compute instance?
+  - id: updateComputeInstance
+    intent: Rename or resize a dedicated compute instance
+    question: Can I resize an existing compute instance?
+  - id: deleteComputeInstance
+    intent: Delete a dedicated compute instance
+    question: How do I remove a dedicated compute instance?
+  phrasing_ops: 5
   slug: thenile-compute-api
 - baseURL: https://global.thenile.dev
   baseurl_source: declared
   description: The credentials API from Nile — 3 operation(s) for credentials.
   name: Nile Credentials API
+  phrasing_intents:
+  - id: listCredentials
+    intent: List a database's credentials
+    question: Which credentials exist for my database?
+  - id: createCredential
+    intent: Generate a new database credential
+    question: How do I create a new credential for a database?
+  - id: deleteCredential
+    intent: Delete a database credential
+    question: How do I remove a credential from a database?
+  - id: rotateCredential
+    intent: Rotate a database credential
+    question: How do I rotate a database credential?
+  phrasing_ops: 4
   slug: thenile-credentials-api
 - baseURL: https://global.thenile.dev
   baseurl_source: declared
   conformant_ops: 0
   description: The Databases API from Nile — 18 operation(s) for databases.
   name: Nile Databases API
+  phrasing_intents:
+  - id: listTenants
+    intent: List tenants in a database
+    question: Which tenants exist in my database?
+  - id: internalGetLogicalDatabase
+    intent: Get a logical database
+    question: What are the details of a logical database in the data plane?
+  - id: internalDeleteLogicalDatabase
+    intent: Delete a logical database
+    question: How do I delete a logical database and its credentials?
+  - id: internalGetDatabaseStatus
+    intent: Check a database's creation status
+    question: Has my database finished being created yet?
+  - id: identifyPrincipal
+    intent: Identify the principal behind a token
+    question: Who is the user or principal behind my current token?
+  - id: listComputeForDatabase
+    intent: List dedicated compute instances for a database
+    question: Which dedicated compute instances run my database?
+  - id: createComputeInstance
+    intent: Create a dedicated compute instance
+    question: How do I add a dedicated compute instance to my database?
+  - id: describeComputeInstance
+    intent: Describe a dedicated compute instance
+    question: What size and name does a specific compute instance have?
+  phrasing_ops: 26
   slug: thenile-databases-api
 - baseURL: https://global.thenile.dev
   baseurl_source: declared
   description: The developers API from Nile — 6 operation(s) for developers.
   name: Nile Developers API
+  phrasing_intents:
+  - id: listDeveloperInvites
+    intent: List developer invites in a workspace
+    question: Who has been invited to my workspace as a developer?
+  - id: createDeveloperInvite
+    intent: Invite a developer to a workspace
+    question: How do I invite another developer to join my workspace?
+  - id: deleteDeveloperInvite
+    intent: Revoke a developer invite
+    question: Can I cancel an invitation I sent to a developer?
+  - id: resendDeveloperInvite
+    intent: Resend a developer invitation
+    question: Can I resend an invitation to a developer who didn't get it?
+  - id: identifyDeveloper
+    intent: Get my developer identity
+    question: Which developer am I authenticated as?
+  - id: listWorkspaceDevelopers
+    intent: List developers in a workspace
+    question: Who has access to this workspace?
+  - id: removeDeveloper
+    intent: Remove a developer from a workspace
+    question: How do I take a developer out of a workspace?
+  phrasing_ops: 7
   slug: thenile-developers-api
 - baseURL: https://global.thenile.dev
   baseurl_source: declared
   description: The Internal API from Nile — 2 operation(s) for internal.
   name: Nile Internal API
+  phrasing_intents:
+  - id: listComputeClaims
+    intent: List compute claims
+    question: Which compute claims were reconciled recently?
+  - id: listDatabases
+    intent: List databases
+    question: Which databases were reconciled recently?
+  phrasing_ops: 2
   slug: thenile-internal-api
 - baseURL: https://global.thenile.dev
   baseurl_source: declared
   description: The tenants API from Nile — 7 operation(s) for tenants.
   name: Nile Tenants API
+  phrasing_intents:
+  - id: globalGetTenant
+    intent: Get a tenant in a workspace database
+    question: How do I look up a tenant in a workspace database by its slug and database name?
+  - id: globalUpdateTenant
+    intent: Rename a tenant in a workspace database
+    question: Can I rename a tenant in a workspace database?
+  - id: globalDeleteTenant
+    intent: Delete a tenant from a workspace database
+    question: How do I delete a tenant from a workspace database?
+  - id: getTenant
+    intent: Get a tenant in a database
+    question: How do I fetch a tenant from a database by its id?
+  - id: updateTenant
+    intent: Rename a tenant in a database
+    question: Can I change a tenant's name in a database?
+  - id: deleteTenant
+    intent: Delete a database tenant
+    question: How do I remove a tenant from a shared database?
+  - id: deleteMe
+    intent: Delete the current user from a database
+    question: How do I delete the user account I'm signed in as from a database?
+  - id: inviteUserToTenant
+    intent: Invite a user to a tenant
+    question: How do I invite someone to join a tenant?
+  phrasing_ops: 14
   slug: thenile-tenants-api
 - baseURL: https://global.thenile.dev
   baseurl_source: declared
   description: The users API from Nile — 27 operation(s) for users.
   name: Nile Users API
+  phrasing_intents:
+  - id: globalHandleTenantOIDCCallback
+    intent: Complete an OIDC login callback for a tenant
+    question: How does a tenant user finish the OIDC login flow with the code and state from the provider?
+  - id: globalListTenantUsers
+    intent: List users in a tenant
+    question: Who are the users that belong to a particular tenant?
+  - id: globalCreateTenantUser
+    intent: Create a user in a tenant
+    question: How do I add a new user to a tenant?
+  - id: globalGetTenantUser
+    intent: Get a user in a tenant
+    question: How do I look up one user's details within a tenant?
+  - id: globalLoginTenantUser
+    intent: Log in a user to a tenant
+    question: How does a user authenticate against a tenant?
+  - id: globalGetUser
+    intent: Get a user by id
+    question: How do I fetch a single user's profile from a database?
+  - id: globalUpdateUser
+    intent: Update a user's profile
+    question: How do I change a user's email or name?
+  - id: globalDeleteUser
+    intent: Delete a user
+    question: How do I remove a user from the database?
+  phrasing_ops: 37
   slug: thenile-users-api
 - baseURL: https://global.thenile.dev
   baseurl_source: declared
   description: The Workspaces API from Nile — 17 operation(s) for workspaces.
   name: Nile Workspaces API
+  phrasing_intents:
+  - id: globalListTenants
+    intent: List tenants in a database
+    question: Which tenants exist in a database?
+  - id: listDeveloperInvites
+    intent: List developer invites in a workspace
+    question: Who has been invited to my workspace?
+  - id: createDeveloperInvite
+    intent: Invite a developer to a workspace
+    question: How do I invite a teammate to my workspace?
+  - id: deleteDeveloperInvite
+    intent: Revoke a developer invite
+    question: How do I cancel a developer invitation?
+  - id: resendDeveloperInvite
+    intent: Resend a developer invitation
+    question: How do I resend an invitation to a teammate?
+  - id: listWorkspaceComputeMetrics
+    intent: Get compute usage metrics for a workspace
+    question: How much compute has my workspace used?
+  - id: listWorkspaces
+    intent: List workspaces I can access
+    question: Which workspaces can I use?
+  - id: createWorkspace
+    intent: Create a workspace
+    question: How do I create a new workspace?
+  phrasing_ops: 19
   slug: thenile-workspaces-api
 artifact_total: 40
 common:
@@ -401,7 +595,7 @@ rules:
   slug: thenile-rules
 score:
   band: strong
-  composite: 56.3
+  composite: 57.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -416,22 +610,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.46
+    base: 57.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.28
+    uncapped: 57.08
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 80.8
     catalog_earned_first_party: 12.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 68.6
-    developer_ergonomics: 58.9
+    contract_quality: 71.0
+    developer_ergonomics: 59.9
     discoverability: 76.7
     operational_transparency: 4.8
   needs_work:
@@ -440,14 +634,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.3
+  previous_composite: 56.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 40.0
       total: 10
     mcp: first-party
     skills: derived
@@ -457,8 +651,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

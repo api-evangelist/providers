@@ -14,13 +14,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-28'
+  score: 28.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -59,10 +61,28 @@ apis:
   slug: pops4-luxury-branded-products-api
 - baseURL: https://www.pops4.com/boards
   baseurl_source: declared
-  description: The only open source of SEC filings that publishes every corporate event the business day after it is filed, from the settled SEC daily index, reads every filer the way an actuary would, and hashes it
-  name: Edgar & Edgarette SEC Filing Boards .well-known API
-  slug: edgar-edgarette-sec-filing-boards-well-known-api
-artifact_total: 16
+  conformant_ops: 1
+  description: What was filed, by event
+  name: pops4-com Boards API
+  slug: pops4-com-boards-api
+- baseURL: https://www.pops4.com/boards
+  baseurl_source: declared
+  description: Who they are, from their own filings
+  name: pops4-com Companies API
+  slug: pops4-com-companies-api
+- baseURL: https://www.pops4.com/boards
+  baseurl_source: declared
+  conformant_ops: 0
+  description: What we said before we knew
+  name: pops4-com Ledger API
+  slug: pops4-com-ledger-api
+- baseURL: https://www.pops4.com/boards
+  baseurl_source: declared
+  conformant_ops: 2
+  description: Freshness and counting
+  name: pops4-com Status API
+  slug: pops4-com-status-api
+artifact_total: 19
 common:
 - group: design
   href: https://artifacts.apis.io/pops4-com/rules/pops4-com-rules.yml
@@ -174,14 +194,14 @@ modified: '2026-10-30'
 name: pops4-com
 nav: Providers
 network: true
-overview: 'pops4-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Edgar & Edgarette SEC Filing Boards .well-known API, and 1 more. Tagged areas include Company, Wholesale, Corporate Gifts, Branding, and B2B.
+overview: 'pops4-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Boards API, Companies API, Ledger API, and 2 more. Tagged areas include Company, Wholesale, Corporate Gifts, Branding, and B2B.
 
 
   The pops4-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   pops4-com''s developer surface includes documentation, API reference, and 15 more developer resources.'
-random_paper: 8
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -197,7 +217,7 @@ rules:
   slug: pops4-com-rules
 score:
   band: thin
-  composite: 34.6
+  composite: 34.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -206,9 +226,9 @@ score:
       mean: 15.1
       score: 8.8
       weight: 0.15
-    base: 35.53
+    base: 34.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.58
+    uncapped: 33.98
   coverage:
     artifact_dirs: 30
     catalog_earned: 60.8
@@ -216,12 +236,12 @@ score:
     catalog_gap: 39.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.6
   facets:
     access_clarity: 26.1
     contract_governance: 22.0
-    contract_quality: 63.5
-    developer_ergonomics: 23.1
+    contract_quality: 61.5
+    developer_ergonomics: 22.6
     discoverability: 71.7
     operational_transparency: 0.0
   needs_work:
@@ -247,8 +267,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 8.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

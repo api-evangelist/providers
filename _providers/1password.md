@@ -13,12 +13,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
-    agent_card: false
-    agent_skills: false
+    agent_card: conformant
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -31,8 +33,9 @@ agent_readiness:
     mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-28'
+  score: 46.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -50,7 +53,7 @@ agentic_access:
   operation_count: 66
   slug: 1password-agentic-access
   summary_line: 66 operations · 24 acting
-api_count: 4
+api_count: 5
 apis:
 - baseURL: http://localhost:8080
   baseurl_source: declared
@@ -71,16 +74,6 @@ apis:
     question: How do I deactivate a customer's partner billing account?
   phrasing_ops: 4
   slug: 1password-accounts-api
-- baseURL: http://localhost:8080
-  baseurl_source: declared
-  description: Operations for listing API requests made to the Connect server.
-  name: 1Password Activity API
-  phrasing_intents:
-  - id: listActivity
-    intent: List API activity on the Connect server
-    question: Which API requests have been made to my 1Password Connect server recently?
-  phrasing_ops: 1
-  slug: 1password-activity-api
 - baseURL: https://events.1password.com
   baseurl_source: declared
   description: Retrieve information about actions performed by team members within a 1Password account, including when an action was performed and by whom, along with details about the type and object of the action.
@@ -91,35 +84,6 @@ apis:
     question: Who signed in to our account and when?
   phrasing_ops: 1
   slug: 1password-audit-events-api
-- baseURL: http://localhost:8080
-  baseurl_source: declared
-  description: Operations for listing and retrieving files attached to items.
-  name: 1Password Files API
-  phrasing_intents:
-  - id: listFiles
-    intent: List files attached to an item
-    question: Which files are attached to a secret item in my vault?
-  - id: getFileById
-    intent: Get metadata for an item file
-    question: What are the details of one file attached to an item?
-  - id: getFileContent
-    intent: Download the raw content of an item file
-    question: How do I download the actual bytes of a file attached to a secret?
-  phrasing_ops: 3
-  slug: 1password-files-api
-- baseURL: http://localhost:8080
-  baseurl_source: declared
-  description: Operations for checking the health and status of the Connect server.
-  name: 1Password Health API
-  phrasing_intents:
-  - id: getHeartbeat
-    intent: Check that the Connect server is up
-    question: Is my 1Password Connect server responding to requests?
-  - id: getHealth
-    intent: Check the Connect server and its dependencies
-    question: Is the Connect server healthy and connected to the 1Password service?
-  phrasing_ops: 2
-  slug: 1password-health-api
 - baseURL: https://events.1password.com
   baseurl_source: declared
   description: Retrieve information about the authentication token being used, including its features and permissions.
@@ -140,41 +104,6 @@ apis:
     question: Who accessed which shared items and when?
   phrasing_ops: 1
   slug: 1password-item-usages-api
-- baseURL: http://localhost:8080
-  baseurl_source: declared
-  description: Operations for creating, reading, updating, and deleting items within vaults.
-  name: 1Password Items API
-  phrasing_intents:
-  - id: listItems
-    intent: List items in a vault
-    question: What secrets are stored in a particular vault?
-  - id: createItem
-    intent: Create a new item in a vault
-    question: How do I add a new login or note to a vault?
-  - id: getItemById
-    intent: Get an item's full details
-    question: How do I see the full fields and URLs of one item?
-  - id: replaceItem
-    intent: Replace an item's fields
-    question: How do I overwrite every field of an item at once?
-  - id: patchItem
-    intent: Patch an item's fields
-    question: Can I change just one field of an item without resending the rest?
-  - id: deleteItem
-    intent: Delete an item from a vault
-    question: How do I permanently remove an item from a vault?
-  phrasing_ops: 6
-  slug: 1password-items-api
-- baseURL: http://localhost:8080
-  baseurl_source: declared
-  description: Operations for retrieving Prometheus-style metrics from the Connect server.
-  name: 1Password Metrics API
-  phrasing_intents:
-  - id: getMetrics
-    intent: Get Connect server metrics
-    question: How many requests has my Connect server handled?
-  phrasing_ops: 1
-  slug: 1password-metrics-api
 - baseURL: https://events.1password.com
   baseurl_source: declared
   description: 'Retrieve information about sign-in attempts to 1Password accounts, including the name and IP address of the user who attempted to sign in, when the attempt was made, and for failed attempts the cause '
@@ -185,19 +114,6 @@ apis:
     question: Who tried to sign in to our 1Password account and from where?
   phrasing_ops: 1
   slug: 1password-sign-in-attempts-api
-- baseURL: http://localhost:8080
-  baseurl_source: declared
-  description: Operations for listing and retrieving vaults available to the Connect server.
-  name: 1Password Vaults API
-  phrasing_intents:
-  - id: listVaults
-    intent: List vaults Connect can access
-    question: Which vaults has my Connect server been authorized to access?
-  - id: getVaultById
-    intent: Get a vault's details
-    question: How many items are in a particular vault?
-  phrasing_ops: 2
-  slug: 1password-vaults-api
 - baseURL: https://app.trelica.com
   baseurl_source: declared
   description: List, search and manage applications, and list the accounts (users) on an application.
@@ -390,6 +306,93 @@ apis:
     question: How do I approve or reject a waiting step in a workflow run?
   phrasing_ops: 5
   slug: 1password-workflows-api
+- baseURL: http://localhost:8080
+  baseurl_source: declared
+  description: Operations for listing API requests made to the Connect server.
+  name: 1Password Activity API
+  phrasing_intents:
+  - id: listActivity
+    intent: List API activity on the Connect server
+    question: Which API requests have been made to my 1Password Connect server recently?
+  phrasing_ops: 1
+  slug: 1password-activity-api
+- baseURL: http://localhost:8080
+  baseurl_source: declared
+  description: Operations for listing and retrieving files attached to items.
+  name: 1Password Files API
+  phrasing_intents:
+  - id: listFiles
+    intent: List files attached to an item
+    question: Which files are attached to a secret item in my vault?
+  - id: getFileById
+    intent: Get metadata for an item file
+    question: What are the details of one file attached to an item?
+  - id: getFileContent
+    intent: Download the raw content of an item file
+    question: How do I download the actual bytes of a file attached to a secret?
+  phrasing_ops: 3
+  slug: 1password-files-api
+- baseURL: http://localhost:8080
+  baseurl_source: declared
+  description: Operations for checking the health and status of the Connect server.
+  name: 1Password Health API
+  phrasing_intents:
+  - id: GetHeartbeat
+    intent: Check that the Connect server is up
+    question: Is my 1Password Connect server responding to requests?
+  - id: GetServerHealth
+    intent: Check the Connect server and its dependencies
+    question: Is the Connect server healthy and connected to the 1Password service?
+  phrasing_ops: 2
+  slug: 1password-health-api
+- baseURL: http://localhost:8080
+  baseurl_source: declared
+  description: Operations for creating, reading, updating, and deleting items within vaults.
+  name: 1Password Items API
+  phrasing_intents:
+  - id: listItems
+    intent: List items in a vault
+    question: What secrets are stored in a particular vault?
+  - id: createItem
+    intent: Create a new item in a vault
+    question: How do I add a new login or note to a vault?
+  - id: getItemById
+    intent: Get an item's full details
+    question: How do I see the full fields and URLs of one item?
+  - id: replaceItem
+    intent: Replace an item's fields
+    question: How do I overwrite every field of an item at once?
+  - id: patchItem
+    intent: Patch an item's fields
+    question: Can I change just one field of an item without resending the rest?
+  - id: deleteItem
+    intent: Delete an item from a vault
+    question: How do I permanently remove an item from a vault?
+  phrasing_ops: 6
+  slug: 1password-items-api
+- baseURL: http://localhost:8080
+  baseurl_source: declared
+  description: Operations for retrieving Prometheus-style metrics from the Connect server.
+  name: 1Password Metrics API
+  phrasing_intents:
+  - id: GetPrometheusMetrics
+    intent: Get Connect server metrics
+    question: How many requests has my Connect server handled?
+  phrasing_ops: 1
+  slug: 1password-metrics-api
+- baseURL: http://localhost:8080
+  baseurl_source: declared
+  description: Operations for listing and retrieving vaults available to the Connect server.
+  name: 1Password Vaults API
+  phrasing_intents:
+  - id: listVaults
+    intent: List vaults Connect can access
+    question: Which vaults has my Connect server been authorized to access?
+  - id: getVaultById
+    intent: Get a vault's details
+    question: How many items are in a particular vault?
+  phrasing_ops: 2
+  slug: 1password-vaults-api
 arazzos:
 - description: Confirm an item exists, then permanently delete it from its vault.
   name: 1Password Decommission an Item
@@ -415,7 +418,7 @@ arazzos:
 - description: Open an item usage feed from a start time, then continue paging with the cursor while more remain.
   name: 1Password Stream Item Usages
   slug: 1password-stream-item-usages-workflow
-artifact_total: 205
+artifact_total: 208
 collections:
 - collection_type: postman
   name: 1Password Connect Server API
@@ -469,6 +472,94 @@ collections:
   name: 1Password Connect Server Accounts Vaults API
   slug: open-1password-vaults-api
 common:
+- group: design
+  href: https://artifacts.apis.io/1password/rules/1password-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/1password-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/1password/rules/1password-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/1password-rules.yml
+- group: design
+  href: https://artifacts.apis.io/1password/rules/1password-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/1password-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/1password/json-ld/1password-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/1password-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/1password/vocabulary/1password-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/1password-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/1password/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://1password.com/security
+- group: operate
+  href: https://artifacts.apis.io/1password/lifecycle/1password-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/1password-lifecycle.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.1password.com
+- group: other
+  href: https://artifacts.apis.io/1password/a2a/1password-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/1password-a2a.yml
+- group: other
+  href: https://artifacts.apis.io/1password/hosts/1password-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/1password-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/1password/integrations/1password-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/1password-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/1password/vendors/1password-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/1password-vendors.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://1password.com/sign-up/eu/
+- group: auth
+  title: ''
+  type: Security
+  url: https://1password.com/security
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://1password.com/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://1password.com/press
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.1password.dev/
+- group: auth
+  href: https://artifacts.apis.io/1password/scopes/1password-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/1password-scopes.yml
 - group: commercial
   href: https://artifacts.apis.io/1password/plans/1password-plans-pricing.yml
   title: ''
@@ -742,6 +833,26 @@ common:
   title: ''
   type: DataLicense
   url: data-license/1password-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/1password/cursor-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/1password/aws-marketplace-1password-saas-manager
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/1password/1password-claude-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/1password/1password-codex-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/1password/SCAM
 created: '2025-02-08'
 description: 1Password is a password manager that helps individuals and businesses securely store and manage passwords, credentials, and sensitive information. The platform provides a Connect Server API for programmatic secrets management, an Events API for security monitoring and audit logging, and a Partnership API for managing partner billing accounts.
 examples:
@@ -1186,18 +1297,18 @@ modified: '2026-06-20'
 name: 1Password
 nav: Providers
 network: true
-overview: '1Password publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Accounts API, Activity API, Audit Events API, and 17 more. Tagged areas include Password Manager, Passwords, Security, Secrets, and Canada.
+overview: '1Password publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Accounts API, Audit Events API, Introspection API, and 17 more. Tagged areas include Password Manager, Passwords, Security, Secrets, and Canada.
 
 
-  The 1Password catalog on APIs.io includes 4 JSON-LD contexts and 2 Spectral governance rulesets.
+  The 1Password catalog on APIs.io includes 4 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  1Password''s developer surface includes changelog, CLI, authentication, developer portal, documentation, getting-started guide, engineering blog, and 52 more developer resources.'
+  1Password''s developer surface includes signup flow, pricing, API reference, changelog, CLI, authentication, developer portal, and 76 more developer resources.'
 plans:
 - name: 1Password Plans Pricing
   plan_count: 5
   slug: 1password-plans-pricing
-random_paper: 22
+random_paper: 8
 rate_limits:
 - limit_count: 4
   name: 1Password Rate Limits
@@ -1214,6 +1325,18 @@ rules:
     info: 1
     warn: 5
   slug: 1password-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: 1Password API Rules
+  rule_count: 64
+  severity_counts:
+    error: 41
+    hint: 0
+    info: 10
+    warn: 13
+  slug: 1password-rules
 - authorship: unmarked
   effective_rule_count: 30
   extends: []
@@ -1225,16 +1348,21 @@ rules:
     info: 6
     warn: 11
   slug: 1password-spectral-rules
+scopes:
+- name: 1Password Scopes
+  scope_count: 17
+  slug: 1password-scopes
+  summary_line: 17 scopes · clientCredentials/authorizationCode
 score:
   band: exemplar
-  composite: 70.4
+  composite: 80.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 4.5
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 45.1
       weight: 0.15
     - against: peer mean
       contribution: 4.29
@@ -1242,24 +1370,24 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 63.07
+    base: 71.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.4
+    uncapped: 80.38
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 51
     catalog_earned: 73.0
     catalog_earned_first_party: 0.0
     catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.0
   facets:
-    access_clarity: 63.8
+    access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 80.1
-    developer_ergonomics: 75.0
-    discoverability: 68.3
-    operational_transparency: 35.7
+    contract_quality: 79.4
+    developer_ergonomics: 88.8
+    discoverability: 70.0
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1280,18 +1408,19 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 45.0
+      marker_coverage: 55.0
       total: 20
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 45.1
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 50.0
@@ -1308,11 +1437,15 @@ security:
 - kind: vulnerability-disclosure
   name: 1Password Vulnerability Disclosure
   slug: 1password-vulnerability-disclosure
-  summary_line: Hackerone · security.txt · contact published
+  summary_line: security.txt · contact published
 - kind: trust-center
   name: 1Password Trust Center
   slug: 1password-trust-center
   summary_line: SOC 2
+skill_count: 1
+skills:
+- name: 1-password
+  slug: 1password-1-password
 slug: 1password
 tags:
 - Password Manager

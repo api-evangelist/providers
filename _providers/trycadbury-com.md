@@ -1,27 +1,29 @@
 ---
 access_model:
   confidence: low
-  label: Unknown
+  label: Freemium
   onboarding: unknown
-  pricing: unknown
+  pricing: freemium
   public: false
   source:
+  - plans
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: signal
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
@@ -31,19 +33,57 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.1
-  scored_at: '2026-11-28'
-api_count: 0
-artifact_total: 1
+  score: 19.4
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: API documented on the Cadbury guide pages, but no machine‑readable contract was found.
+  name: Cadbury API
+  slug: cadbury-api
+artifact_total: 3
 common:
+- group: commercial
+  href: https://artifacts.apis.io/trycadbury-com/plans/trycadbury-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/trycadbury-com-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/trycadbury-com/llms/trycadbury-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/trycadbury-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/trycadbury-com/well-known/trycadbury-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/trycadbury-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/trycadbury-com/hosts/trycadbury-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/trycadbury-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/trycadbury-com/vendors/trycadbury-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/trycadbury-com-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://trycadbury.com/terms
+- group: start
+  title: ''
+  type: SignUp
+  url: https://trycadbury.com/guide/create-account-scoped-bank-matching-rule-netsuite
 - group: auth
   href: https://artifacts.apis.io/trycadbury-com/security/trycadbury-com-domain-security.yml
   title: ''
@@ -53,63 +93,107 @@ common:
   title: ''
   type: Website
   url: https://trycadbury.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://trycadbury.com/guide
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://trycadbury.com/pricing
+- group: company
+  title: ''
+  type: Blog
+  url: https://trycadbury.com/blog
+- group: operate
+  title: ''
+  type: FAQ
+  url: https://trycadbury.com/faq
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://trycadbury.com/mcp
+coverage:
+  checked: '2026-11-27'
+  detail: Documentation pages are HTML guides without any OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts.
+  evidence:
+  - status: 200
+    url: https://trycadbury.com/guide
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-11-27'
-description: 'trycadbury-com is a company surfaced via the API Evangelist harvest backlog (source: mcp-registry) and added to the network as a stub for full-pipeline profiling.'
+description: Cadbury provides an AI assistant specialized for NetSuite users, offering context‑aware answers, saved‑search drafting, payment‑terms configuration, inventory replenishment guidance, and PDF template creation. Trusted by professionals across finance and operations, Cadbury leverages custom‑trained models to deliver NetSuite‑specific insights that generic large‑language models miss, enhancing productivity and decision‑making for businesses using NetSuite.
+image: https://trycadbury.com/images/og-image-gpt-for-netsuite.webp
 layout: provider
 modified: '2026-11-27'
-name: trycadbury-com
+name: Cadbury
 nav: Providers
 network: true
-overview: trycadbury-com is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: 'Cadbury is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, NetSuite, ChatGPT, and Assistant.
+
+
+  Cadbury''s developer surface includes signup flow, documentation, pricing, engineering blog, FAQ, and 9 more developer resources.'
+plans:
+- name: Cadbury Plans Pricing
+  plan_count: 3
+  slug: trycadbury-com-plans-pricing
 random_paper: 5
 score:
-  band: minimal
-  composite: 1.1
+  band: emerging
+  composite: 20.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -0.9
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 9.1
       weight: 0.15
-    base: 3.39
+    base: 21.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 1.13
+    uncapped: 20.35
   coverage:
-    artifact_dirs: 3
-    catalog_earned: 15.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    artifact_dirs: 10
+    catalog_earned: 44.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.1
   facets:
-    access_clarity: 0.0
+    access_clarity: 53.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 33.9
+    developer_ergonomics: 20.9
+    discoverability: 64.3
     operational_transparency: 0.0
-  provenance: null
+  previous_composite: 20.5
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 9.1
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: trycadbury-com Domain Security
+  name: Cadbury Domain Security
   slug: trycadbury-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: trycadbury-com
 tags:
 - Company
+- Artificial Intelligence
+- NetSuite
+- ChatGPT
+- Assistant
 website: https://trycadbury.com/
 ---

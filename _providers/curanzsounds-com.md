@@ -15,13 +15,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-28'
+  score: 28.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -219,7 +221,7 @@ plans:
 - name: Curanz Sounds Plans Pricing
   plan_count: 1
   slug: curanzsounds-com-plans-pricing
-random_paper: 1
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Curanz Sounds Rate Limits
@@ -248,9 +250,9 @@ score:
       mean: 15.1
       score: 13.6
       weight: 0.15
-    base: 33.91
+    base: 33.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.69
+    uncapped: 33.67
   coverage:
     artifact_dirs: 24
     catalog_earned: 49.5
@@ -263,7 +265,7 @@ score:
     access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 50.7
-    developer_ergonomics: 6.5
+    developer_ergonomics: 6.4
     discoverability: 75.0
     operational_transparency: 16.7
   jurisdiction:
@@ -296,8 +298,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

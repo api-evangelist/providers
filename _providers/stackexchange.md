@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
+  label: Freemium · Open access
+  onboarding: open
   pricing: freemium
-  public: false
+  public: true
   source:
   - plans
   - authentication
@@ -16,12 +16,14 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -36,7 +38,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
@@ -44,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-11-28'
+  score: 41.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -606,6 +609,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/stackexchange-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/stackexchange/stack-internal-plugin
 created: '2026-05-28'
 description: Stack Exchange is the network of Q&A communities founded by Joel Spolsky and Jeff Atwood and headlined by Stack Overflow, the largest community of software developers on the web. The Stack Exchange API v2.3 (api.stackexchange.com) is a single, read-mostly HTTP/JSON interface that spans 180+ Q&A sites — Stack Overflow, Server Fault, Super User, Ask Ubuntu, Stats, Math Overflow, and the long tail of topical communities — and exposes the entire Q&A graph (questions, answers, comments, users, tags, badges, reputation, revisions, notifications, inbox, suggested-edits, network sites) under a uniform method surface. Stack Exchange also operates Stack Overflow for Teams (private knowledge bases with its own v3 REST API) and ships an official Stack Overflow MCP server that grounds AI agents in community-verified content.
 examples:
@@ -833,12 +840,12 @@ overview: 'Stack Exchange is listed with 17 APIs on the [APIs.io](https://apis.i
   The Stack Exchange catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Stack Exchange''s developer surface includes signup flow, authentication, documentation, engineering blog, tooling, and 29 more developer resources.'
+  Stack Exchange''s developer surface includes signup flow, authentication, documentation, engineering blog, tooling, and 30 more developer resources.'
 plans:
 - name: Stack Exchange Plans Pricing
   plan_count: 3
   slug: stackexchange-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 6
   name: Stack Exchange Rate Limits
@@ -886,7 +893,7 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: developing
-  composite: 41.2
+  composite: 42.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -895,9 +902,9 @@ score:
       mean: 15.1
       score: 28.4
       weight: 0.15
-    base: 39.2
+    base: 40.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.2
+    uncapped: 42.22
   coverage:
     artifact_dirs: 29
     catalog_earned: 66.0
@@ -905,12 +912,12 @@ score:
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 44.7
     contract_governance: 27.3
     contract_quality: 24.8
-    developer_ergonomics: 51.2
+    developer_ergonomics: 56.3
     discoverability: 71.4
     operational_transparency: 26.2
   previous_composite: 41.2
@@ -927,8 +934,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

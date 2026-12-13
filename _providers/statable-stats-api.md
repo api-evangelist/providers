@@ -21,10 +21,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.7
-  scored_at: '2026-11-28'
+  score: 60.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 1
@@ -62,21 +64,95 @@ apis:
   baseurl_source: declared
   description: Register an account and obtain its first API key without a browser. The only operations in this spec that take NO bearer token. Behind the server-side `API_BOOTSTRAP_ENABLED` flag; while it is off bot
   name: Statable Stats API Bootstrap API
+  phrasing_intents:
+  - id: bootstrapSendOTP
+    intent: Email a one-time code to start onboarding
+    question: How do I get a code to create a new account without credentials?
+  - id: bootstrapVerifyOTP
+    intent: Verify the code and get the first API key
+    question: How do I turn the code from my email into my first API key?
+  phrasing_ops: 2
   slug: statable-stats-api-bootstrap-api
 - baseURL: https://statable.com/api/v1
   baseurl_source: declared
   description: Manage API keys (write surface). Requires the `keys:manage` scope and the server-side `API_WRITE_ENABLED` flag; while the flag is off every route here answers 404 `write_disabled`. See docs/api-v1-wri
   name: Statable Stats API Keys API
+  phrasing_intents:
+  - id: listApiKeys
+    intent: List my account's active API keys
+    question: Which API keys have I created and not revoked?
+  - id: createApiKey
+    intent: Create an API key
+    question: How do I mint a new API key for a script?
+  - id: revokeApiKey
+    intent: Revoke an API key
+    question: How do I kill an API key I no longer trust?
+  - id: rotateApiKey
+    intent: Issue a fresh secret for an API key
+    question: How do I rotate an API key's secret without changing its scopes?
+  - id: listApiKeyEvents
+    intent: View an API key's audit trail
+    question: What has happened to a particular API key over time?
+  phrasing_ops: 5
   slug: statable-stats-api-keys-api
 - baseURL: https://statable.com/api/v1
   baseurl_source: declared
   description: Create, change and delete sites (write surface). Requires the `sites:write` scope and the server-side `API_WRITE_ENABLED` flag; the snippet route needs only `read`. See docs/api-v1-write-surface.md §5
   name: Statable Stats API Sites API
+  phrasing_intents:
+  - id: createSite
+    intent: Create a site and get its install snippet
+    question: How do I create a new site and get the tracking snippet in one step?
+  - id: updateSite
+    intent: Change a site's URL, timezone or week start
+    question: Can I change the URL a site tracks?
+  - id: deleteSite
+    intent: Delete a site and its tracking data
+    question: How do I delete a site and all its goals, hostnames and blocklists?
+  - id: getSiteSnippet
+    intent: Get the install tag for a site
+    question: Where do I get the script tag to install tracking on my site?
+  - id: listSiteGoals
+    intent: List a site's goals
+    question: What goals are defined on my site?
+  - id: createGoal
+    intent: Create a goal on a site
+    question: How do I create a goal that fires when a user scrolls a certain depth?
+  - id: updateGoal
+    intent: Replace a goal on a site
+    question: How do I rename an existing goal on a site?
+  - id: deleteGoal
+    intent: Delete a goal from a site
+    question: How do I delete a goal I no longer track?
+  phrasing_ops: 21
   slug: statable-stats-api-sites-api
 - baseURL: https://statable.com/api/v1
   baseurl_source: declared
   description: Read analytics data.
   name: Statable Stats API Stats API
+  phrasing_intents:
+  - id: listSites
+    intent: List the sites my key can read
+    question: Which Statable sites can my API key access?
+  - id: query
+    intent: Run an analytics query for a site
+    question: How do I get page views and visits for a site over a date range?
+  - id: getSubscription
+    intent: Check my account's subscription state
+    question: Is my account on a trial, and how many days left?
+  - id: currentVisitors
+    intent: Count live visitors on a site
+    question: How many visitors are active on my site right now?
+  - id: listPropKeys
+    intent: List a site's custom property keys
+    question: Which custom property keys has a site recorded?
+  - id: listFunnels
+    intent: List a site's conversion funnels
+    question: What conversion funnels are configured on my site?
+  - id: runFunnelReport
+    intent: Run a saved funnel report
+    question: How did visitors convert through a saved funnel over a date range?
+  phrasing_ops: 7
   slug: statable-stats-api-stats-api
 artifact_total: 20
 common:
@@ -317,7 +393,7 @@ plans:
 - name: Statable Stats API Price Estimates
   plan_count: 0
   slug: statable-stats-api-price-estimates
-random_paper: 17
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Statable Stats API Rate Limits
@@ -342,7 +418,7 @@ scopes:
   summary_line: 2 scopes
 score:
   band: exemplar
-  composite: 73.6
+  composite: 73.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -357,9 +433,9 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 65.9
+    base: 66.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.58
+    uncapped: 73.7
   coverage:
     artifact_dirs: 40
     catalog_earned: 56.5
@@ -367,15 +443,15 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.1
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
     contract_quality: 61.2
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 75.0
     operational_transparency: 35.7
-  previous_composite: 71.7
+  previous_composite: 73.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -392,8 +468,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

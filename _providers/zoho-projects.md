@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://projects.zoho.com
@@ -57,6 +59,11 @@ apis:
   slug: zoho-projects-api
 artifact_total: 18
 common:
+- group: other
+  href: https://artifacts.apis.io/zoho-projects/capabilities/zoho-projects-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/zoho-projects-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/zoho-projects/skills/_index.yml
   title: ''
@@ -242,6 +249,10 @@ common:
   title: ''
   type: FinOps
   url: finops/zoho-projects-finops.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zoho/zohoprojects-agentskills
 created: '2026-06-13'
 description: Zoho Projects is a cloud-based project management platform with a REST API for managing projects, tasks, milestones, bugs, time logs, forums, documents, and team collaboration. The API enables developers to integrate project data, automate workflows, and build applications on top of Zoho Projects using OAuth 2.0 authentication.
 finops:
@@ -288,12 +299,12 @@ overview: 'Zoho Projects is listed with 1 API on the [APIs.io](https://apis.io/)
   The Zoho Projects catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Zoho Projects'' developer surface includes authentication, support, signup flow, getting-started guide, documentation, engineering blog, pricing, and 33 more developer resources.'
+  Zoho Projects'' developer surface includes authentication, support, signup flow, getting-started guide, documentation, engineering blog, pricing, and 35 more developer resources.'
 plans:
 - name: Zoho Projects Plans Pricing
   plan_count: 4
   slug: zoho-projects-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 2
   name: Zoho Projects Rate Limits
@@ -318,7 +329,7 @@ scopes:
   summary_line: 4 scopes
 score:
   band: strong
-  composite: 55.6
+  composite: 55.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -327,25 +338,25 @@ score:
       mean: 15.1
       score: 40.2
       weight: 0.15
-    base: 51.85
+    base: 51.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.62
+    uncapped: 55.3
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 30
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 27.5
+  delta: -0.3
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 30.1
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 83.9
     operational_transparency: 59.5
-  previous_composite: 28.1
+  previous_composite: 55.6
   provenance:
     conformance: derived
     contracts:
@@ -361,9 +372,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: rising
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

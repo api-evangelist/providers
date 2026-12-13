@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.2
-  scored_at: '2026-11-28'
+  score: 51.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 313
   human_in_the_loop: 4
@@ -270,6 +272,14 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/bitmovin-context.jsonld
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/bitmovin/video-dev-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/bitmovin/skills
 created: '2026-06-12'
 description: Bitmovin is an Emmy Award-winning video streaming infrastructure platform providing REST APIs for cloud video encoding (VOD and live), adaptive bitrate packaging (HLS, MPEG-DASH), DRM integration, an HTML5 player, and analytics for quality-of-experience observability. Its encoding pipeline covers 800+ endpoints and ships open-source SDKs in Java, JavaScript, Python, Go, PHP, and C#.
 finops:
@@ -301,12 +311,12 @@ overview: 'Bitmovin publishes 2 API contracts, indexed on the [APIs.io](https://
   The Bitmovin catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bitmovin''s developer surface includes authentication, documentation, GitHub presence, engineering blog, pricing, and 12 more developer resources.'
+  Bitmovin''s developer surface includes authentication, documentation, GitHub presence, engineering blog, pricing, and 14 more developer resources.'
 plans:
 - name: Bitmovin Plans Pricing
   plan_count: 2
   slug: bitmovin-plans-pricing
-random_paper: 14
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Bitmovin Rate Limits
@@ -326,7 +336,7 @@ rules:
   slug: bitmovin-rules
 score:
   band: thin
-  composite: 33.0
+  composite: 34.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -341,9 +351,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 31.57
+    base: 32.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.0
+    uncapped: 34.18
   coverage:
     artifact_dirs: 21
     catalog_earned: 51.5
@@ -351,12 +361,12 @@ score:
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 12.8
     contract_governance: 13.6
     contract_quality: 59.4
-    developer_ergonomics: 14.3
+    developer_ergonomics: 20.2
     discoverability: 75.0
     operational_transparency: 16.7
   previous_composite: 33.0
@@ -374,8 +384,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -40,24 +42,75 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.9
-  scored_at: '2026-11-28'
+  score: 44.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://namegender.com
   baseurl_source: spec
   description: Credit balance and key status.
   name: NameGender Account API
+  phrasing_intents:
+  - id: getAccount
+    intent: Check my account balance and status
+    question: How many credits do I have left on my account?
+  phrasing_ops: 1
   slug: namegender-account-api
 - baseURL: https://namegender.com
   baseurl_source: spec
   description: Upload a CSV or XLSX file and download it back with gender columns added.
   name: NameGender Batches API
+  phrasing_intents:
+  - id: createBatch
+    intent: Upload a file for gender batch processing
+    question: How do I upload a CSV of names to gender a batch?
+  - id: listBatches
+    intent: List name-gender file jobs
+    question: Which name-gender jobs have I uploaded?
+  - id: getBatch
+    intent: Check a gender batch job's status
+    question: Has my name-gender batch finished?
+  - id: deleteBatch
+    intent: Cancel or delete a gender batch job
+    question: Can I cancel a gender batch that hasn't started?
+  - id: downloadBatchResult
+    intent: Download a gender batch result
+    question: Where do I download the gender results for a batch?
+  - id: startBatch
+    intent: Start a batch I previewed
+    question: How do I kick off a gender batch I uploaded without starting?
+  phrasing_ops: 6
   slug: namegender-batches-api
 - baseURL: https://namegender.com
   baseurl_source: spec
   description: Name, email and username lookups.
   name: NameGender Gender API
+  phrasing_intents:
+  - id: getName
+    intent: Guess the gender of a name
+    question: How likely is a given first name to be male or female?
+  - id: postName
+    intent: Guess the gender of a name via POST
+    question: Can I send a name in a JSON body to guess its gender?
+  - id: bulkGender
+    intent: Guess the gender of many names at once
+    question: Can I resolve a whole list of names in one request?
+  - id: getCountries
+    intent: See which countries a name is recorded in
+    question: In which countries is a given name recorded?
+  - id: postCountries
+    intent: See which countries a name is recorded in via POST
+    question: Can I send a name in a JSON body to see where it is recorded?
+  - id: getEmail
+    intent: Guess the gender of an email address
+    question: Can I guess the gender behind an email address?
+  - id: postEmail
+    intent: Guess the gender from an email address
+    question: Is my gender guess engine still working with a full email address?
+  - id: getUsername
+    intent: Guess gender from a username via query
+    question: Does the legacy GET endpoint guess a username's gender?
+  phrasing_ops: 9
   slug: namegender-gender-api
 - baseURL: https://namegender.com
   baseurl_source: spec
@@ -306,7 +359,7 @@ plans:
 - name: NameGender Plans Pricing
   plan_count: 13
   slug: namegender-plans-pricing
-random_paper: 6
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -322,7 +375,7 @@ rules:
   slug: namegender-rules
 score:
   band: strong
-  composite: 64.4
+  composite: 64.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -337,22 +390,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.67
+    base: 63.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.38
+    uncapped: 64.62
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 70.8
     catalog_earned_first_party: 12.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
     contract_quality: 76.6
-    developer_ergonomics: 50.0
+    developer_ergonomics: 51.2
     discoverability: 78.6
     operational_transparency: 57.1
   previous_composite: 64.4
@@ -370,8 +423,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

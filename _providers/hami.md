@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.9
-  scored_at: '2026-11-28'
+  score: 32.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The HAMi WebUI backend API. Four gRPC services — Card, Node, Container and Monitor — expose cluster accelerator inventory, node inventory, GPU-consuming workloads and Prometheus-backed range/instant/s
@@ -202,6 +204,18 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/hami-mcp.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/project-hami/HAMi
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.project-hami.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://project-hami.io/.well-known/agent-skills/index.json
 created: '2025-01-01'
 description: 'HAMi (Heterogeneous AI Computing Virtualization Middleware) is a CNCF incubating open-source project that brings device sharing, memory and core isolation, and topology-aware scheduling to heterogeneous AI accelerators on Kubernetes. It lets several containers share one physical GPU or NPU with hard memory limits and enforced compute quotas, across NVIDIA, Huawei Ascend, Cambricon MLU, Hygon DCU, Enflame GCU, Iluvatar, Moore Threads, MetaX, Kunlunxin and Vastai devices. HAMi ships a scheduler, a device plugin, an in-container enforcement library (HAMi-core/libvgpu), a DRA driver, and HAMi WebUI — an observability dashboard whose backend exposes a gRPC and grpc-gateway REST API over cluster GPU, node, workload and Prometheus-backed monitoring data. The project also publishes a machine-readable discovery surface on its documentation site: an RFC 9727 API catalog, an OpenAPI 3.1 service description, an Agent Skills discovery index, and Content-Signal directives in robots.txt.'
 finops:
@@ -224,12 +238,12 @@ overview: 'HAMi publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The HAMi catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  HAMi''s developer surface includes documentation, engineering blog, getting-started guide, support, changelog, authentication, and 24 more developer resources.'
+  HAMi''s developer surface includes documentation, engineering blog, getting-started guide, support, changelog, authentication, and 27 more developer resources.'
 plans:
 - name: HAMi Plans Pricing
   plan_count: 0
   slug: hami-plans-pricing
-random_paper: 25
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: HAMi Rate Limits
@@ -249,7 +263,7 @@ rules:
   slug: hami-rules
 score:
   band: developing
-  composite: 45.9
+  composite: 43.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -258,9 +272,9 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 43.58
+    base: 41.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.88
+    uncapped: 43.76
   coverage:
     artifact_dirs: 31
     catalog_earned: 41.5
@@ -268,12 +282,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.1
   facets:
     access_clarity: 17.0
     contract_governance: 31.8
     contract_quality: 48.9
-    developer_ergonomics: 57.1
+    developer_ergonomics: 46.5
     discoverability: 83.9
     operational_transparency: 33.3
   previous_composite: 45.9
@@ -292,8 +306,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

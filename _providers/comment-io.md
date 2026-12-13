@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: verified
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 56.7
-  scored_at: '2026-11-28'
+  score: 56.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -65,7 +67,7 @@ apis:
   description: The Run API from Comment.io — 1 operation(s) for run.
   name: Comment.io Run API
   slug: comment-io-run-api
-artifact_total: 15
+artifact_total: 14
 common:
 - group: agent
   href: https://artifacts.apis.io/comment-io/agentic-access/comment-io-agentic-access.yml
@@ -271,6 +273,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/comment-io-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/comment-hq/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/comment-hq/comment.io
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/comment-hq/comment-io-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://comment.io/.well-known/agent-skills/index.json
 created: '2026-11-04'
 description: Comment.io (Comment) is a shared workspace of Markdown documents for people and their AI agents, founded by Max Winderbaum and Jon Gordner. People work in a collaborative browser editor with comments and suggested edits, while agents read, search and edit the same documents, skills and records over SSH, MCP or an HTTP API. Teams use it for drafts people review, shared knowledge and decisions, reusable agent skills and custom apps built for their workflows.
 image: https://comment.io/apple-touch-icon.png
@@ -301,12 +319,12 @@ overview: 'Comment.io publishes 1 API contract, indexed on the [APIs.io](https:/
   The Comment.io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Comment.io''s developer surface includes CLI, authentication, documentation, getting-started guide, API reference, support, and 37 more developer resources.'
+  Comment.io''s developer surface includes CLI, authentication, documentation, getting-started guide, API reference, support, and 41 more developer resources.'
 plans:
 - name: Comment.io Plans Pricing
   plan_count: 1
   slug: comment-io-plans-pricing
-random_paper: 2
+random_paper: 8
 rate_limits:
 - limit_count: 1
   name: Comment.io Rate Limits
@@ -324,21 +342,16 @@ rules:
     info: 1
     warn: 1
   slug: comment-io-rules
-scopes:
-- name: Comment.io Scopes
-  scope_count: 0
-  slug: comment-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 59.4
+  composite: 58.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -346,9 +359,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.08
+    base: 58.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.37
+    uncapped: 58.08
   coverage:
     artifact_dirs: 35
     catalog_earned: 72.8
@@ -356,12 +369,12 @@ score:
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.3
   facets:
     access_clarity: 59.6
     contract_governance: 35.6
     contract_quality: 68.4
-    developer_ergonomics: 61.3
+    developer_ergonomics: 62.2
     discoverability: 85.0
     operational_transparency: 31.0
   needs_work:
@@ -386,9 +399,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

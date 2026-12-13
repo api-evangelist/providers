@@ -40,11 +40,10 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 46.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 87
   human_in_the_loop: 1
@@ -420,7 +419,7 @@ modified: '2026-09-19'
 name: Macaroon Network
 nav: Providers
 network: true
-overview: 'Macaroon Network publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including A2a API, AI FOR SCIENCE API, AI MODEL DATA API, and 29 more. Tagged areas include Agents, Agentic Commerce, A2A, MCP, and x402.
+overview: 'Macaroon Network publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, AI FOR SCIENCE API, AI MODEL DATA API, and 29 more. Tagged areas include Agents, Agentic Commerce, A2A, MCP, and x402.
 
 
   The Macaroon Network catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -434,7 +433,7 @@ plans:
 - name: Macaroon Network Price Estimates
   plan_count: 0
   slug: macaroonnetwork-com-price-estimates
-random_paper: 14
+random_paper: 2
 rate_limits:
 - limit_count: 3
   name: Macaroon Network Rate Limits
@@ -454,7 +453,7 @@ rules:
   slug: macaroonnetwork-com-rules
 score:
   band: strong
-  composite: 56.6
+  composite: 55.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -469,11 +468,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.86
+    base: 52.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.62
+    uncapped: 55.07
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 32
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -483,7 +482,7 @@ score:
   facets:
     access_clarity: 70.2
     contract_governance: 31.8
-    contract_quality: 50.1
+    contract_quality: 43.9
     developer_ergonomics: 47.0
     discoverability: 85.0
     operational_transparency: 42.9
@@ -495,7 +494,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 56.6
+  previous_composite: 55.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -512,8 +511,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 38.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

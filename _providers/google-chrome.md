@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.4
-  scored_at: '2026-11-28'
+  score: 45.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 39
   human_in_the_loop: 2
@@ -384,6 +386,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/google-chrome-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/chromedevtools/chrome-devtools-mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/googlechrome/modern-web-guidance
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/googlechrome/modern-web-guidance-src
 created: '2024'
 description: Collection of APIs and resources for the Google Chrome browser and Chrome platform.
 features:
@@ -664,12 +678,12 @@ overview: 'Google Chrome publishes 9 API contracts, indexed on the [APIs.io](htt
   The Google Chrome catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Chrome''s developer surface includes sandbox, authentication, engineering blog, YouTube channel, release notes, changelog, documentation, and 46 more developer resources.'
+  Google Chrome''s developer surface includes sandbox, authentication, engineering blog, YouTube channel, release notes, changelog, documentation, and 49 more developer resources.'
 plans:
 - name: Google Chrome Plans Pricing
   plan_count: 4
   slug: google-chrome-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 7
   name: Google Chrome Rate Limits
@@ -705,7 +719,7 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: strong
-  composite: 60.3
+  composite: 56.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -714,15 +728,20 @@ score:
       mean: 15.1
       score: 40.2
       weight: 0.15
+    - against: base
+      contribution: -5.96
+      facet: open_source
+      score: 0.0
+      weight: 0.1
     - against: peer mean
       contribution: -0.71
       facet: upsert
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.26
+    base: 59.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.32
+    uncapped: 56.72
   coverage:
     artifact_dirs: 43
     catalog_earned: 51.8
@@ -730,23 +749,26 @@ score:
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -4.2
   facets:
     access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 79.7
-    developer_ergonomics: 67.9
+    contract_quality: 83.0
+    developer_ergonomics: 75.6
     discoverability: 43.3
     operational_transparency: 57.1
-  previous_composite: 60.3
+  open_source:
+    applies: true
+    score: 0.0
+  previous_composite: 60.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 50.0
-      total: 14
+      marker_coverage: 100.0
+      total: 7
     mcp: first-party
   regulatory:
     applies: true
@@ -754,8 +776,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

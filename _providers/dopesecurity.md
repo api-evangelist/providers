@@ -15,13 +15,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-28'
+  score: 30.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -59,21 +61,83 @@ apis:
   baseurl_source: declared
   description: Everything about authorizing calls to Flightdeck
   name: dope.security Authorization API
+  phrasing_intents:
+  - id: generateAccessToken
+    intent: Get a Flightdeck API access token
+    question: How do I get a bearer token for the Flightdeck API?
+  phrasing_ops: 1
   slug: dopesecurity-authorization-api
 - baseURL: https://api.flightdeck.dope.security/v1
   baseurl_source: declared
   description: Everything about your Custom Categories
   name: dope.security Custom Categories API
+  phrasing_intents:
+  - id: listCustomCategories
+    intent: List custom categories
+    question: What custom categories have I defined for URL filtering?
+  - id: createCustomCategory
+    intent: Create a custom category
+    question: How do I define a new custom category for URL filtering?
+  - id: deleteCustomCategory
+    intent: Delete a custom category
+    question: How do I remove a custom category and all its data?
+  - id: listCustomCategoryUrls
+    intent: List URLs in a custom category
+    question: Which URLs are in a given custom category?
+  - id: addCustomCategoryUrls
+    intent: Add URLs to a custom category
+    question: How do I add more URLs to an existing custom category?
+  - id: overwriteCustomCategoryUrls
+    intent: Replace all URLs in a custom category
+    question: How do I replace every URL in a custom category with a new list?
+  - id: deleteAllCustomCategoryUrls
+    intent: Remove all URLs from a custom category
+    question: How do I clear every URL from a custom category?
+  - id: deleteCustomCategoryUrl
+    intent: Remove one URL from a custom category
+    question: How do I remove a single URL from a custom category?
+  phrasing_ops: 8
   slug: dopesecurity-custom-categories-api
 - baseURL: https://api.flightdeck.dope.security/v1
   baseurl_source: declared
   description: Everything about your endpoints
   name: dope.security Endpoints API
+  phrasing_intents:
+  - id: searchEndpoints
+    intent: Search endpoints by device, user or email
+    question: Which endpoints are running on a particular device or user?
+  phrasing_ops: 1
   slug: dopesecurity-endpoints-api
 - baseURL: https://api.flightdeck.dope.security/v1
   baseurl_source: declared
   description: Everything about your Policies
   name: dope.security Policies API
+  phrasing_intents:
+  - id: listPolicies
+    intent: List policies
+    question: Which policies are configured in my secure web gateway?
+  - id: createPolicy
+    intent: Create a policy
+    question: How do I create a new policy for my secure web gateway?
+  - id: deletePolicy
+    intent: Delete a policy
+    question: How do I delete a custom policy?
+  - id: getPolicyContent
+    intent: Get a policy's categories
+    question: What categories and custom categories does a policy include?
+  - id: updatePolicyRestrictions
+    intent: Update category restrictions on a policy
+    question: How do I restrict certain categories for a policy?
+  - id: updatePolicyExceptions
+    intent: Update user/group exceptions on a policy
+    question: How do I allow a specific user or group to bypass a category restriction?
+  - id: getPolicyAssignments
+    intent: List users and groups assigned to a policy
+    question: Who is assigned to a given policy?
+  - id: updatePolicyAssignments
+    intent: Assign users and groups to a policy
+    question: How do I assign users or groups to a policy?
+  phrasing_ops: 16
   slug: dopesecurity-policies-api
 artifact_total: 21
 collections:
@@ -320,7 +384,7 @@ plans:
 - name: dope.security Plans Pricing
   plan_count: 4
   slug: dopesecurity-plans-pricing
-random_paper: 12
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -336,7 +400,7 @@ rules:
   slug: dopesecurity-rules
 score:
   band: exemplar
-  composite: 68.3
+  composite: 68.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -351,9 +415,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 63.76
+    base: 63.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.3
+    uncapped: 68.44
   coverage:
     artifact_dirs: 40
     catalog_earned: 53.5
@@ -361,12 +425,12 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
     contract_quality: 61.3
-    developer_ergonomics: 67.3
+    developer_ergonomics: 68.0
     discoverability: 71.7
     operational_transparency: 40.5
   jurisdiction:
@@ -397,8 +461,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

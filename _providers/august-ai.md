@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,10 +42,25 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
+- group: agent
+  href: https://artifacts.apis.io/august-ai/llms/august-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/august-ai-llms.txt
+- group: other
+  href: https://artifacts.apis.io/august-ai/hosts/august-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/august-ai-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/august-ai/vendors/august-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/august-ai-vendors.yml
 - group: company
   title: ''
   type: Website
@@ -102,6 +119,13 @@ common:
   title: ''
   type: DataLicense
   url: data-license/august-ai-data-license.yml
+coverage:
+  detail: August AI does not publish a developer API or public API documentation.
+  evidence:
+  - status: 200
+    url: https://www.meetaugust.ai/
+  reason: no-developer-program
+  state: none
 created: '2026-07-17'
 description: August AI is a consumer health-AI companion that helps people understand their symptoms, lab reports, prescriptions, and medications, and connects them to licensed physicians through asynchronous, chat-based telehealth visits. Founded in 2022 by Anuruddh Mishra after a four-month misdiagnosis, August operates as a 24/7 health assistant available on iOS, Android, and WhatsApp, storing lab reports and conversation history in long-term memory to deliver personalized guidance. The service pairs a free AI symptom-assessment experience with paid online doctor consultations from board-certified MDs licensed across all 50 US states. August reports serving millions of users across 160+ countries in 30+ languages, and publishes medical benchmarks including 100% accuracy on the USMLE, 97.4% on MedQA, 99.4% on lab-report document processing, and 100% precision/recall on emergency escalation. It is backed by Accel and Claypond Capital. August is a consumer application and does not currently
   publish a developer API, SDK, or developer portal.
@@ -114,8 +138,8 @@ network: true
 overview: 'August AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Health, Telehealth, and Healthcare.
 
 
-  August AI''s developer surface includes engineering blog, signup flow, and 11 more developer resources.'
-random_paper: 2
+  August AI''s developer surface includes engineering blog, signup flow, and 14 more developer resources.'
+random_paper: 16
 score:
   band: emerging
   composite: 13.6
@@ -127,11 +151,11 @@ score:
       mean: 12.1
       score: 5.9
       weight: 0.15
-    base: 14.54
+    base: 14.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.61
+    uncapped: 13.59
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -142,7 +166,7 @@ score:
     access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 55.4
     operational_transparency: 0.0
   previous_composite: 13.6
@@ -153,8 +177,8 @@ score:
     regime: Health
     regime_id: health
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

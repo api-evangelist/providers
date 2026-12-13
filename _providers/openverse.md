@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-28'
+  score: 28.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -127,7 +129,7 @@ apis:
     question: Which content sources have the most images in Openverse?
   phrasing_ops: 6
   slug: openverse-images-api
-artifact_total: 91
+artifact_total: 109
 collections:
 - collection_type: open
   name: Openverse audio API
@@ -139,6 +141,70 @@ collections:
   name: Openverse audio images API
   slug: open-openverse-images-api
 common:
+- group: design
+  href: https://artifacts.apis.io/openverse/rules/openverse-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/openverse-rules.yml
+- group: design
+  href: https://artifacts.apis.io/openverse/rules/openverse-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/openverse-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/openverse/json-ld/openverse-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/openverse-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/openverse/vocabulary/openverse-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/openverse-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/openverse/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/openverse/data-model/openverse-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/openverse-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/openverse/errors/openverse-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/openverse-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/openverse/conformance/openverse-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/openverse-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/openverse/overlays/openverse-audio-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/openverse-audio-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/openverse/hosts/openverse-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/openverse-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/openverse/integrations/openverse-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/openverse-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/openverse/vendors/openverse-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/openverse-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.openverse.org/api/guides/quickstart.html
 - group: commercial
   href: https://artifacts.apis.io/openverse/plans/plans.yml
   title: ''
@@ -202,6 +268,14 @@ common:
   title: ''
   type: Blog
   url: https://make.wordpress.org/openverse/feed/
+coverage:
+  checked: '2026-12-10'
+  detail: Documentation is available at https://docs.openverse.org but no machine‑readable OpenAPI/GraphQL/AsyncAPI spec could be found.
+  evidence:
+  - status: 200
+    url: https://docs.openverse.org/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-06-13'
 description: Openverse is a search engine providing programmatic access to the world's largest openly-licensed media catalog, covering 800M+ images and audio tracks from cultural institutions, museums, and creative commons sources including Flickr, Wikimedia Commons, iNaturalist, Europeana, Freesound, Jamendo, and more. Built by WordPress/Automattic under Creative Commons licensing principles.
 examples:
@@ -419,6 +493,48 @@ json_schemas:
 - name: Oembed
   property_count: 8
   slug: oembed
+- name: AudioReportRequest
+  property_count: 3
+  slug: openverse-audio-report-request
+- name: Audio
+  property_count: 29
+  slug: openverse-audio
+- name: AudioWaveform
+  property_count: 2
+  slug: openverse-audio-waveform
+- name: ImageReportRequest
+  property_count: 3
+  slug: openverse-image-report-request
+- name: Image
+  property_count: 24
+  slug: openverse-image
+- name: OAuth2Application
+  property_count: 4
+  slug: openverse-oauth2-application
+- name: OAuth2KeyInfo
+  property_count: 4
+  slug: openverse-oauth2-key-info
+- name: OAuth2Registration
+  property_count: 3
+  slug: openverse-oauth2-registration
+- name: OAuth2TokenRequest
+  property_count: 3
+  slug: openverse-oauth2-token-request
+- name: OAuth2Token
+  property_count: 4
+  slug: openverse-oauth2-token
+- name: Oembed
+  property_count: 8
+  slug: openverse-oembed
+- name: PaginatedAudioList
+  property_count: 6
+  slug: openverse-paginated-audio-list
+- name: PaginatedImageList
+  property_count: 6
+  slug: openverse-paginated-image-list
+- name: Source
+  property_count: 5
+  slug: openverse-source
 - name: PaginatedAudioList
   property_count: 6
   slug: paginatedaudiolist
@@ -448,6 +564,10 @@ jsonld:
   name: context Context
   property_count: 9
   slug: context
+- class_count: 26
+  name: Openverse Context
+  property_count: 68
+  slug: openverse-context
 - class_count: 0
   name: Openverse Context
   property_count: 0
@@ -460,17 +580,17 @@ network: true
 overview: 'Openverse publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Audio API, Auth API, and Images API. Tagged areas include Image, Audio, Creative Commons, Open Media, and Search.
 
 
-  The Openverse catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
+  The Openverse catalog on APIs.io includes 3 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Openverse''s developer surface includes authentication, engineering blog, and 12 more developer resources.'
+  Openverse''s developer surface includes getting-started guide, authentication, engineering blog, and 24 more developer resources.'
 plans:
 - name: Plans
   plan_count: 3
   slug: plans
-random_paper: 21
+random_paper: 3
 rate_limits:
-- limit_count: 0
+- limit_count: 4
   name: Rate Limits
   slug: rate-limits
 rules:
@@ -485,9 +605,21 @@ rules:
     info: 1
     warn: 4
   slug: openverse-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Openverse API Rules
+  rule_count: 61
+  severity_counts:
+    error: 53
+    hint: 0
+    info: 3
+    warn: 5
+  slug: openverse-rules
 score:
-  band: thin
-  composite: 33.5
+  band: developing
+  composite: 40.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -497,7 +629,7 @@ score:
       score: 10.8
       weight: 0.15
     - against: base
-      contribution: 3.38
+      contribution: 2.66
       facet: open_source
       score: 65.0
       weight: 0.1
@@ -507,44 +639,47 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.22
+    base: 38.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.52
+    uncapped: 39.98
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 51.3
+    artifact_dirs: 31
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 63.8
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.5
   facets:
     access_clarity: 6.4
-    contract_governance: 9.8
-    contract_quality: 59.7
-    developer_ergonomics: 23.8
+    contract_governance: 22.0
+    contract_quality: 68.6
+    developer_ergonomics: 36.6
     discoverability: 66.1
-    operational_transparency: 19.0
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 65.0
   previous_composite: 33.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -558,6 +693,12 @@ security:
   name: Openverse Domain Security
   slug: openverse-domain-security
   summary_line: TLSv1.3
+skill_count: 2
+skills:
+- name: openverse-auth-register-token-keyinfo
+  slug: openverse-auth-register-token-keyinfo
+- name: openverse-images-search-detail-related
+  slug: openverse-images-search-detail-related
 slug: openverse
 tags:
 - Image

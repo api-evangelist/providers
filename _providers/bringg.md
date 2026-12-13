@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-28'
+  score: 27.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 111
   human_in_the_loop: 0
@@ -97,11 +99,6 @@ apis:
   slug: bringg-delivery-slots-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
-  description: The Drivers API from Bringg — 15 operation(s) for drivers.
-  name: Bringg Drivers API
-  slug: bringg-drivers-api
-- baseURL: https://us2-admin-api.bringg.com
-  baseurl_source: declared
   description: The Floating Inventory API from Bringg — 4 operation(s) for floating inventory.
   name: Bringg Floating Inventory API
   slug: bringg-floating-inventory-api
@@ -112,11 +109,6 @@ apis:
   slug: bringg-inventory-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
-  description: The Notes API from Bringg — 3 operation(s) for notes.
-  name: Bringg Notes API
-  slug: bringg-notes-api
-- baseURL: https://us2-admin-api.bringg.com
-  baseurl_source: declared
   description: The Operations API from Bringg — 1 operation(s) for operations.
   name: Bringg Operations API
   slug: bringg-operations-api
@@ -125,11 +117,6 @@ apis:
   description: The Order Configurations API from Bringg — 2 operation(s) for order configurations.
   name: Bringg Order Configurations API
   slug: bringg-order-configurations-api
-- baseURL: https://us2-admin-api.bringg.com
-  baseurl_source: declared
-  description: The Orders API from Bringg — 22 operation(s) for orders.
-  name: Bringg Orders API
-  slug: bringg-orders-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
   description: The Packages API from Bringg — 6 operation(s) for packages.
@@ -192,6 +179,21 @@ apis:
   slug: bringg-vehicle-profiles-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
+  description: The Drivers API from Bringg — 15 operation(s) for drivers.
+  name: Bringg Drivers API
+  slug: bringg-drivers-api
+- baseURL: https://us2-admin-api.bringg.com
+  baseurl_source: declared
+  description: The Notes API from Bringg — 3 operation(s) for notes.
+  name: Bringg Notes API
+  slug: bringg-notes-api
+- baseURL: https://us2-admin-api.bringg.com
+  baseurl_source: declared
+  description: The Orders API from Bringg — 22 operation(s) for orders.
+  name: Bringg Orders API
+  slug: bringg-orders-api
+- baseURL: https://us2-admin-api.bringg.com
+  baseurl_source: declared
   description: The Vehicles API from Bringg — 8 operation(s) for vehicles.
   name: Bringg Vehicles API
   slug: bringg-vehicles-api
@@ -205,7 +207,7 @@ apis:
   description: The Webhooks API from Bringg — 7 operation(s) for webhooks.
   name: Bringg Webhooks API
   slug: bringg-webhooks-api
-artifact_total: 139
+artifact_total: 141
 asyncapis:
 - description: Bringg sends server-to-server webhook callbacks to subscriber URLs when events occur on orders, drivers, runs, customers, and waypoints. Bringg retries failed deliveries three times before recording t
   name: Bringg Webhooks
@@ -401,6 +403,91 @@ collections:
   name: Bringg Delivery Hub Administration Webhooks API
   slug: open-bringg-webhooks-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/bringg/changelog/bringg-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/bringg-changelog.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.bringg.com/reference
+- group: design
+  href: https://artifacts.apis.io/bringg/rules/bringg-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bringg-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bringg/rules/bringg-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bringg-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bringg/rules/bringg-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bringg-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bringg/vocabulary/bringg-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/bringg-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/bringg/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/bringg/asyncapi/bringg-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/bringg-webhooks-asyncapi.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://security.bringg.com/
+- group: design
+  href: https://artifacts.apis.io/bringg/conformance/bringg-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/bringg-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/bringg/llms/bringg-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/bringg-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/bringg/well-known/bringg-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bringg-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bringg/hosts/bringg-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bringg-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bringg/vendors/bringg-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bringg-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/bringg/packages/bringg-packages.yml
+  title: ''
+  type: Packages
+  url: packages/bringg-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.bringg.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.bringg.com/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.bringg.com/newsroom
 - group: company
   title: ''
   type: Website
@@ -543,10 +630,6 @@ common:
   title: ''
   type: Twitter
   url: https://twitter.com/bringg
-- group: start
-  title: ''
-  type: Signup
-  url: https://www.bringg.com/contact-us/
 - group: commercial
   href: https://artifacts.apis.io/bringg/plans/bringg-plans-pricing.yml
   title: ''
@@ -652,12 +735,12 @@ overview: 'Bringg publishes 3 API contracts, indexed on the [APIs.io](https://ap
   The Bringg catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Bringg''s developer surface includes authentication, developer portal, documentation, getting-started guide, changelog, engineering blog, signup flow, and 31 more developer resources.'
+  Bringg''s developer surface includes changelog, API reference, support, authentication, developer portal, documentation, getting-started guide, and 48 more developer resources.'
 plans:
 - name: Bringg Plans Pricing
   plan_count: 1
   slug: bringg-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Bringg Rate Limits
@@ -704,15 +787,15 @@ scopes:
   slug: bringg-scopes
   summary_line: 25 scopes · clientCredentials
 score:
-  band: developing
-  composite: 52.9
+  band: strong
+  composite: 59.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.56
+      contribution: 2.07
       facet: regulatory
       mean: 20.4
-      score: 30.8
+      score: 34.2
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -720,23 +803,23 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 49.81
+    base: 55.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.88
+    uncapped: 59.02
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 66.5
+    artifact_dirs: 37
+    catalog_earned: 71.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 48.5
+    catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.1
   facets:
-    access_clarity: 29.8
-    contract_governance: 13.6
+    access_clarity: 34.0
+    contract_governance: 31.8
     contract_quality: 69.8
-    developer_ergonomics: 53.6
-    discoverability: 78.6
+    developer_ergonomics: 65.7
+    discoverability: 80.4
     operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -755,20 +838,23 @@ score:
   previous_composite: 52.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 30
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 30.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 34.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 22.2
@@ -786,6 +872,12 @@ security:
   name: Bringg Trust Center
   slug: bringg-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
+skill_count: 2
+skills:
+- name: bringg-create-assign-start-order
+  slug: bringg-create-assign-start-order
+- name: bringg-delivery-slots
+  slug: bringg-delivery-slots
 slug: bringg
 solutions:
 - description: Enable same-day, scheduled, and curbside fulfillment for enterprise retailers.

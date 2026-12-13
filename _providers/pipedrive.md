@@ -16,16 +16,17 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-28'
+  score: 29.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 189
   human_in_the_loop: 0
@@ -51,7 +53,7 @@ agentic_access:
   operation_count: 360
   slug: pipedrive-agentic-access
   summary_line: 360 operations · 189 acting
-api_count: 2
+api_count: 3
 apis:
 - baseURL: https://api.pipedrive.com/api/v2
   baseurl_source: spec
@@ -953,8 +955,8 @@ apis:
   phrasing_ops: 3
   slug: pipedrive-oauth-api
 - baseURL: https://api.pipedrive.com/v1
-  baseurl_source: spec
-  description: Activity types represent different kinds of activities that can be stored.
+  baseurl_source: declared
+  description: Activity types represent different kinds of activities that can be stored. Each activity type is presented to the user with an icon and a name. Additionally, a color can be defined (not implemented in
   name: Pipedrive Activity Types API
   phrasing_intents:
   - id: getActivityTypes
@@ -972,7 +974,7 @@ apis:
   phrasing_ops: 4
   slug: pipedrive-activity-types-api
 - baseURL: https://api.pipedrive.com/v1
-  baseurl_source: spec
+  baseurl_source: declared
   description: Call logs describe the outcome of a phone call managed by an integrated provider. Since these logs are also considered activities, they can be associated with a deal or a lead, a person and/or an orga
   name: Pipedrive Call Logs API
   phrasing_intents:
@@ -994,8 +996,8 @@ apis:
   phrasing_ops: 5
   slug: pipedrive-call-logs-api
 - baseURL: https://api.pipedrive.com/v1
-  baseurl_source: spec
-  description: Lead fields represent the near-complete schema for a lead in the context of the company of the authorized user.
+  baseurl_source: declared
+  description: Lead fields represent the near-complete schema for a lead in the context of the company of the authorized user. Each company can have a different schema for their leads, with various custom fields. In
   name: Pipedrive Lead Fields API
   phrasing_intents:
   - id: getLeadFields
@@ -1004,7 +1006,7 @@ apis:
   phrasing_ops: 1
   slug: pipedrive-lead-fields-api
 - baseURL: https://api.pipedrive.com/v1
-  baseurl_source: spec
+  baseurl_source: declared
   description: 'A lead source indicates where your lead came from. Currently, these are the possible lead sources: `Manually created`, `Deal`, `Web forms`, `Prospector`, `Leadbooster`, `Live chat`, `Import`, `Website'
   name: Pipedrive Lead Sources API
   phrasing_intents:
@@ -1014,8 +1016,8 @@ apis:
   phrasing_ops: 1
   slug: pipedrive-lead-sources-api
 - baseURL: https://api.pipedrive.com/v1
-  baseurl_source: spec
-  description: Organization fields represent the near-complete schema for an organization in the context of the company of the authorized user.
+  baseurl_source: declared
+  description: 'Organization fields represent the near-complete schema for an organization in the context of the company of the authorized user. Each company can have a different schema for their organizations, with '
   name: Pipedrive Organization Fields API
   phrasing_intents:
   - id: getOrganizationFields
@@ -1045,8 +1047,8 @@ apis:
   phrasing_ops: 12
   slug: pipedrive-organization-fields-api
 - baseURL: https://api.pipedrive.com/v1
-  baseurl_source: spec
-  description: 'Permission sets define what users in the account can do: which actions they are allowed to perform and which features they can access.'
+  baseurl_source: declared
+  description: 'Permission sets define what users in the account can do: which actions they are allowed to perform and which features they can access. Permission sets are app-specific, where apps are large parts of f'
   name: Pipedrive Permission Sets API
   phrasing_intents:
   - id: getPermissionSets
@@ -1061,8 +1063,8 @@ apis:
   phrasing_ops: 3
   slug: pipedrive-permission-sets-api
 - baseURL: https://api.pipedrive.com/v1
-  baseurl_source: spec
-  description: Product fields represent the near-complete schema for a product in the context of the company of the authorized user.
+  baseurl_source: declared
+  description: Product fields represent the near-complete schema for a product in the context of the company of the authorized user. Each company can have a different schema for their products, with various custom f
   name: Pipedrive Product Fields API
   phrasing_intents:
   - id: deleteProductFields
@@ -1092,7 +1094,7 @@ apis:
   phrasing_ops: 12
   slug: pipedrive-product-fields-api
 - baseURL: https://api.pipedrive.com/v1
-  baseurl_source: spec
+  baseurl_source: declared
   description: Project phases represent the stages within a project board. Each phase belongs to a board and defines a step in the project workflow.
   name: Pipedrive Project Phases API
   phrasing_intents:
@@ -1120,7 +1122,7 @@ apis:
   phrasing_ops: 7
   slug: pipedrive-project-phases-api
 - baseURL: https://api.pipedrive.com/v1
-  baseurl_source: spec
+  baseurl_source: declared
   description: Project templates allow you to have reusable and dynamic structure to simplify creation of a project. Project template can contain information about activities, tasks and groups that will be used when
   name: Pipedrive Project Templates API
   phrasing_intents:
@@ -1133,7 +1135,7 @@ apis:
   phrasing_ops: 2
   slug: pipedrive-project-templates-api
 - baseURL: https://api.pipedrive.com/v1
-  baseurl_source: spec
+  baseurl_source: declared
   description: View user settings.
   name: Pipedrive User Settings API
   phrasing_intents:
@@ -1142,7 +1144,7 @@ apis:
     question: What settings are configured for the user I'm authenticated as?
   phrasing_ops: 1
   slug: pipedrive-user-settings-api
-artifact_total: 166
+artifact_total: 171
 asyncapis:
 - description: 'AsyncAPI description of the Pipedrive Webhooks v2 surface. Pipedrive delivers webhook notifications as HTTP `POST` requests carrying a JSON body. A webhook subscription is identified by combining two '
   name: Pipedrive Webhooks v2
@@ -1443,6 +1445,89 @@ collections:
   name: Pipedrive API v1 Activities Webhooks API
   slug: open-pipedrive-webhooks-api
 common:
+- group: design
+  href: https://artifacts.apis.io/pipedrive/rules/pipedrive-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/pipedrive-rules.yml
+- group: design
+  href: https://artifacts.apis.io/pipedrive/rules/pipedrive-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/pipedrive-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/pipedrive/vocabulary/pipedrive-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/pipedrive-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/pipedrive/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/pipedrive/asyncapi/pipedrive-webhooks-v2-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/pipedrive-webhooks-v2-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/pipedrive/errors/pipedrive-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/pipedrive-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/pipedrive/conformance/pipedrive-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/pipedrive-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/pipedrive/overlays/pipedrive-activities-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/pipedrive-activities-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/pipedrive/llms/pipedrive-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/pipedrive-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/pipedrive/well-known/pipedrive-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/pipedrive-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/pipedrive/hosts/pipedrive-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/pipedrive-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/pipedrive/integrations/pipedrive-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/pipedrive-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/pipedrive/vendors/pipedrive-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/pipedrive-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/pipedrive/packages/pipedrive-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/pipedrive-packages.yml
+- group: build
+  href: https://artifacts.apis.io/pipedrive/packages/pipedrive-packages.yml
+  title: ''
+  type: Packages
+  url: packages/pipedrive-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.pipedrive.com/en/newsroom
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developers.pipedrive.com
 - group: other
   href: https://artifacts.apis.io/pipedrive/capabilities/pipedrive-capability-edges.yml
   title: ''
@@ -1576,6 +1661,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/pipedrive-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/pipedrive/pipedrive-skills
 created: '2026-05-08'
 description: Pipedrive is a sales CRM and pipeline management tool focused on small and mid-market teams. The Pipedrive REST API exposes deals, persons, organizations, activities, leads, products, pipelines, stages, mail, calls, files, notes, users, permissions, filters, goals, subscriptions, and webhooks.
 features:
@@ -1603,13 +1692,13 @@ modified: '2026-05-30'
 name: Pipedrive
 nav: Providers
 network: true
-overview: 'Pipedrive publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 48 APIs, including Activities API, ActivityFields API, Beta API, and 45 more. Tagged areas include CRM, Sales, Pipeline Management, Software-as-a-Service, and Small Business.
+overview: 'Pipedrive publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 48 APIs, including Activities API, ActivityFields API, Beta API, and 45 more. Tagged areas include CRM, Sales, Pipeline Management, Software-as-a-Service, and Small Business.
 
 
-  The Pipedrive catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Pipedrive catalog on APIs.io includes 1 event-driven AsyncAPI specification and 2 Spectral governance rulesets.
 
 
-  Pipedrive''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, support, and 24 more developer resources.'
+  Pipedrive''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, support, and 42 more developer resources.'
 plans:
 - name: Pipedrive Plans Pricing
   plan_count: 9
@@ -1617,7 +1706,7 @@ plans:
 - name: Pipedrive Price Estimates
   plan_count: 0
   slug: pipedrive-price-estimates
-random_paper: 6
+random_paper: 16
 rate_limits:
 - limit_count: 10
   name: Pipedrive Rate Limits
@@ -1635,6 +1724,18 @@ rules:
     info: 0
     warn: 7
   slug: pipedrive-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Pipedrive API Rules
+  rule_count: 62
+  severity_counts:
+    error: 41
+    hint: 0
+    info: 2
+    warn: 19
+  slug: pipedrive-rules
 scopes:
 - name: Pipedrive Scopes
   scope_count: 28
@@ -1642,14 +1743,14 @@ scopes:
   summary_line: 28 scopes · authorizationCode
 score:
   band: strong
-  composite: 55.3
+  composite: 61.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.99
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 28.4
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -1657,41 +1758,44 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 52.51
+    base: 57.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.28
+    uncapped: 61.46
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 57.8
+    artifact_dirs: 40
+    catalog_earned: 62.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 57.3
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.2
   facets:
     access_clarity: 83.0
-    contract_governance: 11.4
+    contract_governance: 22.0
     contract_quality: 62.7
-    developer_ergonomics: 31.0
-    discoverability: 55.4
+    developer_ergonomics: 48.3
+    discoverability: 62.5
     operational_transparency: 54.8
   previous_composite: 55.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 68.8
       total: 48
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 28.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 22.2
@@ -1705,6 +1809,16 @@ security:
   name: Pipedrive Domain Security
   slug: pipedrive-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 4
+skills:
+- name: pipedrive-add-organization
+  slug: pipedrive-add-organization
+- name: pipedrive-manage-product-followers
+  slug: pipedrive-manage-product-followers
+- name: pipedrive-merge-person-and-add-picture
+  slug: pipedrive-merge-person-and-add-picture
+- name: pipedrive-webhooks-create-list-delete
+  slug: pipedrive-webhooks-create-list-delete
 slug: pipedrive
 tags:
 - CRM

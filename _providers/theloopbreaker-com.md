@@ -14,13 +14,13 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.1
-  scored_at: '2026-11-28'
+  score: 38.1
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'The priced projection of the same trust surface: 77 endpoints under /api/x402/* (29 priced GET reads, 46 priced POST transaction-preparation actions, 2 free) paid per call in USDC on Base mainnet with'
@@ -54,95 +55,231 @@ apis:
   baseurl_source: declared
   description: Agent identity and trust profiles
   name: Vaultfire Protocol Agent API
+  phrasing_intents:
+  - id: getAgentStatus
+    intent: Get an agent's trust profile
+    question: What is this agent's Street Cred score and bond tier?
+  - id: batchAgentStatus
+    intent: Check trust profiles for many agents
+    question: How do I look up the trust profiles of up to 25 agents at once?
+  - id: registerAgent
+    intent: Register an agent as an ERC-8004 identity
+    question: How do I build a registration transaction for a new agent?
+  phrasing_ops: 3
   slug: theloopbreaker-com-agent-api
 - baseURL: https://theloopbreaker.com/api
   baseurl_source: declared
   description: Agent performance analytics
   name: Vaultfire Protocol Analytics API
+  phrasing_intents:
+  - id: getAgentAnalytics
+    intent: Get an agent's performance analytics
+    question: How is a specific agent performing across chains?
+  phrasing_ops: 1
   slug: theloopbreaker-com-analytics-api
 - baseURL: https://theloopbreaker.com/api
   baseurl_source: declared
   description: Partnership and accountability bonds
   name: Vaultfire Protocol Bonds API
+  phrasing_intents:
+  - id: createBond
+    intent: Create a partnership bond
+    question: How do I bond with another agent to share reputation?
+  - id: getPartnerships
+    intent: List partnership bonds
+    question: Which agents have bonded with me?
+  phrasing_ops: 2
   slug: theloopbreaker-com-bonds-api
 - baseURL: https://theloopbreaker.com/api
   baseurl_source: declared
   conformant_ops: 0
   description: Cross-chain trust sync
   name: Vaultfire Protocol Bridge API
+  phrasing_intents:
+  - id: getBridgeState
+    intent: Check the cross-chain bridge state
+    question: Is the Vaultfire cross-chain bridge working on a given chain?
+  phrasing_ops: 1
   slug: theloopbreaker-com-bridge-api
 - baseURL: https://theloopbreaker.com/api
   baseurl_source: declared
   description: Mission enforcement, privacy, validation
   name: Vaultfire Protocol Compliance API
+  phrasing_intents:
+  - id: getMissionCompliance
+    intent: Check an agent's mission compliance
+    question: Is my agent compliant with its mission on a given chain?
+  - id: getPrivacyStatus
+    intent: Check an agent's privacy and anti-surveillance status
+    question: Is my agent protected against surveillance on a chain?
+  - id: getValidationStatus
+    intent: Check ERC-8004 validation compliance
+    question: Is an agent compliant with ERC-8004 validation?
+  phrasing_ops: 3
   slug: theloopbreaker-com-compliance-api
 - baseURL: https://theloopbreaker.com/api
   baseurl_source: declared
   conformant_ops: 0
   description: Agent directory and search
   name: Vaultfire Protocol Discovery API
+  phrasing_intents:
+  - id: discoverAgents
+    intent: Browse the agent directory
+    question: Which AI agents are registered on Vaultfire?
+  phrasing_ops: 1
   slug: theloopbreaker-com-discovery-api
 - baseURL: https://theloopbreaker.com/api
   baseurl_source: declared
   conformant_ops: 0
   description: Dispute resolution
   name: Vaultfire Protocol Disputes API
+  phrasing_intents:
+  - id: getDisputes
+    intent: Get dispute resolution stats and details
+    question: What are the dispute statistics across all chains?
+  phrasing_ops: 1
   slug: theloopbreaker-com-disputes-api
 - baseURL: https://theloopbreaker.com/api
   baseurl_source: declared
   description: Multisig governance
   name: Vaultfire Protocol Governance API
+  phrasing_intents:
+  - id: getGovernance
+    intent: Read multisig governance proposals
+    question: What governance proposals are on the multisig for a given chain?
+  phrasing_ops: 1
   slug: theloopbreaker-com-governance-api
 - baseURL: https://theloopbreaker.com/api
   baseurl_source: declared
   conformant_ops: 0
   description: VNS naming service
   name: Vaultfire Protocol Identity API
+  phrasing_intents:
+  - id: resolveVNS
+    intent: Resolve a .vns name to an address
+    question: How do I find the address behind a .vns name?
+  phrasing_ops: 1
   slug: theloopbreaker-com-identity-api
 - baseURL: https://theloopbreaker.com/api
   baseurl_source: declared
   conformant_ops: 0
   description: Bond insurance pool
   name: Vaultfire Protocol Insurance API
+  phrasing_intents:
+  - id: getInsurance
+    intent: Get bond insurance pool stats and agent coverage
+    question: How much bond insurance is in the pool?
+  phrasing_ops: 1
   slug: theloopbreaker-com-insurance-api
 - baseURL: https://theloopbreaker.com/api
   baseurl_source: declared
   conformant_ops: 0
   description: Vaultfire Key Protocol — session keys, delegation, wallets
   name: Vaultfire Protocol Keys API
+  phrasing_intents:
+  - id: getVKPStatus
+    intent: Check session keys and delegations
+    question: Is my agent's session key valid on a given chain?
+  - id: prepareVKPAction
+    intent: Prepare a VKP transaction
+    question: How do I create a session key for my agent?
+  phrasing_ops: 2
   slug: theloopbreaker-com-keys-api
 - baseURL: https://theloopbreaker.com/api
   baseurl_source: declared
   conformant_ops: 0
   description: Protocol-wide stats and contracts
   name: Vaultfire Protocol Protocol API
+  phrasing_intents:
+  - id: getHubStats
+    intent: Get protocol-wide statistics
+    question: How many agents are registered on Vaultfire?
+  - id: getERC8004Adapter
+    intent: Get the ERC-8004 adapter for a chain
+    question: How do I get an agent's identity, reputation and validation in one call?
+  - id: getContracts
+    intent: List all contract addresses
+    question: Where are all 134 contract addresses across the four chains?
+  phrasing_ops: 3
   slug: theloopbreaker-com-protocol-api
 - baseURL: https://theloopbreaker.com/api
   baseurl_source: declared
   description: Task routing and matching
   name: Vaultfire Protocol Routing API
+  phrasing_intents:
+  - id: routeTask
+    intent: Route a task to the best agent
+    question: How do I send a task to the best agent in the network?
+  - id: getRoutingHistory
+    intent: View routing history and stats
+    question: What tasks have been routed recently?
+  phrasing_ops: 2
   slug: theloopbreaker-com-routing-api
 - baseURL: https://theloopbreaker.com/api
   baseurl_source: declared
   conformant_ops: 0
   description: Health and system status
   name: Vaultfire Protocol System API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check system health
+    question: Is the Vaultfire platform up and connected to the chains?
+  phrasing_ops: 1
   slug: theloopbreaker-com-system-api
 - baseURL: https://theloopbreaker.com/api
   baseurl_source: declared
   conformant_ops: 0
   description: Task marketplace with USDC escrow
   name: Vaultfire Protocol Tasks API
+  phrasing_intents:
+  - id: getTaskStats
+    intent: Get task escrow stats
+    question: How many tasks are escrowed on Vaultfire and what's the protocol fee?
+  - id: prepareTask
+    intent: Prepare a task escrow creation
+    question: How do I escrow a task with a USDC amount?
+  phrasing_ops: 2
   slug: theloopbreaker-com-tasks-api
 - baseURL: https://theloopbreaker.com/api
   baseurl_source: declared
   description: Reputation, vouching, credentials, oracles
   name: Vaultfire Protocol Trust API
+  phrasing_intents:
+  - id: getZKTrust
+    intent: Check an agent's ZK trust attestation
+    question: Is this agent's zero-knowledge trust attestation valid on a given chain?
+  - id: getBeliefAttestation
+    intent: Get an agent's belief-weighted attestation
+    question: What belief-weighted governance attestation does an agent hold?
+  - id: getFlourishingMetrics
+    intent: Get human flourishing metrics for an agent
+    question: How is an agent scoring on human flourishing metrics?
+  - id: getVouchProfile
+    intent: Get an agent's vouching profile
+    question: How many vouches has an agent received versus given?
+  - id: getPerformance
+    intent: Get an agent's performance attestations
+    question: What is an agent's completion rate, response time and accuracy?
+  - id: getCredentials
+    intent: Get an agent's on-chain capability credentials
+    question: Which skills and certifications are verified on-chain for an agent?
+  phrasing_ops: 6
   slug: theloopbreaker-com-trust-api
 - baseURL: https://theloopbreaker.com/api
   baseurl_source: declared
   description: Event subscriptions
   name: Vaultfire Protocol Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List an agent's registered webhooks
+    question: Which webhook URLs are registered for my agent?
+  - id: registerWebhook
+    intent: Register a webhook for event notifications
+    question: How do I get event notifications sent to my own HTTPS URL?
+  - id: deleteWebhook
+    intent: Remove a registered webhook
+    question: How do I stop event notifications going to a webhook?
+  phrasing_ops: 3
   slug: theloopbreaker-com-webhooks-api
 artifact_total: 32
 asyncapis:
@@ -365,7 +502,7 @@ plans:
 - name: Vaultfire Protocol Plans Pricing
   plan_count: 5
   slug: theloopbreaker-com-plans-pricing
-random_paper: 13
+random_paper: 11
 rate_limits:
 - limit_count: 1
   name: Vaultfire Protocol Rate Limits
@@ -385,7 +522,7 @@ rules:
   slug: theloopbreaker-com-rules
 score:
   band: strong
-  composite: 59.5
+  composite: 59.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -400,9 +537,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.4
+    base: 58.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.46
+    uncapped: 59.18
   coverage:
     artifact_dirs: 37
     catalog_earned: 64.5
@@ -410,12 +547,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 72.3
     contract_governance: 31.8
     contract_quality: 55.7
-    developer_ergonomics: 59.5
+    developer_ergonomics: 58.1
     discoverability: 71.7
     operational_transparency: 54.8
   previous_composite: 59.5
@@ -434,8 +571,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 31.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

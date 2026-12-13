@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.1
-  scored_at: '2026-11-28'
+  score: 18.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -59,21 +61,83 @@ apis:
   baseurl_source: declared
   description: Administer the ActivTrak account (clients, consumers). Beta.
   name: ActivTrak Administration API
+  phrasing_intents:
+  - id: getAllClients
+    intent: List clients
+    question: Which clients are set up in ActivTrak?
+  - id: createConsumers
+    intent: Create consumers
+    question: How do I bulk add users to ActivTrak?
+  - id: deleteConsumers
+    intent: Delete consumers
+    question: How do I remove users from ActivTrak?
+  - id: getAllConsumers
+    intent: List consumers
+    question: Who are the users in ActivTrak?
+  - id: patchConsumers
+    intent: Update consumers
+    question: How do I change a consumer's roles or SSO setting?
+  - id: getConsumer
+    intent: Get a consumer
+    question: What roles and groups does a specific consumer have?
+  phrasing_ops: 6
   slug: activtrak-administration-api
 - baseURL: https://api.activtrak.com
   baseurl_source: declared
   description: SCIM 2.0 user and group management. Beta.
   name: ActivTrak Administration - SCIM API
+  phrasing_intents:
+  - id: createGroup
+    intent: Create a SCIM group
+    question: How do I create a new group for SCIM provisioning?
+  - id: getGroups
+    intent: List SCIM groups
+    question: Which groups exist in our SCIM directory?
+  - id: deleteGroup
+    intent: Delete a SCIM group
+    question: How do I delete a group from SCIM?
+  - id: getGroup
+    intent: Get a SCIM group
+    question: What are the details of one SCIM group?
+  - id: updateGroup
+    intent: Replace a SCIM group
+    question: How do I rename an existing SCIM group?
+  - id: ping
+    intent: Check SCIM API uptime
+    question: Is the SCIM API up?
+  - id: getSchema
+    intent: Get a SCIM schema by URI
+    question: What does a particular SCIM schema define?
+  - id: getSchemas
+    intent: List supported SCIM schemas
+    question: Which SCIM schemas does the directory support?
+  phrasing_ops: 13
   slug: activtrak-administration-scim-api
 - baseURL: https://api.activtrak.com
   baseurl_source: declared
   description: HR Data Connector - submit CSV bulk user data.
   name: ActivTrak Bulk Import API
+  phrasing_intents:
+  - id: importUserData
+    intent: Import user data from a CSV file
+    question: How do I bulk import users into ActivTrak from a CSV?
+  phrasing_ops: 1
   slug: activtrak-bulk-import-api
 - baseURL: https://api.activtrak.com
   baseurl_source: declared
   description: Live Data API - query activity reports (Working Hours, Activity Log).
   name: ActivTrak Reports API
+  phrasing_intents:
+  - id: getActivityLog
+    intent: List activity log entries
+    question: How do I pull the activity log for a date range?
+  - id: getWorkingHoursForComputers
+    intent: Get computer working hours
+    question: How many hours did a computer work each day?
+  - id: getWorkingHoursForUsers
+    intent: Get user working hours
+    question: How much time did each user spend on the computer?
+  phrasing_ops: 3
   slug: activtrak-reports-api
 artifact_total: 21
 collections:
@@ -238,7 +302,7 @@ plans:
 - name: ActivTrak Price Estimates
   plan_count: 0
   slug: activtrak-price-estimates
-random_paper: 7
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -253,8 +317,8 @@ rules:
     warn: 6
   slug: activtrak-rules
 score:
-  band: strong
-  composite: 59.5
+  band: developing
+  composite: 54.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -269,9 +333,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 56.66
+    base: 51.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.51
+    uncapped: 54.2
   coverage:
     artifact_dirs: 33
     catalog_earned: 56.5
@@ -279,14 +343,14 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -5.3
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 62.8
-    developer_ergonomics: 47.0
+    developer_ergonomics: 29.7
     discoverability: 73.2
-    operational_transparency: 45.2
+    operational_transparency: 31.0
   previous_composite: 59.5
   provenance:
     agentic_access: derived
@@ -304,9 +368,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 11.1

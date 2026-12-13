@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -100,7 +102,7 @@ apis:
   description: Account hierarchy.
   name: SolarEdge Account API
   slug: solar-edge-account-api
-artifact_total: 34
+artifact_total: 55
 collections:
 - collection_type: open
   name: SolarEdge Monitoring Account API
@@ -130,6 +132,46 @@ collections:
   name: SolarEdge Monitoring Accounts Version API
   slug: open-solar-edge-version-api
 common:
+- group: design
+  href: https://artifacts.apis.io/solar-edge/rules/solar-edge-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/solar-edge-rules.yml
+- group: design
+  href: https://artifacts.apis.io/solar-edge/rules/solar-edge-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/solar-edge-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/solar-edge/json-ld/solar-edge-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/solar-edge-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/solar-edge/vocabulary/solar-edge-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/solar-edge-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/solar-edge/data-model/solar-edge-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/solar-edge-data-model.yml
+- group: other
+  href: https://artifacts.apis.io/solar-edge/hosts/solar-edge-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/solar-edge-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/solar-edge/integrations/solar-edge-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/solar-edge-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/solar-edge/vendors/solar-edge-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/solar-edge-vendors.yml
 - group: other
   href: https://artifacts.apis.io/solar-edge/capabilities/solar-edge-capability-edges.yml
   title: ''
@@ -255,11 +297,14 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/solar-edge-mcp.yml
-- group: agent
-  href: https://artifacts.apis.io/solar-edge/llms/solar-edge-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/solar-edge-llms.txt
+coverage:
+  checked: '2026-12-11'
+  detail: OpenAPI spec at https://monitoringapi.solaredge.com/openapi.json returns 401 Unauthorized, indicating authentication is required.
+  evidence:
+  - status: 401
+    url: https://monitoringapi.solaredge.com/openapi.json
+  reason: auth-required
+  state: gated
 created: '2026-06-13'
 description: SolarEdge Technologies provides a cloud-based Monitoring API that enables web services and third-party applications to access real-time and historical solar production data stored on the SolarEdge monitoring server. The REST API delivers site energy measurements, power flow data, inverter technical telemetry, battery storage status, equipment inventory, and environmental benefit metrics for SolarEdge-connected systems. Authentication is handled via an API key generated through the SolarEdge monitoring portal, and all requests are made over HTTPS with responses returned in JSON format. The platform supports both site-level and account-level queries, with bulk call options allowing developers to retrieve data across multiple sites in a single request. SolarEdge serves residential, commercial, and utility-scale solar installations globally, making their API central to energy management integrations, home automation platforms, and fleet monitoring solutions.
 examples:
@@ -288,15 +333,75 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/solar-edge.png
 json_schemas:
+- name: AccountListResponse
+  property_count: 1
+  slug: solar-edge-account-list-response
+- name: ApiVersionResponse
+  property_count: 1
+  slug: solar-edge-api-version-response
+- name: ComponentsListResponse
+  property_count: 1
+  slug: solar-edge-components-list-response
+- name: CurrentPowerFlowResponse
+  property_count: 1
+  slug: solar-edge-current-power-flow-response
+- name: DataPeriodResponse
+  property_count: 1
+  slug: solar-edge-data-period-response
+- name: EnergyDetailsResponse
+  property_count: 1
+  slug: solar-edge-energy-details-response
+- name: EnergyResponse
+  property_count: 1
+  slug: solar-edge-energy-response
 - name: SolarEdge Energy Measurement
   property_count: 1
   slug: solar-edge-energy
+- name: EnvironmentalBenefitsResponse
+  property_count: 1
+  slug: solar-edge-environmental-benefits-response
+- name: EquipmentChangeLogResponse
+  property_count: 1
+  slug: solar-edge-equipment-change-log-response
+- name: InventoryResponse
+  property_count: 1
+  slug: solar-edge-inventory-response
+- name: InverterTechnicalDataResponse
+  property_count: 1
+  slug: solar-edge-inverter-technical-data-response
 - name: SolarEdge Inverter Telemetry
   property_count: 12
   slug: solar-edge-inverter
+- name: MetersResponse
+  property_count: 1
+  slug: solar-edge-meters-response
+- name: PowerDetailsResponse
+  property_count: 1
+  slug: solar-edge-power-details-response
+- name: PowerResponse
+  property_count: 1
+  slug: solar-edge-power-response
+- name: SensorListResponse
+  property_count: 1
+  slug: solar-edge-sensor-list-response
+- name: SiteDetailsResponse
+  property_count: 1
+  slug: solar-edge-site-details-response
+- name: SiteListResponse
+  property_count: 1
+  slug: solar-edge-site-list-response
+- name: SiteOverviewResponse
+  property_count: 1
+  slug: solar-edge-site-overview-response
 - name: SolarEdge Site
   property_count: 12
   slug: solar-edge-site
+- name: StorageDataResponse
+  property_count: 1
+  slug: solar-edge-storage-data-response
+- name: SupportedVersionsResponse
+  property_count: 1
+  slug: solar-edge-supported-versions-response
 jsonld:
 - class_count: 67
   name: Solar Edge Context
@@ -310,15 +415,15 @@ network: true
 overview: 'SolarEdge publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Accounts API, Energy API, Environmental API, and 6 more. Tagged areas include Solar, Energy, Monitoring, PV, and Inverters.
 
 
-  The SolarEdge catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The SolarEdge catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SolarEdge''s developer surface includes authentication, documentation, engineering blog, pricing, API reference, support, signup flow, and 22 more developer resources.'
+  SolarEdge''s developer surface includes authentication, documentation, engineering blog, pricing, API reference, support, signup flow, and 29 more developer resources.'
 plans:
 - name: SolarEdge Plans Pricing
   plan_count: 1
   slug: solar-edge-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 3
   name: SolarEdge Rate Limits
@@ -335,9 +440,21 @@ rules:
     info: 2
     warn: 4
   slug: solar-edge-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 108
+  extends:
+  - spectral:oas
+  name: SolarEdge API Rules
+  rule_count: 67
+  severity_counts:
+    error: 57
+    hint: 0
+    info: 1
+    warn: 9
+  slug: solar-edge-rules
 score:
   band: developing
-  composite: 44.5
+  composite: 48.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -346,22 +463,22 @@ score:
       mean: 13.2
       score: 15.6
       weight: 0.15
-    base: 44.17
+    base: 47.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.53
+    uncapped: 48.09
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 56.3
+    artifact_dirs: 37
+    catalog_earned: 71.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 58.8
+    catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.6
   facets:
     access_clarity: 40.4
-    contract_governance: 14.4
-    contract_quality: 65.8
-    developer_ergonomics: 45.2
+    contract_governance: 31.8
+    contract_quality: 72.5
+    developer_ergonomics: 44.2
     discoverability: 73.2
     operational_transparency: 11.9
   previous_composite: 44.5
@@ -380,8 +497,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 15.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

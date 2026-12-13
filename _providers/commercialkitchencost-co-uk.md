@@ -36,6 +36,11 @@ apis:
   slug: commercialkitchencost-co-uk-mcp-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/commercialkitchencost-co-uk/capabilities/commercialkitchencost-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/commercialkitchencost-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/commercialkitchencost-co-uk/agentic-access/commercialkitchencost-co-uk-agentic-access.yml
   title: ''
@@ -193,12 +198,12 @@ overview: 'Commercial Kitchen Cost publishes 1 API contract, indexed on the [API
   The Commercial Kitchen Cost catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Commercial Kitchen Cost''s developer surface includes authentication, support, and 27 more developer resources.'
+  Commercial Kitchen Cost''s developer surface includes authentication, support, and 28 more developer resources.'
 plans:
 - name: Commercial Kitchen Cost Plans Pricing
   plan_count: 2
   slug: commercialkitchencost-co-uk-plans-pricing
-random_paper: 3
+random_paper: 15
 rate_limits:
 - limit_count: 2
   name: Commercial Kitchen Cost Rate Limits

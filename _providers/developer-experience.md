@@ -4,6 +4,6 @@ layout: provider
 name: developer-experience
 nav: Providers
 network: true
-random_paper: 21
+random_paper: 3
 slug: developer-experience
 ---

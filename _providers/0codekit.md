@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,12 +47,9 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.9
-  scored_at: '2026-11-28'
-api_count: 6
+  scored_at: '2026-12-12'
+api_count: 5
 apis:
-- description: API for 0CodeKit low-code platform
-  name: 0CodeKit API
-  slug: 0codekit-api
 - description: The Ai API from relyon — 1 operation(s) for ai.
   name: relyon AI API
   slug: 0codekit-ai-api
@@ -66,7 +65,7 @@ apis:
 - description: The Pdf API from relyon — 1 operation(s) for pdf.
   name: relyon PDF API
   slug: 0codekit-pdf-api
-artifact_total: 19
+artifact_total: 18
 common:
 - group: commercial
   href: https://artifacts.apis.io/0codekit/plans/0codekit-plans-pricing.yml
@@ -235,7 +234,7 @@ modified: '2026-10-15'
 name: relyon
 nav: Providers
 network: true
-overview: 'relyon is listed with 6 APIs on the [APIs.io](https://apis.io/) network, including 0CodeKit API, AI API, Docs API, and 3 more. Tagged areas include Company, Low-Code, No-Code, PDF Tools, and AI Integration.
+overview: 'relyon is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including AI API, Docs API, Image API, and 2 more. Tagged areas include Company, Low-Code, No-Code, PDF Tools, and AI Integration.
 
 
   The relyon catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -249,7 +248,7 @@ plans:
 - name: relyon Price Estimates
   plan_count: 0
   slug: 0codekit-price-estimates
-random_paper: 7
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -265,7 +264,7 @@ rules:
   slug: 0codekit-rules
 score:
   band: developing
-  composite: 45.0
+  composite: 44.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -280,9 +279,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 44.27
+    base: 44.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.97
+    uncapped: 44.8
   coverage:
     artifact_dirs: 25
     catalog_earned: 75.8
@@ -290,12 +289,12 @@ score:
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 78.7
     contract_governance: 35.6
-    contract_quality: 27.9
-    developer_ergonomics: 40.5
+    contract_quality: 28.0
+    developer_ergonomics: 39.5
     discoverability: 73.2
     operational_transparency: 14.3
   previous_composite: 45.0
@@ -317,8 +316,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

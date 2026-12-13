@@ -42,6 +42,11 @@ apis:
   slug: compareanswering-com-mcp-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/compareanswering-com/capabilities/compareanswering-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/compareanswering-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/compareanswering-com/agentic-access/compareanswering-com-agentic-access.yml
   title: ''
@@ -207,12 +212,12 @@ overview: 'Compare Answering publishes 1 API contract, indexed on the [APIs.io](
   The Compare Answering catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Compare Answering''s developer surface includes pricing, authentication, support, and 28 more developer resources.'
+  Compare Answering''s developer surface includes pricing, authentication, support, and 29 more developer resources.'
 plans:
 - name: Compare Answering Plans Pricing
   plan_count: 2
   slug: compareanswering-com-plans-pricing
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 1
   name: Compare Answering Rate Limits

@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-11-28'
+  generated: '2026-07-22'
   label: Unknown
   method: derived
   onboarding: unknown
@@ -21,7 +21,7 @@ modified: '2026-07-17'
 name: Insight Partners
 nav: Providers
 network: true
-random_paper: 18
+random_paper: 2
 slug: insight-partners
 tags:
 - Venture Capital

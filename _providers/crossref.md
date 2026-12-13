@@ -14,16 +14,17 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.0
-  scored_at: '2026-11-28'
+  score: 19.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -179,7 +181,7 @@ apis:
     question: Which works are in a particular journal?
   phrasing_ops: 8
   slug: crossref-works-api
-artifact_total: 27
+artifact_total: 28
 collections:
 - collection_type: open
   name: Crossref Agency API
@@ -209,6 +211,66 @@ collections:
   name: Crossref
   slug: open-crossref
 common:
+- group: design
+  href: https://artifacts.apis.io/crossref/rules/crossref-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/crossref-rules.yml
+- group: design
+  href: https://artifacts.apis.io/crossref/rules/crossref-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/crossref-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/crossref/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/crossref/data-model/crossref-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/crossref-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/crossref/security/crossref-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/crossref-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/crossref/errors/crossref-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/crossref-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/crossref/conformance/crossref-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/crossref-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/crossref/overlays/crossref-agency-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/crossref-agency-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/crossref/hosts/crossref-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/crossref-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/crossref/vendors/crossref-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/crossref-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/crossref/packages/crossref-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/crossref-packages.yml
+- group: build
+  href: https://artifacts.apis.io/crossref/packages/crossref-packages.yml
+  title: ''
+  type: Packages
+  url: packages/crossref-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/crossref/plans/crossref-plans-pricing.yml
   title: ''
@@ -291,10 +353,14 @@ common:
   title: ''
   type: Community
   url: https://community.crossref.org/
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.crossref.org/operations-and-sustainability/terms/
+coverage:
+  checked: '2026-12-08'
+  detail: The provider's REST API documentation is HTML only and does not publish an OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract.
+  evidence:
+  - status: 200
+    url: https://www.crossref.org/documentation/retrieve-metadata/rest-api/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2024-07-02'
 description: Crossref is a non-profit organization that provides digital infrastructure for scholarly communications. Best known for Digital Object Identifier (DOI) registration, Crossref also operates a public REST API offering searchable, filterable access to metadata for tens of millions of scholarly works, journals, members, funders, prefixes, types, licenses, and DOI registration agency information. The Crossref REST API supports free-form queries, field queries, filters, facets, deep-paging cursors, and selection of specific elements, and is used by reference managers, repositories, discovery layers, and analytics platforms.
 finops:
@@ -326,12 +392,12 @@ overview: 'Crossref publishes 1 API contract, indexed on the [APIs.io](https://a
   The Crossref catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Crossref''s developer surface includes documentation, engineering blog, and 17 more developer resources.'
+  Crossref''s developer surface includes documentation, engineering blog, and 28 more developer resources.'
 plans:
 - name: Crossref Plans Pricing
   plan_count: 3
   slug: crossref-plans-pricing
-random_paper: 13
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: Crossref Rate Limits
@@ -362,7 +428,7 @@ rules:
   slug: crossref-rules
 score:
   band: thin
-  composite: 35.6
+  composite: 38.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -371,40 +437,43 @@ score:
       mean: 18.4
       score: 16.7
       weight: 0.15
-    base: 35.85
+    base: 38.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.6
+    uncapped: 38.68
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 29
     catalog_earned: 68.4
     catalog_earned_first_party: 0.0
     catalog_gap: 46.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.1
   facets:
     access_clarity: 6.4
-    contract_governance: 27.3
+    contract_governance: 31.8
     contract_quality: 58.3
-    developer_ergonomics: 23.8
+    developer_ergonomics: 36.5
     discoverability: 73.2
     operational_transparency: 35.7
   previous_composite: 35.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 8
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
     score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -420,6 +489,10 @@ security:
   name: Crossref Vulnerability Disclosure
   slug: crossref-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: works
+  slug: crossref-works-skill
 slug: crossref
 tags:
 - Citations

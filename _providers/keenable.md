@@ -16,37 +16,39 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: half
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
-    dry_run_mode: false
+    dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
-    idempotency: false
+    event_surface_described: verified
+    idempotency: verified
     markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: na
+    openapi_examples: verified
+    operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    pagination_ratio: paginated
     protected_resource_metadata: verified
-    rate_limit_signal: documented
-    reversibility_documented: false
+    rate_limit_signal: verified
+    reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.4
-  scored_at: '2026-11-28'
+  score: 62.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -54,7 +56,7 @@ agentic_access:
   operation_count: 4
   slug: keenable-agentic-access
   summary_line: 4 operations
-api_count: 1
+api_count: 3
 apis:
 - baseURL: https://api.keenable.ai
   baseurl_source: declared
@@ -82,8 +84,112 @@ apis:
     question: Can I search the web without an API key?
   phrasing_ops: 2
   slug: keenable-search-api
-artifact_total: 16
+- baseURL: https://api.keenable.ai
+  baseurl_source: declared
+  description: The Fetch API from Keenable — 2 operation(s) for fetch.
+  name: Keenable Fetch API
+  phrasing_intents:
+  - id: fetch
+    intent: Extract clean content from a web page
+    question: How do I get the clean markdown of a web page?
+  - id: fetch_public
+    intent: Fetch page content without an API key
+    question: Can I fetch a page without using my API key?
+  phrasing_ops: 2
+  slug: keenable-site-api
+- baseURL: https://api.keenable.ai
+  baseurl_source: declared
+  description: The Search API from Keenable — 2 operation(s) for search.
+  name: Keenable Search API
+  phrasing_intents:
+  - id: search_post
+    intent: Search the web
+    question: How do I search the web for a term with Keenable?
+  - id: search_post_public
+    intent: Search the web without an API key
+    question: Can I search the web without an API key?
+  phrasing_ops: 2
+  slug: keenable-search-api
+- baseURL: https://api.keenable.ai
+  baseurl_source: declared
+  description: The Auth API from Keenable, for auth.
+  name: Keenable Auth API
+  slug: keenable-auth-api
+- baseURL: https://api.keenable.ai
+  baseurl_source: declared
+  description: The Billing API from Keenable, for billing.
+  name: Keenable Billing API
+  slug: keenable-billing-api
+- baseURL: https://api.keenable.ai
+  baseurl_source: declared
+  description: The Feedback API from Keenable, for feedback.
+  name: Keenable Feedback API
+  slug: keenable-feedback-api
+- baseURL: https://api.keenable.ai
+  baseurl_source: declared
+  description: The mcp API from Keenable, for mcp.
+  name: Keenable MCP API
+  slug: keenable-mcp-api
+- baseURL: https://api.keenable.ai
+  baseurl_source: declared
+  description: The Monitors API from Keenable, for monitors.
+  name: Keenable Monitors API
+  slug: keenable-monitors-api
+- baseURL: https://api.keenable.ai
+  baseurl_source: declared
+  description: The Monitors v2 API from Keenable, for monitors v2.
+  name: Keenable Monitors v2 API
+  slug: keenable-monitors-v2-api
+- baseURL: https://api.keenable.ai
+  baseurl_source: declared
+  description: The SELECT API from Keenable, for select.
+  name: Keenable SELECT API
+  slug: keenable-select-api
+- baseURL: https://api.keenable.ai
+  baseurl_source: declared
+  description: The Time Machine API from Keenable, for time machine.
+  name: Keenable Time Machine API
+  slug: keenable-time-machine-api
+artifact_total: 34
+asyncapis:
+- description: ''
+  name: Keenable Webhooks
+  slug: keenable-webhooks
 common:
+- group: commercial
+  href: https://artifacts.apis.io/keenable/finops/keenable-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/keenable-finops.yml
+- group: design
+  href: https://artifacts.apis.io/keenable/asyncapi/keenable-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/keenable-webhooks.yml
+- group: operate
+  href: https://artifacts.apis.io/keenable/lifecycle/keenable-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/keenable-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/keenable/lifecycle/keenable-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/keenable-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/keenable/overlays/keenable-fetch-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/keenable-fetch-api-phrasing-overlay.yaml
+- group: build
+  href: https://artifacts.apis.io/keenable/integrations/keenable-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/keenable-integration-edges.yml
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://keenable.ai/glossary/webhook
 - group: other
   href: https://artifacts.apis.io/keenable/capabilities/keenable-capability-edges.yml
   title: ''
@@ -280,6 +386,58 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/keenable-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/keenableai/keenable-claude-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/keenableai/keenable-grok-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/keenableai/keenable-hermes-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/keenableai/keenable-cursor-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/keenableai/keenable-mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/keenableai/keenable-cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/keenableai/keenable-antigravity
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/keenableai/keenable-kiro-crew-app
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/keenableai/keenable-select-antigravity
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/keenableai/kstack
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://keenable.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.keenable.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.keenable.ai/.well-known/skills/index.json
 created: '2026-10-24'
 description: Keenable provides an independent web‑search API that AI agents and AI labs can integrate to retrieve up‑to‑date web content. The service offers a self‑serve storefront where agents can purchase access at $4 / 1 000 requests for enthusiasts or $1 / 1 000 requests at 100 RPS+ for frontier AI labs, with cloud‑only or on‑premises deployment options. It supports point‑in‑time searches across historical snapshots and handles payment without requiring direct API calls.
 finops:
@@ -292,12 +450,30 @@ finops:
   template: true
 image: https://framerusercontent.com/images/BzWtoTW95sFebOcWSEVTOtnpm4.png
 json_schemas:
+- name: ApiKeyIdentityResponseDTO
+  property_count: 5
+  slug: keenable-api-key-identity-response-dto
+- name: FeedbackRequestDTO
+  property_count: 2
+  slug: keenable-feedback-request-dto
+- name: FeedbackResponseDTO
+  property_count: 1
+  slug: keenable-feedback-response-dto
+- name: FetchResponseDTO
+  property_count: 6
+  slug: keenable-fetch-response-dto
 - name: FetchResponse
   property_count: 6
   slug: keenable-fetch-response
+- name: SearchRequestDTO
+  property_count: 6
+  slug: keenable-search-request-dto
 - name: SearchRequest
   property_count: 10
   slug: keenable-search-request
+- name: SearchResponseDTO
+  property_count: 2
+  slug: keenable-search-response-dto
 - name: SearchResponse
   property_count: 3
   slug: keenable-search-response
@@ -315,38 +491,38 @@ modified: '2026-10-24'
 name: Keenable
 nav: Providers
 network: true
-overview: 'Keenable publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Fetch API and Search API. Tagged areas include Web Search, AI Agents, AI Labs, and Inference Platforms.
+overview: 'Keenable publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Fetch API, Search API, and 10 more. Tagged areas include Web Search, AI Agents, AI Labs, Inference Platforms, and Web Search API.
 
 
-  The Keenable catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Keenable catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Keenable''s developer surface includes CLI, changelog, authentication, signup flow, pricing, engineering blog, getting-started guide, and 35 more developer resources.'
+  Keenable''s developer surface includes CLI, changelog, authentication, signup flow, pricing, engineering blog, getting-started guide, and 55 more developer resources.'
 plans:
 - name: Keenable Plans Pricing
-  plan_count: 3
+  plan_count: 4
   slug: keenable-plans-pricing
-random_paper: 17
+random_paper: 11
 rate_limits:
-- limit_count: 6
+- limit_count: 1
   name: Keenable Rate Limits
   slug: keenable-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 96
+  effective_rule_count: 107
   extends:
   - spectral:oas
   name: Keenable API Rules
-  rule_count: 55
+  rule_count: 66
   severity_counts:
-    error: 52
+    error: 38
     hint: 0
-    info: 2
-    warn: 1
+    info: 6
+    warn: 22
   slug: keenable-rules
 score:
-  band: strong
-  composite: 65.1
+  band: exemplar
+  composite: 67.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -361,39 +537,33 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.78
+    base: 65.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.11
+    uncapped: 67.79
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 81.8
-    catalog_earned_first_party: 24.0
-    catalog_gap: 33.3
+    artifact_dirs: 41
+    catalog_earned: 85.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.7
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 67.8
-    developer_ergonomics: 58.9
-    discoverability: 76.7
-    operational_transparency: 71.4
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
+    contract_quality: 69.9
+    developer_ergonomics: 59.9
+    discoverability: 90.0
+    operational_transparency: 76.2
   previous_composite: 65.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 100.0
+      callable: 80.0
       derived: 0
       marker_coverage: 0.0
-      total: 2
+      total: 10
     mcp: first-party
     skills: derived
   regulatory:
@@ -402,8 +572,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -422,15 +592,19 @@ security:
   name: Keenable Vulnerability Disclosure
   slug: keenable-vulnerability-disclosure
   summary_line: security.txt · contact published
-skill_count: 1
+skill_count: 2
 skills:
 - name: keenable-search-web
   slug: keenable-search-web
+- name: search
+  slug: keenable-search
 slug: keenable
 tags:
 - Web Search
 - AI Agents
 - AI Labs
 - Inference Platforms
+- Web Search API
+- Pay-as-you-go
 website: https://keenable.ai/
 ---

@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: platform
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-28'
+  score: 24.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -48,19 +50,14 @@ agentic_access:
   operation_count: 2
   slug: cobli-agentic-access
   summary_line: 2 operations
-api_count: 2
+api_count: 1
 apis:
-- baseURL: https://api.cobli.co
-  baseurl_source: spec
-  description: Fleet management API documented at Cobli developer reference.
-  name: Cobli API
-  slug: cobli-api
 - baseURL: https://api.cobli.co
   baseurl_source: declared
   description: The Public API from Cobli — 2 operation(s) for public.
   name: Cobli Public API
   slug: cobli-public-api
-artifact_total: 8
+artifact_total: 7
 asyncapis:
 - description: ''
   name: Cobli Webhooks
@@ -174,14 +171,14 @@ modified: '2026-10-09'
 name: Cobli
 nav: Providers
 network: true
-overview: 'Cobli is listed with 2 APIs on the [APIs.io](https://apis.io/) network, including Public API, and 1 more. Tagged areas include Company.
+overview: 'Cobli is listed with 1 API on the [APIs.io](https://apis.io/) network: Public API. Tagged areas include Company.
 
 
   The Cobli catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
   Cobli''s developer surface includes engineering blog, API reference, documentation, and 13 more developer resources.'
-random_paper: 1
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -197,7 +194,7 @@ rules:
   slug: cobli-rules
 score:
   band: emerging
-  composite: 18.0
+  composite: 17.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -206,23 +203,23 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    base: 19.53
+    base: 18.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.0
+    uncapped: 17.29
   coverage:
     artifact_dirs: 23
-    catalog_earned: 43.2
+    catalog_earned: 48.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 56.9
+    catalog_gap: 51.9
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.7
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 26.5
-    developer_ergonomics: 19.0
-    discoverability: 55.4
+    contract_quality: 26.9
+    developer_ergonomics: 10.5
+    discoverability: 64.3
     operational_transparency: 7.1
   previous_composite: 18.0
   provenance:
@@ -240,8 +237,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

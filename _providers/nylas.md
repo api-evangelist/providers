@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 59.0
-  scored_at: '2026-11-28'
+  score: 61.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 153
   human_in_the_loop: 1
@@ -1022,7 +1024,38 @@ apis:
     question: What happens to child Notetaker configurations when I delete a parent one?
   phrasing_ops: 5
   slug: nylas-notetaker-configurations-api
-artifact_total: 163
+- baseURL: https://api.us.nylas.com
+  baseurl_source: declared
+  description: The Templates and Workflows API from Nylas, for templates and workflows.
+  name: Nylas Templates and Workflows API
+  phrasing_intents:
+  - id: list-app-level-templates
+    intent: List application-level templates
+    question: Which app-level templates are available to my app?
+  - id: create-app-level-template
+    intent: Create an application-level template
+    question: How do I create a template my app can use?
+  - id: get-app-level-template
+    intent: Get an application-level template
+    question: What subject and body does an app-level template have?
+  - id: update-app-level-template
+    intent: Update an application-level template
+    question: Can I change the subject of an app-level template?
+  - id: delete-app-level-template
+    intent: Delete an application-level template
+    question: How do I delete an app-level template?
+  - id: render-template-html
+    intent: Render template HTML with variables
+    question: How do I preview template HTML with my own variables?
+  - id: render-app-level-template
+    intent: Render an app-level template with variables
+    question: How do I fill in the variables of a saved application template?
+  - id: get-grant-level-templates
+    intent: List a user's grant-level templates
+    question: Which templates does a particular user have?
+  phrasing_ops: 24
+  slug: nylas-templates-and-workflows-api
+artifact_total: 164
 asyncapis:
 - description: 'Change notifications Nylas pushes for grants, messages, message tracking, folders, calendars, events, contacts, Scheduler bookings, Notetaker, ExtractAI, Transactional Email and Agent Accounts. Every '
   name: Nylas Notifications
@@ -1467,6 +1500,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/nylas-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nylas/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://nylas.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.nylas.com/.well-known/agent-skills/index.json
 created: '2025-02-06'
 description: Nylas provides a unified SaaS platform that enables applications to integrate email, calendar, contacts, scheduling, and meeting notetaking across major providers such as Google, Microsoft, iCloud, Yahoo, and generic IMAP services. The API suite includes REST endpoints for messaging, calendar events, contact management, authentication flows, and administrative controls, supporting both standard OAuth and Nylas‑Connect mechanisms. It also offers SDKs for multiple languages, a CLI, and a hosted MCP server for autonomous agent accounts, facilitating AI‑driven interactions without direct OAuth handling. Official SDKs cover Node.js, Python, Ruby and Kotlin/Java, alongside a CLI, a hosted MCP server, and Agent Accounts that provision a Nylas-hosted mailbox and calendar for autonomous agents without requiring an OAuth flow.
 finops:
@@ -1772,18 +1817,18 @@ modified: '2026-04-28'
 name: Nylas
 nav: Providers
 network: true
-overview: 'Nylas publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 43 APIs, including Contacts API, Drafts API, Events API, and 40 more. Tagged areas include Calendar, Communications, Contacts, Email, and Messaging.
+overview: 'Nylas publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 44 APIs, including Contacts API, Drafts API, Events API, and 41 more. Tagged areas include Calendar, Communications, Contacts, Email, and Messaging.
 
 
   The Nylas catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Nylas'' developer surface includes CLI, changelog, authentication, documentation, engineering blog, API reference, getting-started guide, and 83 more developer resources.'
+  Nylas'' developer surface includes CLI, changelog, authentication, documentation, engineering blog, API reference, getting-started guide, and 86 more developer resources.'
 plans:
 - name: Nylas Plans Pricing
   plan_count: 5
   slug: nylas-plans-pricing
-random_paper: 5
+random_paper: 19
 rate_limits:
 - limit_count: 10
   name: Nylas Rate Limits
@@ -1818,9 +1863,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 86.43
+    base: 86.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 94.8
+    uncapped: 94.84
   coverage:
     artifact_dirs: 48
     catalog_earned: 90.6
@@ -1833,7 +1878,7 @@ score:
     access_clarity: 97.4
     contract_governance: 45.5
     contract_quality: 89.4
-    developer_ergonomics: 94.6
+    developer_ergonomics: 94.8
     discoverability: 88.3
     operational_transparency: 87.6
   jurisdiction:
@@ -1862,8 +1907,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 60.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

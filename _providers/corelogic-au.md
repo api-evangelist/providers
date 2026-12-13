@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-28'
+  score: 25.9
+  scored_at: '2026-12-12'
 api_count: 26
 apis:
 - baseURL: https://access.api.cotality.com.au
@@ -151,6 +153,20 @@ asyncapis:
   name: Corelogic Au Psx Webhooks
   slug: corelogic-au-psx-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/corelogic-au/hosts/corelogic-au-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/corelogic-au-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/corelogic-au/vendors/corelogic-au-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/corelogic-au-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.cotality.com/au/newsroom
 - group: agent
   href: https://artifacts.apis.io/corelogic-au/mcp/corelogic-au-mcp.yml
   title: ''
@@ -309,11 +325,6 @@ common:
   title: ''
   type: Conformance
   url: conformance/corelogic-au-conformance.yml
-- group: build
-  href: https://artifacts.apis.io/corelogic-au/packages/corelogic-au-packages.yml
-  title: ''
-  type: Packages
-  url: packages/corelogic-au-packages.yml
 - group: agent
   href: https://artifacts.apis.io/corelogic-au/llms/corelogic-au-llms.txt
   title: ''
@@ -374,6 +385,16 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/cotality_au/
+coverage:
+  checked: '2026-12-08'
+  detail: Cotality developer portal returns HTML/Incapsula-protected pages for OpenAPI endpoints, blocking access to a spec.
+  evidence:
+  - status: 403
+    url: https://api.corelogic.asia/openapi.json
+  - status: 200
+    url: https://developer.corelogic.asia/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-26'
 description: 'CoreLogic Australia — trading as Cotality since the 2025 global rebrand, and operating the RP Data platform through RP Data Pty Ltd — is the dominant independent property data, analytics and valuation provider in Australia and New Zealand. It sits in the middle of the Australian property value chain: it aggregates state land-registry and valuer-general records, agent and portal listing campaigns, auction results and rental campaigns into a single property spine, then sells that spine back to banks, mortgage brokers, valuers, insurers, agents and government. Its commercial products include the RP Data / RP Professional desktop, the IntelliVal automated valuation model, the CoreLogic Home Value Index, Cordell construction cost data, Cityscope commercial property data, and the PSX valuation ordering exchange. Its API posture is genuinely developer-facing but commercially licensed: a live Backstage-based Cotality Developer Portal at developer.corelogic.asia offers self-serve signup
   and self-serve creation of sandbox OAuth clients against a deliberately restricted evaluation dataset with request quotas, while every production API host in the *.api.cotality.com.au family answers 401 "Access token is missing" and requires a signed commercial data licence. Australia has no MLS and no RESO mandate — CoreLogic''s RESO Web API and Data Dictionary certifications belong to Trestle, its United States MLS platform, not to this Australian surface. The Australian APIs are proprietary REST/JSON over an Apigee gateway with OAuth 2.0 client credentials; no OData $metadata, no RESO endpoint, and no RESO Universal Property Identifier appears anywhere in the Australian developer portal.'
@@ -393,10 +414,10 @@ overview: 'CoreLogic Australia is listed with 26 APIs on the [APIs.io](https://a
   The CoreLogic Australia catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  CoreLogic Australia''s developer surface includes documentation, getting-started guide, signup flow, authentication, sandbox, support, FAQ, and 43 more developer resources.'
-random_paper: 14
+  CoreLogic Australia''s developer surface includes documentation, getting-started guide, signup flow, authentication, sandbox, support, FAQ, and 45 more developer resources.'
+random_paper: 6
 rate_limits:
-- limit_count: 0
+- limit_count: 3
   name: CoreLogic Australia Rate Limits
   slug: corelogic-au-rate-limits
 scopes:
@@ -406,7 +427,7 @@ scopes:
   summary_line: 5 scopes · authorizationCode/clientCredentials/implicit
 score:
   band: thin
-  composite: 27.7
+  composite: 32.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -415,24 +436,24 @@ score:
       mean: 15.1
       score: 32.4
       weight: 0.15
-    base: 25.13
+    base: 29.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.72
+    uncapped: 32.43
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 35.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 80.0
+    artifact_dirs: 23
+    catalog_earned: 47.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 68.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.7
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 18.5
-    discoverability: 73.2
-    operational_transparency: 16.7
+    developer_ergonomics: 22.6
+    discoverability: 75.0
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -444,15 +465,15 @@ score:
   provenance:
     conformance: first-party
     mcp: first-party
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -474,13 +495,13 @@ security:
   summary_line: Hackerone
 skill_count: 4
 skills:
-- name: Resolve an Australian address to a CoreLogic property record
+- name: resolve-an-australian-address-to-a-corelogic-property-record
   slug: corelogic-au-address-to-property-record
-- name: Pull Australian auction clearance rates and suburb market trends
+- name: pull-australian-auction-clearance-rates-and-suburb-market-trends
   slug: corelogic-au-auction-clearance-and-market-trends
-- name: Authenticate against the Cotality Australia APIs and make a first call
+- name: authenticate-against-the-cotality-australia-apis-and-make-a-firs
   slug: corelogic-au-authenticate-and-call
-- name: Value an Australian property with IntelliVal and back it with comparables
+- name: value-an-australian-property-with-intellival-and-back-it-with-co
   slug: corelogic-au-value-a-property
 slug: corelogic-au
 tags:

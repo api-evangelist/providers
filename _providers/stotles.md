@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 66.9
-  scored_at: '2026-11-28'
+  score: 66.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Hosted, remote Model Context Protocol server exposing Stotles public sector market data to AI chat tools and agents. Streamable-HTTP transport at api.stotles.com/mcp, authenticated with the same x-api
@@ -52,21 +54,53 @@ apis:
   baseurl_source: declared
   description: Public sector buyers and their procurement activity.
   name: Stotles Buyers API
+  phrasing_intents:
+  - id: searchBuyers
+    intent: Search public sector buyers
+    question: Which public sector bodies have published procurement notices?
+  - id: getBuyer
+    intent: Get a public sector buyer
+    question: What is the location and buyer type of a public sector body?
+  phrasing_ops: 2
   slug: stotles-buyers-api
 - baseURL: https://api.stotles.com/v1
   baseurl_source: declared
   description: Framework agreements and dynamic purchasing systems.
   name: Stotles Frameworks API
+  phrasing_intents:
+  - id: searchFrameworks
+    intent: Search framework agreements and DPs
+    question: Which framework agreements are currently open for suppliers?
+  - id: getFramework
+    intent: Get a framework agreement
+    question: What stage is a framework in, and when does it run?
+  phrasing_ops: 2
   slug: stotles-frameworks-api
 - baseURL: https://api.stotles.com/v1
   baseurl_source: declared
   description: Public sector procurement notices.
   name: Stotles Notices API
+  phrasing_intents:
+  - id: searchNotices
+    intent: Search procurement notices
+    question: Can I find procurement notices published in a given country?
+  - id: getNotice
+    intent: Get a procurement notice
+    question: How do I read the full details of one procurement notice?
+  phrasing_ops: 2
   slug: stotles-notices-api
 - baseURL: https://api.stotles.com/v1
   baseurl_source: declared
   description: Suppliers bidding for and winning public sector contracts.
   name: Stotles Suppliers API
+  phrasing_intents:
+  - id: searchSuppliers
+    intent: Search suppliers by name
+    question: Which suppliers have won public sector contracts in the UK?
+  - id: getSupplier
+    intent: Get a supplier
+    question: What awards has a particular supplier won?
+  phrasing_ops: 2
   slug: stotles-suppliers-api
 artifact_total: 17
 common:
@@ -236,7 +270,7 @@ plans:
 - name: Stotles Price Estimates
   plan_count: 0
   slug: stotles-price-estimates
-random_paper: 2
+random_paper: 26
 rate_limits:
 - limit_count: 2
   name: Stotles Rate Limits
@@ -256,7 +290,7 @@ rules:
   slug: stotles-rules
 score:
   band: strong
-  composite: 58.2
+  composite: 58.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -265,9 +299,9 @@ score:
       mean: 13.3
       score: 18.6
       weight: 0.15
-    base: 57.42
+    base: 57.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.22
+    uncapped: 58.0
   coverage:
     artifact_dirs: 35
     catalog_earned: 64.5
@@ -275,12 +309,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
     contract_quality: 60.7
-    developer_ergonomics: 49.4
+    developer_ergonomics: 48.3
     discoverability: 75.0
     operational_transparency: 31.0
   jurisdiction:
@@ -312,8 +346,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.4
-  scored_at: '2026-11-28'
+  score: 34.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -66,41 +68,117 @@ apis:
   baseurl_source: declared
   description: Operations for listing and retrieving artifacts produced by pipeline runs including compiled outputs, test results, and published files.
   name: Azure Pipelines Artifacts API
+  phrasing_intents:
+  - id: listRunArtifacts
+    intent: List artifacts from a pipeline run
+    question: Which compiled binaries or test results did a pipeline run publish?
+  phrasing_ops: 1
   slug: microsoft-azure-pipelines-artifacts-api
 - baseURL: https://dev.azure.com/{organization}/{project}/_apis
   baseurl_source: declared
   description: Operations for listing and retrieving build artifacts including compiled binaries, test results, and other published output files.
   name: Azure Pipelines Build Artifacts API
+  phrasing_intents:
+  - id: listBuildArtifacts
+    intent: List artifacts published by a build
+    question: Which binaries or packages did a build publish?
+  - id: getBuildArtifact
+    intent: Get a named artifact from a build
+    question: Where do I download a specific file from a build?
+  phrasing_ops: 2
   slug: microsoft-azure-pipelines-build-artifacts-api
 - baseURL: https://dev.azure.com/{organization}/{project}/_apis
   baseurl_source: declared
   description: Operations for creating, listing, retrieving, and updating build pipeline definitions that specify how builds are executed.
   name: Azure Pipelines Build Definitions API
+  phrasing_intents:
+  - id: listBuildDefinitions
+    intent: List build definitions
+    question: Which build definitions exist in my Azure DevOps project?
+  - id: getBuildDefinition
+    intent: Get a build definition
+    question: How do I see the full configuration of one build definition?
+  phrasing_ops: 2
   slug: microsoft-azure-pipelines-build-definitions-api
 - baseURL: https://dev.azure.com/{organization}/{project}/_apis
   baseurl_source: declared
   description: Operations for managing tags on builds for categorization, filtering, and retention policy purposes.
   name: Azure Pipelines Build Tags API
+  phrasing_intents:
+  - id: listBuildTags
+    intent: List tags on a build
+    question: Which tags are attached to a particular build?
+  - id: addBuildTag
+    intent: Add a tag to a build
+    question: How do I tag a build so I can filter it later?
+  - id: deleteBuildTag
+    intent: Remove a tag from a build
+    question: Can I take a tag off a build?
+  phrasing_ops: 3
   slug: microsoft-azure-pipelines-build-tags-api
 - baseURL: https://dev.azure.com/{organization}/{project}/_apis
   baseurl_source: declared
   description: Operations for queuing, listing, retrieving, and updating builds including filtering by status, result, branch, and definition.
   name: Azure Pipelines Builds API
+  phrasing_intents:
+  - id: listBuilds
+    intent: List builds
+    question: Which builds failed in my pipeline recently?
+  - id: getBuild
+    intent: Get a build
+    question: What is the status and result of a specific build?
+  - id: updateBuild
+    intent: Update a build's properties
+    question: Can I change the build number or keep-forever flag on a build?
+  - id: deleteBuild
+    intent: Move a build to the recycle bin
+    question: Can I delete a build so it can be restored later?
+  phrasing_ops: 4
   slug: microsoft-azure-pipelines-builds-api
 - baseURL: https://dev.azure.com/{organization}/{project}/_apis
   baseurl_source: declared
   description: Operations for retrieving pipeline run execution logs for debugging, auditing, and monitoring purposes.
   name: Azure Pipelines Logs API
+  phrasing_intents:
+  - id: listLogs
+    intent: List logs from a pipeline run
+    question: What output did each job and stage produce in a pipeline run?
+  - id: getLog
+    intent: Get the content of one pipeline run log
+    question: How do I read the output from a single task in a failed pipeline run?
+  phrasing_ops: 2
   slug: microsoft-azure-pipelines-logs-api
 - baseURL: https://dev.azure.com/{organization}/{project}/_apis
   baseurl_source: declared
   description: Operations for managing YAML-based pipeline definitions including creating, listing, and retrieving pipeline configurations.
   name: Azure Pipelines API
+  phrasing_intents:
+  - id: listPipelines
+    intent: List YAML pipelines in a project
+    question: Which CI/CD pipelines are defined in my Azure DevOps project?
+  - id: createPipeline
+    intent: Create a YAML pipeline
+    question: How do I add a new CI/CD pipeline from a YAML file in my repo?
+  - id: getPipeline
+    intent: Get a pipeline definition
+    question: What repository and folder does a pipeline come from?
+  phrasing_ops: 3
   slug: microsoft-azure-pipelines-pipelines-api
 - baseURL: https://dev.azure.com/{organization}/{project}/_apis
   baseurl_source: declared
   description: Operations for triggering, monitoring, and retrieving pipeline run executions including run state, result, and parameters.
   name: Azure Pipelines Runs API
+  phrasing_intents:
+  - id: listRuns
+    intent: List a pipeline's runs
+    question: Which runs have executed a pipeline over time?
+  - id: runPipeline
+    intent: Trigger a pipeline run
+    question: How do I kick off a new execution of a YAML pipeline?
+  - id: getRun
+    intent: Get a pipeline run's status
+    question: Is a particular pipeline run finished yet?
+  phrasing_ops: 3
   slug: microsoft-azure-pipelines-runs-api
 artifact_total: 48
 collections:
@@ -457,7 +535,7 @@ plans:
 - name: Azure Pipelines Price Estimates
   plan_count: 0
   slug: microsoft-azure-pipelines-price-estimates
-random_paper: 18
+random_paper: 16
 rate_limits:
 - limit_count: 1
   name: Azure Pipelines Rate Limits
@@ -477,7 +555,7 @@ rules:
   slug: microsoft-azure-pipelines-rules
 score:
   band: strong
-  composite: 65.0
+  composite: 65.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -492,22 +570,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.28
+    base: 64.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.98
+    uncapped: 65.14
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 80.8
     catalog_earned_first_party: 20.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
     contract_quality: 73.3
-    developer_ergonomics: 65.5
+    developer_ergonomics: 66.3
     discoverability: 70.0
     operational_transparency: 73.8
   previous_composite: 65.0
@@ -526,8 +604,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

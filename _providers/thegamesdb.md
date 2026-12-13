@@ -18,20 +18,22 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-28'
+  score: 28.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -49,7 +51,7 @@ agentic_access:
   operation_count: 26
   slug: thegamesdb-agentic-access
   summary_line: 26 operations
-api_count: 2
+api_count: 3
 apis:
 - baseURL: https://api.thegamesdb.net
   baseurl_source: declared
@@ -76,7 +78,22 @@ apis:
   description: The Publishers API from TheGamesDB — 1 operation(s) for publishers.
   name: TheGamesDB Publishers API
   slug: thegamesdb-publishers-api
-artifact_total: 63
+- baseURL: https://api.thegamesdb.net/
+  baseurl_source: declared
+  description: The Countries API from TheGamesDB, for countries.
+  name: TheGamesDB Countries API
+  slug: thegamesdb-countries-api
+- baseURL: https://api.thegamesdb.net/
+  baseurl_source: declared
+  description: The Regions API from TheGamesDB, for regions.
+  name: TheGamesDB Regions API
+  slug: thegamesdb-regions-api
+- baseURL: https://api.thegamesdb.net/
+  baseurl_source: declared
+  description: The Utility API from TheGamesDB, for utility.
+  name: TheGamesDB Utility API
+  slug: thegamesdb-utility-api
+artifact_total: 67
 collections:
 - collection_type: open
   name: TheGamesDB Developers API
@@ -97,6 +114,69 @@ collections:
   name: TheGamesDB API
   slug: open-thegamesdb
 common:
+- group: operate
+  href: https://artifacts.apis.io/thegamesdb/rate-limits/thegamesdb-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/thegamesdb-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/thegamesdb/rules/thegamesdb-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/thegamesdb-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/thegamesdb/rules/thegamesdb-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/thegamesdb-rules.yml
+- group: design
+  href: https://artifacts.apis.io/thegamesdb/rules/thegamesdb-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/thegamesdb-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/thegamesdb/data-model/thegamesdb-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/thegamesdb-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/thegamesdb/errors/thegamesdb-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/thegamesdb-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/thegamesdb/conformance/thegamesdb-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/thegamesdb-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/thegamesdb/hosts/thegamesdb-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/thegamesdb-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/thegamesdb/vendors/thegamesdb-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/thegamesdb-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/thegamesdb/packages/thegamesdb-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/thegamesdb-packages.yml
+- group: build
+  href: https://artifacts.apis.io/thegamesdb/packages/thegamesdb-packages.yml
+  title: ''
+  type: Packages
+  url: packages/thegamesdb-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.thegamesdb.net/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://thegamesdb.net/register.php
 - group: commercial
   href: https://artifacts.apis.io/thegamesdb/plans/thegamesdb-plans-pricing.yml
   title: ''
@@ -151,6 +231,14 @@ common:
   title: ''
   type: Authentication
   url: https://api.thegamesdb.net/key.php
+coverage:
+  checked: '2026-12-11'
+  detail: OpenAPI spec exists but cannot be linked due to apis.yml structure issues
+  evidence:
+  - status: 200
+    url: https://api.thegamesdb.net/spec.yaml
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2025-02-08'
 description: An open, online database for video game fans providing game information, artwork, and metadata via API.
 examples:
@@ -288,18 +376,18 @@ modified: '2026-05-19'
 name: TheGamesDB
 nav: Providers
 network: true
-overview: 'TheGamesDB publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Developers API, Games API, Genres API, and 2 more. Tagged areas include Database, Gaming, Video Games, Metadata, and Artwork.
+overview: 'TheGamesDB publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Developers API, Games API, Genres API, and 5 more. Tagged areas include Database, Gaming, Video Games, Metadata, and Artwork.
 
 
-  The TheGamesDB catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The TheGamesDB catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  TheGamesDB''s developer surface includes documentation, signup flow, authentication, and 9 more developer resources.'
+  TheGamesDB''s developer surface includes support, signup flow, documentation, authentication, and 21 more developer resources.'
 plans:
 - name: TheGamesDB Plans Pricing
   plan_count: 3
   slug: thegamesdb-plans-pricing
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: TheGamesDB Rate Limits
@@ -317,6 +405,18 @@ rules:
     warn: 4
   slug: thegamesdb-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 87
+  extends:
+  - spectral:oas
+  name: TheGamesDB API Rules
+  rule_count: 46
+  severity_counts:
+    error: 42
+    hint: 0
+    info: 1
+    warn: 3
+  slug: thegamesdb-rules
+- authorship: generated
   effective_rule_count: 68
   extends:
   - spectral:oas
@@ -330,7 +430,7 @@ rules:
   slug: thegamesdb-spectral-rules
 score:
   band: thin
-  composite: 32.5
+  composite: 36.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -339,40 +439,42 @@ score:
       mean: 15.1
       score: 10.8
       weight: 0.15
-    base: 33.14
+    base: 37.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.49
+    uncapped: 36.64
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 67.0
+    artifact_dirs: 27
+    catalog_earned: 70.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 48.0
+    catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.1
   facets:
     access_clarity: 17.0
-    contract_governance: 27.3
-    contract_quality: 59.7
-    developer_ergonomics: 21.4
-    discoverability: 57.1
+    contract_governance: 31.8
+    contract_quality: 63.0
+    developer_ergonomics: 32.6
+    discoverability: 62.5
     operational_transparency: 11.9
   previous_composite: 32.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 5
+      total: 9
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

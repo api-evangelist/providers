@@ -20,12 +20,13 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.7
-  scored_at: '2026-11-28'
+  score: 27.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -63,7 +65,7 @@ apis:
   description: Industrial product catalog operations
   name: Applied Industrial Technologies Products API
   slug: applied-industrial-technologies-products-api
-artifact_total: 18
+artifact_total: 19
 collections:
 - collection_type: open
   name: Applied Industrial Technologies Product Catalog Orders API
@@ -72,6 +74,51 @@ collections:
   name: Applied Industrial Technologies Product Catalog Orders Products API
   slug: open-applied-industrial-technologies-products-api
 common:
+- group: design
+  href: https://artifacts.apis.io/applied-industrial-technologies/rules/applied-industrial-technologies-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/applied-industrial-technologies-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/applied-industrial-technologies/rules/applied-industrial-technologies-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/applied-industrial-technologies-rules.yml
+- group: design
+  href: https://artifacts.apis.io/applied-industrial-technologies/rules/applied-industrial-technologies-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/applied-industrial-technologies-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/applied-industrial-technologies/vocabulary/applied-industrial-technologies-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/applied-industrial-technologies-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/applied-industrial-technologies/data-model/applied-industrial-technologies-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/applied-industrial-technologies-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/applied-industrial-technologies/errors/applied-industrial-technologies-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/applied-industrial-technologies-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/applied-industrial-technologies/conformance/applied-industrial-technologies-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/applied-industrial-technologies-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/applied-industrial-technologies/hosts/applied-industrial-technologies-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/applied-industrial-technologies-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/applied-industrial-technologies/vendors/applied-industrial-technologies-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/applied-industrial-technologies-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/applied-industrial-technologies/plans/applied-industrial-technologies-plans-pricing.yml
   title: ''
@@ -116,23 +163,13 @@ common:
   type: Website
   url: https://www.applied.com
 coverage:
-  checked: '2026-09-04'
-  detail: Applied Industrial Technologies runs a live Azure API Management gateway at api.applied.com — it answers every request with a 54-byte JSON 404 and an Azure Request-Context header — but publishes no developer portal, no API reference and no discovery document, so its integration surface is reachable only through an account team and a signed customer agreement.
+  checked: '2026-12-07'
+  detail: Applied Industrial Technologies provides industrial distribution services and does not expose a public API or developer program.
   evidence:
   - status: 404
-    url: https://api.applied.com/
-  - status: 404
     url: https://api.applied.com/openapi.json
-  - status: 404
-    url: https://www.applied.com/llms.txt
-  - status: 403
-    url: https://www.applied.com/developers
-  - status: 404
-    url: https://www.applied.com/.well-known/security.txt
-  - status: 0
-    url: https://api.applied-industrial-technologies.com/
-  reason: customer-only-docs
-  state: gated
+  reason: not-a-software-company
+  state: none
 created: '2026-05-03'
 description: 'Applied Industrial Technologies, Inc. (NYSE: AIT) is a Cleveland, Ohio industrial distributor and technical solutions provider, founded in 1923, serving MRO and OEM customers across North America, Australia, New Zealand and Singapore. It distributes bearings, power transmission products, fluid power components, industrial rubber products, linear motion components, specialty flow control, tools and related supplies, and operates engineered fluid power and automation businesses alongside its distribution network. Its customer-facing storefront is applied.com, an SAP Commerce site; the company runs an Azure API Management gateway at api.applied.com but publishes no public developer program, API reference or machine-readable contract.'
 examples:
@@ -175,10 +212,10 @@ network: true
 overview: 'Applied Industrial Technologies publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Orders API and Products API. Tagged areas include Industrial Distribution, Bearings, Power Transmission, Fluid Power, and Supply Chain.
 
 
-  The Applied Industrial Technologies catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Applied Industrial Technologies catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Applied Industrial Technologies'' developer surface includes authentication and 8 more developer resources.'
+  Applied Industrial Technologies'' developer surface includes authentication and 17 more developer resources.'
 plans:
 - name: Applied Industrial Technologies Plans Pricing
   plan_count: 0
@@ -199,7 +236,7 @@ press:
 - date: ''
   title: AIT Applied Industrial Technologies, Inc. Stock Price & ...
   url: https://seekingalpha.com/symbol/AIT
-random_paper: 24
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Applied Industrial Technologies Rate Limits
@@ -217,6 +254,18 @@ rules:
     warn: 3
   slug: applied-industrial-technologies-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Applied Industrial Technologies API Rules
+  rule_count: 63
+  severity_counts:
+    error: 61
+    hint: 0
+    info: 1
+    warn: 1
+  slug: applied-industrial-technologies-rules
+- authorship: generated
   effective_rule_count: 64
   extends:
   - spectral:oas
@@ -230,7 +279,7 @@ rules:
   slug: applied-industrial-technologies-spectral-rules
 score:
   band: emerging
-  composite: 17.7
+  composite: 18.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -245,40 +294,42 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 19.02
+    base: 19.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.68
+    uncapped: 18.16
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 58.0
     catalog_earned_first_party: 0.0
     catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 0.0
-    contract_governance: 27.3
+    contract_governance: 31.8
     contract_quality: 30.6
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 57.1
     operational_transparency: 0.0
   previous_composite: 17.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
-      derived: 2
+      derived: 3
       marker_coverage: 100.0
-      total: 2
+      total: 3
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 9.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

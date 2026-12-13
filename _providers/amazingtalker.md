@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.8
-  scored_at: '2026-11-28'
+  score: 17.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://en.amazingtalker.com
@@ -130,7 +132,7 @@ overview: 'AmazingTalker publishes 1 API contract indexed on the [APIs.io](https
 
 
   AmazingTalker''s developer surface includes authentication, engineering blog, and 11 more developer resources.'
-random_paper: 8
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 76
@@ -155,9 +157,9 @@ score:
       mean: 18.4
       score: 18.6
       weight: 0.15
-    base: 30.72
+    base: 30.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.75
+    uncapped: 30.67
   coverage:
     artifact_dirs: 22
     catalog_earned: 36.5
@@ -170,7 +172,7 @@ score:
     access_clarity: 34.8
     contract_governance: 18.2
     contract_quality: 45.2
-    developer_ergonomics: 16.1
+    developer_ergonomics: 15.7
     discoverability: 64.3
     operational_transparency: 4.8
   jurisdiction:
@@ -196,8 +198,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

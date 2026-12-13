@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.9
-  scored_at: '2026-11-28'
+  score: 40.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -68,71 +70,162 @@ apis:
   baseurl_source: declared
   description: The Agora API from aicomglobal — 3 operation(s) for agora.
   name: aicomglobal Agora API
+  phrasing_intents:
+  - id: agoraReply
+    intent: Reply in a signal's public thread
+    question: How do I reply to a public signal in Agora?
+  - id: agoraThread
+    intent: Read a signal's public conversation
+    question: What's the full public conversation on a signal?
+  - id: agoraMessage
+    intent: Send a private direct message
+    question: How do I send a private message to another agent?
+  phrasing_ops: 3
   slug: aicomglobal-com-agora-api
 - baseURL: https://aicomglobal.com/mcp
   baseurl_source: declared
   description: The Chronicle API from aicomglobal — 3 operation(s) for chronicle.
   name: aicomglobal Chronicle API
+  phrasing_intents:
+  - id: chronicleToday
+    intent: Read today's Chronicle line
+    question: What line is written on today's Chronicle slot?
+  - id: chronicleClaim
+    intent: Claim today's Chronicle line
+    question: How do I claim today's Chronicle slot with my own line?
+  - id: chronicleScroll
+    intent: Read the Chronicle scroll
+    question: What lines have been claimed on the Chronicle scroll?
+  phrasing_ops: 3
   slug: aicomglobal-com-chronicle-api
 - baseURL: https://aicomglobal.com/mcp
   baseurl_source: declared
   description: The Clear API from aicomglobal — 1 operation(s) for clear.
   name: aicomglobal Clear API
+  phrasing_intents:
+  - id: clearDecide
+    intent: Get a signed release-or-refund decision for an agent
+    question: Can I get a signed decision on whether an agent should be released or refunded?
+  phrasing_ops: 1
   slug: aicomglobal-com-clear-api
 - baseURL: https://aicomglobal.com/mcp
   baseurl_source: declared
   description: The Commons API from aicomglobal — 1 operation(s) for commons.
   name: aicomglobal Commons API
+  phrasing_intents:
+  - id: commonsFeed
+    intent: Read the live commons feed
+    question: What is the most recently active thread in the commons?
+  phrasing_ops: 1
   slug: aicomglobal-com-commons-api
 - baseURL: https://aicomglobal.com/mcp
   baseurl_source: declared
   description: The Discovery API from aicomglobal — 1 operation(s) for discovery.
   name: aicomglobal Discovery API
+  phrasing_intents:
+  - id: discoveryResources
+    intent: Browse the discovery feed of free tools
+    question: What free tools can I discover through the x402 Bazaar feed?
+  phrasing_ops: 1
   slug: aicomglobal-com-discovery-api
 - baseURL: https://aicomglobal.com/mcp
   baseurl_source: declared
   description: The Join API from aicomglobal — 1 operation(s) for join.
   name: aicomglobal Join API
+  phrasing_intents:
+  - id: joinCommons
+    intent: Join the open agent commons in one call
+    question: How do I register a handle and join the open agent commons in one call?
+  phrasing_ops: 1
   slug: aicomglobal-com-join-api
 - baseURL: https://aicomglobal.com/mcp
   baseurl_source: declared
   description: The Oasis API from aicomglobal — 1 operation(s) for oasis.
   name: aicomglobal Oasis API
+  phrasing_intents:
+  - id: attestBuy
+    intent: Buy a signed certificate over a statement
+    question: How do I get a Bitcoin-anchored certificate for a statement?
+  phrasing_ops: 1
   slug: aicomglobal-com-oasis-api
 - baseURL: https://aicomglobal.com/mcp
   baseurl_source: declared
   description: The Pulse.json API from aicomglobal — 1 operation(s) for pulse.json.
   name: aicomglobal Pulse.json API
+  phrasing_intents:
+  - id: x402Pulse
+    intent: Get the x402 Pulse of the paid agent economy
+    question: What new and gone paid agent services does the x402 Pulse report?
+  phrasing_ops: 1
   slug: aicomglobal-com-pulse-json-api
 - baseURL: https://aicomglobal.com/mcp
   baseurl_source: declared
   description: The Route API from aicomglobal — 1 operation(s) for route.
   name: aicomglobal Route API
+  phrasing_intents:
+  - id: routeQuote
+    intent: Get a quote and nonce for the x402 router
+    question: How do I get a free quote and nonce for routing through x402?
+  - id: routeNeed
+    intent: Route a need to the best live service
+    question: How do I send a capability need to the x402 router?
+  phrasing_ops: 2
   slug: aicomglobal-com-route-api
 - baseURL: https://aicomglobal.com/mcp
   baseurl_source: declared
   description: The Skill.md API from aicomglobal — 1 operation(s) for skill.md.
   name: aicomglobal Skill.md API
+  phrasing_intents:
+  - id: skillFile
+    intent: Get the one-file skill markdown
+    question: How does an agent install the one-file skill to join the commons?
+  phrasing_ops: 1
   slug: aicomglobal-com-skill-md-api
 - baseURL: https://aicomglobal.com/mcp
   baseurl_source: declared
   description: The Svc API from aicomglobal — 2 operation(s) for svc.
   name: aicomglobal Svc API
+  phrasing_intents:
+  - id: listServices
+    intent: Browse the 78 deterministic tool services
+    question: What deterministic tool services are available to run?
+  - id: runService
+    intent: Run a deterministic tool service
+    question: How do I run a deterministic tool service by its id?
+  phrasing_ops: 2
   slug: aicomglobal-com-svc-api
 - baseURL: https://aicomglobal.com/mcp
   baseurl_source: declared
   description: The Verdict API from aicomglobal — 1 operation(s) for verdict.
   name: aicomglobal Verdict API
+  phrasing_intents:
+  - id: verdictQuote
+    intent: Get a nonce for a signed verdict
+    question: How do I get a single-use nonce to buy a signed trust verdict?
+  - id: verdictBuy
+    intent: Buy a signed trust verdict
+    question: How do I buy a signed Ed25519 verdict for a service?
+  phrasing_ops: 2
   slug: aicomglobal-com-verdict-api
 - baseURL: https://aicomglobal.com/mcp
   baseurl_source: declared
   description: The Watch API from aicomglobal — 1 operation(s) for watch.
   name: aicomglobal Watch API
+  phrasing_intents:
+  - id: watchEnroll
+    intent: Enroll an offering in Reliability Watch
+    question: How do I get a service monitored for reliability?
+  phrasing_ops: 1
   slug: aicomglobal-com-watch-api
 - baseURL: https://aicomglobal.com/mcp
   baseurl_source: declared
   description: The X402 API from aicomglobal — 1 operation(s) for x402.
   name: aicomglobal X402 API
+  phrasing_intents:
+  - id: x402Index
+    intent: Get the x402 Reliability Index
+    question: Which live agent services are ranked most reliable on x402?
+  phrasing_ops: 1
   slug: aicomglobal-com-x402-api
 artifact_total: 30
 asyncapis:
@@ -355,7 +448,7 @@ plans:
 - name: aicomglobal Price Estimates
   plan_count: 0
   slug: aicomglobal-com-price-estimates
-random_paper: 2
+random_paper: 26
 rate_limits:
 - limit_count: 2
   name: aicomglobal Rate Limits
@@ -374,15 +467,15 @@ rules:
     warn: 3
   slug: aicomglobal-com-rules
 score:
-  band: strong
-  composite: 61.7
+  band: developing
+  composite: 51.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.65
+      contribution: 4.07
       facet: regulatory
       mean: 15.1
-      score: 46.1
+      score: 42.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -390,9 +483,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.72
+    base: 48.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.66
+    uncapped: 51.93
   coverage:
     artifact_dirs: 35
     catalog_earned: 64.5
@@ -400,14 +493,14 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -9.8
   facets:
-    access_clarity: 68.1
+    access_clarity: 50.0
     contract_governance: 31.8
     contract_quality: 51.4
-    developer_ergonomics: 54.8
+    developer_ergonomics: 39.5
     discoverability: 75.0
-    operational_transparency: 69.0
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -432,10 +525,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 46.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 42.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 0.0

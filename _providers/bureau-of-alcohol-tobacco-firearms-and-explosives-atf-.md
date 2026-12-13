@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-28'
+  score: 32.1
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: ATF publishes annual firearms trace data reports covering the source and age of crime guns traced by law enforcement agencies across the United States. Data includes state-level statistics on firearms
@@ -249,7 +251,7 @@ plans:
 - name: Bureau of Alcohol, Tobacco, Firearms and Explosives (ATF) Plans Pricing
   plan_count: 0
   slug: bureau-of-alcohol-tobacco-firearms-and-explosives-atf--plans-pricing
-random_paper: 19
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Bureau of Alcohol, Tobacco, Firearms and Explosives (ATF) Rate Limits
@@ -269,7 +271,7 @@ rules:
   slug: bureau-of-alcohol-tobacco-firearms-and-explosives-atf--rules
 score:
   band: thin
-  composite: 31.8
+  composite: 31.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -278,9 +280,9 @@ score:
       mean: 13.3
       score: 14.7
       weight: 0.15
-    base: 31.58
+    base: 31.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.79
+    uncapped: 31.65
   coverage:
     artifact_dirs: 28
     catalog_earned: 41.9
@@ -288,12 +290,12 @@ score:
     catalog_gap: 73.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 8.5
     contract_governance: 31.8
     contract_quality: 54.6
-    developer_ergonomics: 30.4
+    developer_ergonomics: 29.7
     discoverability: 57.1
     operational_transparency: 4.8
   jurisdiction:
@@ -317,8 +319,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

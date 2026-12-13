@@ -1,49 +1,67 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: na
+    openapi_examples: partial
+    operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.4
-  scored_at: '2026-11-28'
-api_count: 7
+  score: 27.2
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 100
+  human_in_the_loop: 0
+  name: PTC Agentic Access
+  operation_count: 224
+  slug: ptc-agentic-access
+  summary_line: 224 operations · 100 acting
+api_count: 1
 apis:
+- baseURL: https://codebeamer.com/cb/api
+  baseurl_source: declared
+  description: REST API for PTC Codebeamer, the application lifecycle management platform PTC uses for requirements, risk, test and variant management in regulated product development, including functional safety co
+  name: Codebeamer Swagger V3 REST API
+  slug: codebeamer-swagger-v3-rest-api
 - description: The ThingWorx Industrial IoT platform REST API enables developers to interact with Things, Properties, Services, Events, and Subscriptions via HTTP. Authentication uses an AppKey passed as an HTTP hea
   name: ThingWorx REST API
   slug: thingworx-rest-api
@@ -62,18 +80,26 @@ apis:
 - description: The Kepware KEPServerEX Configuration API is a local REST API that enables programmatic configuration of the industrial connectivity server including channels, devices, tags, and IoT Gateway agents. A
   name: Kepware Configuration REST API
   slug: kepware-configuration-rest-api
-- baseURL: https://vws.vuforia.com
-  baseurl_source: declared
-  description: 'PTC API as documented publicly: 12 operations. Contract generated from the documentation by API Evangelist (2026-11-09); not the provider''s own document.'
+- description: 'PTC API as documented publicly: 12 operations. Contract generated from the documentation by API Evangelist (2026-11-09); not the provider''s own document.'
   name: PTC API
   slug: ptc-api
-artifact_total: 22
+artifact_total: 31
 common:
 - group: agent
-  href: https://artifacts.apis.io/ptc/skills/_index.yml
+  href: https://artifacts.apis.io/ptc/agentic-access/ptc-agentic-access.yml
   title: ''
-  type: AgentSkill
-  url: skills/_index.yml
+  type: AgenticAccess
+  url: agentic-access/ptc-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/ptc/errors/ptc-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ptc-problem-types.yml
+- group: auth
+  href: https://artifacts.apis.io/ptc/authentication/ptc-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/ptc-authentication.yml
 - group: design
   href: https://artifacts.apis.io/ptc/rules/ptc-rules.yml
   title: ''
@@ -94,11 +120,6 @@ common:
   title: ''
   type: DataModel
   url: data-model/ptc-data-model.yml
-- group: operate
-  href: https://artifacts.apis.io/ptc/changelog/ptc-changelog.yml
-  title: ''
-  type: ChangeLog
-  url: changelog/ptc-changelog.yml
 - group: auth
   title: ''
   type: Compliance
@@ -237,16 +258,6 @@ common:
   title: ''
   type: Attestations
   url: compliance/ptc-compliance.yml
-coverage:
-  checked: '2026-11-17'
-  detail: OpenAPI spec endpoints on api.arenasolutions.com returned HTTP 401 (authentication required) and HTTP 404, showing the API contracts are behind auth.
-  evidence:
-  - status: 401
-    url: https://api.arenasolutions.com/v1/swagger.json
-  - status: 404
-    url: https://api.arenasolutions.com/openapi.json
-  reason: auth-required
-  state: gated
 created: '2026-06-13'
 description: PTC is a global leader in product lifecycle management and industrial IoT solutions, offering platforms such as ThingWorx, Windchill, Arena, Vuforia, ServiceMax, and Kepware. Its software enables companies to design, engineer, manufacture, and service products more efficiently, driving digital transformation across the enterprise.
 finops:
@@ -259,6 +270,9 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/ptc.png
 json_schemas:
+- name: CreateChildChangeObjectRequest
+  property_count: 13
+  slug: ptc-create-child-change-object-request
 - name: GetModeltargetsAdvanceddatasetsUuidStatusResponse
   property_count: 5
   slug: ptc-get-modeltargets-advanceddatasets-uuid-status-response
@@ -277,48 +291,63 @@ json_schemas:
 - name: PostOauth2TokenResponse
   property_count: 3
   slug: ptc-post-oauth2-token-response
+- name: ProjectInStream
+  property_count: 20
+  slug: ptc-project-in-stream
+- name: StreamTransformation
+  property_count: 16
+  slug: ptc-stream-transformation
+- name: TrackerItem
+  property_count: 43
+  slug: ptc-tracker-item
+- name: Tracker
+  property_count: 25
+  slug: ptc-tracker
+- name: User
+  property_count: 21
+  slug: ptc-user
 jsonld:
-- class_count: 15
+- class_count: 120
   name: Ptc Context
-  property_count: 18
+  property_count: 288
   slug: ptc-context
 layout: provider
 modified: '2026-06-13'
 name: PTC
 nav: Providers
 network: true
-overview: 'PTC is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Windchill REST Services, Arena PLM REST API, and 5 more. Tagged areas include Industrial IoT, PLM, Augmented Reality, Field Service Management, and Manufacturing.
+overview: 'PTC publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Codebeamer Swagger V3 REST API, Windchill REST Services, Arena PLM REST API, and 5 more. Tagged areas include Industrial IoT, PLM, Augmented Reality, Field Service Management, and Manufacturing.
 
 
   The PTC catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  PTC''s developer surface includes changelog, support, getting-started guide, documentation, engineering blog, pricing, and 32 more developer resources.'
+  PTC''s developer surface includes authentication, support, changelog, getting-started guide, documentation, engineering blog, pricing, and 32 more developer resources.'
 plans:
 - name: PTC Plans Pricing
   plan_count: 9
   slug: ptc-plans-pricing
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 6
   name: PTC Rate Limits
   slug: ptc-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 85
+  effective_rule_count: 101
   extends:
   - spectral:oas
   name: PTC API Rules
-  rule_count: 44
+  rule_count: 60
   severity_counts:
-    error: 39
+    error: 42
     hint: 0
-    info: 3
-    warn: 2
+    info: 5
+    warn: 13
   slug: ptc-rules
 score:
   band: developing
-  composite: 49.1
+  composite: 52.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -327,32 +356,39 @@ score:
       mean: 15.1
       score: 29.4
       weight: 0.15
-    base: 46.99
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 49.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.13
+    uncapped: 52.75
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 66.8
+    artifact_dirs: 27
+    catalog_earned: 63.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 48.3
+    catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 59.6
-    contract_governance: 35.6
-    contract_quality: 28.1
-    developer_ergonomics: 54.2
-    discoverability: 64.3
+    contract_governance: 22.0
+    contract_quality: 47.6
+    developer_ergonomics: 51.2
+    discoverability: 58.9
     operational_transparency: 50.0
-  previous_composite: 49.1
+  previous_composite: 51.4
   provenance:
-    conformance: first-party
+    agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 1
-      marker_coverage: 100.0
-      total: 1
+      marker_coverage: 50.0
+      total: 2
     mcp: derived
     skills: derived
   regulatory:
@@ -361,15 +397,18 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 22.2
 screenshot: https://apis.io/screenshots/ptc/ptc-2026-06-20T192239.png
 security:
+- kind: authentication
+  name: PTC Authentication
+  slug: ptc-authentication
+  summary_line: apiKey/http · 3 schemes
 - kind: domain-security
   name: PTC Domain Security
   slug: ptc-domain-security

@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 6
 apis:
 - description: The university's own SAML 2.0 identity provider metadata document, served from its own domain. It declares entityID https://login.ualberta.ca/saml2/idp/metadata.php, an IDPSSODescriptor with SingleSig
@@ -221,14 +223,14 @@ plans:
 - name: University of Alberta Plans Pricing
   plan_count: 2
   slug: university-of-alberta-plans-pricing
-random_paper: 24
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: University of Alberta Rate Limits
   slug: university-of-alberta-rate-limits
 score:
   band: emerging
-  composite: 23.9
+  composite: 23.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -237,9 +239,9 @@ score:
       mean: 18.4
       score: 26.5
       weight: 0.15
-    base: 22.73
+    base: 22.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.94
+    uncapped: 23.8
   coverage:
     artifact_dirs: 11
     catalog_earned: 39.0
@@ -247,12 +249,12 @@ score:
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 25.5
     contract_governance: 18.2
     contract_quality: 5.2
-    developer_ergonomics: 33.3
+    developer_ergonomics: 32.6
     discoverability: 62.5
     operational_transparency: 9.5
   jurisdiction:
@@ -271,8 +273,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 26.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

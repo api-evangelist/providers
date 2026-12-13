@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 58.1
-  scored_at: '2026-11-28'
+  score: 57.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 150
   human_in_the_loop: 5
@@ -793,6 +795,11 @@ asyncapis:
   name: Sendly Now Webhooks
   slug: sendly-now-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/sendly-now/capabilities/sendly-now-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/sendly-now-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/sendly-now/agentic-access/sendly-now-agentic-access.yml
   title: ''
@@ -1217,12 +1224,12 @@ overview: 'sendly-now publishes 1 API contract, indexed on the [APIs.io](https:/
   The sendly-now catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  sendly-now''s developer surface includes authentication, API reference, documentation, pricing, support, and 34 more developer resources.'
+  sendly-now''s developer surface includes authentication, API reference, documentation, pricing, support, and 35 more developer resources.'
 plans:
 - name: sendly-now Plans Pricing
   plan_count: 2
   slug: sendly-now-plans-pricing
-random_paper: 0
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -1243,7 +1250,7 @@ scopes:
   summary_line: 50 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 71.3
+  composite: 70.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1258,22 +1265,22 @@ score:
       mean: 7.06
       score: 72.2
       weight: 0.1
-    base: 60.31
+    base: 59.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.33
+    uncapped: 70.21
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 73.8
     catalog_earned_first_party: 8.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -1.1
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 81.6
-    developer_ergonomics: 44.6
+    developer_ergonomics: 39.0
     discoverability: 83.9
     operational_transparency: 35.7
   needs_work:
@@ -1282,7 +1289,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 70.0
+  previous_composite: 71.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1299,8 +1306,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

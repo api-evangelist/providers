@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 29.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 105
   human_in_the_loop: 8
@@ -362,6 +364,11 @@ apis:
   slug: omniapps-ca-what-is-my-ip-api
 artifact_total: 74
 common:
+- group: other
+  href: https://artifacts.apis.io/omniapps-ca/capabilities/omniapps-ca-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/omniapps-ca-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/omniapps-ca/agentic-access/omniapps-ca-agentic-access.yml
   title: ''
@@ -487,7 +494,7 @@ overview: 'OmniApps publishes 2 API contracts, indexed on the [APIs.io](https://
   The OmniApps catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OmniApps'' developer surface includes engineering blog and 16 more developer resources.'
+  OmniApps'' developer surface includes engineering blog and 17 more developer resources.'
 random_paper: 20
 rules:
 - authorship: generated
@@ -519,11 +526,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 27.09
+    base: 27.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.02
+    uncapped: 26.0
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 59.2
     catalog_earned_first_party: 0.0
     catalog_gap: 55.9
@@ -534,7 +541,7 @@ score:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 53.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 73.2
     operational_transparency: 0.0
   jurisdiction:
@@ -566,8 +573,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

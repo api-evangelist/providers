@@ -1,0 +1,169 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-12'
+api_count: 0
+artifact_total: 1
+common:
+- group: agent
+  href: https://artifacts.apis.io/hysopt/llms/hysopt-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/hysopt-llms.txt
+- group: other
+  href: https://artifacts.apis.io/hysopt/hosts/hysopt-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hysopt-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/hysopt/vendors/hysopt-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/hysopt-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.hysopt.com/terms-and-conditions
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.hysopt.com/company/contact/support
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.hysopt.com/privacy-cookies
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.hysopt.com/resources/blog
+- group: auth
+  href: https://artifacts.apis.io/hysopt/security/hysopt-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/hysopt-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.hysopt.com
+coverage:
+  checked: '2026-12-04'
+  detail: No machine‑readable API specification (OpenAPI/AsyncAPI/GraphQL) was found on any discovered host.
+  evidence:
+  - status: 200
+    url: https://www.hysopt.com
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-12-04'
+description: Hysopt provides a physics‑based HVAC engineering platform that enables engineers, consultants and building owners to design, simulate and validate hydronic HVAC systems before construction. Founded in 2013 as a spin‑off from the University of Antwerp, Hysopt helps reduce oversizing, eliminate rework and improve energy efficiency across projects such as hospitals, data centres and district energy networks. The platform offers tools for feasibility, detailed design, dynamic simulation, component selection and BIM synchronization, supporting teams worldwide to deliver HVAC systems that perform as intended.
+image: https://cdn.prod.website-files.com/65f17a20cac3c6f7a9625a49/6606714ddfa5868d12becf19_Meta-og-image.png
+layout: provider
+modified: '2026-12-04'
+name: Hysopt
+nav: Providers
+network: true
+overview: 'Hysopt is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, HVAC, Engineering, Simulation, and Energy.
+
+
+  Hysopt''s developer surface includes support, engineering blog, and 7 more developer resources.'
+random_paper: 7
+score:
+  band: minimal
+  composite: 9.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 13.2
+      score: 6.6
+      weight: 0.15
+    base: 10.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.35
+  coverage:
+    artifact_dirs: 10
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.7
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 7.0
+    discoverability: 55.4
+    operational_transparency: 0.0
+  previous_composite: 8.7
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Energy & Utilities
+    regime_id: energy_utilities
+    score: 6.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+screenshot: https://apis.io/screenshots/hysopt/hysopt-2026-12-08T215706.png
+security:
+- kind: domain-security
+  name: Hysopt Domain Security
+  slug: hysopt-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: hysopt
+tags:
+- Company
+- HVAC
+- Engineering
+- Simulation
+- Energy
+website: https://www.hysopt.com
+---

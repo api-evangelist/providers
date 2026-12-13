@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-28'
+  score: 36.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Public JSON-RPC 2.0 interface to Nervos CKB nodes for querying chain state (blocks, transactions, cells), submitting signed transactions, and subscribing to new-tip events over WebSocket. Unauthentica
@@ -163,6 +165,10 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/nervos-changelog.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nervosnetwork/ai-test-agent
 created: '2026-07-17'
 description: Nervos is the organization behind Nervos CKB (Common Knowledge Base), a proof-of-work layer 1 blockchain built around the Cell Model - a flexible, UTXO-like state model - and CKB-VM, a RISC-V virtual machine for on-chain scripts. Developers interact with the network through a public JSON-RPC 2.0 API (HTTP, TCP, and WebSocket subscriptions), official SDKs for JavaScript/TypeScript (CCC), Rust, Go, and Java, and CLI tooling (ckb-cli, OffCKB). The docs surface first-class AI resources including an llms.txt map, agent instructions, packaged CKB Dev Skills, and a CKB AI MCP server. Nervos was surfaced as a portfolio company of Multicoin Capital and enriched from its public developer documentation.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/nervos.png
@@ -181,11 +187,11 @@ overview: 'Nervos is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Nervos catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Nervos'' developer surface includes documentation, getting-started guide, API reference, changelog, CLI, authentication, sandbox, and 16 more developer resources.'
-random_paper: 19
+  Nervos'' developer surface includes documentation, getting-started guide, API reference, changelog, CLI, authentication, sandbox, and 17 more developer resources.'
+random_paper: 25
 score:
   band: thin
-  composite: 36.9
+  composite: 37.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -194,9 +200,9 @@ score:
       mean: 15.1
       score: 10.8
       weight: 0.15
-    base: 37.56
+    base: 37.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.92
+    uncapped: 37.08
   coverage:
     artifact_dirs: 19
     catalog_earned: 37.0
@@ -204,12 +210,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 69.0
+    developer_ergonomics: 69.8
     discoverability: 75.0
     operational_transparency: 33.3
   previous_composite: 36.9
@@ -223,8 +229,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

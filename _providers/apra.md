@@ -18,7 +18,8 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,11 +43,21 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-28'
+  score: 0.0
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 3
 common:
+- group: other
+  href: https://artifacts.apis.io/apra/hosts/apra-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/apra-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/apra/vendors/apra-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/apra-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/apra/security/apra-vulnerability-disclosure.yml
   title: ''
@@ -70,11 +82,6 @@ common:
   title: ''
   type: WellKnown
   url: well-known/apra-well-known.yml
-- group: auth
-  href: https://artifacts.apis.io/apra/authentication/apra-authentication.yml
-  title: ''
-  type: Authentication
-  url: authentication/apra-authentication.yml
 - group: design
   href: https://artifacts.apis.io/apra/conformance/apra-conformance.yml
   title: ''
@@ -112,11 +119,6 @@ common:
   title: ''
   type: Sandbox
   url: sandbox/apra-sandbox.yml
-- group: agent
-  href: https://artifacts.apis.io/apra/llms/apra-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/apra-llms.txt
 - group: docs
   title: ''
   type: Documentation
@@ -181,10 +183,6 @@ common:
   title: ''
   type: Schema
   url: https://www.apra.gov.au/apra-portals/apra-connect/apra-connect-taxonomy-artefacts
-- group: other
-  title: ''
-  type: Standards
-  url: https://www.apra.gov.au/prudential-standards-and-guidance
 - group: start
   title: ''
   type: Registry
@@ -249,6 +247,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/apra-data-license.yml
+coverage:
+  checked: '2026-12-07'
+  detail: APRA provides a portal and technical specification page but no OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL contracts are publicly available.
+  evidence:
+  - status: 200
+    url: https://www.apra.gov.gov
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-25'
 description: The Australian Prudential Regulation Authority (APRA) is the Commonwealth statutory authority that prudentially supervises Australia's banks, credit unions, building societies, general insurers, life insurers, private health insurers, reinsurers and most of the superannuation industry, protecting depositors, policyholders and fund members under the Financial Sector (Collection of Data) Act 2001 and the Insurance Act 1973. Across insurance it authorises and registers general insurers, life insurers and friendly societies, and private health insurers; publishes prudential standards and practice guides; maintains public registers of authorised institutions; and runs the quarterly general, life and private health insurance performance statistics plus the National Claims and Policies Database. Its API posture is honestly none as of July 2026 — APRA operates no developer portal, publishes no OpenAPI or Swagger definition, and offers no self-serve API. Regulated entities lodge data
   through APRA Connect (connect.apra.gov.au), a browser-only portal gated behind the Australian Government Digital ID System (myID plus Relationship Authorisation Manager); APRA's own technical specification page lists the API Technical Specification as "to be provided when this functionality is available," so machine-to-machine submission remains a roadmap item and not a shipped surface. What APRA does publish machine-readably is a standards corpus rather than an API — per-industry APRA Connect taxonomy artefacts (XSD schemas, reporting taxonomy and validation rule workbooks) for General Insurance, Private Health Insurance and Life Insurance — while statistics ship as XLSX and Power BI, and the public insurer registers are HTML tables with no bulk export. No ACORD, AL3 or NGDS reference appears anywhere on apra.gov.au; APRA's reporting data model is its own XBRL/XSD taxonomy, not the insurance industry's ACORD standards.
@@ -261,35 +267,35 @@ network: true
 overview: 'APRA is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Australia, Regulator, Prudential Regulation, and General Insurance.
 
 
-  APRA''s developer surface includes authentication, changelog, sandbox, documentation, getting-started guide, support, engineering blog, and 40 more developer resources.'
-random_paper: 4
+  APRA''s developer surface includes changelog, sandbox, documentation, getting-started guide, support, engineering blog, developer portal, and 39 more developer resources.'
+random_paper: 0
 score:
   band: thin
-  composite: 32.4
+  composite: 29.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.25
+      contribution: 1.45
       facet: regulatory
       mean: 16.6
-      score: 31.6
+      score: 26.3
       weight: 0.15
-    base: 30.13
+    base: 27.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.38
+    uncapped: 29.01
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.4
   facets:
     access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 53.6
+    developer_ergonomics: 40.7
     discoverability: 55.4
     operational_transparency: 31.0
   jurisdiction:
@@ -302,14 +308,15 @@ score:
   previous_composite: 32.4
   provenance:
     conformance: first-party
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 31.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 26.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

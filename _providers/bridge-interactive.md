@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-28'
+  score: 25.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -103,7 +105,7 @@ apis:
 - description: Zillow Group Data feeds delivered through Bridge — parcels, assessments, transactions, and Zillow Group Econ Data (ZHVI, ZORI, market metrics) — accessible via the same OData/RESO Web API surface as M
   name: Zillow Group Data (ZG Data) API
   slug: bridge-interactive-zillow-group-data-api
-artifact_total: 29
+artifact_total: 30
 collections:
 - collection_type: open
   name: Bridge API (Bridge Data Output) Agents API
@@ -124,6 +126,26 @@ collections:
   name: Bridge API (Bridge Data Output)
   slug: open-bridge-interactive
 common:
+- group: design
+  href: https://artifacts.apis.io/bridge-interactive/conventions/bridge-interactive-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/bridge-interactive-conventions.yml
+- group: agent
+  href: https://artifacts.apis.io/bridge-interactive/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/bridge-interactive/hosts/bridge-interactive-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bridge-interactive-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bridge-interactive/vendors/bridge-interactive-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bridge-interactive-vendors.yml
 - group: design
   href: https://artifacts.apis.io/bridge-interactive/rules/bridge-interactive-rules.yml
   title: ''
@@ -201,8 +223,20 @@ common:
   title: ''
   type: FinOps
   url: finops/bridge-interactive-finops.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.bridgeinteractive.com/developers/bridge-api/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.bridgeinteractive.com/developers/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.bridgeinteractive.com/privacy-policy/
 created: '2026-06-21'
-description: Bridge Interactive (a Zillow Group company) is a real-estate data-access platform that normalizes MLS listing data to RESO standards and serves it through the Bridge API. The Bridge Data Output platform exposes a proprietary RESTful Bridge Web API and a RESO-compliant RESO Web API (OData) for properties, members, offices, open houses, and media, all secured with a Bearer server token.
+description: Bridge Interactive, owned and operated by Zillow Group, is a technology company founded in 2006 that provides end‑to‑end real‑estate data software. It normalizes MLS listing data to RESO standards and offers both a proprietary RESTful Bridge Web API and a RESO‑compliant OData API for properties, members, offices, open houses, and media. The platform enables brokers and MLSs to access, manage, and distribute real‑estate data securely via bearer token authentication, supporting innovation and faster workflows for real‑estate professionals.
 finops:
 - has_sources: true
   method: generated
@@ -244,39 +278,39 @@ overview: 'Bridge Interactive publishes 1 API contract, indexed on the [APIs.io]
   The Bridge Interactive catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bridge Interactive''s developer surface includes authentication, documentation, and 14 more developer resources.'
+  Bridge Interactive''s developer surface includes authentication, documentation, API reference, getting-started guide, and 19 more developer resources.'
 plans:
 - name: Bridge Interactive Plans Pricing
   plan_count: 3
   slug: bridge-interactive-plans-pricing
-random_paper: 2
+random_paper: 0
 rate_limits:
 - limit_count: 4
   name: Bridge Interactive Rate Limits
   slug: bridge-interactive-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 53
+  effective_rule_count: 102
   extends:
   - spectral:oas
   name: Bridge Interactive API Rules
-  rule_count: 12
+  rule_count: 61
   severity_counts:
-    error: 11
+    error: 55
     hint: 0
-    info: 1
-    warn: 0
+    info: 3
+    warn: 3
   slug: bridge-interactive-rules
 score:
   band: thin
-  composite: 28.5
+  composite: 33.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.06
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 14.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -284,22 +318,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 29.86
+    base: 34.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.51
+    uncapped: 33.69
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 65.0
+    artifact_dirs: 30
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 50.0
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.2
   facets:
-    access_clarity: 6.4
-    contract_governance: 19.7
+    access_clarity: 14.9
+    contract_governance: 22.0
     contract_quality: 65.2
-    developer_ergonomics: 11.9
+    developer_ergonomics: 25.0
     discoverability: 66.1
     operational_transparency: 7.1
   needs_work:
@@ -318,15 +352,16 @@ score:
       marker_coverage: 0.0
       total: 9
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 14.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -340,6 +375,10 @@ security:
   name: Bridge Interactive Domain Security
   slug: bridge-interactive-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: bridge-interactive-webhook-setup
+  slug: bridge-interactive-webhook-setup
 slug: bridge-interactive
 tags:
 - Real Estate

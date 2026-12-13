@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-28'
+  score: 21.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Shopify-hosted commerce surface for the Face Reality Skincare store. Exposes a hosted Storefront MCP server for catalog search, product lookup, and cart building, a UCP merchant profile for agent-driv
@@ -138,7 +140,7 @@ overview: 'Face Reality Skincare is listed with 1 API on the [APIs.io](https://a
 
 
   Face Reality Skincare''s developer surface includes authentication and 14 more developer resources.'
-random_paper: 7
+random_paper: 21
 scopes:
 - name: Face Reality Skincare Scopes
   scope_count: 4
@@ -146,7 +148,7 @@ scopes:
   summary_line: 4 scopes
 score:
   band: emerging
-  composite: 20.0
+  composite: 19.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -155,9 +157,9 @@ score:
       mean: 15.1
       score: 28.4
       weight: 0.15
-    base: 17.96
+    base: 17.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.96
+    uncapped: 19.9
   coverage:
     artifact_dirs: 15
     catalog_earned: 37.0
@@ -165,12 +167,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 13.7
+    developer_ergonomics: 13.4
     discoverability: 75.0
     operational_transparency: 0.0
   previous_composite: 20.0
@@ -184,8 +186,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

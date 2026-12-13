@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -40,39 +42,120 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-28'
+  score: 31.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.channable.com/v1
   baseurl_source: declared
   description: The order_attachments API from Channable — 2 operation(s) for order_attachments.
   name: Channable Order Attachments API
+  phrasing_intents:
+  - id: order_attachment_download_url_companies__company_id__projects__project_id__orders__order_id__attachments__order_attachment_id__get
+    intent: Get a download link for an order attachment
+    question: How do I download an invoice attachment attached to a Channable order?
+  - id: order_attachment_upload_companies__company_id__projects__project_id__orders__order_id__attachments_post
+    intent: Upload an invoice attachment to an order
+    question: How do I upload an invoice to a Channable order?
+  phrasing_ops: 2
   slug: channable-order-attachments-api
 - baseURL: https://api.channable.com/v1
   baseurl_source: declared
   description: The orders API from Channable — 10 operation(s) for orders.
   name: Channable Orders API
+  phrasing_intents:
+  - id: all_orders_companies__company_id__projects__project_id__orders_get
+    intent: List orders (legacy v1)
+    question: How do I pull all orders from a project with the older v1 endpoint?
+  - id: anonymized_all_orders_companies__company_id__projects__project_id__anonymous_orders_get
+    intent: List anonymized orders
+    question: Can I get order data without personal information?
+  - id: single_order_companies__company_id__projects__project_id__orders__order_id__get
+    intent: Get one order (legacy v1)
+    question: How do I fetch a single order with the older v1 endpoint?
+  - id: manual_return_companies__company_id__projects__project_id__orders__order_id__return_post
+    intent: Manually create a return
+    question: How do I manually create a return for an order on Fruugo or Otto?
+  - id: create_test_order_companies__company_id__projects__project_id__orders_test__order_config_id__post
+    intent: Create a test order
+    question: Can I create a fake test order for a product?
+  - id: shipment_companies__company_id__projects__project_id__orders__order_id__shipment_post
+    intent: Record a shipment
+    question: How do I mark an order as shipped and send the tracking code?
+  - id: cancellation_companies__company_id__projects__project_id__orders__order_id__cancel_post
+    intent: Cancel an order
+    question: How do I cancel an order so it stops being processed?
+  - id: manual_companies__company_id__projects__project_id__orders__order_id__manual_post
+    intent: Mark an order as handled manually
+    question: How do I tell Channable to stop acting on an order?
+  phrasing_ops: 10
   slug: channable-orders-api
 - baseURL: https://api.channable.com/v1
   baseurl_source: declared
   description: The returns API from Channable — 5 operation(s) for returns.
   name: Channable Returns API
+  phrasing_intents:
+  - id: all_returns_companies__company_id__projects__project_id__returns_get
+    intent: List returns for a project
+    question: Which returns have been processed in my project?
+  - id: anonymized_all_returns_companies__company_id__projects__project_id__anonymous_returns_get
+    intent: List anonymized returns
+    question: Can I get a list of returns without the customer's personal data?
+  - id: single_return_companies__company_id__projects__project_id__returns__return_id__get
+    intent: Get one return
+    question: What is the status of a specific return?
+  - id: create_test_return_companies__company_id__projects__project_id__returns_test_post
+    intent: Create a test return
+    question: How do I create a test return for a given order?
+  - id: update_return_status_companies__company_id__projects__project_id__returns__return_id__status_post
+    intent: Update a return's status
+    question: How do I mark a return as refunded so the marketplace is notified?
+  phrasing_ops: 5
   slug: channable-returns-api
 - baseURL: https://api.channable.com/v1
   baseurl_source: declared
   description: The statistics API from Channable — 2 operation(s) for statistics.
   name: Channable Statistics API
+  phrasing_intents:
+  - id: all_statistics_companies__company_id__projects__project_id__statistics_orders_get
+    intent: Get order statistics for all configs
+    question: How much revenue and commission did all my order configs bring in?
+  - id: single_orders_config_statistics_companies__company_id__projects__project_id__statistics_orders__order_config_id__get
+    intent: Get statistics for one order config
+    question: What revenue and shipping costs did one order config generate?
+  phrasing_ops: 2
   slug: channable-statistics-api
 - baseURL: https://api.channable.com/v1
   baseurl_source: declared
   description: The stock_updates API from Channable — 2 operation(s) for stock_updates.
   name: Channable Stock Updates API
+  phrasing_intents:
+  - id: get_stock_updates_companies__company_id__projects__project_id__offers_get
+    intent: List stock update offers for a project
+    question: Which stock update offers have been posted for a project?
+  - id: Stock_Updates_Update__deprecated__companies__company_id__projects__project_id__offers_post
+    intent: Update stock offers (deprecated)
+    question: Is the old offers-based stock update still supported?
+  - id: stock_updates_update_companies__company_id__projects__project_id__stock_updates_post
+    intent: Update stock levels for a project
+    question: How do I push stock level changes to a project's marketplaces?
+  phrasing_ops: 3
   slug: channable-stock-updates-api
 - baseURL: https://api.channable.com/v1
   baseurl_source: declared
   description: The transporters API from Channable — 3 operation(s) for transporters.
   name: Channable Transporters API
+  phrasing_intents:
+  - id: all_transporters_transporters_all_get
+    intent: List all transporters
+    question: Which transporter codes and labels does Channable support?
+  - id: channels_for_transporter_transporters_transporter__transporter_code__get
+    intent: List marketplace transporters for a transporter
+    question: Which marketplace transporters use a given transporter code?
+  - id: transporters_for_channel_transporters_channel__channel__get
+    intent: List transporters a channel supports
+    question: Which transporters does a particular channel support?
+  phrasing_ops: 3
   slug: channable-transporters-api
 artifact_total: 22
 collections:
@@ -308,7 +391,7 @@ plans:
 - name: Channable Price Estimates
   plan_count: 0
   slug: channable-price-estimates
-random_paper: 14
+random_paper: 0
 rate_limits:
 - limit_count: 2
   name: Channable Rate Limits
@@ -328,7 +411,7 @@ rules:
   slug: channable-rules
 score:
   band: strong
-  composite: 55.4
+  composite: 55.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -343,9 +426,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.14
+    base: 55.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.38
+    uncapped: 55.06
   coverage:
     artifact_dirs: 38
     catalog_earned: 64.5
@@ -353,12 +436,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 54.1
-    developer_ergonomics: 67.3
+    developer_ergonomics: 65.7
     discoverability: 73.2
     operational_transparency: 59.5
   previous_composite: 55.4
@@ -377,8 +460,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

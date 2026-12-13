@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-28'
+  score: 4.9
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -95,7 +97,7 @@ name: Hottub
 nav: Providers
 network: true
 overview: Hottub is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, News, Aggregator, Artificial Intelligence, and Media.
-random_paper: 8
+random_paper: 4
 score:
   band: minimal
   composite: 9.2
@@ -107,11 +109,11 @@ score:
       mean: 15.1
       score: 7.3
       weight: 0.15
-    base: 10.37
+    base: 10.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.2
+    uncapped: 9.18
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -122,7 +124,7 @@ score:
     access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 1.8
+    developer_ergonomics: 1.7
     discoverability: 66.1
     operational_transparency: 0.0
   needs_work:
@@ -141,13 +143,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/hottub-news/hottub-news-2026-12-08T215128.png
 security:
 - kind: domain-security
   name: Hottub Domain Security

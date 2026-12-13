@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: true
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,8 +38,9 @@ agent_readiness:
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -47,20 +49,20 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.2
-  scored_at: '2026-11-28'
+  score: 60.0
+  scored_at: '2026-12-12'
 agentic_access:
-- acting_count: 4
+- acting_count: 7
   human_in_the_loop: 1
   name: rtcStats Agentic Access
-  operation_count: 9
+  operation_count: 14
   slug: rtcstats-agentic-access
-  summary_line: 9 operations · 4 acting · 1 human-in-the-loop
-api_count: 2
+  summary_line: 14 operations · 7 acting · 1 human-in-the-loop
+api_count: 3
 apis:
 - baseURL: https://api.rtcstats.com/v1.0
   baseurl_source: declared
-  description: The rtcStats API API from rtcStats — 8 operation(s) for rtcstats api.
+  description: REST API for uploading webrtc-internals and rtcstats dumps, running analysis, and reading analyzed sessions, observations, Experience Scores, tags, filters and account quota.
   name: rtcStats API
   phrasing_intents:
   - id: upload
@@ -89,10 +91,10 @@ apis:
     question: How do I see the summary and scores for one stored WebRTC session?
   phrasing_ops: 10
   slug: rtcstats-rtcstats-api-api
-- description: 'Hosted Model Context Protocol server over Streamable HTTP, so coding agents can query analyzed WebRTC sessions. Tools get_quota, list_sessions, get_session and get_observation_explanation. Bearer JWT '
+- description: Hosted Model Context Protocol server over Streamable HTTP, so coding agents can query analyzed WebRTC sessions. Tools get_quota, list_sessions, get_session, get_observation_explanation and list_filter
   name: rtcStats MCP Server
   slug: rtcstats-mcp-server
-artifact_total: 26
+artifact_total: 27
 collections:
 - collection_type: open
   name: rtcStats rtcStats API API
@@ -131,11 +133,6 @@ common:
   title: ''
   type: Plans
   url: plans/rtcstats-plans-pricing.yml
-- group: design
-  href: https://artifacts.apis.io/rtcstats/rules/rtcstats-rules.yml
-  title: ''
-  type: Spectral
-  url: rules/rtcstats-rules.yml
 - group: design
   href: https://artifacts.apis.io/rtcstats/json-ld/rtcstats-context.jsonld
   title: ''
@@ -471,6 +468,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/rtcstats-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://rtcstats.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.rtcstats.com/.well-known/agent-skills/index.json
 created: '2026-08-09'
 description: SaaS for developers to troubleshoot and monitor WebRTC applications. Users upload webrtc-internals/rtcstats dumps or stream stats to receive metrics, Observations, Deductions, an Experience Score, and an AI root-cause summary. Offers a REST API, a hosted MCP server, and an open-source collection SDK/collector.
 finops:
@@ -505,20 +510,20 @@ jsonld:
   slug: rtcstats-context
 layout: provider
 mcp_servers:
-- description: rtcStats operates a first-party hosted MCP server over Streamable HTTP at https://api.rtcstats.com/v1.0/mcp. It is stateless JSON-RPC 2.0 and is also declared in the OpenAPI as the mcpStreamablePost o
+- description: rtcStats operates a first-party hosted MCP server over Streamable HTTP at https://api.rtcstats.com/v1.0/mcp, also declared in the OpenAPI as the mcpStreamablePost operation. As of 2026-12-07 tools/lis
   name: rtcStats MCP Server
   slug: rtcstats
-modified: '2026-11-25'
+modified: '2026-12-07'
 name: rtcStats
 nav: Providers
 network: true
-overview: 'rtcStats publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include WebRTC, Observability, Monitoring, Debugging, and Real-Time Communication.
+overview: 'rtcStats publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 2 APIs. Tagged areas include WebRTC, Observability, Monitoring, Debugging, and Real-Time Communication.
 
 
-  The rtcStats catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The rtcStats catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  rtcStats'' developer surface includes sandbox, authentication, changelog, documentation, API reference, getting-started guide, support, and 76 more developer resources.'
+  rtcStats'' developer surface includes sandbox, authentication, changelog, documentation, API reference, getting-started guide, support, and 77 more developer resources.'
 plans:
 - name: rtcStats Plans Pricing
   plan_count: 3
@@ -529,12 +534,24 @@ plans:
 - name: rtcStats Price Estimates
   plan_count: 0
   slug: rtcstats-price-estimates
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 3
   name: rtcStats Rate Limits
   slug: rtcstats-rate-limits
 rules:
+- authorship: provider
+  effective_rule_count: 78
+  extends:
+  - spectral:oas
+  name: rtcStats — provider spectral rules
+  rule_count: 37
+  severity_counts:
+    error: 23
+    hint: 0
+    info: 3
+    warn: 11
+  slug: rtcstats-provider-spectral
 - authorship: generated
   effective_rule_count: 104
   extends:
@@ -542,14 +559,14 @@ rules:
   name: rtcStats API Rules
   rule_count: 63
   severity_counts:
-    error: 59
+    error: 56
     hint: 0
     info: 2
-    warn: 2
+    warn: 5
   slug: rtcstats-rules
 score:
   band: exemplar
-  composite: 72.8
+  composite: 79.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -559,7 +576,7 @@ score:
       score: 36.4
       weight: 0.15
     - against: base
-      contribution: -5.03
+      contribution: -5.79
       facet: open_source
       score: 25.0
       weight: 0.1
@@ -569,23 +586,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 75.33
+    base: 82.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.79
+    uncapped: 79.63
   coverage:
-    artifact_dirs: 48
-    catalog_earned: 93.8
-    catalog_earned_first_party: 24.0
-    catalog_gap: 21.3
+    artifact_dirs: 50
+    catalog_earned: 114.0
+    catalog_earned_first_party: 47.0
+    catalog_gap: 1.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.8
   facets:
     access_clarity: 95.7
-    contract_governance: 47.7
-    contract_quality: 69.6
-    developer_ergonomics: 78.0
-    discoverability: 85.0
+    contract_governance: 100.0
+    contract_quality: 70.2
+    developer_ergonomics: 81.4
+    discoverability: 90.0
     operational_transparency: 69.0
   open_source:
     applies: true
@@ -600,16 +617,16 @@ score:
       marker_coverage: 0.0
       total: 1
     mcp: first-party
-    skills: derived
+    skills: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

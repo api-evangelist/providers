@@ -13,10 +13,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.7
-  scored_at: '2026-11-28'
+  score: 3.8
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -156,6 +158,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/elementor-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/elementor/elementor-agents-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/elementor/hello-theme
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://elementor.com/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: 'Elementor is a WordPress website builder that lets users design pixel-perfect websites through a visual drag-and-drop editor, without writing code. Beyond the core page builder it ships Elementor Pro, the Hello theme, a hosted Elementor Cloud/Website offering, and an AI-assisted "Elementor One" plan set. For developers, Elementor is an extensible platform rather than a hosted REST API: it exposes a PHP extension surface (widgets, controls, dynamic tags, form actions, hooks, and managers), a WP-CLI command set, an auto-generated PHP code reference at code.elementor.com, and a family of first-party npm packages under the @elementor scope (editor UI, icons, design tokens). This profile catalogs Elementor''s public developer and product surface for the API Evangelist network.'
 image: https://elementor.com/marketing/wp-content/uploads/2021/09/Elementor-Logo-Symbol-Red.png
@@ -167,11 +181,11 @@ network: true
 overview: 'Elementor is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Website Builder, WordPress, Page Builder, and No-Code.
 
 
-  Elementor''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 18 more developer resources.'
-random_paper: 9
+  Elementor''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 21 more developer resources.'
+random_paper: 19
 score:
   band: thin
-  composite: 27.7
+  composite: 29.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -180,9 +194,9 @@ score:
       mean: 15.1
       score: 7.8
       weight: 0.15
-    base: 28.83
+    base: 30.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.74
+    uncapped: 29.26
   coverage:
     artifact_dirs: 18
     catalog_earned: 27.0
@@ -190,12 +204,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.6
   facets:
     access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 45.2
+    developer_ergonomics: 52.8
     discoverability: 55.4
     operational_transparency: 31.0
   previous_composite: 27.7
@@ -206,8 +220,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

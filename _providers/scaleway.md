@@ -13,13 +13,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-28'
+  score: 29.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 256
   human_in_the_loop: 10
@@ -2248,6 +2250,10 @@ common:
   title: ''
   type: Blog
   url: https://www.scaleway.com/en/blog/rss.xml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/scaleway/scaleway-skills
 created: '2026-05-02'
 description: Scaleway is a European cloud provider offering a full suite of compute, storage, networking, AI, and serverless infrastructure services. Scaleway provides a comprehensive REST API for programmatic management of all cloud resources including Instances, Kubernetes clusters (Kapsule and Kosmos), managed databases, load balancers, VPC networking, object storage, secret management, serverless containers, serverless functions, IAM, generative AI inference, and more. The Scaleway API uses X-Auth-Token header authentication and provides OpenAPI specifications for every product via the developer portal.
 examples:
@@ -3319,7 +3325,7 @@ overview: 'Scaleway publishes 10 API contracts, indexed on the [APIs.io](https:/
   The Scaleway catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Scaleway''s developer surface includes authentication, developer portal, documentation, API reference, GitHub presence, CLI, pricing, and 24 more developer resources.'
+  Scaleway''s developer surface includes authentication, developer portal, documentation, API reference, GitHub presence, CLI, pricing, and 25 more developer resources.'
 plans:
 - name: Scaleway Plans Pricing
   plan_count: 2
@@ -3327,7 +3333,7 @@ plans:
 - name: Scaleway Price Estimates
   plan_count: 0
   slug: scaleway-price-estimates
-random_paper: 25
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Scaleway Rate Limits
@@ -3357,7 +3363,7 @@ rules:
   slug: scaleway-rules
 score:
   band: developing
-  composite: 53.7
+  composite: 53.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -3372,22 +3378,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.8
+    base: 52.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.65
+    uncapped: 53.35
   coverage:
     artifact_dirs: 28
-    catalog_earned: 61.8
+    catalog_earned: 57.3
     catalog_earned_first_party: 8.0
-    catalog_gap: 53.3
+    catalog_gap: 57.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 38.3
-    contract_governance: 23.5
+    contract_governance: 9.8
     contract_quality: 64.6
-    developer_ergonomics: 81.0
+    developer_ergonomics: 87.7
     discoverability: 62.5
     operational_transparency: 28.6
   previous_composite: 53.7
@@ -3404,8 +3410,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

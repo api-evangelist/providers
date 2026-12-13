@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'InFlow API as documented publicly: 49 operations. Contract generated from the documentation by API Evangelist (2026-11-12); not the provider''s own document.'
@@ -49,6 +51,11 @@ apis:
   slug: inflowpay-ai-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/inflowpay-ai/capabilities/inflowpay-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/inflowpay-ai-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/inflowpay-ai/plans/inflowpay-ai-plans-pricing.yml
   title: ''
@@ -174,12 +181,12 @@ overview: 'InFlow is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The InFlow catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  InFlow''s developer surface includes pricing and 16 more developer resources.'
+  InFlow''s developer surface includes pricing and 17 more developer resources.'
 plans:
 - name: InFlow Plans Pricing
   plan_count: 2
   slug: inflowpay-ai-plans-pricing
-random_paper: 10
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -208,7 +215,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 26.19
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
@@ -243,13 +250,14 @@ score:
     regime: Payments
     regime_id: payments
     score: 15.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/inflowpay-ai/inflowpay-ai-2026-12-08T220457.png
 security:
 - kind: domain-security
   name: InFlow Domain Security

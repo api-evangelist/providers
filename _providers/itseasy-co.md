@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: deployed
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-28'
+  score: 29.2
+  scored_at: '2026-12-12'
 api_count: 5
 apis:
 - description: The Easy HTTP API provides operations across Payments, Billing, Treasury, and Account & Operations as documented.
@@ -65,6 +67,11 @@ asyncapis:
   name: Itseasy Co Webhooks
   slug: itseasy-co-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/itseasy-co/capabilities/itseasy-co-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/itseasy-co-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/itseasy-co/plans/itseasy-co-plans-pricing.yml
   title: ''
@@ -189,6 +196,10 @@ common:
   title: ''
   type: Login
   url: https://app.itseasy.co
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://itseasy.co/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-11-12'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract could be retrieved; only HTML docs are available.
@@ -250,12 +261,12 @@ overview: 'Easy is listed with 5 APIs on the [APIs.io](https://apis.io/) network
   The Easy catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Easy''s developer surface includes changelog, documentation, API reference, getting-started guide, pricing, signup flow, and 21 more developer resources.'
+  Easy''s developer surface includes changelog, documentation, API reference, getting-started guide, pricing, signup flow, and 23 more developer resources.'
 plans:
 - name: Easy Plans Pricing
   plan_count: 2
   slug: itseasy-co-plans-pricing
-random_paper: 11
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -271,7 +282,7 @@ rules:
   slug: itseasy-co-rules
 score:
   band: developing
-  composite: 41.1
+  composite: 40.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -280,22 +291,22 @@ score:
       mean: 19.5
       score: 11.6
       weight: 0.15
-    base: 42.32
+    base: 42.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.13
+    uncapped: 40.89
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 68.8
     catalog_earned_first_party: 8.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
     contract_quality: 31.5
-    developer_ergonomics: 51.7
+    developer_ergonomics: 50.5
     discoverability: 80.4
     operational_transparency: 21.4
   needs_work:
@@ -320,8 +331,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 11.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

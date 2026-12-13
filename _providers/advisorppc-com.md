@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.0
-  scored_at: '2026-11-28'
+  score: 51.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 138
   human_in_the_loop: 6
@@ -270,8 +272,13 @@ apis:
   description: The wallet API from AdvisorPPC — 1 operation(s) for wallet.
   name: AdvisorPPC Wallet API
   slug: advisorppc-com-wallet-api
-artifact_total: 120
+artifact_total: 119
 common:
+- group: other
+  href: https://artifacts.apis.io/advisorppc-com/capabilities/advisorppc-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/advisorppc-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/advisorppc-com/agentic-access/advisorppc-com-agentic-access.yml
   title: ''
@@ -683,12 +690,12 @@ overview: 'AdvisorPPC publishes 1 API contract, indexed on the [APIs.io](https:/
   The AdvisorPPC catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AdvisorPPC''s developer surface includes changelog, authentication, documentation, API reference, pricing, engineering blog, support, and 28 more developer resources.'
+  AdvisorPPC''s developer surface includes changelog, authentication, documentation, API reference, pricing, engineering blog, support, and 29 more developer resources.'
 plans:
 - name: AdvisorPPC Plans Pricing
   plan_count: 5
   slug: advisorppc-com-plans-pricing
-random_paper: 17
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: AdvisorPPC Rate Limits
@@ -706,21 +713,16 @@ rules:
     info: 1
     warn: 5
   slug: advisorppc-com-rules
-scopes:
-- name: AdvisorPPC Scopes
-  scope_count: 0
-  slug: advisorppc-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 59.4
+  composite: 57.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.51
+      contribution: 1.14
       facet: regulatory
       mean: 15.1
-      score: 31.8
+      score: 22.7
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -728,22 +730,22 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 53.72
+    base: 53.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.41
+    uncapped: 57.87
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 44
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: -1.5
   facets:
     access_clarity: 72.3
     contract_governance: 35.6
     contract_quality: 62.9
-    developer_ergonomics: 37.5
+    developer_ergonomics: 36.6
     discoverability: 86.7
     operational_transparency: 23.8
   needs_work:
@@ -752,7 +754,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 58.2
+  previous_composite: 59.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -768,13 +770,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 22.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 38.9
+screenshot: https://apis.io/screenshots/advisorppc-com/advisorppc-com-2026-12-08T091303.png
 security:
 - kind: authentication
   name: AdvisorPPC Authentication

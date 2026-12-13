@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.4
-  scored_at: '2026-11-28'
+  score: 37.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 45
   human_in_the_loop: 1
@@ -60,31 +62,112 @@ apis:
   conformant_ops: 0
   description: Query available formats, algorithms and service types. See the [Info API documentation](https://auphonic.com/help/api/query.html) for details.
   name: Auphonic Info API
+  phrasing_intents:
+  - id: getAllInfo
+    intent: Get all API information
+    question: What output file formats, service types and algorithms does the API support?
+  - id: getInfo
+    intent: Get info about a specific API subject
+    question: What algorithms does the API offer?
+  phrasing_ops: 2
   slug: auphonic-info-api
 - baseURL: https://auphonic.com
   baseurl_source: spec
   description: 'Create and manage production presets (templates). Presets can be **Singletrack** or **Multitrack** — each mode has different algorithm parameters. **Use the dropdown selector in the schemas to switch '
   name: Auphonic Presets API
+  phrasing_intents:
+  - id: listPresets
+    intent: List my production presets
+    question: Which audio production presets do I have saved?
+  - id: createPreset
+    intent: Create a production preset
+    question: How do I save a production template for my audio files?
+  - id: getPreset
+    intent: Get a preset's details
+    question: What settings does one of my presets use?
+  - id: updatePreset
+    intent: Update a preset
+    question: Can I change the settings of a preset I already made?
+  - id: deletePreset
+    intent: Delete a preset
+    question: How do I remove a preset I no longer use?
+  - id: uploadPresetImage
+    intent: Upload a preset cover image
+    question: Can I add a cover image to a preset?
+  - id: setPresetOutputFiles
+    intent: Set a preset's output files
+    question: Which files should a preset produce when it runs?
+  - id: deletePresetOutputFiles
+    intent: Clear a preset's output files
+    question: Can I reset a preset's output files to none?
+  phrasing_ops: 20
   slug: auphonic-presets-api
 - baseURL: https://auphonic.com
   baseurl_source: spec
   description: 'Create, manage and process audio productions. Productions can be **Singletrack** or **Multitrack** — each mode has different algorithm parameters. When viewing the request/response schemas, **use the '
   name: Auphonic Productions API
+  phrasing_intents:
+  - id: listProductions
+    intent: List my audio productions
+    question: Which audio productions have I created?
+  - id: createProduction
+    intent: Create an audio production
+    question: How do I create a new audio production?
+  - id: getProduction
+    intent: Get an audio production's details
+    question: What are the full details of one production?
+  - id: updateProduction
+    intent: Update an audio production
+    question: Can I change the algorithms or output files of an existing production?
+  - id: deleteProduction
+    intent: Delete an audio production
+    question: Can I delete an audio production I no longer need?
+  - id: uploadProductionFile
+    intent: Upload audio or cover image to a production
+    question: How do I upload my audio file to a production?
+  - id: startProduction
+    intent: Start processing an audio production
+    question: How do I kick off audio post production on a production?
+  - id: stopProduction
+    intent: Stop processing an audio production
+    question: Can I stop a production that is still processing?
+  phrasing_ops: 33
   slug: auphonic-productions-api
 - baseURL: https://auphonic.com
   baseurl_source: spec
   description: Manage external service integrations. See the [External Services documentation](https://auphonic.com/help/api/query.html#external-services) for details.
   name: Auphonic Services API
+  phrasing_intents:
+  - id: listServices
+    intent: List external services
+    question: Which external services like Dropbox or FTP are connected to my account?
+  - id: listServiceFiles
+    intent: List files on an external service
+    question: What audio and video files are on an external service?
+  - id: connectService
+    intent: Connect an external webhook service
+    question: How do I register an external webhook service to publish production data?
+  phrasing_ops: 3
   slug: auphonic-services-api
 - baseURL: https://auphonic.com
   baseurl_source: spec
   description: Simplified **singletrack** production creation in a single multipart/form-data request. Only singletrack productions can be created with the Simple API. See the [Simple API documentation](https://auph
   name: Auphonic Simple API
+  phrasing_intents:
+  - id: createSimpleProduction
+    intent: Create a singletrack production in one request
+    question: How do I upload an audio file and start processing it in one Simple API request?
+  phrasing_ops: 1
   slug: auphonic-simple-api-api
 - baseURL: https://auphonic.com
   baseurl_source: spec
   description: User account information. See the [User API documentation](https://auphonic.com/help/api/query.html#user-account-info) for details.
   name: Auphonic User API
+  phrasing_intents:
+  - id: getUser
+    intent: Get my user account info
+    question: What account details are stored for my Auphonic user?
+  phrasing_ops: 1
   slug: auphonic-user-api
 artifact_total: 28
 asyncapis:
@@ -314,7 +397,7 @@ plans:
 - name: Auphonic Plans Pricing
   plan_count: 7
   slug: auphonic-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Auphonic Rate Limits
@@ -339,7 +422,7 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 60.7
+  composite: 60.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -354,22 +437,22 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 57.53
+    base: 57.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.74
+    uncapped: 60.86
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 67.8
     catalog_earned_first_party: 12.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 61.7
     contract_governance: 35.6
     contract_quality: 66.5
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 62.5
     operational_transparency: 26.2
   jurisdiction:
@@ -398,8 +481,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

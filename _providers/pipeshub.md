@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 231
   human_in_the_loop: 17
@@ -1463,6 +1465,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/pipeshub-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/pipeshub-ai/mcp-server
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/pipeshub-ai/sharp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.pipeshub.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.pipeshub.com/.well-known/skills/index.json
 created: '2026-10-09'
 description: PipesHub is an open-source, enterprise-ready workplace AI platform positioned as an open-source alternative to Glean. It unifies scattered business data by connecting to business and enterprise apps, provides explainable, permission-aware enterprise search across them, and powers AI agents that get work done. It can be self-hosted from its public GitHub repository (pipeshub-ai/pipeshub-ai) or used as a hosted app, and documents a developer API reference for building on its enterprise context layer.
 finops:
@@ -1693,12 +1711,12 @@ overview: 'PipesHub publishes 1 API contract, indexed on the [APIs.io](https://a
   The PipesHub catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  PipesHub''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, engineering blog, and 49 more developer resources.'
+  PipesHub''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, engineering blog, and 53 more developer resources.'
 plans:
 - name: PipesHub Plans Pricing
   plan_count: 2
   slug: pipeshub-plans-pricing
-random_paper: 6
+random_paper: 24
 rate_limits:
 - limit_count: 5
   name: PipesHub Rate Limits
@@ -1711,10 +1729,10 @@ rules:
   name: PipesHub — pipeshub ai rules
   rule_count: 3
   severity_counts:
-    error: 0
+    error: 8
     hint: 1
     info: 0
-    warn: 2
+    warn: 8
   slug: pipeshub-pipeshub-ai-spectral-rules
 - authorship: generated
   effective_rule_count: 112
@@ -1735,7 +1753,7 @@ scopes:
   summary_line: 43 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 67.7
+  composite: 66.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1750,9 +1768,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 62.61
+    base: 61.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.74
+    uncapped: 66.79
   coverage:
     artifact_dirs: 46
     catalog_earned: 75.8
@@ -1760,12 +1778,12 @@ score:
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.9
   facets:
     access_clarity: 68.1
     contract_governance: 41.7
-    contract_quality: 69.0
-    developer_ergonomics: 63.7
+    contract_quality: 72.0
+    developer_ergonomics: 55.2
     discoverability: 75.0
     operational_transparency: 50.0
   previous_composite: 67.7
@@ -1773,7 +1791,7 @@ score:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 51
@@ -1785,8 +1803,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.6
-  scored_at: '2026-11-28'
+  score: 30.1
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://app.tin.computer
@@ -145,6 +147,11 @@ apis:
   slug: tin-computer-workspaces-api
 artifact_total: 21
 common:
+- group: other
+  href: https://artifacts.apis.io/tin-computer/capabilities/tin-computer-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/tin-computer-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/tin-computer/skills/_index.yml
   title: ''
@@ -223,11 +230,11 @@ network: true
 overview: 'Tin Computer publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Auth API, Billing API, Chat API, and 17 more. Tagged areas include Growth, Marketing, B2B, Artificial Intelligence, and Startups.
 
 
-  Tin Computer''s developer surface includes pricing, API reference, engineering blog, and 12 more developer resources.'
-random_paper: 7
+  Tin Computer''s developer surface includes pricing, API reference, engineering blog, and 13 more developer resources.'
+random_paper: 23
 score:
   band: emerging
-  composite: 25.7
+  composite: 25.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -242,29 +249,36 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 27.6
+    base: 26.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.72
+    uncapped: 24.98
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 14
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.7
   facets:
     access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 43.1
-    developer_ergonomics: 11.3
+    developer_ergonomics: 7.6
     discoverability: 73.2
     operational_transparency: 0.0
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - north-america
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 25.7
   provenance:
     contracts:
       callable: 0.0
@@ -279,8 +293,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

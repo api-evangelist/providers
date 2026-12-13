@@ -37,6 +37,11 @@ apis:
   slug: cheapsmallbusinesswebdesign-co-uk-mcp-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/cheapsmallbusinesswebdesign-co-uk/capabilities/cheapsmallbusinesswebdesign-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cheapsmallbusinesswebdesign-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cheapsmallbusinesswebdesign-co-uk/agentic-access/cheapsmallbusinesswebdesign-co-uk-agentic-access.yml
   title: ''
@@ -199,12 +204,12 @@ overview: 'Cheap Small Business Web Design publishes 1 API contract, indexed on 
   The Cheap Small Business Web Design catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cheap Small Business Web Design''s developer surface includes authentication, support, and 28 more developer resources.'
+  Cheap Small Business Web Design''s developer surface includes authentication, support, and 29 more developer resources.'
 plans:
 - name: Cheap Small Business Web Design Plans Pricing
   plan_count: 2
   slug: cheapsmallbusinesswebdesign-co-uk-plans-pricing
-random_paper: 22
+random_paper: 14
 rate_limits:
 - limit_count: 1
   name: Cheap Small Business Web Design Rate Limits
@@ -222,6 +227,7 @@ rules:
     info: 4
     warn: 1
   slug: cheapsmallbusinesswebdesign-co-uk-rules
+screenshot: https://apis.io/screenshots/cheapsmallbusinesswebdesign-co-uk/cheapsmallbusinesswebdesign-co-uk-2026-12-08T195859.png
 security:
 - kind: authentication
   name: Cheap Small Business Web Design Authentication

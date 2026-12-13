@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.3
-  scored_at: '2026-11-28'
+  score: 31.2
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 5
 common:
@@ -158,6 +160,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/cookieyes-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://cookieyes.com/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: CookieYes is a Google-certified consent management platform (CMP) that helps websites comply with privacy laws such as GDPR, CCPA/CPRA, LGPD, PIPEDA and POPIA. It provides customizable cookie consent banners, an automatic cookie scanner with AI-based classification, geo-targeted banner display, consent logging and export, multilingual support, Google Consent Mode v2 and IAB TCF v2.2 compliance, and policy generators. CookieYes ships apps and plugins for WordPress, Shopify, Wix, Webflow and any HTML site, plus a client-side JavaScript consent API (getCkyConsent, performBannerAction). CookieYes runs an OAuth 2.0 / OpenID Connect authorization server and a hosted, OAuth-gated Model Context Protocol (MCP) server for agent access. Part of Mozilor Technologies, it is used by over 1.5 million websites.
 image: https://www.cookieyes.com/favicon.ico
@@ -173,8 +179,8 @@ network: true
 overview: 'Cookieyes is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consent Management, Privacy, GDPR, and CCPA.
 
 
-  Cookieyes'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 18 more developer resources.'
-random_paper: 9
+  Cookieyes'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 19 more developer resources.'
+random_paper: 19
 scopes:
 - name: Cookieyes Scopes
   scope_count: 5
@@ -182,7 +188,7 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: thin
-  composite: 31.9
+  composite: 32.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -191,9 +197,9 @@ score:
       mean: 15.1
       score: 33.3
       weight: 0.15
-    base: 29.21
+    base: 30.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.94
+    uncapped: 32.94
   coverage:
     artifact_dirs: 15
     catalog_earned: 27.0
@@ -201,12 +207,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 57.1
+    developer_ergonomics: 62.1
     discoverability: 58.3
     operational_transparency: 0.0
   previous_composite: 31.9
@@ -223,8 +229,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

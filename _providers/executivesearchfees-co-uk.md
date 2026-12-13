@@ -31,6 +31,11 @@ apis:
   slug: executivesearchfees-co-uk-mcp-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/executivesearchfees-co-uk/capabilities/executivesearchfees-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/executivesearchfees-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/executivesearchfees-co-uk/agentic-access/executivesearchfees-co-uk-agentic-access.yml
   title: ''
@@ -153,7 +158,7 @@ overview: 'Executive Search Fees publishes 1 API contract, indexed on the [APIs.
   The Executive Search Fees catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Executive Search Fees'' developer surface includes authentication, getting-started guide, support, and 19 more developer resources.'
+  Executive Search Fees'' developer surface includes authentication, getting-started guide, support, and 20 more developer resources.'
 random_paper: 3
 rules:
 - authorship: generated

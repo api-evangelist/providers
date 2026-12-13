@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'CutConvert API as documented publicly: 2 operations. Contract generated from the documentation by API Evangelist (2026-11-04); not the provider''s own document.'
@@ -175,9 +177,9 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 26.99
+    base: 26.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.63
+    uncapped: 26.55
   coverage:
     artifact_dirs: 17
     catalog_earned: 63.8
@@ -190,7 +192,7 @@ score:
     access_clarity: 42.6
     contract_governance: 22.0
     contract_quality: 22.4
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 64.3
     operational_transparency: 0.0
   previous_composite: 26.6
@@ -208,8 +210,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

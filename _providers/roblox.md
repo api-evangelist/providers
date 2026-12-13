@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.1
-  scored_at: '2026-11-28'
+  score: 6.3
+  scored_at: '2026-12-12'
 api_count: 8
 apis:
 - description: The Roblox Open Cloud API is the official external REST surface for Roblox creators, studios, and partners. It exposes universes, places, place publishing, ordered and standard data stores, memory sto
@@ -216,6 +218,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/roblox-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/roblox/roblox-studio-agent-plugin
 created: '2024-01-01'
 description: 'Roblox is a user-generated content platform where creators build, publish, and monetize immersive 3D experiences using Roblox Studio and the Luau scripting language. Roblox exposes three distinct developer surfaces: the in-engine Luau scripting API (Roblox Engine API) running inside experiences and Studio plugins, the Roblox Studio plugin API for editor tooling, and the Open Cloud API (apis.roblox.com) for external programmatic access from servers, build pipelines, and back-office tools. The Open Cloud surface covers DataStores, Memory Stores, Messaging Service, Place Publishing, Universes, Assets, Inventory, Users, Groups, Notifications, Subscriptions, and Luau Execution, authenticated either with API keys scoped per-resource or with OAuth 2.0 for third-party apps. Roblox also publishes deep documentation for the Engine API at create.roblox.com/docs and the legacy ROBLOX Web APIs that power the website (subdomains such as users.roblox.com, groups.roblox.com, inventory.roblox.com),
   which remain undocumented for third parties.'
@@ -239,12 +245,12 @@ overview: 'Roblox is listed with 8 APIs on the [APIs.io](https://apis.io/) netwo
   The Roblox catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Roblox''s developer surface includes developer portal, documentation, API reference, authentication, status page, support, engineering blog, and 27 more developer resources.'
+  Roblox''s developer surface includes developer portal, documentation, API reference, authentication, status page, support, engineering blog, and 28 more developer resources.'
 plans:
 - name: Roblox Plans Pricing
   plan_count: 1
   slug: roblox-plans-pricing
-random_paper: 12
+random_paper: 18
 rate_limits:
 - limit_count: 2
   name: Roblox Rate Limits
@@ -260,11 +266,11 @@ rules:
     error: 4
     hint: 0
     info: 0
-    warn: 1
+    warn: 4
   slug: roblox-creator-docs-spectral-rules
 score:
   band: thin
-  composite: 30.5
+  composite: 31.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -273,9 +279,9 @@ score:
       mean: 15.1
       score: 25.5
       weight: 0.15
-    base: 28.97
+    base: 30.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.53
+    uncapped: 31.63
   coverage:
     artifact_dirs: 15
     catalog_earned: 59.0
@@ -283,12 +289,12 @@ score:
     catalog_gap: 56.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 36.2
     contract_governance: 45.5
     contract_quality: 0.0
-    developer_ergonomics: 33.3
+    developer_ergonomics: 38.8
     discoverability: 71.4
     operational_transparency: 19.0
   previous_composite: 30.5
@@ -299,8 +305,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -57,16 +59,73 @@ apis:
   baseurl_source: declared
   description: WebRTC signaling channel management
   name: Amazon Kinesis Video Streams Signaling Channels API
+  phrasing_intents:
+  - id: CreateSignalingChannel
+    intent: Create a signaling channel
+    question: How do I set up a signaling channel for WebRTC video calls?
+  - id: DeleteSignalingChannel
+    intent: Delete a signaling channel
+    question: How do I delete a signaling channel I no longer need?
+  - id: DescribeSignalingChannel
+    intent: Describe a signaling channel
+    question: What are the details of a signaling channel?
+  - id: ListSignalingChannels
+    intent: List signaling channels
+    question: Which signaling channels exist in my account?
+  phrasing_ops: 4
   slug: amazon-kinesis-video-streams-signaling-channels-api
 - baseURL: https://kinesisvideo.amazonaws.com
   baseurl_source: declared
   description: Video stream management
   name: Amazon Kinesis Video Streams API
+  phrasing_intents:
+  - id: CreateStream
+    intent: Create a Kinesis video stream
+    question: How do I create a video stream for live camera feeds?
+  - id: DeleteStream
+    intent: Delete a Kinesis video stream
+    question: How do I permanently delete a video stream?
+  - id: DescribeStream
+    intent: Describe a Kinesis video stream
+    question: What are the current details of a video stream?
+  - id: ListStreams
+    intent: List Kinesis video streams
+    question: Which video streams exist in my account?
+  - id: UpdateStream
+    intent: Update a Kinesis video stream's metadata
+    question: How do I change the device name or media type on an existing stream?
+  phrasing_ops: 5
   slug: amazon-kinesis-video-streams-streams-api
 - baseURL: https://kinesisvideo.amazonaws.com
   baseurl_source: declared
   description: The Kinesis Video Streams Operations API from Amazon Kinesis Video Streams — 23 operation(s) for kinesis video streams operations.
   name: Amazon Kinesis Video Streams Kinesis Video Streams Operations API
+  phrasing_intents:
+  - id: DeleteEdgeConfiguration
+    intent: Delete a stream's edge configuration
+    question: How do I delete the edge configuration from a Kinesis video stream?
+  - id: DescribeEdgeConfiguration
+    intent: Describe a stream's edge configuration
+    question: Is my stream's edge configuration in sync with the edge agent?
+  - id: DescribeImageGenerationConfiguration
+    intent: Get a stream's image generation config
+    question: How do I see the image generation settings for a Kinesis video stream?
+  - id: DescribeMappedResourceConfiguration
+    intent: Describe a stream's mapped resource
+    question: What mapped resource configuration is attached to a stream?
+  - id: DescribeMediaStorageConfiguration
+    intent: Describe a channel's media storage config
+    question: Is media stored for a channel's stream?
+  - id: DescribeNotificationConfiguration
+    intent: Get a stream's notification config
+    question: How do I see the notification settings for a Kinesis video stream?
+  - id: DescribeStreamStorageConfiguration
+    intent: Describe a stream's storage config
+    question: What storage configuration does a Kinesis video stream have?
+  - id: GetDataEndpoint
+    intent: Get a stream's read or write endpoint
+    question: How do I get an endpoint to read from or write to a Kinesis video stream?
+  phrasing_ops: 34
   slug: amazon-kinesis-video-streams-operations-api
 artifact_total: 45
 collections:
@@ -400,7 +459,7 @@ plans:
 - name: Amazon Kinesis Video Streams Price Estimates
   plan_count: 0
   slug: amazon-kinesis-video-streams-price-estimates
-random_paper: 7
+random_paper: 13
 rate_limits:
 - limit_count: 29
   name: Amazon Kinesis Video Streams Rate Limits
@@ -443,7 +502,7 @@ rules:
   slug: amazon-kinesis-video-streams-spectral-rules
 score:
   band: exemplar
-  composite: 75.0
+  composite: 75.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -458,22 +517,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 71.98
+    base: 72.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.02
+    uncapped: 75.12
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 90.0
     catalog_earned_first_party: 24.0
     catalog_gap: 25.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 91.5
     contract_governance: 31.8
-    contract_quality: 75.4
-    developer_ergonomics: 63.1
+    contract_quality: 77.0
+    developer_ergonomics: 61.6
     discoverability: 91.1
     operational_transparency: 71.4
   jurisdiction:
@@ -488,8 +547,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 75.0
-      total: 4
+      marker_coverage: 100.0
+      total: 3
     mcp: derived
   regulatory:
     applies: true
@@ -497,8 +556,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

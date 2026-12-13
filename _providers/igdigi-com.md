@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 6.9
-  scored_at: '2026-11-28'
+  score: 10.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Public API not available; the company provides custom software services without a public developer portal.
@@ -121,6 +123,18 @@ common:
   title: ''
   type: Website
   url: https://igdigi.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/igdigitallab/instagram-to-website
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/igdigitallab/claude-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://igdigi.com/.well-known/agent-skills/index.json
 coverage:
   detail: No public API documentation or machine‑readable contract was found on the provider's sites.
   evidence:
@@ -143,15 +157,15 @@ network: true
 overview: 'IG Digital Lab is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Software Development, AI Automation, Web Development, Mobile Development, and Call Center AI.
 
 
-  IG Digital Lab''s developer surface includes pricing and 15 more developer resources.'
+  IG Digital Lab''s developer surface includes pricing and 18 more developer resources.'
 plans:
 - name: IG Digital Lab Plans Pricing
   plan_count: 0
   slug: igdigi-com-plans-pricing
-random_paper: 23
+random_paper: 5
 score:
   band: emerging
-  composite: 17.3
+  composite: 18.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -160,22 +174,22 @@ score:
       mean: 15.1
       score: 24.5
       weight: 0.15
-    base: 15.91
+    base: 17.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.32
+    uncapped: 18.58
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
+    developer_ergonomics: 6.3
     discoverability: 76.7
     operational_transparency: 14.3
   jurisdiction:
@@ -198,13 +212,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/igdigi-com/igdigi-com-2026-12-08T215922.png
 security:
 - kind: domain-security
   name: IG Digital Lab Domain Security

@@ -32,6 +32,11 @@ apis:
   slug: conveyancingfeesireland-com-mcp-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/conveyancingfeesireland-com/capabilities/conveyancingfeesireland-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/conveyancingfeesireland-com-capability-edges.yml
 - group: agent
   title: ''
   type: MCPServer
@@ -189,12 +194,12 @@ overview: 'Conveyancing Fees Ireland publishes 1 API contract, indexed on the [A
   The Conveyancing Fees Ireland catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Conveyancing Fees Ireland''s developer surface includes authentication, support, and 27 more developer resources.'
+  Conveyancing Fees Ireland''s developer surface includes authentication, support, and 28 more developer resources.'
 plans:
 - name: Conveyancing Fees Ireland Plans Pricing
   plan_count: 0
   slug: conveyancingfeesireland-com-plans-pricing
-random_paper: 20
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Conveyancing Fees Ireland Rate Limits

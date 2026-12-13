@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-28'
+  score: 28.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -60,26 +62,78 @@ apis:
   baseurl_source: declared
   description: Serverless application management
   name: Amazon Serverless Application Repository Applications API
+  phrasing_intents:
+  - id: CreateApplication
+    intent: Publish a new application
+    question: How do I publish a new serverless application to the application repository?
+  - id: ListApplications
+    intent: List my published applications
+    question: Which serverless applications have I published to the serverless application repository?
+  - id: DeleteApplication
+    intent: Delete an application
+    question: How do I delete an application I no longer publish?
+  - id: GetApplication
+    intent: Get an application
+    question: How do I view the details of one application I published?
+  - id: UpdateApplication
+    intent: Update an application's details
+    question: How do I change the description or homepage of an application I already published?
+  phrasing_ops: 5
   slug: amazon-serverless-application-repository-applications-api
 - baseURL: https://serverlessrepo.{region}.amazonaws.com
   baseurl_source: declared
   description: CloudFormation changeset management
   name: Amazon Serverless Application Repository Changesets API
+  phrasing_intents:
+  - id: CreateCloudFormationChangeSet
+    intent: Create a CloudFormation change set for an application
+    question: How do I preview what a serverless application will change in my account before deploying it?
+  phrasing_ops: 1
   slug: amazon-serverless-application-repository-changesets-api
 - baseURL: https://serverlessrepo.{region}.amazonaws.com
   baseurl_source: declared
   description: Application policy management
   name: Amazon Serverless Application Repository Policies API
+  phrasing_intents:
+  - id: GetApplicationPolicy
+    intent: Get an application's permission policy
+    question: What permissions are granted on a shared application?
+  - id: PutApplicationPolicy
+    intent: Set an application's permission policy
+    question: How do I share an application by setting its policy?
+  phrasing_ops: 2
   slug: amazon-serverless-application-repository-policies-api
 - baseURL: https://serverlessrepo.{region}.amazonaws.com
   baseurl_source: declared
   description: Application version management
   name: Amazon Serverless Application Repository Versions API
+  phrasing_intents:
+  - id: CreateApplicationVersion
+    intent: Publish a new version of an application
+    question: How do I publish a new semantic version of my application?
+  - id: ListApplicationVersions
+    intent: List versions of an application
+    question: What versions exist for my application?
+  phrasing_ops: 2
   slug: amazon-serverless-application-repository-versions-api
 - baseURL: https://serverlessrepo.{region}.amazonaws.com
   baseurl_source: declared
   description: The Serverless Application Repository Operations API from Amazon Serverless Application Repository — 4 operation(s) for serverless application repository operations.
   name: Amazon Serverless Application Repository Serverless Application Repository Operations API
+  phrasing_intents:
+  - id: CreateCloudFormationTemplate
+    intent: Create a CloudFormation template for an application
+    question: How do I generate a CloudFormation template for a serverless application?
+  - id: GetCloudFormationTemplate
+    intent: Get a CloudFormation template for an application
+    question: Can I fetch the CloudFormation template a template creation returned?
+  - id: ListApplicationDependencies
+    intent: List nested applications in an application
+    question: Which applications are nested inside a given application?
+  - id: UnshareApplication
+    intent: Unshare an application from an organization
+    question: How do I stop sharing an application with an organization?
+  phrasing_ops: 4
   slug: amazon-serverless-application-repository-operations-api
 arazzos:
 - description: List owned applications, inspect the first one in detail, and enumerate its published versions.
@@ -562,7 +616,7 @@ plans:
 - name: Amazon Serverless Application Repository Plans Pricing
   plan_count: 3
   slug: amazon-serverless-application-repository-plans-pricing
-random_paper: 15
+random_paper: 3
 rate_limits:
 - limit_count: 3
   name: Amazon Serverless Application Repository Rate Limits
@@ -605,7 +659,7 @@ rules:
   slug: amazon-serverless-application-repository-spectral-rules
 score:
   band: exemplar
-  composite: 67.0
+  composite: 71.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -620,22 +674,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.63
+    base: 69.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.96
+    uncapped: 71.54
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 84.0
     catalog_earned_first_party: 12.0
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.5
   facets:
     access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 80.5
-    developer_ergonomics: 65.5
+    contract_quality: 88.9
+    developer_ergonomics: 77.9
     discoverability: 91.1
     operational_transparency: 57.1
   previous_composite: 67.0
@@ -644,9 +698,9 @@ score:
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 1
+      derived: 0
       marker_coverage: 100.0
-      total: 6
+      total: 5
     mcp: derived
   regulatory:
     applies: true
@@ -654,8 +708,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

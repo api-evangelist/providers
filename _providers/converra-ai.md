@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.1
-  scored_at: '2026-11-28'
+  score: 40.7
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - baseURL: https://converra.ai/api/v1
@@ -68,6 +70,11 @@ apis:
   slug: guide-api
 artifact_total: 24
 common:
+- group: other
+  href: https://artifacts.apis.io/converra-ai/capabilities/converra-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/converra-ai-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/converra-ai/rate-limits/converra-ai-rate-limits.yml
   title: ''
@@ -306,6 +313,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/converra-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/converra/converra-agent-kit
 created: '2026-11-04'
 description: 'Converra (converra.ai) runs the autonomous improvement loop for production AI agents: it diagnoses failures at the exact step they occur, generates bounded fixes to prompt and configuration layers, tests them head-to-head in simulation, ships approved changes as a GitHub pull request or direct update, and verifies results from production data with a verdict (verified, not fixed, or confounded). It works across LangSmith, Langfuse, OpenTelemetry and custom stacks, offers an SDK, API and MCP server for coding agents, and has Free, Pro and Enterprise plans. Not to be confused with Convera, the payments company.'
 image: https://converra.ai/images/logos/og-logo-full.png
@@ -357,7 +368,7 @@ overview: 'Converra is listed with 3 APIs on the [APIs.io](https://apis.io/) net
   The Converra catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Converra''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, support, and 44 more developer resources.'
+  Converra''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, support, and 46 more developer resources.'
 plans:
 - name: Converra Plans Pricing
   plan_count: 4
@@ -382,7 +393,7 @@ rules:
   slug: converra-ai-rules
 score:
   band: strong
-  composite: 62.1
+  composite: 61.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -391,22 +402,22 @@ score:
       mean: 15.1
       score: 32.7
       weight: 0.15
-    base: 59.46
+    base: 59.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.1
+    uncapped: 61.8
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 93.6
     contract_governance: 22.0
     contract_quality: 28.3
-    developer_ergonomics: 63.7
+    developer_ergonomics: 62.2
     discoverability: 90.0
     operational_transparency: 71.4
   needs_work:
@@ -431,8 +442,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

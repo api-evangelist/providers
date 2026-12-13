@@ -28,7 +28,7 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: verified
+    event_surface_described: true
     idempotency: false
     markdown_negotiation: na
     mcp_server: platform
@@ -41,11 +41,10 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: The WordPress REST API served by mailoptin.io, plus the Model Context Protocol server exposed through the WordPress MCP Adapter at the mcp namespace. The REST root is a public, self-describing route i
@@ -225,7 +224,7 @@ plans:
 - name: MailOptin Price Estimates
   plan_count: 0
   slug: mailoptin-price-estimates
-random_paper: 11
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: MailOptin Rate Limits
@@ -250,7 +249,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 48.68
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 24
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -274,8 +273,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

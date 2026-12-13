@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,16 +36,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
-    rate_limit_signal: documented
+    rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 62.9
-  scored_at: '2026-11-28'
+  score: 60.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 2
@@ -58,41 +60,129 @@ apis:
   baseurl_source: declared
   description: The Account Management API from API Stock — 2 operation(s) for account management.
   name: API Stock Account Management API
+  phrasing_intents:
+  - id: StatsController_getStats
+    intent: Get usage and spend stats
+    question: How much have I spent and how many requests have I used this month?
+  - id: UserController_getUser
+    intent: Get the current user
+    question: Who am I logged in as?
+  phrasing_ops: 2
   slug: api-stock-com-account-management-api
 - baseURL: https://api.api-stock.com
   baseurl_source: declared
   description: The Agent API from API Stock — 45 operation(s) for agent.
   name: API Stock Agent API
+  phrasing_intents:
+  - id: AgentController_visibility
+    intent: Check agent visibility
+    question: Is my agent currently visible to users?
+  - id: AgentController_getSettings
+    intent: Get agent settings
+    question: What settings are configured for my agent?
+  - id: AgentController_putSettings
+    intent: Update agent settings
+    question: How do I change the agent's settings?
+  - id: AgentController_projectList
+    intent: List agent projects
+    question: Which agent projects do I have?
+  - id: AgentController_projectCreate
+    intent: Create an agent project
+    question: How do I create a new agent project?
+  - id: AgentController_importProjectArtifact
+    intent: Import an artifact into an agent project
+    question: How do I import an uploaded artifact into an agent project?
+  - id: AgentController_profiles
+    intent: List agent profiles
+    question: Which agent profiles are available?
+  - id: AgentController_projectUpload
+    intent: Upload an asset to an agent project
+    question: How do I upload a file into an agent project?
+  phrasing_ops: 56
   slug: api-stock-com-agent-api
 - baseURL: https://api.api-stock.com
   baseurl_source: declared
   conformant_ops: 2
   description: The Catalog API from API Stock — 3 operation(s) for catalog.
   name: API Stock Catalog API
+  phrasing_intents:
+  - id: CatalogController_getCatalog
+    intent: Browse the public model catalog
+    question: What models are available to call, with their input schemas?
+  - id: CatalogController_getExchangeRate
+    intent: Get the USD exchange rate for a currency
+    question: What is the USD exchange rate used for prices in EUR?
+  - id: CatalogController_getModel
+    intent: Look up one model in the catalog
+    question: What input schema does a specific model expect?
+  phrasing_ops: 3
   slug: api-stock-com-catalog-api
 - baseURL: https://api.api-stock.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Costs API from API Stock — 2 operation(s) for costs.
   name: API Stock Costs API
+  phrasing_intents:
+  - id: CostController_getAllUserPrices
+    intent: List prices for all models
+    question: What does each model cost per token?
+  - id: CostController_getUserPricesByModel
+    intent: Get the price for one model
+    question: How much does a single call to one model cost?
+  phrasing_ops: 2
   slug: api-stock-com-costs-api
 - baseURL: https://api.api-stock.com
   baseurl_source: declared
   description: The Generations API from API Stock — 4 operation(s) for generations.
   name: API Stock Generations API
+  phrasing_intents:
+  - id: GenerationController_estimateGenerationCost
+    intent: Estimate the cost of a generation request
+    question: How much would a generation request cost before I send it?
+  - id: GenerationController_createGeneration[0]
+    intent: Submit a generation request with an idempotency key
+    question: How do I submit a generation request and make it idempotent?
+  - id: GenerationController_createGeneration[1]
+    intent: Submit a generation request with a capped cost
+    question: Can I cap how much a generation request costs?
+  - id: GenerationController_getGenerationById
+    intent: Get a generation request by ID
+    question: How do I check the result of a generation request?
+  phrasing_ops: 4
   slug: api-stock-com-generations-api
 - baseURL: https://api.api-stock.com
   baseurl_source: declared
   description: The LLM API from API Stock — 3 operation(s) for llm.
   name: API Stock LLM API
+  phrasing_intents:
+  - id: LlmController_createChatCompletion
+    intent: Get an OpenAI-style chat completion
+    question: How do I send a chat message to a model and get a streamed reply?
+  - id: LlmController_createMessage
+    intent: Get a Claude-style message completion
+    question: Can I use the Anthropic Messages API endpoint to send a chat message?
+  - id: LlmController_listModels
+    intent: List available chat models and pricing
+    question: Which models can I send chat messages to, and what do they cost per million tokens?
+  phrasing_ops: 3
   slug: api-stock-com-llm-api
 - baseURL: https://api.api-stock.com
   baseurl_source: declared
   description: The Task Management API from API Stock — 1 operation(s) for task management.
   name: API Stock Task Management API
+  phrasing_intents:
+  - id: TaskController_getTaskStatus
+    intent: Check a generation task's status
+    question: Has my image generation task finished?
+  phrasing_ops: 1
   slug: api-stock-com-task-management-api
 artifact_total: 23
 common:
+- group: other
+  href: https://artifacts.apis.io/api-stock-com/capabilities/api-stock-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/api-stock-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/api-stock-com/agentic-access/api-stock-com-agentic-access.yml
   title: ''
@@ -287,12 +377,12 @@ overview: 'API Stock publishes 2 API contracts, indexed on the [APIs.io](https:/
   The API Stock catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  API Stock''s developer surface includes authentication, signup flow, engineering blog, documentation, API reference, getting-started guide, pricing, and 26 more developer resources.'
+  API Stock''s developer surface includes authentication, signup flow, engineering blog, documentation, API reference, getting-started guide, pricing, and 27 more developer resources.'
 plans:
 - name: API Stock Plans Pricing
   plan_count: 1
   slug: api-stock-com-plans-pricing
-random_paper: 23
+random_paper: 11
 rate_limits:
 - limit_count: 1
   name: API Stock Rate Limits
@@ -317,7 +407,7 @@ scopes:
   summary_line: 3 scopes
 score:
   band: strong
-  composite: 54.6
+  composite: 54.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -332,22 +422,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.57
+    base: 53.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.56
+    uncapped: 54.53
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 43
     catalog_earned: 73.0
     catalog_earned_first_party: 8.0
     catalog_gap: 42.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 66.4
     contract_governance: 22.0
-    contract_quality: 67.0
-    developer_ergonomics: 58.8
+    contract_quality: 68.0
+    developer_ergonomics: 57.4
     discoverability: 66.7
     operational_transparency: 19.0
   needs_work:
@@ -356,7 +446,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.6
+  previous_composite: 54.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -373,8 +463,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

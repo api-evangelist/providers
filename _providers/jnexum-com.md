@@ -14,10 +14,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.6
-  scored_at: '2026-11-28'
+  score: 38.8
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The 9bc13e62fd61376b503b3ee184d5b90c.txt API from JNexum — 1 operation(s) for 9bc13e62fd61376b503b3ee184d5b90c.txt.
@@ -241,6 +243,11 @@ apis:
   slug: jnexum-com-well-known-api
 artifact_total: 67
 common:
+- group: other
+  href: https://artifacts.apis.io/jnexum-com/capabilities/jnexum-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/jnexum-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/jnexum-com/skills/_index.yml
   title: ''
@@ -316,8 +323,8 @@ network: true
 overview: 'JNexum publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 65 APIs, including 9bc13e62fd61376b503b3ee184d5b90c.txt API, Aquecer Busca API, Ask API, and 62 more. Tagged areas include Legal AI and Software-as-a-Service.
 
 
-  JNexum''s developer surface includes pricing, signup flow, and 12 more developer resources.'
-random_paper: 13
+  JNexum''s developer surface includes pricing, signup flow, and 13 more developer resources.'
+random_paper: 19
 score:
   band: emerging
   composite: 23.7
@@ -335,11 +342,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 24.59
+    base: 24.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.68
+    uncapped: 23.66
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 22.0
     catalog_earned_first_party: 0.0
     catalog_gap: 93.0
@@ -350,7 +357,7 @@ score:
     access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 38.3
-    developer_ergonomics: 6.4
+    developer_ergonomics: 6.3
     discoverability: 46.4
     operational_transparency: 14.3
   needs_work:
@@ -374,12 +381,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/jnexum-com/jnexum-com-2026-12-08T221904.png
 security:
 - kind: domain-security
   name: JNexum Domain Security

@@ -1,12 +1,13 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
   label: Free
   onboarding: unknown
   pricing: free
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
   try_now: false
@@ -14,17 +15,18 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -32,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-11-28'
+  score: 24.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -213,7 +216,11 @@ apis:
     question: Which usernames has a user claimed?
   phrasing_ops: 4
   slug: farcaster-user-data-api
-artifact_total: 32
+artifact_total: 36
+asyncapis:
+- description: ''
+  name: Farcaster Webhooks
+  slug: farcaster-webhooks
 collections:
 - collection_type: open
   name: Farcaster Snapchain Hub HTTP Casts API
@@ -246,6 +253,119 @@ collections:
   name: Farcaster Snapchain Hub HTTP API
   slug: open-farcaster
 common:
+- group: design
+  href: https://artifacts.apis.io/farcaster/rules/farcaster-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/farcaster-rules.yml
+- group: design
+  href: https://artifacts.apis.io/farcaster/vocabulary/farcaster-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/farcaster-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/farcaster/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/farcaster/asyncapi/farcaster-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/farcaster-webhooks.yml
+- group: operate
+  href: https://artifacts.apis.io/farcaster/changelog/farcaster-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/farcaster-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/farcaster/conventions/farcaster-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/farcaster-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/farcaster/authentication/farcaster-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/farcaster-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/farcaster/conformance/farcaster-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/farcaster-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/farcaster/overlays/farcaster-casts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/farcaster-casts-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/farcaster/llms/farcaster-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/farcaster-llms.txt
+- group: other
+  href: https://artifacts.apis.io/farcaster/a2a/farcaster-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/farcaster-a2a.yml
+- group: other
+  href: https://artifacts.apis.io/farcaster/hosts/farcaster-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/farcaster-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/farcaster/integrations/farcaster-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/farcaster-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/farcaster/vendors/farcaster-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/farcaster-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/farcaster/packages/farcaster-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/farcaster-packages.yml
+- group: build
+  href: https://artifacts.apis.io/farcaster/packages/farcaster-packages.yml
+  title: ''
+  type: Packages
+  url: packages/farcaster-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://farcaster.xyz/~/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://farcaster.xyz/~/support
+- group: start
+  title: ''
+  type: SignUp
+  url: https://farcaster.xyz/~/signup
+- group: auth
+  title: ''
+  type: Security
+  url: https://farcaster.xyz/~/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://farcaster.xyz/~/privacy
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.farcaster.xyz/reference
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://miniapps.farcaster.xyz/docs/getting-started
+- group: auth
+  href: https://artifacts.apis.io/farcaster/security/farcaster-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/farcaster-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/farcaster/capabilities/farcaster-capability-edges.yml
   title: ''
@@ -327,15 +447,15 @@ network: true
 overview: 'Farcaster publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Casts API, Events API, Info API, and 12 more. Tagged areas include Farcaster, Social, Decentralized, Protocol, and Mini Apps.
 
 
-  The Farcaster catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Farcaster catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Farcaster''s developer surface includes engineering blog, documentation, GitHub presence, and 10 more developer resources.'
+  Farcaster''s developer surface includes changelog, authentication, support, signup flow, API reference, getting-started guide, engineering blog, and 30 more developer resources.'
 plans:
 - name: Farcaster Plans Pricing
   plan_count: 1
   slug: farcaster-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 2
   name: Farcaster Rate Limits
@@ -354,15 +474,15 @@ rules:
     warn: 3
   slug: farcaster-rules
 score:
-  band: emerging
-  composite: 24.7
+  band: developing
+  composite: 49.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -370,50 +490,65 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 27.7
+    base: 47.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.73
+    uncapped: 48.96
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 42.5
+    artifact_dirs: 33
+    catalog_earned: 46.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 72.5
+    catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 24.3
   facets:
-    access_clarity: 4.3
-    contract_governance: 13.6
-    contract_quality: 56.4
-    developer_ergonomics: 19.0
-    discoverability: 60.7
-    operational_transparency: 9.5
+    access_clarity: 31.9
+    contract_governance: 22.0
+    contract_quality: 58.9
+    developer_ergonomics: 55.2
+    discoverability: 73.2
+    operational_transparency: 40.5
   previous_composite: 24.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 9
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/farcaster/farcaster-2026-06-20T181039.png
 security:
+- kind: authentication
+  name: Farcaster Authentication
+  slug: farcaster-authentication
+  summary_line: 1 scheme
 - kind: domain-security
   name: Farcaster Domain Security
   slug: farcaster-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: Farcaster Vulnerability Disclosure
+  slug: farcaster-vulnerability-disclosure
+  summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: farcaster-submit-signed-message
+  slug: farcaster-submit-signed-message
 slug: farcaster
 tags:
 - Farcaster

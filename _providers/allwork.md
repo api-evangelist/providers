@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,10 +44,24 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 4
 common:
+- group: other
+  href: https://artifacts.apis.io/allwork/hosts/allwork-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/allwork-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/allwork/vendors/allwork-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/allwork-vendors.yml
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://dev.allworknow.com/
 - group: auth
   href: https://artifacts.apis.io/allwork/security/allwork-vulnerability-disclosure.yml
   title: ''
@@ -138,11 +154,6 @@ common:
   title: ''
   type: Conformance
   url: conformance/allwork-conformance.yml
-- group: agent
-  href: https://artifacts.apis.io/allwork/llms/allwork-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/allwork-llms.txt
 - group: commercial
   href: https://artifacts.apis.io/allwork/terms/allwork-terms-of-service.yml
   title: ''
@@ -164,21 +175,13 @@ common:
   type: DataLicense
   url: data-license/allwork-data-license.yml
 coverage:
-  checked: '2026-08-06'
-  detail: AllWork ships only an end-user SaaS application — api.allworknow.com, developers.allworknow.com and docs.allworknow.com do not resolve in DNS, and the only anonymously readable machine contracts on the domain are the Keycloak OIDC discovery document for the realm that logs users into app.allworknow.com and an RFC 9116 security.txt.
+  checked: '2026-12-07'
+  detail: Developer portal at https://dev.allworknow.com returns a JavaScript-rendered page with no machine‑readable API spec.
   evidence:
-  - status: 404
-    url: https://allworknow.com/openapi.json
-  - status: 404
-    url: https://app.allworknow.com/openapi.json
-  - status: 404
-    url: https://allworknow.com/.well-known/api-catalog
   - status: 200
-    url: https://auth.allworknow.com/realms/AWN1/.well-known/openid-configuration
-  - status: 200
-    url: https://allworknow.com/.well-known/security.txt
-  reason: no-developer-program
-  state: none
+    url: https://dev.allworknow.com/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-08-06'
 description: 'AllWork is a New York-based flexible-workforce management and payments platform for contingent labor. It combines onboarding, scheduling, budgeting and planning, time and attendance with GPS-confirmed check-in, timesheet and expense approval, payroll, reporting and analytics, and a manager mobile app into one system, and acts as both Employer of Record (EOR) and Agent of Record (AOR) so a brand can compliantly engage and pay W-2 and 1099 talent across the United States, Canada and internationally. It sells into beauty and luxury, retail, food and beverage, oil and gas, technology and engineering, life sciences and healthcare, financial services, and self-direction programs, handling worker classification, labor-law adherence, and federal, state and local tax filings. AllWork publishes no public developer program: there is no API reference, no SDK, and no machine-readable specification on its site.'
 image: https://allworknow.com/wp-content/uploads/2023/07/Favicon-2.png
@@ -190,8 +193,8 @@ network: true
 overview: 'AllWork is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Workforce Management, Human Resources, Staffing, and Payroll.
 
 
-  AllWork''s developer surface includes documentation, support, engineering blog, FAQ, authentication, and 21 more developer resources.'
-random_paper: 10
+  AllWork''s developer surface includes documentation, support, engineering blog, FAQ, authentication, and 23 more developer resources.'
+random_paper: 8
 scopes:
 - name: AllWork Scopes
   scope_count: 10
@@ -199,7 +202,7 @@ scopes:
   summary_line: 10 scopes · authorizationCode/clientCredentials/deviceCode
 score:
   band: emerging
-  composite: 23.2
+  composite: 24.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -208,22 +211,22 @@ score:
       mean: 18.8
       score: 40.2
       weight: 0.15
-    base: 19.96
+    base: 21.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.17
+    uncapped: 24.89
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.7
   facets:
     access_clarity: 40.4
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 28.6
+    developer_ergonomics: 37.2
     discoverability: 50.0
     operational_transparency: 4.8
   jurisdiction:
@@ -236,14 +239,15 @@ score:
   previous_composite: 23.2
   provenance:
     conformance: derived
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

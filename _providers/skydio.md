@@ -21,14 +21,15 @@ agent_readiness:
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.5
-  scored_at: '2026-11-28'
+  score: 25.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -82,7 +84,11 @@ apis:
   description: Manage vehicles in your Skydio Cloud organization.
   name: Skydio Vehicles API
   slug: skydio-vehicles-api
-artifact_total: 18
+artifact_total: 19
+asyncapis:
+- description: ''
+  name: Skydio Webhooks
+  slug: skydio-webhooks
 collections:
 - collection_type: open
   name: Skydio Cloud Flights API
@@ -97,6 +103,73 @@ collections:
   name: Skydio Cloud API
   slug: open-skydio
 common:
+- group: design
+  href: https://artifacts.apis.io/skydio/rules/skydio-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/skydio-rules.yml
+- group: design
+  href: https://artifacts.apis.io/skydio/vocabulary/skydio-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/skydio-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/skydio/asyncapi/skydio-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/skydio-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/skydio/conventions/skydio-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/skydio-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/skydio/conformance/skydio-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/skydio-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/skydio/llms/skydio-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/skydio-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/skydio/well-known/skydio-live-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/skydio-live-security.txt
+- group: agent
+  href: https://artifacts.apis.io/skydio/well-known/skydio-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/skydio-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/skydio/hosts/skydio-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/skydio-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/skydio/integrations/skydio-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/skydio-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/skydio/vendors/skydio-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/skydio-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.skydio.com/legal/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.skydio.com/press/media-resources
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/Skydio
 - group: commercial
   href: https://artifacts.apis.io/skydio/plans/skydio-plans-pricing.yml
   title: ''
@@ -179,10 +252,6 @@ common:
   title: ''
   type: Careers
   url: https://www.skydio.com/careers
-- group: operate
-  title: ''
-  type: ContactSales
-  url: https://www.skydio.com/contact-sales
 created: '2026-05-23'
 description: Skydio is a U.S. manufacturer of autonomous drones for public safety, defense, and enterprise customers, building self-flying aircraft such as the X10, X10D, X2, and S2+ along with the Skydio Cloud platform for fleet management, mission planning, live telemetry, and media sync. Skydio exposes a public REST API through Skydio Cloud (apidocs.skydio.com) for managing vehicles, docks, flights, missions, media, alerts, webhooks, and users, alongside on-vehicle integration interfaces such as the Control & Telemetry ICD, Android Intent API, and Attachment ICD for partners and developers.
 finops:
@@ -202,15 +271,15 @@ network: true
 overview: 'Skydio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Flights API, Markers API, Vehicles API, and 4 more. Tagged areas include Autonomous Systems, Defense, Drones, Enterprise, and Fleet Management.
 
 
-  The Skydio catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Skydio catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Skydio''s developer surface includes authentication, developer portal, documentation, API reference, changelog, support, training material, and 13 more developer resources.'
+  Skydio''s developer surface includes authentication, developer portal, documentation, API reference, changelog, support, training material, and 26 more developer resources.'
 plans:
 - name: Skydio Plans Pricing
   plan_count: 1
   slug: skydio-plans-pricing
-random_paper: 9
+random_paper: 15
 rate_limits:
 - limit_count: 2
   name: Skydio Rate Limits
@@ -230,14 +299,14 @@ rules:
   slug: skydio-rules
 score:
   band: developing
-  composite: 40.8
+  composite: 50.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: 0.83
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 20.6
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -245,41 +314,43 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 40.62
+    base: 47.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.75
+    uncapped: 50.17
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 40.5
+    artifact_dirs: 28
+    catalog_earned: 41.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 74.5
+    catalog_gap: 73.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.4
   facets:
-    access_clarity: 14.9
-    contract_governance: 13.6
-    contract_quality: 55.3
-    developer_ergonomics: 57.1
-    discoverability: 64.3
-    operational_transparency: 33.3
+    access_clarity: 23.4
+    contract_governance: 22.0
+    contract_quality: 58.2
+    developer_ergonomics: 55.8
+    discoverability: 76.8
+    operational_transparency: 54.8
   previous_composite: 40.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 20.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 22.2

@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-28'
+  score: 32.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 40
   human_in_the_loop: 6
@@ -107,6 +109,11 @@ apis:
   slug: fwozen-com-schedules-api
 artifact_total: 39
 common:
+- group: other
+  href: https://artifacts.apis.io/fwozen-com/capabilities/fwozen-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/fwozen-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/fwozen-com/agentic-access/fwozen-com-agentic-access.yml
   title: ''
@@ -236,6 +243,10 @@ common:
   title: ''
   type: Changelog
   url: https://fwozen.com/changelog
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://fwozen.com/.well-known/skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -331,12 +342,12 @@ overview: 'Fwozen publishes 1 API contract, indexed on the [APIs.io](https://api
   The Fwozen catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Fwozen''s developer surface includes CLI, support, engineering blog, API reference, authentication, documentation, pricing, and 21 more developer resources.'
+  Fwozen''s developer surface includes CLI, support, engineering blog, API reference, authentication, documentation, pricing, and 23 more developer resources.'
 plans:
 - name: Fwozen Plans Pricing
   plan_count: 3
   slug: fwozen-com-plans-pricing
-random_paper: 15
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 111
@@ -352,7 +363,7 @@ rules:
   slug: fwozen-com-rules
 score:
   band: developing
-  composite: 52.2
+  composite: 54.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -367,22 +378,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.64
+    base: 52.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.23
+    uncapped: 54.02
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 71.7
-    developer_ergonomics: 56.5
+    contract_quality: 78.0
+    developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 9.5
   needs_work:
@@ -391,14 +402,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.2
+  previous_composite: 53.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 10
     mcp: derived
     skills: derived
@@ -408,12 +419,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/fwozen-com/fwozen-com-2026-12-08T211149.png
 security:
 - kind: authentication
   name: Fwozen Authentication

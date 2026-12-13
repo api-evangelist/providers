@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-28'
+  score: 34.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -78,123 +80,242 @@ apis:
   baseurl_source: declared
   description: The Badge API from HORIZON SHIELD — 2 operation(s) for badge.
   name: HORIZON SHIELD Badge API
+  phrasing_intents:
+  - id: getBadge
+    intent: Get a live conduct badge
+    question: Is my endpoint green right now?
+  - id: getBadgeSeal
+    intent: Get a printable conduct badge
+    question: Can I print a conduct badge for my endpoint?
+  phrasing_ops: 2
   slug: horizonshield-dev-badge-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
   conformant_ops: 0
   description: The Changes API from HORIZON SHIELD — 1 operation(s) for changes.
   name: HORIZON SHIELD Changes API
+  phrasing_intents:
+  - id: getChanges
+    intent: List only state changes
+    question: Which conditions flipped state since my last check?
+  phrasing_ops: 1
   slug: horizonshield-dev-changes-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
   description: The Check API from HORIZON SHIELD — 1 operation(s) for check.
   name: HORIZON SHIELD Check API
+  phrasing_intents:
+  - id: postCheck
+    intent: Measure an MCP endpoint now
+    question: Can I get a verdict on an MCP endpoint right now?
+  phrasing_ops: 1
   slug: horizonshield-dev-check-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
   description: The E API from HORIZON SHIELD — 1 operation(s) for e.
   name: HORIZON SHIELD E API
+  phrasing_intents:
+  - id: getEByHost}{path
+    intent: Read the verdict for one measured endpoint
+    question: What verdict did the MCP gate return for a given endpoint?
+  phrasing_ops: 1
   slug: horizonshield-dev-e-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
   description: The Embed API from HORIZON SHIELD — 1 operation(s) for embed.
   name: HORIZON SHIELD Embed API
+  phrasing_intents:
+  - id: getEmbed
+    intent: Get the verification envelope for an endpoint
+    question: How do I get the verification envelope for an endpoint so I can paste it on my site?
+  phrasing_ops: 1
   slug: horizonshield-dev-embed-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
   conformant_ops: 0
   description: The Ext API from HORIZON SHIELD — 1 operation(s) for ext.
   name: HORIZON SHIELD Ext API
+  phrasing_intents:
+  - id: getExtConductV1
+    intent: Get the A2A conduct extension
+    question: What does the A2A conduct extension v1 say?
+  phrasing_ops: 1
   slug: horizonshield-dev-ext-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
   description: The Feed.xml API from HORIZON SHIELD — 1 operation(s) for feed.xml.
   name: HORIZON SHIELD Feed.xml API
+  phrasing_intents:
+  - id: getFeedXml
+    intent: Read the conduct register feed
+    question: Is there a new conduct verdict for my MCP endpoints?
+  phrasing_ops: 1
   slug: horizonshield-dev-feed-xml-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
   conformant_ops: 0
   description: The Health API from HORIZON SHIELD — 1 operation(s) for health.
   name: HORIZON SHIELD Health API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check liveness and deployed commit
+    question: Is the conduct register up and what commit is deployed?
+  phrasing_ops: 1
   slug: horizonshield-dev-health-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
   description: The History API from HORIZON SHIELD — 1 operation(s) for history.
   name: HORIZON SHIELD History API
+  phrasing_intents:
+  - id: getHistory
+    intent: Read past measurements for an endpoint
+    question: What did the gate record for an endpoint in the past?
+  phrasing_ops: 1
   slug: horizonshield-dev-history-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
   description: The Mcp API from HORIZON SHIELD — 1 operation(s) for mcp.
   name: HORIZON SHIELD MCP API
+  phrasing_intents:
+  - id: postMcp
+    intent: Stream MCP measurement results
+    question: How do I stream MCP measurement results over JSON-RPC?
+  phrasing_ops: 1
   slug: horizonshield-dev-mcp-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
   conformant_ops: 0
   description: The Mould API from HORIZON SHIELD — 1 operation(s) for mould.
   name: HORIZON SHIELD Mould API
+  phrasing_intents:
+  - id: getMould
+    intent: List mould records
+    question: What does the mould register say about my endpoints?
+  phrasing_ops: 1
   slug: horizonshield-dev-mould-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
   conformant_ops: 0
   description: The Nenrin API from HORIZON SHIELD — 1 operation(s) for nenrin.
   name: HORIZON SHIELD Nenrin API
+  phrasing_intents:
+  - id: getNenrinWindow
+    intent: Read the public window salt commitment
+    question: What salt commitment was pinned at the creation of the public window?
+  phrasing_ops: 1
   slug: horizonshield-dev-nenrin-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
   description: The Recompute API from HORIZON SHIELD — 1 operation(s) for recompute.
   name: HORIZON SHIELD Recompute API
+  phrasing_intents:
+  - id: postRecompute
+    intent: Recompute which canonical form matches a hash
+    question: Which canonicalization of a published JSON object produces a given SHA-256?
+  phrasing_ops: 1
   slug: horizonshield-dev-recompute-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
   conformant_ops: 0
   description: The Register API from HORIZON SHIELD — 2 operation(s) for register.
   name: HORIZON SHIELD Register API
+  phrasing_intents:
+  - id: getRegister
+    intent: Read the full conduct register
+    question: What is the current state of every measured condition?
+  - id: getRegisterLookup
+    intent: Look up one endpoint's conduct status
+    question: Is my endpoint's conduct status verified yet?
+  phrasing_ops: 2
   slug: horizonshield-dev-register-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
   conformant_ops: 0
   description: The Self API from HORIZON SHIELD — 1 operation(s) for self.
   name: HORIZON SHIELD Self API
+  phrasing_intents:
+  - id: getSelf
+    intent: Check whether the self gate passes its conditions
+    question: Is the self gate currently passing all its conditions?
+  phrasing_ops: 1
   slug: horizonshield-dev-self-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
   description: The Sitemap.xml API from HORIZON SHIELD — 1 operation(s) for sitemap.xml.
   name: HORIZON SHIELD Sitemap.xml API
+  phrasing_intents:
+  - id: getSitemapXml
+    intent: List measured endpoints
+    question: Which endpoints have been measured?
+  phrasing_ops: 1
   slug: horizonshield-dev-sitemap-xml-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
   conformant_ops: 0
   description: The Spec API from HORIZON SHIELD — 1 operation(s) for spec.
   name: HORIZON SHIELD Spec API
+  phrasing_intents:
+  - id: getSpec
+    intent: Read the five measured conditions
+    question: What five conditions does the MCP conduct register measure?
+  phrasing_ops: 1
   slug: horizonshield-dev-spec-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
   conformant_ops: 0
   description: The Sweep API from HORIZON SHIELD — 1 operation(s) for sweep.
   name: HORIZON SHIELD Sweep API
+  phrasing_intents:
+  - id: getSweepLast
+    intent: Check the last conduct sweep
+    question: When did the last scheduled conduct measurement run?
+  phrasing_ops: 1
   slug: horizonshield-dev-sweep-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
   conformant_ops: 0
   description: The Verified.json API from HORIZON SHIELD — 1 operation(s) for verified.json.
   name: HORIZON SHIELD Verified.json API
+  phrasing_intents:
+  - id: getVerifiedJson
+    intent: Get only the rows that passed every condition
+    question: Which rows passed every measured condition?
+  phrasing_ops: 1
   slug: horizonshield-dev-verified-json-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
   description: The Verify Event API from HORIZON SHIELD — 1 operation(s) for verify event.
   name: HORIZON SHIELD Verify Event API
+  phrasing_intents:
+  - id: postVerifyEvent
+    intent: Verify a signed NIP-01 event
+    question: Can I check that a NIP-01 event's signature is valid without trusting the issuer's service?
+  phrasing_ops: 1
   slug: horizonshield-dev-verify-event-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
   conformant_ops: 0
   description: The Watchlist API from HORIZON SHIELD — 1 operation(s) for watchlist.
   name: HORIZON SHIELD Watchlist API
+  phrasing_intents:
+  - id: getWatchlist
+    intent: List endpoints scheduled for re-measurement
+    question: Which endpoints are scheduled for another measurement?
+  phrasing_ops: 1
   slug: horizonshield-dev-watchlist-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
   conformant_ops: 0
   description: The .well Known API from HORIZON SHIELD — 2 operation(s) for .well known.
   name: HORIZON SHIELD .well Known API
+  phrasing_intents:
+  - id: getWellKnownAgentCardJson
+    intent: Get the agent card for this gate
+    question: What does the agent card for this gate look like?
+  - id: getWellKnownMcpRegisterJson
+    intent: Get the MCP conduct register
+    question: What does the MCP conduct register say?
+  phrasing_ops: 2
   slug: horizonshield-dev-well-known-api
 artifact_total: 44
 common:
@@ -446,7 +567,7 @@ plans:
 - name: HORIZON SHIELD Plans Pricing
   plan_count: 7
   slug: horizonshield-dev-plans-pricing
-random_paper: 6
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: HORIZON SHIELD Rate Limits
@@ -466,7 +587,7 @@ rules:
   slug: horizonshield-dev-rules
 score:
   band: strong
-  composite: 57.4
+  composite: 57.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -481,9 +602,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.55
+    base: 55.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.41
+    uncapped: 57.57
   coverage:
     artifact_dirs: 36
     catalog_earned: 56.5
@@ -491,12 +612,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
     contract_quality: 49.4
-    developer_ergonomics: 69.0
+    developer_ergonomics: 69.8
     discoverability: 86.7
     operational_transparency: 28.6
   jurisdiction:
@@ -523,8 +644,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

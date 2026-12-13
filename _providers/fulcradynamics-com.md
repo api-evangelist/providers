@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-28'
+  score: 35.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -112,6 +114,11 @@ apis:
   slug: fulcradynamics-com-user-api
 artifact_total: 41
 common:
+- group: other
+  href: https://artifacts.apis.io/fulcradynamics-com/capabilities/fulcradynamics-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/fulcradynamics-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/fulcradynamics-com/agentic-access/fulcradynamics-com-agentic-access.yml
   title: ''
@@ -246,6 +253,30 @@ common:
   title: ''
   type: Website
   url: https://fulcradynamics.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/fulcradynamics/agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/fulcradynamics/community-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/fulcradynamics/fulcra-hermes-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/fulcradynamics/claude-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://fulcradynamics.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.fulcradynamics.com/.well-known/agent-skills/index.json
 created: '2026-11-08'
 description: Fulcra provides a user‑owned context backend for AI agents, enabling storage and retrieval of real‑world data, recorded knowledge, files, and agent work in a single, controllable context. It offers APIs for life data, MCP server, CLI tools, and SDKs, targeting developers building agent‑to‑agent communication and integration with popular AI models.
 image: https://cdn.prod.website-files.com/660cca47b2504b903f5b91f0/6ae61956a754fc2eba2c7b17_fulcra-home-og-2026-10-31.png
@@ -323,12 +354,12 @@ overview: 'Fulcra publishes 1 API contract, indexed on the [APIs.io](https://api
   The Fulcra catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Fulcra''s developer surface includes CLI, changelog, support, pricing, engineering blog, documentation, API reference, and 22 more developer resources.'
+  Fulcra''s developer surface includes CLI, changelog, support, pricing, engineering blog, documentation, API reference, and 29 more developer resources.'
 plans:
 - name: Fulcra Plans Pricing
   plan_count: 3
   slug: fulcradynamics-com-plans-pricing
-random_paper: 11
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -344,7 +375,7 @@ rules:
   slug: fulcradynamics-com-rules
 score:
   band: developing
-  composite: 53.9
+  composite: 54.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -359,22 +390,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.47
+    base: 53.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.9
+    uncapped: 54.16
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 77.6
-    developer_ergonomics: 44.6
+    developer_ergonomics: 45.9
     discoverability: 85.7
     operational_transparency: 28.6
   needs_work:
@@ -400,12 +431,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/fulcradynamics-com/fulcradynamics-com-2026-12-08T211001.png
 security:
 - kind: authentication
   name: Fulcra Authentication

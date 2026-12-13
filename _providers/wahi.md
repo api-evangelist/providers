@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-28'
+  score: 26.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -216,7 +218,7 @@ overview: 'Wahi publishes 1 API contract, indexed on the [APIs.io](https://apis.
 
 
   Wahi''s developer surface includes authentication, support, engineering blog, and 24 more developer resources.'
-random_paper: 9
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -231,19 +233,19 @@ rules:
     warn: 1
   slug: wahi-rules
 score:
-  band: developing
-  composite: 39.6
+  band: thin
+  composite: 28.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: -0.74
       facet: regulatory
       mean: 20.6
-      score: 23.1
+      score: 15.7
       weight: 0.15
-    base: 39.18
+    base: 29.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.56
+    uncapped: 28.55
   coverage:
     artifact_dirs: 29
     catalog_earned: 36.5
@@ -251,12 +253,12 @@ score:
     catalog_gap: 63.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -11.1
   facets:
-    access_clarity: 65.2
+    access_clarity: 30.4
     contract_governance: 18.2
     contract_quality: 43.3
-    developer_ergonomics: 30.4
+    developer_ergonomics: 15.7
     discoverability: 64.3
     operational_transparency: 4.8
   jurisdiction:
@@ -282,10 +284,10 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 23.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 15.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

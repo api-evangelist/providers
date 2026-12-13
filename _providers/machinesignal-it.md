@@ -33,18 +33,17 @@ agent_readiness:
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: verified
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 57.2
-  scored_at: '2026-11-28'
+  score: 52.4
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -253,7 +252,7 @@ modified: '2026-10-30'
 name: machinesignal-it
 nav: Providers
 network: true
-overview: 'machinesignal-it publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Health API, Lead Opportunity Score API, Order Intents API, and 2 more. Tagged areas include Company, B2B, Automation, Data, and Italy.
+overview: 'machinesignal-it publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Health API, Lead Opportunity Score API, Order Intents API, and 2 more. Tagged areas include Company, B2B, Automation, Data, and Italy.
 
 
   The machinesignal-it catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -264,7 +263,7 @@ plans:
 - name: machinesignal-it Plans Pricing
   plan_count: 0
   slug: machinesignal-it-plans-pricing
-random_paper: 17
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: machinesignal-it Rate Limits
@@ -288,8 +287,8 @@ scopes:
   slug: machinesignal-it-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 41.0
+  band: thin
+  composite: 38.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -304,9 +303,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 38.87
+    base: 36.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.04
+    uncapped: 38.89
   coverage:
     artifact_dirs: 34
     catalog_earned: 62.8
@@ -318,7 +317,7 @@ score:
   facets:
     access_clarity: 23.4
     contract_governance: 22.0
-    contract_quality: 65.6
+    contract_quality: 57.0
     developer_ergonomics: 23.1
     discoverability: 86.7
     operational_transparency: 14.3
@@ -336,7 +335,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 41.0
+  previous_composite: 38.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -353,8 +352,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

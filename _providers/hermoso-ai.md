@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 62.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 2
@@ -171,6 +173,11 @@ asyncapis:
   name: Hermoso Ai Webhooks
   slug: hermoso-ai-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/hermoso-ai/capabilities/hermoso-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/hermoso-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/hermoso-ai/agentic-access/hermoso-ai-agentic-access.yml
   title: ''
@@ -320,6 +327,14 @@ common:
   title: ''
   type: Pricing
   url: https://hermoso.ai/pricing/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://hermoso.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://hermoso.ai/.well-known/skills/index.json
 created: '2026-11-11'
 description: Hermoso AI is an AI marketing agent with an AI ad generator built in. It creates video and image ads, posts them, and runs campaigns from the web or via AI assistants. The platform offers tools for competitor ad research, multi‑channel marketing, and integration with Google Analytics 4, enabling users to automate end‑to‑end marketing operations.
 image: https://hermoso.ai/assets/og.v6.jpg
@@ -362,12 +377,12 @@ overview: 'Hermoso AI publishes 2 API contracts, indexed on the [APIs.io](https:
   The Hermoso AI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Hermoso AI''s developer surface includes changelog, authentication, getting-started guide, API reference, documentation, engineering blog, pricing, and 25 more developer resources.'
+  Hermoso AI''s developer surface includes changelog, authentication, getting-started guide, API reference, documentation, engineering blog, pricing, and 28 more developer resources.'
 plans:
 - name: Hermoso AI Plans Pricing
   plan_count: 16
   slug: hermoso-ai-plans-pricing
-random_paper: 24
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 118
@@ -388,7 +403,7 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: developing
-  composite: 52.0
+  composite: 51.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -403,22 +418,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.01
+    base: 50.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.0
+    uncapped: 51.8
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 28
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 73.3
-    developer_ergonomics: 44.6
+    developer_ergonomics: 43.6
     discoverability: 75.0
     operational_transparency: 26.2
   needs_work:
@@ -444,12 +459,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/hermoso-ai/hermoso-ai-2026-12-08T214438.png
 security:
 - kind: authentication
   name: Hermoso AI Authentication

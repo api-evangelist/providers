@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.5
-  scored_at: '2026-11-28'
+  score: 26.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -56,46 +58,175 @@ apis:
   baseurl_source: declared
   description: Firewall Manager administrator account management
   name: Amazon Firewall Manager Admin Accounts API
+  phrasing_intents:
+  - id: AssociateAdminAccount
+    intent: Make an account the default Firewall Manager admin
+    question: How do I make a member account the default administrator for Firewall Manager?
+  - id: DisassociateAdminAccount
+    intent: Disassociate the Firewall Manager admin account
+    question: How do I stop an account from being the default Firewall Manager administrator?
+  - id: GetAdminAccount
+    intent: Get the Firewall Manager default administrator
+    question: Which Organizations account is set as the default administrator for Firewall Manager?
+  - id: ListAdminAccountsForOrganization
+    intent: List onboarded Firewall Manager administrators
+    question: Which accounts have onboarded as Firewall Manager administrators?
+  - id: PutAdminAccount
+    intent: Create or update a Firewall Manager admin account
+    question: How do I onboard a new administrator account for Firewall Manager?
+  phrasing_ops: 5
   slug: amazon-firewall-manager-admin-accounts-api
 - baseURL: https://fms.amazonaws.com
   baseurl_source: declared
   description: Compliance status and violations
   name: Amazon Firewall Manager Compliance API
+  phrasing_intents:
+  - id: GetComplianceDetail
+    intent: Get compliance details for a member account
+    question: Which resources in a member account are out of compliance with a Firewall Manager policy?
+  phrasing_ops: 1
   slug: amazon-firewall-manager-compliance-api
 - baseURL: https://fms.amazonaws.com
   baseurl_source: declared
   description: Member account association
   name: Amazon Firewall Manager Member Accounts API
+  phrasing_intents:
+  - id: ListMemberAccounts
+    intent: List member accounts in the organization
+    question: Which member accounts are in my organization?
+  phrasing_ops: 1
   slug: amazon-firewall-manager-member-accounts-api
 - baseURL: https://fms.amazonaws.com
   baseurl_source: declared
   description: Firewall Manager security policies
   name: Amazon Firewall Manager Policies API
+  phrasing_intents:
+  - id: DeletePolicy
+    intent: Delete a Firewall Manager policy
+    question: How do I permanently remove a WAF or Shield Advanced policy from Firewall Manager?
+  - id: GetPolicy
+    intent: Get a Firewall Manager policy
+    question: What type and settings does a particular Firewall Manager policy have?
+  - id: ListPolicies
+    intent: List Firewall Manager policies
+    question: Which Firewall Manager policies exist in my organization?
+  - id: PutPolicy
+    intent: Create a Firewall Manager policy
+    question: How do I create a WAF or Shield Advanced policy in Firewall Manager?
+  phrasing_ops: 4
   slug: amazon-firewall-manager-policies-api
 - baseURL: https://fms.amazonaws.com
   baseurl_source: declared
   description: Resource sets and tags
   name: Amazon Firewall Manager Resources API
+  phrasing_intents:
+  - id: BatchAssociateResource
+    intent: Add resources to a resource set
+    question: How do I add several resources to a Firewall Manager resource set at once?
+  - id: BatchDisassociateResource
+    intent: Remove resources from a resource set
+    question: How do I remove resources from a resource set in bulk?
+  - id: TagResource
+    intent: Tag a Firewall Manager resource
+    question: How do I add tags to a Firewall Manager policy or application list?
+  - id: UntagResource
+    intent: Remove tags from a resource
+    question: How do I remove tags from a Firewall Manager resource?
+  - id: ListResourceSets
+    intent: List resource sets
+    question: Which resource sets have I created in Firewall Manager?
+  - id: PutResourceSet
+    intent: Create a resource set
+    question: How do I define a resource set that imports resources into a policy?
+  - id: ListTagsForResource
+    intent: List tags on a resource
+    question: What tags are on a Firewall Manager resource?
+  phrasing_ops: 7
   slug: amazon-firewall-manager-resources-api
 - baseURL: https://fms.amazonaws.com
   baseurl_source: declared
   description: The Firewall Manager Apps List API from Amazon Firewall Manager — 4 operation(s) for firewall manager apps list.
   name: Amazon Firewall Manager Firewall Manager Apps List API
+  phrasing_intents:
+  - id: DeleteAppsList
+    intent: Delete an applications list
+    question: How do I permanently delete an applications list?
+  - id: GetAppsList
+    intent: Get an applications list
+    question: What apps are in a given applications list?
+  - id: ListAppsLists
+    intent: List applications lists
+    question: Which applications lists exist in Firewall Manager?
+  - id: PutAppsList
+    intent: Create an applications list
+    question: How do I create a custom applications list?
+  phrasing_ops: 4
   slug: amazon-firewall-manager-apps-list-api
 - baseURL: https://fms.amazonaws.com
   baseurl_source: declared
   description: The Firewall Manager Notification Channel API from Amazon Firewall Manager — 3 operation(s) for firewall manager notification channel.
   name: Amazon Firewall Manager Firewall Manager Notification Channel API
+  phrasing_intents:
+  - id: DeleteNotificationChannel
+    intent: Delete the Firewall Manager notification channel
+    question: How do I stop Firewall Manager from recording its logs to an SNS topic?
+  - id: GetNotificationChannel
+    intent: Show the Firewall Manager notification channel
+    question: Which SNS topic is Firewall Manager currently sending its logs to?
+  - id: PutNotificationChannel
+    intent: Set the SNS topic for Firewall Manager logs
+    question: How do I start recording Firewall Manager activity in an SNS topic?
+  phrasing_ops: 3
   slug: amazon-firewall-manager-notification-channel-api
 - baseURL: https://fms.amazonaws.com
   baseurl_source: declared
   description: The Firewall Manager Operations API from Amazon Firewall Manager — 13 operation(s) for firewall manager operations.
   name: Amazon Firewall Manager Firewall Manager Operations API
+  phrasing_intents:
+  - id: AssociateThirdPartyFirewall
+    intent: Associate a third-party firewall
+    question: How do I let Firewall Manager manage a third-party firewall tenant?
+  - id: DisassociateThirdPartyFirewall
+    intent: Disassociate a third-party firewall
+    question: How do I stop Firewall Manager from managing a third-party firewall?
+  - id: DeleteResourceSet
+    intent: Delete a resource set
+    question: How do I delete a resource set I no longer use?
+  - id: GetResourceSet
+    intent: Get a resource set
+    question: What resources are in a particular resource set?
+  - id: GetAdminScope
+    intent: Get an administrator's scope
+    question: Which resources can a given administrator manage?
+  - id: GetProtectionStatus
+    intent: Get Shield Advanced attack protection status
+    question: Is Shield Advanced protecting my account from DDoS attacks?
+  - id: GetThirdPartyFirewallAssociationStatus
+    intent: Check third-party firewall onboarding status
+    question: Has my account been onboarded to a third-party firewall vendor?
+  - id: GetViolationDetails
+    intent: Get violations for a resource
+    question: Why is a specific resource violating a Firewall Manager policy?
+  phrasing_ops: 13
   slug: amazon-firewall-manager-operations-api
 - baseURL: https://fms.amazonaws.com
   baseurl_source: declared
   description: The Firewall Manager Protocols List API from Amazon Firewall Manager — 4 operation(s) for firewall manager protocols list.
   name: Amazon Firewall Manager Firewall Manager Protocols List API
+  phrasing_intents:
+  - id: DeleteProtocolsList
+    intent: Delete a Firewall Manager protocols list
+    question: How do I permanently remove a custom protocols list from Firewall Manager?
+  - id: GetProtocolsList
+    intent: Get a Firewall Manager protocols list
+    question: What protocols are in a given Firewall Manager protocols list?
+  - id: ListProtocolsLists
+    intent: List Firewall Manager protocols lists
+    question: Which custom protocols lists exist in Firewall Manager?
+  - id: PutProtocolsList
+    intent: Create a Firewall Manager protocols list
+    question: How do I create a custom protocols list for Firewall Manager?
+  phrasing_ops: 4
   slug: amazon-firewall-manager-protocols-list-api
 arazzos:
 - description: Resolve a policy, enumerate member accounts, and pull compliance detail for a chosen account.
@@ -600,7 +731,7 @@ plans:
 - name: Amazon Firewall Manager Price Estimates
   plan_count: 0
   slug: amazon-firewall-manager-price-estimates
-random_paper: 7
+random_paper: 25
 rate_limits:
 - limit_count: 5
   name: Amazon Firewall Manager Rate Limits
@@ -643,7 +774,7 @@ rules:
   slug: amazon-firewall-manager-spectral-rules
 score:
   band: exemplar
-  composite: 71.9
+  composite: 72.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -658,22 +789,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 69.62
+    base: 69.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.95
+    uncapped: 72.26
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 83.0
     catalog_earned_first_party: 8.0
     catalog_gap: 32.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 84.3
-    developer_ergonomics: 65.5
+    contract_quality: 84.9
+    developer_ergonomics: 66.3
     discoverability: 91.1
     operational_transparency: 35.7
   jurisdiction:
@@ -688,8 +819,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 90.0
-      total: 10
+      marker_coverage: 100.0
+      total: 9
     mcp: derived
   regulatory:
     applies: true
@@ -697,8 +828,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

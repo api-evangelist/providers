@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -89,7 +91,7 @@ apis:
   description: Track metadata, related tracks, and listening counters
   name: Shazam Tracks API
   slug: shazam-tracks-api
-artifact_total: 25
+artifact_total: 38
 collections:
 - collection_type: open
   name: Shazam REST Albums API
@@ -110,6 +112,56 @@ collections:
   name: Shazam REST Albums Tracks API
   slug: open-shazam-tracks-api
 common:
+- group: design
+  href: https://artifacts.apis.io/shazam/rules/shazam-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/shazam-rules.yml
+- group: design
+  href: https://artifacts.apis.io/shazam/rules/shazam-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/shazam-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/shazam/json-ld/shazam-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/shazam-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/shazam/vocabulary/shazam-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/shazam-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/shazam/data-model/shazam-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/shazam-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/shazam/conformance/shazam-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/shazam-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/shazam/overlays/shazam-charts-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/shazam-charts-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/shazam/llms/shazam-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/shazam-llms.txt
+- group: other
+  href: https://artifacts.apis.io/shazam/hosts/shazam-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/shazam-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/shazam/vendors/shazam-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/shazam-vendors.yml
 - group: other
   href: https://artifacts.apis.io/shazam/capabilities/shazam-capability-edges.yml
   title: ''
@@ -186,7 +238,7 @@ common:
   type: Forums
   url: https://developer.apple.com/forums/tags/shazamkit
 created: '2024-01-01'
-description: Shazam is Apple's music recognition service that identifies songs from audio fingerprints. The Shazam API provides song recognition, music charts, and artist and track metadata retrieval. Originally launched in 2002 and acquired by Apple in 2018, Shazam processes over 1 billion song identifications per month. Official developer access is available via Apple's ShazamKit framework for iOS, macOS, tvOS, visionOS, watchOS, and Android. A third-party REST API is also available through RapidAPI for song detection, chart data, and artist lookups.
+description: Shazam, owned by Apple, offers a music recognition service that lets users identify songs playing around them by capturing short audio snippets. The platform provides access to song identification, detailed track metadata, artist information, lyrics, and music charts. It powers the popular Shazam app and integrates with Apple Music, enabling users to discover new music, explore popular charts, and save identified tracks to their libraries. The API supports developers in building music‑discovery experiences and accessing a vast catalog of songs and related data.red by Apple in 2018, Shazam processes over 1 billion song identifications per month. Official developer access is available via Apple's ShazamKit framework for iOS, macOS, tvOS, visionOS, watchOS, and Android. A third-party REST API is also available through RapidAPI for song detection, chart data, and artist lookups.
 examples:
 - key_count: 6
   name: Recognize Response
@@ -204,9 +256,45 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/shazam.png
 json_schemas:
+- name: Album
+  property_count: 3
+  slug: shazam-album
+- name: AlbumsResponse
+  property_count: 2
+  slug: shazam-albums-response
+- name: Artist
+  property_count: 4
+  slug: shazam-artist
+- name: ArtistSearchResponse
+  property_count: 1
+  slug: shazam-artist-search-response
+- name: ListeningCounterResponse
+  property_count: 2
+  slug: shazam-listening-counter-response
+- name: LocationsResponse
+  property_count: 2
+  slug: shazam-locations-response
+- name: PlaylistTracksResponse
+  property_count: 2
+  slug: shazam-playlist-tracks-response
+- name: RecognizeRequest
+  property_count: 5
+  slug: shazam-recognize-request
 - name: Shazam Recognize Request
   property_count: 5
   slug: shazam-recognize-request
+- name: RecognizeResponse
+  property_count: 6
+  slug: shazam-recognize-response
+- name: RelatedTracksResponse
+  property_count: 1
+  slug: shazam-related-tracks-response
+- name: Track
+  property_count: 11
+  slug: shazam-track
+- name: TrackSearchResponse
+  property_count: 1
+  slug: shazam-track-search-response
 - name: Shazam Track
   property_count: 10
   slug: shazam-track
@@ -223,15 +311,15 @@ network: true
 overview: 'Shazam publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Albums API, Artists API, Charts API, and 4 more. Tagged areas include Music, Audio Recognition, Song Identification, Charts, and Artists.
 
 
-  The Shazam catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Shazam catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Shazam''s developer surface includes authentication and 16 more developer resources.'
+  Shazam''s developer surface includes authentication and 26 more developer resources.'
 plans:
 - name: Shazam Plans Pricing
   plan_count: 7
   slug: shazam-plans-pricing
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 11
   name: Shazam Rate Limits
@@ -248,9 +336,21 @@ rules:
     info: 1
     warn: 4
   slug: shazam-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Shazam API Rules
+  rule_count: 64
+  severity_counts:
+    error: 62
+    hint: 0
+    info: 1
+    warn: 1
+  slug: shazam-rules
 score:
-  band: thin
-  composite: 38.9
+  band: developing
+  composite: 43.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -265,40 +365,42 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 39.12
+    base: 43.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.94
+    uncapped: 43.05
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 54.3
+    artifact_dirs: 29
+    catalog_earned: 69.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.8
+    catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.1
   facets:
     access_clarity: 31.9
-    contract_governance: 9.8
-    contract_quality: 60.3
-    developer_ergonomics: 38.1
+    contract_governance: 31.8
+    contract_quality: 66.9
+    developer_ergonomics: 37.2
     discoverability: 73.2
     operational_transparency: 11.9
   previous_composite: 38.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,10 +42,20 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/attotude/hosts/attotude-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/attotude-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/attotude/vendors/attotude-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/attotude-vendors.yml
 - group: company
   title: ''
   type: Website
@@ -57,6 +69,14 @@ common:
   title: ''
   type: DomainSecurity
   url: security/attotude-domain-security.yml
+coverage:
+  checked: '2026-12-08'
+  detail: Website returns a marketing page with no API documentation or machine‑readable contracts.
+  evidence:
+  - status: 200
+    url: https://www.attotude.com
+  reason: not-a-software-company
+  state: none
 created: '2026-07-17'
 description: AttoTude is a semiconductor and data-center infrastructure company building the first wired terahertz (THz) interconnect for AI and hyperscale networking. Its platform pairs the AttoEngine, an ASIC-based THz radio built on standard CMOS manufacturing, with AttoWire, a low-loss dielectric waveguide that carries 200/400/800 Gbit/s per lane over reaches up to roughly 40 meters, delivering the bandwidth density of optics without the cost, power, and complexity of photonics. Founded to relieve the interconnect bottleneck in everything-to-everything AI clusters, the company has raised roughly $143M across seed, Series A, Series B, and Series C rounds. This is a hardware company with no public API, developer portal, or SDK; the profile below is enriched only with the identity and domain-security facts the pipeline could verify.
 image: https://cdn.prod.website-files.com/67e0ba436e7ca5acbdf8446c/67e114edb3c238af42e5da0d_u2473256417_Create_a_waveform_shape_with_a_sinewaves_characte.avif
@@ -68,8 +88,8 @@ network: true
 overview: 'Attotude is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Semiconductors, Data Center, Interconnect, and Terahertz.
 
 
-  Attotude''s developer surface includes engineering blog and 2 more developer resources.'
-random_paper: 16
+  Attotude''s developer surface includes engineering blog and 4 more developer resources.'
+random_paper: 6
 score:
   band: minimal
   composite: 3.0
@@ -81,11 +101,11 @@ score:
       mean: 15.1
       score: 0.0
       weight: 0.15
-    base: 5.3
+    base: 5.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 3.04
+    uncapped: 3.02
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -96,19 +116,20 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 48.2
     operational_transparency: 0.0
   previous_composite: 3.0
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

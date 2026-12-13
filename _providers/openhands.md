@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-28'
+  score: 27.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 2
@@ -294,6 +296,34 @@ common:
   title: ''
   type: DataLicense
   url: data-license/openhands-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/openhands/SkillRefiner
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/openhands/OpenHands
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/openhands/software-agent-sdk
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/openhands/oss-agent-canvas
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/openhands/docs
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/openhands/skin-datadog-monitor
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/openhands/skin-linear-admin
 created: '2026-05-23'
 description: OpenHands (by All Hands AI, formerly OpenDevin) is an open-source autonomous coding agent platform. Ships as a Python Agent SDK, CLI, local GUI with a REST API, Docker images, and a hosted cloud at app.all-hands.dev plus a self-hosted Kubernetes Enterprise tier. Core code is MIT licensed at github.com/OpenHands/OpenHands with 75K+ stars.
 features:
@@ -332,12 +362,12 @@ overview: 'OpenHands publishes 1 API contract, indexed on the [APIs.io](https://
   The OpenHands catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  OpenHands'' developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, and 27 more developer resources.'
+  OpenHands'' developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, and 34 more developer resources.'
 plans:
 - name: OpenHands Plans Pricing
   plan_count: 1
   slug: openhands-plans-pricing
-random_paper: 24
+random_paper: 8
 rate_limits:
 - limit_count: 2
   name: OpenHands Rate Limits
@@ -357,7 +387,7 @@ rules:
   slug: openhands-rules
 score:
   band: developing
-  composite: 43.4
+  composite: 44.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -372,9 +402,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.79
+    base: 43.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.36
+    uncapped: 44.36
   coverage:
     artifact_dirs: 23
     catalog_earned: 35.5
@@ -382,12 +412,12 @@ score:
     catalog_gap: 79.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 31.9
     contract_governance: 13.6
     contract_quality: 58.9
-    developer_ergonomics: 57.1
+    developer_ergonomics: 62.1
     discoverability: 55.4
     operational_transparency: 23.8
   previous_composite: 43.4
@@ -404,8 +434,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

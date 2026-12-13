@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 62.9
-  scored_at: '2026-11-28'
+  score: 61.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.banksync.io
@@ -179,6 +181,11 @@ apis:
   slug: banksync-io-workspace-api
 artifact_total: 34
 common:
+- group: other
+  href: https://artifacts.apis.io/banksync-io/capabilities/banksync-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/banksync-io-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/banksync-io/rate-limits/banksync-io-rate-limits.yml
   title: ''
@@ -363,12 +370,12 @@ network: true
 overview: 'BankSync publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Account security API, Accounts API, API Keys API, and 23 more. Tagged areas include Finance, Banking, Automation, and Artificial Intelligence.
 
 
-  BankSync''s developer surface includes authentication, changelog, documentation, pricing, engineering blog, support, API reference, and 28 more developer resources.'
+  BankSync''s developer surface includes authentication, changelog, documentation, pricing, engineering blog, support, API reference, and 29 more developer resources.'
 plans:
 - name: BankSync Plans Pricing
   plan_count: 5
   slug: banksync-io-plans-pricing
-random_paper: 0
+random_paper: 26
 rate_limits:
 - limit_count: 7
   name: BankSync Rate Limits
@@ -380,7 +387,7 @@ scopes:
   summary_line: 34 scopes
 score:
   band: strong
-  composite: 65.5
+  composite: 64.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -395,25 +402,25 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 59.59
+    base: 58.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.49
+    uncapped: 64.23
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 59.0
     catalog_earned_first_party: 24.0
     catalog_gap: 56.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -1.3
   facets:
     access_clarity: 72.3
     contract_governance: 18.2
     contract_quality: 55.1
-    developer_ergonomics: 70.7
+    developer_ergonomics: 64.4
     discoverability: 66.7
     operational_transparency: 64.3
-  previous_composite: 64.2
+  previous_composite: 65.5
   provenance:
     conformance: first-party
     contracts:
@@ -429,8 +436,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 31.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

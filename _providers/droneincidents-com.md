@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: OpenAPI documented API for DroneLedger
@@ -132,7 +134,7 @@ overview: 'DroneLedger publishes 1 API contract, indexed on the [APIs.io](https:
 
 
   DroneLedger''s developer surface includes documentation, API reference, and 11 more developer resources.'
-random_paper: 15
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 67
@@ -163,9 +165,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 24.72
+    base: 24.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.34
+    uncapped: 23.26
   coverage:
     artifact_dirs: 14
     catalog_earned: 41.5
@@ -178,7 +180,7 @@ score:
     access_clarity: 8.5
     contract_governance: 18.2
     contract_quality: 39.3
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 76.7
     operational_transparency: 0.0
   previous_composite: 23.3
@@ -191,8 +193,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 8.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

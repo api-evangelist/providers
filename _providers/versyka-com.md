@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 23.0
-  scored_at: '2026-11-28'
+  score: 21.8
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: 'Docs: connect repos and configure migrations'
@@ -53,7 +55,7 @@ apis:
 - description: 'versyka-com API as documented publicly: 3 operations. Contract generated from the documentation by API Evangelist (2026-10-31); not the provider''s own document.'
   name: versyka-com API
   slug: versyka-com-api
-artifact_total: 11
+artifact_total: 10
 common:
 - group: design
   href: https://artifacts.apis.io/versyka-com/rules/versyka-com-rules.yml
@@ -225,7 +227,7 @@ overview: 'versyka-com is listed with 2 APIs on the [APIs.io](https://apis.io/) 
 
 
   versyka-com''s developer surface includes changelog, documentation, getting-started guide, pricing, and 26 more developer resources.'
-random_paper: 19
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -239,25 +241,20 @@ rules:
     info: 1
     warn: 1
   slug: versyka-com-rules
-scopes:
-- name: versyka-com Scopes
-  scope_count: 0
-  slug: versyka-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 39.0
+  composite: 37.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.88
+      contribution: 1.41
       facet: regulatory
       mean: 15.1
-      score: 34.3
+      score: 24.5
       weight: 0.15
-    base: 36.12
+    base: 35.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.0
+    uncapped: 37.39
   coverage:
     artifact_dirs: 33
     catalog_earned: 54.8
@@ -265,12 +262,12 @@ score:
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 24.6
-    developer_ergonomics: 28.6
+    developer_ergonomics: 27.9
     discoverability: 76.7
     operational_transparency: 28.6
   needs_work:
@@ -293,9 +290,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 24.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

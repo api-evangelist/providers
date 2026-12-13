@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-28'
+  score: 23.8
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Astra Pentest API as documented publicly: 12 operations. Contract generated from the documentation by API Evangelist (2026-10-18); not the provider''s own document.'
@@ -212,6 +214,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/getastra-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://getastra.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.getastra.com/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-10-18'
   detail: No machine‑readable OpenAPI, AsyncAPI, GraphQL or gRPC spec was found on the API host; attempts at common spec URLs returned 403 or 404.
@@ -248,12 +258,12 @@ overview: 'Astra Pentest is listed with 1 API on the [APIs.io](https://apis.io/)
   The Astra Pentest catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Astra Pentest''s developer surface includes authentication, getting-started guide, documentation, support, engineering blog, pricing, signup flow, and 27 more developer resources.'
+  Astra Pentest''s developer surface includes authentication, getting-started guide, documentation, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
 plans:
 - name: Astra Pentest Plans Pricing
   plan_count: 8
   slug: getastra-plans-pricing
-random_paper: 1
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -269,7 +279,7 @@ rules:
   slug: getastra-rules
 score:
   band: developing
-  composite: 45.9
+  composite: 47.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -278,9 +288,9 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 43.62
+    base: 44.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.92
+    uncapped: 46.98
   coverage:
     artifact_dirs: 25
     catalog_earned: 58.8
@@ -288,12 +298,12 @@ score:
     catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 76.6
     contract_governance: 35.6
     contract_quality: 22.4
-    developer_ergonomics: 40.5
+    developer_ergonomics: 45.8
     discoverability: 66.1
     operational_transparency: 28.6
   previous_composite: 45.9
@@ -317,8 +327,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

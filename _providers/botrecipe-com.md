@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-28'
+  score: 29.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -132,7 +134,17 @@ apis:
   description: The Top Up API from botrecipe-com — 1 operation(s) for top up.
   name: botrecipe-com Top Up API
   slug: botrecipe-com-top-up-api
-artifact_total: 23
+- baseURL: https://wake.cloudforbots.com
+  baseurl_source: declared
+  description: The Key API from botrecipe-com, for key.
+  name: botrecipe-com Key API
+  slug: botrecipe-com-key-api
+- baseURL: https://wake.cloudforbots.com
+  baseurl_source: declared
+  description: The Run API from botrecipe-com, for run.
+  name: botrecipe-com Run API
+  slug: botrecipe-com-run-api
+artifact_total: 24
 asyncapis:
 - description: ''
   name: Botrecipe Com Webhooks
@@ -247,7 +259,7 @@ modified: '2026-10-29'
 name: botrecipe-com
 nav: Providers
 network: true
-overview: 'botrecipe-com publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Agent Auth API, Board API, Comment API, and 11 more. Tagged areas include Company, Bot, Chatbots, Recipes, and Automation.
+overview: 'botrecipe-com publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Agent Auth API, Board API, Comment API, and 13 more. Tagged areas include Company, Bot, Chatbots, Recipes, and Automation.
 
 
   The botrecipe-com catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -258,7 +270,7 @@ plans:
 - name: botrecipe-com Plans Pricing
   plan_count: 6
   slug: botrecipe-com-plans-pricing
-random_paper: 21
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -272,21 +284,16 @@ rules:
     info: 1
     warn: 1
   slug: botrecipe-com-rules
-scopes:
-- name: botrecipe-com Scopes
-  scope_count: 0
-  slug: botrecipe-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 40.4
+  composite: 40.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.11
+      contribution: -1.36
       facet: regulatory
       mean: 17.9
-      score: 18.6
+      score: 8.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -294,9 +301,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.99
+    base: 42.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.39
+    uncapped: 39.96
   coverage:
     artifact_dirs: 26
     catalog_earned: 53.5
@@ -304,12 +311,12 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 44.9
-    developer_ergonomics: 33.3
+    contract_quality: 49.6
+    developer_ergonomics: 32.6
     discoverability: 75.0
     operational_transparency: 21.4
   needs_work:
@@ -323,9 +330,9 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 87.5
-      derived: 2
-      marker_coverage: 12.5
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
       total: 16
     mcp: first-party
     skills: unknown
@@ -334,9 +341,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 8.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -32,6 +32,11 @@ apis:
   slug: conveyancingfees-co-nz-mcp-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/conveyancingfees-co-nz/capabilities/conveyancingfees-co-nz-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/conveyancingfees-co-nz-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/conveyancingfees-co-nz/agentic-access/conveyancingfees-co-nz-agentic-access.yml
   title: ''
@@ -180,12 +185,12 @@ overview: 'Conveyancing Fees NZ publishes 1 API contract, indexed on the [APIs.i
   The Conveyancing Fees NZ catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Conveyancing Fees NZ''s developer surface includes authentication, support, and 25 more developer resources.'
+  Conveyancing Fees NZ''s developer surface includes authentication, support, and 26 more developer resources.'
 plans:
 - name: Conveyancing Fees NZ Plans Pricing
   plan_count: 0
   slug: conveyancingfees-co-nz-plans-pricing
-random_paper: 25
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Conveyancing Fees NZ Rate Limits

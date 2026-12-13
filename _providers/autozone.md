@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: AutoZone's e-commerce platform at autozone.com enables consumers and commercial customers to search the AutoZone parts catalog, check store inventory, place online orders for in-store pickup or delive
@@ -53,6 +55,26 @@ collections:
   name: AutoZone Pro Electronic Ordering API
   slug: open-autozonepro
 common:
+- group: design
+  href: https://artifacts.apis.io/autozone/conformance/autozone-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/autozone-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/autozone/llms/autozone-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/autozone-llms.txt
+- group: other
+  href: https://artifacts.apis.io/autozone/hosts/autozone-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/autozone-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/autozone/vendors/autozone-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/autozone-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/autozone/plans/autozone-plans-pricing.yml
   title: ''
@@ -93,6 +115,14 @@ common:
   title: ''
   type: About
   url: https://www.autozonepro.com/info/about/Electronic-Ordering.jsp
+coverage:
+  checked: '2026-12-08'
+  detail: No OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract was found on the provider’s API or docs hosts.
+  evidence:
+  - status: error
+    url: https://api.autozone.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-03-21'
 description: AutoZone is the nation's leading retailer and a leading distributor of automotive replacement parts and accessories with more than 7,000 stores across the Americas. AutoZone serves both do-it-yourself (DIY) customers and professional automotive service providers (DIFM) through retail stores, e-commerce, and electronic ordering integrations for commercial accounts via AutoZone Pro.
 features:
@@ -130,7 +160,7 @@ network: true
 overview: 'AutoZone publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Auto Parts, Automotive Retail, Automotive, Parts Distribution, and EDI.
 
 
-  AutoZone''s developer surface includes developer portal and 8 more developer resources.'
+  AutoZone''s developer surface includes developer portal and 12 more developer resources.'
 plans:
 - name: AutoZone Plans Pricing
   plan_count: 1
@@ -151,50 +181,52 @@ press:
 - date: ''
   title: 'AutoZone''s AI Strategy: Analysis of Dominance in ...'
   url: https://www.klover.ai/autozone-ai-strategy-analysis-of-dominance-in-automotive-parts-ai/
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 1
   name: AutoZone Rate Limits
   slug: autozone-rate-limits
 score:
   band: minimal
-  composite: 8.2
+  composite: 9.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.53
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 4.9
       weight: 0.15
-    base: 10.43
+    base: 10.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.16
+    uncapped: 9.4
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 22
     catalog_earned: 36.0
     catalog_earned_first_party: 0.0
     catalog_gap: 79.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 4.3
-    contract_governance: 0.0
+    contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 64.3
     operational_transparency: 9.5
   previous_composite: 8.2
-  provenance: null
+  provenance:
+    conformance: derived
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 4.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

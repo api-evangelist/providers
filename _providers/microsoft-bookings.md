@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-28'
+  score: 28.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 0
@@ -63,7 +65,42 @@ apis:
   description: The solutions.bookingCurrency API from Microsoft Bookings — 3 operation(s) for solutions.bookingcurrency.
   name: Microsoft Bookings Solutions.booking Currency API
   slug: microsoft-bookings-solutions-bookingcurrency-api
-artifact_total: 30
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Appointments API from Microsoft Bookings, for appointments.
+  name: Microsoft Bookings Appointments API
+  slug: microsoft-bookings-appointments-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The BookingBusinesses API from Microsoft Bookings, for bookingbusinesses.
+  name: Microsoft Bookings Booking Businesses API
+  slug: microsoft-bookings-bookingbusinesses-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Currencies API from Microsoft Bookings, for currencies.
+  name: Microsoft Bookings Currencies API
+  slug: microsoft-bookings-currencies-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Customers API from Microsoft Bookings, for customers.
+  name: Microsoft Bookings Customers API
+  slug: microsoft-bookings-customers-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The CustomQuestions API from Microsoft Bookings, for customquestions.
+  name: Microsoft Bookings Custom Questions API
+  slug: microsoft-bookings-customquestions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Services API from Microsoft Bookings, for services.
+  name: Microsoft Bookings Services API
+  slug: microsoft-bookings-services-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Staff Members API from Microsoft Bookings, for staff members.
+  name: Microsoft Bookings Staff Members API
+  slug: microsoft-bookings-staff-members-api
+artifact_total: 37
 collections:
 - collection_type: open
   name: Microsoft Bookings API (Microsoft Graph) Appointments API
@@ -90,6 +127,11 @@ collections:
   name: Microsoft Bookings API (Microsoft Graph)
   slug: open-microsoft-bookings
 common:
+- group: other
+  href: https://artifacts.apis.io/microsoft-bookings/capabilities/microsoft-bookings-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/microsoft-bookings-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/microsoft-bookings/rate-limits/microsoft-bookings-rate-limits.yml
   title: ''
@@ -365,18 +407,18 @@ modified: '2026-11-12'
 name: Microsoft Bookings
 nav: Providers
 network: true
-overview: 'Microsoft Bookings publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Solutions.booking Business API and Solutions.booking Currency API. Tagged areas include Booking, Scheduling, Appointments, Microsoft Graph, and Calendar.
+overview: 'Microsoft Bookings publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Solutions.booking Business API, Solutions.booking Currency API, Appointments API, and 6 more. Tagged areas include Booking, Scheduling, Appointments, Microsoft Graph, and Calendar.
 
 
   The Microsoft Bookings catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Microsoft Bookings'' developer surface includes changelog, engineering blog, getting-started guide, documentation, API reference, developer console, authentication, and 42 more developer resources.'
+  Microsoft Bookings'' developer surface includes changelog, engineering blog, getting-started guide, documentation, API reference, developer console, authentication, and 43 more developer resources.'
 plans:
 - name: Microsoft Bookings Plans Pricing
   plan_count: 0
   slug: microsoft-bookings-plans-pricing
-random_paper: 15
+random_paper: 11
 rate_limits:
 - limit_count: 1
   name: Microsoft Bookings Rate Limits
@@ -396,7 +438,7 @@ rules:
   slug: microsoft-bookings-rules
 score:
   band: strong
-  composite: 61.9
+  composite: 61.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -411,22 +453,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.54
+    base: 59.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.86
+    uncapped: 61.52
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 44.7
     contract_governance: 22.0
     contract_quality: 64.3
-    developer_ergonomics: 73.2
+    developer_ergonomics: 71.5
     discoverability: 85.7
     operational_transparency: 66.7
   previous_composite: 61.9
@@ -437,7 +479,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 22
+      total: 10
     mcp: derived
     skills: derived
   regulatory:
@@ -446,8 +488,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

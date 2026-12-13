@@ -1,16 +1,19 @@
 ---
 access_model:
   confidence: medium
-  label: Paid
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Paid (free trial) · Self-serve signup
+  onboarding: self-serve
   pricing: paid
   public: false
   source:
   - plans
   - authentication
   - security
-  trial: false
-  try_now: false
+  trial: true
+  try_now: true
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
@@ -20,6 +23,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -43,14 +48,9 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.1
-  scored_at: '2026-11-28'
-api_count: 8
+  scored_at: '2026-12-12'
+api_count: 7
 apis:
-- baseURL: https://api.earningscall.dev
-  baseurl_source: spec
-  description: Provides earnings call transcripts, audio, slide decks, and event data.
-  name: EarningsCall API
-  slug: earningscall-api
 - baseURL: https://api.earningscall.dev
   baseurl_source: declared
   description: The Audio API from EarningsCall — 1 operation(s) for audio.
@@ -86,7 +86,7 @@ apis:
   description: The Transcript API from EarningsCall — 1 operation(s) for transcript.
   name: EarningsCall Transcript API
   slug: earningscall-transcript-api
-artifact_total: 19
+artifact_total: 18
 asyncapis:
 - description: ''
   name: Earningscall Webhooks
@@ -257,7 +257,7 @@ coverage:
   reason: no-developer-program
   state: none
 created: '2026-10-16'
-description: EarningsCall provides a comprehensive API delivering real-time earnings call transcripts, audio, slide decks, and event data for over 9,000 public companies. Their platform aggregates clean JSON data, enabling developers to integrate earnings information into applications, models, and analytics. Features include searchable calendars, AI chat assistance, and multi‑platform mobile apps, all accessible via a straightforward REST API with generous rate limits and transparent pricing.
+description: EarningsCall provides a comprehensive API delivering real-time earnings call transcripts, audio, slide decks, and event data for over 9,000 public companies. Their platform aggregates clean JSON data, enabling developers to integrate earnings information into applications, models, and analytics. Features include searchable calendars, AI chat assistance, and multi‑platform mobile apps, all accessible via a straightforward REST API with generous rate limits and transparent pricing. A 7-day API free trial with 500 calls is available, no credit card required.
 finops:
 - has_sources: true
   method: derived
@@ -287,7 +287,7 @@ modified: '2026-10-16'
 name: EarningsCall
 nav: Providers
 network: true
-overview: 'EarningsCall is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including Audio API, Calendar API, and 6 more. Tagged areas include Company, Finance, Data, and Earnings.
+overview: 'EarningsCall is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Audio API, Calendar API, Events API, and 4 more. Tagged areas include Company, Finance, Data, and Earnings.
 
 
   The EarningsCall catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -296,12 +296,12 @@ overview: 'EarningsCall is listed with 8 APIs on the [APIs.io](https://apis.io/)
   EarningsCall''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, support, and 26 more developer resources.'
 plans:
 - name: EarningsCall Plans Pricing
-  plan_count: 4
+  plan_count: 5
   slug: earningscall-plans-pricing
 - name: EarningsCall Price Estimates
   plan_count: 0
   slug: earningscall-price-estimates
-random_paper: 19
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -317,7 +317,7 @@ rules:
   slug: earningscall-rules
 score:
   band: developing
-  composite: 47.2
+  composite: 46.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -326,23 +326,23 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 46.72
+    base: 46.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.24
+    uncapped: 46.92
   coverage:
     artifact_dirs: 30
-    catalog_earned: 61.2
+    catalog_earned: 66.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 53.9
+    catalog_gap: 48.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 28.0
-    developer_ergonomics: 64.3
-    discoverability: 60.7
+    contract_quality: 28.1
+    developer_ergonomics: 58.1
+    discoverability: 69.6
     operational_transparency: 11.9
   previous_composite: 47.2
   provenance:
@@ -359,8 +359,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

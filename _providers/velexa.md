@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API for Velexa platform (no public contract discovered)
@@ -128,7 +130,7 @@ overview: 'Velexa is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
 
 
   Velexa''s developer surface includes support and 8 more developer resources.'
-random_paper: 21
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -153,9 +155,9 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    base: 15.16
+    base: 15.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.63
+    uncapped: 13.61
   coverage:
     artifact_dirs: 15
     catalog_earned: 52.8
@@ -168,7 +170,7 @@ score:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 24.8
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 53.6
     operational_transparency: 0.0
   previous_composite: 13.6
@@ -186,8 +188,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

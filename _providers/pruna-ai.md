@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -57,16 +59,34 @@ apis:
   baseurl_source: declared
   description: Download generated content files
   name: Pruna AI Content Delivery API
+  phrasing_intents:
+  - id: downloadContent
+    intent: Download generated content
+    question: How do I download the image or video a generation created?
+  phrasing_ops: 1
   slug: pruna-ai-content-delivery-api
 - baseURL: https://api.pruna.ai
   baseurl_source: declared
   description: Upload files to be used as input for predictions
   name: Pruna AI File Management API
+  phrasing_intents:
+  - id: uploadFile
+    intent: Upload an image or video for predictions
+    question: How do I upload a photo or video so I can generate an image from it?
+  phrasing_ops: 1
   slug: pruna-ai-file-management-api
 - baseURL: https://api.pruna.ai
   baseurl_source: declared
   description: Core prediction workflow operations
   name: Pruna AI Predictions API
+  phrasing_intents:
+  - id: createPrediction
+    intent: Submit a content generation request
+    question: How do I generate an image or video with one of the AI models?
+  - id: getPredictionStatus
+    intent: Check a generation request's status
+    question: Has my image or video generation finished yet?
+  phrasing_ops: 2
   slug: pruna-ai-predictions-api
 artifact_total: 16
 collections:
@@ -242,6 +262,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/pruna-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/prunaai/pruna-skills
 created: '2026-07-17'
 description: 'Pruna AI builds Performance Models (P-Series) — optimized image and video generation models engineered to be faster, cheaper, and smaller than standard alternatives while keeping quality high. It ships three ways: a hosted HTTP API (P-API) that exposes ~20 models (text-to-image, image editing, upscaling, virtual try-on, text/image-to-video, avatar, animation and replacement, plus LoRA trainers) behind a single endpoint selected via a request header; an open-source Python optimization framework (pruna / pruna-pro) for caching, quantization, pruning, distillation and compilation of your own models; and hosted demos. The P-API uses apikey-header auth with an async submit/poll/download workflow and an optional synchronous mode. Pruna AI is a portfolio company of EQT Ventures.'
 finops:
@@ -264,12 +288,12 @@ overview: 'Pruna AI publishes 1 API contract, indexed on the [APIs.io](https://a
   The Pruna AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Pruna AI''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, support, and 28 more developer resources.'
+  Pruna AI''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, support, and 29 more developer resources.'
 plans:
 - name: Pruna AI Plans Pricing
   plan_count: 14
   slug: pruna-ai-plans-pricing
-random_paper: 17
+random_paper: 13
 rate_limits:
 - limit_count: 1
   name: Pruna AI Rate Limits
@@ -289,7 +313,7 @@ rules:
   slug: pruna-ai-rules
 score:
   band: strong
-  composite: 56.8
+  composite: 55.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -304,9 +328,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.62
+    base: 55.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.83
+    uncapped: 55.09
   coverage:
     artifact_dirs: 36
     catalog_earned: 64.5
@@ -314,12 +338,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 72.3
     contract_governance: 18.2
     contract_quality: 63.7
-    developer_ergonomics: 73.2
+    developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 23.8
   previous_composite: 56.8
@@ -339,8 +363,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

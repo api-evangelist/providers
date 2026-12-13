@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 65.9
-  scored_at: '2026-11-28'
+  score: 65.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 82
   human_in_the_loop: 0
@@ -653,6 +655,11 @@ asyncapis:
   name: Vaquill Ai Webhooks
   slug: vaquill-ai-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/vaquill-ai/capabilities/vaquill-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/vaquill-ai-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/vaquill-ai/finops/vaquill-ai-finops.yml
   title: ''
@@ -936,6 +943,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/vaquill-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vaquill-ai/vaquill-antigravity-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vaquill-ai/vaquill-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vaquill-ai/vaquill-mcp
 created: '2026-10-07'
 description: 'Vaquill AI is US primary law data infrastructure: a credit-metered Legal Data API over the US Code, the CFR, every state and territory statutory code, regulations, constitutions, court rules, session laws, agency guidance and executive orders (5M+ sections, 54 jurisdictions), a sibling India API over central and state legislation, a Legal Workspace API for driving matters, documents, drafting, review and compliance checks from your own backend, and a hosted MCP server (OAuth or API key) with a local uvx package and a Claude Code plugin. Three OpenAPI 3.1 documents are published on api.vaquill.ai, and the Open US Law corpus is released on GitHub under CC BY-NC 4.0.'
 finops:
@@ -1196,12 +1215,12 @@ overview: 'Vaquill AI publishes 3 API contracts, indexed on the [APIs.io](https:
   The Vaquill AI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Vaquill AI''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, pricing, and 53 more developer resources.'
+  Vaquill AI''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, pricing, and 57 more developer resources.'
 plans:
 - name: Vaquill AI Plans Pricing
   plan_count: 1
   slug: vaquill-ai-plans-pricing
-random_paper: 25
+random_paper: 5
 rate_limits:
 - limit_count: 2
   name: Vaquill AI Rate Limits
@@ -1229,7 +1248,7 @@ scopes:
   summary_line: 38 scopes
 score:
   band: exemplar
-  composite: 74.2
+  composite: 75.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1244,24 +1263,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 70.14
+    base: 71.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.2
+    uncapped: 75.77
   coverage:
-    artifact_dirs: 44
-    catalog_earned: 81.8
-    catalog_earned_first_party: 16.0
-    catalog_gap: 33.3
+    artifact_dirs: 45
+    catalog_earned: 85.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.9
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 76.2
-    developer_ergonomics: 73.2
+    contract_quality: 78.9
+    developer_ergonomics: 71.5
     discoverability: 90.0
-    operational_transparency: 76.2
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1269,14 +1288,14 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 74.2
+  previous_composite: 74.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 1
-      marker_coverage: 3.8
+      derived: 0
+      marker_coverage: 19.2
       total: 26
     mcp: first-party
     skills: derived
@@ -1286,8 +1305,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

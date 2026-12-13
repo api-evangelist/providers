@@ -1,13 +1,10 @@
 ---
 access_model:
   confidence: high
-  gated: none
-  gated_source:
-  - onboarding
-  label: Paid · Open access
-  onboarding: open
+  label: Paid
+  onboarding: unknown
   pricing: paid
-  public: true
+  public: false
   source:
   - plans
   - authentication
@@ -18,142 +15,82 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
-    agent_card: false
-    agent_skills: derived
-    agentic_access: false
+    agent_card: conformant
+    agent_skills: verified
+    agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
+    cli: na
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
-    error_semantics: documented
+    dynamic_client_registration: false
+    error_semantics: verified
     event_surface_described: verified
-    idempotency: documented
+    idempotency: false
     markdown_negotiation: na
-    mcp_server: verified
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: documented
-    operation_distinctiveness: na
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 57.0
-  scored_at: '2026-11-28'
-api_count: 3
+  score: 55.6
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 95
+  human_in_the_loop: 0
+  name: 1lookup.dev Agentic Access
+  operation_count: 96
+  slug: 1lookup-agentic-access
+  summary_line: 96 operations · 95 acting
+api_count: 1
 apis:
-- description: 'RESTful API over HTTPS covering all 1Lookup products (phone/email/IP validation, fraud, enrichment, B2B data, SEO intelligence). API-key Bearer auth (sk_live_ keys, organization-scoped), JSON bodies, '
-  name: 1Lookup REST API
-  slug: 1lookup-rest-api
-- description: First-party hosted/remote MCP connector with OAuth 2.1 auth (authorization code + PKCE, dynamic client registration, single `lookup` scope) exposing 5 tools (validate_phone, verify_email, ip_lookup, b
-  name: 1Lookup MCP Server
-  slug: 1lookup-mcp-server
-- description: Machine-readable content indexes (llms.txt and llms-full.txt) for AI and answer engines, indexing the free tools, every product page, the comparison pages and the key site sections.
-  name: 1Lookup LLMs Index
-  slug: 1lookup-llms-index
-artifact_total: 18
+- baseURL: https://api.1lookup.dev/v1
+  baseurl_source: declared
+  description: 'REST API where every lookup product (phone validation, email validation, IP intelligence, company firmographics, registry, web, SEO, social and media data) is a POST to /v1/{product-slug} with a JSON '
+  name: 1lookup.dev API
+  slug: 1lookup-api
+- description: Remote streamable-HTTP MCP server that gives AI assistants tools to validate phones, verify emails, look up IPs, run any catalog product by slug, search products, submit and poll bulk jobs and read th
+  name: 1lookup.dev MCP Server
+  slug: 1lookup-mcp
+artifact_total: 29
 asyncapis:
 - description: ''
   name: 1Lookup Webhooks
   slug: 1lookup-webhooks
 common:
-- group: start
-  title: ''
-  type: DeveloperPortal
-  url: https://app.1lookup.io/api
-- group: docs
-  title: ''
-  type: Documentation
-  url: https://app.1lookup.io/api
-- group: docs
-  title: ''
-  type: APIReference
-  url: https://app.1lookup.io/api#endpoints
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://app.1lookup.io/api#getting-started
 - group: company
   title: ''
   type: Website
-  url: https://www.1lookup.io
-- group: company
-  title: ''
-  type: Blog
-  url: https://www.1lookup.io/blog
-- group: operate
-  title: ''
-  type: Support
-  url: https://www.1lookup.io/contact
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://www.1lookup.io/pricing
-- group: start
-  title: ''
-  type: SignUp
-  url: https://app.1lookup.io/signup
-- group: start
-  title: ''
-  type: Login
-  url: https://app.1lookup.io/login
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.1lookup.io/terms
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.1lookup.io/privacy
-- group: operate
-  title: ''
-  type: FAQ
-  url: https://www.1lookup.io/faq
-- group: other
-  title: ''
-  type: Glossary
-  url: https://www.1lookup.io/glossary
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://linkedin.com/company/1lookup
-- group: company
-  title: ''
-  type: Twitter
-  url: https://x.com/1LookupApp
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/@1LookupApp
+  url: https://1lookup.dev
 - group: auth
-  href: https://artifacts.apis.io/1lookup/authentication/1lookup-authentication.yml
+  href: https://artifacts.apis.io/1lookup/well-known/1lookup-api-1lookup-dev-security.txt
   title: ''
-  type: Authentication
-  url: authentication/1lookup-authentication.yml
+  type: SecurityTxt
+  url: well-known/1lookup-api-1lookup-dev-security.txt
 - group: auth
-  href: https://artifacts.apis.io/1lookup/scopes/1lookup-scopes.yml
+  href: https://artifacts.apis.io/1lookup/well-known/1lookup-1lookup-dev-security.txt
   title: ''
-  type: OAuthScopes
-  url: scopes/1lookup-scopes.yml
-- group: design
-  href: https://artifacts.apis.io/1lookup/conventions/1lookup-conventions.yml
+  type: SecurityTxt
+  url: well-known/1lookup-1lookup-dev-security.txt
+- group: agent
+  href: https://artifacts.apis.io/1lookup/agentic-access/1lookup-agentic-access.yml
   title: ''
-  type: Conventions
-  url: conventions/1lookup-conventions.yml
-- group: design
-  href: https://artifacts.apis.io/1lookup/errors/1lookup-problem-types.yml
-  title: ''
-  type: ErrorCatalog
-  url: errors/1lookup-problem-types.yml
+  type: AgenticAccess
+  url: agentic-access/1lookup-agentic-access.yml
 - group: operate
   href: https://artifacts.apis.io/1lookup/rate-limits/1lookup-rate-limits.yml
   title: ''
@@ -165,78 +102,20 @@ common:
   type: Plans
   url: plans/1lookup-plans-pricing.yml
 - group: design
-  href: https://artifacts.apis.io/1lookup/lifecycle/1lookup-lifecycle.yml
+  href: https://artifacts.apis.io/1lookup/rules/1lookup-rules.yml
   title: ''
-  type: Lifecycle
-  url: lifecycle/1lookup-lifecycle.yml
+  type: Spectral
+  url: rules/1lookup-rules.yml
 - group: design
-  href: https://artifacts.apis.io/1lookup/conformance/1lookup-conformance.yml
+  href: https://artifacts.apis.io/1lookup/json-ld/1lookup-context.jsonld
   title: ''
-  type: Conformance
-  url: conformance/1lookup-conformance.yml
-- group: auth
-  title: ''
-  type: Compliance
-  url: https://www.1lookup.io/security
-- group: auth
-  href: https://artifacts.apis.io/1lookup/security/1lookup-trust-center.yml
-  title: ''
-  type: TrustCenter
-  url: security/1lookup-trust-center.yml
-- group: auth
-  title: ''
-  type: Security
-  url: https://www.1lookup.io/security
-- group: auth
-  href: https://artifacts.apis.io/1lookup/security/1lookup-vulnerability-disclosure.yml
-  title: ''
-  type: VulnerabilityDisclosure
-  url: security/1lookup-vulnerability-disclosure.yml
-- group: auth
-  href: https://artifacts.apis.io/1lookup/security/1lookup-domain-security.yml
-  title: ''
-  type: DomainSecurity
-  url: security/1lookup-domain-security.yml
-- group: agent
-  href: https://artifacts.apis.io/1lookup/well-known/1lookup-well-known.yml
-  title: ''
-  type: WellKnown
-  url: well-known/1lookup-well-known.yml
-- group: build
-  href: https://artifacts.apis.io/1lookup/packages/1lookup-packages.yml
-  title: ''
-  type: Packages
-  url: packages/1lookup-packages.yml
-- group: start
-  href: https://artifacts.apis.io/1lookup/sandbox/1lookup-sandbox.yml
-  title: ''
-  type: Sandbox
-  url: sandbox/1lookup-sandbox.yml
-- group: agent
-  href: https://artifacts.apis.io/1lookup/mcp/1lookup-mcp.yml
-  title: ''
-  type: MCPServer
-  url: mcp/1lookup-mcp.yml
-- group: build
-  href: https://artifacts.apis.io/1lookup/mcp/1lookup-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/1lookup-tool-crosswalk.yml
-- group: agent
-  href: https://artifacts.apis.io/1lookup/llms/1lookup-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/1lookup-llms.txt
-- group: agent
-  href: https://artifacts.apis.io/1lookup/skills/_index.yml
-  title: ''
-  type: AgentSkill
-  url: skills/_index.yml
+  type: JSONLD
+  url: json-ld/1lookup-context.jsonld
 - group: design
-  href: https://artifacts.apis.io/1lookup/conventions/1lookup-conventions.yml
+  href: https://artifacts.apis.io/1lookup/vocabulary/1lookup-vocabulary.yml
   title: ''
-  type: Idempotency
-  url: conventions/1lookup-conventions.yml
+  type: Vocabulary
+  url: vocabulary/1lookup-vocabulary.yml
 - group: design
   href: https://artifacts.apis.io/1lookup/asyncapi/1lookup-webhooks.yml
   title: ''
@@ -247,118 +126,271 @@ common:
   title: ''
   type: DataModel
   url: data-model/1lookup-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/1lookup/conventions/1lookup-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/1lookup-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/1lookup/sandbox/1lookup-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/1lookup-sandbox.yml
+- group: design
+  href: https://artifacts.apis.io/1lookup/errors/1lookup-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/1lookup-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/1lookup/errors/1lookup-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/1lookup-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/1lookup/conformance/1lookup-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/1lookup-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/1lookup/llms/1lookup-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/1lookup-llms.txt
+- group: other
+  href: https://artifacts.apis.io/1lookup/a2a/1lookup-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/1lookup-a2a.yml
 - group: build
-  href: https://artifacts.apis.io/1lookup/examples/1lookup-examples.yml
+  href: https://artifacts.apis.io/1lookup/mcp/1lookup-tool-crosswalk.yml
   title: ''
-  type: Examples
-  url: examples/1lookup-examples.yml
-- group: commercial
-  href: https://artifacts.apis.io/1lookup/terms/1lookup-terms-of-service.yml
+  type: ToolCrosswalk
+  url: mcp/1lookup-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/1lookup/mcp/1lookup-mcp.yml
   title: ''
-  type: UsageTerms
-  url: terms/1lookup-terms-of-service.yml
-- group: other
-  href: https://artifacts.apis.io/1lookup/privacy/1lookup-privacy-policy.yml
+  type: MCPServer
+  url: mcp/1lookup-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/1lookup/well-known/1lookup-security.txt
   title: ''
-  type: DataProcessing
-  url: privacy/1lookup-privacy-policy.yml
-- group: other
-  href: https://artifacts.apis.io/1lookup/compliance/1lookup-compliance.yml
+  type: SecurityTxt
+  url: well-known/1lookup-security.txt
+- group: auth
+  href: https://artifacts.apis.io/1lookup/well-known/1lookup-mcp-security.txt
   title: ''
-  type: Attestations
-  url: compliance/1lookup-compliance.yml
-- group: other
-  href: https://artifacts.apis.io/1lookup/eligibility/1lookup-eligibility.yml
+  type: SecurityTxt
+  url: well-known/1lookup-mcp-security.txt
+- group: auth
+  href: https://artifacts.apis.io/1lookup/well-known/1lookup-api-security.txt
   title: ''
-  type: Eligibility
-  url: eligibility/1lookup-eligibility.yml
+  type: SecurityTxt
+  url: well-known/1lookup-api-security.txt
+- group: agent
+  href: https://artifacts.apis.io/1lookup/well-known/1lookup-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/1lookup-well-known.yml
+- group: build
+  href: https://artifacts.apis.io/1lookup/integrations/1lookup-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/1lookup-integration-edges.yml
+- group: auth
+  href: https://artifacts.apis.io/1lookup/security/1lookup-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/1lookup-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/1lookup/security/1lookup-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/1lookup-domain-security.yml
+- group: auth
+  href: https://artifacts.apis.io/1lookup/authentication/1lookup-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/1lookup-authentication.yml
 - group: docs
-  href: https://artifacts.apis.io/1lookup/ai-preferences/1lookup-ai-preferences.yml
   title: ''
-  type: AIPreferences
-  url: ai-preferences/1lookup-ai-preferences.yml
+  type: Documentation
+  url: https://1lookup.dev/docs
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://1lookup.dev/docs/api
 - group: commercial
-  href: https://artifacts.apis.io/1lookup/data-license/1lookup-data-license.yml
   title: ''
-  type: DataLicense
-  url: data-license/1lookup-data-license.yml
+  type: Pricing
+  url: https://1lookup.dev/pricing
+- group: start
+  title: ''
+  type: SignUp
+  url: https://1lookup.dev/signup
+- group: start
+  title: ''
+  type: Login
+  url: https://1lookup.dev/login
+- group: operate
+  title: ''
+  type: Support
+  url: https://1lookup.dev/contact
+- group: company
+  title: ''
+  type: Blog
+  url: https://1lookup.dev/blog
+- group: operate
+  title: ''
+  type: FAQ
+  url: https://1lookup.dev/faq
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://1lookup.dev/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://1lookup.dev/privacy
+- group: auth
+  title: ''
+  type: Security
+  url: https://1lookup.dev/security
+- group: company
+  title: ''
+  type: About
+  url: https://1lookup.dev/about
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://1lookup.dev/.well-known/agent-skills/index.json
 created: '2026-08-08'
-description: 1Lookup is a self-serve data verification and enrichment platform for SMBs, exposing more than forty products through a single REST API and one universal credit balance. It validates phone numbers (line type, carrier, HLR reachability, number portability, DNC status, spam/scam reputation, fraud score), email addresses (syntax, MX, deliverability, disposable and role-based detection) and IP addresses (geolocation, VPN/proxy/Tor and datacenter detection), then extends into B2B company and contact data (firmographics, prospect and account search, contact append, skip trace), SEO and web intelligence (domain authority, backlinks, keyword metrics, audience reports, SERP and website scraping), social and media lookups, property data and audio transcription. The same engine powers a web dashboard with batch CSV validation, roughly twenty-five free rate-limited browser tools, and a first-party hosted MCP connector authorized with OAuth 2.1 that gives AI agents five of the core tools
-  without an API key.
+description: '1lookup.dev is a data lookup API for developers, operations teams and AI agents, operated by VOLODS LTD (England and Wales). Phone, email, IP, company and B2B, public registry, website and SEO, social and media lookups share one API key, one credit balance and one JSON response envelope: every product is a POST to https://api.1lookup.dev/v1/{product-slug}, with phone validation, email validation and company firmographics among them. Test keys return sample responses without spending credits, bulk CSV jobs and webhooks cover large lists, and a remote MCP server at https://mcp.1lookup.dev/mcp exposes the catalog to AI assistants via OAuth or an API key.'
 finops:
 - has_sources: true
   method: derived
-  name: 1Lookup Finops
+  name: 1lookup.dev Finops
   primary_unit: lookup credits
   service_category: ''
   slug: 1lookup-finops
   template: false
-image: https://www.1lookup.io/images/featured/pages/homepage.png
+image: https://1lookup.dev/og?title=1lookup.dev%3A+one+API+for+phone%2C+email%2C+IP+and+company+lookups
+json_schemas:
+- name: Account
+  property_count: 6
+  slug: 1lookup-account
+- name: EmailResult
+  property_count: 6
+  slug: 1lookup-email-result
+- name: Envelope
+  property_count: 3
+  slug: 1lookup-envelope
+- name: HlrResult
+  property_count: 6
+  slug: 1lookup-hlr-result
+- name: IpResult
+  property_count: 6
+  slug: 1lookup-ip-result
+- name: PhoneResult
+  property_count: 6
+  slug: 1lookup-phone-result
+- name: PhoneSpamResult
+  property_count: 6
+  slug: 1lookup-phone-spam-result
+jsonld:
+- class_count: 3
+  name: 1Lookup Context
+  property_count: 11
+  slug: 1lookup-context
 layout: provider
 mcp_servers:
-- description: ''
-  name: 1Lookup MCP Server
-  slug: mcp
-modified: '2026-08-14'
-name: 1Lookup
+- description: Remote MCP server at mcp.1lookup.dev over streamable HTTP requiring OAuth; 8 tools listed.
+  name: 1lookup.dev MCP Server
+  slug: 1lookup-dev-mcp-server
+modified: '2026-12-06'
+name: 1lookup.dev
 nav: Providers
 network: true
-overview: '1Lookup is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Phone Validation, Email Verification, IP Intelligence, Fraud and Risk, and Data Enrichment.
+overview: '1lookup.dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs. Tagged areas include Phone Validation, Email Verification, IP Intelligence, Data Enrichment, and Company Data.
 
 
-  The 1Lookup catalog on APIs.io includes 1 event-driven AsyncAPI specification.
+  The 1lookup.dev catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  1Lookup''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 40 more developer resources.'
+  1lookup.dev''s developer surface includes sandbox, authentication, documentation, API reference, pricing, signup flow, support, and 34 more developer resources.'
 plans:
-- name: 1Lookup Plans Pricing
+- name: 1lookup.dev Plans Pricing
   plan_count: 5
   slug: 1lookup-plans-pricing
-- name: 1Lookup Price Estimates
+- name: 1lookup.dev Price Estimates
   plan_count: 0
   slug: 1lookup-price-estimates
-random_paper: 13
+random_paper: 15
 rate_limits:
-- limit_count: 6
-  name: 1Lookup Rate Limits
+- limit_count: 2
+  name: 1lookup.dev Rate Limits
   slug: 1lookup-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: 1lookup.dev API Rules
+  rule_count: 61
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 1
+  slug: 1lookup-rules
 scopes:
-- name: 1Lookup Scopes
+- name: 1lookup.dev Scopes
   scope_count: 1
   slug: 1lookup-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 65.3
+  composite: 59.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 3.77
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 40.2
       weight: 0.15
-    base: 60.78
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.28
+    uncapped: 59.18
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 62.0
-    catalog_earned_first_party: 24.0
-    catalog_gap: 53.0
+    artifact_dirs: 45
+    catalog_earned: 79.2
+    catalog_earned_first_party: 20.0
+    catalog_gap: 35.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -6.1
   facets:
-    access_clarity: 100.0
-    contract_governance: 18.2
-    contract_quality: 45.3
-    developer_ergonomics: 66.1
-    discoverability: 81.7
-    operational_transparency: 45.2
+    access_clarity: 68.1
+    contract_governance: 22.0
+    contract_quality: 72.0
+    developer_ergonomics: 43.6
+    discoverability: 85.0
+    operational_transparency: 35.7
   previous_composite: 65.3
   provenance:
-    conformance: first-party
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 1
     mcp: first-party
     skills: derived
   regulatory:
@@ -366,53 +398,55 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 40.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/1lookup/1lookup-2026-08-17T080542.png
 security:
 - kind: authentication
-  name: 1Lookup Authentication
+  name: 1lookup.dev Authentication
   slug: 1lookup-authentication
-  summary_line: http/oauth2 · 2 schemes
+  summary_line: http · 1 scheme
 - kind: domain-security
-  name: 1Lookup Domain Security
+  name: 1lookup.dev Domain Security
   slug: 1lookup-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: 1Lookup Vulnerability Disclosure
+  name: 1lookup.dev Vulnerability Disclosure
   slug: 1lookup-vulnerability-disclosure
-  summary_line: Hackerone · contact published
+  summary_line: security.txt · contact published
 - kind: trust-center
-  name: 1Lookup Trust Center
+  name: 1lookup.dev Trust Center
   slug: 1lookup-trust-center
-  summary_line: trust center published
-skill_count: 4
+  summary_line: PCI DSS, GDPR
+skill_count: 6
 skills:
-- name: Clean a whole contact list with a bulk job
+- name: 1lookup-api
+  slug: 1lookup-api
+- name: clean-a-whole-contact-list-with-a-bulk-job
   slug: 1lookup-bulk-list-hygiene
-- name: Enrich a company domain into firmographics and reachable contacts
+- name: enrich-a-company-domain-into-firmographics-and-reachable-contact
   slug: 1lookup-enrich-company-and-contact
-- name: Run a bulk validation job safely, with idempotent retries and a signed callback
+- name: 1lookup-mcp
+  slug: 1lookup-mcp
+- name: run-a-bulk-validation-job-safely-with-idempotent-retries-and-a-s
   slug: 1lookup-run-a-safe-bulk-job
-- name: Validate a contact before you dial, text or email it
+- name: validate-a-contact-before-you-dial-text-or-email-it
   slug: 1lookup-validate-contact-before-outreach
 slug: 1lookup
 tags:
 - Phone Validation
 - Email Verification
 - IP Intelligence
-- Fraud and Risk
 - Data Enrichment
-- B2B contact & company data
-- SEO / web analytics
-- Audio Transcription
+- Company Data
+- Fraud and Risk
+- Public Registries
 - MCP / agent-native
 - REST API
-website: https://www.1lookup.io
+website: https://1lookup.dev
 ---

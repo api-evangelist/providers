@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -16,13 +16,14 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-28'
+  score: 38.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: wss://data.infoway.io/ws
@@ -281,7 +283,7 @@ plans:
 - name: Infoway Real-time Market Data API Price Estimates
   plan_count: 0
   slug: infoway-real-time-market-data-api-price-estimates
-random_paper: 11
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Infoway Real-time Market Data API Rate Limits
@@ -301,7 +303,7 @@ rules:
   slug: infoway-real-time-market-data-api-rules
 score:
   band: strong
-  composite: 57.8
+  composite: 58.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -310,9 +312,9 @@ score:
       mean: 20.6
       score: 23.1
       weight: 0.15
-    base: 57.39
+    base: 57.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.76
+    uncapped: 58.36
   coverage:
     artifact_dirs: 36
     catalog_earned: 56.5
@@ -320,14 +322,14 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 58.6
-    developer_ergonomics: 71.4
+    developer_ergonomics: 69.8
     discoverability: 75.0
-    operational_transparency: 16.7
+    operational_transparency: 23.8
   previous_composite: 57.8
   provenance:
     conformance: derived
@@ -344,8 +346,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

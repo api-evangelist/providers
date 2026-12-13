@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,74 +45,238 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-11-28'
+  score: 41.3
+  scored_at: '2026-12-12'
 api_count: 7
 apis:
 - baseURL: https://api.cybelangel.com
   baseurl_source: contract
   description: Manipulate ADM inventory assets and threats.
   name: CybelAngel ADM Inventory API
+  phrasing_intents:
+  - id: get-inventory-assets
+    intent: List all inventory assets
+    question: What assets does Asset Discovery and Monitoring know about?
+  - id: get-inventory-assets-hostnames
+    intent: List hostnames for IP assets
+    question: Which hostnames resolve to a given IP asset?
+  - id: get-inventory-threats-with-asset-info
+    intent: List threats on inventory assets
+    question: What threats are recorded against my inventory assets?
+  - id: put-inventory-assets-status
+    intent: Update inventory asset status
+    question: How do I mark several inventory assets as ignored?
+  - id: put-inventory-assets-threats-status
+    intent: Update inventory threat status
+    question: How do I mark a threat on an asset as resolved?
+  - id: get-organization-inventory-assets
+    intent: List an organization's inventory assets
+    question: What assets does a client organization have in its inventory?
+  - id: get-organization-inventory-assets-hostnames
+    intent: List an organization's IP hostnames
+    question: Which hostnames are mapped to a client organization's IP assets?
+  - id: get-organization-inventory-threats-with-asset-info
+    intent: List an organization's asset threats
+    question: What threats are recorded against a client organization's assets?
+  phrasing_ops: 10
   slug: cybelangel-adm-inventory-api
 - baseURL: https://api.cybelangel.com
   baseurl_source: contract
   description: Alerts
   name: CybelAngel Alerts API
+  phrasing_intents:
+  - id: alerts_search_alerts_alerts_get
+    intent: Search alerts
+    question: Which data breaches or credential leaks did my organization get alerted about?
+  - id: alerts_search_an_alert_alerts__alert_id__get
+    intent: Get an alert
+    question: What does a single alert contain?
+  - id: alerts_patch_an_alert_alerts__alert_id__customer_patch
+    intent: Assess an alert
+    question: How do I mark an alert as a real threat?
+  - id: alerts_get_alert_credentials_deprecated_alerts__alert_id__credentials_get
+    intent: Get leak credentials (deprecated)
+    question: Can I still use the deprecated leak credentials endpoint?
+  - id: alerts_get_alert_credentials_alerts__alert_id__leak_credentials_get
+    intent: Get leak credentials
+    question: What credentials were leaked in a data breach alert?
+  - id: alerts_get_codeshare_findings_alerts__alert_id__codeshare_findings_get
+    intent: Get code snippets from a codeshare alert
+    question: Where are the sensitive code snippets in a codeshare alert?
+  - id: alerts_get_alert_dns_screenshot_alerts__alert_id__dns_screenshot_get
+    intent: Get a website screenshot from a DNS alert
+    question: Can I see the website screenshot from a DNS alert?
+  - id: alerts_get_leak_credentials_leak_credentials_get
+    intent: List collected leak credentials
+    question: What credential leaks have we collected?
+  phrasing_ops: 8
   slug: cybelangel-alerts-api
 - baseURL: https://platform.cybelangel.com/api
   baseurl_source: declared
   description: Accessing the application assets
   name: CybelAngel Asset API
+  phrasing_intents:
+  - id: get-report-asset
+    intent: Download a report attachment
+    question: How do I download a screenshot or attachment from a report?
+  phrasing_ops: 1
   slug: cybelangel-asset-api
 - baseURL: https://api.cybelangel.com
   baseurl_source: contract
   description: Audit Logs Public API
   name: CybelAngel audit logs API
+  phrasing_intents:
+  - id: audit_logs_search_audit_logs__organization_id__audit_logs_get
+    intent: Search an organization's audit logs
+    question: Who changed a user's role in my organization?
+  phrasing_ops: 1
   slug: cybelangel-audit-logs-api
 - baseURL: https://platform.cybelangel.com/api
   baseurl_source: declared
   description: Credentials incident reports and credentials
   name: CybelAngel Credential watchlist API
+  phrasing_intents:
+  - id: get-reports-credentials-count
+    intent: Count credentials reports
+    question: How many credentials reports exist for a given email?
+  - id: get-credential-watchlist
+    intent: List monitored credentials
+    question: Which credentials are currently monitored for a user?
+  - id: get-volume-of-credentials
+    intent: Count monitored credentials
+    question: How many credentials are monitored for a user?
+  - id: get-export-credential-watchlist
+    intent: Export the credential watchlist
+    question: Can I download the credential watchlist as a CSV?
+  - id: update-status-of-credential
+    intent: Update credential watchlist status
+    question: How do I mark credentials as resolved?
+  phrasing_ops: 5
   slug: cybelangel-credential-watchlist-api
 - baseURL: https://platform.cybelangel.com/api
   baseurl_source: declared
   description: Domain Protection
   name: CybelAngel Domain watchlist API
+  phrasing_intents:
+  - id: get-domain-watchlist
+    intent: List monitored domains
+    question: Which domains are on my domain watchlist?
+  phrasing_ops: 1
   slug: cybelangel-domain-watchlist-api
 - baseURL: https://platform.cybelangel.com/api
   baseurl_source: declared
   description: Manipulate incident reports.
   name: CybelAngel Incident reports API
+  phrasing_intents:
+  - id: get-v2-reports
+    intent: List incident reports between two dates
+    question: Which dark web and data breach incident reports were sent between two dates?
+  - id: get-v2-reports-by-id
+    intent: Get an incident report by ID
+    question: How do I fetch one incident report by its ID?
+  - id: get-mirror-by-report-id
+    intent: Get mirror details of a report
+    question: Where can I see the Russian Market and Access to Cache mirror details for a report?
+  - id: get-mirror-csv-by-report-id
+    intent: Download mirror details as CSV
+    question: Can I get the mirror files for a report as a CSV?
+  - id: get-mirror-archive-by-report-id
+    intent: Download the mirror archive of a report
+    question: Can I download all mirror files for a report as an archive?
+  - id: update-report-status-by-report-id
+    intent: Update one report's status
+    question: How do I change the status of a single incident report?
+  - id: update-multiple-reports-statuses
+    intent: Update statuses of several reports at once
+    question: Can I update the status of many reports in one request?
+  - id: get-report-comments
+    intent: List comments on a report
+    question: What comments have been left on an incident report?
+  phrasing_ops: 12
   slug: cybelangel-incident-reports-api
 - baseURL: https://api.cybelangel.com
   baseurl_source: contract
   description: Manipulate keywords.
   name: CybelAngel Keywords API
+  phrasing_intents:
+  - id: get-keywords
+    intent: List my organization's keywords
+    question: Which keywords are in my organization?
+  - id: create-keywords
+    intent: Add keywords to my organization
+    question: How do I add keywords to my organization?
+  - id: update-keywords
+    intent: Update keywords in my organization
+    question: Can I edit keywords in my organization?
+  - id: update-keywords-status
+    intent: Deactivate keywords in my organization
+    question: How do I deactivate keywords in my organization?
+  - id: get-organization-keywords
+    intent: List keywords for a client organization
+    question: What keywords does one of my client organizations have?
+  - id: create-organization-keywords
+    intent: Add keywords to a client organization
+    question: How do I add keywords to one of my client organizations?
+  - id: delete-organization-keywords
+    intent: Delete keywords from a client organization
+    question: How do I remove keywords from a client organization?
+  - id: update-organization-keywords-status
+    intent: Deactivate keywords in a client organization
+    question: How do I deactivate keywords in a client organization?
+  phrasing_ops: 8
   slug: cybelangel-keywords-api
 - baseURL: https://platform.cybelangel.com/api
   baseurl_source: declared
   description: The Reports API from CybelAngel — 1 operation(s) for reports.
   name: CybelAngel Reports API
+  phrasing_intents:
+  - id: getReportPermissions
+    intent: List my report permissions
+    question: Which report permissions do I have?
+  phrasing_ops: 1
   slug: cybelangel-reports-api
 - baseURL: https://platform.cybelangel.com/api
   baseurl_source: declared
   description: Statistics on the reports, keywords, etc.
   name: CybelAngel Stats API
+  phrasing_intents:
+  - id: get-v2-stats-reports
+    intent: Get the volume of reports received
+    question: How many reports has CybelAngel received over a given period?
+  phrasing_ops: 1
   slug: cybelangel-stats-api
 - baseURL: https://api.cybelangel.com
   baseurl_source: contract
   description: Alerts - Stix
   name: CybelAngel Stix API
+  phrasing_intents:
+  - id: stix_search_stix_alerts_stix_alerts_get
+    intent: Search STIX 2.1 alerts
+    question: How do I get STIX 2.1 bundles of alerts from a stream?
+  phrasing_ops: 1
   slug: cybelangel-stix-api
 - baseURL: https://api.cybelangel.com
   baseurl_source: contract
   description: Fetch threat intelligence data from the CybelAngel platform.
   name: CybelAngel Threat Intelligence API
+  phrasing_intents:
+  - id: get-threat-intelligence-claimed-attacks
+    intent: List claimed attacks
+    question: Which threat actors have claimed attacks against my industry?
+  phrasing_ops: 1
   slug: cybelangel-threat-intelligence-api
 - baseURL: https://api.cybelangel.com
   baseurl_source: contract
   description: List workspaces.
   name: CybelAngel Workspaces API
+  phrasing_intents:
+  - id: get-workspaces
+    intent: List workspaces in my organization
+    question: Which workspaces exist in my organization?
+  - id: get-organization-workspaces
+    intent: List workspaces for one organization
+    question: What workspaces belong to a specific organization?
+  phrasing_ops: 2
   slug: cybelangel-workspaces-api
 artifact_total: 28
 common:
@@ -369,7 +535,7 @@ plans:
 - name: CybelAngel Plans Pricing
   plan_count: 0
   slug: cybelangel-plans-pricing
-random_paper: 6
+random_paper: 10
 rate_limits:
 - limit_count: 4
   name: CybelAngel Rate Limits
@@ -394,7 +560,7 @@ scopes:
   summary_line: 10 scopes · clientCredentials
 score:
   band: strong
-  composite: 64.4
+  composite: 64.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -409,9 +575,9 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 56.75
+    base: 56.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.43
+    uncapped: 64.13
   coverage:
     artifact_dirs: 37
     catalog_earned: 56.5
@@ -419,12 +585,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 51.1
     contract_governance: 31.8
     contract_quality: 62.6
-    developer_ergonomics: 62.5
+    developer_ergonomics: 61.0
     discoverability: 71.4
     operational_transparency: 57.1
   jurisdiction:
@@ -456,8 +622,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

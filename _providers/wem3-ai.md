@@ -1,0 +1,254 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: documented
+    agentic_access: derived
+    agentic_commerce: self
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: derived
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 24.0
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 5
+  human_in_the_loop: 0
+  name: WEM Agentic Access
+  operation_count: 13
+  slug: wem3-ai-agentic-access
+  summary_line: 13 operations · 5 acting
+api_count: 1
+apis:
+- baseURL: https://wem3.ai
+  baseurl_source: declared
+  description: The Agent API from WEM — 12 operation(s) for agent.
+  name: WEM Agent API
+  slug: wem3-ai-agent-api
+artifact_total: 6
+common:
+- group: other
+  href: https://artifacts.apis.io/wem3-ai/capabilities/wem3-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/wem3-ai-capability-edges.yml
+- group: agent
+  href: https://artifacts.apis.io/wem3-ai/agentic-access/wem3-ai-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/wem3-ai-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/wem3-ai/rules/wem3-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/wem3-ai-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/wem3-ai/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/wem3-ai/errors/wem3-ai-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/wem3-ai-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/wem3-ai/conformance/wem3-ai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/wem3-ai-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/wem3-ai/llms/wem3-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/wem3-ai-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/wem3-ai/mcp/wem3-ai-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/wem3-ai-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/wem3-ai/well-known/wem3-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/wem3-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/wem3-ai/hosts/wem3-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/wem3-ai-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/wem3-ai/vendors/wem3-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/wem3-ai-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://wem3.ai/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://wem3.ai/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://wem3.ai/press
+- group: company
+  title: ''
+  type: Blog
+  url: https://wem3.ai/blog
+- group: auth
+  href: https://artifacts.apis.io/wem3-ai/security/wem3-ai-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/wem3-ai-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://wem3.ai/
+created: '2026-11-28'
+description: WEM (wem3.ai) is a global marketplace brand for shopping and travel, allowing users to compare live shop prices across partner retailers via a free browser extension and web tools. It offers verified offer standards, price comparison, and travel booking features, funded by disclosed affiliate commissions, and is not related to Workforce Engagement Management software.
+image: https://wem3.ai/branding/png/wem-og-image.png
+layout: provider
+mcp_servers:
+- description: Remote MCP server at wem3.ai.
+  name: WEM MCP Server
+  slug: wem3-ai-mcp-yml
+modified: '2026-11-28'
+name: WEM
+nav: Providers
+network: true
+overview: 'WEM publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Agent API. Tagged areas include Shopping comparison, Affiliate Marketing, and Price Comparison.
+
+
+  The WEM catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  WEM''s developer surface includes engineering blog and 16 more developer resources.'
+random_paper: 11
+rules:
+- authorship: generated
+  effective_rule_count: 87
+  extends:
+  - spectral:oas
+  name: WEM API Rules
+  rule_count: 46
+  severity_counts:
+    error: 38
+    hint: 0
+    info: 3
+    warn: 5
+  slug: wem3-ai-rules
+score:
+  band: thin
+  composite: 28.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 26.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.27
+  coverage:
+    artifact_dirs: 17
+    catalog_earned: 36.5
+    catalog_earned_first_party: 0.0
+    catalog_gap: 78.5
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 2.4
+  facets:
+    access_clarity: 17.0
+    contract_governance: 18.2
+    contract_quality: 53.3
+    developer_ergonomics: 4.1
+    discoverability: 68.3
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 25.9
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 1
+    mcp: first-party
+    skills: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 12.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: true
+    score: 27.8
+security:
+- kind: domain-security
+  name: WEM Domain Security
+  slug: wem3-ai-domain-security
+  summary_line: TLSv1.3 · HSTS
+skill_count: 1
+skills:
+- name: wem3-ai-search-and-get-product
+  slug: wem3-ai-search-and-get-product
+slug: wem3-ai
+tags:
+- Shopping comparison
+- Affiliate Marketing
+- Price Comparison
+website: https://wem3.ai/
+---

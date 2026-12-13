@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,41 +11,47 @@ access_model:
   source:
   - plans
   - authentication
+  - scopes
+  - rate-limits
   - security
+  - sandbox
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
-    protected_resource_metadata: false
-    rate_limit_signal: false
+    protected_resource_metadata: verified
+    rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.8
-  scored_at: '2026-11-28'
+  score: 52.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -53,7 +59,7 @@ agentic_access:
   operation_count: 20
   slug: valotcg-agentic-access
   summary_line: 20 operations · 2 acting
-api_count: 1
+api_count: 3
 apis:
 - baseURL: https://api.valotcg.com
   baseurl_source: declared
@@ -85,8 +91,76 @@ apis:
   description: Credits used in the current month. Free; accepts an API key.
   name: Valo.Data Usage API
   slug: valotcg-usage-api
-artifact_total: 23
+- baseURL: https://api.valotcg.com
+  baseurl_source: declared
+  description: Questions answered with Valo.Data blocks. Billed per question, data included.
+  name: Valo.Data Answers API
+  slug: valotcg-answers-api
+- baseURL: https://api.valotcg.com
+  baseurl_source: declared
+  description: Card recognition from a photo. One scan per valid analysis; per page, one per card answered.
+  name: Valo.Data Scans API
+  slug: valotcg-scans-api
+- description: 'Remote Streamable HTTP MCP server listed in the official MCP registry as com.valotcg/valo-ia: read-only tools to identify cards, search the catalogue and read prices, histories, top movers and photo r'
+  name: Valo.IA MCP Server
+  slug: valotcg-mcp
+artifact_total: 35
 common:
+- group: other
+  href: https://artifacts.apis.io/valotcg/capabilities/valotcg-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/valotcg-capability-edges.yml
+- group: operate
+  href: https://artifacts.apis.io/valotcg/rate-limits/valotcg-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/valotcg-rate-limits.yml
+- group: operate
+  href: https://artifacts.apis.io/valotcg/changelog/valotcg-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/valotcg-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/valotcg/conventions/valotcg-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/valotcg-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/valotcg/sandbox/valotcg-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/valotcg-sandbox.yml
+- group: auth
+  href: https://artifacts.apis.io/valotcg/scopes/valotcg-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/valotcg-scopes.yml
+- group: design
+  href: https://artifacts.apis.io/valotcg/errors/valotcg-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/valotcg-error-codes.yml
+- group: agent
+  href: https://artifacts.apis.io/valotcg/well-known/valotcg-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/valotcg-well-known.yml
+- group: build
+  href: https://artifacts.apis.io/valotcg/integrations/valotcg-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/valotcg-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/valotcg/packages/valotcg-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/valotcg-packages.yml
+- group: build
+  href: https://artifacts.apis.io/valotcg/packages/valotcg-packages.yml
+  title: ''
+  type: Packages
+  url: packages/valotcg-packages.yml
 - group: agent
   href: https://artifacts.apis.io/valotcg/agentic-access/valotcg-agentic-access.yml
   title: ''
@@ -166,7 +240,7 @@ common:
 - group: start
   title: ''
   type: DeveloperPortal
-  url: https://api.valotcg.com\
+  url: https://valotcg.com/developers
 - group: auth
   href: https://artifacts.apis.io/valotcg/authentication/valotcg-authentication.yml
   title: ''
@@ -210,19 +284,40 @@ common:
   title: ''
   type: DataLicense
   url: data-license/valotcg-data-license.yml
-coverage:
-  detail: the company publishes developer documentation but serves no machine-readable contract from it
-  evidence:
-  - status: null
-    url: https://api.valotcg.com/mcp
-  - status: 200
-    url: https://valotcg.com/developers
-  reason: no-machine-readable-spec
-  state: unreadable
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://valotcg.com/developers/docs/reference
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://valotcg.com/developers/docs/changelog
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/valotcg
+- group: build
+  title: ''
+  type: Postman
+  url: https://www.postman.com/valotcg/valotcg
+- group: start
+  title: ''
+  type: SignUp
+  url: https://valotcg.com/developers/account
+- group: operate
+  title: ''
+  type: Support
+  url: mailto:contact@valotcg.com
 created: '2026-11-03'
-description: 'Valo.Data is a company surfaced via the API Evangelist harvest backlog (source: new-submission) and added to the network as a stub for full-pipeline profiling.'
+description: 'Valo.Data is the developer API of ValoTCG, a French trading card app: catalogue, current and historical prices (Cardmarket, US market, eBay sold, graded quotes) and listing prices for Pokemon, One Piece, Lorcana, Yu-Gi-Oh! and other TCGs, plus Valo.Vision card recognition from photos and Valo.IA price answers. All published contracts are read-only pricing-data APIs authenticated with Bearer API keys and billed in credits; a remote MCP server at api.valotcg.com/mcp exposes the same catalogue to agents. ValoTCG moves no money through the API; subscriptions are billed through Stripe outside it.'
 image: https://valotcg.com/og-valotcg.png
 json_schemas:
+- name: Body_create_page_scan_vision_v1_scans_multi_post
+  property_count: 3
+  slug: valotcg-body-create-page-scan-vision-v1-scans-multi-post
+- name: Body_create_scan_vision_v1_scans_post
+  property_count: 3
+  slug: valotcg-body-create-scan-vision-v1-scans-post
 - name: CardDetail
   property_count: 19
   slug: valotcg-card-detail
@@ -232,12 +327,24 @@ json_schemas:
 - name: GamesResponse
   property_count: 1
   slug: valotcg-games-response
+- name: IaAnswerRequest
+  property_count: 5
+  slug: valotcg-ia-answer-request
+- name: IaAnswer
+  property_count: 8
+  slug: valotcg-ia-answer
 - name: Page[EditionSummary]
   property_count: 2
   slug: valotcg-page-edition-summary
+- name: PageScanResult
+  property_count: 5
+  slug: valotcg-page-scan-result
 - name: PriceSummary
   property_count: 9
   slug: valotcg-price-summary
+- name: ScanResult
+  property_count: 8
+  slug: valotcg-scan-result
 - name: SealedDetail
   property_count: 15
   slug: valotcg-sealed-detail
@@ -256,45 +363,58 @@ jsonld:
   property_count: 121
   slug: valotcg-context
 layout: provider
-modified: '2026-11-03'
+mcp_servers:
+- description: Remote MCP server at api.valotcg.com over streamable HTTP requiring an API key; 19 tools listed.
+  name: Valo.IA MCP server
+  slug: valo-ia-mcp-server
+modified: '2026-12-07'
 name: Valo.Data
 nav: Providers
 network: true
-overview: 'Valo.Data publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Analysis API, Cards API, Editions API, and 3 more. Tagged areas include Trading Card Games, Pricing Data, and Vision.
+overview: 'Valo.Data publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Analysis API, Cards API, Editions API, and 6 more. Tagged areas include Trading Card Games, Pricing Data, Vision, MCP, and Card Recognition.
 
 
   The Valo.Data catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Valo.Data''s developer surface includes pricing, engineering blog, authentication, documentation, and 22 more developer resources.'
+  Valo.Data''s developer surface includes changelog, sandbox, pricing, engineering blog, authentication, documentation, API reference, and 36 more developer resources.'
 plans:
 - name: Valo.Data Plans Pricing
   plan_count: 4
   slug: valotcg-plans-pricing
 random_paper: 24
+rate_limits:
+- limit_count: 6
+  name: Valo.Data Rate Limits
+  slug: valotcg-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 108
+  effective_rule_count: 117
   extends:
   - spectral:oas
   name: Valo.Data API Rules
-  rule_count: 67
+  rule_count: 76
   severity_counts:
-    error: 63
+    error: 70
     hint: 0
     info: 1
-    warn: 3
+    warn: 5
   slug: valotcg-rules
+scopes:
+- name: Valo.Data Scopes
+  scope_count: 3
+  slug: valotcg-scopes
+  summary_line: 3 scopes
 score:
-  band: developing
-  composite: 44.9
+  band: exemplar
+  composite: 66.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: 1.99
       facet: regulatory
-      mean: 19.5
-      score: 17.0
+      mean: 15.1
+      score: 28.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -302,49 +422,49 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.03
+    base: 65.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.94
+    uncapped: 66.93
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 64.8
-    catalog_earned_first_party: 12.0
-    catalog_gap: 50.3
+    artifact_dirs: 36
+    catalog_earned: 89.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
-    access_clarity: 66.0
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 70.5
-    developer_ergonomics: 35.1
-    discoverability: 55.4
-    operational_transparency: 0.0
+    contract_quality: 84.2
+    developer_ergonomics: 62.2
+    discoverability: 80.0
+    operational_transparency: 47.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.9
+  previous_composite: 65.7
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 6
-    mcp: derived
+      marker_coverage: 100.0
+      total: 8
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
-    matched_via: tags
-    regime: Payments
-    regime_id: payments
-    score: 17.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 28.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -353,7 +473,7 @@ security:
 - kind: authentication
   name: Valo.Data Authentication
   slug: valotcg-authentication
-  summary_line: http · 1 scheme
+  summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
   name: Valo.Data Domain Security
   slug: valotcg-domain-security
@@ -369,5 +489,8 @@ tags:
 - Trading Card Games
 - Pricing Data
 - Vision
+- MCP
+- Card Recognition
+- Collectibles
 website: https://valotcg.com/developers
 ---

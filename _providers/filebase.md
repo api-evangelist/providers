@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -280,7 +282,7 @@ plans:
 - name: Filebase Plans Pricing
   plan_count: 3
   slug: filebase-plans-pricing
-random_paper: 21
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Filebase Rate Limits
@@ -314,9 +316,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.1
+    base: 35.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.75
+    uncapped: 33.67
   coverage:
     artifact_dirs: 22
     catalog_earned: 57.3
@@ -328,8 +330,8 @@ score:
   facets:
     access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 64.6
-    developer_ergonomics: 23.8
+    contract_quality: 64.7
+    developer_ergonomics: 23.3
     discoverability: 78.6
     operational_transparency: 16.7
   needs_work:
@@ -344,16 +346,16 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 7.7
-      total: 13
+      marker_coverage: 9.1
+      total: 11
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The Stwebapi API from HCLSoftware — 1 operation(s) for stwebapi.
@@ -167,7 +169,7 @@ plans:
 - name: HCLSoftware Plans Pricing
   plan_count: 0
   slug: hcl-software-plans-pricing
-random_paper: 9
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -183,14 +185,14 @@ rules:
   slug: hcl-software-rules
 score:
   band: emerging
-  composite: 25.7
+  composite: 14.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: -0.76
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 10.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -198,9 +200,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 26.07
+    base: 15.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.7
+    uncapped: 14.26
   coverage:
     artifact_dirs: 18
     catalog_earned: 36.5
@@ -208,12 +210,12 @@ score:
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -11.4
   facets:
-    access_clarity: 38.3
+    access_clarity: 12.8
     contract_governance: 31.8
     contract_quality: 11.7
-    developer_ergonomics: 26.2
+    developer_ergonomics: 0.0
     discoverability: 64.3
     operational_transparency: 0.0
   previous_composite: 25.7
@@ -234,10 +236,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 10.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 0.0

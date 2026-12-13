@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -37,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 47.9
-  scored_at: '2026-11-28'
+  score: 51.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 323
   human_in_the_loop: 9
@@ -54,7 +56,7 @@ agentic_access:
   operation_count: 597
   slug: flipdish-agentic-access
   summary_line: 597 operations · 323 acting · 9 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
@@ -1651,6 +1653,11 @@ apis:
   slug: flipdish-whitelabelcontactformtype-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
+  description: The WebOrderPage API from Flipdish — 1 operation(s) for weborderpage.
+  name: Flipdish Web Order Page API
+  slug: flipdish-weborderpage-api
+- baseURL: https://api.flipdish.co
+  baseurl_source: declared
   description: The App Store API from Flipdish — 2 operation(s) for app store.
   name: Flipdish App Store API
   phrasing_intents:
@@ -1917,7 +1924,7 @@ apis:
     question: How do I cancel a scheduled push notification?
   phrasing_ops: 4
   slug: flipdish-push-notifications-api
-artifact_total: 1122
+artifact_total: 1362
 collections:
 - collection_type: postman
   name: Flipdish API - Apps Accounts API
@@ -2460,6 +2467,177 @@ collections:
   name: Flipdish API - Apps Accounts WhiteLabelConfig API
   slug: open-flipdish-whitelabelconfig-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/flipdish/well-known/flipdish-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/flipdish-www-security.txt
+- group: design
+  href: https://artifacts.apis.io/flipdish/rules/flipdish-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/flipdish-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/flipdish/rules/flipdish-spectral-rules-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/flipdish-spectral-rules-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/flipdish/rules/flipdish-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/flipdish-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/flipdish/json-ld/flipdish-stores-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/flipdish-stores-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/flipdish/json-ld/flipdish-platform-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/flipdish-platform-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/flipdish/json-ld/flipdish-payments-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/flipdish-payments-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/flipdish/json-ld/flipdish-orders-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/flipdish-orders-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/flipdish/json-ld/flipdish-menus-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/flipdish-menus-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/flipdish/json-ld/flipdish-marketing-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/flipdish-marketing-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/flipdish/json-ld/flipdish-devices-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/flipdish-devices-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/flipdish/json-ld/flipdish-customers-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/flipdish-customers-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/flipdish/json-ld/flipdish-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/flipdish-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/flipdish/json-ld/flipdish-catalog-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/flipdish-catalog-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/flipdish/json-ld/flipdish-apps-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/flipdish-apps-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/flipdish/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/flipdish/data-model/flipdish-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/flipdish-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://flipdish.com/security
+- group: design
+  href: https://artifacts.apis.io/flipdish/errors/flipdish-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/flipdish-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/flipdish/conformance/flipdish-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/flipdish-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/flipdish/overlays/flipdish-accounts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/flipdish-accounts-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/flipdish/llms/flipdish-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/flipdish-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/flipdish/mcp/flipdish-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/flipdish-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/flipdish/well-known/flipdish-support-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/flipdish-support-security.txt
+- group: auth
+  href: https://artifacts.apis.io/flipdish/well-known/flipdish-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/flipdish-security.txt
+- group: auth
+  href: https://artifacts.apis.io/flipdish/well-known/flipdish-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/flipdish-help-security.txt
+- group: agent
+  href: https://artifacts.apis.io/flipdish/well-known/flipdish-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/flipdish-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/flipdish/hosts/flipdish-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/flipdish-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/flipdish/integrations/flipdish-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/flipdish-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/flipdish/vendors/flipdish-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/flipdish-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/flipdish/packages/flipdish-packages.yml
+  title: ''
+  type: Packages
+  url: packages/flipdish-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.flipdish.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.flipdish.com/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.flipdish.com/newsroom
+- group: auth
+  href: https://artifacts.apis.io/flipdish/security/flipdish-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/flipdish-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/flipdish/capabilities/flipdish-capability-edges.yml
   title: ''
@@ -2618,6 +2796,14 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/flipdishbytes/spectral-rules/blob/a7004f6615c93c9017c310e8e20543b1100cb602/.spectral.yaml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.flipdish.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://flipdish.com/.well-known/agent-skills/index.json
 created: '2026-06-02'
 description: Flipdish is an online ordering and branded-app platform that gives restaurants and takeaways their own websites, mobile apps, kiosks, and order-management tools to take direct, commission-friendly orders. For developers and integration partners, Flipdish exposes a REST API (Flipdish Open API v1.0, base URL https://api.flipdish.co) documented in its Developer Hub, covering stores, orders, menus, catalog, customers, vouchers and campaigns, payouts and payments, apps and channels, devices, and platform resources, plus webhook/event subscriptions. Authentication uses OAuth 2.0 (implicit grant for first-party portal apps; client-credentials for server-to-server App Store apps). A Swagger specification at https://api.flipdish.co/swagger/docs/v1.0 and pre-generated SDKs (C#, Java, PHP, JavaScript, TypeScript, plus a SignalR realtime client) are published from the flipdishbytes GitHub org.
 examples:
@@ -3768,6 +3954,711 @@ json_schemas:
 - name: UnRegisterCardReaderRequest
   property_count: 2
   slug: devices-un-register-card-reader-request
+- name: Accept
+  property_count: 1
+  slug: flipdish-accept
+- name: AccountDetailBase
+  property_count: 6
+  slug: flipdish-account-detail-base
+- name: AppConfigUpdateModel
+  property_count: 10
+  slug: flipdish-app-config-update-model
+- name: AppGeneralConfigModel
+  property_count: 15
+  slug: flipdish-app-general-config-model
+- name: AppStoreConfigModel
+  property_count: 15
+  slug: flipdish-app-store-config-model
+- name: BankAccountCreate
+  property_count: 15
+  slug: flipdish-bank-account-create
+- name: BankAccountDetailsUpdateRequest
+  property_count: 12
+  slug: flipdish-bank-account-details-update-request
+- name: BusinessHoursPeriodBase
+  property_count: 5
+  slug: flipdish-business-hours-period-base
+- name: CardReaderRegistrationRequest
+  property_count: 2
+  slug: flipdish-card-reader-registration-request
+- name: CatalogImage
+  property_count: 1
+  slug: flipdish-catalog-image
+- name: ChangePasswordModel
+  property_count: 2
+  slug: flipdish-change-password-model
+- name: ClientDeviceAssignEnrolledDevice
+  property_count: 2
+  slug: flipdish-client-device-assign-enrolled-device
+- name: ClientDeviceEnroll
+  property_count: 3
+  slug: flipdish-client-device-enroll
+- name: CreateAccountModel
+  property_count: 6
+  slug: flipdish-create-account-model
+- name: CreateAppParameters
+  property_count: 1
+  slug: flipdish-create-app-parameters
+- name: CreateAppStoreApp
+  property_count: 18
+  slug: flipdish-create-app-store-app
+- name: CreateBasicAccountModel
+  property_count: 2
+  slug: flipdish-create-basic-account-model
+- name: CreateFulfillmentStatesConfiguration
+  property_count: 5
+  slug: flipdish-create-fulfillment-states-configuration
+- name: CreateFullMenu
+  property_count: 8
+  slug: flipdish-create-full-menu
+- name: CreateLocation
+  property_count: 4
+  slug: flipdish-create-location
+- name: CreateMetafieldDefinition
+  property_count: 8
+  slug: flipdish-create-metafield-definition
+- name: CreatePayGreenConfigurationRequest
+  property_count: 4
+  slug: flipdish-create-pay-green-configuration-request
+- name: CreateTeammate
+  property_count: 5
+  slug: flipdish-create-teammate
+- name: CreateUserDeliveryLocationRequest
+  property_count: 8
+  slug: flipdish-create-user-delivery-location-request
+- name: CreateVoucher
+  property_count: 30
+  slug: flipdish-create-voucher
+- name: CspReportRequest
+  property_count: 1
+  slug: flipdish-csp-report-request
+- name: CustomerCreateModel
+  property_count: 4
+  slug: flipdish-customer-create-model
+- name: CustomerUpdateModel
+  property_count: 3
+  slug: flipdish-customer-update-model
+- name: DashboardEmbed
+  property_count: 1
+  slug: flipdish-dashboard-embed
+- name: DeliveryZoneBase
+  property_count: 4
+  slug: flipdish-delivery-zone-base
+- name: DriverLoginModel
+  property_count: 2
+  slug: flipdish-driver-login-model
+- name: DriverRequestLoginPinModel
+  property_count: 1
+  slug: flipdish-driver-request-login-pin-model
+- name: EmvTerminal
+  property_count: 6
+  slug: flipdish-emv-terminal
+- name: EventSearchResult
+  property_count: 142
+  slug: flipdish-event-search-result
+- name: FirebaseApp
+  property_count: 4
+  slug: flipdish-firebase-app
+- name: FulfillmentStatesConfiguration
+  property_count: 7
+  slug: flipdish-fulfillment-states-configuration
+- name: GeoPointRequest
+  property_count: 2
+  slug: flipdish-geo-point-request
+- name: GetReceiptByOrderIdQueryResponse
+  property_count: 10
+  slug: flipdish-get-receipt-by-order-id-query-response
+- name: GoogleAddress
+  property_count: 3
+  slug: flipdish-google-address
+- name: HttpPostedFileBase
+  property_count: 4
+  slug: flipdish-http-posted-file-base
+- name: HydraRegistrationRequest
+  property_count: 3
+  slug: flipdish-hydra-registration-request
+- name: IndexPageBase
+  property_count: 14
+  slug: flipdish-index-page-base
+- name: ItemNutritionInfoAddUpdateModel
+  property_count: 1
+  slug: flipdish-item-nutrition-info-add-update-model
+- name: ItemNutritionInfoV2AddUpdateModel
+  property_count: 1
+  slug: flipdish-item-nutrition-info-v2-add-update-model
+- name: KioskSettings
+  property_count: 2
+  slug: flipdish-kiosk-settings
+- name: Language
+  property_count: 4
+  slug: flipdish-language
+- name: LightspeedSettings
+  property_count: 23
+  slug: flipdish-lightspeed-settings
+- name: LoyaltyCampaignBase
+  property_count: 13
+  slug: flipdish-loyalty-campaign-base
+- name: MenuBase
+  property_count: 4
+  slug: flipdish-menu-base
+- name: MenuElementHide
+  property_count: 2
+  slug: flipdish-menu-element-hide
+- name: MenuItemOptionSetBase
+  property_count: 7
+  slug: flipdish-menu-item-option-set-base
+- name: MenuItemOptionSetItemBase
+  property_count: 8
+  slug: flipdish-menu-item-option-set-item-base
+- name: MenuObjectDisplayOrders
+  property_count: 1
+  slug: flipdish-menu-object-display-orders
+- name: MenuSectionAvailabilityBase
+  property_count: 1
+  slug: flipdish-menu-section-availability-base
+- name: MenuSectionBase
+  property_count: 8
+  slug: flipdish-menu-section-base
+- name: MenuSectionItemBase
+  property_count: 15
+  slug: flipdish-menu-section-item-base
+- name: MenuTaxRate
+  property_count: 3
+  slug: flipdish-menu-tax-rate
+- name: MenuZone
+  property_count: 7
+  slug: flipdish-menu-zone
+- name: Metadata
+  property_count: 3
+  slug: flipdish-metadata
+- name: OnboardingConfigUpdate
+  property_count: 3
+  slug: flipdish-onboarding-config-update
+- name: OnboardingItemUpdate
+  property_count: 1
+  slug: flipdish-onboarding-item-update
+- name: OrderDeliveryInformationBase
+  property_count: 7
+  slug: flipdish-order-delivery-information-base
+- name: OwnerEntityConfigurations
+  property_count: 1
+  slug: flipdish-owner-entity-configurations
+- name: PasswordResetModel
+  property_count: 5
+  slug: flipdish-password-reset-model
+- name: PayoutDetail
+  property_count: 14
+  slug: flipdish-payout-detail
+- name: PlayStoreConfigModel
+  property_count: 13
+  slug: flipdish-play-store-config-model
+- name: PreOrderConfig
+  property_count: 10
+  slug: flipdish-pre-order-config
+- name: ProcessPaymentIntentRequest
+  property_count: 1
+  slug: flipdish-process-payment-intent-request
+- name: PublishMenuChanges
+  property_count: 2
+  slug: flipdish-publish-menu-changes
+- name: Refund
+  property_count: 3
+  slug: flipdish-refund
+- name: Reject
+  property_count: 2
+  slug: flipdish-reject
+- name: Response
+  property_count: 1
+  slug: flipdish-response
+- name: RestApiArrayResult_Allergen
+  property_count: 1
+  slug: flipdish-rest-api-array-result-allergen
+- name: RestApiArrayResult_ApmCurrencyDataPoint
+  property_count: 1
+  slug: flipdish-rest-api-array-result-apm-currency-data-point
+- name: RestApiArrayResult_ApmDataPoint
+  property_count: 1
+  slug: flipdish-rest-api-array-result-apm-data-point
+- name: RestApiArrayResult_ApmHourlyDataPoint
+  property_count: 1
+  slug: flipdish-rest-api-array-result-apm-hourly-data-point
+- name: RestApiArrayResult_AppStoreAppConfigurationSummary
+  property_count: 1
+  slug: flipdish-rest-api-array-result-app-store-app-configuration-summary
+- name: RestApiArrayResult_AppStoreAppSummary
+  property_count: 1
+  slug: flipdish-rest-api-array-result-app-store-app-summary
+- name: RestApiArrayResult_Channel
+  property_count: 1
+  slug: flipdish-rest-api-array-result-channel
+- name: RestApiArrayResult_ClientDeviceSummary
+  property_count: 1
+  slug: flipdish-rest-api-array-result-client-device-summary
+- name: RestApiArrayResult_DeliveryZone
+  property_count: 1
+  slug: flipdish-rest-api-array-result-delivery-zone
+- name: RestApiArrayResult_EmvTerminalWithAssignments
+  property_count: 1
+  slug: flipdish-rest-api-array-result-emv-terminal-with-assignments
+- name: RestApiArrayResult_FulfillmentStatesConfigurationSummary
+  property_count: 1
+  slug: flipdish-rest-api-array-result-fulfillment-states-configuration-summary
+- name: RestApiArrayResult_HomeAction
+  property_count: 1
+  slug: flipdish-rest-api-array-result-home-action
+- name: RestApiArrayResult_KioskCashPaymentSettings
+  property_count: 1
+  slug: flipdish-rest-api-array-result-kiosk-cash-payment-settings
+- name: RestApiArrayResult_LocalisedTimeZone
+  property_count: 1
+  slug: flipdish-rest-api-array-result-localised-time-zone
+- name: RestApiArrayResult_LocationArea_Location
+  property_count: 1
+  slug: flipdish-rest-api-array-result-location-area-location
+- name: RestApiArrayResult_LoyaltyCampaign
+  property_count: 1
+  slug: flipdish-rest-api-array-result-loyalty-campaign
+- name: RestApiArrayResult_MenuItemOptionSetItem
+  property_count: 1
+  slug: flipdish-rest-api-array-result-menu-item-option-set-item
+- name: RestApiArrayResult_MenuItemOptionSet
+  property_count: 1
+  slug: flipdish-rest-api-array-result-menu-item-option-set
+- name: RestApiArrayResult_MenuSection
+  property_count: 1
+  slug: flipdish-rest-api-array-result-menu-section
+- name: RestApiArrayResult_MenuZone
+  property_count: 1
+  slug: flipdish-rest-api-array-result-menu-zone
+- name: RestApiArrayResult_PendingInvitation
+  property_count: 1
+  slug: flipdish-rest-api-array-result-pending-invitation
+- name: RestApiArrayResult_PendingMenuChangesSummaries
+  property_count: 1
+  slug: flipdish-rest-api-array-result-pending-menu-changes-summaries
+- name: RestApiArrayResult_ProcessingFeeConfig
+  property_count: 1
+  slug: flipdish-rest-api-array-result-processing-fee-config
+- name: RestApiArrayResult_RedeemInvitationResult
+  property_count: 1
+  slug: flipdish-rest-api-array-result-redeem-invitation-result
+- name: RestApiArrayResult_RestaurantVoucherEligibleStore
+  property_count: 1
+  slug: flipdish-rest-api-array-result-restaurant-voucher-eligible-store
+- name: RestApiArrayResult_RestaurantVoucherPayGreenConfiguration
+  property_count: 1
+  slug: flipdish-rest-api-array-result-restaurant-voucher-pay-green-configuration
+- name: RestApiArrayResult_RestaurantVoucherPayGreenConfigurationSummary
+  property_count: 1
+  slug: flipdish-rest-api-array-result-restaurant-voucher-pay-green-configuration-summary
+- name: RestApiArrayResult_RetentionCampaign
+  property_count: 1
+  slug: flipdish-rest-api-array-result-retention-campaign
+- name: RestApiArrayResult_SmsProviderCredential
+  property_count: 1
+  slug: flipdish-rest-api-array-result-sms-provider-credential
+- name: RestApiArrayResult_StoreChannelAssignment
+  property_count: 1
+  slug: flipdish-rest-api-array-result-store-channel-assignment
+- name: RestApiArrayResult_StoreListItem
+  property_count: 1
+  slug: flipdish-rest-api-array-result-store-list-item
+- name: RestApiArrayResult_StripeCustomConnectedAccount
+  property_count: 1
+  slug: flipdish-rest-api-array-result-stripe-custom-connected-account
+- name: RestApiArrayResult_SubscriptionSummary
+  property_count: 1
+  slug: flipdish-rest-api-array-result-subscription-summary
+- name: RestApiArrayResult_SupportedCountry
+  property_count: 1
+  slug: flipdish-rest-api-array-result-supported-country
+- name: RestApiArrayResult_Teammate
+  property_count: 1
+  slug: flipdish-rest-api-array-result-teammate
+- name: RestApiArrayResult_VoucherDataPoint
+  property_count: 1
+  slug: flipdish-rest-api-array-result-voucher-data-point
+- name: RestApiErrorResult
+  property_count: 4
+  slug: flipdish-rest-api-error-result
+- name: RestApiEventSearchPaginationResult
+  property_count: 4
+  slug: flipdish-rest-api-event-search-pagination-result
+- name: RestApiFinanceSearchPaginationResult_Invoice
+  property_count: 4
+  slug: flipdish-rest-api-finance-search-pagination-result-invoice
+- name: RestApiFinanceSearchPaginationResult_SubscriptionInvoice
+  property_count: 4
+  slug: flipdish-rest-api-finance-search-pagination-result-subscription-invoice
+- name: RestApiIntegerResult
+  property_count: 1
+  slug: flipdish-rest-api-integer-result
+- name: RestApiPaginationResult_App
+  property_count: 4
+  slug: flipdish-rest-api-pagination-result-app
+- name: RestApiPaginationResult_HydraDeviceDetails
+  property_count: 4
+  slug: flipdish-rest-api-pagination-result-hydra-device-details
+- name: RestApiPaginationResult_MetafieldDefinitionRecommendation
+  property_count: 4
+  slug: flipdish-rest-api-pagination-result-metafield-definition-recommendation
+- name: RestApiPaginationResult_MetafieldDefinition
+  property_count: 4
+  slug: flipdish-rest-api-pagination-result-metafield-definition
+- name: RestApiPaginationResult_Order
+  property_count: 4
+  slug: flipdish-rest-api-pagination-result-order
+- name: RestApiPaginationResult_OrderSummary
+  property_count: 4
+  slug: flipdish-rest-api-pagination-result-order-summary
+- name: RestApiPaginationResult_PayoutChargeback
+  property_count: 4
+  slug: flipdish-rest-api-pagination-result-payout-chargeback
+- name: RestApiPaginationResult_PayoutOrder
+  property_count: 4
+  slug: flipdish-rest-api-pagination-result-payout-order
+- name: RestApiPaginationResult_PayoutOtherCharge
+  property_count: 4
+  slug: flipdish-rest-api-pagination-result-payout-other-charge
+- name: RestApiPaginationResult_PayoutRefund
+  property_count: 4
+  slug: flipdish-rest-api-pagination-result-payout-refund
+- name: RestApiPaginationResult_PayoutReport3RefundedOrder
+  property_count: 4
+  slug: flipdish-rest-api-pagination-result-payout-report3-refunded-order
+- name: RestApiPaginationResult_Payout
+  property_count: 4
+  slug: flipdish-rest-api-pagination-result-payout
+- name: RestApiPaginationResult_PendingMenuChanges
+  property_count: 4
+  slug: flipdish-rest-api-pagination-result-pending-menu-changes
+- name: RestApiPaginationResult_PhoneCall
+  property_count: 4
+  slug: flipdish-rest-api-pagination-result-phone-call
+- name: RestApiPaginationResult_Restaurant
+  property_count: 4
+  slug: flipdish-rest-api-pagination-result-restaurant
+- name: RestApiPaginationResult_StoreGroupExtended
+  property_count: 4
+  slug: flipdish-rest-api-pagination-result-store-group-extended
+- name: RestApiPaginationResult_StoreGroup
+  property_count: 4
+  slug: flipdish-rest-api-pagination-result-store-group
+- name: RestApiPaginationResult_UserSearch
+  property_count: 4
+  slug: flipdish-rest-api-pagination-result-user-search
+- name: RestApiPaginationResult_VoucherSummary
+  property_count: 4
+  slug: flipdish-rest-api-pagination-result-voucher-summary
+- name: RestApiPaginationResult_WebhookLog
+  property_count: 4
+  slug: flipdish-rest-api-pagination-result-webhook-log
+- name: RestApiPaginationResult_WebhookSubscription
+  property_count: 4
+  slug: flipdish-rest-api-pagination-result-webhook-subscription
+- name: RestApiResult_AcceptInvitationResult
+  property_count: 1
+  slug: flipdish-rest-api-result-accept-invitation-result
+- name: RestApiResult_AddressFormResponse
+  property_count: 1
+  slug: flipdish-rest-api-result-address-form-response
+- name: RestApiResult_ApmStatistics
+  property_count: 1
+  slug: flipdish-rest-api-result-apm-statistics
+- name: RestApiResult_ApmStatus
+  property_count: 1
+  slug: flipdish-rest-api-result-apm-status
+- name: RestApiResult_AppChannelAssignment
+  property_count: 1
+  slug: flipdish-rest-api-result-app-channel-assignment
+- name: RestApiResult_AppGeneralConfigModel
+  property_count: 1
+  slug: flipdish-rest-api-result-app-general-config-model
+- name: RestApiResult_AppStoreAppConfiguration
+  property_count: 1
+  slug: flipdish-rest-api-result-app-store-app-configuration
+- name: RestApiResult_AppStoreAppEntitlements
+  property_count: 1
+  slug: flipdish-rest-api-result-app-store-app-entitlements
+- name: RestApiResult_AppStoreApp
+  property_count: 1
+  slug: flipdish-rest-api-result-app-store-app
+- name: RestApiResult_BankAccountDetail
+  property_count: 1
+  slug: flipdish-rest-api-result-bank-account-detail
+- name: RestApiResult_BluetoothTerminalStatus
+  property_count: 1
+  slug: flipdish-rest-api-result-bluetooth-terminal-status
+- name: RestApiResult_BuildResultModel
+  property_count: 1
+  slug: flipdish-rest-api-result-build-result-model
+- name: RestApiResult_Channel
+  property_count: 1
+  slug: flipdish-rest-api-result-channel
+- name: RestApiResult_ClientDeviceEnrollmentResult
+  property_count: 1
+  slug: flipdish-rest-api-result-client-device-enrollment-result
+- name: RestApiResult_ClientDevice
+  property_count: 1
+  slug: flipdish-rest-api-result-client-device
+- name: RestApiResult_CountryFormResponse
+  property_count: 1
+  slug: flipdish-rest-api-result-country-form-response
+- name: RestApiResult_CrossSellMenuItems
+  property_count: 1
+  slug: flipdish-rest-api-result-cross-sell-menu-items
+- name: RestApiResult_Customers
+  property_count: 1
+  slug: flipdish-rest-api-result-customers
+- name: RestApiResult_DeliveryZone
+  property_count: 1
+  slug: flipdish-rest-api-result-delivery-zone
+- name: RestApiResult_DnsRecordInformation
+  property_count: 1
+  slug: flipdish-rest-api-result-dns-record-information
+- name: RestApiResult_ExecuteConfigurationActionResult
+  property_count: 1
+  slug: flipdish-rest-api-result-execute-configuration-action-result
+- name: RestApiResult_FulfillmentStatesConfiguration
+  property_count: 1
+  slug: flipdish-rest-api-result-fulfillment-states-configuration
+- name: RestApiResult_HasPaymentMethodResponse
+  property_count: 1
+  slug: flipdish-rest-api-result-has-payment-method-response
+- name: RestApiResult_HomeStatistics
+  property_count: 1
+  slug: flipdish-rest-api-result-home-statistics
+- name: RestApiResult_IndexPageBase
+  property_count: 1
+  slug: flipdish-rest-api-result-index-page-base
+- name: RestApiResult_IndexPage
+  property_count: 1
+  slug: flipdish-rest-api-result-index-page
+- name: RestApiResult_IntercomUserHash
+  property_count: 1
+  slug: flipdish-rest-api-result-intercom-user-hash
+- name: RestApiResult_JobResponse
+  property_count: 1
+  slug: flipdish-rest-api-result-job-response
+- name: RestApiResult_KioskEntitlementsResult
+  property_count: 1
+  slug: flipdish-rest-api-result-kiosk-entitlements-result
+- name: RestApiResult_KioskIotConnectionParameters
+  property_count: 1
+  slug: flipdish-rest-api-result-kiosk-iot-connection-parameters
+- name: RestApiResult_LightspeedSettings
+  property_count: 1
+  slug: flipdish-rest-api-result-lightspeed-settings
+- name: RestApiResult_LocationArea_Location
+  property_count: 1
+  slug: flipdish-rest-api-result-location-area-location
+- name: RestApiResult_MappedLocation
+  property_count: 1
+  slug: flipdish-rest-api-result-mapped-location
+- name: RestApiResult_MenuItemOptionSetItem
+  property_count: 1
+  slug: flipdish-rest-api-result-menu-item-option-set-item
+- name: RestApiResult_MenuItemOptionSet
+  property_count: 1
+  slug: flipdish-rest-api-result-menu-item-option-set
+- name: RestApiResult_MenuNutritionInfoHeader
+  property_count: 1
+  slug: flipdish-rest-api-result-menu-nutrition-info-header
+- name: RestApiResult_MenuSectionAvailability
+  property_count: 1
+  slug: flipdish-rest-api-result-menu-section-availability
+- name: RestApiResult_MenuZone
+  property_count: 1
+  slug: flipdish-rest-api-result-menu-zone
+- name: RestApiResult_MetafieldDefinition
+  property_count: 1
+  slug: flipdish-rest-api-result-metafield-definition
+- name: RestApiResult_NutritionInfo
+  property_count: 1
+  slug: flipdish-rest-api-result-nutrition-info
+- name: RestApiResult_NutritionInfoV2
+  property_count: 1
+  slug: flipdish-rest-api-result-nutrition-info-v2
+- name: RestApiResult_OktaPortalFeatureFlag
+  property_count: 1
+  slug: flipdish-rest-api-result-okta-portal-feature-flag
+- name: RestApiResult_OrderBatchingConfiguration
+  property_count: 1
+  slug: flipdish-rest-api-result-order-batching-configuration
+- name: RestApiResult_OrderPaymentInformation
+  property_count: 1
+  slug: flipdish-rest-api-result-order-payment-information
+- name: RestApiResult_PayoutReport3Details
+  property_count: 1
+  slug: flipdish-rest-api-result-payout-report3-details
+- name: RestApiResult_PayoutReport3Overview
+  property_count: 1
+  slug: flipdish-rest-api-result-payout-report3-overview
+- name: RestApiResult_PayoutReport3PropertyDetails
+  property_count: 1
+  slug: flipdish-rest-api-result-payout-report3-property-details
+- name: RestApiResult_PayoutReport3StorePayouts
+  property_count: 1
+  slug: flipdish-rest-api-result-payout-report3-store-payouts
+- name: RestApiResult_RetentionCampaign
+  property_count: 1
+  slug: flipdish-rest-api-result-retention-campaign
+- name: RestApiResult_SmsProviderCredential
+  property_count: 1
+  slug: flipdish-rest-api-result-sms-provider-credential
+- name: RestApiResult_StoreChannelAssignment
+  property_count: 1
+  slug: flipdish-rest-api-result-store-channel-assignment
+- name: RestApiResult_StoreOrderCapacityConfig
+  property_count: 1
+  slug: flipdish-rest-api-result-store-order-capacity-config
+- name: RestApiResult_StripeConnectedAccount
+  property_count: 1
+  slug: flipdish-rest-api-result-stripe-connected-account
+- name: RestApiResult_StripeTerminalConnectionToken
+  property_count: 1
+  slug: flipdish-rest-api-result-stripe-terminal-connection-token
+- name: RestApiResult_StuartSettings
+  property_count: 1
+  slug: flipdish-rest-api-result-stuart-settings
+- name: RestApiResult_Subscription
+  property_count: 1
+  slug: flipdish-rest-api-result-subscription
+- name: RestApiResult_TelemetrySeriesResult
+  property_count: 1
+  slug: flipdish-rest-api-result-telemetry-series-result
+- name: RestApiResult_TipConfiguration
+  property_count: 1
+  slug: flipdish-rest-api-result-tip-configuration
+- name: RestApiResult_WebsiteImage
+  property_count: 1
+  slug: flipdish-rest-api-result-website-image
+- name: RestApiResult_WebsiteTestimonial
+  property_count: 1
+  slug: flipdish-rest-api-result-website-testimonial
+- name: RestApiResult_WhiteLabelConfigModel
+  property_count: 1
+  slug: flipdish-rest-api-result-white-label-config-model
+- name: RestApiStringArrayResult
+  property_count: 1
+  slug: flipdish-rest-api-string-array-result
+- name: RestApiStringResult
+  property_count: 1
+  slug: flipdish-rest-api-string-result
+- name: RetentionCampaignBase
+  property_count: 12
+  slug: flipdish-retention-campaign-base
+- name: SendUserPushNotificationRequest
+  property_count: 2
+  slug: flipdish-send-user-push-notification-request
+- name: SendUserSmsRequest
+  property_count: 3
+  slug: flipdish-send-user-sms-request
+- name: ServiceCharge
+  property_count: 6
+  slug: flipdish-service-charge
+- name: SetOrderBatchingConfiguration
+  property_count: 2
+  slug: flipdish-set-order-batching-configuration
+- name: SetUserDeliveryLocationCoordinatesRequest
+  property_count: 2
+  slug: flipdish-set-user-delivery-location-coordinates-request
+- name: SetUserDeliveryLocationFieldRequest
+  property_count: 2
+  slug: flipdish-set-user-delivery-location-field-request
+- name: SetVoucherValidityPeriodsSimplifiedRequest
+  property_count: 3
+  slug: flipdish-set-voucher-validity-periods-simplified-request
+- name: SmsProviderCredential
+  property_count: 6
+  slug: flipdish-sms-provider-credential
+- name: SmsProviderCredentialUpdateRequest
+  property_count: 3
+  slug: flipdish-sms-provider-credential-update-request
+- name: StoreAddressBase
+  property_count: 8
+  slug: flipdish-store-address-base
+- name: StoreAddressForm
+  property_count: 2
+  slug: flipdish-store-address-form
+- name: StoreBase
+  property_count: 31
+  slug: flipdish-store-base
+- name: StoreCollectionSettings
+  property_count: 6
+  slug: flipdish-store-collection-settings
+- name: StoreFeeConfig
+  property_count: 53
+  slug: flipdish-store-fee-config
+- name: StoreGroupBase
+  property_count: 2
+  slug: flipdish-store-group-base
+- name: StoreOrderCapacityConfigEditModel
+  property_count: 1
+  slug: flipdish-store-order-capacity-config-edit-model
+- name: StripeAccountLinkRequest
+  property_count: 4
+  slug: flipdish-stripe-account-link-request
+- name: StuartSettings
+  property_count: 10
+  slug: flipdish-stuart-settings
+- name: TeammateBase
+  property_count: 4
+  slug: flipdish-teammate-base
+- name: TelemetrySeriesQueryParameters
+  property_count: 4
+  slug: flipdish-telemetry-series-query-parameters
+- name: TelephonyConfig
+  property_count: 10
+  slug: flipdish-telephony-config
+- name: UnRegisterCardReaderRequest
+  property_count: 2
+  slug: flipdish-un-register-card-reader-request
+- name: UpdateAppStoreAppConfiguration
+  property_count: 3
+  slug: flipdish-update-app-store-app-configuration
+- name: UpdateAppStoreAppExternalProduct
+  property_count: 1
+  slug: flipdish-update-app-store-app-external-product
+- name: UpdateAppStoreApp
+  property_count: 18
+  slug: flipdish-update-app-store-app
+- name: UpdateDriverNotificationToken
+  property_count: 1
+  slug: flipdish-update-driver-notification-token
+- name: UpdateDriverProfileModel
+  property_count: 1
+  slug: flipdish-update-driver-profile-model
+- name: UpdateFulfillmentStatesConfiguration
+  property_count: 6
+  slug: flipdish-update-fulfillment-states-configuration
+- name: UpdateMetafieldDefinition
+  property_count: 3
+  slug: flipdish-update-metafield-definition
+- name: UpdatePayGreenConfigurationRequest
+  property_count: 2
+  slug: flipdish-update-pay-green-configuration-request
+- name: UpdateStorePayGreenConfigurationRequest
+  property_count: 2
+  slug: flipdish-update-store-pay-green-configuration-request
+- name: UpdateTipConfiguration
+  property_count: 6
+  slug: flipdish-update-tip-configuration
+- name: UpdateVoucher
+  property_count: 28
+  slug: flipdish-update-voucher
+- name: UpdateVoucherUsage
+  property_count: 3
+  slug: flipdish-update-voucher-usage
+- name: WebhookEventSample
+  property_count: 3
+  slug: flipdish-webhook-event-sample
+- name: WebhookSubscription
+  property_count: 7
+  slug: flipdish-webhook-subscription
+- name: WebsiteTestimonialBase
+  property_count: 2
+  slug: flipdish-website-testimonial-base
 - name: CampaignStatistics
   property_count: 5
   slug: marketing-campaign-statistics
@@ -5143,6 +6034,10 @@ jsonld:
   name: Flipdish Catalog Context
   property_count: 33
   slug: flipdish-catalog-context
+- class_count: 120
+  name: Flipdish Context
+  property_count: 266
+  slug: flipdish-context
 - class_count: 30
   name: Flipdish Customers Context
   property_count: 214
@@ -5184,13 +6079,13 @@ modified: '2026-06-02'
 name: Flipdish
 nav: Providers
 network: true
-overview: 'Flipdish publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 86 APIs, including Accounts API, Address API, Apm API, and 83 more. Tagged areas include Restaurant, Online Ordering, Mobile App, Point-of-Sale, and Order.
+overview: 'Flipdish publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 87 APIs, including Accounts API, Address API, Apm API, and 84 more. Tagged areas include Restaurant, Online Ordering, Mobile App, Point-of-Sale, and Order.
 
 
-  The Flipdish catalog on APIs.io includes 10 JSON-LD contexts and 3 Spectral governance rulesets.
+  The Flipdish catalog on APIs.io includes 11 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Flipdish''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, support, and 30 more developer resources.'
+  Flipdish''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, support, and 67 more developer resources.'
 plans:
 - name: Flipdish Plans Pricing
   plan_count: 1
@@ -5198,7 +6093,7 @@ plans:
 - name: Flipdish Price Estimates
   plan_count: 0
   slug: flipdish-price-estimates
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 2
   name: Flipdish Rate Limits
@@ -5246,15 +6141,15 @@ scopes:
   slug: flipdish-scopes
   summary_line: 1 scope · implicit/clientCredentials
 score:
-  band: developing
-  composite: 46.2
+  band: strong
+  composite: 59.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.1
+      contribution: 2.03
       facet: regulatory
       mean: 19.5
-      score: 18.8
+      score: 33.0
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -5262,48 +6157,54 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 44.83
+    base: 56.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.24
+    uncapped: 59.54
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 70.0
+    artifact_dirs: 41
+    catalog_earned: 79.0
     catalog_earned_first_party: 8.0
-    catalog_gap: 45.0
+    catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 12.6
   facets:
-    access_clarity: 42.6
-    contract_governance: 27.3
-    contract_quality: 57.2
-    developer_ergonomics: 50.0
-    discoverability: 75.0
-    operational_transparency: 9.5
+    access_clarity: 51.1
+    contract_governance: 45.5
+    contract_quality: 68.8
+    developer_ergonomics: 50.6
+    discoverability: 86.7
+    operational_transparency: 33.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.2
+  previous_composite: 46.9
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 181
+      marker_coverage: 96.6
+      total: 87
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 18.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 33.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 22.2
@@ -5317,6 +6218,16 @@ security:
   name: Flipdish Domain Security
   slug: flipdish-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Flipdish Vulnerability Disclosure
+  slug: flipdish-vulnerability-disclosure
+  summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: flipdish-accept-and-dispatch-order
+  slug: flipdish-accept-and-dispatch-order
+- name: flipdish-manage-webhook-subscription
+  slug: flipdish-manage-webhook-subscription
 slug: flipdish
 tags:
 - Restaurant

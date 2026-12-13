@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -214,7 +216,7 @@ overview: 'Mukuru is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
 
   Mukuru''s developer surface includes signup flow, engineering blog, legal docs, GitHub presence, YouTube channel, and 33 more developer resources.'
-random_paper: 5
+random_paper: 9
 score:
   band: emerging
   composite: 12.4
@@ -226,9 +228,9 @@ score:
       mean: 19.5
       score: 8.9
       weight: 0.15
-    base: 14.01
+    base: 13.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.42
+    uncapped: 12.4
   coverage:
     artifact_dirs: 10
     catalog_earned: 27.0
@@ -241,7 +243,7 @@ score:
     access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 57.1
     operational_transparency: 14.3
   jurisdiction:
@@ -259,8 +261,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 8.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

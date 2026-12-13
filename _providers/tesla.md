@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,16 +33,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-28'
+  score: 25.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 54
   human_in_the_loop: 14
@@ -154,7 +156,7 @@ apis:
     question: Which doors are open on one of my vehicles?
   phrasing_ops: 11
   slug: tesla-vehicles-api
-artifact_total: 20
+artifact_total: 38
 collections:
 - collection_type: open
   name: Tesla Authentication API
@@ -169,6 +171,81 @@ collections:
   name: Tesla Authentication Vehicles API
   slug: open-tesla-vehicles-api
 common:
+- group: design
+  href: https://artifacts.apis.io/tesla/rules/tesla-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tesla-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tesla/rules/tesla-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tesla-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tesla/json-ld/tesla-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/tesla-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/tesla/vocabulary/tesla-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/tesla-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/tesla/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/tesla/data-model/tesla-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/tesla-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/tesla/security/tesla-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/tesla-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/tesla/conformance/tesla-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/tesla-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/tesla/overlays/tesla-authentication-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/tesla-authentication-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/tesla/llms/tesla-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/tesla-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/tesla/well-known/tesla-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/tesla-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/tesla/hosts/tesla-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tesla-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/tesla/integrations/tesla-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/tesla-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/tesla/vendors/tesla-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/tesla-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/tesla/packages/tesla-packages.yml
+  title: ''
+  type: Packages
+  url: packages/tesla-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/tesla/plans/tesla-plans-pricing.yml
   title: ''
@@ -260,6 +337,14 @@ common:
   title: ''
   type: LlmsText
   url: https://tesla-api.timdorr.com/llms.txt
+coverage:
+  checked: '2026-12-11'
+  detail: Developer portal pages are blocked by bot protection, preventing machine-readable access.
+  evidence:
+  - status: 403
+    url: https://developer.tesla.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2025-02-25'
 description: Tesla, Inc. is an American electric vehicle and clean energy company founded in 2003. Tesla offers the Fleet API for partners to access Tesla vehicles and energy devices with owner-granted permissions, covering vehicle telemetry, remote commands, charging management, energy site management, and fleet management capabilities.
 examples:
@@ -275,9 +360,57 @@ finops:
   slug: tesla-finops
   template: true
 json_schemas:
+- name: Adjust Volume request
+  property_count: 1
+  slug: tesla-adjust-volume-request
+- name: Climate Settings response
+  property_count: 1
+  slug: tesla-climate-settings-response
+- name: CommandResponse
+  property_count: 1
+  slug: tesla-command-response
+- name: Get an Access Token request
+  property_count: 6
+  slug: tesla-create-access-token-request
+- name: Get an Access Token response
+  property_count: 5
+  slug: tesla-create-access-token-response
+- name: Driving and Position response
+  property_count: 1
+  slug: tesla-drive-state-response
+- name: List all Vehicles response
+  property_count: 2
+  slug: tesla-get-vehicles-response
+- name: Mobile Access response
+  property_count: 1
+  slug: tesla-mobile-access-response
+- name: Move Panoramic Roof
+  property_count: 2
+  slug: tesla-move-pano-roof-request
+- name: Navigation Request request
+  property_count: 4
+  slug: tesla-navigation-request-request
+- name: NearbyChargerResponse
+  property_count: 1
+  slug: tesla-nearby-charger-response
+- name: Remote Auto Seat Climate
+  property_count: 2
+  slug: tesla-remote-auto-seat-climate-request
+- name: Scheduled Departure Request
+  property_count: 7
+  slug: tesla-scheduled-departure-request
+- name: Share request (v10 only)
+  property_count: 4
+  slug: tesla-share-request
+- name: Vehicle Data Response
+  property_count: 1
+  slug: tesla-vehicle-data-response
 - name: Tesla Vehicle
   property_count: 10
   slug: tesla-vehicle
+- name: Wake Up Response
+  property_count: 1
+  slug: tesla-wake-up-response
 json_structures:
 - name: Tesla Vehicle State Structure
   property_count: 0
@@ -298,12 +431,12 @@ overview: 'Tesla publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Tesla catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Tesla''s developer surface includes developer portal, FAQ, and 19 more developer resources.'
+  Tesla''s developer surface includes developer portal, FAQ, and 34 more developer resources.'
 plans:
 - name: Tesla Plans Pricing
   plan_count: 3
   slug: tesla-plans-pricing
-random_paper: 17
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: Tesla Rate Limits
@@ -334,7 +467,7 @@ rules:
   slug: tesla-rules
 score:
   band: thin
-  composite: 35.3
+  composite: 38.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -344,7 +477,7 @@ score:
       score: 18.9
       weight: 0.15
     - against: base
-      contribution: -1.13
+      contribution: -1.53
       facet: open_source
       score: 25.0
       weight: 0.1
@@ -354,22 +487,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.32
+    base: 40.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.34
+    uncapped: 38.93
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 53.5
+    artifact_dirs: 30
+    catalog_earned: 67.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 61.5
+    catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.6
   facets:
     access_clarity: 6.4
-    contract_governance: 13.6
-    contract_quality: 52.9
-    developer_ergonomics: 42.9
+    contract_governance: 31.8
+    contract_quality: 59.6
+    developer_ergonomics: 43.6
     discoverability: 69.6
     operational_transparency: 35.7
   jurisdiction:
@@ -383,19 +516,22 @@ score:
   previous_composite: 35.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 18.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -410,6 +546,12 @@ security:
   name: Tesla Vulnerability Disclosure
   slug: tesla-vulnerability-disclosure
   summary_line: no policy recorded
+skill_count: 2
+skills:
+- name: tesla-media-control
+  slug: tesla-media-control
+- name: tesla-start-charging
+  slug: tesla-start-charging
 slug: tesla
 tags:
 - Automobiles

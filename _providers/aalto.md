@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-28'
+  score: 31.6
+  scored_at: '2026-12-12'
 api_count: 5
 apis:
 - description: Aalto's own Red Hat 3scale API gateway, the front door to every institution-operated API at Aalto. Five API products are documented on the portal; the underlying ActiveDocs index is public and lists f
@@ -256,6 +258,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/aalto-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/aaltoscicomp/triton-skills
 created: '2026-06-03'
 description: 'Aalto University is a multidisciplinary public research university in Espoo, Finland, formed in 2010 from the merger of the Helsinki University of Technology, the Helsinki School of Economics and the University of Art and Design Helsinki. Unusually for this cohort, Aalto operates a real institution-owned API program rather than only a set of vendor tenancies: the Aalto API Gateway (Red Hat 3scale, at 3scale.apps.ocp4.aalto.fi) publishes five documented API products — facilities and room reservations, SISU course data, Acris research publications, projects and cost centres, and a deprecated Oodi-sourced course API — and its ActiveDocs index is publicly readable, exposing forty-four Aalto-authored Swagger/OpenAPI documents whose servers all sit under *.api.aalto.fi. Every one of those endpoints is API-key gated and returns 403 to an anonymous caller, so the contracts are public while the data is not. The genuinely anonymous surfaces are elsewhere: the Aaltodoc institutional repository
   (Aalto-hosted DSpace 9.2) serves a live OAI-PMH 2.0 endpoint with sixteen metadata formats and an open REST API, and the Linked Open Aalto Data SPARQL endpoint answers real queries — but only over POST, since GET times out. Aalto also runs its own Shibboleth SAML 2.0 identity provider and is registered in the Haka federation with forty-one entities, which is machine-readable institutional infrastructure that almost no university in this cohort catalogues. Its library discovery, research information system and research portal are vendor tenancies (Ex Libris, Elsevier Pure) and are recorded as relationships, not as Aalto''s engineering.'
@@ -291,12 +297,12 @@ overview: 'Aalto University publishes 5 API contracts, indexed on the [APIs.io](
   The Aalto University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Aalto University''s developer surface includes engineering blog, documentation, API reference, developer portal, signup flow, authentication, and 25 more developer resources.'
+  Aalto University''s developer surface includes engineering blog, documentation, API reference, developer portal, signup flow, authentication, and 26 more developer resources.'
 plans:
 - name: Aalto University Plans Pricing
   plan_count: 2
   slug: aalto-plans-pricing
-random_paper: 9
+random_paper: 25
 rate_limits:
 - limit_count: 1
   name: Aalto University Rate Limits
@@ -316,7 +322,7 @@ rules:
   slug: aalto-rules
 score:
   band: thin
-  composite: 36.5
+  composite: 38.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -325,9 +331,9 @@ score:
       mean: 18.4
       score: 14.7
       weight: 0.15
-    base: 37.04
+    base: 38.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.48
+    uncapped: 37.97
   coverage:
     artifact_dirs: 23
     catalog_earned: 55.5
@@ -335,12 +341,12 @@ score:
     catalog_gap: 59.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.5
   facets:
     access_clarity: 29.8
     contract_governance: 13.6
-    contract_quality: 59.0
-    developer_ergonomics: 40.5
+    contract_quality: 60.7
+    developer_ergonomics: 45.8
     discoverability: 53.6
     operational_transparency: 9.5
   jurisdiction:
@@ -355,18 +361,18 @@ score:
   provenance:
     conformance: first-party
     contracts:
-      callable: 50.0
+      callable: 100.0
       derived: 0
-      marker_coverage: 8.3
-      total: 12
+      marker_coverage: 10.0
+      total: 10
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

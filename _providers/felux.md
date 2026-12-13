@@ -1,0 +1,181 @@
+---
+access_model:
+  confidence: low
+  label: Requires approval
+  onboarding: approval
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: Felux provides a platform that captures missed demand for steel service centers, automatically logging RFQs into sales teams' inboxes.
+  name: Felux API
+  slug: felux-api
+artifact_total: 2
+common:
+- group: other
+  href: https://artifacts.apis.io/felux/hosts/felux-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/felux-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/felux/vendors/felux-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/felux-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.felux.com/terms-conditions
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.felux.com/support
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.felux.com/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.felux.com/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.felux.com/pricing
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.felux.com/blog
+- group: auth
+  href: https://artifacts.apis.io/felux/security/felux-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/felux-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.felux.com
+coverage:
+  checked: '2026-12-02'
+  detail: No OpenAPI, AsyncAPI, GraphQL, or other machine-readable contract was found on the provider's hosts.
+  evidence:
+  - status: 404
+    url: https://www.felux.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-12-01'
+description: Felux provides a platform that captures missed demand for steel service centers, automatically logging RFQs into sales teams' inboxes. It quotes, tracks, and records each request, eliminating manual data entry and enabling one‑click login for teams to manage leads and improve conversion.
+image: http://static1.squarespace.com/static/6a0b26c9bc62ce5a0dd3945e/t/6a0ca05dd6f90f56d4fa465c/1779212381680/felux-logo-dark+2.png?format=1500w
+layout: provider
+modified: '2026-12-01'
+name: Felux
+nav: Providers
+network: true
+overview: 'Felux is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Steel, Sales, Lead Management, and Automation.
+
+
+  Felux''s developer surface includes support, pricing, engineering blog, and 7 more developer resources.'
+random_paper: 16
+score:
+  band: emerging
+  composite: 13.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 13.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.24
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.1
+  facets:
+    access_clarity: 25.5
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 7.0
+    discoverability: 57.1
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 13.3
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 13.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Felux Domain Security
+  slug: felux-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: felux
+tags:
+- Company
+- Steel
+- Sales
+- Lead Management
+- Automation
+website: https://www.felux.com
+---

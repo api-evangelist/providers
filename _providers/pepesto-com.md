@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,13 +44,13 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Real-time product catalogs, live pricing, promotions and nutrition data across 28 European supermarkets.
   name: Grocery Data API
   slug: grocery-data-api
-artifact_total: 6
+artifact_total: 5
 common:
 - group: commercial
   href: https://artifacts.apis.io/pepesto-com/plans/pepesto-com-plans-pricing.yml
@@ -168,30 +170,25 @@ plans:
 - name: pepesto-com Plans Pricing
   plan_count: 3
   slug: pepesto-com-plans-pricing
-random_paper: 14
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: pepesto-com Rate Limits
   slug: pepesto-com-rate-limits
-scopes:
-- name: pepesto-com Scopes
-  scope_count: 0
-  slug: pepesto-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 30.5
+  composite: 28.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: -0.21
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 13.7
       weight: 0.15
-    base: 29.2
+    base: 28.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.46
+    uncapped: 28.73
   coverage:
     artifact_dirs: 24
     catalog_earned: 39.0
@@ -199,12 +196,12 @@ score:
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.8
   facets:
     access_clarity: 61.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 57.1
+    developer_ergonomics: 55.8
     discoverability: 48.2
     operational_transparency: 4.8
   jurisdiction:
@@ -227,9 +224,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 13.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

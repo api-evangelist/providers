@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-28'
+  score: 37.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 153
   human_in_the_loop: 0
@@ -1329,6 +1331,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/influxdata-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/influxdata/influxdb3-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/influxdata/docs-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/influxdata/influxdb3_mcp_server
 created: '2026-07-17'
 description: InfluxData is the company behind InfluxDB, the leading open source time series database purpose-built for real-time analytics, monitoring, IoT and sensor data, application metrics, and observability workloads. InfluxDB ingests millions of data points per second and ships as open source (InfluxDB OSS), a fully managed multi-cloud service (InfluxDB Cloud), and dedicated/clustered offerings. The platform exposes a REST /api/v2 HTTP API for writing line-protocol data, querying with Flux and InfluxQL/SQL, and managing buckets, organizations, tasks, API tokens, and dashboards, alongside official client libraries, the influx CLI, and the Telegraf collection agent.
 finops:
@@ -1351,7 +1365,7 @@ overview: 'InfluxData publishes 2 API contracts, indexed on the [APIs.io](https:
   The InfluxData catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  InfluxData''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 36 more developer resources.'
+  InfluxData''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 39 more developer resources.'
 plans:
 - name: InfluxData Plans Pricing
   plan_count: 9
@@ -1359,7 +1373,7 @@ plans:
 - name: InfluxData Price Estimates
   plan_count: 0
   slug: influxdata-price-estimates
-random_paper: 6
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -1375,7 +1389,7 @@ rules:
   slug: influxdata-rules
 score:
   band: strong
-  composite: 64.8
+  composite: 64.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1390,9 +1404,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.48
+    base: 62.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.8
+    uncapped: 64.92
   coverage:
     artifact_dirs: 38
     catalog_earned: 56.5
@@ -1400,12 +1414,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 97.9
     contract_governance: 18.2
     contract_quality: 52.7
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 73.2
     operational_transparency: 42.9
   jurisdiction:
@@ -1430,8 +1444,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

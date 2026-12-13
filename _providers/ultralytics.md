@@ -13,12 +13,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-28'
+  score: 40.1
+  scored_at: '2026-12-12'
 api_count: 11
 apis:
 - description: Build, train, and deploy YOLO models via the Ultralytics Platform REST API.
@@ -52,21 +55,83 @@ apis:
   baseurl_source: contract
   description: The Assets API from Ultralytics — 1 operation(s) for assets.
   name: Ultralytics Assets API
+  phrasing_intents:
+  - id: get_assets_bus_jpg
+    intent: Get the bus example image
+    question: Where is the example bus image used in Ultralytics demos?
+  phrasing_ops: 1
   slug: ultralytics-assets-api
 - baseURL: https://ultralytics.com
   baseurl_source: contract
   description: The Ultralytics API from Ultralytics — 1 operation(s) for ultralytics.
   name: Ultralytics Ultralytics API
+  phrasing_intents:
+  - id: get_ultralytics_assets_releases_download_v0_0_0_bus_jpg
+    intent: Download the bus.jpg sample image
+    question: Where do I get the sample bus image used in Ultralytics documentation?
+  phrasing_ops: 1
   slug: ultralytics-ultralytics-api
 - baseURL: https://platform.ultralytics.com
   baseurl_source: declared
   description: The Agents API from Ultralytics — 6 operation(s) for agents.
   name: Ultralytics Agents API
+  phrasing_intents:
+  - id: AgentController_findMany
+    intent: List agents in a workspace
+    question: Which agents are available in my workspace?
+  - id: AgentController_updateAgent
+    intent: Update an agent
+    question: How do I change an agent's settings or instructions?
+  - id: get_api_workflows
+    intent: List saved agents
+    question: What agents have I saved?
+  - id: put_api_workflows
+    intent: Save an agent
+    question: How do I create a new agent from a graph?
+  - id: delete_api_workflows
+    intent: Delete an agent
+    question: How do I delete an agent?
+  - id: listAgents
+    intent: List agents (v1)
+    question: Which agents exist in my workspace?
+  - id: getAgent
+    intent: Get an agent (v1)
+    question: What are the settings of a specific agent?
+  - id: registerAgentVersion
+    intent: Register a release prompt for an agent
+    question: How do I register a release prompt for an agent?
+  phrasing_ops: 8
   slug: ultralytics-agents-api
 - baseURL: https://apipj.com.br
   baseurl_source: declared
   description: Assinaturas (Stripe; Asaas como alternativa)
   name: Ultralytics Billing API
+  phrasing_intents:
+  - id: postV1BillingCheckout
+    intent: Start a paid plan subscription
+    question: How do I start a paid plan subscription for my account?
+  - id: getV1BillingPending
+    intent: Check a pending plan payment
+    question: Is there a plan payment still pending on my account?
+  - id: postV1BillingCancelPending
+    intent: Cancel a pending plan payment
+    question: Can I cancel a subscription before it's paid?
+  - id: postV1BillingSync
+    intent: Confirm a pending payment and activate the plan
+    question: How do I confirm a payment that came back from the billing portal?
+  - id: postV1BillingCancel
+    intent: Cancel a paid plan subscription
+    question: How do I cancel my paid plan subscription?
+  - id: postV1BillingPortal
+    intent: Open the Stripe billing portal
+    question: Where can I change my card or view invoices for a paid plan?
+  - id: get_api_billing_transactions
+    intent: View billing transaction history
+    question: What have I been charged for in the billing history?
+  - id: get_api_billing_usage_summary
+    intent: View plan status and usage
+    question: What plan am I on and how much storage and training credit do I have?
+  phrasing_ops: 8
   slug: ultralytics-billing-api
 - baseURL: https://platform.ultralytics.com
   baseurl_source: declared
@@ -77,27 +142,100 @@ apis:
   baseurl_source: declared
   description: Deploy models to dedicated inference endpoints with auto-scaling, health checks, and monitoring. See Endpoints documentation.
   name: Ultralytics Deployments API
+  phrasing_intents:
+  - id: get_api_deployments_owner_deployment
+    intent: Get a deployment's URL and status
+    question: What is the service URL of my deployed model?
+  - id: patch_api_deployments_owner_deployment
+    intent: Update a deployment
+    question: Can I rename an existing deployment and its Platform URL slug?
+  - id: delete_api_deployments_owner_deployment
+    intent: Delete a deployment
+    question: How do I permanently remove an inference endpoint?
+  - id: get_api_deployments_owner_deployment_health
+    intent: Ping and warm a deployment
+    question: How do I ping a deployment to warm it up?
+  - id: get_api_deployments_owner_deployment_logs
+    intent: Get a deployment's logs
+    question: Where can I see recent logs from my deployment?
+  - id: get_api_deployments_owner_deployment_metrics
+    intent: Get a deployment's metrics
+    question: What is the request volume, latency and error rate of my deployment?
+  - id: post_api_deployments_owner_deployment_predict
+    intent: Run inference through a deployment
+    question: How do I send an image to my deployed model for inference?
+  - id: get_api_deployments_owner
+    intent: List a user's deployments
+    question: Which inference endpoints do I have deployed?
+  phrasing_ops: 9
   slug: ultralytics-deployments-api
 - baseURL: https://platform.ultralytics.com
   baseurl_source: declared
   description: Restore or permanently delete trashed projects, datasets, and models.
   name: Ultralytics Lifecycle API
+  phrasing_intents:
+  - id: get_api_trash
+    intent: View the trash
+    question: What is in my trash?
+  - id: post_api_trash
+    intent: Restore a trashed item
+    question: How do I undelete a model I accidentally deleted?
+  - id: delete_api_trash
+    intent: Permanently delete trashed items
+    question: Can I recover items I sent to trash?
+  phrasing_ops: 3
   slug: ultralytics-lifecycle-api
 - baseURL: https://platform.ultralytics.com
   baseurl_source: declared
   description: Connect external cloud storage for dataset ingestion.
   name: Ultralytics Storage Integrations API
+  phrasing_intents:
+  - id: delete_api_integrations_buckets_id
+    intent: Disconnect cloud storage
+    question: How do I disconnect a cloud storage integration without deleting the data?
+  - id: get_api_integrations_buckets_id_objects
+    intent: Browse files in a connected bucket
+    question: How do I list the files in a connected cloud bucket?
+  - id: get_api_integrations_buckets
+    intent: List connected cloud storage integrations
+    question: Which cloud storage integrations are connected to my workspace?
+  - id: post_api_integrations_buckets
+    intent: Connect cloud storage
+    question: How do I connect my Google Cloud, Amazon S3 or Azure Blob Storage bucket?
+  - id: post_api_integrations_buckets_discover
+    intent: Discover accessible cloud buckets
+    question: Which buckets can my cloud credentials access?
+  phrasing_ops: 5
   slug: ultralytics-storage-integrations-api
 - baseURL: https://platform.ultralytics.com
   baseurl_source: declared
   conformant_ops: 0
   description: Launch YOLO training on cloud GPUs (RTX 4090, A100, H100) and monitor progress in real time. See Cloud Training documentation.
   name: Ultralytics Training API
+  phrasing_intents:
+  - id: get_api_training_gpu_availability
+    intent: Check cloud GPU availability
+    question: Which cloud GPUs are available for training right now?
+  - id: post_api_training_start
+    intent: Start cloud training
+    question: How do I launch YOLO training on a cloud GPU?
+  - id: post_api_webhooks_training_metrics
+    intent: Send training events from a callback
+    question: How do I send training events back to Ultralytics from a running process?
+  phrasing_ops: 3
   slug: ultralytics-training-api
 - baseURL: https://platform.ultralytics.com
   baseurl_source: declared
   description: Upload files directly to cloud storage using signed URLs for fast, reliable transfers. See Data documentation.
   name: Ultralytics Upload API
+  phrasing_intents:
+  - id: post_api_upload_complete
+    intent: Confirm a file upload
+    question: How do I tell the platform the file upload finished?
+  - id: post_api_upload_signed_url
+    intent: Get a URL for uploading a file
+    question: How do I upload a file to the platform?
+  phrasing_ops: 2
   slug: ultralytics-upload-api
 artifact_total: 19
 common:
@@ -260,6 +398,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/ultralytics-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/ultralytics/skills
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -289,7 +431,7 @@ overview: 'Ultralytics is listed with 11 APIs on the [APIs.io](https://apis.io/)
   The Ultralytics catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ultralytics'' developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 28 more developer resources.'
+  Ultralytics'' developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 29 more developer resources.'
 plans:
 - name: Ultralytics Plans Pricing
   plan_count: 3
@@ -297,7 +439,7 @@ plans:
 - name: Ultralytics Price Estimates
   plan_count: 0
   slug: ultralytics-price-estimates
-random_paper: 20
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -313,7 +455,7 @@ rules:
   slug: ultralytics-rules
 score:
   band: strong
-  composite: 65.3
+  composite: 66.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -328,22 +470,22 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 59.5
+    base: 60.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.32
+    uncapped: 66.32
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
     contract_quality: 49.4
-    developer_ergonomics: 54.8
+    developer_ergonomics: 59.8
     discoverability: 80.4
     operational_transparency: 33.3
   needs_work:
@@ -375,8 +517,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

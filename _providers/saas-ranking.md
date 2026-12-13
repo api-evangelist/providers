@@ -1,46 +1,51 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: high
+  label: Free
   onboarding: unknown
-  pricing: unknown
+  pricing: free
   public: false
   source:
+  - plans
+  - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: open
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
-    dry_run_mode: false
+    dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
     markdown_negotiation: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: na
+    openapi_examples: partial
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
-    spec_presence: false
+    rate_limit_signal: documented
+    reversibility_documented: na
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.8
-  scored_at: '2026-11-28'
+  score: 42.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -50,11 +55,51 @@ agentic_access:
   summary_line: 1 operation
 api_count: 1
 apis:
-- description: Read‑only API providing data‑handling disclosures for SaaS vendors.
+- baseURL: https://saas-ranking.com
+  baseurl_source: declared
+  description: Read-only JSON API under /api/v1 returning the transparency criteria, categories and rankings, per-vendor evidence, two-vendor comparisons and catalogues of measured details. No key, CC BY 4.0.
   name: SaaS Ranking API
   slug: saas-ranking-api
-artifact_total: 5
+- description: Remote MCP server over streamable HTTP exposing the transparency dataset as tools for agents, open with no key; registered as com.saas-ranking/saas-ranking in the MCP Registry.
+  name: SaaS Ranking MCP Server
+  slug: saas-ranking-mcp
+artifact_total: 12
 common:
+- group: operate
+  href: https://artifacts.apis.io/saas-ranking/rate-limits/saas-ranking-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/saas-ranking-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/saas-ranking/plans/saas-ranking-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/saas-ranking-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/saas-ranking/json-ld/saas-ranking-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/saas-ranking-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/saas-ranking/vocabulary/saas-ranking-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/saas-ranking-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/saas-ranking/data-model/saas-ranking-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/saas-ranking-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/saas-ranking/authentication/saas-ranking-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/saas-ranking-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/saas-ranking/errors/saas-ranking-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/saas-ranking-problem-types.yml
 - group: agent
   href: https://artifacts.apis.io/saas-ranking/agentic-access/saas-ranking-agentic-access.yml
   title: ''
@@ -112,10 +157,6 @@ common:
   title: ''
   type: Documentation
   url: https://saas-ranking.com/developers
-- group: docs
-  title: ''
-  type: APIReference
-  url: https://saas-ranking.com/openapi.json
 - group: company
   title: ''
   type: Blog
@@ -128,86 +169,123 @@ common:
   title: ''
   type: About
   url: https://saas-ranking.com/about
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://saas-ranking.com/developers
 created: '2026-11-24'
-description: SaaS Ranking provides an independent transparency index for SaaS vendors, measuring and publishing data‑handling disclosures without reviews or paid placement. All vendor information is read‑only, sourced from public JSON endpoints, and linked to evidence, enabling users to assess privacy, security, and compliance criteria.
+description: 'SaaS Ranking publishes an independent transparency index of SaaS vendors, measuring what each vendor publishes about how it handles data (certifications, hosting locations, subprocessors, security contacts) and linking every finding to its source and date, with no reviews or paid placement. The full dataset is open: a read-only JSON API described by an OpenAPI 3.1 document and a remote MCP server (streamable HTTP, listed in the MCP Registry as com.saas-ranking/saas-ranking), both usable without a key or account and published under CC BY 4.0.'
 image: https://saas-ranking.com/og.png
+json_schemas:
+- name: Antwort
+  property_count: 8
+  slug: saas-ranking-antwort
+jsonld:
+- class_count: 4
+  name: Saas Ranking Context
+  property_count: 26
+  slug: saas-ranking-context
 layout: provider
-modified: '2026-11-24'
+mcp_servers:
+- description: Remote MCP server at saas-ranking.com over streamable HTTP; 7 tools listed.
+  name: SaaS Ranking MCP server
+  slug: saas-ranking-mcp-server
+modified: '2026-12-03'
 name: SaaS Ranking
 nav: Providers
 network: true
-overview: 'SaaS Ranking is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Data Transparency, Software-as-a-Service, Open Data, and Rankings.
+overview: 'SaaS Ranking publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs. Tagged areas include Data Transparency, Software-as-a-Service, Open Data, Rankings, and MCP.
 
 
-  The SaaS Ranking catalog on APIs.io includes 1 Spectral governance ruleset.
+  The SaaS Ranking catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SaaS Ranking''s developer surface includes documentation, API reference, engineering blog, and 13 more developer resources.'
-random_paper: 19
+  SaaS Ranking''s developer surface includes authentication, documentation, engineering blog, API reference, and 19 more developer resources.'
+plans:
+- name: SaaS Ranking Plans Pricing
+  plan_count: 1
+  slug: saas-ranking-plans-pricing
+random_paper: 11
+rate_limits:
+- limit_count: 3
+  name: SaaS Ranking Rate Limits
+  slug: saas-ranking-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 74
+  effective_rule_count: 92
   extends:
   - spectral:oas
   name: SaaS Ranking API Rules
-  rule_count: 33
+  rule_count: 51
   severity_counts:
-    error: 31
+    error: 49
     hint: 0
     info: 1
     warn: 1
   slug: saas-ranking-rules
 score:
-  band: emerging
-  composite: 17.5
+  band: developing
+  composite: 46.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.1
+      contribution: 1.98
       facet: regulatory
       mean: 13.3
-      score: 20.6
+      score: 26.5
       weight: 0.15
-    base: 16.42
+    base: 44.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.51
+    uncapped: 45.99
   coverage:
-    artifact_dirs: 11
-    catalog_earned: 36.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 78.5
+    artifact_dirs: 21
+    catalog_earned: 76.2
+    catalog_earned_first_party: 20.0
+    catalog_gap: 38.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 8.5
-    contract_governance: 18.2
-    contract_quality: 0.0
-    developer_ergonomics: 19.0
-    discoverability: 75.0
-    operational_transparency: 9.5
+    access_clarity: 25.5
+    contract_governance: 22.0
+    contract_quality: 67.1
+    developer_ergonomics: 30.2
+    discoverability: 85.0
+    operational_transparency: 38.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 46.0
   provenance:
     agentic_access: derived
     conformance: derived
-    mcp: unknown
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 100.0
+      total: 1
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 20.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 26.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
+- kind: authentication
+  name: SaaS Ranking Authentication
+  slug: saas-ranking-authentication
+  summary_line: 1 scheme
 - kind: domain-security
   name: SaaS Ranking Domain Security
   slug: saas-ranking-domain-security
@@ -222,5 +300,6 @@ tags:
 - Software-as-a-Service
 - Open Data
 - Rankings
+- MCP
 website: https://saas-ranking.com/
 ---

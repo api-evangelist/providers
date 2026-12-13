@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-28'
+  score: 31.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -56,21 +58,98 @@ apis:
   baseurl_source: declared
   description: Cassandra keyspace management
   name: Amazon Keyspaces API
+  phrasing_intents:
+  - id: CreateKeyspace
+    intent: Create a Keyspaces keyspace
+    question: How do I create a new keyspace in Amazon Keyspaces?
+  - id: DeleteKeyspace
+    intent: Delete a Keyspaces keyspace
+    question: How do I delete a keyspace and all its tables?
+  - id: GetKeyspace
+    intent: Get a Keyspaces keyspace
+    question: What replication strategy and status does a keyspace have?
+  - id: ListKeyspaces
+    intent: List Keyspaces keyspaces
+    question: Which keyspaces exist in my account?
+  - id: UpdateKeyspace
+    intent: Add a Region to a Keyspaces keyspace
+    question: How do I replicate a keyspace into another Region?
+  phrasing_ops: 5
   slug: amazon-keyspaces-keyspaces-api
 - baseURL: https://cassandra.amazonaws.com
   baseurl_source: declared
   description: Cassandra table management
   name: Amazon Keyspaces Tables API
+  phrasing_intents:
+  - id: CreateTable
+    intent: Create a Keyspaces table
+    question: How do I create a new table in a Keyspaces keyspace?
+  - id: DeleteTable
+    intent: Delete a Keyspaces table
+    question: How do I delete a table and all of its data?
+  - id: GetTable
+    intent: Get a Keyspaces table's status
+    question: Is my table active yet, and what is its status?
+  - id: ListTables
+    intent: List tables in a keyspace
+    question: Which tables exist in my Keyspaces keyspace?
+  - id: RestoreTable
+    intent: Restore a table to a point in time
+    question: How do I restore a deleted table to a point in time?
+  - id: UpdateTable
+    intent: Update a table's settings
+    question: How do I add columns to an existing table?
+  phrasing_ops: 6
   slug: amazon-keyspaces-tables-api
 - baseURL: https://cassandra.amazonaws.com
   baseurl_source: declared
   description: The Keyspaces Operations API from Amazon Keyspaces — 4 operation(s) for keyspaces operations.
   name: Amazon Keyspaces Keyspaces Operations API
+  phrasing_intents:
+  - id: GetTableAutoScalingSettings
+    intent: Get auto scaling settings for a table
+    question: What auto scaling settings are configured for my Keyspaces table?
+  - id: ListTagsForResource
+    intent: List tags on a Keyspaces resource
+    question: Which tags are attached to my Keyspaces table or stream?
+  - id: TagResource
+    intent: Add tags to a Keyspaces resource
+    question: How do I tag a Keyspaces table so it shows up in cost reports?
+  - id: UntagResource
+    intent: Remove tags from a Keyspaces resource
+    question: Can I remove tags from a Keyspaces table?
+  - id: GetRecords
+    intent: Read records from a Keyspaces data stream shard
+    question: How do I read the captured changes from a Keyspaces data stream shard?
+  - id: GetShardIterator
+    intent: Get a bookmark for reading a data stream shard
+    question: Where do I start reading a Keyspaces data stream shard from?
+  - id: GetStream
+    intent: Get a Keyspaces data capture stream
+    question: What is the status and retention of a Keyspaces data capture stream?
+  - id: ListStreams
+    intent: List Keyspaces data capture streams
+    question: Which data capture streams exist on my Keyspaces account?
+  phrasing_ops: 8
   slug: amazon-keyspaces-operations-api
 - baseURL: https://cassandra.amazonaws.com
   baseurl_source: declared
   description: The Keyspaces Type API from Amazon Keyspaces — 4 operation(s) for keyspaces type.
   name: Amazon Keyspaces Keyspaces Type API
+  phrasing_intents:
+  - id: CreateType
+    intent: Create a user-defined type in a keyspace
+    question: How do I define a new user-defined type in a Keyspaces keyspace?
+  - id: DeleteType
+    intent: Delete a user-defined type
+    question: Can I delete a UDT that is still used in a table?
+  - id: GetType
+    intent: Get a user-defined type's definition
+    question: What field definitions make up a particular UDT?
+  - id: ListTypes
+    intent: List user-defined types in a keyspace
+    question: Which user-defined types exist in a keyspace?
+  phrasing_ops: 4
   slug: amazon-keyspaces-type-api
 arazzos:
 - description: Read a source table's schema and create a new table from it in a target keyspace.
@@ -487,7 +566,7 @@ plans:
 - name: Amazon Keyspaces Plans Pricing
   plan_count: 0
   slug: amazon-keyspaces-plans-pricing
-random_paper: 21
+random_paper: 7
 rate_limits:
 - limit_count: 6
   name: Amazon Keyspaces Rate Limits
@@ -530,7 +609,7 @@ rules:
   slug: amazon-keyspaces-spectral-rules
 score:
   band: exemplar
-  composite: 70.6
+  composite: 71.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -545,22 +624,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 68.25
+    base: 68.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.58
+    uncapped: 71.0
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 75.0
     catalog_earned_first_party: 12.0
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 75.7
-    developer_ergonomics: 77.4
+    contract_quality: 77.0
+    developer_ergonomics: 77.9
     discoverability: 88.3
     operational_transparency: 71.4
   jurisdiction:
@@ -575,8 +654,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 80.0
-      total: 5
+      marker_coverage: 100.0
+      total: 4
     mcp: first-party
   regulatory:
     applies: true
@@ -584,8 +663,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

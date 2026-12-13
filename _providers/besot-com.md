@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,16 +33,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.9
-  scored_at: '2026-11-28'
+  score: 19.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -50,7 +52,63 @@ agentic_access:
   slug: besot-com-agentic-access
   summary_line: 13 operations
 api_count: 5
-artifact_total: 7
+apis:
+- baseURL: https://thebesot.com/catalogue
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The Artists API from besot, for artists.
+  name: besot Artists API
+  slug: besot-com-artists-api
+- baseURL: https://bestaffiliateprograms.cc/v1
+  baseurl_source: declared
+  description: The Categories API from besot, for categories.
+  name: besot Categories API
+  slug: besot-com-categories-api
+- baseURL: https://thebesot.com/catalogue
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The Collections API from besot, for collections.
+  name: besot Collections API
+  slug: besot-com-collections-api
+- baseURL: https://thebesot.com/catalogue
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The Designers API from besot, for designers.
+  name: besot Designers API
+  slug: besot-com-designers-api
+- baseURL: https://thebesot.com/catalogue
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The Facets API from besot, for facets.
+  name: besot Facets API
+  slug: besot-com-facets-api
+- baseURL: https://bestaffiliateprograms.cc/v1
+  baseurl_source: declared
+  description: The Networks API from besot, for networks.
+  name: besot Networks API
+  slug: besot-com-networks-api
+- baseURL: https://thebesot.com/catalogue
+  baseurl_source: declared
+  conformant_ops: 2
+  description: The Pieces API from besot, for pieces.
+  name: besot Pieces API
+  slug: besot-com-pieces-api
+- baseURL: https://bestaffiliateprograms.cc/v1
+  baseurl_source: declared
+  description: The Programs API from besot, for programs.
+  name: besot Programs API
+  slug: besot-com-programs-api
+- baseURL: https://thebesot.com/catalogue
+  baseurl_source: declared
+  description: The Search API from besot, for search.
+  name: besot Search API
+  slug: besot-com-search-api
+- baseURL: https://bestaffiliateprograms.cc/v1
+  baseurl_source: declared
+  description: The Stats API from besot, for stats.
+  name: besot Stats API
+  slug: besot-com-stats-api
+artifact_total: 16
 common:
 - group: agent
   href: https://artifacts.apis.io/besot-com/llms/besot-com-llms.txt
@@ -119,11 +177,11 @@ modified: '2026-11-02'
 name: besot
 nav: Providers
 network: true
-overview: 'besot publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fashion, Resale, Catalog, and Fandom.
+overview: 'besot publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Artists API, Categories API, Collections API, and 7 more. Tagged areas include Company, Fashion, Resale, Catalog, and Fandom.
 
 
   The besot catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 21
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: besot Rate Limits
@@ -141,39 +199,34 @@ rules:
     info: 1
     warn: 1
   slug: besot-com-rules
-scopes:
-- name: besot Scopes
-  scope_count: 0
-  slug: besot-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 15.9
+  composite: 22.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: -1.1
       facet: regulatory
       mean: 15.1
-      score: 17.6
+      score: 7.8
       weight: 0.15
-    base: 15.49
+    base: 24.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.86
+    uncapped: 22.93
   coverage:
     artifact_dirs: 25
-    catalog_earned: 34.5
+    catalog_earned: 39.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 80.5
+    catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.0
   facets:
     access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 5.1
+    contract_quality: 35.7
     developer_ergonomics: 0.0
-    discoverability: 60.7
+    discoverability: 69.6
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -187,8 +240,8 @@ score:
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 4
-      marker_coverage: 40.0
+      derived: 0
+      marker_coverage: 0.0
       total: 10
     mcp: unknown
     skills: derived
@@ -197,10 +250,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 7.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

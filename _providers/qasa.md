@@ -13,10 +13,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.1
-  scored_at: '2026-11-28'
+  score: 3.0
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -88,6 +90,10 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/qasa-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://qasa.com/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-10-15'
   detail: No machine‑readable API specification was found on the provider's known hosts (e.g., https://api.qasa.com/openapi.json returned 404).
@@ -107,8 +113,8 @@ network: true
 overview: 'Qasa is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Real Estate, Rentals, Marketplace, and Sweden.
 
 
-  Qasa''s developer surface includes engineering blog, support, signup flow, and 7 more developer resources.'
-random_paper: 6
+  Qasa''s developer surface includes engineering blog, support, signup flow, and 8 more developer resources.'
+random_paper: 2
 score:
   band: minimal
   composite: 9.2
@@ -120,9 +126,9 @@ score:
       mean: 15.1
       score: 3.9
       weight: 0.15
-    base: 10.92
+    base: 10.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.24
+    uncapped: 9.18
   coverage:
     artifact_dirs: 9
     catalog_earned: 27.0
@@ -132,10 +138,10 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.4
+    access_clarity: 18.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 12.1
     discoverability: 48.2
     operational_transparency: 0.0
   jurisdiction:
@@ -155,8 +161,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 3.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

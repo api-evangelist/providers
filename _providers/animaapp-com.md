@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.2
-  scored_at: '2026-11-28'
+  score: 26.1
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Anima’s API lets you expand your product offering by turning Figma designs or live websites into clean, production-ready code.
@@ -187,6 +189,14 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/animaapp-com-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/animaapp/smarter-agent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/animaapp/mcp-server-guide
 coverage:
   checked: '2026-11-01'
   detail: The API reference requires contacting sales and provides no public machine‑readable specification.
@@ -210,19 +220,19 @@ network: true
 overview: 'Anima is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Design, Code Generation, and Platform.
 
 
-  Anima''s developer surface includes sandbox, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 24 more developer resources.'
+  Anima''s developer surface includes sandbox, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 26 more developer resources.'
 plans:
 - name: Anima Plans Pricing
   plan_count: 0
   slug: animaapp-com-plans-pricing
-random_paper: 7
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: Anima Rate Limits
   slug: animaapp-com-rate-limits
 score:
   band: thin
-  composite: 33.7
+  composite: 31.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -231,22 +241,22 @@ score:
       mean: 15.1
       score: 23.6
       weight: 0.15
-    base: 32.39
+    base: 30.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.66
+    uncapped: 31.86
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.8
   facets:
     access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 59.5
+    developer_ergonomics: 50.5
     discoverability: 68.3
     operational_transparency: 42.9
   needs_work:
@@ -265,13 +275,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/animaapp-com/animaapp-com-2026-12-08T192248.png
 security:
 - kind: domain-security
   name: Anima Domain Security

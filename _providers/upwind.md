@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,69 +48,249 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.5
-  scored_at: '2026-11-28'
+  score: 39.6
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - baseURL: https://api.upwind.io
   baseurl_source: declared
   description: The access-management API from Upwind — 10 operation(s) for access-management.
   name: Upwind Access Management API
+  phrasing_intents:
+  - id: addGroupMembers
+    intent: Add several members to an access group
+    question: How do I add a batch of emails to an access group at once?
+  - id: removeGroupMembers
+    intent: Remove several members from an access group
+    question: How do I remove a list of members from an access group?
+  - id: addMember
+    intent: Invite a new member to the organization
+    question: How do I invite a new person to my organization by email?
+  - id: createScope
+    intent: Create an access scope
+    question: How do I create a new scope that limits access to certain resources?
+  - id: deleteScope
+    intent: Delete an access scope
+    question: How do I delete a scope I no longer need?
+  - id: getScope
+    intent: Get an access scope
+    question: What resource filters does a particular scope have?
+  - id: updateScope
+    intent: Update an access scope
+    question: Can I change the resource filters on an existing scope?
+  - id: getGroup
+    intent: Get an access group
+    question: What members and permissions does a particular group have?
+  phrasing_ops: 14
   slug: upwind-access-management-api
 - baseURL: https://api.upwind.io
   baseurl_source: declared
   description: The api-security API from Upwind — 2 operation(s) for api-security.
   name: Upwind API Security API
+  phrasing_intents:
+  - id: getApiCatalog
+    intent: List an organization's API endpoints
+    question: Which endpoints in my organization are exposed to the internet?
+  - id: searchEndpoints
+    intent: Search API endpoints with a body query
+    question: Can I search API endpoints with a JSON body filter instead of query parameters?
+  phrasing_ops: 2
   slug: upwind-api-security-api
 - baseURL: https://api.upwind.io
   baseurl_source: declared
   description: The cloud-accounts API from Upwind — 2 operation(s) for cloud-accounts.
   name: Upwind Cloud Accounts API
+  phrasing_intents:
+  - id: createCloudAccount
+    intent: Connect a cloud account to an organization
+    question: How do I connect my AWS or Azure account to Upwind for monitoring?
+  - id: deleteCloudAccount
+    intent: Disconnect a cloud account
+    question: How do I disconnect a cloud account from my organization?
+  - id: updateCloudAccount
+    intent: Update a connected cloud account
+    question: Can I change the configuration of an existing cloud account?
+  phrasing_ops: 3
   slug: upwind-cloud-accounts-api
 - baseURL: https://api.upwind.io
   baseurl_source: declared
   description: The configurations API from Upwind — 14 operation(s) for configurations.
   name: Upwind Configurations API
+  phrasing_intents:
+  - id: createCustomRule
+    intent: Create a custom configuration rule
+    question: How do I write a custom compliance rule for a resource kind?
+  - id: getCustomRules
+    intent: List custom configuration rules
+    question: Which custom compliance rules exist in my organization?
+  - id: createFramework
+    intent: Create a compliance framework
+    question: How do I create a new compliance framework for my organization?
+  - id: getAllFrameworks
+    intent: List configuration frameworks
+    question: What compliance frameworks are available in my organization?
+  - id: deleteCustomRule
+    intent: Delete a custom configuration rule
+    question: How do I permanently remove a custom rule?
+  - id: editCustomRule
+    intent: Update a custom configuration rule
+    question: How do I change the severity of an existing custom rule?
+  - id: editFramework
+    intent: Update a compliance framework
+    question: How do I change the status of an existing framework?
+  - id: getComplianceResourceFindingById
+    intent: Get a configuration finding
+    question: What is the status and severity of one specific finding?
+  phrasing_ops: 17
   slug: upwind-configurations-api
 - baseURL: https://api.upwind.io
   baseurl_source: declared
   description: The events API from Upwind — 3 operation(s) for events.
   name: Upwind Events API
+  phrasing_intents:
+  - id: createEvent
+    intent: Create an event for an organization
+    question: How do I create an event that belongs to my organization?
+  - id: searchShiftLeftEvents
+    intent: Search software security events between times
+    question: How do I find security events that happened in my org between two timestamps?
+  - id: postV2OrganizationsByOrganizationIdEventsShiftLeftSearch
+    intent: Search ShiftLeft events in v2
+    question: How do I search ShiftLeft events in the v2 API?
+  phrasing_ops: 3
   slug: upwind-events-api
 - baseURL: https://api.upwind.io
   baseurl_source: declared
   description: The integrations API from Upwind — 2 operation(s) for integrations.
   name: Upwind Integrations API
+  phrasing_intents:
+  - id: createWebhookIntegration
+    intent: Create an integration webhook
+    question: How do I send Upwind events to an external system when they happen?
+  - id: getWebhookIntegrations
+    intent: List an organization's integration webhooks
+    question: Which external systems are my organization's integration webhooks sending data to?
+  - id: deleteWebhookIntegration
+    intent: Delete an integration webhook
+    question: Can I permanently remove a webhook that's no longer needed?
+  - id: updateWebhookIntegration
+    intent: Update an integration webhook
+    question: Can I pause or rename an existing webhook?
+  phrasing_ops: 4
   slug: upwind-integrations-api
 - baseURL: https://api.upwind.io
   baseurl_source: declared
   description: The Inventory API from Upwind — 6 operation(s) for inventory.
   name: Upwind Inventory API
+  phrasing_intents:
+  - id: assetsSearch
+    intent: Search assets by relationship
+    question: How do I find all assets connected to a given subnet?
+  - id: getAsset
+    intent: Get an inventory asset
+    question: What are the details of a specific asset in my inventory?
+  - id: getSchemaByLabelName
+    intent: Get the schema for an asset label
+    question: Which fields can I search on for a given asset label?
+  - id: getSchema
+    intent: List all asset schemas
+    question: What asset labels exist in my inventory and which fields are searchable on each?
+  - id: patchAsset
+    intent: Update an asset's custom tags
+    question: How do I replace the custom tags on an asset?
+  - id: searchAssets
+    intent: Search the inventory catalog
+    question: How do I find all assets of a certain type in my environment?
+  phrasing_ops: 6
   slug: upwind-inventory-api
 - baseURL: https://api.upwind.io
   baseurl_source: declared
   description: The packages API from Upwind — 2 operation(s) for packages.
   name: Upwind Packages API
+  phrasing_intents:
+  - id: getSbomPackageDetails
+    intent: Get SBOM package details
+    question: What vulnerabilities and affected resources does a specific SBOM package have?
+  - id: listSbomPackages
+    intent: List SBOM packages
+    question: Which SBOM packages are in my organization?
+  phrasing_ops: 2
   slug: upwind-packages-api
 - baseURL: https://api.upwind.io
   baseurl_source: declared
   description: The threats API from Upwind — 18 operation(s) for threats.
   name: Upwind Threats API
+  phrasing_intents:
+  - id: getEventsList
+    intent: List threat events
+    question: What threat events does Upwind see across my organization?
+  - id: get-threat-detection
+    intent: Get a threat detection
+    question: What triggers and attributes does a specific threat detection have?
+  - id: update-threat-detection
+    intent: Update a threat detection
+    question: Can I change the status of a threat detection?
+  - id: list-threat-detections
+    intent: List threat detections
+    question: What threat detections exist for a given asset or severity?
+  - id: list-threat-policies
+    intent: List threat policies
+    question: Which threat policies are configured in my organization?
+  - id: updateThreatPolicy
+    intent: Enable or disable a threat policy
+    question: Can I turn a threat policy on or off?
+  - id: bulkAttachRuleDefinitions
+    intent: Attach many rule definitions to a policy
+    question: Can I attach several rule definitions to a policy in one request?
+  - id: bulkDeletePolicyRules
+    intent: Detach many rule definitions from a policy
+    question: Can I detach several rule definitions from a policy at once?
+  phrasing_ops: 25
   slug: upwind-threats-api
 - baseURL: https://api.upwind.io
   baseurl_source: declared
   description: The vulnerabilities API from Upwind — 2 operation(s) for vulnerabilities.
   name: Upwind Vulnerabilities API
+  phrasing_intents:
+  - id: get-vulnerability-finding-by-id
+    intent: Get a vulnerability finding
+    question: How do I see the details of one vulnerability finding, like its CVE and severity?
+  - id: getVulnerabilityFindingList
+    intent: List vulnerability findings
+    question: Which vulnerabilities are in my organization?
+  phrasing_ops: 2
   slug: upwind-vulnerabilities-api
 - baseURL: https://api.upwind.io
   baseurl_source: declared
   description: The workflows API from Upwind — 2 operation(s) for workflows.
   name: Upwind Workflows API
+  phrasing_intents:
+  - id: createWorkflow
+    intent: Create a workflow
+    question: How do I create a new workflow for my organization?
+  - id: listAllWorkflows
+    intent: List an organization's workflows
+    question: Which workflows are configured in my organization?
+  - id: deleteWorkflow
+    intent: Delete a workflow
+    question: Can I permanently delete a workflow?
+  - id: getWorkflowById
+    intent: Get a workflow
+    question: What triggers and actions does a particular workflow have?
+  - id: updateWorkflow
+    intent: Update a workflow
+    question: Can I rename a workflow or change its status?
+  phrasing_ops: 5
   slug: upwind-workflows-api
 - baseURL: https://api.upwind.io
   baseurl_source: declared
   description: The Shift Left API from Upwind — 1 operation(s) for shift left.
   name: Upwind Shift Left API
+  phrasing_intents:
+  - id: getShiftLeftResult
+    intent: Get a ShiftLeft scan result
+    question: What did a ShiftLeft scan find in a container image?
+  phrasing_ops: 1
   slug: upwind-shift-left-api
 artifact_total: 46
 asyncapis:
@@ -370,7 +552,7 @@ overview: 'Upwind publishes 2 API contracts, indexed on the [APIs.io](https://ap
 
 
   Upwind''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, changelog, and 29 more developer resources.'
-random_paper: 13
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: Upwind Rate Limits
@@ -395,7 +577,7 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 52.3
+  composite: 52.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -410,9 +592,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.27
+    base: 50.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.3
+    uncapped: 52.48
   coverage:
     artifact_dirs: 34
     catalog_earned: 49.5
@@ -420,12 +602,12 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 31.9
     contract_governance: 31.8
     contract_quality: 52.0
-    developer_ergonomics: 60.1
+    developer_ergonomics: 61.0
     discoverability: 73.2
     operational_transparency: 59.5
   previous_composite: 52.3
@@ -448,8 +630,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

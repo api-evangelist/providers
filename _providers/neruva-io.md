@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-28'
+  score: 34.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 104
   human_in_the_loop: 7
@@ -114,8 +116,13 @@ apis:
   description: The records API from neruva-io — 12 operation(s) for records.
   name: neruva-io Records API
   slug: neruva-io-records-api
-artifact_total: 47
+artifact_total: 46
 common:
+- group: other
+  href: https://artifacts.apis.io/neruva-io/capabilities/neruva-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/neruva-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/neruva-io/agentic-access/neruva-io-agentic-access.yml
   title: ''
@@ -345,8 +352,8 @@ overview: 'neruva-io publishes 1 API contract, indexed on the [APIs.io](https://
   The neruva-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  neruva-io''s developer surface includes authentication, documentation, API reference, getting-started guide, support, and 22 more developer resources.'
-random_paper: 8
+  neruva-io''s developer surface includes authentication, documentation, API reference, getting-started guide, support, and 23 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -360,21 +367,16 @@ rules:
     info: 1
     warn: 6
   slug: neruva-io-rules
-scopes:
-- name: neruva-io Scopes
-  scope_count: 0
-  slug: neruva-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 45.2
+  composite: 43.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.51
+      contribution: 1.14
       facet: regulatory
       mean: 15.1
-      score: 31.8
+      score: 22.7
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -382,22 +384,22 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 41.15
+    base: 40.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.17
+    uncapped: 43.54
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
     contract_quality: 57.3
-    developer_ergonomics: 52.9
+    developer_ergonomics: 51.6
     discoverability: 68.3
     operational_transparency: 9.5
   needs_work:
@@ -422,9 +424,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 22.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -257,7 +259,7 @@ plans:
 - name: trakkr-ai Plans Pricing
   plan_count: 4
   slug: trakkr-ai-plans-pricing
-random_paper: 18
+random_paper: 6
 rate_limits:
 - limit_count: 48
   name: trakkr-ai Rate Limits
@@ -277,7 +279,7 @@ rules:
   slug: trakkr-ai-rules
 score:
   band: strong
-  composite: 57.6
+  composite: 57.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -286,9 +288,9 @@ score:
       mean: 15.1
       score: 22.7
       weight: 0.15
-    base: 56.42
+    base: 56.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.56
+    uncapped: 57.3
   coverage:
     artifact_dirs: 26
     catalog_earned: 69.8
@@ -296,12 +298,12 @@ score:
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -0.3
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
     contract_quality: 39.0
-    developer_ergonomics: 57.1
+    developer_ergonomics: 55.8
     discoverability: 73.2
     operational_transparency: 83.3
   needs_work:
@@ -310,7 +312,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.3
+  previous_composite: 57.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -320,8 +322,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

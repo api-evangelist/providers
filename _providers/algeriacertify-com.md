@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: flavored
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-28'
+  score: 34.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 1
@@ -73,7 +75,7 @@ apis:
   description: Zapier-specific endpoints (auth test, triggers, actions)
   name: Algeria Certify Zapier API
   slug: algeriacertify-com-zapier-api
-artifact_total: 19
+artifact_total: 18
 common:
 - group: other
   href: https://artifacts.apis.io/algeriacertify-com/capabilities/algeriacertify-com-capability-edges.yml
@@ -282,7 +284,7 @@ overview: 'Algeria Certify publishes 2 API contracts, indexed on the [APIs.io](h
 
 
   Algeria Certify''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, engineering blog, and 30 more developer resources.'
-random_paper: 1
+random_paper: 27
 rate_limits:
 - limit_count: 1
   name: Algeria Certify Rate Limits
@@ -300,21 +302,16 @@ rules:
     info: 1
     warn: 1
   slug: algeriacertify-com-rules
-scopes:
-- name: Algeria Certify Scopes
-  scope_count: 0
-  slug: algeriacertify-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 56.2
+  band: developing
+  composite: 53.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.27
+      contribution: 1.8
       facet: regulatory
       mean: 18.4
-      score: 40.2
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -322,24 +319,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.63
+    base: 52.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.19
+    uncapped: 53.25
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 67.8
     catalog_earned_first_party: 8.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.0
   facets:
     access_clarity: 46.8
     contract_governance: 22.0
     contract_quality: 72.0
-    developer_ergonomics: 54.0
+    developer_ergonomics: 52.8
     discoverability: 85.0
-    operational_transparency: 33.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -371,13 +368,14 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/algeriacertify-com/algeriacertify-com-2026-12-08T192115.png
 security:
 - kind: authentication
   name: Algeria Certify Authentication

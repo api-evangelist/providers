@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 0
 artifact_total: 1
 common:
@@ -136,7 +135,7 @@ overview: 'Marlo Technologies is profiled on the [APIs.io](https://apis.io/) net
 
 
   Marlo Technologies'' developer surface includes engineering blog, pricing, signup flow, support, and 14 more developer resources.'
-random_paper: 22
+random_paper: 20
 score:
   band: emerging
   composite: 17.0
@@ -175,8 +174,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 10.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

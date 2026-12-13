@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: documented
     rate_limit_signal: verified
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 46.0
-  scored_at: '2026-11-28'
+  score: 45.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -95,6 +97,11 @@ asyncapis:
   name: Gaplessly Com Webhooks
   slug: gaplessly-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/gaplessly-com/capabilities/gaplessly-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/gaplessly-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/gaplessly-com/agentic-access/gaplessly-com-agentic-access.yml
   title: ''
@@ -296,12 +303,12 @@ overview: 'Gaplessly publishes 1 API contract, indexed on the [APIs.io](https://
   The Gaplessly catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Gaplessly''s developer surface includes CLI, changelog, authentication, support, pricing, documentation, engineering blog, and 31 more developer resources.'
+  Gaplessly''s developer surface includes CLI, changelog, authentication, support, pricing, documentation, engineering blog, and 32 more developer resources.'
 plans:
 - name: Gaplessly Plans Pricing
   plan_count: 6
   slug: gaplessly-com-plans-pricing
-random_paper: 18
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Gaplessly Rate Limits
@@ -321,7 +328,7 @@ rules:
   slug: gaplessly-com-rules
 score:
   band: strong
-  composite: 65.0
+  composite: 65.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -336,22 +343,22 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 60.67
+    base: 60.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.04
+    uncapped: 65.26
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 28
     catalog_earned: 67.8
     catalog_earned_first_party: 20.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 61.7
     contract_governance: 35.6
     contract_quality: 62.6
-    developer_ergonomics: 56.5
+    developer_ergonomics: 57.6
     discoverability: 78.3
     operational_transparency: 71.4
   previous_composite: 65.0
@@ -375,12 +382,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 27.8
+screenshot: https://apis.io/screenshots/gaplessly-com/gaplessly-com-2026-12-08T211408.png
 security:
 - kind: authentication
   name: Gaplessly Authentication

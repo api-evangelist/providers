@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 1
@@ -77,6 +79,11 @@ apis:
   slug: toolaby-app-uses-api
 artifact_total: 18
 common:
+- group: other
+  href: https://artifacts.apis.io/toolaby-app/capabilities/toolaby-app-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/toolaby-app-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/toolaby-app/agentic-access/toolaby-app-agentic-access.yml
   title: ''
@@ -233,6 +240,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/toolaby-app-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://toolaby.app/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://toolaby.app/.well-known/skills/index.json
 created: '2026-10-30'
 description: Toolaby provides a Chrome extension payment platform that lets developers collect licences, subscriptions, free trials, and paywalls directly through their own Stripe accounts. It charges a 0.5% transaction fee or a flat $25 per month per workspace, offering flexible pricing for SaaS products integrated into browser extensions. The service includes account management, licensing controls, and subscription handling, aiming to simplify monetization for extension developers.
 finops:
@@ -279,12 +294,12 @@ overview: 'toolaby-app publishes 1 API contract, indexed on the [APIs.io](https:
   The toolaby-app catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  toolaby-app''s developer surface includes pricing, changelog, getting-started guide, API reference, authentication, documentation, and 27 more developer resources.'
+  toolaby-app''s developer surface includes pricing, changelog, getting-started guide, API reference, authentication, documentation, and 30 more developer resources.'
 plans:
 - name: toolaby-app Plans Pricing
   plan_count: 2
   slug: toolaby-app-plans-pricing
-random_paper: 10
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -300,7 +315,7 @@ rules:
   slug: toolaby-app-rules
 score:
   band: strong
-  composite: 55.6
+  composite: 55.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -315,22 +330,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.09
+    base: 54.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.61
+    uncapped: 55.39
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 73.8
     catalog_earned_first_party: 8.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: -0.2
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
     contract_quality: 68.5
-    developer_ergonomics: 46.9
+    developer_ergonomics: 45.8
     discoverability: 83.9
     operational_transparency: 23.8
   needs_work:
@@ -339,7 +354,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.4
+  previous_composite: 55.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -355,8 +370,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

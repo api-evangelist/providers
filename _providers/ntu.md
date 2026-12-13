@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -92,7 +94,7 @@ apis:
   description: The Root API from Nanyang Technological University — 1 operation(s) for root.
   name: Nanyang Technological University Root API
   slug: ntu-root-api
-artifact_total: 26
+artifact_total: 25
 collections:
 - collection_type: open
   name: DR-NTU (Data) Dataverse Discover Info API
@@ -325,7 +327,7 @@ plans:
 - name: Nanyang Technological University Plans Pricing
   plan_count: 2
   slug: ntu-plans-pricing
-random_paper: 5
+random_paper: 7
 rate_limits:
 - limit_count: 1
   name: Nanyang Technological University Rate Limits
@@ -353,25 +355,20 @@ rules:
     info: 0
     warn: 5
   slug: ntu-rules
-scopes:
-- name: Nanyang Technological University Scopes
-  scope_count: 0
-  slug: ntu-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 34.9
+  composite: 33.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.62
+      contribution: -0.85
       facet: regulatory
       mean: 18.4
-      score: 22.5
+      score: 12.7
       weight: 0.15
-    base: 34.24
+    base: 34.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.86
+    uncapped: 33.31
   coverage:
     artifact_dirs: 27
     catalog_earned: 58.3
@@ -379,12 +376,12 @@ score:
     catalog_gap: 56.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 34.0
     contract_governance: 9.8
     contract_quality: 58.2
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 71.4
     operational_transparency: 9.5
   jurisdiction:
@@ -414,9 +411,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 12.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

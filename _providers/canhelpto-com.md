@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.2
-  scored_at: '2026-11-28'
+  score: 18.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Customer support API for MCP servers, providing ticket, reply, feedback and CSAT endpoints.
@@ -155,7 +157,7 @@ plans:
 - name: canhelpto Plans Pricing
   plan_count: 2
   slug: canhelpto-com-plans-pricing
-random_paper: 22
+random_paper: 6
 score:
   band: emerging
   composite: 22.5
@@ -167,9 +169,9 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 21.98
+    base: 21.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.51
+    uncapped: 22.47
   coverage:
     artifact_dirs: 16
     catalog_earned: 43.0
@@ -182,7 +184,7 @@ score:
     access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 8.9
+    developer_ergonomics: 8.7
     discoverability: 69.6
     operational_transparency: 0.0
   previous_composite: 22.5
@@ -200,8 +202,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

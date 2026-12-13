@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 7.3
-  scored_at: '2026-11-28'
+  score: 9.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API for Hebrew Bible App providing biblical texts and resources.
@@ -99,6 +101,10 @@ common:
   title: ''
   type: Website
   url: https://hebrewbible.app/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://hebrewbible.app/.well-known/agent-skills/index.json
 created: '2026-11-11'
 description: Hebrew Bible App provides a free online Jewish Bible platform offering the complete Torah, Tanakh, and Hebrew scriptures with word‑by‑word interlinear audio in multiple languages, commentary from classical scholars such as Rashi, Rambam, and Ibn Ezra, and features like weekly Parsha, study tools, community chat, and premium plans. The service is built by Cohen Apps in Jerusalem and aims to make Jewish texts accessible worldwide.
 image: https://hebrewbible.app/assets/images/bg-welcome.webp
@@ -114,22 +120,22 @@ network: true
 overview: 'Hebrew Bible App is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Bible, Judaism, Education, Open Source, and Community.
 
 
-  Hebrew Bible App''s developer surface includes pricing, API reference, and 9 more developer resources.'
-random_paper: 5
+  Hebrew Bible App''s developer surface includes pricing, API reference, and 10 more developer resources.'
+random_paper: 1
 score:
   band: minimal
-  composite: 10.1
+  composite: 9.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.44
+      contribution: -2.02
       facet: regulatory
       mean: 18.4
-      score: 8.8
+      score: 4.9
       weight: 0.15
-    base: 11.49
+    base: 11.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.05
+    uncapped: 9.01
   coverage:
     artifact_dirs: 9
     catalog_earned: 32.0
@@ -137,12 +143,12 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.1
   facets:
-    access_clarity: 17.0
+    access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 13.3
     discoverability: 66.7
     operational_transparency: 0.0
   needs_work:
@@ -160,9 +166,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 8.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 4.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

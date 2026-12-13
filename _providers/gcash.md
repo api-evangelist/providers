@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,7 +33,8 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,23 +43,56 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-28'
-api_count: 1
+  score: 26.9
+  scored_at: '2026-12-12'
+api_count: 2
 apis:
 - description: Merchant-facing payment API for GCash mini programs — cashier payment, payment inquiry, refund and refund inquiry, plus OAuth2 user authorization (authCode -> applyToken). Signed requests (Client-Id +
   name: GCash Mini Program Open API
   slug: gcash-mini-program-open-api
-artifact_total: 5
+- description: GCash API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-09); not the provider's own document.
+  name: GCash API
+  slug: gcash-api
+artifact_total: 14
 asyncapis:
 - description: ''
   name: Gcash Payments Webhooks
   slug: gcash-payments-webhooks
 common:
+- group: design
+  href: https://artifacts.apis.io/gcash/rules/gcash-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/gcash-rules.yml
+- group: design
+  href: https://artifacts.apis.io/gcash/json-ld/gcash-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/gcash-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/gcash/vocabulary/gcash-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/gcash-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/gcash/data-model/gcash-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/gcash-data-model.yml
+- group: other
+  href: https://artifacts.apis.io/gcash/hosts/gcash-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/gcash-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/gcash/vendors/gcash-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/gcash-vendors.yml
 - group: company
   title: ''
   type: Website
-  url: https://new.gcash.com/
+  url: https://gcash.com/
 - group: start
   title: ''
   type: DeveloperPortal
@@ -175,25 +210,70 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/gcash-ai-preferences.yml
+coverage:
+  checked: '2026-12-09'
+  detail: API documentation requires partner onboarding and OAuth2 credentials, preventing public access.
+  evidence:
+  - status: 200
+    url: https://apiportal.gcash.com
+  reason: auth-required
+  state: gated
 created: '2026-07-17'
 description: 'GCash (operated by Mynt / G-Xchange, Inc.) is the Philippines'' largest mobile wallet and e-money platform, offering payments, transfers, QR checkout, bills payment, savings, lending and insurance to tens of millions of users. For developers and businesses it exposes a partner-gated API surface: the GCash API Portal (discover and subscribe to API products such as In-Store QR, Webpay, GLife and Funds Disbursement) and the GCash Mini Program Open API, which lets merchants build in-app mini programs with cashier payments, refunds and user authorization. API requests are secured with per-request RSA256/ECC224 signatures plus an OAuth2 authorization-code user flow, with idempotent payment operations and asynchronous webhook notifications. This profile was seeded as a portfolio lead and enriched from GCash''s public developer documentation.'
 image: https://logo.clearbit.com/gcash.com
+json_schemas:
+- name: PostV1AuthorizationsApplytokenRequest
+  property_count: 5
+  slug: gcash-post-v1-authorizations-applytoken-request
+- name: PostV1AuthorizationsApplytokenResponse
+  property_count: 7
+  slug: gcash-post-v1-authorizations-applytoken-response
+- name: PostV1PaymentsPayRequest
+  property_count: 16
+  slug: gcash-post-v1-payments-pay-request
+- name: PostV1PaymentsPayResponse
+  property_count: 11
+  slug: gcash-post-v1-payments-pay-response
+- name: PostV1PaymentsRefundRequest
+  property_count: 7
+  slug: gcash-post-v1-payments-refund-request
+- name: PostV1PaymentsRefundResponse
+  property_count: 4
+  slug: gcash-post-v1-payments-refund-response
+jsonld:
+- class_count: 8
+  name: Gcash Context
+  property_count: 40
+  slug: gcash-context
 layout: provider
 modified: '2026-07-19'
 name: GCash
 nav: Providers
 network: true
-overview: 'GCash is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Payments, Mobile Wallet, E-Money, and Fintech.
+overview: 'GCash is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Payments, Mobile Wallet, E-Money, and Fintech.
 
 
-  The GCash catalog on APIs.io includes 1 event-driven AsyncAPI specification.
+  The GCash catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  GCash''s developer surface includes documentation, API reference, getting-started guide, support, authentication, sandbox, and 20 more developer resources.'
-random_paper: 24
+  GCash''s developer surface includes documentation, API reference, getting-started guide, support, authentication, sandbox, and 26 more developer resources.'
+random_paper: 14
+rules:
+- authorship: generated
+  effective_rule_count: 78
+  extends:
+  - spectral:oas
+  name: GCash API Rules
+  rule_count: 37
+  severity_counts:
+    error: 35
+    hint: 0
+    info: 1
+    warn: 1
+  slug: gcash-rules
 score:
   band: thin
-  composite: 36.7
+  composite: 36.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -202,23 +282,23 @@ score:
       mean: 19.5
       score: 27.7
       weight: 0.15
-    base: 35.51
+    base: 34.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.74
+    uncapped: 36.18
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 37.0
+    artifact_dirs: 29
+    catalog_earned: 57.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 78.0
+    catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.5
   facets:
     access_clarity: 29.8
-    contract_governance: 4.5
-    contract_quality: 39.0
-    developer_ergonomics: 52.4
-    discoverability: 66.1
+    contract_governance: 22.0
+    contract_quality: 32.9
+    developer_ergonomics: 51.2
+    discoverability: 57.1
     operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -230,6 +310,11 @@ score:
   previous_composite: 36.7
   provenance:
     conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
     mcp: derived
   regulatory:
     applies: true
@@ -237,8 +322,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -268,5 +353,5 @@ tags:
 - Digital Payments
 - Philippines
 - QR Payments
-website: https://new.gcash.com/
+website: https://gcash.com/
 ---

@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.7
-  scored_at: '2026-11-28'
+  score: 54.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 139
   human_in_the_loop: 10
@@ -1837,6 +1839,66 @@ common:
   title: ''
   type: DataLicense
   url: data-license/google-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/google/elephant-goldfish-model
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/google/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/google/rust-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/google/lightflow
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/google/skills_lint.dart
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/google/agents-cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/google/mantis
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/google/agentmesh
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/google/esmeralda
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/google/agents-cli-extensions
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/google/aetherux
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/google/langextract
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/google/ax
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/google/three-live
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/google/xrblocks
 created: '2023-11-08'
 description: Google is the parent of the Google API estate, publishing public APIs across Google Cloud (compute, data, AI and the Apigee API platform), Google Workspace (Gmail, Drive, Docs, Calendar, Meet), Maps, YouTube, Ads, Analytics, Firebase and Android. Its APIs are documented at developers.google.com and described machine-readably through the Google APIs Discovery Service.
 features:
@@ -2452,12 +2514,12 @@ overview: 'Google publishes 9 API contracts, indexed on the [APIs.io](https://ap
   The Google catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Google''s developer surface includes CLI, changelog, documentation, pricing, authentication, engineering blog, developer console, and 63 more developer resources.'
+  Google''s developer surface includes CLI, changelog, documentation, pricing, authentication, engineering blog, developer console, and 78 more developer resources.'
 plans:
 - name: Google Plans Pricing
   plan_count: 10
   slug: google-plans-pricing
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: Google Rate Limits
@@ -2482,7 +2544,7 @@ scopes:
   summary_line: 18 scopes · implicit/authorizationCode
 score:
   band: exemplar
-  composite: 70.3
+  composite: 70.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2497,9 +2559,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 66.16
+    base: 66.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.33
+    uncapped: 70.41
   coverage:
     artifact_dirs: 46
     catalog_earned: 63.8
@@ -2507,12 +2569,12 @@ score:
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 78.7
     contract_governance: 22.0
     contract_quality: 69.3
-    developer_ergonomics: 80.4
+    developer_ergonomics: 80.8
     discoverability: 63.3
     operational_transparency: 61.9
   jurisdiction:
@@ -2528,7 +2590,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 80
+      total: 67
     mcp: first-party
     skills: derived
   regulatory:
@@ -2537,8 +2599,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

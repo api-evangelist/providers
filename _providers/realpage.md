@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 11
 apis:
 - description: RealPage's integration marketplace and partner API surface offering standardised APIs across RealPage products for ATS-like data exchange, property data, residents, leases, and financials. Access is p
@@ -79,6 +81,11 @@ apis:
   slug: analytics
 artifact_total: 16
 common:
+- group: build
+  href: https://artifacts.apis.io/realpage/integrations/realpage-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/realpage-integration-edges.yml
 - group: agent
   href: https://artifacts.apis.io/realpage/well-known/realpage-well-known.yml
   title: ''
@@ -201,16 +208,12 @@ common:
   type: DataLicense
   url: data-license/realpage-data-license.yml
 coverage:
-  checked: '2026-10-20'
-  detail: developer.realpage.com publicly lists 16 AppPartner APIs (Accounts Payable v2, Knock API, Resident Management, Units...) as route names only, with route-level docs and credentials behind AppPartner vendor registration at /get-started, so no contract was published or generatable.
+  checked: '2026-12-10'
+  detail: Public spec endpoints like https://api.realpage.com/openapi.json return 404, and the developer portal does not expose any machine‑readable contract, indicating the API is gated behind partner authentication.
   evidence:
-  - status: 200
-    url: https://developer.realpage.com/explore/api
-  - status: 200
-    url: https://developer.realpage.com/get-started
   - status: 404
     url: https://api.realpage.com/openapi.json
-  reason: partner-login
+  reason: auth-required
   state: gated
 created: '2026-05-23'
 description: RealPage is a multifamily and rental-housing software company offering property management, marketing, leasing, resident experience, accounting, facilities, utility, spend, revenue management, and AI workforce tooling across a large portfolio of products including OneSite, Knock CRM, G5 Marketing, Online Leasing, LOFT Resident Portal, AI Revenue Management, Lumina AI Workforce, and the RealPage Exchange (RPX) integration platform. RealPage is enterprise sales-led; partner integrations are exposed through the RPX integration marketplace and provisioned under contract rather than via a public self-serve developer portal.
@@ -231,19 +234,19 @@ network: true
 overview: 'RealPage is listed with 11 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Property Management, Multifamily, Rental Housing, Revenue Management, and Leasing.
 
 
-  RealPage''s developer surface includes engineering blog, API reference, signup flow, training material, support, and 22 more developer resources.'
+  RealPage''s developer surface includes engineering blog, API reference, signup flow, training material, support, and 23 more developer resources.'
 plans:
 - name: RealPage Plans Pricing
   plan_count: 1
   slug: realpage-plans-pricing
-random_paper: 1
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: RealPage Rate Limits
   slug: realpage-rate-limits
 score:
-  band: thin
-  composite: 26.5
+  band: emerging
+  composite: 21.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -252,35 +255,36 @@ score:
       mean: 15.1
       score: 25.5
       weight: 0.15
-    base: 24.92
+    base: 19.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.48
+    uncapped: 20.96
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 39.0
     catalog_earned_first_party: 0.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -5.5
   facets:
-    access_clarity: 46.8
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 33.3
+    developer_ergonomics: 16.3
     discoverability: 64.3
     operational_transparency: 19.0
   previous_composite: 26.5
-  provenance: null
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 35.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Cito UFC API provides esports data including UFC match info and statistics.
@@ -56,11 +58,63 @@ apis:
   baseurl_source: declared
   description: 'Bare Knuckle Fighting Championship: every event since 2018, full cards, results, round-by-round punch statistics, fighters, official rankings and live cards.'
   name: Cito CS2 API BKFC API
+  phrasing_intents:
+  - id: getBkfc
+    intent: Get the BKFC overview
+    question: Who are the current BKFC champions and what is the next event?
+  - id: getBkfcSearch
+    intent: Search fighters and events by name
+    question: How do I find a fighter or event by name or nickname?
+  - id: getBkfcSyncStatus
+    intent: Check BKFC data freshness
+    question: When was the BKFC data last synced?
+  - id: getBkfcEvents
+    intent: List BKFC events
+    question: What BKFC events have happened since 2018?
+  - id: getBkfcEventsUpcoming
+    intent: List upcoming BKFC events
+    question: What BKFC events are coming up?
+  - id: getBkfcEventsRecent
+    intent: List recent BKFC results
+    question: What has happened in BKFC recently?
+  - id: getBkfcEventsBySlug
+    intent: Get a BKFC event with its full card
+    question: How do I see every bout on a BKFC fight card?
+  - id: getBkfcEventsBySlugBouts
+    intent: List the bouts on a BKFC event
+    question: Which fighters are on a particular BKFC fight card?
+  phrasing_ops: 24
   slug: citoapi-bkfc-api
 - baseURL: https://api.citoapi.com/api/v1
   baseurl_source: declared
   description: Call of Duty (CDL) matches, live scores, players, organizations, tournaments, standings, transfers, and leaderboards.
   name: Cito CS2 API Call of Duty API
+  phrasing_intents:
+  - id: searchCod
+    intent: Search Call of Duty players, teams and tournaments
+    question: How do I find a Call of Duty player by name?
+  - id: listCodMatches
+    intent: List recently completed Call of Duty matches
+    question: What was the score of a team's most recent match?
+  - id: getCodLiveMatches
+    intent: List currently live Call of Duty matches
+    question: Which Call of Duty matches are live right now?
+  - id: listCodUpcomingMatches
+    intent: List upcoming Call of Duty matches
+    question: What Call of Duty matches are scheduled for the next week?
+  - id: listCodRecentMatches
+    intent: List recently completed Call of Duty matches
+    question: Which Call of Duty matches ended in the last week?
+  - id: getCodMatch
+    intent: Get one Call of Duty match
+    question: What were the scores in a particular Call of Duty match?
+  - id: getCodMatchMaps
+    intent: Break down a Call of Duty match map by map
+    question: How did each map score in a Call of Duty match?
+  - id: getCodMatchPlayerStats
+    intent: Get a Call of Duty match's player stats
+    question: What were the K/D and damage stats for players in a match?
+  phrasing_ops: 21
   slug: citoapi-call-of-duty-api
 - baseURL: https://api.citoapi.com/api/v1
   baseurl_source: declared
@@ -71,36 +125,179 @@ apis:
   baseurl_source: declared
   description: Dota 2 esports matches, teams, players, tournaments, player stats, and radar snapshots.
   name: Cito CS2 API Dota 2 API
+  phrasing_intents:
+  - id: getDota2Overview
+    intent: Get Dota 2 coverage counts and sync status
+    question: How many Dota 2 matches and tournaments does Cito cover?
+  - id: searchDota2
+    intent: Search Dota 2 teams, players, tournaments and matches
+    question: Can I search for a Dota 2 player by name?
+  - id: getDota2LiveMatches
+    intent: List live Dota 2 matches
+    question: Which Dota 2 matches are live right now?
+  - id: getDota2MatchLive
+    intent: Get a live snapshot of a Dota 2 match
+    question: What is the current clock and gold lead in a live match?
+  - id: getDota2UpcomingMatches
+    intent: List upcoming Dota 2 matches
+    question: What Dota 2 matches are scheduled for tomorrow?
+  - id: getDota2RecentMatches
+    intent: List recent Dota 2 results
+    question: Who won the most recent Dota 2 match?
+  - id: getDota2Match
+    intent: Get details of a Dota 2 match
+    question: Which teams played in a given match?
+  - id: getDota2MatchPlayerStats
+    intent: Get per-game player stats for a match
+    question: How did each player perform in a match?
+  phrasing_ops: 13
   slug: citoapi-dota-2-api
 - baseURL: https://api.citoapi.com/api/v1
   baseurl_source: declared
   description: Fortnite competitive matches, tournaments/events, live leaderboards, players, orgs, pro rankings, transfers, and earnings leaderboards.
   name: Cito CS2 API Fortnite API
+  phrasing_intents:
+  - id: searchFortnite
+    intent: Search Fortnite players, orgs and tournaments
+    question: How do I find a Fortnite player by name?
+  - id: listFortniteMatches
+    intent: List competitive Fortnite matches
+    question: What individual matches were played in a tournament window?
+  - id: getFortniteMatch
+    intent: Get a Fortnite competitive match
+    question: What session metadata is stored for one Fortnite match?
+  - id: getFortniteMatchStats
+    intent: Get player stats for a Fortnite match
+    question: How do I see each player's kills and damage in a Fortnite match?
+  - id: getFortniteMatchKillFeed
+    intent: Get the elimination feed of a Fortnite match
+    question: Who eliminated whom in a Fortnite match replay?
+  - id: listFortniteTournaments
+    intent: List Fortnite tournaments
+    question: Which Fortnite tournaments are running in a given region?
+  - id: getFortniteLiveTournaments
+    intent: List currently live Fortnite tournaments
+    question: What Fortnite tournaments are live right now?
+  - id: getFortniteUpcomingTournaments
+    intent: List upcoming Fortnite tournaments
+    question: Which Fortnite tournaments are coming up next?
+  phrasing_ops: 21
   slug: citoapi-fortnite-api
 - baseURL: https://api.citoapi.com/api/v1
   baseurl_source: declared
   description: Generate QR codes with optional logo overlay.
   name: Cito CS2 API QR Code API
+  phrasing_intents:
+  - id: generateQrGet
+    intent: Generate a simple QR code from a URL
+    question: How do I turn a URL into a QR code with a simple GET request?
+  - id: generateQrPost
+    intent: Generate a QR code with a logo overlay
+    question: Can I put a logo in the middle of a generated QR code?
+  phrasing_ops: 2
   slug: citoapi-qr-code-api
 - baseURL: https://api.citoapi.com/api/v1
   baseurl_source: declared
   description: 'Real American Freestyle professional wrestling: events, cards, results with per-period scores and takedowns, athletes, champions and live results.'
   name: Cito CS2 API RAF Wrestling API
+  phrasing_intents:
+  - id: getRaf
+    intent: Get the RAF wrestling league overview
+    question: Who are the current champions and next event in RAF wrestling?
+  - id: getRafSearch
+    intent: Search RAF athletes and events by name
+    question: How do I find the athlete slug for a wrestler before looking up their record?
+  - id: getRafSyncStatus
+    intent: Check RAF data freshness
+    question: When was RAF wrestling data last synced?
+  - id: getRafCoverage
+    intent: See field coverage for an RAF event
+    question: What percentage of bouts in an RAF event have period scores and takedowns?
+  - id: getRafRules
+    intent: Get the RAF ruleset
+    question: How many periods does RAF wrestling use and what are the scoring values?
+  - id: getRafEvents
+    intent: List RAF wrestling events
+    question: What RAF events are scheduled or live right now?
+  - id: getRafEventsUpcoming
+    intent: List upcoming RAF events
+    question: What RAF events are coming up next?
+  - id: getRafEventsRecent
+    intent: List recent RAF results
+    question: What were the results of the most recent RAF events?
+  phrasing_ops: 30
   slug: citoapi-raf-wrestling-api
 - baseURL: https://api.citoapi.com/api/v1
   baseurl_source: declared
   description: The Tennis API from Cito CS2 API — 54 operation(s) for tennis.
   name: Cito CS2 API Tennis API
+  phrasing_intents:
+  - id: tennisLiveWebsocket
+    intent: Connect to live tennis point-by-point
+    question: How do I get point-by-point tennis scores over WebSocket?
+  - id: tennis_health_check_health_get
+    intent: Check tennis service health
+    question: Is the tennis data service up?
+  - id: tennis_health_sync_health_sync_get
+    intent: Check tennis background sync jobs
+    question: Are the tennis background sync jobs running?
+  - id: tennis_list_live_matches_matches_live_get
+    intent: List active live tennis matches
+    question: Which tennis matches are in progress right now?
+  - id: tennis_list_upcoming_matches_matches_upcoming_get
+    intent: List upcoming tennis fixtures
+    question: What tennis matches are scheduled for the next few days?
+  - id: tennis_get_live_match_matches_live__match_id__get
+    intent: Get live tennis match state
+    question: What is the real-time score of a live tennis match?
+  - id: tennis_list_players_players_get
+    intent: List tennis players
+    question: Who are the ATP and WTA tennis players?
+  - id: tennis_search_players_players_search_get
+    intent: Autocomplete tennis player names
+    question: How do I build a tennis player autocomplete dropdown?
+  phrasing_ops: 54
   slug: citoapi-tennis-api
 - baseURL: https://api.citoapi.com/api/v1
   baseurl_source: declared
   description: UFC rankings, fighters, fighter profile stats, events, fight cards, bouts, and results.
   name: Cito CS2 API UFC API
+  phrasing_intents:
+  - id: getUfcOverview
+    intent: Get UFC coverage counts and endpoints
+    question: How many UFC coverage counts does the API return?
+  - id: getUfcRankings
+    intent: Get compatibility UFC rankings
+    question: Can I get the compatibility rankings feed for a division?
+  - id: getUfcMediaRankings
+    intent: Get the canonical UFC Media Panel rankings
+    question: Where do I get the official UFC.com Media Panel rankings feed?
+  - id: getUfcMediaRankingsByDivision
+    intent: Get Media Panel rankings for one division
+    question: What are the official lightweight rankings on the Media Panel?
+  - id: listUfcFighters
+    intent: List UFC fighters
+    question: Who are the active UFC fighters in a division?
+  - id: getUfcFighter
+    intent: Get a UFC fighter profile
+    question: What is a specific fighter's record and ranking links?
+  - id: getUfcFighterStats
+    intent: Get a UFC fighter's stats
+    question: How accurate is a fighter's striking and takedown defense?
+  - id: listUfcEvents
+    intent: List UFC events
+    question: Which UFC events have fight-level stats?
+  phrasing_ops: 29
   slug: citoapi-ufc-api
 - baseURL: https://api.citoapi.com/api/v1
   baseurl_source: declared
   description: Health and status endpoints.
   name: Cito CS2 API Utility API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check the server health
+    question: Is the server up and running?
+  phrasing_ops: 1
   slug: citoapi-utility-api
 artifact_total: 26
 asyncapis:
@@ -348,7 +545,7 @@ rules:
   slug: citoapi-rules
 score:
   band: strong
-  composite: 61.5
+  composite: 61.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -363,22 +560,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.66
+    base: 61.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.48
+    uncapped: 61.22
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 81.8
     catalog_earned_first_party: 24.0
     catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 71.8
-    developer_ergonomics: 54.8
+    developer_ergonomics: 53.5
     discoverability: 64.3
     operational_transparency: 64.3
   previous_composite: 61.5
@@ -396,8 +593,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

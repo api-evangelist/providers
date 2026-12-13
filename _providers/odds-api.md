@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -43,77 +45,229 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.5
-  scored_at: '2026-11-28'
+  score: 43.1
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.odds-api.net/v1
   baseurl_source: declared
   description: Current API identity, usage counters, and contract limits.
   name: Odds API Account API
+  phrasing_intents:
+  - id: me_me_get
+    intent: Get my account identity and capabilities
+    question: Which API key am I authenticated as?
+  - id: usage_usage_get
+    intent: Check my API credit usage
+    question: How many API credits have I used so far?
+  - id: limits_limits_get
+    intent: Get my API limits
+    question: What are my API-credit and request limits?
+  phrasing_ops: 3
   slug: odds-api-account-api
 - baseURL: https://api.odds-api.net/v1
   baseurl_source: declared
   description: Positive EV, arbitrage, middle, and bonus-bet opportunity feeds.
   name: Odds API Betting opportunities API
+  phrasing_intents:
+  - id: snapshot_bets_snapshot_get
+    intent: Get a snapshot of betting opportunities
+    question: What betting opportunities are available right now for a given event?
+  - id: stream_bets_stream_get
+    intent: Stream live betting opportunities over SSE
+    question: How do I get live betting opportunity updates without polling snapshots?
+  - id: websocket_bets_ws
+    intent: Stream live betting opportunities over WebSocket
+    question: Is there a WebSocket feed for live betting lines?
+  phrasing_ops: 3
   slug: odds-api-betting-opportunities-api
 - baseURL: https://api.odds-api.net/v1
   baseurl_source: declared
   description: Supported sports, leagues, bookmakers, and approximate market coverage.
   name: Odds API Catalog API
+  phrasing_intents:
+  - id: sports_sports_get
+    intent: List sports with odds coverage
+    question: Which sports does the odds catalog cover?
+  - id: leagues_leagues_get
+    intent: List leagues for a sport
+    question: Which leagues are available for a given sport?
+  - id: bookmakers_bookmakers_get
+    intent: List bookmakers available in a country
+    question: Which bookmakers accept bets in a given country?
+  - id: bookmaker_countries_bookmakers_countries_get
+    intent: List countries and bookmakers per country
+    question: In which countries are bookmakers available?
+  - id: coverage_coverage_get
+    intent: Check bookmaker market coverage
+    question: Which markets does a bookmaker cover for a sport?
+  phrasing_ops: 5
   slug: odds-api-catalog-api
 - baseURL: https://api.odds-api.net/v1
   baseurl_source: declared
   description: Event-linked prediction-market order books with probability ladders, liquidity, and live updates.
   name: Odds API Prediction markets API
+  phrasing_intents:
+  - id: prediction_orderbook_snapshot_events__event_id__prediction_markets_orderbook_snapshot_get
+    intent: Get a prediction market order book snapshot
+    question: What are the Polymarket and Kalshi order books for a WagerWise event?
+  - id: prediction_orderbook_stream_events__event_id__prediction_markets_orderbook_stream_get
+    intent: Stream prediction market order book changes
+    question: How do I get live prediction market order book changes for an event?
+  - id: websocket_events_event_id_prediction_markets_orderbook_ws
+    intent: Open a WebSocket for prediction market order books
+    question: Can I open a WebSocket to receive prediction market order book updates?
+  phrasing_ops: 3
   slug: odds-api-prediction-markets-api
 - baseURL: https://api.odds-api.net/v1
   baseurl_source: declared
   description: Racing event discovery and live racing event updates.
   name: Odds API Racing events API
+  phrasing_intents:
+  - id: list_racing_events_racing_events_get
+    intent: Search horse, greyhound and harness races
+    question: What horse races are starting in Australia today?
+  - id: stream_racing_events_racing_events_stream_get
+    intent: Stream racing events over Server-Sent Events
+    question: How do I get racing event updates as they happen with Server-Sent Events?
+  - id: websocket_racing_events_ws
+    intent: Stream racing events over WebSocket
+    question: Can I get racing event updates in real time over WebSocket?
+  - id: get_racing_event_racing_events__event_id__get
+    intent: Get one racing event's details
+    question: What are the details of a specific race?
+  phrasing_ops: 4
   slug: odds-api-racing-events-api
 - baseURL: https://api.odds-api.net/v1
   baseurl_source: declared
   description: Racing odds snapshots, home racing feeds, Server-Sent Events, and WebSocket updates.
   name: Odds API Racing odds API
+  phrasing_intents:
+  - id: get_racing_odds_snapshot_racing_events__event_id__odds_get
+    intent: Get bookmaker odds snapshots for a race
+    question: What are the current bookmaker prices for a horse race?
+  - id: stream_racing_odds_racing_events__event_id__odds_stream_get
+    intent: Stream race odds changes over SSE
+    question: How do I get live race odds updates over server-sent events?
+  - id: websocket_racing_events_event_id_odds_ws
+    intent: Stream race odds changes over WebSocket
+    question: Can I get live race odds over a WebSocket connection?
+  phrasing_ops: 3
   slug: odds-api-racing-odds-api
 - baseURL: https://api.odds-api.net/v1
   baseurl_source: declared
   description: Sports event result lookup.
   name: Odds API Results API
+  phrasing_intents:
+  - id: get_event_results_events__event_id__results_get
+    intent: Get the result of a sports event
+    question: Has the match or race finished yet?
+  phrasing_ops: 1
   slug: odds-api-results-api
 - baseURL: https://api.odds-api.net/v1
   baseurl_source: declared
   conformant_ops: 0
   description: Upcoming and live sports events plus event metadata.
   name: Odds API Sports events API
+  phrasing_intents:
+  - id: list_events_events_get
+    intent: Search sports and racing events
+    question: Which football matches are scheduled for this weekend?
+  - id: list_live_event_candidates_events_live_get
+    intent: List events candidates for live play
+    question: Which events are candidates for live play right now?
+  - id: get_event_events__event_id__get
+    intent: Get details of a sports event
+    question: What are the current details of a specific event?
+  - id: event_bookmakers_events__event_id__bookmakers_get
+    intent: List bookmakers covering an event
+    question: Which bookmakers offer odds on a given event?
+  phrasing_ops: 4
   slug: odds-api-sports-events-api
 - baseURL: https://api.odds-api.net/v1
   baseurl_source: declared
   description: Sports betting exchange order books with back/lay ladders, liquidity, and live updates.
   name: Odds API Sports exchange API
+  phrasing_intents:
+  - id: exchange_orderbook_snapshot_events__event_id__exchange_orderbook_snapshot_get
+    intent: Get a snapshot of an event's exchange order book
+    question: What were the best back and lay prices on a horse race's exchange book at a given moment?
+  - id: exchange_orderbook_stream_events__event_id__exchange_orderbook_stream_get
+    intent: Stream an event's exchange order book changes
+    question: How do I get live exchange book changes for an event after the initial snapshot?
+  - id: websocket_events_event_id_exchange_orderbook_ws
+    intent: Connect to an event's exchange book WebSocket
+    question: How do I subscribe to live exchange book changes for a tennis match over WebSocket?
+  - id: exchange_markets_events__event_id__exchange_markets_get
+    intent: List an event's available Betfair markets
+    question: Which Betfair markets are available for a soccer match?
+  - id: betfair_event_markets_exchange_betfair_events__betfair_event_id__markets_get
+    intent: List exchange markets for a Betfair event ID
+    question: What markets exist on Betfair for a tennis match by its Betfair event ID?
+  - id: websocket_exchange_orderbooks_ws
+    intent: Subscribe to exchange order books over WebSocket
+    question: How do I subscribe to up to five exchange order books on one WebSocket?
+  - id: websocket_exchange_tennis_scores
+    intent: Subscribe to live tennis scores over WebSocket
+    question: How do I get live tennis scores over WebSocket?
+  phrasing_ops: 7
   slug: odds-api-sports-exchange-api
 - baseURL: https://api.odds-api.net/v1
   baseurl_source: declared
   description: Sports odds snapshots, line movement, Server-Sent Events, and WebSocket updates.
   name: Odds API Sports odds API
+  phrasing_intents:
+  - id: odds_snapshot_events__event_id__odds_snapshot_get
+    intent: Get the current odds snapshot for an event
+    question: What are the current odds lines for a sporting event right now?
+  - id: odds_stream_events__event_id__odds_stream_get
+    intent: Stream live odds changes for an event
+    question: How do I get live odds updates for a game as they happen?
+  - id: websocket_events_event_id_odds_ws
+    intent: Connect to an event's odds WebSocket
+    question: Can I get live odds changes over a WebSocket instead of SSE?
+  - id: odds_history_events__event_id__odds_history_get
+    intent: Get odds history for a selection
+    question: How has a particular selection's odds moved over time?
+  - id: odds_history_stream_events__event_id__odds_history_stream_get
+    intent: Stream line movement for a selection
+    question: How do I chart a selection's odds movement live?
+  - id: websocket_events_event_id_odds_history_ws
+    intent: Connect to a selection's odds history WebSocket
+    question: Can I get line movement for a selection over a WebSocket?
+  phrasing_ops: 6
   slug: odds-api-sports-odds-api
 - baseURL: https://api.odds-api.net/v1
   baseurl_source: declared
   conformant_ops: 1
   description: API identity, base URL, authentication, and reference links.
   name: Odds API Start here API
+  phrasing_intents:
+  - id: root__get
+    intent: Get API metadata
+    question: What version of the Odds API is this?
+  phrasing_ops: 1
   slug: odds-api-start-here-api
 - baseURL: https://api.odds-api.net/v1
   baseurl_source: declared
   conformant_ops: 1
   description: Buyer-facing API availability, latency, stream health, and rate-limit health.
   name: Odds API Status API
+  phrasing_intents:
+  - id: public_status_status_get
+    intent: Check public API health
+    question: Is the public odds API up right now?
+  phrasing_ops: 1
   slug: odds-api-status-api
 - baseURL: https://api.odds-api.net/v1
   baseurl_source: declared
   description: Public-safe embeddable widget feeds for approved API clients.
   name: Odds API Widgets API
+  phrasing_intents:
+  - id: odds_ticker_widgets_odds_ticker_get
+    intent: Get an embeddable odds ticker
+    question: How do I get a live odds ticker for a league and bookmaker?
+  phrasing_ops: 1
   slug: odds-api-widgets-api
 artifact_total: 26
 common:
@@ -268,7 +422,7 @@ plans:
 - name: Odds API Price Estimates
   plan_count: 0
   slug: odds-api-price-estimates
-random_paper: 5
+random_paper: 1
 rate_limits:
 - limit_count: 5
   name: Odds API Rate Limits
@@ -288,7 +442,7 @@ rules:
   slug: odds-api-rules
 score:
   band: strong
-  composite: 66.4
+  composite: 66.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -297,9 +451,9 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 64.12
+    base: 63.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.42
+    uncapped: 66.12
   coverage:
     artifact_dirs: 36
     catalog_earned: 68.5
@@ -307,12 +461,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 65.6
-    developer_ergonomics: 63.6
+    developer_ergonomics: 62.1
     discoverability: 81.7
     operational_transparency: 61.9
   previous_composite: 66.4
@@ -331,8 +485,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

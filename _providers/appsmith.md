@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-28'
+  score: 33.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -305,6 +307,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/appsmith-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/appsmithorg/kite-claude-plugin
 created: 2026-03-27
 description: 'Appsmith is an open source (Apache-2.0) low-code platform for building internal tools, admin panels and workflow applications on top of 25+ databases and any REST or GraphQL API. It runs self-hosted via Docker, Kubernetes or Helm, or as Appsmith Cloud. Its agent surface is a first-party Model Context Protocol server bundled into the Appsmith image and fronted at /mcp, exposing 61 tools that build and edit applications under the calling user''s own permissions; it ships disabled by default and requires a per-user mcp_ token. Appsmith publishes no public REST API reference: the platform API at /api/v1 is undocumented editor traffic and its springdoc OpenAPI surface is disabled by default and authenticated when enabled.'
 examples:
@@ -354,7 +360,7 @@ overview: 'Appsmith publishes 1 API contract, indexed on the [APIs.io](https://a
   The Appsmith catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Appsmith''s developer surface includes authentication, documentation, changelog, CLI, getting-started guide, support, engineering blog, and 37 more developer resources.'
+  Appsmith''s developer surface includes authentication, documentation, changelog, CLI, getting-started guide, support, engineering blog, and 38 more developer resources.'
 plans:
 - name: Appsmith Plans Pricing
   plan_count: 4
@@ -362,7 +368,7 @@ plans:
 - name: Appsmith Price Estimates
   plan_count: 0
   slug: appsmith-price-estimates
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 6
   name: Appsmith Rate Limits
@@ -393,7 +399,7 @@ rules:
   slug: appsmith-spectral-rules
 score:
   band: exemplar
-  composite: 67.7
+  composite: 67.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -403,9 +409,9 @@ score:
       score: 35.3
       weight: 0.15
     - against: base
-      contribution: 3.85
+      contribution: 3.38
       facet: open_source
-      score: 100.0
+      score: 95.5
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -413,27 +419,27 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.49
+    base: 61.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.66
+    uncapped: 67.45
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 86.4
     catalog_earned_first_party: 24.0
     catalog_gap: 28.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 83.0
     contract_governance: 27.3
     contract_quality: 70.2
-    developer_ergonomics: 44.6
+    developer_ergonomics: 45.9
     discoverability: 61.7
     operational_transparency: 69.0
   open_source:
     applies: true
-    score: 100.0
+    score: 95.5
   previous_composite: 67.7
   provenance:
     agentic_access: derived
@@ -451,8 +457,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

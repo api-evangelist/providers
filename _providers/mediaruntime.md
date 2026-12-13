@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.8
-  scored_at: '2026-11-28'
+  score: 40.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 1
@@ -63,21 +65,62 @@ apis:
   conformant_ops: 1
   description: Public capability and contract discovery.
   name: MediaRuntime Discovery API
+  phrasing_intents:
+  - id: getCapabilities
+    intent: List supported job capabilities
+    question: Which presets, aliases and input requirements does the media processing service support?
+  phrasing_ops: 1
   slug: mediaruntime-discovery-api
 - baseURL: https://mediaruntime.com
   baseurl_source: spec
   description: Redeem completed job output bundles.
   name: MediaRuntime Job Results API
+  phrasing_intents:
+  - id: downloadJobBundle
+    intent: Download a completed job's output bundle
+    question: How do I download the ZIP output bundle of a completed job?
+  - id: listJobArtifacts
+    intent: List the outputs of a completed job
+    question: Which files did a completed job produce?
+  - id: downloadJobArtifact
+    intent: Download one artifact of a completed job
+    question: How do I download a single file from a completed job's outputs?
+  phrasing_ops: 3
   slug: mediaruntime-job-results-api
 - baseURL: https://mediaruntime.com
   baseurl_source: spec
   description: Create, list, and inspect asynchronous media jobs.
   name: MediaRuntime Jobs API
+  phrasing_intents:
+  - id: listJobs
+    intent: List media processing jobs
+    question: Which media processing jobs have I run, newest first?
+  - id: createJob
+    intent: Create a media processing job
+    question: How do I start processing a video or image file asynchronously?
+  - id: getJob
+    intent: Get a media processing job
+    question: What is the current status and billing of one of my media jobs?
+  phrasing_ops: 3
   slug: mediaruntime-jobs-api
 - baseURL: https://mediaruntime.com
   baseurl_source: spec
   description: Read analysis reports produced by requested presets.
   name: MediaRuntime Media Analysis API
+  phrasing_intents:
+  - id: getCodeDetections
+    intent: Get QR and barcode detections for a job
+    question: Where are the QR and barcode detections for my video analysis job?
+  - id: getCompatibilityReport
+    intent: Get browser and device compatibility for a job
+    question: Which browsers and devices does my video work on according to the analysis?
+  - id: getMediaReport
+    intent: Get the forensic media report for a job
+    question: What forensic media analysis was done on my video?
+  - id: getClipCandidates
+    intent: Get the reviewed-source clip plan for a job
+    question: Which transcript ranges are candidates for a clip from my analysis?
+  phrasing_ops: 4
   slug: mediaruntime-media-analysis-api
 - baseURL: https://mediaruntime.com
   baseurl_source: spec
@@ -88,11 +131,36 @@ apis:
   baseurl_source: spec
   description: Read a job's requested moderation verdict.
   name: MediaRuntime Moderation API
+  phrasing_intents:
+  - id: getModerationResult
+    intent: Get a moderation verdict for a job
+    question: What did the moderation verdict say for a job?
+  phrasing_ops: 1
   slug: mediaruntime-moderation-api
 - baseURL: https://mediaruntime.com
   baseurl_source: spec
   description: Manage immutable, account-scoped processing recipes.
   name: MediaRuntime Recipes API
+  phrasing_intents:
+  - id: listRecipes
+    intent: List hosted recipes
+    question: Which built-in and account recipes can I use?
+  - id: createRecipe
+    intent: Create a hosted recipe
+    question: How do I create a new recipe for my account?
+  - id: archiveRecipe
+    intent: Archive a hosted recipe
+    question: How do I stop new jobs using a recipe?
+  - id: getRecipe
+    intent: Get a hosted recipe
+    question: What does the latest version of a recipe contain?
+  - id: createRecipeVersion
+    intent: Add a version to a hosted recipe
+    question: How do I add a new version to an existing recipe?
+  - id: getRecipeVersion
+    intent: Get one recipe version
+    question: Can I fetch a specific version of a recipe?
+  phrasing_ops: 6
   slug: mediaruntime-recipes-api
 - baseURL: https://mediaruntime.com
   baseurl_source: spec
@@ -103,32 +171,107 @@ apis:
   baseurl_source: spec
   description: Optional upload targets for local media bytes.
   name: MediaRuntime Uploads API
+  phrasing_intents:
+  - id: createUploadUrl
+    intent: Create a short-lived upload target for media
+    question: How do I get a temporary upload target for a local video file?
+  phrasing_ops: 1
   slug: mediaruntime-uploads-api
 - baseURL: https://mediaruntime.com
   baseurl_source: spec
   description: Configure the account watermark logo.
   name: MediaRuntime Watermarks API
+  phrasing_intents:
+  - id: confirmWatermarkLogo
+    intent: Confirm a watermark logo
+    question: How do I save my watermark logo after uploading it?
+  - id: createWatermarkLogoUploadUrl
+    intent: Create a watermark logo upload target
+    question: How do I get a place to upload my watermark logo?
+  phrasing_ops: 2
   slug: mediaruntime-watermarks-api
 - baseURL: https://mediaruntime.com
   baseurl_source: spec
   description: Retry delivery of signed terminal events.
   name: MediaRuntime Webhooks API
+  phrasing_intents:
+  - id: retryJobWebhook
+    intent: Retry a terminal webhook
+    question: How do I resend the signed terminal webhook for a job that already finished?
+  phrasing_ops: 1
   slug: mediaruntime-webhooks-api
 - baseURL: https://mediaruntime.com
   baseurl_source: spec
   conformant_ops: 2
   description: Browse MediaRuntime character packs and their public previews.
   name: MediaRuntime Marketplace API
+  phrasing_intents:
+  - id: listMarketplacePacks
+    intent: Browse published character packs
+    question: Which character packs are published on the marketplace?
+  - id: getMarketplacePack
+    intent: Get a character pack's details
+    question: What are the preview and hosted-runtime allowance for a character pack?
+  phrasing_ops: 2
   slug: mediaruntime-marketplace-api
 - baseURL: https://mediaruntime.com
   baseurl_source: spec
   description: Configure which activated character packs each application exposes.
   name: MediaRuntime Sticker Collections API
+  phrasing_intents:
+  - id: listStickerCollections
+    intent: List sticker collections
+    question: Which sticker collections does my workspace own?
+  - id: createStickerCollection
+    intent: Create a sticker collection
+    question: How do I create a new sticker collection for my workspace?
+  - id: archiveStickerCollection
+    intent: Archive a sticker collection
+    question: How do I stop new use of a sticker collection?
+  - id: getStickerCollection
+    intent: Get a sticker collection
+    question: What packs are enabled in a sticker collection?
+  - id: updateStickerCollection
+    intent: Rename or restore a sticker collection
+    question: Can I rename a sticker collection?
+  - id: listStickerCollectionPackBindings
+    intent: List pack bindings on a collection
+    question: Which packs are bound to a sticker collection?
+  - id: enableStickerCollectionActivation
+    intent: Enable an existing pack activation in a collection
+    question: How do I activate an existing pack in a sticker collection?
+  - id: disableStickerCollectionPack
+    intent: Disable a pack in a sticker collection
+    question: How do I stop a pack from being discovered in a collection?
+  phrasing_ops: 9
   slug: mediaruntime-sticker-collections-api
 - baseURL: https://mediaruntime.com
   baseurl_source: spec
   description: Search, inspect, and resolve collection-scoped hosted stickers.
   name: MediaRuntime Sticker Runtime API
+  phrasing_intents:
+  - id: createStickerRuntimeClientToken
+    intent: Get a client token for sticker runtime
+    question: How do I get a short-lived token to run sticker operations in a collection?
+  - id: getCurrentStickerRuntimeUsage
+    intent: Check sticker runtime usage
+    question: How many sticker operations and bytes have I used this month?
+  - id: listRuntimeStickerPacks
+    intent: List sticker packs enabled for a collection
+    question: Which sticker packs are enabled for new use in a collection?
+  - id: searchRuntimeStickers
+    intent: Search stickers in a collection
+    question: How do I find stickers by keyword in a collection?
+  - id: typeaheadRuntimeStickers
+    intent: Suggest sticker terms
+    question: What sticker terms start with a given prefix in a collection?
+  - id: getRuntimeSticker
+    intent: Get sticker metadata
+    question: What metadata is available for a hosted sticker?
+  - id: resolveRuntimeStickerVariant
+    intent: Get a URL for a sticker variant
+    question: How do I get a short-lived URL for a sticker image?
+  phrasing_ops: 7
   slug: mediaruntime-sticker-runtime-api
 artifact_total: 46
 asyncapis:
@@ -455,7 +598,7 @@ plans:
 - name: MediaRuntime Plans Pricing
   plan_count: 3
   slug: mediaruntime-plans-pricing
-random_paper: 10
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -486,9 +629,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 66.89
+    base: 66.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.71
+    uncapped: 66.75
   coverage:
     artifact_dirs: 40
     catalog_earned: 72.8
@@ -501,7 +644,7 @@ score:
     access_clarity: 80.9
     contract_governance: 22.0
     contract_quality: 85.6
-    developer_ergonomics: 89.9
+    developer_ergonomics: 90.1
     discoverability: 71.4
     operational_transparency: 11.9
   previous_composite: 66.7
@@ -521,8 +664,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

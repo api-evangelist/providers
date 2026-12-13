@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 3
 common:
@@ -104,7 +106,7 @@ overview: 'CRED is profiled on the [APIs.io](https://apis.io/) network. Tagged a
 
 
   CRED''s developer surface includes GitHub presence, engineering blog, and 9 more developer resources.'
-random_paper: 24
+random_paper: 22
 score:
   band: minimal
   composite: 8.1
@@ -116,9 +118,9 @@ score:
       mean: 19.5
       score: 15.2
       weight: 0.15
-    base: 8.75
+    base: 8.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.1
+    uncapped: 8.08
   coverage:
     artifact_dirs: 7
     catalog_earned: 24.0
@@ -131,7 +133,7 @@ score:
     access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 42.9
     operational_transparency: 14.3
   jurisdiction:
@@ -149,8 +151,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 15.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

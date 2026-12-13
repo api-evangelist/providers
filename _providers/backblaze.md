@@ -12,13 +12,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-28'
+  score: 31.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -212,7 +214,7 @@ arazzos:
 - description: Authorize, request a bucket upload URL, then upload a single file to that bucket.
   name: Backblaze Upload a File
   slug: backblaze-upload-file-workflow
-artifact_total: 181
+artifact_total: 212
 collections:
 - collection_type: postman
   name: Backblaze B2 Native API
@@ -236,6 +238,84 @@ collections:
   name: Backblaze B2 Native Application Keys Notifications API
   slug: open-backblaze-notifications-api
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.backblaze.com/company/policy/terms-of-service
+- group: design
+  href: https://artifacts.apis.io/backblaze/rules/backblaze-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/backblaze-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/backblaze/rules/backblaze-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/backblaze-rules.yml
+- group: design
+  href: https://artifacts.apis.io/backblaze/rules/backblaze-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/backblaze-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/backblaze/json-ld/backblaze-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/backblaze-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/backblaze/json-ld/backblaze-b2-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/backblaze-b2-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/backblaze/vocabulary/backblaze-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/backblaze-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/backblaze/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.backblaze.com/cloud-storage/compliance
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://www.backblaze.com/docs/cloud-storage-native-api-versions
+- group: other
+  href: https://artifacts.apis.io/backblaze/hosts/backblaze-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/backblaze-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/backblaze/integrations/backblaze-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/backblaze-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/backblaze/vendors/backblaze-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/backblaze-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.backblaze.com/cloud-backup/security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.backblaze.com/company/news
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.backblaze.com/apidocs
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.backblaze.com/sign-up/cloud-storage
 - group: other
   href: https://artifacts.apis.io/backblaze/capabilities/backblaze-capability-edges.yml
   title: ''
@@ -449,10 +529,6 @@ common:
   url: https://help.backblaze.com
 - group: commercial
   title: ''
-  type: TermsOfService
-  url: https://www.backblaze.com/company/terms-of-service
-- group: commercial
-  title: ''
   type: PrivacyPolicy
   url: https://www.backblaze.com/company/privacy.html
 - group: build
@@ -511,6 +587,14 @@ common:
   title: ''
   type: Attestations
   url: compliance/backblaze-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/backblaze-labs/claude-skill-b2-cloud-storage
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/backblaze-labs/genblaze
 created: '2025-03-01'
 description: Backblaze is a cloud storage and data backup provider offering B2 Cloud Storage - a low-cost, S3-compatible object storage service. Backblaze provides both a native B2 API and an S3-compatible API, enabling developers to build applications that store unlimited data at a fraction of major cloud provider costs. Features include file versioning, lifecycle rules, event notifications, object lock, cross-region replication, and a Cloudflare bandwidth alliance for zero-egress CDN delivery.
 examples:
@@ -799,6 +883,90 @@ json_schemas:
 - name: UpdateBucketRequest
   property_count: 7
   slug: b2-native-api-update-bucket-request
+- name: ApplicationKey
+  property_count: 8
+  slug: backblaze-application-key
+- name: AuthorizeAccountResponse
+  property_count: 4
+  slug: backblaze-authorize-account-response
+- name: BucketNotificationRulesResponse
+  property_count: 2
+  slug: backblaze-bucket-notification-rules-response
+- name: Bucket
+  property_count: 8
+  slug: backblaze-bucket
+- name: CopyFileRequest
+  property_count: 5
+  slug: backblaze-copy-file-request
+- name: CreateBucketRequest
+  property_count: 6
+  slug: backblaze-create-bucket-request
+- name: CreateKeyRequest
+  property_count: 6
+  slug: backblaze-create-key-request
+- name: DeleteBucketRequest
+  property_count: 2
+  slug: backblaze-delete-bucket-request
+- name: DeleteFileVersionRequest
+  property_count: 3
+  slug: backblaze-delete-file-version-request
+- name: DeleteKeyRequest
+  property_count: 1
+  slug: backblaze-delete-key-request
+- name: FileInfo
+  property_count: 10
+  slug: backblaze-file-info
+- name: FinishLargeFileRequest
+  property_count: 2
+  slug: backblaze-finish-large-file-request
+- name: GetBucketNotificationRulesRequest
+  property_count: 1
+  slug: backblaze-get-bucket-notification-rules-request
+- name: GetDownloadAuthorizationRequest
+  property_count: 3
+  slug: backblaze-get-download-authorization-request
+- name: GetDownloadAuthorizationResponse
+  property_count: 3
+  slug: backblaze-get-download-authorization-response
+- name: GetUploadPartUrlResponse
+  property_count: 3
+  slug: backblaze-get-upload-part-url-response
+- name: GetUploadUrlResponse
+  property_count: 3
+  slug: backblaze-get-upload-url-response
+- name: ListBucketsRequest
+  property_count: 4
+  slug: backblaze-list-buckets-request
+- name: ListBucketsResponse
+  property_count: 1
+  slug: backblaze-list-buckets-response
+- name: ListFileNamesRequest
+  property_count: 5
+  slug: backblaze-list-file-names-request
+- name: ListFileVersionsRequest
+  property_count: 6
+  slug: backblaze-list-file-versions-request
+- name: ListKeysRequest
+  property_count: 3
+  slug: backblaze-list-keys-request
+- name: ListKeysResponse
+  property_count: 2
+  slug: backblaze-list-keys-response
+- name: ListPartsRequest
+  property_count: 3
+  slug: backblaze-list-parts-request
+- name: ListPartsResponse
+  property_count: 2
+  slug: backblaze-list-parts-response
+- name: SetBucketNotificationRulesRequest
+  property_count: 2
+  slug: backblaze-set-bucket-notification-rules-request
+- name: StartLargeFileRequest
+  property_count: 5
+  slug: backblaze-start-large-file-request
+- name: UpdateBucketRequest
+  property_count: 7
+  slug: backblaze-update-bucket-request
 json_structures:
 - name: B2 Native Api Allowed Capabilities Structure
   property_count: 4
@@ -931,6 +1099,10 @@ jsonld:
   name: Backblaze B2 Context
   property_count: 68
   slug: backblaze-b2-context
+- class_count: 43
+  name: Backblaze Context
+  property_count: 63
+  slug: backblaze-context
 layout: provider
 mcp_servers:
 - description: ''
@@ -940,18 +1112,18 @@ modified: '2026-09-13'
 name: Backblaze
 nav: Providers
 network: true
-overview: 'Backblaze is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Application Keys API, Authorization API, Buckets API, and 4 more. Tagged areas include Cloud Storage, Object Storage, Storage, and Backup.
+overview: 'Backblaze is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Application Keys API, Authorization API, Buckets API, and 4 more. Tagged areas include Cloud Storage, Object Storage, Storage, Backup, and Artificial Intelligence.
 
 
-  The Backblaze catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Backblaze catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Backblaze''s developer surface includes authentication, changelog, CLI, developer portal, documentation, getting-started guide, pricing, and 53 more developer resources.'
+  Backblaze''s developer surface includes API reference, signup flow, authentication, changelog, CLI, developer portal, documentation, and 71 more developer resources.'
 plans:
 - name: Backblaze Plans Pricing
   plan_count: 2
   slug: backblaze-plans-pricing
-random_paper: 17
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: Backblaze Rate Limits
@@ -969,6 +1141,18 @@ rules:
     warn: 3
   slug: backblaze-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 114
+  extends:
+  - spectral:oas
+  name: Backblaze API Rules
+  rule_count: 73
+  severity_counts:
+    error: 69
+    hint: 0
+    info: 1
+    warn: 3
+  slug: backblaze-rules
+- authorship: generated
   effective_rule_count: 77
   extends:
   - spectral:oas
@@ -981,15 +1165,15 @@ rules:
     warn: 16
   slug: backblaze-spectral-rules
 score:
-  band: developing
-  composite: 50.4
+  band: strong
+  composite: 58.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.68
+      contribution: 1.28
       facet: regulatory
       mean: 15.1
-      score: 19.6
+      score: 23.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -997,24 +1181,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.46
+    base: 57.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.43
+    uncapped: 58.52
   coverage:
-    artifact_dirs: 42
-    catalog_earned: 64.0
+    artifact_dirs: 47
+    catalog_earned: 78.0
     catalog_earned_first_party: 8.0
-    catalog_gap: 51.0
+    catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.1
   facets:
-    access_clarity: 66.0
+    access_clarity: 72.3
     contract_governance: 31.8
-    contract_quality: 26.5
-    developer_ergonomics: 82.1
-    discoverability: 60.7
-    operational_transparency: 33.3
+    contract_quality: 33.1
+    developer_ergonomics: 88.8
+    discoverability: 71.4
+    operational_transparency: 50.0
   previous_composite: 50.4
   provenance:
     agentic_access: derived
@@ -1025,6 +1209,7 @@ score:
       marker_coverage: 100.0
       total: 7
     mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     jurisdictions:
@@ -1034,10 +1219,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 23.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -1055,12 +1240,20 @@ security:
   name: Backblaze Trust Center
   slug: backblaze-trust-center
   summary_line: SOC 2 Type 2, ISO 27001, HIPAA, GDPR, UK GDPR, CCPA/CPRA, PCI-DSS, GovRAMP, TX-RAMP, HECVAT, TPN (Trusted Partner Network) Blue Shield, VPAT (Section 508), Internet2 Cloud Scorecard
+skill_count: 1
+skills:
+- name: backblaze-authorize-and-get-download-authorization
+  slug: backblaze-authorize-and-get-download-authorization
 slug: backblaze
 tags:
 - Cloud Storage
 - Object Storage
 - Storage
 - Backup
+- Artificial Intelligence
+- S3 Compatible
+- Media
+- Enterprise
 use_cases:
 - description: Store application data, user-uploaded content, and media files in the cloud.
   name: Application Data Storage

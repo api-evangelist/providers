@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API reference for the Technische Universität München - Runder Tisch GIS e.V. association (no public machine‑readable contract found).
@@ -117,7 +119,7 @@ name: Technische Universität München - Runder Tisch GIS e.V.
 nav: Providers
 network: true
 overview: Technische Universität München - Runder Tisch GIS e.V. is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include GIS, Education, Research, Open Source, and Community.
-random_paper: 6
+random_paper: 18
 score:
   band: emerging
   composite: 11.4
@@ -156,8 +158,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

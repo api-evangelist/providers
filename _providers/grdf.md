@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -97,6 +99,11 @@ collections:
   name: API GRDF ADICT_postman_collection_BAS_v1.3
   slug: postman-grdf-adict-sandbox-v1
 common:
+- group: other
+  href: https://artifacts.apis.io/grdf/capabilities/grdf-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/grdf-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/grdf/agentic-access/grdf-agentic-access.yml
   title: ''
@@ -236,8 +243,8 @@ overview: 'GRDF publishes 4 API contracts, indexed on the [APIs.io](https://apis
   The GRDF catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  GRDF''s developer surface includes sandbox, authentication, documentation, support, FAQ, and 17 more developer resources.'
-random_paper: 3
+  GRDF''s developer surface includes sandbox, authentication, documentation, support, FAQ, and 18 more developer resources.'
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -258,7 +265,7 @@ scopes:
   summary_line: 2 scopes
 score:
   band: developing
-  composite: 44.6
+  composite: 43.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -273,34 +280,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.66
+    base: 41.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.64
+    uncapped: 43.82
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 63.8
     catalog_earned_first_party: 0.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.8
   facets:
     access_clarity: 8.5
     contract_governance: 22.0
-    contract_quality: 69.3
-    developer_ergonomics: 47.1
+    contract_quality: 66.9
+    developer_ergonomics: 46.0
     discoverability: 78.6
     operational_transparency: 28.6
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - france
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - europe
+    - france-iberia
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 44.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 100.0
+      callable: 28.6
       derived: 0
       marker_coverage: 0.0
       total: 7
@@ -311,11 +328,13 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 31.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/grdf/grdf-2026-12-08T213159.png
 security:
 - kind: authentication
   name: GRDF Authentication

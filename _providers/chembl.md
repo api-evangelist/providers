@@ -1,15 +1,18 @@
 ---
 access_model:
   confidence: low
-  label: Free
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Free · Open access
+  onboarding: open
   pricing: free
-  public: false
+  public: true
   source:
   - plans
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
@@ -18,12 +21,13 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
@@ -32,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.2
-  scored_at: '2026-11-28'
+  score: 21.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -128,7 +133,7 @@ apis:
   description: Chembl Targets Resource
   name: ChEMBL Targets API
   slug: chembl-targets-api
-artifact_total: 41
+artifact_total: 55
 collections:
 - collection_type: open
   name: ChEMBL Data REST Activity API
@@ -179,6 +184,65 @@ collections:
   name: ChEMBL Data REST Activity Target API
   slug: open-chembl-target-api
 common:
+- group: company
+  title: ''
+  type: Website
+  url: https://www.ebi.ac.uk/chembl/
+- group: design
+  href: https://artifacts.apis.io/chembl/rules/chembl-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/chembl-rules.yml
+- group: design
+  href: https://artifacts.apis.io/chembl/rules/chembl-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/chembl-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/chembl/json-ld/chembl-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/chembl-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/chembl/vocabulary/chembl-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/chembl-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/chembl/data-model/chembl-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/chembl-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/chembl/errors/chembl-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/chembl-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/chembl/conformance/chembl-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/chembl-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/chembl/well-known/chembl-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/chembl-security.txt
+- group: agent
+  href: https://artifacts.apis.io/chembl/well-known/chembl-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/chembl-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/chembl/hosts/chembl-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/chembl-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/chembl/vendors/chembl-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/chembl-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/chembl/plans/plans.yml
   title: ''
@@ -281,12 +345,53 @@ json_schemas:
 - name: ChEMBL Activity
   property_count: 28
   slug: activity
+- name: Activities
+  property_count: 2
+  slug: chembl-activities
+- name: Assays
+  property_count: 2
+  slug: chembl-assays
+- name: Bioassays
+  property_count: 2
+  slug: chembl-bioassays
+- name: Drugs
+  property_count: 2
+  slug: chembl-drugs
+- name: EFOEntities
+  property_count: 2
+  slug: chembl-efoentities
+- name: HpoEntities
+  property_count: 2
+  slug: chembl-hpo-entities
+- name: IntactInteractions
+  property_count: 2
+  slug: chembl-intact-interactions
+- name: Molecules
+  property_count: 2
+  slug: chembl-molecules
+- name: Proteins
+  property_count: 2
+  slug: chembl-proteins
+- name: PubchemCompounds
+  property_count: 2
+  slug: chembl-pubchem-compounds
+- name: PubchemSubstances
+  property_count: 2
+  slug: chembl-pubchem-substances
+- name: Targets
+  property_count: 2
+  slug: chembl-targets
 - name: ChEMBL Molecule
   property_count: 20
   slug: molecule
 - name: ChEMBL Target
   property_count: 8
   slug: target
+jsonld:
+- class_count: 59
+  name: Chembl Context
+  property_count: 178
+  slug: chembl-context
 layout: provider
 modified: '2026-06-13'
 name: ChEMBL
@@ -295,15 +400,15 @@ network: true
 overview: 'ChEMBL publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Activities API, Assays API, Drugs API, and 10 more. Tagged areas include Drug Discovery, Bioactivity, Molecules, Cheminformatics, and Life Sciences.
 
 
-  The ChEMBL catalog on APIs.io includes 1 Spectral governance ruleset.
+  The ChEMBL catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  ChEMBL''s developer surface includes authentication, status page, and 11 more developer resources.'
+  ChEMBL''s developer surface includes authentication, status page, and 23 more developer resources.'
 plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 21
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -320,52 +425,66 @@ rules:
     info: 1
     warn: 4
   slug: chembl-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 95
+  extends:
+  - spectral:oas
+  name: ChEMBL API Rules
+  rule_count: 54
+  severity_counts:
+    error: 50
+    hint: 0
+    info: 1
+    warn: 3
+  slug: chembl-rules
 score:
   band: thin
-  composite: 27.4
+  composite: 36.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: 0.64
       facet: regulatory
       mean: 12.1
-      score: 7.8
+      score: 16.4
       weight: 0.15
-    base: 28.03
+    base: 35.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.38
+    uncapped: 36.07
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 42.3
+    artifact_dirs: 28
+    catalog_earned: 61.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 72.8
+    catalog_gap: 53.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.7
   facets:
     access_clarity: 21.3
-    contract_governance: 9.8
-    contract_quality: 46.8
-    developer_ergonomics: 21.4
-    discoverability: 66.1
-    operational_transparency: 0.0
+    contract_governance: 22.0
+    contract_quality: 61.7
+    developer_ergonomics: 20.9
+    discoverability: 76.8
+    operational_transparency: 9.5
   previous_composite: 27.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 43.3
-      total: 30
+      marker_coverage: 100.0
+      total: 13
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 16.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

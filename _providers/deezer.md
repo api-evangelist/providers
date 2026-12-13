@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-28'
+  score: 25.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -265,7 +267,7 @@ apis:
     question: What has a user listened to recently?
   phrasing_ops: 8
   slug: deezer-user-api
-artifact_total: 33
+artifact_total: 35
 collections:
 - collection_type: open
   name: Deezer Public Album API
@@ -304,6 +306,82 @@ collections:
   name: Deezer Public API
   slug: open-deezer
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://yeswehack.com/programs/deezer-bug-bounty-program-2019
+- group: auth
+  href: https://artifacts.apis.io/deezer/well-known/deezer-api-yeswehack-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/deezer-api-yeswehack-com-security.txt
+- group: auth
+  href: https://artifacts.apis.io/deezer/well-known/deezer-yeswehack-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/deezer-yeswehack-security.txt
+- group: design
+  href: https://artifacts.apis.io/deezer/rules/deezer-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/deezer-rules.yml
+- group: design
+  href: https://artifacts.apis.io/deezer/vocabulary/deezer-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/deezer-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/deezer/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/deezer/conformance/deezer-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/deezer-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/deezer/overlays/deezer-album-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/deezer-album-api-phrasing-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/deezer/well-known/deezer-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/deezer-security.txt
+- group: agent
+  href: https://artifacts.apis.io/deezer/well-known/deezer-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/deezer-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/deezer/hosts/deezer-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/deezer-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/deezer/integrations/deezer-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/deezer-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/deezer/vendors/deezer-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/deezer-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.deezer.com/legal/cgu
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.deezer.com/hc/en-gb
+- group: start
+  title: ''
+  type: Login
+  url: https://account.deezer.com/en-us/login/
 - group: other
   href: https://artifacts.apis.io/deezer/capabilities/deezer-capability-edges.yml
   title: ''
@@ -350,6 +428,10 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://developers.deezer.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developers.deezer.com/api
 - group: commercial
   href: https://artifacts.apis.io/deezer/plans/deezer-plans-pricing.yml
   title: ''
@@ -365,8 +447,16 @@ common:
   title: ''
   type: FinOps
   url: finops/deezer-finops.yml
+coverage:
+  checked: '2026-12-08'
+  detail: API documentation requires login to accept terms before accessing any spec.
+  evidence:
+  - status: 200
+    url: https://developers.deezer.com/api
+  reason: auth-required
+  state: gated
 created: '2026-05-08'
-description: Deezer is a global music streaming service. The Deezer API is a public REST API for tracks, albums, artists, playlists, charts, search, and authenticated user library. It uses OAuth 2.0 for user- scoped operations and is free to use within published rate limits.
+description: Deezer is a worldwide music streaming platform offering on-demand access to millions of tracks, albums, playlists, and podcasts across diverse genres. Its public REST API enables developers to retrieve catalog data, search content, and manage user‑specific libraries, supporting operations such as fetching track details, browsing artist discographies, and exploring curated charts. While public endpoints are open, user‑scoped actions require OAuth 2.0 authentication, and the service provides generous free rate limits for integration and experimentation.
 finops:
 - has_sources: true
   method: generated
@@ -387,12 +477,12 @@ overview: 'Deezer publishes 1 API contract, indexed on the [APIs.io](https://api
   The Deezer catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Deezer''s developer surface includes authentication and 12 more developer resources.'
+  Deezer''s developer surface includes support, authentication, documentation, and 27 more developer resources.'
 plans:
 - name: Deezer Plans Pricing
   plan_count: 2
   slug: deezer-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 1
   name: Deezer Rate Limits
@@ -416,15 +506,15 @@ scopes:
   slug: deezer-scopes
   summary_line: 7 scopes · authorizationCode
 score:
-  band: thin
-  composite: 32.1
+  band: developing
+  composite: 40.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.86
+      contribution: 3.18
       facet: regulatory
       mean: 15.1
-      score: 27.5
+      score: 36.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -432,41 +522,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.94
+    base: 37.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.1
+    uncapped: 40.41
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 45.5
+    artifact_dirs: 27
+    catalog_earned: 46.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.5
+    catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.3
   facets:
-    access_clarity: 4.3
-    contract_governance: 13.6
+    access_clarity: 23.4
+    contract_governance: 22.0
     contract_quality: 47.0
-    developer_ergonomics: 38.1
-    discoverability: 66.1
+    developer_ergonomics: 43.6
+    discoverability: 76.8
     operational_transparency: 19.0
   previous_composite: 32.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 11
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 36.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -484,6 +577,12 @@ security:
   name: Deezer Vulnerability Disclosure
   slug: deezer-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: deezer-add-tracks-to-playlist
+  slug: deezer-add-tracks-to-playlist
+- name: deezer-get-user-playlists
+  slug: deezer-get-user-playlists
 slug: deezer
 tags:
 - Music

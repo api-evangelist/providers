@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.8
-  scored_at: '2026-11-28'
+  score: 63.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -61,21 +63,86 @@ apis:
   baseurl_source: spec
   description: Per-call priced history and depth endpoints, settled in USDC over the x402 protocol on Solana and Base mainnet through the Coinbase CDP facilitator. 13 priced endpoints plus the free catalog at /api/x
   name: ByKaranteli X402 API
+  phrasing_intents:
+  - id: x402Catalog
+    intent: List the paid X402 endpoints
+    question: Which paid endpoints does the X402 data catalog list?
+  - id: liqmap-levels
+    intent: Get the liquidation map for a perp
+    question: Which liquidation map shows the largest liquidation prints across exchanges?
+  - id: options-flow
+    intent: Get BTC or ETH options tape depth
+    question: Where is the recorded Deribit and OKX BTC options tape depth?
+  - id: flow-vpin
+    intent: Get token VPIN history
+    question: What is the VPIN history for a token over the past 90 days?
+  - id: cot-history
+    intent: Get CFTC Commitments of Traders history
+    question: Where is the CFTC Commitments of Traders history for crypto futures?
+  - id: liquidations-raw
+    intent: Get individual liquidation events
+    question: Can I pull every individual liquidation event we recorded?
+  - id: liquidation-leaderboard-history
+    intent: Get the largest liquidation prints per day
+    question: Which single liquidation print was the largest each day?
+  - id: networks-history
+    intent: Get asset network history across venues
+    question: Where is the full history of every asset and network row we record?
+  phrasing_ops: 36
   slug: bykaranteli-x402-api
 - baseURL: https://bykaranteli.com
   baseurl_source: declared
   description: 'The free, no-key public REST surface — 10 endpoints under /api/v1/public/ described by the provider''s own self-describing manifest, plus the /api/public/ index endpoints. Verified 2026-08-11: unauthen'
   name: ByKaranteli Public API
+  phrasing_intents:
+  - id: getApiPublicIndices
+    intent: Get fear, greed, BTC dominance and altseason
+    question: How fearful or greedy are crypto traders right now?
+  - id: getApiPublicEuphoria
+    intent: Get the retail euphoria index
+    question: How euphoric are retail traders on Binance right now?
+  - id: getApiPublicHeatmap
+    intent: Get the Binance funding rate heatmap
+    question: What are the funding rates on Binance USDT-margined perps?
+  - id: getApiPublicFundingArb
+    intent: Get cross-exchange funding spreads
+    question: Can I find funding arbitrage opportunities between exchanges?
+  - id: getApiPublicPressure
+    intent: Get long/short pressure scores
+    question: How much long or short pressure is building on each perp?
+  - id: getApiPublicPressureBySymbol
+    intent: Get pressure for one perp
+    question: What is the long/short pressure on Bitcoin perps?
+  - id: getApiPublicOi
+    intent: Get the open interest board
+    question: What is the 5-minute open interest on tracked perps?
+  - id: getApiPublicTopMovers
+    intent: Get the top 24-hour movers
+    question: Which perps had the biggest OI moves in the last 24 hours?
+  phrasing_ops: 68
   slug: bykaranteli-public-api
 - baseURL: https://bykaranteli.com
   baseurl_source: declared
   description: The Series API from ByKaranteli — 2 operation(s) for series.
   name: ByKaranteli Series API
+  phrasing_intents:
+  - id: getApiSeriesMetrics
+    intent: List the metric keys behind the series
+    question: What metric keys does the /api/series endpoint return?
+  - id: getApiSeries
+    intent: Get a recorded time series
+    question: How do I get a price series for a symbol over a period?
+  phrasing_ops: 2
   slug: bykaranteli-series-api
 - baseURL: https://bykaranteli.com
   baseurl_source: declared
   description: The Usage API from ByKaranteli — 1 operation(s) for usage.
   name: ByKaranteli Usage API
+  phrasing_intents:
+  - id: getApiV1Usage
+    intent: Check my usage plan and quota
+    question: Which plan is my API key on and how much of my monthly quota have I used?
+  phrasing_ops: 1
   slug: bykaranteli-usage-api
 artifact_total: 25
 collections:
@@ -199,6 +266,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/bykaranteli-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://bykaranteli.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.bykaranteli.com/.well-known/agent-skills/index.json
 - group: agent
   href: https://artifacts.apis.io/bykaranteli/mcp/bykaranteli-mcp.yml
   title: ''
@@ -364,7 +439,7 @@ overview: 'ByKaranteli publishes 1 API contract, indexed on the [APIs.io](https:
   The ByKaranteli catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ByKaranteli''s developer surface includes pricing, documentation, API reference, getting-started guide, support, signup flow, changelog, and 44 more developer resources.'
+  ByKaranteli''s developer surface includes pricing, documentation, API reference, getting-started guide, support, signup flow, changelog, and 46 more developer resources.'
 plans:
 - name: ByKaranteli Plans Pricing
   plan_count: 12
@@ -375,7 +450,7 @@ plans:
 - name: ByKaranteli Price Estimates
   plan_count: 0
   slug: bykaranteli-price-estimates
-random_paper: 4
+random_paper: 26
 rate_limits:
 - limit_count: 2
   name: ByKaranteli Rate Limits
@@ -395,7 +470,7 @@ rules:
   slug: bykaranteli-rules
 score:
   band: strong
-  composite: 64.7
+  composite: 66.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -404,9 +479,9 @@ score:
       mean: 20.6
       score: 34.3
       weight: 0.15
-    base: 62.63
+    base: 63.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.68
+    uncapped: 65.98
   coverage:
     artifact_dirs: 43
     catalog_earned: 61.5
@@ -418,8 +493,8 @@ score:
   facets:
     access_clarity: 76.6
     contract_governance: 33.3
-    contract_quality: 60.1
-    developer_ergonomics: 63.7
+    contract_quality: 66.5
+    developer_ergonomics: 62.2
     discoverability: 75.0
     operational_transparency: 61.9
   needs_work:
@@ -428,15 +503,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 64.7
+  previous_composite: 66.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 5
+      marker_coverage: 100.0
+      total: 4
     mcp: first-party
     skills: derived
   regulatory:
@@ -445,8 +520,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

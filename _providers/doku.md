@@ -13,13 +13,15 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.6
-  scored_at: '2026-11-28'
+  score: 49.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -152,7 +155,7 @@ apis:
     question: Has the payment been received on a virtual account?
   phrasing_ops: 4
   slug: doku-virtual-account-api
-artifact_total: 35
+artifact_total: 45
 asyncapis:
 - description: ''
   name: Doku Webhooks
@@ -195,6 +198,55 @@ collections:
   name: DOKU Payment Access Token Virtual Account API
   slug: open-doku-virtual-account-api
 common:
+- group: start
+  href: https://artifacts.apis.io/doku/sandbox/doku-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/doku-sandbox.yml
+- group: design
+  href: https://artifacts.apis.io/doku/rules/doku-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/doku-rules.yml
+- group: design
+  href: https://artifacts.apis.io/doku/json-ld/doku-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/doku-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/doku/vocabulary/doku-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/doku-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/doku/changelog/doku-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/doku-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/doku/security/doku-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/doku-vulnerability-disclosure.yml
+- group: other
+  href: https://artifacts.apis.io/doku/hosts/doku-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/doku-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/doku/integrations/doku-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/doku-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/doku/vendors/doku-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/doku-vendors.yml
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.doku.com/changelog
 - group: agent
   href: https://artifacts.apis.io/doku/mcp/doku-hosted-mcp.yml
   title: ''
@@ -332,11 +384,6 @@ common:
   title: ''
   type: Deprecation
   url: https://docs.doku.com/miscellaneous/snap-migration
-- group: start
-  href: https://artifacts.apis.io/doku/sandbox/doku-sandbox.yml
-  title: ''
-  type: Sandbox
-  url: sandbox/doku-sandbox.yml
 - group: design
   href: https://artifacts.apis.io/doku/data-model/doku-data-model.yml
   title: ''
@@ -400,6 +447,22 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/doku-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/ptnusasatuintiartha-doku/doku-claude-codegen-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/ptnusasatuintiartha-doku/doku-cursor-codegen-plugin
+coverage:
+  checked: '2026-12-08'
+  detail: Documentation is served via Gitbook with JavaScript rendering and no machine‑readable OpenAPI spec was found.
+  evidence:
+  - status: 200
+    url: https://developers.doku.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-17'
 description: DOKU (PT Nusa Satu Inti Artha) is Indonesia's pioneering payment gateway, founded in 2007 and licensed by Bank Indonesia as a Category 1 Payment Service Provider. Its developer platform exposes a hosted Checkout API plus a full suite of Bank Indonesia SNAP (Standar Nasional Open API Pembayaran) endpoints for Virtual Account, e-Wallet, Direct Debit, QRIS, and Kirim (payout/disbursement), all settling in Indonesian Rupiah (IDR).
 finops:
@@ -411,6 +474,39 @@ finops:
   slug: doku-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/doku.png
+json_schemas:
+- name: AccessTokenResponse
+  property_count: 5
+  slug: doku-access-token-response
+- name: AccountBindingRequest
+  property_count: 3
+  slug: doku-account-binding-request
+- name: Amount
+  property_count: 2
+  slug: doku-amount
+- name: CheckoutPaymentRequest
+  property_count: 3
+  slug: doku-checkout-payment-request
+- name: CheckoutPaymentResponse
+  property_count: 2
+  slug: doku-checkout-payment-response
+- name: CreateVaRequest
+  property_count: 7
+  slug: doku-create-va-request
+- name: DebitPaymentRequest
+  property_count: 3
+  slug: doku-debit-payment-request
+- name: QrisGenerateRequest
+  property_count: 4
+  slug: doku-qris-generate-request
+- name: SnapResponse
+  property_count: 4
+  slug: doku-snap-response
+jsonld:
+- class_count: 9
+  name: Doku Context
+  property_count: 27
+  slug: doku-context
 layout: provider
 mcp_servers:
 - description: DOKU's official hosted Model Context Protocol server. It exposes DOKU's payment operations as MCP tools so AI agents can create payments on demand (checkout links, Virtual Account numbers, QRIS codes)
@@ -423,10 +519,10 @@ network: true
 overview: 'DOKU publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Access Token API, Checkout API, Direct Debit & e-Wallet API, and 3 more. Tagged areas include Payments, Payment Gateway, Fintech, Indonesia, and SEA.
 
 
-  The DOKU catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The DOKU catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  DOKU''s developer surface includes authentication, documentation, engineering blog, sandbox, getting-started guide, support, pricing, and 37 more developer resources.'
+  DOKU''s developer surface includes sandbox, changelog, authentication, documentation, engineering blog, getting-started guide, support, and 48 more developer resources.'
 plans:
 - name: DOKU Plans Pricing
   plan_count: 29
@@ -434,7 +530,7 @@ plans:
 - name: DOKU Price Estimates
   plan_count: 0
   slug: doku-price-estimates
-random_paper: 19
+random_paper: 15
 rate_limits:
 - limit_count: 3
   name: DOKU Rate Limits
@@ -453,8 +549,8 @@ rules:
     warn: 3
   slug: doku-rules
 score:
-  band: strong
-  composite: 65.9
+  band: exemplar
+  composite: 72.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -469,24 +565,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.71
+    base: 70.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.9
+    uncapped: 72.11
   coverage:
-    artifact_dirs: 39
-    catalog_earned: 59.5
+    artifact_dirs: 47
+    catalog_earned: 80.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 55.5
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.2
   facets:
     access_clarity: 95.7
-    contract_governance: 31.8
-    contract_quality: 55.2
-    developer_ergonomics: 74.4
+    contract_governance: 35.6
+    contract_quality: 68.6
+    developer_ergonomics: 77.2
     discoverability: 75.0
-    operational_transparency: 42.9
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -504,16 +600,16 @@ score:
       marker_coverage: 0.0
       total: 6
     mcp: first-party
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
     score: 32.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -537,15 +633,15 @@ security:
   summary_line: PCI DSS Level 1 Service Provider, ISO/IEC 27001, AES-256 encryption standard
 skill_count: 5
 skills:
-- name: Bind an e-wallet and charge host-to-host
+- name: bind-an-e-wallet-and-charge-host-to-host
   slug: doku-ewallet-debit
 - name: Create a DOKU-hosted checkout page
   slug: doku-hosted-checkout
-- name: Disburse funds with Kirim payout
+- name: disburse-funds-with-kirim-payout
   slug: doku-payout
-- name: Generate and reconcile a QRIS payment
+- name: generate-and-reconcile-a-qris-payment
   slug: doku-qris-mpm
-- name: Issue and reconcile a SNAP Virtual Account
+- name: issue-and-reconcile-a-snap-virtual-account
   slug: doku-virtual-account
 slug: doku
 tags:

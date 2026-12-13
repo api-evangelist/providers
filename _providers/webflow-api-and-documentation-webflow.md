@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: signal
     delegated_identity: documented
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 89
   human_in_the_loop: 0
@@ -60,41 +62,183 @@ apis:
   baseurl_source: spec
   description: The Asset Folders API from Webflow API and Documentation — 2 operation(s) for asset folders.
   name: Webflow API and Documentation Asset Folders API
+  phrasing_intents:
+  - id: list-asset-folders
+    intent: List asset folders in a site
+    question: What asset folders exist in my Webflow site?
+  - id: create-asset-folder
+    intent: Create an asset folder
+    question: How do I create a new folder to organize my site's assets?
+  - id: get-asset-folder
+    intent: Get an asset folder
+    question: What are the details of a specific asset folder?
+  phrasing_ops: 3
   slug: webflow-api-and-documentation-webflow-asset-folders-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: spec
   description: Assets are files that are uploaded to your Webflow account.
   name: Webflow API and Documentation Assets API
+  phrasing_intents:
+  - id: list-assets
+    intent: List a site's uploaded assets
+    question: What files have I uploaded to my Webflow site?
+  - id: create-asset
+    intent: Start uploading a file to a site
+    question: How do I upload a new image or document to a Webflow site?
+  - id: get-asset
+    intent: Get details of an uploaded asset
+    question: What are the details of a specific asset on my site?
+  - id: patch-asset
+    intent: Rename or relabel an asset
+    question: Can I change the display name of an uploaded asset?
+  - id: delete-asset
+    intent: Delete an uploaded asset
+    question: How do I remove a file I uploaded to my site?
+  phrasing_ops: 5
   slug: webflow-api-and-documentation-webflow-assets-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: spec
   description: Collections are CMS collections of items.
   name: Webflow API and Documentation Collections API
+  phrasing_intents:
+  - id: list-collections
+    intent: List a site's CMS collections
+    question: What CMS collections exist on my site?
+  - id: create-collection
+    intent: Create a CMS collection
+    question: How do I add a new collection to my site?
+  - id: collection-details
+    intent: Get a collection's details
+    question: What fields and settings does a collection have?
+  - id: delete-collection
+    intent: Delete a collection
+    question: How do I delete a collection from my site?
+  - id: create-field
+    intent: Add a custom field to a collection
+    question: How do I add a new field to an existing collection?
+  - id: update-field
+    intent: Update a collection field
+    question: How do I rename or reorder a collection field?
+  - id: delete-field
+    intent: Delete a custom field from a collection
+    question: How do I remove a field from a collection?
+  - id: list-collection-items
+    intent: List a collection's items
+    question: What items are in my collection?
+  phrasing_ops: 23
   slug: webflow-api-and-documentation-webflow-collections-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: spec
   description: The Comments API from Webflow API and Documentation — 3 operation(s) for comments.
   name: Webflow API and Documentation Comments API
+  phrasing_intents:
+  - id: list-comment-threads
+    intent: List comment threads on a site
+    question: What comment threads exist on my Webflow site?
+  - id: get-comment-thread
+    intent: Get a comment thread
+    question: How do I read the full text of one comment thread?
+  - id: list-comment-replies
+    intent: List replies to a comment thread
+    question: Who replied to a particular comment thread?
+  phrasing_ops: 3
   slug: webflow-api-and-documentation-webflow-comments-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: spec
   description: The Components API from Webflow API and Documentation — 3 operation(s) for components.
   name: Webflow API and Documentation Components API
+  phrasing_intents:
+  - id: list-components
+    intent: List a site's components
+    question: What components make up my Webflow site?
+  - id: get-component-content
+    intent: Get static content of a component
+    question: How do I read the text and image content inside a component?
+  - id: update-component-content
+    intent: Update static content of a component
+    question: How do I translate a component's text into another language?
+  - id: get-component-properties
+    intent: Get a component's default property values
+    question: What default property values does a component have?
+  - id: update-component-properties
+    intent: Update a component's default property values
+    question: How do I change a component's default property values in a locale?
+  phrasing_ops: 5
   slug: webflow-api-and-documentation-webflow-components-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: spec
   description: Custom code is JavaScript that is added to your Webflow site.
   name: Webflow API and Documentation Custom Code API
+  phrasing_intents:
+  - id: get-page-custom-code
+    intent: Get the custom code applied to a page
+    question: Which scripts are currently applied to a specific page?
+  - id: delete-page-custom-code
+    intent: Remove all custom code from a page
+    question: Can I clear every script from one page?
+  - id: add-custom-code-to-page
+    intent: Apply or update custom code on a page
+    question: How do I add a script to a single page?
+  - id: get-site-custom-code
+    intent: Get the custom code applied to a site
+    question: Which scripts are applied to my whole site?
+  - id: delete-site-custom-code
+    intent: Remove all custom code from a site
+    question: Can I clear every script from my whole site?
+  - id: add-custom-code-tosite
+    intent: Apply or update custom code on a site
+    question: How do I apply a script to every page of my site?
+  - id: get-scripts
+    intent: List scripts registered to a site
+    question: What scripts have been registered to my site?
+  - id: post-hosted-script
+    intent: Register an externally hosted script
+    question: How do I register a script hosted elsewhere on my site?
+  phrasing_ops: 10
   slug: webflow-api-and-documentation-webflow-custom-code-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: spec
   description: Forms are forms that are created on your Webflow site.
   name: Webflow API and Documentation Forms API
+  phrasing_intents:
+  - id: list-forms
+    intent: List the forms on a site
+    question: Which forms are set up on my Webflow site?
+  - id: get-form-schema
+    intent: Get a form's schema
+    question: What fields does a particular form have?
+  - id: list-submissions
+    intent: List a form's submissions
+    question: How do I see all the responses people submitted to a form?
+  - id: get-form-submission
+    intent: Get one form submission
+    question: Can I look up a single form submission by its ID?
+  - id: modify-form-submission
+    intent: Update hidden fields on a submission
+    question: Can I change hidden fields on a form submission?
+  - id: delete-form-submission
+    intent: Delete a form submission
+    question: How do I delete a form submission?
+  - id: list-submissions-by-site
+    intent: List a site's form submissions
+    question: How do I see every form submission across a site?
+  - id: getSitesBySiteIdFormsByFormIdSubmissions
+    intent: List a form's submissions on a site
+    question: Can I list the submissions for one form on a specific site?
+  phrasing_ops: 11
   slug: webflow-api-and-documentation-webflow-forms-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: spec
   description: Inventory is the stock of e-commerce items in your Webflow site.
   name: Webflow API and Documentation Inventory API
+  phrasing_intents:
+  - id: list-inventory
+    intent: Get the inventory level of one SKU
+    question: How many units of a particular product are in stock?
+  - id: update-inventory
+    intent: Update the inventory of one SKU
+    question: How do I add stock to a product's inventory?
+  phrasing_ops: 2
   slug: webflow-api-and-documentation-webflow-inventory-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: spec
@@ -105,51 +249,179 @@ apis:
   baseurl_source: spec
   description: Meta is the metadata for your Webflow API token.
   name: Webflow API and Documentation Meta API
+  phrasing_intents:
+  - id: authorized_by
+    intent: Get the user behind the data token
+    question: Which user is my data token authorized as?
+  - id: introspect
+    intent: Inspect the data token itself
+    question: What scopes does my data token have?
+  phrasing_ops: 2
   slug: webflow-api-and-documentation-webflow-meta-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: spec
   description: Orders are the orders for your Webflow site.
   name: Webflow API and Documentation Orders API
+  phrasing_intents:
+  - id: list-orders
+    intent: List a site's orders
+    question: What orders have been placed on my Webflow site?
+  - id: get-order
+    intent: Get one order
+    question: How do I look up a single order by its ID?
+  - id: update-order
+    intent: Update an order's comment or shipping details
+    question: How do I add a note to an order?
+  - id: fulfill-order
+    intent: Mark an order as fulfilled
+    question: How do I mark an order as fulfilled?
+  - id: unfulfill-order
+    intent: Mark an order as unfulfilled
+    question: How do I undo fulfilling an order?
+  - id: refund-order
+    intent: Refund an order to a customer
+    question: How do I refund a customer's order?
+  phrasing_ops: 6
   slug: webflow-api-and-documentation-webflow-orders-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: spec
   description: Pages are the pages in your Webflow site.
   name: Webflow API and Documentation Pages API
+  phrasing_intents:
+  - id: list-pages
+    intent: List a site's pages
+    question: What pages exist on my Webflow site?
+  - id: get-page-metadata
+    intent: Get a page's metadata
+    question: How do I read the SEO and Open Graph settings of a single page?
+  - id: update-page-settings
+    intent: Update a page's SEO and Open Graph settings
+    question: How do I change a page's title or slug?
+  - id: get-static-content
+    intent: Get the text and component content of a static page
+    question: What text and component content does a static page have?
+  - id: update-static-content
+    intent: Update a page's content in a secondary locale
+    question: How do I translate the text on a page in a secondary locale?
+  phrasing_ops: 5
   slug: webflow-api-and-documentation-webflow-pages-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: spec
   description: Products & SKUs are the products and SKUs in your Webflow e-commerce site.
   name: Webflow API and Documentation Products & SKUs API
+  phrasing_intents:
+  - id: list-products
+    intent: List a site's products and SKUs
+    question: What products and SKUs are on my Webflow site?
+  - id: create-product
+    intent: Create a product with a default SKU
+    question: How do I add a new product and its default SKU to a site?
+  - id: get-product
+    intent: Get a product and all its SKUs
+    question: What are the details of one product and every SKU it has?
+  - id: update-product
+    intent: Update a product's details
+    question: How do I change the name or price of an existing product?
+  - id: create-skus
+    intent: Add more SKUs to a product
+    question: How do I add extra SKUs to a product after its initial creation?
+  - id: update-sku
+    intent: Update a product's SKU
+    question: How do I change the price or stock of one SKU?
+  phrasing_ops: 6
   slug: webflow-api-and-documentation-webflow-products-skus-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: spec
   description: Settings are the e-commerce settings for your Webflow site.
   name: Webflow API and Documentation Settings API
+  phrasing_intents:
+  - id: ecommerce-settings
+    intent: Get a site's ecommerce settings
+    question: What are the ecommerce settings for a Webflow site?
+  phrasing_ops: 1
   slug: webflow-api-and-documentation-webflow-settings-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: spec
   description: The Site Activity API from Webflow API and Documentation — 1 operation(s) for site activity.
   name: Webflow API and Documentation Site Activity API
+  phrasing_intents:
+  - id: get-site-activity-logs
+    intent: Get a site's activity logs
+    question: What has changed on my site recently?
+  phrasing_ops: 1
   slug: webflow-api-and-documentation-webflow-site-activity-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: spec
   description: The Site Administration API from Webflow API and Documentation — 1 operation(s) for site administration.
   name: Webflow API and Documentation Site Administration API
+  phrasing_intents:
+  - id: set-well-known
+    intent: Upload a site's well-known file
+    question: How do I add a site verification file like apple-app-site-association to a site?
+  - id: delete-well-known
+    intent: Delete a site's well-known file
+    question: How do I remove a site verification file from a site?
+  phrasing_ops: 2
   slug: webflow-api-and-documentation-webflow-site-administration-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: spec
   description: Sites are the sites in your Webflow workspace.
   name: Webflow API and Documentation Sites API
+  phrasing_intents:
+  - id: create-site
+    intent: Create a new site in a workspace
+    question: How do I create a new site in my Webflow workspace?
+  - id: list-sites
+    intent: List sites I can access
+    question: Which sites can my access token see?
+  - id: get-site
+    intent: Get a site's details
+    question: What are the details of a particular site?
+  - id: update-site
+    intent: Rename or move a site
+    question: How do I rename a site?
+  - id: delete-site
+    intent: Delete a site
+    question: How do I delete a site?
+  - id: get-custom-domains
+    intent: List a site's custom domains
+    question: Which custom domains are attached to my site?
+  - id: site-publish
+    intent: Publish a site to domains
+    question: How do I publish my site to a custom domain?
+  - id: get-redirects
+    intent: List a site's 301 redirects
+    question: What 301 redirects are configured on my site?
+  phrasing_ops: 16
   slug: webflow-api-and-documentation-webflow-sites-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: spec
   description: Webhooks are the webhooks in your Webflow site.
   name: Webflow API and Documentation Webhooks API
+  phrasing_intents:
+  - id: list-webhooks
+    intent: List a site's webhooks
+    question: Which webhooks are registered on my site?
+  - id: create-webhook
+    intent: Create a webhook
+    question: How do I get form submissions sent to my server automatically?
+  - id: get-webhook
+    intent: Get a webhook
+    question: When was a specific webhook last triggered?
+  - id: remove-webhook
+    intent: Remove a webhook
+    question: How do I stop a webhook from firing?
+  phrasing_ops: 4
   slug: webflow-api-and-documentation-webflow-webhooks-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: spec
   description: The Workspce Audit Logs API from Webflow API and Documentation — 1 operation(s) for workspce audit logs.
   name: Webflow API and Documentation Workspce Audit Logs API
+  phrasing_intents:
+  - id: get-workspace-audit-logs
+    intent: Get a workspace's audit logs
+    question: Who changed what in my workspace recently?
+  phrasing_ops: 1
   slug: webflow-api-and-documentation-webflow-workspce-audit-logs-api
 arazzos:
 - description: List a site's registered scripts, apply one to the site, then publish the site.
@@ -885,7 +1157,7 @@ plans:
 - name: Webflow API and Documentation Plans Pricing
   plan_count: 5
   slug: webflow-api-and-documentation-webflow-plans-pricing
-random_paper: 1
+random_paper: 23
 rate_limits:
 - limit_count: 5
   name: Webflow API and Documentation Rate Limits
@@ -932,7 +1204,7 @@ scopes:
   summary_line: 29 scopes · authorizationCode
 score:
   band: strong
-  composite: 58.4
+  composite: 58.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -947,22 +1219,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.64
+    base: 54.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.43
+    uncapped: 58.18
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 67.0
     catalog_earned_first_party: 0.0
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 42.6
     contract_governance: 27.3
     contract_quality: 70.9
-    developer_ergonomics: 58.3
+    developer_ergonomics: 57.0
     discoverability: 69.6
     operational_transparency: 50.0
   jurisdiction:
@@ -984,8 +1256,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

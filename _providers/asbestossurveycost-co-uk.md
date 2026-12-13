@@ -42,6 +42,11 @@ apis:
   slug: asbestossurveycost-co-uk-mcp-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/asbestossurveycost-co-uk/capabilities/asbestossurveycost-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/asbestossurveycost-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/asbestossurveycost-co-uk/agentic-access/asbestossurveycost-co-uk-agentic-access.yml
   title: ''
@@ -165,8 +170,8 @@ overview: 'Asbestos Survey Cost UK publishes 1 API contract, indexed on the [API
   The Asbestos Survey Cost UK catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Asbestos Survey Cost UK''s developer surface includes signup flow, authentication, and 20 more developer resources.'
-random_paper: 23
+  Asbestos Survey Cost UK''s developer surface includes signup flow, authentication, and 21 more developer resources.'
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -180,6 +185,7 @@ rules:
     info: 4
     warn: 6
   slug: asbestossurveycost-co-uk-rules
+screenshot: https://apis.io/screenshots/asbestossurveycost-co-uk/asbestossurveycost-co-uk-2026-12-08T192917.png
 security:
 - kind: authentication
   name: Asbestos Survey Cost UK Authentication

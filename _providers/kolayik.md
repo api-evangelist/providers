@@ -11,19 +11,20 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: false
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-11-28'
+  score: 29.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 1
@@ -113,7 +115,7 @@ arazzos:
 - description: Discover the tenant's custom person fields and org tree, create the person, verify the stored record, and assign onboarding training.
   name: Onboard an employee in Kolay İK
   slug: kolayik-onboard-employee
-artifact_total: 35
+artifact_total: 37
 collections:
 - collection_type: open
   name: Kolay Public Approval Process API
@@ -149,6 +151,56 @@ collections:
   name: Kolay Public Approval Process Unit API
   slug: open-kolayik-unit-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/kolayik/finops/kolayik-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/kolayik-finops.yml
+- group: design
+  href: https://artifacts.apis.io/kolayik/rules/kolayik-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kolayik-rules.yml
+- group: design
+  href: https://artifacts.apis.io/kolayik/json-ld/kolayik-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/kolayik-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/kolayik/vocabulary/kolayik-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/kolayik-vocabulary.yml
+- group: build
+  href: https://artifacts.apis.io/kolayik/cli/kolayik-cli.yml
+  title: ''
+  type: CLI
+  url: cli/kolayik-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/kolayik/lifecycle/kolayik-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/kolayik-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/kolayik/hosts/kolayik-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/kolayik-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/kolayik/integrations/kolayik-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/kolayik-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/kolayik/vendors/kolayik-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/kolayik-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/kolayik/packages/kolayik-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/kolayik-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/kolayik/plans/kolayik-plans-pricing.yml
   title: ''
@@ -194,10 +246,6 @@ common:
   title: ''
   type: Postman
   url: https://apidocs.kolayik.com/
-- group: start
-  title: ''
-  type: SignUp
-  url: https://kolayik.com/kayit-ol
 - group: start
   title: ''
   type: Login
@@ -281,11 +329,6 @@ common:
   type: Conventions
   url: conventions/kolayik-conventions.yml
 - group: design
-  href: https://artifacts.apis.io/kolayik/errors/kolayik-problem-types.yml
-  title: ''
-  type: ErrorCatalog
-  url: errors/kolayik-problem-types.yml
-- group: design
   href: https://artifacts.apis.io/kolayik/lifecycle/kolayik-lifecycle.yml
   title: ''
   type: Lifecycle
@@ -315,11 +358,6 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/kolayik-mcp.yml
-- group: agent
-  href: https://artifacts.apis.io/kolayik/llms/kolayik-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/kolayik-llms.txt
 - group: design
   href: https://artifacts.apis.io/kolayik/data-model/kolayik-data-model.yml
   title: ''
@@ -371,6 +409,15 @@ finops:
   slug: kolayik-finops
   template: true
 image: https://cdn.prod.website-files.com/6113889e45c6e62ebf4ca212/616f325923c82836146d34aa_kolay-ik-logo-tr.svg
+json_schemas:
+- name: Envelope
+  property_count: 2
+  slug: kolayik-envelope
+jsonld:
+- class_count: 1
+  name: Kolayik Context
+  property_count: 2
+  slug: kolayik-context
 layout: provider
 modified: '2026-07-19'
 name: KolayIK
@@ -379,15 +426,15 @@ network: true
 overview: 'KolayIK publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Approval Process API, Calendar API, Expense API, and 8 more. Tagged areas include Company, Human Resources, Payroll, HCM, and Employee Management.
 
 
-  The KolayIK catalog on APIs.io includes 1 Spectral governance ruleset.
+  The KolayIK catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  KolayIK''s developer surface includes documentation, API reference, signup flow, pricing, support, engineering blog, changelog, and 40 more developer resources.'
+  KolayIK''s developer surface includes CLI, documentation, API reference, pricing, support, engineering blog, changelog, and 47 more developer resources.'
 plans:
 - name: KolayIK Plans Pricing
   plan_count: 0
   slug: kolayik-plans-pricing
-random_paper: 2
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -402,8 +449,8 @@ rules:
     warn: 2
   slug: kolayik-rules
 score:
-  band: developing
-  composite: 52.3
+  band: strong
+  composite: 56.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -418,24 +465,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.44
+    base: 55.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.33
+    uncapped: 56.57
   coverage:
-    artifact_dirs: 39
-    catalog_earned: 41.5
+    artifact_dirs: 45
+    catalog_earned: 53.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 61.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.3
   facets:
-    access_clarity: 57.4
-    contract_governance: 31.8
-    contract_quality: 55.3
-    developer_ergonomics: 51.8
+    access_clarity: 46.8
+    contract_governance: 35.6
+    contract_quality: 63.1
+    developer_ergonomics: 66.9
     discoverability: 73.2
-    operational_transparency: 35.7
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -461,8 +508,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -483,13 +530,13 @@ security:
   summary_line: Hackerone · security.txt · contact published
 skill_count: 4
 skills:
-- name: Offboard (or rehire) an employee in Kolay İK
+- name: offboard-or-rehire-an-employee-in-kolay-i-k
   slug: kolayik-offboard-employee
-- name: Onboard an employee in Kolay İK
+- name: onboard-an-employee-in-kolay-i-k
   slug: kolayik-onboard-employee
-- name: Record time and expenses in Kolay İK
+- name: record-time-and-expenses-in-kolay-i-k
   slug: kolayik-record-time-and-expenses
-- name: Check balances and file a leave request in Kolay İK
+- name: check-balances-and-file-a-leave-request-in-kolay-i-k
   slug: kolayik-request-and-track-leave
 slug: kolayik
 tags:

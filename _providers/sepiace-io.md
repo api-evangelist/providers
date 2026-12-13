@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Sepiace provides a long‑term memory MCP server for AI agents. Documentation is at https://sepiace.io/docs and the API endpoint is https://hi.sepiace.io/api/v1/mcp (requires authentication).
@@ -134,10 +136,10 @@ plans:
 - name: sepiace Plans Pricing
   plan_count: 2
   slug: sepiace-io-plans-pricing
-random_paper: 3
+random_paper: 11
 score:
   band: emerging
-  composite: 21.8
+  composite: 21.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -146,9 +148,9 @@ score:
       mean: 15.1
       score: 13.7
       weight: 0.15
-    base: 22.04
+    base: 21.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.83
+    uncapped: 21.67
   coverage:
     artifact_dirs: 10
     catalog_earned: 45.0
@@ -156,11 +158,12 @@ score:
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.1
   facets:
     access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 31.0
+    developer_ergonomics: 30.2
     discoverability: 73.2
     operational_transparency: 0.0
   needs_work:
@@ -169,6 +172,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 21.8
   provenance:
     mcp: unknown
   regulatory:
@@ -177,8 +181,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

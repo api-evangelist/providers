@@ -13,10 +13,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
+  score: 3.2
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 13
 common:
@@ -133,6 +135,10 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/pafa
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/pafa/WeDraft
 created: '2026-05-23'
 description: The Pennsylvania Academy of the Fine Arts (PAFA) is the United States' first museum and school of fine arts, founded in 1805 in Philadelphia by painter and scientist Charles Willson Peale, sculptor William Rush, and other artists and business leaders. PAFA operates as a 501(c)(3) cultural nonprofit at 118-128 North Broad Street, Philadelphia, PA 19102 and occupies two connected historic buildings — the Frank Furness and George Hewitt-designed Furness-Hewitt Building (1876, designated a National Historic Landmark in 1975) and the Samuel M. V. Hamilton Building — joined by Lenfest Plaza. PAFA's permanent collection focuses on 19th- and 20th-century American art and includes works tied to alumni and faculty such as Mary Cassatt, Thomas Eakins, Henry Ossawa Tanner, William Glackens, Barkley L. Hendricks, Violet Oakley, Cecilia Beaux, Louis Kahn, David Lynch, and Njideka Akunyili Crosby, alongside the Linda Lee Alter Collection of Art by Women. Following a March 2025 announcement
   of a financial crisis driven by a reported roughly $3 million annual deficit and a sharp decline in enrollment, PAFA stopped granting its own BFA and MFA degrees beginning with the 2024-2025 academic year. As of 2026 the school's active educational pathways are the three-year Fine Arts Certificate Program ("designed to prepare students for entry-level professional roles within the visual arts and related creative industries"), Continuing Education classes ("an inclusive studio arts offering for artists of all ages and skill levels, from beginners to advanced creatives") delivered in-person and online, Youth & Teen programs including Summer Art Camp and Summer Academy, and PAFA Shop Memberships providing self-guided access to professional-grade printmaking, papermaking, and sculpture studios. The museum continues to operate, with admission $25 adults / $23 seniors / $10 students / $5 youth / free for children 12 and under and members, and is presenting the once-in-a-generation exhibition
@@ -177,11 +183,11 @@ overview: 'Pennsylvania Academy of the Fine Arts (PAFA) is profiled on the [APIs
   The Pennsylvania Academy of the Fine Arts (PAFA) catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Pennsylvania Academy of the Fine Arts (PAFA)''s developer surface includes engineering blog, support, YouTube channel, and 19 more developer resources.'
-random_paper: 18
+  Pennsylvania Academy of the Fine Arts (PAFA)''s developer surface includes engineering blog, support, YouTube channel, and 20 more developer resources.'
+random_paper: 16
 score:
   band: minimal
-  composite: 8.0
+  composite: 9.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -190,9 +196,9 @@ score:
       mean: 18.4
       score: 4.9
       weight: 0.15
-    base: 10.04
+    base: 11.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.01
+    uncapped: 9.25
   coverage:
     artifact_dirs: 7
     catalog_earned: 35.0
@@ -200,12 +206,12 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 12.7
-    developer_ergonomics: 7.1
+    developer_ergonomics: 13.3
     discoverability: 48.2
     operational_transparency: 4.8
   previous_composite: 8.0
@@ -216,8 +222,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

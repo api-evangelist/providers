@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 45.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.finzdata.com
@@ -56,6 +58,11 @@ apis:
   slug: finzdata-api
 artifact_total: 7
 common:
+- group: other
+  href: https://artifacts.apis.io/finzdata-com/capabilities/finzdata-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/finzdata-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/finzdata-com/skills/_index.yml
   title: ''
@@ -209,6 +216,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/finzdata-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://finzdata.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://finzdata.com/.well-known/skills/index.json
 created: '2026-10-30'
 description: FinzData is a point‑in‑time market data API covering US equities, options and dealer gamma (GEX), futures, indices, currency futures, crypto and macro, with 26+ years of history. It offers over 16,000 US stocks since 2000, 139 futures markets, extensive fundamentals, 13F holdings, COT positioning, and macro series with every vintage. One API, a Python client (pip install finzdata) and an MCP server for AI agents provide free tier access and paid bundles for deeper coverage.
 image: https://finzdata.com/assets/brand/finzdata-og.png
@@ -224,15 +239,15 @@ network: true
 overview: 'FinzData publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Market Data, Historical Data, and Python.
 
 
-  FinzData''s developer surface includes authentication, support, getting-started guide, documentation, API reference, pricing, signup flow, and 26 more developer resources.'
+  FinzData''s developer surface includes authentication, support, getting-started guide, documentation, API reference, pricing, signup flow, and 29 more developer resources.'
 plans:
 - name: FinzData Plans Pricing
   plan_count: 3
   slug: finzdata-com-plans-pricing
-random_paper: 17
+random_paper: 9
 score:
   band: developing
-  composite: 49.1
+  composite: 48.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -247,22 +262,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.79
+    base: 47.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.14
+    uncapped: 48.88
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 76.6
     contract_governance: 4.5
     contract_quality: 38.0
-    developer_ergonomics: 54.2
+    developer_ergonomics: 52.9
     discoverability: 85.0
     operational_transparency: 23.8
   needs_work:
@@ -287,8 +302,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

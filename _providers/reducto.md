@@ -12,37 +12,40 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
-    agent_card: false
-    agent_skills: false
+    agent_card: flavored
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: half
     consent_identity: signal
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: true
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: documented
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 25.1
-  scored_at: '2026-11-28'
+  score: 52.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -50,7 +53,7 @@ agentic_access:
   operation_count: 17
   slug: reducto-agentic-access
   summary_line: 17 operations · 14 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.reductoai.com
   baseurl_source: declared
@@ -137,7 +140,12 @@ apis:
   description: The Version API from Reducto — 1 operation(s) for version.
   name: Reducto Version API
   slug: reducto-version-api
-artifact_total: 81
+- baseURL: https://platform.reducto.ai
+  baseurl_source: declared
+  description: The Classify Async API from Reducto, for classify async.
+  name: Reducto Classify Async API
+  slug: reducto-classify-async-api
+artifact_total: 90
 collections:
 - collection_type: postman
   name: Reducto Cancel API
@@ -242,6 +250,125 @@ collections:
   name: Reducto Cancel Version API
   slug: open-reducto-version-api
 common:
+- group: design
+  href: https://artifacts.apis.io/reducto/rules/reducto-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/reducto-rules.yml
+- group: design
+  href: https://artifacts.apis.io/reducto/rules/reducto-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/reducto-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/reducto/json-ld/reducto-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/reducto-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/reducto/vocabulary/reducto-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/reducto-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/reducto/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/reducto/data-model/reducto-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/reducto-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/reducto/cli/reducto-cli.yml
+  title: ''
+  type: CLI
+  url: cli/reducto-cli.yml
+- group: design
+  href: https://artifacts.apis.io/reducto/errors/reducto-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/reducto-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/reducto/conformance/reducto-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/reducto-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/reducto/llms/reducto-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/reducto-llms.txt
+- group: other
+  href: https://artifacts.apis.io/reducto/a2a/reducto-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/reducto-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/reducto/mcp/reducto-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/reducto-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/reducto/well-known/reducto-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/reducto-security.txt
+- group: agent
+  href: https://artifacts.apis.io/reducto/well-known/reducto-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/reducto-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/reducto/hosts/reducto-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/reducto-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/reducto/integrations/reducto-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/reducto-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/reducto/vendors/reducto-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/reducto-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/reducto/packages/reducto-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/reducto-packages.yml
+- group: build
+  href: https://artifacts.apis.io/reducto/packages/reducto-packages.yml
+  title: ''
+  type: Packages
+  url: packages/reducto-packages.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.reducto.ai
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://reducto.ai/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://reducto.ai/privacy
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://reducto.ai/developers
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.reducto.ai/quickstart/index
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.reducto.ai/api-reference/api/sections/parse/operations/parse
 - group: other
   href: https://artifacts.apis.io/reducto/capabilities/reducto-capability-edges.yml
   title: ''
@@ -331,10 +458,6 @@ common:
   title: ''
   type: Studio
   url: https://studio.reducto.ai/
-- group: agent
-  title: ''
-  type: MCPServer
-  url: https://github.com/reductoai/mcp-server-reducto
 - group: commercial
   href: https://artifacts.apis.io/reducto/plans/reducto-plans-pricing.yml
   title: ''
@@ -360,6 +483,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/reducto-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://reducto.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://reducto.ai/.well-known/skills/index.json
 created: '2026-06-12'
 description: Reducto is an agentic document platform that provides a REST API for parsing, extracting, splitting, classifying, and editing complex documents such as PDFs, Word files, spreadsheets, presentations, and scanned images. The platform uses layout-aware OCR and vision language models to preserve tables, figures, and complex layouts with high fidelity, delivering structured JSON output optimized for LLM consumption. Reducto has processed over 3 billion pages and serves enterprises across finance, healthcare, legal, and insurance sectors. The platform is SOC 2 and HIPAA compliant and supports 100+ languages and 30+ file formats, with both synchronous and asynchronous processing modes and an MCP server for AI agent integration.
 examples:
@@ -389,20 +520,35 @@ finops:
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/reducto.png
 json_schemas:
 - name: AsyncExtractConfig
+  property_count: 6
+  slug: reducto-async-extract-config
+- name: AsyncParseConfig
+  property_count: 8
+  slug: reducto-async-parse-config
+- name: AsyncExtractConfig
   property_count: 5
   slug: reducto-asyncextractconfig
 - name: AsyncParseConfig
   property_count: 8
   slug: reducto-asyncparseconfig
 - name: ClassifyConfig
+  property_count: 10
+  slug: reducto-classify-config
+- name: ClassifyConfig
   property_count: 5
   slug: reducto-classifyconfig
 - name: ClassifyResponse
   property_count: 6
   slug: reducto-classifyresponse
+- name: AsyncSplitConfig
+  property_count: 6
+  slug: reducto-config-v3-async-split-config
 - name: EditConfig
   property_count: 5
   slug: reducto-editconfig
+- name: EnhancedAsyncJobResponse
+  property_count: 13
+  slug: reducto-enhanced-async-job-response
 - name: ExtractSettings
   property_count: 5
   slug: reducto-extractsettings
@@ -421,6 +567,9 @@ json_schemas:
 - name: SplitResponse
   property_count: 3
   slug: reducto-splitresponse
+- name: SyncSplitConfig
+  property_count: 5
+  slug: reducto-sync-split-config
 - name: SyncExtractConfig
   property_count: 4
   slug: reducto-syncextractconfig
@@ -440,25 +589,25 @@ jsonld:
   slug: reducto-context
 layout: provider
 mcp_servers:
-- description: ''
+- description: Remote MCP server at docs.reducto.ai.
   name: Reducto MCP Server
-  slug: mcp-server-reducto
+  slug: reducto-mcp-yml
 modified: '2026-06-12'
 name: Reducto
 nav: Providers
 network: true
-overview: 'Reducto publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Cancel API, Classify API, Configure Webhook API, and 14 more. Tagged areas include Document Parsing, PDF, OCR, Data Extraction, and Artificial Intelligence.
+overview: 'Reducto publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Cancel API, Classify API, Configure Webhook API, and 15 more. Tagged areas include Document Parsing, PDF, OCR, Data Extraction, and Artificial Intelligence.
 
 
-  The Reducto catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Reducto catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Reducto''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, and 22 more developer resources.'
+  Reducto''s developer surface includes CLI, getting-started guide, API reference, authentication, documentation, engineering blog, pricing, and 46 more developer resources.'
 plans:
 - name: Reducto Plans Pricing
   plan_count: 13
   slug: reducto-plans-pricing
-random_paper: 4
+random_paper: 2
 rate_limits:
 - limit_count: 4
   name: Reducto Rate Limits
@@ -475,19 +624,31 @@ rules:
     info: 1
     warn: 4
   slug: reducto-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Reducto API Rules
+  rule_count: 59
+  severity_counts:
+    error: 43
+    hint: 0
+    info: 3
+    warn: 13
+  slug: reducto-rules
 score:
-  band: developing
-  composite: 52.8
+  band: exemplar
+  composite: 69.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.87
+      contribution: 2.64
       facet: regulatory
       mean: 15.1
-      score: 20.9
+      score: 32.7
       weight: 0.15
     - against: base
-      contribution: 3.59
+      contribution: 1.96
       facet: open_source
       score: 85.0
       weight: 0.1
@@ -497,23 +658,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.07
+    base: 65.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.83
+    uncapped: 69.31
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 82.8
+    artifact_dirs: 43
+    catalog_earned: 84.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 32.3
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 16.5
   facets:
-    access_clarity: 46.8
-    contract_governance: 23.5
-    contract_quality: 70.4
-    developer_ergonomics: 25.0
-    discoverability: 71.7
+    access_clarity: 70.2
+    contract_governance: 31.8
+    contract_quality: 71.5
+    developer_ergonomics: 70.3
+    discoverability: 85.0
     operational_transparency: 54.8
   open_source:
     applies: true
@@ -521,20 +682,23 @@ score:
   previous_composite: 52.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 17
+      total: 18
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 32.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -547,11 +711,15 @@ security:
 - kind: domain-security
   name: Reducto Domain Security
   slug: reducto-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: Reducto Vulnerability Disclosure
   slug: reducto-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: reducto-upload-parse-retrieve
+  slug: reducto-upload-parse-retrieve
 slug: reducto
 tags:
 - Document Parsing

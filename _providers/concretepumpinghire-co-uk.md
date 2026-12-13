@@ -32,6 +32,11 @@ apis:
   slug: concretepumpinghire-co-uk-mcp-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/concretepumpinghire-co-uk/capabilities/concretepumpinghire-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/concretepumpinghire-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/concretepumpinghire-co-uk/agentic-access/concretepumpinghire-co-uk-agentic-access.yml
   title: ''
@@ -192,7 +197,7 @@ overview: 'Concrete Pumping Hire publishes 1 API contract, indexed on the [APIs.
   The Concrete Pumping Hire catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Concrete Pumping Hire''s developer surface includes authentication and 29 more developer resources.'
+  Concrete Pumping Hire''s developer surface includes authentication and 30 more developer resources.'
 plans:
 - name: Concrete Pumping Hire Plans Pricing
   plan_count: 0

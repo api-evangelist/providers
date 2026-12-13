@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: quarter
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.9
-  scored_at: '2026-11-28'
+  score: 40.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
@@ -66,176 +68,510 @@ apis:
   baseurl_source: declared
   description: Available actions for records and objects
   name: Salesforce Experience Cloud Actions API
+  phrasing_intents:
+  - id: getRecordActions
+    intent: Get actions available for a record
+    question: What actions can the current user perform on a record?
+  phrasing_ops: 1
   slug: salesforce-experience-cloud-actions-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: Branding set management
   name: Salesforce Experience Cloud Branding Sets API
+  phrasing_intents:
+  - id: listBrandingSets
+    intent: List branding sets for a community
+    question: Which branding sets are configured for my Experience Cloud site?
+  - id: getBrandingSet
+    intent: Get a branding set
+    question: What colors, fonts and images does a specific branding set use?
+  - id: updateBrandingSet
+    intent: Update a branding set
+    question: How do I change the colors or fonts in an existing branding set?
+  phrasing_ops: 3
   slug: salesforce-experience-cloud-branding-sets-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: CMS channel management
   name: Salesforce Experience Cloud Channels API
+  phrasing_intents:
+  - id: listCmsChannels
+    intent: List CMS channels
+    question: Which Experience Cloud sites and apps can I publish content to?
+  - id: getCmsChannel
+    intent: Get a CMS channel
+    question: What domain and content types does a specific CMS channel have?
+  phrasing_ops: 2
   slug: salesforce-experience-cloud-channels-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: Content collection delivery operations
   name: Salesforce Experience Cloud Collections API
+  phrasing_intents:
+  - id: listDeliveryCollections
+    intent: List content collections in a delivery channel
+    question: Which content collections are published in my Experience Cloud delivery channel?
+  - id: getDeliveryCollection
+    intent: Get a content collection and its items
+    question: How do I fetch one content collection with all its items from a delivery channel?
+  phrasing_ops: 2
   slug: salesforce-experience-cloud-collections-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: CMS content management operations
   name: Salesforce Experience Cloud Content API
+  phrasing_intents:
+  - id: listCmsContents
+    intent: List Experience Cloud CMS content
+    question: How do I list the CMS content items in Experience Cloud?
+  - id: createCmsContent
+    intent: Create a CMS content item
+    question: How do I create a new article or page in Experience Cloud CMS?
+  - id: getCmsContent
+    intent: Get a CMS content item
+    question: How do I fetch one Experience Cloud CMS content item with its body?
+  - id: updateCmsContent
+    intent: Update a CMS content item
+    question: How do I edit the title or body of existing CMS content?
+  - id: deleteCmsContent
+    intent: Delete a CMS content item
+    question: How do I delete a CMS content item?
+  - id: publishCmsContent
+    intent: Publish CMS content to channels
+    question: How do I publish CMS content so it becomes live?
+  - id: unpublishCmsContent
+    intent: Unpublish CMS content from channels
+    question: How do I take CMS content offline?
+  phrasing_ops: 7
   slug: salesforce-experience-cloud-content-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: Content delivery operations for headless consumption
   name: Salesforce Experience Cloud Content Delivery API
+  phrasing_intents:
+  - id: queryDeliveryContent
+    intent: Query published content from a delivery channel
+    question: How do I pull all published articles from a delivery channel?
+  - id: searchDeliveryContent
+    intent: Search published content in a delivery channel
+    question: How do I find a page by its title or body text?
+  - id: getDeliveryContentItem
+    intent: Get one published content item by key or ID
+    question: How do I fetch a single page by its content key?
+  phrasing_ops: 3
   slug: salesforce-experience-cloud-content-delivery-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: CMS content type operations
   name: Salesforce Experience Cloud Content Types API
+  phrasing_intents:
+  - id: listContentTypes
+    intent: List CMS content types
+    question: What content types are available in Experience Cloud CMS?
+  phrasing_ops: 1
   slug: salesforce-experience-cloud-content-types-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: Managed content delivery channel operations
   name: Salesforce Experience Cloud Delivery Channels API
+  phrasing_intents:
+  - id: listDeliveryChannels
+    intent: List managed content delivery channels
+    question: Which delivery channels are available to publish Experience Cloud content to?
+  - id: getDeliveryChannel
+    intent: Get a managed content delivery channel
+    question: What type and content types does a specific delivery channel support?
+  phrasing_ops: 2
   slug: salesforce-experience-cloud-delivery-channels-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: Object and field metadata
   name: Salesforce Experience Cloud Describe API
+  phrasing_intents:
+  - id: describeGlobal
+    intent: List all sObjects in the org
+    question: Which objects can I create, query and search in my Experience Cloud org?
+  - id: describeSObject
+    intent: Describe an sObject's fields and relationships
+    question: What fields, picklists and child relationships does the Account object have?
+  phrasing_ops: 2
   slug: salesforce-experience-cloud-describe-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: User favorites management
   name: Salesforce Experience Cloud Favorites API
+  phrasing_intents:
+  - id: getFavorites
+    intent: List my favorites
+    question: What records and list views have I favorited?
+  - id: addFavorite
+    intent: Add a favorite
+    question: How do I add a record to my favorites?
+  - id: removeFavorite
+    intent: Remove a favorite
+    question: How do I unfavorite a record I no longer need?
+  phrasing_ops: 3
   slug: salesforce-experience-cloud-favorites-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: Feed and feed item operations
   name: Salesforce Experience Cloud Feeds API
+  phrasing_intents:
+  - id: getNewsFeed
+    intent: Read a community's news feed
+    question: What is posted on the news feed of my Experience Cloud community?
+  - id: postFeedElement
+    intent: Post to a community's news feed
+    question: How do I post a text update to my Experience Cloud community's feed?
+  - id: getFeedElement
+    intent: Get a community feed post
+    question: Who wrote a particular post on my Experience Cloud community feed?
+  - id: deleteFeedElement
+    intent: Delete a community feed post
+    question: How do I delete a post from my Experience Cloud community feed?
+  - id: getFeedElementComments
+    intent: List comments on a feed post
+    question: What comments have been left on a post in my Experience Cloud community?
+  - id: postComment
+    intent: Comment on a community feed post
+    question: How do I reply to a post on my Experience Cloud community feed?
+  - id: getFeedElementLikes
+    intent: List likes on a feed post
+    question: Who has liked a post in my Experience Cloud community?
+  - id: likeFeedElement
+    intent: Like a community feed post
+    question: How do I like a post on my Experience Cloud community feed?
+  phrasing_ops: 8
   slug: salesforce-experience-cloud-feeds-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: CMS folder management
   name: Salesforce Experience Cloud Folders API
+  phrasing_intents:
+  - id: listCmsFolders
+    intent: List CMS folders
+    question: Which folders organize my Experience Cloud CMS content?
+  phrasing_ops: 1
   slug: salesforce-experience-cloud-folders-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: Knowledge article operations within communities
   name: Salesforce Experience Cloud Knowledge API
+  phrasing_intents:
+  - id: getKnowledgeArticles
+    intent: List knowledge articles on a community site
+    question: What knowledge articles are published on my Experience Cloud community?
+  phrasing_ops: 1
   slug: salesforce-experience-cloud-knowledge-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: Page layout metadata
   name: Salesforce Experience Cloud Layouts API
+  phrasing_intents:
+  - id: getRecordLayout
+    intent: Get a record layout for an object
+    question: How do I get the layout metadata for an object like Account or Contact?
+  phrasing_ops: 1
   slug: salesforce-experience-cloud-layouts-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: API usage limits and quotas
   name: Salesforce Experience Cloud Limits API
+  phrasing_intents:
+  - id: getLimits
+    intent: Get API usage limits for the org
+    question: How many API requests has my org used today?
+  phrasing_ops: 1
   slug: salesforce-experience-cloud-limits-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: List view data and metadata
   name: Salesforce Experience Cloud List Views API
+  phrasing_intents:
+  - id: getListViewData
+    intent: Get the records and metadata of a list view
+    question: How do I fetch the records shown in a list view along with its columns and sorting?
+  - id: getListViewsByObject
+    intent: List the list views available for an object
+    question: Which list views exist for the Account object?
+  phrasing_ops: 2
   slug: salesforce-experience-cloud-list-views-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: Managed content retrieval and search
   name: Salesforce Experience Cloud Managed Content API
+  phrasing_intents:
+  - id: queryChannelContent
+    intent: Get published content from a CMS delivery channel
+    question: How do I pull the latest published articles from a CMS delivery channel?
+  - id: searchChannelContent
+    intent: Search published content in a delivery channel
+    question: How do I search a CMS delivery channel's published content by keyword?
+  - id: getChannelContentItem
+    intent: Retrieve one published content item by key or ID
+    question: How do I fetch a single published content item from a delivery channel using its content key?
+  - id: queryCommunityManagedContent
+    intent: Get published content for an Experience Cloud site
+    question: How do I get the published content for a specific Experience Cloud site?
+  - id: searchCommunityManagedContent
+    intent: Search published content on an Experience Cloud site
+    question: How do I search the published content of an Experience Cloud site?
+  phrasing_ops: 5
   slug: salesforce-experience-cloud-managed-content-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: CMS media file operations
   name: Salesforce Experience Cloud Media API
+  phrasing_intents:
+  - id: listCmsMedia
+    intent: List media files in the CMS
+    question: Which images and documents are stored in my Experience Cloud CMS?
+  - id: uploadCmsMedia
+    intent: Upload a media file to the CMS
+    question: How do I upload an image into the Experience Cloud CMS?
+  - id: getCmsMedia
+    intent: Get metadata for a media file
+    question: What is the URL, dimensions and alt text of a media file?
+  - id: deleteCmsMedia
+    intent: Delete a media file from the CMS
+    question: How do I remove an image from the Experience Cloud CMS?
+  phrasing_ops: 4
   slug: salesforce-experience-cloud-media-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: Media content delivery operations
   name: Salesforce Experience Cloud Media Delivery API
+  phrasing_intents:
+  - id: getDeliveryContentBinary
+    intent: Stream a published media file
+    question: How do I download an image or video from Experience Cloud CMS?
+  phrasing_ops: 1
   slug: salesforce-experience-cloud-media-delivery-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: Community member operations
   name: Salesforce Experience Cloud Members API
+  phrasing_intents:
+  - id: getCurrentUser
+    intent: Get the logged-in user's profile
+    question: Who am I logged in as in this Experience Cloud community?
+  - id: getCommunityMembers
+    intent: List members of an Experience Cloud community
+    question: Which users belong to my Experience Cloud community?
+  - id: getUserReputation
+    intent: Get a user's reputation score
+    question: What reputation score does a specific user have in my community?
+  phrasing_ops: 3
   slug: salesforce-experience-cloud-members-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: Content moderation operations
   name: Salesforce Experience Cloud Moderation API
+  phrasing_intents:
+  - id: getFlaggedElements
+    intent: List content flagged for moderation
+    question: Which posts or comments have been flagged for review on my Experience Cloud site?
+  phrasing_ops: 1
   slug: salesforce-experience-cloud-moderation-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: Site navigation menu operations
   name: Salesforce Experience Cloud Navigation API
+  phrasing_intents:
+  - id: getNavigationMenuItems
+    intent: Get a community's navigation menu
+    question: What links are in the navigation menu of my Experience Cloud site?
+  phrasing_ops: 1
   slug: salesforce-experience-cloud-navigation-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: Object metadata for UI rendering
   name: Salesforce Experience Cloud Object Info API
+  phrasing_intents:
+  - id: getObjectInfo
+    intent: Get metadata for an object
+    question: What fields, record types and child relationships does an object have?
+  phrasing_ops: 1
   slug: salesforce-experience-cloud-object-info-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: Site publishing operations
   name: Salesforce Experience Cloud Publish API
+  phrasing_intents:
+  - id: publishExperienceCloudSite
+    intent: Publish an Experience Cloud site
+    question: How do I make my Experience Cloud site live with pending changes?
+  phrasing_ops: 1
   slug: salesforce-experience-cloud-publish-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: SOQL query execution
   name: Salesforce Experience Cloud Query API
+  phrasing_intents:
+  - id: executeQuery
+    intent: Run a SOQL query
+    question: How do I fetch records from Experience Cloud with a SOQL query?
+  - id: executeQueryAll
+    intent: Query including deleted records
+    question: Can I include deleted and archived records in a SOQL query?
+  - id: getNextQueryPage
+    intent: Get the next page of a query
+    question: How do I fetch the next page of a large SOQL result set?
+  phrasing_ops: 3
   slug: salesforce-experience-cloud-query-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: Record data and UI operations
   name: Salesforce Experience Cloud Records API
+  phrasing_intents:
+  - id: getRecordUi
+    intent: Get layout and field data for records
+    question: How do I render a record detail page with its layout sections and field values?
+  - id: getRecord
+    intent: Get field values for a record
+    question: What are the values of specific fields on a record?
+  - id: updateRecord
+    intent: Update a record's fields
+    question: How do I change the values of fields on an existing record?
+  - id: deleteRecord
+    intent: Delete a record to the Recycle Bin
+    question: How do I delete a record so it can be restored later?
+  - id: createRecord
+    intent: Create a record
+    question: How do I create a new record of a given object type?
+  phrasing_ops: 5
   slug: salesforce-experience-cloud-records-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: Available REST resources
   name: Salesforce Experience Cloud Resources API
+  phrasing_intents:
+  - id: listResources
+    intent: List available API resources
+    question: Which resources does the Experience Cloud API version expose?
+  phrasing_ops: 1
   slug: salesforce-experience-cloud-resources-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: SOSL search execution
   name: Salesforce Experience Cloud Search API
+  phrasing_intents:
+  - id: executeSearch
+    intent: Search across Experience Cloud objects
+    question: How do I find records across multiple Experience Cloud objects with a full-text search?
+  phrasing_ops: 1
   slug: salesforce-experience-cloud-search-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: Experience Cloud site management operations
   name: Salesforce Experience Cloud Sites API
+  phrasing_intents:
+  - id: listExperienceCloudSites
+    intent: List Experience Cloud sites
+    question: Which Experience Cloud sites do I have access to?
+  - id: createExperienceCloudSite
+    intent: Create an Experience Cloud site
+    question: How do I create a new Experience Cloud site with a template and URL prefix?
+  - id: getExperienceCloudSite
+    intent: Get an Experience Cloud site
+    question: What template and login URLs does a specific Experience Cloud site use?
+  - id: updateExperienceCloudSite
+    intent: Update an Experience Cloud site
+    question: Can I rename an existing Experience Cloud site or change its status?
+  phrasing_ops: 4
   slug: salesforce-experience-cloud-sites-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: Site template management
   name: Salesforce Experience Cloud Templates API
+  phrasing_intents:
+  - id: listSiteTemplates
+    intent: List Experience Cloud site templates
+    question: Which Experience Cloud templates can I use to create a new site?
+  - id: getSiteTemplate
+    intent: Get the template of an Experience Cloud site
+    question: What template is my Experience Cloud site currently using?
+  phrasing_ops: 2
   slug: salesforce-experience-cloud-templates-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: Topic management and assignments
   name: Salesforce Experience Cloud Topics API
+  phrasing_intents:
+  - id: getTopics
+    intent: List topics in a community
+    question: What topics exist in my Experience Cloud community?
+  - id: createTopic
+    intent: Create a topic in a community
+    question: How do I create a new topic for organizing discussions?
+  - id: getTopic
+    intent: Get a topic's details
+    question: What name and description does a specific topic have?
+  - id: updateTopic
+    intent: Rename or redescribe a topic
+    question: Can I rename an existing topic?
+  - id: deleteTopic
+    intent: Delete a topic from a community
+    question: How do I remove a topic from my community?
+  phrasing_ops: 5
   slug: salesforce-experience-cloud-topics-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0
   baseurl_source: declared
   description: API version discovery
   name: Salesforce Experience Cloud Versions API
+  phrasing_intents:
+  - id: listApiVersions
+    intent: List available API versions
+    question: Which REST API versions are available for Experience Cloud?
+  phrasing_ops: 1
   slug: salesforce-experience-cloud-versions-api
 - baseURL: https://yourInstance.salesforce.com/services/Soap/m/59.0
   baseurl_source: declared
   description: GraphQL query and mutation operations
   name: Salesforce Experience Cloud Graph QL API
+  phrasing_intents:
+  - id: executeGraphqlQuery
+    intent: Run a GraphQL query or mutation against Experience Cloud
+    question: How do I fetch Experience Cloud records through GraphQL?
+  phrasing_ops: 1
   slug: salesforce-experience-cloud-graph-ql-api
 - baseURL: https://yourInstance.salesforce.com/services/Soap/m/59.0
   baseurl_source: declared
   description: Salesforce object operations
   name: Salesforce Experience Cloud s Objects API
+  phrasing_intents:
+  - id: getSObjectBasicInfo
+    intent: Describe an object's metadata and recent records
+    question: What fields and relationships does an object have?
+  - id: createSObjectRecord
+    intent: Create a record on an object
+    question: How do I create a new account or contact record?
+  - id: getSObjectRecord
+    intent: Get a record's field values
+    question: How do I read the field values of a specific record?
+  - id: updateSObjectRecord
+    intent: Update a record's field values
+    question: How do I change the values of existing fields on a record?
+  - id: deleteSObjectRecord
+    intent: Delete a record
+    question: How do I delete a record so it goes into the recycle bin?
+  phrasing_ops: 5
   slug: salesforce-experience-cloud-s-objects-api
 - baseURL: https://yourInstance.salesforce.com/services/Soap/m/59.0
   baseurl_source: declared
   description: Site theme and branding operations
   name: Salesforce Experience Cloud Themes API
+  phrasing_intents:
+  - id: getSiteThemes
+    intent: List themes available for a site
+    question: Which themes can I choose from for my Experience Cloud site?
+  - id: getActiveTheme
+    intent: Get the currently active site theme
+    question: What theme is currently active on my Experience Cloud site?
+  - id: setActiveTheme
+    intent: Activate a theme on a site
+    question: How do I change which theme is active on my Experience Cloud site?
+  phrasing_ops: 3
   slug: salesforce-experience-cloud-themes-api
 arazzos:
 - description: Create an Account, add a Contact under it, then open a Case for that Contact.
@@ -1418,7 +1754,7 @@ plans:
 - name: Salesforce Experience Cloud Price Estimates
   plan_count: 0
   slug: salesforce-experience-cloud-price-estimates
-random_paper: 22
+random_paper: 8
 rate_limits:
 - limit_count: 1
   name: Salesforce Experience Cloud Rate Limits
@@ -1454,7 +1790,7 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 69.9
+  composite: 70.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1469,25 +1805,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 66.95
+    base: 67.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.85
+    uncapped: 69.95
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.3
+  delta: 0.1
   facets:
     access_clarity: 89.4
     contract_governance: 22.0
     contract_quality: 75.0
-    developer_ergonomics: 76.2
+    developer_ergonomics: 76.7
     discoverability: 71.7
     operational_transparency: 40.5
-  previous_composite: 60.6
+  previous_composite: 69.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1503,9 +1839,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 39.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: rising
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

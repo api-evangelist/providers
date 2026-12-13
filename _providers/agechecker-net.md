@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -67,7 +69,7 @@ apis:
   description: The Webhooks API from AgeChecker.Net — 1 operation(s) for webhooks.
   name: AgeChecker.Net Webhooks API
   slug: agechecker-net-webhooks-api
-artifact_total: 35
+artifact_total: 42
 collections:
 - collection_type: postman
   name: AgeChecker.Net Age Verification Sessions API
@@ -91,6 +93,78 @@ collections:
   name: AgeChecker.Net Age Verification Sessions Webhooks API
   slug: open-agechecker-net-webhooks-api
 common:
+- group: design
+  href: https://artifacts.apis.io/agechecker-net/rules/agechecker-net-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/agechecker-net-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/agechecker-net/rules/agechecker-net-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/agechecker-net-rules.yml
+- group: design
+  href: https://artifacts.apis.io/agechecker-net/rules/agechecker-net-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/agechecker-net-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/agechecker-net/json-ld/agechecker-net-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/agechecker-net-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/agechecker-net/json-ld/agechecker-net-age-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/agechecker-net-age-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/agechecker-net/vocabulary/agechecker-net-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/agechecker-net-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/agechecker-net/data-model/agechecker-net-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/agechecker-net-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/agechecker-net/errors/agechecker-net-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/agechecker-net-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/agechecker-net/conformance/agechecker-net-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/agechecker-net-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/agechecker-net/llms/agechecker-net-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/agechecker-net-llms.txt
+- group: other
+  href: https://artifacts.apis.io/agechecker-net/hosts/agechecker-net-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/agechecker-net-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/agechecker-net/integrations/agechecker-net-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/agechecker-net-integration-edges.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://agechecker.net/support
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://agechecker.net/pricing
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/AgeChecker
 - group: other
   href: https://artifacts.apis.io/agechecker-net/capabilities/agechecker-net-capability-edges.yml
   title: ''
@@ -223,8 +297,16 @@ common:
   title: ''
   type: DataLicense
   url: data-license/agechecker-net-data-license.yml
+coverage:
+  checked: '2026-12-06'
+  detail: AgeChecker.Net documentation pages are JavaScript-rendered and provide no machine‑readable OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://agechecker.net/age-verification-api
+  reason: js-rendered-docs
+  state: unreadable
 created: '2025-01-07'
-description: AgeChecker.Net provides age verification API services for e-commerce businesses selling age-restricted products such as alcohol, tobacco, cannabis, and firearms. The API enables seamless background verification for most customers and guided photo ID verification for those who cannot be automatically verified.
+description: AgeChecker.Net provides a comprehensive age verification API service tailored for e-commerce businesses that need to enforce age restrictions on products such as alcohol, tobacco, cannabis, and firearms. The platform offers seamless background verification for the majority of customers, while also supporting guided photo ID verification for cases where automated checks are insufficient. It includes webhook notifications, session tracking, and compliance features for regulations like COPPA and CIPA, enabling merchants to confidently sell age‑restricted goods online while maintaining legal compliance and a smooth user experience.
 examples:
 - key_count: 7
   name: Age Verification Session Example
@@ -266,6 +348,21 @@ json_schemas:
 - name: WebhookConfig
   property_count: 5
   slug: age-verification-webhook-config
+- name: SessionList
+  property_count: 4
+  slug: agechecker-net-session-list
+- name: Session
+  property_count: 7
+  slug: agechecker-net-session
+- name: VerificationRequest
+  property_count: 12
+  slug: agechecker-net-verification-request
+- name: VerificationResponse
+  property_count: 6
+  slug: agechecker-net-verification-response
+- name: WebhookConfig
+  property_count: 5
+  slug: agechecker-net-webhook-config
 json_structures:
 - name: Age Verification Session List Structure
   property_count: 4
@@ -287,6 +384,10 @@ jsonld:
   name: Agechecker Net Age Context
   property_count: 25
   slug: agechecker-net-age-context
+- class_count: 6
+  name: Agechecker Net Context
+  property_count: 30
+  slug: agechecker-net-context
 layout: provider
 modified: '2026-10-06'
 name: AgeChecker.Net
@@ -295,10 +396,10 @@ network: true
 overview: 'AgeChecker.Net publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Sessions API, Verification API, and Webhooks API. Tagged areas include Age Verification, Identity, Compliance, Regulatory, and E-Commerce.
 
 
-  The AgeChecker.Net catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The AgeChecker.Net catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  AgeChecker.Net''s developer surface includes engineering blog, authentication, developer portal, getting-started guide, code examples, and 25 more developer resources.'
+  AgeChecker.Net''s developer surface includes support, pricing, engineering blog, authentication, developer portal, getting-started guide, code examples, and 38 more developer resources.'
 plans:
 - name: AgeChecker.Net Plans Pricing
   plan_count: 1
@@ -306,7 +407,7 @@ plans:
 - name: AgeChecker.Net Price Estimates
   plan_count: 0
   slug: agechecker-net-price-estimates
-random_paper: 20
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: AgeChecker.Net Rate Limits
@@ -324,6 +425,18 @@ rules:
     warn: 4
   slug: agechecker-net-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: AgeChecker.Net API Rules
+  rule_count: 61
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 1
+  slug: agechecker-net-rules
+- authorship: generated
   effective_rule_count: 70
   extends:
   - spectral:oas
@@ -336,8 +449,8 @@ rules:
     warn: 15
   slug: agechecker-net-spectral-rules
 score:
-  band: developing
-  composite: 49.4
+  band: strong
+  composite: 56.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -352,41 +465,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.58
+    base: 56.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.4
+    uncapped: 56.31
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 71.0
+    artifact_dirs: 40
+    catalog_earned: 80.0
     catalog_earned_first_party: 8.0
-    catalog_gap: 44.0
+    catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.9
   facets:
-    access_clarity: 55.3
-    contract_governance: 27.3
-    contract_quality: 70.9
-    developer_ergonomics: 46.4
+    access_clarity: 63.8
+    contract_governance: 45.5
+    contract_quality: 77.6
+    developer_ergonomics: 50.0
     discoverability: 73.2
-    operational_transparency: 7.1
+    operational_transparency: 11.9
   previous_composite: 49.4
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-28'
+  score: 27.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 1
@@ -57,16 +59,79 @@ apis:
   baseurl_source: declared
   description: Operations for creating and managing CodeDeploy applications
   name: Amazon CodeDeploy Applications API
+  phrasing_intents:
+  - id: BatchGetApplications
+    intent: Get several CodeDeploy applications
+    question: How do I look up details for a batch of CodeDeploy applications at once?
+  - id: CreateApplication
+    intent: Create a CodeDeploy application
+    question: How do I register a new application with CodeDeploy?
+  - id: DeleteApplication
+    intent: Delete a CodeDeploy application
+    question: How do I remove an application I no longer deploy?
+  - id: GetApplication
+    intent: Get one CodeDeploy application
+    question: What details are stored for a single CodeDeploy application?
+  - id: ListApplications
+    intent: List CodeDeploy applications
+    question: Which applications are registered with my CodeDeploy account?
+  - id: UpdateApplication
+    intent: Rename a CodeDeploy application
+    question: How do I rename an existing CodeDeploy application?
+  phrasing_ops: 6
   slug: amazon-codedeploy-applications-api
 - baseURL: https://codedeploy.us-east-1.amazonaws.com
   baseurl_source: declared
   description: Operations for creating and monitoring deployments
   name: Amazon CodeDeploy Deployments API
+  phrasing_intents:
+  - id: BatchGetDeployments
+    intent: Get several deployments at once
+    question: Can I fetch up to 25 deployments by their IDs in one call?
+  - id: CreateDeployment
+    intent: Deploy an application revision
+    question: How do I deploy a new revision of my application to a deployment group?
+  - id: GetDeployment
+    intent: Get one deployment's details
+    question: What's the status and progress of a specific deployment?
+  - id: ListDeployments
+    intent: List deployments in a deployment group
+    question: Which deployments have been run in a deployment group?
+  - id: StopDeployment
+    intent: Stop an ongoing deployment
+    question: How do I halt a deployment that's in progress?
+  phrasing_ops: 5
   slug: amazon-codedeploy-deployments-api
 - baseURL: https://codedeploy.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The AWS CodeDeploy API from Amazon CodeDeploy — 47 operation(s) for aws codedeploy.
   name: Amazon CodeDeploy AWS CodeDeploy API
+  phrasing_intents:
+  - id: AddTagsToOnPremisesInstances
+    intent: Add tags to on-premises instances
+    question: How do I tag on-premises instances so I can group them by environment?
+  - id: ListTagsForResource
+    intent: List tags on a CodeDeploy resource
+    question: Which tags are applied to a CodeDeploy application or deployment group?
+  - id: RemoveTagsFromOnPremisesInstances
+    intent: Remove tags from on-premises instances
+    question: How do I remove a tag from on-premises instances I no longer use?
+  - id: BatchGetApplicationRevisions
+    intent: Get several application revisions
+    question: Can I fetch information about multiple revisions of an application in one call?
+  - id: GetApplicationRevision
+    intent: Get one application revision
+    question: How do I see the source location of a single application revision?
+  - id: ListApplicationRevisions
+    intent: List an application's revisions
+    question: Which revisions have been registered for my application?
+  - id: RegisterApplicationRevision
+    intent: Register a new application revision
+    question: How do I register a new revision of an application with CodeDeploy?
+  - id: BatchGetApplications
+    intent: Get several applications
+    question: Can I fetch information about multiple applications at once?
+  phrasing_ops: 47
   slug: amazon-codedeploy-aws-codedeploy-api
 artifact_total: 1077
 asyncapis:
@@ -3536,7 +3601,7 @@ plans:
 - name: Amazon CodeDeploy Plans Pricing
   plan_count: 2
   slug: amazon-codedeploy-plans-pricing
-random_paper: 13
+random_paper: 19
 rate_limits:
 - limit_count: 33
   name: Amazon CodeDeploy Rate Limits
@@ -3579,7 +3644,7 @@ rules:
   slug: amazon-codedeploy-spectral-rules
 score:
   band: exemplar
-  composite: 80.5
+  composite: 81.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -3594,9 +3659,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 75.43
+    base: 76.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 80.54
+    uncapped: 81.22
   coverage:
     artifact_dirs: 47
     catalog_earned: 89.0
@@ -3604,12 +3669,12 @@ score:
     catalog_gap: 26.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
     access_clarity: 83.0
     contract_governance: 31.8
-    contract_quality: 79.5
-    developer_ergonomics: 79.8
+    contract_quality: 81.9
+    developer_ergonomics: 80.2
     discoverability: 80.4
     operational_transparency: 85.7
   jurisdiction:
@@ -3624,8 +3689,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 60.0
-      total: 5
+      marker_coverage: 100.0
+      total: 3
     mcp: derived
   regulatory:
     applies: true
@@ -3633,8 +3698,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

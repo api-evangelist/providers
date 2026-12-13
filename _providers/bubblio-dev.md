@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.8
-  scored_at: '2026-11-28'
+  score: 31.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 3
@@ -82,12 +84,17 @@ apis:
   description: The code-declared action registry sync (shapes only, never policy).
   name: bubblio-dev Platform Sync API
   slug: bubblio-dev-platform-sync-api
-artifact_total: 24
+artifact_total: 23
 asyncapis:
 - description: ''
   name: Bubblio Dev Webhooks
   slug: bubblio-dev-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/bubblio-dev/capabilities/bubblio-dev-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/bubblio-dev-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/bubblio-dev/agentic-access/bubblio-dev-agentic-access.yml
   title: ''
@@ -283,7 +290,7 @@ overview: 'bubblio-dev publishes 1 API contract, indexed on the [APIs.io](https:
   The bubblio-dev catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  bubblio-dev''s developer surface includes changelog, authentication, API reference, documentation, engineering blog, signup flow, getting-started guide, and 25 more developer resources.'
+  bubblio-dev''s developer surface includes changelog, authentication, API reference, documentation, engineering blog, signup flow, getting-started guide, and 26 more developer resources.'
 plans:
 - name: bubblio-dev Plans Pricing
   plan_count: 0
@@ -306,21 +313,16 @@ rules:
     info: 2
     warn: 2
   slug: bubblio-dev-rules
-scopes:
-- name: bubblio-dev Scopes
-  scope_count: 0
-  slug: bubblio-dev-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 51.0
+  composite: 49.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.7
+      contribution: -0.55
       facet: regulatory
       mean: 19.5
-      score: 24.2
+      score: 15.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -328,22 +330,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.99
+    base: 50.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.99
+    uncapped: 49.49
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
     contract_quality: 71.3
-    developer_ergonomics: 49.3
+    developer_ergonomics: 48.1
     discoverability: 75.0
     operational_transparency: 35.7
   needs_work:
@@ -368,9 +370,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 24.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 15.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

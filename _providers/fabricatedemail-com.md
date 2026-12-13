@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.7
-  scored_at: '2026-11-28'
+  score: 34.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -57,24 +59,61 @@ apis:
   conformant_ops: 1
   description: Unauthenticated liveness.
   name: fabricatedemail-com Health API
+  phrasing_intents:
+  - id: health
+    intent: Check the service liveness
+    question: Is the service up right now?
+  phrasing_ops: 1
   slug: fabricatedemail-com-health-api
 - baseURL: https://api.fabricatedemail.com
   baseurl_source: declared
   description: The same operations as tools for an MCP client.
   name: fabricatedemail-com MCP API
+  phrasing_intents:
+  - id: mcp
+    intent: Stream MCP tool calls over HTTP
+    question: How do I call the create_address tool over MCP?
+  phrasing_ops: 1
   slug: fabricatedemail-com-mcp-api
 - baseURL: https://api.fabricatedemail.com
   baseurl_source: declared
   description: Reading stored mail, with a long poll that returns as soon as it lands.
   name: fabricatedemail-com Messages API
+  phrasing_intents:
+  - id: listMessages
+    intent: Read a subscription's messages
+    question: How do I read the text messages waiting in my subscription?
+  - id: getMessage
+    intent: Read one message from a subscription
+    question: Can I read a single text message by its id?
+  - id: extractFromMessage
+    intent: Pull codes and links out of a message
+    question: Can I pull the one-time codes and links out of a text message?
+  phrasing_ops: 3
   slug: fabricatedemail-com-messages-api
 - baseURL: https://api.fabricatedemail.com
   baseurl_source: declared
   description: The Subscriptions API from fabricatedemail-com — 2 operation(s) for subscriptions.
   name: fabricatedemail-com Subscriptions API
+  phrasing_intents:
+  - id: createSubscription
+    intent: Register a new mailbox
+    question: How do I get mail sent to a new address?
+  - id: listSubscriptions
+    intent: List my live subscriptions
+    question: Which of my subscriptions are still live?
+  - id: deleteSubscription
+    intent: End a subscription early
+    question: How do I stop a subscription and delete its stored messages?
+  phrasing_ops: 3
   slug: fabricatedemail-com-subscriptions-api
-artifact_total: 19
+artifact_total: 18
 common:
+- group: other
+  href: https://artifacts.apis.io/fabricatedemail-com/capabilities/fabricatedemail-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/fabricatedemail-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/fabricatedemail-com/agentic-access/fabricatedemail-com-agentic-access.yml
   title: ''
@@ -255,12 +294,12 @@ overview: 'fabricatedemail-com publishes 1 API contract, indexed on the [APIs.io
   The fabricatedemail-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  fabricatedemail-com''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, support, and 22 more developer resources.'
+  fabricatedemail-com''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, support, and 23 more developer resources.'
 plans:
 - name: fabricatedemail-com Plans Pricing
   plan_count: 2
   slug: fabricatedemail-com-plans-pricing
-random_paper: 15
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: fabricatedemail-com Rate Limits
@@ -278,21 +317,16 @@ rules:
     info: 3
     warn: 1
   slug: fabricatedemail-com-rules
-scopes:
-- name: fabricatedemail-com Scopes
-  scope_count: 0
-  slug: fabricatedemail-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 53.6
+  composite: 51.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -300,22 +334,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.3
+    base: 52.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.58
+    uncapped: 51.87
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 41
     catalog_earned: 73.8
     catalog_earned_first_party: 8.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -1.7
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
     contract_quality: 72.1
-    developer_ergonomics: 51.7
+    developer_ergonomics: 50.5
     discoverability: 68.3
     operational_transparency: 0.0
   needs_work:
@@ -324,7 +358,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.3
+  previous_composite: 53.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -340,9 +374,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

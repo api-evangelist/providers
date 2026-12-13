@@ -41,11 +41,10 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -164,7 +163,7 @@ modified: '2026-06-20'
 name: Mage
 nav: Providers
 network: true
-overview: 'Mage publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Blocks API, Pipeline Runs API, Pipeline Schedules API, and 1 more. Tagged areas include Data Pipeline, Orchestration, ETL, Data Engineering, and Open Source.
+overview: 'Mage publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Blocks API, Pipeline Runs API, Pipeline Schedules API, and 1 more. Tagged areas include Data Pipeline, Orchestration, ETL, Data Engineering, and Open Source.
 
 
   The Mage catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -175,7 +174,7 @@ plans:
 - name: Mage Plans Pricing
   plan_count: 5
   slug: mage-ai-plans-pricing
-random_paper: 7
+random_paper: 13
 rate_limits:
 - limit_count: 4
   name: Mage Rate Limits
@@ -195,7 +194,7 @@ rules:
   slug: mage-ai-rules
 score:
   band: thin
-  composite: 28.9
+  composite: 28.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -210,9 +209,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 29.25
+    base: 28.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.92
+    uncapped: 27.99
   coverage:
     artifact_dirs: 15
     catalog_earned: 42.5
@@ -224,11 +223,11 @@ score:
   facets:
     access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 45.7
+    contract_quality: 42.0
     developer_ergonomics: 32.1
     discoverability: 57.1
     operational_transparency: 21.4
-  previous_composite: 28.9
+  previous_composite: 28.0
   provenance:
     agentic_access: derived
     contracts:
@@ -242,8 +241,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

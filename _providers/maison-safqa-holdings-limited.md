@@ -39,11 +39,10 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -184,14 +183,14 @@ modified: '2026-10-06'
 name: Maison Safqa
 nav: Providers
 network: true
-overview: 'Maison Safqa publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Holdings Limited Inventory API and Holdings Limited Products API. Tagged areas include Company, Retail, E-Commerce, Luxury, and Marketplace.
+overview: 'Maison Safqa publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Holdings Limited Inventory API and Holdings Limited Products API. Tagged areas include Company, Retail, E-Commerce, Luxury, and Marketplace.
 
 
   The Maison Safqa catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Maison Safqa''s developer surface includes engineering blog, documentation, support, authentication, sandbox, and 17 more developer resources.'
-random_paper: 20
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Maison Safqa Rate Limits
@@ -210,8 +209,8 @@ rules:
     warn: 1
   slug: maison-safqa-holdings-limited-rules
 score:
-  band: developing
-  composite: 40.5
+  band: thin
+  composite: 38.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -226,11 +225,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.22
+    base: 39.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.45
+    uncapped: 38.83
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 26
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -240,11 +239,11 @@ score:
   facets:
     access_clarity: 8.5
     contract_governance: 18.2
-    contract_quality: 57.3
+    contract_quality: 50.8
     developer_ergonomics: 66.1
     discoverability: 73.2
     operational_transparency: 19.0
-  previous_composite: 40.5
+  previous_composite: 38.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -261,8 +260,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

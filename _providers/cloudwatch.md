@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 1
@@ -65,31 +67,118 @@ apis:
   baseurl_source: declared
   description: Operations for creating, managing, and querying CloudWatch alarms
   name: AWS CloudWatch Alarms API
+  phrasing_intents:
+  - id: PutMetricAlarm
+    intent: Create or update a CloudWatch alarm
+    question: How do I create a CloudWatch alarm that triggers when a metric crosses a threshold?
+  - id: DescribeAlarms
+    intent: List CloudWatch alarms
+    question: Which CloudWatch alarms are currently in the ALARM state?
+  - id: DescribeAlarmsForMetric
+    intent: List alarms for a metric
+    question: Which alarms are watching a particular metric?
+  - id: DescribeAlarmHistory
+    intent: Get an alarm's history
+    question: What state changes has an alarm gone through over the last week?
+  - id: DeleteAlarms
+    intent: Delete CloudWatch alarms
+    question: How do I remove a CloudWatch alarm I no longer need?
+  - id: SetAlarmState
+    intent: Temporarily set an alarm's state
+    question: Can I test my alarm actions by forcing an alarm into the ALARM state?
+  - id: EnableAlarmActions
+    intent: Enable actions on alarms
+    question: How do I turn alarm actions back on after disabling them?
+  - id: DisableAlarmActions
+    intent: Disable actions on alarms
+    question: How do I stop alarm actions from firing while I fix a problem?
+  phrasing_ops: 8
   slug: cloudwatch-alarms-api
 - baseURL: https://monitoring.amazonaws.com
   baseurl_source: declared
   description: Operations for CloudWatch anomaly detection models
   name: AWS CloudWatch Anomaly Detection API
+  phrasing_intents:
+  - id: PutAnomalyDetector
+    intent: Create an anomaly detection model for a metric
+    question: How do I train CloudWatch to spot anomalies in a metric?
+  - id: DescribeAnomalyDetectors
+    intent: List anomaly detection models
+    question: Which anomaly detectors have I created?
+  - id: DeleteAnomalyDetector
+    intent: Delete an anomaly detection model
+    question: How do I remove an anomaly detector I no longer need?
+  phrasing_ops: 3
   slug: cloudwatch-anomaly-detection-api
 - baseURL: https://monitoring.amazonaws.com
   baseurl_source: declared
   description: Operations for composite alarms that aggregate multiple alarm states
   name: AWS CloudWatch Composite Alarms API
+  phrasing_intents:
+  - id: PutCompositeAlarm
+    intent: Create or update a composite alarm
+    question: How do I combine several alarms into one composite alarm?
+  phrasing_ops: 1
   slug: cloudwatch-composite-alarms-api
 - baseURL: https://monitoring.amazonaws.com
   baseurl_source: declared
   description: Operations for creating and managing CloudWatch dashboards
   name: AWS CloudWatch Dashboards API
+  phrasing_intents:
+  - id: PutDashboard
+    intent: Create or update a CloudWatch dashboard
+    question: How do I create a dashboard to show my EC2 instance metrics?
+  - id: GetDashboard
+    intent: Get a CloudWatch dashboard's definition
+    question: How do I copy a dashboard's JSON definition to recreate it?
+  - id: ListDashboards
+    intent: List CloudWatch dashboards
+    question: Which dashboards do I have in CloudWatch?
+  - id: DeleteDashboards
+    intent: Delete CloudWatch dashboards
+    question: How do I delete several dashboards at once?
+  phrasing_ops: 4
   slug: cloudwatch-dashboards-api
 - baseURL: https://monitoring.amazonaws.com
   baseurl_source: declared
   description: Operations for managing metric streams
   name: AWS CloudWatch Metric Streams API
+  phrasing_intents:
+  - id: PutMetricStream
+    intent: Stream CloudWatch metrics to Firehose
+    question: How do I stream my CloudWatch metrics to a Kinesis Firehose delivery stream?
+  - id: ListMetricStreams
+    intent: List metric streams in the account
+    question: Which metric streams exist in my account?
+  phrasing_ops: 2
   slug: cloudwatch-metric-streams-api
 - baseURL: https://monitoring.amazonaws.com
   baseurl_source: declared
   description: Operations for working with CloudWatch metrics and metric data
   name: AWS CloudWatch Metrics API
+  phrasing_intents:
+  - id: PutMetricData
+    intent: Publish custom metric data points
+    question: How do I send custom metric data into CloudWatch from my application?
+  - id: GetMetricData
+    intent: Retrieve aggregated metric values over time
+    question: Can I pull back aggregated metric values for several metrics in one request?
+  - id: GetMetricStatistics
+    intent: Get statistics for a single metric
+    question: How do I get average, minimum and maximum values for one metric over a period?
+  - id: ListMetrics
+    intent: List metrics in a namespace
+    question: Which custom metrics have been published in a namespace?
+  - id: TagResource
+    intent: Tag a CloudWatch alarm or Contributor Insights rule
+    question: How do I tag a CloudWatch alarm so I can group it by environment?
+  - id: UntagResource
+    intent: Remove tags from a CloudWatch resource
+    question: How do I remove a tag key from a CloudWatch alarm?
+  - id: ListTagsForResource
+    intent: List tags on a CloudWatch resource
+    question: What tags are attached to a CloudWatch alarm?
+  phrasing_ops: 7
   slug: cloudwatch-metrics-api
 artifact_total: 347
 collections:
@@ -1194,7 +1283,7 @@ plans:
 - name: AWS CloudWatch Plans Pricing
   plan_count: 15
   slug: cloudwatch-plans-pricing
-random_paper: 4
+random_paper: 6
 rate_limits:
 - limit_count: 10
   name: AWS CloudWatch Rate Limits
@@ -1225,7 +1314,7 @@ rules:
   slug: cloudwatch-spectral-rules
 score:
   band: strong
-  composite: 63.1
+  composite: 62.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1240,22 +1329,22 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 58.0
+    base: 57.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.07
+    uncapped: 62.77
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 73.0
     catalog_earned_first_party: 12.0
     catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 61.7
     contract_governance: 27.3
     contract_quality: 72.7
-    developer_ergonomics: 63.1
+    developer_ergonomics: 61.6
     discoverability: 57.1
     operational_transparency: 45.2
   previous_composite: 63.1
@@ -1272,8 +1361,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

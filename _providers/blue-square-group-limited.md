@@ -12,13 +12,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-28'
+  score: 26.8
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - baseURL: https://market-data.grvt.io
@@ -193,10 +195,10 @@ overview: 'Blue Square Group Limited is listed with 2 APIs on the [APIs.io](http
 
 
   Blue Square Group Limited''s developer surface includes engineering blog, documentation, API reference, authentication, sandbox, and 20 more developer resources.'
-random_paper: 21
+random_paper: 25
 score:
   band: thin
-  composite: 30.4
+  composite: 30.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -205,9 +207,9 @@ score:
       mean: 20.6
       score: 21.3
       weight: 0.15
-    base: 30.26
+    base: 30.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.37
+    uncapped: 30.13
   coverage:
     artifact_dirs: 18
     catalog_earned: 37.0
@@ -215,12 +217,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 0.0
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 52.4
+    developer_ergonomics: 51.2
     discoverability: 73.2
     operational_transparency: 16.7
   jurisdiction:
@@ -239,8 +241,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 21.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

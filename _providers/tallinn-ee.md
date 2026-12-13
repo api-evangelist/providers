@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -58,6 +60,11 @@ apis:
   slug: tallinn-ee-data-api
 artifact_total: 6
 common:
+- group: other
+  href: https://artifacts.apis.io/tallinn-ee/capabilities/tallinn-ee-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/tallinn-ee-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/tallinn-ee/agentic-access/tallinn-ee-agentic-access.yml
   title: ''
@@ -143,8 +150,8 @@ overview: 'Tallinn publishes 2 API contracts, indexed on the [APIs.io](https://a
   The Tallinn catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Tallinn''s developer surface includes documentation and 13 more developer resources.'
-random_paper: 13
+  Tallinn''s developer surface includes documentation and 14 more developer resources.'
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: Tallinn Rate Limits
@@ -164,7 +171,7 @@ rules:
   slug: tallinn-ee-rules
 score:
   band: emerging
-  composite: 24.6
+  composite: 25.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -173,11 +180,11 @@ score:
       mean: 13.3
       score: 4.9
       weight: 0.15
-    base: 25.86
+    base: 27.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.6
+    uncapped: 25.86
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 53.8
     catalog_earned_first_party: 8.0
     catalog_gap: 61.3
@@ -187,8 +194,8 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 50.4
-    developer_ergonomics: 9.5
+    contract_quality: 55.6
+    developer_ergonomics: 9.3
     discoverability: 62.5
     operational_transparency: 19.0
   jurisdiction:
@@ -202,14 +209,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 24.6
+  previous_composite: 25.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 1
     mcp: derived
   regulatory:
@@ -218,8 +225,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

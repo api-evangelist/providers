@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 10.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -54,7 +56,7 @@ apis:
 - description: Adology API — 1 operation.
   name: Adology API
   slug: adology-api
-artifact_total: 9
+artifact_total: 8
 common:
 - group: design
   href: https://artifacts.apis.io/adologyai-com/vocabulary/adologyai-com-vocabulary.yml
@@ -163,6 +165,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/adologyai-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/adologyai/content-intelligence-plugin
 created: '2026-10-31'
 description: Adology connects intelligence across categories, competitors, culture, creators, and customers, analyzing the content frame‑by‑frame to help your team decide what to make next. All backed by evidence. Adology is creative intelligence for agencies and brands, built by expert agency and media executives.
 image: https://framerusercontent.com/assets/QsnWw7MGuRxtUqovciUBZCACLA.png
@@ -177,12 +183,12 @@ overview: 'Adology publishes 1 API contract indexed on the [APIs.io](https://api
   The Adology catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Adology''s developer surface includes authentication, support, engineering blog, getting-started guide, and 19 more developer resources.'
+  Adology''s developer surface includes authentication, support, engineering blog, getting-started guide, and 20 more developer resources.'
 plans:
 - name: Adology Plans Pricing
   plan_count: 0
   slug: adologyai-com-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Adology Rate Limits
@@ -200,38 +206,33 @@ rules:
     info: 1
     warn: 1
   slug: adologyai-com-rules
-scopes:
-- name: Adology Scopes
-  scope_count: 0
-  slug: adologyai-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 28.3
+  composite: 26.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 17.3
       weight: 0.15
-    base: 26.58
+    base: 26.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.28
+    uncapped: 26.73
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
     contract_quality: 0.0
-    developer_ergonomics: 37.4
+    developer_ergonomics: 36.5
     discoverability: 73.2
     operational_transparency: 4.8
   needs_work:
@@ -251,14 +252,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/adologyai-com/adologyai-com-2026-12-08T091204.png
 security:
 - kind: authentication
   name: Adology Authentication

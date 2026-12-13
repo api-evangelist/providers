@@ -1,0 +1,174 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-12'
+api_count: 0
+artifact_total: 2
+common:
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://konfer.ai/resources/blog/compliance-competitive-advantage-build-trust-win-business/
+- group: other
+  href: https://artifacts.apis.io/konfer/hosts/konfer-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/konfer-hosts.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://konfer.ai/terms-of-use/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://konfer.ai/privacy-policy/
+- group: start
+  title: ''
+  type: Login
+  url: https://konfer.ai/login/
+- group: company
+  title: ''
+  type: Blog
+  url: https://konfer.ai/resources/blog/six-weeks-ai-governance/
+- group: auth
+  href: https://artifacts.apis.io/konfer/security/konfer-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/konfer-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/konfer/security/konfer-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/konfer-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://konfer.ai/
+coverage:
+  checked: '2026-12-05'
+  detail: The provider's website https://konfer.ai/ offers no public API documentation or machine‑readable contract.
+  evidence:
+  - status: 200
+    url: https://konfer.ai/
+  reason: no-developer-program
+  state: none
+created: '2026-12-05'
+description: Konfer AI provides a platform for real‑time visibility and risk assessment of AI agents across enterprises. It offers a suite of services including Konfer ARC for monitoring, Konfer Catalog for inventory, Konfer Atlas for mapping, and Konfer Tracker for compliance. The solution helps organizations assure safety, transparency, and governance of autonomous agents, integrating with existing AI pipelines and providing detailed analytics and reporting.
+layout: provider
+modified: '2026-12-05'
+name: Konfer
+nav: Providers
+network: true
+overview: 'Konfer is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Governance, Risk Management, Enterprise, and Monitoring.
+
+
+  Konfer''s developer surface includes engineering blog and 8 more developer resources.'
+random_paper: 1
+score:
+  band: emerging
+  composite: 12.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 13.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.51
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 25.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 90.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 40.4
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 2.3
+    discoverability: 44.6
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance: null
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 11.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+screenshot: https://apis.io/screenshots/konfer/konfer-2026-12-08T223313.png
+security:
+- kind: domain-security
+  name: Konfer Domain Security
+  slug: konfer-domain-security
+  summary_line: TLSv1.2 · DMARC
+- kind: trust-center
+  name: Konfer Trust Center
+  slug: konfer-trust-center
+  summary_line: SOC 2, ISO 27001
+slug: konfer
+tags:
+- Artificial Intelligence
+- Governance
+- Risk Management
+- Enterprise
+- Monitoring
+- Transparency
+website: https://konfer.ai/
+---

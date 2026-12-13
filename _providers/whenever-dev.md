@@ -1,0 +1,276 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    cli: na
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: documented
+    idempotency: false
+    markdown_negotiation: true
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: false
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 31.7
+  scored_at: '2026-12-12'
+api_count: 2
+apis:
+- description: API for Whenever platform providing scheduling and automation features.
+  name: Whenever API
+  slug: whenever-api
+- description: Whenever API as documented publicly. Contract generated from the documentation by API Evangelist (2026-11-28); not the provider's own document.
+  name: Whenever API
+  slug: whenever-dev-api
+artifact_total: 10
+common:
+- group: commercial
+  href: https://artifacts.apis.io/whenever-dev/plans/whenever-dev-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/whenever-dev-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/whenever-dev/rules/whenever-dev-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/whenever-dev-rules.yml
+- group: design
+  href: https://artifacts.apis.io/whenever-dev/json-ld/whenever-dev-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/whenever-dev-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/whenever-dev/vocabulary/whenever-dev-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/whenever-dev-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/whenever-dev/data-model/whenever-dev-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/whenever-dev-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/whenever-dev/conformance/whenever-dev-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/whenever-dev-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/whenever-dev/llms/whenever-dev-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/whenever-dev-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/whenever-dev/well-known/whenever-dev-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/whenever-dev-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/whenever-dev/hosts/whenever-dev-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/whenever-dev-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/whenever-dev/vendors/whenever-dev-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/whenever-dev-vendors.yml
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://www.whenever.dev/webhooks
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.whenever.dev/terms-of-use
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.whenever.dev/privacy
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.whenever.dev/templates/onboarding-kickoff
+- group: auth
+  href: https://artifacts.apis.io/whenever-dev/security/whenever-dev-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/whenever-dev-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://whenever.dev/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.whenever.dev/docs
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.whenever.dev/pricing
+- group: company
+  title: ''
+  type: About
+  url: https://www.whenever.dev/about
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.whenever.dev/blog
+coverage:
+  checked: '2026-11-29'
+  detail: Documentation pages exist but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found.
+  evidence:
+  - status: 200
+    url: https://www.whenever.dev/docs
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-28'
+description: Whenever, a product of Wix, provides an AI‑driven workflow automation platform that lets teams build and run automated workflows connecting services such as Stripe, Zendesk, Slack, Typeform, Google Sheets, HubSpot and Instagram. Users describe steps in plain language, the AI writes the code, and the workflow runs on schedule or via webhooks. A free hobby tier offers 100 runs per month with one active workflow, while the Pro tier provides 10,000 runs per month.
+image: https://static.parastorage.com/services/whenever-public-web/606f1dd17a6a6f11852b42b2f48a1388c7e4f201b6b8b4449fbc815c/og.png
+json_schemas:
+- name: GetAccountResponse
+  property_count: 1
+  slug: whenever-dev-get-account-response
+- name: GetUserBalanceResponse
+  property_count: 4
+  slug: whenever-dev-get-user-balance-response
+- name: PostV10RemovebgRequest
+  property_count: 8
+  slug: whenever-dev-post-v10-removebg-request
+- name: PostV10RemovebgResponse
+  property_count: 2
+  slug: whenever-dev-post-v10-removebg-response
+jsonld:
+- class_count: 4
+  name: Whenever Dev Context
+  property_count: 15
+  slug: whenever-dev-context
+layout: provider
+modified: '2026-11-28'
+name: Whenever
+nav: Providers
+network: true
+overview: 'Whenever is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include AI workflow automation, Integration, Automation, and Developer Tools.
+
+
+  The Whenever catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Whenever''s developer surface includes getting-started guide, documentation, pricing, engineering blog, and 16 more developer resources.'
+plans:
+- name: Whenever Plans Pricing
+  plan_count: 3
+  slug: whenever-dev-plans-pricing
+random_paper: 0
+rules:
+- authorship: generated
+  effective_rule_count: 77
+  extends:
+  - spectral:oas
+  name: Whenever API Rules
+  rule_count: 36
+  severity_counts:
+    error: 34
+    hint: 0
+    info: 1
+    warn: 1
+  slug: whenever-dev-rules
+score:
+  band: thin
+  composite: 31.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 30.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.42
+  coverage:
+    artifact_dirs: 19
+    catalog_earned: 61.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 53.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.1
+  facets:
+    access_clarity: 51.1
+    contract_governance: 35.6
+    contract_quality: 21.1
+    developer_ergonomics: 23.3
+    discoverability: 55.4
+    operational_transparency: 7.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 31.5
+  provenance:
+    conformance: first-party
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Whenever Domain Security
+  slug: whenever-dev-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: whenever-dev
+tags:
+- AI workflow automation
+- Integration
+- Automation
+- Developer Tools
+website: https://whenever.dev/
+---

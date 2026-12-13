@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.4
-  scored_at: '2026-11-28'
+  score: 22.6
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: ChargeZen provides payment processing APIs documented at https://chargezen.com/docs/spark/api/endpoints
@@ -144,6 +146,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/chargezen-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/chargezen/chargezen-mcp-claude-code-starter
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/chargezen/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/chargezen/claude-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://chargezen.com/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-10-29'
   detail: OpenAPI spec not found at https://api.chargezen.com/openapi.json (HTTP 0)
@@ -163,11 +181,11 @@ network: true
 overview: 'chargezen-com is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
 
 
-  chargezen-com''s developer surface includes support, pricing, documentation, changelog, engineering blog, getting-started guide, and 16 more developer resources.'
-random_paper: 15
+  chargezen-com''s developer surface includes support, pricing, documentation, changelog, engineering blog, getting-started guide, and 20 more developer resources.'
+random_paper: 27
 score:
   band: thin
-  composite: 29.5
+  composite: 30.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -176,9 +194,9 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 28.96
+    base: 30.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.48
+    uncapped: 30.56
   coverage:
     artifact_dirs: 14
     catalog_earned: 27.0
@@ -186,12 +204,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 38.1
+    developer_ergonomics: 43.5
     discoverability: 55.4
     operational_transparency: 42.9
   needs_work:
@@ -208,8 +226,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

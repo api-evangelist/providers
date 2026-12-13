@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -405,6 +407,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/cursor-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cursor/plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cursor/community-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cursor/plugin-template
 created: '2026-05-08'
 description: 'Cursor is an AI-first code editor by Anysphere, forked from VS Code, with deep AI integration: agentic edits, codebase chat, autocomplete, and tab-completion. Offers a hosted plan with model access and team management. Cursor exposes a public Admin API, Analytics API, AI Code Tracking API, Cloud Agents API, and a TypeScript SDK.'
 finops:
@@ -445,7 +459,7 @@ overview: 'Cursor publishes 1 API contract, indexed on the [APIs.io](https://api
   The Cursor catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Cursor''s developer surface includes changelog, support, getting-started guide, authentication, documentation, pricing, engineering blog, and 39 more developer resources.'
+  Cursor''s developer surface includes changelog, support, getting-started guide, authentication, documentation, pricing, engineering blog, and 42 more developer resources.'
 plans:
 - name: Cursor Plans Pricing
   plan_count: 4
@@ -453,7 +467,7 @@ plans:
 - name: Cursor Price Estimates
   plan_count: 0
   slug: cursor-price-estimates
-random_paper: 20
+random_paper: 26
 rate_limits:
 - limit_count: 1
   name: Cursor Rate Limits
@@ -496,14 +510,14 @@ rules:
   slug: cursor-rules
 score:
   band: strong
-  composite: 60.0
+  composite: 58.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.56
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 25.5
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -511,9 +525,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 57.09
+    base: 55.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.01
+    uncapped: 58.59
   coverage:
     artifact_dirs: 41
     catalog_earned: 76.4
@@ -521,14 +535,14 @@ score:
     catalog_gap: 38.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.4
   facets:
-    access_clarity: 66.0
+    access_clarity: 63.8
     contract_governance: 31.8
     contract_quality: 64.4
-    developer_ergonomics: 42.3
+    developer_ergonomics: 41.3
     discoverability: 83.9
-    operational_transparency: 54.8
+    operational_transparency: 47.6
   previous_composite: 60.0
   provenance:
     agentic_access: derived
@@ -545,9 +559,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 25.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-11-28'
+  score: 32.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 96
   human_in_the_loop: 1
@@ -56,21 +58,6 @@ agentic_access:
   summary_line: 174 operations · 96 acting · 1 human-in-the-loop
 api_count: 16
 apis:
-- baseURL: https://{account-name}.purview.azure.com
-  baseurl_source: declared
-  description: Operations for managing catalog entities
-  name: Microsoft Purview Entity API
-  slug: microsoft-purview-entity-api
-- baseURL: https://{account-name}.purview.azure.com
-  baseurl_source: declared
-  description: Operations for tracking data lineage
-  name: Microsoft Purview Lineage API
-  slug: microsoft-purview-lineage-api
-- baseURL: https://{account-name}.purview.azure.com
-  baseurl_source: declared
-  description: Operations for managing scan triggers and schedules
-  name: Microsoft Purview Triggers API
-  slug: microsoft-purview-triggers-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Account API from Microsoft Purview — 5 operation(s) for account.
@@ -185,26 +172,74 @@ apis:
   baseurl_source: declared
   description: The Classification Rules API from Microsoft Purview — 4 operation(s) for classification rules.
   name: Microsoft Purview Classification Rules API
+  phrasing_intents:
+  - id: createOrReplaceClassificationRule
+    intent: Create or replace a classification rule
+    question: How do I define a custom classification rule for scanning?
+  - id: getClassificationRule
+    intent: Get a classification rule
+    question: How is a specific custom classification rule configured?
+  - id: deleteClassificationRule
+    intent: Delete a classification rule
+    question: Can I remove a custom classification rule I no longer want applied?
+  - id: listClassificationRules
+    intent: List classification rules
+    question: Which classification rules are defined in my Purview account?
+  phrasing_ops: 4
   slug: microsoft-purview-classification-rules-api
 - baseURL: https://purview.azure.com/scan
   baseurl_source: declared
   description: The Data Sources API from Microsoft Purview — 2 operation(s) for data sources.
   name: Microsoft Purview Data Sources API
+  phrasing_intents:
+  - id: createOrReplaceDataSource
+    intent: Register or replace a data source
+    question: How do I register a new data source for Purview to scan?
+  - id: getDataSource
+    intent: Get a registered data source
+    question: How is a specific data source registered in Purview?
+  - id: deleteDataSource
+    intent: Unregister a data source
+    question: Can I remove a data source registration from Purview?
+  - id: listDataSources
+    intent: List registered data sources
+    question: Which data sources are registered in our Purview data map?
+  phrasing_ops: 4
   slug: microsoft-purview-data-sources-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Private Endpoint Connection API from Microsoft Purview — 2 operation(s) for private endpoint connection.
-  name: Microsoft Purview Private Endpoint Connection API
-  slug: microsoft-purview-private-endpoint-connection-api
 - baseURL: https://purview.azure.com/scan
   baseurl_source: declared
   description: The Scan Result API from Microsoft Purview — 4 operation(s) for scan result.
   name: Microsoft Purview Scan Result API
+  phrasing_intents:
+  - id: runScan
+    intent: Run a scan on a data source
+    question: How do I start a scan of a data source right now?
+  - id: cancelScan
+    intent: Cancel a running scan
+    question: How do I stop a scan that is taking too long?
+  - id: listScanHistory
+    intent: List a scan's run history
+    question: When did a scan last run and did it succeed?
+  phrasing_ops: 3
   slug: microsoft-purview-scan-result-api
 - baseURL: https://purview.azure.com/scan
   baseurl_source: declared
   description: The Scan Rulesets API from Microsoft Purview — 2 operation(s) for scan rulesets.
   name: Microsoft Purview Scan Rulesets API
+  phrasing_intents:
+  - id: createOrReplaceScanRuleset
+    intent: Create or replace a scan rule set
+    question: How do I create a custom scan rule set?
+  - id: getScanRuleset
+    intent: Get a scan rule set
+    question: Which file types and classifications does a scan rule set include?
+  - id: deleteScanRuleset
+    intent: Delete a scan rule set
+    question: Can I delete a custom scan rule set?
+  - id: listScanRulesets
+    intent: List scan rule sets
+    question: Which scan rule sets are available in my account?
+  phrasing_ops: 4
   slug: microsoft-purview-scan-rulesets-api
 - baseURL: https://{account-name}.purview.azure.com
   baseurl_source: declared
@@ -369,22 +404,6 @@ apis:
     question: Where can I look up the details of one data quality score record?
   phrasing_ops: 2
   slug: microsoft-purview-data-quality-scores-api
-- baseURL: https://{account-name}.purview.azure.com
-  baseurl_source: declared
-  description: Operations for searching and discovering data assets
-  name: Microsoft Purview Discovery API
-  phrasing_intents:
-  - id: searchQuery
-    intent: Search the data catalog for assets
-    question: How do I find data assets in Purview by keyword?
-  - id: searchSuggest
-    intent: Get search suggestions for a query
-    question: Can Purview suggest matching assets while I type a search?
-  - id: searchAutoComplete
-    intent: Autocomplete a search term
-    question: How do I get autocomplete options for a search box over the catalog?
-  phrasing_ops: 3
-  slug: microsoft-purview-discovery-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for evaluating DLP policies on content
@@ -398,37 +417,6 @@ apis:
     question: How do I have Purview enforce data loss prevention on content at runtime?
   phrasing_ops: 2
   slug: microsoft-purview-dlp-policies-api
-- baseURL: https://{account-name}.purview.azure.com
-  baseurl_source: declared
-  description: Operations for managing glossary terms, categories, and assignments
-  name: Microsoft Purview Glossary API
-  phrasing_intents:
-  - id: listGlossaries
-    intent: List all glossaries
-    question: What business glossaries exist in our Purview catalog?
-  - id: createGlossary
-    intent: Create a glossary
-    question: How do I start a new business glossary?
-  - id: getGlossary
-    intent: Get a glossary
-    question: Where can I see the details of one glossary by its GUID?
-  - id: updateGlossary
-    intent: Update a glossary
-    question: How do I rename a glossary or change its description?
-  - id: deleteGlossary
-    intent: Delete a glossary with its terms
-    question: Does deleting a glossary also remove its terms and categories?
-  - id: listGlossaryTerms
-    intent: List the terms in a glossary
-    question: What terms belong to a particular glossary?
-  - id: listGlossaryCategories
-    intent: List the categories in a glossary
-    question: What categories organise the terms in a glossary?
-  - id: createGlossaryTerm
-    intent: Create a glossary term
-    question: How do I add a single business term to a glossary?
-  phrasing_ops: 19
-  slug: microsoft-purview-glossary-api
 - baseURL: https://{account-name}.purview.azure.com
   baseurl_source: declared
   description: Operations for managing glossary terms in the unified catalog
@@ -511,25 +499,6 @@ apis:
     question: Which DLP policies should my app enforce for a given user and activity?
   phrasing_ops: 1
   slug: microsoft-purview-protection-scopes-api
-- baseURL: https://{account-name}.purview.azure.com
-  baseurl_source: declared
-  description: Operations for managing relationships between entities
-  name: Microsoft Purview Relationship API
-  phrasing_intents:
-  - id: createRelationship
-    intent: Create a relationship between entities
-    question: How do I link two assets with a typed relationship?
-  - id: updateRelationship
-    intent: Update a relationship between entities
-    question: How do I change the attributes of an existing relationship between assets?
-  - id: getRelationship
-    intent: Get a relationship
-    question: What are the two ends of a given relationship?
-  - id: deleteRelationship
-    intent: Delete a relationship
-    question: Can I remove the link between two assets?
-  phrasing_ops: 4
-  slug: microsoft-purview-relationship-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for managing retention event types
@@ -638,68 +607,6 @@ apis:
     question: How do I search mailboxes and sites for evidence within a case?
   phrasing_ops: 2
   slug: microsoft-purview-searches-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for accessing tenant-level sensitivity labels
-  name: Microsoft Purview Sensitivity Labels API
-  phrasing_intents:
-  - id: listTenantSensitivityLabels
-    intent: List sensitivity labels for the whole tenant
-    question: Which sensitivity labels exist across our entire tenant?
-  - id: getTenantSensitivityLabel
-    intent: Get a tenant-level sensitivity label
-    question: Where can I read a sensitivity label's tenant-level definition?
-  - id: listSensitivityLabels
-    intent: List information protection sensitivity labels
-    question: What sensitivity labels are available to the organization under information protection?
-  - id: getSensitivityLabel
-    intent: Get an information protection sensitivity label
-    question: What are the settings of one information protection label?
-  - id: listUserSensitivityLabels
-    intent: List sensitivity labels available to a user
-    question: Which sensitivity labels can a specific user apply?
-  - id: listMySensitivityLabels
-    intent: List my own sensitivity labels
-    question: Which sensitivity labels am I allowed to apply?
-  - id: evaluateApplication
-    intent: Work out which sensitivity label to apply
-    question: Which sensitivity label should be applied to a document, and what actions follow?
-  - id: evaluateRemoval
-    intent: Work out how to remove a sensitivity label
-    question: What has to happen to strip a sensitivity label from a file?
-  phrasing_ops: 10
-  slug: microsoft-purview-sensitivity-labels-api
-- baseURL: https://{account-name}.purview.azure.com
-  baseurl_source: declared
-  description: Operations for managing type definitions
-  name: Microsoft Purview Type API
-  phrasing_intents:
-  - id: listTypeDefinitions
-    intent: List all type definitions
-    question: What entity, classification and relationship types are defined in the catalog?
-  - id: bulkCreateTypeDefinitions
-    intent: Create type definitions in bulk
-    question: How do I define custom entity types for the catalog?
-  - id: bulkUpdateTypeDefinitions
-    intent: Update type definitions in bulk
-    question: How do I change several existing type definitions at once?
-  - id: bulkDeleteTypeDefinitions
-    intent: Delete type definitions in bulk
-    question: Can I delete several custom type definitions at once?
-  - id: listTypeDefinitionHeaders
-    intent: List type definition headers
-    question: Is there a lightweight list of type names and categories?
-  - id: getTypeDefinitionByGuid
-    intent: Get a type definition by GUID
-    question: How do I look up a type definition when I only have its GUID?
-  - id: getTypeDefinitionByName
-    intent: Get a type definition by name
-    question: What attributes does a named type like azure_sql_table have?
-  - id: deleteTypeDefinitionByName
-    intent: Delete a type definition by name
-    question: Can I delete one custom type by its name?
-  phrasing_ops: 8
-  slug: microsoft-purview-type-api
 - baseURL: https://{account-name}.purview.azure.com
   baseurl_source: declared
   description: Operations for submitting user requests
@@ -765,6 +672,208 @@ apis:
     question: What workflows are defined in our Purview account?
   phrasing_ops: 1
   slug: microsoft-purview-workflows-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Operations for searching and discovering data assets
+  name: Microsoft Purview Discovery API
+  phrasing_intents:
+  - id: searchQuery
+    intent: Search the data catalog for assets
+    question: How do I find data assets in Purview by keyword?
+  - id: searchSuggest
+    intent: Get search suggestions for a query
+    question: Can Purview suggest matching assets while I type a search?
+  - id: searchAutoComplete
+    intent: Autocomplete a search term
+    question: How do I get autocomplete options for a search box over the catalog?
+  phrasing_ops: 3
+  slug: microsoft-purview-discovery-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Operations for managing catalog entities
+  name: Microsoft Purview Entity API
+  phrasing_intents:
+  - id: createOrUpdateEntity
+    intent: Create or update a single catalog entity
+    question: How do I register one data asset in the Purview catalog?
+  - id: getEntityByGuid
+    intent: Get an entity's full definition
+    question: How can I read everything Purview knows about one asset by its GUID?
+  - id: deleteEntityByGuid
+    intent: Delete one entity by GUID
+    question: Can I remove a single asset from the catalog using its GUID?
+  - id: listEntitiesByGuids
+    intent: Fetch several entities by their GUIDs
+    question: Can I retrieve many assets in one call when I have a list of GUIDs?
+  - id: bulkCreateOrUpdateEntities
+    intent: Create or update many entities at once
+    question: How do I load a batch of assets into the catalog in one request?
+  - id: bulkDeleteEntities
+    intent: Delete many entities at once
+    question: Can I delete a whole list of assets in one call?
+  - id: getEntityClassification
+    intent: Get one classification on an entity
+    question: Does a given asset carry a specific classification?
+  - id: removeEntityClassification
+    intent: Remove a classification from an entity
+    question: How do I take a wrong classification off an asset?
+  phrasing_ops: 19
+  slug: microsoft-purview-entity-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Operations for managing glossary terms, categories, and assignments
+  name: Microsoft Purview Glossary API
+  phrasing_intents:
+  - id: listGlossaries
+    intent: List all glossaries
+    question: What business glossaries exist in our Purview catalog?
+  - id: createGlossary
+    intent: Create a glossary
+    question: How do I start a new business glossary?
+  - id: getGlossary
+    intent: Get a glossary
+    question: Where can I see the details of one glossary by its GUID?
+  - id: updateGlossary
+    intent: Update a glossary
+    question: How do I rename a glossary or change its description?
+  - id: deleteGlossary
+    intent: Delete a glossary with its terms
+    question: Does deleting a glossary also remove its terms and categories?
+  - id: listGlossaryTerms
+    intent: List the terms in a glossary
+    question: What terms belong to a particular glossary?
+  - id: listGlossaryCategories
+    intent: List the categories in a glossary
+    question: What categories organise the terms in a glossary?
+  - id: createGlossaryTerm
+    intent: Create a glossary term
+    question: How do I add a single business term to a glossary?
+  phrasing_ops: 19
+  slug: microsoft-purview-glossary-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Operations for tracking data lineage
+  name: Microsoft Purview Lineage API
+  phrasing_intents:
+  - id: getLineageByGuid
+    intent: Get lineage for an entity
+    question: Where does the data in a given asset come from and where does it flow?
+  - id: getLineageNextPage
+    intent: Page through lineage for an entity
+    question: How do I fetch the next page of lineage when an asset has many neighbours?
+  - id: lineageGetByUniqueAttribute
+    intent: Get lineage by type and unique attribute
+    question: Can I look up lineage using an asset's type and qualified name instead of its GUID?
+  phrasing_ops: 3
+  slug: microsoft-purview-lineage-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Private Endpoint Connection API from Microsoft Purview, for private endpoint connection.
+  name: Microsoft Purview Private Endpoint Connection API
+  slug: microsoft-purview-private-endpoint-connection-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Operations for managing relationships between entities
+  name: Microsoft Purview Relationship API
+  phrasing_intents:
+  - id: createRelationship
+    intent: Create a relationship between entities
+    question: How do I link two assets with a typed relationship?
+  - id: updateRelationship
+    intent: Update a relationship between entities
+    question: How do I change the attributes of an existing relationship between assets?
+  - id: getRelationship
+    intent: Get a relationship
+    question: What are the two ends of a given relationship?
+  - id: deleteRelationship
+    intent: Delete a relationship
+    question: Can I remove the link between two assets?
+  phrasing_ops: 4
+  slug: microsoft-purview-relationship-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Operations for accessing tenant-level sensitivity labels
+  name: Microsoft Purview Sensitivity Labels API
+  phrasing_intents:
+  - id: listTenantSensitivityLabels
+    intent: List sensitivity labels for the whole tenant
+    question: Which sensitivity labels exist across our entire tenant?
+  - id: getTenantSensitivityLabel
+    intent: Get a tenant-level sensitivity label
+    question: Where can I read a sensitivity label's tenant-level definition?
+  - id: listSensitivityLabels
+    intent: List information protection sensitivity labels
+    question: What sensitivity labels are available to the organization under information protection?
+  - id: getSensitivityLabel
+    intent: Get an information protection sensitivity label
+    question: What are the settings of one information protection label?
+  - id: listUserSensitivityLabels
+    intent: List sensitivity labels available to a user
+    question: Which sensitivity labels can a specific user apply?
+  - id: listMySensitivityLabels
+    intent: List my own sensitivity labels
+    question: Which sensitivity labels am I allowed to apply?
+  - id: evaluateApplication
+    intent: Work out which sensitivity label to apply
+    question: Which sensitivity label should be applied to a document, and what actions follow?
+  - id: evaluateRemoval
+    intent: Work out how to remove a sensitivity label
+    question: What has to happen to strip a sensitivity label from a file?
+  phrasing_ops: 10
+  slug: microsoft-purview-sensitivity-labels-api
+- baseURL: https://purview.azure.com/scan
+  baseurl_source: declared
+  description: The Triggers API from Microsoft Purview, for triggers.
+  name: Microsoft Purview Triggers API
+  phrasing_intents:
+  - id: createOrReplaceTrigger
+    intent: Schedule a scan with a trigger
+    question: How do I schedule a scan to run on a recurrence?
+  - id: getTrigger
+    intent: Get a scan's schedule trigger
+    question: When is a scan scheduled to run?
+  - id: deleteTrigger
+    intent: Delete a scan's schedule trigger
+    question: Can I remove the recurring schedule from a scan?
+  - id: enableTrigger
+    intent: Enable a scan schedule
+    question: How do I turn a paused scan schedule back on?
+  - id: disableTrigger
+    intent: Disable a scan schedule
+    question: How do I pause scheduled scanning without deleting the schedule?
+  phrasing_ops: 5
+  slug: microsoft-purview-triggers-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Operations for managing type definitions
+  name: Microsoft Purview Type API
+  phrasing_intents:
+  - id: listTypeDefinitions
+    intent: List all type definitions
+    question: What entity, classification and relationship types are defined in the catalog?
+  - id: bulkCreateTypeDefinitions
+    intent: Create type definitions in bulk
+    question: How do I define custom entity types for the catalog?
+  - id: bulkUpdateTypeDefinitions
+    intent: Update type definitions in bulk
+    question: How do I change several existing type definitions at once?
+  - id: bulkDeleteTypeDefinitions
+    intent: Delete type definitions in bulk
+    question: Can I delete several custom type definitions at once?
+  - id: listTypeDefinitionHeaders
+    intent: List type definition headers
+    question: Is there a lightweight list of type names and categories?
+  - id: getTypeDefinitionByGuid
+    intent: Get a type definition by GUID
+    question: How do I look up a type definition when I only have its GUID?
+  - id: getTypeDefinitionByName
+    intent: Get a type definition by name
+    question: What attributes does a named type like azure_sql_table have?
+  - id: deleteTypeDefinitionByName
+    intent: Delete a type definition by name
+    question: Can I delete one custom type by its name?
+  phrasing_ops: 8
+  slug: microsoft-purview-type-api
 arazzos:
 - description: Create a glossary term and assign it to one or more catalog entities.
   name: Microsoft Purview Assign a Glossary Term to Entities
@@ -2161,7 +2270,7 @@ modified: '2026-06-20'
 name: Microsoft Purview
 nav: Providers
 network: true
-overview: 'Microsoft Purview publishes 16 API contracts, indexed on the [APIs.io](https://apis.io/) network as 64 APIs, including Entity API, Lineage API, Triggers API, and 61 more. Tagged areas include Compliance, Data Catalog, Data Classification, Data Governance, and Data Loss Prevention.
+overview: 'Microsoft Purview publishes 16 API contracts, indexed on the [APIs.io](https://apis.io/) network as 64 APIs, including Account API, Atlas API, Azure Key Vaults API, and 61 more. Tagged areas include Compliance, Data Catalog, Data Classification, Data Governance, and Data Loss Prevention.
 
 
   The Microsoft Purview catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -2172,7 +2281,7 @@ plans:
 - name: Microsoft Purview Plans Pricing
   plan_count: 10
   slug: microsoft-purview-plans-pricing
-random_paper: 19
+random_paper: 21
 rate_limits:
 - limit_count: 4
   name: Microsoft Purview Rate Limits
@@ -2208,7 +2317,7 @@ scopes:
   summary_line: 8 scopes · clientCredentials/authorizationCode
 score:
   band: exemplar
-  composite: 71.3
+  composite: 71.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2223,9 +2332,9 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 63.21
+    base: 63.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.27
+    uncapped: 71.46
   coverage:
     artifact_dirs: 45
     catalog_earned: 75.8
@@ -2233,23 +2342,23 @@ score:
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 73.2
-    developer_ergonomics: 74.4
+    contract_quality: 73.5
+    developer_ergonomics: 75.0
     discoverability: 70.0
     operational_transparency: 61.9
-  previous_composite: 71.3
+  previous_composite: 71.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 70.6
+      callable: 73.4
       derived: 0
       marker_coverage: 0.0
-      total: 143
+      total: 64
     mcp: first-party
     skills: derived
   regulatory:
@@ -2264,8 +2373,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

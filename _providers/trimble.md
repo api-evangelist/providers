@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.7
-  scored_at: '2026-11-28'
+  score: 37.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 952
   human_in_the_loop: 11
@@ -238,16 +240,6 @@ apis:
     question: What transaction types are set up for accounts receivables?
   phrasing_ops: 1
   slug: trimble-accounts-receivables-transaction-types-api
-- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
-  baseurl_source: declared
-  description: The Actions API from Trimble — 1 operation(s) for actions.
-  name: Trimble Actions API
-  phrasing_intents:
-  - id: GET/direct/actions/{action_key_value}
-    intent: Get an action instance
-    question: How do I look up one action instance by its key?
-  phrasing_ops: 1
-  slug: trimble-actions-api
 - baseURL: https://app.connect.trimble.com/tc/api/2.0
   baseurl_source: declared
   description: APIs related to Activities
@@ -642,28 +634,6 @@ apis:
     question: How do I update an existing automatic earnings record?
   phrasing_ops: 8
   slug: trimble-automatic-earnings-api
-- baseURL: https://org-api.eu-west-1.connect.trimble.com/v1
-  baseurl_source: declared
-  description: Mass operations to retrive data in order to reduce chattiness of the client-server communication.
-  name: Trimble Batch API
-  phrasing_intents:
-  - id: BatchGet
-    intent: Get many trees or nodes in one request
-    question: How do I fetch a large number of trees or nodes in a single request?
-  - id: BatchGetNodes
-    intent: Batch get nodes from a forest tree
-    question: Can I fetch several nodes from one forest tree in one call?
-  - id: BatchGetDefinitions
-    intent: Batch get property set definitions
-    question: How do I fetch several property set definitions at once?
-  - id: BatchGetPSets
-    intent: Batch fetch property set instances
-    question: How do I fetch several property set instances in one request?
-  - id: BatchGetPSetsByDef
-    intent: Batch get psets of one definition
-    question: How do I fetch all instances of a single property set definition?
-  phrasing_ops: 5
-  slug: trimble-batch-api
 - baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
   baseurl_source: declared
   description: The Batch Entries API from Trimble — 17 operation(s) for batch entries.
@@ -1003,127 +973,6 @@ apis:
   slug: trimble-category-discounts-api
 - baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
   baseurl_source: declared
-  description: The Change Order Batch Entries API from Trimble — 14 operation(s) for change order batch entries.
-  name: Trimble Change Order Batch Entries API
-  phrasing_intents:
-  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batch_entries/cache
-    intent: List PO change order batch entries
-    question: Which purchase order change order batches exist in Vista PO?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batch_entries/cache/search/search
-    intent: Search PO change order batch entries
-    question: How do I find PO change order batches by PO number?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batch_entries/cache/{ryvitId_value}
-    intent: Get a PO change order batch entry
-    question: What is in one PO change order batch entry?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batch_entries/cache/__ryvitId/{ryvitId_value}
-    intent: Get a PO change order batch by Ryvit ID
-    question: Can I look up a PO change order batch by its Ryvit ID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batch_entries/cache/keyid/{KeyID}
-    intent: Get a PO change order batch entry by KeyID
-    question: How do I pull up a single PO change order batch entry when I only have its KeyID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batch_entries/cache/natural/{Co,Mth,BatchId,BatchSeq}
-    intent: Get a PO change order batch entry by natural key
-    question: Can I fetch a PO change order batch entry by its natural key of Co, month, batch and sequence?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batch_entries/actions/add
-    intent: Add a PO change order batch entry
-    question: How do I add a change order entry to an existing PO change order batch?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/sl/2/data/co_batch_entries/cache
-    intent: List subcontract change order batch entries
-    question: Which subcontract change order batches exist in Vista SL?
-  phrasing_ops: 14
-  slug: trimble-change-order-batch-entries-api
-- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
-  baseurl_source: declared
-  description: The Change Order Batches API from Trimble — 19 operation(s) for change order batches.
-  name: Trimble Change Order Batches API
-  phrasing_intents:
-  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batches/cache
-    intent: List PO change order batches
-    question: Which purchase order change order batches have been added or modified recently?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batches/cache/search/search
-    intent: Search PO change order batches
-    question: Can I search PO change order batches by modified date?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batches/cache/{ryvitId_value}
-    intent: Get a PO change order batch by Ryvit ID
-    question: Can I fetch one PO change order batch by its Ryvit ID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batches/cache/__ryvitId/{ryvitId_value}
-    intent: Get a PO change order batch by Ryvit ID
-    question: Is there a Ryvit ID lookup for PO change order batches?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batches/cache/keyid/{KeyID}
-    intent: Get a purchase order change order batch from cache
-    question: How do I fetch a purchase order change order batch by its key ID from cache?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batches/cache/natural/{Co,Mth,BatchId}
-    intent: Get a PO change order batch by company, month and batch
-    question: Can I fetch a PO change order batch using its company, month and batch ID?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batches/actions/add
-    intent: Add a PO change order batch
-    question: How do I add a new purchase order change order batch?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batches/actions/cancel
-    intent: Cancel a PO change order batch
-    question: Can I cancel a purchase order change order batch?
-  phrasing_ops: 19
-  slug: trimble-change-order-batches-api
-- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
-  baseurl_source: declared
-  description: The Change Orders API from Trimble — 39 operation(s) for change orders.
-  name: Trimble Change Orders API
-  phrasing_intents:
-  - id: GET/direct/subscribers/{subscriber_code}/vista/jc/2/data/change_orders/cache
-    intent: List cached change orders
-    question: What change orders exist in the Vista JC cache for my subscriber?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/jc/2/data/change_orders/cache/search/search
-    intent: Search change orders in the JC data cache
-    question: How do I search the Construction and Labor change orders cache for a customer?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/jc/2/data/change_orders/cache/{ryvitId_value}
-    intent: Get a cached change order by Ryvit ID
-    question: How do I read one change order from the cache using its Ryvit ID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/jc/2/data/change_orders/cache/__ryvitId/{ryvitId_value}
-    intent: Get a cached change order by Ryvit ID
-    question: Can I fetch a cached change order by its Ryvit ID using the __ryvitId path?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/jc/2/data/change_orders/cache/keyid/{KeyID}
-    intent: Get a JC change order by cache key
-    question: How do I fetch a Vista construction change order using its cache key?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/jc/2/data/change_orders/cache/natural/{JCCo,Job,ACO}
-    intent: Get a JC change order by natural key
-    question: Can I look up a Vista construction change order by contract, job and ACO?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/jc/2/data/change_orders/actions/add
-    intent: Add a new contract change order
-    question: How do I add a new change order to a job?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/jc/2/data/change_orders/actions/add_line
-    intent: Add one line to a change order
-    question: How do I add a single line to an existing change order?
-  phrasing_ops: 39
-  slug: trimble-change-orders-api
-- baseURL: https://org-api.eu-west-1.connect.trimble.com/v1
-  baseurl_source: declared
-  description: Mass publishing operations to reduce chattiness of the client-server communication.
-  name: Trimble Changeset API
-  phrasing_intents:
-  - id: Changeset
-    intent: Apply a batch of mutations to a tree
-    question: How do I upsert a tree and modify its nodes in one atomic batch?
-  - id: ChangesetAsync
-    intent: Submit a tree changeset for async processing
-    question: Can I submit a large tree changeset asynchronously instead of waiting for it to finish?
-  - id: GetChangesetStatus
-    intent: Check a tree changeset's status
-    question: Has my tree changeset finished processing?
-  - id: GetChangesetStatus2
-    intent: Check a changeset's status
-    question: Did my changeset finish processing?
-  - id: ChangesetPSets
-    intent: Apply a batch of property set changes
-    question: How do I insert, update or delete property sets in one request?
-  - id: ChangesetPSetsAsync
-    intent: Start an async property set changeset
-    question: Can I upload a very large property set changeset in chunks?
-  - id: getPsetsChangesetByCSetId
-    intent: Check a property set changeset's status
-    question: Has my property set changeset finished processing?
-  phrasing_ops: 7
-  slug: trimble-changeset-api
-- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
-  baseurl_source: declared
   description: The Chart of Accounts API from Trimble — 6 operation(s) for chart of accounts.
   name: Trimble Chart of Accounts API
   phrasing_intents:
@@ -1178,16 +1027,6 @@ apis:
     question: What amount and reference does one check bill show?
   phrasing_ops: 10
   slug: trimble-checks-api
-- baseURL: https://org-api.eu-west-1.connect.trimble.com/v1
-  baseurl_source: declared
-  description: Operations to control user claims cache used for making access control decisions.
-  name: Trimble Claims Cache API
-  phrasing_intents:
-  - id: Me
-    intent: Get the claims for the bearer token
-    question: What claims does my bearer token carry?
-  phrasing_ops: 1
-  slug: trimble-claims-cache-api
 - baseURL: https://app.connect.trimble.com/tc/api/2.0
   baseurl_source: declared
   description: 'APIs related to Clashes TC supports max length of 255 characters for clash names. Names are validated according to OS supported rules, so ones that contain non-printable ascii or with special meaning '
@@ -1471,11 +1310,6 @@ apis:
   slug: trimble-companies-api
 - baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
   baseurl_source: declared
-  description: The Company Parameters API from Trimble — 78 operation(s) for company parameters.
-  name: Trimble Company Parameters API
-  slug: trimble-company-parameters-api
-- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
-  baseurl_source: declared
   description: The Compliance Codes API from Trimble — 6 operation(s) for compliance codes.
   name: Trimble Compliance Codes API
   phrasing_intents:
@@ -1524,37 +1358,6 @@ apis:
     question: How do I pull a single cached compliance group when I only know its CompGroup code?
   phrasing_ops: 6
   slug: trimble-compliance-groups-api
-- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
-  baseurl_source: declared
-  description: The Compliances API from Trimble — 18 operation(s) for compliances.
-  name: Trimble Compliances API
-  phrasing_intents:
-  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/compliances/cache
-    intent: List purchase order compliance records
-    question: Which compliance records are on a purchase order?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/po/2/data/compliances/cache/search/search
-    intent: Search purchase order compliance records
-    question: How do I find PO compliance records matching a vendor?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/compliances/cache/{ryvitId_value}
-    intent: Get a purchase order compliance record
-    question: What vendor and expiry does a PO compliance record have?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/compliances/cache/__ryvitId/{ryvitId_value}
-    intent: Get a purchase order compliance record by Ryvit ID
-    question: Can I look up a PO compliance record by its Ryvit ID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/compliances/cache/natural/{POCo,PO,CompCode,Seq}
-    intent: Get one receiving-compliance record
-    question: How do I look up a single receiving compliance on a purchase order?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/compliances/cache/keyid/{KeyID}
-    intent: Get a PO compliance record from its key ID
-    question: Can I fetch a purchase-order compliance by its key ID?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/po/2/data/compliances/actions/add
-    intent: Add a compliance record to a purchase order
-    question: How do I add a new compliance record to a purchase order?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/po/2/data/compliances/actions/change
-    intent: Change a PO compliance record
-    question: How do I mark a receiving compliance on a purchase order as verified?
-  phrasing_ops: 18
-  slug: trimble-compliances-api
 - baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
   baseurl_source: declared
   description: The Component Transfers API from Trimble — 6 operation(s) for component transfers.
@@ -1764,37 +1567,6 @@ apis:
     question: How do I force a refresh of the cached contract items?
   phrasing_ops: 9
   slug: trimble-contract-items-api
-- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
-  baseurl_source: declared
-  description: The Contracts API from Trimble — 19 operation(s) for contracts.
-  name: Trimble Contracts API
-  phrasing_intents:
-  - id: GET/direct/subscribers/{subscriber_code}/vista/jc/2/data/contracts/cache
-    intent: List cached job cost contracts (deprecated)
-    question: Can I still list job cost contracts from the deprecated cache?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/jc/2/data/contracts/cache/search/search
-    intent: Search cached job cost contracts (deprecated)
-    question: Can I search the deprecated job cost contract cache?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/jc/2/data/contracts/cache/{ryvitId_value}
-    intent: Get a cached job cost contract (deprecated)
-    question: Can I still read one job cost contract from the deprecated cache?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/jc/2/data/contracts/cache/__ryvitId/{ryvitId_value}
-    intent: Get a cached job cost contract by Ryvit ID (deprecated)
-    question: Can I fetch a job cost contract by its Ryvit ID from the deprecated cache?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/jc/2/data/contracts/cache/keyid/{KeyID}
-    intent: Get a deprecated JC contract by cache key
-    question: How do I read a single job costing contract from the cache by its key ID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/jc/2/data/contracts/cache/natural/{JCCo,Contract}
-    intent: Get a deprecated JC contract by company and contract
-    question: Can I read one job costing contract from the cache using its company code and contract number?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/jc/2/data/contracts/actions/add
-    intent: Add a job cost contract (deprecated)
-    question: Can I still create a job cost contract through the deprecated cache?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/jc/2/data/contracts/actions/add_line
-    intent: Add a line to a job cost contract (deprecated)
-    question: Can I still add a line to a job cost contract through the deprecated cache?
-  phrasing_ops: 19
-  slug: trimble-contracts-api
 - baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
   baseurl_source: declared
   description: The Contracts Forecast API from Trimble — 9 operation(s) for contracts forecast.
@@ -2074,37 +1846,6 @@ apis:
   slug: trimble-cost-projection-entries-api
 - baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
   baseurl_source: declared
-  description: The Cost Types API from Trimble — 18 operation(s) for cost types.
-  name: Trimble Cost Types API
-  phrasing_intents:
-  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/cost_types/cache
-    intent: List cost types in Enterprise Manager
-    question: What cost types are set up in my Vista Enterprise Manager account?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/em/2/data/cost_types/cache/search/search
-    intent: Search cost types in Enterprise Manager
-    question: How do I find cost types in Enterprise Manager by name or code?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/cost_types/cache/{ryvitId_value}
-    intent: Get one cost type by Ryvit ID (EM)
-    question: How do I look up a single cost type by its Ryvit ID in Enterprise Manager?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/cost_types/cache/__ryvitId/{ryvitId_value}
-    intent: Get a Vista EM cost type by Ryvit ID
-    question: How do I look up a Vista EM cost type in the Direct API?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/cost_types/cache/keyid/{KeyID}
-    intent: Get an Equipment cost type by KeyID
-    question: What are the details of a Vista EM cost type when I already have its KeyID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/cost_types/cache/natural/{EMGroup,CostType}
-    intent: Get one cost type by natural key (EM)
-    question: How do I fetch an Enterprise Manager cost type by its natural key?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/jc/2/data/cost_types/cache
-    intent: List Vista JC cost types
-    question: Which cost types exist in the Vista Job Costing program?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/jc/2/data/cost_types/cache/search/search
-    intent: Search Vista JC cost types
-    question: Can I filter Vista Job Costing cost types by name?
-  phrasing_ops: 18
-  slug: trimble-cost-types-api
-- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
-  baseurl_source: declared
   description: The Countries API from Trimble — 5 operation(s) for countries.
   name: Trimble Countries API
   phrasing_intents:
@@ -2308,37 +2049,6 @@ apis:
   slug: trimble-custom-defined-fields-api
 - baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
   baseurl_source: declared
-  description: The Customers API from Trimble — 16 operation(s) for customers.
-  name: Trimble Customers API
-  phrasing_intents:
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ar/2/data/customers/cache
-    intent: List AR customers from the cache
-    question: How do I pull all customers from the AR customer cache?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/ar/2/data/customers/cache/search/search
-    intent: Search AR customers in the cache
-    question: Can I search the AR customer cache for a customer by name?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ar/2/data/customers/cache/{ryvitId_value}
-    intent: Get one AR customer by Ryvit ID
-    question: How do I look up a single AR customer using its Ryvit ID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ar/2/data/customers/cache/__ryvitId/{ryvitId_value}
-    intent: Get an AR customer by Ryvit ID
-    question: Can I fetch an AR customer record using its Ryvit ID path?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ar/2/data/customers/cache/keyid/{KeyID}
-    intent: Get an Accounts Receivable customer
-    question: What are the details of an AR customer in the Vista billing system?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ar/2/data/customers/cache/natural/{CustGroup,Customer}
-    intent: Get an AR customer by natural key
-    question: Can I fetch an AR customer using its natural key (CustGroup, Customer)?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/ar/2/data/customers/actions/add
-    intent: Add an AR customer
-    question: How do I add a new customer to the AR customer program?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/ar/2/data/customers/actions/change
-    intent: Update an Accounts Receivable customer
-    question: How do I change an existing customer's billing address in Vista AR?
-  phrasing_ops: 16
-  slug: trimble-customers-api
-- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
-  baseurl_source: declared
   description: The Daily Logs API from Trimble — 6 operation(s) for daily logs.
   name: Trimble Daily Logs API
   phrasing_intents:
@@ -2418,37 +2128,6 @@ apis:
     question: What did a property set definition look like at a specific version?
   phrasing_ops: 9
   slug: trimble-definitions-api
-- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
-  baseurl_source: declared
-  description: The Departments API from Trimble — 24 operation(s) for departments.
-  name: Trimble Departments API
-  phrasing_intents:
-  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/departments/cache
-    intent: List Vista EM departments
-    question: What departments exist in the Vista EM system for my subscriber?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/em/2/data/departments/cache/search/search
-    intent: Search Vista EM departments
-    question: How do I search Vista EM departments by name?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/departments/cache/{ryvitId_value}
-    intent: Get one Vista EM department
-    question: What details are stored for a single Vista EM department?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/departments/cache/__ryvitId/{ryvitId_value}
-    intent: Get Vista EM department by Ryvit ID
-    question: Is there a way to fetch an EM department using its Ryvit ID path?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/departments/cache/keyid/{KeyID}
-    intent: Get a construction department from EM
-    question: How do I look up an EM construction department by its KeyID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/departments/cache/natural/{EMCo,Department}
-    intent: Get Vista EM department by natural key
-    question: How do I fetch an EM department using its natural key of company and department?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/jc/2/data/departments/cache
-    intent: List Vista JC departments
-    question: What departments exist in the Vista JC system for my subscriber?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/jc/2/data/departments/cache/search/search
-    intent: Search Vista JC departments
-    question: How do I search Vista JC departments by name?
-  phrasing_ops: 24
-  slug: trimble-departments-api
 - baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
   baseurl_source: declared
   description: The Doc Types API from Trimble — 6 operation(s) for doc types.
@@ -2950,37 +2629,6 @@ apis:
     question: Can I get every entity's source identifier in a compact sorted list?
   phrasing_ops: 5
   slug: trimble-entities-api
-- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
-  baseurl_source: declared
-  description: Retrieves TruckMate equipment profiles. Equipment profiles can be viewed and maintained in the TruckMate Misc. Equipment Profiles application.
-  name: Trimble Equipment API
-  phrasing_intents:
-  - id: GetEquipmentList
-    intent: List equipment profiles
-    question: Which machines are in my equipment profile list?
-  - id: GetEquipment
-    intent: Get one equipment profile
-    question: How do I look up a single equipment profile by its ID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/equipment/cache
-    intent: List cached equipment for a subscriber
-    question: How do I get all equipment records from the Vista EM cache for my subscriber?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/em/2/data/equipment/cache/search/search
-    intent: Search cached equipment for a subscriber
-    question: How do I search the Vista EM equipment cache for a subscriber?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/equipment/cache/{ryvitId_value}
-    intent: Get one cached equipment record by Ryvit ID
-    question: How do I fetch a single equipment record from the cache using its Ryvit ID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/equipment/cache/__ryvitId/{ryvitId_value}
-    intent: Get cached equipment by Ryvit ID path
-    question: Is there a Ryvit ID path to fetch one cached equipment record?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/equipment/cache/keyid/{KeyID}
-    intent: Get cached equipment by KeyID
-    question: How do I fetch cached equipment using its KeyID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/equipment/cache/natural/{EMCo,Equipment}
-    intent: Get a cached equipment record
-    question: Can I look up a cached piece of equipment by its EMCo and Equipment keys?
-  phrasing_ops: 10
-  slug: trimble-equipment-api
 - baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
   baseurl_source: declared
   description: The Equipment Depreciation API from Trimble — 8 operation(s) for equipment depreciation.
@@ -3514,37 +3162,6 @@ apis:
     question: How do I change the note or currency on a GL account?
   phrasing_ops: 4
   slug: trimble-gl-accounts-api
-- baseURL: https://app.connect.trimble.com/tc/api/2.0
-  baseurl_source: declared
-  description: APIs related to Group object TC supports max length of 255 characters for group names. Names are validated according to OS supported rules, so ones that contain non-printable ascii or with special mea
-  name: Trimble Groups API
-  phrasing_intents:
-  - id: ListGroupsinaproject
-    intent: List groups in a Connect project
-    question: Which groups exist in a Connect project?
-  - id: CreateaNewGroup
-    intent: Create a group in a project
-    question: How do I create a new group in a Connect project?
-  - id: GetGroupDetails
-    intent: Get a group's details
-    question: What are the details of a Connect group?
-  - id: RenameGroup
-    intent: Rename a group
-    question: Can I rename an existing group?
-  - id: DeleteGroup
-    intent: Delete a group
-    question: How do I delete a group from a project?
-  - id: ListUsersinaGroup
-    intent: List users in a group
-    question: Who belongs to a particular group?
-  - id: Adduserstogroup
-    intent: Add users to a group
-    question: How do I add people to an existing group?
-  - id: Deleteusersfromgroup
-    intent: Remove users from a group
-    question: How do I take people out of a group?
-  phrasing_ops: 21
-  slug: trimble-groups-api
 - baseURL: https://model-api11.connect.trimble.com
   baseurl_source: declared
   description: Operations for querying Hierarchies.
@@ -3824,37 +3441,6 @@ apis:
     question: How do I fetch an inspection log by project, inspection type and code?
   phrasing_ops: 6
   slug: trimble-inspection-logs-api
-- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
-  baseurl_source: declared
-  description: The Insurance Codes API from Trimble — 12 operation(s) for insurance codes.
-  name: Trimble Insurance Codes API
-  phrasing_intents:
-  - id: GET/direct/subscribers/{subscriber_code}/vista/hq/2/data/insurance_codes/cache
-    intent: List HQ insurance codes
-    question: What insurance codes are available in Vista HQ for my subscriber?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/hq/2/data/insurance_codes/cache/search/search
-    intent: Search HQ insurance codes
-    question: How do I search HQ insurance codes by state or code?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/hq/2/data/insurance_codes/cache/{ryvitId_value}
-    intent: Get an HQ insurance code by Ryvit ID
-    question: How do I look up one HQ insurance code by its Ryvit ID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/hq/2/data/insurance_codes/cache/__ryvitId/{ryvitId_value}
-    intent: Get an HQ insurance code by Ryvit ID path
-    question: Is there a path that fetches an HQ insurance code using only its Ryvit ID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/hq/2/data/insurance_codes/cache/keyid/{KeyID}
-    intent: Get an HQ insurance code by its KeyID
-    question: Can I pull a single Vista HQ insurance code straight from the cache using its KeyID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/hq/2/data/insurance_codes/cache/natural/{InsCode}
-    intent: Get an HQ insurance code by its InsCode
-    question: Can I retrieve a cached Vista HQ insurance code using the InsCode itself rather than an ID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/pr/2/data/insurance_codes/cache
-    intent: List PR state insurance codes
-    question: What state insurance codes are available in Vista PR for my subscriber?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/pr/2/data/insurance_codes/cache/search/search
-    intent: Search PR state insurance codes
-    question: How do I search PR state insurance codes by state or code?
-  phrasing_ops: 12
-  slug: trimble-insurance-codes-api
 - baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
   baseurl_source: declared
   description: The Insurance Templates API from Trimble — 6 operation(s) for insurance templates.
@@ -4177,99 +3763,6 @@ apis:
   slug: trimble-inventory-transfer-batches-api
 - baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
   baseurl_source: declared
-  description: The Invoice Batch Entries API from Trimble — 20 operation(s) for invoice batch entries.
-  name: Trimble Invoice Batch Entries API
-  phrasing_intents:
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batch_entries/cache
-    intent: List AP invoice batch entries
-    question: What AP invoice batches have been added to a Vista AP batch?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batch_entries/cache/search/search
-    intent: Search AP invoice batch entries
-    question: Which AP invoice batches match a vendor or date range?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batch_entries/cache/{ryvitId_value}
-    intent: Get an AP invoice batch entry
-    question: How do I look up one AP invoice batch by its Ryvit ID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batch_entries/cache/__ryvitId/{ryvitId_value}
-    intent: Get an AP invoice batch by Ryvit ID
-    question: Can I fetch an AP invoice batch using its Ryvit ID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batch_entries/cache/keyid/{KeyID}
-    intent: Get an AP invoice batch entry by cache key
-    question: Can I look up an accounts payable invoice batch entry by its cache key?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batch_entries/cache/natural/{Co,Mth,BatchId,BatchSeq}
-    intent: Get a cached AP invoice batch entry by natural key
-    question: Can I fetch a Vista AP transaction entry batch record by company, month, batch ID and sequence?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batch_entries/actions/add
-    intent: Add an AP invoice batch entry
-    question: How do I add an invoice batch entry to an AP batch?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batch_entries/actions/add_attach
-    intent: Attach a file to an AP invoice batch header
-    question: How do I attach a scanned invoice to an AP invoice batch?
-  phrasing_ops: 20
-  slug: trimble-invoice-batch-entries-api
-- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
-  baseurl_source: declared
-  description: The Invoice Batches API from Trimble — 21 operation(s) for invoice batches.
-  name: Trimble Invoice Batches API
-  phrasing_intents:
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batches/cache
-    intent: List AP invoice batches
-    question: Which AP invoice batches exist in my Vista AP subscriber?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batches/cache/search/search
-    intent: Search AP invoice batches
-    question: Can I search AP invoice batches by date?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batches/cache/{ryvitId_value}
-    intent: Get an AP invoice batch by Ryvit ID
-    question: How do I fetch one AP invoice batch by its Ryvit ID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batches/cache/__ryvitId/{ryvitId_value}
-    intent: Get an AP invoice batch by Ryvit ID
-    question: Can I fetch an AP invoice batch using its Ryvit ID path?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batches/cache/keyid/{KeyID}
-    intent: Get a cached AP batch by its KeyID
-    question: Can I fetch a cached AP Entry batch using just its KeyID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batches/cache/natural/{Co,Mth,BatchId}
-    intent: Get an AP invoice batch by natural key
-    question: How do I open an AP invoice batch in the company and month it belongs to?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batches/actions/add
-    intent: Add an AP invoice batch
-    question: How do I add a new invoice batch to the AP subscriber?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batches/actions/cancel
-    intent: Cancel an AP invoice batch
-    question: How do I cancel an invoice batch in the AP subscriber?
-  phrasing_ops: 21
-  slug: trimble-invoice-batches-api
-- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
-  baseurl_source: declared
-  description: The Invoice Headers API from Trimble — 13 operation(s) for invoice headers.
-  name: Trimble Invoice Headers API
-  phrasing_intents:
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoice_headers/cache
-    intent: List cached AP invoice headers
-    question: How do I pull all posted AP invoice headers from the cache?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoice_headers/cache/search/search
-    intent: Search cached AP invoice headers
-    question: Can I search posted AP invoice headers by vendor or invoice number?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoice_headers/cache/{ryvitId_value}
-    intent: Get one AP invoice header by Ryvit ID
-    question: How do I fetch a single posted AP invoice header by its Ryvit ID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoice_headers/cache/__ryvitId/{ryvitId_value}
-    intent: Get one AP invoice header by Ryvit ID path
-    question: Is there a path that fetches an AP invoice header using its Ryvit ID in the path?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoice_headers/cache/keyid/{KeyID}
-    intent: Get an Accounts Payable invoice header by cache key
-    question: Can I look up an Accounts Payable invoice header by its cache key ID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoice_headers/cache/natural/{APCo,Mth,APTrans}
-    intent: Get one AP invoice header by natural key
-    question: Can I fetch a posted AP invoice header using its natural key APCo, Mth and APTrans?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoice_headers/actions/refresh_cache
-    intent: Refresh the AP invoice header cache
-    question: How do I force a refresh of the posted AP invoice header cache?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/sm/2/data/invoice_headers/cache
-    intent: List cached SM invoice headers
-    question: How do I pull all customer invoice headers from the cache?
-  phrasing_ops: 13
-  slug: trimble-invoice-headers-api
-- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
-  baseurl_source: declared
   description: The Invoice Holds API from Trimble — 7 operation(s) for invoice holds.
   name: Trimble Invoice Holds API
   phrasing_intents:
@@ -4349,37 +3842,6 @@ apis:
     question: How do I force a refresh of the cached AP invoice lines?
   phrasing_ops: 7
   slug: trimble-invoice-lines-api
-- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
-  baseurl_source: declared
-  description: The Invoices API from Trimble — 14 operation(s) for invoices.
-  name: Trimble Invoices API
-  phrasing_intents:
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoices/cache
-    intent: List accounts payable invoices from the cache
-    question: What AP invoices have been processed and cached for my subscriber?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoices/cache/search/search
-    intent: Search cached AP invoices
-    question: Can I search cached AP invoices by vendor or invoice number?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoices/cache/{ryvitId_value}
-    intent: Get one cached AP invoice by Ryvit ID
-    question: How do I fetch a single cached AP invoice by its Ryvit ID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoices/cache/__ryvitId/{ryvitId_value}
-    intent: Look up a purchased invoice by its Ryvit ID (AP)
-    question: How do I pull a purchased Vista AP invoice from its Ryvit ID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoices/cache/keyid/{KeyID}
-    intent: Get a cached AP invoice by Key ID
-    question: Can I retrieve a processed AP invoice from the cache using its KeyID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoices/cache/natural/{APCo,Mth,APTrans}
-    intent: Get one cached AP invoice by natural key
-    question: Can I fetch a cached AP invoice using its natural key (APCo, Mth, APTrans)?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoices/actions/refresh_cache
-    intent: Refresh the cached AP invoices
-    question: How do I force a refresh of the cached AP invoices?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoices/actions/update_discount_offered
-    intent: Update the discount offered on an AP invoice line
-    question: How do I record a discount offered on an AP invoice line?
-  phrasing_ops: 14
-  slug: trimble-invoices-api
 - baseURL: https://app.connect.trimble.com/v1/issues
   baseurl_source: declared
   description: The Issue Links API from Trimble — 5 operation(s) for issue links.
@@ -4411,37 +3873,6 @@ apis:
     question: How do I get only the issue links that changed since my last sync?
   phrasing_ops: 8
   slug: trimble-issue-links-api
-- baseURL: https://app.connect.trimble.com/v1/issues
-  baseurl_source: declared
-  description: The Issues API from Trimble — 13 operation(s) for issues.
-  name: Trimble Issues API
-  phrasing_intents:
-  - id: getIssueById
-    intent: Get an issue's details
-    question: How do I read the details of one issue in a project?
-  - id: updateIssuesById
-    intent: Update an issue's details
-    question: How do I change the status or priority of an issue?
-  - id: deleteIssuesById
-    intent: Delete an issue
-    question: How do I delete an issue from a project?
-  - id: listIssues
-    intent: List active issues in a context
-    question: Which issues are open in a project right now?
-  - id: createIssue
-    intent: Create a new issue
-    question: How do I create a new issue in a project?
-  - id: getBulkIssueAccess
-    intent: Check access to many issues at once
-    question: Can I check what actions I have on a batch of issues?
-  - id: getIssuePermissions
-    intent: Get an issue's permissions
-    question: Who has edit and view access to a specific issue?
-  - id: patchIssuePermissions
-    intent: Replace an issue's explicit ACL
-    question: How do I fully replace the explicit ACL on an issue?
-  phrasing_ops: 17
-  slug: trimble-issues-api
 - baseURL: https://app.connect.trimble.com/v1/issues
   baseurl_source: declared
   description: The Issues Configuration API from Trimble — 5 operation(s) for issues configuration.
@@ -5106,19 +4537,6 @@ apis:
     question: Can I fetch a cached Vista EM location using its EM company and location code?
   phrasing_ops: 6
   slug: trimble-locations-api
-- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
-  baseurl_source: declared
-  description: The login authentication endpoints are used to generate a JWT (JSON Web Token) to be used as the authorization bearer token for subsequent API calls. Web users and their login credentials are configur
-  name: Trimble Login API
-  phrasing_intents:
-  - id: GetAuth
-    intent: Renew a login session JWT
-    question: How do I get a new JWT with an updated expiry time?
-  - id: PostAuth
-    intent: Generate a login JWT
-    question: How do I get a JWT to call the TruckMate API?
-  phrasing_ops: 2
-  slug: trimble-login-api
 - baseURL: https://model-wf11.connect.trimble.com
   baseurl_source: declared
   description: Operations with manual groups.
@@ -5390,19 +4808,6 @@ apis:
     question: Can I retrieve a cached metric conversion by its UM and MUM values?
   phrasing_ops: 6
   slug: trimble-metric-conversions-api
-- baseURL: https://org-api.eu-west-1.connect.trimble.com/v1
-  baseurl_source: declared
-  description: Miscallaneous service-level methods.
-  name: Trimble Misc API
-  phrasing_intents:
-  - id: LandingPage
-    intent: Open the API landing page
-    question: Where is the API documentation hosted?
-  - id: xdomain
-    intent: Use the CORS xdomain proxy
-    question: How do I avoid CORS pre-flight requests in a web app?
-  phrasing_ops: 2
-  slug: trimble-misc-api
 - baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
   baseurl_source: declared
   description: The Misc Distribution Codes API from Trimble — 6 operation(s) for misc distribution codes.
@@ -5479,16 +4884,6 @@ apis:
     question: How do I get the links attached to a node?
   phrasing_ops: 15
   slug: trimble-nodes-api
-- baseURL: https://org-api.eu-west-1.connect.trimble.com/v1
-  baseurl_source: declared
-  description: Operations for working with change notifications.
-  name: Trimble Notifications API
-  phrasing_intents:
-  - id: Subscribe
-    intent: Get the subscription URL for notifications
-    question: How do I connect to the notifications websocket?
-  phrasing_ops: 1
-  slug: trimble-notifications-api
 - baseURL: https://app.connect.trimble.com/tc/api/2.0
   baseurl_source: declared
   description: API related to 3d model object linkage to entity. Object link is a relationship between a 3d model (source) and a Trimble Connect entity or some external reference (target). The linked entity (target)
@@ -6310,37 +5705,6 @@ apis:
     question: Can I fetch cached cost projection totals by job, phase and cost type?
   phrasing_ops: 5
   slug: trimble-projection-totals-api
-- baseURL: https://app.connect.trimble.com/tc/api/2.0
-  baseurl_source: declared
-  description: APIs related to Projects TC supports max length of 255 characters for project names. Names are validated according to OS supported rules, so ones that contain non-printable ascii or with special meani
-  name: Trimble Projects API
-  phrasing_intents:
-  - id: ListAllProjectsV21
-    intent: List projects with v2.1 pagination
-    question: How do I page through all my projects with the v2.1 API?
-  - id: ListallProjects
-    intent: List projects with file counts
-    question: How many files and folders does each of my projects contain?
-  - id: CreateaNewProject
-    intent: Create a new project
-    question: How do I create a new Trimble Connect project?
-  - id: RequestProjectAccess
-    intent: Request access to a project
-    question: How do I ask to join a project I'm not part of?
-  - id: cloneProject
-    intent: Clone an existing project
-    question: How do I copy an existing project with its users and settings?
-  - id: getProjectCloneDetails
-    intent: Check a project clone's status
-    question: Has my project clone finished?
-  - id: ListAllProjectsMini
-    intent: List projects the current user belongs to
-    question: Which projects am I a member of?
-  - id: GetProjectDetails
-    intent: Get a project's details
-    question: How do I see the full details of one project?
-  phrasing_ops: 29
-  slug: trimble-projects-api
 - baseURL: https://open11.connect.trimble.com
   baseurl_source: declared
   description: APIs related to Projects
@@ -6779,37 +6143,6 @@ apis:
     question: How do I take back a reaction I posted on an issue?
   phrasing_ops: 3
   slug: trimble-reactions-api
-- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
-  baseurl_source: declared
-  description: Retrieves, creates, updates and deletes TruckMate reason codes. Reason codes can be viewed and maintained in the TruckMate Codes Maintenance application.
-  name: Trimble Reason Codes API
-  phrasing_intents:
-  - id: GetSFReasonCodes
-    intent: List service failure reason codes
-    question: What service failure reason codes are set up in TruckMate?
-  - id: PostReasonCodes
-    intent: Create service failure reason codes
-    question: How do I add a new service failure reason code?
-  - id: GetSFReasonCode
-    intent: Get a service failure reason code
-    question: What description and delivery offset does a given reason code have?
-  - id: PutReasonCode
-    intent: Update a service failure reason code
-    question: How do I change the description or delivery offset of a reason code?
-  - id: DeleteReasonCode
-    intent: Delete a service failure reason code
-    question: How do I remove a service failure reason code?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/hq/2/data/reason_codes/cache
-    intent: List cached reason codes for a subscriber
-    question: What reason codes are cached for my Vista HQ subscriber?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/hq/2/data/reason_codes/cache/search/search
-    intent: Search cached reason codes for a subscriber
-    question: Which reason codes have been updated since a certain date?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/hq/2/data/reason_codes/cache/{ryvitId_value}
-    intent: Get a cached reason code by Ryvit ID
-    question: How do I fetch one cached reason code by its Ryvit ID?
-  phrasing_ops: 11
-  slug: trimble-reason-codes-api
 - baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
   baseurl_source: declared
   description: The Receipt Batch Entries API from Trimble — 7 operation(s) for receipt batch entries.
@@ -8077,37 +7410,6 @@ apis:
   slug: trimble-states-api
 - baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
   baseurl_source: declared
-  description: Retrieves TruckMate status codes. Status codes can be viewed and maintained in the TruckMate Codes Maintenance application.
-  name: Trimble Status Codes API
-  phrasing_intents:
-  - id: GetStatuses
-    intent: List status codes
-    question: What status codes have been set up for my trucking fleet?
-  - id: GetStatus
-    intent: Get a status code
-    question: What does a particular status code mean?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/pm/2/data/status_codes/cache
-    intent: List cached status codes
-    question: Which status codes have changed since a given date?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/pm/2/data/status_codes/cache/search/search
-    intent: Search cached status codes
-    question: Can I search cached status codes by key?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/pm/2/data/status_codes/cache/{ryvitId_value}
-    intent: Get a cached status code by Ryvit ID
-    question: Can I fetch one cached status code by its Ryvit ID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/pm/2/data/status_codes/cache/__ryvitId/{ryvitId_value}
-    intent: Get a cached status code by Ryvit ID path
-    question: Is there a Ryvit ID path to fetch a single cached status code?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/pm/2/data/status_codes/cache/keyid/{KeyID}
-    intent: Get a cached PM status code by KeyID
-    question: How do I pull a single Vista PM status ID from the cache when I already know its KeyID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/pm/2/data/status_codes/cache/natural/{Status}
-    intent: Get a cached PM status code by Status value
-    question: Can I find a cached Vista PM status ID by its Status value rather than a KeyID?
-  phrasing_ops: 8
-  slug: trimble-status-codes-api
-- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
-  baseurl_source: declared
   description: The Subcontract Ledger Batch Entries API from Trimble — 7 operation(s) for subcontract ledger batch entries.
   name: Trimble Subcontract Ledger Batch Entries API
   phrasing_intents:
@@ -8165,37 +7467,6 @@ apis:
     question: How do I cancel a subcontract ledger batch?
   phrasing_ops: 9
   slug: trimble-subcontract-ledger-batches-api
-- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
-  baseurl_source: declared
-  description: The Subcontracts API from Trimble — 18 operation(s) for subcontracts.
-  name: Trimble Subcontracts API
-  phrasing_intents:
-  - id: GET/direct/subscribers/{subscriber_code}/vista/pm/2/data/subcontracts/cache
-    intent: List cached PM subcontract items
-    question: What subcontract items are in the PM subcontract cache for my subscriber?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/pm/2/data/subcontracts/cache/search/search
-    intent: Search cached PM subcontract items
-    question: How do I find PM subcontract items matching a filter?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/pm/2/data/subcontracts/cache/{ryvitId_value}
-    intent: Get one PM subcontract item by Ryvit ID
-    question: Can I fetch a single PM subcontract item by its Ryvit ID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/pm/2/data/subcontracts/cache/__ryvitId/{ryvitId_value}
-    intent: Get one PM subcontract item by Ryvit ID (alternate path)
-    question: Is there another path to fetch a PM subcontract item by its Ryvit ID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/pm/2/data/subcontracts/cache/keyid/{KeyID}
-    intent: Get one PM subcontract from cache by KeyID
-    question: How do I look up a PM subcontract in the cache using its KeyID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/pm/2/data/subcontracts/cache/natural/{SLCo,SL}
-    intent: Get one PM subcontract from cache by natural key
-    question: How do I fetch a PM subcontract by its natural key (SLCo, SL)?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/pm/2/data/subcontracts/actions/add
-    intent: Add a non-interfaced PM subcontract item
-    question: How do I add a new subcontract item to a PM project without interfacing it immediately?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/pm/2/data/subcontracts/actions/chg_non-intfc_item
-    intent: Change a non-interfaced PM subcontract item
-    question: How do I edit a subcontract item that hasn't been interfaced yet?
-  phrasing_ops: 18
-  slug: trimble-subcontracts-api
 - baseURL: https://app.connect.trimble.com/tc/api/2.0
   baseurl_source: declared
   description: APIs related to tags and the data model structures used for the same.
@@ -8685,37 +7956,6 @@ apis:
   slug: trimble-transaction-lines-api
 - baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
   baseurl_source: declared
-  description: The Transactions API from Trimble — 12 operation(s) for transactions.
-  name: Trimble Transactions API
-  phrasing_intents:
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ar/2/data/transactions/cache
-    intent: List accounts receivable transactions
-    question: How do I pull all accounts receivable transactions for a subscriber?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/ar/2/data/transactions/cache/search/search
-    intent: Search accounts receivable transactions
-    question: How do I search AR transactions by customer or date?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ar/2/data/transactions/cache/{ryvitId_value}
-    intent: Get an AR transaction by ID
-    question: How do I fetch one accounts receivable transaction by its ID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ar/2/data/transactions/cache/__ryvitId/{ryvitId_value}
-    intent: Get an AR transaction by Ryvit ID
-    question: How do I fetch an AR transaction using its Ryvit ID path?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ar/2/data/transactions/cache/keyid/{KeyID}
-    intent: Get an accounts receivable transaction by cache key
-    question: Is there a cached AR transaction matching a particular KeyID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/ar/2/data/transactions/cache/natural/{ARCo,Mth,ARTrans}
-    intent: Get an accounts receivable transaction by natural key
-    question: Can I look up an AR transaction by company, month and transaction number?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/gl/2/data/transactions/cache
-    intent: List general ledger transactions
-    question: How do I pull all processed general ledger transactions?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/gl/2/data/transactions/cache/search/search
-    intent: Search general ledger transactions
-    question: How do I search GL transactions by account or date?
-  phrasing_ops: 12
-  slug: trimble-transactions-api
-- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
-  baseurl_source: declared
   description: Retrieves transit times using TruckMate's Service Level Matrix to calculate estimated delivery dates given pickup and delivery locations, service level(s) and pickup date(s).
   name: Trimble Transit Times API
   phrasing_intents:
@@ -9058,19 +8298,6 @@ apis:
   slug: trimble-user-defined-tables-data-api
 - baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
   baseurl_source: declared
-  description: Retrieves user field records for finance-related sources.
-  name: Trimble User Fields Data API
-  phrasing_intents:
-  - id: GetFinanceUserFieldsData
-    intent: Read user field data for a source
-    question: What user fields are set on an AP invoice?
-  - id: PutFinanceUserFieldsData
-    intent: Update a user field on a source
-    question: How do I change a user field on an AP invoice?
-  phrasing_ops: 2
-  slug: trimble-user-fields-data-api
-- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
-  baseurl_source: declared
   description: Retrieves, and updates User Field entries for a specified type. User fields of order and order interliner can be viewed in the Customer Service application. User fields of trip carrier can be viewed i
   name: Trimble User Fields Data API
   phrasing_intents:
@@ -9195,47 +8422,6 @@ apis:
     question: Can I see all the payments made to my vendors?
   phrasing_ops: 1
   slug: trimble-vendor-payments-api
-- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
-  baseurl_source: declared
-  description: Retrieves, creates, updates and deletes TruckMate vendor profiles. Vendor profiles can be viewed and maintained in the TruckMate Customer & Vendor Profiles application.
-  name: Trimble Vendors API
-  phrasing_intents:
-  - id: GetVendors
-    intent: List vendors
-    question: Which carriers are set up as vendors in TruckMate?
-  - id: PostVendors
-    intent: Create vendors
-    question: How do I add a new carrier as a vendor?
-  - id: GetVendor
-    intent: Get a vendor
-    question: What are the details of one vendor?
-  - id: PutVendors
-    intent: Update a vendor
-    question: How do I change a vendor's address or phone number?
-  - id: DeleteVendor
-    intent: Delete a vendor
-    question: How do I remove a vendor from TruckMate?
-  - id: VendorsGetAChargeCodes
-    intent: List a vendor's accessorial charges
-    question: What accessorial charges are set up for a vendor?
-  - id: VendorsPostAChargeCodes
-    intent: Add accessorial charges to a vendor
-    question: How do I add a new accessorial charge code to a vendor?
-  - id: VendorsDeleteAllVendorAChargeCodes
-    intent: Delete all accessorial charges from a vendor
-    question: How do I clear every accessorial charge code from a vendor?
-  phrasing_ops: 76
-  slug: trimble-vendors-api
-- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
-  baseurl_source: declared
-  description: The version endpoint allows the ART server version information to be retrieved. This will include the version number of the TruckMate ART Server (Windows Service) application.
-  name: Trimble Version API
-  phrasing_intents:
-  - id: GetVersion
-    intent: Get the ART server version
-    question: Which version of the ART server is running?
-  phrasing_ops: 1
-  slug: trimble-version-api
 - baseURL: https://open11.connect.trimble.com
   baseurl_source: declared
   description: APIs related to Versions
@@ -9420,16 +8606,6 @@ apis:
   slug: trimble-web-users-api
 - baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
   baseurl_source: declared
-  description: Retrieves identity of the user associated with the provided authorization method.
-  name: Trimble Whoami API
-  phrasing_intents:
-  - id: GetWhoAmI
-    intent: Get the authenticated user
-    question: Which user is my current authorization token authenticated as?
-  phrasing_ops: 1
-  slug: trimble-whoami-api
-- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
-  baseurl_source: declared
   description: The Work Order Completed API from Trimble — 11 operation(s) for work order completed.
   name: Trimble Work Order Completed API
   phrasing_intents:
@@ -9539,37 +8715,6 @@ apis:
   slug: trimble-work-order-trips-api
 - baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
   baseurl_source: declared
-  description: The Work Orders API from Trimble — 19 operation(s) for work orders.
-  name: Trimble Work Orders API
-  phrasing_intents:
-  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/work_orders/cache
-    intent: List equipment maintenance work orders
-    question: What work orders exist in the equipment maintenance cache?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/em/2/data/work_orders/cache/search/search
-    intent: Search equipment maintenance work orders
-    question: How do I search equipment maintenance work orders by filter?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/work_orders/cache/{ryvitId_value}
-    intent: Get an equipment maintenance work order
-    question: What are the details of one equipment maintenance work order?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/work_orders/cache/__ryvitId/{ryvitId_value}
-    intent: Get an equipment maintenance work order by RyVit ID
-    question: Can I look up an equipment maintenance work order using its RyVit ID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/work_orders/cache/keyid/{KeyID}
-    intent: Get a cached EM work order by cache key
-    question: How do I get a Vista EM work order from the cache using its key ID?
-  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/work_orders/cache/natural/{EMCo,WorkOrder}
-    intent: Get a cached EM work order by company and number
-    question: How do I pull a cached equipment maintenance work order using its EM company and work order number?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/em/2/data/work_orders/actions/add
-    intent: Add an equipment maintenance work order
-    question: How do I create a new equipment maintenance work order?
-  - id: POST/direct/subscribers/{subscriber_code}/vista/em/2/data/work_orders/actions/add_item
-    intent: Add an item to an equipment maintenance work order
-    question: How do I add a part or labor item to an existing equipment maintenance work order?
-  phrasing_ops: 19
-  slug: trimble-work-orders-api
-- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
-  baseurl_source: declared
   description: Retrieves, creates, updates and deletes TruckMate zone codes. Zone codes can be viewed and maintained in the TruckMate Codes Maintenance application.
   name: Trimble Zones API
   phrasing_intents:
@@ -9590,16 +8735,6 @@ apis:
     question: How do I remove a zone code I no longer use?
   phrasing_ops: 5
   slug: trimble-zones-api
-- baseURL: https://tmm-api-local.fieldsystems.trimble.com:9638
-  baseurl_source: declared
-  description: The User Info API from Trimble — 1 operation(s) for user info.
-  name: Trimble User Info API
-  phrasing_intents:
-  - id: UserInfoController_GetUserInfoAsync
-    intent: Get my user information
-    question: What user information is stored for me in Mobile Manager?
-  phrasing_ops: 1
-  slug: trimble-user-info-api
 - baseURL: https://app.connect.trimble.com/tc/api/2.0
   baseurl_source: declared
   description: Building Collaboration Format issue tracking
@@ -9691,6 +8826,873 @@ apis:
     question: What version of Trimble Mobile Manager is running?
   phrasing_ops: 1
   slug: trimble-system-api
+- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
+  baseurl_source: declared
+  description: The Actions API from Trimble, for actions.
+  name: Trimble Actions API
+  phrasing_intents:
+  - id: GET/direct/actions/{action_key_value}
+    intent: Get an action instance
+    question: How do I look up one action instance by its key?
+  phrasing_ops: 1
+  slug: trimble-actions-api
+- baseURL: https://org-api.eu-west-1.connect.trimble.com/v1
+  baseurl_source: declared
+  description: Mass operations to retrive data in order to reduce chattiness of the client-server communication.
+  name: Trimble Batch API
+  phrasing_intents:
+  - id: BatchGet
+    intent: Get many trees or nodes in one request
+    question: How do I fetch a large number of trees or nodes in a single request?
+  - id: BatchGetNodes
+    intent: Batch get nodes from a forest tree
+    question: Can I fetch several nodes from one forest tree in one call?
+  - id: BatchGetDefinitions
+    intent: Batch get property set definitions
+    question: How do I fetch several property set definitions at once?
+  - id: BatchGetPSets
+    intent: Batch fetch property set instances
+    question: How do I fetch several property set instances in one request?
+  - id: BatchGetPSetsByDef
+    intent: Batch get psets of one definition
+    question: How do I fetch all instances of a single property set definition?
+  phrasing_ops: 5
+  slug: trimble-batch-api
+- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
+  baseurl_source: declared
+  description: The Change Order Batch Entries API from Trimble, for change order batch entries.
+  name: Trimble Change Order Batch Entries API
+  phrasing_intents:
+  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batch_entries/cache
+    intent: List PO change order batch entries
+    question: Which purchase order change order batches exist in Vista PO?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batch_entries/cache/search/search
+    intent: Search PO change order batch entries
+    question: How do I find PO change order batches by PO number?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batch_entries/cache/{ryvitId_value}
+    intent: Get a PO change order batch entry
+    question: What is in one PO change order batch entry?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batch_entries/cache/__ryvitId/{ryvitId_value}
+    intent: Get a PO change order batch by Ryvit ID
+    question: Can I look up a PO change order batch by its Ryvit ID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batch_entries/cache/keyid/{KeyID}
+    intent: Get a PO change order batch entry by KeyID
+    question: How do I pull up a single PO change order batch entry when I only have its KeyID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batch_entries/cache/natural/{Co,Mth,BatchId,BatchSeq}
+    intent: Get a PO change order batch entry by natural key
+    question: Can I fetch a PO change order batch entry by its natural key of Co, month, batch and sequence?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batch_entries/actions/add
+    intent: Add a PO change order batch entry
+    question: How do I add a change order entry to an existing PO change order batch?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/sl/2/data/co_batch_entries/cache
+    intent: List subcontract change order batch entries
+    question: Which subcontract change order batches exist in Vista SL?
+  phrasing_ops: 14
+  slug: trimble-change-order-batch-entries-api
+- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
+  baseurl_source: declared
+  description: The Change Order Batches API from Trimble, for change order batches.
+  name: Trimble Change Order Batches API
+  phrasing_intents:
+  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batches/cache
+    intent: List PO change order batches
+    question: Which purchase order change order batches have been added or modified recently?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batches/cache/search/search
+    intent: Search PO change order batches
+    question: Can I search PO change order batches by modified date?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batches/cache/{ryvitId_value}
+    intent: Get a PO change order batch by Ryvit ID
+    question: Can I fetch one PO change order batch by its Ryvit ID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batches/cache/__ryvitId/{ryvitId_value}
+    intent: Get a PO change order batch by Ryvit ID
+    question: Is there a Ryvit ID lookup for PO change order batches?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batches/cache/keyid/{KeyID}
+    intent: Get a purchase order change order batch from cache
+    question: How do I fetch a purchase order change order batch by its key ID from cache?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batches/cache/natural/{Co,Mth,BatchId}
+    intent: Get a PO change order batch by company, month and batch
+    question: Can I fetch a PO change order batch using its company, month and batch ID?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batches/actions/add
+    intent: Add a PO change order batch
+    question: How do I add a new purchase order change order batch?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/po/2/data/co_batches/actions/cancel
+    intent: Cancel a PO change order batch
+    question: Can I cancel a purchase order change order batch?
+  phrasing_ops: 19
+  slug: trimble-change-order-batches-api
+- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
+  baseurl_source: declared
+  description: The Change Orders API from Trimble, for change orders.
+  name: Trimble Change Orders API
+  phrasing_intents:
+  - id: GET/direct/subscribers/{subscriber_code}/vista/jc/2/data/change_orders/cache
+    intent: List cached change orders
+    question: What change orders exist in the Vista JC cache for my subscriber?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/jc/2/data/change_orders/cache/search/search
+    intent: Search change orders in the JC data cache
+    question: How do I search the Construction and Labor change orders cache for a customer?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/jc/2/data/change_orders/cache/{ryvitId_value}
+    intent: Get a cached change order by Ryvit ID
+    question: How do I read one change order from the cache using its Ryvit ID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/jc/2/data/change_orders/cache/__ryvitId/{ryvitId_value}
+    intent: Get a cached change order by Ryvit ID
+    question: Can I fetch a cached change order by its Ryvit ID using the __ryvitId path?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/jc/2/data/change_orders/cache/keyid/{KeyID}
+    intent: Get a JC change order by cache key
+    question: How do I fetch a Vista construction change order using its cache key?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/jc/2/data/change_orders/cache/natural/{JCCo,Job,ACO}
+    intent: Get a JC change order by natural key
+    question: Can I look up a Vista construction change order by contract, job and ACO?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/jc/2/data/change_orders/actions/add
+    intent: Add a new contract change order
+    question: How do I add a new change order to a job?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/jc/2/data/change_orders/actions/add_line
+    intent: Add one line to a change order
+    question: How do I add a single line to an existing change order?
+  phrasing_ops: 39
+  slug: trimble-change-orders-api
+- baseURL: https://org-api.eu-west-1.connect.trimble.com/v1
+  baseurl_source: declared
+  description: Mass publishing operations to reduce chattiness of the client-server communication.
+  name: Trimble Changeset API
+  phrasing_intents:
+  - id: Changeset
+    intent: Apply a batch of mutations to a tree
+    question: How do I upsert a tree and modify its nodes in one atomic batch?
+  - id: ChangesetAsync
+    intent: Submit a tree changeset for async processing
+    question: Can I submit a large tree changeset asynchronously instead of waiting for it to finish?
+  - id: GetChangesetStatus
+    intent: Check a tree changeset's status
+    question: Has my tree changeset finished processing?
+  - id: GetChangesetStatus2
+    intent: Check a changeset's status
+    question: Did my changeset finish processing?
+  - id: ChangesetPSets
+    intent: Apply a batch of property set changes
+    question: How do I insert, update or delete property sets in one request?
+  - id: ChangesetPSetsAsync
+    intent: Start an async property set changeset
+    question: Can I upload a very large property set changeset in chunks?
+  - id: GetChangesetStatus
+    intent: Check a property set changeset's status
+    question: Has my property set changeset finished processing?
+  phrasing_ops: 7
+  slug: trimble-changeset-api
+- baseURL: https://org-api.eu-west-1.connect.trimble.com/v1
+  baseurl_source: declared
+  description: Operations to control user claims cache used for making access control decisions.
+  name: Trimble Claims Cache API
+  phrasing_intents:
+  - id: Me
+    intent: Get the claims for the bearer token
+    question: What claims does my bearer token carry?
+  phrasing_ops: 1
+  slug: trimble-claims-cache-api
+- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
+  baseurl_source: declared
+  description: The Company Parameters API from Trimble, for company parameters.
+  name: Trimble Company Parameters API
+  slug: trimble-company-parameters-api
+- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
+  baseurl_source: declared
+  description: The Compliances API from Trimble, for compliances.
+  name: Trimble Compliances API
+  phrasing_intents:
+  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/compliances/cache
+    intent: List purchase order compliance records
+    question: Which compliance records are on a purchase order?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/po/2/data/compliances/cache/search/search
+    intent: Search purchase order compliance records
+    question: How do I find PO compliance records matching a vendor?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/compliances/cache/{ryvitId_value}
+    intent: Get a purchase order compliance record
+    question: What vendor and expiry does a PO compliance record have?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/compliances/cache/__ryvitId/{ryvitId_value}
+    intent: Get a purchase order compliance record by Ryvit ID
+    question: Can I look up a PO compliance record by its Ryvit ID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/compliances/cache/natural/{POCo,PO,CompCode,Seq}
+    intent: Get one receiving-compliance record
+    question: How do I look up a single receiving compliance on a purchase order?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/po/2/data/compliances/cache/keyid/{KeyID}
+    intent: Get a PO compliance record from its key ID
+    question: Can I fetch a purchase-order compliance by its key ID?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/po/2/data/compliances/actions/add
+    intent: Add a compliance record to a purchase order
+    question: How do I add a new compliance record to a purchase order?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/po/2/data/compliances/actions/change
+    intent: Change a PO compliance record
+    question: How do I mark a receiving compliance on a purchase order as verified?
+  phrasing_ops: 18
+  slug: trimble-compliances-api
+- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
+  baseurl_source: declared
+  description: The Contracts API from Trimble, for contracts.
+  name: Trimble Contracts API
+  phrasing_intents:
+  - id: GET/direct/subscribers/{subscriber_code}/vista/jc/2/data/contracts/cache
+    intent: List cached job cost contracts (deprecated)
+    question: Can I still list job cost contracts from the deprecated cache?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/jc/2/data/contracts/cache/search/search
+    intent: Search cached job cost contracts (deprecated)
+    question: Can I search the deprecated job cost contract cache?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/jc/2/data/contracts/cache/{ryvitId_value}
+    intent: Get a cached job cost contract (deprecated)
+    question: Can I still read one job cost contract from the deprecated cache?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/jc/2/data/contracts/cache/__ryvitId/{ryvitId_value}
+    intent: Get a cached job cost contract by Ryvit ID (deprecated)
+    question: Can I fetch a job cost contract by its Ryvit ID from the deprecated cache?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/jc/2/data/contracts/cache/keyid/{KeyID}
+    intent: Get a deprecated JC contract by cache key
+    question: How do I read a single job costing contract from the cache by its key ID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/jc/2/data/contracts/cache/natural/{JCCo,Contract}
+    intent: Get a deprecated JC contract by company and contract
+    question: Can I read one job costing contract from the cache using its company code and contract number?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/jc/2/data/contracts/actions/add
+    intent: Add a job cost contract (deprecated)
+    question: Can I still create a job cost contract through the deprecated cache?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/jc/2/data/contracts/actions/add_line
+    intent: Add a line to a job cost contract (deprecated)
+    question: Can I still add a line to a job cost contract through the deprecated cache?
+  phrasing_ops: 19
+  slug: trimble-contracts-api
+- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
+  baseurl_source: declared
+  description: The Cost Types API from Trimble, for cost types.
+  name: Trimble Cost Types API
+  phrasing_intents:
+  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/cost_types/cache
+    intent: List cost types in Enterprise Manager
+    question: What cost types are set up in my Vista Enterprise Manager account?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/em/2/data/cost_types/cache/search/search
+    intent: Search cost types in Enterprise Manager
+    question: How do I find cost types in Enterprise Manager by name or code?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/cost_types/cache/{ryvitId_value}
+    intent: Get one cost type by Ryvit ID (EM)
+    question: How do I look up a single cost type by its Ryvit ID in Enterprise Manager?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/cost_types/cache/__ryvitId/{ryvitId_value}
+    intent: Get a Vista EM cost type by Ryvit ID
+    question: How do I look up a Vista EM cost type in the Direct API?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/cost_types/cache/keyid/{KeyID}
+    intent: Get an Equipment cost type by KeyID
+    question: What are the details of a Vista EM cost type when I already have its KeyID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/cost_types/cache/natural/{EMGroup,CostType}
+    intent: Get one cost type by natural key (EM)
+    question: How do I fetch an Enterprise Manager cost type by its natural key?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/jc/2/data/cost_types/cache
+    intent: List Vista JC cost types
+    question: Which cost types exist in the Vista Job Costing program?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/jc/2/data/cost_types/cache/search/search
+    intent: Search Vista JC cost types
+    question: Can I filter Vista Job Costing cost types by name?
+  phrasing_ops: 18
+  slug: trimble-cost-types-api
+- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
+  baseurl_source: declared
+  description: The Customers API from Trimble, for customers.
+  name: Trimble Customers API
+  phrasing_intents:
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ar/2/data/customers/cache
+    intent: List AR customers from the cache
+    question: How do I pull all customers from the AR customer cache?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/ar/2/data/customers/cache/search/search
+    intent: Search AR customers in the cache
+    question: Can I search the AR customer cache for a customer by name?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ar/2/data/customers/cache/{ryvitId_value}
+    intent: Get one AR customer by Ryvit ID
+    question: How do I look up a single AR customer using its Ryvit ID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ar/2/data/customers/cache/__ryvitId/{ryvitId_value}
+    intent: Get an AR customer by Ryvit ID
+    question: Can I fetch an AR customer record using its Ryvit ID path?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ar/2/data/customers/cache/keyid/{KeyID}
+    intent: Get an Accounts Receivable customer
+    question: What are the details of an AR customer in the Vista billing system?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ar/2/data/customers/cache/natural/{CustGroup,Customer}
+    intent: Get an AR customer by natural key
+    question: Can I fetch an AR customer using its natural key (CustGroup, Customer)?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/ar/2/data/customers/actions/add
+    intent: Add an AR customer
+    question: How do I add a new customer to the AR customer program?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/ar/2/data/customers/actions/change
+    intent: Update an Accounts Receivable customer
+    question: How do I change an existing customer's billing address in Vista AR?
+  phrasing_ops: 16
+  slug: trimble-customers-api
+- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
+  baseurl_source: declared
+  description: The Departments API from Trimble, for departments.
+  name: Trimble Departments API
+  phrasing_intents:
+  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/departments/cache
+    intent: List Vista EM departments
+    question: What departments exist in the Vista EM system for my subscriber?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/em/2/data/departments/cache/search/search
+    intent: Search Vista EM departments
+    question: How do I search Vista EM departments by name?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/departments/cache/{ryvitId_value}
+    intent: Get one Vista EM department
+    question: What details are stored for a single Vista EM department?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/departments/cache/__ryvitId/{ryvitId_value}
+    intent: Get Vista EM department by Ryvit ID
+    question: Is there a way to fetch an EM department using its Ryvit ID path?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/departments/cache/keyid/{KeyID}
+    intent: Get a construction department from EM
+    question: How do I look up an EM construction department by its KeyID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/departments/cache/natural/{EMCo,Department}
+    intent: Get Vista EM department by natural key
+    question: How do I fetch an EM department using its natural key of company and department?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/jc/2/data/departments/cache
+    intent: List Vista JC departments
+    question: What departments exist in the Vista JC system for my subscriber?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/jc/2/data/departments/cache/search/search
+    intent: Search Vista JC departments
+    question: How do I search Vista JC departments by name?
+  phrasing_ops: 24
+  slug: trimble-departments-api
+- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
+  baseurl_source: declared
+  description: Retrieves TruckMate equipment profiles. Equipment profiles can be viewed and maintained in the TruckMate Misc. Equipment Profiles application.
+  name: Trimble Equipment API
+  phrasing_intents:
+  - id: GetEquipmentList
+    intent: List equipment profiles
+    question: Which machines are in my equipment profile list?
+  - id: GetEquipment
+    intent: Get one equipment profile
+    question: How do I look up a single equipment profile by its ID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/equipment/cache
+    intent: List cached equipment for a subscriber
+    question: How do I get all equipment records from the Vista EM cache for my subscriber?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/em/2/data/equipment/cache/search/search
+    intent: Search cached equipment for a subscriber
+    question: How do I search the Vista EM equipment cache for a subscriber?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/equipment/cache/{ryvitId_value}
+    intent: Get one cached equipment record by Ryvit ID
+    question: How do I fetch a single equipment record from the cache using its Ryvit ID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/equipment/cache/__ryvitId/{ryvitId_value}
+    intent: Get cached equipment by Ryvit ID path
+    question: Is there a Ryvit ID path to fetch one cached equipment record?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/equipment/cache/keyid/{KeyID}
+    intent: Get cached equipment by KeyID
+    question: How do I fetch cached equipment using its KeyID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/equipment/cache/natural/{EMCo,Equipment}
+    intent: Get a cached equipment record
+    question: Can I look up a cached piece of equipment by its EMCo and Equipment keys?
+  phrasing_ops: 10
+  slug: trimble-equipment-api
+- baseURL: https://app.connect.trimble.com/tc/api/2.0
+  baseurl_source: declared
+  description: APIs related to Group object TC supports max length of 255 characters for group names. Names are validated according to OS supported rules, so ones that contain non-printable ascii or with special mea
+  name: Trimble Groups API
+  phrasing_intents:
+  - id: ListGroupsinaproject
+    intent: List groups in a Connect project
+    question: Which groups exist in a Connect project?
+  - id: CreateaNewGroup
+    intent: Create a group in a project
+    question: How do I create a new group in a Connect project?
+  - id: GetGroupDetails
+    intent: Get a group's details
+    question: What are the details of a Connect group?
+  - id: RenameGroup
+    intent: Rename a group
+    question: Can I rename an existing group?
+  - id: DeleteGroup
+    intent: Delete a group
+    question: How do I delete a group from a project?
+  - id: ListUsersinaGroup
+    intent: List users in a group
+    question: Who belongs to a particular group?
+  - id: Adduserstogroup
+    intent: Add users to a group
+    question: How do I add people to an existing group?
+  - id: Deleteusersfromgroup
+    intent: Remove users from a group
+    question: How do I take people out of a group?
+  phrasing_ops: 21
+  slug: trimble-groups-api
+- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
+  baseurl_source: declared
+  description: The Insurance Codes API from Trimble, for insurance codes.
+  name: Trimble Insurance Codes API
+  phrasing_intents:
+  - id: GET/direct/subscribers/{subscriber_code}/vista/hq/2/data/insurance_codes/cache
+    intent: List HQ insurance codes
+    question: What insurance codes are available in Vista HQ for my subscriber?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/hq/2/data/insurance_codes/cache/search/search
+    intent: Search HQ insurance codes
+    question: How do I search HQ insurance codes by state or code?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/hq/2/data/insurance_codes/cache/{ryvitId_value}
+    intent: Get an HQ insurance code by Ryvit ID
+    question: How do I look up one HQ insurance code by its Ryvit ID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/hq/2/data/insurance_codes/cache/__ryvitId/{ryvitId_value}
+    intent: Get an HQ insurance code by Ryvit ID path
+    question: Is there a path that fetches an HQ insurance code using only its Ryvit ID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/hq/2/data/insurance_codes/cache/keyid/{KeyID}
+    intent: Get an HQ insurance code by its KeyID
+    question: Can I pull a single Vista HQ insurance code straight from the cache using its KeyID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/hq/2/data/insurance_codes/cache/natural/{InsCode}
+    intent: Get an HQ insurance code by its InsCode
+    question: Can I retrieve a cached Vista HQ insurance code using the InsCode itself rather than an ID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/pr/2/data/insurance_codes/cache
+    intent: List PR state insurance codes
+    question: What state insurance codes are available in Vista PR for my subscriber?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/pr/2/data/insurance_codes/cache/search/search
+    intent: Search PR state insurance codes
+    question: How do I search PR state insurance codes by state or code?
+  phrasing_ops: 12
+  slug: trimble-insurance-codes-api
+- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
+  baseurl_source: declared
+  description: The Invoice Batch Entries API from Trimble, for invoice batch entries.
+  name: Trimble Invoice Batch Entries API
+  phrasing_intents:
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batch_entries/cache
+    intent: List AP invoice batch entries
+    question: What AP invoice batches have been added to a Vista AP batch?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batch_entries/cache/search/search
+    intent: Search AP invoice batch entries
+    question: Which AP invoice batches match a vendor or date range?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batch_entries/cache/{ryvitId_value}
+    intent: Get an AP invoice batch entry
+    question: How do I look up one AP invoice batch by its Ryvit ID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batch_entries/cache/__ryvitId/{ryvitId_value}
+    intent: Get an AP invoice batch by Ryvit ID
+    question: Can I fetch an AP invoice batch using its Ryvit ID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batch_entries/cache/keyid/{KeyID}
+    intent: Get an AP invoice batch entry by cache key
+    question: Can I look up an accounts payable invoice batch entry by its cache key?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batch_entries/cache/natural/{Co,Mth,BatchId,BatchSeq}
+    intent: Get a cached AP invoice batch entry by natural key
+    question: Can I fetch a Vista AP transaction entry batch record by company, month, batch ID and sequence?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batch_entries/actions/add
+    intent: Add an AP invoice batch entry
+    question: How do I add an invoice batch entry to an AP batch?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batch_entries/actions/add_attach
+    intent: Attach a file to an AP invoice batch header
+    question: How do I attach a scanned invoice to an AP invoice batch?
+  phrasing_ops: 20
+  slug: trimble-invoice-batch-entries-api
+- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
+  baseurl_source: declared
+  description: The Invoice Batches API from Trimble, for invoice batches.
+  name: Trimble Invoice Batches API
+  phrasing_intents:
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batches/cache
+    intent: List AP invoice batches
+    question: Which AP invoice batches exist in my Vista AP subscriber?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batches/cache/search/search
+    intent: Search AP invoice batches
+    question: Can I search AP invoice batches by date?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batches/cache/{ryvitId_value}
+    intent: Get an AP invoice batch by Ryvit ID
+    question: How do I fetch one AP invoice batch by its Ryvit ID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batches/cache/__ryvitId/{ryvitId_value}
+    intent: Get an AP invoice batch by Ryvit ID
+    question: Can I fetch an AP invoice batch using its Ryvit ID path?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batches/cache/keyid/{KeyID}
+    intent: Get a cached AP batch by its KeyID
+    question: Can I fetch a cached AP Entry batch using just its KeyID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batches/cache/natural/{Co,Mth,BatchId}
+    intent: Get an AP invoice batch by natural key
+    question: How do I open an AP invoice batch in the company and month it belongs to?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batches/actions/add
+    intent: Add an AP invoice batch
+    question: How do I add a new invoice batch to the AP subscriber?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/ap/2/data/inv_batches/actions/cancel
+    intent: Cancel an AP invoice batch
+    question: How do I cancel an invoice batch in the AP subscriber?
+  phrasing_ops: 21
+  slug: trimble-invoice-batches-api
+- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
+  baseurl_source: declared
+  description: The Invoice Headers API from Trimble, for invoice headers.
+  name: Trimble Invoice Headers API
+  phrasing_intents:
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoice_headers/cache
+    intent: List cached AP invoice headers
+    question: How do I pull all posted AP invoice headers from the cache?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoice_headers/cache/search/search
+    intent: Search cached AP invoice headers
+    question: Can I search posted AP invoice headers by vendor or invoice number?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoice_headers/cache/{ryvitId_value}
+    intent: Get one AP invoice header by Ryvit ID
+    question: How do I fetch a single posted AP invoice header by its Ryvit ID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoice_headers/cache/__ryvitId/{ryvitId_value}
+    intent: Get one AP invoice header by Ryvit ID path
+    question: Is there a path that fetches an AP invoice header using its Ryvit ID in the path?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoice_headers/cache/keyid/{KeyID}
+    intent: Get an Accounts Payable invoice header by cache key
+    question: Can I look up an Accounts Payable invoice header by its cache key ID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoice_headers/cache/natural/{APCo,Mth,APTrans}
+    intent: Get one AP invoice header by natural key
+    question: Can I fetch a posted AP invoice header using its natural key APCo, Mth and APTrans?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoice_headers/actions/refresh_cache
+    intent: Refresh the AP invoice header cache
+    question: How do I force a refresh of the posted AP invoice header cache?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/sm/2/data/invoice_headers/cache
+    intent: List cached SM invoice headers
+    question: How do I pull all customer invoice headers from the cache?
+  phrasing_ops: 13
+  slug: trimble-invoice-headers-api
+- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
+  baseurl_source: declared
+  description: The Invoices API from Trimble, for invoices.
+  name: Trimble Invoices API
+  phrasing_intents:
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoices/cache
+    intent: List accounts payable invoices from the cache
+    question: What AP invoices have been processed and cached for my subscriber?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoices/cache/search/search
+    intent: Search cached AP invoices
+    question: Can I search cached AP invoices by vendor or invoice number?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoices/cache/{ryvitId_value}
+    intent: Get one cached AP invoice by Ryvit ID
+    question: How do I fetch a single cached AP invoice by its Ryvit ID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoices/cache/__ryvitId/{ryvitId_value}
+    intent: Look up a purchased invoice by its Ryvit ID (AP)
+    question: How do I pull a purchased Vista AP invoice from its Ryvit ID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoices/cache/keyid/{KeyID}
+    intent: Get a cached AP invoice by Key ID
+    question: Can I retrieve a processed AP invoice from the cache using its KeyID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoices/cache/natural/{APCo,Mth,APTrans}
+    intent: Get one cached AP invoice by natural key
+    question: Can I fetch a cached AP invoice using its natural key (APCo, Mth, APTrans)?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoices/actions/refresh_cache
+    intent: Refresh the cached AP invoices
+    question: How do I force a refresh of the cached AP invoices?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/ap/2/data/invoices/actions/update_discount_offered
+    intent: Update the discount offered on an AP invoice line
+    question: How do I record a discount offered on an AP invoice line?
+  phrasing_ops: 14
+  slug: trimble-invoices-api
+- baseURL: https://app.connect.trimble.com/v1/issues
+  baseurl_source: declared
+  description: The Issues API from Trimble, for issues.
+  name: Trimble Issues API
+  phrasing_intents:
+  - id: getIssueById
+    intent: Get an issue's details
+    question: How do I read the details of one issue in a project?
+  - id: updateIssuesById
+    intent: Update an issue's details
+    question: How do I change the status or priority of an issue?
+  - id: deleteIssuesById
+    intent: Delete an issue
+    question: How do I delete an issue from a project?
+  - id: listIssues
+    intent: List active issues in a context
+    question: Which issues are open in a project right now?
+  - id: createIssue
+    intent: Create a new issue
+    question: How do I create a new issue in a project?
+  - id: getBulkIssueAccess
+    intent: Check access to many issues at once
+    question: Can I check what actions I have on a batch of issues?
+  - id: getIssuePermissions
+    intent: Get an issue's permissions
+    question: Who has edit and view access to a specific issue?
+  - id: patchIssuePermissions
+    intent: Replace an issue's explicit ACL
+    question: How do I fully replace the explicit ACL on an issue?
+  phrasing_ops: 17
+  slug: trimble-issues-api
+- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
+  baseurl_source: declared
+  description: The login authentication endpoints are used to generate a JWT (JSON Web Token) to be used as the authorization bearer token for subsequent API calls. Web users and their login credentials are configur
+  name: Trimble Login API
+  phrasing_intents:
+  - id: GetAuth
+    intent: Renew a login session JWT
+    question: How do I get a new JWT with an updated expiry time?
+  - id: PostAuth
+    intent: Generate a login JWT
+    question: How do I get a JWT to call the TruckMate API?
+  phrasing_ops: 2
+  slug: trimble-login-api
+- baseURL: https://org-api.eu-west-1.connect.trimble.com/v1
+  baseurl_source: declared
+  description: Miscallaneous service-level methods.
+  name: Trimble Misc API
+  phrasing_intents:
+  - id: LandingPage
+    intent: Open the API landing page
+    question: Where is the API documentation hosted?
+  - id: xdomain
+    intent: Use the CORS xdomain proxy
+    question: How do I avoid CORS pre-flight requests in a web app?
+  phrasing_ops: 2
+  slug: trimble-misc-api
+- baseURL: https://org-api.eu-west-1.connect.trimble.com/v1
+  baseurl_source: declared
+  description: Operations for working with change notifications.
+  name: Trimble Notifications API
+  phrasing_intents:
+  - id: Subscribe
+    intent: Get the subscription URL for notifications
+    question: How do I connect to the notifications websocket?
+  phrasing_ops: 1
+  slug: trimble-notifications-api
+- baseURL: https://app.connect.trimble.com/tc/api/2.0
+  baseurl_source: declared
+  description: APIs related to Projects TC supports max length of 255 characters for project names. Names are validated according to OS supported rules, so ones that contain non-printable ascii or with special meani
+  name: Trimble Projects API
+  phrasing_intents:
+  - id: ListAllProjectsV21
+    intent: List projects with v2.1 pagination
+    question: How do I page through all my projects with the v2.1 API?
+  - id: ListallProjects
+    intent: List projects with file counts
+    question: How many files and folders does each of my projects contain?
+  - id: CreateaNewProject
+    intent: Create a new project
+    question: How do I create a new Trimble Connect project?
+  - id: RequestProjectAccess
+    intent: Request access to a project
+    question: How do I ask to join a project I'm not part of?
+  - id: cloneProject
+    intent: Clone an existing project
+    question: How do I copy an existing project with its users and settings?
+  - id: getProjectCloneDetails
+    intent: Check a project clone's status
+    question: Has my project clone finished?
+  - id: ListAllProjectsMini
+    intent: List projects the current user belongs to
+    question: Which projects am I a member of?
+  - id: GetProjectDetails
+    intent: Get a project's details
+    question: How do I see the full details of one project?
+  phrasing_ops: 29
+  slug: trimble-projects-api
+- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
+  baseurl_source: declared
+  description: Retrieves, creates, updates and deletes TruckMate reason codes. Reason codes can be viewed and maintained in the TruckMate Codes Maintenance application.
+  name: Trimble Reason Codes API
+  phrasing_intents:
+  - id: GetSFReasonCodes
+    intent: List service failure reason codes
+    question: What service failure reason codes are set up in TruckMate?
+  - id: PostReasonCodes
+    intent: Create service failure reason codes
+    question: How do I add a new service failure reason code?
+  - id: GetSFReasonCode
+    intent: Get a service failure reason code
+    question: What description and delivery offset does a given reason code have?
+  - id: PutReasonCode
+    intent: Update a service failure reason code
+    question: How do I change the description or delivery offset of a reason code?
+  - id: DeleteReasonCode
+    intent: Delete a service failure reason code
+    question: How do I remove a service failure reason code?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/hq/2/data/reason_codes/cache
+    intent: List cached reason codes for a subscriber
+    question: What reason codes are cached for my Vista HQ subscriber?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/hq/2/data/reason_codes/cache/search/search
+    intent: Search cached reason codes for a subscriber
+    question: Which reason codes have been updated since a certain date?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/hq/2/data/reason_codes/cache/{ryvitId_value}
+    intent: Get a cached reason code by Ryvit ID
+    question: How do I fetch one cached reason code by its Ryvit ID?
+  phrasing_ops: 11
+  slug: trimble-reason-codes-api
+- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
+  baseurl_source: declared
+  description: Retrieves TruckMate status codes. Status codes can be viewed and maintained in the TruckMate Codes Maintenance application.
+  name: Trimble Status Codes API
+  phrasing_intents:
+  - id: GetStatuses
+    intent: List status codes
+    question: What status codes have been set up for my trucking fleet?
+  - id: GetStatus
+    intent: Get a status code
+    question: What does a particular status code mean?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/pm/2/data/status_codes/cache
+    intent: List cached status codes
+    question: Which status codes have changed since a given date?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/pm/2/data/status_codes/cache/search/search
+    intent: Search cached status codes
+    question: Can I search cached status codes by key?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/pm/2/data/status_codes/cache/{ryvitId_value}
+    intent: Get a cached status code by Ryvit ID
+    question: Can I fetch one cached status code by its Ryvit ID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/pm/2/data/status_codes/cache/__ryvitId/{ryvitId_value}
+    intent: Get a cached status code by Ryvit ID path
+    question: Is there a Ryvit ID path to fetch a single cached status code?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/pm/2/data/status_codes/cache/keyid/{KeyID}
+    intent: Get a cached PM status code by KeyID
+    question: How do I pull a single Vista PM status ID from the cache when I already know its KeyID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/pm/2/data/status_codes/cache/natural/{Status}
+    intent: Get a cached PM status code by Status value
+    question: Can I find a cached Vista PM status ID by its Status value rather than a KeyID?
+  phrasing_ops: 8
+  slug: trimble-status-codes-api
+- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
+  baseurl_source: declared
+  description: The Subcontracts API from Trimble, for subcontracts.
+  name: Trimble Subcontracts API
+  phrasing_intents:
+  - id: GET/direct/subscribers/{subscriber_code}/vista/pm/2/data/subcontracts/cache
+    intent: List cached PM subcontract items
+    question: What subcontract items are in the PM subcontract cache for my subscriber?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/pm/2/data/subcontracts/cache/search/search
+    intent: Search cached PM subcontract items
+    question: How do I find PM subcontract items matching a filter?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/pm/2/data/subcontracts/cache/{ryvitId_value}
+    intent: Get one PM subcontract item by Ryvit ID
+    question: Can I fetch a single PM subcontract item by its Ryvit ID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/pm/2/data/subcontracts/cache/__ryvitId/{ryvitId_value}
+    intent: Get one PM subcontract item by Ryvit ID (alternate path)
+    question: Is there another path to fetch a PM subcontract item by its Ryvit ID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/pm/2/data/subcontracts/cache/keyid/{KeyID}
+    intent: Get one PM subcontract from cache by KeyID
+    question: How do I look up a PM subcontract in the cache using its KeyID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/pm/2/data/subcontracts/cache/natural/{SLCo,SL}
+    intent: Get one PM subcontract from cache by natural key
+    question: How do I fetch a PM subcontract by its natural key (SLCo, SL)?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/pm/2/data/subcontracts/actions/add
+    intent: Add a non-interfaced PM subcontract item
+    question: How do I add a new subcontract item to a PM project without interfacing it immediately?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/pm/2/data/subcontracts/actions/chg_non-intfc_item
+    intent: Change a non-interfaced PM subcontract item
+    question: How do I edit a subcontract item that hasn't been interfaced yet?
+  phrasing_ops: 18
+  slug: trimble-subcontracts-api
+- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
+  baseurl_source: declared
+  description: The Transactions API from Trimble, for transactions.
+  name: Trimble Transactions API
+  phrasing_intents:
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ar/2/data/transactions/cache
+    intent: List accounts receivable transactions
+    question: How do I pull all accounts receivable transactions for a subscriber?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/ar/2/data/transactions/cache/search/search
+    intent: Search accounts receivable transactions
+    question: How do I search AR transactions by customer or date?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ar/2/data/transactions/cache/{ryvitId_value}
+    intent: Get an AR transaction by ID
+    question: How do I fetch one accounts receivable transaction by its ID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ar/2/data/transactions/cache/__ryvitId/{ryvitId_value}
+    intent: Get an AR transaction by Ryvit ID
+    question: How do I fetch an AR transaction using its Ryvit ID path?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ar/2/data/transactions/cache/keyid/{KeyID}
+    intent: Get an accounts receivable transaction by cache key
+    question: Is there a cached AR transaction matching a particular KeyID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ar/2/data/transactions/cache/natural/{ARCo,Mth,ARTrans}
+    intent: Get an accounts receivable transaction by natural key
+    question: Can I look up an AR transaction by company, month and transaction number?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/gl/2/data/transactions/cache
+    intent: List general ledger transactions
+    question: How do I pull all processed general ledger transactions?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/gl/2/data/transactions/cache/search/search
+    intent: Search general ledger transactions
+    question: How do I search GL transactions by account or date?
+  phrasing_ops: 12
+  slug: trimble-transactions-api
+- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
+  baseurl_source: declared
+  description: Retrieves user field records for finance-related sources.
+  name: Trimble User Fields Data API
+  phrasing_intents:
+  - id: GetFinanceUserFieldsData
+    intent: Read user field data for a source
+    question: What user fields are set on an AP invoice?
+  - id: PutFinanceUserFieldsData
+    intent: Update a user field on a source
+    question: How do I change a user field on an AP invoice?
+  phrasing_ops: 2
+  slug: trimble-user-fields-data-api
+- baseURL: https://tmm-api-local.fieldsystems.trimble.com:9638
+  baseurl_source: declared
+  description: The User Info API from Trimble, for user info.
+  name: Trimble User Info API
+  phrasing_intents:
+  - id: UserInfoController_GetUserInfoAsync
+    intent: Get my user information
+    question: What user information is stored for me in Mobile Manager?
+  phrasing_ops: 1
+  slug: trimble-user-info-api
+- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
+  baseurl_source: declared
+  description: Retrieves, creates, updates and deletes TruckMate vendor profiles. Vendor profiles can be viewed and maintained in the TruckMate Customer & Vendor Profiles application.
+  name: Trimble Vendors API
+  phrasing_intents:
+  - id: GetVendors
+    intent: List vendors
+    question: Which carriers are set up as vendors in TruckMate?
+  - id: PostVendors
+    intent: Create vendors
+    question: How do I add a new carrier as a vendor?
+  - id: GetVendor
+    intent: Get a vendor
+    question: What are the details of one vendor?
+  - id: PutVendors
+    intent: Update a vendor
+    question: How do I change a vendor's address or phone number?
+  - id: DeleteVendor
+    intent: Delete a vendor
+    question: How do I remove a vendor from TruckMate?
+  - id: VendorsGetAChargeCodes
+    intent: List a vendor's accessorial charges
+    question: What accessorial charges are set up for a vendor?
+  - id: VendorsPostAChargeCodes
+    intent: Add accessorial charges to a vendor
+    question: How do I add a new accessorial charge code to a vendor?
+  - id: VendorsDeleteAllVendorAChargeCodes
+    intent: Delete all accessorial charges from a vendor
+    question: How do I clear every accessorial charge code from a vendor?
+  phrasing_ops: 76
+  slug: trimble-vendors-api
+- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
+  baseurl_source: declared
+  description: The version endpoint allows the ART server version information to be retrieved. This will include the version number of the TruckMate ART Server (Windows Service) application.
+  name: Trimble Version API
+  phrasing_intents:
+  - id: GetVersion
+    intent: Get the ART server version
+    question: Which version of the ART server is running?
+  phrasing_ops: 1
+  slug: trimble-version-api
+- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
+  baseurl_source: declared
+  description: Retrieves identity of the user associated with the provided authorization method.
+  name: Trimble Whoami API
+  phrasing_intents:
+  - id: GetWhoAmI
+    intent: Get the authenticated user
+    question: Which user is my current authorization token authenticated as?
+  phrasing_ops: 1
+  slug: trimble-whoami-api
+- baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
+  baseurl_source: declared
+  description: The Work Orders API from Trimble, for work orders.
+  name: Trimble Work Orders API
+  phrasing_intents:
+  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/work_orders/cache
+    intent: List equipment maintenance work orders
+    question: What work orders exist in the equipment maintenance cache?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/em/2/data/work_orders/cache/search/search
+    intent: Search equipment maintenance work orders
+    question: How do I search equipment maintenance work orders by filter?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/work_orders/cache/{ryvitId_value}
+    intent: Get an equipment maintenance work order
+    question: What are the details of one equipment maintenance work order?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/work_orders/cache/__ryvitId/{ryvitId_value}
+    intent: Get an equipment maintenance work order by RyVit ID
+    question: Can I look up an equipment maintenance work order using its RyVit ID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/work_orders/cache/keyid/{KeyID}
+    intent: Get a cached EM work order by cache key
+    question: How do I get a Vista EM work order from the cache using its key ID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/em/2/data/work_orders/cache/natural/{EMCo,WorkOrder}
+    intent: Get a cached EM work order by company and number
+    question: How do I pull a cached equipment maintenance work order using its EM company and work order number?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/em/2/data/work_orders/actions/add
+    intent: Add an equipment maintenance work order
+    question: How do I create a new equipment maintenance work order?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/em/2/data/work_orders/actions/add_item
+    intent: Add an item to an equipment maintenance work order
+    question: How do I add a part or labor item to an existing equipment maintenance work order?
+  phrasing_ops: 19
+  slug: trimble-work-orders-api
 artifact_total: 598
 collections:
 - collection_type: open
@@ -10572,7 +10574,7 @@ scopes:
   summary_line: 6 scopes · authorizationCode/password
 score:
   band: exemplar
-  composite: 75.3
+  composite: 75.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -10587,9 +10589,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 66.3
+    base: 66.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.31
+    uncapped: 75.78
   coverage:
     artifact_dirs: 44
     catalog_earned: 87.3
@@ -10597,12 +10599,12 @@ score:
     catalog_gap: 27.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 66.0
     contract_governance: 76.5
-    contract_quality: 70.2
-    developer_ergonomics: 56.5
+    contract_quality: 71.2
+    developer_ergonomics: 57.6
     discoverability: 73.3
     operational_transparency: 59.5
   previous_composite: 75.3
@@ -10610,9 +10612,9 @@ score:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 49.7
+      callable: 78.8
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 2.3
       total: 396
     mcp: first-party
     skills: derived
@@ -10622,8 +10624,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 39.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

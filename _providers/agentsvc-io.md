@@ -16,13 +16,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-28'
+  score: 30.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Pay‑per‑call web services for AI agents via x402 protocol.
@@ -164,6 +166,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/agentsvc-io-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://agentsvc.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://agentsvc.io/.well-known/skills/index.json
 created: '2026-11-01'
 description: Agentsvc.io is a pay‑per‑call API marketplace that enables AI agents to purchase a wide range of web services on demand. It offers over 127 endpoints covering web scraping, content summarization, data extraction, citation, document conversion, compliance checks, crypto data, and more, all billed in USDC across multiple blockchains. The platform requires no account or API key, providing instant access via the x402 payment protocol.
 layout: provider
@@ -178,15 +188,15 @@ network: true
 overview: 'Agentsvc is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Marketplace, Payments, Web Services, and Agents.
 
 
-  Agentsvc''s developer surface includes sandbox, authentication, API reference, and 20 more developer resources.'
+  Agentsvc''s developer surface includes sandbox, authentication, API reference, and 22 more developer resources.'
 plans:
 - name: Agentsvc Plans Pricing
   plan_count: 1
   slug: agentsvc-io-plans-pricing
-random_paper: 2
+random_paper: 0
 score:
-  band: emerging
-  composite: 25.9
+  band: thin
+  composite: 27.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -195,22 +205,22 @@ score:
       mean: 19.5
       score: 25.8
       weight: 0.15
-    base: 24.97
+    base: 26.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.91
+    uncapped: 27.05
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 43.0
     catalog_earned_first_party: 8.0
     catalog_gap: 72.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 48.9
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 26.2
+    developer_ergonomics: 31.9
     discoverability: 81.7
     operational_transparency: 9.5
   needs_work:
@@ -229,13 +239,14 @@ score:
     regime: Payments
     regime_id: payments
     score: 25.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/agentsvc-io/agentsvc-io-2026-12-08T091856.png
 security:
 - kind: authentication
   name: Agentsvc Authentication

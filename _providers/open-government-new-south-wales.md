@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-28'
+  score: 28.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -64,36 +66,134 @@ apis:
   baseurl_source: declared
   description: The Browse API from Open Government, New South Wales — 5 operation(s) for browse.
   name: Open Government, New South Wales Browse API
+  phrasing_intents:
+  - id: getHbccheckregisterV1Browse
+    intent: Search the home building compensation register
+    question: How do I search the home building compensation register by name?
+  - id: getPharmacyregisterV1Browse
+    intent: Search the pharmacy register
+    question: How do I find a pharmacy by name or address?
+  - id: getPropertyregisterV1Browse
+    intent: Search the property register
+    question: How do I search the property register for a business?
+  - id: getSecurityregisterV1Browse
+    intent: Search the security register
+    question: How do I search the security register for a business?
+  - id: getTradesregisterV1Browse
+    intent: Search the trades register
+    question: How do I search the trades register for a trades business?
+  phrasing_ops: 5
   slug: open-government-new-south-wales-browse-api
 - baseURL: https://api.onegov.nsw.gov.au
   baseurl_source: declared
   description: The Details API from Open Government, New South Wales — 5 operation(s) for details.
   name: Open Government, New South Wales Details API
+  phrasing_intents:
+  - id: getHbccheckregisterV1Details
+    intent: Get home building insurance certificate details
+    question: What insurance certificate number and principal contractor does a home building licence have?
+  - id: getPharmacyregisterV1Details
+    intent: Get pharmacy licence details
+    question: What are the details of a pharmacy licence on the public register?
+  - id: getPropertyregisterV1Details
+    intent: Get property licence details
+    question: What are the details of a property licence on the public register?
+  - id: getSecurityregisterV1Details
+    intent: Get security licence details
+    question: What are the details of a security licence on the public register?
+  - id: getTradesregisterV1Details
+    intent: Get trades licence details
+    question: What are the details of a trades licence on the public register?
+  phrasing_ops: 5
   slug: open-government-new-south-wales-details-api
 - baseURL: https://api.onegov.nsw.gov.au
   baseurl_source: declared
   description: The FuelCheckRefData API from Open Government, New South Wales — 2 operation(s) for fuelcheckrefdata.
   name: Open Government, New South Wales Fuel Check Ref Data API
+  phrasing_intents:
+  - id: getFuelCheckRefDataV1FuelLovs
+    intent: Get NSW fuel reference data (v1)
+    question: Where do I get the reference lists for the NSW Fuel Check service?
+  - id: getFuelCheckRefDataV2FuelLovs
+    intent: Get fuel reference data for NSW and Tasmania (v2)
+    question: Can I get fuel reference data for both NSW and Tasmania?
+  phrasing_ops: 2
   slug: open-government-new-south-wales-fuelcheckrefdata-api
 - baseURL: https://api.onegov.nsw.gov.au
   baseurl_source: declared
   description: The FuelPriceCheck API from Open Government, New South Wales — 10 operation(s) for fuelpricecheck.
   name: Open Government, New South Wales Fuel Price Check API
+  phrasing_intents:
+  - id: postFuelPriceCheckV1FuelPricesLocation
+    intent: Get fuel prices for a suburb or postcode (v1)
+    question: What's the cheapest fuel price in a suburb for a brand?
+  - id: postFuelPriceCheckV2FuelPricesLocation
+    intent: Get fuel prices for a suburb or postcode (v2)
+    question: Can the v2 fuel price lookup return prices for Tasmania as well as NSW?
+  - id: postFuelPriceCheckV1FuelPricesNearby
+    intent: Get fuel prices within a radius (v1)
+    question: What's the cheapest fuel price within a radius of my location?
+  - id: postFuelPriceCheckV2FuelPricesNearby
+    intent: Get fuel prices within a radius (v2)
+    question: Can the v2 nearby fuel price lookup return prices for Tasmania?
+  - id: getFuelPriceCheckV1FuelPrices
+    intent: Get all current fuel prices
+    question: What is the current fuel price at every service station in NSW?
+  - id: getFuelPriceCheckV2FuelPrices
+    intent: Get all current fuel prices (v2)
+    question: Can the v2 all-current-fuel-prices endpoint return prices for Tasmania?
+  - id: getFuelPriceCheckV1FuelPricesNew
+    intent: Get new fuel prices since the last request (v1)
+    question: How do I get only the fuel prices submitted since my last v1 fuel price request?
+  - id: getFuelPriceCheckV2FuelPricesNew
+    intent: Get new fuel prices since the last request (v2)
+    question: Can the v2 new-prices endpoint return prices for Tasmania?
+  phrasing_ops: 10
   slug: open-government-new-south-wales-fuelpricecheck-api
 - baseURL: https://api.onegov.nsw.gov.au
   baseurl_source: declared
   description: The Pharmacyregister API from Open Government, New South Wales — 2 operation(s) for pharmacyregister.
   name: Open Government, New South Wales Pharmacyregister API
+  phrasing_intents:
+  - id: postPharmacyregisterV1LicenceSearchQuery
+    intent: Search pharmacy licences
+    question: How do I find registered pharmacy licences matching certain criteria?
+  - id: getPharmacyregisterV1LicenceSearchDetailsPharmacyByLicenceId
+    intent: Get a pharmacy licence
+    question: What details are on a specific pharmacy licence?
+  phrasing_ops: 2
   slug: open-government-new-south-wales-pharmacyregister-api
 - baseURL: https://api.onegov.nsw.gov.au
   baseurl_source: declared
   description: The Security API from Open Government, New South Wales — 1 operation(s) for security.
   name: Open Government, New South Wales Security API
+  phrasing_intents:
+  - id: OauthClientCredentialAccesstokenGet
+    intent: Get an access token with client credentials
+    question: How do I get an access token using only my client credentials?
+  phrasing_ops: 1
   slug: open-government-new-south-wales-security-api
 - baseURL: https://api.onegov.nsw.gov.au
   baseurl_source: declared
   description: The Verify API from Open Government, New South Wales — 5 operation(s) for verify.
   name: Open Government, New South Wales Verify API
+  phrasing_intents:
+  - id: getHbccheckregisterV1Verify
+    intent: Verify a home building licence
+    question: Can I check a home building contractor's licence number?
+  - id: getPharmacyregisterV1Verify
+    intent: Verify a pharmacy licence
+    question: Is a particular pharmacy licence still valid?
+  - id: getPropertyregisterV1Verify
+    intent: Verify a property licence
+    question: Can I confirm a property licence number?
+  - id: getSecurityregisterV1Verify
+    intent: Verify a security licence
+    question: Is a security licence number valid?
+  - id: getTradesregisterV1Verify
+    intent: Verify a trades licence
+    question: Can I confirm a trades licence number?
+  phrasing_ops: 5
   slug: open-government-new-south-wales-verify-api
 artifact_total: 17
 common:
@@ -279,7 +379,7 @@ plans:
 - name: Open Government, New South Wales Plans Pricing
   plan_count: 2
   slug: open-government-new-south-wales-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 3
   name: Open Government, New South Wales Rate Limits
@@ -299,7 +399,7 @@ rules:
   slug: open-government-new-south-wales-rules
 score:
   band: strong
-  composite: 55.7
+  composite: 55.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -314,9 +414,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.8
+    base: 53.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.66
+    uncapped: 55.36
   coverage:
     artifact_dirs: 35
     catalog_earned: 65.8
@@ -324,12 +424,12 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 53.2
     contract_governance: 35.6
     contract_quality: 48.8
-    developer_ergonomics: 63.7
+    developer_ergonomics: 62.2
     discoverability: 71.4
     operational_transparency: 52.4
   jurisdiction:
@@ -356,8 +456,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

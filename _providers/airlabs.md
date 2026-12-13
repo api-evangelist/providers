@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -158,7 +160,7 @@ apis:
   description: Autocomplete and search
   name: Airlabs Suggest API
   slug: airlabs-suggest-api
-artifact_total: 54
+artifact_total: 67
 collections:
 - collection_type: open
   name: AirLabs Aviation Data Airlines API
@@ -197,6 +199,82 @@ collections:
   name: AirLabs Aviation Data Airlines Suggest API
   slug: open-airlabs-suggest-api
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.airlabs.co/terms-of-service
+- group: design
+  href: https://artifacts.apis.io/airlabs/rules/airlabs-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/airlabs-rules.yml
+- group: design
+  href: https://artifacts.apis.io/airlabs/rules/airlabs-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/airlabs-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/airlabs/json-ld/airlabs-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/airlabs-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/airlabs/vocabulary/airlabs-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/airlabs-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/airlabs/data-model/airlabs-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/airlabs-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/airlabs/errors/airlabs-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/airlabs-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/airlabs/conformance/airlabs-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/airlabs-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/airlabs/overlays/airlabs-airlines-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/airlabs-airlines-api-certification-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/airlabs/hosts/airlabs-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/airlabs-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/airlabs/vendors/airlabs-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/airlabs-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/airlabs/packages/airlabs-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/airlabs-packages.yml
+- group: build
+  href: https://artifacts.apis.io/airlabs/packages/airlabs-packages.yml
+  title: ''
+  type: Packages
+  url: packages/airlabs-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://airlabs.statuspage.io/
+- group: start
+  title: ''
+  type: Login
+  url: https://www.airlabs.co/signin
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/airlabs-co
 - group: operate
   href: https://artifacts.apis.io/airlabs/rate-limits/rate-limits.yml
   title: ''
@@ -211,6 +289,10 @@ common:
   title: ''
   type: Blog
   url: https://www.airlabs.co/blog/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://airlabs.co/docs
 - group: company
   title: ''
   type: Website
@@ -246,21 +328,29 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://airlabs.co/privacy-policy
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://airlabs.co/terms
-- group: operate
-  title: ''
-  type: Status
-  url: https://airlabs.co/status
 - group: other
   href: https://artifacts.apis.io/airlabs/privacy/airlabs-privacy-policy.yml
   title: ''
   type: DataProcessing
   url: privacy/airlabs-privacy-policy.yml
+- group: company
+  title: ''
+  type: Blog
+  url: https://airlabs.co/blog/
+- group: company
+  title: ''
+  type: Website
+  url: https://airlabs.co/
+coverage:
+  checked: '2026-12-06'
+  detail: Documentation pages are rendered via JavaScript and provide no machine‑readable OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://airlabs.co/docs/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-06-13'
-description: Aviation data REST API providing real-time flight status, schedules, routes, airports, airlines, aircraft data, and delays from 250+ airlines and 3,500+ airports worldwide. Built by Data Products LTD, the platform covers approximately 7,300 active flights at any given time.
+description: Aviation data REST API delivering comprehensive, real‑time flight information, schedules, routes, airport details, airline data, aircraft specifications, and delay notifications. The service aggregates data from over 250 airlines and more than 3,500 airports worldwide, providing coverage of roughly 7,300 active flights at any moment. Designed for developers, businesses, and aviation enthusiasts, Airlabs offers fast, reliable JSON, XML, and CSV responses via a simple API key, enabling seamless integration of live tracking, historical data, and analytics into applications and services.
 examples:
 - key_count: 2
   name: Airlines Response
@@ -287,6 +377,39 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/airlabs.png
 json_schemas:
+- name: AirlinesResponse
+  property_count: 2
+  slug: airlabs-airlines-response
+- name: AirportsResponse
+  property_count: 2
+  slug: airlabs-airports-response
+- name: CitiesResponse
+  property_count: 2
+  slug: airlabs-cities-response
+- name: DelaysResponse
+  property_count: 2
+  slug: airlabs-delays-response
+- name: FleetsResponse
+  property_count: 2
+  slug: airlabs-fleets-response
+- name: FlightResponse
+  property_count: 2
+  slug: airlabs-flight-response
+- name: FlightsResponse
+  property_count: 2
+  slug: airlabs-flights-response
+- name: NearbyResponse
+  property_count: 2
+  slug: airlabs-nearby-response
+- name: RoutesResponse
+  property_count: 2
+  slug: airlabs-routes-response
+- name: SchedulesResponse
+  property_count: 2
+  slug: airlabs-schedules-response
+- name: SuggestEnvelope
+  property_count: 2
+  slug: airlabs-suggest-envelope
 - name: Airline
   property_count: 14
   slug: airline
@@ -306,6 +429,10 @@ json_schemas:
   property_count: 34
   slug: schedule
 jsonld:
+- class_count: 24
+  name: Airlabs Context
+  property_count: 102
+  slug: airlabs-context
 - class_count: 0
   name: context Context
   property_count: 36
@@ -318,17 +445,17 @@ network: true
 overview: 'Airlabs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Airlines API, Airports API, Alert API, and 20 more. Tagged areas include Aviation, Flights, Airlines, Airports, and Flight Tracking.
 
 
-  The Airlabs catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Airlabs catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Airlabs'' developer surface includes engineering blog, authentication, documentation, status page, and 10 more developer resources.'
+  Airlabs'' developer surface includes engineering blog, authentication, documentation, and 28 more developer resources.'
 plans:
 - name: Plans
   plan_count: 4
   slug: plans
 random_paper: 6
 rate_limits:
-- limit_count: 0
+- limit_count: 4
   name: Rate Limits
   slug: rate-limits
 rules:
@@ -343,9 +470,21 @@ rules:
     info: 1
     warn: 4
   slug: airlabs-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 115
+  extends:
+  - spectral:oas
+  name: Airlabs API Rules
+  rule_count: 74
+  severity_counts:
+    error: 72
+    hint: 0
+    info: 1
+    warn: 1
+  slug: airlabs-rules
 score:
-  band: thin
-  composite: 31.0
+  band: developing
+  composite: 42.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -354,41 +493,43 @@ score:
       mean: 15.1
       score: 14.7
       weight: 0.15
-    base: 31.02
+    base: 42.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.96
+    uncapped: 42.66
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 51.3
+    artifact_dirs: 30
+    catalog_earned: 65.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 63.8
+    catalog_gap: 49.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 11.7
   facets:
-    access_clarity: 19.1
-    contract_governance: 9.8
-    contract_quality: 58.6
-    developer_ergonomics: 23.8
+    access_clarity: 29.8
+    contract_governance: 22.0
+    contract_quality: 64.8
+    developer_ergonomics: 39.5
     discoverability: 66.1
-    operational_transparency: 0.0
+    operational_transparency: 26.2
   previous_composite: 31.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 12
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -412,5 +553,11 @@ tags:
 - Flight Tracking
 - Flight Status
 - Real-Time Data
+- Cities
+- Data
+- Geography
+- Location
+- Reference Data
+- Travel
 website: https://www.airlabs.co/
 ---

@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-28'
+  score: 33.4
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://transaction-tax.api.in.commenda.io
@@ -165,6 +167,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/commenda-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.commenda.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.commenda.io/.well-known/skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://integrations.docs.commenda.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://integrations.docs.commenda.io/.well-known/skills/index.json
 coverage:
   checked: '2026-10-20'
   detail: The documentation site loads content via JavaScript and provides no machine‑readable OpenAPI spec.
@@ -211,8 +229,8 @@ overview: 'Commenda is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Commenda catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Commenda''s developer surface includes getting-started guide, changelog, documentation, API reference, engineering blog, and 20 more developer resources.'
-random_paper: 4
+  Commenda''s developer surface includes getting-started guide, changelog, documentation, API reference, engineering blog, and 24 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -228,7 +246,7 @@ rules:
   slug: commenda-rules
 score:
   band: thin
-  composite: 34.6
+  composite: 35.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -237,9 +255,9 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 34.24
+    base: 35.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.57
+    uncapped: 35.67
   coverage:
     artifact_dirs: 23
     catalog_earned: 62.8
@@ -247,12 +265,12 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
     contract_quality: 30.1
-    developer_ergonomics: 31.0
+    developer_ergonomics: 36.5
     discoverability: 73.2
     operational_transparency: 19.0
   jurisdiction:
@@ -281,8 +299,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -46,19 +48,41 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.4
-  scored_at: '2026-11-28'
+  score: 37.8
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.getdietly.com
   baseurl_source: declared
   description: Read-only nutrition data from a worldwide catalog. Public reads work without a key at 30 requests/minute per IP; send a Bearer key for account-level paid limits.
   name: DietlyAPI Foods API
+  phrasing_intents:
+  - id: searchFoods
+    intent: Search foods by name or brand
+    question: How do I find a food by its name or brand across the catalog?
+  - id: getFood
+    intent: Get a food by ID
+    question: How do I look up one food's full nutrition facts by its ID?
+  - id: barcodeLookup
+    intent: Look up a food by barcode
+    question: How do I find a food from its EAN-13 or UPC-A barcode?
+  - id: popularFoods
+    intent: List popular foods
+    question: Which foods are trending right now?
+  - id: listCategories
+    intent: List food categories
+    question: What food categories are available to browse?
+  phrasing_ops: 5
   slug: dietlyapi-foods-api
 - baseURL: https://api.getdietly.com
   baseurl_source: declared
   description: Service health.
   name: DietlyAPI Meta API
+  phrasing_intents:
+  - id: health
+    intent: Check service health
+    question: Is the Dietly API up and responding?
+  phrasing_ops: 1
   slug: dietlyapi-meta-api
 artifact_total: 12
 common:
@@ -211,7 +235,7 @@ plans:
 - name: DietlyAPI Price Estimates
   plan_count: 0
   slug: dietlyapi-price-estimates
-random_paper: 3
+random_paper: 13
 rate_limits:
 - limit_count: 4
   name: DietlyAPI Rate Limits
@@ -231,7 +255,7 @@ rules:
   slug: dietlyapi-rules
 score:
   band: strong
-  composite: 57.1
+  composite: 56.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -240,9 +264,9 @@ score:
       mean: 12.1
       score: 14.8
       weight: 0.15
-    base: 56.74
+    base: 56.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.14
+    uncapped: 56.82
   coverage:
     artifact_dirs: 29
     catalog_earned: 65.5
@@ -250,12 +274,12 @@ score:
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 54.0
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 67.9
     operational_transparency: 57.1
   previous_composite: 57.1
@@ -274,8 +298,8 @@ score:
     regime: Health
     regime_id: health
     score: 14.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

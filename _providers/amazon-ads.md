@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,7 +32,8 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.2
-  scored_at: '2026-11-28'
+  score: 18.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -49,13 +51,8 @@ agentic_access:
   operation_count: 8
   slug: amazon-ads-agentic-access
   summary_line: 8 operations · 6 acting
-api_count: 9
+api_count: 8
 apis:
-- baseURL: https://awscli.amazonaws.com
-  baseurl_source: spec
-  description: Advertising API for Amazon Ads platform
-  name: Amazon Ads API
-  slug: amazon-ads-api
 - baseURL: https://awscli.amazonaws.com
   baseurl_source: declared
   description: The Activategiftcard API from Amazon Ads — 1 operation(s) for activategiftcard.
@@ -96,7 +93,7 @@ apis:
   description: The Install API from Amazon Ads — 1 operation(s) for install.
   name: Amazon Ads Install API
   slug: amazon-ads-install-api
-artifact_total: 23
+artifact_total: 22
 common:
 - group: agent
   href: https://artifacts.apis.io/amazon-ads/agentic-access/amazon-ads-agentic-access.yml
@@ -167,6 +164,7 @@ common:
   type: TermsOfService
   url: https://developer.amazon.com/terms-and-agreements
 - group: start
+  href: https://advertising.amazon.com/register
   title: ''
   type: SignUp
   url: https://advertising.amazon.com/register?ref_=a20m_us_gw_df_z1_rgstr
@@ -179,6 +177,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/AmazonAppDev
 - group: operate
+  href: https://advertising.amazon.com/resources/whats-new/unboxed-2025-creative-agent
   title: ''
   type: ChangeLog
   url: https://advertising.amazon.com/resources/whats-new/unboxed-2025-creative-agent?ref_=a20m_us_wn_ftrd3_btn_111125_wn_ca
@@ -265,14 +264,14 @@ modified: '2026-10-14'
 name: Amazon Ads
 nav: Providers
 network: true
-overview: 'Amazon Ads is listed with 9 APIs on the [APIs.io](https://apis.io/) network, including Activategiftcard API, Activationstatuscheck API, and 7 more. Tagged areas include Advertising, Marketing, Amazon, Technology, and Software-as-a-Service.
+overview: 'Amazon Ads is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including Activategiftcard API, Activationstatuscheck API, Amazon Ads API, and 5 more. Tagged areas include Advertising, Marketing, Amazon, Technology, and Software-as-a-Service.
 
 
   The Amazon Ads catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Amazon Ads'' developer surface includes authentication, signup flow, changelog, getting-started guide, documentation, and 21 more developer resources.'
-random_paper: 15
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -288,7 +287,7 @@ rules:
   slug: amazon-ads-rules
 score:
   band: thin
-  composite: 35.6
+  composite: 36.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -303,23 +302,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.63
+    base: 35.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.63
+    uncapped: 36.42
   coverage:
     artifact_dirs: 22
-    catalog_earned: 60.8
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 54.3
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.8
   facets:
     access_clarity: 27.7
     contract_governance: 35.6
-    contract_quality: 29.2
-    developer_ergonomics: 33.3
-    discoverability: 71.4
+    contract_quality: 29.3
+    developer_ergonomics: 32.6
+    discoverability: 80.4
     operational_transparency: 28.6
   previous_composite: 35.6
   provenance:
@@ -337,8 +336,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

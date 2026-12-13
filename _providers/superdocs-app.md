@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: documented
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 47.6
-  scored_at: '2026-11-28'
+  score: 46.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 2
@@ -146,8 +148,13 @@ apis:
   description: The .well Known API from superdocs-app — 9 operation(s) for .well known.
   name: superdocs-app .well Known API
   slug: superdocs-app-well-known-api
-artifact_total: 55
+artifact_total: 54
 common:
+- group: other
+  href: https://artifacts.apis.io/superdocs-app/capabilities/superdocs-app-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/superdocs-app-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/superdocs-app/agentic-access/superdocs-app-agentic-access.yml
   title: ''
@@ -276,6 +283,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/superdocs-app-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://typebar.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.typebar.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.typebar.ai/.well-known/skills/index.json
 created: '2026-10-31'
 description: Typebar (formerly SuperDocs) provides an AI‑powered document editing platform that lets developers integrate document creation, editing, search and management via a REST API, MCP, or web editor. The service supports multi‑tenant and organization‑scoped operations, offering universal document AI backend (v2) with features like versioned editing, AI‑assisted suggestions, and secure access. It targets individuals and teams building AI‑driven applications that need to manipulate documents programmatically.
 finops:
@@ -391,12 +410,12 @@ overview: 'superdocs-app publishes 1 API contract, indexed on the [APIs.io](http
   The superdocs-app catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  superdocs-app''s developer surface includes authentication, getting-started guide, documentation, API reference, pricing, and 22 more developer resources.'
+  superdocs-app''s developer surface includes authentication, getting-started guide, documentation, API reference, pricing, and 26 more developer resources.'
 plans:
 - name: superdocs-app Plans Pricing
   plan_count: 4
   slug: superdocs-app-plans-pricing
-random_paper: 24
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: superdocs-app Rate Limits
@@ -414,21 +433,16 @@ rules:
     info: 9
     warn: 7
   slug: superdocs-app-rules
-scopes:
-- name: superdocs-app Scopes
-  scope_count: 0
-  slug: superdocs-app-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 50.8
+  composite: 50.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 17.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -436,22 +450,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.81
+    base: 50.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.79
+    uncapped: 50.49
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 66.0
     contract_governance: 22.0
     contract_quality: 69.9
-    developer_ergonomics: 40.5
+    developer_ergonomics: 45.8
     discoverability: 83.9
     operational_transparency: 0.0
   needs_work:
@@ -475,9 +489,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

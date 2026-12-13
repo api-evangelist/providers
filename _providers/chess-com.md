@@ -1,9 +1,9 @@
 ---
 access_model:
   confidence: low
-  label: Freemium
+  label: Paid
   onboarding: unknown
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,16 +33,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-11-28'
+  score: 39.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -140,6 +142,89 @@ collections:
   name: Chess.com Published Data Clubs Tournaments API
   slug: open-chess-com-tournaments-api
 common:
+- group: design
+  href: https://artifacts.apis.io/chess-com/rules/chess-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/chess-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/chess-com/rules/chess-com-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/chess-com-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/chess-com/data-model/chess-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/chess-com-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/chess-com/security/chess-com-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/chess-com-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/chess-com/errors/chess-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/chess-com-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/chess-com/conformance/chess-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/chess-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/chess-com/llms/chess-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/chess-com-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/chess-com/well-known/chess-com-support-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/chess-com-support-security.txt
+- group: auth
+  href: https://artifacts.apis.io/chess-com/well-known/chess-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/chess-com-security.txt
+- group: auth
+  href: https://artifacts.apis.io/chess-com/well-known/chess-com-chess-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/chess-com-chess-security.txt
+- group: agent
+  href: https://artifacts.apis.io/chess-com/well-known/chess-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/chess-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/chess-com/hosts/chess-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/chess-com-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/chess-com/integrations/chess-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/chess-com-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/chess-com/vendors/chess-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/chess-com-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/chess-com/packages/chess-com-packages.yml
+  title: ''
+  type: Packages
+  url: packages/chess-com-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.chess.com/register?returnUrl=https://www.chess.com/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.chess.com/member/news
 - group: other
   href: https://artifacts.apis.io/chess-com/capabilities/chess-com-capability-edges.yml
   title: ''
@@ -356,12 +441,12 @@ overview: 'Chess.com publishes 1 API contract, indexed on the [APIs.io](https://
   The Chess.com catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Chess.com''s developer surface includes developer portal, documentation, pricing, engineering blog, YouTube channel, support, and 32 more developer resources.'
+  Chess.com''s developer surface includes signup flow, developer portal, documentation, pricing, engineering blog, YouTube channel, support, and 48 more developer resources.'
 plans:
 - name: Chess.com Plans Pricing
-  plan_count: 5
+  plan_count: 4
   slug: chess-com-plans-pricing
-random_paper: 14
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Chess.com Rate Limits
@@ -392,50 +477,52 @@ rules:
   slug: chess-com-rules
 score:
   band: developing
-  composite: 44.0
+  composite: 53.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.92
+      contribution: 1.8
       facet: regulatory
       mean: 18.4
-      score: 24.5
+      score: 30.4
       weight: 0.15
-    base: 43.09
+    base: 51.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.0
+    uncapped: 53.16
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 58.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 57.0
+    artifact_dirs: 39
+    catalog_earned: 67.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.2
   facets:
-    access_clarity: 46.8
-    contract_governance: 27.3
+    access_clarity: 76.6
+    contract_governance: 31.8
     contract_quality: 57.2
-    developer_ergonomics: 42.9
-    discoverability: 57.1
+    developer_ergonomics: 41.9
+    discoverability: 76.8
     operational_transparency: 14.3
   previous_composite: 44.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 10
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

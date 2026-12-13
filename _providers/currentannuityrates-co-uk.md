@@ -37,6 +37,11 @@ apis:
   slug: currentannuityrates-co-uk-mcp-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/currentannuityrates-co-uk/capabilities/currentannuityrates-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/currentannuityrates-co-uk-capability-edges.yml
 - group: agent
   title: ''
   type: MCPServer
@@ -184,12 +189,12 @@ overview: 'Current Annuity Rates publishes 1 API contract, indexed on the [APIs.
   The Current Annuity Rates catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Current Annuity Rates'' developer surface includes authentication, support, and 25 more developer resources.'
+  Current Annuity Rates'' developer surface includes authentication, support, and 26 more developer resources.'
 plans:
 - name: Current Annuity Rates Plans Pricing
   plan_count: 0
   slug: currentannuityrates-co-uk-plans-pricing
-random_paper: 14
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Current Annuity Rates Rate Limits

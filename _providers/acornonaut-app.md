@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Open access
-  onboarding: open
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
-  public: true
+  public: false
   source:
   - plans
   - authentication
@@ -16,13 +16,13 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.3
-  scored_at: '2026-11-28'
+  score: 35.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -71,8 +72,13 @@ apis:
   description: The Playlists API from acornonaut-app — 3 operation(s) for playlists.
   name: acornonaut-app Playlists API
   slug: acornonaut-app-playlists-api
-artifact_total: 14
+artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/acornonaut-app/capabilities/acornonaut-app-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/acornonaut-app-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/acornonaut-app/mcp/acornonaut-app-hosted-mcp.yml
   title: ''
@@ -232,12 +238,12 @@ overview: 'acornonaut-app publishes 1 API contract, indexed on the [APIs.io](htt
   The acornonaut-app catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  acornonaut-app''s developer surface includes authentication, documentation, getting-started guide, pricing, signup flow, support, and 22 more developer resources.'
+  acornonaut-app''s developer surface includes authentication, documentation, getting-started guide, pricing, signup flow, support, and 23 more developer resources.'
 plans:
 - name: acornonaut-app Plans Pricing
   plan_count: 3
   slug: acornonaut-app-plans-pricing
-random_paper: 18
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: acornonaut-app Rate Limits
@@ -255,21 +261,16 @@ rules:
     info: 1
     warn: 1
   slug: acornonaut-app-rules
-scopes:
-- name: acornonaut-app Scopes
-  scope_count: 0
-  slug: acornonaut-app-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 49.1
+  composite: 47.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.2
+      contribution: -0.16
       facet: regulatory
       mean: 18.4
-      score: 26.4
+      score: 17.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -277,22 +278,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.59
+    base: 48.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.09
+    uncapped: 47.52
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 40
     catalog_earned: 63.8
     catalog_earned_first_party: 12.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 70.2
     contract_governance: 22.0
     contract_quality: 57.3
-    developer_ergonomics: 44.5
+    developer_ergonomics: 43.5
     discoverability: 68.3
     operational_transparency: 14.3
   needs_work:
@@ -317,9 +318,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

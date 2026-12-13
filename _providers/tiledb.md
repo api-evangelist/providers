@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,104 +45,448 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.8
-  scored_at: '2026-11-28'
+  score: 33.9
+  scored_at: '2026-12-12'
 api_count: 4
 apis:
 - baseURL: https://api.tiledb.com/v1
   baseurl_source: declared
   description: The array API from TileDB — 29 operation(s) for array.
   name: TileDB Array API
+  phrasing_intents:
+  - id: getAllArrayMetadata
+    intent: List all arrays I can access
+    question: Which TileDB arrays do I have access to across my namespaces?
+  - id: getArraysInNamespace
+    intent: List arrays in a namespace
+    question: What arrays exist in a given namespace?
+  - id: deleteArray
+    intent: Delete an array
+    question: How do I delete a TileDB array?
+  - id: getArray
+    intent: Get an array's schema
+    question: How do I fetch the schema of a TileDB array by its URI?
+  - id: createArray
+    intent: Create a TileDB array
+    question: How do I create a new TileDB array with a schema?
+  - id: arrayActivityLog
+    intent: Get an array's activity log
+    question: What actions have been taken on a TileDB array?
+  - id: getActivityLogById
+    intent: Get one array activity log entry
+    question: How do I look up a single action recorded on an array?
+  - id: deregisterArray
+    intent: Deregister an array
+    question: How do I deregister an array so it's no longer managed?
+  phrasing_ops: 34
   slug: tiledb-array-api
 - baseURL: https://api.tiledb.com/v1
   baseurl_source: declared
   description: The array_tasks API from TileDB — 1 operation(s) for array_tasks.
   name: TileDB Array Tasks API
+  phrasing_intents:
+  - id: getArrayTasksSidebar
+    intent: Get the array tasks sidebar
+    question: What array tasks have been created recently?
+  phrasing_ops: 1
   slug: tiledb-array-tasks-api
 - baseURL: https://api.tiledb.com/v1
   baseurl_source: declared
   description: The assets API from TileDB — 3 operation(s) for assets.
   name: TileDB Assets API
+  phrasing_intents:
+  - id: listAssets
+    intent: List assets in a namespace
+    question: Which assets are stored in my namespace?
+  - id: listPublicAssets
+    intent: List public assets
+    question: What public assets are available to everyone?
+  - id: changeAssetCredentials
+    intent: Rotate credentials on assets
+    question: How do I rotate the access credentials on several assets at once?
+  phrasing_ops: 3
   slug: tiledb-assets-api
 - baseURL: https://api.tiledb.com/v1
   baseurl_source: declared
   description: The favorites API from TileDB — 12 operation(s) for favorites.
   name: TileDB Favorites API
+  phrasing_intents:
+  - id: listArrayFavorites
+    intent: List my favorite arrays
+    question: Which arrays have I marked as favorites?
+  - id: listArrayFavoritesUUIDs
+    intent: List favorite array UUIDs
+    question: What UUIDs do my favorite arrays have?
+  - id: getArrayFavorite
+    intent: Check if an array is a favorite
+    question: Is a particular array already in my favorites?
+  - id: addArrayFavorite
+    intent: Favorite an array
+    question: How do I add an array to my favorites?
+  - id: deleteArrayFavorite
+    intent: Remove an array from favorites
+    question: How do I unfavorite an array?
+  - id: listNotebookFavorites
+    intent: List my favorite notebooks
+    question: Which notebooks have I favorited?
+  - id: listNotebookFavoritesUUIDs
+    intent: List favorite notebook UUIDs
+    question: What UUIDs do my favorite notebooks have?
+  - id: getNotebookFavorite
+    intent: Check if a notebook is a favorite
+    question: Is a particular notebook already in my favorites?
+  phrasing_ops: 20
   slug: tiledb-favorites-api
 - baseURL: https://api.tiledb.com/v1
   baseurl_source: declared
   description: The files API from TileDB — 4 operation(s) for files.
   name: TileDB Files API
+  phrasing_intents:
+  - id: HandleCreateFile
+    intent: Create a TileDB file from a storage URI
+    question: How do I create a TileDB file from an existing storage URI in a namespace?
+  - id: HandleUploadFile
+    intent: Upload a file to a namespace as a TileDB file
+    question: How do I upload a local file into a namespace as a TileDB file?
+  - id: HandleExportFile
+    intent: Export a TileDB file back to its original format
+    question: How do I export a TileDB file back to its original file format?
+  - id: postFilesByNamespaceByArrayUpload
+    intent: Upload a file and wrap it as an array
+    question: How do I upload a file and turn it into a TileDB array?
+  phrasing_ops: 4
   slug: tiledb-files-api
 - baseURL: https://api.tiledb.com/v1
   baseurl_source: declared
   description: The groups API from TileDB — 17 operation(s) for groups.
   name: TileDB Groups API
+  phrasing_intents:
+  - id: getGroupsBrowserOwnedFilters
+    intent: Get filters for my owned groups
+    question: What filters are available for the groups browser when I'm looking at my own groups?
+  - id: listOwnedGroups
+    intent: List my owned groups
+    question: Which groups do I own?
+  - id: getGroupsBrowserSharedFilters
+    intent: Get filters for groups shared with me
+    question: What filters are available for the groups browser when I'm looking at shared groups?
+  - id: listSharedGroups
+    intent: List groups shared with me
+    question: Which groups have been shared with me?
+  - id: getGroupsBrowserPublicFilters
+    intent: Get filters for public groups
+    question: What filters are available for the public groups browser?
+  - id: listPublicGroups
+    intent: List public groups
+    question: Which public groups are available?
+  - id: getGroupsByGroupNamespaceByGroupNameContentsFilters
+    intent: Get filters for a group's contents
+    question: What filters are available when browsing the contents of a group?
+  - id: changeGroupContents
+    intent: Add or remove members from a group
+    question: How do I add arrays to a group?
+  phrasing_ops: 25
   slug: tiledb-groups-api
 - baseURL: https://api.tiledb.com/v1
   baseurl_source: declared
   description: The invitation API from TileDB — 10 operation(s) for invitation.
   name: TileDB Invitation API
+  phrasing_intents:
+  - id: fetchInvitations
+    intent: List pending invitations
+    question: Which array sharing invitations are still pending?
+  - id: acceptInvitation
+    intent: Accept an invitation
+    question: How do I accept an array sharing invitation?
+  - id: cancelShareArrayByInvite
+    intent: Cancel an array share invitation
+    question: Can I withdraw an invitation to share an array?
+  - id: cancelShareGroupByInvite
+    intent: Cancel a group share invitation
+    question: Can I cancel an invitation to share a group?
+  - id: cancelJoinOrganization
+    intent: Cancel a join organization invitation
+    question: Can I withdraw an invitation to join an organization?
+  - id: shareArrayByInvite
+    intent: Invite others to share an array
+    question: How do I invite someone to share an array?
+  - id: shareGroupByInvite
+    intent: Invite someone to share a group
+    question: How do I invite a teammate to share a group?
+  - id: joinOrganization
+    intent: Invite someone to join an organization
+    question: How do I invite a user to join my organization?
+  phrasing_ops: 10
   slug: tiledb-invitation-api
 - baseURL: https://api.tiledb.com/v1
   baseurl_source: declared
   description: The notebook API from TileDB — 5 operation(s) for notebook.
   name: TileDB Notebook API
+  phrasing_intents:
+  - id: getNotebookServerStatus
+    intent: Check a notebook server's status
+    question: Is my notebook server up and running?
+  - id: shutdownNotebookServer
+    intent: Shut down a notebook server
+    question: How do I shut down a notebook server?
+  - id: updateNotebookName
+    intent: Rename a notebook and move its S3 object
+    question: How do I rename a notebook and move its S3 object to a new location?
+  - id: HandleCopyNotebook
+    intent: Copy a notebook to a new location
+    question: How do I copy a notebook to a different namespace?
+  - id: HandleUploadNotebook
+    intent: Upload a notebook to a namespace
+    question: How do I upload a notebook file to a namespace?
+  phrasing_ops: 5
   slug: tiledb-notebook-api
 - baseURL: https://api.tiledb.com/v1
   baseurl_source: declared
   description: The notebooks API from TileDB — 3 operation(s) for notebooks.
   name: TileDB Notebooks API
+  phrasing_intents:
+  - id: getNotebooksByNamespaceByArrayEndTimestamps
+    intent: List notebook fragment end timestamps
+    question: When did the fragments of my notebook array end?
+  - id: postNotebooksByNamespaceByArrayPrune
+    intent: Prune fragments of a notebook array
+    question: How do I clean up old fragments from a notebook array?
+  - id: HandleUploadNotebook
+    intent: Upload a notebook into an array
+    question: How do I upload a Jupyter notebook into a TileDB array?
+  phrasing_ops: 3
   slug: tiledb-notebooks-api
 - baseURL: https://api.tiledb.com/v1
   baseurl_source: declared
   description: The organization API from TileDB — 13 operation(s) for organization.
   name: TileDB Organization API
+  phrasing_intents:
+  - id: checkAWSAccessCredentials
+    intent: Check AWS access credentials for a namespace
+    question: How do I verify that AWS access keys are set for my namespace?
+  - id: addAWSAccessCredentials
+    intent: Add AWS access credentials to a namespace
+    question: How do I add an AWS access key to a namespace?
+  - id: checkAWSAccessCredentialsByName
+    intent: Check AWS access credentials by name
+    question: How do I check one AWS credential by name?
+  - id: updateAWSAccessCredentials
+    intent: Update AWS access credentials
+    question: How do I rotate the secret key on an AWS credential?
+  - id: deleteAWSAccessCredentials
+    intent: Delete AWS access credentials
+    question: How do I delete an AWS credential from a namespace?
+  - id: createOrganization
+    intent: Create an organization
+    question: How do I create a new organization?
+  - id: getAllOrganizations
+    intent: List organizations I belong to
+    question: Which organizations am I a member of?
+  - id: getOrganization
+    intent: Get an organization
+    question: How do I look up one organization by name or ID?
+  phrasing_ops: 25
   slug: tiledb-organization-api
 - baseURL: https://api.tiledb.com/v1
   baseurl_source: declared
   description: The query API from TileDB — 5 operation(s) for query.
   name: TileDB Query API
+  phrasing_intents:
+  - id: submitQuery
+    intent: Submit a query to an array
+    question: How do I send a query to run against a TileDB array?
+  - id: submitQueryJson
+    intent: Submit a query and get JSON results
+    question: Can I submit a query and get the results back as JSON?
+  - id: getFile
+    intent: Download an array's query results as a file
+    question: Can I download the raw bytes of an array's query results?
+  - id: finalizeQuery
+    intent: Finalize an array query
+    question: How do I finalize a query I've already submitted?
+  - id: getEstResultSizes
+    intent: Estimate the size of a query's results
+    question: How big will the results of my query be before I run it?
+  phrasing_ops: 5
   slug: tiledb-query-api
 - baseURL: https://api.tiledb.com/v1
   baseurl_source: declared
   description: The registered_task_graphs API from TileDB — 2 operation(s) for registered_task_graphs.
   name: TileDB Registered Task Graphs API
+  phrasing_intents:
+  - id: getRegisteredTaskGraph
+    intent: Get a registered task graph
+    question: What does a registered task graph contain?
+  - id: registerRegisteredTaskGraph
+    intent: Register a task graph
+    question: How do I register a reusable task graph?
+  - id: updateRegisteredTaskGraph
+    intent: Update a registered task graph
+    question: Can I change the nodes of an existing registered task graph?
+  - id: deleteRegisteredTaskGraph
+    intent: Delete a registered task graph
+    question: How do I delete a registered task graph?
+  - id: getRegisteredTaskGraphSharingPolicies
+    intent: Get sharing policies for a task graph
+    question: Who has access to a registered task graph?
+  - id: shareRegisteredTaskGraph
+    intent: Share a registered task graph
+    question: How do I share a registered task graph with another namespace?
+  phrasing_ops: 6
   slug: tiledb-registered-task-graphs-api
 - baseURL: https://api.tiledb.com/v1
   baseurl_source: declared
   description: The sql API from TileDB — 1 operation(s) for sql.
   name: TileDB Sql API
+  phrasing_intents:
+  - id: runSQL
+    intent: Run a SQL query in a namespace
+    question: How do I run a SQL query against a TileDB array?
+  phrasing_ops: 1
   slug: tiledb-sql-api
 - baseURL: https://api.tiledb.com/v1
   baseurl_source: declared
   description: The stats API from TileDB — 1 operation(s) for stats.
   name: TileDB Stats API
+  phrasing_intents:
+  - id: getTiledbStats
+    intent: Get libtiledb statistics
+    question: What are the current libtiledb stats for my storage?
+  phrasing_ops: 1
   slug: tiledb-stats-api
 - baseURL: https://api.tiledb.com/v1
   baseurl_source: declared
   description: The task_graph_logs API from TileDB — 8 operation(s) for task_graph_logs.
   name: TileDB Task Graph Logs API
+  phrasing_intents:
+  - id: createTaskGraphLog
+    intent: Create a task graph execution log
+    question: How do I record a task graph execution in a namespace?
+  - id: listTaskGraphLogs
+    intent: List task graph execution logs
+    question: Which task graph executions ran in my namespace?
+  - id: getTaskGraphLog
+    intent: Get a task graph execution log
+    question: What status and cost did a specific task graph execution report?
+  - id: updateTaskGraphLog
+    intent: Update a task graph execution log
+    question: How do I change the status of a task graph execution after the fact?
+  - id: reportClientNode
+    intent: Report a client node in a task graph execution
+    question: How does the client report the status of one node in a task graph?
+  - id: resubmitTaskGraphExecution
+    intent: Resubmit a task graph execution
+    question: How do I rerun a task graph execution using its execution id?
+  - id: retryTaskGraphExecution
+    intent: Retry failed tasks of a task graph
+    question: How do I retry only the failed tasks of a task graph?
+  - id: stopTaskGraphExecution
+    intent: Stop a running task graph execution
+    question: How do I stop a task graph execution that is still running?
+  phrasing_ops: 9
   slug: tiledb-task-graph-logs-api
 - baseURL: https://api.tiledb.com/v1
   baseurl_source: declared
   description: The task_graphs API from TileDB — 3 operation(s) for task_graphs.
   name: TileDB Task Graphs API
+  phrasing_intents:
+  - id: listTaskGraphs
+    intent: List task graphs in a namespace
+    question: Which workflow graphs exist in my namespace?
+  - id: createTaskGraph
+    intent: Create a task graph
+    question: How do I define a new workflow graph to run?
+  - id: getTaskGraph
+    intent: Get a task graph
+    question: What are the details of one workflow graph?
+  - id: updateTaskGraph
+    intent: Update a task graph
+    question: Can I change the retry strategy on a task graph I already created?
+  - id: submitTaskGraph
+    intent: Submit a task graph for execution
+    question: How do I run a workflow graph I've defined?
+  phrasing_ops: 5
   slug: tiledb-task-graphs-api
 - baseURL: https://api.tiledb.com/v1
   baseurl_source: declared
   description: The tasks API from TileDB — 4 operation(s) for tasks.
   name: TileDB Tasks API
+  phrasing_intents:
+  - id: getTasks
+    intent: List array tasks
+    question: Which array tasks have I run?
+  - id: getTaskById
+    intent: Get an array task
+    question: What is the status of a specific array task?
+  - id: getTaskByIdResult
+    intent: Download an array task's results
+    question: How do I download the results of a finished array task?
+  - id: runSQL
+    intent: Run a SQL query on an array
+    question: How do I run a SQL query against a TileDB array?
+  phrasing_ops: 4
   slug: tiledb-tasks-api
 - baseURL: https://api.tiledb.com/v1
   baseurl_source: declared
   description: The udf API from TileDB — 7 operation(s) for udf.
   name: TileDB Udf API
+  phrasing_intents:
+  - id: submitUDF
+    intent: Run a UDF against an array
+    question: How do I run a user-defined function against a TileDB array?
+  - id: submitGenericUDF
+    intent: Submit a generic UDF
+    question: Can I submit a generic user-defined function to a namespace?
+  - id: submitMultiArrayUDF
+    intent: Submit a multi-array UDF
+    question: How do I run a UDF across several arrays at once?
+  - id: getUDFInfo
+    intent: Get a registered UDF
+    question: How do I look up a registered user-defined function?
+  - id: registerUDFInfo
+    intent: Register a UDF
+    question: How do I register a user-defined function for reuse?
+  - id: updateUDFInfo
+    intent: Update a registered UDF
+    question: How do I change the code of a registered UDF?
+  - id: deleteUDFInfo
+    intent: Delete a registered UDF
+    question: Can I delete a registered user-defined function?
+  - id: getUDFInfoSharingPolicies
+    intent: Get a UDF's sharing policies
+    question: Who has access to a registered UDF?
+  phrasing_ops: 11
   slug: tiledb-udf-api
 - baseURL: https://api.tiledb.com/v1
   baseurl_source: declared
   description: The user API from TileDB — 16 operation(s) for user.
   name: TileDB User API
+  phrasing_intents:
+  - id: getUser
+    intent: Get my user account
+    question: How do I see the details of the user account I'm signed in as?
+  - id: createUser
+    intent: Create a user
+    question: How do I create a new user account?
+  - id: resetUserPassword
+    intent: Reset a user's password
+    question: How do I reset a user's password?
+  - id: confirmEmail
+    intent: Confirm a user's email
+    question: How do I confirm an email address for a user?
+  - id: getUserWithUsername
+    intent: Get a user by username
+    question: How do I look up a user's profile by username?
+  - id: deleteUser
+    intent: Delete a user
+    question: How do I delete a user account?
+  - id: updateUser
+    intent: Update a user's profile
+    question: How do I change a user's email or company?
+  - id: checkAWSAccessCredentials
+    intent: Check AWS credentials in a namespace
+    question: How do I check whether AWS access keys are set for a namespace?
+  phrasing_ops: 27
   slug: tiledb-user-api
 artifact_total: 30
 common:
@@ -347,7 +693,7 @@ plans:
 - name: TileDB Price Estimates
   plan_count: 0
   slug: tiledb-price-estimates
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: TileDB Rate Limits
@@ -372,7 +718,7 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: strong
-  composite: 60.1
+  composite: 60.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -387,9 +733,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 55.88
+    base: 56.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.11
+    uncapped: 60.23
   coverage:
     artifact_dirs: 39
     catalog_earned: 59.5
@@ -397,12 +743,12 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 72.3
     contract_governance: 31.8
     contract_quality: 53.4
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 71.4
     operational_transparency: 19.0
   previous_composite: 60.1
@@ -421,8 +767,8 @@ score:
     regime: Health
     regime_id: health
     score: 26.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

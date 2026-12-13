@@ -36,6 +36,11 @@ apis:
   slug: cyprusgrosstonet-com-mcp-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/cyprusgrosstonet-com/capabilities/cyprusgrosstonet-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cyprusgrosstonet-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cyprusgrosstonet-com/agentic-access/cyprusgrosstonet-com-agentic-access.yml
   title: ''
@@ -153,8 +158,8 @@ overview: 'Cyprus Gross to Net publishes 1 API contract, indexed on the [APIs.io
   The Cyprus Gross to Net catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cyprus Gross to Net''s developer surface includes authentication and 20 more developer resources.'
-random_paper: 22
+  Cyprus Gross to Net''s developer surface includes authentication and 21 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 90

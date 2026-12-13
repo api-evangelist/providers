@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 49.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 617
   human_in_the_loop: 4
@@ -1144,39 +1146,151 @@ apis:
   baseurl_source: declared
   description: The tikhub.youtube API from aisa-one — 28 operation(s) for tikhub.youtube.
   name: aisa-one Tikhub.youtube API
+  phrasing_intents:
+  - id: get_tikhub_youtube_web_get_channel_info
+    intent: Get YouTube channel information (web)
+    question: How do I get a YouTube channel's basic info with the web endpoint?
+  - id: get_tikhub_youtube_web_get_channel_short_videos
+    intent: List a channel's short videos (web)
+    question: How do I list a YouTube channel's short videos with the web endpoint?
+  - id: get_tikhub_youtube_web_get_channel_url
+    intent: Convert a channel ID to a handle (web)
+    question: How do I turn a YouTube channel ID into a @username handle with the web endpoint?
+  - id: get_tikhub_youtube_web_get_relate_video
+    intent: Get related videos for a video (web)
+    question: How do I get the related videos shown on a YouTube video page with the web endpoint?
+  - id: get_tikhub_youtube_web_get_trending_videos
+    intent: List trending videos (web)
+    question: How do I get trending videos for a country with the web endpoint?
+  - id: get_tikhub_youtube_web_search_channel
+    intent: Search YouTube channels (web)
+    question: How do I search YouTube channels by keyword with the web endpoint?
+  - id: get_tikhub_youtube_web_search_video
+    intent: Search YouTube videos (web)
+    question: How do I search YouTube videos by keyword with the web endpoint?
+  - id: get_tikhub_youtube_web_v2_get_channel_community_posts
+    intent: List a channel's community posts (web_v2)
+    question: How do I list a YouTube channel's community posts with the web_v2 endpoint?
+  phrasing_ops: 28
   slug: aisa-one-tikhub-youtube-api
 - baseURL: https://api.aisa.one/apis/v1
   baseurl_source: declared
   description: The tikhub.zhihu API from aisa-one — 41 operation(s) for tikhub.zhihu.
   name: aisa-one Tikhub.zhihu API
+  phrasing_intents:
+  - id: get_tikhub_zhihu_web_fetch_ai_search_stream
+    intent: Search Zhihu with the AI search stream
+    question: How do I get AI search results from Zhihu through the new stream endpoint?
+  - id: get_tikhub_zhihu_web_fetch_answer_detail
+    intent: Get a Zhihu answer's content and stats
+    question: How do I read the full text and upvotes of one Zhihu answer?
+  - id: get_tikhub_zhihu_web_fetch_article_search_v3
+    intent: Search Zhihu articles
+    question: How do I search Zhihu for articles on a keyword?
+  - id: get_tikhub_zhihu_web_fetch_column_article_detail
+    intent: Get a column article's full text
+    question: How do I read the full text of one article from a Zhihu column?
+  - id: get_tikhub_zhihu_web_fetch_column_articles
+    intent: List articles from a Zhihu column
+    question: How do I list the articles in a Zhihu column?
+  - id: get_tikhub_zhihu_web_fetch_column_comment_config
+    intent: Check comment settings for a column article
+    question: How do I check whether comments are open on a Zhihu column article?
+  - id: get_tikhub_zhihu_web_fetch_column_recommend
+    intent: Recommend similar Zhihu columns
+    question: How do I find columns similar to one article I'm reading?
+  - id: get_tikhub_zhihu_web_fetch_column_relationship
+    intent: Get the relationship of a column article
+    question: How do I see the relationship of a Zhihu column article?
+  phrasing_ops: 41
   slug: aisa-one-tikhub-zhihu-api
 - baseURL: https://api.aisa.one/apis/v1
   baseurl_source: declared
   description: Read, search, and interact with Twitter/X — profiles, tweets, communities, trends, and engagement
   name: aisa-one Twitter / X API
+  phrasing_intents:
+  - id: get_twitter_spaces_detail
+    intent: Get details of an X Space
+    question: Is a scheduled X Space live yet?
+  phrasing_ops: 1
   slug: aisa-one-twitter-x-api
 - baseURL: https://api.aisa.one/apis/v1
   baseurl_source: declared
   description: The Two API from aisa-one — 6 operation(s) for two.
   name: aisa-one Two API
+  phrasing_intents:
+  - id: get_financial_filings
+    intent: List a company's SEC filings
+    question: What has a company filed with the SEC, like 10-Ks and 10-Qs?
+  - id: get_financial_filings_items
+    intent: Get the text of an SEC filing item
+    question: Can I read the text of a specific item from an SEC filing?
+  - id: get_financial_financial_metrics
+    intent: Get a company's financial metrics
+    question: What are a company's valuation, profitability and leverage metrics?
+  - id: get_financial_financial_metrics_snapshot
+    intent: Get a stock's real-time financial metrics
+    question: What are a stock's valuation and profitability metrics right now?
+  - id: get_financial_insider_trades
+    intent: List insider trades
+    question: What have company insiders bought or sold recently?
+  - id: get_financial_news
+    intent: Get company or market news
+    question: What news is there about a company or the stock market?
+  phrasing_ops: 6
   slug: aisa-one-two-api
 - baseURL: https://api.aisa.one/apis/v1
   baseurl_source: declared
   description: The websearch API from aisa-one — 2 operation(s) for websearch.
   name: aisa-one Websearch API
+  phrasing_intents:
+  - id: post_anthropic_websearch_search
+    intent: Ask a question with live web search
+    question: Can Claude search the live web to answer my question?
+  - id: post_openai_websearch_search
+    intent: Ask a question and get a web-search answer
+    question: Can an agent answer a question by searching the live web?
+  phrasing_ops: 2
   slug: aisa-one-websearch-api
 - baseURL: https://api.aisa.one/apis/v1
   baseurl_source: declared
   description: The website API from aisa-one — 3 operation(s) for website.
   name: aisa-one Website API
+  phrasing_intents:
+  - id: get_similarweb_website_top_geographies
+    intent: Get a website's top countries
+    question: Which countries send the most traffic to a website?
+  - id: get_similarweb_website_traffic_snapshot
+    intent: Get a website's traffic snapshot
+    question: How many visits and pageviews does a site get in a country?
+  - id: get_similarweb_website_traffic_trend
+    intent: Get a website's traffic trend over time
+    question: How has a website's traffic changed over a date range?
+  phrasing_ops: 3
   slug: aisa-one-website-api
 - baseURL: https://api.aisa.one/apis/v1
   baseurl_source: declared
   description: The Zero API from aisa-one — 3 operation(s) for zero.
   name: aisa-one Zero API
+  phrasing_intents:
+  - id: any_financial_apis_v1_financial_company_facts_ticker
+    intent: Get company facts from a ticker
+    question: What facts are available for a public company by its ticker symbol?
+  - id: get_financial_macro_interest_rates
+    intent: Get a central bank's historical interest rates
+    question: What has the Federal Reserve's policy rate been each day over the last five years?
+  - id: get_financial_macro_interest_rates_snapshot
+    intent: Get the latest interest rate for each central bank
+    question: What is the newest policy rate for every central bank we cover?
+  phrasing_ops: 3
   slug: aisa-one-zero-api
-artifact_total: 118
+artifact_total: 117
 common:
+- group: other
+  href: https://artifacts.apis.io/aisa-one/capabilities/aisa-one-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/aisa-one-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/aisa-one/agentic-access/aisa-one-agentic-access.yml
   title: ''
@@ -1369,6 +1483,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/aisa-one-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/aisa-team/agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/aisa-team/agent-foyer
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/aisa-team/aisa-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://aisa.one/.well-known/agent-skills/index.json
 created: '2026-10-29'
 description: AIsa (legal name AIPAY INC.) provides a resource layer for AI agents, aggregating companies, people, keywords, AI answers, listings and posts into a unified schema. The platform offers a searchable API that delivers structured data about entities and AI-generated answers, enabling developers to integrate comprehensive knowledge graphs into their applications. It aims to simplify AI agent development by centralizing diverse data sources into one accessible endpoint.
 finops:
@@ -1545,12 +1675,12 @@ overview: 'aisa-one publishes 1 API contract, indexed on the [APIs.io](https://a
   The aisa-one catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  aisa-one''s developer surface includes CLI, changelog, authentication, getting-started guide, documentation, API reference, pricing, and 34 more developer resources.'
+  aisa-one''s developer surface includes CLI, changelog, authentication, getting-started guide, documentation, API reference, pricing, and 39 more developer resources.'
 plans:
 - name: aisa-one Plans Pricing
   plan_count: 3
   slug: aisa-one-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 1
   name: aisa-one Rate Limits
@@ -1568,21 +1698,16 @@ rules:
     info: 2
     warn: 2
   slug: aisa-one-rules
-scopes:
-- name: aisa-one Scopes
-  scope_count: 0
-  slug: aisa-one-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: exemplar
-  composite: 68.1
+  band: strong
+  composite: 65.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 17.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1590,22 +1715,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 67.13
+    base: 66.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.12
+    uncapped: 65.91
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.2
   facets:
     access_clarity: 74.5
     contract_governance: 35.6
     contract_quality: 75.7
-    developer_ergonomics: 77.9
+    developer_ergonomics: 73.7
     discoverability: 85.0
     operational_transparency: 38.1
   needs_work:
@@ -1630,9 +1755,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

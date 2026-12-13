@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.5
-  scored_at: '2026-11-28'
+  score: 55.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 121
   human_in_the_loop: 1
@@ -347,6 +349,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/krea-ai-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/krea-ai/hermes-plugin
 created: '2026-05-25T00:00:00.000Z'
 description: Krea is a real-time AI creative suite that lets designers, filmmakers, brand teams, and everyday creators generate, edit, enhance, and animate images and videos with professional controls from a single workspace. The Krea API at https://api.krea.ai exposes 50+ third-party and proprietary image and video models — Flux, Imagen, Veo, Nano Banana, gpt-image, Runway, Kling, Seedream, Seedance, Hailuo, Wan, Ray, Grok Imagine, Ideogram, Qwen, Z Image, Topaz, and more — through one Bearer-token-authenticated REST surface with a unified async job lifecycle, compute-unit billing, asset management, LoRA style training, Nodes workflow execution, and webhook delivery. Krea also publishes open-source models including FLUX.1 Krea [dev] (in collaboration with Black Forest Labs) and Krea Realtime 14B, a Self-Forcing distillation of Wan 2.1 that produces 11 fps text-to-video on an NVIDIA B200.
 features:
@@ -383,8 +389,8 @@ overview: 'Krea publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The Krea catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Krea''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, sandbox, YouTube channel, and 42 more developer resources.'
-random_paper: 16
+  Krea''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, sandbox, YouTube channel, and 43 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -400,7 +406,7 @@ rules:
   slug: krea-ai-rules
 score:
   band: developing
-  composite: 41.0
+  composite: 42.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -415,9 +421,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.93
+    base: 44.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.04
+    uncapped: 42.5
   coverage:
     artifact_dirs: 21
     catalog_earned: 41.5
@@ -425,12 +431,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.5
   facets:
     access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 58.0
-    developer_ergonomics: 61.9
+    contract_quality: 60.0
+    developer_ergonomics: 66.7
     discoverability: 75.0
     operational_transparency: 23.8
   previous_composite: 41.0
@@ -439,8 +445,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 65.0
-      total: 20
+      marker_coverage: 100.0
+      total: 13
     mcp: first-party
   regulatory:
     applies: true
@@ -448,8 +454,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

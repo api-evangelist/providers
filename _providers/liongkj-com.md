@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-28'
+  score: 35.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -113,6 +115,14 @@ common:
   title: ''
   type: Twitter
   url: https://twitter.com/fantasticbabii
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/liongkj/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/liongkj/bb-plugins
 created: '2026-11-17'
 description: Khai Jiet Liong is an AI Engineer and founder of a personal portfolio site at liongkj.com. The site showcases his work in AI, serverless architectures, LLM integration, and various projects such as Wawa, Residays, PromptShelf, and SolarWarden. It includes a blog, technical writings, travel logs, and thoughts, reflecting a blend of professional engineering and personal interests. The site also offers services to help businesses integrate their systems with AI models like ChatGPT and Claude, providing custom MCP servers on Cloudflare infrastructure.
 image: https://liongkj.com/_astro/photo.Bbjb9PDP_Z1YB06N.jpg
@@ -127,7 +137,7 @@ overview: 'Khai Jiet Liong publishes 1 API contract indexed on the [APIs.io](htt
   The Khai Jiet Liong catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Khai Jiet Liong''s developer surface includes engineering blog and 11 more developer resources.'
+  Khai Jiet Liong''s developer surface includes engineering blog and 13 more developer resources.'
 random_paper: 22
 rules:
 - authorship: generated
@@ -144,7 +154,7 @@ rules:
   slug: liongkj-com-rules
 score:
   band: emerging
-  composite: 21.2
+  composite: 22.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -159,22 +169,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 22.64
+    base: 23.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.17
+    uncapped: 22.41
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 46.7
-    developer_ergonomics: 2.4
+    developer_ergonomics: 8.6
     discoverability: 76.8
     operational_transparency: 4.8
   needs_work:
@@ -199,12 +209,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/liongkj-com/liongkj-com-2026-12-08T224924.png
 security:
 - kind: domain-security
   name: Khai Jiet Liong Domain Security

@@ -13,13 +13,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,24 +34,99 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.6
-  scored_at: '2026-11-28'
-api_count: 1
+  score: 22.1
+  scored_at: '2026-12-12'
+api_count: 2
 apis:
 - description: Real-time speech-enhancement SDK (Quail, Rook, Quail VAD, Quail Voice Focus, Tyto) with a JWT token-minting API for client authentication. Delivered as native language bindings.
   name: ai-coustics SDK
   slug: ai-coustics-sdk
-artifact_total: 7
+- baseURL: https://artifacts.ai-coustics.io
+  baseurl_source: declared
+  description: ai-coustics API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-07); not the provider's own document.
+  name: ai-coustics API
+  slug: ai-coustics-api
+artifact_total: 13
 common:
+- group: commercial
+  href: https://artifacts.apis.io/ai-coustics/finops/ai-coustics-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/ai-coustics-finops.yml
+- group: design
+  href: https://artifacts.apis.io/ai-coustics/rules/ai-coustics-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ai-coustics-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ai-coustics/json-ld/ai-coustics-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ai-coustics-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ai-coustics/vocabulary/ai-coustics-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ai-coustics-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/ai-coustics/data-model/ai-coustics-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/ai-coustics-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.ai-coustics.com/
+- group: design
+  href: https://artifacts.apis.io/ai-coustics/conformance/ai-coustics-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ai-coustics-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/ai-coustics/a2a/ai-coustics-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/ai-coustics-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/ai-coustics/mcp/ai-coustics-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/ai-coustics-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/ai-coustics/well-known/ai-coustics-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ai-coustics-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ai-coustics/hosts/ai-coustics-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ai-coustics-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/ai-coustics/integrations/ai-coustics-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/ai-coustics-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/ai-coustics/vendors/ai-coustics-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ai-coustics-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/ai-coustics/security/ai-coustics-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/ai-coustics-trust-center.yml
 - group: commercial
   href: https://artifacts.apis.io/ai-coustics/plans/ai-coustics-plans-pricing.yml
   title: ''
@@ -178,6 +254,23 @@ common:
   title: ''
   type: DataLicense
   url: data-license/ai-coustics-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/ai-coustics/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/ai-coustics/tyto-real-time-demo
+coverage:
+  detail: the company publishes developer documentation but serves no machine-readable contract from it
+  evidence:
+  - status: null
+    url: https://docs.ai-coustics.com/mcp
+  - status: 200
+    url: https://ai-coustics.com/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: ai-coustics is a Berlin-based audio-intelligence company providing a real-time speech-enhancement SDK for Voice AI systems. Its Quail, Rook, Quail VAD, Quail Voice Focus, and Tyto models remove background noise, isolate the primary speaker, detect voice activity, and score audio risk to make automatic speech recognition (ASR) more accurate and voice-activity detection steadier in the real world. The SDK runs on the proprietary AirTen CPU-first inference runtime (no GPU, no ONNX dependency) with sub-30ms latency, and ships official bindings for Python, Rust, Node.js, C, C++, and WebAssembly, plus LiveKit and Pipecat integrations. Authentication uses self-service license keys or short-lived JWTs; a legacy REST API was sunset in favor of the SDK. Backed by Partech.
 finops:
@@ -189,6 +282,18 @@ finops:
   slug: ai-coustics-finops
   template: false
 image: https://framerusercontent.com/images/1bJnBz9PHkEocX9YfiBn69WgGao.png
+json_schemas:
+- name: GetModelsQuailVf23S16KhzV8QuailVf23S16Khz398Hl32WV12Aicmodel
+  property_count: 1
+  slug: ai-coustics-get-models-quail-vf23-s16-khz-v8-quail-vf23-s16-khz398-hl32-wv12-aicmodel
+- name: PostV1SdkTokensResponse
+  property_count: 1
+  slug: ai-coustics-post-v1-sdk-tokens-response
+jsonld:
+- class_count: 2
+  name: Ai Coustics Context
+  property_count: 1
+  slug: ai-coustics-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at docs.ai-coustics.com over HTTP; 3 tools listed.
@@ -198,10 +303,13 @@ modified: '2026-07-18'
 name: ai-coustics
 nav: Providers
 network: true
-overview: 'ai-coustics is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Audio, Speech Enhancement, and Voice AI.
+overview: 'ai-coustics is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Audio, Speech Enhancement, and Voice AI.
 
 
-  ai-coustics'' developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 21 more developer resources.'
+  The ai-coustics catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  ai-coustics'' developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 37 more developer resources.'
 plans:
 - name: ai-coustics Plans Pricing
   plan_count: 4
@@ -209,34 +317,47 @@ plans:
 - name: ai-coustics Price Estimates
   plan_count: 0
   slug: ai-coustics-price-estimates
-random_paper: 6
+random_paper: 4
+rules:
+- authorship: generated
+  effective_rule_count: 82
+  extends:
+  - spectral:oas
+  name: ai-coustics API Rules
+  rule_count: 41
+  severity_counts:
+    error: 39
+    hint: 0
+    info: 1
+    warn: 1
+  slug: ai-coustics-rules
 score:
-  band: developing
-  composite: 41.6
+  band: strong
+  composite: 55.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.78
+      contribution: 0.59
       facet: regulatory
       mean: 17.9
-      score: 12.7
+      score: 21.8
       weight: 0.15
-    base: 42.39
+    base: 54.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.61
+    uncapped: 55.07
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 52.0
+    artifact_dirs: 37
+    catalog_earned: 71.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 63.0
+    catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 13.5
   facets:
-    access_clarity: 83.0
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 66.7
+    access_clarity: 95.7
+    contract_governance: 22.0
+    contract_quality: 23.9
+    developer_ergonomics: 71.4
     discoverability: 75.0
     operational_transparency: 38.1
   jurisdiction:
@@ -249,16 +370,22 @@ score:
     - europe
   previous_composite: 41.6
   provenance:
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
     mcp: first-party
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 21.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -273,6 +400,10 @@ security:
   name: ai-coustics Domain Security
   slug: ai-coustics-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: trust-center
+  name: ai-coustics Trust Center
+  slug: ai-coustics-trust-center
+  summary_line: SOC 2, GDPR
 slug: ai-coustics
 tags:
 - Company

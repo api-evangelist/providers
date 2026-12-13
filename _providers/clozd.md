@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,7 +36,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.1
-  scored_at: '2026-11-28'
+  score: 60.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -326,6 +328,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/clozd-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/clozd/clozd-mcp-skills
 created: '2026-08-02'
 description: 'Clozd is a Lehi, Utah based decision-intelligence and win-loss analysis platform that collects structured buyer feedback — through human-led live interviews, AI-assisted Flex interviews, and autonomous Flow interviews — and turns it into decision drivers, competitor sentiment, win rates, and verbatim buyer quotes for sales, marketing, product, and customer-success teams. The platform integrates with Salesforce, HubSpot, Microsoft Dynamics, Gong, Slack, Calendly, Outlook, and Gmail, and exposes two public programmatic surfaces: the versioned Clozd Data API (v1/v2/v3) documented with OpenAPI 3.0.3 and Swagger UI at app.clozd.com for importing deals and participants and exporting programs, deals, touchpoints, responses, transcripts, and competitors; and a hosted, OAuth 2.0 protected Model Context Protocol server at mcp.clozd.com that gives Claude, ChatGPT, Cursor, Copilot, Windsurf, Antigravity, and Gemini CLI direct tool access to the same win-loss data.'
 finops:
@@ -352,12 +358,12 @@ overview: 'Clozd publishes 3 API contracts, indexed on the [APIs.io](https://api
   The Clozd catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Clozd''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 38 more developer resources.'
+  Clozd''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 39 more developer resources.'
 plans:
 - name: Clozd Plans Pricing
   plan_count: 0
   slug: clozd-plans-pricing
-random_paper: 20
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Clozd Rate Limits
@@ -382,7 +388,7 @@ scopes:
   summary_line: 5 scopes · authorizationCode/clientCredentials/refreshToken
 score:
   band: strong
-  composite: 57.5
+  composite: 57.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -397,9 +403,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 51.46
+    base: 51.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.47
+    uncapped: 57.21
   coverage:
     artifact_dirs: 40
     catalog_earned: 44.5
@@ -407,12 +413,12 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
     contract_quality: 59.0
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 73.3
     operational_transparency: 14.3
   needs_work:
@@ -442,8 +448,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

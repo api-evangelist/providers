@@ -15,8 +15,9 @@ agent_readiness:
     agent_card: false
     agent_skills: false
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.9
-  scored_at: '2026-11-28'
+  score: 23.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -67,6 +69,11 @@ apis:
   slug: icarehub-xyz-predictions-api
 artifact_total: 7
 common:
+- group: other
+  href: https://artifacts.apis.io/icarehub-xyz/capabilities/icarehub-xyz-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/icarehub-xyz-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/icarehub-xyz/agentic-access/icarehub-xyz-agentic-access.yml
   title: ''
@@ -147,8 +154,8 @@ overview: 'ICARE Arena publishes 1 API contract, indexed on the [APIs.io](https:
   The ICARE Arena catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ICARE Arena''s developer surface includes documentation, engineering blog, and 11 more developer resources.'
-random_paper: 21
+  ICARE Arena''s developer surface includes documentation, engineering blog, and 12 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -164,7 +171,7 @@ rules:
   slug: icarehub-xyz-rules
 score:
   band: emerging
-  composite: 23.8
+  composite: 25.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -179,11 +186,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 26.05
+    base: 27.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.82
+    uncapped: 25.06
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
@@ -193,8 +200,8 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 35.6
-    contract_quality: 47.6
-    developer_ergonomics: 11.9
+    contract_quality: 52.8
+    developer_ergonomics: 11.6
     discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
@@ -203,14 +210,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 23.8
+  previous_composite: 25.1
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 3
     mcp: unknown
   regulatory:
@@ -223,12 +230,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/icarehub-xyz/icarehub-xyz-2026-12-08T215758.png
 security:
 - kind: domain-security
   name: ICARE Arena Domain Security

@@ -34,8 +34,13 @@ apis:
   description: The mcp API from burdenrateledger-com — 1 operation(s) for mcp.
   name: burdenrateledger-com MCP API
   slug: burdenrateledger-com-mcp-api
-artifact_total: 18
+artifact_total: 17
 common:
+- group: other
+  href: https://artifacts.apis.io/burdenrateledger-com/capabilities/burdenrateledger-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/burdenrateledger-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/burdenrateledger-com/agentic-access/burdenrateledger-com-agentic-access.yml
   title: ''
@@ -213,12 +218,12 @@ overview: 'burdenrateledger-com publishes 1 API contract, indexed on the [APIs.i
   The burdenrateledger-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  burdenrateledger-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 26 more developer resources.'
+  burdenrateledger-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 27 more developer resources.'
 plans:
 - name: burdenrateledger-com Plans Pricing
   plan_count: 2
   slug: burdenrateledger-com-plans-pricing
-random_paper: 5
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: burdenrateledger-com Rate Limits
@@ -236,11 +241,6 @@ rules:
     info: 1
     warn: 1
   slug: burdenrateledger-com-rules
-scopes:
-- name: burdenrateledger-com Scopes
-  scope_count: 0
-  slug: burdenrateledger-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 screenshot: https://apis.io/screenshots/burdenrateledger-com/burdenrateledger-com-2026-11-03T122757.png
 security:
 - kind: authentication

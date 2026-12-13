@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.2
-  scored_at: '2026-11-28'
+  score: 49.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -178,7 +180,79 @@ apis:
     question: How do I cancel a drop-in session before it's paid?
   phrasing_ops: 4
   slug: withreach-session-api
-artifact_total: 23
+- baseURL: https://checkout.rch.how/v2.22
+  baseurl_source: declared
+  description: The GET API from Reach, for get.
+  name: Reach GET API
+  phrasing_intents:
+  - id: badge
+    intent: Get the Reach checkout badge for a location
+    question: How do I get the Reach checkout badge for a location?
+  - id: cancel
+    intent: Cancel a pre-authorized order
+    question: How do I cancel a pre-authorized order before payment is captured?
+  - id: capture
+    intent: Capture a pre-authorized order
+    question: How do I capture a pre-authorized order?
+  - id: checkout
+    intent: Authorize a payment for a supplier order
+    question: How do I create a supplier order and authorize its payment?
+  - id: fingerprint
+    intent: Collect a shopper device fingerprint
+    question: How do I collect a device fingerprint from the shopper's browser?
+  - id: getCardInfo
+    intent: Look up card issuer details from an IIN
+    question: What issuer details can I get from a card's IIN?
+  - id: getPaymentMethods
+    intent: List payment methods for a country and currency
+    question: Which payment methods are available in a given country and currency?
+  - id: getRate
+    intent: Get a single foreign exchange rate offer
+    question: What does a specific rate offer say?
+  phrasing_ops: 15
+  slug: withreach-reach-checkout-api
+- baseURL: https://api.withreach.com
+  baseurl_source: declared
+  description: Manage a Session within Reach.
+  name: Reach Session API
+  phrasing_intents:
+  - id: createOrder
+    intent: Create an order from a session
+    question: How do I turn a customer's session into a paid order?
+  - id: retrieveOrder
+    intent: Get an order
+    question: What is the status of a particular order?
+  - id: cancelOrder
+    intent: Cancel an order
+    question: How do I cancel an order before it is captured?
+  - id: captureOrder
+    intent: Capture an authorized order
+    question: How do I capture the funds on an authorized order?
+  - id: createRefund
+    intent: Issue a refund against an order
+    question: How do I refund a customer after they've paid?
+  - id: getRefundList
+    intent: List refunds on an order
+    question: Which refunds have been issued against an order?
+  - id: getRefundById
+    intent: Get a refund on an order
+    question: What is the status of one specific refund on an order?
+  - id: createSession
+    intent: Create a payment session
+    question: How do I start a payment session for a customer?
+  phrasing_ops: 11
+  slug: withreach-reach-s-drop-in-api
+- baseURL: https://api.withreach.com
+  baseurl_source: declared
+  description: The Tax Quote API from Reach, for tax quote.
+  name: Reach Tax Quote API
+  phrasing_intents:
+  - id: createQuote
+    intent: Request a tax quote for an order
+    question: How much tax will a customer owe on an order in a given state?
+  phrasing_ops: 1
+  slug: withreach-tax-quote-api
+artifact_total: 26
 asyncapis:
 - description: ''
   name: Withreach Webhooks
@@ -374,14 +448,14 @@ modified: '2026-10-28'
 name: Reach
 nav: Providers
 network: true
-overview: 'Reach publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Transaction Details API, GET API, Order API, and 3 more. Tagged areas include Company, Payments, Tax, Compliance, and E-Commerce.
+overview: 'Reach publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Transaction Details API, GET API, Order API, and 6 more. Tagged areas include Company, Payments, Tax, Compliance, and E-Commerce.
 
 
   The Reach catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
   Reach''s developer surface includes changelog, authentication, getting-started guide, documentation, API reference, support, and 26 more developer resources.'
-random_paper: 23
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -397,7 +471,7 @@ rules:
   slug: withreach-rules
 score:
   band: developing
-  composite: 51.5
+  composite: 47.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -412,9 +486,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.29
+    base: 48.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.48
+    uncapped: 47.31
   coverage:
     artifact_dirs: 33
     catalog_earned: 65.8
@@ -422,12 +496,12 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -4.2
   facets:
     access_clarity: 12.8
     contract_governance: 22.0
-    contract_quality: 75.4
-    developer_ergonomics: 63.7
+    contract_quality: 74.8
+    developer_ergonomics: 43.6
     discoverability: 90.0
     operational_transparency: 50.0
   previous_composite: 51.5
@@ -447,8 +521,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 18.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

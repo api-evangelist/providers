@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,8 +43,15 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.9
-  scored_at: '2026-11-28'
+  score: 44.9
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 26
+  human_in_the_loop: 0
+  name: Imprint Agentic Access
+  operation_count: 56
+  slug: imprint-agentic-access
+  summary_line: 56 operations · 26 acting
 api_count: 1
 apis:
 - baseURL: https://dev.imprint.co
@@ -130,7 +139,7 @@ apis:
   description: The Card Designs API from Imprint — 1 operation(s) for card designs.
   name: Imprint Card Designs API
   slug: imprint-card-designs-api
-artifact_total: 39
+artifact_total: 79
 asyncapis:
 - description: ''
   name: Imprint Webhooks
@@ -179,6 +188,55 @@ collections:
   name: Public Imprint Customer Links Transactions API
   slug: open-imprint-transactions-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/imprint/agentic-access/imprint-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/imprint-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/imprint/rules/imprint-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/imprint-rules.yml
+- group: design
+  href: https://artifacts.apis.io/imprint/json-ld/imprint-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/imprint-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/imprint/vocabulary/imprint-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/imprint-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/imprint/changelog/imprint-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/imprint-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/imprint/conventions/imprint-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/imprint-conventions.yml
+- group: other
+  href: https://artifacts.apis.io/imprint/a2a/imprint-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/imprint-a2a.yml
+- group: build
+  href: https://artifacts.apis.io/imprint/integrations/imprint-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/imprint-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/imprint/vendors/imprint-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/imprint-vendors.yml
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.imprint.co/changelog
 - group: other
   href: https://artifacts.apis.io/imprint/capabilities/imprint-capability-edges.yml
   title: ''
@@ -242,16 +300,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/imprint-authentication.yml
-- group: build
-  href: https://artifacts.apis.io/imprint/packages/imprint-packages.yml
-  title: ''
-  type: Packages
-  url: packages/imprint-packages.yml
-- group: build
-  href: https://artifacts.apis.io/imprint/packages/imprint-packages.yml
-  title: ''
-  type: SDKs
-  url: packages/imprint-packages.yml
 - group: design
   href: https://artifacts.apis.io/imprint/components/imprint-components.yml
   title: ''
@@ -345,6 +393,126 @@ common:
 created: '2026-07-17'
 description: Imprint is a financial technology company that builds bespoke co-branded credit cards, deposit accounts, and installment loans for consumer brands such as Shell, Rakuten, and Booking.com. Its Imprint Core platform powers the full lifecycle of a co-branded program - application, card issuance, transactions, rewards, and account management. The public Imprint API (v2) lets partners create customer sessions that hand a client_secret to embeddable Web/iOS/Android SDKs, manage customers and payment methods, track transaction intents and transactions, run reward programs, manage orders, and receive HMAC-signed webhook event notifications. Authentication is via environment-specific API keys (HTTP Basic or Bearer), with separate sandbox and production environments.
 image: https://framerusercontent.com/assets/CVGaxWn2JW3mV5KWWXmkzXVM.png
+json_schemas:
+- name: Account
+  property_count: 11
+  slug: imprint-account
+- name: Address
+  property_count: 6
+  slug: imprint-address
+- name: ApplicationConfiguration
+  property_count: 8
+  slug: imprint-application-configuration
+- name: ApplicationOrigin
+  property_count: 0
+  slug: imprint-application-origin
+- name: Application
+  property_count: 17
+  slug: imprint-application
+- name: CardDesignListResponse
+  property_count: 4
+  slug: imprint-card-design-list-response
+- name: CreateApplicationRequest
+  property_count: 5
+  slug: imprint-create-application-request
+- name: CustomerAccountHistory
+  property_count: 12
+  slug: imprint-customer-account-history
+- name: CustomerLink
+  property_count: 6
+  slug: imprint-customer-link
+- name: Customer
+  property_count: 15
+  slug: imprint-customer
+- name: CustomerSession
+  property_count: 18
+  slug: imprint-customer-session
+- name: Key
+  property_count: 3
+  slug: imprint-key
+- name: Merchant
+  property_count: 5
+  slug: imprint-merchant
+- name: Offer
+  property_count: 4
+  slug: imprint-offer
+- name: OrderBase
+  property_count: 13
+  slug: imprint-order-base
+- name: OrderEventBase
+  property_count: 9
+  slug: imprint-order-event-base
+- name: OrderEvent
+  property_count: 9
+  slug: imprint-order-event
+- name: OrderEventsResponse
+  property_count: 3
+  slug: imprint-order-events-response
+- name: Order
+  property_count: 13
+  slug: imprint-order
+- name: OrdersResponse
+  property_count: 1
+  slug: imprint-orders-response
+- name: PartnerCustomerId
+  property_count: 0
+  slug: imprint-partner-customer-id
+- name: PaymentMethodCardDesignResponse
+  property_count: 2
+  slug: imprint-payment-method-card-design-response
+- name: PaymentMethod
+  property_count: 11
+  slug: imprint-payment-method
+- name: PhoneVerificationRequest
+  property_count: 4
+  slug: imprint-phone-verification-request
+- name: ProvisionPaymentMethodRequest
+  property_count: 0
+  slug: imprint-provision-payment-method-request
+- name: ProvisionPaymentMethodResponse
+  property_count: 0
+  slug: imprint-provision-payment-method-response
+- name: PurchaseMethod
+  property_count: 0
+  slug: imprint-purchase-method
+- name: RewardCategoriesResponse
+  property_count: 3
+  slug: imprint-reward-categories-response
+- name: Reward
+  property_count: 10
+  slug: imprint-reward
+- name: RewardStatus
+  property_count: 0
+  slug: imprint-reward-status
+- name: TransactionCurrency
+  property_count: 0
+  slug: imprint-transaction-currency
+- name: TransactionEvent
+  property_count: 5
+  slug: imprint-transaction-event
+- name: TransactionIntent
+  property_count: 11
+  slug: imprint-transaction-intent
+- name: TransactionIntentStatus
+  property_count: 0
+  slug: imprint-transaction-intent-status
+- name: Transaction
+  property_count: 16
+  slug: imprint-transaction
+- name: TransactionStatus
+  property_count: 0
+  slug: imprint-transaction-status
+- name: UpdateApplicationRequest
+  property_count: 5
+  slug: imprint-update-application-request
+- name: VerifyAccountOwnershipRequest
+  property_count: 3
+  slug: imprint-verify-account-ownership-request
+jsonld:
+- class_count: 115
+  name: Imprint Context
+  property_count: 228
+  slug: imprint-context
 layout: provider
 modified: '2026-07-19'
 name: Imprint
@@ -353,27 +521,27 @@ network: true
 overview: 'Imprint publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Customer Links API, Customer Sessions API, Customers API, and 14 more. Tagged areas include Company, Financial Services, Fintech, Credit Cards, and Co-Branded Cards.
 
 
-  The Imprint catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Imprint catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Imprint''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 28 more developer resources.'
-random_paper: 17
+  Imprint''s developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, authentication, and 36 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
-  effective_rule_count: 96
+  effective_rule_count: 98
   extends:
   - spectral:oas
   name: Imprint API Rules
-  rule_count: 55
+  rule_count: 57
   severity_counts:
-    error: 40
+    error: 42
     hint: 0
     info: 4
     warn: 11
   slug: imprint-rules
 score:
-  band: developing
-  composite: 51.3
+  band: strong
+  composite: 56.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -388,43 +556,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.36
+    base: 56.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.34
+    uncapped: 56.84
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 41.5
+    artifact_dirs: 42
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.5
   facets:
     access_clarity: 38.3
-    contract_governance: 18.2
-    contract_quality: 64.6
-    developer_ergonomics: 73.2
+    contract_governance: 22.0
+    contract_quality: 80.6
+    developer_ergonomics: 69.1
     discoverability: 73.2
-    operational_transparency: 26.2
+    operational_transparency: 40.5
   previous_composite: 51.3
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 50.0
-      total: 32
+      marker_coverage: 94.1
+      total: 17
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
     score: 24.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -444,11 +613,11 @@ security:
   summary_line: SOC 2, ISO 27001, PCI DSS
 skill_count: 3
 skills:
-- name: Apply for an Imprint card or loan
+- name: apply-for-an-imprint-card-or-loan
   slug: imprint-apply-for-card
-- name: Manage Imprint rewards
+- name: manage-imprint-rewards
   slug: imprint-manage-rewards
-- name: Reconcile Imprint transactions
+- name: reconcile-imprint-transactions
   slug: imprint-reconcile-transactions
 slug: imprint
 tags:

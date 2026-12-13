@@ -36,6 +36,11 @@ apis:
   slug: clientvo-com-mcp-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/clientvo-com/capabilities/clientvo-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/clientvo-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/clientvo-com/agentic-access/clientvo-com-agentic-access.yml
   title: ''
@@ -195,12 +200,12 @@ overview: 'clientvo-com publishes 1 API contract, indexed on the [APIs.io](https
   The clientvo-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  clientvo-com''s developer surface includes getting-started guide, authentication, documentation, support, pricing, signup flow, and 24 more developer resources.'
+  clientvo-com''s developer surface includes getting-started guide, authentication, documentation, support, pricing, signup flow, and 25 more developer resources.'
 plans:
 - name: clientvo-com Plans Pricing
   plan_count: 2
   slug: clientvo-com-plans-pricing
-random_paper: 10
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: clientvo-com Rate Limits

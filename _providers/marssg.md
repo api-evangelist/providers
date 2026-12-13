@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 0
 artifact_total: 2
 common:
@@ -125,11 +124,11 @@ modified: '2026-10-20'
 name: MARS Solutions Group
 nav: Providers
 network: true
-overview: 'MARS Solutions Group is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Recruiting, Artificial Intelligence, Talent Solutions, and Staffing.
+overview: 'MARS Solutions Group is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Recruiting, Artificial Intelligence, TalentSolutions, and Staffing.
 
 
   MARS Solutions Group''s developer surface includes documentation, engineering blog, pricing, support, and 12 more developer resources.'
-random_paper: 3
+random_paper: 9
 score:
   band: emerging
   composite: 17.5
@@ -168,8 +167,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false
@@ -190,7 +189,7 @@ tags:
 - Company
 - Recruiting
 - Artificial Intelligence
-- Talent Solutions
+- TalentSolutions
 - Staffing
 website: https://marssg.com/
 ---

@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-11-28'
+  generated: '2026-12-11'
   label: Unknown
   method: derived
   onboarding: unknown
@@ -13,14 +13,14 @@ access_model:
 api_count: 0
 artifact_total: 0
 created: '2026-10-18'
-description: Radical Ventures is a venture capital firm investing exclusively in AI-first companies, backing founders applying artificial intelligence across foundation models, AI infrastructure and compute, enterprise agents, robotics, scientific discovery, life sciences, climate and space. The firm operates from Toronto, San Francisco and London, runs the Velocity program and publishes AI Perspectives; its portfolio of 59 companies includes Cohere, Writer, World Labs, Twelve Labs, Hebbia, Cyera, Crusoe and You.com.
+description: Radical Ventures is a venture capital firm investing exclusively in AI-first companies, backing founders applying artificial intelligence across foundation models, AI infrastructure and compute, enterprise agents, robotics, scientific discovery, life sciences, climate and space. The firm operates from Toronto, San Francisco and London, runs the Velocity program and publishes AI Perspectives; its portfolio of 60 companies includes Cohere, Writer, World Labs, Twelve Labs, Hebbia, Cyera, Crusoe and You.com.
 image: https://radical.vc/wp-content/uploads/2026/07/Radical-circle-logo-rev-pink-rgb_1772037794402-5-cwJpOH.webp
 layout: provider
-modified: '2026-10-18'
+modified: '2026-12-06'
 name: Radical Ventures
 nav: Providers
 network: true
-random_paper: 19
+random_paper: 5
 slug: radical-ventures
 tags:
 - Venture Capital

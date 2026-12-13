@@ -15,8 +15,9 @@ agent_readiness:
     agent_card: false
     agent_skills: false
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.8
-  scored_at: '2026-11-28'
+  score: 32.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -57,6 +59,11 @@ apis:
   slug: lionx402-com-heroes-api
 artifact_total: 5
 common:
+- group: other
+  href: https://artifacts.apis.io/lionx402-com/capabilities/lionx402-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/lionx402-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/lionx402-com/agentic-access/lionx402-com-agentic-access.yml
   title: ''
@@ -126,7 +133,7 @@ overview: 'Lion X402 publishes 1 API contract indexed on the [APIs.io](https://a
 
 
   The Lion X402 catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 2
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -155,7 +162,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 19.9
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 35.8
     catalog_earned_first_party: 0.0
     catalog_gap: 64.3
@@ -191,13 +198,14 @@ score:
     regime: Payments
     regime_id: payments
     score: 4.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/lionx402-com/lionx402-com-2026-12-08T224859.png
 security:
 - kind: domain-security
   name: Lion X402 Domain Security

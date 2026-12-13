@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: 'La Trobe''s own API gateway, an Azure API Management instance published at api.latrobe.edu.au (CNAME ltu-api-prod-apim.developer.azure-api.net). It is not a public developer product: every path returns'
@@ -176,7 +178,7 @@ plans:
 - name: La Trobe University Plans Pricing
   plan_count: 2
   slug: la-trobe-university-plans-pricing
-random_paper: 7
+random_paper: 25
 rate_limits:
 - limit_count: 1
   name: La Trobe University Rate Limits
@@ -192,9 +194,9 @@ score:
       mean: 18.4
       score: 18.6
       weight: 0.15
-    base: 15.26
+    base: 15.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.29
+    uncapped: 15.25
   coverage:
     artifact_dirs: 9
     catalog_earned: 52.0
@@ -207,7 +209,7 @@ score:
     access_clarity: 4.3
     contract_governance: 4.5
     contract_quality: 16.8
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 71.4
     operational_transparency: 4.8
   jurisdiction:
@@ -226,8 +228,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

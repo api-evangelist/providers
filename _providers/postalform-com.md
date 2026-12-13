@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 57.6
-  scored_at: '2026-11-28'
+  score: 55.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 1
@@ -64,47 +66,170 @@ apis:
   baseurl_source: declared
   description: The Api Keys API from PostalForm — 2 operation(s) for api keys.
   name: PostalForm Api Keys API
+  phrasing_intents:
+  - id: listApiKeys
+    intent: List my API key prefixes and status
+    question: Which API key prefixes have I created and what is their status?
+  - id: rotateApiKey
+    intent: Rotate a test or live API key
+    question: How do I rotate my test API key?
+  phrasing_ops: 2
   slug: postalform-com-api-keys-api
 - baseURL: https://postalform.com/api/machine
   baseurl_source: declared
   description: The Credits API from PostalForm — 6 operation(s) for credits.
   name: PostalForm Credits API
+  phrasing_intents:
+  - id: getCreditBalance
+    intent: Check my prepaid credit balance
+    question: How much prepaid credit do I have left?
+  - id: listPaymentMethods
+    intent: List saved payment methods for credit auto-refill
+    question: Which payment methods are saved for auto-refilling my credits?
+  - id: createPaymentMethodSetupSession
+    intent: Set up a payment method for auto-refill
+    question: How do I save a card so my credits refill automatically?
+  - id: getCreditAutoRefillPolicies
+    intent: Get credit auto-refill threshold policies
+    question: What thresholds and amounts can I set for credit auto-refill?
+  - id: configureCreditAutoRefill
+    intent: Set the credit auto-refill threshold
+    question: How do I turn on auto-refill and set the threshold?
+  - id: listCreditLedger
+    intent: List prepaid credit ledger entries
+    question: Where can I see my credit ledger entries?
+  - id: createCreditCheckoutSession
+    intent: Start a checkout session to top up credits
+    question: How do I buy more prepaid credits?
+  phrasing_ops: 7
   slug: postalform-com-credits-api
 - baseURL: https://postalform.com/api/machine
   baseurl_source: declared
   description: The Documents API from PostalForm — 2 operation(s) for documents.
   name: PostalForm Documents API
+  phrasing_intents:
+  - id: createUploadIntent
+    intent: Start an upload intent for a PDF
+    question: How do I get a signed URL to upload a PDF for a project?
+  - id: completeDocumentUpload
+    intent: Mark a document upload complete
+    question: How do I confirm a PDF has been uploaded so it can be processed?
+  phrasing_ops: 2
   slug: postalform-com-documents-api
 - baseURL: https://postalform.com/api/machine
   baseurl_source: declared
   description: The Letters API from PostalForm — 5 operation(s) for letters.
   name: PostalForm Letters API
+  phrasing_intents:
+  - id: createLetterQuote
+    intent: Quote a letter mailpiece
+    question: How much will it cost to mail a letter to Canada?
+  - id: createLetter
+    intent: Create a mail order from a quote
+    question: How do I turn a quote into a real mail order?
+  - id: getLetter
+    intent: Get a mail order and its events
+    question: Has my letter been printed and shipped?
+  - id: getLetterDocument
+    intent: Preview or download a letter's PDF
+    question: Can I download the prepared PDF of a letter I ordered?
+  - id: getLetterReturnReceipt
+    intent: Download a USPS return receipt
+    question: Where do I get the signed USPS proof-of-delivery PDF for a letter?
+  phrasing_ops: 5
   slug: postalform-com-letters-api
 - baseURL: https://postalform.com/api/machine
   baseurl_source: declared
   conformant_ops: 0
   description: The Machine API from PostalForm — 17 operation(s) for machine.
   name: PostalForm Machine API
+  phrasing_intents:
+  - id: listMachineForms
+    intent: List machine order forms
+    question: Which single-mailpiece workflow forms can I fill in on the x402 or MPP machine?
+  - id: getMachineFormSchema
+    intent: Get a machine order form schema
+    question: What fields does a particular machine order form expect?
+  - id: validateMachineOrder
+    intent: Quote an x402 machine order
+    question: How much will it cost to mail a letter through the x402 machine?
+  - id: createMachineOrder
+    intent: Place an x402 machine order
+    question: How do I mail a letter through the x402 machine?
+  - id: getMachineOrder
+    intent: Get an x402 machine order status
+    question: Has my x402 machine order been paid and printed?
+  - id: validateMachineFlowerLetter
+    intent: Quote a flower-letter order
+    question: How much does a flower-letter cost?
+  - id: createMachineFlowerLetter
+    intent: Place a flower-letter order
+    question: How do I send a flower-letter through the machine?
+  - id: getMachineFlowerLetter
+    intent: Get a flower-letter order status
+    question: Has my flower-letter been sent?
+  phrasing_ops: 17
   slug: postalform-com-machine-api
 - baseURL: https://postalform.com/api/machine
   baseurl_source: declared
   description: The Postcards API from PostalForm — 4 operation(s) for postcards.
   name: PostalForm Postcards API
+  phrasing_intents:
+  - id: createPostcardQuote
+    intent: Quote a postcard mailpiece
+    question: How much does it cost to mail a postcard in a given size?
+  - id: createPostcard
+    intent: Mail a postcard from a quote
+    question: How do I turn a postcard quote into a real mail order?
+  - id: getPostcard
+    intent: Get a postcard order and tracking
+    question: Has my postcard been mailed yet?
+  - id: getPostcardDocument
+    intent: Preview or download a postcard PDF
+    question: Can I preview the postcard before it ships?
+  phrasing_ops: 4
   slug: postalform-com-postcards-api
 - baseURL: https://postalform.com/api/machine
   baseurl_source: declared
   description: The Return Receipts API from PostalForm — 1 operation(s) for return receipts.
   name: PostalForm Return Receipts API
+  phrasing_intents:
+  - id: exportReturnReceipts
+    intent: Download stored return receipts as a ZIP
+    question: How do I download every electronic return receipt I've stored?
+  phrasing_ops: 1
   slug: postalform-com-return-receipts-api
 - baseURL: https://postalform.com/api/machine
   baseurl_source: declared
   description: The Webhook Endpoints API from PostalForm — 3 operation(s) for webhook endpoints.
   name: PostalForm Webhook Endpoints API
+  phrasing_intents:
+  - id: listWebhookEndpoints
+    intent: List customer webhook endpoints
+    question: Which webhook endpoints are configured for my workspace?
+  - id: createWebhookEndpoint
+    intent: Configure a webhook endpoint for status events
+    question: How do I get status events sent to my own HTTPS endpoint?
+  - id: disableWebhookEndpoint
+    intent: Disable a webhook endpoint
+    question: How do I stop status events being sent to an endpoint?
+  - id: rotateWebhookEndpointSecret
+    intent: Rotate a webhook endpoint's signing secret
+    question: How do I rotate the signing secret of a webhook endpoint?
+  phrasing_ops: 4
   slug: postalform-com-webhook-endpoints-api
 - baseURL: https://postalform.com/api/machine
   baseurl_source: declared
   description: The Webhook Events API from PostalForm — 2 operation(s) for webhook events.
   name: PostalForm Webhook Events API
+  phrasing_intents:
+  - id: listWebhookEvents
+    intent: List customer webhook events
+    question: Which postalform events have been sent to my webhook URL?
+  - id: replayWebhookEvent
+    intent: Replay a customer webhook event
+    question: How do I resend a failed webhook event to my endpoint?
+  phrasing_ops: 2
   slug: postalform-com-webhook-events-api
 artifact_total: 22
 asyncapis:
@@ -398,7 +523,7 @@ rules:
   slug: postalform-com-rules
 score:
   band: strong
-  composite: 60.9
+  composite: 60.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -413,9 +538,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.43
+    base: 61.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.87
+    uncapped: 60.55
   coverage:
     artifact_dirs: 41
     catalog_earned: 53.5
@@ -423,12 +548,12 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 76.6
     contract_governance: 31.8
     contract_quality: 54.3
-    developer_ergonomics: 71.4
+    developer_ergonomics: 69.8
     discoverability: 91.7
     operational_transparency: 40.5
   jurisdiction:
@@ -455,8 +580,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 20.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

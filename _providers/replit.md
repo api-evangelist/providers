@@ -13,36 +13,39 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-11-28'
+  score: 44.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -50,24 +53,115 @@ agentic_access:
   operation_count: 12
   slug: replit-agentic-access
   summary_line: 12 operations · 5 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://replit.com/api/v1
   baseurl_source: spec
   description: The Deployments API from Replit — 2 operation(s) for deployments.
   name: Replit Deployments API
+  phrasing_intents:
+  - id: repls.deployments.list
+    intent: List a Repl's deployments
+    question: What deployments exist for my Repl?
+  - id: repls.deployments.create
+    intent: Deploy a Repl to production
+    question: How do I push my Repl live?
+  - id: deployments.get
+    intent: Get a deployment
+    question: What are the details of a specific deployment?
+  - id: deployments.delete
+    intent: Remove a production deployment
+    question: How do I take a Repl deployment offline?
+  phrasing_ops: 4
   slug: replit-deployments-api
 - baseURL: https://replit.com/api/v1
   baseurl_source: spec
   description: The Repls API from Replit — 4 operation(s) for repls.
   name: Replit Repls API
+  phrasing_intents:
+  - id: repls.list
+    intent: List my Repls
+    question: Which Repls do I have access to?
+  - id: repls.create
+    intent: Create a Repl
+    question: How do I create a new Repl from the API?
+  - id: repls.get
+    intent: Get a Repl
+    question: What are the details of one Repl?
+  - id: repls.update
+    intent: Update a Repl
+    question: Can I rename a Repl or change its privacy?
+  - id: repls.delete
+    intent: Delete a Repl
+    question: How do I permanently delete a Repl?
+  - id: repls.deployments.list
+    intent: List a Repl's deployments
+    question: Which deployments exist for my Repl?
+  - id: repls.deployments.create
+    intent: Deploy a Repl to production
+    question: How do I deploy a Repl to production hosting?
+  - id: users.repls.list
+    intent: List a user's public Repls
+    question: What public Repls has a user created?
+  phrasing_ops: 8
   slug: replit-repls-api
 - baseURL: https://replit.com/api/v1
   baseurl_source: spec
   description: The Users API from Replit — 3 operation(s) for users.
   name: Replit Users API
+  phrasing_intents:
+  - id: user.get
+    intent: Get my own profile
+    question: What profile information is available for the user I'm authenticated as?
+  - id: users.get
+    intent: Get another user's profile
+    question: How do I look up the public profile of another Replit user?
+  - id: users.repls.list
+    intent: List a user's public Repls
+    question: Which public Repls does a given user have?
+  phrasing_ops: 3
   slug: replit-users-api
-artifact_total: 24
+- baseURL: https://api.replit.com/v1
+  baseurl_source: declared
+  description: Review requests for Budget limit increases, member seats, public Project publishing, and individual Project publishes.
+  name: Replit Approval requests API
+  slug: replit-approval-requests-api
+- baseURL: https://api.replit.com/v1
+  baseurl_source: declared
+  description: Account and workspace usage budgets and limits.
+  name: Replit Budgets API
+  slug: replit-budgets-api
+- baseURL: https://api.replit.com/v1
+  baseurl_source: declared
+  description: Account compliance data.
+  name: Replit Compliance API
+  slug: replit-compliance-api
+- baseURL: https://api.replit.com/v1
+  baseurl_source: declared
+  description: Workspace groups and group membership data.
+  name: Replit Groups API
+  slug: replit-groups-api
+- baseURL: https://api.replit.com/v1
+  baseurl_source: declared
+  description: Account and workspace membership data.
+  name: Replit Members API
+  slug: replit-members-api
+- baseURL: https://api.replit.com/v1
+  baseurl_source: declared
+  description: Projects owned by workspaces in the authenticated Account.
+  name: Replit Projects API
+  slug: replit-projects-api
+- baseURL: https://api.replit.com/v1
+  baseurl_source: declared
+  description: Account usage and spend reporting.
+  name: Replit Usage API
+  slug: replit-usage-api
+- baseURL: https://api.replit.com/v1
+  baseurl_source: declared
+  description: Workspaces owned by the authenticated Account.
+  name: Replit Workspaces API
+  slug: replit-workspaces-api
+artifact_total: 43
 collections:
 - collection_type: postman
   name: Replit Deployments API
@@ -91,6 +185,75 @@ collections:
   name: Replit
   slug: open-replit
 common:
+- group: design
+  href: https://artifacts.apis.io/replit/rules/replit-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/replit-rules.yml
+- group: design
+  href: https://artifacts.apis.io/replit/rules/replit-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/replit-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/replit/json-ld/replit-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/replit-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/replit/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/replit/data-model/replit-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/replit-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.replit.com/
+- group: design
+  href: https://artifacts.apis.io/replit/errors/replit-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/replit-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/replit/conformance/replit-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/replit-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/replit/overlays/replit-deployments-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/replit-deployments-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/replit/hosts/replit-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/replit-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/replit/integrations/replit-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/replit-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/replit/vendors/replit-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/replit-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/replit/packages/replit-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/replit-packages.yml
+- group: build
+  href: https://artifacts.apis.io/replit/packages/replit-packages.yml
+  title: ''
+  type: Packages
+  url: packages/replit-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/replit/plans/replit-plans-pricing.yml
   title: ''
@@ -147,10 +310,6 @@ common:
   title: ''
   type: Documentation
   url: https://docs.replit.com
-- group: docs
-  title: ''
-  type: API Documentation
-  url: https://docs.replit.com/api
 - group: commercial
   title: ''
   type: Pricing
@@ -225,6 +384,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/replit-data-license.yml
+coverage:
+  checked: '2026-12-11'
+  detail: Docs site returns HTML and no OpenAPI spec is available on the provider's own domain.
+  evidence:
+  - status: 404
+    url: https://docs.replit.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-01-02'
 description: Replit is a cloud-based development platform that lets you create, run, and deploy software directly from your browser. It provides instant, containerized environments for many programming languages, real-time multiplayer collaboration, an integrated editor and terminal, built-in package management, version control, and AI coding assistance. Use the Replit API to manage Repls, deployments, and users programmatically.
 examples:
@@ -241,9 +408,33 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/replit.png
 json_schemas:
+- name: budget-limit-increase-request-response
+  property_count: 1
+  slug: replit-budget-limit-increase-request-response
+- name: budget-limit-increase-request-review
+  property_count: 0
+  slug: replit-budget-limit-increase-request-review
+- name: Deployment
+  property_count: 5
+  slug: replit-deployment
+- name: member-access-request-review
+  property_count: 0
+  slug: replit-member-access-request-review
+- name: PublicPublishEnablementRequestReview
+  property_count: 0
+  slug: replit-public-publish-enablement-request-review
+- name: PublishingRequestReview
+  property_count: 0
+  slug: replit-publishing-request-review
 - name: Replit Repl
   property_count: 10
   slug: replit-repl
+- name: usage-response
+  property_count: 1
+  slug: replit-usage-response
+- name: User
+  property_count: 6
+  slug: replit-user
 json_structures:
 - name: Replit Repl Structure
   property_count: 0
@@ -258,13 +449,13 @@ modified: '2026-05-19'
 name: Replit
 nav: Providers
 network: true
-overview: 'Replit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Deployments API, Repls API, and Users API. Tagged areas include Code, Compiling, Developer Tools, Development Environment, and Programming Language.
+overview: 'Replit publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Deployments API, Repls API, Users API, and 8 more. Tagged areas include Code, Compiling, Developer Tools, Development Environment, and Programming Language.
 
 
   The Replit catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Replit''s developer surface includes authentication, documentation, pricing, engineering blog, signup flow, and 25 more developer resources.'
+  Replit''s developer surface includes authentication, documentation, pricing, engineering blog, signup flow, and 38 more developer resources.'
 plans:
 - name: Replit Plans Pricing
   plan_count: 9
@@ -272,7 +463,7 @@ plans:
 - name: Replit Price Estimates
   plan_count: 0
   slug: replit-price-estimates
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: Replit Rate Limits
@@ -303,7 +494,7 @@ rules:
   slug: replit-rules
 score:
   band: strong
-  composite: 58.7
+  composite: 61.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -318,40 +509,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.16
+    base: 60.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.71
+    uncapped: 60.99
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 67.0
+    artifact_dirs: 45
+    catalog_earned: 76.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 48.0
+    catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.3
   facets:
-    access_clarity: 93.6
-    contract_governance: 27.3
-    contract_quality: 67.6
-    developer_ergonomics: 44.0
+    access_clarity: 100.0
+    contract_governance: 31.8
+    contract_quality: 74.4
+    developer_ergonomics: 37.8
     discoverability: 64.3
     operational_transparency: 31.0
   previous_composite: 58.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 3
+      total: 11
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -370,6 +564,14 @@ security:
   name: Replit Trust Center
   slug: replit-trust-center
   summary_line: SOC 2
+skill_count: 3
+skills:
+- name: replit-approve-member-access
+  slug: replit-approve-member-access
+- name: replit-create-and-get-repl
+  slug: replit-create-and-get-repl
+- name: replit-deploy-repl
+  slug: replit-deploy-repl
 slug: replit
 tags:
 - Code

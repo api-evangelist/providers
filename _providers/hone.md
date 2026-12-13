@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -155,7 +157,7 @@ overview: 'Hone is profiled on the [APIs.io](https://apis.io/) network. Tagged a
 
 
   Hone''s developer surface includes engineering blog, documentation, support, pricing, signup flow, and 18 more developer resources.'
-random_paper: 10
+random_paper: 6
 score:
   band: emerging
   composite: 23.3
@@ -167,9 +169,9 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 23.69
+    base: 23.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.33
+    uncapped: 23.25
   coverage:
     artifact_dirs: 11
     catalog_earned: 27.0
@@ -182,7 +184,7 @@ score:
     access_clarity: 61.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 55.4
     operational_transparency: 19.0
   jurisdiction:
@@ -200,8 +202,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

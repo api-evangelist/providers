@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-28'
+  score: 35.4
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: The Reprise MCP server is a remote Model Context Protocol endpoint that lets any MCP-compatible AI assistant — Claude, ChatGPT, Codex, Microsoft Copilot, Gemini, Cursor — drive the whole Reprise platf
@@ -222,6 +224,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/reprise-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/getreprise/reprise-skills
 created: 2026-06-13
 description: Reprise is the enterprise demo creation platform sales, presales and marketing teams use to build no-code interactive product demos — guided Product Tours captured from a live front end, Data Injection that overlays prospect-specific data on a real application, and full Clone Environments that reproduce an application down to the code. Reprise ships a remote Model Context Protocol server at app.getreprise.com that exposes more than 100 atomic demo-authoring tools to any MCP client (Claude, ChatGPT, Copilot, Gemini, Codex) over OAuth 2.0 authorization code with PKCE, plus two token-authenticated analytics Data APIs (HTML Environment replay_session_activity and Clone Environment api_replicate_analytics) for pulling click-level demo engagement data into a warehouse. Reprise is SOC 2 Type 2 and ISO/IEC 27001:2022 certified, with SSO and RBAC in every package, and has served over 20 million demos for customers including Databricks, ServiceNow, Cloudera, 1Password, Commvault and iCIMS.
 finops:
@@ -253,12 +259,12 @@ overview: 'Reprise is listed with 3 APIs on the [APIs.io](https://apis.io/) netw
   The Reprise catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Reprise''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
+  Reprise''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
 plans:
 - name: Reprise Plans Pricing
   plan_count: 1
   slug: reprise-plans-pricing
-random_paper: 8
+random_paper: 6
 rate_limits:
 - limit_count: 2
   name: Reprise Rate Limits
@@ -270,7 +276,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 46.0
+  composite: 43.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -279,9 +285,9 @@ score:
       mean: 15.1
       score: 33.3
       weight: 0.15
-    base: 43.22
+    base: 40.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.95
+    uncapped: 43.37
   coverage:
     artifact_dirs: 28
     catalog_earned: 61.0
@@ -289,12 +295,12 @@ score:
     catalog_gap: 54.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.6
   facets:
     access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 15.7
-    developer_ergonomics: 54.8
+    developer_ergonomics: 41.9
     discoverability: 80.0
     operational_transparency: 38.1
   previous_composite: 46.0
@@ -308,8 +314,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

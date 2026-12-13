@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-28'
+  score: 26.8
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API for Hedwig AI platform providing private AI model serving and integration features.
@@ -122,7 +124,7 @@ plans:
 - name: hedwigai Inc. Plans Pricing
   plan_count: 0
   slug: hedwigai-com-plans-pricing
-random_paper: 2
+random_paper: 22
 score:
   band: emerging
   composite: 12.7
@@ -134,11 +136,11 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 13.05
+    base: 13.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.69
+    uncapped: 12.67
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -149,7 +151,7 @@ score:
     access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 6.4
+    developer_ergonomics: 6.3
     discoverability: 66.7
     operational_transparency: 0.0
   needs_work:
@@ -168,13 +170,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/hedwigai-com/hedwigai-com-2026-12-08T214148.png
 security:
 - kind: domain-security
   name: hedwigai Inc. Domain Security

@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -111,8 +113,13 @@ apis:
   description: The Trends Radar (Beta) API from upriver-ai — 7 operation(s) for trends radar (beta).
   name: upriver-ai Trends Radar (Beta) API
   slug: upriver-ai-trends-radar-beta-api
-artifact_total: 54
+artifact_total: 53
 common:
+- group: other
+  href: https://artifacts.apis.io/upriver-ai/capabilities/upriver-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/upriver-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/upriver-ai/agentic-access/upriver-ai-agentic-access.yml
   title: ''
@@ -254,6 +261,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/upriver-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/upriver-ai/artie
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.upriver.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.upriver.ai/.well-known/skills/index.json
 created: '2026-10-31'
 description: Upriver provides AI-powered structured data on creators, audiences, brands, trends, and sponsorships, enabling marketers and developers to enrich search, targeting, and campaign planning. Its API offers endpoints for brand research, product details, creator profiles, audience personas, sponsorship discovery, trend radar, and media samples, delivering real-time context for advertising and content strategy.
 image: https://upriver.ai/opengraph-image.png?opengraph-image.4f851217.png
@@ -371,8 +390,8 @@ overview: 'upriver-ai publishes 1 API contract, indexed on the [APIs.io](https:/
   The upriver-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  upriver-ai''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, and 24 more developer resources.'
-random_paper: 14
+  upriver-ai''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, and 28 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -386,21 +405,16 @@ rules:
     info: 1
     warn: 4
   slug: upriver-ai-rules
-scopes:
-- name: upriver-ai Scopes
-  scope_count: 0
-  slug: upriver-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 48.1
+  composite: 46.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 17.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -408,22 +422,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.11
+    base: 46.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.1
+    uncapped: 46.49
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 29.8
     contract_governance: 22.0
     contract_quality: 72.8
-    developer_ergonomics: 51.7
+    developer_ergonomics: 50.5
     discoverability: 75.0
     operational_transparency: 19.0
   needs_work:
@@ -448,9 +462,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

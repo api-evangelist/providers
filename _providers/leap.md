@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,15 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-28'
+  score: 35.0
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 23
+  human_in_the_loop: 7
+  name: Leap Agentic Access
+  operation_count: 48
+  slug: leap-agentic-access
+  summary_line: 48 operations · 23 acting · 7 human-in-the-loop
 api_count: 10
 apis:
 - baseURL: https://api.leap.energy
@@ -100,11 +109,14 @@ apis:
   description: The interval_data_upload API from Leap — 6 operation(s) for interval_data_upload.
   name: Leap Interval Data Upload API
   slug: leap-interval-data-upload-api
-artifact_total: 30
+artifact_total: 80
 asyncapis:
 - description: Leap delivers two independent webhook surfaces to partner-hosted HTTPS receivers. 1. The general webhook platform — connect-session and meter/enrollment lifecycle events, with subscriptions managed th
   name: Leap Webhook Events
   slug: leap-events-asyncapi
+- description: ''
+  name: Leap Webhooks
+  slug: leap-webhooks
 collections:
 - collection_type: open
   name: create meters API
@@ -137,6 +149,50 @@ collections:
   name: create meters webhooks API
   slug: open-leap-webhooks-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/leap/agentic-access/leap-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/leap-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/leap/rules/leap-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/leap-rules.yml
+- group: design
+  href: https://artifacts.apis.io/leap/json-ld/leap-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/leap-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/leap/vocabulary/leap-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/leap-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/leap/asyncapi/leap-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/leap-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/leap/errors/leap-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/leap-error-codes.yml
+- group: other
+  href: https://artifacts.apis.io/leap/hosts/leap-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/leap-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/leap/vendors/leap-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/leap-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.leap.energy/news
 - group: other
   href: https://artifacts.apis.io/leap/capabilities/leap-capability-edges.yml
   title: ''
@@ -276,11 +332,6 @@ common:
   title: ''
   type: WellKnown
   url: well-known/leap-well-known.yml
-- group: build
-  href: https://artifacts.apis.io/leap/packages/leap-packages.yml
-  title: ''
-  type: Packages
-  url: packages/leap-packages.yml
 - group: design
   href: https://artifacts.apis.io/leap/components/leap-components.yml
   title: ''
@@ -339,6 +390,153 @@ common:
 created: '2026-07-17'
 description: Leap is a San Francisco-based energy software company that lets technology brands build and scale virtual power plants (VPPs). Its platform aggregates distributed energy resources — residential and commercial battery storage, smart thermostats and heat pumps, and EV charging — and gives them a single point of integration into wholesale electricity markets and utility grid-service programs across CAISO, NYISO and other regions. Leap exposes a universal REST API covering meter onboarding and bulk creation, utility data authorization (Leap Connect), enrollment and participation management, market nominations and bidding, real-time dispatch delivery over webhooks or polling, event performance and interval data, and revenue settlement reporting. Partners authenticate with environment-scoped bearer API keys against separate staging and production hosts, and Leap publishes OpenAPI definitions, a dated changelog, an llms.txt index and a public status page.
 image: https://www.leap.energy/favicon.ico
+json_schemas:
+- name: CommunicationTestMeterDispatchRequest
+  property_count: 7
+  slug: leap-communication-test-meter-dispatch-request
+- name: CommunicationTestMeterDispatchResponse
+  property_count: 9
+  slug: leap-communication-test-meter-dispatch-response
+- name: CreateAssetRequest
+  property_count: 2
+  slug: leap-create-asset-request
+- name: CreateMeterBatchJobRequest
+  property_count: 1
+  slug: leap-create-meter-batch-job-request
+- name: GetIntervalDataFilePreviewResponse
+  property_count: 6
+  slug: leap-get-interval-data-file-preview-response
+- name: getMeterNominationSuggestions_200_response_suggestions_inner
+  property_count: 10
+  slug: leap-get-meter-nomination-suggestions-200-response-suggestions-inner
+- name: GetUploadIngestionErrorsResponse
+  property_count: 4
+  slug: leap-get-upload-ingestion-errors-response
+- name: GetUploadsResponse
+  property_count: 2
+  slug: leap-get-uploads-response
+- name: IngestionResponse
+  property_count: 1
+  slug: leap-ingestion-response
+- name: JobAndAssets
+  property_count: 11
+  slug: leap-job-and-assets
+- name: ListMeterDetailsResponse
+  property_count: 2
+  slug: leap-list-meter-details-response
+- name: ListProvisionalAssetsFiltersResponse
+  property_count: 1
+  slug: leap-list-provisional-assets-filters-response
+- name: ListProvisionalAssetsResponse
+  property_count: 2
+  slug: leap-list-provisional-assets-response
+- name: MeterDetailsResponse
+  property_count: 18
+  slug: leap-meter-details-response
+- name: MeterEnrollmentResponse
+  property_count: 15
+  slug: leap-meter-enrollment-response
+- name: MeterFilterRequest
+  property_count: 18
+  slug: leap-meter-filter-request
+- name: MeterJobFiltersResponse
+  property_count: 1
+  slug: leap-meter-job-filters-response
+- name: MonthlyUnresponsiveMetersRequest
+  property_count: 12
+  slug: leap-monthly-unresponsive-meters-request
+- name: MonthlyUnresponsiveMetersResponse
+  property_count: 4
+  slug: leap-monthly-unresponsive-meters-response
+- name: PagedJobs
+  property_count: 2
+  slug: leap-paged-jobs
+- name: PeriodicMarketGroupAggregationResponse
+  property_count: 2
+  slug: leap-periodic-market-group-aggregation-response
+- name: PeriodicMeterAggregationResponse
+  property_count: 2
+  slug: leap-periodic-meter-aggregation-response
+- name: PeriodicReportResponse
+  property_count: 20
+  slug: leap-periodic-report-response
+- name: PeriodicSearchAggregationRequest
+  property_count: 8
+  slug: leap-periodic-search-aggregation-request
+- name: PeriodicUtilityAggregationResponse
+  property_count: 2
+  slug: leap-periodic-utility-aggregation-response
+- name: postMeterNominationSuggestions_request_inner
+  property_count: 4
+  slug: leap-post-meter-nomination-suggestions-request-inner
+- name: postNominationSuggestions_request_inner_1
+  property_count: 5
+  slug: leap-post-nomination-suggestions-request-inner-1
+- name: postNominationSuggestions_request_inner
+  property_count: 5
+  slug: leap-post-nomination-suggestions-request-inner
+- name: ProvisionalAsset
+  property_count: 7
+  slug: leap-provisional-asset
+- name: SearchGroupDispatchEventRequest
+  property_count: 7
+  slug: leap-search-group-dispatch-event-request
+- name: SearchGroupDispatchEventResponse
+  property_count: 2
+  slug: leap-search-group-dispatch-event-response
+- name: SearchMeterDispatchEventRequest
+  property_count: 7
+  slug: leap-search-meter-dispatch-event-request
+- name: SearchMeterDispatchEventResponse
+  property_count: 2
+  slug: leap-search-meter-dispatch-event-response
+- name: searchMeterEnrollments_200_response
+  property_count: 2
+  slug: leap-search-meter-enrollments-200-response
+- name: SearchMissingIntervalDataRequest
+  property_count: 8
+  slug: leap-search-missing-interval-data-request
+- name: SearchMissingIntervalDataResponse
+  property_count: 2
+  slug: leap-search-missing-interval-data-response
+- name: searchNominationSuggestions_request
+  property_count: 8
+  slug: leap-search-nomination-suggestions-request
+- name: searchNominations_request
+  property_count: 7
+  slug: leap-search-nominations-request
+- name: SuccessResponse
+  property_count: 1
+  slug: leap-success-response
+- name: TestWebhookResponse
+  property_count: 4
+  slug: leap-test-webhook-response
+- name: WebhookGroupDispatchIntegrationTestRequest
+  property_count: 1
+  slug: leap-webhook-group-dispatch-integration-test-request
+- name: WebhookIntegrationTestResponse
+  property_count: 6
+  slug: leap-webhook-integration-test-response
+- name: WebhookListResponse
+  property_count: 1
+  slug: leap-webhook-list-response
+- name: WebhookMeterDispatchIntegrationTestRequest
+  property_count: 1
+  slug: leap-webhook-meter-dispatch-integration-test-request
+- name: WebhookResponse
+  property_count: 1
+  slug: leap-webhook-response
+- name: Webhook
+  property_count: 2
+  slug: leap-webhook
+- name: YearlyOverview
+  property_count: 5
+  slug: leap-yearly-overview
+jsonld:
+- class_count: 120
+  name: Leap Context
+  property_count: 244
+  slug: leap-context
 layout: provider
 modified: '2026-07-19'
 name: Leap
@@ -347,11 +545,11 @@ network: true
 overview: 'Leap publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including create meters API, Group Dispatches API, Meter Details API, and 8 more. Tagged areas include Company, Energy, Electricity, Virtual Power Plant, and Demand Response.
 
 
-  The Leap catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Leap catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Leap''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 35 more developer resources.'
-random_paper: 2
+  Leap''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 43 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -366,8 +564,8 @@ rules:
     warn: 9
   slug: leap-rules
 score:
-  band: developing
-  composite: 51.9
+  band: strong
+  composite: 55.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -382,23 +580,23 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 50.04
+    base: 53.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.92
+    uncapped: 55.67
   coverage:
-    artifact_dirs: 36
-    catalog_earned: 44.5
+    artifact_dirs: 43
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 70.5
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.8
   facets:
     access_clarity: 31.9
-    contract_governance: 18.2
-    contract_quality: 66.3
-    developer_ergonomics: 58.9
-    discoverability: 78.6
+    contract_governance: 22.0
+    contract_quality: 79.8
+    developer_ergonomics: 57.6
+    discoverability: 80.4
     operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -409,6 +607,7 @@ score:
     - north-america
   previous_composite: 51.9
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
@@ -423,8 +622,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 15.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

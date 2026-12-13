@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -112,34 +114,34 @@ overview: 'Apple Search Ads MCP is profiled on the [APIs.io](https://apis.io/) n
 
 
   Apple Search Ads MCP''s developer surface includes signup flow, documentation, pricing, and 8 more developer resources.'
-random_paper: 18
+random_paper: 14
 score:
-  band: emerging
-  composite: 14.0
+  band: minimal
+  composite: 9.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -1.44
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 5.5
       weight: 0.15
-    base: 14.32
+    base: 10.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.96
+    uncapped: 9.42
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -4.6
   facets:
-    access_clarity: 36.2
+    access_clarity: 19.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 51.8
     operational_transparency: 0.0
   needs_work:
@@ -156,14 +158,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 5.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/appleadsmcp-com/appleadsmcp-com-2026-12-08T192526.png
 security:
 - kind: domain-security
   name: Apple Search Ads MCP Domain Security

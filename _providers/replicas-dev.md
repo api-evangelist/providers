@@ -1,27 +1,26 @@
 ---
 access_model:
   confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Open access
-  onboarding: open
+  label: Freemium
+  onboarding: unknown
   pricing: freemium
-  public: true
+  public: false
   source:
   - plans
   - authentication
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -44,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.7
-  scored_at: '2026-11-28'
+  score: 40.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Create and control workspaces, and manage the environments, automations, and learnings they run with.
@@ -213,6 +213,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/replicas-dev-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.replicas.dev/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.replicas.dev/.well-known/skills/index.json
 created: '2026-10-29'
 description: Replicas is a cloud coding‑agent platform for engineering teams, enabling AI‑driven code generation, testing, and deployment within isolated virtual machines. Backed by Y Combinator and raised a $4 M seed round, Replicas integrates with Slack, Linear, GitHub, GitHub, GitLab and offers a marketplace of AI agents such as Claude Code, Codex, Cursor, OpenCode, Pi and Muse Code. The service provides a free tier with $100 usage, no credit card required, and targets modern software development workflows.
 finops:
@@ -234,15 +242,15 @@ overview: 'Replicas is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Replicas catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Replicas'' developer surface includes CLI, changelog, authentication, support, documentation, API reference, getting-started guide, and 27 more developer resources.'
+  Replicas'' developer surface includes CLI, changelog, authentication, support, documentation, API reference, getting-started guide, and 29 more developer resources.'
 plans:
 - name: Replicas Plans Pricing
   plan_count: 3
   slug: replicas-dev-plans-pricing
-random_paper: 19
+random_paper: 11
 score:
   band: strong
-  composite: 54.8
+  composite: 56.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -251,9 +259,9 @@ score:
       mean: 15.1
       score: 32.7
       weight: 0.15
-    base: 52.15
+    base: 53.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.79
+    uncapped: 56.25
   coverage:
     artifact_dirs: 27
     catalog_earned: 50.0
@@ -261,15 +269,15 @@ score:
     catalog_gap: 65.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 1.4
   facets:
     access_clarity: 89.4
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 54.8
+    developer_ergonomics: 62.1
     discoverability: 71.4
     operational_transparency: 45.2
-  previous_composite: 53.5
+  previous_composite: 54.8
   provenance:
     conformance: derived
     mcp: unknown
@@ -279,8 +287,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

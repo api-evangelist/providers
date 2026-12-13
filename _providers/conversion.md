@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.5
-  scored_at: '2026-11-28'
+  score: 47.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -105,6 +107,11 @@ apis:
   slug: conversion-workflows-api
 artifact_total: 24
 common:
+- group: other
+  href: https://artifacts.apis.io/conversion/capabilities/conversion-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/conversion-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/conversion/agentic-access/conversion-agentic-access.yml
   title: ''
@@ -306,6 +313,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/conversion-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.conversion.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.conversion.ai/.well-known/skills/index.json
 created: '2026-10-29'
 description: Conversion is an AI‑native B2B marketing automation platform that replaces Marketo, Pardot, or HubSpot with AI agents and a complete platform for data, campaigns, and reporting. It offers features such as campaigns, automations, segmentation, email studio, landing pages, forms, lead scoring, Salesforce sync, and more, all built on a modern AI‑driven architecture.
 image: https://conversion.ai/favicon.svg
@@ -348,7 +363,7 @@ overview: 'Conversion publishes 1 API contract, indexed on the [APIs.io](https:/
   The Conversion catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Conversion''s developer surface includes changelog, sandbox, authentication, support, documentation, API reference, getting-started guide, and 36 more developer resources.'
+  Conversion''s developer surface includes changelog, sandbox, authentication, support, documentation, API reference, getting-started guide, and 39 more developer resources.'
 random_paper: 2
 rules:
 - authorship: generated
@@ -365,7 +380,7 @@ rules:
   slug: conversion-rules
 score:
   band: strong
-  composite: 62.2
+  composite: 61.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -380,22 +395,22 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 57.75
+    base: 57.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.21
+    uncapped: 61.91
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 59.6
     contract_governance: 22.0
     contract_quality: 64.3
-    developer_ergonomics: 63.7
+    developer_ergonomics: 62.2
     discoverability: 85.0
     operational_transparency: 45.2
   needs_work:
@@ -421,8 +436,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

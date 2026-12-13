@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The US Commission on International Religious Freedom (USCIRF) is an independent, bipartisan federal government commission created by the International Religious Freedom Act of 1998 that monitors relig
@@ -185,7 +187,7 @@ plans:
 - name: US Commission on International Religious Freedom Plans Pricing
   plan_count: 3
   slug: us-commission-on-international-religious-freedom-plans-pricing
-random_paper: 22
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: US Commission on International Religious Freedom Rate Limits
@@ -213,9 +215,9 @@ score:
       mean: 13.3
       score: 4.9
       weight: 0.15
-    base: 18.49
+    base: 18.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.23
+    uncapped: 17.19
   coverage:
     artifact_dirs: 14
     catalog_earned: 57.8
@@ -228,7 +230,7 @@ score:
     access_clarity: 6.4
     contract_governance: 23.5
     contract_quality: 27.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 48.2
     operational_transparency: 7.1
   jurisdiction:
@@ -244,8 +246,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

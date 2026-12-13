@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.6
-  scored_at: '2026-11-28'
+  score: 8.7
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 4
 common:
@@ -170,6 +172,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/chip-in-asia-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.chip-in.asia/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.chip-in.asia/.well-known/skills/index.json
 coverage:
   checked: '2026-10-26'
   detail: The developer documentation pages are rendered via JavaScript and no machine‑readable OpenAPI or other contract could be retrieved.
@@ -189,19 +199,19 @@ network: true
 overview: 'CHIP is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Finance, Payments, Small Business, and Malaysia.
 
 
-  CHIP''s developer surface includes authentication, pricing, getting-started guide, changelog, engineering blog, documentation, API reference, and 20 more developer resources.'
+  CHIP''s developer surface includes authentication, pricing, getting-started guide, changelog, engineering blog, documentation, API reference, and 22 more developer resources.'
 plans:
 - name: CHIP Plans Pricing
   plan_count: 3
   slug: chip-in-asia-plans-pricing
-random_paper: 21
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: CHIP Rate Limits
   slug: chip-in-asia-rate-limits
 score:
   band: thin
-  composite: 36.7
+  composite: 37.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -210,9 +220,9 @@ score:
       mean: 19.5
       score: 12.5
       weight: 0.15
-    base: 37.71
+    base: 38.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.66
+    uncapped: 37.64
   coverage:
     artifact_dirs: 19
     catalog_earned: 47.0
@@ -220,12 +230,12 @@ score:
     catalog_gap: 68.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.9
   facets:
     access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 59.5
+    developer_ergonomics: 64.4
     discoverability: 55.4
     operational_transparency: 38.1
   jurisdiction:
@@ -249,8 +259,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 12.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

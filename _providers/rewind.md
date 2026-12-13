@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 3
 common:
@@ -154,7 +156,7 @@ overview: 'Rewind is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
 
   Rewind''s developer surface includes support, engineering blog, pricing, signup flow, and 18 more developer resources.'
-random_paper: 25
+random_paper: 5
 score:
   band: emerging
   composite: 24.5
@@ -166,9 +168,9 @@ score:
       mean: 15.1
       score: 24.5
       weight: 0.15
-    base: 23.13
+    base: 23.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.54
+    uncapped: 24.52
   coverage:
     artifact_dirs: 13
     catalog_earned: 27.0
@@ -181,7 +183,7 @@ score:
     access_clarity: 63.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 55.4
     operational_transparency: 26.2
   jurisdiction:
@@ -199,8 +201,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

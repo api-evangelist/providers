@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 60.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -108,6 +110,11 @@ apis:
   slug: codeqr-io-track-api
 artifact_total: 39
 common:
+- group: other
+  href: https://artifacts.apis.io/codeqr-io/capabilities/codeqr-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/codeqr-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/codeqr-io/agentic-access/codeqr-io-agentic-access.yml
   title: ''
@@ -368,6 +375,26 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/codeqr-io-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/codeqr-io/codeqr-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/codeqr-io/codeqr-mcp-remote
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://codeqr.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.codeqr.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.codeqr.io/.well-known/skills/index.json
 created: '2026-11-04'
 description: CodeQR (CodeQR.io, operated by CodeQR Inova Simples per its GitHub organization) is a SaaS platform for managed dynamic QR codes, trackable short links and interactive pages. Workflows create the codes, users change where they point after printing, and every scan is tracked with analytics. QR codes and short links can be managed through a REST API and SDKs, Make (Integromat) automations, or an MCP server for AI agents.
 image: https://res.cloudinary.com/dhnaggn4g/image/upload/v1700072748/static/codeqr-thumbnail_w0oamm.png
@@ -437,12 +464,12 @@ overview: 'CodeQR publishes 1 API contract, indexed on the [APIs.io](https://api
   The CodeQR catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CodeQR''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 48 more developer resources.'
+  CodeQR''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 54 more developer resources.'
 plans:
 - name: CodeQR Plans Pricing
   plan_count: 5
   slug: codeqr-io-plans-pricing
-random_paper: 15
+random_paper: 3
 rate_limits:
 - limit_count: 7
   name: CodeQR Rate Limits
@@ -467,7 +494,7 @@ scopes:
   summary_line: 17 scopes
 score:
   band: exemplar
-  composite: 75.6
+  composite: 74.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -482,24 +509,24 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 69.0
+    base: 67.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.57
+    uncapped: 74.33
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.3
   facets:
     access_clarity: 74.5
     contract_governance: 35.6
     contract_quality: 75.3
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 85.0
-    operational_transparency: 71.4
+    operational_transparency: 64.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -523,8 +550,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

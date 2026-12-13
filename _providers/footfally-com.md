@@ -149,7 +149,7 @@ plans:
 - name: Footfally Plans Pricing
   plan_count: 2
   slug: footfally-com-plans-pricing
-random_paper: 14
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -163,6 +163,7 @@ rules:
     info: 5
     warn: 1
   slug: footfally-com-rules
+screenshot: https://apis.io/screenshots/footfally-com/footfally-com-2026-12-08T210407.png
 security:
 - kind: domain-security
   name: Footfally Domain Security

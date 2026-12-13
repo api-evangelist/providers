@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: flavored
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-28'
+  score: 35.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -192,6 +194,11 @@ apis:
   slug: agentdata-api-com-watch-api
 artifact_total: 32
 common:
+- group: other
+  href: https://artifacts.apis.io/agentdata-api-com/capabilities/agentdata-api-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/agentdata-api-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/agentdata-api-com/agentic-access/agentdata-api-com-agentic-access.yml
   title: ''
@@ -268,6 +275,14 @@ common:
   title: ''
   type: GettingStarted
   url: https://agentdata-api.com/calibration
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://agentdata-api.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://agentdata-api.com/.well-known/skills/index.json
 created: '2026-10-30'
 description: AgentData API provides verifiable cryptocurrency signals for AI agents on the Base Mainnet, offering 31 pay‑per‑request endpoints without requiring accounts or API keys. It delivers real‑time market data, sentiment analysis, funding rates, and risk briefs, enabling developers to integrate trustworthy crypto insights into autonomous agents and applications.
 image: https://agentdata-api.com/icon-512.svg?v=3
@@ -286,8 +301,8 @@ overview: 'agentdata-api-com publishes 1 API contract, indexed on the [APIs.io](
   The agentdata-api-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  agentdata-api-com''s developer surface includes documentation, API reference, getting-started guide, and 13 more developer resources.'
-random_paper: 22
+  agentdata-api-com''s developer surface includes documentation, API reference, getting-started guide, and 16 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 48
@@ -303,7 +318,7 @@ rules:
   slug: agentdata-api-com-rules
 score:
   band: emerging
-  composite: 25.9
+  composite: 25.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -312,22 +327,22 @@ score:
       mean: 15.1
       score: 4.5
       weight: 0.15
-    base: 27.51
+    base: 27.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.92
+    uncapped: 25.76
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 43.3
-    developer_ergonomics: 35.0
+    developer_ergonomics: 34.2
     discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
@@ -353,8 +368,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -18,12 +18,13 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-28'
+  score: 37.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 0
@@ -569,11 +571,14 @@ arazzos:
 - description: Fetch a user profile, then resolve the shop that user owns.
   name: Etsy User Shop Profile
   slug: etsy-user-shop-profile-workflow
-artifact_total: 345
+artifact_total: 405
 asyncapis:
 - description: AsyncAPI description of Etsy's outbound webhook surface for the Open API v3. Etsy delivers event notifications by issuing HTTP POST requests with a JSON body to a subscriber-configured callback URL. S
   name: Etsy Open API v3 Webhooks
   slug: etsy-webhooks-asyncapi
+- description: ''
+  name: Etsy Webhooks
+  slug: etsy-webhooks
 collections:
 - collection_type: postman
   name: Etsy Open API v3
@@ -657,6 +662,120 @@ collections:
   name: Etsy Open API v3 BuyerTaxonomy UserAddress API
   slug: open-etsy-useraddress-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/etsy/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/etsy/asyncapi/etsy-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/etsy-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/etsy/rules/etsy-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/etsy-rules.yml
+- group: design
+  href: https://artifacts.apis.io/etsy/rules/etsy-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/etsy-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/etsy/rules/etsy-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/etsy-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/etsy/json-ld/etsy-webhooks-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/etsy-webhooks-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/etsy/json-ld/etsy-open-api-v3-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/etsy-open-api-v3-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/etsy/json-ld/etsy-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/etsy-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/etsy/asyncapi/etsy-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/etsy-webhooks-asyncapi.yml
+- group: docs
+  href: https://artifacts.apis.io/etsy/asyncapi/etsy-webhooks-asyncapi.yml
+  title: ''
+  type: AsyncAPI
+  url: asyncapi/etsy-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/etsy/data-model/etsy-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/etsy-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/etsy/errors/etsy-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/etsy-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/etsy/conformance/etsy-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/etsy-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/etsy/overlays/etsy-buyertaxonomy-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/etsy-buyertaxonomy-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/etsy/llms/etsy-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/etsy-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/etsy/well-known/etsy-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/etsy-security.txt
+- group: agent
+  href: https://artifacts.apis.io/etsy/well-known/etsy-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/etsy-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/etsy/hosts/etsy-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/etsy-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/etsy/integrations/etsy-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/etsy-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/etsy/vendors/etsy-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/etsy-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/etsy/packages/etsy-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/etsy-packages.yml
+- group: build
+  href: https://artifacts.apis.io/etsy/packages/etsy-packages.yml
+  title: ''
+  type: Packages
+  url: packages/etsy-packages.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.etsycorp.com/documentation/tutorials/quickstart
 - group: other
   href: https://artifacts.apis.io/etsy/capabilities/etsy-capability-edges.yml
   title: ''
@@ -845,10 +964,6 @@ common:
   title: ''
   type: Support
   url: mailto:developers@etsy.com
-- group: operate
-  title: ''
-  type: ChangeLog
-  url: https://developers.etsy.com/changelog
 - group: build
   title: ''
   type: CodeOfConduct
@@ -1161,6 +1276,168 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/etsy.png
 json_schemas:
+- name: BuyerTaxonomyNodeProperties
+  property_count: 2
+  slug: etsy-buyer-taxonomy-node-properties
+- name: BuyerTaxonomyNodes
+  property_count: 2
+  slug: etsy-buyer-taxonomy-nodes
+- name: Etsy_Modules_ListingPersonalization_Api_Resources_OpenApi_ListingPersonalization
+  property_count: 1
+  slug: etsy-etsy-modules-listing-personalization-api-resources-open-api-listing-personalization
+- name: ListingImage
+  property_count: 20
+  slug: etsy-listing-image
+- name: ListingImages
+  property_count: 2
+  slug: etsy-listing-images
+- name: ListingInventoryProductOffering
+  property_count: 6
+  slug: etsy-listing-inventory-product-offering
+- name: ListingInventoryProduct
+  property_count: 5
+  slug: etsy-listing-inventory-product
+- name: ListingInventory
+  property_count: 5
+  slug: etsy-listing-inventory
+- name: ListingInventoryWithAssociations
+  property_count: 6
+  slug: etsy-listing-inventory-with-associations
+- name: ListingPropertyValue
+  property_count: 6
+  slug: etsy-listing-property-value
+- name: ListingPropertyValues
+  property_count: 2
+  slug: etsy-listing-property-values
+- name: ListingReviews
+  property_count: 2
+  slug: etsy-listing-reviews
+- name: ListingTranslation
+  property_count: 5
+  slug: etsy-listing-translation
+- name: ListingVariationImages
+  property_count: 2
+  slug: etsy-listing-variation-images
+- name: ListingVideo
+  property_count: 6
+  slug: etsy-listing-video
+- name: ListingVideos
+  property_count: 2
+  slug: etsy-listing-videos
+- name: PaymentAccountLedgerEntries
+  property_count: 2
+  slug: etsy-payment-account-ledger-entries
+- name: PaymentAccountLedgerEntry
+  property_count: 14
+  slug: etsy-payment-account-ledger-entry
+- name: Payments
+  property_count: 2
+  slug: etsy-payments
+- name: Pong
+  property_count: 1
+  slug: etsy-pong
+- name: Scopes
+  property_count: 0
+  slug: etsy-scopes
+- name: Self
+  property_count: 2
+  slug: etsy-self
+- name: SellerTaxonomyNodes
+  property_count: 2
+  slug: etsy-seller-taxonomy-nodes
+- name: ShopHolidayPreference
+  property_count: 5
+  slug: etsy-shop-holiday-preference
+- name: ShopListingFile
+  property_count: 9
+  slug: etsy-shop-listing-file
+- name: ShopListingFiles
+  property_count: 2
+  slug: etsy-shop-listing-files
+- name: ShopListing
+  property_count: 49
+  slug: etsy-shop-listing
+- name: ShopListingWithAssociations
+  property_count: 61
+  slug: etsy-shop-listing-with-associations
+- name: ShopListings
+  property_count: 2
+  slug: etsy-shop-listings
+- name: ShopListingsWithAssociations
+  property_count: 2
+  slug: etsy-shop-listings-with-associations
+- name: ShopProcessingProfile
+  property_count: 6
+  slug: etsy-shop-processing-profile
+- name: ShopProcessingProfiles
+  property_count: 2
+  slug: etsy-shop-processing-profiles
+- name: ShopProductionPartners
+  property_count: 2
+  slug: etsy-shop-production-partners
+- name: ShopReceipt
+  property_count: 40
+  slug: etsy-shop-receipt
+- name: ShopReceiptTransaction
+  property_count: 30
+  slug: etsy-shop-receipt-transaction
+- name: ShopReceiptTransactions
+  property_count: 2
+  slug: etsy-shop-receipt-transactions
+- name: ShopReceipts
+  property_count: 2
+  slug: etsy-shop-receipts
+- name: ShopReturnPolicies
+  property_count: 2
+  slug: etsy-shop-return-policies
+- name: ShopReturnPolicy
+  property_count: 5
+  slug: etsy-shop-return-policy
+- name: Shop
+  property_count: 47
+  slug: etsy-shop
+- name: ShopSection
+  property_count: 5
+  slug: etsy-shop-section
+- name: ShopSections
+  property_count: 2
+  slug: etsy-shop-sections
+- name: ShopShippingProfileDestination
+  property_count: 11
+  slug: etsy-shop-shipping-profile-destination
+- name: ShopShippingProfileDestinations
+  property_count: 2
+  slug: etsy-shop-shipping-profile-destinations
+- name: ShopShippingProfile
+  property_count: 11
+  slug: etsy-shop-shipping-profile
+- name: ShopShippingProfileUpgrade
+  property_count: 12
+  slug: etsy-shop-shipping-profile-upgrade
+- name: ShopShippingProfileUpgrades
+  property_count: 2
+  slug: etsy-shop-shipping-profile-upgrades
+- name: ShopShippingProfiles
+  property_count: 2
+  slug: etsy-shop-shipping-profiles
+- name: Shops
+  property_count: 2
+  slug: etsy-shops
+- name: TaxonomyNodeProperties
+  property_count: 2
+  slug: etsy-taxonomy-node-properties
+- name: TransactionReviews
+  property_count: 2
+  slug: etsy-transaction-reviews
+- name: UserAddress
+  property_count: 11
+  slug: etsy-user-address
+- name: UserAddresses
+  property_count: 2
+  slug: etsy-user-addresses
+- name: User
+  property_count: 5
+  slug: etsy-user
 - name: BuyerTaxonomyNodeProperties
   property_count: 2
   slug: open-api-v3-buyer-taxonomy-node-properties
@@ -1679,6 +1956,10 @@ json_structures:
   property_count: 3
   slug: webhooks-webhook-envelope-structure
 jsonld:
+- class_count: 79
+  name: Etsy Context
+  property_count: 347
+  slug: etsy-context
 - class_count: 81
   name: Etsy Open Api V3 Context
   property_count: 348
@@ -1695,15 +1976,15 @@ network: true
 overview: 'Etsy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Open API v3 Webhooks, BuyerTaxonomy API, Ledger Entry API, and 25 more. Tagged areas include Marketplace, E-Commerce, Handmade, Listings, and Order.
 
 
-  The Etsy catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
+  The Etsy catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 3 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Etsy''s developer surface includes authentication, documentation, pricing, support, changelog, tooling, and 45 more developer resources.'
+  Etsy''s developer surface includes getting-started guide, authentication, documentation, pricing, support, tooling, and 67 more developer resources.'
 plans:
 - name: Etsy Plans Pricing
   plan_count: 3
   slug: etsy-plans-pricing
-random_paper: 11
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: Etsy Rate Limits
@@ -1750,8 +2031,8 @@ scopes:
   slug: etsy-scopes
   summary_line: 20 scopes · authorizationCode
 score:
-  band: developing
-  composite: 53.2
+  band: strong
+  composite: 61.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1766,41 +2047,44 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 50.27
+    base: 58.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.24
+    uncapped: 60.99
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 67.0
+    artifact_dirs: 41
+    catalog_earned: 76.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 48.0
+    catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.8
   facets:
     access_clarity: 51.1
-    contract_governance: 27.3
-    contract_quality: 67.6
-    developer_ergonomics: 44.0
-    discoverability: 64.3
-    operational_transparency: 35.7
+    contract_governance: 31.8
+    contract_quality: 72.9
+    developer_ergonomics: 63.4
+    discoverability: 75.0
+    operational_transparency: 42.9
   previous_composite: 53.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 27
+      total: 28
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
     score: 36.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 11.1
@@ -1818,6 +2102,16 @@ security:
   name: Etsy Vulnerability Disclosure
   slug: etsy-vulnerability-disclosure
   summary_line: Bugcrowd · security.txt · contact published
+skill_count: 4
+skills:
+- name: etsy-create-and-manage-draft-listing
+  slug: etsy-create-and-manage-draft-listing
+- name: etsy-create-shop-shipping-profile-with-destinations-and-upgr
+  slug: etsy-create-shop-shipping-profile-with-destinations-and-upgr
+- name: etsy-manage-shop-receipt
+  slug: etsy-manage-shop-receipt
+- name: etsy-shop-processing-profiles-manage-readiness-state
+  slug: etsy-shop-processing-profiles-manage-readiness-state
 slug: etsy
 tags:
 - Marketplace

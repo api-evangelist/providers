@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 5
 apis:
 - description: Self-service patient check-in and registration - kiosk, tablet, and mobile intake that captures demographics, consent forms, and identity, then writes the completed registration back to the practice's
@@ -105,7 +107,7 @@ overview: 'Clearwave is listed with 5 APIs on the [APIs.io](https://apis.io/) ne
 
 
   Clearwave''s developer surface includes engineering blog, documentation, and 4 more developer resources.'
-random_paper: 23
+random_paper: 11
 score:
   band: minimal
   composite: 6.8
@@ -117,9 +119,9 @@ score:
       mean: 12.1
       score: 0.0
       weight: 0.15
-    base: 8.63
+    base: 8.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 6.82
+    uncapped: 6.76
   coverage:
     artifact_dirs: 5
     catalog_earned: 35.0
@@ -132,7 +134,7 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 62.5
     operational_transparency: 0.0
   previous_composite: 6.8
@@ -143,8 +145,8 @@ score:
     regime: Health
     regime_id: health
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

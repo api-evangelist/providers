@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,14 +44,14 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.0
-  scored_at: '2026-11-28'
+  score: 47.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Trilo provides an AI‑powered workspace with collaborative features; public documentation exists but no machine‑readable API contract was found.
   name: Trilo API
   slug: trilo-api
-artifact_total: 11
+artifact_total: 10
 asyncapis:
 - description: ''
   name: Trilo Chat Webhooks
@@ -214,6 +216,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/trilo-chat-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.trilo.chat/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.trilo.chat/.well-known/skills/index.json
 coverage:
   checked: '2026-10-31'
   detail: The public documentation is readable but no OpenAPI, AsyncAPI, GraphQL, or other machine‑readable spec is published.
@@ -253,12 +263,12 @@ overview: 'trilo-chat publishes 1 API contract indexed on the [APIs.io](https://
   The trilo-chat catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  trilo-chat''s developer surface includes CLI, changelog, authentication, getting-started guide, API reference, documentation, support, and 27 more developer resources.'
+  trilo-chat''s developer surface includes CLI, changelog, authentication, getting-started guide, API reference, documentation, support, and 29 more developer resources.'
 plans:
 - name: trilo-chat Plans Pricing
   plan_count: 3
   slug: trilo-chat-plans-pricing
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: trilo-chat Rate Limits
@@ -276,21 +286,16 @@ rules:
     info: 1
     warn: 1
   slug: trilo-chat-rules
-scopes:
-- name: trilo-chat Scopes
-  scope_count: 0
-  slug: trilo-chat-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 50.1
+  composite: 50.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.28
+      contribution: -0.09
       facet: regulatory
       mean: 17.9
-      score: 26.4
+      score: 17.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -298,9 +303,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.51
+    base: 50.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.08
+    uncapped: 50.18
   coverage:
     artifact_dirs: 41
     catalog_earned: 57.8
@@ -308,12 +313,12 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.1
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
     contract_quality: 45.5
-    developer_ergonomics: 54.8
+    developer_ergonomics: 62.1
     discoverability: 66.7
     operational_transparency: 26.2
   needs_work:
@@ -322,7 +327,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.8
+  previous_composite: 50.1
   provenance:
     conformance: derived
     mcp: first-party
@@ -331,9 +336,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

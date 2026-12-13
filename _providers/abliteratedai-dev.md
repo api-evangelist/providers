@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.abliteratedai.dev/v1
@@ -53,6 +55,11 @@ apis:
   slug: abliteratedai-dev-api
 artifact_total: 8
 common:
+- group: other
+  href: https://artifacts.apis.io/abliteratedai-dev/capabilities/abliteratedai-dev-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/abliteratedai-dev-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/abliteratedai-dev/rate-limits/abliteratedai-dev-rate-limits.yml
   title: ''
@@ -202,12 +209,12 @@ overview: 'AbliteratedAI is listed with 1 API on the [APIs.io](https://apis.io/)
   The AbliteratedAI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AbliteratedAI''s developer surface includes authentication, documentation, pricing, getting-started guide, API reference, support, and 19 more developer resources.'
+  AbliteratedAI''s developer surface includes authentication, documentation, pricing, getting-started guide, API reference, support, and 20 more developer resources.'
 plans:
 - name: AbliteratedAI Plans Pricing
   plan_count: 6
   slug: abliteratedai-dev-plans-pricing
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: AbliteratedAI Rate Limits
@@ -226,34 +233,34 @@ rules:
     warn: 1
   slug: abliteratedai-dev-rules
 score:
-  band: developing
-  composite: 40.3
+  band: thin
+  composite: 26.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: -0.76
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 10.0
       weight: 0.15
-    base: 40.0
+    base: 27.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.33
+    uncapped: 26.47
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 77.2
     catalog_earned_first_party: 24.0
     catalog_gap: 37.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -13.8
   facets:
-    access_clarity: 51.1
+    access_clarity: 25.5
     contract_governance: 22.0
     contract_quality: 21.2
-    developer_ergonomics: 45.2
+    developer_ergonomics: 16.3
     discoverability: 66.1
-    operational_transparency: 47.6
+    operational_transparency: 33.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -274,14 +281,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 10.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/abliteratedai-dev/abliteratedai-dev-2026-12-08T090820.png
 security:
 - kind: authentication
   name: AbliteratedAI Authentication

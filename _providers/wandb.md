@@ -16,12 +16,14 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-11-28'
+  score: 40.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -265,6 +268,26 @@ common:
   title: ''
   type: DataLicense
   url: data-license/wandb-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/wandb/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/wandb/weave-integration-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/wandb/wandb-mcp-server
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/wandb/ART-Embodied
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/wandb/llm-leaderboard-korean
 created: '2026-05-23'
 description: 'Weights and Biases (W&B) is an MLOps and AI developer platform covering the full lifecycle of model and LLM application development. W&B Models provides experiment tracking, hyperparameter sweeps, artifacts, model registry, and reports. W&B Weave provides LLM tracing, evaluation, cost tracking, guardrails, and prompt/playground tooling for production AI applications. Three CoreWeave- powered serverless capabilities sit alongside the core platform: Serverless Inference (OpenAI-compatible API for open-source foundation models), Serverless RL (post-training with ART/RULER), and Serverless Sandboxes (isolated code execution). The platform exposes a Python SDK, a public REST API, and a GraphQL API at api.wandb.ai, with CLI tooling and webhook integrations. W&B was acquired by CoreWeave in 2025.'
 finops:
@@ -295,12 +318,12 @@ overview: 'Weights and Biases publishes 1 API contract, indexed on the [APIs.io]
   The Weights and Biases catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Weights and Biases'' developer surface includes authentication, documentation, GitHub presence, pricing, engineering blog, and 20 more developer resources.'
+  Weights and Biases'' developer surface includes authentication, documentation, GitHub presence, pricing, engineering blog, and 25 more developer resources.'
 plans:
 - name: Weights and Biases Plans Pricing
   plan_count: 1
   slug: wandb-plans-pricing
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 2
   name: Weights and Biases Rate Limits
@@ -320,7 +343,7 @@ rules:
   slug: wandb-rules
 score:
   band: developing
-  composite: 39.7
+  composite: 40.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -330,7 +353,7 @@ score:
       score: 17.6
       weight: 0.15
     - against: base
-      contribution: 4.99
+      contribution: 4.88
       facet: open_source
       score: 85.0
       weight: 0.1
@@ -340,9 +363,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.06
+    base: 36.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.72
+    uncapped: 40.77
   coverage:
     artifact_dirs: 24
     catalog_earned: 45.5
@@ -350,12 +373,12 @@ score:
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 19.1
     contract_governance: 13.6
     contract_quality: 54.0
-    developer_ergonomics: 21.4
+    developer_ergonomics: 27.2
     discoverability: 75.0
     operational_transparency: 33.3
   open_source:
@@ -376,8 +399,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

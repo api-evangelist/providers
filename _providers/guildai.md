@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.6
-  scored_at: '2026-11-28'
+  score: 12.8
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The Guildcode REST API for creating workspace-scoped agent sessions, posting events, and reading session events and tasks. HTTP Basic authentication; no public OpenAPI spec.
@@ -153,6 +155,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/guildai-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.guild.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://guild.ai/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: Guild.ai is a control plane for AI agents that lets engineering teams build, deploy, govern, and share agents in production. Agents are authored in TypeScript with the @guildai/agents-sdk (alongside Guild Native and Goose recipe agent types) and run in a governed, sandboxed runtime that mediates all external tool access and enforces least-privilege scoped credentials, with workspaces, versioning, audit logs, and real-time usage and cost tracking. Guild is model-agnostic across OpenAI, Anthropic, and Google, ships a first-party CLI that also runs an MCP server, exposes a Guildcode REST API plus per-trigger API keys for programmatic invocation, offers 40+ integrations (GitHub, Slack, Jira, Linear, Notion, Google Cloud, and more), and provides an Agent Hub for discovering, forking, and publishing agents. Backed by GV, NFX, and Khosla Ventures.
 image: https://app.guild.ai/favicons/favicon.png
@@ -168,7 +178,7 @@ network: true
 overview: 'Guild.ai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AI Agents, Agent Control Plane, and Agent Runtime.
 
 
-  Guild.ai''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 16 more developer resources.'
+  Guild.ai''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 18 more developer resources.'
 plans:
 - name: Guild.ai Plans Pricing
   plan_count: 0
@@ -176,7 +186,7 @@ plans:
 random_paper: 7
 score:
   band: thin
-  composite: 28.3
+  composite: 29.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -185,9 +195,9 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 28.69
+    base: 30.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.33
+    uncapped: 29.73
   coverage:
     artifact_dirs: 17
     catalog_earned: 37.0
@@ -195,12 +205,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.4
   facets:
     access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 71.4
+    developer_ergonomics: 78.4
     discoverability: 71.7
     operational_transparency: 0.0
   previous_composite: 28.3
@@ -212,8 +222,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

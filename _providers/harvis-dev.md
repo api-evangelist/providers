@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-28'
+  score: 31.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 2
@@ -82,6 +84,11 @@ apis:
   slug: harvis-dev-submissions-api
 artifact_total: 20
 common:
+- group: other
+  href: https://artifacts.apis.io/harvis-dev/capabilities/harvis-dev-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/harvis-dev-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/harvis-dev/agentic-access/harvis-dev-agentic-access.yml
   title: ''
@@ -254,12 +261,12 @@ overview: 'Harvis publishes 1 API contract, indexed on the [APIs.io](https://api
   The Harvis catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Harvis'' developer surface includes pricing, engineering blog, documentation, API reference, authentication, and 23 more developer resources.'
+  Harvis'' developer surface includes pricing, engineering blog, documentation, API reference, authentication, and 24 more developer resources.'
 plans:
 - name: Harvis Plans Pricing
   plan_count: 5
   slug: harvis-dev-plans-pricing
-random_paper: 3
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -275,7 +282,7 @@ rules:
   slug: harvis-dev-rules
 score:
   band: developing
-  composite: 50.0
+  composite: 49.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -290,22 +297,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.18
+    base: 50.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.99
+    uncapped: 49.81
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 72.3
-    developer_ergonomics: 39.9
+    developer_ergonomics: 39.0
     discoverability: 66.7
     operational_transparency: 19.0
   previous_composite: 50.0
@@ -325,12 +332,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/harvis-dev/harvis-dev-2026-12-08T213943.png
 security:
 - kind: authentication
   name: Harvis Authentication

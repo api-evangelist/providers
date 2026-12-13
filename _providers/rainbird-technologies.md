@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.rainbird.ai
@@ -223,6 +225,14 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/rainbird-technologies-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/rainbirdai/ai-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/rainbirdai/graph-creation-skill
 created: '2026-07-17'
 description: Rainbird Technologies is an AI decision automation platform for regulated industries (banking and finance, insurance, tax and audit, healthcare, and law). It turns regulations, policies, and expert knowledge into deterministic, fully auditable decision systems using symbolic reasoning over knowledge graphs (Knowledge Maps), promising zero hallucinations and explainable, evidence-backed outcomes. The Rainbird API lets developers query a published Knowledge Map by starting a session, injecting known facts, running queries, answering the questions the engine asks, and retrieving the evidence chain behind every decision. Community and Enterprise hosting environments are offered, with first-party JavaScript/React and Go SDKs.
 image: https://rainbird.ai/wp-content/uploads/2023/01/rainbird-logo.png
@@ -237,8 +247,8 @@ overview: 'Rainbird Technologies publishes 1 API contract, indexed on the [APIs.
   The Rainbird Technologies catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Rainbird Technologies'' developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, support, changelog, and 25 more developer resources.'
-random_paper: 14
+  Rainbird Technologies'' developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, support, changelog, and 27 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -254,7 +264,7 @@ rules:
   slug: rainbird-technologies-rules
 score:
   band: developing
-  composite: 40.6
+  composite: 40.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -269,9 +279,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.58
+    base: 41.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.65
+    uncapped: 40.33
   coverage:
     artifact_dirs: 32
     catalog_earned: 41.5
@@ -279,12 +289,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 12.8
     contract_governance: 18.2
     contract_quality: 55.3
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 19.0
   previous_composite: 40.6
@@ -303,8 +313,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

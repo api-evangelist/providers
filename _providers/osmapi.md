@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -230,7 +232,7 @@ plans:
 - name: osmAPI Plans Pricing
   plan_count: 3
   slug: osmapi-plans-pricing
-random_paper: 25
+random_paper: 5
 rate_limits:
 - limit_count: 3
   name: osmAPI Rate Limits
@@ -249,7 +251,7 @@ rules:
   slug: osmapi-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 29.5
+  composite: 29.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -264,9 +266,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.0
+    base: 30.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.53
+    uncapped: 29.45
   coverage:
     artifact_dirs: 16
     catalog_earned: 54.3
@@ -274,12 +276,12 @@ score:
     catalog_gap: 60.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 10.6
     contract_governance: 9.8
     contract_quality: 59.9
-    developer_ergonomics: 20.2
+    developer_ergonomics: 19.8
     discoverability: 71.4
     operational_transparency: 11.9
   needs_work:
@@ -302,8 +304,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

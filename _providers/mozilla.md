@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -40,10 +42,10 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.8
-  scored_at: '2026-11-28'
+  score: 22.7
+  scored_at: '2026-12-12'
 api_count: 0
-artifact_total: 5
+artifact_total: 4
 common:
 - group: agent
   href: https://artifacts.apis.io/mozilla/llms/mozilla-llms.txt
@@ -154,6 +156,34 @@ common:
   title: ''
   type: DataLicense
   url: data-license/mozilla-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mozilla/bigquery-etl-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mozilla/rag-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mozilla/media-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mozilla/webcompat-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mozilla/firefox-mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mozilla/firefox-aidev-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mozilla/stmo-cli
 coverage:
   checked: '2026-10-28'
   detail: Glean documentation provides SDK guides but no machine‑readable API specification.
@@ -173,31 +203,26 @@ network: true
 overview: 'Mozilla Glean is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Telemetry, SDK, Open Source, Data Engineering, and Mozilla.
 
 
-  Mozilla Glean''s developer surface includes documentation, getting-started guide, support, engineering blog, and 20 more developer resources.'
-random_paper: 6
+  Mozilla Glean''s developer surface includes documentation, getting-started guide, support, engineering blog, and 27 more developer resources.'
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Mozilla Glean Rate Limits
   slug: mozilla-rate-limits
-scopes:
-- name: Mozilla Glean Scopes
-  scope_count: 0
-  slug: mozilla-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 26.3
+  band: emerging
+  composite: 24.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 1.56
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 25.5
       weight: 0.15
-    base: 23.23
+    base: 22.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.26
+    uncapped: 23.99
   coverage:
     artifact_dirs: 26
     catalog_earned: 27.0
@@ -205,12 +230,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.3
   facets:
     access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 45.2
+    developer_ergonomics: 41.2
     discoverability: 67.9
     operational_transparency: 14.3
   previous_composite: 26.3
@@ -222,9 +247,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 25.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,17 +36,18 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 7.7
-  scored_at: '2026-11-28'
+  score: 22.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 1
@@ -55,10 +57,14 @@ agentic_access:
   summary_line: 7 operations · 2 acting · 1 human-in-the-loop
 api_count: 3
 apis:
-- description: Programmatic read access to evidence rooms.
+- baseURL: https://auditexchange.getingeniousai.com
+  baseurl_source: declared
+  description: Programmatic read access to evidence rooms.
   name: AI Audit Exchange API
   slug: ai-audit-exchange-api
-- description: Automated decision-making notice kit API.
+- baseURL: https://admt.getingeniousai.com
+  baseurl_source: declared
+  description: Automated decision-making notice kit API.
   name: ADMT API
   slug: admt-api
 - description: Classify a user-agent string against AgentBlock's database.
@@ -179,7 +185,7 @@ modified: '2026-11-17'
 name: AI Audit Exchange (Ingenious AI)
 nav: Providers
 network: true
-overview: 'AI Audit Exchange (Ingenious AI) is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Audit, Platform, and California.
+overview: 'AI Audit Exchange (Ingenious AI) publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: AI Audit Exchange API, ADMT API, and AgentBlock API. Tagged areas include Company, Artificial Intelligence, Audit, Platform, and California.
 
 
   The AI Audit Exchange (Ingenious AI) catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -193,20 +199,20 @@ plans:
 random_paper: 2
 rules:
 - authorship: generated
-  effective_rule_count: 82
+  effective_rule_count: 84
   extends:
   - spectral:oas
   name: AI Audit Exchange (Ingenious AI) API Rules
-  rule_count: 41
+  rule_count: 43
   severity_counts:
-    error: 39
+    error: 40
     hint: 0
     info: 1
-    warn: 1
+    warn: 2
   slug: auditexchange-getingeniousai-com-rules
 score:
-  band: thin
-  composite: 31.5
+  band: developing
+  composite: 43.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -215,22 +221,28 @@ score:
       mean: 15.1
       score: 22.7
       weight: 0.15
-    base: 30.41
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.55
+    uncapped: 43.3
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 11.8
   facets:
     access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 0.0
-    developer_ergonomics: 28.6
+    contract_quality: 50.4
+    developer_ergonomics: 27.9
     discoverability: 89.3
     operational_transparency: 9.5
   needs_work:
@@ -243,6 +255,11 @@ score:
   provenance:
     agentic_access: derived
     conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 100.0
+      total: 3
     mcp: derived
   regulatory:
     applies: true
@@ -250,13 +267,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/auditexchange-getingeniousai-com/auditexchange-getingeniousai-com-2026-12-08T193249.png
 security:
 - kind: authentication
   name: AI Audit Exchange (Ingenious AI) Authentication

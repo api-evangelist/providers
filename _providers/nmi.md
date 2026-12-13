@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -9,16 +9,18 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: platform
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.6
-  scored_at: '2026-11-28'
+  score: 51.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 77
   human_in_the_loop: 0
@@ -50,7 +53,7 @@ agentic_access:
   operation_count: 123
   slug: nmi-agentic-access
   summary_line: 123 operations · 77 acting
-api_count: 9
+api_count: 10
 apis:
 - description: The NMI Three Step Redirect API keeps merchants outside the scope of transmitting sensitive payment data by routing cardholder information directly to NMI servers. Supports transaction, recurring bill
   name: NMI Three Step Redirect API
@@ -58,9 +61,9 @@ apis:
 - description: The NMI Customer-Present Cloud API enables browser-based point-of-sale payment processing without software installation. Supports cloud device registration and control, payment requests on connected d
   name: NMI Customer-Present Cloud API
   slug: nmi-customer-present-cloud-api
-- baseURL: https://secure.networkmerchants.com
-  baseurl_source: declared
-  description: Here you can find information about webhook events
+- baseURL: https://sandbox.nmi.com/api
+  baseurl_source: spec
+  description: ''
   name: NMI Webhook Events API
   phrasing_intents:
   - id: create-auth-v5
@@ -89,6 +92,37 @@ apis:
     question: How do I cancel a payment that hasn't settled yet?
   phrasing_ops: 8
   slug: nmi-payments-api
+- baseURL: https://secure.networkmerchants.com
+  baseurl_source: declared
+  description: Here you can find information about webhook events
+  name: NMI Payments Sign-Up API
+  phrasing_intents:
+  - id: create-auth-v5
+    intent: Authorize a payment
+    question: How do I hold funds on a card before capturing them?
+  - id: create-credit-v5
+    intent: Credit funds to a card
+    question: How do I refund money to a card without a prior charge?
+  - id: create-sale-v5
+    intent: Charge a card in one step
+    question: How do I charge a card and capture the payment in a single step?
+  - id: validate-payment-v5
+    intent: Validate a card without charging
+    question: How do I check a card is valid before charging it?
+  - id: get-payment-v5
+    intent: Get a payment
+    question: What are the details of a specific payment?
+  - id: capture-payment-v5
+    intent: Capture an authorized payment
+    question: How do I capture a previously authorized payment?
+  - id: refund-payment-v5
+    intent: Refund a settled payment
+    question: How do I refund a settled transaction back to the customer?
+  - id: void-payment-v5
+    intent: Void an unsettled payment
+    question: How do I cancel a payment that hasn't settled yet?
+  phrasing_ops: 8
+  slug: nmi-signup-payments-api
 - baseURL: https://secure.networkmerchants.com
   baseurl_source: declared
   description: The Affiliates API from NMI — 1 operation(s) for affiliates.
@@ -129,18 +163,18 @@ apis:
   - id: updateApplication
     intent: Update a draft application
     question: Can I change a merchant application while it's still a draft?
-  - id: uploadDocument
-    intent: Upload supporting documents for an application
-    question: Can I upload bank statements for an application?
-  - id: getApplicationDownloadAgreement
-    intent: Download a submitted application's agreement
-    question: Where do I download the signed agreement after submitting an application?
-  - id: updateApplicationInfo
-    intent: Add information to an application under review
-    question: What should I add to an application the underwriter asked for more info on?
   - id: getApplicationLegalConsent
     intent: Get the legal consent URL for an application
     question: Where do I get the legal consent URL for an application?
+  - id: getApplicationDownloadAgreement
+    intent: Download a submitted application's agreement
+    question: Where do I download the signed agreement after submitting an application?
+  - id: uploadDocument
+    intent: Upload supporting documents for an application
+    question: Can I upload bank statements for an application?
+  - id: submitApplication
+    intent: Submit a merchant application for review
+    question: How do I submit a merchant application?
   phrasing_ops: 9
   slug: nmi-applications-api
 - baseURL: https://secure.networkmerchants.com
@@ -285,21 +319,6 @@ apis:
   description: Gateway Features
   name: NMI Gateway Features API
   phrasing_intents:
-  - id: getSubAffiliateList
-    intent: List sub-affiliate accounts under my partner account
-    question: Which sub-affiliate accounts sit under my partner account?
-  - id: seeMerchantBilling
-    intent: See billing for merchants under my partner account
-    question: What billing has occurred on the merchants under my partner account?
-  - id: seeYourCommission
-    intent: See my commission earnings
-    question: How much commission have I earned this month?
-  - id: pullAllFeeSchedules
-    intent: List all fee schedules on my account
-    question: What fee schedules are available on my account?
-  - id: getFeesInSchedule
-    intent: List the fees in a fee schedule
-    question: What fees are set on a particular fee schedule?
   - id: createMerchant
     intent: Create a new merchant account
     question: How do I create a new merchant account in the gateway?
@@ -309,7 +328,22 @@ apis:
   - id: patch_v4-merchants-gateway-id
     intent: Assign a fee schedule or send a merchant's welcome email
     question: How do I assign a fee schedule to a merchant I already created?
-  phrasing_ops: 15
+  - id: getSpecificMerchantInformation
+    intent: Get a merchant's account details
+    question: What are the details of a specific merchant account?
+  - id: createMerchantKey
+    intent: Create an API key for a merchant account
+    question: How do I generate a new API key for a merchant?
+  - id: getSettlementTime
+    intent: Get a processor's settlement time
+    question: When does a processor settle funds?
+  - id: updatingSettlementTime
+    intent: Update a processor's settlement time
+    question: How do I change when a processor settles funds?
+  - id: getTransactionData
+    intent: Report live transactions for a merchant
+    question: What transactions have come through a sub-affiliate's merchants?
+  phrasing_ops: 10
   slug: nmi-gateway-features-api
 - baseURL: https://secure.networkmerchants.com
   baseurl_source: declared
@@ -346,28 +380,6 @@ apis:
     question: How do I onboard a merchant for CTV?
   phrasing_ops: 1
   slug: nmi-marketplace-app-api
-- baseURL: https://secure.networkmerchants.com
-  baseurl_source: declared
-  description: The Merchants API from NMI — 4 operation(s) for merchants.
-  name: NMI Merchants API
-  phrasing_intents:
-  - id: createMerchant
-    intent: Create a merchant account in the gateway
-    question: How do I create a new merchant account so I can add processors and value-added services?
-  - id: getMerchantList
-    intent: Search merchant accounts
-    question: Which merchants are boarded under my partner account?
-  - id: patch_v4-merchants-gateway-id
-    intent: Assign a fee schedule or send a merchant's welcome email
-    question: How do I assign a fee schedule to a merchant?
-  - id: getSpecificMerchantInformation
-    intent: Get a merchant's details
-    question: What are the details of one merchant account?
-  - id: createMerchantKey
-    intent: Create an API key for a merchant
-    question: How do I generate a new API key for a merchant?
-  phrasing_ops: 5
-  slug: nmi-merchants-api
 - baseURL: https://secure.networkmerchants.com
   baseurl_source: declared
   description: Get all the information required for application submissions
@@ -449,19 +461,6 @@ apis:
   slug: nmi-products-api
 - baseURL: https://secure.networkmerchants.com
   baseurl_source: declared
-  description: The Settlement Time API from NMI — 1 operation(s) for settlement time.
-  name: NMI Settlement Time API
-  phrasing_intents:
-  - id: getSettlementTime
-    intent: Get a processor's settlement time
-    question: What time does a processor settle funds each day?
-  - id: updatingSettlementTime
-    intent: Change a processor's settlement time
-    question: How do I change when a processor settles its funds?
-  phrasing_ops: 2
-  slug: nmi-settlement-time-api
-- baseURL: https://secure.networkmerchants.com
-  baseurl_source: declared
   description: Subscription management endpoints
   name: NMI Subscriptions API
   phrasing_intents:
@@ -490,24 +489,8 @@ apis:
   - id: processTransaction
     intent: Process a card payment
     question: How do I take a card payment over the NMI gateway?
-  - id: getTransactionData
-    intent: Search live transactions
-    question: Can I see live transactions for my sub-merchants?
-  phrasing_ops: 2
+  phrasing_ops: 1
   slug: nmi-transactions-api
-- baseURL: https://secure.networkmerchants.com
-  baseurl_source: declared
-  description: The Users API from NMI — 2 operation(s) for users.
-  name: NMI Users API
-  phrasing_intents:
-  - id: checkUsernameAvailability
-    intent: Check whether a username is available
-    question: Is a username already taken before I create a merchant?
-  - id: getMerchantOrPartnerUserInfo
-    intent: Look up users under a merchant or partner
-    question: Which users belong to a merchant or sub-affiliate account?
-  phrasing_ops: 2
-  slug: nmi-users-api
 - baseURL: https://secure.networkmerchants.com
   baseurl_source: declared
   description: Here you can find information about webhook events
@@ -535,12 +518,106 @@ apis:
     question: How do I stop webhook notifications being sent to a URL?
   phrasing_ops: 5
   slug: nmi-webhook-subscriptions-api
-artifact_total: 117
+- baseURL: https://secure.networkmerchants.com
+  baseurl_source: declared
+  description: The Merchants API from NMI, for merchants.
+  name: NMI Merchants API
+  phrasing_intents:
+  - id: createMerchant
+    intent: Create a merchant account in the gateway
+    question: How do I create a new merchant account so I can add processors and value-added services?
+  - id: getMerchantList
+    intent: Search merchant accounts
+    question: Which merchants are boarded under my partner account?
+  - id: patch_v4-merchants-gateway-id
+    intent: Assign a fee schedule or send a merchant's welcome email
+    question: How do I assign a fee schedule to a merchant?
+  - id: getSpecificMerchantInformation
+    intent: Get a merchant's details
+    question: What are the details of one merchant account?
+  - id: createMerchantKey
+    intent: Create an API key for a merchant
+    question: How do I generate a new API key for a merchant?
+  phrasing_ops: 5
+  slug: nmi-merchants-api
+- baseURL: https://secure.networkmerchants.com
+  baseurl_source: declared
+  description: The Settlement Time API from NMI, for settlement time.
+  name: NMI Settlement Time API
+  phrasing_intents:
+  - id: getSettlementTime
+    intent: Get a processor's settlement time
+    question: What time does a processor settle funds each day?
+  - id: updatingSettlementTime
+    intent: Change a processor's settlement time
+    question: How do I change when a processor settles its funds?
+  phrasing_ops: 2
+  slug: nmi-settlement-time-api
+- baseURL: https://secure.networkmerchants.com
+  baseurl_source: declared
+  description: The Users API from NMI, for users.
+  name: NMI Users API
+  phrasing_intents:
+  - id: checkUsernameAvailability
+    intent: Check whether a username is available
+    question: Is a username already taken before I create a merchant?
+  - id: getMerchantOrPartnerUserInfo
+    intent: Look up users under a merchant or partner
+    question: Which users belong to a merchant or sub-affiliate account?
+  phrasing_ops: 2
+  slug: nmi-users-api
+artifact_total: 123
 asyncapis:
 - description: ''
   name: Nmi Webhooks
   slug: nmi-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/nmi/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: start
+  href: https://artifacts.apis.io/nmi/sandbox/nmi-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/nmi-sandbox.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.nmi.com/developers/security/
+- group: build
+  href: https://artifacts.apis.io/nmi/errors/nmi-decline-codes.yml
+  title: ''
+  type: DeclineCodes
+  url: errors/nmi-decline-codes.yml
+- group: other
+  href: https://artifacts.apis.io/nmi/overlays/nmi-affiliates-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/nmi-affiliates-api-phrasing-overlay.yaml
+- group: build
+  href: https://artifacts.apis.io/nmi/integrations/nmi-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/nmi-integration-edges.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.nmi.com/reference
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.nmi.com/docs/quick-start
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.nmi.com/
+- group: auth
+  href: https://artifacts.apis.io/nmi/security/nmi-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/nmi-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/nmi/capabilities/nmi-capability-edges.yml
   title: ''
@@ -672,10 +749,6 @@ common:
   title: ''
   type: Integration Portal
   url: https://secure.networkmerchants.com/gw/merchants/resources/integration/integration_portal.php
-- group: start
-  title: ''
-  type: Sandbox
-  url: https://docs.nmi.com/docs/sandbox-testing
 - group: operate
   title: ''
   type: Support
@@ -688,18 +761,6 @@ common:
   title: ''
   type: Contact
   url: https://www.nmi.com/about-us/contact-us/
-- group: commercial
-  title: ''
-  type: Plans
-  url: https://raw.githubusercontent.com/api-evangelist/nmi/refs/heads/main/plans/plans.yml
-- group: operate
-  title: ''
-  type: RateLimits
-  url: https://raw.githubusercontent.com/api-evangelist/nmi/refs/heads/main/rate-limits/rate-limits.yml
-- group: commercial
-  title: ''
-  type: FinOps
-  url: https://raw.githubusercontent.com/api-evangelist/nmi/refs/heads/main/finops/finops.yml
 - group: commercial
   href: https://artifacts.apis.io/nmi/terms/nmi-terms-of-service.yml
   title: ''
@@ -980,34 +1041,34 @@ modified: '2026-09-16'
 name: NMI
 nav: Providers
 network: true
-overview: 'NMI publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Webhook Events API, Affiliates API, Apple Pay API, and 25 more. Tagged areas include Payments, Payment Gateway, Payment Processing, Tokenization, and Recurring Billing.
+overview: 'NMI publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Webhook Events API, Payments Sign-Up API, Affiliates API, and 26 more. Tagged areas include Payments, Payment Gateway, Payment Processing, Tokenization, and Recurring Billing.
 
 
   The NMI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  NMI''s developer surface includes authentication, developer portal, sandbox, support, engineering blog, and 34 more developer resources.'
+  NMI''s developer surface includes sandbox, API reference, getting-started guide, documentation, authentication, developer portal, support, and 38 more developer resources.'
 plans:
 - name: Plans
   plan_count: 3
   slug: plans
-random_paper: 12
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Rate Limits
   slug: rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 54
+  effective_rule_count: 100
   extends:
   - spectral:oas
   name: NMI API Rules
-  rule_count: 13
+  rule_count: 59
   severity_counts:
-    error: 6
+    error: 35
     hint: 0
-    info: 2
-    warn: 5
+    info: 5
+    warn: 19
   slug: nmi-rules
 scopes:
 - name: NMI Scopes
@@ -1015,15 +1076,15 @@ scopes:
   slug: nmi-scopes
   summary_line: 6 scopes · clientCredentials
 score:
-  band: developing
-  composite: 50.1
+  band: strong
+  composite: 56.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.96
+      contribution: 1.63
       facet: regulatory
       mean: 19.5
-      score: 25.9
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1031,23 +1092,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.87
+    base: 55.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.12
+    uncapped: 56.44
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 68.8
+    artifact_dirs: 42
+    catalog_earned: 58.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 46.3
+    catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.3
   facets:
-    access_clarity: 36.2
+    access_clarity: 48.9
     contract_governance: 22.0
     contract_quality: 79.9
-    developer_ergonomics: 48.8
-    discoverability: 93.3
+    developer_ergonomics: 72.6
+    discoverability: 76.7
     operational_transparency: 7.1
   previous_composite: 50.1
   provenance:
@@ -1059,15 +1120,16 @@ score:
       marker_coverage: 100.0
       total: 26
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -1081,6 +1143,20 @@ security:
   name: NMI Domain Security
   slug: nmi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: trust-center
+  name: NMI Trust Center
+  slug: nmi-trust-center
+  summary_line: PCI DSS, GDPR
+skill_count: 4
+skills:
+- name: nmi-create-customer-with-addresses
+  slug: nmi-create-customer-with-addresses
+- name: nmi-process-sale-and-capture
+  slug: nmi-process-sale-and-capture
+- name: nmi-process-transaction-and-fetch-data
+  slug: nmi-process-transaction-and-fetch-data
+- name: nmi-provision-merchant
+  slug: nmi-provision-merchant
 slug: nmi
 tags:
 - Payments

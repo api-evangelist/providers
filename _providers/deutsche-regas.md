@@ -4,6 +4,6 @@ layout: provider
 name: deutsche-regas
 nav: Providers
 network: true
-random_paper: 24
+random_paper: 0
 slug: deutsche-regas
 ---

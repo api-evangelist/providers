@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 7
 apis:
 - description: 'The HAL+JSON REST API of the same repository, on the same University host. Verified live 2026-09-01: anonymous GET https://gupea.ub.gu.se/server/api returned HTTP 200 application/hal+json, 8,531 bytes'
@@ -201,7 +203,7 @@ apis:
   description: The Word Picture API from University of Gothenburg — 2 operation(s) for word picture.
   name: University of Gothenburg Word Picture API
   slug: university-of-gothenburg-word-picture-api
-artifact_total: 50
+artifact_total: 49
 common:
 - group: company
   title: ''
@@ -444,7 +446,7 @@ plans:
 - name: University of Gothenburg Plans Pricing
   plan_count: 2
   slug: university-of-gothenburg-plans-pricing
-random_paper: 6
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: University of Gothenburg Rate Limits
@@ -461,21 +463,16 @@ rules:
     info: 0
     warn: 5
   slug: university-of-gothenburg-rules
-scopes:
-- name: University of Gothenburg Scopes
-  scope_count: 0
-  slug: university-of-gothenburg-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 41.6
+  composite: 40.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.5
+      contribution: 0.03
       facet: regulatory
       mean: 18.4
-      score: 28.4
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -483,9 +480,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 39.68
+    base: 40.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.58
+    uncapped: 40.5
   coverage:
     artifact_dirs: 26
     catalog_earned: 57.0
@@ -493,12 +490,12 @@ score:
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.1
   facets:
     access_clarity: 25.5
     contract_governance: 40.9
-    contract_quality: 62.1
-    developer_ergonomics: 33.3
+    contract_quality: 64.2
+    developer_ergonomics: 32.6
     discoverability: 62.5
     operational_transparency: 9.5
   jurisdiction:
@@ -519,7 +516,7 @@ score:
   provenance:
     conformance: first-party
     contracts:
-      callable: 3.8
+      callable: 69.2
       derived: 1
       marker_coverage: 3.8
       total: 26
@@ -528,9 +525,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

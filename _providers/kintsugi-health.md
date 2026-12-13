@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 6
 apis:
 - description: Provides endpoints to initiate a session, submit audio, retrieve results, and submit feedback for voice biomarker analysis.
@@ -249,7 +251,7 @@ overview: 'Kintsugi Health is listed with 6 APIs on the [APIs.io](https://apis.i
 
 
   Kintsugi Health''s developer surface includes authentication, documentation, getting-started guide, support, engineering blog, and 22 more developer resources.'
-random_paper: 19
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -264,15 +266,15 @@ rules:
     warn: 2
   slug: kintsugi-health-rules
 score:
-  band: developing
-  composite: 40.1
+  band: thin
+  composite: 38.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.26
+      contribution: 1.71
       facet: regulatory
       mean: 12.1
-      score: 27.2
+      score: 23.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -280,9 +282,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 38.57
+    base: 37.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.13
+    uncapped: 38.04
   coverage:
     artifact_dirs: 24
     catalog_earned: 60.8
@@ -290,12 +292,12 @@ score:
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.1
   facets:
-    access_clarity: 38.3
+    access_clarity: 31.9
     contract_governance: 35.6
     contract_quality: 29.5
-    developer_ergonomics: 57.1
+    developer_ergonomics: 55.8
     discoverability: 66.1
     operational_transparency: 9.5
   previous_composite: 40.1
@@ -316,9 +318,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 27.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 23.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

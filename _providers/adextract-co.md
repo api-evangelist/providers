@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -45,13 +47,13 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 22.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Hosted MCP server providing ad intelligence for AI agents across Meta, Google, TikTok, and LinkedIn. Connect via the MCP endpoint to search competitor ads.
   name: adextract MCP Server
   slug: adextract-mcp-server
-artifact_total: 6
+artifact_total: 5
 common:
 - group: commercial
   href: https://artifacts.apis.io/adextract-co/plans/adextract-co-plans-pricing.yml
@@ -179,39 +181,34 @@ plans:
 - name: adextract Plans Pricing
   plan_count: 2
   slug: adextract-co-plans-pricing
-random_paper: 19
-scopes:
-- name: adextract Scopes
-  scope_count: 0
-  slug: adextract-co-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+random_paper: 11
 score:
-  band: thin
-  composite: 27.1
+  band: emerging
+  composite: 25.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.01
+      contribution: -0.36
       facet: regulatory
       mean: 15.1
-      score: 21.8
+      score: 12.7
       weight: 0.15
-    base: 26.12
+    base: 25.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.13
+    uncapped: 25.6
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
     access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 35.7
+    developer_ergonomics: 34.9
     discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
@@ -228,14 +225,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 12.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/adextract-co/adextract-co-2026-12-08T091120.png
 security:
 - kind: authentication
   name: adextract Authentication

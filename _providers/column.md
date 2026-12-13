@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-28'
+  score: 39.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 172
   human_in_the_loop: 1
@@ -50,7 +52,7 @@ agentic_access:
   operation_count: 292
   slug: column-agentic-access
   summary_line: 292 operations · 172 acting · 1 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - description: Issue, print, mail and deposit physical checks.
   name: Column Check Services API
@@ -85,11 +87,6 @@ apis:
     question: How do I add a new account number to a bank account?
   phrasing_ops: 4
   slug: column-accountnumber-api
-- baseURL: https://api.column.com/
-  baseurl_source: declared
-  description: The BankAccount API from Column, for bankaccount.
-  name: Column Bank Account API
-  slug: column-bankaccount-api
 - baseURL: https://api.column.com/
   baseurl_source: declared
   description: The Cards API from Column, for cards.
@@ -627,7 +624,52 @@ apis:
     question: How do I check that a webhook endpoint is receiving events correctly?
   phrasing_ops: 16
   slug: column-webhook-api
-artifact_total: 51
+- baseURL: https://api.column.com/
+  baseurl_source: declared
+  description: The TransferFxtrade API from Column, for transferfxtrade.
+  name: Column Transfer Fxtrade API
+  slug: column-transferfxtrade-api
+- baseURL: https://api.column.com/
+  baseurl_source: declared
+  description: The TransferLocal API from Column, for transferlocal.
+  name: Column Transfer Local API
+  slug: column-transferlocal-api
+- baseURL: https://api.column.com/
+  baseurl_source: declared
+  description: The Bank Account API from Column — 6 operation(s) for bank account.
+  name: Column Bank Account API
+  phrasing_intents:
+  - id: BankAccount_ListBankAccounts
+    intent: List bank accounts
+    question: Which bank accounts on my platform have a balance below a certain amount?
+  - id: BankAccount_CreateBankAccount
+    intent: Create a bank account
+    question: How do I open a new checking account for an entity?
+  - id: BankAccount_DeleteBankAccount
+    intent: Delete a bank account
+    question: How do I permanently close a bank account?
+  - id: BankAccount_GetBankAccount
+    intent: Get a bank account
+    question: What is the current balance and status of a specific bank account?
+  - id: BankAccount_UpdateBankAccount
+    intent: Update a bank account
+    question: How do I change the display name of an existing bank account?
+  - id: BankAccount_ListBankAccountActivities
+    intent: List a bank account's activity
+    question: What transactions posted to a bank account each day?
+  - id: BankAccount_GetBankAccountHistory
+    intent: Get a bank account's daily summary history
+    question: What was the daily balance of an account over the last year?
+  - id: BankAccount_AddBankAccountOwner
+    intent: Add an owner to a bank account
+    question: How do I make another entity a joint owner of a bank account?
+  phrasing_ops: 9
+  slug: column-bank-account-api
+artifact_total: 174
+asyncapis:
+- description: ''
+  name: Column Webhooks
+  slug: column-webhooks
 collections:
 - collection_type: open
   name: Column Account Numbers API
@@ -672,6 +714,106 @@ collections:
   name: Column API
   slug: open-column
 common:
+- group: design
+  href: https://artifacts.apis.io/column/rules/column-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/column-rules.yml
+- group: design
+  href: https://artifacts.apis.io/column/json-ld/column-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/column-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/column/vocabulary/column-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/column-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/column/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/column/asyncapi/column-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/column-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/column/data-model/column-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/column-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/column/changelog/column-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/column-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/column/conventions/column-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/column-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/column/conventions/column-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/column-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/column/errors/column-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/column-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/column/conformance/column-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/column-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/column/overlays/column-account-numbers-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/column-account-numbers-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/column/llms/column-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/column-llms.txt
+- group: other
+  href: https://artifacts.apis.io/column/hosts/column-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/column-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/column/integrations/column-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/column-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/column/vendors/column-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/column-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://column.com/security/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://column.com/legal/privacy-notice/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://column.com/press/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.column.com/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/column
 - group: other
   href: https://artifacts.apis.io/column/capabilities/column-capability-edges.yml
   title: ''
@@ -752,7 +894,7 @@ common:
   type: LlmsText
   url: https://column.com/llms.txt
 created: '2026-05-08'
-description: Column is a chartered nationally-regulated bank purpose-built for developer APIs. Offers ACH, wires, FedNow, checks, BIN sponsorship, and bank-direct ledgering.
+description: Column is a nationally chartered bank that provides a programmable banking platform for fintechs and technology companies. It offers API‑driven services to move, hold, and lend dollars at scale, including operating accounts, domestic and international payments, card programs, and lending infrastructure. The platform is built from scratch with direct connections to the Federal Reserve, The Clearing House, and global networks.
 finops:
 - has_sources: true
   method: generated
@@ -762,50 +904,401 @@ finops:
   slug: column-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/column.png
+json_schemas:
+- name: AccountNumber
+  property_count: 10
+  slug: column-account-number
+- name: ACHPositivePayRuleResponse
+  property_count: 6
+  slug: column-achpositive-pay-rule-response
+- name: ACHTransfer
+  property_count: 53
+  slug: column-achtransfer
+- name: ApplyLoanCollateralRequest
+  property_count: 3
+  slug: column-apply-loan-collateral-request
+- name: BankAccountList
+  property_count: 2
+  slug: column-bank-account-list
+- name: BankAccountSummaryHistory
+  property_count: 2
+  slug: column-bank-account-summary-history
+- name: BankAccountWithDetails
+  property_count: 19
+  slug: column-bank-account-with-details
+- name: BookTransferList
+  property_count: 2
+  slug: column-book-transfer-list
+- name: BookTransfer
+  property_count: 13
+  slug: column-book-transfer
+- name: CancelLocalTransferRequest
+  property_count: 1
+  slug: column-cancel-local-transfer-request
+- name: CardDispute
+  property_count: 29
+  slug: column-card-dispute
+- name: Card
+  property_count: 26
+  slug: column-card
+- name: CardToken
+  property_count: 22
+  slug: column-card-token
+- name: CardTransaction
+  property_count: 21
+  slug: column-card-transaction
+- name: CheckFrontImagingResponse
+  property_count: 13
+  slug: column-check-front-imaging-response
+- name: CheckTransfer
+  property_count: 58
+  slug: column-check-transfer
+- name: ClearBookTransferRequest
+  property_count: 3
+  slug: column-clear-book-transfer-request
+- name: clearDisbursementRequest
+  property_count: 2
+  slug: column-clear-disbursement-request
+- name: Counterparty
+  property_count: 21
+  slug: column-counterparty
+- name: CreateAccountNumberParams
+  property_count: 4
+  slug: column-create-account-number-params
+- name: CreateAchTransfer
+  property_count: 25
+  slug: column-create-ach-transfer
+- name: CreateACHPositivePayRuleRequest
+  property_count: 5
+  slug: column-create-achpositive-pay-rule-request
+- name: CreateAmendmentRequest
+  property_count: 12
+  slug: column-create-amendment-request
+- name: CreateBankAccountRequest
+  property_count: 10
+  slug: column-create-bank-account-request
+- name: CreateBookTransferRequest
+  property_count: 10
+  slug: column-create-book-transfer-request
+- name: CreateBusinessEntity
+  property_count: 27
+  slug: column-create-business-entity
+- name: CreateCounterparty
+  property_count: 16
+  slug: column-create-counterparty
+- name: CreateDisbursementRequest
+  property_count: 9
+  slug: column-create-disbursement-request
+- name: CreateFXTradeRequest
+  property_count: 10
+  slug: column-create-fxtrade-request
+- name: CreateInternationalWireTransferRequest
+  property_count: 16
+  slug: column-create-international-wire-transfer-request
+- name: CreateLoanPaymentRequest
+  property_count: 9
+  slug: column-create-loan-payment-request
+- name: CreateLoanRequest
+  property_count: 16
+  slug: column-create-loan-request
+- name: CreateLoanSaleRequest
+  property_count: 5
+  slug: column-create-loan-sale-request
+- name: CreateLocalTransferRequest
+  property_count: 11
+  slug: column-create-local-transfer-request
+- name: CreateLockboxRequest
+  property_count: 4
+  slug: column-create-lockbox-request
+- name: CreatePersonEntity
+  property_count: 24
+  slug: column-create-person-entity
+- name: CreateRealtimeRFP
+  property_count: 6
+  slug: column-create-realtime-rfp
+- name: CreateRealtimeTransfer
+  property_count: 11
+  slug: column-create-realtime-transfer
+- name: CreateWebhookEndpointRequest
+  property_count: 3
+  slug: column-create-webhook-endpoint-request
+- name: CreateWireDrawdownRequest
+  property_count: 6
+  slug: column-create-wire-drawdown-request
+- name: CreateWireTransferRequest
+  property_count: 15
+  slug: column-create-wire-transfer-request
+- name: CustomerFacingAdminTransfer
+  property_count: 10
+  slug: column-customer-facing-admin-transfer
+- name: DepositCheckRequest
+  property_count: 9
+  slug: column-deposit-check-request
+- name: DocumentList
+  property_count: 2
+  slug: column-document-list
+- name: Document
+  property_count: 9
+  slug: column-document
+- name: EmptyResponse
+  property_count: 0
+  slug: column-empty-response
+- name: EntityAdditionalRequirementsJSON
+  property_count: 31
+  slug: column-entity-additional-requirements-json
+- name: Entity
+  property_count: 13
+  slug: column-entity
+- name: Event
+  property_count: 4
+  slug: column-event
+- name: FinancialInstitution
+  property_count: 18
+  slug: column-financial-institution
+- name: FXQuote
+  property_count: 11
+  slug: column-fxquote
+- name: FXTradeConfig
+  property_count: 3
+  slug: column-fxtrade-config
+- name: FXTradeList
+  property_count: 2
+  slug: column-fxtrade-list
+- name: FXTrade
+  property_count: 24
+  slug: column-fxtrade
+- name: IBAN
+  property_count: 9
+  slug: column-iban
+- name: IssueCheckRequest
+  property_count: 10
+  slug: column-issue-check-request
+- name: ListAccountNumbersResponse
+  property_count: 2
+  slug: column-list-account-numbers-response
+- name: ListACHPositivePayRulesResponse
+  property_count: 2
+  slug: column-list-achpositive-pay-rules-response
+- name: ListBankAccountActivitiesResponse
+  property_count: 3
+  slug: column-list-bank-account-activities-response
+- name: ListCheckReturnResponse
+  property_count: 2
+  slug: column-list-check-return-response
+- name: ListCheckTransfers
+  property_count: 2
+  slug: column-list-check-transfers
+- name: ListCounterpartiesResponse
+  property_count: 2
+  slug: column-list-counterparties-response
+- name: ListEventsResponse
+  property_count: 2
+  slug: column-list-events-response
+- name: ListFinancialInstitution
+  property_count: 2
+  slug: column-list-financial-institution
+- name: ListLoanDisbursements
+  property_count: 2
+  slug: column-list-loan-disbursements
+- name: ListLoanPayment
+  property_count: 2
+  slug: column-list-loan-payment
+- name: ListLoanProgramsResponse
+  property_count: 2
+  slug: column-list-loan-programs-response
+- name: ListLoanSalesResponse
+  property_count: 2
+  slug: column-list-loan-sales-response
+- name: ListLockboxes
+  property_count: 2
+  slug: column-list-lockboxes
+- name: ListSettlementReportsResponse
+  property_count: 2
+  slug: column-list-settlement-reports-response
+- name: ListTransfers
+  property_count: 3
+  slug: column-list-transfers
+- name: ListWebhookDeliveries
+  property_count: 1
+  slug: column-list-webhook-deliveries
+- name: ListWebhookEndpoints
+  property_count: 1
+  slug: column-list-webhook-endpoints
+- name: LoanDisbursement
+  property_count: 12
+  slug: column-loan-disbursement
+- name: LoanPayment
+  property_count: 19
+  slug: column-loan-payment
+- name: LoanProgram
+  property_count: 15
+  slug: column-loan-program
+- name: LoanSale
+  property_count: 13
+  slug: column-loan-sale
+- name: LoanSaleSummary
+  property_count: 8
+  slug: column-loan-sale-summary
+- name: Loan
+  property_count: 26
+  slug: column-loan
+- name: LocalTransferList
+  property_count: 2
+  slug: column-local-transfer-list
+- name: LocalTransfer
+  property_count: 32
+  slug: column-local-transfer
+- name: Lockbox
+  property_count: 11
+  slug: column-lockbox
+- name: QueryFXQuoteRequest
+  property_count: 5
+  slug: column-query-fxquote-request
+- name: RealtimeReturnRequest
+  property_count: 10
+  slug: column-realtime-return-request
+- name: RealtimeRFP
+  property_count: 24
+  slug: column-realtime-rfp
+- name: RealtimeTransfer
+  property_count: 35
+  slug: column-realtime-transfer
+- name: ReturnLocalTransferRequest
+  property_count: 1
+  slug: column-return-local-transfer-request
+- name: SettlementReportRequest
+  property_count: 4
+  slug: column-settlement-report-request
+- name: SettlementReport
+  property_count: 19
+  slug: column-settlement-report
+- name: SimulateCardAuthorizationRequest
+  property_count: 16
+  slug: column-simulate-card-authorization-request
+- name: SimulateCardFinancialRequest
+  property_count: 12
+  slug: column-simulate-card-financial-request
+- name: SimulateCreateTaxFormRequest
+  property_count: 3
+  slug: column-simulate-create-tax-form-request
+- name: SimulateDepositIssuedCheckRequest
+  property_count: 4
+  slug: column-simulate-deposit-issued-check-request
+- name: SimulateRealtimeReceiveCreditRequest
+  property_count: 3
+  slug: column-simulate-realtime-receive-credit-request
+- name: SimulateReceiveLocalTransferRequest
+  property_count: 3
+  slug: column-simulate-receive-local-transfer-request
+- name: SimulateReceiveWireDrawdownRequest
+  property_count: 4
+  slug: column-simulate-receive-wire-drawdown-request
+- name: SimulateSettleCheckTransferRequest
+  property_count: 1
+  slug: column-simulate-settle-check-transfer-request
+- name: SwiftTracking
+  property_count: 11
+  slug: column-swift-tracking
+- name: SwiftTransfer
+  property_count: 61
+  slug: column-swift-transfer
+- name: TaxForm
+  property_count: 24
+  slug: column-tax-form
+- name: UpdateAccountNumberRequest
+  property_count: 4
+  slug: column-update-account-number-request
+- name: UpdateBankAccountRequest
+  property_count: 9
+  slug: column-update-bank-account-request
+- name: UpdateBookTransferRequest
+  property_count: 3
+  slug: column-update-book-transfer-request
+- name: UpdateBusinessEntity
+  property_count: 25
+  slug: column-update-business-entity
+- name: updateDisbursementRequest
+  property_count: 2
+  slug: column-update-disbursement-request
+- name: UpdateFXTradeConfigRequest
+  property_count: 3
+  slug: column-update-fxtrade-config-request
+- name: UpdateLoanProgramRequest
+  property_count: 4
+  slug: column-update-loan-program-request
+- name: UpdateLoanRequest
+  property_count: 12
+  slug: column-update-loan-request
+- name: UpdatePersonEntity
+  property_count: 23
+  slug: column-update-person-entity
+- name: UpdateWebhookEndpointRequest
+  property_count: 4
+  slug: column-update-webhook-endpoint-request
+- name: VerifyWebhookEndpointRequest
+  property_count: 1
+  slug: column-verify-webhook-endpoint-request
+- name: WebhookEndpoint
+  property_count: 8
+  slug: column-webhook-endpoint
+- name: WireDrawdownRequest
+  property_count: 27
+  slug: column-wire-drawdown-request
+- name: WireReturnRequest
+  property_count: 15
+  slug: column-wire-return-request
+- name: WireTransfer
+  property_count: 71
+  slug: column-wire-transfer
+jsonld:
+- class_count: 120
+  name: Column Context
+  property_count: 423
+  slug: column-context
 layout: provider
 modified: '2026-05-30'
 name: Column
 nav: Providers
 network: true
-overview: 'Column publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Webhooks, Account Number API, Bank Account API, and 27 more. Tagged areas include Fintech, Banking, Banking as a Service, ACH, and Wires.
+overview: 'Column publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Webhooks, Account Number API, Cards API, and 29 more. Tagged areas include Fintech, Banking, Banking as a Service, ACH, and Wires.
 
 
-  The Column catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Column catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Column''s developer surface includes sandbox, API reference, changelog, getting-started guide, authentication, engineering blog, and 12 more developer resources.'
+  Column''s developer surface includes changelog, documentation, sandbox, API reference, getting-started guide, authentication, engineering blog, and 32 more developer resources.'
 plans:
 - name: Column Plans Pricing
   plan_count: 1
   slug: column-plans-pricing
-random_paper: 4
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: Column Rate Limits
   slug: column-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 99
+  effective_rule_count: 102
   extends:
   - spectral:oas
   name: Column API Rules
-  rule_count: 58
+  rule_count: 61
   severity_counts:
     error: 44
     hint: 0
-    info: 6
-    warn: 8
+    info: 4
+    warn: 13
   slug: column-rules
 score:
-  band: thin
-  composite: 38.0
+  band: developing
+  composite: 49.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.36
+      contribution: -0.58
       facet: regulatory
       mean: 20.4
-      score: 4.7
+      score: 16.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -813,47 +1306,50 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.11
+    base: 51.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.05
+    uncapped: 49.87
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 40.5
+    artifact_dirs: 36
+    catalog_earned: 66.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 74.5
+    catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.4
+  delta: 11.4
   facets:
-    access_clarity: 14.9
-    contract_governance: 13.6
-    contract_quality: 59.2
-    developer_ergonomics: 50.0
-    discoverability: 64.3
-    operational_transparency: 40.5
+    access_clarity: 23.4
+    contract_governance: 22.0
+    contract_quality: 76.4
+    developer_ergonomics: 50.6
+    discoverability: 75.0
+    operational_transparency: 54.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 35.6
+  previous_composite: 38.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 39.4
-      total: 66
+      marker_coverage: 96.6
+      total: 29
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 4.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 16.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -867,6 +1363,16 @@ security:
   name: Column Domain Security
   slug: column-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 4
+skills:
+- name: column-create-and-settle-ach-transfer
+  slug: column-create-and-settle-ach-transfer
+- name: column-create-international-wire-transfer
+  slug: column-create-international-wire-transfer
+- name: column-create-verify-webhook-endpoint
+  slug: column-create-verify-webhook-endpoint
+- name: column-transfer-wire-create-and-settle
+  slug: column-transfer-wire-create-and-settle
 slug: column
 tags:
 - Fintech

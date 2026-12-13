@@ -16,12 +16,14 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-28'
+  score: 39.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -53,7 +56,7 @@ agentic_access:
   operation_count: 63
   slug: deepl-agentic-access
   summary_line: 63 operations · 33 acting
-api_count: 1
+api_count: 3
 apis:
 - baseURL: https://api.deepl.com/v3
   baseurl_source: declared
@@ -343,7 +346,17 @@ apis:
     question: Has my voice translation job finished yet?
   phrasing_ops: 2
   slug: deepl-voicetranslatejob-api
-artifact_total: 47
+- baseURL: https://api.deepl.com
+  baseurl_source: declared
+  description: The style profile endpoints allow you to create, inspect, edit and delete style profiles. A style profile bundles glossaries, style rule lists and translation memories under one ID. Pass its `style_pr
+  name: DeepL Manage Style Profiles API
+  slug: deepl-managestyleprofiles-api
+- baseURL: https://api.deepl.com
+  baseurl_source: declared
+  description: 'The example document endpoints allow you to manage your account''s example documents. An example document is a document written in the language you translate into. Translations that reference it adapt '
+  name: DeepL Example Documents API
+  slug: deepl-exampledocuments-api
+artifact_total: 60
 asyncapis:
 - description: WebSocket streaming API for real-time voice transcription and translation. After obtaining a streaming URL and token via the REST API (POST /v3/voice/realtime), establish a WebSocket connection to str
   name: DeepL Voice API - WebSocket Streaming
@@ -395,6 +408,157 @@ collections:
   name: DeepL Translation Documents Write API
   slug: open-deepl-write-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/deepl/lifecycle/deepl-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/deepl-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/deepl/lifecycle/deepl-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/deepl-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/deepl/rules/deepl-translation-api-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/deepl-translation-api-rules.yml
+- group: design
+  href: https://artifacts.apis.io/deepl/rules/deepl-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/deepl-rules.yml
+- group: design
+  href: https://artifacts.apis.io/deepl/rules/deepl-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/deepl-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/deepl/rules/deepl-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/deepl-asyncapi-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/deepl/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/deepl/data-model/deepl-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/deepl-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/deepl/cli/deepl-cli.yml
+  title: ''
+  type: CLI
+  url: cli/deepl-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/deepl/changelog/deepl-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/deepl-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://deepl.safebase.us/
+- group: auth
+  title: ''
+  type: Security
+  url: https://dee.pl/vuln-policy
+- group: design
+  href: https://artifacts.apis.io/deepl/errors/deepl-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/deepl-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/deepl/conformance/deepl-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/deepl-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/deepl/overlays/deepl-adminapi-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/deepl-adminapi-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/deepl/llms/deepl-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/deepl-llms.txt
+- group: other
+  href: https://artifacts.apis.io/deepl/a2a/deepl-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/deepl-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/deepl/mcp/deepl-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/deepl-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/deepl/well-known/deepl-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/deepl-security.txt
+- group: auth
+  href: https://artifacts.apis.io/deepl/well-known/deepl-app-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/deepl-app-security.txt
+- group: agent
+  href: https://artifacts.apis.io/deepl/well-known/deepl-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/deepl-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/deepl/hosts/deepl-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/deepl-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/deepl/integrations/deepl-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/deepl-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/deepl/vendors/deepl-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/deepl-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/deepl/packages/deepl-packages.yml
+  title: ''
+  type: Packages
+  url: packages/deepl-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.deepl.com/hc/en-us
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.deepl.com/en/signup?cta=checkout&is_api=true&productId=api-developer
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.deepl.com/en/press
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/DeepL
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.deepl.com/docs/getting-started/quickstart
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.deepl.com/api-reference/translate/request-translation
+- group: company
+  title: ''
+  type: Website
+  url: https://www.deepl.com/
 - group: other
   href: https://artifacts.apis.io/deepl/capabilities/deepl-capability-edges.yml
   title: ''
@@ -544,12 +708,33 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/deepl.png
 json_schemas:
+- name: ConfiguredRules
+  property_count: 7
+  slug: deepl-configured-rules
 - name: DeepL Glossary
   property_count: 7
   slug: deepl-glossary
+- name: StyleProfile
+  property_count: 10
+  slug: deepl-style-profile
+- name: TranslationMemoryJob
+  property_count: 8
+  slug: deepl-translation-memory-job
 - name: DeepL Translation
   property_count: 1
   slug: deepl-translation
+- name: UsageResponse
+  property_count: 17
+  slug: deepl-usage-response
+- name: VoiceSession
+  property_count: 3
+  slug: deepl-voice-session
+- name: VoiceSourceMediaContentType
+  property_count: 0
+  slug: deepl-voice-source-media-content-type
+- name: VoiceTargetMediaContentType
+  property_count: 0
+  slug: deepl-voice-target-media-content-type
 jsonld:
 - class_count: 3
   name: Deepl Context
@@ -564,13 +749,13 @@ modified: '2026-05-30'
 name: DeepL
 nav: Providers
 network: true
-overview: 'DeepL publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Voice API, Admin API, Correct Text API, and 12 more. Tagged areas include Artificial Intelligence, Deep Learning, Glossary, Localization, and Machine Learning.
+overview: 'DeepL publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Voice API, Admin API, Correct Text API, and 14 more. Tagged areas include Artificial Intelligence, Deep Learning, Glossary, Localization, and Machine Learning.
 
 
-  The DeepL catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The DeepL catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  DeepL''s developer surface includes authentication, developer portal, documentation, pricing, engineering blog, and 25 more developer resources.'
+  DeepL''s developer surface includes CLI, changelog, support, signup flow, getting-started guide, API reference, authentication, and 55 more developer resources.'
 plans:
 - name: DeepL Plans Pricing
   plan_count: 6
@@ -578,7 +763,7 @@ plans:
 - name: DeepL Price Estimates
   plan_count: 0
   slug: deepl-price-estimates
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 5
   name: DeepL Rate Limits
@@ -607,6 +792,18 @@ rules:
     info: 1
     warn: 4
   slug: deepl-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 117
+  extends:
+  - spectral:oas
+  name: DeepL API Rules
+  rule_count: 76
+  severity_counts:
+    error: 48
+    hint: 0
+    info: 2
+    warn: 26
+  slug: deepl-rules
 - authorship: unmarked
   effective_rule_count: 46
   extends:
@@ -620,8 +817,8 @@ rules:
     warn: 3
   slug: deepl-translation-api-rules
 score:
-  band: strong
-  composite: 61.5
+  band: exemplar
+  composite: 76.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -636,42 +833,44 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 58.41
+    base: 73.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.45
+    uncapped: 76.08
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 78.0
+    artifact_dirs: 48
+    catalog_earned: 81.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 37.0
+    catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 14.6
   facets:
-    access_clarity: 83.0
-    contract_governance: 27.3
-    contract_quality: 76.4
-    developer_ergonomics: 48.8
-    discoverability: 75.0
-    operational_transparency: 16.7
+    access_clarity: 100.0
+    contract_governance: 31.8
+    contract_quality: 77.9
+    developer_ergonomics: 75.0
+    discoverability: 91.7
+    operational_transparency: 42.9
   previous_composite: 61.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 63.6
-      total: 22
+      marker_coverage: 82.4
+      total: 17
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 11.1
@@ -693,6 +892,14 @@ security:
   name: DeepL Trust Center
   slug: deepl-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
+skill_count: 3
+skills:
+- name: deepl-translate-documents
+  slug: deepl-translate-documents
+- name: translate-text
+  slug: deepl-translate-text
+- name: deepl-voiceapi-stream-reconnect
+  slug: deepl-voiceapi-stream-reconnect
 slug: deepl
 tags:
 - Artificial Intelligence

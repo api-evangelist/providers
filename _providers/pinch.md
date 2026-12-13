@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -44,14 +46,9 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 23.6
-  scored_at: '2026-11-28'
-api_count: 16
+  scored_at: '2026-12-12'
+api_count: 15
 apis:
-- baseURL: https://api.getpinch.com.au
-  baseurl_source: spec
-  description: API for Pinch payments and medical spa services
-  name: Pinch API
-  slug: pinch-api
 - baseURL: https://api.getpinch.com.au
   baseurl_source: declared
   description: The Calculate Fees API from Pinch — 1 operation(s) for calculate fees.
@@ -127,7 +124,7 @@ apis:
   description: The Webhooks API from Pinch — 1 operation(s) for webhooks.
   name: Pinch Webhooks API
   slug: pinch-webhooks-api
-artifact_total: 36
+artifact_total: 35
 common:
 - group: design
   href: https://artifacts.apis.io/pinch/rules/pinch-rules.yml
@@ -338,14 +335,14 @@ modified: '2026-10-12'
 name: Pinch
 nav: Providers
 network: true
-overview: 'Pinch is listed with 16 APIs on the [APIs.io](https://apis.io/) network, including Calculate Fees API, Connect API, and 14 more. Tagged areas include Company, Payments, Medical Spa, and Health Tech.
+overview: 'Pinch is listed with 15 APIs on the [APIs.io](https://apis.io/) network, including Calculate Fees API, Connect API, Fees API, and 12 more. Tagged areas include Company, Payments, Medical Spa, and Health Tech.
 
 
   The Pinch catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Pinch''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 23 more developer resources.'
-random_paper: 10
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -361,14 +358,14 @@ rules:
   slug: pinch-rules
 score:
   band: thin
-  composite: 39.1
+  composite: 31.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: -1.45
       facet: regulatory
       mean: 19.5
-      score: 17.0
+      score: 9.8
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -376,23 +373,23 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 38.01
+    base: 31.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.14
+    uncapped: 31.68
   coverage:
     artifact_dirs: 26
-    catalog_earned: 55.8
+    catalog_earned: 60.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 59.3
+    catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -7.4
   facets:
-    access_clarity: 40.4
+    access_clarity: 19.1
     contract_governance: 22.0
-    contract_quality: 29.3
-    developer_ergonomics: 57.1
-    discoverability: 60.7
+    contract_quality: 29.4
+    developer_ergonomics: 41.9
+    discoverability: 69.6
     operational_transparency: 19.0
   previous_composite: 39.1
   provenance:
@@ -408,10 +405,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 9.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 22.2

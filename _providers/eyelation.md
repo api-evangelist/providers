@@ -1,0 +1,160 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: platform
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 4.4
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: GraphQL API for Eyelation platform
+  name: Eyelation GraphQL API
+  slug: eyelation-graphql-api
+artifact_total: 2
+common:
+- group: agent
+  href: https://artifacts.apis.io/eyelation/llms/eyelation-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/eyelation-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/eyelation/well-known/eyelation-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/eyelation-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/eyelation/hosts/eyelation-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/eyelation-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/eyelation/vendors/eyelation-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/eyelation-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.eyelation.com/privacy-policy
+- group: auth
+  href: https://artifacts.apis.io/eyelation/security/eyelation-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/eyelation-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.eyelation.com
+created: '2026-12-01'
+description: Eyelation provides a platform that connects eye care professionals with patients, offering tools for appointment scheduling, tele‑ophthalmology consultations, and electronic health record integration. The service aims to streamline practice management, improve patient access to eye health services, and support clinicians with data‑driven insights. By leveraging a modern web interface and mobile apps, Eyelation enhances the overall experience for both providers and patients in the eye care ecosystem.
+image: http://static1.squarespace.com/static/662917dc6a25ac676e3419a4/t/66291e393097433e1a21a445/1713970745080/Eyelation_Logo_Horizontal_transparent.png?format=1500w
+layout: provider
+modified: '2026-12-01'
+name: Eyelation
+nav: Providers
+network: true
+overview: Eyelation is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Eye Care, Telehealth, Scheduling, and Electronic Health Records.
+random_paper: 18
+score:
+  band: minimal
+  composite: 7.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.35
+      facet: regulatory
+      mean: 12.1
+      score: 3.1
+      weight: 0.15
+    base: 9.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.67
+  coverage:
+    artifact_dirs: 10
+    catalog_earned: 37.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 78.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.7
+  facets:
+    access_clarity: 8.5
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 73.2
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 7.0
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 3.1
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Eyelation Domain Security
+  slug: eyelation-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: eyelation
+tags:
+- Company
+- Eye Care
+- Telehealth
+- Scheduling
+- Electronic Health Records
+website: https://www.eyelation.com
+---

@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,11 +33,12 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.8
-  scored_at: '2026-11-28'
+  score: 55.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 75
   human_in_the_loop: 3
@@ -733,7 +735,7 @@ plans:
 - name: Tembo Price Estimates
   plan_count: 0
   slug: tembo-price-estimates
-random_paper: 15
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -749,7 +751,7 @@ rules:
   slug: tembo-rules
 score:
   band: exemplar
-  composite: 72.3
+  composite: 73.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -764,9 +766,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 68.09
+    base: 69.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.31
+    uncapped: 73.52
   coverage:
     artifact_dirs: 36
     catalog_earned: 77.8
@@ -774,22 +776,22 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 93.6
     contract_governance: 22.0
-    contract_quality: 73.5
-    developer_ergonomics: 71.4
+    contract_quality: 79.6
+    developer_ergonomics: 69.8
     discoverability: 85.0
     operational_transparency: 42.9
-  previous_composite: 72.3
+  previous_composite: 73.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 19
     mcp: first-party
   regulatory:
@@ -798,8 +800,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

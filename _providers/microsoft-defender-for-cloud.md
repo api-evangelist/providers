@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.7
-  scored_at: '2026-11-28'
+  score: 21.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -64,7 +66,27 @@ apis:
   description: The DataScanners API from Microsoft Defender for Cloud — 2 operation(s) for datascanners.
   name: Microsoft Defender for Cloud Data Scanners API
   slug: microsoft-defender-for-cloud-datascanners-api
-artifact_total: 20
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Security alert operations
+  name: Microsoft Defender for Cloud Alerts API
+  slug: microsoft-defender-for-cloud-alerts-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Security assessment operations
+  name: Microsoft Defender for Cloud Assessments API
+  slug: microsoft-defender-for-cloud-assessments-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Defender plan/pricing operations
+  name: Microsoft Defender for Cloud Pricings API
+  slug: microsoft-defender-for-cloud-pricings-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Secure score operations
+  name: Microsoft Defender for Cloud Secure Scores API
+  slug: microsoft-defender-for-cloud-securescores-api
+artifact_total: 24
 collections:
 - collection_type: open
   name: Microsoft Defender for Cloud REST Alerts API
@@ -325,7 +347,7 @@ modified: '2026-05-11'
 name: Microsoft Defender for Cloud
 nav: Providers
 network: true
-overview: 'Microsoft Defender for Cloud publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data Scanners API, and 1 more. Tagged areas include Cloud Security, CSPM, CWPP, CNAPP, and Threat Protection.
+overview: 'Microsoft Defender for Cloud publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Data Scanners API, Alerts API, Assessments API, and 3 more. Tagged areas include Cloud Security, CSPM, CWPP, CNAPP, and Threat Protection.
 
 
   The Microsoft Defender for Cloud catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -336,7 +358,7 @@ plans:
 - name: Microsoft Defender for Cloud Plans Pricing
   plan_count: 6
   slug: microsoft-defender-for-cloud-plans-pricing
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: Microsoft Defender for Cloud Rate Limits
@@ -361,7 +383,7 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 69.6
+  composite: 69.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -376,9 +398,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 64.35
+    base: 64.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.63
+    uncapped: 69.79
   coverage:
     artifact_dirs: 36
     catalog_earned: 80.8
@@ -386,12 +408,12 @@ score:
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
     contract_quality: 62.4
-    developer_ergonomics: 64.3
+    developer_ergonomics: 65.1
     discoverability: 85.7
     operational_transparency: 78.6
   previous_composite: 69.6
@@ -402,7 +424,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 57
+      total: 5
     mcp: derived
   regulatory:
     applies: true
@@ -410,8 +432,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

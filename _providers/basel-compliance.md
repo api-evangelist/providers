@@ -4,6 +4,6 @@ layout: provider
 name: basel-compliance
 nav: Providers
 network: true
-random_paper: 3
+random_paper: 19
 slug: basel-compliance
 ---

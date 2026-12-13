@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-28'
+  score: 1.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Command-line tool and Go library that converts OpenAPI 3.0 and 3.1 specifications into Go server-side, client-side, and HTTP model code with support for multiple Go web frameworks.
@@ -209,14 +211,14 @@ plans:
 - name: Oapi-Codegen Plans Pricing
   plan_count: 3
   slug: oapi-codegen-plans-pricing
-random_paper: 25
+random_paper: 19
 rate_limits:
 - limit_count: 5
   name: Oapi-Codegen Rate Limits
   slug: oapi-codegen-rate-limits
 score:
   band: thin
-  composite: 33.0
+  composite: 33.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -226,13 +228,13 @@ score:
       score: 16.7
       weight: 0.15
     - against: base
-      contribution: 1.92
+      contribution: 1.89
       facet: open_source
       score: 50.0
       weight: 0.1
-    base: 30.84
+    base: 31.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.0
+    uncapped: 33.22
   coverage:
     artifact_dirs: 18
     catalog_earned: 48.4
@@ -240,12 +242,12 @@ score:
     catalog_gap: 66.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 12.8
     contract_governance: 33.3
     contract_quality: 8.6
-    developer_ergonomics: 47.6
+    developer_ergonomics: 48.8
     discoverability: 64.3
     operational_transparency: 47.6
   open_source:
@@ -260,8 +262,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

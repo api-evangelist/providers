@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: true
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.3
-  scored_at: '2026-11-28'
+  score: 53.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -126,6 +128,11 @@ collections:
   name: Datafiniti Authentication Properties API
   slug: open-datafiniti-properties-api
 common:
+- group: other
+  href: https://artifacts.apis.io/datafiniti/capabilities/datafiniti-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/datafiniti-capability-edges.yml
 - group: build
   href: https://artifacts.apis.io/datafiniti/integrations/datafiniti-integration-edges.yml
   title: ''
@@ -469,7 +476,7 @@ jsonld:
   slug: datafiniti-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at api.datafiniti.co over streamable HTTP requiring an API key; 6 tools listed.
+- description: Remote MCP server at api.datafiniti.co over streamable HTTP requiring an API key; 7 tools listed.
   name: Datafiniti MCP Server
   slug: datafiniti-mcp-server
 modified: '2026-11-20'
@@ -482,12 +489,12 @@ overview: 'Datafiniti publishes 2 API contracts, indexed on the [APIs.io](https:
   The Datafiniti catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Datafiniti''s developer surface includes changelog, engineering blog, authentication, documentation, signup flow, API reference, pricing, and 38 more developer resources.'
+  Datafiniti''s developer surface includes changelog, engineering blog, authentication, documentation, signup flow, API reference, pricing, and 39 more developer resources.'
 plans:
 - name: Datafiniti Plans Pricing
   plan_count: 25
   slug: datafiniti-plans-pricing
-random_paper: 13
+random_paper: 17
 rate_limits:
 - limit_count: 4
   name: Datafiniti Rate Limits
@@ -505,20 +512,20 @@ rules:
     warn: 4
   slug: datafiniti-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 107
+  effective_rule_count: 101
   extends:
   - spectral:oas
   name: Datafiniti API Rules
-  rule_count: 66
+  rule_count: 60
   severity_counts:
-    error: 63
+    error: 54
     hint: 0
-    info: 1
-    warn: 2
+    info: 3
+    warn: 3
   slug: datafiniti-rules
 score:
   band: strong
-  composite: 60.1
+  composite: 61.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -533,22 +540,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.24
+    base: 61.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.06
+    uncapped: 60.96
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 83.8
     catalog_earned_first_party: 24.0
     catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.9
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
     contract_quality: 69.4
-    developer_ergonomics: 55.4
+    developer_ergonomics: 59.9
     discoverability: 75.0
     operational_transparency: 61.9
   previous_composite: 60.1
@@ -568,8 +575,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

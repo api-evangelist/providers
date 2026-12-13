@@ -1,0 +1,321 @@
+---
+access_model:
+  confidence: medium
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    cli: na
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 36.2
+  scored_at: '2026-12-12'
+api_count: 2
+apis:
+- description: Public REST API for Requiply providing endpoints for inventory, bookings, clients and reports.
+  name: Requiply Public API
+  slug: requiply-public-api
+- baseURL: https://api.requiply.com/api/public/v1
+  baseurl_source: declared
+  description: Requiply API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-11); not the provider's own document.
+  name: Requiply API
+  slug: requiply-com-api
+artifact_total: 12
+common:
+- group: commercial
+  href: https://artifacts.apis.io/requiply-com/plans/requiply-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/requiply-com-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/requiply-com/rules/requiply-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/requiply-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/requiply-com/json-ld/requiply-com-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/requiply-com-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/requiply-com/vocabulary/requiply-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/requiply-com-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/requiply-com/data-model/requiply-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/requiply-com-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/requiply-com/conventions/requiply-com-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/requiply-com-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/requiply-com/authentication/requiply-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/requiply-com-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/requiply-com/conformance/requiply-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/requiply-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/requiply-com/llms/requiply-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/requiply-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/requiply-com/well-known/requiply-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/requiply-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/requiply-com/hosts/requiply-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/requiply-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/requiply-com/vendors/requiply-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/requiply-com-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/requiply-com/packages/requiply-com-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/requiply-com-packages.yml
+- group: build
+  href: https://artifacts.apis.io/requiply-com/packages/requiply-com-packages.yml
+  title: ''
+  type: Packages
+  url: packages/requiply-com-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://app.requiply.com/register?lang=en
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://requiply.com/releases
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/Requiply
+- group: auth
+  href: https://artifacts.apis.io/requiply-com/security/requiply-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/requiply-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://requiply.com
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://requiply.com/docs/en/developers
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://requiply.com/docs/en/developers
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://requiply.com/docs/en/developers/api-reference
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://requiply.com/docs/en/guides/get-started/what-is-requiply
+- group: company
+  title: ''
+  type: Blog
+  url: https://requiply.com/blog
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://requiply.com/pricing
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://requiply.com/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://requiply.com/privacy-policy
+- group: operate
+  title: ''
+  type: Support
+  url: https://requiply.com/contacts
+coverage:
+  checked: '2026-12-10'
+  detail: Documentation lists the public API but no OpenAPI spec is available; attempts to fetch common spec URLs returned 404.
+  evidence:
+  - status: 404
+    url: https://api.requiply.com/api/public/v1/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-12-10'
+description: Requiply provides rental and asset management software for businesses, offering web and mobile applications to manage equipment rentals, track inventory, handle bookings, and integrate payments and AI features. The platform serves industries such as equipment rental, construction, events, sports, camera and AV, and cleaning equipment, with public REST APIs and SDKs for developers to build custom integrations and storefronts.
+image: https://requiply.com/_og/s/o_6dae07a0da4025e1.png
+json_schemas:
+- name: PostApiPublicV1BookingsCreateRequest
+  property_count: 13
+  slug: requiply-com-post-api-public-v1-bookings-create-request
+- name: PostApiPublicV1BookingsCreateResponse
+  property_count: 11
+  slug: requiply-com-post-api-public-v1-bookings-create-response
+- name: PostAvailabilityCalendarRequest
+  property_count: 1
+  slug: requiply-com-post-availability-calendar-request
+- name: PostAvailabilityItemsRequest
+  property_count: 1
+  slug: requiply-com-post-availability-items-request
+- name: PostPricingQuoteRequest
+  property_count: 2
+  slug: requiply-com-post-pricing-quote-request
+jsonld:
+- class_count: 5
+  name: Requiply Com Context
+  property_count: 25
+  slug: requiply-com-context
+layout: provider
+modified: '2026-12-10'
+name: Requiply
+nav: Providers
+network: true
+overview: 'Requiply is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Rental Management, Asset Management, Booking Software, AI Chat, and Payments Integration.
+
+
+  The Requiply catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Requiply''s developer surface includes authentication, signup flow, changelog, documentation, API reference, getting-started guide, engineering blog, and 21 more developer resources.'
+plans:
+- name: Requiply Plans Pricing
+  plan_count: 3
+  slug: requiply-com-plans-pricing
+random_paper: 23
+rules:
+- authorship: generated
+  effective_rule_count: 87
+  extends:
+  - spectral:oas
+  name: Requiply API Rules
+  rule_count: 46
+  severity_counts:
+    error: 44
+    hint: 0
+    info: 1
+    warn: 1
+  slug: requiply-com-rules
+score:
+  band: developing
+  composite: 46.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 45.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.15
+  coverage:
+    artifact_dirs: 20
+    catalog_earned: 74.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 40.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 61.7
+    contract_governance: 22.0
+    contract_quality: 28.9
+    developer_ergonomics: 62.8
+    discoverability: 83.9
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: authentication
+  name: Requiply Authentication
+  slug: requiply-com-authentication
+  summary_line: 1 scheme
+- kind: domain-security
+  name: Requiply Domain Security
+  slug: requiply-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: requiply-com
+tags:
+- Rental Management
+- Asset Management
+- Booking Software
+- AI Chat
+- Payments Integration
+- Mobile App
+website: https://requiply.com
+---

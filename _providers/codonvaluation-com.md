@@ -18,7 +18,8 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: open
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.5
-  scored_at: '2026-11-28'
+  score: 14.1
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Free, read-only remote MCP server (Streamable HTTP, registry name com.codonvaluation.mcp/codon-valuation) that returns indicative US 409A common stock and UK EMI ordinary share value ranges from cap t
@@ -169,14 +171,14 @@ plans:
 - name: Codon Valuation Advisors Plans Pricing
   plan_count: 1
   slug: codonvaluation-com-plans-pricing
-random_paper: 2
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: Codon Valuation Advisors Rate Limits
   slug: codonvaluation-com-rate-limits
 score:
   band: thin
-  composite: 27.4
+  composite: 27.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -185,9 +187,9 @@ score:
       mean: 12.1
       score: 10.9
       weight: 0.15
-    base: 27.59
+    base: 27.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.41
+    uncapped: 27.31
   coverage:
     artifact_dirs: 20
     catalog_earned: 54.0
@@ -195,12 +197,12 @@ score:
     catalog_gap: 61.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 22.1
-    developer_ergonomics: 21.4
+    developer_ergonomics: 20.9
     discoverability: 75.0
     operational_transparency: 7.1
   needs_work:
@@ -218,8 +220,8 @@ score:
     regime: Health
     regime_id: health
     score: 10.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

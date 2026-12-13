@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: quarter
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.3
-  scored_at: '2026-11-28'
+  score: 41.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 154
   human_in_the_loop: 0
@@ -714,6 +716,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/lianlian-global-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/llglobal/lianlian-docs-search-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/llglobal/vcc-openapi-integration
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/llglobal/b2c-openapi-integration
 created: '2026-07-17'
 description: LianLian Global (连连国际) is the cross-border payments arm of LianLian DigiTech, providing licensed collection, disbursement, foreign exchange and card issuing rails for e-commerce sellers, marketplaces, travel platforms and B2B traders moving money between China and the rest of the world. Its developer platform publishes 18 distinct API products on a Stoplight portal at developer.lianlianglobal.com — covering B2C marketplace collection, multi-currency e-wallets, global payout, B2B import/export settlement, standard remittance, tuition and travel payments, embedded Connect accounts, virtual and physical card issuing, and the OAuth 2.0 LPPE platform surface — backed by 173 published OpenAPI/Swagger specifications describing more than 550 operations. LianLian authenticates with API keys and OAuth 2.0, signs every request and webhook with RSA SHA-256 via the LLPAY-Signature header, and ships first-party Java and TypeScript SDKs, a Python sandbox CLI and three published AI agent skills
   from its LLGlobal GitHub organization.
@@ -729,8 +743,8 @@ overview: 'LianLian Global publishes 173 API contracts, indexed on the [APIs.io]
   The LianLian Global catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  LianLian Global''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 53 more developer resources.'
-random_paper: 2
+  LianLian Global''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 56 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -766,9 +780,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.68
+    base: 46.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.86
+    uncapped: 45.92
   coverage:
     artifact_dirs: 37
     catalog_earned: 44.5
@@ -781,7 +795,7 @@ score:
     access_clarity: 12.8
     contract_governance: 18.2
     contract_quality: 54.1
-    developer_ergonomics: 85.7
+    developer_ergonomics: 86.0
     discoverability: 78.6
     operational_transparency: 26.2
   jurisdiction:
@@ -808,8 +822,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 18.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

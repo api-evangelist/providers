@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-28'
+  score: 33.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://my-api.wiremockapi.cloud
@@ -55,6 +57,11 @@ apis:
   slug: mocklab-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/mocklab/capabilities/mocklab-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/mocklab-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/mocklab/plans/mocklab-plans-pricing.yml
   title: ''
@@ -177,6 +184,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/mocklab-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.wiremock.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.wiremock.io/.well-known/skills/index.json
 created: '2026-10-21'
 description: MockLab, now operating under the WireMock brand, provides a cloud-based API mocking platform that enables developers to simulate complex service environments for testing and development. Their solution offers AI‑powered simulation, turnkey API templates, and integration with agentic development workflows, allowing teams to create realistic, short‑lived test environments without impacting production. WireMock Cloud supports enterprise‑grade features such as clean‑room testing, code quality checks, and extensive analytics, helping organizations accelerate delivery while ensuring reliability and security across their API ecosystems.
 image: https://www.wiremock.io/images/og-default.jpg
@@ -219,7 +234,7 @@ overview: 'MockLab is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The MockLab catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  MockLab''s developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, pricing, and 20 more developer resources.'
+  MockLab''s developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, pricing, and 23 more developer resources.'
 plans:
 - name: MockLab Plans Pricing
   plan_count: 2
@@ -240,7 +255,7 @@ rules:
   slug: mocklab-rules
 score:
   band: thin
-  composite: 37.3
+  composite: 38.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -249,22 +264,22 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 36.78
+    base: 38.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.31
+    uncapped: 38.57
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 55.3
     contract_governance: 22.0
-    contract_quality: 28.0
-    developer_ergonomics: 42.9
+    contract_quality: 28.9
+    developer_ergonomics: 48.1
     discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
@@ -277,7 +292,7 @@ score:
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 1
       marker_coverage: 100.0
       total: 1
@@ -288,8 +303,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 63.5
-  scored_at: '2026-11-28'
+  score: 62.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -57,21 +59,47 @@ apis:
   baseurl_source: declared
   description: The Insights API from Lucent — 1 operation(s) for insights.
   name: Lucent Insights API
+  phrasing_intents:
+  - id: listInsights
+    intent: List recent AI insights
+    question: What AI-generated insights has Lucent generated for my organization?
+  phrasing_ops: 1
   slug: lucent-insights-api
 - baseURL: https://app.lucenthq.com
   baseurl_source: declared
   description: The Issues API from Lucent — 2 operation(s) for issues.
   name: Lucent Issues API
+  phrasing_intents:
+  - id: listIssues
+    intent: List issues in my organization
+    question: What issues have been reported in my organization?
+  - id: getIssue
+    intent: Get one issue
+    question: How do I look up a single issue by its ID?
+  - id: updateIssueStatus
+    intent: Change an issue's status
+    question: How do I mark an issue as resolved?
+  phrasing_ops: 3
   slug: lucent-issues-api
 - baseURL: https://app.lucenthq.com
   baseurl_source: declared
   description: The Sdk API from Lucent — 1 operation(s) for sdk.
   name: Lucent Sdk API
+  phrasing_intents:
+  - id: sdkReplay
+    intent: Submit a replay batch for a session
+    question: How do I send rrweb events for a session window?
+  phrasing_ops: 1
   slug: lucent-sdk-api
 - baseURL: https://app.lucenthq.com
   baseurl_source: declared
   description: The Signals API from Lucent — 1 operation(s) for signals.
   name: Lucent Signals API
+  phrasing_intents:
+  - id: listSignals
+    intent: List signals and their match counts
+    question: Which signals are configured in my organization and how many matches do they have?
+  phrasing_ops: 1
   slug: lucent-signals-api
 arazzos:
 - description: List unresolved issues, fetch the top one, and mark it resolved.
@@ -332,7 +360,7 @@ plans:
 - name: Lucent Price Estimates
   plan_count: 0
   slug: lucent-price-estimates
-random_paper: 1
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -353,7 +381,7 @@ scopes:
   summary_line: 2 scopes
 score:
   band: strong
-  composite: 60.0
+  composite: 59.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -368,9 +396,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.0
+    base: 58.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.99
+    uncapped: 59.19
   coverage:
     artifact_dirs: 39
     catalog_earned: 56.5
@@ -378,12 +406,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.8
   facets:
     access_clarity: 83.0
     contract_governance: 31.8
     contract_quality: 59.6
-    developer_ergonomics: 73.2
+    developer_ergonomics: 69.2
     discoverability: 75.0
     operational_transparency: 11.9
   previous_composite: 60.0
@@ -403,8 +431,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

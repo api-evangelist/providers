@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.6
-  scored_at: '2026-11-28'
+  score: 36.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -139,7 +141,7 @@ apis:
     question: Does my API key work when I call a simple endpoint?
   phrasing_ops: 1
   slug: sendle-utility-api
-artifact_total: 31
+artifact_total: 38
 asyncapis:
 - description: Sendle pushes parcel tracking events to a callback URL configured in the account Settings -> API page. Subscriptions are created per parcel via the Tracking API. Sendle expects 2xx responses; failed d
   name: Sendle Tracking Webhooks
@@ -179,6 +181,50 @@ collections:
   name: Sendle Shipping Manifests Utility API
   slug: open-sendle-utility-api
 common:
+- group: design
+  href: https://artifacts.apis.io/sendle/rules/sendle-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sendle-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sendle/rules/sendle-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sendle-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sendle/rules/sendle-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sendle-asyncapi-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/sendle/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: start
+  href: https://artifacts.apis.io/sendle/sandbox/sendle-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/sendle-sandbox.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.sendle.com
+- group: other
+  href: https://artifacts.apis.io/sendle/hosts/sendle-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/sendle-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/sendle/integrations/sendle-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/sendle-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/sendle/vendors/sendle-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/sendle-vendors.yml
 - group: other
   href: https://artifacts.apis.io/sendle/capabilities/sendle-capability-edges.yml
   title: ''
@@ -318,9 +364,18 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/sendle.png
 json_schemas:
+- name: Manifest
+  property_count: 7
+  slug: sendle-manifest
 - name: Sendle Order
   property_count: 17
   slug: sendle-order
+- name: ProductQuote
+  property_count: 9
+  slug: sendle-product-quote
+- name: ProductsRequest
+  property_count: 8
+  slug: sendle-products-request
 - name: Sendle Tracking Event
   property_count: 13
   slug: sendle-tracking-event
@@ -337,15 +392,15 @@ network: true
 overview: 'Sendle publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Orders API, Products & Quoting API, Tracking API, and 2 more. Tagged areas include Shipping, Logistics, Last Mile Delivery, Parcel, and E-Commerce.
 
 
-  The Sendle catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
+  The Sendle catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Sendle''s developer surface includes authentication, GitHub presence, support, and 18 more developer resources.'
+  Sendle''s developer surface includes sandbox, authentication, GitHub presence, support, and 26 more developer resources.'
 plans:
 - name: Sendle Plans Pricing
   plan_count: 3
   slug: sendle-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 3
   name: Sendle Rate Limits
@@ -374,9 +429,21 @@ rules:
     info: 1
     warn: 4
   slug: sendle-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Sendle API Rules
+  rule_count: 59
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 1
+    warn: 3
+  slug: sendle-rules
 score:
   band: developing
-  composite: 40.9
+  composite: 45.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -391,24 +458,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.28
+    base: 46.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.93
+    uncapped: 45.05
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 86.4
+    artifact_dirs: 42
+    catalog_earned: 90.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.6
+    catalog_gap: 25.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.1
   facets:
     access_clarity: 25.5
     contract_governance: 31.8
-    contract_quality: 68.8
-    developer_ergonomics: 17.9
+    contract_quality: 71.2
+    developer_ergonomics: 26.2
     discoverability: 73.2
-    operational_transparency: 40.5
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -429,14 +496,15 @@ score:
       marker_coverage: 0.0
       total: 5
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -450,7 +518,15 @@ security:
 - kind: domain-security
   name: Sendle Domain Security
   slug: sendle-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · DMARC
+skill_count: 3
+skills:
+- name: sendle-create-and-view-order
+  slug: sendle-create-and-view-order
+- name: sendle-manifests-create-and-download
+  slug: sendle-manifests-create-and-download
+- name: sendle-tracking-workflow
+  slug: sendle-tracking-workflow
 slug: sendle
 tags:
 - Shipping

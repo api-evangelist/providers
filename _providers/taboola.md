@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -323,7 +325,7 @@ apis:
     question: How do I add a motion ad to a campaign?
   phrasing_ops: 2
   slug: taboola-video-items-api
-artifact_total: 97
+artifact_total: 96
 collections:
 - collection_type: postman
   name: Taboola Backstage Accounts API
@@ -796,6 +798,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/taboola-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/taboola/realize-plugin
 created: '2026-05-25T00:00:00.000Z'
 description: 'Taboola (NASDAQ: TBLA) is a New-York-headquartered native and discovery advertising company founded in 2007 by Adam Singolda. Its Realize performance marketing platform serves recommendation widgets across major publishers (a 30-year exclusive partnership with Yahoo since 2022) and offers advertisers programmatic access via the Backstage API for campaign management, audience targeting, conversion tracking, and reporting. The company also operates Connexity (commerce media), Skimlinks (publisher monetization), and DeeperDive (content discovery), and recently shipped Abby (AI ad assistant), the GenAI Ad Maker, and an official Realize MCP server for AI-driven campaign management.'
 features:
@@ -863,7 +869,7 @@ overview: 'Taboola publishes 7 API contracts, indexed on the [APIs.io](https://a
   The Taboola catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Taboola''s developer surface includes authentication, developer portal, documentation, tooling, code examples, support, engineering blog, and 74 more developer resources.'
+  Taboola''s developer surface includes authentication, developer portal, documentation, tooling, code examples, support, engineering blog, and 75 more developer resources.'
 plans:
 - name: Taboola Plans Pricing
   plan_count: 2
@@ -885,14 +891,9 @@ rules:
     info: 1
     warn: 4
   slug: taboola-jsonschema-spectral-rules
-scopes:
-- name: Taboola Scopes
-  scope_count: 0
-  slug: taboola-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 71.4
+  composite: 71.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -907,9 +908,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 67.62
+    base: 67.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.42
+    uncapped: 71.04
   coverage:
     artifact_dirs: 39
     catalog_earned: 76.3
@@ -917,12 +918,12 @@ score:
     catalog_gap: 38.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 74.5
     contract_governance: 28.0
     contract_quality: 70.6
-    developer_ergonomics: 82.1
+    developer_ergonomics: 80.2
     discoverability: 81.7
     operational_transparency: 54.8
   jurisdiction:
@@ -947,8 +948,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

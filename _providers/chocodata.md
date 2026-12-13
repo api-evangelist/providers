@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-28'
+  score: 32.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -60,36 +62,83 @@ apis:
   baseurl_source: declared
   description: The Amazon API from Chocodata — 3 operation(s) for amazon.
   name: Chocodata Amazon API
+  phrasing_intents:
+  - id: getProduct
+    intent: Get structured data for one Amazon product
+    question: How do I get the price and availability of a single Amazon product by ASIN?
+  - id: getSearch
+    intent: Search Amazon for products
+    question: How do I search Amazon for a product keyword and get structured results?
+  - id: createBatch
+    intent: Submit a batch of Amazon jobs
+    question: How do I submit a batch of Amazon scraping jobs to run asynchronously?
+  phrasing_ops: 3
   slug: chocodata-amazon-api
 - baseURL: https://api.chocodata.com
   baseurl_source: declared
   description: The Chocodata API from Chocodata — 1 operation(s) for chocodata.
   name: Chocodata Chocodata API
+  phrasing_intents:
+  - id: scrape
+    intent: Scrape a resource from a supported site
+    question: Can I scrape product data from Amazon?
+  phrasing_ops: 1
   slug: chocodata-chocodata-api
 - baseURL: https://api.chocodata.com
   baseurl_source: declared
   description: The Reddit API from Chocodata — 1 operation(s) for reddit.
   name: Chocodata Reddit API
+  phrasing_intents:
+  - id: getRedditPost
+    intent: Get a Reddit post with its comments and votes
+    question: How do I fetch a Reddit post along with its full comment tree and vote counts?
+  phrasing_ops: 1
   slug: chocodata-reddit-api
 - baseURL: https://api.chocodata.com
   baseurl_source: declared
   description: The Universal API from Chocodata — 1 operation(s) for universal.
   name: Chocodata Universal API
+  phrasing_intents:
+  - id: universalGet
+    intent: Scrape any website with the Universal Scraper
+    question: How do I scrape any website through the Universal Web Scraper API?
+  phrasing_ops: 1
   slug: chocodata-universal-api
 - baseURL: https://api.chocodata.com
   baseurl_source: declared
   description: The Youtube API from Chocodata — 2 operation(s) for youtube.
   name: Chocodata Youtube API
+  phrasing_intents:
+  - id: getYouTubeTranscript
+    intent: Get a YouTube video's timed transcript
+    question: Can I pull the timed captions for a YouTube video?
+  - id: getYouTubeComments
+    intent: Get comments on a YouTube video
+    question: How do I fetch the comments on a YouTube video?
+  phrasing_ops: 2
   slug: chocodata-youtube-api
 - baseURL: https://api.chocodata.com
   baseurl_source: declared
   description: The App Store API from Chocodata — 2 operation(s) for app store.
   name: Chocodata App Store API
+  phrasing_intents:
+  - id: getAppStoreProduct
+    intent: Get structured data for one App Store app
+    question: How do I get the App Store page for a single app?
+  - id: getAppStoreReviews
+    intent: Get App Store reviews for an app
+    question: How do I read the App Store reviews for one app?
+  phrasing_ops: 2
   slug: chocodata-app-store-api
 - baseURL: https://api.chocodata.com
   baseurl_source: declared
   description: The Google Play API from Chocodata — 1 operation(s) for google play.
   name: Chocodata Google Play API
+  phrasing_intents:
+  - id: getGooglePlayProduct
+    intent: Get structured data for one Google Play app
+    question: How do I get the title, price and rating of a Google Play app?
+  phrasing_ops: 1
   slug: chocodata-google-play-api
 artifact_total: 20
 asyncapis:
@@ -279,6 +328,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/chocodata-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/chocodata-com/scrape-amazon-product-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/chocodata-com/amazon-scraper-api-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/chocodata-com/scrape-amazon-search-results-skill
 created: '2026-07-16'
 description: Web-scraping REST API that returns structured JSON from a large catalog of target sites (e-commerce, search engines, social, real estate, finance, and more), with proxies, CAPTCHA, and anti-bot handling managed server-side. Ships an OpenAPI 3.1 contract, official Node/Python/Go SDKs, a CLI, an npm-distributed stdio MCP server (chocodata-mcp), live llms.txt manifests with markdown twins of every docs page, and an ai-plugin.json discovery manifest. Bills only for successful (2xx) responses.
 finops:
@@ -305,7 +366,7 @@ overview: 'Chocodata publishes 1 API contract, indexed on the [APIs.io](https://
   The Chocodata catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Chocodata''s developer surface includes authentication, changelog, CLI, documentation, API reference, getting-started guide, pricing, and 32 more developer resources.'
+  Chocodata''s developer surface includes authentication, changelog, CLI, documentation, API reference, getting-started guide, pricing, and 35 more developer resources.'
 plans:
 - name: Chocodata Plans Pricing
   plan_count: 5
@@ -313,7 +374,7 @@ plans:
 - name: Chocodata Price Estimates
   plan_count: 0
   slug: chocodata-price-estimates
-random_paper: 24
+random_paper: 10
 rate_limits:
 - limit_count: 4
   name: Chocodata Rate Limits
@@ -333,7 +394,7 @@ rules:
   slug: chocodata-rules
 score:
   band: strong
-  composite: 64.5
+  composite: 64.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -348,9 +409,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.66
+    base: 64.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.47
+    uncapped: 64.59
   coverage:
     artifact_dirs: 34
     catalog_earned: 68.5
@@ -358,12 +419,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 58.3
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 71.7
     operational_transparency: 76.2
   previous_composite: 64.5
@@ -383,8 +444,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

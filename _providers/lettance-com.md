@@ -15,13 +15,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.7
-  scored_at: '2026-11-28'
+  score: 37.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -58,8 +60,40 @@ apis:
 - description: Public read‑only API for landlord rules, council licensing and related data.
   name: Lettance Public API
   slug: lettance-public-api
-artifact_total: 16
+- baseURL: https://lettance.com
+  baseurl_source: declared
+  description: The licence answer and planning context for one postcode.
+  name: lettance-com Address check API
+  slug: lettance-com-address-check-api
+- baseURL: https://lettance.com
+  baseurl_source: declared
+  description: Postcodes side by side, and local rents and sale prices from a dated open-data snapshot.
+  name: lettance-com Compare and market API
+  slug: lettance-com-compare-and-market-api
+- baseURL: https://lettance.com
+  baseurl_source: declared
+  conformant_ops: 2
+  description: Council licensing research for every English council.
+  name: lettance-com Councils API
+  slug: lettance-com-councils-api
+- baseURL: https://lettance.com
+  baseurl_source: declared
+  description: A home's dated plan for the next 12 months, from its postcode and the landlord's answers.
+  name: lettance-com Rental plan API
+  slug: lettance-com-rental-plan-api
+- baseURL: https://lettance.com
+  baseurl_source: declared
+  conformant_ops: 2
+  description: The cited catalogue of landlord rules in England.
+  name: lettance-com Rules API
+  slug: lettance-com-rules-api
+artifact_total: 20
 common:
+- group: other
+  href: https://artifacts.apis.io/lettance-com/capabilities/lettance-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/lettance-com-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/lettance-com/rules/lettance-com-rules.yml
   title: ''
@@ -194,18 +228,18 @@ modified: '2026-10-30'
 name: lettance-com
 nav: Providers
 network: true
-overview: 'lettance-com publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Lettance Public API. Tagged areas include Company, Leasing, Subscription, and Automation.
+overview: 'lettance-com publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Lettance Public API, Address check API, Compare and market API, and 3 more. Tagged areas include Company, Leasing, Subscription, and Automation.
 
 
   The lettance-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  lettance-com''s developer surface includes signup flow, documentation, pricing, support, getting-started guide, and 17 more developer resources.'
+  lettance-com''s developer surface includes signup flow, documentation, pricing, support, getting-started guide, and 18 more developer resources.'
 plans:
 - name: lettance-com Plans Pricing
   plan_count: 2
   slug: lettance-com-plans-pricing
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: lettance-com Rate Limits
@@ -223,38 +257,33 @@ rules:
     info: 1
     warn: 1
   slug: lettance-com-rules
-scopes:
-- name: lettance-com Scopes
-  scope_count: 0
-  slug: lettance-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 44.6
+  composite: 43.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: -0.36
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 12.7
       weight: 0.15
-    base: 43.47
+    base: 43.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.58
+    uncapped: 42.99
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 56.8
     catalog_earned_first_party: 8.0
     catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
     contract_quality: 65.6
-    developer_ergonomics: 26.2
+    developer_ergonomics: 25.6
     discoverability: 64.3
     operational_transparency: 0.0
   previous_composite: 44.6
@@ -273,9 +302,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 12.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -33,8 +33,13 @@ apis:
   description: The mcp API from Arizona Roof Replacement Cost — 1 operation(s) for mcp.
   name: Arizona Roof Replacement Cost MCP API
   slug: arizonaroofreplacementcost-com-mcp-api
-artifact_total: 12
+artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/arizonaroofreplacementcost-com/capabilities/arizonaroofreplacementcost-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/arizonaroofreplacementcost-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/arizonaroofreplacementcost-com/agentic-access/arizonaroofreplacementcost-com-agentic-access.yml
   title: ''
@@ -177,12 +182,12 @@ overview: 'Arizona Roof Replacement Cost publishes 1 API contract, indexed on th
   The Arizona Roof Replacement Cost catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Arizona Roof Replacement Cost''s developer surface includes documentation, support, and 24 more developer resources.'
+  Arizona Roof Replacement Cost''s developer surface includes documentation, support, and 25 more developer resources.'
 plans:
 - name: Arizona Roof Replacement Cost Plans Pricing
   plan_count: 0
   slug: arizonaroofreplacementcost-com-plans-pricing
-random_paper: 21
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Arizona Roof Replacement Cost Rate Limits
@@ -200,11 +205,7 @@ rules:
     info: 4
     warn: 1
   slug: arizonaroofreplacementcost-com-rules
-scopes:
-- name: Arizona Roof Replacement Cost Scopes
-  scope_count: 0
-  slug: arizonaroofreplacementcost-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+screenshot: https://apis.io/screenshots/arizonaroofreplacementcost-com/arizonaroofreplacementcost-com-2026-12-08T192833.png
 security:
 - kind: authentication
   name: Arizona Roof Replacement Cost Authentication

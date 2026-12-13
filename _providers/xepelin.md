@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 2.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -157,7 +159,7 @@ overview: 'Xepelin is profiled on the [APIs.io](https://apis.io/) network. Tagge
 
 
   Xepelin''s developer surface includes engineering blog, support, signup flow, pricing, YouTube channel, and 18 more developer resources.'
-random_paper: 3
+random_paper: 1
 score:
   band: emerging
   composite: 16.6
@@ -169,9 +171,9 @@ score:
       mean: 19.5
       score: 17.9
       weight: 0.15
-    base: 16.84
+    base: 16.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.6
+    uncapped: 16.58
   coverage:
     artifact_dirs: 11
     catalog_earned: 27.0
@@ -184,7 +186,7 @@ score:
     access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 48.2
     operational_transparency: 9.5
   jurisdiction:
@@ -200,8 +202,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 17.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

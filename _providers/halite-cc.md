@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Halite provides recipe collection and cooking assistance platform.
@@ -126,7 +128,7 @@ plans:
 - name: halite-cc Plans Pricing
   plan_count: 1
   slug: halite-cc-plans-pricing
-random_paper: 16
+random_paper: 6
 score:
   band: emerging
   composite: 17.8
@@ -138,11 +140,11 @@ score:
       mean: 15.1
       score: 13.7
       weight: 0.15
-    base: 18.06
+    base: 18.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.85
+    uncapped: 17.79
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
@@ -153,7 +155,7 @@ score:
     access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 48.2
     operational_transparency: 14.3
   previous_composite: 17.8
@@ -165,13 +167,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/halite-cc/halite-cc-2026-12-08T213754.png
 security:
 - kind: domain-security
   name: halite-cc Domain Security

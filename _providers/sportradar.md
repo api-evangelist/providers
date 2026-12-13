@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Enterprise
   onboarding: unknown
   pricing: enterprise
@@ -9,22 +9,24 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
@@ -33,16 +35,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 24.9
-  scored_at: '2026-11-28'
+  score: 28.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -114,7 +117,7 @@ apis:
   description: WNBA Push Feeds deliver real-time game events, statistics, and clock updates over HTTP chunked streaming.
   name: Sportradar WNBA Push API
   slug: sportradar-wnba-push-api
-artifact_total: 56
+artifact_total: 60
 collections:
 - collection_type: open
   name: Sportradar Push Feeds Competitors API
@@ -153,6 +156,107 @@ collections:
   name: Sportradar Push Feeds Competitors WNBA Push API
   slug: open-sportradar-wnba-push-api
 common:
+- group: company
+  title: ''
+  type: Blog
+  url: https://sportradar.com/tag/blog/
+- group: design
+  href: https://artifacts.apis.io/sportradar/rules/sportradar-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sportradar-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sportradar/rules/sportradar-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sportradar-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sportradar/data-model/sportradar-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/sportradar-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/sportradar/changelog/sportradar-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/sportradar-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/sportradar/conventions/sportradar-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/sportradar-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/sportradar/sandbox/sportradar-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/sportradar-sandbox.yml
+- group: design
+  href: https://artifacts.apis.io/sportradar/errors/sportradar-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/sportradar-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/sportradar/conformance/sportradar-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/sportradar-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/sportradar/llms/sportradar-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/sportradar-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/sportradar/well-known/sportradar-docs-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sportradar-docs-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sportradar/well-known/sportradar-apidocs-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sportradar-apidocs-security.txt
+- group: agent
+  href: https://artifacts.apis.io/sportradar/well-known/sportradar-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/sportradar-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/sportradar/hosts/sportradar-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/sportradar-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/sportradar/integrations/sportradar-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/sportradar-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/sportradar/vendors/sportradar-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/sportradar-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/sportradar/packages/sportradar-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/sportradar-packages.yml
+- group: build
+  href: https://artifacts.apis.io/sportradar/packages/sportradar-packages.yml
+  title: ''
+  type: Packages
+  url: packages/sportradar-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://sportradar.com/ads-challenge/terms-conditions/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://sportradar.com/privacy-notice/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://sportradar.com/tag/news/
 - group: other
   href: https://artifacts.apis.io/sportradar/capabilities/sportradar-capability-edges.yml
   title: ''
@@ -212,14 +316,6 @@ common:
   title: ''
   type: Website
   url: https://sportradar.com/
-- group: company
-  title: ''
-  type: Blog
-  url: https://sportradar.com/blog/
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://developer.sportradar.com/getting-started/docs/pricing
 - group: operate
   title: ''
   type: StatusPage
@@ -262,6 +358,14 @@ common:
   title: ''
   type: LlmsText
   url: https://developer.sportradar.com/llms.txt
+coverage:
+  checked: '2026-12-11'
+  detail: Developer portal pages are rendered via JavaScript and provide no machine‑readable OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://developer.sportradar.com/getting-started/docs/get-started.md
+  reason: js-rendered-docs
+  state: unreadable
 created: '2024-12-25'
 description: Sportradar is the world's leading sports technology company, providing comprehensive sports data APIs delivering real-time scores, statistics, odds, and content for over 80 sports and 500 leagues worldwide. Their APIs serve media companies, sportsbooks, fantasy sports platforms, and sports technology companies with structured data covering NBA, NFL, MLB, NHL, soccer, tennis, golf, esports, and hundreds of other sports. Sportradar APIs use REST with API key authentication and deliver JSON and XML responses.
 examples:
@@ -295,10 +399,19 @@ json_schemas:
   slug: sportradar-conferencestandings
 - name: DailySchedule
   property_count: 2
+  slug: sportradar-daily-schedule
+- name: DailySchedule
+  property_count: 2
   slug: sportradar-dailyschedule
 - name: GameSummary
   property_count: 6
+  slug: sportradar-game-summary
+- name: GameSummary
+  property_count: 6
   slug: sportradar-gamesummary
+- name: PlayerProfile
+  property_count: 8
+  slug: sportradar-player-profile
 - name: PlayerProfile
   property_count: 8
   slug: sportradar-playerprofile
@@ -308,6 +421,9 @@ json_schemas:
 - name: Sportradar Sport Event
   property_count: 10
   slug: sportradar-sport-event
+- name: SportEventSummary
+  property_count: 2
+  slug: sportradar-sport-event-summary
 - name: SportEvent
   property_count: 4
   slug: sportradar-sportevent
@@ -355,12 +471,12 @@ overview: 'Sportradar publishes 2 API contracts, indexed on the [APIs.io](https:
   The Sportradar catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Sportradar''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, pricing, support, and 17 more developer resources.'
+  Sportradar''s developer surface includes engineering blog, changelog, sandbox, authentication, developer portal, documentation, getting-started guide, and 36 more developer resources.'
 plans:
 - name: Sportradar Plans Pricing
   plan_count: 1
   slug: sportradar-plans-pricing
-random_paper: 24
+random_paper: 26
 rate_limits:
 - limit_count: 2
   name: Sportradar Rate Limits
@@ -390,51 +506,53 @@ rules:
     warn: 5
   slug: sportradar-rules
 score:
-  band: thin
-  composite: 36.6
+  band: developing
+  composite: 51.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: 1.41
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 24.5
       weight: 0.15
-    base: 37.24
+    base: 49.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.6
+    uncapped: 51.17
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 53.0
+    artifact_dirs: 35
+    catalog_earned: 62.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 62.0
+    catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 14.6
   facets:
-    access_clarity: 4.3
-    contract_governance: 27.3
-    contract_quality: 63.7
-    developer_ergonomics: 42.9
-    discoverability: 64.3
-    operational_transparency: 16.7
+    access_clarity: 21.3
+    contract_governance: 31.8
+    contract_quality: 70.3
+    developer_ergonomics: 55.8
+    discoverability: 76.8
+    operational_transparency: 40.5
   previous_composite: 36.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 10
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 24.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

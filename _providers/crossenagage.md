@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,74 +44,202 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.1
-  scored_at: '2026-11-28'
+  score: 34.6
+  scored_at: '2026-12-12'
 api_count: 11
 apis:
 - baseURL: https://api.crossengage.io
   baseurl_source: declared
   description: The Event management API from CrossEngage — 1 operation(s) for event management.
   name: CrossEngage Event management API
+  phrasing_intents:
+  - id: SendAnEvent
+    intent: Send events for a user
+    question: How do I record a user's actions so they show up in their profile?
+  phrasing_ops: 1
   slug: crossenagage-event-management-api
 - baseURL: https://api.crossengage.io
   baseurl_source: declared
   description: The Lead management API from CrossEngage — 1 operation(s) for lead management.
   name: CrossEngage Lead management API
+  phrasing_intents:
+  - id: Create&UpdateALead
+    intent: Create or update a lead
+    question: How do I add a new lead to my CRM?
+  phrasing_ops: 1
   slug: crossenagage-lead-management-api
 - baseURL: https://api.crossengage.io
   baseurl_source: declared
   description: The Opt-out management API from CrossEngage — 3 operation(s) for opt-out management.
   name: CrossEngage Opt-out management API
+  phrasing_intents:
+  - id: GetAUser'sStatus
+    intent: Check a user's overall status
+    question: Is a particular user's account active overall?
+  - id: UpdateAUser'sOptOutStatus
+    intent: Opt a user out of a channel
+    question: How do I opt a user out of email messages?
+  - id: ReadAUser'sOptOutStatus
+    intent: Read a user's opt-out status
+    question: Has a user opted out of a specific channel?
+  - id: UpdateAUser'sBlacklistStatus
+    intent: Blacklist or unblacklist a user
+    question: How do I stop a user from receiving any messages?
+  - id: ReadAUser'sBlacklistStatus
+    intent: Check a user's blacklist status
+    question: Is a user blacklisted from receiving messages?
+  phrasing_ops: 5
   slug: crossenagage-opt-out-management-api
 - baseURL: https://api.crossengage.io
   baseurl_source: declared
   description: The product-feed API from CrossEngage — 2 operation(s) for product-feed.
   name: CrossEngage Product Feed API
+  phrasing_intents:
+  - id: getProductsPage
+    intent: List products with pagination
+    question: How do I page through my product catalog?
+  - id: getProductBySku
+    intent: Get a product by SKU
+    question: How do I look up one product by its SKU?
+  - id: updateOrCreateProduct
+    intent: Create or update a product
+    question: How do I add a new product to my catalog?
+  - id: deleteProductBySku
+    intent: Delete a product
+    question: How do I remove a product from my catalog?
+  phrasing_ops: 4
   slug: crossenagage-product-feed-api
 - baseURL: https://api.crossengage.io
   baseurl_source: declared
   description: The User Attribute Management API from CrossEngage — 2 operation(s) for user attribute management.
   name: CrossEngage User Attribute Management API
+  phrasing_intents:
+  - id: CreateAttribute
+    intent: Create a user attribute
+    question: How do I add a new user attribute?
+  - id: FetchAttributeList
+    intent: List user attributes
+    question: Which user attributes are defined in CrossEngage?
+  - id: FetchAttribute
+    intent: Get a user attribute
+    question: What are the details of one user attribute?
+  - id: DeleteAttribute
+    intent: Delete a user attribute
+    question: How do I delete a user attribute?
+  phrasing_ops: 4
   slug: crossenagage-user-attribute-management-api
 - baseURL: https://api.crossengage.io
   baseurl_source: declared
   description: The User profile management API from CrossEngage — 5 operation(s) for user profile management.
   name: CrossEngage User profile management API
+  phrasing_intents:
+  - id: Create&UpdateAUser
+    intent: Create or update a user profile
+    question: How do I create a new user profile or update an existing one by ID?
+  - id: FetchAUser
+    intent: Get a user profile by ID
+    question: How do I look up a user's profile by their ID?
+  - id: DeleteAUser
+    intent: Delete a user profile
+    question: How do I delete a user from my account?
+  - id: Create&UpdateOrDeleteUsersInBulk
+    intent: Create, update or delete users in bulk
+    question: How many user profiles can I change in a single bulk call?
+  - id: GetASingleUserWithEmailAndBu
+    intent: Find a user by email and business unit
+    question: How do I find a user when I know their email and business unit?
+  - id: Create/updateASingleUser
+    intent: Create or update a user with email
+    question: How do I create a user when I already have their email?
+  - id: RetrieveStatus
+    intent: Check a user's tracking status
+    question: How do I check whether a user was created or updated successfully?
+  phrasing_ops: 7
   slug: crossenagage-user-profile-management-api
 - baseURL: https://api.crossengage.io
   baseurl_source: declared
   description: The Destination API from CrossEngage — 2 operation(s) for destination.
   name: CrossEngage Destination API
+  phrasing_intents:
+  - id: GetAllDestinationsAndTheirDetails
+    intent: List data export destinations
+    question: Which destinations are configured for exporting user and event data?
+  - id: GetACertainDestinationAndItsDetails
+    intent: Get one data export destination
+    question: What are the details of a specific export destination?
+  phrasing_ops: 2
   slug: crossenagage-destination-api
 - baseURL: https://api.crossengage.io
   baseurl_source: declared
   description: The Detailed API from CrossEngage — 1 operation(s) for detailed.
   name: CrossEngage Detailed API
+  phrasing_intents:
+  - id: GetDetailedStatistics
+    intent: Get detailed per-entitiy statistics
+    question: Can I pull detailed statistics for specific stories, campaigns or messages over a date range?
+  phrasing_ops: 1
   slug: crossenagage-detailed-api
 - baseURL: https://api.crossengage.io
   baseurl_source: declared
   description: The Event Class API from CrossEngage — 1 operation(s) for event class.
   name: CrossEngage Event Class API
+  phrasing_intents:
+  - id: GetAllEventClasses
+    intent: List event classes
+    question: Which event classes are defined for my CrossEngage account?
+  phrasing_ops: 1
   slug: crossenagage-event-class-api
 - baseURL: https://api.crossengage.io
   baseurl_source: declared
   description: The Export API from CrossEngage — 2 operation(s) for export.
   name: CrossEngage Export API
+  phrasing_intents:
+  - id: GetAllExportsAndTheirDetails
+    intent: List data exports and their status
+    question: Which data exports have I requested and are they still running?
+  - id: RequestAnExport(users)
+    intent: Request a raw export of users and events
+    question: How do I export all my users and event data to a destination?
+  - id: GetACertainExport'sDetails
+    intent: Get the details of one export
+    question: Has my data export finished and where is the file?
+  - id: CancelAnExport
+    intent: Cancel a data export
+    question: Can I stop a data export that is still running?
+  phrasing_ops: 4
   slug: crossenagage-export-api
 - baseURL: https://api.crossengage.io
   baseurl_source: declared
   description: The Files API from CrossEngage — 1 operation(s) for files.
   name: CrossEngage Files API
+  phrasing_intents:
+  - id: UploadAFile
+    intent: Upload a file to cloud storage
+    question: How do I upload a file so it can be attached to a story or campaign?
+  phrasing_ops: 1
   slug: crossenagage-files-api
 - baseURL: https://api.crossengage.io
   baseurl_source: declared
   description: The Kpi API from CrossEngage — 2 operation(s) for kpi.
   name: CrossEngage Kpi API
+  phrasing_intents:
+  - id: GetAllKPIs
+    intent: List all KPIs
+    question: Which KPIs are available on my account?
+  - id: GetACertainKPI
+    intent: Get one KPI by ID
+    question: How do I look up a single KPI by its ID?
+  phrasing_ops: 2
   slug: crossenagage-kpi-api
 - baseURL: https://api.crossengage.io
   baseurl_source: declared
   description: The Overall API from CrossEngage — 1 operation(s) for overall.
   name: CrossEngage Overall API
+  phrasing_intents:
+  - id: GetOverallStatistics
+    intent: Get overall stats for stories, campaigns or messages
+    question: What is a campaign's overall performance across all its messages?
+  phrasing_ops: 1
   slug: crossenagage-overall-api
 artifact_total: 33
 asyncapis:
@@ -370,7 +500,7 @@ plans:
 - name: CrossEngage Price Estimates
   plan_count: 0
   slug: crossenagage-price-estimates
-random_paper: 18
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: CrossEngage Rate Limits
@@ -390,7 +520,7 @@ rules:
   slug: crossenagage-rules
 score:
   band: strong
-  composite: 66.1
+  composite: 65.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -405,9 +535,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 60.48
+    base: 60.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.14
+    uncapped: 65.82
   coverage:
     artifact_dirs: 34
     catalog_earned: 59.5
@@ -415,12 +545,12 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
     contract_quality: 48.5
-    developer_ergonomics: 70.8
+    developer_ergonomics: 69.2
     discoverability: 78.6
     operational_transparency: 35.7
   jurisdiction:
@@ -451,8 +581,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

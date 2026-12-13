@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://kognitrix.com/api/v1
@@ -67,6 +69,11 @@ apis:
   slug: kognitrix-com-usage-api
 artifact_total: 8
 common:
+- group: other
+  href: https://artifacts.apis.io/kognitrix-com/capabilities/kognitrix-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/kognitrix-com-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/kognitrix-com/rate-limits/kognitrix-com-rate-limits.yml
   title: ''
@@ -151,12 +158,12 @@ network: true
 overview: 'Kognitrix AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Credits API, Generate API, Services API, and 1 more. Tagged areas include Artificial Intelligence, Intelligence-as-a-Service, Machine Learning, Platform, and Software-as-a-Service.
 
 
-  Kognitrix AI''s developer surface includes documentation, pricing, and 13 more developer resources.'
+  Kognitrix AI''s developer surface includes documentation, pricing, and 14 more developer resources.'
 plans:
 - name: Kognitrix AI Plans Pricing
   plan_count: 7
   slug: kognitrix-com-plans-pricing
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 3
   name: Kognitrix AI Rate Limits
@@ -178,11 +185,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.8
+    base: 40.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.6
+    uncapped: 39.56
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 14
     catalog_earned: 61.0
     catalog_earned_first_party: 24.0
     catalog_gap: 54.0
@@ -193,7 +200,7 @@ score:
     access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 55.3
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 68.3
     operational_transparency: 28.6
   needs_work:
@@ -223,12 +230,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/kognitrix-com/kognitrix-com-2026-12-08T223240.png
 security:
 - kind: domain-security
   name: Kognitrix AI Domain Security

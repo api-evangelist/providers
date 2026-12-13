@@ -15,7 +15,7 @@ apis:
 - description: 'The Water Hub: the median advertised water softener system price, read from verified brand product pages (August 2026), served as an agent-callable dataset with its source and licence on every answer.'
   name: The Water Hub API
   slug: thewaterhub-api
-artifact_total: 10
+artifact_total: 9
 common:
 - group: design
   href: https://artifacts.apis.io/thewaterhub-org/vocabulary/thewaterhub-org-vocabulary.yml
@@ -137,16 +137,11 @@ plans:
 - name: thewaterhub-org Plans Pricing
   plan_count: 0
   slug: thewaterhub-org-plans-pricing
-random_paper: 0
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: thewaterhub-org Rate Limits
   slug: thewaterhub-org-rate-limits
-scopes:
-- name: thewaterhub-org Scopes
-  scope_count: 0
-  slug: thewaterhub-org-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 screenshot: https://apis.io/screenshots/thewaterhub-org/thewaterhub-org-2026-11-03T144646.png
 security:
 - kind: authentication

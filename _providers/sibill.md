@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-28'
+  score: 35.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -58,61 +60,229 @@ apis:
   baseurl_source: declared
   description: The Account API from Sibill — 2 operation(s) for account.
   name: Sibill Account API
+  phrasing_intents:
+  - id: SibillWeb.Integration.V1.AccountsController.index
+    intent: List a company's accounts
+    question: Which accounts belong to a company?
+  - id: SibillWeb.Integration.V1.AccountsController.show
+    intent: Get one account
+    question: What details are stored for a single account?
+  phrasing_ops: 2
   slug: sibill-account-api
 - baseURL: https://integration.sibill.com/api/v1
   baseurl_source: declared
   description: The Category API from Sibill — 2 operation(s) for category.
   name: Sibill Category API
+  phrasing_intents:
+  - id: SibillWeb.Integration.V1.CategoriesController.index
+    intent: List a company's categories
+    question: What categories are set up for my company?
+  - id: SibillWeb.Integration.V1.CategoriesController.create
+    intent: Create a category
+    question: How do I add a new category to a company?
+  - id: SibillWeb.Integration.V1.CategoriesController.delete
+    intent: Delete a category
+    question: How do I delete a category and clear it from transactions?
+  - id: SibillWeb.Integration.V1.CategoriesController.show
+    intent: Get a category
+    question: What color and name does a specific category have?
+  - id: SibillWeb.Integration.V1.CategoriesController.update
+    intent: Update a category
+    question: Can I change a category's name or color?
+  phrasing_ops: 5
   slug: sibill-category-api
 - baseURL: https://integration.sibill.com/api/v1
   baseurl_source: declared
   description: The Company API from Sibill — 1 operation(s) for company.
   name: Sibill Company API
+  phrasing_intents:
+  - id: SibillWeb.Integration.V1.CompaniesController.index
+    intent: List companies available to the integrator
+    question: Which companies can my integration see?
+  phrasing_ops: 1
   slug: sibill-company-api
 - baseURL: https://integration.sibill.com/api/v1
   baseurl_source: declared
   description: The Counterpart API from Sibill — 3 operation(s) for counterpart.
   name: Sibill Counterpart API
+  phrasing_intents:
+  - id: SibillWeb.Integration.V1.CounterpartsController.index
+    intent: List counterparties for a company
+    question: Which counterparties are registered to my company?
+  - id: SibillWeb.Integration.V1.CounterpartsController.create
+    intent: Add a new counterparty
+    question: How do I add a new vendor or customer as a counterparty?
+  - id: SibillWeb.Integration.V1.CounterpartsController.show
+    intent: Get one counterparty
+    question: What details are stored for a single counterparty?
+  - id: SibillWeb.Integration.V1.CounterpartsController.update
+    intent: Update a counterparty
+    question: Can I change a counterparty's address or postal code?
+  - id: SibillWeb.Integration.V1.CounterpartsActionsController.search
+    intent: Look up a counterparty by VAT number
+    question: Can I find a counterparty's details from its VAT number?
+  phrasing_ops: 5
   slug: sibill-counterpart-api
 - baseURL: https://integration.sibill.com/api/v1
   baseurl_source: declared
   description: The Document API from Sibill — 5 operation(s) for document.
   name: Sibill Document API
+  phrasing_intents:
+  - id: SibillWeb.Integration.V1.DocumentsController.index
+    intent: List a company's documents
+    question: Which invoices and documents does a company have?
+  - id: SibillWeb.Integration.V1.DocumentsActionsController.create_invoice
+    intent: Create and issue an invoice
+    question: How do I create an Italian electronic invoice for a customer?
+  - id: SibillWeb.Integration.V1.DocumentsActionsController.get_invoice
+    intent: Get an invoice's XML
+    question: Where can I download the XML of an invoice?
+  - id: SibillWeb.Integration.V1.DocumentsActionsController.share_invoice
+    intent: Email an invoice to a recipient
+    question: How do I email a copy of an invoice to a customer?
+  - id: SibillWeb.Integration.V1.DocumentsController.delete
+    intent: Delete a document
+    question: How do I delete a document?
+  - id: SibillWeb.Integration.V1.DocumentsController.show
+    intent: Get a document
+    question: What are the details of one document?
+  - id: SibillWeb.Integration.V1.DocumentsController.update
+    intent: Update a document
+    question: How do I change a document's notes or category?
+  phrasing_ops: 7
   slug: sibill-document-api
 - baseURL: https://integration.sibill.com/api/v1
   baseurl_source: declared
   description: The DocumentSectional API from Sibill — 2 operation(s) for documentsectional.
   name: Sibill DocumentSectional API
+  phrasing_intents:
+  - id: SibillWeb.Integration.V1.DocumentSectionalsController.index
+    intent: List a company's document sectionals
+    question: Which document sectionals exist for a company?
+  - id: SibillWeb.Integration.V1.DocumentSectionalsController.create
+    intent: Create a document sectional
+    question: How do I set up a new document sectional for a year?
+  - id: SibillWeb.Integration.V1.DocumentSectionalsController.show
+    intent: Get a document sectional
+    question: What prefix and suffix does a document sectional use?
+  - id: SibillWeb.Integration.V1.DocumentSectionalsController.update
+    intent: Update a document sectional
+    question: Can I change the prefix of an existing document sectional?
+  phrasing_ops: 4
   slug: sibill-documentsectional-api
 - baseURL: https://integration.sibill.com/api/v1
   baseurl_source: declared
   description: The Flow API from Sibill — 2 operation(s) for flow.
   name: Sibill Flow API
+  phrasing_intents:
+  - id: SibillWeb.Integration.V1.FlowsController.index
+    intent: List payment flows on a document
+    question: What payment flows are set up on a given document?
+  - id: SibillWeb.Integration.V1.FlowsController.create
+    intent: Create a payment flow on a document
+    question: How do I add a new payment flow to a document?
+  - id: SibillWeb.Integration.V1.FlowsController.delete
+    intent: Delete a payment flow on a document
+    question: Can I remove a payment flow from a document?
+  - id: SibillWeb.Integration.V1.FlowsController.show
+    intent: Get one payment flow on a document
+    question: What amount and payment status does one flow on a document have?
+  - id: SibillWeb.Integration.V1.FlowsController.update
+    intent: Update a payment flow on a document
+    question: Can I change the amount or expected payment date of an existing flow?
+  phrasing_ops: 5
   slug: sibill-flow-api
 - baseURL: https://integration.sibill.com/api/v1
   baseurl_source: declared
   description: The Payment API from Sibill — 2 operation(s) for payment.
   name: Sibill Payment API
+  phrasing_intents:
+  - id: SibillWeb.Integration.V1.RequestsController.bulk_payment
+    intent: Create a draft bulk payment request
+    question: How do I create a draft bulk payment request for a company?
+  - id: SibillWeb.Integration.V1.RequestsController.f24_ocr
+    intent: Submit an F24 PDF for OCR processing
+    question: How do I submit an F24 tax form PDF for OCR?
+  phrasing_ops: 2
   slug: sibill-payment-api
 - baseURL: https://integration.sibill.com/api/v1
   baseurl_source: declared
   description: The Product API from Sibill — 2 operation(s) for product.
   name: Sibill Product API
+  phrasing_intents:
+  - id: SibillWeb.Integration.V1.ProductsController.index
+    intent: List a company's products
+    question: What products does a company sell?
+  - id: SibillWeb.Integration.V1.ProductsController.create
+    intent: Create a product
+    question: How do I add a new product to a company's catalog?
+  - id: SibillWeb.Integration.V1.ProductsController.delete
+    intent: Delete a product
+    question: How do I remove a product from a company's catalog?
+  - id: SibillWeb.Integration.V1.ProductsController.show
+    intent: Get a product
+    question: What is the price and VAT of a specific product?
+  - id: SibillWeb.Integration.V1.ProductsController.update
+    intent: Update a product
+    question: How do I change the price of an existing product?
+  phrasing_ops: 5
   slug: sibill-product-api
 - baseURL: https://integration.sibill.com/api/v1
   baseurl_source: declared
   description: The Reconciliation API from Sibill — 2 operation(s) for reconciliation.
   name: Sibill Reconciliation API
+  phrasing_intents:
+  - id: SibillWeb.Integration.V1.ReconciliationsController.index
+    intent: List reconciliations for a company
+    question: Which bank transactions have been reconciled against flows for my company?
+  - id: SibillWeb.Integration.V1.ReconciliationsController.create
+    intent: Reconcile a flow with a bank transaction
+    question: How do I mark a bank transaction as reconciled against a flow?
+  - id: SibillWeb.Integration.V1.ReconciliationsController.delete
+    intent: Delete a reconciliation
+    question: How do I undo a reconciliation between a transaction and a flow?
+  - id: SibillWeb.Integration.V1.ReconciliationsController.show
+    intent: Get a reconciliation
+    question: What flow and transaction does a specific reconciliation connect?
+  phrasing_ops: 4
   slug: sibill-reconciliation-api
 - baseURL: https://integration.sibill.com/api/v1
   baseurl_source: declared
   description: The Subcategory API from Sibill — 2 operation(s) for subcategory.
   name: Sibill Subcategory API
+  phrasing_intents:
+  - id: SibillWeb.Integration.V1.SubcategoriesController.index
+    intent: List a company's expense subcategories
+    question: Which subcategories belong to a company's expense categories?
+  - id: SibillWeb.Integration.V1.SubcategoriesController.create
+    intent: Create a subcategory under a category
+    question: How do I add a subcategory to an expense category?
+  - id: SibillWeb.Integration.V1.SubcategoriesController.delete
+    intent: Delete a subcategory
+    question: How do I remove a subcategory from a company?
+  - id: SibillWeb.Integration.V1.SubcategoriesController.show
+    intent: Get a subcategory
+    question: What name and category does a subcategory have?
+  - id: SibillWeb.Integration.V1.SubcategoriesController.update
+    intent: Rename a subcategory
+    question: Can I rename an existing subcategory?
+  phrasing_ops: 5
   slug: sibill-subcategory-api
 - baseURL: https://integration.sibill.com/api/v1
   baseurl_source: declared
   description: The Transaction API from Sibill — 2 operation(s) for transaction.
   name: Sibill Transaction API
+  phrasing_intents:
+  - id: SibillWeb.Integration.V1.TransactionsController.index
+    intent: List a company's transactions
+    question: What transactions have been posted for a company?
+  - id: SibillWeb.Integration.V1.TransactionsController.show
+    intent: Get a transaction
+    question: How do I see the details of one transaction?
+  - id: SibillWeb.Integration.V1.TransactionsController.update
+    intent: Update a transaction's category
+    question: How do I correct the category on a transaction?
+  phrasing_ops: 3
   slug: sibill-transaction-api
 artifact_total: 35
 asyncapis:
@@ -357,7 +527,7 @@ plans:
 - name: Sibill Plans Pricing
   plan_count: 3
   slug: sibill-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 1
   name: Sibill Rate Limits
@@ -377,7 +547,7 @@ rules:
   slug: sibill-rules
 score:
   band: strong
-  composite: 55.3
+  composite: 55.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -392,9 +562,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.85
+    base: 56.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.33
+    uncapped: 55.01
   coverage:
     artifact_dirs: 39
     catalog_earned: 64.5
@@ -402,12 +572,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 72.3
     contract_governance: 18.2
     contract_quality: 57.6
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 40.5
   jurisdiction:
@@ -435,8 +605,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 15.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

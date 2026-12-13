@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Nameko is a microservices framework for Python that provides tools for building, testing, and running services. It supports RPC over AMQP, HTTP endpoints, WebSocket connections, and timer-based worker
@@ -134,7 +136,7 @@ plans:
 - name: Nameko Plans Pricing
   plan_count: 3
   slug: nameko-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 5
   name: Nameko Rate Limits
@@ -167,9 +169,9 @@ score:
       facet: open_source
       score: 50.0
       weight: 0.1
-    base: 16.34
+    base: 16.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.44
+    uncapped: 17.41
   coverage:
     artifact_dirs: 8
     catalog_earned: 46.7
@@ -182,7 +184,7 @@ score:
     access_clarity: 6.4
     contract_governance: 9.8
     contract_quality: 8.6
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 64.3
     operational_transparency: 26.2
   open_source:
@@ -196,8 +198,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

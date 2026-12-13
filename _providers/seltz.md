@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -43,18 +45,28 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.seltz.ai
   baseurl_source: declared
   description: Answer operations
   name: Seltz Answer API
+  phrasing_intents:
+  - id: answer
+    intent: Answer a question with RAG over search results
+    question: How do I get an AI answer grounded in my company's knowledge?
+  phrasing_ops: 1
   slug: seltz-answer-api
 - baseURL: https://api.seltz.ai
   baseurl_source: declared
   description: Search operations
   name: Seltz Search API
+  phrasing_intents:
+  - id: search
+    intent: Search the web for context
+    question: How do I search the web for context to answer a question?
+  phrasing_ops: 1
   slug: seltz-search-api
 artifact_total: 14
 collections:
@@ -206,6 +218,34 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/seltz-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/seltz-ai/seltz-codex-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/seltz-ai/seltz-antigravity-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/seltz-ai/seltz-hermes-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.seltz.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.seltz.ai/.well-known/skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://seltz.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://seltz.ai/.well-known/skills/index.json
 created: '2026-07-17'
 description: 'Seltz is a San Francisco-based AI infrastructure company building the web retrieval and knowledge layer for the agentic internet. Its Web Knowledge API gives LLMs, RAG pipelines, and autonomous agents real-time, context-engineered web data through a single call: POST /v1/search returns ranked, cleaned source documents, POST /v1/answer returns a direct RAG answer with citations, and an OpenAI-compatible /v1/chat/completions endpoint serves web-grounded chat. Rather than returning raw snippets like a traditional search API, Seltz shapes web content to maximize usefulness for machine reasoning. Founded in 2025 by Antonio Mallia (Amazon, Pinecone) and backed by Speedinvest and B Capital, Seltz ships official Python and TypeScript SDKs, a hosted MCP server, and integrations for OpenAI, Anthropic, Mistral, LlamaIndex, Agno, Langroid, Dify, n8n, and Zapier.'
 finops:
@@ -232,7 +272,7 @@ overview: 'Seltz publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Seltz catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Seltz''s developer surface includes documentation, API reference, getting-started guide, sandbox, pricing, signup flow, engineering blog, and 24 more developer resources.'
+  Seltz''s developer surface includes documentation, API reference, getting-started guide, sandbox, pricing, signup flow, engineering blog, and 31 more developer resources.'
 plans:
 - name: Seltz Plans Pricing
   plan_count: 7
@@ -240,7 +280,7 @@ plans:
 - name: Seltz Price Estimates
   plan_count: 0
   slug: seltz-price-estimates
-random_paper: 16
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -256,7 +296,7 @@ rules:
   slug: seltz-rules
 score:
   band: developing
-  composite: 53.4
+  composite: 53.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -271,9 +311,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.05
+    base: 52.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.35
+    uncapped: 53.09
   coverage:
     artifact_dirs: 34
     catalog_earned: 56.5
@@ -281,12 +321,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 52.0
-    developer_ergonomics: 56.5
+    developer_ergonomics: 55.2
     discoverability: 75.0
     operational_transparency: 19.0
   jurisdiction:
@@ -312,8 +352,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

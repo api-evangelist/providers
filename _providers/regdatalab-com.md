@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 45.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://www.regdatalab.com
@@ -56,6 +58,11 @@ apis:
   slug: regdatalab-com-mcp-api
 artifact_total: 5
 common:
+- group: other
+  href: https://artifacts.apis.io/regdatalab-com/capabilities/regdatalab-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/regdatalab-com-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/regdatalab-com/security/regdatalab-com-vulnerability-disclosure.yml
   title: ''
@@ -108,22 +115,22 @@ network: true
 overview: 'RegDataLab publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Discovery API and MCP API. Tagged areas include Data, Healthcare, FDA, Artificial Intelligence, and Chatbots.
 
 
-  RegDataLab''s developer surface includes documentation, API reference, pricing, engineering blog, support, and 5 more developer resources.'
+  RegDataLab''s developer surface includes documentation, API reference, pricing, engineering blog, support, and 6 more developer resources.'
 plans:
 - name: RegDataLab Plans Pricing
   plan_count: 0
   slug: regdatalab-com-plans-pricing
-random_paper: 17
+random_paper: 23
 score:
   band: thin
-  composite: 33.2
+  composite: 28.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.05
+      contribution: 0.61
       facet: regulatory
       mean: 12.1
-      score: 19.1
+      score: 16.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -131,22 +138,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.81
+    base: 28.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.15
+    uncapped: 28.44
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -4.8
   facets:
-    access_clarity: 25.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 54.7
-    developer_ergonomics: 23.8
+    developer_ergonomics: 15.1
     discoverability: 80.4
     operational_transparency: 9.5
   previous_composite: 33.2
@@ -162,9 +169,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 16.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

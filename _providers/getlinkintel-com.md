@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 48.5
-  scored_at: '2026-11-28'
+  score: 50.4
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: MCP server providing evidence for AI assistants from a user's X posts.
@@ -147,6 +149,14 @@ common:
   title: ''
   type: Website
   url: https://getlinkintel.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://getlinkintel.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.getlinkintel.com/.well-known/agent-skills/index.json
 created: '2026-11-09'
 description: LinkIntel provides an MCP server that supplies AI assistants with a user's X post results and ranking weights, enabling AI‑generated content to cite the user's own metrics. Built by Marcos Placona in the UK, the service aggregates X post data, ranking code, and daily updates, offering a privacy‑first, no‑publishing approach for AI‑assisted drafting.
 image: https://www.getlinkintel.com/opengraph-image?bccd546898a538d7
@@ -179,12 +189,12 @@ overview: 'LinkIntel publishes 1 API contract, indexed on the [APIs.io](https://
   The LinkIntel catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  LinkIntel''s developer surface includes authentication, engineering blog, pricing, API reference, and 15 more developer resources.'
+  LinkIntel''s developer surface includes authentication, engineering blog, pricing, API reference, and 17 more developer resources.'
 plans:
 - name: LinkIntel Plans Pricing
   plan_count: 1
   slug: getlinkintel-com-plans-pricing
-random_paper: 16
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -200,7 +210,7 @@ rules:
   slug: getlinkintel-com-rules
 score:
   band: developing
-  composite: 40.9
+  composite: 42.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -215,22 +225,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.25
+    base: 42.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.88
+    uncapped: 42.04
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
     contract_quality: 66.0
-    developer_ergonomics: 21.4
+    developer_ergonomics: 27.2
     discoverability: 83.9
     operational_transparency: 7.1
   needs_work:
@@ -249,12 +259,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/getlinkintel-com/getlinkintel-com-2026-12-08T212118.png
 security:
 - kind: authentication
   name: LinkIntel Authentication

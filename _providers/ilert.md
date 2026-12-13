@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-28'
+  score: 24.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 101
   human_in_the_loop: 4
@@ -936,6 +938,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/ilert-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/ilert/ilert-cli
 created: '2026-06-13'
 description: ilert is an AI-first incident management and on-call alerting platform that helps IT and DevOps teams manage alert sources, on-call schedules, escalation policies, incidents, and notification routing. The platform provides a comprehensive REST API for programmatic access to alerts, schedules, escalation policies, heartbeat monitors, status pages, event flows, call routing, and 100+ monitoring integrations.
 examples:
@@ -2153,12 +2159,12 @@ overview: 'ilert publishes 1 API contract, indexed on the [APIs.io](https://apis
   The ilert catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ilert''s developer surface includes authentication, documentation, engineering blog, pricing, and 13 more developer resources.'
+  ilert''s developer surface includes authentication, documentation, engineering blog, pricing, and 14 more developer resources.'
 plans:
 - name: ilert Plans Pricing
   plan_count: 4
   slug: ilert-plans-pricing
-random_paper: 24
+random_paper: 12
 rate_limits:
 - limit_count: 7
   name: ilert Rate Limits
@@ -2176,8 +2182,8 @@ rules:
     warn: 3
   slug: ilert-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 38.7
+  band: developing
+  composite: 39.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2192,9 +2198,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 39.28
+    base: 40.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.66
+    uncapped: 39.8
   coverage:
     artifact_dirs: 23
     catalog_earned: 64.2
@@ -2202,12 +2208,12 @@ score:
     catalog_gap: 50.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 25.5
     contract_governance: 23.5
     contract_quality: 61.0
-    developer_ergonomics: 23.8
+    developer_ergonomics: 29.5
     discoverability: 73.2
     operational_transparency: 31.0
   previous_composite: 38.7
@@ -2224,8 +2230,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

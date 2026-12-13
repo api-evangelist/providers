@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 12.7
-  scored_at: '2026-11-28'
+  score: 15.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Analytics for MCP servers
@@ -164,6 +166,18 @@ common:
   title: ''
   type: Support
   url: https://app.getmcpulse.com/login
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/getmcpulse/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.getmcpulse.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.getmcpulse.com/.well-known/skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -190,12 +204,12 @@ network: true
 overview: 'MCPulse is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Analytics, Monitoring, SDK, and MCP.
 
 
-  MCPulse''s developer surface includes changelog, authentication, API reference, documentation, pricing, engineering blog, getting-started guide, and 17 more developer resources.'
+  MCPulse''s developer surface includes changelog, authentication, API reference, documentation, pricing, engineering blog, getting-started guide, and 20 more developer resources.'
 plans:
 - name: MCPulse Plans Pricing
   plan_count: 3
   slug: getmcpulse-com-plans-pricing
-random_paper: 15
+random_paper: 17
 rate_limits:
 - limit_count: 1
   name: MCPulse Rate Limits
@@ -211,11 +225,11 @@ score:
       mean: 15.1
       score: 10.8
       weight: 0.15
-    base: 31.21
+    base: 31.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.56
+    uncapped: 30.62
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 58.3
     catalog_earned_first_party: 20.0
     catalog_gap: 56.8
@@ -226,7 +240,7 @@ score:
     access_clarity: 34.0
     contract_governance: 8.3
     contract_quality: 0.0
-    developer_ergonomics: 54.8
+    developer_ergonomics: 55.1
     discoverability: 75.0
     operational_transparency: 38.1
   needs_work:
@@ -245,13 +259,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/getmcpulse-com/getmcpulse-com-2026-12-08T212124.png
 security:
 - kind: authentication
   name: MCPulse Authentication

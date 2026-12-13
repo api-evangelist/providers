@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.0
-  scored_at: '2026-11-28'
+  score: 45.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -158,7 +160,7 @@ apis:
   description: The Transactions API from NatWest Group — 3 operation(s) for transactions.
   name: NatWest Group Transactions API
   slug: natwest-transactions-api
-artifact_total: 51
+artifact_total: 70
 collections:
 - collection_type: open
   name: Account and Transaction API Specification Account Access API
@@ -224,6 +226,41 @@ collections:
   name: Account and Transaction API Specification Account Access Transactions API
   slug: open-natwest-transactions-api
 common:
+- group: design
+  href: https://artifacts.apis.io/natwest/rules/natwest-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/natwest-rules.yml
+- group: design
+  href: https://artifacts.apis.io/natwest/json-ld/natwest-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/natwest-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/natwest/vocabulary/natwest-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/natwest-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/natwest/errors/natwest-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/natwest-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/natwest/hosts/natwest-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/natwest-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/natwest/integrations/natwest-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/natwest-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/natwest/vendors/natwest-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/natwest-vendors.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -435,6 +472,66 @@ common:
 created: '2026-07-20'
 description: NatWest Group is a major UK retail and commercial bank (formerly Royal Bank of Scotland Group) serving personal, business, and corporate customers across the NatWest, Royal Bank of Scotland, Ulster Bank, Coutts, and NatWest International brands. It operates a public developer platform branded the "Bank of APIs" that publishes UK Open Banking (CMA9 / PSD2) APIs - Account and Transaction Information, Payment Initiation, and Confirmation of Funds - conformant to the Open Banking Implementation Entity (OBIE) Read/Write API Standard, alongside premium and commercial APIs. Access is secured with FAPI-grade OAuth2/OIDC, PSD2 strong customer authentication, mutual-TLS client authentication, and dynamic client registration using OBIE/eIDAS certificates, with a full sandbox for onboarding and testing before production.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/natwest.png
+json_schemas:
+- name: File
+  property_count: 0
+  slug: natwest-file
+- name: OBFundsConfirmationConsent1
+  property_count: 1
+  slug: natwest-obfunds-confirmation-consent1
+- name: OBFundsConfirmation1
+  property_count: 1
+  slug: natwest-obfunds-confirmation1
+- name: OBReadConsent1
+  property_count: 2
+  slug: natwest-obread-consent1
+- name: OBWriteDomesticConsent4
+  property_count: 2
+  slug: natwest-obwrite-domestic-consent4
+- name: OBWriteDomesticScheduledConsent4
+  property_count: 2
+  slug: natwest-obwrite-domestic-scheduled-consent4
+- name: OBWriteDomesticScheduled2
+  property_count: 2
+  slug: natwest-obwrite-domestic-scheduled2
+- name: OBWriteDomesticStandingOrderConsent5
+  property_count: 2
+  slug: natwest-obwrite-domestic-standing-order-consent5
+- name: OBWriteDomesticStandingOrder3
+  property_count: 2
+  slug: natwest-obwrite-domestic-standing-order3
+- name: OBWriteDomestic2
+  property_count: 2
+  slug: natwest-obwrite-domestic2
+- name: OBWriteFileConsent3
+  property_count: 1
+  slug: natwest-obwrite-file-consent3
+- name: OBWriteFile2
+  property_count: 1
+  slug: natwest-obwrite-file2
+- name: OBWriteInternationalConsent5
+  property_count: 2
+  slug: natwest-obwrite-international-consent5
+- name: OBWriteInternationalScheduledConsent5
+  property_count: 2
+  slug: natwest-obwrite-international-scheduled-consent5
+- name: OBWriteInternationalScheduled3
+  property_count: 2
+  slug: natwest-obwrite-international-scheduled3
+- name: OBWriteInternationalStandingOrderConsent6
+  property_count: 2
+  slug: natwest-obwrite-international-standing-order-consent6
+- name: OBWriteInternationalStandingOrder4
+  property_count: 2
+  slug: natwest-obwrite-international-standing-order4
+- name: OBWriteInternational3
+  property_count: 2
+  slug: natwest-obwrite-international3
+jsonld:
+- class_count: 120
+  name: Natwest Context
+  property_count: 127
+  slug: natwest-context
 layout: provider
 modified: '2026-07-20'
 name: NatWest Group
@@ -443,11 +540,11 @@ network: true
 overview: 'NatWest Group publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Account Access API, Accounts API, Balances API, and 18 more. Tagged areas include Banking, Open Banking, Financial Services, Payments, and PSD2.
 
 
-  The NatWest Group catalog on APIs.io includes 1 Spectral governance ruleset.
+  The NatWest Group catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  NatWest Group''s developer surface includes changelog, sandbox, authentication, documentation, getting-started guide, engineering blog, support, and 38 more developer resources.'
-random_paper: 20
+  NatWest Group''s developer surface includes changelog, sandbox, authentication, documentation, getting-started guide, engineering blog, support, and 45 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -468,7 +565,7 @@ scopes:
   summary_line: 5 scopes
 score:
   band: thin
-  composite: 34.7
+  composite: 38.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -483,22 +580,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.08
+    base: 37.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.74
+    uncapped: 38.86
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 44.5
+    artifact_dirs: 38
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 70.5
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.2
   facets:
     access_clarity: 14.9
-    contract_governance: 31.8
-    contract_quality: 48.3
-    developer_ergonomics: 10.1
+    contract_governance: 35.6
+    contract_quality: 63.1
+    developer_ergonomics: 9.9
     discoverability: 78.6
     operational_transparency: 33.3
   previous_composite: 34.7
@@ -518,8 +615,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 36.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -540,9 +637,9 @@ security:
   summary_line: Bugcrowd · security.txt · contact published
 skill_count: 3
 skills:
-- name: Retrieve NatWest account information (AISP)
+- name: retrieve-natwest-account-information-aisp
   slug: natwest-account-information
-- name: Confirm funds availability (CBPII)
+- name: confirm-funds-availability-cbpii
   slug: natwest-confirmation-of-funds
 - name: Initiate a NatWest domestic payment (PISP)
   slug: natwest-domestic-payment

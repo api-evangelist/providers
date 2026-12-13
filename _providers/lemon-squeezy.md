@@ -15,20 +15,21 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-28'
+  score: 30.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
@@ -246,7 +248,11 @@ apis:
   description: The Usage Records API from Lemon Squeezy — 2 operation(s) for usage records.
   name: Lemon Squeezy Usage Records API
   slug: lemon-squeezy-usage-records-api
-artifact_total: 102
+artifact_total: 111
+asyncapis:
+- description: ''
+  name: Lemon Squeezy Webhooks
+  slug: lemon-squeezy-webhooks
 collections:
 - collection_type: open
   name: Lemon Squeezy 7c41 API
@@ -372,6 +378,88 @@ collections:
   name: Lemon Squeezy API
   slug: open-lemonsqueezy
 common:
+- group: design
+  href: https://artifacts.apis.io/lemon-squeezy/asyncapi/lemon-squeezy-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/lemon-squeezy-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/lemon-squeezy/rules/lemon-squeezy-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/lemon-squeezy-rules.yml
+- group: design
+  href: https://artifacts.apis.io/lemon-squeezy/json-ld/lemon-squeezy-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/lemon-squeezy-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/lemon-squeezy/vocabulary/lemon-squeezy-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/lemon-squeezy-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/lemon-squeezy/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/lemon-squeezy/data-model/lemon-squeezy-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/lemon-squeezy-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/lemon-squeezy/changelog/lemon-squeezy-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/lemon-squeezy-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/lemon-squeezy/conventions/lemon-squeezy-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/lemon-squeezy-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/lemon-squeezy/conformance/lemon-squeezy-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/lemon-squeezy-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/lemon-squeezy/hosts/lemon-squeezy-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/lemon-squeezy-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/lemon-squeezy/integrations/lemon-squeezy-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/lemon-squeezy-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/lemon-squeezy/vendors/lemon-squeezy-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/lemon-squeezy-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/lemon-squeezy/packages/lemon-squeezy-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/lemon-squeezy-packages.yml
+- group: build
+  href: https://artifacts.apis.io/lemon-squeezy/packages/lemon-squeezy-packages.yml
+  title: ''
+  type: Packages
+  url: packages/lemon-squeezy-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.lemonsqueezy.com/
+- group: start
+  title: ''
+  type: Login
+  url: https://app.lemonsqueezy.com/login
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.lemonsqueezy.com/api/getting-started/requests
 - group: other
   href: https://artifacts.apis.io/lemon-squeezy/capabilities/lemon-squeezy-capability-edges.yml
   title: ''
@@ -480,8 +568,16 @@ common:
   title: ''
   type: DataLicense
   url: data-license/lemon-squeezy-data-license.yml
+coverage:
+  checked: '2026-12-09'
+  detail: API reference page renders via JavaScript and provides no downloadable OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://docs.lemonsqueezy.com/api
+  reason: js-rendered-docs
+  state: unreadable
 created: '2024-01-01'
-description: Lemon Squeezy is on a mission to make selling digital products easy-peasy. We know first-hand the challenges of selling digital goods globally and are here to shake that up for the better.
+description: Lemon Squeezy provides a merchant‑of‑record platform that handles global payments, tax compliance, fraud prevention, disputes and payouts for software companies and other digital product sellers. It supports one‑time and recurring charges, 130+ currencies, and integrates with websites, newsletters and APIs. The service is being wound down, with migration to Stripe Managed Payments recommended.
 features:
 - 5% + 50¢ per transaction base fee
 - +1.5% international surcharge
@@ -508,50 +604,65 @@ finops:
   slug: lemon-squeezy-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/lemon-squeezy.png
+json_schemas:
+- name: JsonApiCollection
+  property_count: 4
+  slug: lemon-squeezy-json-api-collection
+- name: JsonApiResource
+  property_count: 3
+  slug: lemon-squeezy-json-api-resource
+- name: LicenseApiResponse
+  property_count: 7
+  slug: lemon-squeezy-license-api-response
+jsonld:
+- class_count: 4
+  name: Lemon Squeezy Context
+  property_count: 14
+  slug: lemon-squeezy-context
 layout: provider
 modified: '2026-09-16'
 name: Lemon Squeezy
 nav: Providers
 network: true
-overview: 'Lemon Squeezy publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including License API, 7c41 API, Affiliates API, and 35 more. Tagged areas include Digital Products, E-Commerce, and Product.
+overview: 'Lemon Squeezy publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including License API, 7c41 API, Affiliates API, and 35 more. Tagged areas include Digital Products, E-Commerce, Product, Payments, and Merchant of Record.
 
 
-  The Lemon Squeezy catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Lemon Squeezy catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Lemon Squeezy''s developer surface includes authentication, documentation, changelog, engineering blog, pricing, support, and 18 more developer resources.'
+  Lemon Squeezy''s developer surface includes changelog, getting-started guide, authentication, documentation, engineering blog, pricing, support, and 34 more developer resources.'
 plans:
 - name: Lemon Squeezy Plans Pricing
   plan_count: 2
   slug: lemon-squeezy-plans-pricing
-random_paper: 22
+random_paper: 2
 rate_limits:
 - limit_count: 2
   name: Lemon Squeezy Rate Limits
   slug: lemon-squeezy-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 91
+  effective_rule_count: 92
   extends:
   - spectral:oas
   name: Lemon Squeezy API Rules
-  rule_count: 50
+  rule_count: 51
   severity_counts:
-    error: 44
+    error: 45
     hint: 0
     info: 1
     warn: 5
   slug: lemon-squeezy-rules
 score:
-  band: thin
-  composite: 35.7
+  band: developing
+  composite: 50.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.21
+      contribution: -0.38
       facet: regulatory
-      mean: 15.1
-      score: 13.7
+      mean: 19.5
+      score: 17.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -559,41 +670,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.63
+    base: 52.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.71
+    uncapped: 50.93
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 30.5
+    artifact_dirs: 38
+    catalog_earned: 58.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 84.5
+    catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 15.2
   facets:
-    access_clarity: 44.7
-    contract_governance: 13.6
-    contract_quality: 47.0
-    developer_ergonomics: 33.3
-    discoverability: 39.3
-    operational_transparency: 28.6
+    access_clarity: 55.3
+    contract_governance: 22.0
+    contract_quality: 62.1
+    developer_ergonomics: 52.9
+    discoverability: 57.1
+    operational_transparency: 50.0
   previous_composite: 35.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 39
+      total: 38
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 13.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    matched_via: tags
+    regime: Payments
+    regime_id: payments
+    score: 17.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -607,10 +721,25 @@ security:
   name: Lemon Squeezy Domain Security
   slug: lemon-squeezy-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: lemon-squeezy-checkout-create-and-retrieve
+  slug: lemon-squeezy-checkout-create-and-retrieve
+- name: lemon-squeezy-refund-order
+  slug: lemon-squeezy-refund-order
+- name: lemon-squeezy-refund-subscription-invoice
+  slug: lemon-squeezy-refund-subscription-invoice
+- name: lemon-squeezy-webhooks-crud
+  slug: lemon-squeezy-webhooks-crud
 slug: lemon-squeezy
 tags:
 - Digital Products
 - E-Commerce
 - Product
+- Payments
+- Merchant of Record
+- Subscription
+- Tax Compliance
+- Fraud Prevention
 website: https://www.lemonsqueezy.com/
 ---

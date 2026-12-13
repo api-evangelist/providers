@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.6
-  scored_at: '2026-11-28'
+  score: 34.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -79,6 +81,11 @@ apis:
   slug: convalytics-dev-verify-api
 artifact_total: 18
 common:
+- group: other
+  href: https://artifacts.apis.io/convalytics-dev/capabilities/convalytics-dev-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/convalytics-dev-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/convalytics-dev/agentic-access/convalytics-dev-agentic-access.yml
   title: ''
@@ -270,6 +277,10 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/convalytics-dev-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://convalytics.dev/.well-known/agent-skills/index.json
 created: '2026-11-04'
 description: Convalytics is a free web and product analytics platform built specifically for apps running on Convex, operated by Tethered Software Inc. (sole founder and maintainer Dan Cleary). It combines website traffic analytics (page views, sessions, referrers, UTM campaigns) with in-app product event tracking, user identification, retention and funnel dashboards, and CSV export. Events are sent from a Convex backend component (convalytics-dev on npm), a browser auto-tracking script, or an HTTP API, and setup is agent-first via `npx convalytics init`. It publishes an OpenAPI spec, llms.txt, an MCP server and Free, Solo ($29/mo) and Pro ($99/mo) plans.
 image: https://convalytics.dev/og.png
@@ -300,12 +311,12 @@ overview: 'Convalytics publishes 1 API contract, indexed on the [APIs.io](https:
   The Convalytics catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Convalytics'' developer surface includes CLI, changelog, authentication, documentation, engineering blog, pricing, support, and 33 more developer resources.'
+  Convalytics'' developer surface includes CLI, changelog, authentication, documentation, engineering blog, pricing, support, and 35 more developer resources.'
 plans:
 - name: Convalytics Plans Pricing
   plan_count: 3
   slug: convalytics-dev-plans-pricing
-random_paper: 3
+random_paper: 23
 rate_limits:
 - limit_count: 3
   name: Convalytics Rate Limits
@@ -324,8 +335,8 @@ rules:
     warn: 1
   slug: convalytics-dev-rules
 score:
-  band: developing
-  composite: 54.2
+  band: strong
+  composite: 54.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -340,22 +351,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.17
+    base: 53.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.17
+    uncapped: 54.43
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 83.8
     catalog_earned_first_party: 24.0
     catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 46.8
     contract_governance: 22.0
     contract_quality: 65.3
-    developer_ergonomics: 44.6
+    developer_ergonomics: 45.9
     discoverability: 85.0
     operational_transparency: 57.1
   needs_work:
@@ -381,8 +392,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

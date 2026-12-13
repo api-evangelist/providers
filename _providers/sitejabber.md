@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.3
-  scored_at: '2026-11-28'
+  score: 34.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.smartcustomer.com/v1
@@ -229,6 +231,14 @@ common:
   title: ''
   type: Components
   url: components/sitejabber-components.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.smartcustomer.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://smartcustomer.com/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: 'SiteJabber is a consumer review platform, rebranded as SmartCustomer at smartcustomer.com, where shoppers read and write reviews about online businesses, services and products. Operating for over twenty years, it emphasizes consumer protection through review moderation and verification, and offers a browser extension that surfaces business ratings while users browse. On the business side it is an official Google Review Partner that distributes verified reviews to Google Seller Ratings, Google Business profiles and Google Shopping Ads, and it sells review sourcing, moderation, showcasing widgets, competitive intelligence and e-commerce integrations across four contact-sales packages. It was surfaced as a portfolio company of 500 Global and added to the API Evangelist network. It does publish a developer API: the SmartCustomer Business API, a 31-operation REST surface documented at api.sitejabber.com covering business ratings, consumer reviews and moderation, reviewer messaging,
   review requests by email and SMS, a full product-review and catalog surface, and two CCPA-shaped customer-privacy operations. A prior enrichment pass recorded no API; that was wrong — the reference is served from the pre-rebrand api.sitejabber.com host, which is not linked from the current consumer or business site navigation.'
@@ -252,12 +262,12 @@ overview: 'SiteJabber publishes 1 API contract, indexed on the [APIs.io](https:/
   The SiteJabber catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  SiteJabber''s developer surface includes pricing, support, documentation, signup flow, and 20 more developer resources.'
+  SiteJabber''s developer surface includes pricing, support, documentation, signup flow, and 22 more developer resources.'
 plans:
 - name: SiteJabber Plans Pricing
   plan_count: 4
   slug: sitejabber-plans-pricing
-random_paper: 11
+random_paper: 15
 rate_limits:
 - limit_count: 2
   name: SiteJabber Rate Limits
@@ -277,7 +287,7 @@ rules:
   slug: sitejabber-rules
 score:
   band: developing
-  composite: 43.9
+  composite: 43.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -292,9 +302,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 44.11
+    base: 43.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.93
+    uncapped: 43.81
   coverage:
     artifact_dirs: 31
     catalog_earned: 61.5
@@ -302,12 +312,12 @@ score:
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 56.2
-    developer_ergonomics: 25.6
+    developer_ergonomics: 25.0
     discoverability: 73.2
     operational_transparency: 23.8
   previous_composite: 43.9
@@ -326,8 +336,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

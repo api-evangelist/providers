@@ -21,10 +21,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.9
-  scored_at: '2026-11-28'
+  score: 48.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 276
   human_in_the_loop: 14
@@ -2074,6 +2076,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/snowflake-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/snowflakedb/snowflake-cursor-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/snowflakedb/ArcticInference
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/snowflakedb/observe-otel-genai-python
 created: '2025-06-05'
 description: Snowflake is a cloud-based data platform delivering data warehousing, data lakes, data engineering, data science and data application development as a single managed service across AWS, Azure and Google Cloud. Its developer surface is a 47-document OpenAPI corpus over /api/v2 covering databases, schemas, tables, Iceberg and dynamic tables, warehouses, tasks, pipes, streams, roles and grants, plus a SQL API for arbitrary statements and a Cortex family for AI inference, semantic analytics and retrieval. Snowflake also serves a SCIM 2.0 identity endpoint, an Apache Iceberg REST Catalog, and an account-hosted Model Context Protocol server that exposes Cortex tools to agents under Snowflake RBAC.
 examples:
@@ -5772,12 +5786,12 @@ overview: 'Snowflake publishes 84 API contracts, indexed on the [APIs.io](https:
   The Snowflake catalog on APIs.io includes 1 event-driven AsyncAPI specification, 38 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Snowflake''s developer surface includes authentication, sandbox, changelog, CLI, documentation, API reference, getting-started guide, and 81 more developer resources.'
+  Snowflake''s developer surface includes authentication, sandbox, changelog, CLI, documentation, API reference, getting-started guide, and 84 more developer resources.'
 plans:
 - name: Snowflake Plans Pricing
   plan_count: 4
   slug: snowflake-plans-pricing
-random_paper: 8
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Snowflake Rate Limits
@@ -5825,7 +5839,7 @@ scopes:
   summary_line: 5 scopes · authorizationCode/implicit
 score:
   band: exemplar
-  composite: 82.3
+  composite: 81.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -5840,22 +5854,22 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 72.89
+    base: 72.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 82.3
+    uncapped: 81.73
   coverage:
-    artifact_dirs: 52
+    artifact_dirs: 53
     catalog_earned: 65.0
     catalog_earned_first_party: 12.0
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.6
   facets:
     access_clarity: 91.5
     contract_governance: 45.5
-    contract_quality: 72.7
-    developer_ergonomics: 80.4
+    contract_quality: 70.1
+    developer_ergonomics: 80.8
     discoverability: 68.3
     operational_transparency: 61.9
   jurisdiction:
@@ -5868,7 +5882,7 @@ score:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 89.4
+      callable: 2.1
       derived: 0
       marker_coverage: 0.0
       total: 47
@@ -5880,8 +5894,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

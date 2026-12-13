@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.9
-  scored_at: '2026-11-28'
+  score: 39.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -264,7 +266,7 @@ plans:
 - name: Berrer Plans Pricing
   plan_count: 5
   slug: berrergate-com-plans-pricing
-random_paper: 19
+random_paper: 23
 rate_limits:
 - limit_count: 6
   name: Berrer Rate Limits
@@ -284,14 +286,14 @@ rules:
   slug: berrergate-com-rules
 score:
   band: developing
-  composite: 47.2
+  composite: 42.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: -0.22
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 13.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -299,9 +301,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.54
+    base: 43.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.16
+    uncapped: 42.83
   coverage:
     artifact_dirs: 32
     catalog_earned: 66.5
@@ -309,12 +311,12 @@ score:
     catalog_gap: 48.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -4.4
   facets:
-    access_clarity: 53.2
+    access_clarity: 44.7
     contract_governance: 31.8
     contract_quality: 50.7
-    developer_ergonomics: 47.6
+    developer_ergonomics: 37.2
     discoverability: 71.7
     operational_transparency: 28.6
   previous_composite: 47.2
@@ -333,9 +335,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 13.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -22,12 +22,13 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-28'
+  score: 33.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -80,7 +82,7 @@ apis:
   description: The Venues API from SeatGeek — 2 operation(s) for venues.
   name: SeatGeek Venues API
   slug: seatgeek-venues-api
-artifact_total: 30
+artifact_total: 36
 collections:
 - collection_type: postman
   name: SeatGeek Platform Events API
@@ -116,6 +118,56 @@ collections:
   name: SeatGeek Platform Events Venues API
   slug: open-seatgeek-venues-api
 common:
+- group: design
+  href: https://artifacts.apis.io/seatgeek/rules/seatgeek-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/seatgeek-rules.yml
+- group: design
+  href: https://artifacts.apis.io/seatgeek/rules/seatgeek-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/seatgeek-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/seatgeek/json-ld/seatgeek-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/seatgeek-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/seatgeek/data-model/seatgeek-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/seatgeek-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/seatgeek/errors/seatgeek-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/seatgeek-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/seatgeek/conformance/seatgeek-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/seatgeek-conformance.yml
+- group: build
+  href: https://artifacts.apis.io/seatgeek/mcp/seatgeek-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/seatgeek-tool-crosswalk.yml
+- group: other
+  href: https://artifacts.apis.io/seatgeek/hosts/seatgeek-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/seatgeek-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/seatgeek/vendors/seatgeek-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/seatgeek-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/seatgeek/packages/seatgeek-packages.yml
+  title: ''
+  type: Packages
+  url: packages/seatgeek-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/seatgeek/plans/seatgeek-plans-pricing.yml
   title: ''
@@ -235,6 +287,24 @@ json_schemas:
 - name: SeatGeek Event
   property_count: 14
   slug: seatgeek-event
+- name: EventsResponse
+  property_count: 2
+  slug: seatgeek-events-response
+- name: Performer
+  property_count: 11
+  slug: seatgeek-performer
+- name: PerformersResponse
+  property_count: 2
+  slug: seatgeek-performers-response
+- name: TaxonomiesResponse
+  property_count: 1
+  slug: seatgeek-taxonomies-response
+- name: Venue
+  property_count: 14
+  slug: seatgeek-venue
+- name: VenuesResponse
+  property_count: 2
+  slug: seatgeek-venues-response
 json_structures:
 - name: SeatGeek Event Structure
   property_count: 13
@@ -262,12 +332,12 @@ overview: 'SeatGeek publishes 1 API contract, indexed on the [APIs.io](https://a
   The SeatGeek catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SeatGeek''s developer surface includes authentication, developer portal, documentation, support, code examples, and 17 more developer resources.'
+  SeatGeek''s developer surface includes authentication, developer portal, documentation, support, code examples, and 27 more developer resources.'
 plans:
 - name: SeatGeek Plans Pricing
   plan_count: 3
   slug: seatgeek-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 5
   name: SeatGeek Rate Limits
@@ -297,8 +367,8 @@ rules:
     warn: 4
   slug: seatgeek-rules
 score:
-  band: thin
-  composite: 38.8
+  band: developing
+  composite: 40.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -307,27 +377,28 @@ score:
       mean: 15.1
       score: 14.7
       weight: 0.15
-    base: 38.83
+    base: 40.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.77
+    uncapped: 40.76
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 60.0
+    artifact_dirs: 32
+    catalog_earned: 69.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.0
+    catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.0
   facets:
     access_clarity: 14.9
-    contract_governance: 27.3
-    contract_quality: 61.6
-    developer_ergonomics: 44.0
+    contract_governance: 31.8
+    contract_quality: 68.2
+    developer_ergonomics: 43.0
     discoverability: 68.3
     operational_transparency: 11.9
   previous_composite: 38.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
@@ -340,8 +411,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

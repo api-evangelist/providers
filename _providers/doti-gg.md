@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API for D0T1 content creation platform (no public contract discovered)
@@ -95,7 +97,7 @@ name: D0T1
 nav: Providers
 network: true
 overview: D0T1 is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Content Generation, Automation, and Marketing.
-random_paper: 7
+random_paper: 11
 score:
   band: minimal
   composite: 10.0
@@ -107,9 +109,9 @@ score:
       mean: 15.1
       score: 10.9
       weight: 0.15
-    base: 10.64
+    base: 10.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.0
+    uncapped: 9.97
   coverage:
     artifact_dirs: 7
     catalog_earned: 32.0
@@ -122,7 +124,7 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 75.0
     operational_transparency: 9.5
   needs_work:
@@ -140,8 +142,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

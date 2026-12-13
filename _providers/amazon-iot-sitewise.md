@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.2
-  scored_at: '2026-11-28'
+  score: 39.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 76
   human_in_the_loop: 0
@@ -57,151 +59,646 @@ apis:
   baseurl_source: declared
   description: The Access Policies API from Amazon IoT SiteWise — 2 operation(s) for access policies.
   name: Amazon IoT SiteWise Access Policies API
+  phrasing_intents:
+  - id: CreateAccessPolicy
+    intent: Grant an identity access to a portal or project
+    question: How do I give a user access to my IoT SiteWise portal?
+  - id: ListAccessPolicies
+    intent: List access policies for an identity or resource
+    question: Which users or groups have access to my IoT SiteWise portal?
+  - id: DeleteAccessPolicy
+    intent: Revoke an identity's access to a resource
+    question: How do I revoke a user's access to my IoT SiteWise portal?
+  - id: DescribeAccessPolicy
+    intent: Get one access policy
+    question: What identity and resource does a given access policy cover?
+  - id: UpdateAccessPolicy
+    intent: Change an existing access policy
+    question: How do I change a user's permission on a project I already granted them?
+  phrasing_ops: 5
   slug: amazon-iot-sitewise-access-policies-api
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
   description: The Asset Models API from Amazon IoT SiteWise — 3 operation(s) for asset models.
   name: Amazon IoT SiteWise Asset Models API
+  phrasing_intents:
+  - id: CreateAssetModel
+    intent: Create an asset model
+    question: How do I define a new asset model from property and hierarchy definitions?
+  - id: ListAssetModels
+    intent: List asset models
+    question: Which asset models have been defined in my IoT SiteWise project?
+  - id: DeleteAssetModel
+    intent: Delete an asset model
+    question: How do I delete an asset model I no longer need?
+  - id: DescribeAssetModel
+    intent: Describe an asset model
+    question: What properties and hierarchies does a given asset model have?
+  - id: UpdateAssetModel
+    intent: Update an asset model
+    question: How do I change the properties of an asset model after creating it?
+  - id: ListInterfaceRelationships
+    intent: List asset models using an interface
+    question: Which asset models apply a given interface asset model?
+  - id: ListAssetModelProperties
+    intent: List properties of an asset model
+    question: What properties are defined on an asset model?
+  phrasing_ops: 7
   slug: amazon-iot-sitewise-asset-models-api
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
   description: The Assets API from Amazon IoT SiteWise — 8 operation(s) for assets.
   name: Amazon IoT SiteWise Assets API
+  phrasing_intents:
+  - id: BatchAssociateProjectAssets
+    intent: Add several assets to a Monitor project
+    question: How do I add a batch of assets to an IoT SiteWise Monitor project?
+  - id: BatchDisassociateProjectAssets
+    intent: Remove several assets from a Monitor project
+    question: How do I remove a group of assets from a Monitor project?
+  - id: CreateAsset
+    intent: Create an asset from an asset model
+    question: How do I create an asset from an existing asset model?
+  - id: ListAssets
+    intent: List assets
+    question: Which assets exist in my SiteWise project?
+  - id: DeleteAsset
+    intent: Delete an asset
+    question: How do I delete an asset I no longer need?
+  - id: DescribeAsset
+    intent: Get information about an asset
+    question: What is the name and description of a given asset?
+  - id: UpdateAsset
+    intent: Rename an asset
+    question: How do I rename an existing asset?
+  - id: ListProjectAssets
+    intent: List assets in a Monitor project
+    question: Which assets are in a particular IoT SiteWise Monitor project?
+  phrasing_ops: 15
   slug: amazon-iot-sitewise-assets-api
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
   description: The Configuration API from Amazon IoT SiteWise — 2 operation(s) for configuration.
   name: Amazon IoT SiteWise Configuration API
+  phrasing_intents:
+  - id: DescribeDefaultEncryptionConfiguration
+    intent: Get the account's default encryption
+    question: Which encryption type is my IoT SiteWise account using by default?
+  - id: PutDefaultEncryptionConfiguration
+    intent: Set the account's default encryption
+    question: How do I change the default encryption type for my IoT SiteWise account?
+  - id: DescribeStorageConfiguration
+    intent: Get the account's storage configuration
+    question: What storage tier is my IoT SiteWise account using?
+  - id: PutStorageConfiguration
+    intent: Set the account's storage configuration
+    question: How do I change the storage tier for my IoT SiteWise account?
+  phrasing_ops: 4
   slug: amazon-iot-sitewise-configuration-api
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
   description: The Dashboards API from Amazon IoT SiteWise — 2 operation(s) for dashboards.
   name: Amazon IoT SiteWise Dashboards API
+  phrasing_intents:
+  - id: CreateDashboard
+    intent: Create a dashboard in a project
+    question: How do I create a new dashboard in a SiteWise Monitor project?
+  - id: ListDashboards
+    intent: List dashboards in a project
+    question: Which dashboards exist in my IoT SiteWise Monitor project?
+  - id: DeleteDashboard
+    intent: Delete a dashboard
+    question: How do I delete a dashboard from a project?
+  - id: DescribeDashboard
+    intent: Get a dashboard's definition
+    question: What does a particular dashboard contain?
+  - id: UpdateDashboard
+    intent: Update a dashboard's definition
+    question: How do I change the definition of an existing dashboard?
+  phrasing_ops: 5
   slug: amazon-iot-sitewise-dashboards-api
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
   description: The Gateways API from Amazon IoT SiteWise — 4 operation(s) for gateways.
   name: Amazon IoT SiteWise Gateways API
+  phrasing_intents:
+  - id: CreateGateway
+    intent: Create a gateway
+    question: How do I connect a new edge device to IoT SiteWise?
+  - id: ListGateways
+    intent: List IoT SiteWise gateways
+    question: Which gateways are connected to my IoT SiteWise project?
+  - id: DeleteGateway
+    intent: Delete a gateway
+    question: How do I remove a gateway from IoT SiteWise?
+  - id: DescribeGateway
+    intent: Describe a gateway
+    question: What is the status of a specific gateway?
+  - id: UpdateGateway
+    intent: Rename a gateway
+    question: Can I rename an existing gateway?
+  - id: DescribeGatewayCapabilityConfiguration
+    intent: Get a gateway capability config
+    question: What data sources does a gateway's capability configuration define?
+  - id: UpdateGatewayCapabilityConfiguration
+    intent: Update a gateway capability config
+    question: How do I configure OPC UA data sources on a gateway?
+  phrasing_ops: 7
   slug: amazon-iot-sitewise-gateways-api
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
   description: The Jobs API from Amazon IoT SiteWise — 2 operation(s) for jobs.
   name: Amazon IoT SiteWise Jobs API
+  phrasing_intents:
+  - id: CreateBulkImportJob
+    intent: Import data from S3 into SiteWise
+    question: How do I load data from an S3 bucket into SiteWise?
+  - id: ListBulkImportJobs
+    intent: List bulk import jobs
+    question: Which bulk import jobs have I run to load data from S3?
+  - id: DescribeBulkImportJob
+    intent: Describe a bulk import job
+    question: What status is a bulk import job in?
+  phrasing_ops: 3
   slug: amazon-iot-sitewise-jobs-api
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
   description: The Logging API from Amazon IoT SiteWise — 1 operation(s) for logging.
   name: Amazon IoT SiteWise Logging API
+  phrasing_intents:
+  - id: DescribeLoggingOptions
+    intent: Get IoT SiteWise logging options
+    question: What log destinations and levels are configured for my SiteWise workspace?
+  - id: PutLoggingOptions
+    intent: Set IoT SiteWise logging options
+    question: How do I change where SiteWise logs are sent?
+  phrasing_ops: 2
   slug: amazon-iot-sitewise-logging-api
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
   description: The Portals API from Amazon IoT SiteWise — 2 operation(s) for portals.
   name: Amazon IoT SiteWise Portals API
+  phrasing_intents:
+  - id: CreatePortal
+    intent: Create an IoT SiteWise Monitor portal
+    question: How do I create a new IoT SiteWise Monitor portal?
+  - id: ListPortals
+    intent: List IoT SiteWise Monitor portals
+    question: Which IoT SiteWise Monitor portals exist in my account?
+  - id: DeletePortal
+    intent: Delete an IoT SiteWise Monitor portal
+    question: How do I delete an IoT SiteWise Monitor portal?
+  - id: DescribePortal
+    intent: Get an IoT SiteWise Monitor portal
+    question: What are the details of one IoT SiteWise Monitor portal?
+  - id: UpdatePortal
+    intent: Update an IoT SiteWise Monitor portal
+    question: Can I rename an existing IoT SiteWise Monitor portal?
+  phrasing_ops: 5
   slug: amazon-iot-sitewise-portals-api
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
   description: The Projects API from Amazon IoT SiteWise — 5 operation(s) for projects.
   name: Amazon IoT SiteWise Projects API
+  phrasing_intents:
+  - id: CreateProject
+    intent: Create a SiteWise Monitor project
+    question: How do I create a new project in IoT SiteWise Monitor?
+  - id: ListProjects
+    intent: List projects in a SiteWise portal
+    question: Which IoT SiteWise Monitor projects exist in my portal?
+  - id: DeleteProject
+    intent: Delete a SiteWise Monitor project
+    question: How do I delete a SiteWise Monitor project?
+  - id: DescribeProject
+    intent: Get details of a SiteWise Monitor project
+    question: What are the details of a specific SiteWise Monitor project?
+  - id: UpdateProject
+    intent: Rename or redescribe a SiteWise Monitor project
+    question: How do I rename an existing SiteWise Monitor project?
+  - id: BatchAssociateProjectAssets
+    intent: Add several assets to a SiteWise Monitor project
+    question: How do I add a batch of assets to a SiteWise Monitor project?
+  - id: BatchDisassociateProjectAssets
+    intent: Remove several assets from a SiteWise Monitor project
+    question: How do I remove a batch of assets from a SiteWise Monitor project?
+  - id: ListProjectAssets
+    intent: List assets in a SiteWise Monitor project
+    question: Which assets are in a particular SiteWise Monitor project?
+  phrasing_ops: 8
   slug: amazon-iot-sitewise-projects-api
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
   description: The Properties API from Amazon IoT SiteWise — 8 operation(s) for properties.
   name: Amazon IoT SiteWise Properties API
+  phrasing_intents:
+  - id: BatchGetAssetPropertyAggregates
+    intent: Get aggregated values for asset properties
+    question: What was the average temperature of a sensor over the last hour?
+  - id: BatchGetAssetPropertyValue
+    intent: Get current values for several asset properties
+    question: How do I read the latest value of many asset properties in one request?
+  - id: BatchGetAssetPropertyValueHistory
+    intent: Get historical values for several asset properties
+    question: Can I pull historical values for multiple asset properties in a single request?
+  - id: BatchPutAssetPropertyValue
+    intent: Send asset property values to IoT SiteWise
+    question: How do I send timestamp-quality-value data points for asset properties?
+  - id: DescribeAssetProperty
+    intent: Get information about an asset property
+    question: What alias and notification state does an asset property have?
+  - id: UpdateAssetProperty
+    intent: Update an asset property's alias or notification state
+    question: How do I change an asset property's alias or turn its notifications on or off?
+  - id: GetAssetPropertyAggregates
+    intent: Get aggregated values for one asset property
+    question: How do I get the average or maximum value of a single asset property over a time range?
+  - id: GetAssetPropertyValue
+    intent: Get the current value of an asset property
+    question: What is the latest value of a single asset property?
+  phrasing_ops: 12
   slug: amazon-iot-sitewise-properties-api
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon IoT SiteWise — 2 operation(s) for tags.
   name: Amazon IoT SiteWise Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on an IoT SiteWise resource
+    question: What tags are attached to an IoT SiteWise asset model or project?
+  - id: TagResource
+    intent: Tag an IoT SiteWise resource
+    question: How do I add a tag to an IoT SiteWise asset model?
+  - id: UntagResource
+    intent: Remove tags from an IoT SiteWise resource
+    question: How do I remove a tag from an IoT SiteWise asset model?
+  phrasing_ops: 3
   slug: amazon-iot-sitewise-tags-api
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
   description: The Time Series API from Amazon IoT SiteWise — 5 operation(s) for time series.
   name: Amazon IoT SiteWise Time Series API
+  phrasing_intents:
+  - id: AssociateTimeSeriesToAssetProperty
+    intent: Associate a time series with an asset property
+    question: How do I connect a data stream to an asset property?
+  - id: DeleteTimeSeries
+    intent: Delete a time series
+    question: How do I delete a data stream I no longer need?
+  - id: DescribeTimeSeries
+    intent: Describe a time series
+    question: What are the details of a time series?
+  - id: DisassociateTimeSeriesFromAssetProperty
+    intent: Remove a time series from an asset property
+    question: How do I detach a data stream from an asset property?
+  - id: ListTimeSeries
+    intent: List time series in a workspace
+    question: Which data streams exist in my SiteWise workspace?
+  phrasing_ops: 5
   slug: amazon-iot-sitewise-time-series-api
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
   description: The Iot Sitewise Actions API from Amazon IoT SiteWise — 2 operation(s) for iot sitewise actions.
   name: Amazon IoT SiteWise Iot Sitewise Actions API
+  phrasing_intents:
+  - id: DescribeAction
+    intent: Get an action definition
+    question: What does a particular action definition do?
+  - id: ExecuteAction
+    intent: Execute an action on a resource
+    question: How do I trigger an action on a resource?
+  - id: ListActions
+    intent: List actions on a resource
+    question: Which actions are defined on a given resource?
+  phrasing_ops: 3
   slug: amazon-iot-sitewise-actions-api
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
   description: The Iot Sitewise Applications API from Amazon IoT SiteWise — 2 operation(s) for iot sitewise applications.
   name: Amazon IoT SiteWise Iot Sitewise Applications API
+  phrasing_intents:
+  - id: CreateApplication
+    intent: Create an application in a workspace
+    question: How do I create a new application in a SiteWise workspace?
+  - id: ListApplications
+    intent: List applications in a workspace
+    question: Which applications exist in my IoT SiteWise workspace?
+  - id: DeleteApplication
+    intent: Delete an application
+    question: How do I delete an application from a workspace?
+  - id: DescribeApplication
+    intent: Get an application's details
+    question: What are the details of a specific application in my workspace?
+  phrasing_ops: 4
   slug: amazon-iot-sitewise-applications-api
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
   description: The Iot Sitewise Asset Model Interface Relationship API from Amazon IoT SiteWise — 1 operation(s) for iot sitewise asset model interface relationship.
   name: Amazon IoT SiteWise Iot Sitewise Asset Model Interface Relationship API
+  phrasing_intents:
+  - id: DeleteAssetModelInterfaceRelationship
+    intent: Remove an interface relationship from an asset model
+    question: How do I stop an asset model from inheriting an interface?
+  - id: DescribeAssetModelInterfaceRelationship
+    intent: Get an interface relationship between asset models
+    question: How do I see which interface an asset model inherits from?
+  - id: PutAssetModelInterfaceRelationship
+    intent: Apply an interface to an asset model
+    question: How do I attach an interface model to an asset model?
+  phrasing_ops: 3
   slug: amazon-iot-sitewise-asset-model-interface-relationship-api
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
   description: The Iot Sitewise Cancel API from Amazon IoT SiteWise — 3 operation(s) for iot sitewise cancel.
   name: Amazon IoT SiteWise Iot Sitewise Cancel API
+  phrasing_intents:
+  - id: CancelEnrichmentJob
+    intent: Cancel an enrichment job
+    question: How do I stop a running or pending enrichment job?
+  - id: CancelPipelineExecution
+    intent: Cancel a pipeline execution
+    question: How do I cancel a pipeline execution that is still running?
+  - id: CancelQuery
+    intent: Cancel a running query
+    question: How do I cancel a query that is still running?
+  phrasing_ops: 3
   slug: amazon-iot-sitewise-cancel-api
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
   description: The Iot Sitewise Composite Models API from Amazon IoT SiteWise — 3 operation(s) for iot sitewise composite models.
   name: Amazon IoT SiteWise Iot Sitewise Composite Models API
+  phrasing_intents:
+  - id: CreateAssetModelCompositeModel
+    intent: Create a composite model in an asset model
+    question: How do I define a reusable component inside an asset model?
+  - id: ListAssetModelCompositeModels
+    intent: List composite models in an asset model
+    question: Which composite models are defined in my asset model?
+  - id: DeleteAssetModelCompositeModel
+    intent: Delete a composite model from an asset model
+    question: How do I remove a component from an asset model?
+  - id: DescribeAssetModelCompositeModel
+    intent: Get a composite model in an asset model
+    question: What properties does a composite model in my asset model have?
+  - id: UpdateAssetModelCompositeModel
+    intent: Update a composite model in an asset model
+    question: How do I change the properties of a composite model?
+  - id: DescribeAssetCompositeModel
+    intent: Get a composite model on an asset
+    question: What attributes does a composite model on my asset define?
+  phrasing_ops: 6
   slug: amazon-iot-sitewise-composite-models-api
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
   description: The Iot Sitewise Computation Models API from Amazon IoT SiteWise — 3 operation(s) for iot sitewise computation models.
   name: Amazon IoT SiteWise Iot Sitewise Computation Models API
+  phrasing_intents:
+  - id: CreateComputationModel
+    intent: Create a computation model
+    question: How do I create a computation model from a configuration and data binding?
+  - id: ListComputationModels
+    intent: List computation models
+    question: Which computation models exist in my SiteWise project?
+  - id: DeleteComputationModel
+    intent: Delete a computation model
+    question: How do I delete a computation model I no longer use?
+  - id: DescribeComputationModel
+    intent: Describe a computation model
+    question: What configuration and data binding does a computation model have?
+  - id: UpdateComputationModel
+    intent: Update a computation model
+    question: How do I change the configuration of an existing computation model?
+  - id: ListComputationModelDataBindingUsages
+    intent: Find where data bindings are used
+    question: Which computation models use a particular data binding?
+  phrasing_ops: 6
   slug: amazon-iot-sitewise-computation-models-api
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
   description: The Iot Sitewise Data Segments API from Amazon IoT SiteWise — 4 operation(s) for iot sitewise data segments.
   name: Amazon IoT SiteWise Iot Sitewise Data Segments API
+  phrasing_intents:
+  - id: BatchAssociateDataSegmentsToDataset
+    intent: Add data segments to a curated dataset
+    question: How do I add time-bounded data segments to a curated dataset?
+  - id: BatchDeleteDatasetDataSegments
+    intent: Delete data segments from a session dataset
+    question: How do I delete time series data segments from a session dataset?
+  - id: BatchDisassociateDataSegmentsFromDataset
+    intent: Remove data segments from a curated dataset
+    question: How do I remove data segments from a curated dataset without deleting the data?
+  - id: ListDatasetDataSegments
+    intent: List data segments in a dataset
+    question: Which data segments are in a curated dataset?
+  phrasing_ops: 4
   slug: amazon-iot-sitewise-data-segments-api
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
   description: The Iot Sitewise Dataset Export Jobs API from Amazon IoT SiteWise — 2 operation(s) for iot sitewise dataset export jobs.
   name: Amazon IoT SiteWise Iot Sitewise Dataset Export Jobs API
+  phrasing_intents:
+  - id: CreateDatasetExportJob
+    intent: Export dataset and time-series data to S3
+    question: How do I export all my time-series data to S3 for backup?
+  - id: ListDatasetExportJobs
+    intent: List dataset export jobs
+    question: Which dataset export jobs have run in my SiteWise workspace?
+  - id: DescribeDatasetExportJob
+    intent: Describe a dataset export job
+    question: Has my dataset export job finished, and where are the files?
+  phrasing_ops: 3
   slug: amazon-iot-sitewise-dataset-export-jobs-api
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
   description: The Iot Sitewise Datasets API from Amazon IoT SiteWise — 2 operation(s) for iot sitewise datasets.
   name: Amazon IoT SiteWise Iot Sitewise Datasets API
+  phrasing_intents:
+  - id: CreateDataset
+    intent: Create a dataset
+    question: How do I create a curated dataset from session data?
+  - id: ListDatasets
+    intent: List datasets in a workspace
+    question: Which datasets exist in my SiteWise workspace?
+  - id: DeleteDataset
+    intent: Delete a dataset
+    question: Does deleting a session dataset also delete its time series data?
+  - id: DescribeDataset
+    intent: Describe a dataset
+    question: What is the source and status of a dataset?
+  - id: UpdateDataset
+    intent: Update a dataset
+    question: Can I change a dataset's source or configuration?
+  phrasing_ops: 5
   slug: amazon-iot-sitewise-datasets-api
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
   description: The Iot Sitewise Enrichment Jobs API from Amazon IoT SiteWise — 2 operation(s) for iot sitewise enrichment jobs.
   name: Amazon IoT SiteWise Iot Sitewise Enrichment Jobs API
+  phrasing_intents:
+  - id: CreateEnrichmentJob
+    intent: Start an enrichment job
+    question: How do I detect events in my time-series sensor data?
+  - id: ListEnrichmentJobs
+    intent: List enrichment jobs in a workspace
+    question: Which event detection jobs are running in my SiteWise workspace?
+  - id: DescribeEnrichmentJob
+    intent: Get an enrichment job's status
+    question: Has my enrichment job finished, and what did it detect?
+  phrasing_ops: 3
   slug: amazon-iot-sitewise-enrichment-jobs-api
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
   description: The Iot Sitewise Executions API from Amazon IoT SiteWise — 4 operation(s) for iot sitewise executions.
   name: Amazon IoT SiteWise Iot Sitewise Executions API
+  phrasing_intents:
+  - id: DescribeExecution
+    intent: Get an execution's status
+    question: Has my execution finished, and what was its status?
+  - id: DescribePipelineExecution
+    intent: Get a pipeline execution's per-node status
+    question: How do I see the status of each compute node in a pipeline execution?
+  - id: ListExecutions
+    intent: List executions on a resource
+    question: Which executions ran on a particular target resource?
+  - id: ListPipelineExecutions
+    intent: List pipeline executions in a workspace
+    question: Which pipeline executions ran in my workspace?
+  - id: StartPipelineExecution
+    intent: Start a pipeline execution
+    question: How do I kick off a pipeline run in my workspace?
+  phrasing_ops: 5
   slug: amazon-iot-sitewise-executions-api
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
   description: The Iot Sitewise Operations API from Amazon IoT SiteWise — 12 operation(s) for iot sitewise operations.
   name: Amazon IoT SiteWise Iot Sitewise Operations API
+  phrasing_intents:
+  - id: ListAssetRelationships
+    intent: List an asset's parent and child relationships
+    question: How do I find the root asset of a given asset?
+  - id: DescribeComputationModelExecutionSummary
+    intent: Get the execution summary of a computation model
+    question: How do I see the execution summary of a computation model?
+  - id: GetCaptureData
+    intent: Get video capture data for a time range
+    question: How do I retrieve video capture data for a specific time range?
+  - id: GetQueryResults
+    intent: Get the results of a completed query
+    question: How do I fetch the results of a query I already ran?
+  - id: GetSearchResults
+    intent: Get the ranked results of a search
+    question: How do I get the ranked results of a search after it succeeds?
+  - id: InvokeAssistant
+    intent: Ask SiteWise Assistant a question
+    question: How do I ask SiteWise Assistant a question about my assets?
+  - id: ListCompositionRelationships
+    intent: List composition relationships of an asset model
+    question: How do I see how the components of an asset model are composed?
+  - id: ListComputationModelResolveToResources
+    intent: List resources resolved by a computation model
+    question: Which resources does a computation model resolve to?
+  phrasing_ops: 9
   slug: amazon-iot-sitewise-operations-api
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
   description: The Iot Sitewise Pipelines API from Amazon IoT SiteWise — 2 operation(s) for iot sitewise pipelines.
   name: Amazon IoT SiteWise Iot Sitewise Pipelines API
+  phrasing_intents:
+  - id: CreatePipeline
+    intent: Create a pipeline
+    question: How do I define a data processing pipeline in a SiteWise workspace?
+  - id: ListPipelines
+    intent: List pipelines in a workspace
+    question: Which pipelines are defined in my SiteWise workspace?
+  - id: DeletePipeline
+    intent: Delete a pipeline
+    question: How do I remove a pipeline from a workspace?
+  - id: DescribePipeline
+    intent: Describe a pipeline
+    question: What are the details of one pipeline in my workspace?
+  - id: UpdatePipeline
+    intent: Update a pipeline
+    question: Can I change the description or environment variables of an existing pipeline?
+  phrasing_ops: 5
   slug: amazon-iot-sitewise-pipelines-api
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
   description: The Iot Sitewise Queries API from Amazon IoT SiteWise — 3 operation(s) for iot sitewise queries.
   name: Amazon IoT SiteWise Iot Sitewise Queries API
+  phrasing_intents:
+  - id: DescribeQuery
+    intent: Get a query's status
+    question: Has my query finished running yet?
+  - id: ExecuteQuery
+    intent: Run a SQL query against a workspace
+    question: How do I run a SQL query against my SiteWise workspace?
+  - id: ListQueries
+    intent: List queries in a workspace
+    question: Which queries have I run in this workspace?
+  - id: StartQuery
+    intent: Start an asynchronous query
+    question: How do I start a long-running SQL query against my telemetry?
+  phrasing_ops: 4
   slug: amazon-iot-sitewise-queries-api
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
   description: The Iot Sitewise Searches API from Amazon IoT SiteWise — 3 operation(s) for iot sitewise searches.
   name: Amazon IoT SiteWise Iot Sitewise Searches API
+  phrasing_intents:
+  - id: DescribeSearch
+    intent: Check the status of a search
+    question: Has my search finished and what did it return?
+  - id: ListSearches
+    intent: List searches in a workspace
+    question: Which searches have I run in a workspace?
+  - id: StartSearch
+    intent: Start a search over workspace data
+    question: How do I search my IoT SiteWise workspace for a phrase?
+  phrasing_ops: 3
   slug: amazon-iot-sitewise-searches-api
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
   description: The Iot Sitewise Tasks API from Amazon IoT SiteWise — 2 operation(s) for iot sitewise tasks.
   name: Amazon IoT SiteWise Iot Sitewise Tasks API
+  phrasing_intents:
+  - id: CreateTask
+    intent: Create a container task
+    question: How do I define a reusable container workload that pipeline nodes can reference?
+  - id: ListTasks
+    intent: List container tasks in a workspace
+    question: Which reusable compute tasks are defined in my SiteWise workspace?
+  - id: DeleteTask
+    intent: Delete a container task
+    question: How do I remove a task from a workspace?
+  - id: DescribeTask
+    intent: Get details of a container task
+    question: What configuration does a specific task use?
+  - id: UpdateTask
+    intent: Update a container task
+    question: Can I change the configuration of a task that pipelines already reference?
+  phrasing_ops: 5
   slug: amazon-iot-sitewise-tasks-api
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
   description: The Iot Sitewise Workspaces API from Amazon IoT SiteWise — 2 operation(s) for iot sitewise workspaces.
   name: Amazon IoT SiteWise Iot Sitewise Workspaces API
+  phrasing_intents:
+  - id: CreateWorkspace
+    intent: Create an IoT SiteWise workspace
+    question: How do I create a new workspace to isolate my data?
+  - id: ListWorkspaces
+    intent: List IoT SiteWise workspaces
+    question: Which IoT SiteWise workspaces do I have?
+  - id: DeleteWorkspace
+    intent: Delete an IoT SiteWise workspace
+    question: How do I delete a workspace I no longer use?
+  - id: DescribeWorkspace
+    intent: Describe an IoT SiteWise workspace
+    question: What state is my workspace in?
+  - id: UpdateWorkspace
+    intent: Update an IoT SiteWise workspace
+    question: Can I change the description of an existing workspace?
+  phrasing_ops: 5
   slug: amazon-iot-sitewise-workspaces-api
 artifact_total: 839
 collections:
@@ -2879,7 +3376,7 @@ plans:
 - name: Amazon IoT SiteWise Plans Pricing
   plan_count: 9
   slug: amazon-iot-sitewise-plans-pricing
-random_paper: 21
+random_paper: 13
 rate_limits:
 - limit_count: 15
   name: Amazon IoT SiteWise Rate Limits
@@ -2922,7 +3419,7 @@ rules:
   slug: amazon-iot-sitewise-spectral-rules
 score:
   band: exemplar
-  composite: 84.0
+  composite: 84.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2937,22 +3434,22 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 77.77
+    base: 77.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 83.99
+    uncapped: 84.18
   coverage:
-    artifact_dirs: 46
+    artifact_dirs: 47
     catalog_earned: 96.0
     catalog_earned_first_party: 24.0
     catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 95.7
     contract_governance: 31.8
-    contract_quality: 85.0
-    developer_ergonomics: 72.6
+    contract_quality: 85.2
+    developer_ergonomics: 73.3
     discoverability: 88.3
     operational_transparency: 78.6
   previous_composite: 84.0
@@ -2962,8 +3459,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 96.8
-      total: 31
+      marker_coverage: 100.0
+      total: 30
     mcp: first-party
   regulatory:
     applies: true
@@ -2971,8 +3468,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-28'
+  score: 33.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 67
   human_in_the_loop: 3
@@ -59,81 +61,383 @@ apis:
   baseurl_source: declared
   description: Portfolio management operations
   name: Amazon Service Catalog Portfolios API
+  phrasing_intents:
+  - id: CreatePortfolio
+    intent: Create a portfolio
+    question: How do I create a portfolio to organize my products?
+  - id: DeletePortfolio
+    intent: Delete a portfolio
+    question: How do I delete a portfolio I no longer use?
+  - id: DescribePortfolio
+    intent: Describe a portfolio
+    question: What details are stored for a portfolio?
+  - id: ListPortfolios
+    intent: List portfolios
+    question: Which portfolios exist in my catalog?
+  - id: ListPortfoliosForProduct
+    intent: List portfolios a product is in
+    question: Which portfolios contain a given product?
+  - id: UpdatePortfolio
+    intent: Update a portfolio
+    question: How do I rename a portfolio?
+  phrasing_ops: 6
   slug: amazon-service-catalog-portfolios-api
 - baseURL: https://servicecatalog.amazonaws.com
   baseurl_source: declared
   description: Product management operations
   name: Amazon Service Catalog Products API
+  phrasing_intents:
+  - id: AssociateProductWithPortfolio
+    intent: Add a product to a portfolio
+    question: How do I make a product available in a portfolio?
+  - id: CreateProduct
+    intent: Create a product
+    question: How do I create a new product in Service Catalog?
+  - id: DeleteProduct
+    intent: Delete a product
+    question: How do I delete a product I no longer offer?
+  - id: DescribeProduct
+    intent: Get a product's details
+    question: What is the owner and type of a product?
+  - id: DisassociateProductFromPortfolio
+    intent: Remove a product from a portfolio
+    question: How do I take a product out of a portfolio?
+  - id: SearchProducts
+    intent: Search products
+    question: Which products can I access?
+  - id: UpdateProduct
+    intent: Update a product
+    question: How do I change the owner or support email of a product?
+  phrasing_ops: 7
   slug: amazon-service-catalog-products-api
 - baseURL: https://servicecatalog.amazonaws.com
   baseurl_source: declared
   description: Provisioned product management
   name: Amazon Service Catalog Provisioned Products API
+  phrasing_intents:
+  - id: DescribeProvisionedProduct
+    intent: Get details of a provisioned product
+    question: What is the status of a product I provisioned in Service Catalog?
+  - id: SearchProvisionedProducts
+    intent: Search provisioned products
+    question: Which provisioned products have been created in my account?
+  - id: UpdateProvisionedProduct
+    intent: Update a provisioned product's configuration
+    question: Can I change the configuration of a provisioned product after it's deployed?
+  - id: ProvisionProduct
+    intent: Provision a product into a provisioned product
+    question: How do I provision a product into a provisioned product?
+  - id: TerminateProvisionedProduct
+    intent: Terminate a provisioned product
+    question: How do I terminate a provisioned product I no longer need?
+  phrasing_ops: 5
   slug: amazon-service-catalog-provisioned-products-api
 - baseURL: https://servicecatalog.amazonaws.com
   baseurl_source: declared
   description: The Service Catalog Budget API from Amazon Service Catalog — 3 operation(s) for service catalog budget.
   name: Amazon Service Catalog Service Catalog Budget API
+  phrasing_intents:
+  - id: AssociateBudgetWithResource
+    intent: Associate a budget with a portfolio or product
+    question: How do I attach a budget to a portfolio or product?
+  - id: DisassociateBudgetFromResource
+    intent: Remove a budget from a portfolio or product
+    question: How do I unlink a budget from a portfolio?
+  - id: ListBudgetsForResource
+    intent: List budgets attached to a resource
+    question: Which budgets are attached to a portfolio or product?
+  phrasing_ops: 3
   slug: amazon-service-catalog-budget-api
 - baseURL: https://servicecatalog.amazonaws.com
   baseurl_source: declared
   description: The Service Catalog Constraint API from Amazon Service Catalog — 5 operation(s) for service catalog constraint.
   name: Amazon Service Catalog Service Catalog Constraint API
+  phrasing_intents:
+  - id: CreateConstraint
+    intent: Create a portfolio constraint
+    question: How do I restrict what a user can launch from a product in Service Catalog?
+  - id: DeleteConstraint
+    intent: Delete a portfolio constraint
+    question: How do I remove a constraint from a product?
+  - id: DescribeConstraint
+    intent: Get a portfolio constraint
+    question: What type and parameters does a given constraint have?
+  - id: ListConstraintsForPortfolio
+    intent: List constraints on a product
+    question: Which constraints apply to a product in my portfolio?
+  - id: UpdateConstraint
+    intent: Update a portfolio constraint
+    question: How do I change the parameters of an existing constraint?
+  phrasing_ops: 5
   slug: amazon-service-catalog-constraint-api
 - baseURL: https://servicecatalog.amazonaws.com
   baseurl_source: declared
   description: The Service Catalog Operations API from Amazon Service Catalog — 29 operation(s) for service catalog operations.
   name: Amazon Service Catalog Service Catalog Operations API
+  phrasing_intents:
+  - id: CopyProduct
+    intent: Copy a product to another account or region
+    question: How do I copy a product from one account to another?
+  - id: NotifyProvisionProductEngineWorkflowResult
+    intent: Report a provisioning engine workflow result
+    question: How do I tell Service Catalog whether a Terraform product provisioning workflow succeeded?
+  - id: NotifyTerminateProvisionedProductEngineWorkflowResult
+    intent: Report a termination engine workflow result
+    question: How do I report that a Terraform product termination workflow failed?
+  - id: NotifyUpdateProvisionedProductEngineWorkflowResult
+    intent: Report an update engine workflow result
+    question: How do I report that a Terraform product update workflow failed?
+  - id: ProvisionProduct
+    intent: Provision a product into a provisioned product
+    question: How do I launch a product into a provisioned product?
+  - id: ScanProvisionedProducts
+    intent: List provisioned products
+    question: Which provisioned products exist in my account?
+  - id: TerminateProvisionedProduct
+    intent: Terminate a provisioned product
+    question: How do I terminate a provisioned product?
+  - id: DescribeCopyProductStatus
+    intent: Check a copy product operation
+    question: Has my product copy finished?
+  phrasing_ops: 33
   slug: amazon-service-catalog-operations-api
 - baseURL: https://servicecatalog.amazonaws.com
   baseurl_source: declared
   description: The Service Catalog Portfolio Share API from Amazon Service Catalog — 6 operation(s) for service catalog portfolio share.
   name: Amazon Service Catalog Service Catalog Portfolio Share API
+  phrasing_intents:
+  - id: AcceptPortfolioShare
+    intent: Accept a shared portfolio
+    question: How do I accept a portfolio that was shared with me?
+  - id: CreatePortfolioShare
+    intent: Share a portfolio with an account or organization
+    question: How do I share a portfolio with a specific AWS account?
+  - id: DeletePortfolioShare
+    intent: Stop sharing a portfolio with an account or organization
+    question: How do I stop sharing a portfolio with an account that already imported it?
+  - id: DescribePortfolioShares
+    intent: List shares of a portfolio
+    question: Which accounts or organizations has a portfolio been shared with?
+  - id: RejectPortfolioShare
+    intent: Decline an offer to share a portfolio
+    question: How do I turn down an offer to share a portfolio with me?
+  - id: UpdatePortfolioShare
+    intent: Update a shared portfolio's settings
+    question: How do I turn TagOptions sharing on or off for an existing portfolio share?
+  phrasing_ops: 6
   slug: amazon-service-catalog-portfolio-share-api
 - baseURL: https://servicecatalog.amazonaws.com
   baseurl_source: declared
   description: The Service Catalog Principal API from Amazon Service Catalog — 3 operation(s) for service catalog principal.
   name: Amazon Service Catalog Service Catalog Principal API
+  phrasing_intents:
+  - id: AssociatePrincipalWithPortfolio
+    intent: Share a portfolio with a principal
+    question: How do I let a user or role in another account launch products from my portfolio?
+  - id: DisassociatePrincipalFromPortfolio
+    intent: Revoke a principal's access to a portfolio
+    question: How do I stop a user or role from launching products from my portfolio?
+  - id: ListPrincipalsForPortfolio
+    intent: List who has access to a portfolio
+    question: Which users and roles can launch products from this portfolio?
+  phrasing_ops: 3
   slug: amazon-service-catalog-principal-api
 - baseURL: https://servicecatalog.amazonaws.com
   baseurl_source: declared
   description: The Service Catalog Provisioned Product Plan API from Amazon Service Catalog — 5 operation(s) for service catalog provisioned product plan.
   name: Amazon Service Catalog Service Catalog Provisioned Product Plan API
+  phrasing_intents:
+  - id: CreateProvisionedProductPlan
+    intent: Create a plan to provision or update a product
+    question: How do I create a plan that provisions a new product?
+  - id: DeleteProvisionedProductPlan
+    intent: Delete a provisioned product plan
+    question: How do I delete a plan I created for a provisioned product?
+  - id: DescribeProvisionedProductPlan
+    intent: Describe the resource changes in a plan
+    question: What resources will change when I execute a plan?
+  - id: ExecuteProvisionedProductPlan
+    intent: Execute a provisioned product plan
+    question: How do I provision or update a product from its plan?
+  - id: ListProvisionedProductPlans
+    intent: List provisioned product plans
+    question: Which plans exist for a provisioned product?
+  phrasing_ops: 5
   slug: amazon-service-catalog-provisioned-product-plan-api
 - baseURL: https://servicecatalog.amazonaws.com
   baseurl_source: declared
   description: The Service Catalog Provisioning Artifact API from Amazon Service Catalog — 6 operation(s) for service catalog provisioning artifact.
   name: Amazon Service Catalog Service Catalog Provisioning Artifact API
+  phrasing_intents:
+  - id: CreateProvisioningArtifact
+    intent: Create a product version
+    question: How do I add a new version to a product?
+  - id: DeleteProvisioningArtifact
+    intent: Delete a product version
+    question: How do I remove an old version from a product?
+  - id: DescribeProvisioningArtifact
+    intent: Get a product version's details
+    question: What template and parameters does a product version use?
+  - id: ListProvisioningArtifacts
+    intent: List a product's versions
+    question: Which versions exist for a product?
+  - id: ListProvisioningArtifactsForServiceAction
+    intent: List versions for a self-service action
+    question: Which product versions can a self-service action provision?
+  - id: UpdateProvisioningArtifact
+    intent: Update a product version
+    question: How do I rename or deactivate a product version?
+  phrasing_ops: 6
   slug: amazon-service-catalog-provisioning-artifact-api
 - baseURL: https://servicecatalog.amazonaws.com
   baseurl_source: declared
   description: The Service Catalog Service Action API from Amazon Service Catalog — 10 operation(s) for service catalog service action.
   name: Amazon Service Catalog Service Catalog Service Action API
+  phrasing_intents:
+  - id: AssociateServiceActionWithProvisioningArtifact
+    intent: Link a self-service action to a product version
+    question: How do I make a self-service action available on a product version?
+  - id: BatchAssociateServiceActionWithProvisioningArtifact
+    intent: Link several self-service actions to product versions
+    question: Can I link many self-service actions to provisioning artifacts at once?
+  - id: BatchDisassociateServiceActionFromProvisioningArtifact
+    intent: Unlink several self-service actions from product versions
+    question: Can I remove several self-service actions from product versions in one call?
+  - id: CreateServiceAction
+    intent: Create a self-service action
+    question: How do I create a self-service action that users can run?
+  - id: DeleteServiceAction
+    intent: Delete a self-service action
+    question: How do I delete a self-service action?
+  - id: DescribeServiceAction
+    intent: Describe a self-service action
+    question: What does a particular self-service action define?
+  - id: DisassociateServiceActionFromProvisioningArtifact
+    intent: Remove a self-service action from a provisioning artifact
+    question: How do I stop a self-service action from running on a product?
+  - id: ListServiceActions
+    intent: List all self-service actions
+    question: Which self-service actions are available in my account?
+  phrasing_ops: 10
   slug: amazon-service-catalog-service-action-api
 - baseURL: https://servicecatalog.amazonaws.com
   baseurl_source: declared
   description: The Service Catalog Tag Option API from Amazon Service Catalog — 7 operation(s) for service catalog tag option.
   name: Amazon Service Catalog Service Catalog Tag Option API
+  phrasing_intents:
+  - id: AssociateTagOptionWithResource
+    intent: Associate a tag option with a product or portfolio
+    question: How do I attach a tag option to a product or portfolio?
+  - id: CreateTagOption
+    intent: Create a tag option
+    question: How do I create a tag option for tagging products and portfolios?
+  - id: DeleteTagOption
+    intent: Delete a tag option
+    question: How do I delete a tag option I no longer need?
+  - id: DescribeTagOption
+    intent: Get a tag option's details
+    question: What key and value does a tag option have?
+  - id: DisassociateTagOptionFromResource
+    intent: Remove a tag option from a product or portfolio
+    question: How do I detach a tag option from a product or portfolio?
+  - id: ListTagOptions
+    intent: List tag options
+    question: Which tag options exist in my Service Catalog?
+  - id: UpdateTagOption
+    intent: Update a tag option's value or active state
+    question: How do I change the value of an existing tag option?
+  phrasing_ops: 7
   slug: amazon-service-catalog-tag-option-api
 - baseURL: https://servicecatalog.amazonaws.com
   baseurl_source: declared
   description: The Service Catalog Applications API from Amazon Service Catalog — 2 operation(s) for service catalog applications.
   name: Amazon Service Catalog Service Catalog Applications API
+  phrasing_intents:
+  - id: CreateApplication
+    intent: Create an application
+    question: How do I create a new application as the top of a resource hierarchy?
+  - id: ListApplications
+    intent: List my applications
+    question: Which applications have I created in Service Catalog Applications?
+  - id: DeleteApplication
+    intent: Delete an application
+    question: How do I delete an application I no longer need?
+  - id: GetApplication
+    intent: Get an application's metadata
+    question: What metadata is stored for one of my applications?
+  - id: UpdateApplication
+    intent: Update an application
+    question: Can I change the description of an existing application?
+  phrasing_ops: 5
   slug: amazon-service-catalog-applications-api
 - baseURL: https://servicecatalog.amazonaws.com
   baseurl_source: declared
   description: The Service Catalog Attribute Groups API from Amazon Service Catalog — 4 operation(s) for service catalog attribute groups.
   name: Amazon Service Catalog Service Catalog Attribute Groups API
+  phrasing_intents:
+  - id: AssociateAttributeGroup
+    intent: Attach an attribute group to an application
+    question: How do I add custom metadata attributes to an application?
+  - id: DisassociateAttributeGroup
+    intent: Detach an attribute group from an application
+    question: How do I remove custom attributes from an application?
+  - id: CreateAttributeGroup
+    intent: Create an attribute group
+    question: How do I create a container for custom attributes on an application?
+  - id: ListAttributeGroups
+    intent: List attribute groups
+    question: Which attribute groups have I created for tagging applications?
+  - id: DeleteAttributeGroup
+    intent: Delete an attribute group
+    question: How do I delete an attribute group I no longer use?
+  - id: GetAttributeGroup
+    intent: Get an attribute group
+    question: What attributes does a particular attribute group hold?
+  - id: UpdateAttributeGroup
+    intent: Update an attribute group
+    question: How do I change the attributes in an existing attribute group?
+  - id: ListAssociatedAttributeGroups
+    intent: List attribute groups attached to an application
+    question: Which attribute groups are attached to a given application?
+  phrasing_ops: 8
   slug: amazon-service-catalog-attribute-groups-api
 - baseURL: https://servicecatalog.amazonaws.com
   baseurl_source: declared
   description: The Service Catalog Resources API from Amazon Service Catalog — 2 operation(s) for service catalog resources.
   name: Amazon Service Catalog Service Catalog Resources API
+  phrasing_intents:
+  - id: ListResourcesForTagOption
+    intent: List resources tagged with a TagOption
+    question: Which portfolios and products are tagged with a given TagOption?
+  - id: AssociateResource
+    intent: Associate a resource with an application
+    question: How do I link a portfolio to an application?
+  - id: DisassociateResource
+    intent: Remove a resource from an application
+    question: How do I unlink a resource from an application?
+  - id: GetAssociatedResource
+    intent: Get a resource associated with an application
+    question: What resource is linked to my application?
+  - id: ListAssociatedResources
+    intent: List resources linked to an application
+    question: Which resources are associated with my application?
+  phrasing_ops: 5
   slug: amazon-service-catalog-resources-api
 - baseURL: https://servicecatalog.amazonaws.com
   baseurl_source: declared
   description: The Service Catalog Tags API from Amazon Service Catalog — 1 operation(s) for service catalog tags.
   name: Amazon Service Catalog Service Catalog Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a resource
+    question: What tags are attached to a Service Catalog portfolio or product?
+  - id: TagResource
+    intent: Tag a resource with key-value pairs
+    question: How do I add tags to a portfolio or product?
+  - id: UntagResource
+    intent: Remove tags from a resource
+    question: How do I remove tags from a portfolio or product?
+  phrasing_ops: 3
   slug: amazon-service-catalog-tags-api
 artifact_total: 143
 collections:
@@ -788,7 +1092,7 @@ plans:
 - name: Amazon Service Catalog Price Estimates
   plan_count: 0
   slug: amazon-service-catalog-price-estimates
-random_paper: 10
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: Amazon Service Catalog Rate Limits
@@ -831,7 +1135,7 @@ rules:
   slug: amazon-service-catalog-spectral-rules
 score:
   band: exemplar
-  composite: 71.5
+  composite: 72.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -846,22 +1150,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 69.2
+    base: 70.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.53
+    uncapped: 72.4
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 76.8
     catalog_earned_first_party: 8.0
     catalog_gap: 38.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.9
   facets:
     access_clarity: 89.4
     contract_governance: 22.0
-    contract_quality: 80.2
-    developer_ergonomics: 74.4
+    contract_quality: 83.2
+    developer_ergonomics: 75.0
     discoverability: 91.1
     operational_transparency: 35.7
   previous_composite: 71.5
@@ -870,9 +1174,9 @@ score:
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 1
+      derived: 0
       marker_coverage: 100.0
-      total: 17
+      total: 16
     mcp: derived
     skills: derived
   regulatory:
@@ -881,8 +1185,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

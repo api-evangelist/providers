@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -327,7 +329,7 @@ plans:
 - name: Architect of the Capitol Plans Pricing
   plan_count: 0
   slug: architect-of-the-capitol-plans-pricing
-random_paper: 2
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Architect of the Capitol Rate Limits
@@ -369,7 +371,7 @@ rules:
   slug: architect-of-the-capitol-spectral-rules
 score:
   band: thin
-  composite: 34.2
+  composite: 32.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -378,22 +380,22 @@ score:
       mean: 13.3
       score: 12.7
       weight: 0.15
-    base: 34.32
+    base: 32.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.23
+    uncapped: 32.4
   coverage:
     artifact_dirs: 24
-    catalog_earned: 49.0
+    catalog_earned: 44.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 66.0
+    catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.8
   facets:
     access_clarity: 29.8
-    contract_governance: 27.3
+    contract_governance: 13.6
     contract_quality: 47.0
-    developer_ergonomics: 38.1
+    developer_ergonomics: 37.2
     discoverability: 57.1
     operational_transparency: 0.0
   jurisdiction:
@@ -415,8 +417,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

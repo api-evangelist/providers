@@ -37,11 +37,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 5
 apis:
 - baseURL: https://api.machinemetrics.com
@@ -226,7 +225,7 @@ overview: 'MachineMetrics is listed with 5 APIs on the [APIs.io](https://apis.io
 
 
   MachineMetrics'' developer surface includes CLI, authentication, support, pricing, changelog, engineering blog, API reference, and 20 more developer resources.'
-random_paper: 2
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -242,7 +241,7 @@ rules:
   slug: machinemetrics-rules
 score:
   band: developing
-  composite: 41.3
+  composite: 40.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -257,9 +256,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.38
+    base: 40.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.27
+    uncapped: 40.5
   coverage:
     artifact_dirs: 20
     catalog_earned: 56.2
@@ -271,11 +270,11 @@ score:
   facets:
     access_clarity: 31.9
     contract_governance: 35.6
-    contract_quality: 22.1
+    contract_quality: 19.0
     developer_ergonomics: 54.8
     discoverability: 92.9
     operational_transparency: 38.1
-  previous_composite: 41.3
+  previous_composite: 40.5
   provenance:
     conformance: first-party
     contracts:
@@ -294,8 +293,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

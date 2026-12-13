@@ -118,7 +118,7 @@ overview: 'Fire Risk Quotes publishes 1 API contract, indexed on the [APIs.io](h
 
 
   The Fire Risk Quotes catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 6
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 89

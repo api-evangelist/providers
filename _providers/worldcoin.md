@@ -14,10 +14,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.3
-  scored_at: '2026-11-28'
+  score: 4.5
+  scored_at: '2026-12-12'
 api_count: 6
 apis:
 - description: Anonymous proof-of-human credential. Users prove uniqueness via Orb (highest assurance), government document with NFC, or selfie liveness check (beta). Applications request a zero-knowledge proof tied
@@ -155,6 +157,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/worldcoin-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/worldcoin/world-id-devin-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/worldcoin/world-id-grokbot-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/worldcoin/maitre-demo-plugin
 created: '2026-05-23'
 description: World (formerly Worldcoin, built by Tools for Humanity) is a proof-of-personhood network combining biometric Orb verification, the World App wallet, and World Chain - an OP Stack L2 prioritised for verified humans. World's developer platform at docs.world.org exposes World ID (anonymous proof of human), Mini Apps (apps distributed inside World App via MiniKit), AgentKit (distinguishing human-backed agents from bots), and World Chain (EVM RPC, contracts, indexers). World ID integrations use IDKit (web/React widget) and the Verify API on the developer portal at developer.worldcoin.org.
 finops:
@@ -174,19 +188,19 @@ network: true
 overview: 'World (Worldcoin) is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Proof of Personhood, Identity, World ID, Mini Apps, and Blockchain.
 
 
-  World (Worldcoin)''s developer surface includes engineering blog, documentation, GitHub presence, support, and 17 more developer resources.'
+  World (Worldcoin)''s developer surface includes engineering blog, documentation, GitHub presence, support, and 20 more developer resources.'
 plans:
 - name: World (Worldcoin) Plans Pricing
   plan_count: 1
   slug: worldcoin-plans-pricing
-random_paper: 15
+random_paper: 25
 rate_limits:
 - limit_count: 2
   name: World (Worldcoin) Rate Limits
   slug: worldcoin-rate-limits
 score:
   band: emerging
-  composite: 24.0
+  composite: 25.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -196,13 +210,13 @@ score:
       score: 11.3
       weight: 0.15
     - against: base
-      contribution: 6.67
+      contribution: 6.56
       facet: open_source
       score: 85.0
       weight: 0.1
-    base: 18.3
+    base: 19.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.98
+    uncapped: 25.01
   coverage:
     artifact_dirs: 11
     catalog_earned: 41.0
@@ -210,12 +224,12 @@ score:
     catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 26.2
+    developer_ergonomics: 31.9
     discoverability: 66.1
     operational_transparency: 33.3
   open_source:
@@ -229,8 +243,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 11.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

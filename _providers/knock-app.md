@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: true
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.9
-  scored_at: '2026-11-28'
+  score: 64.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 111
   human_in_the_loop: 3
@@ -54,7 +56,7 @@ agentic_access:
   operation_count: 183
   slug: knock-app-agentic-access
   summary_line: 183 operations · 111 acting · 3 human-in-the-loop
-api_count: 2
+api_count: 3
 apis:
 - description: Outbound webhooks fire message lifecycle (sent, delivered, seen, read, interacted, archived, link_clicked, bounced, undelivered) and environment-change (workflow / email_layout / translation / partial
   name: Knock Outbound Webhooks
@@ -79,37 +81,6 @@ apis:
     question: How do I turn a Knock service token into a secret API key for one environment?
   phrasing_ops: 1
   slug: knock-app-api-keys-api
-- baseURL: https://api.knock.app
-  baseurl_source: spec
-  description: The Audiences API from Knock — 4 operation(s) for audiences.
-  name: Knock Audiences API
-  phrasing_intents:
-  - id: removeAudienceMembers
-    intent: Remove members from an audience
-    question: How do I take specific users out of an audience?
-  - id: listAudienceMembers
-    intent: List the members of an audience
-    question: Who is currently in a given audience?
-  - id: addAudienceMembers
-    intent: Add members to an audience
-    question: How do I add users to an existing audience?
-  - id: archiveAudience
-    intent: Archive an audience everywhere
-    question: What happens to an audience when I archive it across all environments?
-  - id: getAudience
-    intent: Get an audience definition by key
-    question: How do I look up a single audience's definition by its key?
-  - id: upsertAudience
-    intent: Create or update an audience
-    question: How do I create a new audience or update one that already exists?
-  - id: validateAudience
-    intent: Validate an audience payload without saving
-    question: Can I check an audience definition for errors before saving it?
-  - id: listAudiences
-    intent: List audiences in an environment
-    question: Which audiences exist in my development environment?
-  phrasing_ops: 8
-  slug: knock-app-audiences-api
 - baseURL: https://control.knock.app
   baseurl_source: spec
   description: Branches in Knock are a way to isolate changes to your Knock resources.
@@ -288,37 +259,6 @@ apis:
     question: How do I load a user's in-app notification feed?
   phrasing_ops: 2
   slug: knock-app-feeds-api
-- baseURL: https://api.knock.app
-  baseurl_source: spec
-  description: Guides let you define in-app guides that can be displayed to users based on priority and other conditions.
-  name: Knock Guides API
-  phrasing_intents:
-  - id: markUserGuideAsInteracted(2)
-    intent: Record a guide interaction (no message ID)
-    question: How do I log a user clicking inside a guide when I lack a guide message ID?
-  - id: markUserGuideAsUnarchived
-    intent: Restore a dismissed guide
-    question: How do I bring back a guide a user previously dismissed?
-  - id: markUserGuideAsArchived(2)
-    intent: Record a guide as dismissed (no message ID)
-    question: How do I archive a guide for a user when I have no guide message ID?
-  - id: listUserGuides
-    intent: List guides a user is eligible for
-    question: Which in-app guides should a particular user see right now?
-  - id: resetUserGuideEngagement
-    intent: Reset a user's engagement with a guide
-    question: How do I reset a guide so a user's next interaction starts fresh?
-  - id: markUserGuideAsArchived
-    intent: Archive an existing guide message
-    question: How do I archive a specific guide message a user dismissed?
-  - id: markUserGuideAsSeen(2)
-    intent: Record a guide as seen (no message ID)
-    question: How do I record that a user saw a guide step when I don't have a guide message ID?
-  - id: markUserGuideAsSeen
-    intent: Record an existing guide message as seen
-    question: How do I mark a specific guide message as seen for a user?
-  phrasing_ops: 15
-  slug: knock-app-guides-api
 - baseURL: https://api.knock.app
   baseurl_source: spec
   description: The Integrations API from Knock — 2 operation(s) for integrations.
@@ -645,16 +585,72 @@ apis:
   phrasing_ops: 2
   slug: knock-app-workflow-triggers-api
 - baseURL: https://api.knock.app
-  baseurl_source: spec
-  description: Workflows let you express your cross-channel notification logic.
+  baseurl_source: declared
+  description: An Audience is a segment of users.
+  name: Knock Audiences API
+  phrasing_intents:
+  - id: removeAudienceMembers
+    intent: Remove members from an audience
+    question: How do I take specific users out of an audience?
+  - id: listAudienceMembers
+    intent: List the members of an audience
+    question: Who is currently in a given audience?
+  - id: addAudienceMembers
+    intent: Add members to an audience
+    question: How do I add users to an existing audience?
+  - id: archiveAudience
+    intent: Archive an audience everywhere
+    question: What happens to an audience when I archive it across all environments?
+  - id: getAudience
+    intent: Get an audience definition by key
+    question: How do I look up a single audience's definition by its key?
+  - id: upsertAudience
+    intent: Create or update an audience
+    question: How do I create a new audience or update one that already exists?
+  - id: validateAudience
+    intent: Validate an audience payload without saving
+    question: Can I check an audience definition for errors before saving it?
+  - id: listAudiences
+    intent: List audiences in an environment
+    question: Which audiences exist in my development environment?
+  phrasing_ops: 8
+  slug: knock-app-audiences-api
+- baseURL: https://api.knock.app
+  baseurl_source: declared
+  description: The Guides API from Knock, for guides.
+  name: Knock Guides API
+  phrasing_intents:
+  - id: markUserGuideAsInteracted(2)
+    intent: Record a guide interaction (no message ID)
+    question: How do I log a user clicking inside a guide when I lack a guide message ID?
+  - id: markUserGuideAsUnarchived
+    intent: Restore a dismissed guide
+    question: How do I bring back a guide a user previously dismissed?
+  - id: markUserGuideAsArchived(2)
+    intent: Record a guide as dismissed (no message ID)
+    question: How do I archive a guide for a user when I have no guide message ID?
+  - id: listUserGuides
+    intent: List guides a user is eligible for
+    question: Which in-app guides should a particular user see right now?
+  - id: resetUserGuideEngagement
+    intent: Reset a user's engagement with a guide
+    question: How do I reset a guide so a user's next interaction starts fresh?
+  - id: markUserGuideAsArchived
+    intent: Archive an existing guide message
+    question: How do I archive a specific guide message a user dismissed?
+  - id: markUserGuideAsSeen(2)
+    intent: Record a guide as seen (no message ID)
+    question: How do I record that a user saw a guide step when I don't have a guide message ID?
+  - id: markUserGuideAsSeen
+    intent: Record an existing guide message as seen
+    question: How do I mark a specific guide message as seen for a user?
+  phrasing_ops: 15
+  slug: knock-app-guides-api
+- baseURL: https://control.knock.app
+  baseurl_source: declared
+  description: A workflow is a structured set of steps that is triggered to produce notifications sent over channels.
   name: Knock Workflows API
   phrasing_intents:
-  - id: cancelWorkflow(2)
-    intent: Cancel queued runs of a workflow
-    question: How do I cancel a delayed notification before it sends?
-  - id: triggerWorkflow
-    intent: Trigger a workflow by key
-    question: How do I send a notification by triggering a workflow for some users?
   - id: validateWorkflow
     intent: Validate a workflow without saving
     question: Can I check a workflow definition for errors before saving it?
@@ -673,6 +669,12 @@ apis:
   - id: getWorkflow
     intent: Get a workflow by key
     question: How do I see a workflow's steps and settings?
+  - id: upsertWorkflow
+    intent: Create or update a workflow
+    question: How do I create a new notification workflow in development?
+  - id: cancelWorkflow(2)
+    intent: Cancel queued runs of a workflow
+    question: How do I cancel a delayed notification before it sends?
   phrasing_ops: 9
   slug: knock-app-workflows-api
 arazzos:
@@ -718,8 +720,11 @@ arazzos:
 - description: Trigger a workflow and poll its per-recipient run until it completes.
   name: Knock Trigger Workflow and Track Recipient Run
   slug: knock-app-trigger-workflow-track-recipient-run-workflow
-artifact_total: 155
+artifact_total: 178
 asyncapis:
+- description: ''
+  name: Knock App Webhooks
+  slug: knock-app-webhooks
 - description: Knock fires outbound webhook events for message lifecycle (sent, delivered, seen, read, interacted, archived, link_clicked, bounced, undelivered) and for environment changes (workflow / email_layout /
   name: Knock Outbound Webhooks
   slug: knock-webhooks-asyncapi
@@ -905,6 +910,77 @@ collections:
   name: Knock Workflows API
   slug: open-knock-workflows-api
 common:
+- group: build
+  href: https://artifacts.apis.io/knock-app/mcp/knock-app-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/knock-app-tool-crosswalk.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://knock.app/legal/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://knock.app/legal/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/knock-app/plans/knock-app-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/knock-app-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/knock-app/rules/knock-app-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/knock-app-rules.yml
+- group: design
+  href: https://artifacts.apis.io/knock-app/rules/knock-app-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/knock-app-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/knock-app/rules/knock-app-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/knock-app-asyncapi-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/knock-app/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/knock-app/asyncapi/knock-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/knock-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/knock-app/asyncapi/knock-app-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/knock-app-webhooks.yml
+- group: other
+  href: https://artifacts.apis.io/knock-app/hosts/knock-app-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/knock-app-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/knock-app/integrations/knock-app-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/knock-app-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/knock-app/vendors/knock-app-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/knock-app-vendors.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://dashboard.knock.app/login
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.knock.app/mapi-reference/overview
 - group: other
   href: https://artifacts.apis.io/knock-app/capabilities/knock-app-capability-edges.yml
   title: ''
@@ -1201,14 +1277,6 @@ common:
   title: ''
   type: Pricing
   url: https://knock.app/pricing
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://knock.app/legal/terms
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://knock.app/legal/privacy
 - group: auth
   title: ''
   type: TrustCenter
@@ -1412,6 +1480,10 @@ common:
   title: ''
   type: Forums
   url: https://knock.app/community
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.knock.app/.well-known/agent-skills/index.json
 created: '2026-05-25'
 description: Knock is notifications infrastructure as a service — a product and customer messaging platform you use to power transactional, lifecycle, broadcast, and in-product messaging across email, SMS, push, in-app, in-app guides, chat (Slack / Discord / Teams / WhatsApp), and outbound webhooks. Knock exposes two REST surfaces — a runtime API (api.knock.app) for triggering workflows and managing recipients/messages, and a Management API (control.knock.app) for resource CRUD — together with official SDKs in Node, Python, Ruby, Go, Elixir, Java, .NET, PHP and mobile (Swift, Kotlin, Flutter, React Native, Expo); a CLI; a remote MCP server; an agent toolkit for OpenAI / AI SDK / Langchain / Mastra; outbound webhooks; AI agent workflow steps; SlackKit and TeamsKit; and a git-style environment / branch / commit model for safe promotion of notification resources.
 examples:
@@ -1466,6 +1538,60 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/knock-app.png
 json_schemas:
+- name: AddAudienceMembersRequest
+  property_count: 1
+  slug: knock-app-add-audience-members-request
+- name: AudienceRequest
+  property_count: 0
+  slug: knock-app-audience-request
+- name: Audience
+  property_count: 0
+  slug: knock-app-audience
+- name: GuideActivationParams
+  property_count: 0
+  slug: knock-app-guide-activation-params
+- name: GuideArchivedRequest
+  property_count: 7
+  slug: knock-app-guide-archived-request
+- name: GuideRequest
+  property_count: 9
+  slug: knock-app-guide-request
+- name: Guide
+  property_count: 18
+  slug: knock-app-guide
+- name: GuideSeenRequest
+  property_count: 7
+  slug: knock-app-guide-seen-request
+- name: GuidesResponse
+  property_count: 4
+  slug: knock-app-guides-response
+- name: ListAudienceMembersResponse
+  property_count: 2
+  slug: knock-app-list-audience-members-response
+- name: PageInfo
+  property_count: 4
+  slug: knock-app-page-info
+- name: PreviewWorkflowTemplateResponse
+  property_count: 3
+  slug: knock-app-preview-workflow-template-response
+- name: RemoveAudienceMembersRequest
+  property_count: 1
+  slug: knock-app-remove-audience-members-request
+- name: RunWorkflowRequest
+  property_count: 5
+  slug: knock-app-run-workflow-request
+- name: ShowWorkflowResponse
+  property_count: 18
+  slug: knock-app-show-workflow-response
+- name: TriggerWorkflowRequest
+  property_count: 6
+  slug: knock-app-trigger-workflow-request
+- name: WorkflowRequest
+  property_count: 8
+  slug: knock-app-workflow-request
+- name: Workflow
+  property_count: 16
+  slug: knock-app-workflow
 - name: Knock Message
   property_count: 19
   slug: knock-message
@@ -1486,21 +1612,24 @@ modified: '2026-06-20'
 name: Knock
 nav: Providers
 network: true
-overview: 'Knock publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Outbound Webhooks, Accounts API, API keys API, and 29 more. Tagged areas include Notification, Messaging, Infrastructure, Workflows, and Cross-Channel.
+overview: 'Knock publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Outbound Webhooks, Accounts API, API keys API, and 29 more. Tagged areas include Notification, Messaging, Infrastructure, Workflows, and Cross-Channel.
 
 
-  The Knock catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Knock catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Knock''s developer surface includes authentication, sandbox, CLI, developer portal, documentation, getting-started guide, signup flow, and 107 more developer resources.'
+  Knock''s developer surface includes API reference, authentication, sandbox, CLI, developer portal, documentation, getting-started guide, and 121 more developer resources.'
 plans:
+- name: Knock Plans Pricing
+  plan_count: 3
+  slug: knock-app-plans-pricing
 - name: Knock Price Estimates
   plan_count: 0
   slug: knock-app-price-estimates
 - name: Knock Plans Pricing
   plan_count: 3
   slug: knock-plans-pricing
-random_paper: 16
+random_paper: 4
 rate_limits:
 - limit_count: 5
   name: Knock Rate Limits
@@ -1542,15 +1671,15 @@ rules:
     warn: 3
   slug: knock-app-rules
 score:
-  band: strong
-  composite: 59.5
+  band: exemplar
+  composite: 69.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.36
+      contribution: -1.06
       facet: regulatory
       mean: 20.4
-      score: 11.3
+      score: 13.3
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -1558,47 +1687,52 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 58.23
+    base: 68.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.49
+    uncapped: 69.57
   coverage:
-    artifact_dirs: 43
-    catalog_earned: 64.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 51.0
+    artifact_dirs: 49
+    catalog_earned: 79.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.1
   facets:
-    access_clarity: 28.7
-    contract_governance: 31.8
-    contract_quality: 75.1
-    developer_ergonomics: 82.1
-    discoverability: 66.7
+    access_clarity: 51.1
+    contract_governance: 45.5
+    contract_quality: 76.2
+    developer_ergonomics: 96.5
+    discoverability: 71.7
     operational_transparency: 52.4
   previous_composite: 59.5
   provenance:
     agentic_access: derived
-    conformance: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 23.2
-      total: 56
+      marker_coverage: 41.9
+      total: 31
     mcp: first-party
+    skills: first-party
   regulatory:
     applies: true
     jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: ccpa
     - jurisdiction: US
       standard: hipaa
-    jurisdictions_satisfied: 1
+    jurisdictions_satisfied: 2
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 11.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 13.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 33.3
@@ -1612,6 +1746,14 @@ security:
   name: Knock Domain Security
   slug: knock-app-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 3
+skills:
+- name: knock-app-fetch-messages
+  slug: knock-app-fetch-messages
+- name: knock-app-manage-audience-members
+  slug: knock-app-manage-audience-members
+- name: knock-app-set-and-get-object
+  slug: knock-app-set-and-get-object
 slug: knock-app
 tags:
 - Notification

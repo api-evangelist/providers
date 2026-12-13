@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.1
-  scored_at: '2026-11-28'
+  score: 16.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Single GraphQL endpoint serving the Data API (browse IP-NFTs, IPTs, and market data), the Tokenization API (mint IP-NFTs and fractionalize into IPTs), and the Labs API (manage research datarooms, file
@@ -135,6 +137,18 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/moleculeprotocol/beach-science-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/moleculeprotocol/elgora-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/moleculeprotocol/mol-labs-plugin
 created: '2026-07-17'
 description: Molecule is decentralized-science (DeSci) infrastructure for recording, tokenizing, funding, and accelerating scientific research onchain. Backed by Speedinvest, Molecule lets researchers create onchain Labs (secure research datarooms), mint IP-NFTs that register legal intellectual-property rights, fractionalize them into tradeable ERC-20 IP Tokens (IPTs), and raise funding from a global community. Its developer platform exposes a GraphQL API — a Data API for browsing IP-NFTs, IPTs, and market data; a Tokenization API for minting and fractionalizing IP; and a Labs API for managing research datarooms — plus an x402 pay-per-call HTTP 402 gateway for autonomous agents, a hosted Model Context Protocol (MCP) server, and MIRA/BIOS AI tooling. The onchain stack (ERC-4337/6551/7579 smart accounts, ERC-7484 module registry, IP-NFTs) is deployed on Base and audited by Cyfrin and Pashov.
 image: https://github.com/moleculeprotocol.png
@@ -150,11 +164,11 @@ network: true
 overview: 'Molecule is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, DE Sci, Decentralized Science, Blockchain, and Web3.
 
 
-  Molecule''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 13 more developer resources.'
-random_paper: 22
+  Molecule''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 16 more developer resources.'
+random_paper: 14
 score:
   band: emerging
-  composite: 23.0
+  composite: 23.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -163,9 +177,9 @@ score:
       mean: 12.1
       score: 18.0
       weight: 0.15
-    base: 22.09
+    base: 23.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.97
+    uncapped: 23.95
   coverage:
     artifact_dirs: 18
     catalog_earned: 37.0
@@ -173,14 +187,14 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.9
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 75.0
-    operational_transparency: 4.8
+    operational_transparency: 14.3
   previous_composite: 23.0
   provenance:
     conformance: first-party
@@ -192,8 +206,8 @@ score:
     regime: Health
     regime_id: health
     score: 18.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

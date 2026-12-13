@@ -14,10 +14,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.2
-  scored_at: '2026-11-28'
+  score: 2.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Professional ICD-10-CM coding API with database‑verified accuracy.
@@ -193,7 +195,7 @@ plans:
 - name: Accurecord Plans Pricing
   plan_count: 3
   slug: accurecord-io-plans-pricing
-random_paper: 12
+random_paper: 24
 score:
   band: thin
   composite: 34.3
@@ -205,11 +207,11 @@ score:
       mean: 12.1
       score: 22.1
       weight: 0.15
-    base: 32.84
+    base: 32.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.34
+    uncapped: 34.26
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
@@ -220,7 +222,7 @@ score:
     access_clarity: 93.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 16.0
+    developer_ergonomics: 15.6
     discoverability: 75.0
     operational_transparency: 9.5
   needs_work:
@@ -244,13 +246,14 @@ score:
     regime: Health
     regime_id: health
     score: 22.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/accurecord-io/accurecord-io-2026-12-08T090902.png
 security:
 - kind: domain-security
   name: Accurecord Domain Security

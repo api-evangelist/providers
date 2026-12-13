@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.3
-  scored_at: '2026-11-28'
+  score: 35.4
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: 'AgenticBooks documentation: agent-native financial infrastructure — onboarding, integrations, and the MCP tool surface.'
@@ -56,7 +58,7 @@ apis:
   description: 'AgenticBooks API as documented publicly: 2 operations. Contract generated from the documentation by API Evangelist (2026-11-01); not the provider''s own document.'
   name: AgenticBooks API
   slug: agenticbooks-ai-api
-artifact_total: 13
+artifact_total: 12
 common:
 - group: commercial
   href: https://artifacts.apis.io/agenticbooks-ai/plans/agenticbooks-ai-plans-pricing.yml
@@ -239,7 +241,7 @@ plans:
 - name: AgenticBooks Plans Pricing
   plan_count: 1
   slug: agenticbooks-ai-plans-pricing
-random_paper: 12
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: AgenticBooks Rate Limits
@@ -257,38 +259,33 @@ rules:
     info: 1
     warn: 1
   slug: agenticbooks-ai-rules
-scopes:
-- name: AgenticBooks Scopes
-  scope_count: 0
-  slug: agenticbooks-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 39.2
+  composite: 37.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 17.3
       weight: 0.15
-    base: 37.49
+    base: 37.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.18
+    uncapped: 37.61
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 59.8
     catalog_earned_first_party: 8.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
     contract_quality: 23.9
-    developer_ergonomics: 42.9
+    developer_ergonomics: 41.9
     discoverability: 66.7
     operational_transparency: 0.0
   needs_work:
@@ -311,14 +308,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/agenticbooks-ai/agenticbooks-ai-2026-12-08T091700.png
 security:
 - kind: authentication
   name: AgenticBooks Authentication

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 5
 apis:
 - description: Cosmos is Tetra Tech's mobile data collection platform designed for field data capture, project management, and reporting. The Cosmos API and webhook system enables integration with third-party enterp
@@ -190,7 +192,7 @@ press:
 - date: ''
   title: Tetra Tech acquires Halvik to expand data analytics and AI ...
   url: https://ng.investing.com/news/company-news/tetra-tech-acquires-halvik-to-expand-data-analytics-and-ai-services-93CH-2301323
-random_paper: 21
+random_paper: 1
 rate_limits:
 - limit_count: 5
   name: Tetra Tech Rate Limits
@@ -209,7 +211,7 @@ rules:
   slug: tetra-tech-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 16.6
+  composite: 14.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -218,22 +220,22 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    base: 18.11
+    base: 16.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.58
+    uncapped: 14.88
   coverage:
     artifact_dirs: 17
-    catalog_earned: 56.8
+    catalog_earned: 52.3
     catalog_earned_first_party: 0.0
-    catalog_gap: 58.3
+    catalog_gap: 62.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 6.4
-    contract_governance: 23.5
+    contract_governance: 9.8
     contract_quality: 17.5
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 57.1
     operational_transparency: 11.9
   jurisdiction:
@@ -251,8 +253,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

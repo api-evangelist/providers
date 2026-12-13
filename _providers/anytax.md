@@ -7,41 +7,44 @@ access_model:
   public: false
   source:
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: documented
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.8
-  scored_at: '2026-11-28'
+  score: 37.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 6
@@ -53,22 +56,17 @@ api_count: 2
 apis:
 - baseURL: https://api.anytax.io
   baseurl_source: declared
-  description: The Country API API from AnyTax — 1 operation(s) for country api.
+  description: The Country API from AnyTax.
   name: AnyTax Country API
   slug: anytax-country-api-api
 - baseURL: https://api.anytax.io
   baseurl_source: declared
-  description: The EÜR API API from AnyTax — 2 operation(s) for eür api.
-  name: AnyTax EÜR API
-  slug: anytax-e-r-api-api
-- baseURL: https://api.anytax.io
-  baseurl_source: declared
-  description: The ELSTER Import API API from AnyTax — 4 operation(s) for elster import api.
+  description: The ELSTER Import API from AnyTax.
   name: AnyTax ELSTER Import API
   slug: anytax-elster-import-api-api
 - baseURL: https://api.anytax.io
   baseurl_source: declared
-  description: The Estimator API from AnyTax — 2 operation(s) for estimator.
+  description: The Estimator API from AnyTax.
   name: AnyTax Estimator API
   slug: anytax-estimator-api
 - baseURL: https://api.anytax.io
@@ -93,7 +91,7 @@ apis:
   slug: anytax-partner-platform-api
 - baseURL: https://api.anytax.io
   baseurl_source: declared
-  description: The Public API API from AnyTax — 2 operation(s) for public api.
+  description: The Public API from AnyTax.
   name: AnyTax Public API
   slug: anytax-public-api-api
 - baseURL: https://api.anytax.io
@@ -131,8 +129,48 @@ apis:
   description: 'User authentication endpoints: registration, login with OTP verification, password reset, token refresh, and session management.'
   name: AnyTax Auth API
   slug: anytax-auth-api-api
-artifact_total: 30
+- baseURL: https://api.anytax.io
+  baseurl_source: declared
+  description: The EÜR API API from AnyTax, for eür api.
+  name: AnyTax EÜR API
+  slug: anytax-eur-api-api
+- baseURL: https://api.anytax.io
+  baseurl_source: declared
+  description: The Supporting documents API from AnyTax, for supporting documents.
+  name: AnyTax Supporting documents API
+  slug: anytax-supporting-documents-api
+- baseURL: https://api.anytax.io
+  baseurl_source: declared
+  description: The EÜR API API from AnyTax, for eür api.
+  name: AnyTax EÜR API
+  slug: anytax-e-r-api-api
+artifact_total: 45
 common:
+- group: other
+  href: https://artifacts.apis.io/anytax/capabilities/anytax-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/anytax-capability-edges.yml
+- group: operate
+  href: https://artifacts.apis.io/anytax/rate-limits/anytax-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/anytax-rate-limits.yml
+- group: operate
+  href: https://artifacts.apis.io/anytax/changelog/anytax-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/anytax-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/anytax/conventions/anytax-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/anytax-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/anytax/conventions/anytax-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/anytax-conventions.yml
 - group: agent
   href: https://artifacts.apis.io/anytax/agentic-access/anytax-agentic-access.yml
   title: ''
@@ -220,7 +258,7 @@ common:
 - group: docs
   title: ''
   type: Documentation
-  url: https://www.anytax.io/
+  url: https://api.anytax.io/v1
 - group: company
   title: ''
   type: About
@@ -261,10 +299,30 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/anytax-ai-preferences.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://api.anytax.io/v1
+- group: build
+  title: ''
+  type: Integration
+  url: https://www.anytax.io/integration
 created: '2026-10-15'
-description: AnyTax provides API‑driven tax solutions, offering tax filing, estimation, and planning services through a white‑label integration. Their platform enables banks, financial advisors, and fintechs to embed tax calculations via REST APIs or SDKs, supporting individuals, freelancers, and small businesses. The service focuses on seamless data connectivity, compliance, and customizable tax products, aiming to make tax processes accessible and automated for any financial platform.
+description: AnyTax is a German white-label tax platform that lets banks, financial advisors and fintechs embed income-tax filing, estimation and planning into their own products. Its public REST API (base https://api.anytax.io) covers partner user provisioning and SSO, filing lifecycle, questionnaire scenarios, questions and answers, ELSTER import, wage tax certificate parsing, EÜR, supporting documents, tax-saving tips and eligibility checks, documented in an API reference at https://api.anytax.io/v1 with an OpenAPI and llms.txt.
 image: https://cdn.prod.website-files.com/662904d77100f5a8a3435c37/69018578ea76ff3748606b6f_anytax-logo-Symbol_256.jpg
 json_schemas:
+- name: ApiMeta
+  property_count: 2
+  slug: anytax-api-meta
+- name: AuthCurrentUserResponseDto
+  property_count: 8
+  slug: anytax-auth-current-user-response-dto
+- name: AuthOtpSentResponseDto
+  property_count: 4
+  slug: anytax-auth-otp-sent-response-dto
+- name: AuthPasswordChangedResponseDto
+  property_count: 4
+  slug: anytax-auth-password-changed-response-dto
 - name: CurrentQuestionDto
   property_count: 9
   slug: anytax-current-question-dto
@@ -274,12 +332,36 @@ json_schemas:
 - name: EvaluateEligibilityResponseDto
   property_count: 6
   slug: anytax-evaluate-eligibility-response-dto
+- name: FilingDocumentDownloadResponseDto
+  property_count: 2
+  slug: anytax-filing-document-download-response-dto
+- name: FilingDocumentListResponseDto
+  property_count: 2
+  slug: anytax-filing-document-list-response-dto
+- name: FilingDocumentSubmissionListResponseDto
+  property_count: 2
+  slug: anytax-filing-document-submission-list-response-dto
+- name: FilingDocumentSubmissionResponseDto
+  property_count: 2
+  slug: anytax-filing-document-submission-response-dto
 - name: FilingResponseDto
   property_count: 14
   slug: anytax-filing-response-dto
 - name: QuestionDto
   property_count: 8
   slug: anytax-question-dto
+- name: RegisterDto
+  property_count: 5
+  slug: anytax-register-dto
+- name: ResetPasswordDto
+  property_count: 2
+  slug: anytax-reset-password-dto
+- name: ResetPasswordWithOtpDto
+  property_count: 3
+  slug: anytax-reset-password-with-otp-dto
+- name: SubmitFilingDocumentsDto
+  property_count: 2
+  slug: anytax-submit-filing-documents-dto
 - name: UserSettingsDto
   property_count: 16
   slug: anytax-user-settings-dto
@@ -289,34 +371,38 @@ jsonld:
   property_count: 331
   slug: anytax-context
 layout: provider
-modified: '2026-10-15'
+modified: '2026-12-02'
 name: AnyTax
 nav: Providers
 network: true
-overview: 'AnyTax publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Country API, EÜR API, ELSTER Import API, and 13 more. Tagged areas include Fintech, Tax, Integration, Banking, and Tax Planning.
+overview: 'AnyTax publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Country API, ELSTER Import API, Estimator API, and 15 more. Tagged areas include Company, Fintech, Tax, Integration, and Banking.
 
 
   The AnyTax catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AnyTax''s developer surface includes authentication, documentation, FAQ, and 24 more developer resources.'
-random_paper: 11
+  AnyTax''s developer surface includes changelog, authentication, documentation, FAQ, API reference, and 29 more developer resources.'
+random_paper: 17
+rate_limits:
+- limit_count: 4
+  name: AnyTax Rate Limits
+  slug: anytax-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 97
+  effective_rule_count: 101
   extends:
   - spectral:oas
   name: AnyTax API Rules
-  rule_count: 56
+  rule_count: 60
   severity_counts:
-    error: 45
+    error: 50
     hint: 0
-    info: 5
+    info: 4
     warn: 6
   slug: anytax-rules
 score:
-  band: thin
-  composite: 37.0
+  band: developing
+  composite: 45.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -331,33 +417,38 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 37.42
+    base: 46.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.01
+    uncapped: 45.76
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 62.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 52.3
+    artifact_dirs: 30
+    catalog_earned: 74.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 64.5
-    developer_ergonomics: 30.4
-    discoverability: 66.1
-    operational_transparency: 0.0
-  previous_composite: 37.0
+    contract_quality: 69.4
+    developer_ergonomics: 36.6
+    discoverability: 73.2
+    operational_transparency: 42.9
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - germany
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+  previous_composite: 45.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 94.4
       derived: 0
       marker_coverage: 0.0
-      total: 16
+      total: 18
     mcp: derived
     skills: derived
   regulatory:
@@ -366,8 +457,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 15.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -392,6 +483,7 @@ skills:
   slug: anytax-save-and-add-repeatable-answer
 slug: anytax
 tags:
+- Company
 - Fintech
 - Tax
 - Integration

@@ -12,13 +12,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,16 +34,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
-    rate_limit_signal: documented
+    rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-28'
+  score: 29.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 117
   human_in_the_loop: 1
@@ -50,7 +52,7 @@ agentic_access:
   operation_count: 213
   slug: emburse-agentic-access
   summary_line: 213 operations · 117 acting · 1 human-in-the-loop
-api_count: 13
+api_count: 14
 apis:
 - description: REST API for Emburse Professional (formerly Certify) supporting push/pull of users, departments, categories, expense reports, expense lines, receipt data, and invoices. Base URL is https://api.certify
   name: Emburse Professional API
@@ -289,7 +291,7 @@ apis:
   description: The Oauth API from Emburse — 3 operation(s) for oauth.
   name: Emburse OAUTH API
   slug: emburse-oauth-api
-artifact_total: 113
+artifact_total: 178
 collections:
 - collection_type: open
   name: Api Documentation Accounts API
@@ -430,6 +432,141 @@ collections:
   name: Api Documentation Accounts vendor-api-controller API
   slug: open-emburse-vendor-api-controller-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/emburse/changelog/emburse-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/emburse-changelog.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.cards.emburse.com/hc/en-us/categories/5469494344973-Getting-Started
+- group: commercial
+  href: https://artifacts.apis.io/emburse/finops/emburse-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/emburse-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/emburse/rate-limits/emburse-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/emburse-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/emburse/plans/emburse-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/emburse-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/emburse/rules/emburse-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/emburse-rules.yml
+- group: design
+  href: https://artifacts.apis.io/emburse/rules/emburse-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/emburse-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/emburse/json-ld/emburse-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/emburse-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/emburse/vocabulary/emburse-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/emburse-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/emburse/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/emburse/data-model/emburse-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/emburse-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/emburse/errors/emburse-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/emburse-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/emburse/conformance/emburse-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/emburse-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/emburse/overlays/emburse-allocation-api-controller-v-1-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/emburse-allocation-api-controller-v-1-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/emburse/llms/emburse-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/emburse-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/emburse/well-known/emburse-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/emburse-security.txt
+- group: agent
+  href: https://artifacts.apis.io/emburse/well-known/emburse-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/emburse-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/emburse/hosts/emburse-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/emburse-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/emburse/integrations/emburse-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/emburse-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/emburse/vendors/emburse-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/emburse-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.emburse.com/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.emburse.com/fr/legal/mentions-legales
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.emburse.com/hc/en-us
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.emburse.com/uk/legal/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.emburse.com/uk/legal/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.emburse.com/products/spend/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.emburse.com/company/news
+- group: start
+  title: ''
+  type: Login
+  url: https://www.emburse.com/login
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.emburse.com/company/leadership
 - group: other
   href: https://artifacts.apis.io/emburse/capabilities/emburse-capability-edges.yml
   title: ''
@@ -479,31 +616,21 @@ common:
   title: ''
   type: Blog
   url: https://www.emburse.com/blog
-- group: commercial
+- group: docs
   title: ''
-  type: Plans
-  url: https://raw.githubusercontent.com/api-evangelist/emburse/refs/heads/main/plans/emburse-plans-pricing.yml
-- group: operate
-  title: ''
-  type: RateLimits
-  url: https://raw.githubusercontent.com/api-evangelist/emburse/refs/heads/main/rate-limits/emburse-rate-limits.yml
-- group: commercial
-  title: ''
-  type: FinOps
-  url: https://raw.githubusercontent.com/api-evangelist/emburse/refs/heads/main/finops/emburse-finops.yml
-- group: design
-  title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/emburse/refs/heads/main/vocabulary/emburse-vocabulary.yml
-- group: design
-  title: ''
-  type: JSONLDContext
-  url: https://raw.githubusercontent.com/api-evangelist/emburse/refs/heads/main/json-ld/emburse-context.jsonld
-- group: company
-  title: ''
-  type: Website
-  url: https://www.emburse.com/enterprise/
-created: 2026-06-12
+  type: Documentation
+  url: https://help.billing.emburse.com/
+coverage:
+  checked: '2026-12-08'
+  detail: Emburse API documentation requires authentication; no public OpenAPI spec was found.
+  evidence:
+  - status: 404
+    url: https://api.emburse.com/openapi.json
+  - status: 404
+    url: https://api.emburse.com/v2/openapi.json
+  reason: auth-required
+  state: gated
+created: '2026-06-12'
 description: Emburse is an expense management and accounts payable automation platform serving over 4 million finance leaders and business travelers worldwide. The company offers REST APIs across its product lines including Emburse Professional (formerly Certify), Emburse Spend (formerly Abacus), and Emburse Enterprise (Chrome River), enabling integrations for expense reports, corporate card management, invoice processing, receipt capture, and reimbursement workflows. The Virtual Cards API provides OAuth2-secured endpoints for creating and managing virtual and physical cards, transactions, members, and accounting data. Emburse Enterprise exposes Swagger-documented APIs for Expense, Invoice, Person, PreApproval, Purchase Order, Vendor, and Allocation resources. API access for the Spend product is available to Partners and customers on the Plus plan or higher.
 examples:
 - key_count: 13
@@ -531,21 +658,207 @@ json_schemas:
 - name: APIAccount
   property_count: 13
   slug: emburse-account
+- name: AllocationPaginationResponse
+  property_count: 2
+  slug: emburse-allocation-pagination-response
+- name: AllocationView
+  property_count: 20
+  slug: emburse-allocation-view
 - name: APIAllowance
   property_count: 14
   slug: emburse-allowance
+- name: Answer
+  property_count: 1
+  slug: emburse-answer
+- name: ApiResponse
+  property_count: 3
+  slug: emburse-api-response
+- name: APIAccount
+  property_count: 13
+  slug: emburse-apiaccount
+- name: APIAllowance
+  property_count: 14
+  slug: emburse-apiallowance
+- name: APICardPAN
+  property_count: 2
+  slug: emburse-apicard-pan
+- name: APICard
+  property_count: 22
+  slug: emburse-apicard
+- name: APICompany
+  property_count: 9
+  slug: emburse-apicompany
+- name: APIMember
+  property_count: 11
+  slug: emburse-apimember
+- name: APIRequisition
+  property_count: 23
+  slug: emburse-apirequisition
+- name: APISharedLink
+  property_count: 10
+  slug: emburse-apishared-link
+- name: APIShippingAddress
+  property_count: 10
+  slug: emburse-apishipping-address
+- name: APIStatementLine
+  property_count: 16
+  slug: emburse-apistatement-line
+- name: APITransaction
+  property_count: 28
+  slug: emburse-apitransaction
 - name: APICard
   property_count: 22
   slug: emburse-card
+- name: ContactsView
+  property_count: 10
+  slug: emburse-contacts-view
+- name: CountModel
+  property_count: 1
+  slug: emburse-count-model
+- name: Entity
+  property_count: 12
+  slug: emburse-entity
+- name: EntityTypeLanguage
+  property_count: 3
+  slug: emburse-entity-type-language
+- name: EntityTypeModel
+  property_count: 5
+  slug: emburse-entity-type-model
+- name: EntityType
+  property_count: 6
+  slug: emburse-entity-type
+- name: ExpenseHeaderNote
+  property_count: 10
+  slug: emburse-expense-header-note
+- name: ExpenseReportHeaderCreateModel
+  property_count: 3
+  slug: emburse-expense-report-header-create-model
+- name: ExpenseReportLineItemV3
+  property_count: 66
+  slug: emburse-expense-report-line-item-v3
+- name: ExpenseReport
+  property_count: 24
+  slug: emburse-expense-report
+- name: ExpenseReportV3
+  property_count: 28
+  slug: emburse-expense-report-v3
+- name: ExpenseRoutingTrackingItem
+  property_count: 38
+  slug: emburse-expense-routing-tracking-item
+- name: ExpenseSubmitResponse
+  property_count: 3
+  slug: emburse-expense-submit-response
+- name: ExpenseTypes
+  property_count: 2
+  slug: emburse-expense-types
+- name: ExportIdsModel
+  property_count: 1
+  slug: emburse-export-ids-model
+- name: GetEntitiesApiResponse
+  property_count: 2
+  slug: emburse-get-entities-api-response
+- name: InvoiceAssignOptionsExternal
+  property_count: 9
+  slug: emburse-invoice-assign-options-external
+- name: InvoicePaymentCustomer
+  property_count: 10
+  slug: emburse-invoice-payment-customer
+- name: InvoicePaymentExternal
+  property_count: 17
+  slug: emburse-invoice-payment-external
+- name: InvoicePaymentFilter
+  property_count: 3
+  slug: emburse-invoice-payment-filter
+- name: InvoicePaymentOutput
+  property_count: 9
+  slug: emburse-invoice-payment-output
+- name: Invoice
+  property_count: 5
+  slug: emburse-invoice
+- name: ItemCatalog
+  property_count: 13
+  slug: emburse-item-catalog
+- name: lineItemVoucherInvoiceList
+  property_count: 0
+  slug: emburse-line-item-voucher-invoice-list
+- name: MatterFilter
+  property_count: 3
+  slug: emburse-matter-filter
+- name: MatterTO
+  property_count: 40
+  slug: emburse-matter-to
 - name: APIMember
   property_count: 11
   slug: emburse-member
+- name: NotesModel
+  property_count: 1
+  slug: emburse-notes-model
+- name: OpenExpenseReport
+  property_count: 3
+  slug: emburse-open-expense-report
+- name: PaidExpense
+  property_count: 10
+  slug: emburse-paid-expense
+- name: PaidExpenseV2
+  property_count: 11
+  slug: emburse-paid-expense-v2
+- name: PersonEntityView
+  property_count: 5
+  slug: emburse-person-entity-view
+- name: PersonUdaView
+  property_count: 2
+  slug: emburse-person-uda-view
+- name: PersonView
+  property_count: 29
+  slug: emburse-person-view
+- name: PoExternal
+  property_count: 27
+  slug: emburse-po-external
+- name: PoReceiptExternal
+  property_count: 16
+  slug: emburse-po-receipt-external
+- name: PoRequestNumberSearchRequest
+  property_count: 2
+  slug: emburse-po-request-number-search-request
+- name: PreApprovalExport
+  property_count: 6
+  slug: emburse-pre-approval-export
+- name: PreApprovalImportOutput
+  property_count: 1
+  slug: emburse-pre-approval-import-output
+- name: PreApprovalNoteTO
+  property_count: 2
+  slug: emburse-pre-approval-note-to
+- name: PreApprovalV2TO
+  property_count: 39
+  slug: emburse-pre-approval-v2-to
+- name: ReassignModelV2
+  property_count: 7
+  slug: emburse-reassign-model-v2
+- name: Response
+  property_count: 3
+  slug: emburse-response
+- name: RevokeToken
+  property_count: 4
+  slug: emburse-revoke-token
+- name: _Segment
+  property_count: 7
+  slug: emburse-segment
 - name: APIShippingAddress
   property_count: 10
   slug: emburse-shippingaddress
 - name: APITransaction
   property_count: 28
   slug: emburse-transaction
+- name: TripReportSummaryHeader
+  property_count: 2
+  slug: emburse-trip-report-summary-header
+- name: VendorAddressData
+  property_count: 36
+  slug: emburse-vendor-address-data
+- name: VoucherInvoiceTO
+  property_count: 6
+  slug: emburse-voucher-invoice-to
 jsonld:
 - class_count: 21
   name: Emburse Context
@@ -556,18 +869,18 @@ modified: '2026-09-16'
 name: Emburse
 nav: Providers
 network: true
-overview: 'Emburse publishes 13 API contracts, indexed on the [APIs.io](https://apis.io/) network as 48 APIs, including Accounts API, Allocation API Controller V 1 API, Allocation API Controller V 2 API, and 45 more. Tagged areas include Expense Management, AP Automation, Corporate Cards, Virtual Cards, and Receipt Capture.
+overview: 'Emburse publishes 14 API contracts, indexed on the [APIs.io](https://apis.io/) network as 48 APIs, including Accounts API, Allocation API Controller V 1 API, Allocation API Controller V 2 API, and 45 more. Tagged areas include Expense Management, AP Automation, Corporate Cards, Virtual Cards, and Receipt Capture.
 
 
-  The Emburse catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Emburse catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Emburse''s developer surface includes authentication, documentation, engineering blog, and 14 more developer resources.'
+  Emburse''s developer surface includes changelog, getting-started guide, support, pricing, authentication, documentation, engineering blog, and 34 more developer resources.'
 plans:
 - name: Emburse Plans Pricing
   plan_count: 7
   slug: emburse-plans-pricing
-random_paper: 1
+random_paper: 27
 rate_limits:
 - limit_count: 5
   name: Emburse Rate Limits
@@ -584,16 +897,28 @@ rules:
     info: 1
     warn: 4
   slug: emburse-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 96
+  extends:
+  - spectral:oas
+  name: Emburse API Rules
+  rule_count: 55
+  severity_counts:
+    error: 34
+    hint: 0
+    info: 1
+    warn: 20
+  slug: emburse-rules
 score:
-  band: thin
-  composite: 38.1
+  band: strong
+  composite: 56.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.15
+      contribution: 1.89
       facet: regulatory
       mean: 19.5
-      score: 20.5
+      score: 32.1
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -601,24 +926,24 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 35.3
+    base: 51.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.08
+    uncapped: 56.12
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 64.8
+    artifact_dirs: 33
+    catalog_earned: 70.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 50.3
+    catalog_gap: 44.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 18.0
   facets:
-    access_clarity: 6.4
-    contract_governance: 23.5
-    contract_quality: 63.2
-    developer_ergonomics: 23.8
-    discoverability: 78.6
-    operational_transparency: 21.4
+    access_clarity: 48.9
+    contract_governance: 18.2
+    contract_quality: 69.8
+    developer_ergonomics: 41.3
+    discoverability: 92.9
+    operational_transparency: 35.7
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -628,20 +953,23 @@ score:
   previous_composite: 38.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 89.1
       derived: 0
       marker_coverage: 0.0
       total: 46
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 20.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 32.1
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 33.3
@@ -659,6 +987,12 @@ security:
   name: Emburse Vulnerability Disclosure
   slug: emburse-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: get-accounts
+  slug: emburse-get-accounts
+- name: get-pre-approval
+  slug: emburse-get-preapproval
 slug: emburse
 tags:
 - Expense Management
@@ -675,5 +1009,8 @@ tags:
 - Invoice Management
 - Spend Management
 - Enterprise Software
+- Software-as-a-Service
+- Enterprise
+- Travel
 website: https://www.emburse.com/
 ---

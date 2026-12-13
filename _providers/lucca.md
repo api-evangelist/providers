@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,7 +33,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
-    pagination_ratio: na
+    oss_agent_tooling: na
+    pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-11-28'
+  score: 35.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 0
@@ -452,6 +454,14 @@ common:
   title: ''
   type: Website
   url: https://www.lucca.fr
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://developers.lucca.fr/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://developers.lucca.fr/.well-known/skills/index.json
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -568,8 +578,8 @@ overview: 'Lucca publishes 2 API contracts, indexed on the [APIs.io](https://api
   The Lucca catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Lucca''s developer surface includes changelog, authentication, getting-started guide, documentation, API reference, and 25 more developer resources.'
-random_paper: 0
+  Lucca''s developer surface includes changelog, authentication, getting-started guide, documentation, API reference, and 27 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -590,7 +600,7 @@ scopes:
   summary_line: 36 scopes · clientCredentials
 score:
   band: developing
-  composite: 47.8
+  composite: 49.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -605,9 +615,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.39
+    base: 49.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.83
+    uncapped: 49.92
   coverage:
     artifact_dirs: 30
     catalog_earned: 62.8
@@ -615,12 +625,12 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.1
   facets:
     access_clarity: 10.6
     contract_governance: 22.0
-    contract_quality: 69.5
-    developer_ergonomics: 51.8
+    contract_quality: 78.8
+    developer_ergonomics: 50.6
     discoverability: 83.9
     operational_transparency: 50.0
   previous_composite: 47.8
@@ -628,7 +638,7 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 11
@@ -640,8 +650,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 26.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Zammad API as documented publicly: 3 operations. Contract generated from the documentation by API Evangelist (2026-10-28); not the provider''s own document.'
@@ -49,6 +51,11 @@ apis:
   slug: zammad-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/zammad/capabilities/zammad-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/zammad-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/zammad/vendors/zammad-vendors.yml
   title: ''
@@ -209,12 +216,12 @@ overview: 'Zammad is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Zammad catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Zammad''s developer surface includes support, changelog, documentation, engineering blog, pricing, getting-started guide, and 21 more developer resources.'
+  Zammad''s developer surface includes support, changelog, documentation, engineering blog, pricing, getting-started guide, and 22 more developer resources.'
 plans:
 - name: Zammad Plans Pricing
   plan_count: 9
   slug: zammad-plans-pricing
-random_paper: 10
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -230,7 +237,7 @@ rules:
   slug: zammad-rules
 score:
   band: developing
-  composite: 39.8
+  composite: 39.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -239,22 +246,22 @@ score:
       mean: 15.1
       score: 22.7
       weight: 0.15
-    base: 38.71
+    base: 38.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.85
+    uncapped: 39.67
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 66.8
     catalog_earned_first_party: 12.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 22.3
-    developer_ergonomics: 38.1
+    developer_ergonomics: 37.2
     discoverability: 58.9
     operational_transparency: 35.7
   needs_work:
@@ -278,8 +285,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

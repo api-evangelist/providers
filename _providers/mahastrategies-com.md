@@ -37,11 +37,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 217
   human_in_the_loop: 6
@@ -329,14 +328,14 @@ modified: '2026-10-30'
 name: mahastrategies-com
 nav: Providers
 network: true
-overview: 'mahastrategies-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Agentic Commerce API, Books API, Buyer Brief API, and 17 more. Tagged areas include Company, Technology, Artificial Intelligence, Research, and Software.
+overview: 'mahastrategies-com publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agentic Commerce API, Books API, Buyer Brief API, and 17 more. Tagged areas include Company, Technology, Artificial Intelligence, Research, and Software.
 
 
   The mahastrategies-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   mahastrategies-com''s developer surface includes sandbox, changelog, authentication, documentation, support, pricing, and 23 more developer resources.'
-random_paper: 8
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -352,7 +351,7 @@ rules:
   slug: mahastrategies-com-rules
 score:
   band: developing
-  composite: 47.7
+  composite: 46.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -367,9 +366,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.77
+    base: 46.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.71
+    uncapped: 45.96
   coverage:
     artifact_dirs: 25
     catalog_earned: 62.8
@@ -381,7 +380,7 @@ score:
   facets:
     access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 66.7
+    contract_quality: 59.7
     developer_ergonomics: 56.4
     discoverability: 75.0
     operational_transparency: 28.6
@@ -391,7 +390,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.7
+  previous_composite: 46.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -408,8 +407,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

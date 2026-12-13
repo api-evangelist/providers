@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 12
 common:
@@ -208,7 +210,7 @@ press:
 - date: ''
   title: Benchmark Electronics names Josh Hollin SVP and CTO
   url: https://www.stocktitan.net/news/BHE/benchmark-appoints-josh-hollin-as-senior-vice-president-and-chief-e4d0xujlp4o7.html
-random_paper: 5
+random_paper: 7
 score:
   band: emerging
   composite: 16.5
@@ -220,9 +222,9 @@ score:
       mean: 12.1
       score: 16.4
       weight: 0.15
-    base: 15.83
+    base: 15.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.48
+    uncapped: 16.46
   coverage:
     artifact_dirs: 16
     catalog_earned: 27.0
@@ -235,7 +237,7 @@ score:
     access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 58.9
     operational_transparency: 0.0
   jurisdiction:
@@ -251,8 +253,8 @@ score:
     regime: Health
     regime_id: health
     score: 16.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

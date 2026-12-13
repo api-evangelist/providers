@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-28'
+  score: 28.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -420,6 +422,14 @@ common:
   title: ''
   type: LlmsText
   url: https://developers.gorgias.com/llms.txt
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/gorgias/mcp-cookbook
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/gorgias/carta
 created: '2026-05-11'
 description: Gorgias is a customer support and helpdesk platform purpose-built for ecommerce brands, with deep native integrations into Shopify, BigCommerce, Magento, and other commerce stacks to unify email, chat, social, SMS, and voice conversations alongside order data. The platform automates repetitive support tasks with AI agents and macros, surfaces revenue attribution for support interactions, and powers self-service flows on storefronts. The Gorgias REST API provides full CRUD access to tickets, customers, macros, integrations, and widgets using HTTP Basic authentication or OAuth2 for public apps.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/gorgias.png
@@ -434,7 +444,7 @@ overview: 'Gorgias publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Gorgias catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Gorgias'' developer surface includes authentication, engineering blog, documentation, pricing, signup flow, changelog, and 12 more developer resources.'
+  Gorgias'' developer surface includes authentication, engineering blog, documentation, pricing, signup flow, changelog, and 14 more developer resources.'
 random_paper: 20
 rules:
 - authorship: generated
@@ -456,7 +466,7 @@ scopes:
   summary_line: 6 scopes · authorizationCode
 score:
   band: developing
-  composite: 42.9
+  composite: 43.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -471,9 +481,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 38.95
+    base: 40.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.88
+    uncapped: 43.94
   coverage:
     artifact_dirs: 21
     catalog_earned: 35.8
@@ -481,12 +491,12 @@ score:
     catalog_gap: 79.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 19.1
     contract_governance: 11.4
     contract_quality: 54.6
-    developer_ergonomics: 40.5
+    developer_ergonomics: 45.8
     discoverability: 64.3
     operational_transparency: 42.9
   previous_composite: 42.9
@@ -503,8 +513,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

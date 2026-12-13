@@ -13,12 +13,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.7
-  scored_at: '2026-11-28'
+  score: 38.8
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 4
 asyncapis:
@@ -162,6 +165,14 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/peliqan-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://help.peliqan.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://help.peliqan.io/.well-known/skills/index.json
 created: '2026-10-21'
 description: Peliqan provides an AI‑first data platform that unifies data ingestion, transformation, and reverse‑ETL across 300+ connectors. It offers a governed data warehouse with built‑in SQL, low‑code Python, and AI‑driven query capabilities, enabling secure MCP server access for AI agents. The platform emphasizes security with SOC 2, ISO 27001, and GDPR compliance, targeting enterprises seeking trustworthy, governed data for BI and AI workloads.
 image: https://peliqan.io/wp-content/uploads/2026/06/Group-1000008957-1.webp
@@ -176,7 +187,7 @@ overview: 'Peliqan is profiled on the [APIs.io](https://apis.io/) network. Tagge
   The Peliqan catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Peliqan''s developer surface includes authentication, getting-started guide, documentation, pricing, signup flow, engineering blog, support, and 18 more developer resources.'
+  Peliqan''s developer surface includes authentication, getting-started guide, documentation, pricing, signup flow, engineering blog, support, and 20 more developer resources.'
 plans:
 - name: Peliqan Plans Pricing
   plan_count: 7
@@ -184,7 +195,7 @@ plans:
 random_paper: 18
 score:
   band: developing
-  composite: 45.0
+  composite: 43.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -193,9 +204,9 @@ score:
       mean: 15.1
       score: 18.2
       weight: 0.15
-    base: 44.55
+    base: 43.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.02
+    uncapped: 43.88
   coverage:
     artifact_dirs: 16
     catalog_earned: 39.0
@@ -203,12 +214,12 @@ score:
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.1
   facets:
-    access_clarity: 66.0
+    access_clarity: 55.3
     contract_governance: 0.0
     contract_quality: 39.0
-    developer_ergonomics: 57.1
+    developer_ergonomics: 62.1
     discoverability: 55.4
     operational_transparency: 35.7
   needs_work:
@@ -225,8 +236,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

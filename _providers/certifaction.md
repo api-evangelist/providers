@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.3
-  scored_at: '2026-11-28'
+  score: 46.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -57,31 +59,106 @@ apis:
   baseurl_source: declared
   description: Access your user account data
   name: Certifaction Account API
+  phrasing_intents:
+  - id: postQesCheck
+    intent: Check an account's QES status
+    question: Is my account qualified for qualified electronic signatures in a given jurisdiction?
+  - id: get_user
+    intent: Get my account data
+    question: What account data is stored for my user?
+  phrasing_ops: 2
   slug: certifaction-account-api
 - baseURL: https://api.certifaction.io
   baseurl_source: declared
   description: Download your documents or remove {{ .ProductName }}'s access to them
   name: Certifaction Documents API
+  phrasing_intents:
+  - id: remove_access
+    intent: Revoke {{ .ProductName }}'s access to a file
+    question: How do I stop {{ .ProductName }} from accessing a file?
+  - id: download_file
+    intent: Download a file from the Digital Archive
+    question: How do I download a file from the Digital Archive?
+  phrasing_ops: 2
   slug: certifaction-documents-api
 - baseURL: https://api.certifaction.io
   baseurl_source: declared
   description: Manage your organization, users, and roles.
   name: Certifaction Organization API
+  phrasing_intents:
+  - id: getOrganization
+    intent: Get my organization
+    question: What are the details of my organization?
+  - id: postOrganizationByIdUser
+    intent: Invite a user to an organization
+    question: How do I invite someone to my organization?
+  - id: deleteOrganizationByIdUser
+    intent: Remove a user from an organization
+    question: How do I remove someone from my organization?
+  - id: postOrganizationByOrganizationIdRole
+    intent: Change a user's role in an organization
+    question: How do I change a user's role in my organization?
+  phrasing_ops: 4
   slug: certifaction-organization-api
 - baseURL: https://api.certifaction.io
   baseurl_source: declared
   description: Check the server's status
   name: Certifaction Server API
+  phrasing_intents:
+  - id: server_health_check
+    intent: Check the server health
+    question: Is the local server up and running?
+  - id: getPing
+    intent: Ping the API server
+    question: Can I ping the API server to confirm it's reachable?
+  phrasing_ops: 2
   slug: certifaction-server-api
 - baseURL: https://api.certifaction.io
   baseurl_source: declared
   description: Sign files and request signatures
   name: Certifaction Signing API
+  phrasing_intents:
+  - id: prepare_file
+    intent: Prepare a file for signing
+    question: How do I prepare a document for signing with the local signing server?
+  - id: sign_file
+    intent: Sign a document with the local server
+    question: How do I sign a PDF through the local signing server?
+  - id: request_signature
+    intent: Request a signature from a signer
+    question: How do I send a signature request to a signer by email?
+  - id: cancel_request
+    intent: Cancel a signer's signature request
+    question: How do I cancel the signature request sent to one signer?
+  - id: cancel_request_all
+    intent: Cancel all signature requests for a file
+    question: How do I cancel every signature request on a document at once?
+  - id: list_requests
+    intent: List signature requests for a file
+    question: Which signers have been requested to sign a document?
+  - id: request_status
+    intent: Check a signature request's status
+    question: Has the signer completed the signature request?
+  - id: file_requests_status
+    intent: Check the status of a signature request
+    question: Is a signature request on this file still pending?
+  phrasing_ops: 9
   slug: certifaction-signing-api
 - baseURL: https://api.certifaction.io
   baseurl_source: declared
   description: Manage teamspaces and their members.
   name: Certifaction Teamspace API
+  phrasing_intents:
+  - id: patchTeamSpaceByIdRename
+    intent: Rename a teamspace
+    question: How do I rename a teamspace?
+  - id: postTeamSpaceByIdMembers
+    intent: Add users to a teamspace
+    question: How do I add a user to a teamspace by email?
+  - id: deleteTeamSpaceByIdMembersByMemberId
+    intent: Remove a user from a teamspace
+    question: How do I remove a member from a teamspace?
+  phrasing_ops: 3
   slug: certifaction-teamspace-api
 artifact_total: 23
 asyncapis:
@@ -312,7 +389,7 @@ plans:
 - name: Certifaction Plans Pricing
   plan_count: 1
   slug: certifaction-plans-pricing
-random_paper: 1
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -328,7 +405,7 @@ rules:
   slug: certifaction-rules
 score:
   band: developing
-  composite: 53.5
+  composite: 53.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -343,9 +420,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.94
+    base: 53.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.49
+    uncapped: 53.63
   coverage:
     artifact_dirs: 39
     catalog_earned: 49.5
@@ -353,12 +430,12 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
     contract_quality: 51.1
-    developer_ergonomics: 68.5
+    developer_ergonomics: 69.2
     discoverability: 73.2
     operational_transparency: 26.2
   jurisdiction:
@@ -392,8 +469,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

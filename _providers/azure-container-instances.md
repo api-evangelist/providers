@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-28'
+  score: 24.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 2
@@ -69,7 +71,12 @@ apis:
   description: The SandboxGroups API from Azure Container Instances — 4 operation(s) for sandboxgroups.
   name: Azure Container Instances Sandbox Groups API
   slug: azure-container-instances-sandboxgroups-api
-artifact_total: 114
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Container Groups operations
+  name: Azure Container Instances Container Groups API
+  slug: azure-container-instances-container-groups-api
+artifact_total: 115
 collections:
 - collection_type: open
   name: ContainerInstanceManagementClient Operations API
@@ -616,7 +623,7 @@ modified: '2026-05-19'
 name: Azure Container Instances
 nav: Providers
 network: true
-overview: 'Azure Container Instances publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Operations API, Subscriptions API, and Sandbox Groups API. Tagged areas include Microsoft Azure, Cloud, Container Instances, Containers, and Microsoft.
+overview: 'Azure Container Instances publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Operations API, Subscriptions API, Sandbox Groups API, and 1 more. Tagged areas include Microsoft Azure, Cloud, Container Instances, Containers, and Microsoft.
 
 
   The Azure Container Instances catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
@@ -675,7 +682,7 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: strong
-  composite: 64.5
+  composite: 64.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -690,9 +697,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 58.09
+    base: 58.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.48
+    uncapped: 64.92
   coverage:
     artifact_dirs: 43
     catalog_earned: 69.0
@@ -700,23 +707,23 @@ score:
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 60.1
-    developer_ergonomics: 66.1
+    contract_quality: 61.2
+    developer_ergonomics: 66.9
     discoverability: 83.9
     operational_transparency: 57.1
-  previous_composite: 64.5
+  previous_composite: 64.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 9
+      marker_coverage: 25.0
+      total: 4
     mcp: derived
     skills: derived
   regulatory:
@@ -725,8 +732,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

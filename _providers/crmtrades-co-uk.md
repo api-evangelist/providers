@@ -31,6 +31,11 @@ apis:
   slug: crmtrades-co-uk-mcp-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/crmtrades-co-uk/capabilities/crmtrades-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/crmtrades-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/crmtrades-co-uk/agentic-access/crmtrades-co-uk-agentic-access.yml
   title: ''
@@ -145,8 +150,8 @@ overview: 'CRM for Trades publishes 1 API contract, indexed on the [APIs.io](htt
   The CRM for Trades catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CRM for Trades'' developer surface includes authentication and 19 more developer resources.'
-random_paper: 7
+  CRM for Trades'' developer surface includes authentication and 20 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 89

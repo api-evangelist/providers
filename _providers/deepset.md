@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.6
-  scored_at: '2026-11-28'
+  score: 53.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.cloud.deepset.ai
@@ -206,6 +208,11 @@ apis:
   slug: deepset-workspace-api
 artifact_total: 35
 common:
+- group: other
+  href: https://artifacts.apis.io/deepset/capabilities/deepset-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/deepset-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/deepset/well-known/deepset-www-security.txt
   title: ''
@@ -359,7 +366,7 @@ network: true
 overview: 'Deepset publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including API Token API, Custom Components API, Datasets API, and 29 more. Tagged areas include Company, Artificial Intelligence, Natural Language Processing, Open Source, and Enterprise.
 
 
-  Deepset''s developer surface includes CLI, changelog, pricing, documentation, API reference, getting-started guide, engineering blog, and 24 more developer resources.'
+  Deepset''s developer surface includes CLI, changelog, pricing, documentation, API reference, getting-started guide, engineering blog, and 25 more developer resources.'
 plans:
 - name: Deepset Plans Pricing
   plan_count: 2
@@ -367,7 +374,7 @@ plans:
 random_paper: 18
 score:
   band: developing
-  composite: 49.4
+  composite: 49.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -382,22 +389,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.87
+    base: 49.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.44
+    uncapped: 49.72
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 62.5
-    developer_ergonomics: 38.1
+    developer_ergonomics: 39.5
     discoverability: 85.7
     operational_transparency: 42.9
   jurisdiction:
@@ -419,8 +426,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -34,8 +35,9 @@ agent_readiness:
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: verified
+    openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.9
-  scored_at: '2026-11-28'
+  score: 42.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 243
   human_in_the_loop: 5
@@ -155,7 +157,82 @@ apis:
   description: Operations related to API key management
   name: Antfly API Key API
   slug: antfly-api-key-api
-artifact_total: 100
+- baseURL: https://api.antfly.io
+  baseurl_source: declared
+  description: The Chat Completions API from Antfly, for chat completions.
+  name: Antfly Chat Completions API
+  slug: antfly-chat-completions-api
+- baseURL: https://api.antfly.io
+  baseurl_source: declared
+  description: The Chunk API from Antfly, for chunk.
+  name: Antfly Chunk API
+  slug: antfly-chunk-api
+- baseURL: https://api.antfly.io
+  baseurl_source: declared
+  description: The Db API from Antfly, for db.
+  name: Antfly Db API
+  slug: antfly-db-api
+- baseURL: https://api.antfly.io
+  baseurl_source: declared
+  description: The Decisions API from Antfly, for decisions.
+  name: Antfly Decisions API
+  slug: antfly-decisions-api
+- baseURL: https://api.antfly.io
+  baseurl_source: declared
+  description: The Dictate API from Antfly, for dictate.
+  name: Antfly Dictate API
+  slug: antfly-dictate-api
+- baseURL: https://api.antfly.io
+  baseurl_source: declared
+  description: The Embed API from Antfly, for embed.
+  name: Antfly Embed API
+  slug: antfly-embed-api
+- baseURL: https://api.antfly.io
+  baseurl_source: declared
+  description: The Extract API from Antfly, for extract.
+  name: Antfly Extract API
+  slug: antfly-extract-api
+- baseURL: https://api.antfly.io
+  baseurl_source: declared
+  description: The Generate API from Antfly, for generate.
+  name: Antfly Generate API
+  slug: antfly-generate-api
+- baseURL: https://api.antfly.io
+  baseurl_source: declared
+  description: The Predict API from Antfly, for predict.
+  name: Antfly Predict API
+  slug: antfly-predict-api
+- baseURL: https://api.antfly.io
+  baseurl_source: declared
+  description: The Predictors API from Antfly, for predictors.
+  name: Antfly Predictors API
+  slug: antfly-predictors-api
+- baseURL: https://api.antfly.io
+  baseurl_source: declared
+  description: The Read API from Antfly, for read.
+  name: Antfly Read API
+  slug: antfly-read-api
+- baseURL: https://api.antfly.io
+  baseurl_source: declared
+  description: The Rerank API from Antfly, for rerank.
+  name: Antfly Rerank API
+  slug: antfly-rerank-api
+- baseURL: https://api.antfly.io
+  baseurl_source: declared
+  description: The Rewrite API from Antfly, for rewrite.
+  name: Antfly Rewrite API
+  slug: antfly-rewrite-api
+- baseURL: https://api.antfly.io
+  baseurl_source: declared
+  description: The Transcribe API from Antfly, for transcribe.
+  name: Antfly Transcribe API
+  slug: antfly-transcribe-api
+- baseURL: https://api.antfly.io
+  baseurl_source: declared
+  description: The Transcription API from Antfly, for transcription.
+  name: Antfly Transcription API
+  slug: antfly-transcription-api
+artifact_total: 115
 asyncapis:
 - description: ''
   name: Antfly Webhooks
@@ -325,6 +402,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/antfly-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/antflydb/antfly-skills
 created: '2026-10-29'
 description: Antfly provides a self‑learning retrieval engine for AI agents, enabling hybrid search over user‑owned data sources such as PostgreSQL, S3, and file systems. It offers built‑in vector embeddings, reranking, multimodal support (text, images, audio, video), and a knowledge graph, all running locally or in the Antfly Cloud. The platform is open‑source, free for self‑hosted use, and includes managed growth and enterprise plans with RBAC, SSO, autoscaling, and unlimited queries.
 finops:
@@ -563,18 +644,18 @@ modified: '2026-10-29'
 name: Antfly
 nav: Providers
 network: true
-overview: 'Antfly publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including AI API, Cluster Management API, Data Operations API, and 17 more. Tagged areas include Artificial Intelligence, Search, Retrieval, Vectors, and Hybrid.
+overview: 'Antfly publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including AI API, Cluster Management API, Data Operations API, and 32 more. Tagged areas include Artificial Intelligence, Search, Retrieval, Vectors, and Hybrid.
 
 
   The Antfly catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Antfly''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 28 more developer resources.'
+  Antfly''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 29 more developer resources.'
 plans:
 - name: Antfly Plans Pricing
   plan_count: 3
   slug: antfly-plans-pricing
-random_paper: 4
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -590,7 +671,7 @@ rules:
   slug: antfly-rules
 score:
   band: developing
-  composite: 52.4
+  composite: 51.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -605,9 +686,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 51.63
+    base: 50.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.36
+    uncapped: 51.18
   coverage:
     artifact_dirs: 37
     catalog_earned: 77.8
@@ -615,15 +696,15 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -1.2
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 52.2
-    developer_ergonomics: 56.4
+    contract_quality: 48.5
+    developer_ergonomics: 55.1
     discoverability: 67.9
     operational_transparency: 26.2
-  previous_composite: 51.1
+  previous_composite: 52.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -640,8 +721,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

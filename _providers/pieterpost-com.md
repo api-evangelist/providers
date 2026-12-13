@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,13 +43,13 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 35.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'pieterpost-com API as documented publicly: 6 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: pieterpost-com API
   slug: pieterpost-com-api
-artifact_total: 19
+artifact_total: 18
 common:
 - group: agent
   href: https://artifacts.apis.io/pieterpost-com/mcp/pieterpost-com-hosted-mcp.yml
@@ -199,6 +201,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/pieterpost-com-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://pieterpost.com/.well-known/agent-skills/index.json
 created: '2026-10-30'
 description: PieterPost provides an online service that enables users to compose letters and postcards in a web interface or upload PDF/image files, then have them printed, stamped, and mailed through postal partners. The platform handles address entry, bulk mailing, and offers API endpoints for creating orders, adding test credits, checking order status, and managing address books, eliminating the need for physical stamps or visits to a post office. It serves both personal and business communications, supporting international delivery and offering features such as registered mail, tracking, and secure handling of content.
 image: https://pieterpost.com/svgs/pieterpost_stamp.svg
@@ -237,7 +243,7 @@ overview: 'pieterpost-com is listed with 1 API on the [APIs.io](https://apis.io/
   The pieterpost-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  pieterpost-com''s developer surface includes changelog, authentication, signup flow, documentation, API reference, getting-started guide, support, and 25 more developer resources.'
+  pieterpost-com''s developer surface includes changelog, authentication, signup flow, documentation, API reference, getting-started guide, support, and 26 more developer resources.'
 plans:
 - name: pieterpost-com Plans Pricing
   plan_count: 0
@@ -256,25 +262,20 @@ rules:
     info: 1
     warn: 1
   slug: pieterpost-com-rules
-scopes:
-- name: pieterpost-com Scopes
-  scope_count: 0
-  slug: pieterpost-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 42.2
+  composite: 40.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 30.4
       weight: 0.15
-    base: 38.41
+    base: 38.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.18
+    uncapped: 40.47
   coverage:
     artifact_dirs: 30
     catalog_earned: 57.8
@@ -282,12 +283,12 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 38.3
     contract_governance: 22.0
     contract_quality: 27.4
-    developer_ergonomics: 51.7
+    developer_ergonomics: 50.5
     discoverability: 78.3
     operational_transparency: 23.8
   needs_work:
@@ -311,9 +312,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

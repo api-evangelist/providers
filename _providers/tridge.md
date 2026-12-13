@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Tridge advertises a commercial API for integrating its global agri-food price and trade data into a customer's own systems ("the most comprehensive and powerful API to allow you to integrate our globa
@@ -165,7 +167,7 @@ plans:
 - name: Tridge Plans Pricing
   plan_count: 0
   slug: tridge-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Tridge Rate Limits
@@ -181,9 +183,9 @@ score:
       mean: 20.6
       score: 17.2
       weight: 0.15
-    base: 20.45
+    base: 20.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.94
+    uncapped: 19.86
   coverage:
     artifact_dirs: 16
     catalog_earned: 32.0
@@ -196,7 +198,7 @@ score:
     access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 64.3
     operational_transparency: 0.0
   jurisdiction:
@@ -212,8 +214,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 17.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

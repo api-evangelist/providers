@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.8
-  scored_at: '2026-11-28'
+  score: 15.4
+  scored_at: '2026-12-12'
 api_count: 5
 apis:
 - description: Mocko provides a dynamic HTTP mocking tool with a developer portal at https://mocko.dev/docs/.
@@ -206,7 +208,7 @@ overview: 'Mocko is listed with 5 APIs on the [APIs.io](https://apis.io/) networ
 
 
   Mocko''s developer surface includes CLI, authentication, API reference, getting-started guide, documentation, and 10 more developer resources.'
-random_paper: 17
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -222,7 +224,7 @@ rules:
   slug: mocko-rules
 score:
   band: emerging
-  composite: 25.6
+  composite: 25.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -231,9 +233,9 @@ score:
       mean: 15.1
       score: 10.8
       weight: 0.15
-    base: 26.27
+    base: 26.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.63
+    uncapped: 25.87
   coverage:
     artifact_dirs: 20
     catalog_earned: 60.8
@@ -241,12 +243,12 @@ score:
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 28.6
-    developer_ergonomics: 47.6
+    developer_ergonomics: 48.8
     discoverability: 69.6
     operational_transparency: 0.0
   previous_composite: 25.6
@@ -264,8 +266,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

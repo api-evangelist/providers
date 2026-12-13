@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.3
-  scored_at: '2026-11-28'
+  score: 15.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Video-to-API service providing video/audio retrieval and metadata.
@@ -160,6 +162,10 @@ common:
   title: ''
   type: Support
   url: https://www.huntapi.com/contact
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/huntapi/skills
 created: '2026-11-10'
 description: HuntAPI provides a Video-to-API service that lets developers retrieve video and audio files along with rich metadata from major video platforms via a single unified API. The platform offers fast processing, unlimited bandwidth, credit‑based pricing, and enterprise‑grade reliability with 99.9% uptime. It includes features such as batch downloads, format conversion, and detailed content information, targeting use‑cases like content aggregation, AI training data, social media monitoring, and digital signage. Documentation, SDKs, and a developer dashboard are available to help integrate the service quickly.
 layout: provider
@@ -170,15 +176,15 @@ network: true
 overview: 'HuntAPI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Video API, Content Aggregation, AI Training, Social Media Monitoring, and Digital Signage.
 
 
-  HuntAPI''s developer surface includes authentication, API reference, documentation, getting-started guide, pricing, engineering blog, support, and 17 more developer resources.'
+  HuntAPI''s developer surface includes authentication, API reference, documentation, getting-started guide, pricing, engineering blog, support, and 18 more developer resources.'
 plans:
 - name: HuntAPI Plans Pricing
   plan_count: 4
   slug: huntapi-com-plans-pricing
-random_paper: 7
+random_paper: 5
 score:
   band: thin
-  composite: 36.1
+  composite: 35.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -187,22 +193,22 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 35.53
+    base: 35.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.06
+    uncapped: 35.74
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 47.0
     catalog_earned_first_party: 12.0
     catalog_gap: 68.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 61.7
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 69.6
     operational_transparency: 19.0
   needs_work:
@@ -222,13 +228,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/huntapi-com/huntapi-com-2026-12-08T215453.png
 security:
 - kind: authentication
   name: HuntAPI Authentication

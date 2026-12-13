@@ -4,6 +4,6 @@ layout: provider
 name: certificate-enrolment-protocols
 nav: Providers
 network: true
-random_paper: 24
+random_paper: 2
 slug: certificate-enrolment-protocols
 ---

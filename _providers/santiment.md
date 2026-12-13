@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-28'
+  score: 30.9
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: 'The primary Santiment GraphQL API giving developers programmatic access to on-chain metrics, social sentiment, developer activity, and price data for 2,800+ crypto assets. Supports timeseries queries '
@@ -123,6 +125,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/santiment-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/santiment/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/santiment/llm_agent
 created: '2026-06-14'
 description: Santiment is a crypto market intelligence platform providing REST and GraphQL APIs for accessing on-chain metrics, social sentiment data, developer activity, and blockchain analytics signals. SanAPI covers 2,800+ crypto assets across 14 blockchain networks and offers more than 1,000 metrics including daily active addresses, MVRV ratio, social sentiment scores, Twitter follower counts, trending topics, developer commit activity, and labeled address intelligence spanning 75+ million Ethereum addresses and 65+ million Bitcoin addresses. Data is available via a GraphQL endpoint, a Python SDK (sanpy), S3 parquet exports, and a Google Sheets plugin.
 graphqls:
@@ -150,11 +160,11 @@ overview: 'Santiment is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The Santiment catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Santiment''s developer surface includes developer portal, pricing, status page, engineering blog, authentication, and 12 more developer resources.'
-random_paper: 17
+  Santiment''s developer surface includes developer portal, pricing, status page, engineering blog, authentication, and 14 more developer resources.'
+random_paper: 27
 score:
   band: thin
-  composite: 28.8
+  composite: 29.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -164,13 +174,13 @@ score:
       score: 14.7
       weight: 0.15
     - against: base
-      contribution: -3.21
+      contribution: -3.32
       facet: open_source
       score: 0.0
       weight: 0.1
-    base: 32.07
+    base: 33.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.8
+    uncapped: 29.79
   coverage:
     artifact_dirs: 16
     catalog_earned: 42.0
@@ -178,12 +188,12 @@ score:
     catalog_gap: 73.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 46.3
-    developer_ergonomics: 33.3
+    developer_ergonomics: 38.8
     discoverability: 75.0
     operational_transparency: 9.5
   open_source:
@@ -198,8 +208,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

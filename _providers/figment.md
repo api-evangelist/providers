@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.7
-  scored_at: '2026-11-28'
+  score: 39.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 80
   human_in_the_loop: 1
@@ -60,121 +62,460 @@ apis:
   baseurl_source: declared
   description: The Addresses API from Figment — 1 operation(s) for addresses.
   name: Figment Addresses API
+  phrasing_intents:
+  - id: tracked-address-create
+    intent: Track an account address for fees
+    question: How do I start tracking an account address for fee calculations?
+  phrasing_ops: 1
   slug: figment-addresses-api
 - baseURL: https://api.figment.io
   baseurl_source: declared
   description: The Aptos API from Figment — 1 operation(s) for aptos.
   name: Figment Aptos API
+  phrasing_intents:
+  - id: aptos-stake
+    intent: Get a staking transaction
+    question: How do I get the transaction for staking APT on Aptos?
+  phrasing_ops: 1
   slug: figment-aptos-api
 - baseURL: https://api.figment.io
   baseurl_source: declared
   description: The Avalanche API from Figment — 5 operation(s) for avalanche.
   name: Figment Avalanche API
+  phrasing_intents:
+  - id: broadcast-avalanche-tx
+    intent: Broadcast an Avalanche transaction
+    question: How do I send a signed Avalanche transaction to the network?
+  - id: build-avalanche-delegate-tx
+    intent: Delegate AVAX to a validator
+    question: How do I stake AVAX on a validator for a set period?
+  - id: build-avalanche-export-tx
+    intent: Export AVAX from C-Chain to P-Chain
+    question: How do I move AVAX from the C-Chain to the P-Chain?
+  - id: build-avalanche-import-tx
+    intent: Build an Avalanche C-chain import transaction
+    question: How do I move a native token from the P-Chain to the C-Chain?
+  - id: build-avalanche-self-bond-tx
+    intent: Self-bond AVAX to a validator
+    question: How do I stake my own AVAX on a validator I run?
+  phrasing_ops: 5
   slug: figment-avalanche-api
 - baseURL: https://api.figment.io
   baseurl_source: declared
   description: The Blockfrost Projects API from Figment — 2 operation(s) for blockfrost projects.
   name: Figment Blockfrost Projects API
+  phrasing_intents:
+  - id: get-blockfrost-projects
+    intent: List Blockfrost projects
+    question: Which projects are registered with Blockfrost?
+  - id: add-blockfrost-project
+    intent: Add a project to Blockfrost
+    question: How do I register a new project with Blockfrost?
+  - id: remove-blockfrost-projects
+    intent: Remove a Blockfrost project
+    question: How do I unregister a project from Blockfrost?
+  phrasing_ops: 3
   slug: figment-blockfrost-projects-api
 - baseURL: https://api.figment.io
   baseurl_source: declared
   description: The Cardano API from Figment — 12 operation(s) for cardano.
   name: Figment Cardano API
+  phrasing_intents:
+  - id: cardano-broadcast-fireblocks-transaction
+    intent: Broadcast a Fireblocks-signed Cardano transaction
+    question: How do I broadcast a Cardano transaction that Fireblocks signed?
+  - id: cardano-broadcast-transaction
+    intent: Broadcast a signed Cardano transaction
+    question: How do I broadcast a Cardano transaction that already has a signature?
+  - id: cardano-epoch
+    intent: Get a Cardano epoch
+    question: What is the current Cardano epoch number?
+  - id: cardano-pools
+    intent: List Cardano stake pools
+    question: Which stake pools are available on Cardano?
+  - id: cardano-rewards-withdrawals
+    intent: Get Cardano rewards withdrawals
+    question: Has my stake rewards withdrawal been processed?
+  - id: cardano-delegate
+    intent: Delegate stake to a pool
+    question: How do I delegate my stake to a stake pool?
+  - id: cardano-transfer
+    intent: Send ADA from one address to another
+    question: How do I send ADA from my wallet to someone else?
+  - id: cardano-transfers
+    intent: List Cardano transfers
+    question: What Cardano transfers have been made on my account?
+  phrasing_ops: 12
   slug: figment-cardano-api
 - baseURL: https://api.figment.io
   baseurl_source: declared
   description: The Cosmos API from Figment — 6 operation(s) for cosmos.
   name: Figment Cosmos API
+  phrasing_intents:
+  - id: broadcast-cosmos-tx
+    intent: Broadcast a signed Cosmos transaction
+    question: How do I submit a signed Cosmos transaction to a network?
+  - id: createCosmosClaimRewardsTransaction
+    intent: Claim staking rewards
+    question: How do I claim rewards from my delegations?
+  - id: createCosmosDelegateTransaction
+    intent: Delegate tokens to a validator
+    question: How do I stake my tokens with a validator?
+  - id: createCosmosTransferTransaction
+    intent: Transfer tokens between accounts
+    question: How do I send tokens from one Cosmos account to another?
+  - id: createCosmosUndelegateTransaction
+    intent: Undelegate tokens from a validator
+    question: How do I withdraw staked tokens from a validator?
+  - id: atom-rewards
+    intent: Get ATOM rewards for delegators
+    question: How much ATOM reward has each delegator earned?
+  phrasing_ops: 6
   slug: figment-cosmos-api
 - baseURL: https://api.figment.io
   baseurl_source: declared
   description: The Ethereum API from Figment — 20 operation(s) for ethereum.
   name: Figment Ethereum API
+  phrasing_intents:
+  - id: create-validators
+    intent: Create new Ethereum validators
+    question: How do I create new Ethereum validators with Figment?
+  - id: get-validators
+    intent: List Ethereum validators
+    question: Which validators are active on a network?
+  - id: broadcast-staking-tx
+    intent: Broadcast a staking transaction
+    question: How do I broadcast a staking transaction?
+  - id: ethereum-validators-summary
+    intent: Summarize Ethereum validators
+    question: What is the validator status summary for a network?
+  - id: ethereum-activity
+    intent: List Ethereum staking activity
+    question: What staking activity has my organization had?
+  - id: eth-rewards
+    intent: Get Ethereum validator rewards
+    question: How much reward did my validators earn?
+  - id: eth-withdrawals
+    intent: Get Ethereum validator withdrawals
+    question: How much has my validator withdrawn?
+  - id: exit-validators
+    intent: Exit validators
+    question: How do I exit validators?
+  phrasing_ops: 21
   slug: figment-ethereum-api
 - baseURL: https://api.figment.io
   baseurl_source: declared
   description: The NEAR API from Figment — 6 operation(s) for near.
   name: Figment NEAR API
+  phrasing_intents:
+  - id: near-rewards
+    intent: Get NEAR staking rewards for delegators
+    question: How much NEAR did my delegator accounts earn in staking rewards between two epochs?
+  - id: near-broadcast-tx
+    intent: Broadcast a NEAR transaction
+    question: How do I send a NEAR transaction to the network?
+  - id: near-delegate
+    intent: Delegate NEAR to a validator
+    question: How do I stake my NEAR by delegating it to a validator?
+  - id: near-get-stakes
+    intent: List NEAR stakes on a network
+    question: Which validators am I staking my NEAR on?
+  - id: near-undelegate
+    intent: Undelegate NEAR from a validator
+    question: How do I withdraw staked NEAR from a validator?
+  - id: near-withdraw
+    intent: Withdraw unstaked NEAR from a validator
+    question: How can I withdraw NEAR I previously unstaked from a validator?
+  phrasing_ops: 6
   slug: figment-near-api
 - baseURL: https://api.figment.io
   baseurl_source: declared
   description: The Osmosis API from Figment — 3 operation(s) for osmosis.
   name: Figment Osmosis API
+  phrasing_intents:
+  - id: broadcast-osmosis-tx
+    intent: Broadcast an Osmosis transaction
+    question: How do I send a signed Osmosis transaction to the network?
+  - id: createOsmosisDelegateTransaction
+    intent: Delegate Osmosis tokens to a validator
+    question: How do I stake Osmosis tokens on a validator?
+  - id: createOsmosisUndelegateTransaction
+    intent: Undelegate Osmosis tokens from a validator
+    question: How do I withdraw staked Osmosis tokens from a validator?
+  phrasing_ops: 3
   slug: figment-osmosis-api
 - baseURL: https://api.figment.io
   baseurl_source: declared
   description: The Partners - Ethereum API from Figment — 1 operation(s) for partners - ethereum.
   name: Figment Partners - Ethereum API
+  phrasing_intents:
+  - id: partner_ethereum_validators
+    intent: List Ethereum validators
+    question: Which Ethereum validators are on my partner account?
+  phrasing_ops: 1
   slug: figment-partners-ethereum-api
 - baseURL: https://api.figment.io
   baseurl_source: declared
   description: The Polkadot API from Figment — 4 operation(s) for polkadot.
   name: Figment Polkadot API
+  phrasing_intents:
+  - id: polkadot-rewards
+    intent: Get Polkadot rewards for stash accounts
+    question: How much DOT did my stash accounts earn over a time range?
+  - id: polkadot-add-nomination-proxy
+    intent: Add a proxy for a nominator
+    question: How do I set up a proxy so my controller can nominate for me?
+  - id: polkadot-revoke-nomination-proxy
+    intent: Revoke a nomination proxy
+    question: How do I remove a proxy so my controller can no longer nominate for me?
+  - id: polkadot-rewards-rates
+    intent: Get Polkadot reward rates
+    question: What is the current Polkadot reward rate?
+  phrasing_ops: 4
   slug: figment-polkadot-api
 - baseURL: https://api.figment.io
   baseurl_source: declared
   description: The Polygon API from Figment — 1 operation(s) for polygon.
   name: Figment Polygon API
+  phrasing_intents:
+  - id: matic-rewards
+    intent: Claim MATIC rewards for delegators
+    question: How do I claim MATIC rewards for my delegators?
+  phrasing_ops: 1
   slug: figment-polygon-api
 - baseURL: https://api.figment.io
   baseurl_source: declared
   description: The Portfolio API from Figment — 1 operation(s) for portfolio.
   name: Figment Portfolio API
+  phrasing_intents:
+  - id: portfolio
+    intent: Get my portfolio
+    question: What is in my portfolio?
+  phrasing_ops: 1
   slug: figment-portfolio-api
 - baseURL: https://api.figment.io
   baseurl_source: declared
   description: The Rewards API from Figment — 6 operation(s) for rewards.
   name: Figment Rewards API
+  phrasing_intents:
+  - id: get-ethereum-net-rewards
+    intent: Get net staking rewards for Ethereum
+    question: How much net staking reward did I earn on Ethereum between two dates?
+  - id: get-injective-rewards
+    intent: Get Injective rewards for a period
+    question: How much Injective reward did I earn between two dates?
+  - id: get-sui-rewards
+    intent: Get Sui staking rewards for a period
+    question: How much Sui staking reward did I earn between two dates?
+  - id: get-avalanche-rewards
+    intent: Get Avalanche staking rewards for a period
+    question: How much Avalanche staking reward did I earn between two dates?
+  - id: get-sui-rewards-rates
+    intent: Get Sui staking reward rates
+    question: What is the current Sui staking reward rate?
+  - id: get-cardano-rewards-rates
+    intent: Get Cardano staking reward rates
+    question: What is the current Cardano staking reward rate?
+  phrasing_ops: 6
   slug: figment-rewards-api
 - baseURL: https://api.figment.io
   baseurl_source: declared
   description: The Solana API from Figment — 12 operation(s) for solana.
   name: Figment Solana API
+  phrasing_intents:
+  - id: solana-stake
+    intent: Stake SOL into a validator
+    question: How do I stake my SOL into a validator?
+  - id: solana-broadcast
+    intent: Broadcast a Solana transaction
+    question: How do I send a raw transaction to the Solana network?
+  - id: solana-undelegate
+    intent: Undelegate a staked account
+    question: How do I undelegate a staked account from its validator?
+  - id: solana-withdraw
+    intent: Withdraw staked SOL
+    question: How do I withdraw SOL from a staked account?
+  - id: solana-stakes
+    intent: List staked accounts
+    question: Which stake accounts does my organization hold?
+  - id: sol-rewards
+    intent: Get staking rewards
+    question: How much staking reward am I earning?
+  - id: sol-rewards-rates
+    intent: Get staking reward rates
+    question: What is the current staking reward rate?
+  - id: solana-allocated-rewards
+    intent: Calculate allocated staking rewards
+    question: How much staking reward did I earn over a date range?
+  phrasing_ops: 12
   slug: figment-solana-api
 - baseURL: https://api.figment.io
   baseurl_source: declared
   description: The Stablecoins API from Figment — 6 operation(s) for stablecoins.
   name: Figment Stablecoins API
+  phrasing_intents:
+  - id: opentrade-approve-tx
+    intent: Approve a vault deposit
+    question: How do I approve a USDC deposit into an Opentrade vault?
+  - id: opentrade-get-address-balance
+    intent: Get a depositor's vault balance
+    question: How much USDC does a depositor hold in a vault?
+  - id: opentrade-deposit-tx
+    intent: Deposit USDC into a vault
+    question: How do I deposit USDC into an Opentrade vault?
+  - id: opentrade-redeem-tx
+    intent: Redeem vault shares for USDC
+    question: How do I redeem vault shares back into USDC?
+  - id: get-opentrade-rewards
+    intent: Get Opentrade rewards for a period
+    question: How much Opentrade yield did I earn between two dates?
+  - id: opentrade-apr
+    intent: Get a vault's annual percentage rate
+    question: What is the current APR of an Opentrade vault?
+  phrasing_ops: 6
   slug: figment-stablecoins-api
 - baseURL: https://api.figment.io
   baseurl_source: declared
   description: The Staking Flows API from Figment — 3 operation(s) for staking flows.
   name: Figment Staking Flows API
+  phrasing_intents:
+  - id: create-flow
+    intent: Start a new staking flow
+    question: How do I start a new staking flow?
+  - id: get-flows
+    intent: List staking flows
+    question: Which staking flows are available?
+  - id: get-flow
+    intent: Get a staking flow
+    question: What are the details of one staking flow?
+  - id: flow-next
+    intent: Advance a staking flow
+    question: How do I move a staking flow to its next step?
+  phrasing_ops: 4
   slug: figment-staking-flows-api
 - baseURL: https://api.figment.io
   baseurl_source: declared
   description: The Statements API from Figment — 1 operation(s) for statements.
   name: Figment Statements API
+  phrasing_intents:
+  - id: get-statements
+    intent: Get a month's statements
+    question: How do I pull the statements for a given month?
+  phrasing_ops: 1
   slug: figment-statements-api
 - baseURL: https://api.figment.io
   baseurl_source: declared
   description: The Sui API from Figment — 4 operation(s) for sui.
   name: Figment Sui API
+  phrasing_intents:
+  - id: broadcast-sui-tx
+    intent: Broadcast a signed Sui transaction
+    question: How do I send a signed Sui transaction onto the network?
+  - id: build-sui-stake-tx
+    intent: Delegate Sui to a validator
+    question: How do I stake Sui to a validator?
+  - id: sui-get-stakes
+    intent: List a delegator's Sui stakes
+    question: Which Sui stakes does a delegator hold?
+  - id: sui-withdraw-tx
+    intent: Withdraw staked Sui
+    question: How do I withdraw staked Sui from a validator?
+  phrasing_ops: 4
   slug: figment-sui-api
 - baseURL: https://api.figment.io
   baseurl_source: declared
   description: The Transactions API from Figment — 1 operation(s) for transactions.
   name: Figment Transactions API
+  phrasing_intents:
+  - id: postInjectiveTransactionsBroadcast
+    intent: Broadcast a signed transaction
+    question: How do I broadcast a signed transaction to the Injective chain?
+  phrasing_ops: 1
   slug: figment-transactions-api
 - baseURL: https://api.figment.io
   baseurl_source: declared
   description: The Validators API from Figment — 1 operation(s) for validators.
   name: Figment Validators API
+  phrasing_intents:
+  - id: list-validators
+    intent: List validators visible to my organization
+    question: Which validators can my organization see?
+  phrasing_ops: 1
   slug: figment-validators-api
 - baseURL: https://api.figment.io
   baseurl_source: declared
   description: The Vaulta API from Figment — 5 operation(s) for vaulta.
   name: Figment Vaulta API
+  phrasing_intents:
+  - id: broadcast-vaulta-tx
+    intent: Broadcast a Vaulta staking transaction
+    question: How do I broadcast a staking transaction on Vaulta?
+  - id: vaulta-stake-tx
+    intent: Stake on Vaulta
+    question: How do I stake on Vaulta?
+  - id: vaulta-unstake-tx
+    intent: Unstake from Vaulta
+    question: How do I unstake REX from Vaulta?
+  - id: vaulta-vote-tx
+    intent: Vote on Vaulta
+    question: How do I vote on Vaulta?
+  - id: vaulta-withdraw-tx
+    intent: Withdraw from Vaulta
+    question: How do I withdraw A from Vaulta?
+  phrasing_ops: 5
   slug: figment-vaulta-api
 - baseURL: https://api.figment.io
   baseurl_source: declared
   description: The Vaults API from Figment — 19 operation(s) for vaults.
   name: Figment Vaults API
+  phrasing_intents:
+  - id: create-vault-transactions
+    intent: Create a validator vault
+    question: How do I create a new validator vault on a network?
+  - id: set-region
+    intent: Provision validators in a region
+    question: How do I move the validators of an existing vault into a different region?
+  - id: configure-figment-vault
+    intent: Configure a Figment validator vault
+    question: How do I configure a Figment validator vault for a network?
+  - id: update-allowlist-transactions
+    intent: Update a validator vault's allowlist
+    question: How do I add or remove validator addresses from a vault's allowlist?
+  - id: deposit-transactions
+    intent: Deposit ETH into a validator vault
+    question: How do I deposit ETH into a validator vault?
+  - id: create-withdraw-transactions
+    intent: Withdraw ETH from a validator vault
+    question: How do I withdraw ETH from a validator vault?
+  - id: create-claim-withdrawal-transactions
+    intent: Claim a validator vault withdrawal
+    question: How do I claim an exit queue withdrawal from a validator vault?
+  - id: show-allowlist
+    intent: List a validator vault's allowlist
+    question: Which validator addresses are on a vault's allowlist?
+  phrasing_ops: 19
   slug: figment-vaults-api
 - baseURL: https://api.figment.io
   baseurl_source: declared
   description: The x402 API from Figment — 5 operation(s) for x402.
   name: Figment X402 API
+  phrasing_intents:
+  - id: getX402Supported
+    intent: Check which X402 features are supported
+    question: Which X402 protocol features does this facilitator support?
+  - id: postX402Verify
+    intent: Verify an X402 payment envelope
+    question: How do I validate an X402 payment envelope before settling it?
+  - id: postX402Settle
+    intent: Settle an X402 payment
+    question: How do I settle an X402 payment once it's verified?
+  - id: getX402PartnerAnalytics
+    intent: Get partner settlement analytics
+    question: How many settlements has my partner organization done on a network?
+  - id: getX402SettlementReports
+    intent: Get daily settlement reports
+    question: What payments settled on my organization each day?
+  phrasing_ops: 5
   slug: figment-x402-api
 artifact_total: 62
 collections:
@@ -485,7 +826,7 @@ rules:
   slug: figment-rules
 score:
   band: developing
-  composite: 51.0
+  composite: 51.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -500,9 +841,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.69
+    base: 49.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.02
+    uncapped: 51.37
   coverage:
     artifact_dirs: 33
     catalog_earned: 49.5
@@ -510,14 +851,14 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 44.7
     contract_governance: 31.8
     contract_quality: 49.4
-    developer_ergonomics: 54.2
+    developer_ergonomics: 52.9
     discoverability: 71.7
-    operational_transparency: 42.9
+    operational_transparency: 47.6
   previous_composite: 51.0
   provenance:
     agentic_access: derived
@@ -535,8 +876,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 8.0
-  scored_at: '2026-11-28'
+  score: 11.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -161,6 +163,10 @@ common:
   title: ''
   type: Sandbox
   url: https://loomdesk.trade/playground
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/loomdesk-hq/mcp
 created: '2026-11-17'
 description: LoomDesk Trade provides liquidity solutions for tokenized stocks on the Robinhood Chain. It operates a marketplace where users can swap, create hooks, weave cross‑chain assets, and access leaderboards and playground tools. The platform offers real‑time price streams, token ladders, and analytics, targeting traders and developers building on the Robinhood blockchain ecosystem.
 image: https://loomdesk.trade/opengraph-image.png?opengraph-image.1oh-2y3co2_zj.png
@@ -184,8 +190,8 @@ overview: 'LoomDesk Trade is listed with 1 API on the [APIs.io](https://apis.io/
   The LoomDesk Trade catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  LoomDesk Trade''s developer surface includes API reference, documentation, engineering blog, sandbox, and 19 more developer resources.'
-random_paper: 5
+  LoomDesk Trade''s developer surface includes API reference, documentation, engineering blog, sandbox, and 20 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 66
@@ -200,8 +206,8 @@ rules:
     warn: 1
   slug: loomdesk-trade-rules
 score:
-  band: emerging
-  composite: 26.0
+  band: thin
+  composite: 27.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -210,22 +216,22 @@ score:
       mean: 20.6
       score: 23.1
       weight: 0.15
-    base: 25.61
+    base: 26.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.99
+    uncapped: 27.09
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 50.8
     catalog_earned_first_party: 0.0
     catalog_gap: 64.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 12.7
-    developer_ergonomics: 33.3
+    developer_ergonomics: 38.8
     discoverability: 85.0
     operational_transparency: 9.5
   needs_work:
@@ -245,13 +251,14 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/loomdesk-trade/loomdesk-trade-2026-12-08T225307.png
 security:
 - kind: domain-security
   name: LoomDesk Trade Domain Security

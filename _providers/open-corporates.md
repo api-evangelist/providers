@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 13.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: REST API providing access to the world's largest open database of companies. Search and retrieve company registration data, officer information, corporate filings, and jurisdiction data across more th
@@ -128,7 +130,7 @@ plans:
 - name: OpenCorporates Plans Pricing
   plan_count: 6
   slug: open-corporates-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 9
   name: OpenCorporates Rate Limits
@@ -144,9 +146,9 @@ score:
       mean: 13.3
       score: 0.0
       weight: 0.15
-    base: 22.21
+    base: 22.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.22
+    uncapped: 20.16
   coverage:
     artifact_dirs: 10
     catalog_earned: 43.0
@@ -159,7 +161,7 @@ score:
     access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 28.6
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 66.1
     operational_transparency: 23.8
   previous_composite: 20.2
@@ -170,8 +172,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

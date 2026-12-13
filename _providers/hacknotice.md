@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-28'
+  score: 33.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Remote Model Context Protocol server operated by HackNotice, speaking JSON-RPC 2.0 over Streamable HTTP at https://mcp.hacknotice.com:13330/mcp. It publishes 80 tools across third-party, first-party, '
@@ -53,41 +55,246 @@ apis:
   baseurl_source: declared
   description: Cross-service alert retrieval.
   name: HackNotice Alerts API
+  phrasing_intents:
+  - id: postReadFirstPartyAlertsPage
+    intent: List first-party domain breach alerts
+    question: Does my company have any first-party credential alerts on its own domains?
+  - id: postReadEndUserAlertsPage
+    intent: Read end-user breach alerts
+    question: Has a specific email appeared in any credential leaks?
+  - id: postReadThirdPartyAlertsPage
+    intent: List third-party vendor breach alerts
+    question: Which of my third-party vendors have had breaches?
+  - id: postSearchResearchPhraseFilenameAlertsPage
+    intent: Search dark-web research by phrase and filename
+    question: Did a leaked file with a particular name show up on a dark-web site?
+  - id: postSearchResearchWordPoolAlertsPage
+    intent: Search dark-web research by word pool
+    question: Can I search several words together and get research alerts matching enough of them?
+  - id: postSearchResearchPhraseAlertsPage
+    intent: Search dark-web research by a single phrase
+    question: Can I search dark-web research for one specific phrase?
+  - id: getListSavedSearchesByProductKey
+    intent: List saved research searches
+    question: What saved research searches exist for my product line?
+  phrasing_ops: 7
   slug: hacknotice-alerts-api
 - baseURL: https://extensionapi.hacknotice.com
   baseurl_source: declared
   description: Authentication, leak/leakfile search, customer records, metrics, habits, downloads, utilities and item notes shared by every business account.
   name: HackNotice All Business Accounts API
+  phrasing_intents:
+  - id: postSignIn
+    intent: Sign in to HackNotice
+    question: How do I log in to HackNotice with my email and password?
+  - id: getSignOut
+    intent: Sign out of HackNotice
+    question: How do I log out of HackNotice on this device?
+  - id: getSignOutAllSessions
+    intent: Sign out of all sessions
+    question: How do I log out of every device at once?
+  - id: post2FaSignIn
+    intent: Sign in with 2FA
+    question: How do I log in to HackNotice using a Google Authenticator token?
+  - id: getReadADocument5
+    intent: Read a customer habits document
+    question: How do I read the habits document for a customer?
+  - id: putUpdateHabits
+    intent: Update a customer's habits
+    question: How do I update a customer's remediation habits?
+  - id: getReadADocument3
+    intent: Read a customer document
+    question: How do I read a customer document by its ID?
+  - id: postUpdateADocument
+    intent: Update a customer document
+    question: How do I update a customer's contact information?
+  phrasing_ops: 36
   slug: hacknotice-all-business-accounts-api
 - baseURL: https://extensionapi.hacknotice.com
   baseurl_source: declared
   description: Aggregate/rollup calculation endpoints for breaches, threat actors and per-service alerts.
   name: HackNotice Calc endpoints API
+  phrasing_intents:
+  - id: postBreachcalcsAggregatedates
+    intent: Aggregate breach counts by date
+    question: How many credential breaches were reported each day over a date range?
+  - id: postBreachcalcsCount
+    intent: Count breach landscape records
+    question: How many breaches are recorded in the landscape?
+  - id: postBreachcalcsListdates
+    intent: List breach landscape records by date
+    question: What breaches were reported on each day?
+  - id: postBreachcalcsPagePagenum
+    intent: Page through breach landscape records
+    question: Can I page through the breach landscape records?
+  - id: getBreachcalcsDocid
+    intent: Get one breach landscape record
+    question: How do I look up a single breach landscape record?
+  - id: postDomainalertcalcsAggregatedates
+    intent: Sum first-party credential exposure totals
+    question: How many credential dumps and data leaks have been found for my domains?
+  - id: postDomainalertcalcsCount
+    intent: Count first-party credential exposure records
+    question: How many credential exposures have been found for my domains?
+  - id: postDomainalertcalcsListdates
+    intent: List first-party credential exposure records
+    question: What credential exposures have been found for my domains?
+  phrasing_ops: 28
   slug: hacknotice-calc-endpoints-api
 - baseURL: https://extensionapi.hacknotice.com
   baseurl_source: declared
   description: Endpoints HackNotice groups as deprecated in its published collection (dark hash alerts, Teams accounts).
   name: HackNotice Deprecated API
+  phrasing_intents:
+  - id: getReadCountForAlerts3
+    intent: Count dark hash alerts
+    question: How many dark web hash alerts have been found?
+  - id: postReadCountForTerm
+    intent: Count dark hash alerts for a term
+    question: How many dark hash alerts contain a specific term?
+  - id: getReadCountForANumberOfPreviousDaysOfAlerts2
+    intent: Count dark hash alerts from previous days
+    question: How many dark hash alerts were found in the last N days?
+  - id: getReadAPageOfAlerts2
+    intent: Read a page of dark hash alerts
+    question: What dark hash alerts are on a given page?
+  - id: postAPageOfAlertsWithOptions2
+    intent: Read a page of dark hash alerts with options
+    question: Can I sort dark hash alerts by published date instead of timestamp?
+  - id: postSearchEmailWithinAlerts2
+    intent: Search for an email across dark web alerts
+    question: Can I find dark web alerts that mention a specific email address?
+  - id: getReadADocument11
+    intent: Read a dark hash alert document
+    question: How do I read the details of one dark hash alert?
+  - id: getReadADocument12
+    intent: Read an enterprise habits document
+    question: How do I read a habits document from an enterprise account?
+  phrasing_ops: 11
   slug: hacknotice-deprecated-api
 - baseURL: https://extensionapi.hacknotice.com
   baseurl_source: declared
   description: 'First-party domain monitoring: domain watchlists, domain leaks, domain alerts and downloads.'
   name: HackNotice Domain Business Accounts API
+  phrasing_intents:
+  - id: putFixDomainalertsForAListOfAlertIds
+    intent: Mark a list of domain alerts as fixed
+    question: How do I mark several domain alerts as fixed at once?
+  - id: postReadCountForAnAccount
+    intent: Count all domain alerts
+    question: How many domain alerts does my account have across all domains?
+  - id: getReadPageOfDeletedAlertsForAnAccount
+    intent: List deleted domain alerts
+    question: Which domain alerts have been deleted on my account?
+  - id: getReadAlertsLastDate
+    intent: Get the last alert date for my account
+    question: When did my account last receive a domain alert?
+  - id: getReadPageForAnAccount
+    intent: List recent domain alerts
+    question: What are the most recent domain alerts across all my domains?
+  - id: postSearchHitValue
+    intent: Search all domain alerts
+    question: Can I search every domain alert for a keyword?
+  - id: putUpdateAllAlertsForADomain
+    intent: Bulk update domain alerts
+    question: How do I bulk mark every alert on a domain as remediated?
+  - id: putUpdateAllAlertsForADomainAndAnEmail
+    intent: Bulk update a domain alert for one email
+    question: Can I bulk update a single email's alerts on a domain?
+  phrasing_ops: 34
   slug: hacknotice-domain-business-accounts-api
 - baseURL: https://extensionapi.hacknotice.com
   baseurl_source: declared
   description: 'End-user monitoring: end-user watchlists, end-user leaks and end-user alerts.'
   name: HackNotice Enduser Business Accounts API
+  phrasing_intents:
+  - id: putFixEnduseralertsForAListOfAlertIds
+    intent: Mark a list of end-user alerts as fixed
+    question: How do I mark several end-user alerts as fixed at once?
+  - id: getReadCountForAlerts2
+    intent: Count end-user alerts
+    question: How many end-user alerts do I have?
+  - id: getReadCountForANumberOfPreviousDaysOfAlerts
+    intent: Count end-user alerts from recent days
+    question: How many end-user alerts came in over the last 30 days?
+  - id: getReadAPageOfDeletedAlerts
+    intent: Read a page of deleted end-user alerts
+    question: Which end-user alerts have been deleted?
+  - id: postUpdateEnduseralertsTagsForAnEmail
+    intent: Update tags on end-user alerts for an email
+    question: How do I tag all end-user alerts for a specific email address?
+  - id: getReadLastAlertDate2
+    intent: Get the most recent end-user alert date
+    question: When was the most recent end-user alert?
+  - id: getReadAPageOfAlerts
+    intent: Read a page of end-user alerts
+    question: What end-user alerts have come in most recently?
+  - id: postSearchEmailWithinAlerts
+    intent: Search end-user alerts for an email
+    question: Which end-user alerts mention a particular email address?
+  phrasing_ops: 23
   slug: hacknotice-enduser-business-accounts-api
 - baseURL: https://extensionapi.hacknotice.com
   baseurl_source: declared
   description: Threat-research search over terms, filenames and word pools, plus saved searches.
   name: HackNotice Research Service Accounts API
+  phrasing_intents:
+  - id: postCountSearchFilenameTerm
+    intent: Count documents matching a filename term
+    question: How many documents contain a given filename term?
+  - id: postCountWordPool
+    intent: Count documents in a word pool
+    question: How many documents are in a word pool?
+  - id: postCountSearchTerm
+    intent: Count how often a word appears across sources
+    question: How many times does a given term appear in credential feeds?
+  - id: postSearchFilenameTermAndPage
+    intent: Search documents by filename term
+    question: Which documents contain a given filename term?
+  - id: postSearchWordPoolAndPage
+    intent: Search word pools with paged results
+    question: Can I search word pools for a keyword within a date range and get results one page at a time?
+  - id: postSearchTermAndPage
+    intent: Search a term across feeds
+    question: Can I search a term across credential feeds page by page?
+  - id: getTheCountOfDocuments3
+    intent: Count saved research search documents
+    question: How many saved research search documents do I have?
+  - id: postCreateADoc2
+    intent: Save a search as a document
+    question: Can I save a search as a document?
+  phrasing_ops: 14
   slug: hacknotice-research-service-accounts-api
 - baseURL: https://extensionapi.hacknotice.com
   baseurl_source: declared
   description: 'Third-party vendor monitoring: hacks, hack updates, watchlists, alerts and vendor security assessments.'
   name: HackNotice Third Party Accounts API
+  phrasing_intents:
+  - id: postGetTheCountOfDocuments2
+    intent: Count assessment data files
+    question: How many assessment data files does my customer have?
+  - id: getDownloadADoc2
+    intent: Download an assessment data file
+    question: How do I download an assessment data file I uploaded?
+  - id: postCreateADoc5
+    intent: Upload an invited assessment data file
+    question: How do I upload a file for an invited user to access in an assessment?
+  - id: postGetTheCountOfDocuments
+    intent: Count invited assessment data files
+    question: How many invited assessment data files does an assessment have?
+  - id: getDownloadADoc
+    intent: Download an invited assessment data file
+    question: Can I download the file attached to an invited assessment?
+  - id: postReadAPageOfDocuments3
+    intent: List invited assessment data files
+    question: How do I page through invited assessment data files for an assessment?
+  - id: getReadADoc6
+    intent: Get invited assessment data file metadata
+    question: How do I read the metadata of an invited assessment data file?
+  - id: deleteADoc6
+    intent: Delete an invited assessment data file
+    question: How do I delete an assessment data file an invited user uploaded?
+  phrasing_ops: 93
   slug: hacknotice-third-party-accounts-api
 artifact_total: 23
 asyncapis:
@@ -302,7 +509,7 @@ plans:
 - name: HackNotice Price Estimates
   plan_count: 0
   slug: hacknotice-price-estimates
-random_paper: 9
+random_paper: 13
 rate_limits:
 - limit_count: 1
   name: HackNotice Rate Limits
@@ -322,7 +529,7 @@ rules:
   slug: hacknotice-rules
 score:
   band: developing
-  composite: 52.7
+  composite: 53.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -337,9 +544,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.83
+    base: 53.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.65
+    uncapped: 53.29
   coverage:
     artifact_dirs: 33
     catalog_earned: 64.5
@@ -347,12 +554,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
-    access_clarity: 72.3
+    access_clarity: 76.6
     contract_governance: 18.2
     contract_quality: 61.8
-    developer_ergonomics: 49.4
+    developer_ergonomics: 48.3
     discoverability: 68.3
     operational_transparency: 31.0
   jurisdiction:
@@ -378,8 +585,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -12,13 +12,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-28'
+  score: 28.5
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Programmatic access to COROS user data for established platforms, granted after an application to COROS (api@coros.com). Per the Partner API Access page it provides multi-user OAuth 2.0 credentials, w
@@ -209,14 +211,14 @@ overview: 'COROS is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
 
 
   COROS''s developer surface includes CLI, changelog, authentication, documentation, signup flow, support, engineering blog, and 23 more developer resources.'
-random_paper: 4
+random_paper: 18
 rate_limits:
 - limit_count: 1
   name: COROS Rate Limits
   slug: coros-rate-limits
 score:
   band: thin
-  composite: 35.8
+  composite: 36.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -225,9 +227,9 @@ score:
       mean: 12.1
       score: 14.8
       weight: 0.15
-    base: 35.42
+    base: 35.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.82
+    uncapped: 36.02
   coverage:
     artifact_dirs: 23
     catalog_earned: 40.0
@@ -235,12 +237,12 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 59.5
+    developer_ergonomics: 60.5
     discoverability: 60.0
     operational_transparency: 52.4
   needs_work:
@@ -260,8 +262,8 @@ score:
     regime: Health
     regime_id: health
     score: 14.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

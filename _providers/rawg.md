@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -133,6 +135,65 @@ collections:
   name: RAWG Video Games Database API
   slug: open-rawg
 common:
+- group: design
+  href: https://artifacts.apis.io/rawg/rules/rawg-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/rawg-rules.yml
+- group: design
+  href: https://artifacts.apis.io/rawg/rules/rawg-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/rawg-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/rawg/json-ld/rawg-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/rawg-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/rawg/vocabulary/rawg-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/rawg-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/rawg/data-model/rawg-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/rawg-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/rawg/conformance/rawg-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/rawg-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/rawg/hosts/rawg-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/rawg-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/rawg/integrations/rawg-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/rawg-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/rawg/vendors/rawg-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/rawg-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/rawg/packages/rawg-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/rawg-packages.yml
+- group: build
+  href: https://artifacts.apis.io/rawg/packages/rawg-packages.yml
+  title: ''
+  type: Packages
+  url: packages/rawg-packages.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://rawg.io/login
 - group: commercial
   href: https://artifacts.apis.io/rawg/plans/rawg-plans-pricing.yml
   title: ''
@@ -188,10 +249,6 @@ common:
   title: ''
   type: TermsOfService
   url: https://rawg.io/terms
-- group: company
-  title: ''
-  type: Blog
-  url: https://rawg.io/blog
 created: '2025-02-08'
 description: RAWG is the largest video game database and game discovery service, providing access to more than 350,000 games across 50+ platforms with rich metadata including tags, genres, developers, publishers, creators, release dates, Metacritic ratings, store links, ESRB ratings, average playtime, achievements, screenshots, trailers, and social media data. RAWG offers a free REST API for personal and small commercial use with API key authentication, enabling developers to search and filter games by platform, genre, developer, publisher, tag, release date, and rating. The API also provides endpoints for exploring game series, DLCs, development team members, and visually similar games (enterprise tier). RAWG is used by developers building game discovery apps, recommendation engines, gaming dashboards, and data warehouses.
 examples:
@@ -240,12 +297,12 @@ overview: 'RAWG publishes 2 API contracts, indexed on the [APIs.io](https://apis
   The RAWG catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  RAWG''s developer surface includes authentication, documentation, signup flow, engineering blog, and 9 more developer resources.'
+  RAWG''s developer surface includes authentication, documentation, signup flow, and 21 more developer resources.'
 plans:
 - name: RAWG Plans Pricing
-  plan_count: 3
+  plan_count: 2
   slug: rawg-plans-pricing
-random_paper: 17
+random_paper: 13
 rate_limits:
 - limit_count: 5
   name: RAWG Rate Limits
@@ -276,7 +333,7 @@ rules:
   slug: rawg-rules
 score:
   band: thin
-  composite: 34.5
+  composite: 38.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -285,40 +342,42 @@ score:
       mean: 15.1
       score: 14.7
       weight: 0.15
-    base: 34.59
+    base: 38.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.53
+    uncapped: 38.51
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 68.4
-    catalog_earned_first_party: 0.0
-    catalog_gap: 46.6
+    artifact_dirs: 29
+    catalog_earned: 73.4
+    catalog_earned_first_party: 8.0
+    catalog_gap: 41.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.0
   facets:
-    access_clarity: 25.5
-    contract_governance: 27.3
+    access_clarity: 36.2
+    contract_governance: 31.8
     contract_quality: 57.6
-    developer_ergonomics: 21.4
+    developer_ergonomics: 27.9
     discoverability: 66.1
     operational_transparency: 7.1
   previous_composite: 34.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 9
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

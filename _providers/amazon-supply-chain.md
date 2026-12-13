@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -59,41 +61,153 @@ apis:
   baseurl_source: declared
   description: The Bill of Materials API from Amazon Supply Chain — 2 operation(s) for bill of materials.
   name: Amazon Supply Chain Bill of Materials API
+  phrasing_intents:
+  - id: CreateBillOfMaterialsImportJob
+    intent: Import a product bill of materials from S3
+    question: How do I load a product bill of materials from a CSV into Supply Chain?
+  - id: GetBillOfMaterialsImportJob
+    intent: Check a bill of materials import job
+    question: Has my product bill of materials import finished?
+  phrasing_ops: 2
   slug: amazon-supply-chain-bill-of-materials-api
 - baseURL: https://scn.amazonaws.com
   baseurl_source: declared
   description: The Data Integration Events API from Amazon Supply Chain — 1 operation(s) for data integration events.
   name: Amazon Supply Chain Data Integration Events API
+  phrasing_intents:
+  - id: GetDataIntegrationEvent
+    intent: Get one data integration event
+    question: What type and timestamp did a specific data integration event have?
+  - id: ListDataIntegrationEvents
+    intent: List data integration events
+    question: Which data integration events have run for my instance?
+  - id: SendDataIntegrationEvent
+    intent: Send a real-time data integration event
+    question: How do I send real-time data for analysis in Supply Chain?
+  phrasing_ops: 3
   slug: amazon-supply-chain-data-integration-events-api
 - baseURL: https://scn.amazonaws.com
   baseurl_source: declared
   description: The Data Integration Flows API from Amazon Supply Chain — 2 operation(s) for data integration flows.
   name: Amazon Supply Chain Data Integration Flows API
+  phrasing_intents:
+  - id: CreateDataIntegrationFlow
+    intent: Create a data integration flow
+    question: How do I ingest data from S3 buckets into a Supply Chain dataset?
+  - id: GetDataIntegrationFlow
+    intent: Get a data integration flow
+    question: How do I view the source, transformation and target of one data pipeline?
+  - id: UpdateDataIntegrationFlow
+    intent: Update a data integration flow
+    question: How do I change the source or target of an existing data pipeline?
+  - id: DeleteDataIntegrationFlow
+    intent: Delete a data integration flow
+    question: How do I remove a data pipeline I no longer need?
+  - id: ListDataIntegrationFlows
+    intent: List data integration flows
+    question: Which data pipelines exist in my Supply Chain instance?
+  phrasing_ops: 5
   slug: amazon-supply-chain-data-integration-flows-api
 - baseURL: https://scn.amazonaws.com
   baseurl_source: declared
   description: The Instances API from Amazon Supply Chain — 2 operation(s) for instances.
   name: Amazon Supply Chain Instances API
+  phrasing_intents:
+  - id: CreateInstance
+    intent: Create a Supply Chain instance
+    question: How do I create a Supply Chain instance with a custom DNS domain?
+  - id: ListInstances
+    intent: List Supply Chain instances
+    question: Which Supply Chain instances exist in my account?
+  - id: GetInstance
+    intent: Get a Supply Chain instance
+    question: What state is my Supply Chain instance in?
+  - id: UpdateInstance
+    intent: Update a Supply Chain instance's description
+    question: Can I rename an existing Supply Chain instance?
+  - id: DeleteInstance
+    intent: Delete a Supply Chain instance
+    question: How do I delete a Supply Chain instance?
+  phrasing_ops: 5
   slug: amazon-supply-chain-instances-api
 - baseURL: https://scn.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon Supply Chain — 1 operation(s) for tags.
   name: Amazon Supply Chain Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a Supply Chain resource
+    question: Which tags are attached to a Supply Chain instance, data flow or dataset?
+  - id: TagResource
+    intent: Tag a Supply Chain resource
+    question: How do I label a Supply Chain data flow or dataset as dev or prod?
+  - id: UntagResource
+    intent: Remove tags from a Supply Chain resource
+    question: How do I remove the dev or test tag from a Supply Chain data flow?
+  phrasing_ops: 3
   slug: amazon-supply-chain-tags-api
 - baseURL: https://scn.amazonaws.com
   baseurl_source: declared
   description: The Datalake API from Amazon Supply Chain — 3 operation(s) for datalake.
   name: Amazon Supply Chain Datalake API
+  phrasing_intents:
+  - id: CreateDataLakeDataset
+    intent: Create a data lake dataset
+    question: How do I add a new dataset to a Supply Chain data lake?
+  - id: GetDataLakeDataset
+    intent: Get a data lake dataset
+    question: What schema does a Supply Chain data lake dataset have?
+  - id: UpdateDataLakeDataset
+    intent: Update a data lake dataset's description
+    question: Can I change the description of an existing data lake dataset?
+  - id: DeleteDataLakeDataset
+    intent: Delete a data lake dataset
+    question: How do I remove a dataset from a Supply Chain data lake?
+  - id: ListDataLakeDatasets
+    intent: List data lake datasets in a namespace
+    question: Which datasets exist in a Supply Chain data lake namespace?
+  - id: CreateDataLakeNamespace
+    intent: Create a data lake namespace
+    question: How do I create a custom namespace in a Supply Chain data lake?
+  - id: ListDataLakeNamespaces
+    intent: List custom data lake namespaces
+    question: What custom namespaces exist in my Supply Chain data lake?
+  phrasing_ops: 7
   slug: amazon-supply-chain-datalake-api
 - baseURL: https://scn.amazonaws.com
   baseurl_source: declared
   description: The Supply Chain Namespaces API from Amazon Supply Chain — 1 operation(s) for supply chain namespaces.
   name: Amazon Supply Chain Supply Chain Namespaces API
+  phrasing_intents:
+  - id: CreateDataLakeNamespace
+    intent: Create a data lake namespace
+    question: How do I create a new namespace in a data lake instance?
+  - id: GetDataLakeNamespace
+    intent: Get a data lake namespace
+    question: What description does a data lake namespace have?
+  - id: UpdateDataLakeNamespace
+    intent: Update a data lake namespace
+    question: Can I change the description of a data lake namespace?
+  - id: DeleteDataLakeNamespace
+    intent: Delete a data lake namespace
+    question: Can I delete a data lake namespace and its datasets?
+  - id: ListDataLakeNamespaces
+    intent: List a data lake instance's namespaces
+    question: Which custom data lake namespaces exist in an instance?
+  phrasing_ops: 5
   slug: amazon-supply-chain-namespaces-api
 - baseURL: https://scn.amazonaws.com
   baseurl_source: declared
   description: The Supply Chain Operations API from Amazon Supply Chain — 2 operation(s) for supply chain operations.
   name: Amazon Supply Chain Supply Chain Operations API
+  phrasing_intents:
+  - id: GetDataIntegrationFlowExecution
+    intent: Get one data integration flow execution
+    question: What status did a specific data integration flow execution report?
+  - id: ListDataIntegrationFlowExecutions
+    intent: List data integration flow executions
+    question: Which data integration flow executions ran in my instance?
+  phrasing_ops: 2
   slug: amazon-supply-chain-operations-api
 artifact_total: 103
 collections:
@@ -582,7 +696,7 @@ plans:
 - name: Amazon Supply Chain Plans Pricing
   plan_count: 3
   slug: amazon-supply-chain-plans-pricing
-random_paper: 12
+random_paper: 4
 rate_limits:
 - limit_count: 5
   name: Amazon Supply Chain Rate Limits
@@ -624,8 +738,8 @@ rules:
     warn: 10
   slug: amazon-supply-chain-spectral-rules
 score:
-  band: strong
-  composite: 62.2
+  band: exemplar
+  composite: 67.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -640,22 +754,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.3
+    base: 65.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.24
+    uncapped: 67.47
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 40
     catalog_earned: 75.0
     catalog_earned_first_party: 0.0
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.3
   facets:
-    access_clarity: 59.6
+    access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 82.3
-    developer_ergonomics: 51.2
+    contract_quality: 88.1
+    developer_ergonomics: 61.6
     discoverability: 91.1
     operational_transparency: 35.7
   previous_composite: 62.2
@@ -664,9 +778,9 @@ score:
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 1
+      derived: 0
       marker_coverage: 100.0
-      total: 9
+      total: 8
     mcp: derived
   regulatory:
     applies: true
@@ -674,9 +788,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

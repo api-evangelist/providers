@@ -14,11 +14,12 @@ access_model:
 agent_readiness:
   band: agent-native
   dimensions:
-    agent_card: false
-    agent_skills: false
+    agent_card: conformant
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -33,16 +34,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 53.6
-  scored_at: '2026-11-28'
+  score: 60.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 70
   human_in_the_loop: 2
@@ -50,7 +52,7 @@ agentic_access:
   operation_count: 111
   slug: fly-io-agentic-access
   summary_line: 111 operations · 70 acting · 2 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.machines.dev
   baseurl_source: declared
@@ -122,10 +124,18 @@ apis:
   description: 'This site hosts documentation generated from the Fly.io Machines API OpenAPI specification. Visit our complete [Machines API docs](https://fly.io/docs/machines/api/certificates-resource/) for details '
   name: Fly Io TLS Certificates API
   slug: fly-io-tls-certificates-api
-artifact_total: 77
+- baseURL: https://api.machines.dev
+  baseurl_source: declared
+  description: The Mpp API from Fly Io, for mpp.
+  name: Fly Io Mpp API
+  slug: fly-io-mpp-api
+artifact_total: 130
 asyncapis:
-- description: The Fly.io Extensions webhook system delivers real-time event notifications in both directions between Fly.io and extension providers. Fly.io sends CloudEvents-format payloads to the provider's regist
-  name: Fly.io Extensions Webhook Events
+- description: 'WebSocket surface of the Sprites API: exec sessions, TCP port tunnelling, filesystem watching, port watching, and the multiplexed control channel. ## Perspective Operations are documented from the per'
+  name: 'Sprites API: WebSocket'
+  slug: fly-io-extensions-asyncapi
+- description: 'WebSocket surface of the Sprites API: exec sessions, TCP port tunnelling, filesystem watching, port watching, and the multiplexed control channel. ## Perspective Operations are documented from the per'
+  name: 'Sprites API: WebSocket'
   slug: fly-io-extensions-webhooks-asyncapi
 collections:
 - collection_type: open
@@ -153,6 +163,160 @@ collections:
   name: Fly.io Extensions Apps Webhooks API
   slug: open-fly-io-webhooks-api
 common:
+- group: docs
+  href: https://artifacts.apis.io/fly-io/asyncapi/fly-io-extensions-asyncapi.yml
+  title: ''
+  type: AsyncAPI
+  url: asyncapi/fly-io-extensions-asyncapi.yml
+- group: build
+  href: https://artifacts.apis.io/fly-io/packages/fly-io-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/fly-io-packages.yml
+- group: build
+  href: https://artifacts.apis.io/fly-io/packages/fly-io-packages.yml
+  title: ''
+  type: Packages
+  url: packages/fly-io-packages.yml
+- group: other
+  href: https://artifacts.apis.io/fly-io/vendors/fly-io-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/fly-io-vendors.yml
+- group: design
+  href: https://artifacts.apis.io/fly-io/rules/fly-io-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fly-io-rules.yml
+- group: design
+  href: https://artifacts.apis.io/fly-io/rules/fly-io-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fly-io-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/fly-io/rules/fly-io-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fly-io-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/fly-io/vocabulary/fly-io-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/fly-io-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/fly-io/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/fly-io/asyncapi/fly-io-extensions-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/fly-io-extensions-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/fly-io/data-model/fly-io-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/fly-io-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/fly-io/cli/fly-io-cli.yml
+  title: ''
+  type: CLI
+  url: cli/fly-io-cli.yml
+- group: design
+  href: https://artifacts.apis.io/fly-io/conventions/fly-io-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/fly-io-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/fly-io/conventions/fly-io-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/fly-io-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://fly.io/security/
+- group: auth
+  title: ''
+  type: Security
+  url: https://docs.fly.io/security
+- group: design
+  href: https://artifacts.apis.io/fly-io/errors/fly-io-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/fly-io-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/fly-io/conformance/fly-io-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/fly-io-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/fly-io/llms/fly-io-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/fly-io-llms.txt
+- group: other
+  href: https://artifacts.apis.io/fly-io/a2a/fly-io-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/fly-io-a2a.yml
+- group: auth
+  href: https://artifacts.apis.io/fly-io/well-known/fly-io-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/fly-io-security.txt
+- group: agent
+  href: https://artifacts.apis.io/fly-io/well-known/fly-io-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/fly-io-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/fly-io/hosts/fly-io-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/fly-io-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/fly-io/integrations/fly-io-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/fly-io-integration-edges.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://fly.io/legal/terms-of-service/
+- group: operate
+  title: ''
+  type: Support
+  url: https://fly.io/support
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://fly.io/pricing/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://fly.io/news/
+- group: start
+  title: ''
+  type: Login
+  url: https://fly.io/app/sign-in
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://fly.io/changelog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.fly.io/sprites/quickstart
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.fly.io/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.fly.io
 - group: commercial
   href: https://artifacts.apis.io/fly-io/plans/fly-io-plans-pricing.yml
   title: ''
@@ -234,7 +398,11 @@ common:
   title: ''
   type: Attestations
   url: compliance/fly-io-compliance.yml
-description: Documentation and guides from the team at Fly.io.
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://fly.io/.well-known/agent-skills/index.json
+description: Fly.io provides hardware‑isolated virtual machines and sandboxes that developers can use to deploy web apps, APIs, and AI agents. Its platform includes App VMs, Fly Machines, managed Postgres, Redis, object storage, and private networking across 18 global regions. The service targets engineering teams and organizations that need edge‑deployed compute and integrated storage solutions.
 features:
 - 'Shared CPU machines: shared-cpu-1x to 8x with 256MB-16GB RAM'
 - 'Performance CPU machines: performance-1x to 16x with 2GB-128GB RAM'
@@ -269,9 +437,66 @@ json_schemas:
 - name: App
   property_count: 7
   slug: fly-io-app
+- name: AppSecret
+  property_count: 5
+  slug: fly-io-app-secret
+- name: AppSecretsUpdateResp
+  property_count: 3
+  slug: fly-io-app-secrets-update-resp
+- name: assignIPRequest
+  property_count: 5
+  slug: fly-io-assign-iprequest
+- name: AssignIPResponse
+  property_count: 8
+  slug: fly-io-assign-ipresponse
+- name: authenticateTokenRequest
+  property_count: 1
+  slug: fly-io-authenticate-token-request
+- name: authorizeResponse
+  property_count: 2
+  slug: fly-io-authorize-response
+- name: authorizeTokenRequest
+  property_count: 2
+  slug: fly-io-authorize-token-request
+- name: CertificateCheckResponse
+  property_count: 11
+  slug: fly-io-certificate-check-response
+- name: CertificateDetail
+  property_count: 10
+  slug: fly-io-certificate-detail
+- name: CloudEventPayload
+  property_count: 7
+  slug: fly-io-cloud-event-payload
 - name: CloudEventPayload
   property_count: 7
   slug: fly-io-cloudeventpayload
+- name: createAcmeCertificateRequest
+  property_count: 1
+  slug: fly-io-create-acme-certificate-request
+- name: CreateAppRequest
+  property_count: 5
+  slug: fly-io-create-app-request
+- name: createCustomCertificateRequest
+  property_count: 3
+  slug: fly-io-create-custom-certificate-request
+- name: CreateMachineRequest
+  property_count: 8
+  slug: fly-io-create-machine-request
+- name: CreateOIDCTokenRequest
+  property_count: 2
+  slug: fly-io-create-oidctoken-request
+- name: createPostgresClusterRequest
+  property_count: 8
+  slug: fly-io-create-postgres-cluster-request
+- name: createPostgresDatabaseRequest
+  property_count: 1
+  slug: fly-io-create-postgres-database-request
+- name: createPostgresUserRequest
+  property_count: 2
+  slug: fly-io-create-postgres-user-request
+- name: CreateVolumeRequest
+  property_count: 14
+  slug: fly-io-create-volume-request
 - name: CreateAppRequest
   property_count: 4
   slug: fly-io-createapprequest
@@ -281,15 +506,51 @@ json_schemas:
 - name: CreateVolumeRequest
   property_count: 7
   slug: fly-io-createvolumerequest
+- name: CurrentTokenResponse
+  property_count: 1
+  slug: fly-io-current-token-response
+- name: DeleteAppSecretResponse
+  property_count: 2
+  slug: fly-io-delete-app-secret-response
+- name: destroyCustomCertificateResponse
+  property_count: 11
+  slug: fly-io-destroy-custom-certificate-response
+- name: enablePostgresExtensionRequest
+  property_count: 3
+  slug: fly-io-enable-postgres-extension-request
 - name: ErrorResponse
   property_count: 2
   slug: fly-io-errorresponse
+- name: ExtendVolumeRequest
+  property_count: 1
+  slug: fly-io-extend-volume-request
+- name: ExtendVolumeResponse
+  property_count: 2
+  slug: fly-io-extend-volume-response
+- name: ExtensionResource
+  property_count: 4
+  slug: fly-io-extension-resource
+- name: ExtensionWebhookPayload
+  property_count: 3
+  slug: fly-io-extension-webhook-payload
 - name: ExtensionResource
   property_count: 4
   slug: fly-io-extensionresource
 - name: ExtensionWebhookPayload
   property_count: 3
   slug: fly-io-extensionwebhookpayload
+- name: forkPostgresClusterRequest
+  property_count: 2
+  slug: fly-io-fork-postgres-cluster-request
+- name: ListAppsResponse
+  property_count: 3
+  slug: fly-io-list-apps-response
+- name: listCertificatesResponse
+  property_count: 3
+  slug: fly-io-list-certificates-response
+- name: listIPAssignmentsResponse
+  property_count: 1
+  slug: fly-io-list-ipassignments-response
 - name: Fly.io Machine
   property_count: 9
   slug: fly-io-machine
@@ -320,24 +581,75 @@ json_schemas:
 - name: MachineServiceConcurrency
   property_count: 3
   slug: fly-io-machineserviceconcurrency
+- name: main.getPlacementsRequest
+  property_count: 7
+  slug: fly-io-main-get-placements-request
+- name: main.getPlacementsResponse
+  property_count: 1
+  slug: fly-io-main-get-placements-response
+- name: main.regionResponse
+  property_count: 2
+  slug: fly-io-main-region-response
+- name: OAuthTokenResponse
+  property_count: 4
+  slug: fly-io-oauth-token-response
 - name: OAuthTokenResponse
   property_count: 4
   slug: fly-io-oauthtokenresponse
+- name: OrgMachinesResponse
+  property_count: 5
+  slug: fly-io-org-machines-response
+- name: OrgVolumesResponse
+  property_count: 4
+  slug: fly-io-org-volumes-response
 - name: Organization
   property_count: 2
   slug: fly-io-organization
+- name: ProvisionRequest
+  property_count: 10
+  slug: fly-io-provision-request
+- name: ProvisionResponse
+  property_count: 4
+  slug: fly-io-provision-response
 - name: ProvisionRequest
   property_count: 10
   slug: fly-io-provisionrequest
 - name: ProvisionResponse
   property_count: 4
   slug: fly-io-provisionresponse
+- name: restorePostgresClusterRequest
+  property_count: 3
+  slug: fly-io-restore-postgres-cluster-request
+- name: root.VerifiedToken
+  property_count: 4
+  slug: fly-io-root-verified-token
+- name: SecretKey
+  property_count: 5
+  slug: fly-io-secret-key
+- name: SetAppSecretResponse
+  property_count: 7
+  slug: fly-io-set-app-secret-response
+- name: SetSecretkeyResponse
+  property_count: 7
+  slug: fly-io-set-secretkey-response
+- name: TokenInfo
+  property_count: 5
+  slug: fly-io-token-info
 - name: TokenInfo
   property_count: 5
   slug: fly-io-tokeninfo
+- name: UpdateMachineRequest
+  property_count: 9
+  slug: fly-io-update-machine-request
+- name: UpdateVolumeRequest
+  property_count: 2
+  slug: fly-io-update-volume-request
 - name: Fly.io Volume
   property_count: 16
   slug: fly-io-volume
+- name: VolumeSnapshot
+  property_count: 7
+  slug: fly-io-volume-snapshot
 - name: VolumeSnapshot
   property_count: 5
   slug: fly-io-volumesnapshot
@@ -355,18 +667,18 @@ modified: '2026-09-16'
 name: Fly Io
 nav: Providers
 network: true
-overview: 'Fly Io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Fly.io Machines API, Fly.io Extensions API, fly-io Apps API, and 11 more. Tagged areas include Platform, Infrastructure, Edge Computing, Networking, and Hosting.
+overview: 'Fly Io publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Fly.io Machines API, Fly.io Extensions API, fly-io Apps API, and 12 more. Tagged areas include Platform, Infrastructure, Edge Computing, Networking, and Hosting.
 
 
-  The Fly Io catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
+  The Fly Io catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Fly Io''s developer surface includes authentication, engineering blog, and 15 more developer resources.'
+  Fly Io''s developer surface includes CLI, support, pricing, changelog, getting-started guide, documentation, API reference, and 44 more developer resources.'
 plans:
 - name: Fly Io Plans Pricing
   plan_count: 8
   slug: fly-io-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 3
   name: Fly Io Rate Limits
@@ -395,16 +707,28 @@ rules:
     info: 1
     warn: 5
   slug: fly-io-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Fly Io API Rules
+  rule_count: 63
+  severity_counts:
+    error: 48
+    hint: 0
+    info: 3
+    warn: 12
+  slug: fly-io-rules
 score:
-  band: developing
-  composite: 40.1
+  band: strong
+  composite: 64.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.86
+      contribution: 2.44
       facet: regulatory
       mean: 15.1
-      score: 27.5
+      score: 31.4
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -412,41 +736,44 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 35.59
+    base: 59.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.07
+    uncapped: 64.37
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 47.5
+    artifact_dirs: 43
+    catalog_earned: 66.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 24.3
   facets:
-    access_clarity: 17.0
-    contract_governance: 13.6
-    contract_quality: 68.5
-    developer_ergonomics: 23.8
-    discoverability: 58.9
-    operational_transparency: 21.4
+    access_clarity: 51.1
+    contract_governance: 31.8
+    contract_quality: 75.0
+    developer_ergonomics: 64.5
+    discoverability: 80.4
+    operational_transparency: 42.9
   previous_composite: 40.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 69.2
-      total: 13
+      marker_coverage: 71.4
+      total: 14
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 31.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 33.3
@@ -463,11 +790,17 @@ security:
 - kind: vulnerability-disclosure
   name: Fly Io Vulnerability Disclosure
   slug: fly-io-vulnerability-disclosure
-  summary_line: no policy recorded
+  summary_line: security.txt · contact published
 - kind: trust-center
   name: Fly Io Trust Center
   slug: fly-io-trust-center
   summary_line: SOC 2, ISO 27001
+skill_count: 2
+skills:
+- name: fly-io-create-app-with-ip-and-deploy-token
+  slug: fly-io-create-app-with-ip-and-deploy-token
+- name: fly-io-tokens-request-flow
+  slug: fly-io-tokens-request-flow
 slug: fly-io
 tags:
 - Platform

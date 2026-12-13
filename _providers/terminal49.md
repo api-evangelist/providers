@@ -19,34 +19,36 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.0
-  scored_at: '2026-11-28'
+  score: 64.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 2
@@ -54,7 +56,7 @@ agentic_access:
   operation_count: 97
   slug: terminal49-agentic-access
   summary_line: 97 operations · 44 acting · 2 human-in-the-loop
-api_count: 2
+api_count: 3
 apis:
 - baseURL: https://api.terminal49.com/v2
   baseurl_source: declared
@@ -156,7 +158,17 @@ apis:
   description: The Webhook Notifications API from Terminal49 — 3 operation(s) for webhook notifications.
   name: Terminal49 Webhook Notifications API
   slug: terminal49-webhook-notifications-api
-artifact_total: 79
+- baseURL: https://api.terminal49.com/v2
+  baseurl_source: declared
+  description: The Account API from Terminal49, for account.
+  name: Terminal49 Account API
+  slug: terminal49-account-api
+- baseURL: https://api.terminal49.com/v2
+  baseurl_source: declared
+  description: 'Trade intelligence answers questions about who imports what into the US, from where, on which carriers, and how that changes over time. The data is US import bill-of-lading records (US Customs vessel '
+  name: Terminal49 Trade Intelligence API
+  slug: terminal49-trade-intelligence-api
+artifact_total: 82
 asyncapis:
 - description: ''
   name: Terminal49 Webhooks
@@ -187,6 +199,11 @@ collections:
   name: Terminal49 API
   slug: open-terminal49
 common:
+- group: auth
+  href: https://artifacts.apis.io/terminal49/security/terminal49-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/terminal49-trust-center.yml
 - group: design
   href: https://artifacts.apis.io/terminal49/rules/terminal49-rules.yml
   title: ''
@@ -354,6 +371,22 @@ common:
   title: ''
   type: Blog
   url: https://www.terminal49.com/blog
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/terminal49/agent-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/terminal49/API
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://terminal49.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.terminal49.com/.well-known/agent-skills/index.json
 created: '2026-06-21'
 description: Terminal49 provides a cloud‑based platform that automates container and shipment tracking with real‑time visibility across ocean, rail, and inland moves. The v2 REST JSON:API enables shippers, freight forwarders, and logistics software to track bills of lading, bookings, container numbers, and transport events, delivering normalized milestones, ETAs, terminal availability, holds, demurrage fees, and last free day. It also offers webhooks for instant updates, risk management tools, a dashboard for analytics, and integrations with AI and custom fields to streamline supply‑chain operations for over 10,000 operators worldwide.
 finops:
@@ -485,45 +518,45 @@ modified: '2026-06-21'
 name: Terminal49
 nav: Providers
 network: true
-overview: 'Terminal49 publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Shipping Lines API, Terminals API, Tracking Requests API, and 17 more. Tagged areas include Container Tracking, Ocean Freight, Supply Chain, Logistics, and Shipping.
+overview: 'Terminal49 publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Shipping Lines API, Terminals API, Tracking Requests API, and 19 more. Tagged areas include Container Tracking, Ocean Freight, Supply Chain, Logistics, and Shipping.
 
 
   The Terminal49 catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Terminal49''s developer surface includes changelog, support, pricing, getting-started guide, API reference, authentication, documentation, and 29 more developer resources.'
+  Terminal49''s developer surface includes changelog, support, pricing, getting-started guide, API reference, authentication, documentation, and 34 more developer resources.'
 plans:
 - name: Terminal49 Plans Pricing
   plan_count: 4
   slug: terminal49-plans-pricing
-random_paper: 7
+random_paper: 17
 rate_limits:
 - limit_count: 3
   name: Terminal49 Rate Limits
   slug: terminal49-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 96
+  effective_rule_count: 100
   extends:
   - spectral:oas
   name: Terminal49 API Rules
-  rule_count: 55
+  rule_count: 59
   severity_counts:
-    error: 44
+    error: 49
     hint: 0
     info: 1
-    warn: 10
+    warn: 9
   slug: terminal49-rules
 score:
-  band: developing
-  composite: 51.2
+  band: strong
+  composite: 54.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 1.26
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 23.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -531,33 +564,33 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.42
+    base: 54.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.24
+    uncapped: 54.7
   coverage:
     artifact_dirs: 34
-    catalog_earned: 68.8
+    catalog_earned: 71.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 46.3
+    catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 31.9
+    access_clarity: 38.3
     contract_governance: 35.6
-    contract_quality: 72.4
-    developer_ergonomics: 54.2
-    discoverability: 75.0
+    contract_quality: 77.2
+    developer_ergonomics: 52.9
+    discoverability: 80.0
     operational_transparency: 33.3
-  previous_composite: 51.2
+  previous_composite: 54.3
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 20
+      marker_coverage: 59.1
+      total: 22
     mcp: first-party
     skills: derived
   regulatory:
@@ -565,9 +598,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 23.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -582,6 +615,10 @@ security:
   name: Terminal49 Domain Security
   slug: terminal49-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: trust-center
+  name: Terminal49 Trust Center
+  slug: terminal49-trust-center
+  summary_line: trust center published
 skill_count: 6
 skills:
 - name: terminal49-create-and-retrieve-party

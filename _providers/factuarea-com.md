@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-28'
+  score: 26.5
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Factuarea provides invoicing and VeriFactu services via a web application, but no public machine‑readable API contract was found.
@@ -204,6 +206,10 @@ common:
   title: ''
   type: Website
   url: https://factuarea.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/factuarea/claude-plugins
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -251,8 +257,8 @@ overview: 'Factuarea is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The Factuarea catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Factuarea''s developer surface includes changelog, authentication, signup flow, engineering blog, getting-started guide, documentation, API reference, and 24 more developer resources.'
-random_paper: 4
+  Factuarea''s developer surface includes changelog, authentication, signup flow, engineering blog, getting-started guide, documentation, API reference, and 25 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -267,8 +273,8 @@ rules:
     warn: 1
   slug: factuarea-com-rules
 score:
-  band: developing
-  composite: 41.0
+  band: thin
+  composite: 38.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -277,9 +283,9 @@ score:
       mean: 15.1
       score: 22.5
       weight: 0.15
-    base: 39.86
+    base: 37.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.97
+    uncapped: 38.91
   coverage:
     artifact_dirs: 21
     catalog_earned: 57.8
@@ -287,12 +293,12 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.1
   facets:
-    access_clarity: 10.6
+    access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 33.1
-    developer_ergonomics: 59.5
+    developer_ergonomics: 59.8
     discoverability: 75.0
     operational_transparency: 57.1
   jurisdiction:
@@ -324,8 +330,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

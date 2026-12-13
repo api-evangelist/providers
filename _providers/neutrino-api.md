@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,44 +46,142 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.0
-  scored_at: '2026-11-28'
+  score: 35.4
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - baseURL: https://neutrinoapi.net/
   baseurl_source: declared
   description: APIs for processing, cleaning and validating data
   name: Neutrino API Data Tools API
+  phrasing_intents:
+  - id: EmailValidate
+    intent: Parse, validate and clean an email address
+    question: How do I check whether an email address is valid and fix common typos?
+  - id: BadWordFilter
+    intent: Detect bad words and profanity in text
+    question: How do I scan a message for swear words and profanity?
+  - id: UALookup
+    intent: Parse and get user-agent details
+    question: How do I parse a browser user-agent string and get the browser and OS details?
+  - id: PhoneValidate
+    intent: Validate a phone number and get its location
+    question: How do I validate a phone number and find out which country it is from?
+  phrasing_ops: 4
   slug: neutrino-api-data-tools-api
 - baseURL: https://neutrinoapi.net/
   baseurl_source: declared
   description: APIs for geolocation tasks
   name: Neutrino API Geolocation API
+  phrasing_intents:
+  - id: IPInfo
+    intent: Look up location and reverse DNS for an IP
+    question: Where is a given IP address located?
+  - id: GeocodeReverse
+    intent: Convert a latitude and longitude into an address
+    question: What address is at a given latitude and longitude?
+  - id: GeocodeAddress
+    intent: Geocode an address or place name
+    question: How do I turn an address like '1600 Amphitheatre Parkway' into latitude and longitude?
+  phrasing_ops: 3
   slug: neutrino-api-geolocation-api
 - baseURL: https://neutrinoapi.net/
   baseurl_source: declared
   description: APIs for imaging and rendering
   name: Neutrino API Imaging API
+  phrasing_intents:
+  - id: HTMLRender
+    intent: Render HTML to PDF or image
+    question: How do I turn a web page into a PDF?
+  - id: ImageWatermark
+    intent: Watermark an image with another image
+    question: How do I stamp a logo onto a photo?
+  - id: QRCode
+    intent: Generate a QR code image
+    question: How do I create a QR code for a URL?
+  - id: ImageResize
+    intent: Resize an image
+    question: How do I resize a photo to a specific width?
+  phrasing_ops: 4
   slug: neutrino-api-imaging-api
 - baseURL: https://neutrinoapi.net/
   baseurl_source: declared
   description: APIs for security and networking tasks
   name: Neutrino API Security and Networking API
+  phrasing_intents:
+  - id: IPBlocklistDownload
+    intent: Download the IP blocklist
+    question: Where can I download the IP blocklist as CSV or TXT?
+  - id: IPProbe
+    intent: Probe an IP address over the network
+    question: Is a given IP address reachable and responsive right now?
+  - id: HostReputation
+    intent: Check the reputation of an IP, domain or URL
+    question: Is this IP address on any blacklists?
+  - id: EmailVerify
+    intent: Verify an email address by SMTP
+    question: Is this email address valid and deliverable?
+  - id: DomainLookup
+    intent: Look up domain details and detect malicious domains
+    question: What details can I get about a domain name?
+  - id: IPBlocklist
+    intent: Check an IP address against the blocklist
+    question: Is this IP address on the malicious IP blocklist?
+  phrasing_ops: 6
   slug: neutrino-api-security-and-networking-api
 - baseURL: https://neutrinoapi.net/
   baseurl_source: declared
   description: APIs for live telephony
   name: Neutrino API Telephony API
+  phrasing_intents:
+  - id: SMSVerify
+    intent: Send a one-time SMS security code
+    question: How do I send a one-time code by SMS for two-factor authentication?
+  - id: PhonePlayback
+    intent: Call a number and play an audio message
+    question: Can I call a phone and play a recorded message over the line?
+  - id: HLRLookup
+    intent: Check a mobile number's network status
+    question: Is a given mobile number active on its network?
+  - id: VerifySecurityCode
+    intent: Verify an SMS or phone security code
+    question: How do I check that a user's SMS code is valid?
+  - id: PhoneVerify
+    intent: Call a number and speak a security code
+    question: Can I call a phone and read out a one-time code instead of texting it?
+  phrasing_ops: 5
   slug: neutrino-api-telephony-api
 - baseURL: https://neutrinoapi.net/
   baseurl_source: declared
   description: APIs for website and HTML processing
   name: Neutrino API WWW API
+  phrasing_intents:
+  - id: HTMLClean
+    intent: Clean untrusted HTML
+    question: How do I strip malicious tags out of HTML from a user?
+  - id: URLInfo
+    intent: Parse a URL and fetch its content
+    question: What does a URL resolve to, and can I fetch its page content?
+  - id: BrowserBot
+    intent: Extract content from a website with a browser
+    question: How do I scrape a page that loads with JavaScript?
+  phrasing_ops: 3
   slug: neutrino-api-www-api
 - baseURL: https://neutrinoapi.net/
   baseurl_source: declared
   description: APIs for E-commerce tasks
   name: Neutrino API Ecommerce API
+  phrasing_intents:
+  - id: BINListDownload
+    intent: Download the BIN database
+    question: Can I download the full BIN database for use on my own systems?
+  - id: Convert
+    intent: Convert currency or units
+    question: How do I convert an amount from one currency to another?
+  - id: BINLookup
+    intent: Look up a BIN or IIN
+    question: How do I find out which bank issued a card from its BIN?
+  phrasing_ops: 3
   slug: neutrino-api-ecommerce-api
 artifact_total: 32
 collections:
@@ -367,7 +467,7 @@ plans:
 - name: Neutrino API Price Estimates
   plan_count: 0
   slug: neutrino-api-price-estimates
-random_paper: 21
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 118
@@ -383,7 +483,7 @@ rules:
   slug: neutrino-api-rules
 score:
   band: strong
-  composite: 65.8
+  composite: 65.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -398,9 +498,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.9
+    base: 65.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.77
+    uncapped: 65.45
   coverage:
     artifact_dirs: 35
     catalog_earned: 56.5
@@ -408,12 +508,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
     contract_quality: 69.0
-    developer_ergonomics: 70.8
+    developer_ergonomics: 69.2
     discoverability: 83.9
     operational_transparency: 40.5
   jurisdiction:
@@ -445,8 +545,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 24.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

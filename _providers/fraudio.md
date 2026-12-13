@@ -10,40 +10,132 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
-api_count: 0
-artifact_total: 1
+  score: 21.0
+  scored_at: '2026-12-12'
+api_count: 2
+apis:
+- description: Fraudio provides a real‑time fraud scoring API accessible at the central API host.
+  name: Fraudio API
+  slug: fraudio-api-2
+- baseURL: https://api.fraudio.com
+  baseurl_source: declared
+  description: Fraudio API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-08); not the provider's own document.
+  name: Fraudio API
+  slug: fraudio-api
+artifact_total: 12
+asyncapis:
+- description: ''
+  name: Fraudio Webhooks
+  slug: fraudio-webhooks
 common:
+- group: design
+  href: https://artifacts.apis.io/fraudio/asyncapi/fraudio-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/fraudio-webhooks.yml
+- group: operate
+  href: https://artifacts.apis.io/fraudio/changelog/fraudio-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/fraudio-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/fraudio/rules/fraudio-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fraudio-rules.yml
+- group: design
+  href: https://artifacts.apis.io/fraudio/json-ld/fraudio-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/fraudio-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/fraudio/vocabulary/fraudio-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/fraudio-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/fraudio/data-model/fraudio-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/fraudio-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/fraudio/conformance/fraudio-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/fraudio-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/fraudio/hosts/fraudio-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/fraudio-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/fraudio/vendors/fraudio-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/fraudio-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.fraudio.com/terms-of-service
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.fraudio.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.fraudio.com/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.fraudio.com/pricing
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://portal.fraudio.com/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.fraudio.com/changelog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.fraudio.com/1.0/quickstart
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.fraudio.com/
 - group: auth
   href: https://artifacts.apis.io/fraudio/security/fraudio-domain-security.yml
   title: ''
@@ -65,18 +157,6 @@ common:
   title: ''
   type: ContactUs
   url: https://www.fraudio.com/contact-us
-- group: other
-  title: ''
-  type: CardPaymentFraud
-  url: https://www.fraudio.com/card-payment-fraud-detection
-- group: other
-  title: ''
-  type: MerchantInitiatedFraud
-  url: https://www.fraudio.com/merchant-initiated-fraud-detection
-- group: other
-  title: ''
-  type: AntiMoneyLaundering
-  url: https://www.fraudio.com/anti-money-laundering
 - group: auth
   title: ''
   type: AuthorisedPushPaymentFraud
@@ -85,10 +165,6 @@ common:
   title: ''
   type: MoneyMuleDetection
   url: https://www.fraudio.com/money-mule-detection
-- group: other
-  title: ''
-  type: CaseStudies
-  url: https://www.fraudio.com/case-studies
 - group: company
   title: ''
   type: LinkedIn
@@ -101,49 +177,97 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/lifeatfraudio
+coverage:
+  checked: '2026-12-09'
+  detail: Docs are publicly accessible but provide no OpenAPI or other machine‑readable contract.
+  evidence:
+  - status: 200
+    url: https://docs.fraudio.com/1.0/api-endpoints/api-intro
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-25'
 description: Fraudio is an Amsterdam-based payments fraud detection and financial-crime scale-up founded in 2019 by João Moura (CEO), Nathan Trousdell (COO), and team, with additional offices in London, Lisbon, and Barcelona. Fraudio delivers AI- and machine-learning-driven fraud detection as a managed service to merchant acquirers, payment service providers, card issuers, and banks, with a product line that covers card payment fraud, merchant initiated fraud, anti-money laundering, authorised push payment (APP) fraud, and money mule detection. The company markets itself as "Generation 3" fraud detection, advancing past rule-based (Gen 1) and bespoke per-customer ML (Gen 2) approaches by training a single centralized "patent pending AI super brain" on the pooled transaction history of all of its customers, claiming network-effect performance gains versus single-tenant models. Fraudio integrates with customers through a plug-and-play real-time scoring API with sub-100ms response times, configurable
   risk-appetite thresholds, and no upfront integration or setup cost. Customers include Viva Wallet, Silverflow, Pismo, Bancontact, Fazz, PayTabs, IXOPAY, Bold.co, SaltPay, WiPay, ePayco, and LOQR. Fraudio is ISO 27001 certified, was selected for the Visa Innovation Program (2023), is co-financed by the EU Lisboa 2030 programme, has raised roughly $3.3M seed plus a Series A round (March 2025), and counts BigStar Ventures, BYND Venture Capital, Teya, Viva Wallet, Portugal Ventures, Iberis Capital, Shilling, and CTT among its investors. There is no public developer portal, no open API reference, no public OpenAPI spec, no SDK, and no GitHub organization — the fraud-scoring API is delivered as a gated B2B integration through a commercial sales process.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/fraudio.png
+json_schemas:
+- name: PostV1TransactionsAccountBankTransfersRequest
+  property_count: 1
+  slug: fraudio-post-v1-transactions-account-bank-transfers-request
+- name: PostV1TransactionsChargebacksRequest
+  property_count: 1
+  slug: fraudio-post-v1-transactions-chargebacks-request
+- name: PostV1TransactionsDisputeEventsRequest
+  property_count: 1
+  slug: fraudio-post-v1-transactions-dispute-events-request
+- name: PostV1TransactionsPaymentFraudScoreRequest
+  property_count: 60
+  slug: fraudio-post-v1-transactions-payment-fraud-score-request
+- name: PostV1TransactionsPostAuthRequest
+  property_count: 14
+  slug: fraudio-post-v1-transactions-post-auth-request
+- name: PostV1TransactionsScoreRequest
+  property_count: 60
+  slug: fraudio-post-v1-transactions-score-request
+jsonld:
+- class_count: 7
+  name: Fraudio Context
+  property_count: 79
+  slug: fraudio-context
 layout: provider
 modified: '2026-05-25'
 name: Fraudio
 nav: Providers
 network: true
-overview: 'Fraudio is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Fraud Prevention, Payment Fraud, AML, Financial Crime, and Payments.
+overview: 'Fraudio is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Fraud Prevention, Payment Fraud, AML, Financial Crime, and Payments.
 
 
-  Fraudio''s developer surface includes engineering blog and 13 more developer resources.'
+  The Fraudio catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+
+
+  Fraudio''s developer surface includes changelog, pricing, getting-started guide, documentation, engineering blog, and 22 more developer resources.'
 random_paper: 18
+rules:
+- authorship: generated
+  effective_rule_count: 79
+  extends:
+  - spectral:oas
+  name: Fraudio API Rules
+  rule_count: 38
+  severity_counts:
+    error: 36
+    hint: 0
+    info: 1
+    warn: 1
+  slug: fraudio-rules
 score:
-  band: minimal
-  composite: 2.4
+  band: thin
+  composite: 32.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.93
+      contribution: -1.31
       facet: regulatory
       mean: 19.5
-      score: 0.0
+      score: 10.8
       weight: 0.15
-    base: 5.3
+    base: 34.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 2.38
+    uncapped: 32.76
   coverage:
-    artifact_dirs: 5
-    catalog_earned: 27.0
+    artifact_dirs: 22
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 88.0
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 30.4
   facets:
-    access_clarity: 0.0
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 2.4
-    discoverability: 48.2
-    operational_transparency: 0.0
+    access_clarity: 25.5
+    contract_governance: 22.0
+    contract_quality: 34.2
+    developer_ergonomics: 32.6
+    discoverability: 66.1
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -153,16 +277,23 @@ score:
     - benelux
     - europe
   previous_composite: 2.4
-  provenance: null
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 10.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

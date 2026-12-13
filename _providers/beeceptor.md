@@ -19,15 +19,16 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-28'
+  score: 54.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -79,7 +81,7 @@ apis:
   description: The State Store API from Beeceptor — 2 operation(s) for state store.
   name: Beeceptor State Store API
   slug: beeceptor-state-store-api
-artifact_total: 32
+artifact_total: 45
 collections:
 - collection_type: open
   name: Beeceptor Endpoint Settings API
@@ -97,6 +99,101 @@ collections:
   name: Beeceptor API
   slug: open-beeceptor
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://beeceptor.com/pages/terms-of-service/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://beeceptor.com/pages/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/beeceptor/plans/beeceptor-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/beeceptor-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/beeceptor/rules/beeceptor-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/beeceptor-rules.yml
+- group: design
+  href: https://artifacts.apis.io/beeceptor/json-ld/beeceptor-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/beeceptor-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/beeceptor/vocabulary/beeceptor-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/beeceptor-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/beeceptor/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/beeceptor/data-model/beeceptor-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/beeceptor-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/beeceptor/errors/beeceptor-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/beeceptor-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/beeceptor/conformance/beeceptor-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/beeceptor-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/beeceptor/mcp/beeceptor-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/beeceptor-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/beeceptor/well-known/beeceptor-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/beeceptor-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/beeceptor/hosts/beeceptor-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/beeceptor-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/beeceptor/integrations/beeceptor-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/beeceptor-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/beeceptor/vendors/beeceptor-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/beeceptor-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/beeceptor/packages/beeceptor-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/beeceptor-packages.yml
+- group: build
+  href: https://artifacts.apis.io/beeceptor/packages/beeceptor-packages.yml
+  title: ''
+  type: Packages
+  url: packages/beeceptor-packages.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://app.beeceptor.com/login
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://beeceptor.com/changelog/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.beeceptor.com/
 - group: operate
   href: https://artifacts.apis.io/beeceptor/rate-limits/beeceptor-rate-limits.yml
   title: ''
@@ -142,22 +239,10 @@ common:
   title: ''
   type: FAQ
   url: https://beeceptor.com/faq/
-- group: company
-  title: ''
-  type: Blog
-  url: https://beeceptor.com/blog/
 - group: operate
   title: ''
   type: StatusPage
   url: https://beeceptorstatus.statuspage.io
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://beeceptor.com/privacy-policy/
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://beeceptor.com/terms-of-service/
 - group: build
   title: ''
   type: GitHubOrganization
@@ -166,6 +251,26 @@ common:
   title: ''
   type: Plans
   url: ''
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/beeceptor/claude-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/beeceptor/cursor-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/beeceptor/claude-ai
+coverage:
+  checked: '2026-12-08'
+  detail: Documentation is rendered via Docusaurus JavaScript, preventing machine‑readable spec extraction.
+  evidence:
+  - status: 200
+    url: https://docs.beeceptor.com/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2025-01-08'
 description: Beeceptor is an API mocking, HTTP debugging, and proxy platform that lets developers create mock servers instantly without any coding. It supports REST, SOAP, GraphQL, and gRPC mocking, provides real-time HTTP traffic inspection, webhook testing, local tunneling, and AI-powered spec generation. Teams use Beeceptor to unblock frontend, backend, and QA workflows by simulating APIs before they are built or while avoiding dependencies on live services.
 features:
@@ -190,6 +295,42 @@ integrations:
   name: Sendgrid
 - description: Integrate Beeceptor programmatic API (Scale plan and above) into CI/CD pipelines to automate mock provisioning and teardown during testing.
   name: CI/CD Pipelines
+json_schemas:
+- name: Certificate
+  property_count: 6
+  slug: beeceptor-certificate
+- name: EndpointSettings
+  property_count: 10
+  slug: beeceptor-endpoint-settings
+- name: Job
+  property_count: 9
+  slug: beeceptor-job
+- name: PaginationNew
+  property_count: 3
+  slug: beeceptor-pagination-new
+- name: Pagination
+  property_count: 4
+  slug: beeceptor-pagination
+- name: RequestLog
+  property_count: 0
+  slug: beeceptor-request-log
+- name: RequestLogVerbose
+  property_count: 10
+  slug: beeceptor-request-log-verbose
+- name: Rule
+  property_count: 5
+  slug: beeceptor-rule
+- name: RuleWithId
+  property_count: 6
+  slug: beeceptor-rule-with-id
+- name: StateItem
+  property_count: 4
+  slug: beeceptor-state-item
+jsonld:
+- class_count: 17
+  name: Beeceptor Context
+  property_count: 56
+  slug: beeceptor-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.beeceptor.com over HTTP.
@@ -202,15 +343,15 @@ network: true
 overview: 'Beeceptor publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Endpoint Settings API, Mock Rules API, Request History API, and 2 more. Tagged areas include API Mocking, Automation, Debugging, HTTP Proxy, and Integration.
 
 
-  The Beeceptor catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Beeceptor catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Beeceptor''s developer surface includes authentication, developer portal, pricing, FAQ, engineering blog, and 10 more developer resources.'
+  Beeceptor''s developer surface includes changelog, documentation, authentication, developer portal, pricing, FAQ, and 29 more developer resources.'
 plans:
 - name: Beeceptor Plans Pricing
   plan_count: 1
   slug: beeceptor-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 1
   name: Beeceptor Rate Limits
@@ -229,15 +370,15 @@ rules:
     warn: 2
   slug: beeceptor-rules
 score:
-  band: thin
-  composite: 38.2
+  band: developing
+  composite: 50.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: -0.64
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 10.8
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -245,42 +386,44 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 38.04
+    base: 49.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.17
+    uncapped: 50.01
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 40.5
+    artifact_dirs: 29
+    catalog_earned: 61.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 74.5
+    catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 11.8
   facets:
-    access_clarity: 12.8
-    contract_governance: 13.6
-    contract_quality: 59.0
-    developer_ergonomics: 50.0
+    access_clarity: 23.4
+    contract_governance: 22.0
+    contract_quality: 73.8
+    developer_ergonomics: 62.1
     discoverability: 60.0
-    operational_transparency: 23.8
+    operational_transparency: 38.1
   previous_composite: 38.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 10.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 22.2
@@ -294,6 +437,12 @@ security:
   name: Beeceptor Domain Security
   slug: beeceptor-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 2
+skills:
+- name: beeceptor-create-and-fetch-mock-rule
+  slug: beeceptor-create-and-fetch-mock-rule
+- name: beeceptor-endpoint-settings-update
+  slug: beeceptor-endpoint-settings-update
 slug: beeceptor
 tags:
 - API Mocking

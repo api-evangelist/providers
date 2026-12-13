@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 7.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Project-specific HTTPS gateway that Apidoor runs in front of a seller's existing upstream API. Customers call https://{slug}.apdr.io (or a verified custom domain) with an Apidoor-issued key in the X-A
@@ -192,8 +194,8 @@ rate_limits:
   name: Apidoor Rate Limits
   slug: apidoor-rate-limits
 score:
-  band: thin
-  composite: 34.4
+  band: emerging
+  composite: 25.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -202,24 +204,24 @@ score:
       mean: 15.1
       score: 14.7
       weight: 0.15
-    base: 34.43
+    base: 25.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.37
+    uncapped: 25.51
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 61.0
     catalog_earned_first_party: 24.0
     catalog_gap: 54.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -8.9
   facets:
-    access_clarity: 63.8
+    access_clarity: 55.3
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 38.1
+    developer_ergonomics: 11.6
     discoverability: 73.2
-    operational_transparency: 47.6
+    operational_transparency: 33.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -235,13 +237,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/apidoor/apidoor-2026-12-08T192415.png
 security:
 - kind: authentication
   name: Apidoor Authentication

@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://rt.tonapi.io
@@ -54,6 +56,11 @@ asyncapis:
   name: Tonapi Webhooks
   slug: tonapi-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/tonapi/capabilities/tonapi-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/tonapi-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/tonapi/rules/tonapi-rules.yml
   title: ''
@@ -191,8 +198,8 @@ overview: 'TonAPI is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The TonAPI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  TonAPI''s developer surface includes documentation, API reference, support, engineering blog, and 16 more developer resources.'
-random_paper: 1
+  TonAPI''s developer surface includes documentation, API reference, support, engineering blog, and 17 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -207,8 +214,8 @@ rules:
     warn: 2
   slug: tonapi-rules
 score:
-  band: thin
-  composite: 28.2
+  band: emerging
+  composite: 24.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -217,22 +224,22 @@ score:
       mean: 15.1
       score: 8.8
       weight: 0.15
-    base: 29.19
+    base: 25.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.24
+    uncapped: 24.32
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.9
   facets:
     access_clarity: 8.5
     contract_governance: 22.0
     contract_quality: 34.2
-    developer_ergonomics: 45.2
+    developer_ergonomics: 25.6
     discoverability: 57.1
     operational_transparency: 11.9
   needs_work:
@@ -256,8 +263,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 8.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -16,14 +16,15 @@ agent_readiness:
     agent_card: false
     agent_skills: false
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: platform
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.0
-  scored_at: '2026-11-28'
+  score: 27.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -71,16 +73,16 @@ apis:
   slug: ikea-parts-api
 - baseURL: https://www.ikea.com/{country}/{language}
   baseurl_source: declared
-  description: Everything about Products
-  name: IKEA Products API
-  slug: ikea-products-api
-- baseURL: https://www.ikea.com/{country}/{language}
-  baseurl_source: declared
   conformant_ops: 1
   description: Everything about Stores
   name: IKEA Stores API
   slug: ikea-stores-api
-artifact_total: 72
+- baseURL: https://www.ikea.com/{country}/{language}
+  baseurl_source: declared
+  description: Everything about Products
+  name: IKEA Products API
+  slug: ikea-products-api
+artifact_total: 82
 collections:
 - collection_type: open
   name: IKEA After Purchase Ordering API
@@ -110,6 +112,107 @@ collections:
   name: IKEA After Purchase Ordering Availability Stores API
   slug: open-ikea-stores-api
 common:
+- group: build
+  href: https://artifacts.apis.io/ikea/packages/ikea-packages.yml
+  title: ''
+  type: Packages
+  url: packages/ikea-packages.yml
+- group: design
+  href: https://artifacts.apis.io/ikea/rules/ikea-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ikea-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ikea/rules/ikea-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ikea-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ikea/json-ld/ikea-search-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ikea-search-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ikea/json-ld/ikea-sales-item-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ikea-sales-item-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ikea/json-ld/ikea-product-catalog-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ikea-product-catalog-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ikea/json-ld/ikea-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ikea-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ikea/json-ld/ikea-after-purchase-ordering-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ikea-after-purchase-ordering-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ikea/vocabulary/ikea-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ikea-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/ikea/data-model/ikea-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/ikea-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://bugs.ikea.com/
+- group: design
+  href: https://artifacts.apis.io/ikea/errors/ikea-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ikea-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/ikea/conformance/ikea-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ikea-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/ikea/well-known/ikea-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ikea-security.txt
+- group: agent
+  href: https://artifacts.apis.io/ikea/well-known/ikea-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ikea-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ikea/hosts/ikea-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ikea-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/ikea/integrations/ikea-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/ikea-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/ikea/vendors/ikea-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ikea-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.ikea.com/global/en/support/faq/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.ikea.com/global/en/legal/privacy-cookie-statement/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.ikea.com/global/en/newsroom/
 - group: other
   href: https://artifacts.apis.io/ikea/capabilities/ikea-capability-edges.yml
   title: ''
@@ -187,6 +290,16 @@ common:
   title: ikeaScraper (Mirzaei81)
   type: CodeExamples
   url: https://github.com/Mirzaei81/ikeaScraper
+coverage:
+  checked: '2026-12-09'
+  detail: All OpenAPI and MCP endpoints returned 403 (opaque) indicating authentication is required to access the API specifications.
+  evidence:
+  - status: 403
+    url: https://api.prod.apo.ingka.com/mcp
+  - status: 403
+    url: https://api.test.apo.ingka.com/mcp
+  reason: auth-required
+  state: gated
 created: '2026-05-05'
 description: A Swedish multinational furniture and home goods retailer known for its affordable, ready-to-assemble products. Operates hundreds of stores worldwide and is the world's largest furniture retailer with a distinctive showroom-based shopping experience. IKEA does not publish an official public developer API or developer portal; the surfaces profiled here are community reverse-engineered specs of the IKEA storefront (Product Catalog, Search, Sales Item availability, After Purchase Ordering / spare parts) plus the local-network API of the DIRIGERA smart home hub. All artifacts are community-built and unofficial — they may change at any time and are not affiliated with, endorsed by, or supported by IKEA.
 examples:
@@ -219,6 +332,18 @@ json_schemas:
 - name: status
   property_count: 0
   slug: ikea-after-purchase-ordering-status
+- name: AvailabilityEnvelope
+  property_count: 5
+  slug: ikea-availability-envelope
+- name: Category
+  property_count: 5
+  slug: ikea-category
+- name: MoreProducts
+  property_count: 3
+  slug: ikea-more-products
+- name: Part
+  property_count: 8
+  slug: ikea-part
 - name: Category
   property_count: 5
   slug: ikea-product-catalog-category
@@ -228,6 +353,15 @@ json_schemas:
 - name: Store
   property_count: 18
   slug: ikea-product-catalog-store
+- name: ProductDetails
+  property_count: 15
+  slug: ikea-product-details
+- name: ProductListPage
+  property_count: 3
+  slug: ikea-product-list-page
+- name: ProductParts
+  property_count: 5
+  slug: ikea-product-parts
 - name: AvailabilityEnvelope
   property_count: 5
   slug: ikea-sales-item-availability-envelope
@@ -264,12 +398,18 @@ json_schemas:
 - name: MoreProductsEnvelope
   property_count: 1
   slug: ikea-search-more-products-envelope
+- name: SearchPart
+  property_count: 9
+  slug: ikea-search-part
 - name: ProductListPageEnvelope
   property_count: 9
   slug: ikea-search-product-list-page-envelope
 - name: Product
   property_count: 31
   slug: ikea-search-product
+- name: Store
+  property_count: 18
+  slug: ikea-store
 json_structures:
 - name: IKEA After Purchase Ordering Part Structure
   property_count: 8
@@ -339,6 +479,10 @@ jsonld:
   name: Ikea After Purchase Ordering Context
   property_count: 14
   slug: ikea-after-purchase-ordering-context
+- class_count: 18
+  name: Ikea Context
+  property_count: 101
+  slug: ikea-context
 - class_count: 3
   name: Ikea Product Catalog Context
   property_count: 34
@@ -359,11 +503,11 @@ network: true
 overview: 'IKEA publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Availability API, Categories API, Parts API, and 3 more. Tagged areas include Retail, Home Furnishings, Consumer Products, Open Source, and Community.
 
 
-  The IKEA catalog on APIs.io includes 4 JSON-LD contexts and 2 Spectral governance rulesets.
+  The IKEA catalog on APIs.io includes 5 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  IKEA''s developer surface includes authentication, engineering blog, code examples, and 15 more developer resources.'
-random_paper: 20
+  IKEA''s developer surface includes support, authentication, engineering blog, code examples, and 35 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -389,50 +533,60 @@ rules:
     warn: 19
   slug: ikea-rules
 score:
-  band: thin
-  composite: 36.1
+  band: developing
+  composite: 40.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 1.71
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 26.5
       weight: 0.15
-    base: 35.02
+    - against: base
+      contribution: -4.26
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    base: 42.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.13
+    uncapped: 40.02
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 50.5
+    artifact_dirs: 29
+    catalog_earned: 64.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 64.5
+    catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.9
   facets:
-    access_clarity: 0.0
-    contract_governance: 13.6
-    contract_quality: 68.7
-    developer_ergonomics: 40.5
-    discoverability: 62.5
+    access_clarity: 8.5
+    contract_governance: 31.8
+    contract_quality: 75.4
+    developer_ergonomics: 44.2
+    discoverability: 75.0
     operational_transparency: 14.3
+  open_source:
+    applies: true
+    score: 0.0
   previous_composite: 36.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 26.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -461,5 +615,20 @@ tags:
 - Community
 - Unofficial API
 - Smart Home
+- B2B
+- Big-Box
+- Buy Back
+- Click and Collect
+- Delivery
+- E-Commerce
+- Furniture
+- Home Smart
+- IKEA Family
+- Kitchen
+- Loyalty
+- Mobile App
+- Planning Tools
+- Sustainability
+- Swedish
 website: https://www.ikea.com/
 ---

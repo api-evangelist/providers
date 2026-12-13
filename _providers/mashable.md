@@ -41,11 +41,10 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -179,7 +178,7 @@ modified: '2026-05-19'
 name: Mashable
 nav: Providers
 network: true
-overview: 'Mashable publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Articles API and Headlines API. Tagged areas include Articles, Digital Culture, Headlines, Media, and News.
+overview: 'Mashable publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Articles API and Headlines API. Tagged areas include Articles, Digital Culture, Headlines, Media, and News.
 
 
   The Mashable catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -190,7 +189,7 @@ plans:
 - name: Mashable Plans Pricing
   plan_count: 3
   slug: mashable-plans-pricing
-random_paper: 23
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Mashable Rate Limits
@@ -210,7 +209,7 @@ rules:
   slug: mashable-rules
 score:
   band: thin
-  composite: 33.9
+  composite: 32.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -219,9 +218,9 @@ score:
       mean: 15.1
       score: 13.7
       weight: 0.15
-    base: 34.13
+    base: 33.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.92
+    uncapped: 32.87
   coverage:
     artifact_dirs: 15
     catalog_earned: 47.5
@@ -233,11 +232,11 @@ score:
   facets:
     access_clarity: 23.4
     contract_governance: 13.6
-    contract_quality: 52.0
+    contract_quality: 47.8
     developer_ergonomics: 33.3
     discoverability: 66.1
     operational_transparency: 11.9
-  previous_composite: 33.9
+  previous_composite: 32.9
   provenance:
     agentic_access: derived
     contracts:
@@ -251,8 +250,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

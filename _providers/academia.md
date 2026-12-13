@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,10 +42,20 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
+- group: other
+  href: https://artifacts.apis.io/academia/hosts/academia-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/academia-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/academia/vendors/academia-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/academia-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/academia/security/academia-vulnerability-disclosure.yml
   title: ''
@@ -88,11 +100,6 @@ common:
   title: ''
   type: WellKnown
   url: well-known/academia-well-known.yml
-- group: agent
-  href: https://artifacts.apis.io/academia/llms/academia-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/academia-llms.txt
 - group: commercial
   href: https://artifacts.apis.io/academia/terms/academia-terms-of-service.yml
   title: ''
@@ -118,24 +125,6 @@ common:
   title: ''
   type: DataLicense
   url: data-license/academia-data-license.yml
-coverage:
-  checked: '2026-08-06'
-  detail: Academia.edu is an end-user research-sharing product with no developer program of any kind - its own 2,624-line robots.txt enumerates the whole site with no /developers, /docs or API-reference section and Disallows the internal /v0/* JSON endpoints its web client calls to every named crawler, and the GitHub org's 81 public repositories are all internal Rails tooling and forks with no client SDK or specification.
-  evidence:
-  - status: 404
-    url: https://www.academia.edu/llms.txt
-  - status: 404
-    url: https://www.academia.edu/.well-known/api-catalog
-  - status: 404
-    url: https://www.academia.edu/.well-known/agent-card.json
-  - status: 200
-    url: https://www.academia.edu/robots.txt
-  - status: 200
-    url: https://www.academia.edu/.well-known/security.txt
-  - status: 403
-    url: https://www.academia.edu/
-  reason: no-developer-program
-  state: none
 created: '2026-08-06'
 description: Academia (Academia.edu, Academia Inc.) is a San Francisco based platform for sharing and discovering academic research, founded in 2008 by Richard Price. Registered researchers upload papers, build public profiles, follow research interests and track readership analytics across a corpus of tens of millions of documents, and the company also runs the Academia journals program and sells Academia Premium subscriptions for advanced search, mentions, reader analytics and bulk PDF downloads. Academia publishes no public developer program, API reference or machine-readable specification; the /v0 JSON endpoints its own web client calls are explicitly disallowed to crawlers in robots.txt. It does publish an RFC 9116 security.txt with a named security contact and a disclosure posture, and a long per-crawler robots.txt that names AI and agent user-agents individually.
 image: https://www.academia.edu/favicon.ico
@@ -147,8 +136,8 @@ network: true
 overview: 'Academia is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Academic Research, Research Papers, Scholarly Publishing, and Higher Education.
 
 
-  Academia''s developer surface includes support and 15 more developer resources.'
-random_paper: 25
+  Academia''s developer surface includes support and 16 more developer resources.'
+random_paper: 21
 score:
   band: emerging
   composite: 14.9
@@ -160,11 +149,11 @@ score:
       mean: 18.4
       score: 19.6
       weight: 0.15
-    base: 14.74
+    base: 14.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.92
+    uncapped: 14.9
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -175,19 +164,20 @@ score:
     access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 55.4
     operational_transparency: 14.3
   previous_composite: 14.9
-  provenance: null
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
     score: 19.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -202,7 +192,7 @@ security:
 - kind: vulnerability-disclosure
   name: Academia Vulnerability Disclosure
   slug: academia-vulnerability-disclosure
-  summary_line: Bugcrowd · security.txt · contact published
+  summary_line: security.txt · contact published
 slug: academia
 tags:
 - Company

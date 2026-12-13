@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,14 +42,9 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.0
-  scored_at: '2026-11-28'
-api_count: 7
+  scored_at: '2026-12-12'
+api_count: 6
 apis:
-- baseURL: https://staging-messenger.haptikapi.com
-  baseurl_source: spec
-  description: Conversational AI platform API documented at Haptik Docs
-  name: Haptik API
-  slug: haptik-api
 - baseURL: https://staging-messenger.haptikapi.com
   baseurl_source: declared
   description: The Gccs Ws API from Haptik — 1 operation(s) for gccs ws.
@@ -78,7 +75,7 @@ apis:
   description: The User API from Haptik — 2 operation(s) for user.
   name: Haptik User API
   slug: haptik-user-api
-artifact_total: 19
+artifact_total: 18
 asyncapis:
 - description: ''
   name: Haptik Webhooks
@@ -242,14 +239,14 @@ modified: '2026-10-13'
 name: Haptik
 nav: Providers
 network: true
-overview: 'Haptik is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Gccs Ws API, Haptik API, and 5 more. Tagged areas include Company, Artificial Intelligence, Conversational AI, Messaging, and Enterprise.
+overview: 'Haptik is listed with 6 APIs on the [APIs.io](https://apis.io/) network, including Gccs Ws API, Haptik API, Integration API, and 3 more. Tagged areas include Company, Artificial Intelligence, Conversational AI, Messaging, and Enterprise.
 
 
   The Haptik catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
   Haptik''s developer surface includes changelog, support, engineering blog, getting-started guide, documentation, and 20 more developer resources.'
-random_paper: 17
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -265,7 +262,7 @@ rules:
   slug: haptik-rules
 score:
   band: thin
-  composite: 37.1
+  composite: 37.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -280,23 +277,23 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 35.81
+    base: 36.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.1
+    uncapped: 37.88
   coverage:
     artifact_dirs: 23
-    catalog_earned: 58.8
+    catalog_earned: 63.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 56.3
+    catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.8
   facets:
     access_clarity: 42.6
     contract_governance: 35.6
-    contract_quality: 34.5
-    developer_ergonomics: 28.6
-    discoverability: 58.9
+    contract_quality: 34.6
+    developer_ergonomics: 27.9
+    discoverability: 67.9
     operational_transparency: 21.4
   previous_composite: 37.1
   provenance:
@@ -317,8 +314,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 16.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

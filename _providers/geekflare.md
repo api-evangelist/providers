@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.geekflare.com
@@ -261,6 +263,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/geekflare-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/geekflare/geekflare-skills
 created: '2026-05-28'
 description: 'Geekflare is an API platform for AI agents and web automation: one account and one x-api-key give access to AI-ready web scraping, web and news search with grounded answers, screenshots, PDF generation, brand data, and website/DNS/TLS/network testing — all returning structured JSON or clean Markdown, backed by an OpenAPI 3.1 contract, official Node.js and Python SDKs, and a hosted MCP server, with a permanent free tier of 500 credits per month.'
 finops:
@@ -287,7 +293,7 @@ overview: 'Geekflare publishes 1 API contract indexed on the [APIs.io](https://a
   The Geekflare catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Geekflare''s developer surface includes authentication, engineering blog, pricing, support, signup flow, changelog, sandbox, and 31 more developer resources.'
+  Geekflare''s developer surface includes authentication, engineering blog, pricing, support, signup flow, changelog, sandbox, and 32 more developer resources.'
 plans:
 - name: Geekflare Plans Pricing
   plan_count: 9
@@ -295,7 +301,7 @@ plans:
 - name: Geekflare Price Estimates
   plan_count: 0
   slug: geekflare-price-estimates
-random_paper: 24
+random_paper: 10
 rate_limits:
 - limit_count: 5
   name: Geekflare Rate Limits
@@ -315,7 +321,7 @@ rules:
   slug: geekflare-rules
 score:
   band: strong
-  composite: 65.8
+  composite: 65.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -330,9 +336,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.47
+    base: 63.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.8
+    uncapped: 65.48
   coverage:
     artifact_dirs: 36
     catalog_earned: 68.5
@@ -340,12 +346,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 60.0
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 68.3
     operational_transparency: 64.3
   previous_composite: 65.8
@@ -364,8 +370,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

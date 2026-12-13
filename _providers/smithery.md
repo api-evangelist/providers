@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.6
-  scored_at: '2026-11-28'
+  score: 50.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 1
@@ -54,7 +56,7 @@ agentic_access:
   operation_count: 61
   slug: smithery-agentic-access
   summary_line: 61 operations · 34 acting · 1 human-in-the-loop
-api_count: 2
+api_count: 3
 apis:
 - baseURL: https://api.smithery.ai
   baseurl_source: declared
@@ -104,7 +106,7 @@ apis:
   description: The tokens API from Smithery — 1 operation(s) for tokens.
   name: Smithery Tokens API
   slug: smithery-tokens-api
-artifact_total: 42
+artifact_total: 46
 collections:
 - collection_type: open
   name: Smithery Platform connect API
@@ -140,6 +142,66 @@ collections:
   name: Smithery Platform API
   slug: open-smithery
 common:
+- group: design
+  href: https://artifacts.apis.io/smithery/rules/smithery-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/smithery-rules.yml
+- group: design
+  href: https://artifacts.apis.io/smithery/rules/smithery-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/smithery-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/smithery/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/smithery/data-model/smithery-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/smithery-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/smithery/errors/smithery-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/smithery-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/smithery/conformance/smithery-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/smithery-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/smithery/overlays/smithery-health-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/smithery-health-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/smithery/well-known/smithery-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/smithery-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/smithery/hosts/smithery-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/smithery-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/smithery/integrations/smithery-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/smithery-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/smithery/vendors/smithery-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/smithery-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/smithery/packages/smithery-packages.yml
+  title: ''
+  type: Packages
+  url: packages/smithery-packages.yml
 - group: other
   href: https://artifacts.apis.io/smithery/capabilities/smithery-capability-edges.yml
   title: ''
@@ -352,18 +414,18 @@ modified: '2026-05-22'
 name: Smithery
 nav: Providers
 network: true
-overview: 'Smithery publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Connect API, connect.mcp API, Domains API, and 6 more. Tagged areas include Artificial Intelligence, LLM, MCP, AI Agents, and Developer Tools.
+overview: 'Smithery publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Connect API, connect.mcp API, Domains API, and 6 more. Tagged areas include Artificial Intelligence, LLM, MCP, AI Agents, and Developer Tools.
 
 
   The Smithery catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Smithery''s developer surface includes authentication, documentation, CLI, engineering blog, tooling, and 30 more developer resources.'
+  Smithery''s developer surface includes authentication, documentation, CLI, engineering blog, tooling, and 42 more developer resources.'
 plans:
 - name: Smithery Plans Pricing
   plan_count: 3
   slug: smithery-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Smithery Rate Limits
@@ -394,7 +456,7 @@ rules:
   slug: smithery-rules
 score:
   band: developing
-  composite: 44.8
+  composite: 43.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -409,41 +471,43 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 44.05
+    base: 42.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.8
+    uncapped: 43.14
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 69.0
+    artifact_dirs: 37
+    catalog_earned: 72.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 46.0
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 6.4
-    contract_governance: 27.3
+    contract_governance: 31.8
     contract_quality: 78.9
-    developer_ergonomics: 53.6
-    discoverability: 75.0
+    developer_ergonomics: 40.1
+    discoverability: 80.0
     operational_transparency: 11.9
   previous_composite: 44.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 77.8
       total: 9
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -458,6 +522,16 @@ security:
   name: Smithery Domain Security
   slug: smithery-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: smithery-create-publish-server
+  slug: smithery-create-publish-server
+- name: smithery-download-skill
+  slug: smithery-download-skill
+- name: smithery-manage-api-keys
+  slug: smithery-manage-api-keys
+- name: smithery-namespaces-create-and-list
+  slug: smithery-namespaces-create-and-list
 slug: smithery
 tags:
 - Artificial Intelligence

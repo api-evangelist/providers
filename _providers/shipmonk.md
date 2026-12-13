@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.4
-  scored_at: '2026-11-28'
+  score: 51.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -65,26 +67,93 @@ apis:
   baseurl_source: declared
   description: The Orders API from ShipMonk — 5 operation(s) for orders.
   name: ShipMonk Orders API
+  phrasing_intents:
+  - id: post-v1-integrations-order
+    intent: Create or update an order from a store
+    question: How do I push an order from my store into ShipMonk?
+  - id: get-v1-integrations-orders
+    intent: Look up one order by its key
+    question: Can I fetch a single order by its external order key?
+  - id: get-v1-integrations-orders-list
+    intent: List orders across stores
+    question: How do I pull all the orders from my stores?
+  - id: post-v1-integrations-sandbox-complete-order
+    intent: Ship an order in the sandbox
+    question: How do I simulate a warehouse shipment of an order in my sandbox?
+  - id: post-v1-integrations-submit-order
+    intent: Submit an order for fulfillment
+    question: How do I release an order into the fulfillment queue?
+  phrasing_ops: 5
   slug: shipmonk-orders-api
 - baseURL: https://api.shipmonk.com
   baseurl_source: declared
   description: The Products API from ShipMonk — 4 operation(s) for products.
   name: ShipMonk Products API
+  phrasing_intents:
+  - id: post-v1-integrations-product
+    intent: Create a product for inventory sync
+    question: How do I add a product to ShipMonk so it shows up in inventory sync?
+  - id: post-v1-integrations-products-search
+    intent: Search products for inventory sync
+    question: Which products have changed inventory since a certain date, for inventory sync?
+  - id: get-v1-integrations-products-search-paginate
+    intent: Fetch inventory sync search results
+    question: How do I fetch the next page of products from an inventory sync search?
+  - id: get-v1-products
+    intent: List products
+    question: What products are in my account, sorted by last update?
+  phrasing_ops: 4
   slug: shipmonk-products-api
 - baseURL: https://api.shipmonk.com
   baseurl_source: declared
   description: The Receivings API from ShipMonk — 4 operation(s) for receivings.
   name: ShipMonk Receivings API
+  phrasing_intents:
+  - id: get-v1-integrations-receiving
+    intent: Get a receiving by ASN or receiving key
+    question: How do I look up a receiving when I only have its ASN?
+  - id: post-v1-integrations-receiving
+    intent: Create or update a receiving
+    question: How do I push an incoming shipment into ShipMonk from my ERP?
+  - id: get-v1-integrations-receipts-list
+    intent: List inbound receipts
+    question: Which inbound receipts have been processed at a particular warehouse?
+  - id: get-v1-integrations-receivings-list
+    intent: List incoming shipments (receivings)
+    question: What incoming shipments are waiting to be received at a warehouse?
+  - id: post-v1-integrations-sandbox-complete-receiving
+    intent: Complete a receiving in sandbox
+    question: How do I test receiving completion in the sandbox?
+  phrasing_ops: 5
   slug: shipmonk-receivings-api
 - baseURL: https://api.shipmonk.com
   baseurl_source: declared
   description: The Returns API from ShipMonk — 3 operation(s) for returns.
   name: ShipMonk Returns API
+  phrasing_intents:
+  - id: get-v1-integrations-returns
+    intent: Look up a return by RMA (deprecated)
+    question: How do I look up a return by its RMA number using the older returns endpoint?
+  - id: post-v1-integrations-returns
+    intent: Create or update a return
+    question: How do I record a customer return with a reason and items?
+  - id: get-v1-integrations-returns-list
+    intent: List returns
+    question: Which returns have arrived at a warehouse?
+  - id: post-v1-integrations-sandbox-complete-return
+    intent: Complete a return in sandbox
+    question: How do I simulate a return being received and completed in sandbox?
+  phrasing_ops: 4
   slug: shipmonk-returns-api
 - baseURL: https://api.shipmonk.com
   baseurl_source: declared
   description: The Warehouses API from ShipMonk — 1 operation(s) for warehouses.
   name: ShipMonk Warehouses API
+  phrasing_intents:
+  - id: get-v1-integrations-warehouses
+    intent: List enabled warehouses
+    question: Which of my warehouses are enabled for my account?
+  phrasing_ops: 1
   slug: shipmonk-warehouses-api
 - baseURL: https://api.shipmonk.com
   baseurl_source: declared
@@ -379,7 +448,7 @@ plans:
 - name: ShipMonk Plans Pricing
   plan_count: 0
   slug: shipmonk-plans-pricing
-random_paper: 15
+random_paper: 5
 rate_limits:
 - limit_count: 2
   name: ShipMonk Rate Limits
@@ -399,7 +468,7 @@ rules:
   slug: shipmonk-rules
 score:
   band: strong
-  composite: 59.0
+  composite: 58.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -414,9 +483,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 54.42
+    base: 54.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.97
+    uncapped: 58.77
   coverage:
     artifact_dirs: 41
     catalog_earned: 52.5
@@ -424,12 +493,12 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 63.8
     contract_governance: 18.2
     contract_quality: 60.9
-    developer_ergonomics: 45.8
+    developer_ergonomics: 44.8
     discoverability: 76.7
     operational_transparency: 57.1
   jurisdiction:
@@ -456,8 +525,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

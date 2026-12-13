@@ -15,37 +15,39 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: deployed
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: false
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 22.8
-  scored_at: '2026-11-28'
+  score: 34.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 1
@@ -53,69 +55,269 @@ agentic_access:
   operation_count: 66
   slug: browserbase-agentic-access
   summary_line: 66 operations · 28 acting · 1 human-in-the-loop
-api_count: 1
+api_count: 3
 apis:
-- baseURL: https://api.browserbase.com
-  baseurl_source: declared
-  description: The Contexts API from Browserbase — 2 operation(s) for contexts.
-  name: Browserbase Contexts API
-  slug: browserbase-contexts-api
 - baseURL: https://api.browserbase.com
   baseurl_source: declared
   description: The Extensions API from Browserbase — 2 operation(s) for extensions.
   name: Browserbase Extensions API
+  phrasing_intents:
+  - id: Extensions_upload
+    intent: Upload a browser extension
+    question: How do I upload a browser extension so it can be used in Browserbase?
+  - id: Extensions_get
+    intent: Get a browser extension
+    question: What does a particular extension on my account contain?
+  - id: Extensions_delete
+    intent: Delete a browser extension
+    question: How do I remove an extension I uploaded?
+  phrasing_ops: 3
   slug: browserbase-extensions-api
 - baseURL: https://api.browserbase.com
   baseurl_source: declared
   description: The Projects API from Browserbase — 3 operation(s) for projects.
   name: Browserbase Projects API
+  phrasing_intents:
+  - id: Projects_list
+    intent: List my Browserbase projects
+    question: Which Browserbase projects do I have?
+  - id: Projects_get
+    intent: Get a Browserbase project
+    question: How do I look up one Browserbase project by id?
+  - id: Projects_usage
+    intent: Get a project's usage
+    question: How many tokens has a project used?
+  phrasing_ops: 3
   slug: browserbase-projects-api
 - baseURL: https://api.browserbase.com
   baseurl_source: declared
   description: The Sessions API from Browserbase — 6 operation(s) for sessions.
   name: Browserbase Sessions API
+  phrasing_intents:
+  - id: Sessions_list
+    intent: List browser sessions
+    question: Which browser sessions are currently running?
+  - id: Sessions_create
+    intent: Create a browser session
+    question: How do I start a new browser session?
+  - id: Sessions_get
+    intent: Get a browser session
+    question: What is the current status of a browser session?
+  - id: Sessions_update
+    intent: Request a session complete
+    question: How do I tell a session to finish early?
+  - id: Sessions_getDebug
+    intent: Get live view URLs for a session
+    question: Can I get live view URLs for debugging a session?
+  - id: Sessions_getLogs
+    intent: Get a session's logs
+    question: Where can I read the logs from a browser session?
+  - id: Sessions_createRecordingDownloads
+    intent: Request session recording downloads
+    question: How do I get MP4 downloads of each page a session recorded?
+  - id: Sessions_listRecordingDownloads
+    intent: List session recording download status
+    question: Which pages of a session recording are ready to download?
+  phrasing_ops: 11
   slug: browserbase-sessions-api
 - baseURL: https://api.browserbase.com
   baseurl_source: declared
   description: The Agents API from Browserbase — 7 operation(s) for agents.
   name: Browserbase Agents API
+  phrasing_intents:
+  - id: Agents_create
+    intent: Create a reusable agent
+    question: How do I save a reusable agent with a system prompt?
+  - id: Agents_list
+    intent: List my reusable agents
+    question: Which reusable agents have I saved in Browserbase?
+  - id: AgentRuns_create
+    intent: Run an agent on a task
+    question: How do I get an agent to search the web and fill a form for me?
+  - id: AgentRuns_list
+    intent: List my agent runs
+    question: What runs have my agents completed?
+  - id: AgentRuns_get
+    intent: Get an agent run
+    question: What is the current status of an agent run?
+  - id: AgentRuns_messages
+    intent: List messages from an agent run
+    question: What did the agent say during a run?
+  - id: AgentRuns_resume
+    intent: Resume a paused agent run
+    question: How do I answer a verification code the agent asked for?
+  - id: AgentRuns_stop
+    intent: Stop an in-progress agent run
+    question: How do I cancel an agent run that is still running?
+  phrasing_ops: 11
   slug: browserbase-agents-api
 - baseURL: https://api.browserbase.com
   baseurl_source: declared
   description: The Certificates API from Browserbase — 2 operation(s) for certificates.
   name: Browserbase Certificates API
+  phrasing_intents:
+  - id: Certificates_upload
+    intent: Upload a certificate file
+    question: How do I upload a certificate to use with my browser sessions?
+  - id: Certificates_list
+    intent: List my uploaded certificates
+    question: Which certificates have I uploaded to Browserbase?
+  - id: Certificates_get
+    intent: Get a certificate
+    question: How do I view one certificate I uploaded?
+  - id: Certificates_delete
+    intent: Delete a certificate
+    question: How do I remove a certificate I no longer need?
+  phrasing_ops: 4
   slug: browserbase-certificates-api
 - baseURL: https://api.browserbase.com
   baseurl_source: declared
   description: The Downloads API from Browserbase — 2 operation(s) for downloads.
   name: Browserbase Downloads API
+  phrasing_intents:
+  - id: Downloads_list
+    intent: List downloads from a session
+    question: Which files has my browser session downloaded?
+  - id: Downloads_get
+    intent: Get a completed browser session download
+    question: Where do I download the file my browser session recorded?
+  - id: Downloads_delete
+    intent: Delete a download file
+    question: How do I remove a downloaded file from storage?
+  phrasing_ops: 3
   slug: browserbase-downloads-api
 - baseURL: https://api.browserbase.com
   baseurl_source: declared
   description: The Fetch API from Browserbase — 1 operation(s) for fetch.
   name: Browserbase Fetch API
+  phrasing_intents:
+  - id: Fetch_create
+    intent: Fetch a web page and its headers
+    question: How do I scrape a web page and return its raw content?
+  phrasing_ops: 1
   slug: browserbase-fetch-api
 - baseURL: https://api.browserbase.com
   baseurl_source: declared
   description: The Functions API from Browserbase — 13 operation(s) for functions.
   name: Browserbase Functions API
+  phrasing_intents:
+  - id: Functions_list
+    intent: List my functions
+    question: Which functions have I created in Browserbase?
+  - id: FunctionBuilds_list
+    intent: List function builds
+    question: What builds have been run for my functions?
+  - id: FunctionBuilds_get
+    intent: Get a function build
+    question: What happened in a specific function build?
+  - id: FunctionBuilds_getLogs
+    intent: Get a function build's logs
+    question: Can I read the logs from a function build?
+  - id: Invocations_get
+    intent: Get a function invocation
+    question: What was the result of a specific function invocation?
+  - id: Invocations_getLogs
+    intent: Get the logs for a function invocation
+    question: What did my browser function call log during its run?
+  - id: FunctionVersions_get
+    intent: Get a function version
+    question: What does a particular function version contain?
+  - id: FunctionVersions_listInvocations
+    intent: List invocations of a function version
+    question: Which invocations used a given function version?
+  phrasing_ops: 14
   slug: browserbase-functions-api
 - baseURL: https://api.browserbase.com
   baseurl_source: declared
   description: The Search API from Browserbase — 1 operation(s) for search.
   name: Browserbase Search API
+  phrasing_intents:
+  - id: Search_web
+    intent: Search the web and return structured results
+    question: How do I search the web and get structured results back?
+  phrasing_ops: 1
   slug: browserbase-search-api
 - baseURL: https://api.browserbase.com
   baseurl_source: declared
   description: The Secrets API from Browserbase — 3 operation(s) for secrets.
   name: Browserbase Secrets API
+  phrasing_intents:
+  - id: Secrets_list
+    intent: List project secrets
+    question: Which secrets are stored in my Browserbase project?
+  - id: Secrets_create
+    intent: Store a sealed secret
+    question: How do I store a secret value that is encrypted before sending?
+  - id: Secrets_getKeypair
+    intent: Get the project's sealed secret keypair
+    question: Where do I get the public key to seal a secret value?
+  - id: Secrets_get
+    intent: Get a secret
+    question: How do I fetch a stored secret by its id?
+  - id: Secrets_delete
+    intent: Delete a secret
+    question: How do I remove a secret from my project?
+  - id: Secrets_update
+    intent: Replace a secret's value
+    question: How do I rotate a secret's value without changing its name?
+  phrasing_ops: 6
   slug: browserbase-secrets-api
 - baseURL: https://api.browserbase.com
   baseurl_source: declared
   description: The Webhooks API from Browserbase — 3 operation(s) for webhooks.
   name: Browserbase Webhooks API
+  phrasing_intents:
+  - id: Webhooks_create
+    intent: Register an HTTPS endpoint for events
+    question: How do I get Browserbase events delivered to my own HTTPS endpoint?
+  - id: Webhooks_list
+    intent: List project webhooks
+    question: Which HTTPS endpoints am I receiving Browserbase events at?
+  - id: Webhooks_get
+    intent: Get a webhook's endpoint and event types
+    question: What URL and event types does a given webhook use?
+  - id: Webhooks_update
+    intent: Change a webhook's endpoint or event types
+    question: Can I point an existing webhook at a different HTTPS endpoint?
+  - id: Webhooks_delete
+    intent: Delete a webhook
+    question: How do I stop Browserbase from delivering events to an endpoint?
+  - id: Webhooks_rotateSecret
+    intent: Rotate a webhook's signing secret
+    question: How do I rotate the signing secret on a webhook?
+  phrasing_ops: 6
   slug: browserbase-webhooks-api
-artifact_total: 39
+- baseURL: https://api.browserbase.com
+  baseurl_source: declared
+  description: The Contexts API from Browserbase, for contexts.
+  name: Browserbase Contexts API
+  phrasing_intents:
+  - id: Contexts_create
+    intent: Create a browser context
+    question: How do I create a new browser context for my automation?
+  - id: Contexts_get
+    intent: Get a browser context
+    question: What are the details of a specific browser context?
+  - id: Contexts_delete
+    intent: Delete a browser context
+    question: How do I delete a browser context I no longer need?
+  phrasing_ops: 3
+  slug: browserbase-contexts-api
+- baseURL: https://api.browserbase.com
+  baseurl_source: declared
+  description: The Labels API from Browserbase, for labels.
+  name: Browserbase Labels API
+  slug: browserbase-labels-api
+- baseURL: https://api.browserbase.com
+  baseurl_source: declared
+  description: The Navigation Policies API from Browserbase, for navigation policies.
+  name: Browserbase Navigation Policies API
+  slug: browserbase-navigation-policies-api
+artifact_total: 70
+asyncapis:
+- description: ''
+  name: Browserbase Webhooks
+  slug: browserbase-webhooks
 collections:
 - collection_type: open
   name: Browserbase Contexts API
@@ -133,6 +335,128 @@ collections:
   name: Browserbase API
   slug: open-browserbase
 common:
+- group: start
+  title: ''
+  type: Login
+  url: https://www.browserbase.com/sign-in
+- group: design
+  href: https://artifacts.apis.io/browserbase/rules/browserbase-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/browserbase-rules.yml
+- group: design
+  href: https://artifacts.apis.io/browserbase/rules/browserbase-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/browserbase-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/browserbase/json-ld/browserbase-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/browserbase-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/browserbase/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/browserbase/asyncapi/browserbase-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/browserbase-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/browserbase/data-model/browserbase-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/browserbase-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/browserbase/cli/browserbase-cli.yml
+  title: ''
+  type: CLI
+  url: cli/browserbase-cli.yml
+- group: design
+  href: https://artifacts.apis.io/browserbase/conventions/browserbase-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/browserbase-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/browserbase/security/browserbase-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/browserbase-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/browserbase/errors/browserbase-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/browserbase-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/browserbase/conformance/browserbase-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/browserbase-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/browserbase/overlays/browserbase-agents-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/browserbase-agents-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/browserbase/llms/browserbase-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/browserbase-llms.txt
+- group: other
+  href: https://artifacts.apis.io/browserbase/a2a/browserbase-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/browserbase-a2a.yml
+- group: auth
+  href: https://artifacts.apis.io/browserbase/well-known/browserbase-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/browserbase-security.txt
+- group: auth
+  href: https://artifacts.apis.io/browserbase/well-known/browserbase-browserbase-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/browserbase-browserbase-security.txt
+- group: agent
+  href: https://artifacts.apis.io/browserbase/well-known/browserbase-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/browserbase-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/browserbase/hosts/browserbase-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/browserbase-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/browserbase/integrations/browserbase-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/browserbase-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/browserbase/vendors/browserbase-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/browserbase-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/browserbase/packages/browserbase-packages.yml
+  title: ''
+  type: Packages
+  url: packages/browserbase-packages.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.browserbase.com/welcome/getting-started
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.browserbase.com\
+- group: other
+  href: https://artifacts.apis.io/browserbase/capabilities/browserbase-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/browserbase-capability-edges.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -265,6 +589,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/browserbase-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/browserbase/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/browserbase/browse-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/browserbase/cookbook
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/browserbase/bb-plugin
 created: '2026-05-23'
 description: Browserbase is a browser-agent platform that provides managed, headless Chromium browsers and supporting web primitives for AI agents and automation workloads. Customers use a single API key to spin up sessions, fetch and search the web, persist context, route LLM calls, and observe agent behavior across replays and logs. The company maintains the popular open-source Stagehand SDK, a Director UI for agent design, a Browse CLI, and an MCP server. Target customers are AI startups, agent developers, RPA teams, and enterprises running production web automation, with SOC 2 Type II and HIPAA options. Billing is usage-based with a free tier and paid plans on the pricing page.
 examples:
@@ -293,15 +633,84 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/browserbase.png
 json_schemas:
+- name: ActRequest
+  property_count: 4
+  slug: browserbase-act-request
+- name: AgentExecuteRequest
+  property_count: 5
+  slug: browserbase-agent-execute-request
+- name: AgentRun
+  property_count: 13
+  slug: browserbase-agent-run
+- name: Agent
+  property_count: 6
+  slug: browserbase-agent
+- name: BrowserbaseProxyConfig
+  property_count: 3
+  slug: browserbase-browserbase-proxy-config
+- name: Certificate
+  property_count: 4
+  slug: browserbase-certificate
+- name: ContextCookie
+  property_count: 8
+  slug: browserbase-context-cookie
 - name: Browserbase Context
   property_count: 8
   slug: browserbase-context
+- name: Download
+  property_count: 7
+  slug: browserbase-download
+- name: ExternalProxyConfig
+  property_count: 5
+  slug: browserbase-external-proxy-config
+- name: ExtractRequest
+  property_count: 5
+  slug: browserbase-extract-request
+- name: FunctionBuild
+  property_count: 11
+  slug: browserbase-function-build
+- name: Function
+  property_count: 5
+  slug: browserbase-function
+- name: FunctionVersion
+  property_count: 8
+  slug: browserbase-function-version
+- name: Invocation
+  property_count: 14
+  slug: browserbase-invocation
+- name: Label
+  property_count: 5
+  slug: browserbase-label
+- name: NavigateRequest
+  property_count: 4
+  slug: browserbase-navigate-request
+- name: NavigationPolicy
+  property_count: 12
+  slug: browserbase-navigation-policy
+- name: NoneProxyConfig
+  property_count: 2
+  slug: browserbase-none-proxy-config
+- name: ObserveRequest
+  property_count: 4
+  slug: browserbase-observe-request
 - name: Browserbase Project
   property_count: 7
   slug: browserbase-project
+- name: Secret
+  property_count: 2
+  slug: browserbase-secret
+- name: SecretsKeypair
+  property_count: 2
+  slug: browserbase-secrets-keypair
 - name: Browserbase Session
   property_count: 0
   slug: browserbase-session
+- name: SessionStartRequest
+  property_count: 11
+  slug: browserbase-session-start-request
+- name: Webhook
+  property_count: 6
+  slug: browserbase-webhook
 json_structures:
 - name: Browserbase Context Structure
   property_count: 6
@@ -322,13 +731,13 @@ modified: '2026-05-25'
 name: Browserbase
 nav: Providers
 network: true
-overview: 'Browserbase publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Contexts API, Extensions API, Projects API, and 9 more. Tagged areas include Browser Automation, Browser Infrastructure, AI Agents, Web Scraping, and Stagehand.
+overview: 'Browserbase publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Extensions API, Projects API, Sessions API, and 11 more. Tagged areas include Browser Automation, Browser Infrastructure, AI Agents, Web Scraping, and Stagehand.
 
 
-  The Browserbase catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Browserbase catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Browserbase''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, changelog, signup flow, and 23 more developer resources.'
+  Browserbase''s developer surface includes CLI, getting-started guide, authentication, documentation, API reference, engineering blog, pricing, and 52 more developer resources.'
 plans:
 - name: Browserbase Plans Pricing
   plan_count: 4
@@ -336,7 +745,7 @@ plans:
 - name: Browserbase Price Estimates
   plan_count: 0
   slug: browserbase-price-estimates
-random_paper: 13
+random_paper: 7
 rate_limits:
 - limit_count: 2
   name: Browserbase Rate Limits
@@ -367,7 +776,7 @@ rules:
   slug: browserbase-rules
 score:
   band: strong
-  composite: 59.2
+  composite: 65.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -377,7 +786,7 @@ score:
       score: 30.4
       weight: 0.15
     - against: base
-      contribution: -3.62
+      contribution: -4.27
       facet: open_source
       score: 25.0
       weight: 0.1
@@ -387,44 +796,47 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.22
+    base: 67.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.19
+    uncapped: 64.98
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 73.4
+    artifact_dirs: 48
+    catalog_earned: 80.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 41.6
+    catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.8
   facets:
     access_clarity: 83.0
-    contract_governance: 27.3
-    contract_quality: 62.8
-    developer_ergonomics: 60.7
-    discoverability: 73.2
-    operational_transparency: 47.6
+    contract_governance: 31.8
+    contract_quality: 72.8
+    developer_ergonomics: 70.3
+    discoverability: 78.6
+    operational_transparency: 54.8
   open_source:
     applies: true
     score: 25.0
   previous_composite: 59.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 70.6
-      total: 17
+      marker_coverage: 92.9
+      total: 14
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -442,6 +854,18 @@ security:
   name: Browserbase Vulnerability Disclosure
   slug: browserbase-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 5
+skills:
+- name: browserbase-invoke-function
+  slug: browserbase-invoke-function
+- name: browserbase-run-agent
+  slug: browserbase-run-agent
+- name: browserbase-sessions-create-and-retrieve
+  slug: browserbase-sessions-create-and-retrieve
+- name: browserbase-upload-get-delete-extension
+  slug: browserbase-upload-get-delete-extension
+- name: browserbase-webhook-management
+  slug: browserbase-webhook-management
 slug: browserbase
 tags:
 - Browser Automation

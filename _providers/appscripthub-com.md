@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Appscripthub provides a searchable marketplace for Google Apps Script libraries via its web interface and API.
@@ -138,7 +140,7 @@ name: wywy LLC
 nav: Providers
 network: true
 overview: wywy LLC is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Google Apps Script, Library Marketplace, Open Source, and Developer Tools.
-random_paper: 1
+random_paper: 13
 score:
   band: emerging
   composite: 15.2
@@ -150,11 +152,11 @@ score:
       mean: 18.4
       score: 7.8
       weight: 0.15
-    base: 16.79
+    base: 16.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.2
+    uncapped: 15.18
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -165,7 +167,7 @@ score:
     access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 66.7
     operational_transparency: 4.8
   needs_work:
@@ -183,13 +185,14 @@ score:
     regime: Education & Research
     regime_id: education
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/appscripthub-com/appscripthub-com-2026-12-08T192620.png
 security:
 - kind: domain-security
   name: wywy LLC Domain Security

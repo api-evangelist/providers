@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.8
-  scored_at: '2026-11-28'
+  score: 48.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -61,8 +63,13 @@ apis:
   baseurl_source: declared
   description: The Classify API from cryptotaxedge-com — 1 operation(s) for classify.
   name: cryptotaxedge-com Classify API
+  phrasing_intents:
+  - id: classifyTransaction
+    intent: Classify a single transaction hash
+    question: How do I get the tax treatment of one Ethereum transaction?
+  phrasing_ops: 1
   slug: cryptotaxedge-com-classify-api
-artifact_total: 14
+artifact_total: 13
 common:
 - group: agent
   href: https://artifacts.apis.io/cryptotaxedge-com/agentic-access/cryptotaxedge-com-agentic-access.yml
@@ -242,7 +249,7 @@ plans:
 - name: cryptotaxedge-com Plans Pricing
   plan_count: 5
   slug: cryptotaxedge-com-plans-pricing
-random_paper: 7
+random_paper: 11
 rate_limits:
 - limit_count: 1
   name: cryptotaxedge-com Rate Limits
@@ -260,21 +267,16 @@ rules:
     info: 1
     warn: 1
   slug: cryptotaxedge-com-rules
-scopes:
-- name: cryptotaxedge-com Scopes
-  scope_count: 0
-  slug: cryptotaxedge-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 56.7
+  composite: 55.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.59
+      contribution: 1.11
       facet: regulatory
       mean: 15.1
-      score: 32.4
+      score: 22.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -282,22 +284,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.86
+    base: 54.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.75
+    uncapped: 54.96
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
     contract_quality: 74.8
-    developer_ergonomics: 63.6
+    developer_ergonomics: 62.1
     discoverability: 83.9
     operational_transparency: 33.3
   needs_work:
@@ -322,9 +324,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 22.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

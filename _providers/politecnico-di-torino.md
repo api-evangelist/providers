@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.9
-  scored_at: '2026-11-28'
+  score: 28.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
@@ -150,7 +152,7 @@ apis:
   description: People, department and teaching lookup behind the polito.it site search.
   name: Politecnico di Torino Directory API
   slug: politecnico-di-torino-directory-api
-artifact_total: 54
+artifact_total: 111
 collections:
 - collection_type: open
   name: Polito Faculty API — Announcements
@@ -198,6 +200,70 @@ collections:
   name: Polito Students API — Tickets
   slug: open-politecnico-di-torino-tickets-api
 common:
+- group: design
+  href: https://artifacts.apis.io/politecnico-di-torino/rules/politecnico-di-torino-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/politecnico-di-torino-rules.yml
+- group: design
+  href: https://artifacts.apis.io/politecnico-di-torino/rules/politecnico-di-torino-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/politecnico-di-torino-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/politecnico-di-torino/json-ld/politecnico-di-torino-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/politecnico-di-torino-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/politecnico-di-torino/vocabulary/politecnico-di-torino-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/politecnico-di-torino-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/politecnico-di-torino/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/politecnico-di-torino/data-model/politecnico-di-torino-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/politecnico-di-torino-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/politecnico-di-torino/errors/politecnico-di-torino-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/politecnico-di-torino-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/politecnico-di-torino/conformance/politecnico-di-torino-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/politecnico-di-torino-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/politecnico-di-torino/overlays/politecnico-di-torino-places-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/politecnico-di-torino-places-api-certification-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/politecnico-di-torino/hosts/politecnico-di-torino-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/politecnico-di-torino-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/politecnico-di-torino/integrations/politecnico-di-torino-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/politecnico-di-torino-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/politecnico-di-torino/vendors/politecnico-di-torino-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/politecnico-di-torino-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.polito.it/en/polito/communication-and-press-office/news
 - group: company
   title: ''
   type: BlogRSS
@@ -359,15 +425,171 @@ json_schemas:
 - name: Announcement
   property_count: 8
   slug: politecnico-di-torino-announcement
+- name: BookExamRequest
+  property_count: 4
+  slug: politecnico-di-torino-book-exam-request
 - name: Booking
   property_count: 9
   slug: politecnico-di-torino-booking
+- name: BookingSeats
+  property_count: 3
+  slug: politecnico-di-torino-booking-seats
+- name: BookingSlot
+  property_count: 14
+  slug: politecnico-di-torino-booking-slot
+- name: BookingTopic
+  property_count: 16
+  slug: politecnico-di-torino-booking-topic
+- name: Building
+  property_count: 7
+  slug: politecnico-di-torino-building
+- name: CourseAssignment
+  property_count: 8
+  slug: politecnico-di-torino-course-assignment
+- name: CourseNotices
+  property_count: 4
+  slug: politecnico-di-torino-course-notices
+- name: Course
+  property_count: 16
+  slug: politecnico-di-torino-course
+- name: CourseStatistics
+  property_count: 11
+  slug: politecnico-di-torino-course-statistics
+- name: CreateBookingRequest
+  property_count: 2
+  slug: politecnico-di-torino-create-booking-request
+- name: CreateTicketRequest
+  property_count: 4
+  slug: politecnico-di-torino-create-ticket-request
+- name: Degree
+  property_count: 14
+  slug: politecnico-di-torino-degree
+- name: DepartmentsResponse
+  property_count: 6
+  slug: politecnico-di-torino-departments-response
+- name: EnrolMfaRequest
+  property_count: 2
+  slug: politecnico-di-torino-enrol-mfa-request
+- name: EuropeanStudentCard
+  property_count: 2
+  slug: politecnico-di-torino-european-student-card
+- name: ExamGrade
+  property_count: 9
+  slug: politecnico-di-torino-exam-grade
 - name: Exam
   property_count: 17
   slug: politecnico-di-torino-exam
+- name: FreeRoom
+  property_count: 8
+  slug: politecnico-di-torino-free-room
+- name: Guide
+  property_count: 6
+  slug: politecnico-di-torino-guide
+- name: Identity
+  property_count: 4
+  slug: politecnico-di-torino-identity
+- name: JobOfferOverview
+  property_count: 7
+  slug: politecnico-di-torino-job-offer-overview
+- name: JobOffer
+  property_count: 17
+  slug: politecnico-di-torino-job-offer
+- name: Lecture
+  property_count: 10
+  slug: politecnico-di-torino-lecture
+- name: LoginRequest
+  property_count: 0
+  slug: politecnico-di-torino-login-request
+- name: Message
+  property_count: 7
+  slug: politecnico-di-torino-message
+- name: MfaChallenge
+  property_count: 4
+  slug: politecnico-di-torino-mfa-challenge
+- name: MfaStatusResponse
+  property_count: 2
+  slug: politecnico-di-torino-mfa-status-response
+- name: NewsItemOverview
+  property_count: 7
+  slug: politecnico-di-torino-news-item-overview
+- name: NewsItem
+  property_count: 10
+  slug: politecnico-di-torino-news-item
+- name: Notification
+  property_count: 6
+  slug: politecnico-di-torino-notification
+- name: OfferingCourse
+  property_count: 10
+  slug: politecnico-di-torino-offering-course
+- name: OfferingResponse
+  property_count: 2
+  slug: politecnico-di-torino-offering-response
+- name: PeopleResponse
+  property_count: 2
+  slug: politecnico-di-torino-people-response
+- name: PersonOverview
+  property_count: 5
+  slug: politecnico-di-torino-person-overview
+- name: Person
+  property_count: 10
+  slug: politecnico-di-torino-person
+- name: PlaceOverview
+  property_count: 9
+  slug: politecnico-di-torino-place-overview
+- name: Place
+  property_count: 13
+  slug: politecnico-di-torino-place
+- name: ProvisionalGrade
+  property_count: 18
+  slug: politecnico-di-torino-provisional-grade
+- name: ReplyTicketRequest
+  property_count: 2
+  slug: politecnico-di-torino-reply-ticket-request
+- name: RescheduleExamRequest
+  property_count: 3
+  slug: politecnico-di-torino-reschedule-exam-request
+- name: RoomList
+  property_count: 0
+  slug: politecnico-di-torino-room-list
+- name: RootPlaceCategory
+  property_count: 8
+  slug: politecnico-di-torino-root-place-category
+- name: Site
+  property_count: 7
+  slug: politecnico-di-torino-site
 - name: Student
   property_count: 20
   slug: politecnico-di-torino-student
+- name: Survey
+  property_count: 14
+  slug: politecnico-di-torino-survey
+- name: TeachingsResponse
+  property_count: 6
+  slug: politecnico-di-torino-teachings-response
+- name: TicketFAQ
+  property_count: 3
+  slug: politecnico-di-torino-ticket-faq
+- name: TicketOverview
+  property_count: 10
+  slug: politecnico-di-torino-ticket-overview
+- name: Ticket
+  property_count: 12
+  slug: politecnico-di-torino-ticket
+- name: TicketTopic
+  property_count: 3
+  slug: politecnico-di-torino-ticket-topic
+- name: UpdateBookingRequest
+  property_count: 1
+  slug: politecnico-di-torino-update-booking-request
+- name: ValidateMfaRequest
+  property_count: 4
+  slug: politecnico-di-torino-validate-mfa-request
+- name: VideoLecture
+  property_count: 9
+  slug: politecnico-di-torino-video-lecture
+- name: VirtualClassroom
+  property_count: 0
+  slug: politecnico-di-torino-virtual-classroom
 json_structures:
 - name: Politecnico di Torino Exam Structure
   property_count: 17
@@ -391,12 +613,12 @@ overview: 'Politecnico di Torino publishes 3 API contracts, indexed on the [APIs
   The Politecnico di Torino catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Politecnico di Torino''s developer surface includes authentication, GitHub presence, documentation, status page, and 27 more developer resources.'
+  Politecnico di Torino''s developer surface includes authentication, GitHub presence, documentation, status page, and 40 more developer resources.'
 plans:
 - name: Politecnico di Torino Plans Pricing
   plan_count: 2
   slug: politecnico-di-torino-plans-pricing
-random_paper: 7
+random_paper: 11
 rate_limits:
 - limit_count: 1
   name: Politecnico di Torino Rate Limits
@@ -427,7 +649,7 @@ rules:
   slug: politecnico-di-torino-rules
 score:
   band: developing
-  composite: 39.4
+  composite: 44.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -437,7 +659,7 @@ score:
       score: 20.6
       weight: 0.15
     - against: base
-      contribution: 5.03
+      contribution: 4.44
       facet: open_source
       score: 85.0
       weight: 0.1
@@ -447,23 +669,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.72
+    base: 40.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.37
+    uncapped: 44.65
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 51.5
+    artifact_dirs: 33
+    catalog_earned: 65.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 63.5
+    catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.2
   facets:
     access_clarity: 17.0
-    contract_governance: 13.6
-    contract_quality: 59.3
-    developer_ergonomics: 21.4
-    discoverability: 62.5
+    contract_governance: 45.5
+    contract_quality: 65.7
+    developer_ergonomics: 22.7
+    discoverability: 64.3
     operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -485,15 +707,17 @@ score:
       derived: 2
       marker_coverage: 58.8
       total: 17
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
     score: 20.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -507,6 +731,18 @@ security:
   name: Politecnico di Torino Domain Security
   slug: politecnico-di-torino-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 5
+skills:
+- name: politecnico-di-torino-course-overview
+  slug: politecnico-di-torino-course-overview
+- name: politecnico-di-torino-create-booking
+  slug: politecnico-di-torino-create-booking
+- name: politecnico-di-torino-create-reply-close-ticket
+  slug: politecnico-di-torino-create-reply-close-ticket
+- name: politecnico-di-torino-exam-booking
+  slug: politecnico-di-torino-exam-booking
+- name: politecnico-di-torino-manage-messages
+  slug: politecnico-di-torino-manage-messages
 slug: politecnico-di-torino
 tags:
 - Education

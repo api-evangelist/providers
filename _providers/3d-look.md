@@ -1,24 +1,28 @@
 ---
 access_model:
   confidence: medium
-  label: Paid
-  onboarding: unknown
-  pricing: paid
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
   - plans
   - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +46,15 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.3
-  scored_at: '2026-11-28'
+  score: 7.0
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: 3DLOOK Agentic Access
+  operation_count: 1
+  slug: 3d-look-agentic-access
+  summary_line: 1 operation
 api_count: 2
 apis:
 - description: REST API to create a person, upload front and side photos, and asynchronously retrieve 80+ calculated body measurements for made-to-measure apparel, uniforms, and size recommendation.
@@ -51,8 +63,33 @@ apis:
 - description: REST API for body composition and health/fitness insights - body measurements, weight prediction, BMI/body-fat/BMR, 3D model prediction, and 2D/3D body-progress comparison, with subscription usage tra
   name: FitXpress API
   slug: fitxpress-api
-artifact_total: 5
+artifact_total: 7
 common:
+- group: agent
+  href: https://artifacts.apis.io/3d-look/agentic-access/3d-look-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/3d-look-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/3d-look/rules/3d-look-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/3d-look-rules.yml
+- group: design
+  href: https://artifacts.apis.io/3d-look/conformance/3d-look-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/3d-look-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/3d-look/hosts/3d-look-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/3d-look-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/3d-look/integrations/3d-look-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/3d-look-integration-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/3d-look/plans/3d-look-plans-pricing.yml
   title: ''
@@ -158,58 +195,76 @@ description: '3DLOOK is an AI-powered body measurement and mobile body-scanning 
 image: https://3dlook.ai/wp-content/uploads/2024/12/fitxpress.jpg
 layout: provider
 modified: '2026-10-06'
-name: 3D Look
+name: 3DLOOK
 nav: Providers
 network: true
-overview: '3D Look is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Body Measurement, Computer Vision, Artificial Intelligence, and Apparel.
+overview: '3DLOOK is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Body Measurement, Computer Vision, Artificial Intelligence, and Apparel.
 
 
-  3D Look''s developer surface includes documentation, API reference, pricing, support, authentication, and 17 more developer resources.'
+  The 3DLOOK catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  3DLOOK''s developer surface includes documentation, API reference, pricing, support, authentication, and 22 more developer resources.'
 plans:
-- name: 3D Look Plans Pricing
-  plan_count: 6
+- name: 3DLOOK Plans Pricing
+  plan_count: 3
   slug: 3d-look-plans-pricing
-random_paper: 9
+random_paper: 17
+rules:
+- authorship: generated
+  effective_rule_count: 62
+  extends:
+  - spectral:oas
+  name: 3DLOOK API Rules
+  rule_count: 21
+  severity_counts:
+    error: 19
+    hint: 0
+    info: 1
+    warn: 1
+  slug: 3d-look-rules
 score:
   band: thin
-  composite: 28.3
+  composite: 30.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.27
+      contribution: 0.29
       facet: regulatory
       mean: 12.1
-      score: 10.3
+      score: 14.0
       weight: 0.15
-    base: 28.52
+    base: 30.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.25
+    uncapped: 30.77
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 49.0
+    artifact_dirs: 24
+    catalog_earned: 53.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 66.0
+    catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.5
   facets:
     access_clarity: 55.3
-    contract_governance: 0.0
+    contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 47.6
+    developer_ergonomics: 46.5
     discoverability: 73.2
     operational_transparency: 4.8
   previous_composite: 28.3
   provenance:
+    agentic_access: derived
+    conformance: derived
     mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 14.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -218,11 +273,11 @@ score:
 screenshot: https://apis.io/screenshots/3d-look/3d-look-2026-07-25T181146.png
 security:
 - kind: authentication
-  name: 3D Look Authentication
+  name: 3DLOOK Authentication
   slug: 3d-look-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: 3D Look Domain Security
+  name: 3DLOOK Domain Security
   slug: 3d-look-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: 3d-look

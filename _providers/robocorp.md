@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-28'
+  score: 26.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 1
@@ -279,6 +281,10 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/robocorp/refs/heads/main/vocabulary/robocorp-vocabulary.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/robocorp/robocorp
 created: '2026-03-27'
 description: Robocorp is an open source RPA and workflow automation platform for building Python-based automation bots. The platform provides the Control Room API for managing workspaces, workers, processes, work items, assets, vaults, webhooks, and task packages. Robocorp also provides the RPA Framework, an open-source collection of Python libraries for robotic process automation including browser, desktop, email, Excel, PDF, and cloud service automation. The platform has evolved toward Sema4 AI for AI-powered automation actions.
 examples:
@@ -324,12 +330,12 @@ overview: 'Robocorp publishes 1 API contract, indexed on the [APIs.io](https://a
   The Robocorp catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Robocorp''s developer surface includes authentication, documentation, GitHub presence, engineering blog, changelog, and 14 more developer resources.'
+  Robocorp''s developer surface includes authentication, documentation, GitHub presence, engineering blog, changelog, and 15 more developer resources.'
 plans:
 - name: Robocorp Plans Pricing
   plan_count: 3
   slug: robocorp-plans-pricing
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 5
   name: Robocorp Rate Limits
@@ -360,7 +366,7 @@ rules:
   slug: robocorp-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 36.5
+  composite: 35.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -375,22 +381,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.22
+    base: 36.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.46
+    uncapped: 35.49
   coverage:
     artifact_dirs: 21
-    catalog_earned: 64.0
+    catalog_earned: 59.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 51.0
+    catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.0
   facets:
     access_clarity: 14.9
-    contract_governance: 27.3
+    contract_governance: 13.6
     contract_quality: 67.4
-    developer_ergonomics: 25.0
+    developer_ergonomics: 28.4
     discoverability: 57.1
     operational_transparency: 26.2
   previous_composite: 36.5
@@ -407,8 +413,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

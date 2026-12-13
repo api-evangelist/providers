@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Provides programmatic access to clearance search records and related data.
@@ -51,6 +53,11 @@ apis:
   slug: clearancesearchengine-com-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/clearancesearchengine-com/capabilities/clearancesearchengine-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/clearancesearchengine-com-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/clearancesearchengine-com/rules/clearancesearchengine-com-rules.yml
   title: ''
@@ -204,11 +211,11 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 24.2
+    base: 24.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.84
+    uncapped: 23.8
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 46.8
     catalog_earned_first_party: 0.0
     catalog_gap: 68.3
@@ -219,7 +226,7 @@ score:
     access_clarity: 42.6
     contract_governance: 22.0
     contract_quality: 22.4
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 55.4
     operational_transparency: 0.0
   previous_composite: 23.8
@@ -237,8 +244,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

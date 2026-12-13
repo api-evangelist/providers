@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Hurl is an open source command-line tool for running HTTP requests defined in a simple plain text format, with built-in assertions for API testing, response capturing, and request chaining. As a CLI u
@@ -143,7 +145,7 @@ plans:
 - name: Hurl Plans Pricing
   plan_count: 3
   slug: hurl-plans-pricing
-random_paper: 1
+random_paper: 23
 rate_limits:
 - limit_count: 5
   name: Hurl Rate Limits
@@ -160,13 +162,13 @@ score:
       score: 0.0
       weight: 0.15
     - against: base
-      contribution: 3.7
+      contribution: 3.71
       facet: open_source
       score: 50.0
       weight: 0.1
-    base: 12.99
+    base: 12.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.42
+    uncapped: 14.37
   coverage:
     artifact_dirs: 12
     catalog_earned: 28.0
@@ -179,7 +181,7 @@ score:
     access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 46.4
     operational_transparency: 26.2
   open_source:
@@ -193,8 +195,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

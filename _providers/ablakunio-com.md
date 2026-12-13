@@ -14,13 +14,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-28'
+  score: 27.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -75,8 +77,13 @@ apis:
   description: Egyedi méretű árbecslés
   name: Ablakunio – SM-UNIO Nyílászáró Kft. Pricing API
   slug: ablakunio-com-pricing-api
-artifact_total: 22
+artifact_total: 21
 common:
+- group: other
+  href: https://artifacts.apis.io/ablakunio-com/capabilities/ablakunio-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ablakunio-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/ablakunio-com/agentic-access/ablakunio-com-agentic-access.yml
   title: ''
@@ -205,12 +212,12 @@ overview: 'Ablakunio – SM-UNIO Nyílászáró Kft. publishes 1 API contract, i
   The Ablakunio – SM-UNIO Nyílászáró Kft. catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Ablakunio – SM-UNIO Nyílászáró Kft.''s developer surface includes engineering blog and 16 more developer resources.'
+  Ablakunio – SM-UNIO Nyílászáró Kft.''s developer surface includes engineering blog and 17 more developer resources.'
 plans:
 - name: Ablakunio – SM-UNIO Nyílászáró Kft. Plans Pricing
   plan_count: 0
   slug: ablakunio-com-plans-pricing
-random_paper: 14
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: Ablakunio – SM-UNIO Nyílászáró Kft. Rate Limits
@@ -228,21 +235,16 @@ rules:
     info: 1
     warn: 1
   slug: ablakunio-com-rules
-scopes:
-- name: Ablakunio – SM-UNIO Nyílászáró Kft. Scopes
-  scope_count: 0
-  slug: ablakunio-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 27.1
+  band: emerging
+  composite: 25.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: -1.53
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 4.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -250,22 +252,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 27.88
+    base: 27.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.11
+    uncapped: 25.62
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 34
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 67.6
-    developer_ergonomics: 4.2
+    developer_ergonomics: 4.1
     discoverability: 75.0
     operational_transparency: 0.0
   jurisdiction:
@@ -298,13 +300,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 4.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/ablakunio-com/ablakunio-com-2026-12-08T090820.png
 security:
 - kind: authentication
   name: Ablakunio – SM-UNIO Nyílászáró Kft. Authentication

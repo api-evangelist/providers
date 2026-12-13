@@ -15,18 +15,18 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
     dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
@@ -37,15 +37,14 @@ agent_readiness:
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-28'
+  score: 22.9
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -320,7 +319,7 @@ modified: '2026-05-19'
 name: Mailjet
 nav: Providers
 network: true
-overview: 'Mailjet publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Campaigns API, Contact Lists API, Contacts API, and 5 more. Tagged areas include Email, Email Delivery, Marketing Email, SMTP, and Transactional Email.
+overview: 'Mailjet publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Campaigns API, Contact Lists API, Contacts API, and 5 more. Tagged areas include Email, Email Delivery, Marketing Email, SMTP, and Transactional Email.
 
 
   The Mailjet catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -354,7 +353,7 @@ rules:
   slug: mailjet-rules
 score:
   band: developing
-  composite: 52.1
+  composite: 50.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -369,11 +368,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.97
+    base: 51.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.06
+    uncapped: 50.53
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 23
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
@@ -383,11 +382,11 @@ score:
   facets:
     access_clarity: 80.9
     contract_governance: 13.6
-    contract_quality: 52.4
+    contract_quality: 46.3
     developer_ergonomics: 57.1
     discoverability: 66.1
     operational_transparency: 31.0
-  previous_composite: 52.1
+  previous_composite: 50.5
   provenance:
     agentic_access: derived
     contracts:
@@ -401,8 +400,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

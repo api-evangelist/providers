@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-28'
+  score: 21.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -60,61 +62,229 @@ apis:
   baseurl_source: declared
   description: The AcademicOrganizations API from University of Waterloo — 2 operation(s) for academicorganizations.
   name: University of Waterloo AcademicOrganizations API
+  phrasing_intents:
+  - id: getV3AcademicOrganizations
+    intent: List academic organizations
+    question: What academic organizations are listed in the data?
+  - id: getV3AcademicOrganizationsByOrganizationCode
+    intent: Get an academic organization
+    question: How do I look up one academic organization by its code?
+  phrasing_ops: 2
   slug: university-of-waterloo-academicorganizations-api
 - baseURL: https://openapi.data.uwaterloo.ca/v3/
   baseurl_source: declared
   description: The Account API from University of Waterloo — 5 operation(s) for account.
   name: University of Waterloo Account API
+  phrasing_intents:
+  - id: postV3AccountRegister
+    intent: Request an API key
+    question: How do I get an API key to start using the OpenData account?
+  - id: getV3AccountByEmail
+    intent: Check if an email has an API key
+    question: Has my email already been registered for an API key?
+  - id: getV3AccountByEmailNotify
+    intent: Re-send the account confirmation email
+    question: My confirmation email never arrived, can I get it sent again?
+  - id: getV3AccountByEmailByApiKeyReset
+    intent: Reset an account to pending confirmation
+    question: How do I reset an account so it needs confirming again?
+  - id: postV3AccountConfirm
+    intent: Confirm an email and activate an account
+    question: How do I activate my account once I have the confirmation code?
+  phrasing_ops: 5
   slug: university-of-waterloo-account-api
 - baseURL: https://openapi.data.uwaterloo.ca/v3/
   baseurl_source: declared
   description: The ClassSchedules API from University of Waterloo — 3 operation(s) for classschedules.
   name: University of Waterloo ClassSchedules API
+  phrasing_intents:
+  - id: getV3ClassSchedulesByTermCode
+    intent: List course IDs with schedules in a term
+    question: Which course IDs have classes scheduled in a given term?
+  - id: getV3ClassSchedulesByTermCodeByCourseId
+    intent: Get class schedules for a course
+    question: What times and rooms are scheduled for a course in a term?
+  - id: getV3ClassSchedulesByTermCodeBySubjectByCatalogNumber
+    intent: Look up class meetings by subject and catalog number
+    question: What times and rooms does a course like CS 135 have this term, if I only know its subject and catalog number?
+  phrasing_ops: 3
   slug: university-of-waterloo-classschedules-api
 - baseURL: https://openapi.data.uwaterloo.ca/v3/
   baseurl_source: declared
   description: The Courses API from University of Waterloo — 5 operation(s) for courses.
   name: University of Waterloo Courses API
+  phrasing_intents:
+  - id: getV3CoursesByTermCode
+    intent: List courses offered in a term
+    question: Which courses are offered in a given term?
+  - id: getV3CoursesByTermCodeByCourseId
+    intent: Get one course in a term
+    question: What are the details of a single course in a term?
+  - id: getV3CoursesByTermCodeByCourseIdByOfferNumber
+    intent: Get one course offer
+    question: What are the details of a specific course offer?
+  - id: getV3CoursesByTermCodeBySubject
+    intent: Get courses offered in a term and subject
+    question: What courses are offered in a given term for one subject?
+  - id: getV3CoursesByTermCodeBySubjectByCatalogNumber
+    intent: Look up a course by catalog number
+    question: What are the details of a single course, such as CS 111?
+  phrasing_ops: 5
   slug: university-of-waterloo-courses-api
 - baseURL: https://openapi.data.uwaterloo.ca/v3/
   baseurl_source: declared
   description: The ExamSchedules API from University of Waterloo — 2 operation(s) for examschedules.
   name: University of Waterloo ExamSchedules API
+  phrasing_intents:
+  - id: getV3ExamSchedules
+    intent: Get exam schedules for the current term
+    question: When are final exams scheduled for the current term?
+  - id: getV3ExamSchedulesByCode
+    intent: Get exam schedules for a term
+    question: What exam schedule is published for a specific term?
+  phrasing_ops: 2
   slug: university-of-waterloo-examschedules-api
 - baseURL: https://openapi.data.uwaterloo.ca/v3/
   baseurl_source: declared
   description: The FoodServices API from University of Waterloo — 6 operation(s) for foodservices.
   name: University of Waterloo FoodServices API
+  phrasing_intents:
+  - id: getV3FoodServicesOutlets
+    intent: List food service locations
+    question: Which food services are available on campus?
+  - id: getV3FoodServicesOutletsById
+    intent: Get a food service location by ID
+    question: How do I look up a food service location by its ID?
+  - id: getV3FoodServicesOutletsByName
+    intent: Get a food services outlet
+    question: Which food services locations are in the cafeteria and student housing?
+  - id: getV3FoodServicesFranchises
+    intent: List food service franchises
+    question: Which food franchises operate on campus?
+  - id: getV3FoodServicesFranchisesById
+    intent: Get a food service franchise by ID
+    question: How do I look up a food franchise by its ID?
+  - id: getV3FoodServicesFranchisesByName
+    intent: Get a food services franchise
+    question: Which restaurant franchise, like Tim Hortons or Subways, is on campus?
+  phrasing_ops: 6
   slug: university-of-waterloo-foodservices-api
 - baseURL: https://openapi.data.uwaterloo.ca/v3/
   baseurl_source: declared
   description: The HolidayDates API from University of Waterloo — 3 operation(s) for holidaydates.
   name: University of Waterloo HolidayDates API
+  phrasing_intents:
+  - id: getV3HolidayDatesPaidholidays
+    intent: List all paid holidays
+    question: Which paid holidays does the university observe?
+  - id: getV3HolidayDatesPaidholidaysByYear
+    intent: Get paid holidays for a year
+    question: What paid holidays fall in a given year?
+  - id: getV3HolidayDatesPaidholidaysIcs
+    intent: Download paid holidays as an ICS file
+    question: Can I download the paid holidays as an ICS calendar file?
+  phrasing_ops: 3
   slug: university-of-waterloo-holidaydates-api
 - baseURL: https://openapi.data.uwaterloo.ca/v3/
   baseurl_source: declared
   description: The ImportantDates API from University of Waterloo — 2 operation(s) for importantdates.
   name: University of Waterloo ImportantDates API
+  phrasing_intents:
+  - id: getV3ImportantDates
+    intent: List important academic dates
+    question: What are the important dates for the current academic year?
+  - id: getV3ImportantDatesByYear
+    intent: Get important dates for an academic year
+    question: What are the important dates for a specific academic year?
+  phrasing_ops: 2
   slug: university-of-waterloo-importantdates-api
 - baseURL: https://openapi.data.uwaterloo.ca/v3/
   baseurl_source: declared
   description: The Locations API from University of Waterloo — 6 operation(s) for locations.
   name: University of Waterloo Locations API
+  phrasing_intents:
+  - id: getV3Locations
+    intent: List all campus buildings
+    question: What are the locations of all buildings on campus?
+  - id: getV3LocationsGeojson
+    intent: Export all campus buildings as GeoJSON
+    question: Can I download all campus buildings as GeoJSON for a map?
+  - id: getV3LocationsByLocationCode
+    intent: Look up a building by code
+    question: What is the location of a building given its code?
+  - id: getV3LocationsByLocationCodeGeojson
+    intent: Export one building as GeoJSON
+    question: Can I get a single building's location as GeoJSON?
+  - id: getV3LocationsSearchByLocationName
+    intent: Search buildings by name
+    question: Which buildings have a name containing a word?
+  - id: getV3LocationsSearchByLocationNameGeojson
+    intent: Export matching buildings as GeoJSON
+    question: Can I get all buildings matching a name as GeoJSON?
+  phrasing_ops: 6
   slug: university-of-waterloo-locations-api
 - baseURL: https://openapi.data.uwaterloo.ca/v3/
   baseurl_source: declared
   description: The Subjects API from University of Waterloo — 3 operation(s) for subjects.
   name: University of Waterloo Subjects API
+  phrasing_intents:
+  - id: getV3Subjects
+    intent: List all subject codes and names
+    question: What subject codes and names are available?
+  - id: getV3SubjectsByCode
+    intent: Look up one subject by code
+    question: What does a particular subject code stand for?
+  - id: getV3SubjectsAssociatedtoByOrganizationCode
+    intent: List subjects taught by an organization
+    question: Which subjects does a given academic organization teach?
+  phrasing_ops: 3
   slug: university-of-waterloo-subjects-api
 - baseURL: https://openapi.data.uwaterloo.ca/v3/
   baseurl_source: declared
   description: The Terms API from University of Waterloo — 3 operation(s) for terms.
   name: University of Waterloo Terms API
+  phrasing_intents:
+  - id: getV3Terms
+    intent: List all terms effective now
+    question: Which academic terms are currently effective?
+  - id: getV3TermsCurrent
+    intent: Get the current term
+    question: Which term is the current one?
+  - id: getV3TermsByCode
+    intent: Get a term by its code
+    question: What does a particular term code mean?
+  phrasing_ops: 3
   slug: university-of-waterloo-terms-api
 - baseURL: https://openapi.data.uwaterloo.ca/v3/
   baseurl_source: declared
   description: The Wcms API from University of Waterloo — 8 operation(s) for wcms.
   name: University of Waterloo Wcms API
+  phrasing_intents:
+  - id: getV3Wcms
+    intent: List active WCMS sites
+    question: Which websites are published on the university's WCMS?
+  - id: getV3WcmsById
+    intent: Get a WCMS site by ID
+    question: How do I look up one WCMS site by its site ID?
+  - id: getV3WcmsLatestnewsByMaxItems
+    intent: Get the latest news across all sites
+    question: What's the newest news across all university websites?
+  - id: getV3WcmsLatesteventsByMaxItems
+    intent: Get the latest events across all sites
+    question: What events are coming up across the university?
+  - id: getV3WcmsLatestpostsByMaxItems
+    intent: Get the latest blog posts across all sites
+    question: What blog posts have been published across the university?
+  - id: getV3WcmsByIdNews
+    intent: List news items for a site
+    question: How do I get the news published on one university website?
+  - id: getV3WcmsByIdPosts
+    intent: List blog posts for a site
+    question: What blog posts has one university website published?
+  - id: getV3WcmsByIdEvents
+    intent: List events for a site
+    question: How do I get the events published on one university website?
+  phrasing_ops: 8
   slug: university-of-waterloo-wcms-api
 - description: A second, deliberately gated University of Waterloo API programme providing authenticated access to data from authoritative source systems including Quest (student information) and WatIAM (identity an
   name: University of Waterloo SourceAPI
@@ -140,7 +310,7 @@ apis:
 - description: Waterloo's public service status page at status.uwaterloo.ca, with the full Statuspage v2 JSON API behind it — status.json, summary.json and an RSS incident history all return 200 unauthenticated. The
   name: University of Waterloo Status API
   slug: university-of-waterloo-status-api
-artifact_total: 72
+artifact_total: 71
 collections:
 - collection_type: open
   name: Waterloo OpenData AcademicOrganizations API
@@ -558,7 +728,7 @@ plans:
 - name: University of Waterloo Plans Pricing
   plan_count: 2
   slug: university-of-waterloo-plans-pricing
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 3
   name: University of Waterloo Rate Limits
@@ -586,21 +756,16 @@ rules:
     info: 0
     warn: 2
   slug: university-of-waterloo-rules
-scopes:
-- name: University of Waterloo Scopes
-  scope_count: 0
-  slug: university-of-waterloo-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 65.3
+  composite: 63.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.01
+      contribution: 2.53
       facet: regulatory
       mean: 18.4
-      score: 45.1
+      score: 35.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -608,9 +773,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.02
+    base: 61.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.32
+    uncapped: 63.59
   coverage:
     artifact_dirs: 46
     catalog_earned: 72.5
@@ -618,12 +783,12 @@ score:
     catalog_gap: 42.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 53.2
     contract_governance: 31.8
     contract_quality: 66.6
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 76.8
     operational_transparency: 88.1
   jurisdiction:
@@ -649,9 +814,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

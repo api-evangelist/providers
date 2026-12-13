@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.7
-  scored_at: '2026-11-28'
+  score: 44.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -181,17 +183,17 @@ apis:
   slug: coinme-widget-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
-  description: The Mobile Auth API from Coinme — 1 operation(s) for mobile auth.
+  description: The Mobile Auth API from Coinme, for mobile auth.
   name: Coinme Mobile Auth API
   slug: coinme-mobile-auth-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
-  description: The Payment Methods API from Coinme — 3 operation(s) for payment methods.
+  description: The Payment Methods API from Coinme, for payment methods.
   name: Coinme Payment Methods API
   slug: coinme-payment-methods-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
-  description: The Transaction History API from Coinme — 1 operation(s) for transaction history.
+  description: The Transaction History API from Coinme, for transaction history.
   name: Coinme Transaction History API
   slug: coinme-transaction-history-api
 arazzos:
@@ -373,6 +375,35 @@ collections:
   name: Coinme Crypto-as-a-Service AuthLinkResult Widget API
   slug: open-coinme-widget-api
 common:
+- group: design
+  href: https://artifacts.apis.io/coinme/rules/coinme-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/coinme-rules.yml
+- group: design
+  href: https://artifacts.apis.io/coinme/vocabulary/coinme-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/coinme-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/coinme/hosts/coinme-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/coinme-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/coinme/integrations/coinme-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/coinme-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/coinme/vendors/coinme-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/coinme-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://coinme.com/news/
 - group: other
   href: https://artifacts.apis.io/coinme/capabilities/coinme-capability-edges.yml
   title: ''
@@ -571,8 +602,8 @@ overview: 'Coinme publishes 1 API contract, indexed on the [APIs.io](https://api
   The Coinme catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Coinme''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 33 more developer resources.'
-random_paper: 11
+  Coinme''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 39 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -593,7 +624,7 @@ scopes:
   summary_line: 3 scopes · authorization_code/refresh_token/client_credentials/device_code
 score:
   band: strong
-  composite: 55.9
+  composite: 56.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -608,23 +639,23 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 52.77
+    base: 53.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.87
+    uncapped: 56.19
   coverage:
-    artifact_dirs: 39
-    catalog_earned: 41.5
+    artifact_dirs: 43
+    catalog_earned: 42.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 50.0
-    contract_governance: 31.8
+    contract_governance: 35.6
     contract_quality: 60.0
-    developer_ergonomics: 70.8
-    discoverability: 73.2
+    developer_ergonomics: 69.2
+    discoverability: 75.0
     operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -650,8 +681,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 37.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -665,14 +696,14 @@ security:
 - kind: domain-security
   name: Coinme Domain Security
   slug: coinme-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3
 skills:
-- name: Cash on-ramp with a barcode order template
+- name: cash-on-ramp-with-a-barcode-order-template
   slug: coinme-cash-onramp
-- name: Onboard a customer and buy crypto
+- name: onboard-a-customer-and-buy-crypto
   slug: coinme-onboard-and-buy
-- name: Sell crypto and withdraw to an external wallet
+- name: sell-crypto-and-withdraw-to-an-external-wallet
   slug: coinme-sell-and-withdraw
 slug: coinme
 tags:

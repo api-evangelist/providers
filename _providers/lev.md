@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.8
-  scored_at: '2026-11-28'
+  score: 55.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 1
@@ -58,82 +60,291 @@ apis:
   baseurl_source: declared
   description: The Account & Team API from Lev — 4 operation(s) for account & team.
   name: Lev Account & Team API
+  phrasing_intents:
+  - id: getMe
+    intent: Get my profile and account details
+    question: Which Lev account and platform details belong to the user I'm signed in as?
+  - id: getMeAccounts
+    intent: List accounts I belong to
+    question: On which Lev accounts am I an active member?
+  - id: patchMeActiveAccount
+    intent: Set my active account
+    question: How do I switch which Lev account my user is active on?
+  - id: getAccountTeam
+    intent: List my account's team members
+    question: Who are the team members in my Lev account?
+  phrasing_ops: 4
   slug: lev-account-team-api
 - baseURL: https://api.lev.com/api/external/v2
   baseurl_source: declared
   description: The API Keys API from Lev — 2 operation(s) for api keys.
   name: Lev API Keys API
+  phrasing_intents:
+  - id: postApiKeys
+    intent: Create an API key
+    question: How do I generate a new API key?
+  - id: getApiKeys
+    intent: List my API keys
+    question: Which API keys have I created?
+  - id: deleteApiKeysKeyId
+    intent: Revoke an API key
+    question: How do I permanently revoke an API key?
+  phrasing_ops: 3
   slug: lev-api-keys-api
 - baseURL: https://api.lev.com/api/external/v2
   baseurl_source: declared
   description: The Billing API from Lev — 2 operation(s) for billing.
   name: Lev Billing API
+  phrasing_intents:
+  - id: getBillingSummary
+    intent: Get subscription metadata and credit balance
+    question: What subscription plan is my account on and how much credit do we have?
+  - id: getBillingCreditsBalance
+    intent: Get the credit balance
+    question: How many Lev credits are left on my account?
+  phrasing_ops: 2
   slug: lev-billing-api
 - baseURL: https://api.lev.com/api/external/v2
   baseurl_source: declared
   description: The Companies API from Lev — 4 operation(s) for companies.
   name: Lev Companies API
+  phrasing_intents:
+  - id: getCompanies
+    intent: List companies in my account
+    question: Which companies are in my Lev account?
+  - id: postCompanies
+    intent: Create a company
+    question: How do I add a new lender or sponsor company to Lev?
+  - id: getCompaniesCompanyId
+    intent: Get a company
+    question: What details are stored for one company?
+  - id: patchCompaniesCompanyId
+    intent: Update a company
+    question: Can I change a company's website or address?
+  - id: getCompaniesCompanyIdNotes
+    intent: List notes on a company
+    question: What notes have been logged on a company?
+  - id: postCompaniesCompanyIdNotes
+    intent: Add a note to a company
+    question: How do I log a note on a company?
+  - id: patchCompaniesCompanyIdNotesNoteId
+    intent: Edit a company note
+    question: Can I edit the text of a note on a company?
+  - id: deleteCompaniesCompanyIdNotesNoteId
+    intent: Delete a company note
+    question: Can I permanently remove a note from a company?
+  phrasing_ops: 8
   slug: lev-companies-api
 - baseURL: https://api.lev.com/api/external/v2
   baseurl_source: declared
   description: The Contacts API from Lev — 5 operation(s) for contacts.
   name: Lev Contacts API
+  phrasing_intents:
+  - id: getContacts
+    intent: List contacts
+    question: Who are the business contacts I store?
+  - id: postContacts
+    intent: Create a contact
+    question: How do I add a lender contact to a company?
+  - id: getContactsContactId
+    intent: Get a contact
+    question: How do I look up one contact by ID?
+  - id: patchContactsContactId
+    intent: Update a contact
+    question: How do I change a contact's email or phone numbers?
+  - id: postContactsContactIdActionsUnlock
+    intent: Reveal an AI-recommended lender contact
+    question: How do I reveal a lender contact that Lev's AI recommended?
+  - id: getContactsContactIdNotes
+    intent: List notes on a contact
+    question: How do I read the notes logged on a contact?
+  - id: postContactsContactIdNotes
+    intent: Add a note to a contact
+    question: How do I log a note on a contact?
+  - id: patchContactsContactIdNotesNoteId
+    intent: Edit a contact note
+    question: How do I edit an existing note on a contact?
+  phrasing_ops: 9
   slug: lev-contacts-api
 - baseURL: https://api.lev.com/api/external/v2
   baseurl_source: declared
   description: The Deal Financials API from Lev — 1 operation(s) for deal financials.
   name: Lev Deal Financials API
+  phrasing_intents:
+  - id: getDealsDealIdFinancials
+    intent: Get a deal's financial details
+    question: What are the financial details of a deal?
+  phrasing_ops: 1
   slug: lev-deal-financials-api
 - baseURL: https://api.lev.com/api/external/v2
   baseurl_source: declared
   description: The Deal Properties API from Lev — 1 operation(s) for deal properties.
   name: Lev Deal Properties API
+  phrasing_intents:
+  - id: getDealsDealIdProperties
+    intent: List properties of a deal
+    question: Which properties are attached to a deal?
+  phrasing_ops: 1
   slug: lev-deal-properties-api
 - baseURL: https://api.lev.com/api/external/v2
   baseurl_source: declared
   description: The Deal Team API from Lev — 1 operation(s) for deal team.
   name: Lev Deal Team API
+  phrasing_intents:
+  - id: getDealsDealIdTeam
+    intent: List team members on a deal
+    question: Who is on the team for a given deal?
+  phrasing_ops: 1
   slug: lev-deal-team-api
 - baseURL: https://api.lev.com/api/external/v2
   baseurl_source: declared
   description: The Deals API from Lev — 21 operation(s) for deals.
   name: Lev Deals API
+  phrasing_intents:
+  - id: getDeals
+    intent: List deals
+    question: Which deals are in my pipeline?
+  - id: postDeals
+    intent: Create a deal
+    question: How do I create a new deal with a requested loan amount?
+  - id: getDealsDealId
+    intent: Get a deal
+    question: What are the details of one deal?
+  - id: patchDealsDealId
+    intent: Update a deal
+    question: Can I change a deal's title or estimated close date?
+  - id: deleteDealsDealId
+    intent: Archive a deal
+    question: How do I archive a deal instead of deleting it?
+  - id: postDealsDealIdIndexSearch
+    intent: Search a deal's indexed facts
+    question: Can I ask a natural-language question about a deal's facts?
+  - id: postDealsDealIdIndexObservations
+    intent: List candidate values behind a deal fact
+    question: Which documents back a fact I found in a deal?
+  - id: patchDealsDealIdIndexFacts
+    intent: Update a deal fact value
+    question: Can I change the value behind a deal fact?
+  phrasing_ops: 29
   slug: lev-deals-api
 - baseURL: https://api.lev.com/api/external/v2
   baseurl_source: declared
   description: The Lender Directory API from Lev — 3 operation(s) for lender directory.
   name: Lev Lender Directory API
+  phrasing_intents:
+  - id: getLendersDirectory
+    intent: Browse the lender directory
+    question: Which lenders are in the directory?
+  - id: getLendersOrgId
+    intent: Get a lender's programs
+    question: What programs does a particular lender offer?
+  - id: getLendersOrgIdPrograms
+    intent: List a lender's lending programs
+    question: Which lending programs does a lender offer?
+  phrasing_ops: 3
   slug: lev-lender-directory-api
 - baseURL: https://api.lev.com/api/external/v2
   baseurl_source: declared
   conformant_ops: 1
   description: The Lev API Documentation API from Lev — 1 operation(s) for lev api documentation.
   name: Lev API Documentation API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check the API service liveness
+    question: Is the Lev API up and responding right now?
+  phrasing_ops: 1
   slug: lev-lev-api-documentation-api
 - baseURL: https://api.lev.com/api/external/v2
   baseurl_source: declared
   description: The Market Data API from Lev — 2 operation(s) for market data.
   name: Lev Market Data API
+  phrasing_intents:
+  - id: getMarketBaseRates
+    intent: Get current base rates
+    question: What is the current SOFR, CMT and Prime base rate?
+  - id: getMarketAssetTypes
+    intent: List market asset types
+    question: Which asset types can I trade in the market?
+  phrasing_ops: 2
   slug: lev-market-data-api
 - baseURL: https://api.lev.com/api/external/v2
   baseurl_source: declared
   description: The Pipelines API from Lev — 3 operation(s) for pipelines.
   name: Lev Pipelines API
+  phrasing_intents:
+  - id: getPipelines
+    intent: List pipelines available to my account
+    question: Which pipelines are available to my Lev account?
+  - id: getPipelinesPipelineId
+    intent: Get a pipeline's status
+    question: What statuses are the stages of a pipeline in?
+  - id: postDealsDealIdPipeline
+    intent: Move a deal to a pipeline stage
+    question: How do I move a deal into a pipeline?
+  phrasing_ops: 3
   slug: lev-pipelines-api
 - baseURL: https://api.lev.com/api/external/v2
   baseurl_source: declared
   description: The Placements API from Lev — 4 operation(s) for placements.
   name: Lev Placements API
+  phrasing_intents:
+  - id: getPlacements
+    intent: List lender placements
+    question: Which lender placements have I created?
+  - id: postPlacements
+    intent: Create a placement against a deal
+    question: How do I record that I reached out to a lender on a deal?
+  - id: getPlacementsPlacementId
+    intent: Get a placement
+    question: What status is a particular placement in?
+  - id: patchPlacementsPlacementId
+    intent: Update a placement
+    question: How do I change the lender status on a placement?
+  - id: getPlacementsPlacementIdNotes
+    intent: List notes on a placement
+    question: What notes have been logged on a placement?
+  - id: postPlacementsPlacementIdNotes
+    intent: Add a note to a placement
+    question: How do I log a note on a lender placement?
+  - id: patchPlacementsPlacementIdNotesNoteId
+    intent: Edit a placement note
+    question: How do I correct a typo in a placement note?
+  - id: deletePlacementsPlacementIdNotesNoteId
+    intent: Delete a placement note
+    question: How do I permanently remove a note from a placement?
+  phrasing_ops: 8
   slug: lev-placements-api
 - baseURL: https://api.lev.com/api/external/v2
   baseurl_source: declared
   description: The Quickstart API from Lev — 1 operation(s) for quickstart.
   name: Lev Quickstart API
+  phrasing_intents:
+  - id: postAuthValidateApiKey
+    intent: Validate an API key and get auth details
+    question: How do I check that my API key is valid?
+  phrasing_ops: 1
   slug: lev-quickstart-api
 - baseURL: https://api.lev.com/api/external/v2
   baseurl_source: declared
   description: The Term Sheets API from Lev — 2 operation(s) for term sheets.
   name: Lev Term Sheets API
+  phrasing_intents:
+  - id: getDealsDealIdTermSheets
+    intent: List a deal's term sheets
+    question: Which lender term sheets have been sent for a deal?
+  - id: postDealsDealIdTermSheets
+    intent: Create a term sheet against a placement
+    question: How do I send a lender's term sheet for a placement on a deal?
+  - id: getDealsDealIdTermSheetsTermSheetId
+    intent: Get one term sheet
+    question: What are the details of a specific term sheet?
+  - id: patchDealsDealIdTermSheetsTermSheetId
+    intent: Update a term sheet
+    question: Can I change the rate or term on an existing term sheet?
+  - id: deleteDealsDealIdTermSheetsTermSheetId
+    intent: Delete a term sheet
+    question: How do I remove a lender term sheet from a deal?
+  phrasing_ops: 5
   slug: lev-term-sheets-api
 artifact_total: 64
 collections:
@@ -473,7 +684,7 @@ plans:
 - name: Lev Price Estimates
   plan_count: 0
   slug: lev-price-estimates
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 6
   name: Lev Rate Limits
@@ -498,7 +709,7 @@ scopes:
   summary_line: 11 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 68.4
+  composite: 66.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -513,9 +724,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 66.21
+    base: 64.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.37
+    uncapped: 66.79
   coverage:
     artifact_dirs: 41
     catalog_earned: 68.5
@@ -523,12 +734,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
-    access_clarity: 92.6
+    access_clarity: 84.0
     contract_governance: 18.2
     contract_quality: 63.5
-    developer_ergonomics: 67.3
+    developer_ergonomics: 68.0
     discoverability: 75.0
     operational_transparency: 66.7
   jurisdiction:
@@ -553,8 +764,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 39.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

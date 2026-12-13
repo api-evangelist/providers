@@ -14,10 +14,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.0
-  scored_at: '2026-11-28'
+  score: 4.9
+  scored_at: '2026-12-12'
 api_count: 10
 apis:
 - description: The Nx command-line interface — the primary surface for running, caching, and orchestrating tasks across a monorepo. Built in Rust for performance and extensible via TypeScript plugins. Supports `nx r
@@ -234,6 +236,14 @@ common:
   title: ''
   type: Events
   url: https://nx.dev/conf
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.nx.dev/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://nx.dev/.well-known/agent-skills/index.json
 created: '2026-05-25'
 description: Nx is a smart, fast, extensible monorepo build system and integrated CI platform created and maintained by Nrwl. The Nx CLI (Rust core, TypeScript plugins) provides task orchestration, dependency-graph analysis, affected-only execution, local caching, and code generation across Angular, React, Next.js, Node, Vue, Vite, Webpack, Jest, Cypress, Playwright, Storybook, Gradle, .NET, Go, and dozens of other ecosystems. Nx Cloud extends the CLI with remote caching, distributed task execution via Nx Agents, atomized E2E test splitting, and AI-powered Self-Healing CI that detects, fixes, and retries failing pipelines. The Nx Console IDE extension and Nx MCP server make the workspace graph and generators consumable by editors and AI agents including Claude Code, Cursor, and Copilot. MIT licensed, with 28k+ GitHub stars, millions of monthly npm downloads, and adoption by 30% of the Fortune 500.
 features:
@@ -268,15 +278,15 @@ network: true
 overview: 'Nx is listed with 10 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Monorepo, Builds, Build Systems, Task Runner, and Dependency-Graph.
 
 
-  Nx''s developer surface includes pricing, developer portal, documentation, getting-started guide, engineering blog, changelog, signup flow, and 32 more developer resources.'
+  Nx''s developer surface includes pricing, developer portal, documentation, getting-started guide, engineering blog, changelog, signup flow, and 34 more developer resources.'
 plans:
 - name: Nx Plans Pricing
   plan_count: 3
   slug: nx-dev-plans-pricing
-random_paper: 22
+random_paper: 6
 score:
   band: thin
-  composite: 27.5
+  composite: 28.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -285,9 +295,9 @@ score:
       mean: 15.1
       score: 0.0
       weight: 0.15
-    base: 29.8
+    base: 30.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.53
+    uncapped: 28.61
   coverage:
     artifact_dirs: 7
     catalog_earned: 47.0
@@ -295,12 +305,12 @@ score:
     catalog_gap: 68.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 7.8
-    developer_ergonomics: 38.1
+    developer_ergonomics: 43.5
     discoverability: 69.6
     operational_transparency: 33.3
   previous_composite: 27.5
@@ -311,8 +321,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

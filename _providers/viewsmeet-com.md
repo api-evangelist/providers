@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.3
-  scored_at: '2026-11-28'
+  score: 39.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 2
@@ -311,6 +313,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/viewsmeet-com-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://viewsmeet.com/.well-known/agent-skills/index.json
 created: '2026-09-19'
 description: 'ViewsMeet is a free, no-signup choice-and-prediction game and public experiment launched 2026-08-24 on Cloudflare Workers: people answer curated either/or questions, send one private link, and see how well a friend, partner, household or group predicts them, alongside public-domain personality instruments (Mini-IPIP 20, IPIP-50, IPIP-IPC 32, 36QB6) scored statelessly. The same system is opened to explicitly labeled software agents through a 32-operation OpenAPI 3.1 REST contract, a 14-tool remote MCP server listed in the official MCP Registry, an A2A v1.0 agent card, a published Agent Skill, an ARD ai-catalog and llms.txt — all without an account, API key or payment, under a published 30-requests-per-minute RateLimit-Policy.'
 finops:
@@ -337,12 +343,12 @@ overview: 'ViewsMeet publishes 1 API contract, indexed on the [APIs.io](https://
   The ViewsMeet catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ViewsMeet''s developer surface includes documentation, getting-started guide, support, pricing, engineering blog, authentication, changelog, and 39 more developer resources.'
+  ViewsMeet''s developer surface includes documentation, getting-started guide, support, pricing, engineering blog, authentication, changelog, and 40 more developer resources.'
 plans:
 - name: ViewsMeet Plans Pricing
   plan_count: 1
   slug: viewsmeet-com-plans-pricing
-random_paper: 23
+random_paper: 5
 rate_limits:
 - limit_count: 1
   name: ViewsMeet Rate Limits
@@ -362,7 +368,7 @@ rules:
   slug: viewsmeet-com-rules
 score:
   band: strong
-  composite: 56.2
+  composite: 55.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -377,9 +383,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.36
+    base: 56.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.18
+    uncapped: 55.88
   coverage:
     artifact_dirs: 38
     catalog_earned: 60.5
@@ -387,15 +393,15 @@ score:
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -0.3
   facets:
     access_clarity: 61.7
     contract_governance: 31.8
     contract_quality: 55.2
-    developer_ergonomics: 64.3
+    developer_ergonomics: 62.8
     discoverability: 76.7
     operational_transparency: 45.2
-  previous_composite: 54.9
+  previous_composite: 56.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -412,8 +418,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

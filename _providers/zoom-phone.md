@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.3
-  scored_at: '2026-11-28'
+  score: 53.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 242
   human_in_the_loop: 8
@@ -1587,6 +1589,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/zoom-phone-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.zoom.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://zoom.com/.well-known/agent-skills/index.json
 created: '2026-07-25'
 description: 'Zoom Phone is the cloud PBX / UCaaS voice product of Zoom Communications, headquartered in San Jose, California, and sold worldwide from its United States home market. It replaces on-premise telephony with a cloud calling service — extensions, auto receptionists, IVR, call queues, shared line groups, voicemail, call recording, fax, emergency (E911) addressing, and SMS/MMS — delivered either on Zoom-provided PSTN service, on a customer''s own carrier through BYOC and Cloud Peering (Provider Exchange), or resold through carrier partners. In the telecom value chain Zoom Phone sits above the network as a UCaaS application layer that buys wholesale connectivity and number inventory from carriers rather than operating a mobile network, and its API posture reflects the software half of that split rather than the carrier half: the Zoom Phone API is fully self-serve, published as downloadable OpenAPI 3.0 with 391 documented operations across 46 resource groups, a 71-event webhook catalog,
   a separate Number Management API covering number allocation, BYOC numbers, ported number orders, SIP trunks and 10DLC SMS campaigns, OAuth 2.0 with fine-grained phone:* scopes, a public Postman workspace, and an official Node/TypeScript SDK. It is not a mobile network operator, is not a GSMA Open Gateway signatory, and exposes no CAMARA network APIs — no CAMARA reference was found anywhere in its developer surface.'
@@ -1614,12 +1624,12 @@ overview: 'Zoom Phone publishes 2 API contracts, indexed on the [APIs.io](https:
   The Zoom Phone catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Zoom Phone''s developer surface includes authentication, documentation, pricing, SDKs, engineering blog, API reference, getting-started guide, and 54 more developer resources.'
+  Zoom Phone''s developer surface includes authentication, documentation, pricing, SDKs, engineering blog, API reference, getting-started guide, and 56 more developer resources.'
 plans:
 - name: Zoom Phone Plans Pricing
   plan_count: 0
   slug: zoom-phone-plans-pricing
-random_paper: 22
+random_paper: 0
 rate_limits:
 - limit_count: 8
   name: Zoom Phone Rate Limits
@@ -1644,7 +1654,7 @@ scopes:
   summary_line: 435 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 69.2
+  composite: 68.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1659,9 +1669,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.56
+    base: 65.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.18
+    uncapped: 68.84
   coverage:
     artifact_dirs: 40
     catalog_earned: 53.5
@@ -1669,12 +1679,12 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
     contract_quality: 63.2
-    developer_ergonomics: 73.8
+    developer_ergonomics: 72.1
     discoverability: 75.0
     operational_transparency: 90.5
   jurisdiction:
@@ -1701,8 +1711,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 49.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

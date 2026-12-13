@@ -22,7 +22,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
@@ -40,11 +40,10 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.8
-  scored_at: '2026-11-28'
+  score: 42.8
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 0
@@ -793,7 +792,7 @@ modified: '2026-08-04'
 name: MadHive
 nav: Providers
 network: true
-overview: 'MadHive publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 66 APIs, including Ability to pause a campaign and all of its associated line items and creatives API, Ability to pause a line item API, Advertiser API, and 63 more. Tagged areas include Company, Advertising, AdTech, Connected TV, and CTV.
+overview: 'MadHive publishes 66 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ability to pause a campaign and all of its associated line items and creatives API, Ability to pause a line item API, Advertiser API, and 63 more. Tagged areas include Company, Advertising, AdTech, Connected TV, and CTV.
 
 
   The MadHive catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -825,7 +824,7 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 43.5
+  composite: 42.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -840,11 +839,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.52
+    base: 40.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.54
+    uncapped: 42.27
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 35
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -854,7 +853,7 @@ score:
   facets:
     access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 55.8
+    contract_quality: 50.7
     developer_ergonomics: 16.1
     discoverability: 68.3
     operational_transparency: 52.4
@@ -865,13 +864,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 43.5
+  previous_composite: 42.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -888,8 +881,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

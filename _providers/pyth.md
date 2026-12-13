@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -249,6 +251,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/pyth-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/pyth-network/pyth-plugin
 created: '2026-07-17'
 description: Pyth Network is a first-party financial oracle delivering real-time market data — 500+ price feeds spanning crypto, equities, FX, metals, rates, and commodities — to 100+ blockchains. Its pull-based Pyth Core oracle lets applications fetch signed prices from the Hermes service and verify them on-chain in a single transaction with 400ms updates, while Pyth Pro (Lazer) offers enterprise low-latency WebSocket streaming. Additional products include Entropy for on-chain randomness and Express Relay for MEV protection. Pyth exposes public REST/SSE APIs (Hermes, Benchmarks), first-party SDKs across TypeScript, Rust, Python and Solidity, a hosted MCP server, and a published agent-integration skill. Surfaced as a portfolio company of Multicoin Capital.
 image: https://pyth.network/favicon.ico
@@ -267,8 +273,8 @@ overview: 'Pyth publishes 2 API contracts, indexed on the [APIs.io](https://apis
   The Pyth catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Pyth''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, changelog, authentication, and 26 more developer resources.'
-random_paper: 11
+  Pyth''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, changelog, authentication, and 27 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -284,7 +290,7 @@ rules:
   slug: pyth-rules
 score:
   band: developing
-  composite: 51.6
+  composite: 51.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -293,9 +299,9 @@ score:
       mean: 20.6
       score: 23.1
       weight: 0.15
-    base: 51.22
+    base: 50.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.59
+    uncapped: 51.25
   coverage:
     artifact_dirs: 35
     catalog_earned: 41.5
@@ -303,12 +309,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 49.5
-    developer_ergonomics: 73.8
+    developer_ergonomics: 72.1
     discoverability: 75.0
     operational_transparency: 45.2
   previous_composite: 51.6
@@ -328,8 +334,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

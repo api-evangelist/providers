@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.0
-  scored_at: '2026-11-28'
+  score: 13.9
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -166,6 +168,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/udacity-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/udacity/cd14715-claude-code-classroom
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/udacity/cd15315-Claude-AI-Engineer-Harness-Engineering
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/udacity/cd15695-claude-cowork-labs
 created: '2026-05-25'
 description: Udacity is an online tech-upskilling platform offering project-based Nanodegree programs, individual courses, and enterprise workforce development across Artificial Intelligence, Generative AI, Agentic AI, Data Science, Cloud Computing, Cybersecurity, Programming, Autonomous Systems, Product Management, and DevOps. Founded by Sebastian Thrun out of the Stanford CS221 free online AI course in 2011, Udacity pioneered the Nanodegree credential and partnered with industry leaders (AWS, Google, Meta, Microsoft, NVIDIA, Mercedes-Benz) to co-develop curriculum. In 2024 Accenture acquired Udacity for approximately $1B and folded the platform into LearnVantage, Accenture's enterprise learning and skilling business. Udacity reports 25M+ learners globally and remains best known for its Self-Driving Car, Deep Learning, and Generative AI Nanodegrees, with hands-on projects reviewed by human mentors and career services. Udacity does not publish a public developer API, SDK, or developer portal
   — enterprise customers integrate via Accenture LearnVantage sales channels rather than self-service APIs. Its public GitHub organization (github.com/udacity) hosts 1,100+ open-source classroom and course-content repositories (e.g. deep-learning-v2-pytorch, self-driving-car, cd13303-genai-c1-classroom) used as Nanodegree exercises, not as official platform APIs.
@@ -182,11 +196,11 @@ network: true
 overview: 'Udacity is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include E-Learning, Upskilling, Nanodegrees, Tech Education, and Workforce Development.
 
 
-  Udacity''s developer surface includes pricing, engineering blog, privacy policy, GitHub presence, YouTube channel, and 24 more developer resources.'
-random_paper: 1
+  Udacity''s developer surface includes pricing, engineering blog, privacy policy, GitHub presence, YouTube channel, and 27 more developer resources.'
+random_paper: 27
 score:
   band: emerging
-  composite: 12.9
+  composite: 14.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -195,9 +209,9 @@ score:
       mean: 18.4
       score: 7.8
       weight: 0.15
-    base: 14.51
+    base: 15.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.92
+    uncapped: 14.16
   coverage:
     artifact_dirs: 12
     catalog_earned: 27.0
@@ -205,12 +219,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 8.6
     discoverability: 53.3
     operational_transparency: 4.8
   previous_composite: 12.9
@@ -222,8 +236,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 13.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -169,46 +168,12 @@ apis:
   conformant_ops: 0
   description: Config elements
   name: Major League Baseball Config API
-  phrasing_intents:
-  - id: jobTypes
-    intent: List job types
-    question: What job types does the Stats API define?
-  - id: updateJobTypes
-    intent: Update job types
-    question: How do I change the job types used for tracking?
-  - id: gameStatus
-    intent: List game status types
-    question: What game statuses can a game be in?
-  - id: updateGameStatuses
-    intent: Clear all game status types
-    question: Can I clear the game status types?
-  - id: windDirection
-    intent: List wind direction options
-    question: What wind direction options can a game record?
-  - id: weatherTrajectoryConfidences
-    intent: List weather trajectory options
-    question: What weather trajectory confidence options exist?
-  - id: violationTypes
-    intent: List violation types
-    question: What violation types are available?
-  - id: transactionTypes
-    intent: List hit trajectory options
-    question: What hit trajectory options exist?
-  phrasing_ops: 49
   slug: major-league-baseball-config-api
 - baseURL: https://statsapi.mlb.com
   baseurl_source: spec
   conformant_ops: 0
   description: Operations pertaining to divisions
   name: Major League Baseball Division API
-  phrasing_intents:
-  - id: divisions
-    intent: Look up a major league baseball division
-    question: Which divisions are part of a given league?
-  - id: divisions_1
-    intent: Get one baseball division
-    question: What are the details of a single division?
-  phrasing_ops: 2
   slug: major-league-baseball-division-api
 - baseURL: https://statsapi.mlb.com
   baseurl_source: spec
@@ -752,11 +717,6 @@ collections:
   name: Stats API Documentation
   slug: open-major-league-baseball
 common:
-- group: other
-  href: https://artifacts.apis.io/major-league-baseball/capabilities/major-league-baseball-capability-edges.yml
-  title: ''
-  type: CapabilityMap
-  url: capabilities/major-league-baseball-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/major-league-baseball/agentic-access/major-league-baseball-agentic-access.yml
   title: ''
@@ -824,14 +784,14 @@ modified: '2026-05-16'
 name: Major League Baseball
 nav: Providers
 network: true
-overview: 'Major League Baseball publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Analytics API, Attendance API, Awards API, and 31 more. Tagged areas include Analytics, Baseball, Entertainment, Media, and Sports.
+overview: 'Major League Baseball publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Attendance API, Awards API, and 31 more. Tagged areas include Analytics, Baseball, Entertainment, Media, and Sports.
 
 
   The Major League Baseball catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Major League Baseball''s developer surface includes product news, engineering blog, and 13 more developer resources.'
-random_paper: 22
+  Major League Baseball''s developer surface includes product news, engineering blog, and 12 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -847,7 +807,7 @@ rules:
   slug: major-league-baseball-rules
 score:
   band: emerging
-  composite: 23.1
+  composite: 22.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -862,11 +822,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 24.31
+    base: 23.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.11
+    uncapped: 22.16
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 12
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -876,11 +836,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 47.0
+    contract_quality: 43.2
     developer_ergonomics: 19.0
     discoverability: 58.9
     operational_transparency: 9.5
-  previous_composite: 23.1
+  previous_composite: 22.2
   provenance:
     agentic_access: derived
     contracts:
@@ -894,8 +854,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

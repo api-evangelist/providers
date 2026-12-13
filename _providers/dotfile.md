@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-28'
+  score: 32.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 57
   human_in_the_loop: 0
@@ -376,6 +378,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/dotfile-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/dotfiletech/dotfile-plugin
 created: '2026-08-17'
 description: 'Dotfile is a French (Paris-based) end-to-end business verification platform that automates KYB, KYC and AML compliance for regulated and high-growth companies. A single REST API and a case-management console act on the same data: a case holds the companies and individuals under verification, the checks run on them, and the decision that closes it. Nine check types are exposed — document, id_document, id_verification, ekyc, aml, company_monitoring, electronic_signature, fraud_database and online_reputation — alongside company-data search and fetch against official registries, document ordering, risk scoring, periodic review, templates, tables, custom properties, white-label client portals, tags, activities and an autonomous "Autonomy" agent routine trigger. The API is 100 operations over 82 paths, keyed with an X-DOTFILE-API-KEY header, and reports check outcomes asynchronously through 46 subscribable webhook events.'
 finops:
@@ -398,7 +404,7 @@ overview: 'Dotfile publishes 27 API contracts, indexed on the [APIs.io](https://
   The Dotfile catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Dotfile''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 33 more developer resources.'
+  Dotfile''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 34 more developer resources.'
 plans:
 - name: Dotfile Plans Pricing
   plan_count: 0
@@ -423,7 +429,7 @@ rules:
   slug: dotfile-rules
 score:
   band: strong
-  composite: 60.1
+  composite: 59.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -438,9 +444,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 57.54
+    base: 57.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.14
+    uncapped: 59.88
   coverage:
     artifact_dirs: 41
     catalog_earned: 52.5
@@ -448,12 +454,12 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 66.1
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 78.6
     operational_transparency: 69.0
   jurisdiction:
@@ -485,8 +491,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

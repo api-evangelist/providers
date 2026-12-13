@@ -18,16 +18,17 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: documented
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.4
-  scored_at: '2026-11-28'
+  score: 24.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 1
@@ -324,7 +326,7 @@ apis:
     question: Which instances does this instance federate with?
   phrasing_ops: 5
   slug: lemmy-site-api
-artifact_total: 42
+artifact_total: 47
 collections:
 - collection_type: open
   name: Lemmy REST Account API
@@ -369,6 +371,79 @@ collections:
   name: Lemmy REST Account Site API
   slug: open-lemmy-site-api
 common:
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://join-lemmy.org/docs/users/01-getting-started.html
+- group: design
+  href: https://artifacts.apis.io/lemmy/rules/lemmy-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/lemmy-rules.yml
+- group: design
+  href: https://artifacts.apis.io/lemmy/rules/lemmy-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/lemmy-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/lemmy/json-ld/lemmy-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/lemmy-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/lemmy/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/lemmy/data-model/lemmy-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/lemmy-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/lemmy/errors/lemmy-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/lemmy-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/lemmy/conformance/lemmy-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/lemmy-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/lemmy/overlays/lemmy-account-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/lemmy-account-api-phrasing-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/lemmy/well-known/lemmy-lemmy-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/lemmy-lemmy-security.txt
+- group: agent
+  href: https://artifacts.apis.io/lemmy/well-known/lemmy-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/lemmy-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/lemmy/hosts/lemmy-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/lemmy-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/lemmy/integrations/lemmy-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/lemmy-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/lemmy/vendors/lemmy-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/lemmy-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://join-lemmy.org/news
 - group: other
   href: https://artifacts.apis.io/lemmy/capabilities/lemmy-capability-edges.yml
   title: ''
@@ -413,10 +488,6 @@ common:
   title: ''
   type: Documentation
   url: https://join-lemmy.org/docs/
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://join-lemmy.org/docs/client_development/
 - group: commercial
   title: ''
   type: License
@@ -492,15 +563,15 @@ network: true
 overview: 'Lemmy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Account API, Admin API, Authentication API, and 11 more. Tagged areas include Community, Federated, Fediverse, Link Aggregator, and Open Source.
 
 
-  The Lemmy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Lemmy catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Lemmy''s developer surface includes authentication, documentation, getting-started guide, engineering blog, and 14 more developer resources.'
+  Lemmy''s developer surface includes getting-started guide, authentication, documentation, engineering blog, and 28 more developer resources.'
 plans:
 - name: Lemmy Plans Pricing
   plan_count: 3
   slug: lemmy-plans-pricing
-random_paper: 2
+random_paper: 16
 rate_limits:
 - limit_count: 6
   name: Lemmy Rate Limits
@@ -517,9 +588,21 @@ rules:
     info: 1
     warn: 4
   slug: lemmy-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Lemmy API Rules
+  rule_count: 64
+  severity_counts:
+    error: 57
+    hint: 0
+    info: 1
+    warn: 6
+  slug: lemmy-rules
 score:
   band: thin
-  composite: 35.8
+  composite: 38.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -529,7 +612,7 @@ score:
       score: 16.7
       weight: 0.15
     - against: base
-      contribution: -1.25
+      contribution: -1.59
       facet: open_source
       score: 25.0
       weight: 0.1
@@ -539,23 +622,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.48
+    base: 40.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.77
+    uncapped: 38.87
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 70.8
+    artifact_dirs: 31
+    catalog_earned: 72.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 44.3
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.1
   facets:
     access_clarity: 6.4
-    contract_governance: 23.5
+    contract_governance: 31.8
     contract_quality: 79.0
-    developer_ergonomics: 11.9
-    discoverability: 66.1
+    developer_ergonomics: 17.9
+    discoverability: 78.6
     operational_transparency: 35.7
   open_source:
     applies: true
@@ -563,19 +646,22 @@ score:
   previous_composite: 35.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 14
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -590,6 +676,16 @@ security:
   name: Lemmy Domain Security
   slug: lemmy-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
+skill_count: 4
+skills:
+- name: lemmy-check-unread-notifications
+  slug: lemmy-check-unread-notifications
+- name: lemmy-comment-create-edit-delete
+  slug: lemmy-comment-create-edit-delete
+- name: lemmy-list-and-get-community
+  slug: lemmy-list-and-get-community
+- name: lemmy-notifications-mark-read
+  slug: lemmy-notifications-mark-read
 slug: lemmy
 tags:
 - Community

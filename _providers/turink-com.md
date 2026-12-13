@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.8
-  scored_at: '2026-11-28'
+  score: 18.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 2
@@ -113,6 +115,11 @@ apis:
   slug: turink-com-share-meta-controller-api
 artifact_total: 27
 common:
+- group: other
+  href: https://artifacts.apis.io/turink-com/capabilities/turink-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/turink-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/turink-com/agentic-access/turink-com-agentic-access.yml
   title: ''
@@ -210,8 +217,8 @@ overview: 'Turink publishes 1 API contract, indexed on the [APIs.io](https://api
   The Turink catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Turink''s developer surface includes authentication and 11 more developer resources.'
-random_paper: 19
+  Turink''s developer surface includes authentication and 12 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -227,7 +234,7 @@ rules:
   slug: turink-com-rules
 score:
   band: thin
-  composite: 27.9
+  composite: 27.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -242,21 +249,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 29.2
+    base: 29.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.86
+    uncapped: 27.8
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.1
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 66.0
-    developer_ergonomics: 13.7
+    developer_ergonomics: 13.4
     discoverability: 73.2
     operational_transparency: 0.0
   needs_work:
@@ -265,6 +273,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 27.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -280,8 +289,9 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 9.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

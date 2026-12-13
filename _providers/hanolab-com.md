@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-28'
+  score: 32.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'HanoLab API as documented publicly: 9 operations. Contract generated from the documentation by API Evangelist (2026-11-11); not the provider''s own document.'
@@ -49,6 +51,11 @@ apis:
   slug: hanolab-com-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/hanolab-com/capabilities/hanolab-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/hanolab-com-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/hanolab-com/plans/hanolab-com-plans-pricing.yml
   title: ''
@@ -182,12 +189,12 @@ overview: 'HanoLab is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The HanoLab catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  HanoLab''s developer surface includes CLI, signup flow, documentation, API reference, pricing, engineering blog, and 15 more developer resources.'
+  HanoLab''s developer surface includes CLI, signup flow, documentation, API reference, pricing, engineering blog, and 16 more developer resources.'
 plans:
 - name: HanoLab Plans Pricing
   plan_count: 4
   slug: hanolab-com-plans-pricing
-random_paper: 23
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -203,7 +210,7 @@ rules:
   slug: hanolab-com-rules
 score:
   band: thin
-  composite: 35.3
+  composite: 35.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -212,22 +219,22 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 34.95
+    base: 35.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.28
+    uncapped: 35.62
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 67.8
     catalog_earned_first_party: 12.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 27.2
-    developer_ergonomics: 26.2
+    developer_ergonomics: 27.9
     discoverability: 60.7
     operational_transparency: 14.3
   previous_composite: 35.3
@@ -244,13 +251,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/hanolab-com/hanolab-com-2026-12-08T213847.png
 security:
 - kind: domain-security
   name: HanoLab Domain Security

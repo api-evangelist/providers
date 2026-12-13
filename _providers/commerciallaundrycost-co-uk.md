@@ -37,6 +37,11 @@ apis:
   slug: commerciallaundrycost-co-uk-mcp-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/commerciallaundrycost-co-uk/capabilities/commerciallaundrycost-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/commerciallaundrycost-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/commerciallaundrycost-co-uk/agentic-access/commerciallaundrycost-co-uk-agentic-access.yml
   title: ''
@@ -195,12 +200,12 @@ overview: 'Commercial Laundry Cost publishes 1 API contract, indexed on the [API
   The Commercial Laundry Cost catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Commercial Laundry Cost''s developer surface includes authentication, support, and 27 more developer resources.'
+  Commercial Laundry Cost''s developer surface includes authentication, support, and 28 more developer resources.'
 plans:
 - name: Commercial Laundry Cost Plans Pricing
   plan_count: 1
   slug: commerciallaundrycost-co-uk-plans-pricing
-random_paper: 2
+random_paper: 12
 rate_limits:
 - limit_count: 1
   name: Commercial Laundry Cost Rate Limits

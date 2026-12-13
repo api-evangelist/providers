@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: SNU's federated identity provider, entityID https://kafegw.snu.ac.kr/idp/simplesamlphp, registered by the Korea Access Federation (registrationAuthority http://kafe.kreonet.net, registrationInstant 20
@@ -59,7 +61,7 @@ apis:
   description: OpenSearch 1.1 description and query endpoints.
   name: Seoul National University Open Search API
   slug: snu-open-search-api
-artifact_total: 14
+artifact_total: 13
 common:
 - group: company
   title: ''
@@ -215,7 +217,7 @@ plans:
 - name: Seoul National University Plans Pricing
   plan_count: 2
   slug: snu-plans-pricing
-random_paper: 4
+random_paper: 6
 rate_limits:
 - limit_count: 1
   name: Seoul National University Rate Limits
@@ -233,25 +235,20 @@ rules:
     info: 0
     warn: 3
   slug: snu-rules
-scopes:
-- name: Seoul National University Scopes
-  scope_count: 0
-  slug: snu-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 38.0
+  composite: 36.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.1
+      contribution: 0.62
       facet: regulatory
       mean: 18.4
-      score: 32.4
+      score: 22.5
       weight: 0.15
-    base: 35.9
+    base: 35.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.0
+    uncapped: 36.43
   coverage:
     artifact_dirs: 22
     catalog_earned: 60.0
@@ -259,12 +256,12 @@ score:
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 17.0
     contract_governance: 33.3
     contract_quality: 69.6
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 71.4
     operational_transparency: 4.8
   jurisdiction:
@@ -287,9 +284,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 32.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 22.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

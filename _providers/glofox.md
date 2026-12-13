@@ -14,10 +14,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-28'
+  score: 2.5
+  scored_at: '2026-12-12'
 api_count: 8
 apis:
 - description: Access, create, and edit member records - the central pivot of the Glofox data model, spanning leads, active members, and ex-members (soft-deleted via an active flag rather than hard-deleted). The doc
@@ -120,6 +122,22 @@ common:
   title: ''
   type: Attestations
   url: compliance/glofox-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/glofoxinc/Release_Orchestrator
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/glofoxinc/semantic_scout
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/glofoxinc/intake_scout
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/glofoxinc/semantic_forge
 created: '2026-07-03'
 description: Glofox is boutique gym and fitness studio management software - member management, class/appointment scheduling, bookings, memberships, credits, payments, and lead conversion for studios, gyms, and fitness franchises. Glofox was acquired by ABC Fitness Solutions in August 2022 and now operates as the ABC Glofox business unit within ABC's fitness technology platform. Glofox publishes a partner/developer REST API (the "ABC Glofox API Developer Portal") covering members, memberships, plans, credits, classes, bookings, purchases, branches, and leads, plus CDC (change data capture) webhooks for member and access-control events. Access is gated - integrators request x-api-key and x-glofox-api-token credentials by email before they can call the API.
 finops:
@@ -139,19 +157,19 @@ network: true
 overview: 'Glofox is listed with 8 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Fitness, Gym Management, Boutique Fitness, Class Scheduling, and Booking.
 
 
-  Glofox''s developer surface includes documentation, engineering blog, and 9 more developer resources.'
+  Glofox''s developer surface includes documentation, engineering blog, and 13 more developer resources.'
 plans:
 - name: Glofox Plans Pricing
   plan_count: 3
   slug: glofox-plans-pricing
-random_paper: 5
+random_paper: 11
 rate_limits:
 - limit_count: 3
   name: Glofox Rate Limits
   slug: glofox-rate-limits
 score:
   band: emerging
-  composite: 13.2
+  composite: 14.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -160,9 +178,9 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    base: 14.71
+    base: 15.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.18
+    uncapped: 14.4
   coverage:
     artifact_dirs: 9
     catalog_earned: 46.0
@@ -170,12 +188,12 @@ score:
     catalog_gap: 69.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 15.6
     discoverability: 78.6
     operational_transparency: 11.9
   previous_composite: 13.2
@@ -186,8 +204,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: open
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-28'
+  score: 41.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://status.utilita.co.uk/api/v2
@@ -276,7 +278,7 @@ overview: 'Utilita publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   Utilita''s developer surface includes documentation, API reference, code examples, authentication, signup flow, pricing, support, and 29 more developer resources.'
-random_paper: 10
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -292,18 +294,18 @@ rules:
   slug: utilita-rules
 score:
   band: developing
-  composite: 46.1
+  composite: 48.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.34
+      contribution: 2.94
       facet: regulatory
       mean: 13.2
-      score: 22.1
+      score: 32.8
       weight: 0.15
-    base: 44.81
+    base: 45.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.15
+    uncapped: 48.32
   coverage:
     artifact_dirs: 28
     catalog_earned: 41.5
@@ -311,12 +313,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.2
   facets:
     access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 59.8
-    developer_ergonomics: 37.5
+    contract_quality: 62.8
+    developer_ergonomics: 36.6
     discoverability: 67.9
     operational_transparency: 31.0
   jurisdiction:
@@ -331,7 +333,7 @@ score:
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
@@ -345,9 +347,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 22.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 32.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

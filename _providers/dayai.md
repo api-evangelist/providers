@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.3
-  scored_at: '2026-11-28'
+  score: 20.2
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 3
 common:
@@ -146,6 +148,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/dayai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/day-ai/gtm-brain
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/day-ai/company-brain-evaluation
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/day-ai/the-revenue-oriented-product-team
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/day-ai/linear-setup
 created: '2026-10-23'
 description: Day.ai provides an AI-powered platform that helps businesses automate and optimize their daily operations through intelligent assistants, workflow automation, and data-driven insights. Leveraging large language models, the service offers natural language interfaces, task scheduling, and integration with existing enterprise tools, enabling teams to streamline processes, improve productivity, and make informed decisions based on real-time analytics. The company focuses on delivering scalable, secure, and customizable AI solutions for a wide range of industries, from finance to healthcare.
 image: https://day.ai/og-image.png
@@ -157,15 +175,15 @@ network: true
 overview: 'Day.ai is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Automation, Enterprise, Productivity, and Platform.
 
 
-  Day.ai''s developer surface includes documentation, API reference, getting-started guide, pricing, and 18 more developer resources.'
+  Day.ai''s developer surface includes documentation, API reference, getting-started guide, pricing, and 22 more developer resources.'
 plans:
 - name: Day.ai Plans Pricing
   plan_count: 5
   slug: dayai-plans-pricing
-random_paper: 0
+random_paper: 16
 score:
   band: thin
-  composite: 30.1
+  composite: 31.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -174,9 +192,9 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 29.76
+    base: 30.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.09
+    uncapped: 31.17
   coverage:
     artifact_dirs: 17
     catalog_earned: 39.0
@@ -184,12 +202,12 @@ score:
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 83.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 38.1
+    developer_ergonomics: 43.5
     discoverability: 55.4
     operational_transparency: 0.0
   needs_work:
@@ -207,8 +225,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

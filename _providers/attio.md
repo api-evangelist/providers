@@ -19,25 +19,27 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: true
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: na
+    openapi_examples: verified
+    operation_distinctiveness: false
+    oss_agent_tooling: na
+    pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.8
-  scored_at: '2026-11-28'
+  score: 48.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -54,7 +56,7 @@ agentic_access:
   operation_count: 52
   slug: attio-agentic-access
   summary_line: 52 operations · 27 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.attio.com
   baseurl_source: declared
@@ -90,13 +92,13 @@ apis:
   description: The Comments API from Attio — 2 operation(s) for comments.
   name: Attio Comments API
   phrasing_intents:
-  - id: createComment
+  - id: postV2Comments
     intent: Add a comment to a record
     question: How do I add a comment to a record in Attio?
-  - id: getComment
+  - id: getV2CommentsByCommentId
     intent: Get a comment
     question: How do I read a single comment?
-  - id: deleteComment
+  - id: deleteV2CommentsByCommentId
     intent: Delete a comment
     question: How do I delete a comment?
   phrasing_ops: 3
@@ -119,10 +121,10 @@ apis:
   description: The Files API from Attio — 1 operation(s) for files.
   name: Attio Files API
   phrasing_intents:
-  - id: listFiles
+  - id: getV2Files
     intent: List uploaded files
     question: Which files have I uploaded to my workspace?
-  - id: uploadFile
+  - id: postV2Files
     intent: Upload a file
     question: How do I upload a file to my workspace?
   phrasing_ops: 2
@@ -132,10 +134,10 @@ apis:
   description: The Lists API from Attio — 2 operation(s) for lists.
   name: Attio Lists API
   phrasing_intents:
-  - id: listLists
+  - id: getV2Lists
     intent: List all lists
     question: Which lists exist in my workspace?
-  - id: createList
+  - id: postV2Lists
     intent: Create a list
     question: How do I create a new list?
   - id: getList
@@ -151,10 +153,10 @@ apis:
   description: The Meetings API from Attio — 2 operation(s) for meetings.
   name: Attio Meetings API
   phrasing_intents:
-  - id: listMeetings
+  - id: getV2Meetings
     intent: List meetings
     question: What meetings are scheduled in my workspace?
-  - id: getMeeting
+  - id: getV2MeetingsByMeetingId
     intent: Get a meeting
     question: How do I look up one meeting by its ID?
   phrasing_ops: 2
@@ -174,10 +176,10 @@ apis:
   description: The Notes API from Attio — 1 operation(s) for notes.
   name: Attio Notes API
   phrasing_intents:
-  - id: listNotes
+  - id: getV2Notes
     intent: List notes
     question: What notes have been added to my records?
-  - id: createNote
+  - id: postV2Notes
     intent: Add a note to a record
     question: How do I add a note to a record?
   phrasing_ops: 2
@@ -187,10 +189,10 @@ apis:
   description: The Objects API from Attio — 2 operation(s) for objects.
   name: Attio Objects API
   phrasing_intents:
-  - id: listObjects
+  - id: getV2Objects
     intent: List CRM objects
     question: Which objects exist in my CRM?
-  - id: createObject
+  - id: postV2Objects
     intent: Create a custom object
     question: How do I add a new object type to my CRM?
   - id: getObject
@@ -237,10 +239,10 @@ apis:
   description: The Tasks API from Attio — 1 operation(s) for tasks.
   name: Attio Tasks API
   phrasing_intents:
-  - id: listTasks
+  - id: getV2Tasks
     intent: List tasks
     question: What tasks are assigned to me?
-  - id: createTask
+  - id: postV2Tasks
     intent: Create a task
     question: How do I add a new task to a record?
   phrasing_ops: 2
@@ -250,7 +252,7 @@ apis:
   description: The Threads API from Attio — 1 operation(s) for threads.
   name: Attio Threads API
   phrasing_intents:
-  - id: listThreads
+  - id: getV2Threads
     intent: List conversation threads
     question: How do I see the conversation threads in my workspace?
   phrasing_ops: 1
@@ -260,19 +262,19 @@ apis:
   description: The Webhooks API from Attio — 2 operation(s) for webhooks.
   name: Attio Webhooks API
   phrasing_intents:
-  - id: listWebhooks
+  - id: getV2Webhooks
     intent: List webhooks
     question: Which webhooks are registered on my workspace?
-  - id: createWebhook
+  - id: postV2Webhooks
     intent: Create a webhook
     question: How do I get notified when a record is created or updated?
-  - id: getWebhook
+  - id: getV2WebhooksByWebhookId
     intent: Get a webhook
     question: What URL and settings does a specific webhook use?
-  - id: updateWebhook
+  - id: patchV2WebhooksByWebhookId
     intent: Update a webhook
     question: Can I change the URL a webhook posts to?
-  - id: deleteWebhook
+  - id: deleteV2WebhooksByWebhookId
     intent: Delete a webhook
     question: How do I stop a webhook from sending notifications?
   phrasing_ops: 5
@@ -331,7 +333,47 @@ apis:
     question: Is my current access token still valid?
   phrasing_ops: 2
   slug: attio-oauth-api
-artifact_total: 45
+- baseURL: https://api.attio.com
+  baseurl_source: declared
+  description: Activities model event-based data that can be logged against a record, for example a phone call. Each activity extends a schema, which supplies the attributes that every activity of that kind shares.
+  name: Attio Activities API
+  slug: attio-activities-api
+- baseURL: https://api.attio.com
+  baseurl_source: declared
+  description: Activity records are individual instances of activities, for example one specific phone call.
+  name: Attio Activity records API
+  slug: attio-activity-records-api
+- baseURL: https://api.attio.com
+  baseurl_source: declared
+  description: Emails are messages synced from connected mailboxes.
+  name: Attio Emails API
+  slug: attio-emails-api
+- baseURL: https://api.attio.com
+  baseurl_source: declared
+  description: Sequences are automated email campaigns sent from Attio.
+  name: Attio Sequences API
+  slug: attio-sequences-api
+- baseURL: https://api.attio.com
+  baseurl_source: declared
+  description: Query records and list entries across your workspace using SQL. A single query can reference any object or list in the workspace.
+  name: Attio SQL API
+  slug: attio-sql-api
+- baseURL: https://api.attio.com
+  baseurl_source: declared
+  description: Transcripts contain the speech segments and speaker information for a call recording. They are linked to call recordings.
+  name: Attio Transcripts API
+  slug: attio-transcripts-api
+- baseURL: https://api.attio.com
+  baseurl_source: declared
+  description: Views are saved table or board layouts for an object or a list.
+  name: Attio Views API
+  slug: attio-views-api
+- baseURL: https://api.attio.com
+  baseurl_source: declared
+  description: An address is an email address (jane@acme.com) or a domain (acme.com). The workspace blocklist is the workspace-wide list of addresses whose emails and calendar events are hidden in Attio. An email ad
+  name: Attio Workspace blocklist API
+  slug: attio-workspace-blocklist-api
+artifact_total: 81
 collections:
 - collection_type: open
   name: Attio REST Attributes API
@@ -391,6 +433,127 @@ collections:
   name: Attio REST API
   slug: open-attio
 common:
+- group: agent
+  href: https://artifacts.apis.io/attio/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/attio/changelog/attio-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/attio-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/attio/rules/attio-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/attio-rules.yml
+- group: design
+  href: https://artifacts.apis.io/attio/json-ld/attio-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/attio-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/attio/vocabulary/attio-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/attio-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/attio/data-model/attio-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/attio-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/attio/errors/attio-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/attio-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/attio/conformance/attio-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/attio-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/attio/overlays/attio-attributes-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/attio-attributes-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/attio/llms/attio-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/attio-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/attio/mcp/attio-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/attio-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/attio/well-known/attio-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/attio-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/attio/hosts/attio-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/attio-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/attio/integrations/attio-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/attio-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/attio/vendors/attio-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/attio-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/attio/packages/attio-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/attio-packages.yml
+- group: build
+  href: https://artifacts.apis.io/attio/packages/attio-packages.yml
+  title: ''
+  type: Packages
+  url: packages/attio-packages.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.attio.com/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://attio.com/legal/terms-and-conditions
+- group: operate
+  title: ''
+  type: Support
+  url: https://attio.com/help
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.attio.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://attio.com/legal/privacy
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://attio.com/changelog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://attio.com/help/academy/attio-for-product-led-growth/onboarding-your-team
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.attio.com\
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.attio.com/rest-api/overview
 - group: company
   title: ''
   type: Blog
@@ -468,8 +631,12 @@ common:
   title: ''
   type: FinOps
   url: finops/attio-finops.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/attio/ai-plugins
 created: '2026-05-11'
-description: Attio is a modern, flexible, and data-driven customer relationship management (CRM) platform that lets revenue teams build a CRM around their unique data model with customizable objects, attributes, lists, and workflows. Attio syncs contacts and companies from email and calendar, enriches them with data, and powers reporting, sequences, and automations. The Attio REST API exposes full CRUD access to records, lists, objects, attributes, tasks, notes, threads, comments, and webhooks using Bearer token authentication and a public OpenAPI specification.
+description: Attio is a modern, flexible, and data‑driven customer relationship management (CRM) platform that enables revenue teams to build a customized CRM around their unique data model. It offers customizable objects, attributes, lists, and workflows, and syncs contacts and companies from email and calendar. Attio enriches data, powers reporting, sequences, and automations, and provides a REST API with full CRUD access to records, lists, objects, attributes, tasks, notes, threads, comments, and webhooks, secured by Bearer token authentication. The platform supports agentic revenue, AI‑driven insights, and integrates with popular tools such as Gmail, Outlook, Slack, and Zapier.nd a public OpenAPI specification.
 finops:
 - has_sources: true
   method: generated
@@ -479,6 +646,81 @@ finops:
   slug: attio-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: activity
+  property_count: 7
+  slug: attio-activity
+- name: attribute
+  property_count: 16
+  slug: attio-attribute
+- name: Connected File
+  property_count: 10
+  slug: attio-connected-file
+- name: Connected Folder
+  property_count: 10
+  slug: attio-connected-folder
+- name: email
+  property_count: 6
+  slug: attio-email
+- name: File
+  property_count: 12
+  slug: attio-file
+- name: Folder
+  property_count: 10
+  slug: attio-folder
+- name: input-value
+  property_count: 0
+  slug: attio-input-value
+- name: list
+  property_count: 8
+  slug: attio-list
+- name: list-view-with-definition
+  property_count: 9
+  slug: attio-list-view-with-definition
+- name: meeting
+  property_count: 10
+  slug: attio-meeting
+- name: note
+  property_count: 10
+  slug: attio-note
+- name: object
+  property_count: 5
+  slug: attio-object
+- name: object-view
+  property_count: 3
+  slug: attio-object-view
+- name: object-view-with-definition
+  property_count: 9
+  slug: attio-object-view-with-definition
+- name: select-option
+  property_count: 3
+  slug: attio-select-option
+- name: status
+  property_count: 5
+  slug: attio-status
+- name: task
+  property_count: 9
+  slug: attio-task
+- name: thread
+  property_count: 3
+  slug: attio-thread
+- name: view-attribute
+  property_count: 4
+  slug: attio-view-attribute
+- name: view-filter
+  property_count: 0
+  slug: attio-view-filter
+- name: view-sort
+  property_count: 3
+  slug: attio-view-sort
+- name: workspace-member
+  property_count: 7
+  slug: attio-workspace-member
+jsonld:
+- class_count: 25
+  name: Attio Context
+  property_count: 71
+  slug: attio-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.attio.com over HTTP.
@@ -488,34 +730,34 @@ modified: '2026-10-06'
 name: Attio
 nav: Providers
 network: true
-overview: 'Attio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Attributes API, Call Recordings API, Comments API, and 14 more. Tagged areas include CRM, Sales, Contacts, Companies, and Pipelines.
+overview: 'Attio publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Attributes API, Call Recordings API, Comments API, and 22 more. Tagged areas include CRM, Sales, Contacts, Companies, and Pipelines.
 
 
-  The Attio catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Attio catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Attio''s developer surface includes engineering blog, authentication, documentation, pricing, signup flow, and 12 more developer resources.'
+  Attio''s developer surface includes changelog, support, getting-started guide, API reference, engineering blog, authentication, documentation, and 37 more developer resources.'
 plans:
 - name: Attio Plans Pricing
   plan_count: 4
   slug: attio-plans-pricing
-random_paper: 25
+random_paper: 13
 rate_limits:
 - limit_count: 3
   name: Attio Rate Limits
   slug: attio-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 91
+  effective_rule_count: 106
   extends:
   - spectral:oas
   name: Attio API Rules
-  rule_count: 50
+  rule_count: 65
   severity_counts:
-    error: 48
+    error: 51
     hint: 0
-    info: 1
-    warn: 1
+    info: 5
+    warn: 9
   slug: attio-rules
 scopes:
 - name: Attio Scopes
@@ -523,61 +765,63 @@ scopes:
   slug: attio-scopes
   summary_line: 7 scopes · authorizationCode
 score:
-  band: emerging
-  composite: 20.0
+  band: strong
+  composite: 63.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.09
+      contribution: 2.73
       facet: regulatory
       mean: 15.1
-      score: 15.7
+      score: 33.3
       weight: 0.15
     - against: peer mean
-      contribution: 1.51
+      contribution: 2.62
       facet: upsert
       mean: 7.06
-      score: 22.2
+      score: 33.3
       weight: 0.1
-    base: 18.43
+    base: 58.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.04
+    uncapped: 63.95
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 47.5
+    artifact_dirs: 36
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 43.9
   facets:
-    access_clarity: 25.5
-    contract_governance: 13.6
-    contract_quality: 1.1
-    developer_ergonomics: 11.9
+    access_clarity: 48.9
+    contract_governance: 35.6
+    contract_quality: 75.5
+    developer_ergonomics: 64.5
     discoverability: 75.0
-    operational_transparency: 11.9
+    operational_transparency: 40.5
   previous_composite: 20.0
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
-      derived: 0
-      marker_coverage: 0.0
-      total: 17
+      derived: 1
+      marker_coverage: 60.0
+      total: 25
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 33.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
-    score: 22.2
+    score: 33.3
 screenshot: https://apis.io/screenshots/attio/attio-2026-07-25T201641.png
 security:
 - kind: authentication
@@ -588,6 +832,16 @@ security:
   name: Attio Domain Security
   slug: attio-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 4
+skills:
+- name: attio-create-and-retrieve-entry
+  slug: attio-create-and-retrieve-entry
+- name: attio-create-and-retrieve-record
+  slug: attio-create-and-retrieve-record
+- name: attio-manage-webhook
+  slug: attio-manage-webhook
+- name: attio-object-crud
+  slug: attio-object-crud
 slug: attio
 tags:
 - CRM

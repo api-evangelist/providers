@@ -1,58 +1,107 @@
 ---
 access_model:
-  confidence: medium
-  label: Free
+  confidence: high
+  label: Freemium
   onboarding: unknown
-  pricing: free
+  pricing: freemium
   public: false
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: verified
     markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: paginated
+    oss_agent_tooling: na
+    pagination_ratio: partial
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-28'
-api_count: 2
+  score: 46.2
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 1
+  human_in_the_loop: 0
+  name: Domandata Agentic Access
+  operation_count: 6
+  slug: domandata-net-agentic-access
+  summary_line: 6 operations · 1 acting
+api_count: 1
 apis:
-- description: API for Domandata survey platform
-  name: Domandata API
-  slug: domandata-api
-- description: 'Domandata API as documented publicly: 3 operations. Contract generated from the documentation by API Evangelist (2026-11-05); not the provider''s own document.'
-  name: Domandata API
+- baseURL: https://www.domandata.net
+  baseurl_source: declared
+  description: 'Read-only access to the surveys a user can edit in Domandata: cursor-paginated survey responses, the codebook (data dictionary), and full-dataset exports as CSV, JSON, SPSS, Stata or R, plus backgroun'
+  name: Domandata Survey Data API
   slug: domandata-net-api
-artifact_total: 12
+artifact_total: 13
 common:
+- group: operate
+  href: https://artifacts.apis.io/domandata-net/rate-limits/domandata-net-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/domandata-net-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/domandata-net/lifecycle/domandata-net-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/domandata-net-lifecycle.yml
+- group: agent
+  href: https://artifacts.apis.io/domandata-net/agentic-access/domandata-net-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/domandata-net-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/domandata-net/conventions/domandata-net-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/domandata-net-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/domandata-net/errors/domandata-net-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/domandata-net-problem-types.yml
+- group: auth
+  href: https://artifacts.apis.io/domandata-net/well-known/domandata-net-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/domandata-net-security.txt
+- group: agent
+  href: https://artifacts.apis.io/domandata-net/well-known/domandata-net-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/domandata-net-well-known.yml
+- group: build
+  href: https://artifacts.apis.io/domandata-net/integrations/domandata-net-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/domandata-net-integration-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/domandata-net/finops/domandata-net-finops.yml
   title: ''
@@ -183,7 +232,7 @@ common:
   type: Support
   url: https://www.domandata.net/help
 coverage:
-  checked: '2026-11-25'
+  checked: '2026-12-02'
   detail: Documentation pages are rendered via JavaScript and provide no machine‑readable spec.
   evidence:
   - status: 200
@@ -215,38 +264,42 @@ mcp_servers:
 - description: Remote MCP server at www.domandata.net.
   name: Domandata MCP Server
   slug: domandata-mcp-server
-modified: '2026-11-05'
+modified: '2026-12-07'
 name: Domandata
 nav: Providers
 network: true
-overview: 'Domandata is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Surveys, Academic, Research, and Software.
+overview: 'Domandata publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Survey Data API. Tagged areas include Company, Surveys, Academic, Research, and Software.
 
 
   The Domandata catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Domandata''s developer surface includes documentation, changelog, authentication, pricing, support, and 23 more developer resources.'
+  Domandata''s developer surface includes documentation, changelog, authentication, pricing, support, and 31 more developer resources.'
 plans:
 - name: Domandata Plans Pricing
-  plan_count: 1
+  plan_count: 6
   slug: domandata-net-plans-pricing
-random_paper: 9
+random_paper: 21
+rate_limits:
+- limit_count: 1
+  name: Domandata Rate Limits
+  slug: domandata-net-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 78
+  effective_rule_count: 111
   extends:
   - spectral:oas
   name: Domandata API Rules
-  rule_count: 37
+  rule_count: 70
   severity_counts:
-    error: 35
+    error: 66
     hint: 0
     info: 1
-    warn: 1
+    warn: 3
   slug: domandata-net-rules
 score:
-  band: developing
-  composite: 43.1
+  band: strong
+  composite: 55.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -255,38 +308,45 @@ score:
       mean: 18.4
       score: 35.3
       weight: 0.15
-    base: 40.52
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.06
+    uncapped: 55.85
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 59.2
-    catalog_earned_first_party: 8.0
-    catalog_gap: 55.9
+    artifact_dirs: 28
+    catalog_earned: 76.2
+    catalog_earned_first_party: 20.0
+    catalog_gap: 38.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 11.0
   facets:
-    access_clarity: 72.3
+    access_clarity: 80.9
     contract_governance: 35.6
-    contract_quality: 19.7
-    developer_ergonomics: 26.2
-    discoverability: 66.7
-    operational_transparency: 38.1
+    contract_quality: 50.1
+    developer_ergonomics: 25.6
+    discoverability: 85.0
+    operational_transparency: 57.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.5
+  previous_composite: 44.8
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 50.0
       derived: 1
       marker_coverage: 100.0
-      total: 1
+      total: 2
     mcp: first-party
   regulatory:
     applies: true
@@ -298,13 +358,12 @@ score:
     regime: Education & Research
     regime_id: education
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
   name: Domandata Authentication
@@ -317,11 +376,11 @@ security:
 - kind: vulnerability-disclosure
   name: Domandata Vulnerability Disclosure
   slug: domandata-net-vulnerability-disclosure
-  summary_line: no policy recorded
+  summary_line: security.txt · contact published
 - kind: trust-center
   name: Domandata Trust Center
   slug: domandata-net-trust-center
-  summary_line: SOC 2
+  summary_line: trust center published
 slug: domandata-net
 tags:
 - Company

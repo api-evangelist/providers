@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: self
     auth_clarity: served
+    cli: na
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 28.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API reference for Real Real Genuine platform
@@ -106,10 +108,10 @@ overview: 'Real Real Genuine is listed with 1 API on the [APIs.io](https://apis.
 
 
   Real Real Genuine''s developer surface includes documentation, API reference, and 7 more developer resources.'
-random_paper: 1
+random_paper: 19
 score:
   band: emerging
-  composite: 13.0
+  composite: 12.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -118,9 +120,9 @@ score:
       mean: 15.1
       score: 13.7
       weight: 0.15
-    base: 13.17
+    base: 12.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.96
+    uncapped: 12.18
   coverage:
     artifact_dirs: 8
     catalog_earned: 30.0
@@ -128,11 +130,12 @@ score:
     catalog_gap: 85.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.8
   facets:
     access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 12.8
     discoverability: 64.3
     operational_transparency: 0.0
   needs_work:
@@ -141,6 +144,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 13.0
   provenance:
     mcp: derived
   regulatory:
@@ -149,8 +153,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

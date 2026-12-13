@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.1
-  scored_at: '2026-11-28'
+  score: 48.6
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - baseURL: https://connect.wallapop.com
@@ -56,32 +58,116 @@ apis:
   conformant_ops: 2
   description: A category is a classification for product listings, with specific attributes and constraints that products within the category must adhere to.
   name: Wallapop Categories API
+  phrasing_intents:
+  - id: getItemsCategories
+    intent: List item categories
+    question: What categories can I sell items in on Wallapop?
+  - id: getCategoryAttributes
+    intent: List attributes for an item category
+    question: Which attributes are required or optional for a given item category?
+  phrasing_ops: 2
   slug: wallapop-categories-api
 - baseURL: https://connect.wallapop.com
   baseurl_source: declared
   description: The Delivery API from Wallapop — 1 operation(s) for delivery.
   name: Wallapop Delivery API
+  phrasing_intents:
+  - id: updateDeliveryStatus
+    intent: Update a delivery's tracking status
+    question: How do I update the tracking status of a delivery?
+  phrasing_ops: 1
   slug: wallapop-delivery-api
 - baseURL: https://connect.wallapop.com
   baseurl_source: declared
   description: The Disputes API from Wallapop — 1 operation(s) for disputes.
   name: Wallapop Disputes API
+  phrasing_intents:
+  - id: findDispute
+    intent: Get a dispute
+    question: What are the details of a dispute?
+  phrasing_ops: 1
   slug: wallapop-disputes-api
 - baseURL: https://connect.wallapop.com
   baseurl_source: declared
   conformant_ops: 2
   description: An item refers to a listing created by a user on the Wallapop marketplace, indicating their intent to sell. These items can include a diverse range of products.
   name: Wallapop Items API
+  phrasing_intents:
+  - id: createItem
+    intent: Create and publish an item for sale
+    question: How do I list a new item programmatically?
+  - id: userItems
+    intent: List my active items for sale
+    question: Which items have I published for sale on Wallapop?
+  - id: getItem
+    intent: Get an item's details
+    question: What are the details of one item I listed?
+  - id: updateItem
+    intent: Update an item I already listed
+    question: How do I change the price or description of an item I already listed?
+  - id: deleteItem
+    intent: Delete an item I listed
+    question: How do I remove an item from sale?
+  - id: addItemImage
+    intent: Add another image to an item
+    question: How do I add a second photo to an item listing?
+  - id: deleteItemImage
+    intent: Remove an image from an item
+    question: How do I delete a photo from an item listing?
+  - id: markItemAsSold
+    intent: Mark an item as sold after an outside sale
+    question: How do I mark an item as sold when I sold it outside Wallapop?
+  phrasing_ops: 16
   slug: wallapop-items-api
 - baseURL: https://connect.wallapop.com
   baseurl_source: declared
   description: A shipping transaction is initiated when a seller accepts a shipping request.
   name: Wallapop Transactions API
+  phrasing_intents:
+  - id: sellerPendingRequests
+    intent: List pending shipping requests
+    question: Which shipping requests are waiting on me to accept them?
+  - id: sellerRequest
+    intent: Get a shipping request
+    question: What details come with a shipping request?
+  - id: acceptHomePickup
+    intent: Accept a shipping request with home pickup
+    question: How do I accept a shipping request when the carrier picks up at my home?
+  - id: postTransactionsRequestsByRequestIdAcceptPostOffice
+    intent: Accept a shipping request with post office drop-off
+    question: What do I do when the buyer wants the item dropped at a post office?
+  - id: sellerPendingTransactions
+    intent: List pending shipping transactions
+    question: Which shipping transactions are still pending?
+  - id: sellerTransaction
+    intent: Get a shipping transaction
+    question: What are the details of a shipping transaction?
+  - id: registerDelivery
+    intent: Register a delivery for a transaction
+    question: How do I record that a package was handed over to the carrier?
+  phrasing_ops: 7
   slug: wallapop-transactions-api
 - baseURL: https://connect.wallapop.com
   baseurl_source: declared
   description: Webhooks allow you to receive event notifications.
   name: Wallapop Webhooks API
+  phrasing_intents:
+  - id: createWebhook
+    intent: Register a webhook for events
+    question: How do I start receiving event notifications by registering a webhook?
+  - id: findMyWebhooks
+    intent: List my webhooks
+    question: Which webhooks have I registered for event notifications?
+  - id: updateWebhook
+    intent: Change a webhook's URL or events
+    question: Can I point an existing webhook at a different URL?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I stop receiving event notifications by deleting a webhook?
+  - id: updateWebhookToken
+    intent: Rotate a webhook signing token
+    question: How do I rotate the signing token on a webhook for better security?
+  phrasing_ops: 5
   slug: wallapop-webhooks-api
 artifact_total: 25
 asyncapis:
@@ -298,7 +384,7 @@ plans:
 - name: Wallapop Plans Pricing
   plan_count: 3
   slug: wallapop-plans-pricing
-random_paper: 6
+random_paper: 24
 rate_limits:
 - limit_count: 3
   name: Wallapop Rate Limits
@@ -323,7 +409,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 61.0
+  composite: 60.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -338,9 +424,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.66
+    base: 59.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.95
+    uncapped: 60.69
   coverage:
     artifact_dirs: 37
     catalog_earned: 71.5
@@ -348,12 +434,12 @@ score:
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 59.5
-    developer_ergonomics: 56.5
+    developer_ergonomics: 55.2
     discoverability: 80.0
     operational_transparency: 54.8
   jurisdiction:
@@ -380,8 +466,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

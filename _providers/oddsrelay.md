@@ -3,26 +3,25 @@ access_model:
   confidence: high
   gated: none
   gated_source:
-  - onboarding
-  label: Freemium · Self-serve signup
+  - provider-correction
+  label: Paid (14-day free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
-  - authentication
-  - rate-limits
-  - security
-  trial: false
+  - https://oddsrelay.io/pricing
+  trial: true
   try_now: true
 agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -46,7 +46,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -54,7 +54,7 @@ agentic_access:
   operation_count: 14
   slug: oddsrelay-agentic-access
   summary_line: 14 operations
-api_count: 2
+api_count: 3
 apis:
 - baseURL: https://api.oddsrelay.io
   baseurl_source: declared
@@ -271,7 +271,7 @@ common:
 - group: start
   title: ''
   type: DeveloperPortal
-  url: https://api.oddsrelay.io</span
+  url: https://api.oddsrelay.io
 - group: auth
   href: https://artifacts.apis.io/oddsrelay/authentication/oddsrelay-authentication.yml
   title: ''
@@ -364,8 +364,12 @@ common:
   title: ''
   type: DataLicense
   url: data-license/oddsrelay-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/oddsrelay/oddsrelay-mcp
 created: '2026-10-09'
-description: OddsRelay provides a comprehensive odds data service for developers and businesses, delivering real‑time bookmaker prices and matched exchange lay prices across the UK and Ireland. The platform aggregates raw odds from hundreds of bookmakers and enriches them with liquidity information from major betting exchanges, offering both raw and ready‑matched data streams via a simple REST API. It is positioned as a data supplier, not a betting operator, and emphasizes easy integration, transparent pricing, and reliable coverage for sports betting applications.
+description: 'OddsRelay is an odds data API for developers and businesses: 250+ bookmakers live in the UK & Ireland and 20 more regions, plus the Betfair Exchange, Smarkets and Matchbook exchanges (BETDAQ, which closed on 2026-10-21, is no longer covered). Raw odds, history, in-play and event state are served in every region, and the matched products (exchange lay prices matched to bookmaker backs) in the UK & Ireland; one API key reads every region. Events can be read as live state and as a change feed, and a historical odds group serves the board at any instant, per-event price changes, closing lines and bulk day files. Access starts with a 14-day free trial (no card), then Starter or Pro for personal use, or an Enterprise contract for running a business. OddsRelay is a data supplier, not a betting operator.'
 finops:
 - has_sources: true
   method: derived
@@ -400,25 +404,25 @@ jsonld:
   property_count: 62
   slug: oddsrelay-context
 layout: provider
-modified: '2026-10-09'
+modified: '2026-12-05'
 name: OddsRelay
 nav: Providers
 network: true
-overview: 'OddsRelay publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Odds API, Service API, Account API, and 2 more. Tagged areas include Company, Sports Betting, Odds, Sports Data, and Matched Betting.
+overview: 'OddsRelay publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Odds API, Service API, Account API, and 2 more. Tagged areas include Company, Sports Betting, Odds, Sports Data, and Matched Betting.
 
 
   The OddsRelay catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OddsRelay''s developer surface includes changelog, authentication, documentation, API reference, engineering blog, getting-started guide, pricing, and 42 more developer resources.'
+  OddsRelay''s developer surface includes changelog, authentication, documentation, API reference, engineering blog, getting-started guide, pricing, and 43 more developer resources.'
 plans:
 - name: OddsRelay Plans Pricing
-  plan_count: 5
+  plan_count: 4
   slug: oddsrelay-plans-pricing
 - name: OddsRelay Price Estimates
   plan_count: 0
   slug: oddsrelay-price-estimates
-random_paper: 5
+random_paper: 15
 rate_limits:
 - limit_count: 3
   name: OddsRelay Rate Limits
@@ -447,37 +451,32 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 68.83
+    base: 68.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.13
+    uncapped: 71.1
   coverage:
     artifact_dirs: 42
-    catalog_earned: 89.8
+    catalog_earned: 92.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 25.3
+    catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.2
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 74.8
-    developer_ergonomics: 66.1
-    discoverability: 83.9
+    contract_quality: 77.5
+    developer_ergonomics: 59.9
+    discoverability: 89.3
     operational_transparency: 71.4
-  jurisdiction:
-    basis: provider tags (build_countries.py / build_regions.py)
-    countries:
-    - united-kingdom
-    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 71.1
+  previous_composite: 72.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 40.0
       total: 5
     mcp: derived
     skills: derived
@@ -487,8 +486,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

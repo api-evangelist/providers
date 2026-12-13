@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-11-28'
+  score: 30.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -196,7 +198,7 @@ apis:
     question: What runs exist for a single model?
   phrasing_ops: 2
   slug: met-office-runs-api
-artifact_total: 33
+artifact_total: 32
 common:
 - group: other
   href: https://artifacts.apis.io/met-office/capabilities/met-office-capability-edges.yml
@@ -491,7 +493,7 @@ plans:
 - name: Met Office Plans Pricing
   plan_count: 11
   slug: met-office-plans-pricing
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 1
   name: Met Office Rate Limits
@@ -509,25 +511,20 @@ rules:
     info: 3
     warn: 3
   slug: met-office-rules
-scopes:
-- name: Met Office Scopes
-  scope_count: 0
-  slug: met-office-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: exemplar
-  composite: 67.1
+  band: strong
+  composite: 64.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.04
+      contribution: 2.56
       facet: regulatory
       mean: 13.3
-      score: 40.2
+      score: 30.4
       weight: 0.15
-    base: 63.08
+    base: 61.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.11
+    uncapped: 64.4
   coverage:
     artifact_dirs: 44
     catalog_earned: 88.8
@@ -535,12 +532,12 @@ score:
     catalog_gap: 26.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -2.7
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
     contract_quality: 71.6
-    developer_ergonomics: 66.1
+    developer_ergonomics: 59.9
     discoverability: 83.9
     operational_transparency: 33.3
   jurisdiction:
@@ -557,7 +554,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 65.8
+  previous_composite: 67.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -573,9 +570,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

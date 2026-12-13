@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,7 +37,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: partial
+    oss_agent_tooling: na
+    pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.6
-  scored_at: '2026-11-28'
+  score: 33.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 1
@@ -188,7 +190,7 @@ plans:
 - name: LeanIX Plans Pricing
   plan_count: 3
   slug: leanix-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 5
   name: LeanIX Rate Limits
@@ -228,9 +230,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 26.97
+    base: 26.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.35
+    uncapped: 30.29
   coverage:
     artifact_dirs: 17
     catalog_earned: 47.5
@@ -243,7 +245,7 @@ score:
     access_clarity: 6.4
     contract_governance: 13.6
     contract_quality: 44.4
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 73.2
     operational_transparency: 21.4
   previous_composite: 30.3
@@ -260,8 +262,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

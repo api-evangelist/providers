@@ -155,7 +155,7 @@ plans:
 - name: amortlane-com Plans Pricing
   plan_count: 2
   slug: amortlane-com-plans-pricing
-random_paper: 1
+random_paper: 11
 screenshot: https://apis.io/screenshots/amortlane-com/amortlane-com-2026-11-03T120821.png
 security:
 - kind: authentication

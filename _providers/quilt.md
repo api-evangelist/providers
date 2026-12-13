@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 17.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Quilt API as documented publicly: 27 operations. Contract generated from the documentation by API Evangelist (2026-10-24); not the provider''s own document.'
@@ -215,7 +217,7 @@ plans:
 - name: Quilt Plans Pricing
   plan_count: 4
   slug: quilt-plans-pricing
-random_paper: 13
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -231,7 +233,7 @@ rules:
   slug: quilt-rules
 score:
   band: developing
-  composite: 42.0
+  composite: 41.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -240,9 +242,9 @@ score:
       mean: 12.1
       score: 22.1
       weight: 0.15
-    base: 40.49
+    base: 40.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.99
+    uncapped: 41.77
   coverage:
     artifact_dirs: 26
     catalog_earned: 60.2
@@ -250,12 +252,12 @@ score:
     catalog_gap: 54.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 78.7
     contract_governance: 22.0
     contract_quality: 19.7
-    developer_ergonomics: 47.6
+    developer_ergonomics: 46.5
     discoverability: 64.3
     operational_transparency: 9.5
   needs_work:
@@ -279,8 +281,8 @@ score:
     regime: Health
     regime_id: health
     score: 22.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

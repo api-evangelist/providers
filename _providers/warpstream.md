@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Open access
-  onboarding: open
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
-  public: true
+  public: false
   source:
   - plans
   - authentication
@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.1
-  scored_at: '2026-11-28'
+  score: 26.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -208,6 +210,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/warpstream-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/warpstreamlabs/claude-code-plugin
 created: 2026-06-13
 description: WarpStream is a diskless, Apache Kafka-compatible data streaming platform built directly on top of cloud object storage such as S3, GCP, and Azure. It eliminates the need for local disks, brokers to rebalance, and ZooKeeper, delivering Kafka compatibility through a single, stateless Go binary deployed as auto-scaling agents in customer VPCs. WarpStream offers a REST management API for programmatically controlling workspaces, virtual clusters, topics, ACLs, pipelines, agent pools, and BYOC deployments. The platform supports Exactly Once Semantics, transactions, a built-in Schema Registry, and Tableflow for streaming data into Iceberg tables, with pricing based purely on compute minutes and uncompressed data written and stored.
 examples:
@@ -252,7 +258,7 @@ overview: 'WarpStream publishes 1 API contract, indexed on the [APIs.io](https:/
   The WarpStream catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  WarpStream''s developer surface includes authentication, documentation, engineering blog, pricing, and 15 more developer resources.'
+  WarpStream''s developer surface includes authentication, documentation, engineering blog, pricing, and 16 more developer resources.'
 plans:
 - name: WarpStream Plans Pricing
   plan_count: 6
@@ -275,8 +281,8 @@ rules:
     warn: 4
   slug: warpstream-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 38.4
+  band: developing
+  composite: 39.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -291,9 +297,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 39.01
+    base: 40.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.39
+    uncapped: 39.53
   coverage:
     artifact_dirs: 21
     catalog_earned: 61.8
@@ -301,12 +307,12 @@ score:
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 25.5
     contract_governance: 23.5
     contract_quality: 62.4
-    developer_ergonomics: 23.8
+    developer_ergonomics: 29.5
     discoverability: 73.2
     operational_transparency: 26.2
   previous_composite: 38.4
@@ -323,8 +329,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

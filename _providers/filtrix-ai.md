@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.8
-  scored_at: '2026-11-28'
+  score: 15.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Filtrix publishes a hosted MCP server (https://mcp.filtrix.ai/mcp) that exposes its image- and video-generation tools to MCP-compatible clients (OpenClaw, Claude Code/Desktop, Codex, Cursor). The prov
@@ -129,6 +131,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.filtrix.ai/privacy-policy
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/filtrix-ai/filtrix-skills
 coverage:
   checked: '2026-11-07'
   detail: Filtrix ships only an MCP server at https://mcp.filtrix.ai/mcp; tools/list and initialize both return 401 Missing Authorization Bearer token, and the docs require a paid MCP key from app.filtrix.ai/mcp-keys before tools can be listed. No OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL contract is published on any discovered host, and the GitHub org (Filtrix-AI/filtrix-skills) ships agent skill definitions only, no machine-readable API contract.
@@ -158,15 +164,15 @@ network: true
 overview: 'Filtrix AI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Image Generation, Video Generation, Creative Tools, and Marketing.
 
 
-  Filtrix AI''s developer surface includes authentication, engineering blog, pricing, and 14 more developer resources.'
+  Filtrix AI''s developer surface includes authentication, engineering blog, pricing, and 15 more developer resources.'
 plans:
 - name: Filtrix AI Plans Pricing
   plan_count: 4
   slug: filtrix-ai-plans-pricing
-random_paper: 3
+random_paper: 9
 score:
-  band: emerging
-  composite: 25.9
+  band: thin
+  composite: 27.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -175,9 +181,9 @@ score:
       mean: 17.9
       score: 12.7
       weight: 0.15
-    base: 26.66
+    base: 27.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.88
+    uncapped: 26.98
   coverage:
     artifact_dirs: 14
     catalog_earned: 49.0
@@ -185,12 +191,12 @@ score:
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 61.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 31.0
+    developer_ergonomics: 36.5
     discoverability: 75.0
     operational_transparency: 4.8
   previous_composite: 25.9
@@ -202,8 +208,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -22,10 +22,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -40,7 +41,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
-    pagination_ratio: false
+    oss_agent_tooling: na
+    pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
@@ -48,8 +50,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.8
-  scored_at: '2026-11-28'
+  score: 57.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 147
   human_in_the_loop: 2
@@ -1121,6 +1123,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/clickup-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/clickup/clickup-plugin
 created: '2026-05-03'
 description: 'ClickUp is a work management platform — tasks, Lists, Folders, Spaces, Docs, Chat, Goals, time tracking, dashboards and automations in one Workspace. It ships a public REST API in two concurrent versions: v2 (138 operations, the broad surface) and v3 (35 operations, Chat, Docs, attachments, audit logs and ACLs), both published as first-party OpenAPI documents and advertised through an RFC 9727 api-catalog at developer.clickup.com. Authentication is a single Authorization header carrying either a personal token or an OAuth 2.0 access token authorized per Workspace; there are no OAuth scopes. Webhooks are HMAC-SHA256 signed. ClickUp also runs a remote MCP server at mcp.clickup.com with its own OAuth authorization server, PKCE and dynamic client registration, exposing 48 documented tools. Rate limits are per token and set by the Workspace plan. There is no sandbox, no idempotency mechanism and no published deprecation policy.'
 features:
@@ -1297,7 +1303,7 @@ overview: 'Clickup publishes 14 API contracts, indexed on the [APIs.io](https://
   The Clickup catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Clickup''s developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, pricing, and 51 more developer resources.'
+  Clickup''s developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, pricing, and 52 more developer resources.'
 plans:
 - name: Clickup Plans Pricing
   plan_count: 6
@@ -1341,7 +1347,7 @@ scopes:
   summary_line: 2 scopes
 score:
   band: exemplar
-  composite: 72.7
+  composite: 72.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1356,9 +1362,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 68.89
+    base: 68.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.68
+    uncapped: 72.36
   coverage:
     artifact_dirs: 45
     catalog_earned: 79.5
@@ -1366,12 +1372,12 @@ score:
     catalog_gap: 35.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
     contract_quality: 63.9
-    developer_ergonomics: 68.5
+    developer_ergonomics: 66.9
     discoverability: 80.0
     operational_transparency: 79.8
   jurisdiction:
@@ -1396,8 +1402,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

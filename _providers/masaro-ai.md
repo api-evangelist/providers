@@ -37,11 +37,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: Masaro provides a task platform with AI agents, documented at https://masaro.ai/docs. No machine‑readable contract was found.
@@ -137,7 +136,7 @@ modified: '2026-11-18'
 name: Masaro
 nav: Providers
 network: true
-overview: 'Masaro is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Task Management, AI Agents, Software Teams, Project Planning, and MCP integration.
+overview: 'Masaro is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Task Management, AI Agents, software teams, Project Planning, and MCP integration.
 
 
   Masaro''s developer surface includes getting-started guide, documentation, pricing, and 12 more developer resources.'
@@ -145,10 +144,10 @@ plans:
 - name: Masaro Plans Pricing
   plan_count: 1
   slug: masaro-ai-plans-pricing
-random_paper: 6
+random_paper: 22
 score:
   band: emerging
-  composite: 19.9
+  composite: 18.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -157,9 +156,9 @@ score:
       mean: 15.1
       score: 13.7
       weight: 0.15
-    base: 20.09
+    base: 19.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.88
+    uncapped: 18.88
   coverage:
     artifact_dirs: 9
     catalog_earned: 40.0
@@ -167,21 +166,13 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 21.4
-    discoverability: 66.7
+    discoverability: 56.7
     operational_transparency: 4.8
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 19.9
   provenance:
     mcp: first-party
   regulatory:
@@ -190,9 +181,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -206,7 +196,7 @@ slug: masaro-ai
 tags:
 - Task Management
 - AI Agents
-- Software Teams
+- software teams
 - Project Planning
 - MCP integration
 website: https://masaro.ai/

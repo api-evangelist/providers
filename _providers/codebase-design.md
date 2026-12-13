@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.0
-  scored_at: '2026-11-28'
+  score: 57.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 1
@@ -137,6 +139,11 @@ apis:
   slug: codebase-design-sessions-api
 artifact_total: 31
 common:
+- group: other
+  href: https://artifacts.apis.io/codebase-design/capabilities/codebase-design-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/codebase-design-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/codebase-design/agentic-access/codebase-design-agentic-access.yml
   title: ''
@@ -374,6 +381,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/codebase-design-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/codebase/codebase-oss
 created: '2026-11-04'
 description: 'Codebase (codebase.design) is an AI app builder: users describe an app in text or voice, watch the AI write code, create files and render a live preview in real time, iterate with conversational edits, and then download the full source or deploy it. It runs on open-weight models (Codebase Auto, MiniMax, Kimi, MiMo and others), supports stacks such as vanilla HTML, React, Vue, Svelte and TypeScript, ships an open-source CLI, a Build API, a community template gallery, and a ''Build on Base'' mode for onchain apps on the Base network. It states that prompts and project files are never used to train models.'
 image: https://codebase.design/icon-192.png
@@ -404,12 +415,12 @@ overview: 'Codebase publishes 2 API contracts, indexed on the [APIs.io](https://
   The Codebase catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Codebase''s developer surface includes CLI, changelog, sandbox, engineering blog, authentication, documentation, API reference, and 43 more developer resources.'
+  Codebase''s developer surface includes CLI, changelog, sandbox, engineering blog, authentication, documentation, API reference, and 45 more developer resources.'
 plans:
 - name: Codebase Plans Pricing
   plan_count: 4
   slug: codebase-design-plans-pricing
-random_paper: 19
+random_paper: 17
 rate_limits:
 - limit_count: 3
   name: Codebase Rate Limits
@@ -434,7 +445,7 @@ scopes:
   summary_line: 14 scopes
 score:
   band: exemplar
-  composite: 70.3
+  composite: 70.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -449,22 +460,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 66.18
+    base: 66.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.34
+    uncapped: 70.48
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 83.2
     catalog_earned_first_party: 24.0
     catalog_gap: 31.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 76.6
     contract_governance: 35.6
     contract_quality: 66.0
-    developer_ergonomics: 70.8
+    developer_ergonomics: 71.5
     discoverability: 85.0
     operational_transparency: 57.1
   needs_work:
@@ -490,8 +501,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

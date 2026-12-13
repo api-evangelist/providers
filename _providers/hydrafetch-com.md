@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 57.6
-  scored_at: '2026-11-28'
+  score: 54.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -57,44 +59,140 @@ apis:
   baseurl_source: declared
   description: 'Resolve a domain into the company ready to render: logos for light and dark, the palette ranked by how the site uses it, fonts, socials, and the design system behind them.'
   name: hydrafetch-com Brand API
+  phrasing_intents:
+  - id: get
+    intent: Resolve a company's brand
+    question: What are the logos, colours and social handles of a company?
+  - id: batch
+    intent: Resolve many brands at once
+    question: Can I resolve up to 50 company brands in one call?
+  - id: logo
+    intent: Get a company logo
+    question: Can I get just the logo of a company?
+  - id: search
+    intent: Search known brands
+    question: Which company matches a name or domain I typed?
+  - id: getV1WebStyleguide
+    intent: Read a company's design system
+    question: What colours, type scale and corner radius does a site actually use?
+  phrasing_ops: 5
   slug: hydrafetch-com-brand-api
 - baseURL: https://api.hydrafetch.com
   baseurl_source: declared
   description: Whole sites rather than single pages. Map every URL, crawl with depth and path rules, batch a list you already have, and read the webhook deliveries for either.
   name: hydrafetch-com Crawl & batch API
+  phrasing_intents:
+  - id: mapUrls
+    intent: List a site's URLs without scraping
+    question: How do I get every URL a site has without downloading its pages?
+  - id: startCrawl
+    intent: Crawl a whole site asynchronously
+    question: How do I scrape every page of a site in one job?
+  - id: startBatch
+    intent: Scrape a list of URLs as one job
+    question: Can I scrape a long list of URLs in one batch?
+  - id: crawlStatus
+    intent: Check a site crawl's progress
+    question: Has my site crawl finished yet?
+  - id: batchStatus
+    intent: Check a URL batch's progress
+    question: Is my batch of scraped URLs done?
+  - id: crawlDeliveries
+    intent: List webhook deliveries for a crawl
+    question: Did the webhook for my crawl succeed?
+  - id: batchDeliveries
+    intent: List webhook deliveries for a batch
+    question: Did the webhook for my URL batch succeed?
+  phrasing_ops: 7
   slug: hydrafetch-com-crawl-batch-api
 - baseURL: https://api.hydrafetch.com
   baseurl_source: declared
   description: Pull schema-shaped JSON out of one or many pages, with optional per-field confidence and the source passage behind each value.
   name: hydrafetch-com Extract API
+  phrasing_intents:
+  - id: run
+    intent: Extract structured data from URLs
+    question: How do I pull schema-shaped JSON out of a product page?
+  phrasing_ops: 1
   slug: hydrafetch-com-extract-api
 - baseURL: https://api.hydrafetch.com
   baseurl_source: declared
   description: The Feedback API from hydrafetch-com — 1 operation(s) for feedback.
   name: hydrafetch-com Feedback API
+  phrasing_intents:
+  - id: rateResult
+    intent: Rate a web result's accuracy
+    question: Did the result I got back from a web request answer my question?
+  phrasing_ops: 1
   slug: hydrafetch-com-feedback-api
 - baseURL: https://api.hydrafetch.com
   baseurl_source: declared
   description: The Logo API from hydrafetch-com — 1 operation(s) for logo.
   name: hydrafetch-com Logo API
+  phrasing_intents:
+  - id: serve
+    intent: Get a company logo image
+    question: How do I get a company's logo as an image for a web page?
+  phrasing_ops: 1
   slug: hydrafetch-com-logo-api
 - baseURL: https://api.hydrafetch.com
   baseurl_source: declared
   description: Images and screenshots from a page, with source and alt text, or a rendered capture of the page as it appears.
   name: hydrafetch-com Media API
+  phrasing_intents:
+  - id: images
+    intent: Harvest images from a page
+    question: How do I pull all images and their metadata out of a web page?
+  - id: screenshot
+    intent: Take a full-page screenshot
+    question: How do I capture a rendered page as a PNG screenshot?
+  phrasing_ops: 2
   slug: hydrafetch-com-media-api
 - baseURL: https://api.hydrafetch.com
   baseurl_source: declared
   description: Turn one URL into clean, LLM-ready content. Ask for Markdown, HTML, links, or the page’s own structured data, and poll a job id when a fetch runs long.
   name: hydrafetch-com Scrape API
+  phrasing_intents:
+  - id: scrape
+    intent: Scrape a URL and return the formats you ask for
+    question: How do I scrape a page and get its structured data back?
+  - id: markdown
+    intent: Scrape a URL and return clean Markdown
+    question: How do I get clean Markdown of a page's main content?
+  - id: html
+    intent: Scrape a URL and return cleaned main-content HTML
+    question: How do I get the cleaned HTML of a page's main content?
+  - id: rawHtml
+    intent: Scrape a URL and return its unmodified HTML
+    question: How do I get the raw, unmodified HTML of a page?
+  - id: links
+    intent: Get a page's internal and external links
+    question: How do I extract all the links from a page?
+  - id: structured
+    intent: Get a page's machine-authored structured data
+    question: How do I extract JSON-LD, microdata and OpenGraph from a page?
+  - id: status
+    intent: Check the status of a scrape job
+    question: How do I poll a scrape job started with async?
+  phrasing_ops: 7
   slug: hydrafetch-com-scrape-api
 - baseURL: https://api.hydrafetch.com
   baseurl_source: declared
   description: Search the web and get the ranked results back already scraped, so an agent has content to cite rather than links to fetch.
   name: hydrafetch-com Search API
+  phrasing_intents:
+  - id: run
+    intent: Search the web and optionally scrape results
+    question: How do I search the web and get clean data for each result?
+  phrasing_ops: 1
   slug: hydrafetch-com-search-api
-artifact_total: 35
+artifact_total: 34
 common:
+- group: other
+  href: https://artifacts.apis.io/hydrafetch-com/capabilities/hydrafetch-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/hydrafetch-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/hydrafetch-com/agentic-access/hydrafetch-com-agentic-access.yml
   title: ''
@@ -249,6 +347,30 @@ common:
   title: ''
   type: DataLicense
   url: data-license/hydrafetch-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hydrafetch/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hydrafetch/grok-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hydrafetch/mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://hydrafetch.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.hydrafetch.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.hydrafetch.com/.well-known/skills/index.json
 created: '2026-10-30'
 description: Hydrafetch provides a web‑scraping API that converts any URL into clean Markdown and structured data for AI models. It offers endpoints for crawling, searching, extracting page content, and handling pagination, all with a simple credit‑per‑page pricing model. The service aims to simplify data acquisition for developers building LLM‑powered applications.
 finops:
@@ -329,12 +451,12 @@ overview: 'hydrafetch-com publishes 1 API contract, indexed on the [APIs.io](htt
   The hydrafetch-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  hydrafetch-com''s developer surface includes changelog, authentication, pricing, engineering blog, documentation, API reference, getting-started guide, and 26 more developer resources.'
+  hydrafetch-com''s developer surface includes changelog, authentication, pricing, engineering blog, documentation, API reference, getting-started guide, and 33 more developer resources.'
 plans:
 - name: hydrafetch-com Plans Pricing
   plan_count: 5
   slug: hydrafetch-com-plans-pricing
-random_paper: 18
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: hydrafetch-com Rate Limits
@@ -352,21 +474,16 @@ rules:
     info: 3
     warn: 3
   slug: hydrafetch-com-rules
-scopes:
-- name: hydrafetch-com Scopes
-  scope_count: 0
-  slug: hydrafetch-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 56.4
+  band: developing
+  composite: 52.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -374,22 +491,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.08
+    base: 52.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.36
+    uncapped: 52.55
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 46
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.8
   facets:
-    access_clarity: 74.5
+    access_clarity: 63.8
     contract_governance: 22.0
     contract_quality: 73.9
-    developer_ergonomics: 44.6
+    developer_ergonomics: 43.6
     discoverability: 76.7
     operational_transparency: 19.0
   needs_work:
@@ -414,9 +531,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-28'
+  score: 30.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -53,7 +55,7 @@ agentic_access:
   operation_count: 27
   slug: greynoise-agentic-access
   summary_line: 27 operations · 4 acting
-api_count: 1
+api_count: 3
 apis:
 - baseURL: https://api.greynoise.io
   baseurl_source: declared
@@ -200,6 +202,31 @@ apis:
     question: Is the GreyNoise API up and accessible right now?
   phrasing_ops: 1
   slug: greynoise-utility-api
+- baseURL: https://api.greynoise.io
+  baseurl_source: declared
+  description: The App Greynoise Settings API from GreyNoise Intelligence, for app greynoise settings.
+  name: GreyNoise Intelligence App Greynoise Settings API
+  slug: greynoise-app-greynoise-settings-api
+- baseURL: https://api.greynoise.io
+  baseurl_source: declared
+  description: Endpoints for managing enterprise blocklists. Blocklists are workspace-scoped GNQL-driven IP lists that automatically refresh. Requires the Blocklists entitlement.
+  name: GreyNoise Intelligence Blocklists API
+  slug: greynoise-blocklists-api
+- baseURL: https://api.greynoise.io
+  baseurl_source: declared
+  description: Endpoints that surface aggregate statistics for the GreyNoise Business Service Intelligence catalog (formerly RIOT). Use `date=now` for current information or `date=YYYY-MM-DD` for historical informat
+  name: GreyNoise Intelligence Business Service Intelligence API
+  slug: greynoise-business-service-intelligence-api
+- baseURL: https://api.greynoise.io
+  baseurl_source: declared
+  description: The Psychic API from GreyNoise Intelligence, for psychic.
+  name: GreyNoise Intelligence Psychic API
+  slug: greynoise-psychic-api
+- baseURL: https://api.greynoise.io
+  baseurl_source: declared
+  description: Endpoints for browsing GreyNoise research articles (Threat Briefs) and subscribing to them as RSS feeds. Browsing requires workspace-level authentication and appropriate entitlements; the community RS
+  name: GreyNoise Intelligence Threat Briefs API
+  slug: greynoise-threat-briefs-api
 arazzos:
 - description: Quick-lookup a batch of IPs, then deep-context the first flagged one.
   name: GreyNoise Bulk IP Triage
@@ -231,7 +258,7 @@ arazzos:
 - description: Resolve an activity tag, hunt IPs carrying it, then context the top hit.
   name: GreyNoise Tag Hunt To Context
   slug: greynoise-tag-hunt-to-context-workflow
-artifact_total: 281
+artifact_total: 305
 collections:
 - collection_type: postman
   name: GreyNoise API
@@ -270,6 +297,94 @@ collections:
   name: GreyNoise API
   slug: open-greynoise
 common:
+- group: design
+  href: https://artifacts.apis.io/greynoise/rules/greynoise-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/greynoise-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/greynoise/rules/greynoise-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/greynoise-rules.yml
+- group: design
+  href: https://artifacts.apis.io/greynoise/rules/greynoise-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/greynoise-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/greynoise/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/greynoise/data-model/greynoise-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/greynoise-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/greynoise/cli/greynoise-cli.yml
+  title: ''
+  type: CLI
+  url: cli/greynoise-cli.yml
+- group: design
+  href: https://artifacts.apis.io/greynoise/errors/greynoise-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/greynoise-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/greynoise/conformance/greynoise-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/greynoise-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/greynoise/overlays/greynoise-callback-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/greynoise-callback-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/greynoise/llms/greynoise-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/greynoise-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/greynoise/well-known/greynoise-viz-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/greynoise-viz-security.txt
+- group: agent
+  href: https://artifacts.apis.io/greynoise/well-known/greynoise-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/greynoise-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/greynoise/hosts/greynoise-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/greynoise-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/greynoise/integrations/greynoise-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/greynoise-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/greynoise/vendors/greynoise-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/greynoise-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/greynoise/packages/greynoise-packages.yml
+  title: ''
+  type: Packages
+  url: packages/greynoise-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.greynoise.io/news
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.greynoise.io/
 - group: commercial
   href: https://artifacts.apis.io/greynoise/finops/greynoise-finops.yml
   title: ''
@@ -423,14 +538,6 @@ common:
   title: ''
   type: Blog
   url: https://www.greynoise.io/blog
-- group: operate
-  title: ''
-  type: ChangeLog
-  url: https://docs.greynoise.io/changelog
-- group: learn
-  title: ''
-  type: Academy
-  url: https://www.greynoise.io/university
 - group: learn
   title: ''
   type: Training
@@ -451,10 +558,6 @@ common:
   title: ''
   type: GitHubRepository
   url: https://github.com/GreyNoise-Intelligence/api.greynoise.io
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/greynoise-intelligence
 - group: other
   title: ''
   type: X
@@ -527,6 +630,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/greynoise-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/greynoise-intelligence/skill-templates
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/greynoise-intelligence/2026-labs-unprompted
 created: '2026-05-28'
 description: GreyNoise Intelligence collects and analyzes Internet-wide scan and attack traffic from a global network of sensors. Use GreyNoise to contextualize alerts, filter false positives, identify compromised devices, prioritize vulnerabilities by in-the-wild exploitation, and track emerging threats. The platform exposes a free Community API and a paid Enterprise API surface (IP Lookup, GNQL, RIOT/Business Services, Tags, CVE, Sessions, Callback, Recall, IP Timeline, Utility) plus an MCP server for AI workflows.
 examples:
@@ -809,6 +920,12 @@ json_schemas:
 - name: BusinessServiceIntelligence
   property_count: 8
   slug: greynoise-business-service-intelligence
+- name: callback_feed_configuration
+  property_count: 14
+  slug: greynoise-callback-feed-configuration
+- name: callback_feed_configuration_without_name
+  property_count: 14
+  slug: greynoise-callback-feed-configuration-without-name
 - name: CallbackFileResponse
   property_count: 9
   slug: greynoise-callback-file-response
@@ -824,12 +941,21 @@ json_schemas:
 - name: CallbackIPSummary
   property_count: 10
   slug: greynoise-callback-ip-summary
+- name: CallbackIPDetailResponse
+  property_count: 10
+  slug: greynoise-callback-ipdetail-response
 - name: CallbackListIPsRequest
   property_count: 2
   slug: greynoise-callback-list-i-ps-request
 - name: CallbackListIPsResponse
   property_count: 4
   slug: greynoise-callback-list-i-ps-response
+- name: CallbackListIPsRequest
+  property_count: 14
+  slug: greynoise-callback-list-ips-request
+- name: CallbackListIPsResponse
+  property_count: 4
+  slug: greynoise-callback-list-ips-response
 - name: CallbackOverviewResponse
   property_count: 14
   slug: greynoise-callback-overview-response
@@ -863,12 +989,30 @@ json_schemas:
 - name: CVETimeline
   property_count: 4
   slug: greynoise-cve-timeline
+- name: CVEAdvancedResponse
+  property_count: 6
+  slug: greynoise-cveadvanced-response
+- name: CVEBasicResponse
+  property_count: 4
+  slug: greynoise-cvebasic-response
+- name: CVEMinimalResponse
+  property_count: 2
+  slug: greynoise-cveminimal-response
+- name: feed_configuration
+  property_count: 6
+  slug: greynoise-feed-configuration
+- name: feed_configuration_without_name
+  property_count: 6
+  slug: greynoise-feed-configuration-without-name
 - name: GNQLStats
   property_count: 4
   slug: greynoise-gnql-stats
 - name: GNQLIPContextV3
   property_count: 3
   slug: greynoise-gnqlip-context-v3
+- name: GNQLStats
+  property_count: 4
+  slug: greynoise-gnqlstats
 - name: GNQLV3ResponseMetadata
   property_count: 7
   slug: greynoise-gnqlv3-response-metadata
@@ -890,6 +1034,12 @@ json_schemas:
 - name: IPTimelineResponse
   property_count: 2
   slug: greynoise-ip-timeline-response
+- name: IPResponseV3
+  property_count: 4
+  slug: greynoise-ipresponse-v3
+- name: IPTimelineResponse
+  property_count: 2
+  slug: greynoise-iptimeline-response
 - name: MetadataV3
   property_count: 24
   slug: greynoise-metadata-v3
@@ -899,6 +1049,9 @@ json_schemas:
 - name: MultiIPResponseV3
   property_count: 2
   slug: greynoise-multi-ip-response-v3
+- name: MultiIPResponseV3
+  property_count: 2
+  slug: greynoise-multi-ipresponse-v3
 - name: QuickBusinessServiceIntelligence
   property_count: 2
   slug: greynoise-quick-business-service-intelligence
@@ -914,6 +1067,15 @@ json_schemas:
 - name: QuickMultiIPResponseV3
   property_count: 2
   slug: greynoise-quick-multi-ip-response-v3
+- name: QuickMultiIPResponseV3
+  property_count: 2
+  slug: greynoise-quick-multi-ipresponse-v3
+- name: scan_deployment
+  property_count: 11
+  slug: greynoise-scan-deployment
+- name: scan_deployment_without_name
+  property_count: 11
+  slug: greynoise-scan-deployment-without-name
 - name: SessionConnectionLink
   property_count: 3
   slug: greynoise-session-connection-link
@@ -1207,20 +1369,20 @@ modified: '2026-05-30'
 name: GreyNoise Intelligence
 nav: Providers
 network: true
-overview: 'GreyNoise Intelligence publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Callback API, Community API, CVE API, and 7 more. Tagged areas include Security, Threat Intelligence, Cybersecurity, IP Reputation, and Vulnerability Management.
+overview: 'GreyNoise Intelligence publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Callback API, Community API, CVE API, and 12 more. Tagged areas include Security, Threat Intelligence, Cybersecurity, IP Reputation, and Vulnerability Management.
 
 
-  The GreyNoise Intelligence catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The GreyNoise Intelligence catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  GreyNoise Intelligence''s developer surface includes authentication, developer console, signup flow, pricing, support, FAQ, engineering blog, and 51 more developer resources.'
+  GreyNoise Intelligence''s developer surface includes CLI, documentation, authentication, developer console, signup flow, pricing, support, and 68 more developer resources.'
 plans:
 - name: GreyNoise Intelligence Plans Pricing
   plan_count: 4
   slug: greynoise-plans-pricing
-random_paper: 19
+random_paper: 1
 rate_limits:
-- limit_count: 0
+- limit_count: 6
   name: GreyNoise Intelligence Rate Limits
   slug: greynoise-rate-limits
 rules:
@@ -1236,6 +1398,18 @@ rules:
     warn: 4
   slug: greynoise-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 110
+  extends:
+  - spectral:oas
+  name: GreyNoise Intelligence API Rules
+  rule_count: 69
+  severity_counts:
+    error: 47
+    hint: 0
+    info: 5
+    warn: 17
+  slug: greynoise-rules
+- authorship: generated
   effective_rule_count: 83
   extends:
   - spectral:oas
@@ -1248,15 +1422,15 @@ rules:
     warn: 24
   slug: greynoise-spectral-rules
 score:
-  band: strong
-  composite: 62.3
+  band: exemplar
+  composite: 73.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.9
+      contribution: 1.79
       facet: regulatory
       mean: 15.1
-      score: 21.1
+      score: 27.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1264,41 +1438,50 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.15
+    base: 71.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.34
+    uncapped: 73.05
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 69.0
+    artifact_dirs: 47
+    catalog_earned: 84.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 46.0
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.7
   facets:
     access_clarity: 79.8
-    contract_governance: 27.3
-    contract_quality: 63.3
-    developer_ergonomics: 86.9
-    discoverability: 66.1
-    operational_transparency: 23.8
+    contract_governance: 45.5
+    contract_quality: 73.5
+    developer_ergonomics: 89.0
+    discoverability: 91.1
+    operational_transparency: 40.5
   previous_composite: 62.3
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 10
+      marker_coverage: 6.7
+      total: 15
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 27.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -1312,6 +1495,10 @@ security:
   name: GreyNoise Intelligence Domain Security
   slug: greynoise-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: greynoise-ip-lookup
+  slug: greynoise-ip-lookup
 slug: greynoise
 solutions:
 - description: Free tier for individual researchers; Community API only.

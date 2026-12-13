@@ -16,15 +16,17 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: documented
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
@@ -35,18 +37,19 @@ agent_readiness:
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-28'
+  score: 39.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 1
@@ -54,7 +57,7 @@ agentic_access:
   operation_count: 31
   slug: printful-agentic-access
   summary_line: 31 operations · 10 acting · 1 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.printful.com/v2
   baseurl_source: declared
@@ -96,7 +99,62 @@ apis:
   description: Configure webhook endpoints and per-event subscriptions.
   name: Printful Webhooks API
   slug: printful-webhooks-api
-artifact_total: 26
+- baseURL: https://api.printful.com
+  baseurl_source: declared
+  description: Get information about approval sheets.
+  name: Printful Approval Sheets v2 API
+  slug: printful-approval-sheets-v2-api
+- baseURL: https://api.printful.com
+  baseurl_source: declared
+  description: '## What is a catalog product? A catalog product refers to a blank product and its variants. Each variant can be used as the base for custom designs. Catalog product consists of multiple catalog varian'
+  name: Printful Catalog v2 API
+  slug: printful-catalog-v2-api
+- baseURL: https://api.printful.com
+  baseurl_source: declared
+  description: To create an order, you have to use country and state codes to specify the recipient address. Both country code and state code are mandatory for orders to the USA, Canada and Australia. For other coun
+  name: Printful Countries v2 API
+  slug: printful-countries-v2-api
+- baseURL: https://api.printful.com
+  baseurl_source: declared
+  description: To avoid the need to upload every file again when the same item is ordered, your print files are stored in the File Library and can be reused. You can use this API to directly add files to the library
+  name: Printful Files v2 API
+  slug: printful-files-v2-api
+- baseURL: https://api.printful.com
+  baseurl_source: declared
+  description: 'This resource is used to visualize how the designed products will look like. Since this is a resource-heavy operation we process the requests asynchronously. That means that you won''t get the results '
+  name: Printful Mockup Generator v2 API
+  slug: printful-mockup-generator-v2-api
+- baseURL: https://api.printful.com
+  baseurl_source: declared
+  description: OAuth API allows receiving data for token
+  name: Printful OAuth Scopes v2 API
+  slug: printful-oauth-scopes-v2-api
+- baseURL: https://api.printful.com
+  baseurl_source: declared
+  description: '## Order Building You can create a draft order without order items but you won’t be able to confirm it until at least one order item are added to that order. With this approach, you can create a draft'
+  name: Printful Orders v2 API
+  slug: printful-orders-v2-api
+- baseURL: https://api.printful.com
+  baseurl_source: declared
+  description: <div class="alert alert-info"> <p><strong>Note:</strong> The shipping rates endpoints are meant to be called only right before placing an order to display available shipping rates and methods.</p> Dyn
+  name: Printful Shipping Rates v2 API
+  slug: printful-shipping-rates-v2-api
+- baseURL: https://api.printful.com
+  baseurl_source: declared
+  description: Stores v2
+  name: Printful Stores v2 API
+  slug: printful-stores-v2-api
+- baseURL: https://api.printful.com
+  baseurl_source: declared
+  description: Warehouse Products v2
+  name: Printful Warehouse Products v2 API
+  slug: printful-warehouse-products-v2-api
+- baseURL: https://api.printful.com
+  baseurl_source: declared
+  description: Webhooks are an API feature that allows your system to receive notifications about certain events. When an event occurs, for example one of the products you use comes back in stock, the Printful serve
+  name: Printful Webhook v2 API
+  slug: printful-webhook-v2-api
+artifact_total: 46
 collections:
 - collection_type: open
   name: Printful Catalog API
@@ -126,10 +184,112 @@ collections:
   name: Printful API
   slug: open-printful
 common:
+- group: design
+  href: https://artifacts.apis.io/printful/rules/printful-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/printful-rules.yml
+- group: design
+  href: https://artifacts.apis.io/printful/json-ld/printful-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/printful-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/printful/vocabulary/printful-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/printful-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/printful/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/printful/data-model/printful-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/printful-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://developers.printful.com/docs/#tag/Other-resources
+- group: design
+  href: https://artifacts.apis.io/printful/errors/printful-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/printful-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/printful/conformance/printful-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/printful-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/printful/llms/printful-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/printful-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/printful/well-known/printful-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/printful-security.txt
+- group: agent
+  href: https://artifacts.apis.io/printful/well-known/printful-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/printful-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/printful/hosts/printful-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/printful-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/printful/integrations/printful-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/printful-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/printful/vendors/printful-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/printful-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.printful.com/policies/terms-of-service
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.printful.com/hc/en-us
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.printful.com/policies/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.printful.com/news
+- group: start
+  title: ''
+  type: Login
+  url: https://www.printful.com/auth/login
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.printful.com/blog/getting-started-with-printful-and-prestashop
+- group: auth
+  href: https://artifacts.apis.io/printful/scopes/printful-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/printful-scopes.yml
 - group: commercial
   title: ''
   type: Pricing
   url: https://www.printful.com/pricing
+- group: company
+  title: ''
+  type: Website
+  url: https://www.printful.com
 - group: other
   href: https://artifacts.apis.io/printful/capabilities/printful-capability-edges.yml
   title: ''
@@ -201,18 +361,39 @@ finops:
   slug: printful-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/printful.png
+json_schemas:
+- name: Country
+  property_count: 3
+  slug: printful-country
+- name: File
+  property_count: 16
+  slug: printful-file
+- name: HateoasLink
+  property_count: 1
+  slug: printful-hateoas-link
+- name: Paging
+  property_count: 3
+  slug: printful-paging
+- name: StoreSchema
+  property_count: 3
+  slug: printful-store-schema
+jsonld:
+- class_count: 109
+  name: Printful Context
+  property_count: 225
+  slug: printful-context
 layout: provider
 modified: '2026-06-25'
 name: Printful
 nav: Providers
 network: true
-overview: 'Printful publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Catalog API, Files API, Mockup Generator API, and 5 more. Tagged areas include Print on Demand, Fulfillment, E-Commerce, Dropshipping, and Merchandise.
+overview: 'Printful publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Catalog API, Files API, Mockup Generator API, and 16 more. Tagged areas include Print on Demand, Fulfillment, E-Commerce, Dropshipping, and Merchandise.
 
 
-  The Printful catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Printful catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Printful''s developer surface includes pricing, authentication, engineering blog, documentation, and 10 more developer resources.'
+  Printful''s developer surface includes support, getting-started guide, pricing, authentication, engineering blog, documentation, and 30 more developer resources.'
 plans:
 - name: Printful Plans Pricing
   plan_count: 3
@@ -220,34 +401,39 @@ plans:
 - name: Printful Price Estimates
   plan_count: 0
   slug: printful-price-estimates
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 3
   name: Printful Rate Limits
   slug: printful-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 95
+  effective_rule_count: 113
   extends:
   - spectral:oas
   name: Printful API Rules
-  rule_count: 54
+  rule_count: 72
   severity_counts:
-    error: 50
+    error: 60
     hint: 0
-    info: 1
-    warn: 3
+    info: 4
+    warn: 8
   slug: printful-rules
+scopes:
+- name: Printful Scopes
+  scope_count: 11
+  slug: printful-scopes
+  summary_line: 11 scopes · authorizationCode
 score:
-  band: developing
-  composite: 44.0
+  band: strong
+  composite: 64.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: 3.77
       facet: regulatory
       mean: 15.1
-      score: 17.6
+      score: 40.2
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -255,41 +441,44 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 41.55
+    base: 58.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.0
+    uncapped: 64.23
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 68.5
+    artifact_dirs: 35
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 46.5
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 20.2
   facets:
-    access_clarity: 40.4
-    contract_governance: 13.6
-    contract_quality: 50.1
-    developer_ergonomics: 32.1
-    discoverability: 73.2
+    access_clarity: 68.1
+    contract_governance: 22.0
+    contract_quality: 72.4
+    developer_ergonomics: 49.4
+    discoverability: 85.7
     operational_transparency: 42.9
   previous_composite: 44.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 8
+      total: 19
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 40.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 27.8
@@ -307,6 +496,12 @@ security:
   name: Printful Vulnerability Disclosure
   slug: printful-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: printful-mockup-generator-create-and-retrieve
+  slug: printful-mockup-generator-create-and-retrieve
+- name: printful-webhook-setup
+  slug: printful-webhook-setup
 slug: printful
 tags:
 - Print on Demand

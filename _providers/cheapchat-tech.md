@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Provides programmatic access to CheapChat's comment automation features. Documentation is available on the pricing page, but no machine‑readable contract was found.
@@ -138,7 +140,7 @@ plans:
 - name: CheapChat Plans Pricing
   plan_count: 5
   slug: cheapchat-tech-plans-pricing
-random_paper: 16
+random_paper: 22
 score:
   band: emerging
   composite: 20.7
@@ -154,7 +156,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 20.68
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
@@ -177,13 +179,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/cheapchat-tech/cheapchat-tech-2026-12-08T195852.png
 security:
 - kind: domain-security
   name: CheapChat Domain Security

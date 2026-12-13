@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,16 +35,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 47.9
-  scored_at: '2026-11-28'
+  score: 50.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -286,7 +288,7 @@ apis:
     question: What is the status of one workflow run?
   phrasing_ops: 3
   slug: persona-workflows-api
-artifact_total: 35
+artifact_total: 38
 collections:
 - collection_type: open
   name: Persona Accounts API
@@ -319,6 +321,104 @@ collections:
   name: Persona API
   slug: open-withpersona
 common:
+- group: design
+  href: https://artifacts.apis.io/persona/rules/persona-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/persona-rules.yml
+- group: design
+  href: https://artifacts.apis.io/persona/json-ld/persona-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/persona-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/persona/vocabulary/persona-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/persona-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/persona/data-model/persona-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/persona-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://withpersona.com/
+- group: auth
+  href: https://artifacts.apis.io/persona/security/persona-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/persona-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/persona/conformance/persona-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/persona-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/persona/overlays/persona-accounts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/persona-accounts-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/persona/llms/persona-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/persona-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/persona/mcp/persona-local-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/persona-local-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/persona/well-known/persona-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/persona-security.txt
+- group: auth
+  href: https://artifacts.apis.io/persona/well-known/persona-docs-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/persona-docs-security.txt
+- group: auth
+  href: https://artifacts.apis.io/persona/well-known/persona-api-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/persona-api-security.txt
+- group: agent
+  href: https://artifacts.apis.io/persona/well-known/persona-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/persona-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/persona/hosts/persona-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/persona-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/persona/integrations/persona-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/persona-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/persona/vendors/persona-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/persona-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/persona/packages/persona-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/persona-packages.yml
+- group: build
+  href: https://artifacts.apis.io/persona/packages/persona-packages.yml
+  title: ''
+  type: Packages
+  url: packages/persona-packages.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.withpersona.com/2026-09-29/api-reference/getting-started/llms.txt
 - group: commercial
   href: https://artifacts.apis.io/persona/plans/persona-plans-pricing.yml
   title: ''
@@ -408,10 +508,6 @@ common:
   title: ''
   type: StatusPage
   url: https://status.withpersona.com/
-- group: operate
-  title: ''
-  type: Support
-  url: https://docs.withpersona.com/docs/support
 - group: company
   title: ''
   type: Blog
@@ -445,7 +541,7 @@ common:
   type: DataLicense
   url: data-license/persona-data-license.yml
 created: '2026-03-16'
-description: Persona provides identity verification and fraud prevention APIs. Their platform allows businesses to verify the identity of their users through document verification, selfie checks, database verifications, and more.
+description: Persona provides identity verification and fraud prevention APIs, enabling businesses to securely confirm user identities through document verification, selfie checks, database verifications, and advanced risk assessments. Their platform supports a wide range of compliance requirements, offers customizable verification flows, and integrates with various data sources to deliver reliable, real‑time identity insights for fintech, banking, and other regulated industries.
 finops:
 - has_sources: true
   method: derived
@@ -455,6 +551,18 @@ finops:
   slug: persona-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/persona.png
+json_schemas:
+- name: GenericList
+  property_count: 2
+  slug: persona-generic-list
+- name: GenericResource
+  property_count: 3
+  slug: persona-generic-resource
+jsonld:
+- class_count: 3
+  name: Persona Context
+  property_count: 8
+  slug: persona-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.withpersona.com over HTTP; 219 tools listed.
@@ -467,10 +575,10 @@ network: true
 overview: 'Persona publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Accounts API, Inquiries API, Lists API, and 11 more. Tagged areas include Fraud Prevention, Identity Verification, and KYC.
 
 
-  The Persona catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Persona catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Persona''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, support, engineering blog, and 21 more developer resources.'
+  Persona''s developer surface includes getting-started guide, authentication, developer portal, documentation, signup flow, pricing, engineering blog, and 40 more developer resources.'
 plans:
 - name: Persona Plans Pricing
   plan_count: 3
@@ -478,34 +586,34 @@ plans:
 - name: Persona Price Estimates
   plan_count: 0
   slug: persona-price-estimates
-random_paper: 6
+random_paper: 4
 rate_limits:
 - limit_count: 5
   name: Persona Rate Limits
   slug: persona-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 100
+  effective_rule_count: 101
   extends:
   - spectral:oas
   name: Persona API Rules
-  rule_count: 59
+  rule_count: 60
   severity_counts:
-    error: 57
+    error: 58
     hint: 0
     info: 1
     warn: 1
   slug: persona-rules
 score:
-  band: developing
-  composite: 53.3
+  band: strong
+  composite: 60.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 3.03
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 35.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -513,23 +621,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.74
+    base: 58.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.33
+    uncapped: 60.9
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 57.5
+    artifact_dirs: 38
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 57.5
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.6
   facets:
-    access_clarity: 87.2
-    contract_governance: 13.6
-    contract_quality: 51.3
-    developer_ergonomics: 41.7
-    discoverability: 71.7
+    access_clarity: 93.6
+    contract_governance: 22.0
+    contract_quality: 60.7
+    developer_ergonomics: 47.7
+    discoverability: 81.7
     operational_transparency: 33.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -540,6 +648,7 @@ score:
   previous_composite: 53.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
@@ -551,10 +660,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

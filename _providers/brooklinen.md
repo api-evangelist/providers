@@ -12,13 +12,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-28'
+  score: 26.6
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Live Universal Commerce Protocol (UCP) endpoint exposed over MCP JSON-RPC at https://www.brooklinen.com/api/ucp/mcp, advertised by the store's own /agents.md, /robots.txt and /.well-known/ucp discover
@@ -224,7 +226,7 @@ overview: 'Brooklinen is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
 
   Brooklinen''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 27 more developer resources.'
-random_paper: 9
+random_paper: 11
 scopes:
 - name: Brooklinen Scopes
   scope_count: 4
@@ -232,7 +234,7 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 31.2
+  composite: 31.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -241,9 +243,9 @@ score:
       mean: 19.5
       score: 25.9
       weight: 0.15
-    base: 30.29
+    base: 30.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.25
+    uncapped: 30.99
   coverage:
     artifact_dirs: 27
     catalog_earned: 37.0
@@ -251,12 +253,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 2.0
-    developer_ergonomics: 54.8
+    developer_ergonomics: 53.5
     discoverability: 75.0
     operational_transparency: 4.8
   previous_composite: 31.2
@@ -275,8 +277,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 25.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

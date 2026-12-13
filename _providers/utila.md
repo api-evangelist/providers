@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,44 +43,163 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-28'
+  score: 32.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.utila.io
   baseurl_source: declared
   description: The Address Book API from Utila — 5 operation(s) for address book.
   name: Utila Address Book API
+  phrasing_intents:
+  - id: AddressBook_ListAddressBookEntries
+    intent: List address book entries in a vault
+    question: How do I list all the address book entries stored in a vault?
+  - id: AddressBook_BatchGetAddressBookEntries
+    intent: Get several address book entries by name
+    question: How do I fetch multiple address book entries by their resource names at once?
+  - id: AddressBook_BatchCreateAddressBookEntries
+    intent: Create address book entries in bulk
+    question: How do I add many address book entries to a vault in one request?
+  - id: AddressBook_BatchCreateUnsignedAddressBookEntries
+    intent: Batch create address book entries without entry signatures
+    question: Is there a way to bulk add address book entries that skips per-entry vault signatures?
+  - id: AddressBook_BatchAddAddressBookEntriesToGroup
+    intent: Add existing address book entries to a group
+    question: How do I add several existing address book entries to an address book entry group?
+  phrasing_ops: 5
   slug: utila-address-book-api
 - baseURL: https://api.utila.io
   baseurl_source: declared
   description: The Assets API from Utila — 3 operation(s) for assets.
   name: Utila Assets API
+  phrasing_intents:
+  - id: Assets_GetAsset
+    intent: Get an asset by ID
+    question: How do I look up a single asset by its ID?
+  - id: Assets_BatchGetAssets
+    intent: Get several assets by name
+    question: Can I fetch multiple assets in one request by their resource names?
+  - id: Assets_GetVaultAsset
+    intent: Get an asset in a vault
+    question: How do I fetch an imported token or custom chain token from a vault?
+  phrasing_ops: 3
   slug: utila-assets-api
 - baseURL: https://api.utila.io
   baseurl_source: declared
   description: The Balances API from Utila — 5 operation(s) for balances.
   name: Utila Balances API
+  phrasing_intents:
+  - id: Balances_QueryBalances
+    intent: List balances across all wallets in a vault
+    question: What is the total balance of every wallet in my vault?
+  - id: Balances_QueryWalletBalances
+    intent: List balances in one wallet
+    question: How much does a single wallet hold?
+  - id: Balances_QueryWalletAddressBalances
+    intent: Get balances of a wallet address
+    question: How do I see how much of each asset my wallet address holds?
+  - id: Balances_RefreshAssetAddressBalance
+    intent: Refresh a single address's balance for an asset
+    question: How do I force a stale address balance to refresh?
+  - id: Balances_QueryWalletUTXOs
+    intent: List UTXOs in a wallet
+    question: Which unspent transaction outputs does a wallet hold?
+  phrasing_ops: 5
   slug: utila-balances-api
 - baseURL: https://api.utila.io
   baseurl_source: declared
   description: The Blockchains API from Utila — 4 operation(s) for blockchains.
   name: Utila Blockchains API
+  phrasing_intents:
+  - id: Blockchains_GetNetwork
+    intent: Get a blockchain network
+    question: What are the details of a specific blockchain network?
+  - id: Blockchains_ListNetworks
+    intent: List blockchains available for use
+    question: Which blockchains can I use for transactions?
+  - id: Blockchains_ListVaultNetworks
+    intent: List networks available to a vault
+    question: Which networks can a particular vault use?
+  - id: Blockchains_GetLatestBatchContract
+    intent: Get the latest batch contract
+    question: What is the latest batch contract for a network?
+  phrasing_ops: 4
   slug: utila-blockchains-api
 - baseURL: https://api.utila.io
   baseurl_source: declared
   description: The Transactions API from Utila — 11 operation(s) for transactions.
   name: Utila Transactions API
+  phrasing_intents:
+  - id: Transactions_GetTransaction
+    intent: Get a vault transaction
+    question: How do I look up one transaction in a vault?
+  - id: Transactions_BatchGetTransactions
+    intent: Fetch several vault transactions at once
+    question: Can I fetch multiple transactions by their resource names in one call?
+  - id: Transactions_ListTransactions
+    intent: List all transactions in a vault
+    question: What transactions are in my vault?
+  - id: Transactions_InitiateTransaction
+    intent: Start a new vault transaction
+    question: How do I create a new transaction in a vault?
+  - id: Transactions_VoteOnTransactionRequest
+    intent: Vote on a transaction request
+    question: How do I vote on a transaction request that's waiting for approval?
+  - id: Transactions_EstimateTransactionFee
+    intent: Estimate a transaction's fee
+    question: How much will a transaction cost before I create it?
+  - id: Transactions_GetLatestTransactionSimulation
+    intent: Get the latest simulation of a transaction
+    question: What would a transaction have cost if I ran it on-chain?
+  - id: Transactions_CancelTransaction
+    intent: Cancel an unsigned vault transaction
+    question: How do I cancel a transaction before it's signed?
+  phrasing_ops: 11
   slug: utila-transactions-api
 - baseURL: https://api.utila.io
   baseurl_source: declared
   description: The Vaults API from Utila — 2 operation(s) for vaults.
   name: Utila Vaults API
+  phrasing_intents:
+  - id: Vaults_GetVault
+    intent: Get a vault
+    question: How do I look up one vault by its ID?
+  - id: Vaults_ListVaults
+    intent: List all vaults
+    question: Which vaults can I access?
+  phrasing_ops: 2
   slug: utila-vaults-api
 - baseURL: https://api.utila.io
   baseurl_source: declared
   description: The Wallets API from Utila — 10 operation(s) for wallets.
   name: Utila Wallets API
+  phrasing_intents:
+  - id: Wallets_ListWallets
+    intent: List wallets in a vault
+    question: Which wallets are in my vault?
+  - id: Wallets_CreateWallet
+    intent: Create a wallet in a vault
+    question: How do I create a new wallet in a vault?
+  - id: Wallets_GetWallet
+    intent: Get a wallet by name
+    question: What is the converted value of a wallet?
+  - id: Wallets_BatchGetWallets
+    intent: Get several wallets by name
+    question: Can I fetch many wallets at once by their resource names?
+  - id: Wallets_ArchiveWallet
+    intent: Archive a wallet
+    question: How do I archive a wallet I no longer use?
+  - id: Wallets_BatchArchiveWallets
+    intent: Archive many wallets at once
+    question: Can I archive up to 1000 wallets in one request?
+  - id: Wallets_UnarchiveWallet
+    intent: Unarchive a wallet
+    question: How do I bring an archived wallet back?
+  - id: Wallets_BatchUnarchiveWallets
+    intent: Unarchive many wallets at once
+    question: Can I unarchive up to 1000 wallets in one call?
+  phrasing_ops: 12
   slug: utila-wallets-api
 artifact_total: 32
 asyncapis:
@@ -358,7 +479,7 @@ plans:
 - name: Utila Price Estimates
   plan_count: 0
   slug: utila-price-estimates
-random_paper: 23
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -374,7 +495,7 @@ rules:
   slug: utila-rules
 score:
   band: strong
-  composite: 63.0
+  composite: 63.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -389,9 +510,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 60.65
+    base: 60.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.01
+    uncapped: 63.17
   coverage:
     artifact_dirs: 39
     catalog_earned: 52.5
@@ -399,12 +520,12 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 91.5
     contract_governance: 18.2
     contract_quality: 54.7
-    developer_ergonomics: 64.9
+    developer_ergonomics: 65.7
     discoverability: 73.2
     operational_transparency: 47.6
   previous_composite: 63.0
@@ -423,8 +544,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 21.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

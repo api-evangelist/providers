@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-28'
+  score: 19.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -52,19 +54,15 @@ agentic_access:
   summary_line: 17 operations · 4 acting
 api_count: 1
 apis:
-- baseURL: https://trader.degiro.nl
-  baseurl_source: declared
-  description: Endpoint suite for discovering tradable financial instruments on the DEGIRO platform. Supports full-text search across stocks, ETFs, bonds, options, futures, warrants, leveraged products, and investme
+- description: Endpoint suite for discovering tradable financial instruments on the DEGIRO platform. Supports full-text search across stocks, ETFs, bonds, options, futures, warrants, leveraged products, and investme
   name: DEGIRO Product Search API
-  slug: degiro-product-search-api
+  slug: degiro-product-search-api-2
 - description: Real-time market data streaming service providing live ticker subscriptions for price, volume, bid/ask, and OHLC metrics across tradable instruments. Supports chart data retrieval with multiple time r
   name: DEGIRO Quotecast API
   slug: degiro-quotecast-api
-- baseURL: https://trader.degiro.nl
-  baseurl_source: declared
-  description: Account reporting endpoint providing downloadable financial statements and transaction records in multiple formats including CSV, HTML, PDF, and XLS. Supports account reports, transaction history expo
+- description: Account reporting endpoint providing downloadable financial statements and transaction records in multiple formats including CSV, HTML, PDF, and XLS. Supports account reports, transaction history expo
   name: DEGIRO Reporting API
-  slug: degiro-reporting-api
+  slug: degiro-reporting-api-2
 - description: Company intelligence endpoints providing news feeds, company profiles, financial ratios, income statements, balance sheets, analyst estimates, and corporate event agendas (earnings, dividends, IPOs, s
   name: DEGIRO News and Company Intelligence API
   slug: degiro-news-and-company-intelligence-api
@@ -103,7 +101,7 @@ apis:
   description: The trading API from DEGIRO — 4 operation(s) for trading.
   name: DEGIRO Trading API
   slug: degiro-trading-api
-artifact_total: 35
+artifact_total: 46
 collections:
 - collection_type: open
   name: Unofficial Degiro config API
@@ -127,6 +125,70 @@ collections:
   name: Unofficial Degiro config trading API
   slug: open-degiro-trading-api
 common:
+- group: design
+  href: https://artifacts.apis.io/degiro/rules/degiro-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/degiro-rules.yml
+- group: design
+  href: https://artifacts.apis.io/degiro/rules/degiro-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/degiro-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/degiro/json-ld/degiro-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/degiro-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/degiro/vocabulary/degiro-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/degiro-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/degiro/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/degiro/data-model/degiro-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/degiro-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.flatexdegiro.com/security
+- group: design
+  href: https://artifacts.apis.io/degiro/conformance/degiro-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/degiro-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/degiro/well-known/degiro-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/degiro-www-security.txt
+- group: auth
+  href: https://artifacts.apis.io/degiro/well-known/degiro-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/degiro-security.txt
+- group: agent
+  href: https://artifacts.apis.io/degiro/well-known/degiro-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/degiro-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/degiro/hosts/degiro-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/degiro-hosts.yml
+- group: auth
+  href: https://artifacts.apis.io/degiro/security/degiro-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/degiro-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/degiro/capabilities/degiro-capability-edges.yml
   title: ''
@@ -174,30 +236,18 @@ common:
   title: ''
   type: Support
   url: https://www.degiro.eu/contact
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.degiro.eu/terms-conditions
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.degiro.eu/privacy-policy
 - group: start
   title: ''
   type: Login
   url: https://trader.degiro.nl/login
-- group: company
-  title: ''
-  type: Blog
-  url: https://www.degiro.eu/investor-updates
-- group: operate
-  title: ''
-  type: Status
-  url: https://www.degiro.eu/service-status
-- group: operate
-  title: ''
-  type: FAQ
-  url: https://www.degiro.eu/helpdesk
+coverage:
+  checked: '2026-12-08'
+  detail: All probed API hosts returned empty or error responses and no documentation host is known.
+  evidence:
+  - status: 0
+    url: https://api.degiro.com/openapi.json
+  reason: no-developer-program
+  state: none
 created: '2026-06-13'
 description: DEGIRO is a European discount brokerage platform providing low-cost trading across stocks, ETFs, bonds, options, futures, warrants, and investment funds. While DEGIRO does not publish an official public API, their trading platform exposes REST-style HTTP endpoints used by the web and mobile trading applications. These unofficial endpoints support session-based authentication, portfolio management, order execution, real-time and historical market data, product search, account reporting, and company intelligence. The platform serves retail investors across Europe with among the lowest trading commissions on the continent.
 examples:
@@ -223,9 +273,30 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/degiro.png
 json_schemas:
+- name: CheckOrderResponse
+  property_count: 1
+  slug: degiro-check-order-response
+- name: ClientResponse
+  property_count: 1
+  slug: degiro-client-response
+- name: ConfigResponse
+  property_count: 1
+  slug: degiro-config-response
+- name: LoginRequest
+  property_count: 5
+  slug: degiro-login-request
+- name: LoginResponse
+  property_count: 6
+  slug: degiro-login-response
 - name: DEGIRO Login
   property_count: 5
   slug: degiro-login
+- name: OrderRequest
+  property_count: 6
+  slug: degiro-order-request
+- name: OrderResponse
+  property_count: 1
+  slug: degiro-order-response
 - name: DEGIRO Order
   property_count: 7
   slug: degiro-order
@@ -238,6 +309,9 @@ json_schemas:
 - name: DEGIRO Session
   property_count: 6
   slug: degiro-session
+- name: UpdateResponse
+  property_count: 5
+  slug: degiro-update-response
 jsonld:
 - class_count: 0
   name: Degiro Context
@@ -248,20 +322,20 @@ modified: '2026-06-13'
 name: DEGIRO
 nav: Providers
 network: true
-overview: 'DEGIRO publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Product Search API, Reporting API, Config API, and 8 more. Tagged areas include Trading, Brokerage, Stocks, ETFs, and Portfolio.
+overview: 'DEGIRO publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Config API, Login API, Pa API, and 8 more. Tagged areas include Trading, Brokerage, Stocks, ETFs, and Portfolio.
 
 
-  The DEGIRO catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The DEGIRO catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  DEGIRO''s developer surface includes authentication, support, engineering blog, status page, FAQ, and 11 more developer resources.'
+  DEGIRO''s developer surface includes authentication, support, and 22 more developer resources.'
 plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 10
+random_paper: 18
 rate_limits:
-- limit_count: 0
+- limit_count: 5
   name: Rate Limits
   slug: rate-limits
 rules:
@@ -276,16 +350,28 @@ rules:
     info: 2
     warn: 3
   slug: degiro-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 99
+  extends:
+  - spectral:oas
+  name: DEGIRO API Rules
+  rule_count: 58
+  severity_counts:
+    error: 53
+    hint: 0
+    info: 2
+    warn: 3
+  slug: degiro-rules
 score:
   band: thin
-  composite: 27.2
+  composite: 36.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.74
+      contribution: 0.94
       facet: regulatory
       mean: 20.6
-      score: 15.7
+      score: 26.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -293,41 +379,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 28.61
+    base: 36.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.16
+    uncapped: 36.61
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 47.3
+    artifact_dirs: 29
+    catalog_earned: 65.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.8
+    catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.4
   facets:
     access_clarity: 14.9
-    contract_governance: 9.8
-    contract_quality: 47.9
-    developer_ergonomics: 26.2
-    discoverability: 66.1
-    operational_transparency: 4.8
+    contract_governance: 31.8
+    contract_quality: 54.6
+    developer_ergonomics: 27.3
+    discoverability: 76.8
+    operational_transparency: 21.4
   previous_composite: 27.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 26.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -340,7 +429,15 @@ security:
 - kind: domain-security
   name: DEGIRO Domain Security
   slug: degiro-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: DEGIRO Vulnerability Disclosure
+  slug: degiro-vulnerability-disclosure
+  summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: degiro-place-order
+  slug: degiro-place-order
 slug: degiro
 tags:
 - Trading

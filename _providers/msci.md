@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 10
 apis:
 - description: REST APIs for MSCI index data including index levels and performance, constituents, security master, dividends, and corporate events for MSCI indexes across supported variants and currencies.
@@ -76,6 +78,21 @@ apis:
   slug: msci-private-asset-and-deal-metrics-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/msci/hosts/msci-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/msci-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/msci/integrations/msci-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/msci-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/msci/vendors/msci-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/msci-vendors.yml
 - group: company
   title: ''
   type: LinkedIn
@@ -132,11 +149,6 @@ common:
   title: ''
   type: MCPServer
   url: mcp/msci-mcp.yml
-- group: agent
-  href: https://artifacts.apis.io/msci/llms/msci-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/msci-llms.txt
 - group: design
   href: https://artifacts.apis.io/msci/conformance/msci-conformance.yml
   title: ''
@@ -182,6 +194,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/msci-data-license.yml
+coverage:
+  checked: '2026-12-10'
+  detail: Developer portal pages are served as a JavaScript single-page app, preventing machine‑readable spec extraction.
+  evidence:
+  - status: 200
+    url: https://developer.msci.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-05'
 description: MSCI is a leading provider of critical decision support tools and services for the global investment community, publishing indexes, ESG and climate ratings, risk analytics, and real estate and private asset data. The MSCI Developer Community at developer.msci.com catalogs thirty-plus REST APIs spanning index performance and constituents, ESG data and reports, sustainability and climate on-demand data, risk and instrument analytics, portfolio optimization, real estate performance, and private capital metrics, alongside an official Python SDK and the MSCI Connector, a Model Context Protocol server listed in the Claude connector directory.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/msci.png
@@ -197,35 +217,35 @@ network: true
 overview: 'MSCI is listed with 10 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Financial Data, Index, ESG, Climate, and Risk Analytics.
 
 
-  MSCI''s developer surface includes documentation, API reference, support, authentication, and 19 more developer resources.'
-random_paper: 12
+  MSCI''s developer surface includes documentation, API reference, support, authentication, and 21 more developer resources.'
+random_paper: 8
 score:
   band: emerging
-  composite: 23.8
+  composite: 19.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: -0.64
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 10.8
       weight: 0.15
-    base: 23.32
+    base: 19.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.85
+    uncapped: 19.16
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 19
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -4.6
   facets:
-    access_clarity: 42.6
+    access_clarity: 25.5
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 23.8
+    developer_ergonomics: 23.3
     discoverability: 78.6
     operational_transparency: 0.0
   previous_composite: 23.8
@@ -237,9 +257,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 10.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

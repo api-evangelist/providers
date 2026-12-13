@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,16 +47,13 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 23.7
-  scored_at: '2026-11-28'
-api_count: 2
+  scored_at: '2026-12-12'
+api_count: 1
 apis:
-- description: API platform for CorralData providing data analytics services.
-  name: CorralData API
-  slug: corraldata-api
 - description: The Kb API from CorralData — 3 operation(s) for kb.
   name: CorralData Kb API
   slug: corraldata-kb-api
-artifact_total: 6
+artifact_total: 5
 common:
 - group: commercial
   href: https://artifacts.apis.io/corraldata/plans/corraldata-plans-pricing.yml
@@ -207,7 +206,7 @@ modified: '2026-10-11'
 name: CorralData
 nav: Providers
 network: true
-overview: 'CorralData is listed with 2 APIs on the [APIs.io](https://apis.io/) network, including Kb API, and 1 more. Tagged areas include Company, Data, Analytics, Healthcare, and Artificial Intelligence.
+overview: 'CorralData is listed with 1 API on the [APIs.io](https://apis.io/) network: Kb API. Tagged areas include Company, Data, Analytics, Healthcare, and Artificial Intelligence.
 
 
   The CorralData catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -218,7 +217,7 @@ plans:
 - name: CorralData Plans Pricing
   plan_count: 5
   slug: corraldata-plans-pricing
-random_paper: 13
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 49
@@ -243,9 +242,9 @@ score:
       mean: 12.1
       score: 14.0
       weight: 0.15
-    base: 35.12
+    base: 35.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.41
+    uncapped: 35.37
   coverage:
     artifact_dirs: 21
     catalog_earned: 48.5
@@ -257,8 +256,8 @@ score:
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 10.2
-    developer_ergonomics: 28.6
+    contract_quality: 10.6
+    developer_ergonomics: 27.9
     discoverability: 64.3
     operational_transparency: 26.2
   previous_composite: 35.4
@@ -280,8 +279,8 @@ score:
     regime: Health
     regime_id: health
     score: 14.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -14,10 +14,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-28'
+  score: 2.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Voiden is a desktop application (Electron/TypeScript) for API design, testing, and documentation using .void file format — plain Markdown with structured request blocks. Features reusable blocks with '
@@ -139,6 +141,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/voiden-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/voidenhq/voiden
 created: '2026-01-02'
 description: Voiden is an offline-first, Git-native API workspace that unifies API design, testing, and documentation in plain Markdown .void files stored alongside your codebase. It uses composable, reusable blocks (endpoints, auth, headers, params, bodies) that behave like code — inheritable, versionable, and composable — eliminating copy-paste drift across API definitions. Supports REST, GraphQL, WebSocket, and gRPC. Built on Electron (TypeScript), Apache 2.0 licensed.
 finops:
@@ -174,12 +180,12 @@ overview: 'Voiden is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Voiden catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Voiden''s developer surface includes engineering blog and 19 more developer resources.'
+  Voiden''s developer surface includes engineering blog and 20 more developer resources.'
 plans:
 - name: Voiden Plans Pricing
   plan_count: 3
   slug: voiden-plans-pricing
-random_paper: 21
+random_paper: 1
 rate_limits:
 - limit_count: 5
   name: Voiden Rate Limits
@@ -198,7 +204,7 @@ rules:
   slug: voiden-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 30.4
+  composite: 31.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -208,13 +214,13 @@ score:
       score: 10.8
       weight: 0.15
     - against: base
-      contribution: 7.66
+      contribution: 7.54
       facet: open_source
       score: 100.0
       weight: 0.1
-    base: 23.44
+    base: 24.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.45
+    uncapped: 31.53
   coverage:
     artifact_dirs: 14
     catalog_earned: 59.2
@@ -222,12 +228,12 @@ score:
     catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 12.8
     contract_governance: 23.5
     contract_quality: 21.3
-    developer_ergonomics: 11.9
+    developer_ergonomics: 17.9
     discoverability: 57.1
     operational_transparency: 35.7
   open_source:
@@ -241,8 +247,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

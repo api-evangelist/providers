@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.1
-  scored_at: '2026-11-28'
+  score: 6.3
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -101,6 +103,18 @@ common:
   title: ''
   type: CLI
   url: cli/zenbu-2-cli.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zenbu-labs/terminal-browser
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zenbu-labs/codex-acp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zenbu-labs/testingterm
 created: '2026-07-17'
 description: Zenbu is a Y Combinator (Spring 2026) developer-tools startup building a fully hackable desktop interface for managing AI coding agents. The macOS app is a customizable client for the "Pi" coding agent, letting developers run multiple agents in parallel across Git worktrees, review changes, and extend the app at runtime through plugins. Zenbu is built on Zenbu.js, the company's open-source TypeScript framework for building extensible ("hackable") applications, which handles plugin loading, cross-process state sync, RPC, and hot reloading. The framework and its scaffolding tooling are published to npm under the zenbu-labs organization. Zenbu does not currently expose a hosted HTTP/REST developer API; its developer surface is the client-side Zenbu.js framework, its plugin model, and its command-line scaffolders. Founded by Rob Pruzan (ex-Vercel Next.js core, co-author of React Scan).
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/zenbu-2.png
@@ -116,11 +130,11 @@ network: true
 overview: 'Zenbu 2 is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Developer Tools, AI Coding Agents, Framework, and SDK.
 
 
-  Zenbu 2''s developer surface includes documentation, quickstart, changelog, support, CLI, and 8 more developer resources.'
-random_paper: 19
+  Zenbu 2''s developer surface includes documentation, quickstart, changelog, support, CLI, and 11 more developer resources.'
+random_paper: 27
 score:
   band: emerging
-  composite: 14.2
+  composite: 13.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -129,9 +143,9 @@ score:
       mean: 15.1
       score: 0.0
       weight: 0.15
-    base: 16.45
+    base: 16.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.19
+    uncapped: 13.81
   coverage:
     artifact_dirs: 8
     catalog_earned: 27.0
@@ -139,12 +153,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 50.0
+    developer_ergonomics: 48.1
     discoverability: 58.3
     operational_transparency: 4.8
   previous_composite: 14.2
@@ -156,8 +170,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

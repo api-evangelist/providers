@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.0
-  scored_at: '2026-11-28'
+  score: 12.1
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Ethereum-compatible JSON-RPC 2.0 API served by SKALE Chains (per-chain RPC/WSS endpoints), plus SKALE Programmable Privacy methods (bite_getDecryptedTransactionData, bite_getCommitteesInfo).
@@ -135,6 +137,34 @@ common:
   title: ''
   type: Lifecycle
   url: https://raw.githubusercontent.com/api-evangelist/skale-labs/refs/heads/main/lifecycle/skale-labs-lifecycle.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/skalenetwork/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/skalenetwork/microsandbox-reef
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/skalenetwork/clawbits
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/skalenetwork/docs.skale.space
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/skalenetwork/agentpit-bench
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/skalenetwork/clawbits-openclaw-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/skalenetwork/pinata-skale-agent
 created: '2026-07-17'
 description: Skale Labs is the team behind SKALE, an Ethereum-compatible, zero-gas-fee blockchain network positioned as "the blockchain for a billion agents" with programmable privacy. SKALE runs application-specific L1 SKALE Chains on Base and Ethereum with instant finality and no user gas fees, and exposes an Ethereum JSON-RPC API plus first-party SDKs (BITE threshold-encryption, MPP machine payments), a SKALE CLI built for AI agents, a hosted documentation MCP server, and installable Agent Skills. It supports agentic commerce via the x402 payment protocol and ERC-8004 onchain identity, and native programmable privacy through threshold encryption (encrypted and conditional transactions, confidential tokens).
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/skale-labs.png
@@ -150,11 +180,11 @@ network: true
 overview: 'Skale Labs is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Blockchain, Web3, Smart Contracts, and Developer Tools.
 
 
-  Skale Labs'' developer surface includes documentation, API reference, getting-started guide, support, pricing, CLI, sandbox, and 14 more developer resources.'
-random_paper: 3
+  Skale Labs'' developer surface includes documentation, API reference, getting-started guide, support, pricing, CLI, sandbox, and 21 more developer resources.'
+random_paper: 11
 score:
   band: emerging
-  composite: 26.1
+  composite: 18.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -163,9 +193,9 @@ score:
       mean: 19.5
       score: 9.8
       weight: 0.15
-    base: 27.6
+    base: 19.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.15
+    uncapped: 18.34
   coverage:
     artifact_dirs: 17
     catalog_earned: 37.0
@@ -173,14 +203,14 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -7.8
   facets:
     access_clarity: 8.5
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 78.6
+    developer_ergonomics: 48.8
     discoverability: 71.7
-    operational_transparency: 19.0
+    operational_transparency: 4.8
   previous_composite: 26.1
   provenance:
     conformance: derived
@@ -192,9 +222,9 @@ score:
     regime: Payments
     regime_id: payments
     score: 9.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

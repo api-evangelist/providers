@@ -31,6 +31,11 @@ apis:
   slug: enginerebuildcost-co-uk-mcp-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/enginerebuildcost-co-uk/capabilities/enginerebuildcost-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/enginerebuildcost-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/enginerebuildcost-co-uk/agentic-access/enginerebuildcost-co-uk-agentic-access.yml
   title: ''
@@ -140,8 +145,8 @@ overview: 'Engine Rebuild Cost publishes 1 API contract, indexed on the [APIs.io
   The Engine Rebuild Cost catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Engine Rebuild Cost''s developer surface includes authentication and 18 more developer resources.'
-random_paper: 24
+  Engine Rebuild Cost''s developer surface includes authentication and 19 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 89

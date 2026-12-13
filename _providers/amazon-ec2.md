@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.4
-  scored_at: '2026-11-28'
+  score: 44.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 731
   human_in_the_loop: 42
@@ -1979,6 +1981,20 @@ apis:
   baseurl_source: declared
   description: The Ec2 Verified Access Group API from Amazon EC2 — 4 operation(s) for ec2 verified access group.
   name: Amazon EC2 Ec2 Verified Access Group API
+  phrasing_intents:
+  - id: CreateVerifiedAccessGroup
+    intent: Create a Verified Access group
+    question: How do I group Verified Access instances behind a common Verified Access policy?
+  - id: DeleteVerifiedAccessGroup
+    intent: Delete a Verified Access group
+    question: How do I remove a Verified Access group?
+  - id: DescribeVerifiedAccessGroups
+    intent: Describe Verified Access groups
+    question: Which Verified Access groups exist for an instance?
+  - id: ModifyVerifiedAccessGroup
+    intent: Modify a Verified Access group
+    question: How do I change the description of an existing Verified Access group?
+  phrasing_ops: 4
   slug: amazon-ec2-verified-access-group-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
@@ -3577,7 +3593,7 @@ plans:
 - name: Amazon EC2 Plans Pricing
   plan_count: 0
   slug: amazon-ec2-plans-pricing
-random_paper: 5
+random_paper: 17
 rate_limits:
 - limit_count: 6
   name: Amazon EC2 Rate Limits
@@ -3635,9 +3651,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 70.12
+    base: 70.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.55
+    uncapped: 73.63
   coverage:
     artifact_dirs: 46
     catalog_earned: 81.0
@@ -3650,7 +3666,7 @@ score:
     access_clarity: 66.0
     contract_governance: 31.8
     contract_quality: 82.2
-    developer_ergonomics: 79.8
+    developer_ergonomics: 80.2
     discoverability: 91.7
     operational_transparency: 57.1
   jurisdiction:
@@ -3665,8 +3681,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 99.2
-      total: 125
+      marker_coverage: 100.0
+      total: 124
     mcp: first-party
   regulatory:
     applies: true
@@ -3674,8 +3690,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

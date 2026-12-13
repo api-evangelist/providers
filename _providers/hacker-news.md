@@ -11,18 +11,20 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: na
@@ -32,16 +34,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.6
-  scored_at: '2026-11-28'
+  score: 39.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -111,7 +114,7 @@ apis:
     question: What karma and submission history does a HN user have?
   phrasing_ops: 1
   slug: hacker-news-users-api
-artifact_total: 15
+artifact_total: 18
 collections:
 - collection_type: open
   name: Hacker News Items API
@@ -129,6 +132,75 @@ collections:
   name: Hacker News API
   slug: open-hacker-news
 common:
+- group: design
+  href: https://artifacts.apis.io/hacker-news/lifecycle/hacker-news-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/hacker-news-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/hacker-news/rules/hacker-news-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hacker-news-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hacker-news/json-ld/hacker-news-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/hacker-news-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/hacker-news/vocabulary/hacker-news-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/hacker-news-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/hacker-news/data-model/hacker-news-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/hacker-news-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/hacker-news/conformance/hacker-news-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/hacker-news-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/hacker-news/overlays/hacker-news-items-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/hacker-news-items-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/hacker-news/well-known/hacker-news-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/hacker-news-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/hacker-news/hosts/hacker-news-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hacker-news-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/hacker-news/integrations/hacker-news-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/hacker-news-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/hacker-news/vendors/hacker-news-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/hacker-news-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/hacker-news/packages/hacker-news-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/hacker-news-packages.yml
+- group: build
+  href: https://artifacts.apis.io/hacker-news/packages/hacker-news-packages.yml
+  title: ''
+  type: Packages
+  url: packages/hacker-news-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.ycombinator.com/press
 - group: other
   href: https://artifacts.apis.io/hacker-news/capabilities/hacker-news-capability-edges.yml
   title: ''
@@ -191,6 +263,10 @@ common:
   title: ''
   type: RSS
   url: https://news.ycombinator.com/rss
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.ycombinator.com/blog
 - group: operate
   title: ''
   type: Forums
@@ -203,8 +279,30 @@ common:
   title: ''
   type: About
   url: https://www.ycombinator.com/
+coverage:
+  checked: '2026-12-09'
+  detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found on any discovered host.
+  evidence:
+  - status: 404
+    url: https://api.ycombinator.com/openapi.json
+  - status: 404
+    url: https://api.ycombinator.com/openapi.yaml
+  - status: 404
+    url: https://api.ycombinator.com/v1/openapi.json
+  - status: 301
+    url: https://api.ycombinator.com/api-docs
+  - status: 404
+    url: https://api.firebaseio.com/openapi.json
+  - status: 401
+    url: https://hacker-news.firebaseio.com/openapi.json
+  - status: 404
+    url: https://news.ycombinator.com/openapi.json
+  - status: 404
+    url: https://www.ycombinator.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-03-24'
-description: Hacker News is Y Combinator's technology news aggregation and discussion platform. It exposes a public, read-only Firebase-backed API that gives developers real-time access to stories, comments, jobs, polls, and user profiles across the full HN dataset.
+description: Hacker News, operated by Y Combinator, is a leading technology news aggregation and discussion platform where developers, entrepreneurs, and tech enthusiasts share and discuss the latest developments in software, hardware, and startups. The public, read‑only API provides real‑time access to stories, comments, jobs, polls, and user profiles, enabling developers to build applications that surface Hacker News content, analyze trends, or integrate community discussions into their services. It is built on a Firebase backend and offers a simple, stable endpoint for retrieving the full HN dataset without authentication.
 finops:
 - has_sources: false
   method: generated
@@ -214,18 +312,30 @@ finops:
   slug: hacker-news-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/hacker-news.png
+json_schemas:
+- name: Item
+  property_count: 15
+  slug: hacker-news-item
+- name: User
+  property_count: 6
+  slug: hacker-news-user
+jsonld:
+- class_count: 2
+  name: Hacker News Context
+  property_count: 20
+  slug: hacker-news-context
 layout: provider
 modified: '2026-05-19'
 name: Hacker News
 nav: Providers
 network: true
-overview: 'Hacker News publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Items API, Lists API, Live API, and 1 more. Tagged areas include Developer Community, Technology News, and Y Combinator.
+overview: 'Hacker News publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Items API, Lists API, Live API, and 1 more. Tagged areas include Developer Community, Technology News, Y Combinator, News Aggregator, and Community Discussion.
 
 
-  The Hacker News catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Hacker News catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Hacker News'' developer surface includes documentation, developer portal, and 15 more developer resources.'
+  Hacker News'' developer surface includes documentation, developer portal, engineering blog, and 29 more developer resources.'
 plans:
 - name: Hacker News Plans Pricing
   plan_count: 3
@@ -250,50 +360,52 @@ rules:
   slug: hacker-news-rules
 score:
   band: thin
-  composite: 28.3
+  composite: 36.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.79
+      contribution: 0.83
       facet: regulatory
       mean: 15.1
-      score: 9.8
+      score: 20.6
       weight: 0.15
-    base: 29.08
+    base: 35.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.28
+    uncapped: 36.25
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 42.5
+    artifact_dirs: 29
+    catalog_earned: 62.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 72.5
+    catalog_gap: 52.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.0
   facets:
     access_clarity: 14.9
-    contract_governance: 13.6
-    contract_quality: 47.3
-    developer_ergonomics: 23.8
-    discoverability: 57.1
+    contract_governance: 22.0
+    contract_quality: 57.3
+    developer_ergonomics: 32.6
+    discoverability: 67.9
     operational_transparency: 16.7
   previous_composite: 28.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 20.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -309,5 +421,8 @@ tags:
 - Developer Community
 - Technology News
 - Y Combinator
+- News Aggregator
+- Community Discussion
+- Startup Ecosystem
 website: https://news.ycombinator.com/
 ---

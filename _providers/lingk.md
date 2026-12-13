@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 19.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://www.lingkapis.com/v1
@@ -176,7 +178,7 @@ overview: 'Lingk is listed with 1 API on the [APIs.io](https://apis.io/) network
 
 
   Lingk''s developer surface includes documentation and 18 more developer resources.'
-random_paper: 13
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -201,9 +203,9 @@ score:
       mean: 15.1
       score: 11.8
       weight: 0.15
-    base: 24.21
+    base: 24.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.72
+    uncapped: 23.68
   coverage:
     artifact_dirs: 23
     catalog_earned: 56.8
@@ -216,7 +218,7 @@ score:
     access_clarity: 31.9
     contract_governance: 22.0
     contract_quality: 23.9
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 73.2
     operational_transparency: 0.0
   previous_composite: 23.7
@@ -234,8 +236,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.8
-  scored_at: '2026-11-28'
+  score: 44.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -55,50 +57,208 @@ apis:
   baseurl_source: declared
   description: Balance, usage and capability endpoints. Free — do not consume credits.
   name: searlo-tech Account API
+  phrasing_intents:
+  - id: getCreditsBalance
+    intent: Check the account's credit balance
+    question: How many credits does my account have left?
+  - id: getCreditBalance
+    intent: Get the credit balance with expiry details
+    question: When do my credits expire?
+  - id: getSearchCountries
+    intent: List countries the AI answer endpoints accept
+    question: Which countries can I set as the results country for AI answers?
+  - id: getSearchStates
+    intent: List US states with Google location tokens
+    question: What Google location tokens exist for US states?
+  - id: getSearchCapabilities
+    intent: List every endpoint this API serves
+    question: Which endpoints does this API deployment serve, and at what price?
+  - id: getSearchAnalytics
+    intent: Get search history and usage analytics
+    question: How much have I used the API this month?
+  - id: getCreditTransactions
+    intent: List credit transaction history
+    question: Where did my credits come from and go?
+  phrasing_ops: 7
   slug: searlo-tech-account-api
 - baseURL: https://api.searlo.tech/api/v1
   baseurl_source: declared
   description: Answers and citations from ChatGPT, Microsoft Copilot and Gemini, as their users see them.
   name: searlo-tech AI Answers API
+  phrasing_intents:
+  - id: getSearchAiByEngine
+    intent: Get an AI answer from a search engine
+    question: Can I get a live answer from ChatGPT, Copilot or Gemini through Searlo?
+  phrasing_ops: 1
   slug: searlo-tech-ai-answers-api
 - baseURL: https://api.searlo.tech/api/v1
   baseurl_source: declared
   description: Queue work and collect it later, by polling or webhook.
   name: searlo-tech Async API
+  phrasing_intents:
+  - id: postAsyncTask
+    intent: Queue a search task
+    question: How do I queue a search task without holding a connection open?
+  - id: postAsyncTaskBatch
+    intent: Queue many tasks at once
+    question: Can I queue up to 500 tasks in a single request?
+  - id: getAsyncTaskByTaskId
+    intent: Get a queued task's result
+    question: How do I fetch the result of a task I queued earlier?
+  - id: getAsyncStatus
+    intent: Check the queue depth
+    question: How many tasks are waiting in my queue right now?
+  - id: deleteAsyncQueue
+    intent: Cancel every queued task
+    question: Can I cancel all my queued tasks and get the credits back?
+  phrasing_ops: 5
   slug: searlo-tech-async-api
 - baseURL: https://api.searlo.tech/api/v1
   baseurl_source: declared
   description: 'CURRENTLY UNAVAILABLE (coming soon): these endpoints return 403 FEATURE_NOT_AVAILABLE (not retryable, not charged) until their keyword data source is re-enabled. Domain-level SEO reports — keyword foo'
   name: searlo-tech Domain API
+  phrasing_intents:
+  - id: getDomainKeywords
+    intent: Get a domain's keyword footprint
+    question: Which keywords is my domain showing up for in Google Ads?
+  - id: getDomainTopPages
+    intent: List the pages that rank for a domain
+    question: Which pages on my domain actually rank in Google?
+  - id: getDomainCompetitors
+    intent: Find domains that rank with a domain
+    question: Who are the domains that share SERP positions with mine?
+  - id: getDomainGaps
+    intent: Find keywords a domain is missing
+    question: What keywords are my competitors ranking for that I'm not?
+  - id: postDomainGaps
+    intent: Find keyword gaps with a JSON body
+    question: Can I send the target and competitor domains in a JSON body for keyword gaps?
+  - id: getDomainOverview
+    intent: Get a domain's keyword footprint and topics
+    question: What keywords is this domain ranking for?
+  phrasing_ops: 6
   slug: searlo-tech-domain-api
 - baseURL: https://api.searlo.tech/api/v1
   baseurl_source: declared
   description: Where a domain ranks for a keyword, from a live SERP read, with stored history.
   name: searlo-tech Rankings API
+  phrasing_intents:
+  - id: postRankingsCheck
+    intent: Check where a domain ranks for a keyword
+    question: Where does my domain rank for a given keyword?
+  - id: postRankingsBatch
+    intent: Check rankings for several keywords at once
+    question: Can I run rank checks for many keywords in one request?
+  - id: getRankingsHistory
+    intent: List a domain's stored rank checks
+    question: What rank checks have I run for a domain?
+  phrasing_ops: 3
   slug: searlo-tech-rankings-api
 - baseURL: https://api.searlo.tech/api/v1
   baseurl_source: declared
   description: Query endpoints. Each successful call deducts credits per the pricing page.
   name: searlo-tech Search API
+  phrasing_intents:
+  - id: getSearchWeb
+    intent: Search the web for a query
+    question: How do I get Google-style web results for a keyword?
+  - id: getSearchImages
+    intent: Search images for a keyword
+    question: How do I find images for a keyword?
+  - id: getSearchNews
+    intent: Search news articles for a keyword
+    question: How do I find news articles about a topic?
+  - id: getSearchVideos
+    intent: Search videos for a keyword
+    question: How do I find videos for a keyword?
+  - id: getSearchSite
+    intent: Search one website for a keyword
+    question: How do I search a single website for a keyword?
+  - id: getSearchAdvanced
+    intent: Search with dork-style operators
+    question: 'How do I search with advanced operators like site: or filetype:?'
+  - id: postSearchAdvanced
+    intent: Run an advanced search with dork-style operators
+    question: Can I search only within a site or file type with advanced dork operators?
+  - id: getCustomsearchV1
+    intent: Drop-in for Google Custom Search JSON
+    question: Is there a drop-in replacement for Google Custom Search JSON?
+  phrasing_ops: 20
   slug: searlo-tech-search-api
 - baseURL: https://api.searlo.tech/api/v1
   baseurl_source: declared
   description: 'The full Google results page: ads, People Also Ask, related searches, knowledge graph and AI Overview, 3 credits per page. From 2026-11-01, a request whose AI Overview had to be completed by rendering'
   name: searlo-tech SERP API
+  phrasing_intents:
+  - id: getSerp
+    intent: Get the full Google results page with ads and AI Overview
+    question: How do I get the whole Google results page with ads, People Also Ask and the AI Overview?
+  - id: getSerpHtml
+    intent: Get the raw Google results page HTML
+    question: Can I get the Google results page exactly as Google sent it, without any extraction?
+  - id: postSerpBatch
+    intent: Run a batch of full SERPs for many keywords
+    question: Can I get full Google SERP results for up to 20 keywords in one request?
+  - id: getSerpFeatures
+    intent: Check which SERP features a query shows
+    question: Which SERP features appear on a Google results page for a given query?
+  - id: getSearchNewsSerp
+    intent: Get the Google News results page
+    question: How do I get the Google News tab results page?
+  phrasing_ops: 5
   slug: searlo-tech-serp-api
 - baseURL: https://api.searlo.tech/api/v1
   baseurl_source: declared
   conformant_ops: 1
   description: Email verification and the MCP server descriptor.
   name: searlo-tech Tools API
+  phrasing_intents:
+  - id: postEmailVerifierVerify
+    intent: Verify an email address
+    question: Is this email address valid and deliverable?
+  - id: getMcpInfo
+    intent: Describe the MCP server
+    question: What tools does the MCP server expose?
+  phrasing_ops: 2
   slug: searlo-tech-tools-api
 - baseURL: https://api.searlo.tech/api/v1
   baseurl_source: declared
   description: Retrieval. Search finds the pages; these read them — scrape one, map a site, crawl it, or extract structured records. A fetched page costs 1 credit; from 2026-11-01, a page that had to be rendered (re
   name: searlo-tech Web Data API
+  phrasing_intents:
+  - id: postScrape
+    intent: Scrape a single page
+    question: How do I get the text, links and images from one web page?
+  - id: postMap
+    intent: List a site's URLs
+    question: What pages exist on a website before I crawl it?
+  - id: postScrapeBatch
+    intent: Scrape many pages in one job
+    question: How do I scrape a long list of URLs at once?
+  - id: postCrawl
+    intent: Start a site crawl
+    question: How do I crawl a whole website?
+  - id: getCrawl
+    intent: List my crawls
+    question: Which site crawls have I run?
+  - id: getCrawlByJobId
+    intent: Check a crawl's status
+    question: How many pages has my crawl fetched so far?
+  - id: deleteCrawlByJobId
+    intent: Cancel a crawl
+    question: Can I stop a crawl I no longer want?
+  - id: getCrawlByJobIdResults
+    intent: Get a crawl's results
+    question: What pages did my crawl fetch?
+  phrasing_ops: 10
   slug: searlo-tech-web-data-api
-artifact_total: 27
+artifact_total: 26
 common:
+- group: other
+  href: https://artifacts.apis.io/searlo-tech/capabilities/searlo-tech-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/searlo-tech-capability-edges.yml
 - group: docs
   title: ''
   type: APIReference
@@ -285,7 +445,7 @@ overview: 'searlo-tech publishes 1 API contract, indexed on the [APIs.io](https:
   The searlo-tech catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  searlo-tech''s developer surface includes API reference, authentication, changelog, getting-started guide, documentation, pricing, engineering blog, and 23 more developer resources.'
+  searlo-tech''s developer surface includes API reference, authentication, changelog, getting-started guide, documentation, pricing, engineering blog, and 24 more developer resources.'
 plans:
 - name: searlo-tech Plans Pricing
   plan_count: 0
@@ -308,21 +468,16 @@ rules:
     info: 1
     warn: 3
   slug: searlo-tech-rules
-scopes:
-- name: searlo-tech Scopes
-  scope_count: 0
-  slug: searlo-tech-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 51.6
+  composite: 50.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 1.97
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 28.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -330,22 +485,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.96
+    base: 48.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.58
+    uncapped: 50.01
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 40
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
     contract_quality: 69.3
-    developer_ergonomics: 42.9
+    developer_ergonomics: 41.9
     discoverability: 66.7
     operational_transparency: 50.0
   needs_work:
@@ -369,9 +524,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 28.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 46.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -61,24 +63,56 @@ apis:
   baseurl_source: declared
   description: What the browser SDK calls.
   name: tracetail-io Identification API
+  phrasing_intents:
+  - id: identify
+    intent: Register a visitor identification
+    question: How do I send a visitor fingerprint to TraceTail for identification?
+  - id: identifyDetailed
+    intent: Register an identification with risk assessment
+    question: Can I send a visitor ID along with the risk assessment?
+  phrasing_ops: 2
   slug: tracetail-io-identification-api
 - baseURL: https://tracetail.io
   baseurl_source: declared
   description: What a customer's backend calls to verify identifications, with a secret server key.
   name: tracetail-io Server API
+  phrasing_intents:
+  - id: getIdentification
+    intent: Look up a visitor identification request
+    question: How do I verify a visitor ID a browser sent me?
+  - id: getVisitor
+    intent: Look up a visitor
+    question: When did my account first and last see a visitor?
+  phrasing_ops: 2
   slug: tracetail-io-server-api-api
 - baseURL: https://tracetail.io
   baseurl_source: declared
   conformant_ops: 2
   description: Health and first-party proxy checks.
   name: tracetail-io Service API
+  phrasing_intents:
+  - id: getProxyStatus
+    intent: Check whether a first-party proxy is accepted
+    question: Is my first-party proxy secret accepted by TraceTail?
+  - id: getHealth
+    intent: Check the API health
+    question: Is the TraceTail API up?
+  phrasing_ops: 2
   slug: tracetail-io-service-api
 - baseURL: https://tracetail.io
   baseurl_source: declared
   description: 'How an AI agent gets API keys for the person it works for: a link they open to sign in and add a card or continue without a card.'
   name: tracetail-io Setup links API
+  phrasing_intents:
+  - id: createSetupLink
+    intent: Create a setup link for a person
+    question: How do I give someone a link to set up API keys for my domains?
+  - id: checkSetupLink
+    intent: Check a setup link
+    question: Has the person finished setting up their API keys?
+  phrasing_ops: 2
   slug: tracetail-io-setup-links-api
-artifact_total: 24
+artifact_total: 23
 common:
 - group: agent
   href: https://artifacts.apis.io/tracetail-io/agentic-access/tracetail-io-agentic-access.yml
@@ -247,6 +281,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/tracetail-io-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://tracetail.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://tracetail.io/.well-known/skills/index.json
 created: '2026-10-31'
 description: TraceTail provides a browser fingerprinting API that identifies returning visitors without cookies or local storage. It turns over 40 browser signals into a stable visitor ID that remains consistent across normal and incognito windows. The service offers 1,000 free requests each month, enabling developers to recognize users reliably while respecting privacy.
 finops:
@@ -303,12 +345,12 @@ overview: 'tracetail-io publishes 1 API contract, indexed on the [APIs.io](https
   The tracetail-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  tracetail-io''s developer surface includes authentication, documentation, pricing, engineering blog, signup flow, and 30 more developer resources.'
+  tracetail-io''s developer surface includes authentication, documentation, pricing, engineering blog, signup flow, and 32 more developer resources.'
 plans:
 - name: tracetail-io Plans Pricing
   plan_count: 2
   slug: tracetail-io-plans-pricing
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 2
   name: tracetail-io Rate Limits
@@ -326,21 +368,16 @@ rules:
     info: 3
     warn: 1
   slug: tracetail-io-rules
-scopes:
-- name: tracetail-io Scopes
-  scope_count: 0
-  slug: tracetail-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 57.6
+  composite: 55.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -348,22 +385,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.53
+    base: 54.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.59
+    uncapped: 55.94
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 73.8
     catalog_earned_first_party: 16.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
     contract_quality: 73.6
-    developer_ergonomics: 37.4
+    developer_ergonomics: 36.5
     discoverability: 76.7
     operational_transparency: 42.9
   needs_work:
@@ -388,9 +425,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-28'
+  score: 23.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 0
@@ -59,6 +61,11 @@ apis:
   slug: colossal-com-website-wordpress-rest
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/colossal-biosciences/capabilities/colossal-biosciences-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/colossal-biosciences-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/colossal-biosciences/overlays/colossal-biosciences-content-overlay.yaml
   title: ''
@@ -211,11 +218,11 @@ network: true
 overview: 'Colossal Biosciences is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Genomics, Life Sciences, and Conservation.
 
 
-  Colossal Biosciences'' developer surface includes authentication, engineering blog, signup flow, and 27 more developer resources.'
-random_paper: 14
+  Colossal Biosciences'' developer surface includes authentication, engineering blog, signup flow, and 28 more developer resources.'
+random_paper: 24
 score:
   band: emerging
-  composite: 22.4
+  composite: 22.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -224,22 +231,22 @@ score:
       mean: 12.1
       score: 14.8
       weight: 0.15
-    base: 21.97
+    base: 21.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.38
+    uncapped: 22.26
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 42.6
     contract_governance: 4.5
     contract_quality: 2.0
-    developer_ergonomics: 25.6
+    developer_ergonomics: 25.0
     discoverability: 66.7
     operational_transparency: 4.8
   previous_composite: 22.4
@@ -259,8 +266,8 @@ score:
     regime: Health
     regime_id: health
     score: 14.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

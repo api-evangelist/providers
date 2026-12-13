@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,23 +32,59 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-28'
-api_count: 1
+  score: 16.9
+  scored_at: '2026-12-12'
+api_count: 8
 apis:
 - description: Develop lightweight in-game applications using simple HTML and JavaScript, ensuring ease of use and quick deployment.
   name: Overwolf API
   slug: overwolf-api
-artifact_total: 5
+- baseURL: https://api.curseforge.com
+  baseurl_source: declared
+  description: The Categories API from Curse — 1 operation(s) for categories. Part of the CurseForge API (api.curseforge.com).
+  name: Overwolf Categories API
+  slug: overwolf-categories-api
+- baseURL: https://api.curseforge.com
+  baseurl_source: declared
+  description: The Files API from Curse — 7 operation(s) for files. Part of the CurseForge API (api.curseforge.com).
+  name: Overwolf Files API
+  slug: overwolf-files-api
+- baseURL: https://api.curseforge.com
+  baseurl_source: declared
+  description: The Games API from Curse — 6 operation(s) for games. Part of the CurseForge API (api.curseforge.com).
+  name: Overwolf Games API
+  slug: overwolf-games-api
+- baseURL: https://api.curseforge.com
+  baseurl_source: declared
+  description: The Minecraft API from Curse — 4 operation(s) for minecraft. Part of the CurseForge API (api.curseforge.com).
+  name: Overwolf Minecraft API
+  slug: overwolf-minecraft-api
+- baseURL: https://api.curseforge.com
+  baseurl_source: declared
+  description: The Mods API from Curse — 19 operation(s) for mods. Part of the CurseForge API (api.curseforge.com).
+  name: Overwolf Mods API
+  slug: overwolf-mods-api
+- baseURL: https://api.curseforge.com
+  baseurl_source: declared
+  description: The Subscriptions API from Curse — 5 operation(s) for subscriptions. Part of the CurseForge API (api.curseforge.com).
+  name: Overwolf Subscriptions API
+  slug: overwolf-subscriptions-api
+- baseURL: https://api.curseforge.com
+  baseurl_source: declared
+  description: The UserMods API from Curse — 2 operation(s) for usermods. Part of the CurseForge API (api.curseforge.com).
+  name: Overwolf User Mods API
+  slug: overwolf-usermods-api
+artifact_total: 12
 common:
 - group: commercial
   href: https://artifacts.apis.io/overwolf/plans/overwolf-plans-pricing.yml
@@ -114,6 +151,22 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/overwolf-privacy-policy.yml
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://console.curseforge.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.curseforge.com/rest-api/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.curseforge.com/rest-api/
+- group: company
+  title: ''
+  type: Blog
+  url: https://blog.curseforge.com/
 created: '2025-02-08'
 description: Overwolf enables developers to build lightweight in-game applications and overlays using HTML and JavaScript. The platform provides APIs for game events, game data, and in-game overlay functionality.
 finops:
@@ -130,22 +183,22 @@ modified: '2026-04-28'
 name: Overwolf
 nav: Providers
 network: true
-overview: 'Overwolf is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Gaming, In-Game Apps, and Overlays.
+overview: 'Overwolf is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including Categories API, Files API, Games API, and 5 more. Tagged areas include Gaming, In-Game Apps, Overlays, Mods, and Minecraft.
 
 
-  Overwolf''s developer surface includes developer portal, documentation, signup flow, engineering blog, support, and 10 more developer resources.'
+  Overwolf''s developer surface includes developer portal, documentation, signup flow, engineering blog, support, API reference, and 13 more developer resources.'
 plans:
 - name: Overwolf Plans Pricing
   plan_count: 3
   slug: overwolf-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: Overwolf Rate Limits
   slug: overwolf-rate-limits
 score:
-  band: emerging
-  composite: 17.9
+  band: thin
+  composite: 32.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -154,39 +207,49 @@ score:
       mean: 15.1
       score: 3.9
       weight: 0.15
-    base: 19.54
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.86
+    uncapped: 32.93
   coverage:
-    artifact_dirs: 10
-    catalog_earned: 28.0
+    artifact_dirs: 11
+    catalog_earned: 36.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 87.0
+    catalog_gap: 79.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 15.0
   facets:
     access_clarity: 29.8
     contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 40.5
-    discoverability: 39.3
+    contract_quality: 58.2
+    developer_ergonomics: 39.5
+    discoverability: 53.6
     operational_transparency: 11.9
   previous_composite: 17.9
-  provenance: null
+  provenance:
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 7
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 3.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/overwolf/overwolf-2026-06-20T191241.png
 security:
 - kind: domain-security
@@ -198,5 +261,10 @@ tags:
 - Gaming
 - In-Game Apps
 - Overlays
+- Mods
+- Minecraft
+- Game Content
+- Developer Platform
+- Catalog
 website: https://www.overwolf.com/
 ---

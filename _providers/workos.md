@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.2
-  scored_at: '2026-11-28'
+  score: 56.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 96
   human_in_the_loop: 5
@@ -61,206 +63,702 @@ apis:
   baseurl_source: declared
   description: Endpoints for the Admin Portal API.
   name: WorkOS Admin Portal API
+  phrasing_intents:
+  - id: PortalSessionsController_create
+    intent: Generate an Admin Portal link
+    question: How do I give an admin a link to set up SSO in the Admin Portal?
+  phrasing_ops: 1
   slug: workos-admin-portal-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Manage API keys for environments.
   name: WorkOS API Keys API
+  phrasing_intents:
+  - id: ApiKeysController_validateApiKey
+    intent: Validate an API key value
+    question: How do I check whether an API key value is valid?
+  - id: ApiKeysController_delete
+    intent: Delete an API key
+    question: How do I permanently revoke an API key?
+  - id: UserApiKeysController_list
+    intent: List API keys owned by a user
+    question: Which API keys does a particular user own?
+  - id: UserApiKeysController_create
+    intent: Create an API key for a user
+    question: How do I generate a new API key for a user?
+  phrasing_ops: 4
   slug: workos-api-keys-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Manage client secrets for Connect Applications.
   name: WorkOS Application.client Secrets API
+  phrasing_intents:
+  - id: ApplicationCredentialsController_list
+    intent: List a Connect app's client secrets
+    question: Which client secrets have been issued for my Connect application?
+  - id: ApplicationCredentialsController_create
+    intent: Create a client secret for a Connect app
+    question: How do I generate a new client secret for my Connect application?
+  - id: ApplicationCredentialsController_delete
+    intent: Revoke a Connect client secret
+    question: How do I revoke a leaked client secret for my Connect app?
+  phrasing_ops: 3
   slug: workos-application-client-secrets-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Manage Connect Applications.
   name: WorkOS Applications API
+  phrasing_intents:
+  - id: ApplicationsController_list
+    intent: List Connect applications
+    question: Which OAuth and M2M applications exist in my organization?
+  - id: ApplicationsController_create
+    intent: Create a Connect application
+    question: How do I create an OAuth application for my SaaS?
+  - id: ApplicationsController_find
+    intent: Get a Connect application
+    question: What redirect URIs and scopes does a specific Connect application have?
+  - id: ApplicationsController_update
+    intent: Update a Connect application
+    question: How do I change the redirect URIs of an OAuth application?
+  - id: ApplicationsController_delete
+    intent: Delete a Connect application
+    question: How do I remove a Connect application I no longer use?
+  phrasing_ops: 5
   slug: workos-applications-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Create and query audit log events.
   name: WorkOS Audit Logs API
+  phrasing_intents:
+  - id: AuditLogValidatorsController_list
+    intent: List audit log actions
+    question: Which actions are audited in my environment?
+  - id: AuditLogValidatorVersionsController_create
+    intent: Create an audit log schema
+    question: How do I validate incoming audit events for a new action?
+  - id: AuditLogValidatorVersionsController_schemas
+    intent: List schemas for an audit action
+    question: What schema is used to validate events for a given audit action?
+  - id: AuditLogEventsController_create
+    intent: Record an audit log event
+    question: How do I record a login or change as an audit event?
+  - id: AuditLogExportsController_exports
+    intent: Export audit log events
+    question: How do I export audit logs for a date range?
+  - id: AuditLogExportsController_export
+    intent: Get an audit log export
+    question: Where do I download an audit log export?
+  - id: AuditLogsRetentionController_auditLogsRetention
+    intent: Get audit log retention
+    question: How long are audit log events kept?
+  - id: AuditLogsRetentionController_updateAuditLogsRetention
+    intent: Set audit log retention
+    question: How long should audit log events be retained?
+  phrasing_ops: 8
   slug: workos-audit-logs-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Authorization and access control.
   name: WorkOS Authorization API
+  phrasing_intents:
+  - id: AuthorizationController_check
+    intent: Check whether a user has a permission
+    question: Can I check if a user has a given permission on a resource?
+  - id: AuthorizationController_listResourcesForMembership
+    intent: List resources a membership can access
+    question: What projects can a user access in a workspace?
+  - id: AuthorizationController_listEffectivePermissions
+    intent: List a membership's effective permissions on a resource
+    question: What permissions does a membership have on a resource, including inherited ones?
+  - id: AuthorizationController_listEffectivePermissionsByExternalId
+    intent: List effective permissions on a resource
+    question: Which permissions does a membership have on a resource, including inherited ones?
+  - id: AuthorizationRoleAssignmentsController_listRoleAssignments
+    intent: List role assignments for a membership
+    question: Which roles have been assigned to a user across the organization?
+  - id: AuthorizationRoleAssignmentsController_assignRole
+    intent: Assign a role to a membership on a resource
+    question: How do I give a user a role on a specific resource?
+  - id: AuthorizationRoleAssignmentsController_removeRoleByCriteria
+    intent: Remove a role assignment by role slug and resource
+    question: How do I revoke a role from a membership on a specific resource?
+  - id: AuthorizationRoleAssignmentsController_removeRoleById
+    intent: Remove a role assignment by ID
+    question: How do I remove a specific role assignment by its ID?
+  phrasing_ops: 34
   slug: workos-authorization-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Manage SSO connections.
   name: WorkOS Connections API
+  phrasing_intents:
+  - id: ConnectionsController_list
+    intent: List SSO connections
+    question: Which SSO connections have I set up?
+  - id: ConnectionsController_find
+    intent: Get an SSO connection
+    question: What are the details of one SSO connection?
+  - id: ConnectionsController_delete
+    intent: Delete an SSO connection
+    question: Can I permanently delete an SSO connection?
+  phrasing_ops: 3
   slug: workos-connections-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Manage directories.
   name: WorkOS Directories API
+  phrasing_intents:
+  - id: DirectoriesController_list
+    intent: List directories
+    question: Which directories are set up in my organization?
+  - id: DirectoriesController_find
+    intent: Get a directory
+    question: What are the details of one directory?
+  - id: DirectoriesController_deleteDirectory
+    intent: Delete a directory
+    question: How do I permanently delete a directory?
+  phrasing_ops: 3
   slug: workos-directories-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Manage directory groups.
   name: WorkOS Directory Groups API
+  phrasing_intents:
+  - id: DirectoryGroupsController_list
+    intent: List directory groups
+    question: Which groups exist in a directory?
+  - id: DirectoryGroupsController_find
+    intent: Get a directory group
+    question: What are the details of one directory group?
+  phrasing_ops: 2
   slug: workos-directory-groups-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Manage directory users.
   name: WorkOS Directory Users API
+  phrasing_intents:
+  - id: DirectoryUsersController_list
+    intent: List users in a directory
+    question: Which users exist in a WorkOS directory?
+  - id: DirectoryUsersController_find
+    intent: Get a directory user
+    question: What are the details of one directory user?
+  phrasing_ops: 2
   slug: workos-directory-users-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Query events and event streams.
   name: WorkOS Events API
+  phrasing_intents:
+  - id: EventsController_list
+    intent: List directory sync events
+    question: Which directory sync events have been fired in my tenant?
+  phrasing_ops: 1
   slug: workos-events-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Manage feature flags.
   name: WorkOS Feature Flags API
+  phrasing_intents:
+  - id: FeatureFlagsController_list
+    intent: List feature flags
+    question: Which feature flags are currently enabled in my environment?
+  - id: FeatureFlagsController_findBySlug
+    intent: Get a feature flag by slug
+    question: How do I check the status of one feature flag?
+  - id: FeatureFlagsController_disableFlag
+    intent: Disable a feature flag
+    question: How do I turn off a feature flag in production?
+  - id: FeatureFlagsController_enableFlag
+    intent: Enable a feature flag
+    question: How do I turn a feature flag back on?
+  phrasing_ops: 4
   slug: workos-feature-flags-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Manage feature flag targets.
   name: WorkOS Feature Flags.targets API
+  phrasing_intents:
+  - id: FlagTargetsController_createTarget
+    intent: Enable a feature flag for a user or org
+    question: How do I turn on a feature flag for one user or organization?
+  - id: FlagTargetsController_deleteTarget
+    intent: Remove a user or org from a feature flag
+    question: How do I stop a feature flag from applying to one user or organization?
+  phrasing_ops: 2
   slug: workos-feature-flags-targets-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Organize and manage user groups within organizations.
   name: WorkOS Groups API
+  phrasing_intents:
+  - id: GroupsController_create
+    intent: Create a group
+    question: How do I create a group for a set of users?
+  - id: GroupsController_list
+    intent: List groups in an organization
+    question: Which groups exist in my organization?
+  - id: GroupsController_get
+    intent: Get a group
+    question: What are the details of one group?
+  - id: GroupsController_update
+    intent: Update a group
+    question: Can I rename an existing group?
+  - id: GroupsController_delete
+    intent: Delete a group
+    question: How do I delete a group?
+  - id: GroupMembershipsController_addMember
+    intent: Add a member to a group
+    question: How do I add a user to a group?
+  - id: GroupMembershipsController_listMembers
+    intent: List members of a group
+    question: Who belongs to a particular group?
+  - id: GroupMembershipsController_removeMember
+    intent: Remove a member from a group
+    question: How do I take a user out of a group?
+  phrasing_ops: 8
   slug: workos-groups-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Multi-factor authentication factor management.
   name: WorkOS Multi Factor Auth API
+  phrasing_intents:
+  - id: AuthenticationFactorsController_create
+    intent: Enroll an authentication factor
+    question: How do I enroll a user's phone number for SMS two-factor?
+  - id: AuthenticationFactorsController_get
+    intent: Get an authentication factor
+    question: What type and status does a given authentication factor have?
+  - id: AuthenticationFactorsController_delete
+    intent: Delete an authentication factor
+    question: How do I permanently remove a user's authentication factor?
+  - id: AuthenticationFactorsController_challenge
+    intent: Challenge an authentication factor
+    question: How do I send a verification code to a user's enrolled factor?
+  phrasing_ops: 4
   slug: workos-multi-factor-auth-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Multi-factor authentication challenge verification.
   name: WorkOS Multi Factor Auth.challenges API
+  phrasing_intents:
+  - id: AuthenticationChallengesController_verify
+    intent: Verify an authentication challenge
+    question: How do I confirm the one-time code a user typed in for MFA?
+  phrasing_ops: 1
   slug: workos-multi-factor-auth-challenges-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Manage organization domains.
   name: WorkOS Organization Domains API
+  phrasing_intents:
+  - id: OrganizationDomainsController_create
+    intent: Add a domain to an organization
+    question: How do I add a company domain to an organization?
+  - id: OrganizationDomainsController_get
+    intent: Get an organization domain
+    question: What are the details of an organization domain?
+  - id: OrganizationDomainsController_delete
+    intent: Delete an organization domain
+    question: How do I remove a domain from an organization?
+  - id: OrganizationDomainsController_verify
+    intent: Verify an organization domain
+    question: How do I verify a domain an organization owns?
+  phrasing_ops: 4
   slug: workos-organization-domains-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Manage organization-scoped API keys.
   name: WorkOS Organizations.api Keys API
+  phrasing_intents:
+  - id: OrganizationApiKeysController_list
+    intent: List an organization's API keys
+    question: Which API keys exist for my organization?
+  - id: OrganizationApiKeysController_create
+    intent: Create an API key for an organization
+    question: How do I generate a new API key for my organization?
+  phrasing_ops: 2
   slug: workos-organizations-api-keys-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Manage organizations.
   name: WorkOS Organizations API
+  phrasing_intents:
+  - id: OrganizationsController_list
+    intent: List organizations
+    question: Which organizations exist in my WorkOS environment?
+  - id: OrganizationsController_create
+    intent: Create an organization
+    question: How do I create a new organization?
+  - id: OrganizationsController_getByExternalId
+    intent: Get an organization by external ID
+    question: Can I look up an organization using an external ID?
+  - id: OrganizationsController_find
+    intent: Get an organization
+    question: What are the details of a specific organization?
+  - id: OrganizationsController_updateOrganization
+    intent: Update an organization
+    question: How do I rename an organization or change its domains?
+  - id: OrganizationsController_deleteOrganization
+    intent: Delete an organization
+    question: Can I permanently delete an organization?
+  - id: OrganizationsController_getAuditLogConfiguration
+    intent: Get an organization's audit log configuration
+    question: How do I see the audit log stream configuration for an organization?
+  phrasing_ops: 7
   slug: workos-organizations-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Manage organization-scoped feature flags.
   name: WorkOS Organizations.feature Flags API
+  phrasing_intents:
+  - id: OrganizationFeatureFlagsController_list
+    intent: List an organization's enabled feature flags
+    question: Which feature flags are turned on for my organization?
+  phrasing_ops: 1
   slug: workos-organizations-feature-flags-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Manage permissions.
   name: WorkOS Permissions API
+  phrasing_intents:
+  - id: AuthorizationPermissionsController_list
+    intent: List SSO permissions
+    question: Which permissions are available to SSO users?
+  - id: AuthorizationPermissionsController_create
+    intent: Create an authorization permission
+    question: How do I define a new permission that roles can be assigned to?
+  - id: AuthorizationPermissionsController_find
+    intent: Get an authorization permission
+    question: What is the name and description of a permission?
+  - id: AuthorizationPermissionsController_update
+    intent: Update an authorization permission
+    question: Can I rename an existing permission?
+  - id: AuthorizationPermissionsController_delete
+    intent: Delete an authorization permission
+    question: Can I delete a permission I no longer need?
+  phrasing_ops: 5
   slug: workos-permissions-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Data integration endpoints.
   name: WorkOS Pipes API
+  phrasing_intents:
+  - id: DataIntegrationsController_getDataIntegrationAuthorizeUrl
+    intent: Get an OAuth URL to connect a user
+    question: How do I start an OAuth connection for a user to a data integration?
+  - id: DataIntegrationsController_getUserlandUserToken
+    intent: Get a user's connected account token
+    question: How do I get a valid access token for a connected account?
+  phrasing_ops: 2
   slug: workos-pipes-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Radar fraud detection.
   name: WorkOS Radar API
+  phrasing_intents:
+  - id: RadarStandaloneController_assess
+    intent: Assess a request for risk
+    question: How do I get a risk verdict on a login attempt?
+  - id: RadarStandaloneController_updateRadarAttempt
+    intent: Mark a Radar attempt as successful
+    question: How do I tell Radar a challenge was completed?
+  - id: RadarStandaloneController_updateRadarList
+    intent: Add an entry to a Radar list
+    question: How do I block an IP address on Radar?
+  - id: RadarStandaloneController_deleteRadarListEntry
+    intent: Remove an entry from a Radar list
+    question: How do I unblock an IP address on Radar?
+  phrasing_ops: 4
   slug: workos-radar-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Single Sign-On endpoints.
   name: WorkOS SSO API
+  phrasing_intents:
+  - id: SsoController_authorize
+    intent: Start a single sign-on login
+    question: How do I send a user to their identity provider to log in?
+  - id: SsoController_logout
+    intent: Log a user out of SSO
+    question: How do I sign a user out of my app and their identity provider?
+  - id: SsoController_logoutAuthorize
+    intent: Generate a logout token
+    question: How do I create a short-lived token for a user's SSO logout?
+  - id: SsoController_getProfile
+    intent: Get a user's profile from an access token
+    question: How do I get the user's name and email from an access token?
+  - id: SsoController_token
+    intent: Exchange an authorization code for a token and profile
+    question: How do I turn the authorization code from the redirect URI into an access token?
+  phrasing_ops: 5
   slug: workos-sso-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: User authentication endpoints.
   name: WorkOS User Management.authentication API
+  phrasing_intents:
+  - id: UserlandSessionsController_authenticate[0]
+    intent: Authenticate a user with an authentication method
+    question: How do I authenticate a user with a specific authentication method?
+  - id: UserlandSsoController_authorize
+    intent: Get an OAuth authorization URL for SSO
+    question: How do I get an authorization URL for a user to sign in with SSO?
+  - id: UserlandSsoController_deviceAuthorization
+    intent: Start the device authorization flow
+    question: How do I start the device authorization flow for a CLI app?
+  - id: UserlandSessionsController_logout
+    intent: Log a user out of their session
+    question: How do I log a user out of their current session?
+  - id: UserlandSessionsController_revokeSession
+    intent: Revoke a user session
+    question: How do I revoke a user session programmatically?
+  phrasing_ops: 5
   slug: workos-user-management-authentication-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Manage CORS origins for user management.
   name: WorkOS User Management.cors Origins API
+  phrasing_intents:
+  - id: CorsOriginsController_createCorsOrigin
+    intent: Allow a CORS origin
+    question: How do I let a browser app make WorkOS API requests from a given origin?
+  phrasing_ops: 1
   slug: workos-user-management-cors-origins-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Manage data providers.
   name: WorkOS User Management.data Providers API
+  phrasing_intents:
+  - id: DataIntegrationsUserManagementController_getUserDataInstallation
+    intent: Get a user's connected account
+    question: How do I see which GitHub account a user is connected to?
+  - id: DataIntegrationsUserManagementController_deleteUserDataInstallation
+    intent: Disconnect a user's connected account
+    question: How do I disconnect a user's GitHub account from WorkOS?
+  - id: DataIntegrationsUserManagementController_getUserDataIntegrations
+    intent: List a user's connected accounts
+    question: Which data providers is a user connected to?
+  phrasing_ops: 3
   slug: workos-user-management-data-providers-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Manage user invitations.
   name: WorkOS User Management.invitations API
+  phrasing_intents:
+  - id: UserlandUserInvitesController_list
+    intent: List pending user invitations
+    question: Which pending user invitations have been sent to a particular email?
+  - id: UserlandUserInvitesController_create
+    intent: Send a user invitation
+    question: How do I invite a new user to my organization?
+  - id: UserlandUserInvitesController_getByToken
+    intent: Look up an invitation by its token
+    question: How do I find an invitation when I only have its token?
+  - id: UserlandUserInvitesController_get
+    intent: Get an invitation's details
+    question: What are the details of a specific invitation?
+  - id: UserlandUserInvitesController_accept
+    intent: Accept a user invitation
+    question: How does a new user accept an invitation to join?
+  - id: UserlandUserInvitesController_resend
+    intent: Resend a pending user invitation
+    question: How do I resend an invitation that was never accepted?
+  - id: UserlandUserInvitesController_revoke
+    intent: Revoke a user invitation
+    question: How do I cancel an invitation before it is accepted?
+  phrasing_ops: 7
   slug: workos-user-management-invitations-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Manage JWT templates.
   name: WorkOS User Management.jwt Template API
+  phrasing_intents:
+  - id: JwtTemplatesController_getJwtTemplate
+    intent: Get the JWT template
+    question: What does my current JWT template look like?
+  - id: JwtTemplatesController_updateJwtTemplate
+    intent: Update the JWT template
+    question: How do I change the JWT template for user tokens?
+  phrasing_ops: 2
   slug: workos-user-management-jwt-template-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Magic auth endpoints.
   name: WorkOS User Management.magic Auth API
+  phrasing_intents:
+  - id: UserlandMagicAuthController_sendMagicAuthCodeAndReturn
+    intent: Send a magic sign-in code to an email
+    question: How do I send a one-time login code to a user's email?
+  - id: UserlandMagicAuthController_get
+    intent: Get a magic auth code
+    question: What are the details of a magic auth code I already sent?
+  phrasing_ops: 2
   slug: workos-user-management-magic-auth-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Multi-factor authentication endpoints.
   name: WorkOS User Management.multi Factor Authentication API
+  phrasing_intents:
+  - id: UserlandUserAuthenticationFactorsController_create[0]
+    intent: Enroll a user in a new factor
+    question: How do I enroll a user in a new two-factor factor?
+  - id: UserlandUserAuthenticationFactorsController_list[0]
+    intent: List a user's authentication factors
+    question: Which two-factor authentication factors are enrolled on a user's account?
+  phrasing_ops: 2
   slug: workos-user-management-multi-factor-authentication-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Manage user organization memberships.
   name: WorkOS User Management.organization Membership API
+  phrasing_intents:
+  - id: UserlandUserOrganizationMembershipsController_list
+    intent: List organization memberships
+    question: Which users belong to a particular organization?
+  - id: UserlandUserOrganizationMembershipsController_create
+    intent: Add a user to an organization
+    question: How do I invite a user to join my organization?
+  - id: UserlandUserOrganizationMembershipsController_get
+    intent: Get an organization membership
+    question: What role does a specific user hold in an organization?
+  - id: UserlandUserOrganizationMembershipsController_delete
+    intent: Delete an organization membership
+    question: How do I permanently remove a user from an organization?
+  - id: UserlandUserOrganizationMembershipsController_update
+    intent: Update an organization membership
+    question: Can I change a user's role in an organization?
+  - id: UserlandUserOrganizationMembershipsController_deactivate
+    intent: Deactivate an organization membership
+    question: How do I remove a user from an organization without deleting the membership?
+  - id: UserlandUserOrganizationMembershipsController_reactivate
+    intent: Reactivate an organization membership
+    question: How do I bring back a deactivated user to an organization?
+  phrasing_ops: 7
   slug: workos-user-management-organization-membership-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Manage groups for a user organization membership.
   name: WorkOS User Management.organization Membership.groups API
+  phrasing_intents:
+  - id: OrganizationMembershipGroupsController_listGroups
+    intent: List groups an organization membership belongs to
+    question: Which groups does a particular organization membership belong to?
+  phrasing_ops: 1
   slug: workos-user-management-organization-membership-groups-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Manage redirect URIs.
   name: WorkOS User Management.redirect Uris API
+  phrasing_intents:
+  - id: RedirectUrisController_create
+    intent: Add a redirect URI to an environment
+    question: How do I register a new redirect URL for my environment?
+  phrasing_ops: 1
   slug: workos-user-management-redirect-uris-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Session token verification keys.
   name: WorkOS User Management.session Tokens API
+  phrasing_intents:
+  - id: SsoController_jsonWebKeySet
+    intent: Get the JWKS for SSO access tokens
+    question: Where do I get the public keys to verify SSO access tokens?
+  phrasing_ops: 1
   slug: workos-user-management-session-tokens-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Manage users.
   name: WorkOS User Management.users API
+  phrasing_intents:
+  - id: UserlandUsersController_getEmailVerification
+    intent: Get an email verification code
+    question: How do I get the one-time code sent to a user's email for verification?
+  - id: UserlandUsersController_createPasswordResetToken
+    intent: Send a password reset link
+    question: How do I send a user a link to reset their password?
+  - id: UserlandUsersController_resetPassword[0]
+    intent: Reset a user's password
+    question: How do I set a new password using the token from the reset link?
+  - id: UserlandUsersController_getPasswordReset
+    intent: Get a password reset token
+    question: How do I look up a password reset token by its ID?
+  - id: UserlandUsersController_list[0]
+    intent: List users
+    question: Which users exist in my organization?
+  - id: UserlandUsersController_create[0]
+    intent: Create a user
+    question: How do I add a new user to my organization?
+  - id: UserlandUsersController_getByExternalId
+    intent: Get a user by external ID
+    question: How do I find a user using an external identifier?
+  - id: UserlandUsersController_update[0]
+    intent: Update a user
+    question: How do I change a user's email or name?
+  phrasing_ops: 16
   slug: workos-user-management-users-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Manage authorized applications for users.
   name: WorkOS User Management.users.authorized Applications API
+  phrasing_intents:
+  - id: AuthorizedApplicationsController_list
+    intent: List the apps a user has authorized
+    question: Which Connect applications has a particular user authorized?
+  - id: AuthorizedApplicationsController_delete
+    intent: Revoke an authorized app for a user
+    question: How do I revoke a user's consent for an app they authorized?
+  phrasing_ops: 2
   slug: workos-user-management-users-authorized-applications-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Manage user-scoped feature flags.
   name: WorkOS User Management.users.feature Flags API
+  phrasing_intents:
+  - id: UserlandUserFeatureFlagsController_list
+    intent: List a user's enabled feature flags
+    question: Which feature flags are enabled for a given user?
+  phrasing_ops: 1
   slug: workos-user-management-users-feature-flags-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Manage webhooks.
   name: WorkOS Webhooks API
+  phrasing_intents:
+  - id: WebhookEndpointsController_list
+    intent: List webhook endpoints
+    question: Which webhook endpoints have I set up to receive events?
+  - id: WebhookEndpointsController_create
+    intent: Create a webhook endpoint
+    question: How do I receive event notifications by posting to a URL?
+  - id: WebhookEndpointsController_update
+    intent: Update a webhook endpoint
+    question: Can I change the URL a webhook endpoint posts to?
+  - id: WebhookEndpointsController_delete
+    intent: Delete a webhook endpoint
+    question: How do I stop a webhook endpoint from receiving events?
+  phrasing_ops: 4
   slug: workos-webhooks-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: Widget endpoints.
   name: WorkOS Widgets API
+  phrasing_intents:
+  - id: WidgetsPublicController_issueWidgetSessionToken
+    intent: Generate a widget session token
+    question: How do I issue a widget session token for a user?
+  phrasing_ops: 1
   slug: workos-widgets-api
 - baseURL: https://api.workos.com
   baseurl_source: declared
   description: A unified interface that simplifies authentication and authorization across customers, partners, and external SaaS tools.
   name: WorkOS-connect API
+  phrasing_intents:
+  - id: ExternalAuthController_completeLogin
+    intent: Complete an external auth flow
+    question: How do I finish an external auth flow with my own login page?
+  phrasing_ops: 1
   slug: workos-workos-connect-api
 artifact_total: 348
 collections:
@@ -838,6 +1336,26 @@ common:
   title: ''
   type: Attestations
   url: compliance/workos-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/workos/aie-europe-skills-at-scale
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/workos/beyond-done
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/workos/aie-ai-native-workshop
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/workos/workos-audit-harness
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://workos.com/.well-known/agent-skills/index.json
 created: '2026-03-25'
 description: WorkOS is the "Enterprise Ready" identity platform for B2B SaaS — providing AuthKit user management, enterprise SSO (SAML/OIDC), Directory Sync (SCIM 2.0), Multi-Factor Authentication, Audit Logs, Admin Portal, Fine-Grained Authorization (FGA, formerly Warrant), Radar bot/fraud protection, and an emerging suite of agent-oriented surfaces (Pipes, MCP Auth, auth.md).
 examples:
@@ -1458,7 +1976,7 @@ overview: 'WorkOS publishes 1 API contract, indexed on the [APIs.io](https://api
   The WorkOS catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  WorkOS''s developer surface includes authentication, documentation, API reference, engineering blog, changelog, pricing, CLI, and 72 more developer resources.'
+  WorkOS''s developer surface includes authentication, documentation, API reference, engineering blog, changelog, pricing, CLI, and 77 more developer resources.'
 plans:
 - name: WorkOS Plans Pricing
   plan_count: 8
@@ -1466,7 +1984,7 @@ plans:
 - name: WorkOS Price Estimates
   plan_count: 0
   slug: workos-price-estimates
-random_paper: 1
+random_paper: 5
 rate_limits:
 - limit_count: 15
   name: WorkOS Rate Limits
@@ -1497,7 +2015,7 @@ rules:
   slug: workos-rules
 score:
   band: strong
-  composite: 61.9
+  composite: 63.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1507,9 +2025,9 @@ score:
       score: 27.5
       weight: 0.15
     - against: base
-      contribution: -3.54
+      contribution: -0.69
       facet: open_source
-      score: 25.0
+      score: 52.0
       weight: 0.1
     - against: peer mean
       contribution: 3.18
@@ -1517,27 +2035,27 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 60.38
+    base: 58.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.89
+    uncapped: 63.27
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 81.0
+    artifact_dirs: 34
+    catalog_earned: 76.5
     catalog_earned_first_party: 24.0
-    catalog_gap: 34.0
+    catalog_gap: 38.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.4
   facets:
     access_clarity: 51.1
-    contract_governance: 27.3
+    contract_governance: 13.6
     contract_quality: 70.5
-    developer_ergonomics: 62.4
+    developer_ergonomics: 63.3
     discoverability: 75.0
     operational_transparency: 71.4
   open_source:
     applies: true
-    score: 25.0
+    score: 52.0
   previous_composite: 61.9
   provenance:
     agentic_access: derived
@@ -1553,8 +2071,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

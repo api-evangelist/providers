@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Pocket ID API as documented publicly: 7 operations. Contract generated from the documentation by API Evangelist (2026-10-26); not the provider''s own document.'
@@ -49,6 +51,11 @@ apis:
   slug: pocket-id-api
 artifact_total: 5
 common:
+- group: other
+  href: https://artifacts.apis.io/pocket-id/capabilities/pocket-id-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/pocket-id-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/pocket-id/rules/pocket-id-rules.yml
   title: ''
@@ -150,8 +157,8 @@ overview: 'Pocket ID is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Pocket ID catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Pocket ID''s developer surface includes authentication, changelog, getting-started guide, documentation, API reference, and 12 more developer resources.'
-random_paper: 12
+  Pocket ID''s developer surface includes authentication, changelog, getting-started guide, documentation, API reference, and 13 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -167,7 +174,7 @@ rules:
   slug: pocket-id-rules
 score:
   band: emerging
-  composite: 25.4
+  composite: 23.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -176,22 +183,22 @@ score:
       mean: 15.1
       score: 22.5
       weight: 0.15
-    base: 24.33
+    base: 22.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.44
+    uncapped: 23.38
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 12.0
-    developer_ergonomics: 40.5
+    developer_ergonomics: 30.2
     discoverability: 75.0
     operational_transparency: 23.8
   needs_work:
@@ -215,8 +222,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

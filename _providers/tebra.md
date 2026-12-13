@@ -13,13 +13,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.7
-  scored_at: '2026-11-28'
+  score: 38.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -72,111 +74,245 @@ apis:
   baseurl_source: declared
   description: USCDI-aligned clinical data classes for the authenticated patient. Base host (api.tebra.com) is the host documented in Tebra's own "General API Documentation" (Oct 2023) PDF and matches this spec's se
   name: Tebra Clinical API
+  phrasing_intents:
+  - id: getAllergyIntolerance
+    intent: List a patient's medication allergies and intolerances
+    question: What medications is this patient allergic to?
+  - id: getCarePlan
+    intent: Get a patient's care plan
+    question: What care plan has been set up for this patient?
+  - id: getProblemList
+    intent: List a patient's problem-list conditions
+    question: What conditions are on this patient's problem list?
+  - id: getDevice
+    intent: List a patient's implantable devices
+    question: What implantable devices does this patient have?
+  - id: getDiagnosticReport
+    intent: Get a patient's diagnostic reports
+    question: What diagnostic reports exist for this patient?
+  - id: getEncounter
+    intent: List a patient's encounters
+    question: What encounters has this patient had?
+  - id: getGoal
+    intent: Get a patient's care goals
+    question: What care goals has this patient been given?
+  - id: getImmunization
+    intent: List a patient's immunizations
+    question: Which vaccines has this patient received?
+  phrasing_ops: 12
   slug: tebra-clinical-api
 - baseURL: https://api.tebra.com/clinical/v1/api
   baseurl_source: declared
   description: Binary clinical summary documents (e.g. C-CDA). Base host (api.tebra.com) matches the Oct 2023 "General API Documentation" PDF and this spec's servers[], but as of 2026-08-14 it returns NXDOMAIN on pu
   name: Tebra Documents API
+  phrasing_intents:
+  - id: getBinarySummary
+    intent: Get a patient's clinical summary document
+    question: Can I download a patient's clinical summary as a C-CDA document?
+  phrasing_ops: 1
   slug: tebra-documents-api
 - baseURL: https://api.tebra.com/clinical/v1/api
   baseurl_source: declared
   description: Core patient demographic record. Base host (api.tebra.com) matches the Oct 2023 "General API Documentation" PDF and this spec's servers[], but as of 2026-08-14 it returns NXDOMAIN on public DNS resolv
   name: Tebra Patient API
+  phrasing_intents:
+  - id: getPatient
+    intent: Get the patient record for my API key
+    question: Which patient record is tied to my API key?
+  - id: getPatient
+    intent: Find a patient by ID or name
+    question: How do I look up a patient by their ID?
+  phrasing_ops: 2
   slug: tebra-patient-api
 - baseURL: https://fhir.prd.cloud.tebra.com/fhir-request
   baseurl_source: declared
   description: The CareTeam API from Tebra — 1 operation(s) for careteam.
   name: Tebra Care Team API
+  phrasing_intents:
+  - id: getCareTeam
+    intent: Get a patient's care team
+    question: Who are the clinicians on a patient's care team?
+  phrasing_ops: 1
   slug: tebra-careteam-api
 - baseURL: https://fhir.prd.cloud.tebra.com/fhir-request
   baseurl_source: declared
   description: The Condition API from Tebra — 1 operation(s) for condition.
   name: Tebra Condition API
+  phrasing_intents:
+  - id: getCondition
+    intent: Get a patient's problems and diagnoses
+    question: What problems and diagnoses are on a patient's problem list?
+  phrasing_ops: 1
   slug: tebra-condition-api
 - baseURL: https://fhir.prd.cloud.tebra.com/fhir-request
   baseurl_source: declared
   description: The Device API from Tebra — 1 operation(s) for device.
   name: Tebra Device API
+  phrasing_intents:
+  - id: getDevice
+    intent: Get a patient's implantable device information
+    question: What UDI information is recorded for a patient's implantable device?
+  phrasing_ops: 1
   slug: tebra-device-api
 - baseURL: https://fhir.prd.cloud.tebra.com/fhir-request
   baseurl_source: declared
   description: The DiagnosticReport API from Tebra — 1 operation(s) for diagnosticreport.
   name: Tebra Diagnostic Report API
+  phrasing_intents:
+  - id: getDiagnosticReport
+    intent: Get a patient's lab and imaging results
+    question: How do I pull a patient's lab test results from Tebra?
+  phrasing_ops: 1
   slug: tebra-diagnosticreport-api
 - baseURL: https://fhir.prd.cloud.tebra.com/fhir-request
   baseurl_source: declared
   description: The Encounter API from Tebra — 1 operation(s) for encounter.
   name: Tebra Encounter API
+  phrasing_intents:
+  - id: getEncounter
+    intent: Get a patient's encounter
+    question: What did a patient's doctor visit look like?
+  phrasing_ops: 1
   slug: tebra-encounter-api
 - baseURL: https://fhir.prd.cloud.tebra.com/fhir-request
   baseurl_source: declared
   description: The Goal API from Tebra — 1 operation(s) for goal.
   name: Tebra Goal API
+  phrasing_intents:
+  - id: getGoal
+    intent: Get a patient's clinical goals
+    question: What goals has a patient set for their care?
+  phrasing_ops: 1
   slug: tebra-goal-api
 - baseURL: https://fhir.prd.cloud.tebra.com/fhir-request
   baseurl_source: declared
   description: The Immunization API from Tebra — 1 operation(s) for immunization.
   name: Tebra Immunization API
+  phrasing_intents:
+  - id: getImmunization
+    intent: Get a patient's immunization history
+    question: What vaccines has a patient received?
+  phrasing_ops: 1
   slug: tebra-immunization-api
 - baseURL: https://fhir.prd.cloud.tebra.com/fhir-request
   baseurl_source: declared
   description: The Location API from Tebra — 1 operation(s) for location.
   name: Tebra Location API
+  phrasing_intents:
+  - id: getLocation
+    intent: Find a location by name
+    question: How do I find a location by name?
+  phrasing_ops: 1
   slug: tebra-location-api
 - baseURL: https://fhir.prd.cloud.tebra.com/fhir-request
   baseurl_source: declared
   description: The Medication API from Tebra — 1 operation(s) for medication.
   name: Tebra Medication API
+  phrasing_intents:
+  - id: getMedication
+    intent: Get a patient's medications
+    question: What medications is a patient currently taking?
+  phrasing_ops: 1
   slug: tebra-medication-api
 - baseURL: https://fhir.prd.cloud.tebra.com/fhir-request
   baseurl_source: declared
   description: The Observation API from Tebra — 1 operation(s) for observation.
   name: Tebra Observation API
+  phrasing_intents:
+  - id: getObservation
+    intent: Get a patient's vital signs and smoking status
+    question: What blood pressure and heart rate did my patient record?
+  phrasing_ops: 1
   slug: tebra-observation-api
 - baseURL: https://fhir.prd.cloud.tebra.com/fhir-request
   baseurl_source: declared
   description: The Organization API from Tebra — 1 operation(s) for organization.
   name: Tebra Organization API
+  phrasing_intents:
+  - id: getOrganization
+    intent: Look up a practice or provider organization
+    question: Which practice or provider organization is linked to a patient?
+  phrasing_ops: 1
   slug: tebra-organization-api
 - baseURL: https://fhir.prd.cloud.tebra.com/fhir-request
   baseurl_source: declared
   description: The Practitioner API from Tebra — 1 operation(s) for practitioner.
   name: Tebra Practitioner API
+  phrasing_intents:
+  - id: getPractitioner
+    intent: Look up a practitioner by name or NPI
+    question: How do I get a practitioner's demographics by name?
+  phrasing_ops: 1
   slug: tebra-practitioner-api
 - baseURL: https://fhir.prd.cloud.tebra.com/fhir-request
   baseurl_source: declared
   description: The Procedure API from Tebra — 1 operation(s) for procedure.
   name: Tebra Procedure API
+  phrasing_intents:
+  - id: getProcedure
+    intent: Get a patient's procedures
+    question: What procedures has a patient had?
+  phrasing_ops: 1
   slug: tebra-procedure-api
 - baseURL: https://fhir.prd.cloud.tebra.com/fhir-request
   baseurl_source: declared
   description: The Provenance API from Tebra — 1 operation(s) for provenance.
   name: Tebra Provenance API
+  phrasing_intents:
+  - id: getProvenance
+    intent: Get provenance for a patient's EHI
+    question: Who authored and when was a patient's clinical data last changed?
+  phrasing_ops: 1
   slug: tebra-provenance-api
 - baseURL: https://fhir.prd.cloud.tebra.com/fhir-request
   baseurl_source: declared
   description: The Allergy Intolerance API from Tebra — 1 operation(s) for allergy intolerance.
   name: Tebra Allergy Intolerance API
+  phrasing_intents:
+  - id: getAllergyIntolerance
+    intent: Get a patient's allergies and intolerances
+    question: What allergies and intolerances does a patient have?
+  phrasing_ops: 1
   slug: tebra-allergy-intolerance-api
 - baseURL: https://fhir.prd.cloud.tebra.com/fhir-request
   baseurl_source: declared
   description: The Care plan API from Tebra — 1 operation(s) for care plan.
   name: Tebra Care plan API
+  phrasing_intents:
+  - id: getCarePlan
+    intent: Get a patient's care plan
+    question: What treatment plan is on file for a patient?
+  phrasing_ops: 1
   slug: tebra-care-plan-api
 - baseURL: https://fhir.prd.cloud.tebra.com/fhir-request
   baseurl_source: declared
   description: The Document Reference API from Tebra — 1 operation(s) for document reference.
   name: Tebra Document Reference API
+  phrasing_intents:
+  - id: getDocumentReference
+    intent: Get a patient's clinical documents
+    question: Can I pull a patient's discharge summary from Tebra?
+  phrasing_ops: 1
   slug: tebra-document-reference-api
 - baseURL: https://fhir.prd.cloud.tebra.com/fhir-request
   baseurl_source: declared
   description: The Medication Request API from Tebra — 1 operation(s) for medication request.
   name: Tebra Medication Request API
+  phrasing_intents:
+  - id: getMedicationRequest
+    intent: Get a patient's medication history
+    question: What medications has a patient been prescribed?
+  phrasing_ops: 1
   slug: tebra-medication-request-api
 - baseURL: https://fhir.prd.cloud.tebra.com/fhir-request
   baseurl_source: declared
   description: The Practitioner Role API from Tebra — 1 operation(s) for practitioner role.
   name: Tebra Practitioner Role API
+  phrasing_intents:
+  - id: getPractitionerRole
+    intent: Find a practitioner's role
+    question: What role does a particular doctor hold?
+  phrasing_ops: 1
   slug: tebra-practitioner-role-api
 artifact_total: 41
 collections:
@@ -387,7 +523,7 @@ plans:
 - name: Tebra Price Estimates
   plan_count: 0
   slug: tebra-price-estimates
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 3
   name: Tebra Rate Limits
@@ -412,7 +548,7 @@ scopes:
   summary_line: 27 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 61.0
+  composite: 60.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -421,9 +557,9 @@ score:
       mean: 12.1
       score: 49.2
       weight: 0.15
-    base: 55.48
+    base: 55.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.05
+    uncapped: 60.79
   coverage:
     artifact_dirs: 39
     catalog_earned: 59.5
@@ -431,12 +567,12 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 89.4
     contract_governance: 13.6
     contract_quality: 57.0
-    developer_ergonomics: 55.4
+    developer_ergonomics: 54.1
     discoverability: 66.1
     operational_transparency: 31.0
   previous_composite: 61.0
@@ -464,8 +600,8 @@ score:
     regime: Health
     regime_id: health
     score: 49.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -12,10 +12,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -30,6 +31,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -38,8 +40,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-28'
+  score: 27.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -104,22 +106,6 @@ apis:
     question: How do I convert an uploaded PDF or image file asynchronously?
   phrasing_ops: 2
   slug: docling-async-api
-- baseURL: file:///usr/local/bin
-  baseurl_source: spec
-  description: Document conversion operations.
-  name: Docling Convert API
-  phrasing_intents:
-  - id: cliConvert
-    intent: Convert a document to another format
-    question: How do I convert a PDF to Markdown using the Docling CLI?
-  - id: convertSource
-    intent: Convert documents from URLs or base64
-    question: How do I turn a PDF hosted on a website into a plain text document?
-  - id: convertFile
-    intent: Convert uploaded documents
-    question: How do I convert documents I upload as form data?
-  phrasing_ops: 3
-  slug: docling-convert-api
 - baseURL: http://localhost:5001
   baseurl_source: spec
   description: Health and metadata.
@@ -146,6 +132,22 @@ apis:
     question: Where do I get the parsed document once my conversion task is done?
   phrasing_ops: 2
   slug: docling-tasks-api
+- baseURL: file:///usr/local/bin
+  baseurl_source: spec
+  description: Document conversion operations.
+  name: Docling Convert API
+  phrasing_intents:
+  - id: cliConvert
+    intent: Convert a document to another format
+    question: How do I convert a PDF to Markdown using the Docling CLI?
+  - id: convertSource
+    intent: Convert documents from URLs or base64
+    question: How do I turn a PDF hosted on a website into a plain text document?
+  - id: convertFile
+    intent: Convert uploaded documents
+    question: How do I convert documents I upload as form data?
+  phrasing_ops: 3
+  slug: docling-convert-api
 artifact_total: 53
 collections:
 - collection_type: open
@@ -167,6 +169,61 @@ collections:
   name: Docling CLI as REST Async Tasks API
   slug: open-docling-tasks-api
 common:
+- group: design
+  href: https://artifacts.apis.io/docling/rules/docling-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/docling-rules.yml
+- group: design
+  href: https://artifacts.apis.io/docling/rules/docling-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/docling-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/docling/vocabulary/docling-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/docling-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/docling/data-model/docling-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/docling-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/docling/errors/docling-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/docling-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/docling/conformance/docling-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/docling-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/docling/overlays/docling-async-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/docling-async-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/docling/hosts/docling-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/docling-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/docling/integrations/docling-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/docling-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/docling/vendors/docling-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/docling-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/docling/packages/docling-packages.yml
+  title: ''
+  type: Packages
+  url: packages/docling-packages.yml
 - group: other
   href: https://artifacts.apis.io/docling/capabilities/docling-capability-edges.yml
   title: ''
@@ -297,6 +354,14 @@ common:
   title: ''
   type: KubernetesOperator
   url: https://github.com/docling-project/docling-operator
+coverage:
+  checked: '2026-12-08'
+  detail: Developer IBM Docling page returns HTML without any OpenAPI or other spec files.
+  evidence:
+  - status: 200
+    url: https://developer.ibm.com/components/docling/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-25T00:00:00.000Z'
 description: Docling is an open-source toolkit for parsing diverse document formats — PDF, DOCX, PPTX, XLSX, HTML, images, audio, LaTeX, plain text — into a unified, lossless DoclingDocument representation that downstream generative AI and RAG systems can consume directly. It pairs IBM Research's DocLayout and TableFormer models with the GraniteDocling visual language model and pluggable OCR engines, runs entirely locally for air-gapped use, and ships as a Python library and CLI, a FastAPI HTTP service (docling-serve), an MCP server (docling-mcp), and a Kubernetes operator. Originally created by IBM Research Zurich; now hosted by the LF AI and Data Foundation under the MIT license.
 examples:
@@ -351,13 +416,13 @@ modified: '2026-09-16'
 name: Docling
 nav: Providers
 network: true
-overview: 'Docling publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Async API, Convert API, System API, and 15 more. Tagged areas include Documents, Parsing, PDF, OCR, and Layout.
+overview: 'Docling publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Async API, System API, Tasks API, and 15 more. Tagged areas include Documents, Parsing, PDF, OCR, and Layout.
 
 
   The Docling catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Docling''s developer surface includes developer portal, documentation, getting-started guide, CLI, release notes, changelog, engineering blog, and 25 more developer resources.'
+  Docling''s developer surface includes developer portal, documentation, getting-started guide, CLI, release notes, changelog, engineering blog, and 36 more developer resources.'
 random_paper: 8
 rules:
 - authorship: generated
@@ -385,7 +450,7 @@ rules:
   slug: docling-rules
 score:
   band: developing
-  composite: 39.5
+  composite: 41.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -395,7 +460,7 @@ score:
       score: 10.0
       weight: 0.15
     - against: base
-      contribution: 2.63
+      contribution: 2.36
       facet: open_source
       score: 65.0
       weight: 0.1
@@ -405,22 +470,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 38.72
+    base: 41.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.45
+    uncapped: 41.85
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 53.5
+    artifact_dirs: 27
+    catalog_earned: 58.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 61.5
+    catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.4
   facets:
     access_clarity: 0.0
-    contract_governance: 13.6
-    contract_quality: 61.1
-    developer_ergonomics: 61.9
+    contract_governance: 31.8
+    contract_quality: 62.3
+    developer_ergonomics: 62.8
     discoverability: 57.1
     operational_transparency: 28.6
   open_source:
@@ -429,19 +494,21 @@ score:
   previous_composite: 39.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: platform
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.9
-  scored_at: '2026-11-28'
+  score: 37.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 164
   human_in_the_loop: 3
@@ -255,12 +257,12 @@ apis:
   description: List available LLM models and configurations.
   name: Letta LL Ms API
   slug: letta-llms-api
-- baseURL: https://chat.letta.com
+- baseURL: https://api.letta.com
   baseurl_source: declared
   description: Chat operations.
   name: Letta Chat Completions API
   slug: letta-chat-completions-api
-artifact_total: 504
+artifact_total: 507
 asyncapis:
 - description: AsyncAPI 2.6 description of Letta's **agent message streaming** surface. Letta does not publish a WebSocket API. The only asynchronous / event-style transport documented in Letta's OpenAPI spec (https
   name: Letta Agent Message Streaming (HTTP + SSE)
@@ -417,6 +419,103 @@ collections:
   name: Letta API
   slug: open-letta
 common:
+- group: design
+  href: https://artifacts.apis.io/letta/rules/letta-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/letta-rules.yml
+- group: design
+  href: https://artifacts.apis.io/letta/rules/letta-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/letta-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/letta/rules/letta-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/letta-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/letta/json-ld/letta-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/letta-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/letta/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: docs
+  href: https://artifacts.apis.io/letta/asyncapi/letta-asyncapi.yml
+  title: ''
+  type: AsyncAPI
+  url: asyncapi/letta-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/letta/data-model/letta-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/letta-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/letta/cli/letta-cli.yml
+  title: ''
+  type: CLI
+  url: cli/letta-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/letta/changelog/letta-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/letta-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/letta/errors/letta-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/letta-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/letta/conformance/letta-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/letta-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/letta/llms/letta-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/letta-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/letta/well-known/letta-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/letta-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/letta/hosts/letta-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/letta-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/letta/integrations/letta-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/letta-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/letta/vendors/letta-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/letta-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/letta/packages/letta-packages.yml
+  title: ''
+  type: Packages
+  url: packages/letta-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.letta.com/terms-of-service/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.letta.com/privacy-policy/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.letta.com/reference/faq
 - group: other
   href: https://artifacts.apis.io/letta/capabilities/letta-capability-edges.yml
   title: ''
@@ -533,6 +632,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/letta-data-license.yml
+coverage:
+  checked: '2026-12-10'
+  detail: All OpenAPI spec endpoints return 401 Unauthorized, indicating the API is behind authentication.
+  evidence:
+  - status: 401
+    url: https://api.letta.com/openapi.json
+  reason: auth-required
+  state: gated
 created: '2026-05-08'
 description: Letta (formerly MemGPT) is a stateful AI agents platform built around long-term memory, tool execution, and multi-agent coordination. The Letta REST API exposes 239 endpoints across 36 public resource categories — agents, memory blocks, archival memory, sources (RAG), custom tools (sandboxed/client-side/MCP), MCP servers, multi-agent groups, identities, runs, scheduled messages, and a streaming voice-mode endpoint. Open-source server (Apache-2.0, 22.9k+ stars) is available on GitHub; Letta Cloud is the managed offering; the Agent Development Environment (ADE) provides a web UI for inspecting context windows, memory blocks, and run history. Python and TypeScript SDKs ship alongside the REST API, and the open `.af` agent file format lets agents migrate between deployments.
 examples:
@@ -1769,7 +1876,7 @@ overview: 'Letta publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Letta catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Letta''s developer surface includes authentication, engineering blog, documentation, GitHub presence, pricing, and 21 more developer resources.'
+  Letta''s developer surface includes CLI, changelog, API reference, authentication, engineering blog, documentation, GitHub presence, and 39 more developer resources.'
 plans:
 - name: Letta Plans Pricing
   plan_count: 5
@@ -1777,7 +1884,7 @@ plans:
 - name: Letta Price Estimates
   plan_count: 0
   slug: letta-price-estimates
-random_paper: 18
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Letta Rate Limits
@@ -1807,15 +1914,15 @@ rules:
     warn: 5
   slug: letta-jsonschema-spectral-rules
 score:
-  band: developing
-  composite: 51.7
+  band: strong
+  composite: 58.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.76
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 10.0
+      score: 17.3
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -1823,41 +1930,44 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 49.87
+    base: 55.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.73
+    uncapped: 58.11
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 42
     catalog_earned: 81.0
     catalog_earned_first_party: 12.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.4
   facets:
-    access_clarity: 57.4
-    contract_governance: 27.3
+    access_clarity: 63.8
+    contract_governance: 31.8
     contract_quality: 76.5
-    developer_ergonomics: 31.0
+    developer_ergonomics: 48.3
     discoverability: 73.2
     operational_transparency: 19.0
   previous_composite: 51.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 40
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 33.3
@@ -1870,7 +1980,15 @@ security:
 - kind: domain-security
   name: Letta Domain Security
   slug: letta-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 3
+skills:
+- name: letta-create-agent-and-attach-tool
+  slug: letta-create-agent-and-attach-tool
+- name: letta-create-and-monitor-batch
+  slug: letta-create-and-monitor-batch
+- name: letta-create-and-retrieve-identity
+  slug: letta-create-and-retrieve-identity
 slug: letta
 tags:
 - Artificial Intelligence

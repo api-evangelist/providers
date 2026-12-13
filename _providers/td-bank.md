@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Enterprise
   onboarding: unknown
   pricing: enterprise
@@ -9,23 +9,25 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -33,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-28'
+  score: 28.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 2
@@ -123,22 +126,6 @@ apis:
 - description: TD Merchant Solutions Recurring Payment API (Worldline-backed gateway) — lets merchants schedule and process recurring membership / subscription card payments. Supports API Passcode, Username/Password
   name: TD Online Mart Recurring Payment API
   slug: td-online-mart-recurring-payment-api
-- baseURL: https://api.openbanking.amcb.developer.td.com/fdx/v6
-  baseurl_source: declared
-  description: The Accounts API from TD Bank — 3 operation(s) for accounts.
-  name: TD Bank Accounts API
-  phrasing_intents:
-  - id: listAccounts
-    intent: List my consented accounts
-    question: Which accounts have I consented to share with an app?
-  - id: getAccount
-    intent: Get an account's details
-    question: What is the current balance and status of one account?
-  - id: getAccountContact
-    intent: Get an account's contact details
-    question: Who is the contact person for an account?
-  phrasing_ops: 3
-  slug: td-bank-accounts-api
 - baseURL: https://api.openbanking.amcb.developer.td.com/fdx/v6
   baseurl_source: declared
   description: The Apps API from TD Bank — 2 operation(s) for apps.
@@ -256,7 +243,27 @@ apis:
     question: How do I invalidate an access token for the FDX Data APIs?
   phrasing_ops: 3
   slug: td-bank-tokens-api
-artifact_total: 60
+- baseURL: https://api.openbanking.amcb.developer.td.com/fdx/v6
+  baseurl_source: declared
+  description: The Accounts API from TD Bank, for accounts.
+  name: TD Bank Accounts API
+  phrasing_intents:
+  - id: listAccounts
+    intent: List my consented accounts
+    question: Which accounts have I consented to share with an app?
+  - id: getAccount
+    intent: Get an account's details
+    question: What is the current balance and status of one account?
+  - id: getAccountContact
+    intent: Get an account's contact details
+    question: Who is the contact person for an account?
+  phrasing_ops: 3
+  slug: td-bank-accounts-api
+artifact_total: 74
+asyncapis:
+- description: ''
+  name: Td Bank Webhooks
+  slug: td-bank-webhooks
 collections:
 - collection_type: open
   name: TD Bank Account Basic API
@@ -328,6 +335,122 @@ collections:
   name: TD Bank Account Basic Accounts Transactions API
   slug: open-td-bank-transactions-api
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.td.com/us/en/commercial-banking/security
+- group: design
+  href: https://artifacts.apis.io/td-bank/rules/td-bank-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/td-bank-rules.yml
+- group: design
+  href: https://artifacts.apis.io/td-bank/rules/td-bank-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/td-bank-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/td-bank/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/td-bank/asyncapi/td-bank-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/td-bank-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/td-bank/data-model/td-bank-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/td-bank-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/td-bank/changelog/td-bank-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/td-bank-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/td-bank/conventions/td-bank-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/td-bank-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/td-bank/sandbox/td-bank-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/td-bank-sandbox.yml
+- group: operate
+  href: https://artifacts.apis.io/td-bank/lifecycle/td-bank-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/td-bank-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/td-bank/lifecycle/td-bank-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/td-bank-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/td-bank/conformance/td-bank-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/td-bank-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/td-bank/overlays/td-bank-accounts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/td-bank-accounts-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/td-bank/llms/td-bank-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/td-bank-llms.txt
+- group: other
+  href: https://artifacts.apis.io/td-bank/hosts/td-bank-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/td-bank-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/td-bank/integrations/td-bank-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/td-bank-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/td-bank/vendors/td-bank-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/td-bank-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.td.com/us/en/personal-banking/help-center
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.td.com/ca/en/investing/direct-investing/registered-accounts/rdsp
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.td.com/ca/en/investing/direct-investing/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.td.com/ca/en/global-investment-solutions/about-us/newsroom
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.td.com/ca/en/asset-management/resources/about-us/team/leadership
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.td.com/ca/en/about-td/for-investors/investor-relations/share-information/whats-new
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.td.com/ca/en/asset-management/insights/blog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.akoya.com/guides/getting-started
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -365,26 +488,6 @@ common:
   title: ''
   type: Portal
   url: https://developer.td.com
-- group: docs
-  title: ''
-  type: Documentation
-  url: https://docs.pat.openbanking.amcb.developer.td.com/
-- group: auth
-  title: ''
-  type: Authentication
-  url: https://docs.pat.openbanking.amcb.developer.td.com/guides/portal-manual-authentication
-- group: other
-  title: ''
-  type: ConsentFlow
-  url: https://docs.pat.openbanking.amcb.developer.td.com/guides/consent-flow
-- group: docs
-  title: ''
-  type: OpenAPISpecs
-  url: https://docs.pat.openbanking.amcb.developer.td.com/guides/openapi-specs
-- group: docs
-  title: ''
-  type: ErrorReference
-  url: https://docs.pat.openbanking.amcb.developer.td.com/guides/api-error-reference
 - group: start
   title: ''
   type: SandboxURL
@@ -421,10 +524,6 @@ common:
   title: ''
   type: Stories
   url: https://stories.td.com/us/en
-- group: company
-  title: ''
-  type: InvestorRelations
-  url: https://www.td.com/ca/en/investor-relations
 - group: build
   title: ''
   type: GitHub
@@ -433,10 +532,6 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.td.com/us/en/personal-banking/privacy
-- group: auth
-  title: ''
-  type: SecurityPolicy
-  url: https://www.td.com/us/en/personal-banking/security
 - group: design
   href: https://artifacts.apis.io/td-bank/vocabulary/td-bank-vocabulary.yml
   title: ''
@@ -477,6 +572,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/td-bank-eligibility.yml
+coverage:
+  checked: '2026-12-11'
+  detail: TD Bank's public website provides no developer portal or API documentation.
+  evidence:
+  - status: 200
+    url: https://www.td.com
+  reason: no-developer-program
+  state: none
 created: '2025-05-03'
 description: TD Bank, N.A. (America's Most Convenient Bank) is the U.S. retail and commercial subsidiary of Toronto-Dominion Bank, serving more than 10 million customers from Maine to Florida through roughly 1,100 branches. TD's Open Banking developer portal (hosted at developer.td.com / openbanking.amcb.developer.td.com) exposes an FDX-aligned API suite — Account Basic, Account Detailed, Customer, Transactions, Statements, Tax Forms, Bill Payment, Rewards — plus Consent, Token, Service Token, Apps Management, and Notifications utility APIs that are operated for vetted fintechs and data aggregators via the Akoya Data Access Network. TD also exposes TD Online Mart Recurring Payment APIs through its US/Canadian Merchant Solutions (Worldline-backed).
 examples:
@@ -508,15 +611,48 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/td-bank.png
 json_schemas:
+- name: AccountDetailed
+  property_count: 14
+  slug: td-bank-account-detailed
+- name: AccountList
+  property_count: 2
+  slug: td-bank-account-list
 - name: TD Bank FDX Account
   property_count: 11
   slug: td-bank-account
+- name: App
+  property_count: 5
+  slug: td-bank-app
+- name: BillPayment
+  property_count: 8
+  slug: td-bank-bill-payment
+- name: ConsentRevocation
+  property_count: 4
+  slug: td-bank-consent-revocation
 - name: TD Bank FDX Consent
   property_count: 7
   slug: td-bank-consent
 - name: TD Bank FDX Customer
   property_count: 5
   slug: td-bank-customer
+- name: Notification
+  property_count: 8
+  slug: td-bank-notification
+- name: Payee
+  property_count: 5
+  slug: td-bank-payee
+- name: RewardProgram
+  property_count: 7
+  slug: td-bank-reward-program
+- name: Statement
+  property_count: 4
+  slug: td-bank-statement
+- name: TaxForm
+  property_count: 4
+  slug: td-bank-tax-form
+- name: TransactionList
+  property_count: 2
+  slug: td-bank-transaction-list
 - name: TD Bank FDX Transaction
   property_count: 10
   slug: td-bank-transaction
@@ -537,15 +673,15 @@ network: true
 overview: 'TD Bank publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Transactions API, Statements API, Tax Forms API, and 13 more. Tagged areas include Account Aggregation, AML, Akoya, Banking, and Bank Secrecy Act.
 
 
-  The TD Bank catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The TD Bank catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  TD Bank''s developer surface includes authentication, developer portal, documentation, GitHub presence, and 30 more developer resources.'
+  TD Bank''s developer surface includes changelog, sandbox, support, signup flow, pricing, engineering blog, getting-started guide, and 45 more developer resources.'
 plans:
 - name: TD Bank Plans Pricing
   plan_count: 3
   slug: td-bank-plans-pricing
-random_paper: 23
+random_paper: 1
 rate_limits:
 - limit_count: 5
   name: TD Bank Rate Limits
@@ -580,8 +716,8 @@ scopes:
   slug: td-bank-scopes
   summary_line: 9 scopes · authorizationCode
 score:
-  band: thin
-  composite: 38.1
+  band: developing
+  composite: 51.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -596,24 +732,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.37
+    base: 51.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.09
+    uncapped: 51.85
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 60.0
+    artifact_dirs: 39
+    catalog_earned: 69.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.0
+    catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 13.7
   facets:
-    access_clarity: 21.3
-    contract_governance: 27.3
-    contract_quality: 51.1
-    developer_ergonomics: 32.1
-    discoverability: 78.6
-    operational_transparency: 21.4
+    access_clarity: 40.4
+    contract_governance: 31.8
+    contract_quality: 60.4
+    developer_ergonomics: 47.1
+    discoverability: 82.1
+    operational_transparency: 50.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -623,20 +759,23 @@ score:
   previous_composite: 38.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 15
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 29.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -649,7 +788,13 @@ security:
 - kind: domain-security
   name: TD Bank Domain Security
   slug: td-bank-domain-security
-  summary_line: TLSv1.2 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: td-bank-manage-apps
+  slug: td-bank-manage-apps
+- name: td-bank-token-management
+  slug: td-bank-token-management
 slug: td-bank
 tags:
 - Account Aggregation

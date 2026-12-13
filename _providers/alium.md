@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,14 +45,9 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.6
-  scored_at: '2026-11-28'
-api_count: 3
+  scored_at: '2026-12-12'
+api_count: 2
 apis:
-- baseURL: https://app.alium.io
-  baseurl_source: spec
-  description: Alium API provides access to AI‑synthesized interview data and insights for brands.
-  name: Alium API
-  slug: alium-api
 - baseURL: https://app.alium.io
   baseurl_source: declared
   description: The Alium API API from Alium — 2 operation(s) for alium api.
@@ -61,7 +58,7 @@ apis:
   description: The Vendors API from Alium — 2 operation(s) for vendors.
   name: Alium Vendors API
   slug: alium-vendors-api
-artifact_total: 7
+artifact_total: 6
 common:
 - group: operate
   href: https://artifacts.apis.io/alium/rate-limits/alium-rate-limits.yml
@@ -158,14 +155,14 @@ modified: '2026-09-24'
 name: Alium
 nav: Providers
 network: true
-overview: 'Alium is listed with 3 APIs on the [APIs.io](https://apis.io/) network, including Alium API, Vendors API, and 1 more. Tagged areas include Vendor research, Marketing Intelligence, E-Commerce, and Enterprise tech.
+overview: 'Alium is listed with 2 APIs on the [APIs.io](https://apis.io/) network: Alium API and Vendors API. Tagged areas include Vendor research, Marketing Intelligence, E-Commerce, and Enterprise tech.
 
 
   The Alium catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Alium''s developer surface includes authentication, engineering blog, documentation, and 14 more developer resources.'
-random_paper: 16
+random_paper: 4
 rate_limits:
 - limit_count: 4
   name: Alium Rate Limits
@@ -185,7 +182,7 @@ rules:
   slug: alium-rules
 score:
   band: thin
-  composite: 26.5
+  composite: 26.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -194,23 +191,23 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 25.98
+    base: 26.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.5
+    uncapped: 26.84
   coverage:
     artifact_dirs: 20
-    catalog_earned: 46.5
+    catalog_earned: 48.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 68.5
+    catalog_gap: 66.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 14.1
-    developer_ergonomics: 23.8
-    discoverability: 62.5
+    contract_quality: 14.4
+    developer_ergonomics: 23.3
+    discoverability: 66.1
     operational_transparency: 28.6
   previous_composite: 26.5
   provenance:
@@ -227,8 +224,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

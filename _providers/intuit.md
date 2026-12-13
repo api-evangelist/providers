@@ -21,10 +21,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.2
-  scored_at: '2026-11-28'
+  score: 47.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -83,21 +85,89 @@ apis:
   baseurl_source: declared
   description: A Customer object represents a consumer of the service or product that the business offers. The Customer entity allows you to categorize customers into jobs and sub-customers.
   name: Intuit Customers API
+  phrasing_intents:
+  - id: queryEntities
+    intent: Run a SQL-like query over customers
+    question: How do I find customers whose balance is over a certain amount?
+  - id: createCustomer
+    intent: Create a customer
+    question: How do I add a new customer to QuickBooks Online?
+  - id: readCustomer
+    intent: Get a customer's details
+    question: How do I look up one customer by ID?
+  - id: updateCustomer
+    intent: Update a customer
+    question: How do I change a customer's email address?
+  phrasing_ops: 4
   slug: intuit-customers-api
 - baseURL: https://quickbooks.api.intuit.com/v3/company/{realmId}
   baseurl_source: declared
   description: An Invoice represents a sales form where the customer pays for a product or service later. QuickBooks records an accounts receivable transaction for each invoice.
   name: Intuit Invoices API
+  phrasing_intents:
+  - id: createInvoice
+    intent: Create an invoice
+    question: How do I create an invoice for a customer with line items?
+  - id: readInvoice
+    intent: Get an invoice
+    question: What are the line items and totals on a specific invoice?
+  - id: updateInvoice
+    intent: Update an invoice
+    question: How do I change the due date or line items on an existing invoice?
+  - id: sendInvoice
+    intent: Email an invoice to the customer
+    question: How do I email an invoice to the customer?
+  - id: voidInvoice
+    intent: Void an invoice
+    question: How do I void an invoice instead of deleting it?
+  - id: getInvoicePdf
+    intent: Download an invoice as PDF
+    question: Can I download an invoice as a PDF?
+  - id: queryEntities
+    intent: Search invoices with a query
+    question: How do I find invoices over a certain amount?
+  phrasing_ops: 7
   slug: intuit-invoices-api
 - baseURL: https://quickbooks.api.intuit.com/v3/company/{realmId}
   baseurl_source: declared
   description: An Item represents a product or service that a company buys, sells, or re-sells, such as products, shipping charges, discount, and sales tax (if applicable). Items are used in line items on invoices a
   name: Intuit Items API
+  phrasing_intents:
+  - id: queryEntities
+    intent: Run a SQL-like query over entities
+    question: How do I find every inventory item with a price over $100?
+  - id: createItem
+    intent: Create a product or service item
+    question: How do I add a new product to my QuickBooks Online catalog?
+  - id: readItem
+    intent: Get an item's details
+    question: What price and account references does a particular item have?
+  - id: updateItem
+    intent: Update an existing item
+    question: How do I change the price of an item I already created?
+  phrasing_ops: 4
   slug: intuit-items-api
 - baseURL: https://quickbooks.api.intuit.com/v3/company/{realmId}
   baseurl_source: declared
   description: A Payment object records a payment received from a customer against one or more invoices or credit memos. Payments can be applied to specific invoices or left as unapplied credits.
   name: Intuit Payments API
+  phrasing_intents:
+  - id: queryEntities
+    intent: Run a SQL-like query against QuickBooks Online entities
+    question: How do I find all invoices over a certain amount?
+  - id: createPayment
+    intent: Record a payment received from a customer
+    question: How do I record a customer's payment against their outstanding invoices?
+  - id: readPayment
+    intent: Get a payment's details
+    question: What amount and date were recorded for a specific payment?
+  - id: updatePayment
+    intent: Change an existing payment
+    question: Can I change which invoices an existing payment is applied to?
+  - id: voidPayment
+    intent: Void a payment
+    question: How do I cancel a payment that was recorded by mistake?
+  phrasing_ops: 5
   slug: intuit-payments-api
 arazzos:
 - description: Create an item, create a customer, then invoice them for that item.
@@ -552,6 +622,34 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/intuit-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/intuit/mcp-readiness-audit
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/intuit/arch-skills-kit
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/intuit/NightFalcon
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/intuit/intuit-plugins-official
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/intuit/quickbooks-claude-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/intuit/infigraph
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/intuit/foresight-rl-core
 created: '2025-03-01'
 description: Intuit Inc. is the global financial technology platform behind TurboTax, Credit Karma, QuickBooks and Mailchimp. Through the Intuit Developer portal it publishes APIs for QuickBooks Online accounting (customers, invoices, items, payments, sales tax, custom fields, projects), QuickBooks Payments, Payroll and Time, and QuickBooks Desktop, secured with OAuth 2.0, with sandbox companies, SDKs, webhooks and an App Partner Program for third-party apps.
 examples:
@@ -809,7 +907,7 @@ overview: 'Intuit publishes 1 API contract, indexed on the [APIs.io](https://api
   The Intuit catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Intuit''s developer surface includes documentation, authentication, engineering blog, support, sandbox, developer console, FAQ, and 75 more developer resources.'
+  Intuit''s developer surface includes documentation, authentication, engineering blog, support, sandbox, developer console, FAQ, and 82 more developer resources.'
 plans:
 - name: Intuit Plans Pricing
   plan_count: 4
@@ -830,7 +928,7 @@ press:
 - date: ''
   title: Intuit and OpenAI Join Forces to Revolutionize Financial ...
   url: https://investors.intuit.com/news-events/press-releases/detail/1284/intuit-and-openai-join-forces-to-revolutionize-financial-intelligence-powering-every-person-business-and-dream-with-personalized-experiences
-random_paper: 19
+random_paper: 25
 rate_limits:
 - limit_count: 14
   name: Intuit Rate Limits
@@ -890,7 +988,7 @@ scopes:
   summary_line: 12 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 73.2
+  composite: 72.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -905,22 +1003,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 71.46
+    base: 71.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.19
+    uncapped: 72.81
   coverage:
-    artifact_dirs: 50
+    artifact_dirs: 51
     catalog_earned: 82.0
     catalog_earned_first_party: 24.0
     catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -0.4
   facets:
     access_clarity: 66.0
     contract_governance: 45.5
     contract_quality: 74.2
-    developer_ergonomics: 83.9
+    developer_ergonomics: 82.0
     discoverability: 63.3
     operational_transparency: 85.7
   jurisdiction:
@@ -928,7 +1026,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 71.9
+  previous_composite: 73.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -945,8 +1043,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 35.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

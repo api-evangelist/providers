@@ -16,13 +16,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-28'
+  score: 28.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -60,16 +62,70 @@ apis:
   baseurl_source: declared
   description: Entity search and metadata
   name: StockData Entities API
+  phrasing_intents:
+  - id: searchEntities
+    intent: Search financial entities by symbol or name
+    question: How do I find the stock ticker for a company by its name?
+  - id: listEntityTypes
+    intent: List supported entity types
+    question: Which entity types are supported, like stocks, ETFs and currencies?
+  - id: listIndustries
+    intent: List supported industries
+    question: What industries can I filter entities by?
+  phrasing_ops: 3
   slug: stockdata-entities-api
 - baseURL: https://api.stockdata.org/v1
   baseurl_source: declared
   description: Global financial news with sentiment analysis
   name: StockData News API
+  phrasing_intents:
+  - id: getFinancialNews
+    intent: Get global financial news with sentiment
+    question: What is the latest sentiment on Tesla and Apple from global news?
+  - id: getSimilarNews
+    intent: Find articles similar to one
+    question: Which articles are most similar to a news story I already read?
+  - id: getNewsByUuid
+    intent: Retrieve a news article by UUID
+    question: How do I fetch one specific news article when I have its UUID?
+  - id: getNewsStatsIntraday
+    intent: Get intraday news sentiment for entities
+    question: How has sentiment on a stock changed minute by minute today?
+  - id: getNewsStatsAggregation
+    intent: Get best and worst news-performing entities
+    question: Which stocks had the best and worst sentiment in the news yesterday?
+  - id: getTrendingEntities
+    intent: Find trending entities by news volume and sentiment
+    question: What stocks are trending up or down in the news right now?
+  - id: getNewsSources
+    intent: List news sources available for filtering
+    question: Which news outlets feed the financial news API?
+  phrasing_ops: 7
   slug: stockdata-news-api
 - baseURL: https://api.stockdata.org/v1
   baseurl_source: declared
   description: Real-time and historical stock market price data
   name: StockData Stock Data API
+  phrasing_intents:
+  - id: getStockQuote
+    intent: Get real-time stock prices
+    question: What is the current price of Apple stock?
+  - id: getIntradayAdjusted
+    intent: Get split-adjusted intraday data
+    question: Can I get minute-by-minute adjusted prices for a stock over a date range?
+  - id: getIntradayRaw
+    intent: Get raw intraday data
+    question: Can I get raw intraday OHLCV data without split adjustments?
+  - id: getEndOfDayData
+    intent: Get end-of-day historical data
+    question: Can I get historical daily prices adjusted for splits?
+  - id: getStockSplits
+    intent: Get historical stock split records
+    question: What stock splits has Tesla had in the past?
+  - id: getStockDividends
+    intent: Get historical dividend payments
+    question: What dividends has Microsoft paid over the years?
+  phrasing_ops: 6
   slug: stockdata-stock-data-api
 artifact_total: 28
 collections:
@@ -340,7 +396,7 @@ plans:
 - name: StockData Price Estimates
   plan_count: 0
   slug: stockdata-price-estimates
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 6
   name: StockData Rate Limits
@@ -371,7 +427,7 @@ rules:
   slug: stockdata-rules
 score:
   band: strong
-  composite: 58.7
+  composite: 58.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -380,9 +436,9 @@ score:
       mean: 20.6
       score: 23.1
       weight: 0.15
-    base: 58.33
+    base: 58.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.71
+    uncapped: 58.45
   coverage:
     artifact_dirs: 38
     catalog_earned: 81.0
@@ -390,12 +446,12 @@ score:
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 83.0
     contract_governance: 31.8
     contract_quality: 64.2
-    developer_ergonomics: 57.7
+    developer_ergonomics: 56.4
     discoverability: 66.1
     operational_transparency: 28.6
   previous_composite: 58.7
@@ -415,8 +471,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

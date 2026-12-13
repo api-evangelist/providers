@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: REST API for the Request Finance platform — accounts payable / receivable, invoices, payroll, organizations and clients — that Consola Finance's crypto accounting product is now part of. JSON over HTT
@@ -161,7 +163,7 @@ overview: 'Consola Finance is listed with 1 API on the [APIs.io](https://apis.io
 
 
   Consola Finance''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, authentication, and 13 more developer resources.'
-random_paper: 12
+random_paper: 8
 rate_limits:
 - limit_count: 3
   name: Consola Finance Rate Limits
@@ -173,7 +175,7 @@ scopes:
   summary_line: 5 scopes · authorizationCode/clientCredentials
 score:
   band: thin
-  composite: 35.6
+  composite: 35.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -182,9 +184,9 @@ score:
       mean: 18.8
       score: 15.7
       weight: 0.15
-    base: 36.09
+    base: 35.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.63
+    uncapped: 35.35
   coverage:
     artifact_dirs: 14
     catalog_earned: 49.0
@@ -192,12 +194,12 @@ score:
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 39.0
-    developer_ergonomics: 59.5
+    developer_ergonomics: 58.1
     discoverability: 73.2
     operational_transparency: 54.8
   previous_composite: 35.6
@@ -208,8 +210,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -37,6 +37,11 @@ apis:
   slug: brokervsadvisor-com-mcp-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/brokervsadvisor-com/capabilities/brokervsadvisor-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/brokervsadvisor-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/brokervsadvisor-com/agentic-access/brokervsadvisor-com-agentic-access.yml
   title: ''
@@ -175,8 +180,8 @@ overview: 'Broker vs Advisor publishes 1 API contract, indexed on the [APIs.io](
   The Broker vs Advisor catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Broker vs Advisor''s developer surface includes authentication and 24 more developer resources.'
-random_paper: 0
+  Broker vs Advisor''s developer surface includes authentication and 25 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 90

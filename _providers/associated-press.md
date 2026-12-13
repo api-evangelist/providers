@@ -15,18 +15,20 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
@@ -36,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-28'
+  score: 43.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -73,7 +76,7 @@ apis:
   description: The Monitors and Alerts API from Associated Press — 10 operation(s) for monitors and alerts.
   name: Associated Press Monitors and Alerts API
   slug: associated-press-monitors-and-alerts-api
-artifact_total: 23
+artifact_total: 37
 collections:
 - collection_type: open
   name: Associated Press AP Media Account API
@@ -85,6 +88,79 @@ collections:
   name: Associated Press AP Media Account Monitors and Alerts API
   slug: open-associated-press-monitors-and-alerts-api
 common:
+- group: design
+  href: https://artifacts.apis.io/associated-press/rules/associated-press-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/associated-press-rules.yml
+- group: design
+  href: https://artifacts.apis.io/associated-press/json-ld/associated-press-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/associated-press-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/associated-press/vocabulary/associated-press-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/associated-press-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/associated-press/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/associated-press/data-model/associated-press-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/associated-press-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/associated-press/security/associated-press-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/associated-press-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/associated-press/errors/associated-press-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/associated-press-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/associated-press/conformance/associated-press-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/associated-press-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/associated-press/well-known/associated-press-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/associated-press-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/associated-press/hosts/associated-press-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/associated-press-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/associated-press/integrations/associated-press-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/associated-press-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/associated-press/vendors/associated-press-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/associated-press-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.ap.org/terms-and-conditions/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.ap.org/who-we-serve/media/
+- group: auth
+  href: https://artifacts.apis.io/associated-press/security/associated-press-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/associated-press-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/associated-press/plans/associated-press-plans-pricing.yml
   title: ''
@@ -173,6 +249,45 @@ integrations:
   name: Newsroom CMS Integrations
 - description: Election technology vendors integrate AP Elections API for authoritative election result data in voting systems and election night reporting tools.
   name: Election Management Systems
+json_schemas:
+- name: accountdownloadsresponse
+  property_count: 9
+  slug: associated-press-accountdownloadsresponse
+- name: accountfollowedtopicsresponse
+  property_count: 9
+  slug: associated-press-accountfollowedtopicsresponse
+- name: accountplansresponse
+  property_count: 9
+  slug: associated-press-accountplansresponse
+- name: accountquotasresponse
+  property_count: 9
+  slug: associated-press-accountquotasresponse
+- name: accountresponse
+  property_count: 9
+  slug: associated-press-accountresponse
+- name: contentresponse
+  property_count: 9
+  slug: associated-press-contentresponse
+- name: feedresponse
+  property_count: 10
+  slug: associated-press-feedresponse
+- name: monitor
+  property_count: 1
+  slug: associated-press-monitor
+- name: monitorsResponse
+  property_count: 9
+  slug: associated-press-monitors-response
+- name: rssresponse
+  property_count: 1
+  slug: associated-press-rssresponse
+- name: searchresponse
+  property_count: 9
+  slug: associated-press-searchresponse
+jsonld:
+- class_count: 9
+  name: Associated Press Context
+  property_count: 64
+  slug: associated-press-context
 layout: provider
 modified: '2026-10-06'
 name: Associated Press
@@ -181,42 +296,42 @@ network: true
 overview: 'Associated Press publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Account API, Content API, Monitors and Alerts API, and 1 more. Tagged areas include Elections, Journalism, Media, News, and Content.
 
 
-  The Associated Press catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Associated Press catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Associated Press'' developer surface includes engineering blog, authentication, developer portal, documentation, and 10 more developer resources.'
+  Associated Press'' developer surface includes engineering blog, authentication, developer portal, documentation, and 25 more developer resources.'
 plans:
 - name: Associated Press Plans Pricing
   plan_count: 3
   slug: associated-press-plans-pricing
-random_paper: 20
+random_paper: 6
 rate_limits:
 - limit_count: 5
   name: Associated Press Rate Limits
   slug: associated-press-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 94
+  effective_rule_count: 96
   extends:
   - spectral:oas
   name: Associated Press API Rules
-  rule_count: 53
+  rule_count: 55
   severity_counts:
-    error: 47
+    error: 49
     hint: 0
     info: 1
     warn: 5
   slug: associated-press-rules
 score:
-  band: thin
-  composite: 31.1
+  band: developing
+  composite: 42.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: 1.71
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 26.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -224,24 +339,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.16
+    base: 41.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.07
+    uncapped: 42.13
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 47.5
+    artifact_dirs: 31
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 11.0
   facets:
-    access_clarity: 6.4
-    contract_governance: 13.6
-    contract_quality: 52.2
-    developer_ergonomics: 45.2
-    discoverability: 66.1
-    operational_transparency: 11.9
+    access_clarity: 14.9
+    contract_governance: 22.0
+    contract_quality: 67.0
+    developer_ergonomics: 45.9
+    discoverability: 67.9
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -250,20 +365,23 @@ score:
   previous_composite: 31.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 26.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -276,7 +394,15 @@ security:
 - kind: domain-security
   name: Associated Press Domain Security
   slug: associated-press-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: Associated Press Vulnerability Disclosure
+  slug: associated-press-vulnerability-disclosure
+  summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: associated-press-create-monitor-and-view-alerts
+  slug: associated-press-create-monitor-and-view-alerts
 slug: associated-press
 tags:
 - Elections

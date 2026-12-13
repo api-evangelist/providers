@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bound
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.5
-  scored_at: '2026-11-28'
+  score: 45.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -61,51 +63,167 @@ apis:
   baseurl_source: declared
   description: Create, cancel, and track Pix payments from the Clara digital account. Brazil only.
   name: Clarafintech Accounts Payable API
+  phrasing_intents:
+  - id: createPixPaymentV3
+    intent: Pay a vendor by Pix
+    question: How do I pay a Brazilian vendor with a Pix key?
+  - id: cancelPixPaymentV3
+    intent: Cancel a scheduled Pix payment
+    question: Can I stop a Pix payment that hasn't executed yet?
+  - id: getAccountsPayablePaymentV3
+    intent: Check a Pix payment's outcome
+    question: Has my Pix payment been paid, failed or been cancelled?
+  - id: listAccountsPayablePaymentsV3
+    intent: List Pix payments
+    question: Which Pix payments have I made this month?
+  phrasing_ops: 4
   slug: clarafintech-accounts-payable-api
 - baseURL: https://public-api.mx.clara.com
   baseurl_source: declared
   description: OAuth token exchange. Requests also require mutual TLS.
   name: Clarafintech Authentication API
+  phrasing_intents:
+  - id: createOAuthToken
+    intent: Get a short-lived OAuth access token
+    question: How do I get a Bearer token to call the Clara API?
+  phrasing_ops: 1
   slug: clarafintech-authentication-api
 - baseURL: https://public-api.mx.clara.com
   baseurl_source: declared
   description: Retrieve billing statements and statement transactions for reconciliation.
   name: Clarafintech Billing Statements API
+  phrasing_intents:
+  - id: listBillingStatementsV3
+    intent: List billing statements
+    question: Which billing statements are available for reconciliation?
+  - id: listBillingStatementTransactionsV3
+    intent: List transactions on a billing statement
+    question: What transactions are on a specific billing statement?
+  phrasing_ops: 2
   slug: clarafintech-billing-statements-api
 - baseURL: https://public-api.mx.clara.com
   baseurl_source: declared
   description: Create, list, retrieve, lock, unlock, update, and cancel corporate cards.
   name: Clarafintech Cards API
+  phrasing_intents:
+  - id: listCardsV3
+    intent: List corporate cards
+    question: Which cards are issued to a particular employee?
+  - id: createCardV3
+    intent: Issue a new corporate card
+    question: How do I issue a virtual card to an employee?
+  - id: getCardV3
+    intent: Get a corporate card
+    question: What are the details of one card?
+  - id: deleteCardV3
+    intent: Cancel a corporate card
+    question: How do I permanently cancel a card?
+  - id: setCardLockV3
+    intent: Lock or unlock a card
+    question: How do I lock a card from the API?
+  - id: updateCardThresholdV3
+    intent: Change a card's spending limit
+    question: How do I raise a card's spending limit?
+  phrasing_ops: 6
   slug: clarafintech-cards-api
 - baseURL: https://public-api.mx.clara.com
   baseurl_source: declared
   description: Brazil-only digital account movement search.
   name: Clarafintech Digital Account API
+  phrasing_intents:
+  - id: listDigitalAccountTransactionsV3
+    intent: List digital account transactions
+    question: How do I see PIX, TED and bill movements in my digital account?
+  - id: getDigitalAccountBalanceV3
+    intent: Get digital account balance
+    question: What is the available balance of my digital account?
+  phrasing_ops: 2
   slug: clarafintech-digital-account-api
 - baseURL: https://public-api.mx.clara.com
   baseurl_source: declared
   description: Retrieve structured invoice, receipt, and other document data extracted from transactions.
   name: Clarafintech Extracted Documents API
+  phrasing_intents:
+  - id: listTransactionExtractedDocumentsV3
+    intent: List extracted documents for a transaction
+    question: Which receipts or documents were extracted from a transaction?
+  phrasing_ops: 1
   slug: clarafintech-extracted-documents-api
 - baseURL: https://public-api.mx.clara.com
   baseurl_source: declared
   description: Retrieve Mexico CFDI invoice metadata linked to transactions.
   name: Clarafintech Invoices API
+  phrasing_intents:
+  - id: listTransactionInvoicesV3
+    intent: List CFDI invoices for a transaction
+    question: Which Mexico CFDI invoices are attached to a transaction?
+  - id: listInvoicesV3
+    intent: List invoices
+    question: Can I find invoices by invoice number or issuer RFC?
+  phrasing_ops: 2
   slug: clarafintech-invoices-api
 - baseURL: https://public-api.mx.clara.com
   baseurl_source: declared
   description: Retrieve reimbursement data for out-of-pocket expenses.
   name: Clarafintech Reimbursements API
+  phrasing_intents:
+  - id: listReimbursementsV3
+    intent: List expense reimbursements
+    question: Which reimbursements have been paid out?
+  - id: getReimbursementV3
+    intent: Get one reimbursement
+    question: What are the details of a specific reimbursement?
+  phrasing_ops: 2
   slug: clarafintech-reimbursements-api
 - baseURL: https://public-api.mx.clara.com
   baseurl_source: declared
   description: Search card transactions and retrieve linked documents or fiscal data.
   name: Clarafintech Transactions API
+  phrasing_intents:
+  - id: listTransactionsV3
+    intent: Search transactions
+    question: How do I reconcile my company's spend against transactions?
+  - id: getTransactionV3
+    intent: Get a transaction
+    question: What are the details of one transaction?
+  - id: listTransactionDocumentsV3
+    intent: List documents attached to a transaction
+    question: Where can I download the receipts attached to a transaction?
+  - id: bulkBindTransactionLabelsV3
+    intent: Label many transactions at once
+    question: Can I tag several transactions with the same label in one request?
+  - id: listTransactionInvoicesV3
+    intent: List Mexico CFDI invoices for a transaction
+    question: Which CFDI invoice was issued for a transaction?
+  - id: listTransactionExtractedDocumentsV3
+    intent: List structured extracted documents for a transaction
+    question: What extracted documents, like receipts or invoices, are attached to a transaction?
+  - id: listBillingStatementTransactionsV3
+    intent: List transactions on a billing statement
+    question: Which transactions made up a particular billing statement?
+  phrasing_ops: 7
   slug: clarafintech-transactions-api
 - baseURL: https://public-api.mx.clara.com
   baseurl_source: declared
   description: Create, update, retrieve, delete, and filter users by identity, role, status, manager, or location.
   name: Clarafintech Users API
+  phrasing_intents:
+  - id: listUsersV3
+    intent: List company users
+    question: Who are the employees in our company account?
+  - id: createUserV3
+    intent: Add a new company user
+    question: How do I add a new employee to the company account?
+  - id: getUserV3
+    intent: Get a company user
+    question: What role and location does a particular employee hold?
+  - id: updateUserV3
+    intent: Update a company user
+    question: Can I change an employee's role or location?
+  - id: deleteUserV3
+    intent: Delete a company user
+    question: How do I remove an employee from the company account?
+  phrasing_ops: 5
   slug: clarafintech-users-api
 artifact_total: 34
 common:
@@ -371,7 +489,7 @@ plans:
 - name: Clarafintech Plans Pricing
   plan_count: 2
   slug: clarafintech-plans-pricing
-random_paper: 4
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -387,7 +505,7 @@ rules:
   slug: clarafintech-rules
 score:
   band: exemplar
-  composite: 67.1
+  composite: 66.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -402,22 +520,22 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 62.9
+    base: 62.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.13
+    uncapped: 66.83
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 73.8
     catalog_earned_first_party: 8.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 76.6
     contract_governance: 35.6
     contract_quality: 76.7
-    developer_ergonomics: 63.7
+    developer_ergonomics: 62.2
     discoverability: 76.7
     operational_transparency: 28.6
   jurisdiction:
@@ -442,8 +560,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 33.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

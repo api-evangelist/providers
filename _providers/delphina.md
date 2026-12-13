@@ -16,6 +16,11 @@ api_count: 0
 artifact_total: 10
 common:
 - group: other
+  href: https://artifacts.apis.io/delphina/capabilities/delphina-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/delphina-capability-edges.yml
+- group: other
   href: https://artifacts.apis.io/delphina/hosts/delphina-hosts.yml
   title: ''
   type: Hosts
@@ -72,7 +77,7 @@ plans:
 - name: Delphina Plans Pricing
   plan_count: 3
   slug: delphina-plans-pricing
-random_paper: 5
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Delphina Rate Limits

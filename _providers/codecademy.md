@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.3
-  scored_at: '2026-11-28'
+  score: 8.2
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -162,6 +164,10 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/codecademy
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/codecademy/skillsoft-gamut
 created: '2026-05-25'
 description: Codecademy is a New York City–based online learning platform offering interactive coding tutorials, career paths, certifications, and bootcamps across programming languages, data science, AI, cloud computing, cybersecurity, and web development. Founded in 2011 by Zach Sims and Ryan Bubinski, the company built its reputation on browser-based interactive exercises that let learners write and execute code without local setup, and grew to serve millions of registered learners. Codecademy was acquired by Skillsoft in April 2022 for approximately 525 million dollars in a cash-and-stock deal, and now operates as the consumer- and individual- developer-facing brand within Skillsoft's broader corporate learning portfolio, complementing Skillsoft Percipio for enterprise customers. Codecademy's products include the free tier, Codecademy Plus, Codecademy Pro, career paths, skill paths, professional certifications, full cohort-based bootcamps (via Codecademy and Skillsoft's Global Knowledge
   arm), and a workspaces feature for project work. The company does not expose a public developer REST API, SDK, or partner API program for programmatic access to courses, progress, or learner data; its primary surface is the codecademy.com web application and mobile apps, with enterprise content delivery handled through Skillsoft channels.
@@ -174,11 +180,11 @@ network: true
 overview: 'Codecademy is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Education, E-Learning, Coding Tutorials, Bootcamps, and Developer Education.
 
 
-  Codecademy''s developer surface includes pricing, documentation, engineering blog, status page, terms of service, privacy policy, GitHub presence, and 22 more developer resources.'
-random_paper: 24
+  Codecademy''s developer surface includes pricing, documentation, engineering blog, status page, terms of service, privacy policy, GitHub presence, and 23 more developer resources.'
+random_paper: 2
 score:
   band: emerging
-  composite: 12.2
+  composite: 13.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -187,9 +193,9 @@ score:
       mean: 18.4
       score: 15.7
       weight: 0.15
-    base: 12.64
+    base: 13.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.23
+    uncapped: 13.43
   coverage:
     artifact_dirs: 6
     catalog_earned: 27.0
@@ -197,12 +203,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 17.9
     discoverability: 50.0
     operational_transparency: 14.3
   previous_composite: 12.2
@@ -213,8 +219,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

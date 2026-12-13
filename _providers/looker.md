@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -72,6 +74,32 @@ apis:
   baseurl_source: declared
   description: The Projects API from Looker — 14 operation(s) for projects.
   name: Looker Projects API
+  phrasing_intents:
+  - id: looker.projects.locations.get
+    intent: Get a Looker location
+    question: What details are available for one Looker location?
+  - id: looker.projects.locations.list
+    intent: List Looker locations
+    question: Which Looker locations are available in my project?
+  - id: looker.projects.locations.operations.get
+    intent: Get a long-running operation
+    question: Has my long-running Looker operation finished?
+  - id: looker.projects.locations.operations.delete
+    intent: Delete a long-running operation
+    question: Can I delete a Looker operation record I no longer care about?
+  - id: looker.projects.locations.operations.cancel
+    intent: Cancel a long-running operation
+    question: Can I cancel a Looker operation that is still running?
+  - id: looker.projects.locations.operations.list
+    intent: List long-running operations
+    question: What long-running operations are in progress for my Looker instance?
+  - id: looker.projects.locations.instances.get
+    intent: Get a Looker instance
+    question: What are the details of one Looker instance?
+  - id: looker.projects.locations.instances.delete
+    intent: Delete a Looker instance
+    question: Can I delete a Looker instance?
+  phrasing_ops: 20
   slug: looker-projects-api
 artifact_total: 140
 collections:
@@ -697,7 +725,7 @@ plans:
 - name: Looker Price Estimates
   plan_count: 0
   slug: looker-price-estimates
-random_paper: 2
+random_paper: 8
 rate_limits:
 - limit_count: 3
   name: Looker Rate Limits
@@ -745,7 +773,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 59.0
+  composite: 60.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -755,7 +783,7 @@ score:
       score: 26.5
       weight: 0.15
     - against: base
-      contribution: -2.0
+      contribution: -2.21
       facet: open_source
       score: 40.0
       weight: 0.1
@@ -765,36 +793,36 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.02
+    base: 62.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.02
+    uncapped: 60.87
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 85.0
     catalog_earned_first_party: 24.0
     catalog_gap: 30.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 76.3
-    developer_ergonomics: 54.8
+    contract_quality: 82.2
+    developer_ergonomics: 57.7
     discoverability: 58.3
     operational_transparency: 71.4
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 59.0
+  previous_composite: 59.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 14.3
-      total: 7
+      marker_coverage: 100.0
+      total: 1
     mcp: first-party
   regulatory:
     applies: true
@@ -802,8 +830,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

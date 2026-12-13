@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-28'
+  score: 30.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -60,41 +62,120 @@ apis:
   baseurl_source: declared
   description: Account and credit management.
   name: UpLead Account API
+  phrasing_intents:
+  - id: getCredits
+    intent: Check my remaining API credit balance
+    question: How many API credits do I have left on my account?
+  phrasing_ops: 1
   slug: uplead-account-api
 - baseURL: https://api.uplead.com/v2/
   baseurl_source: declared
   description: Combined person and company lookup.
   name: UpLead Combined API
+  phrasing_intents:
+  - id: combinedSearchGet
+    intent: Look up a person and their company by email
+    question: Can I get a person's profile along with their company details in one call?
+  - id: combinedSearchPost
+    intent: Look up a person and company by email (POST)
+    question: Is there a POST form of the combined person and company lookup?
+  phrasing_ops: 2
   slug: uplead-combined-api
 - baseURL: https://api.uplead.com/v2/
   baseurl_source: declared
   description: Company search and enrichment operations.
   name: UpLead Company API
+  phrasing_intents:
+  - id: companySearchGet
+    intent: Look up a company by domain, name or ID
+    question: How do I get enriched company data for a company by its domain?
+  - id: companySearchPost
+    intent: Look up a company by domain, name or ID (POST)
+    question: Can I submit a company lookup in a POST body instead of query parameters?
+  - id: companyNameToDomainGet
+    intent: Find a company's domain from its name
+    question: What is the primary domain for a company by its name?
+  - id: companyNameToDomainPost
+    intent: Find a company's domain from its name (POST)
+    question: Can I send the company name to resolve its domain in a POST body?
+  - id: getCompanyLogo
+    intent: Get a company's logo by domain
+    question: How do I get a company's logo image from its domain?
+  phrasing_ops: 5
   slug: uplead-company-api
 - baseURL: https://api.uplead.com/v2/
   baseurl_source: declared
   description: Contact list management operations.
   name: UpLead Lists API
+  phrasing_intents:
+  - id: getLists
+    intent: List my contact lists
+    question: Which contact lists exist in my account?
+  - id: createList
+    intent: Create a contact list
+    question: How do I create a new list to store contacts?
+  - id: getList
+    intent: Get a contact list
+    question: What is in one of my contact lists?
+  - id: deleteList
+    intent: Delete a contact list
+    question: How do I delete a contact list I no longer need?
+  - id: getListContacts
+    intent: List contacts in a list
+    question: Which contacts are in a particular list?
+  - id: addContactsToList
+    intent: Add contacts to a list
+    question: How do I add existing contacts to a list?
+  - id: deleteContactsFromList
+    intent: Remove contacts from a list
+    question: How do I take contacts out of a list?
+  phrasing_ops: 7
   slug: uplead-lists-api
 - baseURL: https://api.uplead.com/v2/
   baseurl_source: declared
   description: Person/contact search and enrichment operations.
   name: UpLead Person API
+  phrasing_intents:
+  - id: personSearchGet
+    intent: Look up a person by email or name and domain
+    question: Can I find a contact's profile by their email address?
+  - id: personSearchPost
+    intent: Search for a person by email or name and domain (POST)
+    question: Can I send a person lookup by email in a POST body?
+  phrasing_ops: 2
   slug: uplead-person-api
 - baseURL: https://api.uplead.com/v2/
   baseurl_source: declared
   description: Prospector search operations for discovering contacts.
   name: UpLead Prospector API
+  phrasing_intents:
+  - id: prospectorSearch
+    intent: Find people at a company by domain
+    question: How do I find the sales director at a company from its website?
+  - id: prospectorProSearch
+    intent: Search people across many companies
+    question: How do I find people in a specific industry across several companies?
+  phrasing_ops: 2
   slug: uplead-prospector-api
 - baseURL: https://api.uplead.com/v2/
   baseurl_source: declared
   description: Reference data lookups.
   name: UpLead Reference API
+  phrasing_intents:
+  - id: searchIndustriesGet
+    intent: Search the industry database
+    question: Which industry codes can I use to filter my prospecting search?
+  phrasing_ops: 1
   slug: uplead-reference-api
 - baseURL: https://api.uplead.com/v2/
   baseurl_source: declared
   description: General search operations.
   name: UpLead Search API
+  phrasing_intents:
+  - id: quickSearch
+    intent: Search contacts or companies
+    question: How do I find a contact or company by name or domain?
+  phrasing_ops: 1
   slug: uplead-search-api
 artifact_total: 37
 collections:
@@ -349,7 +430,7 @@ plans:
 - name: UpLead Price Estimates
   plan_count: 0
   slug: uplead-price-estimates
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: UpLead Rate Limits
@@ -368,7 +449,7 @@ rules:
   slug: uplead-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 56.0
+  composite: 55.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -383,9 +464,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.17
+    base: 55.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.99
+    uncapped: 55.73
   coverage:
     artifact_dirs: 41
     catalog_earned: 74.3
@@ -393,12 +474,12 @@ score:
     catalog_gap: 40.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 72.3
     contract_governance: 14.4
     contract_quality: 61.6
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 66.1
     operational_transparency: 47.6
   jurisdiction:
@@ -423,8 +504,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -18,16 +18,17 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-28'
+  score: 27.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -80,7 +82,7 @@ apis:
   description: Search engine result page extraction
   name: SOAX SERP Data API
   slug: soax-serp-data-api
-artifact_total: 25
+artifact_total: 38
 collections:
 - collection_type: open
   name: SOAX Proxy Management Ecommerce Data API
@@ -101,6 +103,99 @@ collections:
   name: SOAX Proxy Management Ecommerce Data Web Data API
   slug: open-soax-web-data-api
 common:
+- group: design
+  href: https://artifacts.apis.io/soax/rules/soax-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/soax-rules.yml
+- group: design
+  href: https://artifacts.apis.io/soax/rules/soax-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/soax-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/soax/json-ld/soax-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/soax-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/soax/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/soax/data-model/soax-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/soax-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://soax.com/trust
+- group: design
+  href: https://artifacts.apis.io/soax/errors/soax-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/soax-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/soax/conformance/soax-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/soax-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/soax/llms/soax-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/soax-llms.txt
+- group: other
+  href: https://artifacts.apis.io/soax/a2a/soax-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/soax-a2a.yml
+- group: auth
+  href: https://artifacts.apis.io/soax/well-known/soax-helpcenter-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/soax-helpcenter-security.txt
+- group: agent
+  href: https://artifacts.apis.io/soax/well-known/soax-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/soax-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/soax/hosts/soax-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/soax-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/soax/vendors/soax-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/soax-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://soax.com/legal/terms-of-use
+- group: operate
+  title: ''
+  type: Support
+  url: https://soax.com/support
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://soax.com/legal/privacy-policy
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developers.soax.com
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.soax.com/getting-started/what-is-soax
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.soax.com/llms.txt
 - group: commercial
   href: https://artifacts.apis.io/soax/plans/soax-plans-pricing.yml
   title: ''
@@ -156,10 +251,6 @@ common:
   title: ''
   type: Pricing
   url: https://soax.com/pricing
-- group: start
-  title: ''
-  type: Signup
-  url: https://soax.com/get-started
 - group: company
   title: ''
   type: Blog
@@ -205,9 +296,45 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/soax.png
 json_schemas:
+- name: CarriersResponse
+  property_count: 1
+  slug: soax-carriers-response
+- name: CitiesResponse
+  property_count: 1
+  slug: soax-cities-response
+- name: DetachIpRequest
+  property_count: 0
+  slug: soax-detach-ip-request
+- name: EcommerceRequest
+  property_count: 3
+  slug: soax-ecommerce-request
+- name: EcommerceResponse
+  property_count: 7
+  slug: soax-ecommerce-response
 - name: SOAX Fetch Content Request
   property_count: 4
   slug: soax-fetch-request
+- name: IpListResponse
+  property_count: 1
+  slug: soax-ip-list-response
+- name: IpOperationResponse
+  property_count: 3
+  slug: soax-ip-operation-response
+- name: IspsResponse
+  property_count: 1
+  slug: soax-isps-response
+- name: RegionsResponse
+  property_count: 1
+  slug: soax-regions-response
+- name: SerpRequest
+  property_count: 6
+  slug: soax-serp-request
+- name: SerpResponse
+  property_count: 5
+  slug: soax-serp-response
+- name: UpdateIpRequest
+  property_count: 0
+  slug: soax-update-ip-request
 json_structures:
 - name: SOAX Fetch Request Structure
   property_count: 0
@@ -228,7 +355,7 @@ overview: 'SOAX publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The SOAX catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SOAX''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, code examples, and 13 more developer resources.'
+  SOAX''s developer surface includes support, getting-started guide, API reference, authentication, documentation, pricing, engineering blog, and 31 more developer resources.'
 plans:
 - name: SOAX Plans Pricing
   plan_count: 6
@@ -236,7 +363,7 @@ plans:
 - name: SOAX Price Estimates
   plan_count: 0
   slug: soax-price-estimates
-random_paper: 1
+random_paper: 23
 rate_limits:
 - limit_count: 5
   name: SOAX Rate Limits
@@ -266,15 +393,15 @@ rules:
     warn: 5
   slug: soax-rules
 score:
-  band: developing
-  composite: 44.7
+  band: strong
+  composite: 57.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.09
+      contribution: 2.14
       facet: regulatory
       mean: 15.1
-      score: 15.7
+      score: 29.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -282,41 +409,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.29
+    base: 55.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.68
+    uncapped: 57.01
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 72.4
+    artifact_dirs: 37
+    catalog_earned: 76.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 42.6
+    catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 12.3
   facets:
-    access_clarity: 61.7
-    contract_governance: 27.3
-    contract_quality: 69.3
-    developer_ergonomics: 28.6
-    discoverability: 57.1
-    operational_transparency: 7.1
+    access_clarity: 74.5
+    contract_governance: 31.8
+    contract_quality: 72.0
+    developer_ergonomics: 45.9
+    discoverability: 75.0
+    operational_transparency: 16.7
   previous_composite: 44.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 29.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -334,6 +464,10 @@ security:
   name: SOAX Trust Center
   slug: soax-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
+skill_count: 1
+skills:
+- name: soax-ip-whitelist-management
+  slug: soax-ip-whitelist-management
 slug: soax
 tags:
 - Proxy

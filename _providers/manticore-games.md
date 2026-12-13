@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: 'The Core creator scripting API — a Lua-based developer surface for programming multiplayer game logic in the Core editor. Organized into namespaces (Chat, Storage, Leaderboards, Input, UI, VoiceChat, '
@@ -98,7 +97,7 @@ overview: 'Manticore Games is listed with 1 API on the [APIs.io](https://apis.io
 
 
   Manticore Games'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, and 4 more developer resources.'
-random_paper: 24
+random_paper: 20
 score:
   band: emerging
   composite: 13.2
@@ -136,15 +135,14 @@ score:
     regions:
     - north-america
   previous_composite: 13.2
-  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

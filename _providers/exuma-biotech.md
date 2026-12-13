@@ -1,0 +1,153 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-12'
+api_count: 0
+artifact_total: 1
+common:
+- group: other
+  href: https://artifacts.apis.io/exuma-biotech/hosts/exuma-biotech-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/exuma-biotech-hosts.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://exumabio.com/legal-notice/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://exumabio.com/news/
+- group: auth
+  href: https://artifacts.apis.io/exuma-biotech/security/exuma-biotech-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/exuma-biotech-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://exumabio.com/
+coverage:
+  checked: '2026-12-01'
+  detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found on the provider's hosts.
+  evidence:
+  - status: 403
+    url: https://exumabio.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-12-01'
+description: EXUMA Biotech is a clinical‑stage biotechnology company focused on advancing gene vector delivery technologies to improve patient access to innovative cell and gene therapies. The company develops proprietary platforms for viral vector manufacturing, optimization, and delivery, aiming to accelerate the development and commercialization of next‑generation gene‑editing and cell‑based treatments.
+image: https://exumabio.com/wp-content/uploads/2024/06/t-cell.png
+layout: provider
+modified: '2026-12-01'
+name: EXUMA Biotech
+nav: Providers
+network: true
+overview: EXUMA Biotech is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Gene Therapy, Clinical Stage, and Healthcare.
+random_paper: 7
+score:
+  band: minimal
+  composite: 5.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.35
+      facet: regulatory
+      mean: 12.1
+      score: 3.1
+      weight: 0.15
+    base: 6.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.35
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 8.5
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 50.0
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 5.4
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 3.1
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: EXUMA Biotech Domain Security
+  slug: exuma-biotech-domain-security
+  summary_line: TLSv1.3 · DNSSEC · DMARC
+slug: exuma-biotech
+tags:
+- Company
+- Biotechnology
+- Gene Therapy
+- Clinical Stage
+- Healthcare
+website: https://exumabio.com/
+---

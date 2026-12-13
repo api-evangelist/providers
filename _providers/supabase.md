@@ -15,28 +15,29 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: verified
-    idempotency: false
+    idempotency: verified
     markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: distinct
+    openapi_examples: partial
+    operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -45,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.9
-  scored_at: '2026-11-28'
+  score: 61.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 0
@@ -54,7 +55,7 @@ agentic_access:
   operation_count: 78
   slug: supabase-agentic-access
   summary_line: 78 operations · 48 acting
-api_count: 5
+api_count: 6
 apis:
 - description: 'The Supabase Realtime API provides WebSocket-based subscriptions for real-time data changes from PostgreSQL databases. It supports three channel types: database change events (INSERT/UPDATE/DELETE on '
   name: Supabase Realtime API
@@ -430,11 +431,64 @@ apis:
     question: What happens after the user returns from the OAuth provider?
   phrasing_ops: 2
   slug: supabase-oauth-api
-artifact_total: 85
+- baseURL: https://api.supabase.com
+  baseurl_source: declared
+  description: Advisors related endpoints
+  name: Supabase Advisors API
+  slug: supabase-advisors-api
+- baseURL: https://api.supabase.com
+  baseurl_source: declared
+  description: Analytics related endpoints
+  name: Supabase Analytics API
+  slug: supabase-analytics-api
+- baseURL: https://api.supabase.com
+  baseurl_source: declared
+  description: Auth related endpoints
+  name: Supabase Auth API
+  slug: supabase-auth-api
+- baseURL: https://api.supabase.com
+  baseurl_source: declared
+  description: Billing related endpoints
+  name: Supabase Billing API
+  slug: supabase-billing-api
+- baseURL: https://api.supabase.com
+  baseurl_source: declared
+  description: Edge related endpoints
+  name: Supabase Edge Functions API
+  slug: supabase-edge-functions-api
+- baseURL: https://api.supabase.com
+  baseurl_source: declared
+  description: Environments related endpoints
+  name: Supabase Environments API
+  slug: supabase-environments-api
+- baseURL: https://api.supabase.com
+  baseurl_source: declared
+  description: The Profile API from Supabase, for profile.
+  name: Supabase Profile API
+  slug: supabase-profile-api
+- baseURL: https://api.supabase.com
+  baseurl_source: declared
+  description: The Realtime API from Supabase, for realtime.
+  name: Supabase Realtime API
+  slug: supabase-realtime-api
+- baseURL: https://api.supabase.com
+  baseurl_source: declared
+  description: Rest related endpoints
+  name: Supabase Rest API
+  slug: supabase-rest-api
+- baseURL: https://api.supabase.com
+  baseurl_source: declared
+  description: Visit [https://supabase.github.io/storage/](https://supabase.github.io/storage/) for complete documentation.
+  name: Supabase Storage API
+  slug: supabase-storage-api
+artifact_total: 136
 asyncapis:
 - description: 'The Supabase Realtime API enables real-time communication over WebSocket connections using the Phoenix Channel protocol (v2). It supports three main features: Postgres Changes for subscribing to INSER'
   name: Supabase Realtime API
   slug: supabase-realtime-api-asyncapi
+- description: ''
+  name: Supabase Webhooks
+  slug: supabase-webhooks
 collections:
 - collection_type: open
   name: Supabase Auth Admin API
@@ -512,6 +566,157 @@ collections:
   name: Supabase Auth Admin User Management API
   slug: open-supabase-user-management-api
 common:
+- group: design
+  href: https://artifacts.apis.io/supabase/rules/supabase-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/supabase-rules.yml
+- group: design
+  href: https://artifacts.apis.io/supabase/rules/supabase-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/supabase-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/supabase/rules/supabase-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/supabase-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/supabase/json-ld/supabase-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/supabase-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/supabase/vocabulary/supabase-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/supabase-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/supabase/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/supabase/asyncapi/supabase-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/supabase-webhooks.yml
+- group: docs
+  href: https://artifacts.apis.io/supabase/asyncapi/supabase-realtime-api-asyncapi.yml
+  title: ''
+  type: AsyncAPI
+  url: asyncapi/supabase-realtime-api-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/supabase/data-model/supabase-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/supabase-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/supabase/cli/supabase-cli.yml
+  title: ''
+  type: CLI
+  url: cli/supabase-cli.yml
+- group: design
+  href: https://artifacts.apis.io/supabase/conventions/supabase-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/supabase-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/supabase/conventions/supabase-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/supabase-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://supabase.com/security
+- group: design
+  href: https://artifacts.apis.io/supabase/errors/supabase-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/supabase-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/supabase/conformance/supabase-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/supabase-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/supabase/overlays/supabase-admin-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/supabase-admin-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/supabase/llms/supabase-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/supabase-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/supabase/well-known/supabase-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/supabase-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/supabase/hosts/supabase-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/supabase-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/supabase/integrations/supabase-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/supabase-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/supabase/vendors/supabase-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/supabase-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/supabase/packages/supabase-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/supabase-packages.yml
+- group: build
+  href: https://artifacts.apis.io/supabase/packages/supabase-packages.yml
+  title: ''
+  type: Packages
+  url: packages/supabase-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://supabase.com/terms
+- group: auth
+  title: ''
+  type: Security
+  url: https://supabase.com/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://supabase.com/privacy
+- group: start
+  title: ''
+  type: Login
+  url: https://supabase.com/dashboard/sign-in
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://supabase.com/solutions/developers
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://supabase.com/changelog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://supabase.com/docs/guides/api/quickstart
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://supabase.com/llms.txt
+- group: auth
+  href: https://artifacts.apis.io/supabase/scopes/supabase-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/supabase-scopes.yml
 - group: commercial
   href: https://artifacts.apis.io/supabase/plans/supabase-plans-pricing.yml
   title: ''
@@ -606,6 +811,18 @@ common:
   title: ''
   type: Attestations
   url: compliance/supabase-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/supabase/mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/supabase/evals
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://supabase.com/.well-known/agent-skills/index.json
 created: '2026-05-02'
 description: Supabase is an open-source Firebase alternative that provides a suite of backend services built on top of PostgreSQL. It offers a managed PostgreSQL database with auto-generated REST and GraphQL APIs via PostgREST, real-time data subscriptions via WebSockets, user authentication with JWT (GoTrue), file storage with S3-compatible object storage, edge compute via globally distributed TypeScript functions on the Deno runtime, and a management API for programmatic control of projects and organizations. Supabase is available as a fully managed cloud service (app.supabase.com) and as a self-hosted open-source deployment.
 examples:
@@ -645,9 +862,126 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/supabase.png
 json_schemas:
+- name: ActivateCustomHostnameRequest
+  property_count: 1
+  slug: supabase-activate-custom-hostname-request
+- name: ActivateVanitySubdomainRequest
+  property_count: 1
+  slug: supabase-activate-vanity-subdomain-request
+- name: AdminCreateUserRequest
+  property_count: 9
+  slug: supabase-admin-create-user-request
+- name: AdminUpdateUserRequest
+  property_count: 9
+  slug: supabase-admin-update-user-request
+- name: ApiKey
+  property_count: 2
+  slug: supabase-api-key
+- name: AuthResponse
+  property_count: 6
+  slug: supabase-auth-response
+- name: AuthSettings
+  property_count: 5
+  slug: supabase-auth-settings
+- name: Bucket
+  property_count: 8
+  slug: supabase-bucket
+- name: CopyObjectRequest
+  property_count: 4
+  slug: supabase-copy-object-request
+- name: CreateBucketRequest
+  property_count: 5
+  slug: supabase-create-bucket-request
+- name: CreateFunctionRequest
+  property_count: 4
+  slug: supabase-create-function-request
+- name: CreateMigrationRequest
+  property_count: 1
+  slug: supabase-create-migration-request
+- name: CreateOrganizationRequest
+  property_count: 1
+  slug: supabase-create-organization-request
+- name: CreateProjectRequest
+  property_count: 5
+  slug: supabase-create-project-request
+- name: CreateSecretRequest
+  property_count: 2
+  slug: supabase-create-secret-request
+- name: CustomHostname
+  property_count: 2
+  slug: supabase-custom-hostname
+- name: DatabaseMigration
+  property_count: 3
+  slug: supabase-database-migration
+- name: EdgeFunction
+  property_count: 8
+  slug: supabase-edge-function
+- name: EnrollMfaRequest
+  property_count: 3
+  slug: supabase-enroll-mfa-request
+- name: IdTokenGrantRequest
+  property_count: 3
+  slug: supabase-id-token-grant-request
+- name: MfaChallenge
+  property_count: 2
+  slug: supabase-mfa-challenge
+- name: MfaFactor
+  property_count: 6
+  slug: supabase-mfa-factor
+- name: MoveObjectRequest
+  property_count: 4
+  slug: supabase-move-object-request
+- name: NetworkRestrictions
+  property_count: 1
+  slug: supabase-network-restrictions
+- name: ObjectResponse
+  property_count: 1
+  slug: supabase-object-response
+- name: OrganizationMember
+  property_count: 4
+  slug: supabase-organization-member
+- name: Organization
+  property_count: 5
+  slug: supabase-organization
+- name: OtpRequest
+  property_count: 3
+  slug: supabase-otp-request
+- name: PasswordGrantRequest
+  property_count: 3
+  slug: supabase-password-grant-request
 - name: Supabase Project
   property_count: 12
   slug: supabase-project
+- name: Secret
+  property_count: 1
+  slug: supabase-secret
+- name: ServiceHealth
+  property_count: 3
+  slug: supabase-service-health
+- name: SignUpRequest
+  property_count: 5
+  slug: supabase-sign-up-request
+- name: StorageObject
+  property_count: 8
+  slug: supabase-storage-object
+- name: UpdateBucketRequest
+  property_count: 3
+  slug: supabase-update-bucket-request
+- name: UpdateFunctionRequest
+  property_count: 2
+  slug: supabase-update-function-request
+- name: UpdateUserRequest
+  property_count: 5
+  slug: supabase-update-user-request
+- name: User
+  property_count: 15
+  slug: supabase-user
+- name: VanitySubdomain
+  property_count: 2
+  slug: supabase-vanity-subdomain
+- name: VerifyOtpRequest
+  property_count: 6
+  slug: supabase-verify-otp-request
 json_structures:
 - name: Supabase Project Structure
   property_count: 0
@@ -669,13 +1003,13 @@ modified: '2026-09-16'
 name: Supabase
 nav: Providers
 network: true
-overview: 'Supabase publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Realtime API, Admin API, Authentication API, and 18 more. Tagged areas include Backend-as-a-Service, PostgreSQL, Open Source, Authentication, and Real-Time.
+overview: 'Supabase publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Realtime API, Admin API, Authentication API, and 28 more. Tagged areas include Backend-as-a-Service, PostgreSQL, Open Source, Authentication, and Real-Time.
 
 
-  The Supabase catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Supabase catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Supabase''s developer surface includes authentication, documentation, pricing, engineering blog, and 17 more developer resources.'
+  Supabase''s developer surface includes CLI, changelog, getting-started guide, API reference, authentication, documentation, pricing, and 49 more developer resources.'
 plans:
 - name: Supabase Plans Pricing
   plan_count: 17
@@ -683,7 +1017,7 @@ plans:
 - name: Supabase Price Estimates
   plan_count: 0
   slug: supabase-price-estimates
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 8
   name: Supabase Rate Limits
@@ -724,62 +1058,75 @@ rules:
     info: 2
     warn: 8
   slug: supabase-rules
+scopes:
+- name: Supabase Scopes
+  scope_count: 26
+  slug: supabase-scopes
+  summary_line: 26 scopes · authorizationCode
 score:
-  band: developing
-  composite: 49.8
+  band: exemplar
+  composite: 76.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.86
+      contribution: 4.5
       facet: regulatory
       mean: 15.1
-      score: 27.5
+      score: 45.1
       weight: 0.15
     - against: peer mean
-      contribution: 0.4
+      contribution: 2.62
       facet: upsert
       mean: 7.06
-      score: 11.1
+      score: 33.3
       weight: 0.1
-    base: 47.49
+    base: 69.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.75
+    uncapped: 76.93
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 62.5
+    artifact_dirs: 46
+    catalog_earned: 76.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 52.5
+    catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 27.1
   facets:
-    access_clarity: 51.1
-    contract_governance: 13.6
-    contract_quality: 64.8
-    developer_ergonomics: 35.0
+    access_clarity: 85.1
+    contract_governance: 45.5
+    contract_quality: 69.4
+    developer_ergonomics: 73.8
     discoverability: 71.7
-    operational_transparency: 40.5
+    operational_transparency: 61.9
   previous_composite: 49.8
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 20
+      total: 30
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 45.1
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
-    score: 11.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/supabase/supabase-2026-06-20T194707.png
 security:
 - kind: authentication
@@ -797,7 +1144,7 @@ security:
 - kind: trust-center
   name: Supabase Trust Center
   slug: supabase-trust-center
-  summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR
+  summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 skill_count: 2
 skills:
 - name: supabase-postgres-best-practices

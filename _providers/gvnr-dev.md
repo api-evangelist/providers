@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-28'
+  score: 30.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -93,6 +95,11 @@ apis:
   slug: gvnr-dev-rate-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/gvnr-dev/capabilities/gvnr-dev-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/gvnr-dev-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/gvnr-dev/agentic-access/gvnr-dev-agentic-access.yml
   title: ''
@@ -185,6 +192,10 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/mightbesaad/gvnr
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://gvnr.dev/.well-known/agent-skills/index.json
 created: '2026-11-10'
 description: Gvnr provides budget and spend control for AI agents, enforcing per‑agent USD caps, cost limits, and rate limits before each LLM/API call. It offers a hosted MCP endpoint settled in USDC on Base, with no proxy or self‑hosting required. The platform aims to help developers manage AI costs and ensure financial governance across deployments.
 jsonld:
@@ -203,8 +214,8 @@ overview: 'Gvnr publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The Gvnr catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Gvnr''s developer surface includes authentication, documentation, pricing, and 17 more developer resources.'
-random_paper: 3
+  Gvnr''s developer surface includes authentication, documentation, pricing, and 19 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -220,7 +231,7 @@ rules:
   slug: gvnr-dev-rules
 score:
   band: thin
-  composite: 34.6
+  composite: 34.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -235,22 +246,22 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 33.36
+    base: 32.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.65
+    uncapped: 34.05
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 45.8
     catalog_earned_first_party: 0.0
     catalog_gap: 69.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.6
   facets:
-    access_clarity: 17.0
+    access_clarity: 12.8
     contract_governance: 22.0
     contract_quality: 53.0
-    developer_ergonomics: 21.4
+    developer_ergonomics: 22.6
     discoverability: 73.2
     operational_transparency: 19.0
   previous_composite: 34.6
@@ -269,12 +280,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 22.2
+screenshot: https://apis.io/screenshots/gvnr-dev/gvnr-dev-2026-12-08T213626.png
 security:
 - kind: authentication
   name: Gvnr Authentication

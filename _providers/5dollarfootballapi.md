@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 42.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -59,36 +61,95 @@ apis:
   baseurl_source: declared
   description: The bookmakers quoted by the odds endpoints.
   name: 5DollarFootballAPI Bookmakers API
+  phrasing_intents:
+  - id: bookmakers
+    intent: List bookmakers that take bets
+    question: Which bookmakers accept bets on football fixtures?
+  phrasing_ops: 1
   slug: 5dollarfootballapi-bookmakers-api
 - baseURL: https://api.5dollarfootballapi.com/v1
   baseurl_source: declared
   description: The country master referenced by league and team records.
   name: 5DollarFootballAPI Countries API
+  phrasing_intents:
+  - id: countries
+    intent: List football countries
+    question: Which countries are in the football database?
+  phrasing_ops: 1
   slug: 5dollarfootballapi-countries-api
 - baseURL: https://api.5dollarfootballapi.com/v1
   baseurl_source: declared
   description: 'Matches: the daily window and per-fixture detail — events, statistics, odds and odds history.'
   name: 5DollarFootballAPI Fixtures API
+  phrasing_intents:
+  - id: fixtures
+    intent: List football fixtures and results
+    question: What football matches were played today?
+  - id: fixture
+    intent: Get a fixture with its goals and odds
+    question: What were the goals and cards in a specific match?
+  - id: odds
+    intent: Get odds for a fixture
+    question: What were the opening, closing and in-play odds for a match?
+  - id: oddsHistory
+    intent: Get the odds movement history for a fixture
+    question: How did the odds for a fixture move over time?
+  - id: events
+    intent: Get the match event timeline
+    question: What goals, cards and substitutions happened in a match?
+  - id: statistics
+    intent: Get live match statistics
+    question: What is the possession and shot count in a live match?
+  phrasing_ops: 6
   slug: 5dollarfootballapi-fixtures-api
 - baseURL: https://api.5dollarfootballapi.com/v1
   baseurl_source: declared
   description: Competitions and their seasons, plus a whole season of fixtures.
   name: 5DollarFootballAPI Leagues API
+  phrasing_intents:
+  - id: leagues
+    intent: List football leagues
+    question: Which football leagues are most popular?
+  - id: league
+    intent: Get a football league
+    question: What seasons does a league have?
+  - id: leagueFixtures
+    intent: Get a league's fixtures
+    question: Can I get a league's fixtures for a past season?
+  phrasing_ops: 3
   slug: 5dollarfootballapi-leagues-api
 - baseURL: https://api.5dollarfootballapi.com/v1
   baseurl_source: declared
   description: League tables — points, and the corner and card tables.
   name: 5DollarFootballAPI Standings API
+  phrasing_intents:
+  - id: standings
+    intent: Get league standings
+    question: What are the league standings for a given season?
+  phrasing_ops: 1
   slug: 5dollarfootballapi-standings-api
 - baseURL: https://api.5dollarfootballapi.com/v1
   baseurl_source: declared
   description: Your plan, limits and usage.
   name: 5DollarFootballAPI Status API
+  phrasing_intents:
+  - id: status
+    intent: Check my plan, limits and today's usage
+    question: What plan am I on and what are my limits?
+  phrasing_ops: 1
   slug: 5dollarfootballapi-status-api
 - baseURL: https://api.5dollarfootballapi.com/v1
   baseurl_source: declared
   description: Clubs and national teams, plus their fixture history.
   name: 5DollarFootballAPI Teams API
+  phrasing_intents:
+  - id: team
+    intent: Get a team
+    question: What are the details of a football team?
+  - id: teamFixtures
+    intent: List a team's fixtures
+    question: What are a team's upcoming and past matches?
+  phrasing_ops: 2
   slug: 5dollarfootballapi-teams-api
 artifact_total: 17
 common:
@@ -306,7 +367,7 @@ plans:
 - name: 5DollarFootballAPI Price Estimates
   plan_count: 0
   slug: 5dollarfootballapi-price-estimates
-random_paper: 10
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -322,7 +383,7 @@ rules:
   slug: 5dollarfootballapi-rules
 score:
   band: strong
-  composite: 63.1
+  composite: 62.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -331,22 +392,22 @@ score:
       mean: 15.1
       score: 35.3
       weight: 0.15
-    base: 60.05
+    base: 59.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.08
+    uncapped: 62.88
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 65.2
     catalog_earned_first_party: 12.0
     catalog_gap: 49.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
     contract_quality: 72.1
-    developer_ergonomics: 40.5
+    developer_ergonomics: 39.5
     discoverability: 91.1
     operational_transparency: 42.9
   previous_composite: 63.1
@@ -365,8 +426,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -108,7 +108,7 @@ plans:
 - name: RESTful Services Plans Pricing
   plan_count: 3
   slug: restful-services-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 5
   name: RESTful Services Rate Limits

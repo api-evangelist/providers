@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 17.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://aideepfake.io
@@ -51,6 +53,11 @@ apis:
   slug: aideepfake-io-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/aideepfake-io/capabilities/aideepfake-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/aideepfake-io-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/aideepfake-io/plans/aideepfake-io-plans-pricing.yml
   title: ''
@@ -168,12 +175,12 @@ overview: 'Face AI is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Face AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Face AI''s developer surface includes pricing, changelog, engineering blog, documentation, and 13 more developer resources.'
+  Face AI''s developer surface includes pricing, changelog, engineering blog, documentation, and 14 more developer resources.'
 plans:
 - name: Face AI Plans Pricing
   plan_count: 12
   slug: aideepfake-io-plans-pricing
-random_paper: 10
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -189,7 +196,7 @@ rules:
   slug: aideepfake-io-rules
 score:
   band: thin
-  composite: 30.1
+  composite: 30.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -198,21 +205,22 @@ score:
       mean: 17.9
       score: 12.3
       weight: 0.15
-    base: 30.94
+    base: 30.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.1
+    uncapped: 30.04
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 71.8
     catalog_earned_first_party: 12.0
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.1
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 26.1
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 73.2
     operational_transparency: 14.3
   needs_work:
@@ -221,6 +229,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 30.1
   provenance:
     conformance: derived
     contracts:
@@ -235,12 +244,14 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 12.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/aideepfake-io/aideepfake-io-2026-12-08T092118.png
 security:
 - kind: domain-security
   name: Face AI Domain Security

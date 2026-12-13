@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: Manga Database and Community
@@ -70,10 +69,10 @@ name: MangaDex
 nav: Providers
 network: true
 overview: MangaDex is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Anime and Public APIs.
-random_paper: 5
+random_paper: 25
 score:
   band: minimal
-  composite: 1.7
+  composite: 2.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -82,9 +81,9 @@ score:
       mean: 15.1
       score: 0.0
       weight: 0.15
-    base: 3.93
+    base: 4.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 1.67
+    uncapped: 2.38
   coverage:
     artifact_dirs: 3
     catalog_earned: 22.0
@@ -98,18 +97,17 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 39.3
+    discoverability: 46.4
     operational_transparency: 0.0
-  previous_composite: 1.7
-  provenance: null
+  previous_composite: 2.4
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-28'
+  score: 36.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -59,21 +61,53 @@ apis:
   baseurl_source: declared
   description: Server-side and client-side action functions invoked by Bubble workflows.
   name: Bubble Action API
+  phrasing_intents:
+  - id: invokeServerAction
+    intent: Run a server-side action
+    question: How do I call a server-side action from a plugin?
+  - id: invokeClientAction
+    intent: Run a client-side action
+    question: Can a client-side action manipulate the DOM?
+  phrasing_ops: 2
   slug: bubble-action-api
 - baseURL: https://{appname}.bubbleapps.io/api/1.1
   baseurl_source: declared
   description: Helpers exposed on the runtime context object.
   name: Bubble Context API
+  phrasing_intents:
+  - id: contextAsync
+    intent: Run an asynchronous operation
+    question: How do I wrap a long-running async operation in a server action?
+  - id: contextRequest
+    intent: Make an outbound HTTP request
+    question: How do I call an external API from a server-side action?
+  phrasing_ops: 2
   slug: bubble-context-api
 - baseURL: https://{appname}.bubbleapps.io/api/1.1
   baseurl_source: declared
   description: Visual element lifecycle hooks invoked by the Bubble page renderer.
   name: Bubble Element API
+  phrasing_intents:
+  - id: initializeElement
+    intent: Initialize a custom element
+    question: How do I set up a custom element's DOM and state when it loads?
+  - id: updateElement
+    intent: Update a custom element's properties
+    question: How does a custom element react when its bound properties change?
+  phrasing_ops: 2
   slug: bubble-element-api
 - baseURL: https://{appname}.bubbleapps.io/api/1.1
   baseurl_source: declared
   description: Database object accessors exposed to plugin code.
   name: Bubble Thing API
+  phrasing_intents:
+  - id: getThingById
+    intent: Look up one database object by id
+    question: How do I fetch a single database object by its id?
+  - id: getThingsById
+    intent: Look up several database objects by id
+    question: How do I fetch a batch of database objects by id?
+  phrasing_ops: 2
   slug: bubble-thing-api
 arazzos:
 - description: Bulk create many records of a data type, then search the type to verify they landed.
@@ -106,7 +140,7 @@ arazzos:
 - description: Find a record by a key field and update it if it exists, otherwise create it.
   name: Bubble Upsert a Thing
   slug: bubble-upsert-thing-workflow
-artifact_total: 74
+artifact_total: 80
 collections:
 - collection_type: postman
   name: Bubble Data API
@@ -139,6 +173,69 @@ collections:
   name: Bubble Data Action Workflow API
   slug: open-bubble-workflow-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/bubble/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://bubble.io/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://bubble.io/privacy
+- group: design
+  href: https://artifacts.apis.io/bubble/rules/bubble-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bubble-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bubble/rules/bubble-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bubble-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bubble/data-model/bubble-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/bubble-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/bubble/conformance/bubble-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/bubble-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/bubble/overlays/bubble-action-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/bubble-action-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/bubble/llms/bubble-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/bubble-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/bubble/well-known/bubble-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bubble-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bubble/hosts/bubble-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bubble-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/bubble/integrations/bubble-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/bubble-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/bubble/vendors/bubble-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bubble-vendors.yml
 - group: company
   title: ''
   type: Website
@@ -257,10 +354,6 @@ common:
   url: https://manual.bubble.io/account-and-marketplace/account-and-billing/pricing-plans.md
 - group: start
   title: ''
-  type: Signup
-  url: https://bubble.io/signup
-- group: start
-  title: ''
   type: Login
   url: https://bubble.io/login
 - group: start
@@ -299,14 +392,6 @@ common:
   title: ''
   type: StatusPage
   url: https://status.bubble.io/
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://bubble.io/legal/terms-of-service
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://bubble.io/legal/privacy
 - group: auth
   title: ''
   type: Compliance
@@ -315,10 +400,6 @@ common:
   title: ''
   type: Security
   url: https://manual.bubble.io/help-guides/security/api-security.md
-- group: auth
-  title: ''
-  type: TrustCenter
-  url: https://bubble.io/trust
 - group: other
   title: ''
   type: Glossary
@@ -397,6 +478,14 @@ common:
   title: ''
   type: Attestations
   url: compliance/bubble-compliance.yml
+coverage:
+  checked: '2026-12-07'
+  detail: Documentation is rendered via JavaScript on manual.bubble.io, preventing machine‑readable spec discovery.
+  evidence:
+  - status: 200
+    url: https://manual.bubble.io/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-06'
 description: Bubble is a no-code application development platform that lets builders ship full-stack web and mobile apps without writing code. Bubble exposes three developer APIs — the Data API for CRUD against the app database, the Workflow API for triggering backend automations, and a JavaScript Plugin API for extending the platform with custom actions and elements. Server-side consumption is metered in Workload Units (WU) bundled into a tiered subscription (Free, Starter, Growth, Team, Enterprise) with overage pricing for additional WU and storage.
 examples:
@@ -467,15 +556,33 @@ integrations:
 - description: Outbound notifications and inbound webhooks for team collaboration.
   name: Slack
 json_schemas:
+- name: ActionProperties
+  property_count: 0
+  slug: bubble-action-properties
+- name: BubbleList
+  property_count: 3
+  slug: bubble-bubble-list
+- name: BubbleThing
+  property_count: 4
+  slug: bubble-bubble-thing
+- name: ClientContext
+  property_count: 0
+  slug: bubble-client-context
 - name: Bubble Data Search Response
   property_count: 1
   slug: bubble-data-search-response
 - name: Bubble Data Thing
   property_count: 5
   slug: bubble-data-thing
+- name: ElementInstance
+  property_count: 0
+  slug: bubble-element-instance
 - name: Bubble API Error
   property_count: 2
   slug: bubble-error
+- name: ServerContext
+  property_count: 7
+  slug: bubble-server-context
 - name: Bubble Workflow Response
   property_count: 2
   slug: bubble-workflow-response
@@ -495,7 +602,7 @@ overview: 'Bubble publishes 1 API contract, indexed on the [APIs.io](https://api
   The Bubble catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Bubble''s developer surface includes authentication, documentation, getting-started guide, API reference, pricing, signup flow, developer portal, and 51 more developer resources.'
+  Bubble''s developer surface includes authentication, documentation, getting-started guide, API reference, pricing, developer portal, engineering blog, and 60 more developer resources.'
 plans:
 - name: Bubble Plans Pricing
   plan_count: 6
@@ -503,7 +610,7 @@ plans:
 - name: Bubble Price Estimates
   plan_count: 0
   slug: bubble-price-estimates
-random_paper: 22
+random_paper: 4
 rate_limits:
 - limit_count: 12
   name: Bubble Rate Limits
@@ -534,7 +641,7 @@ rules:
   slug: bubble-rules
 score:
   band: strong
-  composite: 55.0
+  composite: 60.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -549,41 +656,48 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.69
+    base: 59.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.95
+    uncapped: 60.22
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 72.0
+    artifact_dirs: 38
+    catalog_earned: 81.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.0
+    catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.2
   facets:
     access_clarity: 61.7
-    contract_governance: 27.3
-    contract_quality: 54.7
-    developer_ergonomics: 58.3
-    discoverability: 66.1
+    contract_governance: 45.5
+    contract_quality: 60.2
+    developer_ergonomics: 63.3
+    discoverability: 73.2
     operational_transparency: 54.8
   previous_composite: 55.0
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
-      callable: 33.3
+      callable: 0.0
       derived: 0
       marker_coverage: 0.0
-      total: 6
+      total: 4
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

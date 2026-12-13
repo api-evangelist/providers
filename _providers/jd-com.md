@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 17
 apis:
 - description: JOS authorization is JD's OAuth 2.0 flow for shop owners and JD enterprise accounts to grant a partner ISV application access. The platform issues an access token and refresh token scoped per shop / p
@@ -97,6 +99,16 @@ apis:
   slug: ai-ocr
 artifact_total: 21
 common:
+- group: other
+  href: https://artifacts.apis.io/jd-com/hosts/jd-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/jd-com-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/jd-com/integrations/jd-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/jd-com-integration-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/jd-com/plans/jd-com-plans-pricing.yml
   title: ''
@@ -177,6 +189,14 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/jd.com/
+coverage:
+  checked: '2026-12-09'
+  detail: Provider's main site and developer portal return JavaScript shells with no machine-readable specs.
+  evidence:
+  - status: 200
+    url: https://open.jd.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-23'
 description: 'JD.com (Jingdong) is one of China''s largest direct-sales e-commerce platforms, operating a vast first-party retail business and a third-party (POP) marketplace alongside JD Logistics (one of China''s largest integrated logistics networks), JD Health, JD Industrials, JD Property, and JD Cloud. JD exposes two distinct developer platforms: JD Open Platform (open.jd.com) — also known as JOS (Jingdong Open Service) — which hosts the partner / ISV REST API for sellers and ERP / OMS vendors covering ware (product), order, promotion, after-sale, warehouse, finance, customer service, message, JD logistics, and B2B; and JD Cloud (jdcloud.com) — JD''s public cloud with compute (Cloud Virtual Machine, GPU, bare metal, function compute), storage (object, block, file), network (VPC, CDN, load balancer), database (MySQL, TiDB, StarDB, Redis, MongoDB, ClickHouse), AI (JoyBuilder, JoyAgent, JoyCode, OCR, speech), and security services.'
 finops:
@@ -196,19 +216,19 @@ network: true
 overview: 'JD.com (Jingdong) is listed with 17 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include E-Commerce, Marketplace, China, Cloud Platform, and Logistics.
 
 
-  JD.com (Jingdong)''s developer surface includes documentation, API reference, GitHub presence, and 16 more developer resources.'
+  JD.com (Jingdong)''s developer surface includes documentation, API reference, GitHub presence, and 18 more developer resources.'
 plans:
 - name: JD.com (Jingdong) Plans Pricing
   plan_count: 1
   slug: jd-com-plans-pricing
-random_paper: 24
+random_paper: 10
 rate_limits:
 - limit_count: 2
   name: JD.com (Jingdong) Rate Limits
   slug: jd-com-rate-limits
 score:
   band: minimal
-  composite: 7.0
+  composite: 8.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -217,22 +237,22 @@ score:
       mean: 15.1
       score: 0.0
       weight: 0.15
-    base: 9.24
+    base: 11.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 6.97
+    uncapped: 8.83
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 12
     catalog_earned: 44.0
     catalog_earned_first_party: 0.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.8
   facets:
     access_clarity: 4.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
+    developer_ergonomics: 9.3
     discoverability: 71.4
     operational_transparency: 9.5
   jurisdiction:
@@ -243,15 +263,16 @@ score:
     regions:
     - greater-china
   previous_composite: 7.0
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

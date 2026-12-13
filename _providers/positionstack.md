@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -328,7 +330,7 @@ plans:
 - name: positionstack Price Estimates
   plan_count: 0
   slug: positionstack-price-estimates
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 5
   name: positionstack Rate Limits
@@ -368,9 +370,9 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 57.89
+    base: 57.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.42
+    uncapped: 58.4
   coverage:
     artifact_dirs: 27
     catalog_earned: 81.0
@@ -383,7 +385,7 @@ score:
     access_clarity: 68.1
     contract_governance: 27.3
     contract_quality: 72.9
-    developer_ergonomics: 57.1
+    developer_ergonomics: 57.0
     discoverability: 73.2
     operational_transparency: 31.0
   previous_composite: 58.4
@@ -400,8 +402,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

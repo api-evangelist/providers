@@ -1,25 +1,30 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
+  - plans
   - authentication
   - scopes
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,8 +48,15 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.2
-  scored_at: '2026-11-28'
+  score: 56.5
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: Contra Agentic Access
+  operation_count: 3
+  slug: contra-agentic-access
+  summary_line: 3 operations
 api_count: 1
 apis:
 - baseURL: https://contra.com/public-api
@@ -51,12 +64,69 @@ apis:
   description: The Public Api API from Contra — 3 operation(s) for public api.
   name: Contra Public Api
   slug: contra-public-api-api
-artifact_total: 8
+artifact_total: 15
 collections:
 - collection_type: open
   name: Contra Public Public Api API
   slug: open-contra-public-api-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/contra/agentic-access/contra-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/contra-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/contra/plans/contra-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/contra-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/contra/rules/contra-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/contra-rules.yml
+- group: design
+  href: https://artifacts.apis.io/contra/json-ld/contra-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/contra-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/contra/vocabulary/contra-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/contra-vocabulary.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://contra.com/security/work
+- group: other
+  href: https://artifacts.apis.io/contra/hosts/contra-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/contra-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/contra/integrations/contra-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/contra-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/contra/vendors/contra-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/contra-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.contra.com/en/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.contra.com/en/articles/9322381-onboarding-and-completing-your-profile
+- group: auth
+  href: https://artifacts.apis.io/contra/security/contra-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/contra-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/contra/overlays/contra-openapi-overlay.yaml
   title: ''
@@ -159,11 +229,6 @@ common:
   type: DomainSecurity
   url: security/contra-domain-security.yml
 - group: agent
-  href: https://artifacts.apis.io/contra/skills/_index.yml
-  title: ''
-  type: AgentSkill
-  url: skills/_index.yml
-- group: agent
   href: https://artifacts.apis.io/contra/llms/contra-llms.txt
   title: ''
   type: LLMsTxt
@@ -194,8 +259,23 @@ common:
   type: DataLicense
   url: data-license/contra-data-license.yml
 created: '2026-07-17'
-description: Contra is an independent-first, commission-free freelance marketplace and professional network for the jobs and skills of the future, founded in 2019 by Ben Huffman and Gajus Kuizinas and backed by Cowboy Ventures, Unusual Ventures, and NEA. Independents build a portfolio, get discovered, and manage work from inquiry to contract to payment without platform commissions. For developers, Contra exposes a read-only Public API (programs, filters, and expert profiles under https://contra.com/public-api/, authenticated with an X-API-Key header), an attribute-driven Webflow SDK, a React UI-kit, and a hosted, OAuth 2.1-protected Model Context Protocol (MCP) server at https://contra.com/mcp (scope mcp:tools).
+description: Contra is a professional network and freelance marketplace that connects independent talent with companies seeking next‑gen skills. Founded in 2019, it offers a commission‑free platform where freelancers can showcase portfolios, discover opportunities, and manage contracts and payments. Developers can use a read‑only Public API for programs, filters, and expert profiles, as well as SDKs and a hosted Model Context Protocol (MCP) server. The service emphasizes flexibility, transparency, and tools that help both creators and employers bring projects to life efficiently.
 image: https://contra.com/static/opengraph-assets/v2/fallbacks/contra-fallback-open-graph-image.png
+json_schemas:
+- name: ExpertProfileList
+  property_count: 2
+  slug: contra-expert-profile-list
+- name: FilterListResponse
+  property_count: 1
+  slug: contra-filter-list-response
+- name: ProgramSummaryResponse
+  property_count: 1
+  slug: contra-program-summary-response
+jsonld:
+- class_count: 7
+  name: Contra Context
+  property_count: 40
+  slug: contra-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at contra.com over HTTP.
@@ -208,11 +288,15 @@ network: true
 overview: 'Contra publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Public Api. Tagged areas include Company, Future Of Work, Freelance Marketplace, Talent, and Hiring.
 
 
-  The Contra catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Contra catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Contra''s developer surface includes documentation, engineering blog, pricing, signup flow, authentication, and 24 more developer resources.'
-random_paper: 23
+  Contra''s developer surface includes support, getting-started guide, documentation, engineering blog, pricing, signup flow, authentication, and 33 more developer resources.'
+plans:
+- name: Contra Plans Pricing
+  plan_count: 3
+  slug: contra-plans-pricing
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -232,36 +316,37 @@ scopes:
   slug: contra-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: developing
-  composite: 42.5
+  band: strong
+  composite: 57.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.73
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 33.3
       weight: 0.15
-    base: 40.55
+    base: 55.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.54
+    uncapped: 57.85
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 41.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    artifact_dirs: 40
+    catalog_earned: 74.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 15.4
   facets:
-    access_clarity: 51.1
-    contract_governance: 31.8
-    contract_quality: 40.0
-    developer_ergonomics: 32.7
+    access_clarity: 89.4
+    contract_governance: 35.6
+    contract_quality: 54.8
+    developer_ergonomics: 46.5
     discoverability: 75.0
     operational_transparency: 19.0
   previous_composite: 42.5
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 0.0
@@ -275,10 +360,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 33.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -293,6 +378,10 @@ security:
   name: Contra Domain Security
   slug: contra-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: trust-center
+  name: Contra Trust Center
+  slug: contra-trust-center
+  summary_line: SOC 2
 skill_count: 1
 skills:
 - name: Find and filter experts in a Contra program

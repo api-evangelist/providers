@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 0
 artifact_total: 3
 common:
@@ -159,7 +158,7 @@ overview: 'ManyPets is profiled on the [APIs.io](https://apis.io/) network. Tagg
 
 
   ManyPets'' developer surface includes support, engineering blog, signup flow, and 21 more developer resources.'
-random_paper: 23
+random_paper: 13
 score:
   band: emerging
   composite: 20.7
@@ -210,8 +209,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 26.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

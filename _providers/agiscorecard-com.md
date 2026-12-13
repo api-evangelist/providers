@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: near-conformant
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.7
-  scored_at: '2026-11-28'
+  score: 38.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -195,7 +197,7 @@ overview: 'agiscorecard-com publishes 1 API contract, indexed on the [APIs.io](h
 
 
   agiscorecard-com''s developer surface includes changelog and 19 more developer resources.'
-random_paper: 7
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -220,9 +222,9 @@ score:
       mean: 15.1
       score: 8.2
       weight: 0.15
-    base: 32.16
+    base: 32.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.13
+    uncapped: 31.11
   coverage:
     artifact_dirs: 22
     catalog_earned: 56.2
@@ -235,7 +237,7 @@ score:
     access_clarity: 12.8
     contract_governance: 22.0
     contract_quality: 65.3
-    developer_ergonomics: 6.4
+    developer_ergonomics: 6.3
     discoverability: 75.0
     operational_transparency: 14.3
   needs_work:
@@ -261,8 +263,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 8.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

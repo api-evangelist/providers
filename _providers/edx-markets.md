@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 7.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'The EDX Markets institutional trading interface, delivered over the FIX protocol: FIX 5.0 SP2 order entry and drop copy plus FIX and binary (SBE) market data over a FIXT.1.1 session inside a mutually '
@@ -168,14 +170,14 @@ overview: 'EDX Markets is listed with 1 API on the [APIs.io](https://apis.io/) n
 
 
   EDX Markets'' developer surface includes documentation, API reference, support, engineering blog, signup flow, pricing, authentication, and 16 more developer resources.'
-random_paper: 7
+random_paper: 5
 rate_limits:
 - limit_count: 1
   name: EDX Markets Rate Limits
   slug: edx-markets-rate-limits
 score:
   band: thin
-  composite: 33.2
+  composite: 32.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -184,9 +186,9 @@ score:
       mean: 20.6
       score: 23.1
       weight: 0.15
-    base: 32.78
+    base: 32.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.16
+    uncapped: 32.92
   coverage:
     artifact_dirs: 18
     catalog_earned: 40.0
@@ -194,12 +196,12 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 52.4
+    developer_ergonomics: 51.2
     discoverability: 64.3
     operational_transparency: 33.3
   jurisdiction:
@@ -216,8 +218,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

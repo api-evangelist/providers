@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
   gated: none
   gated_source:
   - onboarding
@@ -10,6 +10,7 @@ access_model:
   public: true
   source:
   - plans
+  - authentication
   - security
   trial: false
   try_now: false
@@ -20,7 +21,8 @@ agent_readiness:
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-28'
+  score: 22.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -113,17 +116,22 @@ apis:
   slug: pokeapi-moves-api
 - baseURL: https://pokeapi.co/api/v2
   baseurl_source: declared
-  conformant_ops: 11
-  description: Pokémon, species, abilities, types, stats, natures, egg groups, growth rates, genders, characteristics, and Pokéathlon stats.
-  name: PokéAPI Pokémon API
-  slug: pokeapi-pok-mon-api
-- baseURL: https://pokeapi.co/api/v2
-  baseurl_source: declared
   conformant_ops: 1
   description: Cross-cutting utility resources such as supported languages.
   name: PokéAPI Utility API
   slug: pokeapi-utility-api
-artifact_total: 219
+- baseURL: https://pokeapi.co/api/v2
+  baseurl_source: declared
+  description: Pokémon, species, abilities, types, stats, natures, egg groups, growth rates, genders, characteristics, and Pokéathlon stats.
+  name: PokéAPI Pokémon API
+  slug: pokeapi-pokemon-api
+- baseURL: https://pokeapi.co/api/v2
+  baseurl_source: declared
+  conformant_ops: 11
+  description: Pokémon, species, abilities, types, stats, natures, egg groups, growth rates, genders, characteristics, and Pokéathlon stats.
+  name: PokéAPI Pokémon API
+  slug: pokeapi-pok-mon-api
+artifact_total: 223
 collections:
 - collection_type: open
   name: Poké Berries API
@@ -162,6 +170,74 @@ collections:
   name: PokéAPI
   slug: open-pokeapi
 common:
+- group: commercial
+  href: https://artifacts.apis.io/pokeapi/finops/pokeapi-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/pokeapi-finops.yml
+- group: design
+  href: https://artifacts.apis.io/pokeapi/rules/pokeapi-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/pokeapi-rules.yml
+- group: design
+  href: https://artifacts.apis.io/pokeapi/rules/pokeapi-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/pokeapi-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/pokeapi/json-ld/pokeapi-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/pokeapi-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/pokeapi/vocabulary/pokeapi-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/pokeapi-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/pokeapi/data-model/pokeapi-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/pokeapi-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/pokeapi/authentication/pokeapi-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/pokeapi-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/pokeapi/conformance/pokeapi-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/pokeapi-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/pokeapi/hosts/pokeapi-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/pokeapi-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/pokeapi/integrations/pokeapi-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/pokeapi-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/pokeapi/vendors/pokeapi-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/pokeapi-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/pokeapi/packages/pokeapi-packages.yml
+  title: ''
+  type: Packages
+  url: packages/pokeapi-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://pokeapi.statuspage.io/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.opencollective.com/
 - group: other
   href: https://artifacts.apis.io/pokeapi/capabilities/pokeapi-capability-edges.yml
   title: ''
@@ -508,6 +584,9 @@ json_schemas:
 - name: APIResource
   property_count: 1
   slug: pokeapi-api-resource
+- name: APIResourceList
+  property_count: 4
+  slug: pokeapi-apiresource-list
 - name: BerryFirmness
   property_count: 4
   slug: pokeapi-berry-firmness
@@ -625,6 +704,9 @@ json_schemas:
 - name: NamedAPIResource
   property_count: 2
   slug: pokeapi-named-api-resource
+- name: NamedAPIResourceList
+  property_count: 4
+  slug: pokeapi-named-apiresource-list
 - name: Nature
   property_count: 7
   slug: pokeapi-nature
@@ -834,13 +916,13 @@ modified: '2026-09-16'
 name: PokéAPI
 nav: Providers
 network: true
-overview: 'PokéAPI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Berries API, Contests API, Encounters API, and 9 more. Tagged areas include Pokémon, Open Source, Open Data, REST, and GraphQL.
+overview: 'PokéAPI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Berries API, Contests API, Encounters API, and 10 more. Tagged areas include Pokémon, Open Source, Open Data, REST, and GraphQL.
 
 
   The PokéAPI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  PokéAPI''s developer surface includes developer portal, getting-started guide, pricing, support, Stack Overflow tag, changelog, tooling, and 20 more developer resources.'
+  PokéAPI''s developer surface includes authentication, documentation, developer portal, getting-started guide, pricing, support, Stack Overflow tag, and 34 more developer resources.'
 plans:
 - name: PokéAPI Plans Pricing
   plan_count: 2
@@ -874,49 +956,51 @@ rules:
   slug: pokeapi-rules
 score:
   band: developing
-  composite: 48.9
+  composite: 50.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.68
+      contribution: -0.38
       facet: regulatory
       mean: 13.3
-      score: 8.8
+      score: 10.8
       weight: 0.15
-    base: 49.6
+    base: 50.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.93
+    uncapped: 50.38
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 68.0
+    artifact_dirs: 37
+    catalog_earned: 77.0
     catalog_earned_first_party: 8.0
-    catalog_gap: 47.0
+    catalog_gap: 38.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.5
   facets:
-    access_clarity: 51.1
-    contract_governance: 27.3
-    contract_quality: 60.5
-    developer_ergonomics: 59.5
+    access_clarity: 42.6
+    contract_governance: 31.8
+    contract_quality: 67.1
+    developer_ergonomics: 53.5
     discoverability: 66.1
-    operational_transparency: 19.0
+    operational_transparency: 33.3
   previous_composite: 48.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 11
+      total: 12
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 8.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 10.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -924,6 +1008,10 @@ score:
     reason: read_only
 screenshot: https://apis.io/screenshots/pokeapi/pokeapi-2026-06-20T191844.png
 security:
+- kind: authentication
+  name: PokéAPI Authentication
+  slug: pokeapi-authentication
+  summary_line: 1 scheme
 - kind: domain-security
   name: PokéAPI Domain Security
   slug: pokeapi-domain-security

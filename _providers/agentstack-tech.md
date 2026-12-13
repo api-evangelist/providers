@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.1
-  scored_at: '2026-11-28'
+  score: 55.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 882
   human_in_the_loop: 17
@@ -327,6 +329,11 @@ asyncapis:
   name: Agentstack Tech Webhooks
   slug: agentstack-tech-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/agentstack-tech/capabilities/agentstack-tech-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/agentstack-tech-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/agentstack-tech/agentic-access/agentstack-tech-agentic-access.yml
   title: ''
@@ -703,8 +710,8 @@ overview: 'AgentStack publishes 1 API contract, indexed on the [APIs.io](https:/
   The AgentStack catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  AgentStack''s developer surface includes pricing, authentication, and 30 more developer resources.'
-random_paper: 18
+  AgentStack''s developer surface includes pricing, authentication, and 31 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -720,14 +727,14 @@ rules:
   slug: agentstack-tech-rules
 score:
   band: developing
-  composite: 52.6
+  composite: 48.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -735,22 +742,22 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 44.21
+    base: 41.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.64
+    uncapped: 48.85
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 29
     catalog_earned: 47.8
     catalog_earned_first_party: 0.0
     catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.8
   facets:
-    access_clarity: 63.8
+    access_clarity: 48.9
     contract_governance: 22.0
     contract_quality: 67.9
-    developer_ergonomics: 18.3
+    developer_ergonomics: 17.9
     discoverability: 60.0
     operational_transparency: 16.7
   needs_work:
@@ -775,13 +782,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 61.1
+screenshot: https://apis.io/screenshots/agentstack-tech/agentstack-tech-2026-12-08T091854.png
 security:
 - kind: authentication
   name: AgentStack Authentication

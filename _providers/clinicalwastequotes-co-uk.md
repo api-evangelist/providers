@@ -37,6 +37,11 @@ apis:
   slug: clinicalwastequotes-co-uk-mcp-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/clinicalwastequotes-co-uk/capabilities/clinicalwastequotes-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/clinicalwastequotes-co-uk-capability-edges.yml
 - group: agent
   title: ''
   type: MCPServer
@@ -199,12 +204,12 @@ overview: 'Clinical Waste Quotes publishes 1 API contract, indexed on the [APIs.
   The Clinical Waste Quotes catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Clinical Waste Quotes'' developer surface includes changelog, authentication, support, and 27 more developer resources.'
+  Clinical Waste Quotes'' developer surface includes changelog, authentication, support, and 28 more developer resources.'
 plans:
 - name: Clinical Waste Quotes Plans Pricing
   plan_count: 2
   slug: clinicalwastequotes-co-uk-plans-pricing
-random_paper: 2
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Clinical Waste Quotes Rate Limits

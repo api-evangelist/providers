@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.2
-  scored_at: '2026-11-28'
+  score: 50.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -59,21 +61,53 @@ apis:
   baseurl_source: declared
   description: <p>The availability endpoints return meeting configuration and open time slots used to render booking pages or refresh availability. Depending on the request context (routing, direct link, or reschedu
   name: LeanData 🗓️ Availability API
+  phrasing_intents:
+  - id: postV1SchedulingRouteAndFetchAvailability
+    intent: Route and fetch availability for a booking
+    question: How do I find the right host and their availability for a booking?
+  - id: postV1SchedulingFetchAvailability
+    intent: Refresh availability for a routing token
+    question: Can I refresh availability for a routing token without rerouting?
+  phrasing_ops: 2
   slug: leandata-availability-api
 - baseURL: https://api.leandata.com
   baseurl_source: declared
   description: <p>This section outlines the endpoints used to retrieve scheduling data for building a custom calendaring experience. Both endpoints return the same structure of <strong>read-only</strong> information
   name: LeanData Legacy (still supported) API
+  phrasing_intents:
+  - id: postV1SchedulingRoute
+    intent: Route a scheduling request to a person
+    question: How do I route a scheduling request to the right person without fetching availability?
+  - id: postV1SchedulingRetrieveInfo
+    intent: Book a new meeting
+    question: How do I book a new meeting through the legacy scheduling API?
+  - id: postV1SchedulingRetrieveModificationInfo
+    intent: Reschedule or cancel an existing meeting
+    question: How do I reschedule or cancel an existing meeting?
+  phrasing_ops: 3
   slug: leandata-legacy-still-supported-api
 - baseURL: https://yourinstance.my.salesforce.com
   baseurl_source: declared
   description: The Matching API from LeanData — 1 operation(s) for matching.
   name: LeanData Matching API
+  phrasing_intents:
+  - id: postServicesApexrestLeanDataLeanDataAPI
+    intent: Run one-time routing on records via a graph
+    question: How do I run one-time routing in LeanData for existing Salesforce records that match a SOQL condition?
+  phrasing_ops: 1
   slug: leandata-matching-api
 - baseURL: https://api.leandata.com
   baseurl_source: declared
   description: '<p>Use these endpoints to finalize and book meetings after a timeslot has been selected.</p> <p>⚠️ <strong>Important:</strong> You <strong>must</strong> support both <code>POST /v1/meeting</code> and '
   name: LeanData 📆 Meetings > Create API
+  phrasing_intents:
+  - id: postV1Meeting
+    intent: Book a meeting with a pre-assigned rep
+    question: How do I book a meeting with a rep my routing logic already picked?
+  - id: postV1RoundRobinMeeting
+    intent: Book a meeting with a round-robin rep
+    question: How do I book a meeting with the most appropriate available user from a round-robin pool?
+  phrasing_ops: 2
   slug: leandata-meetings-create-api
 - baseURL: https://api.leandata.com
   baseurl_source: declared
@@ -89,11 +123,24 @@ apis:
   baseurl_source: declared
   description: '<p>This section describes the endpoints used to trigger 1x Routing for creating a custom orchestration experience, as well as to retrieve the status of the resulting job. When invoked, the 1x Routing '
   name: LeanData One Time Routing API
+  phrasing_intents:
+  - id: postOrchestrationV1OneTimeRouting
+    intent: Trigger one-time routing
+    question: How do I kick off one-time routing for a batch of records?
+  - id: getOrchestrationV1OneTimeRouting:jobId
+    intent: Check the status of a One-Time Routing job
+    question: Has my One-Time Routing job finished running yet?
+  phrasing_ops: 2
   slug: leandata-one-time-routing-api
 - baseURL: https://api.leandata.com
   baseurl_source: declared
   description: <p>This section outlines the endpoints used to retrieve Routing Graphs information for building a custom orchestration experience. The endpoint returns information such as trigger node names, the edge
   name: LeanData Retrieve Routing Graphs Information API
+  phrasing_intents:
+  - id: getOrchestrationV1RoutingGraphs
+    intent: List configured routing graphs
+    question: Which routing graphs are configured for leads or contacts?
+  phrasing_ops: 1
   slug: leandata-retrieve-routing-graphs-information-api
 - baseURL: https://api.leandata.com
   baseurl_source: declared
@@ -467,7 +514,7 @@ plans:
 - name: LeanData Plans Pricing
   plan_count: 8
   slug: leandata-plans-pricing
-random_paper: 20
+random_paper: 14
 rate_limits:
 - limit_count: 1
   name: LeanData Rate Limits
@@ -492,7 +539,7 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: strong
-  composite: 61.1
+  composite: 60.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -507,9 +554,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.35
+    base: 57.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.14
+    uncapped: 60.86
   coverage:
     artifact_dirs: 37
     catalog_earned: 64.5
@@ -517,12 +564,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 85.1
     contract_governance: 18.2
     contract_quality: 46.1
-    developer_ergonomics: 61.3
+    developer_ergonomics: 59.9
     discoverability: 81.7
     operational_transparency: 47.6
   previous_composite: 61.1
@@ -548,8 +595,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

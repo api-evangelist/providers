@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 10.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Launchfiles provides a platform for app developers to acquire paying customers, offering tools like drift checks, design UX radar, SEO radar, and checkout verification.
@@ -145,10 +147,10 @@ plans:
 - name: Launchfiles Plans Pricing
   plan_count: 5
   slug: launchfiles-app-plans-pricing
-random_paper: 24
+random_paper: 20
 score:
   band: emerging
-  composite: 19.8
+  composite: 19.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -157,22 +159,22 @@ score:
       mean: 15.1
       score: 19.6
       weight: 0.15
-    base: 19.09
+    base: 19.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.76
+    uncapped: 19.74
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 42.0
     catalog_earned_first_party: 12.0
     catalog_gap: 73.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 66.7
     operational_transparency: 9.5
   needs_work:
@@ -190,13 +192,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/launchfiles-app/launchfiles-app-2026-12-08T224014.png
 security:
 - kind: domain-security
   name: Launchfiles Domain Security

@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-28'
+  score: 26.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 0
@@ -120,7 +122,7 @@ apis:
   description: MODELED. Configurable clinical and administrative forms.
   name: Open Dental Sheets API
   slug: opendental-sheets-api
-artifact_total: 34
+artifact_total: 39
 collections:
 - collection_type: open
   name: Open Dental Accounts & Ledger API
@@ -165,6 +167,44 @@ collections:
   name: Open Dental API
   slug: open-opendental
 common:
+- group: design
+  href: https://artifacts.apis.io/opendental/rules/opendental-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/opendental-rules.yml
+- group: design
+  href: https://artifacts.apis.io/opendental/vocabulary/opendental-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/opendental-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/opendental/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/opendental/errors/opendental-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/opendental-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/opendental/conformance/opendental-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/opendental-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/opendental/hosts/opendental-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/opendental-hosts.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.opendental.com/manual/signupportalhelp.html
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://opendental.com/site/privacypolicy.html
 - group: other
   href: https://artifacts.apis.io/opendental/capabilities/opendental-capability-edges.yml
   title: ''
@@ -220,6 +260,14 @@ common:
   title: ''
   type: Blog
   url: https://opendental.blog/feed/
+coverage:
+  checked: '2026-12-10'
+  detail: API documentation is provided as HTML pages without a machine‑readable OpenAPI/AsyncAPI spec.
+  evidence:
+  - status: 200
+    url: https://www.opendental.com/site/apispecification.html
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-03'
 description: Open Dental is dental practice management software with an openly documented public REST API. The API is hosted at Open Dental headquarters (base https://api.opendental.com/api/v1) and lets approved third-party developers read and write practice data - patients, appointments, providers, procedures, insurance claims, payments, ledger adjustments, fee schedules, recalls, documents, medications and prescriptions, referrals, and clinical sheets - on behalf of Open Dental customers. Requests authenticate with a per-application Developer Key and a per-customer Customer Key sent together in an Authorization ODFHIR {DeveloperKey}/{CustomerKey} header. The public spec documents 130+ resource groups with GET/POST/PUT/DELETE operations. Open Dental also runs a local API Service option that talks to the on-premises Open Dental program without routing through Open Dental's servers, and a separate FHIR interface.
 finops:
@@ -242,12 +290,12 @@ overview: 'Open Dental publishes 1 API contract, indexed on the [APIs.io](https:
   The Open Dental catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Open Dental''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
+  Open Dental''s developer surface includes signup flow, authentication, documentation, engineering blog, and 16 more developer resources.'
 plans:
 - name: Open Dental Plans Pricing
   plan_count: 3
   slug: opendental-plans-pricing
-random_paper: 0
+random_paper: 2
 rate_limits:
 - limit_count: 4
   name: Open Dental Rate Limits
@@ -267,14 +315,14 @@ rules:
   slug: opendental-rules
 score:
   band: thin
-  composite: 28.9
+  composite: 34.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.11
+      contribution: -0.06
       facet: regulatory
       mean: 12.1
-      score: 4.7
+      score: 11.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -282,41 +330,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.67
+    base: 35.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.85
+    uncapped: 34.93
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 47.5
+    artifact_dirs: 26
+    catalog_earned: 48.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 66.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.0
   facets:
-    access_clarity: 6.4
-    contract_governance: 13.6
+    access_clarity: 25.5
+    contract_governance: 22.0
     contract_quality: 53.6
-    developer_ergonomics: 31.0
+    developer_ergonomics: 32.0
     discoverability: 66.1
     operational_transparency: 11.9
   previous_composite: 28.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 13
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 4.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 11.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -330,6 +381,18 @@ security:
   name: Open Dental Domain Security
   slug: opendental-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 5
+skills:
+- name: opendental-appointments-create-and-schedule
+  slug: opendental-appointments-create-and-schedule
+- name: opendental-claim-create-and-retrieve
+  slug: opendental-claim-create-and-retrieve
+- name: opendental-create-and-retrieve-patient
+  slug: opendental-create-and-retrieve-patient
+- name: opendental-create-update-adjustments
+  slug: opendental-create-update-adjustments
+- name: opendental-payments-create-and-list
+  slug: opendental-payments-create-and-list
 slug: opendental
 tags:
 - Dental

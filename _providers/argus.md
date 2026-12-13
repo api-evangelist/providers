@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,17 +38,18 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.8
-  scored_at: '2026-11-28'
-api_count: 5
+  score: 21.5
+  scored_at: '2026-12-12'
+api_count: 17
 apis:
 - description: The ARGUS API is a cloud-based integration gateway that provides programmatic access to data in ARGUS Enterprise and other cloud-enabled ARGUS solutions. It enables users to extract and ingest data, t
   name: ARGUS API
@@ -64,7 +66,43 @@ apis:
 - description: Real estate fund management software for modeling and managing the performance of real estate funds, supporting complex fund structures, waterfall calculations, and investor reporting.
   name: ARGUS Taliance
   slug: argus-taliance
-artifact_total: 28
+- description: OAuth 2.0 token operations for API access
+  name: ARGUS Enterprise Authentication API
+  slug: argus-enterprise-authentication-api
+- description: Cash flow projections and analysis
+  name: ARGUS Enterprise Cash Flows API
+  slug: argus-enterprise-cash-flows-api
+- description: View webhook event history and delivery logs
+  name: ARGUS Enterprise Events API
+  slug: argus-enterprise-events-api
+- description: Webhook service health and status
+  name: ARGUS Enterprise Health API
+  slug: argus-enterprise-health-api
+- description: Lease agreements and terms
+  name: ARGUS Enterprise Leases API
+  slug: argus-enterprise-leases-api
+- description: Organize and manage property portfolios
+  name: ARGUS Enterprise Portfolios API
+  slug: argus-enterprise-portfolios-api
+- description: Manage commercial real estate properties and assets
+  name: ARGUS Enterprise Properties API
+  slug: argus-enterprise-properties-api
+- description: Generate and retrieve analytical reports
+  name: ARGUS Enterprise Reports API
+  slug: argus-enterprise-reports-api
+- description: Manage webhook subscriptions
+  name: ARGUS Enterprise Subscriptions API
+  slug: argus-enterprise-subscriptions-api
+- description: Tenant records and contact information
+  name: ARGUS Enterprise Tenants API
+  slug: argus-enterprise-tenants-api
+- description: User management and access control
+  name: ARGUS Enterprise Users API
+  slug: argus-enterprise-users-api
+- description: Property valuations and appraisal data
+  name: ARGUS Enterprise Valuations API
+  slug: argus-enterprise-valuations-api
+artifact_total: 40
 common:
 - group: other
   href: https://artifacts.apis.io/argus/hosts/argus-hosts.yml
@@ -126,10 +164,6 @@ common:
   title: ''
   type: Training
   url: https://www.altusgroup.com/argus/training/
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.altusgroup.com/legal/privacy-policy/
 - group: operate
   title: ''
   type: ReleaseNotes
@@ -197,18 +231,26 @@ common:
   title: ''
   type: Attestations
   url: compliance/argus-compliance.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.altusgroup.com/argus/downloads/argus-developer/
+- group: company
+  title: ''
+  type: Website
+  url: https://www.altusgroup.com/solutions/argus-enterprise/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.altusgroup.com/argus/downloads/argus-enterprise/
 coverage:
-  checked: '2026-10-20'
-  detail: The ARGUS API is described only in product marketing; its documentation link resolves to the downloads page, and the ARGUS Intelligence Platform host (platform.altusintelligence.com) serves an SPA shell for every path while a POST to /mcp is refused 403 at CloudFront, so no public contract exists.
+  checked: '2026-12-07'
+  detail: ARGUS developer downloads page provides only HTML documentation without any OpenAPI or other spec files.
   evidence:
-  - status: 308
-    url: https://www.altusgroup.com/argus/argus-api/
-  - status: 403
-    url: https://platform.altusintelligence.com/mcp
-  - status: 404
-    url: https://www.altusgroup.com/llms.txt
-  reason: customer-only-docs
-  state: gated
+  - status: 200
+    url: https://www.altusgroup.com/argus/downloads/argus-developer/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2024-01-15'
 description: ARGUS is the industry-standard suite of commercial real estate software solutions by Altus Group. The ARGUS platform includes ARGUS Enterprise (property valuation and cash flow forecasting), ARGUS Developer (development feasibility and project management), ARGUS Intelligence Platform (portfolio analytics, asset management, and fund management), ARGUS EstateMaster (property development feasibility), and ARGUS Taliance (real estate fund management). ARGUS is recognized as the industry standard and taught at 200+ universities worldwide. The ARGUS API provides integration capabilities across cloud-enabled ARGUS solutions.
 features:
@@ -251,60 +293,61 @@ modified: '2026-09-14'
 name: ARGUS
 nav: Providers
 network: true
-overview: 'ARGUS is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Altus Group, Asset Management, Commercial Real Estate, Fund Management, and Portfolio Management.
+overview: 'ARGUS is listed with 17 APIs on the [APIs.io](https://apis.io/) network, including Enterprise Authentication API, Enterprise Cash Flows API, Enterprise Events API, and 14 more. Tagged areas include Altus Group, Asset Management, Commercial Real Estate, Fund Management, and Portfolio Management.
 
 
-  ARGUS''s developer surface includes engineering blog, documentation, getting-started guide, developer portal, support, training material, release notes, and 22 more developer resources.'
+  ARGUS''s developer surface includes engineering blog, documentation, getting-started guide, developer portal, support, training material, release notes, and 24 more developer resources.'
 plans:
 - name: ARGUS Plans Pricing
   plan_count: 0
   slug: argus-plans-pricing
-random_paper: 0
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: ARGUS Rate Limits
   slug: argus-rate-limits
 score:
   band: thin
-  composite: 30.8
+  composite: 39.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.68
+      contribution: 0.09
       facet: regulatory
       mean: 15.1
-      score: 19.6
+      score: 15.7
       weight: 0.15
-    base: 30.1
+    base: 38.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.78
+    uncapped: 38.98
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 35.0
+    artifact_dirs: 22
+    catalog_earned: 44.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 80.0
+    catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.2
   facets:
-    access_clarity: 40.4
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 0.0
-    developer_ergonomics: 50.0
+    contract_quality: 42.9
+    developer_ergonomics: 48.8
     discoverability: 64.3
     operational_transparency: 26.2
   previous_composite: 30.8
   provenance:
     conformance: first-party
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 15.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -332,6 +375,10 @@ tags:
 - Portfolio Management
 - Real Estate Software
 - Valuation
+- Development
+- Feasibility Analysis
+- Real Estate
+- Cash Flow Modeling
 use_cases:
 - description: Manage the full commercial real estate investment lifecycle from acquisition underwriting through asset management and disposition.
   name: CRE Investment Lifecycle Management

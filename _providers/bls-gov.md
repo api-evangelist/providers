@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-28'
+  score: 29.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -73,7 +75,7 @@ apis:
   description: Retrieve time series data for BLS statistical series
   name: Bureau of Labor Statistics Time Series API
   slug: bls-gov-time-series-api
-artifact_total: 20
+artifact_total: 22
 collections:
 - collection_type: open
   name: BLS Public Data Popular Series API
@@ -88,6 +90,56 @@ collections:
   name: BLS Public Data API
   slug: open-bls-public-data-api
 common:
+- group: design
+  href: https://artifacts.apis.io/bls-gov/rules/bls-public-data-api-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bls-public-data-api-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bls-gov/rules/bls-gov-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bls-gov-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bls-gov/rules/bls-gov-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bls-gov-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bls-gov/json-ld/bls-gov-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/bls-gov-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/bls-gov/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/bls-gov/data-model/bls-gov-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/bls-gov-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/bls-gov/errors/bls-gov-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/bls-gov-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/bls-gov/conformance/bls-gov-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/bls-gov-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/bls-gov/hosts/bls-gov-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bls-gov-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bls-gov/vendors/bls-gov-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bls-gov-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/bls-gov/plans/bls-gov-plans-pricing.yml
   title: ''
@@ -158,14 +210,6 @@ common:
   title: ''
   type: Facebook
   url: https://www.facebook.com/BLSgov
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/user/blsgov
-- group: company
-  title: ''
-  type: Blog
-  url: https://www.bls.gov/bls/news.htm
 created: '2026-05-25'
 description: The U.S. Bureau of Labor Statistics (BLS) is the principal federal statistical agency responsible for measuring labor market activity, working conditions, price changes, and productivity in the U.S. economy. BLS operates the Public Data API at api.bls.gov, providing programmatic JSON access to published historical time series across more than 75 surveys — including the Consumer Price Index (CPI), Producer Price Index (PPI), Employment Situation (CES), Local Area Unemployment Statistics (LAUS), Quarterly Census of Employment and Wages (QCEW), Occupational Employment and Wage Statistics (OEWS), Employment Cost Index (ECI), Productivity, Import/Export Price Indexes, and Census of Fatal Occupational Injuries (CFOI). Version 1 is open without registration; Version 2 requires a free registration key and provides higher daily limits, more series per request, longer year ranges, catalog metadata, statistical calculations, and annual averages.
 examples:
@@ -205,15 +249,15 @@ network: true
 overview: 'Bureau of Labor Statistics publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Popular Series API, Surveys API, and Time Series API. Tagged areas include Federal Government, Labor Statistics, Economic Data, Consumer Price Index, and Producer Price Index.
 
 
-  The Bureau of Labor Statistics catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Bureau of Labor Statistics catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Bureau of Labor Statistics'' developer surface includes authentication, documentation, YouTube channel, engineering blog, and 14 more developer resources.'
+  Bureau of Labor Statistics'' developer surface includes authentication, documentation, and 24 more developer resources.'
 plans:
 - name: Bureau of Labor Statistics Plans Pricing
   plan_count: 3
   slug: bls-gov-plans-pricing
-random_paper: 22
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: Bureau of Labor Statistics Rate Limits
@@ -230,6 +274,18 @@ rules:
     info: 2
     warn: 4
   slug: bls-gov-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 107
+  extends:
+  - spectral:oas
+  name: Bureau of Labor Statistics API Rules
+  rule_count: 66
+  severity_counts:
+    error: 64
+    hint: 0
+    info: 1
+    warn: 1
+  slug: bls-gov-rules
 - authorship: unmarked
   effective_rule_count: 10
   extends: []
@@ -242,8 +298,8 @@ rules:
     warn: 5
   slug: bls-public-data-api-rules
 score:
-  band: thin
-  composite: 39.1
+  band: developing
+  composite: 40.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -258,22 +314,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 39.61
+    base: 40.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.12
+    uncapped: 40.31
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 64.2
+    artifact_dirs: 33
+    catalog_earned: 65.4
     catalog_earned_first_party: 0.0
-    catalog_gap: 50.9
+    catalog_gap: 49.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 25.5
-    contract_governance: 23.5
+    contract_governance: 31.8
     contract_quality: 70.0
-    developer_ergonomics: 33.3
+    developer_ergonomics: 34.3
     discoverability: 66.1
     operational_transparency: 7.1
   jurisdiction:
@@ -284,19 +340,22 @@ score:
   previous_composite: 39.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -311,6 +370,10 @@ security:
   name: Bureau of Labor Statistics Domain Security
   slug: bls-gov-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
+skill_count: 1
+skills:
+- name: bls-gov-get-multiple-and-single-time-series
+  slug: bls-gov-get-multiple-and-single-time-series
 slug: bls-gov
 tags:
 - Federal Government

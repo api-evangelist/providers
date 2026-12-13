@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 10.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 3
 common:
@@ -118,7 +120,7 @@ overview: 'terralayr is profiled on the [APIs.io](https://apis.io/) network. Tag
 
 
   terralayr''s developer surface includes engineering blog, authentication, and 11 more developer resources.'
-random_paper: 20
+random_paper: 2
 scopes:
 - name: terralayr Scopes
   scope_count: 2
@@ -135,9 +137,9 @@ score:
       mean: 13.2
       score: 26.2
       weight: 0.15
-    base: 13.67
+    base: 13.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.62
+    uncapped: 15.56
   coverage:
     artifact_dirs: 13
     catalog_earned: 27.0
@@ -150,7 +152,7 @@ score:
     access_clarity: 12.8
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 55.4
     operational_transparency: 16.7
   jurisdiction:
@@ -167,8 +169,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 26.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

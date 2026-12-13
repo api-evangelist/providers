@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: REST payment gateway API to initiate transactions, verify transaction status, and process refunds across 150+ payment options (cards, UPI, net banking, wallets, EMI). Requests are authenticated with a
@@ -51,8 +53,31 @@ apis:
 - description: REST payouts API (Wire) to disburse funds over NEFT, RTGS, IMPS and UPI, manage beneficiaries, run vendor and tax payments, and check payout/balance status, authenticated with a merchant key, salt and
   name: Easebuzz Wire Payouts API
   slug: easebuzz-wire-payouts-api
-artifact_total: 4
+artifact_total: 5
 common:
+- group: other
+  href: https://artifacts.apis.io/easebuzz/hosts/easebuzz-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/easebuzz-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/easebuzz/integrations/easebuzz-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/easebuzz-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/easebuzz/vendors/easebuzz-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/easebuzz-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://easebuzz.in/security
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.easebuzz.in/docs/get-started/6v6i0r0x14zly-kyc-documents
 - group: auth
   href: https://artifacts.apis.io/easebuzz/security/easebuzz-domain-security.yml
   title: ''
@@ -174,6 +199,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/easebuzz-data-license.yml
+coverage:
+  checked: '2026-12-09'
+  detail: OpenAPI spec at https://docs.easebuzz.in/openapi.json returns 403, indicating authentication is required.
+  evidence:
+  - status: 403
+    url: https://docs.easebuzz.in/openapi.json
+  reason: auth-required
+  state: gated
 created: '2026-07-17'
 description: Easebuzz is an Indian payments and financial-technology platform providing Software-as-a-Service embedded with payments infrastructure for businesses across India. Its products include a payment gateway supporting 150+ payment options (cards, UPI, net banking, wallets, EMI, BNPL), payment links, and in-store POS; collections products such as EasyCollect subscriptions, InstaCollect virtual accounts, Slices payment splitting and FeesBuzz fee collection; Wire payouts over NEFT, RTGS, IMPS and UPI with vendor and tax payments; sub-merchant management for platforms and marketplaces; Easebuzz Neo connected banking APIs; and SaaS tools including SmartBilling, Teller, Forms and Webstore. Developers integrate through REST APIs authenticated with a merchant key, salt and SHA-512 request hash, backed by official SDKs and e-commerce plugins across web and mobile platforms.
 image: https://ebz-static.s3.ap-south-1.amazonaws.com/easebuzz-static/easebuzz_technology_solutions.png
@@ -185,37 +218,41 @@ network: true
 overview: 'Easebuzz is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Payments, Payment Gateway, and Payouts.
 
 
-  Easebuzz''s developer surface includes documentation, API reference, signup flow, support, engineering blog, pricing, authentication, and 20 more developer resources.'
-random_paper: 15
+  Easebuzz''s developer surface includes getting-started guide, documentation, API reference, signup flow, support, engineering blog, pricing, and 25 more developer resources.'
+plans:
+- name: Easebuzz Plans Pricing
+  plan_count: 0
+  slug: easebuzz-plans-pricing
+random_paper: 5
 score:
-  band: thin
-  composite: 35.7
+  band: developing
+  composite: 39.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.37
+      contribution: 2.16
       facet: regulatory
       mean: 19.5
-      score: 28.6
+      score: 33.9
       weight: 0.15
-    base: 34.37
+    base: 37.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.73
+    uncapped: 39.82
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 23
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.1
   facets:
     access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 59.5
+    developer_ergonomics: 69.8
     discoverability: 73.2
-    operational_transparency: 4.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -226,14 +263,15 @@ score:
   previous_composite: 35.7
   provenance:
     conformance: first-party
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 28.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 33.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

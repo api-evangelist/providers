@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.0
-  scored_at: '2026-11-28'
+  score: 41.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -57,46 +59,160 @@ apis:
   baseurl_source: declared
   description: The Collections API from Exec — 1 operation(s) for collections.
   name: Exec Collections API
+  phrasing_intents:
+  - id: listCollections
+    intent: List scenario collections
+    question: Which collections group my scenarios together?
+  phrasing_ops: 1
   slug: exec-collections-api
 - baseURL: https://api.exec.com/rest/v1
   baseurl_source: declared
   description: The Knowledge Hub - Folders API from Exec — 2 operation(s) for knowledge hub - folders.
   name: Exec Knowledge Hub - Folders API
+  phrasing_intents:
+  - id: listKnowledgeHubFolders
+    intent: List Knowledge Hub folders
+    question: What folders are in my Knowledge Hub workspace?
+  - id: getKnowledgeHubFolder
+    intent: Get a Knowledge Hub folder
+    question: How do I look up one Knowledge Hub folder by its UUID?
+  phrasing_ops: 2
   slug: exec-knowledge-hub-folders-api
 - baseURL: https://api.exec.com/rest/v1
   baseurl_source: declared
   description: The Knowledge Hub - Pages API from Exec — 3 operation(s) for knowledge hub - pages.
   name: Exec Knowledge Hub - Pages API
+  phrasing_intents:
+  - id: listKnowledgeHubPages
+    intent: List Knowledge Hub pages
+    question: Which Knowledge Hub pages exist in my workspace?
+  - id: createKnowledgeHubPage
+    intent: Create a Knowledge Hub page
+    question: How do I create a new Knowledge Hub page?
+  - id: getKnowledgeHubPage
+    intent: Get a Knowledge Hub page
+    question: What is the published content of a Knowledge Hub page?
+  - id: updateKnowledgeHubPage
+    intent: Edit a Knowledge Hub page
+    question: How do I change the content of a Knowledge Hub page?
+  - id: replaceKnowledgeHubPage
+    intent: Replace a Knowledge Hub page (PUT)
+    question: Is there a PUT endpoint that overwrites a Knowledge Hub page?
+  - id: archiveKnowledgeHubPage
+    intent: Archive a Knowledge Hub page
+    question: How do I archive a Knowledge Hub page?
+  - id: listKnowledgeHubPageVersions
+    intent: List a Knowledge Hub page's versions
+    question: What is the version history of a Knowledge Hub page?
+  phrasing_ops: 7
   slug: exec-knowledge-hub-pages-api
 - baseURL: https://api.exec.com/rest/v1
   baseurl_source: declared
   description: The Knowledge Hub - Sources API from Exec — 2 operation(s) for knowledge hub - sources.
   name: Exec Knowledge Hub - Sources API
+  phrasing_intents:
+  - id: listKnowledgeHubSources
+    intent: List Knowledge Hub sources
+    question: Which URLs have I added to Knowledge Hub?
+  - id: createKnowledgeHubSource
+    intent: Add a URL to Knowledge Hub
+    question: How do I add a web page to Knowledge Hub?
+  - id: getKnowledgeHubSource
+    intent: Get a Knowledge Hub source
+    question: What text was extracted from a Knowledge Hub source?
+  - id: deleteKnowledgeHubSource
+    intent: Archive a Knowledge Hub source
+    question: How do I remove a source from Knowledge Hub?
+  phrasing_ops: 4
   slug: exec-knowledge-hub-sources-api
 - baseURL: https://api.exec.com/rest/v1
   baseurl_source: declared
   description: The Scenario Studio API from Exec — 3 operation(s) for scenario studio.
   name: Exec Scenario Studio API
+  phrasing_intents:
+  - id: createScenarioStudioSession
+    intent: Start an interactive scenario creation session
+    question: How do I send a meeting prompt to the AI agent in Scenario Studio so the user can build a scenario interactively?
+  - id: createScenarioJob
+    intent: Create a background scenario creation job
+    question: How do I generate a scenario asynchronously and get a webhook when it's done?
+  - id: getScenarioJob
+    intent: Check a scenario creation job
+    question: Has my scenario job finished yet?
+  - id: cancelScenarioJob
+    intent: Cancel a scenario creation job
+    question: How do I stop a scenario job that's still queued or processing?
+  phrasing_ops: 4
   slug: exec-scenario-studio-api
 - baseURL: https://api.exec.com/rest/v1
   baseurl_source: declared
   description: The Scenarios API from Exec — 6 operation(s) for scenarios.
   name: Exec Scenarios API
+  phrasing_intents:
+  - id: listAssignments
+    intent: List scenario assignments
+    question: Which users have been assigned a scenario to practice?
+  - id: getScenarioAnalyticsSummary
+    intent: Get a scenario's aggregate performance metrics
+    question: What is the average best score and rank for a scenario?
+  - id: getScenarioAnalyticsParticipants
+    intent: Get per-user performance on a scenario
+    question: How did each participant score on a scenario?
+  - id: listScenarios
+    intent: List scenarios in the workspace
+    question: Which scenarios are in my workspace?
+  - id: checkScenarioAccess
+    intent: Check a user's access to a scenario
+    question: Does a user have access to a specific scenario?
+  - id: grantScenarioAccess
+    intent: Grant a user access to a scenario
+    question: How do I give a teammate access to a scenario?
+  - id: assignScenario
+    intent: Assign a scenario to a user
+    question: How do I assign a scenario to a teammate as homework?
+  phrasing_ops: 7
   slug: exec-scenarios-api
 - baseURL: https://api.exec.com/rest/v1
   baseurl_source: declared
   description: The Sessions API from Exec — 2 operation(s) for sessions.
   name: Exec Sessions API
+  phrasing_intents:
+  - id: listSessions
+    intent: List roleplay sessions
+    question: How do I see every practice session a user has done?
+  - id: getSession
+    intent: Get a roleplay session
+    question: What score and rank did a user get in one session?
+  phrasing_ops: 2
   slug: exec-sessions-api
 - baseURL: https://api.exec.com/rest/v1
   baseurl_source: declared
   description: The Skills API from Exec — 2 operation(s) for skills.
   name: Exec Skills API
+  phrasing_intents:
+  - id: listSkills
+    intent: List skills in the workspace
+    question: What skills are available for roleplay evaluation?
+  - id: getSkillProficiency
+    intent: Get a user's proficiency in a skill
+    question: How proficient is a teammate in a specific skill?
+  phrasing_ops: 2
   slug: exec-skills-api
 - baseURL: https://api.exec.com/rest/v1
   baseurl_source: declared
   description: The Workspace API from Exec — 3 operation(s) for workspace.
   name: Exec Workspace API
+  phrasing_intents:
+  - id: getWorkspace
+    intent: Get my workspace's info
+    question: What is the name and region of my Exec workspace?
+  - id: listWorkspaceMembers
+    intent: List members of my workspace
+    question: Who are the members of my workspace?
+  - id: listWorkspaceGroups
+    intent: List groups in my workspace
+    question: What groups exist in my workspace?
+  phrasing_ops: 3
   slug: exec-workspace-api
 artifact_total: 32
 asyncapis:
@@ -356,7 +472,7 @@ plans:
 - name: Exec Price Estimates
   plan_count: 0
   slug: exec-price-estimates
-random_paper: 5
+random_paper: 1
 rate_limits:
 - limit_count: 3
   name: Exec Rate Limits
@@ -376,7 +492,7 @@ rules:
   slug: exec-rules
 score:
   band: exemplar
-  composite: 69.6
+  composite: 69.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -391,9 +507,9 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 65.89
+    base: 65.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.59
+    uncapped: 69.29
   coverage:
     artifact_dirs: 40
     catalog_earned: 68.5
@@ -401,12 +517,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
     contract_quality: 67.0
-    developer_ergonomics: 65.5
+    developer_ergonomics: 64.0
     discoverability: 73.2
     operational_transparency: 47.6
   previous_composite: 69.6
@@ -426,8 +542,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

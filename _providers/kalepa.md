@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -161,7 +163,7 @@ overview: 'Kalepa is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
 
   Kalepa''s developer surface includes engineering blog, signup flow, and 21 more developer resources.'
-random_paper: 24
+random_paper: 6
 score:
   band: emerging
   composite: 18.6
@@ -173,9 +175,9 @@ score:
       mean: 16.6
       score: 21.3
       weight: 0.15
-    base: 17.87
+    base: 17.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.58
+    uncapped: 18.56
   coverage:
     artifact_dirs: 13
     catalog_earned: 27.0
@@ -188,7 +190,7 @@ score:
     access_clarity: 34.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 50.0
     operational_transparency: 26.2
   jurisdiction:
@@ -207,8 +209,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 21.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

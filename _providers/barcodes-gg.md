@@ -1,9 +1,9 @@
 ---
 access_model:
   confidence: medium
-  label: Freemium
+  label: Paid
   onboarding: unknown
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.3
-  scored_at: '2026-11-28'
+  score: 33.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -79,6 +81,16 @@ apis:
   slug: barcodes-gg-products-api
 artifact_total: 19
 common:
+- group: commercial
+  href: https://artifacts.apis.io/barcodes-gg/finops/barcodes-gg-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/barcodes-gg-finops.yml
+- group: build
+  href: https://artifacts.apis.io/barcodes-gg/integrations/barcodes-gg-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/barcodes-gg-integration-edges.yml
 - group: agent
   href: https://artifacts.apis.io/barcodes-gg/agentic-access/barcodes-gg-agentic-access.yml
   title: ''
@@ -261,28 +273,28 @@ overview: 'Barcodes.GG publishes 1 API contract, indexed on the [APIs.io](https:
   The Barcodes.GG catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Barcodes.GG''s developer surface includes authentication, support, engineering blog, getting-started guide, API reference, documentation, and 23 more developer resources.'
+  Barcodes.GG''s developer surface includes authentication, support, engineering blog, getting-started guide, API reference, documentation, and 25 more developer resources.'
 plans:
 - name: Barcodes.GG Plans Pricing
   plan_count: 8
   slug: barcodes-gg-plans-pricing
-random_paper: 20
+random_paper: 22
 rules:
 - authorship: generated
-  effective_rule_count: 60
+  effective_rule_count: 115
   extends:
   - spectral:oas
   name: Barcodes.GG API Rules
-  rule_count: 19
+  rule_count: 74
   severity_counts:
-    error: 17
+    error: 67
     hint: 0
-    info: 1
-    warn: 1
+    info: 4
+    warn: 3
   slug: barcodes-gg-rules
 score:
   band: strong
-  composite: 55.0
+  composite: 54.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -291,22 +303,22 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 54.45
+    base: 54.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.97
+    uncapped: 54.71
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -0.3
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
     contract_quality: 76.7
-    developer_ergonomics: 56.5
+    developer_ergonomics: 55.2
     discoverability: 64.3
     operational_transparency: 0.0
   needs_work:
@@ -315,7 +327,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.7
+  previous_composite: 55.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -332,8 +344,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -348,7 +360,7 @@ security:
 - kind: domain-security
   name: Barcodes.GG Domain Security
   slug: barcodes-gg-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
 skills:
 - name: barcodes-gg-search-and-detail

@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.6
-  scored_at: '2026-11-28'
+  score: 47.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API for Done Bear task‑management platform
@@ -226,6 +228,10 @@ common:
   title: ''
   type: Website
   url: https://donebear.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://donebear.com/.well-known/agent-skills/index.json
 created: '2026-11-05'
 description: Done Bear is a cross‑platform task‑management app that lets users keep a single to‑do list across Windows, macOS, Linux, iPhone and the web. It combines inbox processing, GTD principles and a simple, local‑first design to help organise daily work and long‑term goals.
 finops:
@@ -276,12 +282,12 @@ overview: 'Done Bear publishes 1 API contract, indexed on the [APIs.io](https://
   The Done Bear catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Done Bear''s developer surface includes CLI, changelog, authentication, engineering blog, pricing, getting-started guide, documentation, and 28 more developer resources.'
+  Done Bear''s developer surface includes CLI, changelog, authentication, engineering blog, pricing, getting-started guide, documentation, and 29 more developer resources.'
 plans:
 - name: Done Bear Plans Pricing
   plan_count: 4
   slug: donebear-com-plans-pricing
-random_paper: 0
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 110
@@ -297,7 +303,7 @@ rules:
   slug: donebear-com-rules
 score:
   band: strong
-  composite: 60.8
+  composite: 62.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -312,9 +318,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.22
+    base: 60.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.81
+    uncapped: 62.27
   coverage:
     artifact_dirs: 30
     catalog_earned: 77.8
@@ -322,12 +328,12 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 1.5
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
     contract_quality: 64.9
-    developer_ergonomics: 57.1
+    developer_ergonomics: 64.4
     discoverability: 85.0
     operational_transparency: 52.4
   needs_work:
@@ -336,7 +342,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 59.5
+  previous_composite: 60.8
   provenance:
     conformance: derived
     mcp: first-party
@@ -346,8 +352,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

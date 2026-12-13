@@ -22,12 +22,13 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-28'
+  score: 28.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -53,7 +55,7 @@ agentic_access:
   operation_count: 10
   slug: the-bureau-of-economic-analysis-agentic-access
   summary_line: 10 operations
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://apps.bea.gov/api/data
   baseurl_source: declared
@@ -80,7 +82,32 @@ apis:
   description: State, metropolitan area, and county level economic data.
   name: The Bureau of Economic Analysis Regional API
   slug: the-bureau-of-economic-analysis-regional-api
-artifact_total: 26
+- baseURL: https://apps.bea.gov/api/data/
+  baseurl_source: declared
+  description: The GetData API from The Bureau of Economic Analysis, for getdata.
+  name: The Bureau of Economic Analysis Get Data API
+  slug: the-bureau-of-economic-analysis-getdata-api
+- baseURL: https://apps.bea.gov/api/data/
+  baseurl_source: declared
+  description: The GetDatasetList API from The Bureau of Economic Analysis, for getdatasetlist.
+  name: The Bureau of Economic Analysis Get Dataset List API
+  slug: the-bureau-of-economic-analysis-getdatasetlist-api
+- baseURL: https://apps.bea.gov/api/data/
+  baseurl_source: declared
+  description: The GetParameterList API from The Bureau of Economic Analysis, for getparameterlist.
+  name: The Bureau of Economic Analysis Get Parameter List API
+  slug: the-bureau-of-economic-analysis-getparameterlist-api
+- baseURL: https://apps.bea.gov/api/data/
+  baseurl_source: declared
+  description: The GetParameterValues API from The Bureau of Economic Analysis, for getparametervalues.
+  name: The Bureau of Economic Analysis Get Parameter Values API
+  slug: the-bureau-of-economic-analysis-getparametervalues-api
+- baseURL: https://apps.bea.gov/api/data/
+  baseurl_source: declared
+  description: The GetParameterValuesFiltered API from The Bureau of Economic Analysis, for getparametervaluesfiltered.
+  name: The Bureau of Economic Analysis Get Parameter Values Filtered API
+  slug: the-bureau-of-economic-analysis-getparametervaluesfiltered-api
+artifact_total: 35
 collections:
 - collection_type: open
   name: Bureau of Economic Analysis Industry API
@@ -101,6 +128,86 @@ collections:
   name: Bureau of Economic Analysis API
   slug: open-the-bureau-of-economic-analysis
 common:
+- group: design
+  href: https://artifacts.apis.io/the-bureau-of-economic-analysis/rules/the-bureau-of-economic-analysis-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/the-bureau-of-economic-analysis-rules.yml
+- group: design
+  href: https://artifacts.apis.io/the-bureau-of-economic-analysis/rules/the-bureau-of-economic-analysis-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/the-bureau-of-economic-analysis-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/the-bureau-of-economic-analysis/json-ld/the-bureau-of-economic-analysis-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/the-bureau-of-economic-analysis-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/the-bureau-of-economic-analysis/vocabulary/the-bureau-of-economic-analysis-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/the-bureau-of-economic-analysis-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/the-bureau-of-economic-analysis/data-model/the-bureau-of-economic-analysis-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/the-bureau-of-economic-analysis-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/the-bureau-of-economic-analysis/errors/the-bureau-of-economic-analysis-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/the-bureau-of-economic-analysis-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/the-bureau-of-economic-analysis/conformance/the-bureau-of-economic-analysis-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/the-bureau-of-economic-analysis-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/the-bureau-of-economic-analysis/hosts/the-bureau-of-economic-analysis-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/the-bureau-of-economic-analysis-hosts.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.bea.gov/help/glossary/terms-trade
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.bea.gov/help
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://apps.bea.gov/status/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://apps.bea.gov/API/signup/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.bea.gov/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.bea.gov/news
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.bea.gov/about/leadership
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://apps.bea.gov/developers/r-index.htm
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.bea.gov/news/blog
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://apps.bea.gov/API/swagger/index.htm
 - group: commercial
   href: https://artifacts.apis.io/the-bureau-of-economic-analysis/plans/the-bureau-of-economic-analysis-plans-pricing.yml
   title: ''
@@ -155,10 +262,6 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/us-bea
-- group: docs
-  title: ''
-  type: OpenAPI
-  url: https://raw.githubusercontent.com/api-evangelist/the-bureau-of-economic-analysis/refs/heads/main/openapi/the-bureau-of-economic-analysis-openapi.yml
 - group: other
   title: ''
   type: InteractiveData
@@ -192,9 +295,21 @@ json_schemas:
 - name: BEA Data Point
   property_count: 9
   slug: the-bureau-of-economic-analysis-data-point
+- name: DataResponse
+  property_count: 1
+  slug: the-bureau-of-economic-analysis-data-response
+- name: DatasetListResponse
+  property_count: 1
+  slug: the-bureau-of-economic-analysis-dataset-list-response
 - name: BEA Dataset
   property_count: 2
   slug: the-bureau-of-economic-analysis-dataset
+- name: ParameterListResponse
+  property_count: 1
+  slug: the-bureau-of-economic-analysis-parameter-list-response
+- name: ParameterValuesResponse
+  property_count: 1
+  slug: the-bureau-of-economic-analysis-parameter-values-response
 json_structures:
 - name: The Bureau of Economic Analysis Data Response Structure
   property_count: 0
@@ -209,18 +324,18 @@ modified: '2026-05-19'
 name: The Bureau of Economic Analysis
 nav: Providers
 network: true
-overview: 'The Bureau of Economic Analysis publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Industry API, International API, Metadata API, and 2 more. Tagged areas include Economics, Federal Government, GDP, National Accounts, and Open Data.
+overview: 'The Bureau of Economic Analysis publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Industry API, International API, Metadata API, and 7 more. Tagged areas include Economics, Federal Government, GDP, National Accounts, and Open Data.
 
 
   The The Bureau of Economic Analysis catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  The Bureau of Economic Analysis'' developer surface includes authentication, documentation, signup flow, getting-started guide, and 11 more developer resources.'
+  The Bureau of Economic Analysis'' developer surface includes support, signup flow, engineering blog, API reference, authentication, documentation, getting-started guide, and 25 more developer resources.'
 plans:
 - name: The Bureau of Economic Analysis Plans Pricing
   plan_count: 3
   slug: the-bureau-of-economic-analysis-plans-pricing
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 5
   name: The Bureau of Economic Analysis Rate Limits
@@ -250,34 +365,34 @@ rules:
     warn: 6
   slug: the-bureau-of-economic-analysis-rules
 score:
-  band: thin
-  composite: 34.8
+  band: developing
+  composite: 49.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: 0.8
       facet: regulatory
       mean: 13.3
-      score: 10.8
+      score: 18.6
       weight: 0.15
-    base: 35.15
+    base: 48.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.77
+    uncapped: 49.51
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 58.5
+    artifact_dirs: 29
+    catalog_earned: 72.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 56.5
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 14.7
   facets:
-    access_clarity: 17.0
-    contract_governance: 13.6
-    contract_quality: 61.2
-    developer_ergonomics: 33.3
-    discoverability: 66.1
-    operational_transparency: 11.9
+    access_clarity: 34.0
+    contract_governance: 31.8
+    contract_quality: 66.3
+    developer_ergonomics: 55.8
+    discoverability: 69.6
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -286,20 +401,22 @@ score:
   previous_composite: 34.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 5
+      total: 10
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

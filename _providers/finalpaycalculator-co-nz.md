@@ -40,6 +40,11 @@ apis:
   slug: finalpaycalculator-co-nz-mcp-api
 artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/finalpaycalculator-co-nz/capabilities/finalpaycalculator-co-nz-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/finalpaycalculator-co-nz-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/finalpaycalculator-co-nz/agentic-access/finalpaycalculator-co-nz-agentic-access.yml
   title: ''
@@ -187,12 +192,12 @@ overview: 'Final Pay Calculator NZ publishes 1 API contract, indexed on the [API
   The Final Pay Calculator NZ catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Final Pay Calculator NZ''s developer surface includes authentication and 26 more developer resources.'
+  Final Pay Calculator NZ''s developer surface includes authentication and 27 more developer resources.'
 plans:
 - name: Final Pay Calculator NZ Plans Pricing
   plan_count: 2
   slug: finalpaycalculator-co-nz-plans-pricing
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 2
   name: Final Pay Calculator NZ Rate Limits

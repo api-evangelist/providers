@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -152,7 +154,7 @@ overview: 'Codility is profiled on the [APIs.io](https://apis.io/) network. Tagg
 
 
   Codility''s developer surface includes engineering blog, pricing, support, changelog, and 18 more developer resources.'
-random_paper: 7
+random_paper: 25
 score:
   band: emerging
   composite: 25.3
@@ -164,9 +166,9 @@ score:
       mean: 18.8
       score: 17.6
       weight: 0.15
-    base: 25.51
+    base: 25.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.33
+    uncapped: 25.31
   coverage:
     artifact_dirs: 12
     catalog_earned: 27.0
@@ -179,7 +181,7 @@ score:
     access_clarity: 63.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 48.2
     operational_transparency: 33.3
   previous_composite: 25.3
@@ -195,8 +197,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

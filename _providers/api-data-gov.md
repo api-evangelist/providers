@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -127,6 +129,11 @@ apis:
   slug: api-data-gov-open-search-api
 artifact_total: 32
 common:
+- group: other
+  href: https://artifacts.apis.io/api-data-gov/capabilities/api-data-gov-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/api-data-gov-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/api-data-gov/agentic-access/api-data-gov-agentic-access.yml
   title: ''
@@ -270,8 +277,8 @@ overview: 'api.data.gov publishes 2 API contracts, indexed on the [APIs.io](http
   The api.data.gov catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  api.data.gov''s developer surface includes signup flow, documentation, API reference, support, and 14 more developer resources.'
-random_paper: 2
+  api.data.gov''s developer surface includes signup flow, documentation, API reference, support, and 15 more developer resources.'
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: api.data.gov Rate Limits
@@ -291,7 +298,7 @@ rules:
   slug: api-data-gov-rules
 score:
   band: thin
-  composite: 31.9
+  composite: 30.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -300,22 +307,22 @@ score:
       mean: 13.3
       score: 4.9
       weight: 0.15
-    base: 33.12
+    base: 32.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.86
+    uncapped: 30.78
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 55.8
     catalog_earned_first_party: 0.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.1
   facets:
     access_clarity: 10.6
     contract_governance: 22.0
     contract_quality: 67.2
-    developer_ergonomics: 31.0
+    developer_ergonomics: 25.6
     discoverability: 53.6
     operational_transparency: 0.0
   needs_work:
@@ -340,8 +347,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

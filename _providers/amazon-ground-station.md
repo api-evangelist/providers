@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-28'
+  score: 33.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -56,71 +58,222 @@ apis:
   baseurl_source: declared
   description: The Agent API from Amazon Ground Station — 3 operation(s) for agent.
   name: Amazon Ground Station Agent API
+  phrasing_intents:
+  - id: RegisterAgent
+    intent: Register a Ground Station agent
+    question: How does an agent register itself with AWS Ground Station?
+  - id: UpdateAgentStatus
+    intent: Report an agent's status
+    question: How does an agent report its status back to Ground Station?
+  - id: GetAgentConfiguration
+    intent: Get an agent's configuration
+    question: What configuration does Ground Station send to an agent?
+  phrasing_ops: 3
   slug: amazon-ground-station-agent-api
 - baseURL: https://groundstation.amazonaws.com
   baseurl_source: declared
   description: The Config API from Amazon Ground Station — 2 operation(s) for config.
   name: Amazon Ground Station Config API
+  phrasing_intents:
+  - id: CreateConfig
+    intent: Create a ground station config
+    question: How do I create a config for scheduling contacts?
+  - id: ListConfigs
+    intent: List Ground Station configs
+    question: Which ground station configs have I created?
+  - id: GetConfig
+    intent: Get a ground station config
+    question: What does a particular config contain?
+  - id: UpdateConfig
+    intent: Update a ground station config
+    question: How do I change the settings of an existing config?
+  - id: DeleteConfig
+    intent: Delete a ground station config
+    question: How do I delete a config I no longer need?
+  phrasing_ops: 5
   slug: amazon-ground-station-config-api
 - baseURL: https://groundstation.amazonaws.com
   baseurl_source: declared
   description: The Contact API from Amazon Ground Station — 2 operation(s) for contact.
   name: Amazon Ground Station Contact API
+  phrasing_intents:
+  - id: ReserveContact
+    intent: Reserve a satellite contact
+    question: How do I reserve a ground station contact for a satellite?
+  - id: DescribeContact
+    intent: Describe a contact
+    question: What are the details of a satellite contact?
+  - id: CancelContact
+    intent: Cancel or stop a contact
+    question: How do I cancel a contact that hasn't started yet?
+  - id: ListContacts
+    intent: List contacts by status and time
+    question: Which satellite contacts are available in a time window?
+  phrasing_ops: 4
   slug: amazon-ground-station-contact-api
 - baseURL: https://groundstation.amazonaws.com
   baseurl_source: declared
   description: The Contacts API from Amazon Ground Station — 1 operation(s) for contacts.
   name: Amazon Ground Station Contacts API
+  phrasing_intents:
+  - id: ListContacts
+    intent: List scheduled contacts
+    question: Which ground station contacts are available between two times?
+  phrasing_ops: 1
   slug: amazon-ground-station-contacts-api
 - baseURL: https://groundstation.amazonaws.com
   baseurl_source: declared
   description: The Ephemerides API from Amazon Ground Station — 1 operation(s) for ephemerides.
   name: Amazon Ground Station Ephemerides API
+  phrasing_intents:
+  - id: ListEphemerides
+    intent: List satellite ephemerides
+    question: Which satellite ephemerides have I uploaded?
+  phrasing_ops: 1
   slug: amazon-ground-station-ephemerides-api
 - baseURL: https://groundstation.amazonaws.com
   baseurl_source: declared
   description: The Ephemeris API from Amazon Ground Station — 2 operation(s) for ephemeris.
   name: Amazon Ground Station Ephemeris API
+  phrasing_intents:
+  - id: CreateEphemeris
+    intent: Create a satellite ephemeris
+    question: How do I load a satellite's position ephemeris into Ground Station?
+  - id: DescribeEphemeris
+    intent: Get a satellite ephemeris
+    question: What satellite and priority does a given ephemeris use?
+  - id: UpdateEphemeris
+    intent: Enable or disable an ephemeris
+    question: How do I turn an existing ephemeris on or off?
+  - id: DeleteEphemeris
+    intent: Delete a satellite ephemeris
+    question: How do I remove an ephemeris I no longer need?
+  phrasing_ops: 4
   slug: amazon-ground-station-ephemeris-api
 - baseURL: https://groundstation.amazonaws.com
   baseurl_source: declared
   description: The Groundstation API from Amazon Ground Station — 1 operation(s) for groundstation.
   name: Amazon Ground Station Groundstation API
+  phrasing_intents:
+  - id: ListGroundStations
+    intent: List ground stations
+    question: Which ground stations are available for my satellite?
+  phrasing_ops: 1
   slug: amazon-ground-station-groundstation-api
 - baseURL: https://groundstation.amazonaws.com
   baseurl_source: declared
   description: The Minute Usage API from Amazon Ground Station — 1 operation(s) for minute usage.
   name: Amazon Ground Station Minute Usage API
+  phrasing_intents:
+  - id: GetMinuteUsage
+    intent: Get the number of reserved minutes used
+    question: How many reserved minutes has my account used this month?
+  phrasing_ops: 1
   slug: amazon-ground-station-minute-usage-api
 - baseURL: https://groundstation.amazonaws.com
   baseurl_source: declared
   description: The Missionprofile API from Amazon Ground Station — 2 operation(s) for missionprofile.
   name: Amazon Ground Station Missionprofile API
+  phrasing_intents:
+  - id: CreateMissionProfile
+    intent: Create a mission profile
+    question: How do I set up a mission profile that receives telemetry from a satellite?
+  - id: ListMissionProfiles
+    intent: List mission profiles
+    question: Which mission profiles are configured for my Ground Station?
+  - id: GetMissionProfile
+    intent: Get a mission profile
+    question: What are the settings of one mission profile?
+  - id: UpdateMissionProfile
+    intent: Update a mission profile
+    question: Can I change the minimum viable contact duration on an existing mission profile?
+  - id: DeleteMissionProfile
+    intent: Delete a mission profile
+    question: How do I delete a mission profile I no longer use?
+  phrasing_ops: 5
   slug: amazon-ground-station-missionprofile-api
 - baseURL: https://groundstation.amazonaws.com
   baseurl_source: declared
   description: The Satellite API from Amazon Ground Station — 2 operation(s) for satellite.
   name: Amazon Ground Station Satellite API
+  phrasing_intents:
+  - id: GetSatellite
+    intent: Get a satellite
+    question: What are the details of a satellite by its ID?
+  - id: ListSatellites
+    intent: List satellites
+    question: Which satellites are available in Ground Station?
+  phrasing_ops: 2
   slug: amazon-ground-station-satellite-api
 - baseURL: https://groundstation.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon Ground Station — 2 operation(s) for tags.
   name: Amazon Ground Station Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a resource
+    question: What tags are assigned to a ground station or mission profile?
+  - id: TagResource
+    intent: Tag a resource
+    question: How do I add a tag to a ground station or mission profile?
+  - id: UntagResource
+    intent: Remove tags from a resource
+    question: How do I remove a tag from a ground station or mission profile?
+  phrasing_ops: 3
   slug: amazon-ground-station-tags-api
 - baseURL: https://groundstation.amazonaws.com
   baseurl_source: declared
   description: The Ground Station Operations API from Amazon Ground Station — 5 operation(s) for ground station operations.
   name: Amazon Ground Station Ground Station Operations API
+  phrasing_intents:
+  - id: GetAgentTaskResponseUrl
+    intent: Get a presigned URL for agent task logs
+    question: How does a Ground Station Agent upload its task response logs?
+  - id: CreateDataflowEndpointGroupV2
+    intent: Create a V2 dataflow endpoint group
+    question: How do I group several ground station endpoints for a mission profile?
+  - id: ListAntennas
+    intent: List antennas at a ground station
+    question: Which antennas are available at a ground station?
+  - id: ListGroundStationReservations
+    intent: List reservations at a ground station
+    question: What ground station reservations exist for a given time window?
+  phrasing_ops: 4
   slug: amazon-ground-station-operations-api
 - baseURL: https://groundstation.amazonaws.com
   baseurl_source: declared
   description: The Ground Station Versions API from Amazon Ground Station — 2 operation(s) for ground station versions.
   name: Amazon Ground Station Ground Station Versions API
+  phrasing_intents:
+  - id: DescribeContactVersion
+    intent: Get one version of a contact
+    question: What are the details of a specific version of a contact?
+  - id: ListContactVersions
+    intent: List versions of a contact
+    question: Which versions exist for a contact?
+  - id: UpdateContact
+    intent: Update a contact
+    question: How do I change a contact's satellite or tracking overrides?
+  phrasing_ops: 3
   slug: amazon-ground-station-versions-api
 - baseURL: https://groundstation.amazonaws.com
   baseurl_source: declared
   description: The Dataflow Endpoint Group API from Amazon Ground Station — 2 operation(s) for dataflow endpoint group.
   name: Amazon Ground Station Dataflow Endpoint Group API
+  phrasing_intents:
+  - id: CreateDataflowEndpointGroup
+    intent: Create a dataflow endpoint group
+    question: How do I group several ground station endpoints together for contacts?
+  - id: ListDataflowEndpointGroups
+    intent: List dataflow endpoint groups
+    question: Which dataflow endpoint groups exist in my account?
+  - id: GetDataflowEndpointGroup
+    intent: Get a dataflow endpoint group
+    question: What endpoints are in a particular dataflow endpoint group?
+  - id: DeleteDataflowEndpointGroup
+    intent: Delete a dataflow endpoint group
+    question: How do I remove a dataflow endpoint group I no longer use?
+  phrasing_ops: 4
   slug: amazon-ground-station-dataflow-endpoint-group-api
 artifact_total: 640
 collections:
@@ -2224,7 +2377,7 @@ plans:
 - name: Amazon Ground Station Plans Pricing
   plan_count: 0
   slug: amazon-ground-station-plans-pricing
-random_paper: 3
+random_paper: 5
 rate_limits:
 - limit_count: 9
   name: Amazon Ground Station Rate Limits
@@ -2267,7 +2420,7 @@ rules:
   slug: amazon-ground-station-spectral-rules
 score:
   band: exemplar
-  composite: 74.7
+  composite: 74.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2282,22 +2435,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 72.42
+    base: 72.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.74
+    uncapped: 74.95
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 81.0
     catalog_earned_first_party: 12.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 84.2
-    developer_ergonomics: 79.8
+    contract_quality: 84.7
+    developer_ergonomics: 80.2
     discoverability: 91.1
     operational_transparency: 71.4
   jurisdiction:
@@ -2312,8 +2465,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 93.3
-      total: 15
+      marker_coverage: 100.0
+      total: 14
     mcp: derived
   regulatory:
     applies: true
@@ -2321,8 +2474,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

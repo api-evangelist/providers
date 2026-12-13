@@ -32,6 +32,11 @@ apis:
   slug: copywritingseo-co-uk-mcp-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/copywritingseo-co-uk/capabilities/copywritingseo-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/copywritingseo-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/copywritingseo-co-uk/agentic-access/copywritingseo-co-uk-agentic-access.yml
   title: ''
@@ -189,12 +194,12 @@ overview: 'Copywriting for SEO publishes 1 API contract, indexed on the [APIs.io
   The Copywriting for SEO catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Copywriting for SEO''s developer surface includes authentication, support, and 27 more developer resources.'
+  Copywriting for SEO''s developer surface includes authentication, support, and 28 more developer resources.'
 plans:
 - name: Copywriting for SEO Plans Pricing
   plan_count: 0
   slug: copywritingseo-co-uk-plans-pricing
-random_paper: 12
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Copywriting for SEO Rate Limits

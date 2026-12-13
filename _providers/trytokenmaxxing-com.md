@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,10 +42,20 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/trytokenmaxxing-com/hosts/trytokenmaxxing-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/trytokenmaxxing-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/trytokenmaxxing-com/vendors/trytokenmaxxing-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/trytokenmaxxing-com-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/trytokenmaxxing-com/security/trytokenmaxxing-com-domain-security.yml
   title: ''
@@ -53,6 +65,13 @@ common:
   title: ''
   type: Website
   url: https://trytokenmaxxing.com/
+coverage:
+  detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
+  evidence:
+  - status: null
+    url: https://trytokenmaxxing.com/
+  reason: no-developer-program
+  state: none
 created: '2026-11-27'
 description: 'trytokenmaxxing-com is a company surfaced via the API Evangelist harvest backlog (source: mcp-registry) and added to the network as a stub for full-pipeline profiling.'
 layout: provider
@@ -61,7 +80,7 @@ name: trytokenmaxxing-com
 nav: Providers
 network: true
 overview: trytokenmaxxing-com is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 22
+random_paper: 8
 score:
   band: minimal
   composite: 0.4
@@ -77,12 +96,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 0.42
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 6
     catalog_earned: 15.0
     catalog_earned_first_party: 0.0
     catalog_gap: 100.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
@@ -90,15 +110,18 @@ score:
     developer_ergonomics: 0.0
     discoverability: 26.8
     operational_transparency: 0.0
-  provenance: null
+  previous_composite: 0.4
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

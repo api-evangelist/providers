@@ -8,17 +8,17 @@ access_model:
   source:
   - authentication
   - security
-  - sandbox
   trial: false
   try_now: false
 agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-28'
+  score: 37.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 52
   human_in_the_loop: 0
@@ -191,7 +192,7 @@ apis:
   description: Convert, Deposit, Withdraw, Transfers, and Sub Account Transfer operations.
   name: Coins.ph Wallet API
   slug: coinsph-wallet-api
-artifact_total: 62
+artifact_total: 105
 asyncapis:
 - description: ''
   name: Coinsph Webhooks
@@ -276,6 +277,54 @@ collections:
   name: TRADING Account Wallet API
   slug: open-coinsph-wallet-api
 common:
+- group: design
+  href: https://artifacts.apis.io/coinsph/rules/coinsph-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/coinsph-rules.yml
+- group: design
+  href: https://artifacts.apis.io/coinsph/json-ld/coinsph-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/coinsph-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/coinsph/vocabulary/coinsph-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/coinsph-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/coinsph/changelog/coinsph-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/coinsph-changelog.yml
+- group: agent
+  href: https://artifacts.apis.io/coinsph/well-known/coinsph-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/coinsph-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/coinsph/hosts/coinsph-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/coinsph-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/coinsph/integrations/coinsph-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/coinsph-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/coinsph/vendors/coinsph-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/coinsph-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.coins.ph/en-ph/press
+- group: start
+  title: ''
+  type: Login
+  url: https://www.coins.ph/en-ph/login
 - group: other
   href: https://artifacts.apis.io/coinsph/capabilities/coinsph-capability-edges.yml
   title: ''
@@ -362,11 +411,6 @@ common:
   title: ''
   type: Components
   url: components/coinsph-components.yml
-- group: start
-  href: https://artifacts.apis.io/coinsph/sandbox/coinsph-sandbox.yml
-  title: ''
-  type: Sandbox
-  url: sandbox/coinsph-sandbox.yml
 - group: design
   href: https://artifacts.apis.io/coinsph/conventions/coinsph-conventions.yml
   title: ''
@@ -423,11 +467,6 @@ common:
   type: Overlay
   url: overlays/coinsph-payment-overlay.yaml
 - group: agent
-  href: https://artifacts.apis.io/coinsph/llms/coinsph-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/coinsph-llms.txt
-- group: agent
   href: https://artifacts.apis.io/coinsph/skills/_index.yml
   title: ''
   type: AgentSkill
@@ -450,6 +489,138 @@ common:
 created: '2026-07-17'
 description: Coins.ph is a BSP-regulated Philippine fintech super app combining a licensed crypto exchange (Coins Pro), an e-wallet for pesos and 170+ cryptocurrencies, and a merchant/partner payments platform. Its public developer platform exposes a Partner Integration / Payment API (QRPH collections, checkout, disbursements, refunds, virtual accounts, reconciliation) and the Coins Pro exchange API (spot trading, wallets, market data, convert, sub-accounts, and a WebSocket user-data stream), plus an on/off ramp API. All requests are authenticated with an API key and HMAC-SHA256 request signing (X-COINS-APIKEY, Timestamp, Signature). Backed by Pantera Capital and Ribbit Capital.
 image: https://coins.ph/favicon.ico
+json_schemas:
+- name: AccountBalanceResponse
+  property_count: 10
+  slug: coinsph-account-balance-response
+- name: CancelQRPHResponse
+  property_count: 9
+  slug: coinsph-cancel-qrphresponse
+- name: CashInRefundRequest
+  property_count: 7
+  slug: coinsph-cash-in-refund-request
+- name: ChannelQRCodeMap
+  property_count: 13
+  slug: coinsph-channel-qrcode-map
+- name: CheckoutRefundData
+  property_count: 10
+  slug: coinsph-checkout-refund-data
+- name: CheckoutStatusResponse
+  property_count: 12
+  slug: coinsph-checkout-status-response
+- name: CreateAccountResponse
+  property_count: 5
+  slug: coinsph-create-account-response
+- name: CreateCheckoutRequest
+  property_count: 12
+  slug: coinsph-create-checkout-request
+- name: CreateCheckoutResponse
+  property_count: 4
+  slug: coinsph-create-checkout-response
+- name: CreateValidationRequest
+  property_count: 6
+  slug: coinsph-create-validation-request
+- name: CreateValidationResponse
+  property_count: 3
+  slug: coinsph-create-validation-response
+- name: CreateVirtualAccountSuccess
+  property_count: 4
+  slug: coinsph-create-virtual-account-success
+- name: CryptoDestination
+  property_count: 7
+  slug: coinsph-crypto-destination
+- name: DynamicQRPHResponse
+  property_count: 13
+  slug: coinsph-dynamic-qrphresponse
+- name: FiatBaseResponse
+  property_count: 3
+  slug: coinsph-fiat-base-response
+- name: FiatDestination
+  property_count: 4
+  slug: coinsph-fiat-destination
+- name: GetCreateAccountResponse
+  property_count: 9
+  slug: coinsph-get-create-account-response
+- name: InitOnChainFundResponse
+  property_count: 3
+  slug: coinsph-init-on-chain-fund-response
+- name: OrderDetailsResponse
+  property_count: 22
+  slug: coinsph-order-details-response
+- name: OTCTradingPair
+  property_count: 9
+  slug: coinsph-otctrading-pair
+- name: PaymentExecutionResponse
+  property_count: 3
+  slug: coinsph-payment-execution-response
+- name: PaymentPreviewResponse
+  property_count: 6
+  slug: coinsph-payment-preview-response
+- name: PaymentResultResponse
+  property_count: 22
+  slug: coinsph-payment-result-response
+- name: QRPHStatusResponse
+  property_count: 13
+  slug: coinsph-qrphstatus-response
+- name: RampCallbackRequest
+  property_count: 11
+  slug: coinsph-ramp-callback-request
+- name: RampCallbackResponse
+  property_count: 3
+  slug: coinsph-ramp-callback-response
+- name: RampOrderDetailResponse
+  property_count: 3
+  slug: coinsph-ramp-order-detail-response
+- name: RampPaymentConfigResponse
+  property_count: 3
+  slug: coinsph-ramp-payment-config-response
+- name: RampTrialPriceResponse
+  property_count: 3
+  slug: coinsph-ramp-trial-price-response
+- name: StaticQRPHResponse
+  property_count: 5
+  slug: coinsph-static-qrphresponse
+- name: SupportChannelItem
+  property_count: 24
+  slug: coinsph-support-channel-item
+- name: TokenApplyRequest
+  property_count: 4
+  slug: coinsph-token-apply-request
+- name: TokenApplyResponse
+  property_count: 4
+  slug: coinsph-token-apply-response
+- name: TokenPayRequest
+  property_count: 17
+  slug: coinsph-token-pay-request
+- name: TokenPayResponse
+  property_count: 9
+  slug: coinsph-token-pay-response
+- name: TokenQueryRequest
+  property_count: 2
+  slug: coinsph-token-query-request
+- name: TokenQueryResponse
+  property_count: 7
+  slug: coinsph-token-query-response
+- name: TransferResponse
+  property_count: 10
+  slug: coinsph-transfer-response
+- name: ValidationStatusResponse
+  property_count: 3
+  slug: coinsph-validation-status-response
+- name: VirtualAccountCheckResult
+  property_count: 8
+  slug: coinsph-virtual-account-check-result
+- name: VirtualAccountDetail
+  property_count: 22
+  slug: coinsph-virtual-account-detail
+- name: VirtualAccountTransaction
+  property_count: 15
+  slug: coinsph-virtual-account-transaction
+jsonld:
+- class_count: 58
+  name: Coinsph Context
+  property_count: 211
+  slug: coinsph-context
 layout: provider
 modified: '2026-07-18'
 name: Coins.ph
@@ -458,11 +629,11 @@ network: true
 overview: 'Coins.ph publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Account API, Account Validation API, Checkout API, and 23 more. Tagged areas include Company, Cryptocurrency, Cryptocurrency Exchange, Payments, and Fintech.
 
 
-  The Coins.ph catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Coins.ph catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Coins.ph''s developer surface includes documentation, API reference, getting-started guide, changelog, support, engineering blog, pricing, and 30 more developer resources.'
-random_paper: 2
+  Coins.ph''s developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 38 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -478,7 +649,7 @@ rules:
   slug: coinsph-rules
 score:
   band: strong
-  composite: 57.6
+  composite: 62.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -493,23 +664,23 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 53.15
+    base: 57.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.56
+    uncapped: 61.95
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 44.5
+    artifact_dirs: 41
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 70.5
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.4
   facets:
-    access_clarity: 36.2
-    contract_governance: 18.2
-    contract_quality: 58.9
-    developer_ergonomics: 73.2
-    discoverability: 78.6
+    access_clarity: 46.8
+    contract_governance: 22.0
+    contract_quality: 72.4
+    developer_ergonomics: 64.5
+    discoverability: 80.4
     operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -518,12 +689,6 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
   previous_composite: 57.6
   provenance:
     agentic_access: derived
@@ -541,8 +706,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -556,20 +721,20 @@ security:
 - kind: domain-security
   name: Coins.ph Domain Security
   slug: coinsph-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Coins.ph Vulnerability Disclosure
   slug: coinsph-vulnerability-disclosure
   summary_line: contact published
 skill_count: 4
 skills:
-- name: Convert one crypto to another via quote-and-accept
+- name: convert-one-crypto-to-another-via-quote-and-accept
   slug: coinsph-convert-quote
-- name: Collect a payment with a dynamic QR PH code
+- name: collect-a-payment-with-a-dynamic-qr-ph-code
   slug: coinsph-qrph-collection
-- name: Place and manage a spot order on Coins Pro
+- name: place-and-manage-a-spot-order-on-coins-pro
   slug: coinsph-spot-trading
-- name: Deposit and withdraw crypto on Coins Pro
+- name: deposit-and-withdraw-crypto-on-coins-pro
   slug: coinsph-wallet-deposit-withdraw
 slug: coinsph
 tags:

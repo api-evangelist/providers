@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.9
-  scored_at: '2026-11-28'
+  score: 52.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -60,40 +62,116 @@ apis:
   baseurl_source: declared
   description: The Auth API from certscore-ai — 2 operation(s) for auth.
   name: certscore-ai Auth API
+  phrasing_intents:
+  - id: requestReadOnlyApiKey
+    intent: Request a read-only API key
+    question: How do I get a read-only API key for my verified account?
+  - id: checkIntegrationCredential
+    intent: Check a bearer credential
+    question: Does this bearer token have the scopes I need?
+  phrasing_ops: 2
   slug: certscore-ai-auth-api
 - baseURL: https://certscore.ai
   baseurl_source: declared
   conformant_ops: 1
   description: The Diagnostics API from certscore-ai — 1 operation(s) for diagnostics.
   name: certscore-ai Diagnostics API
+  phrasing_intents:
+  - id: getApiV2Health
+    intent: Check API v2 connectivity
+    question: Is the v2 API up and reachable?
+  phrasing_ops: 1
   slug: certscore-ai-diagnostics-api
 - baseURL: https://certscore.ai
   baseurl_source: declared
   description: The Domains API from certscore-ai — 2 operation(s) for domains.
   name: certscore-ai Domains API
+  phrasing_intents:
+  - id: getLatestDomainScan
+    intent: Get the latest public-safe scan for a domain
+    question: What is the latest public-safe scan result for a domain?
+  - id: getLatestDomainPreConsentCookiesTrackers
+    intent: Get pre-consent cookies and trackers for a domain
+    question: Which cookies and trackers were seen on a domain before the user consented?
+  phrasing_ops: 2
   slug: certscore-ai-domains-api
 - baseURL: https://certscore.ai
   baseurl_source: declared
   description: The Findings API from certscore-ai — 2 operation(s) for findings.
   name: certscore-ai Findings API
+  phrasing_intents:
+  - id: listScanFindings
+    intent: List projected findings for a scan
+    question: Which findings were projected for a scan?
+  - id: getScanFinding
+    intent: Get one projected finding
+    question: How do I read a single projected finding?
+  phrasing_ops: 2
   slug: certscore-ai-findings-api
 - baseURL: https://certscore.ai
   baseurl_source: declared
   description: The Pulse API from certscore-ai — 1 operation(s) for pulse.
   name: certscore-ai Pulse API
+  phrasing_intents:
+  - id: getScanPulse
+    intent: Get a scan's Pulse projection
+    question: What does Pulse say about a scan's security posture?
+  phrasing_ops: 1
   slug: certscore-ai-pulse-api
 - baseURL: https://certscore.ai
   baseurl_source: declared
   description: The Runtime Inventory API from certscore-ai — 4 operation(s) for runtime inventory.
   name: certscore-ai Runtime Inventory API
+  phrasing_intents:
+  - id: getReportEvidencePage
+    intent: Read retained report evidence or the workpaper
+    question: Can I read the privacy choices and notices workpaper from a scan?
+  - id: getRetainedFormSnapshot
+    intent: Download a retained form screenshot
+    question: Can I download the masked screenshot of a form a user filled in?
+  - id: getScanPreConsentCookiesTrackers
+    intent: Read the pre-consent Cookies & Trackers table
+    question: What cookies and trackers were seen before the user consented?
+  - id: getLatestDomainPreConsentCookiesTrackers
+    intent: Get the latest pre-consent cookies and trackers
+    question: What cookies and trackers were found on a domain before users accepted consent?
+  phrasing_ops: 4
   slug: certscore-ai-runtime-inventory-api
 - baseURL: https://certscore.ai
   baseurl_source: declared
   description: The Scans API from certscore-ai — 7 operation(s) for scans.
   name: certscore-ai Scans API
+  phrasing_intents:
+  - id: createScan
+    intent: Start or reuse a public-web scan
+    question: How do I submit a URL for a CertScore public-web scan?
+  - id: getScan
+    intent: Get a scan's full resource
+    question: What is the full result of a scan I submitted?
+  - id: getScanStatus
+    intent: Check a scan's job status
+    question: Has my scan finished yet?
+  - id: getScanDiagnostics
+    intent: Get scan phase diagnostics
+    question: What phase diagnostics were recorded during the scan?
+  - id: getReportEvidencePage
+    intent: Get report evidence for a scan
+    question: Where is the retained report evidence for a scan?
+  - id: getRetainedFormSnapshot
+    intent: Download a retained form screenshot
+    question: Can I download a masked screenshot of a form from a scan?
+  - id: getScanPreConsentCookiesTrackers
+    intent: Get cookies and trackers before consent
+    question: Which cookies and trackers were found before the user consented?
+  phrasing_ops: 7
   slug: certscore-ai-scans-api
 artifact_total: 17
 common:
+- group: other
+  href: https://artifacts.apis.io/certscore-ai/capabilities/certscore-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/certscore-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/certscore-ai/agentic-access/certscore-ai-agentic-access.yml
   title: ''
@@ -283,8 +361,8 @@ overview: 'certscore-ai publishes 1 API contract, indexed on the [APIs.io](https
   The certscore-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  certscore-ai''s developer surface includes authentication, API reference, documentation, getting-started guide, pricing, changelog, and 30 more developer resources.'
-random_paper: 21
+  certscore-ai''s developer surface includes authentication, API reference, documentation, getting-started guide, pricing, changelog, and 31 more developer resources.'
+random_paper: 13
 rate_limits:
 - limit_count: 2
   name: certscore-ai Rate Limits
@@ -304,14 +382,14 @@ rules:
   slug: certscore-ai-rules
 score:
   band: strong
-  composite: 58.2
+  composite: 55.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -319,22 +397,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.85
+    base: 54.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.18
+    uncapped: 55.86
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 61.8
     catalog_earned_first_party: 8.0
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.3
   facets:
-    access_clarity: 51.1
+    access_clarity: 44.7
     contract_governance: 22.0
     contract_quality: 64.1
-    developer_ergonomics: 63.6
+    developer_ergonomics: 62.1
     discoverability: 86.7
     operational_transparency: 42.9
   needs_work:
@@ -359,9 +437,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

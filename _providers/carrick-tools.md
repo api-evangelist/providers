@@ -12,12 +12,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-28'
+  score: 39.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.carrick.tools/mcp
@@ -156,6 +159,10 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/carrick-tools-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://carrick.tools/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-11-03'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract is published on the API host.
@@ -178,12 +185,12 @@ overview: 'Carrick is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Carrick catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Carrick''s developer surface includes CLI, getting-started guide, documentation, pricing, engineering blog, and 18 more developer resources.'
+  Carrick''s developer surface includes CLI, getting-started guide, documentation, pricing, engineering blog, and 19 more developer resources.'
 plans:
 - name: Carrick Plans Pricing
   plan_count: 4
   slug: carrick-tools-plans-pricing
-random_paper: 15
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 71
@@ -199,7 +206,7 @@ rules:
   slug: carrick-tools-rules
 score:
   band: thin
-  composite: 32.9
+  composite: 30.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -208,9 +215,9 @@ score:
       mean: 15.1
       score: 24.5
       weight: 0.15
-    base: 31.5
+    base: 28.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.91
+    uncapped: 30.29
   coverage:
     artifact_dirs: 19
     catalog_earned: 54.8
@@ -218,12 +225,12 @@ score:
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.6
   facets:
     access_clarity: 46.8
     contract_governance: 22.0
     contract_quality: 12.2
-    developer_ergonomics: 31.0
+    developer_ergonomics: 17.9
     discoverability: 83.9
     operational_transparency: 14.3
   previous_composite: 32.9
@@ -241,8 +248,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

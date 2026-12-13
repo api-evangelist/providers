@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-11-28'
+  score: 38.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -49,7 +51,7 @@ agentic_access:
   operation_count: 106
   slug: noaa-gov-agentic-access
   summary_line: 106 operations
-api_count: 1
+api_count: 2
 apis:
 - description: SWPC publishes solar wind, geomagnetic, X-ray flux, aurora forecast, radiation storm, and coronal mass ejection products through a static-file data service organised by format. JSON, text, and image f
   name: Space Weather Prediction Center (SWPC) Data Service
@@ -421,7 +423,64 @@ apis:
     question: What does the Traffic Flow Management convective forecast say?
   phrasing_ops: 14
   slug: noaa-gov-weather-data-api
-artifact_total: 62
+- baseURL: https://aviationweather.gov
+  baseurl_source: declared
+  conformant_ops: 0
+  description: Decoded weather information
+  name: NOAA — National Oceanic and Atmospheric Administration Weather Data API
+  phrasing_intents:
+  - id: getApiDataMetar
+    intent: Get decoded METARs for stations
+    question: Can I decode METARs for a list of weather stations?
+  - id: getApiDataTaf
+    intent: Get decoded TAFs for stations
+    question: Can I decode TAFs for a list of weather stations?
+  - id: getApiDataPirep
+    intent: Get pilot reports (PIREPs)
+    question: Can I get pilot reports within a radius of an airport?
+  - id: getApiDataAirsigmet
+    intent: Get domestic SIGMETs
+    question: Can I get domestic SIGMETs for the contiguous US?
+  - id: getApiDataIsigmet
+    intent: Get international SIGMETs
+    question: Can I get international SIGMETs for a hazard?
+  - id: getApiDataGairmet
+    intent: Get US graphical AIRMETs
+    question: Can I get graphical AIRMETs for a hazard over the contiguous US?
+  - id: getApiDataAirmet
+    intent: Get Alaska AIRMETs
+    question: Can I get AIRMETs for Alaska?
+  - id: getApiDataTcf
+    intent: Get the TFM convective forecast
+    question: Can I get the Traffic Flow Management convective forecast?
+  phrasing_ops: 14
+  slug: noaa-gov-aviationweather-data-api
+- baseURL: https://aviationweather.gov
+  baseurl_source: declared
+  description: Decoded navigational information
+  name: NOAA — National Oceanic and Atmospheric Administration Navigational Data API
+  phrasing_intents:
+  - id: getApiDataStationinfo
+    intent: Get station observation location info
+    question: Where are the weather stations located?
+  - id: getApiDataAirport
+    intent: Get airport information
+    question: What are the details of a given airport?
+  - id: getApiDataNavaid
+    intent: Get navigational aid data
+    question: What navigational aids are available?
+  - id: getApiDataFix
+    intent: Get navigational fix and waypoint data
+    question: Where are the navigational fixes and waypoints?
+  - id: getApiDataFeature
+    intent: Get additional geographic features
+    question: What other geographic features are mapped?
+  - id: getApiDataObstacle
+    intent: Get aviation obstacle information
+    question: Where are aviation obstacles located?
+  phrasing_ops: 6
+  slug: noaa-gov-aviationweather-navigational-data-api
+artifact_total: 75
 collections:
 - collection_type: open
   name: weather.gov Alerts API
@@ -466,6 +525,84 @@ collections:
   name: weather.gov API
   slug: open-weather-gov-api
 common:
+- group: design
+  href: https://artifacts.apis.io/noaa-gov/rules/noaa-gov-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/noaa-gov-rules.yml
+- group: design
+  href: https://artifacts.apis.io/noaa-gov/rules/noaa-gov-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/noaa-gov-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/noaa-gov/json-ld/noaa-gov-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/noaa-gov-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/noaa-gov/vocabulary/noaa-gov-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/noaa-gov-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/noaa-gov/data-model/noaa-gov-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/noaa-gov-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.commerce.gov/vulnerability-disclosure-policy
+- group: design
+  href: https://artifacts.apis.io/noaa-gov/errors/noaa-gov-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/noaa-gov-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/noaa-gov/conformance/noaa-gov-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/noaa-gov-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/noaa-gov/overlays/noaa-gov-alerts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/noaa-gov-alerts-api-phrasing-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/noaa-gov/well-known/noaa-gov-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/noaa-gov-security.txt
+- group: agent
+  href: https://artifacts.apis.io/noaa-gov/well-known/noaa-gov-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/noaa-gov-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/noaa-gov/hosts/noaa-gov-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/noaa-gov-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/noaa-gov/integrations/noaa-gov-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/noaa-gov-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/noaa-gov/vendors/noaa-gov-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/noaa-gov-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.noaa.gov/news/join-us-for-coralsweek-2026-ext
+- group: auth
+  href: https://artifacts.apis.io/noaa-gov/security/noaa-gov-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/noaa-gov-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/noaa-gov/capabilities/noaa-gov-capability-edges.yml
   title: ''
@@ -658,6 +795,18 @@ common:
   title: ''
   type: Blog
   url: https://www.noaa.gov/rss.xml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/noaa-emc/omd-skills
+coverage:
+  checked: '2026-12-10'
+  detail: Weather.gov API documentation provides a spec URL but the repository could not store a parsable OpenAPI file.
+  evidence:
+  - status: 200
+    url: https://api.weather.gov/openOpenAPI.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-25'
 description: The National Oceanic and Atmospheric Administration (NOAA) is the United States scientific and regulatory agency within the Department of Commerce charged with monitoring oceanic and atmospheric conditions, charting the seas, conducting deep-sea exploration, managing fishing and protection of marine mammals, and providing weather, climate, space weather, and ecosystem forecasts and warnings. NOAA's developer surface spans six line offices — the National Weather Service (NWS), the National Environmental Satellite, Data, and Information Service (NESDIS) including the National Centers for Environmental Information (NCEI), the National Ocean Service (NOS) including Tides & Currents (CO-OPS), the National Marine Fisheries Service (NMFS / NOAA Fisheries), the Office of Oceanic and Atmospheric Research (OAR), and the Office of Marine and Aviation Operations (OMAO). NOAA exposes free, open APIs at api.weather.gov, services.swpc.noaa.gov, api.tidesandcurrents.noaa.gov, ncei.noaa.gov/access,
   ERDDAP servers across line offices, the National Data Buoy Center (NDBC), and bulk forecast model output (GFS, GEFS, HRRR, GOES) through the NOAA Open Data Dissemination (NODD) program on AWS, GCP, and Azure.
@@ -694,9 +843,36 @@ json_schemas:
 - name: TAFJSON
   property_count: 0
   slug: noaa-aviation-tafjson
+- name: AirSigmetGeoJSON
+  property_count: 2
+  slug: noaa-gov-air-sigmet-geo-json
+- name: AirSigmetJSON
+  property_count: 0
+  slug: noaa-gov-air-sigmet-json
 - name: NWS Alert
   property_count: 4
   slug: noaa-gov-alert
+- name: METARXML
+  property_count: 7
+  slug: noaa-gov-metarxml
+- name: PIREPGeoJSON
+  property_count: 2
+  slug: noaa-gov-pirepgeo-json
+- name: PIREPJSON
+  property_count: 0
+  slug: noaa-gov-pirepjson
+- name: PIREPXML
+  property_count: 7
+  slug: noaa-gov-pirepxml
+- name: StationInfoGeoJSON
+  property_count: 2
+  slug: noaa-gov-station-info-geo-json
+- name: StationInfoJSON
+  property_count: 0
+  slug: noaa-gov-station-info-json
+- name: StationInfoXML
+  property_count: 7
+  slug: noaa-gov-station-info-xml
 jsonld:
 - class_count: 51
   name: Noaa Gov Context
@@ -707,14 +883,14 @@ modified: '2026-05-25'
 name: NOAA — National Oceanic and Atmospheric Administration
 nav: Providers
 network: true
-overview: 'NOAA — National Oceanic and Atmospheric Administration publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Alerts API, Aviation API, Glossary API, and 19 more. Tagged areas include Weather, Climate, Ocean, Space Weather, and Government.
+overview: 'NOAA — National Oceanic and Atmospheric Administration publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Alerts API, Aviation API, Glossary API, and 21 more. Tagged areas include Weather, Climate, Ocean, Space Weather, and Government.
 
 
-  The NOAA — National Oceanic and Atmospheric Administration catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The NOAA — National Oceanic and Atmospheric Administration catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  NOAA — National Oceanic and Atmospheric Administration''s developer surface includes authentication, developer portal, documentation, engineering blog, support, and 42 more developer resources.'
-random_paper: 12
+  NOAA — National Oceanic and Atmospheric Administration''s developer surface includes authentication, developer portal, documentation, engineering blog, support, and 59 more developer resources.'
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: NOAA — National Oceanic and Atmospheric Administration Rate Limits
@@ -731,35 +907,47 @@ rules:
     info: 2
     warn: 3
   slug: noaa-gov-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 87
+  extends:
+  - spectral:oas
+  name: NOAA — National Oceanic and Atmospheric Administration API Rules
+  rule_count: 46
+  severity_counts:
+    error: 36
+    hint: 0
+    info: 1
+    warn: 9
+  slug: noaa-gov-rules
 score:
   band: developing
-  composite: 41.1
+  composite: 47.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.8
+      contribution: 2.56
       facet: regulatory
       mean: 13.3
-      score: 18.6
+      score: 30.4
       weight: 0.15
-    base: 40.32
+    base: 44.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.12
+    uncapped: 47.46
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 61.8
+    artifact_dirs: 31
+    catalog_earned: 63.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 53.3
+    catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.4
   facets:
     access_clarity: 17.0
-    contract_governance: 23.5
+    contract_governance: 31.8
     contract_quality: 69.6
-    developer_ergonomics: 38.1
-    discoverability: 66.1
-    operational_transparency: 19.0
+    developer_ergonomics: 43.5
+    discoverability: 78.6
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -768,20 +956,22 @@ score:
   previous_composite: 41.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 17
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -796,6 +986,10 @@ security:
   name: NOAA — National Oceanic and Atmospheric Administration Domain Security
   slug: noaa-gov-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: NOAA — National Oceanic and Atmospheric Administration Vulnerability Disclosure
+  slug: noaa-gov-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: noaa-gov
 tags:
 - Weather

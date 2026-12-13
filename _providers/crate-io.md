@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.7
-  scored_at: '2026-11-28'
+  score: 11.3
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: The CrateDB Cloud REST API manages CrateDB Cloud resources — organizations, regions, projects, clusters, products, users, roles, subscriptions, and audit logs. Authentication uses HTTP Basic auth with
@@ -221,6 +223,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/crate-io-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/crate/agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/crate/cratedb-grafana-datasource
 created: '2026-07-17'
 description: Crate.io is the company behind CrateDB, a distributed SQL database engineered for real-time analytics on large volumes of operational data. CrateDB unifies time-series, JSON/document, full-text search, vector, geospatial, and relational data behind standard SQL, is PostgreSQL wire-protocol compatible, and is built on Lucene for horizontal scalability and sub-second queries over billions of rows. Developers interact with CrateDB through an HTTP SQL endpoint (POST /_sql on port 4200) and with the managed CrateDB Cloud service through the CrateDB Cloud REST API (https://console.cratedb.cloud/api/v2), which manages organizations, projects, clusters, users, roles, subscriptions, and audit logs. Crate.io is a Speedinvest portfolio company; CrateDB Cloud is certified to ISO 27001 and SOC 2 Type II.
 finops:
@@ -244,12 +254,12 @@ network: true
 overview: 'Crate Io is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Database, SQL, Distributed Database, and Analytics.
 
 
-  Crate Io''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
+  Crate Io''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
 plans:
 - name: Crate Io Plans Pricing
   plan_count: 3
   slug: crate-io-plans-pricing
-random_paper: 8
+random_paper: 4
 score:
   band: developing
   composite: 47.8
@@ -261,9 +271,9 @@ score:
       mean: 15.1
       score: 35.3
       weight: 0.15
-    base: 44.75
+    base: 44.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.78
+    uncapped: 47.82
   coverage:
     artifact_dirs: 27
     catalog_earned: 52.0
@@ -276,7 +286,7 @@ score:
     access_clarity: 87.2
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 61.9
+    developer_ergonomics: 62.1
     discoverability: 71.7
     operational_transparency: 42.9
   previous_composite: 47.8
@@ -289,8 +299,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

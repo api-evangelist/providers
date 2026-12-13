@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,39 +46,99 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-28'
+  score: 31.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.gradium.ai/api
   baseurl_source: declared
   description: The metering API from Gradium — 1 operation(s) for metering.
   name: Gradium Metering API
+  phrasing_intents:
+  - id: get_credits_usages_credits_get
+    intent: Check my credit balance
+    question: How many credits do I have left on my subscription?
+  phrasing_ops: 1
   slug: gradium-metering-api
 - baseURL: https://api.gradium.ai/api
   baseurl_source: declared
   description: Manage pronunciation dictionaries for custom text rewriting
   name: Gradium Pronunciations API
+  phrasing_intents:
+  - id: create_pronunciation_dictionary_pronunciations__post
+    intent: Create a pronunciation dictionary
+    question: How do I add a custom pronunciation dictionary for a language?
+  - id: list_pronunciation_dictionaries_pronunciations__get
+    intent: List pronunciation dictionaries
+    question: Which pronunciation dictionaries exist for my organization?
+  - id: get_pronunciation_dictionary_pronunciations__uid__get
+    intent: Get a pronunciation dictionary
+    question: What rules are in a particular pronunciation dictionary?
+  - id: update_pronunciation_dictionary_pronunciations__uid__put
+    intent: Update a pronunciation dictionary
+    question: Can I change the rules in an existing pronunciation dictionary?
+  - id: delete_pronunciation_dictionary_pronunciations__uid__delete
+    intent: Delete a pronunciation dictionary
+    question: How do I remove a pronunciation dictionary I no longer need?
+  phrasing_ops: 5
   slug: gradium-pronunciations-api
 - baseURL: https://api.gradium.ai/api
   baseurl_source: declared
   description: The S2S API from Gradium — 1 operation(s) for s2s.
   name: Gradium S2S API
+  phrasing_intents:
+  - id: getSpeechS2s
+    intent: Transcribe and translate speech in real time
+    question: Can I stream live audio for real-time transcription and translation?
+  phrasing_ops: 1
   slug: gradium-s2s-api
 - baseURL: https://api.gradium.ai/api
   baseurl_source: declared
   description: Speech-to-Text endpoints for converting audio to text
   name: Gradium STT API
+  phrasing_intents:
+  - id: getSpeechAsr
+    intent: Stream live speech-to-text over WebSocket
+    question: Can I send audio to STT in real time over a WebSocket?
+  - id: postPostSpeechAsr
+    intent: Transcribe a short audio clip to text
+    question: How do I transcribe a one-second snippet of speech to text?
+  phrasing_ops: 2
   slug: gradium-stt-api
 - baseURL: https://api.gradium.ai/api
   baseurl_source: declared
   description: Text-to-Speech endpoints for converting text to audio
   name: Gradium TTS API
+  phrasing_intents:
+  - id: getSpeechTts
+    intent: Stream text to speech over WebSocket
+    question: How do I get low-latency speech from text with a WebSocket stream?
+  - id: postPostSpeechTts
+    intent: Convert text to speech in one HTTP POST
+    question: Can I send text to speech and get audio back in a single POST request?
+  phrasing_ops: 2
   slug: gradium-tts-api
 - baseURL: https://api.gradium.ai/api
   baseurl_source: declared
   description: Manage custom voice clones
   name: Gradium Voices API
+  phrasing_intents:
+  - id: create_voice_voices__post
+    intent: Create a custom voice from audio
+    question: How do I train a new custom voice from my own audio?
+  - id: get_voices_voices__get
+    intent: List custom voices
+    question: Which custom voices has my organization uploaded?
+  - id: get_voice_voices__voice_uid__get
+    intent: Get a custom voice
+    question: What language and tags does one of my custom voices have?
+  - id: update_voice_voices__voice_uid__put
+    intent: Update a custom voice
+    question: How do I change the rank or tags of a custom voice?
+  - id: delete_voice_voices__voice_uid__delete
+    intent: Delete a custom voice
+    question: How do I remove a custom voice I no longer use?
+  phrasing_ops: 5
   slug: gradium-voices-api
 artifact_total: 23
 asyncapis:
@@ -279,6 +341,18 @@ common:
   title: ''
   type: Attestations
   url: compliance/gradium-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/gradium-ai/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/gradium-ai/gradbot
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/gradium-ai/examples
 created: '2026-07-17'
 description: Gradium is a voice AI lab (Paris and Silicon Valley) building audio language models for real-time, low-latency Text-to-Speech, Speech-to-Text, and Speech-to-Speech translation. Founded in 2025 by ex-DeepMind / Meta / Kyutai researchers (Neil Zeghidour, Olivier Teboul, Laurent Mazaré, Alexandre Défossez), Gradium exposes a developer API over REST and WebSocket featuring instant voice cloning from a 10-second sample, custom pronunciation dictionaries, sub-300ms time-to-first-token streaming, and multilingual support (English, French, German, Spanish, Portuguese). It ships first-party Python and Rust SDKs, a `gradium` CLI, and the open-source gradbot voice-agent framework, and is available on AWS Marketplace / SageMaker. Backed by a $70M seed round with participation from Amplify Partners, Eric Schmidt, and Xavier Niel.
 finops:
@@ -301,7 +375,7 @@ overview: 'Gradium publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Gradium catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Gradium''s developer surface includes documentation, API reference, getting-started guide, CLI, authentication, changelog, sandbox, and 32 more developer resources.'
+  Gradium''s developer surface includes documentation, API reference, getting-started guide, CLI, authentication, changelog, sandbox, and 35 more developer resources.'
 plans:
 - name: Gradium Plans Pricing
   plan_count: 6
@@ -325,7 +399,7 @@ rules:
   slug: gradium-rules
 score:
   band: strong
-  composite: 54.7
+  composite: 55.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -340,9 +414,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.95
+    base: 56.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.66
+    uncapped: 55.68
   coverage:
     artifact_dirs: 33
     catalog_earned: 56.5
@@ -350,14 +424,14 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 54.8
-    developer_ergonomics: 80.4
+    developer_ergonomics: 80.8
     discoverability: 73.2
-    operational_transparency: 33.3
+    operational_transparency: 40.5
   previous_composite: 54.7
   provenance:
     conformance: derived
@@ -374,8 +448,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 14.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -80,7 +82,7 @@ apis:
   description: Current Fortnite in-game store rotation.
   name: Fortnite Tracker Store API
   slug: fortnite-store-api
-artifact_total: 49
+artifact_total: 57
 collections:
 - collection_type: open
   name: Fortnite Tracker Challenges API
@@ -98,6 +100,76 @@ collections:
   name: Fortnite Tracker Challenges Store API
   slug: open-fortnite-store-api
 common:
+- group: design
+  href: https://artifacts.apis.io/fortnite/rules/fortnite-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fortnite-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/fortnite/rules/fortnite-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fortnite-rules.yml
+- group: design
+  href: https://artifacts.apis.io/fortnite/rules/fortnite-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fortnite-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/fortnite/json-ld/fortnite-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/fortnite-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/fortnite/vocabulary/fortnite-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/fortnite-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/fortnite/data-model/fortnite-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/fortnite-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/fortnite/errors/fortnite-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/fortnite-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/fortnite/conformance/fortnite-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/fortnite-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/fortnite/well-known/fortnite-tracker-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/fortnite-tracker-security.txt
+- group: agent
+  href: https://artifacts.apis.io/fortnite/well-known/fortnite-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/fortnite-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/fortnite/hosts/fortnite-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/fortnite-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/fortnite/vendors/fortnite-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/fortnite-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/fortnite/packages/fortnite-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/fortnite-packages.yml
+- group: build
+  href: https://artifacts.apis.io/fortnite/packages/fortnite-packages.yml
+  title: ''
+  type: Packages
+  url: packages/fortnite-packages.yml
 - group: agent
   href: https://artifacts.apis.io/fortnite/agentic-access/fortnite-agentic-access.yml
   title: ''
@@ -204,6 +276,24 @@ image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/fortnite.p
 json_schemas:
 - name: Challenge
   property_count: 8
+  slug: fortnite-challenge
+- name: LeaderboardEntry
+  property_count: 6
+  slug: fortnite-leaderboard-entry
+- name: PlayerProfile
+  property_count: 8
+  slug: fortnite-player-profile
+- name: PowerRankingDetail
+  property_count: 9
+  slug: fortnite-power-ranking-detail
+- name: PowerRankingEntry
+  property_count: 8
+  slug: fortnite-power-ranking-entry
+- name: StoreItem
+  property_count: 6
+  slug: fortnite-store-item
+- name: Challenge
+  property_count: 8
   slug: fortnite-tracker-challenge
 - name: LeaderboardEntry
   property_count: 6
@@ -264,6 +354,10 @@ json_structures:
   property_count: 6
   slug: fortnite-tracker-store-item-structure
 jsonld:
+- class_count: 10
+  name: Fortnite Context
+  property_count: 55
+  slug: fortnite-context
 - class_count: 9
   name: Fortnite Tracker Context
   property_count: 56
@@ -276,15 +370,15 @@ network: true
 overview: 'Fortnite Tracker is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Challenges API, Leaderboards API, Power Rankings API, and 2 more. Tagged areas include Public APIs, Fortnite, Player Statistics, Esports, and Tracker Network.
 
 
-  The Fortnite Tracker catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Fortnite Tracker catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Fortnite Tracker''s developer surface includes authentication and 12 more developer resources.'
+  Fortnite Tracker''s developer surface includes authentication and 26 more developer resources.'
 plans:
 - name: Fortnite Tracker Plans Pricing
   plan_count: 2
   slug: fortnite-plans-pricing
-random_paper: 17
+random_paper: 7
 rate_limits:
 - limit_count: 2
   name: Fortnite Tracker Rate Limits
@@ -302,6 +396,18 @@ rules:
     warn: 3
   slug: fortnite-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 114
+  extends:
+  - spectral:oas
+  name: Fortnite Tracker API Rules
+  rule_count: 73
+  severity_counts:
+    error: 67
+    hint: 0
+    info: 1
+    warn: 5
+  slug: fortnite-rules
+- authorship: generated
   effective_rule_count: 89
   extends:
   - spectral:oas
@@ -315,49 +421,51 @@ rules:
   slug: fortnite-spectral-rules
 score:
   band: thin
-  composite: 26.5
+  composite: 31.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: 0.24
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 16.7
       weight: 0.15
-    base: 27.11
+    base: 31.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.46
+    uncapped: 31.25
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 64.0
+    artifact_dirs: 28
+    catalog_earned: 73.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 51.0
+    catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.7
   facets:
     access_clarity: 14.9
-    contract_governance: 27.3
-    contract_quality: 25.1
-    developer_ergonomics: 31.0
-    discoverability: 71.4
-    operational_transparency: 9.5
+    contract_governance: 31.8
+    contract_quality: 31.8
+    developer_ergonomics: 27.9
+    discoverability: 82.1
+    operational_transparency: 19.0
   previous_composite: 26.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 6
       marker_coverage: 100.0
       total: 6
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 16.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

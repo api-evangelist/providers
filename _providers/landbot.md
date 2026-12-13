@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-11-28'
+  score: 37.2
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: REST API for managing Landbot resources including channels, customers, customer fields, message hooks, webhooks, and WhatsApp templates. Token-based authentication using an agent token from account se
@@ -110,6 +112,10 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/landbot-context.jsonld
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://landbot.io/.well-known/agent-skills/index.json
 created: 2026-06-12
 description: Landbot is a no-code conversational AI platform that enables businesses to build, deploy, and manage chatbots across web, WhatsApp, and messenger channels without requiring programming skills. The platform provides a REST API at api.landbot.io/v1 for programmatic control of channels, customers, customer fields, message hooks, and webhooks. Developers can use token-based authentication to integrate Landbot bots into external systems and retrieve conversation data in real time. Landbot also offers an APIchat interface for embedding chat interactions directly into custom applications. The platform supports webhooks for event-driven automation and provides SDKs and code samples for Shell, Ruby, Node.js, PHP, and Python.
 finops:
@@ -137,7 +143,7 @@ overview: 'Landbot is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The Landbot catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Landbot''s developer surface includes documentation, engineering blog, pricing, and 10 more developer resources.'
+  Landbot''s developer surface includes documentation, engineering blog, pricing, and 11 more developer resources.'
 plans:
 - name: Landbot Plans Pricing
   plan_count: 6
@@ -149,7 +155,7 @@ rate_limits:
   slug: landbot-rate-limits
 score:
   band: emerging
-  composite: 22.9
+  composite: 24.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -158,9 +164,9 @@ score:
       mean: 17.9
       score: 4.9
       weight: 0.15
-    base: 24.86
+    base: 26.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.91
+    uncapped: 24.11
   coverage:
     artifact_dirs: 10
     catalog_earned: 48.0
@@ -168,12 +174,12 @@ score:
     catalog_gap: 67.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 41.3
-    developer_ergonomics: 11.9
+    developer_ergonomics: 17.9
     discoverability: 73.2
     operational_transparency: 14.3
   previous_composite: 22.9
@@ -184,8 +190,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

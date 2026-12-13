@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 62.6
-  scored_at: '2026-11-28'
+  score: 62.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 1
@@ -58,26 +60,69 @@ apis:
   conformant_ops: 0
   description: The models your account may generate with, as the editor's picker shows them.
   name: vulk-dev Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List the models my account may use
+    question: Which models can my account use for generation?
+  phrasing_ops: 1
   slug: vulk-dev-models-api
 - baseURL: https://app.vulk.dev/api/v1
   baseurl_source: declared
   description: Follow or stop one build or one instruction by its requestId. Reading is free and safe to repeat.
   name: vulk-dev Operations API
+  phrasing_intents:
+  - id: getOperation
+    intent: Read a build or instruction's state
+    question: What status is my build or instruction in right now?
+  - id: stopOperation
+    intent: Stop a build or instruction
+    question: How do I cancel a build or instruction that is still running?
+  phrasing_ops: 2
   slug: vulk-dev-operations-api
 - baseURL: https://app.vulk.dev/api/v1
   baseurl_source: declared
   description: 'Endpoints of the previous VULK, kept for keys created there (hex body, pay-as-you-go credits). Not part of the plans'' API: a key created in Settings › API keys is refused here.'
   name: vulk-dev Pay-as-you-go (previous VULK) API
+  phrasing_intents:
+  - id: getLegacyCreditBalance
+    intent: Check the previous VULK pay-as-you-go balance
+    question: How much pay-as-you-go credit does my previous VULK account have?
+  phrasing_ops: 1
   slug: vulk-dev-pay-as-you-go-previous-vulk-api
 - baseURL: https://app.vulk.dev/api/v1
   baseurl_source: declared
   description: Start, continue, list, read and delete projects; read their delivered files.
   name: vulk-dev Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List my projects
+    question: What projects have I started?
+  - id: createProject
+    intent: Start a new project from a brief
+    question: How do I start a new project by describing what I want?
+  - id: getProject
+    intent: Read a project
+    question: What is the status of a project I started?
+  - id: deleteProject
+    intent: Delete a project
+    question: Can I delete a project I no longer need?
+  - id: getProjectFiles
+    intent: Read a project's delivered files
+    question: Where are the files my project delivered?
+  - id: sendInstruction
+    intent: Send the next instruction to a project
+    question: How do I give the next instruction to a project I'm working on?
+  phrasing_ops: 6
   slug: vulk-dev-projects-api
 - baseURL: https://app.vulk.dev/api/v1
   baseurl_source: declared
   description: Plan, credit balance and the last 30 days.
   name: vulk-dev Usage API
+  phrasing_intents:
+  - id: getUsage
+    intent: Check plan and credits
+    question: How many credits does my account have left?
+  phrasing_ops: 1
   slug: vulk-dev-usage-api
 artifact_total: 25
 asyncapis:
@@ -341,7 +386,7 @@ plans:
 - name: vulk-dev Plans Pricing
   plan_count: 3
   slug: vulk-dev-plans-pricing
-random_paper: 8
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -357,7 +402,7 @@ rules:
   slug: vulk-dev-rules
 score:
   band: strong
-  composite: 66.4
+  composite: 66.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -372,22 +417,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.49
+    base: 64.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.43
+    uncapped: 66.17
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 77.0
     catalog_earned_first_party: 12.0
     catalog_gap: 38.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: -0.2
   facets:
     access_clarity: 87.2
     contract_governance: 33.3
     contract_quality: 76.3
-    developer_ergonomics: 54.2
+    developer_ergonomics: 52.9
     discoverability: 85.0
     operational_transparency: 35.7
   needs_work:
@@ -396,7 +441,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 65.2
+  previous_composite: 66.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -413,8 +458,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

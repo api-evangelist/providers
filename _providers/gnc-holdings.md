@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,20 +42,30 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/gnc-holdings/hosts/gnc-holdings-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/gnc-holdings-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/gnc-holdings/integrations/gnc-holdings-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/gnc-holdings-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/gnc-holdings/vendors/gnc-holdings-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/gnc-holdings-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/gnc-holdings/security/gnc-holdings-domain-security.yml
   title: ''
   type: DomainSecurity
   url: security/gnc-holdings-domain-security.yml
-- group: agent
-  href: https://artifacts.apis.io/gnc-holdings/llms/gnc-holdings-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/gnc-holdings-llms.txt
 - group: company
   title: ''
   type: Website
@@ -103,19 +115,11 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/gnc
 coverage:
-  checked: '2026-09-12'
-  detail: GNC is a physical-goods supplement retailer with no developer surface of any kind — api.gnc.com and developer.gnc.com do not resolve, none of the 3,819 URLs in its own sitemap is a developer or API page, and every /.well-known/ path plus /apis.json, /openapi.json and /llms.txt returns 404 on www.gnc.com, stores.gnc.com and gncfranchising.com; its storefront runs on Salesforce Commerce Cloud and its store locator on Yext, but neither vendor contract is published by GNC.
+  checked: '2026-12-09'
+  detail: GNC Holdings operates retail stores and its website provides no public API documentation or contracts.
   evidence:
-  - status: 404
-    url: https://www.gnc.com/apis.json
-  - status: 404
-    url: https://www.gnc.com/llms.txt
-  - status: 404
-    url: https://www.gnc.com/.well-known/agent-card.json
-  - status: 404
-    url: https://www.gnc.com/.well-known/api-catalog
-  - status: 404
-    url: https://stores.gnc.com/openapi.json
+  - status: 307
+    url: https://www.gnc.com/
   reason: not-a-software-company
   state: none
 created: '2026-03-24'
@@ -129,7 +133,7 @@ network: true
 overview: 'GNC Holdings is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Diet, Health, Nutrition, Retail, and Sports Nutrition.
 
 
-  GNC Holdings'' developer surface includes support, engineering blog, and 12 more developer resources.'
+  GNC Holdings'' developer surface includes support, engineering blog, and 14 more developer resources.'
 press:
 - date: ''
   title: GNC Becomes First Major Retailer to Launch GLP-1 ...
@@ -146,7 +150,7 @@ press:
 - date: ''
   title: Nutrient Content Market Hits New High | Major Giants GNC
   url: https://www.openpr.com/news/4412307/nutrient-content-market-hits-new-high-major-giants-gnc
-random_paper: 17
+random_paper: 9
 score:
   band: minimal
   composite: 9.5
@@ -158,11 +162,11 @@ score:
       mean: 12.1
       score: 6.3
       weight: 0.15
-    base: 10.36
+    base: 10.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.49
+    uncapped: 9.47
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -173,7 +177,7 @@ score:
     access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
@@ -184,15 +188,16 @@ score:
     regions:
     - north-america
   previous_composite: 9.5
-  provenance: null
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 6.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -203,7 +208,7 @@ security:
 - kind: domain-security
   name: GNC Holdings Domain Security
   slug: gnc-holdings-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: gnc-holdings
 tags:
 - Diet

@@ -8,7 +8,6 @@ access_model:
   source:
   - authentication
   - security
-  - sandbox
   trial: false
   try_now: false
 agent_readiness:
@@ -16,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -34,7 +34,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
-    pagination_ratio: paginated
+    oss_agent_tooling: na
+    pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
@@ -42,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.5
-  scored_at: '2026-11-28'
+  score: 58.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 952
   human_in_the_loop: 14
@@ -51,7 +52,7 @@ agentic_access:
   operation_count: 1867
   slug: collate-agentic-access
   summary_line: 1867 operations · 952 acting · 14 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://sandbox.open-metadata.org/api/v1
   baseurl_source: declared
@@ -585,10 +586,110 @@ apis:
   slug: collate-worksheets-api
 - baseURL: https://sandbox.open-metadata.org/api/v1
   baseurl_source: declared
+  description: Edits to approval-gated fields, waiting for or finished with review.
+  name: Collate Change Requests API
+  slug: collate-change-requests-api
+- baseURL: https://sandbox.open-metadata.org/api/v1
+  baseurl_source: declared
+  description: User conversations associated with metadata entities.
+  name: Collate Conversations API
+  slug: collate-conversations-api
+- baseURL: https://sandbox.open-metadata.org/api/v1
+  baseurl_source: declared
+  description: A `Data Quality Dimension` classifies what a test is checking, such as Completeness or Accuracy. Test definitions and test cases reference a dimension by relationship. OpenMetadata ships a set of syst
+  name: Collate Data Quality Dimensions API
+  slug: collate-data-quality-dimensions-api
+- baseURL: https://sandbox.open-metadata.org/api/v1
+  baseurl_source: declared
+  description: Authenticated dereferencing for OpenMetadata IRIs.
+  name: Collate Linked Data API
+  slug: collate-linked-data-api
+- baseURL: https://sandbox.open-metadata.org/api/v1
+  baseurl_source: declared
+  description: Administer registered MCP OAuth clients.
+  name: Collate MCP OAuth Clients API
+  slug: collate-mcp-oauth-clients-api
+- baseURL: https://sandbox.open-metadata.org/api/v1
+  baseurl_source: declared
+  description: A `Metric Group` is a named collection of Metrics, such as `Profitability` or `Supply Chain`. Groups organize metrics for browsing and governance without owning them — deleting a group leaves its metr
+  name: Collate Metric Groups API
+  slug: collate-metric-groups-api
+- baseURL: https://sandbox.open-metadata.org/api/v1
+  baseurl_source: declared
+  description: Independent ontology definitions governed through approval workflows.
+  name: Collate Ontologies API
+  slug: collate-ontologies-api
+- baseURL: https://sandbox.open-metadata.org/api/v1
+  baseurl_source: declared
+  description: Optional, review-gated AI proposals for Ontology.
+  name: Collate Ontology AI API
+  slug: collate-ontology-ai-api
+- baseURL: https://sandbox.open-metadata.org/api/v1
+  baseurl_source: declared
+  description: Governed OWL axioms authored in Ontology.
+  name: Collate Ontology Axioms API
+  slug: collate-ontology-axioms-api
+- baseURL: https://sandbox.open-metadata.org/api/v1
+  baseurl_source: declared
+  description: Typed QTT-style Ontology bulk authoring.
+  name: Collate Ontology Bulk API
+  slug: collate-ontology-bulk-api
+- baseURL: https://sandbox.open-metadata.org/api/v1
+  baseurl_source: declared
+  description: Durable, reversible Ontology authoring sessions.
+  name: Collate Ontology Change Sets API
+  slug: collate-ontology-change-sets-api
+- baseURL: https://sandbox.open-metadata.org/api/v1
+  baseurl_source: declared
+  description: Independent ontology definitions governed through approval workflows.
+  name: Collate Ontology Concepts API
+  slug: collate-ontology-concepts-api
+- baseURL: https://sandbox.open-metadata.org/api/v1
+  baseurl_source: declared
+  description: Renewable Ontology authoring leases.
+  name: Collate Ontology Edit Locks API
+  slug: collate-ontology-edit-locks-api
+- baseURL: https://sandbox.open-metadata.org/api/v1
+  baseurl_source: declared
+  description: Version-bound ontology impact analysis.
+  name: Collate Ontology Impacts API
+  slug: collate-ontology-impacts-api
+- baseURL: https://sandbox.open-metadata.org/api/v1
+  baseurl_source: declared
+  description: Verified Ontology library catalogue.
+  name: Collate Ontology Packs API
+  slug: collate-ontology-packs-api
+- baseURL: https://sandbox.open-metadata.org/api/v1
+  baseurl_source: declared
+  description: Governed Ontology modeling patterns.
+  name: Collate Ontology Patterns API
+  slug: collate-ontology-patterns-api
+- baseURL: https://sandbox.open-metadata.org/api/v1
+  baseurl_source: declared
+  description: Independent ontology definitions governed through approval workflows.
+  name: Collate Ontology Properties API
+  slug: collate-ontology-properties-api
+- baseURL: https://sandbox.open-metadata.org/api/v1
+  baseurl_source: declared
+  description: Scoped materialized-inference explanations.
+  name: Collate Ontology Reasoning API
+  slug: collate-ontology-reasoning-api
+- baseURL: https://sandbox.open-metadata.org/api/v1
+  baseurl_source: declared
+  description: Governed semantic predicates used to connect ontology concepts.
+  name: Collate Ontology Relationship Types API
+  slug: collate-ontology-relationship-types-api
+- baseURL: https://sandbox.open-metadata.org/api/v1
+  baseurl_source: declared
+  description: Immutable captured ontology definitions and their workflow status.
+  name: Collate Ontology Releases API
+  slug: collate-ontology-releases-api
+- baseURL: https://sandbox.open-metadata.org/api/v1
+  baseurl_source: declared
   description: A `SearchIndex` is a index mapping for indexing documents in a `Search Service`.
   name: Collate Search Index API
   slug: collate-search-index-api
-artifact_total: 176
+artifact_total: 477
 asyncapis:
 - description: ''
   name: Collate Webhooks
@@ -598,6 +699,11 @@ collections:
   name: OpenMetadata APIs
   slug: open-collate-openmetadata
 common:
+- group: agent
+  href: https://artifacts.apis.io/collate/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/collate/agentic-access/collate-agentic-access.yml
   title: ''
@@ -701,11 +807,6 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://collate.com/legal/privacy
-- group: start
-  href: https://artifacts.apis.io/collate/sandbox/collate-sandbox.yml
-  title: ''
-  type: Sandbox
-  url: sandbox/collate-sandbox.yml
 - group: agent
   href: https://artifacts.apis.io/collate/mcp/collate-mcp.yml
   title: ''
@@ -736,16 +837,6 @@ common:
   title: ''
   type: DomainSecurity
   url: security/collate-domain-security.yml
-- group: build
-  href: https://artifacts.apis.io/collate/packages/collate-packages.yml
-  title: ''
-  type: Packages
-  url: packages/collate-packages.yml
-- group: build
-  href: https://artifacts.apis.io/collate/packages/collate-packages.yml
-  title: ''
-  type: SDKs
-  url: packages/collate-packages.yml
 - group: build
   href: https://artifacts.apis.io/collate/cli/collate-cli.yml
   title: ''
@@ -811,22 +902,38 @@ common:
   title: ''
   type: DataLicense
   url: data-license/collate-data-license.yml
+coverage:
+  detail: Collate's API is provided via the OpenMetadata SaaS platform hosted on sandbox.open-metadata.org, which is not owned by Collate.
+  evidence:
+  - status: 200
+    url: https://sandbox.open-metadata.org/swagger.json
+  reason: tenant-only
+  state: none
 created: '2026-07-17'
 description: Collate is the commercial company behind OpenMetadata, the open-source unified metadata platform and data catalog for data and AI. OpenMetadata provides a single place to discover, govern, observe, and collaborate on data assets — databases, tables, dashboards, pipelines, ML models, topics, containers, and API collections/endpoints — with a JSON-schema-first metadata standard, 90+ ingestion connectors, data quality and profiling, lineage, glossary, and role-based access control. Everything in the product is driven by a comprehensive JWT-authenticated REST API (plus Python and Java SDKs, a `metadata` CLI, webhook change-events, and a hosted MCP server), making the metadata layer fully programmable for humans, AI assistants, and agents. Collate offers a managed, enterprise SaaS edition of OpenMetadata. Backed by CRV and Redpoint Ventures.
 image: https://avatars.githubusercontent.com/u/74767841
 json_schemas:
+- name: AcquireOntologyEditLock
+  property_count: 5
+  slug: collate-acquire-ontology-edit-lock
 - name: ActivityEventList
   property_count: 5
   slug: collate-activity-event-list
 - name: ActivityEvent
   property_count: 13
   slug: collate-activity-event
+- name: AddLineage
+  property_count: 1
+  slug: collate-add-lineage
 - name: AgentExecutionList
   property_count: 5
   slug: collate-agent-execution-list
 - name: AgentExecution
   property_count: 21
   slug: collate-agent-execution
+- name: AggregationRequest
+  property_count: 9
+  slug: collate-aggregation-request
 - name: AIApplicationList
   property_count: 5
   slug: collate-aiapplication-list
@@ -878,6 +985,9 @@ json_schemas:
 - name: App
   property_count: 60
   slug: collate-app
+- name: ApplyOntologyChangeSet
+  property_count: 1
+  slug: collate-apply-ontology-change-set
 - name: AssetKey
   property_count: 2
   slug: collate-asset-key
@@ -893,9 +1003,15 @@ json_schemas:
 - name: BulkColumnUpdateRequest
   property_count: 11
   slug: collate-bulk-column-update-request
+- name: BulkMoveFilesRequest
+  property_count: 2
+  slug: collate-bulk-move-files-request
 - name: BulkOperationResult
   property_count: 8
   slug: collate-bulk-operation-result
+- name: CaptureOntologyRelease
+  property_count: 5
+  slug: collate-capture-ontology-release
 - name: ChangeEvent
   property_count: 15
   slug: collate-change-event
@@ -911,6 +1027,27 @@ json_schemas:
 - name: Column
   property_count: 18
   slug: collate-column
+- name: ContainerList
+  property_count: 5
+  slug: collate-container-list
+- name: Container
+  property_count: 43
+  slug: collate-container
+- name: ContextFileList
+  property_count: 5
+  slug: collate-context-file-list
+- name: ContextFile
+  property_count: 48
+  slug: collate-context-file
+- name: ContextMemoryList
+  property_count: 5
+  slug: collate-context-memory-list
+- name: ContextMemory
+  property_count: 57
+  slug: collate-context-memory
+- name: ContextRule
+  property_count: 12
+  slug: collate-context-rule
 - name: CreateAIApplication
   property_count: 30
   slug: collate-create-aiapplication
@@ -953,15 +1090,339 @@ json_schemas:
 - name: CreateClassification
   property_count: 13
   slug: collate-create-classification
+- name: CreateContainer
+  property_count: 20
+  slug: collate-create-container
+- name: CreateContextFile
+  property_count: 20
+  slug: collate-create-context-file
+- name: CreateContextMemory
+  property_count: 29
+  slug: collate-create-context-memory
+- name: CreateConversation
+  property_count: 2
+  slug: collate-create-conversation
+- name: CreateDashboardDataModel
+  property_count: 18
+  slug: collate-create-dashboard-data-model
+- name: CreateDashboard
+  property_count: 17
+  slug: collate-create-dashboard
+- name: CreateDashboardService
+  property_count: 14
+  slug: collate-create-dashboard-service
+- name: CreateDataContract
+  property_count: 23
+  slug: collate-create-data-contract
+- name: CreateDataQualityDimension
+  property_count: 12
+  slug: collate-create-data-quality-dimension
+- name: CreateDatabaseSchema
+  property_count: 14
+  slug: collate-create-database-schema
+- name: CreateDatabase
+  property_count: 15
+  slug: collate-create-database
+- name: CreateDatabaseService
+  property_count: 14
+  slug: collate-create-database-service
+- name: CreateDirectory
+  property_count: 20
+  slug: collate-create-directory
+- name: CreateDocument
+  property_count: 13
+  slug: collate-create-document
+- name: CreateDriveService
+  property_count: 14
+  slug: collate-create-drive-service
+- name: CreateEventSubscription
+  property_count: 23
+  slug: collate-create-event-subscription
+- name: CreateFile
+  property_count: 25
+  slug: collate-create-file
+- name: CreateFolder
+  property_count: 13
+  slug: collate-create-folder
+- name: CreateGlossary
+  property_count: 12
+  slug: collate-create-glossary
+- name: CreateGlossaryTerm
+  property_count: 20
+  slug: collate-create-glossary-term
+- name: CreateIngestionPipeline
+  property_count: 19
+  slug: collate-create-ingestion-pipeline
+- name: CreateIntakeForm
+  property_count: 14
+  slug: collate-create-intake-form
+- name: CreateLearningResource
+  property_count: 18
+  slug: collate-create-learning-resource
+- name: CreateLLMModel
+  property_count: 25
+  slug: collate-create-llmmodel
+- name: CreateLLMService
+  property_count: 13
+  slug: collate-create-llmservice
+- name: CreateMcpServer
+  property_count: 27
+  slug: collate-create-mcp-server
+- name: CreateMcpService
+  property_count: 13
+  slug: collate-create-mcp-service
+- name: CreateMetadataService
+  property_count: 13
+  slug: collate-create-metadata-service
+- name: CreateMetricGroup
+  property_count: 12
+  slug: collate-create-metric-group
+- name: CreateMetric
+  property_count: 21
+  slug: collate-create-metric
+- name: CreateMlModel
+  property_count: 20
+  slug: collate-create-ml-model
+- name: CreateMlModelService
+  property_count: 14
+  slug: collate-create-ml-model-service
+- name: CreateNotificationTemplate
+  property_count: 12
+  slug: collate-create-notification-template
+- name: CreateOntologyAxiom
+  property_count: 19
+  slug: collate-create-ontology-axiom
+- name: CreateOntologyChangeSet
+  property_count: 18
+  slug: collate-create-ontology-change-set
+- name: CreateOntologyConcept
+  property_count: 20
+  slug: collate-create-ontology-concept
+- name: CreateOntologyProperty
+  property_count: 26
+  slug: collate-create-ontology-property
+- name: CreateOntology
+  property_count: 16
+  slug: collate-create-ontology
+- name: CreatePage
+  property_count: 15
+  slug: collate-create-page
+- name: CreatePersona
+  property_count: 13
+  slug: collate-create-persona
+- name: CreatePipeline
+  property_count: 19
+  slug: collate-create-pipeline
+- name: CreatePipelineService
+  property_count: 15
+  slug: collate-create-pipeline-service
+- name: CreatePolicy
+  property_count: 13
+  slug: collate-create-policy
+- name: CreatePost
+  property_count: 1
+  slug: collate-create-post
+- name: CreatePromptTemplate
+  property_count: 15
+  slug: collate-create-prompt-template
+- name: CreateQuery
+  property_count: 22
+  slug: collate-create-query
+- name: CreateRelationshipType
+  property_count: 24
+  slug: collate-create-relationship-type
+- name: CreateRole
+  property_count: 11
+  slug: collate-create-role
+- name: CreateSearchIndex
+  property_count: 15
+  slug: collate-create-search-index
+- name: CreateSearchService
+  property_count: 14
+  slug: collate-create-search-service
+- name: CreateSecurityService
+  property_count: 13
+  slug: collate-create-security-service
+- name: CreateSpreadsheet
+  property_count: 21
+  slug: collate-create-spreadsheet
+- name: CreateStorageService
+  property_count: 14
+  slug: collate-create-storage-service
+- name: CreateStoredProcedure
+  property_count: 15
+  slug: collate-create-stored-procedure
+- name: CreateTable
+  property_count: 24
+  slug: collate-create-table
 - name: CreateTag
   property_count: 19
   slug: collate-create-tag
+- name: CreateTask
+  property_count: 14
+  slug: collate-create-task
+- name: CreateTeam
+  property_count: 21
+  slug: collate-create-team
+- name: CreateTestCaseResolutionStatus
+  property_count: 4
+  slug: collate-create-test-case-resolution-status
+- name: CreateTestCase
+  property_count: 17
+  slug: collate-create-test-case
+- name: CreateTestDefinition
+  property_count: 19
+  slug: collate-create-test-definition
+- name: CreateTestSuite
+  property_count: 13
+  slug: collate-create-test-suite
+- name: CreateThread
+  property_count: 8
+  slug: collate-create-thread
+- name: CreateTopic
+  property_count: 22
+  slug: collate-create-topic
+- name: CreateType
+  property_count: 13
+  slug: collate-create-type
+- name: CreateUser
+  property_count: 26
+  slug: collate-create-user
+- name: CreateWorkflowDefinition
+  property_count: 15
+  slug: collate-create-workflow-definition
+- name: CreateWorksheet
+  property_count: 20
+  slug: collate-create-worksheet
+- name: CsvImportResult
+  property_count: 7
+  slug: collate-csv-import-result
 - name: CSVExportResponse
   property_count: 2
   slug: collate-csvexport-response
+- name: CustomProperty
+  property_count: 5
+  slug: collate-custom-property
+- name: DailyCount
+  property_count: 2
+  slug: collate-daily-count
+- name: DashboardDataModelList
+  property_count: 5
+  slug: collate-dashboard-data-model-list
+- name: DashboardDataModel
+  property_count: 38
+  slug: collate-dashboard-data-model
+- name: DashboardList
+  property_count: 5
+  slug: collate-dashboard-list
+- name: Dashboard
+  property_count: 38
+  slug: collate-dashboard
+- name: DashboardServiceList
+  property_count: 5
+  slug: collate-dashboard-service-list
+- name: DashboardService
+  property_count: 37
+  slug: collate-dashboard-service
+- name: DataContractList
+  property_count: 5
+  slug: collate-data-contract-list
+- name: DataContractResult
+  property_count: 11
+  slug: collate-data-contract-result
+- name: DataContract
+  property_count: 50
+  slug: collate-data-contract
+- name: DataModelColumnList
+  property_count: 5
+  slug: collate-data-model-column-list
+- name: DataModel
+  property_count: 12
+  slug: collate-data-model
+- name: DataProduct
+  property_count: 40
+  slug: collate-data-product
+- name: DataQualityDimensionList
+  property_count: 6
+  slug: collate-data-quality-dimension-list
+- name: DataQualityDimension
+  property_count: 32
+  slug: collate-data-quality-dimension
+- name: DataQualityReport
+  property_count: 2
+  slug: collate-data-quality-report
+- name: DatabaseList
+  property_count: 5
+  slug: collate-database-list
+- name: DatabaseSchemaList
+  property_count: 5
+  slug: collate-database-schema-list
+- name: DatabaseSchema
+  property_count: 38
+  slug: collate-database-schema
+- name: Database
+  property_count: 39
+  slug: collate-database
+- name: DatabaseServiceList
+  property_count: 5
+  slug: collate-database-service-list
+- name: DatabaseService
+  property_count: 37
+  slug: collate-database-service
+- name: DeleteOntologyResource
+  property_count: 4
+  slug: collate-delete-ontology-resource
+- name: DirectoryList
+  property_count: 5
+  slug: collate-directory-list
+- name: Directory
+  property_count: 41
+  slug: collate-directory
+- name: DocumentList
+  property_count: 5
+  slug: collate-document-list
+- name: Document
+  property_count: 34
+  slug: collate-document
+- name: DriveServiceList
+  property_count: 5
+  slug: collate-drive-service-list
+- name: DriveService
+  property_count: 37
+  slug: collate-drive-service
+- name: EmailTemplate
+  property_count: 2
+  slug: collate-email-template
 - name: EntityHistory
   property_count: 2
   slug: collate-entity-history
+- name: EntityLineage
+  property_count: 4
+  slug: collate-entity-lineage
+- name: EntityReference
+  property_count: 9
+  slug: collate-entity-reference
+- name: EntityUsage
+  property_count: 2
+  slug: collate-entity-usage
+- name: EventSubscriptionDiagnosticInfo
+  property_count: 10
+  slug: collate-event-subscription-diagnostic-info
+- name: EventSubscription
+  property_count: 44
+  slug: collate-event-subscription
+- name: ExportQuery
+  property_count: 0
+  slug: collate-export-query
+- name: FileList
+  property_count: 5
+  slug: collate-file-list
+- name: File
+  property_count: 50
+  slug: collate-file
+- name: FolderList
+  property_count: 5
+  slug: collate-folder-list
 - name: ForkAIGovernanceFrameworkRequest
   property_count: 2
   slug: collate-fork-aigovernance-framework-request
@@ -971,15 +1432,264 @@ json_schemas:
 - name: FoundContext
   property_count: 3
   slug: collate-found-context
+- name: Glossary
+  property_count: 37
+  slug: collate-glossary
+- name: GlossaryTerm
+  property_count: 43
+  slug: collate-glossary-term
+- name: HydrateLineageRequest
+  property_count: 3
+  slug: collate-hydrate-lineage-request
+- name: IngestionPipelineList
+  property_count: 5
+  slug: collate-ingestion-pipeline-list
+- name: IngestionPipeline
+  property_count: 45
+  slug: collate-ingestion-pipeline
+- name: InstallOntologyPack
+  property_count: 3
+  slug: collate-install-ontology-pack
+- name: InstantiateOntologyPattern
+  property_count: 8
+  slug: collate-instantiate-ontology-pattern
 - name: IntakeChecksResponse
   property_count: 1
   slug: collate-intake-checks-response
+- name: IntakeFormList
+  property_count: 5
+  slug: collate-intake-form-list
+- name: IntakeForm
+  property_count: 36
+  slug: collate-intake-form
 - name: JsonPatch
   property_count: 0
   slug: collate-json-patch
+- name: LearningResourceList
+  property_count: 5
+  slug: collate-learning-resource-list
+- name: LearningResource
+  property_count: 39
+  slug: collate-learning-resource
+- name: LineageDetails
+  property_count: 11
+  slug: collate-lineage-details
+- name: LineagePaginationInfo
+  property_count: 6
+  slug: collate-lineage-pagination-info
+- name: LLMModelList
+  property_count: 5
+  slug: collate-llmmodel-list
+- name: LLMModel
+  property_count: 51
+  slug: collate-llmmodel
+- name: LLMServiceList
+  property_count: 5
+  slug: collate-llmservice-list
+- name: LLMService
+  property_count: 38
+  slug: collate-llmservice
+- name: McpExecutionList
+  property_count: 5
+  slug: collate-mcp-execution-list
+- name: McpExecution
+  property_count: 23
+  slug: collate-mcp-execution
+- name: McpServerList
+  property_count: 5
+  slug: collate-mcp-server-list
+- name: McpServer
+  property_count: 51
+  slug: collate-mcp-server
+- name: McpServiceList
+  property_count: 5
+  slug: collate-mcp-service-list
+- name: McpService
+  property_count: 37
+  slug: collate-mcp-service
+- name: MessagingService
+  property_count: 37
+  slug: collate-messaging-service
+- name: MetadataServiceList
+  property_count: 5
+  slug: collate-metadata-service-list
+- name: MetadataService
+  property_count: 37
+  slug: collate-metadata-service
+- name: MetricGroupList
+  property_count: 6
+  slug: collate-metric-group-list
+- name: MetricGroup
+  property_count: 34
+  slug: collate-metric-group
+- name: Metric
+  property_count: 43
+  slug: collate-metric
+- name: MetricsList
+  property_count: 5
+  slug: collate-metrics-list
+- name: MlModelList
+  property_count: 5
+  slug: collate-ml-model-list
+- name: MlModel
+  property_count: 41
+  slug: collate-ml-model
+- name: MlModelServiceList
+  property_count: 5
+  slug: collate-ml-model-service-list
+- name: MlModelService
+  property_count: 37
+  slug: collate-ml-model-service
+- name: NativeOntologyDataGraphPageRequest
+  property_count: 2
+  slug: collate-native-ontology-data-graph-page-request
+- name: NotificationTemplateList
+  property_count: 5
+  slug: collate-notification-template-list
+- name: NotificationTemplateRenderRequest
+  property_count: 4
+  slug: collate-notification-template-render-request
+- name: NotificationTemplate
+  property_count: 35
+  slug: collate-notification-template
+- name: NotificationTemplateSendRequest
+  property_count: 2
+  slug: collate-notification-template-send-request
+- name: ODCSDataContract
+  property_count: 23
+  slug: collate-odcsdata-contract
+- name: OntologyBulkRequest
+  property_count: 9
+  slug: collate-ontology-bulk-request
+- name: OntologyChangeSetCommand
+  property_count: 1
+  slug: collate-ontology-change-set-command
+- name: OntologyConceptQuery
+  property_count: 6
+  slug: collate-ontology-concept-query
+- name: OntologyDomainDraftRequest
+  property_count: 6
+  slug: collate-ontology-domain-draft-request
+- name: OntologyInferenceExplanationRequest
+  property_count: 2
+  slug: collate-ontology-inference-explanation-request
+- name: OntologyRelationshipSuggestionRequest
+  property_count: 6
+  slug: collate-ontology-relationship-suggestion-request
+- name: OpenLineageBatchRequest
+  property_count: 1
+  slug: collate-open-lineage-batch-request
+- name: OpenLineageResponse
+  property_count: 5
+  slug: collate-open-lineage-response
+- name: OpenLineageRunEvent
+  property_count: 8
+  slug: collate-open-lineage-run-event
+- name: OrphanCleanupResponse
+  property_count: 2
+  slug: collate-orphan-cleanup-response
+- name: OverrideChangeRequest
+  property_count: 2
+  slug: collate-override-change-request
+- name: PageList
+  property_count: 5
+  slug: collate-page-list
+- name: Page
+  property_count: 43
+  slug: collate-page
+- name: PermissionDebugInfo
+  property_count: 5
+  slug: collate-permission-debug-info
+- name: PermissionEvaluationDebugInfo
+  property_count: 8
+  slug: collate-permission-evaluation-debug-info
+- name: PersonaContextDefinition
+  property_count: 7
+  slug: collate-persona-context-definition
+- name: PersonaList
+  property_count: 5
+  slug: collate-persona-list
+- name: Persona
+  property_count: 36
+  slug: collate-persona
+- name: PersonalAccessTokenList
+  property_count: 5
+  slug: collate-personal-access-token-list
+- name: PersonalAccessToken
+  property_count: 6
+  slug: collate-personal-access-token
+- name: PipelineMetrics
+  property_count: 10
+  slug: collate-pipeline-metrics
+- name: PipelineObservability
+  property_count: 8
+  slug: collate-pipeline-observability
+- name: Pipeline
+  property_count: 42
+  slug: collate-pipeline
+- name: PipelineServiceList
+  property_count: 5
+  slug: collate-pipeline-service-list
+- name: PipelineService
+  property_count: 37
+  slug: collate-pipeline-service
+- name: PipelineStatus
+  property_count: 8
+  slug: collate-pipeline-status
+- name: PolicyList
+  property_count: 5
+  slug: collate-policy-list
+- name: Policy
+  property_count: 40
+  slug: collate-policy
+- name: PostList
+  property_count: 5
+  slug: collate-post-list
+- name: PreviewNativeOntologyImport
+  property_count: 3
+  slug: collate-preview-native-ontology-import
+- name: PreviewSearchRequest
+  property_count: 14
+  slug: collate-preview-search-request
+- name: ProgressUpdate
+  property_count: 10
+  slug: collate-progress-update
+- name: PromptTemplateList
+  property_count: 5
+  slug: collate-prompt-template-list
+- name: PromptTemplate
+  property_count: 41
+  slug: collate-prompt-template
+- name: QueryCostRecord
+  property_count: 10
+  slug: collate-query-cost-record
+- name: QueryList
+  property_count: 5
+  slug: collate-query-list
+- name: Query
+  property_count: 43
+  slug: collate-query
+- name: RdfReindexFailuresResponse
+  property_count: 4
+  slug: collate-rdf-reindex-failures-response
 - name: RecognizerFeedback
   property_count: 13
   slug: collate-recognizer-feedback
+- name: ReindexFailuresResponse
+  property_count: 4
+  slug: collate-reindex-failures-response
+- name: ReportList
+  property_count: 5
+  slug: collate-report-list
+- name: Report
+  property_count: 32
+  slug: collate-report
+- name: ResolveTask
+  property_count: 5
+  slug: collate-resolve-task
+- name: ResourcePermissionList
+  property_count: 5
+  slug: collate-resource-permission-list
 - name: Response
   property_count: 17
   slug: collate-response
@@ -989,12 +1699,228 @@ json_schemas:
 - name: ResultList
   property_count: 5
   slug: collate-result-list
+- name: RoleList
+  property_count: 5
+  slug: collate-role-list
+- name: Role
+  property_count: 38
+  slug: collate-role
+- name: ScimGroup
+  property_count: 7
+  slug: collate-scim-group
+- name: ScimPatchOp
+  property_count: 2
+  slug: collate-scim-patch-op
+- name: ScimUser
+  property_count: 14
+  slug: collate-scim-user
+- name: SearchIndexFieldList
+  property_count: 6
+  slug: collate-search-index-field-list
+- name: SearchIndexList
+  property_count: 5
+  slug: collate-search-index-list
+- name: SearchIndex
+  property_count: 37
+  slug: collate-search-index
+- name: SearchLineageResult
+  property_count: 4
+  slug: collate-search-lineage-result
+- name: SearchServiceList
+  property_count: 5
+  slug: collate-search-service-list
+- name: SearchService
+  property_count: 37
+  slug: collate-search-service
+- name: SearchStatsResponse
+  property_count: 12
+  slug: collate-search-stats-response
+- name: SecurityServiceList
+  property_count: 5
+  slug: collate-security-service-list
+- name: SecurityService
+  property_count: 37
+  slug: collate-security-service
+- name: ServicesOverview
+  property_count: 6
+  slug: collate-services-overview
+- name: SparqlQuery
+  property_count: 6
+  slug: collate-sparql-query
+- name: SpreadsheetList
+  property_count: 5
+  slug: collate-spreadsheet-list
+- name: Spreadsheet
+  property_count: 44
+  slug: collate-spreadsheet
+- name: StorageServiceList
+  property_count: 5
+  slug: collate-storage-service-list
+- name: StorageService
+  property_count: 37
+  slug: collate-storage-service
+- name: StoredProcedureList
+  property_count: 5
+  slug: collate-stored-procedure-list
+- name: StoredProcedure
+  property_count: 40
+  slug: collate-stored-procedure
+- name: SubscriptionDestination
+  property_count: 10
+  slug: collate-subscription-destination
+- name: SubscriptionStatus
+  property_count: 7
+  slug: collate-subscription-status
+- name: Suggest
+  property_count: 3
+  slug: collate-suggest
+- name: TableProfilerConfig
+  property_count: 10
+  slug: collate-table-profiler-config
+- name: Table
+  property_count: 59
+  slug: collate-table
 - name: Tag
   property_count: 41
   slug: collate-tag
+- name: TaskCount
+  property_count: 6
+  slug: collate-task-count
+- name: TaskFormSchemaList
+  property_count: 5
+  slug: collate-task-form-schema-list
+- name: TaskFormSchema
+  property_count: 42
+  slug: collate-task-form-schema
+- name: TaskList
+  property_count: 5
+  slug: collate-task-list
+- name: Task
+  property_count: 60
+  slug: collate-task
+- name: TeamList
+  property_count: 5
+  slug: collate-team-list
+- name: Team
+  property_count: 47
+  slug: collate-team
+- name: TemplateValidationResponse
+  property_count: 4
+  slug: collate-template-validation-response
+- name: TestCaseDimensionResultList
+  property_count: 5
+  slug: collate-test-case-dimension-result-list
+- name: TestCaseResolutionStatusResultList
+  property_count: 5
+  slug: collate-test-case-resolution-status-result-list
+- name: TestCaseResolutionStatus
+  property_count: 10
+  slug: collate-test-case-resolution-status
+- name: TestCaseResult
+  property_count: 17
+  slug: collate-test-case-result
+- name: TestCase
+  property_count: 50
+  slug: collate-test-case
 - name: TestConnectionResult
   property_count: 3
   slug: collate-test-connection-result
+- name: TestDefinitionList
+  property_count: 5
+  slug: collate-test-definition-list
+- name: TestDefinition
+  property_count: 43
+  slug: collate-test-definition
+- name: TestSuite_2
+  property_count: 46
+  slug: collate-test-suite-2
+- name: TestSuiteList
+  property_count: 5
+  slug: collate-test-suite-list
+- name: TestSuite
+  property_count: 45
+  slug: collate-test-suite
+- name: TestSummary
+  property_count: 6
+  slug: collate-test-summary
+- name: ThreadCountList
+  property_count: 5
+  slug: collate-thread-count-list
+- name: ThreadList
+  property_count: 5
+  slug: collate-thread-list
+- name: Thread
+  property_count: 26
+  slug: collate-thread
+- name: TopicList
+  property_count: 5
+  slug: collate-topic-list
+- name: TopicSchemaFieldList
+  property_count: 6
+  slug: collate-topic-schema-field-list
+- name: Topic
+  property_count: 44
+  slug: collate-topic
+- name: TranslationResponse
+  property_count: 2
+  slug: collate-translation-response
+- name: TypeList
+  property_count: 5
+  slug: collate-type-list
+- name: Type
+  property_count: 36
+  slug: collate-type
+- name: UpdateOntologyChangeSet
+  property_count: 3
+  slug: collate-update-ontology-change-set
+- name: UpdateOntologyConceptBinding
+  property_count: 2
+  slug: collate-update-ontology-concept-binding
+- name: UserList
+  property_count: 5
+  slug: collate-user-list
+- name: User
+  property_count: 53
+  slug: collate-user
+- name: VectorSearchRequest
+  property_count: 6
+  slug: collate-vector-search-request
+- name: VectorSearchResponse
+  property_count: 4
+  slug: collate-vector-search-response
+- name: VoteRequest
+  property_count: 1
+  slug: collate-vote-request
+- name: WithdrawChangeRequest
+  property_count: 2
+  slug: collate-withdraw-change-request
+- name: WorkflowDefinitionList
+  property_count: 5
+  slug: collate-workflow-definition-list
+- name: WorkflowDefinition
+  property_count: 38
+  slug: collate-workflow-definition
+- name: WorkflowInstanceResultList
+  property_count: 5
+  slug: collate-workflow-instance-result-list
+- name: WorkflowInstance
+  property_count: 8
+  slug: collate-workflow-instance
+- name: WorkflowInstanceStateResultList
+  property_count: 5
+  slug: collate-workflow-instance-state-result-list
+- name: WorkflowInstanceState
+  property_count: 8
+  slug: collate-workflow-instance-state
+- name: WorksheetColumnList
+  property_count: 6
+  slug: collate-worksheet-column-list
+- name: WorksheetList
+  property_count: 5
+  slug: collate-worksheet-list
+- name: Worksheet
+  property_count: 42
+  slug: collate-worksheet
 jsonld:
 - class_count: 120
   name: Collate Context
@@ -1009,13 +1935,13 @@ modified: '2026-07-18'
 name: Collate
 nav: Providers
 network: true
-overview: 'Collate publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 107 APIs, including Activity Stream API, Agent Executions API, AI Applications API, and 104 more. Tagged areas include Company, Data, Metadata, Data Catalog, and Data Governance.
+overview: 'Collate publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 127 APIs, including Activity Stream API, Agent Executions API, AI Applications API, and 124 more. Tagged areas include Company, Data, Metadata, Data Catalog, and Data Governance.
 
 
   The Collate catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Collate''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, signup flow, and 38 more developer resources.'
+  Collate''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, signup flow, and 36 more developer resources.'
 random_paper: 12
 rules:
 - authorship: generated
@@ -1025,14 +1951,14 @@ rules:
   name: Collate API Rules
   rule_count: 63
   severity_counts:
-    error: 45
+    error: 44
     hint: 0
-    info: 5
+    info: 6
     warn: 13
   slug: collate-rules
 score:
-  band: exemplar
-  composite: 66.5
+  band: strong
+  composite: 64.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1047,22 +1973,22 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 58.81
+    base: 56.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.51
+    uncapped: 64.52
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 43
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.0
   facets:
     access_clarity: 37.2
     contract_governance: 35.6
-    contract_quality: 69.5
-    developer_ergonomics: 78.6
+    contract_quality: 70.9
+    developer_ergonomics: 66.9
     discoverability: 75.0
     operational_transparency: 50.0
   previous_composite: 66.5
@@ -1072,17 +1998,18 @@ score:
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 99.1
-      total: 108
+      marker_coverage: 99.2
+      total: 128
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -1101,6 +2028,18 @@ security:
   name: Collate Vulnerability Disclosure
   slug: collate-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 5
+skills:
+- name: collate-create-and-list-api-collections
+  slug: collate-create-and-list-api-collections
+- name: collate-create-and-retrieve-storage-service
+  slug: collate-create-and-retrieve-storage-service
+- name: collate-create-api-endpoint
+  slug: collate-create-api-endpoint
+- name: collate-create-schema-add-follower-get-config
+  slug: collate-create-schema-add-follower-get-config
+- name: collate-create-table-with-sample-data
+  slug: collate-create-table-with-sample-data
 slug: collate
 tags:
 - Company

@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 64.4
-  scored_at: '2026-11-28'
+  score: 64.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 82
   human_in_the_loop: 8
@@ -1174,6 +1176,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/moov-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/moovfinancial/moov-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.moov.io/.well-known/skills/index.json
 created: '2026-03-21'
 description: Moov is a financial infrastructure platform that enables developers to embed money movement capabilities directly into their applications. Their developer platform provides a RESTful API, client-side JavaScript SDK, pre-built UI components, and official backend SDKs across multiple languages for building compliant, full-featured financial products.
 features:
@@ -1458,7 +1468,7 @@ overview: 'Moov publishes 3 API contracts, indexed on the [APIs.io](https://apis
   The Moov catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Moov''s developer surface includes changelog, sandbox, pricing, support, getting-started guide, authentication, developer portal, and 50 more developer resources.'
+  Moov''s developer surface includes changelog, sandbox, pricing, support, getting-started guide, authentication, developer portal, and 52 more developer resources.'
 plans:
 - name: Moov Plans Pricing
   plan_count: 29
@@ -1466,7 +1476,7 @@ plans:
 - name: Moov Price Estimates
   plan_count: 0
   slug: moov-price-estimates
-random_paper: 7
+random_paper: 1
 rate_limits:
 - limit_count: 2
   name: Moov Rate Limits
@@ -1514,7 +1524,7 @@ scopes:
   summary_line: 27 scopes
 score:
   band: exemplar
-  composite: 76.4
+  composite: 76.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1529,22 +1539,22 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 71.95
+    base: 71.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.35
+    uncapped: 76.01
   coverage:
-    artifact_dirs: 48
+    artifact_dirs: 49
     catalog_earned: 80.8
     catalog_earned_first_party: 20.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 95.7
     contract_governance: 22.0
     contract_quality: 76.9
-    developer_ergonomics: 73.2
+    developer_ergonomics: 71.5
     discoverability: 73.3
     operational_transparency: 69.0
   previous_composite: 76.4
@@ -1564,8 +1574,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 32.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

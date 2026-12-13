@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: BuzzSearch AI provides AI‑enhanced search capabilities.
@@ -154,7 +156,7 @@ plans:
 - name: BuzzSearch Plans Pricing
   plan_count: 4
   slug: buzzsearch-ai-plans-pricing
-random_paper: 10
+random_paper: 20
 score:
   band: emerging
   composite: 21.8
@@ -166,9 +168,9 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 22.15
+    base: 22.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.79
+    uncapped: 21.75
   coverage:
     artifact_dirs: 16
     catalog_earned: 44.0
@@ -181,7 +183,7 @@ score:
     access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 64.3
     operational_transparency: 4.8
   needs_work:
@@ -199,8 +201,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

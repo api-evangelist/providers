@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 51.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -66,6 +68,11 @@ apis:
   slug: cleve-ai-notes-api
 artifact_total: 21
 common:
+- group: other
+  href: https://artifacts.apis.io/cleve-ai/capabilities/cleve-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cleve-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cleve-ai/agentic-access/cleve-ai-agentic-access.yml
   title: ''
@@ -301,6 +308,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/cleve-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.cleve.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.cleve.ai/.well-known/skills/index.json
 created: '2026-11-04'
 description: 'Cleve (Cleve Sdn. Bhd., Malaysia, reg. 202301049149) makes an AI workspace for writing and thinking: a collaborative markdown editor and second brain where docs, research, meeting notes and ideas live together and an AI agent grounded in that context plans, writes and organises work. It connects Gmail, Google Drive, Notion and Slack, exposes workspaces to Claude, ChatGPT, Cursor and other AI apps through an MCP server, and offers a REST API (app.cleve.ai/api/v1) for reading and writing docs and folders with an API key.'
 image: https://www.cleve.ai/opengraph-image
@@ -343,12 +358,12 @@ overview: 'Cleve publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Cleve catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cleve''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 44 more developer resources.'
+  Cleve''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 47 more developer resources.'
 plans:
 - name: Cleve Plans Pricing
   plan_count: 4
   slug: cleve-ai-plans-pricing
-random_paper: 20
+random_paper: 18
 rate_limits:
 - limit_count: 2
   name: Cleve Rate Limits
@@ -368,7 +383,7 @@ rules:
   slug: cleve-ai-rules
 score:
   band: exemplar
-  composite: 70.2
+  composite: 69.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -383,24 +398,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 69.07
+    base: 67.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.2
+    uncapped: 69.01
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.2
   facets:
     access_clarity: 93.6
     contract_governance: 35.6
     contract_quality: 81.2
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 75.0
-    operational_transparency: 50.0
+    operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -424,8 +439,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

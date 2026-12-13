@@ -31,24 +31,23 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: verified
+    event_surface_described: derived
     idempotency: false
     markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: mostly
+    operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.9
-  scored_at: '2026-11-28'
+  score: 41.9
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 233
   human_in_the_loop: 1
@@ -915,22 +914,6 @@ apis:
     question: What's been happening in my Mailchimp account lately?
   phrasing_ops: 1
   slug: mailchimp-activity-feed-api
-- baseURL: https://mandrillapp.com/api/1.3
-  baseurl_source: declared
-  description: The Allow Lists API from Mailchimp — 3 operation(s) for allow lists.
-  name: Mailchimp Allow Lists API
-  phrasing_intents:
-  - id: postAllowlistsAdd
-    intent: Add an email address to the allowlist
-    question: How do I make sure transactional mail to a specific address is never rejected?
-  - id: postAllowlistsList
-    intent: List or search allowlisted addresses
-    question: Which email addresses are on my rejection allowlist?
-  - id: postAllowlistsDelete
-    intent: Remove an address from the allowlist
-    question: Can I take an email address back off my allowlist?
-  phrasing_ops: 3
-  slug: mailchimp-allow-lists-api
 - baseURL: https://server.api.mailchimp.com/3.0
   baseurl_source: declared
   description: The customer Journeys API from Mailchimp — 1 operation(s) for customer journeys.
@@ -1040,172 +1023,65 @@ apis:
   slug: mailchimp-template-folders-api
 - baseURL: https://api.mailchimp.com
   baseurl_source: declared
-  description: The authorized-apps API from Mailchimp, for authorized-apps.
+  description: The authorized-apps API from Mailchimp — 2 operation(s) for authorized-apps.
   name: Mailchimp Authorized Apps API
-  phrasing_intents:
-  - id: getAuthorizedApps
-    intent: List apps connected to my account
-    question: Which third-party apps have connected to my Mailchimp account?
-  - id: getAuthorizedAppsId
-    intent: Get details of one connected app
-    question: What permissions does a specific connected app have?
-  phrasing_ops: 2
   slug: mailchimp-authorized-apps-api
 - baseURL: https://api.mailchimp.com
   baseurl_source: declared
-  description: The batch-webhooks API from Mailchimp, for batch-webhooks.
+  description: The batch-webhooks API from Mailchimp — 2 operation(s) for batch-webhooks.
   name: Mailchimp Batch Webhooks API
-  phrasing_intents:
-  - id: getBatchWebhooks
-    intent: List batch webhooks
-    question: Which webhooks are set up to fire when my batch requests finish?
-  - id: postBatchWebhooks
-    intent: Webhook for batch request completion
-    question: How do I get a webhook when every batch job finishes?
-  - id: deleteBatchWebhookId
-    intent: Delete a batch webhook
-    question: How do I stop a batch webhook from firing?
-  - id: getBatchWebhook
-    intent: Get a batch webhook
-    question: What URL and status does a specific batch webhook have?
-  - id: patchBatchWebhooks
-    intent: Update a batch webhook
-    question: Can I change the URL a batch webhook posts to?
-  phrasing_ops: 5
   slug: mailchimp-batch-webhooks-api
 - baseURL: https://api.mailchimp.com
   baseurl_source: declared
-  description: The campaign-folders API from Mailchimp, for campaign-folders.
+  description: The campaign-folders API from Mailchimp — 2 operation(s) for campaign-folders.
   name: Mailchimp Campaign Folders API
-  phrasing_intents:
-  - id: getCampaignFolders
-    intent: List folders organizing campaigns
-    question: What folders are my campaigns organized into?
-  - id: postCampaignFolders
-    intent: Create a campaign folder
-    question: How do I create a folder to organize my campaigns?
-  - id: deleteCampaignFoldersId
-    intent: Delete a campaign folder
-    question: How do I delete a campaign folder?
-  - id: getCampaignFoldersId
-    intent: Get a campaign folder
-    question: What campaigns are in a particular folder?
-  - id: patchCampaignFoldersId
-    intent: Rename a campaign folder
-    question: Can I rename an existing campaign folder?
-  phrasing_ops: 5
   slug: mailchimp-campaign-folders-api
 - baseURL: https://api.mailchimp.com
   baseurl_source: declared
-  description: The connected-sites API from Mailchimp, for connected-sites.
+  description: The connected-sites API from Mailchimp — 3 operation(s) for connected-sites.
   name: Mailchimp Connected Sites API
-  phrasing_intents:
-  - id: getConnectedSites
-    intent: List connected sites
-    question: Which websites have connected sites set up in my account?
-  - id: postConnectedSites
-    intent: Connect a website
-    question: How do I connect a new website to my Mailchimp account?
-  - id: deleteConnectedSitesId
-    intent: Remove a connected site
-    question: How do I disconnect a website from my account?
-  - id: getConnectedSitesId
-    intent: Get a connected site
-    question: How do I check the details of one connected site?
-  - id: postConnectedSitesIdActionsVerifyScriptInstallation
-    intent: Verify a connected site's script
-    question: How do I confirm the connected sites script is installed on a domain?
-  phrasing_ops: 5
   slug: mailchimp-connected-sites-api
 - baseURL: https://api.mailchimp.com
   baseurl_source: declared
-  description: The search-campaigns API from Mailchimp, for search-campaigns.
+  description: The search-campaigns API from Mailchimp — 1 operation(s) for search-campaigns.
   name: Mailchimp Search Campaigns API
-  phrasing_intents:
-  - id: getSearchCampaigns
-    intent: Search campaigns by keyword
-    question: How do I find campaigns that mention a keyword?
-  phrasing_ops: 1
   slug: mailchimp-search-campaigns-api
 - baseURL: https://api.mailchimp.com
   baseurl_source: declared
-  description: The search-members API from Mailchimp, for search-members.
+  description: The search-members API from Mailchimp — 1 operation(s) for search-members.
   name: Mailchimp Search Members API
-  phrasing_intents:
-  - id: getSearchMembers
-    intent: Search list members
-    question: How do I find a subscriber by email address?
-  phrasing_ops: 1
   slug: mailchimp-search-members-api
 - baseURL: https://api.mailchimp.com
   baseurl_source: declared
-  description: The Segments API from Mailchimp, for segments.
+  description: The segments API from Mailchimp — 6 operation(s) for segments.
   name: Mailchimp Segments API
-  phrasing_intents:
-  - id: getSegmentList
-    intent: List segments of an audience
-    question: What advanced segments have I built on my audience?
-  - id: createSegment
-    intent: Create an advanced segment
-    question: How do I build a segment from a segment definition?
-  - id: deleteSegment
-    intent: Delete an advanced segment
-    question: How do I delete an advanced segment I no longer use?
-  - id: getSegment
-    intent: Get a segment's definition
-    question: What conditions make up a segment I created?
-  - id: updateSegment
-    intent: Rename or change a segment's definition
-    question: Can I rename an existing segment?
-  - id: createSegmentSnapshot
-    intent: Start a snapshot of a segment
-    question: How do I capture a segment's members as a snapshot?
-  - id: getSegmentSnapshot
-    intent: Check a segment snapshot's status
-    question: Has my segment snapshot finished yet?
-  - id: getSegmentSnapshotContactIdList
-    intent: List contact IDs in a segment snapshot
-    question: Which contact IDs are in a segment snapshot?
-  phrasing_ops: 9
   slug: mailchimp-segments-api
 - baseURL: https://api.mailchimp.com
   baseurl_source: declared
-  description: The Snapshots API from Mailchimp, for snapshots.
+  description: The snapshots API from Mailchimp — 3 operation(s) for snapshots.
   name: Mailchimp Snapshots API
-  phrasing_intents:
-  - id: createSegmentSnapshot
-    intent: Start a snapshot of a segment's members
-    question: How do I capture the current members of a segment as a snapshot?
-  - id: getSegmentSnapshot
-    intent: Check a segment snapshot's status
-    question: Has my segment snapshot finished processing?
-  - id: getSegmentSnapshotContactIdList
-    intent: List the contact IDs in a segment snapshot
-    question: Which contact IDs were in a segment snapshot?
-  phrasing_ops: 3
   slug: mailchimp-snapshots-api
 - baseURL: https://api.mailchimp.com
   baseurl_source: declared
-  description: The verified-domains API from Mailchimp, for verified-domains.
+  description: The verified-domains API from Mailchimp — 3 operation(s) for verified-domains.
   name: Mailchimp Verified Domains API
-  phrasing_intents:
-  - id: getVerifiedDomains
-    intent: List verified sending domains
-    question: Which domains have I verified for sending?
-  - id: createVerifiedDomain
-    intent: Add a sending domain
-    question: How do I add a new domain for sending?
-  - id: deleteVerifiedDomain
-    intent: Delete a verified domain
-    question: How do I remove a verified domain?
-  - id: getVerifiedDomain
-    intent: Get a verified domain's details
-    question: What are the details of one verified domain?
-  - id: verifyDomain
-    intent: Verify a sending domain
-    question: How do I verify a domain I added?
-  phrasing_ops: 5
   slug: mailchimp-verified-domains-api
+- baseURL: https://mandrillapp.com/api/1.3
+  baseurl_source: declared
+  description: The Allow Lists API from Mailchimp — 3 operation(s) for allow lists.
+  name: Mailchimp Allow Lists API
+  phrasing_intents:
+  - id: postAllowlistsAdd
+    intent: Add an email address to the allowlist
+    question: How do I make sure transactional mail to a specific address is never rejected?
+  - id: postAllowlistsList
+    intent: List or search allowlisted addresses
+    question: Which email addresses are on my rejection allowlist?
+  - id: postAllowlistsDelete
+    intent: Remove an address from the allowlist
+    question: Can I take an email address back off my allowlist?
+  phrasing_ops: 3
+  slug: mailchimp-allow-lists-api
 arazzos:
 - description: Subscribe a member to an audience and attach an internal note to them.
   name: Mailchimp Add Member and Attach a Note
@@ -2607,7 +2483,7 @@ modified: '2026-08-13'
 name: Mailchimp
 nav: Providers
 network: true
-overview: 'Mailchimp publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 54 APIs, including Automations API, Batches API, Campaigns API, and 51 more. Tagged areas include Campaigns, Email Marketing, Marketing Automation, Newsletters, and Transactional Email.
+overview: 'Mailchimp publishes 54 API contracts indexed on the [APIs.io](https://apis.io/) network, including Automations API, Batches API, Campaigns API, and 51 more. Tagged areas include Campaigns, Email Marketing, Marketing Automation, Newsletters, and Transactional Email.
 
 
   The Mailchimp catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
@@ -2621,7 +2497,7 @@ plans:
 - name: Mailchimp Price Estimates
   plan_count: 0
   slug: mailchimp-price-estimates
-random_paper: 12
+random_paper: 24
 rate_limits:
 - limit_count: 4
   name: Mailchimp Rate Limits
@@ -2664,7 +2540,7 @@ rules:
   slug: mailchimp-spectral-rules
 score:
   band: exemplar
-  composite: 78.5
+  composite: 77.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2679,11 +2555,11 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 75.52
+    base: 74.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.47
+    uncapped: 77.72
   coverage:
-    artifact_dirs: 48
+    artifact_dirs: 44
     catalog_earned: 87.5
     catalog_earned_first_party: 24.0
     catalog_gap: 27.5
@@ -2693,7 +2569,7 @@ score:
   facets:
     access_clarity: 93.6
     contract_governance: 24.2
-    contract_quality: 67.2
+    contract_quality: 64.2
     developer_ergonomics: 83.9
     discoverability: 91.7
     operational_transparency: 85.7
@@ -2702,20 +2578,14 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 78.5
+  previous_composite: 77.7
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 45.3
+      callable: 69.8
       derived: 0
-      marker_coverage: 26.4
+      marker_coverage: 0.0
       total: 53
     mcp: first-party
     skills: derived
@@ -2725,8 +2595,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 30.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,21 +43,10 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-11-28'
+  score: 36.4
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
-- baseURL: https://market-api.metadao.fi
-  baseurl_source: declared
-  conformant_ops: 1
-  description: API information and health
-  name: MetaDAO Meta API
-  slug: metadao-meta-api
-- baseURL: https://market-api.metadao.fi
-  baseurl_source: declared
-  description: Token supply breakdown and allocation
-  name: MetaDAO Supply API
-  slug: metadao-supply-api
 - baseURL: https://market-api.metadao.fi
   baseurl_source: declared
   conformant_ops: 1
@@ -97,6 +88,17 @@ apis:
   description: Daily volume and fee history from the served ETL.
   name: MetaDAO Market Data API
   slug: metadao-market-data-api
+- baseURL: https://market-api.metadao.fi
+  baseurl_source: declared
+  conformant_ops: 1
+  description: API index and documentation.
+  name: MetaDAO Meta API
+  slug: metadao-meta-api
+- baseURL: https://market-api.metadao.fi
+  baseurl_source: declared
+  description: Token total and circulating supply, including launchpad allocations.
+  name: MetaDAO Supply API
+  slug: metadao-supply-api
 artifact_total: 20
 collections:
 - collection_type: open
@@ -112,6 +114,11 @@ collections:
   name: MetaDAO Futarchy DEX Meta Volume API
   slug: open-metadao-volume-api
 common:
+- group: other
+  href: https://artifacts.apis.io/metadao/capabilities/metadao-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/metadao-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -204,13 +211,13 @@ modified: '2026-07-20'
 name: MetaDAO
 nav: Providers
 network: true
-overview: 'MetaDAO publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Meta API, Supply API, Tickers API, and 7 more. Tagged areas include Company, Crypto Tools, DeFi, Solana, and Decentralized Exchange.
+overview: 'MetaDAO publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Tickers API, Volume API, Coin Gecko API, and 7 more. Tagged areas include Company, Crypto Tools, DeFi, Solana, and Decentralized Exchange.
 
 
   The MetaDAO catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  MetaDAO''s developer surface includes documentation, API reference, getting-started guide, authentication, and 14 more developer resources.'
+  MetaDAO''s developer surface includes documentation, API reference, getting-started guide, authentication, and 15 more developer resources.'
 random_paper: 3
 rate_limits:
 - limit_count: 1
@@ -240,25 +247,25 @@ score:
       mean: 20.6
       score: 10.2
       weight: 0.15
-    base: 37.97
+    base: 38.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.41
+    uncapped: 36.44
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 0.0
     contract_governance: 31.8
-    contract_quality: 53.5
-    developer_ergonomics: 51.8
+    contract_quality: 54.6
+    developer_ergonomics: 50.6
     discoverability: 73.2
     operational_transparency: 23.8
-  previous_composite: 36.4
+  previous_composite: 36.7
   provenance:
     conformance: first-party
     contracts:
@@ -274,8 +281,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 10.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

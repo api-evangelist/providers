@@ -12,13 +12,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,8 +32,9 @@ agent_readiness:
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: verified
-    operation_distinctiveness: distinct
+    openapi_examples: partial
+    operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-28'
+  score: 25.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -50,7 +52,7 @@ agentic_access:
   operation_count: 25
   slug: solcast-agentic-access
   summary_line: 25 operations · 4 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.solcast.com.au
   baseurl_source: declared
@@ -169,7 +171,52 @@ apis:
     question: What does a typical meteorological year of rooftop solar production look like for my site?
   phrasing_ops: 2
   slug: solcast-tmy-data-api
-artifact_total: 40
+- baseURL: https://api.solcast.com.au
+  baseurl_source: declared
+  description: The Forecast API from Solcast, for forecast.
+  name: Solcast Forecast API
+  slug: solcast-forecast-api
+- baseURL: https://api.solcast.com.au
+  baseurl_source: declared
+  description: The Geographic API from Solcast, for geographic.
+  name: Solcast Geographic API
+  slug: solcast-geographic-api
+- baseURL: https://api.solcast.com.au
+  baseurl_source: declared
+  description: The Grid Aggregations API from Solcast, for grid aggregations.
+  name: Solcast Grid Aggregations API
+  slug: solcast-grid-aggregations-api
+- baseURL: https://api.solcast.com.au
+  baseurl_source: declared
+  description: The Historic API from Solcast, for historic.
+  name: Solcast Historic API
+  slug: solcast-historic-api
+- baseURL: https://api.solcast.com.au
+  baseurl_source: declared
+  description: The Live API from Solcast, for live.
+  name: Solcast Live API
+  slug: solcast-live-api
+- baseURL: https://api.solcast.com.au
+  baseurl_source: declared
+  description: The Resources API from Solcast, for resources.
+  name: Solcast Resources API
+  slug: solcast-resources-api
+- baseURL: https://api.solcast.com.au
+  baseurl_source: declared
+  description: The Schedule API from Solcast, for schedule.
+  name: Solcast Schedule API
+  slug: solcast-schedule-api
+- baseURL: https://api.solcast.com.au
+  baseurl_source: declared
+  description: The Soiling Losses API from Solcast, for soiling losses.
+  name: Solcast Soiling Losses API
+  slug: solcast-soiling-losses-api
+- baseURL: https://api.solcast.com.au
+  baseurl_source: declared
+  description: The TMY API from Solcast, for tmy.
+  name: Solcast TMY API
+  slug: solcast-tmy-api
+artifact_total: 51
 collections:
 - collection_type: postman
   name: Solcast Aggregations API
@@ -211,6 +258,85 @@ collections:
   name: Solcast API
   slug: open-solcast
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://solcast.com/terms-of-use
+- group: design
+  href: https://artifacts.apis.io/solcast/rules/solcast-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/solcast-rules.yml
+- group: design
+  href: https://artifacts.apis.io/solcast/rules/solcast-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/solcast-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/solcast/json-ld/solcast-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/solcast-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/solcast/vocabulary/solcast-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/solcast-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/solcast/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/solcast/data-model/solcast-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/solcast-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/solcast/changelog/solcast-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/solcast-changelog.yml
+- group: operate
+  href: https://artifacts.apis.io/solcast/lifecycle/solcast-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/solcast-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/solcast/lifecycle/solcast-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/solcast-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/solcast/errors/solcast-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/solcast-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/solcast/conformance/solcast-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/solcast-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/solcast/overlays/solcast-aggregations-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/solcast-aggregations-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/solcast/hosts/solcast-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/solcast-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/solcast/vendors/solcast-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/solcast-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/solcast/packages/solcast-packages.yml
+  title: ''
+  type: Packages
+  url: packages/solcast-packages.yml
 - group: other
   href: https://artifacts.apis.io/solcast/capabilities/solcast-capability-edges.yml
   title: ''
@@ -290,10 +416,6 @@ common:
   title: ''
   type: SDKs
   url: https://solcast.com/sdk
-- group: start
-  title: ''
-  type: Signup
-  url: https://toolkit.solcast.com.au/register
 - group: operate
   title: ''
   type: ChangeLog
@@ -308,16 +430,8 @@ common:
   url: https://toolkit.solcast.com.au/
 - group: commercial
   title: ''
-  type: TermsOfService
-  url: https://solcast.com/terms-of-service
-- group: commercial
-  title: ''
   type: PrivacyPolicy
   url: https://solcast.com/privacy-policy
-- group: operate
-  title: ''
-  type: Contact
-  url: https://solcast.com/contact
 - group: other
   href: https://artifacts.apis.io/solcast/privacy/solcast-privacy-policy.yml
   title: ''
@@ -383,18 +497,18 @@ modified: '2026-06-13'
 name: Solcast
 nav: Providers
 network: true
-overview: 'Solcast publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Aggregations API, Forecast Data API, Historic Data API, and 3 more. Tagged areas include Solar, Energy, Forecasting, Irradiance, and Weather.
+overview: 'Solcast publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Aggregations API, Forecast Data API, Historic Data API, and 12 more. Tagged areas include Solar, Energy, Forecasting, Irradiance, and Weather.
 
 
   The Solcast catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Solcast''s developer surface includes authentication, developer portal, documentation, engineering blog, pricing, signup flow, changelog, and 19 more developer resources.'
+  Solcast''s developer surface includes changelog, authentication, developer portal, documentation, engineering blog, pricing, and 33 more developer resources.'
 plans:
 - name: Solcast Plans Pricing
   plan_count: 13
   slug: solcast-plans-pricing
-random_paper: 7
+random_paper: 5
 rate_limits:
 - limit_count: 6
   name: Solcast Rate Limits
@@ -425,7 +539,7 @@ rules:
   slug: solcast-rules
 score:
   band: developing
-  composite: 54.1
+  composite: 52.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -440,40 +554,47 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.99
+    base: 53.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.15
+    uncapped: 52.73
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 41
     catalog_earned: 78.0
     catalog_earned_first_party: 12.0
     catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.4
   facets:
-    access_clarity: 48.9
-    contract_governance: 27.3
-    contract_quality: 78.6
-    developer_ergonomics: 53.6
+    access_clarity: 38.3
+    contract_governance: 45.5
+    contract_quality: 68.6
+    developer_ergonomics: 54.1
     discoverability: 66.1
-    operational_transparency: 38.1
+    operational_transparency: 45.2
   previous_composite: 54.1
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
-      callable: 100.0
+      callable: 40.0
       derived: 0
       marker_coverage: 0.0
-      total: 6
+      total: 15
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 12.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -488,6 +609,12 @@ security:
   name: Solcast Domain Security
   slug: solcast-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: solcast-create-get-list-pv-power-resources
+  slug: solcast-create-get-list-pv-power-resources
+- name: solcast-create-pv-power-site
+  slug: solcast-create-pv-power-site
 slug: solcast
 tags:
 - Solar

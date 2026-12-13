@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,11 +33,12 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.0
-  scored_at: '2026-11-28'
+  score: 49.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -54,55 +56,101 @@ agentic_access:
   operation_count: 16
   slug: genmagic-agentic-access
   summary_line: 16 operations · 8 acting
-api_count: 1
+api_count: 2
 apis:
-- baseURL: https://genmagic.co
+- baseURL: https://genmagic.co/api/v1
   baseurl_source: declared
-  description: The Agent API from GenMagic — 1 operation(s) for agent.
+  description: Runs one turn of the GenMagic agent, which plans and executes multi-step generation work against the caller balance.
   name: GenMagic Agent API
   slug: genmagic-agent-api
-- baseURL: https://genmagic.co
+- baseURL: https://genmagic.co/api/v1
   baseurl_source: declared
-  description: The Audio API from GenMagic — 2 operation(s) for audio.
+  description: Text-to-speech and original music generation with any GenMagic speech or music model, billed per minute or per track from the prepaid balance.
   name: GenMagic Audio API
   slug: genmagic-audio-api
-- baseURL: https://genmagic.co
+- baseURL: https://genmagic.co/api/v1
   baseurl_source: declared
-  description: The Benchmarks API from GenMagic — 2 operation(s) for benchmarks.
+  description: Lists GenMagic model benchmarks and returns a single benchmark, for comparing models before choosing one.
   name: GenMagic Benchmarks API
   slug: genmagic-benchmarks-api
-- baseURL: https://genmagic.co
+- baseURL: https://genmagic.co/api/v1
   baseurl_source: declared
-  description: The Images API from GenMagic — 2 operation(s) for images.
+  description: OpenAI-compatible image generation and editing across every GenMagic image model, including Nano Banana 2.1 and FLUX.
   name: GenMagic Images API
   slug: genmagic-images-api
-- baseURL: https://genmagic.co
+- baseURL: https://genmagic.co/api/v1
   baseurl_source: declared
-  description: The Models API from GenMagic — 3 operation(s) for models.
+  description: Lists the live GenMagic model catalog with ids, categories and prices, returns one model, and reports recent catalog changes.
   name: GenMagic Models API
   slug: genmagic-models-api
-- baseURL: https://genmagic.co
+- baseURL: https://genmagic.co/api/v1
   baseurl_source: declared
-  description: The Text API from GenMagic — 1 operation(s) for text.
+  description: Generates text, code, SVG graphics or full web pages with any GenMagic text model.
   name: GenMagic Text API
   slug: genmagic-text-api
-- baseURL: https://genmagic.co
+- baseURL: https://genmagic.co/api/v1
   baseurl_source: declared
-  description: The Usage API from GenMagic — 1 operation(s) for usage.
+  description: Returns usage and spend for the calling GenMagic API key against its balance.
   name: GenMagic Usage API
   slug: genmagic-usage-api
-- baseURL: https://genmagic.co
+- baseURL: https://genmagic.co/api/v1
   baseurl_source: declared
-  description: The Videos API from GenMagic — 3 operation(s) for videos.
+  description: Asynchronous video generation (Veo 3.1, Seedance, Wan 3.0, Runway and more), creating a job, list and poll jobs, and download the finished clip; charged once on completion, never on failure.
   name: GenMagic Videos API
   slug: genmagic-videos-api
-- baseURL: https://genmagic.co
+- baseURL: https://genmagic.co/api/v1
   baseurl_source: declared
-  description: The Chat Completions API from GenMagic — 1 operation(s) for chat completions.
+  description: Returns the current GenMagic billing offer, such as top-up bonuses, for showing an integration user how to add credit.
+  name: GenMagic Billing API
+  slug: genmagic-billing-api
+- baseURL: https://genmagic.co/api/v1
+  baseurl_source: declared
+  description: OpenAI-compatible chat completions endpoint routing to any GenMagic text model with a single API key.
   name: GenMagic Chat Completions API
   slug: genmagic-chat-completions-api
-artifact_total: 15
+artifact_total: 17
 common:
+- group: build
+  href: https://artifacts.apis.io/genmagic/mcp/genmagic-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/genmagic-tool-crosswalk.yml
+- group: other
+  href: https://artifacts.apis.io/genmagic/capabilities/genmagic-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/genmagic-capability-edges.yml
+- group: design
+  href: https://artifacts.apis.io/genmagic/vocabulary/genmagic-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/genmagic-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/genmagic/mcp/genmagic-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/genmagic-mcp.yml
+- group: build
+  href: https://artifacts.apis.io/genmagic/integrations/genmagic-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/genmagic-integration-edges.yml
+- group: company
+  title: ''
+  type: About
+  url: https://genmagic.co/about
+- group: commercial
+  title: ''
+  type: LegalNotice
+  url: https://genmagic.co/legal/notice
+- group: operate
+  title: ''
+  type: Support
+  url: https://genmagic.co/support
+- group: agent
+  title: ''
+  type: x-llms-txt
+  url: https://genmagic.co/llms.txt
 - group: agent
   href: https://artifacts.apis.io/genmagic/agentic-access/genmagic-agentic-access.yml
   title: ''
@@ -206,42 +254,58 @@ common:
   title: ''
   type: Documentation
   url: https://genmagic.co/developers
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://genmagic.co/get-api-key
+- group: other
+  title: ''
+  type: x-apis-json
+  url: https://genmagic.co/apis.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://genmagic.co/.well-known/skills/index.json
 created: '2026-11-08'
-description: GenMagic is a studio that provides a single subscription to access over 90 generative AI models for text, code, images, video, audio, music, and speech. Users can generate content with OpenAI‑compatible endpoints for chat, images, audio speech, and video, and the platform automatically routes prompts to the best model, including the latest releases.
+description: GenMagic (O-mega Enterprise, Inc.) is a pay-as-you-go AI studio with an OpenAI-compatible REST API and a remote MCP server for 450+ live generative models, including Veo 3.1, Seedance 2.0 and 2.5, Wan 3.0, Grok Imagine, Runway, Nano Banana 2.1 and FLUX, covering text, images, speech, music and video. No subscription is required - a $0.50 starter credit is granted after email verification, one-time top-ups start at $5 and never expire, failed generations are never charged, and top-ups carry a 14-day refund window on unused credit; optional monthly plans add recurring credit.
 image: https://genmagic.co/opengraph-image
 layout: provider
-modified: '2026-11-08'
+mcp_servers:
+- description: 'GenMagic''s Model Context Protocol server: generate text, images, speech, music, and video from one endpoint, billed against your GenMagic credit balance.'
+  name: GenMagic MCP Server
+  slug: genmagic-mcp-server
+modified: '2026-12-06'
 name: GenMagic
 nav: Providers
 network: true
-overview: 'GenMagic publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Agent API, Audio API, Benchmarks API, and 6 more. Tagged areas include Company, Artificial Intelligence, Generative AI, Media, and Subscription.
+overview: 'GenMagic publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Agent API, Audio API, Benchmarks API, and 7 more. Tagged areas include Company, Artificial Intelligence, Generative AI, Media, and Subscription.
 
 
   The GenMagic catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  GenMagic''s developer surface includes pricing, engineering blog, authentication, documentation, and 18 more developer resources.'
+  GenMagic''s developer surface includes support, pricing, engineering blog, authentication, documentation, getting-started guide, and 28 more developer resources.'
 plans:
 - name: GenMagic Plans Pricing
-  plan_count: 4
+  plan_count: 5
   slug: genmagic-plans-pricing
-random_paper: 21
+random_paper: 15
 rules:
 - authorship: generated
-  effective_rule_count: 89
+  effective_rule_count: 95
   extends:
   - spectral:oas
   name: GenMagic API Rules
-  rule_count: 48
+  rule_count: 54
   severity_counts:
-    error: 46
+    error: 52
     hint: 0
     info: 1
     warn: 1
   slug: genmagic-rules
 score:
   band: developing
-  composite: 41.4
+  composite: 46.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -256,30 +320,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.21
+    base: 47.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.41
+    uncapped: 46.72
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 53.5
+    artifact_dirs: 23
+    catalog_earned: 54.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 61.5
+    catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.3
   facets:
     access_clarity: 61.7
-    contract_governance: 18.2
-    contract_quality: 55.3
-    developer_ergonomics: 32.7
-    discoverability: 73.2
+    contract_governance: 22.0
+    contract_quality: 61.5
+    developer_ergonomics: 48.3
+    discoverability: 75.0
     operational_transparency: 0.0
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
   previous_composite: 41.4
   provenance:
     agentic_access: derived
@@ -287,8 +345,9 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 9
+      marker_coverage: 100.0
+      total: 10
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
@@ -296,12 +355,13 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/genmagic/genmagic-2026-12-08T211657.png
 security:
 - kind: authentication
   name: GenMagic Authentication
@@ -322,5 +382,8 @@ tags:
 - Generative AI
 - Media
 - Subscription
+- Pay-as-you-go
+- OpenAI-Compatible
+- MCP
 website: https://genmagic.co
 ---

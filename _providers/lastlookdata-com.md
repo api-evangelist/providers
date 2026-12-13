@@ -14,27 +14,29 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: flavored
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: na
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,15 +45,51 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-28'
+  score: 37.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Financial market data API for AI agents providing treasury yields, mortgage rates, FX rates, energy prices, macro indicators, and company fundamentals.
   name: LastLook Data API
   slug: lastlook-data-api
-artifact_total: 6
+- baseURL: https://api.lastlookdata.com
+  baseurl_source: declared
+  description: Pre-built multi-series bundles — one payment, parallel data fetch
+  name: lastlookdata-com Bundles API
+  slug: lastlookdata-com-bundles-api
+- baseURL: https://api.lastlookdata.com
+  baseurl_source: declared
+  description: Economic data release schedule
+  name: lastlookdata-com Calendar API
+  slug: lastlookdata-com-calendar-api
+- baseURL: https://api.lastlookdata.com
+  baseurl_source: declared
+  description: Computed and interpreted market signals
+  name: lastlookdata-com Derived API
+  slug: lastlookdata-com-derived-api
+- baseURL: https://api.lastlookdata.com
+  baseurl_source: declared
+  description: Federal Reserve Economic Data — raw series
+  name: lastlookdata-com FRED API
+  slug: lastlookdata-com-fred-api
+- baseURL: https://api.lastlookdata.com
+  baseurl_source: declared
+  conformant_ops: 0
+  description: No payment required
+  name: lastlookdata-com Free API
+  slug: lastlookdata-com-free-api
+- baseURL: https://api.lastlookdata.com
+  baseurl_source: declared
+  description: G10 FX rates via European Central Bank
+  name: lastlookdata-com FX API
+  slug: lastlookdata-com-fx-api
+artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/lastlookdata-com/capabilities/lastlookdata-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/lastlookdata-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/lastlookdata-com/skills/_index.yml
   title: ''
@@ -151,43 +189,38 @@ modified: '2026-10-30'
 name: lastlookdata-com
 nav: Providers
 network: true
-overview: 'lastlookdata-com publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: LastLook Data API. Tagged areas include Company, Finance, Data, Artificial Intelligence, and Market Data.
+overview: 'lastlookdata-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including LastLook Data API, Bundles API, Calendar API, and 4 more. Tagged areas include Company, Finance, Data, Artificial Intelligence, and Market Data.
 
 
-  lastlookdata-com''s developer surface includes API reference, documentation, and 15 more developer resources.'
-random_paper: 9
-scopes:
-- name: lastlookdata-com Scopes
-  scope_count: 0
-  slug: lastlookdata-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+  lastlookdata-com''s developer surface includes API reference, documentation, and 16 more developer resources.'
+random_paper: 23
 score:
   band: thin
-  composite: 31.5
+  composite: 35.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.01
+      contribution: -1.28
       facet: regulatory
       mean: 20.6
-      score: 20.7
+      score: 12.1
       weight: 0.15
-    base: 31.48
+    base: 37.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.5
+    uncapped: 35.86
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 31
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 68.0
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.4
   facets:
     access_clarity: 65.2
     contract_governance: 0.0
-    contract_quality: 28.6
-    developer_ergonomics: 23.1
+    contract_quality: 51.6
+    developer_ergonomics: 22.6
     discoverability: 66.7
     operational_transparency: 0.0
   needs_work:
@@ -200,7 +233,7 @@ score:
   provenance:
     conformance: unknown
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
@@ -211,9 +244,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 20.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 12.1
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

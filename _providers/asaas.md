@@ -7,6 +7,7 @@ access_model:
   public: false
   source:
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -15,15 +16,16 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: platform
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
@@ -33,16 +35,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
-    protected_resource_metadata: verified
-    rate_limit_signal: false
+    protected_resource_metadata: false
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 61.4
-  scored_at: '2026-11-28'
+  score: 53.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 114
   human_in_the_loop: 0
@@ -114,16 +117,6 @@ apis:
   slug: webhooks
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
-  description: The Ações em sandbox API from Asaas — 3 operation(s) for ações em sandbox.
-  name: Asaas Ações em sandbox API
-  slug: asaas-a-es-em-sandbox-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
-  description: The Antecipações API from Asaas — 5 operation(s) for antecipações.
-  name: Asaas Antecipações API
-  slug: asaas-antecipa-es-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
   description: The Anticipation API from Asaas — 1 operation(s) for anticipation.
   name: Asaas Anticipation API
   slug: asaas-anticipation-api
@@ -132,11 +125,6 @@ apis:
   description: The Assinaturas API from Asaas — 8 operation(s) for assinaturas.
   name: Asaas Assinaturas API
   slug: asaas-assinaturas-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
-  description: The Cartão de crédito API from Asaas — 2 operation(s) for cartão de crédito.
-  name: Asaas Cartão de crédito API
-  slug: asaas-cart-o-de-cr-dito-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Chargeback API from Asaas — 3 operation(s) for chargeback.
@@ -154,21 +142,6 @@ apis:
   slug: asaas-clientes-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
-  description: The Cobranças API from Asaas — 17 operation(s) for cobranças.
-  name: Asaas Cobranças API
-  slug: asaas-cobran-as-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
-  description: The Cobranças com dados resumidos API from Asaas — 8 operation(s) for cobranças com dados resumidos.
-  name: Asaas Cobranças com dados resumidos API
-  slug: asaas-cobran-as-com-dados-resumidos-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
-  description: The Configurações de Webhooks API from Asaas — 3 operation(s) for configurações de webhooks.
-  name: Asaas Configurações de Webhooks API
-  slug: asaas-configura-es-de-webhooks-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
   description: The Consulta Serasa API from Asaas — 2 operation(s) for consulta serasa.
   name: Asaas Consulta Serasa API
   slug: asaas-consulta-serasa-api
@@ -177,11 +150,6 @@ apis:
   description: The Conta Escrow API from Asaas — 4 operation(s) for conta escrow.
   name: Asaas Conta Escrow API
   slug: asaas-conta-escrow-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
-  description: The Documentos de cobranças API from Asaas — 2 operation(s) for documentos de cobranças.
-  name: Asaas Documentos de cobranças API
-  slug: asaas-documentos-de-cobran-as-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Envio de documentos White Label API from Asaas — 3 operation(s) for envio de documentos white label.
@@ -199,21 +167,6 @@ apis:
   slug: asaas-extrato-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
-  description: The Informações e personalização da conta API from Asaas — 7 operation(s) for informações e personalização da conta.
-  name: Asaas Informações e personalização da conta API
-  slug: asaas-informa-es-e-personaliza-o-da-conta-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
-  description: The Informações financeiras API from Asaas — 3 operation(s) for informações financeiras.
-  name: Asaas Informações financeiras API
-  slug: asaas-informa-es-financeiras-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
-  description: The Informações fiscais API from Asaas — 9 operation(s) for informações fiscais.
-  name: Asaas Informações fiscais API
-  slug: asaas-informa-es-fiscais-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
   description: The Installment API from Asaas — 2 operation(s) for installment.
   name: Asaas Installment API
   slug: asaas-installment-api
@@ -224,19 +177,9 @@ apis:
   slug: asaas-link-de-pagamentos-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
-  description: The Negativações API from Asaas — 8 operation(s) for negativações.
-  name: Asaas Negativações API
-  slug: asaas-negativa-es-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
   description: The Notas fiscais API from Asaas — 4 operation(s) for notas fiscais.
   name: Asaas Notas fiscais API
   slug: asaas-notas-fiscais-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
-  description: The Notificações API from Asaas — 2 operation(s) for notificações.
-  name: Asaas Notificações API
-  slug: asaas-notifica-es-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Pagamento de contas API from Asaas — 4 operation(s) for pagamento de contas.
@@ -254,11 +197,6 @@ apis:
   slug: asaas-pix-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
-  description: The Pix Automático API from Asaas — 5 operation(s) for pix automático.
-  name: Asaas Pix Automático API
-  slug: asaas-pix-autom-tico-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
   description: The Pix Recorrente API from Asaas — 5 operation(s) for pix recorrente.
   name: Asaas Pix Recorrente API
   slug: asaas-pix-recorrente-api
@@ -267,11 +205,6 @@ apis:
   description: The Recargas de celular API from Asaas — 4 operation(s) for recargas de celular.
   name: Asaas Recargas de celular API
   slug: asaas-recargas-de-celular-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
-  description: The Registro de Recebíveis API from Asaas — 1 operation(s) for registro de recebíveis.
-  name: Asaas Registro de Recebíveis API
-  slug: asaas-registro-de-receb-veis-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Splits API from Asaas — 4 operation(s) for splits.
@@ -284,25 +217,195 @@ apis:
   slug: asaas-subcontas-asaas-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
-  description: The Transações Pix API from Asaas — 5 operation(s) for transações pix.
-  name: Asaas Transações Pix API
-  slug: asaas-transa-es-pix-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
   description: The Transfer API from Asaas — 1 operation(s) for transfer.
   name: Asaas Transfer API
   slug: asaas-transfer-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
+  description: The Ações em sandbox API from Asaas — 3 operation(s) for ações em sandbox.
+  name: Asaas Ações em sandbox API
+  slug: asaas-a-es-em-sandbox-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Antecipações API from Asaas — 5 operation(s) for antecipações.
+  name: Asaas Antecipações API
+  slug: asaas-antecipa-es-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Cartão de crédito API from Asaas — 2 operation(s) for cartão de crédito.
+  name: Asaas Cartão de crédito API
+  slug: asaas-cart-o-de-cr-dito-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Cobranças API from Asaas — 17 operation(s) for cobranças.
+  name: Asaas Cobranças API
+  slug: asaas-cobran-as-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Cobranças com dados resumidos API from Asaas — 8 operation(s) for cobranças com dados resumidos.
+  name: Asaas Cobranças com dados resumidos API
+  slug: asaas-cobran-as-com-dados-resumidos-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Configurações de Webhooks API from Asaas — 3 operation(s) for configurações de webhooks.
+  name: Asaas Configurações de Webhooks API
+  slug: asaas-configura-es-de-webhooks-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Documentos de cobranças API from Asaas — 2 operation(s) for documentos de cobranças.
+  name: Asaas Documentos de cobranças API
+  slug: asaas-documentos-de-cobran-as-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Informações e personalização da conta API from Asaas — 7 operation(s) for informações e personalização da conta.
+  name: Asaas Informações e personalização da conta API
+  slug: asaas-informa-es-e-personaliza-o-da-conta-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Informações financeiras API from Asaas — 3 operation(s) for informações financeiras.
+  name: Asaas Informações financeiras API
+  slug: asaas-informa-es-financeiras-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Informações fiscais API from Asaas — 9 operation(s) for informações fiscais.
+  name: Asaas Informações fiscais API
+  slug: asaas-informa-es-fiscais-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Negativações API from Asaas — 8 operation(s) for negativações.
+  name: Asaas Negativações API
+  slug: asaas-negativa-es-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Notificações API from Asaas — 2 operation(s) for notificações.
+  name: Asaas Notificações API
+  slug: asaas-notifica-es-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Pix Automático API from Asaas — 5 operation(s) for pix automático.
+  name: Asaas Pix Automático API
+  slug: asaas-pix-autom-tico-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Registro de Recebíveis API from Asaas — 1 operation(s) for registro de recebíveis.
+  name: Asaas Registro de Recebíveis API
+  slug: asaas-registro-de-receb-veis-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Transações Pix API from Asaas — 5 operation(s) for transações pix.
+  name: Asaas Transações Pix API
+  slug: asaas-transa-es-pix-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
   description: The Transferências API from Asaas — 3 operation(s) for transferências.
   name: Asaas Transferências API
   slug: asaas-transfer-ncias-api
-artifact_total: 154
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Ações em sandbox API from Asaas, for ações em sandbox.
+  name: Asaas Ações em sandbox API
+  slug: asaas-acoes-em-sandbox-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Antecipações API from Asaas, for antecipações.
+  name: Asaas Antecipações API
+  slug: asaas-antecipacoes-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Cartão de crédito API from Asaas, for cartão de crédito.
+  name: Asaas Cartão de crédito API
+  slug: asaas-cartao-de-credito-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Cobranças API from Asaas, for cobranças.
+  name: Asaas Cobranças API
+  slug: asaas-cobrancas-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Cobranças com dados resumidos API from Asaas, for cobranças com dados resumidos.
+  name: Asaas Cobranças com dados resumidos API
+  slug: asaas-cobrancas-com-dados-resumidos-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Configurações de Webhooks API from Asaas, for configurações de webhooks.
+  name: Asaas Configurações de Webhooks API
+  slug: asaas-configuracoes-de-webhooks-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Documentos de cobranças API from Asaas, for documentos de cobranças.
+  name: Asaas Documentos de cobranças API
+  slug: asaas-documentos-de-cobrancas-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Informações e personalização da conta API from Asaas, for informações e personalização da conta.
+  name: Asaas Informações e personalização da conta API
+  slug: asaas-informacoes-e-personalizacao-da-conta-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Informações financeiras API from Asaas, for informações financeiras.
+  name: Asaas Informações financeiras API
+  slug: asaas-informacoes-financeiras-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Informações fiscais API from Asaas, for informações fiscais.
+  name: Asaas Informações fiscais API
+  slug: asaas-informacoes-fiscais-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Negativações API from Asaas, for negativações.
+  name: Asaas Negativações API
+  slug: asaas-negativacoes-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Notificações API from Asaas, for notificações.
+  name: Asaas Notificações API
+  slug: asaas-notificacoes-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Pix Automático API from Asaas, for pix automático.
+  name: Asaas Pix Automático API
+  slug: asaas-pix-automatico-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Registro de Recebíveis API from Asaas, for registro de recebíveis.
+  name: Asaas Registro de Recebíveis API
+  slug: asaas-registro-de-recebiveis-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Transações Pix API from Asaas, for transações pix.
+  name: Asaas Transações Pix API
+  slug: asaas-transacoes-pix-api
+- baseURL: https://api.asaas.com/v3
+  baseurl_source: declared
+  description: The Transferências API from Asaas, for transferências.
+  name: Asaas Transferências API
+  slug: asaas-transferencias-api
+artifact_total: 241
 asyncapis:
 - description: ''
   name: Asaas Webhooks
   slug: asaas-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/asaas/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/asaas/changelog/asaas-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/asaas-changelog.yml
+- group: operate
+  href: https://artifacts.apis.io/asaas/rate-limits/asaas-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/asaas-rate-limits.yml
+- group: auth
+  href: https://artifacts.apis.io/asaas/well-known/asaas-ajuda-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/asaas-ajuda-security.txt
 - group: auth
   href: https://artifacts.apis.io/asaas/well-known/asaas-status-security.txt
   title: ''
@@ -431,10 +534,6 @@ common:
   title: ''
   type: GettingStarted
   url: https://docs.asaas.com/docs/visao-geral
-- group: auth
-  title: ''
-  type: Authentication
-  url: https://docs.asaas.com/docs/autenticacao-no-asaas
 - group: start
   title: ''
   type: Sandbox
@@ -443,10 +542,6 @@ common:
   title: ''
   type: ChangeLog
   url: https://docs.asaas.com/changelog
-- group: other
-  title: ''
-  type: BreakingChanges
-  url: https://docs.asaas.com/docs/breaking-changes
 - group: operate
   title: ''
   type: StatusPage
@@ -487,6 +582,14 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/asaas/
+coverage:
+  checked: '2026-12-07'
+  detail: Provider's documentation at https://docs.asaas.com is a JS‑rendered shell with no accessible spec files.
+  evidence:
+  - status: 200
+    url: https://docs.asaas.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-25'
 description: Asaas is a Brazilian financial-services and payments platform headquartered in Joinville, SC. It operates as a Banco Central-authorized payment institution and simplified credit company (SCD), offering small and medium businesses a digital account ("Conta Asaas") combined with collection, billing, and receivables tooling. The Asaas API (v3) at api.asaas.com is a REST/JSON surface covering Customers, Charges (Cobranças), Subscriptions, Installments, Pix (including Pix Automático recurring), Boleto, Credit Card, Checkout sessions, Payment Links, Split Payments, Transfers, Bill Payments, Anticipation of Receivables, Subaccounts / White-label, Invoices (Nota Fiscal), Escrow, Chargeback handling, Webhooks, and supporting services like Serasa default reporting, cell-phone recharges, and SMS / WhatsApp / email notifications. A full sandbox at sandbox.asaas.com, an Atlassian-hosted status page, a Discord developer community, and an llms.txt-indexed documentation site round out the developer
   experience. Asaas does not publish a first-party SDK on a GitHub org; the ecosystem is served by third-party community SDKs in Node.js, PHP, Python, Go, and Ruby plus e-commerce plugins for WooCommerce, Magento, and Nuvemshop.
@@ -569,6 +672,24 @@ json_schemas:
 - name: AnticipationSimulateResponseDTO
   property_count: 10
   slug: asaas-anticipation-simulate-response-dto
+- name: BillCancelRequestDTO
+  property_count: 0
+  slug: asaas-bill-cancel-request-dto
+- name: BillGetResponseDTO
+  property_count: 18
+  slug: asaas-bill-get-response-dto
+- name: BillListResponseDTO
+  property_count: 6
+  slug: asaas-bill-list-response-dto
+- name: BillSaveRequestDTO
+  property_count: 9
+  slug: asaas-bill-save-request-dto
+- name: BillSimulateRequestDTO
+  property_count: 2
+  slug: asaas-bill-simulate-request-dto
+- name: BillSimulateResponseDTO
+  property_count: 3
+  slug: asaas-bill-simulate-response-dto
 - name: ChargebackListResponseDTO
   property_count: 6
   slug: asaas-chargeback-list-response-dto
@@ -653,12 +774,75 @@ json_schemas:
 - name: FiscalInfoSaveRequestDTO
   property_count: 18
   slug: asaas-fiscal-info-save-request-dto
+- name: InstallmentDeletePaymentsResponseDTO
+  property_count: 3
+  slug: asaas-installment-delete-payments-response-dto
+- name: InstallmentDeleteResponseDTO
+  property_count: 2
+  slug: asaas-installment-delete-response-dto
+- name: InstallmentGetResponseDTO
+  property_count: 20
+  slug: asaas-installment-get-response-dto
+- name: InstallmentListResponseDTO
+  property_count: 6
+  slug: asaas-installment-list-response-dto
+- name: InstallmentSaveRequestDTO
+  property_count: 14
+  slug: asaas-installment-save-request-dto
+- name: InstallmentUpdateSplitRequestDTO
+  property_count: 1
+  slug: asaas-installment-update-split-request-dto
+- name: InvoiceCancelRequestDTO
+  property_count: 1
+  slug: asaas-invoice-cancel-request-dto
+- name: InvoiceGetResponseDTO
+  property_count: 25
+  slug: asaas-invoice-get-response-dto
+- name: InvoiceListResponseDTO
+  property_count: 6
+  slug: asaas-invoice-list-response-dto
+- name: InvoicePathIdRequestDTO
+  property_count: 0
+  slug: asaas-invoice-path-id-request-dto
+- name: InvoiceSaveRequestDTO
+  property_count: 14
+  slug: asaas-invoice-save-request-dto
+- name: InvoiceUpdateRequestDTO
+  property_count: 8
+  slug: asaas-invoice-update-request-dto
+- name: MobilePhoneRechargeFindProviderResponseDTO
+  property_count: 2
+  slug: asaas-mobile-phone-recharge-find-provider-response-dto
+- name: MobilePhoneRechargeGetRequestDTO
+  property_count: 0
+  slug: asaas-mobile-phone-recharge-get-request-dto
+- name: MobilePhoneRechargeGetResponseDTO
+  property_count: 6
+  slug: asaas-mobile-phone-recharge-get-response-dto
+- name: MobilePhoneRechargeListResponseDTO
+  property_count: 6
+  slug: asaas-mobile-phone-recharge-list-response-dto
+- name: MobilePhoneRechargeSaveRequestDTO
+  property_count: 2
+  slug: asaas-mobile-phone-recharge-save-request-dto
 - name: MyAccountGetAccountFeesResponseDTO
   property_count: 7
   slug: asaas-my-account-get-account-fees-response-dto
+- name: NotificationBatchUpdateRequestDTO
+  property_count: 2
+  slug: asaas-notification-batch-update-request-dto
+- name: NotificationBatchUpdateResponseDTO
+  property_count: 1
+  slug: asaas-notification-batch-update-response-dto
+- name: NotificationGetResponseDTO
+  property_count: 13
+  slug: asaas-notification-get-response-dto
 - name: NotificationListResponseDTO
   property_count: 6
   slug: asaas-notification-list-response-dto
+- name: NotificationUpdateRequestDTO
+  property_count: 8
+  slug: asaas-notification-update-request-dto
 - name: PaymentBankSlipRefundResponseDTO
   property_count: 1
   slug: asaas-payment-bank-slip-refund-response-dto
@@ -686,6 +870,24 @@ json_schemas:
 - name: PaymentDocumentUpdateRequestDTO
   property_count: 2
   slug: asaas-payment-document-update-request-dto
+- name: PaymentDunningCancelResponseDTO
+  property_count: 16
+  slug: asaas-payment-dunning-cancel-response-dto
+- name: PaymentDunningListPartialPaymentsResponseDTO
+  property_count: 6
+  slug: asaas-payment-dunning-list-partial-payments-response-dto
+- name: PaymentDunningPaymentsAvailableForDunningResponseDTO
+  property_count: 6
+  slug: asaas-payment-dunning-payments-available-for-dunning-response-dto
+- name: PaymentDunningSaveDocumentsResponseDTO
+  property_count: 16
+  slug: asaas-payment-dunning-save-documents-response-dto
+- name: PaymentDunningSaveRequestDTO
+  property_count: 13
+  slug: asaas-payment-dunning-save-request-dto
+- name: PaymentDunningShowResponseDTO
+  property_count: 16
+  slug: asaas-payment-dunning-show-response-dto
 - name: PaymentGetResponseDTO
   property_count: 45
   slug: asaas-payment-get-response-dto
@@ -713,6 +915,102 @@ json_schemas:
 - name: PaymentRefundListResponseDTO
   property_count: 6
   slug: asaas-payment-refund-list-response-dto
+- name: PaymentSplitGetResponseDTO
+  property_count: 13
+  slug: asaas-payment-split-get-response-dto
+- name: PaymentSplitListResponseDTO
+  property_count: 6
+  slug: asaas-payment-split-list-response-dto
+- name: PaymentSplitReceivedGetResponseDTO
+  property_count: 13
+  slug: asaas-payment-split-received-get-response-dto
+- name: PaymentSplitReceivedListResponseDTO
+  property_count: 6
+  slug: asaas-payment-split-received-list-response-dto
+- name: PixAddressKeyExternalGetResponseDTO
+  property_count: 6
+  slug: asaas-pix-address-key-external-get-response-dto
+- name: PixAddressKeyGetResponseDTO
+  property_count: 8
+  slug: asaas-pix-address-key-get-response-dto
+- name: PixAutomaticRecurringPaymentInstructionGetResponseDTO
+  property_count: 9
+  slug: asaas-pix-automatic-recurring-payment-instruction-get-response-dto
+- name: PixAutomaticRecurringPaymentInstructionListResponseDTO
+  property_count: 6
+  slug: asaas-pix-automatic-recurring-payment-instruction-list-response-dto
+- name: PixAutomaticRecurringPaymentInstructionSaveRetryRequestDTO
+  property_count: 1
+  slug: asaas-pix-automatic-recurring-payment-instruction-save-retry-request-dto
+- name: PixQrCodeDecodeRequestDTO
+  property_count: 3
+  slug: asaas-pix-qr-code-decode-request-dto
+- name: PixQrCodeDecodeResponseDTO
+  property_count: 21
+  slug: asaas-pix-qr-code-decode-response-dto
+- name: PixQrCodeDeleteResponseDTO
+  property_count: 2
+  slug: asaas-pix-qr-code-delete-response-dto
+- name: PixQrCodeSaveRequestDTO
+  property_count: 8
+  slug: asaas-pix-qr-code-save-request-dto
+- name: PixQrCodeSaveResponseDTO
+  property_count: 7
+  slug: asaas-pix-qr-code-save-response-dto
+- name: PixReceiverAutomaticRecurringAuthorizationGetResponseDTO
+  property_count: 20
+  slug: asaas-pix-receiver-automatic-recurring-authorization-get-response-dto
+- name: PixReceiverAutomaticRecurringAuthorizationListResponseDTO
+  property_count: 6
+  slug: asaas-pix-receiver-automatic-recurring-authorization-list-response-dto
+- name: PixReceiverAutomaticRecurringAuthorizationSaveRequestDTO
+  property_count: 11
+  slug: asaas-pix-receiver-automatic-recurring-authorization-save-request-dto
+- name: PixRecurringTransactionCancelItemRequestDTO
+  property_count: 0
+  slug: asaas-pix-recurring-transaction-cancel-item-request-dto
+- name: PixRecurringTransactionGetItemResponseDTO
+  property_count: 9
+  slug: asaas-pix-recurring-transaction-get-item-response-dto
+- name: PixRecurringTransactionGetResponseDTO
+  property_count: 10
+  slug: asaas-pix-recurring-transaction-get-response-dto
+- name: PixRecurringTransactionListResponseDTO
+  property_count: 6
+  slug: asaas-pix-recurring-transaction-list-response-dto
+- name: PixTokenBucketGetAddressKeyResponseDTO
+  property_count: 2
+  slug: asaas-pix-token-bucket-get-address-key-response-dto
+- name: PixTransactionGetResponseDTO
+  property_count: 28
+  slug: asaas-pix-transaction-get-response-dto
+- name: PixTransactionListResponseDTO
+  property_count: 6
+  slug: asaas-pix-transaction-list-response-dto
+- name: ReceivableRegistrationResponseDTO
+  property_count: 6
+  slug: asaas-receivable-registration-response-dto
+- name: RecurringPixTransactionListItemsResponseDTO
+  property_count: 1
+  slug: asaas-recurring-pix-transaction-list-items-response-dto
+- name: RecurringPixTransactionPathIdRequestDTO
+  property_count: 0
+  slug: asaas-recurring-pix-transaction-path-id-request-dto
+- name: TransferGetResponseDTO
+  property_count: 19
+  slug: asaas-transfer-get-response-dto
+- name: TransferListResponseDTO
+  property_count: 6
+  slug: asaas-transfer-list-response-dto
+- name: TransferSaveInternalTransferRequestDTO
+  property_count: 3
+  slug: asaas-transfer-save-internal-transfer-request-dto
+- name: TransferSaveInternalTransferResponseDTO
+  property_count: 20
+  slug: asaas-transfer-save-internal-transfer-response-dto
+- name: TransferSaveRequestDTO
+  property_count: 9
+  slug: asaas-transfer-save-request-dto
 - name: WalletShowResponseDTO
   property_count: 6
   slug: asaas-wallet-show-response-dto
@@ -736,14 +1034,18 @@ modified: '2026-05-25'
 name: Asaas
 nav: Providers
 network: true
-overview: 'Asaas publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 57 APIs, including Ações em sandbox API, Antecipações API, Anticipation API, and 54 more. Tagged areas include Payments, Billing, Subscription, Pix, and Boleto.
+overview: 'Asaas publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 73 APIs, including Anticipation API, Assinaturas API, Chargeback API, and 70 more. Tagged areas include Payments, Billing, Subscription, Pix, and Boleto.
 
 
   The Asaas catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Asaas'' developer surface includes authentication, signup flow, documentation, API reference, getting-started guide, sandbox, changelog, and 34 more developer resources.'
-random_paper: 1
+  Asaas'' developer surface includes changelog, authentication, signup flow, documentation, API reference, getting-started guide, sandbox, and 36 more developer resources.'
+random_paper: 17
+rate_limits:
+- limit_count: 2
+  name: Asaas Rate Limits
+  slug: asaas-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -759,7 +1061,7 @@ rules:
   slug: asaas-rules
 score:
   band: developing
-  composite: 46.2
+  composite: 48.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -774,24 +1076,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.56
+    base: 50.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.21
+    uncapped: 48.78
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 59.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 55.3
+    artifact_dirs: 33
+    catalog_earned: 67.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.6
   facets:
     access_clarity: 10.6
     contract_governance: 22.0
     contract_quality: 76.5
-    developer_ergonomics: 53.6
+    developer_ergonomics: 54.1
     discoverability: 80.0
-    operational_transparency: 38.1
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -807,16 +1109,17 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
-      total: 37
+      total: 53
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
     score: 15.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -830,7 +1133,19 @@ security:
 - kind: domain-security
   name: Asaas Domain Security
   slug: asaas-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
+skill_count: 5
+skills:
+- name: asaas-create-and-cancel-checkout
+  slug: asaas-create-and-cancel-checkout
+- name: asaas-create-and-retrieve-charge
+  slug: asaas-create-and-retrieve-charge
+- name: asaas-create-and-retrieve-customer
+  slug: asaas-create-and-retrieve-customer
+- name: asaas-create-pix-key-and-static-qrcode
+  slug: asaas-create-pix-key-and-static-qrcode
+- name: asaas-transferir-para-conta-e-recuperar
+  slug: asaas-transferir-para-conta-e-recuperar
 slug: asaas
 solutions:
 - description: Free Brazilian digital account with debit card targeted at MEIs and SMBs.

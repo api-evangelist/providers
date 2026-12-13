@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Enterprise
   onboarding: unknown
   pricing: enterprise
@@ -9,6 +9,7 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
@@ -19,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -56,31 +59,67 @@ apis:
   baseurl_source: spec
   description: Acknowledge successful or partial payments back to the platform.
   name: Cellulant Acknowledgement API
+  phrasing_intents:
+  - id: acknowledgePayment
+    intent: Acknowledge a checkout transaction
+    question: How do I tell Tingg the checkout transaction was delivered?
+  phrasing_ops: 1
   slug: cellulant-acknowledgement-api
 - baseURL: https://api.tingg.africa
   baseurl_source: spec
   description: OAuth 2.0 access token issuance for Tingg API calls.
   name: Cellulant Authentication API
+  phrasing_intents:
+  - id: requestAccessToken
+    intent: Get an access token for Tingg API calls
+    question: How do I get a bearer token to call the Tingg API?
+  phrasing_ops: 1
   slug: cellulant-authentication-api
 - baseURL: https://api.tingg.africa
   baseurl_source: spec
   description: Host-to-host checkout flow for merchant-controlled UX.
   name: Cellulant Custom Checkout API
+  phrasing_intents:
+  - id: initiateCustomCheckout
+    intent: Start a host-to-host checkout
+    question: How do I collect a mobile money payment through my own checkout form?
+  - id: initiateChargeRequest
+    intent: Push a charge for an initiated checkout
+    question: How do I send the USSD prompt for a customer after the checkout form?
+  - id: queryRequestStatus
+    intent: Check a checkout or charge request
+    question: Has the customer paid for the checkout I started?
+  phrasing_ops: 3
   slug: cellulant-custom-checkout-api
 - baseURL: https://api.tingg.africa
   baseurl_source: spec
   description: Outbound SMS notifications and OTPs.
   name: Cellulant Engagement API
+  phrasing_intents:
+  - id: sendEngagement
+    intent: Send an SMS notification
+    question: How do I send a one-time password to a customer by SMS?
+  phrasing_ops: 1
   slug: cellulant-engagement-api
 - baseURL: https://api.tingg.africa
   baseurl_source: spec
   description: Create hosted checkout sessions returning short and long URLs.
   name: Cellulant Express Checkout API
+  phrasing_intents:
+  - id: createExpressCheckout
+    intent: Create a hosted checkout session
+    question: How do I collect a payment from a customer in Kenya through a hosted checkout?
+  phrasing_ops: 1
   slug: cellulant-express-checkout-api
 - baseURL: https://api.tingg.africa
   baseurl_source: spec
   description: Post payouts, queries, validations, balances, and refunds.
   name: Cellulant Payments API
+  phrasing_intents:
+  - id: postPayment
+    intent: Send a payment to a mobile money wallet or bank account
+    question: How do I pay a customer's mobile money wallet with a single global call?
+  phrasing_ops: 1
   slug: cellulant-payments-api
 arazzos:
 - description: Initiate a custom checkout, send the customer an OTP by SMS, then push the charge request.
@@ -152,6 +191,61 @@ collections:
   name: Cellulant Tingg Payouts API
   slug: open-cellulant-payouts-api
 common:
+- group: design
+  href: https://artifacts.apis.io/cellulant/rules/cellulant-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cellulant-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cellulant/rules/cellulant-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cellulant-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cellulant/data-model/cellulant-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/cellulant-data-model.yml
+- group: start
+  href: https://artifacts.apis.io/cellulant/sandbox/cellulant-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/cellulant-sandbox.yml
+- group: build
+  href: https://artifacts.apis.io/cellulant/errors/cellulant-decline-codes.yml
+  title: ''
+  type: DeclineCodes
+  url: errors/cellulant-decline-codes.yml
+- group: design
+  href: https://artifacts.apis.io/cellulant/errors/cellulant-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/cellulant-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/cellulant/conformance/cellulant-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/cellulant-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/cellulant/hosts/cellulant-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cellulant-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/cellulant/integrations/cellulant-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/cellulant-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/cellulant/vendors/cellulant-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cellulant-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/cellulant/packages/cellulant-packages.yml
+  title: ''
+  type: Packages
+  url: packages/cellulant-packages.yml
 - group: other
   href: https://artifacts.apis.io/cellulant/capabilities/cellulant-capability-edges.yml
   title: ''
@@ -360,16 +454,8 @@ common:
   url: https://github.com/CellulantCorp/mula-wordpress-plugin
 - group: company
   title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/cellulant-corporation
-- group: company
-  title: ''
   type: Twitter
   url: https://twitter.com/cellulant
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/@CellulantCorp
 - group: company
   title: ''
   type: Careers
@@ -455,12 +541,12 @@ overview: 'Cellulant publishes 3 API contracts, indexed on the [APIs.io](https:/
   The Cellulant catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Cellulant''s developer surface includes engineering blog, authentication, developer portal, documentation, getting-started guide, sandbox, signup flow, and 53 more developer resources.'
+  Cellulant''s developer surface includes sandbox, engineering blog, authentication, developer portal, documentation, getting-started guide, signup flow, and 62 more developer resources.'
 plans:
 - name: Cellulant Plans Pricing
   plan_count: 1
   slug: cellulant-plans-pricing
-random_paper: 2
+random_paper: 12
 rate_limits:
 - limit_count: 4
   name: Cellulant Rate Limits
@@ -491,7 +577,7 @@ rules:
   slug: cellulant-rules
 score:
   band: developing
-  composite: 47.2
+  composite: 48.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -506,22 +592,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.26
+    base: 49.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.18
+    uncapped: 48.08
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 37
     catalog_earned: 69.0
     catalog_earned_first_party: 8.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.9
   facets:
     access_clarity: 44.7
-    contract_governance: 27.3
-    contract_quality: 64.7
-    developer_ergonomics: 57.1
+    contract_governance: 31.8
+    contract_quality: 67.2
+    developer_ergonomics: 55.8
     discoverability: 64.3
     operational_transparency: 15.5
   jurisdiction:
@@ -534,19 +620,21 @@ score:
   previous_composite: 47.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 16.7
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
     score: 17.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

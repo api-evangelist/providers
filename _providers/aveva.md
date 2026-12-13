@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.8
-  scored_at: '2026-11-28'
+  score: 16.7
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: 'The AVEVA CONNECT cloud platform REST APIs provide access to industrial data services including account management, identity management, data ingress pipelines, data views, and time-series retrieval. '
@@ -205,15 +207,26 @@ common:
   title: ''
   type: DataLicense
   url: data-license/aveva-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/aveva/RocksDB-Plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/aveva/ai-marketplace
 coverage:
-  detail: the company publishes developer documentation but serves no machine-readable contract from it; its MCP endpoint (api.connect.aveva.com/mcp) answers 403, so access sits behind a customer login
+  checked: '2026-12-02'
+  detail: The PI Web API reference on docs.aveva.com is public but Zoomin-rendered (a plain or markdown GET returns a 164-byte shell), documents each action as a relative path such as "GET points" with no OpenAPI published, and the CONNECT MCP endpoint answers 403; the docs-to-contract generator found no operation it could verify.
   evidence:
+  - status: 200
+    url: https://docs.aveva.com/bundle/pi-web-api-reference/page/help/controllers/point.html
+  - status: 200
+    url: https://docs.aveva.com/bundle/pi-web-api-reference/page/help/controllers/point/actions/getbypath.html
   - status: 403
     url: https://api.connect.aveva.com/mcp
-  - status: 200
-    url: https://www.aveva.com
-  reason: customer-only-docs
-  state: gated
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-06-05'
 description: AVEVA, a subsidiary of Schneider Electric, delivers engineering, operations, and data management software across energy, utilities, marine, and manufacturing sectors. Its portfolio spans the System Platform (unified SCADA/MES/IIoT), Plant SCADA, MES, Edge, PI System, and CONNECT cloud services, providing extensive REST APIs for industrial data integration, asset management, analytics, and digital transformation initiatives, enabling customers to optimize performance and operational efficiency.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/aveva.png
@@ -233,15 +246,15 @@ overview: 'AVEVA is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The AVEVA catalog on APIs.io includes 1 JSON-LD context.
 
 
-  AVEVA''s developer surface includes getting-started guide, changelog, API reference, documentation, engineering blog, support, pricing, and 27 more developer resources.'
+  AVEVA''s developer surface includes getting-started guide, changelog, API reference, documentation, engineering blog, support, pricing, and 29 more developer resources.'
 plans:
 - name: AVEVA Plans Pricing
   plan_count: 0
   slug: aveva-plans-pricing
-random_paper: 11
+random_paper: 27
 score:
-  band: thin
-  composite: 38.4
+  band: developing
+  composite: 39.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -250,9 +263,9 @@ score:
       mean: 13.2
       score: 29.5
       weight: 0.15
-    base: 35.94
+    base: 36.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.38
+    uncapped: 39.38
   coverage:
     artifact_dirs: 20
     catalog_earned: 46.3
@@ -260,12 +273,12 @@ score:
     catalog_gap: 68.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 46.8
     contract_governance: 3.8
     contract_quality: 12.7
-    developer_ergonomics: 52.4
+    developer_ergonomics: 57.4
     discoverability: 87.5
     operational_transparency: 28.6
   previous_composite: 38.4
@@ -277,8 +290,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 29.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

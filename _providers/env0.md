@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-28'
+  score: 34.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -64,56 +66,141 @@ apis:
   baseurl_source: declared
   description: The Agents API from Env0 — 1 operation(s) for agents.
   name: Env0 Agents API
+  phrasing_intents:
+  - id: listAgents
+    intent: List self-hosted agents
+    question: Which self-hosted agents are registered in my env0 account?
+  phrasing_ops: 1
   slug: env0-agents-api
 - baseURL: https://api.env0.com/
   baseurl_source: declared
   description: The Configuration API from Env0 — 1 operation(s) for configuration.
   name: Env0 Configuration API
+  phrasing_intents:
+  - id: listConfigurationVariables
+    intent: List configuration variables
+    question: What configuration variables are set for a project?
+  - id: upsertConfigurationVariable
+    intent: Create or update a configuration variable
+    question: How do I set a configuration variable for a project?
+  phrasing_ops: 2
   slug: env0-configuration-api
 - baseURL: https://api.env0.com/
   baseurl_source: declared
   description: The Deployments API from Env0 — 2 operation(s) for deployments.
   name: Env0 Deployments API
+  phrasing_intents:
+  - id: deployEnvironment
+    intent: Deploy an environment to a revision
+    question: How do I kick off a new deployment on an environment?
+  - id: getDeployment
+    intent: Get an environment deployment's log
+    question: What's the status of a specific deployment on an environment?
+  phrasing_ops: 2
   slug: env0-deployments-api
 - baseURL: https://api.env0.com/
   baseurl_source: declared
   description: The Environments API from Env0 — 2 operation(s) for environments.
   name: Env0 Environments API
+  phrasing_intents:
+  - id: listEnvironments
+    intent: List environments
+    question: Which environments exist in my project?
+  - id: createEnvironment
+    intent: Create an environment and deploy it
+    question: How do I create a new environment and trigger its deployment?
+  - id: getEnvironment
+    intent: Get an environment
+    question: What is the status of a specific environment?
+  - id: destroyEnvironment
+    intent: Destroy an environment
+    question: How do I tear down and delete an environment?
+  phrasing_ops: 4
   slug: env0-environments-api
 - baseURL: https://api.env0.com/
   baseurl_source: declared
   description: The Modules API from Env0 — 1 operation(s) for modules.
   name: Env0 Modules API
+  phrasing_intents:
+  - id: listModules
+    intent: List private modules
+    question: Which private modules are available to my organization?
+  phrasing_ops: 1
   slug: env0-modules-api
 - baseURL: https://api.env0.com/
   baseurl_source: declared
   description: The Organizations API from Env0 — 1 operation(s) for organizations.
   name: Env0 Organizations API
+  phrasing_intents:
+  - id: listOrganizations
+    intent: List organizations I belong to
+    question: Which organizations can I access?
+  phrasing_ops: 1
   slug: env0-organizations-api
 - baseURL: https://api.env0.com/
   baseurl_source: declared
   description: The Projects API from Env0 — 2 operation(s) for projects.
   name: Env0 Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List projects in an organization
+    question: Which projects exist in my organization?
+  - id: createProject
+    intent: Create a project
+    question: How do I create a new project?
+  - id: getProject
+    intent: Get a project
+    question: What are the details of one project?
+  - id: updateProject
+    intent: Update a project
+    question: How do I rename an existing project?
+  - id: deleteProject
+    intent: Delete a project
+    question: How do I delete a project?
+  phrasing_ops: 5
   slug: env0-projects-api
 - baseURL: https://api.env0.com/
   baseurl_source: declared
   description: The Templates API from Env0 — 1 operation(s) for templates.
   name: Env0 Templates API
+  phrasing_intents:
+  - id: listTemplates
+    intent: List IaC templates
+    question: Which infrastructure-as-code templates are available in my organization?
+  - id: createTemplate
+    intent: Create an IaC template
+    question: How do I add a new infrastructure template?
+  phrasing_ops: 2
   slug: env0-templates-api
 - baseURL: https://api.env0.com/
   baseurl_source: declared
   description: The Users API from Env0 — 1 operation(s) for users.
   name: Env0 Users API
+  phrasing_intents:
+  - id: getUserVcsProviderMappings
+    intent: List my VCS account mappings
+    question: Which version control accounts are mapped to my env0 user?
+  phrasing_ops: 1
   slug: env0-users-api
 - baseURL: https://api.env0.com/
   baseurl_source: declared
   description: The Webhooks API from Env0 — 1 operation(s) for webhooks.
   name: Env0 Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhook subscriptions
+    question: Which webhooks are subscribed to my env0 organization?
+  phrasing_ops: 1
   slug: env0-webhooks-api
 - baseURL: https://api.env0.com/
   baseurl_source: declared
   description: The Approval Policies API from Env0 — 1 operation(s) for approval policies.
   name: Env0 Approval Policies API
+  phrasing_intents:
+  - id: listApprovalPolicies
+    intent: List approval policies
+    question: Which approval policies are configured for my env0 organization?
+  phrasing_ops: 1
   slug: env0-approval-policies-api
 artifact_total: 35
 asyncapis:
@@ -357,6 +444,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/env0-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/env0/skills
 created: '2026-03-27'
 description: env0 -- now trading as "env zero" -- is an infrastructure-as-code automation and cloud governance platform for Terraform, OpenTofu, Terragrunt, Pulumi, CloudFormation, Kubernetes and Helm. It provisions and manages cloud environments from reusable templates, orchestrates multi-environment workflows with dependencies, enforces custom approval and guardrail policies, detects and remediates infrastructure drift, runs a private module and provider registry, and adds cost estimation, actual-cost visibility and budget thresholds on top. The public REST API at https://api.env0.com publishes 327 operations across 30 areas and authenticates with HTTP Basic using an API Key ID and Secret. env zero also ships a first-party CLI, a Terraform provider, an official MCP server, a published Agent Skill and a conformant A2A agent card.
 finops:
@@ -383,7 +474,7 @@ overview: 'Env0 publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The Env0 catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Env0''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, signup flow, and 36 more developer resources.'
+  Env0''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, signup flow, and 37 more developer resources.'
 plans:
 - name: Env0 Plans Pricing
   plan_count: 3
@@ -408,7 +499,7 @@ rules:
   slug: env0-rules
 score:
   band: strong
-  composite: 65.2
+  composite: 65.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -423,22 +514,22 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 62.44
+    base: 62.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.22
+    uncapped: 65.32
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 42
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
     contract_quality: 57.1
-    developer_ergonomics: 78.6
+    developer_ergonomics: 79.1
     discoverability: 75.0
     operational_transparency: 38.1
   previous_composite: 65.2
@@ -458,8 +549,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

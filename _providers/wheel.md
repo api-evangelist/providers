@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 4
 common:
@@ -188,7 +190,7 @@ plans:
 - name: Wheel Plans Pricing
   plan_count: 0
   slug: wheel-plans-pricing
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Wheel Rate Limits
@@ -204,9 +206,9 @@ score:
       mean: 12.1
       score: 14.1
       weight: 0.15
-    base: 24.84
+    base: 24.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.14
+    uncapped: 25.06
   coverage:
     artifact_dirs: 18
     catalog_earned: 27.0
@@ -219,7 +221,7 @@ score:
     access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 55.4
     operational_transparency: 14.3
   previous_composite: 25.1
@@ -235,8 +237,8 @@ score:
     regime: Health
     regime_id: health
     score: 14.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -1,14 +1,14 @@
 ---
 access_model:
   confidence: low
-  label: Freemium
+  label: Freemium (free trial)
   onboarding: unknown
   pricing: freemium
   public: false
   source:
   - plans
   - security
-  trial: false
+  trial: true
   try_now: false
 agent_readiness:
   band: agent-aware
@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Official-source financial data for Korea, the US, Japan, Taiwan and Europe — statements, segments, valuation, peers and adjusted prices — over plain GET.
@@ -145,7 +147,7 @@ plans:
 - name: GRONOX Plans Pricing
   plan_count: 5
   slug: gronox-kr-plans-pricing
-random_paper: 25
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -174,7 +176,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 20.23
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 59.8
     catalog_earned_first_party: 12.0
     catalog_gap: 55.3
@@ -204,13 +206,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/gronox-kr/gronox-kr-2026-12-08T213353.png
 security:
 - kind: domain-security
   name: GRONOX Domain Security

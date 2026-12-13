@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -101,7 +103,7 @@ overview: 'Sureshot is profiled on the [APIs.io](https://apis.io/) network. Tagg
 
 
   Sureshot''s developer surface includes support and 7 more developer resources.'
-random_paper: 9
+random_paper: 25
 score:
   band: minimal
   composite: 5.4
@@ -113,9 +115,9 @@ score:
       mean: 15.1
       score: 5.9
       weight: 0.15
-    base: 6.76
+    base: 6.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 5.38
+    uncapped: 5.36
   coverage:
     artifact_dirs: 9
     catalog_earned: 25.0
@@ -128,7 +130,7 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 51.8
     operational_transparency: 4.8
   previous_composite: 5.4
@@ -140,8 +142,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

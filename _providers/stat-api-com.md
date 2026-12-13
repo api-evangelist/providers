@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,16 +34,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 56.5
-  scored_at: '2026-11-28'
+  score: 57.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -63,34 +65,177 @@ apis:
   conformant_ops: 11
   description: Read-only catalog of MLB tables.
   name: stat-api-com MLB API
+  phrasing_intents:
+  - id: list_mlb_seasons
+    intent: List MLB seasons
+    question: What MLB seasons are in the database?
+  - id: get_mlb_seasons_by_id
+    intent: Get an MLB season
+    question: What year and details does one MLB season have?
+  - id: list_mlb_venues
+    intent: List MLB ballparks
+    question: Which stadiums are in the MLB database?
+  - id: get_mlb_venues_by_id
+    intent: Get an MLB ballpark
+    question: What are the details of one MLB ballpark?
+  - id: list_mlb_broadcasters
+    intent: List MLB broadcasters
+    question: Who are the broadcasters for MLB games?
+  - id: get_mlb_broadcasters_by_id
+    intent: Get an MLB broadcaster
+    question: What team does a particular broadcaster call games for?
+  - id: list_mlb_umpires
+    intent: List MLB umpires
+    question: Which umpires are currently in the MLB?
+  - id: get_mlb_umpires_by_id
+    intent: Get an MLB umpire
+    question: What team and league does a particular umpire work in?
+  phrasing_ops: 78
   slug: stat-api-com-mlb-api
 - baseURL: https://api.stat-api.com
   baseurl_source: declared
   description: Read-only catalog of NBA tables.
   name: stat-api-com NBA API
+  phrasing_intents:
+  - id: list_nba_seasons
+    intent: List NBA seasons
+    question: Which NBA seasons are in the database?
+  - id: get_nba_seasons_by_id
+    intent: Get an NBA season
+    question: How do I look up one NBA season by its ID?
+  - id: list_nba_stadiums
+    intent: List NBA stadiums
+    question: Which stadiums have hosted NBA games?
+  - id: get_nba_stadiums_by_id
+    intent: Get an NBA stadium
+    question: How do I look up one NBA stadium by its ID?
+  - id: list_nba_broadcasters
+    intent: List NBA broadcasters
+    question: Which TV and radio broadcasters cover the NBA?
+  - id: get_nba_broadcasters_by_id
+    intent: Get an NBA broadcaster
+    question: How do I look up one NBA broadcaster by its ID?
+  - id: list_nba_coaching_staffs
+    intent: List NBA coaching staffs
+    question: Who are the coaches and staff on NBA teams?
+  - id: get_nba_coaching_staffs_by_id
+    intent: Get an NBA coaching staff
+    question: How do I look up one NBA coaching staff by its ID?
+  phrasing_ops: 65
   slug: stat-api-com-nba-api
 - baseURL: https://api.stat-api.com
   baseurl_source: declared
   description: Read-only catalog of NFL tables.
   name: stat-api-com NFL API
+  phrasing_intents:
+  - id: list_nfl_seasons
+    intent: List NFL seasons
+    question: Which seasons has the NFL played?
+  - id: get_nfl_seasons_by_id
+    intent: Get one NFL season
+    question: What year and details does a given NFL season have?
+  - id: context_nfl_seasons
+    intent: Get the current NFL week and DFS slates
+    question: What week is the NFL in right now and what are the daily fantasy slates?
+  - id: list_nfl_stadiums
+    intent: List NFL stadiums
+    question: Which stadiums have hosted NFL games?
+  - id: get_nfl_stadiums_by_id
+    intent: Get one NFL stadium
+    question: Where is a specific NFL stadium located?
+  - id: list_nfl_referees
+    intent: List NFL referees
+    question: Who are the current NFL referees?
+  - id: get_nfl_referees_by_id
+    intent: Get one NFL referee
+    question: Which team does a given referee officiate?
+  - id: list_nfl_teams
+    intent: List NFL teams
+    question: Which teams are in the NFL?
+  phrasing_ops: 91
   slug: stat-api-com-nfl-api
 - baseURL: https://api.stat-api.com
   baseurl_source: declared
   description: NHL — schema is published but handlers return 503 until data is loaded.
   name: stat-api-com NHL API
+  phrasing_intents:
+  - id: list_nhl_seasons
+    intent: List NHL seasons
+    question: What NHL seasons are available in the Stat API?
+  - id: get_nhl_seasons_by_id
+    intent: Get an NHL season
+    question: How do I look up one NHL season by its id?
+  - id: list_nhl_arenas
+    intent: List NHL arenas
+    question: Which arenas have hosted NHL games?
+  - id: get_nhl_arenas_by_id
+    intent: Get an NHL arena
+    question: How do I look up one NHL arena by its id?
+  - id: list_nhl_teams
+    intent: List NHL teams
+    question: Which NHL teams are currently active?
+  - id: get_nhl_teams_by_id
+    intent: Get an NHL team
+    question: How do I look up one NHL team by its id?
+  - id: list_nhl_players
+    intent: List NHL players
+    question: Who are the active NHL players on a given team?
+  - id: get_nhl_players_by_id
+    intent: Get an NHL player
+    question: How do I look up one NHL player by its id?
+  phrasing_ops: 46
   slug: stat-api-com-nhl-api
 - baseURL: https://api.stat-api.com
   baseurl_source: declared
   description: Read-only catalog of PGA tables.
   name: stat-api-com PGA API
+  phrasing_intents:
+  - id: list_pga_players
+    intent: List PGA golfers
+    question: Who are the PGA golfers in the database?
+  - id: get_pga_players_by_id
+    intent: Get one PGA golfer
+    question: What are the details of a single PGA golfer?
+  - id: list_pga_tours
+    intent: List PGA tours
+    question: Which tours does the PGA cover?
+  - id: get_pga_tours_by_id
+    intent: Get one PGA tour
+    question: What are the details of a single PGA tour?
+  - id: list_pga_courses
+    intent: List PGA golf courses
+    question: Which golf courses are in the PGA database?
+  - id: get_pga_courses_by_id
+    intent: Get one PGA golf course
+    question: What are the details of a single PGA golf course?
+  - id: list_pga_seasons
+    intent: List PGA seasons
+    question: What seasons does the PGA cover?
+  - id: get_pga_seasons_by_id
+    intent: Get one PGA season
+    question: What are the details of a single PGA season?
+  phrasing_ops: 30
   slug: stat-api-com-pga-api
 - baseURL: https://api.stat-api.com
   baseurl_source: declared
   description: Read-only catalog of Reference tables.
   name: stat-api-com Reference API
+  phrasing_intents:
+  - id: list_reference_operators
+    intent: List reference operators
+    question: Which operators are in the reference data?
+  - id: get_reference_operators_by_id
+    intent: Get a reference operator
+    question: What details are stored for one reference operator?
+  phrasing_ops: 2
   slug: stat-api-com-reference-api
 artifact_total: 47
 common:
+- group: other
+  href: https://artifacts.apis.io/stat-api-com/capabilities/stat-api-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/stat-api-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/stat-api-com/agentic-access/stat-api-com-agentic-access.yml
   title: ''
@@ -369,12 +514,12 @@ overview: 'stat-api-com publishes 1 API contract, indexed on the [APIs.io](https
   The stat-api-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  stat-api-com''s developer surface includes changelog, getting-started guide, authentication, documentation, API reference, pricing, support, and 26 more developer resources.'
+  stat-api-com''s developer surface includes changelog, getting-started guide, authentication, documentation, API reference, pricing, support, and 27 more developer resources.'
 plans:
 - name: stat-api-com Plans Pricing
   plan_count: 3
   slug: stat-api-com-plans-pricing
-random_paper: 23
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: stat-api-com Rate Limits
@@ -394,7 +539,7 @@ rules:
   slug: stat-api-com-rules
 score:
   band: strong
-  composite: 55.7
+  composite: 55.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -403,22 +548,22 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 55.14
+    base: 54.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.67
+    uncapped: 55.39
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 66.0
     contract_governance: 22.0
     contract_quality: 69.8
-    developer_ergonomics: 61.2
+    developer_ergonomics: 59.8
     discoverability: 71.4
     operational_transparency: 19.0
   needs_work:
@@ -444,8 +589,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

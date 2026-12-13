@@ -4,6 +4,6 @@ layout: provider
 name: object-oriented-programming
 nav: Providers
 network: true
-random_paper: 10
+random_paper: 22
 slug: object-oriented-programming
 ---

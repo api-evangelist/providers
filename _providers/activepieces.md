@@ -16,17 +16,19 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: signal
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
@@ -36,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-28'
+  score: 48.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 56
   human_in_the_loop: 0
@@ -53,7 +56,7 @@ agentic_access:
   operation_count: 94
   slug: activepieces-agentic-access
   summary_line: 94 operations · 56 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://cloud.activepieces.com/api/v1
   baseurl_source: declared
@@ -180,7 +183,32 @@ apis:
   description: The variables API from Activepieces — 2 operation(s) for variables.
   name: Activepieces Variables API
   slug: activepieces-variables-api
-artifact_total: 161
+- baseURL: https://cloud.activepieces.com/api
+  baseurl_source: declared
+  description: The ai-capabilities API from Activepieces — 2 operation(s) for ai-capabilities.
+  name: Activepieces AI Capabilities API
+  slug: activepieces-ai-capabilities-api
+- baseURL: https://cloud.activepieces.com/api
+  baseurl_source: declared
+  description: The ai-model-tiers API from Activepieces — 4 operation(s) for ai-model-tiers.
+  name: Activepieces AI Model Tiers API
+  slug: activepieces-ai-model-tiers-api
+- baseURL: https://cloud.activepieces.com/api
+  baseurl_source: declared
+  description: The ai-providers API from Activepieces — 7 operation(s) for ai-providers.
+  name: Activepieces AI Providers API
+  slug: activepieces-ai-providers-api
+- baseURL: https://cloud.activepieces.com/api
+  baseurl_source: declared
+  description: The ai-usage API from Activepieces — 3 operation(s) for ai-usage.
+  name: Activepieces AI Usage API
+  slug: activepieces-ai-usage-api
+- baseURL: https://cloud.activepieces.com/api
+  baseurl_source: declared
+  description: The platform-configuration API from Activepieces — 1 operation(s) for platform-configuration.
+  name: Activepieces Platform Configuration API
+  slug: activepieces-platform-configuration-api
+artifact_total: 178
 collections:
 - collection_type: postman
   name: Activepieces Connections API
@@ -240,6 +268,106 @@ collections:
   name: Activepieces API
   slug: open-activepieces
 common:
+- group: design
+  href: https://artifacts.apis.io/activepieces/lifecycle/activepieces-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/activepieces-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/activepieces/rules/activepieces-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/activepieces-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/activepieces/rules/activepieces-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/activepieces-rules.yml
+- group: design
+  href: https://artifacts.apis.io/activepieces/rules/activepieces-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/activepieces-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/activepieces/vocabulary/activepieces-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/activepieces-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/activepieces/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/activepieces/data-model/activepieces-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/activepieces-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.activepieces.com/security
+- group: design
+  href: https://artifacts.apis.io/activepieces/conformance/activepieces-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/activepieces-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/activepieces/overlays/activepieces-event-destinations-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/activepieces-event-destinations-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/activepieces/llms/activepieces-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/activepieces-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/activepieces/mcp/activepieces-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/activepieces-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/activepieces/well-known/activepieces-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/activepieces-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/activepieces/hosts/activepieces-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/activepieces-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/activepieces/integrations/activepieces-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/activepieces-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/activepieces/vendors/activepieces-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/activepieces-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.activepieces.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.activepieces.com/privacy
+- group: start
+  title: ''
+  type: Login
+  url: https://cloud.activepieces.com/sign-in
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.activepieces.com/docs/install/reference/limits
+- group: auth
+  href: https://artifacts.apis.io/activepieces/security/activepieces-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/activepieces-trust-center.yml
 - group: commercial
   href: https://artifacts.apis.io/activepieces/plans/activepieces-plans-pricing.yml
   title: ''
@@ -487,6 +615,9 @@ integrations:
 - description: Trigger flows on payment events and automate billing operations.
   name: Stripe
 json_schemas:
+- name: app-connection
+  property_count: 18
+  slug: activepieces-app-connection
 - name: ConnectionList
   property_count: 3
   slug: activepieces-connection-list
@@ -505,6 +636,9 @@ json_schemas:
 - name: CreateTemplateRequest
   property_count: 3
   slug: activepieces-create-template-request
+- name: embeddingInput
+  property_count: 1
+  slug: activepieces-embedding-input
 - name: FlowList
   property_count: 3
   slug: activepieces-flow-list
@@ -523,12 +657,18 @@ json_schemas:
 - name: Folder
   property_count: 5
   slug: activepieces-folder
+- name: git-repo
+  property_count: 8
+  slug: activepieces-git-repo
 - name: Piece
   property_count: 6
   slug: activepieces-piece
 - name: ProjectList
   property_count: 3
   slug: activepieces-project-list
+- name: project-release
+  property_count: 10
+  slug: activepieces-project-release
 - name: Project
   property_count: 6
   slug: activepieces-project
@@ -556,12 +696,18 @@ json_schemas:
 - name: UpsertConnectionRequest
   property_count: 5
   slug: activepieces-upsert-connection-request
+- name: user-invitation
+  property_count: 11
+  slug: activepieces-user-invitation
 - name: UserList
   property_count: 3
   slug: activepieces-user-list
 - name: User
   property_count: 8
   slug: activepieces-user
+- name: variable
+  property_count: 9
+  slug: activepieces-variable
 json_structures:
 - name: Activepieces Connection List Structure
   property_count: 3
@@ -652,13 +798,13 @@ modified: '2026-10-06'
 name: Activepieces
 nav: Providers
 network: true
-overview: 'Activepieces publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Flow Runs API, Flows API, Folders API, and 22 more. Tagged areas include Automation, No-Code, Open Source, Workflows, and AI Agents.
+overview: 'Activepieces publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Flow Runs API, Flows API, Folders API, and 27 more. Tagged areas include Automation, No-Code, Open Source, Workflows, and AI Agents.
 
 
-  The Activepieces catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Activepieces catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Activepieces'' developer surface includes engineering blog, authentication, developer portal, documentation, getting-started guide, pricing, and 21 more developer resources.'
+  Activepieces'' developer surface includes API reference, engineering blog, authentication, developer portal, documentation, getting-started guide, pricing, and 41 more developer resources.'
 plans:
 - name: Activepieces Plans Pricing
   plan_count: 6
@@ -666,7 +812,7 @@ plans:
 - name: Activepieces Price Estimates
   plan_count: 0
   slug: activepieces-price-estimates
-random_paper: 21
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Activepieces Rate Limits
@@ -684,6 +830,18 @@ rules:
     warn: 3
   slug: activepieces-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 89
+  extends:
+  - spectral:oas
+  name: Activepieces API Rules
+  rule_count: 48
+  severity_counts:
+    error: 39
+    hint: 0
+    info: 2
+    warn: 7
+  slug: activepieces-rules
+- authorship: generated
   effective_rule_count: 72
   extends:
   - spectral:oas
@@ -696,15 +854,15 @@ rules:
     warn: 16
   slug: activepieces-spectral-rules
 score:
-  band: strong
-  composite: 55.0
+  band: exemplar
+  composite: 71.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.24
+      contribution: 2.14
       facet: regulatory
       mean: 15.1
-      score: 16.7
+      score: 29.4
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -712,22 +870,22 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 51.56
+    base: 65.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.99
+    uncapped: 71.15
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 40
     catalog_earned: 84.0
     catalog_earned_first_party: 12.0
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 15.2
   facets:
-    access_clarity: 40.4
-    contract_governance: 27.3
-    contract_quality: 63.2
-    developer_ergonomics: 53.6
+    access_clarity: 80.9
+    contract_governance: 45.5
+    contract_quality: 78.7
+    developer_ergonomics: 54.1
     discoverability: 75.0
     operational_transparency: 47.6
   needs_work:
@@ -736,24 +894,26 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.0
+  previous_composite: 56.0
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
-      derived: 9
-      marker_coverage: 25.7
-      total: 35
+      derived: 0
+      marker_coverage: 100.0
+      total: 30
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 29.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 38.9
@@ -767,6 +927,20 @@ security:
   name: Activepieces Domain Security
   slug: activepieces-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: trust-center
+  name: Activepieces Trust Center
+  slug: activepieces-trust-center
+  summary_line: SOC 2
+skill_count: 4
+skills:
+- name: activepieces-cancel-flow-run
+  slug: activepieces-cancel-flow-run
+- name: activepieces-create-and-retrieve-table
+  slug: activepieces-create-and-retrieve-table
+- name: activepieces-create-flow
+  slug: activepieces-create-flow
+- name: activepieces-records-manage
+  slug: activepieces-records-manage
 slug: activepieces
 solutions:
 - description: Free, open-source self-hosted deployment with unlimited flows and no task limits.

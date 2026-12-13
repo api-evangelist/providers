@@ -45,6 +45,11 @@ apis:
   slug: damagerestorehq-com-mcp-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/damagerestorehq-com/capabilities/damagerestorehq-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/damagerestorehq-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/damagerestorehq-com/agentic-access/damagerestorehq-com-agentic-access.yml
   title: ''
@@ -186,8 +191,8 @@ overview: 'damagerestorehq-com publishes 1 API contract, indexed on the [APIs.io
   The damagerestorehq-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  damagerestorehq-com''s developer surface includes authentication, API reference, support, and 23 more developer resources.'
-random_paper: 10
+  damagerestorehq-com''s developer surface includes authentication, API reference, support, and 24 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 57

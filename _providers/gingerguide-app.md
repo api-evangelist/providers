@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: true
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 9.2
-  scored_at: '2026-11-28'
+  score: 12.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -143,6 +145,10 @@ common:
   title: ''
   type: Support
   url: https://gingerguide.app/en/support/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://gingerguide.app/.well-known/agent-skills/index.json
 created: '2026-11-10'
 description: Gingerguide is an AI travel guide app for exploring 275 European cities on foot, offering self‑guided audio tours with over 4,500 narrated sights. Users can ask an AI guide questions in six languages, enjoy full offline mode, and receive personalized recommendations. The platform combines rich multimedia content with real‑time AI assistance to enhance European travel experiences.
 image: https://gingerguide.app/icons/icon-512.png
@@ -161,8 +167,8 @@ overview: 'Gingerguide is listed with 1 API on the [APIs.io](https://apis.io/) n
   The Gingerguide catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Gingerguide''s developer surface includes changelog, API reference, documentation, support, and 15 more developer resources.'
-random_paper: 20
+  Gingerguide''s developer surface includes changelog, API reference, documentation, support, and 16 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -178,7 +184,7 @@ rules:
   slug: gingerguide-app-rules
 score:
   band: emerging
-  composite: 21.6
+  composite: 22.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -187,22 +193,22 @@ score:
       mean: 15.1
       score: 11.8
       weight: 0.15
-    base: 22.12
+    base: 23.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.62
+    uncapped: 22.74
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 0.0
-    developer_ergonomics: 28.6
+    developer_ergonomics: 34.2
     discoverability: 85.0
     operational_transparency: 14.3
   jurisdiction:
@@ -227,13 +233,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/gingerguide-app/gingerguide-app-2026-12-08T212359.png
 security:
 - kind: domain-security
   name: Gingerguide Domain Security

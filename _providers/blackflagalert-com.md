@@ -1,60 +1,153 @@
 ---
 access_model:
-  confidence: low
-  label: Free
-  onboarding: unknown
-  pricing: free
-  public: false
+  confidence: high
+  label: Freemium, self-serve trial key
+  onboarding: self-serve
+  pricing: freemium
+  public: true
   source:
-  - plans
-  - security
-  trial: false
-  try_now: false
+  - https://blackflagalert.com/developers
+  - https://blackflagalert.com/pricing
+  trial: true
+  try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
-    agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_card: conformant
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 20.0
-  scored_at: '2026-11-28'
-api_count: 1
+  score: 51.6
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 2
+  human_in_the_loop: 0
+  name: Black Flag Alert Agentic Access
+  operation_count: 7
+  slug: blackflagalert-com-agentic-access
+  summary_line: 7 operations · 2 acting
+api_count: 2
 apis:
 - description: Open API v2 for Black Flag Alert providing company credit risk data.
   name: Black Flag Alert API
   slug: black-flag-alert-api
+- description: Remote Streamable HTTP MCP server exposing company search, R-Score profiles, risk narratives, contacts, batch enrichment and usage to AI agents; also packaged on PyPI as bfa-mcp.
+  name: Black Flag Alert MCP Server
+  slug: mcp-server
 - baseURL: https://blackflagalert.com
   baseurl_source: declared
-  conformant_ops: 0
-  description: 'England & Wales company credit-risk intelligence for AI agents and integrations. R-Score (0-100) combines filed accounts, filing behaviour, charges, CCJs and winding-up activity into one number. Auth:'
-  name: Black Flag Alert Open API v2 API
-  slug: black-flag-alert-open-api-v2-api
-artifact_total: 8
+  description: Open API v2 for England & Wales company credit risk - R-Score, risk narrative, verified contacts, batch enrichment and usage, with a self-serve trial key.
+  name: Black Flag Alert Open API
+  slug: blackflagalert-com-open-api-api
+artifact_total: 15
 common:
+- group: auth
+  href: https://artifacts.apis.io/blackflagalert-com/authentication/blackflagalert-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/blackflagalert-com-authentication.yml
+- group: auth
+  href: https://artifacts.apis.io/blackflagalert-com/scopes/blackflagalert-com-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/blackflagalert-com-scopes.yml
+- group: build
+  href: https://artifacts.apis.io/blackflagalert-com/packages/blackflagalert-com-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/blackflagalert-com-packages.yml
+- group: build
+  href: https://artifacts.apis.io/blackflagalert-com/packages/blackflagalert-com-packages.yml
+  title: ''
+  type: Packages
+  url: packages/blackflagalert-com-packages.yml
+- group: agent
+  href: https://artifacts.apis.io/blackflagalert-com/agentic-access/blackflagalert-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/blackflagalert-com-agentic-access.yml
+- group: agent
+  href: https://artifacts.apis.io/blackflagalert-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/blackflagalert-com/overlays/blackflagalert-com-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/blackflagalert-com-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/blackflagalert-com/well-known/blackflagalert-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/blackflagalert-com-well-known.yml
+- group: build
+  href: https://artifacts.apis.io/blackflagalert-com/integrations/blackflagalert-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/blackflagalert-com-integration-edges.yml
+- group: docs
+  title: ''
+  type: OpenAPI
+  url: https://blackflagalert.com/openapi.json
+- group: agent
+  title: ''
+  type: MCP
+  url: https://blackflagalert.com/.well-known/mcp.json
+- group: agent
+  title: ''
+  type: MCPServerCard
+  url: https://blackflagalert.com/.well-known/mcp/server-card.json
+- group: other
+  title: ''
+  type: AgentCard
+  url: https://blackflagalert.com/.well-known/agent-card.json
+- group: auth
+  title: ''
+  type: OAuthProtectedResource
+  url: https://blackflagalert.com/.well-known/oauth-protected-resource
+- group: agent
+  title: ''
+  type: LLMsTxt
+  url: https://blackflagalert.com/llms.txt
+- group: other
+  title: ''
+  type: Methodology
+  url: https://blackflagalert.com/methodology
+- group: operate
+  title: ''
+  type: Status
+  url: https://blackflagalert.com/health
+- group: build
+  title: ''
+  type: GitHub
+  url: https://github.com/lorquaid/black-flag-alert-mcp
 - group: commercial
   href: https://artifacts.apis.io/blackflagalert-com/plans/blackflagalert-com-plans-pricing.yml
   title: ''
@@ -163,19 +256,16 @@ common:
   title: ''
   type: DataLicense
   url: data-license/blackflagalert-com-data-license.yml
-coverage:
-  detail: the company serves an API surface but requires credentials before any description of it can be read
-  evidence:
-  - status: null
-    url: https://blackflagalert.com/openapi.json
-  - status: 401
-    url: https://blackflagalert.com/api/mcp
-  - status: 200
-    url: https://blackflagalert.com/
-  reason: partner-login
-  state: gated
+- group: start
+  title: ''
+  type: SignUp
+  url: https://blackflagalert.com/developers
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://blackflagalert.com/developers
 created: '2026-11-02'
-description: Black Flag Alert provides free credit checks for UK companies using primary public records. Operated by Plainview Ventures Limited, it computes an in‑house R‑Score from filed accounts, court judgments and other signals, covering around 3.4 million companies in England & Wales. The service is freemium with core access free and no paid tiers planned. It emphasizes no‑footprint searches and auditable scoring methodology, with detailed principles and a methodology whitepaper available.
+description: Black Flag Alert provides free credit checks for UK companies using primary public records. Operated by Plainview Ventures Limited, it computes an in-house R-Score (0-100) from filed accounts, filing behaviour, charges, court judgments and winding-up petitions, covering around 5.1 million companies in England & Wales, about 3.64 million of them R-Scored. The web product is freemium and free to use; the Open API v2 and the remote MCP server offer a self-serve trial key via POST /api/v2/signup with no card, plus paid tiers for higher-volume programmatic access.
 image: https://blackflagalert.com/logo.png
 json_schemas:
 - name: BatchRequest
@@ -190,45 +280,54 @@ jsonld:
   property_count: 9
   slug: blackflagalert-com-context
 layout: provider
-modified: '2026-11-02'
+mcp_servers:
+- description: Remote MCP server at blackflagalert.com over streamable HTTP requiring OAuth; 6 tools listed.
+  name: Black Flag Alert MCP Server
+  slug: black-flag-alert-mcp-server
+modified: '2026-12-07'
 name: Black Flag Alert
 nav: Providers
 network: true
-overview: 'Black Flag Alert publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Open API v2 API, and 1 more. Tagged areas include Credit Intelligence, Company Data, Risk Scoring, UK Companies, and Financial Services.
+overview: 'Black Flag Alert publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Open API, and 2 more. Tagged areas include Credit Intelligence, Company Data, Risk Scoring, UK Companies, and Financial Services.
 
 
   The Black Flag Alert catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Black Flag Alert''s developer surface includes pricing, documentation, API reference, and 20 more developer resources.'
+  Black Flag Alert''s developer surface includes authentication, status page, GitHub presence, pricing, documentation, API reference, signup flow, and 36 more developer resources.'
 plans:
 - name: Black Flag Alert Plans Pricing
-  plan_count: 1
+  plan_count: 3
   slug: blackflagalert-com-plans-pricing
-random_paper: 25
+random_paper: 27
 rules:
 - authorship: generated
-  effective_rule_count: 83
+  effective_rule_count: 85
   extends:
   - spectral:oas
   name: Black Flag Alert API Rules
-  rule_count: 42
+  rule_count: 44
   severity_counts:
-    error: 40
+    error: 42
     hint: 0
     info: 1
     warn: 1
   slug: blackflagalert-com-rules
+scopes:
+- name: Black Flag Alert Scopes
+  scope_count: 4
+  slug: blackflagalert-com-scopes
+  summary_line: 4 scopes
 score:
   band: developing
-  composite: 40.3
+  composite: 53.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: 1.99
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 28.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -236,45 +335,62 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.35
+    base: 52.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.28
+    uncapped: 53.9
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 64.8
-    catalog_earned_first_party: 8.0
-    catalog_gap: 50.3
+    artifact_dirs: 31
+    catalog_earned: 68.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 13.6
   facets:
-    access_clarity: 68.1
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 57.7
-    developer_ergonomics: 16.7
-    discoverability: 73.2
-    operational_transparency: 0.0
+    contract_quality: 66.7
+    developer_ergonomics: 45.9
+    discoverability: 81.7
+    operational_transparency: 4.8
   previous_composite: 40.3
   provenance:
+    agentic_access: derived
     conformance: derived
-    mcp: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 100.0
+      total: 1
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 28.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 security:
+- kind: authentication
+  name: Black Flag Alert Authentication
+  slug: blackflagalert-com-authentication
+  summary_line: 2 schemes
 - kind: domain-security
   name: Black Flag Alert Domain Security
   slug: blackflagalert-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: blackflagalert-com-register-and-fetch-company-data
+  slug: blackflagalert-com-register-and-fetch-company-data
+- name: usage
+  slug: blackflagalert-com-usage-skill
 slug: blackflagalert-com
 tags:
 - Credit Intelligence

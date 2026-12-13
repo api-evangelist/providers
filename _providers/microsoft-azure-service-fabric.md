@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-28'
+  score: 22.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 138
   human_in_the_loop: 9
@@ -62,16 +64,6 @@ apis:
   slug: microsoft-azure-service-fabric-applications-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The Application API from Azure Service Fabric — 19 operation(s) for application.
-  name: Azure Service Fabric Application API
-  slug: microsoft-azure-service-fabric-application-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The ApplicationType API from Azure Service Fabric — 7 operation(s) for applicationtype.
-  name: Azure Service Fabric Application Type API
-  slug: microsoft-azure-service-fabric-applicationtype-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
   description: The ApplicationTypes API from Azure Service Fabric — 2 operation(s) for applicationtypes.
   name: Azure Service Fabric Application Types API
   slug: microsoft-azure-service-fabric-applicationtypes-api
@@ -85,11 +77,6 @@ apis:
   description: The ApplicationTypeVersions API from Azure Service Fabric — 2 operation(s) for applicationtypeversions.
   name: Azure Service Fabric Application Type Versions API
   slug: microsoft-azure-service-fabric-applicationtypeversions-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Cluster API from Azure Service Fabric — 26 operation(s) for cluster.
-  name: Azure Service Fabric Cluster API
-  slug: microsoft-azure-service-fabric-cluster-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The ClusterVersion API from Azure Service Fabric — 4 operation(s) for clusterversion.
@@ -142,11 +129,6 @@ apis:
   slug: microsoft-azure-service-fabric-nodetypeskus-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The Service API from Azure Service Fabric — 14 operation(s) for service.
-  name: Azure Service Fabric Service API
-  slug: microsoft-azure-service-fabric-service-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
   description: The Services API from Azure Service Fabric — 3 operation(s) for services.
   name: Azure Service Fabric Services API
   slug: microsoft-azure-service-fabric-services-api
@@ -155,16 +137,6 @@ apis:
   description: The Subscriptions API from Azure Service Fabric — 2 operation(s) for subscriptions.
   name: Azure Service Fabric Subscriptions API
   slug: microsoft-azure-service-fabric-subscriptions-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Operations API from Azure Service Fabric — 1 operation(s) for operations.
-  name: Azure Service Fabric Operations API
-  slug: microsoft-azure-service-fabric-operations-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The Backup Restore API from Azure Service Fabric, for backup restore.
-  name: Azure Service Fabric Backup Restore API
-  slug: microsoft-azure-service-fabric-backup-restore-api
 - baseURL: https://management.azure.com/
   baseurl_source: declared
   description: The Chaos API from Azure Service Fabric, for chaos.
@@ -285,6 +257,36 @@ apis:
   description: The ServiceType API from Azure Service Fabric, for servicetype.
   name: Azure Service Fabric Service Type API
   slug: microsoft-azure-service-fabric-servicetype-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The Application API from Azure Service Fabric, for application.
+  name: Azure Service Fabric Application API
+  slug: microsoft-azure-service-fabric-application-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The ApplicationType API from Azure Service Fabric, for applicationtype.
+  name: Azure Service Fabric Application Type API
+  slug: microsoft-azure-service-fabric-applicationtype-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The Backup Restore API from Azure Service Fabric, for backup restore.
+  name: Azure Service Fabric Backup Restore API
+  slug: microsoft-azure-service-fabric-backup-restore-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The Cluster API from Azure Service Fabric, for cluster.
+  name: Azure Service Fabric Cluster API
+  slug: microsoft-azure-service-fabric-cluster-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Operations API from Azure Service Fabric, for operations.
+  name: Azure Service Fabric Operations API
+  slug: microsoft-azure-service-fabric-operations-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The Service API from Azure Service Fabric, for service.
+  name: Azure Service Fabric Service API
+  slug: microsoft-azure-service-fabric-service-api
 artifact_total: 87
 collections:
 - collection_type: open
@@ -617,7 +619,7 @@ modified: '2026-11-05'
 name: Azure Service Fabric
 nav: Providers
 network: true
-overview: 'Azure Service Fabric publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 46 APIs, including Applications API, Application API, Application Type API, and 43 more. Tagged areas include Microservices, Distributed Systems, Containers, Container Orchestration, and Service Fabric.
+overview: 'Azure Service Fabric publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 46 APIs, including Applications API, Application Types API, Application Type Version API, and 43 more. Tagged areas include Microservices, Distributed Systems, Containers, Container Orchestration, and Service Fabric.
 
 
   The Azure Service Fabric catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -628,7 +630,7 @@ plans:
 - name: Azure Service Fabric Plans Pricing
   plan_count: 6
   slug: microsoft-azure-service-fabric-plans-pricing
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: Azure Service Fabric Rate Limits
@@ -653,7 +655,7 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 68.2
+  composite: 68.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -668,9 +670,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 61.12
+    base: 61.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.24
+    uncapped: 68.3
   coverage:
     artifact_dirs: 41
     catalog_earned: 80.8
@@ -678,15 +680,15 @@ score:
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 59.0
-    developer_ergonomics: 66.1
+    contract_quality: 58.6
+    developer_ergonomics: 66.9
     discoverability: 91.1
     operational_transparency: 50.0
-  previous_composite: 68.2
+  previous_composite: 68.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -694,7 +696,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 98
+      total: 47
     mcp: derived
     skills: derived
   regulatory:
@@ -703,8 +705,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

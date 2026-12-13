@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-28'
+  score: 17.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: REST API for managing alerts, events, policies, queries, resources, datasources, integrations, and compliance reports in a Lacework FortiCNAPP tenant. Authentication uses bearer access tokens obtained
@@ -97,6 +99,10 @@ common:
   title: ''
   type: CLI
   url: https://github.com/lacework/go-sdk
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/lacework/forticnapp-llm-plugins
 created: '2026-05-11'
 description: Lacework (now Lacework FortiCNAPP under Fortinet) is a cloud-native application protection platform (CNAPP) that delivers vulnerability management, compliance, threat detection, posture management, and workload protection across AWS, Azure, GCP, Kubernetes, and containers. The platform uses behavioral analytics and machine learning on telemetry to surface anomalies without per-rule tuning. The Lacework FortiCNAPP REST API uses bearer-token authentication to manage policies, events, alerts, resources, queries, and integrations programmatically.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/lacework.png
@@ -108,11 +114,11 @@ network: true
 overview: 'Lacework FortiCNAPP is listed with 1 API on the [APIs.io](https://apis.io/) network: API v2. Tagged areas include Cloud Security, CNAPP, Compliance, Threat Detection, and Vulnerability Management.
 
 
-  Lacework FortiCNAPP''s developer surface includes documentation, pricing, signup flow, support, engineering blog, CLI, and 6 more developer resources.'
-random_paper: 24
+  Lacework FortiCNAPP''s developer surface includes documentation, pricing, signup flow, support, engineering blog, CLI, and 7 more developer resources.'
+random_paper: 16
 score:
   band: emerging
-  composite: 23.8
+  composite: 25.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -121,9 +127,9 @@ score:
       mean: 15.1
       score: 5.9
       weight: 0.15
-    base: 25.22
+    base: 26.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.84
+    uncapped: 25.38
   coverage:
     artifact_dirs: 6
     catalog_earned: 37.0
@@ -131,12 +137,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.6
   facets:
     access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 28.6
-    developer_ergonomics: 39.3
+    developer_ergonomics: 47.0
     discoverability: 66.1
     operational_transparency: 4.8
   previous_composite: 23.8
@@ -147,8 +153,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

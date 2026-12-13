@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: near-conformant
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.2
-  scored_at: '2026-11-28'
+  score: 35.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -63,31 +65,97 @@ apis:
   baseurl_source: declared
   description: The Client API from Decart — 1 operation(s) for client.
   name: Decart Client API
+  phrasing_intents:
+  - id: create_client_token_v1_client_tokens_post
+    intent: Create a client session token
+    question: How does a client get an ephemeral token for a session?
+  phrasing_ops: 1
   slug: decart-client-api
 - baseURL: https://api.decart.ai
   baseurl_source: declared
   description: The Files API from Decart — 2 operation(s) for files.
   name: Decart Files API
+  phrasing_intents:
+  - id: list_files_v1_files_get
+    intent: List uploaded files
+    question: Which files have I uploaded to Decart?
+  - id: upload_file_v1_files_post
+    intent: Upload a file
+    question: How do I upload an image so I can reuse it across generations?
+  - id: get_file_metadata_v1_files__file_id__get
+    intent: Get an uploaded file's metadata
+    question: What metadata is stored for an uploaded file?
+  - id: delete_file_v1_files__file_id__delete
+    intent: Delete an uploaded file
+    question: How do I delete a file I uploaded early?
+  - id: get_file_by_md5_v1_files_by_md5__md5__get
+    intent: Find a file by its MD5 hash
+    question: Can I find an uploaded file when I only know its MD5 hash?
+  phrasing_ops: 5
   slug: decart-files-api
 - baseURL: https://api.decart.ai
   baseurl_source: declared
   description: The Generate API from Decart — 4 operation(s) for generate.
   name: Decart Generate API
+  phrasing_intents:
+  - id: lucy_image_2_generate
+    intent: Edit an image with Lucy Image 2
+    question: Can I edit an existing image with the Lucy Image 2 model?
+  - id: lucy_image_latest_generate
+    intent: Edit an image with the latest Lucy Image model
+    question: Can I edit an image with the newest Lucy Image model?
+  phrasing_ops: 2
   slug: decart-generate-api
 - baseURL: https://api.decart.ai
   baseurl_source: declared
   description: The Jobs API from Decart — 43 operation(s) for jobs.
   name: Decart Jobs API
+  phrasing_intents:
+  - id: lucy_restyle_2_job
+    intent: Restyle a video with Lucy Restyle 2
+    question: Can I restyle a video with Lucy Restyle 2 using a reference image?
+  - id: lucy_2_5_job
+    intent: Edit a video with Lucy 2.5
+    question: Can I turn off self-anchoring when editing a video with Lucy 2.5?
+  - id: lucy_2_1_job
+    intent: Edit a video with Lucy 2.1
+    question: What does Lucy 2.1 need to edit a video?
+  - id: lucy_vton_3_5_job
+    intent: Edit a video with Lucy VTON 3.5
+    question: Can I try on clothes in a video with Lucy VTON 3.5?
+  - id: lucy_vton_3_6_job
+    intent: Run a video virtual try-on with Lucy VTON 3.6
+    question: How do I put clothing on a person in a video with Lucy VTON 3.6?
+  - id: get_job_v1_jobs__job_id__get
+    intent: Check a video editing job's status
+    question: Has my video editing job finished?
+  - id: get_job_content_v1_jobs__job_id__content_get
+    intent: Download a completed video editing job's result
+    question: How do I download the finished video from a job?
+  - id: lucy_latest_job
+    intent: Edit a video with the latest Lucy model
+    question: Can I edit a video with the newest Lucy model?
+  phrasing_ops: 10
   slug: decart-jobs-api
 - baseURL: https://api.decart.ai
   baseurl_source: declared
   description: The Models API from Decart — 1 operation(s) for models.
   name: Decart Models API
+  phrasing_intents:
+  - id: resolve_model_aliases
+    intent: Resolve public model aliases to IDs
+    question: How do I turn a public model name like gpt-3.5 into its canonical model ID?
+  phrasing_ops: 1
   slug: decart-models-api
 - baseURL: https://api.decart.ai
   baseurl_source: declared
   description: The realtime video transformation surface. A client opens a WebRTC session (LiveKit-managed transport) against a Lucy realtime model and streams camera or video frames in; the model returns transforme
   name: Decart Realtime API
+  phrasing_intents:
+  - id: get_realtime_quota_v1_realtime_quota_get
+    intent: Check realtime session quota
+    question: How many concurrent realtime sessions can my account have?
+  phrasing_ops: 1
   slug: decart-realtime-api
 artifact_total: 24
 collections:
@@ -354,7 +422,7 @@ plans:
 - name: Decart Plans Pricing
   plan_count: 6
   slug: decart-plans-pricing
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: Decart Rate Limits
@@ -374,7 +442,7 @@ rules:
   slug: decart-rules
 score:
   band: strong
-  composite: 58.6
+  composite: 59.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -389,9 +457,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.44
+    base: 60.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.64
+    uncapped: 59.56
   coverage:
     artifact_dirs: 42
     catalog_earned: 59.5
@@ -399,12 +467,12 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 50.0
-    developer_ergonomics: 78.6
+    contract_quality: 55.2
+    developer_ergonomics: 76.7
     discoverability: 71.7
     operational_transparency: 40.5
   jurisdiction:
@@ -418,15 +486,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 58.6
+  previous_composite: 59.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 0.0
-      total: 15
+      marker_coverage: 100.0
+      total: 6
     mcp: first-party
     skills: first-party
   regulatory:
@@ -435,8 +503,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

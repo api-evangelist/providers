@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 62.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 86
   human_in_the_loop: 6
@@ -129,6 +131,11 @@ apis:
   slug: unbrowse-ai-sites-api
 artifact_total: 33
 common:
+- group: other
+  href: https://artifacts.apis.io/unbrowse-ai/capabilities/unbrowse-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/unbrowse-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/unbrowse-ai/mcp/unbrowse-ai-hosted-mcp.yml
   title: ''
@@ -298,6 +305,78 @@ common:
   title: ''
   type: DataLicense
   url: data-license/unbrowse-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/unbrowse-ai/unbrowse
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/unbrowse-ai/directory-unbrowse-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/unbrowse-ai/skill-bundle-fabric
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/unbrowse-ai/redfin-scraper
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/unbrowse-ai/google-news-scraper
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/unbrowse-ai/career-site-jobs-scraper
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/unbrowse-ai/youtube-scraper
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/unbrowse-ai/zillow-scraper
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/unbrowse-ai/amazon-scraper
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/unbrowse-ai/open-scrapers
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/unbrowse-ai/airbnb-scraper
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/unbrowse-ai/craigslist-scraper
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/unbrowse-ai/medium-scraper
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/unbrowse-ai/pinterest-scraper
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/unbrowse-ai/unbrowse-oc
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/unbrowse-ai/collective-learning
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/unbrowse-ai/sites
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/unbrowse-ai/unbrowse-openclaw
 created: '2026-10-30'
 description: Unbrowse AI is a platform that enables developers to connect AI agents to a wide range of external services and data sources through a unified API. By providing a simple interface for browsing, searching, and interacting with web content, databases, and third‑party APIs, Unbrowse AI helps accelerate the creation of intelligent applications. The service offers tools for developers to integrate browsing capabilities, manage connections, and leverage AI‑driven automation across domains such as e‑commerce, travel, and knowledge retrieval. It aims to simplify the complexity of web interaction for AI models, delivering a robust, scalable solution for modern AI‑powered workflows.
 image: https://unbrowse.ai/og.jpg
@@ -339,8 +418,8 @@ overview: 'unbrowse-ai publishes 2 API contracts, indexed on the [APIs.io](https
   The unbrowse-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  unbrowse-ai''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, and 31 more developer resources.'
-random_paper: 14
+  unbrowse-ai''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, and 50 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -361,7 +440,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 54.5
+  composite: 54.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -376,22 +455,22 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 49.26
+    base: 49.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.54
+    uncapped: 54.32
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 69.9
-    developer_ergonomics: 47.0
+    developer_ergonomics: 45.9
     discoverability: 76.7
     operational_transparency: 14.3
   needs_work:
@@ -417,8 +496,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

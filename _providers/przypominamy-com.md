@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.9
-  scored_at: '2026-11-28'
+  score: 47.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -57,47 +59,161 @@ apis:
   baseurl_source: declared
   description: Numery, na które konto nie wysyła; link opt-out
   name: przypominamy-com Czarna lista API
+  phrasing_intents:
+  - id: listBlacklist
+    intent: List numbers on the blacklist
+    question: Which phone numbers are currently blocked on my account?
+  - id: addToBlacklist
+    intent: Block phone numbers on the blacklist
+    question: How do I block a number so it can't receive my SMS?
+  - id: removeFromBlacklist
+    intent: Remove a number from the blacklist
+    question: How do I unblock a phone number I added to the blacklist?
+  - id: optOutPage
+    intent: Handle an opt-out link visit
+    question: What happens when a recipient clicks the opt-out link in my SMS?
+  phrasing_ops: 4
   slug: przypominamy-com-czarna-lista-api
 - baseURL: https://api.przypominamy.com
   baseurl_source: declared
   description: Książka odbiorców, grupy do wysyłki, personalizacja
   name: przypominamy-com Kontakty i grupy API
+  phrasing_intents:
+  - id: listContacts
+    intent: List contacts
+    question: How do I find the contacts in my book?
+  - id: upsertContacts
+    intent: Create or update contacts
+    question: How do I add a new contact or update an existing one by phone number?
+  - id: getContact
+    intent: Get a contact
+    question: How do I look up one contact by ID?
+  - id: updateContact
+    intent: Update a contact
+    question: How do I change an existing contact's name or email?
+  - id: deleteContact
+    intent: Delete a contact
+    question: How do I remove a contact from my book?
+  - id: listGroups
+    intent: List contact groups
+    question: What contact groups do I have?
+  - id: createGroup
+    intent: Create a contact group
+    question: How do I create a new group for my contacts?
+  - id: getGroup
+    intent: Get a contact group
+    question: How many members are in a particular group?
+  phrasing_ops: 12
   slug: przypominamy-com-kontakty-i-grupy-api
 - baseURL: https://api.przypominamy.com
   baseurl_source: declared
   description: Saldo, nadpis, godziny wysyłki, webhook
   name: przypominamy-com Konto API
+  phrasing_intents:
+  - id: getAccount
+    intent: Pokaż saldo, cennik i ustawienia konta
+    question: Jaki mam aktualny balans i jaki jest cennik za sprawdzanie numerów?
+  - id: updateAccount
+    intent: Set an account's sender, window and reply prefix
+    question: How do I change my account's default sender name?
+  - id: listSenders
+    intent: Pokaż dostępne nadpisy nadawcy
+    question: Które nazwy nadawcy mogę używać w polu from?
+  - id: setWebhook
+    intent: Ustaw adres webhooka dla zdarzeń
+    question: Jak skonfigurować webhook, który otrzyma statusy doręczenia?
+  phrasing_ops: 4
   slug: przypominamy-com-konto-api
 - baseURL: https://api.przypominamy.com
   baseurl_source: declared
   description: Śledzone linki {{link:…}} z licznikiem kliknięć
   name: przypominamy-com Linki API
+  phrasing_intents:
+  - id: listLinks
+    intent: List tracked links and clicks
+    question: Which links have been clicked and how many times?
+  - id: getLink
+    intent: Get a tracked link and its click history
+    question: What was the click history of a specific tracked link?
+  - id: linkRedirect
+    intent: Open a tracked link and count a click
+    question: How does a recipient open a tracked link from an SMS?
+  phrasing_ops: 3
   slug: przypominamy-com-linki-api
 - baseURL: https://api.przypominamy.com
   baseurl_source: declared
   description: 'HLR: sprawdzenie, czy numer jest aktywny i w jakiej sieci, bez wysyłania SMS-a'
   name: przypominamy-com Numery API
+  phrasing_intents:
+  - id: lookupNumber
+    intent: Check if a phone number is active
+    question: Is a given phone number still active on a network?
+  phrasing_ops: 1
   slug: przypominamy-com-numery-api
 - baseURL: https://api.przypominamy.com
   baseurl_source: declared
   description: SMS-y przychodzące od odbiorców - na życzenie, po uruchomieniu numeru odbiorczego w usłudze (do tego czasu `inbound_number` jest `null`)
   name: przypominamy-com Odpowiedzi (2-way) API
+  phrasing_intents:
+  - id: listInbound
+    intent: List incoming customer replies
+    question: What SMS replies have customers sent me?
+  - id: getInbound
+    intent: Get an incoming reply
+    question: How do I read one incoming reply?
+  phrasing_ops: 2
   slug: przypominamy-com-odpowiedzi-2-way-api
 - baseURL: https://api.przypominamy.com
   baseurl_source: declared
   conformant_ops: 0
   description: Endpointy publiczne
   name: przypominamy-com Status API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check the service health status
+    question: Is the Przypominamy service up and responding?
+  phrasing_ops: 1
   slug: przypominamy-com-status-api
 - baseURL: https://api.przypominamy.com
   baseurl_source: declared
   description: Szablony SMS/MMS/głosowe z placeholderami {{klucz}} - te same co w panelu
   name: przypominamy-com Szablony API
+  phrasing_intents:
+  - id: listTemplates
+    intent: List my message templates
+    question: Which SMS and MMS templates do I have saved?
+  - id: createTemplate
+    intent: Create a message template
+    question: How do I save a reusable SMS template?
+  - id: getTemplate
+    intent: Get a message template
+    question: What does one of my saved templates contain?
+  - id: updateTemplate
+    intent: Update a message template
+    question: Can I change the text of an existing template?
+  - id: deleteTemplate
+    intent: Delete a message template
+    question: How do I remove a template I no longer use?
+  phrasing_ops: 5
   slug: przypominamy-com-szablony-api
 - baseURL: https://api.przypominamy.com
   baseurl_source: declared
   description: Wysyłka SMS i historia wiadomości
   name: przypominamy-com Wiadomości API
+  phrasing_intents:
+  - id: sendMessage
+    intent: Send an SMS to one or many recipients
+    question: How do I send a personalized SMS to a group of contacts?
+  - id: listMessages
+    intent: List sent SMS messages
+    question: What SMS messages have I sent recently?
+  - id: getMessage
+    intent: Get an SMS message
+    question: What was the status of a specific SMS I sent?
+  - id: cancelMessage
+    intent: Cancel a scheduled SMS
+    question: Can I cancel an SMS that hasn't been sent yet?
+  phrasing_ops: 4
   slug: przypominamy-com-wiadomo-ci-api
 artifact_total: 32
 asyncapis:
@@ -105,6 +221,11 @@ asyncapis:
   name: Przypominamy Com Webhooks
   slug: przypominamy-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/przypominamy-com/capabilities/przypominamy-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/przypominamy-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/przypominamy-com/agentic-access/przypominamy-com-agentic-access.yml
   title: ''
@@ -319,12 +440,12 @@ overview: 'przypominamy-com publishes 1 API contract, indexed on the [APIs.io](h
   The przypominamy-com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  przypominamy-com''s developer surface includes changelog, authentication, documentation, API reference, support, engineering blog, pricing, and 26 more developer resources.'
+  przypominamy-com''s developer surface includes changelog, authentication, documentation, API reference, support, engineering blog, pricing, and 27 more developer resources.'
 plans:
 - name: przypominamy-com Plans Pricing
   plan_count: 5
   slug: przypominamy-com-plans-pricing
-random_paper: 17
+random_paper: 27
 rate_limits:
 - limit_count: 1
   name: przypominamy-com Rate Limits
@@ -349,7 +470,7 @@ scopes:
   summary_line: 3 scopes
 score:
   band: strong
-  composite: 60.6
+  composite: 60.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -364,22 +485,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 58.78
+    base: 58.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.63
+    uncapped: 60.39
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 39
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 61.7
     contract_governance: 35.6
     contract_quality: 78.9
-    developer_ergonomics: 49.3
+    developer_ergonomics: 48.1
     discoverability: 73.2
     operational_transparency: 40.5
   jurisdiction:
@@ -413,8 +534,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 30.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

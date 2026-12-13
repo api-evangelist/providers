@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Provides merchants with endpoints to create payment tokens and process transactions via a RESTful API.
@@ -58,6 +60,11 @@ asyncapis:
   name: Ccbill Webhooks
   slug: ccbill-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/ccbill/capabilities/ccbill-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ccbill-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/ccbill/vendors/ccbill-vendors.yml
   title: ''
@@ -166,8 +173,8 @@ overview: 'Ccbill is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Ccbill catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Ccbill''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, support, and 13 more developer resources.'
-random_paper: 19
+  Ccbill''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, support, and 14 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -183,7 +190,7 @@ rules:
   slug: ccbill-rules
 score:
   band: thin
-  composite: 27.5
+  composite: 27.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -192,22 +199,22 @@ score:
       mean: 19.5
       score: 14.3
       weight: 0.15
-    base: 28.23
+    base: 28.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.45
+    uncapped: 27.29
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 21.3
     contract_governance: 22.0
     contract_quality: 20.3
-    developer_ergonomics: 35.7
+    developer_ergonomics: 34.9
     discoverability: 57.1
     operational_transparency: 26.2
   needs_work:
@@ -231,8 +238,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 14.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

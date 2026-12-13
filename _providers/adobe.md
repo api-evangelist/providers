@@ -22,10 +22,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -40,6 +41,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -48,8 +50,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 67.7
-  scored_at: '2026-11-28'
+  score: 68.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1930
   human_in_the_loop: 21
@@ -2233,6 +2235,42 @@ apis:
     question: How do I create a new category for my tags?
   phrasing_ops: 17
   slug: adobe-aep-unified-tags-api
+- description: The Adobe Fonts API (formerly Typekit API) provides programmatic access to Adobe's font library for web and application integration. The API supports querying font family information and variations, c
+  name: Adobe Fonts API
+  slug: fonts-api
+- description: Upload and manage document assets.
+  name: Adobe Creative Cloud Assets API
+  slug: adobe-creative-cloud-assets-api
+- description: Operations on library elements (assets).
+  name: Adobe Creative Cloud Elements API
+  slug: adobe-creative-cloud-elements-api
+- description: Extract content from PDF documents.
+  name: Adobe Creative Cloud Extraction API
+  slug: adobe-creative-cloud-extraction-api
+- description: Generative fill, expand, and editing operations.
+  name: Adobe Creative Cloud Image Editing API
+  slug: adobe-creative-cloud-image-editing-api
+- description: Text-to-image and image generation operations.
+  name: Adobe Creative Cloud Image Generation API
+  slug: adobe-creative-cloud-image-generation-api
+- description: Operations on Creative Cloud Libraries.
+  name: Adobe Creative Cloud Libraries API
+  slug: adobe-creative-cloud-libraries-api
+- description: Asset licensing and download operations.
+  name: Adobe Creative Cloud Licensing API
+  slug: adobe-creative-cloud-licensing-api
+- description: Member profile and license history operations.
+  name: Adobe Creative Cloud Member API
+  slug: adobe-creative-cloud-member-api
+- description: Create, convert, and manipulate PDF documents.
+  name: Adobe Creative Cloud PDF Operations API
+  slug: adobe-creative-cloud-pdf-operations-api
+- description: Asset search and discovery operations.
+  name: Adobe Creative Cloud Search API
+  slug: adobe-creative-cloud-search-api
+- description: Upload and utility operations.
+  name: Adobe Creative Cloud Utilities API
+  slug: adobe-creative-cloud-utilities-api
 arazzos:
 - description: Upload a PDF, auto-tag it for accessibility, poll the job, and fetch the tagged result.
   name: Adobe Auto-tag a PDF For Accessibility
@@ -2279,7 +2317,7 @@ arazzos:
 - description: Upload a PDF, split it by page count into multiple files, poll the job, and fetch the result.
   name: Adobe Split a PDF
   slug: adobe-split-pdf-workflow
-artifact_total: 488
+artifact_total: 500
 asyncapis:
 - description: ''
   name: Adobe Pdf Services Webhooks
@@ -2755,6 +2793,82 @@ common:
   title: ''
   type: DeprecationSchedule
   url: deprecation/adobe-deprecation-policy.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/adobe
+- group: start
+  title: ''
+  type: Portal
+  url: https://developer.adobe.com/photoshop/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.adobe.com/firefly-services/docs/photoshop/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.adobe.com/photoshop/uxp/2022/
+- group: start
+  title: ''
+  type: Portal
+  url: https://developer.adobe.com/developer-console/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.adobe.com/firefly-services/docs/photoshop/api/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.adobe.com/firefly-services/docs/guides/sdks/
+- group: company
+  title: ''
+  type: Website
+  url: https://www.adobe.com/products/photoshop.html
+- group: start
+  title: ''
+  type: Portal
+  url: https://developer.adobe.com/creative-cloud/
+- group: company
+  title: ''
+  type: Website
+  url: https://www.adobe.com/creativecloud.html
+- group: company
+  title: ''
+  type: Blog
+  url: https://medium.com/adobetech
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/Adobe-CEP
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.adobe.com/adobe-status/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/adobe/commerce-upgrade-toolkit
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/adobe/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/adobe/ai-repo-harness-guide
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/adobe/adobe-commerce-partnerships-ai-kit
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/adobe/adobe-retail-partnerships-ai-kit
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/adobe/aio-cli-plugin-ffcpe
 created: '2024-01-01'
 description: Adobe provides APIs and developer resources for its creative, document, and experience cloud platforms. Developers can integrate with PDF services, Creative Cloud, generative AI (Firefly), analytics, e-commerce, e-signatures, and many other Adobe products and services.
 examples:
@@ -3697,13 +3811,13 @@ modified: '2026-11-11'
 name: Adobe
 nav: Providers
 network: true
-overview: 'Adobe publishes 68 API contracts, indexed on the [APIs.io](https://apis.io/) network as 108 APIs, including Acrobat Sign API, Analytics API, Firefly API, and 105 more. Tagged areas include E-Signature, Adobe, Fortune 1000, Analytics, and Creative Cloud.
+overview: 'Adobe publishes 68 API contracts, indexed on the [APIs.io](https://apis.io/) network as 120 APIs, including Acrobat Sign API, Analytics API, Firefly API, and 117 more. Tagged areas include E-Signature, Adobe, Fortune 1000, Analytics, and Creative Cloud.
 
 
   The Adobe catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Adobe''s developer surface includes sandbox, changelog, CLI, authentication, developer portal, documentation, API reference, and 79 more developer resources.'
+  Adobe''s developer surface includes sandbox, changelog, CLI, authentication, developer portal, documentation, API reference, and 98 more developer resources.'
 plans:
 - name: Adobe Plans Pricing
   plan_count: 2
@@ -3724,7 +3838,7 @@ press:
 - date: ''
   title: Adobe (@Adobe) / Posts / X
   url: https://x.com/Adobe
-random_paper: 13
+random_paper: 3
 rate_limits:
 - limit_count: 10
   name: Adobe Rate Limits
@@ -3772,7 +3886,7 @@ scopes:
   summary_line: 25 scopes · authorizationCode/implicit
 score:
   band: exemplar
-  composite: 82.8
+  composite: 83.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -3787,9 +3901,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 73.77
+    base: 74.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 82.76
+    uncapped: 83.39
   coverage:
     artifact_dirs: 52
     catalog_earned: 84.0
@@ -3797,14 +3911,14 @@ score:
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
     access_clarity: 66.0
     contract_governance: 45.5
     contract_quality: 72.8
-    developer_ergonomics: 97.6
+    developer_ergonomics: 97.7
     discoverability: 71.7
-    operational_transparency: 78.6
+    operational_transparency: 83.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -3815,7 +3929,7 @@ score:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 94.9
+      callable: 96.0
       derived: 0
       marker_coverage: 0.0
       total: 104
@@ -3827,8 +3941,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 41.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -3875,6 +3989,19 @@ tags:
 - PDF
 - Work Management
 - Image Generation
+- Artificial Intelligence
+- Image Editing
+- Photoshop
+- Plugins
+- REST API
+- Scripting
+- Cloud
+- Creative
+- Design
+- Documents
+- Photography
+- Software-as-a-Service
+- Video
 use_cases:
 - Automating document workflows with PDF Services API
 - Extracting data from invoices and forms with PDF Extract

@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: served
+    cli: na
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-28'
+  score: 30.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -133,6 +135,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://cryptoexchange.discount/privacy-policy
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://cryptoexchange.discount/.well-known/agent-skills/index.json
 created: '2026-11-04'
 description: Crypto Exchange Discount aggregates the best cryptocurrency exchange promo codes and referral bonuses, offering users up to 20% lifetime fee discounts on major platforms such as Binance, OKX, Kraken, Bybit and more. The site provides curated discount codes, detailed guides, and up-to-date offers for crypto traders seeking savings across multiple exchanges.
 image: https://cryptoexchange.discount/og-image.jpg
@@ -151,8 +157,8 @@ overview: 'Crypto Exchange Discount is listed with 1 API on the [APIs.io](https:
   The Crypto Exchange Discount catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Crypto Exchange Discount''s developer surface includes getting-started guide, API reference, documentation, engineering blog, and 13 more developer resources.'
-random_paper: 8
+  Crypto Exchange Discount''s developer surface includes getting-started guide, API reference, documentation, engineering blog, and 14 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -168,7 +174,7 @@ rules:
   slug: cryptoexchange-discount-rules
 score:
   band: emerging
-  composite: 21.5
+  composite: 22.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -177,9 +183,9 @@ score:
       mean: 20.6
       score: 17.6
       weight: 0.15
-    base: 21.92
+    base: 23.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.47
+    uncapped: 22.57
   coverage:
     artifact_dirs: 13
     catalog_earned: 41.5
@@ -187,12 +193,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 17.0
     contract_governance: 31.8
     contract_quality: 0.0
-    developer_ergonomics: 31.0
+    developer_ergonomics: 36.5
     discoverability: 85.0
     operational_transparency: 0.0
   needs_work:
@@ -218,8 +224,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

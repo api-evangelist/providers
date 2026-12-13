@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,10 +42,65 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://tsuyoshikashiwazaki.jp/sitepolicy/
+- group: agent
+  href: https://artifacts.apis.io/tsuyoshikashiwazaki-jp/llms/tsuyoshikashiwazaki-jp-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/tsuyoshikashiwazaki-jp-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/tsuyoshikashiwazaki-jp/well-known/tsuyoshikashiwazaki-jp-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/tsuyoshikashiwazaki-jp-www-security.txt
+- group: auth
+  href: https://artifacts.apis.io/tsuyoshikashiwazaki-jp/well-known/tsuyoshikashiwazaki-jp-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/tsuyoshikashiwazaki-jp-security.txt
+- group: auth
+  href: https://artifacts.apis.io/tsuyoshikashiwazaki-jp/well-known/tsuyoshikashiwazaki-jp-api-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/tsuyoshikashiwazaki-jp-api-security.txt
+- group: agent
+  href: https://artifacts.apis.io/tsuyoshikashiwazaki-jp/well-known/tsuyoshikashiwazaki-jp-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/tsuyoshikashiwazaki-jp-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/tsuyoshikashiwazaki-jp/hosts/tsuyoshikashiwazaki-jp-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tsuyoshikashiwazaki-jp-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/tsuyoshikashiwazaki-jp/vendors/tsuyoshikashiwazaki-jp-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/tsuyoshikashiwazaki-jp-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.tsuyoshikashiwazaki.jp/privacypolicy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.tsuyoshikashiwazaki.jp/news/
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.tsuyoshikashiwazaki.jp/blog/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/TsuyoshiKashiwazaki
 - group: auth
   href: https://artifacts.apis.io/tsuyoshikashiwazaki-jp/security/tsuyoshikashiwazaki-jp-vulnerability-disclosure.yml
   title: ''
@@ -58,67 +115,85 @@ common:
   title: ''
   type: Website
   url: https://tsuyoshikashiwazaki.jp/
+coverage:
+  checked: '2026-11-27'
+  detail: API spec endpoints returned HTTP 526 errors, no machine‑readable OpenAPI/AsyncAPI/GraphQL contracts were found.
+  evidence:
+  - status: 526
+    url: https://api.tsuyoshikashiwazaki.jp/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-11-27'
-description: 'tsuyoshikashiwazaki-jp is a company surfaced via the API Evangelist harvest backlog (source: mcp-registry) and added to the network as a stub for full-pipeline profiling.'
+description: SEO対策研究室は、柏崎剛が運営する日本のSEO・マーケティング専門サイトです。27年のWebプログラミング経験を活かし、SEO対策、MEO、コンテンツ生成ツール、無料システムツール、コンサルティングサービスを提供しています。株式会社コンテンシャルの代表取締役でもあり、複数の法人でSEO顧問を務め、特許取得やAI連携サービスも展開しています。
+image: https://www.tsuyoshikashiwazaki.jp/wp-content/uploads/2025/07/20250708-084531-c4b6c357.png
 layout: provider
 modified: '2026-11-27'
-name: tsuyoshikashiwazaki-jp
+name: SEO対策研究室
 nav: Providers
 network: true
-overview: tsuyoshikashiwazaki-jp is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 2
+overview: 'SEO対策研究室 is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include SEO, MEO, and UX/UI.
+
+
+  SEO対策研究室''s developer surface includes engineering blog and 14 more developer resources.'
+random_paper: 18
 score:
   band: minimal
-  composite: 4.1
+  composite: 9.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.49
+      contribution: 0.09
       facet: regulatory
       mean: 15.1
-      score: 11.8
+      score: 15.7
       weight: 0.15
-    base: 4.63
+    base: 9.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 4.13
+    uncapped: 9.11
   coverage:
-    artifact_dirs: 3
-    catalog_earned: 15.0
+    artifact_dirs: 9
+    catalog_earned: 17.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 98.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 33.9
-    operational_transparency: 9.5
-  provenance: null
+    developer_ergonomics: 2.3
+    discoverability: 50.0
+    operational_transparency: 14.3
+  previous_composite: 9.1
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 15.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: tsuyoshikashiwazaki-jp Domain Security
+  name: SEO対策研究室 Domain Security
   slug: tsuyoshikashiwazaki-jp-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: tsuyoshikashiwazaki-jp Vulnerability Disclosure
+  name: SEO対策研究室 Vulnerability Disclosure
   slug: tsuyoshikashiwazaki-jp-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: tsuyoshikashiwazaki-jp
 tags:
-- Company
+- SEO
+- MEO
+- UX/UI
 website: https://tsuyoshikashiwazaki.jp/
 ---

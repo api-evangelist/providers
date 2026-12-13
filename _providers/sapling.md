@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Free · Self-serve signup
+  label: Free trial · Self-serve signup
   onboarding: self-serve
-  pricing: free
+  pricing: free-trial
   public: false
   source:
   - plans
@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 47.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 100
   human_in_the_loop: 2
@@ -62,40 +64,191 @@ apis:
   baseurl_source: declared
   description: API key status, usage and quota reporting.
   name: Sapling Account API
+  phrasing_intents:
+  - id: sapling_account_status
+    intent: Check whether my API key is billable
+    question: Is my API key blocked from making billable calls?
+  - id: sapling_account_status_post
+    intent: Check a key sent in a JSON body
+    question: Can I send my API key in the body instead of the header?
+  - id: sapling_api_endpoint_usage
+    intent: Report characters per endpoint over time
+    question: How many characters have I used on each endpoint this month?
+  - id: sapling_api_quota_usage
+    intent: Summarize quota and usage
+    question: How close am I to my quota?
+  - id: sapling_api_usage
+    intent: Report characters and cost over time
+    question: What is my total character usage and cost this month?
+  - id: sapling_api_user_activity
+    intent: Report suggestion edits and active users
+    question: How many edits did users accept or ignore?
+  phrasing_ops: 6
   slug: sapling-account-api
 - baseURL: https://api.sapling.ai
   baseurl_source: declared
   description: Tone, sentiment, readability, quality, SEO, classification, extraction, style-guide compliance, and inclusive language.
   name: Sapling Analysis API
+  phrasing_intents:
+  - id: sapling_classify
+    intent: Classify text into custom labels
+    question: How do I label a customer email as positive, negative or neutral without training data?
+  - id: sapling_extract
+    intent: Extract structured fields from text
+    question: Can I pull invoice numbers and amounts out of an unstructured text?
+  - id: sapling_extract_file
+    intent: Extract fields from an uploaded document
+    question: How do I extract fields from a PDF or Word document I upload?
+  - id: sapling_inclusive
+    intent: Check text for inclusive language
+    question: Does this text use gendered or ableist language?
+  - id: sapling_quality
+    intent: Score writing quality
+    question: How well is a piece of writing written, from 1 to 5?
+  - id: sapling_sentiment
+    intent: Classify sentiment of text
+    question: Is this customer review positive, neutral or negative?
+  - id: sapling_seo
+    intent: Analyze text for SEO and generate metadata
+    question: How can I get title and meta description suggestions for an article?
+  - id: sapling_readability_statistics
+    intent: Compute readability statistics
+    question: What grade level and reading time does this text have?
+  phrasing_ops: 14
   slug: sapling-analysis-api
 - baseURL: https://api.sapling.ai
   baseurl_source: declared
   description: AI-content, language, PII, named-entity, and unsafe-content detection.
   name: Sapling Detection API
+  phrasing_intents:
+  - id: sapling_ai_detect
+    intent: Score text for AI generation
+    question: How likely is this text to have been written by AI?
+  - id: sapling_aidetect_docx
+    intent: Detect AI in a Word document
+    question: Can I upload a .docx file and detect AI-generated text in it?
+  - id: sapling_aidetect_file
+    intent: Detect AI text in an uploaded document
+    question: How do I check whether the text in a document I uploaded was AI-generated?
+  - id: sapling_detect_language
+    intent: Detect the language of text
+    question: What language is this text written in?
+  - id: sapling_ner
+    intent: Find named entities in text
+    question: Who are the people, organizations and locations mentioned in a text?
+  - id: sapling_aidetect_pdf
+    intent: Detect AI-generated text in a PDF
+    question: Can I check whether a PDF I have was written by AI?
+  - id: sapling_detect_pii
+    intent: Detect and redact personally identifiable information
+    question: Where are emails, phone numbers and credit card numbers in my text?
+  - id: sapling_profanity
+    intent: Flag profanity in text
+    question: Which words in this text are profane?
+  phrasing_ops: 10
   slug: sapling-detection-api
 - baseURL: https://api.sapling.ai
   baseurl_source: declared
   description: PDF/Word text extraction and text chunking.
   name: Sapling Files API
+  phrasing_intents:
+  - id: sapling_chunk_html
+    intent: Split HTML into chunks
+    question: How do I split an HTML page into chunks for embedding?
+  - id: sapling_chunk_text
+    intent: Split plain text into overlapping chunks
+    question: How do I break a long plain-text document into overlapping chunks under a character limit?
+  - id: sapling_docx_to_text
+    intent: Extract text from a Word document
+    question: How do I turn a Word document into plain text?
+  - id: sapling_pdf_to_text
+    intent: Extract text from a PDF
+    question: How do I pull clean text out of a PDF, fixing line breaks and hyphens?
+  phrasing_ops: 4
   slug: sapling-files-api
 - baseURL: https://api.sapling.ai
   baseurl_source: declared
   description: Text rewriting, summarization, translation, and completion.
   name: Sapling Generation API
+  phrasing_intents:
+  - id: sapling_autocomplete
+    intent: Predict the next words of a sentence
+    question: How do I autocomplete a sentence a user is typing?
+  - id: sapling_accept_completion
+    intent: Record that a suggested completion was accepted
+    question: How do I tell the autocomplete tool that the user accepted a suggestion?
+  - id: sapling_summarize_file
+    intent: Summarize an uploaded document
+    question: How do I summarize a PDF or Word document I upload?
+  - id: sapling_paraphrase
+    intent: Rewrite text with a transformation (deprecated)
+    question: Can I paraphrase text with the older paraphrase endpoint?
+  - id: sapling_rephrase
+    intent: Rephrase text into alternative phrasings
+    question: How do I get several rewordings of a sentence?
+  - id: sapling_sentence_split
+    intent: Break run-on sentences into shorter ones
+    question: How do I fix a long run-on sentence?
+  - id: sapling_simplify
+    intent: Rewrite text in plain language
+    question: How do I make a text easier to read at a grade-school level?
+  - id: sapling_summarize
+    intent: Summarize a long text or email thread
+    question: How do I get a concise summary of a long web page or email thread?
+  phrasing_ops: 9
   slug: sapling-generation-api
 - baseURL: https://api.sapling.ai
   baseurl_source: declared
   description: Grammar and spelling correction.
   name: Sapling Proofreading API
+  phrasing_intents:
+  - id: sapling_list_custom_filters
+    intent: List my custom filters
+    question: Which suggestions am I suppressing with my custom filters?
+  - id: sapling_add_custom_filter
+    intent: Suppress a suggestion
+    question: How do I stop a suggestion from changing one word into another?
+  - id: sapling_delete_custom_filter
+    intent: Delete a custom filter
+    question: How do I remove a suggestion suppression filter?
+  - id: sapling_list_custom_mappings
+    intent: List my custom mappings
+    question: Which custom word mappings have I defined?
+  - id: sapling_add_custom_mapping
+    intent: Add a custom word mapping
+    question: How do I suggest a replacement whenever a word appears?
+  - id: sapling_delete_custom_mapping
+    intent: Delete a custom mapping
+    question: How do I remove a custom word mapping?
+  - id: sapling_list_dictionary
+    intent: List my custom dictionary words
+    question: Which words are in my custom dictionary?
+  - id: sapling_add_dictionary_entry
+    intent: Add a word to the custom dictionary
+    question: How do I make the grammar checker accept a word as correct?
+  phrasing_ops: 13
   slug: sapling-proofreading-api
 - baseURL: https://api.sapling.ai
   baseurl_source: declared
   conformant_ops: 2
   description: Health and version probes (no API key).
   name: Sapling Service API
+  phrasing_intents:
+  - id: sapling_liveness
+    intent: Check that the API process is up
+    question: Is the Sapling API process running right now?
+  - id: sapling_version
+    intent: Get the server version
+    question: Which release and build is the API server on?
+  phrasing_ops: 2
   slug: sapling-service-api
-artifact_total: 19
+artifact_total: 18
 common:
+- group: other
+  href: https://artifacts.apis.io/sapling/capabilities/sapling-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/sapling-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/sapling/well-known/sapling-sapling-security.txt
   title: ''
@@ -299,6 +452,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/sapling-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://sapling.ai/.well-known/agent-skills/index.json
 created: '2026-10-29'
 description: Sapling provides a language model API toolkit and copilot for enterprise tasks, offering APIs and SDKs for grammar and spell checking, autocomplete, AI detection, paraphrasing, sentiment analysis, and more. The platform enables developers to integrate real‑time writing assistance and AI‑powered content generation into their applications, with customizable models, self‑hosting options, and extensive documentation for enterprise use cases.
 finops:
@@ -326,7 +483,7 @@ overview: 'Sapling publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Sapling catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Sapling''s developer surface includes authentication, changelog, documentation, API reference, support, engineering blog, pricing, and 37 more developer resources.'
+  Sapling''s developer surface includes authentication, changelog, documentation, API reference, support, engineering blog, pricing, and 39 more developer resources.'
 plans:
 - name: Sapling Plans Pricing
   plan_count: 1
@@ -349,21 +506,16 @@ rules:
     info: 1
     warn: 6
   slug: sapling-rules
-scopes:
-- name: Sapling Scopes
-  scope_count: 0
-  slug: sapling-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 75.3
+  composite: 73.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.58
+      contribution: 2.22
       facet: regulatory
       mean: 17.9
-      score: 41.8
+      score: 32.7
       weight: 0.15
     - against: peer mean
       contribution: 6.51
@@ -371,22 +523,22 @@ score:
       mean: 7.06
       score: 72.2
       weight: 0.1
-    base: 65.23
+    base: 64.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.33
+    uncapped: 73.67
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 58.8
     catalog_earned_first_party: 16.0
     catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 85.1
     contract_governance: 35.6
     contract_quality: 62.7
-    developer_ergonomics: 63.6
+    developer_ergonomics: 62.1
     discoverability: 75.0
     operational_transparency: 61.9
   needs_work:
@@ -411,9 +563,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 41.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 32.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

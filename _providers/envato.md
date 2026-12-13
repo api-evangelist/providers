@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,8 +34,9 @@ agent_readiness:
     mcp_server: verified
     mcp_tool_quality: quarter
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.1
-  scored_at: '2026-11-28'
+  score: 45.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -61,13 +63,115 @@ apis:
   baseurl_source: declared
   description: The Market API from Envato — 36 operation(s) for market.
   name: Envato Market API
+  phrasing_intents:
+  - id: getNumberOfFiles
+    intent: Count files per category on a site
+    question: How many files are in each category on a particular site?
+  - id: getTotalUsers
+    intent: Count total users on Envato Market
+    question: How many users are subscribed to Envato Market?
+  - id: getTotalItems
+    intent: Count total items on Envato Market
+    question: How many items are available on Envato Market?
+  - id: getItemPrices
+    intent: Get license prices for an item
+    question: What licenses and prices are available for an item?
+  - id: getUser
+    intent: Get a user's profile and stats
+    question: What are the country, sales and followers of a user?
+  - id: getUserItemsBySite
+    intent: Count a user's items per site
+    question: How many items has a user sold on each site?
+  - id: getPopular
+    intent: List popular files on a site
+    question: Which files are trending on a site?
+  - id: getCategories
+    intent: List a site's categories
+    question: What categories does a site have?
+  phrasing_ops: 36
   slug: envato-market-api
 - baseURL: https://api.envato.com
   baseurl_source: declared
   description: The search API from Envato — 3 operation(s) for search.
   name: Envato Search API
+  phrasing_intents:
+  - id: getSearchMoreLikeThis
+    intent: Find items similar to one
+    question: What else is like a particular item on Envato?
+  - id: getSearchComment
+    intent: Search comments on an item
+    question: What do customers say about a particular item?
+  - id: getSearchItem
+    intent: Search items across Envato sites
+    question: How do I search for a theme or plugin on Envato?
+  phrasing_ops: 3
   slug: envato-search-api
-artifact_total: 31
+- baseURL: https://api.envato.com
+  baseurl_source: declared
+  description: The Author API from Envato, for author.
+  name: Envato Author API
+  phrasing_intents:
+  - id: getEarningsAndSalesByMonth
+    intent: Get my earnings and sales per month
+    question: How much have I earned and sold each month as an author?
+  - id: getTotalDeposits
+    intent: Get my total deposits
+    question: How much money have I been paid out in total?
+  phrasing_ops: 2
+  slug: envato-author-api
+- baseURL: https://api.envato.com
+  baseurl_source: declared
+  description: The Catalog API from Envato, for catalog.
+  name: Envato Catalog API
+  phrasing_intents:
+  - id: getPopularItems
+    intent: List popular items on a site
+    question: Which items are trending on ThemeForest right now?
+  - id: getNewFiles
+    intent: List newest files in a category
+    question: What are the newest files uploaded to a category?
+  phrasing_ops: 2
+  slug: envato-catalog-api
+- baseURL: https://api.envato.com
+  baseurl_source: declared
+  description: The Downloads API from Envato, for downloads.
+  name: Envato Downloads API
+  phrasing_intents:
+  - id: getBuyerDownload
+    intent: Generate a download link for a purchased item
+    question: How do I get a download link for an item I already bought?
+  phrasing_ops: 1
+  slug: envato-downloads-api
+- baseURL: https://api.envato.com
+  baseurl_source: declared
+  description: The Items API from Envato, for items.
+  name: Envato Items API
+  phrasing_intents:
+  - id: getItemById
+    intent: Get a catalog item by ID
+    question: How do I look up a ThemeForest or CodeCanyon item by its ID?
+  phrasing_ops: 1
+  slug: envato-items-api
+- baseURL: https://api.envato.com
+  baseurl_source: declared
+  description: The User API from Envato, for user.
+  name: Envato User API
+  phrasing_intents:
+  - id: listPurchases
+    intent: List my purchases across all sites
+    question: Which items have I bought across ThemeForest, CodeCanyon and the other Envato sites?
+  - id: getUserAccount
+    intent: Get my buyer account details
+    question: What account details are stored for me as a buyer?
+  - id: getUserProfile
+    intent: Get a public user profile
+    question: How do I look up a public profile by username?
+  - id: getUserItemsBySite
+    intent: Count a user's items per site
+    question: How many items has a user uploaded on each site?
+  phrasing_ops: 4
+  slug: envato-user-api
+artifact_total: 36
 collections:
 - collection_type: open
   name: Envato Market Author API
@@ -399,7 +503,7 @@ modified: '2026-10-21'
 name: Envato
 nav: Providers
 network: true
-overview: 'Envato publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Market API, Search API, and 1 more. Tagged areas include Stock Media, Marketplace, Themes, Audio, and Video.
+overview: 'Envato publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Market API, Search API, Author API, and 5 more. Tagged areas include Stock Media, Marketplace, Themes, Audio, and Video.
 
 
   The Envato catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -410,7 +514,7 @@ plans:
 - name: Envato Plans Pricing
   plan_count: 4
   slug: envato-plans-pricing
-random_paper: 3
+random_paper: 9
 rate_limits:
 - limit_count: 1
   name: Envato Rate Limits
@@ -435,7 +539,7 @@ scopes:
   summary_line: 18 scopes · implicit
 score:
   band: strong
-  composite: 65.1
+  composite: 64.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -450,9 +554,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.05
+    base: 61.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.11
+    uncapped: 64.89
   coverage:
     artifact_dirs: 41
     catalog_earned: 85.8
@@ -460,12 +564,12 @@ score:
     catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -0.2
   facets:
     access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 52.6
-    developer_ergonomics: 66.1
+    contract_quality: 53.0
+    developer_ergonomics: 64.5
     discoverability: 80.0
     operational_transparency: 52.4
   jurisdiction:
@@ -475,7 +579,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 63.8
+  previous_composite: 65.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -492,8 +596,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

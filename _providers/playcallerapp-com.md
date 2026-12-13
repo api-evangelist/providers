@@ -1,18 +1,15 @@
 ---
 access_model:
   confidence: low
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Open access
-  onboarding: open
+  label: Freemium
+  onboarding: unknown
   pricing: freemium
-  public: true
+  public: false
   source:
   - plans
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-ready
   dimensions:
@@ -21,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.playcallerapp.com
@@ -124,6 +123,11 @@ apis:
   slug: playcallerapp-com-ufc-api
 artifact_total: 19
 common:
+- group: other
+  href: https://artifacts.apis.io/playcallerapp-com/capabilities/playcallerapp-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/playcallerapp-com-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/playcallerapp-com/plans/playcallerapp-com-plans-pricing.yml
   title: ''
@@ -266,15 +270,15 @@ network: true
 overview: 'PlayCaller publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Account API, CFB API, F1 API, and 12 more. Tagged areas include Sports, Fantasy, Data, and Artificial Intelligence.
 
 
-  PlayCaller''s developer surface includes changelog, support, pricing, documentation, engineering blog, API reference, and 22 more developer resources.'
+  PlayCaller''s developer surface includes changelog, support, pricing, documentation, engineering blog, API reference, and 23 more developer resources.'
 plans:
 - name: PlayCaller Plans Pricing
   plan_count: 3
   slug: playcallerapp-com-plans-pricing
-random_paper: 8
+random_paper: 14
 score:
   band: developing
-  composite: 47.3
+  composite: 46.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -289,21 +293,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.51
+    base: 46.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.27
+    uncapped: 46.15
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -1.1
   facets:
     access_clarity: 61.7
     contract_governance: 0.0
     contract_quality: 57.8
-    developer_ergonomics: 40.5
+    developer_ergonomics: 34.9
     discoverability: 76.7
     operational_transparency: 38.1
   needs_work:
@@ -312,6 +317,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 47.3
   provenance:
     contracts:
       callable: 100.0
@@ -325,8 +331,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

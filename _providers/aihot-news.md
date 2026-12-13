@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.6
-  scored_at: '2026-11-28'
+  score: 38.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -92,6 +94,11 @@ apis:
   slug: aihot-news-weeklies-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/aihot-news/capabilities/aihot-news-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/aihot-news-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/aihot-news/agentic-access/aihot-news-agentic-access.yml
   title: ''
@@ -212,6 +219,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/aihot-news-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://aihot.news/.well-known/skills/index.json
 created: '2026-11-01'
 description: AIHOT aggregates AI industry news, providing daily curated newsletters and real-time updates from over 900 sources. The platform offers free, read‑only access to its API, RSS feeds, and MCP endpoints without requiring registration or API keys. It supports non‑commercial, nonprofit, and internal organizational use, while commercial usage requires prior authorization. Operated by Beijing Xushi Kongji Cultural Technology Co., Ltd., AIHOT aims to deliver timely AI insights while respecting source copyrights and user privacy.
 image: https://aihot.news/og/site.png
@@ -231,8 +242,8 @@ overview: 'AIHOT publishes 1 API contract, indexed on the [APIs.io](https://apis
   The AIHOT catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AIHOT''s developer surface includes changelog, API reference, and 23 more developer resources.'
-random_paper: 9
+  AIHOT''s developer surface includes changelog, API reference, and 25 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -248,7 +259,7 @@ rules:
   slug: aihot-news-rules
 score:
   band: developing
-  composite: 43.1
+  composite: 44.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -257,22 +268,22 @@ score:
       mean: 15.1
       score: 24.5
       weight: 0.15
-    base: 41.7
+    base: 42.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.11
+    uncapped: 44.35
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 43.8
     catalog_earned_first_party: 0.0
     catalog_gap: 56.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 65.2
     contract_governance: 22.0
     contract_quality: 59.6
-    developer_ergonomics: 7.1
+    developer_ergonomics: 13.3
     discoverability: 66.1
     operational_transparency: 23.8
   previous_composite: 43.1
@@ -291,13 +302,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/aihot-news/aihot-news-2026-12-08T092144.png
 security:
 - kind: domain-security
   name: AIHOT Domain Security

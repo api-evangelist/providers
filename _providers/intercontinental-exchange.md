@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-28'
+  score: 20.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -285,7 +287,7 @@ press:
 - date: ''
   title: National Housing Conference and ICE host industry ...
   url: https://nhc.org/press-release/national-housing-conference-and-ice-host-industry-leaders-and-experts-to-explore-technologys-transformative-impact-on-housing-finance/
-random_paper: 9
+random_paper: 5
 rate_limits:
 - limit_count: 1
   name: Intercontinental Exchange Rate Limits
@@ -305,7 +307,7 @@ rules:
   slug: intercontinental-exchange-rules
 score:
   band: developing
-  composite: 45.9
+  composite: 45.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -314,9 +316,9 @@ score:
       mean: 20.6
       score: 27.8
       weight: 0.15
-    base: 44.84
+    base: 44.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.92
+    uncapped: 45.7
   coverage:
     artifact_dirs: 39
     catalog_earned: 45.5
@@ -324,12 +326,12 @@ score:
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 50.7
-    developer_ergonomics: 48.2
+    developer_ergonomics: 47.1
     discoverability: 66.1
     operational_transparency: 23.8
   previous_composite: 45.9
@@ -353,8 +355,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 27.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

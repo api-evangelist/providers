@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-28'
+  score: 34.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -66,6 +68,11 @@ apis:
   slug: asia-pulse-com-meta-api
 artifact_total: 8
 common:
+- group: other
+  href: https://artifacts.apis.io/asia-pulse-com/capabilities/asia-pulse-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/asia-pulse-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/asia-pulse-com/agentic-access/asia-pulse-com-agentic-access.yml
   title: ''
@@ -152,7 +159,7 @@ overview: 'Asia Pulse publishes 1 API contract, indexed on the [APIs.io](https:/
 
 
   The Asia Pulse catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 24
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -177,11 +184,11 @@ score:
       mean: 15.1
       score: 15.5
       weight: 0.15
-    base: 26.55
+    base: 26.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.61
+    uncapped: 26.59
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
@@ -192,7 +199,7 @@ score:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 52.0
-    developer_ergonomics: 6.4
+    developer_ergonomics: 6.3
     discoverability: 83.9
     operational_transparency: 9.5
   needs_work:
@@ -218,13 +225,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/asia-pulse-com/asia-pulse-com-2026-12-08T192933.png
 security:
 - kind: domain-security
   name: Asia Pulse Domain Security

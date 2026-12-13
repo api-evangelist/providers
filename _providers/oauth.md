@@ -4,6 +4,6 @@ layout: provider
 name: oauth
 nav: Providers
 network: true
-random_paper: 25
+random_paper: 13
 slug: oauth
 ---

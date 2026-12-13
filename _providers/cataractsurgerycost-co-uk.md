@@ -32,6 +32,11 @@ apis:
   slug: cataractsurgerycost-co-uk-mcp-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/cataractsurgerycost-co-uk/capabilities/cataractsurgerycost-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cataractsurgerycost-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cataractsurgerycost-co-uk/agentic-access/cataractsurgerycost-co-uk-agentic-access.yml
   title: ''
@@ -161,8 +166,8 @@ overview: 'Cataract Surgery Cost publishes 1 API contract, indexed on the [APIs.
   The Cataract Surgery Cost catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cataract Surgery Cost''s developer surface includes authentication and 22 more developer resources.'
-random_paper: 11
+  Cataract Surgery Cost''s developer surface includes authentication and 23 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 89

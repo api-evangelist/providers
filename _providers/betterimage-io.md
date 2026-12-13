@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API for BetterImage.io social card generator
@@ -55,7 +57,7 @@ apis:
 - description: 'BetterImage.io API as documented publicly: 3 operations. Contract generated from the documentation by API Evangelist (2026-11-02); not the provider''s own document.'
   name: BetterImage.io API
   slug: betterimage-io-api
-artifact_total: 12
+artifact_total: 11
 common:
 - group: commercial
   href: https://artifacts.apis.io/betterimage-io/plans/betterimage-io-plans-pricing.yml
@@ -209,7 +211,7 @@ plans:
 - name: BetterImage.io Plans Pricing
   plan_count: 2
   slug: betterimage-io-plans-pricing
-random_paper: 18
+random_paper: 22
 rate_limits:
 - limit_count: 4
   name: BetterImage.io Rate Limits
@@ -227,25 +229,20 @@ rules:
     info: 1
     warn: 1
   slug: betterimage-io-rules
-scopes:
-- name: BetterImage.io Scopes
-  scope_count: 0
-  slug: betterimage-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 34.8
+  composite: 33.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.58
+      contribution: 0.11
       facet: regulatory
       mean: 17.9
-      score: 28.4
+      score: 18.6
       weight: 0.15
-    base: 33.25
+    base: 33.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.82
+    uncapped: 33.33
   coverage:
     artifact_dirs: 33
     catalog_earned: 69.8
@@ -253,12 +250,12 @@ score:
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
     access_clarity: 59.6
     contract_governance: 22.0
     contract_quality: 24.6
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 55.4
     operational_transparency: 42.9
   needs_work:
@@ -281,9 +278,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

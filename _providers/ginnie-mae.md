@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-28'
+  score: 29.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Ginnie Mae's security- and loan-level disclosure for its mortgage-backed securities — daily, weekly, monthly and factor files covering single-family MBS, HMBS, Multifamily, REMIC and Platinum, plus th
@@ -258,7 +260,7 @@ plans:
 - name: Ginnie Mae Plans Pricing
   plan_count: 0
   slug: ginnie-mae-plans-pricing
-random_paper: 24
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Ginnie Mae Rate Limits
@@ -278,7 +280,7 @@ rules:
   slug: ginnie-mae-rules
 score:
   band: thin
-  composite: 34.6
+  composite: 34.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -287,9 +289,9 @@ score:
       mean: 13.3
       score: 22.5
       weight: 0.15
-    base: 33.18
+    base: 33.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.56
+    uncapped: 34.42
   coverage:
     artifact_dirs: 27
     catalog_earned: 41.5
@@ -297,12 +299,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 8.5
     contract_governance: 31.8
     contract_quality: 55.2
-    developer_ergonomics: 32.7
+    developer_ergonomics: 32.0
     discoverability: 73.2
     operational_transparency: 0.0
   jurisdiction:
@@ -326,8 +328,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

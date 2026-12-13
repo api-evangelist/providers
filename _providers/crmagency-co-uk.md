@@ -31,6 +31,11 @@ apis:
   slug: crmagency-co-uk-mcp-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/crmagency-co-uk/capabilities/crmagency-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/crmagency-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/crmagency-co-uk/agentic-access/crmagency-co-uk-agentic-access.yml
   title: ''
@@ -148,7 +153,7 @@ overview: 'CRM Agency publishes 1 API contract, indexed on the [APIs.io](https:/
   The CRM Agency catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CRM Agency''s developer surface includes authentication, documentation, and 19 more developer resources.'
+  CRM Agency''s developer surface includes authentication, documentation, and 20 more developer resources.'
 random_paper: 21
 rules:
 - authorship: generated

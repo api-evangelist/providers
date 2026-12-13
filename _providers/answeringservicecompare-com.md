@@ -25,7 +25,7 @@ apis:
 - description: Answering Service Compare API provides comparison data via MCP tools.
   name: Answering Service Compare API
   slug: answeringservicecompare-api
-artifact_total: 10
+artifact_total: 9
 common:
 - group: agent
   href: https://artifacts.apis.io/answeringservicecompare-com/agentic-access/answeringservicecompare-com-agentic-access.yml
@@ -158,7 +158,7 @@ plans:
 - name: Answering Service Compare Plans Pricing
   plan_count: 0
   slug: answeringservicecompare-com-plans-pricing
-random_paper: 0
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -172,11 +172,7 @@ rules:
     info: 1
     warn: 1
   slug: answeringservicecompare-com-rules
-scopes:
-- name: Answering Service Compare Scopes
-  scope_count: 0
-  slug: answeringservicecompare-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+screenshot: https://apis.io/screenshots/answeringservicecompare-com/answeringservicecompare-com-2026-12-08T192317.png
 security:
 - kind: authentication
   name: Answering Service Compare Authentication

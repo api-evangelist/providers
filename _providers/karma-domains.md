@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 51.5
-  scored_at: '2026-11-28'
+  score: 50.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -57,21 +59,119 @@ apis:
   baseurl_source: declared
   description: The domains API from Karma.Domains — 12 operation(s) for domains.
   name: Karma.Domains Domains API
+  phrasing_intents:
+  - id: check_domain_expiry_v1_domains_checker_expiry_get
+    intent: Check if a domain is free to register
+    question: Is this domain still available for registration right now?
+  - id: get_domain_karma_metric_v1_domains_checker_karma_metric_get
+    intent: Get a domain's Karma Metric
+    question: What is the Karma Metric score for a domain?
+  - id: domain_authority_checker_v1_domains_checker_domain_authority_get
+    intent: Get live Domain Authority metrics
+    question: What is the live Domain Authority for a domain?
+  - id: domain_age_checker_v1_domains_checker_domain_age_get
+    intent: Get a domain's Wayback archive age
+    question: When was this domain first and last archived?
+  - id: domain_expiry_checker_v1_domains_checker_registration_expiry_get
+    intent: Get a domain's registration expiry
+    question: When does this domain's registration actually expire?
+  - id: backlink_checker_v1_domains_checker_backlinks_get
+    intent: Get live backlink summary for a domain
+    question: How many backlinks does this domain have?
+  - id: anchor_text_checker_v1_domains_checker_anchors_get
+    intent: Get anchor text for a domain's backlinks
+    question: What anchor text do backlinks to this domain use?
+  - id: website_page_counter_v1_domains_checker_pages_get
+    intent: Count a site's sitemap pages
+    question: How many unique pages does this website have?
+  phrasing_ops: 12
   slug: karma-domains-domains-api
 - baseURL: https://api.karma.domains
   baseurl_source: declared
   description: The reports API from Karma.Domains — 10 operation(s) for reports.
   name: Karma.Domains Reports API
+  phrasing_intents:
+  - id: search_bases_reports_v1_reports_search_post
+    intent: Search expired, auction and backorder domains
+    question: How do I find expired domains with a certain number of backlinks?
+  - id: list_favorite_reports_v1_reports_favorites_get
+    intent: List my favorite domain reports
+    question: Which of my favorite reports are for expired domains?
+  - id: add_favorite_report_v1_reports_favorites_post
+    intent: Add a report to my favorites
+    question: How do I save a domain report as a favorite?
+  - id: remove_favorite_report_v1_reports_favorites_delete
+    intent: Remove a report from my favorites
+    question: How do I unfavorite a domain report I saved?
+  - id: list_report_annotation_tags_v1_reports_annotations_tags_get
+    intent: List my report annotation tags
+    question: What annotation tags have I used on my reports?
+  - id: get_report_annotation_v1_reports_annotations_get
+    intent: Get a report's note and tags
+    question: What note and tags exist for a particular domain report?
+  - id: set_report_annotation_v1_reports_annotations_put
+    intent: Set or clear a report's note and tags
+    question: How do I add a note to a domain report?
+  - id: delete_report_annotation_v1_reports_annotations_delete
+    intent: Delete a report's annotation
+    question: How do I remove the note and tags from a report?
+  phrasing_ops: 14
   slug: karma-domains-reports-api
 - baseURL: https://api.karma.domains
   baseurl_source: declared
   description: The user API from Karma.Domains — 3 operation(s) for user.
   name: Karma.Domains User API
+  phrasing_intents:
+  - id: list_user_saved_filters_v1_user_saved_filters_get
+    intent: List my saved search filters
+    question: Which saved filters have I set up for domain searches?
+  - id: create_user_saved_filter_v1_user_saved_filters_post
+    intent: Save a new search filter
+    question: How do I save a domain search so I can run it again later?
+  - id: get_user_saved_filter_v1_user_saved_filters__filter_id__get
+    intent: Get one saved filter
+    question: What filter settings does a particular saved filter use?
+  - id: patch_user_saved_filter_v1_user_saved_filters__filter_id__patch
+    intent: Update a saved filter
+    question: Can I rename a saved filter or change its settings?
+  - id: delete_user_saved_filter_v1_user_saved_filters__filter_id__delete
+    intent: Delete a saved filter
+    question: How do I remove a saved filter I no longer use?
+  - id: get_current_user_profile_v1_user_get
+    intent: Get my user profile and credits
+    question: How many search credits do I have left?
+  phrasing_ops: 6
   slug: karma-domains-user-api
 - baseURL: https://api.karma.domains
   baseurl_source: declared
   description: The webhooks API from Karma.Domains — 5 operation(s) for webhooks.
   name: Karma.Domains Webhooks API
+  phrasing_intents:
+  - id: list_webhooks_v1_webhooks__get
+    intent: List my webhook subscriptions
+    question: Which webhooks have I subscribed to for domain reports?
+  - id: create_webhook_v1_webhooks__post
+    intent: Subscribe a webhook to domain events
+    question: How do I get notified when a domain report starts matching my filter?
+  - id: get_webhook_v1_webhooks__subscription_id__get
+    intent: Get one webhook subscription
+    question: What events and status does a specific webhook have?
+  - id: patch_webhook_v1_webhooks__subscription_id__patch
+    intent: Update a webhook subscription
+    question: Can I pause a webhook without deleting it?
+  - id: delete_webhook_v1_webhooks__subscription_id__delete
+    intent: Delete a webhook subscription
+    question: How do I stop a webhook from receiving deliveries?
+  - id: rotate_webhook_secret_v1_webhooks__subscription_id__secret_post
+    intent: Rotate a webhook's signing secret
+    question: How do I rotate the signing secret on a webhook?
+  - id: ping_webhook_v1_webhooks__subscription_id__ping_post
+    intent: Send a test ping to a webhook
+    question: Can I test that my webhook URL is receiving events?
+  - id: webhook_deliveries_v1_webhooks__subscription_id__deliveries_get
+    intent: List recent webhook deliveries
+    question: Did my webhook receive recent deliveries?
+  phrasing_ops: 8
   slug: karma-domains-webhooks-api
 artifact_total: 21
 asyncapis:
@@ -248,6 +348,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/karma-domains-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/karma-domains/expired-domains-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://karma.domains/.well-known/agent-skills/index.json
 created: '2026-10-06'
 description: Karma.Domains provides a public REST API delivering comprehensive domain intelligence for expired and auctioned domains. Leveraging data from over 40 auction sources and 90+ SEO filters, the API returns metrics such as Ahrefs DR, Majestic TF/CF, Moz DA, SEMrush scores, SimilarWeb traffic, Wayback history, backlink counts, domain age, and more. Users can query up to 400,000+ newly expired domains daily, apply advanced filters, save annotations, and receive enriched SEO data. The service offers a Pro tier with bearer token authentication, rate‑limited to 60 requests per minute, enabling integration into SEO tools, market analysis, and competitive research workflows.
 finops:
@@ -294,7 +402,7 @@ overview: 'Karma.Domains publishes 1 API contract, indexed on the [APIs.io](http
   The Karma.Domains catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Karma.Domains'' developer surface includes CLI, support, pricing, documentation, engineering blog, API reference, authentication, and 29 more developer resources.'
+  Karma.Domains'' developer surface includes CLI, support, pricing, documentation, engineering blog, API reference, authentication, and 31 more developer resources.'
 plans:
 - name: Karma.Domains Plans Pricing
   plan_count: 7
@@ -302,7 +410,7 @@ plans:
 - name: Karma.Domains Price Estimates
   plan_count: 0
   slug: karma-domains-price-estimates
-random_paper: 16
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -318,7 +426,7 @@ rules:
   slug: karma-domains-rules
 score:
   band: strong
-  composite: 62.4
+  composite: 61.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -333,22 +441,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.58
+    base: 61.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.4
+    uncapped: 61.66
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 37
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.7
   facets:
     access_clarity: 83.0
     contract_governance: 35.6
     contract_quality: 81.6
-    developer_ergonomics: 61.3
+    developer_ergonomics: 57.6
     discoverability: 75.0
     operational_transparency: 11.9
   previous_composite: 62.4
@@ -372,8 +480,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

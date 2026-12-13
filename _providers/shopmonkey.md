@@ -12,20 +12,21 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.9
-  scored_at: '2026-11-28'
+  score: 35.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 0
@@ -97,7 +99,11 @@ apis:
   description: Create and manage repair orders, order line items (services, parts, labor, fees, tires, subcontracts), authorizations, files, and PDFs.
   name: Shopmonkey Work Orders API
   slug: shopmonkey-work-orders-api
-artifact_total: 26
+artifact_total: 48
+asyncapis:
+- description: ''
+  name: Shopmonkey Webhooks
+  slug: shopmonkey-webhooks
 collections:
 - collection_type: open
   name: Shopmonkey Appointments API
@@ -130,6 +136,95 @@ collections:
   name: Shopmonkey API
   slug: open-shopmonkey
 common:
+- group: design
+  href: https://artifacts.apis.io/shopmonkey/rules/shopmonkey-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/shopmonkey-rules.yml
+- group: design
+  href: https://artifacts.apis.io/shopmonkey/json-ld/shopmonkey-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/shopmonkey-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/shopmonkey/vocabulary/shopmonkey-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/shopmonkey-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/shopmonkey/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/shopmonkey/asyncapi/shopmonkey-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/shopmonkey-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/shopmonkey/data-model/shopmonkey-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/shopmonkey-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/shopmonkey/errors/shopmonkey-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/shopmonkey-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/shopmonkey/conformance/shopmonkey-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/shopmonkey-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/shopmonkey/llms/shopmonkey-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/shopmonkey-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/shopmonkey/well-known/shopmonkey-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/shopmonkey-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/shopmonkey/hosts/shopmonkey-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/shopmonkey-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/shopmonkey/integrations/shopmonkey-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/shopmonkey-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/shopmonkey/vendors/shopmonkey-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/shopmonkey-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.shopmonkey.io/legal/terms-of-service
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.shopmonkey.io/help
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.shopmonkey.io/legal/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.shopmonkey.io/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.shopmonkey.io/newsroom
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://shopmonkey.dev/quickstart
 - group: company
   title: ''
   type: Blog
@@ -196,6 +291,66 @@ finops:
   slug: shopmonkey-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/shopmonkey.png
+json_schemas:
+- name: AppointmentInput
+  property_count: 6
+  slug: shopmonkey-appointment-input
+- name: Appointment
+  property_count: 9
+  slug: shopmonkey-appointment
+- name: CustomerInput
+  property_count: 4
+  slug: shopmonkey-customer-input
+- name: Customer
+  property_count: 5
+  slug: shopmonkey-customer
+- name: LocationInput
+  property_count: 3
+  slug: shopmonkey-location-input
+- name: Location
+  property_count: 4
+  slug: shopmonkey-location
+- name: OrderInput
+  property_count: 3
+  slug: shopmonkey-order-input
+- name: Order
+  property_count: 9
+  slug: shopmonkey-order
+- name: Part
+  property_count: 6
+  slug: shopmonkey-part
+- name: PaymentInput
+  property_count: 3
+  slug: shopmonkey-payment-input
+- name: Payment
+  property_count: 5
+  slug: shopmonkey-payment
+- name: SignedInvoice
+  property_count: 4
+  slug: shopmonkey-signed-invoice
+- name: UserInput
+  property_count: 4
+  slug: shopmonkey-user-input
+- name: User
+  property_count: 5
+  slug: shopmonkey-user
+- name: VehicleInput
+  property_count: 5
+  slug: shopmonkey-vehicle-input
+- name: Vehicle
+  property_count: 7
+  slug: shopmonkey-vehicle
+- name: WebhookInput
+  property_count: 6
+  slug: shopmonkey-webhook-input
+- name: Webhook
+  property_count: 10
+  slug: shopmonkey-webhook
+jsonld:
+- class_count: 19
+  name: Shopmonkey Context
+  property_count: 52
+  slug: shopmonkey-context
 layout: provider
 modified: '2026-10-06'
 name: Shopmonkey
@@ -204,10 +359,10 @@ network: true
 overview: 'Shopmonkey publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Appointments API, Customers API, Employees API, and 6 more. Tagged areas include Auto Repair, Shop Management, Field Service Management, REST, and Not GraphQL.
 
 
-  The Shopmonkey catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Shopmonkey catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Shopmonkey''s developer surface includes engineering blog, authentication, documentation, and 9 more developer resources.'
+  Shopmonkey''s developer surface includes support, pricing, getting-started guide, engineering blog, authentication, documentation, and 25 more developer resources.'
 plans:
 - name: Shopmonkey Plans Pricing
   plan_count: 4
@@ -231,15 +386,15 @@ rules:
     warn: 4
   slug: shopmonkey-rules
 score:
-  band: emerging
-  composite: 23.2
+  band: developing
+  composite: 40.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -247,41 +402,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 25.27
+    base: 40.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.18
+    uncapped: 40.42
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 46.5
+    artifact_dirs: 32
+    catalog_earned: 67.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.5
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 17.2
   facets:
-    access_clarity: 6.4
-    contract_governance: 13.6
-    contract_quality: 30.4
-    developer_ergonomics: 31.0
-    discoverability: 73.2
-    operational_transparency: 9.5
+    access_clarity: 31.9
+    contract_governance: 22.0
+    contract_quality: 49.0
+    developer_ergonomics: 48.3
+    discoverability: 75.0
+    operational_transparency: 16.7
   previous_composite: 23.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 9
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -295,6 +453,12 @@ security:
   name: Shopmonkey Domain Security
   slug: shopmonkey-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: shopmonkey-create-customer-with-contact
+  slug: shopmonkey-create-customer-with-contact
+- name: shopmonkey-record-manual-payment
+  slug: shopmonkey-record-manual-payment
 slug: shopmonkey
 tags:
 - Auto Repair

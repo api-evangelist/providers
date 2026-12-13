@@ -29,7 +29,7 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: verified
+    event_surface_described: true
     idempotency: verified
     markdown_negotiation: na
     mcp_server: documented
@@ -40,13 +40,12 @@ agent_readiness:
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: verified
+    reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 68.4
-  scored_at: '2026-11-28'
+  score: 64.4
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 3
@@ -152,7 +151,7 @@ apis:
   description: Endpoint registration, delivery history, test, and replay.
   name: mails-ai Webhooks API
   slug: mails-ai-webhooks-api
-artifact_total: 34
+artifact_total: 33
 asyncapis:
 - description: ''
   name: Mails Ai Webhooks
@@ -373,14 +372,6 @@ coverage:
   state: unreadable
 created: '2026-10-30'
 description: Mails.ai provides a self‑serve AI email API designed for artificial‑intelligence agents. It offers programmatic email addresses with built‑in parsing, identity verification, and reputation scoring, enabling agents to send, receive, and process emails as a core primitive. The platform includes free tier access, scalable pricing, and features like structured reply events and prompt‑injection scanning, targeting developers building AI‑driven communication workflows.
-finops:
-- has_sources: true
-  method: derived
-  name: mails-ai Finops
-  primary_unit: subscription
-  service_category: ''
-  slug: mails-ai-finops
-  template: false
 image: https://mails.ai/opengraph-image?0a8355ca24bf13de
 jsonld:
 - class_count: 58
@@ -396,7 +387,7 @@ modified: '2026-10-30'
 name: mails-ai
 nav: Providers
 network: true
-overview: 'mails-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Account API, Agents API, API Keys API, and 16 more. Tagged areas include Company, Artificial Intelligence, Email, Infrastructure, and Agents.
+overview: 'mails-ai publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Agents API, API Keys API, and 16 more. Tagged areas include Company, Artificial Intelligence, Email, Infrastructure, and Agents.
 
 
   The mails-ai catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -407,7 +398,7 @@ plans:
 - name: mails-ai Plans Pricing
   plan_count: 3
   slug: mails-ai-plans-pricing
-random_paper: 1
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -422,8 +413,8 @@ rules:
     warn: 3
   slug: mails-ai-rules
 score:
-  band: exemplar
-  composite: 67.3
+  band: strong
+  composite: 64.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -438,25 +429,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.33
+    base: 62.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.26
+    uncapped: 64.44
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 63.8
+    artifact_dirs: 32
+    catalog_earned: 60.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 51.3
+    catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.6
   facets:
-    access_clarity: 95.7
+    access_clarity: 89.4
     contract_governance: 22.0
-    contract_quality: 72.6
+    contract_quality: 67.7
     developer_ergonomics: 68.5
-    discoverability: 76.7
+    discoverability: 73.3
     operational_transparency: 31.0
-  previous_composite: 66.0
+  previous_composite: 63.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -473,8 +464,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

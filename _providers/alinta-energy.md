@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-28'
+  score: 32.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -98,7 +100,7 @@ apis:
   description: Energy Plan endpoints
   name: Alinta Energy Plans API
   slug: alinta-energy-energy-plans-api
-artifact_total: 19
+artifact_total: 39
 collections:
 - collection_type: open
   name: CDR Common API
@@ -107,6 +109,36 @@ collections:
   name: CDR Energy API
   slug: open-alinta-energy-cds-energy-api
 common:
+- group: design
+  href: https://artifacts.apis.io/alinta-energy/rules/alinta-energy-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/alinta-energy-rules.yml
+- group: design
+  href: https://artifacts.apis.io/alinta-energy/json-ld/alinta-energy-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/alinta-energy-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/alinta-energy/vocabulary/alinta-energy-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/alinta-energy-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/alinta-energy/hosts/alinta-energy-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/alinta-energy-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/alinta-energy/integrations/alinta-energy-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/alinta-energy-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/alinta-energy/vendors/alinta-energy-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/alinta-energy-vendors.yml
 - group: other
   href: https://artifacts.apis.io/alinta-energy/capabilities/alinta-energy-capability-edges.yml
   title: ''
@@ -180,21 +212,11 @@ common:
   title: ''
   type: WellKnown
   url: well-known/alinta-energy-well-known.yml
-- group: build
-  href: https://artifacts.apis.io/alinta-energy/packages/alinta-energy-packages.yml
-  title: ''
-  type: Packages
-  url: packages/alinta-energy-packages.yml
 - group: agent
   href: https://artifacts.apis.io/alinta-energy/mcp/alinta-energy-mcp.yml
   title: ''
   type: X-MCPServerCandidate
   url: mcp/alinta-energy-mcp.yml
-- group: agent
-  href: https://artifacts.apis.io/alinta-energy/llms/alinta-energy-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/alinta-energy-llms.txt
 - group: other
   href: https://artifacts.apis.io/alinta-energy/overlays/alinta-energy-cds-energy-api-overlay.yaml
   title: ''
@@ -271,10 +293,83 @@ common:
   title: ''
   type: Status
   url: https://public.cdr.alintaenergy.com.au/cds-au/v1/discovery/status
+coverage:
+  checked: '2026-12-07'
+  detail: No Alinta-owned OpenAPI spec was found; attempts to fetch common spec URLs returned 404 or were blocked.
+  evidence:
+  - status: 404
+    url: https://api.cdr.gov.au/openapi.json
+  - status: 404
+    url: https://public.cdr.alintaenergy.com.au/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-27'
 description: 'Alinta Energy is one of Australia''s largest integrated energy retailers and generators, owned by Hong Kong-based Chow Tai Fook Enterprises, supplying electricity and gas to more than a million homes and businesses across Western Australia, South Australia, Victoria, New South Wales and Queensland while operating an owned and contracted generation portfolio of roughly 3,000 MW spanning gas, coal, wind, solar and battery storage, plus the Lumo Energy retail brand. It sits at the retail end of the value chain — the tier the Australian Consumer Data Right binds. Alinta is a designated and live CDR energy data holder: its own public base URI https://public.cdr.alintaenergy.com.au serves the standards-conformant discovery endpoints (confirmed HTTP 200), and 493 of its energy plans are published anonymously through the CDR generic plan data channel — but that plan channel is hosted by the Australian Energy Regulator''s Energy Made Easy platform, not by Alinta. Its API posture is
   therefore honestly summarised as mandate-implemented but developer-closed: everything of substance sits behind ACCC accreditation and consumer consent, Alinta publishes no developer portal, no self-serve API, no proprietary OpenAPI and no open grid or market data of its own.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/alinta-energy.png
+json_schemas:
+- name: EnergyAccountDetailResponseV4
+  property_count: 3
+  slug: alinta-energy-energy-account-detail-response-v4
+- name: EnergyAccountListResponseV2
+  property_count: 3
+  slug: alinta-energy-energy-account-list-response-v2
+- name: EnergyBalanceListResponse
+  property_count: 3
+  slug: alinta-energy-energy-balance-list-response
+- name: EnergyBalanceResponse
+  property_count: 3
+  slug: alinta-energy-energy-balance-response
+- name: EnergyBillingListResponseV3
+  property_count: 3
+  slug: alinta-energy-energy-billing-list-response-v3
+- name: EnergyConcessionsResponse
+  property_count: 3
+  slug: alinta-energy-energy-concessions-response
+- name: EnergyDerDetailResponse
+  property_count: 3
+  slug: alinta-energy-energy-der-detail-response
+- name: EnergyDerListResponse
+  property_count: 3
+  slug: alinta-energy-energy-der-list-response
+- name: EnergyInvoiceListResponse
+  property_count: 3
+  slug: alinta-energy-energy-invoice-list-response
+- name: EnergyPaymentScheduleResponse
+  property_count: 3
+  slug: alinta-energy-energy-payment-schedule-response
+- name: EnergyPlanListResponse
+  property_count: 3
+  slug: alinta-energy-energy-plan-list-response
+- name: EnergyPlanResponseV3
+  property_count: 3
+  slug: alinta-energy-energy-plan-response-v3
+- name: EnergyServicePointDetailResponseV2
+  property_count: 3
+  slug: alinta-energy-energy-service-point-detail-response-v2
+- name: EnergyServicePointListResponseV2
+  property_count: 3
+  slug: alinta-energy-energy-service-point-list-response-v2
+- name: EnergyUsageListResponse
+  property_count: 3
+  slug: alinta-energy-energy-usage-list-response
+- name: ResponseCommonCustomerDetailV2
+  property_count: 3
+  slug: alinta-energy-response-common-customer-detail-v2
+- name: ResponseCommonCustomer
+  property_count: 3
+  slug: alinta-energy-response-common-customer
+- name: ResponseCommonDiscoveryStatus
+  property_count: 3
+  slug: alinta-energy-response-common-discovery-status
+- name: ResponseDiscoveryOutagesList
+  property_count: 3
+  slug: alinta-energy-response-discovery-outages-list
+jsonld:
+- class_count: 120
+  name: Alinta Energy Context
+  property_count: 306
+  slug: alinta-energy-context
 layout: provider
 modified: '2026-09-16'
 name: Alinta Energy
@@ -283,13 +378,13 @@ network: true
 overview: 'Alinta Energy publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Data Holder Customers API, Data Holder Operations API, Distributed Energy Resources API, and 6 more. Tagged areas include Energy, Australia, Utilities, Electricity, and Gas.
 
 
-  The Alinta Energy catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Alinta Energy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Alinta Energy''s developer surface includes authentication, changelog, documentation, API reference, support, status page, and 30 more developer resources.'
-random_paper: 2
+  Alinta Energy''s developer surface includes authentication, changelog, documentation, API reference, support, status page, and 34 more developer resources.'
+random_paper: 12
 rate_limits:
-- limit_count: 7
+- limit_count: 9
   name: Alinta Energy Rate Limits
   slug: alinta-energy-rate-limits
 rules:
@@ -312,7 +407,7 @@ scopes:
   summary_line: 11 scopes · authorizationCode
 score:
   band: developing
-  composite: 42.6
+  composite: 47.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -321,22 +416,22 @@ score:
       mean: 13.2
       score: 29.5
       weight: 0.15
-    base: 40.15
+    base: 45.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.59
+    uncapped: 47.49
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 53.5
+    artifact_dirs: 35
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 61.5
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.9
   facets:
     access_clarity: 17.0
-    contract_governance: 18.2
-    contract_quality: 48.7
-    developer_ergonomics: 35.1
+    contract_governance: 22.0
+    contract_quality: 63.5
+    developer_ergonomics: 38.8
     discoverability: 73.2
     operational_transparency: 61.9
   jurisdiction:
@@ -357,15 +452,15 @@ score:
       marker_coverage: 0.0
       total: 9
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 29.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -379,12 +474,12 @@ security:
 - kind: domain-security
   name: Alinta Energy Domain Security
   slug: alinta-energy-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 skill_count: 2
 skills:
-- name: Check Alinta Energy CDR availability and outages
+- name: check-alinta-energy-cdr-availability-and-outages
   slug: alinta-energy-cdr-availability
-- name: Retrieve Alinta Energy plan catalogue (CDR generic plan data)
+- name: retrieve-alinta-energy-plan-catalogue-cdr-generic-plan-data
   slug: alinta-energy-plan-catalogue
 slug: alinta-energy
 tags:

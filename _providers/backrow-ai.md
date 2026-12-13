@@ -16,13 +16,13 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -45,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-28'
+  score: 37.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -148,8 +149,13 @@ apis:
   description: The webhooks API from Backrow — 2 operation(s) for webhooks.
   name: Backrow Webhooks API
   slug: backrow-ai-webhooks-api
-artifact_total: 28
+artifact_total: 27
 common:
+- group: other
+  href: https://artifacts.apis.io/backrow-ai/capabilities/backrow-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/backrow-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/backrow-ai/agentic-access/backrow-ai-agentic-access.yml
   title: ''
@@ -320,12 +326,12 @@ overview: 'Backrow publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Backrow catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Backrow''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
+  Backrow''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, and 27 more developer resources.'
 plans:
 - name: Backrow Plans Pricing
   plan_count: 5
   slug: backrow-ai-plans-pricing
-random_paper: 4
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -339,21 +345,16 @@ rules:
     info: 1
     warn: 2
   slug: backrow-ai-rules
-scopes:
-- name: Backrow Scopes
-  scope_count: 0
-  slug: backrow-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 49.6
+  composite: 45.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.01
+      contribution: 0.65
       facet: regulatory
       mean: 18.4
-      score: 31.8
+      score: 22.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -361,24 +362,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.27
+    base: 45.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.57
+    uncapped: 45.64
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -4.0
   facets:
-    access_clarity: 76.6
+    access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 50.7
-    developer_ergonomics: 44.5
+    contract_quality: 54.0
+    developer_ergonomics: 41.2
     discoverability: 75.0
-    operational_transparency: 9.5
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -390,7 +391,7 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 18
@@ -401,9 +402,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 31.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 22.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

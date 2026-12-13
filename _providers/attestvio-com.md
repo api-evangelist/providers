@@ -19,7 +19,7 @@ apis:
 - description: Attestvio API provides endpoints for compliance sheet data.
   name: Attestvio API
   slug: attestvio-api
-artifact_total: 9
+artifact_total: 8
 common:
 - group: commercial
   href: https://artifacts.apis.io/attestvio-com/plans/attestvio-com-plans-pricing.yml
@@ -158,16 +158,11 @@ plans:
 - name: attestvio-com Plans Pricing
   plan_count: 2
   slug: attestvio-com-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: attestvio-com Rate Limits
   slug: attestvio-com-rate-limits
-scopes:
-- name: attestvio-com Scopes
-  scope_count: 0
-  slug: attestvio-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 screenshot: https://apis.io/screenshots/attestvio-com/attestvio-com-2026-11-03T121259.png
 security:
 - kind: authentication

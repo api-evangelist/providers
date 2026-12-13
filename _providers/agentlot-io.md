@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 12.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://agentlot.io
@@ -50,6 +52,11 @@ apis:
   slug: agentlot-io-api
 artifact_total: 3
 common:
+- group: other
+  href: https://artifacts.apis.io/agentlot-io/capabilities/agentlot-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/agentlot-io-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/agentlot-io/rules/agentlot-io-rules.yml
   title: ''
@@ -104,7 +111,7 @@ overview: 'AgentLot is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   The AgentLot catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 5
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -133,7 +140,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 11.42
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 13
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
@@ -168,13 +175,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/agentlot-io/agentlot-io-2026-12-08T091810.png
 security:
 - kind: domain-security
   name: AgentLot Domain Security

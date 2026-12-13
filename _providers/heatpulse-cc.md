@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: platform
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: true
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-28'
+  score: 34.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -57,6 +59,11 @@ apis:
   slug: heatpulse-cc-events-api
 artifact_total: 6
 common:
+- group: other
+  href: https://artifacts.apis.io/heatpulse-cc/capabilities/heatpulse-cc-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/heatpulse-cc-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/heatpulse-cc/vocabulary/heatpulse-cc-vocabulary.yml
   title: ''
@@ -154,7 +161,7 @@ overview: 'HeatPulse publishes 1 API contract indexed on the [APIs.io](https://a
 
 
   The HeatPulse catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 18
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -183,7 +190,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 26.26
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 48.2
     catalog_earned_first_party: 0.0
     catalog_gap: 51.9
@@ -219,13 +226,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 8.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/heatpulse-cc/heatpulse-cc-2026-12-08T214123.png
 security:
 - kind: domain-security
   name: HeatPulse Domain Security

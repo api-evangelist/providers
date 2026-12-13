@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -47,34 +49,74 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.7
-  scored_at: '2026-11-28'
+  score: 39.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.pyannote.ai
   baseurl_source: declared
   description: The Media API from PyannoteAI — 2 operation(s) for media.
   name: PyannoteAI Media API
+  phrasing_intents:
+  - id: getMediaUploadURL
+    intent: Get a URL to upload media
+    question: How do I upload a video for processing?
+  - id: getMediaDownloadURL
+    intent: Get a URL to download media
+    question: How do I download a processed audio file?
+  phrasing_ops: 2
   slug: pyannoteai-media-api
 - baseURL: https://api.pyannote.ai
   baseurl_source: declared
   description: The Streaming API from PyannoteAI — 2 operation(s) for streaming.
   name: PyannoteAI Streaming API
+  phrasing_intents:
+  - id: createStream
+    intent: Start a live streaming session
+    question: How do I start a live transcription stream?
+  - id: getStream
+    intent: Get a live stream by ID
+    question: How do I check the status of a live stream?
+  phrasing_ops: 2
   slug: pyannoteai-streaming-api
 - baseURL: https://api.pyannote.ai
   baseurl_source: declared
   description: The Jobs API from PyannoteAI — 2 operation(s) for jobs.
   name: PyannoteAI Jobs API
+  phrasing_intents:
+  - id: getJobById
+    intent: Check a job's status
+    question: Has my job finished yet?
+  - id: getJobsByTeamV2
+    intent: List my team's jobs
+    question: Which jobs has my team submitted?
+  phrasing_ops: 2
   slug: pyannoteai-jobs-api
 - baseURL: https://api.pyannote.ai
   baseurl_source: declared
   description: The Operations API from PyannoteAI — 3 operation(s) for operations.
   name: PyannoteAI Operations API
+  phrasing_intents:
+  - id: diarize
+    intent: Diarize an audio file into speakers
+    question: How do I split a recording into who spoke when?
+  - id: voiceprint
+    intent: Extract a speaker's voiceprint
+    question: How do I create a voiceprint of a speaker's voice?
+  - id: identify
+    intent: Identify speakers in an audio file against voiceprints
+    question: How do I tell which speaker in a recording matches my voiceprints?
+  phrasing_ops: 3
   slug: pyannoteai-operations-api
 - baseURL: https://api.pyannote.ai
   baseurl_source: declared
   description: The Test API from PyannoteAI — 1 operation(s) for test.
   name: PyannoteAI Test API
+  phrasing_intents:
+  - id: testKey
+    intent: Test the API endpoint
+    question: Is the API endpoint working?
+  phrasing_ops: 1
   slug: pyannoteai-test-api
 artifact_total: 20
 asyncapis:
@@ -313,7 +355,7 @@ plans:
 - name: PyannoteAI Price Estimates
   plan_count: 0
   slug: pyannoteai-price-estimates
-random_paper: 14
+random_paper: 16
 rate_limits:
 - limit_count: 3
   name: PyannoteAI Rate Limits
@@ -333,7 +375,7 @@ rules:
   slug: pyannoteai-rules
 score:
   band: strong
-  composite: 65.7
+  composite: 65.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -348,9 +390,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.78
+    base: 65.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.66
+    uncapped: 65.28
   coverage:
     artifact_dirs: 42
     catalog_earned: 68.5
@@ -358,12 +400,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 61.5
-    developer_ergonomics: 78.6
+    developer_ergonomics: 76.7
     discoverability: 75.0
     operational_transparency: 54.8
   previous_composite: 65.7
@@ -388,8 +430,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

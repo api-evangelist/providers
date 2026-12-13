@@ -12,13 +12,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,27 +32,39 @@ agent_readiness:
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    pagination_ratio: false
     protected_resource_metadata: false
-    rate_limit_signal: documented
+    rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-28'
+  score: 39.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.sgpdirectory.com/v1
   baseurl_source: declared
-  description: Public API for accessing Singapore Business Directory data. Date fields use YYYY-MM-DD. Datetime fields use ISO-8601 date-time. Rate-limit reset timestamps use Unix epoch milliseconds with field/heade
-  name: SGP Directory API API
-  slug: sgp-directory-api-api
+  conformant_ops: 2
+  description: The Entities API from sgpdirectory-com, for entities.
+  name: sgpdirectory-com Entities API
+  slug: sgpdirectory-com-entities-api
+- baseURL: https://api.sgpdirectory.com/v1
+  baseurl_source: declared
+  description: The SSIC API from sgpdirectory-com, for ssic.
+  name: sgpdirectory-com SSIC API
+  slug: sgpdirectory-com-ssic-api
 artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/sgpdirectory-com/capabilities/sgpdirectory-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/sgpdirectory-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/sgpdirectory-com/mcp/sgpdirectory-com-hosted-mcp.yml
   title: ''
@@ -216,18 +229,18 @@ modified: '2026-10-30'
 name: sgpdirectory-com
 nav: Providers
 network: true
-overview: 'sgpdirectory-com publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: SGP Directory API API. Tagged areas include Company, Directory, Singapore, and Business.
+overview: 'sgpdirectory-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Entities API and SSIC API. Tagged areas include Company, Directory, Singapore, and Business.
 
 
   The sgpdirectory-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  sgpdirectory-com''s developer surface includes authentication, getting-started guide, documentation, and 25 more developer resources.'
+  sgpdirectory-com''s developer surface includes authentication, getting-started guide, documentation, and 26 more developer resources.'
 plans:
 - name: sgpdirectory-com Plans Pricing
   plan_count: 0
   slug: sgpdirectory-com-plans-pricing
-random_paper: 11
+random_paper: 23
 rate_limits:
 - limit_count: 2
   name: sgpdirectory-com Rate Limits
@@ -245,38 +258,33 @@ rules:
     info: 1
     warn: 0
   slug: sgpdirectory-com-rules
-scopes:
-- name: sgpdirectory-com Scopes
-  scope_count: 0
-  slug: sgpdirectory-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 49.2
+  composite: 48.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 30.4
       weight: 0.15
-    base: 45.47
+    base: 45.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.23
+    uncapped: 48.27
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 63.0
     catalog_earned_first_party: 8.0
     catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.9
   facets:
     access_clarity: 42.6
     contract_governance: 19.7
-    contract_quality: 67.5
-    developer_ergonomics: 33.3
+    contract_quality: 70.1
+    developer_ergonomics: 32.6
     discoverability: 73.3
     operational_transparency: 28.6
   jurisdiction:
@@ -306,9 +314,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

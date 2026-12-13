@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-28'
+  score: 14.9
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: For some time now I’ve wanted to offer an HTTP API for OVMS. The existing car↔server and server↔app protocol is cool, but requires going through some hoops (perl, whatever) to handle the encryption an
@@ -55,8 +57,13 @@ apis:
   description: 'Open Vehicle Monitoring System (self-hosted) API as documented publicly: 7 operations. Contract generated from the documentation by API Evangelist (2026-10-28); not the provider''s own document.'
   name: Open Vehicle Monitoring System (self-hosted) API
   slug: ovms-api
-artifact_total: 6
+artifact_total: 5
 common:
+- group: other
+  href: https://artifacts.apis.io/ovms/capabilities/ovms-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ovms-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/ovms/rules/ovms-rules.yml
   title: ''
@@ -146,8 +153,8 @@ overview: 'Open Vehicle Monitoring System (self-hosted) is listed with 2 APIs on
   The Open Vehicle Monitoring System (self-hosted) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Open Vehicle Monitoring System (self-hosted)''s developer surface includes documentation, support, pricing, and 12 more developer resources.'
-random_paper: 11
+  Open Vehicle Monitoring System (self-hosted)''s developer surface includes documentation, support, pricing, and 13 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -161,45 +168,40 @@ rules:
     info: 1
     warn: 1
   slug: ovms-rules
-scopes:
-- name: Open Vehicle Monitoring System (self-hosted) Scopes
-  scope_count: 0
-  slug: ovms-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 22.2
+  composite: 20.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: -1.53
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 4.9
       weight: 0.15
-    base: 22.29
+    base: 22.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.23
+    uncapped: 20.84
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.4
   facets:
     access_clarity: 8.5
     contract_governance: 22.0
-    contract_quality: 11.3
-    developer_ergonomics: 30.2
+    contract_quality: 12.2
+    developer_ergonomics: 29.5
     discoverability: 66.1
     operational_transparency: 19.0
   previous_composite: 22.2
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 1
       marker_coverage: 100.0
       total: 1
@@ -210,9 +212,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 4.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

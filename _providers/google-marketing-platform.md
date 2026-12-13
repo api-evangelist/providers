@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -57,6 +59,32 @@ apis:
   baseurl_source: declared
   description: The Organizations API from Google Marketing Platform Admin — 3 operation(s) for organizations.
   name: Google Marketing Platform Admin Organizations API
+  phrasing_intents:
+  - id: marketingplatformadmin.organizations.get
+    intent: Look up a GMP organization
+    question: What are the details of a particular Google Marketing Platform organization?
+  - id: marketingplatformadmin.organizations.list
+    intent: List GMP organizations
+    question: Which Google Marketing Platform organizations do I have access to?
+  - id: marketingplatformadmin.organizations.findSalesPartnerManagedClients
+    intent: List a sales partner's managed clients
+    question: Which end clients does a sales partner organization manage?
+  - id: marketingplatformadmin.organizations.reportPropertyUsage
+    intent: Report property usage for a month
+    question: How much did each property in my organization use last month?
+  - id: marketingplatformadmin.organizations.adminAccessBindings.list
+    intent: List admin access bindings
+    question: Who has admin access to my organization?
+  - id: marketingplatformadmin.organizations.adminAccessBindings.create
+    intent: Grant admin access to a user or group
+    question: How do I give a user admin access to my organization?
+  - id: marketingplatformadmin.organizations.adminAccessBindings.get
+    intent: Look up an admin access binding
+    question: What roles does a specific admin access binding grant?
+  - id: marketingplatformadmin.organizations.adminAccessBindings.patch
+    intent: Update an admin access binding
+    question: How do I change the roles on an existing admin access binding?
+  phrasing_ops: 22
   slug: google-marketing-platform-organizations-api
 artifact_total: 66
 collections:
@@ -348,6 +376,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/google-marketing-platform-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/google-marketing-solutions/adspace_agent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/google-marketing-solutions/scene-machine
 created: '2026-03-13'
 description: The Google Marketing Platform Admin API provides programmatic access to manage links between Google Marketing Platform organizations and Google Analytics accounts. It enables creating, updating, deleting, and listing organization links and managing service levels for integrated marketing analytics.
 examples:
@@ -502,7 +538,7 @@ overview: 'Google Marketing Platform Admin is listed with 1 API on the [APIs.io]
   The Google Marketing Platform Admin catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Google Marketing Platform Admin''s developer surface includes sandbox, authentication, developer portal, getting-started guide, documentation, pricing, engineering blog, and 53 more developer resources.'
+  Google Marketing Platform Admin''s developer surface includes sandbox, authentication, developer portal, getting-started guide, documentation, pricing, engineering blog, and 55 more developer resources.'
 plans:
 - name: Google Marketing Platform Admin Plans Pricing
   plan_count: 0
@@ -555,7 +591,7 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 68.4
+  composite: 70.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -570,9 +606,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.3
+    base: 67.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.36
+    uncapped: 70.11
   coverage:
     artifact_dirs: 49
     catalog_earned: 78.0
@@ -580,12 +616,12 @@ score:
     catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 77.1
-    developer_ergonomics: 69.6
+    contract_quality: 83.0
+    developer_ergonomics: 71.0
     discoverability: 76.8
     operational_transparency: 83.3
   jurisdiction:
@@ -593,15 +629,15 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 68.4
+  previous_composite: 69.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 14.3
-      total: 7
+      marker_coverage: 100.0
+      total: 1
     mcp: derived
     skills: derived
   regulatory:
@@ -610,8 +646,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-11-28'
+  score: 34.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -85,7 +87,7 @@ apis:
     question: What are the top headlines in a given country right now?
   phrasing_ops: 1
   slug: newsapi-top-headlines-api
-artifact_total: 20
+artifact_total: 21
 collections:
 - collection_type: open
   name: News Everything API
@@ -97,6 +99,87 @@ collections:
   name: News Everything Top Headlines API
   slug: open-newsapi-top-headlines-api
 common:
+- group: design
+  href: https://artifacts.apis.io/newsapi/rules/newsapi-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/newsapi-rules.yml
+- group: design
+  href: https://artifacts.apis.io/newsapi/rules/newsapi-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/newsapi-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/newsapi/json-ld/newsapi-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/newsapi-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/newsapi/vocabulary/newsapi-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/newsapi-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/newsapi/data-model/newsapi-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/newsapi-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/newsapi/errors/newsapi-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/newsapi-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/newsapi/conformance/newsapi-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/newsapi-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/newsapi/overlays/newsapi-everything-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/newsapi-everything-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/newsapi/hosts/newsapi-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/newsapi-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/newsapi/integrations/newsapi-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/newsapi-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/newsapi/vendors/newsapi-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/newsapi-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/newsapi/packages/newsapi-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/newsapi-packages.yml
+- group: build
+  href: https://artifacts.apis.io/newsapi/packages/newsapi-packages.yml
+  title: ''
+  type: Packages
+  url: packages/newsapi-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://newsapi.org/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://newsapi.org/privacy
+- group: start
+  title: ''
+  type: Login
+  url: https://newsapi.org/login
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://newsapi.org/docs/get-started
 - group: agent
   href: https://artifacts.apis.io/newsapi/agentic-access/newsapi-agentic-access.yml
   title: ''
@@ -126,20 +209,12 @@ common:
   url: https://github.com/News-API-gh
 - group: company
   title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/newsapi
-- group: company
-  title: ''
   type: Blog
   url: https://newsapi.org/blog
 - group: commercial
   title: ''
   type: Pricing
   url: https://newsapi.org/pricing
-- group: operate
-  title: ''
-  type: StatusPage
-  url: https://newsapi.org/status
 - group: other
   title: ''
   type: X
@@ -149,16 +224,19 @@ common:
   title: ''
   type: Plans
   url: plans/newsapi-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/newsapi/rate-limits/newsapi-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/newsapi-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/newsapi/finops/newsapi-finops.yml
   title: ''
   type: FinOps
   url: finops/newsapi-finops.yml
+coverage:
+  checked: '2026-12-11'
+  detail: Documentation pages are rendered via JavaScript and no machine‑readable OpenAPI spec is available.
+  evidence:
+  - status: 200
+    url: https://newsapi.org/docs/get-started
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-06-12'
 description: NewsAPI is a simple, easy-to-use REST API that returns JSON metadata for news articles and breaking headlines published by over 80,000 worldwide sources and blogs. The API supports full-text keyword search across hundreds of millions of articles, filtering by source domain, language, date range, and sorting by relevance or publication date. A dedicated top-headlines endpoint delivers live breaking news by country and category — covering business, entertainment, general, health, science, sports, and technology. Developers authenticate via an API key passed as a query parameter or HTTP header, and all responses are returned as standard JSON.
 examples:
@@ -203,17 +281,17 @@ network: true
 overview: 'NewsAPI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Everything API, Sources API, and Top Headlines API. Tagged areas include News, Headlines, Articles, Search, and Media.
 
 
-  The NewsAPI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The NewsAPI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  NewsAPI''s developer surface includes authentication, documentation, engineering blog, pricing, and 10 more developer resources.'
+  NewsAPI''s developer surface includes getting-started guide, authentication, documentation, engineering blog, pricing, and 23 more developer resources.'
 plans:
 - name: NewsAPI Plans Pricing
   plan_count: 4
   slug: newsapi-plans-pricing
-random_paper: 5
+random_paper: 3
 rate_limits:
-- limit_count: 5
+- limit_count: 0
   name: NewsAPI Rate Limits
   slug: newsapi-rate-limits
 rules:
@@ -228,52 +306,66 @@ rules:
     info: 1
     warn: 4
   slug: newsapi-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 108
+  extends:
+  - spectral:oas
+  name: NewsAPI API Rules
+  rule_count: 67
+  severity_counts:
+    error: 65
+    hint: 0
+    info: 1
+    warn: 1
+  slug: newsapi-rules
 score:
-  band: thin
-  composite: 35.0
+  band: developing
+  composite: 45.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 18.6
       weight: 0.15
-    base: 35.69
+    base: 44.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.05
+    uncapped: 45.45
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 67.8
+    artifact_dirs: 30
+    catalog_earned: 66.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 47.3
+    catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.5
   facets:
-    access_clarity: 14.9
-    contract_governance: 23.5
+    access_clarity: 42.6
+    contract_governance: 31.8
     contract_quality: 67.9
-    developer_ergonomics: 23.8
+    developer_ergonomics: 41.9
     discoverability: 66.1
-    operational_transparency: 11.9
+    operational_transparency: 4.8
   previous_composite: 35.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

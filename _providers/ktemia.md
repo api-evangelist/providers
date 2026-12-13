@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -19,43 +20,80 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
-    agentic_access: false
+    agent_skills: verified
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: documented
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
-    rate_limit_signal: false
-    reversibility_documented: false
+    rate_limit_signal: verified
+    reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.8
-  scored_at: '2026-11-28'
+  score: 60.4
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: Ktemia Agentic Access
+  operation_count: 15
+  slug: ktemia-agentic-access
+  summary_line: 15 operations
 api_count: 1
 apis:
 - baseURL: https://api.ktemia.com
   baseurl_source: declared
-  description: 'Ktemia API as documented publicly: 17 operations. Contract generated from the documentation by API Evangelist (2026-11-12); not the provider''s own document.'
+  description: 'Ktemia''s own REST contract for travel search: look up airports, airlines and locations, start flight, hotel and car searches, page through results with a cursor, expand one result into every seller''s '
   name: Ktemia API
   slug: ktemia-api
-artifact_total: 11
+- description: Hosted Model Context Protocol server exposing the Ktemia travel search API as read-only tools for flights, hotels (with reviews) and cars, over Streamable HTTP. Authenticate with the API key in X-API-
+  name: Ktemia MCP Server
+  slug: ktemia-mcp
+artifact_total: 17
 common:
+- group: build
+  href: https://artifacts.apis.io/ktemia/mcp/ktemia-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/ktemia-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/ktemia/agentic-access/ktemia-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/ktemia-agentic-access.yml
+- group: operate
+  href: https://artifacts.apis.io/ktemia/rate-limits/ktemia-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/ktemia-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/ktemia/errors/ktemia-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ktemia-problem-types.yml
+- group: build
+  href: https://artifacts.apis.io/ktemia/integrations/ktemia-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/ktemia-integration-edges.yml
 - group: operate
   href: https://artifacts.apis.io/ktemia/changelog/ktemia-changelog.yml
   title: ''
@@ -90,19 +128,11 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/ai/ai-ready-apis/company/ktemia
-- group: start
-  title: ''
-  type: DeveloperPortal
-  url: https://api.ktemia.com`
 - group: auth
   href: https://artifacts.apis.io/ktemia/security/ktemia-vulnerability-disclosure.yml
   title: ''
   type: VulnerabilityDisclosure
   url: security/ktemia-vulnerability-disclosure.yml
-- group: auth
-  title: ''
-  type: Authentication
-  url: https://www.ktemia.com/docs/api/#authentication
 - group: other
   title: ''
   type: Playground
@@ -123,10 +153,6 @@ common:
   title: ''
   type: LLMsTxt
   url: https://www.ktemia.com/llms.txt
-- group: agent
-  title: ''
-  type: LLMsFullTxt
-  url: https://www.ktemia.com/llms-full.txt
 - group: other
   title: ''
   type: AgentsMd
@@ -247,18 +273,28 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.ktemia.com/privacy/
-coverage:
-  checked: '2026-11-26'
-  detail: OpenAPI spec endpoints on api.ktemia.com return 401 Unauthorized, indicating the contract is behind authentication.
-  evidence:
-  - status: 401
-    url: https://api.ktemia.com/openapi.json
-  - status: 401
-    url: https://api.ktemia.com/openapi.yaml
-  reason: auth-required
-  state: gated
+- group: other
+  title: ''
+  type: APIsJson
+  url: https://www.ktemia.com/apis.json
+- group: other
+  title: ''
+  type: APIsYml
+  url: https://www.ktemia.com/apis.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.ktemia.com/docs/api/
+- group: auth
+  title: ''
+  type: Authentication
+  url: https://www.ktemia.com/docs/api/#authentication
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/ktemiaa/ktemia-skills
 created: '2026-11-11'
-description: Ktemia offers a comprehensive travel‑deals search API that aggregates flight, hotel, car‑rental, and real‑estate listings from a wide range of providers. Developers can submit natural‑language trip descriptions and receive structured price comparisons across airlines, agencies, and other sellers. The service includes a free tier with 100 requests per month and scalable paid plans up to 250,000 requests, along with MCP and SDK access for enterprise integration. Built‑in AI copilot assistance helps craft queries, while the API handles pagination, error reporting, and authentication as documented in the developer portal.
+description: Ktemia is a travel search API. One search returns every seller who can sell a trip - airlines, booking sites and car rental companies - each with a price and a booking link, and the traveller books on the seller's own site. The API covers flight, hotel (with guest reviews) and car rental search with cursor-paginated results, and is also served as a hosted read-only MCP server (Streamable HTTP, API key or OAuth 2.1 sign-in), npm and PyPI MCP packages, Vercel AI SDK and LangChain toolkits, and agent skills. Real estate is on the roadmap rather than in the API today. A free plan with a monthly request allowance sits beside paid Pro, Business and Enterprise plans.
 image: https://www.ktemia.com/og-home.png
 json_schemas:
 - name: PostCarsSearchRequest
@@ -277,41 +313,45 @@ jsonld:
   slug: ktemia-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at mcp.ktemia.com requiring an API key.
+- description: Remote MCP server at mcp.ktemia.com over streamable HTTP requiring an API key; 7 tools listed.
   name: Ktemia MCP Server
-  slug: ktemia-mcp-yml
-modified: '2026-11-11'
+  slug: ktemia-mcp-server
+modified: '2026-12-03'
 name: Ktemia
 nav: Providers
 network: true
-overview: 'Ktemia is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Travel, Search, Flights, Hotels, and Cars.
+overview: 'Ktemia publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs. Tagged areas include Travel, Search, Flights, Hotels, and Cars.
 
 
   The Ktemia catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Ktemia''s developer surface includes changelog, authentication, code examples, signup flow, support, getting-started guide, documentation, and 36 more developer resources.'
+  Ktemia''s developer surface includes changelog, code examples, signup flow, support, authentication, getting-started guide, documentation, and 43 more developer resources.'
 plans:
 - name: Ktemia Plans Pricing
   plan_count: 4
   slug: ktemia-plans-pricing
-random_paper: 11
+random_paper: 19
+rate_limits:
+- limit_count: 11
+  name: Ktemia Rate Limits
+  slug: ktemia-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 88
+  effective_rule_count: 112
   extends:
   - spectral:oas
   name: Ktemia API Rules
-  rule_count: 47
+  rule_count: 71
   severity_counts:
-    error: 45
+    error: 69
     hint: 0
     info: 1
     warn: 1
   slug: ktemia-rules
 score:
   band: developing
-  composite: 52.1
+  composite: 52.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -320,52 +360,55 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 49.79
+    base: 49.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.09
+    uncapped: 52.27
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 71.8
-    catalog_earned_first_party: 12.0
-    catalog_gap: 43.3
+    artifact_dirs: 27
+    catalog_earned: 83.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 14.7
+  delta: -3.0
   facets:
-    access_clarity: 61.7
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 29.3
-    developer_ergonomics: 75.5
+    contract_quality: 33.0
+    developer_ergonomics: 66.9
     discoverability: 86.7
-    operational_transparency: 28.6
+    operational_transparency: 52.4
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 37.4
+  previous_composite: 55.3
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 1
+      derived: 2
       marker_coverage: 100.0
-      total: 1
+      total: 2
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: rising
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
+screenshot: https://apis.io/screenshots/ktemia/ktemia-2026-12-08T223718.png
 security:
 - kind: authentication
   name: Ktemia Authentication
@@ -379,6 +422,14 @@ security:
   name: Ktemia Vulnerability Disclosure
   slug: ktemia-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 3
+skills:
+- name: ktemia-search-cars
+  slug: ktemia-search-cars
+- name: ktemia-search-flights
+  slug: ktemia-search-flights
+- name: ktemia-search-hotels
+  slug: ktemia-search-hotels
 slug: ktemia
 tags:
 - Travel
@@ -387,5 +438,8 @@ tags:
 - Hotels
 - Cars
 - Real Estate
+- Car Rental
+- Price Comparison
+- MCP
 website: https://www.ktemia.com/
 ---

@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 59.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -256,7 +258,7 @@ rules:
   slug: gridstatus-rules
 score:
   band: thin
-  composite: 31.1
+  composite: 31.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -265,9 +267,9 @@ score:
       mean: 13.2
       score: 4.9
       weight: 0.15
-    base: 32.33
+    base: 32.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.09
+    uncapped: 31.68
   coverage:
     artifact_dirs: 19
     catalog_earned: 47.5
@@ -275,12 +277,12 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
     access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 56.7
-    developer_ergonomics: 31.0
+    contract_quality: 59.7
+    developer_ergonomics: 30.2
     discoverability: 75.0
     operational_transparency: 11.9
   previous_composite: 31.1
@@ -289,8 +291,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 50.0
-      total: 24
+      marker_coverage: 100.0
+      total: 12
     mcp: first-party
   regulatory:
     applies: true
@@ -298,8 +300,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

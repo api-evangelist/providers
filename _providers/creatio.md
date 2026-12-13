@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,14 +44,19 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.5
-  scored_at: '2026-11-28'
+  score: 22.7
+  scored_at: '2026-12-12'
 api_count: 8
 apis:
 - baseURL: https://mycreatio.com/0/odata
   baseurl_source: declared
   description: OData 4 (recommended) and legacy OData 3 access to Creatio platform entities. The OData 4 service is at /0/odata with EDMX metadata at /0/odata/$metadata; supports $filter/$select/$expand/$orderby/$to
   name: Creatio OData API
+  phrasing_intents:
+  - id: post_0_odata_odataid
+    intent: Add a contact to the Contact collection
+    question: How do I add a new contact to the Contact collection?
+  phrasing_ops: 1
   slug: creatio-odata-api
 - description: 'RESTful DataService web service for reading and writing platform records via InsertQuery, SelectQuery, UpdateQuery, DeleteQuery, and BatchQuery over HTTP POST. Supports JSON/XML/CSV/JSV serialization '
   name: Creatio DataService API
@@ -64,21 +71,41 @@ apis:
   baseurl_source: declared
   description: The Clear Bundles API from Creatio — 1 operation(s) for clear bundles.
   name: Creatio Clear Bundles API
+  phrasing_intents:
+  - id: post_clear_bundles
+    intent: Stop bundling and remove bundle files
+    question: How do I stop minified bundles being generated and delete the bundles?
+  phrasing_ops: 1
   slug: creatio-clear-bundles-api
 - baseURL: https://mycreatio.com/0/odata
   baseurl_source: declared
   description: The Minify Content API from Creatio — 1 operation(s) for minify content.
   name: Creatio Minify Content API
+  phrasing_intents:
+  - id: post_minify_content
+    intent: Minify static content into bundle files
+    question: How do I bundle and minify a directory of static content in Creatio?
+  phrasing_ops: 1
   slug: creatio-minify-content-api
 - baseURL: https://mycreatio.com/0/odata
   baseurl_source: declared
   description: The Odata API from Creatio — 1 operation(s) for odata.
   name: Creatio Odata API
+  phrasing_intents:
+  - id: post_0_odata_odataid
+    intent: Add a contact to the Contact collection
+    question: How do I add a new contact to the Contact collection?
+  phrasing_ops: 1
   slug: creatio-odata-api
 - baseURL: https://mycreatio.com/0/odata
   baseurl_source: declared
   description: The Process Content API from Creatio — 1 operation(s) for process content.
   name: Creatio Process Content API
+  phrasing_intents:
+  - id: get_process_content
+    intent: Get process content
+    question: What is the primary endpoint for process content?
+  phrasing_ops: 1
   slug: creatio-process-content-api
 artifact_total: 21
 asyncapis:
@@ -348,7 +375,7 @@ rules:
   slug: creatio-rules
 score:
   band: strong
-  composite: 59.8
+  composite: 57.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -363,9 +390,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.33
+    base: 56.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.77
+    uncapped: 57.77
   coverage:
     artifact_dirs: 38
     catalog_earned: 83.8
@@ -373,12 +400,12 @@ score:
     catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.0
   facets:
-    access_clarity: 83.0
+    access_clarity: 72.3
     contract_governance: 35.6
     contract_quality: 29.6
-    developer_ergonomics: 71.4
+    developer_ergonomics: 72.1
     discoverability: 80.4
     operational_transparency: 59.5
   jurisdiction:
@@ -401,8 +428,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

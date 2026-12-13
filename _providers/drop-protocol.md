@@ -4,6 +4,6 @@ layout: provider
 name: drop-protocol
 nav: Providers
 network: true
-random_paper: 12
+random_paper: 20
 slug: drop-protocol
 ---

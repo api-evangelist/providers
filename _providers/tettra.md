@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -182,7 +184,7 @@ plans:
 - name: Tettra Plans Pricing
   plan_count: 2
   slug: tettra-plans-pricing
-random_paper: 10
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: Tettra Rate Limits
@@ -216,9 +218,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.21
+    base: 30.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.74
+    uncapped: 28.72
   coverage:
     artifact_dirs: 20
     catalog_earned: 53.3
@@ -231,7 +233,7 @@ score:
     access_clarity: 12.8
     contract_governance: 9.8
     contract_quality: 63.9
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 66.1
     operational_transparency: 26.2
   previous_composite: 28.7
@@ -248,8 +250,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

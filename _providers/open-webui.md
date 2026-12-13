@@ -18,16 +18,17 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.2
-  scored_at: '2026-11-28'
+  score: 23.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -70,10 +72,10 @@ apis:
   slug: open-webui-ollama-api
 - baseURL: http://localhost:3000/api/v1
   baseurl_source: declared
-  description: The Chat Completions API from Open WebUI — 1 operation(s) for chat completions.
+  description: The Chat Completions API from Open WebUI, for chat completions.
   name: Open WebUI Chat Completions API
   slug: open-webui-chat-completions-api
-artifact_total: 15
+artifact_total: 19
 collections:
 - collection_type: open
   name: Open WebUI Anthropic API
@@ -88,6 +90,119 @@ collections:
   name: Open WebUI API
   slug: open-open-webui
 common:
+- group: design
+  href: https://artifacts.apis.io/open-webui/rules/open-webui-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/open-webui-rules.yml
+- group: design
+  href: https://artifacts.apis.io/open-webui/json-ld/open-webui-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/open-webui-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/open-webui/vocabulary/open-webui-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/open-webui-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/open-webui/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/open-webui/data-model/open-webui-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/open-webui-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/open-webui/errors/open-webui-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/open-webui-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/open-webui/conformance/open-webui-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/open-webui-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/open-webui/llms/open-webui-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/open-webui-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/open-webui/well-known/open-webui-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/open-webui-security.txt
+- group: agent
+  href: https://artifacts.apis.io/open-webui/well-known/open-webui-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/open-webui-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/open-webui/hosts/open-webui-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/open-webui-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/open-webui/integrations/open-webui-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/open-webui-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/open-webui/vendors/open-webui-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/open-webui-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/open-webui/packages/open-webui-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/open-webui-packages.yml
+- group: build
+  href: https://artifacts.apis.io/open-webui/packages/open-webui-packages.yml
+  title: ''
+  type: Packages
+  url: packages/open-webui-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://openwebui.com/o/help
+- group: auth
+  title: ''
+  type: Security
+  url: https://github.com/open-webui/open-webui/security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://openwebui.com/o/news
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/accelerator
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://github.com/open-webui/open-webui/releases
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.openwebui.com/reference
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.openwebui.com/features/open-terminal/setup/connecting
+- group: auth
+  href: https://artifacts.apis.io/open-webui/security/open-webui-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/open-webui-vulnerability-disclosure.yml
+- group: other
+  href: https://artifacts.apis.io/open-webui/capabilities/open-webui-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/open-webui-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/open-webui/agentic-access/open-webui-agentic-access.yml
   title: ''
@@ -138,6 +253,10 @@ common:
   title: ''
   type: Blog
   url: https://openwebui.com/blog
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/open-webui/open-terminal
 created: '2026-05-08'
 description: Open WebUI is a self-hosted, open-source web UI for LLMs (notably Ollama and OpenAI-compatible backends). It exposes a REST API for chats, models, prompts, knowledge (RAG), users, and tools. Distributed under a modified BSD-3-Clause license; primarily run via Docker or pip on your own infrastructure.
 finops:
@@ -149,6 +268,18 @@ finops:
   slug: open-webui-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/open-webui.png
+json_schemas:
+- name: ChatCompletionRequest
+  property_count: 5
+  slug: open-webui-chat-completion-request
+- name: Message
+  property_count: 2
+  slug: open-webui-message
+jsonld:
+- class_count: 4
+  name: Open Webui Context
+  property_count: 13
+  slug: open-webui-context
 layout: provider
 modified: '2026-05-08'
 name: Open WebUI
@@ -157,15 +288,15 @@ network: true
 overview: 'Open WebUI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Anthropic API, Ollama API, Chat Completions API, and 1 more. Tagged areas include LLM, Open Source, Self-Hosted, Ollama, and Chat UI.
 
 
-  The Open WebUI catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Open WebUI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Open WebUI''s developer surface includes authentication, engineering blog, and 9 more developer resources.'
+  Open WebUI''s developer surface includes support, changelog, API reference, getting-started guide, authentication, engineering blog, and 30 more developer resources.'
 plans:
 - name: Open WebUI Plans Pricing
   plan_count: 1
   slug: open-webui-plans-pricing
-random_paper: 5
+random_paper: 11
 rate_limits:
 - limit_count: 2
   name: Open WebUI Rate Limits
@@ -184,15 +315,15 @@ rules:
     warn: 1
   slug: open-webui-rules
 score:
-  band: thin
-  composite: 28.3
+  band: developing
+  composite: 44.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.44
+      contribution: 0.87
       facet: regulatory
       mean: 15.1
-      score: 5.5
+      score: 20.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -200,41 +331,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.43
+    base: 43.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.29
+    uncapped: 44.14
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 40.5
+    artifact_dirs: 31
+    catalog_earned: 55.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 74.5
+    catalog_gap: 59.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 15.8
   facets:
     access_clarity: 4.3
-    contract_governance: 13.6
-    contract_quality: 48.7
-    developer_ergonomics: 40.5
-    discoverability: 64.3
-    operational_transparency: 9.5
+    contract_governance: 22.0
+    contract_quality: 58.6
+    developer_ergonomics: 69.1
+    discoverability: 76.8
+    operational_transparency: 33.3
   previous_composite: 28.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 20.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -248,6 +382,10 @@ security:
   name: Open WebUI Domain Security
   slug: open-webui-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Open WebUI Vulnerability Disclosure
+  slug: open-webui-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: open-webui
 tags:
 - LLM

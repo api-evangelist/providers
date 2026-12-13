@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: The Hidden Road prime brokerage and clearing API suite, announced generally available on 2023-05-04. Four service surfaces are confirmed live under https://api.hiddenroad.com/v0/ — accountactivity, me
@@ -143,7 +145,7 @@ plans:
 - name: Hidden Road Plans Pricing
   plan_count: 0
   slug: hidden-road-plans-pricing
-random_paper: 21
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Hidden Road Rate Limits
@@ -164,9 +166,9 @@ score:
       mean: 20.6
       score: 37.0
       weight: 0.15
-    base: 20.67
+    base: 20.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.13
+    uncapped: 23.05
   coverage:
     artifact_dirs: 16
     catalog_earned: 37.0
@@ -179,7 +181,7 @@ score:
     access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 66.1
     operational_transparency: 0.0
   previous_composite: 23.1
@@ -192,8 +194,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 37.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

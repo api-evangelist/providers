@@ -14,13 +14,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -43,14 +45,14 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-28'
+  score: 29.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Connect AMBI to supported AI tools through remote MCP, explore the Mac CLI, or enquire about the AmbientOS partner API.
   name: AmbientOS Partner API
   slug: ambientos-partner-api
-artifact_total: 4
+artifact_total: 3
 common:
 - group: agent
   href: https://artifacts.apis.io/slate-hq-uk/mcp/slate-hq-uk-hosted-mcp.yml
@@ -128,6 +130,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/slate-hq-uk-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://slate-hq.uk/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-10-29'
   detail: The provider's developer portal does not publish any machine‑readable API contract (no OpenAPI, GraphQL, AsyncAPI, gRPC or WSDL) and only describes the partner API in prose.
@@ -147,27 +153,22 @@ network: true
 overview: 'slate-hq-uk is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Productivity, AmbientOS, Privacy, and United Kingdom.
 
 
-  slate-hq-uk''s developer surface includes documentation, getting-started guide, support, engineering blog, signup flow, and 12 more developer resources.'
-random_paper: 2
-scopes:
-- name: slate-hq-uk Scopes
-  scope_count: 0
-  slug: slate-hq-uk-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+  slate-hq-uk''s developer surface includes documentation, getting-started guide, support, engineering blog, signup flow, and 13 more developer resources.'
+random_paper: 4
 score:
   band: emerging
-  composite: 22.3
+  composite: 22.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.01
+      contribution: -0.36
       facet: regulatory
       mean: 15.1
-      score: 21.8
+      score: 12.7
       weight: 0.15
-    base: 21.28
+    base: 22.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.29
+    uncapped: 22.0
   coverage:
     artifact_dirs: 21
     catalog_earned: 32.0
@@ -175,12 +176,12 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 38.1
+    developer_ergonomics: 43.5
     discoverability: 60.0
     operational_transparency: 0.0
   jurisdiction:
@@ -206,9 +207,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 12.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

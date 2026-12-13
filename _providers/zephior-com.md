@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 11.7
-  scored_at: '2026-11-28'
+  score: 11.4
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Read Zephior service information and search published resources. Public read‑only API.
@@ -190,6 +192,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/zephior-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zephior/zephior-agent-toolkit
 created: '2026-10-31'
 description: Zephior provides a global tender API that democratizes access to public procurement opportunities. Their platform aggregates data from over 10,000 procurement portals, offering searchable tender listings, pricing insights, and end‑to‑end bid execution tools. The service targets businesses seeking to discover and win public contracts worldwide, delivering read‑only APIs and agent tools without exposing customer data.
 image: https://zephior.com/og-image.png?v=20261011
@@ -201,15 +207,15 @@ network: true
 overview: 'zephior-com is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Procurement, Tender, and Marketplace.
 
 
-  zephior-com''s developer surface includes sandbox, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 23 more developer resources.'
+  zephior-com''s developer surface includes sandbox, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 24 more developer resources.'
 plans:
 - name: zephior-com Plans Pricing
   plan_count: 8
   slug: zephior-com-plans-pricing
-random_paper: 15
+random_paper: 13
 score:
   band: thin
-  composite: 36.7
+  composite: 36.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -218,9 +224,9 @@ score:
       mean: 15.1
       score: 23.5
       weight: 0.15
-    base: 35.42
+    base: 35.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.68
+    uncapped: 36.48
   coverage:
     artifact_dirs: 20
     catalog_earned: 44.0
@@ -228,12 +234,12 @@ score:
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 83.0
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 44.6
+    developer_ergonomics: 43.6
     discoverability: 75.0
     operational_transparency: 14.3
   needs_work:
@@ -253,8 +259,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

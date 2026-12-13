@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -118,8 +120,8 @@ modified: '2026-10-26'
 name: Celcuity
 nav: Providers
 network: true
-overview: Celcuity is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Cancer therapies, Clinical Trials, Breast Cancer, Prostate Cancer, and Solid tumors.
-random_paper: 8
+overview: Celcuity is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Cancer therapies, Clinical Trials, Breast Cancer, Prostate Cancer, and Solid Tumors.
+random_paper: 26
 score:
   band: emerging
   composite: 11.9
@@ -163,8 +165,8 @@ score:
     regime: Health
     regime_id: health
     score: 10.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -182,6 +184,6 @@ tags:
 - Clinical Trials
 - Breast Cancer
 - Prostate Cancer
-- Solid tumors
+- Solid Tumors
 website: https://www.celcuity.com/
 ---

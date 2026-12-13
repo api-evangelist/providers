@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Flexim API provides endpoints for managing collections, pages, filters, images, and SEO automation.
@@ -52,6 +54,11 @@ apis:
   slug: flexim-io-api
 artifact_total: 8
 common:
+- group: other
+  href: https://artifacts.apis.io/flexim-io/capabilities/flexim-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/flexim-io-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/flexim-io/plans/flexim-io-plans-pricing.yml
   title: ''
@@ -174,12 +181,12 @@ overview: 'Flexim is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Flexim catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Flexim''s developer surface includes pricing, documentation, engineering blog, and 16 more developer resources.'
+  Flexim''s developer surface includes pricing, documentation, engineering blog, and 17 more developer resources.'
 plans:
 - name: Flexim Plans Pricing
   plan_count: 3
   slug: flexim-io-plans-pricing
-random_paper: 22
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -195,7 +202,7 @@ rules:
   slug: flexim-io-rules
 score:
   band: thin
-  composite: 29.4
+  composite: 29.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -204,22 +211,22 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 29.07
+    base: 29.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.4
+    uncapped: 29.34
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 63.8
     catalog_earned_first_party: 12.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 21.1
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 64.3
     operational_transparency: 0.0
   needs_work:
@@ -243,13 +250,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/flexim-io/flexim-io-2026-12-08T205906.png
 security:
 - kind: domain-security
   name: Flexim Domain Security

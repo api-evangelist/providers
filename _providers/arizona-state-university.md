@@ -11,38 +11,47 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.1
-  scored_at: '2026-11-28'
-api_count: 12
+  score: 23.9
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 1
+  human_in_the_loop: 1
+  name: Arizona State University Agentic Access
+  operation_count: 110
+  slug: arizona-state-university-agentic-access
+  summary_line: 110 operations · 1 acting · 1 human-in-the-loop
+api_count: 1
 apis:
 - description: 'ASU''s own Shibboleth Identity Provider, entityID urn:mace:incommon:asu.edu, asserting the scope asu.edu. ASU publishes the signed entity descriptor from its own host at shibboleth2.asu.edu (200, 1559 '
   name: ASU Shibboleth SAML 2.0 Identity Provider
@@ -80,8 +89,249 @@ apis:
 - description: ASU's Research Organization Registry record, ror.org/03efmqc40, established 1885, status active, domain asu.edu, carrying 11 Crossref Funder IDs, GRID grid.215654.1 and two ISNIs. A registry membershi
   name: ROR organization record (03efmqc40)
   slug: ror-registration
-artifact_total: 19
+- baseURL: https://shibboleth2.asu.edu/idp/shibboleth
+  baseurl_source: declared
+  description: Operations related to student academic plans
+  name: Arizona State University Academic Plan API
+  slug: arizona-state-university-academic-plan-api
+- baseURL: https://shibboleth2.asu.edu/idp/shibboleth
+  baseurl_source: declared
+  description: Operations related to academic status reports
+  name: Arizona State University Academic Status Report API
+  slug: arizona-state-university-academic-status-report-api
+- baseURL: https://shibboleth2.asu.edu/idp/shibboleth
+  baseurl_source: declared
+  description: Operations related to advising notes
+  name: Arizona State University Advising Note API
+  slug: arizona-state-university-advising-note-api
+- baseURL: https://shibboleth2.asu.edu/idp/shibboleth
+  baseurl_source: declared
+  description: Operations related to ASU Sync class overrides
+  name: Arizona State University ASU Sync Class Override API
+  slug: arizona-state-university-asu-sync-class-override-api
+- baseURL: https://shibboleth2.asu.edu/idp/shibboleth
+  baseurl_source: declared
+  description: Operations related to class instances and instructors
+  name: Arizona State University Class API
+  slug: arizona-state-university-class-api
+- baseURL: https://shibboleth2.asu.edu/idp/shibboleth
+  baseurl_source: declared
+  description: Operations related to various codesets
+  name: Arizona State University Codeset API
+  slug: arizona-state-university-codeset-api
+- baseURL: https://shibboleth2.asu.edu/idp/shibboleth
+  baseurl_source: declared
+  description: Operations related to course offerings
+  name: Arizona State University Course API
+  slug: arizona-state-university-course-api
+- baseURL: https://shibboleth2.asu.edu/idp/shibboleth
+  baseurl_source: declared
+  description: Operations related to credit by exam records
+  name: Arizona State University Credit By Exam API
+  slug: arizona-state-university-credit-by-exam-api
+- baseURL: https://shibboleth2.asu.edu/idp/shibboleth
+  baseurl_source: declared
+  description: Operations related to student degree records
+  name: Arizona State University Degree API
+  slug: arizona-state-university-degree-api
+- baseURL: https://shibboleth2.asu.edu/idp/shibboleth
+  baseurl_source: declared
+  description: Operations related to student enrollments
+  name: Arizona State University Enrollment API
+  slug: arizona-state-university-enrollment-api
+- baseURL: https://shibboleth2.asu.edu/idp/shibboleth
+  baseurl_source: declared
+  description: Operations related to parent/guest access records
+  name: Arizona State University Guest Access API
+  slug: arizona-state-university-guest-access-api
+- baseURL: https://shibboleth2.asu.edu/idp/shibboleth
+  baseurl_source: declared
+  description: Operations related to LMS user announcements
+  name: Arizona State University LMS User Announcement API
+  slug: arizona-state-university-lms-user-announcement-api
+- baseURL: https://shibboleth2.asu.edu/idp/shibboleth
+  baseurl_source: declared
+  description: Operations related to LMS user assignments
+  name: Arizona State University LMS User Assignment API
+  slug: arizona-state-university-lms-user-assignment-api
+- baseURL: https://shibboleth2.asu.edu/idp/shibboleth
+  baseurl_source: declared
+  description: Operations related to mailing address records
+  name: Arizona State University Mailing Address API
+  slug: arizona-state-university-mailing-address-api
+- baseURL: https://shibboleth2.asu.edu/idp/shibboleth
+  baseurl_source: declared
+  description: Operations related to the current authenticated user
+  name: Arizona State University Me API
+  slug: arizona-state-university-me-api
+- baseURL: https://shibboleth2.asu.edu/idp/shibboleth
+  baseurl_source: declared
+  description: Operations related to person records
+  name: Arizona State University Person API
+  slug: arizona-state-university-person-api
+- baseURL: https://shibboleth2.asu.edu/idp/shibboleth
+  baseurl_source: declared
+  description: Operations related to phone records
+  name: Arizona State University Phone API
+  slug: arizona-state-university-phone-api
+- baseURL: https://shibboleth2.asu.edu/idp/shibboleth
+  baseurl_source: declared
+  description: Endpoints for retrieving posted transfer work for students.
+  name: Arizona State University Posted Transfer Work API
+  slug: arizona-state-university-posted-transfer-work-api
+- baseURL: https://shibboleth2.asu.edu/idp/shibboleth
+  baseurl_source: declared
+  description: Operations related to user principals and identities
+  name: Arizona State University Principal API
+  slug: arizona-state-university-principal-api
+- baseURL: https://shibboleth2.asu.edu/idp/shibboleth
+  baseurl_source: declared
+  description: Operations related to PeopleSoft user role memberships
+  name: Arizona State University PS User Role Membership API
+  slug: arizona-state-university-ps-user-role-membership-api
+- baseURL: https://shibboleth2.asu.edu/idp/shibboleth
+  baseurl_source: declared
+  description: Operations related to received transfer work records
+  name: Arizona State University Received Transfer Work API
+  slug: arizona-state-university-received-transfer-work-api
+- baseURL: https://shibboleth2.asu.edu/idp/shibboleth
+  baseurl_source: declared
+  description: Operations related to SCAP partner data
+  name: Arizona State University SCAP Partner API
+  slug: arizona-state-university-scap-partner-api
+- baseURL: https://shibboleth2.asu.edu/idp/shibboleth
+  baseurl_source: declared
+  description: Operations related to service indicator records
+  name: Arizona State University Service Indicator API
+  slug: arizona-state-university-service-indicator-api
+- baseURL: https://shibboleth2.asu.edu/idp/shibboleth
+  baseurl_source: declared
+  description: Operations related to service subscriptions
+  name: Arizona State University Service Subscription API
+  slug: arizona-state-university-service-subscription-api
+- baseURL: https://shibboleth2.asu.edu/idp/shibboleth
+  baseurl_source: declared
+  description: Operations related to student career terms
+  name: Arizona State University Student Career Term API
+  slug: arizona-state-university-student-career-term-api
+- baseURL: https://shibboleth2.asu.edu/idp/shibboleth
+  baseurl_source: declared
+  description: Operations related to student group memberships
+  name: Arizona State University Student Group Membership API
+  slug: arizona-state-university-student-group-membership-api
+- baseURL: https://shibboleth2.asu.edu/idp/shibboleth
+  baseurl_source: declared
+  description: Endpoints for retrieving Suncard photos for students.
+  name: Arizona State University Suncard Photo API
+  slug: arizona-state-university-suncard-photo-api
+- baseURL: https://shibboleth2.asu.edu/idp/shibboleth
+  baseurl_source: declared
+  description: Operations related to visa and permit records
+  name: Arizona State University Visa Permit API
+  slug: arizona-state-university-visa-permit-api
+- baseURL: https://shibboleth2.asu.edu/idp/shibboleth
+  baseurl_source: declared
+  description: Operations related to Zoom user information
+  name: Arizona State University Zoom User API
+  slug: arizona-state-university-zoom-user-api
+artifact_total: 97
 common:
+- group: agent
+  href: https://artifacts.apis.io/arizona-state-university/agentic-access/arizona-state-university-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/arizona-state-university-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/arizona-state-university/rules/arizona-state-university-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/arizona-state-university-rules.yml
+- group: design
+  href: https://artifacts.apis.io/arizona-state-university/json-ld/arizona-state-university-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/arizona-state-university-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/arizona-state-university/vocabulary/arizona-state-university-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/arizona-state-university-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/arizona-state-university/data-model/arizona-state-university-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/arizona-state-university-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/arizona-state-university/errors/arizona-state-university-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/arizona-state-university-problem-types.yml
+- group: auth
+  href: https://artifacts.apis.io/arizona-state-university/well-known/arizona-state-university-weblogin-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/arizona-state-university-weblogin-security.txt
+- group: auth
+  href: https://artifacts.apis.io/arizona-state-university/well-known/arizona-state-university-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/arizona-state-university-security.txt
+- group: auth
+  href: https://artifacts.apis.io/arizona-state-university/well-known/arizona-state-university-prism-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/arizona-state-university-prism-security.txt
+- group: auth
+  href: https://artifacts.apis.io/arizona-state-university/well-known/arizona-state-university-keep-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/arizona-state-university-keep-security.txt
+- group: auth
+  href: https://artifacts.apis.io/arizona-state-university/well-known/arizona-state-university-eadvs-cscc-catalog-api-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/arizona-state-university-eadvs-cscc-catalog-api-security.txt
+- group: auth
+  href: https://artifacts.apis.io/arizona-state-university/well-known/arizona-state-university-dataverse-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/arizona-state-university-dataverse-security.txt
+- group: agent
+  href: https://artifacts.apis.io/arizona-state-university/well-known/arizona-state-university-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/arizona-state-university-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/arizona-state-university/hosts/arizona-state-university-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/arizona-state-university-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/arizona-state-university/integrations/arizona-state-university-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/arizona-state-university-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/arizona-state-university/vendors/arizona-state-university-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/arizona-state-university-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.asu.edu/about/terms-of-use
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.asu.edu/about/privacy/security
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.asu.edu/about/leadership
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.asu.edu/
 - group: company
   title: ''
   type: Website
@@ -199,6 +449,148 @@ finops:
   slug: arizona-state-university-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/arizona-state-university.png
+json_schemas:
+- name: AcadPlan
+  property_count: 41
+  slug: arizona-state-university-acad-plan
+- name: AcademicStatusReport
+  property_count: 12
+  slug: arizona-state-university-academic-status-report
+- name: AdmissionsApplicationFee
+  property_count: 16
+  slug: arizona-state-university-admissions-application-fee
+- name: AdvisingNote
+  property_count: 12
+  slug: arizona-state-university-advising-note
+- name: AsuSyncClassOverride
+  property_count: 7
+  slug: arizona-state-university-asu-sync-class-override
+- name: AsuSyncClassOverridesByClassNumber
+  property_count: 0
+  slug: arizona-state-university-asu-sync-class-overrides-by-class-number
+- name: AsuriteIdList
+  property_count: 0
+  slug: arizona-state-university-asurite-id-list
+- name: ClassInstructorsByStrm
+  property_count: 0
+  slug: arizona-state-university-class-instructors-by-strm
+- name: ClassListingEntry
+  property_count: 0
+  slug: arizona-state-university-class-listing-entry
+- name: ClassResponseFull
+  property_count: 48
+  slug: arizona-state-university-class-response-full
+- name: CodesetAcadPlan
+  property_count: 65
+  slug: arizona-state-university-codeset-acad-plan
+- name: CodesetCollege
+  property_count: 9
+  slug: arizona-state-university-codeset-college
+- name: CourseOfferingTerm
+  property_count: 37
+  slug: arizona-state-university-course-offering-term
+- name: CreditByExam
+  property_count: 37
+  slug: arizona-state-university-credit-by-exam
+- name: DegreeResponse
+  property_count: 12
+  slug: arizona-state-university-degree-response
+- name: EmplidList
+  property_count: 0
+  slug: arizona-state-university-emplid-list
+- name: EnrollmentByStrm
+  property_count: 0
+  slug: arizona-state-university-enrollment-by-strm
+- name: EnrollmentResponseByClass
+  property_count: 3
+  slug: arizona-state-university-enrollment-response-by-class
+- name: EnrollmentRoster
+  property_count: 6
+  slug: arizona-state-university-enrollment-roster
+- name: ExternalOrganization
+  property_count: 8
+  slug: arizona-state-university-external-organization
+- name: GuestAccess
+  property_count: 21
+  slug: arizona-state-university-guest-access
+- name: LmsAnnouncementsByCourseId
+  property_count: 0
+  slug: arizona-state-university-lms-announcements-by-course-id
+- name: LmsAssignmentsByCourseId
+  property_count: 0
+  slug: arizona-state-university-lms-assignments-by-course-id
+- name: LmsUserAnnouncement
+  property_count: 14
+  slug: arizona-state-university-lms-user-announcement
+- name: LmsUserAssignment
+  property_count: 21
+  slug: arizona-state-university-lms-user-assignment
+- name: MailingAddress
+  property_count: 15
+  slug: arizona-state-university-mailing-address
+- name: MailingAddressesByAddressTypeCode
+  property_count: 0
+  slug: arizona-state-university-mailing-addresses-by-address-type-code
+- name: Me
+  property_count: 6
+  slug: arizona-state-university-me
+- name: OnetCareerData
+  property_count: 12
+  slug: arizona-state-university-onet-career-data
+- name: PatchRequest
+  property_count: 5
+  slug: arizona-state-university-patch-request
+- name: Person
+  property_count: 12
+  slug: arizona-state-university-person
+- name: Phone
+  property_count: 8
+  slug: arizona-state-university-phone
+- name: PhonesByPhoneTypeCode
+  property_count: 0
+  slug: arizona-state-university-phones-by-phone-type-code
+- name: PostedTransferWork
+  property_count: 30
+  slug: arizona-state-university-posted-transfer-work
+- name: Principal
+  property_count: 9
+  slug: arizona-state-university-principal
+- name: PsUserRoleMembership
+  property_count: 2
+  slug: arizona-state-university-ps-user-role-membership
+- name: ReceivedTransferWork
+  property_count: 12
+  slug: arizona-state-university-received-transfer-work
+- name: ScapPartner
+  property_count: 15
+  slug: arizona-state-university-scap-partner
+- name: ServiceIndicator
+  property_count: 13
+  slug: arizona-state-university-service-indicator
+- name: ServiceSubscription
+  property_count: 10
+  slug: arizona-state-university-service-subscription
+- name: StudentCareerTerm
+  property_count: 47
+  slug: arizona-state-university-student-career-term
+- name: StudentGroupMembership
+  property_count: 6
+  slug: arizona-state-university-student-group-membership
+- name: SuncardPhotosByEmplid
+  property_count: 0
+  slug: arizona-state-university-suncard-photos-by-emplid
+- name: TermCareer
+  property_count: 6
+  slug: arizona-state-university-term-career
+- name: VisaPermit
+  property_count: 7
+  slug: arizona-state-university-visa-permit
+- name: ZoomUser
+  property_count: 12
+  slug: arizona-state-university-zoom-user
+- name: ZoomUsersByEmplid
+  property_count: 0
+  slug: arizona-state-university-zoom-users-by-emplid
 jsonld:
 - class_count: 11
   name: Arizona State University Context
@@ -209,50 +601,69 @@ modified: '2026-09-01'
 name: Arizona State University
 nav: Providers
 network: true
-overview: 'Arizona State University is listed with 12 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include University, Higher Education, Education, United States, and Arizona.
+overview: 'Arizona State University publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Academic Plan API, Academic Status Report API, Advising Note API, and 38 more. Tagged areas include University, Higher Education, Education, United States, and Arizona.
 
 
-  The Arizona State University catalog on APIs.io includes 1 JSON-LD context.
+  The Arizona State University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Arizona State University''s developer surface includes engineering blog, support, authentication, and 21 more developer resources.'
+  Arizona State University''s developer surface includes documentation, engineering blog, support, authentication, and 40 more developer resources.'
 plans:
 - name: Arizona State University Plans Pricing
   plan_count: 2
   slug: arizona-state-university-plans-pricing
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 1
   name: Arizona State University Rate Limits
   slug: arizona-state-university-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 91
+  extends:
+  - spectral:oas
+  name: Arizona State University API Rules
+  rule_count: 50
+  severity_counts:
+    error: 41
+    hint: 0
+    info: 1
+    warn: 8
+  slug: arizona-state-university-rules
 score:
-  band: emerging
-  composite: 25.0
+  band: developing
+  composite: 45.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.22
+      contribution: 1.8
       facet: regulatory
       mean: 18.4
-      score: 26.5
+      score: 30.4
       weight: 0.15
-    base: 23.81
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.02
+    uncapped: 44.95
   coverage:
-    artifact_dirs: 13
-    catalog_earned: 52.0
+    artifact_dirs: 26
+    catalog_earned: 63.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 63.0
+    catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 20.0
   facets:
-    access_clarity: 17.0
-    contract_governance: 0.0
-    contract_quality: 20.3
-    developer_ergonomics: 28.6
-    discoverability: 71.4
+    access_clarity: 25.5
+    contract_governance: 35.6
+    contract_quality: 74.3
+    developer_ergonomics: 27.9
+    discoverability: 78.6
     operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -263,20 +674,26 @@ score:
     - north-america
   previous_composite: 25.0
   provenance:
+    agentic_access: derived
     conformance: first-party
+    contracts:
+      callable: 0.0
+      derived: 0
+      marker_coverage: 100.0
+      total: 29
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 26.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/arizona-state-university/arizona-state-university-2026-06-20T172431.png
 security:
 - kind: authentication
@@ -290,7 +707,7 @@ security:
 - kind: vulnerability-disclosure
   name: Arizona State University Vulnerability Disclosure
   slug: arizona-state-university-vulnerability-disclosure
-  summary_line: no policy recorded
+  summary_line: security.txt · contact published
 slug: arizona-state-university
 tags:
 - University

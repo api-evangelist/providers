@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-28'
+  score: 36.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -420,7 +422,7 @@ arazzos:
 - description: Check a currency wallet balance, then only send a transfer to an existing recipient when funds are sufficient.
   name: Flutterwave Wallet Balance Guarded Payout
   slug: flutterwave-wallet-balance-guarded-payout-workflow
-artifact_total: 108
+artifact_total: 122
 collections:
 - collection_type: postman
   name: Flutterwave Banks API
@@ -501,6 +503,83 @@ collections:
   name: Flutterwave Banks AccountResolution Webhooks API
   slug: open-flutterwave-webhooks-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/flutterwave/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/flutterwave/rules/flutterwave-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/flutterwave-rules.yml
+- group: design
+  href: https://artifacts.apis.io/flutterwave/rules/flutterwave-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/flutterwave-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/flutterwave/data-model/flutterwave-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/flutterwave-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/flutterwave/conventions/flutterwave-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/flutterwave-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/flutterwave/conventions/flutterwave-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/flutterwave-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/flutterwave/errors/flutterwave-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/flutterwave-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/flutterwave/conformance/flutterwave-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/flutterwave-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/flutterwave/overlays/flutterwave-account-resolution-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/flutterwave-account-resolution-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/flutterwave/hosts/flutterwave-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/flutterwave-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/flutterwave/integrations/flutterwave-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/flutterwave-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/flutterwave/vendors/flutterwave-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/flutterwave-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/flutterwave/packages/flutterwave-packages.yml
+  title: ''
+  type: Packages
+  url: packages/flutterwave-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://app.flutterwave.com/register
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://developer.flutterwave.com/docs/changelog
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.flutterwave.com/api
 - group: other
   href: https://artifacts.apis.io/flutterwave/capabilities/flutterwave-capability-edges.yml
   title: ''
@@ -525,11 +604,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/flutterwave-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/flutterwave/scopes/flutterwave-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/flutterwave-scopes.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -839,6 +913,16 @@ common:
   title: ''
   type: DataLicense
   url: data-license/flutterwave-data-license.yml
+coverage:
+  checked: '2026-12-08'
+  detail: API hosts return 504/404 for OpenAPI files and no spec is published on the developer portal.
+  evidence:
+  - status: 504
+    url: https://api.flutterwave.cloud/openapi.json
+  - status: 404
+    url: https://api.flutterwave.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-24'
 description: Flutterwave is a pan-African payment infrastructure company providing the rails for businesses to accept, send, and manage money across Africa and globally. The Flutterwave for Business (F4B) v4 API exposes a unified surface for collections (cards, mobile money, bank transfer, USSD, OPay, virtual NUBANs), payouts (bank, mobile money, wallet-to-wallet across 30+ countries), real-time FX conversion, settlements, refunds, chargebacks, multi-currency wallets, KYC, card issuing, and bill payments. Flutterwave is one of the most valuable African fintech companies (unicorn status) and processes 20M+ API calls and 500k+ payments per day.
 examples:
@@ -893,21 +977,48 @@ graphqls:
   slug: flutterwave-graphql
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/flutterwave.png
 json_schemas:
+- name: BankList
+  property_count: 1
+  slug: flutterwave-bank-list
+- name: BranchList
+  property_count: 1
+  slug: flutterwave-branch-list
 - name: Flutterwave Charge
   property_count: 11
   slug: flutterwave-charge
 - name: Flutterwave Customer
   property_count: 7
   slug: flutterwave-customer
+- name: PaymentMethodList
+  property_count: 1
+  slug: flutterwave-payment-method-list
+- name: PaymentMethodRequest
+  property_count: 6
+  slug: flutterwave-payment-method-request
+- name: PaymentMethod
+  property_count: 8
+  slug: flutterwave-payment-method
 - name: Flutterwave Settlement
   property_count: 10
   slug: flutterwave-settlement
 - name: Flutterwave Transfer
   property_count: 12
   slug: flutterwave-transfer
+- name: VirtualAccountList
+  property_count: 1
+  slug: flutterwave-virtual-account-list
+- name: VirtualAccountRequest
+  property_count: 8
+  slug: flutterwave-virtual-account-request
+- name: VirtualAccount
+  property_count: 10
+  slug: flutterwave-virtual-account
 - name: Flutterwave Wallet Balance
   property_count: 4
   slug: flutterwave-wallet
+- name: WebhookEvent
+  property_count: 2
+  slug: flutterwave-webhook-event
 json_structures:
 - name: Flutterwave Charge Structure
   property_count: 0
@@ -928,14 +1039,14 @@ overview: 'Flutterwave publishes 1 API contract, indexed on the [APIs.io](https:
   The Flutterwave catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Flutterwave''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, support, pricing, and 69 more developer resources.'
+  Flutterwave''s developer surface includes signup flow, changelog, API reference, authentication, developer portal, documentation, getting-started guide, and 84 more developer resources.'
 plans:
 - name: Flutterwave Plans Pricing
   plan_count: 9
   slug: flutterwave-plans-pricing
-random_paper: 13
+random_paper: 5
 rate_limits:
-- limit_count: 0
+- limit_count: 8
   name: Flutterwave Rate Limits
   slug: flutterwave-rate-limits
 rules:
@@ -969,7 +1080,7 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 55.1
+  composite: 58.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -984,24 +1095,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.83
+    base: 57.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.08
+    uncapped: 57.98
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 69.0
+    artifact_dirs: 45
+    catalog_earned: 72.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 46.0
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.9
   facets:
     access_clarity: 61.7
-    contract_governance: 27.3
+    contract_governance: 31.8
     contract_quality: 66.2
-    developer_ergonomics: 67.9
+    developer_ergonomics: 65.7
     discoverability: 66.1
-    operational_transparency: 19.0
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -1010,19 +1121,22 @@ score:
   previous_composite: 55.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 19
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
     score: 25.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -1036,7 +1150,19 @@ security:
 - kind: domain-security
   name: Flutterwave Domain Security
   slug: flutterwave-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
+skill_count: 5
+skills:
+- name: flutterwave-charge-create-and-retrieve
+  slug: flutterwave-charge-create-and-retrieve
+- name: flutterwave-customers-create-and-retrieve
+  slug: flutterwave-customers-create-and-retrieve
+- name: flutterwave-orders-create-and-retrieve
+  slug: flutterwave-orders-create-and-retrieve
+- name: flutterwave-transfer-create-and-retrieve
+  slug: flutterwave-transfer-create-and-retrieve
+- name: flutterwave-virtual-accounts-create-and-retrieve
+  slug: flutterwave-virtual-accounts-create-and-retrieve
 slug: flutterwave
 tags:
 - Payments

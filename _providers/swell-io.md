@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.3
-  scored_at: '2026-11-28'
+  score: 24.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 71
   human_in_the_loop: 1
@@ -65,156 +67,617 @@ apis:
   baseurl_source: declared
   description: Saved shipping/billing addresses on an account.
   name: Swell Account Addresses API
+  phrasing_intents:
+  - id: listAccountAddresses
+    intent: List an account's addresses
+    question: What shipping and billing addresses does a customer have on file?
+  - id: createAccountAddress
+    intent: Add an address to an account
+    question: How do I add a new shipping address to a customer's account?
+  phrasing_ops: 2
   slug: swell-io-account-addresses-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Authenticated customer account operations.
   name: Swell Account API
+  phrasing_intents:
+  - id: frontendGetAccount
+    intent: Get the current customer's account
+    question: What email and phone are on the account I'm signed in as?
+  - id: frontendUpdateAccount
+    intent: Update the current customer's account
+    question: How do I change the email on my account?
+  - id: frontendCreateAccount
+    intent: Create a customer account
+    question: How do I sign up a new customer account?
+  - id: frontendListAccountAddresses
+    intent: List the current customer's addresses
+    question: What billing and shipping addresses are on file for my account?
+  - id: frontendCreateAccountAddress
+    intent: Add an address to the current account
+    question: How do I add a new shipping address to my account?
+  - id: frontendUpdateAccountAddress
+    intent: Update an address on the current account
+    question: How do I edit an address already saved on my account?
+  - id: frontendDeleteAccountAddress
+    intent: Delete an address from the current account
+    question: How do I remove an address from my account?
+  - id: frontendListAccountCards
+    intent: List saved cards on the current account
+    question: Which cards are saved on my account?
+  phrasing_ops: 10
   slug: swell-io-account-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Saved payment cards on an account.
   name: Swell Account Cards API
+  phrasing_intents:
+  - id: listAccountCards
+    intent: List a customer's saved cards
+    question: Which cards has a customer saved on file?
+  - id: createAccountCard
+    intent: Save a card to a customer's account
+    question: How do I save a card to a customer's account?
+  phrasing_ops: 2
   slug: swell-io-account-cards-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Store credit balances and transactions per account.
   name: Swell Account Credits API
+  phrasing_intents:
+  - id: listAccountCredits
+    intent: List a customer's account credits
+    question: What account credits have been issued to a customer?
+  - id: createAccountCredit
+    intent: Issue or adjust a customer account credit
+    question: How do I give a customer a credit on their account?
+  phrasing_ops: 2
   slug: swell-io-account-credits-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Login, logout, and session recovery.
   name: Swell Account Session API
+  phrasing_intents:
+  - id: frontendAccountLogin
+    intent: Log in to the storefront account
+    question: How does a shopper log in to their account on the storefront?
+  - id: frontendAccountLogout
+    intent: Log out of the storefront account
+    question: How does a shopper log out of their account?
+  - id: frontendAccountRecover
+    intent: Send a password recovery email
+    question: How does a shopper get a link to reset their password?
+  - id: frontendAccountResetPassword
+    intent: Reset a password with a recovery key
+    question: How do I set a new password after clicking a recovery link?
+  phrasing_ops: 4
   slug: swell-io-account-session-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Customer accounts including billing/shipping, saved cards, and history.
   name: Swell Accounts API
+  phrasing_intents:
+  - id: listAccounts
+    intent: List customer accounts
+    question: How do I get a list of all my customers?
+  - id: createAccount
+    intent: Create a customer account
+    question: How do I create a new customer account from my own system?
+  - id: getAccount
+    intent: Retrieve a customer account
+    question: How do I look up one customer's account details?
+  - id: updateAccount
+    intent: Update a customer account
+    question: How do I change a customer's email or phone number?
+  - id: deleteAccount
+    intent: Delete a customer account
+    question: How do I permanently remove a customer account?
+  phrasing_ops: 5
   slug: swell-io-accounts-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Product attributes used for filtering and faceted search.
   name: Swell Attributes API
+  phrasing_intents:
+  - id: listAttributes
+    intent: List product attributes
+    question: What attributes are available for products?
+  - id: createAttribute
+    intent: Create a product attribute
+    question: How do I add a new attribute like size or colour?
+  - id: frontendListAttributes
+    intent: List attributes for the storefront
+    question: Which attributes does the storefront use?
+  phrasing_ops: 3
   slug: swell-io-attributes-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Session-scoped shopping cart for the current visitor.
   name: Swell Cart API
+  phrasing_intents:
+  - id: frontendGetCart
+    intent: Get the current cart
+    question: What's in the shopper's cart right now?
+  - id: frontendUpdateCart
+    intent: Update the current cart
+    question: How do I change the items or totals in the shopper's cart?
+  - id: frontendAddCartItem
+    intent: Add a product to the cart
+    question: How do I add a product to the cart from a product page?
+  - id: frontendUpdateCartItem
+    intent: Change a cart item's quantity
+    question: How do I change how many of an item are in the cart?
+  - id: frontendRemoveCartItem
+    intent: Remove a cart item
+    question: How do I remove an item from the cart?
+  - id: frontendApplyCoupon
+    intent: Apply a coupon to the cart
+    question: How do I apply a discount coupon to the cart?
+  - id: frontendApplyGiftcard
+    intent: Apply a gift card to the cart
+    question: How do I apply a gift card to the cart?
+  - id: frontendRecoverCart
+    intent: Recover a cart from a recovery token
+    question: How do I restore a shopper's cart from a recovery link?
+  phrasing_ops: 8
   slug: swell-io-cart-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Pending purchase requests that can be converted into orders.
   name: Swell Carts API
+  phrasing_intents:
+  - id: listCarts
+    intent: List shopping carts
+    question: Which carts are still in progress on my store?
+  - id: createCart
+    intent: Create a shopping cart
+    question: How do I start a new cart for a customer?
+  - id: getCart
+    intent: Retrieve a shopping cart
+    question: What items and totals are in a specific cart?
+  - id: updateCart
+    intent: Update a shopping cart
+    question: How do I add an item to an existing cart?
+  - id: deleteCart
+    intent: Delete a shopping cart
+    question: Can I delete a cart that a customer abandoned?
+  phrasing_ops: 5
   slug: swell-io-carts-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Category tree and product taxonomy.
   name: Swell Categories API
+  phrasing_intents:
+  - id: listCategories
+    intent: List product categories
+    question: What product categories are set up in my store?
+  - id: createCategory
+    intent: Create a product category
+    question: How do I add a new category for organizing products?
+  - id: getCategory
+    intent: Retrieve a product category
+    question: How do I look up one category by its ID?
+  - id: updateCategory
+    intent: Update a product category
+    question: Can I rename or edit an existing category?
+  - id: deleteCategory
+    intent: Delete a product category
+    question: How do I remove a category I no longer use?
+  - id: frontendListCategories
+    intent: List categories for the storefront
+    question: What categories does the storefront show to customers?
+  - id: frontendGetCategory
+    intent: Retrieve a storefront category by slug
+    question: How do I fetch a category by its slug for the storefront?
+  phrasing_ops: 7
   slug: swell-io-categories-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Cart conversion and order placement.
   name: Swell Checkout API
+  phrasing_intents:
+  - id: frontendSubmitOrder
+    intent: Submit the cart as an order
+    question: How do I turn a shopper's cart into an order?
+  phrasing_ops: 1
   slug: swell-io-checkout-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Pages, custom data models, and stored records.
   name: Swell Content API
+  phrasing_intents:
+  - id: listPages
+    intent: List content pages
+    question: What pages exist on my site?
+  - id: createPage
+    intent: Create a content page
+    question: How do I add a new page to my site?
+  - id: getPage
+    intent: Retrieve a content page
+    question: How do I fetch one content page by ID?
+  - id: updatePage
+    intent: Update a content page
+    question: How do I edit an existing page?
+  - id: deletePage
+    intent: Delete a content page
+    question: How do I remove a page from my site?
+  - id: frontendListMenus
+    intent: List navigation menus
+    question: Which navigation menus are set up on the site?
+  - id: frontendListContent
+    intent: List records of a custom content model
+    question: How do I get all records of a custom content model?
+  - id: frontendGetContent
+    intent: Retrieve a custom content record
+    question: How do I fetch one record of a custom content model?
+  phrasing_ops: 8
   slug: swell-io-content-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Coupon definitions with codes, redemptions, and discount rules.
   name: Swell Coupons API
+  phrasing_intents:
+  - id: listCoupons
+    intent: List coupons
+    question: What coupons are available in my store?
+  - id: createCoupon
+    intent: Create a coupon
+    question: How do I create a new discount code for my store?
+  - id: getCoupon
+    intent: Get a coupon
+    question: How do I look up one coupon by ID?
+  - id: updateCoupon
+    intent: Update a coupon
+    question: How do I change the details of an existing coupon?
+  - id: deleteCoupon
+    intent: Delete a coupon
+    question: How do I remove a coupon from my store?
+  - id: frontendGetCoupon
+    intent: Validate a coupon code
+    question: How do I check whether a customer's coupon code is valid?
+  phrasing_ops: 6
   slug: swell-io-coupons-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Event records emitted by the platform.
   name: Swell Events API
+  phrasing_intents:
+  - id: listEvents
+    intent: List store events
+    question: What events have happened in my store recently?
+  phrasing_ops: 1
   slug: swell-io-events-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Stored files (images, attachments) served via Swell CDN.
   name: Swell Files API
+  phrasing_intents:
+  - id: listFiles
+    intent: List uploaded files
+    question: Which files have I uploaded to my store?
+  - id: uploadFile
+    intent: Upload a file
+    question: How do I upload an image or document to my store?
+  phrasing_ops: 2
   slug: swell-io-files-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Gift cards, debit transactions, and gift card products.
   name: Swell Gift Cards API
+  phrasing_intents:
+  - id: listGiftcards
+    intent: List gift cards
+    question: Which gift cards have been issued in my store?
+  - id: createGiftcard
+    intent: Create a gift card
+    question: How do I issue a new gift card?
+  - id: getGiftcard
+    intent: Retrieve a gift card
+    question: How do I look up a gift card by ID?
+  - id: updateGiftcard
+    intent: Update a gift card
+    question: Can I change the balance on an existing gift card?
+  - id: frontendGetGiftcard
+    intent: Check a gift card balance
+    question: How much is left on a gift card?
+  phrasing_ops: 5
   slug: swell-io-gift-cards-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Invoices generated for subscription billing cycles and B2B orders.
   name: Swell Invoices API
+  phrasing_intents:
+  - id: listInvoices
+    intent: List invoices
+    question: Which invoices have been issued to my customers?
+  - id: createInvoice
+    intent: Create an invoice
+    question: How do I issue an invoice to a customer?
+  - id: getInvoice
+    intent: Retrieve an invoice
+    question: How do I look up one invoice by ID?
+  - id: updateInvoice
+    intent: Update an invoice
+    question: Can I change an invoice after it's issued?
+  phrasing_ops: 4
   slug: swell-io-invoices-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Customer orders, line items, financial totals, and lifecycle.
   name: Swell Orders API
+  phrasing_intents:
+  - id: listOrders
+    intent: List orders
+    question: What orders have been placed in my store?
+  - id: createOrder
+    intent: Create an order
+    question: How do I create a new order for a customer?
+  - id: getOrder
+    intent: Retrieve an order
+    question: What are the details of one order?
+  - id: updateOrder
+    intent: Update an order
+    question: How do I change the status of an existing order?
+  - id: deleteOrder
+    intent: Delete an order
+    question: How do I delete an order?
+  - id: frontendListAccountOrders
+    intent: List my account's orders
+    question: Which orders belong to the signed-in customer?
+  - id: frontendGetAccountOrder
+    intent: Retrieve one of my orders
+    question: What is the status of an order I placed?
+  phrasing_ops: 7
   slug: swell-io-orders-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Payment transactions, refunds, and gateway settlement.
   name: Swell Payments API
+  phrasing_intents:
+  - id: listPayments
+    intent: List payments
+    question: Which payments have been processed on my store?
+  - id: createPayment
+    intent: Charge a customer
+    question: How do I charge a customer's card?
+  - id: getPayment
+    intent: Retrieve a payment
+    question: What is the status of a particular payment?
+  - id: updatePayment
+    intent: Update a payment
+    question: Can I change the status of an existing payment?
+  phrasing_ops: 4
   slug: swell-io-payments-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Product catalog including variants, options, bundles, gift cards, and subscription products.
   name: Swell Products API
+  phrasing_intents:
+  - id: listProducts
+    intent: List products
+    question: How do I list all products in my store?
+  - id: createProduct
+    intent: Create a product
+    question: How do I add a new product to my store?
+  - id: getProduct
+    intent: Retrieve a product
+    question: How do I look up one product by its ID?
+  - id: updateProduct
+    intent: Update a product
+    question: How do I change a product's price or description?
+  - id: deleteProduct
+    intent: Delete a product
+    question: How do I remove a product from my store?
+  - id: frontendListProducts
+    intent: List products for the storefront
+    question: How do I list products on the storefront?
+  - id: frontendGetProduct
+    intent: Look up a product by slug
+    question: How do I fetch a product's details from its slug?
+  phrasing_ops: 7
   slug: swell-io-products-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Automatic promotion rules applied at cart and checkout.
   name: Swell Promotions API
+  phrasing_intents:
+  - id: listPromotions
+    intent: List promotions
+    question: What promotions are currently active on my store?
+  - id: createPromotion
+    intent: Create a promotion
+    question: How do I add a new discount code for a sale?
+  - id: getPromotion
+    intent: Retrieve a promotion
+    question: How do I look up one promotion by its ID?
+  - id: updatePromotion
+    intent: Update a promotion
+    question: How do I change the discount amount on an existing promotion?
+  - id: deletePromotion
+    intent: Delete a promotion
+    question: How do I remove a promotion I no longer need?
+  phrasing_ops: 5
   slug: swell-io-promotions-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Shareable purchase links that prefill a cart.
   name: Swell Purchase Links API
+  phrasing_intents:
+  - id: listPurchaseLinks
+    intent: List purchase links
+    question: What purchase links have I created for my store?
+  - id: createPurchaseLink
+    intent: Create a purchase link
+    question: How do I create a one-time purchase link for a product?
+  phrasing_ops: 2
   slug: swell-io-purchase-links-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Refund records linked to a payment.
   name: Swell Refunds API
+  phrasing_intents:
+  - id: refundPayment
+    intent: Refund a payment
+    question: How do I refund a customer's payment?
+  - id: listRefunds
+    intent: List refunds
+    question: What refunds have been issued?
+  phrasing_ops: 2
   slug: swell-io-refunds-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Customer return merchandise authorizations.
   name: Swell Returns API
+  phrasing_intents:
+  - id: listReturns
+    intent: List return requests
+    question: Which return requests have been filed on my store?
+  - id: createReturn
+    intent: Open a return request
+    question: How do I open a return request for a customer?
+  - id: getReturn
+    intent: Retrieve a return request
+    question: What is the status of a specific return request?
+  - id: updateReturn
+    intent: Update a return request
+    question: Can I change the status of a return request?
+  phrasing_ops: 4
   slug: swell-io-returns-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Fulfillment shipments, tracking, and split fulfillment.
   name: Swell Shipments API
+  phrasing_intents:
+  - id: listShipments
+    intent: List shipments
+    question: What shipments have been created for my store?
+  - id: createShipment
+    intent: Create a shipment
+    question: How do I record a new shipment for an order?
+  - id: getShipment
+    intent: Get a shipment
+    question: How do I look up one shipment by ID?
+  - id: updateShipment
+    intent: Update a shipment
+    question: Can I update the tracking number on an existing shipment?
+  phrasing_ops: 4
   slug: swell-io-shipments-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Stock levels and stock adjustments across locations.
   name: Swell Stock API
+  phrasing_intents:
+  - id: listStock
+    intent: List stock entries
+    question: What stock levels do I have for each product?
+  - id: adjustStock
+    intent: Adjust stock levels
+    question: How do I reduce stock when an order ships?
+  phrasing_ops: 2
   slug: swell-io-stock-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Public store settings, currencies, payment settings, and menus.
   name: Swell Store API
+  phrasing_intents:
+  - id: frontendGetSettings
+    intent: Get store settings
+    question: What are the store's settings?
+  - id: frontendGetPaymentSettings
+    intent: Get payment settings
+    question: What payment methods and gateways are configured?
+  - id: frontendListCurrencies
+    intent: List supported currencies
+    question: Which currencies does the store accept?
+  phrasing_ops: 3
   slug: swell-io-store-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Plan templates that define billing schedule and price for recurring products.
   name: Swell Subscription Plans API
+  phrasing_intents:
+  - id: listSubscriptionPlans
+    intent: List subscription plans
+    question: What subscription plans are available in my store?
+  - id: createSubscriptionPlan
+    intent: Create a subscription plan
+    question: How do I set up a new subscription plan?
+  phrasing_ops: 2
   slug: swell-io-subscription-plans-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Recurring billing subscriptions and plans.
   name: Swell Subscriptions API
+  phrasing_intents:
+  - id: listSubscriptions
+    intent: List subscriptions
+    question: Which subscriptions does a customer have?
+  - id: createSubscription
+    intent: Create a subscription
+    question: How do I sign a customer up for a subscription?
+  - id: getSubscription
+    intent: Retrieve a subscription
+    question: What plan and status does a subscription have?
+  - id: updateSubscription
+    intent: Update a subscription
+    question: How do I change a subscription's plan?
+  - id: cancelSubscription
+    intent: Cancel a subscription
+    question: How do I cancel a customer's subscription?
+  - id: frontendListAccountSubscriptions
+    intent: List my subscriptions
+    question: What subscriptions am I signed up for?
+  - id: frontendGetAccountSubscription
+    intent: Get a logged-in customer's own subscription
+    question: How can a signed-in shopper view one of their own subscriptions on the storefront?
+  - id: frontendUpdateAccountSubscription
+    intent: Update a customer's subscription
+    question: Can I change a customer's subscription plan or billing cycle?
+  phrasing_ops: 8
   slug: swell-io-subscriptions-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Variant-level inventory and pricing under a parent product.
   name: Swell Variants API
+  phrasing_intents:
+  - id: listVariants
+    intent: List product variants
+    question: Which variants exist for my products?
+  - id: createVariant
+    intent: Create a product variant
+    question: How do I add a new variant to a product?
+  - id: getVariant
+    intent: Retrieve a product variant
+    question: What are the details of one variant?
+  - id: updateVariant
+    intent: Update a product variant
+    question: How do I change a variant's price or stock?
+  - id: deleteVariant
+    intent: Delete a product variant
+    question: How do I remove a variant from a product?
+  phrasing_ops: 5
   slug: swell-io-variants-api
 - baseURL: https://api.swell.store
   baseurl_source: declared
   description: Webhook subscriptions for receiving event callbacks.
   name: Swell Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhook subscriptions
+    question: Which webhooks are subscribed on my store?
+  - id: createWebhook
+    intent: Subscribe a URL to store events
+    question: How do I send store events to a URL on my server?
+  - id: getWebhook
+    intent: Retrieve a webhook subscription
+    question: What URL and events does a specific webhook use?
+  - id: updateWebhook
+    intent: Change a webhook's URL or events
+    question: How do I point an existing webhook at a new URL?
+  - id: deleteWebhook
+    intent: Delete a webhook subscription
+    question: How do I stop a webhook from firing?
+  phrasing_ops: 5
   slug: swell-io-webhooks-api
 arazzos:
 - description: Create a backend cart with items and apply a coupon code to it.
@@ -817,7 +1280,7 @@ plans:
 - name: Swell Price Estimates
   plan_count: 0
   slug: swell-io-price-estimates
-random_paper: 6
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Swell Rate Limits
@@ -848,7 +1311,7 @@ rules:
   slug: swell-rules
 score:
   band: strong
-  composite: 62.0
+  composite: 61.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -863,22 +1326,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.05
+    base: 62.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.97
+    uncapped: 61.59
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 33
     catalog_earned: 75.0
     catalog_earned_first_party: 12.0
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 78.7
     contract_governance: 27.3
     contract_quality: 67.8
-    developer_ergonomics: 82.1
+    developer_ergonomics: 80.2
     discoverability: 57.1
     operational_transparency: 38.1
   previous_composite: 62.0
@@ -895,8 +1358,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 17.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -10,6 +10,7 @@ access_model:
   - authentication
   - rate-limits
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
@@ -17,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.1
-  scored_at: '2026-11-28'
+  score: 55.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 196
   human_in_the_loop: 5
@@ -81,37 +84,6 @@ apis:
   slug: merge-subpackage-accesskeys-api
 - baseURL: https://api.merge.dev/api/hris/v1
   baseurl_source: declared
-  description: The subpackage_accountDetails API from Merge — 8 operation(s) for subpackage_accountdetails.
-  name: Merge Subpackage Account Details API
-  phrasing_intents:
-  - id: retrieve
-    intent: Get details of a linked accounting account
-    question: Which accounting platform is a given end user connected through?
-  - id: getAtsV1AccountDetails
-    intent: Get details of a linked ATS account
-    question: What recruiting system is behind one of my customer's linked accounts?
-  - id: getAccountDetails
-    intent: Get linked account details from the root endpoint
-    question: Is there a category-agnostic way to read a linked account's details?
-  - id: getCrmV1AccountDetails
-    intent: Get details of a linked CRM account
-    question: Which CRM does a particular linked account connect to?
-  - id: getFilestorageV1AccountDetails
-    intent: Get details of a linked file storage account
-    question: What file storage service is a linked account connected to?
-  - id: getHrisV1AccountDetails
-    intent: Get details of a linked HRIS account
-    question: Which HR or payroll system does a given linked account use?
-  - id: getKnowledgebaseV1AccountDetails
-    intent: Get details of a linked knowledge base account
-    question: Which knowledge base tool is a linked account connected to?
-  - id: getTicketingV1AccountDetails
-    intent: Get details of a linked ticketing account
-    question: What help desk is behind one of my linked ticketing accounts?
-  phrasing_ops: 8
-  slug: merge-subpackage-accountdetails-api
-- baseURL: https://api.merge.dev/api/hris/v1
-  baseurl_source: declared
   description: The subpackage_accountingPeriods API from Merge — 2 operation(s) for subpackage_accountingperiods.
   name: Merge Subpackage Accounting Periods API
   phrasing_intents:
@@ -123,68 +95,6 @@ apis:
     question: Can I check whether a single accounting period is open or closed?
   phrasing_ops: 2
   slug: merge-subpackage-accountingperiods-api
-- baseURL: https://api.merge.dev/api/hris/v1
-  baseurl_source: declared
-  description: The subpackage_accounts API from Merge — 10 operation(s) for subpackage_accounts.
-  name: Merge Subpackage Accounts API
-  phrasing_intents:
-  - id: list
-    intent: List the chart of accounts
-    question: How do I pull the chart of accounts from my customer's accounting software?
-  - id: create
-    intent: Add a ledger account to the chart of accounts
-    question: Can I create a new general ledger account in a linked accounting system?
-  - id: retrieve
-    intent: Get one ledger account
-    question: How do I read the balance and type of one general ledger account?
-  - id: meta-post-retrieve
-    intent: See which fields creating a ledger account takes
-    question: What fields does the accounting platform need to create a GL account?
-  - id: getCrmV1Accounts
-    intent: List CRM company accounts
-    question: How do I list the companies a sales team tracks in their CRM?
-  - id: postCrmV1Accounts
-    intent: Create a company account in the CRM
-    question: Can I add a new customer company to a linked CRM?
-  - id: getCrmV1AccountsById
-    intent: Get one CRM account
-    question: How do I read a single company record from the CRM?
-  - id: partial-update
-    intent: Update a CRM account
-    question: Can I change the industry or owner on a CRM company record?
-  phrasing_ops: 13
-  slug: merge-subpackage-accounts-api
-- baseURL: https://api.merge.dev/api/hris/v1
-  baseurl_source: declared
-  description: The subpackage_accountToken API from Merge — 16 operation(s) for subpackage_accounttoken.
-  name: Merge Subpackage Account Token API
-  phrasing_intents:
-  - id: retrieve
-    intent: Get an accounting linked account's account token
-    question: How do I exchange an accounting integration's public token for an account token?
-  - id: regenerate-create
-    intent: Rotate an accounting linked account's token
-    question: Can I rotate the account token of a connected accounting platform?
-  - id: getAtsV1AccountTokenByPublicToken
-    intent: Get a recruiting linked account's account token
-    question: What account token do I get after a customer links their applicant tracking system?
-  - id: postAtsV1AccountTokenRegenerate
-    intent: Rotate a recruiting linked account's token
-    question: How do I regenerate the token for a linked applicant tracking system?
-  - id: getAccountTokenByPublicToken
-    intent: Get a chat linked account's account token
-    question: How do I turn a chat integration's public token into an account token?
-  - id: postAccountTokenRegenerate
-    intent: Rotate a chat linked account's token
-    question: Can I rotate the account token of a linked chat workspace?
-  - id: getCrmV1AccountTokenByPublicToken
-    intent: Get a CRM linked account's account token
-    question: What account token maps to the public token from a CRM link flow?
-  - id: postCrmV1AccountTokenRegenerate
-    intent: Rotate a CRM linked account's token
-    question: How can I generate a new account token for a connected CRM?
-  phrasing_ops: 16
-  slug: merge-subpackage-accounttoken-api
 - baseURL: https://api.merge.dev/api/hris/v1
   baseurl_source: declared
   description: The subpackage_activities API from Merge — 3 operation(s) for subpackage_activities.
@@ -305,37 +215,6 @@ apis:
   slug: merge-subpackage-associationtypes-api
 - baseURL: https://api.merge.dev/api/hris/v1
   baseurl_source: declared
-  description: The subpackage_asyncPassthrough API from Merge — 16 operation(s) for subpackage_asyncpassthrough.
-  name: Merge Subpackage Async Passthrough API
-  phrasing_intents:
-  - id: create
-    intent: Queue an async passthrough to an accounting system
-    question: How do I call an accounting endpoint that the unified API doesn't cover yet?
-  - id: retrieve
-    intent: Get an accounting async passthrough result
-    question: Where do I pick up the response from an async accounting passthrough?
-  - id: postAtsV1AsyncPassthrough
-    intent: Queue an async passthrough to a recruiting system
-    question: Can I reach an applicant tracking system endpoint the common model lacks?
-  - id: getAtsV1AsyncPassthroughByAsyncPassthroughReceiptId
-    intent: Get a recruiting async passthrough result
-    question: What did my queued ATS passthrough request return?
-  - id: postAsyncPassthrough
-    intent: Queue an async passthrough to a chat platform
-    question: How can I hit a chat platform endpoint that isn't in the unified model?
-  - id: getAsyncPassthroughByAsyncPassthroughReceiptId
-    intent: Get a chat async passthrough result
-    question: Where is the output of my queued chat passthrough?
-  - id: postCrmV1AsyncPassthrough
-    intent: Queue an async passthrough to a CRM
-    question: Can I call a CRM endpoint directly when the common model doesn't expose it?
-  - id: getCrmV1AsyncPassthroughByAsyncPassthroughReceiptId
-    intent: Get a CRM async passthrough result
-    question: What response came back from my async CRM passthrough?
-  phrasing_ops: 16
-  slug: merge-subpackage-asyncpassthrough-api
-- baseURL: https://api.merge.dev/api/hris/v1
-  baseurl_source: declared
   description: The subpackage_asyncTasks API from Merge — 1 operation(s) for subpackage_asynctasks.
   name: Merge Subpackage Async Tasks API
   phrasing_intents:
@@ -346,37 +225,6 @@ apis:
   slug: merge-subpackage-asynctasks-api
 - baseURL: https://api.merge.dev/api/hris/v1
   baseurl_source: declared
-  description: The subpackage_attachments API from Merge — 12 operation(s) for subpackage_attachments.
-  name: Merge Subpackage Attachments API
-  phrasing_intents:
-  - id: list
-    intent: List accounting attachments
-    question: Can I pull every file attached to records in a customer's accounting system?
-  - id: create
-    intent: Upload an accounting attachment
-    question: Can I push a receipt or document into a customer's accounting software?
-  - id: retrieve
-    intent: Get one accounting attachment
-    question: What details come back for a single accounting attachment?
-  - id: meta-post-retrieve
-    intent: Get fields for creating accounting attachments
-    question: Which fields does a customer's accounting integration accept when uploading an attachment?
-  - id: getAtsV1Attachments
-    intent: List candidate attachments in the ATS
-    question: Can I get all resumes and cover letters stored for a candidate?
-  - id: postAtsV1Attachments
-    intent: Add an attachment to a candidate
-    question: Can I upload a resume to a candidate in a customer's ATS?
-  - id: getAtsV1AttachmentsById
-    intent: Get one candidate attachment
-    question: What type of document is a given ATS attachment, resume or offer letter?
-  - id: getAtsV1AttachmentsMetaPost
-    intent: Get fields for creating ATS attachments
-    question: Which fields does an ATS integration require when uploading a candidate file?
-  phrasing_ops: 15
-  slug: merge-subpackage-attachments-api
-- baseURL: https://api.merge.dev/api/hris/v1
-  baseurl_source: declared
   description: The subpackage_auditLog API from Merge — 1 operation(s) for subpackage_auditlog.
   name: Merge Subpackage Audit Log API
   phrasing_intents:
@@ -385,37 +233,6 @@ apis:
     question: Who in our organization changed settings or keys recently?
   phrasing_ops: 1
   slug: merge-subpackage-auditlog-api
-- baseURL: https://api.merge.dev/api/hris/v1
-  baseurl_source: declared
-  description: The subpackage_auditTrail API from Merge — 8 operation(s) for subpackage_audittrail.
-  name: Merge Subpackage Audit Trail API
-  phrasing_intents:
-  - id: list
-    intent: List audit trail events (accounting path)
-    question: Who on my team changed settings in the accounting integration dashboard last week?
-  - id: getAtsV1AuditTrail
-    intent: List audit trail events (ATS path)
-    question: What actions were logged in the recruiting integrations audit trail?
-  - id: getAuditTrail
-    intent: List audit trail events (root path)
-    question: Is there an audit trail endpoint at the root path without a category prefix?
-  - id: getCrmV1AuditTrail
-    intent: List audit trail events (CRM path)
-    question: Which team members made changes recorded in the CRM audit trail?
-  - id: getFilestorageV1AuditTrail
-    intent: List audit trail events (file storage path)
-    question: What security and settings events appear in the file storage audit trail?
-  - id: getHrisV1AuditTrail
-    intent: List audit trail events (HRIS path)
-    question: Who changed HR integration settings according to the HRIS audit trail?
-  - id: getKnowledgebaseV1AuditTrail
-    intent: List audit trail events (knowledge base path)
-    question: What actions are logged in the knowledge base audit trail?
-  - id: getTicketingV1AuditTrail
-    intent: List audit trail events (ticketing path)
-    question: Which dashboard actions were recorded in the ticketing audit trail?
-  phrasing_ops: 8
-  slug: merge-subpackage-audittrail-api
 - baseURL: https://api.merge.dev/api/hris/v1
   baseurl_source: declared
   description: The subpackage_availableActions API from Merge — 1 operation(s) for subpackage_availableactions.
@@ -620,37 +437,6 @@ apis:
   slug: merge-subpackage-connectors-api
 - baseURL: https://api.merge.dev/api/hris/v1
   baseurl_source: declared
-  description: The subpackage_contacts API from Merge — 14 operation(s) for subpackage_contacts.
-  name: Merge Subpackage Contacts API
-  phrasing_intents:
-  - id: list
-    intent: List customers and suppliers in the accounting system
-    question: How do I pull every customer and vendor contact from a linked accounting platform through Merge?
-  - id: create
-    intent: Create a customer or vendor in accounting
-    question: Can I add a new vendor to my customer's accounting ledger through a unified API?
-  - id: retrieve
-    intent: Get one accounting contact
-    question: How can I look up a single vendor or customer record from the accounting integration?
-  - id: partial-update
-    intent: Update an accounting contact
-    question: Can I change a supplier's details in the accounting system after it was created?
-  - id: meta-patch-retrieve
-    intent: See which accounting contact fields can be edited
-    question: Which fields on an accounting contact am I allowed to update for this integration?
-  - id: meta-post-retrieve
-    intent: See which fields creating an accounting contact takes
-    question: What fields does the linked accounting platform require when creating a new contact?
-  - id: remote-field-classes-list
-    intent: List custom field definitions for accounting contacts
-    question: Which custom fields exist on contacts in my customer's accounting software?
-  - id: getCrmV1Contacts
-    intent: List CRM contacts
-    question: How do I pull all the people from a customer's CRM?
-  phrasing_ops: 19
-  slug: merge-subpackage-contacts-api
-- baseURL: https://api.merge.dev/api/hris/v1
-  baseurl_source: declared
   description: The subpackage_containers API from Merge — 2 operation(s) for subpackage_containers.
   name: Merge Subpackage Containers API
   phrasing_intents:
@@ -784,37 +570,6 @@ apis:
   slug: merge-subpackage-customregexrules-api
 - baseURL: https://api.merge.dev/api/hris/v1
   baseurl_source: declared
-  description: The subpackage_deleteAccount API from Merge — 8 operation(s) for subpackage_deleteaccount.
-  name: Merge Subpackage Delete Account API
-  phrasing_intents:
-  - id: delete
-    intent: Delete an accounting linked account
-    question: How do I disconnect a customer's accounting integration for good?
-  - id: postAtsV1DeleteAccount
-    intent: Delete a recruiting linked account
-    question: Can I remove a customer's applicant tracking connection entirely?
-  - id: postDeleteAccount
-    intent: Delete a chat linked account
-    question: How can I delete a customer's chat integration linked account?
-  - id: postCrmV1DeleteAccount
-    intent: Delete a CRM linked account
-    question: Can I delete one customer's CRM linked account?
-  - id: postFilestorageV1DeleteAccount
-    intent: Delete a file storage linked account
-    question: How do I remove a customer's file storage connection?
-  - id: postHrisV1DeleteAccount
-    intent: Delete an HRIS linked account
-    question: Can I delete a customer's HR or payroll linked account?
-  - id: postKnowledgebaseV1DeleteAccount
-    intent: Delete a knowledge base linked account
-    question: Can I remove a customer's knowledge base integration completely?
-  - id: postTicketingV1DeleteAccount
-    intent: Delete a ticketing linked account
-    question: Can I delete one customer's ticketing linked account?
-  phrasing_ops: 8
-  slug: merge-subpackage-deleteaccount-api
-- baseURL: https://api.merge.dev/api/hris/v1
-  baseurl_source: declared
   description: The subpackage_departments API from Merge — 2 operation(s) for subpackage_departments.
   name: Merge Subpackage Departments API
   phrasing_intents:
@@ -888,31 +643,6 @@ apis:
     question: Can I read a single employee's paystub-level payroll record?
   phrasing_ops: 2
   slug: merge-subpackage-employeepayrollruns-api
-- baseURL: https://api.merge.dev/api/hris/v1
-  baseurl_source: declared
-  description: The subpackage_employees API from Merge — 6 operation(s) for subpackage_employees.
-  name: Merge Subpackage Employees API
-  phrasing_intents:
-  - id: list
-    intent: List employees recorded in the accounting system
-    question: How do I get the staff list that lives in a customer's accounting software?
-  - id: retrieve
-    intent: Get one employee from the accounting system
-    question: Can I read a single employee record stored in the accounting platform?
-  - id: getHrisV1Employees
-    intent: List employees from the HR system
-    question: How do I pull the employee directory from my customer's HRIS?
-  - id: getHrisV1EmployeesById
-    intent: Get one employee from the HR system
-    question: How do I read one person's full HRIS profile?
-  - id: ignore-create
-    intent: Stop syncing an HRIS employee
-    question: How do I exclude one employee's record from future HR syncs?
-  - id: meta-post-retrieve
-    intent: See which fields creating an HRIS employee takes
-    question: What fields does the HR platform require to create a new hire?
-  phrasing_ops: 6
-  slug: merge-subpackage-employees-api
 - baseURL: https://api.merge.dev/api/hris/v1
   baseurl_source: declared
   description: The subpackage_employerBenefits API from Merge — 2 operation(s) for subpackage_employerbenefits.
@@ -1044,37 +774,6 @@ apis:
   slug: merge-subpackage-expenses-api
 - baseURL: https://api.merge.dev/api/hris/v1
   baseurl_source: declared
-  description: The subpackage_fieldMapping API from Merge — 30 operation(s) for subpackage_fieldmapping.
-  name: Merge Subpackage Field Mapping API
-  phrasing_intents:
-  - id: field-mappings-retrieve
-    intent: List field mappings on an accounting linked account
-    question: Which custom field mappings are set up on my customer's accounting connection?
-  - id: field-mappings-create
-    intent: Map a remote accounting field to a target field
-    question: How do I pull a custom field out of a customer's accounting system into a common model?
-  - id: field-mappings-destroy
-    intent: Delete an accounting field mapping
-    question: What happens to synced ledger data when I remove an accounting field mapping?
-  - id: field-mappings-partial-update
-    intent: Change an existing accounting field mapping
-    question: Can I repoint an accounting field mapping at a different remote endpoint?
-  - id: remote-fields-retrieve
-    intent: List remote fields available from an accounting integration
-    question: Which raw fields does my customer's accounting platform expose that I could map?
-  - id: target-fields-retrieve
-    intent: List organization-wide accounting target fields
-    question: What organization-wide target fields have we defined for accounting data?
-  - id: target-fields-create
-    intent: Define a new accounting target field
-    question: How do I add a custom field to accounting data for every customer at once?
-  - id: getAtsV1FieldMappings
-    intent: List field mappings on a recruiting linked account
-    question: What field mappings exist on this customer's applicant tracking connection?
-  phrasing_ops: 50
-  slug: merge-subpackage-fieldmapping-api
-- baseURL: https://api.merge.dev/api/hris/v1
-  baseurl_source: declared
   description: The subpackage_files API from Merge — 6 operation(s) for subpackage_files.
   name: Merge Subpackage Files API
   phrasing_intents:
@@ -1120,99 +819,6 @@ apis:
     question: Which fields are required to create a folder in this storage provider?
   phrasing_ops: 4
   slug: merge-subpackage-folders-api
-- baseURL: https://api.merge.dev/api/hris/v1
-  baseurl_source: declared
-  description: The subpackage_forceResync API from Merge — 8 operation(s) for subpackage_forceresync.
-  name: Merge Subpackage Force Resync API
-  phrasing_intents:
-  - id: sync-status-resync-create
-    intent: Force a full resync of an accounting account
-    question: How do I force every accounting model to sync again right now?
-  - id: postAtsV1SyncStatusResync
-    intent: Force a full resync of a recruiting account
-    question: Can I trigger an immediate re-sync of all ATS data?
-  - id: postSyncStatusResync
-    intent: Force a full resync of a chat account
-    question: How can I make the chat integration sync everything again?
-  - id: postCrmV1SyncStatusResync
-    intent: Force a full resync of a CRM account
-    question: Can I force my CRM data to refresh immediately?
-  - id: postFilestorageV1SyncStatusResync
-    intent: Force a full resync of a file storage account
-    question: How do I force a fresh sync of all files and folders?
-  - id: postHrisV1SyncStatusResync
-    intent: Force a full resync of an HRIS account
-    question: Can I trigger an immediate resync of employee and payroll data?
-  - id: postKnowledgebaseV1SyncStatusResync
-    intent: Force a full resync of a knowledge base account
-    question: How do I make a knowledge base re-sync every article now?
-  - id: postTicketingV1SyncStatusResync
-    intent: Force a full resync of a ticketing account
-    question: Can I force all tickets to sync again right now?
-  phrasing_ops: 8
-  slug: merge-subpackage-forceresync-api
-- baseURL: https://api.merge.dev/api/hris/v1
-  baseurl_source: declared
-  description: The subpackage_generateKey API from Merge — 8 operation(s) for subpackage_generatekey.
-  name: Merge Subpackage Generate Key API
-  phrasing_intents:
-  - id: create
-    intent: Create a remote API key (accounting path)
-    question: How do I generate a new production API key from the accounting endpoint?
-  - id: postAtsV1GenerateKey
-    intent: Create a remote API key (ATS path)
-    question: Can I mint a new remote key through the ATS category endpoint?
-  - id: postGenerateKey
-    intent: Create a remote API key (root path)
-    question: Is there a generate-key endpoint at the root path with no category?
-  - id: postCrmV1GenerateKey
-    intent: Create a remote API key (CRM path)
-    question: Can I generate a new remote key from the CRM API?
-  - id: postFilestorageV1GenerateKey
-    intent: Create a remote API key (file storage path)
-    question: Can I create a remote key from the file storage category endpoint?
-  - id: postHrisV1GenerateKey
-    intent: Create a remote API key (HRIS path)
-    question: Can I generate a new remote key through the HRIS endpoint?
-  - id: postKnowledgebaseV1GenerateKey
-    intent: Create a remote API key (knowledge base path)
-    question: Can I create a remote key via the knowledge base category?
-  - id: postTicketingV1GenerateKey
-    intent: Create a remote API key (ticketing path)
-    question: Can I generate a new remote key from the ticketing API?
-  phrasing_ops: 8
-  slug: merge-subpackage-generatekey-api
-- baseURL: https://api.merge.dev/api/hris/v1
-  baseurl_source: declared
-  description: The subpackage_groups API from Merge — 9 operation(s) for subpackage_groups.
-  name: Merge Subpackage Groups API
-  phrasing_intents:
-  - id: list
-    intent: List chat groups and channels
-    question: How do I list the groups in my customer's chat workspace?
-  - id: retrieve
-    intent: Get one chat group
-    question: Can I read a single chat group and its members?
-  - id: getFilestorageV1Groups
-    intent: List file storage permission groups
-    question: Which user groups exist in the linked file storage platform?
-  - id: getFilestorageV1GroupsById
-    intent: Get one file storage group
-    question: How do I see who belongs to a single file storage group?
-  - id: getHrisV1Groups
-    intent: List HRIS groups such as teams and departments
-    question: How do I get departments, teams and cost centers from an HR system?
-  - id: getHrisV1GroupsById
-    intent: Get one HRIS group
-    question: How can I read one department or team record from HR?
-  - id: types-list
-    intent: List the distinct HRIS group types
-    question: What kinds of groups (teams, departments, business units) does this HR system use?
-  - id: getKnowledgebaseV1Groups
-    intent: List knowledge base groups
-    question: Which user groups are defined in the linked knowledge base?
-  phrasing_ops: 9
-  slug: merge-subpackage-groups-api
 - baseURL: https://api.merge.dev/api/hris/v1
   baseurl_source: declared
   description: The subpackage_incomeStatements API from Merge — 2 operation(s) for subpackage_incomestatements.
@@ -1276,37 +882,6 @@ apis:
     question: What custom invoice-level fields does the accounting system expose?
   phrasing_ops: 10
   slug: merge-subpackage-invoices-api
-- baseURL: https://api.merge.dev/api/hris/v1
-  baseurl_source: declared
-  description: The subpackage_issues API from Merge — 16 operation(s) for subpackage_issues.
-  name: Merge Subpackage Issues API
-  phrasing_intents:
-  - id: list
-    intent: List integration issues from the accounting API
-    question: How do I see which accounting integrations are throwing errors for my organization?
-  - id: retrieve
-    intent: Get one issue via the accounting API
-    question: Where can I read the details of a single sync problem reported under accounting?
-  - id: getAtsV1Issues
-    intent: List integration issues from the ATS API
-    question: Which of my recruiting (ATS) integrations currently have problems?
-  - id: getAtsV1IssuesById
-    intent: Get one issue via the ATS API
-    question: How can I look at a single recruiting integration issue in detail?
-  - id: getIssues
-    intent: List integration issues from the root endpoint
-    question: Is there an unscoped endpoint that lists all integration issues for my organization?
-  - id: getIssuesById
-    intent: Get one issue from the root endpoint
-    question: Can I fetch an issue by id without going through a category-specific path?
-  - id: getCrmV1Issues
-    intent: List integration issues from the CRM API
-    question: Which CRM connections are reporting sync errors right now?
-  - id: getCrmV1IssuesById
-    intent: Get one issue via the CRM API
-    question: How do I get details on one CRM sync issue?
-  phrasing_ops: 16
-  slug: merge-subpackage-issues-api
 - baseURL: https://api.merge.dev/api/hris/v1
   baseurl_source: declared
   description: The subpackage_itemFulfillments API from Merge — 6 operation(s) for subpackage_itemfulfillments.
@@ -1451,68 +1026,6 @@ apis:
   slug: merge-subpackage-leads-api
 - baseURL: https://api.merge.dev/api/hris/v1
   baseurl_source: declared
-  description: The subpackage_linkedAccounts API from Merge — 8 operation(s) for subpackage_linkedaccounts.
-  name: Merge Subpackage Linked Accounts API
-  phrasing_intents:
-  - id: list
-    intent: List accounting linked accounts
-    question: Which customers have connected an accounting system to our product?
-  - id: getAtsV1LinkedAccounts
-    intent: List recruiting linked accounts
-    question: Which of our customers have linked an applicant tracking system?
-  - id: getLinkedAccounts
-    intent: List chat linked accounts
-    question: Which customers have connected a chat platform through us?
-  - id: getCrmV1LinkedAccounts
-    intent: List CRM linked accounts
-    question: Which customers have hooked up a CRM, and which one?
-  - id: getFilestorageV1LinkedAccounts
-    intent: List file storage linked accounts
-    question: Which customers have connected a file storage provider?
-  - id: getHrisV1LinkedAccounts
-    intent: List HRIS linked accounts
-    question: Which customers have linked an HR or payroll system?
-  - id: getKnowledgebaseV1LinkedAccounts
-    intent: List knowledge base linked accounts
-    question: Which customers have connected a knowledge base or help center?
-  - id: getTicketingV1LinkedAccounts
-    intent: List ticketing linked accounts
-    question: Which customers have linked a helpdesk or ticketing tool?
-  phrasing_ops: 8
-  slug: merge-subpackage-linkedaccounts-api
-- baseURL: https://api.merge.dev/api/hris/v1
-  baseurl_source: declared
-  description: The subpackage_linkToken API from Merge — 9 operation(s) for subpackage_linktoken.
-  name: Merge Subpackage Link Token API
-  phrasing_intents:
-  - id: create
-    intent: Create a Link token for accounting integrations
-    question: How do I start the flow that lets a customer connect their accounting software?
-  - id: create-for-registered-user
-    intent: Create a connector link token for a registered user
-    question: Can I generate a magic link so an Agent Handler registered user can authenticate a connector in their browser?
-  - id: postAtsV1LinkToken
-    intent: Create a Link token for ATS integrations
-    question: What do I need to let a customer connect their applicant tracking system?
-  - id: postLinkToken
-    intent: Create a Link token via the root path
-    question: Is there a root-level link-token endpoint without a category in the path?
-  - id: postCrmV1LinkToken
-    intent: Create a Link token for CRM integrations
-    question: How can a customer connect their CRM through the embedded linking flow?
-  - id: postFilestorageV1LinkToken
-    intent: Create a Link token for file storage integrations
-    question: What does a customer need to connect their cloud drive through Link?
-  - id: postHrisV1LinkToken
-    intent: Create a Link token for HRIS integrations
-    question: How do I let a customer connect their HR or payroll system?
-  - id: postKnowledgebaseV1LinkToken
-    intent: Create a Link token for knowledge base integrations
-    question: How can a customer connect their help center or wiki for syncing?
-  phrasing_ops: 9
-  slug: merge-subpackage-linktoken-api
-- baseURL: https://api.merge.dev/api/hris/v1
-  baseurl_source: declared
   description: The subpackage_locations API from Merge — 2 operation(s) for subpackage_locations.
   name: Merge Subpackage Locations API
   phrasing_intents:
@@ -1636,37 +1149,6 @@ apis:
     question: What custom deal fields does this CRM define?
   phrasing_ops: 7
   slug: merge-subpackage-opportunities-api
-- baseURL: https://api.merge.dev/api/hris/v1
-  baseurl_source: declared
-  description: The subpackage_passthrough API from Merge — 8 operation(s) for subpackage_passthrough.
-  name: Merge Subpackage Passthrough API
-  phrasing_intents:
-  - id: create
-    intent: Call an unsupported accounting endpoint directly
-    question: How do I reach an accounting platform endpoint that Merge's common model doesn't cover?
-  - id: postAtsV1Passthrough
-    intent: Call an unsupported ATS endpoint directly
-    question: Can I hit a recruiting system's native endpoint that the ATS model lacks?
-  - id: postPassthrough
-    intent: Call an unsupported endpoint via the root passthrough
-    question: Is there a top-level passthrough not tied to a specific category?
-  - id: postCrmV1Passthrough
-    intent: Call an unsupported CRM endpoint directly
-    question: How can I read CRM data that isn't in the unified CRM model?
-  - id: postFilestorageV1Passthrough
-    intent: Call an unsupported file storage endpoint directly
-    question: Can I upload through a file storage provider's native endpoint with multipart form data?
-  - id: postHrisV1Passthrough
-    intent: Call an unsupported HRIS endpoint directly
-    question: How do I get HR data the HRIS common model doesn't expose?
-  - id: postKnowledgebaseV1Passthrough
-    intent: Call an unsupported knowledge base endpoint directly
-    question: Can I call a knowledge base tool's own API path through Merge?
-  - id: postTicketingV1Passthrough
-    intent: Call an unsupported ticketing endpoint directly
-    question: How do I reach a help desk endpoint that the ticketing model doesn't support?
-  phrasing_ops: 8
-  slug: merge-subpackage-passthrough-api
 - baseURL: https://api.merge.dev/api/hris/v1
   baseurl_source: declared
   description: The subpackage_payGroups API from Merge — 2 operation(s) for subpackage_paygroups.
@@ -1800,37 +1282,6 @@ apis:
   slug: merge-subpackage-purchaseorders-api
 - baseURL: https://api.merge.dev/api/hris/v1
   baseurl_source: declared
-  description: The subpackage_regenerateKey API from Merge — 8 operation(s) for subpackage_regeneratekey.
-  name: Merge Subpackage Regenerate Key API
-  phrasing_intents:
-  - id: create
-    intent: Exchange remote keys (accounting path)
-    question: How do I rotate my remote API key through the accounting endpoint?
-  - id: postAtsV1RegenerateKey
-    intent: Exchange remote keys (ATS path)
-    question: Can I rotate my remote key using the ATS endpoint?
-  - id: postRegenerateKey
-    intent: Exchange remote keys (root path)
-    question: Is there a regenerate-key endpoint at the root path without a category?
-  - id: postCrmV1RegenerateKey
-    intent: Exchange remote keys (CRM path)
-    question: Can I rotate my remote key from the CRM API?
-  - id: postFilestorageV1RegenerateKey
-    intent: Exchange remote keys (file storage path)
-    question: Can I rotate my remote key through the file storage endpoint?
-  - id: postHrisV1RegenerateKey
-    intent: Exchange remote keys (HRIS path)
-    question: Can I rotate my remote key using the HRIS API?
-  - id: postKnowledgebaseV1RegenerateKey
-    intent: Exchange remote keys (knowledge base path)
-    question: Can I rotate my remote key via the knowledge base category?
-  - id: postTicketingV1RegenerateKey
-    intent: Exchange remote keys (ticketing path)
-    question: Can I rotate my remote key from the ticketing API?
-  phrasing_ops: 8
-  slug: merge-subpackage-regeneratekey-api
-- baseURL: https://api.merge.dev/api/hris/v1
-  baseurl_source: declared
   description: The subpackage_registeredUsers API from Merge — 2 operation(s) for subpackage_registeredusers.
   name: Merge Subpackage Registered Users API
   phrasing_intents:
@@ -1933,37 +1384,6 @@ apis:
   slug: merge-subpackage-salesorders-api
 - baseURL: https://api.merge.dev/api/hris/v1
   baseurl_source: declared
-  description: The subpackage_scopes API from Merge — 16 operation(s) for subpackage_scopes.
-  name: Merge Subpackage Scopes API
-  phrasing_intents:
-  - id: default-scopes-retrieve
-    intent: Get default accounting data scopes
-    question: What Common Model and field permissions apply by default to every accounting Linked Account?
-  - id: linked-account-scopes-retrieve
-    intent: Get scopes for one accounting linked account
-    question: Which accounting models and fields is one specific Linked Account allowed to sync?
-  - id: linked-account-scopes-create
-    intent: Override scopes for one accounting linked account
-    question: Can I restrict which accounting fields one Linked Account syncs without touching the defaults?
-  - id: getAtsV1DefaultScopes
-    intent: Get default recruiting (ATS) data scopes
-    question: What candidate and job data do all my ATS Linked Accounts sync by default?
-  - id: getAtsV1LinkedAccountScopes
-    intent: Get scopes for one ATS linked account
-    question: Which candidate and application fields can one connected ATS actually sync?
-  - id: postAtsV1LinkedAccountScopes
-    intent: Override scopes for one ATS linked account
-    question: Can I stop one customer's ATS connection from syncing certain candidate fields?
-  - id: getDefaultScopes
-    intent: Get default scopes via the root path
-    question: Is there a default-scopes endpoint at the root path without a category prefix?
-  - id: getLinkedAccountScopes
-    intent: Get linked account scopes via the root path
-    question: Can I read a Linked Account's scopes from the unprefixed root path?
-  phrasing_ops: 24
-  slug: merge-subpackage-scopes-api
-- baseURL: https://api.merge.dev/api/hris/v1
-  baseurl_source: declared
   description: The subpackage_scorecards API from Merge — 2 operation(s) for subpackage_scorecards.
   name: Merge Subpackage Scorecards API
   phrasing_intents:
@@ -2019,56 +1439,6 @@ apis:
     question: How do I revert a tool pack to the organization's default entity rule?
   phrasing_ops: 7
   slug: merge-subpackage-standardentityrules-api
-- baseURL: https://api.merge.dev/api/hris/v1
-  baseurl_source: declared
-  description: The subpackage_syncStatus API from Merge — 8 operation(s) for subpackage_syncstatus.
-  name: Merge Subpackage Sync Status API
-  phrasing_intents:
-  - id: list
-    intent: Check accounting sync status
-    question: When did the accounting data for a linked account last finish syncing?
-  - id: getAtsV1SyncStatus
-    intent: Check ATS sync status
-    question: Is candidate and job data from the recruiting system up to date?
-  - id: getSyncStatus
-    intent: Check sync status from the root endpoint
-    question: Is there a top-level sync status endpoint not bound to a category?
-  - id: getCrmV1SyncStatus
-    intent: Check CRM sync status
-    question: Has the CRM finished pulling contacts and opportunities for my customer?
-  - id: getFilestorageV1SyncStatus
-    intent: Check file storage sync status
-    question: Are files and folders from the linked drive fully synced yet?
-  - id: getHrisV1SyncStatus
-    intent: Check HRIS sync status
-    question: Is employee data from the HR system current?
-  - id: getKnowledgebaseV1SyncStatus
-    intent: Check knowledge base sync status
-    question: Have articles from the knowledge base finished syncing?
-  - id: getTicketingV1SyncStatus
-    intent: Check ticketing sync status
-    question: Are tickets from the help desk fully synced right now?
-  phrasing_ops: 8
-  slug: merge-subpackage-syncstatus-api
-- baseURL: https://api.merge.dev/api/hris/v1
-  baseurl_source: declared
-  description: The subpackage_tags API from Merge — 4 operation(s) for subpackage_tags.
-  name: Merge Subpackage Tags API
-  phrasing_intents:
-  - id: list
-    intent: List candidate tags from the ATS
-    question: How do I get the tags recruiters use on candidates in an applicant tracking system?
-  - id: getTags
-    intent: List my organization's available tags
-    question: Which tags are available to my organization, both global and org-scoped?
-  - id: getTicketingV1Tags
-    intent: List help desk ticket tags
-    question: How do I pull the labels used to tag tickets in a help desk?
-  - id: retrieve
-    intent: Get one help desk ticket tag
-    question: Can I read a single ticket tag by its id?
-  phrasing_ops: 4
-  slug: merge-subpackage-tags-api
 - baseURL: https://api.merge.dev/api/hris/v1
   baseurl_source: declared
   description: The subpackage_tasks API from Merge — 5 operation(s) for subpackage_tasks.
@@ -2290,37 +1660,6 @@ apis:
   slug: merge-subpackage-transactions-api
 - baseURL: https://api.merge.dev/api/hris/v1
   baseurl_source: declared
-  description: The subpackage_users API from Merge — 14 operation(s) for subpackage_users.
-  name: Merge Subpackage Users API
-  phrasing_intents:
-  - id: list
-    intent: List recruiting system users
-    question: How do I see every recruiter and hiring manager account in a linked ATS?
-  - id: retrieve
-    intent: Get a recruiting system user
-    question: What details does the ATS hold about one specific recruiter?
-  - id: getUsers
-    intent: List chat workspace users
-    question: Who are the members of a connected messaging workspace?
-  - id: getUsersById
-    intent: Get a chat workspace user
-    question: How do I look up one person in a linked chat workspace?
-  - id: getCrmV1Users
-    intent: List CRM users
-    question: Which sales reps have logins in the connected CRM?
-  - id: getCrmV1UsersById
-    intent: Get a CRM user
-    question: How do I retrieve one CRM user's record?
-  - id: ignore-create
-    intent: Stop syncing a CRM user
-    question: How do I exclude a CRM user from future syncs?
-  - id: remote-field-classes-list
-    intent: List custom field definitions for CRM users
-    question: What custom fields exist on users in the connected CRM?
-  phrasing_ops: 14
-  slug: merge-subpackage-users-api
-- baseURL: https://api.merge.dev/api/hris/v1
-  baseurl_source: declared
   description: The subpackage_vendorCredits API from Merge — 5 operation(s) for subpackage_vendorcredits.
   name: Merge Subpackage Vendor Credits API
   phrasing_intents:
@@ -2382,6 +1721,670 @@ apis:
     question: What organization-wide target fields have been added to the HR Common Models?
   phrasing_ops: 5
   slug: merge-hris-api
+- baseURL: https://api.merge.dev/api
+  baseurl_source: declared
+  description: The subpackage_accountDetails API from Merge, for subpackage_accountdetails.
+  name: Merge Subpackage Account Details API
+  phrasing_intents:
+  - id: retrieve
+    intent: Get details of a linked accounting account
+    question: Which accounting platform is a given end user connected through?
+  - id: retrieve
+    intent: Get details of a linked ATS account
+    question: What recruiting system is behind one of my customer's linked accounts?
+  - id: retrieve
+    intent: Get linked account details from the root endpoint
+    question: Is there a category-agnostic way to read a linked account's details?
+  - id: retrieve
+    intent: Get details of a linked CRM account
+    question: Which CRM does a particular linked account connect to?
+  - id: retrieve
+    intent: Get details of a linked file storage account
+    question: What file storage service is a linked account connected to?
+  - id: retrieve
+    intent: Get details of a linked HRIS account
+    question: Which HR or payroll system does a given linked account use?
+  - id: retrieve
+    intent: Get details of a linked knowledge base account
+    question: Which knowledge base tool is a linked account connected to?
+  - id: retrieve
+    intent: Get details of a linked ticketing account
+    question: What help desk is behind one of my linked ticketing accounts?
+  phrasing_ops: 8
+  slug: merge-subpackage-accountdetails-api
+- baseURL: https://api.merge.dev/api
+  baseurl_source: declared
+  description: The subpackage_accounts API from Merge, for subpackage_accounts.
+  name: Merge Subpackage Accounts API
+  phrasing_intents:
+  - id: list
+    intent: List the chart of accounts
+    question: How do I pull the chart of accounts from my customer's accounting software?
+  - id: create
+    intent: Add a ledger account to the chart of accounts
+    question: Can I create a new general ledger account in a linked accounting system?
+  - id: retrieve
+    intent: Get one ledger account
+    question: How do I read the balance and type of one general ledger account?
+  - id: meta-post-retrieve
+    intent: See which fields creating a ledger account takes
+    question: What fields does the accounting platform need to create a GL account?
+  - id: list
+    intent: List CRM company accounts
+    question: How do I list the companies a sales team tracks in their CRM?
+  - id: create
+    intent: Create a company account in the CRM
+    question: Can I add a new customer company to a linked CRM?
+  - id: retrieve
+    intent: Get one CRM account
+    question: How do I read a single company record from the CRM?
+  - id: partial-update
+    intent: Update a CRM account
+    question: Can I change the industry or owner on a CRM company record?
+  phrasing_ops: 13
+  slug: merge-subpackage-accounts-api
+- baseURL: https://api.merge.dev/api
+  baseurl_source: declared
+  description: The subpackage_accountToken API from Merge, for subpackage_accounttoken.
+  name: Merge Subpackage Account Token API
+  phrasing_intents:
+  - id: retrieve
+    intent: Get an accounting linked account's account token
+    question: How do I exchange an accounting integration's public token for an account token?
+  - id: regenerate-create
+    intent: Rotate an accounting linked account's token
+    question: Can I rotate the account token of a connected accounting platform?
+  - id: retrieve
+    intent: Get a recruiting linked account's account token
+    question: What account token do I get after a customer links their applicant tracking system?
+  - id: regenerate-create
+    intent: Rotate a recruiting linked account's token
+    question: How do I regenerate the token for a linked applicant tracking system?
+  - id: retrieve
+    intent: Get a chat linked account's account token
+    question: How do I turn a chat integration's public token into an account token?
+  - id: regenerate-create
+    intent: Rotate a chat linked account's token
+    question: Can I rotate the account token of a linked chat workspace?
+  - id: retrieve
+    intent: Get a CRM linked account's account token
+    question: What account token maps to the public token from a CRM link flow?
+  - id: regenerate-create
+    intent: Rotate a CRM linked account's token
+    question: How can I generate a new account token for a connected CRM?
+  phrasing_ops: 16
+  slug: merge-subpackage-accounttoken-api
+- baseURL: https://api.merge.dev/api
+  baseurl_source: declared
+  description: The subpackage_asyncPassthrough API from Merge, for subpackage_asyncpassthrough.
+  name: Merge Subpackage Async Passthrough API
+  phrasing_intents:
+  - id: create
+    intent: Queue an async passthrough to an accounting system
+    question: How do I call an accounting endpoint that the unified API doesn't cover yet?
+  - id: retrieve
+    intent: Get an accounting async passthrough result
+    question: Where do I pick up the response from an async accounting passthrough?
+  - id: create
+    intent: Queue an async passthrough to a recruiting system
+    question: Can I reach an applicant tracking system endpoint the common model lacks?
+  - id: retrieve
+    intent: Get a recruiting async passthrough result
+    question: What did my queued ATS passthrough request return?
+  - id: create
+    intent: Queue an async passthrough to a chat platform
+    question: How can I hit a chat platform endpoint that isn't in the unified model?
+  - id: retrieve
+    intent: Get a chat async passthrough result
+    question: Where is the output of my queued chat passthrough?
+  - id: create
+    intent: Queue an async passthrough to a CRM
+    question: Can I call a CRM endpoint directly when the common model doesn't expose it?
+  - id: retrieve
+    intent: Get a CRM async passthrough result
+    question: What response came back from my async CRM passthrough?
+  phrasing_ops: 16
+  slug: merge-subpackage-asyncpassthrough-api
+- baseURL: https://api.merge.dev/api
+  baseurl_source: declared
+  description: The subpackage_attachments API from Merge, for subpackage_attachments.
+  name: Merge Subpackage Attachments API
+  phrasing_intents:
+  - id: list
+    intent: List accounting attachments
+    question: Can I pull every file attached to records in a customer's accounting system?
+  - id: create
+    intent: Upload an accounting attachment
+    question: Can I push a receipt or document into a customer's accounting software?
+  - id: retrieve
+    intent: Get one accounting attachment
+    question: What details come back for a single accounting attachment?
+  - id: meta-post-retrieve
+    intent: Get fields for creating accounting attachments
+    question: Which fields does a customer's accounting integration accept when uploading an attachment?
+  - id: list
+    intent: List candidate attachments in the ATS
+    question: Can I get all resumes and cover letters stored for a candidate?
+  - id: create
+    intent: Add an attachment to a candidate
+    question: Can I upload a resume to a candidate in a customer's ATS?
+  - id: retrieve
+    intent: Get one candidate attachment
+    question: What type of document is a given ATS attachment, resume or offer letter?
+  - id: meta-post-retrieve
+    intent: Get fields for creating ATS attachments
+    question: Which fields does an ATS integration require when uploading a candidate file?
+  phrasing_ops: 15
+  slug: merge-subpackage-attachments-api
+- baseURL: https://api.merge.dev/api
+  baseurl_source: declared
+  description: The subpackage_auditTrail API from Merge, for subpackage_audittrail.
+  name: Merge Subpackage Audit Trail API
+  phrasing_intents:
+  - id: list
+    intent: List audit trail events (accounting path)
+    question: Who on my team changed settings in the accounting integration dashboard last week?
+  - id: list
+    intent: List audit trail events (ATS path)
+    question: What actions were logged in the recruiting integrations audit trail?
+  - id: list
+    intent: List audit trail events (root path)
+    question: Is there an audit trail endpoint at the root path without a category prefix?
+  - id: list
+    intent: List audit trail events (CRM path)
+    question: Which team members made changes recorded in the CRM audit trail?
+  - id: list
+    intent: List audit trail events (file storage path)
+    question: What security and settings events appear in the file storage audit trail?
+  - id: list
+    intent: List audit trail events (HRIS path)
+    question: Who changed HR integration settings according to the HRIS audit trail?
+  - id: list
+    intent: List audit trail events (knowledge base path)
+    question: What actions are logged in the knowledge base audit trail?
+  - id: list
+    intent: List audit trail events (ticketing path)
+    question: Which dashboard actions were recorded in the ticketing audit trail?
+  phrasing_ops: 8
+  slug: merge-subpackage-audittrail-api
+- baseURL: https://api.merge.dev/api
+  baseurl_source: declared
+  description: The subpackage_contacts API from Merge, for subpackage_contacts.
+  name: Merge Subpackage Contacts API
+  phrasing_intents:
+  - id: list
+    intent: List customers and suppliers in the accounting system
+    question: How do I pull every customer and vendor contact from a linked accounting platform through Merge?
+  - id: create
+    intent: Create a customer or vendor in accounting
+    question: Can I add a new vendor to my customer's accounting ledger through a unified API?
+  - id: retrieve
+    intent: Get one accounting contact
+    question: How can I look up a single vendor or customer record from the accounting integration?
+  - id: partial-update
+    intent: Update an accounting contact
+    question: Can I change a supplier's details in the accounting system after it was created?
+  - id: meta-patch-retrieve
+    intent: See which accounting contact fields can be edited
+    question: Which fields on an accounting contact am I allowed to update for this integration?
+  - id: meta-post-retrieve
+    intent: See which fields creating an accounting contact takes
+    question: What fields does the linked accounting platform require when creating a new contact?
+  - id: remote-field-classes-list
+    intent: List custom field definitions for accounting contacts
+    question: Which custom fields exist on contacts in my customer's accounting software?
+  - id: list
+    intent: List CRM contacts
+    question: How do I pull all the people from a customer's CRM?
+  phrasing_ops: 19
+  slug: merge-subpackage-contacts-api
+- baseURL: https://api.merge.dev/api
+  baseurl_source: declared
+  description: The subpackage_deleteAccount API from Merge, for subpackage_deleteaccount.
+  name: Merge Subpackage Delete Account API
+  phrasing_intents:
+  - id: delete
+    intent: Delete an accounting linked account
+    question: How do I disconnect a customer's accounting integration for good?
+  - id: delete
+    intent: Delete a recruiting linked account
+    question: Can I remove a customer's applicant tracking connection entirely?
+  - id: delete
+    intent: Delete a chat linked account
+    question: How can I delete a customer's chat integration linked account?
+  - id: delete
+    intent: Delete a CRM linked account
+    question: Can I delete one customer's CRM linked account?
+  - id: delete
+    intent: Delete a file storage linked account
+    question: How do I remove a customer's file storage connection?
+  - id: delete
+    intent: Delete an HRIS linked account
+    question: Can I delete a customer's HR or payroll linked account?
+  - id: delete
+    intent: Delete a knowledge base linked account
+    question: Can I remove a customer's knowledge base integration completely?
+  - id: delete
+    intent: Delete a ticketing linked account
+    question: Can I delete one customer's ticketing linked account?
+  phrasing_ops: 8
+  slug: merge-subpackage-deleteaccount-api
+- baseURL: https://api.merge.dev/api
+  baseurl_source: declared
+  description: The subpackage_employees API from Merge, for subpackage_employees.
+  name: Merge Subpackage Employees API
+  phrasing_intents:
+  - id: list
+    intent: List employees recorded in the accounting system
+    question: How do I get the staff list that lives in a customer's accounting software?
+  - id: retrieve
+    intent: Get one employee from the accounting system
+    question: Can I read a single employee record stored in the accounting platform?
+  - id: list
+    intent: List employees from the HR system
+    question: How do I pull the employee directory from my customer's HRIS?
+  - id: retrieve
+    intent: Get one employee from the HR system
+    question: How do I read one person's full HRIS profile?
+  - id: ignore-create
+    intent: Stop syncing an HRIS employee
+    question: How do I exclude one employee's record from future HR syncs?
+  - id: meta-post-retrieve
+    intent: See which fields creating an HRIS employee takes
+    question: What fields does the HR platform require to create a new hire?
+  phrasing_ops: 6
+  slug: merge-subpackage-employees-api
+- baseURL: https://api.merge.dev/api
+  baseurl_source: declared
+  description: The subpackage_fieldMapping API from Merge, for subpackage_fieldmapping.
+  name: Merge Subpackage Field Mapping API
+  phrasing_intents:
+  - id: field-mappings-retrieve
+    intent: List field mappings on an accounting linked account
+    question: Which custom field mappings are set up on my customer's accounting connection?
+  - id: field-mappings-create
+    intent: Map a remote accounting field to a target field
+    question: How do I pull a custom field out of a customer's accounting system into a common model?
+  - id: field-mappings-destroy
+    intent: Delete an accounting field mapping
+    question: What happens to synced ledger data when I remove an accounting field mapping?
+  - id: field-mappings-partial-update
+    intent: Change an existing accounting field mapping
+    question: Can I repoint an accounting field mapping at a different remote endpoint?
+  - id: remote-fields-retrieve
+    intent: List remote fields available from an accounting integration
+    question: Which raw fields does my customer's accounting platform expose that I could map?
+  - id: target-fields-retrieve
+    intent: List organization-wide accounting target fields
+    question: What organization-wide target fields have we defined for accounting data?
+  - id: target-fields-create
+    intent: Define a new accounting target field
+    question: How do I add a custom field to accounting data for every customer at once?
+  - id: field-mappings-retrieve
+    intent: List field mappings on a recruiting linked account
+    question: What field mappings exist on this customer's applicant tracking connection?
+  phrasing_ops: 50
+  slug: merge-subpackage-fieldmapping-api
+- baseURL: https://api.merge.dev/api
+  baseurl_source: declared
+  description: The subpackage_forceResync API from Merge, for subpackage_forceresync.
+  name: Merge Subpackage Force Resync API
+  phrasing_intents:
+  - id: sync-status-resync-create
+    intent: Force a full resync of an accounting account
+    question: How do I force every accounting model to sync again right now?
+  - id: sync-status-resync-create
+    intent: Force a full resync of a recruiting account
+    question: Can I trigger an immediate re-sync of all ATS data?
+  - id: sync-status-resync-create
+    intent: Force a full resync of a chat account
+    question: How can I make the chat integration sync everything again?
+  - id: sync-status-resync-create
+    intent: Force a full resync of a CRM account
+    question: Can I force my CRM data to refresh immediately?
+  - id: sync-status-resync-create
+    intent: Force a full resync of a file storage account
+    question: How do I force a fresh sync of all files and folders?
+  - id: sync-status-resync-create
+    intent: Force a full resync of an HRIS account
+    question: Can I trigger an immediate resync of employee and payroll data?
+  - id: sync-status-resync-create
+    intent: Force a full resync of a knowledge base account
+    question: How do I make a knowledge base re-sync every article now?
+  - id: sync-status-resync-create
+    intent: Force a full resync of a ticketing account
+    question: Can I force all tickets to sync again right now?
+  phrasing_ops: 8
+  slug: merge-subpackage-forceresync-api
+- baseURL: https://api.merge.dev/api
+  baseurl_source: declared
+  description: The subpackage_generateKey API from Merge, for subpackage_generatekey.
+  name: Merge Subpackage Generate Key API
+  phrasing_intents:
+  - id: create
+    intent: Create a remote API key (accounting path)
+    question: How do I generate a new production API key from the accounting endpoint?
+  - id: create
+    intent: Create a remote API key (ATS path)
+    question: Can I mint a new remote key through the ATS category endpoint?
+  - id: create
+    intent: Create a remote API key (root path)
+    question: Is there a generate-key endpoint at the root path with no category?
+  - id: create
+    intent: Create a remote API key (CRM path)
+    question: Can I generate a new remote key from the CRM API?
+  - id: create
+    intent: Create a remote API key (file storage path)
+    question: Can I create a remote key from the file storage category endpoint?
+  - id: create
+    intent: Create a remote API key (HRIS path)
+    question: Can I generate a new remote key through the HRIS endpoint?
+  - id: create
+    intent: Create a remote API key (knowledge base path)
+    question: Can I create a remote key via the knowledge base category?
+  - id: create
+    intent: Create a remote API key (ticketing path)
+    question: Can I generate a new remote key from the ticketing API?
+  phrasing_ops: 8
+  slug: merge-subpackage-generatekey-api
+- baseURL: https://api.merge.dev/api/chat/v1
+  baseurl_source: declared
+  description: The subpackage_groups API from Merge, for subpackage_groups.
+  name: Merge Subpackage Groups API
+  phrasing_intents:
+  - id: list
+    intent: List chat groups and channels
+    question: How do I list the groups in my customer's chat workspace?
+  - id: retrieve
+    intent: Get one chat group
+    question: Can I read a single chat group and its members?
+  - id: list
+    intent: List file storage permission groups
+    question: Which user groups exist in the linked file storage platform?
+  - id: retrieve
+    intent: Get one file storage group
+    question: How do I see who belongs to a single file storage group?
+  - id: list
+    intent: List HRIS groups such as teams and departments
+    question: How do I get departments, teams and cost centers from an HR system?
+  - id: retrieve
+    intent: Get one HRIS group
+    question: How can I read one department or team record from HR?
+  - id: types-list
+    intent: List the distinct HRIS group types
+    question: What kinds of groups (teams, departments, business units) does this HR system use?
+  - id: list
+    intent: List knowledge base groups
+    question: Which user groups are defined in the linked knowledge base?
+  phrasing_ops: 9
+  slug: merge-subpackage-groups-api
+- baseURL: https://api.merge.dev/api
+  baseurl_source: declared
+  description: The subpackage_issues API from Merge, for subpackage_issues.
+  name: Merge Subpackage Issues API
+  phrasing_intents:
+  - id: list
+    intent: List integration issues from the accounting API
+    question: How do I see which accounting integrations are throwing errors for my organization?
+  - id: retrieve
+    intent: Get one issue via the accounting API
+    question: Where can I read the details of a single sync problem reported under accounting?
+  - id: list
+    intent: List integration issues from the ATS API
+    question: Which of my recruiting (ATS) integrations currently have problems?
+  - id: retrieve
+    intent: Get one issue via the ATS API
+    question: How can I look at a single recruiting integration issue in detail?
+  - id: list
+    intent: List integration issues from the root endpoint
+    question: Is there an unscoped endpoint that lists all integration issues for my organization?
+  - id: retrieve
+    intent: Get one issue from the root endpoint
+    question: Can I fetch an issue by id without going through a category-specific path?
+  - id: list
+    intent: List integration issues from the CRM API
+    question: Which CRM connections are reporting sync errors right now?
+  - id: retrieve
+    intent: Get one issue via the CRM API
+    question: How do I get details on one CRM sync issue?
+  phrasing_ops: 16
+  slug: merge-subpackage-issues-api
+- baseURL: https://api.merge.dev/api
+  baseurl_source: declared
+  description: The subpackage_linkedAccounts API from Merge, for subpackage_linkedaccounts.
+  name: Merge Subpackage Linked Accounts API
+  phrasing_intents:
+  - id: list
+    intent: List accounting linked accounts
+    question: Which customers have connected an accounting system to our product?
+  - id: list
+    intent: List recruiting linked accounts
+    question: Which of our customers have linked an applicant tracking system?
+  - id: list
+    intent: List chat linked accounts
+    question: Which customers have connected a chat platform through us?
+  - id: list
+    intent: List CRM linked accounts
+    question: Which customers have hooked up a CRM, and which one?
+  - id: list
+    intent: List file storage linked accounts
+    question: Which customers have connected a file storage provider?
+  - id: list
+    intent: List HRIS linked accounts
+    question: Which customers have linked an HR or payroll system?
+  - id: list
+    intent: List knowledge base linked accounts
+    question: Which customers have connected a knowledge base or help center?
+  - id: list
+    intent: List ticketing linked accounts
+    question: Which customers have linked a helpdesk or ticketing tool?
+  phrasing_ops: 8
+  slug: merge-subpackage-linkedaccounts-api
+- baseURL: https://api.merge.dev/api
+  baseurl_source: declared
+  description: The subpackage_linkToken API from Merge, for subpackage_linktoken.
+  name: Merge Subpackage Link Token API
+  phrasing_intents:
+  - id: create
+    intent: Create a Link token for accounting integrations
+    question: How do I start the flow that lets a customer connect their accounting software?
+  - id: create-for-registered-user
+    intent: Create a connector link token for a registered user
+    question: Can I generate a magic link so an Agent Handler registered user can authenticate a connector in their browser?
+  - id: create
+    intent: Create a Link token for ATS integrations
+    question: What do I need to let a customer connect their applicant tracking system?
+  - id: create
+    intent: Create a Link token via the root path
+    question: Is there a root-level link-token endpoint without a category in the path?
+  - id: create
+    intent: Create a Link token for CRM integrations
+    question: How can a customer connect their CRM through the embedded linking flow?
+  - id: create
+    intent: Create a Link token for file storage integrations
+    question: What does a customer need to connect their cloud drive through Link?
+  - id: create
+    intent: Create a Link token for HRIS integrations
+    question: How do I let a customer connect their HR or payroll system?
+  - id: create
+    intent: Create a Link token for knowledge base integrations
+    question: How can a customer connect their help center or wiki for syncing?
+  phrasing_ops: 9
+  slug: merge-subpackage-linktoken-api
+- baseURL: https://api.merge.dev/api
+  baseurl_source: declared
+  description: The subpackage_passthrough API from Merge, for subpackage_passthrough.
+  name: Merge Subpackage Passthrough API
+  phrasing_intents:
+  - id: create
+    intent: Call an unsupported accounting endpoint directly
+    question: How do I reach an accounting platform endpoint that Merge's common model doesn't cover?
+  - id: create
+    intent: Call an unsupported ATS endpoint directly
+    question: Can I hit a recruiting system's native endpoint that the ATS model lacks?
+  - id: create
+    intent: Call an unsupported endpoint via the root passthrough
+    question: Is there a top-level passthrough not tied to a specific category?
+  - id: create
+    intent: Call an unsupported CRM endpoint directly
+    question: How can I read CRM data that isn't in the unified CRM model?
+  - id: create
+    intent: Call an unsupported file storage endpoint directly
+    question: Can I upload through a file storage provider's native endpoint with multipart form data?
+  - id: create
+    intent: Call an unsupported HRIS endpoint directly
+    question: How do I get HR data the HRIS common model doesn't expose?
+  - id: create
+    intent: Call an unsupported knowledge base endpoint directly
+    question: Can I call a knowledge base tool's own API path through Merge?
+  - id: create
+    intent: Call an unsupported ticketing endpoint directly
+    question: How do I reach a help desk endpoint that the ticketing model doesn't support?
+  phrasing_ops: 8
+  slug: merge-subpackage-passthrough-api
+- baseURL: https://api.merge.dev/api
+  baseurl_source: declared
+  description: The subpackage_regenerateKey API from Merge, for subpackage_regeneratekey.
+  name: Merge Subpackage Regenerate Key API
+  phrasing_intents:
+  - id: create
+    intent: Exchange remote keys (accounting path)
+    question: How do I rotate my remote API key through the accounting endpoint?
+  - id: create
+    intent: Exchange remote keys (ATS path)
+    question: Can I rotate my remote key using the ATS endpoint?
+  - id: create
+    intent: Exchange remote keys (root path)
+    question: Is there a regenerate-key endpoint at the root path without a category?
+  - id: create
+    intent: Exchange remote keys (CRM path)
+    question: Can I rotate my remote key from the CRM API?
+  - id: create
+    intent: Exchange remote keys (file storage path)
+    question: Can I rotate my remote key through the file storage endpoint?
+  - id: create
+    intent: Exchange remote keys (HRIS path)
+    question: Can I rotate my remote key using the HRIS API?
+  - id: create
+    intent: Exchange remote keys (knowledge base path)
+    question: Can I rotate my remote key via the knowledge base category?
+  - id: create
+    intent: Exchange remote keys (ticketing path)
+    question: Can I rotate my remote key from the ticketing API?
+  phrasing_ops: 8
+  slug: merge-subpackage-regeneratekey-api
+- baseURL: https://api.merge.dev/api
+  baseurl_source: declared
+  description: The subpackage_scopes API from Merge, for subpackage_scopes.
+  name: Merge Subpackage Scopes API
+  phrasing_intents:
+  - id: default-scopes-retrieve
+    intent: Get default accounting data scopes
+    question: What Common Model and field permissions apply by default to every accounting Linked Account?
+  - id: linked-account-scopes-retrieve
+    intent: Get scopes for one accounting linked account
+    question: Which accounting models and fields is one specific Linked Account allowed to sync?
+  - id: linked-account-scopes-create
+    intent: Override scopes for one accounting linked account
+    question: Can I restrict which accounting fields one Linked Account syncs without touching the defaults?
+  - id: default-scopes-retrieve
+    intent: Get default recruiting (ATS) data scopes
+    question: What candidate and job data do all my ATS Linked Accounts sync by default?
+  - id: linked-account-scopes-retrieve
+    intent: Get scopes for one ATS linked account
+    question: Which candidate and application fields can one connected ATS actually sync?
+  - id: linked-account-scopes-create
+    intent: Override scopes for one ATS linked account
+    question: Can I stop one customer's ATS connection from syncing certain candidate fields?
+  - id: default-scopes-retrieve
+    intent: Get default scopes via the root path
+    question: Is there a default-scopes endpoint at the root path without a category prefix?
+  - id: linked-account-scopes-retrieve
+    intent: Get linked account scopes via the root path
+    question: Can I read a Linked Account's scopes from the unprefixed root path?
+  phrasing_ops: 24
+  slug: merge-subpackage-scopes-api
+- baseURL: https://api.merge.dev/api
+  baseurl_source: declared
+  description: The subpackage_syncStatus API from Merge, for subpackage_syncstatus.
+  name: Merge Subpackage Sync Status API
+  phrasing_intents:
+  - id: list
+    intent: Check accounting sync status
+    question: When did the accounting data for a linked account last finish syncing?
+  - id: list
+    intent: Check ATS sync status
+    question: Is candidate and job data from the recruiting system up to date?
+  - id: list
+    intent: Check sync status from the root endpoint
+    question: Is there a top-level sync status endpoint not bound to a category?
+  - id: list
+    intent: Check CRM sync status
+    question: Has the CRM finished pulling contacts and opportunities for my customer?
+  - id: list
+    intent: Check file storage sync status
+    question: Are files and folders from the linked drive fully synced yet?
+  - id: list
+    intent: Check HRIS sync status
+    question: Is employee data from the HR system current?
+  - id: list
+    intent: Check knowledge base sync status
+    question: Have articles from the knowledge base finished syncing?
+  - id: list
+    intent: Check ticketing sync status
+    question: Are tickets from the help desk fully synced right now?
+  phrasing_ops: 8
+  slug: merge-subpackage-syncstatus-api
+- baseURL: https://api.merge.dev/api
+  baseurl_source: declared
+  description: The subpackage_tags API from Merge, for subpackage_tags.
+  name: Merge Subpackage Tags API
+  phrasing_intents:
+  - id: list
+    intent: List candidate tags from the ATS
+    question: How do I get the tags recruiters use on candidates in an applicant tracking system?
+  - id: list
+    intent: List my organization's available tags
+    question: Which tags are available to my organization, both global and org-scoped?
+  - id: list
+    intent: List help desk ticket tags
+    question: How do I pull the labels used to tag tickets in a help desk?
+  - id: retrieve
+    intent: Get one help desk ticket tag
+    question: Can I read a single ticket tag by its id?
+  phrasing_ops: 4
+  slug: merge-subpackage-tags-api
+- baseURL: https://api.merge.dev/api
+  baseurl_source: declared
+  description: The subpackage_users API from Merge, for subpackage_users.
+  name: Merge Subpackage Users API
+  phrasing_intents:
+  - id: list
+    intent: List recruiting system users
+    question: How do I see every recruiter and hiring manager account in a linked ATS?
+  - id: retrieve
+    intent: Get a recruiting system user
+    question: What details does the ATS hold about one specific recruiter?
+  - id: list
+    intent: List chat workspace users
+    question: Who are the members of a connected messaging workspace?
+  - id: retrieve
+    intent: Get a chat workspace user
+    question: How do I look up one person in a linked chat workspace?
+  - id: list
+    intent: List CRM users
+    question: Which sales reps have logins in the connected CRM?
+  - id: retrieve
+    intent: Get a CRM user
+    question: How do I retrieve one CRM user's record?
+  - id: ignore-create
+    intent: Stop syncing a CRM user
+    question: How do I exclude a CRM user from future syncs?
+  - id: remote-field-classes-list
+    intent: List custom field definitions for CRM users
+    question: What custom fields exist on users in the connected CRM?
+  phrasing_ops: 14
+  slug: merge-subpackage-users-api
 arazzos:
 - description: Submit a batch of expenses asynchronously, then poll the batch until it finishes and branch on the final status.
   name: Merge Accounting Bulk Create Expenses and Poll the Batch
@@ -2440,7 +2443,7 @@ arazzos:
 - description: Create a Merge Link token for the Ticketing category, exchange the public token for an account token, and confirm the linked ticketing system.
   name: Merge Ticketing Link an Account
   slug: merge-ticketing-link-account-workflow
-artifact_total: 1384
+artifact_total: 1436
 collections:
 - collection_type: postman
   name: Accounting
@@ -2824,6 +2827,100 @@ collections:
   name: Accounting subpackage_vendors API
   slug: open-merge-subpackage-vendors-api
 common:
+- group: start
+  href: https://artifacts.apis.io/merge/sandbox/merge-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/merge-sandbox.yml
+- group: design
+  href: https://artifacts.apis.io/merge/rules/merge-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/merge-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/merge/rules/merge-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/merge-rules.yml
+- group: design
+  href: https://artifacts.apis.io/merge/rules/merge-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/merge-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/merge/json-ld/merge-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/merge-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/merge/vocabulary/merge-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/merge-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/merge/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/merge/data-model/merge-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/merge-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/merge/conventions/merge-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/merge-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.merge.dev/
+- group: design
+  href: https://artifacts.apis.io/merge/errors/merge-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/merge-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/merge/conformance/merge-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/merge-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/merge/overlays/merge-hris-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/merge-hris-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/merge/llms/merge-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/merge-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/merge/well-known/merge-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/merge-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/merge/hosts/merge-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/merge-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/merge/integrations/merge-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/merge-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/merge/vendors/merge-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/merge-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/merge/packages/merge-packages.yml
+  title: ''
+  type: Packages
+  url: packages/merge-packages.yml
 - group: commercial
   title: ''
   type: Pricing
@@ -3195,6 +3292,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/merge-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/merge-api/merge-workforce-skills
 created: '2025-06-05'
 description: Merge is the connective infrastructure for production AI. The Merge Unified API offers one API surface across HRIS, ATS, Accounting, CRM, Ticketing, File Storage, Knowledge Base, and Chat. Merge Agent Handler exposes pre-built enterprise connectors to AI agents via REST + MCP. Merge Gateway provides a unified LLM API across OpenAI, Anthropic, Google, Mistral, Cohere, and xAI with routing, caching, and observability.
 examples:
@@ -3297,9 +3398,18 @@ json_schemas:
 - name: AccessRoleEnum
   property_count: 0
   slug: merge-accessroleenum
+- name: AccountDetails
+  property_count: 14
+  slug: merge-account-details
+- name: AccountResponse
+  property_count: 4
+  slug: merge-account-response
 - name: Account
   property_count: 18
   slug: merge-account
+- name: AccountToken
+  property_count: 3
+  slug: merge-account-token
 - name: AccountAccountTypeEnum
   property_count: 0
   slug: merge-accountaccounttypeenum
@@ -3321,6 +3431,12 @@ json_schemas:
 - name: AccountFieldMappings
   property_count: 2
   slug: merge-accountfieldmappings
+- name: AccountingAttachmentResponse
+  property_count: 4
+  slug: merge-accounting-attachment-response
+- name: AccountingAttachment
+  property_count: 10
+  slug: merge-accounting-attachment
 - name: AccountingAttachment
   property_count: 10
   slug: merge-accountingattachment
@@ -3522,6 +3638,9 @@ json_schemas:
 - name: AssociationTypeRequestRequest
   property_count: 6
   slug: merge-associationtyperequestrequest
+- name: AsyncPassthroughReciept
+  property_count: 1
+  slug: merge-async-passthrough-reciept
 - name: AsyncBulkCreateResponse
   property_count: 1
   slug: merge-asyncbulkcreateresponse
@@ -3537,6 +3656,9 @@ json_schemas:
 - name: AsyncPostTaskStatusEnum
   property_count: 0
   slug: merge-asyncposttaskstatusenum
+- name: AttachmentResponse
+  property_count: 4
+  slug: merge-attachment-response
 - name: Attachment
   property_count: 11
   slug: merge-attachment
@@ -3806,6 +3928,9 @@ json_schemas:
   slug: merge-commentsidgetparametersexpandschemaitems
 - name: CommonModelScopeAPI
   property_count: 1
+  slug: merge-common-model-scope-api
+- name: CommonModelScopeAPI
+  property_count: 1
   slug: merge-commonmodelscopeapi
 - name: CommonModelScopesBodyRequest
   property_count: 3
@@ -3849,6 +3974,9 @@ json_schemas:
 - name: ConnectorToolMini
   property_count: 3
   slug: merge-connectortoolmini
+- name: ContactResponse
+  property_count: 4
+  slug: merge-contact-response
 - name: Contact
   property_count: 19
   slug: merge-contact
@@ -3926,6 +4054,9 @@ json_schemas:
   slug: merge-countryenum
 - name: CreateFieldMappingRequest
   property_count: 10
+  slug: merge-create-field-mapping-request
+- name: CreateFieldMappingRequest
+  property_count: 10
   slug: merge-createfieldmappingrequest
 - name: CreateTargetFieldRequest
   property_count: 3
@@ -3984,6 +4115,9 @@ json_schemas:
 - name: CreditOrDebitEnum
   property_count: 0
   slug: merge-creditordebitenum
+- name: CRMAccountResponse
+  property_count: 4
+  slug: merge-crmaccount-response
 - name: CRMAccountEndpointRequest
   property_count: 1
   slug: merge-crmaccountendpointrequest
@@ -3996,6 +4130,9 @@ json_schemas:
 - name: CRMAssociationTypeResponse
   property_count: 4
   slug: merge-crmassociationtyperesponse
+- name: CRMContactResponse
+  property_count: 4
+  slug: merge-crmcontact-response
 - name: CRMContactEndpointRequest
   property_count: 1
   slug: merge-crmcontactendpointrequest
@@ -4056,6 +4193,9 @@ json_schemas:
 - name: CustomRegexRuleResponseOutboundAction
   property_count: 0
   slug: merge-customregexruleresponseoutboundaction
+- name: DataPassthroughRequest
+  property_count: 8
+  slug: merge-data-passthrough-request
 - name: DataPassthroughRequest
   property_count: 8
   slug: merge-datapassthroughrequest
@@ -4256,6 +4396,9 @@ json_schemas:
   slug: merge-encodingenum
 - name: EndUserDetailsRequest
   property_count: 17
+  slug: merge-end-user-details-request
+- name: EndUserDetailsRequest
+  property_count: 17
   slug: merge-enduserdetailsrequest
 - name: Engagement
   property_count: 18
@@ -4353,6 +4496,9 @@ json_schemas:
 - name: ExpensesIdGetParametersExpandSchemaItems
   property_count: 0
   slug: merge-expensesidgetparametersexpandschemaitems
+- name: ExternalTargetFieldAPIResponse
+  property_count: 27
+  slug: merge-external-target-field-apiresponse
 - name: ExternalTargetFieldAPI
   property_count: 3
   slug: merge-externaltargetfieldapi
@@ -4362,6 +4508,12 @@ json_schemas:
 - name: FeedStatusEnum
   property_count: 0
   slug: merge-feedstatusenum
+- name: FieldMappingApiInstanceResponse
+  property_count: 27
+  slug: merge-field-mapping-api-instance-response
+- name: FieldMappingInstanceResponse
+  property_count: 4
+  slug: merge-field-mapping-instance-response
 - name: FieldFormatEnum
   property_count: 0
   slug: merge-fieldformatenum
@@ -4451,6 +4603,9 @@ json_schemas:
   slug: merge-genderenum
 - name: GenerateRemoteKeyRequest
   property_count: 1
+  slug: merge-generate-remote-key-request
+- name: GenerateRemoteKeyRequest
+  property_count: 1
   slug: merge-generateremotekeyrequest
 - name: Group
   property_count: 11
@@ -4458,6 +4613,9 @@ json_schemas:
 - name: GroupFieldMappings
   property_count: 2
   slug: merge-groupfieldmappings
+- name: groups_typesList_Response_200
+  property_count: 1
+  slug: merge-groups-types-list-response-200
 - name: groups_typesList_Response_200
   property_count: 1
   slug: merge-groups-typeslist-response-200
@@ -4491,6 +4649,9 @@ json_schemas:
 - name: HTTPValidationError
   property_count: 1
   slug: merge-httpvalidationerror
+- name: IgnoreCommonModelRequest
+  property_count: 2
+  slug: merge-ignore-common-model-request
 - name: IgnoreCommonModelRequest
   property_count: 2
   slug: merge-ignorecommonmodelrequest
@@ -4815,6 +4976,15 @@ json_schemas:
 - name: LeadStatusEnum
   property_count: 0
   slug: merge-leadstatusenum
+- name: linkToken_createForRegisteredUser_Response_201
+  property_count: 2
+  slug: merge-link-token-create-for-registered-user-response-201
+- name: LinkToken
+  property_count: 3
+  slug: merge-link-token
+- name: LinkedAccountCommonModelScopeDeserializerRequest
+  property_count: 1
+  slug: merge-linked-account-common-model-scope-deserializer-request
 - name: LinkedAccountCommonModelScopeDeserializerRequest
   property_count: 1
   slug: merge-linkedaccountcommonmodelscopedeserializerrequest
@@ -4875,6 +5045,9 @@ json_schemas:
 - name: MessagesMessageIdRepliesGetParametersOrderBy
   property_count: 0
   slug: merge-messagesmessageidrepliesgetparametersorderby
+- name: MetaResponse
+  property_count: 5
+  slug: merge-meta-response
 - name: MetaResponse
   property_count: 5
   slug: merge-metaresponse
@@ -5016,6 +5189,36 @@ json_schemas:
 - name: OverallRecommendationEnum
   property_count: 0
   slug: merge-overallrecommendationenum
+- name: PaginatedAccountDetailsAndActionsList
+  property_count: 3
+  slug: merge-paginated-account-details-and-actions-list
+- name: PaginatedAccountList
+  property_count: 3
+  slug: merge-paginated-account-list
+- name: PaginatedAuditLogEventList
+  property_count: 3
+  slug: merge-paginated-audit-log-event-list
+- name: PaginatedGroupList
+  property_count: 3
+  slug: merge-paginated-group-list
+- name: PaginatedIssueList
+  property_count: 3
+  slug: merge-paginated-issue-list
+- name: PaginatedRemoteFieldClassList
+  property_count: 3
+  slug: merge-paginated-remote-field-class-list
+- name: PaginatedRemoteUserList
+  property_count: 3
+  slug: merge-paginated-remote-user-list
+- name: PaginatedSyncStatusList
+  property_count: 3
+  slug: merge-paginated-sync-status-list
+- name: PaginatedTagList
+  property_count: 3
+  slug: merge-paginated-tag-list
+- name: PaginatedUserList
+  property_count: 3
+  slug: merge-paginated-user-list
 - name: PaginatedAccessKeyList
   property_count: 4
   slug: merge-paginatedaccesskeylist
@@ -5328,6 +5531,9 @@ json_schemas:
 - name: PaginatedViewerList
   property_count: 3
   slug: merge-paginatedviewerlist
+- name: PatchedEditFieldMappingRequest
+  property_count: 5
+  slug: merge-patched-edit-field-mapping-request
 - name: PatchedAccountRequest
   property_count: 12
   slug: merge-patchedaccountrequest
@@ -5639,6 +5845,9 @@ json_schemas:
   slug: merge-reasonenum
 - name: RegenerateAccountToken
   property_count: 2
+  slug: merge-regenerate-account-token
+- name: RegenerateAccountToken
+  property_count: 2
   slug: merge-regenerateaccounttoken
 - name: RegisteredUserPublicRequest
   property_count: 5
@@ -5658,6 +5867,21 @@ json_schemas:
 - name: RelationshipEnum
   property_count: 0
   slug: merge-relationshipenum
+- name: RemoteFieldAPIResponse
+  property_count: 27
+  slug: merge-remote-field-apiresponse
+- name: RemoteKeyForRegenerationRequest
+  property_count: 1
+  slug: merge-remote-key-for-regeneration-request
+- name: RemoteKey
+  property_count: 2
+  slug: merge-remote-key
+- name: RemoteResponse
+  property_count: 7
+  slug: merge-remote-response
+- name: RemoteUser
+  property_count: 13
+  slug: merge-remote-user
 - name: RemoteData
   property_count: 2
   slug: merge-remotedata
@@ -5939,6 +6163,9 @@ json_schemas:
   slug: merge-statusfd5enum
 - name: SyncStatus
   property_count: 9
+  slug: merge-sync-status
+- name: SyncStatus
+  property_count: 9
   slug: merge-syncstatus
 - name: Tag
   property_count: 7
@@ -5949,6 +6176,9 @@ json_schemas:
 - name: TagInput
   property_count: 2
   slug: merge-taginput
+- name: TagsListResponse
+  property_count: 4
+  slug: merge-tags-list-response
 - name: TagSchema
   property_count: 8
   slug: merge-tagschema
@@ -6024,6 +6254,12 @@ json_schemas:
 - name: TicketFieldMappings
   property_count: 2
   slug: merge-ticketfieldmappings
+- name: TicketingAttachmentResponse
+  property_count: 4
+  slug: merge-ticketing-attachment-response
+- name: TicketingContactResponse
+  property_count: 4
+  slug: merge-ticketing-contact-response
 - name: TicketingAttachmentEndpointRequest
   property_count: 1
   slug: merge-ticketingattachmentendpointrequest
@@ -6414,6 +6650,10 @@ jsonld:
   name: Merge Chat Api Context
   property_count: 13
   slug: merge-chat-api-context
+- class_count: 120
+  name: Merge Context
+  property_count: 193
+  slug: merge-context
 - class_count: 7
   name: Merge Crm Api Context
   property_count: 22
@@ -6450,13 +6690,13 @@ modified: '2026-05-22'
 name: Merge
 nav: Providers
 network: true
-overview: 'Merge publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 118 APIs, including Subpackage Access Keys API, Subpackage Account Details API, Subpackage Accounting Periods API, and 115 more. Tagged areas include Integration, Platform, Unified API, Agent Handler, and LLM Gateway.
+overview: 'Merge publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 118 APIs, including Subpackage Access Keys API, Subpackage Accounting Periods API, Subpackage Activities API, and 115 more. Tagged areas include Integration, Platform, Unified API, Agent Handler, and LLM Gateway.
 
 
-  The Merge catalog on APIs.io includes 10 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Merge catalog on APIs.io includes 11 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Merge''s developer surface includes pricing, authentication, engineering blog, support, changelog, documentation, signup flow, and 77 more developer resources.'
+  Merge''s developer surface includes sandbox, pricing, authentication, engineering blog, support, changelog, documentation, and 97 more developer resources.'
 plans:
 - name: Merge Plans Pricing
   plan_count: 3
@@ -6464,7 +6704,7 @@ plans:
 - name: Merge Price Estimates
   plan_count: 0
   slug: merge-price-estimates
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 3
   name: Merge Rate Limits
@@ -6482,6 +6722,18 @@ rules:
     warn: 4
   slug: merge-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 91
+  extends:
+  - spectral:oas
+  name: Merge API Rules
+  rule_count: 50
+  severity_counts:
+    error: 37
+    hint: 0
+    info: 1
+    warn: 12
+  slug: merge-rules
+- authorship: generated
   effective_rule_count: 82
   extends:
   - spectral:oas
@@ -6495,7 +6747,7 @@ rules:
   slug: merge-spectral-rules
 score:
   band: exemplar
-  composite: 75.3
+  composite: 79.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -6510,41 +6762,43 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 68.01
+    base: 72.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.34
+    uncapped: 79.39
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 47
     catalog_earned: 91.0
     catalog_earned_first_party: 24.0
     catalog_gap: 24.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.1
   facets:
-    access_clarity: 89.4
-    contract_governance: 27.3
-    contract_quality: 75.7
-    developer_ergonomics: 52.4
+    access_clarity: 95.7
+    contract_governance: 31.8
+    contract_quality: 75.1
+    developer_ergonomics: 64.4
     discoverability: 81.7
     operational_transparency: 71.4
   previous_composite: 75.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 66.7
       total: 117
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -6567,6 +6821,18 @@ security:
   name: Merge Trust Center
   slug: merge-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
+skill_count: 5
+skills:
+- name: merge-create-account
+  slug: merge-create-account
+- name: merge-create-and-list-sales-orders
+  slug: merge-create-and-list-sales-orders
+- name: merge-create-retrieve-list-purchase-orders
+  slug: merge-create-retrieve-list-purchase-orders
+- name: merge-list-and-retrieve-custom-objects
+  slug: merge-list-and-retrieve-custom-objects
+- name: merge-payments-list-and-create
+  slug: merge-payments-list-and-create
 slug: merge
 solutions:
 - description: Single API for 80+ HR and payroll platforms.

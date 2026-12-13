@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-28'
+  score: 26.4
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API for iTechSmart platform, documented at the developer portal.
@@ -208,7 +210,7 @@ plans:
 - name: iTechSmart Plans Pricing
   plan_count: 12
   slug: itechsmart-dev-plans-pricing
-random_paper: 10
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -233,11 +235,11 @@ score:
       mean: 15.1
       score: 21.8
       weight: 0.15
-    base: 36.2
+    base: 36.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.21
+    uncapped: 37.17
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 58.2
     catalog_earned_first_party: 12.0
     catalog_gap: 56.9
@@ -248,7 +250,7 @@ score:
     access_clarity: 74.5
     contract_governance: 35.6
     contract_quality: 21.2
-    developer_ergonomics: 8.8
+    developer_ergonomics: 8.6
     discoverability: 62.5
     operational_transparency: 28.6
   needs_work:
@@ -281,13 +283,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/itechsmart-dev/itechsmart-dev-2026-12-08T221416.png
 security:
 - kind: domain-security
   name: iTechSmart Domain Security

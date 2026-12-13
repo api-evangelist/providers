@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.8
-  scored_at: '2026-11-28'
+  score: 14.3
+  scored_at: '2026-12-12'
 api_count: 4
 apis:
 - description: Anonymous agent-commerce surface for the Prime Labs supplement storefront, implementing the Universal Commerce Protocol 2026-04-08 over MCP. Thirteen tools cover catalog search, product lookup, cart l
@@ -186,10 +188,10 @@ overview: 'Boosted Commerce is listed with 4 APIs on the [APIs.io](https://apis.
 
 
   Boosted Commerce''s developer surface includes support, authentication, and 22 more developer resources.'
-random_paper: 2
+random_paper: 16
 score:
   band: emerging
-  composite: 22.8
+  composite: 22.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -198,9 +200,9 @@ score:
       mean: 12.1
       score: 14.8
       weight: 0.15
-    base: 22.37
+    base: 22.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.77
+    uncapped: 22.63
   coverage:
     artifact_dirs: 18
     catalog_earned: 40.0
@@ -208,12 +210,12 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 28.0
+    developer_ergonomics: 27.3
     discoverability: 80.0
     operational_transparency: 4.8
   previous_composite: 22.8
@@ -227,8 +229,8 @@ score:
     regime: Health
     regime_id: health
     score: 14.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

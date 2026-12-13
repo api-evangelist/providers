@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 17.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Knowledge Connection (marketed to learners as Learner Community) is Conduent's learning platform, deployed one portal per customer on a subdomain of knowledgeconnection.conduent.com; the base URL is t
@@ -228,7 +230,7 @@ plans:
 - name: Conduent Plans Pricing
   plan_count: 1
   slug: conduent-plans-pricing
-random_paper: 6
+random_paper: 24
 rate_limits:
 - limit_count: 1
   name: Conduent Rate Limits
@@ -244,9 +246,9 @@ score:
       mean: 12.1
       score: 13.3
       weight: 0.15
-    base: 33.06
+    base: 32.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.24
+    uncapped: 33.16
   coverage:
     artifact_dirs: 25
     catalog_earned: 41.0
@@ -259,7 +261,7 @@ score:
     access_clarity: 34.0
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 69.6
     operational_transparency: 31.0
   jurisdiction:
@@ -279,8 +281,8 @@ score:
     regime: Health
     regime_id: health
     score: 13.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

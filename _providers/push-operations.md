@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-28'
+  score: 16.7
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Push Operations provides a cloud‑based platform for payroll, HR, scheduling, and workforce management via its API.
@@ -51,8 +53,13 @@ apis:
 - description: 'Push Operations API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-10-28); not the provider''s own document.'
   name: Push Operations API
   slug: push-operations-api
-artifact_total: 9
+artifact_total: 8
 common:
+- group: other
+  href: https://artifacts.apis.io/push-operations/capabilities/push-operations-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/push-operations-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/push-operations/well-known/push-operations-status-security.txt
   title: ''
@@ -207,12 +214,12 @@ overview: 'Push Operations is listed with 2 APIs on the [APIs.io](https://apis.i
   The Push Operations catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Push Operations'' developer surface includes authentication, documentation, getting-started guide, signup flow, pricing, support, engineering blog, and 22 more developer resources.'
+  Push Operations'' developer surface includes authentication, documentation, getting-started guide, signup flow, pricing, support, engineering blog, and 23 more developer resources.'
 plans:
 - name: Push Operations Plans Pricing
   plan_count: 0
   slug: push-operations-plans-pricing
-random_paper: 25
+random_paper: 17
 rate_limits:
 - limit_count: 2
   name: Push Operations Rate Limits
@@ -230,38 +237,33 @@ rules:
     info: 1
     warn: 1
   slug: push-operations-rules
-scopes:
-- name: Push Operations Scopes
-  scope_count: 0
-  slug: push-operations-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 42.8
+  composite: 41.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.06
+      contribution: 1.59
       facet: regulatory
       mean: 18.8
-      score: 39.2
+      score: 29.4
       weight: 0.15
-    base: 39.73
+    base: 39.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.79
+    uncapped: 41.06
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 45.8
     catalog_earned_first_party: 8.0
     catalog_gap: 69.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 10.7
-    developer_ergonomics: 54.8
+    developer_ergonomics: 53.5
     discoverability: 67.9
     operational_transparency: 33.3
   previous_composite: 42.8
@@ -278,9 +280,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 39.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 29.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

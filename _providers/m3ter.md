@@ -34,18 +34,17 @@ agent_readiness:
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-11-28'
+  score: 34.0
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 213
   human_in_the_loop: 0
@@ -655,7 +654,7 @@ modified: '2026-05-19'
 name: M3ter
 nav: Providers
 network: true
-overview: 'M3ter publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 66 APIs, including Account API, AccountPlan API, Aggregation API, and 63 more. Tagged areas include FinOps, Usage-Based Billing, Metering, Billing, and Pricing.
+overview: 'M3ter publishes 66 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, AccountPlan API, Aggregation API, and 63 more. Tagged areas include FinOps, Usage-Based Billing, Metering, Billing, and Pricing.
 
 
   The M3ter catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -666,7 +665,7 @@ plans:
 - name: M3ter Plans Pricing
   plan_count: 3
   slug: m3ter-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: M3ter Rate Limits
@@ -691,7 +690,7 @@ scopes:
   summary_line: 6 scopes · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 46.7
+  composite: 45.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -706,11 +705,11 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 39.86
+    base: 38.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.75
+    uncapped: 45.52
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 18
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -720,11 +719,11 @@ score:
   facets:
     access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 57.1
+    contract_quality: 52.2
     developer_ergonomics: 59.5
     discoverability: 73.2
     operational_transparency: 16.7
-  previous_composite: 46.7
+  previous_composite: 45.5
   provenance:
     agentic_access: derived
     contracts:
@@ -738,8 +737,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

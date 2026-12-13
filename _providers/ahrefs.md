@@ -22,10 +22,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
@@ -40,6 +41,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: true
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -48,8 +50,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.5
-  scored_at: '2026-11-28'
+  score: 53.7
+  scored_at: '2026-12-12'
 api_count: 15
 apis:
 - description: Ahrefs' hosted, remote Model Context Protocol server, which lets AI agents query the Ahrefs API on behalf of a signed-in Ahrefs account. Streamable HTTP transport, OAuth 2.0 with PKCE (scope apiv3-mcp
@@ -1150,6 +1152,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/ahrefs-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/ahrefs/ahrefs-api-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/ahrefs/ocaml-ai-sdk
 created: '2026-08-12'
 description: Ahrefs is a Singapore-based SEO and marketing intelligence platform built on its own web crawler and index, offering Site Explorer, Keywords Explorer, Site Audit, Rank Tracker, SERP Overview, Brand Radar, Web Analytics and Social Media Management. The Ahrefs API v3 exposes that data set as a REST API at https://api.ahrefs.com/v3 with 148 operations across 13 tools, documented by a single OpenAPI 3.2.0 specification plus one machine-readable spec per tool. Access is metered in API units with a 50-unit request floor, authenticated with a bearer API key, and additionally reachable through a hosted MCP server and the OAuth-based Ahrefs Connect partner program.
 finops:
@@ -1176,7 +1186,7 @@ overview: 'Ahrefs publishes 15 API contracts, indexed on the [APIs.io](https://a
   The Ahrefs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ahrefs'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
+  Ahrefs'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 34 more developer resources.'
 plans:
 - name: Ahrefs Plans Pricing
   plan_count: 14
@@ -1184,7 +1194,7 @@ plans:
 - name: Ahrefs Price Estimates
   plan_count: 0
   slug: ahrefs-price-estimates
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 2
   name: Ahrefs Rate Limits
@@ -1209,7 +1219,7 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 69.4
+  composite: 68.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1224,24 +1234,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 67.41
+    base: 66.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.43
+    uncapped: 68.13
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 67.5
     catalog_earned_first_party: 20.0
     catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.3
   facets:
     access_clarity: 100.0
     contract_governance: 18.2
     contract_quality: 62.5
-    developer_ergonomics: 78.6
+    developer_ergonomics: 76.7
     discoverability: 80.0
-    operational_transparency: 45.2
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1263,8 +1273,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

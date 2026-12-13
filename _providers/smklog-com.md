@@ -20,15 +20,16 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: partial
     agentic_access: true
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: served
+    cli: quarter
     consent_identity: deployed
     delegated_identity: false
     dns_aid_index: true
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
     idempotency: verified
@@ -38,23 +39,24 @@ agent_readiness:
     onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: documented
+    reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 80.5
-  scored_at: '2026-11-28'
+  score: 86.2
+  scored_at: '2026-12-12'
 agentic_access:
-- acting_count: 2
-  human_in_the_loop: 1
+- acting_count: 6
+  human_in_the_loop: 4
   name: SMKlog Agentic Access
-  operation_count: 5
+  operation_count: 16
   slug: smklog-com-agentic-access
-  summary_line: 5 operations · 2 acting · 1 human-in-the-loop
+  summary_line: 16 operations · 6 acting · 4 human-in-the-loop
 api_count: 3
 apis:
 - baseURL: https://quote-api.smklog.com
@@ -174,16 +176,52 @@ apis:
     question: How do I know when a payment session reaches paid or delivered?
   phrasing_ops: 1
   slug: smklog-com-webhooks-api
-artifact_total: 44
+- baseURL: https://quote-api.smklog.com
+  baseurl_source: declared
+  description: Agent-prepared payment sessions completed by a human on smklog.com.
+  name: SMKlog Checkout API
+  phrasing_intents:
+  - id: createPaymentSession
+    intent: Price a shipment and hand off to checkout
+    question: How do I price a package and send the customer to pay for it?
+  - id: getCheckoutStatus
+    intent: Check a payment session's stage
+    question: Has the customer paid for their package yet?
+  - id: cancelPaymentSession
+    intent: Cancel a checkout session
+    question: How do I cancel a package checkout before the customer pays?
+  phrasing_ops: 3
+  slug: smklog-com-checkout-api
+- baseURL: https://quote-api.smklog.com
+  baseurl_source: declared
+  description: Live parcel rate quotes from a US origin.
+  name: SMKlog Quotes API
+  phrasing_intents:
+  - id: getParcelQuote
+    intent: Price a US parcel shipment across carriers
+    question: What would it cost to ship a guitar from New York to London?
+  phrasing_ops: 1
+  slug: smklog-com-quotes-api
+artifact_total: 47
 asyncapis:
 - description: 'What SMKlog sends to an agent''s endpoint after a payment session is created with a callback_url (createPaymentSession, upsertPaymentSession or updatePaymentSession on https://quote-api.smklog.com): on'
   name: SMKlog payment-session webhooks
   slug: smklog-com-webhooks
 collections:
 - collection_type: postman
-  name: SMKlog Quote API 1.4.0
+  name: SMKlog Quote API 1.6.0
   slug: postman-smklog-com-quote-api
 common:
+- group: design
+  href: https://artifacts.apis.io/smklog-com/rules/smklog-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/smklog-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/smklog-com/vocabulary/smklog-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/smklog-com-vocabulary.yml
 - group: agent
   href: https://artifacts.apis.io/smklog-com/agentic-access/smklog-com-agentic-access.yml
   title: ''
@@ -686,6 +724,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/smklog-com-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://quote-api.smklog.com/.well-known/agent-skills/index.json
 created: '2026-09-19'
 description: 'SMKlog (SMKLOG-2022 LLC, Berkeley Heights, New Jersey) is an independent US parcel shipping calculator and label seller: describe an item in plain words, get live USPS, UPS, FedEx and DHL Express rates from a US origin to the US, Canada, the UK, Germany or Australia, and buy the label online. The same pricing engine is published for machines as the SMKlog Quote API on quote-api.smklog.com: an OpenAPI 3.1 contract with no key required, a remote MCP server with five tools (plus an open-source stdio bridge), an A2A agent card, an RFC 9727 api-catalog, RFC 8414/9728 OAuth metadata for an optional client_credentials rate-limit tier, two provider-published Agent Skills and an llms.txt. Agents price and prepare checkout; a human always completes payment on smklog.com.'
 examples:
@@ -760,17 +802,17 @@ mcp_servers:
 - description: ''
   name: SMKlog MCP Server
   slug: mcp
-modified: '2026-10-12'
+modified: '2026-12-07'
 name: SMKlog
 nav: Providers
 network: true
-overview: 'SMKlog publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Operations API, Dimensional Weight API, Holiday Shipping API, and 7 more. Tagged areas include Company, Shipping, Logistics, Parcel Shipping, and Shipping Rates.
+overview: 'SMKlog publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Operations API, Dimensional Weight API, Holiday Shipping API, and 9 more. Tagged areas include Company, Shipping, Logistics, Parcel Shipping, and Shipping Rates.
 
 
-  The SMKlog catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+  The SMKlog catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  SMKlog''s developer surface includes authentication, pricing, signup flow, documentation, API reference, getting-started guide, support, and 110 more developer resources.'
+  SMKlog''s developer surface includes authentication, pricing, signup flow, documentation, API reference, getting-started guide, support, and 113 more developer resources.'
 plans:
 - name: SMKlog Plans Pricing
   plan_count: 5
@@ -778,12 +820,24 @@ plans:
 - name: SMKlog Price Estimates
   plan_count: 0
   slug: smklog-com-price-estimates
-random_paper: 3
+random_paper: 9
 rate_limits:
 - limit_count: 3
   name: SMKlog Rate Limits
   slug: smklog-com-rate-limits
 rules:
+- authorship: generated
+  effective_rule_count: 117
+  extends:
+  - spectral:oas
+  name: SMKlog API Rules
+  rule_count: 76
+  severity_counts:
+    error: 66
+    hint: 0
+    info: 5
+    warn: 5
+  slug: smklog-com-rules
 - authorship: unmarked
   effective_rule_count: 61
   extends:
@@ -818,20 +872,20 @@ score:
       mean: 7.06
       score: 100.0
       weight: 0.1
-    base: 93.77
+    base: 88.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 114.63
+    uncapped: 109.72
   coverage:
-    artifact_dirs: 46
-    catalog_earned: 111.0
-    catalog_earned_first_party: 47.0
-    catalog_gap: 4.0
+    artifact_dirs: 48
+    catalog_earned: 97.5
+    catalog_earned_first_party: 29.0
+    catalog_gap: 17.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
     access_clarity: 85.1
-    contract_governance: 100.0
+    contract_governance: 59.1
     contract_quality: 89.5
     developer_ergonomics: 100.0
     discoverability: 100.0
@@ -853,8 +907,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 92.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 3
 common:
@@ -158,7 +160,7 @@ plans:
 - name: AIGE Plans Pricing
   plan_count: 1
   slug: aige-ws-plans-pricing
-random_paper: 9
+random_paper: 13
 score:
   band: emerging
   composite: 19.6
@@ -170,11 +172,11 @@ score:
       mean: 17.9
       score: 23.6
       weight: 0.15
-    base: 18.74
+    base: 18.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.59
+    uncapped: 19.57
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
@@ -185,7 +187,7 @@ score:
     access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 55.4
     operational_transparency: 9.5
   previous_composite: 19.6
@@ -197,13 +199,14 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 23.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/aige-ws/aige-ws-2026-12-08T092138.png
 security:
 - kind: domain-security
   name: AIGE Domain Security

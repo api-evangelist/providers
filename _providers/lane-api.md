@@ -1,30 +1,35 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -32,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +46,15 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-28'
+  score: 24.9
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 151
+  human_in_the_loop: 0
+  name: Lane API Agentic Access
+  operation_count: 296
+  slug: lane-api-agentic-access
+  summary_line: 296 operations · 151 acting
 api_count: 1
 apis:
 - baseURL: https://dms-api.netsolapp.io
@@ -299,7 +312,11 @@ apis:
   description: The Version API from Lane API — 1 operation(s) for version.
   name: Lane API Version API
   slug: lane-api-version-api
-artifact_total: 232
+artifact_total: 312
+asyncapis:
+- description: ''
+  name: Lane Api Webhooks
+  slug: lane-api-webhooks
 collections:
 - collection_type: open
   name: Lane Accord API
@@ -830,6 +847,61 @@ collections:
   name: Lane Year API
   slug: open-lane-api-year-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/lane-api/agentic-access/lane-api-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/lane-api-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/lane-api/rules/lane-api-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/lane-api-rules.yml
+- group: design
+  href: https://artifacts.apis.io/lane-api/json-ld/lane-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/lane-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/lane-api/vocabulary/lane-api-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/lane-api-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/lane-api/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/lane-api/asyncapi/lane-api-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/lane-api-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/lane-api/data-model/lane-api-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/lane-api-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/lane-api/errors/lane-api-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/lane-api-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/lane-api/conformance/lane-api-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/lane-api-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/lane-api/hosts/lane-api-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/lane-api-hosts.yml
+- group: auth
+  href: https://artifacts.apis.io/lane-api/authentication/lane-api-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/lane-api-authentication.yml
 - group: commercial
   href: https://artifacts.apis.io/lane-api/plans/lane-api-plans-pricing.yml
   title: ''
@@ -855,6 +927,14 @@ common:
   title: ''
   type: DomainSecurity
   url: security/lane-api-domain-security.yml
+coverage:
+  checked: '2026-12-09'
+  detail: Docs host https://docs.netsolapp.io/ is unreachable and likely renders JavaScript, preventing machine-readable spec discovery.
+  evidence:
+  - status: unreachable
+    url: https://docs.netsolapp.io/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2024-11-13'
 description: Lane offers a feature-rich, end-to-end order management system for asset leasing, loans and credit companies. Our platform covers all aspects, from conducting end-to-end sales to performing dealer and partner-related tasks and marketing-related activities. The system offers a variety of dashboards that provide vital information for dealers and partners while enabling quick order management and providing a way for users to record and submit a complete credit application for their clients.
 finops:
@@ -866,6 +946,225 @@ finops:
   slug: lane-api-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/lane-api.png
+json_schemas:
+- name: AddPaymentDetails
+  property_count: 6
+  slug: lane-api-add-payment-details
+- name: AddressCreateModel
+  property_count: 13
+  slug: lane-api-address-create-model
+- name: AddressResponseModel
+  property_count: 20
+  slug: lane-api-address-response-model
+- name: AffordabilityCheckModel
+  property_count: 11
+  slug: lane-api-affordability-check-model
+- name: CalculationResponseModel
+  property_count: 24
+  slug: lane-api-calculation-response-model
+- name: CalculationV2Model
+  property_count: 34
+  slug: lane-api-calculation-v2-model
+- name: ConsentsModel
+  property_count: 3
+  slug: lane-api-consents-model
+- name: ContractCreateModel
+  property_count: 15
+  slug: lane-api-contract-create-model
+- name: ContractPaginationResponse
+  property_count: 5
+  slug: lane-api-contract-pagination-response
+- name: ContractResponseModel
+  property_count: 30
+  slug: lane-api-contract-response-model
+- name: ContractUpdateModel
+  property_count: 17
+  slug: lane-api-contract-update-model
+- name: CreateCustomerModel
+  property_count: 2
+  slug: lane-api-create-customer-model
+- name: CreatePaymentResponse
+  property_count: 16
+  slug: lane-api-create-payment-response
+- name: CreatePayment
+  property_count: 8
+  slug: lane-api-create-payment
+- name: CreatePlaidLinkToken
+  property_count: 1
+  slug: lane-api-create-plaid-link-token
+- name: CreditOrderRequest
+  property_count: 6
+  slug: lane-api-credit-order-request
+- name: CustomerDocumentResponseModel
+  property_count: 24
+  slug: lane-api-customer-document-response-model
+- name: CustomerDocumentWithReviewsResponseModel
+  property_count: 25
+  slug: lane-api-customer-document-with-reviews-response-model
+- name: CustomerProfileModelResponse
+  property_count: 29
+  slug: lane-api-customer-profile-model-response
+- name: CustomerProfileModelResponseWithDisclaimer
+  property_count: 30
+  slug: lane-api-customer-profile-model-response-with-disclaimer
+- name: CustomerProfileModelResponseWithID
+  property_count: 27
+  slug: lane-api-customer-profile-model-response-with-id
+- name: CustomerUpdateAddressModel
+  property_count: 11
+  slug: lane-api-customer-update-address-model
+- name: DealerResponse
+  property_count: 1
+  slug: lane-api-dealer-response
+- name: DeleteConsentModel
+  property_count: 1
+  slug: lane-api-delete-consent-model
+- name: DeleteRequestModel
+  property_count: 1
+  slug: lane-api-delete-request-model
+- name: EmailSqsModel
+  property_count: 6
+  slug: lane-api-email-sqs-model
+- name: ExternalKeys
+  property_count: 2
+  slug: lane-api-external-keys
+- name: ExternalOrderMapper
+  property_count: 3
+  slug: lane-api-external-order-mapper
+- name: FinancialStipulationModel
+  property_count: 12
+  slug: lane-api-financial-stipulation-model
+- name: FinancialStipulationsResponseModel
+  property_count: 18
+  slug: lane-api-financial-stipulations-response-model
+- name: GenerateDocumentData
+  property_count: 74
+  slug: lane-api-generate-document-data
+- name: GetConsentModel
+  property_count: 3
+  slug: lane-api-get-consent-model
+- name: HistoryPaginationResponse
+  property_count: 5
+  slug: lane-api-history-pagination-response
+- name: InsuranceInformationResponseModel
+  property_count: 24
+  slug: lane-api-insurance-information-response-model
+- name: InsuranceProviderRequest
+  property_count: 8
+  slug: lane-api-insurance-provider-request
+- name: InternalOrderModel
+  property_count: 73
+  slug: lane-api-internal-order-model
+- name: LeadModel
+  property_count: 7
+  slug: lane-api-lead-model
+- name: LicenseInfoResponseModel
+  property_count: 26
+  slug: lane-api-license-info-response-model
+- name: LicenseInfoUpdateResponseModel
+  property_count: 25
+  slug: lane-api-license-info-update-response-model
+- name: MonthlyPaymentCalculationModelV2
+  property_count: 8
+  slug: lane-api-monthly-payment-calculation-model-v2
+- name: NFACalculationParams
+  property_count: 10
+  slug: lane-api-nfacalculation-params
+- name: OrderCalculationResponseModel
+  property_count: 23
+  slug: lane-api-order-calculation-response-model
+- name: OrderQuotationCreateModel
+  property_count: 69
+  slug: lane-api-order-quotation-create-model
+- name: OrderQuotationModel
+  property_count: 67
+  slug: lane-api-order-quotation-model
+- name: OrderQuotationResponseModel
+  property_count: 72
+  slug: lane-api-order-quotation-response-model
+- name: OrderQuotationUpdateModel
+  property_count: 69
+  slug: lane-api-order-quotation-update-model
+- name: PlaidLinkTokenResponseModel
+  property_count: 3
+  slug: lane-api-plaid-link-token-response-model
+- name: ProgramEvaluationForCalculationModel
+  property_count: 36
+  slug: lane-api-program-evaluation-for-calculation-model
+- name: ProgramEvaluationParamsModel
+  property_count: 36
+  slug: lane-api-program-evaluation-params-model
+- name: ProgramParamsModel
+  property_count: 31
+  slug: lane-api-program-params-model
+- name: ProposalRequestModel
+  property_count: 47
+  slug: lane-api-proposal-request-model
+- name: ProposalResponseModel
+  property_count: 48
+  slug: lane-api-proposal-response-model
+- name: QuickQuotationResponseModel
+  property_count: 52
+  slug: lane-api-quick-quotation-response-model
+- name: RequestModel
+  property_count: 6
+  slug: lane-api-request-model
+- name: RequestResponseModel
+  property_count: 10
+  slug: lane-api-request-response-model
+- name: ResponseModel
+  property_count: 1
+  slug: lane-api-response-model
+- name: StipulationFulfillmentResponseModel
+  property_count: 10
+  slug: lane-api-stipulation-fulfillment-response-model
+- name: StipulationResponseModel
+  property_count: 7
+  slug: lane-api-stipulation-response-model
+- name: submitOrderRequest
+  property_count: 1
+  slug: lane-api-submit-order-request
+- name: TagsAnlyticModel
+  property_count: 15
+  slug: lane-api-tags-anlytic-model
+- name: ThemeBuilderModel
+  property_count: 6
+  slug: lane-api-theme-builder-model
+- name: ThemeBuilderPatchModel
+  property_count: 5
+  slug: lane-api-theme-builder-patch-model
+- name: TradeInDecodeVin
+  property_count: 3
+  slug: lane-api-trade-in-decode-vin
+- name: TradeInMake
+  property_count: 6
+  slug: lane-api-trade-in-make
+- name: TradeInModel
+  property_count: 8
+  slug: lane-api-trade-in-model
+- name: TradeInOptions
+  property_count: 2
+  slug: lane-api-trade-in-options
+- name: TradeInTrim
+  property_count: 6
+  slug: lane-api-trade-in-trim
+- name: TradeInVehicleDetail
+  property_count: 9
+  slug: lane-api-trade-in-vehicle-detail
+- name: TradeInVehicleValue
+  property_count: 7
+  slug: lane-api-trade-in-vehicle-value
+- name: TradeInYear
+  property_count: 5
+  slug: lane-api-trade-in-year
+- name: UpdateQuickOrderModel
+  property_count: 52
+  slug: lane-api-update-quick-order-model
+jsonld:
+- class_count: 120
+  name: Lane Api Context
+  property_count: 369
+  slug: lane-api-context
 layout: provider
 modified: '2026-04-28'
 name: Lane API
@@ -874,12 +1173,15 @@ network: true
 overview: 'Lane API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 51 APIs, including Add API, Address API, Affordability API, and 48 more. Tagged areas include Asset Leasing, Credit, and Loans.
 
 
-  The Lane API catalog on APIs.io includes 1 Spectral governance ruleset.'
+  The Lane API catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+
+
+  Lane API''s developer surface includes authentication and 15 more developer resources.'
 plans:
 - name: Lane API Plans Pricing
   plan_count: 3
   slug: lane-api-plans-pricing
-random_paper: 21
+random_paper: 19
 rate_limits:
 - limit_count: 5
   name: Lane API Rate Limits
@@ -897,16 +1199,21 @@ rules:
     info: 2
     warn: 15
   slug: lane-api-rules
+scopes:
+- name: Lane API Scopes
+  scope_count: 0
+  slug: lane-api-scopes
+  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 22.0
+  band: thin
+  composite: 33.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: 0.83
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 20.6
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -914,49 +1221,67 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 21.04
+    base: 29.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.96
+    uncapped: 33.93
   coverage:
-    artifact_dirs: 12
-    catalog_earned: 37.5
+    artifact_dirs: 27
+    catalog_earned: 58.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 77.5
+    catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 11.9
   facets:
     access_clarity: 6.4
-    contract_governance: 13.6
-    contract_quality: 45.7
-    developer_ergonomics: 4.8
+    contract_governance: 22.0
+    contract_quality: 62.9
+    developer_ergonomics: 18.0
     discoverability: 48.2
-    operational_transparency: 7.1
+    operational_transparency: 14.3
   previous_composite: 22.0
   provenance:
+    agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 51
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 20.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 38.9
 screenshot: https://apis.io/screenshots/lane-api/lane-api-2026-06-20T184300.png
 security:
+- kind: authentication
+  name: Lane API Authentication
+  slug: lane-api-authentication
+  summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
   name: Lane API Domain Security
   slug: lane-api-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: DMARC
+skill_count: 4
+skills:
+- name: lane-api-create-customer-and-send-onboarding
+  slug: lane-api-create-customer-and-send-onboarding
+- name: lane-api-create-order-with-quotation-and-documents
+  slug: lane-api-create-order-with-quotation-and-documents
+- name: lane-api-payment-process
+  slug: lane-api-payment-process
+- name: lane-api-push-deal-workflow
+  slug: lane-api-push-deal-workflow
 slug: lane-api
 tags:
 - Asset Leasing

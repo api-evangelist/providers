@@ -17,8 +17,9 @@ agent_readiness:
     agent_card: false
     agent_skills: false
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.7
-  scored_at: '2026-11-28'
+  score: 49.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 55
   human_in_the_loop: 0
@@ -84,6 +86,11 @@ apis:
   slug: helpmyagent-com-vat-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/helpmyagent-com/capabilities/helpmyagent-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/helpmyagent-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/helpmyagent-com/agentic-access/helpmyagent-com-agentic-access.yml
   title: ''
@@ -174,12 +181,12 @@ overview: 'HelpMyAgent publishes 1 API contract, indexed on the [APIs.io](https:
   The HelpMyAgent catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  HelpMyAgent''s developer surface includes pricing and 14 more developer resources.'
+  HelpMyAgent''s developer surface includes pricing and 15 more developer resources.'
 plans:
 - name: HelpMyAgent Plans Pricing
   plan_count: 56
   slug: helpmyagent-com-plans-pricing
-random_paper: 12
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -214,7 +221,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 29.27
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 47.8
     catalog_earned_first_party: 12.0
     catalog_gap: 67.3
@@ -250,12 +257,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/helpmyagent-com/helpmyagent-com-2026-12-08T214319.png
 security:
 - kind: domain-security
   name: HelpMyAgent Domain Security

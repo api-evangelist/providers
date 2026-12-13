@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.4
-  scored_at: '2026-11-28'
+  score: 12.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The Moderne Platform GraphQL API for programmatically executing OpenRewrite recipes across organizations of repositories, polling recipe-run state, retrieving results and recipe data tables, and commi
@@ -201,6 +203,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/moderne-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/moderneinc/moderne-copilot-extension
 created: '2026-07-17'
 description: Moderne is a deterministic, large-scale code transformation and mass-remediation platform built on the open-source OpenRewrite framework and its Lossless Semantic Trees (LST) — compiler-accurate, format-preserving models of source code. Moderne sequences codebases (from one repository to 100,000) into type-attributed LSTs and runs 10,000+ deterministic recipes across 40+ domains and 10+ languages to drive automated refactoring, framework and dependency migrations, security patching, and code governance with verifiable, regression-free results. The platform exposes a GraphQL API for recipe execution and commits, a first-party CLI (mod), local and hosted Model Context Protocol (MCP) servers plus bundled Agent Skills for AI coding agents, and Moddy, a multi-repo AI agent. Delivered as the Moderne Platform (SaaS) and Moderne DX (air-gapped, on-premises). Backed by True Ventures.
 image: https://moderne.io/favicon.ico
@@ -216,11 +222,11 @@ network: true
 overview: 'Moderne is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Developer Tools, Code Transformation, Automated Refactoring, and Code Migration.
 
 
-  Moderne''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, support, signup flow, and 26 more developer resources.'
+  Moderne''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, support, signup flow, and 27 more developer resources.'
 random_paper: 18
 score:
   band: thin
-  composite: 37.7
+  composite: 37.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -229,9 +235,9 @@ score:
       mean: 15.1
       score: 23.5
       weight: 0.15
-    base: 36.47
+    base: 36.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.73
+    uncapped: 37.83
   coverage:
     artifact_dirs: 23
     catalog_earned: 37.0
@@ -239,12 +245,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 78.6
+    developer_ergonomics: 79.1
     discoverability: 75.0
     operational_transparency: 26.2
   previous_composite: 37.7
@@ -258,8 +264,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: near-conformant
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 14.6
-  scored_at: '2026-11-28'
+  score: 14.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -221,6 +223,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/energynorth-uk-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://energynorth.uk/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://energynorth.uk/.well-known/skills/index.json
 created: '2026-10-19'
 description: Energy North UK connects homeowners with verified local tradespeople such as electricians, plumbers, gas engineers, and builders across the United Kingdom. The platform offers free job posting, instant quotes, and a commission‑free marketplace, leveraging AI to match jobs with qualified professionals quickly and transparently.
 image: https://energynorth.uk/images/og-default.png
@@ -244,7 +254,7 @@ overview: 'energynorth-uk is listed with 1 API on the [APIs.io](https://apis.io/
   The energynorth-uk catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  energynorth-uk''s developer surface includes pricing, engineering blog, and 34 more developer resources.'
+  energynorth-uk''s developer surface includes pricing, engineering blog, and 36 more developer resources.'
 plans:
 - name: energynorth-uk Plans Pricing
   plan_count: 0
@@ -274,9 +284,9 @@ score:
       mean: 13.2
       score: 10.7
       weight: 0.15
-    base: 25.38
+    base: 25.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.0
+    uncapped: 24.98
   coverage:
     artifact_dirs: 26
     catalog_earned: 50.8
@@ -289,7 +299,7 @@ score:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 12.7
-    developer_ergonomics: 4.2
+    developer_ergonomics: 4.1
     discoverability: 85.0
     operational_transparency: 0.0
   jurisdiction:
@@ -312,8 +322,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 10.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: platform
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: true
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 9.2
-  scored_at: '2026-11-28'
+  score: 9.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: MCP endpoint for AI assistants to start games and check results.
@@ -166,11 +168,11 @@ score:
       mean: 15.1
       score: 24.5
       weight: 0.15
-    base: 20.71
+    base: 20.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.12
+    uncapped: 22.06
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -181,7 +183,7 @@ score:
     access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 76.7
     operational_transparency: 9.5
   needs_work:
@@ -204,13 +206,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/funfriday-work/funfriday-work-2026-12-08T211053.png
 security:
 - kind: domain-security
   name: Fun Friday Domain Security

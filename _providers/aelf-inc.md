@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.2
-  scored_at: '2026-11-28'
+  score: 37.5
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - baseURL: https://aelf-public-node.aelf.io
@@ -334,6 +336,14 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/aelf-inc-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/aelfproject/aelf-node-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/aelfproject/aelf-skills
 created: '2026-09-09'
 description: aelf (styled lowercase by the company, listed on the secondary market as "Aelf Inc") is a Singapore-headquartered AI-enhanced, cloud-native layer-1 blockchain network founded in 2017. It is written in C# with a modular multi-side-chain architecture, parallel transaction execution and built-in cross-chain communication. Its public machine-readable surface is the AElf node Web API — an OpenAPI 3.0.1 contract every node serves at /swagger/v1/swagger.json and reachable anonymously on the public mainnet nodes — alongside 89 published protobuf contract definitions (the ACS contract standards, plus the gRPC peer and cross-chain services), six first-party chain SDKs, the aelf-command CLI, and a first-party agent layer of packaged Agent Skills and a local MCP server.
 finops:
@@ -364,12 +374,12 @@ overview: 'Aelf publishes 2 API contracts, indexed on the [APIs.io](https://apis
   The Aelf catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Aelf''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, CLI, authentication, and 36 more developer resources.'
+  Aelf''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, CLI, authentication, and 38 more developer resources.'
 plans:
 - name: Aelf Plans Pricing
   plan_count: 0
   slug: aelf-inc-plans-pricing
-random_paper: 13
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Aelf Rate Limits
@@ -404,9 +414,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.16
+    base: 45.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.75
+    uncapped: 46.81
   coverage:
     artifact_dirs: 37
     catalog_earned: 41.5
@@ -419,7 +429,7 @@ score:
     access_clarity: 21.3
     contract_governance: 13.6
     contract_quality: 45.2
-    developer_ergonomics: 85.7
+    developer_ergonomics: 86.0
     discoverability: 65.0
     operational_transparency: 33.3
   jurisdiction:
@@ -443,8 +453,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 47.5
-  scored_at: '2026-11-28'
+  score: 47.7
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: The Sui full-node JSON-RPC API (OpenRPC 1.2.6) for reading objects, coins, balances, events, checkpoints, dynamic fields, and system state, and for dry-running/executing transaction blocks. 56 methods
@@ -237,6 +239,26 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/mysten-labs-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mystenlabs/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mystenlabs/walrus-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mystenlabs/community-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mystenlabs/move-code-review-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mystenlabs/walrus-memory
 created: '2026-07-17'
 description: 'Mysten Labs is the web3 infrastructure company that created Sui, a Layer 1 blockchain and smart-contract platform built on the Move programming language, and Walrus, a decentralized blob-storage network coordinated on Sui. Mysten Labs publishes the Sui developer platform: a JSON-RPC (OpenRPC) API, a GraphQL RPC API, and a gRPC (Protobuf) API for reading chain state, querying objects and events, and executing transactions, together with first-party TypeScript, Rust, and Move SDKs, the `sui` command-line interface, dApp Kit, and zkLogin/Enoki authentication tooling. The public full-node RPC endpoints are open (no API key), and the platform is fully open source under Apache 2.0.'
 image: https://avatars.githubusercontent.com/MystenLabs
@@ -255,11 +277,11 @@ overview: 'Mysten Labs is listed with 3 APIs on the [APIs.io](https://apis.io/) 
   The Mysten Labs catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Mysten Labs'' developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, changelog, CLI, and 30 more developer resources.'
-random_paper: 17
+  Mysten Labs'' developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, changelog, CLI, and 35 more developer resources.'
+random_paper: 15
 score:
   band: developing
-  composite: 46.5
+  composite: 46.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -268,9 +290,9 @@ score:
       mean: 15.1
       score: 26.5
       weight: 0.15
-    base: 44.79
+    base: 44.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.5
+    uncapped: 46.6
   coverage:
     artifact_dirs: 30
     catalog_earned: 40.0
@@ -278,12 +300,12 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 12.8
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 78.6
+    developer_ergonomics: 79.1
     discoverability: 81.7
     operational_transparency: 61.9
   previous_composite: 46.5
@@ -297,8 +319,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

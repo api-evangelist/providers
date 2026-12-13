@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -234,7 +236,7 @@ plans:
 - name: Substance Abuse and Mental Health Services Administration Plans Pricing
   plan_count: 3
   slug: substance-abuse-and-mental-health-services-administration-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 5
   name: Substance Abuse and Mental Health Services Administration Rate Limits
@@ -262,9 +264,9 @@ score:
       mean: 13.3
       score: 12.7
       weight: 0.15
-    base: 33.79
+    base: 33.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.7
+    uncapped: 33.66
   coverage:
     artifact_dirs: 19
     catalog_earned: 56.8
@@ -277,7 +279,7 @@ score:
     access_clarity: 27.7
     contract_governance: 23.5
     contract_quality: 65.1
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 57.1
     operational_transparency: 11.9
   jurisdiction:
@@ -299,8 +301,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

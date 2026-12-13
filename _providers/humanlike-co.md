@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API for Humanlike AI hiring platform, as described in the MCP hiring documentation.
@@ -139,7 +141,7 @@ overview: 'Humanlike AI is listed with 2 APIs on the [APIs.io](https://apis.io/)
 
 
   Humanlike AI''s developer surface includes support, documentation, changelog, and 11 more developer resources.'
-random_paper: 17
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 64
@@ -164,11 +166,11 @@ score:
       mean: 18.8
       score: 17.3
       weight: 0.15
-    base: 22.05
+    base: 21.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.83
+    uncapped: 21.77
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
     catalog_gap: 77.3
@@ -179,7 +181,7 @@ score:
     access_clarity: 17.0
     contract_governance: 35.6
     contract_quality: 12.2
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 66.1
     operational_transparency: 14.3
   previous_composite: 21.8
@@ -197,13 +199,14 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/humanlike-co/humanlike-co-2026-12-08T215420.png
 security:
 - kind: domain-security
   name: Humanlike AI Domain Security

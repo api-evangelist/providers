@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 5
 common:
@@ -121,7 +123,7 @@ overview: 'United States Botanic Garden is profiled on the [APIs.io](https://api
 
 
   United States Botanic Garden''s developer surface includes engineering blog and 11 more developer resources.'
-random_paper: 23
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -145,9 +147,9 @@ score:
       mean: 18.4
       score: 4.9
       weight: 0.15
-    base: 9.65
+    base: 9.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.63
+    uncapped: 7.61
   coverage:
     artifact_dirs: 10
     catalog_earned: 38.3
@@ -160,7 +162,7 @@ score:
     access_clarity: 0.0
     contract_governance: 9.8
     contract_quality: 12.7
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 48.2
     operational_transparency: 0.0
   jurisdiction:
@@ -176,8 +178,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

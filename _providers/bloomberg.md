@@ -13,13 +13,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,7 +34,8 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-28'
+  score: 29.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 1
@@ -80,7 +82,47 @@ apis:
 - description: 'Bloomberg''s flagship subscription product — a desktop application delivering real-time market data, news, analytics, trading, messaging, and research to financial professionals globally. The Terminal '
   name: Bloomberg Terminal
   slug: bloomberg-terminal
-artifact_total: 81
+- baseURL: https://api.bloomberg.com
+  baseurl_source: declared
+  description: Bloomberg API Data Dictionary lookup, search, and field metadata (//blp/apiflds).
+  name: Bloomberg Field Discovery API
+  slug: bloomberg-field-discovery-api
+- baseURL: https://api.bloomberg.com
+  baseurl_source: declared
+  description: End-of-day historical time series with periodicity, currency, and corporate-action adjustments (//blp/refdata · HistoricalDataRequest).
+  name: Bloomberg Historical Data API
+  slug: bloomberg-historical-data-api
+- baseURL: https://api.bloomberg.com
+  baseurl_source: declared
+  description: Time-bucketed OHLC bar data for a single security (//blp/refdata · IntradayBarRequest).
+  name: Bloomberg Intraday Bars API
+  slug: bloomberg-intraday-bars-api
+- baseURL: https://api.bloomberg.com
+  baseurl_source: declared
+  description: Raw tick-by-tick trade and quote data for a single security (//blp/refdata · IntradayTickRequest).
+  name: Bloomberg Intraday Ticks API
+  slug: bloomberg-intraday-ticks-api
+- baseURL: https://api.bloomberg.com
+  baseurl_source: declared
+  description: Streaming interval-based OHLC bar subscriptions (//blp/mktbar).
+  name: Bloomberg Real-Time Bars API
+  slug: bloomberg-real-time-bars-api
+- baseURL: https://api.bloomberg.com
+  baseurl_source: declared
+  description: Streaming real-time market data subscriptions (//blp/mktdata).
+  name: Bloomberg Real-Time Market Data API
+  slug: bloomberg-real-time-market-data-api
+- baseURL: https://api.bloomberg.com
+  baseurl_source: declared
+  description: Current reference, descriptive, fundamental, and pricing field values for securities (//blp/refdata · ReferenceDataRequest).
+  name: Bloomberg Reference Data API
+  slug: bloomberg-reference-data-api
+- baseURL: https://api.bloomberg.com
+  baseurl_source: declared
+  description: Custom Volume-Weighted Average Price subscriptions with override field/value pairings (//blp/mktvwap).
+  name: Bloomberg VWAP API
+  slug: bloomberg-vwap-api
+artifact_total: 89
 asyncapis:
 - description: Event surface of the Bloomberg Open API (BLPAPI) Subscription paradigm. Clients call Session.subscribe(SubscriptionList) over a BLPAPI SDK session (Desktop API localhost:8194 or SAPI/B-PIPE host); str
   name: Bloomberg BLPAPI Market Data Subscriptions
@@ -509,6 +551,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/bloomberg-data-license.yml
+- group: start
+  title: ''
+  type: Portal
+  url: https://www.bloomberg.com/professional/
 created: '2024-01-20'
 description: Bloomberg delivers business and markets news, data, analysis, and video to the world, featuring stories from Businessweek and Bloomberg News. Bloomberg provides a suite of developer APIs including BLPAPI, Server API, and the Hypermedia API for programmatic access to market data, analytics, and enterprise services.
 examples:
@@ -619,18 +665,18 @@ modified: '2026-09-16'
 name: Bloomberg
 nav: Providers
 network: true
-overview: 'Bloomberg publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs. Tagged areas include Analytics, Business Intelligence, Data License, Enterprise, and Execution Management.
+overview: 'Bloomberg publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Field Discovery API, Historical Data API, Intraday Bars API, and 14 more. Tagged areas include Analytics, Business Intelligence, Data License, Enterprise, and Execution Management.
 
 
   The Bloomberg catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Bloomberg''s developer surface includes developer portal, documentation, getting-started guide, support, API reference, engineering blog, authentication, and 75 more developer resources.'
+  Bloomberg''s developer surface includes developer portal, documentation, getting-started guide, support, API reference, engineering blog, authentication, and 76 more developer resources.'
 plans:
 - name: Bloomberg Plans Pricing
   plan_count: 2
   slug: bloomberg-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 3
   name: Bloomberg Rate Limits
@@ -678,7 +724,7 @@ scopes:
   summary_line: 3 scopes · authorizationCode/refreshToken
 score:
   band: strong
-  composite: 55.0
+  composite: 54.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -693,9 +739,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.24
+    base: 51.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.97
+    uncapped: 54.62
   coverage:
     artifact_dirs: 45
     catalog_earned: 63.0
@@ -703,15 +749,15 @@ score:
     catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.8
+  delta: -0.4
   facets:
     access_clarity: 40.4
     contract_governance: 45.5
-    contract_quality: 61.0
-    developer_ergonomics: 65.5
+    contract_quality: 60.8
+    developer_ergonomics: 64.0
     discoverability: 57.1
     operational_transparency: 35.7
-  previous_composite: 55.8
+  previous_composite: 55.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -728,8 +774,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 43.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -771,6 +817,10 @@ tags:
 - Transaction Cost Analysis
 - Financial Data
 - Terminal
+- BQL
+- Query Language
+- Data Query
+- Bloomberg
 use_cases:
 - description: Build quantitative models using historical and real-time market data for alpha generation.
   name: Quantitative Research

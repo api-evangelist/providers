@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.3
-  scored_at: '2026-11-28'
+  score: 20.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -262,7 +264,7 @@ arazzos:
 - description: Page the asteroid catalog, look up a specific near-Earth object, and pull every other object approaching on the same date.
   name: NASA Near Earth Object Close Approach Analysis
   slug: nasa-neo-close-approach-analysis-workflow
-artifact_total: 79
+artifact_total: 94
 collections:
 - collection_type: open
   name: NASA Astronomy Picture of the Day (APOD) API
@@ -310,6 +312,58 @@ collections:
   name: NASA Astronomy Picture of the Day (APOD) Asset Search API
   slug: open-nasa-search-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/nasa/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/nasa/rules/nasa-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/nasa-rules.yml
+- group: design
+  href: https://artifacts.apis.io/nasa/rules/nasa-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/nasa-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/nasa/json-ld/nasa-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/nasa-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/nasa/vocabulary/nasa-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/nasa-vocabulary.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.nasa.gov/vulnerability-disclosure-policy/
+- group: other
+  href: https://artifacts.apis.io/nasa/hosts/nasa-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/nasa-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/nasa/integrations/nasa-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/nasa-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/nasa/vendors/nasa-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/nasa-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.nasa.gov/privacy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.nasa.gov/news/
 - group: commercial
   href: https://artifacts.apis.io/nasa/plans/nasa-plans-pricing.yml
   title: ''
@@ -350,11 +404,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/nasa-authentication.yml
-- group: build
-  href: https://artifacts.apis.io/nasa/packages/nasa-packages.yml
-  title: ''
-  type: Packages
-  url: packages/nasa-packages.yml
 - group: agent
   href: https://artifacts.apis.io/nasa/well-known/nasa-well-known.yml
   title: ''
@@ -365,11 +414,6 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/nasa-mcp.yml
-- group: agent
-  href: https://artifacts.apis.io/nasa/llms/nasa-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/nasa-llms.txt
 - group: design
   href: https://artifacts.apis.io/nasa/conformance/nasa-conformance.yml
   title: ''
@@ -489,6 +533,14 @@ common:
   title: ''
   type: Blog
   url: https://www.nasa.gov/feed/
+coverage:
+  checked: '2026-12-11'
+  detail: The NASA API portal serves only rendered HTML pages without a machine‑readable OpenAPI/AsyncAPI/GraphQL spec.
+  evidence:
+  - status: 200
+    url: https://api.nasa.gov
+  reason: js-rendered-docs
+  state: unreadable
 created: '2025-01-01'
 description: NASA (National Aeronautics and Space Administration) provides a suite of public APIs at api.nasa.gov offering access to space, Earth science, and aeronautics data. Key APIs include Astronomy Picture of the Day (APOD), Mars Rover Photos, Near Earth Object Web Service (NeoWs), DONKI space weather events, EPIC Earth imagery, and the NASA Image and Video Library. All APIs are free and accessible with an API key.
 finops:
@@ -522,6 +574,45 @@ json_schemas:
 - name: Geomagnetic Storm
   property_count: 3
   slug: geomagnetic-storm
+- name: ApodImage
+  property_count: 9
+  slug: nasa-apod-image
+- name: CmeAnalysis
+  property_count: 7
+  slug: nasa-cme-analysis
+- name: CoronalMassEjection
+  property_count: 8
+  slug: nasa-coronal-mass-ejection
+- name: EpicImage
+  property_count: 10
+  slug: nasa-epic-image
+- name: GeomagneticStorm
+  property_count: 3
+  slug: nasa-geomagnetic-storm
+- name: NearEarthObject
+  property_count: 9
+  slug: nasa-near-earth-object
+- name: NeoFeed
+  property_count: 2
+  slug: nasa-neo-feed
+- name: Notification
+  property_count: 5
+  slug: nasa-notification
+- name: RoverManifest
+  property_count: 8
+  slug: nasa-rover-manifest
+- name: RoverPhoto
+  property_count: 6
+  slug: nasa-rover-photo
+- name: SearchResult
+  property_count: 1
+  slug: nasa-search-result
+- name: SolarEnergeticParticle
+  property_count: 3
+  slug: nasa-solar-energetic-particle
+- name: SolarFlare
+  property_count: 8
+  slug: nasa-solar-flare
 - name: Near Earth Object
   property_count: 9
   slug: near-earth-object
@@ -547,15 +638,15 @@ network: true
 overview: 'NASA publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Asset API, Captions API, DONKI API, and 34 more. Tagged areas include Government, Science, Space, Geospatial, and Government Data.
 
 
-  The NASA catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The NASA catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  NASA''s developer surface includes authentication, sandbox, developer portal, documentation, engineering blog, and 32 more developer resources.'
+  NASA''s developer surface includes authentication, sandbox, developer portal, documentation, engineering blog, and 41 more developer resources.'
 plans:
 - name: NASA Plans Pricing
   plan_count: 3
   slug: nasa-plans-pricing
-random_paper: 3
+random_paper: 27
 rate_limits:
 - limit_count: 3
   name: NASA Rate Limits
@@ -572,16 +663,28 @@ rules:
     info: 2
     warn: 3
   slug: nasa-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 94
+  extends:
+  - spectral:oas
+  name: NASA API Rules
+  rule_count: 53
+  severity_counts:
+    error: 41
+    hint: 0
+    info: 1
+    warn: 11
+  slug: nasa-rules
 score:
-  band: thin
-  composite: 35.2
+  band: developing
+  composite: 40.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.38
+      contribution: 1.98
       facet: regulatory
       mean: 13.3
-      score: 22.5
+      score: 26.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -589,23 +692,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.53
+    base: 39.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.2
+    uncapped: 40.33
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 57.7
+    artifact_dirs: 36
+    catalog_earned: 63.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.4
+    catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.1
   facets:
-    access_clarity: 6.4
-    contract_governance: 14.4
-    contract_quality: 54.7
-    developer_ergonomics: 40.5
-    discoverability: 69.6
+    access_clarity: 14.9
+    contract_governance: 22.0
+    contract_quality: 57.4
+    developer_ergonomics: 45.8
+    discoverability: 71.4
     operational_transparency: 21.4
   previous_composite: 35.2
   provenance:
@@ -617,15 +720,16 @@ score:
       marker_coverage: 0.0
       total: 36
     mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 26.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -643,6 +747,10 @@ security:
   name: NASA Vulnerability Disclosure
   slug: nasa-vulnerability-disclosure
   summary_line: Bugcrowd · contact published
+skill_count: 1
+skills:
+- name: nasa-neo
+  slug: nasa-neo-skill
 slug: nasa
 tags:
 - Government

@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.3
-  scored_at: '2026-11-28'
+  score: 55.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -648,7 +650,7 @@ plans:
 - name: Medplum Price Estimates
   plan_count: 0
   slug: medplum-price-estimates
-random_paper: 2
+random_paper: 0
 rate_limits:
 - limit_count: 4
   name: Medplum Rate Limits
@@ -684,17 +686,17 @@ scopes:
   summary_line: 12 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 78.3
+  composite: 72.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 6.86
+      contribution: 6.39
       facet: regulatory
       mean: 12.1
-      score: 57.8
+      score: 54.7
       weight: 0.15
     - against: base
-      contribution: -1.22
+      contribution: -0.66
       facet: open_source
       score: 60.0
       weight: 0.1
@@ -704,9 +706,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 72.22
+    base: 66.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.26
+    uncapped: 72.73
   coverage:
     artifact_dirs: 55
     catalog_earned: 72.8
@@ -714,12 +716,12 @@ score:
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -5.6
   facets:
-    access_clarity: 89.4
+    access_clarity: 72.3
     contract_governance: 35.6
     contract_quality: 75.7
-    developer_ergonomics: 74.4
+    developer_ergonomics: 63.4
     discoverability: 66.7
     operational_transparency: 73.8
   open_source:
@@ -741,10 +743,10 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 57.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 54.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 11.1

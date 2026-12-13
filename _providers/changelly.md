@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 15.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API for cryptocurrency exchange operations, including creating transactions, fetching rates, and managing accounts.
@@ -185,7 +187,7 @@ overview: 'Changelly is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
 
 
   Changelly''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 14 more developer resources.'
-random_paper: 15
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -200,8 +202,8 @@ rules:
     warn: 1
   slug: changelly-rules
 score:
-  band: thin
-  composite: 29.4
+  band: emerging
+  composite: 25.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -210,22 +212,22 @@ score:
       mean: 20.6
       score: 17.6
       weight: 0.15
-    base: 29.83
+    base: 26.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.38
+    uncapped: 25.86
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 46.8
     catalog_earned_first_party: 0.0
     catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.5
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 23.9
-    developer_ergonomics: 54.8
+    developer_ergonomics: 37.2
     discoverability: 50.0
     operational_transparency: 14.3
   needs_work:
@@ -249,13 +251,14 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/changelly/changelly-2026-12-08T195810.png
 security:
 - kind: authentication
   name: Changelly Authentication

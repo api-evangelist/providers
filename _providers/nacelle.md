@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: platform
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -30,12 +31,13 @@ agent_readiness:
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,12 +46,12 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-28'
+  score: 32.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 51
   human_in_the_loop: 0
-  name: Nacelle Agentic Access
+  name: Nacelle Delta Agentic Access
   operation_count: 55
   slug: nacelle-agentic-access
   summary_line: 55 operations · 51 acting
@@ -150,12 +152,55 @@ apis:
   description: The token API from Nacelle — 2 operation(s) for token.
   name: Nacelle Token API
   slug: nacelle-token-api
-artifact_total: 47
+artifact_total: 51
 collections:
 - collection_type: open
   name: Nacelle GraphQL API
   slug: open-nacelle
 common:
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://nacelle.com/terms-and-conditions
+- group: build
+  href: https://artifacts.apis.io/nacelle/packages/nacelle-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/nacelle-packages.yml
+- group: build
+  href: https://artifacts.apis.io/nacelle/packages/nacelle-packages.yml
+  title: ''
+  type: Packages
+  url: packages/nacelle-packages.yml
+- group: agent
+  href: https://artifacts.apis.io/nacelle/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/nacelle/changelog/nacelle-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/nacelle-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/nacelle/overlays/nacelle-index-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/nacelle-index-api-certification-overlay.yaml
+- group: build
+  href: https://artifacts.apis.io/nacelle/integrations/nacelle-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/nacelle-integration-edges.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.nacelle.com/docs/getting-started
+- group: other
+  href: https://artifacts.apis.io/nacelle/capabilities/nacelle-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/nacelle-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/nacelle/agentic-access/nacelle-agentic-access.yml
   title: ''
@@ -181,10 +226,6 @@ common:
   title: ''
   type: DataModel
   url: data-model/nacelle-data-model.yml
-- group: auth
-  title: ''
-  type: Compliance
-  url: https://nacelle.com/terms-and-conditions
 - group: auth
   href: https://artifacts.apis.io/nacelle/security/nacelle-vulnerability-disclosure.yml
   title: ''
@@ -278,12 +319,20 @@ common:
   title: ''
   type: FinOps
   url: finops/nacelle-finops.yml
+coverage:
+  checked: '2026-12-10'
+  detail: Readme‑hosted documentation returned HTTP 429 rate‑limit errors, preventing retrieval of any machine‑readable spec.
+  evidence:
+  - status: 429
+    url: https://docs.nacelle.com/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-01'
-description: Nacelle is a headless / composable commerce data platform that ingests, normalizes, and indexes commerce and content data (Shopify, Contentful and other CMS sources) and serves it back to headless storefronts through a single, fast GraphQL Storefront API. The company has since pivoted toward an AI personalization engine, and the headless commerce Storefront API is now a legacy / maintenance-mode product rather than an actively expanding platform.
+description: Nacelle is a headless/composable commerce data platform that aggregates and normalizes product, content, and commerce data from sources like Shopify and Contentful, exposing it via a fast GraphQL Storefront API. Over time the company has expanded into AI‑driven personalization, positioning its Storefront API as a legacy offering while focusing on new AI personalization tools that help merchants optimize conversions based on ad‑click signals and shopper behavior.
 finops:
 - has_sources: true
   method: derived
-  name: Nacelle Finops
+  name: Nacelle Delta Finops
   primary_unit: platform fee
   service_category: ''
   slug: nacelle-finops
@@ -343,56 +392,56 @@ jsonld:
   slug: nacelle-context
 layout: provider
 modified: '2026-07-01'
-name: Nacelle
+name: Nacelle Delta
 nav: Providers
 network: true
-overview: 'Nacelle publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Storefront Products API, Storefront Product Collections API, Storefront Content API, and 16 more. Tagged areas include Commerce, Headless Commerce, Composable Commerce, GraphQL, and Content.
+overview: 'Nacelle Delta publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Nacelle Storefront Products API, Nacelle Storefront Product Collections API, Nacelle Storefront Content API, and 16 more. Tagged areas include Commerce, Headless Commerce, Composable Commerce, GraphQL, and Content.
 
 
-  The Nacelle catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Nacelle Delta catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Nacelle''s developer surface includes support, pricing, authentication, documentation, and 22 more developer resources.'
+  Nacelle Delta''s developer surface includes changelog, getting-started guide, support, pricing, authentication, documentation, and 28 more developer resources.'
 plans:
-- name: Nacelle Plans Pricing
+- name: Nacelle Delta Plans Pricing
   plan_count: 2
   slug: nacelle-plans-pricing
-- name: Nacelle Price Estimates
+- name: Nacelle Delta Price Estimates
   plan_count: 0
   slug: nacelle-price-estimates
-random_paper: 22
+random_paper: 24
 rate_limits:
 - limit_count: 3
-  name: Nacelle Rate Limits
+  name: Nacelle Delta Rate Limits
   slug: nacelle-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 52
+  effective_rule_count: 90
   extends:
   - spectral:oas
-  name: Nacelle API Rules
-  rule_count: 11
+  name: Nacelle Delta API Rules
+  rule_count: 49
   severity_counts:
-    error: 7
+    error: 37
     hint: 0
-    info: 2
-    warn: 2
+    info: 4
+    warn: 8
   slug: nacelle-rules
 scopes:
-- name: Nacelle Scopes
+- name: Nacelle Delta Scopes
   scope_count: 2
   slug: nacelle-scopes
   summary_line: 2 scopes · clientCredentials
 score:
   band: strong
-  composite: 54.9
+  composite: 59.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 2.59
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 32.4
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -400,24 +449,24 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 49.48
+    base: 54.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.88
+    uncapped: 59.55
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 38
     catalog_earned: 79.8
     catalog_earned_first_party: 8.0
     catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.6
   facets:
-    access_clarity: 44.7
+    access_clarity: 38.3
     contract_governance: 17.4
     contract_quality: 76.2
-    developer_ergonomics: 34.5
+    developer_ergonomics: 58.6
     discoverability: 78.6
-    operational_transparency: 35.7
+    operational_transparency: 50.0
   previous_composite: 54.9
   provenance:
     agentic_access: derived
@@ -427,14 +476,15 @@ score:
       marker_coverage: 100.0
       total: 14
     mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 32.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -442,21 +492,31 @@ score:
 screenshot: https://apis.io/screenshots/nacelle/nacelle-2026-08-07T184601.png
 security:
 - kind: authentication
-  name: Nacelle Authentication
+  name: Nacelle Delta Authentication
   slug: nacelle-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Nacelle Domain Security
+  name: Nacelle Delta Domain Security
   slug: nacelle-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Nacelle Vulnerability Disclosure
+  name: Nacelle Delta Vulnerability Disclosure
   slug: nacelle-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Nacelle Trust Center
+  name: Nacelle Delta Trust Center
   slug: nacelle-trust-center
   summary_line: SOC 2, GDPR
+skill_count: 4
+skills:
+- name: nacelle-create-and-capture-paymentintent
+  slug: nacelle-create-and-capture-paymentintent
+- name: nacelle-create-multiorder
+  slug: nacelle-create-multiorder
+- name: nacelle-fulfillments-create-update
+  slug: nacelle-fulfillments-create-update
+- name: get-index
+  slug: nacelle-get-index-skill
 slug: nacelle
 tags:
 - Commerce

@@ -1,30 +1,32 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
   label: Freemium · Requires approval
   onboarding: approval
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -32,23 +34,102 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-28'
+  score: 23.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Netflix Open Connect is the purpose-built content delivery network that delivers Netflix streaming traffic. The Open Connect program provides partner ISPs with embedded appliances and peering arrangem
   name: Netflix Open Connect
   slug: netflix-open-connect
-artifact_total: 6
+artifact_total: 8
+asyncapis:
+- description: ''
+  name: Netflix Webhooks
+  slug: netflix-webhooks
 common:
+- group: design
+  href: https://artifacts.apis.io/netflix/asyncapi/netflix-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/netflix-webhooks.yml
+- group: auth
+  href: https://artifacts.apis.io/netflix/authentication/netflix-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/netflix-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/netflix/conformance/netflix-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/netflix-conformance.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.hackerone.com/en/articles/8509950-response-program-setup
+- group: auth
+  title: ''
+  type: Security
+  url: https://hackerone.com/netflix
+- group: auth
+  href: https://artifacts.apis.io/netflix/well-known/netflix-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/netflix-security.txt
+- group: auth
+  href: https://artifacts.apis.io/netflix/well-known/netflix-netflix-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/netflix-netflix-security.txt
+- group: agent
+  href: https://artifacts.apis.io/netflix/well-known/netflix-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/netflix-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/netflix/hosts/netflix-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/netflix-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/netflix/integrations/netflix-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/netflix-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/netflix/packages/netflix-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/netflix-packages.yml
+- group: build
+  href: https://artifacts.apis.io/netflix/packages/netflix-packages.yml
+  title: ''
+  type: Packages
+  url: packages/netflix-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.netflix.com/en
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://help.netflix.com/en/legal/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://about.netflix.com/en/newsroom
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://help.netflix.com/
 - group: commercial
   href: https://artifacts.apis.io/netflix/plans/netflix-plans-pricing.yml
   title: ''
@@ -106,8 +187,16 @@ common:
   title: ''
   type: About
   url: https://about.netflix.com/
+coverage:
+  checked: '2026-12-10'
+  detail: Help Center pages are HTML without a machine‑readable OpenAPI or other contract.
+  evidence:
+  - status: 200
+    url: https://help.netflix.com/en
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-03-21'
-description: Netflix is a streaming entertainment service operating one of the world's largest content delivery networks. While Netflix does not publish a general public consumer API, it operates partner programs including Open Connect for ISP CDN integration and device certification programs for manufacturers embedding the Netflix application.
+description: Netflix is a global streaming entertainment service that delivers movies, series, documentaries and games to over half a billion subscribers in more than 190 countries. The company operates a massive content delivery network and offers partner programs such as Open Connect for ISP CDN integration and device certification for manufacturers embedding the Netflix application. Its corporate site highlights its innovation, culture, leadership, history and future vision, emphasizing its role in entertaining the world.
 finops:
 - has_sources: true
   method: generated
@@ -122,7 +211,13 @@ modified: '2026-07-25'
 name: Netflix
 nav: Providers
 network: true
-overview: Netflix is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include CDN, Content Delivery, Device Certification, Entertainment, and Media.
+overview: 'Netflix is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include CDN, Content Delivery, Device Certification, Entertainment, and Media.
+
+
+  The Netflix catalog on APIs.io includes 1 event-driven AsyncAPI specification.
+
+
+  Netflix''s developer surface includes authentication, getting-started guide, support, documentation, and 25 more developer resources.'
 plans:
 - name: Netflix Plans Pricing
   plan_count: 2
@@ -143,61 +238,70 @@ press:
 - date: ''
   title: Netflix aims to be an innovator in using AI in the creative ...
   url: https://www.instagram.com/reel/DXNX3-8DBcV/?hl=en
-random_paper: 8
+random_paper: 6
 rate_limits:
 - limit_count: 2
   name: Netflix Rate Limits
   slug: netflix-rate-limits
 score:
-  band: minimal
-  composite: 10.4
+  band: thin
+  composite: 34.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.49
+      contribution: 1.71
       facet: regulatory
       mean: 15.1
-      score: 11.8
+      score: 26.5
       weight: 0.15
-    base: 10.94
+    base: 32.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.45
+    uncapped: 34.34
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 19
     catalog_earned: 36.0
     catalog_earned_first_party: 0.0
     catalog_gap: 79.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 23.9
   facets:
-    access_clarity: 4.3
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 9.5
-    discoverability: 57.1
-    operational_transparency: 19.0
+    access_clarity: 12.8
+    contract_governance: 18.2
+    contract_quality: 39.0
+    developer_ergonomics: 44.2
+    discoverability: 58.9
+    operational_transparency: 26.2
   previous_composite: 10.4
-  provenance: null
+  provenance:
+    conformance: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 26.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/netflix/netflix-2026-06-20T190152.png
 security:
+- kind: authentication
+  name: Netflix Authentication
+  slug: netflix-authentication
+  summary_line: 1 scheme
 - kind: domain-security
   name: Netflix Domain Security
   slug: netflix-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: Netflix Vulnerability Disclosure
   slug: netflix-vulnerability-disclosure

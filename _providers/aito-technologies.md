@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.1
-  scored_at: '2026-11-28'
+  score: 26.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 63
   human_in_the_loop: 0
@@ -60,41 +62,180 @@ apis:
   baseurl_source: declared
   description: The data API from Aito Technologies — 7 operation(s) for data.
   name: Aito Technologies Data API
+  phrasing_intents:
+  - id: postApiV1DataByTable
+    intent: Insert one row into a table (v1)
+    question: How do I insert a single row into a table with the v1 API?
+  - id: postApiV1DataByTableBatch
+    intent: Insert many rows into a table (v1)
+    question: How do I bulk insert rows into a table with the v1 API?
+  - id: postApiV1DataByTableOptimize
+    intent: Optimize a table by rewriting it (v1)
+    question: How do I optimize a table by rewriting it as one segment with the v1 API?
+  - id: postApiV1DataByTableFile
+    intent: Start a file upload for a table (v1)
+    question: How do I upload a large file of data into a table with the v1 API?
+  - id: postApiV1DataByTableFileByUuid
+    intent: Process a file upload for a table (v1)
+    question: How do I start processing a file I uploaded to a table with the v1 API?
+  - id: getApiV1DataByTableFileByUuid
+    intent: Check a file upload job (v1)
+    question: Has the v1 file upload job for my table finished?
+  - id: delete
+    intent: Delete rows with a v1 delete (legacy)
+    question: How do I delete rows with the legacy v1 _delete endpoint?
+  - id: modify
+    intent: Modify data with the v1 modify endpoint
+    question: Is there a general-purpose v1 endpoint for changing data in my Aito database?
+  phrasing_ops: 18
   slug: aito-technologies-data-api
 - baseURL: https://shared.aito.ai
   baseurl_source: declared
   description: The query API from Aito Technologies — 15 operation(s) for query.
   name: Aito Technologies Query API
+  phrasing_intents:
+  - id: postApiV1JobsByQuery
+    intent: Create a job for a query
+    question: How do I queue a search or prediction as a job?
+  - id: getApiV1Jobs
+    intent: List all query jobs
+    question: Which search and prediction jobs have I queued?
+  - id: getApiV1JobsByUuid
+    intent: Get a query job's status
+    question: Has a particular job finished yet?
+  - id: deleteApiV1JobsByUuid
+    intent: Cancel a running query job
+    question: How do I stop a search or prediction job that is still running?
+  - id: getApiV1JobsByUuidResult
+    intent: Get a finished job's result
+    question: Where do I fetch the results of an evaluate job?
+  - id: search
+    intent: Search a table
+    question: How do I find rows in a table that match a condition?
+  - id: similarity
+    intent: Find similar rows
+    question: How do I find rows similar to a given example?
+  - id: predict
+    intent: Predict a column's values
+    question: How do I predict what values a column will have for a given context?
+  phrasing_ops: 26
   slug: aito-technologies-query-api
 - baseURL: https://shared.aito.ai
   baseurl_source: declared
   description: The schema API from Aito Technologies — 5 operation(s) for schema.
   name: Aito Technologies Schema API
+  phrasing_intents:
+  - id: schema
+    intent: Get the provisioned database schema
+    question: What tables and columns are in my database right now?
+  - id: putApiV1Schema
+    intent: Initialize the database with a new schema
+    question: How do I load a fresh database schema with all my tables?
+  - id: deleteApiV1Schema
+    intent: Delete all tables and their data
+    question: How do I wipe every table and its stored data from the database?
+  - id: getApiV1SchemaByTable
+    intent: Get a table's schema
+    question: What columns and types does a specific table have?
+  - id: putApiV1SchemaByTable
+    intent: Add or replace a table's schema
+    question: How do I add a new table to the database schema?
+  - id: deleteApiV1SchemaByTable
+    intent: Delete a table
+    question: How do I drop a table from the database?
+  - id: getApiV1SchemaByTableByColumn
+    intent: Get a column's schema
+    question: What type is a particular column in a table?
+  - id: putApiV1SchemaByTableByColumn
+    intent: Add or replace a table column's schema
+    question: How do I change the schema of a column in a table?
+  phrasing_ops: 22
   slug: aito-technologies-schema-api
 - baseURL: https://shared.aito.ai
   baseurl_source: declared
   description: The envs API from Aito Technologies — 3 operation(s) for envs.
   name: Aito Technologies Envs API
+  phrasing_intents:
+  - id: v2-envs-list
+    intent: List database environments
+    question: Which database environments exist in my Aito instance?
+  - id: v2-envs-create
+    intent: Branch a new database environment
+    question: How do I create a new database environment from an existing one?
+  - id: v2-envs-delete
+    intent: Delete a database environment
+    question: How do I delete a database environment?
+  - id: v2-envs-promote
+    intent: Promote an environment into master
+    question: How do I promote a database environment into master?
+  phrasing_ops: 4
   slug: aito-technologies-envs-api
 - baseURL: https://shared.aito.ai
   baseurl_source: declared
   description: Build and capability introspection — which core build answered, and which operators are live
   name: Aito Technologies Introspection API
+  phrasing_intents:
+  - id: v2-version
+    intent: Get the running core build version
+    question: Which release build of the core is running?
+  - id: v2-ops
+    intent: List the live query operators
+    question: Which query operators are currently live on this build?
+  phrasing_ops: 2
   slug: aito-technologies-introspection-api
 - baseURL: https://shared.aito.ai
   baseurl_source: declared
   description: Asynchronous jobs — submit long operations and poll for status/result
   name: Aito Technologies Jobs API
+  phrasing_intents:
+  - id: v2-jobs-submit
+    intent: Submit a long-running query as a job
+    question: How do I run a query that might take longer than the 15-minute timeout?
+  - id: v2-jobs-list
+    intent: List running and recent jobs
+    question: Which long-running jobs are running on this server right now?
+  - id: v2-jobs-status
+    intent: Check a job's status
+    question: Has my submitted job finished yet?
+  - id: v2-jobs-cancel
+    intent: Cancel a running job
+    question: Can I stop a long-running job that is still running?
+  - id: v2-jobs-result
+    intent: Get a finished job's result
+    question: Where do I get the result of a finished job?
+  phrasing_ops: 5
   slug: aito-technologies-jobs-api
 - baseURL: https://shared.aito.ai
   baseurl_source: declared
   description: The refs API from Aito Technologies — 2 operation(s) for refs.
   name: Aito Technologies Refs API
+  phrasing_intents:
+  - id: v2-refs-list
+    intent: List branches and releases
+    question: Which branches and releases exist in my database?
+  - id: v2-refs-put
+    intent: Create or move a ref
+    question: How do I create a new branch or release?
+  - id: v2-refs-delete
+    intent: Delete a branch or retire a release
+    question: How do I delete a branch?
+  phrasing_ops: 3
   slug: aito-technologies-refs-api
 - baseURL: https://shared.aito.ai
   baseurl_source: declared
   description: The releases API from Aito Technologies — 2 operation(s) for releases.
   name: Aito Technologies Releases API
+  phrasing_intents:
+  - id: v2-releases-list
+    intent: List published database releases
+    question: Which database releases are published?
+  - id: v2-releases-publish
+    intent: Publish the current head as a release
+    question: How do I publish the current database head as a new release?
+  - id: v2-releases-retire
+    intent: Retire a database release
+    question: How do I retire a published release?
+  phrasing_ops: 3
   slug: aito-technologies-releases-api
 artifact_total: 21
 collections:
@@ -317,7 +458,7 @@ plans:
 - name: Aito Technologies Price Estimates
   plan_count: 0
   slug: aito-technologies-price-estimates
-random_paper: 16
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -333,7 +474,7 @@ rules:
   slug: aito-technologies-rules
 score:
   band: strong
-  composite: 60.6
+  composite: 61.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -348,9 +489,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 59.16
+    base: 59.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.56
+    uncapped: 61.09
   coverage:
     artifact_dirs: 38
     catalog_earned: 56.5
@@ -358,12 +499,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 49.8
-    developer_ergonomics: 80.4
+    contract_quality: 51.6
+    developer_ergonomics: 80.8
     discoverability: 73.2
     operational_transparency: 19.0
   previous_composite: 60.6
@@ -373,8 +514,8 @@ score:
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 66.7
-      total: 12
+      marker_coverage: 100.0
+      total: 8
     mcp: derived
     skills: derived
   regulatory:
@@ -387,8 +528,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

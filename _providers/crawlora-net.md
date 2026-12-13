@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.6
-  scored_at: '2026-11-28'
+  score: 41.2
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Crawlora provides structured web data via a REST API; endpoints require an API key and are documented in the public docs.
@@ -58,8 +60,13 @@ apis:
   description: 'crawlora-net API as documented publicly: 178 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: crawlora-net API
   slug: crawlora-net-api
-artifact_total: 18
+artifact_total: 17
 common:
+- group: other
+  href: https://artifacts.apis.io/crawlora-net/capabilities/crawlora-net-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/crawlora-net-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/crawlora-net/rate-limits/crawlora-net-rate-limits.yml
   title: ''
@@ -232,6 +239,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/crawlora-net-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/crawlora-org/crawlora-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/crawlora-org/crawlora-openclaw-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://crawlora.net/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-10-30'
   detail: API endpoints require an API key; no public OpenAPI spec is provided.
@@ -290,12 +309,12 @@ overview: 'crawlora-net is listed with 2 APIs on the [APIs.io](https://apis.io/)
   The crawlora-net catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  crawlora-net''s developer surface includes authentication, sandbox, changelog, documentation, getting-started guide, support, engineering blog, and 30 more developer resources.'
+  crawlora-net''s developer surface includes authentication, sandbox, changelog, documentation, getting-started guide, support, engineering blog, and 34 more developer resources.'
 plans:
 - name: crawlora-net Plans Pricing
   plan_count: 5
   slug: crawlora-net-plans-pricing
-random_paper: 9
+random_paper: 27
 rate_limits:
 - limit_count: 5
   name: crawlora-net Rate Limits
@@ -313,38 +332,33 @@ rules:
     info: 1
     warn: 2
   slug: crawlora-net-rules
-scopes:
-- name: crawlora-net Scopes
-  scope_count: 0
-  slug: crawlora-net-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 55.7
+  composite: 55.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 1.97
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 28.2
       weight: 0.15
-    base: 52.37
+    base: 53.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.7
+    uncapped: 55.33
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 30.1
-    developer_ergonomics: 54.8
+    developer_ergonomics: 59.8
     discoverability: 85.0
     operational_transparency: 57.1
   needs_work:
@@ -367,9 +381,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 28.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

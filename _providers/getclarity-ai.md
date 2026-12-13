@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -63,6 +65,11 @@ apis:
   slug: getclarity-ai-users-api
 artifact_total: 7
 common:
+- group: other
+  href: https://artifacts.apis.io/getclarity-ai/capabilities/getclarity-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/getclarity-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/getclarity-ai/agentic-access/getclarity-ai-agentic-access.yml
   title: ''
@@ -162,8 +169,8 @@ overview: 'Clarity publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Clarity catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Clarity''s developer surface includes authentication, API reference, getting-started guide, documentation, and 13 more developer resources.'
-random_paper: 1
+  Clarity''s developer surface includes authentication, API reference, getting-started guide, documentation, and 14 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -179,14 +186,14 @@ rules:
   slug: getclarity-ai-rules
 score:
   band: thin
-  composite: 31.3
+  composite: 27.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.42
+      contribution: -0.78
       facet: regulatory
       mean: 17.9
-      score: 15.1
+      score: 12.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -194,22 +201,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.46
+    base: 28.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.33
+    uncapped: 27.35
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 43.8
     catalog_earned_first_party: 0.0
     catalog_gap: 71.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.9
   facets:
-    access_clarity: 6.4
+    access_clarity: 3.2
     contract_governance: 22.0
     contract_quality: 59.6
-    developer_ergonomics: 40.5
+    developer_ergonomics: 25.6
     discoverability: 55.4
     operational_transparency: 0.0
   needs_work:
@@ -233,9 +240,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 15.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 12.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

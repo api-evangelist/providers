@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.3
-  scored_at: '2026-11-28'
+  score: 12.8
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The direct HTTP API behind the Atlas CLI — the research graph, Library, runs, evidence, compute, and research surfaces. Bearer (thk_*) auth; JSON responses; Idempotency-Key on writes. Base https://app
@@ -49,6 +51,10 @@ apis:
   slug: atlas-rest-api
 artifact_total: 7
 common:
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/synthetic-sciences/openscience
 - group: company
   title: ''
   type: Website
@@ -174,11 +180,11 @@ network: true
 overview: 'Synthetic Sciences is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Machine Learning, Scientific Research, and Developer Tools.
 
 
-  Synthetic Sciences'' developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, CLI, and 17 more developer resources.'
-random_paper: 5
+  Synthetic Sciences'' developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, CLI, and 18 more developer resources.'
+random_paper: 1
 score:
   band: emerging
-  composite: 15.8
+  composite: 16.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -187,9 +193,9 @@ score:
       mean: 17.9
       score: 10.0
       weight: 0.15
-    base: 16.94
+    base: 17.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.76
+    uncapped: 16.02
   coverage:
     artifact_dirs: 17
     catalog_earned: 37.0
@@ -197,12 +203,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 0.0
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 42.3
+    developer_ergonomics: 43.6
     discoverability: 73.2
     operational_transparency: 4.8
   previous_composite: 15.8
@@ -216,8 +222,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

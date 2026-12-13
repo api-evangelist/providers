@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-28'
+  score: 32.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 40
   human_in_the_loop: 0
@@ -271,16 +273,31 @@ apis:
   baseurl_source: declared
   description: The CreditSummaries API from Azure Cost Management — 1 operation(s) for creditsummaries.
   name: Azure Cost Management Credit Summaries API
+  phrasing_intents:
+  - id: Credits_Get
+    intent: Get a billing profile's credit balance summary
+    question: How much of my Azure credit balance is left on a billing profile?
+  phrasing_ops: 1
   slug: microsoft-azure-cost-management-creditsummaries-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The PriceSheet API from Azure Cost Management — 1 operation(s) for pricesheet.
   name: Azure Cost Management Price Sheet API
+  phrasing_intents:
+  - id: PriceSheet_GetByBillingPeriod
+    intent: Get the price sheet for a billing period
+    question: What are the current Azure prices for a given billing period?
+  phrasing_ops: 1
   slug: microsoft-azure-cost-management-pricesheet-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The PriceSheetResults API from Azure Cost Management — 1 operation(s) for pricesheetresults.
   name: Azure Cost Management Price Sheet Results API
+  phrasing_intents:
+  - id: PriceSheet_Get
+    intent: Get the price sheet for a subscription
+    question: What are the current Azure pricing rates for my subscription?
+  phrasing_ops: 1
   slug: microsoft-azure-cost-management-pricesheetresults-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
@@ -1233,7 +1250,7 @@ plans:
 - name: Azure Cost Management Plans Pricing
   plan_count: 1
   slug: microsoft-azure-cost-management-plans-pricing
-random_paper: 16
+random_paper: 26
 rate_limits:
 - limit_count: 3
   name: Azure Cost Management Rate Limits
@@ -1258,7 +1275,7 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 76.2
+  composite: 76.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1273,9 +1290,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 70.22
+    base: 70.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.24
+    uncapped: 76.36
   coverage:
     artifact_dirs: 47
     catalog_earned: 85.8
@@ -1283,12 +1300,12 @@ score:
     catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
     contract_quality: 64.8
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 91.1
     operational_transparency: 88.1
   previous_composite: 76.2
@@ -1299,7 +1316,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 41
+      total: 21
     mcp: derived
     skills: derived
   regulatory:
@@ -1308,8 +1325,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

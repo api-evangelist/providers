@@ -29,24 +29,23 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: verified
+    event_surface_described: derived
     idempotency: documented
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-28'
+  score: 34.5
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: Real-time streaming service for MAX Exchange. Public channels cover order book (book), trade, ticker, kline, market_status and m-wallet pool_quota; private channels stream order snapshots/updates, tra
@@ -294,7 +293,7 @@ modified: '2026-10-06'
 name: MaiCoin
 nav: Providers
 network: true
-overview: 'MaiCoin publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Convert API, Order API, Public API, and 6 more. Tagged areas include Company, Cryptocurrency, Digital Assets, Exchange, and Trading.
+overview: 'MaiCoin publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Convert API, Order API, Public API, and 6 more. Tagged areas include Company, Cryptocurrency, Digital Assets, Exchange, and Trading.
 
 
   The MaiCoin catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -325,7 +324,7 @@ rules:
   slug: maicoin-rules
 score:
   band: strong
-  composite: 60.1
+  composite: 58.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -340,11 +339,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.42
+    base: 58.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.09
+    uncapped: 58.61
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 33
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
@@ -354,7 +353,7 @@ score:
   facets:
     access_clarity: 76.6
     contract_governance: 18.2
-    contract_quality: 57.3
+    contract_quality: 51.4
     developer_ergonomics: 66.1
     discoverability: 73.2
     operational_transparency: 61.9
@@ -365,7 +364,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 60.1
+  previous_composite: 58.6
   provenance:
     conformance: derived
     contracts:
@@ -381,8 +380,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

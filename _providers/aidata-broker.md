@@ -1,9 +1,9 @@
 ---
 access_model:
   confidence: low
-  label: Unknown
+  label: Freemium
   onboarding: unknown
-  pricing: unknown
+  pricing: freemium
   public: false
   source:
   - plans
@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -27,11 +28,12 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,14 +42,14 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 6.0
-  scored_at: '2026-11-28'
+  score: 7.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
-- description: AIData.Broker provides data marketplace pricing and buyer information via JSON endpoints.
-  name: AIData.Broker API
+- description: Licensed market data on AI training data prices, buyers, deals and lawsuits, served as files and through the API with a Market Data Licence key; a selection is open to anyone via the read-only MCP ser
+  name: AIData.Broker market data API
   slug: aidata-broker-api
-artifact_total: 3
+artifact_total: 4
 common:
 - group: agent
   href: https://artifacts.apis.io/aidata-broker/skills/_index.yml
@@ -150,35 +152,34 @@ common:
   title: ''
   type: DataLicense
   url: data-license/aidata-broker-data-license.yml
-coverage:
-  detail: the company publishes developer documentation but serves no machine-readable contract from it
-  evidence:
-  - status: null
-    url: https://aidata.broker/mcp
-  - status: 200
-    url: https://aidata.broker
-  reason: no-machine-readable-spec
-  state: unreadable
+- group: docs
+  title: ''
+  type: Guides
+  url: https://aidata.broker/guides
 created: '2026-10-15'
-description: AIData.Broker provides a marketplace and licensed market data on AI training data, offering pricing, buyer information, and deal records. It aggregates public price observations across data types such as images, video, code, and text, enabling companies to discover the value of their data and connect with AI labs interested in purchasing it. The platform also supplies tools for valuation, negotiation, and compliance, aiming to streamline data sales for enterprises.
+description: 'AIData.Broker is a broker for companies selling their data to AI buyers: it values a company''s data free and introduces it to the AI labs and data buyers that take it, with the buyers paying the broker. Its market data on AI training data (price observations, buyers, deals and lawsuits) is licensed under the Market Data Licence ($490 a month or $4,900 a year, one organisation, API key), while a selection is open to anyone through its remote MCP server, which answers with a sample without a key and in full with a licence key.'
 image: https://aidata.broker/opengraph-image
 layout: provider
-modified: '2026-11-11'
+mcp_servers:
+- description: Remote MCP server at aidata.broker; 12 tools listed.
+  name: AIData.Broker MCP server
+  slug: aidata-broker-mcp-server
+modified: '2026-12-02'
 name: AIData.Broker
 nav: Providers
 network: true
 overview: 'AIData.Broker is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data Marketplace, AI Training, Pricing, and Buyers.
 
 
-  AIData.Broker''s developer surface includes support, documentation, engineering blog, pricing, getting-started guide, and 17 more developer resources.'
+  AIData.Broker''s developer surface includes support, documentation, engineering blog, pricing, getting-started guide, and 18 more developer resources.'
 plans:
 - name: AIData.Broker Plans Pricing
-  plan_count: 1
+  plan_count: 4
   slug: aidata-broker-plans-pricing
-random_paper: 2
+random_paper: 14
 score:
-  band: emerging
-  composite: 25.1
+  band: thin
+  composite: 27.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -187,27 +188,27 @@ score:
       mean: 15.1
       score: 7.8
       weight: 0.15
-    base: 26.16
+    base: 28.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.07
+    uncapped: 27.62
   coverage:
     artifact_dirs: 18
-    catalog_earned: 40.0
-    catalog_earned_first_party: 8.0
-    catalog_gap: 75.0
+    catalog_earned: 49.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
-    access_clarity: 57.4
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 35.0
-    discoverability: 76.8
+    developer_ergonomics: 34.2
+    discoverability: 86.7
     operational_transparency: 0.0
-  previous_composite: 25.1
+  previous_composite: 27.7
   provenance:
-    mcp: unknown
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
@@ -215,8 +216,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

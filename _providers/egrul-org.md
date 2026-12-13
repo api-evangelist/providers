@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.2
-  scored_at: '2026-11-28'
+  score: 42.0
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: MCP JSON-RPC API providing tools for organization lookup, search, sanctions checks, and other public data from Russian registers.
@@ -53,8 +55,13 @@ apis:
 - description: 'egrul-org API as documented publicly: 6 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: egrul-org API
   slug: egrul-org-api
-artifact_total: 16
+artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/egrul-org/capabilities/egrul-org-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/egrul-org-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/egrul-org/skills/_index.yml
   title: ''
@@ -210,12 +217,12 @@ overview: 'egrul-org is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The egrul-org catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  egrul-org''s developer surface includes authentication, documentation, getting-started guide, pricing, signup flow, and 19 more developer resources.'
+  egrul-org''s developer surface includes authentication, documentation, getting-started guide, pricing, signup flow, and 20 more developer resources.'
 plans:
 - name: egrul-org Plans Pricing
   plan_count: 1
   slug: egrul-org-plans-pricing
-random_paper: 6
+random_paper: 20
 rate_limits:
 - limit_count: 1
   name: egrul-org Rate Limits
@@ -233,38 +240,33 @@ rules:
     info: 1
     warn: 1
   slug: egrul-org-rules
-scopes:
-- name: egrul-org Scopes
-  scope_count: 0
-  slug: egrul-org-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 41.6
+  composite: 39.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.26
+      contribution: 0.8
       facet: regulatory
       mean: 13.3
-      score: 28.4
+      score: 18.6
       weight: 0.15
-    base: 39.34
+    base: 39.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.6
+    uncapped: 39.93
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 70.8
     catalog_earned_first_party: 16.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
     contract_quality: 23.9
-    developer_ergonomics: 39.8
+    developer_ergonomics: 38.8
     discoverability: 66.7
     operational_transparency: 19.0
   jurisdiction:
@@ -296,9 +298,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

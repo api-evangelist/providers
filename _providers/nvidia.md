@@ -1,53 +1,192 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium (free trial)
-  onboarding: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium (free trial) · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: true
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
-    agentic_access: false
+    agent_skills: verified
+    agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: signal
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
-    protected_resource_metadata: false
+    openapi_examples: verified
+    operation_distinctiveness: false
+    oss_agent_tooling: na
+    pagination_ratio: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 5.2
-  scored_at: '2026-11-28'
-api_count: 1
+  score: 48.6
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 60
+  human_in_the_loop: 0
+  name: Nvidia Agentic Access
+  operation_count: 64
+  slug: nvidia-agentic-access
+  summary_line: 64 operations · 60 acting
+api_count: 182
 apis:
 - description: NVIDIA provides developer APIs for GPU computing, AI/ML model training and inference, and graphics. The platform includes APIs for CUDA, TensorRT, Omniverse, and cloud GPU services.
   name: NVIDIA Developer API
   slug: nvidia-developer
-artifact_total: 29
+- baseURL: https://integrate.api.nvidia.com/v1/
+  baseurl_source: declared
+  description: The Av API from Nvidia, for av.
+  name: Nvidia Av API
+  slug: nvidia-av-api
+- baseURL: https://integrate.api.nvidia.com/v1/
+  baseurl_source: declared
+  description: The Bevformer API from Nvidia, for bevformer.
+  name: Nvidia Bevformer API
+  slug: nvidia-bevformer-api
+- baseURL: https://integrate.api.nvidia.com/v1/
+  baseurl_source: declared
+  description: The Biology API from Nvidia, for biology.
+  name: Nvidia Biology API
+  slug: nvidia-biology-api
+- baseURL: https://integrate.api.nvidia.com/v1/
+  baseurl_source: declared
+  description: The Chat Completions API from Nvidia, for chat completions.
+  name: Nvidia Chat Completions API
+  slug: nvidia-chat-completions-api
+- baseURL: https://integrate.api.nvidia.com/v1/
+  baseurl_source: declared
+  description: The Cv API from Nvidia, for cv.
+  name: Nvidia Cv API
+  slug: nvidia-cv-api
+- baseURL: https://integrate.api.nvidia.com/v1/
+  baseurl_source: declared
+  description: The Default API from Nvidia, for default.
+  name: Nvidia Default API
+  slug: nvidia-default-api
+- baseURL: https://integrate.api.nvidia.com/v1/
+  baseurl_source: declared
+  description: The Embeddings API from Nvidia, for embeddings.
+  name: Nvidia Embeddings API
+  slug: nvidia-embeddings-api
+- baseURL: https://integrate.api.nvidia.com/v1/
+  baseurl_source: declared
+  description: The Genai API from Nvidia, for genai.
+  name: Nvidia Genai API
+  slug: nvidia-genai-api
+- baseURL: https://integrate.api.nvidia.com/v1/
+  baseurl_source: declared
+  description: The Inference API from Nvidia, for inference.
+  name: Nvidia Inference API
+  slug: nvidia-inference-api
+- baseURL: https://integrate.api.nvidia.com/v1/
+  baseurl_source: declared
+  description: Relational foundation model prediction endpoints over multi-table data.
+  name: Nvidia Kumo Relational API
+  slug: nvidia-kumo-relational-api
+- baseURL: https://integrate.api.nvidia.com/v1/
+  baseurl_source: declared
+  description: Tabular in-context learning prediction endpoints.
+  name: Nvidia Kumo Tabular API
+  slug: nvidia-kumo-tabular-api
+- baseURL: https://integrate.api.nvidia.com/v1/
+  baseurl_source: declared
+  description: The Models API from Nvidia, for models.
+  name: Nvidia Models API
+  slug: nvidia-models-api
+- baseURL: https://integrate.api.nvidia.com/v1/
+  baseurl_source: declared
+  description: The Molecular Docking API from Nvidia, for molecular docking.
+  name: Nvidia Molecular Docking API
+  slug: nvidia-molecular-docking-api
+- baseURL: https://integrate.api.nvidia.com/v1/
+  baseurl_source: declared
+  description: This API performs inference using visual language understanding models
+  name: Nvidia Multimodal API
+  slug: nvidia-multimodal-api-api
+- baseURL: https://integrate.api.nvidia.com/v1/
+  baseurl_source: declared
+  description: Run inference on the model.
+  name: Nvidia NV-DINOv2 Image Classification Inference API
+  slug: nvidia-nv-dinov2-image-classification-inference-api-api
+- baseURL: https://integrate.api.nvidia.com/v1/
+  baseurl_source: declared
+  description: The NV Grounding Dino API API from Nvidia, for nv grounding dino api.
+  name: Nvidia NV Grounding Dino API
+  slug: nvidia-nv-grounding-dino-api-api
+- baseURL: https://integrate.api.nvidia.com/v1/
+  baseurl_source: declared
+  description: an accelerated optimization API for complex, real-time fleet routing workflows
+  name: Nvidia nvidia / cuOpt API
+  slug: nvidia-nvidia-cuopt-api
+- baseURL: https://integrate.api.nvidia.com/v1/
+  baseurl_source: declared
+  description: The nvidia / embeddings-qa-4 API from Nvidia, for nvidia / embeddings-qa-4.
+  name: Nvidia nvidia / embeddings-qa-4 API
+  slug: nvidia-nvidia-embeddings-qa-4-api
+- baseURL: https://integrate.api.nvidia.com/v1/
+  baseurl_source: declared
+  description: The Parse API from Nvidia, for parse.
+  name: Nvidia Parse API
+  slug: nvidia-parse-api
+- baseURL: https://integrate.api.nvidia.com/v1/
+  baseurl_source: declared
+  description: The Protein Structure API from Nvidia, for protein structure.
+  name: Nvidia Protein Structure API
+  slug: nvidia-protein-structure-api
+- baseURL: https://integrate.api.nvidia.com/v1/
+  baseurl_source: declared
+  description: Rank passages by their relation to a query.
+  name: Nvidia Reranking API
+  slug: nvidia-reranking-api
+- baseURL: https://integrate.api.nvidia.com/v1/
+  baseurl_source: declared
+  description: Run inference on the model
+  name: Nvidia Retail Object Detection API
+  slug: nvidia-retail-object-detection-api-api
+- baseURL: https://integrate.api.nvidia.com/v1/
+  baseurl_source: declared
+  description: The Security API from Nvidia, for security.
+  name: Nvidia Security API
+  slug: nvidia-security-api
+- baseURL: https://integrate.api.nvidia.com/v1/
+  baseurl_source: declared
+  description: The Sparsedrive API from Nvidia, for sparsedrive.
+  name: Nvidia Sparsedrive API
+  slug: nvidia-sparsedrive-api
+- baseURL: https://integrate.api.nvidia.com/v1/
+  baseurl_source: declared
+  description: Run inference on the model
+  name: Nvidia Visual Changenet API
+  slug: nvidia-visual-changenet-api-api
+artifact_total: 64
 common:
 - group: commercial
   href: https://artifacts.apis.io/nvidia/plans/nvidia-plans-pricing.yml
@@ -125,6 +264,186 @@ common:
   title: ''
   type: Subsidiary
   url: https://apis.io/providers/swiftstack/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/SkillSpector
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/SkillEvaluator
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/digital-health-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/Broadcast-Skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/dgx-spark-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/nvidia-app-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/newton-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/NemoClaw
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/TensorRT-Model-Connect
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/NeMo-Relay
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/AutoFA
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/Quantum-Calibration-Agent-Blueprint
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/AI-Factory-Operations-Agent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/agent-knowledge-foundation-examples
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/auto-ontology
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/cosmos
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/physicsnemo
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/Personal-AI-Router
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/dgx-spark-playbooks
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/earth2studio
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/cudf-spark
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/TileGym
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/TensorRT-Edge-LLM
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/aicr
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/nvidia-kaggle
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/DeepStream
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/GeoNeMo
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/OSMO
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/asset-harvester
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/nvalchemi-toolkit
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/elements
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/xr-ai
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/sports-intelligence-playbooks
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/halos-outside-in-safety
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/Trustworthy-AI
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/NuRec
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/physicsnemo-curator
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/daqiri
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/sphinx-llm
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/nv-sflow
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/local-ai-inference-recipes
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/Nomos
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/ccluster
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/srt-slurm-recipes
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nvidia/cdf-augmentation
 created: '2026-03-21'
 description: Nvidia is a Fortune 500 company that provides developer APIs and integration capabilities through its developer platform. NVIDIA provides developer APIs for GPU computing, AI/ML model training and inference, and graphics. The platform includes APIs for CUDA, TensorRT, Omniverse, and cloud GPU services.
 finops:
@@ -136,15 +455,42 @@ finops:
   slug: nvidia-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/nvidia.png
+json_schemas:
+- name: AlphaFold2MultimerSeqsToStructInputs
+  property_count: 11
+  slug: nvidia-alpha-fold2-multimer-seqs-to-struct-inputs
+- name: AlphaFold2SeqToStructInputs
+  property_count: 15
+  slug: nvidia-alpha-fold2-seq-to-struct-inputs
+- name: BoltzPredictionRequest
+  property_count: 13
+  slug: nvidia-boltz-prediction-request
+- name: BoltzPredictionResponse
+  property_count: 14
+  slug: nvidia-boltz-prediction-response
+- name: ForwardInputs
+  property_count: 2
+  slug: nvidia-forward-inputs
+- name: ProteinMPNNInputs
+  property_count: 19
+  slug: nvidia-protein-mpnninputs
+jsonld:
+- class_count: 120
+  name: Nvidia Context
+  property_count: 292
+  slug: nvidia-context
 layout: provider
 modified: '2026-08-21'
 name: Nvidia
 nav: Providers
 network: true
-overview: 'Nvidia is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include GPU, Artificial Intelligence, Machine Learning, Computing, and Graphics.
+overview: 'Nvidia publishes 182 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Av API, Bevformer API, Biology API, and 23 more. Tagged areas include GPU, Artificial Intelligence, Machine Learning, Computing, and Graphics.
 
 
-  Nvidia''s developer surface includes engineering blog and 17 more developer resources.'
+  The Nvidia catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Nvidia''s developer surface includes engineering blog and 62 more developer resources.'
 plans:
 - name: Nvidia Plans Pricing
   plan_count: 5
@@ -165,58 +511,88 @@ press:
 - date: ''
   title: Dell AI Factory with NVIDIA Delivers Proven Path to ...
   url: https://www.dell.com/en-us/dt/corporate/newsroom/announcements/detailpage.press-releases~usa~2026~03~dell-ai-factory-with-nvidia-delivers-proven-path-to-enterprise-ai-roi.htm
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 3
   name: Nvidia Rate Limits
   slug: nvidia-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 97
+  extends:
+  - spectral:oas
+  name: Nvidia API Rules
+  rule_count: 56
+  severity_counts:
+    error: 42
+    hint: 0
+    info: 1
+    warn: 13
+  slug: nvidia-rules
 score:
-  band: minimal
-  composite: 10.7
+  band: thin
+  composite: 33.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -0.76
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 10.0
       weight: 0.15
-    base: 12.92
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.65
+    uncapped: 33.59
   coverage:
-    artifact_dirs: 14
-    catalog_earned: 41.0
+    artifact_dirs: 33
+    catalog_earned: 59.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 74.0
+    catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 22.9
   facets:
     access_clarity: 12.8
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 11.9
-    discoverability: 64.3
-    operational_transparency: 11.9
+    contract_governance: 18.2
+    contract_quality: 63.1
+    developer_ergonomics: 18.6
+    discoverability: 80.4
+    operational_transparency: 21.4
   previous_composite: 10.7
   provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 25
+    mcp: derived
     skills: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 10.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/nvidia/nvidia-2026-06-20T190538.png
 security:
+- kind: authentication
+  name: Nvidia Authentication
+  slug: nvidia-authentication
+  summary_line: http · 1 scheme
 - kind: domain-security
   name: Nvidia Domain Security
   slug: nvidia-domain-security

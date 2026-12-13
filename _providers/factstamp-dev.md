@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 41.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: FactStamp verification API as described in OpenAPI spec.
@@ -143,7 +145,7 @@ plans:
 - name: FactStamp Plans Pricing
   plan_count: 27
   slug: factstamp-dev-plans-pricing
-random_paper: 1
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 69
@@ -174,9 +176,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 28.59
+    base: 28.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.41
+    uncapped: 28.37
   coverage:
     artifact_dirs: 16
     catalog_earned: 46.5
@@ -189,7 +191,7 @@ score:
     access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 28.6
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 71.4
     operational_transparency: 0.0
   needs_work:
@@ -208,8 +210,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

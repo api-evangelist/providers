@@ -4,7 +4,7 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Self-serve signup
+  label: Freemium (free trial) · Self-serve signup
   onboarding: self-serve
   pricing: freemium
   public: false
@@ -12,7 +12,7 @@ access_model:
   - plans
   - authentication
   - security
-  trial: false
+  trial: true
   try_now: true
 agentic_access:
 - acting_count: 1
@@ -26,7 +26,7 @@ apis:
 - description: API providing access to the Consentvia dataset of planning application tools and data.
   name: Consentvia API
   slug: consentvia-api
-artifact_total: 10
+artifact_total: 9
 common:
 - group: agent
   href: https://artifacts.apis.io/consentvia-com/agentic-access/consentvia-com-agentic-access.yml
@@ -183,7 +183,7 @@ plans:
 - name: consentvia-com Plans Pricing
   plan_count: 2
   slug: consentvia-com-plans-pricing
-random_paper: 16
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -197,11 +197,6 @@ rules:
     info: 1
     warn: 1
   slug: consentvia-com-rules
-scopes:
-- name: consentvia-com Scopes
-  scope_count: 0
-  slug: consentvia-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 screenshot: https://apis.io/screenshots/consentvia-com/consentvia-com-2026-11-03T125144.png
 security:
 - kind: authentication

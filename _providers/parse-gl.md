@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 34.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://agent.parse.gl
@@ -184,7 +186,7 @@ overview: 'Parse is listed with 1 API on the [APIs.io](https://apis.io/) network
 
 
   Parse''s developer surface includes authentication, getting-started guide, API reference, documentation, engineering blog, pricing, and 14 more developer resources.'
-random_paper: 15
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -200,7 +202,7 @@ rules:
   slug: parse-gl-rules
 score:
   band: thin
-  composite: 33.5
+  composite: 33.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -209,9 +211,9 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 33.01
+    base: 32.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.53
+    uncapped: 33.33
   coverage:
     artifact_dirs: 18
     catalog_earned: 62.8
@@ -219,12 +221,12 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
     contract_quality: 28.9
-    developer_ergonomics: 42.9
+    developer_ergonomics: 41.9
     discoverability: 73.2
     operational_transparency: 0.0
   needs_work:
@@ -248,8 +250,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

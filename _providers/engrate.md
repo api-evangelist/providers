@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 54.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -318,6 +320,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/engrate-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.engrate.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.engrate.io/.well-known/skills/index.json
 created: '2026-10-15'
 description: Engrate provides a unified platform for energy market communication, enabling balance responsible parties and suppliers to integrate with multiple energy markets through a single API. The solution abstracts diverse market protocols, message formats, identifiers, and deadlines, allowing seamless asset trading across bidding zones. By offering a comprehensive market communication layer, Engrate reduces integration complexity, accelerates time‑to‑market, and supports cost‑of‑energy analysis, documentation, and developer tools. Book a demo or explore the docs to learn how Engrate simplifies energy market interactions.
 image: https://engrate.io/og/home.png
@@ -467,7 +477,7 @@ overview: 'Engrate publishes 2 API contracts, indexed on the [APIs.io](https://a
   The Engrate catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Engrate''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, and 31 more developer resources.'
+  Engrate''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, and 33 more developer resources.'
 random_paper: 14
 rules:
 - authorship: generated
@@ -489,7 +499,7 @@ scopes:
   summary_line: 5 scopes · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 52.1
+  composite: 51.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -504,9 +514,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.33
+    base: 50.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.07
+    uncapped: 51.81
   coverage:
     artifact_dirs: 38
     catalog_earned: 62.8
@@ -514,12 +524,12 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 31.9
     contract_governance: 22.0
     contract_quality: 75.2
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 26.2
   previous_composite: 52.1
@@ -539,8 +549,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 29.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: deployed
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 65.2
-  scored_at: '2026-11-28'
+  score: 64.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -72,8 +74,13 @@ apis:
   description: Asynchronous exports (202 Accepted, then poll)
   name: lovefengis-com Jobs API
   slug: lovefengis-com-jobs-api
-artifact_total: 20
+artifact_total: 19
 common:
+- group: other
+  href: https://artifacts.apis.io/lovefengis-com/capabilities/lovefengis-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/lovefengis-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/lovefengis-com/agentic-access/lovefengis-com-agentic-access.yml
   title: ''
@@ -246,6 +253,14 @@ common:
   title: ''
   type: Pricing
   url: https://lovefengis.com/hizmetler
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://lovefengis.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://lovefengis.com/.well-known/skills/index.json
 created: '2026-10-30'
 description: lovefengis provides digital advertising management and SEO services for businesses across Turkey. The company offers campaign creation and management on Google, Meta, and emerging ChatGPT Ads platforms, as well as technical SEO audits, on‑page optimization, and AI‑assisted content creation. Services are delivered remotely with free 15‑minute consultations, transparent pricing, and ongoing performance reporting. The platform also exposes a public OpenAPI specification at /openapi.json for programmatic access to its service catalog.
 image: https://lovefengis.com/logo-1024.png
@@ -288,12 +303,12 @@ overview: 'lovefengis-com publishes 1 API contract, indexed on the [APIs.io](htt
   The lovefengis-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  lovefengis-com''s developer surface includes CLI, sandbox, documentation, API reference, getting-started guide, engineering blog, pricing, and 29 more developer resources.'
+  lovefengis-com''s developer surface includes CLI, sandbox, documentation, API reference, getting-started guide, engineering blog, pricing, and 32 more developer resources.'
 plans:
 - name: lovefengis-com Plans Pricing
   plan_count: 0
   slug: lovefengis-com-plans-pricing
-random_paper: 8
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: lovefengis-com Rate Limits
@@ -311,21 +326,16 @@ rules:
     info: 1
     warn: 1
   slug: lovefengis-com-rules
-scopes:
-- name: lovefengis-com Scopes
-  scope_count: 0
-  slug: lovefengis-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 48.6
+  composite: 47.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.59
+      contribution: 1.11
       facet: regulatory
       mean: 15.1
-      score: 32.4
+      score: 22.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -333,22 +343,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.68
+    base: 46.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.57
+    uncapped: 47.28
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.3
   facets:
     access_clarity: 8.5
     contract_governance: 22.0
     contract_quality: 71.0
-    developer_ergonomics: 58.8
+    developer_ergonomics: 59.8
     discoverability: 85.0
     operational_transparency: 33.3
   jurisdiction:
@@ -381,9 +391,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 22.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

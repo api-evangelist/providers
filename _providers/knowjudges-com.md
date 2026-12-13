@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-28'
+  score: 27.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -170,6 +172,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://knowjudges.com/privacy
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://knowjudges.com/.well-known/agent-skills/index.json
 created: '2026-11-13'
 description: KnowJudges provides the largest free online directory of United States judges, courts, and courthouses. The platform offers detailed judge profiles, court analytics, AI & court case links, immigration judge analytics, and public docket search tools. Users can explore interactive maps, compare judicial data, and access AI chat integrations. This comprehensive registry supports legal research, benchmarking, and public transparency across over 33,000 judges and 11,000 courts.
 image: https://knowjudges.com/kyj-og.png
@@ -188,8 +194,8 @@ overview: 'KnowJudges publishes 1 API contract, indexed on the [APIs.io](https:/
   The KnowJudges catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  KnowJudges'' developer surface includes signup flow, documentation, API reference, and 15 more developer resources.'
-random_paper: 23
+  KnowJudges'' developer surface includes signup flow, documentation, API reference, and 16 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -205,7 +211,7 @@ rules:
   slug: knowjudges-com-rules
 score:
   band: thin
-  composite: 32.7
+  composite: 32.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -214,22 +220,22 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 33.06
+    base: 32.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.7
+    uncapped: 32.6
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 49.7
-    developer_ergonomics: 23.1
+    developer_ergonomics: 22.6
     discoverability: 76.7
     operational_transparency: 4.8
   needs_work:
@@ -255,13 +261,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/knowjudges-com/knowjudges-com-2026-12-08T223126.png
 security:
 - kind: domain-security
   name: KnowJudges Domain Security

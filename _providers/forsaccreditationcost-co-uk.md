@@ -31,6 +31,11 @@ apis:
   slug: forsaccreditationcost-co-uk-mcp-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/forsaccreditationcost-co-uk/capabilities/forsaccreditationcost-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/forsaccreditationcost-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/forsaccreditationcost-co-uk/agentic-access/forsaccreditationcost-co-uk-agentic-access.yml
   title: ''
@@ -140,8 +145,8 @@ overview: 'FORS Accreditation Cost publishes 1 API contract, indexed on the [API
   The FORS Accreditation Cost catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  FORS Accreditation Cost''s developer surface includes authentication and 18 more developer resources.'
-random_paper: 21
+  FORS Accreditation Cost''s developer surface includes authentication and 19 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -155,6 +160,7 @@ rules:
     info: 4
     warn: 1
   slug: forsaccreditationcost-co-uk-rules
+screenshot: https://apis.io/screenshots/forsaccreditationcost-co-uk/forsaccreditationcost-co-uk-2026-12-08T210518.png
 security:
 - kind: authentication
   name: FORS Accreditation Cost Authentication

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 10.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Provides up-to-hourly CO2 intensity and emissions data from the power sector for countries worldwide. Data is sourced from transmission system operators, market operators, and statistical agencies, co
@@ -52,6 +54,21 @@ apis:
   slug: iea-data-products-api
 artifact_total: 6
 common:
+- group: agent
+  href: https://artifacts.apis.io/iea/well-known/iea-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/iea-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/iea/hosts/iea-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/iea-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/iea/vendors/iea-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/iea-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/iea/security/iea-domain-security.yml
   title: ''
@@ -123,43 +140,43 @@ network: true
 overview: 'International Energy Agency (IEA) is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Energy, Electricity, CO2, Emissions, and Renewables.
 
 
-  International Energy Agency (IEA)''s developer surface includes documentation, engineering blog, pricing, and 9 more developer resources.'
+  International Energy Agency (IEA)''s developer surface includes documentation, engineering blog, pricing, and 12 more developer resources.'
 plans:
 - name: International Energy Agency (IEA) Plans Pricing
   plan_count: 5
   slug: iea-plans-pricing
-random_paper: 17
+random_paper: 23
 rate_limits:
 - limit_count: 2
   name: International Energy Agency (IEA) Rate Limits
   slug: iea-rate-limits
 score:
   band: emerging
-  composite: 13.1
+  composite: 13.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.98
+      contribution: -1.24
       facet: regulatory
       mean: 13.2
-      score: 0.0
+      score: 4.9
       weight: 0.15
-    base: 15.06
+    base: 15.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.08
+    uncapped: 13.76
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 42.0
     catalog_earned_first_party: 0.0
     catalog_gap: 73.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
     access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 66.1
     operational_transparency: 23.8
   previous_composite: 13.1
@@ -169,9 +186,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 4.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

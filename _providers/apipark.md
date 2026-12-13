@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -75,7 +77,7 @@ apis:
   description: The Teams API from APIPark — 1 operation(s) for teams.
   name: APIPark Teams API
   slug: apipark-teams-api
-artifact_total: 36
+artifact_total: 37
 collections:
 - collection_type: open
   name: APIPark AI Models API
@@ -90,6 +92,50 @@ collections:
   name: APIPark AI Models Teams API
   slug: open-apipark-teams-api
 common:
+- group: design
+  href: https://artifacts.apis.io/apipark/conventions/apipark-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/apipark-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/apipark/rules/apipark-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apipark-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apipark/rules/apipark-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apipark-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apipark/vocabulary/apipark-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/apipark-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/apipark/data-model/apipark-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/apipark-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/apipark/conformance/apipark-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/apipark-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/apipark/hosts/apipark-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/apipark-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/apipark/vendors/apipark-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/apipark-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.apipark.com/docs/1.1-beta/quick
 - group: commercial
   href: https://artifacts.apis.io/apipark/plans/apipark-plans-pricing.yml
   title: ''
@@ -132,10 +178,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/apipark-authentication.yml
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/apipark
 - group: company
   title: ''
   type: Website
@@ -216,10 +258,10 @@ network: true
 overview: 'APIPark publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including AI Models API, Services API, Subscriptions API, and 1 more. Tagged areas include AI Gateway, API Gateway, API Management, Developer Portal, and LLM.
 
 
-  The APIPark catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The APIPark catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  APIPark''s developer surface includes authentication, documentation, engineering blog, changelog, and 11 more developer resources.'
+  APIPark''s developer surface includes getting-started guide, authentication, documentation, engineering blog, changelog, and 18 more developer resources.'
 plans:
 - name: APIPark Plans Pricing
   plan_count: 3
@@ -241,9 +283,21 @@ rules:
     info: 2
     warn: 3
   slug: apipark-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 93
+  extends:
+  - spectral:oas
+  name: APIPark API Rules
+  rule_count: 52
+  severity_counts:
+    error: 50
+    hint: 0
+    info: 1
+    warn: 1
+  slug: apipark-rules
 score:
   band: thin
-  composite: 30.9
+  composite: 36.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -253,7 +307,7 @@ score:
       score: 10.0
       weight: 0.15
     - against: base
-      contribution: -0.82
+      contribution: -1.39
       facet: open_source
       score: 25.0
       weight: 0.1
@@ -263,22 +317,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.21
+    base: 38.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.92
+    uncapped: 36.05
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 63.3
+    artifact_dirs: 31
+    catalog_earned: 69.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 51.8
+    catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.2
   facets:
     access_clarity: 6.4
-    contract_governance: 9.8
-    contract_quality: 63.9
-    developer_ergonomics: 23.8
+    contract_governance: 31.8
+    contract_quality: 67.3
+    developer_ergonomics: 34.9
     discoverability: 66.1
     operational_transparency: 26.2
   open_source:
@@ -287,20 +341,22 @@ score:
   previous_composite: 30.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

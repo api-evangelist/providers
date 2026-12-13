@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.9
-  scored_at: '2026-11-28'
+  score: 33.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -58,6 +60,11 @@ apis:
   slug: cityoftrees-house-agent-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/cityoftrees-house/capabilities/cityoftrees-house-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cityoftrees-house-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cityoftrees-house/agentic-access/cityoftrees-house-agentic-access.yml
   title: ''
@@ -205,8 +212,8 @@ overview: 'City of Trees House publishes 2 API contracts, indexed on the [APIs.i
   The City of Trees House catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  City of Trees House''s developer surface includes engineering blog and 22 more developer resources.'
-random_paper: 0
+  City of Trees House''s developer surface includes engineering blog and 23 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -237,11 +244,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.82
+    base: 32.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.75
+    uncapped: 31.73
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
@@ -252,7 +259,7 @@ score:
     access_clarity: 29.8
     contract_governance: 22.0
     contract_quality: 63.5
-    developer_ergonomics: 4.2
+    developer_ergonomics: 4.1
     discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
@@ -278,8 +285,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

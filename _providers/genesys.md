@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.8
-  scored_at: '2026-11-28'
+  score: 48.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1604
   human_in_the_loop: 43
@@ -2126,7 +2128,7 @@ apis:
     question: How do I rotate an OAuth client's secret when it might have leaked?
   phrasing_ops: 13
   slug: genesys-oauth-api
-artifact_total: 188
+artifact_total: 364
 asyncapis:
 - description: ''
   name: Genesys Notifications Webhooks
@@ -2394,6 +2396,60 @@ collections:
   name: PureCloud Platform Agent Assistants Workforce Management API
   slug: open-genesys-workforce-management-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/genesys/finops/genesys-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/genesys-finops.yml
+- group: design
+  href: https://artifacts.apis.io/genesys/rules/genesys-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/genesys-rules.yml
+- group: design
+  href: https://artifacts.apis.io/genesys/json-ld/genesys-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/genesys-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/genesys/vocabulary/genesys-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/genesys-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/genesys/conventions/genesys-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/genesys-conventions.yml
+- group: agent
+  href: https://artifacts.apis.io/genesys/mcp/genesys-mcp.yml
+  title: ''
+  type: X-MCPServerCandidate
+  url: mcp/genesys-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/genesys/hosts/genesys-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/genesys-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/genesys/integrations/genesys-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/genesys-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/genesys/vendors/genesys-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/genesys-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://community.genesys.com/HigherLogic/Security/SAML/localSAMLLoginService.aspx?ReturnUrl=https%3a%2f%2fcommunity.genesys.com%2fhome
+- group: auth
+  href: https://artifacts.apis.io/genesys/security/genesys-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/genesys-vulnerability-disclosure.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -2484,11 +2540,6 @@ common:
   title: ''
   type: SDKs
   url: packages/genesys-packages.yml
-- group: build
-  href: https://artifacts.apis.io/genesys/cli/genesys-cli.yml
-  title: ''
-  type: CLI
-  url: cli/genesys-cli.yml
 - group: agent
   href: https://artifacts.apis.io/genesys/mcp/genesys-mcp.yml
   title: ''
@@ -2513,11 +2564,6 @@ common:
   title: ''
   type: Deprecation
   url: https://developer.genesys.cloud/platform/api/versioning
-- group: operate
-  href: https://artifacts.apis.io/genesys/changelog/genesys-changelog.yml
-  title: ''
-  type: Changelog
-  url: changelog/genesys-changelog.yml
 - group: design
   href: https://artifacts.apis.io/genesys/conformance/genesys-conformance.yml
   title: ''
@@ -2592,11 +2638,538 @@ finops:
   slug: genesys-finops
   template: false
 image: https://www.genesys.com/favicon.ico
+json_schemas:
+- name: AcceleratorInput
+  property_count: 3
+  slug: genesys-accelerator-input
+- name: AcceleratorList
+  property_count: 10
+  slug: genesys-accelerator-list
+- name: AcceleratorSpecification
+  property_count: 13
+  slug: genesys-accelerator-specification
+- name: ActionMap
+  property_count: 20
+  slug: genesys-action-map
+- name: ADFS
+  property_count: 19
+  slug: genesys-adfs
+- name: AgentChecklist
+  property_count: 9
+  slug: genesys-agent-checklist
+- name: AnalyticsConversationWithoutAttributes
+  property_count: 22
+  slug: genesys-analytics-conversation-without-attributes
+- name: AssistantCopilotVariationListing
+  property_count: 4
+  slug: genesys-assistant-copilot-variation-listing
+- name: AssistantCopilotVariation
+  property_count: 13
+  slug: genesys-assistant-copilot-variation
+- name: AssistantQueue
+  property_count: 6
+  slug: genesys-assistant-queue
+- name: AssistantQueueUsersJobsResponse
+  property_count: 4
+  slug: genesys-assistant-queue-users-jobs-response
+- name: AssistantQueueUsersQueryResponse
+  property_count: 2
+  slug: genesys-assistant-queue-users-query-response
+- name: Assistant
+  property_count: 13
+  slug: genesys-assistant
+- name: AsyncQueryStatus
+  property_count: 5
+  slug: genesys-async-query-status
+- name: AuditQueryExecutionResultsResponse
+  property_count: 4
+  slug: genesys-audit-query-execution-results-response
+- name: AuditQueryExecutionStatusResponse
+  property_count: 7
+  slug: genesys-audit-query-execution-status-response
+- name: AuditQueryRequest
+  property_count: 4
+  slug: genesys-audit-query-request
+- name: AuditRealtimeQueryRequest
+  property_count: 6
+  slug: genesys-audit-realtime-query-request
+- name: AuditRealtimeQueryResultsResponse
+  property_count: 5
+  slug: genesys-audit-realtime-query-results-response
+- name: AuditRealtimeRelatedRequest
+  property_count: 3
+  slug: genesys-audit-realtime-related-request
+- name: AuthorizationPolicy
+  property_count: 12
+  slug: genesys-authorization-policy
+- name: AuthorizationSettings
+  property_count: 6
+  slug: genesys-authorization-settings
+- name: AuthzDivision
+  property_count: 6
+  slug: genesys-authz-division
+- name: AutoAnswerSettings
+  property_count: 1
+  slug: genesys-auto-answer-settings
+- name: AvailableTranslations
+  property_count: 2
+  slug: genesys-available-translations
+- name: BackgroundAssistantUserAuthenticatedInfo
+  property_count: 1
+  slug: genesys-background-assistant-user-authenticated-info
+- name: BatchConversationEventRequest
+  property_count: 32
+  slug: genesys-batch-conversation-event-request
+- name: BatchEventResponse
+  property_count: 1
+  slug: genesys-batch-event-response
+- name: BatchUserPresenceEventRequest
+  property_count: 1
+  slug: genesys-batch-user-presence-event-request
+- name: BatchUserRoutingStatusEventRequest
+  property_count: 1
+  slug: genesys-batch-user-routing-status-event-request
+- name: BillingUsageReport
+  property_count: 7
+  slug: genesys-billing-usage-report
+- name: BulkResponse
+  property_count: 3
+  slug: genesys-bulk-response
+- name: BusinessRulesDataSchema
+  property_count: 9
+  slug: genesys-business-rules-data-schema
+- name: Case
+  property_count: 21
+  slug: genesys-case
+- name: CaseplanCreateResponse
+  property_count: 19
+  slug: genesys-caseplan-create-response
+- name: CelebrationStateParam
+  property_count: 1
+  slug: genesys-celebration-state-param
+- name: ChatMessageResponse
+  property_count: 15
+  slug: genesys-chat-message-response
+- name: CoachingAnnotation
+  property_count: 9
+  slug: genesys-coaching-annotation
+- name: CoachingAppointmentResponse
+  property_count: 21
+  slug: genesys-coaching-appointment-response
+- name: CoachingNotification
+  property_count: 11
+  slug: genesys-coaching-notification
+- name: CoachingScheduleSlotsJobRequest
+  property_count: 6
+  slug: genesys-coaching-schedule-slots-job-request
+- name: CommandStatus
+  property_count: 8
+  slug: genesys-command-status
+- name: CommonAlert
+  property_count: 19
+  slug: genesys-common-alert
+- name: CommonRuleBulkUpdateNotificationsRequest
+  property_count: 4
+  slug: genesys-common-rule-bulk-update-notifications-request
+- name: CommonRule
+  property_count: 15
+  slug: genesys-common-rule
+- name: ContestsCreateRequest
+  property_count: 15
+  slug: genesys-contests-create-request
+- name: ContestsResponse
+  property_count: 25
+  slug: genesys-contests-response
+- name: ConversationAggregationQuery
+  property_count: 12
+  slug: genesys-conversation-aggregation-query
+- name: ConversationAsyncAggregationQuery
+  property_count: 13
+  slug: genesys-conversation-async-aggregation-query
+- name: Conversation
+  property_count: 17
+  slug: genesys-conversation
+- name: Copilot
+  property_count: 13
+  slug: genesys-copilot
+- name: CoretypeListing
+  property_count: 3
+  slug: genesys-coretype-listing
+- name: Coretype
+  property_count: 11
+  slug: genesys-coretype
+- name: CreateCoachingAppointmentRequest
+  property_count: 13
+  slug: genesys-create-coaching-appointment-request
+- name: CreateGuideVersion
+  property_count: 4
+  slug: genesys-create-guide-version
+- name: CreateRecognition
+  property_count: 6
+  slug: genesys-create-recognition
+- name: CreateRoomRequest
+  property_count: 3
+  slug: genesys-create-room-request
+- name: CreateShareResponse
+  property_count: 11
+  slug: genesys-create-share-response
+- name: CustomProvider
+  property_count: 20
+  slug: genesys-custom-provider
+- name: CustomerIntentAssignmentListing
+  property_count: 10
+  slug: genesys-customer-intent-assignment-listing
+- name: CustomerIntentListing
+  property_count: 10
+  slug: genesys-customer-intent-listing
+- name: CustomerIntentResponse
+  property_count: 7
+  slug: genesys-customer-intent-response
+- name: CustomerIntent
+  property_count: 6
+  slug: genesys-customer-intent
+- name: CustomerInteractionCenter
+  property_count: 19
+  slug: genesys-customer-interaction-center
+- name: CustomerSourceIntentListing
+  property_count: 10
+  slug: genesys-customer-source-intent-listing
+- name: DataSchema
+  property_count: 9
+  slug: genesys-data-schema
+- name: DecisionTableExportJob
+  property_count: 15
+  slug: genesys-decision-table-export-job
+- name: DecisionTableImportJob
+  property_count: 15
+  slug: genesys-decision-table-import-job
+- name: DecisionTable
+  property_count: 13
+  slug: genesys-decision-table
+- name: DecisionTableVersion
+  property_count: 14
+  slug: genesys-decision-table-version
+- name: DefaultGreetingList
+  property_count: 10
+  slug: genesys-default-greeting-list
+- name: Document
+  property_count: 31
+  slug: genesys-document
+- name: DomainEntityListing
+  property_count: 10
+  slug: genesys-domain-entity-listing
+- name: DomainOrganizationRoleCreate
+  property_count: 15
+  slug: genesys-domain-organization-role-create
+- name: DomainOrganizationRole
+  property_count: 15
+  slug: genesys-domain-organization-role
+- name: DownloadResponse
+  property_count: 7
+  slug: genesys-download-response
+- name: Draft
+  property_count: 8
+  slug: genesys-draft
+- name: EmailSettings
+  property_count: 1
+  slug: genesys-email-settings
+- name: EmailThreadingSettings
+  property_count: 2
+  slug: genesys-email-threading-settings
+- name: EmergencyLocation
+  property_count: 6
+  slug: genesys-emergency-location
+- name: ExternalContact
+  property_count: 38
+  slug: genesys-external-contact
+- name: ExternalOrganization
+  property_count: 24
+  slug: genesys-external-organization
+- name: FaxConfig
+  property_count: 2
+  slug: genesys-fax-config
+- name: FaxDocumentEntityListing
+  property_count: 10
+  slug: genesys-fax-document-entity-listing
+- name: FaxDocument
+  property_count: 18
+  slug: genesys-fax-document
+- name: FaxSummary
+  property_count: 3
+  slug: genesys-fax-summary
+- name: FlowActivityQuery
+  property_count: 4
+  slug: genesys-flow-activity-query
+- name: FlowActivityResponse
+  property_count: 2
+  slug: genesys-flow-activity-response
+- name: FlowAggregationQuery
+  property_count: 9
+  slug: genesys-flow-aggregation-query
+- name: FlowAsyncAggregationQuery
+  property_count: 10
+  slug: genesys-flow-async-aggregation-query
+- name: FlowObservationQuery
+  property_count: 3
+  slug: genesys-flow-observation-query
+- name: Flow
+  property_count: 24
+  slug: genesys-flow
+- name: FlowVersion
+  property_count: 24
+  slug: genesys-flow-version
+- name: FlowsQueryCriteriaResponse
+  property_count: 5
+  slug: genesys-flows-query-criteria-response
+- name: Function
+  property_count: 8
+  slug: genesys-function
+- name: GDPRRequestEntityListing
+  property_count: 10
+  slug: genesys-gdprrequest-entity-listing
+- name: GDPRRequest
+  property_count: 11
+  slug: genesys-gdprrequest
+- name: GDPRSubjectEntityListing
+  property_count: 10
+  slug: genesys-gdprsubject-entity-listing
+- name: GenericSAML
+  property_count: 20
+  slug: genesys-generic-saml
+- name: Geolocation
+  property_count: 11
+  slug: genesys-geolocation
+- name: GeolocationSettings
+  property_count: 5
+  slug: genesys-geolocation-settings
+- name: GetAlertQuery
+  property_count: 8
+  slug: genesys-get-alert-query
+- name: GetCelebrationListing
+  property_count: 10
+  slug: genesys-get-celebration-listing
+- name: GetRulesQuery
+  property_count: 9
+  slug: genesys-get-rules-query
+- name: GreetingListing
+  property_count: 10
+  slug: genesys-greeting-listing
+- name: GreetingMediaInfo
+  property_count: 3
+  slug: genesys-greeting-media-info
+- name: Greeting
+  property_count: 12
+  slug: genesys-greeting
+- name: GroupCreate
+  property_count: 17
+  slug: genesys-group-create
+- name: GroupProfile
+  property_count: 6
+  slug: genesys-group-profile
+- name: Group
+  property_count: 17
+  slug: genesys-group
+- name: GroupSearchRequest
+  property_count: 6
+  slug: genesys-group-search-request
+- name: GroupUpdate
+  property_count: 14
+  slug: genesys-group-update
+- name: GroupsSearchResponse
+  property_count: 9
+  slug: genesys-groups-search-response
+- name: GSuite
+  property_count: 19
+  slug: genesys-gsuite
+- name: Guide
+  property_count: 9
+  slug: genesys-guide
+- name: GuideSessionTurnResponse
+  property_count: 6
+  slug: genesys-guide-session-turn-response
+- name: GuideVersion
+  property_count: 10
+  slug: genesys-guide-version
+- name: InfrastructureascodeJob
+  property_count: 10
+  slug: genesys-infrastructureascode-job
+- name: IntegrationConfiguration
+  property_count: 8
+  slug: genesys-integration-configuration
+- name: Integration
+  property_count: 9
+  slug: genesys-integration
+- name: IntegrationType
+  property_count: 24
+  slug: genesys-integration-type
+- name: IntentsCategory
+  property_count: 5
+  slug: genesys-intents-category
+- name: IVR
+  property_count: 18
+  slug: genesys-ivr
+- name: JourneyAggregationQuery
+  property_count: 9
+  slug: genesys-journey-aggregation-query
+- name: JourneyAsyncAggregationQuery
+  property_count: 10
+  slug: genesys-journey-async-aggregation-query
+- name: KnowledgeBase
+  property_count: 12
+  slug: genesys-knowledge-base
+- name: KnowledgeDocumentFeedbackResponse
+  property_count: 16
+  slug: genesys-knowledge-document-feedback-response
+- name: KnowledgeDocumentFeedback
+  property_count: 16
+  slug: genesys-knowledge-document-feedback
+- name: KnowledgeDocumentResponse
+  property_count: 22
+  slug: genesys-knowledge-document-response
+- name: KnowledgeDocumentSearchRequest
+  property_count: 18
+  slug: genesys-knowledge-document-search-request
+- name: KnowledgeGuestDocumentResponse
+  property_count: 17
+  slug: genesys-knowledge-guest-document-response
+- name: LanguageEntityListing
+  property_count: 10
+  slug: genesys-language-entity-listing
+- name: Language
+  property_count: 6
+  slug: genesys-language
+- name: LanguageSupportResponse
+  property_count: 1
+  slug: genesys-language-support-response
+- name: LearningModule
+  property_count: 27
+  slug: genesys-learning-module
+- name: MaskingRuleListing
+  property_count: 1
+  slug: genesys-masking-rule-listing
+- name: MaskingRule
+  property_count: 11
+  slug: genesys-masking-rule
+- name: MaskingRuleValidateRequest
+  property_count: 2
+  slug: genesys-masking-rule-validate-request
+- name: MaskingRuleValidateResponse
+  property_count: 3
+  slug: genesys-masking-rule-validate-response
+- name: MinerExecuteRequest
+  property_count: 6
+  slug: genesys-miner-execute-request
+- name: Miner
+  property_count: 24
+  slug: genesys-miner
+- name: MinerTopic
+  property_count: 9
+  slug: genesys-miner-topic
+- name: ModifiableRuleProperties
+  property_count: 9
+  slug: genesys-modifiable-rule-properties
+- name: NluDomain
+  property_count: 9
+  slug: genesys-nlu-domain
+- name: NluDomainVersion
+  property_count: 16
+  slug: genesys-nlu-domain-version
+- name: Note
+  property_count: 10
+  slug: genesys-note
+- name: NuanceBot
+  property_count: 13
+  slug: genesys-nuance-bot
+- name: PatchActionMap
+  property_count: 20
+  slug: genesys-patch-action-map
+- name: PolicyAttributeSet
+  property_count: 5
+  slug: genesys-policy-attribute-set
+- name: PureEngage
+  property_count: 20
+  slug: genesys-pure-engage
+- name: RecognitionBase
+  property_count: 10
+  slug: genesys-recognition-base
+- name: Recognition
+  property_count: 12
+  slug: genesys-recognition
+- name: Recognitions
+  property_count: 5
+  slug: genesys-recognitions
+- name: ReportingExportJobRequest
+  property_count: 21
+  slug: genesys-reporting-export-job-request
+- name: ReportingExportJobResponse
+  property_count: 34
+  slug: genesys-reporting-export-job-response
+- name: Room
+  property_count: 11
+  slug: genesys-room
+- name: RoomUpdateRequest
+  property_count: 4
+  slug: genesys-room-update-request
+- name: ScheduleGroup
+  property_count: 17
+  slug: genesys-schedule-group
+- name: Schedule
+  property_count: 16
+  slug: genesys-schedule
+- name: SchemaQuantityLimits
+  property_count: 16
+  slug: genesys-schema-quantity-limits
+- name: Session
+  property_count: 51
+  slug: genesys-session
+- name: Share
+  property_count: 11
+  slug: genesys-share
+- name: SignedData
+  property_count: 1
+  slug: genesys-signed-data
+- name: SummarySetting
+  property_count: 18
+  slug: genesys-summary-setting
+- name: TrusteeBillingOverview
+  property_count: 17
+  slug: genesys-trustee-billing-overview
+- name: UnifiedCommunicationsIntegration
+  property_count: 14
+  slug: genesys-unified-communications-integration
+- name: UpdateCoachingAppointmentRequest
+  property_count: 12
+  slug: genesys-update-coaching-appointment-request
+- name: UpdateGuideVersion
+  property_count: 4
+  slug: genesys-update-guide-version
+- name: UrlResponse
+  property_count: 1
+  slug: genesys-url-response
+- name: UserChatSettingsPost
+  property_count: 3
+  slug: genesys-user-chat-settings-post
+- name: UserSettingsForChat
+  property_count: 4
+  slug: genesys-user-settings-for-chat
+- name: WebEventResponse
+  property_count: 18
+  slug: genesys-web-event-response
+- name: WhatsAppIntegration
+  property_count: 19
+  slug: genesys-whats-app-integration
+- name: WorkspaceMember
+  property_count: 9
+  slug: genesys-workspace-member
+- name: Workspace
+  property_count: 12
+  slug: genesys-workspace
+jsonld:
+- class_count: 120
+  name: Genesys Context
+  property_count: 220
+  slug: genesys-context
 layout: provider
-mcp_servers:
-- description: Local (stdio) MCP server; 4 tools listed.
-  name: Genesys MCP Server
-  slug: genesys-cloud-mcp-server
 modified: '2026-07-19'
 name: Genesys
 nav: Providers
@@ -2604,10 +3177,10 @@ network: true
 overview: 'Genesys publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 87 APIs, including Agent Assistants API, Agent Copilot API, Agent UI API, and 84 more. Tagged areas include Company, Software, Contact Center, Customer Experience, and CCaaS.
 
 
-  The Genesys catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Genesys catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Genesys'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 34 more developer resources.'
+  Genesys'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 43 more developer resources.'
 plans:
 - name: Genesys Plans Pricing
   plan_count: 4
@@ -2615,7 +3188,7 @@ plans:
 - name: Genesys Price Estimates
   plan_count: 0
   slug: genesys-price-estimates
-random_paper: 12
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 114
@@ -2635,15 +3208,15 @@ scopes:
   slug: genesys-scopes
   summary_line: 135 scopes · implicit
 score:
-  band: strong
-  composite: 65.7
+  band: exemplar
+  composite: 70.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.82
+      contribution: 3.57
       facet: regulatory
       mean: 20.4
-      score: 39.2
+      score: 44.2
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -2651,23 +3224,23 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 57.5
+    base: 60.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.72
+    uncapped: 69.97
   coverage:
-    artifact_dirs: 42
-    catalog_earned: 56.5
+    artifact_dirs: 48
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.3
   facets:
     access_clarity: 97.9
-    contract_governance: 31.8
-    contract_quality: 57.1
-    developer_ergonomics: 33.9
-    discoverability: 71.7
+    contract_governance: 35.6
+    contract_quality: 70.5
+    developer_ergonomics: 30.7
+    discoverability: 75.0
     operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -2684,7 +3257,7 @@ score:
       marker_coverage: 0.0
       total: 87
     mcp: third-party
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     jurisdictions:
@@ -2698,9 +3271,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 39.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 44.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -2715,17 +3288,21 @@ security:
   name: Genesys Domain Security
   slug: genesys-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: Genesys Vulnerability Disclosure
+  slug: genesys-vulnerability-disclosure
+  summary_line: security.txt · contact published
 - kind: trust-center
   name: Genesys Trust Center
   slug: genesys-trust-center
   summary_line: SOC 1 Type 2, SOC 2 Type 2, ISO 27001:2022, ISO 27017:2015, ISO 27018:2019, ISO 42001:2023, PCI DSS, HIPAA, HITRUST, FedRAMP, GDPR, CCPA, LGPD, HDS
 skill_count: 3
 skills:
-- name: Inspect routing queues and members
+- name: inspect-routing-queues-and-members
   slug: genesys-manage-routing-queues
-- name: Query conversation analytics
+- name: query-conversation-analytics
   slug: genesys-query-conversation-analytics
-- name: Subscribe to real-time notifications
+- name: subscribe-to-real-time-notifications
   slug: genesys-subscribe-notifications
 slug: genesys
 tags:

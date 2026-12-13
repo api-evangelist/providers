@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Two Model Context Protocol servers exposed from the Tune Therapeutics corporate WordPress site via the WordPress MCP Adapter plugin, backed by the WordPress Abilities API. Both endpoints are live and '
@@ -145,7 +147,7 @@ overview: 'Tune Therapeutics is listed with 1 API on the [APIs.io](https://apis.
 
 
   Tune Therapeutics'' developer surface includes engineering blog, support, authentication, and 14 more developer resources.'
-random_paper: 18
+random_paper: 22
 scopes:
 - name: Tune Therapeutics Scopes
   scope_count: 1
@@ -162,9 +164,9 @@ score:
       mean: 12.1
       score: 28.1
       weight: 0.15
-    base: 19.44
+    base: 19.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.84
+    uncapped: 21.76
   coverage:
     artifact_dirs: 16
     catalog_earned: 37.0
@@ -177,7 +179,7 @@ score:
     access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 75.0
     operational_transparency: 0.0
   jurisdiction:
@@ -197,8 +199,8 @@ score:
     regime: Health
     regime_id: health
     score: 28.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

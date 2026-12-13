@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 64.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 18
 apis:
 - description: Hosted, remote Model Context Protocol server exposing the Feedly Real-Time Threat Graph to AI agents. Feedly documents 16 tools covering threat actors, malware, vulnerabilities, TTPs, IoCs and cyberat
@@ -736,6 +738,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/feedly-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/feedly/skills
 created: '2026-08-12'
 description: Feedly is a content aggregation and threat intelligence platform that reads millions of open sources and turns them into structured, machine-readable intelligence. Its consumer product is a feed reader built on RSS/Atom; its commercial product, Feedly Threat Intelligence, applies a family of AI models ("Leo") to build a Real-Time Threat Graph covering threat actors, malware families, CVEs, indicators of compromise, MITRE ATT&CK techniques, and cyberattacks. The Feedly API is a REST API over api.feedly.com/v3 that exposes those objects to security teams for SOAR/SIEM automation — collecting articles from AI Feeds, Folders and Boards, searching and asking questions of the corpus with LLMs, pulling CVE/malware/threat-actor insight cards and their relationships, exporting IoCs with context, and registering webhooks for saved-article and annotation events. Feedly also operates a hosted, OAuth-protected Model Context Protocol server over its Threat Graph, and publishes an open-source
   library of CTI Agent Skills and prompts for Claude.
@@ -763,12 +769,12 @@ overview: 'Feedly publishes 18 API contracts, indexed on the [APIs.io](https://a
   The Feedly catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Feedly''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 52 more developer resources.'
+  Feedly''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 53 more developer resources.'
 plans:
 - name: Feedly Plans Pricing
   plan_count: 2
   slug: feedly-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 1
   name: Feedly Rate Limits
@@ -788,7 +794,7 @@ rules:
   slug: feedly-rules
 score:
   band: strong
-  composite: 66.3
+  composite: 66.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -803,9 +809,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 62.99
+    base: 62.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.33
+    uncapped: 66.01
   coverage:
     artifact_dirs: 37
     catalog_earned: 60.5
@@ -813,12 +819,12 @@ score:
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
     contract_quality: 60.0
-    developer_ergonomics: 71.4
+    developer_ergonomics: 69.8
     discoverability: 90.0
     operational_transparency: 69.0
   jurisdiction:
@@ -842,8 +848,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

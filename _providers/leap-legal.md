@@ -1,27 +1,28 @@
 ---
 access_model:
-  confidence: low
-  gated: partner
+  confidence: medium
+  gated: none
   gated_source:
-  - apis
-  label: Freemium
-  onboarding: unknown
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
   - security
-  - '{''url'': ''https://leap.us'', ''status'': 301, ''note'': ''declared website redirects to https://www.leaplegalsoftware.com/us/ — a different registrable domain (leap.us -> leaplegalsoftware.com), possible rename or acquisition (probed 2026-09-03, roadmap#169)''}'
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,17 +37,18 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
-api_count: 5
+  score: 15.1
+  scored_at: '2026-12-12'
+api_count: 6
 apis:
 - description: Modeled matter and contact/client management surface that third-party Marketplace apps integrate against - matters (number, title, practice area, status, responsible attorney), contacts/clients (indiv
   name: LEAP Matters & Contacts API
@@ -68,8 +70,69 @@ apis:
   name: LEAP Calendar API
   provenance: modeled
   slug: leap-calendar-api
-artifact_total: 7
+- description: LEAP Legal Software API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-10); not the provider's own document.
+  name: LEAP Legal Software API
+  slug: leap-legal-api
+artifact_total: 13
 common:
+- group: design
+  href: https://artifacts.apis.io/leap-legal/rules/leap-legal-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/leap-legal-rules.yml
+- group: design
+  href: https://artifacts.apis.io/leap-legal/json-ld/leap-legal-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/leap-legal-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/leap-legal/vocabulary/leap-legal-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/leap-legal-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/leap-legal/data-model/leap-legal-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/leap-legal-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/leap-legal/authentication/leap-legal-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/leap-legal-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/leap-legal/conformance/leap-legal-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/leap-legal-conformance.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.leaplegalsoftware.com/
+- group: auth
+  href: https://artifacts.apis.io/leap-legal/security/leap-legal-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/leap-legal-trust-center.yml
+- group: agent
+  href: https://artifacts.apis.io/leap-legal/well-known/leap-legal-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/leap-legal-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/leap-legal/hosts/leap-legal-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/leap-legal-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/leap-legal/vendors/leap-legal-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/leap-legal-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.leap.build/api-reference/Getting-Started
 - group: auth
   href: https://artifacts.apis.io/leap-legal/security/leap-legal-domain-security.yml
   title: ''
@@ -77,12 +140,8 @@ common:
   url: security/leap-legal-domain-security.yml
 - group: company
   title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/leap-legal-software-usa
-- group: company
-  title: ''
   type: Website
-  url: https://leap.us
+  url: https://www.leaplegalsoftware.com/us/
 - group: docs
   title: ''
   type: Documentation
@@ -96,73 +155,121 @@ common:
   title: ''
   type: Blog
   url: https://leaplegalsoftware.com/us/blog/
+coverage:
+  checked: '2026-12-09'
+  detail: API documentation requires partner registration and app review, no public endpoints disclosed.
+  evidence:
+  - status: 200
+    url: https://developer.leap.build/
+  reason: partner-login
+  state: gated
 created: '2026-07-04'
-description: LEAP is cloud-based legal practice management software for law firms, covering matter and contact management, document automation and court forms, time recording, billing, and trust accounting, tightly integrated with Microsoft 365. LEAP operates a LEAP Developer Console and LEAP Marketplace (developer.leap.build / console.leap.build) through which approved third-party developers build REST-based integrations (an "API Reference" is versioned there, e.g. v1.0.4, v1.0.5), but the technical reference - endpoint paths, base URL, and authentication schema - sits behind developer registration and an app review process rather than a public, self-serve API reference. There is no publicly published OpenAPI document, public base URL, or anonymous API key signup. Existing Marketplace integrations (Xero, Zoom, InfoTrack, LawTap, and others) confirm the API surface is real and in production use, but its concrete shape is not publicly disclosed.
+description: LEAP Legal Software provides a cloud‑based, all‑in‑one legal practice management platform that combines case management, document automation, legal accounting, trust accounting, billing, time‑keeping, online payments and AI‑driven insights. Designed for law firms of all sizes, LEAP integrates tightly with Microsoft 365 and offers mobile apps for iOS and Android, as well as a web interface. The platform is hosted on Amazon Web Services, is SOC 2 certified, and supports secure data transmission and storage. While LEAP offers a Developer Console and Marketplace for approved third‑party integrations, the detailed API specifications, base URLs and authentication mechanisms are gated behind partner registration and app review, and no public OpenAPI document is available.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/leap-legal.png
+json_schemas:
+- name: GetApiV3MattersResponse
+  property_count: 2
+  slug: leap-legal-get-api-v3-matters-response
+jsonld:
+- class_count: 1
+  name: Leap Legal Context
+  property_count: 2
+  slug: leap-legal-context
 layout: provider
 modified: '2026-07-04'
-name: LEAP
+name: LEAP Legal Software
 nav: Providers
 network: true
-overview: 'LEAP is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Legal, Legal Tech, Practice Management, Legal Accounting, and Trust Accounting.
+overview: 'LEAP Legal Software is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Legal, Legal Tech, Practice Management, Legal Accounting, and Trust Accounting.
 
 
-  LEAP''s developer surface includes documentation, engineering blog, and 4 more developer resources.'
+  The LEAP Legal Software catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  LEAP Legal Software''s developer surface includes authentication, getting-started guide, documentation, engineering blog, and 13 more developer resources.'
 plans:
-- name: LEAP Plans Pricing
+- name: LEAP Legal Software Plans Pricing
   plan_count: 2
   slug: leap-legal-plans-pricing
-random_paper: 18
+random_paper: 0
+rules:
+- authorship: generated
+  effective_rule_count: 75
+  extends:
+  - spectral:oas
+  name: LEAP Legal Software API Rules
+  rule_count: 34
+  severity_counts:
+    error: 32
+    hint: 0
+    info: 1
+    warn: 1
+  slug: leap-legal-rules
 score:
-  band: minimal
-  composite: 5.3
+  band: emerging
+  composite: 23.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: 0.09
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 15.7
       weight: 0.15
-    base: 7.59
+    base: 22.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 5.33
+    uncapped: 23.0
   coverage:
-    artifact_dirs: 5
-    catalog_earned: 37.0
+    artifact_dirs: 21
+    catalog_earned: 53.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 78.0
+    catalog_gap: 61.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 17.7
   facets:
-    access_clarity: 4.3
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 2.4
+    access_clarity: 10.6
+    contract_governance: 22.0
+    contract_quality: 19.7
+    developer_ergonomics: 25.6
     discoverability: 62.5
-    operational_transparency: 0.0
+    operational_transparency: 14.3
   previous_composite: 5.3
-  provenance: null
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 15.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/leap-legal/leap-legal-2026-07-25T224746.png
 security:
+- kind: authentication
+  name: LEAP Legal Software Authentication
+  slug: leap-legal-authentication
+  summary_line: 2 schemes
 - kind: domain-security
-  name: LEAP Domain Security
+  name: LEAP Legal Software Domain Security
   slug: leap-legal-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: trust-center
+  name: LEAP Legal Software Trust Center
+  slug: leap-legal-trust-center
+  summary_line: trust center published
 slug: leap-legal
 tags:
 - Legal
@@ -171,5 +278,5 @@ tags:
 - Legal Accounting
 - Trust Accounting
 - Document Automation
-website: https://leap.us
+website: https://www.leaplegalsoftware.com/us/
 ---

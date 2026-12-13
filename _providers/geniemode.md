@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://portal.geniemode.com
@@ -643,7 +645,7 @@ plans:
 - name: Geniemode Plans Pricing
   plan_count: 0
   slug: geniemode-plans-pricing
-random_paper: 5
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Geniemode Rate Limits
@@ -678,9 +680,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 26.44
+    base: 26.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.31
+    uncapped: 27.25
   coverage:
     artifact_dirs: 29
     catalog_earned: 41.5
@@ -693,7 +695,7 @@ score:
     access_clarity: 14.9
     contract_governance: 18.2
     contract_quality: 41.9
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 73.2
     operational_transparency: 4.8
   jurisdiction:
@@ -718,8 +720,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

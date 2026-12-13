@@ -13,19 +13,21 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -33,17 +35,18 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    pagination_ratio: paginated
     protected_resource_metadata: verified
-    rate_limit_signal: documented
+    rate_limit_signal: verified
     reversibility_documented: documented
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 18.9
-  scored_at: '2026-11-28'
+  score: 40.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 0
@@ -56,8 +59,63 @@ apis:
 - description: Redditapis provides a hosted REST API for Reddit data, supporting read, search, posting, voting, direct messages and monitoring.
   name: Redditapis API
   slug: redditapis-api
-artifact_total: 11
+- baseURL: https://api.redditapis.com
+  baseurl_source: declared
+  description: Read your account balance, usage, and payment history. Free.
+  name: redditapis-com Account API
+  slug: redditapis-com-account-api
+- baseURL: https://api.redditapis.com
+  baseurl_source: declared
+  description: Log in with a username + password to obtain the session cookies used by write, vote, profile, and DM actions.
+  name: redditapis-com Auth API
+  slug: redditapis-com-auth-api
+- baseURL: https://api.redditapis.com
+  baseurl_source: declared
+  description: Send DMs and read the logged-in account's DM threads and messages.
+  name: redditapis-com Direct Messages API
+  slug: redditapis-com-direct-messages-api
+- baseURL: https://api.redditapis.com
+  baseurl_source: declared
+  description: 'Send a bug, idea or missing-capability report to the RedditAPIs team and read its status later. Built for AI agents: the official MCP server drafts reports locally and sends them only after the user r'
+  name: redditapis-com Feedback API
+  slug: redditapis-com-feedback-api
+- baseURL: https://api.redditapis.com
+  baseurl_source: declared
+  description: Subreddit post listings and full-text search across posts, communities, comments, media, and users.
+  name: redditapis-com Listings & Search API
+  slug: redditapis-com-listings-search-api
+- baseURL: https://api.redditapis.com
+  baseurl_source: declared
+  description: Manage monitors that watch subreddits, or all of Reddit at once, for matching posts and push them to a webhook, plus register/test/delete webhooks and read delivery history. Billed as a flat monthly p
+  name: redditapis-com Monitoring API
+  slug: redditapis-com-monitoring-api
+- baseURL: https://api.redditapis.com
+  baseurl_source: declared
+  description: Single post details and full comment trees.
+  name: redditapis-com Posts API
+  slug: redditapis-com-posts-api
+- baseURL: https://api.redditapis.com
+  baseurl_source: declared
+  description: Update the logged-in account's bio, display name, avatar, and banner.
+  name: redditapis-com Profile API
+  slug: redditapis-com-profile-api
+- baseURL: https://api.redditapis.com
+  baseurl_source: declared
+  description: Public user profiles and recent comments.
+  name: redditapis-com Users API
+  slug: redditapis-com-users-api
+- baseURL: https://api.redditapis.com
+  baseurl_source: declared
+  description: Post comments and cast votes on behalf of a logged-in account.
+  name: redditapis-com Write API
+  slug: redditapis-com-write-api
+artifact_total: 20
 common:
+- group: other
+  href: https://artifacts.apis.io/redditapis-com/capabilities/redditapis-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/redditapis-com-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/redditapis-com/rate-limits/redditapis-com-rate-limits.yml
   title: ''
@@ -180,6 +238,10 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/redditapis-com-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/redditapis/redditapis-skills
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -214,18 +276,18 @@ modified: '2026-10-31'
 name: redditapis-com
 nav: Providers
 network: true
-overview: 'redditapis-com publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Reddit, Pay-per-call, and Artificial Intelligence.
+overview: 'redditapis-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Account API, Auth API, Direct Messages API, and 8 more. Tagged areas include Company, Reddit, Pay-per-call, and Artificial Intelligence.
 
 
   The redditapis-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  redditapis-com''s developer surface includes changelog, authentication, signup flow, getting-started guide, documentation, pricing, engineering blog, and 20 more developer resources.'
+  redditapis-com''s developer surface includes changelog, authentication, signup flow, getting-started guide, documentation, pricing, engineering blog, and 22 more developer resources.'
 plans:
 - name: redditapis-com Plans Pricing
   plan_count: 16
   slug: redditapis-com-plans-pricing
-random_paper: 25
+random_paper: 1
 rate_limits:
 - limit_count: 3
   name: redditapis-com Rate Limits
@@ -243,21 +305,16 @@ rules:
     info: 1
     warn: 3
   slug: redditapis-com-rules
-scopes:
-- name: redditapis-com Scopes
-  scope_count: 0
-  slug: redditapis-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 47.4
+  band: strong
+  composite: 56.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 17.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -265,22 +322,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.42
+    base: 56.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.41
+    uncapped: 56.49
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 40
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.1
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 15.1
-    developer_ergonomics: 58.8
+    contract_quality: 61.7
+    developer_ergonomics: 52.8
     discoverability: 76.8
     operational_transparency: 47.6
   needs_work:
@@ -311,10 +368,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

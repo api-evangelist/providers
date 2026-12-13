@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: near-conformant
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-11-28'
+  score: 32.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -71,46 +73,106 @@ apis:
   baseurl_source: declared
   description: Speech and audio processing
   name: TrueFoundry Audio API
+  phrasing_intents:
+  - id: createSpeech
+    intent: Convert text to speech
+    question: How do I turn a text prompt into spoken audio?
+  - id: createTranscription
+    intent: Transcribe speech to text
+    question: How do I turn an audio file into text?
+  phrasing_ops: 2
   slug: truefoundry-audio-api
 - baseURL: https://gateway.truefoundry.ai/api/llm
   baseurl_source: declared
   description: Batch request processing
   name: TrueFoundry Batches API
+  phrasing_intents:
+  - id: createBatch
+    intent: Submit a batch of async requests
+    question: How do I send a large number of requests to the AI Gateway asynchronously?
+  - id: getBatch
+    intent: Check a batch's status
+    question: Has my batch finished processing?
+  phrasing_ops: 2
   slug: truefoundry-batches-api
 - baseURL: https://gateway.truefoundry.ai/api/llm
   baseurl_source: declared
   description: Text embedding operations
   name: TrueFoundry Embeddings API
+  phrasing_intents:
+  - id: createEmbeddings
+    intent: Generate vector embeddings for text
+    question: How do I turn a search phrase into vector embeddings for semantic similarity?
+  phrasing_ops: 1
   slug: truefoundry-embeddings-api
 - baseURL: https://gateway.truefoundry.ai/api/llm
   baseurl_source: declared
   description: File upload and management
   name: TrueFoundry Files API
+  phrasing_intents:
+  - id: listFiles
+    intent: List uploaded files
+    question: Which files have I uploaded to the AI Gateway?
+  - id: uploadFile
+    intent: Upload a file for the API
+    question: How do I upload a file so I can use it with the API?
+  - id: getFile
+    intent: Get a file's metadata
+    question: What purpose and size does a particular uploaded file have?
+  - id: deleteFile
+    intent: Delete an uploaded file
+    question: How do I remove a file I uploaded?
+  phrasing_ops: 4
   slug: truefoundry-files-api
 - baseURL: https://gateway.truefoundry.ai/api/llm
   baseurl_source: declared
   description: Image generation and manipulation
   name: TrueFoundry Images API
+  phrasing_intents:
+  - id: generateImages
+    intent: Generate images from text prompts
+    question: How do I generate a picture from a text prompt?
+  phrasing_ops: 1
   slug: truefoundry-images-api
 - baseURL: https://gateway.truefoundry.ai/api/llm
   baseurl_source: declared
   description: Available model listing
   name: TrueFoundry Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List models available through the gateway
+    question: Which language models can I call through the TrueFoundry AI Gateway?
+  phrasing_ops: 1
   slug: truefoundry-models-api
 - baseURL: https://gateway.truefoundry.ai/api/llm
   baseurl_source: declared
   description: Content moderation
   name: TrueFoundry Moderations API
+  phrasing_intents:
+  - id: createModeration
+    intent: Moderate text for policy violations
+    question: Does this text violate content policy?
+  phrasing_ops: 1
   slug: truefoundry-moderations-api
 - baseURL: https://gateway.truefoundry.ai/api/llm
   baseurl_source: declared
   description: Reranking for search relevance
   name: TrueFoundry Rerank API
+  phrasing_intents:
+  - id: rerankDocuments
+    intent: Rerank documents by relevance to a query
+    question: How do I rank a list of documents by how relevant they are to a search?
+  phrasing_ops: 1
   slug: truefoundry-rerank-api
 - baseURL: https://gateway.truefoundry.ai
   baseurl_source: declared
   description: Chat completion operations for LLM conversation
   name: TrueFoundry Chat Completions API
+  phrasing_intents:
+  - id: createChatCompletion
+    intent: Generate chat completions across 1000+ models
+    question: How do I send a chat message to a model through TrueFoundry?
+  phrasing_ops: 1
   slug: truefoundry-chat-completions-api
 artifact_total: 67
 collections:
@@ -293,6 +355,34 @@ common:
   title: ''
   type: Support
   url: https://www.truefoundry.com/book-demo
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/truefoundry/tfy-ai-gateway-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/truefoundry/tfy-hermes-agent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/truefoundry/tfy-local-ai-setup
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.truefoundry.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.truefoundry.com/.well-known/skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://truefoundry.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://truefoundry.com/.well-known/skills/index.json
 created: '2026-03-16'
 description: TrueFoundry is a Kubernetes-native enterprise AI platform for deploying and managing agentic AI workloads. It provides an AI Gateway, MCP Gateway, model serving, fine-tuning, and a full MLOps platform that works across on-premises, VPC, hybrid, or public cloud environments.
 examples:
@@ -369,7 +459,7 @@ overview: 'TrueFoundry publishes 1 API contract, indexed on the [APIs.io](https:
   The TrueFoundry catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  TrueFoundry''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, changelog, signup flow, and 21 more developer resources.'
+  TrueFoundry''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, changelog, signup flow, and 28 more developer resources.'
 plans:
 - name: TrueFoundry Plans Pricing
   plan_count: 3
@@ -377,7 +467,7 @@ plans:
 - name: TrueFoundry Price Estimates
   plan_count: 0
   slug: truefoundry-price-estimates
-random_paper: 1
+random_paper: 19
 rate_limits:
 - limit_count: 6
   name: TrueFoundry Rate Limits
@@ -408,7 +498,7 @@ rules:
   slug: truefoundry-rules
 score:
   band: developing
-  composite: 53.2
+  composite: 52.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -423,22 +513,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.81
+    base: 53.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.2
+    uncapped: 52.9
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 77.4
     catalog_earned_first_party: 12.0
     catalog_gap: 37.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 57.4
     contract_governance: 27.3
     contract_quality: 64.0
-    developer_ergonomics: 62.4
+    developer_ergonomics: 60.9
     discoverability: 71.7
     operational_transparency: 26.2
   previous_composite: 53.2
@@ -455,8 +545,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

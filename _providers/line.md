@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.0
-  scored_at: '2026-11-28'
+  score: 46.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 52
   human_in_the_loop: 4
@@ -562,6 +564,10 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/line-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/line/flutter_line_sdk
 created: '2026-05-11'
 description: LINE is a Japan-based messaging platform operated by LY Corporation, with over 200 million monthly active users across Japan, Taiwan, Thailand and Indonesia, offering messaging, payments, news and a broad ecosystem of services. The LINE Developers platform exposes public APIs for building chatbots and Official Accounts (Messaging API), issuing and rotating credentials (Channel Access Token API), reading delivery and audience analytics (Insight API), building marketing audiences (Manage Audience API), running web apps inside the LINE client (LIFF), and social login via LINE Login v2.1 over OAuth 2.0 and OpenID Connect. LINE publishes nine first-party OpenAPI documents covering 111 operations at github.com/line/line-openapi and generates all six official server SDKs from them. Server API calls authenticate with a channel access token presented as an HTTP Bearer credential and scoped to a single LINE channel.
 finops:
@@ -588,12 +594,12 @@ overview: 'LINE publishes 9 API contracts, indexed on the [APIs.io](https://apis
   The LINE catalog on APIs.io includes 1 event-driven AsyncAPI specification and 2 Spectral governance rulesets.
 
 
-  LINE''s developer surface includes authentication, CLI, sandbox, changelog, documentation, API reference, getting-started guide, and 49 more developer resources.'
+  LINE''s developer surface includes authentication, CLI, sandbox, changelog, documentation, API reference, getting-started guide, and 50 more developer resources.'
 plans:
 - name: LINE Plans Pricing
   plan_count: 3
   slug: line-plans-pricing
-random_paper: 8
+random_paper: 4
 rate_limits:
 - limit_count: 10
   name: LINE Rate Limits
@@ -631,7 +637,7 @@ scopes:
   summary_line: 3 scopes · authorization_code
 score:
   band: exemplar
-  composite: 71.4
+  composite: 71.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -646,9 +652,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 68.76
+    base: 68.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.4
+    uncapped: 71.48
   coverage:
     artifact_dirs: 38
     catalog_earned: 75.0
@@ -656,12 +662,12 @@ score:
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 72.3
     contract_governance: 42.4
     contract_quality: 57.3
-    developer_ergonomics: 80.4
+    developer_ergonomics: 80.8
     discoverability: 76.7
     operational_transparency: 85.7
   jurisdiction:
@@ -694,8 +700,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -38,7 +39,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
-    pagination_ratio: false
+    oss_agent_tooling: na
+    pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.4
-  scored_at: '2026-11-28'
+  score: 41.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 708
   human_in_the_loop: 7
@@ -3050,7 +3052,7 @@ apis:
   slug: zoho-apis-api
 - baseURL_template: https://zohoapis.{dc}/crm/{version}
   baseurl_source: spec_template
-  description: The Actions API from Zoho — 36 operation(s) for actions.
+  description: The Actions API from Zoho, for actions.
   name: Zoho Actions API
   phrasing_intents:
   - id: postUnenrolFromCadences
@@ -3079,7 +3081,7 @@ apis:
     question: Has my record merge job finished yet?
   phrasing_ops: 48
   slug: zoho-actions-api
-- description: The Bulk Import API from Zoho — 1 operation(s) for bulk import.
+- description: The Bulk Import API from Zoho, for bulk import.
   name: Zoho Bulk Import API
   phrasing_intents:
   - id: getBulkImportSampleData
@@ -3087,7 +3089,7 @@ apis:
     question: What headers and sample records does a bulk import need for a module?
   phrasing_ops: 1
   slug: zoho-bulk-import-api
-- description: The Business Hour API from Zoho — 3 operation(s) for business hour.
+- description: The Business Hour API from Zoho, for business hour.
   name: Zoho Business Hour API
   phrasing_intents:
   - id: getBusinessHour
@@ -3109,7 +3111,7 @@ apis:
   slug: zoho-business-hour-api
 - baseURL_template: https://zohoapis.{dc}/crm/{version}
   baseurl_source: spec_template
-  description: The Contacts API from Zoho — 4 operation(s) for contacts.
+  description: The Contacts API from Zoho, for contacts.
   name: Zoho Contacts API
   phrasing_intents:
   - id: getContactRoles
@@ -3140,7 +3142,7 @@ apis:
   slug: zoho-contacts-api
 - baseURL_template: https://zohoapis.{dc}/crm/{version}
   baseurl_source: spec_template
-  description: The Deleted API from Zoho — 2 operation(s) for deleted.
+  description: The Deleted API from Zoho, for deleted.
   name: Zoho Deleted API
   phrasing_intents:
   - id: getDeletedRelatedRecord
@@ -3151,7 +3153,7 @@ apis:
     question: How do I see records that were deleted from a module?
   phrasing_ops: 2
   slug: zoho-deleted-api
-- description: The Email Templates API from Zoho — 5 operation(s) for email templates.
+- description: The Email Templates API from Zoho, for email templates.
   name: Zoho Email Templates API
   phrasing_intents:
   - id: getTemplates
@@ -3182,7 +3184,7 @@ apis:
   slug: zoho-email-templates-api
 - baseURL_template: https://zohoapis.{dc}/crm/{version}
   baseurl_source: spec_template
-  description: The Emails API from Zoho — 2 operation(s) for emails.
+  description: The Emails API from Zoho, for emails.
   name: Zoho Emails API
   phrasing_intents:
   - id: downloadEmailAttachments
@@ -3193,7 +3195,7 @@ apis:
     question: How do I download the images embedded inside an email on a record?
   phrasing_ops: 2
   slug: zoho-emails-api
-- description: The Help Center API from Zoho — 3 operation(s) for help center.
+- description: The Help Center API from Zoho, for help center.
   name: Zoho Help Center API
   phrasing_intents:
   - id: createSiteMaps
@@ -3207,7 +3209,7 @@ apis:
     question: What are the details of one help center?
   phrasing_ops: 3
   slug: zoho-help-center-api
-- description: The Holiday List API from Zoho — 2 operation(s) for holiday list.
+- description: The Holiday List API from Zoho, for holiday list.
   name: Zoho Holiday List API
   phrasing_intents:
   - id: getHolidayLists
@@ -3226,7 +3228,7 @@ apis:
   slug: zoho-holiday-list-api
 - baseURL_template: https://zohoapis.{dc}/crm/{version}
   baseurl_source: spec_template
-  description: The Leads API from Zoho — 3 operation(s) for leads.
+  description: The Leads API from Zoho, for leads.
   name: Zoho Leads API
   phrasing_intents:
   - id: convertLead
@@ -3243,7 +3245,7 @@ apis:
     question: Has my scheduled mass lead conversion finished?
   phrasing_ops: 4
   slug: zoho-leads-api
-- description: The recycle bin API from Zoho — 5 operation(s) for recycle bin.
+- description: The recycle bin API from Zoho, for recycle bin.
   name: Zoho recycle bin API
   phrasing_intents:
   - id: restoreEntities
@@ -3265,10 +3267,10 @@ apis:
   slug: zoho-recycle-bin-api
 - baseURL_template: https://zohoapis.{dc}/crm/{version}
   baseurl_source: spec_template
-  description: The Settings API from Zoho — 107 operation(s) for settings.
+  description: The Settings API from Zoho, for settings.
   name: Zoho Settings API
   slug: zoho-settings-api
-- description: The Task Comments API from Zoho — 2 operation(s) for task comments.
+- description: The Task Comments API from Zoho, for task comments.
   name: Zoho Task Comments API
   phrasing_intents:
   - id: getTaskComment
@@ -3285,7 +3287,7 @@ apis:
     question: How do I leave a comment on a task?
   phrasing_ops: 4
   slug: zoho-task-comments-api
-- description: The Template Folders API from Zoho — 2 operation(s) for template folders.
+- description: The Template Folders API from Zoho, for template folders.
   name: Zoho Template Folders API
   phrasing_intents:
   - id: getTemplateFolders
@@ -3305,7 +3307,7 @@ apis:
     question: How do I delete a template folder?
   phrasing_ops: 5
   slug: zoho-template-folders-api
-- description: The Time Tracking API from Zoho — 2 operation(s) for time tracking.
+- description: The Time Tracking API from Zoho, for time tracking.
   name: Zoho Time Tracking API
   phrasing_intents:
   - id: getTimeTrackingSetup
@@ -3322,7 +3324,7 @@ apis:
     question: What changes have been made to time tracking billing preferences?
   phrasing_ops: 4
   slug: zoho-time-tracking-api
-- description: The Validation Rules API from Zoho — 3 operation(s) for validation rules.
+- description: The Validation Rules API from Zoho, for validation rules.
   name: Zoho Validation Rules API
   phrasing_intents:
   - id: getValidationRule
@@ -4099,6 +4101,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/zoho-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zoho/zoho-billing-ai
 created: '2025-02-08'
 description: Zoho is a comprehensive cloud software suite offering 55+ integrated business applications for sales, marketing, customer service, finance, HR, collaboration, and custom solutions, trusted by over 130 million users worldwide.
 features:
@@ -4463,12 +4469,12 @@ overview: 'Zoho publishes 267 API contracts, indexed on the [APIs.io](https://ap
   The Zoho catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Zoho''s developer surface includes signup flow, documentation, authentication, support, getting-started guide, engineering blog, pricing, and 43 more developer resources.'
+  Zoho''s developer surface includes signup flow, documentation, authentication, support, getting-started guide, engineering blog, pricing, and 44 more developer resources.'
 plans:
 - name: Zoho Plans Pricing
   plan_count: 2
   slug: zoho-plans-pricing
-random_paper: 6
+random_paper: 0
 rate_limits:
 - limit_count: 7
   name: Zoho Rate Limits
@@ -4493,7 +4499,7 @@ scopes:
   summary_line: 438 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 69.5
+  composite: 69.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -4508,9 +4514,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 63.64
+    base: 63.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.48
+    uncapped: 69.32
   coverage:
     artifact_dirs: 43
     catalog_earned: 74.8
@@ -4518,20 +4524,20 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: -0.2
   facets:
     access_clarity: 70.2
     contract_governance: 22.0
-    contract_quality: 61.0
-    developer_ergonomics: 80.4
+    contract_quality: 61.9
+    developer_ergonomics: 78.5
     discoverability: 82.1
     operational_transparency: 57.1
-  previous_composite: 67.9
+  previous_composite: 69.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 7.6
+      callable: 36.3
       derived: 0
       marker_coverage: 0.0
       total: 441
@@ -4543,8 +4549,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

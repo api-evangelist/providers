@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: Magic The Gathering Game Information
@@ -70,10 +69,10 @@ name: Magic The Gathering
 nav: Providers
 network: true
 overview: Magic The Gathering is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Public APIs, Gaming, and Card Games.
-random_paper: 5
+random_paper: 1
 score:
   band: minimal
-  composite: 2.9
+  composite: 3.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -82,9 +81,9 @@ score:
       mean: 19.5
       score: 0.0
       weight: 0.15
-    base: 5.83
+    base: 6.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 2.91
+    uncapped: 3.62
   coverage:
     artifact_dirs: 3
     catalog_earned: 22.0
@@ -98,18 +97,17 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 9.5
-    discoverability: 39.3
+    discoverability: 46.4
     operational_transparency: 0.0
-  previous_composite: 2.9
-  provenance: null
+  previous_composite: 3.6
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

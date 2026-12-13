@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,11 +34,12 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,35 +48,78 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 62.4
-  scored_at: '2026-11-28'
+  score: 68.4
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.savee.com/v1
   baseurl_source: declared
   description: The Boards API from Savee — 3 operation(s) for boards.
   name: Savee Boards API
+  phrasing_intents:
+  - id: getV1Boards
+    intent: List my boards
+    question: What boards do I own or collaborate on?
+  - id: getV1BoardsByBoardID
+    intent: Get a board
+    question: How do I look up a board by its short ID?
+  - id: getV1BoardsByBoardIDSaves
+    intent: List saves on a board
+    question: Which saves are on a particular board?
+  phrasing_ops: 3
   slug: savee-boards-api
 - baseURL: https://api.savee.com/v1
   baseurl_source: declared
   description: 'The Saves API from Savee — 4 operation(s) for saves: the user''s own saves, the home feed, a board''s saves, and single-save lookup by id or short_id.'
   name: Savee Saves API
+  phrasing_intents:
+  - id: getV1Saves
+    intent: List my saves
+    question: What have I saved on Savee?
+  - id: getV1SavesBySaveID
+    intent: Get one save
+    question: How do I look up a single save by its short ID?
+  - id: getV1Feed
+    intent: List my home feed
+    question: Who is on my home feed, and what have they saved?
+  - id: getV1BoardsByBoardIDSaves
+    intent: List saves on a board
+    question: What saves are on a board I follow?
+  phrasing_ops: 4
   slug: savee-saves-api
 - baseURL: https://api.savee.com/v1
   baseurl_source: declared
   description: The Search API from Savee — 1 operation(s) for search.
   name: Savee Search API
+  phrasing_intents:
+  - id: getV1Search
+    intent: Search Savee's public library
+    question: How do I search Savee's public library for a keyword?
+  phrasing_ops: 1
   slug: savee-search-api
 - baseURL: https://api.savee.com/v1
   baseurl_source: declared
   conformant_ops: 1
   description: The System API from Savee — 2 operation(s) for system.
   name: Savee System API
+  phrasing_intents:
+  - id: getV1Ping
+    intent: Check the API is up
+    question: Is the Savee API currently reachable?
+  - id: getV1OpenapiJson
+    intent: Get the API's OpenAPI spec
+    question: Where is the machine-readable OpenAPI description of this API?
+  phrasing_ops: 2
   slug: savee-system-api
 - baseURL: https://api.savee.com/v1
   baseurl_source: declared
   description: The User API from Savee — 1 operation(s) for user.
   name: Savee User API
+  phrasing_intents:
+  - id: getV1Me
+    intent: Get the authenticated user
+    question: Who am I logged in as on Savee?
+  phrasing_ops: 1
   slug: savee-user-api
 artifact_total: 15
 common:
@@ -250,6 +295,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/savee-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/saveeit/skills
 created: '2026-08-26'
 description: 'Savee is a curated visual-inspiration platform for designers. Its public surface is programmatic two ways: a read-only REST API — an OpenAPI 3.1 contract of 10 GET operations and 12 schemas served live from api.savee.com/v1/openapi.json, authenticated with a personal access token or OAuth 2.1 — and an official hosted MCP server at mcp.savee.com/mcp with twelve tools (eight read, four opt-in write) behind spec-conformant OAuth 2.1 with PKCE. Both require an active Savee subscription.'
 finops:
@@ -276,12 +325,12 @@ overview: 'Savee publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Savee catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Savee''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, support, and 30 more developer resources.'
+  Savee''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, support, and 31 more developer resources.'
 plans:
 - name: Savee Plans Pricing
   plan_count: 4
   slug: savee-plans-pricing
-random_paper: 12
+random_paper: 0
 rate_limits:
 - limit_count: 10
   name: Savee Rate Limits
@@ -306,7 +355,7 @@ scopes:
   summary_line: 6 scopes · authorizationCode
 score:
   band: strong
-  composite: 64.6
+  composite: 64.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -315,22 +364,22 @@ score:
       mean: 15.1
       score: 37.3
       weight: 0.15
-    base: 61.3
+    base: 61.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.63
+    uncapped: 64.33
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 76.6
     contract_governance: 31.8
     contract_quality: 64.9
-    developer_ergonomics: 64.3
+    developer_ergonomics: 62.8
     discoverability: 75.0
     operational_transparency: 42.9
   previous_composite: 64.6
@@ -349,8 +398,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

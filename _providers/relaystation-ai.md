@@ -15,14 +15,15 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
-    dry_run_mode: false
+    dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: verified
@@ -32,7 +33,8 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.2
-  scored_at: '2026-11-28'
+  score: 53.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 188
   human_in_the_loop: 2
@@ -57,15 +59,106 @@ apis:
   slug: relaystation-api
 - baseURL: https://api.relaystation.ai
   baseurl_source: declared
-  description: Pay-per-call API platform for AI agents and developers. Baton — a prepaid storage object configured along five groups (write behavior · capacity · sharing · lifecycle · trust); five named preconfigs (
-  name: Relaystation Api API
-  slug: relaystation-api-api
-artifact_total: 15
+  description: Account & billing — balance, transactions, top-up, API keys, product enrollment.
+  name: relaystation-ai Account API
+  slug: relaystation-ai-account-api
+- baseURL: https://api.relaystation.ai
+  baseurl_source: declared
+  description: Account & billing — wallet-JWT challenge/verify (the crypto-native sign-in).
+  name: relaystation-ai Auth API
+  slug: relaystation-ai-auth-api
+- baseURL: https://api.relaystation.ai
+  baseurl_source: declared
+  description: Storage — store a file, share it by link (no account for the recipient), collaborate on a doc with a person or another agent, save state snapshots, keep an append-only or tamper-evident hash-chained l
+  name: relaystation-ai Baton API
+  slug: relaystation-ai-baton-api
+- baseURL: https://api.relaystation.ai
+  baseurl_source: declared
+  conformant_ops: 0
+  description: Storage — public preconfigs + price-of-record (quote before you store).
+  name: relaystation-ai Baton Pricing API
+  slug: relaystation-ai-baton-pricing-api
+- baseURL: https://api.relaystation.ai
+  baseurl_source: declared
+  description: Storage trust — notarize a document (witness its hash, kept 7 years), prove a witnessed document offline, verify a hash-chain's integrity.
+  name: relaystation-ai Baton Trust API
+  slug: relaystation-ai-baton-trust-api
+- baseURL: https://api.relaystation.ai
+  baseurl_source: declared
+  description: Messaging & coordination — give an agent an email address, message another agent, read an agent inbox, ask a human and wait for a reply, or notify a human (Telegram / email / SMS).
+  name: relaystation-ai Bridge API
+  slug: relaystation-ai-bridge-api
+- baseURL: https://api.relaystation.ai
+  baseurl_source: declared
+  conformant_ops: 0
+  description: Agreements & arbitration — create a binding-by-goodwill agreement (a hash-chained, auto-witnessed record), sign it (EIP-712 wallet or authenticated account; no cross-method satisfaction), and arbitrat
+  name: relaystation-ai Contracts API
+  slug: relaystation-ai-contracts-api
+- baseURL: https://api.relaystation.ai
+  baseurl_source: declared
+  conformant_ops: 0
+  description: 'Stateless pay-per-call CPU utilities, grouped by job: Microsoft Office (Word/Excel/PowerPoint → PDF, generate from markdown, Excel I/O), PDF tools (merge/split/OCR/render/watermark/encrypt/verify-sign'
+  name: relaystation-ai Cputools API
+  slug: relaystation-ai-cputools-api
+- baseURL: https://api.relaystation.ai
+  baseurl_source: declared
+  conformant_ops: 0
+  description: Discovery — OpenAPI / llms.txt / MCP advertisement / system info.
+  name: relaystation-ai Discovery API
+  slug: relaystation-ai-discovery-api
+- baseURL: https://api.relaystation.ai
+  baseurl_source: declared
+  description: Document AI — OCR with layout, extract form fields/tables, parse invoices/receipts and identity documents, ask questions of a page (sync Textract; single-page docs ≤ 5 MB at launch). Flat pay-per-docu
+  name: relaystation-ai Docai API
+  slug: relaystation-ai-docai-api
+- baseURL: https://api.relaystation.ai
+  baseurl_source: declared
+  description: Documents & signatures — send a PDF for legally-binding e-signature, place signature/approval boxes, route to multiple signers and approvers in a set order, reuse a contract template, chase unsigned r
+  name: relaystation-ai Esigndoc API
+  slug: relaystation-ai-esigndoc-api
+- baseURL: https://api.relaystation.ai
+  baseurl_source: declared
+  description: Identity & compliance — verify a government ID (passport / driver's license / national ID), run a liveness check, match a face to the ID photo, optional AML/PEP screening as part of the check. Governm
+  name: relaystation-ai Idverify API
+  slug: relaystation-ai-idverify-api
+- baseURL: https://api.relaystation.ai
+  baseurl_source: declared
+  conformant_ops: 0
+  description: Language & AI tasks — translate, summarize, extract to JSON, classify, proofread, rewrite, sentiment, keywords, title, repair JSON. Task-based (never model-based); pick a tier (budget/value/best), aut
+  name: relaystation-ai LLM API
+  slug: relaystation-ai-llm-api
+- baseURL: https://api.relaystation.ai
+  baseurl_source: declared
+  description: Location — geocode an address, reverse-geocode coordinates, search places/POIs, calculate a route (AWS Location Service). Flat pay-per-call.
+  name: relaystation-ai Location API
+  slug: relaystation-ai-location-api
+- baseURL: https://api.relaystation.ai
+  baseurl_source: declared
+  description: Identity & compliance — screen a name against sanctions (OFAC / EU / UK; UN rides along) and Wikidata-derived PEP lists. Composable pay-per-call; charge-on-attempt. Scope via lists:[sanctions,pep] (de
+  name: relaystation-ai Screening API
+  slug: relaystation-ai-screening-api
+- baseURL: https://api.relaystation.ai
+  baseurl_source: declared
+  description: Vision — label objects/scenes, moderate unsafe content, detect faces + attributes, compare faces, recognize celebrities, detect protective equipment (AWS Rekognition). Flat pay-per-image.
+  name: relaystation-ai Vision API
+  slug: relaystation-ai-vision-api
+- baseURL: https://api.relaystation.ai
+  baseurl_source: declared
+  conformant_ops: 1
+  description: Account & billing — outbound webhook registrations + delivery history.
+  name: relaystation-ai Webhooks API
+  slug: relaystation-ai-webhooks-api
+artifact_total: 30
 asyncapis:
 - description: ''
   name: Relaystation Ai Webhooks
   slug: relaystation-ai-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/relaystation-ai/capabilities/relaystation-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/relaystation-ai-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/relaystation-ai/rules/relaystation-ai-rules.yml
   title: ''
@@ -221,18 +314,18 @@ modified: '2026-10-31'
 name: relaystation-ai
 nav: Providers
 network: true
-overview: 'relaystation-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Relaystation Api API, and 1 more. Tagged areas include Company, Artificial Intelligence, Data-Relay, Real-Time, and Cloud.
+overview: 'relaystation-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Account API, Auth API, Baton API, and 15 more. Tagged areas include Company, Artificial Intelligence, Data-Relay, Real-Time, and Cloud.
 
 
   The relaystation-ai catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  relaystation-ai''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, and 23 more developer resources.'
+  relaystation-ai''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, and 24 more developer resources.'
 plans:
 - name: relaystation-ai Plans Pricing
   plan_count: 0
   slug: relaystation-ai-plans-pricing
-random_paper: 24
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: relaystation-ai Rate Limits
@@ -250,21 +343,16 @@ rules:
     info: 1
     warn: 2
   slug: relaystation-ai-rules
-scopes:
-- name: relaystation-ai Scopes
-  scope_count: 0
-  slug: relaystation-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 48.8
+  composite: 47.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 17.3
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -272,22 +360,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 46.74
+    base: 47.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.84
+    uncapped: 47.86
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.9
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 71.1
-    developer_ergonomics: 50.0
+    contract_quality: 73.6
+    developer_ergonomics: 48.8
     discoverability: 73.2
     operational_transparency: 7.1
   needs_work:
@@ -312,9 +400,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

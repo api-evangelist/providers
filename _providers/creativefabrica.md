@@ -22,10 +22,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -40,6 +41,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -84,6 +86,11 @@ apis:
   slug: creativefabrica-voices-api
 artifact_total: 27
 common:
+- group: other
+  href: https://artifacts.apis.io/creativefabrica/capabilities/creativefabrica-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/creativefabrica-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/creativefabrica/agentic-access/creativefabrica-agentic-access.yml
   title: ''
@@ -246,6 +253,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/creativefabrica-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/creativefabrica/CF-Second-Brain
 created: '2026-10-11'
 description: Creative Fabrica is an Amsterdam-based digital marketplace and subscription service for crafters, designers and makers, offering more than 12 million commercial-use creative assets — fonts, graphics, illustrations, SVGs, embroidery designs, print-on-demand (POD) templates, 3D-printing files, laser-cutting files, paper-craft downloads and KDP interiors — plus an online design tool (Studio), AI generation tools, classes and bundles. The company operates the Creative Fabrica store, the Open Store marketplace for independent designers, the Studio web app and the The Artistry editorial blog. Chamber of Commerce 70114412 (NL), VAT NL858147877B01, contact hi@creativefabrica.com.
 finops:
@@ -299,12 +310,12 @@ overview: 'Creative Fabrica publishes 1 API contract, indexed on the [APIs.io](h
   The Creative Fabrica catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Creative Fabrica''s developer surface includes sandbox, authentication, engineering blog, pricing, and 30 more developer resources.'
+  Creative Fabrica''s developer surface includes sandbox, authentication, engineering blog, pricing, and 32 more developer resources.'
 plans:
 - name: Creative Fabrica Plans Pricing
   plan_count: 3
   slug: creativefabrica-plans-pricing
-random_paper: 3
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Creative Fabrica Rate Limits
@@ -329,7 +340,7 @@ scopes:
   summary_line: 4 scopes
 score:
   band: developing
-  composite: 53.3
+  composite: 53.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -344,22 +355,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.0
+    base: 51.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.29
+    uncapped: 53.09
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
     contract_quality: 74.1
-    developer_ergonomics: 44.6
+    developer_ergonomics: 43.6
     discoverability: 68.3
     operational_transparency: 4.8
   jurisdiction:
@@ -387,8 +398,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

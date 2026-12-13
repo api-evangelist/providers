@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
+  label: Freemium · Open access
+  onboarding: open
   pricing: freemium
-  public: false
+  public: true
   source:
   - plans
   - authentication
@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -32,21 +33,22 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 46.7
-  scored_at: '2026-11-28'
+  score: 55.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -54,7 +56,7 @@ agentic_access:
   operation_count: 31
   slug: have-i-been-pwned-agentic-access
   summary_line: 31 operations · 6 acting
-api_count: 3
+api_count: 4
 apis:
 - description: REST API for searching breached accounts, pastes, breach metadata, domain breach data, and stealer log entries. Authentication requires an hibp-api-key header (32-character key) along with a descripti
   name: Have I Been Pwned API v3
@@ -65,44 +67,10 @@ apis:
 - baseURL: https://haveibeenpwned.com/api/v3
   baseurl_source: declared
   conformant_ops: 1
-  description: The Breach API from Have I Been Pwned — 1 operation(s) for breach.
-  name: Have I Been Pwned Breach API
-  phrasing_intents:
-  - id: getBreachByName
-    intent: Look up a data breach
-    question: Which data breach exposed my email address?
-  phrasing_ops: 1
-  slug: have-i-been-pwned-breach-api
-- baseURL: https://haveibeenpwned.com/api/v3
-  baseurl_source: declared
-  description: The Breachedaccount API from Have I Been Pwned — 2 operation(s) for breachedaccount.
-  name: Have I Been Pwned Breachedaccount API
-  phrasing_intents:
-  - id: getBreachedaccountByAccount
-    intent: Check whether an account was in a breach
-    question: Has my email address been in any data breaches?
-  - id: getBreachedaccountRangeByPrefix
-    intent: Search breached accounts by hash prefix
-    question: How do I check an email address against breached accounts without sending it?
-  phrasing_ops: 2
-  slug: have-i-been-pwned-breachedaccount-api
-- baseURL: https://haveibeenpwned.com/api/v3
-  baseurl_source: declared
-  description: The Breacheddomain API from Have I Been Pwned — 1 operation(s) for breacheddomain.
-  name: Have I Been Pwned Breacheddomain API
-  phrasing_intents:
-  - id: getBreacheddomainByDomain
-    intent: List breached email addresses for a domain
-    question: Which email addresses on my domain have been exposed in data breaches?
-  phrasing_ops: 1
-  slug: have-i-been-pwned-breacheddomain-api
-- baseURL: https://haveibeenpwned.com/api/v3
-  baseurl_source: declared
-  conformant_ops: 1
   description: The Breaches API from Have I Been Pwned — 1 operation(s) for breaches.
   name: Have I Been Pwned Breaches API
   phrasing_intents:
-  - id: getBreaches
+  - id: listBreaches
     intent: List all data breaches
     question: What data breaches have been recorded?
   - id: getBreachByName
@@ -113,93 +81,6 @@ apis:
     question: Which breach was added most recently?
   phrasing_ops: 3
   slug: have-i-been-pwned-breaches-api
-- baseURL: https://haveibeenpwned.com/api/v3
-  baseurl_source: declared
-  description: The Domainverification API from Have I Been Pwned — 3 operation(s) for domainverification.
-  name: Have I Been Pwned Domainverification API
-  phrasing_intents:
-  - id: postDomainverificationGeneratednstoken
-    intent: Generate a DNS TXT token for domain verification
-    question: How do I get the TXT record value to prove I own a domain?
-  - id: postDomainverificationVerifydnstoken
-    intent: Verify a domain's DNS TXT token
-    question: How do I confirm a domain is mine by checking its TXT record?
-  - id: postDomainverificationSendemail
-    intent: Send a domain verification email
-    question: Can I send a verification email to an admin alias on my domain?
-  phrasing_ops: 3
-  slug: have-i-been-pwned-domainverification-api
-- baseURL: https://haveibeenpwned.com/api/v3
-  baseurl_source: declared
-  conformant_ops: 1
-  description: The Latestbreach API from Have I Been Pwned — 1 operation(s) for latestbreach.
-  name: Have I Been Pwned Latestbreach API
-  phrasing_intents:
-  - id: getLatestbreach
-    intent: Get the most recently added data breach
-    question: What is the most recent data breach added to Have I Been Pwned?
-  phrasing_ops: 1
-  slug: have-i-been-pwned-latestbreach-api
-- baseURL: https://haveibeenpwned.com/api/v3
-  baseurl_source: declared
-  description: The Pasteaccount API from Have I Been Pwned — 1 operation(s) for pasteaccount.
-  name: Have I Been Pwned Pasteaccount API
-  phrasing_intents:
-  - id: getPasteaccountByAccount
-    intent: Find pastes of an email address
-    question: Has my email address been posted in a paste?
-  phrasing_ops: 1
-  slug: have-i-been-pwned-pasteaccount-api
-- baseURL: https://haveibeenpwned.com/api/v3
-  baseurl_source: declared
-  description: The Range API from Have I Been Pwned — 1 operation(s) for range.
-  name: Have I Been Pwned Range API
-  phrasing_intents:
-  - id: getRangeByPrefix
-    intent: Search pwned password suffixes by prefix
-    question: How do I check whether a password hash has been pwned using k-anonymity?
-  phrasing_ops: 1
-  slug: have-i-been-pwned-range-api
-- baseURL: https://haveibeenpwned.com/api/v3
-  baseurl_source: declared
-  description: The Stealerlogsbyemail API from Have I Been Pwned — 1 operation(s) for stealerlogsbyemail.
-  name: Have I Been Pwned Stealerlogsbyemail API
-  phrasing_intents:
-  - id: getStealerlogsbyemailByEmail
-    intent: Find info-stealer log domains for an email
-    question: Which stolen credential log domains contain a given email address?
-  phrasing_ops: 1
-  slug: have-i-been-pwned-stealerlogsbyemail-api
-- baseURL: https://haveibeenpwned.com/api/v3
-  baseurl_source: declared
-  description: The Stealerlogsbyemaildomain API from Have I Been Pwned — 1 operation(s) for stealerlogsbyemaildomain.
-  name: Have I Been Pwned Stealerlogsbyemaildomain API
-  phrasing_intents:
-  - id: getStealerlogsbyemaildomainByDomain
-    intent: Find email aliases stolen from a domain
-    question: Which websites have credentials stolen from my company's email domain?
-  phrasing_ops: 1
-  slug: have-i-been-pwned-stealerlogsbyemaildomain-api
-- baseURL: https://haveibeenpwned.com/api/v3
-  baseurl_source: declared
-  description: The Stealerlogsbywebsitedomain API from Have I Been Pwned — 1 operation(s) for stealerlogsbywebsitedomain.
-  name: Have I Been Pwned Stealerlogsbywebsitedomain API
-  phrasing_intents:
-  - id: getStealerlogsbywebsitedomainByDomain
-    intent: List stolen emails for a website domain
-    question: Which websites have stolen credentials from a particular domain?
-  phrasing_ops: 1
-  slug: have-i-been-pwned-stealerlogsbywebsitedomain-api
-- baseURL: https://haveibeenpwned.com/api/v3
-  baseurl_source: declared
-  description: The Subscribeddomains API from Have I Been Pwned — 1 operation(s) for subscribeddomains.
-  name: Have I Been Pwned Subscribeddomains API
-  phrasing_intents:
-  - id: getSubscribeddomains
-    intent: List domains on my subscription
-    question: Which domains are on my Have I Been Pwned subscription?
-  phrasing_ops: 1
-  slug: have-i-been-pwned-subscribeddomains-api
 - baseURL: https://haveibeenpwned.com/api/v3
   baseurl_source: declared
   description: The Subscription API from Have I Been Pwned — 1 operation(s) for subscription.
@@ -261,7 +142,7 @@ apis:
   description: Lookup pastes referencing an email address.
   name: Have I Been Pwned Pastes API
   phrasing_intents:
-  - id: getPastesForAccount
+  - id: getAccountPastes
     intent: Find pastes that reference an email
     question: Has my email address appeared in any pastes?
   phrasing_ops: 1
@@ -292,7 +173,158 @@ apis:
     question: What aliases exist for my email domain?
   phrasing_ops: 3
   slug: have-i-been-pwned-stealer-logs-api
-artifact_total: 110
+- baseURL: https://haveibeenpwned.com/api/v3
+  baseurl_source: declared
+  description: Search an account directly or use an email hash prefix. Start with a known test account before integrating real addresses.
+  name: Have I Been Pwned Account breaches API
+  slug: have-i-been-pwned-account-breaches-api
+- baseURL: https://haveibeenpwned.com/api/v3
+  baseurl_source: declared
+  description: Public breach metadata and data classes. No API key is required.
+  name: Have I Been Pwned Breach catalogue API
+  slug: have-i-been-pwned-breach-catalogue-api
+- baseURL: https://haveibeenpwned.com/api/v3
+  baseurl_source: declared
+  description: Search and list domains verified for your subscription, or remove a domain from your account.
+  name: Have I Been Pwned Domain searches API
+  slug: have-i-been-pwned-domain-searches-api
+- baseURL: https://haveibeenpwned.com/api/v3
+  baseurl_source: declared
+  description: Verify domain ownership with a DNS TXT record, a home page meta tag or an approval email before searching.
+  name: Have I Been Pwned Domain verification API
+  slug: have-i-been-pwned-domain-verification-api
+- baseURL: https://haveibeenpwned.com/api/v3
+  baseurl_source: declared
+  description: Check password exposure using a hash prefix. Never send the password or its complete hash.
+  name: Have I Been Pwned Pwned Passwords API
+  slug: have-i-been-pwned-pwned-passwords-api
+- baseURL: https://haveibeenpwned.com/api/v3
+  baseurl_source: declared
+  description: Inspect the capabilities and limits of your current subscription.
+  name: Have I Been Pwned Subscription status API
+  slug: have-i-been-pwned-subscription-status-api
+- baseURL: https://haveibeenpwned.com/api/v3
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The Breach API from Have I Been Pwned, for breach.
+  name: Have I Been Pwned Breach API
+  phrasing_intents:
+  - id: getBreachByName
+    intent: Look up a data breach
+    question: Which data breach exposed my email address?
+  phrasing_ops: 1
+  slug: have-i-been-pwned-breach-api
+- baseURL: https://haveibeenpwned.com/api/v3
+  baseurl_source: declared
+  description: The Breachedaccount API from Have I Been Pwned, for breachedaccount.
+  name: Have I Been Pwned Breachedaccount API
+  phrasing_intents:
+  - id: getBreachedaccountByAccount
+    intent: Check whether an account was in a breach
+    question: Has my email address been in any data breaches?
+  - id: getBreachedaccountRangeByPrefix
+    intent: Search breached accounts by hash prefix
+    question: How do I check an email address against breached accounts without sending it?
+  phrasing_ops: 2
+  slug: have-i-been-pwned-breachedaccount-api
+- baseURL: https://haveibeenpwned.com/api/v3
+  baseurl_source: declared
+  description: The Breacheddomain API from Have I Been Pwned, for breacheddomain.
+  name: Have I Been Pwned Breacheddomain API
+  phrasing_intents:
+  - id: getBreacheddomainByDomain
+    intent: List breached email addresses for a domain
+    question: Which email addresses on my domain have been exposed in data breaches?
+  phrasing_ops: 1
+  slug: have-i-been-pwned-breacheddomain-api
+- baseURL: https://haveibeenpwned.com/api/v3
+  baseurl_source: declared
+  description: The Domainverification API from Have I Been Pwned, for domainverification.
+  name: Have I Been Pwned Domainverification API
+  phrasing_intents:
+  - id: postDomainverificationGeneratednstoken
+    intent: Generate a DNS TXT token for domain verification
+    question: How do I get the TXT record value to prove I own a domain?
+  - id: postDomainverificationVerifydnstoken
+    intent: Verify a domain's DNS TXT token
+    question: How do I confirm a domain is mine by checking its TXT record?
+  - id: postDomainverificationSendemail
+    intent: Send a domain verification email
+    question: Can I send a verification email to an admin alias on my domain?
+  phrasing_ops: 3
+  slug: have-i-been-pwned-domainverification-api
+- baseURL: https://haveibeenpwned.com/api/v3
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The Latestbreach API from Have I Been Pwned, for latestbreach.
+  name: Have I Been Pwned Latestbreach API
+  phrasing_intents:
+  - id: getLatestbreach
+    intent: Get the most recently added data breach
+    question: What is the most recent data breach added to Have I Been Pwned?
+  phrasing_ops: 1
+  slug: have-i-been-pwned-latestbreach-api
+- baseURL: https://haveibeenpwned.com/api/v3
+  baseurl_source: declared
+  description: The Pasteaccount API from Have I Been Pwned, for pasteaccount.
+  name: Have I Been Pwned Pasteaccount API
+  phrasing_intents:
+  - id: getPasteaccountByAccount
+    intent: Find pastes of an email address
+    question: Has my email address been posted in a paste?
+  phrasing_ops: 1
+  slug: have-i-been-pwned-pasteaccount-api
+- baseURL: https://haveibeenpwned.com/api/v3
+  baseurl_source: declared
+  description: The Range API from Have I Been Pwned, for range.
+  name: Have I Been Pwned Range API
+  phrasing_intents:
+  - id: getRangeByPrefix
+    intent: Search pwned password suffixes by prefix
+    question: How do I check whether a password hash has been pwned using k-anonymity?
+  phrasing_ops: 1
+  slug: have-i-been-pwned-range-api
+- baseURL: https://haveibeenpwned.com/api/v3
+  baseurl_source: declared
+  description: The Stealerlogsbyemail API from Have I Been Pwned, for stealerlogsbyemail.
+  name: Have I Been Pwned Stealerlogsbyemail API
+  phrasing_intents:
+  - id: getStealerlogsbyemailByEmail
+    intent: Find info-stealer log domains for an email
+    question: Which stolen credential log domains contain a given email address?
+  phrasing_ops: 1
+  slug: have-i-been-pwned-stealerlogsbyemail-api
+- baseURL: https://haveibeenpwned.com/api/v3
+  baseurl_source: declared
+  description: The Stealerlogsbyemaildomain API from Have I Been Pwned, for stealerlogsbyemaildomain.
+  name: Have I Been Pwned Stealerlogsbyemaildomain API
+  phrasing_intents:
+  - id: getStealerlogsbyemaildomainByDomain
+    intent: Find email aliases stolen from a domain
+    question: Which websites have credentials stolen from my company's email domain?
+  phrasing_ops: 1
+  slug: have-i-been-pwned-stealerlogsbyemaildomain-api
+- baseURL: https://haveibeenpwned.com/api/v3
+  baseurl_source: declared
+  description: The Stealerlogsbywebsitedomain API from Have I Been Pwned, for stealerlogsbywebsitedomain.
+  name: Have I Been Pwned Stealerlogsbywebsitedomain API
+  phrasing_intents:
+  - id: getStealerlogsbywebsitedomainByDomain
+    intent: List stolen emails for a website domain
+    question: Which websites have stolen credentials from a particular domain?
+  phrasing_ops: 1
+  slug: have-i-been-pwned-stealerlogsbywebsitedomain-api
+- baseURL: https://haveibeenpwned.com/api/v3
+  baseurl_source: declared
+  description: The Subscribeddomains API from Have I Been Pwned, for subscribeddomains.
+  name: Have I Been Pwned Subscribeddomains API
+  phrasing_intents:
+  - id: getSubscribeddomains
+    intent: List domains on my subscription
+    question: Which domains are on my Have I Been Pwned subscription?
+  phrasing_ops: 1
+  slug: have-i-been-pwned-subscribeddomains-api
+artifact_total: 134
 collections:
 - collection_type: postman
   name: Have I Been Pwned API v3 Breached Accounts API
@@ -388,6 +420,113 @@ collections:
   name: Pwned Passwords API
   slug: open-pwned-passwords
 common:
+- group: build
+  href: https://artifacts.apis.io/have-i-been-pwned/mcp/have-i-been-pwned-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/have-i-been-pwned-tool-crosswalk.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.haveibeenpwned.com/hc/en-au
+- group: design
+  href: https://artifacts.apis.io/have-i-been-pwned/rules/hibp-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hibp-rules.yml
+- group: design
+  href: https://artifacts.apis.io/have-i-been-pwned/rules/have-i-been-pwned-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/have-i-been-pwned-rules.yml
+- group: design
+  href: https://artifacts.apis.io/have-i-been-pwned/rules/have-i-been-pwned-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/have-i-been-pwned-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/have-i-been-pwned/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/have-i-been-pwned/data-model/have-i-been-pwned-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/have-i-been-pwned-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/have-i-been-pwned/cli/have-i-been-pwned-cli.yml
+  title: ''
+  type: CLI
+  url: cli/have-i-been-pwned-cli.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.troyhunt.com/beg-bounties/
+- group: design
+  href: https://artifacts.apis.io/have-i-been-pwned/errors/have-i-been-pwned-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/have-i-been-pwned-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/have-i-been-pwned/conformance/have-i-been-pwned-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/have-i-been-pwned-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/have-i-been-pwned/overlays/have-i-been-pwned-breach-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/have-i-been-pwned-breach-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/have-i-been-pwned/mcp/have-i-been-pwned-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/have-i-been-pwned-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/have-i-been-pwned/well-known/have-i-been-pwned-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/have-i-been-pwned-www-security.txt
+- group: auth
+  href: https://artifacts.apis.io/have-i-been-pwned/well-known/have-i-been-pwned-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/have-i-been-pwned-security.txt
+- group: agent
+  href: https://artifacts.apis.io/have-i-been-pwned/well-known/have-i-been-pwned-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/have-i-been-pwned-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/have-i-been-pwned/hosts/have-i-been-pwned-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/have-i-been-pwned-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/have-i-been-pwned/integrations/have-i-been-pwned-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/have-i-been-pwned-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/have-i-been-pwned/vendors/have-i-been-pwned-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/have-i-been-pwned-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/have-i-been-pwned/packages/have-i-been-pwned-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/have-i-been-pwned-packages.yml
+- group: build
+  href: https://artifacts.apis.io/have-i-been-pwned/packages/have-i-been-pwned-packages.yml
+  title: ''
+  type: Packages
+  url: packages/have-i-been-pwned-packages.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://haveibeenpwned.com/Dashboard/SignIn
 - group: commercial
   href: https://artifacts.apis.io/have-i-been-pwned/finops/have-i-been-pwned-finops.yml
   title: ''
@@ -484,10 +623,6 @@ common:
   title: ''
   type: StatusPage
   url: https://status.haveibeenpwned.com
-- group: operate
-  title: ''
-  type: Support
-  url: https://haveibeenpwned.com/Contact
 - group: other
   title: ''
   type: PublicAPIsListing
@@ -535,6 +670,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/have-i-been-pwned-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://haveibeenpwned.com/.well-known/agent-skills/index.json
 created: '2026-05-11'
 description: Have I Been Pwned (HIBP) is a free service operated by Troy Hunt that lets individuals and organizations check whether their email addresses, phone numbers, passwords, or domains have appeared in known data breaches, pastes, or stealer logs. The service aggregates billions of compromised records and exposes both free and paid endpoints, including the k-anonymity Pwned Passwords API. The v3 REST API at haveibeenpwned.com requires an hibp-api-key header for breach, paste, domain, and stealer log endpoints and is offered across Core, Pro, and High RPM subscription tiers.
 examples:
@@ -621,6 +760,48 @@ integrations:
 - description: Banned-password lists can incorporate Pwned Passwords data.
   name: Microsoft Entra (Azure AD)
 json_schemas:
+- name: Breach_2
+  property_count: 19
+  slug: have-i-been-pwned-breach-2
+- name: BreachName
+  property_count: 1
+  slug: have-i-been-pwned-breach-name
+- name: Breach
+  property_count: 19
+  slug: have-i-been-pwned-breach
+- name: BreachedAccountRangeEntry
+  property_count: 2
+  slug: have-i-been-pwned-breached-account-range-entry
+- name: BreachedAccountRangeResult
+  property_count: 2
+  slug: have-i-been-pwned-breached-account-range-result
+- name: DomainEmailVerificationRequest
+  property_count: 2
+  slug: have-i-been-pwned-domain-email-verification-request
+- name: DomainVerificationDnsTokenResponse
+  property_count: 1
+  slug: have-i-been-pwned-domain-verification-dns-token-response
+- name: DomainVerificationEmailRequest
+  property_count: 2
+  slug: have-i-been-pwned-domain-verification-email-request
+- name: DomainVerificationMetaTagResponse
+  property_count: 1
+  slug: have-i-been-pwned-domain-verification-meta-tag-response
+- name: DomainVerificationRequest
+  property_count: 1
+  slug: have-i-been-pwned-domain-verification-request
+- name: Paste
+  property_count: 5
+  slug: have-i-been-pwned-paste
+- name: SubscribedDomain
+  property_count: 5
+  slug: have-i-been-pwned-subscribed-domain
+- name: SubscriptionStatus
+  property_count: 11
+  slug: have-i-been-pwned-subscription-status
+- name: TruncatedBreach
+  property_count: 1
+  slug: have-i-been-pwned-truncated-breach
 - name: Breach
   property_count: 19
   slug: hibp-breach
@@ -655,22 +836,26 @@ jsonld:
   property_count: 22
   slug: have-i-been-pwned-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at haveibeenpwned.com.
+  name: Have I Been Pwned MCP Server
+  slug: have-i-been-pwned-mcp-yml
 modified: '2026-08-08'
 name: Have I Been Pwned
 nav: Providers
 network: true
-overview: 'Have I Been Pwned publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Breach API, Breachedaccount API, Breacheddomain API, and 18 more. Tagged areas include Security, Data Breaches, Pwned Passwords, Identity, and Threat Intelligence.
+overview: 'Have I Been Pwned publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Breaches API, Subscription API, Breached Accounts API, and 24 more. Tagged areas include Security, Data Breaches, Pwned Passwords, Identity, and Threat Intelligence.
 
 
-  The Have I Been Pwned catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Have I Been Pwned catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Have I Been Pwned''s developer surface includes authentication, documentation, pricing, signup flow, FAQ, engineering blog, developer portal, and 26 more developer resources.'
+  Have I Been Pwned''s developer surface includes support, CLI, authentication, documentation, pricing, signup flow, FAQ, and 48 more developer resources.'
 plans:
 - name: Have I Been Pwned Plans Pricing
   plan_count: 6
   slug: have-i-been-pwned-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Have I Been Pwned Rate Limits
@@ -687,6 +872,18 @@ rules:
     info: 1
     warn: 4
   slug: have-i-been-pwned-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 110
+  extends:
+  - spectral:oas
+  name: Have I Been Pwned API Rules
+  rule_count: 69
+  severity_counts:
+    error: 53
+    hint: 0
+    info: 3
+    warn: 13
+  slug: have-i-been-pwned-rules
 - authorship: unmarked
   effective_rule_count: 53
   extends:
@@ -700,8 +897,8 @@ rules:
     warn: 7
   slug: hibp-rules
 score:
-  band: developing
-  composite: 50.8
+  band: strong
+  composite: 60.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -716,23 +913,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.26
+    base: 58.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.84
+    uncapped: 60.38
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 63.0
+    artifact_dirs: 44
+    catalog_earned: 72.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 52.0
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.6
   facets:
     access_clarity: 55.3
-    contract_governance: 27.3
-    contract_quality: 66.2
-    developer_ergonomics: 34.5
-    discoverability: 71.4
+    contract_governance: 45.5
+    contract_quality: 77.1
+    developer_ergonomics: 51.7
+    discoverability: 83.3
     operational_transparency: 33.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -743,20 +940,23 @@ score:
   previous_composite: 50.8
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 84.2
-      total: 19
+      marker_coverage: 88.0
+      total: 25
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -774,6 +974,12 @@ security:
   name: Have I Been Pwned Vulnerability Disclosure
   slug: have-i-been-pwned-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: have-i-been-pwned-domain-verification-dns
+  slug: have-i-been-pwned-domain-verification-dns
+- name: have-i-been-pwned-domainverification
+  slug: have-i-been-pwned-domainverification
 slug: have-i-been-pwned
 solutions:
 - description: Entry tier ($3.95/mo) for hobbyists and small projects.

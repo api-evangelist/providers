@@ -12,6 +12,6 @@ layout: provider
 name: propsproject-com
 nav: Providers
 network: true
-random_paper: 23
+random_paper: 7
 slug: propsproject-com
 ---

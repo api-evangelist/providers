@@ -15,37 +15,40 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: three_quarters
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: verified
-    idempotency: false
+    idempotency: documented
     markdown_negotiation: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
-    protected_resource_metadata: false
-    rate_limit_signal: documented
+    protected_resource_metadata: verified
+    rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
-    well_known_catalog: false
+    unattended_agent_grants: served
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-28'
+  score: 50.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 0
@@ -423,7 +426,7 @@ apis:
     question: Can I change a subscription's status or details?
   phrasing_ops: 4
   slug: mercado-pago-subscriptions-api
-artifact_total: 85
+artifact_total: 108
 asyncapis:
 - description: Mercado Pago webhook notifications for payments, refunds, chargebacks, merchant orders, subscriptions, and POS events. Webhook payloads include `x-signature` and `x-request-id` headers — receivers MUS
   name: Mercado Pago Webhooks (IPN / Webhooks v2)
@@ -481,6 +484,138 @@ collections:
   name: Mercado Pago REST API
   slug: open-mercado-pago
 common:
+- group: agent
+  href: https://artifacts.apis.io/mercado-pago/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: build
+  href: https://artifacts.apis.io/mercado-pago/cli/mercado-pago-cli.yml
+  title: ''
+  type: CLI
+  url: cli/mercado-pago-cli.yml
+- group: commercial
+  href: https://artifacts.apis.io/mercado-pago/finops/mercado-pago-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/mercado-pago-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/mercado-pago/rate-limits/mercado-pago-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/mercado-pago-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/mercado-pago/plans/mercado-pago-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/mercado-pago-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/mercado-pago/rules/mercado-pago-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mercado-pago-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mercado-pago/rules/mercado-pago-openapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mercado-pago-openapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mercado-pago/rules/mercado-pago-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mercado-pago-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mercado-pago/rules/mercado-pago-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mercado-pago-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mercado-pago/json-ld/mercado-pago-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/mercado-pago-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/mercado-pago/vocabulary/mercado-pago-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/mercado-pago-vocabulary.yml
+- group: docs
+  href: https://artifacts.apis.io/mercado-pago/asyncapi/mercado-pago-asyncapi.yml
+  title: ''
+  type: AsyncAPI
+  url: asyncapi/mercado-pago-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/mercado-pago/data-model/mercado-pago-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/mercado-pago-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/mercado-pago/conventions/mercado-pago-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/mercado-pago-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/mercado-pago/conventions/mercado-pago-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/mercado-pago-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/mercado-pago/conformance/mercado-pago-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/mercado-pago-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/mercado-pago/overlays/mercado-pago-authentication-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/mercado-pago-authentication-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/mercado-pago/llms/mercado-pago-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/mercado-pago-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/mercado-pago/mcp/mercado-pago-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/mercado-pago-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/mercado-pago/well-known/mercado-pago-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/mercado-pago-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/mercado-pago/hosts/mercado-pago-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/mercado-pago-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/mercado-pago/integrations/mercado-pago-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/mercado-pago-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/mercado-pago/vendors/mercado-pago-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/mercado-pago-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/mercado-pago/packages/mercado-pago-packages.yml
+  title: ''
+  type: Packages
+  url: packages/mercado-pago-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.mercadopago.com.ar/ayuda/terminos-y-politicas_194
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.mercadopago.com/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://www.mercadopago.com.ar/developers/es
 - group: other
   href: https://artifacts.apis.io/mercado-pago/capabilities/mercado-pago-capability-edges.yml
   title: ''
@@ -550,10 +685,6 @@ common:
   title: ''
   type: Status
   url: https://status.mercadopago.com
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/mercadopago
 - group: build
   title: ''
   type: GitHubOrganization
@@ -566,30 +697,6 @@ common:
   title: ''
   type: Discord
   url: https://discord.com/invite/mercadopagodevelopers
-- group: commercial
-  title: ''
-  type: Plans
-  url: https://raw.githubusercontent.com/api-evangelist/mercado-pago/refs/heads/main/plans/mercado-pago-plans-pricing.yml
-- group: operate
-  title: ''
-  type: RateLimits
-  url: https://raw.githubusercontent.com/api-evangelist/mercado-pago/refs/heads/main/rate-limits/mercado-pago-rate-limits.yml
-- group: commercial
-  title: ''
-  type: FinOps
-  url: https://raw.githubusercontent.com/api-evangelist/mercado-pago/refs/heads/main/finops/mercado-pago-finops.yml
-- group: design
-  title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/mercado-pago/refs/heads/main/vocabulary/mercado-pago-vocabulary.yml
-- group: design
-  title: ''
-  type: JSONLD
-  url: https://raw.githubusercontent.com/api-evangelist/mercado-pago/refs/heads/main/json-ld/mercado-pago-context.jsonld
-- group: design
-  title: ''
-  type: SpectralRuleset
-  url: https://raw.githubusercontent.com/api-evangelist/mercado-pago/refs/heads/main/rules/mercado-pago-rules.yml
 - group: company
   title: ''
   type: Blog
@@ -603,6 +710,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/mercado-pago-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mercadopago/mercadopago-claude-marketplace
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mercadopago/mercadopago-plugins-marketplace
+coverage:
+  checked: '2026-12-10'
+  detail: API documentation requires authentication to access specifications.
+  evidence:
+  - status: 200
+    url: https://www.mercadopago.com.br/developers/en/docs/checkout-api/landing
+  reason: auth-required
+  state: gated
 created: '2026-05-25'
 description: Mercado Pago is the payments and financial-services arm of Mercado Libre, Latin America's largest e-commerce and fintech platform. Founded in 2003, it processes a substantial share of LatAm digital payments across Brazil (PIX, Boleto, cards), Argentina, Mexico (SPEI, OXXO), Chile, Colombia, Peru, and Uruguay, with consumer wallet, merchant acquiring, card issuing, lending, and crypto products layered on top. The developer portal at developers.mercadopago.com exposes a deep payments stack — Checkout Pro (hosted), Checkout Bricks (composable web components), Checkout API (full server-side control), Orders API (next-gen checkout), Subscriptions, Payment Links, Point (in-person card readers), and QR payments — backed by REST APIs and official SDKs in Node.js / TypeScript, Python, PHP, Ruby, Java, .NET, Go, iOS, and Android, plus a CLI, an MCP server for AI agents, e-commerce plugins (WooCommerce, VTEX, Tiendanube, Shopify), and an n8n integration. Regional developer portals (.com.ar,
   .com.br, .com.mx, .com.cl, .com.co, .com.pe, .com.uy) localise docs and pricing per LATAM market.
@@ -632,15 +755,66 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/mercado-pago.png
 json_schemas:
+- name: Card
+  property_count: 12
+  slug: mercado-pago-card
+- name: Chargeback
+  property_count: 9
+  slug: mercado-pago-chargeback
+- name: CustomerRequest
+  property_count: 6
+  slug: mercado-pago-customer-request
+- name: Customer
+  property_count: 9
+  slug: mercado-pago-customer
+- name: IdentificationType
+  property_count: 5
+  slug: mercado-pago-identification-type
+- name: MerchantOrder
+  property_count: 10
+  slug: mercado-pago-merchant-order
+- name: OAuthTokenRequest
+  property_count: 6
+  slug: mercado-pago-oauth-token-request
+- name: OAuthTokenResponse
+  property_count: 8
+  slug: mercado-pago-oauth-token-response
+- name: OrderRequest
+  property_count: 7
+  slug: mercado-pago-order-request
+- name: Order
+  property_count: 8
+  slug: mercado-pago-order
+- name: PaymentCreateRequest
+  property_count: 13
+  slug: mercado-pago-payment-create-request
+- name: PaymentMethod
+  property_count: 8
+  slug: mercado-pago-payment-method
 - name: Mercado Pago Payment
   property_count: 17
   slug: mercado-pago-payment
+- name: PaymentSearchResults
+  property_count: 2
+  slug: mercado-pago-payment-search-results
+- name: PaymentUpdateRequest
+  property_count: 3
+  slug: mercado-pago-payment-update-request
+- name: PreferenceRequest
+  property_count: 9
+  slug: mercado-pago-preference-request
 - name: Mercado Pago Checkout Preference
   property_count: 11
   slug: mercado-pago-preference
+- name: RefundRequest
+  property_count: 1
+  slug: mercado-pago-refund-request
 - name: Mercado Pago Refund
   property_count: 7
   slug: mercado-pago-refund
+- name: SubscriptionRequest
+  property_count: 8
+  slug: mercado-pago-subscription-request
 - name: Mercado Pago Subscription (Preapproval)
   property_count: 11
   slug: mercado-pago-subscription
@@ -657,6 +831,10 @@ jsonld:
   property_count: 0
   slug: mercado-pago-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at mcp.mercadopago.com requiring OAuth.
+  name: Mercado Pago MCP Server
+  slug: mercado-pago-mcp-yml
 modified: '2026-05-25'
 name: Mercado Pago
 nav: Providers
@@ -667,12 +845,12 @@ overview: 'Mercado Pago publishes 1 API contract, indexed on the [APIs.io](https
   The Mercado Pago catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  Mercado Pago''s developer surface includes authentication, documentation, API reference, getting-started guide, status page, engineering blog, and 23 more developer resources.'
+  Mercado Pago''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, status page, engineering blog, and 44 more developer resources.'
 plans:
 - name: Mercado Pago Plans Pricing
   plan_count: 2
   slug: mercado-pago-plans-pricing
-random_paper: 3
+random_paper: 23
 rate_limits:
 - limit_count: 3
   name: Mercado Pago Rate Limits
@@ -732,17 +910,17 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: developing
-  composite: 41.5
+  composite: 50.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.1
+      contribution: 0.42
       facet: regulatory
       mean: 19.5
-      score: 18.8
+      score: 22.3
       weight: 0.15
     - against: base
-      contribution: 2.52
+      contribution: 1.55
       facet: open_source
       score: 65.0
       weight: 0.1
@@ -752,24 +930,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 39.81
+    base: 49.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.51
+    uncapped: 50.77
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 53.5
+    artifact_dirs: 42
+    catalog_earned: 58.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 61.5
+    catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.3
   facets:
-    access_clarity: 6.4
-    contract_governance: 19.7
-    contract_quality: 62.9
-    developer_ergonomics: 54.8
-    discoverability: 60.7
-    operational_transparency: 26.2
+    access_clarity: 14.9
+    contract_governance: 10.6
+    contract_quality: 68.2
+    developer_ergonomics: 79.7
+    discoverability: 70.0
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -789,20 +967,23 @@ score:
   previous_composite: 41.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 16
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 18.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 22.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -816,6 +997,18 @@ security:
   name: Mercado Pago Domain Security
   slug: mercado-pago-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 5
+skills:
+- name: mercado-pago-create-and-retrieve-payment
+  slug: mercado-pago-create-and-retrieve-payment
+- name: mercado-pago-create-update-customer
+  slug: mercado-pago-create-update-customer
+- name: mercado-pago-merchant-order-workflow
+  slug: mercado-pago-merchant-order-workflow
+- name: mercado-pago-order-create-and-capture
+  slug: mercado-pago-order-create-and-capture
+- name: mercado-pago-refund-payment
+  slug: mercado-pago-refund-payment
 slug: mercado-pago
 tags:
 - Payments

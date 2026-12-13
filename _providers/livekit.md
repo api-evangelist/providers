@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.4
-  scored_at: '2026-11-28'
+  score: 26.2
+  scored_at: '2026-12-12'
 api_count: 6
 apis:
 - description: Server-side Twirp API for managing rooms, participants, tracks, mute/unmute, and metadata.
@@ -151,6 +153,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/livekit-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/livekit/agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://livekit.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://livekit.io/.well-known/skills/index.json
 created: '2026-05-08'
 description: LiveKit is an open-source WebRTC platform with a managed Cloud offering. APIs cover Rooms, Participants, Tracks, Egress (recording, RTMP), Ingress (RTMP/SRT), SIP (telephony), and Agents (LLM voice agents). The server APIs use Twirp (HTTP+Protobuf); SDKs are available for major languages and frameworks. Authentication via JWT room tokens.
 finops:
@@ -177,12 +191,12 @@ overview: 'LiveKit is listed with 6 APIs on the [APIs.io](https://apis.io/) netw
   The LiveKit catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  LiveKit''s developer surface includes developer portal, documentation, pricing, GitHub presence, engineering blog, and 13 more developer resources.'
+  LiveKit''s developer surface includes developer portal, documentation, pricing, GitHub presence, engineering blog, and 16 more developer resources.'
 plans:
 - name: LiveKit Plans Pricing
   plan_count: 4
   slug: livekit-plans-pricing
-random_paper: 6
+random_paper: 4
 rate_limits:
 - limit_count: 3
   name: LiveKit Rate Limits
@@ -202,7 +216,7 @@ rules:
   slug: livekit-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 34.3
+  composite: 35.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -211,9 +225,9 @@ score:
       mean: 15.1
       score: 16.7
       weight: 0.15
-    base: 34.02
+    base: 35.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.26
+    uncapped: 35.42
   coverage:
     artifact_dirs: 16
     catalog_earned: 50.5
@@ -221,12 +235,12 @@ score:
     catalog_gap: 64.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 31.9
     contract_governance: 13.6
     contract_quality: 43.8
-    developer_ergonomics: 21.4
+    developer_ergonomics: 27.2
     discoverability: 80.0
     operational_transparency: 21.4
   previous_composite: 34.3
@@ -238,8 +252,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

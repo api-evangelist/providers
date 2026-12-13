@@ -40,11 +40,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 161
   human_in_the_loop: 4
@@ -593,14 +592,14 @@ modified: '2026-10-29'
 name: Mantic
 nav: Providers
 network: true
-overview: 'Mantic publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 39 APIs, including Assistant API, Auth API, Calendar API, and 36 more. Tagged areas include Data Integration, API Management, Fintech, Health Tech, and IoT.
+overview: 'Mantic publishes 39 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assistant API, Auth API, Calendar API, and 36 more. Tagged areas include Data Integration, API Management, Fintech, Health Tech, and IoT.
 
 
   The Mantic catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Mantic''s developer surface includes signup flow, authentication, engineering blog, support, and 21 more developer resources.'
-random_paper: 12
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -621,7 +620,7 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 40.2
+  composite: 42.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -631,14 +630,14 @@ score:
       score: 28.1
       weight: 0.15
     - against: peer mean
-      contribution: 1.51
+      contribution: 4.29
       facet: upsert
       mean: 7.06
-      score: 22.2
+      score: 50.0
       weight: 0.1
-    base: 36.31
+    base: 35.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.22
+    uncapped: 42.55
   coverage:
     artifact_dirs: 30
     catalog_earned: 62.8
@@ -650,7 +649,7 @@ score:
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 57.5
+    contract_quality: 55.7
     developer_ergonomics: 20.8
     discoverability: 66.1
     operational_transparency: 0.0
@@ -660,7 +659,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 40.2
+  previous_composite: 42.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -677,12 +676,12 @@ score:
     regime: Health
     regime_id: health
     score: 28.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true
-    score: 22.2
+    score: 50.0
 screenshot: https://apis.io/screenshots/mantic/mantic-2026-11-03T135314.png
 security:
 - kind: authentication

@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Card-linking REST API — programs, cards, transactions, brands, locations, offers and webhooks. Enroll Visa/Mastercard/Amex cards via PCI-compliant SDKs and receive enriched real-time transactions over
@@ -194,10 +196,10 @@ overview: 'Fidel is listed with 1 API on the [APIs.io](https://apis.io/) network
 
 
   Fidel''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 21 more developer resources.'
-random_paper: 22
+random_paper: 12
 score:
-  band: thin
-  composite: 38.8
+  band: developing
+  composite: 40.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -206,9 +208,9 @@ score:
       mean: 19.5
       score: 28.6
       weight: 0.15
-    base: 37.4
+    base: 38.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.77
+    uncapped: 39.97
   coverage:
     artifact_dirs: 20
     catalog_earned: 35.0
@@ -216,12 +218,12 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 40.5
+    developer_ergonomics: 46.5
     discoverability: 69.6
     operational_transparency: 31.0
   previous_composite: 38.8
@@ -233,8 +235,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 28.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

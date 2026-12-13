@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -90,7 +92,7 @@ overview: 'Glosbe is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
 
   Glosbe''s developer surface includes engineering blog and 7 more developer resources.'
-random_paper: 12
+random_paper: 20
 score:
   band: minimal
   composite: 7.0
@@ -102,9 +104,9 @@ score:
       mean: 15.1
       score: 7.8
       weight: 0.15
-    base: 8.07
+    base: 8.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 6.98
+    uncapped: 6.96
   coverage:
     artifact_dirs: 10
     catalog_earned: 20.0
@@ -117,7 +119,7 @@ score:
     access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 35.7
     operational_transparency: 4.8
   needs_work:
@@ -135,8 +137,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

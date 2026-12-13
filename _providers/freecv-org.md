@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: FreeCV provides a resume builder web application. No public machine‑readable API contract was found; the pricing page describes the service.
@@ -131,7 +133,7 @@ plans:
 - name: FreeCV Plans Pricing
   plan_count: 4
   slug: freecv-org-plans-pricing
-random_paper: 20
+random_paper: 0
 score:
   band: emerging
   composite: 18.3
@@ -143,11 +145,11 @@ score:
       mean: 15.1
       score: 7.3
       weight: 0.15
-    base: 19.49
+    base: 19.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.32
+    uncapped: 18.3
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
@@ -158,7 +160,7 @@ score:
     access_clarity: 61.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 66.7
     operational_transparency: 0.0
   previous_composite: 18.3
@@ -170,13 +172,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/freecv-org/freecv-org-2026-12-08T210738.png
 security:
 - kind: domain-security
   name: FreeCV Domain Security

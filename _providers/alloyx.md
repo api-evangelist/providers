@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bound
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,7 +32,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.4
-  scored_at: '2026-11-28'
+  score: 50.6
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://business.example.com/usp/v1
@@ -177,7 +179,7 @@ overview: 'AlloyX publishes 1 API contract, indexed on the [APIs.io](https://api
 
 
   The AlloyX catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.'
-random_paper: 15
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -208,9 +210,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 26.15
+    base: 26.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.5
+    uncapped: 24.48
   coverage:
     artifact_dirs: 20
     catalog_earned: 27.8
@@ -223,7 +225,7 @@ score:
     access_clarity: 12.8
     contract_governance: 22.0
     contract_quality: 60.1
-    developer_ergonomics: 1.8
+    developer_ergonomics: 1.7
     discoverability: 46.4
     operational_transparency: 7.1
   previous_composite: 24.5
@@ -242,8 +244,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 8.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

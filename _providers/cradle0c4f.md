@@ -4,6 +4,6 @@ layout: provider
 name: cradle0c4f
 nav: Providers
 network: true
-random_paper: 10
+random_paper: 24
 slug: cradle0c4f
 ---

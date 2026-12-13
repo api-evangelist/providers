@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-28'
+  score: 30.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -258,6 +260,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/edmunds-data-license.yml
+coverage:
+  checked: '2026-12-02'
+  detail: Edmunds documents its Dealer, True Market Value and inventory endpoints only as HTML api-description pages on developer.edmunds.com (URL lines with no HTTP method), while the only published contract, api.edmunds.com/openapi.yaml, covers two aiplugin operations.
+  evidence:
+  - status: 200
+    url: https://api.edmunds.com/openapi.yaml
+  - status: 200
+    url: https://developer.edmunds.com/api-documentation/dealer/details_and_location/v5/
+  - status: 200
+    url: https://developer.edmunds.com/api-documentation/vehicle/price_tmv/v1/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2024-07-11T00:00:00.000Z'
 description: Edmunds is a leading automotive data and technology platform that offers comprehensive vehicle information, expert reviews, pricing guides, and tools for consumers and partners. Through its developer portal, Edmunds provides APIs that deliver detailed specifications, editorial content, true market value (TMV), and total cost of ownership (TCO) data for millions of vehicles. The platform supports dealership integrations, market analysis, and consumer applications, emphasizing accurate, up-to-date automotive data and a partner‑focused API program.
 finops:
@@ -308,20 +322,20 @@ rate_limits:
   slug: edmunds-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 90
+  effective_rule_count: 92
   extends:
   - spectral:oas
   name: Edmunds API Rules
-  rule_count: 49
+  rule_count: 51
   severity_counts:
-    error: 45
+    error: 47
     hint: 0
-    info: 1
-    warn: 3
+    info: 3
+    warn: 1
   slug: edmunds-rules
 score:
   band: thin
-  composite: 33.9
+  composite: 34.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -330,9 +344,9 @@ score:
       mean: 15.1
       score: 14.7
       weight: 0.15
-    base: 34.0
+    base: 34.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.94
+    uncapped: 34.08
   coverage:
     artifact_dirs: 36
     catalog_earned: 56.8
@@ -340,22 +354,22 @@ score:
     catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 33.0
-    developer_ergonomics: 54.2
+    contract_quality: 34.6
+    developer_ergonomics: 52.9
     discoverability: 73.2
     operational_transparency: 11.9
-  previous_composite: 33.9
+  previous_composite: 34.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 2
-      marker_coverage: 66.7
+      marker_coverage: 100.0
       total: 3
     mcp: derived
     skills: derived
@@ -365,8 +379,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -1,30 +1,31 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
   label: Freemium
   onboarding: unknown
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
   - security
-  - '{''url'': ''https://www.getambassador.io/products/api-gateway'', ''status'': 301, ''note'': ''declared website redirects to https://landing.gravitee.io/gravitee-edge-stack-unified-api-visibility-and-governance — a different registrable domain (getambassador.io -> gravitee.io), possible rename or acquisition (probed 2026-09-03, roadmap#169)''}'
   trial: false
   try_now: false
 agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-28'
+  score: 24.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -80,7 +82,7 @@ apis:
   description: Operations for managing AuthService custom resources that configure external authentication and authorization services. Emissary-Ingress will call the configured auth service before forwarding request
   name: Emissary-Ingress Auth Service API
   slug: emissary-ingress-auth-service-api
-artifact_total: 20
+artifact_total: 25
 collections:
 - collection_type: open
   name: Emissary-Ingress Configuration AuthService API
@@ -101,6 +103,81 @@ collections:
   name: Emissary-Ingress Configuration API
   slug: open-emissary-ingress
 common:
+- group: design
+  href: https://artifacts.apis.io/emissary-ingress/rules/emissary-ingress-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/emissary-ingress-rules.yml
+- group: design
+  href: https://artifacts.apis.io/emissary-ingress/rules/emissary-ingress-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/emissary-ingress-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/emissary-ingress/vocabulary/emissary-ingress-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/emissary-ingress-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/emissary-ingress/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/emissary-ingress/data-model/emissary-ingress-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/emissary-ingress-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/emissary-ingress/authentication/emissary-ingress-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/emissary-ingress-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/emissary-ingress/errors/emissary-ingress-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/emissary-ingress-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/emissary-ingress/conformance/emissary-ingress-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/emissary-ingress-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/emissary-ingress/llms/emissary-ingress-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/emissary-ingress-llms.txt
+- group: other
+  href: https://artifacts.apis.io/emissary-ingress/hosts/emissary-ingress-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/emissary-ingress-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/emissary-ingress/vendors/emissary-ingress-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/emissary-ingress-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.gravitee.io/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.getambassador.io/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.gravitee.io/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.gravitee.io/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.gravitee.io/news
 - group: commercial
   href: https://artifacts.apis.io/emissary-ingress/plans/emissary-ingress-plans-pricing.yml
   title: ''
@@ -147,10 +224,6 @@ common:
   title: ''
   type: DomainSecurity
   url: security/emissary-ingress-domain-security.yml
-- group: company
-  title: ''
-  type: Website
-  url: https://www.getambassador.io/products/api-gateway
 - group: docs
   title: ''
   type: Documentation
@@ -183,10 +256,6 @@ common:
   title: ''
   type: Blog
   url: https://blog.getambassador.io/
-- group: operate
-  title: ''
-  type: ChangeLog
-  url: https://archive.getambassador.io/docs/emissary/3.1/release-notes/
 - group: design
   href: https://artifacts.apis.io/emissary-ingress/json-ld/emissary-ingress-context.jsonld
   title: ''
@@ -207,6 +276,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/emissary-ingress-data-license.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://emissary-ingress.dev
 created: '2026-03-16'
 description: Emissary-Ingress is a CNCF incubating Kubernetes-native API gateway built on the Envoy proxy. It provides ingress control, load balancing, authentication, rate limiting, and traffic management for microservices. Emissary-Ingress is configured through Kubernetes custom resources and supports canary releases, circuit breaking, and automatic retries.
 finops:
@@ -219,6 +292,12 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/emissary-ingress.png
 json_schemas:
+- name: AuthServiceList
+  property_count: 4
+  slug: emissary-ingress-auth-service-list
+- name: AuthService
+  property_count: 4
+  slug: emissary-ingress-auth-service
 - name: Emissary-Ingress Mapping
   property_count: 5
   slug: emissary-ingress-mapping
@@ -235,15 +314,15 @@ network: true
 overview: 'Emissary-Ingress publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Host API, Mapping API, RateLimitService API, and 3 more. Tagged areas include API Gateway, Cloud-Native, Envoy, Incubating, and Ingress.
 
 
-  The Emissary-Ingress catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Emissary-Ingress catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Emissary-Ingress'' developer surface includes documentation, getting-started guide, support, engineering blog, changelog, and 19 more developer resources.'
+  Emissary-Ingress'' developer surface includes authentication, pricing, documentation, getting-started guide, support, engineering blog, and 33 more developer resources.'
 plans:
 - name: Emissary-Ingress Plans Pricing
   plan_count: 3
   slug: emissary-ingress-plans-pricing
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: Emissary-Ingress Rate Limits
@@ -260,19 +339,31 @@ rules:
     info: 1
     warn: 5
   slug: emissary-ingress-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Emissary-Ingress API Rules
+  rule_count: 59
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 2
+    warn: 2
+  slug: emissary-ingress-rules
 score:
-  band: thin
-  composite: 30.4
+  band: developing
+  composite: 39.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: 0.68
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 19.6
       weight: 0.15
     - against: base
-      contribution: 2.03
+      contribution: 1.11
       facet: open_source
       score: 50.0
       weight: 0.1
@@ -282,53 +373,64 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 29.75
+    base: 38.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.42
+    uncapped: 39.95
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 54.7
+    artifact_dirs: 33
+    catalog_earned: 60.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.4
+    catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.5
   facets:
-    access_clarity: 12.8
-    contract_governance: 9.8
-    contract_quality: 60.7
-    developer_ergonomics: 17.9
-    discoverability: 57.1
-    operational_transparency: 11.9
+    access_clarity: 36.2
+    contract_governance: 22.0
+    contract_quality: 63.4
+    developer_ergonomics: 19.2
+    discoverability: 58.9
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 50.0
   previous_composite: 30.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 19.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/emissary-ingress/emissary-ingress-2026-06-20T180636.png
 security:
+- kind: authentication
+  name: Emissary-Ingress Authentication
+  slug: emissary-ingress-authentication
+  summary_line: 2 schemes
 - kind: domain-security
   name: Emissary-Ingress Domain Security
   slug: emissary-ingress-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: emissary-ingress-create-and-get-mapping
+  slug: emissary-ingress-create-and-get-mapping
 slug: emissary-ingress
 tags:
 - API Gateway
@@ -337,5 +439,5 @@ tags:
 - Incubating
 - Ingress
 - Kubernetes
-website: https://www.getambassador.io/products/api-gateway
+website: https://emissary-ingress.dev
 ---

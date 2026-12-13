@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.4
-  scored_at: '2026-11-28'
+  score: 53.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 232
   human_in_the_loop: 1
@@ -2002,6 +2004,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/sendpulse-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sendpulse/sendpulse-skills
 created: '2026-06-25'
 description: SendPulse is a multichannel marketing automation platform covering bulk email, SMTP transactional email, SMS, web push, website pop-ups, a CRM, an online course builder, and chatbots across WhatsApp, Telegram, Facebook Messenger, Instagram, Viber, TikTok and its own live chat widget. It publishes nineteen first-party OpenAPI 3.1 specifications totalling 635 operations from https://api.sendpulse.com/.well-known/openapi/, indexed by a master index.yaml and mirrored by an llms.txt, an llms-full.txt, a service-directory.json and an ai-plugin.json. Authentication is OAuth 2.0 client_credentials against POST /oauth/access_token (one-hour Bearer tokens) or a static account API key in the same Authorization header. SendPulse also operates a first-party remote MCP server at https://mcp.sendpulse.com/mcp with 147 published tools covering chatbots, CRM, courses, email and SMTP.
 finops:
@@ -2028,12 +2034,12 @@ overview: 'SendPulse publishes 20 API contracts, indexed on the [APIs.io](https:
   The SendPulse catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  SendPulse''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 65 more developer resources.'
+  SendPulse''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 66 more developer resources.'
 plans:
 - name: SendPulse Plans Pricing
   plan_count: 8
   slug: sendpulse-plans-pricing
-random_paper: 17
+random_paper: 27
 rate_limits:
 - limit_count: 9
   name: SendPulse Rate Limits
@@ -2058,7 +2064,7 @@ scopes:
   summary_line: 1 scope
 score:
   band: exemplar
-  composite: 72.8
+  composite: 73.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2073,9 +2079,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 67.76
+    base: 68.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.84
+    uncapped: 73.35
   coverage:
     artifact_dirs: 42
     catalog_earned: 71.5
@@ -2083,12 +2089,12 @@ score:
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 100.0
     contract_governance: 18.2
-    contract_quality: 55.3
-    developer_ergonomics: 66.1
+    contract_quality: 58.6
+    developer_ergonomics: 64.5
     discoverability: 80.0
     operational_transparency: 81.0
   jurisdiction:
@@ -2101,7 +2107,7 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 77.6
       total: 85
@@ -2117,8 +2123,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 44.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

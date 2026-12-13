@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Jobo API provides job search, feed, and company data endpoints.
@@ -54,8 +56,13 @@ apis:
   description: 'jobo-world API as documented publicly: 29 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: jobo-world API
   slug: jobo-world-api
-artifact_total: 16
+artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/jobo-world/capabilities/jobo-world-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/jobo-world-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/jobo-world/rate-limits/jobo-world-rate-limits.yml
   title: ''
@@ -274,12 +281,12 @@ overview: 'jobo-world is listed with 2 APIs on the [APIs.io](https://apis.io/) n
   The jobo-world catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  jobo-world''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, pricing, and 29 more developer resources.'
+  jobo-world''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, pricing, and 30 more developer resources.'
 plans:
 - name: jobo-world Plans Pricing
   plan_count: 0
   slug: jobo-world-plans-pricing
-random_paper: 9
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: jobo-world Rate Limits
@@ -297,38 +304,33 @@ rules:
     info: 1
     warn: 1
   slug: jobo-world-rules
-scopes:
-- name: jobo-world Scopes
-  scope_count: 0
-  slug: jobo-world-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 47.0
+  composite: 43.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
-    base: 44.99
+    base: 42.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.99
+    uncapped: 43.14
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.9
   facets:
-    access_clarity: 51.1
+    access_clarity: 40.4
     contract_governance: 22.0
     contract_quality: 26.5
-    developer_ergonomics: 52.4
+    developer_ergonomics: 51.2
     discoverability: 66.7
     operational_transparency: 64.3
   needs_work:
@@ -351,9 +353,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

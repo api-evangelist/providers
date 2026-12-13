@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 39.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 118
   human_in_the_loop: 3
@@ -318,6 +320,11 @@ apis:
   slug: api-gouv-fr-workers-api
 artifact_total: 121
 common:
+- group: other
+  href: https://artifacts.apis.io/api-gouv-fr/capabilities/api-gouv-fr-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/api-gouv-fr-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/api-gouv-fr/skills/_index.yml
   title: ''
@@ -492,6 +499,10 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@data-gouv-fr
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/datagouv/datagouv-skill
 created: '2026-11-11'
 description: api.gouv.fr is the French State's catalogue of public APIs, run by the Direction interministérielle du numérique (DINUM). Since its merger into data.gouv.fr, api.gouv.fr redirects (HTTP 301) to www.data.gouv.fr/dataservices, which lists 1,259 public APIs from administrations and civil society, queryable through the data.gouv.fr (uData) API. The api.gouv.fr family also operates the restricted API Entreprise and API Particulier bundles, which give authorised administrations access to company and citizen administrative data under DataPass habilitation.
 image: https://www.data.gouv.fr/_og/d/c_MainPage.takumi%2Ctitle_API%2Curi_~L2RhdGFzZXJ2aWNlcw%2Cp_Ii9kYXRhc2VydmljZXMi%2Cs_9BbTDxDR2-q2mqxK.png
@@ -699,12 +710,12 @@ overview: 'api.gouv.fr publishes 4 API contracts, indexed on the [APIs.io](https
   The api.gouv.fr catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  api.gouv.fr''s developer surface includes sandbox, changelog, authentication, documentation, API reference, signup flow, support, and 31 more developer resources.'
+  api.gouv.fr''s developer surface includes sandbox, changelog, authentication, documentation, API reference, signup flow, support, and 33 more developer resources.'
 plans:
 - name: api.gouv.fr Plans Pricing
   plan_count: 0
   slug: api-gouv-fr-plans-pricing
-random_paper: 3
+random_paper: 5
 rate_limits:
 - limit_count: 6
   name: api.gouv.fr Rate Limits
@@ -724,7 +735,7 @@ rules:
   slug: api-gouv-fr-rules
 score:
   band: developing
-  composite: 51.5
+  composite: 51.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -739,36 +750,46 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.37
+    base: 51.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.46
+    uncapped: 51.22
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 33
     catalog_earned: 71.8
     catalog_earned_first_party: 12.0
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.3
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 65.2
-    developer_ergonomics: 54.2
+    contract_quality: 65.3
+    developer_ergonomics: 52.9
     discoverability: 80.0
     operational_transparency: 61.9
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - france
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - europe
+    - france-iberia
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 51.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 2.0
       total: 51
     mcp: first-party
     skills: derived
@@ -778,11 +799,13 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/api-gouv-fr/api-gouv-fr-2026-12-08T192402.png
 security:
 - kind: authentication
   name: api.gouv.fr Authentication

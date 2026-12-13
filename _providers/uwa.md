@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,16 +33,24 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-28'
+  score: 29.2
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: University of Western Australia Agentic Access
+  operation_count: 1
+  slug: uwa-agentic-access
+  summary_line: 1 operation
 api_count: 1
 apis:
 - description: UWA operates its own Shibboleth identity provider and publishes signed SAML 2.0 federation metadata at https://idp.uwa.edu.au/idp/shibboleth (200, 5,081 bytes). The document is an EntityDescriptor wit
@@ -61,8 +70,67 @@ apis:
   description: OAI-PMH 2.0 verbs exposed by the UWA research repository.
   name: University of Western Australia Oai Pmh API
   slug: uwa-oai-pmh-api
-artifact_total: 11
+artifact_total: 13
 common:
+- group: agent
+  href: https://artifacts.apis.io/uwa/agentic-access/uwa-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/uwa-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/uwa/rules/uwa-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/uwa-rules.yml
+- group: design
+  href: https://artifacts.apis.io/uwa/vocabulary/uwa-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/uwa-vocabulary.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.uwa.edu.au/policy
+- group: auth
+  href: https://artifacts.apis.io/uwa/well-known/uwa-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/uwa-www-security.txt
+- group: auth
+  href: https://artifacts.apis.io/uwa/well-known/uwa-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/uwa-security.txt
+- group: auth
+  href: https://artifacts.apis.io/uwa/well-known/uwa-api-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/uwa-api-security.txt
+- group: auth
+  href: https://artifacts.apis.io/uwa/well-known/uwa-api-portal-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/uwa-api-portal-security.txt
+- group: agent
+  href: https://artifacts.apis.io/uwa/well-known/uwa-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/uwa-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/uwa/hosts/uwa-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/uwa-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/uwa/vendors/uwa-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/uwa-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/uwa/security/uwa-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/uwa-vulnerability-disclosure.yml
 - group: company
   title: ''
   type: Website
@@ -196,12 +264,12 @@ overview: 'University of Western Australia publishes 1 API contract, indexed on 
   The University of Western Australia catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  University of Western Australia''s developer surface includes engineering blog, support, authentication, and 22 more developer resources.'
+  University of Western Australia''s developer surface includes engineering blog, support, authentication, and 34 more developer resources.'
 plans:
 - name: University of Western Australia Plans Pricing
   plan_count: 2
   slug: uwa-plans-pricing
-random_paper: 21
+random_paper: 25
 rate_limits:
 - limit_count: 1
   name: University of Western Australia Rate Limits
@@ -221,33 +289,33 @@ rules:
   slug: uwa-rules
 score:
   band: developing
-  composite: 41.7
+  composite: 47.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.22
+      contribution: 2.97
       facet: regulatory
       mean: 18.4
-      score: 26.5
+      score: 38.2
       weight: 0.15
-    base: 40.49
+    base: 44.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.7
+    uncapped: 47.41
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 45.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 69.5
+    artifact_dirs: 30
+    catalog_earned: 50.5
+    catalog_earned_first_party: 5.0
+    catalog_gap: 64.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.7
   facets:
     access_clarity: 31.9
-    contract_governance: 31.8
+    contract_governance: 47.0
     contract_quality: 59.3
-    developer_ergonomics: 38.1
-    discoverability: 66.1
-    operational_transparency: 9.5
+    developer_ergonomics: 37.2
+    discoverability: 76.8
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -257,21 +325,23 @@ score:
     - anz
   previous_composite: 41.7
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 26.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 38.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -285,7 +355,11 @@ security:
 - kind: domain-security
   name: University of Western Australia Domain Security
   slug: uwa-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: University of Western Australia Vulnerability Disclosure
+  slug: uwa-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: uwa
 tags:
 - Education

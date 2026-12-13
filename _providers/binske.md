@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.8
-  scored_at: '2026-11-28'
+  score: 18.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Anonymous, publicly callable MCP server on binske's direct-to-consumer storefront host implementing the Universal Commerce Protocol shopping service. A live JSON-RPC 2.0 tools/list returned 13 tools w
@@ -185,7 +187,7 @@ overview: 'Binske is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   Binske''s developer surface includes documentation, authentication, engineering blog, support, and 21 more developer resources.'
-random_paper: 12
+random_paper: 20
 scopes:
 - name: Binske Scopes
   scope_count: 4
@@ -193,7 +195,7 @@ scopes:
   summary_line: 4 scopes
 score:
   band: emerging
-  composite: 23.4
+  composite: 23.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -202,9 +204,9 @@ score:
       mean: 15.1
       score: 28.4
       weight: 0.15
-    base: 21.39
+    base: 21.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.39
+    uncapped: 23.25
   coverage:
     artifact_dirs: 20
     catalog_earned: 37.0
@@ -212,12 +214,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 30.4
+    developer_ergonomics: 29.7
     discoverability: 71.7
     operational_transparency: 0.0
   previous_composite: 23.4
@@ -231,8 +233,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

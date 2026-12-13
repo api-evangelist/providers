@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 44.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -56,24 +58,109 @@ apis:
   baseurl_source: declared
   description: Authentication and project discovery for CLI tools like intentdocs-cli
   name: intentdocs-com CLI API
+  phrasing_intents:
+  - id: createCliAuthRequest
+    intent: Start a CLI login flow
+    question: How do I start the CLI login process?
+  - id: pollCliAuthStatus
+    intent: Poll a CLI auth request
+    question: Has the user approved my CLI login request yet?
+  - id: approveCliAuthRequest
+    intent: Approve a CLI auth request
+    question: How do I approve a pending CLI login request from the browser?
+  - id: listCliProjects
+    intent: List projects for the CLI
+    question: Which projects does the authenticated user own?
+  - id: listCliProjectMaps
+    intent: List story maps for a project
+    question: What story maps exist in a project?
+  phrasing_ops: 5
   slug: intentdocs-com-cli-api
 - baseURL: https://intentdocs.com
   baseurl_source: declared
   description: Model Context Protocol endpoint for AI development tools (Claude Code, Cursor, etc.)
   name: intentdocs-com MCP API
+  phrasing_intents:
+  - id: mcpPost
+    intent: Send story map edits to the MCP server
+    question: How does an AI editor send story map changes back to the MCP server?
+  - id: mcpGet
+    intent: Stream story map updates over Server-Sent Events
+    question: How does a story map editor receive live updates from the MCP server?
+  - id: mcpDelete
+    intent: Gracefully shut down an MCP connection
+    question: How do I tell the MCP server I'm disconnecting?
+  phrasing_ops: 3
   slug: intentdocs-com-mcp-api
 - baseURL: https://intentdocs.com
   baseurl_source: declared
   description: OAuth 2.1 authorization and token endpoints
   name: intentdocs-com OAuth API
+  phrasing_intents:
+  - id: oauthAuthorizeGet
+    intent: Start the OAuth 2.1 authorization flow
+    question: How do I begin the OAuth 2.1 authorization code flow?
+  - id: oauthAuthorizePost
+    intent: Start OAuth 2.1 authorization with a POST body
+    question: Can I send OAuth 2.1 authorization parameters in a request body?
+  - id: oauthToken
+    intent: Exchange an authorization code for a token
+    question: How do I turn an authorization code into an access token?
+  - id: oauthTokenOptions
+    intent: Preflight the token endpoint for CORS
+    question: What CORS preflight does the token endpoint accept?
+  - id: oauthRegister
+    intent: Register a new OAuth client dynamically
+    question: How do I register a new OAuth client and get its credentials?
+  - id: oauthRegisterOptions
+    intent: Preflight the registration endpoint for CORS
+    question: What CORS preflight does the registration endpoint accept?
+  - id: oauthServerMetadata
+    intent: Get OAuth 2.1 server metadata
+    question: Where are the OAuth 2.1 authorization and token endpoints published?
+  - id: oauthResourceMetadata
+    intent: Get metadata for OAuth-protected resources
+    question: Which endpoint does the protected resource metadata point to?
+  phrasing_ops: 8
   slug: intentdocs-com-oauth-api
 - baseURL: https://intentdocs.com
   baseurl_source: declared
   description: Sync API for external tools to read/write story maps, log activities, and report progress
   name: intentdocs-com Sync API
+  phrasing_intents:
+  - id: listStories
+    intent: List stories in a story map
+    question: Which user stories are in my story map?
+  - id: createStories
+    intent: Create stories in a story map
+    question: How do I bulk add new user stories to a story map?
+  - id: updateStories
+    intent: Update story status and metadata
+    question: How do I mark several stories as done and add notes to them?
+  - id: getStoryMapContext
+    intent: Get a story map as INTENT.md
+    question: Can I export my story map as an INTENT.md document for AI tools?
+  - id: getRecentActivity
+    intent: List recent activity on a story map
+    question: What has happened on my story map recently?
+  - id: logActivity
+    intent: Log an activity event on a story map
+    question: How do I record a custom event on a story map?
+  - id: getBuildOrder
+    intent: Get the story build order
+    question: What order should I implement the stories in?
+  - id: updateBuildOrder
+    intent: Set the story build sequence
+    question: How do I override the suggested story build order?
+  phrasing_ops: 12
   slug: intentdocs-com-sync-api
 artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/intentdocs-com/capabilities/intentdocs-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/intentdocs-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/intentdocs-com/agentic-access/intentdocs-com-agentic-access.yml
   title: ''
@@ -233,6 +320,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/intentdocs-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/intentdocs/cursor-plugin
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -274,8 +365,8 @@ overview: 'intentdocs-com publishes 1 API contract, indexed on the [APIs.io](htt
   The intentdocs-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  intentdocs-com''s developer surface includes authentication, documentation, getting-started guide, support, engineering blog, pricing, and 28 more developer resources.'
-random_paper: 17
+  intentdocs-com''s developer surface includes authentication, documentation, getting-started guide, support, engineering blog, pricing, and 30 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -296,7 +387,7 @@ scopes:
   summary_line: 6 scopes · authorizationCode
 score:
   band: developing
-  composite: 53.5
+  composite: 53.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -311,22 +402,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.52
+    base: 52.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.51
+    uncapped: 53.21
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 35
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 51.1
     contract_governance: 35.6
     contract_quality: 68.6
-    developer_ergonomics: 63.6
+    developer_ergonomics: 62.1
     discoverability: 66.1
     operational_transparency: 11.9
   needs_work:
@@ -352,8 +443,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

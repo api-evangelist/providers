@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 5
 apis:
 - description: gRPC API exposed by the EigenDA Disperser. Rollups submit raw blobs to DisperseBlob, then poll GetBlobStatus until the blob is confirmed and dispersed across the operator set. v2 adds GetBlobCommitmen
@@ -217,7 +219,7 @@ overview: 'EigenDA is listed with 5 APIs on the [APIs.io](https://apis.io/) netw
 
 
   EigenDA''s developer surface includes developer portal, documentation, engineering blog, tooling, code examples, support, and 29 more developer resources.'
-random_paper: 15
+random_paper: 17
 score:
   band: emerging
   composite: 20.2
@@ -229,9 +231,9 @@ score:
       mean: 15.1
       score: 5.9
       weight: 0.15
-    base: 21.54
+    base: 21.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.16
+    uncapped: 20.2
   coverage:
     artifact_dirs: 6
     catalog_earned: 35.0
@@ -244,7 +246,7 @@ score:
     access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 7.8
-    developer_ergonomics: 41.7
+    developer_ergonomics: 41.9
     discoverability: 62.5
     operational_transparency: 28.6
   previous_composite: 20.2
@@ -255,8 +257,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

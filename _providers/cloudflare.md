@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 71.7
-  scored_at: '2026-11-28'
+  score: 73.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2606
   human_in_the_loop: 93
@@ -13334,6 +13336,66 @@ apis:
     question: Can I invite a whole team to my organization in one request?
   phrasing_ops: 5
   slug: cloudflare-organization-members-api
+- description: The AI Gateway proxy endpoint accepts requests in each provider's native API format and forwards them through Cloudflare's edge with analytics, caching, retries, rate limiting, fallback, and guardrail
+  name: Cloudflare AI Gateway Proxy
+  slug: cloudflare-ai-gateway-proxy
+- description: Unified REST API launched May 21, 2026 that lets developers call any supported model through a single endpoint instead of formatting requests for each provider individually. Sits alongside the provide
+  name: Cloudflare AI Gateway Unified REST API
+  slug: cloudflare-ai-gateway-unified-api
+- description: Cloudflare-hosted remote MCP server that exposes AI Gateway control-plane operations to MCP-compatible AI agents.
+  name: AI Gateway MCP Server
+  slug: ai-gateway-mcp
+- baseURL: https://gateway.ai.cloudflare.com
+  baseurl_source: declared
+  conformant_ops: 2
+  description: The Gateways API from Cloudflare AI Gateway — 2 operation(s) for gateways.
+  name: Cloudflare AI Gateway Gateways API
+  phrasing_intents:
+  - id: aig-config-list-gateway
+    intent: List AI Gateways
+    question: Which AI Gateways are configured in my account?
+  - id: aig-config-create-gateway
+    intent: Create an AI Gateway
+    question: How do I create a new AI Gateway with caching and rate limiting?
+  - id: aig-config-get-gateway-url
+    intent: Get an AI Gateway's endpoint URL
+    question: What endpoint URL does my AI Gateway use for a given provider?
+  - id: aig-config-delete-gateway
+    intent: Delete an AI Gateway
+    question: How do I permanently delete an AI Gateway and its stored logs?
+  - id: aig-config-fetch-gateway
+    intent: Get an AI Gateway's configuration
+    question: What caching, rate limiting and authentication settings does my AI Gateway have?
+  - id: aig-config-update-gateway
+    intent: Update an AI Gateway's settings
+    question: How do I change the rate limiting on an existing AI Gateway?
+  phrasing_ops: 6
+  slug: cloudflare-ai-gateway-gateways-api
+- baseURL: https://gateway.ai.cloudflare.com
+  baseurl_source: declared
+  description: The Logs API from Cloudflare AI Gateway — 1 operation(s) for logs.
+  name: Cloudflare AI Gateway Logs API
+  phrasing_intents:
+  - id: aig-config-delete-gateway-logs
+    intent: Delete AI Gateway logs
+    question: How do I clear old AI Gateway logs?
+  - id: aig-config-list-gateway-logs
+    intent: List AI Gateway request and response logs
+    question: How do I see the requests and responses my AI Gateway handled?
+  - id: aig-config-get-gateway-log-detail
+    intent: Get an AI Gateway log entry
+    question: What was the full request and response for one AI Gateway log entry?
+  - id: aig-config-patch-gateway-log
+    intent: Update metadata on an AI Gateway log
+    question: How do I add a score or feedback to an AI Gateway log entry?
+  - id: aig-config-get-gateway-log-request
+    intent: Get the request behind a gateway log entry
+    question: What prompt did my AI Gateway actually receive for a log entry?
+  - id: aig-config-get-gateway-log-response
+    intent: Get the response from a gateway log entry
+    question: What did the AI Gateway reply for a log entry?
+  phrasing_ops: 6
+  slug: cloudflare-ai-gateway-logs-api
 arazzos:
 - description: Create a zone IP access rule, list the rules, then remove it.
   name: Cloudflare Block IP Access Rule
@@ -13404,7 +13466,7 @@ arazzos:
 - description: Find a DNS record by name and update it if present, otherwise create it.
   name: Cloudflare Upsert DNS Record
   slug: cloudflare-upsert-dns-record-workflow
-artifact_total: 1157
+artifact_total: 1162
 asyncapis:
 - description: Cloudflare Notifications sends webhook events to configured endpoints when various alerts fire across your account. Webhooks deliver JSON payloads for events including DDoS attacks, SSL certificate ex
   name: Cloudflare Notifications Webhooks
@@ -14365,6 +14427,82 @@ common:
   title: ''
   type: DataLicense
   url: data-license/cloudflare-data-license.yml
+- group: start
+  title: ''
+  type: Portal
+  url: https://developers.cloudflare.com/ai-gateway/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developers.cloudflare.com/ai-gateway/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.cloudflare.com/ai-gateway/usage/providers/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cloudflare/security-audit-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cloudflare/moltworker
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cloudflare/vibesdk
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cloudflare/kitesurf
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cloudflare/cloudflare-os
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cloudflare/computer
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cloudflare/vinext
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cloudflare/nimbus
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cloudflare/artifact-fs
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cloudflare/polystella
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://cloudflare.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://developers.cloudflare.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://developers.cloudflare.com/.well-known/skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.cloudflare.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.cloudflare.com/.well-known/skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.cloudflare.com/.well-known/agent-skills/index.json
 created: 2024/04/14
 description: Cloudflare is a global network designed to make everything you connect to the Internet secure, private, fast, and reliable.
 examples:
@@ -15427,18 +15565,18 @@ modified: '2026-05-22'
 name: Cloudflare
 nav: Providers
 network: true
-overview: 'Cloudflare publishes 25 API contracts, indexed on the [APIs.io](https://apis.io/) network as 643 APIs, including Workers AI Clef Decision Models API, Waiting Room API, Workflows API, and 640 more. Tagged areas include AI Gateway, API Gateway, Artificial Intelligence, CDN, and Cloud.
+overview: 'Cloudflare publishes 25 API contracts, indexed on the [APIs.io](https://apis.io/) network as 648 APIs, including Workers AI Clef Decision Models API, Waiting Room API, Workflows API, and 645 more. Tagged areas include AI Gateway, API Gateway, Artificial Intelligence, CDN, and Cloud.
 
 
   The Cloudflare catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 17 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Cloudflare''s developer surface includes signup flow, API reference, authentication, developer portal, getting-started guide, engineering blog, pricing, and 138 more developer resources.'
+  Cloudflare''s developer surface includes signup flow, API reference, authentication, developer portal, getting-started guide, engineering blog, pricing, and 157 more developer resources.'
 plans:
 - name: Cloudflare Plans Pricing
   plan_count: 6
   slug: cloudflare-plans-pricing
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 5
   name: Cloudflare Rate Limits
@@ -15493,7 +15631,7 @@ rules:
   slug: cloudflare-spectral-rules
 score:
   band: exemplar
-  composite: 82.9
+  composite: 83.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -15508,22 +15646,22 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 75.56
+    base: 75.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 82.93
+    uncapped: 82.97
   coverage:
-    artifact_dirs: 53
+    artifact_dirs: 55
     catalog_earned: 79.0
     catalog_earned_first_party: 12.0
     catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 83.0
     contract_governance: 45.5
     contract_quality: 82.1
-    developer_ergonomics: 91.1
+    developer_ergonomics: 91.3
     discoverability: 73.3
     operational_transparency: 57.1
   jurisdiction:
@@ -15548,8 +15686,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -15612,6 +15750,11 @@ tags:
 - Web Performance
 - Cloudflare
 - A2A
+- LLM
+- Observability
+- Caching
+- Rate Limiting
+- Workers AI
 use_cases:
 - Accelerate and protect websites and web applications
 - Deploy serverless applications at the edge

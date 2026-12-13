@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -26,23 +27,24 @@ agent_readiness:
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-28'
-api_count: 4
+  score: 17.5
+  scored_at: '2026-12-12'
+api_count: 5
 apis:
 - description: URL-invocation API to open the Waze app from an external link to locate an address, drop a pin, or start navigation. Query params include ll (lat,lon), q (search), navigate, z (zoom), favorite, and av
   name: Waze Deep Links
@@ -56,8 +58,38 @@ apis:
 - description: Partner-gated SDK for transportation apps to add ETA and routing points and trip-data collection using Waze real-time traffic and location data.
   name: Waze Transport SDK
   slug: waze-transport-sdk
-artifact_total: 7
+- baseURL: https://dl.google.com
+  baseurl_source: declared
+  description: Waze API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-10); not the provider's own document.
+  name: Waze API
+  slug: waze-api
+artifact_total: 11
 common:
+- group: design
+  href: https://artifacts.apis.io/waze/rules/waze-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/waze-rules.yml
+- group: design
+  href: https://artifacts.apis.io/waze/json-ld/waze-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/waze-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/waze/vocabulary/waze-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/waze-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/waze/data-model/waze-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/waze-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/waze/conformance/waze-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/waze-conformance.yml
 - group: other
   href: https://artifacts.apis.io/waze/hosts/waze-hosts.yml
   title: ''
@@ -187,56 +219,88 @@ coverage:
 created: '2026-07-17'
 description: Waze is a Google-owned, community-driven navigation and real-time traffic application. Its developer surface is not a self-service JSON REST API but a set of public URL-invocation and embed contracts plus partner-gated data and SDK programs. Waze Deep Links open the Waze app from a URL to locate an address, drop a pin, or start turn-by-turn navigation; the Waze iFrame embeds the interactive Live Map in any web page; Waze for Cities Data Feeds let agencies exchange road-closure, incident, and working-vehicle data (CIFS, WZDx, DATEX II, ESRI) and receive a partner-specific JSON alerts feed; the Waze Transport SDK gives transportation apps ETA/routing and trip-data collection; and the Waze Audio Kit surfaces audio content in-drive. Developer documentation is hosted on Google for Developers at developers.google.com/waze and partner programs are provisioned through the Waze Partner Hub.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/waze.png
+json_schemas:
+- name: PostV1BetaModelsGemini35FlashGeneratecontentRequest
+  property_count: 1
+  slug: waze-post-v1-beta-models-gemini35-flash-generatecontent-request
+jsonld:
+- class_count: 1
+  name: Waze Context
+  property_count: 1
+  slug: waze-context
 layout: provider
 modified: '2026-11-12'
 name: Waze
 nav: Providers
 network: true
-overview: 'Waze is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Mobility, Navigation, Maps, and Traffic.
+overview: 'Waze is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Mobility, Navigation, Maps, and Traffic.
 
 
-  Waze''s developer surface includes documentation, getting-started guide, support, engineering blog, authentication, and 20 more developer resources.'
-random_paper: 23
+  The Waze catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Waze''s developer surface includes documentation, getting-started guide, support, engineering blog, authentication, and 25 more developer resources.'
+random_paper: 19
+rules:
+- authorship: generated
+  effective_rule_count: 80
+  extends:
+  - spectral:oas
+  name: Waze API Rules
+  rule_count: 39
+  severity_counts:
+    error: 37
+    hint: 0
+    info: 1
+    warn: 1
+  slug: waze-rules
 score:
   band: thin
-  composite: 29.2
+  composite: 37.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.56
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 25.5
+      score: 30.4
       weight: 0.15
-    base: 27.62
+    base: 35.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.18
+    uncapped: 37.61
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 40.0
+    artifact_dirs: 29
+    catalog_earned: 56.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 75.0
+    catalog_gap: 58.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.4
   facets:
     access_clarity: 42.6
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 50.0
+    contract_governance: 22.0
+    contract_quality: 21.2
+    developer_ergonomics: 48.8
     discoverability: 78.6
     operational_transparency: 9.5
   previous_composite: 29.2
-  provenance: null
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

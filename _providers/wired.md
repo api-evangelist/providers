@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Wired provides standard RSS feeds for its main content stream and individual topic categories including Business, Science, Security, Politics, Gear, Ideas, Culture, and AI. These feeds allow developer
@@ -222,7 +224,7 @@ plans:
 - name: Wired Plans Pricing
   plan_count: 3
   slug: wired-plans-pricing
-random_paper: 19
+random_paper: 7
 rate_limits:
 - limit_count: 5
   name: Wired Rate Limits
@@ -250,9 +252,9 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 22.19
+    base: 22.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.83
+    uncapped: 21.79
   coverage:
     artifact_dirs: 19
     catalog_earned: 53.8
@@ -265,7 +267,7 @@ score:
     access_clarity: 38.3
     contract_governance: 23.5
     contract_quality: 12.7
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 57.1
     operational_transparency: 7.1
   jurisdiction:
@@ -281,8 +283,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

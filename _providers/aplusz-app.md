@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 50.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -77,8 +79,13 @@ apis:
   description: The Routes API from aplusz-app — 1 operation(s) for routes.
   name: aplusz-app Routes API
   slug: aplusz-app-routes-api
-artifact_total: 18
+artifact_total: 17
 common:
+- group: other
+  href: https://artifacts.apis.io/aplusz-app/capabilities/aplusz-app-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/aplusz-app-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/aplusz-app/agentic-access/aplusz-app-agentic-access.yml
   title: ''
@@ -214,6 +221,14 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/dagrang-repository/aplusz
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://aplusz.app/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://aplusz.app/.well-known/skills/index.json
 created: '2026-10-29'
 description: AplusZ is a travel search platform that helps users find the absolute lowest air ticket price for any route on any day. It offers free unlimited searches, exact best date and price, saved routes, reminders, calendar export, offline functionality, and a Pro plan with unlimited route sets and swaps. The service provides a public fare API (OpenAPI) at https://aplusz.app/openapi.json for developers to query flight pricing data programmatically.
 image: https://aplusz.app/assets/icons/icon-192.png
@@ -241,12 +256,12 @@ overview: 'aplusz-app publishes 1 API contract, indexed on the [APIs.io](https:/
   The aplusz-app catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  aplusz-app''s developer surface includes documentation, API reference, support, engineering blog, pricing, and 24 more developer resources.'
+  aplusz-app''s developer surface includes documentation, API reference, support, engineering blog, pricing, and 27 more developer resources.'
 plans:
 - name: aplusz-app Plans Pricing
   plan_count: 1
   slug: aplusz-app-plans-pricing
-random_paper: 23
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: aplusz-app Rate Limits
@@ -264,38 +279,33 @@ rules:
     info: 1
     warn: 1
   slug: aplusz-app-rules
-scopes:
-- name: aplusz-app Scopes
-  scope_count: 0
-  slug: aplusz-app-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 44.3
+  band: thin
+  composite: 33.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.88
+      contribution: 0.24
       facet: regulatory
       mean: 15.1
-      score: 34.3
+      score: 16.7
       weight: 0.15
-    base: 41.46
+    base: 32.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.34
+    uncapped: 33.2
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 64.2
     catalog_earned_first_party: 8.0
     catalog_gap: 50.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -11.1
   facets:
-    access_clarity: 42.6
+    access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 59.6
-    developer_ergonomics: 30.2
+    developer_ergonomics: 13.3
     discoverability: 75.0
     operational_transparency: 14.3
   needs_work:
@@ -320,10 +330,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 16.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

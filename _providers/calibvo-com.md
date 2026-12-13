@@ -36,6 +36,11 @@ apis:
   slug: calibvo-com-mcp-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/calibvo-com/capabilities/calibvo-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/calibvo-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/calibvo-com/agentic-access/calibvo-com-agentic-access.yml
   title: ''
@@ -178,7 +183,7 @@ overview: 'Calibvo publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Calibvo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Calibvo''s developer surface includes support, pricing, authentication, and 23 more developer resources.'
+  Calibvo''s developer surface includes support, pricing, authentication, and 24 more developer resources.'
 plans:
 - name: Calibvo Plans Pricing
   plan_count: 2
@@ -197,6 +202,7 @@ rules:
     info: 5
     warn: 1
   slug: calibvo-com-rules
+screenshot: https://apis.io/screenshots/calibvo-com/calibvo-com-2026-12-08T195211.png
 security:
 - kind: authentication
   name: Calibvo Authentication

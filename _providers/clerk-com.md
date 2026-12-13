@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -37,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 67.2
-  scored_at: '2026-11-28'
+  score: 72.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 288
   human_in_the_loop: 16
@@ -54,7 +56,7 @@ agentic_access:
   operation_count: 453
   slug: clerk-com-agentic-access
   summary_line: 453 operations · 288 acting · 16 human-in-the-loop
-api_count: 8
+api_count: 9
 apis:
 - baseURL: https://api.clerk.com/v1
   baseurl_source: declared
@@ -1311,9 +1313,6 @@ apis:
 - description: 'Browser-facing API consumed by Clerk''s frontend SDKs and ClerkJS for sign-up, sign-in, session refresh, and user profile mutations. Endpoint is instance-specific (subdomain on clerk.accounts.dev or a '
   name: Clerk Frontend API
   slug: frontend-api
-- description: Webhook events delivered via Svix for user, session, organization, email, SMS, and role lifecycle changes. Customers configure endpoints in the dashboard and verify signatures with the Svix libraries.
-  name: Clerk Webhooks (Svix)
-  slug: webhooks
 - description: Official ClerkJS browser library and monorepo of framework adapters (Next.js, React, Expo, React Router, Astro, Chrome Extension, TanStack). Powers Clerk's prebuilt UI components and headless hooks.
   name: Clerk JavaScript SDK
   slug: javascript
@@ -1450,6 +1449,11 @@ apis:
     question: Can I take a user off the SSO bypass allowlist?
   phrasing_ops: 3
   slug: clerk-com-sso-bypass-api
+- baseURL: https://api.clerk.com/v1
+  baseurl_source: declared
+  description: 'Logs record events in your application, such as sign-ins, sign-ups, and user updates. Use these endpoints to look up and debug specific events, by hand or through an agent. Logs only include requests '
+  name: Clerk Logs API
+  slug: clerk-com-logs-api
 - baseURL: https://api.clerk.com/v1
   baseurl_source: declared
   description: Endpoints for managing API Keys
@@ -1757,7 +1761,10 @@ apis:
     question: How do I lift the ban on one user I banned by mistake?
   phrasing_ops: 35
   slug: clerk-com-users-api
-artifact_total: 318
+- description: Webhook events delivered via Svix for user, session, organization, email, SMS, and role lifecycle changes. Customers configure endpoints in the dashboard and verify signatures with the Svix libraries.
+  name: Clerk Webhooks (Svix)
+  slug: webhooks
+artifact_total: 362
 collections:
 - collection_type: postman
   name: Clerk Backend Account Portal API
@@ -2228,6 +2235,119 @@ collections:
   name: Clerk Webhook Events
   slug: open-clerk-webhooks
 common:
+- group: design
+  href: https://artifacts.apis.io/clerk-com/rules/clerk-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/clerk-rules.yml
+- group: design
+  href: https://artifacts.apis.io/clerk-com/rules/clerk-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/clerk-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/clerk-com/rules/clerk-com-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/clerk-com-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/clerk-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/clerk-com/data-model/clerk-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/clerk-com-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/clerk-com/cli/clerk-com-cli.yml
+  title: ''
+  type: CLI
+  url: cli/clerk-com-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/clerk-com/changelog/clerk-com-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/clerk-com-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/clerk-com/conventions/clerk-com-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/clerk-com-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/clerk-com/conventions/clerk-com-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/clerk-com-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.clerk.com/
+- group: design
+  href: https://artifacts.apis.io/clerk-com/errors/clerk-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/clerk-com-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/clerk-com/conformance/clerk-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/clerk-com-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/clerk-com/overlays/clerk-com-account-portal-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/clerk-com-account-portal-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/clerk-com/llms/clerk-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/clerk-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/clerk-com/mcp/clerk-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/clerk-com-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/clerk-com/well-known/clerk-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/clerk-com-security.txt
+- group: auth
+  href: https://artifacts.apis.io/clerk-com/well-known/clerk-com-beta-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/clerk-com-beta-security.txt
+- group: agent
+  href: https://artifacts.apis.io/clerk-com/well-known/clerk-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/clerk-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/clerk-com/hosts/clerk-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/clerk-com-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/clerk-com/integrations/clerk-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/clerk-com-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/clerk-com/vendors/clerk-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/clerk-com-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://clerk.com/docs/guides/ai/mcp/clerk-mcp-server
+- group: auth
+  href: https://artifacts.apis.io/clerk-com/security/clerk-com-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/clerk-com-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/clerk-com/vendor-facets/clerk-com-vendor-facets.yml
   title: ''
@@ -2322,10 +2442,6 @@ common:
   title: ''
   type: OpenAPIRepository
   url: https://github.com/clerk/openapi-specs
-- group: other
-  title: ''
-  type: X
-  url: https://x.com/ClerkDev
 - group: build
   title: ''
   type: SDKs
@@ -2584,6 +2700,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/clerk-com-data-license.yml
+coverage:
+  checked: '2026-12-08'
+  detail: Documentation is served as HTML and no machine‑readable OpenAPI/AsyncAPI/GraphQL spec was found.
+  evidence:
+  - status: 200
+    url: https://clerk.com/docs
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-22'
 description: Clerk is a complete user management and authentication infrastructure platform offering embeddable UI components, flexible APIs, and admin dashboards. It provides full-stack authentication including multi-factor authentication, social sign-on, passkeys, organizations for B2B SaaS, billing, session management, and machine-to-machine authentication, with SDKs spanning Next.js, React, Expo, iOS, Android, Go, Python, Ruby, Java, PHP, and C#.
 examples:
@@ -2681,6 +2805,126 @@ json_schemas:
 - name: Clerk Client
   property_count: 10
   slug: clerk-client
+- name: AdjustCreditBalanceRequest
+  property_count: 5
+  slug: clerk-com-adjust-credit-balance-request
+- name: ApplyCommerceDiscountRequest
+  property_count: 1
+  slug: clerk-com-apply-commerce-discount-request
+- name: Client-2
+  property_count: 11
+  slug: clerk-com-client-2
+- name: Client.Client
+  property_count: 11
+  slug: clerk-com-client-client
+- name: CreateBillingPriceRequest
+  property_count: 6
+  slug: clerk-com-create-billing-price-request
+- name: DirectoryGroupMember
+  property_count: 3
+  slug: clerk-com-directory-group-member
+- name: DirectoryGroup
+  property_count: 4
+  slug: clerk-com-directory-group
+- name: ExtendFreeTrialRequest
+  property_count: 1
+  slug: clerk-com-extend-free-trial-request
+- name: JWTTemplate
+  property_count: 10
+  slug: clerk-com-jwttemplate
+- name: LogGroup
+  property_count: 13
+  slug: clerk-com-log-group
+- name: LogSchemaList
+  property_count: 3
+  slug: clerk-com-log-schema-list
+- name: LogSchema
+  property_count: 7
+  slug: clerk-com-log-schema
+- name: Log
+  property_count: 19
+  slug: clerk-com-log
+- name: LogWithPayload
+  property_count: 19
+  slug: clerk-com-log-with-payload
+- name: OAuth.DynamicClientRegistrationRequest
+  property_count: 6
+  slug: clerk-com-oauth-dynamic-client-registration-request
+- name: PasswordHasher
+  property_count: 0
+  slug: clerk-com-password-hasher
+- name: PlatformApplicationResponse
+  property_count: 3
+  slug: clerk-com-platform-application-response
+- name: Application Transfer
+  property_count: 9
+  slug: clerk-com-platform-application-transfer-response
+- name: PlatformConfigPatchRequest
+  property_count: 0
+  slug: clerk-com-platform-config-patch-request
+- name: PlatformConfigPatchResponse
+  property_count: 4
+  slug: clerk-com-platform-config-patch-response
+- name: PlatformConfigResponse
+  property_count: 1
+  slug: clerk-com-platform-config-response
+- name: PlatformConfigSchemaResponse
+  property_count: 4
+  slug: clerk-com-platform-config-schema-response
+- name: PlatformCreateApplicationRequest
+  property_count: 5
+  slug: clerk-com-platform-create-application-request
+- name: PlatformDeletedObjectResponse
+  property_count: 3
+  slug: clerk-com-platform-deleted-object-response
+- name: PlatformDNSCheckResponse
+  property_count: 8
+  slug: clerk-com-platform-dnscheck-response
+- name: PlatformDomainResponse
+  property_count: 14
+  slug: clerk-com-platform-domain-response
+- name: PlatformDomainStatusResponse
+  property_count: 6
+  slug: clerk-com-platform-domain-status-response
+- name: Instance Usage Report
+  property_count: 9
+  slug: clerk-com-platform-instance-usage-response
+- name: List Application Domains Response
+  property_count: 2
+  slug: clerk-com-platform-list-application-domains-response
+- name: List Application Transfers Response
+  property_count: 2
+  slug: clerk-com-platform-list-application-transfers-response
+- name: PlatformListApplicationsResponse
+  property_count: 0
+  slug: clerk-com-platform-list-applications-response
+- name: List Domains Response
+  property_count: 2
+  slug: clerk-com-platform-list-domains-response
+- name: List Instance Users Response
+  property_count: 2
+  slug: clerk-com-platform-list-instance-users-response
+- name: List Redirect URLs Response
+  property_count: 2
+  slug: clerk-com-platform-list-redirect-urls-response
+- name: PlatformUpdateApplicationRequest
+  property_count: 1
+  slug: clerk-com-platform-update-application-request
+- name: PriceTransitionRequest
+  property_count: 2
+  slug: clerk-com-price-transition-request
+- name: ReassignmentMappings
+  property_count: 0
+  slug: clerk-com-reassignment-mappings
+- name: RedirectURL
+  property_count: 5
+  slug: clerk-com-redirect-url
+- name: Session_2
+  property_count: 14
+  slug: clerk-com-session-2
+- name: User
+  property_count: 49
+  slug: clerk-com-user
 - name: Clerk EmailAddress
   property_count: 9
   slug: clerk-emailaddress
@@ -2774,13 +3018,13 @@ modified: '2026-09-16'
 name: Clerk
 nav: Providers
 network: true
-overview: 'Clerk publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 96 APIs, including Account Portal API, Active Sessions API, Actor Tokens API, and 93 more. Tagged areas include Authentication, Authorization, B2B SaaS, CIAM, and Identity and Access Management.
+overview: 'Clerk publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 97 APIs, including Account Portal API, Active Sessions API, Actor Tokens API, and 94 more. Tagged areas include Authentication, Authorization, B2B SaaS, CIAM, and Identity and Access Management.
 
 
-  The Clerk catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Clerk catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Clerk''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, changelog, support, and 71 more developer resources.'
+  Clerk''s developer surface includes CLI, changelog, getting-started guide, authentication, documentation, signup flow, pricing, and 93 more developer resources.'
 plans:
 - name: Clerk Plans Pricing
   plan_count: 3
@@ -2788,7 +3032,7 @@ plans:
 - name: Clerk Price Estimates
   plan_count: 0
   slug: clerk-com-price-estimates
-random_paper: 9
+random_paper: 25
 rate_limits:
 - limit_count: 14
   name: Clerk Rate Limits
@@ -2805,6 +3049,18 @@ rules:
     info: 1
     warn: 4
   slug: clerk-com-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 110
+  extends:
+  - spectral:oas
+  name: Clerk API Rules
+  rule_count: 69
+  severity_counts:
+    error: 46
+    hint: 0
+    info: 2
+    warn: 21
+  slug: clerk-com-rules
 - authorship: unmarked
   effective_rule_count: 50
   extends:
@@ -2819,14 +3075,14 @@ rules:
   slug: clerk-rules
 score:
   band: exemplar
-  composite: 73.3
+  composite: 84.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 3.03
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 35.3
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -2834,48 +3090,54 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 68.89
+    base: 79.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.26
+    uncapped: 84.68
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 84.0
+    artifact_dirs: 52
+    catalog_earned: 93.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 31.0
+    catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 11.1
   facets:
-    access_clarity: 83.0
-    contract_governance: 27.3
-    contract_quality: 71.3
-    developer_ergonomics: 72.6
-    discoverability: 80.0
-    operational_transparency: 66.7
+    access_clarity: 95.7
+    contract_governance: 45.5
+    contract_quality: 80.7
+    developer_ergonomics: 79.5
+    discoverability: 90.0
+    operational_transparency: 76.2
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 73.3
+  previous_composite: 73.6
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 154
+      marker_coverage: 38.3
+      total: 81
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 27.8
@@ -2893,6 +3155,14 @@ security:
   name: Clerk Vulnerability Disclosure
   slug: clerk-com-vulnerability-disclosure
   summary_line: security.txt · contact published
+- kind: trust-center
+  name: Clerk Trust Center
+  slug: clerk-com-trust-center
+  summary_line: SOC 2
+skill_count: 1
+skills:
+- name: get-client
+  slug: clerk-com-get-client
 slug: clerk-com
 tags:
 - Authentication

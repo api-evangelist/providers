@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-28'
+  score: 21.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://app.emuluxe.com
@@ -53,7 +55,7 @@ apis:
   description: 'emuluxe-com API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: emuluxe-com API
   slug: emuluxe-com-api
-artifact_total: 12
+artifact_total: 11
 common:
 - group: commercial
   href: https://artifacts.apis.io/emuluxe-com/plans/emuluxe-com-plans-pricing.yml
@@ -282,7 +284,7 @@ plans:
 - name: emuluxe-com Plans Pricing
   plan_count: 3
   slug: emuluxe-com-plans-pricing
-random_paper: 19
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: emuluxe-com Rate Limits
@@ -300,25 +302,20 @@ rules:
     info: 1
     warn: 1
   slug: emuluxe-com-rules
-scopes:
-- name: emuluxe-com Scopes
-  scope_count: 0
-  slug: emuluxe-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 56.2
+  band: developing
+  composite: 54.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.51
+      contribution: 1.14
       facet: regulatory
       mean: 15.1
-      score: 31.8
+      score: 22.7
       weight: 0.15
-    base: 53.69
+    base: 52.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.2
+    uncapped: 53.99
   coverage:
     artifact_dirs: 41
     catalog_earned: 71.8
@@ -326,12 +323,12 @@ score:
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -2.2
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
     contract_quality: 23.9
-    developer_ergonomics: 77.9
+    developer_ergonomics: 73.7
     discoverability: 73.2
     operational_transparency: 42.9
   needs_work:
@@ -340,7 +337,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.9
+  previous_composite: 56.2
   provenance:
     conformance: derived
     contracts:
@@ -355,9 +352,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 22.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

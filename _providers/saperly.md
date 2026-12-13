@@ -1,8 +1,11 @@
 ---
 access_model:
   confidence: high
-  label: Enterprise
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Enterprise · Self-serve signup
+  onboarding: self-serve
   pricing: enterprise
   public: false
   source:
@@ -17,10 +20,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.7
-  scored_at: '2026-11-28'
+  score: 56.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 3
@@ -58,81 +63,257 @@ apis:
   baseurl_source: declared
   description: Manage the scoped `sk_` API keys agents use to call Saperly. Each key carries a set of scopes, an optional number allow-list, and an optional spend cap; revoke a key when it is no longer needed.
   name: Saperly API Token Registry API
+  phrasing_intents:
+  - id: api-token-registry.create
+    intent: Create a scoped API token
+    question: How do I create an API token scoped to certain numbers?
+  - id: api-token-registry.revoke
+    intent: Revoke an API token
+    question: How do I revoke an API token I issued?
+  phrasing_ops: 2
   slug: saperly-api-token-registry-api
 - baseURL: https://api.saperly.com
   baseurl_source: declared
   description: Ask the built-in workspace assistant a natural-language question and get a text answer back. Backed by an in-network model; availability depends on the operator configuration.
   name: Saperly Assistant API
+  phrasing_intents:
+  - id: assistant.answer
+    intent: Ask the workspace assistant a question
+    question: Can my agent answer a question about our workspace?
+  phrasing_ops: 1
   slug: saperly-assistant-api
 - baseURL: https://api.saperly.com
   baseurl_source: declared
   description: Connections — the handler bound to a phone number that answers and talks. Hosted lines run an in-network voice assistant (pick the model, voice, language, and MCP tools); manual lines forward turns to
   name: Saperly Connections API
+  phrasing_intents:
+  - id: connections.list
+    intent: List connections in the workspace
+    question: Which connections are set up in my Saperly workspace?
+  - id: connections.create
+    intent: Create a connection
+    question: How do I provision a new connection with a backend and instructions?
+  - id: connections.get
+    intent: Get a connection
+    question: What backend and language is a specific connection configured with?
+  - id: connections.update
+    intent: Update a connection
+    question: How do I change the language or instructions on an existing connection?
+  - id: connections.delete
+    intent: Delete a connection
+    question: How do I remove a connection I no longer need?
+  phrasing_ops: 5
   slug: saperly-connections-api
 - baseURL: https://api.saperly.com
   baseurl_source: declared
   description: Track opt-in consent for contacts on your numbers. Record, revoke, list, and check the consent that backs your outbound messaging compliance. (Inbound STOP/START opt-out is handled automatically by th
   name: Saperly Consent API
+  phrasing_intents:
+  - id: consent.list
+    intent: List consent records
+    question: Which data consent records exist in my workspace?
+  - id: consent.record
+    intent: Record contact consent
+    question: How do I record that a contact consented to messages?
+  - id: consent.revoke
+    intent: Revoke a contact's consent
+    question: How do I revoke a contact's consent to be messaged?
+  - id: consent.check
+    intent: Check whether a contact has consent
+    question: Does a contact still have active consent?
+  phrasing_ops: 4
   slug: saperly-consent-api
 - baseURL: https://api.saperly.com
   baseurl_source: declared
   description: The customVoices API from Saperly — 2 operation(s) for customvoices.
   name: Saperly Custom Voices API
+  phrasing_intents:
+  - id: customVoices.list
+    intent: List my custom voices
+    question: Which custom voices have I uploaded?
+  - id: customVoices.create
+    intent: Upload a custom voice sample
+    question: How do I upload a custom voice for my agent?
+  - id: customVoices.get
+    intent: Get a custom voice
+    question: Is my custom voice ready to use yet?
+  - id: customVoices.delete
+    intent: Delete a custom voice
+    question: How do I delete a custom voice I no longer need?
+  phrasing_ops: 4
   slug: saperly-customvoices-api
 - baseURL: https://api.saperly.com
   baseurl_source: declared
   description: Service liveness. A lightweight, unauthenticated probe for uptime checks and load balancers.
   name: Saperly Health API
+  phrasing_intents:
+  - id: health.check
+    intent: Check the service is alive
+    question: Is the Saperly service up and running?
+  phrasing_ops: 1
   slug: saperly-health-api
 - baseURL: https://api.saperly.com
   baseurl_source: declared
   description: 'Provision and manage scoped `sk_` API keys for the workspace. The workspace is always read from the calling key, never from client input. A key holding the `keys:admin` scope can mint child keys (and '
   name: Saperly Keys API
+  phrasing_intents:
+  - id: keys.list
+    intent: List the workspace's API keys
+    question: Which API keys does my workspace currently have?
+  - id: keys.mint
+    intent: Mint a scoped API key
+    question: How do I create a scoped API key with limited access?
+  - id: keys.revoke
+    intent: Revoke an API key
+    question: How do I permanently disable an API key?
+  phrasing_ops: 3
   slug: saperly-keys-api
 - baseURL: https://api.saperly.com
   baseurl_source: declared
   description: 'Discover the spoken languages a connection can use (its `language` field). The list is derived from the voice catalogue — every language here has at least one voice that speaks it (see `GET /voices`) '
   name: Saperly Languages API
+  phrasing_intents:
+  - id: languages.list
+    intent: List supported spoken languages
+    question: Which spoken languages does Saperly support?
+  phrasing_ops: 1
   slug: saperly-languages-api
 - baseURL: https://api.saperly.com
   baseurl_source: declared
   description: Send and list SMS messages on your numbers. Outbound sends are billed per segment and pass through opt-out (STOP) and spend-limit enforcement before reaching the carrier; inbound messages are recorded
   name: Saperly Messaging API
+  phrasing_intents:
+  - id: messaging.send
+    intent: Send an SMS
+    question: How do I send a text message from my Saperly number?
+  - id: messaging.list
+    intent: List SMS messages
+    question: How do I see the text messages sent to or from a number?
+  phrasing_ops: 2
   slug: saperly-messaging-api
 - baseURL: https://api.saperly.com
   baseurl_source: declared
   description: 'Phone numbers — provision, list, release, and configure the lines in your workspace. Bind a connection to a number to make it answer calls and messages, set a per-number webhook, and override the SMS '
   name: Saperly Numbers API
+  phrasing_intents:
+  - id: numbers.list
+    intent: List phone numbers in the workspace
+    question: Which phone numbers are provisioned in my workspace?
+  - id: numbers.provision
+    intent: Provision a phone number
+    question: How do I get a new phone number in a specific area code?
+  - id: numbers.get
+    intent: Get a phone number
+    question: What are the details of one phone number?
+  - id: numbers.release
+    intent: Release a phone number
+    question: How do I free up a phone number I no longer need?
+  - id: numbers.assignConnection
+    intent: Bind a connection to a number
+    question: How do I route calls and messages on a number to a connection?
+  - id: numbers.setWebhook
+    intent: Set a number's manual-mode brain URL
+    question: How do I set a per-number fallback brain URL for manual-mode conversations?
+  - id: numbers.setSmsSenderId
+    intent: Set a number's SMS sender ID
+    question: How do I make a number send SMS from an alphanumeric sender ID?
+  - id: numbers.setCallerIdName
+    intent: Set a number's outbound caller ID name
+    question: How do I show a name instead of the number on outgoing calls?
+  phrasing_ops: 8
   slug: saperly-numbers-api
 - baseURL: https://api.saperly.com
   baseurl_source: declared
   description: Pricing — get a live quote for what a phone number will cost before you provision it. Returns the customer-facing monthly and upfront prices for a given country and number type, so you can confirm the
   name: Saperly Pricing API
+  phrasing_intents:
+  - id: pricing.quote
+    intent: Quote the price of a phone number
+    question: How much would a local phone number cost in a given country?
+  phrasing_ops: 1
   slug: saperly-pricing-api
 - baseURL: https://api.saperly.com
   baseurl_source: declared
   description: Read metered usage for the workspace — call and message counts, total call cost and duration, and the current prepaid balance. Aggregated over an optional time window; the balance is point-in-time.
   name: Saperly Usage API
+  phrasing_intents:
+  - id: usage.summary
+    intent: Get a usage summary
+    question: How much has my workspace used of each Saperly product?
+  phrasing_ops: 1
   slug: saperly-usage-api
 - baseURL: https://api.saperly.com
   baseurl_source: declared
   description: Place and control outbound calls and fetch call records. Audio always stays in-network — there is no live media-control surface here by design. Funds are reserved on start and settled from the carrier
   name: Saperly Voice API
+  phrasing_intents:
+  - id: voice.place
+    intent: Place an outbound call
+    question: How do I dial a number from my Saperly number?
+  - id: voice.list
+    intent: List outbound calls
+    question: Which outbound calls have I placed?
+  - id: voice.end
+    intent: End a live call
+    question: How do I hang up a call that's still ringing or in progress?
+  - id: voice.transfer
+    intent: Blind transfer a live call
+    question: How do I transfer a live call to another number without speaking to the recipient?
+  - id: voice.get
+    intent: Get a call
+    question: What are the details of a specific call?
+  - id: voice.recording
+    intent: Get a call recording
+    question: Where do I download the audio recording of a call?
+  - id: voice.transcript
+    intent: Get a call transcript
+    question: What did the caller and recipient say during a call?
+  phrasing_ops: 7
   slug: saperly-voice-api
 - baseURL: https://api.saperly.com
   baseurl_source: declared
   description: Discover the in-network text-to-speech voices a hosted connection can speak with. Each voice carries its language, so this endpoint also doubles as the catalogue of supported spoken languages (use a v
   name: Saperly Voices API
+  phrasing_intents:
+  - id: voices.list
+    intent: List available voices
+    question: Which text-to-speech voices are available?
+  phrasing_ops: 1
   slug: saperly-voices-api
 - baseURL: https://api.saperly.com
   baseurl_source: declared
   description: Workspace administration — read the members, API tokens, webhook endpoints, and audit log for a workspace. Dashboard/management routes keyed by the workspace slug in the path.
   name: Saperly Workspace API
+  phrasing_intents:
+  - id: workspace.members
+    intent: List the members of a workspace
+    question: Who are the members of my workspace?
+  - id: workspace.api-tokens
+    intent: List the API tokens of a workspace
+    question: Which API tokens exist in my workspace?
+  - id: workspace.webhooks
+    intent: List the webhook endpoints of a workspace
+    question: What webhook endpoints are registered in my workspace?
+  - id: workspace.create-webhook
+    intent: Create a webhook endpoint
+    question: How do I register a new webhook endpoint that posts to my URL?
+  - id: workspace.webhook-deliveries
+    intent: List a webhook's delivery attempts
+    question: Did my webhook endpoint receive recent deliveries?
+  - id: workspace.audit-events
+    intent: List the audit events of a workspace
+    question: Who changed what in my workspace recently?
+  phrasing_ops: 6
   slug: saperly-workspace-api
 - baseURL: https://api.saperly.com
   baseurl_source: declared
   description: Invite teammates to a workspace by email address.
   name: Saperly Workspace Invitations API
+  phrasing_intents:
+  - id: workspace-invitations.send
+    intent: Invite a member to a workspace
+    question: How do I invite a teammate to my workspace by email?
+  phrasing_ops: 1
   slug: saperly-workspace-invitations-api
 artifact_total: 32
 asyncapis:
@@ -357,6 +538,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/saperly-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/saperly/saperly-mcp
 created: '2026-10-07'
 description: 'Saperly is the phone carrier for AI agents: one API call gives an agent a real phone number with inbound and outbound voice and SMS, routing to a hosted in-network voice agent or to your own runtime (manual mode), and TCPA compliance enforced in the carrier layer — AI disclosure, consent records, 10DLC brand/campaign registration and an append-only audit trail. The v2 REST API at api.saperly.com (48 operations, OpenAPI 3.2) covers numbers, connections, messaging, voice, voices, consent, pricing quotes, usage and ceiling-bounded scoped API keys; a remote MCP server at api.saperly.com/mcp (Streamable HTTP, OAuth 2.1 or sap_sk_ bearer) exposes the same surface as tools, with official Node and Python SDKs, signed webhooks and prepaid usage-based pricing.'
 finops:
@@ -388,12 +573,12 @@ overview: 'Saperly publishes 2 API contracts, indexed on the [APIs.io](https://a
   The Saperly catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Saperly''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, signup flow, pricing, and 39 more developer resources.'
+  Saperly''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, signup flow, pricing, and 40 more developer resources.'
 plans:
 - name: Saperly Plans Pricing
   plan_count: 2
   slug: saperly-plans-pricing
-random_paper: 14
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Saperly Rate Limits
@@ -418,7 +603,7 @@ scopes:
   summary_line: 7 scopes
 score:
   band: strong
-  composite: 56.8
+  composite: 56.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -433,32 +618,32 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.52
+    base: 54.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.76
+    uncapped: 56.74
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 61.8
     catalog_earned_first_party: 8.0
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.3
   facets:
     access_clarity: 63.8
     contract_governance: 35.6
-    contract_quality: 59.8
-    developer_ergonomics: 61.3
+    contract_quality: 64.6
+    developer_ergonomics: 55.2
     discoverability: 75.0
     operational_transparency: 21.4
-  previous_composite: 56.8
+  previous_composite: 58.0
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 16
     mcp: first-party
     skills: derived
@@ -468,8 +653,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 40.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

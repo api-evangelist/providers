@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.4
-  scored_at: '2026-11-28'
+  score: 44.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 1
@@ -193,6 +195,26 @@ common:
   title: ''
   type: DataLicense
   url: data-license/civic-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/civicteam/openclaw-civic-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/civicteam/agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/civicteam/civic-gads
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/civicteam/civic-mcp-gateway
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/civicteam/openclaw-google
 created: '2026-06-14'
 description: Civic is a digital identity and security platform offering authentication, identity verification, and AI agent security infrastructure. Core products include Civic Hub (a Model Context Protocol gateway with guardrails, audit logging, secret management, and instant revocation for AI agents connecting to tools), Civic Auth (OAuth 2.0 / PKCE authentication for web and mobile apps with email, Google, and Web3 wallet sign-in plus embedded wallets on Solana and EVM chains), and Civic Labs (open-source agent infrastructure components). Originally known as a Web3 identity and KYC verification platform issuing Civic Passes (non-transferable on-chain tokens representing verified user attributes), Civic has evolved into a broader agent security layer. The Hub MCP gateway exposes a single Streamable HTTP endpoint backed by 80+ pre-built MCP server integrations and is compatible with 23+ AI agent frameworks.
 examples:
@@ -240,7 +262,7 @@ overview: 'Civic publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Civic catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Civic''s developer surface includes authentication, documentation, getting-started guide, developer portal, signup flow, pricing, engineering blog, and 17 more developer resources.'
+  Civic''s developer surface includes authentication, documentation, getting-started guide, developer portal, signup flow, pricing, engineering blog, and 22 more developer resources.'
 plans:
 - name: Civic Plans Pricing
   plan_count: 7
@@ -248,7 +270,7 @@ plans:
 - name: Civic Price Estimates
   plan_count: 0
   slug: civic-price-estimates
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Civic Rate Limits
@@ -271,8 +293,8 @@ scopes:
   slug: civic-scopes
   summary_line: 2 scopes · clientCredentials
 score:
-  band: developing
-  composite: 53.7
+  band: strong
+  composite: 54.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -287,9 +309,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.7
+    base: 54.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.68
+    uncapped: 54.64
   coverage:
     artifact_dirs: 28
     catalog_earned: 65.3
@@ -297,12 +319,12 @@ score:
     catalog_gap: 49.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.9
   facets:
     access_clarity: 57.4
     contract_governance: 9.8
     contract_quality: 67.1
-    developer_ergonomics: 63.1
+    developer_ergonomics: 67.9
     discoverability: 73.2
     operational_transparency: 33.3
   previous_composite: 53.7
@@ -319,8 +341,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 24.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -28,24 +28,23 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: verified
+    event_surface_described: derived
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: verified
+    openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-28'
+  score: 20.7
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -234,7 +233,7 @@ modified: '2026-08-08'
 name: Martian
 nav: Providers
 network: true
-overview: 'Martian publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Chat Completions API, Messages API, and Models API. Tagged areas include Artificial Intelligence, LLM, Model Router, Gateways, and Cost Optimization.
+overview: 'Martian publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Chat Completions API, Messages API, and Models API. Tagged areas include Artificial Intelligence, LLM, Model Router, Gateways, and Cost Optimization.
 
 
   The Martian catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -245,7 +244,7 @@ plans:
 - name: Martian Plans Pricing
   plan_count: 3
   slug: martian-ai-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 4
   name: Martian Rate Limits
@@ -265,7 +264,7 @@ rules:
   slug: martian-ai-asyncapi-spectral-rules
 score:
   band: developing
-  composite: 44.0
+  composite: 43.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -280,11 +279,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.45
+    base: 44.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.98
+    uncapped: 43.38
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 27
     catalog_earned: 46.8
     catalog_earned_first_party: 0.0
     catalog_gap: 68.3
@@ -294,11 +293,11 @@ score:
   facets:
     access_clarity: 17.0
     contract_governance: 29.5
-    contract_quality: 60.0
+    contract_quality: 57.6
     developer_ergonomics: 65.5
     discoverability: 73.2
     operational_transparency: 23.8
-  previous_composite: 44.0
+  previous_composite: 43.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -314,8 +313,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

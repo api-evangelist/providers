@@ -18,17 +18,18 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-28'
+  score: 34.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 118
   human_in_the_loop: 1
@@ -53,7 +55,7 @@ agentic_access:
   operation_count: 203
   slug: netbird-agentic-access
   summary_line: 203 operations · 118 acting · 1 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.netbird.io
   baseurl_source: declared
@@ -875,7 +877,21 @@ apis:
     question: How do I change a user's password?
   phrasing_ops: 15
   slug: netbird-users-api
-artifact_total: 87
+- baseURL: https://api.netbird.io
+  baseurl_source: declared
+  description: The Agent Network API from NetBird, for agent network.
+  name: NetBird Agent Network API
+  slug: netbird-agent-network-api
+- baseURL: https://api.netbird.io
+  baseurl_source: declared
+  description: The Self-Hosted Proxies API from NetBird, for self-hosted proxies.
+  name: NetBird Self-Hosted Proxies API
+  slug: netbird-self-hosted-proxies-api
+artifact_total: 208
+asyncapis:
+- description: ''
+  name: Netbird Webhooks
+  slug: netbird-webhooks
 collections:
 - collection_type: open
   name: NetBird REST Accounts API
@@ -998,6 +1014,100 @@ collections:
   name: NetBird REST API
   slug: open-netbird
 common:
+- group: design
+  href: https://artifacts.apis.io/netbird/rules/netbird-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/netbird-rules.yml
+- group: design
+  href: https://artifacts.apis.io/netbird/json-ld/netbird-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/netbird-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/netbird/vocabulary/netbird-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/netbird-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/netbird/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/netbird/asyncapi/netbird-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/netbird-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/netbird/data-model/netbird-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/netbird-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/netbird/errors/netbird-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/netbird-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/netbird/conformance/netbird-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/netbird-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/netbird/overlays/netbird-accounts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/netbird-accounts-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/netbird/hosts/netbird-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/netbird-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/netbird/integrations/netbird-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/netbird-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/netbird/vendors/netbird-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/netbird-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/netbird/packages/netbird-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/netbird-packages.yml
+- group: build
+  href: https://artifacts.apis.io/netbird/packages/netbird-packages.yml
+  title: ''
+  type: Packages
+  url: packages/netbird-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://netbird.io/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.netbird.io/auth/sign-in?returnPath=%2F
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.netbird.io/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://netbird.io/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://netbird.io/press
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.netbird.io/agent-network/quickstart
 - group: operate
   href: https://artifacts.apis.io/netbird/rate-limits/netbird-rate-limits.yml
   title: ''
@@ -1065,12 +1175,8 @@ common:
   title: ''
   type: Blog
   url: https://netbird.io/blog/
-- group: agent
-  title: ''
-  type: LlmsText
-  url: https://docs.netbird.io/llms.txt
 created: '2025-02-09'
-description: NetBird is an Open-Source Zero Trust Networking platform that allows you to create secure private networks for your organization or home. We designed NetBird to be simple and fast, requiring near-zero configuration effort and leaving behind the hassle of opening ports, complex firewall rules, VPN gateways, etc.
+description: NetBird is an Open-Source Zero Trust Networking platform that enables organizations and individuals to build secure, private networks without the complexity of traditional VPNs. It leverages WireGuard for high-performance encryption and provides a simple, self‑hosted or cloud‑managed solution that eliminates the need for port forwarding, firewall rule changes, and dedicated VPN gateways. NetBird’s architecture supports seamless peer‑to‑peer connectivity, granular access controls, and real‑time network monitoring, making it suitable for remote teams, homelabs, and enterprise deployments alike.
 finops:
 - has_sources: false
   method: generated
@@ -1080,18 +1186,363 @@ finops:
   slug: netbird-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/netbird.png
+json_schemas:
+- name: AccessiblePeer
+  property_count: 11
+  slug: netbird-accessible-peer
+- name: AccountRequest
+  property_count: 2
+  slug: netbird-account-request
+- name: Account
+  property_count: 7
+  slug: netbird-account
+- name: AgentNetworkCatalogProvider
+  property_count: 12
+  slug: netbird-agent-network-catalog-provider
+- name: AgentNetworkConsumption
+  property_count: 8
+  slug: netbird-agent-network-consumption
+- name: AgentNetworkProviderRequest
+  property_count: 11
+  slug: netbird-agent-network-provider-request
+- name: AgentNetworkProvider
+  property_count: 13
+  slug: netbird-agent-network-provider
+- name: AgentNetworkSettings
+  property_count: 9
+  slug: netbird-agent-network-settings
+- name: AgentNetworkUsageBucket
+  property_count: 12
+  slug: netbird-agent-network-usage-bucket
+- name: AzureIntegration
+  property_count: 10
+  slug: netbird-azure-integration
+- name: BypassResponse
+  property_count: 1
+  slug: netbird-bypass-response
+- name: CheckoutResponse
+  property_count: 2
+  slug: netbird-checkout-response
+- name: City
+  property_count: 2
+  slug: netbird-city
+- name: CreateAzureIntegrationRequest
+  property_count: 8
+  slug: netbird-create-azure-integration-request
+- name: CreateGoogleIntegrationRequest
+  property_count: 6
+  slug: netbird-create-google-integration-request
+- name: CreateIntegrationRequest
+  property_count: 3
+  slug: netbird-create-integration-request
+- name: CreateOktaScimIntegrationRequest
+  property_count: 4
+  slug: netbird-create-okta-scim-integration-request
+- name: CreateScimIntegrationRequest
+  property_count: 5
+  slug: netbird-create-scim-integration-request
+- name: CreateSetupKeyRequest
+  property_count: 7
+  slug: netbird-create-setup-key-request
+- name: DNSRecordRequest
+  property_count: 4
+  slug: netbird-dnsrecord-request
+- name: DNSRecord
+  property_count: 5
+  slug: netbird-dnsrecord
+- name: DNSSettings
+  property_count: 1
+  slug: netbird-dnssettings
+- name: EDRFalconRequest
+  property_count: 6
+  slug: netbird-edrfalcon-request
+- name: EDRFalconResponse
+  property_count: 10
+  slug: netbird-edrfalcon-response
+- name: EDRFleetDMRequest
+  property_count: 6
+  slug: netbird-edrfleet-dmrequest
+- name: EDRFleetDMResponse
+  property_count: 11
+  slug: netbird-edrfleet-dmresponse
+- name: EDRHuntressRequest
+  property_count: 6
+  slug: netbird-edrhuntress-request
+- name: EDRHuntressResponse
+  property_count: 10
+  slug: netbird-edrhuntress-response
+- name: EDRIntuneRequest
+  property_count: 6
+  slug: netbird-edrintune-request
+- name: EDRIntuneResponse
+  property_count: 11
+  slug: netbird-edrintune-response
+- name: EDRSentinelOneRequest
+  property_count: 6
+  slug: netbird-edrsentinel-one-request
+- name: EDRSentinelOneResponse
+  property_count: 11
+  slug: netbird-edrsentinel-one-response
+- name: Event
+  property_count: 9
+  slug: netbird-event
+- name: GoogleIntegration
+  property_count: 8
+  slug: netbird-google-integration
+- name: GroupRequest
+  property_count: 3
+  slug: netbird-group-request
+- name: Group
+  property_count: 7
+  slug: netbird-group
+- name: IdentityProviderRequest
+  property_count: 5
+  slug: netbird-identity-provider-request
+- name: IdentityProvider
+  property_count: 5
+  slug: netbird-identity-provider
+- name: IdpIntegrationSyncLog
+  property_count: 4
+  slug: netbird-idp-integration-sync-log
+- name: IngressPeerCreateRequest
+  property_count: 3
+  slug: netbird-ingress-peer-create-request
+- name: IngressPeer
+  property_count: 8
+  slug: netbird-ingress-peer
+- name: IngressPeerUpdateRequest
+  property_count: 2
+  slug: netbird-ingress-peer-update-request
+- name: IngressPortAllocationRequest
+  property_count: 4
+  slug: netbird-ingress-port-allocation-request
+- name: IngressPortAllocation
+  property_count: 7
+  slug: netbird-ingress-port-allocation
+- name: InstanceStatus
+  property_count: 1
+  slug: netbird-instance-status
+- name: InstanceVersionInfo
+  property_count: 4
+  slug: netbird-instance-version-info
+- name: IntegrationResponse
+  property_count: 7
+  slug: netbird-integration-response
+- name: InvoicePDFResponse
+  property_count: 1
+  slug: netbird-invoice-pdfresponse
+- name: InvoiceResponse
+  property_count: 4
+  slug: netbird-invoice-response
+- name: JobRequest
+  property_count: 1
+  slug: netbird-job-request
+- name: JobResponse
+  property_count: 7
+  slug: netbird-job-response
+- name: NameserverGroupRequest
+  property_count: 8
+  slug: netbird-nameserver-group-request
+- name: NameserverGroup
+  property_count: 9
+  slug: netbird-nameserver-group
+- name: NetworkRequest
+  property_count: 2
+  slug: netbird-network-request
+- name: NetworkResourceRequest
+  property_count: 5
+  slug: netbird-network-resource-request
+- name: NetworkResource
+  property_count: 7
+  slug: netbird-network-resource
+- name: NetworkRouterRequest
+  property_count: 5
+  slug: netbird-network-router-request
+- name: NetworkRouter
+  property_count: 6
+  slug: netbird-network-router
+- name: Network
+  property_count: 7
+  slug: netbird-network
+- name: NetworkTrafficEventsResponse
+  property_count: 5
+  slug: netbird-network-traffic-events-response
+- name: NotificationChannelRequest
+  property_count: 4
+  slug: netbird-notification-channel-request
+- name: NotificationChannelResponse
+  property_count: 5
+  slug: netbird-notification-channel-response
+- name: NotificationTypeEntry
+  property_count: 0
+  slug: netbird-notification-type-entry
+- name: OktaScimIntegration
+  property_count: 7
+  slug: netbird-okta-scim-integration
+- name: PeerBatch
+  property_count: 30
+  slug: netbird-peer-batch
+- name: PeerRequest
+  property_count: 6
+  slug: netbird-peer-request
+- name: Peer
+  property_count: 29
+  slug: netbird-peer
+- name: PeerTemporaryAccessRequest
+  property_count: 3
+  slug: netbird-peer-temporary-access-request
+- name: PeerTemporaryAccessResponse
+  property_count: 3
+  slug: netbird-peer-temporary-access-response
+- name: PersonalAccessTokenGenerated
+  property_count: 2
+  slug: netbird-personal-access-token-generated
+- name: PersonalAccessTokenRequest
+  property_count: 2
+  slug: netbird-personal-access-token-request
+- name: PersonalAccessToken
+  property_count: 6
+  slug: netbird-personal-access-token
+- name: PolicyCreate
+  property_count: 5
+  slug: netbird-policy-create
+- name: Policy
+  property_count: 6
+  slug: netbird-policy
+- name: PolicyUpdate
+  property_count: 5
+  slug: netbird-policy-update
+- name: PortalResponse
+  property_count: 2
+  slug: netbird-portal-response
+- name: PostureCheck
+  property_count: 4
+  slug: netbird-posture-check
+- name: PostureCheckUpdate
+  property_count: 3
+  slug: netbird-posture-check-update
+- name: Product
+  property_count: 5
+  slug: netbird-product
+- name: ProxyAccessLogsResponse
+  property_count: 5
+  slug: netbird-proxy-access-logs-response
+- name: ProxyCluster
+  property_count: 2
+  slug: netbird-proxy-cluster
+- name: ProxyTokenCreated
+  property_count: 7
+  slug: netbird-proxy-token-created
+- name: ProxyTokenRequest
+  property_count: 2
+  slug: netbird-proxy-token-request
+- name: ProxyToken
+  property_count: 6
+  slug: netbird-proxy-token
+- name: ReverseProxyDomainRequest
+  property_count: 2
+  slug: netbird-reverse-proxy-domain-request
+- name: ReverseProxyDomain
+  property_count: 8
+  slug: netbird-reverse-proxy-domain
+- name: RouteRequest
+  property_count: 13
+  slug: netbird-route-request
+- name: Route
+  property_count: 15
+  slug: netbird-route
+- name: ScimIntegration
+  property_count: 9
+  slug: netbird-scim-integration
+- name: ScimTokenResponse
+  property_count: 1
+  slug: netbird-scim-token-response
+- name: ServiceRequest
+  property_count: 10
+  slug: netbird-service-request
+- name: Service
+  property_count: 15
+  slug: netbird-service
+- name: SetupKeyClear
+  property_count: 15
+  slug: netbird-setup-key-clear
+- name: SetupKeyRequest
+  property_count: 2
+  slug: netbird-setup-key-request
+- name: SetupKey
+  property_count: 15
+  slug: netbird-setup-key
+- name: SetupRequest
+  property_count: 5
+  slug: netbird-setup-request
+- name: SetupResponse
+  property_count: 3
+  slug: netbird-setup-response
+- name: Subscription
+  property_count: 9
+  slug: netbird-subscription
+- name: SyncResult
+  property_count: 1
+  slug: netbird-sync-result
+- name: TenantResponse
+  property_count: 10
+  slug: netbird-tenant-response
+- name: UpdateAzureIntegrationRequest
+  property_count: 8
+  slug: netbird-update-azure-integration-request
+- name: UpdateGoogleIntegrationRequest
+  property_count: 7
+  slug: netbird-update-google-integration-request
+- name: UpdateOktaScimIntegrationRequest
+  property_count: 4
+  slug: netbird-update-okta-scim-integration-request
+- name: UpdateScimIntegrationRequest
+  property_count: 5
+  slug: netbird-update-scim-integration-request
+- name: UsageStats
+  property_count: 4
+  slug: netbird-usage-stats
+- name: UserCreateRequest
+  property_count: 5
+  slug: netbird-user-create-request
+- name: UserInviteAcceptRequest
+  property_count: 1
+  slug: netbird-user-invite-accept-request
+- name: UserInviteCreateRequest
+  property_count: 5
+  slug: netbird-user-invite-create-request
+- name: UserInviteInfo
+  property_count: 5
+  slug: netbird-user-invite-info
+- name: UserInvite
+  property_count: 9
+  slug: netbird-user-invite
+- name: User
+  property_count: 15
+  slug: netbird-user
+- name: ZoneRequest
+  property_count: 5
+  slug: netbird-zone-request
+- name: Zone
+  property_count: 7
+  slug: netbird-zone
+jsonld:
+- class_count: 120
+  name: Netbird Context
+  property_count: 275
+  slug: netbird-context
 layout: provider
 modified: '2026-10-06'
 name: NetBird
 nav: Providers
 network: true
-overview: 'NetBird publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 39 APIs, including Accounts API, AWS Marketplace API, Checkout API, and 36 more. Tagged areas include Networking, VPN, Zero Trust, Open Source, and Wire Guard.
+overview: 'NetBird publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Accounts API, AWS Marketplace API, Checkout API, and 38 more. Tagged areas include Networking, VPN, Zero Trust, Open Source, and Wire Guard.
 
 
-  The NetBird catalog on APIs.io includes 1 Spectral governance ruleset.
+  The NetBird catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  NetBird''s developer surface includes pricing, authentication, documentation, GitHub presence, engineering blog, and 11 more developer resources.'
+  NetBird''s developer surface includes support, getting-started guide, pricing, authentication, documentation, GitHub presence, engineering blog, and 28 more developer resources.'
 plans:
 - name: NetBird Plans Pricing
   plan_count: 4
@@ -1106,27 +1557,27 @@ rate_limits:
   slug: netbird-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 102
+  effective_rule_count: 99
   extends:
   - spectral:oas
   name: NetBird API Rules
-  rule_count: 61
+  rule_count: 58
   severity_counts:
-    error: 42
+    error: 40
     hint: 0
-    info: 6
-    warn: 13
+    info: 2
+    warn: 16
   slug: netbird-rules
 score:
-  band: thin
-  composite: 36.7
+  band: strong
+  composite: 56.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1134,41 +1585,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 38.82
+    base: 56.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.74
+    uncapped: 56.22
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 56.5
+    artifact_dirs: 33
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 19.5
   facets:
-    access_clarity: 34.0
-    contract_governance: 13.6
-    contract_quality: 61.3
-    developer_ergonomics: 31.0
-    discoverability: 73.2
-    operational_transparency: 11.9
+    access_clarity: 51.1
+    contract_governance: 22.0
+    contract_quality: 82.7
+    developer_ergonomics: 55.2
+    discoverability: 75.0
+    operational_transparency: 33.3
   previous_composite: 36.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 39
+      marker_coverage: 97.6
+      total: 41
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -1182,6 +1636,16 @@ security:
   name: NetBird Domain Security
   slug: netbird-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: netbird-create-network-with-resource
+  slug: netbird-create-network-with-resource
+- name: netbird-create-update-delete-route
+  slug: netbird-create-update-delete-route
+- name: netbird-grant-temporary-access
+  slug: netbird-grant-temporary-access
+- name: netbird-groups-create
+  slug: netbird-groups-create
 slug: netbird
 tags:
 - Networking

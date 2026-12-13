@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -56,18 +58,39 @@ apis:
   baseurl_source: spec
   description: The Assessment API from TonePerfect (Pronunciation Assessment API) — 1 operation(s) for assessment.
   name: TonePerfect (Pronunciation Assessment API) Assessment API
+  phrasing_intents:
+  - id: assessPronunciation
+    intent: Assess a pronunciation recording
+    question: How do I score a learner's spoken phrase against a reference text?
+  phrasing_ops: 1
   slug: toneperfect-assessment-api
 - baseURL: https://api.toneperfect.app
   baseurl_source: spec
   conformant_ops: 1
   description: The Capabilities API from TonePerfect (Pronunciation Assessment API) — 1 operation(s) for capabilities.
   name: TonePerfect (Pronunciation Assessment API) Capabilities API
+  phrasing_intents:
+  - id: getCapabilities
+    intent: List installed pronunciation assessment capabilities
+    question: Which languages and dimensions does pronunciation assessment support?
+  phrasing_ops: 1
   slug: toneperfect-capabilities-api
 - baseURL: https://api.toneperfect.app
   baseurl_source: spec
   conformant_ops: 1
   description: The Utilities API from TonePerfect (Pronunciation Assessment API) — 3 operation(s) for utilities.
   name: TonePerfect (Pronunciation Assessment API) Utilities API
+  phrasing_intents:
+  - id: lintReference
+    intent: Check a reference text before recording
+    question: Can I check whether a reference text passes the pronunciation engine's rules before recording?
+  - id: getStatus
+    intent: Check the synthetic engine probe status
+    question: Is the pronunciation engine's synthetic probe passing?
+  - id: getTerms
+    intent: List supported commercial terms
+    question: What plans and credits does the pronunciation assessment service offer?
+  phrasing_ops: 3
   slug: toneperfect-utilities-api
 artifact_total: 15
 common:
@@ -272,7 +295,7 @@ plans:
 - name: TonePerfect (Pronunciation Assessment API) Price Estimates
   plan_count: 0
   slug: toneperfect-price-estimates
-random_paper: 13
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -288,7 +311,7 @@ rules:
   slug: toneperfect-rules
 score:
   band: strong
-  composite: 56.9
+  composite: 57.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -303,22 +326,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.47
+    base: 57.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.9
+    uncapped: 57.55
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 67.9
-    developer_ergonomics: 42.9
+    contract_quality: 71.3
+    developer_ergonomics: 41.9
     discoverability: 71.4
     operational_transparency: 38.1
   previous_composite: 56.9
@@ -326,7 +349,7 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
@@ -337,8 +360,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

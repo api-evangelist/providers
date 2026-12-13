@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-28'
+  score: 25.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -57,41 +59,117 @@ apis:
   baseurl_source: declared
   description: APIs for content generation
   name: Vyond Content Generation API
+  phrasing_intents:
+  - id: ContentGenerationController.createGeneration
+    intent: Generate a video from text or a file
+    question: How do I generate a video from a script or text description?
+  - id: ContentGenerationV2Controller.createGeneration
+    intent: Generate a video with Vyond Go or AI Avatar
+    question: Can I generate a video with Vyond Go or an AI Avatar?
+  - id: ContentGenerationV2Controller.getGeneration
+    intent: Get a video generation task
+    question: Has my video generation finished?
+  phrasing_ops: 3
   slug: vyond-content-generation-api
 - baseURL: https://api.vyond.com
   baseurl_source: declared
   description: APIs for getting parameters information
   name: Vyond Parameter API
+  phrasing_intents:
+  - id: ParameterController.getParameters
+    intent: Get API parameter information
+    question: What data type and valid values does an API parameter have?
+  phrasing_ops: 1
   slug: vyond-parameter-api
 - baseURL: https://api.vyond.com
   baseurl_source: declared
   description: SCIM 2.0 APIs
   name: Vyond SCIM API
+  phrasing_intents:
+  - id: ScimController.getUsers
+    intent: List users in the account
+    question: Which users are in my Vyond account?
+  - id: ScimController.createUser
+    intent: Create a user in the account
+    question: How do I provision a new user into the account?
+  - id: ScimController.getUser
+    intent: Get a user by ID
+    question: What are the details of a specific user?
+  - id: ScimController.updateUser
+    intent: Replace a user's profile
+    question: How do I fully replace a user's profile with new details?
+  - id: ScimController.patchUser
+    intent: Patch individual user attributes
+    question: Can I change just one field of a user, like their email?
+  - id: ScimController.getSchemas
+    intent: List SCIM schemas
+    question: What SCIM schemas does the account support?
+  - id: ScimController.getSchema
+    intent: Get a SCIM schema
+    question: What does a particular SCIM schema contain?
+  phrasing_ops: 7
   slug: vyond-scim-api
 - baseURL: https://api.vyond.com
   baseurl_source: declared
   description: 'APIs for creating and tracking Turbo video generation tasks. Turbo lets you generate a video from a text prompt, optionally grounded on reference files (e.g. `.txt`, `.pdf`, `.docx`, `.pptx`). Submit '
   name: Vyond Turbo API
+  phrasing_intents:
+  - id: TurboController.createTurbo
+    intent: Generate a video with Turbo
+    question: How do I generate a video from a prompt with Turbo?
+  - id: TurboController.getTurbo
+    intent: Get a Turbo video generation
+    question: Has my Turbo video finished generating?
+  phrasing_ops: 2
   slug: vyond-turbo-api
 - baseURL: https://api.vyond.com
   baseurl_source: declared
   description: APIs related to user
   name: Vyond User API
+  phrasing_intents:
+  - id: UserController.getUser
+    intent: Get the current user
+    question: Who am I logged in as?
+  phrasing_ops: 1
   slug: vyond-user-api
 - baseURL: https://api.vyond.com
   baseurl_source: declared
   description: The Video API from Vyond — 1 operation(s) for video.
   name: Vyond Video API
+  phrasing_intents:
+  - id: VideoController.getVideoExportDownload
+    intent: Get a video export download URL
+    question: Where do I get the download link for a completed video export?
+  phrasing_ops: 1
   slug: vyond-video-api
 - baseURL: https://api.vyond.com
   baseurl_source: declared
   description: APIs for video export
   name: Vyond Video Export API
+  phrasing_intents:
+  - id: VideoController.exportVideo
+    intent: Export a video in a format and resolution
+    question: How do I export a Vyond video as MP4 at a specific resolution?
+  phrasing_ops: 1
   slug: vyond-video-export-api
 - baseURL: https://api.vyond.com
   baseurl_source: declared
   description: 'APIs for managing webhook ## Verifying Vyond Signatures Vyond webhook events are sent with a signature, which the destination server can use to verify that the events are authentic from Vyond. It is r'
   name: Vyond Webhook API
+  phrasing_intents:
+  - id: WebhookController.getWebhooks
+    intent: List my webhooks
+    question: Which webhooks have I registered?
+  - id: WebhookController.createWebhook
+    intent: Register a webhook
+    question: How do I get notified when a video is published?
+  - id: WebhookController.updateWebhook
+    intent: Update a webhook
+    question: Can I change the URL a webhook posts to?
+  - id: WebhookController.deleteWebhook
+    intent: Delete a webhook
+    question: How do I stop a webhook from firing?
+  phrasing_ops: 4
   slug: vyond-webhook-api
 arazzos:
 - description: Read the parameter vocabulary, create a Vyond Go or AI-avatar content generation, poll the task to completion, export the resulting video, then retrieve the expiring download URL.
@@ -371,7 +449,7 @@ plans:
 - name: Vyond Price Estimates
   plan_count: 0
   slug: vyond-price-estimates
-random_paper: 14
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -392,7 +470,7 @@ scopes:
   summary_line: 2 scopes
 score:
   band: strong
-  composite: 64.3
+  composite: 64.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -407,9 +485,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 60.29
+    base: 60.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.31
+    uncapped: 64.09
   coverage:
     artifact_dirs: 40
     catalog_earned: 56.5
@@ -417,12 +495,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 95.7
     contract_governance: 31.8
     contract_quality: 69.4
-    developer_ergonomics: 49.4
+    developer_ergonomics: 48.3
     discoverability: 73.2
     operational_transparency: 21.4
   jurisdiction:
@@ -455,8 +533,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 30.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

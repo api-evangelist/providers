@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.4
-  scored_at: '2026-11-28'
+  score: 44.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 2
@@ -374,6 +376,10 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/wealth-reader/wealthreader-skills
 created: '2026-08-24'
 description: 'Read-only bank aggregation API: accounts, transactions, cards, loans, deposits and investment portfolios from banks, brokers and asset managers in 61 countries, over both the PSD2 regulatory channel and a non-PSD2 channel that returns wealth data the regulatory APIs do not expose.'
 finops:
@@ -436,7 +442,7 @@ overview: 'Wealth Reader publishes 2 API contracts, indexed on the [APIs.io](htt
   The Wealth Reader catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Wealth Reader''s developer surface includes documentation, signup flow, engineering blog, API reference, getting-started guide, support, pricing, and 42 more developer resources.'
+  Wealth Reader''s developer surface includes documentation, signup flow, engineering blog, API reference, getting-started guide, support, pricing, and 43 more developer resources.'
 plans:
 - name: Wealth Reader Plans Pricing
   plan_count: 6
@@ -444,7 +450,7 @@ plans:
 - name: Wealth Reader Price Estimates
   plan_count: 0
   slug: wealth-reader-price-estimates
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 2
   name: Wealth Reader Rate Limits
@@ -479,9 +485,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 67.2
+    base: 67.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.16
+    uncapped: 68.24
   coverage:
     artifact_dirs: 40
     catalog_earned: 85.8
@@ -494,7 +500,7 @@ score:
     access_clarity: 66.0
     contract_governance: 35.6
     contract_quality: 76.0
-    developer_ergonomics: 82.7
+    developer_ergonomics: 83.1
     discoverability: 80.0
     operational_transparency: 47.6
   previous_composite: 68.2
@@ -520,8 +526,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 31.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

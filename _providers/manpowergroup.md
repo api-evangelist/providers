@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 0
 artifact_total: 1
 common:
@@ -89,7 +88,7 @@ press:
 - date: ''
   title: ManpowerGroup Talent Solutions Partners with Carv as ...
   url: https://www.prnewswire.com/news-releases/manpowergroup-talent-solutions-partners-with-carv-as-part-of-its-strategy-to-embed-gen-ai-within-recruitment-302510536.html
-random_paper: 0
+random_paper: 2
 score:
   band: minimal
   composite: 2.5
@@ -120,15 +119,14 @@ score:
     discoverability: 48.2
     operational_transparency: 0.0
   previous_composite: 2.5
-  provenance: null
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

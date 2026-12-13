@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -176,6 +178,10 @@ common:
   title: ''
   type: Plans
   url: plans/resultid-plans-pricing.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/resultid/resultid-ste100-skill
 created: '2026-07-17'
 description: 'Resultid is an enterprise Operational Intelligence platform that connects what customers say, what teams do, and what operational data shows across every product, location, and service to surface hidden revenue opportunities. It ingests data from hundreds of sources - surveys, calls, CRM systems, reviews, and service records - and applies AI to identify the behavioral patterns that separate high-performing locations from underperformers, bridging the gap between well-measured technical operations and largely invisible human operations. The platform serves automotive, airlines, hospitality, financial services, and retail enterprises. Resultid is a Techstars-backed company. It does publish a developer surface, though it is not linked from the marketing site: an MkDocs "Resultid API Docs" site at docs.resultid.com renders a FastAPI-generated OpenAPI schema of nine read operations over campaigns, insights, trackers, themes and highlight data, authenticated with an X-API-Key request
   header. The raw JSON schema is not served and no API base URL is published anywhere, so the contract is readable but not yet callable from the documentation alone.'
@@ -191,12 +197,12 @@ overview: 'Resultid publishes 1 API contract, indexed on the [APIs.io](https://a
   The Resultid catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Resultid''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, and 20 more developer resources.'
+  Resultid''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, and 21 more developer resources.'
 plans:
 - name: Resultid Plans Pricing
   plan_count: 0
   slug: resultid-plans-pricing
-random_paper: 18
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Resultid Rate Limits
@@ -216,7 +222,7 @@ rules:
   slug: resultid-rules
 score:
   band: thin
-  composite: 32.6
+  composite: 32.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -225,9 +231,9 @@ score:
       mean: 15.1
       score: 10.0
       weight: 0.15
-    base: 33.32
+    base: 33.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.56
+    uncapped: 32.36
   coverage:
     artifact_dirs: 25
     catalog_earned: 36.5
@@ -235,12 +241,12 @@ score:
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 10.6
     contract_governance: 18.2
     contract_quality: 42.3
-    developer_ergonomics: 44.6
+    developer_ergonomics: 43.6
     discoverability: 64.3
     operational_transparency: 23.8
   previous_composite: 32.6
@@ -260,8 +266,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

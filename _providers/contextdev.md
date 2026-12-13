@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 67.5
-  scored_at: '2026-11-28'
+  score: 66.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -515,6 +517,14 @@ common:
   title: ''
   type: Attestations
   url: compliance/contextdev-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.context.dev/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://context.dev/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: Context.dev is the unified web-context API for software and AI agents — one API that turns any domain or URL into structured, typed JSON. It covers brand intelligence (logos, colors, fonts, socials, address, industry codes, stock ticker / ISIN and transaction-descriptor resolution), web scraping and crawling to clean Markdown or HTML, screenshots, sitemap discovery, web search, structured data extraction against a JSON Schema, product extraction, document parsing to Markdown, NAICS / SIC classification, and website change monitoring with signed webhooks. Typed first-party SDKs ship for TypeScript, Python, Ruby, Go, and PHP, alongside a CLI, a hosted MCP server, and a published Agent Skill. Founded in 2025 by Yahia Bakour and backed by Y Combinator (S26).
 finops:
@@ -541,7 +551,7 @@ overview: 'Context.dev publishes 1 API contract, indexed on the [APIs.io](https:
   The Context.dev catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Context.dev''s developer surface includes authentication, CLI, changelog, documentation, API reference, getting-started guide, engineering blog, and 40 more developer resources.'
+  Context.dev''s developer surface includes authentication, CLI, changelog, documentation, API reference, getting-started guide, engineering blog, and 42 more developer resources.'
 plans:
 - name: Context.dev Plans Pricing
   plan_count: 7
@@ -574,7 +584,7 @@ scopes:
   summary_line: 2 scopes
 score:
   band: exemplar
-  composite: 71.2
+  composite: 71.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -589,9 +599,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 68.66
+    base: 69.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.21
+    uncapped: 71.89
   coverage:
     artifact_dirs: 41
     catalog_earned: 68.5
@@ -599,12 +609,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 67.1
-    developer_ergonomics: 78.6
+    contract_quality: 69.4
+    developer_ergonomics: 79.1
     discoverability: 75.0
     operational_transparency: 66.7
   previous_composite: 71.2
@@ -614,8 +624,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 62.5
-      total: 24
+      marker_coverage: 100.0
+      total: 15
     mcp: first-party
     skills: first-party
   regulatory:
@@ -624,8 +634,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

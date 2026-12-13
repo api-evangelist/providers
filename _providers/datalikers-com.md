@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.7
-  scored_at: '2026-11-28'
+  score: 48.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -61,78 +63,234 @@ apis:
   baseurl_source: declared
   description: Instagram comments — lookup by PK. Cache-only, no live fallback.
   name: datalikers-com Comment API
+  phrasing_intents:
+  - id: comment_by_id_v1_comment_by_id_get
+    intent: Get an Instagram comment by ID
+    question: How do I fetch an Instagram comment when I know its numeric ID?
+  phrasing_ops: 1
   slug: datalikers-com-comment-api
 - baseURL: https://api.datalikers.com
   baseurl_source: declared
   description: Instagram hashtags — lookup by PK or name.
   name: datalikers-com Hashtag API
+  phrasing_intents:
+  - id: hashtag_by_id_v1_hashtag_by_id_get
+    intent: Look up an Instagram hashtag by ID
+    question: How do I get the media count and profile picture of an Instagram hashtag from its numeric ID?
+  - id: hashtag_by_name_v1_hashtag_by_name_get
+    intent: Look up an Instagram hashtag by name
+    question: How many posts does an Instagram hashtag have, if I only know its name?
+  phrasing_ops: 2
   slug: datalikers-com-hashtag-api
 - baseURL: https://api.datalikers.com
   baseurl_source: declared
   description: Instagram story highlights — lookup by PK or URL.
   name: datalikers-com Highlight API
+  phrasing_intents:
+  - id: highlight_by_id_v1_highlight_by_id_get
+    intent: Get an Instagram highlight by ID
+    question: How do I fetch an Instagram highlight when I only have its numeric ID?
+  - id: highlight_by_url_v1_highlight_by_url_get
+    intent: Get an Instagram highlight by URL
+    question: Can I fetch an Instagram highlight from its full highlight URL?
+  phrasing_ops: 2
   slug: datalikers-com-highlight-api
 - baseURL: https://api.datalikers.com
   baseurl_source: declared
   description: Instagram locations — lookup by PK or name search.
   name: datalikers-com Location API
+  phrasing_intents:
+  - id: location_by_id_v1_location_by_id_get
+    intent: Get an Instagram location by ID
+    question: How do I look up an Instagram location when I know its numeric PK?
+  - id: location_by_name_v1_location_by_name_get
+    intent: Search an Instagram location by name
+    question: Can I find an Instagram location's ID from its name?
+  phrasing_ops: 2
   slug: datalikers-com-location-api
 - baseURL: https://api.datalikers.com
   baseurl_source: declared
   description: Instagram posts, reels, and carousels — lookup by PK, shortcode, or full URL.
   name: datalikers-com Media API
+  phrasing_intents:
+  - id: media_by_id_v1_media_by_id_get
+    intent: Get an Instagram post by its numeric ID
+    question: How do I fetch an Instagram post when I only have its numeric PK?
+  - id: media_by_code_v1_media_by_code_get
+    intent: Get an Instagram post by its shortcode
+    question: What does an Instagram post look like when all I have is the shortcode from its /p/ link?
+  - id: media_by_url_v1_media_by_url_get
+    intent: Get an Instagram post from its URL
+    question: Can I fetch an Instagram post by pasting its full URL?
+  phrasing_ops: 3
   slug: datalikers-com-media-api
 - baseURL: https://api.datalikers.com
   baseurl_source: declared
   description: Instagram stories — lookup by PK or story URL.
   name: datalikers-com Story API
+  phrasing_intents:
+  - id: story_by_id_v1_story_by_id_get
+    intent: Get an Instagram story by its ID
+    question: How do I fetch an Instagram story when I only have its numeric PK?
+  - id: story_by_url_v1_story_by_url_get
+    intent: Get an Instagram story by its URL
+    question: Can I look up an Instagram story from its full URL?
+  phrasing_ops: 2
   slug: datalikers-com-story-api
 - baseURL: https://api.datalikers.com
   baseurl_source: declared
   description: Service health check and account balance.
   name: datalikers-com System API
+  phrasing_intents:
+  - id: healthcheck_sys_healthcheck_get
+    intent: Check API service health
+    question: Is the data cache service up right now?
+  - id: balance_sys_balance_get
+    intent: Check my account balance and usage
+    question: How much of my data cache quota is left?
+  phrasing_ops: 2
   slug: datalikers-com-system-api
 - baseURL: https://api.datalikers.com
   baseurl_source: declared
   description: TikTok comments — lookup by PK or by author user_pk. Cache-only.
   name: datalikers-com TikTok Comment API
+  phrasing_intents:
+  - id: comment_by_id_t1_comment_by_id_get
+    intent: Get a TikTok comment by ID
+    question: Can I fetch one TikTok comment by its numeric ID?
+  - id: comment_by_user_t1_comment_by_user_get
+    intent: List a TikTok user's comments
+    question: Which comments has a TikTok user posted?
+  phrasing_ops: 2
   slug: datalikers-com-tiktok-comment-api
 - baseURL: https://api.datalikers.com
   baseurl_source: declared
   description: TikTok hashtags (challenges) — lookup by PK or name.
   name: datalikers-com TikTok Hashtag API
+  phrasing_intents:
+  - id: hashtag_by_id_t1_hashtag_by_id_get
+    intent: Look up a TikTok hashtag by ID
+    question: How do I get a TikTok hashtag's details from its numeric ID?
+  - id: hashtag_by_name_t1_hashtag_by_name_get
+    intent: Look up a TikTok hashtag by its name
+    question: How do I find a TikTok hashtag's details when I only know its name?
+  phrasing_ops: 2
   slug: datalikers-com-tiktok-hashtag-api
 - baseURL: https://api.datalikers.com
   baseurl_source: declared
   description: TikTok videos — lookup by PK or by owner user_pk.
   name: datalikers-com TikTok Media API
+  phrasing_intents:
+  - id: media_by_id_t1_media_by_id_get
+    intent: Get a TikTok video by its ID
+    question: How do I fetch one TikTok video when I have its numeric ID?
+  - id: media_by_user_t1_media_by_user_get
+    intent: List a user's TikTok videos
+    question: Can I list the most recent videos from a TikTok user?
+  phrasing_ops: 2
   slug: datalikers-com-tiktok-media-api
 - baseURL: https://api.datalikers.com
   baseurl_source: declared
   description: TikTok playlists (mixes) — lookup by PK or by owner user_pk.
   name: datalikers-com TikTok Playlist API
+  phrasing_intents:
+  - id: playlist_by_id_t1_playlist_by_id_get
+    intent: Get a TikTok playlist by ID
+    question: How do I fetch a TikTok playlist by its numeric ID?
+  - id: playlist_by_user_t1_playlist_by_user_get
+    intent: List a TikTok user's playlists
+    question: Which playlists has a TikTok user saved?
+  phrasing_ops: 2
   slug: datalikers-com-tiktok-playlist-api
 - baseURL: https://api.datalikers.com
   baseurl_source: declared
   description: TikTok user profiles — lookup by PK or unique_id (handle).
   name: datalikers-com TikTok User API
+  phrasing_intents:
+  - id: user_by_id_t1_user_by_id_get
+    intent: Get a TikTok user by numeric ID
+    question: How do I look up a TikTok user when I only have their numeric ID?
+  - id: user_by_username_t1_user_by_username_get
+    intent: Look up a TikTok user by username
+    question: Can I get a TikTok account's profile from its handle?
+  phrasing_ops: 2
   slug: datalikers-com-tiktok-user-api
 - baseURL: https://api.datalikers.com
   baseurl_source: declared
   description: Instagram audio tracks used in reels — lookup by PK.
   name: datalikers-com Track API
+  phrasing_intents:
+  - id: track_by_id_v1_track_by_id_get
+    intent: Look up an Instagram audio track by ID
+    question: How do I get the title and artist of an Instagram audio track from its numeric ID?
+  phrasing_ops: 1
   slug: datalikers-com-track-api
 - baseURL: https://api.datalikers.com
   baseurl_source: declared
   description: Instagram user profiles — lookup by PK or username, extended about info, AI face analysis, best-effort followers list.
   name: datalikers-com User API
+  phrasing_intents:
+  - id: user_by_id_v1_user_by_id_get
+    intent: Look up an Instagram user by ID
+    question: How do I get an Instagram user's profile from their numeric ID?
+  - id: user_by_username_v1_user_by_username_get
+    intent: Look up an Instagram profile by username
+    question: How do I look up an Instagram profile when all I have is the handle?
+  - id: followers_by_id_v1_user_followers_by_id_get
+    intent: List followers of an Instagram user by ID
+    question: Who follows an Instagram user when I know their numeric ID?
+  - id: followers_by_username_v1_user_followers_by_username_get
+    intent: List followers of an Instagram user
+    question: Who are following a given Instagram username?
+  - id: user_about_v1_user_about_get
+    intent: Get extended about info for an Instagram user
+    question: Where can I find a user's country and account registration date?
+  - id: user_face_v1_user_face_get
+    intent: Analyze the face in an Instagram user's profile picture
+    question: What age, gender and emotion does the AI estimate from a user's profile picture?
+  phrasing_ops: 6
   slug: datalikers-com-user-api
 - baseURL: https://api.datalikers.com
   baseurl_source: declared
   description: The User v2 API from datalikers-com — 1 operation(s) for user v2.
   name: datalikers-com User v2 API
+  phrasing_intents:
+  - id: user_by_id_raw_v2_user_by_id_get
+    intent: Get an Instagram user by numeric ID
+    question: How do I fetch the full Instagram profile for a user when I know their numeric PK?
+  phrasing_ops: 1
   slug: datalikers-com-user-v2-api
-artifact_total: 26
+- baseURL: https://api.datahyena.com
+  baseurl_source: declared
+  description: Acquisition and merger signals with acquirer, target, amount, and source context.
+  name: datalikers-com Acquisitions API
+  slug: datalikers-com-acquisitions-api
+- baseURL: https://api.datahyena.com
+  baseurl_source: declared
+  description: Company directory records with search and firmographic filters.
+  name: datalikers-com Companies API
+  slug: datalikers-com-companies-api
+- baseURL: https://api.datahyena.com
+  baseurl_source: declared
+  description: Executive job-change signals across tracked companies and people.
+  name: datalikers-com Exec Moves API
+  slug: datalikers-com-exec-moves-api
+- baseURL: https://api.datahyena.com
+  baseurl_source: declared
+  description: Funding rounds with company, investors, amount, round, and source context.
+  name: datalikers-com Funding Events API
+  slug: datalikers-com-funding-events-api
+- baseURL: https://api.datahyena.com
+  baseurl_source: declared
+  description: 'Hiring signals from company job boards: leadership openings, founding roles, team scaling, technology hiring (beta) and hard-to-fill roles, plus each company''s current hiring profile. Build-outs, surg'
+  name: datalikers-com Hiring Signals API
+  slug: datalikers-com-hiring-signals-api
+- baseURL: https://api.datahyena.com
+  baseurl_source: declared
+  description: Investor directory records with search, type, country, and domain filters.
+  name: datalikers-com Investors API
+  slug: datalikers-com-investors-api
+artifact_total: 31
 common:
 - group: agent
   href: https://artifacts.apis.io/datalikers-com/agentic-access/datalikers-com-agentic-access.yml
@@ -298,6 +456,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/datalikers-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://datalikers.com/.well-known/agent-skills/index.json
 created: '2026-10-30'
 description: DataLikers provides a developer platform offering RESTful APIs and MCP server access to Instagram and TikTok data at scale. It includes a fast cache API, AI‑powered MCP server for Claude, and ready‑made datasets covering user profiles, posts, comments, hashtags, and more. The service emphasizes no rate limits, transparent pricing starting at $0.0003 per request, and tools for dataset building and face analysis, targeting developers and businesses needing large‑scale social media data.
 finops:
@@ -319,18 +481,18 @@ modified: '2026-10-30'
 name: datalikers-com
 nav: Providers
 network: true
-overview: 'datalikers-com publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Comment API, Hashtag API, Highlight API, and 12 more. Tagged areas include Company, Data, Social Media, and Developer Platform.
+overview: 'datalikers-com publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Comment API, Hashtag API, Highlight API, and 18 more. Tagged areas include Company, Data, Social Media, and Developer Platform.
 
 
   The datalikers-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  datalikers-com''s developer surface includes authentication, changelog, API reference, documentation, pricing, engineering blog, support, and 28 more developer resources.'
+  datalikers-com''s developer surface includes authentication, changelog, API reference, documentation, pricing, engineering blog, support, and 29 more developer resources.'
 plans:
 - name: datalikers-com Plans Pricing
   plan_count: 1
   slug: datalikers-com-plans-pricing
-random_paper: 20
+random_paper: 24
 rate_limits:
 - limit_count: 6
   name: datalikers-com Rate Limits
@@ -348,21 +510,16 @@ rules:
     info: 1
     warn: 0
   slug: datalikers-com-rules
-scopes:
-- name: datalikers-com Scopes
-  scope_count: 0
-  slug: datalikers-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 54.5
+  composite: 56.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -370,9 +527,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.44
+    base: 55.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.5
+    uncapped: 56.66
   coverage:
     artifact_dirs: 44
     catalog_earned: 62.0
@@ -380,12 +537,12 @@ score:
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.2
   facets:
     access_clarity: 68.1
     contract_governance: 19.7
-    contract_quality: 42.4
-    developer_ergonomics: 35.7
+    contract_quality: 52.5
+    developer_ergonomics: 41.2
     discoverability: 75.0
     operational_transparency: 78.6
   needs_work:
@@ -400,8 +557,8 @@ score:
     conformance: derived
     contracts:
       callable: 28.6
-      derived: 6
-      marker_coverage: 28.6
+      derived: 0
+      marker_coverage: 0.0
       total: 21
     mcp: derived
     skills: unknown
@@ -410,9 +567,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

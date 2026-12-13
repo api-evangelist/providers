@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 45.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 98
   human_in_the_loop: 3
@@ -169,6 +171,11 @@ apis:
   slug: nicheangle-com-well-known-api
 artifact_total: 36
 common:
+- group: other
+  href: https://artifacts.apis.io/nicheangle-com/capabilities/nicheangle-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/nicheangle-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/nicheangle-com/agentic-access/nicheangle-com-agentic-access.yml
   title: ''
@@ -317,12 +324,12 @@ overview: 'Niche publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Niche catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Niche''s developer surface includes API reference, documentation, pricing, and 20 more developer resources.'
+  Niche''s developer surface includes API reference, documentation, pricing, and 21 more developer resources.'
 plans:
 - name: Niche Plans Pricing
   plan_count: 2
   slug: nicheangle-com-plans-pricing
-random_paper: 24
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -353,11 +360,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 39.68
+    base: 39.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.93
+    uncapped: 40.85
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 68.8
     catalog_earned_first_party: 8.0
     catalog_gap: 46.3
@@ -368,7 +375,7 @@ score:
     access_clarity: 53.2
     contract_governance: 22.0
     contract_quality: 54.6
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 81.7
     operational_transparency: 9.5
   needs_work:
@@ -393,8 +400,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

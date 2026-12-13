@@ -1,28 +1,34 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: documented
     idempotency: false
@@ -30,8 +36,9 @@ agent_readiness:
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-28'
+  score: 39.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -49,7 +56,7 @@ agentic_access:
   operation_count: 154
   slug: oura-ring-agentic-access
   summary_line: 154 operations · 8 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.ouraring.com/v2
   baseurl_source: declared
@@ -329,7 +336,32 @@ apis:
     question: How do I read a single workout I logged?
   phrasing_ops: 2
   slug: oura-ring-workout-routes-api
-artifact_total: 107
+- baseURL: https://cloud.ouraring.com
+  baseurl_source: declared
+  description: The Account API from Oura, for account.
+  name: Oura Account API
+  slug: oura-ring-account-api
+- baseURL: https://cloud.ouraring.com
+  baseurl_source: declared
+  description: The Auth Cookie API from Oura, for auth cookie.
+  name: Oura Auth Cookie API
+  slug: oura-ring-auth-cookie-api
+- baseURL: https://cloud.ouraring.com
+  baseurl_source: declared
+  description: The Auth Flow API from Oura, for auth flow.
+  name: Oura Auth Flow API
+  slug: oura-ring-auth-flow-api
+- baseURL: https://cloud.ouraring.com
+  baseurl_source: declared
+  description: The Me API from Oura, for me.
+  name: Oura Me API
+  slug: oura-ring-me-api
+- baseURL: https://cloud.ouraring.com
+  baseurl_source: declared
+  description: The Xsrf API from Oura, for xsrf.
+  name: Oura Xsrf API
+  slug: oura-ring-xsrf-api
+artifact_total: 155
 collections:
 - collection_type: postman
   name: Oura Daily Activity Routes API
@@ -467,6 +499,102 @@ collections:
   name: Oura Daily Activity Routes Workout Routes API
   slug: open-oura-ring-workout-routes-api
 common:
+- group: design
+  href: https://artifacts.apis.io/oura-ring/rules/oura-ring-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/oura-ring-rules.yml
+- group: design
+  href: https://artifacts.apis.io/oura-ring/rules/oura-ring-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/oura-ring-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/oura-ring/json-ld/oura-ring-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/oura-ring-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/oura-ring/vocabulary/oura-ring-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/oura-ring-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/oura-ring/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/oura-ring/data-model/oura-ring-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/oura-ring-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://ouraring.com/trust-center
+- group: auth
+  href: https://artifacts.apis.io/oura-ring/authentication/oura-ring-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/oura-ring-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/oura-ring/errors/oura-ring-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/oura-ring-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/oura-ring/conformance/oura-ring-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/oura-ring-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/oura-ring/overlays/oura-ring-daily-activity-routes-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/oura-ring-daily-activity-routes-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/oura-ring/well-known/oura-ring-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/oura-ring-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/oura-ring/hosts/oura-ring-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/oura-ring-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/oura-ring/integrations/oura-ring-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/oura-ring-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/oura-ring/vendors/oura-ring-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/oura-ring-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/oura-ring/packages/oura-ring-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/oura-ring-packages.yml
+- group: build
+  href: https://artifacts.apis.io/oura-ring/packages/oura-ring-packages.yml
+  title: ''
+  type: Packages
+  url: packages/oura-ring-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://ouraring.com/security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://ouraring.com/newsroom
+- group: other
+  title: ''
+  type: Leadership
+  url: https://ouraring.com/leadership
 - group: company
   title: ''
   type: Website
@@ -636,6 +764,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/oura-ring-data-license.yml
+coverage:
+  checked: '2026-12-10'
+  detail: API docs are served as a JavaScript‑rendered site; the OpenAPI JSON at the root contains no paths.
+  evidence:
+  - status: 200
+    url: https://cloud.ouraring.com/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-25T00:00:00.000Z'
 description: Oura is a health-technology company that makes the Oura Ring — a titanium smart ring packed with PPG, body-temperature, SpO2, and motion sensors — and the Oura App and Oura Cloud platform that turn raw biometrics into daily Sleep, Activity, Readiness, Stress, and Resilience scores. The Oura Developer Cloud exposes a v2 REST API and webhook subscriptions over OAuth 2.0 and Personal Access Tokens, letting third-party applications read 50+ health metrics, raw heart-rate and interbeat-interval time series, sleep stages, workouts, sessions, user-authored tags, and ring telemetry. A parallel /v2/sandbox/usercollection/* surface provides deterministic sample data for integration testing.
 examples:
@@ -689,6 +825,129 @@ json_schemas:
 - name: Oura Daily Sleep
   property_count: 5
   slug: oura-daily-sleep
+- name: CreateWebhookSubscriptionRequest
+  property_count: 4
+  slug: oura-ring-create-webhook-subscription-request
+- name: DailyResilienceModel
+  property_count: 4
+  slug: oura-ring-daily-resilience-model
+- name: EnhancedTagModel
+  property_count: 8
+  slug: oura-ring-enhanced-tag-model
+- name: MultiDocumentResponse[DailyResilienceModel]
+  property_count: 2
+  slug: oura-ring-multi-document-response-daily-resilience-model
+- name: MultiDocumentResponseDict
+  property_count: 2
+  slug: oura-ring-multi-document-response-dict
+- name: MultiDocumentResponse[EnhancedTagModel]
+  property_count: 2
+  slug: oura-ring-multi-document-response-enhanced-tag-model
+- name: MultiDocumentResponse[PublicDailyActivity]
+  property_count: 2
+  slug: oura-ring-multi-document-response-public-daily-activity
+- name: MultiDocumentResponse[PublicDailyCardiovascularAge]
+  property_count: 2
+  slug: oura-ring-multi-document-response-public-daily-cardiovascular-age
+- name: MultiDocumentResponse[PublicDailyReadiness]
+  property_count: 2
+  slug: oura-ring-multi-document-response-public-daily-readiness
+- name: MultiDocumentResponse[PublicDailySleep]
+  property_count: 2
+  slug: oura-ring-multi-document-response-public-daily-sleep
+- name: MultiDocumentResponse[PublicDailySpO2]
+  property_count: 2
+  slug: oura-ring-multi-document-response-public-daily-sp-o2
+- name: MultiDocumentResponse[PublicDailyStress]
+  property_count: 2
+  slug: oura-ring-multi-document-response-public-daily-stress
+- name: MultiDocumentResponse[PublicModifiedSleepModel]
+  property_count: 2
+  slug: oura-ring-multi-document-response-public-modified-sleep-model
+- name: MultiDocumentResponse[PublicRestModePeriod]
+  property_count: 2
+  slug: oura-ring-multi-document-response-public-rest-mode-period
+- name: MultiDocumentResponse[PublicRingConfiguration]
+  property_count: 2
+  slug: oura-ring-multi-document-response-public-ring-configuration
+- name: MultiDocumentResponse[PublicSession]
+  property_count: 2
+  slug: oura-ring-multi-document-response-public-session
+- name: MultiDocumentResponse[PublicSleepTime]
+  property_count: 2
+  slug: oura-ring-multi-document-response-public-sleep-time
+- name: MultiDocumentResponse[PublicVO2Max]
+  property_count: 2
+  slug: oura-ring-multi-document-response-public-vo2-max
+- name: MultiDocumentResponse[PublicWorkout]
+  property_count: 2
+  slug: oura-ring-multi-document-response-public-workout
+- name: MultiDocumentResponse[TagModel]
+  property_count: 2
+  slug: oura-ring-multi-document-response-tag-model
+- name: PersonalInfoResponse
+  property_count: 6
+  slug: oura-ring-personal-info-response
+- name: PublicDailyActivity
+  property_count: 27
+  slug: oura-ring-public-daily-activity
+- name: PublicDailyCardiovascularAge
+  property_count: 4
+  slug: oura-ring-public-daily-cardiovascular-age
+- name: PublicDailyReadiness
+  property_count: 8
+  slug: oura-ring-public-daily-readiness
+- name: PublicDailySleep
+  property_count: 6
+  slug: oura-ring-public-daily-sleep
+- name: PublicDailySpO2
+  property_count: 5
+  slug: oura-ring-public-daily-sp-o2
+- name: PublicDailyStress
+  property_count: 6
+  slug: oura-ring-public-daily-stress
+- name: PublicModifiedSleepModel
+  property_count: 33
+  slug: oura-ring-public-modified-sleep-model
+- name: PublicRestModePeriod
+  property_count: 7
+  slug: oura-ring-public-rest-mode-period
+- name: PublicRingConfiguration
+  property_count: 8
+  slug: oura-ring-public-ring-configuration
+- name: PublicSession
+  property_count: 10
+  slug: oura-ring-public-session
+- name: PublicSleepTime
+  property_count: 6
+  slug: oura-ring-public-sleep-time
+- name: PublicVO2Max
+  property_count: 5
+  slug: oura-ring-public-vo2-max
+- name: PublicWorkout
+  property_count: 11
+  slug: oura-ring-public-workout
+- name: TagModel
+  property_count: 5
+  slug: oura-ring-tag-model
+- name: TimeSeriesResponseDict
+  property_count: 2
+  slug: oura-ring-time-series-response-dict
+- name: TimeSeriesResponse[PublicHeartRateRow]
+  property_count: 2
+  slug: oura-ring-time-series-response-public-heart-rate-row
+- name: TimeSeriesResponse[PublicInterbeatIntervalRow]
+  property_count: 2
+  slug: oura-ring-time-series-response-public-interbeat-interval-row
+- name: TimeSeriesResponse[PublicRingBatteryLevelRow]
+  property_count: 2
+  slug: oura-ring-time-series-response-public-ring-battery-level-row
+- name: UpdateWebhookSubscriptionRequest
+  property_count: 4
+  slug: oura-ring-update-webhook-subscription-request
+- name: WebhookSubscriptionModel
+  property_count: 5
+  slug: oura-ring-webhook-subscription-model
 - name: Oura Webhook Subscription
   property_count: 6
   slug: oura-webhook-subscription
@@ -702,18 +961,18 @@ modified: '2026-05-25'
 name: Oura
 nav: Providers
 network: true
-overview: 'Oura publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Daily Activity Routes API, Daily Cardiovascular Age Routes API, Daily Readiness Routes API, and 19 more. Tagged areas include Activity, Biometrics, Cardiovascular, Fitness, and Health.
+overview: 'Oura publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Daily Activity Routes API, Daily Cardiovascular Age Routes API, Daily Readiness Routes API, and 24 more. Tagged areas include Activity, Biometrics, Cardiovascular, Fitness, and Health.
 
 
   The Oura catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Oura''s developer surface includes developer portal, documentation, getting-started guide, signup flow, authentication, engineering blog, support, and 32 more developer resources.'
+  Oura''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, engineering blog, support, and 52 more developer resources.'
 plans:
 - name: Oura Plans Pricing
   plan_count: 6
   slug: oura-ring-plans-pricing
-random_paper: 6
+random_paper: 20
 rate_limits:
 - limit_count: 1
   name: Oura Rate Limits
@@ -743,8 +1002,8 @@ rules:
     warn: 5
   slug: oura-ring-rules
 score:
-  band: developing
-  composite: 50.9
+  band: strong
+  composite: 57.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -759,46 +1018,53 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.36
+    base: 55.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.94
+    uncapped: 57.45
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 57.5
+    artifact_dirs: 41
+    catalog_earned: 71.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.5
+    catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.6
   facets:
-    access_clarity: 61.7
-    contract_governance: 13.6
-    contract_quality: 55.6
-    developer_ergonomics: 51.2
-    discoverability: 66.1
+    access_clarity: 68.1
+    contract_governance: 31.8
+    contract_quality: 60.4
+    developer_ergonomics: 58.7
+    discoverability: 69.6
     operational_transparency: 35.7
   previous_composite: 50.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 0.0
+      callable: 19.2
       derived: 0
-      marker_coverage: 100.0
-      total: 22
+      marker_coverage: 81.5
+      total: 27
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 27.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/oura-ring/oura-ring-2026-06-20T191228.png
 security:
+- kind: authentication
+  name: Oura Authentication
+  slug: oura-ring-authentication
+  summary_line: 1 scheme
 - kind: domain-security
   name: Oura Domain Security
   slug: oura-ring-domain-security
@@ -806,11 +1072,15 @@ security:
 - kind: vulnerability-disclosure
   name: Oura Vulnerability Disclosure
   slug: oura-ring-vulnerability-disclosure
-  summary_line: no policy recorded
+  summary_line: Intigriti
 - kind: trust-center
   name: Oura Trust Center
   slug: oura-ring-trust-center
   summary_line: SOC 2, HIPAA
+skill_count: 1
+skills:
+- name: oura-ring-manage-webhook-subscriptions
+  slug: oura-ring-manage-webhook-subscriptions
 slug: oura-ring
 tags:
 - Activity

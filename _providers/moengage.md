@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 65.5
-  scored_at: '2026-11-28'
+  score: 65.2
+  scored_at: '2026-12-12'
 api_count: 30
 apis:
 - description: Hosted, OAuth-secured Model Context Protocol server that lets AI assistants build campaign drafts, author content, create and count segments, read and analyze flows, browse dashboards, search campaign
@@ -1178,6 +1180,26 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/moengage-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/moengage/iOS-PluginBase
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/moengage/apple-plugin-geofence
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/moengage/apple-plugin-inbox
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/moengage/apple-plugin-cards
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/moengage/Flutter-SDK
 created: '2026-08-01'
 description: MoEngage is an insights-led customer engagement and cross-channel marketing automation platform used by consumer brands to unify customer data, segment audiences, and orchestrate personalized messaging across push notifications, email, SMS, WhatsApp, in-app messages, on-site messaging, app inbox cards, and web push. The platform exposes a broad REST API surface across seven regional data centers (DC-01 through DC-06 and DC-101) covering user and event ingestion, bulk import, business events, GDPR/CCPA data requests, campaign creation and lifecycle management, file- and filter-based segments, cohort sync, content blocks and channel templates, product catalogs, recommendations, coupon lists, offer decisioning, subscription and opt-in preferences, transactional alerts (Inform), iOS Live Activities, personalization experiences, campaign statistics, message archival, and custom analytics dashboards. MoEngage also ships native mobile and web SDKs for Android, iOS, Web, React Native,
   Flutter, Unity, Cordova and Capacitor, and operates a hosted, OAuth-secured Model Context Protocol (MCP) server so AI assistants can draft campaigns, manage segments and flows, and analyze performance conversationally.
@@ -1205,12 +1227,12 @@ overview: 'MoEngage publishes 30 API contracts, indexed on the [APIs.io](https:/
   The MoEngage catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  MoEngage''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 69 more developer resources.'
+  MoEngage''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 74 more developer resources.'
 plans:
 - name: MoEngage Plans Pricing
   plan_count: 2
   slug: moengage-plans-pricing
-random_paper: 3
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: MoEngage Rate Limits
@@ -1235,7 +1257,7 @@ scopes:
   summary_line: 5 scopes
 score:
   band: exemplar
-  composite: 68.0
+  composite: 67.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1250,9 +1272,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.14
+    base: 64.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.01
+    uncapped: 67.65
   coverage:
     artifact_dirs: 39
     catalog_earned: 52.5
@@ -1260,12 +1282,12 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
     contract_quality: 62.1
-    developer_ergonomics: 75.6
+    developer_ergonomics: 73.8
     discoverability: 80.0
     operational_transparency: 50.0
   previous_composite: 68.0
@@ -1290,8 +1312,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 44.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -37,6 +37,11 @@ apis:
   slug: curtilo-com-mcp-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/curtilo-com/capabilities/curtilo-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/curtilo-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/curtilo-com/agentic-access/curtilo-com-agentic-access.yml
   title: ''
@@ -202,12 +207,12 @@ overview: 'Curtilo publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Curtilo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Curtilo''s developer surface includes authentication, documentation, pricing, support, and 27 more developer resources.'
+  Curtilo''s developer surface includes authentication, documentation, pricing, support, and 28 more developer resources.'
 plans:
 - name: Curtilo Plans Pricing
   plan_count: 2
   slug: curtilo-com-plans-pricing
-random_paper: 16
+random_paper: 14
 rate_limits:
 - limit_count: 1
   name: Curtilo Rate Limits

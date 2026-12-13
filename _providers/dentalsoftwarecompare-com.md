@@ -42,6 +42,11 @@ apis:
   slug: dentalsoftwarecompare-com-mcp-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/dentalsoftwarecompare-com/capabilities/dentalsoftwarecompare-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/dentalsoftwarecompare-com-capability-edges.yml
 - group: agent
   title: ''
   type: MCPServer
@@ -216,12 +221,12 @@ overview: 'Dental Software Compare publishes 1 API contract, indexed on the [API
   The Dental Software Compare catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Dental Software Compare''s developer surface includes authentication, support, and 29 more developer resources.'
+  Dental Software Compare''s developer surface includes authentication, support, and 30 more developer resources.'
 plans:
 - name: Dental Software Compare Plans Pricing
   plan_count: 2
   slug: dentalsoftwarecompare-com-plans-pricing
-random_paper: 14
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: Dental Software Compare Rate Limits

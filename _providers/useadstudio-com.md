@@ -1,0 +1,241 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    cli: na
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 17.6
+  scored_at: '2026-12-12'
+api_count: 0
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/useadstudio-com/plans/useadstudio-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/useadstudio-com-plans-pricing.yml
+- group: operate
+  href: https://artifacts.apis.io/useadstudio-com/changelog/useadstudio-com-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/useadstudio-com-changelog.yml
+- group: agent
+  href: https://artifacts.apis.io/useadstudio-com/llms/useadstudio-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/useadstudio-com-llms.txt
+- group: other
+  href: https://artifacts.apis.io/useadstudio-com/a2a/useadstudio-com-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/useadstudio-com-a2a.yml
+- group: auth
+  href: https://artifacts.apis.io/useadstudio-com/well-known/useadstudio-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/useadstudio-com-security.txt
+- group: agent
+  href: https://artifacts.apis.io/useadstudio-com/well-known/useadstudio-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/useadstudio-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/useadstudio-com/hosts/useadstudio-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/useadstudio-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/useadstudio-com/vendors/useadstudio-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/useadstudio-com-vendors.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.useadstudio.com
+- group: auth
+  title: ''
+  type: Security
+  url: https://useadstudio.com/mcp/security
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://useadstudio.com/changelog
+- group: auth
+  href: https://artifacts.apis.io/useadstudio-com/security/useadstudio-com-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/useadstudio-com-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/useadstudio-com/security/useadstudio-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/useadstudio-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://useadstudio.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://useadstudio.com/features
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://useadstudio.com/mcp
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://useadstudio.com/signup
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://useadstudio.com/pricing
+- group: operate
+  title: ''
+  type: Support
+  url: https://useadstudio.com/contact
+- group: company
+  title: ''
+  type: Blog
+  url: https://useadstudio.com/blog
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://useadstudio.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://useadstudio.com/privacy
+coverage:
+  checked: '2026-11-27'
+  detail: Documentation is provided as markdown pages without a machine‑readable OpenAPI, GraphQL, AsyncAPI or other contract.
+  evidence:
+  - status: 200
+    url: https://docs.useadstudio.com
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-27'
+description: Adstudio provides an AI‑powered ad management platform that integrates with Google Ads, Meta, TikTok, ChatGPT Ads, Google Analytics, Search Console and Shopify. It enables marketers to ask natural‑language questions, generate and edit campaigns, and automate reporting across multiple accounts, all within a conversational workspace. The service offers tiered pricing, AI credits, and integrations with project‑management tools like Jira and Trello, targeting agencies and performance‑marketing teams.
+image: https://useadstudio.s3.eu-central-1.amazonaws.com/images/opengraph.png
+layout: provider
+modified: '2026-11-27'
+name: Adstudio
+nav: Providers
+network: true
+overview: 'Adstudio is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Advertising, Artificial Intelligence, Marketing, Software-as-a-Service, and Automation.
+
+
+  Adstudio''s developer surface includes changelog, documentation, API reference, getting-started guide, pricing, support, engineering blog, and 15 more developer resources.'
+plans:
+- name: Adstudio Plans Pricing
+  plan_count: 3
+  slug: useadstudio-com-plans-pricing
+random_paper: 18
+score:
+  band: emerging
+  composite: 24.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.74
+      facet: regulatory
+      mean: 15.1
+      score: 20.0
+      weight: 0.15
+    base: 23.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.41
+  coverage:
+    artifact_dirs: 12
+    catalog_earned: 39.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 76.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -4.7
+  facets:
+    access_clarity: 42.6
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 23.3
+    discoverability: 55.4
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 29.1
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 20.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Adstudio Domain Security
+  slug: useadstudio-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Adstudio Vulnerability Disclosure
+  slug: useadstudio-com-vulnerability-disclosure
+  summary_line: security.txt · contact published
+slug: useadstudio-com
+tags:
+- Advertising
+- Artificial Intelligence
+- Marketing
+- Software-as-a-Service
+- Automation
+website: https://useadstudio.com/
+---

@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-28'
+  score: 17.1
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Paid workspace generation with shared web credits. Poll tasks; no callbacks in v1.
@@ -153,7 +155,7 @@ plans:
 - name: ForgeGUI Plans Pricing
   plan_count: 3
   slug: forgegui-net-plans-pricing
-random_paper: 6
+random_paper: 24
 score:
   band: thin
   composite: 26.3
@@ -165,11 +167,11 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 24.05
+    base: 23.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.34
+    uncapped: 26.26
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -180,7 +182,7 @@ score:
     access_clarity: 51.1
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 18.3
+    developer_ergonomics: 17.9
     discoverability: 83.9
     operational_transparency: 9.5
   needs_work:
@@ -200,13 +202,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/forgegui-net/forgegui-net-2026-12-08T210441.png
 security:
 - kind: domain-security
   name: ForgeGUI Domain Security

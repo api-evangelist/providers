@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-28'
+  score: 26.1
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - baseURL: https://api.merchantwords.com/v2
@@ -95,6 +97,11 @@ apis:
   slug: merchantwords-com-serp-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/merchantwords-com/capabilities/merchantwords-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/merchantwords-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/merchantwords-com/skills/_index.yml
   title: ''
@@ -136,10 +143,10 @@ name: MerchantWords
 nav: Providers
 network: true
 overview: MerchantWords publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Account API, Asin API, Bulk Asins API, and 7 more. Tagged areas include E-Commerce, Amazon, Keyword Research, Data Analytics, and Software-as-a-Service.
-random_paper: 5
+random_paper: 9
 score:
   band: emerging
-  composite: 19.7
+  composite: 21.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -154,11 +161,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 22.71
+    base: 24.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.73
+    uncapped: 21.31
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 11
     catalog_earned: 38.0
     catalog_earned_first_party: 0.0
     catalog_gap: 77.0
@@ -168,8 +175,8 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
-    contract_quality: 57.7
-    developer_ergonomics: 6.4
+    contract_quality: 64.1
+    developer_ergonomics: 6.3
     discoverability: 70.0
     operational_transparency: 0.0
   needs_work:
@@ -178,12 +185,12 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 19.7
+  previous_composite: 21.3
   provenance:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 10
     mcp: unknown
     skills: unknown
@@ -193,12 +200,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/merchantwords-com/merchantwords-com-2026-12-08T230803.png
 security:
 - kind: domain-security
   name: MerchantWords Domain Security

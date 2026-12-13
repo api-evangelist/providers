@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API reference page discovered but no machine‑readable contract was found
@@ -129,21 +131,21 @@ overview: 'MyOutfitters.ca is listed with 1 API on the [APIs.io](https://apis.io
 
 
   MyOutfitters.ca''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, and 9 more developer resources.'
-random_paper: 24
+random_paper: 16
 score:
-  band: emerging
-  composite: 17.8
+  band: minimal
+  composite: 4.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.1
+      contribution: -2.26
       facet: regulatory
       mean: 15.1
-      score: 7.8
+      score: 0.0
       weight: 0.15
-    base: 18.87
+    base: 6.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.78
+    uncapped: 4.17
   coverage:
     artifact_dirs: 9
     catalog_earned: 32.0
@@ -151,12 +153,12 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -13.6
   facets:
-    access_clarity: 17.0
+    access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 45.2
+    developer_ergonomics: 0.0
     discoverability: 64.3
     operational_transparency: 0.0
   jurisdiction:
@@ -180,10 +182,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 0.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

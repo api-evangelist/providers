@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,18 +35,19 @@ agent_readiness:
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: distinct
+    openapi_examples: partial
+    operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.9
-  scored_at: '2026-11-28'
+  score: 25.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -70,7 +72,9 @@ apis:
 - description: RESTful API surface of Brightlayer 8.0 (on-premise platform) covering the unified Power, Distributed IT, DCIM, and EPMS product offerings. Documented in the "Brightlayer RESTful API User Guide, Releas
   name: Brightlayer RESTful API (On-Premise)
   slug: brightlayer-restful-api-on-premise
-- description: RESTful API exposed by the Network Management Card (NMC) of Eaton's Rack PDU G4 (formerly Tripp Lite). Lets DCIM systems and IT operators provision outlets, query environmental sensors, schedule power
+- baseURL: https://{hostname}/rest/mbdetnrs/2.0
+  baseurl_source: declared
+  description: RESTful API exposed by the Network Management Card (NMC) of Eaton's Rack PDU G4 (formerly Tripp Lite). Lets DCIM systems and IT operators provision outlets, query environmental sensors, schedule power
   name: Eaton Rack PDU G4 REST API
   slug: eaton-rack-pdu-g4-rest-api
 - description: Critical Infrastructure Data (CI-Data) Open API listed on the Brightlayer Experience Hub from solution-partner WES. Provides a RESTful interface to Eaton's Electrical Power Monitoring System for real-
@@ -449,7 +453,7 @@ modified: '2026-09-16'
 name: Eaton
 nav: Providers
 network: true
-overview: 'Eaton publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Authorization API, Device Commands API, and Devices API. Tagged areas include Power Management, Electrical, Smart Breaker, EV Charging, and Demand Response.
+overview: 'Eaton publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Rack PDU G4 REST API, Authorization API, and Device Commands API. Tagged areas include Power Management, Electrical, Smart Breaker, EV Charging, and Demand Response.
 
 
   The Eaton catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
@@ -460,7 +464,7 @@ plans:
 - name: Eaton Plans Pricing
   plan_count: 9
   slug: eaton-plans-pricing
-random_paper: 15
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Eaton Rate Limits
@@ -478,16 +482,16 @@ rules:
     warn: 3
   slug: eaton-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 103
+  effective_rule_count: 100
   extends:
   - spectral:oas
   name: Eaton API Rules
-  rule_count: 62
+  rule_count: 59
   severity_counts:
-    error: 60
+    error: 51
     hint: 0
-    info: 1
-    warn: 1
+    info: 5
+    warn: 3
   slug: eaton-rules
 - authorship: unmarked
   effective_rule_count: 47
@@ -508,14 +512,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 32.5
+  composite: 38.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.27
+      contribution: 3.06
       facet: regulatory
       mean: 13.2
-      score: 28.3
+      score: 33.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -523,25 +527,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.99
+    base: 35.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.55
+    uncapped: 38.0
   coverage:
     artifact_dirs: 36
-    catalog_earned: 61.0
+    catalog_earned: 57.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 54.0
+    catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.7
   facets:
-    access_clarity: 28.7
-    contract_governance: 31.8
+    access_clarity: 40.4
+    contract_governance: 22.0
     contract_quality: 12.6
-    developer_ergonomics: 46.9
+    developer_ergonomics: 64.4
     discoverability: 64.3
     operational_transparency: 19.0
-  previous_composite: 32.5
+  previous_composite: 32.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -549,7 +553,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 8
+      total: 9
     mcp: derived
     skills: unknown
   regulatory:
@@ -557,10 +561,10 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 28.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 33.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

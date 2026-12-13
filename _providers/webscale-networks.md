@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,134 +44,586 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.5
-  scored_at: '2026-11-28'
+  score: 23.1
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.webscale.com/v2
   baseurl_source: declared
   description: The Accounts API from Webscale Networks — 2 operation(s) for accounts.
   name: Webscale Networks Accounts API
+  phrasing_intents:
+  - id: getAccounts
+    intent: List accounts
+    question: Which accounts can I see in Webscale?
+  - id: postAccounts
+    intent: Create an account
+    question: How do I create a new account?
+  - id: getAccountsById
+    intent: Get an account
+    question: How do I read one account's details?
+  - id: patchAccountsById
+    intent: Update an account
+    question: How do I rename an existing account?
+  - id: deleteAccountsById
+    intent: Delete an account
+    question: How do I delete an account?
+  phrasing_ops: 5
   slug: webscale-networks-accounts-api
 - baseURL: https://api.webscale.com/v2
   baseurl_source: declared
   description: The Address sets API from Webscale Networks — 5 operation(s) for address sets.
   name: Webscale Networks Address sets API
+  phrasing_intents:
+  - id: getAddressSets
+    intent: List address sets
+    question: Which IP address sets exist on my account?
+  - id: postAddressSets
+    intent: Create an address set
+    question: How do I group a list of IP addresses into a named address set?
+  - id: getAddressSetsById
+    intent: Get an address set
+    question: What entries does a particular address set contain?
+  - id: patchAddressSetsById
+    intent: Update an address set
+    question: Can I change the entries in an existing address set?
+  - id: deleteAddressSetsById
+    intent: Delete an address set
+    question: How do I remove an address set I no longer use?
+  - id: getAddressSetsByIdAddresses
+    intent: List addresses in an address set
+    question: Which IP addresses are in a given address set?
+  - id: getAddressSetsMetrics
+    intent: Get metrics for address sets
+    question: How many addresses are in each of my address sets?
+  - id: getAddressSetsByIdMetrics
+    intent: Read metrics for an address set
+    question: How many IPs are in an address set right now?
+  phrasing_ops: 8
   slug: webscale-networks-address-sets-api
 - baseURL: https://api.webscale.com/v2
   baseurl_source: declared
   description: The Application test API from Webscale Networks — 1 operation(s) for application test.
   name: Webscale Networks Application test API
+  phrasing_intents:
+  - id: deleteTestsById
+    intent: Delete a test configuration
+    question: How do I remove a test configuration I no longer need?
+  phrasing_ops: 1
   slug: webscale-networks-application-test-api
 - baseURL: https://api.webscale.com/v2
   baseurl_source: declared
   description: An application configures the Webscale service for a group of related websites.
   name: Webscale Networks Applications API
+  phrasing_intents:
+  - id: getApplications
+    intent: List applications
+    question: Which applications have I deployed?
+  - id: postApplications
+    intent: Create an application
+    question: How do I deploy a new application?
+  - id: getApplicationsById
+    intent: Get an application
+    question: How do I look up one application's settings?
+  - id: patchApplicationsById
+    intent: Update an application
+    question: Can I change an application's name, hosts and CDN settings?
+  - id: deleteApplicationsById
+    intent: Delete an application
+    question: How do I remove an application?
+  - id: getApplicationsMetrics
+    intent: Get metrics for all applications
+    question: How are all my applications performing overall?
+  - id: getApplicationsByIdMetrics
+    intent: Get an application's metrics
+    question: How do I see request and session metrics for one application?
+  - id: getApplicationsByAppIdWebcontrols
+    intent: List an application's web controls
+    question: What web controls are configured on an application?
+  phrasing_ops: 9
   slug: webscale-networks-applications-api
 - baseURL: https://api.webscale.com/v2
   baseurl_source: declared
   description: The Builders API from Webscale Networks — 2 operation(s) for builders.
   name: Webscale Networks Builders API
+  phrasing_intents:
+  - id: getBuilders
+    intent: List builders
+    question: Which builders have I set up for my repositories?
+  - id: postBuilders
+    intent: Create a builder
+    question: How do I build a Docker image from a repository branch automatically?
+  - id: getBuildersById
+    intent: Get a builder
+    question: What configuration does one of my builders have?
+  - id: patchBuildersById
+    intent: Update a builder
+    question: Can I change which branches a builder watches?
+  - id: deleteBuildersById
+    intent: Delete a builder
+    question: How do I remove a builder I no longer use?
+  phrasing_ops: 5
   slug: webscale-networks-builders-api
 - baseURL: https://api.webscale.com/v2
   baseurl_source: declared
   description: The Clusters API from Webscale Networks — 4 operation(s) for clusters.
   name: Webscale Networks Clusters API
+  phrasing_intents:
+  - id: getClusters
+    intent: List clusters
+    question: Which clusters do I have access to?
+  - id: postClusters
+    intent: Create a cluster
+    question: How do I spin up a new cluster?
+  - id: getClustersById
+    intent: Get a cluster
+    question: What is the configuration of one cluster?
+  - id: patchClustersById
+    intent: Update a cluster
+    question: Can I change a cluster's size or labels?
+  - id: deleteClustersById
+    intent: Delete a cluster
+    question: How do I tear down a cluster?
+  - id: getClustersByIdMetrics
+    intent: Read a cluster's metrics
+    question: How is a single cluster performing right now?
+  - id: getClustersMetrics
+    intent: Read metrics across all clusters
+    question: Can I compare performance across all my clusters?
+  phrasing_ops: 7
   slug: webscale-networks-clusters-api
 - baseURL: https://api.webscale.com/v2
   baseurl_source: declared
   description: The Environments API from Webscale Networks — 4 operation(s) for environments.
   name: Webscale Networks Environments API
+  phrasing_intents:
+  - id: getEnvironments
+    intent: List environments
+    question: What environments are defined in my Webscale account?
+  - id: postEnvironments
+    intent: Create an environment
+    question: How do I create a new environment for stacks to live in?
+  - id: getEnvironmentsById
+    intent: Get an environment
+    question: What is the definition of a specific environment?
+  - id: patchEnvironmentsById
+    intent: Update an environment
+    question: Can I rename an existing environment?
+  - id: deleteEnvironmentsById
+    intent: Delete an environment
+    question: How do I delete an environment?
+  - id: getStacks
+    intent: List stacks
+    question: Which stacks do I have access to?
+  - id: postStacks
+    intent: Create a stack
+    question: How do I create a new stack in an environment?
+  - id: getStacksById
+    intent: Get a stack
+    question: What are the details of one stack?
+  phrasing_ops: 10
   slug: webscale-networks-environments-api
 - baseURL: https://api.webscale.com/v2
   baseurl_source: declared
   description: The Files API from Webscale Networks — 8 operation(s) for files.
   name: Webscale Networks Files API
+  phrasing_intents:
+  - id: getFiles
+    intent: List all files
+    question: Which files does my account have stored?
+  - id: postFiles
+    intent: Upload a file
+    question: How do I upload a new file?
+  - id: getFilesById
+    intent: Get a file
+    question: What are the details of one file?
+  - id: patchFilesById
+    intent: Update a file's properties or content
+    question: Can I change a file's name or description?
+  - id: deleteFilesById
+    intent: Delete a file
+    question: How do I delete a file?
+  - id: getFilesByIdContents
+    intent: Get a file's contents
+    question: What is the current content of a file?
+  - id: getFilesByIdContentsByPath
+    intent: Get a file's content at a path
+    question: How do I read the contents of a file inside a package?
+  - id: getFilesByIdDetails
+    intent: Get a file's details
+    question: What metadata is stored on a file?
+  phrasing_ops: 11
   slug: webscale-networks-files-api
 - baseURL: https://api.webscale.com/v2
   baseurl_source: declared
   description: The Groups API from Webscale Networks — 4 operation(s) for groups.
   name: Webscale Networks Groups API
+  phrasing_intents:
+  - id: getAccountsByIdGroupInvitations
+    intent: List group invitations for an account
+    question: Which group invitations have been sent to users on my account?
+  - id: postAccountsByIdGroupInvitations
+    intent: Invite a user to a group
+    question: How do I invite a user to a group with a single invite?
+  - id: getAccountsByIdGroupInvitationsByInvitationId
+    intent: Get a group invitation
+    question: What are the details of one group invitation?
+  - id: patchAccountsByIdGroupInvitationsByInvitationId
+    intent: Reinvite or change a group invitation
+    question: Can I resend a group invitation to the same user?
+  - id: deleteAccountsByIdGroupInvitationsByInvitationId
+    intent: Revoke a group invitation
+    question: How do I revoke a user's group invitation?
+  - id: getAccountsByIdGroups
+    intent: List groups in an account
+    question: What groups exist in my account?
+  - id: postAccountsByIdGroups
+    intent: Create a group
+    question: How do I create a group with several roles?
+  - id: getAccountsByIdGroupsByGroupId
+    intent: Get a group
+    question: What roles does a particular group grant?
+  phrasing_ops: 10
   slug: webscale-networks-groups-api
 - baseURL: https://api.webscale.com/v2
   baseurl_source: declared
   description: The Labelers API from Webscale Networks — 1 operation(s) for labelers.
   name: Webscale Networks Labelers API
+  phrasing_intents:
+  - id: deleteLabelersById
+    intent: Delete a labeler
+    question: How do I remove a labeler I no longer use?
+  phrasing_ops: 1
   slug: webscale-networks-labelers-api
 - baseURL: https://api.webscale.com/v2
   baseurl_source: declared
   description: The Log schemas API from Webscale Networks — 1 operation(s) for log schemas.
   name: Webscale Networks Log schemas API
+  phrasing_intents:
+  - id: getLogSchemas
+    intent: List log schemas available to the account
+    question: Which log schemas can my account use for logs?
+  phrasing_ops: 1
   slug: webscale-networks-log-schemas-api
 - baseURL: https://api.webscale.com/v2
   baseurl_source: declared
   description: The Logs API from Webscale Networks — 4 operation(s) for logs.
   name: Webscale Networks Logs API
+  phrasing_intents:
+  - id: getApplicationsByIdLogs
+    intent: Read an application's logs
+    question: How do I read the logs for one of my applications?
+  - id: postApplicationsByIdLogs
+    intent: Submit custom logs to an application
+    question: How do I send my own custom logs into an application?
+  - id: getArchivedLogs
+    intent: List archived logs status
+    question: Which archived logs are ready to download?
+  - id: getArchivedLogsByRef
+    intent: Download archived logs
+    question: How do I download archived logs for a time range?
+  - id: deleteArchivedLogsByRef
+    intent: Delete archived logs
+    question: How do I delete archived logs for a time period?
+  - id: getTasksByIdLogs
+    intent: Read a task's logs
+    question: How do I read the logs recorded for a task?
+  phrasing_ops: 6
   slug: webscale-networks-logs-api
 - baseURL: https://api.webscale.com/v2
   baseurl_source: declared
   description: The Metrics API from Webscale Networks — 8 operation(s) for metrics.
   name: Webscale Networks Metrics API
+  phrasing_intents:
+  - id: getAddressSetsMetrics
+    intent: Get metrics for all address sets
+    question: How do I get metrics for every address set in my account?
+  - id: getAddressSetsByIdMetrics
+    intent: Get metrics for an address set
+    question: How do I get the metrics for a single address set?
+  - id: getApplicationsMetrics
+    intent: Get metrics for all applications
+    question: How do I get metrics for every application in my account?
+  - id: getApplicationsByIdMetrics
+    intent: Get metrics for one application
+    question: How do I get metrics for a single application?
+  - id: getClustersByIdMetrics
+    intent: Get metrics for one cluster
+    question: How do I get metrics for a single cluster?
+  - id: getClustersMetrics
+    intent: Get metrics for all clusters
+    question: How do I get metrics for every cluster in my account?
+  - id: getMetricPrototypes
+    intent: List custom metric prototypes
+    question: What custom metric prototypes have I defined?
+  - id: postMetricPrototypes
+    intent: Create a custom metric prototype
+    question: How do I define a custom metric that counts log lines?
+  phrasing_ops: 10
   slug: webscale-networks-metrics-api
 - baseURL: https://api.webscale.com/v2
   baseurl_source: declared
   description: The Monitors API from Webscale Networks — 3 operation(s) for monitors.
   name: Webscale Networks Monitors API
+  phrasing_intents:
+  - id: getMonitors
+    intent: List monitors
+    question: Which monitors are set up on my account?
+  - id: postMonitors
+    intent: Create a monitor
+    question: How do I create a new monitor?
+  - id: getMonitorsById
+    intent: Read a monitor
+    question: What are the settings of one monitor?
+  - id: patchMonitorsById
+    intent: Update a monitor
+    question: Can I change a monitor's message or notify URLs?
+  - id: deleteMonitorsById
+    intent: Delete a monitor
+    question: How do I delete a monitor?
+  - id: deleteResourcesById
+    intent: Delete a resource
+    question: How do I delete a resource?
+  phrasing_ops: 6
   slug: webscale-networks-monitors-api
 - baseURL: https://api.webscale.com/v2
   baseurl_source: declared
   description: The Reports API from Webscale Networks — 1 operation(s) for reports.
   name: Webscale Networks Reports API
+  phrasing_intents:
+  - id: getReportsByReportIdSectionsBySectionId
+    intent: Read one section of a test report
+    question: How do I read a single section of a multi-section test report?
+  phrasing_ops: 1
   slug: webscale-networks-reports-api
 - baseURL: https://api.webscale.com/v2
   baseurl_source: declared
   description: The Roles API from Webscale Networks — 4 operation(s) for roles.
   name: Webscale Networks Roles API
+  phrasing_intents:
+  - id: getAccountsByIdRoles
+    intent: List the roles in an account
+    question: Which roles are defined in my account?
+  - id: postAccountsByIdRoles
+    intent: Create a role in an account
+    question: How do I create a new role with a set of permissions?
+  - id: getAccountsByIdRolesByRoleId
+    intent: Get a role in an account
+    question: What permissions does a specific role grant?
+  - id: patchAccountsByIdRolesByRoleId
+    intent: Update a role in an account
+    question: Can I change the permissions of an existing role?
+  - id: deleteAccountsByIdRolesByRoleId
+    intent: Delete a role from an account
+    question: How do I remove a role I no longer need?
+  - id: getAccountsByIdInvitations
+    intent: List invitations in an account
+    question: Who has been invited to my account and what state are their invitations in?
+  - id: postAccountsByIdInvitations
+    intent: Invite a user to an account
+    question: How do I invite a colleague to my account with a role?
+  - id: getAccountsByIdInvitationsByInvitationId
+    intent: Get an invitation in an account
+    question: Has a particular invitation been accepted or declined?
+  phrasing_ops: 10
   slug: webscale-networks-roles-api
 - baseURL: https://api.webscale.com/v2
   baseurl_source: declared
   description: The Secrets API from Webscale Networks — 2 operation(s) for secrets.
   name: Webscale Networks Secrets API
+  phrasing_intents:
+  - id: getSecrets
+    intent: List my secrets
+    question: Which secrets have I stored in Webscale?
+  - id: postSecrets
+    intent: Create a secret
+    question: How do I store a new secret?
+  - id: getSecretsById
+    intent: Read a secret's metadata
+    question: What metadata is stored for one of my secrets?
+  - id: deleteSecretsById
+    intent: Delete a secret
+    question: How do I delete a secret?
+  phrasing_ops: 4
   slug: webscale-networks-secrets-api
 - baseURL: https://api.webscale.com/v2
   baseurl_source: declared
   description: The Servers API from Webscale Networks — 3 operation(s) for servers.
   name: Webscale Networks Servers API
+  phrasing_intents:
+  - id: getServers
+    intent: List servers
+    question: Which servers are registered in Webscale?
+  - id: deleteServersById
+    intent: Delete a server
+    question: How do I remove a server I no longer use?
+  - id: postServersByIdMetrics
+    intent: Record server metrics
+    question: How does a server report its metrics?
+  phrasing_ops: 3
   slug: webscale-networks-servers-api
 - baseURL: https://api.webscale.com/v2
   baseurl_source: declared
   description: The Service users API from Webscale Networks — 2 operation(s) for service users.
   name: Webscale Networks Service users API
+  phrasing_intents:
+  - id: getAccountsByIdServiceUsers
+    intent: List service users for an account
+    question: Which service users have access to an account's APIs?
+  - id: postAccountsByIdServiceUsers
+    intent: Create a service user
+    question: How do I grant a new user access to an account APIs?
+  - id: getAccountsByAccountIdServiceUsersById
+    intent: Read a service user
+    question: What are the details of one service user?
+  - id: patchAccountsByAccountIdServiceUsersById
+    intent: Update a service user
+    question: Can I rename an existing service user?
+  - id: deleteAccountsByAccountIdServiceUsersById
+    intent: Delete a service user
+    question: How do I revoke a user's API access by deleting their service user?
+  phrasing_ops: 5
   slug: webscale-networks-service-users-api
 - baseURL: https://api.webscale.com/v2
   baseurl_source: declared
   description: The SSH Hosts API from Webscale Networks — 3 operation(s) for ssh hosts.
   name: Webscale Networks SSH Hosts API
+  phrasing_intents:
+  - id: getSshHosts
+    intent: List SSH hosts
+    question: Which SSH hosts have I registered?
+  - id: postSshHosts
+    intent: Register an SSH host
+    question: How do I register a new SSH host?
+  - id: getSshHostsById
+    intent: Get an SSH host
+    question: What are the host keys of a registered SSH host?
+  - id: patchSshHostsById
+    intent: Update an SSH host
+    question: Can I change the host keys of an existing SSH host?
+  - id: deleteSshHostsById
+    intent: Delete an SSH host
+    question: How do I remove an SSH host?
+  - id: getSshHostsByIdLogs
+    intent: Read SSH host logs
+    question: Where can I see the SSH login logs for a host?
+  phrasing_ops: 6
   slug: webscale-networks-ssh-hosts-api
 - baseURL: https://api.webscale.com/v2
   baseurl_source: declared
   description: The SSH Public Keys API from Webscale Networks — 2 operation(s) for ssh public keys.
   name: Webscale Networks SSH Public Keys API
+  phrasing_intents:
+  - id: getUsersByIdSshPublicKeys
+    intent: List a user's SSH public keys
+    question: Which SSH public keys are stored for my user account?
+  - id: postUsersByIdSshPublicKeys
+    intent: Add an SSH public key
+    question: How do I add a new SSH public key to my account?
+  - id: getUsersByIdSshPublicKeysByKeyId
+    intent: Get one SSH public key
+    question: What does a single SSH public key on my account contain?
+  - id: patchUsersByIdSshPublicKeysByKeyId
+    intent: Update an SSH public key
+    question: Can I rename an existing SSH public key?
+  - id: deleteUsersByIdSshPublicKeysByKeyId
+    intent: Delete an SSH public key
+    question: How do I remove an SSH public key from my account?
+  phrasing_ops: 5
   slug: webscale-networks-ssh-public-keys-api
 - baseURL: https://api.webscale.com/v2
   baseurl_source: declared
   description: The Tasks API from Webscale Networks — 3 operation(s) for tasks.
   name: Webscale Networks Tasks API
+  phrasing_intents:
+  - id: getTasks
+    intent: List my tasks
+    question: What tasks have I created?
+  - id: postTasks
+    intent: Create a long-running task
+    question: How do I create a task that may take a while to complete?
+  - id: getTasksById
+    intent: Get a task
+    question: How do I check the status of one task?
+  - id: getTasksByIdLogs
+    intent: Read a task's logs
+    question: Where can I see the logs recorded for a task?
+  phrasing_ops: 4
   slug: webscale-networks-tasks-api
 - baseURL: https://api.webscale.com/v2
   baseurl_source: declared
   description: The Templates API from Webscale Networks — 2 operation(s) for templates.
   name: Webscale Networks Templates API
+  phrasing_intents:
+  - id: getTemplates
+    intent: List templates
+    question: What templates are available to me?
+  - id: postTemplates
+    intent: Create a template
+    question: How do I save a reusable template?
+  - id: getTemplatesById
+    intent: Read a template
+    question: What content does a specific template hold?
+  - id: patchTemplatesById
+    intent: Update a template
+    question: Can I change the content of an existing template?
+  - id: deleteTemplatesById
+    intent: Delete a template
+    question: How do I remove a template I no longer use?
+  phrasing_ops: 5
   slug: webscale-networks-templates-api
 - baseURL: https://api.webscale.com/v2
   baseurl_source: declared
   description: The URL maps API from Webscale Networks — 2 operation(s) for url maps.
   name: Webscale Networks URL maps API
+  phrasing_intents:
+  - id: getUrlMaps
+    intent: List URL maps
+    question: Which URL maps are configured for my account?
+  - id: postUrlMaps
+    intent: Create a URL map
+    question: How do I create a new URL map to route traffic to my backends?
+  - id: getUrlMapsById
+    intent: Get a URL map
+    question: What are the entries of a specific URL map?
+  - id: patchUrlMapsById
+    intent: Update a URL map
+    question: Can I change the entries of an existing URL map?
+  - id: deleteUrlMapsById
+    intent: Delete a URL map
+    question: How do I delete a URL map I no longer use?
+  phrasing_ops: 5
   slug: webscale-networks-url-maps-api
 - baseURL: https://api.webscale.com/v2
   baseurl_source: declared
   description: The Users API from Webscale Networks — 13 operation(s) for users.
   name: Webscale Networks Users API
+  phrasing_intents:
+  - id: getUsers
+    intent: List all users in the account
+    question: Which users are in my Webscale account?
+  - id: getUsersById
+    intent: Get one user
+    question: How do I look up a single user by ID?
+  - id: patchUsersById
+    intent: Update a user's profile
+    question: How do I change a user's phone number or preferences?
+  - id: getUsersByIdAccessKeys
+    intent: List a user's access keys
+    question: What access keys does a user have?
+  - id: postUsersByIdAccessKeys
+    intent: Create an access key for a user
+    question: How do I issue a new bearer token for a user?
+  - id: deleteUsersByUserIdAccessKeysById
+    intent: Revoke a user's access key
+    question: How do I revoke an access key a user no longer needs?
+  - id: getUsersByIdAuthorization
+    intent: Read a user's authorization
+    question: What authorization does a user currently have?
+  - id: postUsersByIdAuthorization
+    intent: Authorize a user against another account
+    question: How do I give a user access to an account they aren't in?
+  phrasing_ops: 20
   slug: webscale-networks-users-api
 artifact_total: 37
 asyncapis:
@@ -387,7 +841,7 @@ plans:
 - name: Webscale Networks Price Estimates
   plan_count: 0
   slug: webscale-networks-price-estimates
-random_paper: 8
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Webscale Networks Rate Limits
@@ -407,7 +861,7 @@ rules:
   slug: webscale-networks-rules
 score:
   band: strong
-  composite: 66.0
+  composite: 66.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -422,9 +876,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.48
+    base: 65.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.03
+    uncapped: 66.15
   coverage:
     artifact_dirs: 37
     catalog_earned: 56.5
@@ -432,12 +886,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 91.5
     contract_governance: 31.8
     contract_quality: 62.1
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 73.2
     operational_transparency: 45.2
   previous_composite: 66.0
@@ -456,8 +910,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

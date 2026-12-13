@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.6
-  scored_at: '2026-11-28'
+  score: 46.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 664
   human_in_the_loop: 4
@@ -238,6 +240,11 @@ apis:
   slug: fincept-in-users-api
 artifact_total: 114
 common:
+- group: other
+  href: https://artifacts.apis.io/fincept-in/capabilities/fincept-in-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/fincept-in-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/fincept-in/agentic-access/fincept-in-agentic-access.yml
   title: ''
@@ -388,6 +395,14 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://fincept.in/privacy
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.fincept.in/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.fincept.in/.well-known/skills/index.json
 created: '2026-11-07'
 description: Fincept Terminal is a private research terminal for investment teams that combines agentic research, a quant lab with backtesting, derivatives and macro coverage, and a private dataroom across 41 modules on proprietary data. Fincept also publishes Fincept MCP, a hosted Model Context Protocol server exposing Fincept Terminal's markets, research, analytics and statistics (quotes, candles, option chains, fundamentals, SEC filings, portfolios, paper trading, news and alternative data) as tools for Claude Code, Codex, Cursor and other MCP clients, available under the Exclusive, Exclusive+ and Exclusive Pro plans.
 image: https://fincept.in/capture.png
@@ -610,12 +625,12 @@ overview: 'Fincept Terminal publishes 1 API contract, indexed on the [APIs.io](h
   The Fincept Terminal catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Fincept Terminal''s developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, signup flow, pricing, and 25 more developer resources.'
+  Fincept Terminal''s developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, signup flow, pricing, and 28 more developer resources.'
 plans:
 - name: Fincept Terminal Plans Pricing
   plan_count: 3
   slug: fincept-in-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 5
   name: Fincept Terminal Rate Limits
@@ -640,7 +655,7 @@ scopes:
   summary_line: 1 scope
 score:
   band: strong
-  composite: 55.4
+  composite: 56.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -655,32 +670,32 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.35
+    base: 55.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.41
+    uncapped: 56.57
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 61.7
     contract_governance: 35.6
-    contract_quality: 64.1
-    developer_ergonomics: 49.4
+    contract_quality: 69.6
+    developer_ergonomics: 48.3
     discoverability: 75.0
     operational_transparency: 33.3
-  previous_composite: 55.4
+  previous_composite: 56.8
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 36
     mcp: first-party
     skills: derived
@@ -690,8 +705,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 32.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

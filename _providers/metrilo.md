@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-28'
+  score: 26.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -55,21 +57,59 @@ apis:
   baseurl_source: declared
   description: The Category API from Metrilo — 2 operation(s) for category.
   name: Metrilo Category API
+  phrasing_intents:
+  - id: categoryOperation
+    intent: Add or update a category
+    question: How do I add a new category to Metrilo?
+  - id: categoryBatchOperation
+    intent: Add or update several categories at once
+    question: Can I add or update many categories in one request?
+  phrasing_ops: 2
   slug: metrilo-category-api
 - baseURL: https://trk.mtrl.me/v2
   baseurl_source: declared
   description: The Customer API from Metrilo — 4 operation(s) for customer.
   name: Metrilo Customer API
+  phrasing_intents:
+  - id: customerOperation
+    intent: Add or update a customer
+    question: How do I add a new customer or update an existing one in Metrilo?
+  - id: customerTagOperation
+    intent: Add tags to a customer
+    question: How do I tag an existing customer?
+  - id: customerUntagOperation
+    intent: Remove tags from a customer
+    question: How do I remove tags from a customer?
+  - id: customerBatchOperation
+    intent: Add or update many customers at once
+    question: How do I bulk add or update customers?
+  phrasing_ops: 4
   slug: metrilo-customer-api
 - baseURL: https://trk.mtrl.me/v2
   baseurl_source: declared
   description: The Order API from Metrilo — 2 operation(s) for order.
   name: Metrilo Order API
+  phrasing_intents:
+  - id: orderOperation
+    intent: Track a single order
+    question: How do I send one order to Metrilo for tracking?
+  - id: orderBatchOperation
+    intent: Track multiple orders in one request
+    question: Can I send several orders in a single request?
+  phrasing_ops: 2
   slug: metrilo-order-api
 - baseURL: https://trk.mtrl.me/v2
   baseurl_source: declared
   description: The Product API from Metrilo — 2 operation(s) for product.
   name: Metrilo Product API
+  phrasing_intents:
+  - id: productOperation
+    intent: Add or update a product
+    question: How do I add a new product to Metrilo?
+  - id: productBatchOperation
+    intent: Add or update several products at once
+    question: Can I send a batch of product records in one request?
+  phrasing_ops: 2
   slug: metrilo-product-api
 artifact_total: 18
 collections:
@@ -303,7 +343,7 @@ plans:
 - name: Metrilo Price Estimates
   plan_count: 0
   slug: metrilo-price-estimates
-random_paper: 10
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Metrilo Rate Limits
@@ -323,7 +363,7 @@ rules:
   slug: metrilo-rules
 score:
   band: strong
-  composite: 62.4
+  composite: 61.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -338,9 +378,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 59.59
+    base: 58.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.36
+    uncapped: 61.38
   coverage:
     artifact_dirs: 41
     catalog_earned: 56.5
@@ -348,12 +388,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.0
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
     contract_quality: 51.7
-    developer_ergonomics: 60.1
+    developer_ergonomics: 55.2
     discoverability: 83.9
     operational_transparency: 28.6
   previous_composite: 62.4
@@ -377,8 +417,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

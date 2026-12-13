@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -28,11 +29,12 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
-    mcp_server: false
+    mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.1
-  scored_at: '2026-11-28'
+  score: 56.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -70,8 +72,21 @@ apis:
   description: The Models API from Flux AI — 2 operation(s) for models.
   name: Flux AI Models API
   slug: fluxaipro-art-models-api
-artifact_total: 11
+- description: 'Official hosted Model Context Protocol server (Streamable HTTP, OAuth via Clerk or API key) exposing Flux AI image, video and music generation, model discovery, credit estimates and generation status '
+  name: Flux AI MCP Server
+  slug: fluxaipro-art-mcp-server
+artifact_total: 21
 common:
+- group: other
+  href: https://artifacts.apis.io/fluxaipro-art/capabilities/fluxaipro-art-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/fluxaipro-art-capability-edges.yml
+- group: build
+  href: https://artifacts.apis.io/fluxaipro-art/integrations/fluxaipro-art-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/fluxaipro-art-integration-edges.yml
 - group: agent
   href: https://artifacts.apis.io/fluxaipro-art/agentic-access/fluxaipro-art-agentic-access.yml
   title: ''
@@ -175,7 +190,7 @@ common:
 - group: start
   title: ''
   type: GettingStarted
-  url: https://fluxaipro.art/mcp
+  url: https://www.fluxaipro.art/docs/mcp/setup
 - group: docs
   title: ''
   type: APIReference
@@ -190,46 +205,75 @@ common:
   type: Website
   url: https://fluxaipro.art/
 created: '2026-11-08'
-description: Flux AI (FluxAIPro) offers a high-signal AI image generation platform that curates and presents proven image prompts. Users can browse a fast masonry feed of curated prompts, inspect multi‑image details, and launch the Flux AI prompt box directly from the site. The service focuses on creative tools, prompt engineering, and inspiration for artists and developers seeking high‑quality AI‑generated visuals.
+description: Flux AI (FluxAIPro) provides a high‑signal AI image generation platform that curates and showcases proven prompts for creators. The website features a fast masonry feed where users can browse curated prompts, view multi‑image details, and directly launch the Flux AI prompt box without leaving the page. It emphasizes creative tools, prompt engineering, and inspiration for artists, designers, and developers seeking high‑quality AI‑generated visuals across images, video, and music, while also offering model discovery and credit estimation features for advanced usage.
 image: https://fluxaipro.art/media/promo/flux-ai-20261011-en.jpg
+json_schemas:
+- name: EstimateRequest
+  property_count: 5
+  slug: fluxaipro-art-estimate-request
+- name: EstimateResponse
+  property_count: 1
+  slug: fluxaipro-art-estimate-response
+- name: GenerationTaskCreateRequest
+  property_count: 9
+  slug: fluxaipro-art-generation-task-create-request
+- name: GenerationTaskCreateResponse
+  property_count: 6
+  slug: fluxaipro-art-generation-task-create-response
+- name: GenerationTaskList
+  property_count: 6
+  slug: fluxaipro-art-generation-task-list
+- name: GenerationTask
+  property_count: 12
+  slug: fluxaipro-art-generation-task
+- name: ModelListResponse
+  property_count: 1
+  slug: fluxaipro-art-model-list-response
 jsonld:
 - class_count: 8
   name: Fluxaipro Art Context
   property_count: 29
   slug: fluxaipro-art-context
 layout: provider
-modified: '2026-11-08'
+mcp_servers:
+- description: Image, video and music generation with estimates, approval, idempotency and asynchronous results.
+  name: Flux AI MCP Server
+  slug: flux-ai-mcp-server
+- description: ''
+  name: MCP manifest (provider-hosted)
+  slug: mcp-manifest-provider-hosted
+modified: '2026-12-06'
 name: Flux AI
 nav: Providers
 network: true
-overview: 'Flux AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Agent Integration API, AI Generations API, Models API, and 1 more. Tagged areas include Artificial Intelligence, Image Generation, Creative Tools, Prompt Engineering, and Company.
+overview: 'Flux AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Agent Integration API, AI Generations API, Models API, and 2 more. Tagged areas include Artificial Intelligence, Image Generation, Creative Tools, Prompt Engineering, and Company.
 
 
   The Flux AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Flux AI''s developer surface includes authentication, pricing, documentation, engineering blog, getting-started guide, API reference, and 19 more developer resources.'
+  Flux AI''s developer surface includes authentication, pricing, documentation, engineering blog, getting-started guide, API reference, and 21 more developer resources.'
 plans:
 - name: Flux AI Plans Pricing
   plan_count: 3
   slug: fluxaipro-art-plans-pricing
-random_paper: 6
+random_paper: 14
 rules:
 - authorship: generated
-  effective_rule_count: 93
+  effective_rule_count: 94
   extends:
   - spectral:oas
   name: Flux AI API Rules
-  rule_count: 52
+  rule_count: 53
   severity_counts:
-    error: 50
+    error: 51
     hint: 0
     info: 1
     warn: 1
   slug: fluxaipro-art-rules
 score:
   band: developing
-  composite: 44.6
+  composite: 46.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -244,25 +288,25 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 42.59
+    base: 44.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.57
+    uncapped: 46.26
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 60.8
+    artifact_dirs: 27
+    catalog_earned: 69.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 54.3
+    catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.8
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 57.5
-    developer_ergonomics: 44.6
-    discoverability: 64.3
+    contract_quality: 64.1
+    developer_ergonomics: 43.6
+    discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 44.6
+  previous_composite: 48.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -271,7 +315,7 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 3
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
@@ -279,17 +323,18 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 27.8
+screenshot: https://apis.io/screenshots/fluxaipro-art/fluxaipro-art-2026-12-08T210149.png
 security:
 - kind: authentication
   name: Flux AI Authentication
   slug: fluxaipro-art-authentication
-  summary_line: 2 schemes
+  summary_line: 4 schemes
 - kind: domain-security
   name: Flux AI Domain Security
   slug: fluxaipro-art-domain-security

@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 114
   human_in_the_loop: 3
@@ -83,7 +85,7 @@ apis:
 - description: TENANT RELATIONSHIP, not a UIUC contract. Library discovery at Illinois runs on Ex Libris Primo — search.library.illinois.edu redirects into primo.exlibrisgroup.com/discovery with an Illinois view. Th
   name: University Library Discovery (Ex Libris Primo)
   slug: library-discovery
-artifact_total: 37
+artifact_total: 36
 collections:
 - collection_type: open
   name: Rokwire Core Building Block Admin API
@@ -376,7 +378,7 @@ plans:
 - name: University of Illinois Urbana-Champaign Plans Pricing
   plan_count: 2
   slug: university-of-illinois-urbana-champaign-plans-pricing
-random_paper: 25
+random_paper: 3
 rate_limits:
 - limit_count: 1
   name: University of Illinois Urbana-Champaign Rate Limits
@@ -404,21 +406,16 @@ rules:
     info: 0
     warn: 4
   slug: university-of-illinois-urbana-champaign-rules
-scopes:
-- name: University of Illinois Urbana-Champaign Scopes
-  scope_count: 0
-  slug: university-of-illinois-urbana-champaign-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 43.7
+  composite: 42.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.68
+      contribution: 1.22
       facet: regulatory
       mean: 18.4
-      score: 36.3
+      score: 26.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -426,9 +423,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.75
+    base: 41.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.73
+    uncapped: 42.1
   coverage:
     artifact_dirs: 32
     catalog_earned: 50.5
@@ -436,12 +433,12 @@ score:
     catalog_gap: 64.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 34.0
     contract_governance: 31.8
     contract_quality: 64.6
-    developer_ergonomics: 35.7
+    developer_ergonomics: 34.9
     discoverability: 66.1
     operational_transparency: 9.5
   jurisdiction:
@@ -465,9 +462,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 36.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 26.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

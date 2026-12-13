@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-11-28'
+  score: 33.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -95,8 +97,13 @@ apis:
   description: The Sources API from Anchord AI — 2 operation(s) for sources.
   name: Anchord AI Sources API
   slug: anchord-ai-sources-api
-artifact_total: 27
+artifact_total: 26
 common:
+- group: other
+  href: https://artifacts.apis.io/anchord-ai/capabilities/anchord-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/anchord-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/anchord-ai/agentic-access/anchord-ai-agentic-access.yml
   title: ''
@@ -277,12 +284,12 @@ overview: 'Anchord AI publishes 1 API contract, indexed on the [APIs.io](https:/
   The Anchord AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Anchord AI''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, and 21 more developer resources.'
+  Anchord AI''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, and 22 more developer resources.'
 plans:
 - name: Anchord AI Plans Pricing
   plan_count: 4
   slug: anchord-ai-plans-pricing
-random_paper: 20
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Anchord AI Rate Limits
@@ -300,21 +307,16 @@ rules:
     info: 2
     warn: 1
   slug: anchord-ai-rules
-scopes:
-- name: Anchord AI Scopes
-  scope_count: 0
-  slug: anchord-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 56.6
+  composite: 55.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.51
+      contribution: 1.14
       facet: regulatory
       mean: 15.1
-      score: 31.8
+      score: 22.7
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -322,22 +324,22 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 52.57
+    base: 52.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.59
+    uncapped: 55.02
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 39
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -1.6
   facets:
     access_clarity: 78.7
     contract_governance: 22.0
     contract_quality: 70.7
-    developer_ergonomics: 39.8
+    developer_ergonomics: 38.8
     discoverability: 73.2
     operational_transparency: 9.5
   needs_work:
@@ -346,7 +348,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.3
+  previous_composite: 56.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -362,13 +364,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 22.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 22.2
+screenshot: https://apis.io/screenshots/anchord-ai/anchord-ai-2026-12-08T192214.png
 security:
 - kind: authentication
   name: Anchord AI Authentication

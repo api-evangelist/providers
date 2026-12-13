@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -9,16 +9,19 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: platform
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -27,22 +30,23 @@ agent_readiness:
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: na
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 35.2
-  scored_at: '2026-11-28'
+  score: 39.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 460
   human_in_the_loop: 15
@@ -1777,77 +1781,77 @@ apis:
   description: The WebhookSubscriptionTriggerList API from IXON — 1 operation(s) for webhooksubscriptiontriggerlist.
   name: IXON WebhookSubscriptionTriggerList API
   slug: ixon-webhooksubscriptiontriggerlist-api
-- baseURL: https://portal.ixon.cloud/api/
+- baseURL: https://portal.ixon.cloud:443/api/
   baseurl_source: declared
-  description: The Access Token API from IXON — 1 operation(s) for access token.
+  description: The Access Token API from IXON, for access token.
   name: IXON Access Token API
   slug: ixon-access-token-api
-- baseURL: https://portal.ixon.cloud/api/
+- baseURL: https://portal.ixon.cloud:443/api/
   baseurl_source: declared
-  description: The Asset Library API from IXON — 1 operation(s) for asset library.
+  description: The Asset Library API from IXON, for asset library.
   name: IXON Asset Library API
   slug: ixon-asset-library-api
-- baseURL: https://portal.ixon.cloud/api/
+- baseURL: https://portal.ixon.cloud:443/api/
   baseurl_source: declared
-  description: The Asset List API from IXON — 1 operation(s) for asset list.
+  description: The Asset List API from IXON, for asset list.
   name: IXON Asset List API
   slug: ixon-asset-list-api
-- baseURL: https://portal.ixon.cloud/api/
+- baseURL: https://portal.ixon.cloud:443/api/
   baseurl_source: declared
-  description: The Audience List API from IXON — 1 operation(s) for audience list.
+  description: The Audience List API from IXON, for audience list.
   name: IXON Audience List API
   slug: ixon-audience-list-api
-- baseURL: https://portal.ixon.cloud/api/
+- baseURL: https://portal.ixon.cloud:443/api/
   baseurl_source: declared
-  description: The Custom Property API from IXON — 1 operation(s) for custom property.
+  description: The Custom Property API from IXON, for custom property.
   name: IXON Custom Property API
   slug: ixon-custom-property-api
-- baseURL: https://portal.ixon.cloud/api/
+- baseURL: https://portal.ixon.cloud:443/api/
   baseurl_source: declared
-  description: The Data Export API from IXON — 1 operation(s) for data export.
+  description: The Data Export API from IXON, for data export.
   name: IXON Data Export API
   slug: ixon-data-export-api
-- baseURL: https://portal.ixon.cloud/api/
+- baseURL: https://portal.ixon.cloud:443/api/
   baseurl_source: declared
-  description: The Group Type API from IXON — 1 operation(s) for group type.
+  description: The Group Type API from IXON, for group type.
   name: IXON Group Type API
   slug: ixon-group-type-api
-- baseURL: https://portal.ixon.cloud/api/
+- baseURL: https://portal.ixon.cloud:443/api/
   baseurl_source: declared
-  description: The My User API from IXON — 1 operation(s) for my user.
+  description: The My User API from IXON, for my user.
   name: IXON My User API
   slug: ixon-my-user-api
-- baseURL: https://portal.ixon.cloud/api/
+- baseURL: https://portal.ixon.cloud:443/api/
   baseurl_source: declared
-  description: The (Scim) Schemas API from IXON — 1 operation(s) for (scim) schemas.
+  description: The (Scim) Schemas API from IXON, for (scim) schemas.
   name: IXON (Scim) Schemas API
   slug: ixon-scim-schemas-api
-- baseURL: https://portal.ixon.cloud/api/
+- baseURL: https://portal.ixon.cloud:443/api/
   baseurl_source: declared
-  description: The (Scim) ServiceProviderConfig API from IXON — 1 operation(s) for (scim) serviceproviderconfig.
+  description: The (Scim) ServiceProviderConfig API from IXON, for (scim) serviceproviderconfig.
   name: IXON (Scim) ServiceProviderConfig API
   slug: ixon-scim-serviceproviderconfig-api
-- baseURL: https://portal.ixon.cloud/api/
+- baseURL: https://portal.ixon.cloud:443/api/
   baseurl_source: declared
-  description: The Server Time API from IXON — 1 operation(s) for server time.
+  description: The Server Time API from IXON, for server time.
   name: IXON Server Time API
   slug: ixon-server-time-api
-- baseURL: https://portal.ixon.cloud/api/
+- baseURL: https://portal.ixon.cloud:443/api/
   baseurl_source: declared
-  description: The Service Account API from IXON — 1 operation(s) for service account.
+  description: The Service Account API from IXON, for service account.
   name: IXON Service Account API
   slug: ixon-service-account-api
-- baseURL: https://portal.ixon.cloud/api/
+- baseURL: https://portal.ixon.cloud:443/api/
   baseurl_source: declared
-  description: The User List API from IXON — 1 operation(s) for user list.
+  description: The User List API from IXON, for user list.
   name: IXON User List API
   slug: ixon-user-list-api
-- baseURL: https://portal.ixon.cloud/api/
+- baseURL: https://portal.ixon.cloud:443/api/
   baseurl_source: declared
-  description: The Webhook Subscription API from IXON — 1 operation(s) for webhook subscription.
+  description: The Webhook Subscription API from IXON, for webhook subscription.
   name: IXON Webhook Subscription API
   slug: ixon-webhook-subscription-api
-artifact_total: 729
+artifact_total: 733
 collections:
 - collection_type: open
   name: IXON AccessRecoverList API
@@ -2930,6 +2934,151 @@ collections:
   name: IXON API
   slug: open-ixon
 common:
+- group: design
+  href: https://artifacts.apis.io/ixon/conventions/ixon-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/ixon-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/ixon/rules/ixon-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ixon-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ixon/json-ld/ixon-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ixon-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ixon/vocabulary/ixon-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ixon-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/ixon/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/ixon/data-model/ixon-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/ixon-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/ixon/cli/ixon-cli.yml
+  title: ''
+  type: CLI
+  url: cli/ixon-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/ixon/changelog/ixon-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/ixon-changelog.yml
+- group: start
+  href: https://artifacts.apis.io/ixon/sandbox/ixon-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/ixon-sandbox.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.ixon.cloud/
+- group: design
+  href: https://artifacts.apis.io/ixon/errors/ixon-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ixon-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/ixon/conformance/ixon-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ixon-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/ixon/llms/ixon-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/ixon-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/ixon/mcp/ixon-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/ixon-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/ixon/well-known/ixon-smartbuildings-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ixon-smartbuildings-security.txt
+- group: auth
+  href: https://artifacts.apis.io/ixon/well-known/ixon-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ixon-security.txt
+- group: auth
+  href: https://artifacts.apis.io/ixon/well-known/ixon-marketplace-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ixon-marketplace-security.txt
+- group: auth
+  href: https://artifacts.apis.io/ixon/well-known/ixon-factories-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ixon-factories-security.txt
+- group: auth
+  href: https://artifacts.apis.io/ixon/well-known/ixon-careers-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ixon-careers-security.txt
+- group: agent
+  href: https://artifacts.apis.io/ixon/well-known/ixon-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ixon-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ixon/hosts/ixon-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ixon-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/ixon/vendors/ixon-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ixon-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.ixon.cloud/terms-of-use
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.ixon.cloud/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.ixon.cloud/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://www.ixon.cloud/it/sandbox
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.ixon.cloud/privacy-and-cookie-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.ixon.cloud/news
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://developer.ixon.cloud/changelog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.ixon.cloud/docs/getting-started-ui-components
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.ixon.cloud/docs/ixon-api-prerequisites
 - group: operate
   href: https://artifacts.apis.io/ixon/rate-limits/ixon-rate-limits.yml
   title: ''
@@ -3012,7 +3161,7 @@ common:
   type: LlmsText
   url: https://developer.ixon.cloud/llms.txt
 created: '2026-03-16'
-description: IXON is an industrial IoT platform that enables machine builders and end-users to connect, monitor, and control industrial machines remotely. IXON provides APIs for accessing machine data, remote access management, and industrial IoT connectivity.
+description: IXON is a Dutch‑based industrial IoT platform that empowers machine builders and service providers to remotely monitor, control, and manage industrial equipment and edge gateways. The company offers cloud‑hosted services for remote access, machine insights, service portal, and marketplace apps, enabling real‑time data collection, predictive maintenance, and secure connectivity across factories, smart buildings, and field devices. IXON’s APIs give developers programmatic access to device telemetry, user and group management, webhook subscriptions, and integration with third‑party tools, supporting scalable, future‑proof machine‑service solutions worldwide.
 finops:
 - has_sources: true
   method: derived
@@ -3022,6 +3171,11 @@ finops:
   slug: ixon-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/ixon.png
+jsonld:
+- class_count: 1
+  name: Ixon Context
+  property_count: 3
+  slug: ixon-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at developer.ixon.cloud over HTTP.
@@ -3031,45 +3185,45 @@ modified: '2026-05-19'
 name: IXON
 nav: Providers
 network: true
-overview: 'IXON publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 359 APIs, including AccessRecoverList API, AccessTokenList API, Agent API, and 356 more. Tagged areas include Industrial IoT, Machine Connectivity, and Remote Access.
+overview: 'IXON publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 359 APIs, including AccessRecoverList API, AccessTokenList API, Agent API, and 356 more. Tagged areas include Industrial IoT, Machine Connectivity, Remote Access, Edge Gateways, and Predictive Maintenance.
 
 
-  The IXON catalog on APIs.io includes 1 Spectral governance ruleset.
+  The IXON catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  IXON''s developer surface includes pricing, authentication, developer portal, documentation, support, engineering blog, and 12 more developer resources.'
+  IXON''s developer surface includes CLI, changelog, sandbox, getting-started guide, API reference, pricing, authentication, and 42 more developer resources.'
 plans:
 - name: IXON Plans Pricing
   plan_count: 17
   slug: ixon-plans-pricing
-random_paper: 4
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: IXON Rate Limits
   slug: ixon-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 106
+  effective_rule_count: 107
   extends:
   - spectral:oas
   name: IXON API Rules
-  rule_count: 65
+  rule_count: 66
   severity_counts:
-    error: 55
+    error: 56
     hint: 0
     info: 1
     warn: 9
   slug: ixon-rules
 score:
-  band: developing
-  composite: 41.5
+  band: strong
+  composite: 63.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 3.03
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 35.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -3077,42 +3231,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.11
+    base: 60.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.51
+    uncapped: 63.18
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 54.5
+    artifact_dirs: 38
+    catalog_earned: 65.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 60.5
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 21.7
   facets:
-    access_clarity: 46.8
-    contract_governance: 13.6
-    contract_quality: 46.5
-    developer_ergonomics: 45.2
-    discoverability: 66.7
-    operational_transparency: 21.4
-  previous_composite: 40.2
+    access_clarity: 70.2
+    contract_governance: 22.0
+    contract_quality: 57.0
+    developer_ergonomics: 73.8
+    discoverability: 86.7
+    operational_transparency: 50.0
+  previous_composite: 41.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 359
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -3134,10 +3290,21 @@ security:
   name: IXON Trust Center
   slug: ixon-trust-center
   summary_line: ISO 27001, ISO 27017
+skill_count: 3
+skills:
+- name: ixon-asset-management
+  slug: ixon-asset-management
+- name: ixon-asset-upsert
+  slug: ixon-asset-upsert
+- name: ixon-manage-webhook-subscriptions
+  slug: ixon-manage-webhook-subscriptions
 slug: ixon
 tags:
 - Industrial IoT
 - Machine Connectivity
 - Remote Access
+- Edge Gateways
+- Predictive Maintenance
+- Cloud Services
 website: https://www.ixon.cloud/
 ---

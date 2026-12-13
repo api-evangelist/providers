@@ -21,10 +21,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 64.1
-  scored_at: '2026-11-28'
+  score: 63.6
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: First-party hosted Model Context Protocol server (Streamable HTTP) at https://api.relmcrm.com/mcp. 41 typed tools covering every REST capability — schema discovery, search, list/get/create/update/dele
@@ -61,71 +63,309 @@ apis:
   baseurl_source: declared
   description: The Activities API from Relm — 3 operation(s) for activities.
   name: Relm Activities API
+  phrasing_intents:
+  - id: listActivities
+    intent: List activities
+    question: What did I log for a contact or deal?
+  - id: createActivity
+    intent: Log an activity on a contact or deal
+    question: How do I log a phone call or email on a contact?
+  - id: getActivity
+    intent: Fetch an activity
+    question: What did I log in a particular activity?
+  - id: updateActivity
+    intent: Update an activity
+    question: Can I change the type or body of an existing activity?
+  - id: deleteActivity
+    intent: Soft-delete an activity
+    question: How do I remove an activity I logged by mistake?
+  - id: restoreActivity
+    intent: Restore a soft-deleted activity
+    question: How do I bring back an activity I deleted?
+  phrasing_ops: 6
   slug: relmcrm-com-activities-api
 - baseURL: https://api.relmcrm.com/v1
   baseurl_source: declared
   description: The Automations API from Relm — 3 operation(s) for automations.
   name: Relm Automations API
+  phrasing_intents:
+  - id: listAutomations
+    intent: List automations
+    question: Which automations are set up in my CRM?
+  - id: createAutomation
+    intent: Create a single-step automation
+    question: How do I create a simple when-this-then-that automation?
+  - id: getAutomation
+    intent: Fetch an automation
+    question: What conditions and actions does a specific automation have?
+  - id: setAutomationEnabled
+    intent: Enable or disable an automation
+    question: How do I pause an automation without deleting it?
+  - id: deleteAutomation
+    intent: Delete an automation
+    question: How do I remove an automation I no longer need?
+  - id: automationsCapabilities
+    intent: List automation trigger events and actions
+    question: Which trigger events and action types can I use in automations?
+  phrasing_ops: 6
   slug: relmcrm-com-automations-api
 - baseURL: https://api.relmcrm.com/v1
   baseurl_source: declared
   description: The Batch API from Relm — 1 operation(s) for batch.
   name: Relm Batch API
+  phrasing_intents:
+  - id: batch
+    intent: Run up to 100 record writes in one call
+    question: How do I create or update up to 100 records in a single call?
+  phrasing_ops: 1
   slug: relmcrm-com-batch-api
 - baseURL: https://api.relmcrm.com/v1
   baseurl_source: declared
   description: The Companies API from Relm — 3 operation(s) for companies.
   name: Relm Companies API
+  phrasing_intents:
+  - id: listCompanies
+    intent: List companies
+    question: Which companies are in my Relm CRM account?
+  - id: createCompany
+    intent: Create a company
+    question: How do I add a new company to CRM?
+  - id: getCompany
+    intent: Fetch a company
+    question: What are the details of one company?
+  - id: updateCompany
+    intent: Update a company
+    question: How do I change a company's name or domain?
+  - id: deleteCompany
+    intent: Soft-delete a company
+    question: How do I remove a company from CRM without deleting it?
+  - id: restoreCompany
+    intent: Restore a soft-deleted company
+    question: How do I bring back a company I soft-deleted?
+  phrasing_ops: 6
   slug: relmcrm-com-companies-api
 - baseURL: https://api.relmcrm.com/v1
   baseurl_source: declared
   description: The Connections API from Relm — 2 operation(s) for connections.
   name: Relm Connections API
+  phrasing_intents:
+  - id: listConnections
+    intent: List connected messaging channels
+    question: Which messaging channels are connected to my account?
+  - id: createConnection
+    intent: Connect a messaging channel
+    question: How do I connect my own email or SMS channel?
+  - id: deleteConnection
+    intent: Delete a messaging connection
+    question: How do I disconnect a messaging channel?
+  phrasing_ops: 3
   slug: relmcrm-com-connections-api
 - baseURL: https://api.relmcrm.com/v1
   baseurl_source: declared
   description: The Contacts API from Relm — 3 operation(s) for contacts.
   name: Relm Contacts API
+  phrasing_intents:
+  - id: listContacts
+    intent: List contacts
+    question: How do I find a contact by email address?
+  - id: createContact
+    intent: Create a contact
+    question: How do I add a new person to my contact list?
+  - id: getContact
+    intent: Fetch a contact
+    question: How do I look up one contact by ID?
+  - id: updateContact
+    intent: Update a contact
+    question: How do I change a contact's phone number?
+  - id: deleteContact
+    intent: Soft-delete a contact
+    question: How do I remove a contact without losing the record?
+  - id: restoreContact
+    intent: Restore a soft-deleted contact
+    question: How do I bring back a contact I deleted?
+  phrasing_ops: 6
   slug: relmcrm-com-contacts-api
 - baseURL: https://api.relmcrm.com/v1
   baseurl_source: declared
   description: The Deals API from Relm — 3 operation(s) for deals.
   name: Relm Deals API
+  phrasing_intents:
+  - id: listDeals
+    intent: List deals
+    question: Which deals are in a particular pipeline?
+  - id: createDeal
+    intent: Create a deal
+    question: How do I create a new deal with a title?
+  - id: getDeal
+    intent: Fetch a deal
+    question: What are the details of a specific deal?
+  - id: updateDeal
+    intent: Update a deal
+    question: How do I change a deal's stage or move it to another pipeline?
+  - id: deleteDeal
+    intent: Soft-delete a deal
+    question: How do I delete a deal?
+  - id: restoreDeal
+    intent: Restore a deleted deal
+    question: How do I bring back a deal I deleted?
+  phrasing_ops: 6
   slug: relmcrm-com-deals-api
 - baseURL: https://api.relmcrm.com/v1
   baseurl_source: declared
   description: Self-describing schema, usage, settings.
   name: Relm Discovery API
+  phrasing_intents:
+  - id: getSchema
+    intent: Browse the object and field registry
+    question: What objects, fields and enums does Relm support?
+  - id: getUsage
+    intent: Check current billing period usage
+    question: How much have we used this billing period?
+  - id: getSettings
+    intent: View workspace spend settings
+    question: What is my monthly spend cap?
+  - id: setSettings
+    intent: Set the monthly overage spend cap
+    question: How do I cap overage charges to a dollar amount?
+  phrasing_ops: 4
   slug: relmcrm-com-discovery-api
 - baseURL: https://api.relmcrm.com/v1
   baseurl_source: declared
   description: The Pipelines API from Relm — 6 operation(s) for pipelines.
   name: Relm Pipelines API
+  phrasing_intents:
+  - id: listPipelines
+    intent: List pipelines with their stages
+    question: What pipelines exist in my workspace?
+  - id: createPipeline
+    intent: Create a pipeline
+    question: How do I create a new pipeline?
+  - id: getPipeline
+    intent: Fetch a pipeline
+    question: What stages does a pipeline have?
+  - id: updatePipeline
+    intent: Rename, re-key or set default a pipeline
+    question: How do I rename a pipeline?
+  - id: deletePipeline
+    intent: Delete a pipeline
+    question: How do I delete a pipeline?
+  - id: setDefaultPipeline
+    intent: Make a pipeline the workspace default
+    question: How do I set the default pipeline for my workspace?
+  - id: addStage
+    intent: Add a stage to a pipeline
+    question: How do I add a new stage to a pipeline?
+  - id: reorderStages
+    intent: Reorder a pipeline's stages
+    question: How do I change the order of a pipeline's stages?
+  phrasing_ops: 10
   slug: relmcrm-com-pipelines-api
 - baseURL: https://api.relmcrm.com/v1
   baseurl_source: declared
   description: Custom fields, enums, object types.
   name: Relm Registry API
+  phrasing_intents:
+  - id: listEnums
+    intent: List all enum groups and values
+    question: What enum groups and values are registered in the registry?
+  - id: createEnumValue
+    intent: Add a value to an enum group
+    question: How do I add a new value to an existing enum group?
+  - id: createField
+    intent: Register a custom field on an object
+    question: How do I add a custom field to an object?
+  - id: createType
+    intent: Register a custom object type
+    question: How do I define a new custom object type?
+  phrasing_ops: 4
   slug: relmcrm-com-registry-api
 - baseURL: https://api.relmcrm.com/v1
   baseurl_source: declared
   description: The Search API from Relm — 1 operation(s) for search.
   name: Relm Search API
+  phrasing_intents:
+  - id: search
+    intent: Search contacts, companies and deals
+    question: Can I search all my contacts, companies and deals at once?
+  phrasing_ops: 1
   slug: relmcrm-com-search-api
 - baseURL: https://api.relmcrm.com/v1
   baseurl_source: declared
   description: The Sequences API from Relm — 5 operation(s) for sequences.
   name: Relm Sequences API
+  phrasing_intents:
+  - id: listSequences
+    intent: List drip sequences with enrollment counts
+    question: Which drip sequences exist and how many contacts are enrolled in each?
+  - id: createSequence
+    intent: Create a multi-step drip sequence
+    question: How do I set up a multi-step drip sequence for my contacts?
+  - id: getSequence
+    intent: Fetch a drip sequence
+    question: What steps and trigger does a specific sequence have?
+  - id: setSequenceEnabled
+    intent: Enable or disable a sequence
+    question: How do I pause a sequence without deleting it?
+  - id: deleteSequence
+    intent: Delete a drip sequence
+    question: How do I permanently remove a sequence?
+  - id: previewSequence
+    intent: Dry-run a sequence's enrollment and send schedule
+    question: Who would enroll in a sequence right now and when would messages go out?
+  - id: listEnrollments
+    intent: List contacts enrolled in a sequence
+    question: Which contacts are enrolled in a sequence and what state are they in?
+  - id: enroll
+    intent: Manually enroll a contact in a sequence
+    question: How do I add a contact to a sequence manually?
+  phrasing_ops: 8
   slug: relmcrm-com-sequences-api
 - baseURL: https://api.relmcrm.com/v1
   baseurl_source: declared
   description: The Templates API from Relm — 2 operation(s) for templates.
   name: Relm Templates API
+  phrasing_intents:
+  - id: listTemplates
+    intent: List email templates
+    question: Which email templates are available for my account?
+  - id: createTemplate
+    intent: Create a reusable email template
+    question: How do I create a reusable email template with a subject?
+  - id: getTemplate
+    intent: Fetch a reusable email template
+    question: How do I view the HTML and subject of one email template?
+  - id: updateTemplate
+    intent: Update a template
+    question: How do I change a template's fields?
+  - id: deleteTemplate
+    intent: Delete a reusable email template
+    question: How do I delete a reusable email template?
+  phrasing_ops: 5
   slug: relmcrm-com-templates-api
 - baseURL: https://api.relmcrm.com/v1
   baseurl_source: declared
   description: The Webhooks API from Relm — 3 operation(s) for webhooks.
   name: Relm Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhook subscriptions
+    question: Which endpoints am I currently subscribed to for webhooks?
+  - id: createWebhook
+    intent: Subscribe an endpoint to events
+    question: How do I send webhook events to my own https endpoint?
+  - id: getWebhook
+    intent: Fetch a webhook subscription
+    question: What events and status does a specific webhook have?
+  - id: updateWebhook
+    intent: Update a webhook subscription
+    question: How do I point an existing webhook at a new endpoint?
+  - id: deleteWebhook
+    intent: Delete a webhook subscription
+    question: How do I stop an endpoint receiving webhooks?
+  - id: listDeliveries
+    intent: List a webhook's delivery attempts
+    question: Did my webhook endpoint receive recent events?
+  phrasing_ops: 6
   slug: relmcrm-com-webhooks-api
 artifact_total: 31
 asyncapis:
@@ -409,7 +649,7 @@ plans:
 - name: Relm Price Estimates
   plan_count: 0
   slug: relmcrm-com-price-estimates
-random_paper: 0
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: Relm Rate Limits
@@ -434,7 +674,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 69.4
+  composite: 69.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -449,9 +689,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.02
+    base: 63.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.43
+    uncapped: 69.11
   coverage:
     artifact_dirs: 39
     catalog_earned: 56.5
@@ -459,12 +699,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 78.7
     contract_governance: 31.8
     contract_quality: 63.7
-    developer_ergonomics: 70.8
+    developer_ergonomics: 69.2
     discoverability: 85.0
     operational_transparency: 45.2
   jurisdiction:
@@ -491,8 +731,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 55.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

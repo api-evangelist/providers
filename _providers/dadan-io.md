@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.2
-  scored_at: '2026-11-28'
+  score: 44.8
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - baseURL: https://app.dadan.io
@@ -284,6 +286,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/dadan-io-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://dadan.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.dadan.io/.well-known/agent-skills/index.json
 created: '2026-11-05'
 description: Dadan (dadan, Inc.) is a video communication platform for recording, editing, hosting and sharing screen and camera videos. It offers interactive videos, engagement analytics, meeting recaps, clipping, caption translation and lead capture, plus desktop apps and business integrations. Dadan MCP connects the platform to AI agents such as Claude and ChatGPT so users can work with their videos and analytics in plain language.
 finops:
@@ -319,12 +329,12 @@ overview: 'Dadan is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The Dadan catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Dadan''s developer surface includes changelog, authentication, documentation, getting-started guide, support, engineering blog, pricing, and 41 more developer resources.'
+  Dadan''s developer surface includes changelog, authentication, documentation, getting-started guide, support, engineering blog, pricing, and 43 more developer resources.'
 plans:
 - name: Dadan Plans Pricing
   plan_count: 4
   slug: dadan-io-plans-pricing
-random_paper: 11
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Dadan Rate Limits
@@ -349,7 +359,7 @@ scopes:
   summary_line: 2 scopes
 score:
   band: developing
-  composite: 51.6
+  composite: 51.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -358,9 +368,9 @@ score:
       mean: 15.1
       score: 40.2
       weight: 0.15
-    base: 47.87
+    base: 47.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.63
+    uncapped: 51.41
   coverage:
     artifact_dirs: 39
     catalog_earned: 68.2
@@ -368,15 +378,15 @@ score:
     catalog_gap: 46.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: -0.2
   facets:
     access_clarity: 70.2
     contract_governance: 35.6
     contract_quality: 21.2
-    developer_ergonomics: 49.4
+    developer_ergonomics: 48.3
     discoverability: 85.0
     operational_transparency: 45.2
-  previous_composite: 50.4
+  previous_composite: 51.6
   provenance:
     conformance: first-party
     contracts:
@@ -392,8 +402,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

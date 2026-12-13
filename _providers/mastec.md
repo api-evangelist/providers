@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 0
 artifact_total: 1
 common:
@@ -97,7 +96,7 @@ press:
 - date: ''
   title: 'Bull of the Day: MasTec, Inc. (MTZ)'
   url: https://finance.yahoo.com/news/bull-day-mastec-inc-mtz-080000848.html
-random_paper: 13
+random_paper: 21
 score:
   band: minimal
   composite: 2.4
@@ -128,15 +127,14 @@ score:
     discoverability: 39.3
     operational_transparency: 0.0
   previous_composite: 2.4
-  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

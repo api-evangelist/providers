@@ -16,19 +16,21 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -36,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-28'
+  score: 44.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -116,7 +119,11 @@ apis:
     question: How do I invite a colleague to a Studio session by email?
   phrasing_ops: 2
   slug: bluebeam-users-api
-artifact_total: 20
+artifact_total: 33
+asyncapis:
+- description: ''
+  name: Bluebeam Webhooks
+  slug: bluebeam-webhooks
 collections:
 - collection_type: open
   name: Bluebeam Studio Documents API
@@ -134,6 +141,105 @@ collections:
   name: Bluebeam Studio Documents Users API
   slug: open-bluebeam-users-api
 common:
+- group: design
+  href: https://artifacts.apis.io/bluebeam/rules/bluebeam-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bluebeam-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bluebeam/rules/bluebeam-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bluebeam-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bluebeam/json-ld/bluebeam-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/bluebeam-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/bluebeam/vocabulary/bluebeam-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/bluebeam-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/bluebeam/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/bluebeam/asyncapi/bluebeam-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/bluebeam-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/bluebeam/data-model/bluebeam-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/bluebeam-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/bluebeam/errors/bluebeam-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/bluebeam-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/bluebeam/conformance/bluebeam-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/bluebeam-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/bluebeam/overlays/bluebeam-documents-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/bluebeam-documents-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/bluebeam/llms/bluebeam-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/bluebeam-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/bluebeam/well-known/bluebeam-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bluebeam-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bluebeam/hosts/bluebeam-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bluebeam-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/bluebeam/integrations/bluebeam-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/bluebeam-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/bluebeam/vendors/bluebeam-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bluebeam-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.bluebeam.com/legal/terms-of-use
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.bluebeam.com/product/security/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.bluebeam.com/legal/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.bluebeam.com/pricing/
+- group: start
+  title: ''
+  type: Login
+  url: https://community.bluebeam.com/entry/signin
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.bluebeam.com/whats-new/
 - group: other
   href: https://artifacts.apis.io/bluebeam/capabilities/bluebeam-capability-edges.yml
   title: ''
@@ -230,7 +336,14 @@ common:
   title: ''
   type: JSONLDContext
   url: https://raw.githubusercontent.com/api-evangelist/bluebeam/refs/heads/main/json-ld/bluebeam-context.jsonld
-description: Bluebeam develops smart, simple project efficiency and collaboration software for design and construction professionals worldwide, with its flagship Bluebeam Revu PDF markup and collaboration tool.
+coverage:
+  detail: No OpenAPI, GraphQL, AsyncAPI, gRPC or WSDL contracts were found on the provider's documented hosts.
+  evidence:
+  - status: 200
+    url: https://developers.bluebeam.com
+  reason: no-machine-readable-spec
+  state: unreadable
+description: Bluebeam develops smart, simple project efficiency and collaboration software for design and construction professionals worldwide. Its flagship product, Bluebeam Revu, provides powerful PDF markup, document management, and real-time collaboration tools that streamline workflows, improve communication, and reduce project costs across architecture, engineering, and construction industries. The platform also integrates with numerous third‑party tools and supports cloud‑based project sharing and version control.
 finops:
 - has_sources: false
   method: generated
@@ -241,9 +354,33 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bluebeam.png
 json_schemas:
+- name: DocumentList
+  property_count: 1
+  slug: bluebeam-document-list
+- name: Document
+  property_count: 8
+  slug: bluebeam-document
+- name: MarkupList
+  property_count: 2
+  slug: bluebeam-markup-list
+- name: SessionList
+  property_count: 3
+  slug: bluebeam-session-list
+- name: SessionRequest
+  property_count: 6
+  slug: bluebeam-session-request
 - name: Bluebeam Studio Session
   property_count: 13
   slug: bluebeam-session
+- name: SessionUpdate
+  property_count: 4
+  slug: bluebeam-session-update
+- name: SessionUserList
+  property_count: 1
+  slug: bluebeam-session-user-list
+- name: SessionUser
+  property_count: 7
+  slug: bluebeam-session-user
 jsonld:
 - class_count: 0
   name: Bluebeam Context
@@ -254,18 +391,18 @@ modified: '2026-09-16'
 name: Bluebeam
 nav: Providers
 network: true
-overview: 'Bluebeam publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Documents API, Markups API, Sessions API, and 2 more. Tagged areas include Construction, PDF, Project Management, and Documents.
+overview: 'Bluebeam publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Documents API, Markups API, Sessions API, and 2 more. Tagged areas include Construction, PDF, Project Management, Documents, and Construction Software.
 
 
-  The Bluebeam catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Bluebeam catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Bluebeam''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, support, and 16 more developer resources.'
+  Bluebeam''s developer surface includes pricing, changelog, authentication, developer portal, documentation, getting-started guide, engineering blog, and 36 more developer resources.'
 plans:
 - name: Bluebeam Plans Pricing
   plan_count: 3
   slug: bluebeam-plans-pricing
-random_paper: 23
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Bluebeam Rate Limits
@@ -282,21 +419,33 @@ rules:
     info: 2
     warn: 3
   slug: bluebeam-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Bluebeam API Rules
+  rule_count: 59
+  severity_counts:
+    error: 57
+    hint: 0
+    info: 1
+    warn: 1
+  slug: bluebeam-rules
 scopes:
 - name: Bluebeam Scopes
   scope_count: 3
   slug: bluebeam-scopes
   summary_line: 3 scopes · authorizationCode
 score:
-  band: thin
-  composite: 35.4
+  band: strong
+  composite: 56.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.83
+      contribution: 2.51
       facet: regulatory
       mean: 15.1
-      score: 20.6
+      score: 31.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -304,41 +453,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.25
+    base: 54.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.37
+    uncapped: 56.14
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 41.3
+    artifact_dirs: 33
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.8
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 20.7
   facets:
-    access_clarity: 6.4
-    contract_governance: 9.8
-    contract_quality: 60.2
-    developer_ergonomics: 47.6
-    discoverability: 48.2
-    operational_transparency: 26.2
+    access_clarity: 42.6
+    contract_governance: 35.6
+    contract_quality: 68.6
+    developer_ergonomics: 48.3
+    discoverability: 73.2
+    operational_transparency: 57.1
   previous_composite: 35.4
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 31.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -352,11 +504,27 @@ security:
   name: Bluebeam Domain Security
   slug: bluebeam-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 3
+skills:
+- name: bluebeam-create-and-finish-session
+  slug: bluebeam-create-and-finish-session
+- name: bluebeam-manage-session-documents
+  slug: bluebeam-manage-session-documents
+- name: bluebeam-manage-session-users
+  slug: bluebeam-manage-session-users
 slug: bluebeam
 tags:
 - Construction
 - PDF
 - Project Management
 - Documents
+- Construction Software
+- Collaboration
+- Architecture
+- Engineering
+- General Contractors
+- Subcontractors
+- Document Management
+- Artificial Intelligence
 website: https://www.bluebeam.com
 ---

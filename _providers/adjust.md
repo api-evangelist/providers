@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,14 +43,9 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.7
-  scored_at: '2026-11-28'
-api_count: 6
+  scored_at: '2026-12-12'
+api_count: 5
 apis:
-- baseURL: https://api.adjust.com
-  baseurl_source: spec
-  description: Adjust mobile measurement and fraud prevention API documentation
-  name: Adjust API
-  slug: adjust-api
 - baseURL: https://api.adjust.com
   baseurl_source: declared
   description: The Cost API from Adjust — 1 operation(s) for cost.
@@ -108,7 +105,7 @@ apis:
     question: How do I fetch a report service report by its ID?
   phrasing_ops: 1
   slug: adjust-reports-service-api
-artifact_total: 16
+artifact_total: 15
 common:
 - group: other
   href: https://artifacts.apis.io/adjust/capabilities/adjust-capability-edges.yml
@@ -265,14 +262,14 @@ modified: '2026-10-13'
 name: Adjust
 nav: Providers
 network: true
-overview: 'Adjust is listed with 6 APIs on the [APIs.io](https://apis.io/) network, including Cost API, Dashboard API, and 4 more. Tagged areas include Measurements, Analytics, Attribution, Deep Linking, and Fraud Prevention.
+overview: 'Adjust is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Cost API, Dashboard API, Device Service API, and 2 more. Tagged areas include Measurements, Analytics, Attribution, Deep Linking, and Fraud Prevention.
 
 
   The Adjust catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Adjust''s developer surface includes support, getting-started guide, documentation, pricing, engineering blog, and 20 more developer resources.'
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 2
   name: Adjust Rate Limits
@@ -292,7 +289,7 @@ rules:
   slug: adjust-rules
 score:
   band: thin
-  composite: 31.7
+  composite: 30.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -307,24 +304,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.01
+    base: 32.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.66
+    uncapped: 30.72
   coverage:
     artifact_dirs: 23
-    catalog_earned: 68.8
+    catalog_earned: 73.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 46.3
+    catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.0
   facets:
-    access_clarity: 8.5
+    access_clarity: 4.3
     contract_governance: 22.0
-    contract_quality: 29.2
-    developer_ergonomics: 35.7
-    discoverability: 80.4
-    operational_transparency: 47.6
+    contract_quality: 29.3
+    developer_ergonomics: 33.7
+    discoverability: 89.3
+    operational_transparency: 42.9
   previous_composite: 31.7
   provenance:
     conformance: derived
@@ -340,8 +337,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,29 +45,76 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.5
-  scored_at: '2026-11-28'
+  score: 39.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://app.yoodli.ai/api
   baseurl_source: declared
   description: Operations on Multi Org feature.
   name: Yoodli Multi Org Management API
+  phrasing_intents:
+  - id: getV3EnterprisesByEnterpriseId
+    intent: Get a Multi Org's details
+    question: Who are the administrators of a Multi Org and how many seats are used?
+  - id: patchV3EnterprisesByEnterpriseIdOrgsByOrgId
+    intent: Change seat allocation for an org in a Multi Org
+    question: Can I give an organization more seats from its Multi Org pool?
+  phrasing_ops: 2
   slug: yoodli-multi-org-management-api
 - baseURL: https://app.yoodli.ai/api
   baseurl_source: declared
   description: Operations on members of Organizations and their User Groups.
   name: Yoodli Organization User Management API
+  phrasing_intents:
+  - id: postV3OrgsByOrgIdUsers
+    intent: Add or invite users to an organization
+    question: How do I invite several people to my organization at once?
+  - id: getV3OrgsByOrgIdUsers
+    intent: List users in an organization
+    question: Who are the members of my organization?
+  - id: postV3OrgsByOrgIdHubsByHubIdUsersRemove
+    intent: Remove users from a user group
+    question: How do I take people out of a user group?
+  - id: postV3OrgsByOrgIdUsersRemove
+    intent: Remove users from an organization
+    question: How do I remove members from my organization?
+  - id: getV3OrgsByOrgIdInvites
+    intent: List outstanding organization invites
+    question: Which invites are still outstanding in my organization?
+  - id: patchV3OrgsByOrgIdMembersExpiration
+    intent: Set or clear membership expiration dates
+    question: How do I set an expiration date on organization memberships?
+  phrasing_ops: 6
   slug: yoodli-organization-user-management-api
 - baseURL: https://app.yoodli.ai/api
   baseurl_source: declared
   description: Operations on recordings and their feedback exports.
   name: Yoodli Speech API
+  phrasing_intents:
+  - id: getV3SpeechesBySpeechIdFeedback
+    intent: Download a speech's feedback
+    question: How do I get the goal scores and coaching feedback for a recorded speech?
+  phrasing_ops: 1
   slug: yoodli-speech-api
 - baseURL: https://app.yoodli.ai/api
   baseurl_source: declared
   description: Operations on User Groups.
   name: Yoodli User Group Management API
+  phrasing_intents:
+  - id: postV3OrgsByOrgIdHubs
+    intent: Create a user group
+    question: How do I create a new user group inside an organization?
+  - id: deleteV3OrgsByOrgIdHubsByHubId
+    intent: Delete a user group
+    question: How do I delete a user group from an organization?
+  - id: patchV3OrgsByOrgIdHubsByHubId
+    intent: Rename a user group
+    question: How do I rename an existing user group?
+  - id: getV3OrgsByOrgId
+    intent: List an organization's user groups
+    question: What user groups exist in my organization?
+  phrasing_ops: 4
   slug: yoodli-user-group-management-api
 artifact_total: 17
 asyncapis:
@@ -290,7 +339,7 @@ plans:
 - name: Yoodli Price Estimates
   plan_count: 0
   slug: yoodli-price-estimates
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 3
   name: Yoodli Rate Limits
@@ -310,7 +359,7 @@ rules:
   slug: yoodli-rules
 score:
   band: strong
-  composite: 61.1
+  composite: 60.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -325,9 +374,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.38
+    base: 61.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.13
+    uncapped: 60.87
   coverage:
     artifact_dirs: 38
     catalog_earned: 68.5
@@ -335,12 +384,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 85.1
     contract_governance: 18.2
     contract_quality: 59.4
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 75.0
     operational_transparency: 61.9
   jurisdiction:
@@ -366,8 +415,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

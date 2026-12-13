@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,17 +36,18 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.8
-  scored_at: '2026-11-28'
+  score: 17.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -55,7 +57,9 @@ agentic_access:
   summary_line: 12 operations · 2 acting
 api_count: 1
 apis:
-- description: Primary API for ChatBreaker red‑team testing platform.
+- baseURL: https://chatbreaker.getingeniousai.com
+  baseurl_source: declared
+  description: ChatBreaker API for submitting red-team probes against an AI chatbot and reading account usage and service health, authenticated with an API key.
   name: ChatBreaker API
   slug: chatbreaker-api
 - description: ADMT service API.
@@ -185,11 +189,11 @@ created: '2026-11-17'
 description: ChatBreaker, built by Ingenious AI, offers a comprehensive red‑team testing platform for AI chatbots. It provides over 40 attack techniques—including jailbreak, prompt‑injection, and business‑logic attacks—delivered through an automated sandbox environment. Enterprises can evaluate guardrails, obtain a guardrail score, and receive detailed remediation guidance to secure conversational agents against adversarial prompts. The service targets developers and security teams aiming to protect chatbot interactions from malicious inputs and ensure robust safety measures across deployments.
 image: https://chatbreaker.getingeniousai.com/static/hub-master.jpg
 layout: provider
-modified: '2026-11-17'
+modified: '2026-12-04'
 name: ChatBreaker (Ingenious AI)
 nav: Providers
 network: true
-overview: 'ChatBreaker (Ingenious AI) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs. Tagged areas include AI Red Teaming, Chatbot Security, Penetration Testing, Automated Testing, and Security Score.
+overview: 'ChatBreaker (Ingenious AI) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including ChatBreaker API, and 3 more. Tagged areas include AI Red Teaming, Chatbot Security, Penetration Testing, Automated Testing, and Security Score.
 
 
   The ChatBreaker (Ingenious AI) catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -200,23 +204,23 @@ plans:
 - name: ChatBreaker (Ingenious AI) Plans Pricing
   plan_count: 3
   slug: chatbreaker-getingeniousai-com-plans-pricing
-random_paper: 14
+random_paper: 4
 rules:
 - authorship: generated
-  effective_rule_count: 60
+  effective_rule_count: 84
   extends:
   - spectral:oas
   name: ChatBreaker (Ingenious AI) API Rules
-  rule_count: 19
+  rule_count: 43
   severity_counts:
-    error: 17
+    error: 41
     hint: 0
     info: 1
     warn: 1
   slug: chatbreaker-getingeniousai-com-rules
 score:
-  band: thin
-  composite: 30.9
+  band: developing
+  composite: 43.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -231,22 +235,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 29.27
+    base: 41.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.86
+    uncapped: 42.96
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 0.0
-    developer_ergonomics: 25.6
+    contract_quality: 48.9
+    developer_ergonomics: 25.0
     discoverability: 83.9
     operational_transparency: 9.5
   needs_work:
@@ -255,10 +259,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 30.9
+  previous_composite: 43.1
   provenance:
     agentic_access: derived
     conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 100.0
+      total: 1
     mcp: derived
     skills: derived
   regulatory:
@@ -267,12 +276,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/chatbreaker-getingeniousai-com/chatbreaker-getingeniousai-com-2026-12-08T195839.png
 security:
 - kind: authentication
   name: ChatBreaker (Ingenious AI) Authentication

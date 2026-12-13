@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 62.9
-  scored_at: '2026-11-28'
+  score: 61.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 55
   human_in_the_loop: 2
@@ -632,6 +634,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/boom-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/boom-tml/skills
 created: '2026-07-17'
 description: Boom AI (useboom.ai) is a Y Combinator-backed (Fall 2025) San Francisco company building "an AI workforce for your customers" — autonomous agents that hold real, multi-turn conversations over SMS, email, WhatsApp, and phone in 50+ languages to run collections and payment recovery, churn recovery, retention monitoring, customer onboarding, sales qualification, and market research for e-commerce and B2B brands. Boom exposes one uniform public REST API — and a hosted MCP server over the same capabilities — covering a customer data platform (people, custom objects, behavioral events, relationships, sources), segments, initiatives and participants, and journey authoring. Authentication is a Bearer organization API key (boom_org_...); the API uses cursor pagination, 1,000 requests/minute rate limits with X-RateLimit-*/Retry-After signaling, and idempotent upsert plus up-to-1000-record batch endpoints.
 finops:
@@ -658,7 +664,7 @@ overview: 'Boom Ai publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Boom Ai catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Boom Ai''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 40 more developer resources.'
+  Boom Ai''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 41 more developer resources.'
 plans:
 - name: Boom Ai Plans Pricing
   plan_count: 10
@@ -666,7 +672,7 @@ plans:
 - name: Boom Ai Price Estimates
   plan_count: 0
   slug: boom-ai-price-estimates
-random_paper: 0
+random_paper: 4
 rate_limits:
 - limit_count: 2
   name: Boom Ai Rate Limits
@@ -691,7 +697,7 @@ scopes:
   summary_line: 7 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 79.1
+  composite: 77.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -706,9 +712,9 @@ score:
       mean: 7.06
       score: 100.0
       weight: 0.1
-    base: 68.05
+    base: 66.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 79.08
+    uncapped: 77.22
   coverage:
     artifact_dirs: 43
     catalog_earned: 64.5
@@ -716,12 +722,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.9
   facets:
-    access_clarity: 97.9
+    access_clarity: 87.2
     contract_governance: 31.8
-    contract_quality: 61.8
-    developer_ergonomics: 71.4
+    contract_quality: 64.2
+    developer_ergonomics: 69.8
     discoverability: 75.0
     operational_transparency: 57.1
   previous_composite: 79.1
@@ -731,8 +737,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 55.6
-      total: 27
+      marker_coverage: 100.0
+      total: 15
     mcp: first-party
     skills: first-party
   regulatory:
@@ -741,8 +747,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 32.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

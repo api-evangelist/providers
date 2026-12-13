@@ -17,11 +17,12 @@ access_model:
 agent_readiness:
   band: agent-ready
   dimensions:
-    agent_card: false
-    agent_skills: false
+    agent_card: conformant
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-28'
+  score: 37.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -62,26 +64,51 @@ apis:
   baseurl_source: spec
   description: Text-to-speech audio endpoint
   name: Hyperbolic Audio Generation API
+  phrasing_intents:
+  - id: generateAudio
+    intent: Generate speech from text
+    question: How do I turn a script into natural-sounding speech?
+  phrasing_ops: 1
   slug: hyperbolic-ai-audio-generation-api
 - baseURL: https://api.hyperbolic.xyz/v1
   baseurl_source: spec
   description: Generate chat-style completions from open-source LLMs
   name: Hyperbolic Chat Completions API
+  phrasing_intents:
+  - id: createChatCompletion
+    intent: Generate a chat completion with an open-source LLM
+    question: How do I get a chat reply from Llama 3.1 or Qwen 2.5 over Hyperbolic?
+  phrasing_ops: 1
   slug: hyperbolic-ai-chat-completions-api
 - baseURL: https://api.hyperbolic.xyz/v1
   baseurl_source: spec
   description: Legacy base-model text completion endpoint
   name: Hyperbolic Completions API
+  phrasing_intents:
+  - id: createCompletion
+    intent: Generate a text completion from a base model
+    question: How do I get a base model to continue a prompt without an instruction?
+  phrasing_ops: 1
   slug: hyperbolic-ai-completions-api
 - baseURL: https://api.hyperbolic.xyz/v1
   baseurl_source: spec
   description: Text-to-image diffusion endpoint
   name: Hyperbolic Image Generation API
+  phrasing_intents:
+  - id: generateImage
+    intent: Generate an image from a text prompt
+    question: How do I turn a text prompt into a picture with Hyperbolic?
+  phrasing_ops: 1
   slug: hyperbolic-ai-image-generation-api
 - baseURL: https://api.hyperbolic.xyz/v1
   baseurl_source: spec
   description: List available inference models
   name: Hyperbolic Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List models available for inference
+    question: Which models can I call for chat, completion, image, vision or audio right now?
+  phrasing_ops: 1
   slug: hyperbolic-ai-models-api
 - description: OpenAI-compatible inference API for 25+ open-source models. Surfaces include text chat, vision, image generation (FLUX, Stable Diffusion, LoRA adapters), and audio (Melo TTS). Pay-as-you-go from $0.00
   name: Hyperbolic Serverless Inference API
@@ -117,7 +144,7 @@ arazzos:
 - description: Run an OpenAI-compatible tool call and feed the tool result back for a final answer.
   name: Hyperbolic Tool Calling Roundtrip
   slug: hyperbolic-ai-tool-calling-roundtrip-workflow
-artifact_total: 67
+artifact_total: 68
 collections:
 - collection_type: postman
   name: Hyperbolic Audio Generation API
@@ -165,6 +192,62 @@ collections:
   name: Hyperbolic Models API
   slug: open-hyperbolic-models-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/hyperbolic-ai/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: agent
+  href: https://artifacts.apis.io/hyperbolic-ai/well-known/hyperbolic-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/hyperbolic-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/hyperbolic-ai/overlays/hyperbolic-ai-audio-generation-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/hyperbolic-ai-audio-generation-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/hyperbolic-ai/llms/hyperbolic-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/hyperbolic-ai-llms.txt
+- group: other
+  href: https://artifacts.apis.io/hyperbolic-ai/a2a/hyperbolic-ai-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/hyperbolic-ai-a2a.yml
+- group: other
+  href: https://artifacts.apis.io/hyperbolic-ai/hosts/hyperbolic-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hyperbolic-ai-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/hyperbolic-ai/vendors/hyperbolic-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/hyperbolic-ai-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/hyperbolic-ai/packages/hyperbolic-ai-packages.yml
+  title: ''
+  type: Packages
+  url: packages/hyperbolic-ai-packages.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.hyperbolic.ai
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.hyperbolic.ai/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://app.hyperbolic.ai/signup
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.hyperbolic.ai/docs/on-demand/pricing
 - group: other
   href: https://artifacts.apis.io/hyperbolic-ai/capabilities/hyperbolic-ai-capability-edges.yml
   title: ''
@@ -478,6 +561,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/hyperbolic-ai-data-license.yml
+coverage:
+  checked: '2026-12-09'
+  detail: Documentation is served as a JavaScript‑rendered SPA; raw markdown pages are not publicly reachable.
+  evidence:
+  - status: 404
+    url: https://docs.hyperbolic.ai/overview/overview.md
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-25'
 description: Hyperbolic is an open-access AI cloud and decentralized GPU marketplace serving 200,000+ builders with affordable inference and bare-metal compute. The platform combines a serverless OpenAI-compatible inference API spanning 25+ open-source LLMs (including the only public Llama-3.1-405B-Base in BF16), image and audio models, with an on-demand GPU rental marketplace aggregating idle H100 / H200 / A100 / RTX 4090 capacity from third-party suppliers at 3-10x lower cost than hyperscalers. Reserved clusters, dedicated endpoints, an OpenAI-drop-in Python and TypeScript SDK, a Go CLI, an MCP server, the Hyperbolic AgentKit, the open-source Hyper-dOS distributed operating system, and Coinbase x402 crypto payments round out the stack.
 examples:
@@ -544,12 +635,12 @@ overview: 'Hyperbolic publishes 5 API contracts, indexed on the [APIs.io](https:
   The Hyperbolic catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Hyperbolic''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, sandbox, engineering blog, and 65 more developer resources.'
+  Hyperbolic''s developer surface includes signup flow, pricing, authentication, developer portal, documentation, getting-started guide, sandbox, and 77 more developer resources.'
 plans:
 - name: Hyperbolic Plans Pricing
   plan_count: 16
   slug: hyperbolic-ai-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 3
   name: Hyperbolic Rate Limits
@@ -580,17 +671,17 @@ rules:
   slug: hyperbolic-ai-rules
 score:
   band: developing
-  composite: 49.5
+  composite: 53.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.09
+      contribution: 0.59
       facet: regulatory
       mean: 17.9
-      score: 17.3
+      score: 21.8
       weight: 0.15
     - against: base
-      contribution: -2.81
+      contribution: -3.13
       facet: open_source
       score: 25.0
       weight: 0.1
@@ -600,24 +691,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.12
+    base: 56.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.51
+    uncapped: 53.05
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 41
     catalog_earned: 63.4
     catalog_earned_first_party: 0.0
     catalog_gap: 51.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.5
   facets:
-    access_clarity: 42.6
+    access_clarity: 48.9
     contract_governance: 31.8
     contract_quality: 71.2
-    developer_ergonomics: 63.1
+    developer_ergonomics: 63.4
     discoverability: 69.6
-    operational_transparency: 26.2
+    operational_transparency: 40.5
   open_source:
     applies: true
     score: 25.0
@@ -631,14 +722,15 @@ score:
       marker_coverage: 0.0
       total: 5
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 21.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -653,6 +745,10 @@ security:
   name: Hyperbolic Domain Security
   slug: hyperbolic-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: chat-completion
+  slug: hyperbolic-ai-chat-completion
 slug: hyperbolic-ai
 tags:
 - Artificial Intelligence

@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -147,6 +149,11 @@ apis:
   slug: suomi-fi-wellbeing-services-counties-api
 artifact_total: 32
 common:
+- group: other
+  href: https://artifacts.apis.io/suomi-fi/capabilities/suomi-fi-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/suomi-fi-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/suomi-fi/agentic-access/suomi-fi-agentic-access.yml
   title: ''
@@ -347,12 +354,12 @@ overview: 'Suomi.fi publishes 1 API contract, indexed on the [APIs.io](https://a
   The Suomi.fi catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Suomi.fi''s developer surface includes pricing, authentication, API reference, documentation, engineering blog, getting-started guide, support, and 29 more developer resources.'
+  Suomi.fi''s developer surface includes pricing, authentication, API reference, documentation, engineering blog, getting-started guide, support, and 30 more developer resources.'
 plans:
 - name: Suomi.fi Plans Pricing
   plan_count: 10
   slug: suomi-fi-plans-pricing
-random_paper: 3
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Suomi.fi Rate Limits
@@ -372,7 +379,7 @@ rules:
   slug: suomi-fi-rules
 score:
   band: strong
-  composite: 58.1
+  composite: 57.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -381,22 +388,22 @@ score:
       mean: 13.3
       score: 30.4
       weight: 0.15
-    base: 55.51
+    base: 55.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.08
+    uncapped: 57.78
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 71.2
     catalog_earned_first_party: 12.0
     catalog_gap: 43.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 65.1
-    developer_ergonomics: 64.3
+    developer_ergonomics: 62.8
     discoverability: 76.8
     operational_transparency: 28.6
   jurisdiction:
@@ -429,8 +436,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

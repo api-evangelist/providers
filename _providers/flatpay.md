@@ -19,13 +19,14 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: false
+    event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,11 +43,37 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-28'
-api_count: 0
-artifact_total: 4
+  score: 3.4
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: Flatpay provides payment processing APIs integrated via the Frisbii (Billwerk+) platform; public developer documentation is not provided.
+  name: Flatpay API
+  slug: flatpay-api
+artifact_total: 5
 common:
+- group: other
+  href: https://artifacts.apis.io/flatpay/hosts/flatpay-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/flatpay-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/flatpay/vendors/flatpay-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/flatpay-vendors.yml
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://www.flatpay.com/de/lexikon/webhook
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.flatpay.com/press/flatpay-storms-into-italy
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://help.flatpay.com/
 - group: company
   title: ''
   type: Website
@@ -130,11 +158,6 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/flatpay-rate-limits.yml
-- group: build
-  href: https://artifacts.apis.io/flatpay/packages/flatpay-packages.yml
-  title: ''
-  type: Packages
-  url: packages/flatpay-packages.yml
 coverage:
   checked: '2026-08-16'
   detail: Flatpay ships no developer program of its own — api.flatpay.com and developer.flatpay.com do not resolve, the 1,554-URL sitemap contains no /developers, /docs or /api path, and the help center's webshop-integration articles hand merchants an emailed API key and link out to Frisbii's billwerk.plus plugin pages, because Flatpay Online runs on the Frisbii (Billwerk+) platform operated by a different company.
@@ -161,10 +184,10 @@ modified: '2026-08-16'
 name: Flatpay
 nav: Providers
 network: true
-overview: 'Flatpay is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Payments, Point-of-Sale, Payment Terminals, and Merchant Acquiring.
+overview: 'Flatpay is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Payments, Point-of-Sale, Payment Terminals, and Merchant Acquiring.
 
 
-  Flatpay''s developer surface includes support, engineering blog, pricing, and 17 more developer resources.'
+  Flatpay''s developer surface includes documentation, support, engineering blog, pricing, and 20 more developer resources.'
 plans:
 - name: Flatpay Plans Pricing
   plan_count: 4
@@ -175,8 +198,8 @@ rate_limits:
   name: Flatpay Rate Limits
   slug: flatpay-rate-limits
 score:
-  band: emerging
-  composite: 23.8
+  band: thin
+  composite: 27.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -185,24 +208,24 @@ score:
       mean: 19.5
       score: 17.9
       weight: 0.15
-    base: 24.09
+    base: 27.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.85
+    uncapped: 27.68
   coverage:
-    artifact_dirs: 10
-    catalog_earned: 39.0
+    artifact_dirs: 15
+    catalog_earned: 44.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 76.0
+    catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.9
   facets:
     access_clarity: 61.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
-    discoverability: 66.1
-    operational_transparency: 28.6
+    developer_ergonomics: 16.3
+    discoverability: 76.8
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -212,15 +235,16 @@ score:
     - europe
     - nordics
   previous_composite: 23.8
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
     score: 17.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

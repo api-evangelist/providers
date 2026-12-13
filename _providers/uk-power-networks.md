@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.5
-  scored_at: '2026-11-28'
+  score: 39.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -57,12 +59,61 @@ apis:
   conformant_ops: 0
   description: API to enumerate datasets
   name: UK Power Networks Catalog API
+  phrasing_intents:
+  - id: getDatasets
+    intent: List datasets in the UK Power Networks catalog
+    question: Which datasets are available in the UK Power Networks open data catalog?
+  - id: listExportFormats
+    intent: List export formats available for catalog data
+    question: Which file formats can I export OpenDataSoft catalog data as?
+  - id: exportDatasets
+    intent: Export the catalog in a given format
+    question: How do I export the whole catalog as CSV or JSON?
+  - id: exportCatalogCSV
+    intent: Export the catalog as CSV
+    question: How do I download the catalog as a CSV file?
+  - id: exportCatalogDCAT
+    intent: Export the catalog as DCAT RDF/XML
+    question: How do I export the catalog as DCAT RDF/XML?
+  - id: getDatasetsFacets
+    intent: List facet values for catalog datasets
+    question: What values can I refine or exclude when browsing catalog datasets?
+  - id: getDataset
+    intent: Get information about one catalog dataset
+    question: What endpoints does a specific dataset expose?
+  phrasing_ops: 7
   slug: uk-power-networks-catalog-api
 - baseURL: https://ukpowernetworks.opendatasoft.com/api/explore/v2.1
   baseurl_source: declared
   conformant_ops: 1
   description: API to work on records
   name: UK Power Networks Dataset API
+  phrasing_intents:
+  - id: getRecords
+    intent: Query a dataset's records
+    question: How do I pull records from a dataset that match a filter?
+  - id: listDatasetExportFormats
+    intent: List export formats for a dataset
+    question: Which file formats can I export a dataset to?
+  - id: exportRecords
+    intent: Export a dataset in a given format
+    question: How do I download a dataset as CSV, JSON or Excel?
+  - id: exportRecordsCSV
+    intent: Export a dataset as CSV
+    question: How do I export a dataset as a CSV file?
+  - id: exportRecordsParquet
+    intent: Export a dataset as Parquet
+    question: How do I export a dataset as a Parquet file?
+  - id: exportRecordsGPX
+    intent: Export a dataset as GPX
+    question: How do I export a dataset as GPX for GPS devices?
+  - id: getRecordsFacets
+    intent: List facet values for a dataset
+    question: What values exist for a field in a dataset, for filtering?
+  - id: getDatasetAttachments
+    intent: List a dataset's attachments
+    question: What attachments are available for a dataset?
+  phrasing_ops: 9
   slug: uk-power-networks-dataset-api
 artifact_total: 19
 collections:
@@ -357,7 +408,7 @@ overview: 'UK Power Networks publishes 2 API contracts indexed on the [APIs.io](
 
 
   UK Power Networks'' developer surface includes authentication, developer portal, documentation, developer console, signup flow, SDKs, changelog, and 49 more developer resources.'
-random_paper: 22
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: UK Power Networks Rate Limits
@@ -386,9 +437,9 @@ score:
       mean: 13.2
       score: 36.1
       weight: 0.15
-    base: 62.34
+    base: 62.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.77
+    uncapped: 65.83
   coverage:
     artifact_dirs: 33
     catalog_earned: 54.5
@@ -401,7 +452,7 @@ score:
     access_clarity: 40.4
     contract_governance: 47.0
     contract_quality: 66.7
-    developer_ergonomics: 87.5
+    developer_ergonomics: 87.8
     discoverability: 73.2
     operational_transparency: 54.8
   jurisdiction:
@@ -429,8 +480,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 36.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

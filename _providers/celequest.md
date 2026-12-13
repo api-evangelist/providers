@@ -28,7 +28,7 @@ name: Celequest
 nav: Providers
 network: true
 overview: Celequest is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Business Intelligence, Analytics, Operational Intelligence, and Data.
-random_paper: 9
+random_paper: 19
 screenshot: https://apis.io/screenshots/celequest/celequest-2026-07-25T204852.png
 slug: celequest
 tags:

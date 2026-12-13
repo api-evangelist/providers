@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-28'
+  score: 5.5
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 3
 common:
@@ -177,6 +179,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/diagrid-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/diagridio/diagrid-ai
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/diagridio/dotnet-ai
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/diagridio/catalyst-quickstarts
 created: '2026-07-17'
 description: Diagrid is the execution layer for production AI, built by the creators of the open source Dapr and KEDA projects. Its managed platform, Diagrid Catalyst, gives AI agents, workflows, and MCP servers durable execution (applications resume from the last completed step after crashes or outages) and verifiable execution (every step is cryptographically signed into a tamper-evident audit log). Catalyst exposes the Dapr APIs — service invocation, publish/subscribe, state management, workflows, and conversation/LLM calls — as a serverless, fully managed service with SPIFFE-based workload identity, mutual TLS, and declarative access policies. Diagrid Conductor is a companion product for operating and managing Dapr and KEDA across Kubernetes clusters. The platform is delivered as a free Catalyst Cloud tier and a self-hosted Catalyst Enterprise offering, is SOC 2 Type II certified, and is driven through a rich diagrid CLI, per-language SDKs, and a Terraform provider.
 image: https://www.diagrid.io/favicon.ico
@@ -188,11 +202,11 @@ network: true
 overview: 'Diagrid is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Developer Tools, AI Agents, Durable Execution, and Workflows.
 
 
-  Diagrid''s developer surface includes developer portal, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 22 more developer resources.'
-random_paper: 22
+  Diagrid''s developer surface includes developer portal, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 25 more developer resources.'
+random_paper: 24
 score:
   band: thin
-  composite: 36.5
+  composite: 37.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -201,9 +215,9 @@ score:
       mean: 15.1
       score: 23.5
       weight: 0.15
-    base: 35.24
+    base: 36.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.5
+    uncapped: 37.9
   coverage:
     artifact_dirs: 20
     catalog_earned: 27.0
@@ -211,12 +225,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.4
   facets:
     access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 71.4
+    developer_ergonomics: 78.4
     discoverability: 55.4
     operational_transparency: 16.7
   previous_composite: 36.5
@@ -228,8 +242,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

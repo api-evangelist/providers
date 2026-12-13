@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,73 +46,255 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 58.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.withallo.com
   baseurl_source: declared
   description: Pre-computed call metrics, team performance, and outbound dial funnel
   name: The Mobile First Company Analytics API
+  phrasing_intents:
+  - id: getTeamMetrics
+    intent: Get team-wide call KPIs
+    question: What are my team's inbound and outbound call KPIs for a date?
+  - id: getAnalyticsOutbound
+    intent: Get outbound call funnel metrics
+    question: How many outbound calls converted into meetings or demos?
+  phrasing_ops: 2
   slug: the-mobile-first-company-analytics-api
 - baseURL: https://api.withallo.com
   baseurl_source: declared
   description: Retrieve and search call records with filtering and pagination. Filter calls by your Allo phone number.
   name: The Mobile First Company Calls API
+  phrasing_intents:
+  - id: searchCalls
+    intent: Search calls for a phone number
+    question: How do I see the calls made to or from one of my Allo numbers?
+  phrasing_ops: 1
   slug: the-mobile-first-company-calls-api
 - baseURL: https://api.withallo.com
   baseurl_source: declared
   description: Search and retrieve contact information with sorting and pagination. Includes engagement level tracking.
   name: The Mobile First Company Contacts API
+  phrasing_intents:
+  - id: searchContacts
+    intent: Search contacts
+    question: How do I find contacts who have engaged with my messages recently?
+  - id: createContact
+    intent: Add a new contact
+    question: How do I add a new person to my contacts?
+  - id: updateContact
+    intent: Update an existing contact
+    question: How do I change a contact's phone number?
+  - id: getContactContext
+    intent: Get a contact's details
+    question: What is the engagement level of a specific contact?
+  phrasing_ops: 4
   slug: the-mobile-first-company-contacts-api
 - baseURL: https://api.withallo.com
   baseurl_source: declared
   description: The Conversations API from The Mobile First Company — 7 operation(s) for conversations.
   name: The Mobile First Company Conversations API
+  phrasing_intents:
+  - id: getContactConversation
+    intent: Search a contact's calls and texts
+    question: Can I pull the call recordings, transcripts and texts for one contact?
+  - id: listConversations
+    intent: List conversations grouped by contact
+    question: Which contacts have the most recent activity on my Allo number?
+  - id: searchAllConversations
+    intent: Search across all conversations
+    question: Can I find every conversation mentioning a keyword like refund or billing?
+  - id: getConversationItem
+    intent: Get one call or text message
+    question: Can I fetch a single call or text by its ID?
+  - id: updateCallSummary
+    intent: Replace a call's AI summary
+    question: Can I overwrite the AI-generated summary of a completed call?
+  - id: batchGetConversationItems
+    intent: Fetch many conversation items at once
+    question: Can I fetch full details for a batch of conversation items in one request?
+  - id: executeConversationAction
+    intent: Run an action on a contact's conversation
+    question: Can I send a follow-up action to a contact's conversation?
+  phrasing_ops: 7
   slug: the-mobile-first-company-conversations-api
 - baseURL: https://api.withallo.com
   baseurl_source: declared
   description: Manage people, companies, and deals in your CRM.
   name: The Mobile First Company CRM API
+  phrasing_intents:
+  - id: createPerson
+    intent: Create a person in the CRM
+    question: How do I add a new contact to my CRM with their phone numbers?
+  - id: getPerson
+    intent: Get a person by ID
+    question: What details are stored for a specific contact?
+  - id: updatePerson
+    intent: Update a person's details
+    question: How do I change a contact's job title or email?
+  - id: searchPeople
+    intent: Search people in the CRM
+    question: How do I find all contacts named Smith?
+  - id: createCompany
+    intent: Create a company in the CRM
+    question: How do I add a new company to my CRM?
+  - id: getCompany
+    intent: Get a company by ID
+    question: What details are stored for a specific company?
+  - id: updateCompany
+    intent: Update a company's details
+    question: How do I change a company's website or industry?
+  - id: searchCompanies
+    intent: Search companies in the CRM
+    question: How do I find a company by name in the CRM?
+  phrasing_ops: 13
   slug: the-mobile-first-company-crm-api
 - baseURL: https://api.withallo.com
   baseurl_source: declared
   description: The Partner API from The Mobile First Company — 2 operation(s) for partner.
   name: The Mobile First Company Partner API
+  phrasing_intents:
+  - id: createPartnerAccount
+    intent: Provision a customer account with a number
+    question: How do I provision a new customer with a phone number and scoped API key?
+  - id: getPartnerAccount
+    intent: Check a customer account's status
+    question: Has my customer's account been activated yet?
+  - id: deletePartnerAccount
+    intent: Deactivate a customer account
+    question: How do I deactivate a customer account and release its seat?
+  phrasing_ops: 3
   slug: the-mobile-first-company-partner-api
 - baseURL: https://api.withallo.com
   baseurl_source: declared
   description: Retrieve information about your Allo phone numbers.
   name: The Mobile First Company Phone Numbers API
+  phrasing_intents:
+  - id: getNumbers
+    intent: List phone numbers on my account
+    question: Which phone numbers are on my account?
+  - id: listNumbers
+    intent: List phone numbers and sender IDs on my team
+    question: What phone numbers and sender IDs does my team have?
+  phrasing_ops: 2
   slug: the-mobile-first-company-phone-numbers-api
 - baseURL: https://api.withallo.com
   baseurl_source: declared
   description: The Power Dialer API from The Mobile First Company — 2 operation(s) for power dialer.
   name: The Mobile First Company Power Dialer API
+  phrasing_intents:
+  - id: getCurrentDialingQueue
+    intent: List the numbers in my Power Dialer queue
+    question: Which phone numbers are in the Power Dialer queue assigned to me right now?
+  - id: resetCurrentDialingQueue
+    intent: Create a fresh empty queue for me
+    question: How do I wipe my Power Dialer queue and start over?
+  - id: upsertCurrentDialingQueue
+    intent: Set voicemail and do-not-disturb settings
+    question: Can I change how my Power Dialer handles voicemail?
+  - id: appendDialingQueueNumbers
+    intent: Add phone numbers to my Power Dialer queue
+    question: How do I add new contacts to the Power Dialer queue?
+  - id: clearDialingQueueNumbers
+    intent: Remove numbers from my Power Dialer queue
+    question: How do I clear the un-called numbers from my Power Dialer queue?
+  phrasing_ops: 5
   slug: the-mobile-first-company-power-dialer-api
 - baseURL: https://api.withallo.com
   baseurl_source: declared
   description: Send SMS messages to phone numbers using your Allo numbers.
   name: The Mobile First Company SMS API
+  phrasing_intents:
+  - id: sendSMS
+    intent: Send an SMS from a US Allo number
+    question: How do I text a US customer from my Allo phone number?
+  - id: sendSMSFrance
+    intent: Send an SMS from a French Sender ID
+    question: How do I send an SMS from a verified Sender ID in France?
+  phrasing_ops: 2
   slug: the-mobile-first-company-sms-api
 - baseURL: https://api.withallo.com
   baseurl_source: declared
   description: Manage call summary templates that control how AI-generated call summaries are structured for your team.
   name: The Mobile First Company Summary Templates API
+  phrasing_intents:
+  - id: setNumberDefaultSummaryTemplate
+    intent: Set a phone number's default call summary template
+    question: How do I make one summary template the default for a phone number?
+  - id: listSummaryTemplates
+    intent: List call summary templates
+    question: Which call summary templates does my team have?
+  - id: createSummaryTemplate
+    intent: Create a call summary template
+    question: How do I create a custom call summary template?
+  - id: getSummaryTemplate
+    intent: Get a call summary template
+    question: What sections and context does a specific summary template have?
+  - id: updateSummaryTemplate
+    intent: Replace a call summary template
+    question: How do I change the sections or context of an existing summary template?
+  - id: deleteSummaryTemplate
+    intent: Delete a call summary template
+    question: How do I deactivate a summary template?
+  phrasing_ops: 6
   slug: the-mobile-first-company-summary-templates-api
 - baseURL: https://api.withallo.com
   baseurl_source: declared
   description: The Tags API from The Mobile First Company — 3 operation(s) for tags.
   name: The Mobile First Company Tags API
+  phrasing_intents:
+  - id: listTags
+    intent: List conversation tags
+    question: What tags are configured on my team?
+  - id: addTags
+    intent: Add tags to a conversation item
+    question: How do I tag a call or message with a custom tag?
+  - id: removeTag
+    intent: Remove a tag from a conversation item
+    question: How do I untag a call or message?
+  phrasing_ops: 3
   slug: the-mobile-first-company-tags-api
 - baseURL: https://api.withallo.com
   baseurl_source: declared
   description: The Users API from The Mobile First Company — 3 operation(s) for users.
   name: The Mobile First Company Users API
+  phrasing_intents:
+  - id: getMe
+    intent: Describe the authenticated API key
+    question: Which scopes and rate limits does my current API key have?
+  - id: listUsers
+    intent: List team members
+    question: Who are the members of my team?
+  - id: getUser
+    intent: Get a team member
+    question: How do I look up one person on my team by ID?
+  phrasing_ops: 3
   slug: the-mobile-first-company-users-api
 - baseURL: https://api.withallo.com
   baseurl_source: declared
   description: Manage webhook endpoints to receive real-time notifications about events in your Allo account. Each endpoint subscribes to one or more event topics and is verified with a signing secret.
   name: The Mobile First Company Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List my webhook endpoints
+    question: Which webhook endpoints are configured on my account?
+  - id: createWebhook
+    intent: Subscribe a webhook to event topics
+    question: How do I get Allo to send event notifications to my HTTPS endpoint?
+  - id: getWebhook
+    intent: Get a webhook endpoint
+    question: What URL and topics does a specific webhook endpoint use?
+  - id: updateWebhook
+    intent: Update a webhook endpoint
+    question: How do I change the URL or topics of an existing webhook?
+  - id: deleteWebhook
+    intent: Delete a webhook endpoint
+    question: How do I permanently remove a webhook and its delivery history?
+  - id: listWebhookEventTypes
+    intent: List webhook event topics
+    question: Which event topics can I subscribe a webhook to?
+  phrasing_ops: 6
   slug: the-mobile-first-company-webhooks-api
 artifact_total: 39
 asyncapis:
@@ -335,6 +519,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/the-mobile-first-company-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.withallo.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://withallo.com/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: The Mobile-First Company is a French / US (Miami HQ) startup building a suite of mobile-first, AI-powered business apps for small teams under a "one problem, one app" philosophy. Its flagship product, Allo, is an AI phone system used by 5,000+ businesses — an AI receptionist that answers 24/7, call recording with transcription and AI summaries, intelligent routing, spam blocking, SMS, and CRM sync. Allo ships a full REST API (calls, SMS, contacts, CRM, analytics, webhooks), a hosted Model Context Protocol (MCP) server, and OAuth 2.0. Sibling apps Due (invoicing) and Claim (expenses) extend the same approach. The company is backed by Base10 Partners and Lightspeed Venture Partners.
 finops:
@@ -364,7 +556,7 @@ overview: 'The Mobile First Company publishes 1 API contract, indexed on the [AP
   The The Mobile First Company catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  The Mobile First Company''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, pricing, engineering blog, and 31 more developer resources.'
+  The Mobile First Company''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, pricing, engineering blog, and 33 more developer resources.'
 plans:
 - name: The Mobile First Company Plans Pricing
   plan_count: 10
@@ -372,7 +564,7 @@ plans:
 - name: The Mobile First Company Price Estimates
   plan_count: 0
   slug: the-mobile-first-company-price-estimates
-random_paper: 7
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: The Mobile First Company Rate Limits
@@ -397,7 +589,7 @@ scopes:
   summary_line: 22 scopes
 score:
   band: strong
-  composite: 65.5
+  composite: 57.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -412,9 +604,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 62.8
+    base: 55.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.47
+    uncapped: 57.75
   coverage:
     artifact_dirs: 39
     catalog_earned: 64.5
@@ -422,12 +614,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -7.7
   facets:
     access_clarity: 83.0
     contract_governance: 31.8
     contract_quality: 62.8
-    developer_ergonomics: 58.9
+    developer_ergonomics: 20.3
     discoverability: 71.7
     operational_transparency: 59.5
   jurisdiction:
@@ -451,9 +643,9 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 28.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 22.2

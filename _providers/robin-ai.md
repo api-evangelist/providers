@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,16 +34,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-28'
+  score: 33.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -77,7 +79,7 @@ apis:
   description: Reusable prompt sets that drive Table extraction
   name: Robin AI Templates API
   slug: robin-ai-templates-api
-artifact_total: 57
+artifact_total: 59
 collections:
 - collection_type: open
   name: Robin Legal Intelligence Platform Documents API
@@ -98,6 +100,50 @@ collections:
   name: Robin Legal Intelligence Platform API
   slug: open-robin-ai
 common:
+- group: design
+  href: https://artifacts.apis.io/robin-ai/rules/robin-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/robin-ai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/robin-ai/rules/robin-ai-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/robin-ai-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/robin-ai/vocabulary/robin-ai-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/robin-ai-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/robin-ai/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/robin-ai/data-model/robin-ai-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/robin-ai-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://robinai.com/security
+- group: design
+  href: https://artifacts.apis.io/robin-ai/errors/robin-ai-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/robin-ai-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/robin-ai/conformance/robin-ai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/robin-ai-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/robin-ai/hosts/robin-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/robin-ai-hosts.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -172,11 +218,6 @@ common:
   title: ''
   type: Plans
   url: plans/robin-ai-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/robin-ai/rate-limits/robin-ai-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/robin-ai-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/robin-ai/finops/robin-ai-finops.yml
   title: ''
@@ -343,12 +384,12 @@ overview: 'Robin AI publishes 1 API contract, indexed on the [APIs.io](https://a
   The Robin AI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Robin AI''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, support, and 28 more developer resources.'
+  Robin AI''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, support, and 36 more developer resources.'
 plans:
 - name: Robin AI Plans Pricing
   plan_count: 4
   slug: robin-ai-plans-pricing
-random_paper: 5
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Robin AI Rate Limits
@@ -378,8 +419,8 @@ rules:
     warn: 2
   slug: robin-ai-rules
 score:
-  band: thin
-  composite: 38.6
+  band: developing
+  composite: 42.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -394,22 +435,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 39.18
+    base: 42.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.6
+    uncapped: 42.22
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 61.5
+    artifact_dirs: 31
+    catalog_earned: 66.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 53.5
+    catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.6
   facets:
-    access_clarity: 33.0
-    contract_governance: 13.6
+    access_clarity: 39.4
+    contract_governance: 31.8
     contract_quality: 62.7
-    developer_ergonomics: 39.3
+    developer_ergonomics: 40.1
     discoverability: 67.9
     operational_transparency: 4.8
   jurisdiction:
@@ -423,19 +464,22 @@ score:
   previous_composite: 38.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -449,11 +493,17 @@ security:
 - kind: domain-security
   name: Robin AI Domain Security
   slug: robin-ai-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC
+  summary_line: DNSSEC
 - kind: trust-center
   name: Robin AI Trust Center
   slug: robin-ai-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
+skill_count: 2
+skills:
+- name: robin-ai-create-and-build-table
+  slug: robin-ai-create-and-build-table
+- name: robin-ai-create-document-with-properties
+  slug: robin-ai-create-document-with-properties
 slug: robin-ai
 tags:
 - Legal

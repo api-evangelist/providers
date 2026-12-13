@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 74.8
-  scored_at: '2026-11-28'
+  score: 76.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 256
   human_in_the_loop: 13
@@ -1257,6 +1259,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/sinch-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sinch/sinch-plugins
 created: '2025-01-01'
 description: Sinch is a cloud communications platform. Its Conversation API is the recommended starting point for messaging, covering SMS, RCS, WhatsApp and other channels through one API, alongside APIs for voice, video, fax, verification and number management. The standalone SMS API is end of sale for new integrations.
 examples:
@@ -1870,12 +1876,12 @@ overview: 'Sinch publishes 25 API contracts indexed on the [APIs.io](https://api
   The Sinch catalog on APIs.io includes 5 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Sinch''s developer surface includes CLI, changelog, authentication, documentation, pricing, engineering blog, support, and 53 more developer resources.'
+  Sinch''s developer surface includes CLI, changelog, authentication, documentation, pricing, engineering blog, support, and 54 more developer resources.'
 plans:
 - name: Sinch Plans Pricing
   plan_count: 0
   slug: sinch-plans-pricing
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 2
   name: Sinch Rate Limits
@@ -1922,14 +1928,14 @@ scopes:
   summary_line: 3 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 71.8
+  composite: 70.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.32
+      contribution: 2.68
       facet: regulatory
       mean: 20.4
-      score: 42.5
+      score: 38.3
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -1937,9 +1943,9 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 65.31
+    base: 64.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.8
+    uncapped: 69.97
   coverage:
     artifact_dirs: 48
     catalog_earned: 61.8
@@ -1947,12 +1953,12 @@ score:
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.8
   facets:
-    access_clarity: 57.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 68.6
-    developer_ergonomics: 79.8
+    contract_quality: 68.5
+    developer_ergonomics: 80.2
     discoverability: 81.7
     operational_transparency: 76.2
   jurisdiction:
@@ -1965,7 +1971,7 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 100.0
+      callable: 96.0
       derived: 0
       marker_coverage: 0.0
       total: 25
@@ -1976,9 +1982,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 42.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 38.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

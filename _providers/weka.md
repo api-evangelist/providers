@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-28'
+  score: 35.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 259
   human_in_the_loop: 25
@@ -542,6 +544,10 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/weka-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/weka/linter-driven-development
 created: '2026-07-17'
 description: WEKA (WekaIO, Inc.) builds NeuralMesh, a software-defined, high-performance data platform for AI, machine learning, and HPC workloads. Its container-native storage system delivers a unified namespace across NVMe SSD and object storage, running on bare metal and across AWS, Azure, GCP, and OCI. WEKA clusters expose a RESTful management API (served at /api/v2 on port 14000) that automates filesystems, quotas, snapshots, S3 buckets, multi-tenancy, users, KMS, alerts, and events, with a first-party CLI, Kubernetes CSI driver and operator, and Terraform modules. The company is backed by Norwest Venture Partners and others.
 image: https://cdn.sanity.io/images/ult5g8gw/production/3f976b57b4400a41163bc68d67ffb770d0a3b923-1200x675.jpg
@@ -556,8 +562,8 @@ overview: 'Weka publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The Weka catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Weka''s developer surface includes authentication, CLI, changelog, documentation, API reference, getting-started guide, engineering blog, and 21 more developer resources.'
-random_paper: 8
+  Weka''s developer surface includes authentication, CLI, changelog, documentation, API reference, getting-started guide, engineering blog, and 22 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -573,14 +579,14 @@ rules:
   slug: weka-rules
 score:
   band: developing
-  composite: 50.2
+  composite: 45.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 1.71
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 26.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -588,9 +594,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.59
+    base: 44.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.18
+    uncapped: 45.89
   coverage:
     artifact_dirs: 30
     catalog_earned: 41.5
@@ -598,12 +604,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -4.3
   facets:
-    access_clarity: 31.9
+    access_clarity: 12.8
     contract_governance: 18.2
     contract_quality: 53.7
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 73.2
     operational_transparency: 35.7
   previous_composite: 50.2
@@ -622,9 +628,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 26.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 8.8
-  scored_at: '2026-11-28'
+  score: 12.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API for Kinjay family health record service
@@ -107,6 +109,10 @@ common:
   title: ''
   type: Website
   url: https://kinjay.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://kinjay.com/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-11-13'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL spec was found on the API host or documentation pages.
@@ -126,11 +132,11 @@ network: true
 overview: 'Kinjay is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Health, Family, SMS, Medical Records, and Privacy.
 
 
-  Kinjay''s developer surface includes authentication, support, documentation, and 9 more developer resources.'
-random_paper: 22
+  Kinjay''s developer surface includes authentication, support, documentation, and 10 more developer resources.'
+random_paper: 2
 score:
   band: emerging
-  composite: 16.0
+  composite: 17.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -139,22 +145,22 @@ score:
       mean: 12.1
       score: 10.9
       weight: 0.15
-    base: 16.14
+    base: 17.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.96
+    uncapped: 17.1
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 26.2
+    developer_ergonomics: 31.9
     discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
@@ -172,13 +178,14 @@ score:
     regime: Health
     regime_id: health
     score: 10.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/kinjay-com/kinjay-com-2026-12-08T222829.png
 security:
 - kind: authentication
   name: Kinjay Authentication

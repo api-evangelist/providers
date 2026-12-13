@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-28'
+  score: 35.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 168
   human_in_the_loop: 0
@@ -56,236 +58,1041 @@ apis:
   baseurl_source: declared
   description: Operations for creating and managing dashboards
   name: Amazon QuickSight Dashboards API
+  phrasing_intents:
+  - id: CreateDashboard
+    intent: Create a dashboard from a definition
+    question: How do I create a dashboard from scratch?
+  - id: DeleteDashboard
+    intent: Delete a dashboard
+    question: How do I delete a dashboard?
+  - id: DescribeDashboard
+    intent: Get a dashboard's summary
+    question: What does a particular dashboard contain?
+  - id: UpdateDashboard
+    intent: Update a dashboard's definition
+    question: How do I change the definition of an existing dashboard?
+  - id: ListDashboards
+    intent: List dashboards in an account
+    question: Which dashboards exist in my QuickSight account?
+  phrasing_ops: 5
   slug: amazon-quicksight-dashboards-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: Operations for managing datasets
   name: Amazon QuickSight Datasets API
+  phrasing_intents:
+  - id: CreateDataSet
+    intent: Create a dataset
+    question: How do I create a dataset that loads data into SPICE?
+  - id: ListDataSets
+    intent: List datasets in an account
+    question: Which datasets exist in my QuickSight account?
+  - id: DeleteDataSet
+    intent: Delete a dataset
+    question: How do I delete a dataset I no longer need?
+  - id: DescribeDataSet
+    intent: Describe a dataset
+    question: What are the details of one dataset?
+  - id: UpdateDataSet
+    intent: Update a dataset
+    question: Can I change a dataset's name or import mode?
+  phrasing_ops: 5
   slug: amazon-quicksight-datasets-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Account API from Amazon QuickSight — 1 operation(s) for quicksight account.
   name: Amazon QuickSight Quicksight Account API
+  phrasing_intents:
+  - id: CreateAccountSubscription
+    intent: Create a QuickSight account subscription
+    question: How do I sign up for QuickSight in a new AWS account?
+  - id: DeleteAccountSubscription
+    intent: Delete a QuickSight account subscription
+    question: What happens to my dashboards and datasets when I delete my QuickSight account?
+  - id: DescribeAccountSubscription
+    intent: Describe a QuickSight account subscription
+    question: Is my QuickSight account subscribed, and what edition am I on?
+  - id: CreateNamespace
+    intent: Create a QuickSight namespace
+    question: How do I isolate users and groups into separate namespaces in QuickSight?
+  phrasing_ops: 4
   slug: amazon-quicksight-account-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Action Connectors API from Amazon QuickSight — 2 operation(s) for quicksight action connectors.
   name: Amazon QuickSight Quicksight Action Connectors API
+  phrasing_intents:
+  - id: CreateActionConnector
+    intent: Create an action connector
+    question: How do I connect QuickSight to an external service like Salesforce or JIRA?
+  - id: ListActionConnectors
+    intent: List action connectors in an account
+    question: Which external action connectors are configured in my QuickSight account?
+  - id: DeleteActionConnector
+    intent: Delete an action connector
+    question: How do I permanently remove an action connector?
+  - id: DescribeActionConnector
+    intent: Describe an action connector
+    question: What authentication and enabled actions does a specific action connector have?
+  - id: UpdateActionConnector
+    intent: Update an action connector
+    question: Can I change the authentication settings of an existing action connector?
+  phrasing_ops: 5
   slug: amazon-quicksight-action-connectors-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Agents API from Amazon QuickSight — 2 operation(s) for quicksight agents.
   name: Amazon QuickSight Quicksight Agents API
+  phrasing_intents:
+  - id: CreateAgent
+    intent: Create an agent
+    question: How do I create a new agent in QuickSight?
+  - id: ListAgents
+    intent: List the agents in a QuickSight account
+    question: Which agents are set up in my QuickSight account?
+  - id: DeleteAgent
+    intent: Delete an agent
+    question: How do I delete an agent I no longer need?
+  - id: DescribeAgent
+    intent: Describe an agent
+    question: What are the details of a specific agent?
+  - id: UpdateAgent
+    intent: Update an existing agent
+    question: How do I change the welcome message on an agent I already created?
+  phrasing_ops: 5
   slug: amazon-quicksight-agents-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Aliases API from Amazon QuickSight — 4 operation(s) for quicksight aliases.
   name: Amazon QuickSight Quicksight Aliases API
+  phrasing_intents:
+  - id: CreateTemplateAlias
+    intent: Create a template alias
+    question: How do I create an alias for a template version?
+  - id: DeleteTemplateAlias
+    intent: Delete a template alias
+    question: How do I delete a template alias?
+  - id: DescribeTemplateAlias
+    intent: Describe a template alias
+    question: Which version does a template alias point to?
+  - id: UpdateTemplateAlias
+    intent: Point a template alias at a version
+    question: How do I make a template alias point to a different version?
+  - id: CreateThemeAlias
+    intent: Create a theme alias
+    question: How do I create an alias for a theme version?
+  - id: DeleteThemeAlias
+    intent: Delete a theme alias
+    question: How do I delete a theme alias?
+  - id: DescribeThemeAlias
+    intent: Describe a theme alias
+    question: Which version does a theme alias point to?
+  - id: UpdateThemeAlias
+    intent: Point a theme alias at a version
+    question: How do I make a theme alias point to a different version?
+  phrasing_ops: 10
   slug: amazon-quicksight-aliases-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Analyses API from Amazon QuickSight — 2 operation(s) for quicksight analyses.
   name: Amazon QuickSight Quicksight Analyses API
+  phrasing_intents:
+  - id: CreateAnalysis
+    intent: Create an analysis
+    question: How do I create a new analysis from a template?
+  - id: DeleteAnalysis
+    intent: Delete an analysis
+    question: How do I delete an analysis I no longer need?
+  - id: DescribeAnalysis
+    intent: Get an analysis's metadata
+    question: What is the name and source of a QuickSight analysis?
+  - id: UpdateAnalysis
+    intent: Rename or change an analysis
+    question: How do I rename an existing analysis?
+  - id: ListAnalyses
+    intent: List analyses in an account
+    question: Which analyses exist in my QuickSight account?
+  phrasing_ops: 5
   slug: amazon-quicksight-analyses-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Apps API from Amazon QuickSight — 2 operation(s) for quicksight apps.
   name: Amazon QuickSight Quicksight Apps API
+  phrasing_intents:
+  - id: DeleteApp
+    intent: Delete a QuickSight app
+    question: How do I delete an app from my account?
+  - id: DescribeApp
+    intent: Describe a QuickSight app
+    question: How do I look up the details of one QuickSight app?
+  - id: ListApps
+    intent: List apps in an account
+    question: Which apps exist in my QuickSight account?
+  phrasing_ops: 3
   slug: amazon-quicksight-apps-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Asset Bundle Export Jobs API from Amazon QuickSight — 3 operation(s) for quicksight asset bundle export jobs.
   name: Amazon QuickSight Quicksight Asset Bundle Export Jobs API
+  phrasing_intents:
+  - id: DescribeAssetBundleExportJob
+    intent: Get an asset bundle export job
+    question: Has my asset bundle export finished?
+  - id: ListAssetBundleExportJobs
+    intent: List asset bundle export jobs
+    question: Which asset bundle exports ran in my account over the last 14 days?
+  - id: StartAssetBundleExportJob
+    intent: Export assets as a bundle
+    question: How do I export a dashboard and its dependencies as a bundle?
+  phrasing_ops: 3
   slug: amazon-quicksight-asset-bundle-export-jobs-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Asset Bundle Import Jobs API from Amazon QuickSight — 3 operation(s) for quicksight asset bundle import jobs.
   name: Amazon QuickSight Quicksight Asset Bundle Import Jobs API
+  phrasing_intents:
+  - id: DescribeAssetBundleImportJob
+    intent: Check an asset bundle import job
+    question: Has my asset bundle import finished?
+  - id: ListAssetBundleImportJobs
+    intent: List recent asset bundle import jobs
+    question: Which asset bundle imports ran in the last 14 days?
+  - id: StartAssetBundleImportJob
+    intent: Import an asset bundle
+    question: How do I import a QuickSight asset bundle into my account?
+  phrasing_ops: 3
   slug: amazon-quicksight-asset-bundle-import-jobs-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Brandassignments API from Amazon QuickSight — 1 operation(s) for quicksight brandassignments.
   name: Amazon QuickSight Quicksight Brandassignments API
+  phrasing_intents:
+  - id: DeleteBrandAssignment
+    intent: Remove a brand assignment
+    question: How do I unassign a brand from my account?
+  - id: DescribeBrandAssignment
+    intent: Describe a brand assignment
+    question: Which brand is assigned to my QuickSight account?
+  - id: UpdateBrandAssignment
+    intent: Assign a brand to an account
+    question: How do I assign a brand to my QuickSight account?
+  phrasing_ops: 3
   slug: amazon-quicksight-brandassignments-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Brands API from Amazon QuickSight — 2 operation(s) for quicksight brands.
   name: Amazon QuickSight Quicksight Brands API
+  phrasing_intents:
+  - id: CreateBrand
+    intent: Create a QuickSight brand
+    question: How do I create a new brand for my QuickSight account?
+  - id: DeleteBrand
+    intent: Delete a QuickSight brand
+    question: What happens to dashboards when I delete a brand?
+  - id: DescribeBrand
+    intent: Get a QuickSight brand
+    question: What logo and colors are set on a QuickSight brand?
+  - id: UpdateBrand
+    intent: Update a QuickSight brand
+    question: How do I change the logo or colors of an existing brand?
+  - id: ListBrands
+    intent: List QuickSight brands
+    question: Which brands exist in my QuickSight account?
+  phrasing_ops: 5
   slug: amazon-quicksight-brands-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Custom Permission API from Amazon QuickSight — 3 operation(s) for quicksight custom permission.
   name: Amazon QuickSight Quicksight Custom Permission API
+  phrasing_intents:
+  - id: DeleteAccountCustomPermission
+    intent: Unapply the custom permissions profile from an account
+    question: How do I remove the custom permissions profile from an account?
+  - id: DescribeAccountCustomPermission
+    intent: Describe the account's custom permissions profile
+    question: Which custom permissions profile is applied to my QuickSight account?
+  - id: UpdateAccountCustomPermission
+    intent: Apply a custom permissions profile to an account
+    question: How do I apply a custom permissions profile to an entire QuickSight account?
+  - id: DeleteRoleCustomPermission
+    intent: Remove custom permissions from a role
+    question: How do I remove custom permissions from a role?
+  - id: DescribeRoleCustomPermission
+    intent: Describe custom permissions mapped to a role
+    question: What custom permissions are mapped to a given role?
+  - id: UpdateRoleCustomPermission
+    intent: Set custom permissions on a role
+    question: How do I change the custom permissions assigned to a role?
+  - id: DeleteUserCustomPermission
+    intent: Remove custom permissions from a user
+    question: How do I remove the custom permissions profile from a user?
+  - id: UpdateUserCustomPermission
+    intent: Set custom permissions on a user
+    question: How do I apply a custom permissions profile to a user?
+  phrasing_ops: 8
   slug: amazon-quicksight-custom-permission-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Custom Permissions API from Amazon QuickSight — 2 operation(s) for quicksight custom permissions.
   name: Amazon QuickSight Quicksight Custom Permissions API
+  phrasing_intents:
+  - id: CreateCustomPermissions
+    intent: Create a custom permissions profile
+    question: How do I create a custom permissions profile for a group?
+  - id: ListCustomPermissions
+    intent: List custom permissions profiles
+    question: Which custom permissions profiles exist in my QuickSight account?
+  - id: DeleteAccountCustomPermission
+    intent: Unapply custom permissions from an account
+    question: How do I remove the custom permissions profile from my account?
+  - id: DescribeAccountCustomPermission
+    intent: Describe the custom permissions applied to an account
+    question: What custom permissions profile is applied to my QuickSight account?
+  - id: UpdateAccountCustomPermission
+    intent: Apply custom permissions to an account
+    question: How do I apply a custom permissions profile to my account?
+  - id: DeleteCustomPermissions
+    intent: Delete a custom permissions profile
+    question: How do I delete a custom permissions profile I no longer need?
+  - id: DescribeCustomPermissions
+    intent: Describe a custom permissions profile
+    question: What capabilities does a particular custom permissions profile grant?
+  - id: UpdateCustomPermissions
+    intent: Update a custom permissions profile
+    question: How do I change the capabilities of an existing custom permissions profile?
+  phrasing_ops: 13
   slug: amazon-quicksight-custom-permissions-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Customizations API from Amazon QuickSight — 1 operation(s) for quicksight customizations.
   name: Amazon QuickSight Quicksight Customizations API
+  phrasing_intents:
+  - id: CreateAccountCustomization
+    intent: Create QuickSight account customizations
+    question: How do I add a custom theme to my QuickSight account?
+  - id: DeleteAccountCustomization
+    intent: Delete QuickSight account customizations
+    question: How do I reset my QuickSight account to default styling?
+  - id: DescribeAccountCustomization
+    intent: Describe QuickSight account customizations
+    question: What theme and branding customizations are applied to my QuickSight account?
+  - id: UpdateAccountCustomization
+    intent: Update QuickSight account customizations
+    question: How do I change the default theme for my QuickSight account?
+  phrasing_ops: 4
   slug: amazon-quicksight-customizations-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Data Loss Prevention API from Amazon QuickSight — 2 operation(s) for quicksight data loss prevention.
   name: Amazon QuickSight Quicksight Data Loss Prevention API
+  phrasing_intents:
+  - id: CreateDlpSetting
+    intent: Create a DLP setting
+    question: How do I turn on data loss prevention for my QuickSight account?
+  - id: DeleteDlpSetting
+    intent: Delete a DLP setting
+    question: Can I remove a DLP setting I no longer use?
+  - id: DescribeDlpSetting
+    intent: Get a DLP setting's configuration
+    question: What DLP provider and enforcement behavior does a DLP setting use?
+  - id: UpdateDlpSetting
+    intent: Update a DLP setting
+    question: How do I change the DLP provider or outage action on an existing setting?
+  - id: ListDlpSettings
+    intent: List DLP settings in an account
+    question: Which data loss prevention settings exist in my account?
+  phrasing_ops: 5
   slug: amazon-quicksight-data-loss-prevention-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Data Sources API from Amazon QuickSight — 2 operation(s) for quicksight data sources.
   name: Amazon QuickSight Quicksight Data Sources API
+  phrasing_intents:
+  - id: CreateDataSource
+    intent: Create a data source
+    question: How do I add a new data source to QuickSight?
+  - id: ListDataSources
+    intent: List data sources in the account
+    question: Which data sources are registered in my QuickSight account?
+  - id: DeleteDataSource
+    intent: Delete a data source
+    question: What happens to datasets that reference a data source I delete?
+  - id: DescribeDataSource
+    intent: Describe a data source
+    question: What parameters and credentials does a given data source have?
+  - id: UpdateDataSource
+    intent: Update a data source
+    question: How do I change the credentials on an existing data source?
+  phrasing_ops: 5
   slug: amazon-quicksight-data-sources-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Default Qbusiness Application API from Amazon QuickSight — 1 operation(s) for quicksight default qbusiness application.
   name: Amazon QuickSight Quicksight Default Qbusiness Application API
+  phrasing_intents:
+  - id: DeleteDefaultQBusinessApplication
+    intent: Disconnect the default Q Business app
+    question: How do I unlink the default Q Business application from my account?
+  - id: DescribeDefaultQBusinessApplication
+    intent: Describe the default Q Business app
+    question: Which Amazon Q Business application is linked to my QuickSight account?
+  - id: UpdateDefaultQBusinessApplication
+    intent: Update the default Q Business app
+    question: How do I change the default Q Business application for my account?
+  phrasing_ops: 3
   slug: amazon-quicksight-default-qbusiness-application-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Definition API from Amazon QuickSight — 3 operation(s) for quicksight definition.
   name: Amazon QuickSight Quicksight Definition API
+  phrasing_intents:
+  - id: DescribeAnalysisDefinition
+    intent: Get the definition of an analysis
+    question: What does an analysis contain, not just its status?
+  - id: DescribeDashboardDefinition
+    intent: Get the definition of a dashboard
+    question: What does a dashboard contain, not just its status?
+  - id: DescribeTemplateDefinition
+    intent: Get the definition of a template
+    question: What does a template contain, not just its status?
+  phrasing_ops: 3
   slug: amazon-quicksight-definition-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Embed Url API from Amazon QuickSight — 4 operation(s) for quicksight embed url.
   name: Amazon QuickSight Quicksight Embed Url API
+  phrasing_intents:
+  - id: GenerateEmbedUrlForAnonymousUser
+    intent: Generate an embed URL for anonymous users
+    question: How do I let visitors without an account view a QuickSight dashboard?
+  - id: GenerateEmbedUrlForRegisteredUser
+    intent: Generate an embed URL for a registered user
+    question: How do I embed a dashboard for a user already in my QuickSight account?
+  - id: GenerateEmbedUrlForRegisteredUserWithIdentity
+    intent: Generate an embed URL for an IAM Identity Center user
+    question: How do I embed a dashboard for a user authenticated through IAM Identity Center?
+  - id: GetDashboardEmbedUrl
+    intent: Generate a temporary embed URL for a dashboard
+    question: How do I get a one-time embed link for a read-only dashboard?
+  phrasing_ops: 4
   slug: amazon-quicksight-embed-url-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Flows API from Amazon QuickSight — 3 operation(s) for quicksight flows.
   name: Amazon QuickSight Quicksight Flows API
+  phrasing_intents:
+  - id: CreateFlow
+    intent: Create a flow
+    question: How do I create a new flow with a definition?
+  - id: ListFlows
+    intent: List flows in an account
+    question: Which QuickSight flows exist in my AWS account?
+  - id: DeleteFlow
+    intent: Delete a flow
+    question: How do I permanently delete a flow?
+  - id: DescribeFlow
+    intent: Describe a flow's latest version
+    question: What steps and settings does a flow have?
+  - id: UpdateFlow
+    intent: Update a flow
+    question: Can I change the steps of an existing flow?
+  - id: SearchFlows
+    intent: Search flows
+    question: Can I find flows by name or owner?
+  phrasing_ops: 6
   slug: amazon-quicksight-flows-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Folders API from Amazon QuickSight — 3 operation(s) for quicksight folders.
   name: Amazon QuickSight Quicksight Folders API
+  phrasing_intents:
+  - id: CreateFolder
+    intent: Create an empty shared folder
+    question: How do I create a new empty folder for sharing?
+  - id: DeleteFolder
+    intent: Delete an empty folder
+    question: How do I delete a folder that is still empty?
+  - id: DescribeFolder
+    intent: Describe a folder
+    question: What is the name and type of a folder?
+  - id: UpdateFolder
+    intent: Rename a folder
+    question: How do I rename a folder?
+  - id: ListFolders
+    intent: List folders in an account
+    question: Which folders exist in my QuickSight account?
+  - id: ListFoldersForResource
+    intent: List folders a resource belongs to
+    question: Which folders is a given resource a member of?
+  phrasing_ops: 6
   slug: amazon-quicksight-folders-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Governance API from Amazon QuickSight — 2 operation(s) for quicksight governance.
   name: Amazon QuickSight Quicksight Governance API
+  phrasing_intents:
+  - id: CreateApprovalPolicy
+    intent: Create an approval policy
+    question: How do I require approval for certain governed actions?
+  - id: ListApprovalPolicies
+    intent: List governance approval policies
+    question: Which approval policies are set up in my QuickSight account?
+  - id: DeleteApprovalPolicy
+    intent: Delete an approval policy
+    question: How do I remove an approval policy I no longer use?
+  - id: DescribeApprovalPolicy
+    intent: Describe an approval policy
+    question: What actions and groups does a given approval policy cover?
+  - id: UpdateApprovalPolicy
+    intent: Update an approval policy
+    question: Can I change the actions or groups covered by an existing approval policy?
+  phrasing_ops: 5
   slug: amazon-quicksight-governance-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Groups API from Amazon QuickSight — 3 operation(s) for quicksight groups.
   name: Amazon QuickSight Quicksight Groups API
+  phrasing_intents:
+  - id: CreateGroup
+    intent: Create a user group
+    question: How do I create a new group for users to be added to?
+  - id: ListGroups
+    intent: List user groups in a namespace
+    question: Which user groups exist in my QuickSight namespace?
+  - id: DeleteGroup
+    intent: Delete a user group
+    question: How do I remove a group from QuickSight?
+  - id: DescribeGroup
+    intent: Describe a user group
+    question: What is the ARN and description of a group?
+  - id: UpdateGroup
+    intent: Change a group's description
+    question: Can I change the description of an existing group?
+  - id: ListUserGroups
+    intent: List groups a user belongs to
+    question: Which groups is a particular user a member of?
+  phrasing_ops: 6
   slug: amazon-quicksight-groups-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Iam Policy Assignments API from Amazon QuickSight — 5 operation(s) for quicksight iam policy assignments.
   name: Amazon QuickSight Quicksight Iam Policy Assignments API
+  phrasing_intents:
+  - id: CreateIAMPolicyAssignment
+    intent: Assign an IAM policy to users or groups
+    question: How do I attach an IAM policy to a QuickSight group or user?
+  - id: DeleteIAMPolicyAssignment
+    intent: Delete an IAM policy assignment
+    question: How do I remove an IAM policy assignment from a group?
+  - id: DescribeIAMPolicyAssignment
+    intent: Describe an IAM policy assignment
+    question: What policy and identities does a given IAM policy assignment cover?
+  - id: UpdateIAMPolicyAssignment
+    intent: Update an IAM policy assignment
+    question: How do I change which users a policy assignment covers?
+  - id: ListIAMPolicyAssignments
+    intent: List IAM policy assignments in a namespace
+    question: Which IAM policy assignments exist in my QuickSight namespace?
+  - id: ListIAMPolicyAssignmentsForUser
+    intent: List IAM policy assignments for a user
+    question: Which IAM policies are assigned to a particular user?
+  phrasing_ops: 6
   slug: amazon-quicksight-iam-policy-assignments-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Identity Propagation Config API from Amazon QuickSight — 2 operation(s) for quicksight identity propagation config.
   name: Amazon QuickSight Quicksight Identity Propagation Config API
+  phrasing_intents:
+  - id: DeleteIdentityPropagationConfig
+    intent: Remove a service's access from QuickSight
+    question: How do I revoke QuickSight's access to a service?
+  - id: UpdateIdentityPropagationConfig
+    intent: Configure which services QuickSight can access
+    question: How do I let QuickSight access a new service through IAM Identity Center?
+  - id: ListIdentityPropagationConfigs
+    intent: List services QuickSight can access
+    question: Which services can the QuickSight IAM Identity Center app access?
+  phrasing_ops: 3
   slug: amazon-quicksight-identity-propagation-config-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Ingestions API from Amazon QuickSight — 2 operation(s) for quicksight ingestions.
   name: Amazon QuickSight Quicksight Ingestions API
+  phrasing_intents:
+  - id: CancelIngestion
+    intent: Cancel a SPICE ingestion
+    question: How do I stop a SPICE ingestion that is still running?
+  - id: CreateIngestion
+    intent: Start a SPICE ingestion
+    question: How do I manually refresh a dataset into SPICE?
+  - id: DescribeIngestion
+    intent: Describe a SPICE ingestion
+    question: How do I check the status of a SPICE ingestion?
+  - id: ListIngestions
+    intent: List SPICE ingestions for a dataset
+    question: What SPICE ingestions have run on a dataset?
+  phrasing_ops: 4
   slug: amazon-quicksight-ingestions-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Knowledge Bases API from Amazon QuickSight — 3 operation(s) for quicksight knowledge bases.
   name: Amazon QuickSight Quicksight Knowledge Bases API
+  phrasing_intents:
+  - id: BatchDeleteKnowledgeBase
+    intent: Delete several knowledge bases at once
+    question: Can I delete multiple QuickSight knowledge bases in one call?
+  - id: CreateKnowledgeBase
+    intent: Create a knowledge base from a data source
+    question: How do I create a knowledge base from an S3 bucket?
+  - id: ListKnowledgeBases
+    intent: List knowledge bases in an account
+    question: Which knowledge bases exist in my QuickSight account?
+  - id: DeleteKnowledgeBase
+    intent: Delete a knowledge base
+    question: How do I delete a single knowledge base?
+  - id: DescribeKnowledgeBase
+    intent: Describe a knowledge base
+    question: What are the details of a specific knowledge base?
+  - id: UpdateKnowledgeBase
+    intent: Update a knowledge base's properties
+    question: Can I change the name or description of an existing knowledge base?
+  phrasing_ops: 6
   slug: amazon-quicksight-knowledge-bases-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Members API from Amazon QuickSight — 6 operation(s) for quicksight members.
   name: Amazon QuickSight Quicksight Members API
+  phrasing_intents:
+  - id: CreateFolderMembership
+    intent: Add a dashboard, analysis or dataset to a folder
+    question: How do I put a dashboard into a folder?
+  - id: DeleteFolderMembership
+    intent: Remove a dashboard, analysis or dataset from a folder
+    question: How do I take a dashboard out of a folder?
+  - id: CreateGroupMembership
+    intent: Add a user to a QuickSight group
+    question: How do I add a user to a QuickSight group?
+  - id: DeleteGroupMembership
+    intent: Remove a user from a group
+    question: How do I take a user out of a group?
+  - id: DescribeGroupMembership
+    intent: Check if a user is a member of a group
+    question: Is a particular user a member of a group?
+  - id: CreateRoleMembership
+    intent: Add a group to a QuickSight role
+    question: How do I give a group the permissions of a role?
+  - id: DeleteRoleMembership
+    intent: Remove a group from a role
+    question: How do I take a group off a role?
+  - id: ListFolderMembers
+    intent: List the assets in a folder
+    question: What dashboards, analyses and datasets are in a folder?
+  phrasing_ops: 10
   slug: amazon-quicksight-members-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Namespaces API from Amazon QuickSight — 2 operation(s) for quicksight namespaces.
   name: Amazon QuickSight Quicksight Namespaces API
+  phrasing_intents:
+  - id: DeleteNamespace
+    intent: Delete a QuickSight namespace
+    question: How do I delete a QuickSight namespace along with its users and groups?
+  - id: DescribeNamespace
+    intent: Describe a QuickSight namespace
+    question: What are the details of a QuickSight namespace?
+  - id: ListNamespaces
+    intent: List QuickSight namespaces
+    question: Which QuickSight namespaces exist in my account?
+  phrasing_ops: 3
   slug: amazon-quicksight-namespaces-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Oauth Client Applications API from Amazon QuickSight — 2 operation(s) for quicksight oauth client applications.
   name: Amazon QuickSight Quicksight Oauth Client Applications API
+  phrasing_intents:
+  - id: CreateOAuthClientApplication
+    intent: Create an OAuth client application
+    question: How do I register an OAuth client application for a data source?
+  - id: ListOAuthClientApplications
+    intent: List OAuth client applications
+    question: Which OAuth client applications are registered in my QuickSight account?
+  - id: DeleteOAuthClientApplication
+    intent: Delete an OAuth client application
+    question: How do I remove an OAuth client application I no longer use?
+  - id: DescribeOAuthClientApplication
+    intent: Describe an OAuth client application
+    question: What scopes and endpoints are configured on a given OAuth client application?
+  - id: UpdateOAuthClientApplication
+    intent: Update an OAuth client application
+    question: Can I rotate the client secret on an existing OAuth client application?
+  phrasing_ops: 5
   slug: amazon-quicksight-oauth-client-applications-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Operations API from Amazon QuickSight — 35 operation(s) for quicksight operations.
   name: Amazon QuickSight Quicksight Operations API
+  phrasing_intents:
+  - id: BatchCreateTopicReviewedAnswer
+    intent: Add several reviewed answers to a Q topic
+    question: How do I add a batch of reviewed answers to a Q topic?
+  - id: BatchDeleteTopicReviewedAnswer
+    intent: Delete several reviewed answers from a Q topic
+    question: How do I remove a batch of reviewed answers from a Q topic?
+  - id: BatchDescribeUserLimits
+    intent: Describe resource limits for several users
+    question: What resource limits apply to each of my QuickSight users?
+  - id: DeleteUserByPrincipalId
+    intent: Delete a QuickSight user by principal ID
+    question: How do I remove a QuickSight user when I only have their principal ID?
+  - id: DescribeAccountSettings
+    intent: Describe QuickSight account settings
+    question: What settings were used when my QuickSight account was first created?
+  - id: UpdateAccountSettings
+    intent: Update QuickSight account settings
+    question: How do I change the default namespace or notification email for my account?
+  - id: DescribeAutomationJob
+    intent: Describe an automation job
+    question: What is the status of a QuickSight automation job?
+  - id: StartAutomationJob
+    intent: Start an automation job
+    question: How do I run an automation with a given input payload?
+  phrasing_ops: 45
   slug: amazon-quicksight-operations-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Permissions API from Amazon QuickSight — 15 operation(s) for quicksight permissions.
   name: Amazon QuickSight Quicksight Permissions API
+  phrasing_intents:
+  - id: DescribeActionConnectorPermissions
+    intent: Describe an action connector's permissions
+    question: Which users and groups have access to my QuickSight action connector?
+  - id: UpdateActionConnectorPermissions
+    intent: Update an action connector's permissions
+    question: How do I grant a user access to an action connector?
+  - id: DescribeAgentPermissions
+    intent: Describe an agent's permissions
+    question: Who has access to my QuickSight agent?
+  - id: UpdateAgentPermissions
+    intent: Update an agent's permissions
+    question: How do I grant a user access to an agent?
+  - id: DescribeAnalysisPermissions
+    intent: Describe an analysis's read and write permissions
+    question: Who has read or write access to an analysis?
+  - id: UpdateAnalysisPermissions
+    intent: Update an analysis's read and write permissions
+    question: How do I give a user write access to an analysis?
+  - id: DescribeAppPermissions
+    intent: Describe an app's permissions
+    question: Who has access to my QuickSight app?
+  - id: UpdateAppPermissions
+    intent: Update an app's permissions
+    question: How do I grant a user access to an app?
+  phrasing_ops: 30
   slug: amazon-quicksight-permissions-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Profiles API from Amazon QuickSight — 2 operation(s) for quicksight profiles.
   name: Amazon QuickSight Quicksight Profiles API
+  phrasing_intents:
+  - id: CreateLimitsProfile
+    intent: Create a resource limits profile
+    question: How do I cap how many resources a QuickSight user can create?
+  - id: ListLimitsProfiles
+    intent: List resource limits profiles
+    question: Which resource limits profiles exist in my QuickSight account?
+  - id: DeleteLimitsProfile
+    intent: Delete a limits profile
+    question: How do I remove a limits profile I no longer use?
+  - id: DescribeLimitsProfile
+    intent: Describe a limits profile
+    question: What limits does a particular limits profile apply?
+  - id: UpdateLimitsProfile
+    intent: Update a limits profile
+    question: Can I raise the limits on a profile I already created?
+  phrasing_ops: 5
   slug: amazon-quicksight-profiles-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Refresh Properties API from Amazon QuickSight — 1 operation(s) for quicksight refresh properties.
   name: Amazon QuickSight Quicksight Refresh Properties API
+  phrasing_intents:
+  - id: DeleteDataSetRefreshProperties
+    intent: Clear a dataset's refresh settings
+    question: How do I stop a dataset from refreshing automatically?
+  - id: DescribeDataSetRefreshProperties
+    intent: Get a dataset's refresh settings
+    question: How often does a dataset refresh and when did it last run?
+  - id: PutDataSetRefreshProperties
+    intent: Set a dataset's refresh settings
+    question: How do I schedule a dataset to refresh automatically?
+  phrasing_ops: 3
   slug: amazon-quicksight-refresh-properties-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Refresh Schedules API from Amazon QuickSight — 2 operation(s) for quicksight refresh schedules.
   name: Amazon QuickSight Quicksight Refresh Schedules API
+  phrasing_intents:
+  - id: CreateRefreshSchedule
+    intent: Create a dataset refresh schedule
+    question: How do I schedule a dataset to refresh automatically?
+  - id: ListRefreshSchedules
+    intent: List a dataset's refresh schedules
+    question: Which refresh schedules are set up for my dataset?
+  - id: UpdateRefreshSchedule
+    intent: Update a dataset refresh schedule
+    question: How do I change an existing refresh schedule?
+  - id: DeleteRefreshSchedule
+    intent: Delete a dataset refresh schedule
+    question: How do I stop a dataset from refreshing on a schedule?
+  - id: DescribeRefreshSchedule
+    intent: Get a dataset refresh schedule
+    question: What days and times does a dataset refresh?
+  phrasing_ops: 5
   slug: amazon-quicksight-refresh-schedules-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Schedules API from Amazon QuickSight — 3 operation(s) for quicksight schedules.
   name: Amazon QuickSight Quicksight Schedules API
+  phrasing_intents:
+  - id: CreateTopicRefreshSchedule
+    intent: Schedule a topic refresh
+    question: How do I schedule a dataset to refresh automatically in a topic?
+  - id: ListTopicRefreshSchedules
+    intent: List a topic's refresh schedules
+    question: Which datasets in a topic are scheduled to refresh?
+  - id: DeleteTopicRefreshSchedule
+    intent: Delete a topic refresh schedule
+    question: How do I stop a dataset from refreshing in a topic?
+  - id: DescribeTopicRefreshSchedule
+    intent: Get a topic refresh schedule
+    question: What schedule is set on one dataset in a topic?
+  - id: UpdateTopicRefreshSchedule
+    intent: Update a topic refresh schedule
+    question: Can I change the schedule of a dataset already in a topic?
+  - id: StartDashboardSnapshotJobSchedule
+    intent: Run a dashboard snapshot email job
+    question: How do I trigger a dashboard snapshot email right now?
+  phrasing_ops: 6
   slug: amazon-quicksight-schedules-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Search API from Amazon QuickSight — 12 operation(s) for quicksight search.
   name: Amazon QuickSight Quicksight Search API
+  phrasing_intents:
+  - id: SearchActionConnectors
+    intent: Search action connectors
+    question: Which action connectors exist in my QuickSight account?
+  - id: SearchAgents
+    intent: Search agents
+    question: What agents are registered in my QuickSight account?
+  - id: SearchAnalyses
+    intent: Search analyses
+    question: Which analyses belong to a particular user?
+  - id: SearchApps
+    intent: Search apps
+    question: Which apps exist in my QuickSight account?
+  - id: SearchDashboards
+    intent: Search dashboards
+    question: Which dashboards belong to a specific user?
+  - id: SearchDataSets
+    intent: Search datasets
+    question: Which datasets exist in my QuickSight account?
+  - id: SearchDataSources
+    intent: Search data sources
+    question: Which data sources exist in my QuickSight account?
+  - id: SearchFolders
+    intent: Search subfolders
+    question: Which subfolders sit under a given folder?
+  phrasing_ops: 12
   slug: amazon-quicksight-search-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Spaces API from Amazon QuickSight — 2 operation(s) for quicksight spaces.
   name: Amazon QuickSight Quicksight Spaces API
+  phrasing_intents:
+  - id: CreateSpace
+    intent: Create a QuickSight space
+    question: How do I create a new space to organize my QuickSight assets?
+  - id: ListSpaces
+    intent: List QuickSight spaces
+    question: Which QuickSight spaces exist in my AWS account?
+  - id: DeleteSpace
+    intent: Delete a QuickSight space
+    question: How do I delete a QuickSight space I no longer use?
+  - id: DescribeSpace
+    intent: Describe a QuickSight space
+    question: What are the details of a specific QuickSight space?
+  - id: UpdateSpace
+    intent: Update a QuickSight space
+    question: Can I rename an existing QuickSight space?
+  phrasing_ops: 5
   slug: amazon-quicksight-spaces-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Tags API from Amazon QuickSight — 1 operation(s) for quicksight tags.
   name: Amazon QuickSight Quicksight Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a QuickSight resource
+    question: Which tags are assigned to a QuickSight dashboard or data source?
+  - id: TagResource
+    intent: Tag a QuickSight resource
+    question: How do I tag a QuickSight dashboard so I can group it later?
+  - id: UntagResource
+    intent: Remove tags from a QuickSight resource
+    question: How do I remove a tag from a QuickSight dashboard?
+  phrasing_ops: 3
   slug: amazon-quicksight-tags-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Templates API from Amazon QuickSight — 2 operation(s) for quicksight templates.
   name: Amazon QuickSight Quicksight Templates API
+  phrasing_intents:
+  - id: CreateTemplate
+    intent: Create a template from an analysis
+    question: How do I create a template from an existing analysis?
+  - id: DeleteTemplate
+    intent: Delete a template
+    question: How do I delete a template?
+  - id: DescribeTemplate
+    intent: Get a template's metadata
+    question: What does a QuickSight template contain, like its name and source?
+  - id: UpdateTemplate
+    intent: Update a template from an analysis
+    question: Can I update a template with a new analysis or another template?
+  - id: ListTemplates
+    intent: List templates in an account
+    question: Which templates exist in my QuickSight account?
+  phrasing_ops: 5
   slug: amazon-quicksight-templates-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Themes API from Amazon QuickSight — 2 operation(s) for quicksight themes.
   name: Amazon QuickSight Quicksight Themes API
+  phrasing_intents:
+  - id: CreateTheme
+    intent: Create a theme
+    question: How do I create a custom theme with my own colors?
+  - id: DeleteTheme
+    intent: Delete a theme
+    question: How do I delete a theme?
+  - id: DescribeTheme
+    intent: Get a theme's configuration
+    question: What color and layout settings does a theme use?
+  - id: UpdateTheme
+    intent: Update a theme's configuration
+    question: How do I change the colors of a theme?
+  - id: ListThemes
+    intent: List themes in an account
+    question: Which themes exist in my account?
+  phrasing_ops: 5
   slug: amazon-quicksight-themes-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Topics API from Amazon QuickSight — 2 operation(s) for quicksight topics.
   name: Amazon QuickSight Quicksight Topics API
+  phrasing_intents:
+  - id: CreateTopic
+    intent: Create a Q topic
+    question: How do I create a new Q topic?
+  - id: ListTopics
+    intent: List Q topics in an account
+    question: Which Q topics exist in my QuickSight account?
+  - id: DeleteTopic
+    intent: Delete a Q topic
+    question: How do I delete a Q topic?
+  - id: DescribeTopic
+    intent: Describe a Q topic
+    question: What does a particular Q topic contain?
+  - id: UpdateTopic
+    intent: Update a Q topic
+    question: How do I change the custom instructions on an existing topic?
+  phrasing_ops: 5
   slug: amazon-quicksight-topics-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Topicsv2 API from Amazon QuickSight — 2 operation(s) for quicksight topicsv2.
   name: Amazon QuickSight Quicksight Topicsv2 API
+  phrasing_intents:
+  - id: CreateTopicV2
+    intent: Create a Q topic
+    question: How do I create a new Q topic with custom instructions?
+  - id: ListTopicsV2
+    intent: List Q topics
+    question: Which Q topics exist in my QuickSight account?
+  - id: DeleteTopicV2
+    intent: Delete a Q topic
+    question: How do I delete a Q topic?
+  - id: DescribeTopicV2
+    intent: Describe a Q topic
+    question: What is configured on a specific Q topic?
+  - id: UpdateTopicV2
+    intent: Update a Q topic
+    question: How do I change the definition of an existing Q topic?
+  phrasing_ops: 5
   slug: amazon-quicksight-topicsv2-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Users API from Amazon QuickSight — 2 operation(s) for quicksight users.
   name: Amazon QuickSight Quicksight Users API
+  phrasing_intents:
+  - id: DeleteUser
+    intent: Delete a QuickSight user
+    question: How do I remove a user from QuickSight?
+  - id: DescribeUser
+    intent: Look up a QuickSight user
+    question: What role and email does a QuickSight user have?
+  - id: UpdateUser
+    intent: Change a QuickSight user's role or email
+    question: How do I change a user's email or role?
+  - id: ListUsers
+    intent: List all QuickSight users
+    question: Who are all the users in my QuickSight account?
+  - id: RegisterUser
+    intent: Register a user with QuickSight
+    question: How do I add a new user to QuickSight?
+  phrasing_ops: 5
   slug: amazon-quicksight-users-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Versions API from Amazon QuickSight — 4 operation(s) for quicksight versions.
   name: Amazon QuickSight Quicksight Versions API
+  phrasing_intents:
+  - id: ListDashboardVersions
+    intent: List a dashboard's versions
+    question: Which versions of a QuickSight dashboard exist?
+  - id: ListTemplateVersions
+    intent: List a template's versions
+    question: What versions of a QuickSight template have been saved?
+  - id: ListThemeVersions
+    intent: List a theme's versions
+    question: Which versions of a QuickSight theme have been created?
+  - id: UpdateDashboardPublishedVersion
+    intent: Publish a dashboard version
+    question: How do I make a specific dashboard version the published one?
+  phrasing_ops: 4
   slug: amazon-quicksight-versions-api
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
   description: The Quicksight Vpc Connections API from Amazon QuickSight — 2 operation(s) for quicksight vpc connections.
   name: Amazon QuickSight Quicksight Vpc Connections API
+  phrasing_intents:
+  - id: CreateVPCConnection
+    intent: Create a VPC connection
+    question: How do I connect QuickSight to a VPC so it can access data sources?
+  - id: ListVPCConnections
+    intent: List VPC connections
+    question: Which VPC connections exist in my QuickSight account?
+  - id: DeleteVPCConnection
+    intent: Delete a VPC connection
+    question: How do I remove a VPC connection I no longer use?
+  - id: DescribeVPCConnection
+    intent: Describe a VPC connection
+    question: What subnets and security groups does a VPC connection use?
+  - id: UpdateVPCConnection
+    intent: Update a VPC connection
+    question: Can I change the subnets or security groups on an existing VPC connection?
+  phrasing_ops: 5
   slug: amazon-quicksight-vpc-connections-api
 arazzos:
 - description: Catalog the datasets and dashboards in an account and describe a sample dashboard.
@@ -1327,7 +2134,7 @@ plans:
 - name: Amazon QuickSight Price Estimates
   plan_count: 0
   slug: amazon-quicksight-price-estimates
-random_paper: 7
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: Amazon QuickSight Rate Limits
@@ -1370,7 +2177,7 @@ rules:
   slug: amazon-quicksight-spectral-rules
 score:
   band: exemplar
-  composite: 77.3
+  composite: 77.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1385,22 +2192,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 74.28
+    base: 74.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.33
+    uncapped: 77.43
   coverage:
-    artifact_dirs: 48
+    artifact_dirs: 49
     catalog_earned: 76.0
     catalog_earned_first_party: 12.0
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 84.3
-    developer_ergonomics: 79.8
+    contract_quality: 84.4
+    developer_ergonomics: 80.2
     discoverability: 82.1
     operational_transparency: 50.0
   jurisdiction:
@@ -1415,8 +2222,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 97.9
-      total: 48
+      marker_coverage: 100.0
+      total: 47
     mcp: derived
   regulatory:
     applies: true
@@ -1424,8 +2231,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

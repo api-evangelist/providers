@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 12.0
-  scored_at: '2026-11-28'
+  score: 11.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -209,10 +211,10 @@ overview: 'Wugen is listed with 1 API on the [APIs.io](https://apis.io/) network
 
 
   Wugen''s developer surface includes authentication, code examples, product news, support, and 27 more developer resources.'
-random_paper: 4
+random_paper: 18
 score:
   band: emerging
-  composite: 15.8
+  composite: 15.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -221,9 +223,9 @@ score:
       mean: 12.1
       score: 11.7
       weight: 0.15
-    base: 15.91
+    base: 15.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.85
+    uncapped: 15.71
   coverage:
     artifact_dirs: 20
     catalog_earned: 32.0
@@ -231,12 +233,12 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 8.5
     contract_governance: 4.5
     contract_quality: 8.7
-    developer_ergonomics: 28.0
+    developer_ergonomics: 27.3
     discoverability: 58.9
     operational_transparency: 0.0
   previous_composite: 15.8
@@ -255,8 +257,8 @@ score:
     regime: Health
     regime_id: health
     score: 11.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

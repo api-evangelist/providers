@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 2
@@ -60,26 +62,93 @@ apis:
   baseurl_source: declared
   description: The Signing Jobs API from Amazon Signer — 4 operation(s) for signing jobs.
   name: Amazon Signer Signing Jobs API
+  phrasing_intents:
+  - id: DescribeSigningJob
+    intent: Get a code signing job
+    question: What platform and status does a specific code signing job have?
+  - id: ListSigningJobs
+    intent: List code signing jobs
+    question: Which code signing jobs have I started?
+  - id: StartSigningJob
+    intent: Start a code signing job
+    question: How do I sign a code image so it can be verified?
+  - id: SignPayload
+    intent: Sign a binary payload
+    question: Can I sign a hash of a payload without a full signing job?
+  - id: RevokeSignature
+    intent: Revoke a signing job's signature
+    question: How do I invalidate a code signature I already issued?
+  phrasing_ops: 5
   slug: amazon-signer-signing-jobs-api
 - baseURL: https://signer.amazonaws.com
   baseurl_source: declared
   description: The Signing Platforms API from Amazon Signer — 2 operation(s) for signing platforms.
   name: Amazon Signer Signing Platforms API
+  phrasing_intents:
+  - id: GetSigningPlatform
+    intent: Get a signing platform
+    question: What does a specific signing platform support?
+  - id: ListSigningPlatforms
+    intent: List signing platforms
+    question: Which signing platforms are available in Signer?
+  phrasing_ops: 2
   slug: amazon-signer-signing-platforms-api
 - baseURL: https://signer.amazonaws.com
   baseurl_source: declared
   description: The Signing Profiles API from Amazon Signer — 5 operation(s) for signing profiles.
   name: Amazon Signer Signing Profiles API
+  phrasing_intents:
+  - id: CancelSigningProfile
+    intent: Cancel an active signing profile
+    question: Can I cancel a signing profile so it can't start new jobs?
+  - id: GetSigningProfile
+    intent: Get a code-signing profile
+    question: What platform and validity period does a signing profile use?
+  - id: PutSigningProfile
+    intent: Create a code-signing profile
+    question: How do I create a signing profile for a code-signing platform?
+  - id: ListSigningProfiles
+    intent: List signing profiles
+    question: Which signing profiles exist in my account?
+  - id: AddProfilePermission
+    intent: Grant cross-account permission to a profile
+    question: How do I let another AWS account sign code with my signing profile?
+  - id: ListProfilePermissions
+    intent: List cross-account permissions on a profile
+    question: Which other accounts have permission to use a signing profile?
+  - id: RemoveProfilePermission
+    intent: Revoke cross-account permission from a profile
+    question: Can I revoke a cross-account permission from a signing profile?
+  - id: RevokeSigningProfile
+    intent: Revoke a signing profile
+    question: How do I stop signatures from a profile being trusted after a certain time?
+  phrasing_ops: 8
   slug: amazon-signer-signing-profiles-api
 - baseURL: https://signer.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon Signer — 2 operation(s) for tags.
   name: Amazon Signer Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a signing profile
+    question: Which tags are attached to my signing profile?
+  - id: TagResource
+    intent: Tag a signing profile
+    question: How do I add tags to a signing profile?
+  - id: UntagResource
+    intent: Remove tags from a signing profile
+    question: How do I remove tags from a signing profile?
+  phrasing_ops: 3
   slug: amazon-signer-tags-api
 - baseURL: https://signer.amazonaws.com
   baseurl_source: declared
   description: The Revocations API from Amazon Signer — 1 operation(s) for revocations.
   name: Amazon Signer Revocations API
+  phrasing_intents:
+  - id: GetRevocationStatus
+    intent: Check revocation status of a signing job
+    question: Has the signing job I just ran been revoked?
+  phrasing_ops: 1
   slug: amazon-signer-revocations-api
 artifact_total: 225
 collections:
@@ -955,7 +1024,7 @@ plans:
 - name: Amazon Signer Plans Pricing
   plan_count: 3
   slug: amazon-signer-plans-pricing
-random_paper: 13
+random_paper: 23
 rate_limits:
 - limit_count: 19
   name: Amazon Signer Rate Limits
@@ -998,7 +1067,7 @@ rules:
   slug: amazon-signer-spectral-rules
 score:
   band: exemplar
-  composite: 67.5
+  composite: 69.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1013,22 +1082,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.13
+    base: 67.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.45
+    uncapped: 69.81
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 84.0
     catalog_earned_first_party: 12.0
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.3
   facets:
     access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 80.4
-    developer_ergonomics: 51.2
+    contract_quality: 81.5
+    developer_ergonomics: 61.6
     discoverability: 89.3
     operational_transparency: 71.4
   previous_composite: 67.5
@@ -1038,8 +1107,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 83.3
-      total: 6
+      marker_coverage: 100.0
+      total: 5
     mcp: derived
   regulatory:
     applies: true
@@ -1047,8 +1116,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

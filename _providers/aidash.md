@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The only public, unauthenticated, machine-readable API surface AiDASH exposes. It is the standard Atlassian Statuspage Status API v2 served from the AiDASH status page, returning JSON for overall stat
@@ -195,7 +197,7 @@ overview: 'AiDASH is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   AiDASH''s developer surface includes signup flow, support, engineering blog, product news, YouTube channel, and 26 more developer resources.'
-random_paper: 20
+random_paper: 2
 score:
   band: emerging
   composite: 24.7
@@ -207,9 +209,9 @@ score:
       mean: 13.2
       score: 13.8
       weight: 0.15
-    base: 24.63
+    base: 24.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.72
+    uncapped: 24.7
   coverage:
     artifact_dirs: 14
     catalog_earned: 37.0
@@ -222,7 +224,7 @@ score:
     access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 75.0
     operational_transparency: 19.0
   jurisdiction:
@@ -241,8 +243,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 13.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

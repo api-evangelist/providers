@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.5
-  scored_at: '2026-11-28'
+  score: 54.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 112
   human_in_the_loop: 3
@@ -1368,6 +1370,14 @@ common:
   title: ''
   type: Attestations
   url: compliance/miro-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/miroapp/miro-ai-github-agent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/miroapp/miro-ai
 created: '2026-05-08'
 description: Miro is an online collaborative whiteboard used by distributed teams for brainstorming, diagramming, and workshops. The Miro REST API exposes boards, board items (sticky notes, cards, shapes, frames, images, embeds, etc.), connectors, tags, mind maps, members, organizations, teams, webhooks, audit logs, and SCIM provisioning. Miro also offers a Web SDK for in-board apps.
 finops:
@@ -1757,7 +1767,7 @@ overview: 'Miro publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The Miro catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Miro''s developer surface includes documentation, API reference, getting-started guide, changelog, support, signup flow, authentication, and 41 more developer resources.'
+  Miro''s developer surface includes documentation, API reference, getting-started guide, changelog, support, signup flow, authentication, and 43 more developer resources.'
 plans:
 - name: Miro Plans Pricing
   plan_count: 4
@@ -1765,7 +1775,7 @@ plans:
 - name: Miro Price Estimates
   plan_count: 0
   slug: miro-price-estimates
-random_paper: 23
+random_paper: 19
 rate_limits:
 - limit_count: 5
   name: Miro Rate Limits
@@ -1790,14 +1800,14 @@ scopes:
   summary_line: 8 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 71.2
+  composite: 66.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.62
+      contribution: 2.88
       facet: regulatory
       mean: 15.1
-      score: 39.2
+      score: 34.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1805,9 +1815,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 68.34
+    base: 64.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.25
+    uncapped: 66.89
   coverage:
     artifact_dirs: 38
     catalog_earned: 89.8
@@ -1815,14 +1825,14 @@ score:
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -4.3
   facets:
-    access_clarity: 85.1
+    access_clarity: 78.7
     contract_governance: 22.0
     contract_quality: 75.3
-    developer_ergonomics: 59.5
+    developer_ergonomics: 58.6
     discoverability: 86.7
-    operational_transparency: 71.4
+    operational_transparency: 54.8
   previous_composite: 71.2
   provenance:
     agentic_access: derived
@@ -1838,9 +1848,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 34.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

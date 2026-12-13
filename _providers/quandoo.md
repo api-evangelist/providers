@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -857,7 +859,7 @@ plans:
 - name: Quandoo Plans Pricing
   plan_count: 3
   slug: quandoo-plans-pricing
-random_paper: 5
+random_paper: 3
 rate_limits:
 - limit_count: 2
   name: Quandoo Rate Limits
@@ -899,7 +901,7 @@ rules:
   slug: quandoo-spectral-rules
 score:
   band: developing
-  composite: 47.1
+  composite: 47.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -914,9 +916,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.12
+    base: 47.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.11
+    uncapped: 47.81
   coverage:
     artifact_dirs: 27
     catalog_earned: 71.0
@@ -924,19 +926,19 @@ score:
     catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
     access_clarity: 29.8
     contract_governance: 27.3
-    contract_quality: 78.1
-    developer_ergonomics: 46.4
+    contract_quality: 81.8
+    developer_ergonomics: 45.3
     discoverability: 66.1
     operational_transparency: 19.0
   previous_composite: 47.1
   provenance:
     agentic_access: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 10
@@ -946,8 +948,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 24.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

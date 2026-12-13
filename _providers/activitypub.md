@@ -4,6 +4,6 @@ layout: provider
 name: activitypub
 nav: Providers
 network: true
-random_paper: 8
+random_paper: 0
 slug: activitypub
 ---

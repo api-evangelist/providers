@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 28.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -78,6 +80,11 @@ apis:
   slug: deepskyai-com-skills-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/deepskyai-com/capabilities/deepskyai-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/deepskyai-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/deepskyai-com/agentic-access/deepskyai-com-agentic-access.yml
   title: ''
@@ -198,8 +205,8 @@ overview: 'Deepsky publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Deepsky catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Deepsky''s developer surface includes authentication, engineering blog, and 17 more developer resources.'
-random_paper: 23
+  Deepsky''s developer surface includes authentication, engineering blog, and 18 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -230,11 +237,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.09
+    base: 34.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.71
+    uncapped: 33.65
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 55.3
@@ -245,7 +252,7 @@ score:
     access_clarity: 27.7
     contract_governance: 22.0
     contract_quality: 62.2
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 75.0
     operational_transparency: 0.0
   previous_composite: 33.7
@@ -264,8 +271,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

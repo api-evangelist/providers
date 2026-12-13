@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.8
-  scored_at: '2026-11-28'
+  score: 43.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 1
@@ -57,44 +59,149 @@ apis:
   baseurl_source: declared
   description: Create, list, rotate, and delete access tokens.
   name: Actian Corporation Access Tokens API
+  phrasing_intents:
+  - id: create_access_token
+    intent: Create an API key for VectorAI DB
+    question: How do I generate a new API key for my VectorAI DB connection?
+  - id: list_access_tokens
+    intent: List all API keys
+    question: Which API keys have been issued for my VectorAI DB?
+  - id: delete_access_token
+    intent: Delete an API key
+    question: How do I revoke an API key that leaked?
+  - id: rotate_access_token
+    intent: Rotate an API key's raw token
+    question: How do I rotate an API key so the old token stops working?
+  phrasing_ops: 4
   slug: actian-access-tokens-api
 - baseURL: https://api.vectorai.actian.com
   baseurl_source: declared
   description: Create and manage the admin user, login, and authentication settings.
   name: Actian Corporation Admin User API
+  phrasing_intents:
+  - id: create_admin_user
+    intent: Create the built-in admin user
+    question: How do I create the admin user on a fresh VectorAI server?
+  - id: reset_admin_password
+    intent: Reset the admin user's password
+    question: How do I change the admin password after the server is running?
+  - id: admin_login
+    intent: Log in as the admin user
+    question: How do I get an admin JWT to call other admin endpoints?
+  - id: check_admin_exists
+    intent: Check whether the admin user exists
+    question: Has the admin user been created yet on my server?
+  - id: set_auth_enabled
+    intent: Enable or disable authentication enforcement
+    question: How do I turn off authentication enforcement for testing?
+  phrasing_ops: 5
   slug: actian-admin-user-api
 - baseURL: https://api.vectorai.actian.com
   baseurl_source: declared
   description: Collection lifecycle management operations
   name: Actian Corporation Collections API
+  phrasing_intents:
+  - id: list_collections
+    intent: List all collections
+    question: Which vector collections exist in my VectorAI DB?
+  - id: get_collection_info
+    intent: Get a collection's details
+    question: What vector dimension and distance metric does a collection use?
+  - id: create_collection
+    intent: Create a vector collection
+    question: How do I create a collection for my vectors?
+  - id: update_collection
+    intent: Update a collection's settings
+    question: Can I change the HNSW search settings of an existing collection?
+  - id: delete_collection
+    intent: Delete a collection permanently
+    question: How do I delete a collection and all its vectors?
+  - id: collection_exists
+    intent: Check if a collection exists
+    question: Does a collection with this name already exist?
+  phrasing_ops: 6
   slug: actian-collections-api
 - baseURL: https://api.vectorai.actian.com
   baseurl_source: declared
   description: Counting operations
   name: Actian Corporation Count API
+  phrasing_intents:
+  - id: count_points
+    intent: Count points in a collection
+    question: How many points are in a VectorAI collection?
+  phrasing_ops: 1
   slug: actian-count-api
 - baseURL: https://api.vectorai.actian.com
   baseurl_source: declared
   description: Filter construction and usage
   name: Actian Corporation Filters API
+  phrasing_intents:
+  - id: filter_examples
+    intent: Get example filter expressions
+    question: What filter expressions can I use to narrow search results?
+  phrasing_ops: 1
   slug: actian-filters-api
 - baseURL: https://api.vectorai.actian.com
   baseurl_source: declared
   description: Point data operations
   name: Actian Corporation Points API
+  phrasing_intents:
+  - id: upsert_points
+    intent: Insert or update points in a collection
+    question: How do I add new points to a VectorAI collection?
+  - id: get_points
+    intent: Get several points by ID
+    question: How do I fetch multiple points from a collection by their IDs?
+  - id: get_point
+    intent: Get one point by ID
+    question: How do I read a single point's vector and payload?
+  - id: delete_points
+    intent: Delete points from a collection
+    question: How do I remove points from a collection by ID?
+  - id: update_vectors
+    intent: Replace vector data on existing points
+    question: How do I re-embed content and update point vectors without touching the payload?
+  - id: set_payload
+    intent: Merge fields into a point's payload
+    question: How do I add new fields to a point's payload without removing the existing ones?
+  - id: overwrite_payload
+    intent: Replace a point's payload entirely
+    question: How do I wipe a point's payload and replace it with a new object?
+  - id: delete_payload
+    intent: Remove specific fields from a point's payload
+    question: How do I drop certain fields from several points' payloads?
+  phrasing_ops: 9
   slug: actian-points-api
 - baseURL: https://api.vectorai.actian.com
   baseurl_source: declared
   description: Pagination and iteration
   name: Actian Corporation Scroll API
+  phrasing_intents:
+  - id: scroll_points
+    intent: Paginate through all points in a collection
+    question: How do I export every point from a VectorAI collection?
+  phrasing_ops: 1
   slug: actian-scroll-api
 - baseURL: https://api.vectorai.actian.com
   baseurl_source: declared
   description: Vector similarity search operations
   name: Actian Corporation Search API
+  phrasing_intents:
+  - id: search_points
+    intent: Find similar vectors in a collection
+    question: How do I find the most similar vectors to a query vector in a collection?
+  - id: search_batch
+    intent: Run several vector searches in one request
+    question: Can I send many vector search queries in a single request?
+  phrasing_ops: 2
   slug: actian-search-api
 artifact_total: 17
 common:
+- group: other
+  href: https://artifacts.apis.io/actian/capabilities/actian-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/actian-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/actian/agentic-access/actian-agentic-access.yml
   title: ''
@@ -283,12 +390,12 @@ overview: 'Actian Corporation publishes 6 API contracts, indexed on the [APIs.io
   The Actian Corporation catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Actian Corporation''s developer surface includes authentication, engineering blog, getting-started guide, pricing, support, documentation, API reference, and 28 more developer resources.'
+  Actian Corporation''s developer surface includes authentication, engineering blog, getting-started guide, pricing, support, documentation, API reference, and 29 more developer resources.'
 plans:
 - name: Actian Corporation Plans Pricing
   plan_count: 4
   slug: actian-plans-pricing
-random_paper: 0
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -304,7 +411,7 @@ rules:
   slug: actian-rules
 score:
   band: strong
-  composite: 63.1
+  composite: 62.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -319,25 +426,25 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 58.66
+    base: 57.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.11
+    uncapped: 62.35
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 35
     catalog_earned: 68.8
     catalog_earned_first_party: 12.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -0.7
   facets:
     access_clarity: 83.0
     contract_governance: 35.6
     contract_quality: 56.3
-    developer_ergonomics: 63.7
+    developer_ergonomics: 59.9
     discoverability: 91.1
     operational_transparency: 14.3
-  previous_composite: 61.8
+  previous_composite: 63.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -354,8 +461,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 62.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -59,21 +61,83 @@ apis:
   baseurl_source: declared
   description: The DVM Bundles API from Sendspark — 3 operation(s) for dvm bundles.
   name: Sendspark DVM Bundles API
+  phrasing_intents:
+  - id: getDvmBundles
+    intent: List DVM minute bundles
+    question: Which DVM minute bundles are available on my plan?
+  - id: cancelDvmBundle
+    intent: Cancel a recurring DVM bundle
+    question: Can I cancel my recurring DVM bundle before the end of the billing period?
+  - id: updateDvmBundle
+    intent: Add minutes to a custom DVM bundle
+    question: Can I add more minutes to an existing custom DVM bundle?
+  phrasing_ops: 3
   slug: sendspark-dvm-bundles-api
 - baseURL: https://api-gw.sendspark.com
   baseurl_source: declared
   description: The Dynamics Campaign API from Sendspark — 12 operation(s) for dynamics campaign.
   name: Sendspark Dynamics Campaign API
+  phrasing_intents:
+  - id: getDynamicsList
+    intent: List dynamic video campaigns
+    question: Which dynamic video campaigns exist in my workspace?
+  - id: postDynamics
+    intent: Create a Dynamics campaign (v1)
+    question: How do I create a Dynamics campaign with the v1 API?
+  - id: getWorkspaceDynamics
+    intent: Get a dynamic campaign
+    question: What are the settings of one dynamic video campaign?
+  - id: getDynamicsSettings
+    intent: Get dynamic campaign settings
+    question: What settings govern dynamic video campaigns in my workspace?
+  - id: getProspectDynamicsVideos
+    intent: Get a prospect's dynamic video
+    question: How do I fetch the dynamic video a prospect received?
+  - id: postDynamicsV2
+    intent: Create a Dynamics campaign for the by-steps UI
+    question: Can I create a Dynamics campaign that shows up in the by-steps email builder?
+  - id: postDynamicsVideoBulk
+    intent: Generate videos for a v2 campaign
+    question: How do I generate videos for a dynamic campaign using the v2 endpoint?
+  - id: postV1WorkspacesWorkspaceidDynamicsDynamicidBulk
+    intent: Generate videos for a Dynamics campaign
+    question: How do I generate personalized videos for each contact on a Dynamics campaign?
+  phrasing_ops: 13
   slug: sendspark-dynamics-campaign-api
 - baseURL: https://api-gw.sendspark.com
   baseurl_source: declared
   description: The Webhook API from Sendspark — 2 operation(s) for webhook.
   name: Sendspark Webhook API
+  phrasing_intents:
+  - id: getWebhookListByWorkspaceId
+    intent: List webhooks in a workspace
+    question: Which webhooks are registered in my workspace?
+  - id: postCreateWebhook
+    intent: Create a webhook
+    question: How do I send a webhook to my own URL when a deal is won?
+  - id: getWebhookById
+    intent: Get a webhook
+    question: What URL and events does a specific webhook use?
+  - id: deleteWebhookById
+    intent: Delete a webhook
+    question: How do I stop a webhook from firing by deleting it?
+  - id: patchModifyWebhook
+    intent: Update a webhook
+    question: Can I change the URL or events of an existing webhook?
+  phrasing_ops: 5
   slug: sendspark-webhook-api
 - baseURL: https://api-gw.sendspark.com
   baseurl_source: declared
   description: The Workspace API from Sendspark — 2 operation(s) for workspace.
   name: Sendspark Workspace API
+  phrasing_intents:
+  - id: getWorkspaces
+    intent: List the workspaces I can access
+    question: Which workspace IDs can I send emails from?
+  - id: getWorkspaceByApiKey
+    intent: Look up a workspace by API key
+    question: How do I find the workspace ID for an API key?
+  phrasing_ops: 2
   slug: sendspark-workspace-api
 artifact_total: 23
 asyncapis:
@@ -305,6 +369,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/sendspark-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://sendspark.com/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: Sendspark is a video messaging and AI-personalized video platform for sales and marketing teams. Users record a single video and use AI voice cloning, lip sync, merge tags, and dynamic thumbnails to personalize it to each prospect at scale, delivered through custom landing pages with embedded booking calendars and call-to-action buttons. Sendspark ships a Chrome extension and desktop recorder, 60+ CRM/email/automation integrations (HubSpot, Salesforce, Salesloft, Clay, Zapier, Make), a public REST API for Dynamic Video campaigns, prospects, DVM bundles, and outbound webhooks, and a hosted read-only MCP server for AI assistants. It was surfaced as a portfolio company of 500 Global.
 finops:
@@ -331,7 +399,7 @@ overview: 'Sendspark publishes 1 API contract, indexed on the [APIs.io](https://
   The Sendspark catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Sendspark''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 38 more developer resources.'
+  Sendspark''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 39 more developer resources.'
 plans:
 - name: Sendspark Plans Pricing
   plan_count: 6
@@ -339,7 +407,7 @@ plans:
 - name: Sendspark Price Estimates
   plan_count: 0
   slug: sendspark-price-estimates
-random_paper: 9
+random_paper: 19
 rate_limits:
 - limit_count: 6
   name: Sendspark Rate Limits
@@ -364,7 +432,7 @@ scopes:
   summary_line: 4 scopes · authorizationCode/deviceCode/refreshToken
 score:
   band: strong
-  composite: 64.3
+  composite: 64.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -379,9 +447,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.68
+    base: 62.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.34
+    uncapped: 64.04
   coverage:
     artifact_dirs: 41
     catalog_earned: 68.5
@@ -389,12 +457,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 93.6
     contract_governance: 18.2
     contract_quality: 60.9
-    developer_ergonomics: 64.3
+    developer_ergonomics: 62.8
     discoverability: 75.0
     operational_transparency: 47.6
   previous_composite: 64.3
@@ -414,8 +482,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

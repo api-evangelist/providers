@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.2
-  scored_at: '2026-11-28'
+  score: 51.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Unified generation API for image, video, audio, 3D, training and LLM models. Most generation endpoints are asynchronous: a request returns either a completed result or a "processing" status with an id'
@@ -56,7 +58,7 @@ apis:
   description: 'Unified generation API for image, video, audio, 3D, training and LLM models. Most generation endpoints are asynchronous: a request returns either a completed result or a "processing" status with an id'
   name: ModelsLab Generation API API
   slug: modelslab-generation-api-api
-artifact_total: 15
+artifact_total: 14
 common:
 - group: agent
   href: https://artifacts.apis.io/modelslab-com/mcp/modelslab-com-hosted-mcp.yml
@@ -243,6 +245,26 @@ common:
   title: ''
   type: DataLicense
   url: data-license/modelslab-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/modelslab/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/modelslab/infosec-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://modelslab.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.modelslab.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.modelslab.com/.well-known/skills/index.json
 created: '2026-10-29'
 description: ModelsLab provides enterprise‑grade API access to over 10,000 AI models spanning image generation, video creation, voice synthesis, and large language models. Developers can integrate generative AI capabilities such as text‑to‑image, video generation, audio synthesis, and LLM chat via a single unified API. The platform offers scalable, fast, and cost‑effective endpoints, detailed documentation, and support for multiple programming languages. Founded in 2022, ModelsLab serves businesses building AI‑enhanced applications.
 finops:
@@ -283,12 +305,12 @@ overview: 'modelslab-com publishes 1 API contract, indexed on the [APIs.io](http
   The modelslab-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  modelslab-com''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 33 more developer resources.'
+  modelslab-com''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 38 more developer resources.'
 plans:
 - name: modelslab-com Plans Pricing
   plan_count: 3
   slug: modelslab-com-plans-pricing
-random_paper: 11
+random_paper: 23
 rate_limits:
 - limit_count: 4
   name: modelslab-com Rate Limits
@@ -306,21 +328,16 @@ rules:
     info: 1
     warn: 1
   slug: modelslab-com-rules
-scopes:
-- name: modelslab-com Scopes
-  scope_count: 0
-  slug: modelslab-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: exemplar
-  composite: 67.9
+  band: strong
+  composite: 64.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.91
+      contribution: 1.55
       facet: regulatory
       mean: 17.9
-      score: 37.3
+      score: 28.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -328,9 +345,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.73
+    base: 63.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.93
+    uncapped: 64.39
   coverage:
     artifact_dirs: 38
     catalog_earned: 86.8
@@ -338,14 +355,14 @@ score:
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.5
   facets:
     access_clarity: 72.3
     contract_governance: 35.6
     contract_quality: 60.3
-    developer_ergonomics: 70.7
+    developer_ergonomics: 64.4
     discoverability: 85.0
-    operational_transparency: 71.4
+    operational_transparency: 64.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -368,9 +385,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 28.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

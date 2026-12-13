@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -60,56 +62,171 @@ apis:
   baseurl_source: declared
   description: Retrieve historical weather observations and monthly climate normals for any point or polygon on Earth using the same field catalog as the realtime and forecast APIs.
   name: Tomorrow.io Historical Weather API
+  phrasing_intents:
+  - id: postHistorical
+    intent: Get a historical weather timeline
+    question: How do I pull historical weather data for a point over a time range?
+  - id: getClimateNormals
+    intent: Get monthly climate normals for a point
+    question: What are the long-term average temperatures for a location?
+  phrasing_ops: 2
   slug: tomorrow-io-historical-api
 - baseURL: https://api.tomorrow.io/v4
   baseurl_source: declared
   description: Retrieve severe weather events, fires, floods, lightning swarms, and custom vector events affecting a point or geometry.
   name: Tomorrow.io Events API
+  phrasing_intents:
+  - id: getEvents
+    intent: List weather events at a point
+    question: What severe weather events are happening at a location right now?
+  - id: postEvents
+    intent: Query weather events with a geometry
+    question: Can I run weather event queries over a polygon or polyline?
+  phrasing_ops: 2
   slug: tomorrow-io-events-api
 - baseURL: https://api.tomorrow.io/v4
   baseurl_source: declared
   description: Retrieve weather along an arbitrary polyline of waypoints at the times each segment is expected to be traversed — powers route optimization, logistics planning, and ETA-aware hazard detection.
   name: Tomorrow.io Weather on Routes API
+  phrasing_intents:
+  - id: postRoute
+    intent: Get weather along a route
+    question: What weather will it be like at each stop along a delivery route?
+  phrasing_ops: 1
   slug: tomorrow-io-route-api
 - baseURL: https://api.tomorrow.io/v4
   baseurl_source: declared
   description: Manage saved locations (points, polygons, lines) referenced by ``locationId`` across the Tomorrow.io APIs, with tag-based cohorts for fleet, customer, or asset organization.
   name: Tomorrow.io Locations API
+  phrasing_intents:
+  - id: listLocations
+    intent: List saved weather locations
+    question: Which places have I saved for weather alerts?
+  - id: createLocation
+    intent: Save a new weather location
+    question: How do I add a new place for weather alerts?
+  - id: getLocation
+    intent: Get a saved weather location
+    question: What coordinates and tags does one saved location have?
+  - id: updateLocation
+    intent: Update a saved weather location
+    question: How do I change the coordinates of a saved location?
+  - id: deleteLocation
+    intent: Delete a saved weather location
+    question: How do I remove a location from my saved list?
+  - id: addLocationTags
+    intent: Tag saved weather locations
+    question: How do I attach tags to several saved locations at once?
+  - id: removeLocationTags
+    intent: Untag saved weather locations
+    question: How do I remove tags from several saved locations?
+  phrasing_ops: 7
   slug: tomorrow-io-locations-api
 - baseURL: https://api.tomorrow.io/v4
   baseurl_source: declared
   description: Create and manage threshold-based weather alerts that evaluate Tomorrow.io data layers against custom rules for linked locations and deliver notifications via webhook, email, and the Tomorrow.io app.
   name: Tomorrow.io Alerts API
+  phrasing_intents:
+  - id: listAlerts
+    intent: List weather alerts
+    question: Which weather alerts have I set up?
+  - id: createAlert
+    intent: Create a weather alert
+    question: How do I get an alert when the temperature drops below freezing?
+  - id: getAlert
+    intent: Retrieve a weather alert
+    question: What condition and locations does one alert cover?
+  - id: updateAlert
+    intent: Update a weather alert
+    question: How do I change the condition of an existing alert?
+  - id: deleteAlert
+    intent: Delete a weather alert
+    question: How do I remove an alert I no longer need?
+  - id: listAlertLocations
+    intent: List locations linked to an alert
+    question: Which locations is a given alert watching?
+  - id: linkAlertLocations
+    intent: Link locations to an alert
+    question: How do I add more locations to an existing alert?
+  - id: unlinkAlertLocations
+    intent: Unlink locations from an alert
+    question: How do I stop an alert from watching a location?
+  phrasing_ops: 10
   slug: tomorrow-io-alerts-api
 - baseURL: https://api.tomorrow.io/v4
   baseurl_source: declared
   description: Define and manage reusable Insights — named rules combining Tomorrow.io data layers, operators, and thresholds — that power the Events and Alerts APIs.
   name: Tomorrow.io Insights API
+  phrasing_intents:
+  - id: listInsights
+    intent: List weather insights
+    question: Which weather insights have I set up?
+  - id: createInsight
+    intent: Create a weather insight
+    question: How do I get an alert when the wind blows above a threshold?
+  - id: getInsight
+    intent: Retrieve a weather insight
+    question: What conditions does a specific weather insight use?
+  - id: updateInsight
+    intent: Update a weather insight
+    question: How do I change the conditions of an existing weather insight?
+  - id: deleteInsight
+    intent: Delete a weather insight
+    question: How do I stop a weather insight from firing?
+  phrasing_ops: 5
   slug: tomorrow-io-insights-api
 - baseURL: https://api.tomorrow.io/v4
   baseurl_source: declared
   description: 1h / 1d step weather forecast for the next 14 days.
   name: Tomorrow.io Forecast API
+  phrasing_intents:
+  - id: getWeatherForecast
+    intent: Get a weather forecast for a location
+    question: What will the weather be like in Paris over the next week?
+  phrasing_ops: 1
   slug: tomorrow-io-forecast-api
 - baseURL: https://api.tomorrow.io/v4
   baseurl_source: declared
   description: Web Mercator tile service for weather layers.
   name: Tomorrow.io Maps API
+  phrasing_intents:
+  - id: getMapTile
+    intent: Get a weather map tile
+    question: How do I display precipitation radar on a map?
+  phrasing_ops: 1
   slug: tomorrow-io-maps-api
 - baseURL: https://api.tomorrow.io/v4
   baseurl_source: declared
   description: Current weather conditions for a point or location.
   name: Tomorrow.io Realtime API
+  phrasing_intents:
+  - id: getRealtimeWeather
+    intent: Get current weather for a location
+    question: What is the current temperature and wind at a given latitude and longitude?
+  phrasing_ops: 1
   slug: tomorrow-io-realtime-api
 - baseURL: https://api.tomorrow.io/v4
   baseurl_source: declared
   description: Flexible timeline retrieval across any combination of fields and timesteps.
   name: Tomorrow.io Timelines API
+  phrasing_intents:
+  - id: getTimelines
+    intent: Get weather data over a time range
+    question: How do I get temperature and wind for a location over the next 24 hours?
+  - id: postTimelines
+    intent: Query weather over a polygon or polyline
+    question: Can I request weather data for a whole route or polygon instead of a point?
+  phrasing_ops: 2
   slug: tomorrow-io-timelines-api
 - baseURL: https://api.tomorrow.io/v4
   baseurl_source: declared
   description: 30-year climate normals for a location.
   name: Tomorrow.io Climate API
+  phrasing_intents:
+  - id: postClimateNormals
+    intent: Get 30-year climate normals for a location
+    question: What were the average temperature and precipitation for a city over the last 30 years?
+  phrasing_ops: 1
   slug: tomorrow-io-climate-api
 arazzos:
 - description: Inspect an existing alert, retune its threshold, and confirm the updated definition.
@@ -567,7 +684,7 @@ plans:
 - name: Tomorrow.io Plans Pricing
   plan_count: 4
   slug: tomorrow-io-plans-pricing
-random_paper: 22
+random_paper: 18
 rate_limits:
 - limit_count: 4
   name: Tomorrow.io Rate Limits
@@ -598,7 +715,7 @@ rules:
   slug: tomorrow-io-rules
 score:
   band: strong
-  composite: 56.9
+  composite: 56.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -613,22 +730,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.05
+    base: 56.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.87
+    uncapped: 56.49
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 66.4
     catalog_earned_first_party: 0.0
     catalog_gap: 48.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 48.9
     contract_governance: 27.3
     contract_quality: 68.0
-    developer_ergonomics: 82.1
+    developer_ergonomics: 80.2
     discoverability: 71.7
     operational_transparency: 26.2
   jurisdiction:
@@ -653,8 +770,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

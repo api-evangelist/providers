@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-28'
+  score: 33.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.findticker.com
@@ -151,6 +153,10 @@ common:
   title: ''
   type: Website
   url: https://findticker.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/findticker/ticker-skills
 coverage:
   checked: '2026-11-08'
   detail: API reference redirects to login page requiring authentication, preventing access to any contract.
@@ -185,12 +191,12 @@ overview: 'Ticker is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Ticker catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Ticker''s developer surface includes CLI, pricing, engineering blog, API reference, documentation, and 17 more developer resources.'
+  Ticker''s developer surface includes CLI, pricing, engineering blog, API reference, documentation, and 18 more developer resources.'
 plans:
 - name: Ticker Plans Pricing
   plan_count: 3
   slug: findticker-com-plans-pricing
-random_paper: 19
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -206,7 +212,7 @@ rules:
   slug: findticker-com-rules
 score:
   band: thin
-  composite: 36.7
+  composite: 37.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -215,9 +221,9 @@ score:
       mean: 20.6
       score: 23.1
       weight: 0.15
-    base: 36.31
+    base: 36.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.69
+    uncapped: 37.31
   coverage:
     artifact_dirs: 20
     catalog_earned: 68.8
@@ -225,12 +231,12 @@ score:
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 25.0
-    developer_ergonomics: 35.7
+    developer_ergonomics: 38.8
     discoverability: 73.2
     operational_transparency: 4.8
   previous_composite: 36.7
@@ -248,8 +254,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

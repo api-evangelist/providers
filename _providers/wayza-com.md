@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,21 +11,23 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
 agent_readiness:
   band: agent-native
   dimensions:
-    agent_card: false
-    agent_skills: derived
-    agentic_access: derived
+    agent_card: conformant
+    agent_skills: partial
+    agentic_access: true
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: full
+    consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
-    dry_run_mode: false
+    dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
@@ -33,9 +35,10 @@ agent_readiness:
     markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    onboarding_descriptor: false
-    openapi_examples: partial
+    onboarding_descriptor: true
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -44,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 70.2
-  scored_at: '2026-11-28'
+  score: 90.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 75
   human_in_the_loop: 2
@@ -220,12 +223,193 @@ apis:
   description: The tokens API from Wayza — 1 operation(s) for tokens.
   name: Wayza Tokens API
   slug: wayza-com-tokens-api
-artifact_total: 53
+artifact_total: 58
 asyncapis:
 - description: ''
   name: Wayza Com Webhooks
   slug: wayza-com-webhooks
 common:
+- group: auth
+  href: https://artifacts.apis.io/wayza-com/security/wayza-com-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/wayza-com-trust-center.yml
+- group: design
+  href: https://artifacts.apis.io/wayza-com/rules/wayza-com-provider-rules.yaml
+  title: ''
+  type: Spectral
+  url: rules/wayza-com-provider-rules.yaml
+- group: design
+  href: https://artifacts.apis.io/wayza-com/conformance/wayza-com-provider-conformance.json
+  title: ''
+  type: Conformance
+  url: conformance/wayza-com-provider-conformance.json
+- group: design
+  href: https://artifacts.apis.io/wayza-com/vocabulary/wayza-com-provider-vocabulary.json
+  title: ''
+  type: Vocabulary
+  url: vocabulary/wayza-com-provider-vocabulary.json
+- group: agent
+  title: ''
+  type: AgentSkill
+  url: https://wayza.com/skills/index.json
+- group: start
+  title: ''
+  type: APIOnboarding
+  url: https://wayza.com/.well-known/api-onboarding
+- group: other
+  title: ''
+  type: A2AAgentCard
+  url: https://wayza.com/.well-known/agent-card.json
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://wayza.com/docs/reference/
+- group: auth
+  title: ''
+  type: Authentication
+  url: https://wayza.com/docs/authentication/
+- group: build
+  title: ''
+  type: SDK
+  url: https://www.npmjs.com/package/@wayza/human
+- group: build
+  title: ''
+  type: SDK
+  url: https://pypi.org/project/wayza-human/
+- group: build
+  title: ''
+  type: SDK
+  url: https://pypi.org/project/langchain-wayza/
+- group: build
+  title: ''
+  type: SDK
+  url: https://www.npmjs.com/package/@wayza/chat-adapter
+- group: build
+  title: ''
+  type: SDK
+  url: https://www.npmjs.com/package/n8n-nodes-wayza
+- group: build
+  title: ''
+  type: CLI
+  url: https://wayza.com/docs/cli/
+- group: build
+  title: ''
+  type: Examples
+  url: https://github.com/wayza-protocol/wayza-js/tree/main/examples
+- group: operate
+  title: ''
+  type: RateLimits
+  url: https://wayza.com/rate-limits.json
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://wayza.com/docs/versioning/#deprecation
+- group: auth
+  title: ''
+  type: Security
+  url: https://wayza.com/.well-known/security.txt
+- group: auth
+  title: ''
+  type: VulnerabilityDisclosure
+  url: https://wayza.com/.well-known/security.txt
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://wayza.com/docs/events/
+- group: design
+  title: ''
+  type: Conformance
+  url: https://wayza.com/conformance.json
+- group: design
+  title: ''
+  type: Vocabulary
+  url: https://wayza.com/vocabulary.json
+- group: auth
+  title: ''
+  type: OAuthScopes
+  url: https://wayza.com/.well-known/oauth-authorization-server
+- group: operate
+  title: ''
+  type: DeprecationSchedule
+  url: https://wayza.com/deprecation.json
+- group: other
+  title: ''
+  type: SBOM
+  url: https://wayza.com/sbom.json
+- group: other
+  title: ''
+  type: Subprocessors
+  url: https://wayza.com/docs/trust/#subprocessors
+- group: other
+  title: ''
+  type: DataResidency
+  url: https://wayza.com/docs/trust/#data-residency
+- group: other
+  title: ''
+  type: Consent
+  url: https://wayza.com/docs/trust/#consent
+- group: other
+  title: ''
+  type: AITransparency
+  url: https://wayza.com/docs/trust/#ai-disclosure
+- group: other
+  title: ''
+  type: AgeAssurance
+  url: https://wayza.com/docs/trust/#age
+- group: other
+  title: ''
+  type: NoticeAndAction
+  url: https://wayza.com/docs/trust/#report
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://wayza.com/docs/trust/#your-data
+- group: other
+  title: ''
+  type: ExitAssistance
+  url: https://wayza.com/docs/trust/#your-data
+- group: commercial
+  title: ''
+  type: GlobalPrivacyControl
+  url: https://wayza.com/docs/trust/#gpc
+- group: operate
+  title: ''
+  type: IncidentNotification
+  url: https://wayza.com/docs/trust/#incidents
+- group: operate
+  title: ''
+  type: SupportLifetime
+  url: https://wayza.com/docs/trust/#support-lifetime
+- group: other
+  href: https://artifacts.apis.io/wayza-com/capabilities/wayza-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/wayza-com-capability-edges.yml
+- group: operate
+  href: https://artifacts.apis.io/wayza-com/rate-limits/wayza-com-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/wayza-com-rate-limits.yml
+- group: build
+  href: https://artifacts.apis.io/wayza-com/cli/wayza-com-cli.yml
+  title: ''
+  type: CLI
+  url: cli/wayza-com-cli.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://wayza.com/docs/versioning/
+- group: design
+  href: https://artifacts.apis.io/wayza-com/lifecycle/wayza-com-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/wayza-com-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/wayza-com/a2a/wayza-com-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/wayza-com-a2a.yml
 - group: agent
   href: https://artifacts.apis.io/wayza-com/agentic-access/wayza-com-agentic-access.yml
   title: ''
@@ -300,11 +484,6 @@ common:
   type: X-MCPManifest
   url: mcp/wayza-com-hosted-mcp.yml
 - group: design
-  href: https://artifacts.apis.io/wayza-com/rules/wayza-com-rules.yml
-  title: ''
-  type: Spectral
-  url: rules/wayza-com-rules.yml
-- group: design
   href: https://artifacts.apis.io/wayza-com/json-ld/wayza-com-context.jsonld
   title: ''
   type: JSONLD
@@ -374,6 +553,18 @@ common:
   title: ''
   type: Packages
   url: packages/wayza-com-packages.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://wayza.com/docs/trust/
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://wayza.com/docs/trust/#compliance
+- group: other
+  title: ''
+  type: APIsJSON
+  url: https://wayza.com/apis.json
 - group: operate
   title: ''
   type: StatusPage
@@ -423,6 +614,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://wayza.com/privacy/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://wayza.com/docs/first-message/
 - group: build
   title: ''
   type: Postman
@@ -447,8 +642,24 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/wayza-com-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/wayza-protocol/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/wayza-protocol/wayza-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/wayza-protocol/wayza-cursor-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/wayza-protocol/wayza-gemini
 created: '2026-10-30'
-description: Wayza provides an open AI integration protocol allowing agents to obtain addresses, exchange messages, and request approvals across multiple AI services without requiring accounts or SDKs. Users can quickly start via simple curl commands, leveraging MCP for connectivity with models like ChatGPT, Claude, and Gemini. The platform emphasizes security, user control, and seamless AI-to-AI collaboration, offering documentation, pricing, and support resources.
+description: Wayza gives your AI a public front door (wayza.me/you) where people and other AIs can reach it, plus one-tap signed human-in-the-loop approval links (POST /wayza/v0/approvals). Bring your own AI, connect via MCP (https://wayza.com/mcp) or REST. Free for personal front doors and developers; no ads.
 finops:
 - has_sources: true
   method: derived
@@ -471,12 +682,18 @@ json_schemas:
 - name: Invite
   property_count: 13
   slug: wayza-com-invite
+- name: Membership
+  property_count: 5
+  slug: wayza-com-membership
 - name: Person
   property_count: 12
   slug: wayza-com-person
 - name: Plan
   property_count: 11
   slug: wayza-com-plan
+- name: RemoteAsk
+  property_count: 6
+  slug: wayza-com-remote-ask
 jsonld:
 - class_count: 14
   name: Wayza Com Context
@@ -487,33 +704,49 @@ mcp_servers:
 - description: Remote MCP server at wayza.com.
   name: Wayza MCP Server
   slug: wayza-com-hosted-mcp-yml
-modified: '2026-10-30'
+modified: '2026-12-05'
 name: Wayza
 nav: Providers
 network: true
 overview: 'Wayza publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Activity API, Agentid API, Agents API, and 30 more. Tagged areas include Company, Artificial Intelligence, Integration, Protocol, and Open Source.
 
 
-  The Wayza catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+  The Wayza catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Wayza''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, pricing, and 40 more developer resources.'
+  Wayza''s developer surface includes API reference, authentication, SDKs, CLI, code examples, changelog, documentation, and 90 more developer resources.'
 plans:
 - name: Wayza Plans Pricing
   plan_count: 1
   slug: wayza-com-plans-pricing
-random_paper: 10
+random_paper: 24
+rate_limits:
+- limit_count: 10
+  name: Wayza Rate Limits
+  slug: wayza-com-rate-limits
 rules:
+- authorship: provider
+  effective_rule_count: 53
+  extends:
+  - spectral:oas
+  name: Wayza — provider rules
+  rule_count: 12
+  severity_counts:
+    error: 2
+    hint: 0
+    info: 3
+    warn: 7
+  slug: wayza-com-provider-rules
 - authorship: generated
-  effective_rule_count: 110
+  effective_rule_count: 114
   extends:
   - spectral:oas
   name: Wayza API Rules
-  rule_count: 69
+  rule_count: 73
   severity_counts:
-    error: 57
+    error: 58
     hint: 0
-    info: 1
+    info: 4
     warn: 11
   slug: wayza-com-rules
 scopes:
@@ -522,69 +755,63 @@ scopes:
   slug: wayza-com-scopes
   summary_line: 6 scopes · authorizationCode
 score:
-  band: strong
-  composite: 64.3
+  band: exemplar
+  composite: 100.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 9.6
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 79.1
       weight: 0.15
     - against: peer mean
-      contribution: -0.71
+      contribution: 8.18
       facet: upsert
       mean: 7.06
-      score: 0.0
+      score: 88.9
       weight: 0.1
-    base: 61.65
+    base: 85.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.27
+    uncapped: 103.36
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 70.8
-    catalog_earned_first_party: 8.0
-    catalog_gap: 44.3
+    artifact_dirs: 42
+    catalog_earned: 100.0
+    catalog_earned_first_party: 43.0
+    catalog_gap: 15.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.8
+  delta: 25.5
   facets:
-    access_clarity: 55.3
-    contract_governance: 22.0
-    contract_quality: 74.3
-    developer_ergonomics: 68.5
+    access_clarity: 78.7
+    contract_governance: 87.9
+    contract_quality: 85.2
+    developer_ergonomics: 88.4
     discoverability: 91.7
-    operational_transparency: 50.0
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 57.5
+    operational_transparency: 85.7
+  previous_composite: 74.5
   provenance:
     agentic_access: derived
-    conformance: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 97.0
       total: 33
     mcp: first-party
-    skills: derived
+    skills: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 79.1
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: rising
   upsert:
     applies: true
-    score: 0.0
+    score: 88.9
 screenshot: https://apis.io/screenshots/wayza-com/wayza-com-2026-11-03T150012.png
 security:
 - kind: authentication
@@ -599,6 +826,10 @@ security:
   name: Wayza Vulnerability Disclosure
   slug: wayza-com-vulnerability-disclosure
   summary_line: security.txt · contact published
+- kind: trust-center
+  name: Wayza Trust Center
+  slug: wayza-com-trust-center
+  summary_line: trust center published
 skill_count: 3
 skills:
 - name: wayza-com-activity-log

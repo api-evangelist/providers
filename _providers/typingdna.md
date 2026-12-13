@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,24 +45,57 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-11-28'
+  score: 36.4
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - baseURL: https://api.typingdna.com
   baseurl_source: declared
   description: Advanced routes for customisation
   name: TypingDNA Advanced API
+  phrasing_intents:
+  - id: postSaveById
+    intent: Save a user's typing pattern
+    question: How do I enroll a new user's typing pattern for authentication?
+  - id: postVerifyById
+    intent: Verify a user by typing pattern
+    question: How do I authenticate a user against their saved typing pattern?
+  phrasing_ops: 2
   slug: typingdna-advanced-api
 - baseURL: https://api.typingdna.com
   baseurl_source: declared
   description: Optional routes
   name: TypingDNA Optional API
+  phrasing_intents:
+  - id: postChangeuserById
+    intent: Change a user's identifier
+    question: How do I rename a user's identifier after they've been created?
+  - id: postUserResetProfile
+    intent: Reset a user's typing profile
+    question: How do I delete a user's typing patterns and reset their profile?
+  - id: postOtpSend
+    intent: Send a verification code to a user
+    question: How do I send a verification code to a user's email or phone without typing verification?
+  phrasing_ops: 3
   slug: typingdna-optional-api
 - baseURL: https://api.typingdna.com
   baseurl_source: declared
   description: Main routes
   name: TypingDNA Standard API
+  phrasing_intents:
+  - id: postAutoById
+    intent: Enroll or verify a user's typing pattern
+    question: How do I enroll a user's typing pattern with TypingDNA?
+  - id: getUserById
+    intent: Check a user's typing pattern count
+    question: How many typing patterns are saved for a user?
+  - id: deleteUserById
+    intent: Delete a user's typing patterns
+    question: How do I remove a user's saved typing patterns?
+  - id: postOtpValidate
+    intent: Validate a user's one-time code
+    question: How do I validate the one-time code a user submitted?
+  phrasing_ops: 4
   slug: typingdna-standard-api
 artifact_total: 16
 collections:
@@ -282,7 +317,7 @@ plans:
 - name: TypingDNA Price Estimates
   plan_count: 0
   slug: typingdna-price-estimates
-random_paper: 12
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -303,7 +338,7 @@ scopes:
   summary_line: 3 scopes · authorizationCode/refreshToken/deviceCode/jwtBearer
 score:
   band: strong
-  composite: 62.9
+  composite: 62.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -318,9 +353,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.47
+    base: 61.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.89
+    uncapped: 62.53
   coverage:
     artifact_dirs: 34
     catalog_earned: 59.5
@@ -328,12 +363,12 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
     contract_quality: 58.8
-    developer_ergonomics: 78.0
+    developer_ergonomics: 76.2
     discoverability: 78.6
     operational_transparency: 19.0
   previous_composite: 62.9
@@ -352,8 +387,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 32.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

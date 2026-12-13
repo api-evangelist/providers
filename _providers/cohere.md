@@ -16,14 +16,15 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
-    dry_run_mode: true
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: verified
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.2
-  scored_at: '2026-11-28'
+  score: 43.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -58,7 +60,7 @@ apis:
   description: 'The Cohere Chat API enables developers to integrate large language model text generation capabilities into their applications through a conversational interface. It supports multi-turn conversations, '
   name: Cohere Chat API
   phrasing_intents:
-  - id: chat
+  - id: v2_chat_stream
     intent: Chat with a model over v2
     question: How do I send a chat message to a Cohere model and get a full reply?
   - id: chatStream
@@ -71,7 +73,7 @@ apis:
   description: The Cohere Embed API generates vector embeddings from text and images, enabling semantic search, clustering, and classification use cases. It supports multilingual content and can process both text an
   name: Cohere Embed API
   phrasing_intents:
-  - id: embed
+  - id: v2_embed
     intent: Generate vector embeddings for text or images
     question: How do I turn a batch of search documents into vectors for semantic search?
   phrasing_ops: 1
@@ -81,7 +83,7 @@ apis:
   description: The Cohere Rerank API takes a query and a list of text documents and returns them ordered by relevance with assigned relevance scores. It is commonly used as a second-stage ranker in retrieval-augment
   name: Cohere Rerank API
   phrasing_intents:
-  - id: rerank
+  - id: v2_rerank
     intent: Rerank documents by relevance to a query
     question: How do I rank a batch of documents against a search query?
   phrasing_ops: 1
@@ -98,43 +100,24 @@ apis:
   slug: classify-api
 - baseURL: https://api.cohere.com
   baseurl_source: declared
-  description: The Cohere Embed Jobs API allows developers to create and manage batch embedding jobs for processing large volumes of text data asynchronously. Rather than embedding texts one at a time, developers ca
-  name: Cohere Embed Jobs API
-  phrasing_intents:
-  - id: createEmbedJob
-    intent: Embed a dataset
-    question: How do I turn a dataset of text into vectors?
-  - id: listEmbedJobs
-    intent: List my embedding jobs
-    question: Which embedding jobs have I run?
-  - id: getEmbedJob
-    intent: Check an embedding job
-    question: Has my embedding job finished?
-  - id: cancelEmbedJob
-    intent: Cancel an embedding job
-    question: Can I stop an embedding job that is still processing?
-  phrasing_ops: 4
-  slug: embed-jobs-api
-- baseURL: https://api.cohere.com
-  baseurl_source: declared
   description: The Cohere Datasets API provides endpoints for uploading, managing, and retrieving datasets used with other Cohere services such as fine-tuning and embed jobs. Developers can create datasets from file
   name: Cohere Datasets API
   phrasing_intents:
-  - id: createDataset
+  - id: datasets_create
     intent: Upload a dataset
     question: How do I upload training data for my model?
-  - id: listDatasets
+  - id: datasets_list
     intent: List my datasets
     question: Which datasets have I uploaded?
-  - id: getDataset
-    intent: Get a dataset's details
-    question: What are the details of one dataset?
-  - id: deleteDataset
-    intent: Delete a dataset
-    question: How do I delete a dataset I no longer need?
-  - id: getDatasetUsage
+  - id: datasets_getUsage
     intent: Get dataset usage
     question: How much dataset storage has my organization used?
+  - id: datasets_get
+    intent: Get a dataset's details
+    question: What are the details of one dataset?
+  - id: datasets_delete
+    intent: Delete a dataset
+    question: How do I delete a dataset I no longer need?
   phrasing_ops: 5
   slug: datasets-api
 - baseURL: https://api.cohere.com
@@ -142,12 +125,12 @@ apis:
   description: The Cohere Models API allows developers to list and retrieve information about available Cohere models, including the Command, Embed, and Rerank model families. It provides details such as model names
   name: Cohere Models API
   phrasing_intents:
-  - id: listModels
-    intent: List models available for chat
-    question: Which models can I use for chat?
-  - id: getModel
+  - id: models_get
     intent: Get details of one model
     question: What context length and tokenizer does a model use?
+  - id: models_list
+    intent: List models available for chat
+    question: Which models can I use for chat?
   phrasing_ops: 2
   slug: models-api
 - baseURL: https://api.cohere.com
@@ -311,7 +294,7 @@ apis:
     question: How do I turn an audio recording into text?
   phrasing_ops: 1
   slug: cohere-transcriptions-api
-artifact_total: 89
+artifact_total: 88
 asyncapis:
 - description: 'AsyncAPI definition for Cohere''s HTTP+SSE streaming endpoints. Cohere''s streaming responses are NOT delivered via WebSockets. They are delivered as Server-Sent Events (SSE) over plain HTTPS, returned '
   name: Cohere Streaming API
@@ -429,6 +412,10 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.cohere.com/llms.txt
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cohere-ai/vllm-skills
 description: Generates a text response to a user message and streams it down, token by token.
 features:
 - Command at $1/$2 per MTok input/output
@@ -577,18 +564,18 @@ modified: '2026-09-16'
 name: Cohere
 nav: Providers
 network: true
-overview: 'Cohere publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Chat API, Embed API, Rerank API, and 15 more. Tagged areas include Artificial Intelligence, Natural Language Processing, Embeddings, Vector Search, and LLM.
+overview: 'Cohere publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Chat API, Embed API, Rerank API, and 14 more. Tagged areas include Artificial Intelligence, Natural Language Processing, Embeddings, Vector Search, and LLM.
 
 
   The Cohere catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Cohere''s developer surface includes pricing, authentication, engineering blog, and 15 more developer resources.'
+  Cohere''s developer surface includes pricing, authentication, engineering blog, and 16 more developer resources.'
 plans:
 - name: Cohere Plans Pricing
   plan_count: 24
   slug: cohere-plans-pricing
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 5
   name: Cohere Rate Limits
@@ -619,7 +606,7 @@ rules:
   slug: cohere-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 36.0
+  composite: 36.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -634,9 +621,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.88
+    base: 38.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.99
+    uncapped: 36.81
   coverage:
     artifact_dirs: 26
     catalog_earned: 56.5
@@ -644,12 +631,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 67.9
-    developer_ergonomics: 23.8
+    contract_quality: 66.6
+    developer_ergonomics: 29.5
     discoverability: 61.7
     operational_transparency: 11.9
   jurisdiction:
@@ -659,14 +646,14 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 36.0
+  previous_composite: 35.7
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 18
+      total: 17
     mcp: first-party
   regulatory:
     applies: true
@@ -674,8 +661,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

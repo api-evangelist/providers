@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-28'
+  score: 31.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 3
@@ -162,42 +164,148 @@ apis:
   baseurl_source: declared
   description: The AccessConnector API from Azure Databricks — 3 operation(s) for accessconnector.
   name: Azure Databricks Access Connector API
+  phrasing_intents:
+  - id: AccessConnectors_ListBySubscription
+    intent: List Databricks access connectors in a subscription
+    question: Which Databricks access connectors exist across my whole subscription?
+  - id: AccessConnectors_ListByResourceGroup
+    intent: List Databricks access connectors in a resource group
+    question: What access connectors are in one resource group?
+  - id: AccessConnectors_Get
+    intent: Get a Databricks access connector
+    question: How do I look up one Databricks access connector by name?
+  - id: AccessConnectors_CreateOrUpdate
+    intent: Create or replace a Databricks access connector
+    question: How do I create a Databricks access connector to connect a database?
+  - id: AccessConnectors_Update
+    intent: Update a Databricks access connector
+    question: Can I change the tags on an existing access connector?
+  - id: AccessConnectors_Delete
+    intent: Delete a Databricks access connector
+    question: How do I delete a Databricks access connector?
+  phrasing_ops: 6
   slug: microsoft-azure-databricks-accessconnector-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The DELETE API from Azure Databricks — 1 operation(s) for delete.
   name: Azure Databricks DELETE API
+  phrasing_intents:
+  - id: PrivateEndpointConnections_Delete
+    intent: Remove a private endpoint connection
+    question: How do I disconnect a private endpoint from my Databricks workspace?
+  phrasing_ops: 1
   slug: microsoft-azure-databricks-delete-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Operations API from Azure Databricks — 1 operation(s) for operations.
   name: Azure Databricks Operations API
+  phrasing_intents:
+  - id: Operations_List
+    intent: List Databricks provider operations
+    question: Which operations does the Microsoft.Databricks resource provider support?
+  phrasing_ops: 1
   slug: microsoft-azure-databricks-operations-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The PrivateLinkResources API from Azure Databricks — 2 operation(s) for privatelinkresources.
   name: Azure Databricks Private Link Resources API
+  phrasing_intents:
+  - id: PrivateLinkResources_List
+    intent: List private link resources for a workspace
+    question: Which private link resources does my Databricks workspace expose?
+  - id: PrivateLinkResources_Get
+    intent: Get one private link resource by group ID
+    question: How do I read a single private link resource group for a workspace?
+  phrasing_ops: 2
   slug: microsoft-azure-databricks-privatelinkresources-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The PUT API from Azure Databricks — 1 operation(s) for put.
   name: Azure Databricks PUT API
+  phrasing_intents:
+  - id: PrivateEndpointConnections_Create
+    intent: Approve or reject a private endpoint connection
+    question: How do I approve a private endpoint connection to my Databricks workspace?
+  phrasing_ops: 1
   slug: microsoft-azure-databricks-put-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The vNetPeering API from Azure Databricks — 2 operation(s) for vnetpeering.
   name: Azure Databricks V Net Peering API
+  phrasing_intents:
+  - id: vNetPeering_ListByWorkspace
+    intent: List virtual network peerings on a workspace
+    question: Which Azure Databricks workspaces have virtual network peerings?
+  - id: vNetPeering_Get
+    intent: Get a virtual network peering on a workspace
+    question: Is a specific VNet peering on my workspace still connected?
+  - id: vNetPeering_CreateOrUpdate
+    intent: Create or update a virtual network peering on a workspace
+    question: How do I peer my Databricks workspace with a virtual network?
+  - id: vNetPeering_Delete
+    intent: Delete a virtual network peering on a workspace
+    question: Can I remove a VNet peering from my workspace?
+  phrasing_ops: 4
   slug: microsoft-azure-databricks-vnetpeering-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Workspaces API from Azure Databricks — 3 operation(s) for workspaces.
   name: Azure Databricks Workspaces API
+  phrasing_intents:
+  - id: Workspaces_ListBySubscription
+    intent: List all Databricks workspaces in a subscription
+    question: Which Databricks workspaces exist across my whole subscription?
+  - id: Workspaces_ListByResourceGroup
+    intent: List Databricks workspaces in a resource group
+    question: What Databricks workspaces are in one resource group?
+  - id: Workspaces_Get
+    intent: Get a Databricks workspace
+    question: How do I look up one Databricks workspace by name?
+  - id: Workspaces_CreateOrUpdate
+    intent: Create a Databricks workspace
+    question: How do I create a new Databricks workspace?
+  - id: Workspaces_Update
+    intent: Update a Databricks workspace
+    question: Can I change the tags on an existing Databricks workspace?
+  - id: Workspaces_Delete
+    intent: Delete a Databricks workspace
+    question: How do I delete a Databricks workspace?
+  phrasing_ops: 6
   slug: microsoft-azure-databricks-workspaces-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Private Endpoint Connections API from Azure Databricks — 2 operation(s) for private endpoint connections.
   name: Azure Databricks Private Endpoint Connections API
+  phrasing_intents:
+  - id: PrivateEndpointConnections_List
+    intent: List private endpoint connections on a workspace
+    question: Which private endpoint connections are attached to my Databricks workspace?
+  - id: PrivateEndpointConnections_Get
+    intent: Get a private endpoint connection
+    question: What are the properties of one private endpoint connection on my workspace?
+  - id: PrivateEndpointConnections_Create
+    intent: Approve or reject a private endpoint connection
+    question: How do I approve a private endpoint connection request on my workspace?
+  - id: PrivateEndpointConnections_Delete
+    intent: Remove a private endpoint connection
+    question: How do I remove a private endpoint connection from my workspace?
+  phrasing_ops: 4
   slug: microsoft-azure-databricks-private-endpoint-connections-api
+- baseURL: https://<databricks-instance>.azuredatabricks.net/api/2.0/dbfs
+  baseurl_source: declared
+  description: Manage Databricks clusters for running Apache Spark workloads. Create, start, restart, resize, terminate, and permanently delete clusters.
+  name: Azure Databricks Clusters API
+  slug: microsoft-azure-databricks-clusters-api
+- baseURL: https://<databricks-instance>.azuredatabricks.net/api/2.0/dbfs
+  baseurl_source: declared
+  description: Create and manage jobs to run notebooks, JARs, Spark submit, Python scripts, and pipeline tasks on Databricks clusters. Schedule recurring jobs, trigger runs, and monitor execution.
+  name: Azure Databricks Jobs API
+  slug: microsoft-azure-databricks-jobs-api
+- baseURL: https://<databricks-instance>.azuredatabricks.net/api/2.0/dbfs
+  baseurl_source: declared
+  description: Manage workspace objects such as notebooks, folders, files, and repos. Import, export, list, and delete workspace objects.
+  name: Azure Databricks Workspace API
+  slug: microsoft-azure-databricks-workspace-api
 arazzos:
 - description: Confirm a notebook, export its content, and re-import it to a backup path.
   name: Azure Databricks Back Up a Notebook by Export and Re-import
@@ -259,7 +367,7 @@ arazzos:
 - description: Partially update a job's settings, then trigger and poll a fresh run.
   name: Azure Databricks Update a Job and Re-run It
   slug: azure-databricks-update-job-and-rerun-workflow
-artifact_total: 254
+artifact_total: 257
 collections:
 - collection_type: postman
   name: Azure Databricks REST API
@@ -1200,7 +1308,7 @@ modified: '2026-05-19'
 name: Azure Databricks
 nav: Providers
 network: true
-overview: 'Azure Databricks publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 43 APIs, including Access Connector API, DELETE API, Operations API, and 40 more. Tagged areas include Analytics, Apache Spark, Big Data, Data Engineering, and Machine Learning.
+overview: 'Azure Databricks publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 46 APIs, including Access Connector API, DELETE API, Operations API, and 43 more. Tagged areas include Analytics, Apache Spark, Big Data, Data Engineering, and Machine Learning.
 
 
   The Azure Databricks catalog on APIs.io includes 2 JSON-LD contexts and 4 Spectral governance rulesets.
@@ -1214,7 +1322,7 @@ plans:
 - name: Azure Databricks Plans Pricing
   plan_count: 6
   slug: microsoft-azure-databricks-plans-pricing
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 23
   name: Azure Databricks Rate Limits
@@ -1280,7 +1388,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 74.4
+  composite: 75.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1290,7 +1398,7 @@ score:
       score: 41.8
       weight: 0.15
     - against: base
-      contribution: 3.58
+      contribution: 3.49
       facet: open_source
       score: 100.0
       weight: 0.1
@@ -1300,22 +1408,22 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 64.17
+    base: 65.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.38
+    uncapped: 75.25
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 75.0
     catalog_earned_first_party: 12.0
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.8
   facets:
-    access_clarity: 72.3
+    access_clarity: 76.6
     contract_governance: 31.8
     contract_quality: 59.9
-    developer_ergonomics: 82.1
+    developer_ergonomics: 82.6
     discoverability: 80.0
     operational_transparency: 50.0
   open_source:
@@ -1329,7 +1437,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 23
+      total: 11
     mcp: first-party
   regulatory:
     applies: true
@@ -1337,8 +1445,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

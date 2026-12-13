@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -15,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-28'
+  score: 32.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -56,21 +59,50 @@ apis:
   baseurl_source: declared
   description: Endpoints for downloading the community blacklist.
   name: AbuseIPDB Blacklist API
+  phrasing_intents:
+  - id: getBlacklist
+    intent: Download the AbuseIPDB blacklist
+    question: Where can I download the AbuseIPDB community blacklist?
+  phrasing_ops: 1
   slug: abuseipdb-blacklist-api
 - baseURL: https://api.abuseipdb.com/api/v2/
   baseurl_source: declared
   description: Endpoints for managing your own reports.
   name: AbuseIPDB Management API
+  phrasing_intents:
+  - id: clearAddress
+    intent: Clear my own reports for an IP
+    question: How do I remove all the reports I filed about an IP address?
+  phrasing_ops: 1
   slug: abuseipdb-management-api
 - baseURL: https://api.abuseipdb.com/api/v2/
   baseurl_source: declared
   description: Endpoints for submitting and retrieving abuse reports.
   name: AbuseIPDB Reports API
+  phrasing_intents:
+  - id: listReports
+    intent: List reports filed against an IP
+    question: What reports have been filed against a particular IP address?
+  - id: reportIp
+    intent: Report an abusive IP address
+    question: How do I report a single IP address as abusive?
+  - id: bulkReportIps
+    intent: Report many IPs in one upload
+    question: Can I submit abuse reports for a whole list of IPs in one request?
+  phrasing_ops: 3
   slug: abuseipdb-reports-api
 - baseURL: https://api.abuseipdb.com/api/v2/
   baseurl_source: declared
   description: Endpoints for looking up the abuse data of an IP or CIDR network.
   name: AbuseIPDB Reputation API
+  phrasing_intents:
+  - id: checkIp
+    intent: Check an IP address for abuse
+    question: Is this IP address known for abuse?
+  - id: checkBlock
+    intent: Check a CIDR block for abuse reports
+    question: How do I find out whether a /24 network range has any abuse reports?
+  phrasing_ops: 2
   slug: abuseipdb-reputation-api
 arazzos:
 - description: Download the community blacklist and enrich its top entry with a full single-IP check.
@@ -94,7 +126,7 @@ arazzos:
 - description: Submit an abuse report for an IP and immediately re-check it to confirm the updated score.
   name: AbuseIPDB Report Then Verify
   slug: abuseipdb-report-then-verify-workflow
-artifact_total: 68
+artifact_total: 69
 collections:
 - collection_type: postman
   name: AbuseIPDB APIv2
@@ -115,6 +147,66 @@ collections:
   name: AbuseIPDB APIv2 Blacklist Reputation API
   slug: open-abuseipdb-reputation-api
 common:
+- group: design
+  href: https://artifacts.apis.io/abuseipdb/rules/abuseipdb-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/abuseipdb-rules.yml
+- group: design
+  href: https://artifacts.apis.io/abuseipdb/rules/abuseipdb-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/abuseipdb-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/abuseipdb/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/abuseipdb/data-model/abuseipdb-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/abuseipdb-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/abuseipdb/errors/abuseipdb-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/abuseipdb-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/abuseipdb/conformance/abuseipdb-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/abuseipdb-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/abuseipdb/overlays/abuseipdb-blacklist-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/abuseipdb-blacklist-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/abuseipdb/llms/abuseipdb-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/abuseipdb-llms.txt
+- group: other
+  href: https://artifacts.apis.io/abuseipdb/hosts/abuseipdb-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/abuseipdb-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/abuseipdb/integrations/abuseipdb-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/abuseipdb-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/abuseipdb/vendors/abuseipdb-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/abuseipdb-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/abuseipdb/packages/abuseipdb-packages.yml
+  title: ''
+  type: Packages
+  url: packages/abuseipdb-packages.yml
 - group: other
   href: https://artifacts.apis.io/abuseipdb/capabilities/abuseipdb-capability-edges.yml
   title: ''
@@ -190,10 +282,6 @@ common:
   title: ''
   type: Login
   url: https://www.abuseipdb.com/login
-- group: start
-  title: ''
-  type: DeveloperPortal
-  url: https://www.abuseipdb.com/account/api
 - group: commercial
   title: ''
   type: Pricing
@@ -243,14 +331,6 @@ common:
   title: ''
   type: Contact
   url: https://www.abuseipdb.com/contact
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.abuseipdb.com/terms-of-service
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.abuseipdb.com/privacy-policy
 - group: build
   title: ''
   type: GitHubOrganization
@@ -385,7 +465,7 @@ overview: 'AbuseIPDB publishes 1 API contract, indexed on the [APIs.io](https://
   The AbuseIPDB catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  AbuseIPDB''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, FAQ, support, and 30 more developer resources.'
+  AbuseIPDB''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, FAQ, support, and 39 more developer resources.'
 plans:
 - name: AbuseIPDB Plans Pricing
   plan_count: 6
@@ -393,9 +473,9 @@ plans:
 - name: AbuseIPDB Price Estimates
   plan_count: 0
   slug: abuseipdb-price-estimates
-random_paper: 7
+random_paper: 19
 rate_limits:
-- limit_count: 25
+- limit_count: 7
   name: AbuseIPDB Rate Limits
   slug: abuseipdb-rate-limits
 rules:
@@ -424,7 +504,7 @@ rules:
   slug: abuseipdb-rules
 score:
   band: developing
-  composite: 49.2
+  composite: 53.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -439,40 +519,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.58
+    base: 54.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.23
+    uncapped: 53.13
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 81.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 34.0
+    artifact_dirs: 40
+    catalog_earned: 90.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 25.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.9
   facets:
     access_clarity: 51.1
-    contract_governance: 27.3
+    contract_governance: 31.8
     contract_quality: 71.9
-    developer_ergonomics: 51.2
+    developer_ergonomics: 54.1
     discoverability: 73.2
-    operational_transparency: 11.9
+    operational_transparency: 33.3
   previous_composite: 49.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -487,6 +570,10 @@ security:
   name: AbuseIPDB Domain Security
   slug: abuseipdb-domain-security
   summary_line: TLSv1.3 · DNSSEC
+skill_count: 1
+skills:
+- name: abuseipdb-report-and-list
+  slug: abuseipdb-report-and-list
 slug: abuseipdb
 solutions:
 - description: 1,000 checks/day, 100 block checks, 5 blacklist downloads. Aimed at hobby admins and home labs.

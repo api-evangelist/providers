@@ -1,0 +1,202 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    cli: na
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 18.2
+  scored_at: '2026-12-12'
+api_count: 0
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/gupshuptechnologyindiapvtltd/plans/gupshuptechnologyindiapvtltd-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/gupshuptechnologyindiapvtltd-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/gupshuptechnologyindiapvtltd/llms/gupshuptechnologyindiapvtltd-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/gupshuptechnologyindiapvtltd-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/gupshuptechnologyindiapvtltd/mcp/gupshuptechnologyindiapvtltd-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/gupshuptechnologyindiapvtltd-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/gupshuptechnologyindiapvtltd/well-known/gupshuptechnologyindiapvtltd-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/gupshuptechnologyindiapvtltd-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/gupshuptechnologyindiapvtltd/hosts/gupshuptechnologyindiapvtltd-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/gupshuptechnologyindiapvtltd-hosts.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.gupshup.ai/terms-and-conditions
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.gupshup.ai/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://dev.gupshup.ai/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.gupshup.ai/resources/newsroom
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.gupshup.ai/resources/blog
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://dev.gupshup.ai/
+- group: auth
+  href: https://artifacts.apis.io/gupshuptechnologyindiapvtltd/security/gupshuptechnologyindiapvtltd-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/gupshuptechnologyindiapvtltd-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.gupshup.ai
+coverage:
+  checked: '2026-12-03'
+  detail: Documentation is served as HTML pages without a machine‑readable OpenAPI or other contract.
+  evidence:
+  - status: 200
+    url: https://docs.gupshup.io
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-12-02'
+description: Gupshup is a leading conversational AI platform that enables businesses to automate, personalize and scale customer communications across channels such as WhatsApp, SMS, RCS and voice. Founded in India, it powers over 120 billion conversations annually for 50,000+ customers in 130+ countries, offering AI agents, bot building tools, and integrations for marketing, commerce and support.
+image: https://gs-upload.gupshup.io/revamp/assets/v3/images/ogp.jpg
+layout: provider
+mcp_servers:
+- description: Remote MCP server at docs.gupshup.io.
+  name: Gupshup MCP Server
+  slug: gupshuptechnologyindiapvtltd-mcp-yml
+modified: '2026-12-02'
+name: Gupshup
+nav: Providers
+network: true
+overview: 'Gupshup is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Conversational AI, Messaging, Automation, and Enterprise.
+
+
+  Gupshup''s developer surface includes pricing, engineering blog, documentation, and 10 more developer resources.'
+plans:
+- name: Gupshup Plans Pricing
+  plan_count: 2
+  slug: gupshuptechnologyindiapvtltd-plans-pricing
+random_paper: 27
+score:
+  band: emerging
+  composite: 16.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.63
+      facet: regulatory
+      mean: 17.9
+      score: 13.7
+      weight: 0.15
+    base: 16.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.21
+  coverage:
+    artifact_dirs: 11
+    catalog_earned: 35.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 80.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.3
+  facets:
+    access_clarity: 42.6
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 11.6
+    discoverability: 60.0
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 15.9
+  provenance:
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: residual_tags
+    regime: AI & Biometrics
+    regime_id: ai_biometrics
+    score: 13.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+screenshot: https://apis.io/screenshots/gupshuptechnologyindiapvtltd/gupshuptechnologyindiapvtltd-2026-12-08T213617.png
+security:
+- kind: domain-security
+  name: Gupshup Domain Security
+  slug: gupshuptechnologyindiapvtltd-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: gupshuptechnologyindiapvtltd
+tags:
+- Company
+- Conversational AI
+- Messaging
+- Automation
+- Enterprise
+website: https://www.gupshup.ai
+---

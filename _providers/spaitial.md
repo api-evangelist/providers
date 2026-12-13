@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.4
-  scored_at: '2026-11-28'
+  score: 58.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -273,6 +275,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/spaitial-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.spaitial.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://spaitial.ai/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: SpAItial (SpAItial Ltd, London) is a frontier spatial-AI lab building Echo, a world-model family that turns text prompts, images, and 360-degree panoramas into persistent, explorable 3D Gaussian Splat worlds (SPZ/SOG, plus mesh exports). SpAItial ships a public REST Developer API at api.spaitial.ai for programmatic world generation, panorama editing, file upload, and mesh export, an official hosted Model Context Protocol (MCP) server for AI agents, and an installable Agent Skill for coding assistants. It is a portfolio company of Speedinvest. This profile was enriched from the live OpenAPI spec, docs, llms.txt, and MCP server card.
 finops:
@@ -299,12 +309,12 @@ overview: 'SpAItial publishes 1 API contract, indexed on the [APIs.io](https://a
   The SpAItial catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  SpAItial''s developer surface includes authentication, changelog, sandbox, documentation, API reference, getting-started guide, pricing, and 31 more developer resources.'
+  SpAItial''s developer surface includes authentication, changelog, sandbox, documentation, API reference, getting-started guide, pricing, and 33 more developer resources.'
 plans:
 - name: SpAItial Plans Pricing
   plan_count: 4
   slug: spaitial-plans-pricing
-random_paper: 23
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -325,7 +335,7 @@ scopes:
   summary_line: 5 scopes
 score:
   band: strong
-  composite: 55.0
+  composite: 55.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -340,9 +350,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.4
+    base: 54.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.97
+    uncapped: 55.44
   coverage:
     artifact_dirs: 38
     catalog_earned: 56.5
@@ -350,12 +360,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 47.3
-    developer_ergonomics: 61.3
+    contract_quality: 50.3
+    developer_ergonomics: 59.9
     discoverability: 75.0
     operational_transparency: 31.0
   previous_composite: 55.0
@@ -363,7 +373,7 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
@@ -375,8 +385,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

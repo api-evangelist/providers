@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Free · Self-serve signup
+  label: Free trial · Self-serve signup
   onboarding: self-serve
-  pricing: free
+  pricing: free-trial
   public: false
   source:
   - plans
@@ -15,15 +15,16 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: negotiable
+    cli: half
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: documented
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
@@ -35,7 +36,8 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-28'
+  score: 31.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -71,11 +73,6 @@ apis:
   slug: microsoft-playwright-accountquotas-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The Accounts API from Microsoft Playwright — 8 operation(s) for accounts.
-  name: Microsoft Playwright Accounts API
-  slug: microsoft-playwright-accounts-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
   description: The Operations API from Microsoft Playwright — 1 operation(s) for operations.
   name: Microsoft Playwright Operations API
   slug: microsoft-playwright-operations-api
@@ -84,6 +81,11 @@ apis:
   description: The Quotas API from Microsoft Playwright — 2 operation(s) for quotas.
   name: Microsoft Playwright Quotas API
   slug: microsoft-playwright-quotas-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Accounts API from Microsoft Playwright, for accounts.
+  name: Microsoft Playwright Accounts API
+  slug: microsoft-playwright-accounts-api
 artifact_total: 28
 common:
 - group: design
@@ -337,7 +339,7 @@ modified: '2026-11-04'
 name: Microsoft Playwright
 nav: Providers
 network: true
-overview: 'Microsoft Playwright publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Account Quotas API, Accounts API, Operations API, and 4 more. Tagged areas include Browser Automation, End-to-End Testing, Microsoft, Testing, and Open Source.
+overview: 'Microsoft Playwright publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Account Quotas API, Operations API, Quotas API, and 4 more. Tagged areas include Browser Automation, End-to-End Testing, Microsoft, Testing, and Open Source.
 
 
   The Microsoft Playwright catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -348,7 +350,7 @@ plans:
 - name: Microsoft Playwright Plans Pricing
   plan_count: 3
   slug: microsoft-playwright-plans-pricing
-random_paper: 20
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: Microsoft Playwright Rate Limits
@@ -373,7 +375,7 @@ scopes:
   summary_line: 2 scopes · implicit/authorizationCode
 score:
   band: strong
-  composite: 61.0
+  composite: 60.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -388,9 +390,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 56.63
+    base: 56.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.02
+    uncapped: 60.9
   coverage:
     artifact_dirs: 35
     catalog_earned: 72.8
@@ -398,23 +400,23 @@ score:
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 60.4
-    developer_ergonomics: 76.2
+    contract_quality: 59.5
+    developer_ergonomics: 76.7
     discoverability: 71.7
     operational_transparency: 28.6
-  previous_composite: 61.0
+  previous_composite: 60.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 83.3
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 12
+      total: 4
     mcp: first-party
   regulatory:
     applies: true
@@ -422,8 +424,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

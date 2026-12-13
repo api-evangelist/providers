@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,7 +33,8 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-28'
+  score: 37.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -54,14 +56,9 @@ api_count: 1
 apis:
 - baseURL: https://api.astroletra.com
   baseurl_source: declared
-  description: The Cielo API from Astroletra — 1 operation(s) for cielo.
-  name: Astroletra Cielo API
-  slug: astroletra-com-cielo-api
-- baseURL: https://api.astroletra.com
-  baseurl_source: declared
-  description: The Datos API from Astroletra — 1 operation(s) for datos.
-  name: Astroletra Datos API
-  slug: astroletra-com-datos-api
+  description: Free, keyless public API from Astroletra. One GET returns the sky for a date and IANA time zone in JSON (Moon phase and sign, exact aspects with local time, retrograde planets and the next lunation, c
+  name: API del cielo de Astroletra (Astroletra Sky API)
+  slug: astroletra-sky-api
 artifact_total: 14
 common:
 - group: agent
@@ -200,6 +197,9 @@ created: '2026-11-10'
 description: Astroletra es un portal gratuito de horóscopo en castellano para España y Latinoamérica. Calcula cada día la Luna, los aspectos y los retrógrados con efemérides de la NASA (JPL DE440) y publica horóscopos con horas en Madrid, Ciudad de México y Buenos Aires. Lo hacen David y Christian, una redacción de dos personas con más de 15 años de experiencia en astrología.
 image: https://astroletra.com/img/og/portada-2026-11-10-16x9.jpg
 json_schemas:
+- name: ActividadSolar
+  property_count: 15
+  slug: astroletra-com-actividad-solar
 - name: Cielo
   property_count: 14
   slug: astroletra-com-cielo
@@ -215,11 +215,11 @@ jsonld:
   property_count: 9
   slug: astroletra-com-context
 layout: provider
-modified: '2026-11-19'
+modified: '2026-12-03'
 name: Astroletra
 nav: Providers
 network: true
-overview: 'Astroletra publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Cielo API and Datos API. Tagged areas include Company, Astrology, Horoscope, Moon Phase, and Open Data.
+overview: 'Astroletra publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: API del cielo de Astroletra (Astroletra Sky API). Tagged areas include Company, Astrology, Horoscope, Moon Phase, and Open Data.
 
 
   The Astroletra catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -230,27 +230,27 @@ plans:
 - name: Astroletra Plans Pricing
   plan_count: 1
   slug: astroletra-com-plans-pricing
-random_paper: 23
+random_paper: 25
 rate_limits:
 - limit_count: 1
   name: Astroletra Rate Limits
   slug: astroletra-com-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 88
+  effective_rule_count: 89
   extends:
   - spectral:oas
   name: Astroletra API Rules
-  rule_count: 47
+  rule_count: 48
   severity_counts:
-    error: 45
+    error: 46
     hint: 0
     info: 1
     warn: 1
   slug: astroletra-com-rules
 score:
   band: developing
-  composite: 42.4
+  composite: 43.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -259,22 +259,22 @@ score:
       mean: 13.3
       score: 24.5
       weight: 0.15
-    base: 40.74
+    base: 42.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.42
+    uncapped: 43.81
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 69.2
+    artifact_dirs: 26
+    catalog_earned: 72.8
     catalog_earned_first_party: 16.0
-    catalog_gap: 45.9
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 34.0
     contract_governance: 22.0
-    contract_quality: 48.7
-    developer_ergonomics: 35.1
+    contract_quality: 54.9
+    developer_ergonomics: 34.3
     discoverability: 83.9
     operational_transparency: 28.6
   needs_work:
@@ -283,15 +283,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 42.4
+  previous_composite: 44.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 1
-      marker_coverage: 33.3
-      total: 3
+      marker_coverage: 100.0
+      total: 4
     mcp: derived
     skills: derived
   regulatory:
@@ -300,18 +300,19 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/astroletra-com/astroletra-com-2026-12-08T193114.png
 security:
 - kind: domain-security
   name: Astroletra Domain Security
   slug: astroletra-com-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Astroletra Vulnerability Disclosure
   slug: astroletra-com-vulnerability-disclosure

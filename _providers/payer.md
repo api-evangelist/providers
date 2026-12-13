@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,14 +43,9 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.3
-  scored_at: '2026-11-28'
-api_count: 17
+  scored_at: '2026-12-12'
+api_count: 16
 apis:
-- baseURL: https://b2b.payer.se
-  baseurl_source: spec
-  description: Payer provides a modern B2B payments platform with APIs for payment initiation, invoice management, and reporting.
-  name: Payer API
-  slug: payer-api
 - baseURL: https://b2b.payer.se
   baseurl_source: declared
   description: The All API from Payer — 1 operation(s) for all.
@@ -129,7 +126,7 @@ apis:
   description: The Version API from Payer — 5 operation(s) for version.
   name: Payer Version API
   slug: payer-version-api
-artifact_total: 28
+artifact_total: 27
 asyncapis:
 - description: ''
   name: Payer Webhooks
@@ -269,14 +266,14 @@ modified: '2026-10-15'
 name: Payer
 nav: Providers
 network: true
-overview: 'Payer is listed with 17 APIs on the [APIs.io](https://apis.io/) network, including All API, Audit API, and 15 more. Tagged areas include Company, Payments, B2B, Fintech, and Automation.
+overview: 'Payer is listed with 16 APIs on the [APIs.io](https://apis.io/) network, including All API, Audit API, Changelog API, and 13 more. Tagged areas include Company, Payments, B2B, Fintech, and Automation.
 
 
   The Payer catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
   Payer''s developer surface includes authentication, getting-started guide, documentation, API reference, engineering blog, pricing, support, and 14 more developer resources.'
-random_paper: 25
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -292,7 +289,7 @@ rules:
   slug: payer-rules
 score:
   band: thin
-  composite: 34.6
+  composite: 35.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -307,23 +304,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.26
+    base: 36.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.64
+    uncapped: 35.27
   coverage:
     artifact_dirs: 21
-    catalog_earned: 60.8
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 54.3
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
     access_clarity: 31.9
     contract_governance: 22.0
     contract_quality: 34.6
-    developer_ergonomics: 57.1
-    discoverability: 62.5
+    developer_ergonomics: 55.8
+    discoverability: 71.4
     operational_transparency: 7.1
   previous_composite: 34.6
   provenance:
@@ -340,8 +337,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 13.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

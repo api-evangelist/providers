@@ -13,12 +13,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.5
-  scored_at: '2026-11-28'
+  score: 39.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 66
   human_in_the_loop: 2
@@ -291,6 +294,54 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/archastro-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/archastro/archagents
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/archastro/archdev
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/archastro/redline
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/archastro/archastro
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/archastro/astroshots
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/archastro/agent-rooms
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/archastro/archagents-solution-examples
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/archastro/beads-harness
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/archastro/diptych
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/archastro/gloss
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/archastro/groundwork
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/archastro/intern
 created: '2026-07-17'
 description: 'ArchAstro is a Seattle-area startup building a runtime for cross-company AI agents: privacy-aware agents deployed on both sides of a business relationship that collaborate on integrations, migrations, upgrades, onboarding, testing, and bug fixes, with shared test visibility and human approval gates. The ArchAstro Platform API is an agent-first developer control plane covering users, teams, agents, routines, threads, messages, knowledge, tools, installations, workflows, sandboxes, integrations, and inbound webhooks, with first-party TypeScript and Python SDKs and a CLI. Founded in 2026 by engineering veterans from Microsoft, Stripe, Statsig, and Meta; backed by a $6.2M pre-seed.'
 image: https://archastro.ai/og-image.png
@@ -305,8 +356,8 @@ overview: 'Archastro publishes 1 API contract, indexed on the [APIs.io](https://
   The Archastro catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Archastro''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, sandbox, changelog, and 25 more developer resources.'
-random_paper: 5
+  Archastro''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, sandbox, changelog, and 37 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -322,7 +373,7 @@ rules:
   slug: archastro-rules
 score:
   band: developing
-  composite: 53.1
+  composite: 53.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -337,9 +388,9 @@ score:
       mean: 7.06
       score: 72.2
       weight: 0.1
-    base: 46.04
+    base: 46.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.08
+    uncapped: 53.89
   coverage:
     artifact_dirs: 34
     catalog_earned: 41.5
@@ -347,12 +398,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.8
   facets:
     access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 59.4
-    developer_ergonomics: 63.7
+    contract_quality: 62.0
+    developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 26.2
   previous_composite: 53.1
@@ -362,8 +413,8 @@ score:
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 50.0
-      total: 20
+      marker_coverage: 100.0
+      total: 10
     mcp: derived
     skills: derived
   regulatory:
@@ -372,8 +423,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

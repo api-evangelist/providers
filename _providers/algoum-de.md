@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,7 +38,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: na
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.2
-  scored_at: '2026-11-28'
+  score: 50.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -54,34 +56,127 @@ agentic_access:
   operation_count: 18
   slug: algoum-de-agentic-access
   summary_line: 18 operations
-api_count: 2
+api_count: 1
 apis:
 - baseURL: https://api.algoum.de/v1
   baseurl_source: declared
   description: Ticker/CIK resolution and company search, the raw SEC filing behind every record, and the freshness of each data source.
-  name: algoum-de Common API
+  name: Algoum Common API
+  phrasing_intents:
+  - id: resolveTickers
+    intent: Find a company's CIK from a ticker
+    question: How do I find the Central Index Key for a ticker like AAPL?
+  - id: getFiling
+    intent: Get the raw SEC filing behind a record
+    question: Where is the original SEC filing that a record came from?
+  - id: getStatus
+    intent: Check data freshness per source
+    question: When was each data source last imported?
+  phrasing_ops: 3
   slug: algoum-de-common-api
 - baseURL: https://api.algoum.de/v1
   baseurl_source: declared
   description: Material events a company has to disclose – leadership changes, mergers, bankruptcies, cyber incidents and more. Available as searchable history, as a cross-market feed and as a push stream.
-  name: algoum-de Events API
+  name: Algoum Events API
+  phrasing_intents:
+  - id: listEvents
+    intent: Search material events
+    question: What material events has a company filed recently?
+  - id: listRecentEvents
+    intent: Get recently filed material events
+    question: What material events were filed in the last hour?
+  - id: getEvent
+    intent: Get one material event
+    question: What did a specific material event say?
+  - id: streamEvents
+    intent: Stream new material events
+    question: Can I get new material events pushed to me as they come in?
+  phrasing_ops: 4
   slug: algoum-de-events-api
 - baseURL: https://api.algoum.de/v1
   baseurl_source: declared
   description: Buys and sells reported by officers, directors and 10% owners, plus the signals derived from them (cluster buys, buy/sell ratio). Source are the SEC forms 4 and 5, which reach the API within minutes o
-  name: algoum-de Insider API
+  name: Algoum Insider API
+  phrasing_intents:
+  - id: listInsiderTransactions
+    intent: Search insider trades
+    question: Which insiders bought or sold a stock over a date range?
+  - id: listRecentInsiderTransactions
+    intent: See the latest insider trades across all stocks
+    question: What's the newest insider trading across the whole market?
+  - id: getInsiderTransaction
+    intent: Get one insider trade
+    question: What does a single insider trade filing contain?
+  - id: listClusterBuys
+    intent: Find companies with many insiders buying
+    question: Which companies have several insiders buying at the same time?
+  - id: streamClusterBuys
+    intent: Stream new cluster buys as they happen
+    question: Can I get real-time alerts when many insiders buy a stock?
+  - id: getInsiderConfidence
+    intent: Score insider buying vs selling
+    question: Are company officers buying or selling more?
+  phrasing_ops: 6
   slug: algoum-de-insider-api
 - baseURL: https://api.algoum.de/v1
   baseurl_source: declared
   description: Quarterly portfolios of institutional investors and the aggregated picture per stock. 13F filings are due 45 days after quarter end, so the most recent quarter fills up over several weeks.
-  name: algoum-de Institutional API
+  name: Algoum Institutional API
+  phrasing_intents:
+  - id: listFunds
+    intent: Search funds and money managers
+    question: Which investment funds have a name close to Bridgewater?
+  - id: getFundHoldings
+    intent: Get a fund's portfolio for a quarter
+    question: What does a fund hold in its portfolio for a given quarter?
+  - id: listHoldingsByStock
+    intent: Find funds holding a stock
+    question: Which funds hold a particular stock?
+  - id: getInstitutionalSentiment
+    intent: Get the aggregated buy/sell picture for a stock
+    question: Are funds buying or selling a stock overall?
+  - id: listInstitutionalDisclosures
+    intent: List recently filed 13F disclosures
+    question: Which funds filed 13F holdings most recently?
+  phrasing_ops: 5
   slug: algoum-de-institutional-api
-artifact_total: 27
+- baseURL: https://api.algoum.de/v1
+  baseurl_source: declared
+  description: 'Disclosures of more than 5% of a US-listed issuer''s voting stock: with the intent to influence the issuer (Schedule 13D) or passively (Schedule 13G), and their amendments. One record per filing, with '
+  name: Algoum Ownership API
+  phrasing_intents:
+  - id: listStakes
+    intent: Search Schedule 13D and 13G filings
+    question: Who has filed a Schedule 13D or 13G on a company?
+  - id: getStake
+    intent: Get one Schedule 13D or 13G filing
+    question: What does a specific Schedule 13D filing say?
+  phrasing_ops: 2
+  slug: algoum-de-ownership-api
+artifact_total: 28
 asyncapis:
 - description: ''
   name: Algoum De Webhooks
   slug: algoum-de-webhooks
 common:
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://algoum.de/docs/changelog#versioning
+- group: commercial
+  href: https://artifacts.apis.io/algoum-de/finops/algoum-de-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/algoum-de-finops.yml
+- group: build
+  href: https://artifacts.apis.io/algoum-de/integrations/algoum-de-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/algoum-de-integration-edges.yml
+- group: company
+  title: ''
+  type: Blog
+  url: https://algoum.de/blog
 - group: design
   href: https://artifacts.apis.io/algoum-de/asyncapi/algoum-de-webhooks.yml
   title: ''
@@ -222,6 +317,14 @@ common:
   title: ''
   type: DomainSecurity
   url: security/algoum-de-domain-security.yml
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://algoum.de/docs
+- group: start
+  title: ''
+  type: Console
+  url: https://api.algoum.de/v1/docs/
 - group: company
   title: ''
   type: Website
@@ -321,6 +424,9 @@ json_schemas:
 - name: SourceStatus
   property_count: 5
   slug: algoum-de-source-status
+- name: Stake
+  property_count: 24
+  slug: algoum-de-stake
 - name: TickerEntry
   property_count: 3
   slug: algoum-de-ticker-entry
@@ -334,72 +440,67 @@ mcp_servers:
 - description: Remote MCP server at api.algoum.de requiring an API key.
   name: Algoum MCP Server
   slug: algoum-de-mcp-yml
-modified: '2026-10-30'
+modified: '2026-12-02'
 name: Algoum
 nav: Providers
 network: true
-overview: 'Algoum publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including algoum-de Common API, algoum-de Events API, algoum-de Insider API, and 1 more. Tagged areas include Company, Finance, SEC, and Insider Trading.
+overview: 'Algoum publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Common API, Events API, Insider API, and 2 more. Tagged areas include Company, Finance, SEC, Insider Trading, and Institutional Holdings.
 
 
   The Algoum catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Algoum''s developer surface includes changelog, pricing, authentication, API reference, documentation, getting-started guide, support, and 36 more developer resources.'
+  Algoum''s developer surface includes engineering blog, changelog, pricing, authentication, developer console, API reference, documentation, and 42 more developer resources.'
 plans:
 - name: Algoum Plans Pricing
   plan_count: 1
   slug: algoum-de-plans-pricing
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 1
   name: Algoum Rate Limits
   slug: algoum-de-rate-limits
 rules:
-- authorship: generated
-  effective_rule_count: 106
+- authorship: unmarked
+  effective_rule_count: 62
   extends:
   - spectral:oas
   name: Algoum API Rules
-  rule_count: 65
+  rule_count: 21
   severity_counts:
-    error: 59
+    error: 14
     hint: 0
     info: 3
-    warn: 3
+    warn: 4
   slug: algoum-de-rules
-scopes:
-- name: Algoum Scopes
-  scope_count: 0
-  slug: algoum-de-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 62.8
+  band: exemplar
+  composite: 71.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.43
+      contribution: 2.05
       facet: regulatory
       mean: 20.6
-      score: 43.5
+      score: 34.3
       weight: 0.15
-    base: 59.41
+    base: 69.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.84
+    uncapped: 71.74
   coverage:
-    artifact_dirs: 44
-    catalog_earned: 76.8
+    artifact_dirs: 48
+    catalog_earned: 81.8
     catalog_earned_first_party: 16.0
-    catalog_gap: 38.3
+    catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 7.2
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 61.3
-    developer_ergonomics: 51.7
-    discoverability: 76.7
+    contract_quality: 85.2
+    developer_ergonomics: 69.1
+    discoverability: 85.0
     operational_transparency: 69.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -407,15 +508,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 61.6
+  previous_composite: 64.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 4
+      derived: 0
       marker_coverage: 100.0
-      total: 8
+      total: 5
     mcp: first-party
     skills: unknown
   regulatory:
@@ -423,10 +524,10 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 43.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 34.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -455,5 +556,8 @@ tags:
 - Finance
 - SEC
 - Insider Trading
+- Institutional Holdings
+- Material Events
+- Beneficial Ownership
 website: https://algoum.de/
 ---

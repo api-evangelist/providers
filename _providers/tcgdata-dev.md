@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.5
-  scored_at: '2026-11-28'
+  score: 21.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -56,10 +58,114 @@ agentic_access:
   summary_line: 17 operations · 1 acting
 api_count: 1
 apis:
-- description: 'tcgdata-dev API as documented publicly: 15 operations. Contract generated from the documentation by API Evangelist (2026-10-31); not the provider''s own document.'
-  name: tcgdata-dev API
-  slug: tcgdata-dev-api
-artifact_total: 24
+- baseURL: https://tcgdata-api.ottenniels1999.workers.dev
+  baseurl_source: declared
+  description: The Account API from tcgdata-dev, for account.
+  name: tcgdata-dev Account API
+  phrasing_intents:
+  - id: usage
+    intent: Check shared request usage
+    question: How many requests have I used this billing period across all my keys?
+  phrasing_ops: 1
+  slug: tcgdata-dev-account-api
+- baseURL: https://tcgdata-api.ottenniels1999.workers.dev
+  baseurl_source: declared
+  description: The Cards API from tcgdata-dev, for cards.
+  name: tcgdata-dev Cards API
+  phrasing_intents:
+  - id: search
+    intent: Search priceable cards across games
+    question: How do I find a Magic card by name across all six games?
+  - id: detail
+    intent: Get a priceable card's details
+    question: What are the images and metadata for a single priceable card?
+  phrasing_ops: 2
+  slug: tcgdata-dev-cards-api
+- baseURL: https://tcgdata-api.ottenniels1999.workers.dev
+  baseurl_source: declared
+  description: The Catalogue API from tcgdata-dev, for catalogue.
+  name: tcgdata-dev Catalogue API
+  phrasing_intents:
+  - id: variant_search
+    intent: Browse card metadata across all games
+    question: How do I find a Pokémon card by name across all six catalogues?
+  - id: variant_detail
+    intent: Get card metadata by variant ID
+    question: How do I look up one card's metadata when I have its tcg_ ID?
+  phrasing_ops: 2
+  slug: tcgdata-dev-catalogue-api
+- baseURL: https://tcgdata-api.ottenniels1999.workers.dev
+  baseurl_source: declared
+  description: The History API from tcgdata-dev, for history.
+  name: tcgdata-dev History API
+  phrasing_intents:
+  - id: variant_history
+    intent: Read daily price history for a variant
+    question: Can I get daily price history for a variant even when its current price is missing?
+  - id: history
+    intent: Get daily price history for a card
+    question: How do I chart a card's price history over time?
+  phrasing_ops: 2
+  slug: tcgdata-dev-history-api
+- baseURL: https://tcgdata-api.ottenniels1999.workers.dev
+  baseurl_source: declared
+  description: The Images API from tcgdata-dev, for images.
+  name: tcgdata-dev Images API
+  phrasing_intents:
+  - id: image
+    intent: Download a card artwork image
+    question: How do I get the verified artwork for a Magic card?
+  phrasing_ops: 1
+  slug: tcgdata-dev-images-api
+- baseURL: https://tcgdata-api.ottenniels1999.workers.dev
+  baseurl_source: declared
+  description: The Japanese catalogue API from tcgdata-dev, for japanese catalogue.
+  name: tcgdata-dev Japanese catalogue API
+  phrasing_intents:
+  - id: catalog_search
+    intent: Browse Japanese Pokémon cards
+    question: Can I find Japanese Pokémon cards even when their prices are missing?
+  - id: catalog_detail
+    intent: Look up a Japanese catalogue card
+    question: Can I see the source variants and pricing of a Japanese card?
+  - id: catalog_sets
+    intent: Browse Japanese Pokémon sets
+    question: Which Japanese Pokémon sets are in the catalogue?
+  phrasing_ops: 3
+  slug: tcgdata-dev-japanese-catalogue-api
+- baseURL: https://tcgdata-api.ottenniels1999.workers.dev
+  baseurl_source: declared
+  description: The Prices API from tcgdata-dev, for prices.
+  name: tcgdata-dev Prices API
+  phrasing_intents:
+  - id: price
+    intent: Get current prices for a card variant
+    question: 'What are the current prices for a Magic: The Gathering card variant?'
+  - id: batch
+    intent: Batch prices across games
+    question: Can I price up to 200 variants from several games in one request?
+  phrasing_ops: 2
+  slug: tcgdata-dev-prices-api
+- baseURL: https://tcgdata-api.ottenniels1999.workers.dev
+  baseurl_source: declared
+  description: The Readable URLs API from tcgdata-dev, for readable urls.
+  name: tcgdata-dev Readable URLs API
+  phrasing_intents:
+  - id: readable_search
+    intent: Search a game's cards by name
+    question: How do I find a Magic card by name in English?
+  - id: readable_detail
+    intent: Get a readable card's details
+    question: What are the details of a Magic card by slug?
+  - id: readable_price
+    intent: Get a card's prices
+    question: What are the current prices of a Yugioh card?
+  - id: readable_history
+    intent: Get a card's daily price history
+    question: How has a One Piece card's price changed over the last 30 days?
+  phrasing_ops: 4
+  slug: tcgdata-dev-readable-urls-api
+artifact_total: 30
 common:
 - group: commercial
   href: https://artifacts.apis.io/tcgdata-dev/plans/tcgdata-dev-plans-pricing.yml
@@ -239,7 +345,7 @@ modified: '2026-10-31'
 name: tcgdata-dev
 nav: Providers
 network: true
-overview: 'tcgdata-dev publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Trading Cards, Pricing, and Europe.
+overview: 'tcgdata-dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Account API, Cards API, Catalogue API, and 5 more. Tagged areas include Company, Trading Cards, Pricing, and Europe.
 
 
   The tcgdata-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -268,21 +374,16 @@ rules:
     info: 1
     warn: 1
   slug: tcgdata-dev-rules
-scopes:
-- name: tcgdata-dev Scopes
-  scope_count: 0
-  slug: tcgdata-dev-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 46.4
+  composite: 45.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.15
+      contribution: -0.36
       facet: regulatory
-      mean: 19.5
-      score: 20.5
+      mean: 15.1
+      score: 12.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -290,23 +391,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.93
+    base: 46.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.38
+    uncapped: 45.45
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 72.8
+    artifact_dirs: 39
+    catalog_earned: 68.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 42.3
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.9
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 54.3
-    developer_ergonomics: 19.0
-    discoverability: 58.3
+    contract_quality: 49.6
+    developer_ergonomics: 18.6
+    discoverability: 66.7
     operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -332,12 +433,12 @@ score:
     skills: unknown
   regulatory:
     applies: true
-    matched_via: tags
-    regime: Payments
-    regime_id: payments
-    score: 20.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 12.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

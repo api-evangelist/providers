@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,11 +32,12 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.8
-  scored_at: '2026-11-28'
+  score: 23.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -147,7 +149,7 @@ apis:
     question: Which pictures or files came with an MMS message?
   phrasing_ops: 4
   slug: plivo-message-api
-artifact_total: 37
+artifact_total: 47
 asyncapis:
 - description: The Plivo Audio Streaming API delivers near real-time raw audio from active Plivo voice calls to a customer-operated WebSocket server, and (when bidirectional streaming is enabled) accepts audio and c
   name: Plivo Audio Streaming WebSocket API
@@ -169,6 +171,104 @@ collections:
   name: Plivo API
   slug: open-plivo
 common:
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.plivo.com/docs/voice/sdk/browser/reference/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://plivo.com/docs/voice-agents/sip-trunking/getting-started/your-first-agent-call
+- group: design
+  href: https://artifacts.apis.io/plivo/rules/plivo-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/plivo-rules.yml
+- group: design
+  href: https://artifacts.apis.io/plivo/rules/plivo-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/plivo-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/plivo/json-ld/plivo-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/plivo-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/plivo/vocabulary/plivo-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/plivo-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/plivo/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/plivo/data-model/plivo-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/plivo-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.plivo.com/security/
+- group: design
+  href: https://artifacts.apis.io/plivo/conformance/plivo-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/plivo-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/plivo/overlays/plivo-account-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/plivo-account-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/plivo/llms/plivo-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/plivo-llms.txt
+- group: other
+  href: https://artifacts.apis.io/plivo/hosts/plivo-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/plivo-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/plivo/integrations/plivo-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/plivo-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/plivo/vendors/plivo-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/plivo-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/plivo/packages/plivo-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/plivo-packages.yml
+- group: build
+  href: https://artifacts.apis.io/plivo/packages/plivo-packages.yml
+  title: ''
+  type: Packages
+  url: packages/plivo-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.plivo.com/legal/tos/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.plivo.com/security/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.plivo.com/legal/privacy/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://www.plivo.com/blog/topics/developers/
 - group: other
   href: https://artifacts.apis.io/plivo/capabilities/plivo-capability-edges.yml
   title: ''
@@ -210,14 +310,6 @@ common:
   title: ''
   type: Documentation
   url: https://www.plivo.com/docs/
-- group: docs
-  title: ''
-  type: APIReference
-  url: https://www.plivo.com/docs/sms/api/
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://www.plivo.com/docs/getting-started/
 - group: auth
   title: ''
   type: Authentication
@@ -226,10 +318,6 @@ common:
   title: ''
   type: Pricing
   url: https://www.plivo.com/pricing/
-- group: build
-  title: ''
-  type: SDKs
-  url: https://www.plivo.com/docs/sdks/
 - group: operate
   title: ''
   type: StatusPage
@@ -274,18 +362,6 @@ common:
   title: ''
   type: .NET SDK
   url: https://github.com/plivo/plivo-dotnet
-- group: build
-  title: ''
-  type: Browser SDK
-  url: https://www.plivo.com/docs/sdk/web/
-- group: build
-  title: ''
-  type: iOS SDK
-  url: https://www.plivo.com/docs/sdk/ios/
-- group: build
-  title: ''
-  type: Android SDK
-  url: https://www.plivo.com/docs/sdk/android/
 - group: company
   title: ''
   type: Blog
@@ -326,6 +402,18 @@ common:
   title: ''
   type: Attestations
   url: compliance/plivo-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/plivo/plivo-cli
+coverage:
+  checked: '2026-12-10'
+  detail: Plivo's developer docs are served via a JavaScript‑rendered site, preventing machine‑readable spec discovery.
+  evidence:
+  - status: 308
+    url: https://www.plivo.com/docs/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-08'
 description: Plivo is a global communications platform offering programmable Voice, Messaging (SMS/MMS/WhatsApp), SIP Trunking, Verify, and Lookup APIs, plus an AI Voice Agent platform. The HTTP API is available at https://api.plivo.com/v1/ with HTTP Basic Auth using Auth ID and Auth Token credentials.
 finops:
@@ -337,6 +425,33 @@ finops:
   slug: plivo-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/plivo.png
+json_schemas:
+- name: Account
+  property_count: 12
+  slug: plivo-account
+- name: AccountUpdate
+  property_count: 5
+  slug: plivo-account-update
+- name: ApiAck
+  property_count: 2
+  slug: plivo-api-ack
+- name: MessageCreateResponse
+  property_count: 3
+  slug: plivo-message-create-response
+- name: MessageCreate
+  property_count: 9
+  slug: plivo-message-create
+- name: MessageList
+  property_count: 3
+  slug: plivo-message-list
+- name: Message
+  property_count: 12
+  slug: plivo-message
+jsonld:
+- class_count: 7
+  name: Plivo Context
+  property_count: 34
+  slug: plivo-context
 layout: provider
 mcp_servers:
 - description: ''
@@ -349,15 +464,15 @@ network: true
 overview: 'Plivo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Audio Stream API, Account API, Message API, and 19 more. Tagged areas include Communications, CPaaS, Voice, SMS, and Messaging.
 
 
-  The Plivo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Plivo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Plivo''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, and 30 more developer resources.'
+  Plivo''s developer surface includes API reference, getting-started guide, authentication, documentation, pricing, signup flow, engineering blog, and 46 more developer resources.'
 plans:
 - name: Plivo Plans Pricing
   plan_count: 3
   slug: plivo-plans-pricing
-random_paper: 8
+random_paper: 22
 rate_limits:
 - limit_count: 5
   name: Plivo Rate Limits
@@ -375,16 +490,28 @@ rules:
     info: 1
     warn: 5
   slug: plivo-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 96
+  extends:
+  - spectral:oas
+  name: Plivo API Rules
+  rule_count: 55
+  severity_counts:
+    error: 53
+    hint: 0
+    info: 1
+    warn: 1
+  slug: plivo-rules
 score:
-  band: developing
-  composite: 40.4
+  band: strong
+  composite: 57.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.68
+      contribution: 1.32
       facet: regulatory
       mean: 20.4
-      score: 9.2
+      score: 29.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -392,41 +519,50 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.8
+    base: 56.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.42
+    uncapped: 56.99
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 37.5
+    artifact_dirs: 33
+    catalog_earned: 58.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 77.5
+    catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 16.6
   facets:
-    access_clarity: 36.2
-    contract_governance: 13.6
-    contract_quality: 59.3
-    developer_ergonomics: 41.7
-    discoverability: 55.0
-    operational_transparency: 40.5
+    access_clarity: 59.6
+    contract_governance: 35.6
+    contract_quality: 71.2
+    developer_ergonomics: 51.7
+    discoverability: 55.4
+    operational_transparency: 50.0
   previous_composite: 40.4
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 2
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 9.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 29.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -443,7 +579,11 @@ security:
 - kind: trust-center
   name: Plivo Trust Center
   slug: plivo-trust-center
-  summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR, CSA STAR
+  summary_line: SOC 2, PCI DSS, HIPAA, GDPR, CSA STAR
+skill_count: 1
+skills:
+- name: plivo-account-manage
+  slug: plivo-account-manage
 slug: plivo
 tags:
 - Communications

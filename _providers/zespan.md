@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-28'
+  score: 28.4
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API for Zespan AI agent reliability platform
@@ -199,6 +201,14 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://zespan.com/privacy-policy
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.zespan.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.zespan.com/.well-known/skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -258,12 +268,12 @@ overview: 'Zespan is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Zespan catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Zespan''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, pricing, engineering blog, and 23 more developer resources.'
+  Zespan''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, pricing, engineering blog, and 25 more developer resources.'
 plans:
 - name: Zespan Plans Pricing
   plan_count: 5
   slug: zespan-plans-pricing
-random_paper: 7
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -279,7 +289,7 @@ rules:
   slug: zespan-rules
 score:
   band: developing
-  composite: 49.3
+  composite: 50.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -288,9 +298,9 @@ score:
       mean: 15.1
       score: 22.7
       weight: 0.15
-    base: 48.19
+    base: 49.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.33
+    uncapped: 50.33
   coverage:
     artifact_dirs: 28
     catalog_earned: 77.8
@@ -298,15 +308,15 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 1.0
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
     contract_quality: 34.2
-    developer_ergonomics: 57.1
+    developer_ergonomics: 62.1
     discoverability: 73.2
     operational_transparency: 35.7
-  previous_composite: 48.1
+  previous_composite: 49.3
   provenance:
     conformance: derived
     contracts:
@@ -321,8 +331,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

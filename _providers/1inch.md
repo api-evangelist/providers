@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.9
-  scored_at: '2026-11-28'
+  score: 22.1
+  scored_at: '2026-12-12'
 api_count: 15
 apis:
 - description: Returns optimal swap routes and ready-to-sign transaction calldata across aggregated DEX liquidity. Supports Classic Swap, intent-based Fusion, and cross-chain Fusion+ flows.
@@ -158,6 +160,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/1inch-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/1inch/1inch-ai
 created: '2026-05-23'
 description: 1inch is a leading DeFi aggregator providing best-execution swaps across decentralized exchanges, an intent-based Fusion order flow, cross-chain Fusion+ swaps, limit orders, and rich market data. The 1inch Developer Portal (business.1inch.com/portal) exposes 13+ REST APIs covering Swap, Orderbook, Spot Price, Token, Token Details, Charts, Balance, Portfolio, Transaction Gateway, History, Traces, Gas Price, Web3 RPC, NFT, and Domains across 14+ EVM and non-EVM chains, distributed under a single API key.
 finops:
@@ -181,19 +187,19 @@ network: true
 overview: '1inch is listed with 15 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include DeFi, DEX Aggregator, Swap, Limit Orders, and Fusion.
 
 
-  1inch''s developer surface includes developer portal, documentation, GitHub presence, engineering blog, support, and 10 more developer resources.'
+  1inch''s developer surface includes developer portal, documentation, GitHub presence, engineering blog, support, and 11 more developer resources.'
 plans:
 - name: 1inch Plans Pricing
   plan_count: 1
   slug: 1inch-plans-pricing
-random_paper: 25
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: 1inch Rate Limits
   slug: 1inch-rate-limits
 score:
   band: emerging
-  composite: 21.4
+  composite: 22.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -202,9 +208,9 @@ score:
       mean: 20.6
       score: 10.2
       weight: 0.15
-    base: 22.98
+    base: 24.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.42
+    uncapped: 22.62
   coverage:
     artifact_dirs: 13
     catalog_earned: 44.0
@@ -212,12 +218,12 @@ score:
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 34.1
-    developer_ergonomics: 11.9
+    developer_ergonomics: 17.9
     discoverability: 78.6
     operational_transparency: 9.5
   previous_composite: 21.4
@@ -228,8 +234,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 10.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

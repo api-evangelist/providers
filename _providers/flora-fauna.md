@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.9
-  scored_at: '2026-11-28'
+  score: 63.6
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: FLORA's hosted remote Model Context Protocol server. Streamable HTTP at https://agents.flora.ai/mcp, authenticated with OAuth 2.1 + PKCE (RFC 8414 authorization-server metadata and RFC 9728 protected-
@@ -209,7 +211,7 @@ apis:
     question: Which workspaces does my API key have access to?
   phrasing_ops: 1
   slug: flora-fauna-workspaces-api
-artifact_total: 28
+artifact_total: 27
 asyncapis:
 - description: ''
   name: Flora Fauna Webhooks
@@ -471,6 +473,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/flora-fauna-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/florafauna-ai/flora-mcp-skills
 created: '2026-05-25'
 description: 'FLORA is a Brooklyn, New York-based applied AI / HCI company building a browser-based "infinite canvas" creative workspace for professional creators. Founded in 2024 by Weber Wong out of NYU''s Interactive Telecommunications Program (ITP), FLORA unifies 50+ third-party text, image, and video AI models inside a single node-based visual workspace where designers, filmmakers, photographers, and creative agencies wire prompts, references, characters, and outputs into reusable generative workflows called Techniques. The platform integrates leading image models (FLUX.2, FLUX Kontext, Stable Diffusion 3.5, Nano Banana, Recraft, Seedream, Minimax Hailuo) and video models (Veo 3, Sora 2, Runway Gen-4 Turbo / Gen-3 Alpha / Act-Two, Pika, Kling, Luma Ray 2, Seedance, Marey) alongside reasoning models such as Gemini 3 Pro and GPT-5.4, and ships a creative agent named FAUNA for ideation, iteration, and workflow scaffolding. FLORA is used at agencies and studios including Pentagram, Milk,
   and MSCHF; the company raised a $6.5M seed led by Mike Volpi at Hanabi Capital with Menlo Ventures, a16z Games Speedrun, Long Journey Ventures, Company Ventures, Alumni Ventures, Embedding VC, and angels including Justin Kan (Twitch) and Gabe Whaley (MSCHF), and operates in-person from the Domino Refinery in Williamsburg. Beyond the canvas FLORA now ships a public developer surface: the Flora.ai REST API (OpenAPI 3.1.1, base https://app.flora.ai/api/v1) for running Techniques, one-off generations, assets, projects, canvas patches and actions programmatically; a hosted remote MCP server at https://agents.flora.ai/mcp exposing two tools (search_docs, execute) over OAuth 2.1 + PKCE; first-party TypeScript and Go SDKs and a Go CLI; signed HMAC-SHA256 run webhooks; idempotency keys; and a Stainless-generated developer portal at developer.flora.ai. API and MCP access begin on the paid Starter plan.'
@@ -498,7 +504,7 @@ overview: 'FLORA publishes 1 API contract, indexed on the [APIs.io](https://apis
   The FLORA catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  FLORA''s developer surface includes CLI, authentication, changelog, API reference, getting-started guide, pricing, signup flow, and 48 more developer resources.'
+  FLORA''s developer surface includes CLI, authentication, changelog, API reference, getting-started guide, pricing, signup flow, and 49 more developer resources.'
 plans:
 - name: FLORA Plans Pricing
   plan_count: 5
@@ -524,14 +530,9 @@ rules:
     info: 2
     warn: 4
   slug: flora-fauna-rules
-scopes:
-- name: FLORA Scopes
-  scope_count: 0
-  slug: flora-fauna-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 68.2
+  composite: 68.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -546,9 +547,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 66.98
+    base: 67.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.23
+    uncapped: 68.35
   coverage:
     artifact_dirs: 42
     catalog_earned: 56.5
@@ -556,12 +557,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
     contract_quality: 60.6
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 75.0
     operational_transparency: 45.2
   jurisdiction:
@@ -591,8 +592,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 30.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

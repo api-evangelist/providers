@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The Vault API from Anoma Network — 1 operation(s) for vault.
@@ -150,7 +152,7 @@ overview: 'Anoma Network is listed with 1 API on the [APIs.io](https://apis.io/)
 
 
   Anoma Network''s developer surface includes engineering blog, getting-started guide, documentation, and 12 more developer resources.'
-random_paper: 21
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -166,7 +168,7 @@ rules:
   slug: anoma-network-rules
 score:
   band: emerging
-  composite: 20.0
+  composite: 19.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -175,9 +177,9 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    base: 21.55
+    base: 21.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.02
+    uncapped: 19.92
   coverage:
     artifact_dirs: 18
     catalog_earned: 48.2
@@ -185,12 +187,12 @@ score:
     catalog_gap: 51.9
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 0.0
     contract_governance: 35.6
     contract_quality: 19.4
-    developer_ergonomics: 23.8
+    developer_ergonomics: 23.3
     discoverability: 64.3
     operational_transparency: 9.5
   previous_composite: 20.0
@@ -208,8 +210,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

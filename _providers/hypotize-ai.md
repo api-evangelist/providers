@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 50.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -73,6 +75,11 @@ apis:
   slug: hypotize-ai-projects-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/hypotize-ai/capabilities/hypotize-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/hypotize-ai-capability-edges.yml
 - group: docs
   title: ''
   type: Documentation
@@ -181,6 +188,10 @@ common:
   title: ''
   type: GettingStarted
   url: https://hypotize.ai/guides/experiment-memory
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://hypotize.ai/.well-known/agent-skills/index.json
 created: '2026-11-11'
 description: Hypotize provides an agent‑native Growth OS that equips teams with a framework, MCP server, skills, and plugins to turn AI agents into disciplined growth hackers. It supports experiment staging, outcome measurement, shared memory of learnings, and integrates with Claude, ChatGPT, Grok Bot, and Cursor to automate growth workflows.
 image: https://hypotize.ai/social/home.png
@@ -200,8 +211,8 @@ overview: 'Hypotize publishes 1 API contract, indexed on the [APIs.io](https://a
   The Hypotize catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Hypotize''s developer surface includes documentation, API reference, authentication, pricing, getting-started guide, and 18 more developer resources.'
-random_paper: 21
+  Hypotize''s developer surface includes documentation, API reference, authentication, pricing, getting-started guide, and 20 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 110
@@ -217,7 +228,7 @@ rules:
   slug: hypotize-ai-rules
 score:
   band: thin
-  composite: 38.6
+  composite: 38.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -232,22 +243,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 38.95
+    base: 38.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.57
+    uncapped: 38.37
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 47.8
     catalog_earned_first_party: 0.0
     catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 25.5
     contract_governance: 22.0
     contract_quality: 61.7
-    developer_ergonomics: 42.3
+    developer_ergonomics: 41.3
     discoverability: 73.2
     operational_transparency: 0.0
   needs_work:
@@ -273,12 +284,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/hypotize-ai/hypotize-ai-2026-12-08T215657.png
 security:
 - kind: authentication
   name: Hypotize Authentication

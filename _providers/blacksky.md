@@ -1,12 +1,14 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: high
+  label: Paid
   onboarding: unknown
-  pricing: unknown
+  pricing: paid
   public: false
   source:
+  - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -15,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -33,16 +36,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: partial
+    oss_agent_tooling: na
+    pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: true
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 40.6
-  scored_at: '2026-11-28'
+  score: 39.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -102,8 +106,28 @@ apis:
   description: The Tasking API from BlackSky — 8 operation(s) for tasking.
   name: BlackSky Tasking API
   slug: blacksky-tasking-api
-artifact_total: 61
+artifact_total: 67
 common:
+- group: commercial
+  href: https://artifacts.apis.io/blacksky/plans/blacksky-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/blacksky-plans-pricing.yml
+- group: operate
+  href: https://artifacts.apis.io/blacksky/changelog/blacksky-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/blacksky-changelog.yml
+- group: operate
+  href: https://artifacts.apis.io/blacksky/rate-limits/blacksky-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/blacksky-rate-limits.yml
+- group: agent
+  href: https://artifacts.apis.io/blacksky/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: build
   href: https://artifacts.apis.io/blacksky/integrations/blacksky-integration-edges.yml
   title: ''
@@ -287,16 +311,12 @@ common:
   type: Eligibility
   url: eligibility/blacksky-eligibility.yml
 coverage:
-  checked: '2026-10-20'
-  detail: The Spectra API host api.blacksky.com returns 403 to anonymous requests and tasking.blacksky.com 302s to login.blacksky.com; BlackSky publishes no developer docs or contract, and the only public spec found (developer.up42.com) is UP42's own reseller API, not BlackSky's.
+  checked: '2026-12-07'
+  detail: api.blacksky.com/openapi.json returns 403, indicating the OpenAPI spec is behind authentication
   evidence:
   - status: 403
-    url: https://api.blacksky.com/
-  - status: 302
-    url: https://tasking.blacksky.com/
-  - status: 404
-    url: https://blacksky.com/llms.txt
-  reason: customer-only-docs
+    url: https://api.blacksky.com/openapi.json
+  reason: auth-required
   state: gated
 created: '2026-05-24'
 description: 'BlackSky Technology (NYSE: BKSY) is a Herndon, Virginia headquartered real-time space-based intelligence company that operates a high-revisit Earth observation constellation and delivers AI-enhanced tactical ISR (intelligence, surveillance, and reconnaissance) imagery and analytics to defense, intelligence, and global security customers. BlackSky''s flagship product is the Spectra platform — a cloud-based intelligence hub that provides on-demand satellite tasking, sub-90-minute imagery delivery, automated AI-driven object detection and change monitoring, archived imagery access, and a secure tasking and delivery API. The company operates Gen-2 satellites at 83 cm resolution and a newer Gen-3 constellation delivering 35 cm class very-high-resolution imagery with infrared sensors, inter-satellite links, and on-board AI processing, manufactured at BlackSky''s facility in Tukwila, Washington. Commercial offerings include BlackSky ON-DEMAND (flexible global tasking) and BlackSky
@@ -454,17 +474,25 @@ overview: 'BlackSky publishes 1 API contract, indexed on the [APIs.io](https://a
   The BlackSky catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BlackSky''s developer surface includes authentication, getting-started guide, documentation, API reference, YouTube channel, engineering blog, and 35 more developer resources.'
-random_paper: 20
+  BlackSky''s developer surface includes changelog, authentication, getting-started guide, documentation, API reference, YouTube channel, engineering blog, and 38 more developer resources.'
+plans:
+- name: BlackSky Plans Pricing
+  plan_count: 3
+  slug: blacksky-plans-pricing
+random_paper: 12
+rate_limits:
+- limit_count: 1
+  name: BlackSky Rate Limits
+  slug: blacksky-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 112
+  effective_rule_count: 113
   extends:
   - spectral:oas
   name: BlackSky API Rules
-  rule_count: 71
+  rule_count: 72
   severity_counts:
-    error: 55
+    error: 56
     hint: 0
     info: 9
     warn: 7
@@ -475,8 +503,8 @@ scopes:
   slug: blacksky-scopes
   summary_line: 3 scopes · clientCredentials/authorizationCode
 score:
-  band: developing
-  composite: 48.0
+  band: strong
+  composite: 56.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -491,24 +519,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.67
+    base: 55.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.96
+    uncapped: 56.45
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 62.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 52.3
+    artifact_dirs: 33
+    catalog_earned: 82.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.4
   facets:
-    access_clarity: 38.3
+    access_clarity: 63.8
     contract_governance: 22.0
     contract_quality: 79.0
-    developer_ergonomics: 42.9
-    discoverability: 80.4
-    operational_transparency: 0.0
+    developer_ergonomics: 43.6
+    discoverability: 69.6
+    operational_transparency: 33.3
   previous_composite: 48.0
   provenance:
     agentic_access: derived
@@ -518,16 +546,17 @@ score:
       derived: 0
       marker_coverage: 100.0
       total: 9
-    mcp: derived
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -540,7 +569,17 @@ security:
 - kind: domain-security
   name: BlackSky Domain Security
   slug: blacksky-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: blacksky-create-order
+  slug: blacksky-create-order
+- name: blacksky-data-management-retrieve-items
+  slug: blacksky-data-management-retrieve-items
+- name: blacksky-execute-processing
+  slug: blacksky-execute-processing
+- name: blacksky-search-catalog-images
+  slug: blacksky-search-catalog-images
 slug: blacksky
 tags:
 - Earth Observation

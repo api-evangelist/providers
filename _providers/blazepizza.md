@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 26.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -235,7 +237,7 @@ overview: 'Blazepizza is listed with 5 APIs on the [APIs.io](https://apis.io/) n
 
 
   Blazepizza''s developer surface includes changelog, sandbox, authentication, getting-started guide, documentation, and 20 more developer resources.'
-random_paper: 18
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -251,14 +253,14 @@ rules:
   slug: blazepizza-rules
 score:
   band: thin
-  composite: 35.2
+  composite: 28.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: -0.64
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 10.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -266,9 +268,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.35
+    base: 29.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.17
+    uncapped: 28.48
   coverage:
     artifact_dirs: 26
     catalog_earned: 54.2
@@ -276,12 +278,12 @@ score:
     catalog_gap: 60.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -6.7
   facets:
-    access_clarity: 27.7
+    access_clarity: 10.6
     contract_governance: 22.0
     contract_quality: 26.1
-    developer_ergonomics: 50.0
+    developer_ergonomics: 39.5
     discoverability: 78.6
     operational_transparency: 21.4
   previous_composite: 35.2
@@ -299,10 +301,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 10.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 0.0

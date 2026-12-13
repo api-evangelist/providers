@@ -13,18 +13,17 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: negotiable
     consent_identity: signal
-    delegated_identity: served
+    delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
@@ -35,15 +34,14 @@ agent_readiness:
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.8
-  scored_at: '2026-11-28'
+  score: 32.0
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -151,11 +149,11 @@ common:
 - group: docs
   title: ''
   type: JSONSchema
-  url: https://raw.githubusercontent.com/api-evangelist/majesco/refs/heads/main/json-schema/majesco-policy-schema.json
+  url: https://artifacts.apis.io/majesco/json-schema/majesco-policy-schema.json
 - group: design
   title: ''
   type: JSONLDContext
-  url: https://raw.githubusercontent.com/api-evangelist/majesco/refs/heads/main/json-ld/majesco-context.jsonld
+  url: https://artifacts.apis.io/majesco/json-ld/majesco-context.jsonld
 - group: agent
   href: https://artifacts.apis.io/majesco/llms/majesco-llms.txt
   title: ''
@@ -220,11 +218,11 @@ coverage:
 created: '2026-05-04'
 description: Majesco is a global provider of cloud-native insurance software for Property & Casualty and Life, Annuity & Health carriers, serving 130+ insurers worldwide from its Morristown, New Jersey headquarters. Founded in 1989, it unifies Policy, Billing and Claims administration on a single platform alongside digital engagement, distribution, analytics and risk & compliance products, with GenAI (Majesco Copilot) and agentic AI embedded across the core suites. Its ClaimVantage line covers L&H claims, disability and absence management. Majesco sells API Management (APIM) as a component of those suites rather than as a public developer program, so its API surface is provisioned per carrier tenant and is not publicly documented.
 finops:
-- has_sources: true
-  method: derived
+- has_sources: false
+  method: generated
   name: Majesco Finops
-  primary_unit: ''
-  service_category: ''
+  primary_unit: request
+  service_category: API
   slug: majesco-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/majesco.png
@@ -246,7 +244,7 @@ modified: '2026-09-17'
 name: Majesco
 nav: Providers
 network: true
-overview: 'Majesco publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Billing API, Claims API, Distribution API, and 1 more. Tagged areas include Insurance, Insurtech, Policy Administration, Claims, and Billing.
+overview: 'Majesco publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, Claims API, Distribution API, and 1 more. Tagged areas include Insurance, Insurtech, Policy Administration, Claims, and Billing.
 
 
   The Majesco catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
@@ -281,7 +279,7 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: developing
-  composite: 43.7
+  composite: 41.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -296,11 +294,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.01
+    base: 40.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.69
+    uncapped: 41.86
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 26
     catalog_earned: 56.7
     catalog_earned_first_party: 0.0
     catalog_gap: 58.4
@@ -310,11 +308,11 @@ score:
   facets:
     access_clarity: 25.5
     contract_governance: 28.0
-    contract_quality: 67.0
+    contract_quality: 59.7
     developer_ergonomics: 38.1
     discoverability: 73.2
     operational_transparency: 14.3
-  previous_composite: 43.7
+  previous_composite: 41.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -329,8 +327,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 32.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

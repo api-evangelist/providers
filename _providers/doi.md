@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-28'
+  score: 36.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -435,7 +437,7 @@ apis:
   description: Retrieve metadata about National Park Service streaming and non-streaming web cams.
   name: Department of Interior Webcams API
   slug: doi-webcams-api
-artifact_total: 134
+artifact_total: 140
 collections:
 - collection_type: open
   name: USGS Water Data OGC APIs agency-codes API
@@ -546,6 +548,85 @@ collections:
   name: USGS Water Data OGC APIs agency-codes topographic-codes API
   slug: open-doi-topographic-codes-api
 common:
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.doi.gov/developer
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.doi.gov/developer
+- group: design
+  href: https://artifacts.apis.io/doi/rules/doi-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/doi-rules.yml
+- group: design
+  href: https://artifacts.apis.io/doi/rules/doi-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/doi-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/doi/json-ld/doi-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/doi-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/doi/vocabulary/doi-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/doi-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/doi/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/doi/data-model/doi-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/doi-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/doi/errors/doi-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/doi-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/doi/conformance/doi-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/doi-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/doi/hosts/doi-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/doi-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/doi/integrations/doi-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/doi-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/doi/vendors/doi-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/doi-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.doi.gov/oha/bfs/support
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.doi.gov/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.doi.gov/news/newsroom
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://www.doi.gov/developer
 - group: other
   href: https://artifacts.apis.io/doi/capabilities/doi-capability-edges.yml
   title: ''
@@ -605,6 +686,16 @@ common:
   title: ''
   type: FinOps
   url: finops/doi-finops.yml
+coverage:
+  checked: '2026-12-08'
+  detail: OpenAPI endpoints returned 403 missing API key on developer.nps.gov and 404 on api.waterdata.usgs.gov, indicating authentication is required.
+  evidence:
+  - status: 403
+    url: https://developer.nps.gov/openapi.json
+  - status: 404
+    url: https://api.waterdata.usgs.gov/openapi.json
+  reason: auth-required
+  state: gated
 created: '2026-06-13'
 description: The U.S. Department of the Interior (DOI) manages and conserves federal lands and natural resources across America. DOI's bureaus and offices provide REST APIs and data services covering national park information, water resources, earthquake data, mineral resources, geospatial federal land boundaries, and wildlife data. Key API providers include the National Park Service (NPS), the U.S. Geological Survey (USGS), and the Bureau of Land Management (BLM).
 examples:
@@ -667,17 +758,17 @@ network: true
 overview: 'Department of Interior publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 78 APIs, including Agency Codes API, Altitude Datums API, Aquifer Codes API, and 75 more. Tagged areas include Federal Government, National Parks, Federal Lands, Water Resources, and Wildlife.
 
 
-  The Department of Interior catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Department of Interior catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Department of Interior''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
+  Department of Interior''s developer surface includes documentation, support, authentication, engineering blog, and 26 more developer resources.'
 plans:
 - name: Department of Interior Plans Pricing
   plan_count: 3
   slug: doi-plans-pricing
-random_paper: 4
+random_paper: 8
 rate_limits:
-- limit_count: 0
+- limit_count: 6
   name: Department of Interior Rate Limits
   slug: doi-rate-limits
 rules:
@@ -692,35 +783,47 @@ rules:
     info: 2
     warn: 3
   slug: doi-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 110
+  extends:
+  - spectral:oas
+  name: Department of Interior API Rules
+  rule_count: 69
+  severity_counts:
+    error: 47
+    hint: 0
+    info: 7
+    warn: 15
+  slug: doi-rules
 score:
-  band: thin
-  composite: 35.3
+  band: developing
+  composite: 44.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: 0.21
       facet: regulatory
       mean: 13.3
-      score: 10.8
+      score: 14.7
       weight: 0.15
-    base: 35.69
+    base: 44.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.31
+    uncapped: 44.42
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 57.3
+    artifact_dirs: 29
+    catalog_earned: 66.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.8
+    catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.1
   facets:
-    access_clarity: 6.4
-    contract_governance: 9.8
-    contract_quality: 73.3
-    developer_ergonomics: 35.7
-    discoverability: 71.4
-    operational_transparency: 4.8
+    access_clarity: 14.9
+    contract_governance: 31.8
+    contract_quality: 73.7
+    developer_ergonomics: 50.6
+    discoverability: 73.2
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -735,20 +838,23 @@ score:
   previous_composite: 35.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 35.8
-      total: 81
+      marker_coverage: 42.0
+      total: 69
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 14.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -763,6 +869,18 @@ security:
   name: Department of Interior Domain Security
   slug: doi-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 5
+skills:
+- name: doi-combined-metadata-retrieve
+  slug: doi-combined-metadata-retrieve
+- name: doi-field-measurements-retrieve
+  slug: doi-field-measurements-retrieve
+- name: doi-get-channel-measurements
+  slug: doi-get-channel-measurements
+- name: doi-latest-field-measurements-fetch
+  slug: doi-latest-field-measurements-fetch
+- name: doi-monitoring-locations-list
+  slug: doi-monitoring-locations-list
 slug: doi
 tags:
 - Federal Government

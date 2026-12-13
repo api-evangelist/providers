@@ -18,15 +18,16 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: documented
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: documented
     rate_limit_signal: documented
-    reversibility_documented: verified
+    reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.0
-  scored_at: '2026-11-28'
+  score: 52.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 1
@@ -53,7 +55,7 @@ agentic_access:
   operation_count: 42
   slug: ibanforge-agentic-access
   summary_line: 42 operations · 17 acting · 1 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.ibanforge.com
   baseurl_source: declared
@@ -210,7 +212,7 @@ apis:
     question: How do I log out of the IBANforge account page?
   phrasing_ops: 5
   slug: ibanforge-account-api
-artifact_total: 44
+artifact_total: 45
 collections:
 - collection_type: open
   name: Ibanforge API Keys API
@@ -237,6 +239,16 @@ collections:
   name: Ibanforge Swiss Clearing API
   slug: open-ibanforge-swiss-clearing-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/ibanforge/finops/ibanforge-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/ibanforge-finops.yml
+- group: auth
+  href: https://artifacts.apis.io/ibanforge/security/ibanforge-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/ibanforge-trust-center.yml
 - group: design
   href: https://artifacts.apis.io/ibanforge/rules/ibanforge-ibanforge-spectral-rules.yml
   title: ''
@@ -370,11 +382,6 @@ common:
   title: ''
   type: Hosts
   url: hosts/ibanforge-hosts.yml
-- group: other
-  href: https://artifacts.apis.io/ibanforge/vendors/ibanforge-vendors.yml
-  title: ''
-  type: Vendors
-  url: vendors/ibanforge-vendors.yml
 - group: build
   href: https://artifacts.apis.io/ibanforge/packages/ibanforge-packages.yml
   title: ''
@@ -456,6 +463,10 @@ common:
   title: ''
   type: Pricing
   url: https://ibanforge.com/pricing
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://api.ibanforge.com/plans.yml
 - group: other
   title: ''
   type: x402
@@ -530,7 +541,7 @@ common:
   type: DataLicense
   url: data-license/ibanforge-data-license.yml
 created: '2026-05-28'
-description: Pre-payout IBAN screening for developers and AI agents — validation, issuing-bank identification against national bank registers, Swiss clearing including QR-IID, bank-level sanctions, SEPA and VoP reachability, and risk scoring across 89 IBAN countries.
+description: Pre-payout IBAN screening for developers and AI agents from an operator established in Switzerland — IBAN validation across every IBAN country, issuing-bank and BIC identification against national bank registers, Swiss clearing including QR-IID, bank-level sanctions screening, SEPA and Verification of Payee reachability, Swiss QR-bill and payment-reference checks, and risk scoring. It serves reference data about banks and holds no accounts. The API runs on Railway in the EU (Amsterdam) and the website on Infomaniak in Switzerland; access is keyless trial, free key, credit packs, Pro subscription or per-call x402 in USDC on Base.
 finops:
 - has_sources: true
   method: derived
@@ -581,17 +592,17 @@ mcp_servers:
 - description: 'IBANforge operates an official remote MCP server over Streamable HTTP at https://api.ibanforge.com/mcp, plus a stdio server published to npm as `ibanforge-mcp`. The server card states: "No key at all:'
   name: IBANforge MCP Server
   slug: ibanforge
-modified: '2026-09-25'
+modified: '2026-12-05'
 name: IBANforge
 nav: Providers
 network: true
-overview: 'IBANforge publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including API Keys API, BIC API, Compliance API, and 6 more. Tagged areas include Finance, Banking, Compliance, MCP, and A2A.
+overview: 'IBANforge publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including API Keys API, BIC API, Compliance API, and 6 more. Tagged areas include Finance, Compliance, MCP, A2A, and IBAN Validation.
 
 
   The IBANforge catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  IBANforge''s developer surface includes changelog, sandbox, authentication, documentation, pricing, engineering blog, support, and 56 more developer resources.'
+  IBANforge''s developer surface includes changelog, sandbox, authentication, documentation, pricing, engineering blog, support, and 58 more developer resources.'
 plans:
 - name: IBANforge Plans Pricing
   plan_count: 6
@@ -599,7 +610,7 @@ plans:
 - name: IBANforge Price Estimates
   plan_count: 0
   slug: ibanforge-price-estimates
-random_paper: 5
+random_paper: 17
 rate_limits:
 - limit_count: 6
   name: IBANforge Rate Limits
@@ -612,7 +623,7 @@ rules:
   name: IBANforge — ibanforge rules
   rule_count: 3
   severity_counts:
-    error: 3
+    error: 9
     hint: 0
     info: 0
     warn: 0
@@ -624,33 +635,33 @@ rules:
   name: IBANforge — provider spectral rules
   rule_count: 3
   severity_counts:
-    error: 3
+    error: 9
     hint: 0
     info: 0
     warn: 0
   slug: ibanforge-provider-spectral
 - authorship: generated
-  effective_rule_count: 56
+  effective_rule_count: 108
   extends:
   - spectral:oas
   name: IBANforge API Rules
-  rule_count: 15
+  rule_count: 67
   severity_counts:
-    error: 13
+    error: 61
     hint: 0
     info: 1
-    warn: 1
+    warn: 5
   slug: ibanforge-rules
 score:
   band: exemplar
-  composite: 76.6
+  composite: 78.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.19
+      contribution: 3.03
       facet: regulatory
-      mean: 20.4
-      score: 28.3
+      mean: 15.1
+      score: 35.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -658,32 +669,40 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 76.16
+    base: 75.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.64
+    uncapped: 77.99
   coverage:
-    artifact_dirs: 46
+    artifact_dirs: 47
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.0
   facets:
     access_clarity: 87.2
     contract_governance: 35.6
-    contract_quality: 80.5
-    developer_ergonomics: 68.5
+    contract_quality: 79.8
+    developer_ergonomics: 66.9
     discoverability: 91.7
     operational_transparency: 88.1
-  previous_composite: 76.6
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - switzerland
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - dach
+    - europe
+  previous_composite: 75.0
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 88.9
       total: 9
     mcp: first-party
     skills: derived
@@ -693,12 +712,12 @@ score:
     - jurisdiction: EU
       standard: gdpr
     jurisdictions_satisfied: 1
-    matched_via: tags
-    regime: Banking & Open Finance
-    regime_id: banking_open_finance
-    score: 28.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -717,6 +736,10 @@ security:
   name: IBANforge Vulnerability Disclosure
   slug: ibanforge-vulnerability-disclosure
   summary_line: security.txt · contact published
+- kind: trust-center
+  name: IBANforge Trust Center
+  slug: ibanforge-trust-center
+  summary_line: trust center published
 skill_count: 4
 skills:
 - name: clean-iban-list
@@ -730,9 +753,16 @@ skills:
 slug: ibanforge
 tags:
 - Finance
-- Banking
 - Compliance
 - MCP
 - A2A
+- IBAN Validation
+- BIC
+- SEPA
+- Sanctions Screening
+- Verification of Payee
+- Swiss QR-bill
+- x402
+- Switzerland
 website: https://ibanforge.com
 ---

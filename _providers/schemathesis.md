@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Schemathesis is a property-based API testing tool that automatically generates test cases from OpenAPI and GraphQL schemas to find bugs and spec violations. It detects server crashes, schema violation
@@ -187,7 +189,7 @@ plans:
 - name: Schemathesis Plans Pricing
   plan_count: 3
   slug: schemathesis-plans-pricing
-random_paper: 7
+random_paper: 21
 rate_limits:
 - limit_count: 5
   name: Schemathesis Rate Limits
@@ -206,7 +208,7 @@ rules:
   slug: schemathesis-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 32.2
+  composite: 31.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -216,31 +218,31 @@ score:
       score: 10.8
       weight: 0.15
     - against: base
-      contribution: 7.46
+      contribution: 6.96
       facet: open_source
-      score: 100.0
+      score: 94.9
       weight: 0.1
-    base: 25.36
+    base: 25.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.18
+    uncapped: 31.62
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 59.2
     catalog_earned_first_party: 0.0
     catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.6
   facets:
     access_clarity: 12.8
     contract_governance: 23.5
     contract_quality: 29.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 57.1
     operational_transparency: 35.7
   open_source:
     applies: true
-    score: 100.0
+    score: 94.9
   previous_composite: 32.2
   provenance: null
   regulatory:
@@ -249,8 +251,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

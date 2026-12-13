@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-28'
+  score: 29.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 2
@@ -57,51 +59,137 @@ apis:
   conformant_ops: 1
   description: The Agent API from glasswarp-com — 1 operation(s) for agent.
   name: glasswarp-com Agent API
+  phrasing_intents:
+  - id: getAgentLatest
+    intent: Get the latest host agent release
+    question: What is the newest host agent release for auto-update?
+  phrasing_ops: 1
   slug: glasswarp-com-agent-api
 - baseURL: https://signal.glasswarp.com
   baseurl_source: declared
   description: The API Keys API from glasswarp-com — 2 operation(s) for api keys.
   name: glasswarp-com API Keys API
+  phrasing_intents:
+  - id: listKeys
+    intent: List my API keys
+    question: Which API keys have I created for the Glasswarp API?
+  - id: createKey
+    intent: Create an API key
+    question: How do I generate a new API key for my account?
+  - id: revokeKey
+    intent: Revoke an API key
+    question: How do I revoke an API key I no longer trust?
+  phrasing_ops: 3
   slug: glasswarp-com-api-keys-api
 - baseURL: https://signal.glasswarp.com
   baseurl_source: declared
   description: The Apps API from glasswarp-com — 2 operation(s) for apps.
   name: glasswarp-com Apps API
+  phrasing_intents:
+  - id: launchApp
+    intent: Launch an application on the rig
+    question: How do I open notepad on a remote rig?
+  - id: killApp
+    intent: Kill apps launched on the rig
+    question: How do I close an app I started on a rig?
+  phrasing_ops: 2
   slug: glasswarp-com-apps-api
 - baseURL: https://signal.glasswarp.com
   baseurl_source: declared
   description: The Grounding API from glasswarp-com — 2 operation(s) for grounding.
   name: glasswarp-com Grounding API
+  phrasing_intents:
+  - id: observeSession
+    intent: Observe a session's screen and click targets
+    question: How do I capture the current screen and click targets of a session in one round trip?
+  - id: listTargets
+    intent: List click targets in a session
+    question: What click targets are available in the focused window of a session?
+  phrasing_ops: 2
   slug: glasswarp-com-grounding-api
 - baseURL: https://signal.glasswarp.com
   baseurl_source: declared
   description: The Input API from glasswarp-com — 1 operation(s) for input.
   name: glasswarp-com Input API
+  phrasing_intents:
+  - id: sendInput
+    intent: Send mouse and keyboard events to a remote session
+    question: How do I move the mouse and type on a remote computer over the API?
+  phrasing_ops: 1
   slug: glasswarp-com-input-api
 - baseURL: https://signal.glasswarp.com
   baseurl_source: declared
   description: The Rigs API from glasswarp-com — 2 operation(s) for rigs.
   name: glasswarp-com Rigs API
+  phrasing_intents:
+  - id: listRigs
+    intent: List my rigs with online status
+    question: Which rigs on my account are online right now?
+  - id: getRig
+    intent: Get a rig's details and capabilities
+    question: What capabilities does a specific rig have?
+  phrasing_ops: 2
   slug: glasswarp-com-rigs-api
 - baseURL: https://signal.glasswarp.com
   baseurl_source: declared
   description: The Screenshots API from glasswarp-com — 3 operation(s) for screenshots.
   name: glasswarp-com Screenshots API
+  phrasing_intents:
+  - id: takeScreenshot
+    intent: Take a screenshot of a remote session
+    question: How do I capture the desktop of a remote rig?
+  - id: getDirtyRects
+    intent: Get dirty rectangles for a session
+    question: Which screen regions changed since my last poll?
+  - id: observeSession
+    intent: Observe a session in one round trip
+    question: Can I get the frame, changes and click targets in a single round trip?
+  phrasing_ops: 3
   slug: glasswarp-com-screenshots-api
 - baseURL: https://signal.glasswarp.com
   baseurl_source: declared
   description: The Sessions API from glasswarp-com — 2 operation(s) for sessions.
   name: glasswarp-com Sessions API
+  phrasing_intents:
+  - id: createSession
+    intent: Start a desktop session on a rig
+    question: How do I start a remote desktop session on a rig?
+  - id: listSessions
+    intent: List active desktop sessions
+    question: Which desktop sessions are active right now?
+  - id: getSession
+    intent: Get a session's status and duration
+    question: How long has a session been running and how many actions has it had?
+  - id: endSession
+    intent: End a desktop session
+    question: How do I end a remote desktop session?
+  phrasing_ops: 4
   slug: glasswarp-com-sessions-api
 - baseURL: https://signal.glasswarp.com
   baseurl_source: declared
   description: The Streaming API from glasswarp-com — 1 operation(s) for streaming.
   name: glasswarp-com Streaming API
+  phrasing_intents:
+  - id: getStreamConnection
+    intent: Get a live desktop stream connection
+    question: How do I get a WebRTC connect URL for a live 60fps remote desktop stream?
+  phrasing_ops: 1
   slug: glasswarp-com-streaming-api
 - baseURL: https://signal.glasswarp.com
   baseurl_source: declared
   description: The Webhooks API from glasswarp-com — 2 operation(s) for webhooks.
   name: glasswarp-com Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List session webhooks
+    question: Which HTTPS endpoints receive session started and ended events?
+  - id: createWebhook
+    intent: Register a session webhook endpoint
+    question: How do I get session started and ended events pushed to my server?
+  - id: deleteWebhook
+    intent: Delete a session webhook
+    question: How do I stop session events being delivered to a webhook?
+  phrasing_ops: 3
   slug: glasswarp-com-webhooks-api
 artifact_total: 28
 asyncapis:
@@ -109,6 +197,11 @@ asyncapis:
   name: Glasswarp Com Webhooks
   slug: glasswarp-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/glasswarp-com/capabilities/glasswarp-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/glasswarp-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/glasswarp-com/agentic-access/glasswarp-com-agentic-access.yml
   title: ''
@@ -273,6 +366,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/glasswarp-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.glasswarp.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.glasswarp.com/.well-known/skills/index.json
 created: '2026-10-30'
 description: Glasswarp provides a Computer Use API that enables developers to programmatically control a real Windows PC. It supports pairing a physical machine, then driving it via Python, MCP, or other tools, allowing AI models or automation workflows to interact with desktop applications that cannot be run in a sandbox. The service offers free, tiered paid plans, targeting RPA freelancers, n8n canvas users, small shops, and vertical AI solutions that need access to licensed Windows software. Users can install the glasswarp Python package, create sessions, observe UI elements, and perform actions like clicks, enabling end‑to‑end automation of Windows‑only workloads.
 finops:
@@ -322,12 +423,12 @@ overview: 'glasswarp-com publishes 1 API contract, indexed on the [APIs.io](http
   The glasswarp-com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  glasswarp-com''s developer surface includes authentication, getting-started guide, API reference, documentation, pricing, signup flow, support, and 28 more developer resources.'
+  glasswarp-com''s developer surface includes authentication, getting-started guide, API reference, documentation, pricing, signup flow, support, and 31 more developer resources.'
 plans:
 - name: glasswarp-com Plans Pricing
   plan_count: 4
   slug: glasswarp-com-plans-pricing
-random_paper: 18
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -343,7 +444,7 @@ rules:
   slug: glasswarp-com-rules
 score:
   band: strong
-  composite: 58.5
+  composite: 58.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -358,22 +459,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.79
+    base: 57.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.5
+    uncapped: 58.24
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 38
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -0.3
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
     contract_quality: 74.0
-    developer_ergonomics: 54.2
+    developer_ergonomics: 52.9
     discoverability: 64.3
     operational_transparency: 21.4
   needs_work:
@@ -382,7 +483,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 57.2
+  previous_composite: 58.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -399,8 +500,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -17,12 +17,14 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -37,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.6
-  scored_at: '2026-11-28'
+  score: 40.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Cut.Pro API as documented publicly: 48 operations. Contract generated from the documentation by API Evangelist (2026-11-04); not the provider''s own document.'
@@ -164,6 +167,10 @@ common:
   title: ''
   type: Support
   url: https://discord.gg/cutpro
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://cut.pro/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-11-04'
   detail: Documentation pages are public HTML but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found.
@@ -218,12 +225,12 @@ overview: 'Cut.Pro is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Cut.Pro catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cut.Pro''s developer surface includes authentication, changelog, engineering blog, getting-started guide, API reference, documentation, pricing, and 17 more developer resources.'
+  Cut.Pro''s developer surface includes authentication, changelog, engineering blog, getting-started guide, API reference, documentation, pricing, and 18 more developer resources.'
 plans:
 - name: Cut.Pro Plans Pricing
   plan_count: 4
   slug: cut-pro-plans-pricing
-random_paper: 12
+random_paper: 14
 rate_limits:
 - limit_count: 1
   name: Cut.Pro Rate Limits
@@ -243,7 +250,7 @@ rules:
   slug: cut-pro-rules
 score:
   band: developing
-  composite: 44.7
+  composite: 45.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -252,9 +259,9 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 44.33
+    base: 45.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.66
+    uncapped: 45.7
   coverage:
     artifact_dirs: 27
     catalog_earned: 80.8
@@ -262,12 +269,12 @@ score:
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 1.0
   facets:
     access_clarity: 57.4
     contract_governance: 35.6
     contract_quality: 28.9
-    developer_ergonomics: 47.6
+    developer_ergonomics: 52.8
     discoverability: 75.0
     operational_transparency: 33.3
   jurisdiction:
@@ -277,7 +284,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 43.4
+  previous_composite: 44.7
   provenance:
     conformance: first-party
     contracts:
@@ -292,8 +299,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

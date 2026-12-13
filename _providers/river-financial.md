@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 10.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: River's GraphQL data API secured with OAuth 2.0 authorization-code + PKCE and OpenID Connect. Read scopes cover account balances, transactions, identity, and payment networks.
@@ -173,7 +175,7 @@ overview: 'River Financial is listed with 1 API on the [APIs.io](https://apis.io
 
 
   River Financial''s developer surface includes support, signup flow, authentication, and 21 more developer resources.'
-random_paper: 22
+random_paper: 18
 scopes:
 - name: River Financial Scopes
   scope_count: 6
@@ -190,9 +192,9 @@ score:
       mean: 20.4
       score: 41.7
       weight: 0.15
-    base: 26.34
+    base: 26.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.54
+    uncapped: 29.46
   coverage:
     artifact_dirs: 17
     catalog_earned: 37.0
@@ -205,7 +207,7 @@ score:
     access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 73.2
     operational_transparency: 28.6
   jurisdiction:
@@ -223,8 +225,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 41.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

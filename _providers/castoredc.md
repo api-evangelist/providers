@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.9
-  scored_at: '2026-11-28'
+  score: 28.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 0
@@ -54,13 +56,8 @@ agentic_access:
   operation_count: 173
   slug: castoredc-agentic-access
   summary_line: 173 operations · 44 acting
-api_count: 1
+api_count: 2
 apis:
-- baseURL: https://data.castoredc.com/api
-  baseurl_source: declared
-  description: Reference metadata such as countries.
-  name: Castor Metadata API
-  slug: castoredc-metadata-api
 - baseURL: https://data.castoredc.com/api
   baseurl_source: declared
   description: The beta API from Castor — 6 operation(s) for beta.
@@ -282,7 +279,12 @@ apis:
   description: The visit API from Castor — 2 operation(s) for visit.
   name: Castor Visit API
   slug: castoredc-visit-api
-artifact_total: 66
+- baseURL: https://data.castoredc.com/api/
+  baseurl_source: declared
+  description: The metadata API from Castor — 2 operation(s) for metadata.
+  name: Castor Metadata API
+  slug: castoredc-metadata-api
+artifact_total: 163
 collections:
 - collection_type: open
   name: Castor EDC / CDMS Audit Trail API
@@ -321,6 +323,99 @@ collections:
   name: Castor EDC / CDMS API
   slug: open-castoredc
 common:
+- group: design
+  href: https://artifacts.apis.io/castoredc/rules/castoredc-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/castoredc-rules.yml
+- group: design
+  href: https://artifacts.apis.io/castoredc/json-ld/castoredc-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/castoredc-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/castoredc/vocabulary/castoredc-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/castoredc-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/castoredc/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/castoredc/data-model/castoredc-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/castoredc-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.castoredc.com/responsible-disclosure-policy
+- group: design
+  href: https://artifacts.apis.io/castoredc/errors/castoredc-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/castoredc-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/castoredc/conformance/castoredc-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/castoredc-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/castoredc/overlays/castoredc-country-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/castoredc-country-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/castoredc/llms/castoredc-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/castoredc-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/castoredc/well-known/castoredc-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/castoredc-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/castoredc/hosts/castoredc-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/castoredc-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/castoredc/integrations/castoredc-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/castoredc-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/castoredc/vendors/castoredc-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/castoredc-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.castoredc.com/terms-of-use/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.castoredc.com/privacy-policy/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.castoredc.com/pricing/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.castoredc.com/news/
+- group: start
+  title: ''
+  type: Login
+  url: https://www.castoredc.com/log-in/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.castoredc.com/about-us/leadership/
 - group: other
   href: https://artifacts.apis.io/castoredc/capabilities/castoredc-capability-edges.yml
   title: ''
@@ -359,10 +454,6 @@ common:
   title: ''
   type: Website
   url: https://www.castoredc.com
-- group: docs
-  title: ''
-  type: Documentation
-  url: https://helpdesk.castoredc.com/application-programming-interface-api
 - group: commercial
   href: https://artifacts.apis.io/castoredc/plans/castoredc-plans-pricing.yml
   title: ''
@@ -383,6 +474,7 @@ common:
   type: Blog
   url: https://www.castoredc.com/blog/
 - group: company
+  href: https://www.castoredc.com/resources/blog/
   title: ''
   type: Blog
   url: https://www.castoredc.com/resources/blog/?_gl=1*g3lqof*_gcl_aw*R0NMLjE3NDU4MjczNjUuQ2owS0NRandxODZ3QmhEaUFSSXNBSmh1cGhrWkppVlNrLXU5Q1lsUUlrMWY0ajQ0WU5RODdvQ2V1RzRueTZGWWwzWE9xVzZsVGVWdWgyd2FBbzA4RUFMd193Y0I.*_gcl_au*MTI3NjMyMTQ3LjE3NDcwMzU1NTAuMTMwMDk4MTk3OC4xNzQ3MDU4NTk5LjE3NDcwNTkyMTU.
@@ -401,39 +493,318 @@ finops:
   slug: castoredc-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/castoredc.png
+json_schemas:
+- name: AuditTrailEntry
+  property_count: 6
+  slug: castoredc-audit-trail-entry
+- name: BatchExportRequest
+  property_count: 1
+  slug: castoredc-batch-export-request
+- name: Country
+  property_count: 7
+  slug: castoredc-country
+- name: CountryWithNoHalLinks
+  property_count: 6
+  slug: castoredc-country-with-no-hal-links
+- name: Data
+  property_count: 9
+  slug: castoredc-data
+- name: DeviceToken
+  property_count: 2
+  slug: castoredc-device-token
+- name: Domain
+  property_count: 3
+  slug: castoredc-domain
+- name: EConsentLink
+  property_count: 3
+  slug: castoredc-econsent-link
+- name: Export
+  property_count: 10
+  slug: castoredc-export
+- name: ExportSuccess
+  property_count: 3
+  slug: castoredc-export-success
+- name: FieldDependency
+  property_count: 6
+  slug: castoredc-field-dependency
+- name: FieldOptionGroup
+  property_count: 6
+  slug: castoredc-field-option-group
+- name: FieldResult
+  property_count: 7
+  slug: castoredc-field-result
+- name: Field
+  property_count: 24
+  slug: castoredc-field
+- name: FieldValidation
+  property_count: 8
+  slug: castoredc-field-validation
+- name: Form
+  property_count: 7
+  slug: castoredc-form
+- name: InstituteCollection
+  property_count: 5
+  slug: castoredc-institute-collection
+- name: Institute
+  property_count: 1
+  slug: castoredc-institute
+- name: Invitation
+  property_count: 6
+  slug: castoredc-invitation
+- name: InvitationSuccess
+  property_count: 2
+  slug: castoredc-invitation-success
+- name: LinksCollection
+  property_count: 4
+  slug: castoredc-links-collection
+- name: LinksSingle
+  property_count: 1
+  slug: castoredc-links-single
+- name: MetadataType
+  property_count: 4
+  slug: castoredc-metadata-type
+- name: MonitoringValidationsCollection
+  property_count: 9
+  slug: castoredc-monitoring-validations-collection
+- name: newInstitute
+  property_count: 4
+  slug: castoredc-new-institute
+- name: newOldNamingSurveyPackageInstance
+  property_count: 8
+  slug: castoredc-new-old-naming-survey-package-instance
+- name: newParticipant
+  property_count: 4
+  slug: castoredc-new-participant
+- name: newRecord
+  property_count: 4
+  slug: castoredc-new-record
+- name: newRepeatingDataInstanceCollection
+  property_count: 1
+  slug: castoredc-new-repeating-data-instance-collection
+- name: newRepeatingDataInstance
+  property_count: 3
+  slug: castoredc-new-repeating-data-instance
+- name: newReportInstance
+  property_count: 3
+  slug: castoredc-new-report-instance
+- name: newRole
+  property_count: 3
+  slug: castoredc-new-role
+- name: newSite
+  property_count: 4
+  slug: castoredc-new-site
+- name: newSurveyPackageInstance
+  property_count: 10
+  slug: castoredc-new-survey-package-instance
+- name: OldNamingFieldResult
+  property_count: 7
+  slug: castoredc-old-naming-field-result
+- name: OldNamingSurveyInstanceFieldResult
+  property_count: 8
+  slug: castoredc-old-naming-survey-instance-field-result
+- name: OldNamingSurveyPackageInstance
+  property_count: 28
+  slug: castoredc-old-naming-survey-package-instance
+- name: OptionGroups
+  property_count: 6
+  slug: castoredc-option-groups
+- name: ParticipantDeviceToken
+  property_count: 5
+  slug: castoredc-participant-device-token
+- name: ParticipantProgressRepeatingDataCollection
+  property_count: 10
+  slug: castoredc-participant-progress-repeating-data-collection
+- name: ParticipantProgress
+  property_count: 2
+  slug: castoredc-participant-progress
+- name: ParticipantProgressVisitCollection
+  property_count: 7
+  slug: castoredc-participant-progress-visit-collection
+- name: Participant
+  property_count: 21
+  slug: castoredc-participant
+- name: Phase
+  property_count: 7
+  slug: castoredc-phase
+- name: Query
+  property_count: 12
+  slug: castoredc-query
+- name: RandomizationDetails
+  property_count: 5
+  slug: castoredc-randomization-details
+- name: RecordProgress
+  property_count: 2
+  slug: castoredc-record-progress
+- name: Record
+  property_count: 20
+  slug: castoredc-record
+- name: RepeatableSPIDataPointFieldResultCollectionOldNaming
+  property_count: 6
+  slug: castoredc-repeatable-spidata-point-field-result-collection-old-naming
+- name: RepeatableSPIDataPointFieldResultCollection
+  property_count: 6
+  slug: castoredc-repeatable-spidata-point-field-result-collection
+- name: RepeatableSurveyPackageDataPointCollectionBody
+  property_count: 3
+  slug: castoredc-repeatable-survey-package-data-point-collection-body
+- name: RepeatableSurveyPackageDataPointsBody
+  property_count: 4
+  slug: castoredc-repeatable-survey-package-data-points-body
+- name: RepeatingDataDataPointFieldResultCollection
+  property_count: 5
+  slug: castoredc-repeating-data-data-point-field-result-collection
+- name: RepeatingDataForm
+  property_count: 7
+  slug: castoredc-repeating-data-form
+- name: RepeatingDataInstanceCollection
+  property_count: 5
+  slug: castoredc-repeating-data-instance-collection
+- name: RepeatingDataInstanceFieldResult
+  property_count: 8
+  slug: castoredc-repeating-data-instance-field-result
+- name: RepeatingDataInstance
+  property_count: 12
+  slug: castoredc-repeating-data-instance
+- name: RepeatingData
+  property_count: 6
+  slug: castoredc-repeating-data
+- name: ReportDataPointFieldResultCollection
+  property_count: 5
+  slug: castoredc-report-data-point-field-result-collection
+- name: ReportInstanceFieldResult
+  property_count: 8
+  slug: castoredc-report-instance-field-result
+- name: ReportInstance
+  property_count: 12
+  slug: castoredc-report-instance
+- name: Report
+  property_count: 6
+  slug: castoredc-report
+- name: ReportStep
+  property_count: 7
+  slug: castoredc-report-step
+- name: RoleAssignmentUpdate
+  property_count: 3
+  slug: castoredc-role-assignment-update
+- name: RoleAssignmentUpdateSuccess
+  property_count: 1
+  slug: castoredc-role-assignment-update-success
+- name: Role
+  property_count: 4
+  slug: castoredc-role
+- name: SiteCollection
+  property_count: 5
+  slug: castoredc-site-collection
+- name: Site
+  property_count: 1
+  slug: castoredc-site
+- name: SPIDataPointFieldResultCollectionOldNaming
+  property_count: 5
+  slug: castoredc-spidata-point-field-result-collection-old-naming
+- name: SPIDataPointFieldResultCollection
+  property_count: 5
+  slug: castoredc-spidata-point-field-result-collection
+- name: Step
+  property_count: 7
+  slug: castoredc-step
+- name: Structure
+  property_count: 16
+  slug: castoredc-structure
+- name: StudyCollectionItem
+  property_count: 21
+  slug: castoredc-study-collection-item
+- name: StudyDataPointFieldResultCollectionOldNaming
+  property_count: 5
+  slug: castoredc-study-data-point-field-result-collection-old-naming
+- name: StudyDataPointFieldResultCollection
+  property_count: 5
+  slug: castoredc-study-data-point-field-result-collection
+- name: StudyMetadata
+  property_count: 9
+  slug: castoredc-study-metadata
+- name: Study
+  property_count: 22
+  slug: castoredc-study
+- name: StudyStatistics
+  property_count: 3
+  slug: castoredc-study-statistics
+- name: StudyUser
+  property_count: 14
+  slug: castoredc-study-user
+- name: SurveyDataPointFieldResultCollectionOldNaming
+  property_count: 5
+  slug: castoredc-survey-data-point-field-result-collection-old-naming
+- name: SurveyDataPointFieldResultCollection
+  property_count: 5
+  slug: castoredc-survey-data-point-field-result-collection
+- name: SurveyForm
+  property_count: 10
+  slug: castoredc-survey-form
+- name: SurveyInstanceFieldResult
+  property_count: 8
+  slug: castoredc-survey-instance-field-result
+- name: SurveyPackageInstance
+  property_count: 29
+  slug: castoredc-survey-package-instance
+- name: SurveyPackage
+  property_count: 26
+  slug: castoredc-survey-package
+- name: Survey
+  property_count: 9
+  slug: castoredc-survey
+- name: SurveyStep
+  property_count: 11
+  slug: castoredc-survey-step
+- name: User
+  property_count: 13
+  slug: castoredc-user
+- name: ValidationHistoryEntry
+  property_count: 7
+  slug: castoredc-validation-history-entry
+- name: Verification
+  property_count: 13
+  slug: castoredc-verification
+- name: Visit
+  property_count: 8
+  slug: castoredc-visit
+jsonld:
+- class_count: 120
+  name: Castoredc Context
+  property_count: 197
+  slug: castoredc-context
 layout: provider
 modified: '2026-07-05'
 name: Castor
 nav: Providers
 network: true
-overview: 'Castor publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 45 APIs, including Metadata API, Beta API, Castor Internal API, and 42 more. Tagged areas include Clinical Trials, Electronic Data Capture, EDC, Clinical Data Management, and Healthcare.
+overview: 'Castor publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 45 APIs, including Beta API, Castor Internal API, Country API, and 42 more. Tagged areas include Clinical Trials, Electronic Data Capture, EDC, Clinical Data Management, and Healthcare.
 
 
-  The Castor catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Castor catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Castor''s developer surface includes authentication, documentation, engineering blog, and 12 more developer resources.'
+  Castor''s developer surface includes pricing, authentication, engineering blog, and 31 more developer resources.'
 plans:
 - name: Castor Plans Pricing
   plan_count: 3
   slug: castoredc-plans-pricing
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 3
   name: Castor Rate Limits
   slug: castoredc-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 103
+  effective_rule_count: 98
   extends:
   - spectral:oas
   name: Castor API Rules
-  rule_count: 62
+  rule_count: 57
   severity_counts:
-    error: 44
+    error: 37
     hint: 0
-    info: 5
-    warn: 13
+    info: 3
+    warn: 17
   slug: castoredc-rules
 scopes:
 - name: Castor Scopes
@@ -441,15 +812,15 @@ scopes:
   slug: castoredc-scopes
   summary_line: 3 scopes · clientCredentials
 score:
-  band: thin
-  composite: 32.8
+  band: developing
+  composite: 47.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.04
+      contribution: 3.48
       facet: regulatory
       mean: 12.1
-      score: 25.7
+      score: 35.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -457,41 +828,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.51
+    base: 44.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.84
+    uncapped: 47.13
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 47.5
+    artifact_dirs: 33
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 14.3
   facets:
-    access_clarity: 6.4
-    contract_governance: 13.6
-    contract_quality: 55.9
-    developer_ergonomics: 22.6
-    discoverability: 73.2
+    access_clarity: 42.6
+    contract_governance: 22.0
+    contract_quality: 71.9
+    developer_ergonomics: 23.8
+    discoverability: 76.8
     operational_transparency: 21.4
   previous_composite: 32.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 78.9
-      total: 57
+      marker_coverage: 100.0
+      total: 45
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 25.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -509,6 +883,18 @@ security:
   name: Castor Vulnerability Disclosure
   slug: castoredc-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 5
+skills:
+- name: castoredc-create-institute
+  slug: castoredc-create-institute
+- name: castoredc-create-site
+  slug: castoredc-create-site
+- name: castoredc-manage-participant-device-token
+  slug: castoredc-manage-participant-device-token
+- name: castoredc-participant-management
+  slug: castoredc-participant-management
+- name: castoredc-record-create-and-retrieve
+  slug: castoredc-record-create-and-retrieve
 slug: castoredc
 tags:
 - Clinical Trials

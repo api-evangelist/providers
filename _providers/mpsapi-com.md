@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-28'
+  score: 34.6
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Provides access to mobile and residential proxy endpoints via REST. Supports reseller and direct developer usage with API key authentication.
@@ -52,7 +54,7 @@ apis:
 - description: 'mpsapi-com API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: mpsapi-com API
   slug: mpsapi-com-api
-artifact_total: 11
+artifact_total: 10
 common:
 - group: operate
   href: https://artifacts.apis.io/mpsapi-com/rate-limits/mpsapi-com-rate-limits.yml
@@ -212,7 +214,7 @@ plans:
 - name: mpsapi-com Plans Pricing
   plan_count: 3
   slug: mpsapi-com-plans-pricing
-random_paper: 0
+random_paper: 6
 rate_limits:
 - limit_count: 1
   name: mpsapi-com Rate Limits
@@ -230,25 +232,20 @@ rules:
     info: 1
     warn: 1
   slug: mpsapi-com-rules
-scopes:
-- name: mpsapi-com Scopes
-  scope_count: 0
-  slug: mpsapi-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 40.1
+  band: thin
+  composite: 38.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
-    base: 38.11
+    base: 37.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.1
+    uncapped: 38.39
   coverage:
     artifact_dirs: 31
     catalog_earned: 68.2
@@ -256,12 +253,12 @@ score:
     catalog_gap: 46.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 55.3
     contract_governance: 22.0
     contract_quality: 19.7
-    developer_ergonomics: 51.7
+    developer_ergonomics: 50.5
     discoverability: 66.7
     operational_transparency: 19.0
   needs_work:
@@ -285,9 +282,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

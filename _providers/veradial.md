@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 6
 apis:
 - description: Remote, read-only Model Context Protocol server (Streamable HTTP) that lets a customer's own AI assistant - Claude, ChatGPT, Codex or any MCP client - read that customer's VeraDial account - calls wit
@@ -55,26 +57,60 @@ apis:
   baseurl_source: declared
   description: The Hooks API from VeraDial — 2 operation(s) for hooks.
   name: VeraDial Hooks API
+  phrasing_intents:
+  - id: post_hooks
+    intent: Subscribe a Zapier webhook to VeraDial events
+    question: How do I get Zapier to receive call screening or voicemail events from VeraDial?
+  - id: delete_hooks_id
+    intent: Unsubscribe a Zapier webhook
+    question: How do I stop Zapier from receiving VeraDial events?
+  phrasing_ops: 2
   slug: veradial-hooks-api
 - baseURL: https://api.veradial.com/mcp
   baseurl_source: declared
   description: The Keys API from VeraDial — 2 operation(s) for keys.
   name: VeraDial Keys API
+  phrasing_intents:
+  - id: get_keys
+    intent: List API keys and their status
+    question: Which API keys have been issued and are currently enabled?
+  - id: post_keys
+    intent: Create an API key
+    question: How do I generate a new API key for a tool like Zapier?
+  - id: delete_keys_id
+    intent: Revoke an API key and deactivate subscriptions
+    question: How do I revoke an API key and deactivate its subscriptions?
+  phrasing_ops: 3
   slug: veradial-keys-api
 - baseURL: https://api.veradial.com/mcp
   baseurl_source: declared
   description: The Lines API from VeraDial — 1 operation(s) for lines.
   name: VeraDial Lines API
+  phrasing_intents:
+  - id: get_lines
+    intent: List hosted lines
+    question: Which hosted lines do I have?
+  phrasing_ops: 1
   slug: veradial-lines-api
 - baseURL: https://api.veradial.com/mcp
   baseurl_source: declared
   description: The Me API from VeraDial — 1 operation(s) for me.
   name: VeraDial Me API
+  phrasing_intents:
+  - id: get_me
+    intent: Check my API key and account details
+    question: Is my API key working and which account does it belong to?
+  phrasing_ops: 1
   slug: veradial-me-api
 - baseURL: https://api.veradial.com/mcp
   baseurl_source: declared
   description: The Samples API from VeraDial — 1 operation(s) for samples.
   name: VeraDial Samples API
+  phrasing_intents:
+  - id: get_samples
+    intent: Get a sample event
+    question: Can I get a synthetic sample event for testing?
+  phrasing_ops: 1
   slug: veradial-samples-api
 artifact_total: 26
 asyncapis:
@@ -286,6 +322,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/veradial-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/veradial/veradial-agent-skill
 created: '2026-09-23'
 description: VeraDial is an AI receptionist and business phone app for small businesses in the United States and Canada, built by Graham Thomson in Toronto. It gives a business a dedicated US or Canadian number with Vera, an AI receptionist that answers calls and texts 24/7, screens callers, takes messages, books appointments and places outbound AI calls. Developers and agents reach an account three ways - a read-only remote MCP server at api.veradial.com/mcp secured with OAuth 2.1, a Zapier REST Hooks integration API authenticated with vdk_ API keys, and signed HMAC event webhooks for Make, n8n or your own service.
 finops:
@@ -339,7 +379,7 @@ overview: 'VeraDial is listed with 6 APIs on the [APIs.io](https://apis.io/) net
   The VeraDial catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  VeraDial''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 37 more developer resources.'
+  VeraDial''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 38 more developer resources.'
 plans:
 - name: VeraDial Plans Pricing
   plan_count: 4
@@ -347,7 +387,7 @@ plans:
 - name: VeraDial Price Estimates
   plan_count: 0
   slug: veradial-price-estimates
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 2
   name: VeraDial Rate Limits
@@ -372,7 +412,7 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: strong
-  composite: 56.6
+  composite: 56.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -387,9 +427,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.84
+    base: 55.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.57
+    uncapped: 56.27
   coverage:
     artifact_dirs: 40
     catalog_earned: 88.8
@@ -397,12 +437,12 @@ score:
     catalog_gap: 26.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 80.9
     contract_governance: 35.6
     contract_quality: 34.6
-    developer_ergonomics: 64.3
+    developer_ergonomics: 62.8
     discoverability: 80.0
     operational_transparency: 45.2
   previous_composite: 56.6
@@ -421,8 +461,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 30.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

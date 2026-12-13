@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: half
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.8
-  scored_at: '2026-11-28'
+  score: 18.5
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 3
 common:
@@ -162,6 +164,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/bluerock-security-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/bluerock-io/my-workspace
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/bluerock-io/claude-plugins
 created: '2026-07-17'
 description: BlueRock Security is a runtime security, observability, and governance platform for AI agents and Model Context Protocol (MCP) servers. Its BRACE (BlueRock Agent Control Environment) provides deep observability and context-powered guardrails across the full agentic action path — from model decision through agent actions, tool calls, and MCP server interactions — with a Trust Context Engine and an MCP Trust Registry for verifying MCP server ownership and capabilities. BlueRock ships a lightweight open-source Python runtime sensor (Apache 2.0) that captures MCP tool calls, session lifecycle, module imports, subprocess execution, and network calls as structured NDJSON with zero code changes, plus a self-hostable runtime daemon, sandbox isolation, policy engine, dashboard, and agent-framework integrations for LangChain and CrewAI. Backed by Wing Venture Capital.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bluerock-security.png
@@ -177,11 +187,11 @@ network: true
 overview: 'Bluerock Security is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, AI Agents, Agent Security, and MCP.
 
 
-  Bluerock Security''s developer surface includes documentation, getting-started guide, pricing, signup flow, support, engineering blog, CLI, and 19 more developer resources.'
-random_paper: 20
+  Bluerock Security''s developer surface includes documentation, getting-started guide, pricing, signup flow, support, engineering blog, CLI, and 21 more developer resources.'
+random_paper: 24
 score:
   band: thin
-  composite: 30.3
+  composite: 31.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -190,9 +200,9 @@ score:
       mean: 15.1
       score: 19.6
       weight: 0.15
-    base: 29.62
+    base: 31.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.3
+    uncapped: 31.78
   coverage:
     artifact_dirs: 18
     catalog_earned: 27.0
@@ -200,12 +210,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.5
   facets:
     access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 52.4
+    developer_ergonomics: 59.8
     discoverability: 58.3
     operational_transparency: 23.8
   previous_composite: 30.3
@@ -217,8 +227,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

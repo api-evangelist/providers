@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: open
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.3
-  scored_at: '2026-11-28'
+  score: 44.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -270,7 +272,7 @@ plans:
 - name: 한국주식데이터 (aikstockdata) Plans Pricing
   plan_count: 1
   slug: aikstockdata-plans-pricing
-random_paper: 19
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: 한국주식데이터 (aikstockdata) Rate Limits
@@ -290,7 +292,7 @@ rules:
   slug: aikstockdata-rules
 score:
   band: developing
-  composite: 50.0
+  composite: 51.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -299,9 +301,9 @@ score:
       mean: 13.3
       score: 18.6
       weight: 0.15
-    base: 49.23
+    base: 50.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.03
+    uncapped: 51.27
   coverage:
     artifact_dirs: 37
     catalog_earned: 53.2
@@ -309,12 +311,12 @@ score:
     catalog_gap: 61.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 57.3
-    developer_ergonomics: 58.9
+    contract_quality: 63.3
+    developer_ergonomics: 57.6
     discoverability: 78.3
     operational_transparency: 28.6
   jurisdiction:
@@ -324,14 +326,14 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 50.0
+  previous_composite: 51.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 1
     mcp: first-party
     skills: derived
@@ -341,8 +343,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Agent-facing commerce surface for the Everlane storefront, hosted on Shopify: a Model Context Protocol (MCP) server for catalog search, cart, product details, and store-policy lookup, plus a Universal'
@@ -150,7 +152,7 @@ overview: 'everlane is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   everlane''s developer surface includes support, signup flow, authentication, and 15 more developer resources.'
-random_paper: 18
+random_paper: 10
 scopes:
 - name: everlane Scopes
   scope_count: 4
@@ -167,9 +169,9 @@ score:
       mean: 15.1
       score: 23.5
       weight: 0.15
-    base: 19.98
+    base: 19.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.24
+    uncapped: 21.16
   coverage:
     artifact_dirs: 16
     catalog_earned: 37.0
@@ -182,7 +184,7 @@ score:
     access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 75.0
     operational_transparency: 4.8
   jurisdiction:
@@ -201,8 +203,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

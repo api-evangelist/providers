@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-28'
+  score: 34.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -116,8 +118,13 @@ apis:
   description: The Telemetry API from getlulu-dev — 1 operation(s) for telemetry.
   name: getlulu-dev Telemetry API
   slug: getlulu-dev-telemetry-api
-artifact_total: 28
+artifact_total: 27
 common:
+- group: other
+  href: https://artifacts.apis.io/getlulu-dev/capabilities/getlulu-dev-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/getlulu-dev-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/getlulu-dev/agentic-access/getlulu-dev-agentic-access.yml
   title: ''
@@ -302,8 +309,8 @@ overview: 'getlulu-dev publishes 1 API contract, indexed on the [APIs.io](https:
   The getlulu-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  getlulu-dev''s developer surface includes authentication, documentation, engineering blog, pricing, getting-started guide, and 25 more developer resources.'
-random_paper: 16
+  getlulu-dev''s developer surface includes authentication, documentation, engineering blog, pricing, getting-started guide, and 26 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -317,21 +324,16 @@ rules:
     info: 1
     warn: 2
   slug: getlulu-dev-rules
-scopes:
-- name: getlulu-dev Scopes
-  scope_count: 0
-  slug: getlulu-dev-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 50.3
+  composite: 41.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.51
+      contribution: 0.6
       facet: regulatory
       mean: 15.1
-      score: 31.8
+      score: 19.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -339,24 +341,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.52
+    base: 41.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.32
+    uncapped: 41.73
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 59.2
     catalog_earned_first_party: 0.0
     catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -8.6
   facets:
-    access_clarity: 48.9
+    access_clarity: 36.2
     contract_governance: 35.6
     contract_quality: 53.4
-    developer_ergonomics: 58.8
+    developer_ergonomics: 41.2
     discoverability: 75.0
-    operational_transparency: 14.3
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -379,10 +381,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 19.1
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 0.0

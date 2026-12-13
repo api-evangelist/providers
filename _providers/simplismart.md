@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-28'
+  score: 26.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -57,36 +59,92 @@ apis:
   baseurl_source: declared
   description: Large Language Model chat completion services
   name: Simplismart Chat Completion API
+  phrasing_intents:
+  - id: createChatCompletion70B
+    intent: Get a chat completion with Llama 70B
+    question: How do I get a chat completion from the Llama 70B model?
+  phrasing_ops: 1
   slug: simplismart-chat-completion-api
 - baseURL: https://training-suite.simplismart.ai
   baseurl_source: contract
   description: Flux model training endpoints
   name: Simplismart Flux Training API
+  phrasing_intents:
+  - id: startFluxTrainingJob
+    intent: Start a Flux training job
+    question: How do I train a new Flux model on my dataset?
+  - id: listFluxTrainingJobs
+    intent: List Flux training jobs
+    question: Which Flux training jobs have I started?
+  - id: getFluxTrainingJob
+    intent: Get a Flux training job
+    question: What configuration was used for a specific Flux training job?
+  - id: getFluxTrainingMetrics
+    intent: Get metrics for a Flux training job
+    question: How is my Flux training job performing?
+  phrasing_ops: 4
   slug: simplismart-flux-training-api
 - baseURL: https://training-suite.simplismart.ai
   baseurl_source: contract
   description: The Llm API from Simplismart — 1 operation(s) for llm.
   name: Simplismart Llm API
+  phrasing_intents:
+  - id: listTrainingJobs
+    intent: List training jobs
+    question: Which training jobs has my organization run?
+  phrasing_ops: 1
   slug: simplismart-llm-api
 - baseURL: https://http.llm.proxy.prod.s9t.link
   baseurl_source: contract
   description: Performance and usage metrics for LLM requests
   name: Simplismart Metrics API
+  phrasing_intents:
+  - id: getChatMetrics
+    intent: Get metrics for a chat completion request
+    question: How many tokens did my chat completion request use?
+  phrasing_ops: 1
   slug: simplismart-metrics-api
 - baseURL: https://http.flux.proxy.prod.s9t.link
   baseurl_source: contract
   description: The Model API from Simplismart — 1 operation(s) for model.
   name: Simplismart Model API
+  phrasing_intents:
+  - id: generateImage
+    intent: Generate images with the Flux model
+    question: How do I generate an image from a text prompt with the Flux model?
+  phrasing_ops: 1
   slug: simplismart-model-api
 - baseURL: https://http.whisper.proxy.prod.s9t.link
   baseurl_source: contract
   description: The Speech to Text API from Simplismart — 2 operation(s) for speech to text.
   name: Simplismart Speech to Text API
+  phrasing_intents:
+  - id: transcribeAudioV2
+    intent: Transcribe or translate audio with Whisper Large V2
+    question: How do I transcribe a long audio file into text with Whisper Large V2?
+  - id: transcribeAudioV3
+    intent: Transcribe or translate audio with Whisper Large V3
+    question: How do I transcribe audio with detailed word timestamps and speaker diarization using Whisper Large V3?
+  phrasing_ops: 2
   slug: simplismart-speech-to-text-api
 - baseURL: https://training-suite.app.simplismart.ai
   baseurl_source: contract
   description: LLM/VLM model training endpoints
   name: Simplismart Training API
+  phrasing_intents:
+  - id: createTrainingJob
+    intent: Start training a large language or vision model
+    question: How do I kick off a new LLM or VLM training job?
+  - id: listTrainingJobs
+    intent: List LLM and VLM training jobs
+    question: Which LLM and VLM training jobs exist for my organization?
+  - id: getTrainingJob
+    intent: Get details of one training job
+    question: What model, dataset and infrastructure did a specific training job use?
+  - id: getTrainingMetrics
+    intent: Get training metrics for a model job
+    question: What accuracy and loss did my training job achieve?
+  phrasing_ops: 4
   slug: simplismart-training-api
 artifact_total: 25
 collections:
@@ -315,7 +373,7 @@ plans:
 - name: Simplismart Plans Pricing
   plan_count: 24
   slug: simplismart-plans-pricing
-random_paper: 9
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -346,9 +404,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.67
+    base: 60.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.55
+    uncapped: 60.63
   coverage:
     artifact_dirs: 38
     catalog_earned: 59.5
@@ -361,7 +419,7 @@ score:
     access_clarity: 100.0
     contract_governance: 18.2
     contract_quality: 58.2
-    developer_ergonomics: 80.4
+    developer_ergonomics: 80.8
     discoverability: 78.6
     operational_transparency: 0.0
   needs_work:
@@ -393,8 +451,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

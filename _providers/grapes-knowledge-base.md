@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 0
@@ -118,6 +120,11 @@ collections:
   name: Grapes Knowledge Base API
   slug: open-grapes-knowledge-base
 common:
+- group: other
+  href: https://artifacts.apis.io/grapes-knowledge-base/capabilities/grapes-knowledge-base-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/grapes-knowledge-base-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/grapes-knowledge-base/plans/grapes-knowledge-base-plans-pricing.yml
   title: ''
@@ -219,12 +226,12 @@ overview: 'Grapes Knowledge Base publishes 1 API contract, indexed on the [APIs.
   The Grapes Knowledge Base catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Grapes Knowledge Base''s developer surface includes authentication, documentation, engineering blog, and 12 more developer resources.'
+  Grapes Knowledge Base''s developer surface includes authentication, documentation, engineering blog, and 13 more developer resources.'
 plans:
 - name: Grapes Knowledge Base Plans Pricing
   plan_count: 3
   slug: grapes-knowledge-base-plans-pricing
-random_paper: 23
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: Grapes Knowledge Base Rate Limits
@@ -258,11 +265,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 27.67
+    base: 27.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.21
+    uncapped: 27.16
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 49.3
     catalog_earned_first_party: 0.0
     catalog_gap: 65.8
@@ -272,26 +279,26 @@ score:
   facets:
     access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 50.3
-    developer_ergonomics: 23.8
+    contract_quality: 50.5
+    developer_ergonomics: 23.3
     discoverability: 57.1
     operational_transparency: 16.7
   previous_composite: 27.2
   provenance:
     agentic_access: derived
     contracts:
-      callable: 20.0
+      callable: 0.0
       derived: 0
-      marker_coverage: 80.0
-      total: 20
+      marker_coverage: 100.0
+      total: 16
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

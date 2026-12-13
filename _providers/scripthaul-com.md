@@ -17,45 +17,112 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: verified
     markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
+    openapi_examples: partial
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    pagination_ratio: paginated
     protected_resource_metadata: verified
-    rate_limit_signal: documented
+    rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.5
-  scored_at: '2026-11-28'
+  score: 63.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Find YouTube videos, deliver captions, search indexed source-language passages, and monitor uploads. Free tier, no account required.
   name: ScriptHaul API
   slug: scripthaul-api
-artifact_total: 7
+- baseURL: https://api.scripthaul.com
+  baseurl_source: declared
+  description: The Account API from scripthaul-com, for account.
+  name: scripthaul-com Account API
+  slug: scripthaul-com-account-api
+- baseURL: https://api.scripthaul.com
+  baseurl_source: declared
+  description: The Authentication API from scripthaul-com, for authentication.
+  name: scripthaul-com Authentication API
+  slug: scripthaul-com-authentication-api
+- baseURL: https://api.scripthaul.com
+  baseurl_source: declared
+  description: The Billing API from scripthaul-com, for billing.
+  name: scripthaul-com Billing API
+  slug: scripthaul-com-billing-api
+- baseURL: https://api.scripthaul.com
+  baseurl_source: declared
+  description: The Bulk jobs API from scripthaul-com, for bulk jobs.
+  name: scripthaul-com Bulk jobs API
+  slug: scripthaul-com-bulk-jobs-api
+- baseURL: https://api.scripthaul.com
+  baseurl_source: declared
+  description: The Discovery API from scripthaul-com, for discovery.
+  name: scripthaul-com Discovery API
+  slug: scripthaul-com-discovery-api
+- baseURL: https://api.scripthaul.com
+  baseurl_source: declared
+  description: The Keys API from scripthaul-com, for keys.
+  name: scripthaul-com Keys API
+  slug: scripthaul-com-keys-api
+- baseURL: https://api.scripthaul.com
+  baseurl_source: declared
+  description: The Library API from scripthaul-com, for library.
+  name: scripthaul-com Library API
+  slug: scripthaul-com-library-api
+- baseURL: https://api.scripthaul.com
+  baseurl_source: declared
+  description: The Monitors API from scripthaul-com, for monitors.
+  name: scripthaul-com Monitors API
+  slug: scripthaul-com-monitors-api
+- baseURL: https://api.scripthaul.com
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The Status API from scripthaul-com, for status.
+  name: scripthaul-com Status API
+  slug: scripthaul-com-status-api
+- baseURL: https://api.scripthaul.com
+  baseurl_source: declared
+  description: The Transcripts API from scripthaul-com, for transcripts.
+  name: scripthaul-com Transcripts API
+  slug: scripthaul-com-transcripts-api
+- baseURL: https://api.scripthaul.com
+  baseurl_source: declared
+  description: The Videos API from scripthaul-com, for videos.
+  name: scripthaul-com Videos API
+  slug: scripthaul-com-videos-api
+- baseURL: https://api.scripthaul.com
+  baseurl_source: declared
+  description: The Webhooks API from scripthaul-com, for webhooks.
+  name: scripthaul-com Webhooks API
+  slug: scripthaul-com-webhooks-api
+artifact_total: 19
 common:
+- group: other
+  href: https://artifacts.apis.io/scripthaul-com/capabilities/scripthaul-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/scripthaul-com-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/scripthaul-com/plans/scripthaul-com-plans-pricing.yml
   title: ''
@@ -152,6 +219,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/scripthaul-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://api.scripthaul.com/.well-known/agent-skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -172,15 +243,15 @@ modified: '2026-10-30'
 name: scripthaul-com
 nav: Providers
 network: true
-overview: 'scripthaul-com publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: ScriptHaul API. Tagged areas include Company, YouTube, Transcripts, Free, and Bulk.
+overview: 'scripthaul-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including ScriptHaul API, Account API, Authentication API, and 10 more. Tagged areas include Company, YouTube, Transcripts, Free, and Bulk.
 
 
-  scripthaul-com''s developer surface includes documentation, API reference, pricing, changelog, and 17 more developer resources.'
+  scripthaul-com''s developer surface includes documentation, API reference, pricing, changelog, and 19 more developer resources.'
 plans:
 - name: scripthaul-com Plans Pricing
   plan_count: 6
   slug: scripthaul-com-plans-pricing
-random_paper: 21
+random_paper: 23
 rate_limits:
 - limit_count: 5
   name: scripthaul-com Rate Limits
@@ -192,7 +263,7 @@ scopes:
   summary_line: 1 scope
 score:
   band: developing
-  composite: 42.1
+  composite: 48.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -207,22 +278,22 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 38.57
+    base: 44.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.08
+    uncapped: 48.11
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 59.0
     catalog_earned_first_party: 24.0
     catalog_gap: 56.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.0
   facets:
     access_clarity: 66.0
     contract_governance: 4.5
-    contract_quality: 38.4
-    developer_ergonomics: 16.7
+    contract_quality: 57.8
+    developer_ergonomics: 22.6
     discoverability: 81.7
     operational_transparency: 28.6
   needs_work:
@@ -247,9 +318,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 22.2

@@ -4,7 +4,7 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Open access
+  label: Freemium (free trial) · Open access
   onboarding: open
   pricing: freemium
   public: true
@@ -12,16 +12,17 @@ access_model:
   - plans
   - authentication
   - security
-  trial: false
+  trial: true
   try_now: true
 agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 57.9
-  scored_at: '2026-11-28'
+  score: 55.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 65
   human_in_the_loop: 6
@@ -148,6 +150,11 @@ apis:
   slug: logbrew-volume-api
 artifact_total: 95
 common:
+- group: other
+  href: https://artifacts.apis.io/logbrew/capabilities/logbrew-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/logbrew-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/logbrew/agentic-access/logbrew-agentic-access.yml
   title: ''
@@ -335,6 +342,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/logbrew-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/logbrewco/observability
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://logbrew.co/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.logbrew.co/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.logbrew.co/.well-known/skills/index.json
 created: '2026-11-02'
 description: LogBrew provides agent‑first observability, offering error tracking, performance monitoring, crash reporting, log aggregation, tracing, and product analytics in a single platform. Developers can integrate via native SDKs or direct API calls, with a generous free tier and paid plans for teams. The service includes real‑time dashboards, alerting, and deep insights to help diagnose production issues quickly and improve product reliability.
 finops:
@@ -561,12 +584,12 @@ overview: 'LogBrew publishes 1 API contract, indexed on the [APIs.io](https://ap
   The LogBrew catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  LogBrew''s developer surface includes CLI, changelog, documentation, API reference, getting-started guide, support, pricing, and 33 more developer resources.'
+  LogBrew''s developer surface includes CLI, changelog, documentation, API reference, getting-started guide, support, pricing, and 38 more developer resources.'
 plans:
 - name: LogBrew Plans Pricing
   plan_count: 4
   slug: logbrew-plans-pricing
-random_paper: 0
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 112
@@ -582,7 +605,7 @@ rules:
   slug: logbrew-rules
 score:
   band: strong
-  composite: 65.8
+  composite: 66.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -597,25 +620,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.24
+    base: 64.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.83
+    uncapped: 65.99
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 42
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.2
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
     contract_quality: 80.7
-    developer_ergonomics: 63.6
+    developer_ergonomics: 64.4
     discoverability: 83.9
     operational_transparency: 28.6
-  previous_composite: 64.6
+  previous_composite: 65.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -632,12 +655,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/logbrew/logbrew-2026-12-08T225201.png
 security:
 - kind: authentication
   name: LogBrew Authentication

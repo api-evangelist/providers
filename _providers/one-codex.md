@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-28'
+  score: 33.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 64
   human_in_the_loop: 3
@@ -463,6 +465,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/one-codex-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/onecodex/onecodex-skill
 created: '2026-07-17'
 description: One Codex is a microbial genomics data platform for fast, reproducible microbiome sequencing and analysis. Its cloud platform pairs the "world's largest microbial reference database" with automated shotgun and amplicon pipelines, sample management, and collaboration for academic institutions, biotech companies, and clinical laboratories. Beyond the web application, One Codex exposes a RESTful JSON API (self-described with JSON Schema) covering samples, analyses, classifications, panels, alignments, MLST, functional profiles, jobs/workflows, projects, metadata, tags, documents, sequencing batches, events, and webhooks — plus an official `onecodex` Python client and CLI. The company also offers a Genome Library and end-to-end microbiome sequencing services. One Codex is a portfolio company of DCVC.
 finops:
@@ -485,12 +491,12 @@ overview: 'One Codex publishes 1 API contract, indexed on the [APIs.io](https://
   The One Codex catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  One Codex''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, pricing, authentication, and 34 more developer resources.'
+  One Codex''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, pricing, authentication, and 35 more developer resources.'
 plans:
 - name: One Codex Plans Pricing
   plan_count: 0
   slug: one-codex-plans-pricing
-random_paper: 14
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -506,7 +512,7 @@ rules:
   slug: one-codex-rules
 score:
   band: strong
-  composite: 60.9
+  composite: 61.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -521,22 +527,22 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 56.46
+    base: 56.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.93
+    uncapped: 61.07
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 57.4
     contract_governance: 31.8
     contract_quality: 62.0
-    developer_ergonomics: 68.5
+    developer_ergonomics: 69.2
     discoverability: 73.2
     operational_transparency: 35.7
   previous_composite: 60.9
@@ -560,8 +566,8 @@ score:
     regime: Health
     regime_id: health
     score: 28.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

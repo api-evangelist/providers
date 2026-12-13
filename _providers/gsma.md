@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-11-28'
+  score: 41.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 77
   human_in_the_loop: 1
@@ -167,6 +169,9 @@ apis:
   description: Provides information on Unconditional Call Forwarding settings for the provided phone number (PhoneNumber)
   name: GSMA Unconditional Call Forwarding information retrieval API
   slug: gsma-unconditional-call-forwarding-information-retrieval-api
+- description: The GSMA Operator Platform Group East/Westbound Interface (OPG.04) defines the Federation Management Service, the operator-to-operator API an Operator Platform exposes to partner operators to establis
+  name: GSMA Operator Platform East/Westbound Interface (Federation Management) API
+  slug: opg-ewbi-federation-management-api
 - description: Scam Signal API allows businesses to protect their customers from impersonation scams, particularly Authorized Pushed Payment (APP) fraud.
   name: GSMA Camara Project Scam Signal API
   slug: scam-signal-api
@@ -255,7 +260,7 @@ apis:
   description: The Discovery API from GSMA — 3 operation(s) for discovery.
   name: GSMA Discovery API
   slug: gsma-discovery-api
-artifact_total: 148
+artifact_total: 149
 asyncapis:
 - description: ''
   name: Gsma Webhooks
@@ -586,14 +591,6 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://developer.mobilemoneyapi.io/
-coverage:
-  checked: '2026-11-17'
-  detail: API host returned no OpenAPI/AsyncAPI/GraphQL spec and only HTML pages were available
-  evidence:
-  - status: error
-    url: https://api.gsma.com/openapi.json
-  reason: no-machine-readable-spec
-  state: unreadable
 created: '2026-07-25'
 description: 'The GSMA (GSM Association) is the London-headquartered global trade body for the mobile industry, representing roughly 750 mobile network operators and around 400 companies in the wider mobile ecosystem, and the organiser of MWC Barcelona. In telecom''s API value chain the GSMA is not a network operator and not an aggregator; it is the standards and commitment layer. Its GSMA Open Gateway initiative is the memorandum of understanding under which 69 operator groups, representing 78% of global mobile connections, commit to exposing a common set of network APIs, while the API specifications themselves are authored in the Linux Foundation''s CAMARA project. The GSMA''s API posture is unusually open for a standards body: its Open Gateway developer portal at open-gateway.gsma.com publishes 17 CAMARA OpenAPI 3.0.3 documents in full, without login, alongside a live public deployment map covering 607 launched API instances across 80 operators and 65 countries, and it runs a separate,
   fully open Mobile Money API developer portal with a downloadable OpenAPI 3.0.0 specification, SDKs, and use-case guides. The gates are real but narrow: the API sandbox requires a GitHub sign-in, the anti-fraud Scam Signal API is held in a private GSMA repository rather than in public CAMARA, and the commercial GSMA Services products (Device Check, IMEI Database, PathFinder, Disposable Number Check) are membership and contract gated with no public documentation. The GSMA runs no production network API endpoints of its own — every Open Gateway API is served by an operator or a channel partner such as Infobip, IPification, TMT iD, XConnect, or Singtel.'
@@ -834,25 +831,25 @@ modified: '2026-10-06'
 name: GSMA
 nav: Providers
 network: true
-overview: 'GSMA publishes 37 API contracts, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Accounts API, Authorisation Codes API, Bills API, and 38 more. Tagged areas include Telecommunications, United Kingdom, Standards, Trade Association, and Network APIs.
+overview: 'GSMA publishes 37 API contracts, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Accounts API, Authorisation Codes API, Bills API, and 39 more. Tagged areas include Telecommunications, United Kingdom, Standards, Trade Association, and Network APIs.
 
 
   The GSMA catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
   GSMA''s developer surface includes authentication, documentation, sandbox, YouTube channel, changelog, API reference, getting-started guide, and 54 more developer resources.'
-random_paper: 8
+random_paper: 4
 rules:
 - authorship: generated
-  effective_rule_count: 108
+  effective_rule_count: 102
   extends:
   - spectral:oas
   name: GSMA API Rules
-  rule_count: 67
+  rule_count: 61
   severity_counts:
-    error: 41
+    error: 34
     hint: 0
-    info: 4
+    info: 5
     warn: 22
   slug: gsma-rules
 scopes:
@@ -862,14 +859,14 @@ scopes:
   summary_line: 30 scopes
 score:
   band: strong
-  composite: 60.0
+  composite: 61.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.19
+      contribution: 4.7
       facet: regulatory
       mean: 20.4
-      score: 48.3
+      score: 51.7
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -877,9 +874,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 53.74
+    base: 55.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.0
+    uncapped: 61.87
   coverage:
     artifact_dirs: 42
     catalog_earned: 65.8
@@ -887,12 +884,12 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.9
   facets:
-    access_clarity: 19.1
+    access_clarity: 27.7
     contract_governance: 22.0
     contract_quality: 74.4
-    developer_ergonomics: 78.0
+    developer_ergonomics: 76.2
     discoverability: 75.0
     operational_transparency: 42.9
   jurisdiction:
@@ -919,9 +916,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 48.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 51.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

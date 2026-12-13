@@ -37,6 +37,11 @@ apis:
   slug: capitalgainstaxhq-com-mcp-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/capitalgainstaxhq-com/capabilities/capitalgainstaxhq-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/capitalgainstaxhq-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/capitalgainstaxhq-com/agentic-access/capitalgainstaxhq-com-agentic-access.yml
   title: ''
@@ -166,8 +171,8 @@ overview: 'Capital Gains Tax HQ publishes 1 API contract, indexed on the [APIs.i
   The Capital Gains Tax HQ catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Capital Gains Tax HQ''s developer surface includes authentication and 22 more developer resources.'
-random_paper: 20
+  Capital Gains Tax HQ''s developer surface includes authentication and 23 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -181,6 +186,7 @@ rules:
     info: 4
     warn: 6
   slug: capitalgainstaxhq-com-rules
+screenshot: https://apis.io/screenshots/capitalgainstaxhq-com/capitalgainstaxhq-com-2026-12-08T195339.png
 security:
 - kind: authentication
   name: Capital Gains Tax HQ Authentication

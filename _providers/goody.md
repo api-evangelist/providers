@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 62.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -61,81 +63,197 @@ apis:
   baseurl_source: declared
   description: The Brands API from Goody — 1 operation(s) for brands.
   name: Goody Brands API
+  phrasing_intents:
+  - id: getV1Brands
+    intent: List active brands
+    question: Which brands are active in a given country?
+  phrasing_ops: 1
   slug: goody-brands-api
 - baseURL: https://api.ongoody.com
   baseurl_source: declared
   description: The Cards API from Goody — 1 operation(s) for cards.
   name: Goody Cards API
+  phrasing_intents:
+  - id: getV1Cards
+    intent: List cards
+    question: What cards are available to me?
+  phrasing_ops: 1
   slug: goody-cards-api
 - baseURL: https://api.ongoody.com
   baseurl_source: declared
   description: The Collections API from Goody — 2 operation(s) for collections.
   name: Goody Collections API
+  phrasing_intents:
+  - id: getV1Collections
+    intent: List collections
+    question: Which collections exist in my workspace?
+  - id: getV1CollectionsById
+    intent: Get a collection
+    question: How do I look up one collection by ID?
+  phrasing_ops: 2
   slug: goody-collections-api
 - baseURL: https://api.ongoody.com
   baseurl_source: declared
   description: The Commerce User Payment Methods API from Goody — 1 operation(s) for commerce user payment methods.
   name: Goody Commerce User Payment Methods API
+  phrasing_intents:
+  - id: postV1CommerceUserPaymentMethods
+    intent: Add a card to a user
+    question: How do I let a customer save a card for future payments?
+  phrasing_ops: 1
   slug: goody-commerce-user-payment-methods-api
 - baseURL: https://api.ongoody.com
   baseurl_source: declared
   description: The Me API from Goody — 1 operation(s) for me.
   name: Goody Me API
+  phrasing_intents:
+  - id: getV1Me
+    intent: Get the signed-in user
+    question: Who am I logged in as?
+  phrasing_ops: 1
   slug: goody-me-api
 - baseURL: https://api.ongoody.com
   baseurl_source: declared
   description: The Order Activities API from Goody — 1 operation(s) for order activities.
   name: Goody Order Activities API
+  phrasing_intents:
+  - id: getV1OrderActivities
+    intent: List order activities
+    question: What happened to my orders over a date range?
+  phrasing_ops: 1
   slug: goody-order-activities-api
 - baseURL: https://api.ongoody.com
   baseurl_source: declared
   description: The Order Batches API from Goody — 5 operation(s) for order batches.
   name: Goody Order Batches API
+  phrasing_intents:
+  - id: postV1OrderBatches
+    intent: Create an order batch
+    question: How do I send a batch of gifts to recipients?
+  - id: getV1OrderBatches
+    intent: List order batches
+    question: Which order batches have I created?
+  - id: getV1OrderBatchesByIdOrders
+    intent: List orders in an order batch
+    question: What orders are in a particular order batch?
+  - id: postV1OrderBatchesPrice
+    intent: Price an order batch
+    question: How much would a batch of gifts cost before I send it?
+  - id: getV1OrderBatchesByIdRecipients
+    intent: List recipients of an order batch
+    question: Who are the recipients on an order batch?
+  - id: getV1OrderBatchesById
+    intent: Retrieve an order batch
+    question: What are the details of one order batch?
+  phrasing_ops: 6
   slug: goody-order-batches-api
 - baseURL: https://api.ongoody.com
   baseurl_source: declared
   description: The Orders API from Goody — 4 operation(s) for orders.
   name: Goody Orders API
+  phrasing_intents:
+  - id: postV1OrdersByIdCancel
+    intent: Cancel an order
+    question: How do I cancel a customer's order?
+  - id: getV1Orders
+    intent: List orders
+    question: Which orders have been placed?
+  - id: getV1OrdersById
+    intent: Retrieve an order
+    question: What are the details of one order?
+  - id: postV1OrdersByIdUpdateExpiration
+    intent: Extend an order's expiration
+    question: Can I extend the expiration of an order?
+  phrasing_ops: 4
   slug: goody-orders-api
 - baseURL: https://api.ongoody.com
   baseurl_source: declared
   description: The Payment Methods API from Goody — 1 operation(s) for payment methods.
   name: Goody Payment Methods API
+  phrasing_intents:
+  - id: getV1PaymentMethods
+    intent: List saved payment methods
+    question: Which cards and bank accounts have I saved for payments?
+  phrasing_ops: 1
   slug: goody-payment-methods-api
 - baseURL: https://api.ongoody.com
   baseurl_source: declared
   description: The Products API from Goody — 2 operation(s) for products.
   name: Goody Products API
+  phrasing_intents:
+  - id: getV1Products
+    intent: List active products
+    question: What products are available to sell in my country?
+  - id: getV1ProductsById
+    intent: Get a product
+    question: How do I look up one product's details?
+  phrasing_ops: 2
   slug: goody-products-api
 - baseURL: https://api.ongoody.com
   baseurl_source: declared
   description: The Webhooks API from Goody — 2 operation(s) for webhooks.
   name: Goody Webhooks API
+  phrasing_intents:
+  - id: postV1Webhooks
+    intent: Create a webhook endpoint
+    question: How do I get notified when a customer pays by adding a webhook?
+  - id: deleteV1WebhooksById
+    intent: Delete a webhook endpoint
+    question: How do I stop a webhook from receiving events?
+  phrasing_ops: 2
   slug: goody-webhooks-api
 - baseURL: https://api.ongoody.com
   baseurl_source: declared
   description: The Workspaces API from Goody — 1 operation(s) for workspaces.
   name: Goody Workspaces API
+  phrasing_intents:
+  - id: getV1Workspaces
+    intent: List all workspaces
+    question: Which workspaces exist in my account?
+  phrasing_ops: 1
   slug: goody-workspaces-api
 - baseURL: https://api.ongoody.com
   baseurl_source: declared
   description: The Categories API from Goody — 1 operation(s) for categories.
   name: Goody Categories API
+  phrasing_intents:
+  - id: getV1Categories
+    intent: List categories in the storefront
+    question: What categories are available in the Goody storefront?
+  phrasing_ops: 1
   slug: goody-categories-api
 - baseURL: https://api.ongoody.com
   baseurl_source: declared
   description: The Gift Templates API from Goody — 2 operation(s) for gift templates.
   name: Goody Gift Templates API
+  phrasing_intents:
+  - id: getV1GiftTemplates
+    intent: List gift templates
+    question: What gift templates are available to send?
+  - id: getV1GiftTemplatesById
+    intent: Retrieve a gift template
+    question: How do I fetch one gift template by ID?
+  phrasing_ops: 2
   slug: goody-gift-templates-api
 - baseURL: https://api.ongoody.com
   baseurl_source: declared
   description: The Gifts of Choice API from Goody — 1 operation(s) for gifts of choice.
   name: Goody Gifts of Choice API
+  phrasing_intents:
+  - id: getV1GiftsOfChoice
+    intent: List Gifts of Choice
+    question: Which Gifts of Choice are available?
+  phrasing_ops: 1
   slug: goody-gifts-of-choice-api
 - baseURL: https://api.ongoody.com
   baseurl_source: declared
   description: The Shipping Countries API from Goody — 1 operation(s) for shipping countries.
   name: Goody Shipping Countries API
+  phrasing_intents:
+  - id: getV1ShippingCountries
+    intent: List countries Goody ships to
+    question: Which countries does Goody ship to?
+  phrasing_ops: 1
   slug: goody-shipping-countries-api
 artifact_total: 53
 asyncapis:
@@ -264,6 +382,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/goody-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/ongoody/goody-skills
 - group: company
   title: ''
   type: Website
@@ -436,7 +558,7 @@ overview: 'Goody publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Goody catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Goody''s developer surface includes pricing, documentation, API reference, getting-started guide, engineering blog, support, signup flow, and 35 more developer resources.'
+  Goody''s developer surface includes pricing, documentation, API reference, getting-started guide, engineering blog, support, signup flow, and 36 more developer resources.'
 plans:
 - name: Goody Plans Pricing
   plan_count: 3
@@ -444,7 +566,7 @@ plans:
 - name: Goody Price Estimates
   plan_count: 0
   slug: goody-price-estimates
-random_paper: 0
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -465,14 +587,14 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: strong
-  composite: 62.7
+  composite: 61.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.63
+      contribution: 0.96
       facet: regulatory
       mean: 19.5
-      score: 30.4
+      score: 25.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -480,9 +602,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.79
+    base: 60.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.72
+    uncapped: 61.02
   coverage:
     artifact_dirs: 40
     catalog_earned: 56.5
@@ -490,12 +612,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
-    access_clarity: 97.9
+    access_clarity: 91.5
     contract_governance: 31.8
-    contract_quality: 56.1
-    developer_ergonomics: 67.3
+    contract_quality: 58.4
+    developer_ergonomics: 65.7
     discoverability: 75.0
     operational_transparency: 26.2
   previous_composite: 62.7
@@ -505,8 +627,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 55.2
-      total: 29
+      marker_coverage: 100.0
+      total: 16
     mcp: first-party
     skills: derived
   regulatory:
@@ -514,9 +636,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 25.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

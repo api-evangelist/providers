@@ -38,11 +38,10 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -210,11 +209,11 @@ common:
 - group: docs
   title: ''
   type: JSONSchema
-  url: https://raw.githubusercontent.com/api-evangelist/marinetraffic/refs/heads/main/json-schema/marinetraffic-vessel-schema.json
+  url: https://artifacts.apis.io/marinetraffic/json-schema/marinetraffic-vessel-schema.json
 - group: design
   title: ''
   type: JSONLDContext
-  url: https://raw.githubusercontent.com/api-evangelist/marinetraffic/refs/heads/main/json-ld/marinetraffic-context.jsonld
+  url: https://artifacts.apis.io/marinetraffic/json-ld/marinetraffic-context.jsonld
 - group: other
   href: https://artifacts.apis.io/marine-traffic/capabilities/marine-traffic-capability-edges.yml
   title: ''
@@ -436,7 +435,7 @@ modified: '2026-09-16'
 name: MarineTraffic
 nav: Providers
 network: true
-overview: 'MarineTraffic publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including AIS API, Balances API, Fleets API, and 11 more. Tagged areas include AIS, Maritime, Vessel Tracking, Shipping, and Ports.
+overview: 'MarineTraffic publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including AIS API, Balances API, Fleets API, and 11 more. Tagged areas include AIS, Maritime, Vessel Tracking, Shipping, and Ports.
 
 
   The MarineTraffic catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -447,7 +446,7 @@ plans:
 - name: MarineTraffic Plans Pricing
   plan_count: 2
   slug: marine-traffic-plans-pricing
-random_paper: 12
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: MarineTraffic Rate Limits
@@ -478,7 +477,7 @@ rules:
   slug: marine-traffic-rules
 score:
   band: developing
-  composite: 42.2
+  composite: 40.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -493,11 +492,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.96
+    base: 41.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.19
+    uncapped: 40.77
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 22
     catalog_earned: 63.0
     catalog_earned_first_party: 0.0
     catalog_gap: 52.0
@@ -507,11 +506,11 @@ score:
   facets:
     access_clarity: 29.8
     contract_governance: 27.3
-    contract_quality: 67.4
+    contract_quality: 61.7
     developer_ergonomics: 50.0
     discoverability: 62.5
     operational_transparency: 4.8
-  previous_composite: 42.2
+  previous_composite: 40.8
   provenance:
     agentic_access: derived
     contracts:
@@ -525,8 +524,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

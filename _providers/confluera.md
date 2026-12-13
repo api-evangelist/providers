@@ -19,7 +19,7 @@ name: Confluera
 nav: Providers
 network: true
 overview: Confluera is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cybersecurity, Security, Threat Detection, and Detection and Response.
-random_paper: 23
+random_paper: 7
 slug: confluera
 tags:
 - Company

@@ -1,12 +1,9 @@
 ---
 access_model:
   confidence: high
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
-  pricing: freemium
+  label: Paid
+  onboarding: unknown
+  pricing: paid
   public: false
   source:
   - plans
@@ -15,15 +12,16 @@ access_model:
   - security
   - sandbox
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 70.7
-  scored_at: '2026-11-28'
+  score: 73.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 88
   human_in_the_loop: 7
@@ -223,12 +222,40 @@ apis:
   description: The X402 API from CommsHarbor — 1 operation(s) for x402.
   name: CommsHarbor X402 API
   slug: commsharbor-x402-api
-artifact_total: 76
+- baseURL: https://commsharbor.com
+  baseurl_source: declared
+  description: The Aws API from CommsHarbor, for aws.
+  name: CommsHarbor Aws API
+  slug: commsharbor-aws-api
+- baseURL: https://commsharbor.com
+  baseurl_source: declared
+  description: The Invitations API from CommsHarbor, for invitations.
+  name: CommsHarbor Invitations API
+  slug: commsharbor-invitations-api
+- baseURL: https://commsharbor.com
+  baseurl_source: declared
+  description: The Messages API from CommsHarbor, for messages.
+  name: CommsHarbor Messages API
+  slug: commsharbor-messages-api
+- baseURL: https://commsharbor.com
+  baseurl_source: declared
+  description: The Preferences API from CommsHarbor, for preferences.
+  name: CommsHarbor Preferences API
+  slug: commsharbor-preferences-api
+artifact_total: 80
 asyncapis:
 - description: ''
   name: Commsharbor Webhooks
   slug: commsharbor-webhooks
 common:
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://commsharbor.com/status
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://commsharbor.com/faq#h-como
 - group: agent
   href: https://artifacts.apis.io/commsharbor/agentic-access/commsharbor-agentic-access.yml
   title: ''
@@ -406,6 +433,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/commsharbor-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://commsharbor.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://commsharbor.com/.well-known/skills/index.json
 created: '2026-09-05'
 description: Transactional email and permission-based marketing infrastructure with tenant isolation, deliverability tracking, CRM, and multi-tenant governance. Self-describes as an agent-first HTTP API with a hosted MCP server.
 finops:
@@ -522,18 +557,18 @@ modified: '2026-09-05'
 name: CommsHarbor
 nav: Providers
 network: true
-overview: 'CommsHarbor publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Apis.json API, Auth API, Billing API, and 28 more. Tagged areas include Email, Transactional Email, Email Marketing, Communications, and Messaging.
+overview: 'CommsHarbor publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Apis.json API, Auth API, Billing API, and 32 more. Tagged areas include Email, Transactional Email, Email Marketing, Communications, and Messaging.
 
 
   The CommsHarbor catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  CommsHarbor''s developer surface includes API reference, pricing, authentication, and 34 more developer resources.'
+  CommsHarbor''s developer surface includes getting-started guide, API reference, pricing, authentication, and 37 more developer resources.'
 plans:
 - name: CommsHarbor Plans Pricing
   plan_count: 4
   slug: commsharbor-plans-pricing
-random_paper: 11
+random_paper: 5
 rate_limits:
 - limit_count: 3
   name: CommsHarbor Rate Limits
@@ -553,7 +588,7 @@ rules:
   slug: commsharbor-rules
 score:
   band: strong
-  composite: 60.9
+  composite: 66.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -568,9 +603,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.36
+    base: 65.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.89
+    uncapped: 66.17
   coverage:
     artifact_dirs: 40
     catalog_earned: 89.8
@@ -578,29 +613,29 @@ score:
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
     access_clarity: 78.7
     contract_governance: 22.0
-    contract_quality: 70.4
-    developer_ergonomics: 47.0
+    contract_quality: 75.6
+    developer_ergonomics: 57.6
     discoverability: 81.7
-    operational_transparency: 52.4
+    operational_transparency: 66.7
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 60.9
+  previous_composite: 65.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 4.7
-      total: 85
+      marker_coverage: 100.0
+      total: 35
     mcp: first-party
     skills: derived
   regulatory:
@@ -609,8 +644,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

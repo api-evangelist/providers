@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-11-28'
+  score: 38.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 89
   human_in_the_loop: 1
@@ -54,7 +56,7 @@ agentic_access:
   operation_count: 205
   slug: helicone-agentic-access
   summary_line: 205 operations · 89 acting · 1 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
@@ -219,7 +221,7 @@ apis:
   description: The Wrapped API from Helicone — 2 operation(s) for wrapped.
   name: Helicone Wrapped API
   slug: helicone-wrapped-api
-artifact_total: 657
+artifact_total: 778
 collections:
 - collection_type: postman
   name: helicone-api Agent API
@@ -423,6 +425,91 @@ collections:
   name: helicone-api
   slug: open-helicone
 common:
+- group: design
+  href: https://artifacts.apis.io/helicone/rules/helicone-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/helicone-rules.yml
+- group: design
+  href: https://artifacts.apis.io/helicone/rules/helicone-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/helicone-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/helicone/json-ld/helicone-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/helicone-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/helicone/vocabulary/helicone-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/helicone-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/helicone/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/helicone/data-model/helicone-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/helicone-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/helicone/conformance/helicone-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/helicone-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/helicone/overlays/helicone-models-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/helicone-models-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/helicone/llms/helicone-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/helicone-llms.txt
+- group: other
+  href: https://artifacts.apis.io/helicone/a2a/helicone-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/helicone-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/helicone/mcp/helicone-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/helicone-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/helicone/well-known/helicone-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/helicone-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/helicone/hosts/helicone-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/helicone-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/helicone/integrations/helicone-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/helicone-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/helicone/vendors/helicone-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/helicone-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/helicone/packages/helicone-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/helicone-packages.yml
+- group: build
+  href: https://artifacts.apis.io/helicone/packages/helicone-packages.yml
+  title: ''
+  type: Packages
+  url: packages/helicone-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/helicone/finops/helicone-finops.yml
   title: ''
@@ -576,7 +663,7 @@ common:
   type: DataLicense
   url: data-license/helicone-data-license.yml
 created: '2026-01-02'
-description: Helicone is an open-source LLM observability platform and AI gateway that helps developers monitor, evaluate, and experiment with their AI applications. The worlds fastest-growing AI companies rely on Helicone to route, debug, and analyze their applications.
+description: Helicone provides a comprehensive AI gateway and observability platform that enables developers to monitor, debug, route, and experiment with large language model (LLM) applications. By offering real‑time request tracing, latency metrics, cost analysis, and customizable prompts, Helicone helps teams ensure reliability, performance, and compliance of their AI services. The platform supports both SaaS and self‑hosted deployments, integrates with major LLM providers, and includes features such as prompt versioning, user‑level metrics, and automated alerting, making it a central hub for managing production AI workloads.
 examples:
 - key_count: 6
   name: Helicone Getcostsovertime Example
@@ -605,10 +692,16 @@ image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/helicone.p
 json_schemas:
 - name: AddVaultKeyParams
   property_count: 3
+  slug: helicone-add-vault-key-params
+- name: AddVaultKeyParams
+  property_count: 3
   slug: helicone-addvaultkeyparams
 - name: AuthorName
   property_count: 0
   slug: helicone-authorname
+- name: AutoTopoffSettings
+  property_count: 6
+  slug: helicone-auto-topoff-settings
 - name: AutoTopoffSettings
   property_count: 6
   slug: helicone-autotopoffsettings
@@ -621,6 +714,9 @@ json_schemas:
 - name: BodyMappingType
   property_count: 0
   slug: helicone-bodymappingtype
+- name: BulkDeleteSavedQueriesRequest
+  property_count: 1
+  slug: helicone-bulk-delete-saved-queries-request
 - name: BulkDeleteSavedQueriesRequest
   property_count: 1
   slug: helicone-bulkdeletesavedqueriesrequest
@@ -690,12 +786,24 @@ json_schemas:
 - name: CostOverTime
   property_count: 2
   slug: helicone-costovertime
+- name: CountryMetricsBody
+  property_count: 4
+  slug: helicone-country-metrics-body
 - name: CountryData
   property_count: 2
   slug: helicone-countrydata
 - name: CountryMetricsBody
   property_count: 4
   slug: helicone-countrymetricsbody
+- name: CreateEvaluatorParams
+  property_count: 5
+  slug: helicone-create-evaluator-params
+- name: CreateProviderKeyRequest
+  property_count: 6
+  slug: helicone-create-provider-key-request
+- name: CreateSavedQueryRequest
+  property_count: 2
+  slug: helicone-create-saved-query-request
 - name: CreateCloudGatewayCheckoutSessionRequest
   property_count: 2
   slug: helicone-createcloudgatewaycheckoutsessionrequest
@@ -731,10 +839,16 @@ json_schemas:
   slug: helicone-customer
 - name: CustomerUsage
   property_count: 6
+  slug: helicone-customer-usage
+- name: CustomerUsage
+  property_count: 6
   slug: helicone-customerusage
 - name: DailyUsageDataPoint
   property_count: 3
   slug: helicone-dailyusagedatapoint
+- name: DataOverTimeRequest
+  property_count: 4
+  slug: helicone-data-over-time-request
 - name: DataEntry
   property_count: 0
   slug: helicone-dataentry
@@ -765,6 +879,9 @@ json_schemas:
 - name: ErrorOverTime
   property_count: 2
   slug: helicone-errorovertime
+- name: EvalQueryParams
+  property_count: 5
+  slug: helicone-eval-query-params
 - name: Eval
   property_count: 7
   slug: helicone-eval
@@ -777,6 +894,9 @@ json_schemas:
 - name: EvalQueryParams
   property_count: 5
   slug: helicone-evalqueryparams
+- name: EvaluatorConfig
+  property_count: 3
+  slug: helicone-evaluator-config
 - name: EvaluatorConfig
   property_count: 3
   slug: helicone-evaluatorconfig
@@ -915,9 +1035,15 @@ json_schemas:
 - name: InputModality
   property_count: 0
   slug: helicone-inputmodality
+- name: IntegrationCreateParams
+  property_count: 3
+  slug: helicone-integration-create-params
 - name: Integration
   property_count: 4
   slug: helicone-integration
+- name: IntegrationUpdateParams
+  property_count: 3
+  slug: helicone-integration-update-params
 - name: IntegrationCreateParams
   property_count: 3
   slug: helicone-integrationcreateparams
@@ -927,6 +1053,9 @@ json_schemas:
 - name: Json
   property_count: 0
   slug: helicone-json
+- name: LastMileConfigForm
+  property_count: 3
+  slug: helicone-last-mile-config-form
 - name: LastMileConfigForm
   property_count: 0
   slug: helicone-lastmileconfigform
@@ -948,9 +1077,18 @@ json_schemas:
 - name: LLMUsage
   property_count: 8
   slug: helicone-llmusage
+- name: MaskedProviderKey
+  property_count: 7
+  slug: helicone-masked-provider-key
 - name: Message
   property_count: 25
   slug: helicone-message
+- name: MetricsFilterBody
+  property_count: 2
+  slug: helicone-metrics-filter-body
+- name: MetricsOverTimeBody
+  property_count: 4
+  slug: helicone-metrics-over-time-body
 - name: MetricsData
   property_count: 12
   slug: helicone-metricsdata
@@ -966,6 +1104,9 @@ json_schemas:
 - name: ModalityPricing
   property_count: 3
   slug: helicone-modalitypricing
+- name: ModelMetricsBody
+  property_count: 4
+  slug: helicone-model-metrics-body
 - name: Model
   property_count: 10
   slug: helicone-model
@@ -996,6 +1137,9 @@ json_schemas:
 - name: ModelRegistryResponse
   property_count: 3
   slug: helicone-modelregistryresponse
+- name: ModelsToCompare
+  property_count: 3
+  slug: helicone-models-to-compare
 - name: ModelSpend
   property_count: 11
   slug: helicone-modelspend
@@ -1007,7 +1151,13 @@ json_schemas:
   slug: helicone-mostexpensiverequest
 - name: MutateParams
   property_count: 2
+  slug: helicone-mutate-params
+- name: MutateParams
+  property_count: 2
   slug: helicone-mutateparams
+- name: NewHeliconeDatasetParams
+  property_count: 3
+  slug: helicone-new-helicone-dataset-params
 - name: NewDatasetParams
   property_count: 4
   slug: helicone-newdatasetparams
@@ -1022,10 +1172,16 @@ json_schemas:
   slug: helicone-oaimodel
 - name: OAIModelsResponse
   property_count: 2
+  slug: helicone-oaimodels-response
+- name: OAIModelsResponse
+  property_count: 2
   slug: helicone-oaimodelsresponse
 - name: OnlineEvaluatorByEvaluatorId
   property_count: 2
   slug: helicone-onlineevaluatorbyevaluatorid
+- name: OpenAIChatRequest
+  property_count: 31
+  slug: helicone-open-aichat-request
 - name: OpenAIChatRequest
   property_count: 31
   slug: helicone-openaichatrequest
@@ -1125,6 +1281,9 @@ json_schemas:
 - name: Partial_UserViewToOperators_
   property_count: 10
   slug: helicone-partial-userviewtooperators
+- name: PaymentMethod
+  property_count: 5
+  slug: helicone-payment-method
 - name: PaymentIntentRecord
   property_count: 7
   slug: helicone-paymentintentrecord
@@ -1158,6 +1317,21 @@ json_schemas:
 - name: PluginId
   property_count: 0
   slug: helicone-pluginid
+- name: PromptCreateSubversionParams
+  property_count: 5
+  slug: helicone-prompt-create-subversion-params
+- name: PromptEditSubversionTemplateParams
+  property_count: 2
+  slug: helicone-prompt-edit-subversion-template-params
+- name: PromptQueryParams
+  property_count: 1
+  slug: helicone-prompt-query-params
+- name: PromptVersionsQueryParams
+  property_count: 2
+  slug: helicone-prompt-versions-query-params
+- name: PromptVersiosQueryParamsCompiled
+  property_count: 3
+  slug: helicone-prompt-versios-query-params-compiled
 - name: Prompt2025
   property_count: 4
   slug: helicone-prompt2025
@@ -1191,6 +1365,9 @@ json_schemas:
 - name: PromptResult
   property_count: 11
   slug: helicone-promptresult
+- name: PromptsQueryParams
+  property_count: 1
+  slug: helicone-prompts-query-params
 - name: PromptsFilterBranch
   property_count: 3
   slug: helicone-promptsfilterbranch
@@ -1230,6 +1407,12 @@ json_schemas:
 - name: Property
   property_count: 1
   slug: helicone-property
+- name: ProviderKeyRow
+  property_count: 8
+  slug: helicone-provider-key-row
+- name: ProviderQueryParams
+  property_count: 4
+  slug: helicone-provider-query-params
 - name: Provider
   property_count: 0
   slug: helicone-provider
@@ -1257,6 +1440,9 @@ json_schemas:
 - name: PurchasedCredits
   property_count: 4
   slug: helicone-purchasedcredits
+- name: QuantilesBody
+  property_count: 5
+  slug: helicone-quantiles-body
 - name: Quantiles
   property_count: 5
   slug: helicone-quantiles
@@ -1293,6 +1479,12 @@ json_schemas:
 - name: Record_string.unknown_
   property_count: 0
   slug: helicone-record-stringunknown
+- name: RequestCountBody
+  property_count: 2
+  slug: helicone-request-count-body
+- name: RequestQueryParams
+  property_count: 8
+  slug: helicone-request-query-params
 - name: RequestClickhouseFilterBranch
   property_count: 3
   slug: helicone-requestclickhousefilterbranch
@@ -1329,9 +1521,18 @@ json_schemas:
 - name: Result__api_key_hash-string--api_key_name-string--created_at-string--governance-boolean--id-number--key_permissions-string--organization_id-string--soft_delete-boolean--temp_key-boolean--updated_at-string--user_id-string_-Array.string_
   property_count: 0
   slug: helicone-result-api-key-hash-string-api-key-name-string-created-at-st
+- name: Result__api_key_hash-string--api_key_name-string--created_at-string--governance-boolean--id-number--key_permissions-string--organization_id-string--soft_delete-boolean--temp_key-boolean--updated_at-string--user_id-string_-Array.string_
+  property_count: 0
+  slug: helicone-result-api-key-hash-string-api-key-name-string-created-at-string-governance-boolean-id-number-key-permissions-string-organization-id-string-soft-delete-boolean-temp-key-boolean-updated-at-string-user-id-string-array-string
+- name: Result__apiKey-string_.string_
+  property_count: 0
+  slug: helicone-result-api-key-string-string
 - name: Result__apiKey-string_.string_
   property_count: 0
   slug: helicone-result-apikey-string-string
+- name: Result_Array_HqlSavedQuery_.string_
+  property_count: 0
+  slug: helicone-result-array-hql-saved-query-string
 - name: Result_Array_HqlSavedQuery_.string_
   property_count: 0
   slug: helicone-result-array-hqlsavedquery-string
@@ -1346,13 +1547,25 @@ json_schemas:
   slug: helicone-result-arraystring
 - name: Result_boolean.string_
   property_count: 0
+  slug: helicone-result-boolean-string
+- name: Result_boolean.string_
+  property_count: 0
   slug: helicone-result-booleanstring
+- name: Result_ChatCompletion-or-_content-string--reasoning-string--calls-any_.string_
+  property_count: 0
+  slug: helicone-result-chat-completion-or-content-string-reasoning-string-calls-any-string
 - name: Result_ChatCompletion-or-_content-string--reasoning-string--calls-any_.string_
   property_count: 0
   slug: helicone-result-chatcompletion-or-content-string-reasoning-string-cal
 - name: Result_ClickHouseTableSchema-Array.string_
   property_count: 0
+  slug: helicone-result-click-house-table-schema-array-string
+- name: Result_ClickHouseTableSchema-Array.string_
+  property_count: 0
   slug: helicone-result-clickhousetableschema-arraystring
+- name: Result__cost-number--created_at_trunc-string_-Array.string_
+  property_count: 0
+  slug: helicone-result-cost-number-created-at-trunc-string-array-string
 - name: Result__cost-number--created_at_trunc-string_-Array.string_
   property_count: 0
   slug: helicone-result-cost-number-created-at-trunc-string-arraystring
@@ -1362,12 +1575,18 @@ json_schemas:
 - name: Result__count-number--prompt_tokens-number--completion_tokens-number--user_id-string--cost-number_-Array.string_
   property_count: 0
   slug: helicone-result-count-number-prompt-tokens-number-completion-tokens-n
+- name: Result__count-number--prompt_tokens-number--completion_tokens-number--user_id-string--cost-number_-Array.string_
+  property_count: 0
+  slug: helicone-result-count-number-prompt-tokens-number-completion-tokens-number-user-id-string-cost-number-array-string
 - name: Result_CountryData-Array.string_
   property_count: 0
   slug: helicone-result-countrydata-arraystring
 - name: Result_CreatePromptResponse.string_
   property_count: 0
   slug: helicone-result-createpromptresponsestring
+- name: Result_CreditBalanceResponse.string_
+  property_count: 0
+  slug: helicone-result-credit-balance-response-string
 - name: Result_CreditBalanceResponse.string_
   property_count: 0
   slug: helicone-result-creditbalanceresponsestring
@@ -1379,13 +1598,28 @@ json_schemas:
   slug: helicone-result-datasetresult-arraystring
 - name: Result_DecryptedProviderKey-Array.string_
   property_count: 0
+  slug: helicone-result-decrypted-provider-key-array-string
+- name: Result_DecryptedProviderKey.string_
+  property_count: 0
+  slug: helicone-result-decrypted-provider-key-string
+- name: Result_DecryptedProviderKey-Array.string_
+  property_count: 0
   slug: helicone-result-decryptedproviderkey-arraystring
 - name: Result_DecryptedProviderKey.string_
   property_count: 0
   slug: helicone-result-decryptedproviderkeystring
+- name: ResultError_string_
+  property_count: 2
+  slug: helicone-result-error-string
+- name: ResultError_unknown_
+  property_count: 2
+  slug: helicone-result-error-unknown
 - name: Result_ErrorOverTime-Array.string_
   property_count: 0
   slug: helicone-result-errorovertime-arraystring
+- name: Result_Eval-Array.string_
+  property_count: 0
+  slug: helicone-result-eval-array-string
 - name: Result_Eval-Array.string_
   property_count: 0
   slug: helicone-result-eval-arraystring
@@ -1433,10 +1667,25 @@ json_schemas:
   slug: helicone-result-extendedexperimentdatastring
 - name: Result__hasData-boolean_.string_
   property_count: 0
+  slug: helicone-result-has-data-boolean-string
+- name: Result__hasData-boolean_.string_
+  property_count: 0
   slug: helicone-result-hasdata-boolean-string
 - name: Result__hasPrompts-boolean_.string_
   property_count: 0
   slug: helicone-result-hasprompts-boolean-string
+- name: Result_HeliconeDatasetRow-Array.string_
+  property_count: 0
+  slug: helicone-result-helicone-dataset-row-array-string
+- name: Result_HeliconeRequest-Array.string_
+  property_count: 0
+  slug: helicone-result-helicone-request-array-string
+- name: Result_HeliconeRequestAsset.string_
+  property_count: 0
+  slug: helicone-result-helicone-request-asset-string
+- name: Result_HeliconeRequest.string_
+  property_count: 0
+  slug: helicone-result-helicone-request-string
 - name: Result_HeliconeDataset-Array.string_
   property_count: 0
   slug: helicone-result-heliconedataset-arraystring
@@ -1454,6 +1703,12 @@ json_schemas:
   slug: helicone-result-heliconerequeststring
 - name: Result_HqlSavedQuery-Array.string_
   property_count: 0
+  slug: helicone-result-hql-saved-query-array-string
+- name: Result_HqlSavedQuery-or-null.string_
+  property_count: 0
+  slug: helicone-result-hql-saved-query-or-null-string
+- name: Result_HqlSavedQuery-Array.string_
+  property_count: 0
   slug: helicone-result-hqlsavedquery-arraystring
 - name: Result_HqlSavedQuery-or-null.string_
   property_count: 0
@@ -1467,9 +1722,15 @@ json_schemas:
 - name: Result__id-string--created_at-string--destination-string--version-string--config-string--hmac_key-string_-Array.string_
   property_count: 0
   slug: helicone-result-id-string-created-at-string-destination-string-versio
+- name: Result__id-string--created_at-string--destination-string--version-string--config-string--hmac_key-string_-Array.string_
+  property_count: 0
+  slug: helicone-result-id-string-created-at-string-destination-string-version-string-config-string-hmac-key-string-array-string
 - name: Result__id-string--created_at-string--num_hypotheses-number--dataset-string--meta-Record_string.any__-Array.string_
   property_count: 0
   slug: helicone-result-id-string-created-at-string-num-hypotheses-number-dat
+- name: Result__id-string--providerName-string_.string_
+  property_count: 0
+  slug: helicone-result-id-string-provider-name-string-string
 - name: Result__id-string--providerName-string_.string_
   property_count: 0
   slug: helicone-result-id-string-providername-string-string
@@ -1478,10 +1739,19 @@ json_schemas:
   slug: helicone-result-id-string-string
 - name: Result_InAppThread.string_
   property_count: 0
+  slug: helicone-result-in-app-thread-string
+- name: Result_InAppThread.string_
+  property_count: 0
   slug: helicone-result-inappthreadstring
 - name: Result__inputs-Record_string.any_--prompt_id-string--version_id-string--environment-string-or-null_-or-null.string_
   property_count: 0
+  slug: helicone-result-inputs-record-string-any-prompt-id-string-version-id-string-environment-string-or-null-or-null-string
+- name: Result__inputs-Record_string.any_--prompt_id-string--version_id-string--environment-string-or-null_-or-null.string_
+  property_count: 0
   slug: helicone-result-inputs-record-stringany-prompt-id-string-version-id-s
+- name: Result_Integration.string_
+  property_count: 0
+  slug: helicone-result-integration-string
 - name: Result_Integration.string_
   property_count: 0
   slug: helicone-result-integrationstring
@@ -1493,7 +1763,13 @@ json_schemas:
   slug: helicone-result-metadata-record-stringany-string
 - name: Result_Model-Array.string_
   property_count: 0
+  slug: helicone-result-model-array-string
+- name: Result_Model-Array.string_
+  property_count: 0
   slug: helicone-result-model-arraystring
+- name: Result_ModelRegistryResponse.string_
+  property_count: 0
+  slug: helicone-result-model-registry-response-string
 - name: Result_ModelMetric-Array.string_
   property_count: 0
   slug: helicone-result-modelmetric-arraystring
@@ -1502,7 +1778,13 @@ json_schemas:
   slug: helicone-result-modelregistryresponsestring
 - name: Result_null.string_
   property_count: 0
+  slug: helicone-result-null-string
+- name: Result_null.string_
+  property_count: 0
   slug: helicone-result-nullstring
+- name: Result_number.string_
+  property_count: 0
+  slug: helicone-result-number-string
 - name: Result_number.string_
   property_count: 0
   slug: helicone-result-numberstring
@@ -1511,16 +1793,37 @@ json_schemas:
   slug: helicone-result-onlineevaluatorbyevaluatorid-arraystring
 - name: Result_OrgDiscount-Array.string_
   property_count: 0
+  slug: helicone-result-org-discount-array-string
+- name: Result_OrgDiscount-Array.string_
+  property_count: 0
   slug: helicone-result-orgdiscount-arraystring
 - name: Result__output-string--traces-string-Array--statusCode_63_-number_.string_
   property_count: 0
   slug: helicone-result-output-string-traces-string-array-statuscode-63-numbe
 - name: Result_PaginatedPurchasedCredits.string_
   property_count: 0
+  slug: helicone-result-paginated-purchased-credits-string
+- name: Result_PaginatedPurchasedCredits.string_
+  property_count: 0
   slug: helicone-result-paginatedpurchasedcreditsstring
+- name: Result_PromptCreateResponse.string_
+  property_count: 0
+  slug: helicone-result-prompt-create-response-string
+- name: Result_PromptVersionCounts.string_
+  property_count: 0
+  slug: helicone-result-prompt-version-counts-string
 - name: Result_Prompt2025-Array.string_
   property_count: 0
   slug: helicone-result-prompt2025-arraystring
+- name: Result_Prompt2025Version_91_prompt_body_93_.string_
+  property_count: 0
+  slug: helicone-result-prompt2025-version-91-prompt-body-93-string
+- name: Result_Prompt2025Version-Array.string_
+  property_count: 0
+  slug: helicone-result-prompt2025-version-array-string
+- name: Result_Prompt2025Version.string_
+  property_count: 0
+  slug: helicone-result-prompt2025-version-string
 - name: Result_Prompt2025Input.string_
   property_count: 0
   slug: helicone-result-prompt2025inputstring
@@ -1569,6 +1872,18 @@ json_schemas:
 - name: Result__property-string--total_cost-number--request_count-number--created_at_trunc-string_-Array.string_
   property_count: 0
   slug: helicone-result-property-string-total-cost-number-request-count-numbe
+- name: Result__property-string--total_cost-number--request_count-number--created_at_trunc-string_-Array.string_
+  property_count: 0
+  slug: helicone-result-property-string-total-cost-number-request-count-number-created-at-trunc-string-array-string
+- name: Result_ProviderMetric-Array.string_
+  property_count: 0
+  slug: helicone-result-provider-metric-array-string
+- name: Result_ProviderMetrics-Array.string_
+  property_count: 0
+  slug: helicone-result-provider-metrics-array-string
+- name: Result_ProviderMetrics.string_
+  property_count: 0
+  slug: helicone-result-provider-metrics-string
 - name: Result_ProviderMetric-Array.string_
   property_count: 0
   slug: helicone-result-providermetric-arraystring
@@ -1580,6 +1895,9 @@ json_schemas:
   slug: helicone-result-providermetricsstring
 - name: Result_PTBInvoice-Array.string_
   property_count: 0
+  slug: helicone-result-ptbinvoice-array-string
+- name: Result_PTBInvoice-Array.string_
+  property_count: 0
   slug: helicone-result-ptbinvoice-arraystring
 - name: Result_Quantiles-Array.string_
   property_count: 0
@@ -1589,6 +1907,9 @@ json_schemas:
   slug: helicone-result-record-stringscorev2-string
 - name: Result__request_count-HistogramRow-Array--user_cost-HistogramRow-Array_.string_
   property_count: 0
+  slug: helicone-result-request-count-histogram-row-array-user-cost-histogram-row-array-string
+- name: Result__request_count-HistogramRow-Array--user_cost-HistogramRow-Array_.string_
+  property_count: 0
   slug: helicone-result-request-count-histogramrow-array-user-cost-histogramr
 - name: Result_RequestsOverTime-Array.string_
   property_count: 0
@@ -1596,18 +1917,36 @@ json_schemas:
 - name: Result__runsCount-number--scores-Record_string.Score__.string_
   property_count: 0
   slug: helicone-result-runscount-number-scores-record-stringscore-string
+- name: Result_ScoreDistribution-Array.string_
+  property_count: 0
+  slug: helicone-result-score-distribution-array-string
 - name: Result__score_key-string--score_sum-number--created_at_trunc-string_-Array.string_
   property_count: 0
   slug: helicone-result-score-key-string-score-sum-number-created-at-trunc-st
+- name: Result__score_key-string--score_sum-number--created_at_trunc-string_-Array.string_
+  property_count: 0
+  slug: helicone-result-score-key-string-score-sum-number-created-at-trunc-string-array-string
 - name: Result__score-number--input-string--output-string--ground_truth_63_-string_.string_
   property_count: 0
   slug: helicone-result-score-number-input-string-output-string-ground-truth-
+- name: Result__score-number--input-string--output-string--ground_truth_63_-string_.string_
+  property_count: 0
+  slug: helicone-result-score-number-input-string-output-string-ground-truth-63-string-string
 - name: Result_ScoreDistribution-Array.string_
   property_count: 0
   slug: helicone-result-scoredistribution-arraystring
 - name: Result_ScoreV2-or-null.string_
   property_count: 0
   slug: helicone-result-scorev2-or-nullstring
+- name: Result_SessionNameResult-Array.string_
+  property_count: 0
+  slug: helicone-result-session-name-result-array-string
+- name: Result_SessionResult-Array.string_
+  property_count: 0
+  slug: helicone-result-session-result-array-string
+- name: Result__sessionUUID-string_.string_
+  property_count: 0
+  slug: helicone-result-session-uuid-string-string
 - name: Result_SessionMetrics.string_
   property_count: 0
   slug: helicone-result-sessionmetricsstring
@@ -1619,10 +1958,19 @@ json_schemas:
   slug: helicone-result-sessionresult-arraystring
 - name: Result_SessionsAggregateMetrics.string_
   property_count: 0
+  slug: helicone-result-sessions-aggregate-metrics-string
+- name: Result_SessionsAggregateMetrics.string_
+  property_count: 0
   slug: helicone-result-sessionsaggregatemetricsstring
 - name: Result_SpendBreakdownResponse.string_
   property_count: 0
+  slug: helicone-result-spend-breakdown-response-string
+- name: Result_SpendBreakdownResponse.string_
+  property_count: 0
   slug: helicone-result-spendbreakdownresponsestring
+- name: Result_string-Array.string_
+  property_count: 0
+  slug: helicone-result-string-array-string
 - name: Result_string-Array.string_
   property_count: 0
   slug: helicone-result-string-arraystring
@@ -1631,16 +1979,34 @@ json_schemas:
   slug: helicone-result-string-or-nullstring
 - name: Result_string.string_
   property_count: 0
+  slug: helicone-result-string-string
+- name: Result_string.string_
+  property_count: 0
   slug: helicone-result-stringstring
+- name: ResultSuccess_any_
+  property_count: 2
+  slug: helicone-result-success-any
 - name: Result__success-boolean--message-string_.string_
   property_count: 0
   slug: helicone-result-success-boolean-message-string-string
 - name: Result__success-boolean_.string_
   property_count: 0
   slug: helicone-result-success-boolean-string
+- name: ResultSuccess_string_
+  property_count: 2
+  slug: helicone-result-success-string
+- name: ResultSuccess_unknown-Array_
+  property_count: 2
+  slug: helicone-result-success-unknown-array
+- name: ResultSuccess_unknown_
+  property_count: 2
+  slug: helicone-result-success-unknown
 - name: Result__tableId-string--experimentId-string_.string_
   property_count: 0
   slug: helicone-result-tableid-string-experimentid-string-string
+- name: Result_ThreadSummary-Array.string_
+  property_count: 0
+  slug: helicone-result-thread-summary-array-string
 - name: Result_ThreadSummary-Array.string_
   property_count: 0
   slug: helicone-result-threadsummary-arraystring
@@ -1658,10 +2024,16 @@ json_schemas:
   slug: helicone-result-tokensperrequeststring
 - name: Result__totalSpend-number_.string_
   property_count: 0
+  slug: helicone-result-total-spend-number-string
+- name: Result__totalSpend-number_.string_
+  property_count: 0
   slug: helicone-result-totalspend-number-string
 - name: Result__unsafe-boolean_.string_
   property_count: 0
   slug: helicone-result-unsafe-boolean-string
+- name: Result__users-UserMetricsResult-Array--count-number--hasUsers-boolean_.string_
+  property_count: 0
+  slug: helicone-result-users-user-metrics-result-array-count-number-has-users-boolean-string
 - name: Result__users-UserMetricsResult-Array--count-number--hasUsers-boolean_.string_
   property_count: 0
   slug: helicone-result-users-usermetricsresult-array-count-number-hasusers-b
@@ -1677,6 +2049,9 @@ json_schemas:
 - name: Result_void.string_
   property_count: 0
   slug: helicone-result-voidstring
+- name: Result_WrappedStats.string_
+  property_count: 0
+  slug: helicone-result-wrapped-stats-string
 - name: Result_WrappedStats.string_
   property_count: 0
   slug: helicone-result-wrappedstatsstring
@@ -2049,6 +2424,9 @@ json_schemas:
 - name: ResultSuccess_WrappedStats_
   property_count: 2
   slug: helicone-resultsuccess-wrappedstats
+- name: ScoreRequest
+  property_count: 1
+  slug: helicone-score-request
 - name: Score
   property_count: 2
   slug: helicone-score
@@ -2066,10 +2444,25 @@ json_schemas:
   slug: helicone-scorev2
 - name: SendTestRequestRequest
   property_count: 1
+  slug: helicone-send-test-request-request
+- name: SendTestRequestResponse
+  property_count: 4
+  slug: helicone-send-test-request-response
+- name: SendTestRequestRequest
+  property_count: 1
   slug: helicone-sendtestrequestrequest
 - name: SendTestRequestResponse
   property_count: 4
   slug: helicone-sendtestrequestresponse
+- name: SessionMetricsQueryParams
+  property_count: 6
+  slug: helicone-session-metrics-query-params
+- name: SessionNameQueryParams
+  property_count: 6
+  slug: helicone-session-name-query-params
+- name: SessionQueryParams
+  property_count: 7
+  slug: helicone-session-query-params
 - name: SessionFilterBranch
   property_count: 3
   slug: helicone-sessionfilterbranch
@@ -2123,7 +2516,16 @@ json_schemas:
   slug: helicone-standardparameter
 - name: StripePaymentIntentsResponse
   property_count: 4
+  slug: helicone-stripe-payment-intents-response
+- name: StripePaymentIntentsResponse
+  property_count: 4
   slug: helicone-stripepaymentintentsresponse
+- name: TestInput
+  property_count: 4
+  slug: helicone-test-input
+- name: TestStripeMeterEventRequest
+  property_count: 2
+  slug: helicone-test-stripe-meter-event-request
 - name: TestInput
   property_count: 4
   slug: helicone-testinput
@@ -2136,6 +2538,9 @@ json_schemas:
 - name: ThreatsOverTime
   property_count: 2
   slug: helicone-threatsovertime
+- name: TimeFilterRequest
+  property_count: 1
+  slug: helicone-time-filter-request
 - name: TimeFilterMs
   property_count: 2
   slug: helicone-timefilterms
@@ -2171,6 +2576,9 @@ json_schemas:
   slug: helicone-tool
 - name: TypedAsyncLogModel
   property_count: 4
+  slug: helicone-typed-async-log-model
+- name: TypedAsyncLogModel
+  property_count: 4
   slug: helicone-typedasynclogmodel
 - name: TypedProviderRequest
   property_count: 3
@@ -2181,6 +2589,15 @@ json_schemas:
 - name: TypedTiming
   property_count: 3
   slug: helicone-typedtiming
+- name: UpdateAutoTopoffSettingsRequest
+  property_count: 4
+  slug: helicone-update-auto-topoff-settings-request
+- name: UpdateEvaluatorParams
+  property_count: 5
+  slug: helicone-update-evaluator-params
+- name: UpdateProviderKeyRequest
+  property_count: 4
+  slug: helicone-update-provider-key-request
 - name: UpdateAutoTopoffSettingsRequest
   property_count: 4
   slug: helicone-updateautotopoffsettingsrequest
@@ -2198,7 +2615,19 @@ json_schemas:
   slug: helicone-upgradetoteambundlerequest
 - name: UsageStatsResponse
   property_count: 4
+  slug: helicone-usage-stats-response
+- name: UsageStatsResponse
+  property_count: 4
   slug: helicone-usagestatsresponse
+- name: UserFilterNode
+  property_count: 0
+  slug: helicone-user-filter-node
+- name: UserMetricsQueryParams
+  property_count: 6
+  slug: helicone-user-metrics-query-params
+- name: UserQueryParams
+  property_count: 2
+  slug: helicone-user-query-params
 - name: UserEndpointConfig
   property_count: 11
   slug: helicone-userendpointconfig
@@ -2220,12 +2649,18 @@ json_schemas:
 - name: UsersOverTime
   property_count: 2
   slug: helicone-usersovertime
+- name: ValidationResult
+  property_count: 2
+  slug: helicone-validation-result
 - name: ValidationError
   property_count: 2
   slug: helicone-validationerror
 - name: ValidationResult
   property_count: 2
   slug: helicone-validationresult
+- name: WebhookData
+  property_count: 3
+  slug: helicone-webhook-data
 - name: WebhookData
   property_count: 3
   slug: helicone-webhookdata
@@ -2236,6 +2671,11 @@ json_structures:
 - name: Helicone Structure
   property_count: 0
   slug: helicone-structure
+jsonld:
+- class_count: 120
+  name: Helicone Context
+  property_count: 249
+  slug: helicone-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at docs.helicone.ai over HTTP; 3 tools listed.
@@ -2245,13 +2685,13 @@ modified: '2026-05-19'
 name: Helicone
 nav: Providers
 network: true
-overview: 'Helicone publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Agent API, API Key API, Comparison API, and 29 more. Tagged areas include AI Gateway, AI Monitoring, Gateways, LLM Observability, and LLM Routing.
+overview: 'Helicone publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Agent API, API Key API, Comparison API, and 29 more. Tagged areas include AI Gateway, AI Monitoring, Gateways, LLM Observability, and LLM Routing.
 
 
-  The Helicone catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Helicone catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Helicone''s developer surface includes authentication, documentation, getting-started guide, signup flow, developer portal, pricing, engineering blog, and 28 more developer resources.'
+  Helicone''s developer surface includes authentication, documentation, getting-started guide, signup flow, developer portal, pricing, engineering blog, and 45 more developer resources.'
 plans:
 - name: Helicone Plans Pricing
   plan_count: 4
@@ -2259,7 +2699,7 @@ plans:
 - name: Helicone Price Estimates
   plan_count: 0
   slug: helicone-price-estimates
-random_paper: 7
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: Helicone Rate Limits
@@ -2276,16 +2716,28 @@ rules:
     info: 2
     warn: 3
   slug: helicone-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 96
+  extends:
+  - spectral:oas
+  name: Helicone API Rules
+  rule_count: 55
+  severity_counts:
+    error: 44
+    hint: 0
+    info: 2
+    warn: 9
+  slug: helicone-rules
 score:
   band: strong
-  composite: 56.4
+  composite: 66.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.68
+      contribution: 1.41
       facet: regulatory
       mean: 15.1
-      score: 19.6
+      score: 24.5
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -2293,42 +2745,44 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 54.25
+    base: 63.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.44
+    uncapped: 66.1
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 55.3
+    artifact_dirs: 45
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 59.8
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.7
   facets:
     access_clarity: 83.0
-    contract_governance: 9.8
-    contract_quality: 48.2
-    developer_ergonomics: 58.3
+    contract_governance: 35.6
+    contract_quality: 65.6
+    developer_ergonomics: 65.7
     discoverability: 75.0
     operational_transparency: 40.5
   previous_composite: 56.4
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 48.5
-      total: 66
+      marker_coverage: 100.0
+      total: 32
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 24.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 22.2
@@ -2342,6 +2796,14 @@ security:
   name: Helicone Domain Security
   slug: helicone-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 3
+skills:
+- name: helicone-create-and-test-stripe-integration
+  slug: helicone-create-and-test-stripe-integration
+- name: helicone-get-request-and-feedback
+  slug: helicone-get-request-and-feedback
+- name: helicone-stripe-manage-subscription
+  slug: helicone-stripe-manage-subscription
 slug: helicone
 tags:
 - AI Gateway

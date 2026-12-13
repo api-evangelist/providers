@@ -14,10 +14,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: false
+    cli: na
     consent_identity: deployed
     delegated_identity: false
     dns_aid_index: true
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.4
-  scored_at: '2026-11-28'
+  score: 42.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -64,6 +66,11 @@ apis:
   slug: blbestate-com-mcp-api
 artifact_total: 8
 common:
+- group: other
+  href: https://artifacts.apis.io/blbestate-com/capabilities/blbestate-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/blbestate-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/blbestate-com/agentic-access/blbestate-com-agentic-access.yml
   title: ''
@@ -215,6 +222,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/blbestate-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://blbestate.com/.well-known/agent-skills/index.json
 created: '2026-11-02'
 description: SalesSwipe provides a platform that allows real estate professionals to quickly assess property deals by swiping through listings. Users can view property details, owner contact information, and key metrics, enabling faster decision-making. The service offers free initial access, integrates with various tools, and supports both web and mobile applications, aiming to streamline the deal evaluation process for agents and investors.
 image: https://blbestate.com/og-card.jpg
@@ -233,8 +244,8 @@ overview: 'SalesSwipe publishes 1 API contract, indexed on the [APIs.io](https:/
   The SalesSwipe catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  SalesSwipe''s developer surface includes documentation, API reference, getting-started guide, support, and 28 more developer resources.'
-random_paper: 14
+  SalesSwipe''s developer surface includes documentation, API reference, getting-started guide, support, and 30 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -249,8 +260,8 @@ rules:
     warn: 2
   slug: blbestate-com-rules
 score:
-  band: developing
-  composite: 39.3
+  band: thin
+  composite: 38.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -265,22 +276,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 38.57
+    base: 37.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.27
+    uncapped: 38.15
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.1
   facets:
     access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 45.4
-    developer_ergonomics: 44.6
+    developer_ergonomics: 39.0
     discoverability: 85.0
     operational_transparency: 9.5
   needs_work:
@@ -306,8 +317,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

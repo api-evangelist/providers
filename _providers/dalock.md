@@ -4,6 +4,6 @@ layout: provider
 name: dalock
 nav: Providers
 network: true
-random_paper: 24
+random_paper: 6
 slug: dalock
 ---

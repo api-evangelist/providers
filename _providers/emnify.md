@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
   label: Enterprise
   onboarding: unknown
   pricing: enterprise
@@ -8,40 +8,44 @@ access_model:
   source:
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: true
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 30.6
-  scored_at: '2026-11-28'
+  score: 51.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 102
   human_in_the_loop: 1
@@ -161,7 +165,7 @@ apis:
   name: emnify Workspaces API
   slug: emnify-workspaces-api
 - baseURL: https://cdn.emnify.net
-  baseurl_source: spec
+  baseurl_source: declared
   description: Management of users and their roles
   name: emnify User Management API
   slug: emnify-user-management-api
@@ -217,7 +221,7 @@ arazzos:
 - description: Authenticate, read a SIM, and suspend it only when it is currently Activated.
   name: emnify Suspend SIM When Active
   slug: emnify-suspend-sim-when-active-workflow
-artifact_total: 116
+artifact_total: 128
 collections:
 - collection_type: postman
   name: emnify REST API
@@ -304,6 +308,119 @@ collections:
   name: emnify REST subpackage_applicationTokens subpackage_workspaces API
   slug: open-emnify-subpackage-workspaces-api
 common:
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.emnify.com/privacy-policy
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.emnify.com/blog
+- group: design
+  href: https://artifacts.apis.io/emnify/rules/emnify-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/emnify-rules.yml
+- group: design
+  href: https://artifacts.apis.io/emnify/rules/emnify-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/emnify-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/emnify/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/emnify/data-model/emnify-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/emnify-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/emnify/conventions/emnify-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/emnify-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/emnify/sandbox/emnify-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/emnify-sandbox.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.emnify.com/developers/auth/application-tokens-v2-migration
+- group: design
+  href: https://artifacts.apis.io/emnify/lifecycle/emnify-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/emnify-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/emnify/errors/emnify-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/emnify-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/emnify/conformance/emnify-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/emnify-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/emnify/llms/emnify-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/emnify-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/emnify/mcp/emnify-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/emnify-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/emnify/well-known/emnify-portal-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/emnify-portal-security.txt
+- group: auth
+  href: https://artifacts.apis.io/emnify/well-known/emnify-docs-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/emnify-docs-security.txt
+- group: agent
+  href: https://artifacts.apis.io/emnify/well-known/emnify-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/emnify-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/emnify/hosts/emnify-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/emnify-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/emnify/integrations/emnify-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/emnify-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/emnify/vendors/emnify-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/emnify-vendors.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.emnify.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.emnify.com/product/security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.emnify.com/it/settori/media
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.emnify.com/llms.txt
 - group: company
   title: ''
   type: Website
@@ -433,10 +550,6 @@ common:
   title: ''
   type: GettingStarted
   url: https://docs.emnify.com/quickstart
-- group: start
-  title: ''
-  type: Signup
-  url: https://www.emnify.com/get-started
 - group: commercial
   title: ''
   type: Pricing
@@ -507,28 +620,8 @@ common:
   url: https://docs.emnify.com/developers/api-guidelines/conventions
 - group: operate
   title: ''
-  type: ChangeLog
-  url: https://docs.emnify.com/changelog
-- group: operate
-  title: ''
   type: Support
   url: https://support.emnify.com/hc/en-us/requests/new
-- group: operate
-  title: ''
-  type: Forums
-  url: https://www.emnify.com/iot-blog
-- group: company
-  title: ''
-  type: Blog
-  url: https://www.emnify.com/iot-blog
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.emnify.com/legal/terms-and-conditions
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.emnify.com/legal/privacy-statement
 - group: auth
   title: ''
   type: TrustCenter
@@ -623,6 +716,18 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/emnify.png
 json_schemas:
+- name: ApiV1UserGetResponsesContentApplicationJsonSchemaItems
+  property_count: 6
+  slug: emnify-api-v1-user-get-responses-content-application-json-schema-items
+- name: ApiV1UserRoleGetResponsesContentApplicationJsonSchemaItems
+  property_count: 2
+  slug: emnify-api-v1-user-role-get-responses-content-application-json-schema-items
+- name: ApiV1UserStatusGetResponsesContentApplicationJsonSchemaItems
+  property_count: 2
+  slug: emnify-api-v1-user-status-get-responses-content-application-json-schema-items
+- name: ApiV1UserUserIdEventGetResponsesContentApplicationJsonSchemaItems
+  property_count: 9
+  slug: emnify-api-v1-user-user-id-event-get-responses-content-application-json-schema-items
 - name: emnify Endpoint
   property_count: 15
   slug: emnify-endpoint
@@ -632,6 +737,12 @@ json_schemas:
 - name: emnify SIM
   property_count: 14
   slug: emnify-sim
+- name: User management_UserByIdGet_Response_200
+  property_count: 8
+  slug: emnify-user-management-user-by-id-get-response-200
+- name: User management_UserPerPageSortByQAndPagePost_Response_201
+  property_count: 0
+  slug: emnify-user-management-user-per-page-sort-by-qand-page-post-response-201
 json_structures:
 - name: emnify Endpoint Structure
   property_count: 12
@@ -645,6 +756,10 @@ jsonld:
   property_count: 9
   slug: emnify-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at docs.emnify.com.
+  name: emnify MCP Server
+  slug: emnify-mcp-yml
 modified: '2026-09-16'
 name: emnify
 nav: Providers
@@ -655,12 +770,12 @@ overview: 'emnify publishes 1 API contract, indexed on the [APIs.io](https://api
   The emnify catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  emnify''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, changelog, and 53 more developer resources.'
+  emnify''s developer surface includes engineering blog, sandbox, API reference, authentication, developer portal, documentation, getting-started guide, and 71 more developer resources.'
 plans:
 - name: emnify Plans Pricing
   plan_count: 0
   slug: emnify-plans-pricing
-random_paper: 24
+random_paper: 4
 rate_limits:
 - limit_count: 4
   name: emnify Rate Limits
@@ -690,15 +805,15 @@ rules:
     warn: 7
   slug: emnify-rules
 score:
-  band: developing
-  composite: 48.1
+  band: strong
+  composite: 57.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.06
+      contribution: -0.31
       facet: regulatory
       mean: 20.4
-      score: 13.3
+      score: 18.3
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -706,41 +821,44 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 48.73
+    base: 57.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.07
+    uncapped: 57.11
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 42
     catalog_earned: 58.0
     catalog_earned_first_party: 0.0
     catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.0
   facets:
-    access_clarity: 25.5
-    contract_governance: 27.3
-    contract_quality: 77.5
-    developer_ergonomics: 68.6
-    discoverability: 57.1
-    operational_transparency: 11.9
+    access_clarity: 14.9
+    contract_governance: 31.8
+    contract_quality: 81.1
+    developer_ergonomics: 82.7
+    discoverability: 78.3
+    operational_transparency: 42.9
   previous_composite: 48.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 43.8
-      total: 48
+      marker_coverage: 100.0
+      total: 21
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 13.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 18.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 11.1
@@ -754,6 +872,18 @@ security:
   name: emnify Domain Security
   slug: emnify-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 5
+skills:
+- name: emnify-create-and-manage-data-stream
+  slug: emnify-create-and-manage-data-stream
+- name: emnify-create-and-retrieve-endpoint
+  slug: emnify-create-and-retrieve-endpoint
+- name: emnify-create-tariff-profile-with-ratezone
+  slug: emnify-create-tariff-profile-with-ratezone
+- name: emnify-manage-service-profiles
+  slug: emnify-manage-service-profiles
+- name: emnify-sim-list-and-detail
+  slug: emnify-sim-list-and-detail
 slug: emnify
 tags:
 - IoT

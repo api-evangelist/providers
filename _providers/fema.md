@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -91,7 +93,7 @@ apis:
   description: Per-disaster financial summary totals from NEMIS.
   name: OpenFEMA Web Disaster Summaries API
   slug: fema-web-disaster-summaries-api
-artifact_total: 19
+artifact_total: 30
 collections:
 - collection_type: open
   name: OpenFEMA Catalog API
@@ -118,6 +120,50 @@ collections:
   name: OpenFEMA API
   slug: open-fema
 common:
+- group: design
+  href: https://artifacts.apis.io/fema/rules/fema-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fema-rules.yml
+- group: design
+  href: https://artifacts.apis.io/fema/json-ld/fema-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/fema-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/fema/vocabulary/fema-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/fema-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/fema/data-model/fema-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/fema-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/fema/errors/fema-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/fema-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/fema/conformance/fema-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/fema-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/fema/hosts/fema-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/fema-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/fema/vendors/fema-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/fema-vendors.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/FEMA
 - group: company
   title: ''
   type: Blog
@@ -150,9 +196,53 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/fema-rate-limits.yml
+coverage:
+  checked: '2026-12-09'
+  detail: OpenFEMA provides HTML documentation but no published OpenAPI/GraphQL/AsyncAPI spec was found.
+  evidence:
+  - status: 200
+    url: https://www.fema.gov/about/openfema/api
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-03'
 description: OpenFEMA is FEMA's open data platform, publishing free, public, machine-readable datasets on disaster declarations, public assistance grants, hazard mitigation projects, the National Flood Insurance Program (NFIP), and emergency alerting through a read-only RESTful API. The API uses OData-style query string parameters ($filter, $select, $top, $skip, $orderby) over individually versioned dataset endpoints, requires no API key or subscription, and returns JSON, CSV, or Parquet.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/fema.png
+json_schemas:
+- name: DisasterDeclarationsSummary
+  property_count: 20
+  slug: fema-disaster-declarations-summary
+- name: FemaWebDisasterSummary
+  property_count: 11
+  slug: fema-fema-web-disaster-summary
+- name: FimaNfipClaim
+  property_count: 14
+  slug: fema-fima-nfip-claim
+- name: FimaNfipPolicy
+  property_count: 15
+  slug: fema-fima-nfip-policy
+- name: HazardMitigationAssistanceProject
+  property_count: 13
+  slug: fema-hazard-mitigation-assistance-project
+- name: IpawsArchivedAlert
+  property_count: 11
+  slug: fema-ipaws-archived-alert
+- name: OpenFemaDataSetField
+  property_count: 6
+  slug: fema-open-fema-data-set-field
+- name: OpenFemaDataSet
+  property_count: 8
+  slug: fema-open-fema-data-set
+- name: OpenFemaEnvelope
+  property_count: 1
+  slug: fema-open-fema-envelope
+- name: PublicAssistanceFundedProjectDetail
+  property_count: 16
+  slug: fema-public-assistance-funded-project-detail
+jsonld:
+- class_count: 10
+  name: Fema Context
+  property_count: 81
+  slug: fema-context
 layout: provider
 modified: '2026-10-06'
 name: OpenFEMA
@@ -161,11 +251,11 @@ network: true
 overview: 'OpenFEMA publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Catalog API, Disaster Declarations API, Hazard Mitigation API, and 4 more. Tagged areas include Government, Open Data, Emergency Management, Disaster, and FEMA.
 
 
-  The OpenFEMA catalog on APIs.io includes 1 Spectral governance ruleset.
+  The OpenFEMA catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OpenFEMA''s developer surface includes engineering blog, documentation, and 5 more developer resources.'
-random_paper: 19
+  OpenFEMA''s developer surface includes engineering blog, documentation, and 14 more developer resources.'
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: OpenFEMA Rate Limits
@@ -184,51 +274,53 @@ rules:
     warn: 1
   slug: fema-rules
 score:
-  band: emerging
-  composite: 22.8
+  band: thin
+  composite: 29.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.0
+      contribution: -1.26
       facet: regulatory
       mean: 13.3
-      score: 0.0
+      score: 4.9
       weight: 0.15
-    base: 24.79
+    base: 30.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.8
+    uncapped: 29.46
   coverage:
-    artifact_dirs: 13
-    catalog_earned: 44.5
+    artifact_dirs: 26
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 70.5
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.7
   facets:
     access_clarity: 0.0
-    contract_governance: 13.6
-    contract_quality: 47.3
-    developer_ergonomics: 19.0
+    contract_governance: 22.0
+    contract_quality: 64.8
+    developer_ergonomics: 18.6
     discoverability: 66.1
-    operational_transparency: 7.1
+    operational_transparency: 11.9
   previous_composite: 22.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 15
+      total: 7
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 4.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -247,5 +339,10 @@ tags:
 - Disaster
 - FEMA
 - Public Safety
+- Disasters
+- Emergencies
+- Federal Government
+- Flood Insurance
+- Hazard Mitigation
 website: https://www.fema.gov/
 ---

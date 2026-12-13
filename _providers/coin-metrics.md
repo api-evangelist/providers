@@ -10,17 +10,17 @@ access_model:
   - rate-limits
   - security
   - sandbox
-  - '{''url'': ''https://coinmetrics.io/'', ''status'': 301, ''note'': ''declared website redirects to https://www.talos.com/our-solutions/data/overview — a different registrable domain (coinmetrics.io -> talos.com), possible rename or acquisition (probed 2026-09-03, roadmap#169)''}'
   trial: false
   try_now: false
 agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-28'
+  score: 33.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -52,7 +53,7 @@ agentic_access:
   operation_count: 203
   slug: coin-metrics-agentic-access
   summary_line: 203 operations · 3 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.coinmetrics.io/v4
   baseurl_source: declared
@@ -149,7 +150,7 @@ apis:
   description: Endpoints for fetching metrics, market data, indexes and other time series data.
   name: Coin Metrics Time Series API
   slug: coin-metrics-time-series-api
-artifact_total: 47
+artifact_total: 51
 asyncapis:
 - description: WebSocket streaming surface of the Coin Metrics API v4, derived from the published OpenAPI 3.0.2 definition (timeseries-stream tag). Real-time streams of metrics, market trades, quotes, order books, c
   name: Coin Metrics Timeseries Stream API
@@ -213,6 +214,41 @@ collections:
   name: Coin Metrics API v4 Blockchain Explorer Job Timeseries stream API
   slug: open-coin-metrics-timeseries-stream-api
 common:
+- group: design
+  href: https://artifacts.apis.io/coin-metrics/rules/coin-metrics-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/coin-metrics-rules.yml
+- group: design
+  href: https://artifacts.apis.io/coin-metrics/json-ld/coin-metrics-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/coin-metrics-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/coin-metrics/vocabulary/coin-metrics-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/coin-metrics-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/coin-metrics/changelog/coin-metrics-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/coin-metrics-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/coin-metrics/hosts/coin-metrics-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/coin-metrics-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/coin-metrics/integrations/coin-metrics-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/coin-metrics-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/coin-metrics/vendors/coin-metrics-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/coin-metrics-vendors.yml
 - group: other
   href: https://artifacts.apis.io/coin-metrics/capabilities/coin-metrics-capability-edges.yml
   title: ''
@@ -372,42 +408,65 @@ common:
   title: ''
   type: AsyncAPI
   url: asyncapi/coin-metrics-timeseries-stream-asyncapi.yml
+coverage:
+  checked: '2026-12-08'
+  detail: OpenAPI spec at https://kb.talostrading.com/coinmetrics/openapi.json redirects to a login page, blocking unauthenticated access.
+  evidence:
+  - status: 302
+    url: https://kb.talostrading.com/coinmetrics/openapi.json
+  reason: auth-required
+  state: gated
 created: '2026-07-21'
 description: 'Coin Metrics is a Boston-based crypto financial intelligence provider founded in 2017, selling institutional-grade cryptoasset network (on-chain) data, exchange market data (trades, quotes, order books, candles, derivatives), CMBI indexes, reference rates, and reference/security-master data. Everything is delivered through a single documented API v4 - REST at api.coinmetrics.io/v4 and WebSocket streaming at wss://api.coinmetrics.io/v4 as paid, API-key products - plus a free, keyless Community API at community-api.coinmetrics.io/v4 under a CC BY-NC 4.0 license, with flat files, Python and R clients, and Google Sheets as additional delivery channels. A complete OpenAPI 3.0.2 definition is published on the docs site. Coin Metrics is now part of Talos: coinmetrics.io 301-redirects to talos.com/our-solutions/data/overview, while docs.coinmetrics.io and the api/community-api hosts remain live under the Coin Metrics brand.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/coin-metrics.png
+json_schemas:
+- name: BlockchainJobAccountBalancesRequest
+  property_count: 5
+  slug: coin-metrics-blockchain-job-account-balances-request
+- name: BlockchainJobBalanceUpdatesRequest
+  property_count: 8
+  slug: coin-metrics-blockchain-job-balance-updates-request
+- name: BlockchainJobTransactionsRequest
+  property_count: 2
+  slug: coin-metrics-blockchain-job-transactions-request
+jsonld:
+- class_count: 120
+  name: Coin Metrics Context
+  property_count: 109
+  slug: coin-metrics-context
 layout: provider
 modified: '2026-07-22'
 name: Coin Metrics
 nav: Providers
 network: true
-overview: 'Coin Metrics publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Blockchain Explorer Job API, Blockchain Metadata API, Catalog API, and 16 more. Tagged areas include Finance, Market Data, Cryptocurrency, Blockchain, and On-Chain Data.
+overview: 'Coin Metrics publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Blockchain Explorer Job API, Blockchain Metadata API, Catalog API, and 16 more. Tagged areas include Finance, Market Data, Cryptocurrency, Blockchain, and On-Chain Data.
 
 
-  The Coin Metrics catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Coin Metrics catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Coin Metrics'' developer surface includes authentication, developer portal, documentation, engineering blog, pricing, support, API reference, and 28 more developer resources.'
-random_paper: 7
+  Coin Metrics'' developer surface includes changelog, authentication, developer portal, documentation, engineering blog, pricing, support, and 35 more developer resources.'
+random_paper: 25
 rate_limits:
 - limit_count: 6
   name: Coin Metrics Rate Limits
   slug: coin-metrics-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 100
+  effective_rule_count: 102
   extends:
   - spectral:oas
   name: Coin Metrics API Rules
-  rule_count: 59
+  rule_count: 61
   severity_counts:
     error: 49
     hint: 0
-    info: 1
-    warn: 9
+    info: 2
+    warn: 10
   slug: coin-metrics-rules
 score:
   band: developing
-  composite: 44.0
+  composite: 44.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -422,24 +481,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.25
+    base: 46.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.98
+    uncapped: 44.44
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 53.5
+    artifact_dirs: 38
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 61.5
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 0.0
-    contract_governance: 18.2
-    contract_quality: 65.6
-    developer_ergonomics: 66.1
-    discoverability: 73.2
-    operational_transparency: 54.8
+    contract_governance: 22.0
+    contract_quality: 79.0
+    developer_ergonomics: 48.3
+    discoverability: 66.1
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -464,8 +523,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 10.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -479,14 +538,14 @@ security:
 - kind: domain-security
   name: Coin Metrics Domain Security
   slug: coin-metrics-domain-security
-  summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3
 skills:
-- name: Discover available Coin Metrics data
+- name: discover-available-coin-metrics-data
   slug: coin-metrics-discover-available-data
-- name: Fetch asset metric timeseries
+- name: fetch-asset-metric-timeseries
   slug: coin-metrics-fetch-asset-metrics
-- name: Stream real-time market data over WebSocket
+- name: stream-real-time-market-data-over-websocket
   slug: coin-metrics-stream-market-data
 slug: coin-metrics
 tags:

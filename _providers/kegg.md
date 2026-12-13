@@ -1,15 +1,18 @@
 ---
 access_model:
   confidence: low
-  label: Freemium
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Open access
+  onboarding: open
   pricing: freemium
-  public: false
+  public: true
   source:
   - plans
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
@@ -18,6 +21,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,7 +46,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -181,7 +186,7 @@ plans:
 - name: Kyoto Encyclopedia of Genes and Genomes (KEGG) Rest Api
   plan_count: 4
   slug: kegg-rest-api
-random_paper: 24
+random_paper: 22
 rate_limits:
 - limit_count: 1
   name: Kyoto Encyclopedia of Genes and Genomes (KEGG) Rest Api
@@ -210,9 +215,9 @@ score:
       mean: 12.1
       score: 3.1
       weight: 0.15
-    base: 29.35
+    base: 29.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.0
+    uncapped: 27.96
   coverage:
     artifact_dirs: 17
     catalog_earned: 46.5
@@ -225,7 +230,7 @@ score:
     access_clarity: 23.4
     contract_governance: 13.6
     contract_quality: 55.6
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 66.1
     operational_transparency: 4.8
   previous_composite: 28.0
@@ -242,8 +247,8 @@ score:
     regime: Health
     regime_id: health
     score: 3.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

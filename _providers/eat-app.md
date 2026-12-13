@@ -15,18 +15,19 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-28'
+  score: 47.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -90,7 +92,7 @@ apis:
   description: Honestly-modeled table and floor-plan operations. Not documented in the public Partner or Concierge references; confirm before use.
   name: Eat App Tables and Floor Plans (Modeled) API
   slug: eat-app-tables-and-floor-plans-modeled-api
-artifact_total: 21
+artifact_total: 32
 collections:
 - collection_type: open
   name: Eat App Platform Concierge - Availability API
@@ -114,6 +116,92 @@ collections:
   name: Eat App Platform Concierge - Availability Tables and Floor Plans (Modeled) API
   slug: open-eat-app-tables-and-floor-plans-modeled-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/eat-app/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/eat-app/rules/eat-app-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/eat-app-rules.yml
+- group: design
+  href: https://artifacts.apis.io/eat-app/json-ld/eat-app-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/eat-app-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/eat-app/vocabulary/eat-app-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/eat-app-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/eat-app/data-model/eat-app-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/eat-app-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/eat-app/conventions/eat-app-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/eat-app-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/eat-app/conventions/eat-app-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/eat-app-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/eat-app/errors/eat-app-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/eat-app-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/eat-app/conformance/eat-app-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/eat-app-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/eat-app/well-known/eat-app-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/eat-app-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/eat-app/hosts/eat-app-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/eat-app-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/eat-app/integrations/eat-app-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/eat-app-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/eat-app/vendors/eat-app-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/eat-app-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.eatapp.co/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://restaurant.eatapp.co/terms
+- group: commercial
+  href: https://restaurant.eatapp.co/privacy
+  title: ''
+  type: PrivacyPolicy
+  url: https://restaurant.eatapp.co/privacy?utm_source=Homepage&utm_medium=footer&utm_campaign=eatapp.co&utm_content=Privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://restaurant.eatapp.co/pricing
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://restaurant.eatapp.co/knowledge/getting-started
 - group: company
   title: ''
   type: BlogRSS
@@ -138,10 +226,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/eat-app-authentication.yml
-- group: build
-  title: ''
-  type: GitHubOrganization
-  url: https://github.com/eatapp
 - group: company
   title: ''
   type: LinkedIn
@@ -188,6 +272,39 @@ finops:
   slug: eat-app-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/eat-app.png
+json_schemas:
+- name: AvailabilityRangeInput
+  property_count: 3
+  slug: eat-app-availability-range-input
+- name: AvailabilityResponse
+  property_count: 1
+  slug: eat-app-availability-response
+- name: ConciergeReservationInput
+  property_count: 7
+  slug: eat-app-concierge-reservation-input
+- name: GenericResponse
+  property_count: 1
+  slug: eat-app-generic-response
+- name: GuestListResponse
+  property_count: 1
+  slug: eat-app-guest-list-response
+- name: GuestResponse
+  property_count: 1
+  slug: eat-app-guest-response
+- name: PartnerReservationInput
+  property_count: 6
+  slug: eat-app-partner-reservation-input
+- name: ReservationListResponse
+  property_count: 1
+  slug: eat-app-reservation-list-response
+- name: ReservationResponse
+  property_count: 1
+  slug: eat-app-reservation-response
+jsonld:
+- class_count: 12
+  name: Eat App Context
+  property_count: 19
+  slug: eat-app-context
 layout: provider
 modified: '2026-10-06'
 name: Eat App
@@ -196,42 +313,42 @@ network: true
 overview: 'Eat App publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Concierge - Availability API, Concierge - Guests API, Concierge - Reference API, and 4 more. Tagged areas include Restaurant, Reservations, Table Management, Hospitality, and Booking.
 
 
-  The Eat App catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Eat App catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Eat App''s developer surface includes authentication, documentation, signup flow, engineering blog, and 10 more developer resources.'
+  Eat App''s developer surface includes pricing, getting-started guide, authentication, documentation, signup flow, engineering blog, and 25 more developer resources.'
 plans:
 - name: Eat App Plans Pricing
   plan_count: 5
   slug: eat-app-plans-pricing
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 3
   name: Eat App Rate Limits
   slug: eat-app-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 103
+  effective_rule_count: 105
   extends:
   - spectral:oas
   name: Eat App API Rules
-  rule_count: 62
+  rule_count: 64
   severity_counts:
-    error: 60
+    error: 62
     hint: 0
     info: 1
     warn: 1
   slug: eat-app-rules
 score:
-  band: thin
-  composite: 31.3
+  band: developing
+  composite: 48.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: 1.26
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 23.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -239,41 +356,48 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.41
+    base: 48.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.32
+    uncapped: 48.62
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 47.5
+    artifact_dirs: 31
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 17.3
   facets:
-    access_clarity: 17.0
-    contract_governance: 13.6
-    contract_quality: 55.2
-    developer_ergonomics: 32.1
+    access_clarity: 48.9
+    contract_governance: 35.6
+    contract_quality: 70.1
+    developer_ergonomics: 44.8
     discoverability: 66.1
-    operational_transparency: 11.9
+    operational_transparency: 7.1
   previous_composite: 31.3
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 23.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -287,6 +411,10 @@ security:
   name: Eat App Domain Security
   slug: eat-app-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 1
+skills:
+- name: eat-app-concierge-reservations-create-and-retrieve
+  slug: eat-app-concierge-reservations-create-and-retrieve
 slug: eat-app
 tags:
 - Restaurant

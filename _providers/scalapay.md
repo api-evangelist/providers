@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,24 +47,90 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.4
-  scored_at: '2026-11-28'
+  score: 39.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.scalapay.com
   baseurl_source: declared
   description: The Instore API from Scalapay — 6 operation(s) for instore.
   name: Scalapay Instore API
+  phrasing_intents:
+  - id: postV1InstoreOrders
+    intent: Charge a customer in-store with a pre-approval code
+    question: How do I charge a customer in-store using the pre-approval barcode?
+  - id: getV1InstoreOrdersReferences
+    intent: Find in-store orders by reference
+    question: Which in-store orders match a merchant reference?
+  - id: getV1InstoreOrdersByToken
+    intent: Get an in-store order's status
+    question: What is the status of an in-store order?
+  - id: postV1InstoreOrdersByTokenRefund
+    intent: Refund an in-store order
+    question: How do I refund a customer's in-store payment?
+  - id: postV2InstorePaybylinkOrders
+    intent: Create an offline pay-by-link order
+    question: How do I create an offline pay-by-link order for a customer?
+  - id: postV2InstorePaybylinkOrdersByTokenVoid
+    intent: Void an offline pay-by-link order
+    question: How do I cancel an offline pay-by-link order?
+  phrasing_ops: 6
   slug: scalapay-instore-api
 - baseURL: https://api.scalapay.com
   baseurl_source: declared
   description: The Orders API from Scalapay — 8 operation(s) for orders.
   name: Scalapay Orders API
+  phrasing_intents:
+  - id: postV2Orders
+    intent: Create a payment order
+    question: How do I create a new order to collect a payment?
+  - id: postV2OrdersByToken
+    intent: Update an order's merchant reference
+    question: Can I set or change the merchant reference on an order after creating it?
+  - id: postV2PaymentsCapture
+    intent: Capture a payment
+    question: How do I capture the payment after the customer pays?
+  - id: getV2PaymentsReferences
+    intent: Find orders by reference
+    question: Can I look up an order by its merchant reference?
+  - id: getV2PaymentsByToken
+    intent: Get an order's details
+    question: What are the full details of a payment order?
+  - id: postV2PaymentsByTokenDelay
+    intent: Delay capturing a payment
+    question: Can I delay capturing a payment until later?
+  - id: postV2PaymentsByTokenRefund
+    intent: Refund a payment
+    question: How do I refund a customer who already paid?
+  - id: postV2PaymentsByTokenVoid
+    intent: Void an order
+    question: How do I cancel an order before capturing?
+  phrasing_ops: 8
   slug: scalapay-orders-api
 - baseURL: https://api.scalapay.com
   baseurl_source: declared
   description: The Reporting API from Scalapay — 6 operation(s) for reporting.
   name: Scalapay Reporting API
+  phrasing_intents:
+  - id: getV1ReportingDisputes
+    intent: List disputes for reconciliation
+    question: Which disputes did I receive during a reporting period?
+  - id: getV1ReportingOrders
+    intent: List orders for reconciliation
+    question: How do I reconcile my bank transactions with orders?
+  - id: getV1ReportingPayouts
+    intent: List payouts
+    question: What payouts have I received?
+  - id: getV1ReportingPayoutsByTokenOrders
+    intent: List orders from a payout
+    question: Which orders made up a particular payout?
+  - id: getV1ReportingPayoutsByTokenRefunds
+    intent: List refunds from a payout
+    question: Which refunds were included in a payout?
+  - id: getV1ReportingRefunds
+    intent: List refunds for reconciliation
+    question: How do I reconcile refunds with my bank?
+  phrasing_ops: 6
   slug: scalapay-reporting-api
 artifact_total: 17
 asyncapis:
@@ -275,7 +343,7 @@ plans:
 - name: Scalapay Price Estimates
   plan_count: 0
   slug: scalapay-price-estimates
-random_paper: 14
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -291,7 +359,7 @@ rules:
   slug: scalapay-rules
 score:
   band: developing
-  composite: 54.2
+  composite: 53.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -306,9 +374,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.58
+    base: 53.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.16
+    uncapped: 53.02
   coverage:
     artifact_dirs: 32
     catalog_earned: 56.5
@@ -316,12 +384,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.2
   facets:
-    access_clarity: 63.8
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 58.2
-    developer_ergonomics: 62.5
+    developer_ergonomics: 61.0
     discoverability: 73.2
     operational_transparency: 40.5
   jurisdiction:
@@ -351,8 +419,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 21.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

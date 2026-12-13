@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -98,7 +100,7 @@ press:
 - date: ''
   title: Governor Newsom submits request to President Trump for emergency declaration to support response efforts in Orange County - California State Portal | CA.gov
   url: https://news.google.com/rss/articles/CBMi7AFBVV95cUxPcDV5VnYxMjhYaWJ3cFFvMl9iaXAwV0FUWFFsRVRkZ293LU1ERkdrVTAwQkVOaVlZclBvbmxkbGxnODhNWG1PV2VncUVSdEVBbUVldlRlbFhOb21wb3FialZDVExoMjNSZ2NNTTRaYkNraVRXVDdYaFE2XzlsUDlFSS13dTJUdkVYbFo2eEw2aGVVMXBtRnlhZ0lkZjVSMUlaQl9Qcm5YU0x0ZktZN05EaVJiOU9LeG9PRHZFSFllRmtJeWpzb1Q3REVRdHAxVHJWd1NVM3o2T3NNbk5nOVZWNmtyRFQ4M3RlWGd1RQ?oc=5
-random_paper: 1
+random_paper: 21
 score:
   band: minimal
   composite: 2.5
@@ -110,9 +112,9 @@ score:
       mean: 15.1
       score: 0.0
       weight: 0.15
-    base: 4.77
+    base: 4.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 2.51
+    uncapped: 2.49
   coverage:
     artifact_dirs: 7
     catalog_earned: 24.0
@@ -125,7 +127,7 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 42.9
     operational_transparency: 0.0
   previous_composite: 2.5
@@ -136,8 +138,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

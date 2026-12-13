@@ -1,16 +1,20 @@
 ---
 access_model:
-  confidence: low
-  label: Free
-  onboarding: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Free · Open access
+  onboarding: open
   pricing: free
-  public: false
+  public: true
   source:
   - plans
+  - rate-limits
   - security
   - '{''url'': ''https://www.ecfr.gov'', ''status'': 302, ''note'': ''declared website redirects to https://unblock.federalregister.gov/ — a different registrable domain (ecfr.gov -> federalregister.gov), possible rename or acquisition (probed 2026-09-03, roadmap#169)''}'
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
@@ -19,20 +23,22 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: documented
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,12 +47,12 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.8
-  scored_at: '2026-11-28'
+  score: 25.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: eCFR Agentic Access
+  name: Electronic Code of Federal Regulations Agentic Access
   operation_count: 15
   slug: ecfr-agentic-access
   summary_line: 15 operations
@@ -70,7 +76,7 @@ apis:
   description: Access CFR content and structure files through JSON and XML
   name: eCFR Versioner Service API
   slug: ecfr-versioner-service-api
-artifact_total: 25
+artifact_total: 26
 collections:
 - collection_type: open
   name: eCFR API Documentation Admin Service API
@@ -82,6 +88,93 @@ collections:
   name: eCFR API Documentation Admin Service Versioner Service API
   slug: open-ecfr-versioner-service-api
 common:
+- group: company
+  title: ''
+  type: Website
+  url: https://www.ecfr.gov/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.ecfr.gov/reader-aids/government-policy-and-ofr-procedures/privacy
+- group: commercial
+  href: https://artifacts.apis.io/ecfr/finops/ecfr-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/ecfr-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/ecfr/rate-limits/ecfr-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/ecfr-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/ecfr/plans/ecfr-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/ecfr-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/ecfr/rules/ecfr-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ecfr-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ecfr/rules/ecfr-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ecfr-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ecfr/vocabulary/ecfr-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ecfr-vocabulary.yml
+- group: auth
+  href: https://artifacts.apis.io/ecfr/security/ecfr-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/ecfr-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/ecfr/errors/ecfr-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ecfr-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/ecfr/conformance/ecfr-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ecfr-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/ecfr/llms/ecfr-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/ecfr-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/ecfr/well-known/ecfr-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ecfr-security.txt
+- group: agent
+  href: https://artifacts.apis.io/ecfr/well-known/ecfr-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ecfr-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ecfr/hosts/ecfr-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ecfr-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/ecfr/packages/ecfr-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/ecfr-packages.yml
+- group: build
+  href: https://artifacts.apis.io/ecfr/packages/ecfr-packages.yml
+  title: ''
+  type: Packages
+  url: packages/ecfr-packages.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.ecfr.gov/reader-aids/using-ecfr/getting-started
 - group: other
   href: https://artifacts.apis.io/ecfr/capabilities/ecfr-capability-edges.yml
   title: ''
@@ -102,10 +195,6 @@ common:
   title: ''
   type: DomainSecurity
   url: security/ecfr-domain-security.yml
-- group: company
-  title: ''
-  type: Website
-  url: https://www.ecfr.gov
 - group: docs
   title: ''
   type: Documentation
@@ -122,76 +211,16 @@ common:
   title: ''
   type: Pricing
   url: https://www.ecfr.gov/developers
-- group: commercial
-  title: ''
-  type: Plans
-  url: https://raw.githubusercontent.com/api-evangelist/ecfr/refs/heads/main/plans/ecfr-plans-pricing.yml
-- group: operate
-  title: ''
-  type: RateLimits
-  url: https://raw.githubusercontent.com/api-evangelist/ecfr/refs/heads/main/rate-limits/ecfr-rate-limits.yml
-- group: commercial
-  title: ''
-  type: FinOps
-  url: https://raw.githubusercontent.com/api-evangelist/ecfr/refs/heads/main/finops/ecfr-finops.yml
-- group: docs
-  title: ''
-  type: OpenAPI
-  url: https://raw.githubusercontent.com/api-evangelist/ecfr/refs/heads/main/openapi/ecfr-openapi.json
-- group: docs
-  title: ''
-  type: JSONSchema
-  url: https://raw.githubusercontent.com/api-evangelist/ecfr/refs/heads/main/json-schema/agency.json
-- group: docs
-  title: ''
-  type: JSONSchema
-  url: https://raw.githubusercontent.com/api-evangelist/ecfr/refs/heads/main/json-schema/cfr-title.json
-- group: docs
-  title: ''
-  type: JSONSchema
-  url: https://raw.githubusercontent.com/api-evangelist/ecfr/refs/heads/main/json-schema/search-result.json
-- group: docs
-  title: ''
-  type: JSONSchema
-  url: https://raw.githubusercontent.com/api-evangelist/ecfr/refs/heads/main/json-schema/content-version.json
-- group: docs
-  title: ''
-  type: JSONSchema
-  url: https://raw.githubusercontent.com/api-evangelist/ecfr/refs/heads/main/json-schema/correction.json
-- group: docs
-  title: ''
-  type: JSONSchema
-  url: https://raw.githubusercontent.com/api-evangelist/ecfr/refs/heads/main/json-schema/cfr-ancestor.json
-- group: design
-  title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/ecfr/refs/heads/main/vocabulary/ecfr-vocabulary.json
-- group: design
-  title: ''
-  type: JSONLDContext
-  url: https://raw.githubusercontent.com/api-evangelist/ecfr/refs/heads/main/json-ld/ecfr-context.json
-- group: build
-  title: ''
-  type: Examples
-  url: https://raw.githubusercontent.com/api-evangelist/ecfr/refs/heads/main/examples/titles-response.json
-- group: build
-  title: ''
-  type: Examples
-  url: https://raw.githubusercontent.com/api-evangelist/ecfr/refs/heads/main/examples/agencies-response.json
-- group: build
-  title: ''
-  type: Examples
-  url: https://raw.githubusercontent.com/api-evangelist/ecfr/refs/heads/main/examples/search-results-response.json
-- group: build
-  title: ''
-  type: Examples
-  url: https://raw.githubusercontent.com/api-evangelist/ecfr/refs/heads/main/examples/ancestry-response.json
-- group: build
-  title: ''
-  type: Examples
-  url: https://raw.githubusercontent.com/api-evangelist/ecfr/refs/heads/main/examples/versions-response.json
+coverage:
+  checked: '2026-12-08'
+  detail: The eCFR developer documentation pages are rendered via JavaScript and provide no machine‑readable OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://www.ecfr.gov/developers/documentation/api/v1
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-06-13'
-description: Electronic Code of Federal Regulations REST API for accessing the official US Code of Federal Regulations, searching regulations, and retrieving regulatory version history.
+description: The Electronic Code of Federal Regulations (eCFR) provides a continuously updated, online version of the Code of Federal Regulations, offering searchable access to the general and permanent rules published in the Federal Register by U.S. federal agencies. This REST API enables programmatic retrieval of CFR content, version history, titles, and related metadata, supporting developers in building applications that need up‑to‑date regulatory information.
 examples:
 - key_count: 1
   name: Agencies Response
@@ -211,7 +240,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: eCFR Finops
+  name: Electronic Code of Federal Regulations Finops
   primary_unit: ''
   service_category: ''
   slug: ecfr-finops
@@ -241,30 +270,30 @@ json_schemas:
   slug: search-result
 layout: provider
 modified: '2026-06-13'
-name: eCFR
+name: Electronic Code of Federal Regulations
 nav: Providers
 network: true
-overview: 'eCFR publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Admin Service API, Search Service API, and Versioner Service API. Tagged areas include Federal Regulations, Government, Legal, Compliance, and Open Data.
+overview: 'Electronic Code of Federal Regulations publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: eCFR Admin Service API, eCFR Search Service API, and eCFR Versioner Service API. Tagged areas include Federal Regulations, Government, Legal, Compliance, and Open Data.
 
 
-  The eCFR catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Electronic Code of Federal Regulations catalog on APIs.io includes 2 Spectral governance rulesets.
 
 
-  eCFR''s developer surface includes documentation, engineering blog, pricing, code examples, and 22 more developer resources.'
+  Electronic Code of Federal Regulations'' developer surface includes getting-started guide, documentation, engineering blog, pricing, and 22 more developer resources.'
 plans:
-- name: eCFR Plans Pricing
+- name: Electronic Code of Federal Regulations Plans Pricing
   plan_count: 1
   slug: ecfr-plans-pricing
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 1
-  name: eCFR Rate Limits
+  name: Electronic Code of Federal Regulations Rate Limits
   slug: ecfr-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 5
   extends: []
-  name: eCFR — jsonschema rules
+  name: Electronic Code of Federal Regulations — jsonschema rules
   rule_count: 5
   severity_counts:
     error: 0
@@ -272,35 +301,47 @@ rules:
     info: 1
     warn: 4
   slug: ecfr-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 75
+  extends:
+  - spectral:oas
+  name: Electronic Code of Federal Regulations API Rules
+  rule_count: 34
+  severity_counts:
+    error: 29
+    hint: 0
+    info: 3
+    warn: 2
+  slug: ecfr-rules
 score:
-  band: emerging
-  composite: 24.3
+  band: thin
+  composite: 33.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.51
+      contribution: 1.1
       facet: regulatory
       mean: 13.3
-      score: 16.7
+      score: 20.6
       weight: 0.15
-    base: 23.76
+    base: 32.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.27
+    uncapped: 33.28
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 43.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 71.3
+    artifact_dirs: 28
+    catalog_earned: 51.5
+    catalog_earned_first_party: 8.0
+    catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.0
   facets:
-    access_clarity: 4.3
-    contract_governance: 23.5
-    contract_quality: 47.6
-    developer_ergonomics: 0.0
-    discoverability: 57.1
-    operational_transparency: 19.0
+    access_clarity: 12.8
+    contract_governance: 18.2
+    contract_quality: 44.0
+    developer_ergonomics: 18.6
+    discoverability: 83.9
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -311,20 +352,22 @@ score:
   previous_composite: 24.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 20.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -332,11 +375,11 @@ score:
 screenshot: https://apis.io/screenshots/ecfr/ecfr-2026-07-25T212731.png
 security:
 - kind: domain-security
-  name: eCFR Domain Security
+  name: Electronic Code of Federal Regulations Domain Security
   slug: ecfr-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: eCFR Vulnerability Disclosure
+  name: Electronic Code of Federal Regulations Vulnerability Disclosure
   slug: ecfr-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: ecfr
@@ -347,5 +390,5 @@ tags:
 - Compliance
 - Open Data
 - United States
-website: https://www.ecfr.gov
+website: https://www.ecfr.gov/
 ---

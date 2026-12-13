@@ -13,37 +13,40 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: open
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: na
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    pagination_ratio: paginated
     protected_resource_metadata: false
-    rate_limit_signal: documented
+    rate_limit_signal: verified
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-28'
+  score: 49.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 1
@@ -56,28 +59,38 @@ apis:
 - description: 'Remote Streamable HTTP MCP server, open with no key, answering from the Datacircle sheet of GTM APIs: list_apis lists the GTM APIs on it, and search_plans finds their plans by API, provider or price, '
   name: Datacircle MCP Server
   slug: datacircle-mcp
-artifact_total: 15
+- baseURL: https://api.datacircle.dev/v1
+  baseurl_source: declared
+  description: 'Open REST API, no key and no account, at most 60 calls a minute per IP: lists every GTM API on datacircle.dev and every plan of each API, with Datacircle''s score out of 100 for each tested plan (best '
+  name: Datacircle API
+  slug: datacircle-api
+- baseURL: https://api.datacircle.dev
+  baseurl_source: declared
+  description: 'Your Datacircle account: balance, adding funds, files, API key.'
+  name: Datacircle Datacircle API
+  slug: datacircle-datacircle-api
+- baseURL: https://api.datacircle.dev
+  baseurl_source: declared
+  description: 'LinkedIn Profile API: Fetchin''s own request, sent to api.datacircle.dev with your Datacircle key and `X-Data-Provider: fetchin`.'
+  name: Datacircle Fetchin API
+  slug: datacircle-fetchin-api
+- baseURL: https://api.datacircle.dev
+  baseurl_source: declared
+  description: 'LinkedIn Profile API: HarvestAPI''s own request, sent to api.datacircle.dev with your Datacircle key and `X-Data-Provider: harvestapi`.'
+  name: Datacircle Harvest API
+  slug: datacircle-harvestapi-api
+- baseURL: https://api.datacircle.dev
+  baseurl_source: declared
+  description: 'LinkedIn Profile API: Up2Data''s own request, sent to api.datacircle.dev with your Datacircle key and `X-Data-Provider: up2data`.'
+  name: Datacircle Up2 Data API
+  slug: datacircle-up2data-api
+artifact_total: 22
 common:
-- group: agent
-  href: https://artifacts.apis.io/datacircle/skills/_index.yml
-  title: ''
-  type: AgentSkill
-  url: skills/_index.yml
 - group: auth
   href: https://artifacts.apis.io/datacircle/authentication/datacircle-authentication.yml
   title: ''
   type: Authentication
   url: authentication/datacircle-authentication.yml
-- group: design
-  href: https://artifacts.apis.io/datacircle/conformance/datacircle-conformance.yml
-  title: ''
-  type: Conformance
-  url: conformance/datacircle-conformance.yml
-- group: build
-  href: https://artifacts.apis.io/datacircle/mcp/datacircle-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/datacircle-tool-crosswalk.yml
 - group: build
   href: https://artifacts.apis.io/datacircle/packages/datacircle-packages.yml
   title: ''
@@ -187,8 +200,16 @@ common:
   title: ''
   type: DataLicense
   url: data-license/datacircle-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://datacircle.dev/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.datacircle.dev/.well-known/agent-skills/index.json
 created: '2026-10-09'
-description: Datacircle is an open platform that benchmarks and lists Google Tag Manager (GTM) APIs. It provides a public MCP server without authentication, allowing developers to query the full catalog of GTM APIs, retrieve detailed plan information, pricing, accuracy, speed, and other performance metrics. The site aggregates data from over a thousand providers, offering searchable, sortable results and scoring each plan to help users find the best fit for their needs.
+description: Datacircle benchmarks go-to-market (GTM) data APIs from third-party providers and publishes the results on datacircle.dev. It offers an open REST API (api.datacircle.dev/v1) and a public MCP server, both free with no key, that answer from the Datacircle sheet of GTM APIs -- listing the APIs it covers and searching their plans by API, provider or price, each with its score. Datacircle does not itself sell data APIs.
 image: https://datacircle.dev/og-datacircle-lists-all-the-gtm-apis.jpg
 json_schemas:
 - name: Balance
@@ -203,55 +224,61 @@ json_schemas:
 - name: HarvestApiProfileResponse
   property_count: 11
   slug: datacircle-harvest-api-profile-response
+- name: PostApiEbayProductAsyncRequest
+  property_count: 5
+  slug: datacircle-post-api-ebay-product-async-request
+- name: PostMcpRequest
+  property_count: 3
+  slug: datacircle-post-mcp-request
 - name: Up2DataEnrichResponse
   property_count: 3
   slug: datacircle-up2-data-enrich-response
 jsonld:
-- class_count: 10
+- class_count: 2
   name: Datacircle Context
-  property_count: 102
+  property_count: 8
   slug: datacircle-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at api.datacircle.dev over streamable HTTP; 2 tools listed.
   name: Datacircle MCP Server
   slug: datacircle-mcp-server
-modified: '2026-10-21'
+modified: '2026-12-05'
 name: Datacircle
 nav: Providers
 network: true
-overview: 'Datacircle publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API. Tagged areas include Company, B2B Data, MCP, API Directory, and Benchmarks.
+overview: 'Datacircle publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Datacircle API, Fetchin API, and 4 more. Tagged areas include Company, B2B Data, MCP, API Directory, and Benchmarks.
 
 
   The Datacircle catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Datacircle''s developer surface includes authentication, documentation, API reference, support, and 24 more developer resources.'
+  Datacircle''s developer surface includes authentication, documentation, API reference, support, and 23 more developer resources.'
 plans:
 - name: Datacircle Plans Pricing
   plan_count: 3
   slug: datacircle-plans-pricing
-random_paper: 22
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Datacircle Rate Limits
   slug: datacircle-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 104
+  effective_rule_count: 81
   extends:
   - spectral:oas
   name: Datacircle API Rules
-  rule_count: 63
+  rule_count: 40
   severity_counts:
-    error: 58
+    error: 35
     hint: 0
-    info: 4
-    warn: 1
+    info: 1
+    warn: 4
   slug: datacircle-rules
 score:
   band: developing
-  composite: 41.6
+  composite: 48.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -266,33 +293,33 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.51
+    base: 48.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.6
+    uncapped: 48.32
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 75.5
+    artifact_dirs: 33
+    catalog_earned: 69.5
     catalog_earned_first_party: 20.0
-    catalog_gap: 39.5
+    catalog_gap: 45.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.6
+  delta: 0.3
   facets:
     access_clarity: 68.1
     contract_governance: 18.2
-    contract_quality: 24.6
-    developer_ergonomics: 42.3
-    discoverability: 80.0
+    contract_quality: 48.3
+    developer_ergonomics: 41.3
+    discoverability: 90.0
     operational_transparency: 23.8
-  previous_composite: 49.2
+  previous_composite: 48.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 0
-      marker_coverage: 0.0
-      total: 4
+      derived: 1
+      marker_coverage: 16.7
+      total: 6
     mcp: first-party
     skills: derived
   regulatory:
@@ -301,9 +328,9 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: falling
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -312,7 +339,7 @@ security:
 - kind: authentication
   name: Datacircle Authentication
   slug: datacircle-authentication
-  summary_line: http · 1 scheme
+  summary_line: 2 schemes
 - kind: domain-security
   name: Datacircle Domain Security
   slug: datacircle-domain-security

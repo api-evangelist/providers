@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-28'
+  score: 29.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 3
@@ -172,8 +174,13 @@ apis:
   description: The Video API from damdafa-com — 2 operation(s) for video.
   name: damdafa-com Video API
   slug: damdafa-com-video-api
-artifact_total: 68
+artifact_total: 67
 common:
+- group: other
+  href: https://artifacts.apis.io/damdafa-com/capabilities/damdafa-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/damdafa-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/damdafa-com/agentic-access/damdafa-com-agentic-access.yml
   title: ''
@@ -368,8 +375,8 @@ overview: 'damdafa-com publishes 4 API contracts, indexed on the [APIs.io](https
   The damdafa-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  damdafa-com''s developer surface includes engineering blog and 12 more developer resources.'
-random_paper: 0
+  damdafa-com''s developer surface includes engineering blog and 13 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -383,21 +390,16 @@ rules:
     info: 1
     warn: 5
   slug: damdafa-com-rules
-scopes:
-- name: damdafa-com Scopes
-  scope_count: 0
-  slug: damdafa-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 27.5
+  band: emerging
+  composite: 26.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.22
+      contribution: -1.59
       facet: regulatory
       mean: 15.1
-      score: 13.6
+      score: 4.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -405,22 +407,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 28.42
+    base: 28.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.48
+    uncapped: 26.08
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 30
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.4
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 67.5
-    developer_ergonomics: 8.8
+    developer_ergonomics: 8.6
     discoverability: 71.4
     operational_transparency: 0.0
   needs_work:
@@ -445,9 +447,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 4.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

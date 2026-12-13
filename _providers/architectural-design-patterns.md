@@ -4,6 +4,6 @@ layout: provider
 name: architectural-design-patterns
 nav: Providers
 network: true
-random_paper: 2
+random_paper: 24
 slug: architectural-design-patterns
 ---

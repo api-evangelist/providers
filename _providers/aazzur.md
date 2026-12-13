@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 1
@@ -54,7 +56,7 @@ apis:
 - description: Embedded finance API providing accounts, cards, transfers, and other banking services.
   name: AAZZUR API
   slug: aazzur-api
-artifact_total: 6
+artifact_total: 5
 common:
 - group: agent
   href: https://artifacts.apis.io/aazzur/agentic-access/aazzur-agentic-access.yml
@@ -184,7 +186,7 @@ overview: 'AAZZUR is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   AAZZUR''s developer surface includes authentication, documentation, API reference, getting-started guide, support, and 18 more developer resources.'
-random_paper: 19
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -198,25 +200,20 @@ rules:
     info: 1
     warn: 1
   slug: aazzur-rules
-scopes:
-- name: AAZZUR Scopes
-  scope_count: 0
-  slug: aazzur-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 24.6
+  composite: 21.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.19
+      contribution: -0.81
       facet: regulatory
       mean: 20.4
-      score: 28.3
+      score: 15.0
       weight: 0.15
-    base: 23.45
+    base: 22.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.64
+    uncapped: 21.28
   coverage:
     artifact_dirs: 26
     catalog_earned: 37.8
@@ -224,12 +221,12 @@ score:
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.3
   facets:
     access_clarity: 29.8
     contract_governance: 22.0
     contract_quality: 0.0
-    developer_ergonomics: 41.7
+    developer_ergonomics: 34.9
     discoverability: 58.9
     operational_transparency: 4.8
   jurisdiction:
@@ -250,9 +247,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 28.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 15.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

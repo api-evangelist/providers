@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 35.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -68,6 +70,11 @@ apis:
   slug: la-palma24-net-ubicaciones-api
 artifact_total: 8
 common:
+- group: other
+  href: https://artifacts.apis.io/la-palma24-net/capabilities/la-palma24-net-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/la-palma24-net-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/la-palma24-net/agentic-access/la-palma24-net-agentic-access.yml
   title: ''
@@ -151,8 +158,8 @@ overview: 'La Palma 24 publishes 1 API contract, indexed on the [APIs.io](https:
   The La Palma 24 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  La Palma 24''s developer surface includes authentication and 12 more developer resources.'
-random_paper: 25
+  La Palma 24''s developer surface includes authentication and 13 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -177,11 +184,11 @@ score:
       mean: 15.1
       score: 10.8
       weight: 0.15
-    base: 28.98
+    base: 28.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.33
+    uncapped: 28.27
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 48.8
     catalog_earned_first_party: 0.0
     catalog_gap: 66.3
@@ -192,7 +199,7 @@ score:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 70.1
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 64.3
     operational_transparency: 0.0
   jurisdiction:
@@ -219,13 +226,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/la-palma24-net/la-palma24-net-2026-12-08T223744.png
 security:
 - kind: authentication
   name: La Palma 24 Authentication

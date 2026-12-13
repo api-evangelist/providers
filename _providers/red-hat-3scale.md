@@ -1,19 +1,16 @@
 ---
 access_model:
   confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
-  pricing: freemium
+  label: Enterprise
+  onboarding: unknown
+  pricing: enterprise
   public: false
   source:
   - plans
   - authentication
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-ready
   dimensions:
@@ -22,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-28'
+  score: 30.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 160
   human_in_the_loop: 4
@@ -960,7 +959,7 @@ plans:
 - name: Red Hat 3scale Plans Pricing
   plan_count: 2
   slug: red-hat-3scale-plans-pricing
-random_paper: 19
+random_paper: 5
 rate_limits:
 - limit_count: 2
   name: Red Hat 3scale Rate Limits
@@ -991,7 +990,7 @@ rules:
   slug: red-hat-3scale-rules
 score:
   band: strong
-  composite: 59.4
+  composite: 61.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1001,7 +1000,7 @@ score:
       score: 35.3
       weight: 0.15
     - against: base
-      contribution: -0.79
+      contribution: -1.05
       facet: open_source
       score: 50.0
       weight: 0.1
@@ -1011,9 +1010,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.9
+    base: 60.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.43
+    uncapped: 61.73
   coverage:
     artifact_dirs: 44
     catalog_earned: 61.8
@@ -1021,23 +1020,23 @@ score:
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.2
+  delta: 2.3
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 64.0
-    developer_ergonomics: 70.2
+    contract_quality: 64.3
+    developer_ergonomics: 73.3
     discoverability: 83.9
-    operational_transparency: 47.6
+    operational_transparency: 61.9
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 51.2
+  previous_composite: 59.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 84.8
+      callable: 93.5
       derived: 0
       marker_coverage: 0.0
       total: 50
@@ -1048,9 +1047,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: rising
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

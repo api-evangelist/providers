@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: Open data and research datasets provided by Major Labs, accessible via their public data pages.
@@ -144,10 +143,10 @@ overview: 'Major Labs is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
 
   Major Labs'' developer surface includes documentation, API reference, engineering blog, and 13 more developer resources.'
-random_paper: 14
+random_paper: 6
 score:
   band: emerging
-  composite: 16.0
+  composite: 15.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -156,25 +155,23 @@ score:
       mean: 19.5
       score: 17.5
       weight: 0.15
-    base: 16.31
+    base: 15.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.01
+    uncapped: 15.67
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 8
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
   facets:
     access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
-    discoverability: 76.7
+    discoverability: 73.3
     operational_transparency: 14.3
-  previous_composite: 16.0
   provenance:
     mcp: first-party
   regulatory:
@@ -183,9 +180,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 17.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

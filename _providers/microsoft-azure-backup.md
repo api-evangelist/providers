@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-28'
+  score: 26.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 71
   human_in_the_loop: 2
@@ -411,7 +413,12 @@ apis:
   description: The Recovery Points API from Azure Backup — 5 operation(s) for recovery points.
   name: Azure Backup Recovery Points API
   slug: microsoft-azure-backup-recovery-points-api
-artifact_total: 177
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Vaults operations
+  name: Azure Backup Vaults API
+  slug: microsoft-azure-backup-vaults-api
+artifact_total: 178
 collections:
 - collection_type: open
   name: Azure Backup REST Operations API
@@ -423,6 +430,11 @@ collections:
   name: Azure Backup REST API
   slug: open-microsoft-azure-backup
 common:
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-backup/capabilities/microsoft-azure-backup-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/microsoft-azure-backup-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-backup/rules/microsoft-azure-backup-rules.yml
   title: ''
@@ -934,18 +946,18 @@ modified: '2026-05-19'
 name: Azure Backup
 nav: Providers
 network: true
-overview: 'Azure Backup publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 71 APIs, including Azure Backup Job Resources API, Azure Backup Recovery Point Resources API, Backup Engines API, and 68 more. Tagged areas include Backup, Data Protection, Disaster Recovery, and Recovery Services.
+overview: 'Azure Backup publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 72 APIs, including Azure Backup Job Resources API, Azure Backup Recovery Point Resources API, Backup Engines API, and 69 more. Tagged areas include Backup, Data Protection, Disaster Recovery, and Recovery Services.
 
 
   The Azure Backup catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Azure Backup''s developer surface includes CLI, changelog, getting-started guide, documentation, authentication, developer portal, pricing, and 40 more developer resources.'
+  Azure Backup''s developer surface includes CLI, changelog, getting-started guide, documentation, authentication, developer portal, pricing, and 41 more developer resources.'
 plans:
 - name: Azure Backup Plans Pricing
   plan_count: 3
   slug: microsoft-azure-backup-plans-pricing
-random_paper: 17
+random_paper: 13
 rate_limits:
 - limit_count: 4
   name: Azure Backup Rate Limits
@@ -970,7 +982,7 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 69.0
+  composite: 69.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -985,22 +997,22 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 62.95
+    base: 63.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.96
+    uncapped: 69.12
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 76.8
     catalog_earned_first_party: 24.0
     catalog_gap: 38.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 78.7
     contract_governance: 22.0
     contract_quality: 61.1
-    developer_ergonomics: 66.1
+    developer_ergonomics: 66.9
     discoverability: 67.9
     operational_transparency: 71.4
   previous_composite: 69.0
@@ -1011,7 +1023,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 147
+      total: 73
     mcp: derived
     skills: derived
   regulatory:
@@ -1020,8 +1032,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

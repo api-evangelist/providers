@@ -1,0 +1,196 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    cli: na
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 14.8
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: API for accessing German legal texts via AI assistance.
+  name: Zitierfest API
+  slug: zitierfest-api
+artifact_total: 3
+common:
+- group: auth
+  href: https://artifacts.apis.io/zitierfest-de/security/zitierfest-de-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/zitierfest-de-vulnerability-disclosure.yml
+- group: agent
+  href: https://artifacts.apis.io/zitierfest-de/llms/zitierfest-de-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/zitierfest-de-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/zitierfest-de/well-known/zitierfest-de-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/zitierfest-de-security.txt
+- group: agent
+  href: https://artifacts.apis.io/zitierfest-de/well-known/zitierfest-de-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/zitierfest-de-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/zitierfest-de/hosts/zitierfest-de-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/zitierfest-de-hosts.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://zitierfest.de/login
+- group: auth
+  href: https://artifacts.apis.io/zitierfest-de/security/zitierfest-de-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/zitierfest-de-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/zitierfest-de/security/zitierfest-de-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/zitierfest-de-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://zitierfest.de/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://zitierfest.de/datenschutz
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://zitierfest.de/nutzungsbedingungen
+- group: commercial
+  title: ''
+  type: LegalImprint
+  url: https://zitierfest.de/impressum
+coverage:
+  checked: '2026-11-29'
+  detail: No OpenAPI or other machine‑readable contract discovered despite probing known API host.
+  evidence:
+  - status: 0
+    url: https://api.zitierfest.de/openapi.json
+  - status: 0
+    url: https://api.zitierfest.de/openapi.yaml
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-29'
+description: Zitierfest provides AI‑assisted access to the full text of German statutes, regulations, case law and other legal sources. Users can query the service via ChatGPT, Claude or other large language models, which retrieve exact wording, citations, amendment status and paragraph numbers from official publications. The platform is operated by legal professional Fabian Baur in Regensburg, Germany, and runs on Hetzner infrastructure. It offers free basic access and paid plans for higher usage, targeting law students, practitioners and developers integrating legal text into applications.
+image: https://zitierfest.de/opengraph-image
+layout: provider
+modified: '2026-11-29'
+name: Zitierfest
+nav: Providers
+network: true
+overview: Zitierfest is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Legal Tech, Artificial Intelligence, German Law, and OpenAI.
+random_paper: 27
+score:
+  band: emerging
+  composite: 15.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    base: 14.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.55
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 27.7
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 75.0
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 15.6
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 23.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Zitierfest Domain Security
+  slug: zitierfest-de-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Zitierfest Vulnerability Disclosure
+  slug: zitierfest-de-vulnerability-disclosure
+  summary_line: security.txt · contact published
+slug: zitierfest-de
+tags:
+- Company
+- Legal Tech
+- Artificial Intelligence
+- German Law
+- OpenAI
+website: https://zitierfest.de/
+---

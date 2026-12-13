@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-28'
+  score: 27.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -298,6 +300,10 @@ common:
   title: ''
   type: Customers
   url: https://fire.ly/customers/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/firelyteam/skills
 created: '2026-05-25'
 description: Firely is an Amsterdam-based health IT company and one of the original co-developers of the HL7 FHIR (Fast Healthcare Interoperability Resources) specification. Co-founded by Ewout Kramer and Martijn Harthoorn (both long-time HL7 FHIR core team members), Firely builds the canonical FHIR toolchain used by payers, providers, health authorities, and digital health vendors worldwide. The Firely platform is anchored by Firely Server (formerly Vonk) — a certified production-grade FHIR server with native support for MongoDB and SQL Server, deployable on Windows, Linux, macOS, Docker, and Kubernetes across on-premise, Azure, AWS, and Google Cloud. Firely Server is G10, ONC, and ISiK certified and supports SMART on FHIR, Bulk Data, CDS Hooks, Subscriptions, Terminology Services, and FHIR Mapping. The product family also includes Simplifier.net (the global FHIR profile registry and package server hosting ~9,000 projects, 40,000+ profiles, and 1,600+ implementation guides), Forge (FHIR
   profile editor), Firely Terminal (command-line FHIR tool with FQL/FSH/FHIRPath support), the open-source Firely .NET SDK (the de-facto reference C# FHIR library), the firely-cql-sdk for Clinical Quality Language, the Firely Validator API, FHIR Facade, Firely Server Ingest, and Firely Auth. Customers include UCSF, Humana, Roche, NHS, Opala, and the World Health Organization. Firely does not operate a hosted multi-tenant FHIR-as-a-service offering with a public REST endpoint; customers run Firely Server in their own environments. The public developer surface is therefore the Firely software products (Firely Server, .NET SDK, Terminal), the Simplifier.net package and registry APIs, and the open HL7 FHIR REST API contract that every Firely Server instance implements.
@@ -339,8 +345,8 @@ overview: 'Firely publishes 1 API contract, indexed on the [APIs.io](https://api
   The Firely catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Firely''s developer surface includes developer portal, documentation, tooling, code examples, pricing, signup flow, training material, and 48 more developer resources.'
-random_paper: 7
+  Firely''s developer surface includes developer portal, documentation, tooling, code examples, pricing, signup flow, training material, and 49 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -356,7 +362,7 @@ rules:
   slug: firely-server-rules
 score:
   band: thin
-  composite: 28.7
+  composite: 29.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -365,9 +371,9 @@ score:
       mean: 12.1
       score: 0.0
       weight: 0.15
-    base: 30.48
+    base: 31.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.66
+    uncapped: 29.76
   coverage:
     artifact_dirs: 12
     catalog_earned: 36.5
@@ -375,12 +381,12 @@ score:
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 10.6
     contract_governance: 13.6
     contract_quality: 53.0
-    developer_ergonomics: 35.7
+    developer_ergonomics: 41.2
     discoverability: 57.1
     operational_transparency: 4.8
   jurisdiction:
@@ -405,8 +411,8 @@ score:
     regime: Health
     regime_id: health
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

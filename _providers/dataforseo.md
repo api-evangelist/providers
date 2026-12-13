@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.0
-  scored_at: '2026-11-28'
+  score: 58.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 257
   human_in_the_loop: 1
@@ -704,6 +706,22 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/dataforseo-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/dataforseo/dataforseo-toolkit-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/dataforseo/claude-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/dataforseo/codex-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/dataforseo/mcp-server-typescript
 created: '2026-06-13'
 description: DataForSEO is an SEO data platform offering REST APIs for SERP results, keyword data, backlink analysis, on-page audits, domain analytics, and competitor research across 100+ search engines. It provides pay-as-you-go access to structured SEO and digital marketing data for software developers, agencies, and enterprise teams.
 finops:
@@ -772,7 +790,7 @@ overview: 'DataForSEO publishes 12 API contracts indexed on the [APIs.io](https:
   The DataForSEO catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  DataForSEO''s developer surface includes authentication, documentation, engineering blog, pricing, API reference, getting-started guide, support, and 46 more developer resources.'
+  DataForSEO''s developer surface includes authentication, documentation, engineering blog, pricing, API reference, getting-started guide, support, and 50 more developer resources.'
 plans:
 - name: DataForSEO Plans Pricing
   plan_count: 11
@@ -780,7 +798,7 @@ plans:
 - name: DataForSEO Price Estimates
   plan_count: 0
   slug: dataforseo-price-estimates
-random_paper: 24
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: DataForSEO Rate Limits
@@ -819,11 +837,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 69.87
+    base: 69.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.9
+    uncapped: 71.94
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 82.8
     catalog_earned_first_party: 12.0
     catalog_gap: 32.3
@@ -834,7 +852,7 @@ score:
     access_clarity: 78.7
     contract_governance: 41.7
     contract_quality: 72.3
-    developer_ergonomics: 90.5
+    developer_ergonomics: 90.7
     discoverability: 80.0
     operational_transparency: 38.1
   previous_composite: 71.9
@@ -858,8 +876,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

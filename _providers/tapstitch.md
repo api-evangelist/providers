@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,10 +42,25 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
+- group: agent
+  href: https://artifacts.apis.io/tapstitch/llms/tapstitch-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/tapstitch-llms.txt
+- group: other
+  href: https://artifacts.apis.io/tapstitch/hosts/tapstitch-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tapstitch-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/tapstitch/integrations/tapstitch-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/tapstitch-integration-edges.yml
 - group: company
   title: ''
   type: Website
@@ -102,6 +119,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/tapstitch-data-license.yml
+coverage:
+  checked: '2026-12-10'
+  detail: Tapstitch does not publish a public developer API; the site and docs contain no API endpoints.
+  evidence:
+  - status: 200
+    url: https://www.tapstitch.com
+  reason: no-developer-program
+  state: none
 created: '2026-07-17'
 description: Tapstitch is a premium, fashion-focused print-on-demand (POD) and dropshipping platform that lets creators and brands design, produce, and sell custom apparel with no inventory, no minimums, and no subscription fees. It provides heavyweight streetwear blanks (250-400+ GSM), DTG and DTF printing, white-label fulfillment, and fashion collection development, with native integrations into Shopify, WooCommerce, Etsy, Wix, Squarespace, and TikTok Shop for automatic product syncing, order routing, and fulfillment tracking. Founded to empower self-expression through clothing, Tapstitch has served 60,000+ creators, shipped over one million garments, and raised a $24.8M Series A led by Forerunner Ventures. Tapstitch does not currently publish a public developer/REST API for headless or custom storefronts; integration is delivered through its e-commerce platform apps and connectors.
 image: https://files.tapstitch.com/tapstitch/site-static/tapstitch/images/seo/2025-01-17.jpg
@@ -113,8 +138,8 @@ network: true
 overview: 'Tapstitch is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Commerce, Print on Demand, Apparel, and Dropshipping.
 
 
-  Tapstitch''s developer surface includes support, engineering blog, signup flow, and 10 more developer resources.'
-random_paper: 18
+  Tapstitch''s developer surface includes support, engineering blog, signup flow, and 13 more developer resources.'
+random_paper: 0
 score:
   band: emerging
   composite: 14.4
@@ -126,11 +151,11 @@ score:
       mean: 15.1
       score: 7.8
       weight: 0.15
-    base: 15.48
+    base: 15.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.39
+    uncapped: 14.37
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -141,7 +166,7 @@ score:
     access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 55.4
     operational_transparency: 0.0
   previous_composite: 14.4
@@ -152,8 +177,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

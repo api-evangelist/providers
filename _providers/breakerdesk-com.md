@@ -19,7 +19,7 @@ apis:
 - description: BreakerDesk API provides access to the platform's data and operations.
   name: BreakerDesk API
   slug: breakerdesk-api
-artifact_total: 16
+artifact_total: 15
 common:
 - group: design
   href: https://artifacts.apis.io/breakerdesk-com/rules/breakerdesk-com-rules.yml
@@ -172,7 +172,7 @@ plans:
 - name: breakerdesk-com Plans Pricing
   plan_count: 2
   slug: breakerdesk-com-plans-pricing
-random_paper: 11
+random_paper: 7
 rate_limits:
 - limit_count: 1
   name: breakerdesk-com Rate Limits
@@ -190,11 +190,6 @@ rules:
     info: 1
     warn: 1
   slug: breakerdesk-com-rules
-scopes:
-- name: breakerdesk-com Scopes
-  scope_count: 0
-  slug: breakerdesk-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 screenshot: https://apis.io/screenshots/breakerdesk-com/breakerdesk-com-2026-11-03T122526.png
 security:
 - kind: authentication

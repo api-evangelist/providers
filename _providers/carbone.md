@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,8 +35,9 @@ agent_readiness:
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.6
-  scored_at: '2026-11-28'
+  score: 27.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -117,7 +119,17 @@ apis:
     question: How do I generate a PDF from a Carbone template with my data?
   phrasing_ops: 1
   slug: carbone-document-api
-artifact_total: 18
+- baseURL: https://api.carbone.io
+  baseurl_source: declared
+  description: Convert Documents
+  name: Carbone Convert API
+  phrasing_intents:
+  - id: postRenderTemplate
+    intent: Convert a document template to another format
+    question: How do I turn a Word or Excel template into a PDF?
+  phrasing_ops: 1
+  slug: carbone-convert-api
+artifact_total: 19
 collections:
 - collection_type: open
   name: Carbone Cloud HTTP Render API
@@ -194,6 +206,14 @@ common:
   title: ''
   type: Blog
   url: https://carbone.io/blog/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/carboneio/carbone-agent-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/carboneio/carbone-mcp
 created: '2026-05-08'
 description: Carbone is a document generation engine that uses Word, Excel, PowerPoint and ODF templates with JSON data to produce PDFs or office documents. The Carbone HTTP API offers a template-then-render workflow with both cloud (api.carbone.io) and on-prem deployments. The Carbone JS rendering engine is open-source and embeddable.
 finops:
@@ -210,13 +230,13 @@ modified: '2026-05-08'
 name: Carbone
 nav: Providers
 network: true
-overview: 'Carbone publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Render API, Status API, Template API, and 4 more. Tagged areas include Document Generation, PDF, Templates, Open Source, and Office.
+overview: 'Carbone publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Render API, Status API, Template API, and 5 more. Tagged areas include Document Generation, PDF, Templates, Open Source, and Office.
 
 
   The Carbone catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Carbone''s developer surface includes authentication, documentation, pricing, GitHub presence, engineering blog, and 9 more developer resources.'
+  Carbone''s developer surface includes authentication, documentation, pricing, GitHub presence, engineering blog, and 11 more developer resources.'
 plans:
 - name: Carbone Plans Pricing
   plan_count: 11
@@ -241,7 +261,7 @@ rules:
   slug: carbone-rules
 score:
   band: thin
-  composite: 34.6
+  composite: 37.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -256,9 +276,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.79
+    base: 38.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.59
+    uncapped: 37.34
   coverage:
     artifact_dirs: 17
     catalog_earned: 50.5
@@ -266,12 +286,12 @@ score:
     catalog_gap: 64.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.0
   facets:
     access_clarity: 21.3
     contract_governance: 13.6
-    contract_quality: 54.4
-    developer_ergonomics: 31.0
+    contract_quality: 61.0
+    developer_ergonomics: 36.5
     discoverability: 73.2
     operational_transparency: 21.4
   needs_work:
@@ -280,22 +300,22 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 34.6
+  previous_composite: 35.3
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 9
+      marker_coverage: 80.0
+      total: 5
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

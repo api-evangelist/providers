@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 71.7
-  scored_at: '2026-11-28'
+  score: 70.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -58,41 +60,100 @@ apis:
   baseurl_source: declared
   description: Many reads, one request, one unit of rate limit.
   name: yappy-biz Batch API
+  phrasing_intents:
+  - id: createBatch
+    intent: Run up to twenty reads in one request
+    question: Can I bundle several GETs into a single request to save rate limit?
+  phrasing_ops: 1
   slug: yappy-biz-batch-api
 - baseURL: https://yappy.biz/api/v1
   baseurl_source: declared
   conformant_ops: 1
   description: What Yappy and its backends cost.
   name: yappy-biz Commerce API
+  phrasing_intents:
+  - id: getPricing
+    intent: Get pricing for Yappy
+    question: How much does Yappy cost?
+  phrasing_ops: 1
   slug: yappy-biz-commerce-api
 - baseURL: https://yappy.biz/api/v1
   baseurl_source: declared
   conformant_ops: 1
   description: Finding your way around the API.
   name: yappy-biz Discovery API
+  phrasing_intents:
+  - id: getServiceIndex
+    intent: Get the service index
+    question: Which endpoints does the Yappy API expose?
+  phrasing_ops: 1
   slug: yappy-biz-discovery-api
 - baseURL: https://yappy.biz/api/v1
   baseurl_source: declared
   conformant_ops: 3
   description: Documentation pages, FAQ, and search.
   name: yappy-biz Documentation API
+  phrasing_intents:
+  - id: listDocs
+    intent: List the documentation index
+    question: What pages are in the Yappy documentation?
+  - id: getDoc
+    intent: Get one documentation page
+    question: How do I read the privacy model page?
+  - id: listFaq
+    intent: List frequently asked questions
+    question: What are the most common questions about Yappy?
+  - id: search
+    intent: Search documentation and FAQ
+    question: How do I find out whether Yappy needs microphone permissions?
+  phrasing_ops: 4
   slug: yappy-biz-documentation-api
 - baseURL: https://yappy.biz/api/v1
   baseurl_source: declared
   description: Asynchronous corpus exports.
   name: yappy-biz Exports API
+  phrasing_intents:
+  - id: createExport
+    intent: Start an export of documentation, FAQ or releases
+    question: How do I export the Yappy FAQ as JSON?
+  - id: getExport
+    intent: Check an export job's status
+    question: Has my export job finished yet?
+  phrasing_ops: 2
   slug: yappy-biz-exports-api
 - baseURL: https://yappy.biz/api/v1
   baseurl_source: declared
   conformant_ops: 2
   description: Features, requirements, and machine compatibility.
   name: yappy-biz Product API
+  phrasing_intents:
+  - id: listFeatures
+    intent: List Yappy's product features
+    question: Which features does Yappy offer and which run on-device?
+  - id: getRequirements
+    intent: Get Yappy's system requirements
+    question: What is the minimum macOS version and CPU architecture for Yappy?
+  - id: checkCompatibility
+    intent: Check if a Mac can run Yappy
+    question: Can my Mac with macOS 14.5 and Apple Silicon run Yappy?
+  phrasing_ops: 3
   slug: yappy-biz-product-api
 - baseURL: https://yappy.biz/api/v1
   baseurl_source: declared
   conformant_ops: 2
   description: Yappy's macOS release history and current version.
   name: yappy-biz Releases API
+  phrasing_intents:
+  - id: listReleases
+    intent: List Yappy releases
+    question: What's new in the latest Yappy release?
+  - id: getLatestRelease
+    intent: Get the current Yappy release
+    question: Which version of Yappy is the updater installing right now?
+  - id: getRelease
+    intent: Get a specific Yappy release
+    question: What did release 0.4.17 change?
+  phrasing_ops: 3
   slug: yappy-biz-releases-api
 artifact_total: 31
 common:
@@ -280,6 +341,10 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/yappy-biz-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://yappy.biz/.well-known/agent-skills/index.json
 created: '2026-10-30'
 description: Yappy is a voice‑agent application for macOS that lets users dictate text and issue commands by holding modifier keys. It operates entirely on‑device, ensuring speech data never leaves the user’s computer. The service offers a free, read‑only public API exposing factual information about Yappy’s features, usage statistics, and supported commands, hosted at https://yappy.biz/api/v1.
 finops:
@@ -342,12 +407,12 @@ overview: 'yappy-biz publishes 1 API contract, indexed on the [APIs.io](https://
   The yappy-biz catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  yappy-biz''s developer surface includes changelog, sandbox, authentication, signup flow, documentation, API reference, getting-started guide, and 32 more developer resources.'
+  yappy-biz''s developer surface includes changelog, sandbox, authentication, signup flow, documentation, API reference, getting-started guide, and 33 more developer resources.'
 plans:
 - name: yappy-biz Plans Pricing
   plan_count: 0
   slug: yappy-biz-plans-pricing
-random_paper: 23
+random_paper: 9
 rate_limits:
 - limit_count: 3
   name: yappy-biz Rate Limits
@@ -372,7 +437,7 @@ scopes:
   summary_line: 5 scopes
 score:
   band: strong
-  composite: 61.8
+  composite: 61.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -387,22 +452,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.31
+    base: 59.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.78
+    uncapped: 61.48
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 31.9
     contract_governance: 35.6
     contract_quality: 76.3
-    developer_ergonomics: 63.6
+    developer_ergonomics: 62.1
     discoverability: 85.0
     operational_transparency: 64.3
   needs_work:
@@ -428,8 +493,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

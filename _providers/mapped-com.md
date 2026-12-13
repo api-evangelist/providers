@@ -45,11 +45,10 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 2
 apis:
 - description: The Mapped API is a single GraphQL endpoint exposing every query, mutation and type of the Mapped building world model (70 queries, 99 mutations), authenticated with a Personal Access Token sent in th
@@ -58,7 +57,7 @@ apis:
 - description: Hosted Mapped Model Context Protocol server with two tool sets - GraphQL generation and execution against the Mapped API, and Mapped ontology navigation. The endpoint answers anonymous tools/list with
   name: Mapped MCP Server
   slug: mapped-mcp-server
-artifact_total: 9
+artifact_total: 8
 common:
 - group: auth
   href: https://artifacts.apis.io/mapped-com/well-known/mapped-com-status-security.txt
@@ -242,14 +241,6 @@ common:
   url: data-license/mapped-com-data-license.yml
 created: '2026-10-18'
 description: Mapped turns any building's systems, sensors, and devices into a structured, real-time world model — the data foundation AI agents and applications need to understand and act on the physical world. Its platform normalizes building data through source and destination connectors and on-premises gateways into an ontology based on Brick, REC and Mapped classes, exposed through the Mapped GraphQL API and a Mapped MCP server for AI agents.
-finops:
-- has_sources: true
-  method: derived
-  name: Mapped Finops
-  primary_unit: subscription
-  service_category: ''
-  slug: mapped-com-finops
-  template: false
 image: https://www.mapped.com/img/og-image.png
 layout: provider
 mcp_servers:
@@ -268,7 +259,7 @@ plans:
 - name: Mapped Plans Pricing
   plan_count: 6
   slug: mapped-com-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Mapped Rate Limits
@@ -280,7 +271,7 @@ scopes:
   summary_line: 9 scopes
 score:
   band: strong
-  composite: 60.1
+  composite: 57.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -289,21 +280,21 @@ score:
       mean: 15.1
       score: 34.3
       weight: 0.15
-    base: 57.19
+    base: 54.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.07
+    uncapped: 57.52
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 52.0
+    artifact_dirs: 30
+    catalog_earned: 49.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 63.0
+    catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 83.0
+    access_clarity: 76.6
     contract_governance: 18.2
-    contract_quality: 40.2
+    contract_quality: 35.1
     developer_ergonomics: 71.4
     discoverability: 85.0
     operational_transparency: 42.9
@@ -313,7 +304,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 58.8
+  previous_composite: 57.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -323,8 +314,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

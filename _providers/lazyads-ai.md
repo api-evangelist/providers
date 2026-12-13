@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Lazy Ads API as documented publicly: 54 operations. Contract generated from the documentation by API Evangelist (2026-11-15); not the provider''s own document.'
@@ -57,6 +59,11 @@ asyncapis:
   name: Lazyads Ai Webhooks
   slug: lazyads-ai-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/lazyads-ai/capabilities/lazyads-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/lazyads-ai-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/lazyads-ai/plans/lazyads-ai-plans-pricing.yml
   title: ''
@@ -212,12 +219,12 @@ overview: 'Lazy Ads publishes 1 API contract indexed on the [APIs.io](https://ap
   The Lazy Ads catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Lazy Ads'' developer surface includes authentication, getting-started guide, documentation, API reference, pricing, engineering blog, and 18 more developer resources.'
+  Lazy Ads'' developer surface includes authentication, getting-started guide, documentation, API reference, pricing, engineering blog, and 19 more developer resources.'
 plans:
 - name: Lazy Ads Plans Pricing
   plan_count: 5
   slug: lazyads-ai-plans-pricing
-random_paper: 19
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -233,7 +240,7 @@ rules:
   slug: lazyads-ai-rules
 score:
   band: developing
-  composite: 50.2
+  composite: 50.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -248,22 +255,22 @@ score:
       mean: 7.06
       score: 66.7
       weight: 0.1
-    base: 42.26
+    base: 42.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.19
+    uncapped: 49.99
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 36.1
-    developer_ergonomics: 42.9
+    developer_ergonomics: 41.9
     discoverability: 75.0
     operational_transparency: 16.7
   previous_composite: 50.2
@@ -281,12 +288,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 66.7
+screenshot: https://apis.io/screenshots/lazyads-ai/lazyads-ai-2026-12-08T224302.png
 security:
 - kind: authentication
   name: Lazy Ads Authentication

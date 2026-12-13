@@ -15,10 +15,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-28'
+  score: 3.8
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: 'Open-source Python ecosystem for Ansys products. The pyansys metapackage bundles 45+ libraries including PyMAPDL (Mechanical APDL), PyFluent (Fluent CFD), PyAEDT (Electronics Desktop / HFSS / Maxwell '
@@ -179,6 +181,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/ansys-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/ansys/pyfluent-mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/ansys/pycfx-mcp
 created: '2026-05-23'
 description: Ansys is a global engineering simulation company (now part of Synopsys) with a deep portfolio spanning structures (Mechanical, LS-DYNA, Motion), fluids (Fluent, CFX, Rocky), electronics (HFSS, Maxwell, SIwave, Icepak), semiconductors (RedHawk, Totem), optics, photonics, materials (Granta), 3D design (Discovery, SpaceClaim), embedded software (SCADE), and systems (optiSLang, Twin Builder). Ansys also runs Ansys Cloud for burst HPC and offers Ansys Apps in the Cloud. The primary public developer surface is PyAnsys — an open-source family of 45+ Python packages on GitHub (ansys/pyansys metapackage) that wrap individual Ansys products as Pythonic interfaces. There is no public web REST API portal; programmatic access is licensed per product and driven through PyAnsys, ACT (Ansys Customization Toolkit), product scripting (MAPDL, Fluent TUI/Scheme), and Ansys Cloud.
 finops:
@@ -198,19 +208,19 @@ network: true
 overview: 'Ansys is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Simulation, Engineering, CAE, CFD, and FEA.
 
 
-  Ansys'' developer surface includes documentation, GitHub presence, engineering blog, YouTube channel, support, pricing, and 24 more developer resources.'
+  Ansys'' developer surface includes documentation, GitHub presence, engineering blog, YouTube channel, support, pricing, and 26 more developer resources.'
 plans:
 - name: Ansys Plans Pricing
   plan_count: 1
   slug: ansys-plans-pricing
-random_paper: 12
+random_paper: 26
 rate_limits:
 - limit_count: 2
   name: Ansys Rate Limits
   slug: ansys-rate-limits
 score:
   band: emerging
-  composite: 20.2
+  composite: 21.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -220,13 +230,13 @@ score:
       score: 0.0
       weight: 0.15
     - against: base
-      contribution: 4.72
+      contribution: 4.61
       facet: open_source
       score: 65.0
       weight: 0.1
-    base: 17.77
+    base: 18.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.23
+    uncapped: 21.26
   coverage:
     artifact_dirs: 11
     catalog_earned: 41.0
@@ -234,12 +244,12 @@ score:
     catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 26.2
+    developer_ergonomics: 31.9
     discoverability: 73.2
     operational_transparency: 23.8
   open_source:
@@ -253,8 +263,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

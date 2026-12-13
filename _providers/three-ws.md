@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -47,14 +49,14 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.2
-  scored_at: '2026-11-28'
+  score: 46.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: three.ws API for 3D AI agents.
   name: three.ws API
   slug: main-api
-artifact_total: 9
+artifact_total: 8
 common:
 - group: operate
   href: https://artifacts.apis.io/three-ws/rate-limits/three-ws-rate-limits.yml
@@ -230,6 +232,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/three-ws-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://three.ws/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://three.ws/.well-known/skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -264,35 +274,30 @@ network: true
 overview: 'three-ws is listed with 1 API on the [APIs.io](https://apis.io/) network: three.ws API. Tagged areas include Company, Artificial Intelligence, 3D, Agents, and Web3.
 
 
-  three-ws'' developer surface includes CLI, changelog, authentication, sandbox, documentation, API reference, getting-started guide, and 31 more developer resources.'
+  three-ws'' developer surface includes CLI, changelog, authentication, sandbox, documentation, API reference, getting-started guide, and 33 more developer resources.'
 plans:
 - name: three-ws Plans Pricing
   plan_count: 3
   slug: three-ws-plans-pricing
-random_paper: 9
+random_paper: 3
 rate_limits:
 - limit_count: 3
   name: three-ws Rate Limits
   slug: three-ws-rate-limits
-scopes:
-- name: three-ws Scopes
-  scope_count: 0
-  slug: three-ws-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 60.9
+  composite: 60.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 1.97
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 28.2
       weight: 0.15
-    base: 57.54
+    base: 58.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.87
+    uncapped: 60.85
   coverage:
     artifact_dirs: 34
     catalog_earned: 64.0
@@ -300,12 +305,12 @@ score:
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -0.1
   facets:
     access_clarity: 80.9
     contract_governance: 4.5
     contract_quality: 28.6
-    developer_ergonomics: 78.6
+    developer_ergonomics: 85.3
     discoverability: 86.7
     operational_transparency: 71.4
   needs_work:
@@ -314,7 +319,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 59.6
+  previous_composite: 60.9
   provenance:
     conformance: derived
     mcp: first-party
@@ -323,9 +328,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 28.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -12,23 +12,23 @@ access_model:
   - plans
   - authentication
   - security
-  - '{''url'': ''https://waf.chaitin.com/'', ''status'': 301, ''note'': ''declared website redirects to https://cyberserval.tech/landing/safeline — a different registrable domain (chaitin.com -> cyberserval.tech), possible rename or acquisition (probed 2026-09-03, roadmap#169)''}'
   trial: false
   try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -37,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.2
-  scored_at: '2026-11-28'
+  score: 25.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 1
@@ -64,8 +65,8 @@ apis:
   description: Access control list rules for blocking and allowing traffic
   name: SafeLine ACL Rules API
   slug: safeline-acl-rules-api
-- baseURL_template: https://{host}:9443
-  baseurl_source: spec_template
+- baseURL: https://waf.chaitin.com:9443
+  baseurl_source: declared
   description: Login and session management
   name: SafeLine Authentication API
   slug: safeline-authentication-api
@@ -99,7 +100,7 @@ apis:
   description: Protected website (application) management
   name: SafeLine Websites API
   slug: safeline-websites-api
-artifact_total: 34
+artifact_total: 68
 collections:
 - collection_type: open
   name: SafeLine Management ACL Rules API
@@ -129,6 +130,67 @@ collections:
   name: SafeLine Management ACL Rules Websites API
   slug: open-safeline-websites-api
 common:
+- group: design
+  href: https://artifacts.apis.io/safeline/rules/safeline-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/safeline-rules.yml
+- group: design
+  href: https://artifacts.apis.io/safeline/rules/safeline-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/safeline-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/safeline/json-ld/safeline-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/safeline-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/safeline/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/safeline/data-model/safeline-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/safeline-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/safeline/errors/safeline-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/safeline-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/safeline/conformance/safeline-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/safeline-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/safeline/llms/safeline-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/safeline-llms.txt
+- group: other
+  href: https://artifacts.apis.io/safeline/hosts/safeline-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/safeline-hosts.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://cyberserval.tech/terms-conditions
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://cyberserval.tech/privacy-policy
+- group: start
+  title: ''
+  type: Login
+  url: https://cyberserval.tech/sign-in
+- group: company
+  title: ''
+  type: Blog
+  url: https://cyberserval.tech/blog
 - group: commercial
   href: https://artifacts.apis.io/safeline/plans/safeline-plans-pricing.yml
   title: ''
@@ -176,10 +238,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/safeline-authentication.yml
-- group: company
-  title: ''
-  type: Website
-  url: https://waf.chaitin.com/
 - group: docs
   title: ''
   type: Documentation
@@ -254,12 +312,99 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/safeline.png
 json_schemas:
+- name: AclRuleListResponse
+  property_count: 3
+  slug: safeline-acl-rule-list-response
 - name: SafeLine ACL Rule
   property_count: 6
   slug: safeline-acl-rule
+- name: ApiTokenListResponse
+  property_count: 3
+  slug: safeline-api-token-list-response
+- name: CertificateListResponse
+  property_count: 3
+  slug: safeline-certificate-list-response
+- name: CertificateResponse
+  property_count: 3
+  slug: safeline-certificate-response
+- name: CreateAclRuleRequest
+  property_count: 4
+  slug: safeline-create-acl-rule-request
+- name: CreateApiTokenResponse
+  property_count: 3
+  slug: safeline-create-api-token-response
+- name: CreatePolicyGroupRequest
+  property_count: 2
+  slug: safeline-create-policy-group-request
+- name: CreateUserRequest
+  property_count: 4
+  slug: safeline-create-user-request
+- name: CreateWebsiteRequest
+  property_count: 6
+  slug: safeline-create-website-request
+- name: GenerateReportRequest
+  property_count: 3
+  slug: safeline-generate-report-request
+- name: LicenseResponse
+  property_count: 3
+  slug: safeline-license-response
+- name: LogListResponse
+  property_count: 3
+  slug: safeline-log-list-response
+- name: LoginRequest
+  property_count: 3
+  slug: safeline-login-request
+- name: LoginResponse
+  property_count: 3
+  slug: safeline-login-response
+- name: NodeInfoResponse
+  property_count: 3
+  slug: safeline-node-info-response
+- name: PolicyGroupListResponse
+  property_count: 3
+  slug: safeline-policy-group-list-response
+- name: PolicyGroupResponse
+  property_count: 3
+  slug: safeline-policy-group-response
+- name: PolicyRuleListResponse
+  property_count: 3
+  slug: safeline-policy-rule-list-response
+- name: ReportListResponse
+  property_count: 3
+  slug: safeline-report-list-response
+- name: SuccessResponse
+  property_count: 3
+  slug: safeline-success-response
+- name: UpdateAclRuleRequest
+  property_count: 4
+  slug: safeline-update-acl-rule-request
+- name: UpdateUserRequest
+  property_count: 4
+  slug: safeline-update-user-request
+- name: UpdateWebsiteRequest
+  property_count: 7
+  slug: safeline-update-website-request
+- name: UserListResponse
+  property_count: 3
+  slug: safeline-user-list-response
+- name: UserResponse
+  property_count: 3
+  slug: safeline-user-response
+- name: WebsiteListResponse
+  property_count: 3
+  slug: safeline-website-list-response
+- name: WebsiteResponse
+  property_count: 3
+  slug: safeline-website-response
 - name: SafeLine Protected Website
   property_count: 9
   slug: safeline-website
+- name: WhitelistRequest
+  property_count: 2
+  slug: safeline-whitelist-request
+- name: WhitelistResponse
+  property_count: 3
+  slug: safeline-whitelist-response
 json_structures:
 - name: SafeLine Acl Rule Structure
   property_count: 0
@@ -283,12 +428,12 @@ overview: 'SafeLine publishes 1 API contract, indexed on the [APIs.io](https://a
   The SafeLine catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SafeLine''s developer surface includes authentication, documentation, and 20 more developer resources.'
+  SafeLine''s developer surface includes engineering blog, authentication, documentation, and 31 more developer resources.'
 plans:
 - name: SafeLine Plans Pricing
   plan_count: 3
   slug: safeline-plans-pricing
-random_paper: 7
+random_paper: 27
 rate_limits:
 - limit_count: 5
   name: SafeLine Rate Limits
@@ -318,18 +463,18 @@ rules:
     warn: 3
   slug: safeline-rules
 score:
-  band: thin
-  composite: 31.5
+  band: developing
+  composite: 40.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 18.6
       weight: 0.15
     - against: base
-      contribution: -0.87
+      contribution: -1.79
       facet: open_source
       score: 25.0
       weight: 0.1
@@ -339,23 +484,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.7
+    base: 42.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.48
+    uncapped: 40.91
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 55.0
+    artifact_dirs: 30
+    catalog_earned: 64.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.0
+    catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.4
   facets:
-    access_clarity: 6.4
-    contract_governance: 27.3
-    contract_quality: 63.0
-    developer_ergonomics: 21.4
-    discoverability: 57.1
+    access_clarity: 34.0
+    contract_governance: 31.8
+    contract_quality: 69.7
+    developer_ergonomics: 25.0
+    discoverability: 64.3
     operational_transparency: 26.2
   open_source:
     applies: true
@@ -363,20 +508,23 @@ score:
   previous_composite: 31.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 8
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -390,6 +538,18 @@ security:
   name: SafeLine Domain Security
   slug: safeline-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 5
+skills:
+- name: safeline-create-and-enable-website
+  slug: safeline-create-and-enable-website
+- name: safeline-create-and-list-policy-groups
+  slug: safeline-create-and-list-policy-groups
+- name: safeline-generate-and-fetch-report
+  slug: safeline-generate-and-fetch-report
+- name: safeline-manage-acl-rules
+  slug: safeline-manage-acl-rules
+- name: safeline-manage-users
+  slug: safeline-manage-users
 slug: safeline
 tags:
 - Proxy
@@ -398,5 +558,4 @@ tags:
 - Open Source
 - Reverse Proxy
 - API Gateway
-website: https://waf.chaitin.com/
 ---

@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-28'
+  score: 33.5
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: The Customer API is for Jiko customers integrating Jiko directly into their own internal systems. It uses OAuth 2.0 (authorization code and client credentials flows) with Private Key JWT client authen
@@ -226,7 +228,7 @@ overview: 'Jiko is listed with 2 APIs on the [APIs.io](https://apis.io/) network
 
 
   Jiko''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, developer portal, and 26 more developer resources.'
-random_paper: 13
+random_paper: 9
 rate_limits:
 - limit_count: 16
   name: Jiko Rate Limits
@@ -238,7 +240,7 @@ scopes:
   summary_line: 25 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 50.8
+  composite: 50.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -247,9 +249,9 @@ score:
       mean: 19.5
       score: 30.4
       weight: 0.15
-    base: 49.19
+    base: 48.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.83
+    uncapped: 50.51
   coverage:
     artifact_dirs: 23
     catalog_earned: 49.0
@@ -257,12 +259,12 @@ score:
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 50.0
   previous_composite: 50.8
@@ -276,8 +278,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

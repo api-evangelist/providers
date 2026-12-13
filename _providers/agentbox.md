@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 7.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The production Agentbox (Reapit Sales) REST API used by approved integration partners to read and write agency CRM data - contacts, listings, properties, staff and offices. The host is live and fronte
@@ -49,6 +51,20 @@ apis:
   slug: agentbox-api
 artifact_total: 4
 common:
+- group: other
+  href: https://artifacts.apis.io/agentbox/hosts/agentbox-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/agentbox-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/agentbox/vendors/agentbox-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/agentbox-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://agentbox.com.au/your-agentbox-quick-start-guide-accelerate
 - group: auth
   href: https://artifacts.apis.io/agentbox/security/agentbox-domain-security.yml
   title: ''
@@ -84,11 +100,6 @@ common:
   title: ''
   type: Conformance
   url: conformance/agentbox-conformance.yml
-- group: build
-  href: https://artifacts.apis.io/agentbox/packages/agentbox-packages.yml
-  title: ''
-  type: Packages
-  url: packages/agentbox-packages.yml
 - group: operate
   href: https://artifacts.apis.io/agentbox/changelog/agentbox-changelog.yml
   title: ''
@@ -98,11 +109,6 @@ common:
   title: ''
   type: ChangeLog
   url: https://www.agentbox.com.au/future-releases
-- group: agent
-  href: https://artifacts.apis.io/agentbox/llms/agentbox-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/agentbox-llms.txt
 - group: company
   title: ''
   type: Website
@@ -199,10 +205,6 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/agentboxau
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/@AgentboxSoftware/featured
 - group: other
   title: ''
   type: ParentCompany
@@ -217,6 +219,14 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/agentbox-privacy-policy.yml
+coverage:
+  checked: '2026-12-07'
+  detail: API spec endpoints return HTTP 401 Unauthorized, requiring an API key, client ID and office ID.
+  evidence:
+  - status: 401
+    url: https://api.agentboxcrm.com.au/openapi.json
+  reason: auth-required
+  state: gated
 created: '2026-07-26'
 description: Agentbox - rebranded Reapit Sales after its acquisition by the UK-headquartered proptech group Reapit - is an Australian real estate CRM and sales platform used by residential sales agencies across Australia and New Zealand, covering contacts and prospecting, listing management, appraisals, vendor management, marketing, agency websites, and a mobile agent app. Its position in the value chain is the agency system of record and, critically, the portal uploader - Agentbox is the system that pushes an agency's for-sale and for-rent listings out to realestate.com.au, domain.com.au, allhomes, commercialrealestate.com.au and dozens of other Australian portals, which in the Australian market is the REAXML feed seam rather than an MLS. Its API posture is honest but closed - a production API gateway is live at api.agentboxcrm.com.au (Tyk, HTTP 401 "Authorization field missing" to anonymous callers, authenticated with an X-API-Key header alongside a Client ID and Office ID), but there
   is no public developer portal, no published reference, and no downloadable machine-readable contract. Access is application-approval only - every third party must complete the Reapit Sales Integrator Application and be reviewed before an agency's API Key, Client ID and Office ID are issued by support. There is no RESO Web API or Data Dictionary certification, no OData $metadata document, and no Universal Property Identifier - RESO is a North American MLS regime with no presence in this Australian vendor's surface - and no open data is published.
@@ -229,15 +239,15 @@ network: true
 overview: 'Agentbox is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Real Estate, Australia, Property Listings, PropTech, and CRM.
 
 
-  Agentbox''s developer surface includes authentication, changelog, engineering blog, documentation, support, pricing, training material, and 32 more developer resources.'
-random_paper: 24
+  Agentbox''s developer surface includes getting-started guide, authentication, changelog, engineering blog, documentation, support, pricing, and 32 more developer resources.'
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Agentbox Rate Limits
   slug: agentbox-rate-limits
 score:
   band: emerging
-  composite: 21.7
+  composite: 24.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -246,22 +256,22 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 21.21
+    base: 23.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.73
+    uncapped: 23.97
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.3
   facets:
     access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 30.2
     discoverability: 66.1
     operational_transparency: 14.3
   jurisdiction:
@@ -275,14 +285,15 @@ score:
   previous_composite: 21.7
   provenance:
     conformance: derived
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

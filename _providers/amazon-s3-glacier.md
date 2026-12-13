@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-28'
+  score: 31.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -57,36 +59,149 @@ apis:
   baseurl_source: declared
   description: The Vaults API from Amazon S3 Glacier — 4 operation(s) for vaults.
   name: Amazon S3 Glacier Vaults API
+  phrasing_intents:
+  - id: CreateVault
+    intent: Create a vault
+    question: How do I create a new vault for storing archives?
+  - id: DeleteVault
+    intent: Delete a vault
+    question: How do I delete a vault that is no longer needed?
+  - id: DescribeVault
+    intent: Get a vault's details
+    question: What is the ARN and creation date of a vault?
+  - id: ListVaults
+    intent: List my vaults
+    question: Which vaults do I own in this region?
+  - id: UploadArchive
+    intent: Upload an archive to a vault
+    question: How do I upload a file to a vault so it can be archived?
+  - id: InitiateJob
+    intent: Start a vault job
+    question: How do I retrieve an archive from a vault?
+  - id: ListJobs
+    intent: List jobs on a vault
+    question: What jobs are running or have finished on a vault?
+  phrasing_ops: 7
   slug: amazon-s3-glacier-vaults-api
 - baseURL: https://glacier.amazonaws.com
   baseurl_source: declared
   description: The S3 Glacier Access Policy API from Amazon S3 Glacier — 1 operation(s) for s3 glacier access policy.
   name: Amazon S3 Glacier S3 Glacier Access Policy API
+  phrasing_intents:
+  - id: DeleteVaultAccessPolicy
+    intent: Delete a vault's access policy
+    question: How do I remove the access policy from a vault?
+  - id: GetVaultAccessPolicy
+    intent: Get a vault's access policy
+    question: What access policy is set on my Glacier vault?
+  - id: SetVaultAccessPolicy
+    intent: Set a vault's access policy
+    question: How do I restrict who can access a Glacier vault?
+  phrasing_ops: 3
   slug: amazon-s3-glacier-access-policy-api
 - baseURL: https://glacier.amazonaws.com
   baseurl_source: declared
   description: The S3 Glacier Lock Policy API from Amazon S3 Glacier — 2 operation(s) for s3 glacier lock policy.
   name: Amazon S3 Glacier S3 Glacier Lock Policy API
+  phrasing_intents:
+  - id: AbortVaultLock
+    intent: Abort a vault lock in progress
+    question: Can I stop the vault locking process before it completes?
+  - id: GetVaultLock
+    intent: Get a vault's lock policy and state
+    question: Is my vault currently locked, and when does its lock expire?
+  - id: InitiateVaultLock
+    intent: Start locking a vault
+    question: How do I put a vault into a locked state?
+  - id: CompleteVaultLock
+    intent: Complete a vault lock
+    question: How do I finish locking a vault once its policy is set?
+  phrasing_ops: 4
   slug: amazon-s3-glacier-lock-policy-api
 - baseURL: https://glacier.amazonaws.com
   baseurl_source: declared
   description: The S3 Glacier Multipart Uploads API from Amazon S3 Glacier — 2 operation(s) for s3 glacier multipart uploads.
   name: Amazon S3 Glacier S3 Glacier Multipart Uploads API
+  phrasing_intents:
+  - id: AbortMultipartUpload
+    intent: Abort an in-progress multipart upload
+    question: How do I cancel a multipart upload that hasn't finished?
+  - id: CompleteMultipartUpload
+    intent: Complete a multipart upload
+    question: How do I finish a multipart upload and save the archive?
+  - id: ListParts
+    intent: List parts of an in-progress multipart upload
+    question: Which parts have been uploaded so far in a multipart upload?
+  - id: UploadMultipartPart
+    intent: Upload a part of an archive
+    question: How do I upload a part of an archive in a multipart upload?
+  - id: InitiateMultipartUpload
+    intent: Start a multipart upload
+    question: How do I start uploading an archive in parts?
+  - id: ListMultipartUploads
+    intent: List in-progress multipart uploads
+    question: Which multipart uploads are still in progress in a vault?
+  phrasing_ops: 6
   slug: amazon-s3-glacier-multipart-uploads-api
 - baseURL: https://glacier.amazonaws.com
   baseurl_source: declared
   description: The S3 Glacier Notification Configuration API from Amazon S3 Glacier — 1 operation(s) for s3 glacier notification configuration.
   name: Amazon S3 Glacier S3 Glacier Notification Configuration API
+  phrasing_intents:
+  - id: DeleteVaultNotifications
+    intent: Delete a vault's notification configuration
+    question: How do I stop notifications from a vault?
+  - id: GetVaultNotifications
+    intent: Get a vault's notification configuration
+    question: Which SNS topic and events is a vault configured to notify on?
+  - id: SetVaultNotifications
+    intent: Configure notifications for a vault
+    question: How do I get an SNS topic notified when archives are archived or deleted?
+  phrasing_ops: 3
   slug: amazon-s3-glacier-notification-configuration-api
 - baseURL: https://glacier.amazonaws.com
   baseurl_source: declared
   description: The S3 Glacier Operations API from Amazon S3 Glacier — 5 operation(s) for s3 glacier operations.
   name: Amazon S3 Glacier S3 Glacier Operations API
+  phrasing_intents:
+  - id: DeleteArchive
+    intent: Delete an archive from a vault
+    question: How do I permanently remove an archive from a Glacier vault?
+  - id: DescribeJob
+    intent: Check the status of a vault job
+    question: Has my archive retrieval or inventory job finished?
+  - id: GetDataRetrievalPolicy
+    intent: Get the data retrieval policy
+    question: What data retrieval policy is set for my account?
+  - id: SetDataRetrievalPolicy
+    intent: Set the data retrieval policy
+    question: How do I change the daily data retrieval limit for my account?
+  - id: GetJobOutput
+    intent: Download the output of a vault job
+    question: How do I download the archive or inventory from a completed job?
+  - id: ListProvisionedCapacity
+    intent: List provisioned capacity units
+    question: Which provisioned capacity units are reserved for my account?
+  - id: PurchaseProvisionedCapacity
+    intent: Purchase provisioned capacity
+    question: How do I buy a provisioned capacity unit for faster retrievals?
+  phrasing_ops: 7
   slug: amazon-s3-glacier-operations-api
 - baseURL: https://glacier.amazonaws.com
   baseurl_source: declared
   description: The S3 Glacier Tags API from Amazon S3 Glacier — 3 operation(s) for s3 glacier tags.
   name: Amazon S3 Glacier S3 Glacier Tags API
+  phrasing_intents:
+  - id: AddTagsToVault
+    intent: Tag a Glacier vault
+    question: How do I tag a Glacier vault with a key and value?
+  - id: ListTagsForVault
+    intent: List tags on a Glacier vault
+    question: Which tags are attached to a Glacier vault?
+  - id: RemoveTagsFromVault
+    intent: Remove tags from a Glacier vault
+    question: How do I remove tags from a Glacier vault?
+  phrasing_ops: 3
   slug: amazon-s3-glacier-tags-api
 artifact_total: 76
 collections:
@@ -635,7 +750,7 @@ plans:
 - name: Amazon S3 Glacier Plans Pricing
   plan_count: 9
   slug: amazon-s3-glacier-plans-pricing
-random_paper: 17
+random_paper: 5
 rate_limits:
 - limit_count: 1
   name: Amazon S3 Glacier Rate Limits
@@ -678,7 +793,7 @@ rules:
   slug: amazon-s3-glacier-spectral-rules
 score:
   band: exemplar
-  composite: 76.4
+  composite: 76.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -693,22 +808,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 72.97
+    base: 73.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.4
+    uncapped: 76.76
   coverage:
-    artifact_dirs: 46
+    artifact_dirs: 47
     catalog_earned: 81.0
     catalog_earned_first_party: 20.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 95.7
     contract_governance: 31.8
-    contract_quality: 81.1
-    developer_ergonomics: 72.0
+    contract_quality: 82.0
+    developer_ergonomics: 72.7
     discoverability: 82.1
     operational_transparency: 54.8
   previous_composite: 76.4
@@ -718,8 +833,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 87.5
-      total: 8
+      marker_coverage: 100.0
+      total: 7
     mcp: derived
     skills: derived
   regulatory:
@@ -728,8 +843,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

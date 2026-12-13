@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 0
 artifact_total: 1
 common:
@@ -76,7 +75,7 @@ name: MakeMyTrip
 nav: Providers
 network: true
 overview: MakeMyTrip is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Travel, Booking, and India.
-random_paper: 25
+random_paper: 27
 score:
   band: minimal
   composite: 2.0
@@ -122,8 +121,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.3
-  scored_at: '2026-11-28'
+  score: 54.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 116
   human_in_the_loop: 5
@@ -194,6 +196,11 @@ apis:
   slug: usertold-ai-user-api
 artifact_total: 41
 common:
+- group: other
+  href: https://artifacts.apis.io/usertold-ai/capabilities/usertold-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/usertold-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/usertold-ai/agentic-access/usertold-ai-agentic-access.yml
   title: ''
@@ -385,12 +392,12 @@ overview: 'UserTold.ai publishes 1 API contract, indexed on the [APIs.io](https:
   The UserTold.ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  UserTold.ai''s developer surface includes CLI, changelog, authentication, support, pricing, documentation, getting-started guide, and 26 more developer resources.'
+  UserTold.ai''s developer surface includes CLI, changelog, authentication, support, pricing, documentation, getting-started guide, and 27 more developer resources.'
 plans:
 - name: UserTold.ai Plans Pricing
   plan_count: 2
   slug: usertold-ai-plans-pricing
-random_paper: 11
+random_paper: 9
 rate_limits:
 - limit_count: 4
   name: UserTold.ai Rate Limits
@@ -410,7 +417,7 @@ rules:
   slug: usertold-ai-rules
 score:
   band: strong
-  composite: 57.3
+  composite: 57.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -425,22 +432,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.03
+    base: 56.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.29
+    uncapped: 57.49
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
     contract_quality: 60.7
-    developer_ergonomics: 58.8
+    developer_ergonomics: 59.8
     discoverability: 83.9
     operational_transparency: 57.1
   previous_composite: 57.3
@@ -460,8 +467,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

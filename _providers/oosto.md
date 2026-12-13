@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Per-deployment REST API and Socket.IO event stream for Oosto OnWatch, the real-time watchlist alerting and person-of-interest monitoring product. Served from the customer's own OnWatch server under th
@@ -137,7 +139,7 @@ overview: 'Oosto is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
 
 
   Oosto''s developer surface includes documentation, support, engineering blog, and 12 more developer resources.'
-random_paper: 18
+random_paper: 4
 score:
   band: thin
   composite: 26.3
@@ -149,9 +151,9 @@ score:
       mean: 17.9
       score: 12.3
       weight: 0.15
-    base: 27.19
+    base: 27.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.35
+    uncapped: 26.27
   coverage:
     artifact_dirs: 14
     catalog_earned: 32.0
@@ -164,7 +166,7 @@ score:
     access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 39.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 57.1
     operational_transparency: 11.9
   jurisdiction:
@@ -183,8 +185,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 12.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

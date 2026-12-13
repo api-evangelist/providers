@@ -16,12 +16,14 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-28'
+  score: 39.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 66
   human_in_the_loop: 0
@@ -53,7 +56,7 @@ agentic_access:
   operation_count: 130
   slug: langfuse-agentic-access
   summary_line: 130 operations · 66 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://cloud.langfuse.com/api/public
   baseurl_source: declared
@@ -643,9 +646,29 @@ apis:
     question: How do I delete an old version of a skill?
   phrasing_ops: 7
   slug: langfuse-unstableskills-api
-- baseURL: https://cloud.langfuse.com/api/public
+- baseURL: https://cloud.langfuse.com
   baseurl_source: declared
-  description: The Annotation Queues API from Langfuse — 5 operation(s) for annotation queues.
+  description: The OrganizationModels API from Langfuse, for organizationmodels.
+  name: Langfuse Organization Models API
+  slug: langfuse-organizationmodels-api
+- baseURL: https://cloud.langfuse.com
+  baseurl_source: declared
+  description: The Skills API from Langfuse, for skills.
+  name: Langfuse Skills API
+  slug: langfuse-skills-api
+- baseURL: https://cloud.langfuse.com
+  baseurl_source: declared
+  description: The UnstableBillableUnits API from Langfuse, for unstablebillableunits.
+  name: Langfuse Unstable Billable Units API
+  slug: langfuse-unstablebillableunits-api
+- baseURL: https://cloud.langfuse.com
+  baseurl_source: declared
+  description: The UnstableTopics API from Langfuse, for unstabletopics.
+  name: Langfuse Unstable Topics API
+  slug: langfuse-unstabletopics-api
+- baseURL: https://cloud.langfuse.com
+  baseurl_source: declared
+  description: The Annotation Queues API from Langfuse, for annotation queues.
   name: Langfuse Annotation Queues API
   phrasing_intents:
   - id: annotationQueues_listQueues
@@ -674,9 +697,9 @@ apis:
     question: How do I take an item out of an annotation queue?
   phrasing_ops: 10
   slug: langfuse-annotation-queues-api
-- baseURL: https://cloud.langfuse.com/api/public
+- baseURL: https://cloud.langfuse.com
   baseurl_source: declared
-  description: The Open Telemetry API from Langfuse — 1 operation(s) for open telemetry.
+  description: The Open Telemetry API from Langfuse, for open telemetry.
   name: Langfuse Open Telemetry API
   phrasing_intents:
   - id: opentelemetry_exportTraces
@@ -684,7 +707,7 @@ apis:
     question: How do I send OpenTelemetry traces to Langfuse for observability?
   phrasing_ops: 1
   slug: langfuse-open-telemetry-api
-artifact_total: 74
+artifact_total: 217
 collections:
 - collection_type: open
   name: langfuse AnnotationQueues API
@@ -774,6 +797,135 @@ collections:
   name: langfuse
   slug: open-langfuse
 common:
+- group: design
+  href: https://artifacts.apis.io/langfuse/rules/langfuse-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/langfuse-rules.yml
+- group: design
+  href: https://artifacts.apis.io/langfuse/json-ld/langfuse-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/langfuse-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/langfuse/vocabulary/langfuse-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/langfuse-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/langfuse/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/langfuse/data-model/langfuse-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/langfuse-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/langfuse/changelog/langfuse-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/langfuse-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://langfuse.com/security
+- group: design
+  href: https://artifacts.apis.io/langfuse/errors/langfuse-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/langfuse-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/langfuse/conformance/langfuse-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/langfuse-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/langfuse/overlays/langfuse-annotation-queues-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/langfuse-annotation-queues-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/langfuse/llms/langfuse-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/langfuse-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/langfuse/mcp/langfuse-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/langfuse-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/langfuse/well-known/langfuse-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/langfuse-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/langfuse/hosts/langfuse-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/langfuse-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/langfuse/integrations/langfuse-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/langfuse-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/langfuse/vendors/langfuse-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/langfuse-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/langfuse/packages/langfuse-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/langfuse-packages.yml
+- group: build
+  href: https://artifacts.apis.io/langfuse/packages/langfuse-packages.yml
+  title: ''
+  type: Packages
+  url: packages/langfuse-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://langfuse.com/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://langfuse.com/support
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.langfuse.com
+- group: auth
+  title: ''
+  type: Security
+  url: https://langfuse.com/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://langfuse.com/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://langfuse.com/press
+- group: other
+  title: ''
+  type: Leadership
+  url: https://langfuse.com/handbook/chapters/team
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://langfuse.com/changelog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://langfuse.com/docs/gateway/get-started/first-request
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://api.reference.langfuse.com\
 - group: company
   title: ''
   type: Blog
@@ -847,15 +999,23 @@ common:
   title: ''
   type: FinOps
   url: finops/langfuse-finops.yml
-- group: agent
-  title: ''
-  type: LlmsText
-  url: https://api.reference.langfuse.com/llms.txt
 - group: other
   href: https://artifacts.apis.io/langfuse/compliance/langfuse-compliance.yml
   title: ''
   type: Attestations
   url: compliance/langfuse-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/langfuse/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/langfuse/langfuse-docs
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://langfuse.com/.well-known/agent-skills/index.json
 created: '2026-05-08'
 description: Langfuse is an open-source LLM engineering platform offering tracing, evaluations, prompt management, datasets, and metrics. The Langfuse API supports both self-hosted and multi-region cloud deployments (US, EU, Japan, HIPAA-compliant US) and integrates with LangChain, LlamaIndex, OpenTelemetry, and any LLM stack.
 finops:
@@ -867,6 +1027,420 @@ finops:
   slug: langfuse-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/langfuse.png
+json_schemas:
+- name: AnnotationQueueItem
+  property_count: 8
+  slug: langfuse-annotation-queue-item
+- name: AnnotationQueue
+  property_count: 6
+  slug: langfuse-annotation-queue
+- name: ApiKeyDeletionResponse
+  property_count: 1
+  slug: langfuse-api-key-deletion-response
+- name: ApiKeyList
+  property_count: 1
+  slug: langfuse-api-key-list
+- name: ApiKeyResponse
+  property_count: 6
+  slug: langfuse-api-key-response
+- name: BlobStorageIntegrationDeletionResponse
+  property_count: 1
+  slug: langfuse-blob-storage-integration-deletion-response
+- name: BlobStorageIntegrationResponse
+  property_count: 21
+  slug: langfuse-blob-storage-integration-response
+- name: BlobStorageIntegrationStatusResponse
+  property_count: 8
+  slug: langfuse-blob-storage-integration-status-response
+- name: BlobStorageIntegrationsResponse
+  property_count: 1
+  slug: langfuse-blob-storage-integrations-response
+- name: Comment
+  property_count: 8
+  slug: langfuse-comment
+- name: CreateAnnotationQueueItemRequest
+  property_count: 3
+  slug: langfuse-create-annotation-queue-item-request
+- name: CreateAnnotationQueueRequest
+  property_count: 3
+  slug: langfuse-create-annotation-queue-request
+- name: CreateBlobStorageIntegrationRequest
+  property_count: 15
+  slug: langfuse-create-blob-storage-integration-request
+- name: CreateCommentRequest
+  property_count: 5
+  slug: langfuse-create-comment-request
+- name: CreateCommentResponse
+  property_count: 1
+  slug: langfuse-create-comment-response
+- name: CreateDatasetItemRequest
+  property_count: 8
+  slug: langfuse-create-dataset-item-request
+- name: CreateDatasetRequest
+  property_count: 5
+  slug: langfuse-create-dataset-request
+- name: CreateDatasetRunItemRequest
+  property_count: 8
+  slug: langfuse-create-dataset-run-item-request
+- name: CreateEvaluationRuleRequest
+  property_count: 5
+  slug: langfuse-create-evaluation-rule-request
+- name: CreateEvaluatorRequest
+  property_count: 0
+  slug: langfuse-create-evaluator-request
+- name: CreateModelRequest
+  property_count: 10
+  slug: langfuse-create-model-request
+- name: CreatePromptRequest
+  property_count: 0
+  slug: langfuse-create-prompt-request
+- name: CreateScoreConfigRequest
+  property_count: 6
+  slug: langfuse-create-score-config-request
+- name: CreateSkillVersionRequest
+  property_count: 2
+  slug: langfuse-create-skill-version-request
+- name: DatasetItem
+  property_count: 11
+  slug: langfuse-dataset-item
+- name: DatasetRunItem
+  property_count: 8
+  slug: langfuse-dataset-run-item
+- name: DatasetRunWithItems
+  property_count: 9
+  slug: langfuse-dataset-run-with-items
+- name: Dataset
+  property_count: 9
+  slug: langfuse-dataset
+- name: DeleteDatasetItemResponse
+  property_count: 1
+  slug: langfuse-delete-dataset-item-response
+- name: DeleteDatasetRunResponse
+  property_count: 1
+  slug: langfuse-delete-dataset-run-response
+- name: DeleteLlmConnectionResponse
+  property_count: 1
+  slug: langfuse-delete-llm-connection-response
+- name: DeleteOrganizationModelResponse
+  property_count: 1
+  slug: langfuse-delete-organization-model-response
+- name: DeleteTraceResponse
+  property_count: 1
+  slug: langfuse-delete-trace-response
+- name: DeletedEvaluationRule
+  property_count: 1
+  slug: langfuse-deleted-evaluation-rule
+- name: DeletedEvaluator
+  property_count: 1
+  slug: langfuse-deleted-evaluator
+- name: EvaluationRule
+  property_count: 9
+  slug: langfuse-evaluation-rule
+- name: EvaluationRulesPage
+  property_count: 2
+  slug: langfuse-evaluation-rules-page
+- name: Evaluator
+  property_count: 0
+  slug: langfuse-evaluator
+- name: EvaluatorVersionsPage
+  property_count: 2
+  slug: langfuse-evaluator-versions-page
+- name: EvaluatorsPage
+  property_count: 2
+  slug: langfuse-evaluators-page
+- name: ExperimentItemsResponse
+  property_count: 2
+  slug: langfuse-experiment-items-response
+- name: ExperimentsResponse
+  property_count: 2
+  slug: langfuse-experiments-response
+- name: GetCommentsResponse
+  property_count: 2
+  slug: langfuse-get-comments-response
+- name: GetMediaResponse
+  property_count: 6
+  slug: langfuse-get-media-response
+- name: GetMediaUploadUrlRequest
+  property_count: 6
+  slug: langfuse-get-media-upload-url-request
+- name: GetMediaUploadUrlResponse
+  property_count: 2
+  slug: langfuse-get-media-upload-url-response
+- name: GetScoresResponse
+  property_count: 2
+  slug: langfuse-get-scores-response
+- name: HealthResponse
+  property_count: 2
+  slug: langfuse-health-response
+- name: IngestionEvent
+  property_count: 0
+  slug: langfuse-ingestion-event
+- name: IngestionResponse
+  property_count: 2
+  slug: langfuse-ingestion-response
+- name: legacyCreateScoreRequest
+  property_count: 14
+  slug: langfuse-legacy-create-score-request
+- name: legacyCreateScoreResponse
+  property_count: 1
+  slug: langfuse-legacy-create-score-response
+- name: legacyMetricsResponse
+  property_count: 1
+  slug: langfuse-legacy-metrics-response
+- name: legacyObservationsViews
+  property_count: 2
+  slug: langfuse-legacy-observations-views
+- name: LlmConnection
+  property_count: 11
+  slug: langfuse-llm-connection
+- name: MembershipDeletionResponse
+  property_count: 2
+  slug: langfuse-membership-deletion-response
+- name: MembershipRequest
+  property_count: 2
+  slug: langfuse-membership-request
+- name: MembershipResponse
+  property_count: 4
+  slug: langfuse-membership-response
+- name: MembershipsResponse
+  property_count: 1
+  slug: langfuse-memberships-response
+- name: MetricsV2Response
+  property_count: 1
+  slug: langfuse-metrics-v2-response
+- name: Model
+  property_count: 14
+  slug: langfuse-model
+- name: ObservationsV2Response
+  property_count: 2
+  slug: langfuse-observations-v2-response
+- name: ObservationsView
+  property_count: 32
+  slug: langfuse-observations-view
+- name: OrganizationApiKeysResponse
+  property_count: 1
+  slug: langfuse-organization-api-keys-response
+- name: OrganizationModel
+  property_count: 7
+  slug: langfuse-organization-model
+- name: OrganizationProjectsResponse
+  property_count: 1
+  slug: langfuse-organization-projects-response
+- name: OtelResourceSpan
+  property_count: 2
+  slug: langfuse-otel-resource-span
+- name: OtelTraceResponse
+  property_count: 0
+  slug: langfuse-otel-trace-response
+- name: PaginatedAnnotationQueueItems
+  property_count: 2
+  slug: langfuse-paginated-annotation-queue-items
+- name: PaginatedAnnotationQueues
+  property_count: 2
+  slug: langfuse-paginated-annotation-queues
+- name: PaginatedDatasetItems
+  property_count: 2
+  slug: langfuse-paginated-dataset-items
+- name: PaginatedDatasetRunItems
+  property_count: 2
+  slug: langfuse-paginated-dataset-run-items
+- name: PaginatedDatasetRuns
+  property_count: 2
+  slug: langfuse-paginated-dataset-runs
+- name: PaginatedDatasets
+  property_count: 2
+  slug: langfuse-paginated-datasets
+- name: PaginatedLlmConnections
+  property_count: 2
+  slug: langfuse-paginated-llm-connections
+- name: PaginatedModels
+  property_count: 2
+  slug: langfuse-paginated-models
+- name: PaginatedOrganizationModels
+  property_count: 2
+  slug: langfuse-paginated-organization-models
+- name: PaginatedSessions
+  property_count: 2
+  slug: langfuse-paginated-sessions
+- name: PatchMediaBody
+  property_count: 4
+  slug: langfuse-patch-media-body
+- name: ProjectDeletionResponse
+  property_count: 2
+  slug: langfuse-project-deletion-response
+- name: Project
+  property_count: 5
+  slug: langfuse-project
+- name: Projects
+  property_count: 1
+  slug: langfuse-projects
+- name: PromptMetaListResponse
+  property_count: 2
+  slug: langfuse-prompt-meta-list-response
+- name: Prompt
+  property_count: 0
+  slug: langfuse-prompt
+- name: ScimUser
+  property_count: 6
+  slug: langfuse-scim-user
+- name: ScoreConfig
+  property_count: 11
+  slug: langfuse-score-config
+- name: ScoreConfigs
+  property_count: 2
+  slug: langfuse-score-configs
+- name: Score
+  property_count: 0
+  slug: langfuse-score
+- name: ServiceProviderConfig
+  property_count: 10
+  slug: langfuse-service-provider-config
+- name: SessionWithTraces
+  property_count: 5
+  slug: langfuse-session-with-traces
+- name: SkillFileContentsResponse
+  property_count: 1
+  slug: langfuse-skill-file-contents-response
+- name: SkillMetaListResponse
+  property_count: 2
+  slug: langfuse-skill-meta-list-response
+- name: SkillVersion
+  property_count: 13
+  slug: langfuse-skill-version
+- name: SubmitFeedbackRequest
+  property_count: 5
+  slug: langfuse-submit-feedback-request
+- name: SubmitFeedbackResponse
+  property_count: 1
+  slug: langfuse-submit-feedback-response
+- name: TraceWithFullDetails
+  property_count: 18
+  slug: langfuse-trace-with-full-details
+- name: Traces
+  property_count: 2
+  slug: langfuse-traces
+- name: unstableBillableUnitsResponse
+  property_count: 2
+  slug: langfuse-unstable-billable-units-response
+- name: unstableCreateDashboardPlacementRequest
+  property_count: 0
+  slug: langfuse-unstable-create-dashboard-placement-request
+- name: unstableCreateDashboardRequest
+  property_count: 4
+  slug: langfuse-unstable-create-dashboard-request
+- name: unstableCreateDashboardWidgetRequest
+  property_count: 8
+  slug: langfuse-unstable-create-dashboard-widget-request
+- name: unstableCreateEvaluationRuleRequest
+  property_count: 7
+  slug: langfuse-unstable-create-evaluation-rule-request
+- name: unstableCreateEvaluatorRequest
+  property_count: 4
+  slug: langfuse-unstable-create-evaluator-request
+- name: unstableCreateSkillVersionRequest
+  property_count: 2
+  slug: langfuse-unstable-create-skill-version-request
+- name: unstableDashboardPlacement
+  property_count: 0
+  slug: langfuse-unstable-dashboard-placement
+- name: unstableDashboard
+  property_count: 7
+  slug: langfuse-unstable-dashboard
+- name: unstableDashboardWidgetList
+  property_count: 2
+  slug: langfuse-unstable-dashboard-widget-list
+- name: unstableDashboardWidget
+  property_count: 11
+  slug: langfuse-unstable-dashboard-widget
+- name: unstableDeleteDashboardWidgetResponse
+  property_count: 1
+  slug: langfuse-unstable-delete-dashboard-widget-response
+- name: unstableDeleteEvaluationRuleResponse
+  property_count: 1
+  slug: langfuse-unstable-delete-evaluation-rule-response
+- name: unstableEvaluationRule
+  property_count: 13
+  slug: langfuse-unstable-evaluation-rule
+- name: unstableEvaluationRules
+  property_count: 2
+  slug: langfuse-unstable-evaluation-rules
+- name: unstableEvaluator
+  property_count: 12
+  slug: langfuse-unstable-evaluator
+- name: unstableEvaluators
+  property_count: 2
+  slug: langfuse-unstable-evaluators
+- name: unstableSkillFileContentsResponse
+  property_count: 1
+  slug: langfuse-unstable-skill-file-contents-response
+- name: unstableSkillMetaListResponse
+  property_count: 2
+  slug: langfuse-unstable-skill-meta-list-response
+- name: unstableSkillVersion
+  property_count: 13
+  slug: langfuse-unstable-skill-version
+- name: unstableTopicAssignmentList
+  property_count: 3
+  slug: langfuse-unstable-topic-assignment-list
+- name: unstableTopicFacet
+  property_count: 8
+  slug: langfuse-unstable-topic-facet
+- name: unstableTopicList
+  property_count: 4
+  slug: langfuse-unstable-topic-list
+- name: unstableTopicMap
+  property_count: 13
+  slug: langfuse-unstable-topic-map
+- name: unstableTopicSummaryList
+  property_count: 3
+  slug: langfuse-unstable-topic-summary-list
+- name: unstableTopicWithStatus
+  property_count: 12
+  slug: langfuse-unstable-topic-with-status
+- name: unstableUpdateDashboardPlacementRequest
+  property_count: 4
+  slug: langfuse-unstable-update-dashboard-placement-request
+- name: unstableUpdateDashboardRequest
+  property_count: 4
+  slug: langfuse-unstable-update-dashboard-request
+- name: unstableUpdateDashboardWidgetRequest
+  property_count: 8
+  slug: langfuse-unstable-update-dashboard-widget-request
+- name: unstableUpdateEvaluationRuleRequest
+  property_count: 7
+  slug: langfuse-unstable-update-evaluation-rule-request
+- name: unstableUpdateSkillLabelsRequest
+  property_count: 1
+  slug: langfuse-unstable-update-skill-labels-request
+- name: unstableUpdateSkillRequest
+  property_count: 1
+  slug: langfuse-unstable-update-skill-request
+- name: UpdateEvaluationRuleRequest
+  property_count: 5
+  slug: langfuse-update-evaluation-rule-request
+- name: UpdateEvaluatorRequest
+  property_count: 0
+  slug: langfuse-update-evaluator-request
+- name: UpdateScoreConfigRequest
+  property_count: 6
+  slug: langfuse-update-score-config-request
+- name: UpdateSkillLabelsRequest
+  property_count: 1
+  slug: langfuse-update-skill-labels-request
+- name: UpdateSkillRequest
+  property_count: 1
+  slug: langfuse-update-skill-request
+- name: UpsertLlmConnectionRequest
+  property_count: 8
+  slug: langfuse-upsert-llm-connection-request
+- name: UpsertOrganizationModelRequest
+  property_count: 3
+  slug: langfuse-upsert-organization-model-request
+jsonld:
+- class_count: 120
+  name: Langfuse Context
+  property_count: 128
+  slug: langfuse-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at langfuse.com over HTTP; 4 tools listed.
@@ -876,97 +1450,105 @@ modified: '2026-10-06'
 name: Langfuse
 nav: Providers
 network: true
-overview: 'Langfuse publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including BlobStorageIntegrations API, Comments API, DatasetItems API, and 32 more. Tagged areas include Artificial Intelligence, LLM, Observability, Open Source, and Evaluation.
+overview: 'Langfuse publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 39 APIs, including BlobStorageIntegrations API, Comments API, DatasetItems API, and 36 more. Tagged areas include Artificial Intelligence, LLM, Observability, Open Source, and Evaluation.
 
 
-  The Langfuse catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Langfuse catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Langfuse''s developer surface includes engineering blog, authentication, documentation, API reference, pricing, GitHub presence, and 12 more developer resources.'
+  Langfuse''s developer surface includes changelog, support, getting-started guide, engineering blog, authentication, documentation, API reference, and 41 more developer resources.'
 plans:
 - name: Langfuse Plans Pricing
   plan_count: 5
   slug: langfuse-plans-pricing
-random_paper: 21
+random_paper: 13
 rate_limits:
 - limit_count: 4
   name: Langfuse Rate Limits
   slug: langfuse-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 93
+  effective_rule_count: 96
   extends:
   - spectral:oas
   name: Langfuse API Rules
-  rule_count: 52
+  rule_count: 55
   severity_counts:
     error: 39
     hint: 0
-    info: 1
-    warn: 12
+    info: 2
+    warn: 14
   slug: langfuse-rules
 score:
-  band: thin
-  composite: 37.1
+  band: exemplar
+  composite: 68.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.87
+      contribution: 2.64
       facet: regulatory
       mean: 15.1
-      score: 20.9
+      score: 32.7
       weight: 0.15
     - against: peer mean
-      contribution: 1.51
+      contribution: 4.29
       facet: upsert
       mean: 7.06
-      score: 22.2
+      score: 50.0
       weight: 0.1
-    base: 34.67
+    base: 61.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.06
+    uncapped: 68.52
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 47.5
+    artifact_dirs: 34
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 30.9
   facets:
-    access_clarity: 25.5
-    contract_governance: 13.6
-    contract_quality: 51.6
-    developer_ergonomics: 23.8
-    discoverability: 75.0
-    operational_transparency: 21.4
+    access_clarity: 48.9
+    contract_governance: 35.6
+    contract_quality: 77.2
+    developer_ergonomics: 64.5
+    discoverability: 88.3
+    operational_transparency: 50.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 37.1
+  previous_composite: 37.6
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 76.9
       derived: 0
-      marker_coverage: 0.0
-      total: 64
+      marker_coverage: 94.9
+      total: 39
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 32.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
-    score: 22.2
+    score: 50.0
 screenshot: https://apis.io/screenshots/langfuse/langfuse-2026-06-20T184307.png
 security:
 - kind: authentication
@@ -980,11 +1562,17 @@ security:
 - kind: vulnerability-disclosure
   name: Langfuse Vulnerability Disclosure
   slug: langfuse-vulnerability-disclosure
-  summary_line: no policy recorded
+  summary_line: Bugcrowd
 - kind: trust-center
   name: Langfuse Trust Center
   slug: langfuse-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
+skill_count: 2
+skills:
+- name: langfuse-create-project-and-api-key
+  slug: langfuse-create-project-and-api-key
+- name: langfuse-dataset-items-workflow
+  slug: langfuse-dataset-items-workflow
 slug: langfuse
 tags:
 - Artificial Intelligence

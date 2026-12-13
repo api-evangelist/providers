@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.3
-  scored_at: '2026-11-28'
+  score: 50.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -82,6 +84,11 @@ apis:
   slug: merchantflow-ai-store-api
 artifact_total: 19
 common:
+- group: other
+  href: https://artifacts.apis.io/merchantflow-ai/capabilities/merchantflow-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/merchantflow-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/merchantflow-ai/agentic-access/merchantflow-ai-agentic-access.yml
   title: ''
@@ -206,6 +213,18 @@ common:
   title: ''
   type: Website
   url: https://merchantflow.ai/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/merchantflow/merchantflow-claude-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://merchantflow.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://dev.merchantflow.ai/.well-known/agent-skills/index.json
 created: '2026-11-18'
 description: MerchantFlow provides a real‑time profit dashboard for ecommerce merchants, integrating with Shopify, WooCommerce, and major advertising platforms. The SaaS platform aggregates sales, cost‑of‑goods‑sold, ad spend, and other financial data to deliver product‑level profitability analytics, automated data sync, and actionable insights. It supports AI assistants like Claude, ChatGPT, and Muse via MCP, and offers a free trial with enterprise‑grade valuation tools.
 json_schemas:
@@ -243,12 +262,12 @@ overview: 'MerchantFlow publishes 1 API contract, indexed on the [APIs.io](https
   The MerchantFlow catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  MerchantFlow''s developer surface includes pricing, engineering blog, getting-started guide, documentation, API reference, authentication, and 21 more developer resources.'
+  MerchantFlow''s developer surface includes pricing, engineering blog, getting-started guide, documentation, API reference, authentication, and 25 more developer resources.'
 plans:
 - name: MerchantFlow Plans Pricing
   plan_count: 4
   slug: merchantflow-ai-plans-pricing
-random_paper: 3
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -269,7 +288,7 @@ scopes:
   summary_line: 9 scopes · authorizationCode
 score:
   band: strong
-  composite: 55.5
+  composite: 54.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -278,22 +297,22 @@ score:
       mean: 15.1
       score: 28.4
       weight: 0.15
-    base: 53.5
+    base: 52.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.5
+    uncapped: 54.3
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.2
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 72.4
-    developer_ergonomics: 58.8
+    developer_ergonomics: 52.8
     discoverability: 80.4
     operational_transparency: 4.8
   needs_work:
@@ -319,13 +338,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/merchantflow-ai/merchantflow-ai-2026-12-08T230808.png
 security:
 - kind: authentication
   name: MerchantFlow Authentication

@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 64.7
-  scored_at: '2026-11-28'
+  score: 66.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -61,47 +63,164 @@ apis:
   baseurl_source: declared
   description: How an agent with no key gets one from inside its own session. The agent creates a claim, shows one link to the human who owns it, and polls until the human has signed in and approved; the key it then
   name: prereason-com Agent access API
+  phrasing_intents:
+  - id: createAgentClaim
+    intent: Start an agent key claim
+    question: How does an agent get an API key without a human knowing it?
+  - id: pollAgentClaim
+    intent: Poll an agent key claim
+    question: Has the human approved my agent's key claim?
+  phrasing_ops: 2
   slug: prereason-com-agent-access-api
 - baseURL: https://api.prereason.com
   baseurl_source: declared
   conformant_ops: 0
   description: One listed company's briefing bought per call, whole or one block at a time, for a company of a market that is live. A key reads the same briefing through GET /api/context when its plan reaches the ma
   name: prereason-com Company Briefings API
+  phrasing_intents:
+  - id: getCompanyBriefing
+    intent: Brief a listed company's financials
+    question: How is a specific listed company valued and financed right now?
+  - id: getCompanyBriefingBlock
+    intent: Get one block of a company's financial data
+    question: Can I get just one block of a company's financial briefing?
+  - id: listCoveredCompanies
+    intent: List companies with financial briefings
+    question: Which companies does PreReason cover with company briefings?
+  phrasing_ops: 3
   slug: prereason-com-company-briefings-api
 - baseURL: https://api.prereason.com
   baseurl_source: declared
   conformant_ops: 1
   description: Briefing-based context endpoints. The primary way to consume PreReason data. Each briefing bundles related metrics with trend analysis and confidence scores.
   name: prereason-com Context API
+  phrasing_intents:
+  - id: getNews
+    intent: Read company filings and federal releases
+    question: What did the Federal Reserve publish about monetary policy this week?
+  - id: getContext
+    intent: Get a pre-computed market context briefing
+    question: What does the macro context say about the current regime and confidence?
+  - id: listBriefingsAlias
+    intent: List briefings at the guessed path
+    question: Which briefing IDs does the catalog return at the path most callers guess first?
+  - id: getBriefingById
+    intent: Get a briefing by its dot-namespaced ID
+    question: Can I fetch a briefing by its dot-namespaced ID with a key?
+  - id: listBriefings
+    intent: List all briefings for my tier
+    question: What context briefings are available to my account tier?
+  phrasing_ops: 5
   slug: prereason-com-context-api
 - baseURL: https://api.prereason.com
   baseurl_source: declared
   conformant_ops: 1
   description: Individual metric data with trend analysis and interpretation
   name: prereason-com Metrics API
+  phrasing_intents:
+  - id: getMetric
+    intent: Get one economic or financial metric with its trend
+    question: What is the 10-year Treasury yield today and is it trending up or down?
+  - id: listMetrics
+    intent: List all available economic metrics
+    question: What economic and financial metrics can I request?
+  - id: getBtcPriceHistory
+    intent: Get Bitcoin price history
+    question: What has the Bitcoin price been over the last year?
+  phrasing_ops: 3
   slug: prereason-com-metrics-api
 - baseURL: https://api.prereason.com
   baseurl_source: declared
   description: Convenience aliases that forward to context briefings. Same auth, same response. Use these for quick access or human-friendly URLs.
   name: prereason-com Short URLs API
+  phrasing_intents:
+  - id: shortBtc
+    intent: Get a quick Bitcoin price and trend check
+    question: What is Bitcoin's price and trend direction today?
+  - id: shortBtcContext
+    intent: Get Bitcoin on-chain and liquidity context
+    question: What are active addresses and hash ribbon doing for Bitcoin?
+  - id: shortBtcPulse
+    intent: Get a 24-hour Bitcoin pulse check
+    question: What was Bitcoin's 24-hour price change and volume?
+  - id: shortBtcGrid
+    intent: Check Bitcoin network stress
+    question: Is Bitcoin block production under stress?
+  - id: shortBtcMomentum
+    intent: Get Bitcoin's 90-day momentum
+    question: How strong is the Bitcoin price trend over 90 days?
+  - id: shortBtcOnchain
+    intent: Get Bitcoin on-chain analytics
+    question: What are active addresses and transaction volume on Bitcoin?
+  - id: shortBtcMiners
+    intent: Check Bitcoin miner health
+    question: Are Bitcoin miners under energy stress?
+  - id: shortBtcEtf
+    intent: Get spot Bitcoin ETF flows
+    question: What are the daily net flows into spot Bitcoin ETFs?
+  phrasing_ops: 33
   slug: prereason-com-short-urls-api
 - baseURL: https://api.prereason.com
   baseurl_source: declared
   description: Health, status, and version endpoints
   name: prereason-com System API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check the API is up
+    question: Is the PreReason API up right now?
+  - id: getHealthReady
+    intent: Check database readiness
+    question: Is the database responding fast enough for my uptime monitor?
+  - id: getStatus
+    intent: View public system status
+    question: What is the current operational status of the API, database and data pipeline?
+  - id: getVersionConfig
+    intent: Get the current API version
+    question: Which API version is the server on?
+  - id: getHeadline
+    intent: Get key market metrics
+    question: What are the headline market metrics for my dashboard?
+  - id: getOpenApiJson
+    intent: Download the OpenAPI JSON spec
+    question: Where can I download the OpenAPI specification as JSON?
+  - id: getOpenApiYaml
+    intent: Download the OpenAPI YAML spec
+    question: Can I get the OpenAPI specification as YAML?
+  - id: getOpenApiUi
+    intent: Open the interactive API reference
+    question: Where is the browsable API reference with try-it-out?
+  phrasing_ops: 10
   slug: prereason-com-system-api
 - baseURL: https://api.prereason.com
   baseurl_source: declared
   description: 'Per-company corporate Bitcoin treasury holdings with provenance. The btc.treasury briefing interprets and ranks the top holders; these endpoints are the lookup surface for every tracked company, with '
   name: prereason-com Treasury Holdings API
+  phrasing_intents:
+  - id: listTreasuryHoldings
+    intent: List public companies' Bitcoin holdings
+    question: Which public companies hold Bitcoin in their treasuries?
+  - id: getTreasuryHolding
+    intent: Get one company's Bitcoin treasury holding
+    question: How much Bitcoin does a specific company hold?
+  phrasing_ops: 2
   slug: prereason-com-treasury-holdings-api
 - baseURL: https://api.prereason.com
   baseurl_source: declared
   description: 'Change events, pushed by webhook to an account''s registered addresses or read from the feed. What changed since a cursor: a live briefing''s state label, a tracked release, and, for the companies a rea'
   name: prereason-com Webhooks API
+  phrasing_intents:
+  - id: getChangeEvents
+    intent: See what changed since my last read
+    question: What changed in the markets since my last read?
+  phrasing_ops: 1
   slug: prereason-com-webhooks-api
 artifact_total: 25
 common:
+- group: other
+  href: https://artifacts.apis.io/prereason-com/capabilities/prereason-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/prereason-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/prereason-com/agentic-access/prereason-com-agentic-access.yml
   title: ''
@@ -284,6 +403,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/prereason-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/prereason/mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://prereason.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.prereason.com/.well-known/agent-skills/index.json
 created: '2026-10-31'
 description: PreReason provides a Financial Market Context API and MCP server designed for AI agents. It delivers macroeconomic, rates, bonds, FX, commodities, company and Bitcoin data in a single briefing, including interpreted trends, momentum, percentile rankings, cross‑asset correlations and regime classification. Each figure is dated, sourced, and available as markdown or JSON, enabling seamless integration with LLMs and agent frameworks.
 finops:
@@ -328,12 +459,12 @@ overview: 'prereason-com publishes 1 API contract, indexed on the [APIs.io](http
   The prereason-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  prereason-com''s developer surface includes authentication, documentation, API reference, pricing, signup flow, and 33 more developer resources.'
+  prereason-com''s developer surface includes authentication, documentation, API reference, pricing, signup flow, and 37 more developer resources.'
 plans:
 - name: prereason-com Plans Pricing
   plan_count: 5
   slug: prereason-com-plans-pricing
-random_paper: 13
+random_paper: 23
 rate_limits:
 - limit_count: 8
   name: prereason-com Rate Limits
@@ -353,7 +484,7 @@ rules:
   slug: prereason-com-rules
 score:
   band: strong
-  composite: 58.8
+  composite: 58.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -368,22 +499,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.58
+    base: 57.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.84
+    uncapped: 58.66
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 81.8
     catalog_earned_first_party: 24.0
     catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 71.8
-    developer_ergonomics: 42.1
+    developer_ergonomics: 41.2
     discoverability: 76.7
     operational_transparency: 42.9
   needs_work:
@@ -409,8 +540,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

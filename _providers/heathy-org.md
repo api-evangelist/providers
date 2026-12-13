@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 3.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -97,7 +99,7 @@ overview: 'Heathy is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
 
   Heathy''s developer surface includes documentation and 8 more developer resources.'
-random_paper: 2
+random_paper: 8
 score:
   band: minimal
   composite: 10.1
@@ -109,11 +111,11 @@ score:
       mean: 12.1
       score: 6.3
       weight: 0.15
-    base: 11.01
+    base: 10.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.14
+    uncapped: 10.1
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 22.0
     catalog_earned_first_party: 0.0
     catalog_gap: 93.0
@@ -124,7 +126,7 @@ score:
     access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 57.1
     operational_transparency: 0.0
   needs_work:
@@ -142,13 +144,14 @@ score:
     regime: Health
     regime_id: health
     score: 6.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/heathy-org/heathy-org-2026-12-08T214120.png
 security:
 - kind: domain-security
   name: Heathy Domain Security

@@ -1,23 +1,25 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
   label: Paid
   onboarding: unknown
   pricing: paid
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,16 +34,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-28'
+  score: 30.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -49,7 +52,7 @@ agentic_access:
   operation_count: 42
   slug: aerodatabox-agentic-access
   summary_line: 42 operations · 4 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://prod.api.market/api/v1/aedbx/aerodatabox
   baseurl_source: declared
@@ -233,7 +236,7 @@ apis:
     question: By how much is a specific flight delayed on average?
   phrasing_ops: 8
   slug: aerodatabox-statistical-api-api
-artifact_total: 370
+artifact_total: 374
 collections:
 - collection_type: open
   name: AeroDataBox API - Aviation and Flight Aircraft API API
@@ -263,6 +266,84 @@ collections:
   name: AeroDataBox API - Aviation and Flight API
   slug: open-aerodatabox
 common:
+- group: design
+  href: https://artifacts.apis.io/aerodatabox/rules/aerodatabox-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aerodatabox-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aerodatabox/rules/aerodatabox-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aerodatabox-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aerodatabox/rules/aerodatabox-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aerodatabox-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aerodatabox/vocabulary/aerodatabox-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/aerodatabox-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/aerodatabox/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/aerodatabox/data-model/aerodatabox-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/aerodatabox-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/aerodatabox/errors/aerodatabox-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/aerodatabox-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/aerodatabox/conformance/aerodatabox-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/aerodatabox-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/aerodatabox/overlays/aerodatabox-aircraft-api-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/aerodatabox-aircraft-api-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/aerodatabox/llms/aerodatabox-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/aerodatabox-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/aerodatabox/well-known/aerodatabox-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/aerodatabox-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/aerodatabox/hosts/aerodatabox-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/aerodatabox-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/aerodatabox/vendors/aerodatabox-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/aerodatabox-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aerodatabox.com/news
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.api.market/getting-started
+- group: auth
+  href: https://artifacts.apis.io/aerodatabox/authentication/aerodatabox-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/aerodatabox-authentication.yml
 - group: other
   href: https://artifacts.apis.io/aerodatabox/capabilities/aerodatabox-capability-edges.yml
   title: ''
@@ -352,6 +433,14 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/aerodatabox-context.jsonld
+coverage:
+  checked: '2026-12-07'
+  detail: OpenAPI spec exists but could not be linked due to YAML formatting constraints preventing entry addition.
+  evidence:
+  - status: 200
+    url: https://doc.aerodatabox.com/docs/openapi-direct-v1.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2025-02-24'
 description: AeroDataBox is an affordable aviation and flight data API platform tailored for small and medium businesses, individual developers, researchers, and students. Founded in 2019, the platform provides real-time and historical flight status, aircraft information, airport data, delay statistics, and flight alert webhooks through a RESTful API available on RapidAPI and API.Market. AeroDataBox covers global aviation data across airlines, aircraft, airports, and flight operations.
 examples:
@@ -1380,18 +1469,18 @@ modified: '2026-10-06'
 name: AeroDataBox
 nav: Providers
 network: true
-overview: 'AeroDataBox publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Aircraft API, Airport API, Flight Alert API, and 5 more. Tagged areas include Aviation, Flights, Aerospace, Flight Data, and Airport Data.
+overview: 'AeroDataBox publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Aircraft API, Airport API, Flight Alert API, and 5 more. Tagged areas include Aviation, Flights, Aerospace, Flight Data, and Airport Data.
 
 
-  The AeroDataBox catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The AeroDataBox catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  AeroDataBox''s developer surface includes engineering blog, documentation, developer portal, pricing, and 16 more developer resources.'
+  AeroDataBox''s developer surface includes getting-started guide, authentication, engineering blog, documentation, developer portal, pricing, and 30 more developer resources.'
 plans:
 - name: AeroDataBox Plans Pricing
   plan_count: 1
   slug: aerodatabox-plans-pricing
-random_paper: 18
+random_paper: 14
 rate_limits:
 - limit_count: 2
   name: AeroDataBox Rate Limits
@@ -1409,6 +1498,18 @@ rules:
     warn: 3
   slug: aerodatabox-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 97
+  extends:
+  - spectral:oas
+  name: AeroDataBox API Rules
+  rule_count: 56
+  severity_counts:
+    error: 49
+    hint: 0
+    info: 2
+    warn: 5
+  slug: aerodatabox-rules
+- authorship: generated
   effective_rule_count: 74
   extends:
   - spectral:oas
@@ -1421,15 +1522,15 @@ rules:
     warn: 18
   slug: aerodatabox-spectral-rules
 score:
-  band: thin
-  composite: 37.5
+  band: developing
+  composite: 46.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1437,50 +1538,63 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 38.61
+    base: 46.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.54
+    uncapped: 46.79
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 61.0
+    artifact_dirs: 34
+    catalog_earned: 70.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 54.0
+    catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.3
   facets:
     access_clarity: 29.8
-    contract_governance: 27.3
-    contract_quality: 68.6
-    developer_ergonomics: 21.4
-    discoverability: 73.2
+    contract_governance: 31.8
+    contract_quality: 75.3
+    developer_ergonomics: 45.9
+    discoverability: 85.7
     operational_transparency: 4.8
   previous_composite: 37.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 8
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/aerodatabox/aerodatabox-2026-06-20T165508.png
 security:
+- kind: authentication
+  name: AeroDataBox Authentication
+  slug: aerodatabox-authentication
+  summary_line: apiKey · 1 scheme
 - kind: domain-security
   name: AeroDataBox Domain Security
   slug: aerodatabox-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 2
+skills:
+- name: get-aircraft
+  slug: aerodatabox-get_aircraft
+- name: aerodatabox-manage-webhook-subscription
+  slug: aerodatabox-manage-webhook-subscription
 slug: aerodatabox
 tags:
 - Aviation

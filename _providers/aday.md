@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,14 +42,19 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
-- group: company
+- group: other
+  href: https://artifacts.apis.io/aday/hosts/aday-hosts.yml
   title: ''
-  type: Website
-  url: https://www.thisisaday.com
+  type: Hosts
+  url: hosts/aday-hosts.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/thisisaday
 - group: operate
   title: ''
   type: FAQ
@@ -65,6 +72,13 @@ common:
   title: ''
   type: DomainSecurity
   url: security/aday-domain-security.yml
+coverage:
+  detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
+  evidence:
+  - status: null
+    url: https://www.thisisaday.com
+  reason: no-developer-program
+  state: none
 created: '2026-07-17'
 description: Aday is a direct-to-consumer sustainable fashion brand founded in 2015 in New York City by Nina Faulhaber and Meg He. It designs technical, long-lasting capsule wardrobes built for outfit repetition, using custom recycled fabrics (including post-consumer recycled plastic) and plant-based, beechwood-derived materials produced in closed-loop processes. Aday has raised more than $10 million in venture capital, is backed by Cowboy Ventures, and has been named one of Fast Company's Most Innovative Companies, with coverage in Vogue, Refinery29, and Conde Nast Traveler. The company sells globally through its Shopify-powered storefront at thisisaday.com and does not publish a public developer API. This profile was created as an API Evangelist network stub from Cowboy Ventures' portfolio and enriched with company identity and domain-security signals; the storefront returned a Shopify "store is unavailable" lock at the time of the enrichment probe.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/aday.png
@@ -76,11 +90,11 @@ network: true
 overview: 'Aday is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Fashion, Apparel, and E-Commerce.
 
 
-  Aday''s developer surface includes FAQ, support, and 3 more developer resources.'
-random_paper: 25
+  Aday''s developer surface includes FAQ, support, and 4 more developer resources.'
+random_paper: 23
 score:
   band: minimal
-  composite: 4.2
+  composite: 4.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -89,34 +103,41 @@ score:
       mean: 15.1
       score: 2.0
       weight: 0.15
-    base: 6.16
+    base: 6.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 4.2
+    uncapped: 4.8
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
     access_clarity: 4.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 48.2
-    operational_transparency: 0.0
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: no_resolvable_host
   previous_composite: 4.2
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 2.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -138,5 +159,4 @@ tags:
 - Direct to Consumer
 - Retail
 - Shopify
-website: https://www.thisisaday.com
 ---

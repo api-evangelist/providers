@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,16 +34,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-28'
+  score: 34.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 215
   human_in_the_loop: 1
@@ -61,24 +63,18 @@ apis:
 - description: REST API for accessing clinical documentation including progress notes, medications, vital signs, and clinical observations recorded during care visits. Supports integration with EMR/EHR systems and c
   name: AlayaCare Clinical API
   slug: alayacare-clinical-api
-- baseURL: https://[tenant].[environment].alayacare.[domain]/ext/api/v2/tasks/
-  baseurl_source: declared
-  description: REST API (v1 and v2) for managing care tasks assigned to clients and employees within AlayaCare. Supports creating, retrieving, and updating task records. Tasks v2 adds expanded capabilities. Used for
+- description: REST API (v1 and v2) for managing care tasks assigned to clients and employees within AlayaCare. Supports creating, retrieving, and updating task records. Tasks v2 adds expanded capabilities. Used for
   name: AlayaCare Tasks API
-  slug: alayacare-tasks-api
-- baseURL: https://[tenant].[environment].alayacare.[domain]/ext/api/v2/tasks/forms20
-  baseurl_source: declared
-  description: 'REST API for accessing digital form submissions captured during care delivery, including assessment forms, intake forms, and clinical documentation forms. Updated November 2024 with Forms v2 support. '
+  slug: alayacare-tasks-api-2
+- description: 'REST API for accessing digital form submissions captured during care delivery, including assessment forms, intake forms, and clinical documentation forms. Updated November 2024 with Forms v2 support. '
   name: AlayaCare Forms API
-  slug: alayacare-forms-api
+  slug: alayacare-forms-api-2
 - description: REST API for financial operations within AlayaCare, including billing records, invoices, and accounting data. Supports integration with payroll systems, financial reporting tools, and ERP platforms. A
   name: AlayaCare Accounting API
   slug: alayacare-accounting-api
-- baseURL: https://[tenant].[environment].alayacare.[domain]/ext/api/v2/
-  baseurl_source: declared
-  description: REST API for managing medication records associated with client care plans in AlayaCare. Supports retrieval of medication lists, dosage information, and administration records for integration with pha
+- description: REST API for managing medication records associated with client care plans in AlayaCare. Supports retrieval of medication lists, dosage information, and administration records for integration with pha
   name: AlayaCare Medication API
-  slug: alayacare-medication-api
+  slug: alayacare-medication-api-2
 - description: REST API for the AlayaMarket staffing marketplace enabling supply and demand organizations to exchange shift offers and staffing requests. Demand organizations use Outbox APIs to publish staffing need
   name: AlayaMarket Marketplace API
   slug: alayamarket-marketplace-api
@@ -135,11 +131,6 @@ apis:
   description: The Billing Periods API from AlayaCare — 4 operation(s) for billing periods.
   name: AlayaCare Billing Periods API
   slug: alayacare-billing-periods-api
-- baseURL: https://[tenant].[environment].alayacare.[domain]/ext/api/v2/patients/
-  baseurl_source: declared
-  description: Branch related endpoints.
-  name: AlayaCare Branches API
-  slug: alayacare-branches-api
 - baseURL: https://[tenant].[environment].alayacare.[domain]/ext/api/v2/patients/
   baseurl_source: declared
   description: The Bulk Actions API from AlayaCare — 2 operation(s) for bulk actions.
@@ -297,11 +288,6 @@ apis:
   slug: alayacare-form-template-inbox-api
 - baseURL: https://[tenant].[environment].alayacare.[domain]/ext/api/v2/patients/
   baseurl_source: declared
-  description: The Forms API from AlayaCare — 1 operation(s) for forms.
-  name: AlayaCare Forms API
-  slug: alayacare-forms-api
-- baseURL: https://[tenant].[environment].alayacare.[domain]/ext/api/v2/patients/
-  baseurl_source: declared
   description: The Funders API from AlayaCare — 2 operation(s) for funders.
   name: AlayaCare Funders API
   slug: alayacare-funders-api
@@ -310,11 +296,6 @@ apis:
   description: The Goals API from AlayaCare — 5 operation(s) for goals.
   name: AlayaCare Goals API
   slug: alayacare-goals-api
-- baseURL: https://[tenant].[environment].alayacare.[domain]/ext/api/v2/patients/
-  baseurl_source: declared
-  description: Client group related endpoints.
-  name: AlayaCare Groups API
-  slug: alayacare-groups-api
 - baseURL: https://[tenant].[environment].alayacare.[domain]/ext/api/v2/patients/
   baseurl_source: declared
   description: The Interventions API from AlayaCare — 5 operation(s) for interventions.
@@ -342,11 +323,6 @@ apis:
   slug: alayacare-medication-administration-api
 - baseURL: https://[tenant].[environment].alayacare.[domain]/ext/api/v2/patients/
   baseurl_source: declared
-  description: The Medication API from AlayaCare — 5 operation(s) for medication.
-  name: AlayaCare Medication API
-  slug: alayacare-medication-api
-- baseURL: https://[tenant].[environment].alayacare.[domain]/ext/api/v2/patients/
-  baseurl_source: declared
   description: The Medication settings API from AlayaCare — 3 operation(s) for medication settings.
   name: AlayaCare Medication settings API
   slug: alayacare-medication-settings-api
@@ -365,11 +341,6 @@ apis:
   description: The message sys_admin API from AlayaCare — 2 operation(s) for message sys_admin.
   name: AlayaCare message sys_admin API
   slug: alayacare-message-sys-admin-api
-- baseURL: https://[tenant].[environment].alayacare.[domain]/ext/api/v2/patients/
-  baseurl_source: declared
-  description: The Note Types API from AlayaCare — 1 operation(s) for note types.
-  name: AlayaCare Note Types API
-  slug: alayacare-note-types-api
 - baseURL: https://[tenant].[environment].alayacare.[domain]/ext/api/v2/patients/
   baseurl_source: declared
   description: The offer inbox API from AlayaCare — 4 operation(s) for offer inbox.
@@ -418,11 +389,6 @@ apis:
   slug: alayacare-premiums-api
 - baseURL: https://[tenant].[environment].alayacare.[domain]/ext/api/v2/patients/
   baseurl_source: declared
-  description: Profile attribute related endpoints.
-  name: AlayaCare Profile API
-  slug: alayacare-profile-api
-- baseURL: https://[tenant].[environment].alayacare.[domain]/ext/api/v2/patients/
-  baseurl_source: declared
   description: The Progress Notes API from AlayaCare — 3 operation(s) for progress notes.
   name: AlayaCare Progress Notes API
   slug: alayacare-progress-notes-api
@@ -461,11 +427,6 @@ apis:
   description: The sequence sys_admin API from AlayaCare — 1 operation(s) for sequence sys_admin.
   name: AlayaCare sequence sys_admin API
   slug: alayacare-sequence-sys-admin-api
-- baseURL: https://[tenant].[environment].alayacare.[domain]/ext/api/v2/patients/
-  baseurl_source: declared
-  description: The Service Codes API from AlayaCare — 2 operation(s) for service codes.
-  name: AlayaCare Service Codes API
-  slug: alayacare-service-codes-api
 - baseURL: https://[tenant].[environment].alayacare.[domain]/ext/api/v2/patients/
   baseurl_source: declared
   description: The Service Forms API from AlayaCare — 1 operation(s) for service forms.
@@ -583,11 +544,6 @@ apis:
   slug: alayacare-visit-verification-api
 - baseURL: https://[tenant].[environment].alayacare.[domain]/ext/api/v2/patients/
   baseurl_source: declared
-  description: The Visits API from AlayaCare — 8 operation(s) for visits.
-  name: AlayaCare Visits API
-  slug: alayacare-visits-api
-- baseURL: https://[tenant].[environment].alayacare.[domain]/ext/api/v2/patients/
-  baseurl_source: declared
   description: The Vital Metadata API from AlayaCare — 2 operation(s) for vital metadata.
   name: AlayaCare Vital Metadata API
   slug: alayacare-vital-metadata-api
@@ -606,7 +562,47 @@ apis:
   description: The work session outbox API from AlayaCare — 1 operation(s) for work session outbox.
   name: AlayaCare work session outbox API
   slug: alayacare-work-session-outbox-api
-artifact_total: 238
+- baseURL: https://homecare.alayacare.ca/ext/api/v2/employees
+  baseurl_source: declared
+  description: Branch related endpoints.
+  name: AlayaCare Branches API
+  slug: alayacare-branches-api
+- baseURL: https://homecare.alayacare.ca/ext/api/v2/clinical
+  baseurl_source: declared
+  description: The Forms API from AlayaCare, for forms.
+  name: AlayaCare Forms API
+  slug: alayacare-forms-api
+- baseURL: https://homecare.alayacare.ca/ext/api/v2/employees
+  baseurl_source: declared
+  description: Client group related endpoints.
+  name: AlayaCare Groups API
+  slug: alayacare-groups-api
+- baseURL: https://homecare.alayacare.ca/ext/api/v2/clinical
+  baseurl_source: declared
+  description: The Medication API from AlayaCare, for medication.
+  name: AlayaCare Medication API
+  slug: alayacare-medication-api
+- baseURL: https://homecare.alayacare.ca/ext/api/v2/clinical
+  baseurl_source: declared
+  description: The Note Types API from AlayaCare, for note types.
+  name: AlayaCare Note Types API
+  slug: alayacare-note-types-api
+- baseURL: https://homecare.alayacare.ca/ext/api/v2/employees
+  baseurl_source: declared
+  description: Profile attribute related endpoints.
+  name: AlayaCare Profile API
+  slug: alayacare-profile-api
+- baseURL: https://example.alayacare.com/ext/api/v2/accounting
+  baseurl_source: declared
+  description: The Service Codes API from AlayaCare, for service codes.
+  name: AlayaCare Service Codes API
+  slug: alayacare-service-codes-api
+- baseURL: https://homecare.alayacare.ca/ext/api/v2/tasks/forms20
+  baseurl_source: declared
+  description: The Visits API from AlayaCare, for visits.
+  name: AlayaCare Visits API
+  slug: alayacare-visits-api
+artifact_total: 473
 collections:
 - collection_type: open
   name: AlayaCare Accounting Accounts API
@@ -921,6 +917,93 @@ collections:
   name: AlayaCare Accounting Accounts work session outbox API
   slug: open-alayacare-work-session-outbox-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/alayacare/well-known/alayacare-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/alayacare-well-known.yml
+- group: design
+  href: https://artifacts.apis.io/alayacare/rules/alayacare-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/alayacare-rules.yml
+- group: design
+  href: https://artifacts.apis.io/alayacare/rules/alayacare-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/alayacare-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/alayacare/json-ld/alayacare-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/alayacare-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/alayacare/vocabulary/alayacare-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/alayacare-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/alayacare/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/alayacare/data-model/alayacare-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/alayacare-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/alayacare/errors/alayacare-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/alayacare-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/alayacare/conformance/alayacare-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/alayacare-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/alayacare/overlays/alayacare-branches-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/alayacare-branches-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/alayacare/llms/alayacare-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/alayacare-llms.txt
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://alayacare.com/terms-and-conditions-2/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://alayacare.com/privacy-policy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://alayacare.com/newsroom/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://alayacare.com/leadership/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.alayacare.com/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://alayacare.com/platform/overview/whats-new/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.alayacare.com/reference
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.alayacare.com/docs/getting-started
 - group: other
   href: https://artifacts.apis.io/alayacare/capabilities/alayacare-capability-edges.yml
   title: ''
@@ -953,10 +1036,6 @@ common:
   title: ''
   type: GitHub
   url: https://github.com/alayacare
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/alayacare/
 - group: company
   title: ''
   type: Blog
@@ -999,6 +1078,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/alayacare-data-license.yml
+coverage:
+  checked: '2026-12-07'
+  detail: Developer docs require login and provide no machine‑readable OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://developer.alayacare.com/docs/getting-started
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-06-13'
 description: AlayaCare is a cloud-based home and community care management platform providing REST APIs for managing client profiles, scheduling visits, documenting clinical care, processing billing and accounting, and tracking patient outcomes. The platform serves home care agencies, nursing registries, and government-funded community care programs globally. APIs cover clients, employees, scheduling, clinical records, tasks, forms, medications, accounting, and file management, with integration via REST and AWS SQS event streaming. AlayaCare also offers AlayaMarket, a staffing marketplace API for matching supply and demand organizations, and AlayaCare Residential for residential aged care settings.
 examples:
@@ -1018,39 +1105,729 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/alayacare.png
 json_schemas:
+- name: AccountList
+  property_count: 4
+  slug: alayacare-account-list
+- name: Account
+  property_count: 8
+  slug: alayacare-account
 - name: AlayaCare Accounting API Schemas
   property_count: 0
   slug: alayacare-accounting
+- name: ActivityCodeList
+  property_count: 4
+  slug: alayacare-activity-code-list
+- name: AttachmentAction
+  property_count: 2
+  slug: alayacare-attachment-action
+- name: BillCodeCollectionQuerySchema
+  property_count: 25
+  slug: alayacare-bill-code-collection-query-schema
+- name: BillCodeCreateSchema
+  property_count: 25
+  slug: alayacare-bill-code-create-schema
+- name: BillCodeRateCreateSchema
+  property_count: 7
+  slug: alayacare-bill-code-rate-create-schema
+- name: BillCodeRateQuerySchema
+  property_count: 8
+  slug: alayacare-bill-code-rate-query-schema
+- name: BillCodeRateRRuleCreateSchema
+  property_count: 6
+  slug: alayacare-bill-code-rate-rrule-create-schema
+- name: BillCodeRateRRuleQuerySchema
+  property_count: 7
+  slug: alayacare-bill-code-rate-rrule-query-schema
+- name: BillCodeRateRRuleUpdateSchema
+  property_count: 6
+  slug: alayacare-bill-code-rate-rrule-update-schema
+- name: BillCodeRateUpdateSchema
+  property_count: 7
+  slug: alayacare-bill-code-rate-update-schema
+- name: BillCodeScalarQuerySchema
+  property_count: 29
+  slug: alayacare-bill-code-scalar-query-schema
+- name: BillCodeStub
+  property_count: 2
+  slug: alayacare-bill-code-stub
+- name: BillCodeUpdateSchema
+  property_count: 24
+  slug: alayacare-bill-code-update-schema
+- name: BillingCycleCollection
+  property_count: 5
+  slug: alayacare-billing-cycle-collection
+- name: BillingCycle
+  property_count: 24
+  slug: alayacare-billing-cycle
+- name: BlockedEmployeeList
+  property_count: 4
+  slug: alayacare-blocked-employee-list
+- name: BranchList
+  property_count: 4
+  slug: alayacare-branch-list
+- name: BulkDeleteActionRequest
+  property_count: 1
+  slug: alayacare-bulk-delete-action-request
+- name: BulkUpdateActionRequest
+  property_count: 5
+  slug: alayacare-bulk-update-action-request
+- name: BulkUpdateActionResponse
+  property_count: 1
+  slug: alayacare-bulk-update-action-response
+- name: BulkUpdatePatchActionRequest
+  property_count: 1
+  slug: alayacare-bulk-update-patch-action-request
+- name: BulkUpdateStatusActionRequest
+  property_count: 1
+  slug: alayacare-bulk-update-status-action-request
+- name: CarePlanCreate
+  property_count: 3
+  slug: alayacare-care-plan-create
+- name: CarePlanDetails
+  property_count: 15
+  slug: alayacare-care-plan-details
+- name: CarePlanDiagnosisList
+  property_count: 1
+  slug: alayacare-care-plan-diagnosis-list
+- name: CarePlanDiagnosis
+  property_count: 20
+  slug: alayacare-care-plan-diagnosis
+- name: CarePlanGoalList
+  property_count: 1
+  slug: alayacare-care-plan-goal-list
+- name: CarePlanGoal
+  property_count: 24
+  slug: alayacare-care-plan-goal
+- name: CarePlanList
+  property_count: 4
+  slug: alayacare-care-plan-list
+- name: CarePlanSummary
+  property_count: 12
+  slug: alayacare-care-plan-summary
+- name: CarePlanTags
+  property_count: 4
+  slug: alayacare-care-plan-tags
+- name: CarePlanUpdate
+  property_count: 3
+  slug: alayacare-care-plan-update
+- name: CareProviderNoteCategoryCursorList
+  property_count: 2
+  slug: alayacare-care-provider-note-category-cursor-list
+- name: CareProviderNoteCursorList
+  property_count: 2
+  slug: alayacare-care-provider-note-cursor-list
+- name: CareProviderNoteDetail
+  property_count: 11
+  slug: alayacare-care-provider-note-detail
 - name: AlayaCare Careplan API Schemas
   property_count: 0
   slug: alayacare-careplan
+- name: ClientContactCreate
+  property_count: 15
+  slug: alayacare-client-contact-create
+- name: ClientContact
+  property_count: 15
+  slug: alayacare-client-contact
+- name: ClientCreate
+  property_count: 10
+  slug: alayacare-client-create
+- name: ClientDetails
+  property_count: 14
+  slug: alayacare-client-details
+- name: ClientList
+  property_count: 4
+  slug: alayacare-client-list
 - name: AlayaCare Client API Schemas
   property_count: 0
   slug: alayacare-client
+- name: ClientStatusCreated
+  property_count: 1
+  slug: alayacare-client-status-created
+- name: ClientStatusDetails
+  property_count: 9
+  slug: alayacare-client-status-details
+- name: ClientStatusList
+  property_count: 4
+  slug: alayacare-client-status-list
 - name: AlayaCare Clinical API Schemas
   property_count: 0
   slug: alayacare-clinical
+- name: ContactList
+  property_count: 4
+  slug: alayacare-contact-list
+- name: CostCentreClientCreate
+  property_count: 2
+  slug: alayacare-cost-centre-client-create
+- name: CostCentreClientResponse
+  property_count: 2
+  slug: alayacare-cost-centre-client-response
+- name: CostCentreEmployeeCreateSchema
+  property_count: 2
+  slug: alayacare-cost-centre-employee-create-schema
+- name: CostCentreEmployeeResponse
+  property_count: 2
+  slug: alayacare-cost-centre-employee-response
+- name: CostCentreList
+  property_count: 4
+  slug: alayacare-cost-centre-list
+- name: CreateCarePlanDiagnosis
+  property_count: 9
+  slug: alayacare-create-care-plan-diagnosis
+- name: CreateCarePlanGoal
+  property_count: 12
+  slug: alayacare-create-care-plan-goal
+- name: CreateCarePlanIntervention
+  property_count: 17
+  slug: alayacare-create-care-plan-intervention
+- name: DailyActivityList
+  property_count: 4
+  slug: alayacare-daily-activity-list
+- name: DeleteDirectoryActionSchema
+  property_count: 1
+  slug: alayacare-delete-directory-action-schema
+- name: DemandTakeRateCollectionResponse
+  property_count: 1
+  slug: alayacare-demand-take-rate-collection-response
+- name: DemandTakeRateCreateRequest
+  property_count: 1
+  slug: alayacare-demand-take-rate-create-request
+- name: DepartmentList
+  property_count: 4
+  slug: alayacare-department-list
+- name: DesignationList
+  property_count: 4
+  slug: alayacare-designation-list
+- name: EmployeeContactCreate
+  property_count: 8
+  slug: alayacare-employee-contact-create
+- name: EmployeeContactDetails
+  property_count: 9
+  slug: alayacare-employee-contact-details
+- name: EmployeeContactUpdate
+  property_count: 7
+  slug: alayacare-employee-contact-update
+- name: EmployeeCreate
+  property_count: 21
+  slug: alayacare-employee-create
+- name: EmployeeDetails
+  property_count: 28
+  slug: alayacare-employee-details
+- name: EmployeeList
+  property_count: 4
+  slug: alayacare-employee-list
+- name: EmployeeNotesCreate
+  property_count: 3
+  slug: alayacare-employee-notes-create
+- name: EmployeeNotesDetailsList
+  property_count: 4
+  slug: alayacare-employee-notes-details-list
+- name: EmployeeNotesDetails
+  property_count: 6
+  slug: alayacare-employee-notes-details
 - name: AlayaCare Employee API Schemas
   property_count: 0
   slug: alayacare-employee
+- name: EmployeeSkillCreate
+  property_count: 3
+  slug: alayacare-employee-skill-create
+- name: EmployeeSkillDetails
+  property_count: 7
+  slug: alayacare-employee-skill-details
+- name: EmployeeSkillList
+  property_count: 4
+  slug: alayacare-employee-skill-list
+- name: EmployeeSkillUpdate
+  property_count: 2
+  slug: alayacare-employee-skill-update
+- name: EmployeeStatusUpdate
+  property_count: 2
+  slug: alayacare-employee-status-update
+- name: EmployeeUpdate
+  property_count: 18
+  slug: alayacare-employee-update
+- name: EmploymentTypeDetailsList
+  property_count: 4
+  slug: alayacare-employment-type-details-list
+- name: EVVExportLatestExportDate
+  property_count: 1
+  slug: alayacare-evvexport-latest-export-date
+- name: EVVExportList
+  property_count: 4
+  slug: alayacare-evvexport-list
+- name: EVVExport
+  property_count: 17
+  slug: alayacare-evvexport
+- name: EVVVisitList
+  property_count: 4
+  slug: alayacare-evvvisit-list
+- name: FacilityList
+  property_count: 4
+  slug: alayacare-facility-list
+- name: FacilityVisitCreate
+  property_count: 12
+  slug: alayacare-facility-visit-create
+- name: FacilityVisitDetails
+  property_count: 27
+  slug: alayacare-facility-visit-details
+- name: FacilityVisitList
+  property_count: 4
+  slug: alayacare-facility-visit-list
+- name: FacilityVisit
+  property_count: 16
+  slug: alayacare-facility-visit
+- name: FacilityVisitUpdate
+  property_count: 10
+  slug: alayacare-facility-visit-update
+- name: FormList
+  property_count: 4
+  slug: alayacare-form-list
+- name: FunderCreateSchema
+  property_count: 0
+  slug: alayacare-funder-create-schema
+- name: FunderList
+  property_count: 4
+  slug: alayacare-funder-list
+- name: FunderScalarSchema
+  property_count: 0
+  slug: alayacare-funder-scalar-schema
+- name: FunderUpdateSchema
+  property_count: 0
+  slug: alayacare-funder-update-schema
+- name: GoalTypeList
+  property_count: 1
+  slug: alayacare-goal-type-list
+- name: GroupList
+  property_count: 4
+  slug: alayacare-group-list
+- name: GroupsList
+  property_count: 4
+  slug: alayacare-groups-list
+- name: InboxClientTasksUpdateRequest
+  property_count: 1
+  slug: alayacare-inbox-client-tasks-update-request
+- name: InboxFormSubmissionCreationRequest
+  property_count: 6
+  slug: alayacare-inbox-form-submission-creation-request
+- name: InboxFormSubmissionCreationResponse
+  property_count: 7
+  slug: alayacare-inbox-form-submission-creation-response
+- name: InboxFormTemplateDetailResponse
+  property_count: 20
+  slug: alayacare-inbox-form-template-detail-response
+- name: InboxOfferAcceptRequest
+  property_count: 1
+  slug: alayacare-inbox-offer-accept-request
+- name: InboxOfferDeclineRequest
+  property_count: 2
+  slug: alayacare-inbox-offer-decline-request
+- name: InboxOfferDetailResponse
+  property_count: 9
+  slug: alayacare-inbox-offer-detail-response
+- name: InboxOfferPageResponse
+  property_count: 5
+  slug: alayacare-inbox-offer-page-response
+- name: InboxReferralCancelRequest
+  property_count: 1
+  slug: alayacare-inbox-referral-cancel-request
+- name: InboxReferralDetailResponse
+  property_count: 9
+  slug: alayacare-inbox-referral-detail-response
+- name: InboxReferralPageResponse
+  property_count: 5
+  slug: alayacare-inbox-referral-page-response
+- name: InboxSequencePageResponse
+  property_count: 5
+  slug: alayacare-inbox-sequence-page-response
+- name: InboxVisitAssignRequest
+  property_count: 6
+  slug: alayacare-inbox-visit-assign-request
+- name: InboxVisitDetailResponse
+  property_count: 3
+  slug: alayacare-inbox-visit-detail-response
+- name: InboxVisitRescheduleResponse
+  property_count: 3
+  slug: alayacare-inbox-visit-reschedule-response
+- name: InboxVisitScheduleRequest
+  property_count: 5
+  slug: alayacare-inbox-visit-schedule-request
+- name: InboxVisitScheduleResponse
+  property_count: 6
+  slug: alayacare-inbox-visit-schedule-response
+- name: InboxVisitTasksCreationResponse
+  property_count: 1
+  slug: alayacare-inbox-visit-tasks-creation-response
+- name: InboxWorkSessionEndRequest
+  property_count: 7
+  slug: alayacare-inbox-work-session-end-request
+- name: InboxWorkSessionStartRequest
+  property_count: 6
+  slug: alayacare-inbox-work-session-start-request
+- name: InboxWorkSessionStartResponse
+  property_count: 7
+  slug: alayacare-inbox-work-session-start-response
+- name: InterventionList
+  property_count: 4
+  slug: alayacare-intervention-list
+- name: Intervention
+  property_count: 28
+  slug: alayacare-intervention
+- name: InterventionTypeList
+  property_count: 1
+  slug: alayacare-intervention-type-list
+- name: InvoiceQuerySchema
+  property_count: 31
+  slug: alayacare-invoice-query-schema
+- name: IvrVisitInterventions
+  property_count: 6
+  slug: alayacare-ivr-visit-interventions
 - name: AlayaCare Market API Schemas
   property_count: 0
   slug: alayacare-market
+- name: MedicationAdministrationCreate
+  property_count: 37
+  slug: alayacare-medication-administration-create
+- name: MedicationAdministrationList
+  property_count: 4
+  slug: alayacare-medication-administration-list
+- name: MedicationAdministration
+  property_count: 37
+  slug: alayacare-medication-administration
+- name: MedicationCreate
+  property_count: 34
+  slug: alayacare-medication-create
 - name: AlayaCare Medication API Schemas
   property_count: 0
   slug: alayacare-medication
+- name: MedicationUpdate
+  property_count: 20
+  slug: alayacare-medication-update
+- name: OrgAdminFilePresignedDetailResponse
+  property_count: 1
+  slug: alayacare-org-admin-file-presigned-detail-response
+- name: OrgAdminMessageDetailResponse
+  property_count: 3
+  slug: alayacare-org-admin-message-detail-response
+- name: OrgAdminMessagePageResponse
+  property_count: 5
+  slug: alayacare-org-admin-message-page-response
+- name: OrgAdminMessageSendRequest
+  property_count: 5
+  slug: alayacare-org-admin-message-send-request
+- name: OutboxBundleOfferCreateRequest
+  property_count: 4
+  slug: alayacare-outbox-bundle-offer-create-request
+- name: OutboxBundleOfferCreateResponse
+  property_count: 2
+  slug: alayacare-outbox-bundle-offer-create-response
+- name: OutboxFormSubmissionDetailResponse
+  property_count: 11
+  slug: alayacare-outbox-form-submission-detail-response
+- name: OutboxOfferAssignRequest
+  property_count: 1
+  slug: alayacare-outbox-offer-assign-request
+- name: OutboxOfferAssignmentSettingUpdateRequest
+  property_count: 1
+  slug: alayacare-outbox-offer-assignment-setting-update-request
+- name: OutboxOfferAssignmentSettingUpdateResponse
+  property_count: 1
+  slug: alayacare-outbox-offer-assignment-setting-update-response
+- name: OutboxOfferCloseRequest
+  property_count: 2
+  slug: alayacare-outbox-offer-close-request
+- name: OutboxOfferCreateRequest
+  property_count: 8
+  slug: alayacare-outbox-offer-create-request
+- name: OutboxOfferDetailResponse
+  property_count: 11
+  slug: alayacare-outbox-offer-detail-response
+- name: OutboxOfferMatchPageResponse
+  property_count: 5
+  slug: alayacare-outbox-offer-match-page-response
+- name: OutboxOfferPageResponse
+  property_count: 5
+  slug: alayacare-outbox-offer-page-response
+- name: OutboxReferralCancelRequest
+  property_count: 2
+  slug: alayacare-outbox-referral-cancel-request
+- name: OutboxReferralCreateRequest
+  property_count: 8
+  slug: alayacare-outbox-referral-create-request
+- name: OutboxReferralDetailResponse
+  property_count: 9
+  slug: alayacare-outbox-referral-detail-response
+- name: OutboxReferralPageResponse
+  property_count: 5
+  slug: alayacare-outbox-referral-page-response
+- name: OutboxReferralUpdateRequest
+  property_count: 9
+  slug: alayacare-outbox-referral-update-request
+- name: OutboxSequencePageResponse
+  property_count: 5
+  slug: alayacare-outbox-sequence-page-response
+- name: OutboxShiftOfferCreateRequest
+  property_count: 4
+  slug: alayacare-outbox-shift-offer-create-request
+- name: OutboxShiftOfferCreateResponse
+  property_count: 2
+  slug: alayacare-outbox-shift-offer-create-response
+- name: OutboxVisitDetailResponse
+  property_count: 4
+  slug: alayacare-outbox-visit-detail-response
+- name: OutboxVisitPageResponse
+  property_count: 5
+  slug: alayacare-outbox-visit-page-response
+- name: OutboxWorkSessionPageResponse
+  property_count: 1
+  slug: alayacare-outbox-work-session-page-response
+- name: PaginatedList
+  property_count: 4
+  slug: alayacare-paginated-list
+- name: PaginatedSubTaskList
+  property_count: 1
+  slug: alayacare-paginated-sub-task-list
+- name: PayorInvoicingBillingPeriodCollection
+  property_count: 5
+  slug: alayacare-payor-invoicing-billing-period-collection
+- name: PayorInvoicingBillingPeriod
+  property_count: 28
+  slug: alayacare-payor-invoicing-billing-period
+- name: PremiumCreateSchema
+  property_count: 4
+  slug: alayacare-premium-create-schema
+- name: PremiumExtendedSchema
+  property_count: 7
+  slug: alayacare-premium-extended-schema
+- name: PremiumUpdateSchema
+  property_count: 3
+  slug: alayacare-premium-update-schema
+- name: PremiumsList
+  property_count: 4
+  slug: alayacare-premiums-list
+- name: PrivateInvoicesSchema
+  property_count: 15
+  slug: alayacare-private-invoices-schema
+- name: ProfilePictureUrl
+  property_count: 1
+  slug: alayacare-profile-picture-url
+- name: ProgressNoteCreate
+  property_count: 3
+  slug: alayacare-progress-note-create
+- name: ProgressNoteDetails
+  property_count: 9
+  slug: alayacare-progress-note-details
+- name: ProgressNotesList
+  property_count: 4
+  slug: alayacare-progress-notes-list
+- name: RegionalTakeRateDetailResponse
+  property_count: 1
+  slug: alayacare-regional-take-rate-detail-response
+- name: RegionalTakeRateUpdateRequest
+  property_count: 1
+  slug: alayacare-regional-take-rate-update-request
+- name: RiskCreate
+  property_count: 3
+  slug: alayacare-risk-create
+- name: RiskDetails
+  property_count: 8
+  slug: alayacare-risk-details
+- name: RiskList
+  property_count: 4
+  slug: alayacare-risk-list
+- name: RiskUpdate
+  property_count: 3
+  slug: alayacare-risk-update
+- name: RoleList
+  property_count: 4
+  slug: alayacare-role-list
 - name: AlayaCare Scheduler API Schemas
   property_count: 0
   slug: alayacare-scheduler
+- name: ServiceDetails
+  property_count: 19
+  slug: alayacare-service-details
+- name: ServiceFormList
+  property_count: 4
+  slug: alayacare-service-form-list
+- name: ServiceStatusCreate
+  property_count: 5
+  slug: alayacare-service-status-create
+- name: ServiceTagList
+  property_count: 4
+  slug: alayacare-service-tag-list
+- name: ServiceUpdate
+  property_count: 8
+  slug: alayacare-service-update
 - name: AlayaCare Services API Schemas
   property_count: 0
   slug: alayacare-services
+- name: SkillCategoryList
+  property_count: 4
+  slug: alayacare-skill-category-list
+- name: SkillCreate
+  property_count: 4
+  slug: alayacare-skill-create
+- name: SkillDetails
+  property_count: 5
+  slug: alayacare-skill-details
+- name: SkillList
+  property_count: 4
+  slug: alayacare-skill-list
+- name: SkillUpdate
+  property_count: 3
+  slug: alayacare-skill-update
+- name: StatusHealthzResponse
+  property_count: 1
+  slug: alayacare-status-healthz-response
+- name: StatusReasonsList
+  property_count: 4
+  slug: alayacare-status-reasons-list
+- name: Sub Task Patch Request
+  property_count: 5
+  slug: alayacare-sub-task-patch-request
+- name: Sub Task
+  property_count: 10
+  slug: alayacare-sub-task
+- name: SubmissionList
+  property_count: 5
+  slug: alayacare-submission-list
+- name: Submission
+  property_count: 28
+  slug: alayacare-submission
+- name: SuccessProgressNoteCreate
+  property_count: 3
+  slug: alayacare-success-progress-note-create
+- name: Success
+  property_count: 1
+  slug: alayacare-success
+- name: SysAdminMessageDetailResponse
+  property_count: 3
+  slug: alayacare-sys-admin-message-detail-response
+- name: SysAdminMessagePageResponse
+  property_count: 5
+  slug: alayacare-sys-admin-message-page-response
+- name: SysAdminOfferDetailResponse
+  property_count: 11
+  slug: alayacare-sys-admin-offer-detail-response
+- name: SysAdminReferralDetailResponse
+  property_count: 10
+  slug: alayacare-sys-admin-referral-detail-response
+- name: SysAdminReferralPageResponse
+  property_count: 5
+  slug: alayacare-sys-admin-referral-page-response
+- name: SysAdminSequencePageResponse
+  property_count: 5
+  slug: alayacare-sys-admin-sequence-page-response
+- name: SysAdminVisitDetailResponse
+  property_count: 4
+  slug: alayacare-sys-admin-visit-detail-response
+- name: SysAdminVisitPageResponse
+  property_count: 5
+  slug: alayacare-sys-admin-visit-page-response
+- name: TaskCommentList
+  property_count: 0
+  slug: alayacare-task-comment-list
+- name: Task Comment
+  property_count: 6
+  slug: alayacare-task-comment
+- name: Task Patch Request
+  property_count: 12
+  slug: alayacare-task-patch-request
+- name: Task
+  property_count: 24
+  slug: alayacare-task
+- name: TaskUpdate
+  property_count: 8
+  slug: alayacare-task-update
 - name: AlayaCare Tasks API Schemas
   property_count: 0
   slug: alayacare-tasks
 - name: AlayaCare Tasks-V2 API Schemas
   property_count: 0
   slug: alayacare-tasks-v2
+- name: TimeOffList
+  property_count: 4
+  slug: alayacare-time-off-list
+- name: TransactionExtendedSchema
+  property_count: 22
+  slug: alayacare-transaction-extended-schema
+- name: TransactionSchema
+  property_count: 20
+  slug: alayacare-transaction-schema
+- name: UnavailabilitiesList
+  property_count: 4
+  slug: alayacare-unavailabilities-list
+- name: UnavailabilityCreate
+  property_count: 6
+  slug: alayacare-unavailability-create
+- name: UnavailabilityCreated
+  property_count: 1
+  slug: alayacare-unavailability-created
+- name: Unavailability
+  property_count: 9
+  slug: alayacare-unavailability
+- name: UnavailabilityUpdate
+  property_count: 6
+  slug: alayacare-unavailability-update
+- name: UpdateCarePlanDiagnosis
+  property_count: 9
+  slug: alayacare-update-care-plan-diagnosis
+- name: UpdateCarePlanGoal
+  property_count: 12
+  slug: alayacare-update-care-plan-goal
+- name: VisitAccounting
+  property_count: 4
+  slug: alayacare-visit-accounting
+- name: VisitInterventionsList
+  property_count: 4
+  slug: alayacare-visit-interventions-list
+- name: VisitInterventionsUpdate
+  property_count: 1
+  slug: alayacare-visit-interventions-update
+- name: VisitNoteCreate
+  property_count: 1
+  slug: alayacare-visit-note-create
+- name: VisitPremiumCreateSchema
+  property_count: 4
+  slug: alayacare-visit-premium-create-schema
+- name: VisitPremiumDetails
+  property_count: 4
+  slug: alayacare-visit-premium-details
+- name: VisitPremiumUpdateSchema
+  property_count: 3
+  slug: alayacare-visit-premium-update-schema
+- name: VisitPremiumsList
+  property_count: 4
+  slug: alayacare-visit-premiums-list
+- name: Visit
+  property_count: 15
+  slug: alayacare-visit
+- name: VisitSubmissionCountResponse
+  property_count: 1
+  slug: alayacare-visit-submission-count-response
+- name: VisitTagCreate
+  property_count: 0
+  slug: alayacare-visit-tag-create
+- name: VisitTagList
+  property_count: 4
+  slug: alayacare-visit-tag-list
+- name: VisitVerificationDetails
+  property_count: 6
+  slug: alayacare-visit-verification-details
+- name: VitalCreate
+  property_count: 12
+  slug: alayacare-vital-create
+- name: VitalLatestList
+  property_count: 4
+  slug: alayacare-vital-latest-list
+- name: VitalList
+  property_count: 4
+  slug: alayacare-vital-list
+- name: VitalMetadataList
+  property_count: 1
+  slug: alayacare-vital-metadata-list
+- name: Vital
+  property_count: 14
+  slug: alayacare-vital
 jsonld:
 - class_count: 16
   name: Alayacare Context
@@ -1061,18 +1838,18 @@ modified: '2026-06-13'
 name: AlayaCare
 nav: Providers
 network: true
-overview: 'AlayaCare publishes 15 API contracts, indexed on the [APIs.io](https://apis.io/) network as 113 APIs, including Tasks API, Forms API, Medication API, and 110 more. Tagged areas include Home Care, Community Care, Healthcare, Scheduling, and Clinical.
+overview: 'AlayaCare publishes 15 API contracts, indexed on the [APIs.io](https://apis.io/) network as 113 APIs, including Accounts API, Activities of Daily Living (ADL) API, Activity Codes API, and 110 more. Tagged areas include Home Care, Community Care, Healthcare, Scheduling, and Clinical.
 
 
-  The AlayaCare catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The AlayaCare catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  AlayaCare''s developer surface includes authentication, documentation, GitHub presence, engineering blog, and 13 more developer resources.'
+  AlayaCare''s developer surface includes changelog, API reference, getting-started guide, authentication, documentation, GitHub presence, engineering blog, and 28 more developer resources.'
 plans:
 - name: AlayaCare Plans Pricing
   plan_count: 4
   slug: alayacare-plans-pricing
-random_paper: 21
+random_paper: 7
 rate_limits:
 - limit_count: 4
   name: AlayaCare Rate Limits
@@ -1089,16 +1866,28 @@ rules:
     info: 1
     warn: 5
   slug: alayacare-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 91
+  extends:
+  - spectral:oas
+  name: AlayaCare API Rules
+  rule_count: 50
+  severity_counts:
+    error: 31
+    hint: 0
+    info: 2
+    warn: 17
+  slug: alayacare-rules
 score:
-  band: thin
-  composite: 36.7
+  band: strong
+  composite: 54.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.53
+      contribution: 0.41
       facet: regulatory
       mean: 12.1
-      score: 8.6
+      score: 14.8
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -1106,41 +1895,48 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 34.0
+    base: 51.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.66
+    uncapped: 54.71
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 60.3
+    artifact_dirs: 34
+    catalog_earned: 71.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 54.8
+    catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 18.0
   facets:
-    access_clarity: 14.9
-    contract_governance: 9.8
-    contract_quality: 62.7
-    developer_ergonomics: 23.8
-    discoverability: 78.6
-    operational_transparency: 11.9
+    access_clarity: 31.9
+    contract_governance: 35.6
+    contract_quality: 69.5
+    developer_ergonomics: 57.4
+    discoverability: 82.1
+    operational_transparency: 26.2
   previous_composite: 36.7
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
-      callable: 66.2
+      callable: 74.0
       derived: 0
       marker_coverage: 0.0
       total: 104
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 8.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 14.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 38.9
@@ -1154,6 +1950,16 @@ security:
   name: AlayaCare Domain Security
   slug: alayacare-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: alayacare-billcodes-create-and-retrieve
+  slug: alayacare-billcodes-create-and-retrieve
+- name: alayacare-create-and-retrieve-account
+  slug: alayacare-create-and-retrieve-account
+- name: alayacare-create-and-retrieve-service
+  slug: alayacare-create-and-retrieve-service
+- name: alayacare-create-and-retrieve-visit
+  slug: alayacare-create-and-retrieve-visit
 slug: alayacare
 tags:
 - Home Care

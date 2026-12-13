@@ -15,13 +15,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 26.9
-  scored_at: '2026-11-28'
+  score: 30.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 0
@@ -112,7 +114,7 @@ apis:
 - description: The latency API from Convai — 1 operation(s) for latency.
   name: Convai Latency API
   slug: convai-com-latency-api
-artifact_total: 54
+artifact_total: 62
 collections:
 - collection_type: postman
   name: Convai Character Characters API
@@ -205,6 +207,93 @@ collections:
   name: Convai Text-to-Speech API
   slug: open-convai-tts-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/convai-com/plans/convai-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/convai-com-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/convai-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/convai-com/rules/convai-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/convai-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/convai-com/rules/convai-com-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/convai-com-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/convai-com/json-ld/convai-com-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/convai-com-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/convai-com/vocabulary/convai-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/convai-com-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/convai-com/data-model/convai-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/convai-com-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/convai-com/errors/convai-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/convai-com-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/convai-com/conformance/convai-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/convai-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/convai-com/llms/convai-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/convai-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/convai-com/well-known/convai-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/convai-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/convai-com/hosts/convai-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/convai-com-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/convai-com/integrations/convai-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/convai-com-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/convai-com/vendors/convai-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/convai-com-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/convai-com/packages/convai-com-packages.yml
+  title: ''
+  type: Packages
+  url: packages/convai-com-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.convai.com/
+- group: start
+  title: ''
+  type: Login
+  url: https://convai.com/auth/login
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.convai.com/api-docs/no-code-experiences/convai-xr-animation-capture-app/convai-xr-animation-capture-app-setup
 - group: other
   href: https://artifacts.apis.io/convai-com/capabilities/convai-com-capability-edges.yml
   title: ''
@@ -346,8 +435,20 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/convai-com-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/conv-ai/ConvAI-Agent-Plugin
+coverage:
+  checked: '2026-12-08'
+  detail: GitBook documentation pages return HTML shells that require JavaScript to render the API reference, so no OpenAPI/GraphQL spec could be fetched.
+  evidence:
+  - status: 200
+    url: https://docs.convai.com/api-docs/api-reference/core-api-reference
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-25'
-description: Convai builds conversational AI for interactive characters in games and virtual worlds. Its API covers character creation and configuration, chat sessions and history, knowledge banks, speech and text-to-speech, custom LLM integration and evaluation.
+description: Convai builds conversational AI for interactive characters in games and virtual worlds. Its API enables developers to create, configure, and manage AI-driven characters that can engage users through natural language chat, voice synthesis, and multimodal interactions. The platform provides endpoints for character creation, real‑time chat sessions, conversation history retrieval, knowledge‑base integration, speech synthesis, text‑to‑speech conversion, and custom large language model (LLM) integration. Additionally, Convai offers tools for evaluating AI performance, managing user permissions, and scaling deployments across cloud infrastructure, making it suitable for game studios, virtual reality experiences, and immersive applications.
 finops:
 - has_sources: true
   method: derived
@@ -365,6 +466,10 @@ json_schemas:
   property_count: 2
   slug: convai-interaction
 jsonld:
+- class_count: 55
+  name: Convai Com Context
+  property_count: 221
+  slug: convai-com-context
 - class_count: 0
   name: Convai Context
   property_count: 6
@@ -377,18 +482,21 @@ network: true
 overview: 'Convai publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Characters API, Chat History API, Custom LLM API, and 10 more. Tagged areas include Artificial Intelligence, Conversational AI, Characters, NPCs, and Virtual Worlds.
 
 
-  The Convai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Convai catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Convai''s developer surface includes pricing, authentication, developer portal, sandbox, documentation, engineering blog, tooling, and 26 more developer resources.'
+  Convai''s developer surface includes getting-started guide, pricing, authentication, developer portal, sandbox, documentation, engineering blog, and 45 more developer resources.'
 plans:
+- name: Convai Plans Pricing
+  plan_count: 6
+  slug: convai-com-plans-pricing
 - name: Convai Price Estimates
   plan_count: 0
   slug: convai-com-price-estimates
 - name: Convai Plans Pricing
   plan_count: 10
   slug: convai-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 7
   name: Convai Rate Limits
@@ -405,9 +513,21 @@ rules:
     info: 2
     warn: 3
   slug: convai-com-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 91
+  extends:
+  - spectral:oas
+  name: Convai API Rules
+  rule_count: 50
+  severity_counts:
+    error: 38
+    hint: 0
+    info: 3
+    warn: 9
+  slug: convai-com-rules
 score:
-  band: developing
-  composite: 43.6
+  band: strong
+  composite: 57.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -422,41 +542,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 44.39
+    base: 58.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.6
+    uncapped: 57.67
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 58.3
-    catalog_earned_first_party: 0.0
-    catalog_gap: 56.8
+    artifact_dirs: 37
+    catalog_earned: 78.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 14.1
   facets:
-    access_clarity: 36.2
-    contract_governance: 9.8
-    contract_quality: 59.4
-    developer_ergonomics: 63.1
+    access_clarity: 72.3
+    contract_governance: 22.0
+    contract_quality: 64.0
+    developer_ergonomics: 75.0
     discoverability: 69.6
-    operational_transparency: 11.9
+    operational_transparency: 26.2
   previous_composite: 43.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 73.3
+      callable: 69.2
       derived: 0
-      marker_coverage: 26.7
-      total: 15
+      marker_coverage: 30.8
+      total: 13
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -470,6 +593,18 @@ security:
   name: Convai Domain Security
   slug: convai-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 5
+skills:
+- name: convai-com-character-crud
+  slug: convai-com-character-crud
+- name: convai-com-create-narrative-section
+  slug: convai-com-create-narrative-section
+- name: convai-com-describe-image
+  slug: convai-com-describe-image
+- name: convai-com-knowledge-bank-management
+  slug: convai-com-knowledge-bank-management
+- name: convai-com-register-custom-llm
+  slug: convai-com-register-custom-llm
 slug: convai-com
 tags:
 - Artificial Intelligence

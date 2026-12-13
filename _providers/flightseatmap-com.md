@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: self
     auth_clarity: served
+    cli: na
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 35.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Two public HTTP APIs on FlightSeatmap.com: a pay-per-call seat map API under /api/v1 and a ChatGPT API under /api/chatgpt. No account or API key required.'
@@ -122,6 +124,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://flightseatmap.com/privacy
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://flightseatmap.com/.well-known/agent-skills/index.json
 created: '2026-11-08'
 description: FlightSeatmap provides airplane seat maps for over 100 airlines, offering live seat availability for specific flights. Users can view open seats, select preferred ones, and receive alerts when better seats become available. The service aims to improve the travel experience by giving detailed seat information and real‑time updates.
 image: https://og-image-api.merchantai.workers.dev/?subtitle=FlightSeatmap.com&template=aviation&title=Airline+Seat+Maps+%26+Flight+Seatmaps&type=og
@@ -133,15 +139,15 @@ network: true
 overview: 'FlightSeatmap is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Aviation, Travel, Seat Maps, and Airline Data.
 
 
-  FlightSeatmap''s developer surface includes API reference, support, engineering blog, pricing, and 12 more developer resources.'
+  FlightSeatmap''s developer surface includes API reference, support, engineering blog, pricing, and 13 more developer resources.'
 plans:
 - name: FlightSeatmap Plans Pricing
   plan_count: 4
   slug: flightseatmap-com-plans-pricing
-random_paper: 7
+random_paper: 13
 score:
   band: emerging
-  composite: 22.9
+  composite: 22.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -150,9 +156,9 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 22.4
+    base: 22.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.92
+    uncapped: 22.82
   coverage:
     artifact_dirs: 14
     catalog_earned: 44.0
@@ -160,12 +166,12 @@ score:
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 51.1
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 20.7
+    developer_ergonomics: 20.2
     discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
@@ -185,8 +191,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

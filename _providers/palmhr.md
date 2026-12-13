@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Palm HR REST API surface (api.palm.hr). Customers create API keys with granular permissions to push HR, attendance, and payroll data to ERPs and external tools. No public OpenAPI specification or deve
@@ -124,7 +126,7 @@ overview: 'Palm HR is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
 
   Palm HR''s developer surface includes pricing and 13 more developer resources.'
-random_paper: 20
+random_paper: 0
 score:
   band: emerging
   composite: 18.4
@@ -136,9 +138,9 @@ score:
       mean: 18.8
       score: 19.6
       weight: 0.15
-    base: 18.26
+    base: 18.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.38
+    uncapped: 18.36
   coverage:
     artifact_dirs: 8
     catalog_earned: 37.0
@@ -151,7 +153,7 @@ score:
     access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 73.2
     operational_transparency: 4.8
   jurisdiction:
@@ -170,8 +172,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 19.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

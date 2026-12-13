@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Public decision-support API for The Grant Readiness Checklist.
@@ -110,7 +112,7 @@ overview: 'The Grant Readiness Checklist is listed with 1 API on the [APIs.io](h
 
 
   The Grant Readiness Checklist''s developer surface includes documentation, support, and 8 more developer resources.'
-random_paper: 8
+random_paper: 16
 score:
   band: minimal
   composite: 10.8
@@ -122,11 +124,11 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    base: 12.35
+    base: 12.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.82
+    uncapped: 10.76
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -137,7 +139,7 @@ score:
     access_clarity: 10.6
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 68.3
     operational_transparency: 0.0
   previous_composite: 10.8
@@ -150,13 +152,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/grantreadinesschecklist-com/grantreadinesschecklist-com-2026-12-08T213122.png
 security:
 - kind: domain-security
   name: The Grant Readiness Checklist Domain Security

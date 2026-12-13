@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: UMPASS, the university's single sign-on, is served by UM's own AD FS farm. It publishes federation metadata as application/samlmetadata+xml — 71 KB, signed, carrying both an IDPSSODescriptor and an SP
@@ -386,7 +388,7 @@ plans:
 - name: University of Macau Plans Pricing
   plan_count: 1
   slug: university-of-macau-plans-pricing
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 2
   name: University of Macau Rate Limits
@@ -405,7 +407,7 @@ rules:
   slug: university-of-macau-openapi-spectral-rules
 score:
   band: developing
-  composite: 51.2
+  composite: 50.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -414,9 +416,9 @@ score:
       mean: 18.4
       score: 24.5
       weight: 0.15
-    base: 50.26
+    base: 50.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.18
+    uncapped: 50.92
   coverage:
     artifact_dirs: 28
     catalog_earned: 65.2
@@ -424,12 +426,12 @@ score:
     catalog_gap: 49.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 51.1
     contract_governance: 29.5
     contract_quality: 67.6
-    developer_ergonomics: 57.1
+    developer_ergonomics: 55.8
     discoverability: 57.1
     operational_transparency: 19.0
   jurisdiction:
@@ -453,8 +455,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

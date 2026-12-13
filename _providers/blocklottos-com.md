@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
+  label: Freemium · Open access
+  onboarding: open
   pricing: freemium
-  public: false
+  public: true
   source:
   - plans
   - authentication
@@ -17,13 +17,13 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.8
-  scored_at: '2026-11-28'
+  score: 37.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -251,6 +252,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/blocklottos-com-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://blocklottos.com/.well-known/skills/index.json
 created: '2026-09-19'
 description: Block Lottos is a blockchain lottery platform (Polygon Fortune Ledger, paid in POL, and Base Future Ledger, paid in USDC on Base) that publishes a public, key-free REST API for live jackpots, draw history, wallet tickets, prize status and commit-reveal draw proofs, an unsigned-transaction builder for tickets and banner-ad placements, and a Base-first agent purchase flow (capabilities, free referral enrollment, one-ticket preparation with a price cap and idempotency key, on-chain confirmation). It ships an OpenAPI 3.1 document, llms.txt and agents.txt, an ai-plugin manifest, an agent card at /.well-known/agent.json, a provider-authored SKILL.md and an open-source stdio MCP server on PyPI (blocklottos-mcp). The server never holds keys, signs or broadcasts; every purchase is non-custodial.
 finops:
@@ -277,12 +282,12 @@ overview: 'Block Lottos publishes 1 API contract, indexed on the [APIs.io](https
   The Block Lottos catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Block Lottos'' developer surface includes documentation, API reference, getting-started guide, support, FAQ, pricing, authentication, and 29 more developer resources.'
+  Block Lottos'' developer surface includes documentation, API reference, getting-started guide, support, FAQ, pricing, authentication, and 30 more developer resources.'
 plans:
 - name: Block Lottos Plans Pricing
   plan_count: 4
   slug: blocklottos-com-plans-pricing
-random_paper: 4
+random_paper: 24
 rate_limits:
 - limit_count: 17
   name: Block Lottos Rate Limits
@@ -302,7 +307,7 @@ rules:
   slug: blocklottos-com-rules
 score:
   band: strong
-  composite: 57.1
+  composite: 57.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -317,9 +322,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.9
+    base: 55.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.07
+    uncapped: 57.76
   coverage:
     artifact_dirs: 35
     catalog_earned: 63.5
@@ -327,20 +332,20 @@ score:
     catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.7
   facets:
     access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 60.3
-    developer_ergonomics: 52.4
+    contract_quality: 64.0
+    developer_ergonomics: 51.2
     discoverability: 63.3
     operational_transparency: 42.9
-  previous_composite: 55.8
+  previous_composite: 57.1
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 4
@@ -352,8 +357,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

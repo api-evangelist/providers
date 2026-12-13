@@ -37,11 +37,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 2
@@ -236,14 +235,14 @@ modified: '2026-10-27'
 name: Mail-in-a-Box
 nav: Providers
 network: true
-overview: 'Mail-in-a-Box publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including DNS API, Mail API, MFA API, and 4 more. Tagged areas include Company, Email, Self-Hosted, Open Source, and Automation.
+overview: 'Mail-in-a-Box publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including DNS API, Mail API, MFA API, and 4 more. Tagged areas include Company, Email, Self-Hosted, Open Source, and Automation.
 
 
   The Mail-in-a-Box catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Mail-in-a-Box''s developer surface includes authentication and 15 more developer resources.'
-random_paper: 25
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -259,7 +258,7 @@ rules:
   slug: mail-in-a-box-rules
 score:
   band: thin
-  composite: 33.6
+  composite: 32.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -274,9 +273,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 31.66
+    base: 30.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.64
+    uncapped: 32.19
   coverage:
     artifact_dirs: 23
     catalog_earned: 60.8
@@ -288,7 +287,7 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 69.1
+    contract_quality: 63.3
     developer_ergonomics: 20.8
     discoverability: 69.6
     operational_transparency: 4.8
@@ -298,7 +297,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 33.6
+  previous_composite: 32.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -315,8 +314,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

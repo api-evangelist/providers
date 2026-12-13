@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-28'
+  score: 32.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -56,46 +58,166 @@ apis:
   baseurl_source: declared
   description: The Certificates API from Amazon MediaConvert — 2 operation(s) for certificates.
   name: Amazon MediaConvert Certificates API
+  phrasing_intents:
+  - id: AssociateCertificate
+    intent: Associate an ACM certificate with MediaConvert
+    question: How do I use an ACM certificate for HTTPS endpoints in MediaConvert?
+  - id: DisassociateCertificate
+    intent: Remove an ACM certificate from MediaConvert
+    question: How do I stop using an ACM certificate on MediaConvert?
+  phrasing_ops: 2
   slug: amazon-mediaconvert-certificates-api
 - baseURL: http://mediaconvert.{region}.amazonaws.com
   baseurl_source: declared
   description: The Endpoints API from Amazon MediaConvert — 1 operation(s) for endpoints.
   name: Amazon MediaConvert Endpoints API
+  phrasing_intents:
+  - id: DescribeEndpoints
+    intent: Get the MediaConvert regional endpoint
+    question: What is my MediaConvert regional endpoint URL?
+  phrasing_ops: 1
   slug: amazon-mediaconvert-endpoints-api
 - baseURL: http://mediaconvert.{region}.amazonaws.com
   baseurl_source: declared
   description: The Jobs API from Amazon MediaConvert — 2 operation(s) for jobs.
   name: Amazon MediaConvert Jobs API
+  phrasing_intents:
+  - id: CancelJob
+    intent: Cancel a MediaConvert job
+    question: How do I stop a MediaConvert job that is still running?
+  - id: GetJob
+    intent: Get a MediaConvert transcoding job
+    question: How do I check the status of a MediaConvert job?
+  - id: CreateJob
+    intent: Create a MediaConvert transcoding job
+    question: How do I start a video transcoding job in MediaConvert?
+  - id: ListJobs
+    intent: List MediaConvert jobs
+    question: Which of my MediaConvert jobs are still in progress?
+  phrasing_ops: 4
   slug: amazon-mediaconvert-jobs-api
 - baseURL: http://mediaconvert.{region}.amazonaws.com
   baseurl_source: declared
   description: The Policy API from Amazon MediaConvert — 1 operation(s) for policy.
   name: Amazon MediaConvert Policy API
+  phrasing_intents:
+  - id: DeletePolicy
+    intent: Delete the MediaConvert policy
+    question: How do I permanently delete a MediaConvert policy?
+  - id: GetPolicy
+    intent: Get the MediaConvert policy
+    question: What does my MediaConvert policy currently look like?
+  - id: PutPolicy
+    intent: Create or change the MediaConvert policy
+    question: How do I create a policy for MediaConvert?
+  phrasing_ops: 3
   slug: amazon-mediaconvert-policy-api
 - baseURL: http://mediaconvert.{region}.amazonaws.com
   baseurl_source: declared
   description: The Presets API from Amazon MediaConvert — 2 operation(s) for presets.
   name: Amazon MediaConvert Presets API
+  phrasing_intents:
+  - id: CreatePreset
+    intent: Create a MediaConvert preset
+    question: How do I save a custom video conversion preset?
+  - id: ListPresets
+    intent: List my MediaConvert presets
+    question: Which MediaConvert presets do I have saved?
+  - id: DeletePreset
+    intent: Delete a MediaConvert preset
+    question: How do I permanently remove a preset?
+  - id: GetPreset
+    intent: Get a MediaConvert preset
+    question: What settings does one of my presets use?
+  - id: UpdatePreset
+    intent: Update a MediaConvert preset
+    question: Can I change the settings of a preset I already made?
+  phrasing_ops: 5
   slug: amazon-mediaconvert-presets-api
 - baseURL: http://mediaconvert.{region}.amazonaws.com
   baseurl_source: declared
   description: The Queues API from Amazon MediaConvert — 2 operation(s) for queues.
   name: Amazon MediaConvert Queues API
+  phrasing_intents:
+  - id: CreateQueue
+    intent: Create a transcoding queue
+    question: How do I create a new queue for video transcoding jobs?
+  - id: ListQueues
+    intent: List MediaConvert queues
+    question: Which transcoding queues do I have in MediaConvert?
+  - id: DeleteQueue
+    intent: Delete a transcoding queue
+    question: How do I permanently delete a queue I no longer use?
+  - id: GetQueue
+    intent: Get a transcoding queue
+    question: What are the settings of one of my queues?
+  - id: UpdateQueue
+    intent: Update a transcoding queue
+    question: How do I change the maximum concurrent jobs on an existing queue?
+  phrasing_ops: 5
   slug: amazon-mediaconvert-queues-api
 - baseURL: http://mediaconvert.{region}.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon MediaConvert — 2 operation(s) for tags.
   name: Amazon MediaConvert Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a MediaConvert resource
+    question: What tags are attached to my MediaConvert queue or job template?
+  - id: UntagResource
+    intent: Remove tags from a MediaConvert resource
+    question: How do I remove tags from a MediaConvert queue or preset?
+  - id: TagResource
+    intent: Add tags to a MediaConvert resource
+    question: How do I tag a MediaConvert queue or job template?
+  phrasing_ops: 3
   slug: amazon-mediaconvert-tags-api
 - baseURL: http://mediaconvert.{region}.amazonaws.com
   baseurl_source: declared
   description: The Job Templates API from Amazon MediaConvert — 2 operation(s) for job templates.
   name: Amazon MediaConvert Job Templates API
+  phrasing_intents:
+  - id: CreateJobTemplate
+    intent: Create a job template
+    question: How do I save a reusable transcoding setup as a job template?
+  - id: ListJobTemplates
+    intent: List job templates
+    question: Which MediaConvert job templates do I have?
+  - id: DeleteJobTemplate
+    intent: Delete a job template
+    question: How do I permanently delete a job template?
+  - id: GetJobTemplate
+    intent: Get a job template
+    question: What settings does one of my job templates use?
+  - id: UpdateJobTemplate
+    intent: Update a job template
+    question: How do I change the settings of an existing job template?
+  phrasing_ops: 5
   slug: amazon-mediaconvert-job-templates-api
 - baseURL: http://mediaconvert.{region}.amazonaws.com
   baseurl_source: declared
   description: The Mediaconvert Operations API from Amazon MediaConvert — 6 operation(s) for mediaconvert operations.
   name: Amazon MediaConvert Mediaconvert Operations API
+  phrasing_intents:
+  - id: CreateResourceShare
+    intent: Share a MediaConvert job with AWS Support
+    question: How do I share a MediaConvert job with AWS Support?
+  - id: GetJobsQueryResults
+    intent: Get results of a jobs query
+    question: How do I get the jobs matched by a jobs query I started?
+  - id: StartJobsQuery
+    intent: Start a query for recent MediaConvert jobs
+    question: How do I find recent MediaConvert jobs matching a filter?
+  - id: ListVersions
+    intent: List available MediaConvert job engine versions
+    question: Which MediaConvert job engine versions are still valid?
+  - id: Probe
+    intent: Probe input media files for metadata
+    question: How do I get container, codec and frame rate info for an input file?
+  - id: SearchJobs
+    intent: Search recent MediaConvert jobs
+    question: How do I find MediaConvert jobs that failed recently?
+  phrasing_ops: 6
   slug: amazon-mediaconvert-operations-api
 artifact_total: 1996
 collections:
@@ -6288,7 +6410,7 @@ plans:
 - name: Amazon MediaConvert Plans Pricing
   plan_count: 8
   slug: amazon-mediaconvert-plans-pricing
-random_paper: 22
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: Amazon MediaConvert Rate Limits
@@ -6331,7 +6453,7 @@ rules:
   slug: amazon-mediaconvert-spectral-rules
 score:
   band: exemplar
-  composite: 72.2
+  composite: 72.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -6346,22 +6468,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 69.9
+    base: 69.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.22
+    uncapped: 72.05
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 82.0
     catalog_earned_first_party: 12.0
     catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 84.2
-    developer_ergonomics: 67.3
+    contract_quality: 84.8
+    developer_ergonomics: 65.7
     discoverability: 82.1
     operational_transparency: 35.7
   previous_composite: 72.2
@@ -6371,8 +6493,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 90.0
-      total: 10
+      marker_coverage: 100.0
+      total: 9
     mcp: derived
     skills: derived
   regulatory:
@@ -6381,8 +6503,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

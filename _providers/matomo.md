@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.0
-  scored_at: '2026-11-28'
+  score: 50.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -1914,6 +1916,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/matomo-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/matomo-org/matomo-agent-skills
 created: '2026-03-26'
 description: 'Matomo is an open source web analytics platform — self-hosted (Matomo On-Premise) or vendor-hosted (Matomo Cloud) — that gives an organisation complete ownership of its analytics data. Formerly Piwik, it is the leading privacy-first alternative to Google Analytics, with GDPR tooling, data residency in Frankfurt for Cloud, and no data sampling. Its API surface is substantial and unusual: 556 documented operations across 59 plugin modules, every one dispatched through a single /index.php RPC entrypoint on the customer''s own deployment rather than a vendor host, plus a separate tracking entrypoint at /matomo.php. Matomo generates its own OpenAPI 3.1.0 documents through a first-party ApiReference plugin, and ships a first-party Model Context Protocol server exposing 19 agent tools over an authenticated HTTP endpoint.'
 finops:
@@ -1940,7 +1946,7 @@ overview: 'Matomo publishes 61 API contracts, indexed on the [APIs.io](https://a
   The Matomo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Matomo''s developer surface includes authentication, changelog, CLI, sandbox, documentation, API reference, getting-started guide, and 107 more developer resources.'
+  Matomo''s developer surface includes authentication, changelog, CLI, sandbox, documentation, API reference, getting-started guide, and 108 more developer resources.'
 plans:
 - name: Matomo Plans Pricing
   plan_count: 10
@@ -1948,7 +1954,7 @@ plans:
 - name: Matomo Price Estimates
   plan_count: 0
   slug: matomo-price-estimates
-random_paper: 3
+random_paper: 9
 rate_limits:
 - limit_count: 4
   name: Matomo Rate Limits
@@ -1973,7 +1979,7 @@ scopes:
   summary_line: 3 scopes · authorizationCode/clientCredentials/refreshToken
 score:
   band: exemplar
-  composite: 72.9
+  composite: 73.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1988,9 +1994,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 69.12
+    base: 69.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.91
+    uncapped: 72.99
   coverage:
     artifact_dirs: 41
     catalog_earned: 71.5
@@ -1998,12 +2004,12 @@ score:
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 95.7
     contract_governance: 18.2
     contract_quality: 57.9
-    developer_ergonomics: 80.4
+    developer_ergonomics: 80.8
     discoverability: 73.3
     operational_transparency: 76.2
   jurisdiction:
@@ -2034,8 +2040,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

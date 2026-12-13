@@ -11,19 +11,20 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.2
-  scored_at: '2026-11-28'
+  score: 30.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -91,7 +93,7 @@ apis:
   description: Aggregated review scores across OTAs.
   name: Lighthouse Reviews API
   slug: lighthouse-travel-reviews-api
-artifact_total: 21
+artifact_total: 22
 collections:
 - collection_type: open
   name: Lighthouse Integration Demand API
@@ -118,6 +120,95 @@ collections:
   name: Lighthouse Integration Demand Rates API
   slug: open-lighthouse-travel-rates-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/lighthouse-travel/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/lighthouse-travel/rules/lighthouse-travel-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/lighthouse-travel-rules.yml
+- group: design
+  href: https://artifacts.apis.io/lighthouse-travel/vocabulary/lighthouse-travel-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/lighthouse-travel-vocabulary.yml
+- group: auth
+  href: https://artifacts.apis.io/lighthouse-travel/security/lighthouse-travel-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/lighthouse-travel-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/lighthouse-travel/errors/lighthouse-travel-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/lighthouse-travel-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/lighthouse-travel/conformance/lighthouse-travel-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/lighthouse-travel-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/lighthouse-travel/llms/lighthouse-travel-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/lighthouse-travel-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/lighthouse-travel/well-known/lighthouse-travel-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/lighthouse-travel-help-security.txt
+- group: agent
+  href: https://artifacts.apis.io/lighthouse-travel/well-known/lighthouse-travel-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/lighthouse-travel-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/lighthouse-travel/hosts/lighthouse-travel-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/lighthouse-travel-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/lighthouse-travel/integrations/lighthouse-travel-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/lighthouse-travel-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/lighthouse-travel/vendors/lighthouse-travel-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/lighthouse-travel-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.mylighthouse.com/terms-and-conditions
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.mylighthouse.com/en/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.mylighthouse.com/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.mylighthouse.com/platform/pricing
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://dev.mylighthouse.com/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://dev.to/llms.txt
+- group: auth
+  href: https://artifacts.apis.io/lighthouse-travel/security/lighthouse-travel-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/lighthouse-travel-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/lighthouse-travel/capabilities/lighthouse-travel-capability-edges.yml
   title: ''
@@ -153,38 +244,6 @@ common:
   url: https://www.mylighthouse.com/company/about
 - group: other
   title: ''
-  type: Products
-  url: https://www.mylighthouse.com/products
-- group: commercial
-  title: ''
-  type: PricingManager
-  url: https://www.mylighthouse.com/products/pricing-manager
-- group: other
-  title: ''
-  type: RateInsight
-  url: https://www.mylighthouse.com/products/rate-insight
-- group: other
-  title: ''
-  type: MarketInsight
-  url: https://www.mylighthouse.com/products/market-insight
-- group: other
-  title: ''
-  type: BenchmarkInsight
-  url: https://www.mylighthouse.com/products/benchmark-insight
-- group: other
-  title: ''
-  type: BusinessIntelligence
-  url: https://www.mylighthouse.com/products/business-intelligence
-- group: other
-  title: ''
-  type: ParityInsight
-  url: https://www.mylighthouse.com/products/parity-insight
-- group: other
-  title: ''
-  type: ChannelManager
-  url: https://www.mylighthouse.com/products/channel-manager
-- group: other
-  title: ''
   type: DataSolutions
   url: https://www.mylighthouse.com/data-services/hotel-data-solutions
 - group: other
@@ -203,10 +262,6 @@ common:
   title: ''
   type: Partnerships
   url: https://www.mylighthouse.com/company/partnerships
-- group: other
-  title: ''
-  type: Customers
-  url: https://www.mylighthouse.com/customers
 - group: other
   title: ''
   type: Resources
@@ -268,6 +323,14 @@ common:
   title: ''
   type: Attestations
   url: compliance/lighthouse-travel-compliance.yml
+coverage:
+  checked: '2026-12-09'
+  detail: Developer portal pages render via JavaScript -> no machine‑readable spec.
+  evidence:
+  - status: 200
+    url: https://dev.mylighthouse.com/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-25'
 description: Lighthouse (formerly OTA Insight) is the commercial platform for the travel and hospitality industry, transforming data complexity into revenue growth for 80,000+ hotels across 185+ countries. Headquartered in London with offices across Europe, the Americas, and Asia-Pacific, Lighthouse combines market intelligence, business intelligence, and revenue management into a single SaaS suite. Core products include Rate Insight and Market Insight for competitive pricing and forward demand, Pricing Manager for automated revenue optimization, Benchmark Insight for Smart Compset competitive analysis, Business Intelligence for portfolio reporting, Parity Insight for distribution parity, Channel Manager for independent hotels, and newer AI products like KITT (AI receptionist) and Connect AI (ChatGPT direct-booking app). The platform processes 1.7 billion hotel rates per day across 300,000+ profiled competitor hotels. Lighthouse exposes a public, subscription-gated Integration API (api.mylighthouse.com,
   v3.1) for hotel customers and certified technology partners — covering Hotels, Markets, Rates, Demand, Ranking, Reviews, Parity, and Market Insight — and runs a partner program with 20+ named integrations including Mews, Infor, Duetto, Cendyn, Ideas, Atomize, SHR Group, and Cloudbeds. Revenue model is subscription SaaS sold by sales engagement; pricing is not published publicly.
@@ -283,8 +346,8 @@ overview: 'Lighthouse publishes 1 API contract, indexed on the [APIs.io](https:/
   The Lighthouse catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Lighthouse''s developer surface includes authentication, engineering blog, GitHub presence, YouTube channel, and 32 more developer resources.'
-random_paper: 15
+  Lighthouse''s developer surface includes support, pricing, documentation, API reference, authentication, engineering blog, GitHub presence, and 39 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -299,33 +362,33 @@ rules:
     warn: 1
   slug: lighthouse-travel-rules
 score:
-  band: thin
-  composite: 34.7
+  band: developing
+  composite: 47.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.87
+      contribution: 2.64
       facet: regulatory
       mean: 15.1
-      score: 20.9
+      score: 32.7
       weight: 0.15
-    base: 33.83
+    base: 44.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.7
+    uncapped: 47.13
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 41.5
+    artifact_dirs: 26
+    catalog_earned: 42.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 12.4
   facets:
-    access_clarity: 21.3
-    contract_governance: 13.6
+    access_clarity: 46.8
+    contract_governance: 22.0
     contract_quality: 56.0
-    developer_ergonomics: 23.8
-    discoverability: 73.2
+    developer_ergonomics: 41.2
+    discoverability: 83.9
     operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -338,20 +401,23 @@ score:
   previous_composite: 34.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 8
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 32.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -370,6 +436,10 @@ security:
   name: Lighthouse Vulnerability Disclosure
   slug: lighthouse-travel-vulnerability-disclosure
   summary_line: no policy recorded
+- kind: trust-center
+  name: Lighthouse Trust Center
+  slug: lighthouse-travel-trust-center
+  summary_line: trust center published
 slug: lighthouse-travel
 tags:
 - Hospitality

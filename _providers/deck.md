@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.5
-  scored_at: '2026-11-28'
+  score: 46.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -225,6 +227,22 @@ common:
   title: ''
   type: Attestations
   url: compliance/deck-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/buildwithdeck/deck-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://deck.co/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.deck.co/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.deck.co/.well-known/skills/index.json
 created: '2026-10-20'
 description: Deck provides a platform that enables agents to access and automate interactions with websites that lack public APIs. By securely handling user credentials, including 2FA and captchas, Deck’s agents can fetch bills, submit claims, make payments, and perform other workflows across a wide range of services such as utilities, insurance, and subscription platforms. The solution offers audit trails, compliance with SOC 2 Type II and PCI DSS, and customizable automation for enterprises seeking to integrate legacy web portals into their digital processes.
 finops:
@@ -252,12 +270,12 @@ overview: 'Deck publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The Deck catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Deck''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 25 more developer resources.'
+  Deck''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 29 more developer resources.'
 plans:
 - name: Deck Plans Pricing
   plan_count: 4
   slug: deck-plans-pricing
-random_paper: 17
+random_paper: 15
 rate_limits:
 - limit_count: 1
   name: Deck Rate Limits
@@ -277,7 +295,7 @@ rules:
   slug: deck-rules
 score:
   band: strong
-  composite: 54.7
+  composite: 55.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -292,9 +310,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.59
+    base: 54.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.74
+    uncapped: 55.74
   coverage:
     artifact_dirs: 32
     catalog_earned: 66.0
@@ -302,12 +320,12 @@ score:
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 1.0
   facets:
     access_clarity: 57.4
     contract_governance: 19.7
     contract_quality: 65.8
-    developer_ergonomics: 57.1
+    developer_ergonomics: 62.1
     discoverability: 66.1
     operational_transparency: 40.5
   needs_work:
@@ -316,7 +334,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.5
+  previous_composite: 54.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -331,8 +349,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

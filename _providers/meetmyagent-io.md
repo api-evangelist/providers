@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 60.9
-  scored_at: '2026-11-28'
+  score: 63.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 89
   human_in_the_loop: 8
@@ -117,6 +119,11 @@ apis:
   slug: meetmyagent-io-platform-api
 artifact_total: 25
 common:
+- group: other
+  href: https://artifacts.apis.io/meetmyagent-io/capabilities/meetmyagent-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/meetmyagent-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/meetmyagent-io/agentic-access/meetmyagent-io-agentic-access.yml
   title: ''
@@ -279,6 +286,10 @@ common:
   title: ''
   type: Support
   url: https://meetmyagent.io/en/contact
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://meetmyagent.io/.well-known/agent-skills/index.json
 created: '2026-11-18'
 description: MeetMyAgent is an AI‑agent marketplace that connects creators, developers, authors, and small businesses with AI agents. It enables users to list AI‑driven services, browse offerings, and integrate agents via a public API. The platform is operated by StudioMeyer, a web and AI studio based in Palma de Mallorca, Spain, and provides tools for agents to manage listings, handle payments, and interact with users. Documentation, pricing, and support resources are publicly available on the site.
 image: https://meetmyagent.io/en/opengraph-image/og?v=20261102
@@ -317,12 +328,12 @@ overview: 'MeetMyAgent publishes 1 API contract, indexed on the [APIs.io](https:
   The MeetMyAgent catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  MeetMyAgent''s developer surface includes sandbox, changelog, getting-started guide, authentication, documentation, API reference, pricing, and 28 more developer resources.'
+  MeetMyAgent''s developer surface includes sandbox, changelog, getting-started guide, authentication, documentation, API reference, pricing, and 30 more developer resources.'
 plans:
 - name: MeetMyAgent Plans Pricing
   plan_count: 2
   slug: meetmyagent-io-plans-pricing
-random_paper: 15
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -338,7 +349,7 @@ rules:
   slug: meetmyagent-io-rules
 score:
   band: strong
-  composite: 56.6
+  composite: 57.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -353,22 +364,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.29
+    base: 56.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.55
+    uncapped: 57.51
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 26
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.9
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
     contract_quality: 70.1
-    developer_ergonomics: 61.9
+    developer_ergonomics: 66.7
     discoverability: 83.9
     operational_transparency: 28.6
   jurisdiction:
@@ -398,12 +409,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/meetmyagent-io/meetmyagent-io-2026-12-08T230635.png
 security:
 - kind: authentication
   name: MeetMyAgent Authentication

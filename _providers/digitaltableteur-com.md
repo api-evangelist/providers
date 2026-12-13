@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: flavored
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: open
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 12.5
-  scored_at: '2026-11-28'
+  score: 20.3
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: 'Public, read-only Streamable HTTP MCP server (serverInfo digitaltableteur-consulting 2.0.0) for consulting discovery (case studies, pricing packages, services, open hours, consulting fit) and the @dt '
@@ -171,6 +173,14 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/digitaltableteur-com-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://digitaltableteur.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.digitaltableteur.com/.well-known/agent-skills/index.json
 created: '2026-11-05'
 description: Digitaltableteur is a Helsinki, Finland design consultancy (legal business name 'digitaltableteur', a sole trader, Business ID 2264455-2) focused on design systems, AI-powered design workflows, DesignOps, accessibility and product craft. It builds and rescues component libraries and design tokens, publishes a Design System Contract specification, and offers engagements such as Design System Audit, UX Sprint, AI-Ready Ops and Design System MCP. Its site advertises agent-facing surfaces including an llms.txt index, an A2A agent card, an MCP server card and a Streamable HTTP MCP endpoint.
 image: https://www.digitaltableteur.com/opengraph-image.jpg
@@ -186,19 +196,19 @@ network: true
 overview: 'Digitaltableteur is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Design Systems, Design Ops, Accessibility, and Artificial Intelligence.
 
 
-  Digitaltableteur''s developer surface includes changelog, authentication, documentation, engineering blog, pricing, support, and 20 more developer resources.'
+  Digitaltableteur''s developer surface includes changelog, authentication, documentation, engineering blog, pricing, support, and 22 more developer resources.'
 plans:
 - name: Digitaltableteur Plans Pricing
   plan_count: 11
   slug: digitaltableteur-com-plans-pricing
-random_paper: 12
+random_paper: 22
 rate_limits:
 - limit_count: 3
   name: Digitaltableteur Rate Limits
   slug: digitaltableteur-com-rate-limits
 score:
   band: thin
-  composite: 28.9
+  composite: 30.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -207,9 +217,9 @@ score:
       mean: 15.1
       score: 9.1
       weight: 0.15
-    base: 29.77
+    base: 30.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.87
+    uncapped: 29.99
   coverage:
     artifact_dirs: 18
     catalog_earned: 61.0
@@ -217,12 +227,12 @@ score:
     catalog_gap: 54.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 28.6
+    developer_ergonomics: 34.2
     discoverability: 85.0
     operational_transparency: 47.6
   jurisdiction:
@@ -248,8 +258,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 9.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

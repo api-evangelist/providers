@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.2
-  scored_at: '2026-11-28'
+  score: 45.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -58,20 +60,52 @@ apis:
   baseurl_source: declared
   description: The Airports API from ignav-com — 1 operation(s) for airports.
   name: ignav-com Airports API
+  phrasing_intents:
+  - id: search_airports_api_airports_get
+    intent: Search airports by name
+    question: Which airports serve a given city or airport code?
+  phrasing_ops: 1
   slug: ignav-com-airports-api
 - baseURL: https://ignav.com
   baseurl_source: declared
   description: The Fares API from ignav-com — 5 operation(s) for fares.
   name: ignav-com Fares API
+  phrasing_intents:
+  - id: search_fares_api_fares_search_post
+    intent: Search multi-leg flights
+    question: Can I search one-way and return legs together?
+  - id: search_one_way_api_fares_one_way_post
+    intent: Search one-way flights
+    question: What is the cheapest one-way flight from London to Paris?
+  - id: search_round_trip_api_fares_round_trip_post
+    intent: Search round-trip flights
+    question: Can I find the cheapest round-trip between two cities?
+  - id: get_booking_links_api_fares_booking_links_post
+    intent: Get booking links for an itinerary
+    question: Can I get a direct booking link for a specific flight?
+  - id: search_cheapest_dates_api_fares_cheapest_dates_post
+    intent: Find the cheapest dates for a stay
+    question: Which dates offer the lowest fare for a stay of a given length?
+  phrasing_ops: 5
   slug: ignav-com-fares-api
 - baseURL: https://ignav.com
   baseurl_source: declared
   conformant_ops: 1
   description: The Health API from ignav-com — 1 operation(s) for health.
   name: ignav-com Health API
+  phrasing_intents:
+  - id: health_api_health_get
+    intent: Check API availability and release
+    question: Is the Ignav API up and running?
+  phrasing_ops: 1
   slug: ignav-com-health-api
-artifact_total: 23
+artifact_total: 22
 common:
+- group: other
+  href: https://artifacts.apis.io/ignav-com/capabilities/ignav-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ignav-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/ignav-com/agentic-access/ignav-com-agentic-access.yml
   title: ''
@@ -273,12 +307,12 @@ overview: 'ignav-com publishes 1 API contract, indexed on the [APIs.io](https://
   The ignav-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ignav-com''s developer surface includes authentication, sandbox, signup flow, API reference, documentation, pricing, support, and 24 more developer resources.'
+  ignav-com''s developer surface includes authentication, sandbox, signup flow, API reference, documentation, pricing, support, and 25 more developer resources.'
 plans:
 - name: ignav-com Plans Pricing
   plan_count: 1
   slug: ignav-com-plans-pricing
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: ignav-com Rate Limits
@@ -296,21 +330,16 @@ rules:
     info: 3
     warn: 1
   slug: ignav-com-rules
-scopes:
-- name: ignav-com Scopes
-  scope_count: 0
-  slug: ignav-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 53.5
+  composite: 51.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -318,22 +347,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.25
+    base: 51.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.54
+    uncapped: 51.79
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 42
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 66.0
     contract_governance: 22.0
     contract_quality: 68.6
-    developer_ergonomics: 58.8
+    developer_ergonomics: 57.4
     discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
@@ -358,9 +387,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

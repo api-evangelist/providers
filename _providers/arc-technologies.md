@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Arc provides a unified financial operating platform for technology companies, combining cash management, treasury, debt capital, and AI-powered financial services. The platform is primarily accessed t
@@ -109,7 +111,7 @@ plans:
 - name: Arc Plans Pricing
   plan_count: 1
   slug: arc-technologies-plans-pricing
-random_paper: 1
+random_paper: 15
 rate_limits:
 - limit_count: 2
   name: Arc Rate Limits
@@ -125,9 +127,9 @@ score:
       mean: 20.4
       score: 0.0
       weight: 0.15
-    base: 11.49
+    base: 11.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.43
+    uncapped: 8.41
   coverage:
     artifact_dirs: 9
     catalog_earned: 36.0
@@ -140,7 +142,7 @@ score:
     access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 57.1
     operational_transparency: 4.8
   previous_composite: 8.4
@@ -151,8 +153,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -152,6 +154,11 @@ apis:
   slug: kvartiry-phuket-com-well-known-api
 artifact_total: 30
 common:
+- group: other
+  href: https://artifacts.apis.io/kvartiry-phuket-com/capabilities/kvartiry-phuket-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/kvartiry-phuket-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/kvartiry-phuket-com/agentic-access/kvartiry-phuket-com-agentic-access.yml
   title: ''
@@ -275,8 +282,8 @@ overview: 'Kvartiry Phuket publishes 1 API contract, indexed on the [APIs.io](ht
   The Kvartiry Phuket catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Kvartiry Phuket''s developer surface includes changelog, engineering blog, API reference, and 15 more developer resources.'
-random_paper: 8
+  Kvartiry Phuket''s developer surface includes changelog, engineering blog, API reference, and 16 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -307,11 +314,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.8
+    base: 30.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.74
+    uncapped: 29.7
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 49.2
     catalog_earned_first_party: 0.0
     catalog_gap: 65.9
@@ -322,7 +329,7 @@ score:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 60.7
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 58.3
     operational_transparency: 14.3
   previous_composite: 29.7
@@ -341,12 +348,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/kvartiry-phuket-com/kvartiry-phuket-com-2026-12-08T223635.png
 security:
 - kind: domain-security
   name: Kvartiry Phuket Domain Security

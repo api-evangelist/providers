@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-28'
+  score: 32.4
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Era''s remote Model Context Protocol server. Connect bank accounts to any MCP-compatible AI agent and manage money through natural conversation: spending analysis, cash-flow forecasting, transaction au'
@@ -225,7 +227,7 @@ plans:
 - name: Era Price Estimates
   plan_count: 0
   slug: era-price-estimates
-random_paper: 0
+random_paper: 4
 rate_limits:
 - limit_count: 4
   name: Era Rate Limits
@@ -237,7 +239,7 @@ scopes:
   summary_line: 10 scopes · authorizationCode
 score:
   band: developing
-  composite: 42.8
+  composite: 42.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -246,9 +248,9 @@ score:
       mean: 20.4
       score: 35.6
       weight: 0.15
-    base: 40.56
+    base: 40.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.84
+    uncapped: 42.58
   coverage:
     artifact_dirs: 25
     catalog_earned: 64.0
@@ -256,12 +258,12 @@ score:
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 72.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 54.2
+    developer_ergonomics: 52.9
     discoverability: 75.0
     operational_transparency: 42.9
   previous_composite: 42.8
@@ -275,8 +277,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 35.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

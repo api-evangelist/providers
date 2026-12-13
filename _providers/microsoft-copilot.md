@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -366,6 +368,58 @@ common:
   title: ''
   type: DataLicense
   url: data-license/microsoft-copilot-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/GitHub-Copilot-for-Azure
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/copilot-brag-sheet
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/copilot-camp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/copilot-for-eclipse
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/vscode-copilotstudio
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/GitHubCopilot_Customized
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/frontiersquad-copilot
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/ConsumptionCentral-for-Microsoft-Copilot
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/ValueLens-for-Microsoft-Copilot
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/Copilot-Managed-Runtime
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/copilot-studio-gallery
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/dragon-copilot-extension-samples
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/DataHub-App-for-Microsoft-Copilot-Agents-Cowork-and-Autopilots
 created: '2024-01-15'
 description: Microsoft Copilot is an AI-powered assistant that helps users with productivity tasks, content generation, and information retrieval across Microsoft 365 applications and services.
 examples:
@@ -755,12 +809,12 @@ overview: 'Microsoft Copilot publishes 1 API contract, indexed on the [APIs.io](
   The Microsoft Copilot catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Microsoft Copilot''s developer surface includes getting-started guide, documentation, authentication, support, engineering blog, developer portal, code examples, and 46 more developer resources.'
+  Microsoft Copilot''s developer surface includes getting-started guide, documentation, authentication, support, engineering blog, developer portal, code examples, and 59 more developer resources.'
 plans:
 - name: Microsoft Copilot Plans Pricing
   plan_count: 7
   slug: microsoft-copilot-plans-pricing
-random_paper: 21
+random_paper: 25
 rate_limits:
 - limit_count: 5
   name: Microsoft Copilot Rate Limits
@@ -808,7 +862,7 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: strong
-  composite: 63.3
+  composite: 63.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -823,9 +877,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.41
+    base: 60.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.29
+    uncapped: 63.01
   coverage:
     artifact_dirs: 44
     catalog_earned: 60.4
@@ -833,12 +887,12 @@ score:
     catalog_gap: 54.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 61.7
     contract_governance: 31.8
     contract_quality: 75.9
-    developer_ergonomics: 60.1
+    developer_ergonomics: 58.7
     discoverability: 76.8
     operational_transparency: 42.9
   previous_composite: 63.3
@@ -858,8 +912,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 41.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

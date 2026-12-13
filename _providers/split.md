@@ -15,20 +15,21 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: false
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-28'
+  score: 30.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 1
@@ -174,7 +176,11 @@ apis:
     question: How do I delete a feature flag from a workspace?
   phrasing_ops: 5
   slug: split-feature-flags-api
-artifact_total: 121
+artifact_total: 137
+asyncapis:
+- description: ''
+  name: Split Webhooks
+  slug: split-webhooks
 collections:
 - collection_type: postman
   name: Split Admin API
@@ -279,6 +285,70 @@ collections:
   name: Split Admin Workspaces API
   slug: open-split-workspaces-api
 common:
+- group: design
+  href: https://artifacts.apis.io/split/rules/split-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/split-rules.yml
+- group: design
+  href: https://artifacts.apis.io/split/rules/split-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/split-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/split/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/split/asyncapi/split-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/split-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/split/data-model/split-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/split-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/split/errors/split-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/split-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/split/conformance/split-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/split-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/split/overlays/split-admin-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/split-admin-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/split/llms/split-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/split-llms.txt
+- group: other
+  href: https://artifacts.apis.io/split/hosts/split-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/split-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/split/integrations/split-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/split-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/split/vendors/split-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/split-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.harness.io/hardened-images/get-started/quickstart
 - group: commercial
   href: https://artifacts.apis.io/split/plans/split-plans-pricing.yml
   title: ''
@@ -342,10 +412,6 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.harness.io/legal/privacy
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.harness.io/legal/terms-of-use
 - group: company
   title: ''
   type: Blog
@@ -439,6 +505,9 @@ image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/split.png
 json_schemas:
 - name: AllTreatmentsResult
   property_count: 0
+  slug: split-all-treatments-result
+- name: AllTreatmentsResult
+  property_count: 0
   slug: split-alltreatmentsresult
 - name: ApiKey
   property_count: 6
@@ -475,16 +544,40 @@ json_schemas:
   slug: split-environmentupdate
 - name: EvaluationAttributes
   property_count: 2
+  slug: split-evaluation-attributes
+- name: EvaluationAttributes
+  property_count: 2
   slug: split-evaluationattributes
 - name: EventProperties
   property_count: 1
+  slug: split-event-properties
+- name: EventProperties
+  property_count: 1
   slug: split-eventproperties
+- name: FeatureFlagCreate
+  property_count: 3
+  slug: split-feature-flag-create
+- name: FeatureFlagDefinitionCreate
+  property_count: 6
+  slug: split-feature-flag-definition-create
+- name: FeatureFlagDefinitionList
+  property_count: 4
+  slug: split-feature-flag-definition-list
 - name: Split Feature Flag Definition
   property_count: 12
   slug: split-feature-flag-definition
+- name: FeatureFlagDefinitionUpdate
+  property_count: 7
+  slug: split-feature-flag-definition-update
+- name: FeatureFlagList
+  property_count: 4
+  slug: split-feature-flag-list
 - name: Split Feature Flag
   property_count: 5
   slug: split-feature-flag
+- name: FeatureFlagUpdate
+  property_count: 2
+  slug: split-feature-flag-update
 - name: FeatureFlag
   property_count: 5
   slug: split-featureflag
@@ -520,6 +613,9 @@ json_schemas:
   slug: split-groupref
 - name: HealthCheckResponse
   property_count: 2
+  slug: split-health-check-response
+- name: HealthCheckResponse
+  property_count: 2
   slug: split-healthcheckresponse
 - name: LargeSegmentList
   property_count: 4
@@ -548,12 +644,18 @@ json_schemas:
 - name: TrafficType
   property_count: 2
   slug: split-traffictype
+- name: TreatmentResult
+  property_count: 3
+  slug: split-treatment-result
 - name: Treatment
   property_count: 3
   slug: split-treatment
 - name: TreatmentResult
   property_count: 3
   slug: split-treatmentresult
+- name: TreatmentsResult
+  property_count: 0
+  slug: split-treatments-result
 - name: TreatmentsResult
   property_count: 0
   slug: split-treatmentsresult
@@ -598,15 +700,15 @@ network: true
 overview: 'Split publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Admin API, Evaluation API, Events API, and 7 more. Tagged areas include Experimentation, Feature Flags, Feature Management, Rollouts, and SDK.
 
 
-  The Split catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Split catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Split''s developer surface includes authentication, developer portal, documentation, engineering blog, and 22 more developer resources.'
+  Split''s developer surface includes getting-started guide, authentication, developer portal, documentation, engineering blog, and 33 more developer resources.'
 plans:
 - name: Split Plans Pricing
   plan_count: 3
   slug: split-plans-pricing
-random_paper: 10
+random_paper: 24
 rate_limits:
 - limit_count: 3
   name: Split Rate Limits
@@ -636,8 +738,8 @@ rules:
     warn: 5
   slug: split-rules
 score:
-  band: thin
-  composite: 37.6
+  band: developing
+  composite: 43.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -652,41 +754,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 38.35
+    base: 44.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.59
+    uncapped: 43.67
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 55.0
+    artifact_dirs: 36
+    catalog_earned: 64.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.0
+    catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.1
   facets:
     access_clarity: 25.5
-    contract_governance: 27.3
-    contract_quality: 60.4
-    developer_ergonomics: 34.5
+    contract_governance: 31.8
+    contract_quality: 68.8
+    developer_ergonomics: 47.1
     discoverability: 64.3
-    operational_transparency: 11.9
+    operational_transparency: 19.0
   previous_composite: 37.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 16
+      total: 5
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -700,6 +805,14 @@ security:
   name: Split Domain Security
   slug: split-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 3
+skills:
+- name: split-create-feature-flag
+  slug: split-create-feature-flag
+- name: split-evaluate-feature-flag
+  slug: split-evaluate-feature-flag
+- name: split-track-event
+  slug: split-track-event
 slug: split
 tags:
 - Experimentation

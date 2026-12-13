@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.5
-  scored_at: '2026-11-28'
+  score: 38.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -59,12 +61,61 @@ apis:
   conformant_ops: 0
   description: API to enumerate datasets
   name: Endeavour Energy Catalog API
+  phrasing_intents:
+  - id: getDatasets
+    intent: List datasets in the data catalog
+    question: Which datasets are available in the data catalog?
+  - id: listExportFormats
+    intent: List export formats for the catalog
+    question: What export formats can I download catalog data in?
+  - id: exportDatasets
+    intent: Export the catalog to a format
+    question: How do I export the entire catalog as CSV or JSON?
+  - id: exportCatalogCSV
+    intent: Export the catalog as CSV
+    question: Can I export the catalog as a CSV file?
+  - id: exportCatalogDCAT
+    intent: Export the catalog as DCAT RDF/XML
+    question: How do I export the catalog as DCAT RDF/XML?
+  - id: getDatasetsFacets
+    intent: List facet values for catalog datasets
+    question: What values can I refine or exclude when browsing catalog datasets?
+  - id: getDataset
+    intent: Get information about one catalog dataset
+    question: What endpoints and metadata does a specific dataset have?
+  phrasing_ops: 7
   slug: endeavour-energy-catalog-api
 - baseURL: https://data.endeavourenergy.com.au/api/explore/v2.1
   baseurl_source: declared
   conformant_ops: 2
   description: API to work on records
   name: Endeavour Energy Dataset API
+  phrasing_intents:
+  - id: getRecords
+    intent: Query records in a dataset
+    question: How do I pull rows from an Opendatasoft dataset that match a filter?
+  - id: listDatasetExportFormats
+    intent: List export formats for a dataset
+    question: Which file formats can I export a dataset to?
+  - id: exportRecords
+    intent: Export a dataset in any format
+    question: How do I export a whole dataset to a file?
+  - id: exportRecordsCSV
+    intent: Export a dataset as CSV
+    question: How do I download a dataset as a CSV file?
+  - id: exportRecordsParquet
+    intent: Export a dataset as Parquet
+    question: How do I export a dataset to Parquet format?
+  - id: exportRecordsGPX
+    intent: Export a dataset as GPX
+    question: How do I export a dataset of points as GPX for GPS devices?
+  - id: getRecordsFacets
+    intent: List facet values for a dataset
+    question: Which values can I filter a dataset's records by?
+  - id: getDatasetAttachments
+    intent: List a dataset's attachments
+    question: What attachments are available for a dataset?
+  phrasing_ops: 9
   slug: endeavour-energy-dataset-api
 artifact_total: 24
 collections:
@@ -342,7 +393,7 @@ plans:
 - name: Endeavour Energy Plans Pricing
   plan_count: 0
   slug: endeavour-energy-plans-pricing
-random_paper: 0
+random_paper: 12
 rate_limits:
 - limit_count: 2
   name: Endeavour Energy Rate Limits
@@ -367,7 +418,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 58.8
+  composite: 58.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -376,9 +427,9 @@ score:
       mean: 13.2
       score: 42.6
       weight: 0.15
-    base: 54.43
+    base: 54.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.84
+    uncapped: 58.52
   coverage:
     artifact_dirs: 40
     catalog_earned: 70.8
@@ -386,12 +437,12 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 23.4
     contract_governance: 22.0
     contract_quality: 78.5
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 83.9
     operational_transparency: 45.2
   jurisdiction:
@@ -418,8 +469,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 42.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

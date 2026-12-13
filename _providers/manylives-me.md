@@ -38,11 +38,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 43.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 114
   human_in_the_loop: 2
@@ -267,14 +266,14 @@ modified: '2026-10-30'
 name: manylives-me
 nav: Providers
 network: true
-overview: 'manylives-me publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Buyers API, Discovery API, Members API, and 2 more. Tagged areas include Company, Artificial Intelligence, Payments, Cryptocurrency, and Tools.
+overview: 'manylives-me publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Buyers API, Discovery API, Members API, and 2 more. Tagged areas include Company, Artificial Intelligence, Payments, Cryptocurrency, and Tools.
 
 
   The manylives-me catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   manylives-me''s developer surface includes authentication, documentation, API reference, pricing, support, and 27 more developer resources.'
-random_paper: 17
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -290,7 +289,7 @@ rules:
   slug: manylives-me-rules
 score:
   band: developing
-  composite: 46.6
+  composite: 44.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -305,9 +304,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.31
+    base: 44.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.55
+    uncapped: 44.68
   coverage:
     artifact_dirs: 26
     catalog_earned: 62.8
@@ -319,7 +318,7 @@ score:
   facets:
     access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 69.6
+    contract_quality: 62.1
     developer_ergonomics: 35.1
     discoverability: 85.0
     operational_transparency: 23.8
@@ -329,7 +328,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.6
+  previous_composite: 44.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -346,8 +345,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 25.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.3
-  scored_at: '2026-11-28'
+  score: 37.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://www.heista.co/api/v1
@@ -76,6 +78,11 @@ apis:
   slug: heista-co-powersource-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/heista-co/capabilities/heista-co-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/heista-co-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/heista-co/plans/heista-co-plans-pricing.yml
   title: ''
@@ -184,12 +191,12 @@ network: true
 overview: 'Heista publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, Adscript API, Decode API, and 3 more. Tagged areas include Company, Artificial Intelligence, Creative, Agency, and Workspace.
 
 
-  Heista''s developer surface includes signup flow, pricing, and 19 more developer resources.'
+  Heista''s developer surface includes signup flow, pricing, and 20 more developer resources.'
 plans:
 - name: Heista Plans Pricing
   plan_count: 3
   slug: heista-co-plans-pricing
-random_paper: 9
+random_paper: 25
 score:
   band: developing
   composite: 42.2
@@ -207,11 +214,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.74
+    base: 41.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.17
+    uncapped: 42.15
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 14
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -222,7 +229,7 @@ score:
     access_clarity: 74.5
     contract_governance: 0.0
     contract_quality: 56.3
-    developer_ergonomics: 6.4
+    developer_ergonomics: 6.3
     discoverability: 83.9
     operational_transparency: 23.8
   needs_work:
@@ -246,12 +253,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/heista-co/heista-co-2026-12-08T214216.png
 security:
 - kind: domain-security
   name: Heista Domain Security

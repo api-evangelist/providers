@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API for Regiobrett digital pinboard service
@@ -98,7 +100,7 @@ overview: 'Witzelfitz Consulting GmbH is listed with 1 API on the [APIs.io](http
 
 
   Witzelfitz Consulting GmbH''s developer surface includes documentation, API reference, and 5 more developer resources.'
-random_paper: 1
+random_paper: 11
 score:
   band: minimal
   composite: 9.4
@@ -110,9 +112,9 @@ score:
       mean: 15.1
       score: 3.9
       weight: 0.15
-    base: 11.11
+    base: 11.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.43
+    uncapped: 9.35
   coverage:
     artifact_dirs: 8
     catalog_earned: 30.0
@@ -125,9 +127,17 @@ score:
     access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 60.7
     operational_transparency: 0.0
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - switzerland
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - dach
+    - europe
   previous_composite: 9.4
   provenance:
     mcp: derived
@@ -137,8 +147,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 3.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

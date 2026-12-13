@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-28'
+  score: 28.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -178,6 +180,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/optimnow-io-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/optimnow/cloud-finops-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/optimnow/ir-france-skill
 created: '2026-10-30'
 description: OptimNow provides smart cloud financial operations (FinOps) services, leveraging AI-driven insights to help businesses optimize cloud spend, improve sustainability, and accelerate cost savings. Their offerings include cloud assessment, rapid optimization, governance, and ongoing enablement, targeting enterprises seeking measurable cloud cost reductions and sustainable operations.
 image: https://static.wixstatic.com/media/891cf4_2661b26bd0c846139586dd6eeab8b146%7Emv2.jpg/v1/fit/w_2500,h_1330,al_c/891cf4_2661b26bd0c846139586dd6eeab8b146%7Emv2.jpg
@@ -210,8 +220,8 @@ overview: 'optimnow-io publishes 1 API contract, indexed on the [APIs.io](https:
   The optimnow-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  optimnow-io''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, and 20 more developer resources.'
-random_paper: 10
+  optimnow-io''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, and 22 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -227,7 +237,7 @@ rules:
   slug: optimnow-io-rules
 score:
   band: developing
-  composite: 45.8
+  composite: 47.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -236,9 +246,9 @@ score:
       mean: 15.1
       score: 11.8
       weight: 0.15
-    base: 46.25
+    base: 47.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.75
+    uncapped: 46.96
   coverage:
     artifact_dirs: 23
     catalog_earned: 59.8
@@ -246,12 +256,12 @@ score:
     catalog_gap: 40.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 56.5
     contract_governance: 22.0
-    contract_quality: 59.9
-    developer_ergonomics: 45.2
+    contract_quality: 63.3
+    developer_ergonomics: 47.0
     discoverability: 76.7
     operational_transparency: 4.8
   needs_work:
@@ -265,7 +275,7 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 2
@@ -276,8 +286,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

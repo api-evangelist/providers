@@ -16,6 +16,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -30,6 +31,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: false
@@ -39,7 +41,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'REST API for everything the callagent.pro dashboard does: agents, test-chat and test-call, numbers, SIP accounts and trunks, calls and live calls, knowledge, contacts, do-not-call, and billing includi'
@@ -94,7 +96,7 @@ overview: 'callagent.pro is listed with 1 API on the [APIs.io](https://apis.io/)
 
 
   callagent.pro''s developer surface includes engineering blog and 7 more developer resources.'
-random_paper: 2
+random_paper: 16
 score:
   band: emerging
   composite: 20.6
@@ -106,9 +108,9 @@ score:
       mean: 15.1
       score: 7.8
       weight: 0.15
-    base: 21.74
+    base: 21.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.65
+    uncapped: 20.59
   coverage:
     artifact_dirs: 9
     catalog_earned: 27.0
@@ -121,7 +123,7 @@ score:
     access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 28.6
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 62.5
     operational_transparency: 0.0
   previous_composite: 20.6
@@ -132,8 +134,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

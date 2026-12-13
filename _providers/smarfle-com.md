@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -16,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -29,21 +31,22 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-11-28'
+  score: 46.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -51,44 +54,72 @@ agentic_access:
   operation_count: 14
   slug: smarfle-com-agentic-access
   summary_line: 14 operations · 5 acting
-api_count: 1
+api_count: 2
 apis:
+- description: 'Remote MCP server that lets Claude, ChatGPT and other MCP clients read a Smarfle business''s jobs, customers, invoices and services and, when allowed, add customers, update customers, request jobs and '
+  name: Smarfle MCP Server
+  slug: smarfle-com-mcp
 - baseURL: https://www.smarfle.com/api/v1
   baseurl_source: declared
-  description: The Account API from Smarfle — 1 operation(s) for account.
+  description: Returns the business and the API key behind the request, so a client can confirm which Smarfle business it is reading and writing.
   name: Smarfle Account API
   slug: smarfle-com-account-api
 - baseURL: https://www.smarfle.com/api/v1
   baseurl_source: declared
-  description: The Customers API from Smarfle — 2 operation(s) for customers.
+  description: List, search, create and update the customers and leads of a Smarfle field-service business, with contact details, address, status and tags.
   name: Smarfle Customers API
   slug: smarfle-com-customers-api
 - baseURL: https://www.smarfle.com/api/v1
   baseurl_source: declared
-  description: The Invoices API from Smarfle — 2 operation(s) for invoices.
+  description: List and read invoices by status, customer or job, including line items, totals, due date and payment status.
   name: Smarfle Invoices API
   slug: smarfle-com-invoices-api
 - baseURL: https://www.smarfle.com/api/v1
   baseurl_source: declared
-  description: The Jobs API from Smarfle — 2 operation(s) for jobs.
+  description: List and read scheduled jobs and submit job requests that the business office confirms and schedules in Smarfle.
   name: Smarfle Jobs API
   slug: smarfle-com-jobs-api
 - baseURL: https://www.smarfle.com/api/v1
   baseurl_source: declared
-  description: The Services API from Smarfle — 1 operation(s) for services.
+  description: List the services a Smarfle business offers, with their prices.
   name: Smarfle Services API
   slug: smarfle-com-services-api
 - baseURL: https://www.smarfle.com/api/v1
   baseurl_source: declared
-  description: The Webhooks API from Smarfle — 2 operation(s) for webhooks.
+  description: Subscribe to, list and delete webhook endpoints that receive Smarfle events as they happen.
   name: Smarfle Webhooks API
   slug: smarfle-com-webhooks-api
-artifact_total: 22
+artifact_total: 29
 asyncapis:
 - description: ''
   name: Smarfle Com Webhooks
   slug: smarfle-com-webhooks
 common:
+- group: operate
+  href: https://artifacts.apis.io/smarfle-com/rate-limits/smarfle-com-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/smarfle-com-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/smarfle-com/conventions/smarfle-com-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/smarfle-com-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/smarfle-com/errors/smarfle-com-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/smarfle-com-error-codes.yml
+- group: build
+  href: https://artifacts.apis.io/smarfle-com/integrations/smarfle-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/smarfle-com-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/smarfle-com/capabilities/smarfle-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/smarfle-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/smarfle-com/agentic-access/smarfle-com-agentic-access.yml
   title: ''
@@ -213,9 +244,16 @@ common:
   title: ''
   type: Documentation
   url: https://www.smarfle.com/docs/api
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.smarfle.com/api/v1/openapi.json
 created: '2026-11-26'
 description: Smarfle provides a cloud‑based CRM platform tailored for field service businesses, contractors, and home‑service providers. It combines job scheduling, invoicing, customer communication, and payment processing into a single web and mobile application. Users can manage crews, track jobs, send quotes, collect payments via Stripe links, and automate reminders. The service emphasizes offline access, GPS dispatch, and integration with email, SMS, and voice channels, aiming to streamline operations for trades such as plumbing, HVAC, landscaping, and more.
 json_schemas:
+- name: Account
+  property_count: 3
+  slug: smarfle-com-account
 - name: CustomerCreate
   property_count: 12
   slug: smarfle-com-customer-create
@@ -234,44 +272,61 @@ json_schemas:
 - name: Job
   property_count: 20
   slug: smarfle-com-job
+- name: Service
+  property_count: 12
+  slug: smarfle-com-service
+- name: WebhookCreate
+  property_count: 3
+  slug: smarfle-com-webhook-create
+- name: Webhook
+  property_count: 7
+  slug: smarfle-com-webhook
 jsonld:
 - class_count: 11
   name: Smarfle Com Context
   property_count: 60
   slug: smarfle-com-context
 layout: provider
-modified: '2026-11-26'
+mcp_servers:
+- description: Remote MCP server at www.smarfle.com requiring OAuth; 12 tools listed.
+  name: Smarfle MCP Server
+  slug: smarfle-mcp-server
+modified: '2026-12-06'
 name: Smarfle
 nav: Providers
 network: true
-overview: 'Smarfle publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, Customers API, Invoices API, and 3 more. Tagged areas include Company, CRM, Field Service Management, Invoicing, and Scheduling.
+overview: 'Smarfle publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Account API, Customers API, Invoices API, and 4 more. Tagged areas include Company, CRM, Field Service Management, Invoicing, and Scheduling.
 
 
   The Smarfle catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Smarfle''s developer surface includes support, pricing, getting-started guide, authentication, documentation, and 22 more developer resources.'
+  Smarfle''s developer surface includes support, pricing, getting-started guide, authentication, documentation, API reference, and 27 more developer resources.'
 plans:
 - name: Smarfle Plans Pricing
   plan_count: 4
   slug: smarfle-com-plans-pricing
 random_paper: 18
+rate_limits:
+- limit_count: 2
+  name: Smarfle Rate Limits
+  slug: smarfle-com-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 103
+  effective_rule_count: 105
   extends:
   - spectral:oas
   name: Smarfle API Rules
-  rule_count: 62
+  rule_count: 64
   severity_counts:
-    error: 60
+    error: 62
     hint: 0
     info: 1
     warn: 1
   slug: smarfle-com-rules
 score:
-  band: developing
-  composite: 50.8
+  band: strong
+  composite: 56.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -286,38 +341,34 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.98
+    base: 56.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.8
+    uncapped: 56.05
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 72.8
-    catalog_earned_first_party: 12.0
-    catalog_gap: 42.3
+    artifact_dirs: 27
+    catalog_earned: 80.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 5.3
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 70.6
-    developer_ergonomics: 39.9
-    discoverability: 69.6
-    operational_transparency: 26.2
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
+    contract_quality: 76.1
+    developer_ergonomics: 45.9
+    discoverability: 71.7
+    operational_transparency: 45.2
+  previous_composite: 50.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 6
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
@@ -325,8 +376,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

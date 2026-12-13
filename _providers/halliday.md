@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.0
-  scored_at: '2026-11-28'
+  score: 35.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -263,6 +265,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/halliday-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hallidayinc/HallidayCodexPlugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hallidayinc/HallidayClaudePlugin
 created: '2026-07-17'
 description: Halliday is a web3 payments and agentic-workflow company (a16z crypto Series A) building the end-to-end onchain deposit platform. Its Agentic Workflow Protocol (AWP) lets developers compose high-level, AI-executable workflows behind immutable guardrails without writing smart-contract code. The flagship product, Halliday Payments, is a unified cross-chain payments API and drop-in widget that lets users onramp from fiat, bridge, and swap to acquire any asset on any chain in a fully self-custodial way, routing intelligently across onramps (MoonPay, Transak, Stripe), swaps, and bridges. The Halliday API V2 (https://v2.prod.halliday.xyz) exposes chains, assets, quotes, payments, balances, withdrawals, and signed workflow webhooks, authenticated with publishable API keys, alongside JS/React/React Native SDKs and a published Claude Code integration skill.
 image: https://halliday.xyz/opengraph-image
@@ -277,8 +287,8 @@ overview: 'Halliday publishes 1 API contract, indexed on the [APIs.io](https://a
   The Halliday catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Halliday''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, sandbox, and 30 more developer resources.'
-random_paper: 8
+  Halliday''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, sandbox, and 32 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -294,7 +304,7 @@ rules:
   slug: halliday-rules
 score:
   band: developing
-  composite: 51.3
+  composite: 51.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -309,9 +319,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.75
+    base: 52.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.33
+    uncapped: 51.91
   coverage:
     artifact_dirs: 38
     catalog_earned: 41.5
@@ -319,12 +329,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
     access_clarity: 38.3
     contract_governance: 31.8
     contract_quality: 66.6
-    developer_ergonomics: 73.8
+    developer_ergonomics: 76.7
     discoverability: 73.2
     operational_transparency: 11.9
   previous_composite: 51.3
@@ -344,8 +354,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 21.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -53,7 +55,7 @@ agentic_access:
   operation_count: 64
   slug: openaq-agentic-access
   summary_line: 64 operations
-api_count: 1
+api_count: 2
 apis:
 - baseURL: http://api.example.com
   baseurl_source: declared
@@ -170,7 +172,7 @@ apis:
   description: The Summary API from OpenAQ — 1 operation(s) for summary.
   name: OpenAQ Summary API
   slug: openaq-summary-api
-artifact_total: 60
+artifact_total: 94
 collections:
 - collection_type: open
   name: OpenAQ Averages API
@@ -260,6 +262,91 @@ collections:
   name: OpenAQ
   slug: open-openaq
 common:
+- group: design
+  href: https://artifacts.apis.io/openaq/rules/openaq-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/openaq-rules.yml
+- group: design
+  href: https://artifacts.apis.io/openaq/json-ld/openaq-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/openaq-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/openaq/vocabulary/openaq-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/openaq-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/openaq/data-model/openaq-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/openaq-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/openaq/errors/openaq-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/openaq-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/openaq/conformance/openaq-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/openaq-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/openaq/well-known/openaq-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/openaq-security.txt
+- group: agent
+  href: https://artifacts.apis.io/openaq/well-known/openaq-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/openaq-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/openaq/hosts/openaq-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/openaq-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/openaq/integrations/openaq-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/openaq-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/openaq/vendors/openaq-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/openaq-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/openaq/packages/openaq-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/openaq-packages.yml
+- group: build
+  href: https://artifacts.apis.io/openaq/packages/openaq-packages.yml
+  title: ''
+  type: Packages
+  url: packages/openaq-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://openaq.org/terms
+- group: auth
+  title: ''
+  type: Security
+  url: https://openaq.org/security
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://openaq.org/platform/roadmap
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://openaq.org/privacy/
+- group: start
+  title: ''
+  type: Login
+  url: https://explore.openaq.org/login
 - group: other
   href: https://artifacts.apis.io/openaq/capabilities/openaq-capability-edges.yml
   title: ''
@@ -320,8 +407,16 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/openaq
+coverage:
+  checked: '2026-12-10'
+  detail: OpenAQ documentation at https://docs.openaq.org is a JavaScript-rendered site with no discoverable OpenAPI, GraphQL, AsyncAPI, gRPC, or WSDL specifications.
+  evidence:
+  - status: 200
+    url: https://docs.openaq.org
+  reason: js-rendered-docs
+  state: unreadable
 created: '2024-11-11'
-description: OpenAQ is a non-profit organization that focuses on collecting and sharing air quality data from around the world. By providing access to this information through their open-source platform, OpenAQ aims to empower individuals, communities, and organizations to take action towards improving air quality and public health.
+description: OpenAQ is an environmental technology nonprofit that aggregates, harmonizes, and openly shares air quality data from monitoring stations worldwide. Through its open‑source platform and public API, OpenAQ provides free, real‑time and historical pollution measurements, enabling researchers, developers, policymakers, and community activists to analyze, visualize, and advocate for cleaner air. The organization also offers tools, documentation, and community resources to support data‑driven solutions to air‑quality inequality and to foster global collaboration on environmental health.
 finops:
 - has_sources: false
   method: generated
@@ -331,23 +426,128 @@ finops:
   slug: openaq-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/openaq.png
+json_schemas:
+- name: AnnualDataResponse
+  property_count: 2
+  slug: openaq-annual-data-response
+- name: AveragesResponse
+  property_count: 2
+  slug: openaq-averages-response
+- name: Body_latest_get_v2_latest_get
+  property_count: 9
+  slug: openaq-body-latest-get-v2-latest-get
+- name: CitiesResponse
+  property_count: 2
+  slug: openaq-cities-response
+- name: CitiesResponseV1
+  property_count: 2
+  slug: openaq-cities-response-v1
+- name: CountriesResponseV1
+  property_count: 2
+  slug: openaq-countries-response-v1
+- name: DailyDataResponse
+  property_count: 2
+  slug: openaq-daily-data-response
+- name: HourlyDataResponse
+  property_count: 2
+  slug: openaq-hourly-data-response
+- name: InstrumentsResponse
+  property_count: 2
+  slug: openaq-instruments-response
+- name: LatestResponseV1
+  property_count: 2
+  slug: openaq-latest-response-v1
+- name: LicensesResponse
+  property_count: 2
+  slug: openaq-licenses-response
+- name: LocationFlagsResponse
+  property_count: 2
+  slug: openaq-location-flags-response
+- name: LocationsResponseV1
+  property_count: 2
+  slug: openaq-locations-response-v1
+- name: ManufacturersResponse
+  property_count: 2
+  slug: openaq-manufacturers-response
+- name: MeasurementsResponseV1
+  property_count: 2
+  slug: openaq-measurements-response-v1
+- name: CountriesResponse
+  property_count: 2
+  slug: openaq-openaq-api-models-responses-countries-response
+- name: LatestResponse
+  property_count: 2
+  slug: openaq-openaq-api-models-responses-latest-response
+- name: LocationsResponse
+  property_count: 2
+  slug: openaq-openaq-api-models-responses-locations-response
+- name: MeasurementsResponse
+  property_count: 2
+  slug: openaq-openaq-api-models-responses-measurements-response
+- name: ParametersResponse
+  property_count: 2
+  slug: openaq-openaq-api-models-responses-parameters-response
+- name: CountriesResponse
+  property_count: 2
+  slug: openaq-openaq-api-v3-models-responses-countries-response
+- name: LatestResponse
+  property_count: 2
+  slug: openaq-openaq-api-v3-models-responses-latest-response
+- name: LocationsResponse
+  property_count: 2
+  slug: openaq-openaq-api-v3-models-responses-locations-response
+- name: MeasurementsResponse
+  property_count: 2
+  slug: openaq-openaq-api-v3-models-responses-measurements-response
+- name: ParametersResponse
+  property_count: 2
+  slug: openaq-openaq-api-v3-models-responses-parameters-response
+- name: OwnersResponse
+  property_count: 2
+  slug: openaq-owners-response
+- name: ParametersResponseV1
+  property_count: 2
+  slug: openaq-parameters-response-v1
+- name: ProjectsResponse
+  property_count: 2
+  slug: openaq-projects-response
+- name: ProvidersResponse
+  property_count: 2
+  slug: openaq-providers-response
+- name: SensorsResponse
+  property_count: 2
+  slug: openaq-sensors-response
+- name: SourcesResponse
+  property_count: 2
+  slug: openaq-sources-response
+- name: SourcesResponseV1
+  property_count: 2
+  slug: openaq-sources-response-v1
+- name: SummaryResponse
+  property_count: 2
+  slug: openaq-summary-response
+jsonld:
+- class_count: 112
+  name: Openaq Context
+  property_count: 142
+  slug: openaq-context
 layout: provider
 modified: '2026-10-06'
 name: OpenAQ
 nav: Providers
 network: true
-overview: 'OpenAQ publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Averages API, Cities API, Countries API, and 20 more. Tagged areas include Data and Data Quality.
+overview: 'OpenAQ publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Averages API, Cities API, Countries API, and 20 more. Tagged areas include Data, Data Quality, Air Quality Data, Non-Profit, and Open Data.
 
 
-  The OpenAQ catalog on APIs.io includes 1 Spectral governance ruleset.
+  The OpenAQ catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OpenAQ''s developer surface includes authentication, developer portal, and 11 more developer resources.'
+  OpenAQ''s developer surface includes authentication, developer portal, and 29 more developer resources.'
 plans:
 - name: OpenAQ Plans Pricing
   plan_count: 3
   slug: openaq-plans-pricing
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 5
   name: OpenAQ Rate Limits
@@ -366,51 +566,53 @@ rules:
     warn: 7
   slug: openaq-rules
 score:
-  band: thin
-  composite: 31.2
+  band: developing
+  composite: 48.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: 2.56
       facet: regulatory
-      mean: 15.1
-      score: 17.6
+      mean: 13.3
+      score: 30.4
       weight: 0.15
-    base: 30.83
+    base: 45.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.2
+    uncapped: 48.16
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 42.5
+    artifact_dirs: 29
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 72.5
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 17.0
   facets:
-    access_clarity: 6.4
-    contract_governance: 13.6
-    contract_quality: 52.9
-    developer_ergonomics: 31.0
-    discoverability: 57.1
-    operational_transparency: 21.4
+    access_clarity: 34.0
+    contract_governance: 22.0
+    contract_quality: 70.5
+    developer_ergonomics: 37.2
+    discoverability: 76.8
+    operational_transparency: 26.2
   previous_composite: 31.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 47.8
       total: 23
+    mcp: derived
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    matched_via: tags
+    regime: Government & Public Sector
+    regime_id: government
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -433,5 +635,10 @@ slug: openaq
 tags:
 - Data
 - Data Quality
+- Air Quality Data
+- Non-Profit
+- Open Data
+- Environmental Data
+- Research
 website: https://openaq.org/
 ---

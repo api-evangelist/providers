@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: documented
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-28'
+  score: 35.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -93,6 +95,11 @@ apis:
   slug: llm-broker-net-video-api
 artifact_total: 22
 common:
+- group: other
+  href: https://artifacts.apis.io/llm-broker-net/capabilities/llm-broker-net-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/llm-broker-net-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/llm-broker-net/agentic-access/llm-broker-net-agentic-access.yml
   title: ''
@@ -245,8 +252,8 @@ overview: 'LLM Broker publishes 1 API contract, indexed on the [APIs.io](https:/
   The LLM Broker catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  LLM Broker''s developer surface includes authentication, getting-started guide, API reference, and 21 more developer resources.'
-random_paper: 9
+  LLM Broker''s developer surface includes authentication, getting-started guide, API reference, and 22 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -262,7 +269,7 @@ rules:
   slug: llm-broker-net-rules
 score:
   band: developing
-  composite: 41.1
+  composite: 40.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -277,22 +284,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 39.49
+    base: 39.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.08
+    uncapped: 40.94
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 72.7
-    developer_ergonomics: 32.7
+    developer_ergonomics: 32.0
     discoverability: 75.0
     operational_transparency: 9.5
   previous_composite: 41.1
@@ -312,12 +319,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/llm-broker-net/llm-broker-net-2026-12-08T225035.png
 security:
 - kind: authentication
   name: LLM Broker Authentication

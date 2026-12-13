@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-28'
+  score: 32.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 685
   human_in_the_loop: 9
@@ -462,7 +464,27 @@ apis:
   description: The users.deviceManagementTroubleshootingEvent API from Microsoft Intune — 3 operation(s) for users.devicemanagementtroubleshootingevent.
   name: Microsoft Intune Users.device Management Troubleshooting Event API
   slug: microsoft-intune-users-devicemanagementtroubleshootingevent-api
-artifact_total: 191
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Operations for managing device compliance policies. Compliance policies define rules and settings that a device must comply with to be considered compliant.
+  name: Microsoft Intune Device Compliance Policies API
+  slug: microsoft-intune-device-compliance-policies-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Operations for managing device configuration profiles. Configuration profiles define settings that are applied to enrolled devices.
+  name: Microsoft Intune Device Configurations API
+  slug: microsoft-intune-device-configurations-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Operations for managing devices enrolled in Intune. Includes listing, retrieving, creating, updating, and deleting managed device records.
+  name: Microsoft Intune Managed Devices API
+  slug: microsoft-intune-managed-devices-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Remote actions that can be performed on managed devices, including retire, wipe, sync, remote lock, reset passcode, and reboot.
+  name: Microsoft Intune Remote Actions API
+  slug: microsoft-intune-remote-actions-api
+artifact_total: 195
 collections:
 - collection_type: open
   name: Microsoft Intune Graph Device Compliance Policies API
@@ -480,6 +502,11 @@ collections:
   name: Microsoft Intune Graph API
   slug: open-microsoft-intune
 common:
+- group: other
+  href: https://artifacts.apis.io/microsoft-intune/capabilities/microsoft-intune-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/microsoft-intune-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/microsoft-intune/changelog/microsoft-intune-changelog.yml
   title: ''
@@ -1075,18 +1102,18 @@ modified: '2026-11-04'
 name: Microsoft Intune
 nav: Providers
 network: true
-overview: 'Microsoft Intune publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 84 APIs, including Device App Management.android Managed App Protection API, Device App Management.default Managed App Protection API, Device App Management.device App Management.Actions API, and 81 more. Tagged areas include App Protection, Microsoft Azure, Compliance, Device Configuration, and Endpoint Management.
+overview: 'Microsoft Intune publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 88 APIs, including Device App Management.android Managed App Protection API, Device App Management.default Managed App Protection API, Device App Management.device App Management.Actions API, and 85 more. Tagged areas include App Protection, Microsoft Azure, Compliance, Device Configuration, and Endpoint Management.
 
 
   The Microsoft Intune catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Microsoft Intune''s developer surface includes changelog, support, getting-started guide, authentication, engineering blog, documentation, API reference, and 62 more developer resources.'
+  Microsoft Intune''s developer surface includes changelog, support, getting-started guide, authentication, engineering blog, documentation, API reference, and 63 more developer resources.'
 plans:
 - name: Microsoft Intune Plans Pricing
   plan_count: 10
   slug: microsoft-intune-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 4
   name: Microsoft Intune Rate Limits
@@ -1122,7 +1149,7 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 71.1
+  composite: 70.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1137,25 +1164,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 67.33
+    base: 67.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.12
+    uncapped: 70.8
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 83.8
     catalog_earned_first_party: 24.0
     catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -0.3
   facets:
     access_clarity: 78.7
     contract_governance: 22.0
     contract_quality: 63.0
-    developer_ergonomics: 68.5
+    developer_ergonomics: 66.9
     discoverability: 86.7
     operational_transparency: 83.3
-  previous_composite: 69.8
+  previous_composite: 71.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1163,7 +1190,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 163
+      total: 81
     mcp: first-party
     skills: derived
   regulatory:
@@ -1172,8 +1199,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

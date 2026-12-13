@@ -22,10 +22,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -40,6 +41,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -48,8 +50,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.1
-  scored_at: '2026-11-28'
+  score: 49.5
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - baseURL: https://api.orthogonal.com/v1
@@ -579,6 +581,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/orthogonal-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/orthogonal-sh/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/orthogonal-sh/orthogonal-plugins
 created: '2026-07-17'
 description: Orthogonal is a unified API and payment layer for AI agents, backed by Pantera Capital and Y Combinator. An agent describes what it needs in natural language and Orthogonal returns the right service from a catalog of 40+ third-party APIs (web search, data enrichment, scraping, email finding/verification, identity), then proxies the call and meters a per-call price. Access is available through a REST API (api.orthogonal.com), a TypeScript SDK (@orth/sdk), a Python SDK (orth), a CLI (@orth/cli), and an official hosted MCP server (mcp.orthogonal.com) for Claude, Cursor, and other agents. Billing is prepaid credits or pay-per-call stablecoin micropayments over x402 (USDC on Base) and MPP (USDC.e on Tempo). Orthogonal also publishes an open library of 88 installable Agent Skills.
 finops:
@@ -605,12 +615,12 @@ overview: 'Orthogonal publishes 2 API contracts, indexed on the [APIs.io](https:
   The Orthogonal catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Orthogonal''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, CLI, authentication, and 37 more developer resources.'
+  Orthogonal''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, CLI, authentication, and 39 more developer resources.'
 plans:
 - name: Orthogonal Plans Pricing
   plan_count: 2
   slug: orthogonal-plans-pricing
-random_paper: 19
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: Orthogonal Rate Limits
@@ -634,8 +644,8 @@ scopes:
   slug: orthogonal-scopes
   summary_line: 7 scopes
 score:
-  band: strong
-  composite: 55.7
+  band: developing
+  composite: 49.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -650,9 +660,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.88
+    base: 47.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.74
+    uncapped: 49.78
   coverage:
     artifact_dirs: 41
     catalog_earned: 49.5
@@ -660,12 +670,12 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -5.9
   facets:
     access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 45.2
-    developer_ergonomics: 81.0
+    developer_ergonomics: 51.2
     discoverability: 71.7
     operational_transparency: 26.2
   previous_composite: 55.7
@@ -684,9 +694,9 @@ score:
     regime: Payments
     regime_id: payments
     score: 36.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 0.0

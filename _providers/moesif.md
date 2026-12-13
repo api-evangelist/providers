@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.8
-  scored_at: '2026-11-28'
+  score: 44.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 46
   human_in_the_loop: 0
@@ -63,77 +65,338 @@ apis:
   baseurl_source: declared
   description: The Applications API from Moesif — 2 operation(s) for applications.
   name: Moesif Applications API
+  phrasing_intents:
+  - id: addApp
+    intent: Create an app in an organization
+    question: How do I add a new app to my organization?
+  - id: getApps
+    intent: List apps in an organization
+    question: Which apps exist in my organization?
+  - id: updateApp
+    intent: Update an app's settings
+    question: How do I rename an app in my organization?
+  - id: deleteApp
+    intent: Delete an app from an organization
+    question: How do I remove an app from my organization?
+  phrasing_ops: 4
   slug: moesif-applications-api
 - baseURL: https://api.moesif.com
   baseurl_source: declared
   description: The Balance Transactions API from Moesif — 1 operation(s) for balance transactions.
   name: Moesif Balance Transactions API
+  phrasing_intents:
+  - id: createBalanceTransaction
+    intent: Report a balance transaction
+    question: How do I report a usage credit to a company's balance in Moesif?
+  phrasing_ops: 1
   slug: moesif-balance-transactions-api
 - baseURL: https://api.moesif.com
   baseurl_source: declared
   description: The Billing Meters API from Moesif — 2 operation(s) for billing meters.
   name: Moesif Billing Meters API
+  phrasing_intents:
+  - id: listMeters
+    intent: List billing meters
+    question: Which billing meters exist in my organization?
+  - id: getMeter
+    intent: Get a billing meter
+    question: How do I look up one billing meter by id?
+  - id: deleteMeter
+    intent: Delete a billing meter
+    question: How do I delete a billing meter?
+  phrasing_ops: 3
   slug: moesif-billing-meters-api
 - baseURL: https://api.moesif.com
   baseurl_source: declared
   description: The Billing Reports API from Moesif — 2 operation(s) for billing reports.
   name: Moesif Billing Reports API
+  phrasing_intents:
+  - id: getBillingReports
+    intent: Query billing report history
+    question: Did a billing report to my external provider succeed?
+  - id: getBillingReportsMetrics
+    intent: Get billing report values for a time range
+    question: What were the billing report values for a meter over a time range?
+  phrasing_ops: 2
   slug: moesif-billing-reports-api
 - baseURL: https://api.moesif.com
   baseurl_source: declared
   description: The Cohorts API from Moesif — 3 operation(s) for cohorts.
   name: Moesif Cohorts API
+  phrasing_intents:
+  - id: createCohort
+    intent: Create a new cohort
+    question: How do I build a new cohort of users for custom reports in Moesif?
+  - id: getCohorts
+    intent: List cohorts
+    question: Which cohorts exist in my organization?
+  - id: updateCohort
+    intent: Update a cohort
+    question: How do I change the criteria of an existing cohort?
+  - id: getCohort
+    intent: Get a cohort
+    question: What are the criteria of a specific cohort?
+  - id: deleteCohort
+    intent: Delete a cohort
+    question: How do I delete a cohort I no longer need?
+  - id: deleteCohortSampleRate
+    intent: Remove a cohort's sample rate
+    question: How do I stop sampling a cohort and include all its members?
+  phrasing_ops: 6
   slug: moesif-cohorts-api
 - baseURL: https://api.moesif.com
   baseurl_source: declared
   description: The Companies API from Moesif — 5 operation(s) for companies.
   name: Moesif Companies API
+  phrasing_intents:
+  - id: updateCompanies
+    intent: Update a company record
+    question: How do I change the domain or metadata of a company?
+  - id: batchUpdateCompanies
+    intent: Update many companies at once
+    question: Can I update a list of companies in one request?
+  - id: getCompany
+    intent: Get a company record
+    question: What details are stored for a company?
+  - id: deleteCompany
+    intent: Delete a company
+    question: How do I remove a company record?
+  - id: countCompanies
+    intent: Count companies in an app
+    question: How many companies are in my app?
+  - id: searchCompanyMetrics
+    intent: Search company metrics
+    question: Which companies had the most activity between two dates?
+  phrasing_ops: 6
   slug: moesif-companies-api
 - baseURL: https://api.moesif.com
   baseurl_source: declared
   description: The Dashboards API from Moesif — 7 operation(s) for dashboards.
   name: Moesif Dashboards API
+  phrasing_intents:
+  - id: deleteDashboards
+    intent: Delete a dashboard
+    question: How do I delete a dashboard I no longer use?
+  - id: copyDashboard
+    intent: Copy a dashboard to another app
+    question: How do I duplicate a dashboard into a different application?
+  - id: createDashboard
+    intent: Create a dashboard
+    question: How do I create a new dashboard?
+  - id: getDashboards
+    intent: List dashboards in an app
+    question: Which dashboards exist in my application?
+  - id: copyAllDashboards
+    intent: Copy all dashboards to another app
+    question: How do I copy every dashboard from one app to another?
+  - id: updateDashboard
+    intent: Update a dashboard
+    question: How do I rename a dashboard or change its sort order?
+  - id: deleteDashboard
+    intent: Delete a dashboard
+    question: How do I permanently get rid of a Moesif dashboard I no longer need?
+  - id: cascadeDeleteDashboard
+    intent: Cascade-delete a dashboard
+    question: How do I delete a dashboard and everything it depends on?
+  phrasing_ops: 10
   slug: moesif-dashboards-api
 - baseURL: https://api.moesif.com
   baseurl_source: declared
   description: The Email Templates API from Moesif — 2 operation(s) for email templates.
   name: Moesif Email Templates API
+  phrasing_intents:
+  - id: createEmailTemplate
+    intent: Create an email template
+    question: How do I create a new email template for a cohort?
+  - id: getEmailTemplates
+    intent: List email templates
+    question: Which email templates are set up for my cohort?
+  - id: updateEmailTemplate
+    intent: Update an email template
+    question: Can I change the content of an existing email template?
+  - id: getEmailTemplate
+    intent: Get an email template
+    question: What content and addresses does a specific email template have?
+  - id: deleteEmailTemplate
+    intent: Delete an email template
+    question: Can I delete an email template I no longer use?
+  phrasing_ops: 5
   slug: moesif-email-templates-api
 - baseURL: https://api.moesif.com
   baseurl_source: declared
   description: The Governance Rules API from Moesif — 2 operation(s) for governance rules.
   name: Moesif Governance Rules API
+  phrasing_intents:
+  - id: createGovernanceRule
+    intent: Create a governance rule
+    question: How do I block requests that match a certain pattern?
+  - id: getGovernanceRules
+    intent: List governance rules
+    question: Which governance rules are configured for my organization?
+  - id: updateGovernanceRule
+    intent: Update a governance rule
+    question: Can I change the response a governance rule sends?
+  - id: getGovernanceRule
+    intent: Get a governance rule
+    question: Can I look up one governance rule?
+  - id: deleteGovernanceRule
+    intent: Delete a governance rule
+    question: Can I delete a governance rule?
+  phrasing_ops: 5
   slug: moesif-governance-rules-api
 - baseURL: https://api.moesif.com
   baseurl_source: declared
   description: The Metrics API from Moesif — 4 operation(s) for metrics.
   name: Moesif Metrics API
+  phrasing_intents:
+  - id: countEvents
+    intent: Count events in an organization
+    question: How many events did my organization record over a date range?
+  - id: getEvent
+    intent: Get one event by ID
+    question: How do I fetch a single event by its ID?
+  - id: searchEvents
+    intent: Search events in an organization
+    question: How do I find specific API requests in my Moesif organization over a date range?
+  - id: searchPublicWorkspaces
+    intent: Search events in a saved public workspace
+    question: How do I search events in a saved public workspace?
+  phrasing_ops: 4
   slug: moesif-metrics-api
 - baseURL: https://api.moesif.com
   baseurl_source: declared
   description: The Product Catalog API from Moesif — 4 operation(s) for product catalog.
   name: Moesif Product Catalog API
+  phrasing_intents:
+  - id: createMoesifPlan
+    intent: Create a billing plan
+    question: How do I add a new plan to the product catalog?
+  - id: listMoesifPlans
+    intent: List billing plans
+    question: What billing plans are available for my organization?
+  - id: getMoesifPlan
+    intent: Get a billing plan
+    question: What are the details of one plan in the catalog?
+  - id: deleteMoesifPlan
+    intent: Delete a billing plan
+    question: How do I remove a plan from the catalog?
+  - id: updateMoesifPlan
+    intent: Update a billing plan
+    question: How do I change an existing plan's prices?
+  - id: createMoesifPrice
+    intent: Create a price tier
+    question: How do I add a tiered price to a plan?
+  - id: listMoesifPrices
+    intent: List prices for billing plans
+    question: What are the per-unit prices for my billing plans?
+  - id: getMoesifPrice
+    intent: Get a price tier
+    question: What are the details of one price tier?
+  phrasing_ops: 10
   slug: moesif-product-catalog-api
 - baseURL: https://api.moesif.com
   baseurl_source: declared
   description: The Properties API from Moesif — 7 operation(s) for properties.
   name: Moesif Properties API
+  phrasing_intents:
+  - id: getProperties
+    intent: Get the property mapping for companies
+    question: Which fields are mapped for my company records?
+  - id: getSearch~MappingsCompanymetricsProperties
+    intent: Get the property mapping for CompanyMetrics
+    question: What properties are mapped to company-level metrics in Moesif?
+  - id: getSearch~MappingsEventsProperties
+    intent: Get the property mapping for events
+    question: Which fields are mapped for my tracked events?
+  - id: getRequestBodyProperties
+    intent: Get the property mapping for event request bodies
+    question: Which fields are mapped for the request body of my tracked events?
+  - id: getResponseBodyProperties
+    intent: Get the property mapping for event response bodies
+    question: Which fields are mapped for the response body of my tracked events?
+  - id: getSearch~MappingsUsermetricsProperties
+    intent: Get the property mapping for user metrics
+    question: Which fields are mapped for my user metrics?
+  - id: getSearch~MappingsUsersProperties
+    intent: Get the property mapping for Users
+    question: Which user properties are mapped for my app?
+  phrasing_ops: 7
   slug: moesif-properties-api
 - baseURL: https://api.moesif.com
   baseurl_source: declared
   description: The Subscriptions API from Moesif — 4 operation(s) for subscriptions.
   name: Moesif Subscriptions API
+  phrasing_intents:
+  - id: getCompanySubscriptions
+    intent: List a company's subscriptions
+    question: What subscriptions does a company have?
+  - id: createSubscription
+    intent: Create or update a subscription
+    question: How do I create a subscription with its items and payment status?
+  - id: batchCreateSubscriptions
+    intent: Create or update subscriptions in bulk
+    question: Can I create many subscriptions at once?
+  - id: getSubscription
+    intent: Get a subscription
+    question: What are the details of one subscription?
+  phrasing_ops: 4
   slug: moesif-subscriptions-api
 - baseURL: https://api.moesif.com
   baseurl_source: declared
   description: The Users API from Moesif — 5 operation(s) for users.
   name: Moesif Users API
+  phrasing_intents:
+  - id: countUsers
+    intent: Count users in an app
+    question: How many users exist in my Moesif app?
+  - id: searchUserMetrics
+    intent: Search user metrics across time
+    question: How do I see user activity metrics for a date range?
+  - id: updateUsers
+    intent: Update a single user
+    question: How do I change a user's name or email?
+  - id: batchUpdateUsers
+    intent: Update many users at once
+    question: Can I update a list of users in one request?
+  - id: getUser
+    intent: Get a single user
+    question: What are the details of one user?
+  - id: deleteUser
+    intent: Delete a user
+    question: How do I remove a user from my app?
+  phrasing_ops: 6
   slug: moesif-users-api
 - baseURL: https://api.moesif.com
   baseurl_source: declared
   conformant_ops: 1
   description: The Workspaces API from Moesif — 8 operation(s) for workspaces.
   name: Moesif Workspaces API
+  phrasing_intents:
+  - id: getWorkspaceToken
+    intent: Get a new workspace access token
+    question: How do I get a fresh access token for a workspace?
+  - id: getPublicWorkspace
+    intent: Look up a public workspace
+    question: Can I look up a public workspace by its ID?
+  - id: createWorkspace
+    intent: Create a new workspace
+    question: How do I create a new workspace for my team?
+  - id: getWorkspaces
+    intent: List workspaces in an organization
+    question: Which workspaces exist in my organization?
+  - id: getWorkspaceTemplates
+    intent: List workspace templates
+    question: What workspace templates are available for my organization?
+  - id: updateWorkspace
+    intent: Update a workspace
+    question: How do I change the name or colors of an existing workspace?
+  - id: getWorkspace
+    intent: Get a workspace
+    question: How do I view the details of one workspace?
+  - id: deleteWorkspace
+    intent: Delete a workspace
+    question: How do I delete a workspace I no longer use?
+  phrasing_ops: 14
   slug: moesif-workspaces-api
 artifact_total: 77
 collections:
@@ -606,7 +869,7 @@ plans:
 - name: Moesif Price Estimates
   plan_count: 0
   slug: moesif-price-estimates
-random_paper: 19
+random_paper: 27
 rate_limits:
 - limit_count: 5
   name: Moesif Rate Limits
@@ -619,10 +882,10 @@ rules:
   name: Moesif API Rules
   rule_count: 10
   severity_counts:
-    error: 3
+    error: 7
     hint: 0
     info: 0
-    warn: 7
+    warn: 9
   slug: moesif-rules
 scopes:
 - name: Moesif Scopes
@@ -631,7 +894,7 @@ scopes:
   summary_line: 71 scopes · password
 score:
   band: exemplar
-  composite: 74.6
+  composite: 72.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -646,24 +909,24 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 67.45
+    base: 65.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.63
+    uncapped: 72.41
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 80.0
     catalog_earned_first_party: 12.0
     catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.2
   facets:
     access_clarity: 83.0
     contract_governance: 33.3
     contract_quality: 75.2
-    developer_ergonomics: 75.6
+    developer_ergonomics: 69.2
     discoverability: 76.7
-    operational_transparency: 40.5
+    operational_transparency: 33.3
   previous_composite: 74.6
   provenance:
     agentic_access: derived
@@ -687,8 +950,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

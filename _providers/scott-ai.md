@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-11-28'
+  score: 31.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 85
   human_in_the_loop: 2
@@ -454,7 +456,7 @@ overview: 'Scott Ai publishes 1 API contract, indexed on the [APIs.io](https://a
 
 
   Scott Ai''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, CLI, authentication, and 24 more developer resources.'
-random_paper: 24
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -469,15 +471,15 @@ rules:
     warn: 9
   slug: scott-ai-rules
 score:
-  band: developing
-  composite: 46.1
+  band: thin
+  composite: 39.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 0.87
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 20.9
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -485,9 +487,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 40.88
+    base: 35.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.14
+    uncapped: 39.23
   coverage:
     artifact_dirs: 27
     catalog_earned: 41.5
@@ -495,14 +497,14 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -6.9
   facets:
-    access_clarity: 29.8
+    access_clarity: 6.4
     contract_governance: 18.2
     contract_quality: 48.8
-    developer_ergonomics: 63.7
+    developer_ergonomics: 64.5
     discoverability: 71.7
-    operational_transparency: 4.8
+    operational_transparency: 0.0
   previous_composite: 46.1
   provenance:
     agentic_access: derived
@@ -519,10 +521,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 20.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 33.3

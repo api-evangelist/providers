@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: full
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-28'
+  score: 33.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 88
   human_in_the_loop: 0
@@ -1022,6 +1024,414 @@ common:
   title: ''
   type: DataLicense
   url: data-license/microsoft-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/SkillOpt
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/azure-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/Dataverse-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/msagljs
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/cat-agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/aspire-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/postgres-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/agent365-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/amplifier-bundle-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/ai-agents-for-beginners
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/agent-lightning
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/agent-governance-toolkit
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/flint-chart
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/apm
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/agent-academy
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/intelligent-terminal
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/agentrc
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/Agents
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/nvx
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/TypeAgent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/agent-framework-go
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/DebugMCP
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/agent-host-protocol
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/Sico
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/finnts
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/agent-framework
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/XBOX-Godot-Sample
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/FastTrack
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/Building-AI-Agents-From-Zero-To-Production
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/sre-agent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/ArgusAgent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/Agent365-Samples
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/agentic-agile-template
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/scope
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/Agent365-devTools
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/upgrade-agent-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/sqlsimtools
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/Agent365-python
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/Employee-Self-Service-Agent-Developer-Kit
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/frontiertour27-ILL335-building-deploying-ai-agents-with-microsoft-foundry
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/AgentHosting.Cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/neuro-formal-verification
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/voice-agent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/BC-ALAgents
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/entrabot
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/amplifier-agent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/aibast-agents-library
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/Tandem
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/Genesia
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/frontier-sre-agent-rvas
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/frontier-ghcp-rvas
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/agent-host-protocol-contrib
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/frontiertour27-LTG291-turn-your-data-into-production-apps-with-rayfin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/agent-experience
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/github-vteam-industry-demos
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/amplifier-acp-minecraft
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/frontier-tuning-ghcp-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/FixLab
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/generative-ai-for-beginners
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/graphrag
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/data-formulator
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/PyRIT
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/SynapseML
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/AI-Engineering-Coach
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/ResearchStudio
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/pg_durable
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/hve-core
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/waza
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/aspire-samples
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/work-iq
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/wassette
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/mscclpp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/conductor
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/quicksand
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/RAMPART
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/tui-test
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/BCQuality
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/Huabu
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/simplechat
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/physical-ai-toolchain
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/llmwiki
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/edge-ai
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/benchmark-qed
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/onnxruntime
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/vscode-team-kit
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/wiqd
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/DataFactory.MCP
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/DKI_LLM
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/DocAtlas-Harness
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/ShadowFrog
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/hve-squad
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/apm-action
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/mcp-azure-security-guide
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/Snapfeed
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/amplifier-smart-tools
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/agora-workbench
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/purview-dlm-mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/junco
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/amplifier-app-paperclip
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoft/mobile-use
 created: '2024'
 description: Collection of Microsoft's primary APIs and developer resources.
 features:
@@ -1129,7 +1539,7 @@ overview: 'Microsoft publishes 17 API contracts, indexed on the [APIs.io](https:
   The Microsoft catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Microsoft''s developer surface includes CLI, changelog, getting-started guide, documentation, authentication, support, engineering blog, and 54 more developer resources.'
+  Microsoft''s developer surface includes CLI, changelog, getting-started guide, documentation, authentication, support, engineering blog, and 156 more developer resources.'
 plans:
 - name: Microsoft Plans Pricing
   plan_count: 0
@@ -1150,7 +1560,7 @@ press:
 - date: ''
   title: Microsoft announces $5.5 billion spend and new ...
   url: https://news.microsoft.com/source/asia/2026/04/01/microsoft-announces-5-5-billion-spend-and-new-microsoft-elevate-programs-to-support-every-tertiary-student-educator-and-nonprofit-to-power-singapores-ai-future/
-random_paper: 20
+random_paper: 2
 rate_limits:
 - limit_count: 2
   name: Microsoft Rate Limits
@@ -1186,7 +1596,7 @@ scopes:
   summary_line: 42 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 71.8
+  composite: 71.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1201,9 +1611,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 65.8
+    base: 65.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.81
+    uncapped: 71.89
   coverage:
     artifact_dirs: 44
     catalog_earned: 54.8
@@ -1211,12 +1621,12 @@ score:
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
     contract_quality: 76.7
-    developer_ergonomics: 83.9
+    developer_ergonomics: 84.3
     discoverability: 73.2
     operational_transparency: 54.8
   previous_composite: 71.8
@@ -1236,8 +1646,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

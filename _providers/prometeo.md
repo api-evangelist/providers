@@ -17,12 +17,14 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -30,13 +32,14 @@ agent_readiness:
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: verified
-    idempotency: false
+    idempotency: documented
     markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-28'
+  score: 39.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -85,7 +88,7 @@ apis:
   description: Account-to-account (open banking initiated) payment intents.
   name: Prometeo Payment API
   slug: prometeo-payment-api
-artifact_total: 32
+artifact_total: 39
 asyncapis:
 - description: ''
   name: Prometeo Webhooks
@@ -122,6 +125,50 @@ collections:
   name: Prometeo Account Validation Payment API
   slug: open-prometeo-payment-api
 common:
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://prometeoapi.com/en/legal/privacy-notice-mexico
+- group: design
+  href: https://artifacts.apis.io/prometeo/rules/prometeo-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/prometeo-rules.yml
+- group: design
+  href: https://artifacts.apis.io/prometeo/json-ld/prometeo-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/prometeo-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/prometeo/vocabulary/prometeo-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/prometeo-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/prometeo/conventions/prometeo-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/prometeo-conventions.yml
+- group: operate
+  href: https://artifacts.apis.io/prometeo/lifecycle/prometeo-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/prometeo-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/prometeo/hosts/prometeo-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/prometeo-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/prometeo/integrations/prometeo-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/prometeo-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/prometeo/vendors/prometeo-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/prometeo-vendors.yml
 - group: other
   href: https://artifacts.apis.io/prometeo/capabilities/prometeo-capability-edges.yml
   title: ''
@@ -289,20 +336,8 @@ common:
   url: mailto:support@prometeoapi.com
 - group: commercial
   title: ''
-  type: Pricing
-  url: https://prometeoapi.com/en/pricing
-- group: start
-  title: ''
-  type: SignUp
-  url: https://prometeoapi.com/accounts/create/
-- group: commercial
-  title: ''
   type: TermsOfService
   url: https://prometeoapi.com/en/legal/msa
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://prometeoapi.com/en/legal/privacy-policy
 - group: build
   href: https://artifacts.apis.io/prometeo/collections/prometeo.postman_collection.json
   title: ''
@@ -328,6 +363,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/prometeo-data-license.yml
+coverage:
+  checked: '2026-12-10'
+  detail: Docs at https://docs.prometeoapi.com/reference redirect to a password page, blocking access to any spec
+  evidence:
+  - status: 302
+    url: https://docs.prometeoapi.com/reference
+  reason: auth-required
+  state: gated
 created: '2026-07-17'
 description: Prometeo is a LatAm-founded (Uruguay) fintech infrastructure company offering a single financial API over 7,500+ banking connections across the Americas. Products span banking data access, real-time account validation, cross-border pay-in / payout / FX, account-to-account payments, Mexican CURP identity, and fiscal data (DIAN / SAT / CEP / BCU). All products authenticate with an X-API-Key header and offer a mock-data sandbox.
 finops:
@@ -339,6 +382,30 @@ finops:
   slug: prometeo-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/prometeo.png
+json_schemas:
+- name: AccountsResponse
+  property_count: 2
+  slug: prometeo-accounts-response
+- name: LoginRequest
+  property_count: 4
+  slug: prometeo-login-request
+- name: LoginResponse
+  property_count: 4
+  slug: prometeo-login-response
+- name: MovementsResponse
+  property_count: 2
+  slug: prometeo-movements-response
+- name: TransferPreprocessRequest
+  property_count: 7
+  slug: prometeo-transfer-preprocess-request
+- name: ValidateAccountRequest
+  property_count: 4
+  slug: prometeo-validate-account-request
+jsonld:
+- class_count: 9
+  name: Prometeo Context
+  property_count: 31
+  slug: prometeo-context
 layout: provider
 mcp_servers:
 - description: Local (stdio) MCP server; 16 tools listed.
@@ -351,15 +418,15 @@ network: true
 overview: 'Prometeo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account Validation API, Banking API, Cross-Border API, and 3 more. Tagged areas include Open Banking, Payments, Fintech, Latin America, and Financial Data.
 
 
-  The Prometeo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Prometeo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Prometeo''s developer surface includes authentication, documentation, engineering blog, sandbox, API reference, getting-started guide, support, and 37 more developer resources.'
+  Prometeo''s developer surface includes authentication, documentation, engineering blog, sandbox, API reference, getting-started guide, support, and 43 more developer resources.'
 plans:
 - name: Prometeo Plans Pricing
   plan_count: 2
   slug: prometeo-plans-pricing
-random_paper: 17
+random_paper: 7
 rate_limits:
 - limit_count: 2
   name: Prometeo Rate Limits
@@ -379,7 +446,7 @@ rules:
   slug: prometeo-rules
 score:
   band: developing
-  composite: 47.6
+  composite: 52.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -394,24 +461,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.55
+    base: 51.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.57
+    uncapped: 52.0
   coverage:
-    artifact_dirs: 39
-    catalog_earned: 45.5
+    artifact_dirs: 44
+    catalog_earned: 66.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.5
+    catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.4
   facets:
     access_clarity: 38.3
-    contract_governance: 31.8
-    contract_quality: 52.0
-    developer_ergonomics: 62.5
+    contract_governance: 35.6
+    contract_quality: 65.4
+    developer_ergonomics: 61.0
     discoverability: 71.7
-    operational_transparency: 26.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -438,8 +505,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 25.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -453,7 +520,7 @@ security:
 - kind: domain-security
   name: Prometeo Domain Security
   slug: prometeo-domain-security
-  summary_line: no transport/DNS hardening detected
+  summary_line: TLSv1.2 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Prometeo Vulnerability Disclosure
   slug: prometeo-vulnerability-disclosure
@@ -464,13 +531,13 @@ security:
   summary_line: ISO 27001, SOC 2, GDPR
 skill_count: 5
 skills:
-- name: Open a banking session and read accounts and movements
+- name: open-a-banking-session-and-read-accounts-and-movements
   slug: prometeo-banking-session-and-movements
-- name: Stage and confirm an account-to-account transfer
+- name: stage-and-confirm-an-account-to-account-transfer
   slug: prometeo-banking-transfer
-- name: Create a cross-border pay-in and pay out over local rails
+- name: create-a-cross-border-pay-in-and-pay-out-over-local-rails
   slug: prometeo-crossborder-payout
-- name: Look up Mexican CURP identity data
+- name: look-up-mexican-curp-identity-data
   slug: prometeo-curp-identity
 - name: Verify a bank account before paying it
   slug: prometeo-verify-bank-account

@@ -19,16 +19,17 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.7
-  scored_at: '2026-11-28'
+  score: 46.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
@@ -413,7 +415,7 @@ arazzos:
 - description: Create a warehouse source connection, trigger an import run, and read the run history.
   name: Mixpanel Provision Warehouse Source and Trigger Import
   slug: mixpanel-warehouse-import-run-workflow
-artifact_total: 160
+artifact_total: 190
 asyncapis:
 - description: 'AsyncAPI 2.6 description of Mixpanel''s outbound webhook surfaces. Mixpanel delivers two distinct, documented webhook event streams to customer-hosted HTTPS endpoints: 1. Alert Webhooks (Custom Alerts)'
   name: Mixpanel Webhooks
@@ -543,6 +545,109 @@ collections:
   name: Mixpanel Warehouse Connectors API
   slug: open-mixpanel-warehouse-connectors
 common:
+- group: operate
+  href: https://artifacts.apis.io/mixpanel/rate-limits/mixpanel-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/mixpanel-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/mixpanel/rules/mixpanel-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mixpanel-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mixpanel/rules/mixpanel-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mixpanel-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mixpanel/rules/mixpanel-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mixpanel-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mixpanel/vocabulary/mixpanel-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/mixpanel-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/mixpanel/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/mixpanel/asyncapi/mixpanel-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/mixpanel-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/mixpanel/data-model/mixpanel-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/mixpanel-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/mixpanel/errors/mixpanel-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/mixpanel-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/mixpanel/conformance/mixpanel-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/mixpanel-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/mixpanel/overlays/mixpanel-annotations-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/mixpanel-annotations-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/mixpanel/llms/mixpanel-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/mixpanel-llms.txt
+- group: other
+  href: https://artifacts.apis.io/mixpanel/a2a/mixpanel-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/mixpanel-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/mixpanel/well-known/mixpanel-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/mixpanel-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/mixpanel/hosts/mixpanel-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/mixpanel-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/mixpanel/integrations/mixpanel-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/mixpanel-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/mixpanel/vendors/mixpanel-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/mixpanel-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/mixpanel/packages/mixpanel-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/mixpanel-packages.yml
+- group: build
+  href: https://artifacts.apis.io/mixpanel/packages/mixpanel-packages.yml
+  title: ''
+  type: Packages
+  url: packages/mixpanel-packages.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.mixpanel.com/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.mixpanel.com/reference/overview
 - group: commercial
   href: https://artifacts.apis.io/mixpanel/plans/mixpanel-plans-pricing.yml
   title: ''
@@ -672,10 +777,6 @@ common:
   title: ''
   type: Authentication
   url: https://developer.mixpanel.com/reference/authentication
-- group: build
-  title: ''
-  type: SDKs
-  url: https://developer.mixpanel.com/docs/sdks
 - group: operate
   title: ''
   type: RateLimits
@@ -776,6 +877,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/mixpanel-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mixpanel/mixpanel-headless
 created: '2024'
 description: Mixpanel is a business analytics service company that tracks user interactions with web and mobile applications and provides tools for targeted communication with them.
 features:
@@ -816,6 +921,18 @@ json_schemas:
   slug: mixpanel-cohort
 - name: CreateAnnotationRequest
   property_count: 2
+  slug: mixpanel-create-annotation-request
+- name: CreatePipelineRequest
+  property_count: 10
+  slug: mixpanel-create-pipeline-request
+- name: CreateServiceAccountRequest
+  property_count: 1
+  slug: mixpanel-create-service-account-request
+- name: CreateWarehouseSourceRequest
+  property_count: 5
+  slug: mixpanel-create-warehouse-source-request
+- name: CreateAnnotationRequest
+  property_count: 2
   slug: mixpanel-createannotationrequest
 - name: CreatePipelineRequest
   property_count: 10
@@ -832,9 +949,15 @@ json_schemas:
 - name: Mixpanel Event
   property_count: 2
   slug: mixpanel-event
+- name: FunnelResponse
+  property_count: 1
+  slug: mixpanel-funnel-response
 - name: Mixpanel Funnel
   property_count: 4
   slug: mixpanel-funnel
+- name: FunnelSummary
+  property_count: 2
+  slug: mixpanel-funnel-summary
 - name: FunnelResponse
   property_count: 1
   slug: mixpanel-funnelresponse
@@ -849,19 +972,37 @@ json_schemas:
   slug: mixpanel-gcsconfig
 - name: GroupUpdate
   property_count: 7
+  slug: mixpanel-group-update
+- name: GroupUpdate
+  property_count: 7
   slug: mixpanel-groupupdate
+- name: IdentityResponse
+  property_count: 2
+  slug: mixpanel-identity-response
 - name: IdentityResponse
   property_count: 2
   slug: mixpanel-identityresponse
 - name: ImportResponse
   property_count: 3
+  slug: mixpanel-import-response
+- name: ImportResponse
+  property_count: 3
   slug: mixpanel-importresponse
+- name: InsightsResponse
+  property_count: 2
+  slug: mixpanel-insights-response
 - name: InsightsResponse
   property_count: 2
   slug: mixpanel-insightsresponse
 - name: LookupTable
   property_count: 6
+  slug: mixpanel-lookup-table
+- name: LookupTable
+  property_count: 6
   slug: mixpanel-lookuptable
+- name: PipelineRun
+  property_count: 7
+  slug: mixpanel-pipeline-run
 - name: Pipeline
   property_count: 10
   slug: mixpanel-pipeline
@@ -870,10 +1011,19 @@ json_schemas:
   slug: mixpanel-pipelinerun
 - name: PrivacyRequest
   property_count: 2
+  slug: mixpanel-privacy-request
+- name: PrivacyRequest
+  property_count: 2
   slug: mixpanel-privacyrequest
 - name: ProfileUpdate
   property_count: 11
+  slug: mixpanel-profile-update
+- name: ProfileUpdate
+  property_count: 11
   slug: mixpanel-profileupdate
+- name: ProjectMembership
+  property_count: 3
+  slug: mixpanel-project-membership
 - name: ProjectMembership
   property_count: 3
   slug: mixpanel-projectmembership
@@ -882,10 +1032,19 @@ json_schemas:
   slug: mixpanel-propertyschema
 - name: RetentionResponse
   property_count: 0
+  slug: mixpanel-retention-response
+- name: RetentionResponse
+  property_count: 0
   slug: mixpanel-retentionresponse
 - name: S3Config
   property_count: 4
   slug: mixpanel-s3config
+- name: SchemaDefinition
+  property_count: 6
+  slug: mixpanel-schema-definition
+- name: SchemaEntry
+  property_count: 6
+  slug: mixpanel-schema-entry
 - name: SchemaDefinition
   property_count: 6
   slug: mixpanel-schemadefinition
@@ -894,7 +1053,16 @@ json_schemas:
   slug: mixpanel-schemaentry
 - name: SegmentationResponse
   property_count: 1
+  slug: mixpanel-segmentation-response
+- name: SegmentationResponse
+  property_count: 1
   slug: mixpanel-segmentationresponse
+- name: ServiceAccount
+  property_count: 5
+  slug: mixpanel-service-account
+- name: ServiceAccountWithSecret
+  property_count: 6
+  slug: mixpanel-service-account-with-secret
 - name: ServiceAccount
   property_count: 5
   slug: mixpanel-serviceaccount
@@ -909,13 +1077,28 @@ json_schemas:
   slug: mixpanel-tableconfig
 - name: TaskResponse
   property_count: 3
+  slug: mixpanel-task-response
+- name: TaskStatus
+  property_count: 2
+  slug: mixpanel-task-status
+- name: TaskResponse
+  property_count: 3
   slug: mixpanel-taskresponse
 - name: TaskStatus
   property_count: 2
   slug: mixpanel-taskstatus
 - name: TrackResponse
   property_count: 2
+  slug: mixpanel-track-response
+- name: TrackResponse
+  property_count: 2
   slug: mixpanel-trackresponse
+- name: UpdatePipelineRequest
+  property_count: 4
+  slug: mixpanel-update-pipeline-request
+- name: UpdateWarehouseSourceRequest
+  property_count: 3
+  slug: mixpanel-update-warehouse-source-request
 - name: UpdatePipelineRequest
   property_count: 4
   slug: mixpanel-updatepipelinerequest
@@ -925,6 +1108,15 @@ json_schemas:
 - name: Mixpanel User Profile
   property_count: 2
   slug: mixpanel-user-profile
+- name: WarehouseRun
+  property_count: 6
+  slug: mixpanel-warehouse-run
+- name: WarehouseSource
+  property_count: 7
+  slug: mixpanel-warehouse-source
+- name: WarehouseTable
+  property_count: 4
+  slug: mixpanel-warehouse-table
 - name: WarehouseRun
   property_count: 6
   slug: mixpanel-warehouserun
@@ -958,10 +1150,10 @@ network: true
 overview: 'Mixpanel publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Webhooks, Annotations API, Cohorts API, and 19 more. Tagged areas include Analytics, Data Analysis, Event Tracking, Product Analytics, and User Behavior.
 
 
-  The Mixpanel catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
+  The Mixpanel catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Mixpanel''s developer surface includes authentication, developer portal, getting-started guide, changelog, signup flow, pricing, engineering blog, and 44 more developer resources.'
+  Mixpanel''s developer surface includes documentation, API reference, authentication, developer portal, getting-started guide, changelog, signup flow, and 65 more developer resources.'
 plans:
 - name: Mixpanel Plans Pricing
   plan_count: 17
@@ -969,7 +1161,7 @@ plans:
 - name: Mixpanel Price Estimates
   plan_count: 0
   slug: mixpanel-price-estimates
-random_paper: 4
+random_paper: 22
 rate_limits:
 - limit_count: 4
   name: Mixpanel Rate Limits
@@ -998,9 +1190,21 @@ rules:
     info: 2
     warn: 3
   slug: mixpanel-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 109
+  extends:
+  - spectral:oas
+  name: Mixpanel API Rules
+  rule_count: 68
+  severity_counts:
+    error: 52
+    hint: 0
+    info: 2
+    warn: 14
+  slug: mixpanel-rules
 score:
-  band: strong
-  composite: 60.5
+  band: exemplar
+  composite: 66.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1015,24 +1219,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.93
+    base: 65.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.52
+    uncapped: 66.82
   coverage:
-    artifact_dirs: 36
-    catalog_earned: 65.5
+    artifact_dirs: 45
+    catalog_earned: 79.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 49.5
+    catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.3
   facets:
     access_clarity: 80.9
-    contract_governance: 13.6
-    contract_quality: 65.4
-    developer_ergonomics: 64.8
+    contract_governance: 45.5
+    contract_quality: 70.8
+    developer_ergonomics: 65.7
     discoverability: 71.7
-    operational_transparency: 35.7
+    operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -1042,21 +1246,27 @@ score:
   previous_composite: 60.5
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 21
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

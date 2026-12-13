@@ -100,7 +100,7 @@ overview: '.clinerules is profiled on the [APIs.io](https://apis.io/) network. T
 
 
   .clinerules'' developer surface includes engineering blog, documentation, and 13 more developer resources.'
-random_paper: 12
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 4

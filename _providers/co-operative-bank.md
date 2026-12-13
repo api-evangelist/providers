@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-28'
+  score: 31.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 408
   human_in_the_loop: 13
@@ -427,12 +429,46 @@ apis:
   description: Endpoints that perform operations related to workflows.
   name: The Co-operative Bank Workflow API
   slug: co-operative-bank-workflow-api
-artifact_total: 83
+artifact_total: 260
 collections:
 - collection_type: open
   name: Open Data API
   slug: open-obie-open-data-api-standard-swagger
 common:
+- group: agent
+  href: https://artifacts.apis.io/co-operative-bank/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/co-operative-bank/rules/co-operative-bank-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/co-operative-bank-rules.yml
+- group: design
+  href: https://artifacts.apis.io/co-operative-bank/json-ld/co-operative-bank-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/co-operative-bank-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/co-operative-bank/vocabulary/co-operative-bank-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/co-operative-bank-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/co-operative-bank/data-model/co-operative-bank-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/co-operative-bank-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/co-operative-bank/integrations/co-operative-bank-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/co-operative-bank-integration-edges.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.co-operativebank.co.uk/help-and-support/statements/terms-abbreviations/
 - group: other
   href: https://artifacts.apis.io/co-operative-bank/capabilities/co-operative-bank-capability-edges.yml
   title: ''
@@ -551,11 +587,6 @@ common:
   title: ''
   type: Security
   url: https://www.co-operativebank.co.uk/help-and-support/fraud-and-security/responsible-security-disclosure/
-- group: agent
-  href: https://artifacts.apis.io/co-operative-bank/llms/co-operative-bank-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/co-operative-bank-llms.txt
 - group: other
   href: https://artifacts.apis.io/co-operative-bank/overlays/co-operative-bank-open-data-overlay.yaml
   title: ''
@@ -565,6 +596,525 @@ created: '2026-07-23'
 description: The Co-operative Bank plc is a UK high-street retail and commercial bank, headquartered in Manchester and long known for its customer-led ethical banking policy. Following its 2013-2017 recapitalisation it was owned by institutional bondholders, and in January 2025 it completed its acquisition by Coventry Building Society, becoming part of the member-owned Coventry Building Society Group; it also operates the online-only "smile" brand. Authorised by the PRA and regulated by the FCA and PRA, it is an FCA-authorised ASPSP under PSD2 and the UK Open Banking regime. While it is not one of the nine CMA-mandated banks (CMA9), it implements the Open Banking Implementation Entity (OBIE) Read/Write API Standard (v3.1) and publishes a public developer portal at developer.co-operativebank.co.uk exposing Account Information (AIS), Payment Initiation (PIS), and Confirmation of Funds (CBPII) APIs for both the Co-operative Bank and smile brands, secured with FAPI-grade OAuth2/OIDC, mutual-TLS
   client authentication using Open Banking directory certificates, and PSD2 strong customer authentication, with a manual TPP onboarding process and a sandbox for testing before production.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: A11yAgentFixForm
+  property_count: 3
+  slug: co-operative-bank-a11y-agent-fix-form
+- name: A11yAgentStopForm
+  property_count: 1
+  slug: co-operative-bank-a11y-agent-stop-form
+- name: AddAssetsToBundleForm
+  property_count: 3
+  slug: co-operative-bank-add-assets-to-bundle-form
+- name: AddVariantForm
+  property_count: 1
+  slug: co-operative-bank-add-variant-form
+- name: ApiTokenForm
+  property_count: 5
+  slug: co-operative-bank-api-token-form
+- name: AssetsRequestForm
+  property_count: 3
+  slug: co-operative-bank-assets-request-form
+- name: BrowserQueryForm
+  property_count: 16
+  slug: co-operative-bank-browser-query-form
+- name: CategoryImportFormSchema
+  property_count: 4
+  slug: co-operative-bank-category-import-form-schema
+- name: ChangeLoggerForm
+  property_count: 2
+  slug: co-operative-bank-change-logger-form
+- name: ChatCompletionRequestView
+  property_count: 12
+  slug: co-operative-bank-chat-completion-request-view
+- name: ChatCompletionView
+  property_count: 6
+  slug: co-operative-bank-chat-completion-view
+- name: CompanyAuthTypeForm
+  property_count: 1
+  slug: co-operative-bank-company-auth-type-form
+- name: CompanyBasicInfoForm
+  property_count: 9
+  slug: co-operative-bank-company-basic-info-form
+- name: CompanyLocaleForm
+  property_count: 2
+  slug: co-operative-bank-company-locale-form
+- name: CompletionsForm
+  property_count: 16
+  slug: co-operative-bank-completions-form
+- name: ContainerForm
+  property_count: 18
+  slug: co-operative-bank-container-form
+- name: ContentImportParamsSchema
+  property_count: 2
+  slug: co-operative-bank-content-import-params-schema
+- name: ContentReportView
+  property_count: 2
+  slug: co-operative-bank-content-report-view
+- name: ContentSearchForm
+  property_count: 9
+  slug: co-operative-bank-content-search-form
+- name: ContentTypeFieldView
+  property_count: 15
+  slug: co-operative-bank-content-type-field-view
+- name: ContentTypeRequestView
+  property_count: 13
+  slug: co-operative-bank-content-type-request-view
+- name: ContentWithStylesForm
+  property_count: 3
+  slug: co-operative-bank-content-with-styles-form
+- name: DeleteBundlesByIdentifierForm
+  property_count: 1
+  slug: co-operative-bank-delete-bundles-by-identifier-form
+- name: DeleteContentletsForm
+  property_count: 1
+  slug: co-operative-bank-delete-contentlets-form
+- name: DeleteForm
+  property_count: 1
+  slug: co-operative-bank-delete-form
+- name: DeleteSecretForm
+  property_count: 3
+  slug: co-operative-bank-delete-secret-form
+- name: DotAuthConfigForm
+  property_count: 2
+  slug: co-operative-bank-dot-auth-config-form
+- name: EndpointForm
+  property_count: 8
+  slug: co-operative-bank-endpoint-form
+- name: EventOutput
+  property_count: 2
+  slug: co-operative-bank-event-output
+- name: ExcludedExperimentListForm
+  property_count: 1
+  slug: co-operative-bank-excluded-experiment-list-form
+- name: ExperimentForm
+  property_count: 9
+  slug: co-operative-bank-experiment-form
+- name: ExperimentVariantForm
+  property_count: 1
+  slug: co-operative-bank-experiment-variant-form
+- name: ExportSecretForm
+  property_count: 4
+  slug: co-operative-bank-export-secret-form
+- name: FireActionByNameForm
+  property_count: 16
+  slug: co-operative-bank-fire-action-by-name-form
+- name: FireActionForm
+  property_count: 15
+  slug: co-operative-bank-fire-action-form
+- name: FireBulkActionsForm
+  property_count: 5
+  slug: co-operative-bank-fire-bulk-actions-form
+- name: FormDataContentDisposition
+  property_count: 8
+  slug: co-operative-bank-form-data-content-disposition
+- name: FormDataMultiPart
+  property_count: 10
+  slug: co-operative-bank-form-data-multi-part
+- name: GenerateBundleForm
+  property_count: 3
+  slug: co-operative-bank-generate-bundle-form
+- name: HierarchyShortCategoriesResponseView
+  property_count: 6
+  slug: co-operative-bank-hierarchy-short-categories-response-view
+- name: I18NForm
+  property_count: 3
+  slug: co-operative-bank-i18-nform
+- name: ImageGenerationRequestView
+  property_count: 4
+  slug: co-operative-bank-image-generation-request-view
+- name: JobParamsSchema
+  property_count: 2
+  slug: co-operative-bank-job-params-schema
+- name: LanguageForm
+  property_count: 5
+  slug: co-operative-bank-language-form
+- name: LayoutMapResponseEntityView
+  property_count: 6
+  slug: co-operative-bank-layout-map-response-entity-view
+- name: MakeDefaultLangForm
+  property_count: 1
+  slug: co-operative-bank-make-default-lang-form
+- name: MapStringRestPersonaView
+  property_count: 1
+  slug: co-operative-bank-map-string-rest-persona-view
+- name: OpenFolderForm
+  property_count: 1
+  slug: co-operative-bank-open-folder-form
+- name: PageContainerEntryView
+  property_count: 4
+  slug: co-operative-bank-page-container-entry-view
+- name: PageForm
+  property_count: 5
+  slug: co-operative-bank-page-form
+- name: PageScanCheckForm
+  property_count: 1
+  slug: co-operative-bank-page-scan-check-form
+- name: PersonalizationPersonaPageForm
+  property_count: 2
+  slug: co-operative-bank-personalization-persona-page-form
+- name: PushBundleForm
+  property_count: 5
+  slug: co-operative-bank-push-bundle-form
+- name: RemoteAPITokenForm
+  property_count: 1
+  slug: co-operative-bank-remote-apitoken-form
+- name: RemoteUrlForm
+  property_count: 5
+  slug: co-operative-bank-remote-url-form
+- name: ResponseEntityAiProviderListView
+  property_count: 6
+  slug: co-operative-bank-response-entity-ai-provider-list-view
+- name: ResponseEntityAiTestConnectionView
+  property_count: 6
+  slug: co-operative-bank-response-entity-ai-test-connection-view
+- name: ResponseEntityApiTokenWithJwtView
+  property_count: 6
+  slug: co-operative-bank-response-entity-api-token-with-jwt-view
+- name: ResponseEntityBaseContentTypesView
+  property_count: 6
+  slug: co-operative-bank-response-entity-base-content-types-view
+- name: ResponseEntityBooleanView
+  property_count: 6
+  slug: co-operative-bank-response-entity-boolean-view
+- name: ResponseEntityBulkResultView
+  property_count: 6
+  slug: co-operative-bank-response-entity-bulk-result-view
+- name: ResponseEntityBulkUploadSubmitView
+  property_count: 6
+  slug: co-operative-bank-response-entity-bulk-upload-submit-view
+- name: ResponseEntityBundleListView
+  property_count: 6
+  slug: co-operative-bank-response-entity-bundle-list-view
+- name: ResponseEntityCacheStatsView
+  property_count: 6
+  slug: co-operative-bank-response-entity-cache-stats-view
+- name: ResponseEntityCategoryBulkDeleteResultView
+  property_count: 6
+  slug: co-operative-bank-response-entity-category-bulk-delete-result-view
+- name: ResponseEntityCategoryView
+  property_count: 6
+  slug: co-operative-bank-response-entity-category-view
+- name: ResponseEntityCategoryWithChildCountView
+  property_count: 6
+  slug: co-operative-bank-response-entity-category-with-child-count-view
+- name: ResponseEntityCompanyConfigView
+  property_count: 6
+  slug: co-operative-bank-response-entity-company-config-view
+- name: ResponseEntityContainerObjectMapView
+  property_count: 6
+  slug: co-operative-bank-response-entity-container-object-map-view
+- name: ResponseEntityContainerView
+  property_count: 6
+  slug: co-operative-bank-response-entity-container-view
+- name: ResponseEntityContentReferenceListView
+  property_count: 6
+  slug: co-operative-bank-response-entity-content-reference-list-view
+- name: ResponseEntityContentTypeDetailView
+  property_count: 6
+  slug: co-operative-bank-response-entity-content-type-detail-view
+- name: ResponseEntityContentTypeOperationView
+  property_count: 6
+  slug: co-operative-bank-response-entity-content-type-operation-view
+- name: ResponseEntityContentletMapsView
+  property_count: 6
+  slug: co-operative-bank-response-entity-contentlet-maps-view
+- name: ResponseEntityContentletView
+  property_count: 6
+  slug: co-operative-bank-response-entity-contentlet-view
+- name: ResponseEntityDeleteContentletsResultView
+  property_count: 6
+  slug: co-operative-bank-response-entity-delete-contentlets-result-view
+- name: ResponseEntityDotAuthConfigView
+  property_count: 6
+  slug: co-operative-bank-response-entity-dot-auth-config-view
+- name: ResponseEntityDotAuthSitesView
+  property_count: 6
+  slug: co-operative-bank-response-entity-dot-auth-sites-view
+- name: ResponseEntityEndpointView
+  property_count: 6
+  slug: co-operative-bank-response-entity-endpoint-view
+- name: ResponseEntityEndpointsView
+  property_count: 6
+  slug: co-operative-bank-response-entity-endpoints-view
+- name: ResponseEntityEnvironmentView
+  property_count: 6
+  slug: co-operative-bank-response-entity-environment-view
+- name: ResponseEntityEnvironmentsView
+  property_count: 6
+  slug: co-operative-bank-response-entity-environments-view
+- name: ResponseEntityFileAssetView
+  property_count: 6
+  slug: co-operative-bank-response-entity-file-asset-view
+- name: ResponseEntityFolderSearchResultView
+  property_count: 6
+  slug: co-operative-bank-response-entity-folder-search-result-view
+- name: ResponseEntityFolderSearchView
+  property_count: 6
+  slug: co-operative-bank-response-entity-folder-search-view
+- name: ResponseEntityFolderView
+  property_count: 6
+  slug: co-operative-bank-response-entity-folder-view
+- name: ResponseEntityFolderWithSubfoldersView
+  property_count: 6
+  slug: co-operative-bank-response-entity-folder-with-subfolders-view
+- name: ResponseEntityForgotPasswordView
+  property_count: 6
+  slug: co-operative-bank-response-entity-forgot-password-view
+- name: ResponseEntityHostView
+  property_count: 6
+  slug: co-operative-bank-response-entity-host-view
+- name: ResponseEntityJobPaginatedResultView
+  property_count: 6
+  slug: co-operative-bank-response-entity-job-paginated-result-view
+- name: ResponseEntityJobStatusView
+  property_count: 6
+  slug: co-operative-bank-response-entity-job-status-view
+- name: ResponseEntityJobView
+  property_count: 6
+  slug: co-operative-bank-response-entity-job-view
+- name: ResponseEntityJwtView
+  property_count: 6
+  slug: co-operative-bank-response-entity-jwt-view
+- name: ResponseEntityLanguagesForPageView
+  property_count: 6
+  slug: co-operative-bank-response-entity-languages-for-page-view
+- name: ResponseEntityLayoutList
+  property_count: 6
+  slug: co-operative-bank-response-entity-layout-list
+- name: ResponseEntityListContentTypeView
+  property_count: 6
+  slug: co-operative-bank-response-entity-list-content-type-view
+- name: ResponseEntityListMapView
+  property_count: 6
+  slug: co-operative-bank-response-entity-list-map-view
+- name: ResponseEntityListPersonalizationPersonaPageView
+  property_count: 6
+  slug: co-operative-bank-response-entity-list-personalization-persona-page-view
+- name: ResponseEntityListStringView
+  property_count: 6
+  slug: co-operative-bank-response-entity-list-string-view
+- name: ResponseEntityListTemplateView
+  property_count: 6
+  slug: co-operative-bank-response-entity-list-template-view
+- name: ResponseEntityListUserView
+  property_count: 6
+  slug: co-operative-bank-response-entity-list-user-view
+- name: ResponseEntityListView
+  property_count: 6
+  slug: co-operative-bank-response-entity-list-view
+- name: ResponseEntityLoginAsView
+  property_count: 6
+  slug: co-operative-bank-response-entity-login-as-view
+- name: ResponseEntityLoginFormView
+  property_count: 6
+  slug: co-operative-bank-response-entity-login-form-view
+- name: ResponseEntityMapMapView
+  property_count: 6
+  slug: co-operative-bank-response-entity-map-map-view
+- name: ResponseEntityMapStringObjectView
+  property_count: 6
+  slug: co-operative-bank-response-entity-map-string-object-view
+- name: ResponseEntityMapStringStringView
+  property_count: 6
+  slug: co-operative-bank-response-entity-map-string-string-view
+- name: ResponseEntityMapView
+  property_count: 6
+  slug: co-operative-bank-response-entity-map-view
+- name: ResponseEntityMetricsSnapshotView
+  property_count: 6
+  slug: co-operative-bank-response-entity-metrics-snapshot-view
+- name: ResponseEntityOAuthExchangeView
+  property_count: 6
+  slug: co-operative-bank-response-entity-oauth-exchange-view
+- name: ResponseEntityPaginatedArrayListMapView
+  property_count: 6
+  slug: co-operative-bank-response-entity-paginated-array-list-map-view
+- name: ResponseEntityPasswordResetView
+  property_count: 6
+  slug: co-operative-bank-response-entity-password-reset-view
+- name: ResponseEntityPermissionView
+  property_count: 6
+  slug: co-operative-bank-response-entity-permission-view
+- name: ResponseEntityPermissionsByTypeView
+  property_count: 6
+  slug: co-operative-bank-response-entity-permissions-by-type-view
+- name: ResponseEntityPersonalizationView
+  property_count: 6
+  slug: co-operative-bank-response-entity-personalization-view
+- name: ResponseEntityPublishingJobsView
+  property_count: 6
+  slug: co-operative-bank-response-entity-publishing-jobs-view
+- name: ResponseEntityRemoveAssetsFromBundleView
+  property_count: 6
+  slug: co-operative-bank-response-entity-remove-assets-from-bundle-view
+- name: ResponseEntityResetPermissionsView
+  property_count: 6
+  slug: co-operative-bank-response-entity-reset-permissions-view
+- name: ResponseEntityRetryBundlesView
+  property_count: 6
+  slug: co-operative-bank-response-entity-retry-bundles-view
+- name: ResponseEntityRoleListView
+  property_count: 6
+  slug: co-operative-bank-response-entity-role-list-view
+- name: ResponseEntityRoleOperationView
+  property_count: 6
+  slug: co-operative-bank-response-entity-role-operation-view
+- name: ResponseEntityRoleViewListView
+  property_count: 6
+  slug: co-operative-bank-response-entity-role-view-list-view
+- name: ResponseEntitySearchAndReplaceResultView
+  property_count: 6
+  slug: co-operative-bank-response-entity-search-and-replace-result-view
+- name: ResponseEntitySessionListView
+  property_count: 6
+  slug: co-operative-bank-response-entity-session-list-view
+- name: ResponseEntitySetStringView
+  property_count: 6
+  slug: co-operative-bank-response-entity-set-string-view
+- name: ResponseEntitySingleContainerView
+  property_count: 6
+  slug: co-operative-bank-response-entity-single-container-view
+- name: ResponseEntitySiteSwitchView
+  property_count: 6
+  slug: co-operative-bank-response-entity-site-switch-view
+- name: ResponseEntitySmallRoleView
+  property_count: 6
+  slug: co-operative-bank-response-entity-small-role-view
+- name: ResponseEntityStringView
+  property_count: 6
+  slug: co-operative-bank-response-entity-string-view
+- name: ResponseEntitySystemJobDeleteView
+  property_count: 6
+  slug: co-operative-bank-response-entity-system-job-delete-view
+- name: ResponseEntitySystemJobListView
+  property_count: 6
+  slug: co-operative-bank-response-entity-system-job-list-view
+- name: ResponseEntityTagCreateView
+  property_count: 6
+  slug: co-operative-bank-response-entity-tag-create-view
+- name: ResponseEntityTagInodeOperationView
+  property_count: 6
+  slug: co-operative-bank-response-entity-tag-inode-operation-view
+- name: ResponseEntityTagInodesMapView
+  property_count: 6
+  slug: co-operative-bank-response-entity-tag-inodes-map-view
+- name: ResponseEntityTagInodesView
+  property_count: 6
+  slug: co-operative-bank-response-entity-tag-inodes-view
+- name: ResponseEntityTagMapView
+  property_count: 6
+  slug: co-operative-bank-response-entity-tag-map-view
+- name: ResponseEntityTagOperationView
+  property_count: 6
+  slug: co-operative-bank-response-entity-tag-operation-view
+- name: ResponseEntityTagsView
+  property_count: 6
+  slug: co-operative-bank-response-entity-tags-view
+- name: ResponseEntityTemplateView
+  property_count: 6
+  slug: co-operative-bank-response-entity-template-view
+- name: ResponseEntityToolCatalogView
+  property_count: 6
+  slug: co-operative-bank-response-entity-tool-catalog-view
+- name: ResponseEntityUpdatePermissionsView
+  property_count: 6
+  slug: co-operative-bank-response-entity-update-permissions-view
+- name: ResponseEntityUsageSummaryView
+  property_count: 6
+  slug: co-operative-bank-response-entity-usage-summary-view
+- name: ResponseEntityUserUpdateView
+  property_count: 6
+  slug: co-operative-bank-response-entity-user-update-view
+- name: ResponseEntityVariantView
+  property_count: 6
+  slug: co-operative-bank-response-entity-variant-view
+- name: ResponseEntityView
+  property_count: 6
+  slug: co-operative-bank-response-entity-view
+- name: ResponseHostVariableEntityView
+  property_count: 6
+  slug: co-operative-bank-response-host-variable-entity-view
+- name: ResponseSiteVariablesEntityView
+  property_count: 6
+  slug: co-operative-bank-response-site-variables-entity-view
+- name: ResponseUserDeletedEntityView
+  property_count: 6
+  slug: co-operative-bank-response-user-deleted-entity-view
+- name: ResponseUserMapEntityView
+  property_count: 6
+  slug: co-operative-bank-response-user-map-entity-view
+- name: RestConditionGroup
+  property_count: 3
+  slug: co-operative-bank-rest-condition-group
+- name: RestCondition
+  property_count: 5
+  slug: co-operative-bank-rest-condition
+- name: RestConditionValue
+  property_count: 3
+  slug: co-operative-bank-rest-condition-value
+- name: RestPersona
+  property_count: 2
+  slug: co-operative-bank-rest-persona
+- name: RestRuleAction
+  property_count: 4
+  slug: co-operative-bank-rest-rule-action
+- name: RestRule
+  property_count: 7
+  slug: co-operative-bank-rest-rule
+- name: RetryBundlesForm
+  property_count: 3
+  slug: co-operative-bank-retry-bundles-form
+- name: SaveUserPermissionsForm
+  property_count: 2
+  slug: co-operative-bank-save-user-permissions-form
+- name: SearchByPathForm
+  property_count: 1
+  slug: co-operative-bank-search-by-path-form
+- name: SearchForm
+  property_count: 9
+  slug: co-operative-bank-search-form
+- name: SecretForm
+  property_count: 0
+  slug: co-operative-bank-secret-form
+- name: SetForm
+  property_count: 2
+  slug: co-operative-bank-set-form
+- name: SetHashForm
+  property_count: 2
+  slug: co-operative-bank-set-hash-form
+- name: SiteForm
+  property_count: 18
+  slug: co-operative-bank-site-form
+- name: TempFilesView
+  property_count: 1
+  slug: co-operative-bank-temp-files-view
+- name: TemplateForm
+  property_count: 23
+  slug: co-operative-bank-template-form
+- name: TemplateImageForm
+  property_count: 1
+  slug: co-operative-bank-template-image-form
+- name: UpdateRolePermissionsForm
+  property_count: 1
+  slug: co-operative-bank-update-role-permissions-form
+- name: UserForm
+  property_count: 14
+  slug: co-operative-bank-user-form
+- name: VariantForm
+  property_count: 2
+  slug: co-operative-bank-variant-form
+- name: WorkflowActionMultipartSchema
+  property_count: 3
+  slug: co-operative-bank-workflow-action-multipart-schema
+- name: WorkflowAction
+  property_count: 41
+  slug: co-operative-bank-workflow-action
+jsonld:
+- class_count: 120
+  name: Co Operative Bank Context
+  property_count: 318
+  slug: co-operative-bank-context
 layout: provider
 modified: '2026-07-23'
 name: The Co-operative Bank
@@ -573,11 +1123,11 @@ network: true
 overview: 'The Co-operative Bank publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 76 APIs, including Accessibility Agent API, Accessibility Checker API, Administration API, and 73 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
 
 
-  The The Co-operative Bank catalog on APIs.io includes 1 Spectral governance ruleset.
+  The The Co-operative Bank catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  The Co-operative Bank''s developer surface includes documentation, getting-started guide, authentication, sandbox, support, signup flow, and 22 more developer resources.'
-random_paper: 23
+  The Co-operative Bank''s developer surface includes documentation, getting-started guide, authentication, sandbox, support, signup flow, and 28 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -597,15 +1147,15 @@ scopes:
   slug: co-operative-bank-scopes
   summary_line: 6 scopes · authorizationCode
 score:
-  band: developing
-  composite: 52.4
+  band: strong
+  composite: 59.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.8
+      contribution: 4.26
       facet: regulatory
       mean: 20.4
-      score: 45.7
+      score: 48.8
       weight: 0.15
     - against: peer mean
       contribution: 6.51
@@ -613,22 +1163,22 @@ score:
       mean: 7.06
       score: 72.2
       weight: 0.1
-    base: 42.06
+    base: 48.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.36
+    uncapped: 59.77
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 41.5
+    artifact_dirs: 31
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.4
   facets:
-    access_clarity: 19.1
-    contract_governance: 31.8
-    contract_quality: 46.5
-    developer_ergonomics: 61.9
+    access_clarity: 27.7
+    contract_governance: 35.6
+    contract_quality: 61.7
+    developer_ergonomics: 66.7
     discoverability: 73.2
     operational_transparency: 23.8
   jurisdiction:
@@ -646,8 +1196,10 @@ score:
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 91.3
-      total: 80
+      marker_coverage: 100.0
+      total: 73
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     jurisdictions:
@@ -657,10 +1209,10 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 45.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 48.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 72.2
@@ -678,6 +1230,18 @@ security:
   name: The Co-operative Bank Vulnerability Disclosure
   slug: co-operative-bank-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 5
+skills:
+- name: co-operative-bank-add-action-to-step
+  slug: co-operative-bank-add-action-to-step
+- name: co-operative-bank-content-delivery-retrieve-and-lock
+  slug: co-operative-bank-content-delivery-retrieve-and-lock
+- name: co-operative-bank-create-and-retrieve-content-type
+  slug: co-operative-bank-create-and-retrieve-content-type
+- name: co-operative-bank-lock-and-retrieve-content
+  slug: co-operative-bank-lock-and-retrieve-content
+- name: co-operative-bank-web-assets-upload
+  slug: co-operative-bank-web-assets-upload
 slug: co-operative-bank
 tags:
 - Financial Services

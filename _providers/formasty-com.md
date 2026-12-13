@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 53.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -209,6 +211,14 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://formasty.com/privacy
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://formasty.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://formasty.com/.well-known/skills/index.json
 created: '2026-11-08'
 description: Formasty provides lead qualification forms that route every response, offering multi-step forms, AI scoring, and integration via its Forms API. Users can create branded forms, manage submissions, and leverage AI agents through MCP. The platform includes free, pro, and business plans with features like conditional routing, analytics, and file uploads, targeting businesses seeking automated lead management.
 image: https://app.formasty.com/api/platform/settings/marketing-share-card-image?v=1787497343-9d39dba7-74af-40b7-91ae-7143f11590dd
@@ -251,12 +261,12 @@ overview: 'Formasty publishes 1 API contract, indexed on the [APIs.io](https://a
   The Formasty catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Formasty''s developer surface includes authentication, getting-started guide, API reference, documentation, pricing, engineering blog, and 23 more developer resources.'
+  Formasty''s developer surface includes authentication, getting-started guide, API reference, documentation, pricing, engineering blog, and 25 more developer resources.'
 plans:
 - name: Formasty Plans Pricing
   plan_count: 3
   slug: formasty-com-plans-pricing
-random_paper: 1
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -277,7 +287,7 @@ scopes:
   summary_line: 13 scopes · authorizationCode
 score:
   band: strong
-  composite: 56.3
+  composite: 56.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -292,22 +302,22 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 51.15
+    base: 50.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.28
+    uncapped: 56.08
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 74.8
-    developer_ergonomics: 44.6
+    developer_ergonomics: 43.6
     discoverability: 85.0
     operational_transparency: 16.7
   needs_work:
@@ -333,12 +343,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 33.3
+screenshot: https://apis.io/screenshots/formasty-com/formasty-com-2026-12-08T210453.png
 security:
 - kind: authentication
   name: Formasty Authentication

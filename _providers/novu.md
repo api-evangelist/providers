@@ -18,11 +18,12 @@ agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
-    agent_card: false
-    agent_skills: false
+    agent_card: conformant
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -30,13 +31,14 @@ agent_readiness:
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
-    idempotency: false
+    idempotency: derived
     markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.2
-  scored_at: '2026-11-28'
+  score: 68.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 91
   human_in_the_loop: 0
@@ -54,7 +56,7 @@ agentic_access:
   operation_count: 135
   slug: novu-agentic-access
   summary_line: 135 operations · 91 acting
-api_count: 1
+api_count: 3
 apis:
 - baseURL: https://api.novu.co
   baseurl_source: declared
@@ -466,6 +468,11 @@ apis:
   description: The Webhooks API from Novu — 0 operation(s) for webhooks.
   name: Novu Webhooks API
   slug: novu-webhooks-api
+- baseURL: https://api.novu.co
+  baseurl_source: declared
+  description: Agents are conversational assistants that receive inbound messages from connected channels and respond through a custom code bridge or a managed runtime provider.
+  name: Novu Agents API
+  slug: novu-agents-api
 arazzos:
 - description: Create many subscribers in one call, then broadcast a single announcement to all subscribers.
   name: Novu Bulk Onboard Subscribers and Broadcast an Announcement
@@ -503,7 +510,7 @@ arazzos:
 - description: Remove a set of subscribers from a topic, then list the remaining subscriptions to confirm.
   name: Novu Unsubscribe Subscribers From a Topic
   slug: novu-unsubscribe-from-topic-workflow
-artifact_total: 167
+artifact_total: 171
 asyncapis:
 - description: Real-time WebSocket interface used by the Novu Notification Center / Inbox (the `<Inbox />` React component, `@novu/react-native`, the headless `@novu/js` SDK, and any custom client). The transport is
   name: Novu Notification Center WebSocket API
@@ -564,6 +571,123 @@ collections:
   name: Novu API
   slug: open-novu
 common:
+- group: design
+  href: https://artifacts.apis.io/novu/rules/novu-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/novu-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/novu/rules/novu-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/novu-rules.yml
+- group: design
+  href: https://artifacts.apis.io/novu/rules/novu-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/novu-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/novu/rules/novu-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/novu-asyncapi-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/novu/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/novu/data-model/novu-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/novu-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/novu/cli/novu-cli.yml
+  title: ''
+  type: CLI
+  url: cli/novu-cli.yml
+- group: design
+  href: https://artifacts.apis.io/novu/conventions/novu-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/novu-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/novu/conventions/novu-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/novu-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.novu.co/security/
+- group: design
+  href: https://artifacts.apis.io/novu/errors/novu-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/novu-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/novu/conformance/novu-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/novu-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/novu/overlays/novu-activity-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/novu-activity-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/novu/llms/novu-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/novu-llms.txt
+- group: other
+  href: https://artifacts.apis.io/novu/a2a/novu-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/novu-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/novu/mcp/novu-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/novu-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/novu/well-known/novu-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/novu-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/novu/hosts/novu-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/novu-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/novu/integrations/novu-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/novu-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/novu/vendors/novu-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/novu-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/novu/packages/novu-packages.yml
+  title: ''
+  type: Packages
+  url: packages/novu-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.novu.co/security/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.novu.co/llms-full.txt
+- group: auth
+  href: https://artifacts.apis.io/novu/security/novu-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/novu-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/novu/capabilities/novu-capability-edges.yml
   title: ''
@@ -719,14 +843,6 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/novuhq/novu
-- group: commercial
-  title: MIT License
-  type: License
-  url: https://github.com/novuhq/novu/blob/next/LICENSE
-- group: build
-  title: ''
-  type: SDKs
-  url: https://docs.novu.co/sdks/introduction
 - group: build
   title: Novu CLI
   type: CLI
@@ -859,6 +975,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/novu-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://novu.co/.well-known/agent-skills/index.json
 created: '2026-05-23'
 description: Novu is the open-source notification infrastructure for developers. A single REST API and workflow engine route a triggered event across in-app inbox, email, SMS, push, chat (Slack / Discord / MS Teams / WhatsApp) and custom channels — with subscriber preferences, topics, digest, snooze, and full workflow orchestration on top. Ships with the embeddable React Inbox component, the Novu Framework for code-first workflow authoring, language SDKs for nine ecosystems, a Postman collection, an MCP server, GitHub Action sync, the Maily block-based email editor, framework starters for Next.js / Remix / Nuxt / SvelteKit, and webhook bridges for Stripe / Clerk / Segment.
 examples:
@@ -1130,13 +1250,13 @@ modified: '2026-10-06'
 name: Novu
 nav: Providers
 network: true
-overview: 'Novu publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Inbox / In-App API, Activity API, Channel Connections API, and 17 more. Tagged areas include Notification, Messaging, In-App, Email, and SMS.
+overview: 'Novu publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Inbox / In-App API, Activity API, Channel Connections API, and 18 more. Tagged areas include Notification, Messaging, In-App, Email, and SMS.
 
 
-  The Novu catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Novu catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  Novu''s developer surface includes engineering blog, authentication, developer portal, documentation, signup flow, pricing, GitHub presence, and 60 more developer resources.'
+  Novu''s developer surface includes CLI, API reference, engineering blog, authentication, developer portal, documentation, signup flow, and 83 more developer resources.'
 plans:
 - name: Novu Plans Pricing
   plan_count: 4
@@ -1144,7 +1264,7 @@ plans:
 - name: Novu Price Estimates
   plan_count: 0
   slug: novu-price-estimates
-random_paper: 14
+random_paper: 8
 rate_limits:
 - limit_count: 4
   name: Novu Rate Limits
@@ -1174,6 +1294,18 @@ rules:
     warn: 3
   slug: novu-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 118
+  extends:
+  - spectral:oas
+  name: Novu API Rules
+  rule_count: 77
+  severity_counts:
+    error: 58
+    hint: 0
+    info: 4
+    warn: 15
+  slug: novu-rules
+- authorship: generated
   effective_rule_count: 89
   extends:
   - spectral:oas
@@ -1187,14 +1319,14 @@ rules:
   slug: novu-spectral-rules
 score:
   band: exemplar
-  composite: 72.1
+  composite: 79.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.69
+      contribution: 0.69
       facet: regulatory
       mean: 20.4
-      score: 15.8
+      score: 25.0
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -1202,42 +1334,48 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 70.2
+    base: 76.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.13
+    uncapped: 79.65
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 84.0
+    artifact_dirs: 49
+    catalog_earned: 83.4
     catalog_earned_first_party: 12.0
-    catalog_gap: 31.0
+    catalog_gap: 31.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.6
   facets:
-    access_clarity: 83.0
-    contract_governance: 27.3
-    contract_quality: 85.4
-    developer_ergonomics: 85.7
-    discoverability: 75.0
-    operational_transparency: 33.3
+    access_clarity: 95.7
+    contract_governance: 45.5
+    contract_quality: 82.4
+    developer_ergonomics: 87.8
+    discoverability: 80.0
+    operational_transparency: 42.9
   previous_composite: 72.1
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 94.1
-      total: 17
+      marker_coverage: 72.2
+      total: 18
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 15.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 25.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 33.3
@@ -1251,6 +1389,14 @@ security:
   name: Novu Domain Security
   slug: novu-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: trust-center
+  name: Novu Trust Center
+  slug: novu-trust-center
+  summary_line: SOC 2, ISO 27001, HIPAA, GDPR
+skill_count: 1
+skills:
+- name: notifications
+  slug: novu-notifications
 slug: novu
 solutions:
 - description: Managed Novu hosted by the Novu team. Free / Pro / Team / Enterprise plans.

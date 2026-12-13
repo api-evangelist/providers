@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-11-28'
+  score: 33.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 2
@@ -391,6 +393,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/runpod-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/runpod/runpod-plugins-official
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/runpod/lazy-agent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://runpod.io/.well-known/agent-skills/index.json
 created: '2026-05-23'
 description: RunPod is a managed GPU cloud and serverless inference platform offering on-demand and persistent GPU Pods, autoscaling Serverless endpoints, network volumes, container templates, and a REST + GraphQL control plane for provisioning H100, H200, B200, A100, L40S, and consumer RTX GPUs. RunPod targets AI/ML developers who need flexible, per-second-billed GPU compute for training, fine-tuning, and inference workloads.
 features:
@@ -439,7 +453,7 @@ overview: 'RunPod publishes 1 API contract, indexed on the [APIs.io](https://api
   The RunPod catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  RunPod''s developer surface includes authentication, documentation, developer portal, signup flow, pricing, engineering blog, support, and 24 more developer resources.'
+  RunPod''s developer surface includes authentication, documentation, developer portal, signup flow, pricing, engineering blog, support, and 27 more developer resources.'
 plans:
 - name: RunPod Plans Pricing
   plan_count: 18
@@ -447,7 +461,7 @@ plans:
 - name: RunPod Price Estimates
   plan_count: 0
   slug: runpod-price-estimates
-random_paper: 14
+random_paper: 20
 rate_limits:
 - limit_count: 2
   name: RunPod Rate Limits
@@ -467,7 +481,7 @@ rules:
   slug: runpod-rules
 score:
   band: strong
-  composite: 56.0
+  composite: 56.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -482,9 +496,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.39
+    base: 56.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.01
+    uncapped: 56.56
   coverage:
     artifact_dirs: 31
     catalog_earned: 58.5
@@ -492,19 +506,19 @@ score:
     catalog_gap: 56.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
     access_clarity: 89.4
     contract_governance: 13.6
-    contract_quality: 60.7
-    developer_ergonomics: 52.4
+    contract_quality: 57.0
+    developer_ergonomics: 59.8
     discoverability: 75.0
     operational_transparency: 28.6
   previous_composite: 56.0
   provenance:
     agentic_access: derived
     contracts:
-      callable: 100.0
+      callable: 0.0
       derived: 0
       marker_coverage: 100.0
       total: 8
@@ -515,8 +529,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

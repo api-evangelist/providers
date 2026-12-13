@@ -15,20 +15,22 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: false
+    event_surface_described: documented
     idempotency: false
     markdown_negotiation: true
     mcp_server: false
@@ -36,7 +38,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
@@ -44,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-28'
+  score: 41.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 2
@@ -53,7 +56,7 @@ agentic_access:
   operation_count: 34
   slug: revenuecat-agentic-access
   summary_line: 34 operations · 19 acting · 2 human-in-the-loop
-api_count: 1
+api_count: 3
 apis:
 - description: Outbound webhooks that POST subscription lifecycle events (INITIAL_PURCHASE, RENEWAL, CANCELLATION, EXPIRATION, BILLING_ISSUE, PRODUCT_CHANGE, and more) to a customer endpoint, secured with an Authori
   name: RevenueCat Webhooks
@@ -237,7 +240,7 @@ apis:
     question: How do I set custom attributes on a subscriber?
   phrasing_ops: 3
   slug: revenuecat-subscribers-api
-artifact_total: 31
+artifact_total: 49
 collections:
 - collection_type: open
   name: RevenueCat REST Apps API
@@ -276,6 +279,98 @@ collections:
   name: RevenueCat REST API
   slug: open-revenuecat
 common:
+- group: design
+  href: https://artifacts.apis.io/revenuecat/rules/revenuecat-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/revenuecat-rules.yml
+- group: design
+  href: https://artifacts.apis.io/revenuecat/json-ld/revenuecat-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/revenuecat-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/revenuecat/vocabulary/revenuecat-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/revenuecat-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/revenuecat/data-model/revenuecat-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/revenuecat-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/revenuecat/conformance/revenuecat-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/revenuecat-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/revenuecat/overlays/revenuecat-apps-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/revenuecat-apps-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/revenuecat/llms/revenuecat-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/revenuecat-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/revenuecat/well-known/revenuecat-app-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/revenuecat-app-security.txt
+- group: agent
+  href: https://artifacts.apis.io/revenuecat/well-known/revenuecat-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/revenuecat-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/revenuecat/hosts/revenuecat-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/revenuecat-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/revenuecat/integrations/revenuecat-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/revenuecat-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/revenuecat/vendors/revenuecat-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/revenuecat-vendors.yml
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://www.revenuecat.com/integrations/webhooks
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.revenuecat.com/terms
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.revenuecat.com
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.revenuecat.com/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.revenuecat.com/pricing
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.revenuecat.com/changelog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.revenuecat.com/docs/getting-started/installation
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.revenuecat.com/docs/api-v2
 - group: other
   href: https://artifacts.apis.io/revenuecat/capabilities/revenuecat-capability-edges.yml
   title: ''
@@ -331,6 +426,14 @@ common:
   title: ''
   type: Blog
   url: https://www.revenuecat.com/blog/rss.xml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/revenuecat/ai-toolkit
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/revenuecat/play-billing-skills
 created: '2026-07-01'
 description: RevenueCat provides in-app subscription and purchase infrastructure for mobile and web apps. It abstracts App Store, Google Play, Amazon, Stripe, Roku, and Paddle billing behind cross-platform SDKs and a REST API, handling receipt validation, entitlements, subscriber state, offerings and paywalls, experiments, and subscription analytics. A v1 REST API manages live subscribers and purchases; a v2 REST API manages the project catalog (projects, apps, products, entitlements, offerings, packages); webhooks stream subscription lifecycle events.
 finops:
@@ -342,50 +445,107 @@ finops:
   slug: revenuecat-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/revenuecat.png
+json_schemas:
+- name: AppList
+  property_count: 4
+  slug: revenuecat-app-list
+- name: App
+  property_count: 5
+  slug: revenuecat-app
+- name: CustomerList
+  property_count: 4
+  slug: revenuecat-customer-list
+- name: Customer
+  property_count: 6
+  slug: revenuecat-customer
+- name: EntitlementList
+  property_count: 4
+  slug: revenuecat-entitlement-list
+- name: Entitlement
+  property_count: 6
+  slug: revenuecat-entitlement
+- name: OfferingListV2
+  property_count: 4
+  slug: revenuecat-offering-list-v2
+- name: OfferingV2
+  property_count: 7
+  slug: revenuecat-offering-v2
+- name: OfferingsResponse
+  property_count: 2
+  slug: revenuecat-offerings-response
+- name: PackageList
+  property_count: 4
+  slug: revenuecat-package-list
+- name: Package
+  property_count: 5
+  slug: revenuecat-package
+- name: ProductList
+  property_count: 4
+  slug: revenuecat-product-list
+- name: Product
+  property_count: 6
+  slug: revenuecat-product
+- name: ProjectList
+  property_count: 4
+  slug: revenuecat-project-list
+- name: ReceiptRequest
+  property_count: 7
+  slug: revenuecat-receipt-request
+- name: SubscriberAttributesRequest
+  property_count: 1
+  slug: revenuecat-subscriber-attributes-request
+- name: SubscriberResponse
+  property_count: 3
+  slug: revenuecat-subscriber-response
+jsonld:
+- class_count: 14
+  name: Revenuecat Context
+  property_count: 41
+  slug: revenuecat-context
 layout: provider
 modified: '2026-07-01'
 name: RevenueCat
 nav: Providers
 network: true
-overview: 'RevenueCat publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Apps API, Customers API, Entitlements (v1) API, and 9 more. Tagged areas include Subscription, In-App Purchases, Billing, Mobile, and Entitlements.
+overview: 'RevenueCat publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Apps API, Customers API, Entitlements (v1) API, and 9 more. Tagged areas include Subscription, In-App Purchases, Billing, Mobile, and Entitlements.
 
 
-  The RevenueCat catalog on APIs.io includes 1 Spectral governance ruleset.
+  The RevenueCat catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  RevenueCat''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
+  RevenueCat''s developer surface includes pricing, changelog, getting-started guide, API reference, authentication, documentation, engineering blog, and 27 more developer resources.'
 plans:
 - name: RevenueCat Plans Pricing
   plan_count: 4
   slug: revenuecat-plans-pricing
-random_paper: 8
+random_paper: 10
 rate_limits:
 - limit_count: 7
   name: RevenueCat Rate Limits
   slug: revenuecat-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 99
+  effective_rule_count: 102
   extends:
   - spectral:oas
   name: RevenueCat API Rules
-  rule_count: 58
+  rule_count: 61
   severity_counts:
-    error: 56
+    error: 55
     hint: 0
-    info: 1
-    warn: 1
+    info: 3
+    warn: 3
   slug: revenuecat-rules
 score:
-  band: thin
-  composite: 28.6
+  band: developing
+  composite: 51.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: 1.41
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 24.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -393,41 +553,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.65
+    base: 50.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.57
+    uncapped: 51.3
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 47.5
+    artifact_dirs: 29
+    catalog_earned: 71.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 22.7
   facets:
-    access_clarity: 6.4
-    contract_governance: 13.6
-    contract_quality: 50.7
-    developer_ergonomics: 31.0
-    discoverability: 73.2
-    operational_transparency: 11.9
+    access_clarity: 31.9
+    contract_governance: 22.0
+    contract_quality: 62.4
+    developer_ergonomics: 48.1
+    discoverability: 89.3
+    operational_transparency: 57.1
   previous_composite: 28.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 11
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 24.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

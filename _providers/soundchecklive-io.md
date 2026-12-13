@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.9
-  scored_at: '2026-11-28'
+  score: 41.7
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API for Soundcheck Live platform, providing endpoints for crew management, scheduling, and event operations.
@@ -55,7 +57,7 @@ apis:
 - description: 'soundchecklive-io API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: soundchecklive-io API
   slug: soundchecklive-io-api
-artifact_total: 12
+artifact_total: 11
 common:
 - group: commercial
   href: https://artifacts.apis.io/soundchecklive-io/plans/soundchecklive-io-plans-pricing.yml
@@ -203,6 +205,14 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/soundchecklive-io-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.soundchecklive.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.soundchecklive.io/.well-known/skills/index.json
 coverage:
   checked: '2026-10-30'
   detail: The public documentation is readable but no OpenAPI, AsyncAPI, GraphQL, or other machine‑readable spec is published.
@@ -241,12 +251,12 @@ overview: 'soundchecklive-io is listed with 2 APIs on the [APIs.io](https://apis
   The soundchecklive-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  soundchecklive-io''s developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 25 more developer resources.'
+  soundchecklive-io''s developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 27 more developer resources.'
 plans:
 - name: soundchecklive-io Plans Pricing
   plan_count: 4
   slug: soundchecklive-io-plans-pricing
-random_paper: 14
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: soundchecklive-io Rate Limits
@@ -264,25 +274,20 @@ rules:
     info: 1
     warn: 1
   slug: soundchecklive-io-rules
-scopes:
-- name: soundchecklive-io Scopes
-  scope_count: 0
-  slug: soundchecklive-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 45.2
+  composite: 44.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.88
+      contribution: 1.41
       facet: regulatory
       mean: 15.1
-      score: 34.3
+      score: 24.5
       weight: 0.15
-    base: 42.36
+    base: 43.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.24
+    uncapped: 44.87
   coverage:
     artifact_dirs: 36
     catalog_earned: 63.8
@@ -290,12 +295,12 @@ score:
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
     contract_quality: 21.1
-    developer_ergonomics: 35.7
+    developer_ergonomics: 41.2
     discoverability: 68.3
     operational_transparency: 42.9
   needs_work:
@@ -318,9 +323,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 24.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

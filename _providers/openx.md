@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-28'
+  score: 42.8
+  scored_at: '2026-12-12'
 api_count: 5
 apis:
 - description: JSON REST API (v4) for the OpenX ad server. Sixteen CRUD objects (account, ad, adunit, adunitgroup, comment, creative, deal, floorrule, lineitem, optimization, order, package, paymenthistory, site, si
@@ -343,6 +345,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/openx-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/openx/openx-agent-toolkit
 created: '2026-05-25'
 description: 'OpenX is an independent supply-side platform (SSP) and programmatic ad exchange headquartered in Pasadena, California, founded in 2008. OpenX connects publishers and app developers to advertiser demand through a real-time marketplace that runs OpenRTB-based auctions across display, video, CTV, native, and mobile inventory. Its product suite is organized around the OpenX Exchange (the core marketplace), OpenXSelect (curation, deal creation, and supply-path targeting), OpenXBuild (real-time bidstream enrichment, auction insights, and identity resolution), and OpenXControl (publisher yield management and demand routing). OpenX runs five developer surfaces on api.openx.com: a REST Platform API (v4) for accounts, inventory, orders, deals, and targeting; a Reporting API for asynchronous CSV report generation across 41 dimensions and 9 metrics; an OpenXSelect GraphQL API for audiences, segments, deals, and bidder objects; an OpenXBuild Real-Time Bidstream API that a partner implements
   as a containerized enrichment service (HTTP POST /openrtb25 plus an IAB Agentic RTB Framework gRPC RTBExtensionPoint); and an undocumented but live remote MCP server. Authentication is OAuth 2.0 authorization-code with PKCE fronted by Google Cloud Identity Platform, published through real OIDC and RFC 9728 discovery documents, with a separate 90-day x-apikey credential for the GraphQL API. OpenX publishes no OpenAPI, no Postman collection, no status page, no pricing, and no security.txt, and its documentation site currently renders as a broken single-page-app shell whose underlying content survives only as a JSON search index. The company is a major contributor to the Prebid.org header-bidding ecosystem and maintains a large GitHub organization, though its first-party API client libraries were last released to a package registry in 2021 and still target a legacy OAuth 1.0 login host that now returns HTTP 502. The business model is transaction-fee based, and API access requires an active
@@ -364,12 +370,12 @@ network: true
 overview: 'OpenX is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Advertising, Programmatic Advertising, Ad Exchange, Supply Side Platform, and Real-Time Bidding.
 
 
-  OpenX''s developer surface includes documentation, API reference, getting-started guide, support, changelog, authentication, sandbox, and 57 more developer resources.'
+  OpenX''s developer surface includes documentation, API reference, getting-started guide, support, changelog, authentication, sandbox, and 58 more developer resources.'
 plans:
 - name: OpenX Plans Pricing
   plan_count: 0
   slug: openx-plans-pricing
-random_paper: 8
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: OpenX Rate Limits
@@ -380,19 +386,19 @@ scopes:
   slug: openx-scopes
   summary_line: 5 scopes · authorizationCode/refreshToken
 score:
-  band: thin
-  composite: 38.8
+  band: developing
+  composite: 42.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.99
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 28.4
       weight: 0.15
-    base: 37.36
+    base: 40.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.77
+    uncapped: 42.0
   coverage:
     artifact_dirs: 28
     catalog_earned: 35.0
@@ -400,12 +406,12 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.2
   facets:
-    access_clarity: 21.3
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 28.6
-    developer_ergonomics: 69.0
+    developer_ergonomics: 73.7
     discoverability: 75.0
     operational_transparency: 19.0
   jurisdiction:
@@ -430,9 +436,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 28.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

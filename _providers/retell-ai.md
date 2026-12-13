@@ -12,14 +12,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -27,23 +27,24 @@ agent_readiness:
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: verified
-    idempotency: false
+    idempotency: verified
     markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: three_quarters
     onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: distinct
-    pagination_ratio: false
+    operation_distinctiveness: false
+    oss_agent_tooling: na
+    pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 40.4
-  scored_at: '2026-11-28'
+  score: 52.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 45
   human_in_the_loop: 1
@@ -51,7 +52,7 @@ agentic_access:
   operation_count: 86
   slug: retell-ai-agentic-access
   summary_line: 86 operations · 45 acting · 1 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.retellai.com
   baseurl_source: declared
@@ -857,11 +858,294 @@ apis:
     question: How do I change the user prompt or metrics of an existing test case?
   phrasing_ops: 1
   slug: retell-ai-update-test-case-definition-api
-artifact_total: 167
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Backfill Contact Analysis Data API from Retell AI, for backfill contact analysis data.
+  name: Retell AI Backfill Contact Analysis Data API
+  slug: retell-ai-backfill-contact-analysis-data-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Create App API from Retell AI, for create app.
+  name: Retell AI Create App API
+  slug: retell-ai-create-app-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Create Asset API from Retell AI, for create asset.
+  name: Retell AI Create Asset API
+  slug: retell-ai-create-asset-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Create Campaign API from Retell AI, for create campaign.
+  name: Retell AI Create Campaign API
+  slug: retell-ai-create-campaign-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Create Contact API from Retell AI, for create contact.
+  name: Retell AI Create Contact API
+  slug: retell-ai-create-contact-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Create Contact Import API from Retell AI, for create contact import.
+  name: Retell AI Create Contact Import API
+  slug: retell-ai-create-contact-import-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Delete App API from Retell AI, for delete app.
+  name: Retell AI Delete App API
+  slug: retell-ai-delete-app-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Delete Campaign API from Retell AI, for delete campaign.
+  name: Retell AI Delete Campaign API
+  slug: retell-ai-delete-campaign-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Delete Chat API from Retell AI, for delete chat.
+  name: Retell AI Delete Chat API
+  slug: retell-ai-delete-chat-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Delete Contact API from Retell AI, for delete contact.
+  name: Retell AI Delete Contact API
+  slug: retell-ai-delete-contact-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Duplicate Campaign API from Retell AI, for duplicate campaign.
+  name: Retell AI Duplicate Campaign API
+  slug: retell-ai-duplicate-campaign-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Get Agent Root API from Retell AI, for get agent root.
+  name: Retell AI Get Agent Root API
+  slug: retell-ai-get-agent-root-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Get Api Key Info API from Retell AI, for get api key info.
+  name: Retell AI Get Api Key Info API
+  slug: retell-ai-get-api-key-info-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Get App API from Retell AI, for get app.
+  name: Retell AI Get App API
+  slug: retell-ai-get-app-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Get App Tool Schema API from Retell AI, for get app tool schema.
+  name: Retell AI Get App Tool Schema API
+  slug: retell-ai-get-app-tool-schema-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Get Backfill Contact Job Status API from Retell AI, for get backfill contact job status.
+  name: Retell AI Get Backfill Contact Job Status API
+  slug: retell-ai-get-backfill-contact-job-status-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Get Campaign API from Retell AI, for get campaign.
+  name: Retell AI Get Campaign API
+  slug: retell-ai-get-campaign-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Get Campaign Contact API from Retell AI, for get campaign contact.
+  name: Retell AI Get Campaign Contact API
+  slug: retell-ai-get-campaign-contact-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Get Contact API from Retell AI, for get contact.
+  name: Retell AI Get Contact API
+  slug: retell-ai-get-contact-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Get Contact By Phone API from Retell AI, for get contact by phone.
+  name: Retell AI Get Contact By Phone API
+  slug: retell-ai-get-contact-by-phone-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Get Crm Config API from Retell AI, for get crm config.
+  name: Retell AI Get Crm Config API
+  slug: retell-ai-get-crm-config-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Get Crm Schema API from Retell AI, for get crm schema.
+  name: Retell AI Get Crm Schema API
+  slug: retell-ai-get-crm-schema-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Get Handbook Presets API from Retell AI, for get handbook presets.
+  name: Retell AI Get Handbook Presets API
+  slug: retell-ai-get-handbook-presets-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Get Sync Job Status API from Retell AI, for get sync job status.
+  name: Retell AI Get Sync Job Status API
+  slug: retell-ai-get-sync-job-status-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Launch Campaign API from Retell AI, for launch campaign.
+  name: Retell AI Launch Campaign API
+  slug: retell-ai-launch-campaign-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The List Agent Versions API from Retell AI, for list agent versions.
+  name: Retell AI List Agent Versions API
+  slug: retell-ai-list-agent-versions-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The List App Templates API from Retell AI, for list app templates.
+  name: Retell AI List App Templates API
+  slug: retell-ai-list-app-templates-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The List App Usages API from Retell AI, for list app usages.
+  name: Retell AI List App Usages API
+  slug: retell-ai-list-app-usages-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The List Apps API from Retell AI, for list apps.
+  name: Retell AI List Apps API
+  slug: retell-ai-list-apps-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The List Campaign API from Retell AI, for list campaign.
+  name: Retell AI List Campaign API
+  slug: retell-ai-list-campaign-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The List Campaign Contacts API from Retell AI, for list campaign contacts.
+  name: Retell AI List Campaign Contacts API
+  slug: retell-ai-list-campaign-contacts-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The List Contact Conversations API from Retell AI, for list contact conversations.
+  name: Retell AI List Contact Conversations API
+  slug: retell-ai-list-contact-conversations-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The List Contacts API from Retell AI, for list contacts.
+  name: Retell AI List Contacts API
+  slug: retell-ai-list-contacts-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Listen Live Call API from Retell AI, for listen live call.
+  name: Retell AI Listen Live Call API
+  slug: retell-ai-listen-live-call-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Pause Campaign API from Retell AI, for pause campaign.
+  name: Retell AI Pause Campaign API
+  slug: retell-ai-pause-campaign-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Purchase Campaign Numbers API from Retell AI, for purchase campaign numbers.
+  name: Retell AI Purchase Campaign Numbers API
+  slug: retell-ai-purchase-campaign-numbers-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Record Chat Message API from Retell AI, for record chat message.
+  name: Retell AI Record Chat Message API
+  slug: retell-ai-record-chat-message-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Refresh Knowledge Base API from Retell AI, for refresh knowledge base.
+  name: Retell AI Refresh Knowledge Base API
+  slug: retell-ai-refresh-knowledge-base-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Repair Agent API from Retell AI, for repair agent.
+  name: Retell AI Repair Agent API
+  slug: retell-ai-repair-agent-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Rerun Call Analysis API from Retell AI, for rerun call analysis.
+  name: Retell AI Rerun Call Analysis API
+  slug: retell-ai-rerun-call-analysis-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Rerun Chat Analysis API from Retell AI, for rerun chat analysis.
+  name: Retell AI Rerun Chat Analysis API
+  slug: retell-ai-rerun-chat-analysis-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Resume Campaign API from Retell AI, for resume campaign.
+  name: Retell AI Resume Campaign API
+  slug: retell-ai-resume-campaign-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Run Sync Job API from Retell AI, for run sync job.
+  name: Retell AI Run Sync Job API
+  slug: retell-ai-run-sync-job-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Stop Campaign API from Retell AI, for stop campaign.
+  name: Retell AI Stop Campaign API
+  slug: retell-ai-stop-campaign-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Stop Campaign Contact API from Retell AI, for stop campaign contact.
+  name: Retell AI Stop Campaign Contact API
+  slug: retell-ai-stop-campaign-contact-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Take Over Live Call API from Retell AI, for take over live call.
+  name: Retell AI Take Over Live Call API
+  slug: retell-ai-take-over-live-call-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Test App Auth API from Retell AI, for test app auth.
+  name: Retell AI Test App Auth API
+  slug: retell-ai-test-app-auth-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Update Agent Root API from Retell AI, for update agent root.
+  name: Retell AI Update Agent Root API
+  slug: retell-ai-update-agent-root-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Update App API from Retell AI, for update app.
+  name: Retell AI Update App API
+  slug: retell-ai-update-app-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Update Campaign API from Retell AI, for update campaign.
+  name: Retell AI Update Campaign API
+  slug: retell-ai-update-campaign-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Update Contact API from Retell AI, for update contact.
+  name: Retell AI Update Contact API
+  slug: retell-ai-update-contact-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Update Crm Config API from Retell AI, for update crm config.
+  name: Retell AI Update Crm Config API
+  slug: retell-ai-update-crm-config-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Update Live Call API from Retell AI, for update live call.
+  name: Retell AI Update Live Call API
+  slug: retell-ai-update-live-call-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Upload And Launch Campaign API from Retell AI, for upload and launch campaign.
+  name: Retell AI Upload And Launch Campaign API
+  slug: retell-ai-upload-and-launch-campaign-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Upload Contact Import File API from Retell AI, for upload contact import file.
+  name: Retell AI Upload Contact Import File API
+  slug: retell-ai-upload-contact-import-file-api
+- baseURL: https://api.retellai.com
+  baseurl_source: declared
+  description: The Validate Campaign API from Retell AI, for validate campaign.
+  name: Retell AI Validate Campaign API
+  slug: retell-ai-validate-campaign-api
+artifact_total: 270
 asyncapis:
 - description: 'AsyncAPI 2.6 description of Retell AI''s publicly documented WebSocket surfaces. All events are sourced from the official Retell AI documentation (https://docs.retellai.com) and cover: * Custom LLM Web'
   name: Retell AI WebSocket APIs
   slug: retell-ai-asyncapi
+- description: ''
+  name: Retell Ai Webhooks
+  slug: retell-ai-webhooks
 collections:
 - collection_type: open
   name: Retell SDK Add Community Voice API
@@ -1101,6 +1385,125 @@ collections:
   name: Retell SDK
   slug: open-retell-ai
 common:
+- group: design
+  href: https://artifacts.apis.io/retell-ai/rules/retell-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/retell-ai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/retell-ai/rules/retell-ai-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/retell-ai-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/retell-ai/json-ld/retell-ai-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/retell-ai-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/retell-ai/vocabulary/retell-ai-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/retell-ai-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/retell-ai/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/retell-ai/asyncapi/retell-ai-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/retell-ai-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/retell-ai/data-model/retell-ai-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/retell-ai-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/retell-ai/conventions/retell-ai-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/retell-ai-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/retell-ai/conventions/retell-ai-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/retell-ai-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/retell-ai/errors/retell-ai-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/retell-ai-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/retell-ai/conformance/retell-ai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/retell-ai-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/retell-ai/overlays/retell-ai-add-community-voice-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/retell-ai-add-community-voice-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/retell-ai/llms/retell-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/retell-ai-llms.txt
+- group: other
+  href: https://artifacts.apis.io/retell-ai/a2a/retell-ai-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/retell-ai-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/retell-ai/mcp/retell-ai-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/retell-ai-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/retell-ai/well-known/retell-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/retell-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/retell-ai/hosts/retell-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/retell-ai-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/retell-ai/integrations/retell-ai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/retell-ai-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/retell-ai/vendors/retell-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/retell-ai-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.retellai.com
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.retellai.com/legal/terms-of-service
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.retellai.com/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.retellai.com/newsroom
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.retellai.com/changelog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.retellai.com/get-started/quick-start
 - group: commercial
   title: ''
   type: Pricing
@@ -1170,7 +1573,7 @@ common:
   type: Blog
   url: https://www.retellai.com/blog
 created: '2026-05-08'
-description: Retell AI provides voice AI infrastructure for building conversational agents with low-latency turn detection, interruption handling, tool calling, knowledge bases, and conversation flows. The Retell SDK exposes a published OpenAPI spec covering agents, calls, voices, knowledge bases, conversation flows, batches, and chat agents.
+description: Retell AI delivers a comprehensive voice AI platform that enables developers to build, test, and deploy conversational agents with real‑time, low‑latency turn detection and interruption handling. The service supports tool calling, knowledge‑base integration, and customizable conversation flows, all powered by large language models such as OpenAI GPT, Anthropic Claude, and Retell’s own Tell‑1. Through a robust SDK and fully documented OpenAPI specifications, users can manage agents, voice profiles, phone numbers, batch calls, and analytics, making it suitable for contact‑center automation, customer support, and enterprise voice applications.
 finops:
 - has_sources: true
   method: generated
@@ -1180,6 +1583,141 @@ finops:
   slug: retell-ai-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/retell-ai.png
+json_schemas:
+- name: AgentOverrideRequest
+  property_count: 3
+  slug: retell-ai-agent-override-request
+- name: AgentRequest
+  property_count: 57
+  slug: retell-ai-agent-request
+- name: AgentResponse
+  property_count: 63
+  slug: retell-ai-agent-response
+- name: AgentVersionReference
+  property_count: 0
+  slug: retell-ai-agent-version-reference
+- name: AgentWeight
+  property_count: 3
+  slug: retell-ai-agent-weight
+- name: BatchCallResponse
+  property_count: 6
+  slug: retell-ai-batch-call-response
+- name: BatchCallTask
+  property_count: 8
+  slug: retell-ai-batch-call-task
+- name: CallFilter
+  property_count: 23
+  slug: retell-ai-call-filter
+- name: CallTimeWindow
+  property_count: 3
+  slug: retell-ai-call-time-window
+- name: ChatAgentRequest
+  property_count: 22
+  slug: retell-ai-chat-agent-request
+- name: ChatAgentResponse
+  property_count: 28
+  slug: retell-ai-chat-agent-response
+- name: ChatMessageInput
+  property_count: 0
+  slug: retell-ai-chat-message-input
+- name: ChatResponse
+  property_count: 15
+  slug: retell-ai-chat-response
+- name: ConversationFlowComponentResponse
+  property_count: 10
+  slug: retell-ai-conversation-flow-component-response
+- name: ConversationFlowComponent
+  property_count: 7
+  slug: retell-ai-conversation-flow-component
+- name: ConversationFlowResponse
+  property_count: 19
+  slug: retell-ai-conversation-flow-response
+- name: ConversationFlow
+  property_count: 17
+  slug: retell-ai-conversation-flow
+- name: CreateAgentVersionRequest
+  property_count: 1
+  slug: retell-ai-create-agent-version-request
+- name: CreateConversationFlowComponentRequest
+  property_count: 7
+  slug: retell-ai-create-conversation-flow-component-request
+- name: CreateConversationFlowRequest
+  property_count: 17
+  slug: retell-ai-create-conversation-flow-request
+- name: DisconnectionReason
+  property_count: 0
+  slug: retell-ai-disconnection-reason
+- name: KnowledgeBaseAddSourcesRequest
+  property_count: 3
+  slug: retell-ai-knowledge-base-add-sources-request
+- name: KnowledgeBaseRequest
+  property_count: 7
+  slug: retell-ai-knowledge-base-request
+- name: KnowledgeBaseResponse
+  property_count: 8
+  slug: retell-ai-knowledge-base-response
+- name: MCPToolDefinition
+  property_count: 3
+  slug: retell-ai-mcptool-definition
+- name: MessageOrToolCall
+  property_count: 0
+  slug: retell-ai-message-or-tool-call
+- name: PaginatedResponseBase
+  property_count: 2
+  slug: retell-ai-paginated-response-base
+- name: PhoneNumberResponse
+  property_count: 16
+  slug: retell-ai-phone-number-response
+- name: PublishAgentVersionRequest
+  property_count: 2
+  slug: retell-ai-publish-agent-version-request
+- name: RetellLlmRequest
+  property_count: 17
+  slug: retell-ai-retell-llm-request
+- name: RetellLLMResponse
+  property_count: 20
+  slug: retell-ai-retell-llmresponse
+- name: RetellResponseEngine
+  property_count: 0
+  slug: retell-ai-retell-response-engine
+- name: TestCaseBatchJob
+  property_count: 9
+  slug: retell-ai-test-case-batch-job
+- name: TestCaseDefinitionInput
+  property_count: 7
+  slug: retell-ai-test-case-definition-input
+- name: TestCaseDefinition
+  property_count: 11
+  slug: retell-ai-test-case-definition
+- name: TestCaseJob
+  property_count: 8
+  slug: retell-ai-test-case-job
+- name: ToolMock
+  property_count: 4
+  slug: retell-ai-tool-mock
+- name: V2CallResponse
+  property_count: 0
+  slug: retell-ai-v2-call-response
+- name: V2PhoneCallResponse
+  property_count: 36
+  slug: retell-ai-v2-phone-call-response
+- name: V2WebCallResponse
+  property_count: 33
+  slug: retell-ai-v2-web-call-response
+- name: V3CallResponse
+  property_count: 0
+  slug: retell-ai-v3-call-response
+- name: V3ChatResponse
+  property_count: 15
+  slug: retell-ai-v3-chat-response
+- name: VoiceResponse
+  property_count: 7
+  slug: retell-ai-voice-response
+jsonld:
+- class_count: 120
+  name: Retell Ai Context
+  property_count: 329
+  slug: retell-ai-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.retellai.com over HTTP; 3 tools listed.
@@ -1189,13 +1727,13 @@ modified: '2026-05-29'
 name: Retell AI
 nav: Providers
 network: true
-overview: 'Retell AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 78 APIs, including Add Community Voice API, Add Knowledge Base Sources API, Agent Playground Completion API, and 75 more. Tagged areas include Artificial Intelligence, Voice, Agents, Real-Time, and Conversational AI.
+overview: 'Retell AI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 134 APIs, including Add Community Voice API, Add Knowledge Base Sources API, Agent Playground Completion API, and 131 more. Tagged areas include Artificial Intelligence, Voice, Agents, Real-Time, and Conversational AI.
 
 
-  The Retell AI catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Retell AI catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Retell AI''s developer surface includes pricing, authentication, documentation, engineering blog, and 11 more developer resources.'
+  Retell AI''s developer surface includes changelog, getting-started guide, pricing, authentication, documentation, engineering blog, and 34 more developer resources.'
 plans:
 - name: Retell AI Plans Pricing
   plan_count: 20
@@ -1203,7 +1741,7 @@ plans:
 - name: Retell AI Price Estimates
   plan_count: 0
   slug: retell-ai-price-estimates
-random_paper: 11
+random_paper: 27
 rate_limits:
 - limit_count: 4
   name: Retell AI Rate Limits
@@ -1221,62 +1759,82 @@ rules:
     info: 0
     warn: 6
   slug: retell-ai-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Retell AI API Rules
+  rule_count: 64
+  severity_counts:
+    error: 50
+    hint: 0
+    info: 3
+    warn: 11
+  slug: retell-ai-rules
 score:
-  band: thin
-  composite: 36.2
+  band: strong
+  composite: 58.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.86
+      contribution: 0.05
       facet: regulatory
       mean: 17.9
-      score: 5.5
+      score: 18.2
       weight: 0.15
     - against: peer mean
-      contribution: -0.71
+      contribution: 2.07
       facet: upsert
       mean: 7.06
-      score: 0.0
+      score: 27.8
       weight: 0.1
-    base: 38.79
+    base: 56.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.22
+    uncapped: 58.76
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 55.8
+    artifact_dirs: 33
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 59.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 22.6
   facets:
-    access_clarity: 44.7
-    contract_governance: 11.4
-    contract_quality: 58.7
-    developer_ergonomics: 23.8
-    discoverability: 75.0
-    operational_transparency: 11.9
+    access_clarity: 59.6
+    contract_governance: 35.6
+    contract_quality: 73.4
+    developer_ergonomics: 41.2
+    discoverability: 76.7
+    operational_transparency: 47.6
   previous_composite: 36.2
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 78
+      total: 134
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 5.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 18.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
-    score: 0.0
+    score: 27.8
 screenshot: https://apis.io/screenshots/retell-ai/retell-ai-2026-06-20T193039.png
 security:
 - kind: authentication
@@ -1287,6 +1845,10 @@ security:
   name: Retell AI Domain Security
   slug: retell-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: create-agent
+  slug: retell-ai-create-agent
 slug: retell-ai
 tags:
 - Artificial Intelligence

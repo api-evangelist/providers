@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
+  score: 5.7
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -88,6 +90,10 @@ common:
   title: ''
   type: SDKs
   url: packages/memverge-packages.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/memverge/semantic-router
 created: '2026-07-17'
 description: MemVerge is a memory and AI-infrastructure software company whose Memory Machine and Memory Machine Cloud (MMCloud) platforms virtualize and orchestrate memory and compute for AI, high-performance computing, and life-sciences workloads. MMCloud is operated through the OpCenter control plane and the first-party "float" command-line interface, which submits, migrates, checkpoints, and monitors containerized jobs across cloud and on-prem infrastructure, with spot-instance resiliency (SpotSurfer / WaveRider). MemVerge integrates with Nextflow, Snakemake, and Flyte through open-source plugins and SDKs published on its GitHub organization. Originally surfaced as a Lightspeed Venture Partners portfolio company, this profile is enriched from MemVerge's public documentation, CLI reference, and GitHub org.
 image: https://avatars.githubusercontent.com/u/14129818?v=4
@@ -99,11 +105,11 @@ network: true
 overview: 'MemVerge is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Memory, AI Infrastructure, GPU, and Cloud Computing.
 
 
-  MemVerge''s developer surface includes developer portal, documentation, API reference, engineering blog, CLI, and 5 more developer resources.'
-random_paper: 24
+  MemVerge''s developer surface includes developer portal, documentation, API reference, engineering blog, CLI, and 6 more developer resources.'
+random_paper: 16
 score:
   band: emerging
-  composite: 12.9
+  composite: 14.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -112,9 +118,9 @@ score:
       mean: 12.1
       score: 0.0
       weight: 0.15
-    base: 14.74
+    base: 16.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.93
+    uncapped: 14.45
   coverage:
     artifact_dirs: 7
     catalog_earned: 27.0
@@ -122,12 +128,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.5
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 42.9
+    developer_ergonomics: 50.5
     discoverability: 55.4
     operational_transparency: 4.8
   previous_composite: 12.9
@@ -138,8 +144,8 @@ score:
     regime: Health
     regime_id: health
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

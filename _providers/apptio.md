@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.8
-  scored_at: '2026-11-28'
+  score: 39.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 161
   human_in_the_loop: 4
@@ -423,6 +425,11 @@ collections:
   name: Apptio Technology Business Management Budgets Reports API
   slug: open-apptio-reports-api
 common:
+- group: other
+  href: https://artifacts.apis.io/apptio/capabilities/apptio-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/apptio-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/apptio/json-ld/apptio-context.jsonld
   title: ''
@@ -623,12 +630,12 @@ overview: 'Apptio publishes 2 API contracts, indexed on the [APIs.io](https://ap
   The Apptio catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Apptio''s developer surface includes documentation, authentication, engineering blog, getting-started guide, and 26 more developer resources.'
+  Apptio''s developer surface includes documentation, authentication, engineering blog, getting-started guide, and 27 more developer resources.'
 plans:
 - name: Apptio Plans Pricing
   plan_count: 3
   slug: apptio-plans-pricing
-random_paper: 3
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Apptio Rate Limits
@@ -671,7 +678,7 @@ rules:
   slug: apptio-spectral-rules
 score:
   band: developing
-  composite: 47.4
+  composite: 49.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -686,9 +693,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 41.3
+    base: 43.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.38
+    uncapped: 49.24
   coverage:
     artifact_dirs: 30
     catalog_earned: 68.4
@@ -696,22 +703,22 @@ score:
     catalog_gap: 46.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.6
+  delta: 0.7
   facets:
     access_clarity: 31.9
     contract_governance: 31.8
-    contract_quality: 56.8
-    developer_ergonomics: 32.7
+    contract_quality: 61.1
+    developer_ergonomics: 36.6
     discoverability: 69.6
     operational_transparency: 26.2
-  previous_composite: 39.8
+  previous_composite: 48.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 4.2
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 95.8
       total: 71
     mcp: derived
     skills: derived
@@ -721,9 +728,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: rising
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 61.1

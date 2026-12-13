@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: platform
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.3
-  scored_at: '2026-11-28'
+  score: 47.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 51
   human_in_the_loop: 3
@@ -335,6 +337,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/paradex-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/tradeparadex/paradex-skills
 created: '2026-10-13'
 description: Paradex is a perpetual futures decentralized exchange (perp DEX) built on its own Starknet appchain, offering zero-fee trading of crypto, equities, FX and commodity perpetuals and options. It exposes a public REST API, a WebSocket API described in AsyncAPI, official Python and TypeScript SDKs, and hosted MCP servers for AI agents.
 image: https://cdn.prod.website-files.com/632b1650d518e93de132751a/67dc06a9c7c21f316cefbf02_og%20--%20home-prdx%20-%20new.webp
@@ -530,7 +536,7 @@ overview: 'Paradex publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Paradex catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Paradex''s developer surface includes authentication, documentation, getting-started guide, API reference, engineering blog, changelog, pricing, and 29 more developer resources.'
+  Paradex''s developer surface includes authentication, documentation, getting-started guide, API reference, engineering blog, changelog, pricing, and 30 more developer resources.'
 random_paper: 13
 rate_limits:
 - limit_count: 5
@@ -551,7 +557,7 @@ rules:
   slug: paradex-rules
 score:
   band: strong
-  composite: 59.2
+  composite: 60.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -566,32 +572,32 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 57.33
+    base: 58.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.22
+    uncapped: 60.52
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 76.8
     catalog_earned_first_party: 12.0
     catalog_gap: 38.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 51.1
     contract_governance: 28.0
-    contract_quality: 66.3
-    developer_ergonomics: 50.0
+    contract_quality: 71.2
+    developer_ergonomics: 55.1
     discoverability: 85.0
-    operational_transparency: 66.7
-  previous_composite: 59.2
+    operational_transparency: 59.5
+  previous_composite: 60.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 19
     mcp: first-party
   regulatory:
@@ -600,8 +606,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

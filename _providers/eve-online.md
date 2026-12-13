@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.3
-  scored_at: '2026-11-28'
+  score: 33.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 64
   human_in_the_loop: 0
@@ -226,7 +228,7 @@ apis:
   description: The Wars API from EVE Online — 6 operation(s) for wars.
   name: EVE Online Wars API
   slug: eve-online-wars-api
-artifact_total: 141
+artifact_total: 144
 collections:
 - collection_type: open
   name: EVE Swagger Interface Alliance agent API
@@ -370,6 +372,98 @@ collections:
   name: EVE Swagger Interface
   slug: open-eve-online
 common:
+- group: agent
+  href: https://artifacts.apis.io/eve-online/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: build
+  href: https://artifacts.apis.io/eve-online/packages/eve-online-packages.yml
+  title: ''
+  type: Packages
+  url: packages/eve-online-packages.yml
+- group: design
+  href: https://artifacts.apis.io/eve-online/rules/eve-online-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/eve-online-rules.yml
+- group: design
+  href: https://artifacts.apis.io/eve-online/rules/eve-online-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/eve-online-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/eve-online/json-ld/eve-online-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/eve-online-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/eve-online/vocabulary/eve-online-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/eve-online-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/eve-online/data-model/eve-online-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/eve-online-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://vdp.fenris.com
+- group: design
+  href: https://artifacts.apis.io/eve-online/errors/eve-online-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/eve-online-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/eve-online/conformance/eve-online-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/eve-online-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/eve-online/llms/eve-online-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/eve-online-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/eve-online/well-known/eve-online-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/eve-online-security.txt
+- group: auth
+  href: https://artifacts.apis.io/eve-online/well-known/eve-online-eveonline-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/eve-online-eveonline-security.txt
+- group: auth
+  href: https://artifacts.apis.io/eve-online/well-known/eve-online-developers-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/eve-online-developers-security.txt
+- group: agent
+  href: https://artifacts.apis.io/eve-online/well-known/eve-online-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/eve-online-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/eve-online/hosts/eve-online-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/eve-online-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/eve-online/vendors/eve-online-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/eve-online-vendors.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.eveonline.com/signup
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://community.eveonline.com/news/news-channels/
 - group: operate
   title: ''
   type: IssueTracker
@@ -423,10 +517,6 @@ common:
   title: ''
   type: Swagger
   url: https://esi.evetech.net/ui
-- group: docs
-  title: ''
-  type: OpenAPI
-  url: https://esi.evetech.net/latest/swagger.json
 - group: company
   title: ''
   type: Blog
@@ -435,10 +525,6 @@ common:
   title: ''
   type: ChangeLog
   url: https://developers.eveonline.com/blog
-- group: operate
-  title: ''
-  type: Support
-  url: https://developers.eveonline.com/support/
 - group: operate
   title: ''
   type: SupportIssues
@@ -483,18 +569,10 @@ common:
   title: ''
   type: BestPractices
   url: https://developers.eveonline.com/docs/services/esi/best-practices/
-- group: design
-  title: ''
-  type: Pagination
-  url: https://developers.eveonline.com/docs/services/esi/pagination/
 - group: commercial
   title: ''
   type: TermsOfService
   url: https://community.eveonline.com/support/policies/terms-of-service-en/
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.eveonline.com/privacy-policy
 - group: commercial
   title: EVE Online Developer License Agreement
   type: License
@@ -524,18 +602,6 @@ common:
   type: SDKs
   url: https://github.com/antihax/goesi
 - group: build
-  title: eveonline-php (PHP)
-  type: SDKs
-  url: https://github.com/eseunghwan/eveonline-php
-- group: build
-  title: Ueberauth EVE Online (Elixir)
-  type: SDKs
-  url: https://github.com/ueberauth/ueberauth_eve_online
-- group: build
-  title: Neucore - alliance core services
-  type: Tools
-  url: https://github.com/tweetfleet/neucore
-- group: build
   title: SeAT - Services, Engagement and Tracking
   type: Tools
   url: https://github.com/eveseat/seat
@@ -543,14 +609,6 @@ common:
   title: Alliance Auth
   type: Tools
   url: https://gitlab.com/allianceauth/allianceauth
-- group: build
-  title: Wanderer - wormhole mapping
-  type: Tools
-  url: https://github.com/wandererltd/community-edition
-- group: build
-  title: EVE Online Market MCP Server (community)
-  type: Tools
-  url: https://github.com/kongyo2/eve-online-mcp
 - group: build
   title: EOE MCP - EVE Online ESI MCP (community)
   type: Tools
@@ -739,8 +797,8 @@ overview: 'EVE Online publishes 7 API contracts, indexed on the [APIs.io](https:
   The EVE Online catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  EVE Online''s developer surface includes authentication, documentation, getting-started guide, engineering blog, changelog, support, tooling, and 45 more developer resources.'
-random_paper: 22
+  EVE Online''s developer surface includes signup flow, authentication, documentation, getting-started guide, engineering blog, changelog, tooling, and 55 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -772,7 +830,7 @@ scopes:
   summary_line: 63 scopes · implicit
 score:
   band: developing
-  composite: 46.0
+  composite: 50.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -787,40 +845,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.48
+    base: 47.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.95
+    uncapped: 50.47
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 50.5
+    artifact_dirs: 39
+    catalog_earned: 51.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 64.5
+    catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.5
   facets:
-    access_clarity: 14.9
-    contract_governance: 13.6
-    contract_quality: 55.8
-    developer_ergonomics: 61.9
-    discoverability: 69.6
+    access_clarity: 25.5
+    contract_governance: 22.0
+    contract_quality: 56.1
+    developer_ergonomics: 62.2
+    discoverability: 82.1
     operational_transparency: 42.9
   previous_composite: 46.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 58.3
+      callable: 70.2
       derived: 0
       marker_coverage: 0.0
-      total: 67
+      total: 51
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -834,11 +895,19 @@ security:
 - kind: domain-security
   name: EVE Online Domain Security
   slug: eve-online-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: EVE Online Vulnerability Disclosure
   slug: eve-online-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 3
+skills:
+- name: eve-online-get-character-assets
+  slug: eve-online-get-character-assets
+- name: eve-online-manage-fleet-members
+  slug: eve-online-manage-fleet-members
+- name: eve-online-send-and-list-mail
+  slug: eve-online-send-and-list-mail
 slug: eve-online
 tags:
 - Authentication

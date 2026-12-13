@@ -32,6 +32,11 @@ apis:
   slug: catchmentchecker-co-uk-mcp-api
 artifact_total: 8
 common:
+- group: other
+  href: https://artifacts.apis.io/catchmentchecker-co-uk/capabilities/catchmentchecker-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/catchmentchecker-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/catchmentchecker-co-uk/agentic-access/catchmentchecker-co-uk-agentic-access.yml
   title: ''
@@ -181,7 +186,7 @@ overview: 'Catchment Checker publishes 1 API contract, indexed on the [APIs.io](
   The Catchment Checker catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Catchment Checker''s developer surface includes authentication, documentation, and 26 more developer resources.'
+  Catchment Checker''s developer surface includes authentication, documentation, and 27 more developer resources.'
 random_paper: 16
 rules:
 - authorship: generated

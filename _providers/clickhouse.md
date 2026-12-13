@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 58.5
-  scored_at: '2026-11-28'
+  score: 59.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 88
   human_in_the_loop: 1
@@ -832,6 +834,50 @@ common:
   title: ''
   type: DataLicense
   url: data-license/clickhouse-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/clickhouse/agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/clickhouse/loom
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/clickhouse/nerve
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/clickhouse/clickhouse-claude-code-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/clickhouse/clickhouse-grok-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/clickhouse/ClickHouse
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/clickhouse/mcp-clickhouse
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/clickhouse/dbt-clickhouse
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/clickhouse/kb2cs
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/clickhouse/Concipio
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://clickhouse.com/.well-known/agent-skills/index.json
 created: '2024-01-01'
 description: ClickHouse is a fast open-source column-oriented database management system that enables real-time analytical reporting using SQL. ClickHouse exposes multiple interfaces - an HTTP interface for SQL queries, native TCP, MySQL and PostgreSQL wire-compatible interfaces, and a gRPC interface - and the ClickHouse Cloud management plane offers a public OpenAPI-described REST API for provisioning and managing services, organizations, members, API keys, backups, and private endpoints.
 finops:
@@ -863,7 +909,7 @@ overview: 'ClickHouse publishes 2 API contracts, indexed on the [APIs.io](https:
   The ClickHouse catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  ClickHouse''s developer surface includes authentication, documentation, getting-started guide, GitHub presence, engineering blog, pricing, support, and 52 more developer resources.'
+  ClickHouse''s developer surface includes authentication, documentation, getting-started guide, GitHub presence, engineering blog, pricing, support, and 63 more developer resources.'
 plans:
 - name: ClickHouse Plans Pricing
   plan_count: 5
@@ -871,7 +917,7 @@ plans:
 - name: ClickHouse Price Estimates
   plan_count: 0
   slug: clickhouse-price-estimates
-random_paper: 0
+random_paper: 2
 rate_limits:
 - limit_count: 1
   name: ClickHouse Rate Limits
@@ -908,7 +954,7 @@ scopes:
   summary_line: 5 scopes
 score:
   band: exemplar
-  composite: 76.9
+  composite: 78.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -923,9 +969,9 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 68.08
+    base: 69.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.87
+    uncapped: 78.11
   coverage:
     artifact_dirs: 46
     catalog_earned: 63.8
@@ -933,12 +979,12 @@ score:
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 83.0
     contract_governance: 15.9
-    contract_quality: 63.7
-    developer_ergonomics: 86.9
+    contract_quality: 68.4
+    developer_ergonomics: 87.2
     discoverability: 66.7
     operational_transparency: 73.8
   needs_work:
@@ -947,15 +993,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 76.9
+  previous_composite: 77.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 33
+      marker_coverage: 80.0
+      total: 20
     mcp: first-party
     skills: first-party
   regulatory:
@@ -964,8 +1010,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

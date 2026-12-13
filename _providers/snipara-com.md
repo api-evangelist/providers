@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.9
-  scored_at: '2026-11-28'
+  score: 45.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 1
@@ -113,6 +115,11 @@ apis:
   slug: snipara-com-sse-api
 artifact_total: 24
 common:
+- group: other
+  href: https://artifacts.apis.io/snipara-com/capabilities/snipara-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/snipara-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/snipara-com/agentic-access/snipara-com-agentic-access.yml
   title: ''
@@ -274,7 +281,7 @@ overview: 'Snipara publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Snipara catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Snipara''s developer surface includes CLI, authentication, changelog, API reference, getting-started guide, documentation, pricing, and 20 more developer resources.'
+  Snipara''s developer surface includes CLI, authentication, changelog, API reference, getting-started guide, documentation, pricing, and 21 more developer resources.'
 plans:
 - name: Snipara Plans Pricing
   plan_count: 9
@@ -295,7 +302,7 @@ rules:
   slug: snipara-com-rules
 score:
   band: strong
-  composite: 59.1
+  composite: 58.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -310,21 +317,22 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 56.0
+    base: 55.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.08
+    uncapped: 58.34
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.8
   facets:
     access_clarity: 74.5
     contract_governance: 35.6
     contract_quality: 63.0
-    developer_ergonomics: 59.5
+    developer_ergonomics: 55.8
     discoverability: 73.2
     operational_transparency: 14.3
   needs_work:
@@ -333,6 +341,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 59.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -352,8 +361,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 27.8

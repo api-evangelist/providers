@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -417,7 +419,7 @@ plans:
 - name: Google Cloud Monitoring Price Estimates
   plan_count: 0
   slug: google-cloud-monitoring-price-estimates
-random_paper: 16
+random_paper: 4
 rate_limits:
 - limit_count: 7
   name: Google Cloud Monitoring Rate Limits
@@ -468,9 +470,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 66.13
+    base: 66.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.19
+    uncapped: 69.18
   coverage:
     artifact_dirs: 41
     catalog_earned: 89.8
@@ -482,8 +484,8 @@ score:
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 77.7
-    developer_ergonomics: 60.7
+    contract_quality: 78.8
+    developer_ergonomics: 59.3
     discoverability: 73.2
     operational_transparency: 71.4
   previous_composite: 69.2
@@ -493,16 +495,16 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 83.3
-      total: 6
+      marker_coverage: 100.0
+      total: 5
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

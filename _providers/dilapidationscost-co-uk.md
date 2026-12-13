@@ -32,6 +32,11 @@ apis:
   slug: dilapidationscost-co-uk-mcp-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/dilapidationscost-co-uk/capabilities/dilapidationscost-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/dilapidationscost-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/dilapidationscost-co-uk/agentic-access/dilapidationscost-co-uk-agentic-access.yml
   title: ''
@@ -185,12 +190,12 @@ overview: 'Dilapidations Cost publishes 1 API contract, indexed on the [APIs.io]
   The Dilapidations Cost catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Dilapidations Cost''s developer surface includes authentication, support, and 26 more developer resources.'
+  Dilapidations Cost''s developer surface includes authentication, support, and 27 more developer resources.'
 plans:
 - name: Dilapidations Cost Plans Pricing
   plan_count: 0
   slug: dilapidationscost-co-uk-plans-pricing
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Dilapidations Cost Rate Limits

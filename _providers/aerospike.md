@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.4
-  scored_at: '2026-11-28'
+  score: 25.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -131,6 +133,14 @@ common:
   title: ''
   type: Blog
   url: https://aerospike.com/blog/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/aerospike/aerospike-connect-inbound-sdk
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/aerospike/agent-skills
 created: '2026-05-11'
 description: Aerospike is a real-time, high-throughput, low-latency NoSQL database platform built on a hybrid memory architecture that powers operational systems handling petabytes of data at sub-millisecond latency. The platform supports key-value, document, graph, vector, and JSON workloads with strong consistency, cross-datacenter replication, and tiered storage on flash. The Aerospike REST Gateway exposes the full database API (info, scan, query, operate, batch, UDFs, secondary indexes) over HTTP/JSON with Basic authentication forwarded to the Aerospike security subsystem.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/aerospike.png
@@ -145,8 +155,8 @@ overview: 'Aerospike publishes 1 API contract, indexed on the [APIs.io](https://
   The Aerospike catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Aerospike''s developer surface includes authentication, documentation, pricing, signup flow, support, engineering blog, and 7 more developer resources.'
-random_paper: 1
+  Aerospike''s developer surface includes authentication, documentation, pricing, signup flow, support, engineering blog, and 9 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 72
@@ -162,7 +172,7 @@ rules:
   slug: aerospike-rules
 score:
   band: thin
-  composite: 26.5
+  composite: 27.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -171,9 +181,9 @@ score:
       mean: 15.1
       score: 5.9
       weight: 0.15
-    base: 27.88
+    base: 28.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.5
+    uncapped: 27.58
   coverage:
     artifact_dirs: 13
     catalog_earned: 36.5
@@ -181,12 +191,12 @@ score:
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 10.6
     contract_governance: 13.6
     contract_quality: 40.7
-    developer_ergonomics: 38.1
+    developer_ergonomics: 43.5
     discoverability: 57.1
     operational_transparency: 4.8
   previous_composite: 26.5
@@ -203,8 +213,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

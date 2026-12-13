@@ -22,10 +22,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -40,6 +41,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 60.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -291,7 +293,7 @@ apis:
     question: How do I see the details of a Bitly OAuth app from its client ID?
   phrasing_ops: 1
   slug: bitly-apps-api
-artifact_total: 40
+artifact_total: 39
 asyncapis:
 - description: ''
   name: Bitly Engagement Webhooks
@@ -587,6 +589,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/bitly-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/bitly/mcp-server-guide
 created: '2026-05-11'
 description: Bitly is a link management platform for creating, branding, routing and measuring short links, QR Codes and link-in-bio pages at scale. The Bitly v4 REST API is a 94-operation, bearer-authenticated JSON API at https://api-ssl.bitly.com/v4 covering Bitlink creation and expansion, custom back-halves, branded short domains, groups (workspaces) and organizations, campaigns and channels, dynamic and static QR Codes, bulk shortening, engagement webhooks, and a deep click/scan analytics surface sliced by country, city, device, OS, browser and referrer. Bitly publishes its own OpenAPI 3.0 definition and operates an official remote Model Context Protocol server, making it directly callable by AI agents.
 finops:
@@ -616,7 +622,7 @@ overview: 'Bitly publishes 2 API contracts, indexed on the [APIs.io](https://api
   The Bitly catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Bitly''s developer surface includes authentication, documentation, API reference, pricing, signup flow, support, engineering blog, and 48 more developer resources.'
+  Bitly''s developer surface includes authentication, documentation, API reference, pricing, signup flow, support, engineering blog, and 49 more developer resources.'
 plans:
 - name: Bitly Plans Pricing
   plan_count: 5
@@ -624,7 +630,7 @@ plans:
 - name: Bitly Price Estimates
   plan_count: 0
   slug: bitly-price-estimates
-random_paper: 2
+random_paper: 16
 rate_limits:
 - limit_count: 8
   name: Bitly Rate Limits
@@ -642,14 +648,9 @@ rules:
     info: 3
     warn: 12
   slug: bitly-rules
-scopes:
-- name: Bitly Scopes
-  scope_count: 0
-  slug: bitly-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 73.4
+  composite: 73.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -664,9 +665,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 69.65
+    base: 69.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.45
+    uncapped: 73.11
   coverage:
     artifact_dirs: 40
     catalog_earned: 68.5
@@ -674,12 +675,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 93.6
     contract_governance: 18.2
     contract_quality: 64.6
-    developer_ergonomics: 74.4
+    developer_ergonomics: 72.7
     discoverability: 75.0
     operational_transparency: 78.6
   jurisdiction:
@@ -710,8 +711,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

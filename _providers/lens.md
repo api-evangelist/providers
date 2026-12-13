@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-28'
+  score: 23.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -87,6 +89,11 @@ collections:
   name: Lens API
   slug: open-lens
 common:
+- group: other
+  href: https://artifacts.apis.io/lens/capabilities/lens-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/lens-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/lens/rate-limits/lens-rate-limits.yml
   title: ''
@@ -144,6 +151,14 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.lens.org/lens/privacy-policy
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/lensapp/mirantis-agent-platform-admin-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/lensapp/prism-k8s-rightsizing-skills
 created: '2025-02-06'
 description: Lens is an open knowledge platform from Cambia that aggregates global scholarly works and patent records and exposes them through a REST API. The versioned API supports rich Elasticsearch-style queries, cursor pagination, and field projection across the full Lens scholarly and patent corpora, enabling research, science policy, technology landscape, and patent intelligence applications.
 finops:
@@ -166,12 +181,12 @@ overview: 'Lens publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The Lens catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Lens'' developer surface includes authentication, documentation, and 11 more developer resources.'
+  Lens'' developer surface includes authentication, documentation, and 14 more developer resources.'
 plans:
 - name: Lens Plans Pricing
   plan_count: 3
   slug: lens-plans-pricing
-random_paper: 18
+random_paper: 14
 rate_limits:
 - limit_count: 5
   name: Lens Rate Limits
@@ -191,7 +206,7 @@ rules:
   slug: lens-rules
 score:
   band: thin
-  composite: 28.9
+  composite: 30.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -206,40 +221,40 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.35
+    base: 31.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.94
+    uncapped: 30.22
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 23.4
     contract_governance: 13.6
-    contract_quality: 46.4
-    developer_ergonomics: 21.4
+    contract_quality: 46.9
+    developer_ergonomics: 27.2
     discoverability: 66.1
     operational_transparency: 11.9
   previous_composite: 28.9
   provenance:
     agentic_access: derived
     contracts:
-      callable: 42.9
+      callable: 0.0
       derived: 0
-      marker_coverage: 57.1
-      total: 7
+      marker_coverage: 100.0
+      total: 4
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
     score: 13.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

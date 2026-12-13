@@ -7,7 +7,6 @@ access_model:
   public: false
   source:
   - plans
-  - rate-limits
   - security
   trial: false
   try_now: false
@@ -19,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,10 +43,51 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
-artifact_total: 3
+artifact_total: 4
 common:
+- group: operate
+  href: https://artifacts.apis.io/trycardinal-ai/lifecycle/trycardinal-ai-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/trycardinal-ai-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/trycardinal-ai/hosts/trycardinal-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/trycardinal-ai-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/trycardinal-ai/integrations/trycardinal-ai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/trycardinal-ai-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/trycardinal-ai/vendors/trycardinal-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/trycardinal-ai-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.trycardinal.com/terms-of-service
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.trycardinal.com/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.trycardinal.com/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.trycardinal.com/playbooks/pricing-page-twice
+- group: auth
+  href: https://artifacts.apis.io/trycardinal-ai/security/trycardinal-ai-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/trycardinal-ai-trust-center.yml
 - group: auth
   href: https://artifacts.apis.io/trycardinal-ai/security/trycardinal-ai-domain-security.yml
   title: ''
@@ -70,11 +112,6 @@ common:
   title: ''
   type: Plans
   url: plans/trycardinal-ai-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/trycardinal-ai/rate-limits/trycardinal-ai-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/trycardinal-ai-rate-limits.yml
 - group: company
   title: ''
   type: Website
@@ -145,45 +182,45 @@ network: true
 overview: 'Cardinal is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Sales, Outbound Sales, and Sales Automation.
 
 
-  Cardinal''s developer surface includes engineering blog and 13 more developer resources.'
+  Cardinal''s developer surface includes pricing, engineering blog, and 20 more developer resources.'
 plans:
 - name: Cardinal Plans Pricing
   plan_count: 0
   slug: trycardinal-ai-plans-pricing
-random_paper: 24
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Cardinal Rate Limits
   slug: trycardinal-ai-rate-limits
 score:
-  band: minimal
-  composite: 8.3
+  band: emerging
+  composite: 19.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 17.3
       weight: 0.15
-    base: 10.61
+    base: 19.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.34
+    uncapped: 19.49
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 11.2
   facets:
-    access_clarity: 10.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 55.4
-    operational_transparency: 19.0
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -192,16 +229,17 @@ score:
     regions:
     - north-america
   previous_composite: 8.3
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -211,7 +249,11 @@ security:
 - kind: domain-security
   name: Cardinal Domain Security
   slug: trycardinal-ai-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
+- kind: trust-center
+  name: Cardinal Trust Center
+  slug: trycardinal-ai-trust-center
+  summary_line: trust center published
 slug: trycardinal-ai
 tags:
 - Company

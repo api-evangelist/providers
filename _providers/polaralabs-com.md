@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 5
@@ -59,6 +61,11 @@ apis:
   slug: polara-labs-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/polaralabs-com/capabilities/polaralabs-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/polaralabs-com-capability-edges.yml
 - group: build
   href: https://artifacts.apis.io/polaralabs-com/integrations/polaralabs-com-integration-edges.yml
   title: ''
@@ -197,12 +204,12 @@ overview: 'Polara Labs publishes 1 API contract indexed on the [APIs.io](https:/
   The Polara Labs catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Polara Labs'' developer surface includes authentication, documentation, pricing, signup flow, and 21 more developer resources.'
+  Polara Labs'' developer surface includes authentication, documentation, pricing, signup flow, and 22 more developer resources.'
 plans:
 - name: Polara Labs Plans Pricing
   plan_count: 4
   slug: polaralabs-com-plans-pricing
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: Polara Labs Rate Limits
@@ -222,7 +229,7 @@ rules:
   slug: polaralabs-com-rules
 score:
   band: developing
-  composite: 48.5
+  composite: 49.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -237,21 +244,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.06
+    base: 48.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.5
+    uncapped: 49.75
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 68.2
     catalog_earned_first_party: 12.0
     catalog_gap: 46.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.1
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 59.3
-    developer_ergonomics: 21.4
+    contract_quality: 64.7
+    developer_ergonomics: 20.9
     discoverability: 73.2
     operational_transparency: 23.8
   needs_work:
@@ -260,13 +268,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 49.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 1
     mcp: derived
   regulatory:
@@ -275,8 +284,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

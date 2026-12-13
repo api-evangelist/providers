@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-28'
+  score: 31.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Gene, variant and trait pages and the genome search as JSON. Public and read‑only, no key required.
@@ -155,6 +157,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/dantelabs-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://dantelabs.com/.well-known/agent-skills/index.json
 created: '2026-10-22'
 description: Dante Labs (operating as Dantelabs) provides clinical‑grade whole genome sequencing and multi‑omics testing services. Customers can order comprehensive genomic analyses, receive detailed health reports, and access their raw data for research or clinical use. The company emphasizes privacy, HIPAA/GDPR compliance, and integrates AI‑driven insights to support proactive health management and hereditary risk assessment.
 image: https://cdn.sanity.io/images/k5ybuy00/production/a1eae9fd2821fae2d259dbf16f3c5e253ae00f21-1200x630.jpg?w=1200&q=80&fm=jpg&fit=crop&h=630
@@ -187,8 +193,8 @@ overview: 'Dantelabs publishes 1 API contract, indexed on the [APIs.io](https://
   The Dantelabs catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Dantelabs'' developer surface includes API reference, documentation, engineering blog, support, and 18 more developer resources.'
-random_paper: 6
+  Dantelabs'' developer surface includes API reference, documentation, engineering blog, support, and 19 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -204,7 +210,7 @@ rules:
   slug: dantelabs-rules
 score:
   band: thin
-  composite: 37.2
+  composite: 38.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -213,9 +219,9 @@ score:
       mean: 12.1
       score: 14.0
       weight: 0.15
-    base: 36.94
+    base: 38.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.23
+    uncapped: 38.36
   coverage:
     artifact_dirs: 22
     catalog_earned: 62.8
@@ -223,12 +229,12 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
     contract_quality: 57.5
-    developer_ergonomics: 23.8
+    developer_ergonomics: 29.5
     discoverability: 83.9
     operational_transparency: 9.5
   previous_composite: 37.2
@@ -241,8 +247,8 @@ score:
     regime: Health
     regime_id: health
     score: 14.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

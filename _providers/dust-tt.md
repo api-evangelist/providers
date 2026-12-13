@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -19,17 +20,18 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
-    event_surface_described: false
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
     mcp_server: verified
@@ -37,16 +39,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.2
-  scored_at: '2026-11-28'
+  score: 53.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -288,7 +291,7 @@ apis:
     question: How do I export usage metrics for my workspace?
   phrasing_ops: 2
   slug: dust-tt-analytics-api
-- baseURL: https://dust.tt/api/v1
+- baseURL: https://dust.tt
   baseurl_source: declared
   description: Data sources
   name: Dust Data Sources API
@@ -356,7 +359,11 @@ arazzos:
 - description: Upsert a document into a data source, wait for the upsert queue to drain, then search for it.
   name: Dust Upsert a Document and Search the Data Source
   slug: dust-tt-upsert-document-and-search-workflow
-artifact_total: 73
+artifact_total: 88
+asyncapis:
+- description: ''
+  name: Dust Tt Webhooks
+  slug: dust-tt-webhooks
 collections:
 - collection_type: postman
   name: Dust Agents API
@@ -455,6 +462,144 @@ collections:
   name: Dust Workspace API
   slug: open-dust-workspace-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/dust-tt/changelog/dust-tt-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/dust-tt-changelog.yml
+- group: build
+  href: https://artifacts.apis.io/dust-tt/packages/dust-tt-packages.yml
+  title: ''
+  type: Packages
+  url: packages/dust-tt-packages.yml
+- group: operate
+  href: https://artifacts.apis.io/dust-tt/rate-limits/dust-tt-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/dust-tt-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/dust-tt/plans/dust-tt-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/dust-tt-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/dust-tt/rules/dust-tt-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/dust-tt-rules.yml
+- group: design
+  href: https://artifacts.apis.io/dust-tt/rules/dust-tt-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/dust-tt-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/dust-tt/json-ld/dust-tt-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/dust-tt-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/dust-tt/vocabulary/dust-tt-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/dust-tt-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/dust-tt/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/dust-tt/asyncapi/dust-tt-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/dust-tt-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/dust-tt/data-model/dust-tt-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/dust-tt-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/dust-tt/errors/dust-tt-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/dust-tt-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/dust-tt/conformance/dust-tt-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/dust-tt-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/dust-tt/overlays/dust-tt-agents-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/dust-tt-agents-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/dust-tt/llms/dust-tt-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/dust-tt-llms.txt
+- group: other
+  href: https://artifacts.apis.io/dust-tt/a2a/dust-tt-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/dust-tt-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/dust-tt/mcp/dust-tt-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/dust-tt-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/dust-tt/well-known/dust-tt-dust-community-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/dust-tt-dust-community-security.txt
+- group: auth
+  href: https://artifacts.apis.io/dust-tt/well-known/dust-tt-community-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/dust-tt-community-security.txt
+- group: auth
+  href: https://artifacts.apis.io/dust-tt/well-known/dust-tt-app-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/dust-tt-app-security.txt
+- group: auth
+  href: https://artifacts.apis.io/dust-tt/well-known/dust-tt-api-tightknit-community-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/dust-tt-api-tightknit-community-security.txt
+- group: agent
+  href: https://artifacts.apis.io/dust-tt/well-known/dust-tt-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/dust-tt-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/dust-tt/hosts/dust-tt-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/dust-tt-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/dust-tt/integrations/dust-tt-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/dust-tt-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/dust-tt/vendors/dust-tt-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/dust-tt-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://dust.tt/home/support
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.dust.tt/sign-up?state=eyJub25jZSI6InNrUVA5Z00zZVJOenBUa0ZJRmJxNzZkZGV4cXJiWjVhdm5VTFlIVnV3OWsiLCJyZXR1cm5UbyI6Ii9hcGkvbG9naW4ifQ%3D%3D&redirect_uri=https%3A%2F%2Fdust.tt%2Fapi%2Fworkos%2Fcallback&authorization_session_id=01M9AF3KZEZZ88ERWEXKF1P865
+- group: auth
+  href: https://artifacts.apis.io/dust-tt/security/dust-tt-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/dust-tt-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/dust-tt/capabilities/dust-tt-capability-edges.yml
   title: ''
@@ -464,18 +609,6 @@ common:
   title: ''
   type: Website
   url: https://www.dust.tt/
-- group: operate
-  title: ''
-  type: IssueTracker
-  url: https://github.com/dust-tt/dust/issues
-- group: operate
-  title: ''
-  type: Releases
-  url: https://github.com/dust-tt/dust/releases
-- group: auth
-  title: ''
-  type: SecurityPolicy
-  url: https://github.com/dust-tt/dust/blob/main/SECURITY.md
 - group: agent
   href: https://artifacts.apis.io/dust-tt/agentic-access/dust-tt-agentic-access.yml
   title: ''
@@ -583,14 +716,6 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/dust-tt
-- group: build
-  title: ''
-  type: SourceCode
-  url: https://github.com/dust-tt/dust
-- group: commercial
-  title: ''
-  type: License
-  url: https://github.com/dust-tt/dust/blob/main/LICENSE
 - group: operate
   title: ''
   type: ChangeLog
@@ -667,10 +792,6 @@ common:
   title: ''
   type: Postman
   url: https://app.getpostman.com/run-collection/34241185-c7e0fdbe-b2c5-47d5-a923-8244d45cd95e
-- group: docs
-  title: ''
-  type: OpenAPI
-  url: https://dust.tt/swagger.json
 - group: learn
   title: ''
   type: AcademyMode
@@ -739,6 +860,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/dust-tt-compliance.yml
+- group: company
+  title: ''
+  type: Blog
+  url: https://dust.tt/blog
 created: '2026-05-24'
 description: Dust is a Paris-based enterprise AI platform for building, deploying, and operating teams of AI agents that have shared context across a company's knowledge and tools. Dust positions itself as the platform for "AI Operators" — the people who design, govern, and continuously improve agentic workflows across Sales, Customer Support, Marketing, Engineering, Data & Analytics, IT, Legal, Recruiting, and Knowledge teams. Agents in Dust are model-agnostic (OpenAI, Anthropic, Google, Mistral), grounded on company data through 100+ connectors (Slack, Notion, GitHub, Google Drive, Salesforce, Zendesk, Jira, Confluence, HubSpot, BigQuery, Snowflake), exposed via a REST API, MCP servers (client- and server-side), webhooks, and OAuth2, and reachable from a multiplayer conversation UI, Slack, a Chrome extension, a Raycast extension, and a CLI. The Dust core platform is open source under the MIT license at github.com/dust-tt/dust. The hosted service is available on a per-seat Pro plan (29
   EUR / user / month) and a custom Enterprise tier (100+ seats) with SSO, SCIM, dedicated environments, EU residency, and SOC 2 Type II / GDPR / HIPAA-ready compliance.
@@ -767,11 +892,27 @@ json_schemas:
 - name: Dust Skill
   property_count: 22
   slug: dust-skill
+- name: Datasource
+  property_count: 8
+  slug: dust-tt-datasource
+- name: Document
+  property_count: 16
+  slug: dust-tt-document
+- name: Section
+  property_count: 3
+  slug: dust-tt-section
+- name: Table
+  property_count: 10
+  slug: dust-tt-table
 jsonld:
 - class_count: 17
   name: Dust Context
   property_count: 17
   slug: dust-context
+- class_count: 27
+  name: Dust Tt Context
+  property_count: 139
+  slug: dust-tt-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at dust.tt over HTTP.
@@ -784,22 +925,28 @@ network: true
 overview: 'Dust publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Agents API, Apps API, Conversations API, and 11 more. Tagged areas include Agents, Artificial Intelligence, Custom Workflows, Data Sources, and Dust.
 
 
-  The Dust catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Dust catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 2 Spectral governance rulesets.
 
 
-  Dust''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, pricing, changelog, and 59 more developer resources.'
+  Dust''s developer surface includes changelog, support, signup flow, authentication, developer portal, documentation, API reference, and 82 more developer resources.'
 plans:
 - name: Dust Plans Pricing
   plan_count: 7
   slug: dust-plans-pricing
+- name: Dust Plans Pricing
+  plan_count: 4
+  slug: dust-tt-plans-pricing
 - name: Dust Price Estimates
   plan_count: 0
   slug: dust-tt-price-estimates
-random_paper: 23
+random_paper: 25
 rate_limits:
 - limit_count: 4
   name: Dust Rate Limits
   slug: dust-rate-limits
+- limit_count: 5
+  name: Dust Rate Limits
+  slug: dust-tt-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 6
@@ -812,9 +959,21 @@ rules:
     info: 2
     warn: 4
   slug: dust-tt-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 110
+  extends:
+  - spectral:oas
+  name: Dust API Rules
+  rule_count: 69
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 3
+    warn: 10
+  slug: dust-tt-rules
 score:
   band: exemplar
-  composite: 70.5
+  composite: 76.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -829,24 +988,24 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 63.28
+    base: 68.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.51
+    uncapped: 76.23
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 78.3
+    artifact_dirs: 42
+    catalog_earned: 80.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 36.8
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.7
   facets:
     access_clarity: 81.9
-    contract_governance: 9.8
-    contract_quality: 68.6
-    developer_ergonomics: 76.2
-    discoverability: 68.3
-    operational_transparency: 50.0
+    contract_governance: 22.0
+    contract_quality: 73.4
+    developer_ergonomics: 78.5
+    discoverability: 85.0
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -858,21 +1017,23 @@ score:
   previous_composite: 70.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 37.8
-      total: 37
+      marker_coverage: 100.0
+      total: 14
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 61.1
@@ -886,6 +1047,22 @@ security:
   name: Dust Domain Security
   slug: dust-tt-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: trust-center
+  name: Dust Trust Center
+  slug: dust-tt-trust-center
+  summary_line: SOC 2, HIPAA, GDPR
+skill_count: 5
+skills:
+- name: dust-tt-create-conversation-and-send-message
+  slug: dust-tt-create-conversation-and-send-message
+- name: dust-tt-export-agent-configuration
+  slug: dust-tt-export-agent-configuration
+- name: dust-tt-import-list-archive-skill
+  slug: dust-tt-import-list-archive-skill
+- name: dust-tt-run-app
+  slug: dust-tt-run-app
+- name: dust-tt-upsert-document-and-check-status
+  slug: dust-tt-upsert-document-and-check-status
 slug: dust-tt
 tags:
 - Agents
@@ -899,5 +1076,9 @@ tags:
 - MCP
 - Multi-Model
 - RAG
+- AI Platform
+- Multiplayer AI
+- Software-as-a-Service
+- LLM Applications
 website: https://www.dust.tt/
 ---

@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.3
-  scored_at: '2026-11-28'
+  score: 18.3
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Virtuoso QA provides an AI-native testing platform; the public documentation does not expose a developer API or machine‑readable contract.
@@ -56,7 +58,7 @@ apis:
   description: 'Virtuoso QA API as documented publicly: 17 operations. Contract generated from the documentation by API Evangelist (2026-10-29); not the provider''s own document.'
   name: Virtuoso QA API
   slug: virtuoso-qa-api
-artifact_total: 15
+artifact_total: 14
 common:
 - group: design
   href: https://artifacts.apis.io/virtuoso-qa/rules/virtuoso-qa-rules.yml
@@ -214,7 +216,7 @@ plans:
 - name: Virtuoso QA Plans Pricing
   plan_count: 0
   slug: virtuoso-qa-plans-pricing
-random_paper: 18
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Virtuoso QA Rate Limits
@@ -232,25 +234,20 @@ rules:
     info: 1
     warn: 0
   slug: virtuoso-qa-rules
-scopes:
-- name: Virtuoso QA Scopes
-  scope_count: 0
-  slug: virtuoso-qa-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 32.8
+  composite: 31.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.87
+      contribution: -0.49
       facet: regulatory
       mean: 15.1
-      score: 20.9
+      score: 11.8
       weight: 0.15
-    base: 31.9
+    base: 31.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.77
+    uncapped: 31.22
   coverage:
     artifact_dirs: 35
     catalog_earned: 57.0
@@ -258,12 +255,12 @@ score:
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 40.4
     contract_governance: 19.7
     contract_quality: 28.9
-    developer_ergonomics: 38.1
+    developer_ergonomics: 37.2
     discoverability: 66.1
     operational_transparency: 0.0
   needs_work:
@@ -286,9 +283,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 11.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

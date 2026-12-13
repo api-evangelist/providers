@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-28'
+  score: 33.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -190,7 +192,7 @@ apis:
     question: How do I fix GPS coordinates so they lie on the road network?
   phrasing_ops: 1
   slug: openrouteservice-snapping-api
-artifact_total: 42
+artifact_total: 63
 collections:
 - collection_type: open
   name: OpenRouteService Directions API
@@ -220,6 +222,105 @@ collections:
   name: OpenRouteService Directions Snapping API
   slug: open-openrouteservice-snapping-api
 common:
+- group: start
+  title: ''
+  type: SignUp
+  url: https://account.heigit.org/signup
+- group: company
+  title: ''
+  type: Blog
+  url: https://heigit.org/blog/
+- group: design
+  href: https://artifacts.apis.io/openrouteservice/rules/openrouteservice-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/openrouteservice-rules.yml
+- group: design
+  href: https://artifacts.apis.io/openrouteservice/rules/openrouteservice-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/openrouteservice-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/openrouteservice/json-ld/openrouteservice-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/openrouteservice-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/openrouteservice/vocabulary/openrouteservice-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/openrouteservice-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/openrouteservice/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/openrouteservice/data-model/openrouteservice-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/openrouteservice-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/openrouteservice/errors/openrouteservice-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/openrouteservice-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/openrouteservice/conformance/openrouteservice-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/openrouteservice-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/openrouteservice/overlays/openrouteservice-directions-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/openrouteservice-directions-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/openrouteservice/llms/openrouteservice-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/openrouteservice-llms.txt
+- group: other
+  href: https://artifacts.apis.io/openrouteservice/hosts/openrouteservice-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/openrouteservice-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/openrouteservice/integrations/openrouteservice-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/openrouteservice-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/openrouteservice/vendors/openrouteservice-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/openrouteservice-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/openrouteservice/packages/openrouteservice-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/openrouteservice-packages.yml
+- group: build
+  href: https://artifacts.apis.io/openrouteservice/packages/openrouteservice-packages.yml
+  title: ''
+  type: Packages
+  url: packages/openrouteservice-packages.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://heigit.org/privacy-policy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://heigit.org/press/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://heigit.org/team/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.openrouteservice.org/docs
 - group: other
   href: https://artifacts.apis.io/openrouteservice/capabilities/openrouteservice-capability-edges.yml
   title: ''
@@ -255,7 +356,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://openrouteservice.org
+  url: https://heigit.org
 - group: docs
   title: ''
   type: Documentation
@@ -268,10 +369,6 @@ common:
   title: ''
   type: GitHubRepository
   url: https://github.com/GIScience/openrouteservice
-- group: company
-  title: ''
-  type: Blog
-  url: https://heigit.org/category/openrouteservice/
 - group: commercial
   title: ''
   type: Pricing
@@ -317,16 +414,19 @@ common:
   title: ''
   type: Plans
   url: plans/openrouteservice-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/openrouteservice/rate-limits/openrouteservice-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/openrouteservice-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/openrouteservice/finops/openrouteservice-finops.yml
   title: ''
   type: FinOps
   url: finops/openrouteservice-finops.yml
+coverage:
+  checked: '2026-12-10'
+  detail: Documentation is hosted on giscience.github.io and rendered via JavaScript, blocking access to a provider‑owned OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://giscience.github.io/openrouteservice/api-reference/endpoints/directions/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-06-13'
 description: OpenRouteService is a free, open-source geospatial API platform built on OpenStreetMap data, providing routing directions for multiple transport modes, isochrones for reachability analysis, time-distance matrices, geocoding, elevation data, points of interest, and vehicle route optimization for logistics and humanitarian use cases.
 examples:
@@ -358,15 +458,72 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/openrouteservice.png
 json_schemas:
+- name: DirectionsRequest
+  property_count: 20
+  slug: openrouteservice-directions-request
 - name: OpenRouteService Directions Request
   property_count: 23
   slug: openrouteservice-directions-request
+- name: ElevationLineRequest
+  property_count: 4
+  slug: openrouteservice-elevation-line-request
+- name: ElevationPointRequest
+  property_count: 4
+  slug: openrouteservice-elevation-point-request
+- name: ElevationResponse
+  property_count: 3
+  slug: openrouteservice-elevation-response
+- name: GeoJSONIsochronesResponse
+  property_count: 4
+  slug: openrouteservice-geo-jsonisochrones-response
+- name: GeoJSONRouteResponse
+  property_count: 4
+  slug: openrouteservice-geo-jsonroute-response
+- name: GeocodeResponse
+  property_count: 4
+  slug: openrouteservice-geocode-response
+- name: HealthResponse
+  property_count: 1
+  slug: openrouteservice-health-response
+- name: IsochronesRequest
+  property_count: 13
+  slug: openrouteservice-isochrones-request
 - name: OpenRouteService Isochrones Request
   property_count: 13
   slug: openrouteservice-isochrones-request
+- name: JSONMatrixResponse
+  property_count: 5
+  slug: openrouteservice-jsonmatrix-response
+- name: JSONRouteResponse
+  property_count: 3
+  slug: openrouteservice-jsonroute-response
+- name: MatrixRequest
+  property_count: 7
+  slug: openrouteservice-matrix-request
 - name: OpenRouteService Matrix Request
   property_count: 7
   slug: openrouteservice-matrix-request
+- name: OptimizationRequest
+  property_count: 5
+  slug: openrouteservice-optimization-request
+- name: OptimizationResponse
+  property_count: 4
+  slug: openrouteservice-optimization-response
+- name: POIRequest
+  property_count: 5
+  slug: openrouteservice-poirequest
+- name: POIResponse
+  property_count: 3
+  slug: openrouteservice-poiresponse
+- name: SnappingRequest
+  property_count: 4
+  slug: openrouteservice-snapping-request
+- name: SnappingResponse
+  property_count: 2
+  slug: openrouteservice-snapping-response
+- name: StatusResponse
+  property_count: 4
+  slug: openrouteservice-status-response
 jsonld:
 - class_count: 13
   name: Openrouteservice Context
@@ -380,15 +537,15 @@ network: true
 overview: 'OpenRouteService publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Directions API, Elevation API, Geocoding API, and 13 more. Tagged areas include Routing, Geospatial, Directions, Isochrones, and Matrix.
 
 
-  The OpenRouteService catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The OpenRouteService catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  OpenRouteService''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, and 20 more developer resources.'
+  OpenRouteService''s developer surface includes signup flow, engineering blog, API reference, authentication, documentation, pricing, changelog, and 37 more developer resources.'
 plans:
 - name: OpenRouteService Plans Pricing
   plan_count: 4
   slug: openrouteservice-plans-pricing
-random_paper: 4
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: OpenRouteService Rate Limits
@@ -405,19 +562,31 @@ rules:
     info: 1
     warn: 4
   slug: openrouteservice-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 111
+  extends:
+  - spectral:oas
+  name: OpenRouteService API Rules
+  rule_count: 70
+  severity_counts:
+    error: 67
+    hint: 0
+    info: 2
+    warn: 1
+  slug: openrouteservice-rules
 score:
-  band: thin
-  composite: 34.5
+  band: developing
+  composite: 45.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.06
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 14.7
       weight: 0.15
     - against: base
-      contribution: -1.21
+      contribution: -2.31
       facet: open_source
       score: 25.0
       weight: 0.1
@@ -427,23 +596,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.09
+    base: 48.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.53
+    uncapped: 45.04
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 54.3
+    artifact_dirs: 33
+    catalog_earned: 69.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.8
+    catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.5
   facets:
-    access_clarity: 14.9
-    contract_governance: 9.8
-    contract_quality: 65.1
-    developer_ergonomics: 28.6
-    discoverability: 66.1
+    access_clarity: 34.0
+    contract_governance: 31.8
+    contract_quality: 71.8
+    developer_ergonomics: 41.3
+    discoverability: 69.6
     operational_transparency: 33.3
   open_source:
     applies: true
@@ -451,20 +620,23 @@ score:
   previous_composite: 34.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 9
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 14.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -478,6 +650,10 @@ security:
   name: OpenRouteService Domain Security
   slug: openrouteservice-domain-security
   summary_line: TLSv1.3 · HSTS
+skill_count: 1
+skills:
+- name: openrouteservice-directions
+  slug: openrouteservice-directions
 slug: openrouteservice
 tags:
 - Routing
@@ -492,5 +668,5 @@ tags:
 - Navigation
 - Logistics
 - Humanitarian
-website: https://openrouteservice.org
+website: https://heigit.org
 ---

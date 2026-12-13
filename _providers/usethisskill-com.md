@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Use This Skill API as documented publicly. Contract generated from the documentation by API Evangelist (2026-11-27); not the provider's own document.
@@ -162,7 +164,7 @@ plans:
 - name: Use This Skill Plans Pricing
   plan_count: 6
   slug: usethisskill-com-plans-pricing
-random_paper: 16
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -187,9 +189,9 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 30.21
+    base: 30.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.54
+    uncapped: 30.5
   coverage:
     artifact_dirs: 18
     catalog_earned: 66.8
@@ -202,7 +204,7 @@ score:
     access_clarity: 51.1
     contract_governance: 35.6
     contract_quality: 24.6
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 64.3
     operational_transparency: 9.5
   previous_composite: 30.5
@@ -220,8 +222,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

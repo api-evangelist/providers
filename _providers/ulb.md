@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: OpenSearch 1.1 description document for the DI-fusion discovery interface, allowing a client to register DI-fusion as a search provider and construct query URLs programmatically. HTTP 200, text/xml, 7
@@ -64,7 +66,7 @@ apis:
   description: Publication lists for one identified ULB scholar.
   name: Université libre de Bruxelles Scholar API
   slug: ulb-scholar-api
-artifact_total: 14
+artifact_total: 13
 common:
 - group: company
   title: ''
@@ -208,7 +210,7 @@ plans:
 - name: Université libre de Bruxelles Plans Pricing
   plan_count: 2
   slug: ulb-plans-pricing
-random_paper: 11
+random_paper: 15
 rate_limits:
 - limit_count: 1
   name: Université libre de Bruxelles Rate Limits
@@ -225,25 +227,20 @@ rules:
     info: 0
     warn: 0
   slug: ulb-difusion-rules
-scopes:
-- name: Université libre de Bruxelles Scopes
-  scope_count: 0
-  slug: ulb-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 33.2
+  composite: 31.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.5
+      contribution: 0.03
       facet: regulatory
       mean: 18.4
-      score: 28.4
+      score: 18.6
       weight: 0.15
-    base: 31.71
+    base: 31.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.21
+    uncapped: 31.56
   coverage:
     artifact_dirs: 25
     catalog_earned: 59.4
@@ -251,12 +248,12 @@ score:
     catalog_gap: 55.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 34.0
     contract_governance: 15.2
     contract_quality: 30.5
-    developer_ergonomics: 38.1
+    developer_ergonomics: 37.2
     discoverability: 66.1
     operational_transparency: 9.5
   jurisdiction:
@@ -286,9 +283,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

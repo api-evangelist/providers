@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 69.8
-  scored_at: '2026-11-28'
+  score: 69.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
@@ -58,46 +60,166 @@ apis:
   baseurl_source: declared
   description: List and search the audience profiles configured for the caller's company.
   name: Prezent Audiences API
+  phrasing_intents:
+  - id: listAudiences
+    intent: List audience profiles
+    question: Which audience profiles are configured for my company?
+  - id: searchAudiences
+    intent: Search audience profiles
+    question: How do I find audience profiles by name or description?
+  phrasing_ops: 2
   slug: prezent-audiences-api
 - baseURL: https://api.prezent.ai
   baseurl_source: declared
   description: Long-running and synchronous endpoints that generate and manipulate AI-authored presentations from prompts, files, and assets.
   name: Prezent AutoGenerator API
+  phrasing_intents:
+  - id: createAutogeneration
+    intent: Generate a presentation from a prompt
+    question: How do I turn a prompt and context into a presentation?
+  - id: getAutogeneration
+    intent: Check the status of a generation job
+    question: Has my presentation generation finished?
+  - id: createAutogenerationLookup
+    intent: Look up many generation jobs at once
+    question: Can I get layout metadata for several generated decks in one call?
+  - id: getAutoGeneratorMeta
+    intent: Get slide metadata for a generated deck
+    question: What slide titles and layouts were generated for my deck?
+  - id: createAutogenerationDownload
+    intent: Download a generated presentation as PPTX or PDF
+    question: How do I download my generated presentation as a PowerPoint or PDF?
+  - id: createAutogenerationRegeneration
+    intent: Regenerate part of a generated presentation
+    question: Can I re-generate just one slide of a generated deck?
+  - id: createAutogenerationNodeChange
+    intent: Change a single node on a generated slide
+    question: Can I edit just the text or image on one slide of a generated deck?
+  - id: getAutoGeneratorSlideData
+    intent: Get raw slide data for a callback
+    question: How do I fetch the raw text, images and layout for a slide callback?
+  phrasing_ops: 14
   slug: prezent-autogenerator-api
 - baseURL: https://api.prezent.ai
   baseurl_source: declared
   description: Mint short-lived access tokens for the caller's stored files.
   name: Prezent File Access API
+  phrasing_intents:
+  - id: createAccessTokens
+    intent: Get short-lived tokens to download files
+    question: How do I download files from storage without exposing the backend?
+  phrasing_ops: 1
   slug: prezent-file-access-api
 - baseURL: https://api.prezent.ai
   baseurl_source: declared
   description: Liveness and component health-check endpoints.
   name: Prezent Health API
+  phrasing_intents:
+  - id: getTest
+    intent: Ping the health API to check connectivity
+    question: Can I ping the health API to confirm my credentials work?
+  - id: getHealth
+    intent: Check the health of downstream services
+    question: Is the AutoGenerator service up?
+  phrasing_ops: 2
   slug: prezent-health-api
 - baseURL: https://api.prezent.ai
   baseurl_source: declared
   description: Open a Server-Sent Events stream to receive real-time progress events as Prezent generates a presentation. See the [Streaming guide](/docs/streaming) for a full walk-through plus reconnect semantics.
   name: Prezent Streaming API
+  phrasing_intents:
+  - id: createStreamSession
+    intent: Open a stream session for a job
+    question: How do I get live progress events for an async job?
+  phrasing_ops: 1
   slug: prezent-streaming-api
 - baseURL: https://api.prezent.ai
   baseurl_source: declared
   description: Apply a target brand template to an uploaded presentation, including review suggestions, work-area adjustment, layout change, and download.
   name: Prezent Template Converter API
+  phrasing_intents:
+  - id: createTemplateConversion
+    intent: Apply a brand template to a PowerPoint
+    question: How do I rebrand an existing PowerPoint with my company's template?
+  - id: getTemplateConverterStatusV2
+    intent: Poll a template conversion (v2)
+    question: Has my template conversion finished yet?
+  - id: createTemplateConversionPreprocessing
+    intent: Upload a chunk of a PowerPoint for conversion
+    question: How do I upload a large PowerPoint in chunks before converting it?
+  - id: createTemplateConversionFinalisation
+    intent: Finalise a chunked PowerPoint upload
+    question: How do I stitch together the chunks of a PowerPoint upload?
+  - id: listTemplateConversionReviewSuggestions
+    intent: List editorial suggestions for a conversion
+    question: What editorial suggestions did the template converter produce for my converted deck?
+  - id: updateTemplateConversionReviewSuggestions
+    intent: Apply editorial suggestions to a conversion
+    question: How do I accept the suggested edits on a converted PowerPoint?
+  - id: createTemplateConversionTemplateChange
+    intent: Re-run a conversion against a different template
+    question: Can I re-run an existing conversion against a new brand template?
+  - id: getTemplateConversionDownload
+    intent: Get the download URL for a converted deck
+    question: Where do I download the converted PowerPoint?
+  phrasing_ops: 16
   slug: prezent-template-converter-api
 - baseURL: https://api.prezent.ai
   baseurl_source: declared
   description: List the presentation themes (brand templates) configured for the caller's company.
   name: Prezent Themes API
+  phrasing_intents:
+  - id: listTemplates
+    intent: List templates for a feature
+    question: Which templates are available for a given feature?
+  - id: listThemes
+    intent: List presentation themes
+    question: What presentation themes are available to my company?
+  phrasing_ops: 2
   slug: prezent-themes-api
 - baseURL: https://api.prezent.ai
   baseurl_source: declared
   description: Validate, preprocess, and upload supporting files (PowerPoint, PDF, images, etc.).
   name: Prezent Upload API
+  phrasing_intents:
+  - id: uploadFile
+    intent: Upload a file for processing
+    question: How do I upload a base64-encoded file to Prezent?
+  - id: preprocessFile
+    intent: Upload a chunk of a large file
+    question: How do I upload a large file split into chunks?
+  - id: validateFiles
+    intent: Validate uploaded files or web links
+    question: How do I check that my uploaded files are valid?
+  phrasing_ops: 3
   slug: prezent-upload-api
 - baseURL: https://api.prezent.ai
   baseurl_source: declared
   description: Receive signed HTTPS callbacks when Prezent jobs complete or fail. Subscriptions are scoped per API key, retried over a 21h window, and auto-disabled after 50 consecutive failures. See the [Webhooks g
   name: Prezent Webhooks API
+  phrasing_intents:
+  - id: createWebhookSubscription
+    intent: Subscribe an HTTPS endpoint to events
+    question: How do I get Prezent to send signed webhook deliveries to my endpoint?
+  - id: listWebhookSubscriptions
+    intent: List my webhook subscriptions
+    question: Which webhook endpoints have I subscribed to?
+  - id: getWebhookSubscription
+    intent: Read a webhook subscription
+    question: What URL and events does a given webhook subscription use?
+  - id: updateWebhookSubscription
+    intent: Update a webhook subscription
+    question: Can I change the URL of an existing webhook subscription?
+  - id: deleteWebhookSubscription
+    intent: Delete a webhook subscription
+    question: How do I stop webhook deliveries to an endpoint without deleting the subscription?
+  - id: rotateWebhookSubscriptionSecret
+    intent: Rotate a webhook subscription's HMAC secret
+    question: How do I rotate the HMAC secret on a webhook subscription?
+  - id: testWebhookSubscription
+    intent: Send a test delivery to a webhook subscription
+    question: How do I check that my endpoint verifies webhook signatures correctly?
+  phrasing_ops: 7
   slug: prezent-webhooks-api
 artifact_total: 40
 asyncapis:
@@ -391,7 +513,7 @@ plans:
 - name: Prezent Price Estimates
   plan_count: 0
   slug: prezent-price-estimates
-random_paper: 22
+random_paper: 20
 rate_limits:
 - limit_count: 5
   name: Prezent Rate Limits
@@ -411,7 +533,7 @@ rules:
   slug: prezent-rules
 score:
   band: exemplar
-  composite: 68.0
+  composite: 67.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -426,9 +548,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 65.64
+    base: 65.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.98
+    uncapped: 67.68
   coverage:
     artifact_dirs: 40
     catalog_earned: 68.5
@@ -436,12 +558,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
     contract_quality: 65.0
-    developer_ergonomics: 62.5
+    developer_ergonomics: 61.0
     discoverability: 75.0
     operational_transparency: 42.9
   previous_composite: 68.0
@@ -467,8 +589,8 @@ score:
     regime: Health
     regime_id: health
     score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

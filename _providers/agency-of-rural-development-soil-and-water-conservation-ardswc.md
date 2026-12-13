@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,9 +42,9 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
-artifact_total: 2
+artifact_total: 1
 common:
 - group: other
   href: https://artifacts.apis.io/agency-of-rural-development-soil-and-water-conservation-ardswc/hosts/agency-of-rural-development-soil-and-water-conservation-ardswc-hosts.yml
@@ -62,26 +64,21 @@ name: Agency of Rural Development & Soil and Water Conservation (ARDSWC)
 nav: Providers
 network: true
 overview: Agency of Rural Development & Soil and Water Conservation (ARDSWC) is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Government, Agriculture, Rural Development, Soil Conservation, and Water Conservation.
-random_paper: 23
-scopes:
-- name: Agency of Rural Development & Soil and Water Conservation (ARDSWC) Scopes
-  scope_count: 0
-  slug: agency-of-rural-development-soil-and-water-conservation-ardswc-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+random_paper: 25
 score:
   band: minimal
-  composite: 4.3
+  composite: 2.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.53
+      contribution: -2.0
       facet: regulatory
       mean: 13.3
-      score: 9.8
+      score: 0.0
       weight: 0.15
     base: 4.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 4.3
+    uncapped: 2.83
   coverage:
     artifact_dirs: 16
     catalog_earned: 27.0
@@ -89,7 +86,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
@@ -106,9 +103,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 9.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 0.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

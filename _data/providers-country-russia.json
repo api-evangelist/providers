@@ -1,6 +1,6 @@
 {
- "total": 31,
- "shown": 31,
+ "total": 36,
+ "shown": 36,
  "limit": 1000,
  "bands": [
   {
@@ -8,15 +8,15 @@
    "label": "Strong",
    "range": "54.3 – 66.4",
    "blurb": "Solid contracts, transparent operations, and an easy start.",
-   "count": 2,
-   "shown": 2,
+   "count": 3,
+   "shown": 3,
    "providers": [
     {
      "name": "Raiffeisenbank (Russia)",
      "slug": "raiffeisen-ru",
      "description": "Raiffeisenbank (AO Raiffeisenbank, Райффайзен Банк) is a Russian bank providing a full range of banking services to retail and corporate clients (mortgages, loans, deposits, business banking). Through its Raiffeisen API developer portal (developer.raiffeisen.ru) it publishes a catalog of public corporate banking APIs for payments, account statements, payroll, liquidity and FX, connectable directly from 1C or ERP systems, with OAuth 2.0 authentication, a sandbox and documentation; it also runs the separate Raif Pay API for merchant payments, and its Raiffeisen-DGTL GitHub organization publishes a REST API design guide with Spectral rules.",
      "screenshot": "https://artifacts.apis.io/raiffeisen-ru/screenshots/raiffeisen-ru-2026-10-11T113117.png",
-     "score": 63.1,
+     "score": 60.7,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -24,11 +24,11 @@
       "contract_quality": 72.1,
       "contract_governance": 76.5,
       "operational_transparency": 33.3,
-      "developer_ergonomics": 63.7,
-      "access_clarity": 23.4
+      "developer_ergonomics": 62.2,
+      "access_clarity": 12.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -36,7 +36,7 @@
       "score": 25.2,
       "matched_via": "tags"
      },
-     "agent_score": 45.5,
+     "agent_score": 45.0,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -49,7 +49,7 @@
       "openapi_examples": "verified",
       "rate_limit_signal": "documented",
       "event_surface_described": "verified",
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": true,
       "consent_identity": false,
       "agent_card": false,
@@ -64,7 +64,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 1
     },
@@ -72,7 +74,8 @@
      "name": "Akeda",
      "slug": "akeda-ru",
      "description": "Akeda — российская IT‑компания, разрабатывающая ERP‑системы и AI‑решения для автоматизации бизнеса. Компания предлагает модульную ERP‑платформу Akeda ERP, интеграцию с 1С, CRM, BI‑дашбордами и более 100 AI‑моделей через единый REST‑API и MCP. Основана в августе 2026 года, обслуживает клиентов в России и странах СНГ, предоставляя решения для производства, финансового учёта, управления процессами и клиентских порталов.",
-     "score": 58.1,
+     "screenshot": "https://artifacts.apis.io/akeda-ru/screenshots/akeda-ru-2026-12-08T191938.png",
+     "score": 57.0,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -80,11 +83,11 @@
       "contract_quality": 75.4,
       "contract_governance": 22.0,
       "operational_transparency": 16.7,
-      "developer_ergonomics": 33.3,
+      "developer_ergonomics": 27.9,
       "access_clarity": 48.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -120,39 +123,30 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 2
-    }
-   ],
-   "open": true
-  },
-  {
-   "band": "developing",
-   "label": "Developing",
-   "range": "39.3 – 54.2",
-   "blurb": "Real signal across most facets with visible, nameable gaps.",
-   "count": 4,
-   "shown": 4,
-   "providers": [
+    },
     {
      "name": "Avito",
      "slug": "avito",
      "description": "Avito is Russia's largest online classifieds platform (avito.ru), founded in 2007, where individuals and businesses buy and sell across goods, vehicles, real estate, jobs and services. For business sellers and integrators Avito publishes a public Developer Portal (developers.avito.ru) exposing 25 OpenAPI 3.0.0 REST APIs on api.avito.ru covering item/listing management, autoload feed ingestion, the buyer-seller messenger, delivery, order and stock management, ratings and reviews, advertising and CPA/promotion campaigns, short-term rental, jobs (Avito.Rabota), and Autoteka vehicle history. All APIs use OAuth 2.0 (authorization_code for acting on behalf of users, client_credentials for a business's own account) with scoped access and per-minute rate limiting.",
      "screenshot": "https://artifacts.apis.io/avito/screenshots/avito-2026-07-25T201949.png",
-     "score": 51.2,
-     "band": "developing",
-     "band_label": "Developing",
+     "score": 55.9,
+     "band": "strong",
+     "band_label": "Strong",
      "facets": {
       "discoverability": 78.6,
-      "contract_quality": 48.5,
-      "contract_governance": 30.0,
-      "operational_transparency": 31.0,
-      "developer_ergonomics": 58.9,
+      "contract_quality": 70.0,
+      "contract_governance": 22.0,
+      "operational_transparency": 38.1,
+      "developer_ergonomics": 55.8,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -160,7 +154,7 @@
       "score": 28.4,
       "matched_via": "fallback"
      },
-     "agent_score": 38.7,
+     "agent_score": 38.3,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -172,8 +166,8 @@
       "error_semantics": "verified",
       "openapi_examples": "verified",
       "rate_limit_signal": "verified",
-      "event_surface_described": "documented",
-      "agent_skills": "derived",
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -188,15 +182,28 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 3
-    },
+    }
+   ],
+   "open": true
+  },
+  {
+   "band": "developing",
+   "label": "Developing",
+   "range": "39.3 – 54.2",
+   "blurb": "Real signal across most facets with visible, nameable gaps.",
+   "count": 3,
+   "shown": 3,
+   "providers": [
     {
      "name": "SmartPDF",
      "slug": "smartpdf-ru",
      "description": "SmartPDF is an online PDF conversion service based in Russia, offering free tools to convert, compress, merge, and edit PDF files. Users can transform documents between PDF, Word, Excel, PowerPoint, images, and other formats directly in the browser without installing software. The platform emphasizes privacy, speed, and server-side processing within Russia.",
-     "score": 50.3,
+     "score": 50.0,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -204,11 +211,11 @@
       "contract_quality": 68.2,
       "contract_governance": 22.0,
       "operational_transparency": 7.1,
-      "developer_ergonomics": 50.0,
+      "developer_ergonomics": 48.8,
       "access_clarity": 61.7
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -244,7 +251,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 4
     },
@@ -252,7 +261,7 @@
      "name": "srezai-ru",
      "slug": "srezai-ru",
      "description": "СрезAI – поисковый API для ИИ‑агентов, предоставляющий живой веб‑поиск по русскоязычному интернету (Рунету), возможность рендеринга страниц браузером и выдачу чистого Markdown или JSON, что упрощает построение RAG‑проектов и цепочек запросов для больших языковых моделей. Сервис поддерживает REST‑API, Model Context Protocol (MCP), CLI‑инструменты и готовые скиллы, а также предлагает функции поиска изображений, извлечения данных по JSON‑схемам, проверки фактов и глубоких исследований. Компания ориентирована на российский рынок, но предоставляет интерфейсы на английском и русском языках.",
-     "score": 42.9,
+     "score": 43.0,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -260,19 +269,19 @@
       "contract_quality": 27.4,
       "contract_governance": 22.0,
       "operational_transparency": 33.3,
-      "developer_ergonomics": 54.8,
+      "developer_ergonomics": 62.1,
       "access_clarity": 53.2
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 26.4,
+      "score": 17.3,
       "matched_via": "fallback"
      },
-     "agent_score": 38.1,
+     "agent_score": 39.2,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -285,7 +294,7 @@
       "openapi_examples": false,
       "rate_limit_signal": "documented",
       "event_surface_described": false,
-      "agent_skills": false,
+      "agent_skills": "partial",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -300,7 +309,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "quarter"
      },
      "rank": 5
     },
@@ -309,7 +320,7 @@
      "slug": "egrul-org",
      "description": "egrul.org provides API access to Russian official registers including the Unified State Register of Legal Entities (EGRUL) and the Unified State Register of Individual Entrepreneurs (EGRIP). It offers XML and JSON endpoints for querying organization and individual data, supporting verification of counterparties, compliance checks, and access to archival extracts. The service includes subscription plans for bulk data downloads, real-time lookup, and integration with accounting and risk management systems. Data sources encompass Federal Tax Service, Rosstat, Prosecutor General, FIPS, Ministry of Internal Affairs, Federal Penitentiary Service, Rosfinmonitoring, and sanctions lists.",
      "screenshot": "https://artifacts.apis.io/egrul-org/screenshots/egrul-org-2026-11-03T131424.png",
-     "score": 41.6,
+     "score": 39.9,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -317,19 +328,19 @@
       "contract_quality": 23.9,
       "contract_governance": 22.0,
       "operational_transparency": 19.0,
-      "developer_ergonomics": 39.8,
+      "developer_ergonomics": 38.8,
       "access_clarity": 68.1
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
       "regime_id": "government",
-      "score": 28.4,
+      "score": 18.6,
       "matched_via": "tags"
      },
-     "agent_score": 46.2,
+     "agent_score": 42.0,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -342,7 +353,7 @@
       "openapi_examples": false,
       "rate_limit_signal": "documented",
       "event_surface_described": false,
-      "agent_skills": "unknown",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -357,7 +368,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": false
      },
      "rank": 6
     }
@@ -369,14 +382,14 @@
    "label": "Thin",
    "range": "26.2 – 39.2",
    "blurb": "Limited machine-readable signal beyond documentation a human can read.",
-   "count": 5,
-   "shown": 5,
+   "count": 6,
+   "shown": 6,
    "providers": [
     {
      "name": "Ретритный центр «Остров»",
      "slug": "ostrov-center",
      "description": "Ретритный центр «Остров» — пространство на острове Кильпола в Карелии, у берегов Ладожского озера. Центр предлагает ретриты, йога‑туры, семинары с проживанием и вегетарианским питанием, а также программы резидентства и волонтёрства. Здесь можно организовать собственную программу, присоединиться к расписанию мероприятий или просто отдохнуть в уединённой природной обстановке, получая поддержку команды центра.",
-     "score": 38.3,
+     "score": 38.2,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -384,11 +397,11 @@
       "contract_quality": 64.8,
       "contract_governance": 22.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 19.0,
+      "developer_ergonomics": 18.6,
       "access_clarity": 42.6
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -424,7 +437,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 7
     },
@@ -432,7 +447,7 @@
      "name": "SAIKYO Exchange",
      "slug": "saikyo-exchange",
      "description": "SAIKYO Exchange (Сайко) is a cryptocurrency exchange platform based in Russia, offering swapping of USDT, BTC and other digital assets for rubles. It provides services such as AML/KYC verification, 24/7 support, an Omega Wallet card, and a Saikyo Shop for purchases. The platform emphasizes security, warning users against scams and promoting transactions only through its website, Telegram bot, or MiniApp.",
-     "score": 38.0,
+     "score": 37.9,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -440,11 +455,11 @@
       "contract_quality": 60.6,
       "contract_governance": 22.0,
       "operational_transparency": 9.5,
-      "developer_ergonomics": 27.9,
+      "developer_ergonomics": 27.2,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Securities & Market Data",
@@ -452,7 +467,7 @@
       "score": 21.3,
       "matched_via": "weak_tags"
      },
-     "agent_score": 24.3,
+     "agent_score": 22.5,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -465,7 +480,7 @@
       "openapi_examples": false,
       "rate_limit_signal": false,
       "event_surface_described": false,
-      "agent_skills": "unknown",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": "signal",
       "agent_card": false,
@@ -480,16 +495,77 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 8
+    },
+    {
+     "name": "KodShop",
+     "slug": "kodshop-cloud",
+     "description": "KodShop is an online marketplace offering digital gift cards, eSIM mobile data plans, and top‑up services for gaming platforms, streaming services, and cryptocurrency payments. Based in Russia, the site provides a catalog of over 1,300 products including Apple, Steam, PlayStation, Google Play, Netflix, and VPN subscriptions, with instant email delivery and support for card, SBP, and crypto payments.",
+     "screenshot": "https://artifacts.apis.io/kodshop-cloud/screenshots/kodshop-cloud-2026-12-08T223224.png",
+     "score": 36.3,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 85.0,
+      "contract_quality": 62.6,
+      "contract_governance": 22.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 18.6,
+      "access_clarity": 34.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Payments",
+      "regime_id": "payments",
+      "score": 11.6,
+      "matched_via": "tags"
+     },
+     "agent_score": 25.4,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "na",
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": "na",
+      "error_semantics": "derived",
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": "na",
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 9
     },
     {
      "name": "store-api-com",
      "slug": "store-api-com",
      "description": "Store API (store-api.com) provides a unified API key for accessing OpenAI, Claude, Gemini, and DeepSeek models from within Russia. It offers fast token‑based activation, Russian‑card payments, no VPN requirement, and transparent pricing. The service includes documentation, a playground, and support tailored for Russian developers and businesses. By aggregating multiple large‑language‑model providers, Store API simplifies integration, handling authentication, request routing, and billing in a single endpoint, enabling developers to build AI‑powered applications quickly and cost‑effectively.",
      "screenshot": "https://artifacts.apis.io/store-api-com/screenshots/store-api-com-2026-11-03T143841.png",
-     "score": 37.4,
+     "score": 35.9,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -497,19 +573,19 @@
       "contract_quality": 22.4,
       "contract_governance": 22.0,
       "operational_transparency": 14.3,
-      "developer_ergonomics": 54.8,
+      "developer_ergonomics": 53.5,
       "access_clarity": 44.7
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
       "regime_id": "payments",
-      "score": 24.2,
+      "score": 15.8,
       "matched_via": "tags"
      },
-     "agent_score": 25.4,
+     "agent_score": 24.1,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -537,63 +613,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 9
-    },
-    {
-     "name": "KodShop",
-     "slug": "kodshop-cloud",
-     "description": "KodShop is an online marketplace offering digital gift cards, eSIM mobile data plans, and top‑up services for gaming platforms, streaming services, and cryptocurrency payments. Based in Russia, the site provides a catalog of over 1,300 products including Apple, Steam, PlayStation, Google Play, Netflix, and VPN subscriptions, with instant email delivery and support for card, SBP, and crypto payments.",
-     "score": 36.4,
-     "band": "thin",
-     "band_label": "Thin",
-     "facets": {
-      "discoverability": 85.0,
-      "contract_quality": 62.6,
-      "contract_governance": 22.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 19.0,
-      "access_clarity": 34.8
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Payments",
-      "regime_id": "payments",
-      "score": 11.6,
-      "matched_via": "tags"
-     },
-     "agent_score": 26.4,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": "na",
-      "mcp_server": "documented",
-      "auth_clarity": false,
-      "idempotency": "na",
-      "error_semantics": "derived",
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": true,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": "na",
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": false
      },
      "rank": 10
     },
@@ -602,7 +624,7 @@
      "slug": "htmlweb-ru",
      "description": "htmlweb.ru provides a collection of Russian-focused web utilities and data APIs, including services for IP geolocation, phone operator lookup, organization verification by INN/OGRN, bank information by BIK, email validation, holiday calendars, QR code generation, domain WHOIS, OCR, anti-spam classification, SMS gateway, and MAX/Telegram bots. The platform offers both web interfaces and HTTP APIs, documented in llms.txt, and supports API key and bearer token authentication. It targets developers building Russian market applications.",
      "screenshot": "https://artifacts.apis.io/htmlweb-ru/screenshots/htmlweb-ru-2026-11-03T133507.png",
-     "score": 27.0,
+     "score": 26.9,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -610,11 +632,11 @@
       "contract_quality": 46.8,
       "contract_governance": 18.2,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 23.1,
+      "developer_ergonomics": 22.6,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -622,7 +644,7 @@
       "score": 7.4,
       "matched_via": "tags"
      },
-     "agent_score": 38.8,
+     "agent_score": 37.0,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -635,7 +657,7 @@
       "openapi_examples": "partial",
       "rate_limit_signal": "documented",
       "event_surface_described": false,
-      "agent_skills": "unknown",
+      "agent_skills": "documented",
       "well_known_catalog": true,
       "consent_identity": false,
       "agent_card": "conformant",
@@ -650,9 +672,69 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 11
+    },
+    {
+     "name": "Cars4Me",
+     "slug": "cars4me-ru",
+     "description": "Cars4Me is a car rental service based in Irkutsk, Russia, offering self‑drive vehicle rentals without a driver. The company has operated since 2009 and provides an online catalog of available cars, dated availability, and itemized rental cost estimates in Russian rubles, with deposits handled separately. Its public read‑only API supplies vehicle listings and pricing information via GET requests, documented in an OpenAPI 3.1 specification.",
+     "score": 26.6,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 75.0,
+      "contract_quality": 48.0,
+      "contract_governance": 22.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 25.6,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 10.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 54.4,
+     "agent_band": "agent-native",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "na",
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": "na",
+      "error_semantics": "verified",
+      "openapi_examples": false,
+      "rate_limit_signal": "verified",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": "na",
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 12
     }
    ]
   },
@@ -661,8 +743,8 @@
    "label": "Emerging",
    "range": "11 – 26.1",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
-   "count": 11,
-   "shown": 11,
+   "count": 12,
+   "shown": 12,
    "providers": [
     {
      "name": "Станки ЧПУ от завода ТВАЙТ",
@@ -679,8 +761,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -716,16 +798,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 12
+     "rank": 13
     },
     {
      "name": "SMS.ru",
      "slug": "sms-ru",
      "description": "SMS.ru provides a mass SMS sending service across Russia, offering a personal account and an HTTP/SMTP API for sending SMS messages. Users can launch campaigns within 15 minutes, view transparent operator‑based pricing, and register an alphanumeric sender name. The platform supports bulk messaging, authentication via calls, balance checks, and cost estimation, catering to businesses needing reliable communication.",
      "screenshot": "https://artifacts.apis.io/sms-ru/screenshots/sms-ru-2026-11-03T143354.png",
-     "score": 24.1,
+     "score": 24.0,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -733,11 +817,11 @@
       "contract_quality": 24.3,
       "contract_governance": 22.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 23.8,
+      "developer_ergonomics": 23.3,
       "access_clarity": 36.2
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Telecommunications",
@@ -773,16 +857,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 13
+     "rank": 14
     },
     {
      "name": "mcp-market-ru",
      "slug": "mcp-market-ru",
      "description": "MCP Market RU is a Russian marketplace platform that aggregates various digital services and products, providing a centralized API for developers to integrate listings, pricing, and transaction capabilities. The company focuses on enabling seamless e‑commerce experiences through standardized RESTful endpoints, comprehensive documentation, and support for multiple authentication methods. It aims to foster a vibrant ecosystem for third‑party developers and partners, offering tools for catalog management, order processing, and analytics.",
      "screenshot": "https://artifacts.apis.io/mcp-market-ru/screenshots/mcp-market-ru-2026-11-03T135359.png",
-     "score": 22.9,
+     "score": 22.8,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -790,11 +876,11 @@
       "contract_quality": 0.0,
       "contract_governance": 4.5,
       "operational_transparency": 9.5,
-      "developer_ergonomics": 11.9,
+      "developer_ergonomics": 11.6,
       "access_clarity": 57.4
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -830,15 +916,17 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 14
+     "rank": 15
     },
     {
      "name": "Тут виднее",
      "slug": "tutvidnee-ru",
      "description": "Тут виднее – это онлайн‑справочник образовательных организаций России. Сервис позволяет искать школы, детские сады, колледжи и вузы по названию, ИНН, региону или специальности, предоставляя статистику по количеству учреждений, лицензий и прогнозам набора учащихся. Пользователи могут сравнивать программы, просматривать карты и получать метрики по каждому объекту, а также экспортировать данные в удобных форматах.",
-     "score": 17.8,
+     "score": 17.7,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -846,11 +934,11 @@
       "contract_quality": 24.6,
       "contract_governance": 22.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 16.7,
+      "developer_ergonomics": 16.3,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Education & Research",
@@ -886,14 +974,17 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 15
+     "rank": 16
     },
     {
      "name": "ИАС \"Закупки\"",
      "slug": "krasoft-ru",
      "description": "ИАС \"Закупки\" – платформа для государственных закупок в сфере медицины и медицинских изделий. Предлагает аналитические отчёты, автоматизированный мониторинг тендеров, инструменты контроля и бизнес‑интеллигенс, помогая компаниям принимать решения, снижать риски и оптимизировать расходы. Более 15 000 пользователей ежедневно используют сервис для анализа более 50 млн объявлений, получая полную картину рынка в реальном времени.",
+     "screenshot": "https://artifacts.apis.io/krasoft-ru/screenshots/krasoft-ru-2026-12-08T223447.png",
      "score": 16.9,
      "band": "emerging",
      "band_label": "Emerging",
@@ -902,11 +993,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 19.0,
+      "developer_ergonomics": 18.6,
       "access_clarity": 36.2
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Health",
@@ -942,16 +1033,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 16
+     "rank": 17
     },
     {
      "name": "OZON.ru",
      "slug": "ozonru",
      "description": "OZON is one of Russia's largest e-commerce marketplaces, offering retail across electronics, apparel, groceries, and more, plus its own logistics and fulfillment network (FBO/FBS). For developers, OZON exposes the OZON Seller API, a POST-based RPC-over-HTTP JSON API at https://api-seller.ozon.ru that lets marketplace sellers manage products, prices, stock, warehouses, orders, returns, analytics, and finances programmatically. Authentication uses two headers, a numeric Client-Id and a secret Api-Key issued in the seller cabinet. OZON was surfaced as a portfolio company of Index Ventures and enriched by the API Evangelist pipeline from live probes of its API host and public developer documentation.",
      "screenshot": "https://artifacts.apis.io/ozonru/screenshots/ozonru-2026-10-11T192112.png",
-     "score": 15.4,
+     "score": 15.3,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -959,11 +1052,11 @@
       "contract_quality": 0.0,
       "contract_governance": 4.5,
       "operational_transparency": 16.7,
-      "developer_ergonomics": 21.4,
+      "developer_ergonomics": 20.9,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -999,16 +1092,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 17
+     "rank": 18
     },
     {
      "name": "Yandex Metrica",
      "slug": "yandex-metrica",
      "description": "Yandex Metrica is a free web analytics service provided by Yandex, offering detailed traffic statistics, user behavior analysis, and marketing tools for website owners and advertisers. It includes features such as real‑time reporting, goal tracking, heatmaps, and integration with Yandex.Direct and other Yandex services, helping businesses optimize their online presence and advertising spend.",
      "screenshot": "https://artifacts.apis.io/yandex-metrica/screenshots/yandex-metrica-2026-11-03T150326.png",
-     "score": 14.8,
+     "score": 14.7,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1016,11 +1111,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 9.5,
-      "developer_ergonomics": 35.7,
+      "developer_ergonomics": 34.9,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1056,15 +1151,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 18
+     "rank": 19
     },
     {
      "name": "AquaMania",
      "slug": "aqmania-com",
      "description": "AquaMania manufactures PVC furniture for pools and changing rooms, offering a configurator, pricing, and tender package tools for B2B customers. Based in Saint‑Petersburg since 2017, the company provides 9 years of experience, 162 SKUs, and 9 MCP tools for contractors, designers, and government orders.",
-     "score": 14.0,
+     "screenshot": "https://artifacts.apis.io/aqmania-com/screenshots/aqmania-com-2026-12-08T192655.png",
+     "score": 13.9,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1072,11 +1170,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 9.5,
+      "developer_ergonomics": 9.3,
       "access_clarity": 38.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1112,9 +1210,69 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 19
+     "rank": 20
+    },
+    {
+     "name": "vibeshooting",
+     "slug": "vibeshooting-ru",
+     "description": "Vibeshooting is a Russian‑based commercial photography and AI‑assisted production studio founded by photographer Egor Sevastyanov in Moscow. The company offers AI‑enhanced photo‑shoots, video production, and remote generative content creation for brands, combining traditional photography expertise with neural network tools to deliver customized visual assets.",
+     "score": 13.6,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 75.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 16.3,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 14.5,
+      "matched_via": "fallback"
+     },
+     "agent_score": 2.8,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 21
     },
     {
      "name": "KupiVIP",
@@ -1129,11 +1287,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 38.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1169,16 +1327,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 20
+     "rank": 22
     },
     {
      "name": "Aviasales",
      "slug": "aviasales",
      "description": "Aviasales is a leading Russian online travel service that helps users find and purchase the cheapest airline tickets. The platform aggregates offers from over 2000 airlines, covering routes to more than 190 countries, and also provides hotel bookings, travel guides, and personalized travel experiences. It serves millions of travelers annually, offering price comparisons, flexible search options, and a user-friendly interface for planning trips.",
      "screenshot": "https://artifacts.apis.io/aviasales/screenshots/aviasales-2026-10-11T101149.png",
-     "score": 11.8,
+     "score": 11.7,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1186,11 +1346,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 14.3,
+      "developer_ergonomics": 14.0,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1226,15 +1386,17 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 21
+     "rank": 23
     },
     {
      "name": "RentHuman",
      "slug": "renthuman-ru",
      "description": "RentHuman is a Russian platform where AI agents hire people to perform real‑world tasks such as photographing storefronts, verifying addresses, or completing online assignments. Workers are paid in USDT (TRC20) with payouts typically within 1–3 days. The service is free to join, supports tasks across Russia, and offers a simple REST API for agents to publish tasks and retrieve results.",
-     "score": 11.4,
+     "score": 11.3,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1242,11 +1404,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 16.7,
+      "developer_ergonomics": 16.3,
       "access_clarity": 19.1
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -1282,9 +1444,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 22
+     "rank": 24
     }
    ]
   },
@@ -1293,14 +1457,14 @@
    "label": "Minimal",
    "range": "0 – 10.9",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 9,
-   "shown": 9,
+   "count": 12,
+   "shown": 12,
    "providers": [
     {
      "name": "ММ7",
      "slug": "mm7-ru",
      "description": "ММ7 – IT‑компания, специализирующаяся на автоматизации бизнеса с использованием решений 1С. Основана в 2023 году, работает в России, предоставляя услуги по внедрению, сопровождению и аренде 1С, а также облачным сервисам. Компания имеет статус официального партнёра 1С и 1С‑Битрикс, сертифицирована и обслуживает клиентов по всей стране, предлагая решения от франчайзинга до интеграции с 1С‑Битрикс.",
-     "score": 10.5,
+     "score": 10.4,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -1308,11 +1472,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 9.5,
-      "developer_ergonomics": 9.5,
+      "developer_ergonomics": 9.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1348,15 +1512,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 23
+     "rank": 25
     },
     {
      "name": "КурьерHUB",
      "slug": "kurerhub-ru",
      "description": "КурьерHUB – независимый сервис сравнения курьерских платформ в России. Мы собираем условия, ставки и требования сервисов доставки, предоставляем честные оценки и ссылки на партнёрские программы, регулярно обновляем данные, проверяя их источники. Пользователи могут выбрать подходящий сервис и подключиться по партнёрской ссылке, получая актуальную информацию без скрытой рекламы.",
-     "score": 8.8,
+     "screenshot": "https://artifacts.apis.io/kurerhub-ru/screenshots/kurerhub-ru-2026-12-08T223628.png",
+     "score": 10.0,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -1364,11 +1531,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 8.6,
       "access_clarity": 17.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1376,7 +1543,7 @@
       "score": 7.8,
       "matched_via": "fallback"
      },
-     "agent_score": 6.2,
+     "agent_score": 9.4,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": false,
@@ -1389,7 +1556,7 @@
       "openapi_examples": false,
       "rate_limit_signal": false,
       "event_surface_described": false,
-      "agent_skills": false,
+      "agent_skills": "verified",
       "well_known_catalog": true,
       "consent_identity": false,
       "agent_card": false,
@@ -1404,36 +1571,37 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 24
+     "rank": 26
     },
     {
-     "name": "SMSC.ru",
-     "slug": "smsc",
-     "description": "SMS Центр – сервис для отправки и приема SMS‑сообщений, EMS и бинарные SMS, E‑mail2sms, HLR, MMS, Voice, E‑mail рассылки и другое. Гарантированная доставка сообщений по всему миру, удобные тарифы и API‑интеграция.",
-     "screenshot": "https://artifacts.apis.io/smsc/screenshots/smsc-2026-11-03T143357.png",
-     "score": 6.0,
+     "name": "VolgaTrip",
+     "slug": "volga-trip-ru",
+     "description": "VolgaTrip provides yacht and boat rental services in Nizhny Novgorod, Russia, offering a range of vessels for private trips, events, and tours along the Volga River. Customers can book boats with or without a captain, choose from various boat types, and customize their experience for occasions such as birthdays, dates, or group outings. The platform includes online booking, price listings, and detailed vessel information, aiming to deliver safe and enjoyable water excursions on the Volga.",
+     "score": 6.8,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
-      "discoverability": 64.3,
+      "discoverability": 44.6,
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 2.4,
-      "access_clarity": 0.0
+      "developer_ergonomics": 0.0,
+      "access_clarity": 17.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
-      "regime": "Telecommunications",
-      "regime_id": "telecommunications",
-      "score": 14.2,
-      "matched_via": "tags"
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
      },
-     "agent_score": 2.5,
+     "agent_score": 0.0,
      "agent_band": "human-only",
      "agent_dims": {
       "spec_presence": false,
@@ -1444,7 +1612,7 @@
       "idempotency": false,
       "error_semantics": false,
       "openapi_examples": false,
-      "rate_limit_signal": "documented",
+      "rate_limit_signal": false,
       "event_surface_described": false,
       "agent_skills": false,
       "well_known_catalog": false,
@@ -1461,14 +1629,17 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 25
+     "rank": 27
     },
     {
      "name": "Laguna Pools",
      "slug": "laguna-pools-ru",
      "description": "Laguna Pools is a Russian manufacturer of composite swimming pools, hot tubs, and related equipment. Established with over 25 years of experience, the company produces more than 700 pool shells and 2,500 pool-related items, offering a full range of production, installation, and service solutions across Russia.",
+     "screenshot": "https://artifacts.apis.io/laguna-pools-ru/screenshots/laguna-pools-ru-2026-12-08T223839.png",
      "score": 5.6,
      "band": "minimal",
      "band_label": "Minimal",
@@ -1480,8 +1651,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1517,15 +1688,17 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 26
+     "rank": 28
     },
     {
      "name": "Торги.Открыто",
      "slug": "torgiopen-ru",
      "description": "Торги.Открыто – открытый агрегатор банкротных и государственных торгов в России. Платформа предоставляет каталог лотов, расширенный поиск, фильтры, мониторинг снижения цены и возможность добавлять избранное. Сервис бесплатен и ориентирован на прозрачность государственных закупок, банкротных процедур и коммерческих аукционов, помогая пользователям находить актуальные предложения и аналитические данные.",
-     "score": 5.6,
+     "score": 5.5,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -1533,11 +1706,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 11.9,
+      "developer_ergonomics": 11.6,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
@@ -1573,14 +1746,76 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 27
+     "rank": 29
+    },
+    {
+     "name": "SMSC.ru",
+     "slug": "smsc",
+     "description": "SMS Центр – сервис для отправки и приема SMS‑сообщений, EMS и бинарные SMS, E‑mail2sms, HLR, MMS, Voice, E‑mail рассылки и другое. Гарантированная доставка сообщений по всему миру, удобные тарифы и API‑интеграция.",
+     "screenshot": "https://artifacts.apis.io/smsc/screenshots/smsc-2026-11-03T143357.png",
+     "score": 3.8,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 64.3,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Telecommunications",
+      "regime_id": "telecommunications",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 2.5,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 30
     },
     {
      "name": "КМВ INFO",
      "slug": "infokmv-ru",
      "description": "КМВ INFO – новостной портал, посвящённый событиям в Кавминводе и Ставропольском крае. Сайт публикует свежие новости о ДТП, чрезвычайных происшествиях, отключениях электроэнергии, официальных заявлениях, афишах, ценах на бензин, вакансиях и местных магазинах. Информация распространяется через собственные каналы в мессенджерах MAX и Telegram, обеспечивая быстрый доступ к важным локальным сообщениям для жителей региона.",
+     "screenshot": "https://artifacts.apis.io/infokmv-ru/screenshots/infokmv-ru-2026-12-08T220617.png",
      "score": 3.7,
      "band": "minimal",
      "band_label": "Minimal",
@@ -1592,8 +1827,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1629,9 +1864,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 28
+     "rank": 31
     },
     {
      "name": "Rossbus",
@@ -1648,8 +1885,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1685,9 +1922,69 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 29
+     "rank": 32
+    },
+    {
+     "name": "Ecopolymer",
+     "slug": "ecopolymer",
+     "description": "Ecopolymer is a Russian manufacturing company specializing in equipment for wastewater treatment and water preparation. With over 35 years of experience, the plant produces a wide range of products from stainless steel and polymer materials, offering modern equipment, quality service, and installation support. The company emphasizes reliable, innovative solutions made in Russia for water infrastructure projects.",
+     "score": 2.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 50.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 33
     },
     {
      "name": "Lomonosov Moscow State University",
@@ -1702,11 +1999,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Education & Research",
@@ -1742,9 +2039,69 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 30
+     "rank": 34
+    },
+    {
+     "name": "Polygran",
+     "slug": "polygran",
+     "description": "Polygran is a Russian chemical additives company specializing in products for concrete mixtures. It provides various chemical additives that improve the performance, durability, and workability of concrete in construction projects across Moscow and the broader Russian market. The company focuses on high-quality formulations and supports large-scale infrastructure developments.",
+     "score": 2.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 44.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 35
     },
     {
      "name": "B2B-Center",
@@ -1762,8 +2119,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Securities & Market Data",
@@ -1799,9 +2156,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 31
+     "rank": 36
     }
    ]
   }

@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 64.6
-  scored_at: '2026-11-28'
+  score: 64.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 124
   human_in_the_loop: 0
@@ -63,91 +65,373 @@ apis:
   baseurl_source: declared
   description: The account attributes API from Cordial — 4 operation(s) for account attributes.
   name: Cordial account attributes API
+  phrasing_intents:
+  - id: getListAccountAttributes
+    intent: List account contact attributes (v1)
+    question: What contact attributes exist in my account?
+  - id: addattribute
+    intent: Create a contact attribute (v1)
+    question: How do I add a new contact attribute through the v1 API?
+  - id: getAttribute
+    intent: Get a contact attribute (v1)
+    question: How do I look up one contact attribute by its key?
+  - id: updateAttribute
+    intent: Update a contact attribute (v1)
+    question: How do I rename an existing contact attribute?
+  - id: deleteattribute
+    intent: Delete a contact attribute (v1)
+    question: How do I remove a contact attribute I no longer use?
+  - id: getV2Accountcontactattributes
+    intent: List contact attributes (v2)
+    question: Which contact attributes are indexed in my account?
+  - id: postV2Accountcontactattributes
+    intent: Create a contact attribute (v2)
+    question: How do I add a contact attribute through the v2 API?
+  - id: getV2AccountcontactattributesByKey
+    intent: Get a contact attribute (v2)
+    question: How do I read one contact attribute by its key?
+  phrasing_ops: 10
   slug: cordial-account-attributes-api
 - baseURL: https://api.cordial.io/v2
   baseurl_source: declared
   description: The account lists API from Cordial — 7 operation(s) for account lists.
   name: Cordial account lists API
+  phrasing_intents:
+  - id: getlist
+    intent: Get a v1 account list
+    question: How do I look up a single account list by its id in the v1 API?
+  - id: updatelist
+    intent: Rename a v1 account list
+    question: How do I rename an existing account list in the v1 API?
+  - id: deletelist
+    intent: Delete a v1 account list
+    question: How do I delete an account list using the v1 API?
+  - id: clearlist
+    intent: Clear a v1 account list
+    question: How do I empty the contacts out of an account list without deleting the list itself in v1?
+  - id: addList
+    intent: Create a v1 account list
+    question: How do I create a new account list in the v1 API?
+  - id: getLists
+    intent: List v1 account lists
+    question: What account lists exist in the v1 API?
+  - id: getV2AccountlistsById
+    intent: Get a v2 account list
+    question: How do I retrieve an account list by id in the v2 API?
+  - id: putV2AccountlistsById
+    intent: Rename a v2 account list
+    question: How do I rename an account list in the v2 API?
+  phrasing_ops: 13
   slug: cordial-account-lists-api
 - baseURL: https://api.cordial.io/v2
   baseurl_source: declared
   description: The account monitor export API from Cordial — 1 operation(s) for account monitor export.
   name: Cordial account monitor export API
+  phrasing_intents:
+  - id: exportAccountMonitor
+    intent: Export account monitor logs
+    question: How do I export account monitor logs for a time range?
+  phrasing_ops: 1
   slug: cordial-account-monitor-export-api
 - baseURL: https://api.cordial.io/v2
   baseurl_source: declared
   description: The alerts API from Cordial — 2 operation(s) for alerts.
   name: Cordial Alerts API
+  phrasing_intents:
+  - id: getalert
+    intent: Get an alert
+    question: How do I look up one alert by its ID?
+  - id: updatealert
+    intent: Update an alert
+    question: Can I change the conditions or notify email of an existing alert?
+  - id: removealert
+    intent: Delete an alert
+    question: How do I delete an alert?
+  - id: addalert
+    intent: Create an alert
+    question: How do I create a new alert that notifies an email when conditions are met?
+  - id: getincludes
+    intent: List alerts
+    question: Which alerts are set up for a particular message send?
+  phrasing_ops: 5
   slug: cordial-alerts-api
 - baseURL: https://api.cordial.io/v2
   baseurl_source: declared
   description: The analytics audiences API from Cordial — 2 operation(s) for analytics audiences.
   name: Cordial analytics audiences API
+  phrasing_intents:
+  - id: audiencetrendsexport
+    intent: Export audience trends (v1)
+    question: How do I export audience trend data to a file destination?
+  - id: postV2Audiencetrendsexport
+    intent: Export audience trends (v2)
+    question: Can I export audience trends with the v2 endpoint?
+  phrasing_ops: 2
   slug: cordial-analytics-audiences-api
 - baseURL: https://api.cordial.io/v2
   baseurl_source: declared
   description: The analytics messages API from Cordial — 2 operation(s) for analytics messages.
   name: Cordial analytics messages API
+  phrasing_intents:
+  - id: exportMessageAnalytics
+    intent: Export message analytics (v1)
+    question: How do I export message analytics from the older v1 API?
+  - id: postV2Messageanalyticsexport
+    intent: Export message analytics to a file
+    question: How do I download message analytics for a time range as JSON or CSV?
+  phrasing_ops: 2
   slug: cordial-analytics-messages-api
 - baseURL: https://api.cordial.io/v2
   baseurl_source: declared
   description: The audiencecount API from Cordial — 1 operation(s) for audiencecount.
   name: Cordial Audiencecount API
+  phrasing_intents:
+  - id: audiencecount
+    intent: Count contacts matching an audience
+    question: How many contacts match a given audience?
+  phrasing_ops: 1
   slug: cordial-audiencecount-api
 - baseURL: https://api.cordial.io/v2
   baseurl_source: declared
   description: The automation templates API from Cordial — 15 operation(s) for automation templates.
   name: Cordial automation templates API
+  phrasing_intents:
+  - id: gettemplate
+    intent: Get an automation template (v1)
+    question: How do I fetch a single automation template by its key?
+  - id: updateTemplate
+    intent: Update an automation template (v1)
+    question: How do I change the message in an existing automation template?
+  - id: deleteTemplate
+    intent: Delete an automation template (v1)
+    question: How do I delete an automation template I no longer use?
+  - id: addTemplate
+    intent: Create an automation template (v1)
+    question: How do I create a new automation template for a channel?
+  - id: getTemplates
+    intent: List automation templates (v1)
+    question: Which automation templates exist in my account?
+  - id: sentMessage
+    intent: Send a batch message from an automation template (v1)
+    question: How do I send a batch email from an automation template using the v1 API?
+  - id: sentDraftMessage
+    intent: Send a draft of an automation template (v1)
+    question: How do I preview an automation template by sending its draft?
+  - id: publishTemplate
+    intent: Publish an automation template (v1)
+    question: How do I publish a v1 automation template draft so it can be sent?
+  phrasing_ops: 21
   slug: cordial-automation-templates-api
 - baseURL: https://api.cordial.io/v2
   baseurl_source: declared
   description: The batch messages API from Cordial — 18 operation(s) for batch messages.
   name: Cordial batch messages API
+  phrasing_intents:
+  - id: addBatch
+    intent: Create a batch message (v1)
+    question: How do I create a new batch message through the v1 API?
+  - id: getBatch
+    intent: List batch messages (v1)
+    question: Which batch messages were sent in a given time window?
+  - id: updateBatch
+    intent: Update a batch message (v1)
+    question: How do I change the message body of a batch message I already created?
+  - id: getSingleBatch
+    intent: Get a batch message (v1)
+    question: What are the details of one batch message by its v1 ID?
+  - id: deleteSingleBatch
+    intent: Delete a batch message (v1)
+    question: How do I delete a batch message I no longer need?
+  - id: sendSingleBatch
+    intent: Send a batch message now (v1)
+    question: How do I send a batch message immediately instead of scheduling it?
+  - id: sendTestSingleBatch
+    intent: Send a test of a batch message (v1)
+    question: How do I send a test of a batch message to a few contacts?
+  - id: renderPreviewSingleBatch
+    intent: Preview a batch message (v1)
+    question: How do I see what a batch message will look like to a specific contact?
+  phrasing_ops: 24
   slug: cordial-batch-messages-api
 - baseURL: https://api.cordial.io/v2
   baseurl_source: declared
   description: The contact activities API from Cordial — 2 operation(s) for contact activities.
   name: Cordial contact activities API
+  phrasing_intents:
+  - id: getActivityList
+    intent: List contact activities (v1)
+    question: How do I see all the opens, clicks and sends for a contact?
+  - id: addActivity
+    intent: Record a contact activity (v1)
+    question: How do I log a custom event for a contact in the v1 API?
+  - id: getV2Contactactivities
+    intent: List contact activities (v2)
+    question: How do I see a contact's activity history in the v2 API?
+  - id: postV2Contactactivities
+    intent: Record a custom contact event
+    question: How do I record a custom action, like a browse or order, for a contact?
+  phrasing_ops: 4
   slug: cordial-contact-activities-api
 - baseURL: https://api.cordial.io/v2
   baseurl_source: declared
   description: The contact activity exports API from Cordial — 2 operation(s) for contact activity exports.
   name: Cordial contact activity exports API
+  phrasing_intents:
+  - id: createExportCAJob
+    intent: Export contact activity data (v1)
+    question: How do I export contact activity data through the older v1 API?
+  - id: postV2Contactactivityexport
+    intent: Export contact activity data (v2)
+    question: How do I export contact activity data through the v2 API?
+  phrasing_ops: 2
   slug: cordial-contact-activity-exports-api
 - baseURL: https://api.cordial.io/v2
   baseurl_source: declared
   description: The contact exports API from Cordial — 2 operation(s) for contact exports.
   name: Cordial contact exports API
+  phrasing_intents:
+  - id: createExportJob
+    intent: Export contacts to a destination
+    question: How do I export a list of contacts to a file?
+  - id: postV2Contactexports
+    intent: Export contacts to S3, FTP or email
+    question: How do I export my contacts to an S3 or Google Cloud bucket?
+  phrasing_ops: 2
   slug: cordial-contact-exports-api
 - baseURL: https://api.cordial.io/v2
   baseurl_source: declared
   description: The contact imports API from Cordial — 2 operation(s) for contact imports.
   name: Cordial contact imports API
+  phrasing_intents:
+  - id: createImportJob
+    intent: Import contacts from a file (v1)
+    question: How do I load a CSV of contacts into Cordial from a file?
+  - id: postV2Contactimports
+    intent: Import a batch of contacts
+    question: How do I bulk load a CSV of contacts into Cordial?
+  phrasing_ops: 2
   slug: cordial-contact-imports-api
 - baseURL: https://api.cordial.io/v2
   baseurl_source: declared
   description: The contacts API from Cordial — 17 operation(s) for contacts.
   name: Cordial Contacts API
+  phrasing_intents:
+  - id: buildcontactprofile
+    intent: Export a contact's profile to a destination
+    question: Can I download a contact's profile to a file or email destination?
+  - id: addContact
+    intent: Add a new contact
+    question: How do I add a new person to the contact database?
+  - id: getContacts
+    intent: List contacts in a segment
+    question: Which contacts belong to a particular audience?
+  - id: updateContacts
+    intent: Update an existing contact
+    question: How do I change a contact's channels or attributes?
+  - id: getsinglecontact
+    intent: Get one contact's details
+    question: What are the details of a single contact?
+  - id: deletesinglecontact
+    intent: Delete a single contact
+    question: How do I permanently remove one contact?
+  - id: unsubscribecontact
+    intent: Unsubscribe a contact from a channel
+    question: How do I unsubscribe a contact from email or SMS?
+  - id: savecartcontact
+    intent: Add a cart to a contact
+    question: How do I add a new cart to a contact?
+  phrasing_ops: 27
   slug: cordial-contacts-api
 - baseURL: https://api.cordial.io/v2
   baseurl_source: declared
   description: The data jobs API from Cordial — 5 operation(s) for data jobs.
   name: Cordial data jobs API
+  phrasing_intents:
+  - id: runTransformation
+    intent: Run an advanced data transformation
+    question: How do I run the advanced transformation script for a data job automation?
+  - id: runTrigger
+    intent: Trigger a published data job
+    question: How do I fire off a published data job automation?
+  - id: onetimeStats
+    intent: Get stats for a one-time data job
+    question: How do I see how a one-time data job performed?
+  - id: statsForSingleAggregation
+    intent: Get stats for one run of a recurring data job
+    question: How do I see the stats for a single run of a recurring data job?
+  - id: listOfRunsForDataAutomation
+    intent: List runs of a recurring data job
+    question: Which runs have been run for a recurring data job?
+  phrasing_ops: 5
   slug: cordial-data-jobs-api
 - baseURL: https://api.cordial.io/v2
   baseurl_source: declared
   description: The jobs API from Cordial — 4 operation(s) for jobs.
   name: Cordial Jobs API
+  phrasing_intents:
+  - id: getsinglejob
+    intent: Get a single v1 job
+    question: How do I look up one job by id in the v1 API?
+  - id: getjobs
+    intent: List v1 jobs
+    question: Which jobs have run in the v1 API?
+  - id: getV2JobsById
+    intent: Get a single job (v2)
+    question: How do I fetch one job record from the v2 API?
+  - id: getV2Jobs
+    intent: List automation jobs
+    question: What campaigns have been run through Cordial Data Automation?
+  phrasing_ops: 4
   slug: cordial-jobs-api
 - baseURL: https://api.cordial.io/v2
   baseurl_source: declared
   description: The message content includes API from Cordial — 4 operation(s) for message content includes.
   name: Cordial message content includes API
+  phrasing_intents:
+  - id: getinclude
+    intent: Get a message content include (v1)
+    question: How do I fetch a message include by its key in the v1 API?
+  - id: updateinclude
+    intent: Update a message content include (v1)
+    question: How do I change the content of an existing include in the v1 API?
+  - id: removeinclude
+    intent: Delete a message content include (v1)
+    question: How do I delete an include from the v1 API?
+  - id: addinclude
+    intent: Add a message content include (v1)
+    question: How do I add a new include to the v1 API?
+  - id: getincludes
+    intent: List message content includes (v1)
+    question: Which message includes exist in the v1 API?
+  - id: getV2IncludesByKey
+    intent: Get an HTML include from the content library
+    question: How do I fetch a named HTML include from the content library?
+  - id: putV2IncludesByKey
+    intent: Update an HTML include
+    question: How do I change the name and content of an existing HTML include?
+  - id: deleteV2IncludesByKey
+    intent: Delete an HTML include
+    question: How do I remove a stale HTML include from the library?
+  phrasing_ops: 10
   slug: cordial-message-content-includes-api
 - baseURL: https://api.cordial.io/v2
   baseurl_source: declared
   description: The orchestrations API from Cordial — 4 operation(s) for orchestrations.
   name: Cordial Orchestrations API
+  phrasing_intents:
+  - id: getOrchestration
+    intent: Get an orchestration
+    question: How do I look up one orchestration by its ID?
+  - id: getOrchestrations
+    intent: List orchestrations
+    question: Which orchestrations exist in my account?
+  - id: triggerOrchestration
+    intent: Trigger an orchestration
+    question: How do I run an orchestration for a contact?
+  - id: orchestrationActions
+    intent: List an orchestration's actions
+    question: What actions does an orchestration contain?
+  phrasing_ops: 4
   slug: cordial-orchestrations-api
 - baseURL: https://api.cordial.io/v2
   baseurl_source: declared
@@ -158,26 +442,102 @@ apis:
   baseurl_source: declared
   description: The ordersimport API from Cordial — 2 operation(s) for ordersimport.
   name: Cordial Ordersimport API
+  phrasing_intents:
+  - id: ordersimport
+    intent: Import a batch of orders from a file
+    question: How do I load a large batch of orders into Cordial from a file?
+  - id: postV2Ordersimport
+    intent: Import orders from a JSONL file
+    question: Can I import orders as JSONL instead of CSV?
+  phrasing_ops: 2
   slug: cordial-ordersimport-api
 - baseURL: https://api.cordial.io/v2
   baseurl_source: declared
   description: The productimports API from Cordial — 2 operation(s) for productimports.
   name: Cordial Productimports API
+  phrasing_intents:
+  - id: productimport
+    intent: Import products from a file (v1)
+    question: How do I load a batch of products from a CSV into Cordial?
+  - id: postV2Productimports
+    intent: Create a product import job
+    question: What file types can I use to bulk upload products to Cordial from an external location?
+  phrasing_ops: 2
   slug: cordial-productimports-api
 - baseURL: https://api.cordial.io/v2
   baseurl_source: declared
   description: The products API from Cordial — 4 operation(s) for products.
   name: Cordial Products API
+  phrasing_intents:
+  - id: getproduct
+    intent: Get a product (v1)
+    question: How do I look up one product by ID in the v1 API?
+  - id: updateproducts
+    intent: Update a product (v1)
+    question: How do I change a product's price or description in the v1 API?
+  - id: deleteproducts
+    intent: Delete a product (v1)
+    question: How do I delete a product with the v1 API?
+  - id: addproducts
+    intent: Add a product (v1)
+    question: How do I add a new product with the v1 API?
+  - id: getproducts
+    intent: List products (v1)
+    question: How do I list all products in the v1 API?
+  - id: getV2ProductsByProductID
+    intent: Get a product (v2)
+    question: How do I fetch one product by ID in the v2 API?
+  - id: putV2ProductsByProductID
+    intent: Update a product (v2)
+    question: How do I update a product's price or sale price in the v2 API?
+  - id: deleteV2ProductsByProductID
+    intent: Delete a product (v2)
+    question: How do I delete a product with the v2 API?
+  phrasing_ops: 10
   slug: cordial-products-api
 - baseURL: https://api.cordial.io/v2
   baseurl_source: declared
   description: The programs API from Cordial — 2 operation(s) for programs.
   name: Cordial Programs API
+  phrasing_intents:
+  - id: getProgramSummary
+    intent: Get a program's summary stats
+    question: How many messages and deliveries did a program send over a period?
+  - id: getProgramStats
+    intent: Get a program's time series stats
+    question: How did a program's message volume trend day by day?
+  phrasing_ops: 2
   slug: cordial-programs-api
 - baseURL: https://api.cordial.io/v2
   baseurl_source: declared
   description: The supplements API from Cordial — 12 operation(s) for supplements.
   name: Cordial Supplements API
+  phrasing_intents:
+  - id: getsupplement
+    intent: Get a v1 supplement
+    question: How do I look up a single supplement by its key in v1?
+  - id: updatesupplement
+    intent: Update a v1 supplement
+    question: How do I rename a supplement and change its indexes in v1?
+  - id: deletesupplements
+    intent: Delete a v1 supplement
+    question: How do I delete a supplement collection in v1?
+  - id: addsupplement
+    intent: Add a v1 supplement
+    question: How do I create a new supplement in v1?
+  - id: getsupplements
+    intent: List v1 supplements
+    question: What supplements exist in v1?
+  - id: clearsupplement
+    intent: Clear a v1 supplement
+    question: How do I clear all values out of a v1 supplement?
+  - id: getsupplementrecords
+    intent: List records of a v1 supplement
+    question: How do I list the records inside a v1 supplement?
+  - id: addsupplementrecord
+    intent: Add records to a v1 supplement
+    question: How do I add records to a v1 supplement?
+  phrasing_ops: 24
   slug: cordial-supplements-api
 artifact_total: 77
 asyncapis:
@@ -538,7 +898,7 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: strong
-  composite: 60.9
+  composite: 61.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -553,9 +913,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 58.73
+    base: 58.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.87
+    uncapped: 60.97
   coverage:
     artifact_dirs: 44
     catalog_earned: 49.5
@@ -563,12 +923,12 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 56.6
-    developer_ergonomics: 76.2
+    developer_ergonomics: 76.7
     discoverability: 75.0
     operational_transparency: 59.5
   jurisdiction:
@@ -601,8 +961,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 32.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

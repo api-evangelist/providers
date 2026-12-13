@@ -10,37 +10,46 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: na
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.4
-  scored_at: '2026-11-28'
+  score: 34.6
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 1
+  human_in_the_loop: 0
+  name: WIMSTA Health Calculators API Agentic Access
+  operation_count: 23
+  slug: wimsta-com-agentic-access
+  summary_line: 23 operations · 1 acting
 api_count: 1
 apis:
 - description: Provides a machine-readable registry of body‑composition and energy‑expenditure formulas and a calculation endpoint. No authentication required.
@@ -48,11 +57,41 @@ apis:
   slug: wimsta-formula-registry-calculation-api
 - baseURL: https://wimsta.com
   baseurl_source: declared
-  description: A machine-readable registry of published body-composition and energy-expenditure formulas (body fat, BMI, waist-to-height ratio, maximum heart rate, basal metabolic rate). Each record gives the equati
-  name: WIMSTA Formula Registry & Calculation API API
-  slug: wimsta-formula-registry-calculation-api-api
-artifact_total: 8
+  description: Honest-range calculations from your inputs, one calculator per GET request or up to 200 calculations in one POST /api/calc/batch request; same functions as the wimsta.com calculators, no authenticatio
+  name: WIMSTA Health Calculators API Calculation API
+  slug: wimsta-com-calculation-api
+- baseURL: https://wimsta.com
+  baseurl_source: declared
+  description: Formula registry (CC BY 4.0)
+  name: WIMSTA Health Calculators API Registry API
+  slug: wimsta-com-registry-api
+artifact_total: 12
 common:
+- group: agent
+  href: https://artifacts.apis.io/wimsta-com/agentic-access/wimsta-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/wimsta-com-agentic-access.yml
+- group: agent
+  href: https://artifacts.apis.io/wimsta-com/mcp/wimsta-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/wimsta-com-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/wimsta-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: agent
+  href: https://artifacts.apis.io/wimsta-com/well-known/wimsta-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/wimsta-com-well-known.yml
+- group: build
+  href: https://artifacts.apis.io/wimsta-com/integrations/wimsta-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/wimsta-com-integration-edges.yml
 - group: design
   href: https://artifacts.apis.io/wimsta-com/rules/wimsta-com-rules.yml
   title: ''
@@ -124,7 +163,7 @@ common:
   type: TermsOfService
   url: https://wimsta.com/terms/
 created: '2026-11-26'
-description: WIMSTA provides a free food, body, and training tracker that logs meals, workouts, and body measurements, then presents reports and patterns as honest ranges. It offers 21 health calculators that show their formulas, all without ads or subscriptions, enabling users to understand nutrition, fitness, and health metrics transparently.
+description: WIMSTA offers a completely free, ad‑free food, body and training tracker that lets users log meals, workouts, water intake and body measurements. The platform generates honest range‑based reports and visualisations, avoiding precise but potentially misleading numbers. In addition to the diary, WIMSTA provides 21 health calculators that expose the underlying formulas for nutrition, fitness and health metrics, helping users understand the science behind their data and make informed lifestyle decisions.
 image: https://wimsta.com/og-home.png
 json_schemas:
 - name: CalcResponse
@@ -142,18 +181,22 @@ jsonld:
   property_count: 28
   slug: wimsta-com-context
 layout: provider
-modified: '2026-11-26'
+mcp_servers:
+- description: Remote MCP server at wimsta.com.
+  name: WIMSTA Health Calculators API MCP Server
+  slug: wimsta-com-mcp-yml
+modified: '2026-12-06'
 name: WIMSTA Health Calculators API
 nav: Providers
 network: true
-overview: 'WIMSTA Health Calculators API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including WIMSTA Formula Registry & Calculation API API, and 1 more. Tagged areas include Health, Nutrition, Fitness, Calculator, and Free.
+overview: 'WIMSTA Health Calculators API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Calculation API, Registry API, and 1 more. Tagged areas include Health, Nutrition, Fitness, Calculator, and Free.
 
 
   The WIMSTA Health Calculators API catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  WIMSTA Health Calculators API''s developer surface includes documentation, API reference, getting-started guide, and 12 more developer resources.'
-random_paper: 11
+  WIMSTA Health Calculators API''s developer surface includes documentation, API reference, getting-started guide, and 17 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -169,7 +212,7 @@ rules:
   slug: wimsta-com-rules
 score:
   band: thin
-  composite: 32.3
+  composite: 36.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -184,32 +227,35 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.91
+    base: 37.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.27
+    uncapped: 36.77
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 20
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 4.5
   facets:
     access_clarity: 8.5
     contract_governance: 35.6
-    contract_quality: 55.6
-    developer_ergonomics: 28.6
-    discoverability: 73.2
+    contract_quality: 68.4
+    developer_ergonomics: 34.2
+    discoverability: 75.0
     operational_transparency: 0.0
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
+  previous_composite: 32.3
   provenance:
+    agentic_access: derived
     conformance: first-party
-    mcp: unknown
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 100.0
+      total: 2
+    mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     jurisdictions:
@@ -220,8 +266,9 @@ score:
     regime: Health
     regime_id: health
     score: 12.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -230,6 +277,10 @@ security:
   name: WIMSTA Health Calculators API Domain Security
   slug: wimsta-com-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 1
+skills:
+- name: wimsta-com-calc-batch
+  slug: wimsta-com-calc-batch
 slug: wimsta-com
 tags:
 - Health

@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.0
-  scored_at: '2026-11-28'
+  score: 43.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 60
   human_in_the_loop: 0
@@ -1214,6 +1216,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/reddit-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/reddit/devvit-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/reddit/suitereact-mcp
 created: '2026-01-01'
 description: Reddit is a social news aggregation, discussion, and community platform where users submit, vote, and comment on content organized into topic-based communities called subreddits. Reddit provides developer APIs for accessing platform data, managing communities, running advertising campaigns, and embedding content. The Reddit Data API provides access to posts, comments, subreddits, user profiles, and moderation tools via OAuth 2.0. The Reddit Ads API enables programmatic management of advertising campaigns, audiences, and conversion tracking. All API access requires OAuth 2.0 authentication via the oauth.reddit.com server at 60 requests per minute.
 examples:
@@ -1470,12 +1480,12 @@ overview: 'Reddit publishes 3 API contracts, indexed on the [APIs.io](https://ap
   The Reddit catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Reddit''s developer surface includes CLI, changelog, authentication, API reference, documentation, getting-started guide, engineering blog, and 74 more developer resources.'
+  Reddit''s developer surface includes CLI, changelog, authentication, API reference, documentation, getting-started guide, engineering blog, and 76 more developer resources.'
 plans:
 - name: Reddit Plans Pricing
   plan_count: 2
   slug: reddit-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 21
   name: Reddit Ads Api Rate Limits
@@ -1514,7 +1524,7 @@ scopes:
   summary_line: 23 scopes · authorizationCode
 score:
   band: strong
-  composite: 64.9
+  composite: 65.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1529,9 +1539,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.4
+    base: 62.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.88
+    uncapped: 65.04
   coverage:
     artifact_dirs: 50
     catalog_earned: 74.8
@@ -1539,12 +1549,12 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 69.4
-    developer_ergonomics: 66.1
+    developer_ergonomics: 66.9
     discoverability: 78.3
     operational_transparency: 85.7
   previous_composite: 64.9
@@ -1555,7 +1565,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 46
+      total: 37
     mcp: first-party
     skills: derived
   regulatory:
@@ -1564,8 +1574,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

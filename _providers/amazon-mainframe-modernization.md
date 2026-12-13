@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-28'
+  score: 32.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 1
@@ -59,31 +61,112 @@ apis:
   baseurl_source: declared
   description: The Applications API from Amazon Mainframe Modernization — 19 operation(s) for applications.
   name: Amazon Mainframe Modernization Applications API
+  phrasing_intents:
+  - id: CreateApplication
+    intent: Create an application
+    question: How do I create a new application with a definition file?
+  - id: ListApplications
+    intent: List applications in a runtime environment
+    question: Which applications are deployed in my runtime environment?
+  - id: GetApplication
+    intent: Get an application's details
+    question: What are the details of a specific application?
+  - id: UpdateApplication
+    intent: Update an application and create a new version
+    question: How do I update an application's definition and create a new version?
+  - id: DeleteApplication
+    intent: Delete an application
+    question: Can I delete an application that is still running?
+  - id: CancelBatchJobExecution
+    intent: Cancel a running batch job execution
+    question: How do I stop a batch job that is still running?
+  - id: CreateDataSetImportTask
+    intent: Import data sets into an application
+    question: How do I import mainframe data sets into a deployed application?
+  - id: CreateDeployment
+    intent: Deploy an application version to a runtime environment
+    question: How do I deploy a specific application version to a runtime environment?
+  phrasing_ops: 23
   slug: amazon-mainframe-modernization-applications-api
 - baseURL: https://m2.amazonaws.com
   baseurl_source: declared
   description: The Engine Versions API from Amazon Mainframe Modernization — 1 operation(s) for engine versions.
   name: Amazon Mainframe Modernization Engine Versions API
+  phrasing_intents:
+  - id: ListEngineVersions
+    intent: List available engine versions
+    question: Which engine versions are available for mainframe modernization?
+  phrasing_ops: 1
   slug: amazon-mainframe-modernization-engine-versions-api
 - baseURL: https://m2.amazonaws.com
   baseurl_source: declared
   description: The Environments API from Amazon Mainframe Modernization — 2 operation(s) for environments.
   name: Amazon Mainframe Modernization Environments API
+  phrasing_intents:
+  - id: DeleteApplicationFromEnvironment
+    intent: Remove an application from a runtime environment
+    question: How do I detach an application from a runtime environment so I can delete the environment?
+  - id: CreateEnvironment
+    intent: Create a runtime environment
+    question: How do I create a runtime environment for my mainframe applications?
+  - id: ListEnvironments
+    intent: List runtime environments
+    question: Which runtime environments exist in my account?
+  - id: GetEnvironment
+    intent: Describe a runtime environment
+    question: What are the settings of one runtime environment?
+  - id: UpdateEnvironment
+    intent: Update a runtime environment's settings
+    question: Can I change the instance type or engine version of an existing environment?
+  - id: DeleteEnvironment
+    intent: Delete a runtime environment
+    question: How do I delete a runtime environment?
+  phrasing_ops: 6
   slug: amazon-mainframe-modernization-environments-api
 - baseURL: https://m2.amazonaws.com
   baseurl_source: declared
   description: The Signed Bi Url API from Amazon Mainframe Modernization — 1 operation(s) for signed bi url.
   name: Amazon Mainframe Modernization Signed Bi Url API
+  phrasing_intents:
+  - id: GetSignedBluinsightsUrl
+    intent: Get a signed URL for Blu Insights
+    question: How do I get a single sign-on URL for Blu Insights?
+  phrasing_ops: 1
   slug: amazon-mainframe-modernization-signed-bi-url-api
 - baseURL: https://m2.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon Mainframe Modernization — 2 operation(s) for tags.
   name: Amazon Mainframe Modernization Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a resource
+    question: Which tags are attached to a mainframe modernization resource?
+  - id: TagResource
+    intent: Tag a resource
+    question: How do I add tags to a mainframe modernization application?
+  - id: UntagResource
+    intent: Remove tags from a resource
+    question: How do I remove a tag from a resource?
+  phrasing_ops: 3
   slug: amazon-mainframe-modernization-tags-api
 - baseURL: https://m2.amazonaws.com
   baseurl_source: declared
   description: The Mainframe Modernization Operations API from Amazon Mainframe Modernization — 4 operation(s) for mainframe modernization operations.
   name: Amazon Mainframe Modernization Mainframe Modernization Operations API
+  phrasing_intents:
+  - id: CreateDataSetExportTask
+    intent: Export an application's data sets
+    question: How do I export all the data sets of a mainframe application?
+  - id: GetDataSetExportTask
+    intent: Check a data set export task
+    question: Has my data set export finished?
+  - id: ListDataSetExportHistory
+    intent: List an application's data set exports
+    question: Which data set exports have run for my application?
+  - id: ListBatchJobRestartPoints
+    intent: List restart points for a batch job
+    question: Where can I restart a failed batch job step by step?
+  phrasing_ops: 4
   slug: amazon-mainframe-modernization-operations-api
 artifact_total: 547
 collections:
@@ -1916,7 +1999,7 @@ plans:
 - name: Amazon Mainframe Modernization Plans Pricing
   plan_count: 21
   slug: amazon-mainframe-modernization-plans-pricing
-random_paper: 23
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: Amazon Mainframe Modernization Rate Limits
@@ -1959,7 +2042,7 @@ rules:
   slug: amazon-mainframe-modernization-spectral-rules
 score:
   band: exemplar
-  composite: 72.7
+  composite: 73.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1974,22 +2057,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 70.36
+    base: 70.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.69
+    uncapped: 73.07
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 87.0
     catalog_earned_first_party: 12.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 83.9
-    developer_ergonomics: 65.5
+    contract_quality: 84.8
+    developer_ergonomics: 66.3
     discoverability: 91.1
     operational_transparency: 35.7
   jurisdiction:
@@ -2004,8 +2087,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 85.7
-      total: 7
+      marker_coverage: 100.0
+      total: 6
     mcp: derived
   regulatory:
     applies: true
@@ -2013,8 +2096,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

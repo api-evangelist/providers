@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,16 +32,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.9
-  scored_at: '2026-11-28'
+  score: 4.4
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Aavia provides a cycle symptom relief platform with no publicly documented machine‑readable API. The website is a Shopify storefront with no OpenAPI, GraphQL, AsyncAPI, gRPC or WSDL contracts discover
@@ -48,6 +50,10 @@ apis:
   slug: aavia-api
 artifact_total: 2
 common:
+- group: company
+  title: ''
+  type: Website
+  url: https://aavia.io/
 - group: agent
   href: https://artifacts.apis.io/aavia/well-known/aavia-well-known.yml
   title: ''
@@ -80,7 +86,7 @@ name: Aavia
 nav: Providers
 network: true
 overview: Aavia is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Health, Women's Health, Cycle Tracking, Wellness, and Mobile App.
-random_paper: 20
+random_paper: 10
 score:
   band: minimal
   composite: 4.6
@@ -96,7 +102,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 4.62
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -119,13 +125,14 @@ score:
     regime: Health
     regime_id: health
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/aavia/aavia-2026-12-08T090805.png
 security:
 - kind: domain-security
   name: Aavia Domain Security
@@ -138,4 +145,5 @@ tags:
 - Cycle Tracking
 - Wellness
 - Mobile App
+website: https://aavia.io/
 ---

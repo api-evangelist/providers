@@ -1,11 +1,12 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: medium
+  label: Paid
   onboarding: unknown
-  pricing: unknown
+  pricing: paid
   public: false
   source:
+  - plans
   - authentication
   - security
   trial: false
@@ -15,17 +16,18 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -33,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.3
-  scored_at: '2026-11-28'
+  score: 48.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 400
   human_in_the_loop: 9
@@ -50,7 +53,7 @@ agentic_access:
   operation_count: 1045
   slug: jumpcloud-agentic-access
   summary_line: 1045 operations · 400 acting · 9 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - description: REST API for managing core directory resources including users, systems, system users, tags, commands, policies, and SSO applications. Uses API key authentication via the x-api-key header.
   name: JumpCloud API V1
@@ -1098,9 +1101,6 @@ apis:
   - id: PrivilegedAccessService_GetPasswordVaultStatus
     intent: Check the password vault status
     question: Is the password vault activated for my organization?
-  - id: PrivilegedAccessService_UpdateTenantSettings
-    intent: Update privileged access tenant settings
-    question: How do I rotate the SCIM client secret for privileged access?
   - id: credentialImports_extractExcelColumns
     intent: Extract column headers from a credential import Excel file
     question: What column headers does my credential import Excel file need?
@@ -1110,12 +1110,15 @@ apis:
   - id: credentialImports_importExcel
     intent: Import credentials from the standard Excel template
     question: How do I import credentials from the standard Excel template?
-  - id: PrivilegedAccessService_FinalizeActivation
-    intent: Finalize privileged access activation in VaultOne
-    question: How do I finish activating privileged access in VaultOne?
   - id: TagsService_ListPrivilegedAccessTags
     intent: List privileged access tags
     question: Which tags are used on privileged access resources?
+  - id: UsersService_GetSelfUser
+    intent: Get the current privileged access user
+    question: Who am I logged in as in privileged access?
+  - id: GroupsService_ListPrivilegedAccessAssignableResources
+    intent: List resources assignable to a privileged access group
+    question: Which resources can I assign to a privileged access group?
   phrasing_ops: 26
   slug: jumpcloud-privileged-access-api
 - baseURL: https://console.jumpcloud.com/api/v2
@@ -1283,24 +1286,24 @@ apis:
   description: The Saved Views API from JumpCloud — 3 operation(s) for saved views.
   name: JumpCloud Saved Views API
   phrasing_intents:
-  - id: SavedViews_List
-    intent: List saved views for a user
-    question: Which saved views does a particular user have?
-  - id: SavedViews_Create
-    intent: Create a saved view
-    question: How do I save a filtered list of systems as a view?
   - id: SavedViewsService_List
     intent: List shared saved views
     question: Which saved views has my organization stored?
   - id: SavedViewsService_Create
     intent: Create a saved view for a source
     question: How do I create a saved view tied to a specific source?
-  - id: SavedViewsService_Update
-    intent: Update a saved view
-    question: Can I rename or reconfigure an existing saved view?
   - id: SavedViewsService_Delete
     intent: Delete a saved view
     question: How do I remove a saved view?
+  - id: SavedViewsService_Update
+    intent: Update a saved view
+    question: Can I rename or reconfigure an existing saved view?
+  - id: SavedViews_List
+    intent: List saved views for a user
+    question: Which saved views does a particular user have?
+  - id: SavedViews_Create
+    intent: Create a saved view
+    question: How do I save a filtered list of systems as a view?
   phrasing_ops: 6
   slug: jumpcloud-saved-views-api
 - baseURL: https://console.jumpcloud.com/api/v2
@@ -1640,7 +1643,328 @@ apis:
     question: How do I see the output of a specific workflow run?
   phrasing_ops: 10
   slug: jumpcloud-workflows-api
-artifact_total: 84
+- baseURL: https://console.jumpcloud.com/api/v2
+  baseurl_source: declared
+  description: Create and manage access certification campaigns, review user access, remediate revoked access, and download compliance audit reports.
+  name: JumpCloud Access Certification API
+  slug: jumpcloud-access-certification-api
+- baseURL: https://console.jumpcloud.com/api/v2
+  baseurl_source: declared
+  description: The Durt API from JumpCloud, for durt.
+  name: JumpCloud Durt API
+  slug: jumpcloud-durt-api
+- baseURL: https://console.jumpcloud.com/api/v2
+  baseurl_source: declared
+  description: The G Suite Import API from JumpCloud, for g suite import.
+  name: JumpCloud G Suite Import API
+  phrasing_intents:
+  - id: gsuites_listImportUsers
+    intent: List G Suite users available for import
+    question: Which users in my G Suite account are waiting to be imported into JumpCloud?
+  - id: gsuites_listImportJumpcloudUsers
+    intent: List G Suite users translated for import
+    question: How do I see the G Suite users JumpCloud would create when importing?
+  phrasing_ops: 2
+  slug: jumpcloud-g-suite-import-api
+- baseURL: https://console.jumpcloud.com/api/v2
+  baseurl_source: declared
+  description: The Go API from JumpCloud, for go.
+  name: JumpCloud Go API
+  slug: jumpcloud-go-api
+- baseURL: https://console.jumpcloud.com/api/v2
+  baseurl_source: declared
+  description: The Identity Providers API from JumpCloud, for identity providers.
+  name: JumpCloud Identity Providers API
+  phrasing_intents:
+  - id: graph_idpRoutingPolicyAssociationsList
+    intent: List direct associations of a routing policy
+    question: Which user groups are directly attached to an identity provider routing policy?
+  - id: graph_idpRoutingPolicyAssociationsPost
+    intent: Add or remove direct associations on an IDP routing policy
+    question: How do I add users to an identity provider routing policy?
+  - id: graph_idpRoutingPolicyTraverseUserGroup
+    intent: List user groups bound to an IDP routing policy
+    question: Which user groups are bound to an identity provider routing policy, directly or indirectly?
+  - id: graph_idpRoutingPolicyTraverseUser
+    intent: Find users bound to an IDP routing policy through the graph
+    question: How do I find every user that would be affected by an identity provider routing policy, no matter how indirectly?
+  phrasing_ops: 4
+  slug: jumpcloud-identity-providers-api
+- baseURL: https://console.jumpcloud.com/api/v2
+  baseurl_source: declared
+  description: The Office 365 Import API from JumpCloud, for office 365 import.
+  name: JumpCloud Office 365 Import API
+  phrasing_intents:
+  - id: office365s_listImportUsers
+    intent: List users available to import from Office 365
+    question: Which users in my Office 365 tenant are available to import into JumpCloud?
+  phrasing_ops: 1
+  slug: jumpcloud-office-365-import-api
+- baseURL: https://console.jumpcloud.com/api/v2
+  baseurl_source: declared
+  description: The PasswordManagerItem API from JumpCloud, for passwordmanageritem.
+  name: JumpCloud Password Manager Item API
+  phrasing_intents:
+  - id: graph_passwordManagerItemAssociationsPost
+    intent: Add or remove direct associations of a password item
+    question: How do I share a password item with a user or group?
+  - id: graph_passwordManagerItemAssociationsList
+    intent: List direct associations of a password manager item
+    question: Which users and groups are directly linked to a password manager item?
+  - id: graph_passwordManagerItemTraverseUser
+    intent: List users bound to a password item
+    question: Which users have access to a password manager item, directly or indirectly?
+  - id: graph_passwordManagerItemTraverseUserGroup
+    intent: List user groups bound to a password item
+    question: Which user groups have access to a password manager item?
+  phrasing_ops: 4
+  slug: jumpcloud-passwordmanageritem-api
+- baseURL: https://console.jumpcloud.com/api/v2
+  baseurl_source: declared
+  description: The Policy Group Associations API from JumpCloud, for policy group associations.
+  name: JumpCloud Policy Group Associations API
+  phrasing_intents:
+  - id: graph_policyGroupAssociationsList
+    intent: List direct associations of a policy group
+    question: Which policies and other objects are directly associated with a policy group?
+  - id: graph_policyGroupAssociationsPost
+    intent: Add or remove direct associations of a policy group
+    question: How do I attach a system to a policy group?
+  - id: graph_policyGroupTraverseSystemGroup
+    intent: List system groups bound to a policy group
+    question: Which system groups are bound to a policy group, directly or indirectly?
+  - id: graph_policyGroupTraverseSystem
+    intent: List systems bound to a policy group
+    question: Which systems are bound to a policy group, directly or indirectly?
+  - id: graph_policyGroupTraverseUser
+    intent: List users bound to a policy group
+    question: Which users belong to a policy group by direct or indirect policy assignments?
+  - id: graph_policyGroupTraverseUserGroup
+    intent: List user groups bound to a policy group
+    question: Which user groups are bound to a policy group, directly or indirectly?
+  phrasing_ops: 6
+  slug: jumpcloud-policy-group-associations-api
+- baseURL: https://console.jumpcloud.com/api/v2
+  baseurl_source: declared
+  description: The Policy Group Members & Membership API from JumpCloud, for policy group members & membership.
+  name: JumpCloud Policy Group Members & Membership API
+  phrasing_intents:
+  - id: graph_policyGroupMembersList
+    intent: List the members of a policy group
+    question: Which policies are members of a given policy group?
+  - id: graph_policyGroupMembersPost
+    intent: Add or remove policies from a policy group
+    question: How do I add a policy to a policy group?
+  - id: graph_policyGroupMembership
+    intent: List who belongs to a policy group
+    question: Who is a member of a particular policy group?
+  phrasing_ops: 3
+  slug: jumpcloud-policy-group-members-membership-api
+- baseURL: https://console.jumpcloud.com/api/v2
+  baseurl_source: declared
+  description: The Policy Group Templates API from JumpCloud, for policy group templates.
+  name: JumpCloud Policy Group Templates API
+  phrasing_intents:
+  - id: policyGroupTemplates_getConfiguredPolicyTemplate
+    intent: Get a configured policy template
+    question: How do I read one configured policy template for a provider?
+  - id: policyGroupTemplates_listConfiguredPolicyTemplates
+    intent: List configured policy templates
+    question: Which configured policy templates exist for a provider?
+  - id: policyGroupTemplates_list
+    intent: List policy group templates
+    question: What policy group templates are available for a provider?
+  - id: policyGroupTemplates_get
+    intent: Get a policy group template
+    question: How do I fetch a single policy group template?
+  - id: policyGroupTemplates_delete
+    intent: Delete a policy group template
+    question: How do I delete a policy group template?
+  - id: policyGroupTemplates_listMembers
+    intent: List members of a policy group template
+    question: Who are the members of a policy group template?
+  phrasing_ops: 6
+  slug: jumpcloud-policy-group-templates-api
+- baseURL: https://console.jumpcloud.com/api/v2
+  baseurl_source: declared
+  description: The Policytemplates API from JumpCloud, for policytemplates.
+  name: JumpCloud Policytemplates API
+  phrasing_intents:
+  - id: policytemplates_list
+    intent: List policy templates
+    question: What policy templates are available to write policies against?
+  - id: policytemplates_get
+    intent: Get a policy template
+    question: What does a specific policy template contain?
+  phrasing_ops: 2
+  slug: jumpcloud-policytemplates-api
+- baseURL: https://console.jumpcloud.com/api/v2
+  baseurl_source: declared
+  description: The RADIUS Servers API from JumpCloud, for radius servers.
+  name: JumpCloud RADIUS Servers API
+  phrasing_intents:
+  - id: graph_radiusServerAssociationsList
+    intent: List direct associations of a RADIUS server
+    question: Which users and user groups are directly associated with a RADIUS server?
+  - id: graph_radiusServerAssociationsPost
+    intent: Add or remove direct associations on a RADIUS server
+    question: How do I add a user to a RADIUS server?
+  - id: graph_radiusServerTraverseUserGroup
+    intent: List user groups bound to a RADIUS server
+    question: Which user groups can a RADIUS server authenticate?
+  - id: graph_radiusServerTraverseSystemGroup
+    intent: List system groups bound to a RADIUS server
+    question: Which system groups are bound to a RADIUS server?
+  - id: graph_radiusServerTraverseUser
+    intent: List users bound to a RADIUS server
+    question: Which users can a RADIUS server authenticate?
+  phrasing_ops: 5
+  slug: jumpcloud-radius-servers-api
+- baseURL: https://console.jumpcloud.com/api/v2
+  baseurl_source: declared
+  description: The Rules API from JumpCloud, for rules.
+  name: JumpCloud Rules API
+  phrasing_intents:
+  - id: graph_ruleAssociationsList
+    intent: List a health rule's direct associations
+    question: Which system groups are directly associated with a health monitoring rule?
+  - id: graph_ruleAssociationsPost
+    intent: Add or remove a health rule's direct associations
+    question: How do I add a system group to a health monitoring rule?
+  - id: graph_ruleTraverseSystemGroup
+    intent: List system groups bound to a health rule
+    question: Which system groups are bound to a health monitoring rule, directly or indirectly?
+  phrasing_ops: 3
+  slug: jumpcloud-rules-api
+- baseURL: https://console.jumpcloud.com/api/v2
+  baseurl_source: declared
+  description: The Search API from JumpCloud, for search.
+  name: JumpCloud Search API
+  slug: jumpcloud-search-api
+- baseURL: https://console.jumpcloud.com/api/v2
+  baseurl_source: declared
+  description: The System Group Associations API from JumpCloud, for system group associations.
+  name: JumpCloud System Group Associations API
+  phrasing_intents:
+  - id: graph_systemGroupAssociationsList
+    intent: List a system group's direct associations
+    question: Which users and other objects are directly associated with a system group?
+  - id: graph_systemGroupAssociationsPost
+    intent: Manage a system group's direct associations
+    question: How do I add a user to a system group through its direct associations?
+  - id: graph_systemGroupTraverseCommand
+    intent: List commands bound to a system group
+    question: Which commands are bound to a system group, directly or indirectly?
+  - id: graph_systemGroupTraversePolicyGroup
+    intent: List policy groups bound to a system group
+    question: Which policy groups are bound to a system group, directly or indirectly?
+  - id: graph_systemGroupTraversePolicy
+    intent: List policies bound to a system group
+    question: Which policies are bound to a system group, directly or indirectly?
+  - id: graph_systemGroupTraverseUserGroup
+    intent: List user groups bound to a system group
+    question: Which user groups are bound to a system group, directly or indirectly?
+  - id: graph_systemGroupTraverseUser
+    intent: List users bound to a system group
+    question: Which users are bound to a system group, directly or indirectly?
+  phrasing_ops: 7
+  slug: jumpcloud-system-group-associations-api
+- baseURL: https://console.jumpcloud.com/api/v2
+  baseurl_source: declared
+  description: The System Group Members & Membership API from JumpCloud, for system group members & membership.
+  name: JumpCloud System Group Members & Membership API
+  phrasing_intents:
+  - id: graph_systemGroupMembersList
+    intent: List the members of a system group
+    question: Which users and systems are members of a particular system group?
+  - id: graph_systemGroupMembersPost
+    intent: Add or remove systems from a system group
+    question: How do I add a system to a system group?
+  - id: graph_systemGroupMembership
+    intent: List systems in a system group
+    question: Which systems belong to a given system group?
+  phrasing_ops: 3
+  slug: jumpcloud-system-group-members-membership-api
+- baseURL: https://console.jumpcloud.com/api/v2
+  baseurl_source: declared
+  description: The Translation Rules API from JumpCloud, for translation rules.
+  name: JumpCloud Translation Rules API
+  phrasing_intents:
+  - id: activedirectoriesTranslationRules_bulk
+    intent: Apply many Active Directory translation rules at once
+    question: Can I insert, update and delete several Active Directory translation rules in one request?
+  - id: activedirectoriesTranslationRules_list
+    intent: List translation rules for an AD instance
+    question: Which attribute mappings are set up for my Active Directory instance?
+  - id: activedirectoriesTranslationRules_post
+    intent: Create a translation rule for an AD instance
+    question: How do I map an Active Directory attribute to a JumpCloud user field?
+  - id: activedirectoriesTranslationRules_recommendations
+    intent: See recommended translation rules for an AD domain
+    question: Which Active Directory translation rules does JumpCloud recommend for my domain?
+  - id: activedirectoriesTranslationRules_update
+    intent: Update an AD translation rule
+    question: How do I change the source or destination of an existing translation rule?
+  - id: activedirectoriesTranslationRules_delete
+    intent: Delete an AD translation rule
+    question: How do I remove an attribute mapping from my Active Directory instance?
+  - id: activedirectoriesTranslationRules_preview
+    intent: Preview how translation rules would map a user
+    question: What would a user's attributes look like after applying my translation rules?
+  phrasing_ops: 7
+  slug: jumpcloud-translation-rules-api
+- baseURL: https://console.jumpcloud.com/api/v2
+  baseurl_source: declared
+  description: The User Group Associations API from JumpCloud, for user group associations.
+  name: JumpCloud User Group Associations API
+  phrasing_intents:
+  - id: graph_userGroupTraverseActiveDirectory
+    intent: List Active Directory instances bound to a user group
+    question: Which Active Directory instances does a user group have access to?
+  - id: graph_userGroupTraverseApplication
+    intent: List applications bound to a user group
+    question: Which applications are assigned to a user group?
+  - id: graph_userGroupAssociationsList
+    intent: List a user group's direct associations
+    question: What does a user group directly associate with?
+  - id: graph_userGroupAssociationsPost
+    intent: Add or remove a user group's direct associations
+    question: How do I add a system to a user group?
+  - id: graph_userGroupTraverseDirectory
+    intent: List Directories bound to a user group
+    question: Which directories are bound to a user group, directly or indirectly?
+  - id: graph_userGroupTraverseGSuite
+    intent: List G Suite instances bound to a user group
+    question: Which G Suite instances are assigned to a user group?
+  - id: graph_userGroupTraverseLdapServer
+    intent: List LDAP servers bound to a user group
+    question: Which LDAP servers does a user group have access to?
+  - id: graph_userGroupTraverseOffice365
+    intent: List Office 365 instances bound to a user group
+    question: Which Office 365 instances are assigned to a user group?
+  phrasing_ops: 13
+  slug: jumpcloud-user-group-associations-api
+- baseURL: https://console.jumpcloud.com/api/v2
+  baseurl_source: declared
+  description: The User Group Members & Membership API from JumpCloud, for user group members & membership.
+  name: JumpCloud User Group Members & Membership API
+  phrasing_intents:
+  - id: graph_userGroupMembersList
+    intent: List the members of a user group
+    question: Who are the users in a particular user group?
+  - id: graph_userGroupMembersPost
+    intent: Add or remove users from a user group
+    question: How do I add a user to a user group?
+  - id: graph_userGroupMembership
+    intent: List all members of a user group
+    question: Which users belong to a user group, regardless of how they were added?
+  phrasing_ops: 3
+  slug: jumpcloud-user-group-members-membership-api
+artifact_total: 331
+asyncapis:
+- description: ''
+  name: Jumpcloud Webhooks
+  slug: jumpcloud-webhooks
 collections:
 - collection_type: open
   name: JumpCloud API V1 Application Templates API
@@ -1658,6 +1982,123 @@ collections:
   name: JumpCloud API V1
   slug: open-jumpcloud
 common:
+- group: commercial
+  href: https://artifacts.apis.io/jumpcloud/plans/jumpcloud-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/jumpcloud-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/jumpcloud/rules/jumpcloud-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/jumpcloud-rules.yml
+- group: design
+  href: https://artifacts.apis.io/jumpcloud/json-ld/jumpcloud-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/jumpcloud-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/jumpcloud/vocabulary/jumpcloud-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/jumpcloud-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/jumpcloud/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/jumpcloud/asyncapi/jumpcloud-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/jumpcloud-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/jumpcloud/data-model/jumpcloud-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/jumpcloud-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/jumpcloud/errors/jumpcloud-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/jumpcloud-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/jumpcloud/conformance/jumpcloud-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/jumpcloud-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/jumpcloud/overlays/jumpcloud-access-requests-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/jumpcloud-access-requests-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/jumpcloud/llms/jumpcloud-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/jumpcloud-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/jumpcloud/well-known/jumpcloud-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/jumpcloud-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/jumpcloud/hosts/jumpcloud-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/jumpcloud-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/jumpcloud/integrations/jumpcloud-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/jumpcloud-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/jumpcloud/vendors/jumpcloud-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/jumpcloud-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/jumpcloud/packages/jumpcloud-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/jumpcloud-packages.yml
+- group: build
+  href: https://artifacts.apis.io/jumpcloud/packages/jumpcloud-packages.yml
+  title: ''
+  type: Packages
+  url: packages/jumpcloud-packages.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://jumpcloud.com/trust
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://jumpcloud.com/i-make-work-happen/tos
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.jumpcloud.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://jumpcloud.com/security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://jumpcloud.com/press
+- group: start
+  title: ''
+  type: Login
+  url: https://console.jumpcloud.com/login/admin
+- group: other
+  title: ''
+  type: Leadership
+  url: https://jumpcloud.com/about-us/leadership
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://jumpcloud.com/get-started
 - group: other
   href: https://artifacts.apis.io/jumpcloud/capabilities/jumpcloud-capability-edges.yml
   title: ''
@@ -1714,22 +2155,714 @@ common:
   title: ''
   type: Blog
   url: https://jumpcloud.com/blog/feed
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/thejumpcloud/jumpcloud-admin-agent-plugin
 created: '2026-05-11'
 description: JumpCloud is an open directory platform that unifies identity, access, and device management across users, devices, networks, and SaaS applications. Its cloud directory supports SSO, MFA, device management (MDM), conditional access policies, RADIUS, LDAP, and HR system integration. JumpCloud's REST APIs (V1 and V2) provide programmatic access to users, groups, systems, policies, applications, and directory insights for IT automation.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/jumpcloud.png
+json_schemas:
+- name: ActiveDirectoriesTranslationRulesPreviewRequest
+  property_count: 3
+  slug: jumpcloud-active-directories-translation-rules-preview-request
+- name: Active Directory Agent Get
+  property_count: 9
+  slug: jumpcloud-active-directory-agent-get
+- name: Active Directory Agent List
+  property_count: 10
+  slug: jumpcloud-active-directory-agent-list
+- name: Active Directory
+  property_count: 11
+  slug: jumpcloud-active-directory
+- name: AdministratorOrganizationLinkReq
+  property_count: 1
+  slug: jumpcloud-administrator-organization-link-req
+- name: AdministratorOrganizationLink
+  property_count: 2
+  slug: jumpcloud-administrator-organization-link
+- name: Administrator
+  property_count: 15
+  slug: jumpcloud-administrator
+- name: AgentCreateRequest
+  property_count: 4
+  slug: jumpcloud-agent-create-request
+- name: AgentGroup
+  property_count: 6
+  slug: jumpcloud-agent-group
+- name: AgentInboundCredential
+  property_count: 7
+  slug: jumpcloud-agent-inbound-credential
+- name: AgentInboundCredentialWithSecret
+  property_count: 4
+  slug: jumpcloud-agent-inbound-credential-with-secret
+- name: Agent
+  property_count: 7
+  slug: jumpcloud-agent
+- name: AgentUpdateRequest
+  property_count: 4
+  slug: jumpcloud-agent-update-request
+- name: Apple MDM Device
+  property_count: 12
+  slug: jumpcloud-apple-mdm-device
+- name: Apple MDM Patch
+  property_count: 9
+  slug: jumpcloud-apple-mdm-patch
+- name: Apple MDM Public Key Certificate
+  property_count: 0
+  slug: jumpcloud-apple-mdm-public-key-cert
+- name: AppleMDM
+  property_count: 15
+  slug: jumpcloud-apple-mdm
+- name: Apple MDM Signed CSR PList
+  property_count: 0
+  slug: jumpcloud-apple-mdm-signed-csr-plist
+- name: ApplicationAssociationRequest
+  property_count: 2
+  slug: jumpcloud-application-association-request
+- name: Application
+  property_count: 14
+  slug: jumpcloud-application
+- name: AuthnPolicyEvaluationsDetailsRequest
+  property_count: 4
+  slug: jumpcloud-authn-policy-evaluations-details-request
+- name: AuthnPolicyEvaluationsDetailsResponse
+  property_count: 4
+  slug: jumpcloud-authn-policy-evaluations-details-response
+- name: AuthnPolicyEvaluationsFilterOptionsRequest
+  property_count: 3
+  slug: jumpcloud-authn-policy-evaluations-filter-options-request
+- name: AuthnPolicyEvaluationsOptionsResponse
+  property_count: 7
+  slug: jumpcloud-authn-policy-evaluations-options-response
+- name: AuthnPolicyEvaluationsSummaryResponse
+  property_count: 2
+  slug: jumpcloud-authn-policy-evaluations-summary-response
+- name: AuthnPolicy
+  property_count: 12
+  slug: jumpcloud-authn-policy
+- name: AutotaskTicketingAlertConfigurationRequest
+  property_count: 8
+  slug: jumpcloud-autotask-ticketing-alert-configuration-request
+- name: AutotaskTicketingAlertConfiguration
+  property_count: 12
+  slug: jumpcloud-autotask-ticketing-alert-configuration
+- name: Bulk Schedule User State Change Create
+  property_count: 5
+  slug: jumpcloud-bulk-scheduled-statechange-create
+- name: Bulk User Expire
+  property_count: 3
+  slug: jumpcloud-bulk-user-expire
+- name: Bulk User Unlock
+  property_count: 3
+  slug: jumpcloud-bulk-user-unlock
+- name: Bulk User Update
+  property_count: 7
+  slug: jumpcloud-bulk-user-update
+- name: CasesMetadataResponse
+  property_count: 1
+  slug: jumpcloud-cases-metadata-response
+- name: CasesResponse
+  property_count: 2
+  slug: jumpcloud-cases-response
+- name: commandsGraphObjectWithPaths
+  property_count: 13
+  slug: jumpcloud-commands-graph-object-with-paths
+- name: ConnectWiseMappingRequest
+  property_count: 1
+  slug: jumpcloud-connect-wise-mapping-request
+- name: CustomEmail
+  property_count: 8
+  slug: jumpcloud-custom-email
+- name: CustomEmailTemplate
+  property_count: 5
+  slug: jumpcloud-custom-email-template
+- name: devices.AggregatedPolicyResultResponse
+  property_count: 3
+  slug: jumpcloud-devices-aggregated-policy-result-response
+- name: devices.AppCatalogItem
+  property_count: 6
+  slug: jumpcloud-devices-app-catalog-item
+- name: devices.GetSignInWithJumpCloudSettingsResponse
+  property_count: 2
+  slug: jumpcloud-devices-get-sign-in-with-jump-cloud-settings-response
+- name: devices.GetSsaoDevicesSettingsResponse
+  property_count: 2
+  slug: jumpcloud-devices-get-ssao-devices-settings-response
+- name: devices.ObjectStorageItemPublic
+  property_count: 2
+  slug: jumpcloud-devices-object-storage-item-public
+- name: devices.ObjectStorageStatusResponse
+  property_count: 2
+  slug: jumpcloud-devices-object-storage-status-response
+- name: devices.SavedViewCreateRequest
+  property_count: 8
+  slug: jumpcloud-devices-saved-view-create-request
+- name: devices.SavedView
+  property_count: 8
+  slug: jumpcloud-devices-saved-view
+- name: devices.SetAzureAdUserManagementSettingsRequest
+  property_count: 2
+  slug: jumpcloud-devices-set-azure-ad-user-management-settings-request
+- name: devices.SetDefaultPasswordSyncSettingsRequest
+  property_count: 2
+  slug: jumpcloud-devices-set-default-password-sync-settings-request
+- name: devices.SetSignInWithJumpCloudSettingsRequest
+  property_count: 2
+  slug: jumpcloud-devices-set-sign-in-with-jump-cloud-settings-request
+- name: devices.SetSsaoDevicesSettingsRequest
+  property_count: 2
+  slug: jumpcloud-devices-set-ssao-devices-settings-request
+- name: Directory
+  property_count: 7
+  slug: jumpcloud-directory
+- name: DuoAccount
+  property_count: 3
+  slug: jumpcloud-duo-account
+- name: DuoApplicationReq
+  property_count: 4
+  slug: jumpcloud-duo-application-req
+- name: DuoApplication
+  property_count: 5
+  slug: jumpcloud-duo-application
+- name: DuoApplicationUpdateReq
+  property_count: 4
+  slug: jumpcloud-duo-application-update-req
+- name: FeatureTrials
+  property_count: 2
+  slug: jumpcloud-feature-trial-data
+- name: GraphConnection
+  property_count: 3
+  slug: jumpcloud-graph-connection
+- name: GraphObjectWithPaths
+  property_count: 6
+  slug: jumpcloud-graph-object-with-paths
+- name: GraphOperation (AgentGroup-Member)
+  property_count: 3
+  slug: jumpcloud-graph-operation-agent-group-member
+- name: GraphOperation (AgentGroup)
+  property_count: 3
+  slug: jumpcloud-graph-operation-agent-group
+- name: GraphOperation (Application)
+  property_count: 4
+  slug: jumpcloud-graph-operation-application
+- name: GraphOperation (Command)
+  property_count: 4
+  slug: jumpcloud-graph-operation-command
+- name: GraphOperation (GSuite)
+  property_count: 4
+  slug: jumpcloud-graph-operation-gsuite
+- name: GraphOperation (Office365)
+  property_count: 4
+  slug: jumpcloud-graph-operation-office365
+- name: GraphOperation (PolicyGroup-Member)
+  property_count: 4
+  slug: jumpcloud-graph-operation-policy-group-member
+- name: GraphOperation (PolicyGroup)
+  property_count: 4
+  slug: jumpcloud-graph-operation-policy-group
+- name: GraphOperation (SystemGroup-Member)
+  property_count: 4
+  slug: jumpcloud-graph-operation-system-group-member
+- name: GraphOperation (SystemGroup)
+  property_count: 4
+  slug: jumpcloud-graph-operation-system-group
+- name: GraphOperation (System)
+  property_count: 4
+  slug: jumpcloud-graph-operation-system
+- name: GraphOperation (UserGroup-Owner)
+  property_count: 3
+  slug: jumpcloud-graph-operation-user-group-owner
+- name: GraphOperation (UserGroup)
+  property_count: 4
+  slug: jumpcloud-graph-operation-user-group
+- name: GraphOperation (User)
+  property_count: 4
+  slug: jumpcloud-graph-operation-user
+- name: Group
+  property_count: 8
+  slug: jumpcloud-group
+- name: GSuite
+  property_count: 8
+  slug: jumpcloud-gsuite
+- name: ImportUsersRequest
+  property_count: 3
+  slug: jumpcloud-import-users-request
+- name: Import Users Response
+  property_count: 4
+  slug: jumpcloud-import-users-response
+- name: IPList
+  property_count: 5
+  slug: jumpcloud-iplist
+- name: Job WorkResult
+  property_count: 7
+  slug: jumpcloud-job-workresult
+- name: jumpcloud.alerts.BulkDeleteRequest
+  property_count: 2
+  slug: jumpcloud-jumpcloud-alerts-bulk-delete-request
+- name: jumpcloud.alerts.BulkUpdateRequest
+  property_count: 4
+  slug: jumpcloud-jumpcloud-alerts-bulk-update-request
+- name: jumpcloud.alerts.ListAlertOccurrencesResponse
+  property_count: 2
+  slug: jumpcloud-jumpcloud-alerts-list-alert-occurrences-response
+- name: jumpcloud.apple_mdm.ADESettingPatchMask
+  property_count: 1
+  slug: jumpcloud-jumpcloud-apple-mdm-adesetting-patch-mask
+- name: jumpcloud.apple_mdm.EnableLostMode
+  property_count: 3
+  slug: jumpcloud-jumpcloud-apple-mdm-enable-lost-mode
+- name: jumpcloud.apple_mdm.EnrollmentProfilesGetAdueConfigResponse
+  property_count: 1
+  slug: jumpcloud-jumpcloud-apple-mdm-enrollment-profiles-get-adue-config-response
+- name: jumpcloud.apple_mdm.EnrollmentProfilesGetRedirectResponse
+  property_count: 1
+  slug: jumpcloud-jumpcloud-apple-mdm-enrollment-profiles-get-redirect-response
+- name: jumpcloud.apple_mdm.SetupAssistantOption
+  property_count: 0
+  slug: jumpcloud-jumpcloud-apple-mdm-setup-assistant-option
+- name: jumpcloud.apple_mdm.WelcomeScreen
+  property_count: 3
+  slug: jumpcloud-jumpcloud-apple-mdm-welcome-screen
+- name: jumpcloud.auth.PushVerification
+  property_count: 8
+  slug: jumpcloud-jumpcloud-auth-push-verification
+- name: 'Controls whether personal usage is allowed on a device provisioned
+
+    Refer https://developers.google.com/android/management/reference/rest/v1/enterprises.enrollmentTokens'
+  property_count: 0
+  slug: jumpcloud-jumpcloud-google-emm-allow-personal-usage
+- name: jumpcloud.google_emm.CreateEnterpriseRequest
+  property_count: 2
+  slug: jumpcloud-jumpcloud-google-emm-create-enterprise-request
+- name: jumpcloud.google_emm.EnrollmentToken
+  property_count: 13
+  slug: jumpcloud-jumpcloud-google-emm-enrollment-token
+- name: jumpcloud.google_emm.Enterprise
+  property_count: 10
+  slug: jumpcloud-jumpcloud-google-emm-enterprise
+- name: jumpcloud.google_emm.ProvisioningExtras
+  property_count: 11
+  slug: jumpcloud-jumpcloud-google-emm-provisioning-extras
+- name: jumpcloud.google_emm.SignupURL
+  property_count: 2
+  slug: jumpcloud-jumpcloud-google-emm-signup-url
+- name: jumpcloud.healthmonitoring.ListRulesResponse
+  property_count: 2
+  slug: jumpcloud-jumpcloud-healthmonitoring-list-rules-response
+- name: jumpcloud.healthmonitoring.Rule
+  property_count: 35
+  slug: jumpcloud-jumpcloud-healthmonitoring-rule
+- name: jumpcloud.healthmonitoring.RuleStatus
+  property_count: 0
+  slug: jumpcloud-jumpcloud-healthmonitoring-rule-status
+- name: jumpcloud.http.assets.AssetHistoryEvent
+  property_count: 6
+  slug: jumpcloud-jumpcloud-http-assets-asset-history-event
+- name: jumpcloud.http.assets.AssetListResponse
+  property_count: 2
+  slug: jumpcloud-jumpcloud-http-assets-asset-list-response
+- name: jumpcloud.http.assets.Asset
+  property_count: 3
+  slug: jumpcloud-jumpcloud-http-assets-asset
+- name: jumpcloud.http.assets.BatchUpdateAccessoryAssetsRequest
+  property_count: 3
+  slug: jumpcloud-jumpcloud-http-assets-batch-update-accessory-assets-request
+- name: jumpcloud.http.assets.CreateAssetRequest
+  property_count: 1
+  slug: jumpcloud-jumpcloud-http-assets-create-asset-request
+- name: jumpcloud.http.assets.DeviceAssetByJCSystemID
+  property_count: 7
+  slug: jumpcloud-jumpcloud-http-assets-device-asset-by-jcsystem-id
+- name: jumpcloud.http.saas_app_management.PublicAPIApplication
+  property_count: 12
+  slug: jumpcloud-jumpcloud-http-saas-app-management-public-apiapplication
+- name: jumpcloud.http.saas_app_management.PublicAPICatalogApplication
+  property_count: 5
+  slug: jumpcloud-jumpcloud-http-saas-app-management-public-apicatalog-application
+- name: jumpcloud.http.saas_app_management.PublicAPICreateApplicationRequest
+  property_count: 11
+  slug: jumpcloud-jumpcloud-http-saas-app-management-public-apicreate-application-request
+- name: jumpcloud.http.saas_app_management.PublicAPIListApplicationLicensesResponse
+  property_count: 3
+  slug: jumpcloud-jumpcloud-http-saas-app-management-public-apilist-application-licenses-response
+- name: jumpcloud.http.saas_app_management.PublicAPIListCatalogApplicationsResponse
+  property_count: 2
+  slug: jumpcloud-jumpcloud-http-saas-app-management-public-apilist-catalog-applications-response
+- name: jumpcloud.http.saas_app_management.PublicAPIUpdateApplicationRequest
+  property_count: 10
+  slug: jumpcloud-jumpcloud-http-saas-app-management-public-apiupdate-application-request
+- name: jumpcloud.identity_risk.GetRiskyIdentitiesResponse
+  property_count: 3
+  slug: jumpcloud-jumpcloud-identity-risk-get-risky-identities-response
+- name: jumpcloud.identity_risk.IdentityRiskStats
+  property_count: 9
+  slug: jumpcloud-jumpcloud-identity-risk-identity-risk-stats
+- name: jumpcloud.identity_risk.ListRiskEventsResponse
+  property_count: 2
+  slug: jumpcloud-jumpcloud-identity-risk-list-risk-events-response
+- name: jumpcloud.identity_risk.Profile
+  property_count: 13
+  slug: jumpcloud-jumpcloud-identity-risk-profile
+- name: jumpcloud.identity_risk.RiskEvent
+  property_count: 38
+  slug: jumpcloud-jumpcloud-identity-risk-risk-event
+- name: jumpcloud.identity_risk.RiskResolutionStatus
+  property_count: 0
+  slug: jumpcloud-jumpcloud-identity-risk-risk-resolution-status
+- name: 'NOTE: Do not use the same name for an RPC wrapper message and a nested message.
+
+    Previously, both the wrapper and nested messages were named TranslationRulesUpdateRequest.
+
+    This caused dynamic-gateway to misinterpret field mappings.
+
+    As a workaround, the nested message was renamed to IdmTranslationRulesUpdateRequest in IDM,
+
+    instead of changing the RPC wrapper message in SCIM. If dynamic-gateway is fixed, this may be reverted.
+
+    See Slack: https://thejumpcloud.slack.com/archives/C03LAL5MCEL/p1749447300486039'
+  property_count: 4
+  slug: jumpcloud-jumpcloud-idm-idm-translation-rules-update-request
+- name: jumpcloud.ingresso.AccessWorkflow
+  property_count: 24
+  slug: jumpcloud-jumpcloud-ingresso-access-workflow
+- name: jumpcloud.ingresso.AccessWorkflowSettings
+  property_count: 9
+  slug: jumpcloud-jumpcloud-ingresso-access-workflow-settings
+- name: jumpcloud.ingresso.CreateAccessRequestsRequest
+  property_count: 9
+  slug: jumpcloud-jumpcloud-ingresso-create-access-requests-request
+- name: jumpcloud.ingresso.CreateAccessWorkflowRequest
+  property_count: 22
+  slug: jumpcloud-jumpcloud-ingresso-create-access-workflow-request
+- name: jumpcloud.ingresso.GetAccessRequestResponse
+  property_count: 20
+  slug: jumpcloud-jumpcloud-ingresso-get-access-request-response
+- name: jumpcloud.ingresso.GetMaxApprovedEndTimeRequest
+  property_count: 3
+  slug: jumpcloud-jumpcloud-ingresso-get-max-approved-end-time-request
+- name: jumpcloud.ingresso.GetMaxApprovedEndTimeResponse
+  property_count: 3
+  slug: jumpcloud-jumpcloud-ingresso-get-max-approved-end-time-response
+- name: jumpcloud.ingresso.GetWorkflowAccessRequestResponse
+  property_count: 34
+  slug: jumpcloud-jumpcloud-ingresso-get-workflow-access-request-response
+- name: jumpcloud.insights.CustomReport
+  property_count: 12
+  slug: jumpcloud-jumpcloud-insights-custom-report
+- name: jumpcloud.insights.ReportView
+  property_count: 11
+  slug: jumpcloud-jumpcloud-insights-report-view
+- name: jumpcloud.insights.ScheduledReportRun
+  property_count: 13
+  slug: jumpcloud-jumpcloud-insights-scheduled-report-run
+- name: jumpcloud.insights.ScheduledReport
+  property_count: 20
+  slug: jumpcloud-jumpcloud-insights-scheduled-report
+- name: jumpcloud.microsoft_mdm.DownloadConfigFilesRequest
+  property_count: 0
+  slug: jumpcloud-jumpcloud-microsoft-mdm-download-config-files-request
+- name: jumpcloud.notifications.Channel
+  property_count: 11
+  slug: jumpcloud-jumpcloud-notifications-channel
+- name: jumpcloud.notifications.CreateChannelRequest
+  property_count: 1
+  slug: jumpcloud-jumpcloud-notifications-create-channel-request
+- name: jumpcloud.notifications.CreateChannelResponse
+  property_count: 1
+  slug: jumpcloud-jumpcloud-notifications-create-channel-response
+- name: jumpcloud.notifications.GetChannelResponse
+  property_count: 1
+  slug: jumpcloud-jumpcloud-notifications-get-channel-response
+- name: jumpcloud.notifications.ListChannelsResponse
+  property_count: 2
+  slug: jumpcloud-jumpcloud-notifications-list-channels-response
+- name: jumpcloud.notifications.SlackTestRequest
+  property_count: 3
+  slug: jumpcloud-jumpcloud-notifications-slack-test-request
+- name: jumpcloud.notifications.SlackTestResponse
+  property_count: 2
+  slug: jumpcloud-jumpcloud-notifications-slack-test-response
+- name: jumpcloud.notifications.UpdateChannelResponse
+  property_count: 1
+  slug: jumpcloud-jumpcloud-notifications-update-channel-response
+- name: jumpcloud.notifications.UpdateEmailSubscriptionsRequest
+  property_count: 1
+  slug: jumpcloud-jumpcloud-notifications-update-email-subscriptions-request
+- name: jumpcloud.organization_settings.ListFeatureSettingsResponse
+  property_count: 1
+  slug: jumpcloud-jumpcloud-organization-settings-list-feature-settings-response
+- name: jumpcloud.organization_settings.SavedViewCreateRequest
+  property_count: 7
+  slug: jumpcloud-jumpcloud-organization-settings-saved-view-create-request
+- name: jumpcloud.organization_settings.SavedView
+  property_count: 8
+  slug: jumpcloud-jumpcloud-organization-settings-saved-view
+- name: jumpcloud.organization_settings.SavedViewsResponse
+  property_count: 2
+  slug: jumpcloud-jumpcloud-organization-settings-saved-views-response
+- name: jumpcloud.organization_settings.Setting
+  property_count: 2
+  slug: jumpcloud-jumpcloud-organization-settings-setting
+- name: jumpcloud.partners.CommandResponse
+  property_count: 0
+  slug: jumpcloud-jumpcloud-partners-command-response
+- name: jumpcloud.partners.GetConfigurationResponse
+  property_count: 10
+  slug: jumpcloud-jumpcloud-partners-get-configuration-response
+- name: jumpcloud.partners.GetDeviceStateResponse
+  property_count: 3
+  slug: jumpcloud-jumpcloud-partners-get-device-state-response
+- name: jumpcloud.partners.SetConfigurationRequest
+  property_count: 4
+  slug: jumpcloud-jumpcloud-partners-set-configuration-request
+- name: jumpcloud.password.BatchDeleteRequest
+  property_count: 2
+  slug: jumpcloud-jumpcloud-password-batch-delete-request
+- name: jumpcloud.password.CustomBannedKeywordsResponse
+  property_count: 3
+  slug: jumpcloud-jumpcloud-password-custom-banned-keywords-response
+- name: jumpcloud.password.InsertRequest
+  property_count: 3
+  slug: jumpcloud-jumpcloud-password-insert-request
+- name: jumpcloud.password.PasswordPolicy
+  property_count: 39
+  slug: jumpcloud-jumpcloud-password-password-policy
+- name: jumpcloud.password.PutCustomBannedKeywordsRequest
+  property_count: 2
+  slug: jumpcloud-jumpcloud-password-put-custom-banned-keywords-request
+- name: jumpcloud.password.Response
+  property_count: 5
+  slug: jumpcloud-jumpcloud-password-response
+- name: jumpcloud.privileged_access.ExportDatabasesExcelRequest
+  property_count: 16
+  slug: jumpcloud-jumpcloud-privileged-access-export-databases-excel-request
+- name: jumpcloud.privileged_access.ExportServersExcelRequest
+  property_count: 17
+  slug: jumpcloud-jumpcloud-privileged-access-export-servers-excel-request
+- name: jumpcloud.privileged_access.GetConnectionsToExcelRequest
+  property_count: 13
+  slug: jumpcloud-jumpcloud-privileged-access-get-connections-to-excel-request
+- name: jumpcloud.privileged_access.GetCredentialWithSecretReply
+  property_count: 10
+  slug: jumpcloud-jumpcloud-privileged-access-get-credential-with-secret-reply
+- name: jumpcloud.privileged_access.GetDashboardOverviewReply
+  property_count: 10
+  slug: jumpcloud-jumpcloud-privileged-access-get-dashboard-overview-reply
+- name: jumpcloud.privileged_access.GetFolderLinkClosureReply
+  property_count: 4
+  slug: jumpcloud-jumpcloud-privileged-access-get-folder-link-closure-reply
+- name: jumpcloud.privileged_access.GetFolderLinkClosureRequest
+  property_count: 5
+  slug: jumpcloud-jumpcloud-privileged-access-get-folder-link-closure-request
+- name: jumpcloud.privileged_access.GetPamDashboardOverviewReply
+  property_count: 9
+  slug: jumpcloud-jumpcloud-privileged-access-get-pam-dashboard-overview-reply
+- name: jumpcloud.privileged_access.GetPasswordVaultStatusResponse
+  property_count: 8
+  slug: jumpcloud-jumpcloud-privileged-access-get-password-vault-status-response
+- name: jumpcloud.privileged_access.GetSelfUserReply
+  property_count: 12
+  slug: jumpcloud-jumpcloud-privileged-access-get-self-user-reply
+- name: jumpcloud.privileged_access.GetUserReply
+  property_count: 12
+  slug: jumpcloud-jumpcloud-privileged-access-get-user-reply
+- name: jumpcloud.privileged_access.ImportCredentialsCustomExcelInit
+  property_count: 8
+  slug: jumpcloud-jumpcloud-privileged-access-import-credentials-custom-excel-init
+- name: jumpcloud.pwm.BackupKey
+  property_count: 8
+  slug: jumpcloud-jumpcloud-pwm-backup-key
+- name: jumpcloud.pwm.Backup
+  property_count: 9
+  slug: jumpcloud-jumpcloud-pwm-backup
+- name: jumpcloud.pwm.Folder
+  property_count: 14
+  slug: jumpcloud-jumpcloud-pwm-folder
+- name: jumpcloud.pwm.GetUserDetailsByIdResponse
+  property_count: 19
+  slug: jumpcloud-jumpcloud-pwm-get-user-details-by-id-response
+- name: jumpcloud.pwm.MainOverviewResponse
+  property_count: 10
+  slug: jumpcloud-jumpcloud-pwm-main-overview-response
+- name: jumpcloud.pwm.SharedFolderPermission
+  property_count: 3
+  slug: jumpcloud-jumpcloud-pwm-shared-folder-permission
+- name: jumpcloud.service_accounts.AuthConfigParameter
+  property_count: 3
+  slug: jumpcloud-jumpcloud-service-accounts-auth-config-parameter
+- name: contains auth config response
+  property_count: 1
+  slug: jumpcloud-jumpcloud-service-accounts-create-auth-config-response
+- name: contains the new service account information
+  property_count: 4
+  slug: jumpcloud-jumpcloud-service-accounts-create-service-account-request
+- name: contains the response for creating a service account
+  property_count: 1
+  slug: jumpcloud-jumpcloud-service-accounts-create-service-account-response
+- name: contains the list of accounts for a given org / provider with pagination metadata
+  property_count: 2
+  slug: jumpcloud-jumpcloud-service-accounts-list-service-accounts-response
+- name: the service account object
+  property_count: 12
+  slug: jumpcloud-jumpcloud-service-accounts-service-account
+- name: LDAP Server Action
+  property_count: 0
+  slug: jumpcloud-ldap-server-action
+- name: LDAP Server
+  property_count: 4
+  slug: jumpcloud-ldap-server
+- name: ManageAssociations (GSuites)
+  property_count: 4
+  slug: jumpcloud-manage-associations-gsuite-account
+- name: ManageAssociations (Office365)
+  property_count: 4
+  slug: jumpcloud-manage-associations-office365-account
+- name: o365.ResourcesInsertByTenantIDRequest
+  property_count: 6
+  slug: jumpcloud-o365-resources-insert-by-tenant-idrequest
+- name: Office 365
+  property_count: 7
+  slug: jumpcloud-office365
+- name: Organization
+  property_count: 3
+  slug: jumpcloud-organization
+- name: PolicyCreateRequest
+  property_count: 4
+  slug: jumpcloud-policy-create-request
+- name: PolicyGroup
+  property_count: 7
+  slug: jumpcloud-policy-group
+- name: PolicyResult
+  property_count: 12
+  slug: jumpcloud-policy-result
+- name: PolicyTemplate
+  property_count: 12
+  slug: jumpcloud-policy-template
+- name: PolicyTemplateWithDetails
+  property_count: 9
+  slug: jumpcloud-policy-template-with-details
+- name: PolicyWithDetails
+  property_count: 6
+  slug: jumpcloud-policy-with-details
+- name: ProviderAdminReq
+  property_count: 11
+  slug: jumpcloud-provider-admin-req
+- name: ProviderContactPut
+  property_count: 2
+  slug: jumpcloud-provider-contact-put
+- name: ProviderDirectoryInsightsOrganizationsResponse
+  property_count: 2
+  slug: jumpcloud-provider-directory-insights-organizations-response
+- name: Provider
+  property_count: 6
+  slug: jumpcloud-provider
+- name: PushEndpointResponse
+  property_count: 6
+  slug: jumpcloud-push-endpoint-response
+- name: QueuedCommandList
+  property_count: 2
+  slug: jumpcloud-queued-command-list
+- name: RoleCreate
+  property_count: 5
+  slug: jumpcloud-role-create
+- name: RoleList
+  property_count: 2
+  slug: jumpcloud-role-list
+- name: Role
+  property_count: 10
+  slug: jumpcloud-role
+- name: RoleUpdate
+  property_count: 6
+  slug: jumpcloud-role-update
+- name: Samba Domain
+  property_count: 3
+  slug: jumpcloud-samba-domain
+- name: ScheduleOSUpdate
+  property_count: 3
+  slug: jumpcloud-schedule-osupdate
+- name: Scheduled Userstate Result
+  property_count: 4
+  slug: jumpcloud-scheduled-userstate-result
+- name: ScopeGroup
+  property_count: 9
+  slug: jumpcloud-scope-group
+- name: SoftwareApplicationCreate
+  property_count: 7
+  slug: jumpcloud-software-app-create
+- name: Software Application Package
+  property_count: 6
+  slug: jumpcloud-software-app
+- name: softwareAppStoredPackageVersionRequest
+  property_count: 3
+  slug: jumpcloud-software-app-stored-package-version-request
+- name: softwareAppStoredPackageVersionResponse
+  property_count: 3
+  slug: jumpcloud-software-app-stored-package-version-response
+- name: Subscription
+  property_count: 6
+  slug: jumpcloud-subscription
+- name: SyncroMappingRequest
+  property_count: 1
+  slug: jumpcloud-syncro-mapping-request
+- name: SystemGroupPost
+  property_count: 8
+  slug: jumpcloud-system-group-post
+- name: SystemGroup
+  property_count: 12
+  slug: jumpcloud-system-group
+- name: System Insights Apps
+  property_count: 21
+  slug: jumpcloud-system-insights-apps
+- name: System Insights Battery
+  property_count: 20
+  slug: jumpcloud-system-insights-battery
+- name: System Insights Chrome Extensions
+  property_count: 13
+  slug: jumpcloud-system-insights-chrome-extensions
+- name: system-insights-interface-details
+  property_count: 36
+  slug: jumpcloud-system-insights-interface-details
+- name: System Insights System Info
+  property_count: 17
+  slug: jumpcloud-system-insights-system-info
+- name: System Insights Users
+  property_count: 18
+  slug: jumpcloud-system-insights-users
+- name: SystemFDEKey
+  property_count: 1
+  slug: jumpcloud-systemfdekey
+- name: UserGroupPut
+  property_count: 8
+  slug: jumpcloud-user-group-put
+- name: UserGroup
+  property_count: 13
+  slug: jumpcloud-user-group
+- name: User
+  property_count: 13
+  slug: jumpcloud-user
+jsonld:
+- class_count: 120
+  name: Jumpcloud Context
+  property_count: 333
+  slug: jumpcloud-context
 layout: provider
 modified: '2026-09-16'
 name: JumpCloud
 nav: Providers
 network: true
-overview: 'JumpCloud publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 75 APIs, including Application Templates API, Applications API, Command Results API, and 72 more. Tagged areas include Identity, Directory Services, SSO, MFA, and Device Management.
+overview: 'JumpCloud publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 94 APIs, including Application Templates API, Applications API, Command Results API, and 91 more. Tagged areas include Identity, Directory Services, SSO, MFA, and Device Management.
 
 
-  The JumpCloud catalog on APIs.io includes 1 Spectral governance ruleset.
+  The JumpCloud catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  JumpCloud''s developer surface includes authentication, documentation, support, signup flow, pricing, engineering blog, and 7 more developer resources.'
-random_paper: 17
+  JumpCloud''s developer surface includes getting-started guide, authentication, documentation, support, signup flow, pricing, engineering blog, and 32 more developer resources.'
+plans:
+- name: JumpCloud Plans Pricing
+  plan_count: 6
+  slug: jumpcloud-plans-pricing
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -1738,46 +2871,46 @@ rules:
   name: JumpCloud API Rules
   rule_count: 61
   severity_counts:
-    error: 41
+    error: 36
     hint: 0
-    info: 4
-    warn: 16
+    info: 1
+    warn: 24
   slug: jumpcloud-rules
 score:
-  band: thin
-  composite: 35.3
+  band: strong
+  composite: 65.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: 1.56
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 25.5
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: 5.4
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 61.1
       weight: 0.1
-    base: 34.57
+    base: 58.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.26
+    uncapped: 65.84
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 41.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    artifact_dirs: 32
+    catalog_earned: 74.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 30.5
   facets:
-    access_clarity: 19.1
-    contract_governance: 13.6
-    contract_quality: 61.8
-    developer_ergonomics: 28.6
-    discoverability: 73.2
-    operational_transparency: 4.8
+    access_clarity: 59.6
+    contract_governance: 35.6
+    contract_quality: 82.8
+    developer_ergonomics: 48.3
+    discoverability: 76.8
+    operational_transparency: 35.7
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -1787,23 +2920,26 @@ score:
   previous_composite: 35.3
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 92
+      marker_coverage: 96.7
+      total: 91
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 25.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
-    score: 27.8
+    score: 61.1
 screenshot: https://apis.io/screenshots/jumpcloud/jumpcloud-2026-06-20T183831.png
 security:
 - kind: authentication
@@ -1813,7 +2949,15 @@ security:
 - kind: domain-security
   name: JumpCloud Domain Security
   slug: jumpcloud-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 3
+skills:
+- name: jumpcloud-application-crud
+  slug: jumpcloud-application-crud
+- name: jumpcloud-bulk-create-users
+  slug: jumpcloud-bulk-create-users
+- name: jumpcloud-saved-views-manage
+  slug: jumpcloud-saved-views-manage
 slug: jumpcloud
 tags:
 - Identity

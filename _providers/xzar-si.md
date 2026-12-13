@@ -1,0 +1,277 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  band_gated_from: agent-native
+  dimensions:
+    agent_card: false
+    agent_skills: documented
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: served
+    cli: na
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 43.7
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 6
+  human_in_the_loop: 0
+  name: Xzar Network Agentic Access
+  operation_count: 11
+  slug: xzar-si-agentic-access
+  summary_line: 11 operations · 6 acting
+api_count: 1
+apis:
+- baseURL: https://api.xzar.si
+  baseurl_source: declared
+  description: The Account API from Xzar Network — 3 operation(s) for account.
+  name: Xzar Network Account API
+  slug: xzar-si-account-api
+- baseURL: https://api.xzar.si
+  baseurl_source: declared
+  description: The Requests API from Xzar Network — 2 operation(s) for requests.
+  name: Xzar Network Requests API
+  slug: xzar-si-requests-api
+- baseURL: https://api.xzar.si
+  baseurl_source: declared
+  description: The Tasks API from Xzar Network — 6 operation(s) for tasks.
+  name: Xzar Network Tasks API
+  slug: xzar-si-tasks-api
+artifact_total: 9
+common:
+- group: agent
+  href: https://artifacts.apis.io/xzar-si/agentic-access/xzar-si-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/xzar-si-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/xzar-si/rules/xzar-si-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/xzar-si-rules.yml
+- group: design
+  href: https://artifacts.apis.io/xzar-si/json-ld/xzar-si-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/xzar-si-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/xzar-si/vocabulary/xzar-si-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/xzar-si-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/xzar-si/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/xzar-si/data-model/xzar-si-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/xzar-si-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/xzar-si/authentication/xzar-si-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/xzar-si-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/xzar-si/errors/xzar-si-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/xzar-si-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/xzar-si/conformance/xzar-si-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/xzar-si-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/xzar-si/llms/xzar-si-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/xzar-si-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/xzar-si/well-known/xzar-si-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/xzar-si-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/xzar-si/hosts/xzar-si-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/xzar-si-hosts.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://xzar.si/terms.html
+- group: start
+  title: ''
+  type: SignUp
+  url: https://xzar.si/signup.html
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://xzar.si/privacy.html
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://xzar.si/llms.txt
+- group: auth
+  href: https://artifacts.apis.io/xzar-si/security/xzar-si-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/xzar-si-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://xzar.si/
+created: '2026-11-28'
+description: Xzar Network provides short, actionable guides and resources that empower individuals and businesses to understand and protect their data privacy, especially around automotive data. The site offers a DIY car‑privacy guide, video episodes, and a lab that tests AI agents on real professional tasks. It also includes a storefront for purchasing detailed privacy guides and a contact point for support.
+jsonld:
+- class_count: 1
+  name: Xzar Si Context
+  property_count: 2
+  slug: xzar-si-context
+layout: provider
+modified: '2026-11-28'
+name: Xzar Network
+nav: Providers
+network: true
+overview: 'Xzar Network publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Account API, Requests API, and Tasks API. Tagged areas include Privacy, Automotive, Guides, Artificial Intelligence, and Business.
+
+
+  The Xzar Network catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Xzar Network''s developer surface includes authentication, signup flow, API reference, and 15 more developer resources.'
+random_paper: 18
+rules:
+- authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: Xzar Network API Rules
+  rule_count: 60
+  severity_counts:
+    error: 58
+    hint: 0
+    info: 1
+    warn: 1
+  slug: xzar-si-rules
+score:
+  band: thin
+  composite: 35.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.17
+  coverage:
+    artifact_dirs: 20
+    catalog_earned: 45.8
+    catalog_earned_first_party: 0.0
+    catalog_gap: 69.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.8
+  facets:
+    access_clarity: 27.7
+    contract_governance: 22.0
+    contract_quality: 61.7
+    developer_ergonomics: 24.9
+    discoverability: 69.6
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 36.0
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 3
+    mcp: unknown
+    skills: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: true
+    score: 0.0
+security:
+- kind: authentication
+  name: Xzar Network Authentication
+  slug: xzar-si-authentication
+  summary_line: 1 scheme
+- kind: domain-security
+  name: Xzar Network Domain Security
+  slug: xzar-si-domain-security
+  summary_line: TLSv1.3 · DMARC
+skill_count: 1
+skills:
+- name: xzar-main
+  slug: xzar-si-main
+slug: xzar-si
+tags:
+- Privacy
+- Automotive
+- Guides
+- Artificial Intelligence
+- Business
+website: https://xzar.si/
+---

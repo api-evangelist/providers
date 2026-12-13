@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 4
 apis:
 - baseURL: https://aai.openaire.eu
@@ -213,7 +215,7 @@ overview: 'OpenAIRE is listed with 4 APIs on the [APIs.io](https://apis.io/) net
 
 
   OpenAIRE''s developer surface includes changelog, documentation, support, engineering blog, signup flow, and 20 more developer resources.'
-random_paper: 19
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -229,7 +231,7 @@ rules:
   slug: openaire-rules
 score:
   band: thin
-  composite: 32.3
+  composite: 30.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -238,9 +240,9 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 32.69
+    base: 30.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.33
+    uncapped: 30.33
   coverage:
     artifact_dirs: 24
     catalog_earned: 57.8
@@ -248,12 +250,12 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.0
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
     contract_quality: 23.5
-    developer_ergonomics: 33.3
+    developer_ergonomics: 23.3
     discoverability: 69.6
     operational_transparency: 19.0
   jurisdiction:
@@ -276,8 +278,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

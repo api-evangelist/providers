@@ -22,7 +22,7 @@ name: Sisu Data
 nav: Providers
 network: true
 overview: Sisu Data is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Analytics, Augmented Analytics, Decision Intelligence, and Business Intelligence.
-random_paper: 23
+random_paper: 11
 slug: sisu-data
 tags:
 - Company

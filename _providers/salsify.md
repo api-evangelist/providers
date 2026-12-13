@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.5
-  scored_at: '2026-11-28'
+  score: 49.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -64,46 +66,187 @@ apis:
   baseurl_source: declared
   description: The Digital Assets API from Salsify — 5 operation(s) for digital assets.
   name: Salsify Digital Assets API
+  phrasing_intents:
+  - id: get-digital-asset
+    intent: Get one digital asset's metadata
+    question: How do I read the metadata of a single digital asset?
+  - id: bulk-read-digital-assets
+    intent: List digital assets in bulk
+    question: How do I list all digital assets in an organization?
+  - id: delete-multiple-digital-assets
+    intent: Delete several digital assets at once
+    question: How do I bulk delete digital assets?
+  - id: add-multiple-digital-assets
+    intent: Create several digital assets at once
+    question: How do I bulk create digital assets from URLs?
+  - id: update-multiple-digital-assets
+    intent: Update several digital assets at once
+    question: How do I update multiple digital assets in one request?
+  - id: update-digital-asset-metadata
+    intent: Update an asset's source URL
+    question: How do I change the source URL of an existing digital asset?
+  - id: create-a-digital-asset-metadata
+    intent: Create a digital asset from a URL
+    question: How do I create a digital asset from a public image URL?
+  - id: bulk-upsert-digital-assets
+    intent: Upsert many digital assets in one call
+    question: How do I create or replace many digital assets in one request?
+  phrasing_ops: 8
   slug: salsify-digital-assets-api
 - baseURL: https://app.salsify.com/api/orgs
   baseurl_source: contract
   description: The Export Runs API from Salsify — 2 operation(s) for export runs.
   name: Salsify Export Runs API
+  phrasing_intents:
+  - id: start-export-run
+    intent: Start an export run
+    question: How do I export all products from my Salsify org?
+  - id: get-export-status
+    intent: Check an export run's status
+    question: Has my export run finished?
+  phrasing_ops: 2
   slug: salsify-export-runs-api
 - baseURL: https://app.salsify.com/api/orgs
   baseurl_source: contract
   description: The Imports API from Salsify — 5 operation(s) for imports.
   name: Salsify Imports API
+  phrasing_intents:
+  - id: create-a-mount-point
+    intent: Create a mount point for file imports
+    question: How do I mount a file location so Salsify can pull product data from it?
+  - id: creating-a-json-import-from-a-mount-point
+    intent: Create a JSON import from a mount point
+    question: Can I create a JSON import that pulls data from a mount point?
+  - id: starting-an-import-run
+    intent: Start an import run
+    question: How do I kick off an import run for an import?
+  - id: updating-an-import-to-point-at-a-new-mount-point
+    intent: Point an import at a different mount point
+    question: Can I change which mount point an import pulls from?
+  - id: getting-the-status-of-an-import-run
+    intent: Check the status of an import run
+    question: Has my import run finished, and did it succeed?
+  phrasing_ops: 5
   slug: salsify-imports-api
 - baseURL: https://app.salsify.com/api/v1/orgs
   baseurl_source: declared
   description: The Lists API from Salsify — 1 operation(s) for lists.
   name: Salsify Lists API
+  phrasing_intents:
+  - id: add-list-members
+    intent: Add products to a list
+    question: How do I add products to a list?
+  - id: add-list-members-1
+    intent: Remove products from a list
+    question: How do I remove products from a list?
+  phrasing_ops: 2
   slug: salsify-lists-api
 - baseURL: https://app.salsify.com/api/v1/orgs
   baseurl_source: declared
   description: The <org ID> API from Salsify — 1 operation(s) for <org id>.
   name: Salsify <org ID> API
+  phrasing_intents:
+  - id: refresh-digital-assets
+    intent: Refresh digital assets
+    question: How do I refresh digital assets for an organization?
+  phrasing_ops: 1
   slug: salsify-org-id-api
 - baseURL: https://app.salsify.com/api/v1/orgs
   baseurl_source: declared
   description: The Products API from Salsify — 5 operation(s) for products.
   name: Salsify Products API
+  phrasing_intents:
+  - id: read-product-record
+    intent: Get one product record
+    question: How do I fetch a single product record by its ID?
+  - id: bulk-read-products
+    intent: List products in bulk
+    question: How do I pull a batch of products from my catalog?
+  - id: bulk-delete-products
+    intent: Delete many products at once
+    question: How do I delete a batch of products in one request?
+  - id: bulk-create-products
+    intent: Create many products at once
+    question: How do I create a batch of new products in one call?
+  - id: bulk-update-products
+    intent: Update many products at once
+    question: How do I update several products in one request?
+  - id: update-product
+    intent: Update a product
+    question: How do I change the properties of one product?
+  - id: delete-product
+    intent: Delete a product
+    question: How do I delete one product from my catalog?
+  - id: add-a-product
+    intent: Create a product
+    question: How do I create a new product in my catalog?
+  phrasing_ops: 9
   slug: salsify-products-api
 - baseURL: https://app.salsify.com/api/v1/orgs
   baseurl_source: declared
   description: The Properties API from Salsify — 4 operation(s) for properties.
   name: Salsify Properties API
+  phrasing_intents:
+  - id: read-property
+    intent: Get a property definition
+    question: What does a particular property represent in my product catalog?
+  - id: bulk-create-new-properties
+    intent: Create new properties in bulk
+    question: How do I add several new properties to my catalog at once?
+  - id: bulk-delete-properties
+    intent: Delete properties in bulk
+    question: Can I remove several properties from my organization in one request?
+  - id: delete-property
+    intent: Delete a property
+    question: How do I remove a single property from my organization?
+  - id: update-property
+    intent: Update a property's metadata
+    question: Can I change a property's metadata after it's created?
+  - id: bulk-upsert-properties
+    intent: Upsert properties in bulk
+    question: How do I create properties that don't exist yet but update ones that do?
+  phrasing_ops: 6
   slug: salsify-properties-api
 - baseURL: https://app.salsify.com/api/v1/orgs
   baseurl_source: declared
   description: The Record Types API from Salsify — 1 operation(s) for record types.
   name: Salsify Record Types API
+  phrasing_intents:
+  - id: read-record-types
+    intent: List record types
+    question: What record types are available in my organization?
+  phrasing_ops: 1
   slug: salsify-record-types-api
 - baseURL: https://app.salsify.com/api/v1/orgs
   baseurl_source: declared
   description: The Records API from Salsify — 6 operation(s) for records.
   name: Salsify Records API
+  phrasing_intents:
+  - id: read-record
+    intent: Read a Product Catalog record
+    question: How do I get the catalog record with a given product id?
+  - id: bulk-read-records
+    intent: List product records
+    question: Which products are in my catalog?
+  - id: bulk-create-records
+    intent: Create many product records
+    question: How do I import a batch of new products?
+  - id: bulk-update-records
+    intent: Update many product records
+    question: How do I update several product records in one request?
+  - id: bulk-delete-records
+    intent: Delete many product records
+    question: How do I remove several products at once?
+  - id: create-record
+    intent: Create a product record
+    question: How do I add a new product to the catalog?
+  - id: update-record
+    intent: Update a product record
+    question: How do I change the properties of an existing product?
+  - id: bulk-upsert-records
+    intent: Upsert many product records
+    question: How do I create new products and update existing ones in one call?
+  phrasing_ops: 9
   slug: salsify-records-api
 artifact_total: 36
 asyncapis:
@@ -371,7 +514,7 @@ overview: 'Salsify publishes 3 API contracts, indexed on the [APIs.io](https://a
 
 
   Salsify''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, signup flow, and 38 more developer resources.'
-random_paper: 9
+random_paper: 7
 rate_limits:
 - limit_count: 2
   name: Salsify Rate Limits
@@ -396,7 +539,7 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: strong
-  composite: 66.3
+  composite: 66.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -411,9 +554,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 60.28
+    base: 59.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.29
+    uncapped: 65.97
   coverage:
     artifact_dirs: 39
     catalog_earned: 52.5
@@ -421,12 +564,12 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
     contract_quality: 57.4
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 80.0
     operational_transparency: 69.0
   needs_work:
@@ -458,8 +601,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

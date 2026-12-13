@@ -15,37 +15,40 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: distinct
+    openapi_examples: partial
+    operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
-    rate_limit_signal: derived
-    reversibility_documented: documented
+    rate_limit_signal: verified
+    reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-28'
+  score: 44.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 2
@@ -53,7 +56,7 @@ agentic_access:
   operation_count: 46
   slug: neon-agentic-access
   summary_line: 46 operations · 26 acting · 2 human-in-the-loop
-api_count: 1
+api_count: 3
 apis:
 - description: The Neon Data API provides a secure, stateless HTTP interface to Neon Postgres databases, allowing developers to access and manage data directly from web browsers, serverless functions, and edge runti
   name: Neon Data API
@@ -85,7 +88,7 @@ apis:
   description: Manage Neon Auth configuration for branches, including OAuth providers, webhooks, and authentication settings.
   name: Neon Auth API
   phrasing_intents:
-  - id: getProjectBranchAuth
+  - id: getNeonAuth
     intent: Get the auth configuration of a branch
     question: Is auth enabled on my Neon branch and what OAuth providers are configured?
   - id: updateProjectBranchAuth
@@ -135,12 +138,12 @@ apis:
   description: Query consumption metrics for projects and accounts. Available for Scale, Business, and Enterprise plan accounts.
   name: Neon Consumption API
   phrasing_intents:
-  - id: getConsumptionHistoryPerAccount
-    intent: Get total account consumption
-    question: How much has my whole account consumed across all projects?
   - id: getConsumptionHistoryPerProject
     intent: Get consumption per project
     question: How much did each project in my account consume?
+  - id: getConsumptionHistoryPerAccount
+    intent: Get total account consumption
+    question: How much has my whole account consumed across all projects?
   phrasing_ops: 2
   slug: neon-consumption-api
 - baseURL: https://console.neon.tech/api/v2
@@ -269,11 +272,104 @@ apis:
     question: How do I reset a PostgreSQL role's password on a branch?
   phrasing_ops: 5
   slug: neon-roles-api
-artifact_total: 103
+- baseURL: https://console.neon.tech/api/v2
+  baseurl_source: declared
+  description: These methods allow you to inspect the AI Gateway endpoint for your Neon branches.
+  name: Neon AI Gateway API
+  slug: neon-ai-gateway-api
+- baseURL: https://console.neon.tech/api/v2
+  baseurl_source: declared
+  description: These methods allow you to create and manage API keys for your Neon account. For related information, see [Manage API keys](https://neon.com/docs/manage/api-keys).
+  name: Neon API Key API
+  slug: neon-api-key-api
+- baseURL: https://console.neon.tech/api/v2
+  baseurl_source: declared
+  description: These methods allow you to create and manage Neon Auth projects. Deprecated. See routes with the `Auth` tag instead.
+  name: Neon Auth (legacy) API
+  slug: neon-auth-legacy-api
+- baseURL: https://console.neon.tech/api/v2
+  baseurl_source: declared
+  description: These methods allow you to create and manage branches in your Neon project. For related information, see [Manage branches](https://neon.com/docs/manage/branches).
+  name: Neon Branch API
+  slug: neon-branch-api
+- baseURL: https://console.neon.tech/api/v2
+  baseurl_source: declared
+  description: These methods allow you to create and manage branchable object storage buckets and their objects.
+  name: Neon Buckets API
+  slug: neon-buckets-api
+- baseURL: https://console.neon.tech/api/v2
+  baseurl_source: declared
+  description: These methods allow you to issue and manage scoped credentials on your Neon branches.
+  name: Neon Credentials API
+  slug: neon-credentials-api
+- baseURL: https://console.neon.tech/api/v2
+  baseurl_source: declared
+  description: The DataAPI API from Neon, for dataapi.
+  name: Neon Data API
+  slug: neon-dataapi-api
+- baseURL: https://console.neon.tech/api/v2
+  baseurl_source: declared
+  description: These methods allow you to create and manage compute endpoints in your Neon project. For related information, see [Manage compute endpoints](https://neon.com/docs/manage/endpoints).
+  name: Neon Endpoint API
+  slug: neon-endpoint-api
+- baseURL: https://console.neon.tech/api/v2
+  baseurl_source: declared
+  description: These methods allow you to create and manage functions on your Neon branches.
+  name: Neon Functions API
+  slug: neon-functions-api
+- baseURL: https://console.neon.tech/api/v2
+  baseurl_source: declared
+  description: These methods allow you to query logs emitted by services running on your Neon branches.
+  name: Neon Logs API
+  slug: neon-logs-api
+- baseURL: https://console.neon.tech/api/v2
+  baseurl_source: declared
+  description: These methods allow you to view operation details for your Neon project. For related information, see [Operations](https://neon.com/docs/manage/operations).
+  name: Neon Operation API
+  slug: neon-operation-api
+- baseURL: https://console.neon.tech/api/v2
+  baseurl_source: declared
+  description: These methods allow you to manage your Neon organizations.
+  name: Neon Organizations API
+  slug: neon-organizations-api
+- baseURL: https://console.neon.tech/api/v2
+  baseurl_source: declared
+  description: These methods allow you to create and manage Neon projects. For related information, see [Manage projects](https://neon.com/docs/manage/projects).
+  name: Neon Project API
+  slug: neon-project-api
+- baseURL: https://console.neon.tech/api/v2
+  baseurl_source: declared
+  description: These methods allow you to enable and manage Realtime on your branches.
+  name: Neon Realtime API
+  slug: neon-realtime-api
+- baseURL: https://console.neon.tech/api/v2
+  baseurl_source: declared
+  description: These methods allow you to inspect Neon regions.
+  name: Neon Region API
+  slug: neon-region-api
+- baseURL: https://console.neon.tech/api/v2
+  baseurl_source: declared
+  description: These methods allow you to create and manage snapshots.
+  name: Neon Snapshot API
+  slug: neon-snapshot-api
+- baseURL: https://console.neon.tech/api/v2
+  baseurl_source: declared
+  description: These methods allow you to inspect branchable object storage state for Neon branches.
+  name: Neon Storage API
+  slug: neon-storage-api
+- baseURL: https://console.neon.tech/api/v2
+  baseurl_source: declared
+  description: These methods allow you to manage your Neon user account.
+  name: Neon Users API
+  slug: neon-users-api
+artifact_total: 210
 asyncapis:
 - description: 'Neon Auth webhooks deliver HTTP POST requests when authentication events occur, including OTP delivery, magic link delivery, and user creation. Webhooks can be used to replace built-in email delivery '
   name: Neon Auth Webhook Events
   slug: neon-auth-webhooks-asyncapi
+- description: ''
+  name: Neon Webhooks
+  slug: neon-webhooks
 collections:
 - collection_type: postman
   name: Neon Management API Keys API
@@ -339,6 +435,131 @@ collections:
   name: Neon Management API Keys Roles API
   slug: open-neon-roles-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/neon/well-known/neon-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/neon-security.txt
+- group: design
+  href: https://artifacts.apis.io/neon/rules/neon-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/neon-rules.yml
+- group: design
+  href: https://artifacts.apis.io/neon/rules/neon-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/neon-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/neon/rules/neon-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/neon-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/neon/json-ld/neon-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/neon-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/neon/vocabulary/neon-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/neon-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/neon/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/neon/asyncapi/neon-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/neon-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/neon/asyncapi/neon-auth-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/neon-auth-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/neon/data-model/neon-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/neon-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/neon/cli/neon-cli.yml
+  title: ''
+  type: CLI
+  url: cli/neon-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.neon.com/
+- group: design
+  href: https://artifacts.apis.io/neon/errors/neon-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/neon-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/neon/conformance/neon-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/neon-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/neon/overlays/neon-api-keys-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/neon-api-keys-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/neon/llms/neon-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/neon-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/neon/well-known/neon-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/neon-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/neon/hosts/neon-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/neon-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/neon/integrations/neon-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/neon-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/neon/vendors/neon-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/neon-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/neon/packages/neon-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/neon-packages.yml
+- group: build
+  href: https://artifacts.apis.io/neon/packages/neon-packages.yml
+  title: ''
+  type: Packages
+  url: packages/neon-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://neon.com/security
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://neon.com/docs/changelog
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://neon.com/docs/reference/api
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://neon.com/docs/realtime/quickstart
 - group: other
   href: https://artifacts.apis.io/neon/capabilities/neon-capability-edges.yml
   title: ''
@@ -454,6 +675,38 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/neon-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/neondatabase/postgres-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/neondatabase/electric
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/neondatabase/neon-for-agent-platforms
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/neondatabase/mcp-server-neon
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/neondatabase/examples
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/neondatabase/neon-pkgs
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://neon.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://neon.com/.well-known/skills/index.json
 created: '2025-03-07'
 description: Neon is a serverless Postgres platform that provides fully managed, scalable PostgreSQL databases optimized for modern cloud and edge application development. Their developer platform offers management APIs, data APIs, authentication services, and serverless drivers for building and automating database-driven workflows.
 features:
@@ -483,6 +736,33 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/neon.png
 json_schemas:
+- name: ActiveRegionsResponse
+  property_count: 1
+  slug: neon-active-regions-response
+- name: AddProjectJWKSRequest
+  property_count: 6
+  slug: neon-add-project-jwksrequest
+- name: AdvisorIssue
+  property_count: 10
+  slug: neon-advisor-issue
+- name: AnonymizedBranchStatusResponse
+  property_count: 8
+  slug: neon-anonymized-branch-status-response
+- name: ApiKeyCreateRequest
+  property_count: 1
+  slug: neon-api-key-create-request
+- name: ApiKeyCreateResponse
+  property_count: 2
+  slug: neon-api-key-create-response
+- name: ApiKeyRevokeResponse
+  property_count: 7
+  slug: neon-api-key-revoke-response
+- name: ApiKey
+  property_count: 5
+  slug: neon-api-key
+- name: ApiKeysListResponseItem
+  property_count: 6
+  slug: neon-api-keys-list-response-item
 - name: ApiKey
   property_count: 5
   slug: neon-apikey
@@ -494,22 +774,73 @@ json_schemas:
   slug: neon-apikeycreateresponse
 - name: AuthConfig
   property_count: 4
+  slug: neon-auth-config
+- name: AuthConfigUpdate
+  property_count: 1
+  slug: neon-auth-config-update
+- name: AuthDetailsResponse
+  property_count: 3
+  slug: neon-auth-details-response
+- name: AuthConfig
+  property_count: 4
   slug: neon-authconfig
 - name: AuthConfigUpdate
   property_count: 1
   slug: neon-authconfigupdate
+- name: BackupSchedule
+  property_count: 1
+  slug: neon-backup-schedule
+- name: BranchAiGateway
+  property_count: 2
+  slug: neon-branch-ai-gateway
+- name: BranchAnonymizedCreateRequest
+  property_count: 4
+  slug: neon-branch-anonymized-create-request
+- name: BranchCreateRequest
+  property_count: 2
+  slug: neon-branch-create-request
+- name: BranchRestoreRequest
+  property_count: 4
+  slug: neon-branch-restore-request
 - name: Neon Branch
   property_count: 11
   slug: neon-branch
+- name: BranchStorage
+  property_count: 4
+  slug: neon-branch-storage
+- name: BranchUpdateRequest
+  property_count: 1
+  slug: neon-branch-update-request
 - name: BranchCreateRequest
   property_count: 2
   slug: neon-branchcreaterequest
 - name: BranchUpdateRequest
   property_count: 1
   slug: neon-branchupdaterequest
+- name: BucketCreateRequest
+  property_count: 2
+  slug: neon-bucket-create-request
+- name: BucketObjectsDeletePrefixResponse
+  property_count: 1
+  slug: neon-bucket-objects-delete-prefix-response
+- name: BucketObjectsListResponse
+  property_count: 5
+  slug: neon-bucket-objects-list-response
+- name: BucketsListResponse
+  property_count: 1
+  slug: neon-buckets-list-response
+- name: ConnectionUri
+  property_count: 2
+  slug: neon-connection-uri
 - name: ConnectionUri
   property_count: 2
   slug: neon-connectionuri
+- name: ConsumptionHistoryPerAccount
+  property_count: 1
+  slug: neon-consumption-history-per-account
+- name: ConsumptionHistoryPerProject
+  property_count: 2
+  slug: neon-consumption-history-per-project
 - name: ConsumptionHistoryPerAccount
   property_count: 1
   slug: neon-consumptionhistoryperaccount
@@ -519,30 +850,132 @@ json_schemas:
 - name: ConsumptionMetric
   property_count: 6
   slug: neon-consumptionmetric
+- name: CreateCredentialRequest
+  property_count: 4
+  slug: neon-create-credential-request
+- name: CreateCredentialResponse
+  property_count: 9
+  slug: neon-create-credential-response
+- name: CredentialSecret
+  property_count: 3
+  slug: neon-credential-secret
+- name: CurrentUserInfoResponse
+  property_count: 14
+  slug: neon-current-user-info-response
+- name: CustomDomainRegisterRequest
+  property_count: 3
+  slug: neon-custom-domain-register-request
+- name: CustomDomain
+  property_count: 8
+  slug: neon-custom-domain
+- name: DataApiConfig
+  property_count: 5
+  slug: neon-data-api-config
+- name: DataApiConfigUpdate
+  property_count: 5
+  slug: neon-data-api-config-update
+- name: DataAPICreateRequest
+  property_count: 7
+  slug: neon-data-apicreate-request
+- name: DataAPICreateResponse
+  property_count: 1
+  slug: neon-data-apicreate-response
+- name: DataAPIReponse
+  property_count: 9
+  slug: neon-data-apireponse
+- name: DataAPIUpdateRequest
+  property_count: 1
+  slug: neon-data-apiupdate-request
 - name: DataApiConfig
   property_count: 5
   slug: neon-dataapiconfig
 - name: DataApiConfigUpdate
   property_count: 5
   slug: neon-dataapiconfigupdate
+- name: DatabaseCreateRequest
+  property_count: 1
+  slug: neon-database-create-request
 - name: Database
   property_count: 6
   slug: neon-database
+- name: DatabaseUpdateRequest
+  property_count: 1
+  slug: neon-database-update-request
 - name: DatabaseCreateRequest
   property_count: 1
   slug: neon-databasecreaterequest
 - name: DatabaseUpdateRequest
   property_count: 1
   slug: neon-databaseupdaterequest
+- name: EmptyResponse
+  property_count: 0
+  slug: neon-empty-response
+- name: EndpointCreateRequest
+  property_count: 1
+  slug: neon-endpoint-create-request
+- name: EndpointOperations
+  property_count: 2
+  slug: neon-endpoint-operations
+- name: EndpointResponse
+  property_count: 1
+  slug: neon-endpoint-response
 - name: Neon Compute Endpoint
   property_count: 14
   slug: neon-endpoint
+- name: EndpointUpdateRequest
+  property_count: 1
+  slug: neon-endpoint-update-request
 - name: EndpointCreateRequest
   property_count: 1
   slug: neon-endpointcreaterequest
+- name: EndpointsResponse
+  property_count: 1
+  slug: neon-endpoints-response
 - name: EndpointUpdateRequest
   property_count: 1
   slug: neon-endpointupdaterequest
+- name: FunctionDeployRequest
+  property_count: 4
+  slug: neon-function-deploy-request
+- name: JWKS
+  property_count: 9
+  slug: neon-jwks
+- name: ListCredentialsResponse
+  property_count: 1
+  slug: neon-list-credentials-response
+- name: Member
+  property_count: 5
+  slug: neon-member
+- name: NeonAuthAddOAuthProviderRequest
+  property_count: 6
+  slug: neon-neon-auth-add-oauth-provider-request
+- name: NeonAuthCreateIntegrationRequest
+  property_count: 5
+  slug: neon-neon-auth-create-integration-request
+- name: NeonAuthCreateIntegrationResponse
+  property_count: 8
+  slug: neon-neon-auth-create-integration-response
+- name: NeonAuthCreateNewUserRequest
+  property_count: 4
+  slug: neon-neon-auth-create-new-user-request
+- name: NeonAuthOauthProvider
+  property_count: 7
+  slug: neon-neon-auth-oauth-provider
+- name: NeonAuthUpdateOAuthProviderRequest
+  property_count: 5
+  slug: neon-neon-auth-update-oauth-provider-request
+- name: NeonFunctionUpdateRequest
+  property_count: 1
+  slug: neon-neon-function-update-request
+- name: OAuthProviderCreateRequest
+  property_count: 4
+  slug: neon-oauth-provider-create-request
+- name: OAuthProvider
+  property_count: 6
+  slug: neon-oauth-provider
+- name: OAuthProviderUpdateRequest
+  property_count: 3
+  slug: neon-oauth-provider-update-request
 - name: OAuthProvider
   property_count: 6
   slug: neon-oauthprovider
@@ -552,27 +985,108 @@ json_schemas:
 - name: OAuthProviderUpdateRequest
   property_count: 3
   slug: neon-oauthproviderupdaterequest
+- name: OperationResponse
+  property_count: 1
+  slug: neon-operation-response
 - name: Neon Operation
   property_count: 10
   slug: neon-operation
+- name: OperationsResponse
+  property_count: 1
+  slug: neon-operations-response
+- name: OrganizationMembersResponse
+  property_count: 1
+  slug: neon-organization-members-response
+- name: Organization
+  property_count: 10
+  slug: neon-organization
+- name: OrganizationsResponse
+  property_count: 1
+  slug: neon-organizations-response
 - name: Pagination
   property_count: 4
   slug: neon-pagination
+- name: PresignRequest
+  property_count: 3
+  slug: neon-presign-request
+- name: PresignResponse
+  property_count: 4
+  slug: neon-presign-response
+- name: ProjectBranchLogFieldValuesResponse
+  property_count: 2
+  slug: neon-project-branch-log-field-values-response
+- name: ProjectBranchLogFieldsResponse
+  property_count: 1
+  slug: neon-project-branch-log-fields-response
+- name: ProjectBranchLogsQueryRequest
+  property_count: 14
+  slug: neon-project-branch-logs-query-request
+- name: ProjectBranchLogsQueryResponse
+  property_count: 3
+  slug: neon-project-branch-logs-query-response
+- name: ProjectCreateRequest
+  property_count: 1
+  slug: neon-project-create-request
+- name: ProjectMemberRoleResponse
+  property_count: 12
+  slug: neon-project-member-role-response
 - name: Neon Project
   property_count: 15
   slug: neon-project
+- name: ProjectUpdateRequest
+  property_count: 1
+  slug: neon-project-update-request
 - name: ProjectCreateRequest
   property_count: 1
   slug: neon-projectcreaterequest
 - name: ProjectUpdateRequest
   property_count: 1
   slug: neon-projectupdaterequest
+- name: RealtimeOptions
+  property_count: 1
+  slug: neon-realtime-options
+- name: Realtime
+  property_count: 5
+  slug: neon-realtime
+- name: RealtimeSecret
+  property_count: 2
+  slug: neon-realtime-secret
+- name: RegionVPCEndpointServicesResponse
+  property_count: 2
+  slug: neon-region-vpcendpoint-services-response
+- name: RoleCreateRequest
+  property_count: 1
+  slug: neon-role-create-request
 - name: Role
   property_count: 6
   slug: neon-role
 - name: RoleCreateRequest
   property_count: 1
   slug: neon-rolecreaterequest
+- name: RotateCredentialResponse
+  property_count: 10
+  slug: neon-rotate-credential-response
+- name: Snapshot
+  property_count: 10
+  slug: neon-snapshot
+- name: SnapshotUpdateRequest
+  property_count: 1
+  slug: neon-snapshot-update-request
+- name: SpendingLimitUpdateRequest
+  property_count: 1
+  slug: neon-spending-limit-update-request
+- name: TransferProjectsToOrganizationRequest
+  property_count: 2
+  slug: neon-transfer-projects-to-organization-request
+- name: TriggerCreateRequest
+  property_count: 0
+  slug: neon-trigger-create-request
+- name: TriggerUpdateRequest
+  property_count: 0
+  slug: neon-trigger-update-request
+- name: VPCEndpointDetails
+  property_count: 5
+  slug: neon-vpcendpoint-details
 json_structures:
 - name: Neon Structure
   property_count: 0
@@ -587,13 +1101,13 @@ modified: '2026-09-16'
 name: Neon
 nav: Providers
 network: true
-overview: 'Neon publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Auth, API Keys API, Auth API, and 10 more. Tagged areas include Database, Serverless, PostgreSQL, Infrastructure, and Authentication.
+overview: 'Neon publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Auth, API Keys API, Auth API, and 28 more. Tagged areas include Database, Serverless, PostgreSQL, Infrastructure, and Authentication.
 
 
-  The Neon catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
+  The Neon catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Neon''s developer surface includes authentication, developer portal, engineering blog, pricing, signup flow, support, and 20 more developer resources.'
+  Neon''s developer surface includes CLI, changelog, API reference, getting-started guide, authentication, developer portal, engineering blog, and 53 more developer resources.'
 plans:
 - name: Neon Plans Pricing
   plan_count: 5
@@ -601,7 +1115,7 @@ plans:
 - name: Neon Price Estimates
   plan_count: 0
   slug: neon-price-estimates
-random_paper: 16
+random_paper: 12
 rate_limits:
 - limit_count: 3
   name: Neon Rate Limits
@@ -630,9 +1144,21 @@ rules:
     info: 1
     warn: 4
   slug: neon-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Neon API Rules
+  rule_count: 64
+  severity_counts:
+    error: 45
+    hint: 0
+    info: 1
+    warn: 18
+  slug: neon-rules
 score:
-  band: strong
-  composite: 56.4
+  band: exemplar
+  composite: 72.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -647,41 +1173,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.12
+    base: 69.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.45
+    uncapped: 71.99
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 59.5
+    artifact_dirs: 45
+    catalog_earned: 76.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 55.5
+    catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 15.6
   facets:
-    access_clarity: 80.9
-    contract_governance: 13.6
-    contract_quality: 64.4
-    developer_ergonomics: 45.7
-    discoverability: 64.3
-    operational_transparency: 35.7
+    access_clarity: 87.2
+    contract_governance: 31.8
+    contract_quality: 68.2
+    developer_ergonomics: 79.5
+    discoverability: 80.4
+    operational_transparency: 57.1
   previous_composite: 56.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 10
+      total: 28
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -698,7 +1227,7 @@ security:
 - kind: vulnerability-disclosure
   name: Neon Vulnerability Disclosure
   slug: neon-vulnerability-disclosure
-  summary_line: Hackerone
+  summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
   name: Neon Trust Center
   slug: neon-trust-center

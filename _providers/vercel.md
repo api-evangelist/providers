@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.2
-  scored_at: '2026-11-28'
+  score: 56.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -420,6 +422,70 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/vercel-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vercel/marketplace-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vercel/eve
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vercel/workflow
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vercel/vercel-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vercel/vercel-deploy-claude-code-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vercel/turborepo
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vercel/ai
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vercel/streamdown
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vercel/ai-elements
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vercel/chat
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vercel/board
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vercel/next-evals-oss
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vercel/slack-tools
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vercel/academy-starters
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.vercel.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://vercel.com/.well-known/agent-skills/index.json
 created: '2025-02-08'
 description: Vercel is a cloud platform that helps developers build, deploy, and scale modern web applications quickly and efficiently. It provides an optimized hosting environment for frontend frameworks like Next.js (which it created), as well as other React, Vue, Angular, and static site projects. Vercel automates workflows for continuous deployment, edge caching, and serverless functions, so developers can push code changes and see them live almost instantly.
 examples:
@@ -489,7 +555,7 @@ overview: 'Vercel publishes 2 API contracts, indexed on the [APIs.io](https://ap
   The Vercel catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Vercel''s developer surface includes authentication, engineering blog, changelog, documentation, support, pricing, signup flow, and 47 more developer resources.'
+  Vercel''s developer surface includes authentication, engineering blog, changelog, documentation, support, pricing, signup flow, and 63 more developer resources.'
 plans:
 - name: Vercel Plans Pricing
   plan_count: 3
@@ -497,7 +563,7 @@ plans:
 - name: Vercel Price Estimates
   plan_count: 0
   slug: vercel-price-estimates
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 6
   name: Vercel Rate Limits
@@ -540,7 +606,7 @@ rules:
   slug: vercel-rules
 score:
   band: strong
-  composite: 63.9
+  composite: 65.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -555,22 +621,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.55
+    base: 62.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.87
+    uncapped: 65.29
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 62.5
     catalog_earned_first_party: 12.0
     catalog_gap: 52.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.4
   facets:
     access_clarity: 87.2
     contract_governance: 13.6
     contract_quality: 66.1
-    developer_ergonomics: 63.1
+    developer_ergonomics: 70.2
     discoverability: 68.3
     operational_transparency: 50.0
   jurisdiction:
@@ -593,8 +659,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-28'
+  score: 24.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -65,6 +67,11 @@ apis:
   slug: grip-fyi-embed-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/grip-fyi/capabilities/grip-fyi-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/grip-fyi-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/grip-fyi/agentic-access/grip-fyi-agentic-access.yml
   title: ''
@@ -172,7 +179,7 @@ overview: 'GRIP publishes 1 API contract, indexed on the [APIs.io](https://apis.
 
 
   The GRIP catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 1
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 74
@@ -203,11 +210,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 26.92
+    base: 26.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.68
+    uncapped: 24.66
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
@@ -218,7 +225,7 @@ score:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 63.3
-    developer_ergonomics: 6.4
+    developer_ergonomics: 6.3
     discoverability: 71.7
     operational_transparency: 0.0
   needs_work:
@@ -244,12 +251,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/grip-fyi/grip-fyi-2026-12-08T213332.png
 security:
 - kind: domain-security
   name: GRIP Domain Security

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 5.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Credential-gated HTTPS API behind the Nisos Ascend human risk management platform. Its existence and base URL are established from Nisos''s own production build: the Ascend console''s configuration modu'
@@ -162,7 +164,7 @@ plans:
 - name: Nisos Plans Pricing
   plan_count: 0
   slug: nisos-plans-pricing
-random_paper: 10
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Nisos Rate Limits
@@ -178,9 +180,9 @@ score:
       mean: 13.3
       score: 17.6
       weight: 0.15
-    base: 18.1
+    base: 18.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.75
+    uncapped: 18.72
   coverage:
     artifact_dirs: 16
     catalog_earned: 37.0
@@ -193,7 +195,7 @@ score:
     access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 73.2
     operational_transparency: 0.0
   jurisdiction:
@@ -213,8 +215,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

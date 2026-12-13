@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 7
 apis:
 - description: The Custody API in the Northern Trust API Store gives institutional clients programmatic access to global custody data — holdings, positions, safekept assets, settlements, and account-level custody in
@@ -202,7 +204,7 @@ press:
 - date: ''
   title: Uncovering Alpha In The Networked Economy
   url: https://www.northerntrust.com/content/dam/northerntrust/pws/nt/documents/asset-management/uncovering-alpha-in-the-networked-economy.pdf
-random_paper: 21
+random_paper: 19
 scopes:
 - name: Northern Trust Scopes
   scope_count: 10
@@ -219,9 +221,9 @@ score:
       mean: 20.4
       score: 26.8
       weight: 0.15
-    base: 25.66
+    base: 25.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.62
+    uncapped: 26.56
   coverage:
     artifact_dirs: 18
     catalog_earned: 40.0
@@ -234,7 +236,7 @@ score:
     access_clarity: 8.5
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 13.1
+    developer_ergonomics: 12.8
     discoverability: 78.6
     operational_transparency: 11.9
   jurisdiction:
@@ -253,8 +255,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 26.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

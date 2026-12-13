@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,100 +44,340 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.7
-  scored_at: '2026-11-28'
+  score: 39.7
+  scored_at: '2026-12-12'
 api_count: 5
 apis:
 - baseURL: https://api.copper.co/platform
   baseurl_source: declared
   description: The Accounts API from Copper.co — 1 operation(s) for accounts.
   name: Copper.co Accounts API
+  phrasing_intents:
+  - id: getAccounts
+    intent: Get deprecated accounts (deprecated)
+    question: Is the old accounts endpoint still supported?
+  phrasing_ops: 1
   slug: copper-co-accounts-api
 - baseURL: https://api.copper.co/platform
   baseurl_source: declared
   description: The address-book API from Copper.co — 2 operation(s) for address-book.
   name: Copper.co Address Book API
+  phrasing_intents:
+  - id: getCryptoAddresses
+    intent: List crypto addresses in the address book
+    question: Which crypto addresses are in our address book?
+  - id: postCryptoAddresses
+    intent: Add a crypto address to the address book
+    question: How do I add a new crypto address to the address book?
+  - id: deleteCryptoAddressesByCryptoAddressId
+    intent: Deactivate a crypto address
+    question: How do I deactivate a crypto address?
+  - id: getCryptoAddressesByCryptoAddressId
+    intent: Get a crypto address
+    question: What are the details of one crypto address?
+  phrasing_ops: 4
   slug: copper-co-address-book-api
 - baseURL: https://api.copper.co/platform
   baseurl_source: declared
   description: The blockchain API from Copper.co — 1 operation(s) for blockchain.
   name: Copper.co Blockchain API
+  phrasing_intents:
+  - id: postBlockchainValidateAddress
+    intent: Validate a blockchain address
+    question: Is a given wallet address valid for a currency?
+  phrasing_ops: 1
   slug: copper-co-blockchain-api
 - baseURL: https://api.copper.co/platform
   baseurl_source: declared
   description: The clearloop API from Copper.co — 9 operation(s) for clearloop.
   name: Copper.co Clearloop API
+  phrasing_intents:
+  - id: getClearloopActions
+    intent: List ClearLoop actions
+    question: What ClearLoop actions have been taken on my portfolio?
+  - id: getClearloopActionsByActionId
+    intent: Get a ClearLoop action
+    question: What happened in a specific ClearLoop action?
+  - id: getClearloopBalances
+    intent: Get ClearLoop balances
+    question: How much is available in my ClearLoop balances?
+  - id: getClearloopExchanges
+    intent: List ClearLoop exchanges
+    question: Which exchanges support ClearLoop?
+  - id: getClearloopExchangesByExchangeId
+    intent: Get a ClearLoop exchange
+    question: What are the details of one ClearLoop exchange?
+  - id: getClearloopPortfolios
+    intent: List ClearLoop portfolios
+    question: What portfolios exist in ClearLoop?
+  - id: getClearloopPortfoliosByPortfolioId
+    intent: Get a ClearLoop portfolio
+    question: What are the details of one ClearLoop portfolio?
+  - id: getClearloopSettlements
+    intent: List ClearLoop settlements
+    question: Which ClearLoop settlements have been processed?
+  phrasing_ops: 9
   slug: copper-co-clearloop-api
 - baseURL: https://api.copper.co/platform
   baseurl_source: declared
   conformant_ops: 0
   description: The currencies API from Copper.co — 3 operation(s) for currencies.
   name: Copper.co Currencies API
+  phrasing_intents:
+  - id: getCurrencies
+    intent: List supported currencies
+    question: Which currencies does Copper support?
+  - id: getCurrenciesByCurrency}{mainCurrency
+    intent: Get a currency pair
+    question: What is the exchange rate between two currencies?
+  - id: getCurrenciesByCurrency}{mainCurrencyTradingFees
+    intent: Estimate trading fees for a currency pair
+    question: How much will trading fees cost for a given amount in a currency pair?
+  phrasing_ops: 3
   slug: copper-co-currencies-api
 - baseURL: https://api.copper.co/platform
   baseurl_source: declared
   description: The deposit-targets API from Copper.co — 2 operation(s) for deposit-targets.
   name: Copper.co Deposit Targets API
+  phrasing_intents:
+  - id: getDepositTargets
+    intent: List deposit targets
+    question: Which deposit targets does my portfolio hold?
+  - id: postDepositTargets
+    intent: Create a deposit target
+    question: How do I add a new deposit target for a portfolio?
+  - id: patchDepositTargetsByDepositTargetId
+    intent: Activate a currency on a deposit target
+    question: How do I activate a currency on an existing deposit target?
+  phrasing_ops: 3
   slug: copper-co-deposit-targets-api
 - baseURL: https://api.copper.co/platform
   baseurl_source: declared
   description: The Exchange API from Copper.co — 1 operation(s) for exchange.
   name: Copper.co Exchange API
+  phrasing_intents:
+  - id: postExchange
+    intent: Execute an exchange action
+    question: How do I execute an exchange action on Hyperliquid?
+  phrasing_ops: 1
   slug: copper-co-exchange-api
 - baseURL: https://api.copper.co/platform
   baseurl_source: declared
   description: The files API from Copper.co — 1 operation(s) for files.
   name: Copper.co Files API
+  phrasing_intents:
+  - id: getFilesByFileId
+    intent: Download a file
+    question: How do I download a file by its ID?
+  phrasing_ops: 1
   slug: copper-co-files-api
 - baseURL: https://api.copper.co/platform
   baseurl_source: declared
   description: The lending API from Copper.co — 34 operation(s) for lending.
   name: Copper.co Lending API
+  phrasing_intents:
+  - id: getOrganizationsByOrganizationIdLoans
+    intent: List an organization's loans
+    question: Which loans does an organization have outstanding?
+  - id: patchOrganizationsByOrganizationIdLoans
+    intent: Dry-run a loan's LTV or collateral needed
+    question: Is it possible to see what a loan would be worth in LTV before committing?
+  - id: postOrganizationsByOrganizationIdLoans
+    intent: Create a loan
+    question: How do I lend money to a counterparty?
+  - id: patchOrganizationsByOrganizationIdLoansByAcceptExtensionLoanId
+    intent: Accept a borrower's loan term extension
+    question: Can a borrower ask to extend a loan's maturity, and how does the lender accept it?
+  - id: patchOrganizationsByOrganizationIdLoansByAcceptInterestLoanId
+    intent: Accept a borrower's interest payment request
+    question: How does a borrower ask the lender to accept their interest payment?
+  - id: patchOrganizationsByOrganizationIdLoansByAcceptLoanId
+    intent: Accept a loan offer
+    question: How does a borrower accept a loan offer?
+  - id: patchOrganizationsByOrganizationIdLoansByAcceptRebalanceLoanId
+    intent: Accept a borrower's loan rebalance request
+    question: Can a borrower ask to rebalance a loan, and how does the lender accept it?
+  - id: patchOrganizationsByOrganizationIdLoansByAcceptRepaymentLoanId
+    intent: Accept a borrower's loan repayment
+    question: Can a borrower repay a loan early, and how does the lender accept it?
+  phrasing_ops: 36
   slug: copper-co-lending-api
 - baseURL: https://api.copper.co/platform
   baseurl_source: declared
   description: The network API from Copper.co — 1 operation(s) for network.
   name: Copper.co Network API
+  phrasing_intents:
+  - id: getOrganizationsByOrganizationIdCounterparties
+    intent: List counterparties on my network
+    question: Who are the counterparties on my Copper Network?
+  phrasing_ops: 1
   slug: copper-co-network-api
 - baseURL: https://api.copper.co/platform
   baseurl_source: declared
   description: The orders API from Copper.co — 8 operation(s) for orders.
   name: Copper.co Orders API
+  phrasing_intents:
+  - id: postDryRunOrders
+    intent: Preview an order without placing it
+    question: Can I preview a buy or sell order before placing it?
+  - id: getOrders
+    intent: List orders
+    question: Which orders have I placed?
+  - id: postOrders
+    intent: Place a single order
+    question: How do I place a buy or sell order?
+  - id: postOrders
+    intent: Bulk create orders
+    question: How do I create many orders in one request?
+  - id: patchOrdersByAcceptOtcOrderId
+    intent: Accept a counterparty settlement order
+    question: How do I accept a counterparty's settlement order?
+  - id: patchOrdersByCancelOrderId
+    intent: Cancel an order
+    question: How do I cancel an order I placed?
+  - id: patchOrdersByCoSignOrderId
+    intent: Co-sign an order
+    question: How do I co-sign an order?
+  - id: getOrdersByOrderId
+    intent: Get an order
+    question: What is the status of one order?
+  phrasing_ops: 10
   slug: copper-co-orders-api
 - baseURL: https://api.copper.co/platform
   baseurl_source: declared
   description: The organizations API from Copper.co — 3 operation(s) for organizations.
   name: Copper.co Organizations API
+  phrasing_intents:
+  - id: getOrganizations
+    intent: List organizations
+    question: Which organizations exist in Copper?
+  - id: getOrganizationsByOrganizationIdActivities
+    intent: List an organization's activities
+    question: What activities have happened in an organization?
+  - id: getOrganizationsByOrganizationIdMembers
+    intent: List members of an organization
+    question: Who are the members of an organization?
+  phrasing_ops: 3
   slug: copper-co-organizations-api
 - baseURL: https://api.copper.co/platform
   baseurl_source: declared
   description: The portfolios API from Copper.co — 2 operation(s) for portfolios.
   name: Copper.co Portfolios API
+  phrasing_intents:
+  - id: getPortfolios
+    intent: List portfolios
+    question: Which portfolios exist in my organization?
+  - id: postPortfolios
+    intent: Create a portfolio
+    question: How do I create a new portfolio for an organization?
+  - id: deletePortfoliosByPortfolioId
+    intent: Archive a portfolio
+    question: How do I archive a portfolio?
+  - id: getPortfoliosByPortfolioId
+    intent: Get a portfolio
+    question: What are the details of one portfolio?
+  phrasing_ops: 4
   slug: copper-co-portfolios-api
 - baseURL: https://api.copper.co/platform
   baseurl_source: declared
   description: The reports API from Copper.co — 6 operation(s) for reports.
   name: Copper.co Reports API
+  phrasing_intents:
+  - id: postReportsLending
+    intent: Create a lending report
+    question: How do I generate a report of lending activity for one organization?
+  - id: postReportsOrdersNet
+    intent: Create an orders net report
+    question: How do I get a net report of terminated orders?
+  - id: postReportsStakeOrders
+    intent: Create a stake orders report
+    question: How do I report on stake orders that were terminated?
+  - id: postReportsStakeRewards
+    intent: Create a stake rewards report
+    question: How do I report on staking rewards earned?
+  - id: postReportsWalletsNetAssetValues
+    intent: Create a net asset value report
+    question: How do I get a net asset value statement for a date range?
+  - id: postReportsWalletsWalletsSnapshots
+    intent: Create a balance snapshot report
+    question: How do I get a snapshot of wallet balances over time?
+  phrasing_ops: 6
   slug: copper-co-reports-api
 - baseURL: http://0.0.0.0:3010
   baseurl_source: contract
   description: The Sign Async API from Copper.co — 2 operation(s) for sign async.
   name: Copper.co Sign Async API
+  phrasing_intents:
+  - id: postSignAsync
+    intent: Sign a transaction asynchronously
+    question: How do I sign a transaction request without waiting for the signature?
+  - id: getSignAsyncByTransactionRequestId
+    intent: Check an async sign request
+    question: Has my async transaction request been signed yet?
+  phrasing_ops: 2
   slug: copper-co-sign-async-api
 - baseURL: https://api.copper.co/platform
   baseurl_source: declared
   description: The stake API from Copper.co — 3 operation(s) for stake.
   name: Copper.co Stake API
+  phrasing_intents:
+  - id: getStakingActiveStakes
+    intent: List staked positions that are active
+    question: Which positions am I currently staking in?
+  - id: getStakingOutstandingStakes
+    intent: List staked positions that are outstanding
+    question: What staking positions are still outstanding?
+  - id: getStakingPendingStakes
+    intent: List staked positions waiting to start
+    question: Which staking positions are still pending?
+  phrasing_ops: 3
   slug: copper-co-stake-api
 - baseURL: https://api.copper.co/platform
   baseurl_source: declared
   description: The trades API from Copper.co — 19 operation(s) for trades.
   name: Copper.co Trades API
+  phrasing_intents:
+  - id: getTrades
+    intent: List trades
+    question: Which trades has my organization done?
+  - id: postTrades
+    intent: Initiate a new trade
+    question: How do I start a new trade with a counterparty?
+  - id: patchTradesByAcceptClosureTradeId
+    intent: Accept a pending trade closure
+    question: How do I accept a trade closure my counterparty initiated?
+  - id: patchTradesByAcceptDefaultTradeId
+    intent: Accept a pending trade default
+    question: How do I accept a trade default my counterparty flagged?
+  - id: patchTradesByAcceptTradeId
+    intent: Accept a trade
+    question: How do I accept a trade offer from a counterparty?
+  - id: patchTradesByCancelClosureTradeId
+    intent: Cancel a pending trade closure
+    question: How do I stop a trade closure before it is accepted?
+  - id: patchTradesByCancelCollateralTopUpTradeId
+    intent: Cancel a pending collateral top-up request
+    question: How do I withdraw a collateral top-up request before the counterparty reviews it?
+  - id: patchTradesByCancelCollateralTradeId
+    intent: Cancel a pending collateral release request
+    question: How do I stop a collateral release request before it is reviewed?
+  phrasing_ops: 20
   slug: copper-co-trades-api
 - baseURL: https://api.copper.co/platform
   baseurl_source: declared
   description: The wallets API from Copper.co — 2 operation(s) for wallets.
   name: Copper.co Wallets API
+  phrasing_intents:
+  - id: getWallets
+    intent: List wallets with balances
+    question: Which wallets in my portfolio have a balance?
+  - id: postWallets
+    intent: Create a wallet
+    question: How do I open a new wallet in a portfolio?
+  - id: getWalletsByWalletId
+    intent: Get a wallet's details
+    question: What are the details of one wallet?
+  phrasing_ops: 3
   slug: copper-co-wallets-api
 artifact_total: 45
 asyncapis:
@@ -389,7 +631,7 @@ overview: 'Copper.co publishes 5 API contracts, indexed on the [APIs.io](https:/
 
 
   Copper.co''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, pricing, and 30 more developer resources.'
-random_paper: 20
+random_paper: 8
 rate_limits:
 - limit_count: 4
   name: Copper.co Rate Limits
@@ -409,7 +651,7 @@ rules:
   slug: copper-co-rules
 score:
   band: strong
-  composite: 56.0
+  composite: 55.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -424,9 +666,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 53.69
+    base: 53.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.01
+    uncapped: 55.69
   coverage:
     artifact_dirs: 33
     catalog_earned: 56.5
@@ -434,12 +676,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 54.9
-    developer_ergonomics: 71.4
+    developer_ergonomics: 69.8
     discoverability: 80.0
     operational_transparency: 57.1
   jurisdiction:
@@ -472,8 +714,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 22.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

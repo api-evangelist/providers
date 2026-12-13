@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,14 +46,14 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.6
-  scored_at: '2026-11-28'
+  score: 24.8
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Alcoven provides a collaborative project management platform with AI integration. Public API documentation is not publicly accessible and requires authentication.
   name: Alcoven API
   slug: alcoven-api
-artifact_total: 7
+artifact_total: 6
 common:
 - group: commercial
   href: https://artifacts.apis.io/alcoven-co/plans/alcoven-co-plans-pricing.yml
@@ -136,6 +138,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/alcoven-co-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/alcoven/skills
 coverage:
   checked: '2026-11-01'
   detail: API documentation is behind a login page requiring authentication.
@@ -159,48 +165,43 @@ network: true
 overview: 'Alcoven is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include AI Collaboration, Project Management, Team Collaboration, Productivity, and ChatGPT.
 
 
-  Alcoven''s developer surface includes pricing, signup flow, engineering blog, and 15 more developer resources.'
+  Alcoven''s developer surface includes pricing, signup flow, engineering blog, and 16 more developer resources.'
 plans:
 - name: Alcoven Plans Pricing
   plan_count: 3
   slug: alcoven-co-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Alcoven Rate Limits
   slug: alcoven-co-rate-limits
-scopes:
-- name: Alcoven Scopes
-  scope_count: 0
-  slug: alcoven-co-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 23.7
+  composite: 23.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: -0.21
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 13.7
       weight: 0.15
-    base: 22.42
+    base: 23.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.68
+    uncapped: 23.45
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 8.6
     discoverability: 60.0
     operational_transparency: 4.8
   jurisdiction:
@@ -226,14 +227,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 13.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/alcoven-co/alcoven-co-2026-12-08T191851.png
 security:
 - kind: authentication
   name: Alcoven Authentication

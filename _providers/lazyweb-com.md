@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,8 +36,9 @@ agent_readiness:
     mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: distinct
+    openapi_examples: partial
+    operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.2
-  scored_at: '2026-11-28'
+  score: 41.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -112,8 +114,18 @@ apis:
   description: The .well Known API from lazyweb-com — 2 operation(s) for .well known.
   name: lazyweb-com .well Known API
   slug: lazyweb-com-well-known-api
+- baseURL: https://www.lazyweb.com
+  baseurl_source: declared
+  description: The Public API from lazyweb-com, for public.
+  name: lazyweb-com Public API
+  slug: lazyweb-com-public-api
 artifact_total: 31
 common:
+- group: other
+  href: https://artifacts.apis.io/lazyweb-com/capabilities/lazyweb-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/lazyweb-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/lazyweb-com/agentic-access/lazyweb-com-agentic-access.yml
   title: ''
@@ -260,6 +272,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/lazyweb-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://lazyweb.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.lazyweb.com/.well-known/agent-skills/index.json
 created: '2026-10-30'
 description: Lazyweb provides an AI‑driven product growth platform that automates experimentation, data‑driven insights, and revenue optimization for SaaS companies. The service offers a free starter tier, integrates with popular tools, and showcases case studies from brands like Duolingo, Dropbox, and Airbnb. It positions itself as a no‑code solution for rapid growth testing and continuous optimization, with a public API for accessing growth metrics and experiment results.
 json_schemas:
@@ -280,18 +300,18 @@ modified: '2026-10-30'
 name: lazyweb-com
 nav: Providers
 network: true
-overview: 'lazyweb-com publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Antigravity.md API, Chatgpt.md API, Claude.md API, and 8 more. Tagged areas include Company, Software-as-a-Service, Growth, Artificial Intelligence, and No-Code.
+overview: 'lazyweb-com publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Antigravity.md API, Chatgpt.md API, Claude.md API, and 9 more. Tagged areas include Company, Software-as-a-Service, Growth, Artificial Intelligence, and No-Code.
 
 
   The lazyweb-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  lazyweb-com''s developer surface includes authentication, API reference, pricing, support, and 27 more developer resources.'
+  lazyweb-com''s developer surface includes authentication, API reference, pricing, support, and 30 more developer resources.'
 plans:
 - name: lazyweb-com Plans Pricing
   plan_count: 3
   slug: lazyweb-com-plans-pricing
-random_paper: 12
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: lazyweb-com Rate Limits
@@ -309,21 +329,16 @@ rules:
     info: 1
     warn: 1
   slug: lazyweb-com-rules
-scopes:
-- name: lazyweb-com Scopes
-  scope_count: 0
-  slug: lazyweb-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 47.6
+  composite: 46.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.51
+      contribution: 1.14
       facet: regulatory
       mean: 15.1
-      score: 31.8
+      score: 22.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -331,22 +346,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.85
+    base: 45.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.64
+    uncapped: 46.18
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 66.2
     catalog_earned_first_party: 12.0
     catalog_gap: 48.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.4
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 54.8
-    developer_ergonomics: 25.6
+    contract_quality: 54.9
+    developer_ergonomics: 25.0
     discoverability: 78.3
     operational_transparency: 9.5
   previous_composite: 47.6
@@ -365,9 +380,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 22.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

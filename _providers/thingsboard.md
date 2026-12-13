@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-28'
+  score: 34.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 213
   human_in_the_loop: 6
@@ -347,7 +349,7 @@ apis:
   description: Widgets Bundle
   name: ThingsBoard Widgets Bundle Controller API
   slug: thingsboard-widgets-bundle-controller-api
-artifact_total: 232
+artifact_total: 237
 collections:
 - collection_type: postman
   name: ThingsBoard Admin admin-controller API
@@ -743,6 +745,101 @@ collections:
   name: ThingsBoard Admin admin-controller widgets-bundle-controller API
   slug: open-thingsboard-widgets-bundle-controller-api
 common:
+- group: design
+  href: https://artifacts.apis.io/thingsboard/rules/thingsboard-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/thingsboard-rules.yml
+- group: design
+  href: https://artifacts.apis.io/thingsboard/rules/thingsboard-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/thingsboard-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/thingsboard/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/thingsboard/data-model/thingsboard-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/thingsboard-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://thingsboard.io/trust-center/report-vulnerability/
+- group: design
+  href: https://artifacts.apis.io/thingsboard/errors/thingsboard-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/thingsboard-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/thingsboard/conformance/thingsboard-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/thingsboard-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/thingsboard/overlays/thingsboard-admin-controller-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/thingsboard-admin-controller-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/thingsboard/llms/thingsboard-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/thingsboard-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/thingsboard/well-known/thingsboard-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/thingsboard-www-security.txt
+- group: auth
+  href: https://artifacts.apis.io/thingsboard/well-known/thingsboard-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/thingsboard-security.txt
+- group: agent
+  href: https://artifacts.apis.io/thingsboard/well-known/thingsboard-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/thingsboard-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/thingsboard/hosts/thingsboard-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/thingsboard-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/thingsboard/integrations/thingsboard-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/thingsboard-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/thingsboard/vendors/thingsboard-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/thingsboard-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://thingsboard.io/trust-center/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://thingsboard.io/legal/terms-of-use/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://thingsboard.io/legal/privacy-policy/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://thingsboard.io/docs/pe/reference/
+- group: auth
+  href: https://artifacts.apis.io/thingsboard/security/thingsboard-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/thingsboard-vulnerability-disclosure.yml
 - group: commercial
   title: ''
   type: Pricing
@@ -946,6 +1043,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/thingsboard-data-license.yml
+coverage:
+  checked: '2026-12-11'
+  detail: HTML documentation pages exist (e.g., https://thingsboard.io/docs/reference/rest-api/) but no OpenAPI/AsyncAPI/GraphQL/etc. spec could be retrieved.
+  evidence:
+  - status: 200
+    url: https://thingsboard.io/docs/reference/rest-api/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-25'
 description: ThingsBoard is an open-source IoT platform for device connectivity, data collection, processing, and visualization. Licensed under Apache 2.0 and developed by ThingsBoard Inc., it supports multi-tenant device management, telemetry over MQTT/HTTP/CoAP/LwM2M/SNMP, a drag-and-drop rule engine, calculated fields, 600+ customizable dashboard widgets, alarms, RPC, OTA firmware updates, edge computing, mobile apps, and a distributed MQTT broker (TBMQ). Available as Community Edition (free, self-hosted), Professional Edition (self-hosted subscription), and ThingsBoard Cloud (managed PaaS).
 examples:
@@ -1035,7 +1140,7 @@ overview: 'ThingsBoard publishes 15 API contracts, indexed on the [APIs.io](http
   The ThingsBoard catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  ThingsBoard''s developer surface includes pricing, authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, and 41 more developer resources.'
+  ThingsBoard''s developer surface includes API reference, pricing, authentication, developer portal, documentation, getting-started guide, engineering blog, and 61 more developer resources.'
 plans:
 - name: ThingsBoard Plans Pricing
   plan_count: 41
@@ -1043,7 +1148,7 @@ plans:
 - name: ThingsBoard Price Estimates
   plan_count: 0
   slug: thingsboard-price-estimates
-random_paper: 3
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: ThingsBoard Rate Limits
@@ -1073,15 +1178,15 @@ rules:
     warn: 4
   slug: thingsboard-rules
 score:
-  band: strong
-  composite: 61.0
+  band: exemplar
+  composite: 73.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: 3.03
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 35.3
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -1089,41 +1194,44 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 56.22
+    base: 65.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.98
+    uncapped: 73.6
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 40
     catalog_earned: 79.0
     catalog_earned_first_party: 12.0
     catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 12.6
   facets:
-    access_clarity: 53.2
-    contract_governance: 27.3
+    access_clarity: 76.6
+    contract_governance: 31.8
     contract_quality: 71.5
-    developer_ergonomics: 75.0
-    discoverability: 69.6
-    operational_transparency: 19.0
+    developer_ergonomics: 82.0
+    discoverability: 80.4
+    operational_transparency: 28.6
   previous_composite: 61.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 58
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 61.1
@@ -1137,6 +1245,20 @@ security:
   name: ThingsBoard Domain Security
   slug: thingsboard-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: ThingsBoard Vulnerability Disclosure
+  slug: thingsboard-vulnerability-disclosure
+  summary_line: security.txt · contact published
+skill_count: 4
+skills:
+- name: thingsboard-alarm-management
+  slug: thingsboard-alarm-management
+- name: thingsboard-create-and-fetch-customer
+  slug: thingsboard-create-and-fetch-customer
+- name: thingsboard-manage-api-keys
+  slug: thingsboard-manage-api-keys
+- name: thingsboard-save-and-manage-notification-rule
+  slug: thingsboard-save-and-manage-notification-rule
 slug: thingsboard
 tags:
 - IoT
